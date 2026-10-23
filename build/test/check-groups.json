@@ -2796,7 +2796,7 @@
    "n": "Lovely Teat",
    "b": "Body",
    "g": "Nipples · Main",
-   "tier": "T2",
+   "tier": "no effect",
    "effort": 0,
    "data": [],
    "slots": [],
@@ -6603,13 +6603,16 @@
    "n": "Elemental Affinity",
    "b": "Soul",
    "g": "Idios Kosmos",
-   "tier": "T2",
-   "effort": 5,
+   "tier": "T5",
+   "effort": 8,
    "data": [
     "t"
    ],
    "slots": [
-    "imbueCost"
+    "imbueCost",
+    "damageX",
+    "elemTaken",
+    "dice"
    ],
    "file": "soul.js",
    "refs": [
@@ -6674,11 +6677,12 @@
    "n": "Magic Null",
    "b": "Soul",
    "g": "Idios Kosmos",
-   "tier": "T2",
-   "effort": 4,
+   "tier": "T5",
+   "effort": 5,
    "data": [],
    "slots": [
-    "rules"
+    "rules",
+    "send"
    ],
    "file": "soul.js",
    "refs": [
@@ -6859,13 +6863,19 @@
    "n": "Carnal Mode Transformation",
    "b": "Soul",
    "g": "Idios Kosmos",
-   "tier": "T1",
-   "effort": 3,
+   "tier": "T3",
+   "effort": 8,
    "data": [
     "c",
     "cp"
    ],
-   "slots": [],
+   "slots": [
+    "ppChange",
+    "turnStart",
+    "damaged",
+    "battleEnd"
+   ],
+   "file": "soul.js",
    "refs": [
     "Triggered"
    ],
@@ -6957,13 +6967,19 @@
    "n": "Apparition",
    "b": "Soul",
    "g": "Idios Kosmos",
-   "tier": "T2",
-   "effort": 10,
+   "tier": "T5",
+   "effort": 15,
    "data": [
-    "fl"
+    "fl",
+    "c"
    ],
    "slots": [
     "rules",
+    "immune",
+    "immuneTest",
+    "elemTaken",
+    "block",
+    "always",
     "imbueCost"
    ],
    "file": "soul.js",
@@ -6984,12 +7000,15 @@
    "n": "Holy",
    "b": "Soul",
    "g": "Idios Kosmos",
-   "tier": "T1",
-   "effort": 20,
+   "tier": "T5",
+   "effort": 23,
    "data": [
     "cp"
    ],
-   "slots": [],
+   "slots": [
+    "elemTaken",
+    "targeted"
+   ],
    "file": "soul.js",
    "refs": [
     "The Power of Friendship",
@@ -7008,12 +7027,15 @@
    "n": "Demonic",
    "b": "Soul",
    "g": "Idios Kosmos",
-   "tier": "T1",
-   "effort": 20,
+   "tier": "T5",
+   "effort": 23,
    "data": [
     "cp"
    ],
-   "slots": [],
+   "slots": [
+    "elemTaken",
+    "targeted"
+   ],
    "file": "soul.js",
    "refs": [
     "Overflowing Confidence",
@@ -7139,10 +7161,11 @@
    "n": "Energy Blast",
    "b": "Soul",
    "g": "Idios Kosmos",
-   "tier": "T2",
-   "effort": 10,
+   "tier": "T5",
+   "effort": 12,
    "data": [],
    "slots": [
+    "special",
     "rules"
    ],
    "file": "soul.js",
@@ -7196,12 +7219,15 @@
    "n": "Reserved Spirit",
    "b": "Soul",
    "g": "Idios Kosmos",
-   "tier": "T1",
-   "effort": 2,
+   "tier": "T2",
+   "effort": 3,
    "data": [
     "m"
    ],
-   "slots": [],
+   "slots": [
+    "manaCost"
+   ],
+   "file": "soul.js",
    "refs": [
     "Reckless Drive",
     "Master of One",
@@ -7215,12 +7241,15 @@
    "n": "Reckless Drive",
    "b": "Soul",
    "g": "Idios Kosmos",
-   "tier": "T1",
-   "effort": 2,
+   "tier": "T2",
+   "effort": 3,
    "data": [
     "m"
    ],
-   "slots": [],
+   "slots": [
+    "manaCost"
+   ],
+   "file": "soul.js",
    "refs": [
     "Reserved Spirit",
     "Master of One",
@@ -7448,7 +7477,7 @@
    "b": "Soul",
    "g": "Koinos Kosmos",
    "tier": "T5",
-   "effort": 17,
+   "effort": 29,
    "data": [
     "t"
    ],
@@ -7466,33 +7495,40 @@
    ],
    "file": "soul.js",
    "refs": [
+    "Shinobi No Jutsu",
     "Prehensile Tail",
     "Dangerous Claws",
     "Amorphous Blob",
     "Multi-Tailed",
     "Beast Tongue",
     "Sharp Fangs",
-    "Undead"
+    "Sensitivity"
    ],
    "partial": "On a single sheet (no target tab) the toxin is only logged; apply it on the target by hand.",
-   "len": 526
+   "len": 3429
   },
   {
    "n": "Shinobi No Jutsu",
    "b": "Soul",
    "g": "Koinos Kosmos",
    "tier": "T1",
-   "effort": 12,
+   "effort": 32,
    "data": [
     "m"
    ],
    "slots": [],
    "refs": [
-    "Sensitivity",
-    "Round"
+    "Transformative Mech Suit",
+    "Tool Conversion",
+    "Metallic Frame",
+    "Audio Recorder",
+    "Invisibility",
+    "Animal Ears",
+    "Padded Paws",
+    "Cybernetics"
    ],
    "partial": null,
-   "len": 2884
+   "len": 8089
   },
   {
    "n": "Talisman User",
@@ -8225,10 +8261,11 @@
    "n": "Vacuum Blast",
    "b": "Physical",
    "g": "Technique",
-   "tier": "T2",
-   "effort": 2,
+   "tier": "T3",
+   "effort": 3,
    "data": [],
    "slots": [
+    "rangeMod",
     "rules"
    ],
    "file": "physical.js",
@@ -10892,13 +10929,17 @@
    "n": "Elemental Resistance",
    "b": "Magic",
    "g": "Elemental · Defense",
-   "tier": "T1",
-   "effort": 3,
+   "tier": "T5",
+   "effort": 5,
    "data": [
     "t",
     "multi"
    ],
-   "slots": [],
+   "slots": [
+    "elemTaken",
+    "immuneTest"
+   ],
+   "file": "magic.js",
    "refs": [
     "Extreme Stretchiness",
     "Elemental Imbalance",
@@ -10916,13 +10957,16 @@
    "n": "Elemental Immunity",
    "b": "Magic",
    "g": "Elemental · Defense",
-   "tier": "T1",
-   "effort": 2,
+   "tier": "T5",
+   "effort": 3,
    "data": [
     "t",
     "multi"
    ],
-   "slots": [],
+   "slots": [
+    "elemTaken"
+   ],
+   "file": "magic.js",
    "refs": [
     "Elemental Resistance",
     "Elemental Imbalance",
@@ -10939,13 +10983,16 @@
    "n": "Elemental Absorption",
    "b": "Magic",
    "g": "Elemental · Defense",
-   "tier": "T1",
-   "effort": 3,
+   "tier": "T5",
+   "effort": 4,
    "data": [
     "t",
     "multi"
    ],
-   "slots": [],
+   "slots": [
+    "elemTaken"
+   ],
+   "file": "magic.js",
    "refs": [
     "Elemental Affinity",
     "Elemental Immunity",
@@ -13663,7 +13710,7 @@
    "n": "Heal",
    "b": "Magic",
    "g": "Vitakinesis",
-   "tier": "T2",
+   "tier": "no effect",
    "effort": 3,
    "data": [],
    "slots": [],
@@ -15619,12 +15666,16 @@
    "n": "Skateboard",
    "b": "Item",
    "g": "Utility · Ordinary",
-   "tier": "T1",
-   "effort": 3,
+   "tier": "T3",
+   "effort": 5,
    "data": [
     "c"
    ],
-   "slots": [],
+   "slots": [
+    "equipBlock",
+    "struck"
+   ],
+   "file": "item.js",
    "refs": [
     "Serpentine Creature",
     "Multi-Legged"

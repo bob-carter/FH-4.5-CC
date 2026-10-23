@@ -1831,6 +1831,10 @@
    "base": "yes"
   }
  ],
+ "listedOnly": {
+  "Heal": "Undead's record lists it among the healing Spells Holy makes them immune to; the Spell itself has no behaviour.",
+  "Lovely Teat": "Multi-Breasted's record lists it in its MR table (+8); the Main Nipple itself has no bonuses."
+ },
  "labelOnly": {
   "Passed": "advanced2.js uses \"Passed\" as a button label (Gemstone lust check), not this entry.",
   "Heal": "actions.js logs a manual HP change under the title \"Heal\", not this Spell."

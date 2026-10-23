@@ -27,7 +27,7 @@ function build(){
   const core=fs.readdirSync(path.join(B,"src")).filter(f=>f.endsWith(".js")&&f!=="examples.js").map(f=>[f,fs.readFileSync(path.join(B,"src",f),"utf8")]);
   const notes=JSON.parse(fs.readFileSync(path.join(__dirname,"report-notes.json"),"utf8"));
   const status=e=>{ const q=JSON.stringify(e.n); const data=FX.filter(k=>e[k]!==undefined), R0=recs[e.n], R=R0&&R0.slots.some(s=>!["item","proficiency","note","order","orders"].includes(s))?R0:null;
-    const by=Object.entries(recs).filter(([n,r])=>n!==e.n&&r.text.includes(q)).map(([n])=>n); const named=core.filter(([,s])=>s.includes(q)).map(([f])=>f);
+    const by=(notes.listedOnly||{})[e.n]?[]:Object.entries(recs).filter(([n,r])=>n!==e.n&&r.text.includes(q)).map(([n])=>n); /* listedOnly: other records only list the name */ const named=core.filter(([,s])=>s.includes(q)).map(([f])=>f);
     const label=(notes.labelOnly||{})[e.n]; const missing=(notes.rows[e.n]||{}).kind==="main effect missing"; const shared=!data.length&&!R&&!by.length&&named.length&&!label;
     return {data,rec:R?R.slots:null,by,named,label,shared,done:!missing&&!!(data.length||R||by.length||shared)}; };
   const ST=new Map(L.map(e=>[e.n,status(e)]));

@@ -385,6 +385,12 @@ REG("Earwear",{
 REG("Hat",{ immuneTest: tierImmune({"Tin Foil":/Pathokinesis|Telepathy/}) });
 REG("Scarf",{ immune: ["Frigid","Chilled"] });
 REG("Tie",{ equipBlock(st,o){ return itemsNamed(st,"Tie").some(x=>x!==o)?"Only one Tie can be equipped to the Main Body at a time":""; } });
+// Skateboard: riding (its toggle) ends on a successful Offensive Roll against the rider; damage while riding knocks them down
+const SK_RIDE="Riding (+6 EVA)";
+REG("Skateboard",{ order:30,
+  equipBlock(st){ return hasName(st,"Serpentine Creature")||hasName(st,"Multi-Legged")?"Characters with Serpentine Creature or Multi-Legged can't ride a Skateboard":""; },
+  struck(T,o,A,p,dealt){ if(!(o.c||{})[SK_RIDE]||(!OFFR.includes(p.type)&&p.type!=="SPELL")) return; o.c[SK_RIDE]=false; let t="knocked off the Skateboard"; if(dealt>0&&T===ST&&!immuneTo(T,"Knock Down")){ addStatus("Knock Down"); t+=" · Knock Down"; } return t; }
+});
 // Kick Scooter: +8 Evasion while equipped (data); every successful Offensive Roll against the rider makes them drop it
 REG("Kick Scooter",{ order:30,
   equipBlock(st){ return hasName(st,"Serpentine Creature")||hasName(st,"Multi-Legged")?"Characters with Serpentine Creature or Multi-Legged can't ride a Scooter":""; },

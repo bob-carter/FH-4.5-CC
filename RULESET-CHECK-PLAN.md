@@ -4,7 +4,9 @@
 
 Written 2026-10-23 at v0.4.19, for a new session.
 
-**Status:** Phase 1 done (v0.4.20, 2026-10-23): 213 entries: 180 ok, 25 fixed, 8 gap (see check-log.json and HANDOFF.md). Next: Phase 2.
+**Status:** Phase 1 done (v0.4.20, 2026-10-23): 213 entries: 180 ok, 25 fixed, 8 gap (see check-log.json and HANDOFF.md). 
+
+**Phase 2** done (v0.4.21, 2026-10-23): 230 entries: 148 ok, 45 fixed, 37 gap. Next: Phase 3.
 
 **User decisions (2026-10-23):** one version per phase; easiest first (1 → 6); prompt only where a choice changes what happens mechanically (body-part targets, which roll gets halved, Petrified), pure GM / narrative calls stay rule text; readings that need the rules author go in `RULES-FOR-CLARIFICATION.md` (also when the user rules on them).
 
@@ -53,7 +55,7 @@ Each phase ends with the full check and, if the user wants, a version bump (see 
 - **Batches:** Body by group (Height, Weight, Hair, Eyes, Lips, Breast, Pussy, Cock …), then Physical / Soul / Item / BCTrait / Magic / Blessing (24 in all).
 - **Expect:** wrong signs or numbers, missing conditions, and clauses that need a record. Moving a clause into a record moves the entry to T2 or T3.
 
-### Phase 2: T1 long + T2 (231)
+### Phase 2: T1 long + T2 (231) — done, v0.4.21
 - **Long T1 (50):** the data covers the modifiers, but the text usually has more. Examples: Hyper Sensitive Body, Handicapped, Silk Hiding Steel, Extreme Endurance, Super Giant, Contrarian, Oral Innocence, Empty Cup.
 - **T2 (181):** read every place that checks the rule or immunity (`regRule(…,"x")`, `immuneTo`). The 51 T2 entries without their own record, such as Healthy, Standard, Bald, Don't Think Feel and Padded Paws, live in shared code or another record. `check-entry.js` lists where.
 - **Batches by book:** Body 61, Physical 48, Item 40, Magic 39, Soul 29, BCTrait 12, Blessing 2.

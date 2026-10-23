@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.4.20",
+  "version": "0.4.21",
   "changelog": [
+    {
+      "v": "0.4.21",
+      "date": "2026-10-23",
+      "notes": [
+        "Ruleset check phase 2 (long data-only + simple-record entries): new slot elemTaken for target-side Elemental factors (Bestial coats, Elemental Resistance / Immunity / Absorption / Break, Elemental Affinity, Holy / Demonic, Undead, Extreme Stretchiness, Apparition); Handicapped, Super Mini / Giant, Legless, Rooted, Multi-* Characteristics, Amorphous Blob, Avatar / Undead immunities, Wondrous Wings, Twitchy Antennae, Nosey Snout, Padded Paws, Girthy Tentacle; ejaculation refractory fixes; Mother Of A Thousand Young; Magic Null, Mundane, Carnal Mode, Apparition, Energy Blast; Shield / Chastity Barrier modifiers; Lewd Healing ×10; Vacuum Blast; Skateboard; rule-text slicing (Multi-Tentacled, Cybernetics, Shinobi No Jutsu, Toxicology)"
+      ]
+    },
     {
       "v": "0.4.20",
       "date": "2026-10-23",

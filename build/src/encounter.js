@@ -59,7 +59,7 @@ function rangeBlock(key,spell){ if(!key||spell||!OFFR.includes(key)) return ""; 
   const far=rollTargets().filter(t=>rangeBetween(ST,t)!=="Near"); return far.length?"Physical "+RNAME[key]+" can't reach "+far.map(tabName).join(", ")+" ("+rangeBetween(ST,far[0])+")":""; }
 // a record's rule rangeMod {Distant, Near} replaces this for its owner's Offensive Rolls (Eagle Eyed)
 function rangePenalty(spell,off,key){ const T=rollTargets(), at=r=>T.some(t=>rangeBetween(ST,t)===r); const rm=off&&regRule(ST,"rangeMod");
-  let v=spell&&T.some(t=>rangeBetween(ST,t)==="Distant"&&!regRule(t,"seenFar"))?-10:0;   // rule seenFar: no Distant penalty against them if(rm&&T.length) v=at("Distant")?rm.Distant|0:at("Near")?rm.Near|0:v;
+  let v=spell&&T.some(t=>rangeBetween(ST,t)==="Distant"&&!regRule(t,"seenFar"))?-10:0;   /* rule seenFar: no Distant penalty against them */ if(rm&&T.length) v=at("Distant")?rm.Distant|0:at("Near")?rm.Near|0:v;
   return off&&!spell&&T.length&&REG_N?regReduce("rangeMod",ST,v,key,T):v; }
 function vsControls(){
   const R=ST.roll; const others=TABS.filter(s=>s!==ST); const selfOK=isSpellRoll();
