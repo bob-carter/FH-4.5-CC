@@ -63,14 +63,14 @@ X("Stoic Resolve",{},{t:[["I",{RES:2,SEN:2}],["II",{RES:4,SEN:4}],["III",{RES:8,
 X("I Want To Be Loved",{},{t:[["I",{SEN:-2,RES:-2}],["II",{SEN:-4,RES:-4}],["III",{SEN:-8,RES:-8}]]});
 X("Blank Slate: Mind",{},{fl:{blank:"Mind"}});
 X("Emotional Intelligence",{},{fl:{anySec:"Mind"}});
-X("Clean Conscience",{},{cp:-10,inc:"Perverted Thoughts"});
-X("Perverted Thoughts",{},{cp:10,inc:"Clean Conscience"});
+X("Clean Conscience",{},{cp:-10,inc:"Perverted Thoughts",fl:{formFixed:1}});
+X("Perverted Thoughts",{},{cp:10,inc:"Clean Conscience",fl:{formFixed:1}});
 X("Contrarian",{},{fl:{contrarian:1}});
 X("Double Down",{},{fl:{doubleDown:1}});
 X("Don’t Think, Feel",{},{req:"Sympathetic|Bleeding Heart|Empath"});
 X("Disarming Smile",{},{req:"Sympathetic|Bleeding Heart|Empath",c:[["Failed: opponents +5 OFF/EVA/RES (enemy side)",{}]]});
 X("Motionless Casting",{},{req:"Studious|Intellectualist|Belletristic"});
-X("Surgical Precision",{},{req:"Studious|Intellectualist|Belletristic",c:[["Spell damage halved",{"SD/":2},1]]});
+X("Surgical Precision",{},{req:"Polemokinesis&Studious|Intellectualist|Belletristic",c:[["Inflicting a Physical Status Effect (Spell damage halved)",{"SD/":2},0]]});
 
 G("Voice","Main",1);
 X("Silvery",{CUR:8,MR:-8},{d:"ASMR."});
@@ -148,15 +148,15 @@ X("Red",{ATT:2,EVA:-2},{d:"Eye colour. Roll bonus & penalty: +2 Attack / −2 Ev
 X("Yellow",{SEN:-2,LEW:-2},{d:"Eye colour. Roll bonus & penalty: −2 Sensitivity / −2 Lewd."});
 G("Eyes","Secondary",2);
 const EYESETS=[["Brown set",{LEW:2,SEN:2}],["Blue set",{GRA:2,ESC:-2}],["Hazel set",{RES:2,CUR:-2}],["Green set",{ESC:2,GRA:-2}],["Gray set",{STR:2,VIO:-2}],["Amber set",{EVA:2,ATT:-2}],["Violet set",{CUR:2,RES:-2}],["Black set",{VIO:2,STR:-2}],["Red set",{ATT:2,EVA:-2}],["Yellow set",{SEN:-2,LEW:-2}]];
-X("Eye Of A Different Color",{},{inc:"Blank Slate: Eyes",t:EYESETS,note:"Choose the bonus set to use instead of the Main Eye colour's set (remove the Main colour's bonus by toggling it off)."});
+X("Eye Of A Different Color",{},{inc:"Blank Slate: Eyes",t:EYESETS,fl:{replacesMain:"Eyes"},note:"Choose the bonus set to use instead of the Main Eye colour's set (the Main colour's set is no longer applied)."});
 X("Blank Slate: Eyes",{},{fl:{blank:"Eyes"},inc:"Eye Of A Different Color"});
-X("Starry",{},{cp:-10,inc:"Jaded"});
-X("Jaded",{},{cp:10,inc:"Starry"});
+X("Starry",{},{cp:-10,inc:"Jaded",fl:{formFixed:1}});
+X("Jaded",{},{cp:10,inc:"Starry",fl:{formFixed:1}});
 X("Heterochromia",{},{t:EYESETS,note:"Pick the second eye colour's set."});
 X("Beaming Gaze",{});
 X("Spiral Pupils",{});
 X("Through The Veil",{},{c:[["Active (−5 RES; −5 HP Head/Main Body per turn)",{RES:-5}]]});
-X("Eagle Eyed",{},{inc:"Blind Savant",c:[["vs Distant (+30 OFF)",{OFF:30}],["vs Near (−30 OFF)",{OFF:-30}]]});
+X("Eagle Eyed",{},{inc:"Blind Savant"});
 X("Blind Savant",{"OFF*":2,"EVA*":2},{inc:"Eagle Eyed,Augmented Reality Visor"});
 
 G("Lips","Main",1);
@@ -171,8 +171,8 @@ G("Lips","Secondary",3);
 X("Head Skills",{},{t:[["I",{"LEW@O":4,"VIO@O":4,"STR@O":-4}],["II",{"LEW@O":8,"VIO@O":8,"STR@O":-8}],["III",{"LEW@O":12,"VIO@O":12,"STR@O":-12}]]});
 X("Head Held High",{},{t:[["I",{"EVA@O":4,"STR@O":4,"LEW@O":-4}],["II",{"EVA@O":8,"STR@O":8,"LEW@O":-8}],["III",{"EVA@O":12,"STR@O":12,"LEW@O":-12}]]});
 X("Blank Slate: Lips",{},{fl:{blank:"Lips"}});
-X("Oral Innocence",{},{cp:-10,inc:"Popped Throat Barrier"});
-X("Popped Throat Barrier",{},{cp:10,inc:"Oral Innocence"});
+X("Oral Innocence",{},{cp:-10,inc:"Popped Throat Barrier",fl:{formFixed:1}});
+X("Popped Throat Barrier",{},{cp:10,inc:"Oral Innocence",fl:{formFixed:1}});
 X("Lipstick Marking",{});
 X("Bite Down",{});
 X("Gritted Defiance",{},{inc:"Slurp",c:[["Oral Struggle vs Stage 1 (×2)",{"STR@O*":2}]]});

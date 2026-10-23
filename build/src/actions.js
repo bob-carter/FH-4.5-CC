@@ -103,7 +103,7 @@ function doCombatRoll(){
   if(R.noBonus){ if(add>0){ lines.push("Sacratus: Evasion bonuses ignored ("+sgn(add)+")"); add=0; } if(factor>1){ lines.push("Sacratus: Evasion multipliers ignored"); factor=1; } }
   const imbDue=key?imbueDue(key):{L:[],ap:0}; if(imbDue.ap&&ST.cur.ap<imbDue.ap){ log("✕ Not enough AP to Imbue",imbDue.L.join(", ")+" costs "+imbDue.ap+" AP the first time on this action (have "+ST.cur.ap+")"); commit(); return; }
   const imb=key?activeImbues(key):[]; if(imb.length) lines.push("Imbued: "+imb.join(", ")); { const ip=imbuePay(imbDue); if(ip) lines.push(ip); }
-  const corr=ST.id.type==="Enemy"?0:(+R.corr||0), sit=+R.sit||0, tgt=(()=>{ let v=vsPenalty(); if(v===null) v=(R.target===""?0:+R.target); if(imb.some(n=>IMBUE[n].flipPen)&&v<0){ lines.push("Ventus: "+v+" → +"+(-v)); v=-v; } return v; })(), rp=rangePenalty(!!(spell||ts));
+  const corr=ST.id.type==="Enemy"?0:(+R.corr||0), sit=+R.sit||0, tgt=(()=>{ let v=vsPenalty(); if(v===null) v=(R.target===""?0:+R.target); if(imb.some(n=>IMBUE[n].flipPen)&&v<0){ lines.push("Ventus: "+v+" → +"+(-v)); v=-v; } return v; })(), rp=rangePenalty(!!(spell||ts),!!(spell||ts)||OFFR.includes(key));
   const foc=ST.cur.focus|0; if(foc) lines.push("+"+5*foc+" Focused Release ("+foc+" AP)");
   total=fl(raw*factor)+add+corr+sit+tgt+rp+5*foc;
   const cap=imperious?200:(d.cap||100); let staticNote="";
@@ -192,11 +192,11 @@ function doCombatRoll(){
     prompt_("Did it land?",rTitle+" ("+total+"): did it hit? If so: "+LANDED_TRAITS.filter(n=>hasName(ST,n)).join(", ")+".",btn); }
   if(!sent) delete R._free;
   if(spell&&R.spMode==="Rapid"&&R.rapidFire&&regRule(ST,"rapidFire")&&!R._rf&&sent){ R._rf=1; const d0=ST.cur.discount; const nrf=regBoost(ST,"rapidTwice")?2:1; for(let i=0;i<nrf;i++){ ST.cur.discount=99; doCombatRoll(); } ST.cur.discount=d0; delete R._rf; dmgTxt+=" · Rapid Fire: "+(nrf+1)+" Spells rolled"; }
-  const calc=`d${dice} → ${raw}  ${factorTxt(factor)} = ${fl(raw*factor)}\n${add?sgn(add)+" modifiers ":""}${corr?sgn(corr)+" corruption ":""}${sit?sgn(sit)+" situational ":""}${tgt?sgn(tgt)+" target ":""}${rp?sgn(rp)+" distant ":""}\n= ${total}${staticNote?" ("+staticNote+")":""}  (clamped 1–${cap})\nTop 20%? ${top?"YES":"no"} (≥${dice-fl(dice*0.2)+1})${bot?"  · Bottom 20%":""}${dmgTxt}`;
+  const calc=`d${dice} → ${raw}  ${factorTxt(factor)} = ${fl(raw*factor)}\n${add?sgn(add)+" modifiers ":""}${corr?sgn(corr)+" corruption ":""}${sit?sgn(sit)+" situational ":""}${tgt?sgn(tgt)+" target ":""}${rp?sgn(rp)+(rp===-10?" distant ":" range "):""}\n= ${total}${staticNote?" ("+staticNote+")":""}  (clamped 1–${cap})\nTop 20%? ${top?"YES":"no"} (≥${dice-fl(dice*0.2)+1})${bot?"  · Bottom 20%":""}${dmgTxt}`;
   R.lastC={total,calc,dmg:outDmg,top,bot};
   R.lastC.summary=rollSummary({title:rTitle,vs:sent&&multiTarget()?rollTargets().map(tabName).join(", ")+" (Main Body)":sent&&vsT?tabName(vsT)+" ("+(type==="VIO"?(ZONENAME[R.vsZone]||R.vsZone):(R.vsAim==="cloth"&&canAimCloth()&&clothPayload(vsT))?(k=>k.part+" clothing — "+k.name+(k.whole?", whole piece":""))(clothPayload(vsT)):(R.vsPart||"Main Body"))+")":"",dice,raw,flat:flatL.map(c=>c.src+" "+sgn(c.v)).concat(corr?["Corruption "+sgn(corr)]:[],sit?["Situational "+sgn(sit)]:[],tgt?["Target body part "+sgn(tgt)]:[],rp?["Distant target "+sgn(rp)]:[]),flatTotal:add+corr+sit+tgt+rp,mult:mulL.map(c=>c.src+" "+(c.op==="*"?(c.v===0?"=0":"×"+c.v):"÷"+c.v)),factor,total,extra:[top?"Top 20%":"",bot?"Bottom 20%":"",staticNote,outDmg?outDmg+" damage":""].filter(Boolean).join(" · ")});
   const title=(spell?"Combat Spell "+spell.tier:ts?"Spell: "+ts.name:swift?"Attack (Swift Form)":RNAME[type]||type)+(R.zone2?" ("+ZONENAME[R.zone2]+")":"");
-  log(title,`d${dice}=${raw} → ${total}${top?" · Top 20% ✓":""}${bot?" · Bottom 20%":""}${dmgTxt}`,lines.filter(Boolean).concat([corr?"corruption "+sgn(corr):"",sit?"situational "+sgn(sit):"",tgt?"target "+sgn(tgt):"",rp?"distant "+sgn(rp):"",R.override?"dice override d"+dice:("dice: "+Object.values(d.why).join("; "))]).filter(Boolean).join("\n"));
+  log(title,`d${dice}=${raw} → ${total}${top?" · Top 20% ✓":""}${bot?" · Bottom 20%":""}${dmgTxt}`,lines.filter(Boolean).concat([corr?"corruption "+sgn(corr):"",sit?"situational "+sgn(sit):"",tgt?"target "+sgn(tgt):"",rp?(rp===-10?"distant ":"range ")+sgn(rp):"",R.override?"dice override d"+dice:("dice: "+Object.values(d.why).join("; "))]).filter(Boolean).join("\n"));
   consumeNext(key?[key]:[]);
   if(type==="CHA"){ prompt_("Chastity Barrier","Did "+total+" beat the opponent's Violate roll?",[{label:"Success (5 True Damage to attacker)",fn:"chaOK"},{label:"Failed (barrier degrades)",fn:"chaFail"}]); }
 }
@@ -231,7 +231,7 @@ function doSensRoll(extra,label){
   let pp=ST.cur.sensNoPP?0:fl(PLEASURE[zone][b]*ppF*pm*(+R.ppMult||1)*sexX*(ST.cur.sensMul??1)*(ST.cur.ppX||1));
   let manaLoss=fl(mana*pm*sexX*(zone==="P"&&C.flags.pussyDmgX?2:1));
   let dmg=SEXDMG[b]*pm*sexX; if(C.flags.sensDmgHalf) dmg=fl(dmg/2); if(C.flags.dmgTakenHalf) dmg=fl(dmg/2); if(C.flags.dmgTakenX) dmg*=2; if(zone==="P"&&C.flags.pussyDmgX) dmg*=2;
-  dmg*=(ST.cur.sensMul??1); delete ST.cur.sensMul; delete ST.cur.ppX; manaLoss*=(ST.cur.manaX??1); delete ST.cur.manaX;
+  dmg*=(ST.cur.sensMul??1)*(ST.cur.sexDmgX??1); delete ST.cur.sensMul; delete ST.cur.sexDmgX; delete ST.cur.ppX; manaLoss*=(ST.cur.manaX??1); delete ST.cur.manaX;
   let healTxt=""; if(ST.cur.lewdHeal){ delete ST.cur.lewdHeal; const mp=C.parts.find(p=>p.n==="Main Body")?"Main Body":"Head"; ST.hp[mp]=Math.min(C.maxOf(mp),C.hpOf(mp)+dmg); ST.cur.mm+=manaLoss; healTxt="Lewd Healing: +"+dmg+" HP, +"+manaLoss+" Mana instead of damage"; dmg=0; manaLoss=0; }
   let numbTxt=""; if(fxFlag(ST,"numb")){ numbTxt=fxNumb(manaLoss,dmg); }
   if(ignore){ manaLoss=0; dmg=0; }

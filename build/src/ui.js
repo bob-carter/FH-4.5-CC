@@ -243,6 +243,7 @@ function renderS4(){
   }
   // pregnancy
   if(ST.id.genitals!=="Cock"){
+    if(C.flags.noPreg&&!ST.preg.stage) h+=`<div class="card"><h4>Pregnancy</h4><div class="small muted">Can't be impregnated (infertile Womb).</div></div>`; else
     h+=`<div class="card"><h4>Pregnancy</h4><div class="row"><div><label>Stage</label>${sel("preg.stage",[[0,"Not pregnant"],[1,"Stage 1"],[2,"Stage 2"],[3,"Stage 3"],[4,"Stage 4"],[5,"Stage 5"],["B","After birth (5 turns)"]],ST.preg.stage)}</div><div><label>Speed</label>${sel("preg.mode",["Fast","Slow"],ST.preg.mode)}</div><div><label>Turns pregnant</label>${num("preg.turn",ST.preg.turn,"s")}</div></div>
      ${ST.preg.stage?`<div class="small" style="margin-top:6px">${pregText()}</div>`:`<div class="small muted" style="margin-top:6px">Impregnation resist: Resistance ≥ opponent's Lewd/Violate dice + 10 × consecutive creampies. Stages advance automatically with turns (Fast: 2 turns/stage, Slow: 20) starting 5 turns after impregnation.</div>`}</div>`;
   }
@@ -289,7 +290,7 @@ function uiEnv(o){ const s=C.stats; return {V:+((o&&o.v)||0),BPD:s.BPD,HPMAX:C.t
 function entrySummary(e){ const x=(e.d?e.d+"\n":"")+(e.x||""); const first=x.split(/\n\s*\n/)[0].replace(/\s+/g," ").trim(); return first.length>320?first.slice(0,320)+"…":first; }
 function reqCheck(e){
   const w=[];
-  if(reqUnmet(ST,e)) w.push("Requires "+e.req.split("|").join(" or "));
+  if(reqUnmet(ST,e)) w.push(reqText(e));
   { const g=genLock(ST,e); if(g) w.push(g); }
   if(e.inc){ const bad=e.inc.split(",").filter(n=>hasName(ST,n.trim())); if(bad.length) w.push("Incompatible with "+bad.join(", ")); }
   if(e.enemy&&ST.id.type!=="Enemy") w.push("Enemy only");

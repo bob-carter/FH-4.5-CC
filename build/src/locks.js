@@ -12,13 +12,15 @@ const REQ_SPECIAL={cock:st=>st.id.genitals==="Cock"||st.id.genitals==="Both",
   breast:st=>st.chars.some(o=>BYKEY[o.key]&&BYKEY[o.key].g==="Breast"&&BYKEY[o.key].s==="Main"),
   personality:st=>st.chars.some(o=>BYKEY[o.key]&&BYKEY[o.key].g==="Personality"&&BYKEY[o.key].s==="Main")};
 const isMainOf=(n,g)=>E.some(x=>x.n===n&&x.g===g&&x.s==="Main"&&(x.b==="Body"||x.b==="Soul"));
-// true when e.req is set and not met (a group unlock counts as having any Main of that group)
-function reqUnmet(st,e,unlock){ if(!e.req) return false; const alts=e.req.split("|"); const un=(unlock||anySecOf(st)).has(e.g);
-  return !alts.some(a=>REQ_SPECIAL[a]?REQ_SPECIAL[a](st):hasName(st,a)||(un&&isMainOf(a,e.g))); }
+// true when e.req is set and not met (a group unlock counts as having any Main of that group). req: "A|B" = A or B;
+// "P&A|B" = P and (A or B)
+function reqUnmet(st,e,unlock){ if(!e.req) return false; const un=(unlock||anySecOf(st)).has(e.g);
+  return e.req.split("&").some(part=>!part.split("|").some(a=>REQ_SPECIAL[a]?REQ_SPECIAL[a](st):hasName(st,a)||(un&&isMainOf(a,e.g)))); }
+const reqText=e=>"Requires "+e.req.split("&").map(p=>p.split("|").join(" or ")).join(" and ");
 // why a Characteristic is locked for st ("" = available)
 function lockReason(st,e,unlock){ if(e.b!=="Body"&&e.b!=="Soul") return "";
   const g=genLock(st,e); if(g) return g;
-  if(e.s!=="Main"&&reqUnmet(st,e,unlock)) return "Requires "+e.req.split("|").join(" or ");
+  if(e.s!=="Main"&&reqUnmet(st,e,unlock)) return reqText(e);
   return ""; }
 // owned Characteristics that no longer qualify; removing one can lock others, so resolve in a dry run
 function lockedOwned(st){ const keep=st.chars.slice(), out=[];

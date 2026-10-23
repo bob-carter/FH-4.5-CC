@@ -265,6 +265,10 @@ REG("Double Cocked",{
 REG("Dual Set",{
   rules: {dualSet:1}
 });
+// Eagle Eyed: Offensive Rolls +30 against Distant targets (instead of the Distant penalty), −30 against Near ones
+REG("Eagle Eyed",{
+  rules: {rangeMod:{Distant:30,Near:-30}}
+});
 REG("Egg Laying Tentacle",{
   order:5,
   // the Eggs grow over 10 turns: each turn −1 per Egg (at most −5 a turn, −50 in all) to Offensive, Evasion, Escape, Struggle
@@ -378,6 +382,10 @@ REG("Girthy",{
 REG("Girthy Tentacle",{
   boostRules: {girthyInterrupt:1}
 });
+// Gritted Defiance: a Violate that breaks past the Lips (lands at Stage 1) goes straight to Stage 5
+REG("Gritted Defiance",{ order:30,
+  lewdHit(st,o,p){ if(p.type!=="VIO"||holeFor(p.zone)!=="Oral"||(st.pen.Oral|0)!==2) return; const lim=Math.min(st.penMax??6,/^Item:/.test(p.using||"")?5:9), to=Math.min(5,lim); if(to<=2) return; st.pen.Oral=to; return "Gritted Defiance: forced past the Lips to Stage "+to+" · "; }
+});
 REG("Grower, Not A Shower",{
   order:20,
   orders: {turnStart:20.3},
@@ -393,6 +401,11 @@ REG("Gut Smasher",{
 REG("Headless",{
   order:30,
   immune:["High-Pitched Shriek","Debilitating Roar","Hypnotic Suggestion","Honeyed Words","Hypnagogic Tone","Help Me","Autosuggestion","Command","Task","Triggered"]
+});
+// Herbivore: once their Cock is taken completely (Stage 5+ in a Pussy or Ass; user ruling) it becomes Stud
+REG("Herbivore",{ order:30,
+  landed(A,o,T,p){ if(!T||p.type!=="VIO"||(p.using||"Cock")!=="Cock") return; const h=holeFor(p.zone); if((h!=="Pussy"&&h!=="Ass")||(T.pen[h]|0)<5) return;
+    const stud=E.find(x=>x.n==="Stud"&&x.b==="Body"); if(!stud) return; o.key=stud.key; o.tier=0; return "Herbivore: taken completely, now Stud"; }
 });
 REG("Hidden Compartment",{
   ability: {ok:()=>isExposed(ST,"Chest")?"Breasts are exposed":"",ui:()=>{ const mx=hasName(ST,"Gargantuan Mana Jugs")?8:hasName(ST,"Massive Mana Jugs")?4:2; const L=ST.items.filter(o=>!o.eq&&!o.dropped&&BYKEY[o.key]&&itemProps(BYKEY[o.key],o).w<=mx); return L.length?sel("",L.map(o=>[o.id,itemName(o)+(o.hidden?" (hidden)":"")]),"",'class="abil-in" data-in="k" style="width:auto"'):'<span class="tiny muted">nothing small enough</span>'; },
@@ -612,6 +625,10 @@ REG("Quick Shot",{
   rules: {quickShot:1},
   // Forced Direct ejaculation uses the next row's chance and Mana
   ejacRow(st,o,i){ return Math.min(i+1,COCK_CHART.length-1); }
+});
+// Reckless Desire: Sexual Damage and Mana loss she deals with her Pussy are doubled too (received: fl.pussyDmgX)
+REG("Reckless Desire",{ order:30,
+  send(st,o,P){ if((P.type==="LEW"||P.type==="VIO")&&P.using==="Pussy") P.sexDmgX=(P.sexDmgX||1)*2; }
 });
 REG("Refined Automatonic Pacification Equipment (R.A.P.E)",{
   advanced: {

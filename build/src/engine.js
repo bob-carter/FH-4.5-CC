@@ -181,7 +181,7 @@ function compute(st){
   const hasDW=regRule(st,"dwUpgrades");
   const traitsOff=(st.temps||[]).some(t=>t.flags&&t.flags.traitsOff)||statusOn("Airhead")||(regRule(st,"henshin")&&!isTransformed(st)&&(!st.forms||st.forms.disableTraits!==false));
   // ---- flags first ----
-  const F=C.flags; F.blank={}; F.mainX={};
+  const F=C.flags; F.blank={}; F.mainX={}; F.replaced={};
   const noop=()=>{};
   for(const o of st.items) if(o.eq&&!o.dropped&&BYKEY[o.key]) modEffects(o,o.label||BYKEY[o.key].n,false,noop,noop,F);
   for(const c of (st.simpleCloth?[]:st.clothes)) if(c.eq!==false) modEffects(c,c.name,true,noop,noop,F);
@@ -191,7 +191,7 @@ function compute(st){
     if(kind==="trait"&&traitsOff) continue;
     let f=entryFlags(e,o); if(hasDW&&e.dw&&e.dw.fl) f=Object.assign({},f,e.dw.fl);
     if(ADV[e.n]&&ADV[e.n].flags){ f=Object.assign({},f); ADV[e.n].flags(o,e,f); }
-    for(const k in f){ if(k==="blank") F.blank[f.blank]=e.n; else if(k==="mainX") F.mainX[f.mainX.g]={k:f.mainX.k,only:f.mainX.only,src:e.n}; else F[k]=f[k]; }
+    for(const k in f){ if(k==="formFixed") continue; if(k==="blank") F.blank[f.blank]=e.n; else if(k==="ejacX") F.ejacX=(F.ejacX||0)+f.ejacX; /* multipliers add: ×2 + ×2 = ×4 (user ruling) */ else if(k==="replacesMain") F.replaced[f.replacesMain]=e.n; else if(k==="mainX") F.mainX[f.mainX.g]={k:f.mainX.k,only:f.mainX.only,src:e.n}; else F[k]=f[k]; }
   }
   if(statusOn("Weakness")) F.weakness=1;
   // ---- current situational state S (for auto conditions) ----
@@ -270,7 +270,7 @@ function compute(st){
     // characteristic transforms
     let scale=null;
     if(CHARBOOK(e.b)){
-      if((F.blank[e.g]||F.replacesMain===e.g)&&e.s==="Main"){ if(!F.blank[e.g]){ C.notes.push(e.n+" ignored (replaced)"); continue; } C.notes.push(e.n+" ignored ("+F.blank[e.g]+")"); continue; }
+      if((F.blank[e.g]||F.replaced[e.g])&&e.s==="Main"){ if(!F.blank[e.g]){ C.notes.push(e.n+" ignored (replaced by "+F.replaced[e.g]+")"); continue; } C.notes.push(e.n+" ignored ("+F.blank[e.g]+")"); continue; }
       const mx=F.mainX[e.g];
       scale=(key,v)=>{ const p=parseKey(key); if(p.op!=="+") return v; let r=v;
         if(mx&&e.s==="Main"&&(!mx.only||mx.only.includes(p.k))) r*=mx.k;
@@ -399,7 +399,7 @@ function compute(st){
   if(regRule(st,"multiHeaded")){ const h0=parts.filter(p=>/Head/.test(p.n)&&hpOf(p.n)<=0).length; if(h0) ["ATT","GRA","LEW","CUR","VIO","EVA","ESC","STR","RES"].forEach(r=>add(r,-10*h0,"Heads at 0 HP")); }
   // specialised AP (usable by one body part only): lost while that part is Bound or at 0 HP
   C.apSpec=[];
-  for(const [o,e,kind] of owned){ const sp=e&&AP_ONLY[e.n]; if(!sp||o.on===false||(kind==="trait"&&traitsOff)) continue; if(CHARBOOK(e.b)&&F.blank[e.g]&&e.s==="Main") continue;
+  for(const [o,e,kind] of owned){ const sp=e&&AP_ONLY[e.n]; if(!sp||o.on===false||(kind==="trait"&&traitsOff)) continue; if(CHARBOOK(e.b)&&(F.blank[e.g]||F.replaced[e.g])&&e.s==="Main") continue;
     const ap=(e.m&&e.m.AP)|0; if(!ap) continue; const P=parts.filter(p=>sp.re.test(p.n)); const why=sp.lost(st,P,hpOf);
     C.apSpec.push({src:e.n,label:sp.label,ap,lost:why}); if(why) add("AP",-ap,e.n+": "+sp.label+" AP lost ("+why+")"); }
   const T=totals(C.contrib); const SS=statsFrom(T);

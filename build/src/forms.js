@@ -1,7 +1,8 @@
 // ======================= TRANSFORMATION STATES (Henshin A Go Go Baby! / Magical Girl Transformation) =======================
 // The active state's Characteristics, Traits, Blessings & Curses, state-only Items / Clothing and HP layout live in the
 // character as usual; the other states are kept in st.forms.snap[stateId]. "base" is the Untransformed state.
-// Henshin and Magical Girl Transformation always apply to every state, so they stay in place when switching.
+// Henshin and Magical Girl Transformation always apply to every state, so they stay in place when switching; so do
+// Characteristics a transformation can't change (fl.formFixed).
 const FORM_SHARED=["Henshin A Go Go Baby!","Magical Girl Transformation"];
 const charNamed=(st,n)=>st.chars.some(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].n===n);
 const hasHenshin=st=>regRule(st,"henshin")||(st.forms&&st.forms.list&&st.forms.list.length>0);
@@ -9,7 +10,7 @@ const isMG=st=>regRule(st,"magicalGirl");
 function formsOf(st){ const F=st.forms||(st.forms={active:"base",list:[],snap:{}}); F.list=F.list||[]; F.snap=F.snap||{}; return F; }
 const isTransformed=st=>!!(st.forms&&st.forms.active&&st.forms.active!=="base");
 function formName(st,id){ const F=formsOf(st); id=id||F.active; if(id==="base") return isMG(st)?"Civilian (Untransformed)":"Unpowered (Untransformed)"; const f=F.list.find(x=>x.id===id); return f?f.name:"?"; }
-function formShared(field,o){ if(field==="chars") return FORM_SHARED.includes((BYKEY[o.key]||{}).n); if(field==="items"||field==="clothes") return !o.formOnly; return false; }
+function formShared(field,o){ if(field==="chars"){ const e=BYKEY[o.key]||{}; return FORM_SHARED.includes(e.n)||!!(e.fl&&e.fl.formFixed); } if(field==="items"||field==="clothes") return !o.formOnly; return false; }
 const FORM_FIELDS=["chars","traits","bc","items","clothes"];
 function formSnapshot(st){ const F=formsOf(st); const s={hpMax:st.hpMax||{},genitals:st.id.genitals}; FORM_FIELDS.forEach(f=>s[f]=(st[f]||[]).filter(o=>!formShared(f,o))); F.snap[F.active]=s; }
 function formLoad(st,id){ const F=formsOf(st); const s=F.snap[id]||{}; FORM_FIELDS.forEach(f=>{ st[f]=(st[f]||[]).filter(o=>formShared(f,o)).concat(s[f]||[]); }); st.hpMax=s.hpMax||{}; if(s.genitals) st.id.genitals=s.genitals; F.active=id; delete F.snap[id]; }
