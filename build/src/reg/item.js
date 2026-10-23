@@ -415,9 +415,9 @@ REG("Fake Nails",{
 REG("Pasties",{
   order:5,
   // Nipples and Pussy / Clit stay Covered while worn (−10 Nipple / Clit Sensitivity is data); taken off or lost in battle,
-  // those zones get +10 to Lewd Sensitivity Rolls for the rest of the battle (remove the effect when it ends)
+  // those zones get +10 to Lewd Sensitivity Rolls for the rest of the battle
   caps(st,o,C){ coverParts(C,["Chest","Genitalia"],"Pasties"); },
-  unequip(st,o){ if(!st.cur.inBattle) return; addEffect(st,{name:"Pasties lost",src:"Pasties",mods:{SEN_N:10,SEN_P:10,SEN_CT:10},turns:null,note:"Until the end of the battle"}); return "Nipples, Pussy and Clit exposed: +10 to their Sensitivity Rolls for the rest of the battle"; },
+  unequip(st,o){ if(!st.cur.inBattle) return; addEffect(st,{name:"Pasties lost",src:"Pasties",mods:{SEN_N:10,SEN_P:10,SEN_CT:10},flags:{battleOnly:1},note:"Until the end of the battle"}); return "Nipples, Pussy and Clit exposed: +10 to their Sensitivity Rolls for the rest of the battle"; },
   dropped(st,o){ return REGS.Pasties.unequip(st,o); }
 });
 
@@ -618,7 +618,7 @@ REG("Seal: Purson (Enochian)",{
   order:5,
   // Enochian: once per turn, 0 AP, Unavoidable damage to every body part and equipped Item of one Near Opponent: 10 × Level / Enemy Category, max 200
   itemUI: (st,o,i)=>{ const L=TABS.filter(t=>foeOf(t,st)&&rangeBetween(st,t)==="Near"); return L.length?`<label class="inline">On ${sel(`items.${i}.to`,L.map(t=>[TAB_ID(t),tabName(t)]),o.to||TAB_ID(L[0]),'style="width:auto"')}</label>`:""; },
-  use: {cost:{},run(st,o){ if(!sealOn(st,o)){ note("Purson isn't summoned."); return false; } if(st.cur.pursonTurn===st.cur.turn){ note("Enochian: once per turn."); return false; } const t=tabOf(o.to)||TABS.find(x=>foeOf(x,st)&&rangeBetween(st,x)==="Near"); if(!t||!sealHits(t,o)) return false;
+  use: {cost:{},run(st,o){ if(!sealOn(st,o)){ note("Purson isn't summoned."); return false; } if(st.cur.pursonTurn===st.cur.turn){ note("Enochian: once per turn."); return false; } if((st.pen.Oral|0)>0||fxFlag(st,"silenced")){ note("Enochian: not with the Mouth penetrated or Silenced."); return false; } const t=tabOf(o.to)||TABS.find(x=>foeOf(x,st)&&rangeBetween(st,x)==="Near"); if(!t||!sealHits(t,o)) return false;
     st.cur.pursonTurn=st.cur.turn; const d=Math.min(200,10*(st.id.type==="Enemy"?(PURSON_CAT[st.enemy.cat]||10):(st.lvl.level|0||1))); trueAll(t,d); t.items.filter(x=>x.eq).forEach(x=>{ const mx=itemProps(BYKEY[x.key],x).od; if(mx) x.od=Math.max(0,(x.od??mx)-d); }); return "Enochian: "+d+" damage to every body part and equipped Item of "+tabName(t); }}
 });
 REG("Seal: Astaroth (Lethargy)",{
@@ -646,7 +646,8 @@ REG("Seal: Vepar (Bell Toll)",{
   // Bell Toll (2 AP): the marked Opponent is Defeated after 3 of their turns, even after Vepar leaves
   itemUI: (st,o,i)=>{ const L=TABS.filter(t=>foeOf(t,st)); return L.length?`<label class="inline">Point at ${sel(`items.${i}.to`,L.map(t=>[TAB_ID(t),tabName(t)]),o.to||TAB_ID(L[0]),'style="width:auto"')}</label>`:""; },
   use: {cost:{AP:2},run(st,o){ if(!sealOn(st,o)){ note("Vepar isn't summoned."); return false; } const t=tabOf(o.to)||TABS.find(x=>foeOf(x,st)); if(!t||!sealHits(t,o)) return false; t.cur.bellToll={at:(t.cur.turn|0)+3,by:TAB_ID(st)}; return "Bell Toll: "+tabName(t)+" falls in 3 turns"; }},
-  always: {turnStart(st,notes){ const b=st.cur.bellToll; if(!b||(st.cur.turn|0)<b.at) return; delete st.cur.bellToll; st.hp["Main Body"]=0; notes.push("Bell Toll: Defeated"); }}
+  // cancelled when the summoner is Defeated or no longer holds the Seal (destroyed or taken)
+  always: {turnStart(st,notes){ const b=st.cur.bellToll; if(!b) return; const S=tabOf(b.by); if(!S||defeatedNow(S)||!hasItem(S,sealFull("Vepar"))){ delete st.cur.bellToll; notes.push("Bell Toll cancelled"); return; } if((st.cur.turn|0)<b.at) return; delete st.cur.bellToll; st.hp["Main Body"]=0; notes.push("Bell Toll: Defeated"); }}
 });
 REG("Seal: Balam (Kingly Aura)",{ order:5, immuneTest(st,o,n){ return sealOn(st,o)&&/^Seal: /.test(n); } });
 REG("Seal: Gremory (Captivated)",{
