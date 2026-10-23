@@ -159,7 +159,9 @@ REG("Lesser",{
   boostScale(st){ if(boosted(st,"Rebellious Brat")) return (k,v)=>v*2; },
   order:10,
   always: {battleEnd(st){ st.bc.forEach(o=>{ if(BYKEY[o.key].n==="Lesser") delete (o.c||{})["Forced Activation (−2 RES this battle)"]; }); }},
-  curse: {can:(st,o)=>bcS(o).turn!==st.cur.turn,on:(st,o)=>{ bcS(o).turn=st.cur.turn; o.v=(o.v|0)+1; return "agrees · permanent −1 Resistance (total −"+o.v+")"; },
+  // Rebellious Brat: a successful Resistance Roll gives a permanent +1 Resistance (its counter), a failed one costs 2
+  curse: {can:(st,o)=>bcS(o).turn!==st.cur.turn,on:(st,o)=>{ bcS(o).turn=st.cur.turn; const n=hasName(st,"Rebellious Brat")?2:1; o.v=(o.v|0)+n; return "agrees · permanent −"+n+" Resistance (total −"+o.v+")"+(n>1?" (Rebellious Brat)":""); },
+   resisted:(st,o)=>{ const b=st.traits.find(x=>x.on!==false&&BYKEY[x.key]&&BYKEY[x.key].n==="Rebellious Brat"); if(!b) return; bcS(o).turn=st.cur.turn; b.v=(b.v|0)+1; return "Rebellious Brat: permanent +1 Resistance (total +"+b.v+")"; },
    forced:(st,o)=>{ (o.c=o.c||{})["Forced Activation (−2 RES this battle)"]=true; return "−2 Resistance until the battle ends"; }},
   manual: ["Objected to someone",0,0]
 });
@@ -273,7 +275,9 @@ REG("Statistics",{
 REG("Suffer",{
   order:10,
   hurt(st,o,p,part,d){ if(d>0||p.trueDmg) return " · "+curseAct(st,"Suffer"); },
-  curse: {on:st=>sensAs(st,"NE",boosted(st,"Hardcore Masochism")?20:10,"Suffer"+(boosted(st,"Hardcore Masochism")?" (doubled)":"")),forced:st=>{ disFx(st,"Suffer (Forced)",["EVA"],"Evasion disabled"); return "Evasion disabled 1 turn"; }},
+  // Hardcore Masochism: Suffer's roll is +30 instead of +10, and the −50 it gives other Sensitivity Rolls doesn't apply to it
+  curse: {on:st=>{ const hm=hasName(st,"Hardcore Masochism"), x=boosted(st,"Hardcore Masochism")?2:1, off=computeFor(st).contrib.filter(c=>c.k==="SEN"&&/^Hardcore Masochism/.test(c.src)).reduce((a,c)=>a-c.v,0);
+     return sensAs(st,"NE",(hm?30:10)*x+off,"Suffer"+(x>1?" (doubled)":"")+(hm?" (Hardcore Masochism)":"")); },forced:st=>{ disFx(st,"Suffer (Forced)",["EVA"],"Evasion disabled"); return "Evasion disabled 1 turn"; }},
   manual: ["Took damage",0,0]
 });
 REG("Sway",{

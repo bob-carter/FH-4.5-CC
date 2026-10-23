@@ -7,7 +7,7 @@ X("One Spell Pony",{},{inc:"Utility Mage,Magic Null,Talisman User",t:[["Combat S
 X("Mana Barrier",{},{inc:"Magic Null",fl:{barrier:1},k:[["Shatter Resistant",{},1],["Elemental Absorption",{},1],["Counter Barrier",{},1],["Energy Efficient Barrier",{},1],["Barrier Refund",{},1],["Bounce",{},1],["Barrier Guardian",{},1],["Heart Protection",{},1],["Barrier Burst",{},1]],note:"Choose two Specialties. Barrier Roll: d100 (d50 with Energy Efficient Barrier); costs Mana equal to the roll; needs at least 100 Mana (50 with Energy Efficient)."});
 X("Chastity Barrier",{SEN_P:-20,SEN_CK:-20},{cp:-10,inc:"Magic Null",fl:{chastity:1}});
 X("Power Inverter",{},{req:"Contrarian",t:[["Pleasure Powered",{},{},[],[],{dice:"invPP"}],["Mana Powered",{},{},[],[],{dice:"invMM"}],["Vitality Powered",{},{},[],[],{dice:"invHP"}],["Clothing Powered",{},{},[],[],{dice:"invCD"}]]});
-X("Mana Powered",{},{inc:"Vitality Powered,Clothing Powered",fl:{dice:"MM"}});
+X("Mana Powered",{},{_from:"Clothing Powered",inc:"Vitality Powered,Clothing Powered",fl:{dice:"MM"}});   // its rule text starts after Power Inverter's own Powered tables
 X("Prodigious Spellslinger",{"SD*":2,"PP*":2},{inc:"Magic Null"});
 X("Elemental Affinity",{},{inc:"Elemental Imbalance",t:ELEM.map(e=>[e,{}])});
 X("Elemental Imbalance",{},{inc:"Elemental Affinity",v:["Pairs",1,4]});

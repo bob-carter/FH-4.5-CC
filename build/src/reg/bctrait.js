@@ -152,6 +152,10 @@ REG("Fatal Obsession",{
   // Chained: Lewd / Violate from anyone else is ignored
   lewdHit(st,o,p){ const ch=fxFlag(st,"chainedTo"); if(ch&&p.fromId!==ch.flags.chainedTo){ p.noSens=1; return " · Fatal Obsession: ignored"; } }
 });
+// Feel The Love: the MR from resisting Violove (its counter, raised by Violove's record) lasts for the rest of the battle
+REG("Feel The Love",{ order:30,
+  battleEnd(st,o){ o.v=0; }
+});
 REG("Flasher",{
   ability: {ok:()=>fxFlag(ST,"glow")?((ST.cur.flasher|0)>=(boosted(ST,"Flasher")?2:1)?"Already used this battle":""):"Glow must be active",use:()=>{ ST.cur.flasher=(ST.cur.flasher|0)+1; const n=Math.min(5,ST.bc.filter(o=>BYKEY[o.key]&&BYKEY[o.key].b==="Curse").length); const L=nearOf(ST); L.forEach(t=>addEffect(t,{name:"Flashed",src:tabName(ST),unique:1,turns:n,note:"Blinded: roll two d4 each turn for which Offensive (Attack/Lewd/Curse/Violate) and Reactionary (Evasion/Escape/Struggle/Resistance) Roll to use; unusable rolls waste the AP"})); return L.length?L.map(tabName).join(", ")+" blinded for "+n+" turn(s)":"nobody is Near"; }}
 });

@@ -181,7 +181,7 @@ function compute(st){
   const hasDW=regRule(st,"dwUpgrades");
   const traitsOff=(st.temps||[]).some(t=>t.flags&&t.flags.traitsOff)||statusOn("Airhead")||(regRule(st,"henshin")&&!isTransformed(st)&&(!st.forms||st.forms.disableTraits!==false));
   // ---- flags first ----
-  const F=C.flags; F.blank={}; F.mainX={}; F.replaced={};
+  const F=C.flags; F.blank={}; F.mainX={};
   const noop=()=>{};
   for(const o of st.items) if(o.eq&&!o.dropped&&BYKEY[o.key]) modEffects(o,o.label||BYKEY[o.key].n,false,noop,noop,F);
   for(const c of (st.simpleCloth?[]:st.clothes)) if(c.eq!==false) modEffects(c,c.name,true,noop,noop,F);
@@ -191,7 +191,7 @@ function compute(st){
     if(kind==="trait"&&traitsOff) continue;
     let f=entryFlags(e,o); if(hasDW&&e.dw&&e.dw.fl) f=Object.assign({},f,e.dw.fl);
     if(ADV[e.n]&&ADV[e.n].flags){ f=Object.assign({},f); ADV[e.n].flags(o,e,f); }
-    for(const k in f){ if(k==="formFixed") continue; if(k==="blank") F.blank[f.blank]=e.n; else if(k==="ejacX") F.ejacX=(F.ejacX||0)+f.ejacX; /* multipliers add: ×2 + ×2 = ×4 (user ruling) */ else if(k==="replacesMain") F.replaced[f.replacesMain]=e.n; else if(k==="mainX") F.mainX[f.mainX.g]={k:f.mainX.k,only:f.mainX.only,src:e.n}; else F[k]=f[k]; }
+    for(const k in f){ if(k==="formFixed") continue; if(k==="blank") F.blank[f.blank]=e.n; else if(k==="ejacX") F.ejacX=(F.ejacX||0)+f.ejacX; /* multipliers add: ×2 + ×2 = ×4 (user ruling) */ else if(k==="replacesMain") (F.replaced=F.replaced||{})[f.replacesMain]=e.n; else if(k==="mainX") F.mainX[f.mainX.g]={k:f.mainX.k,only:f.mainX.only,src:e.n}; else F[k]=f[k]; }
   }
   if(statusOn("Weakness")) F.weakness=1;
   // ---- current situational state S (for auto conditions) ----
@@ -224,7 +224,8 @@ function compute(st){
   const anyPen=Object.values(st.pen).some(v=>v>0);
   const totalHPmax=parts.reduce((a,p)=>a+maxOf(p.n),0), totalHP=parts.reduce((a,p)=>a+Math.max(0,hpOf(p.n)),0);
   const mainMax=maxOf("Main Body")||maxOf("Head")||1;
-  const S={pp:PP,transformed:isTransformed(st),anyBound:Object.values(st.bound).some(Boolean),anyLimbBound,armsBound,legsBound,legBound:legsBound>0,allLimbsBound:arms.length+legs.length>0&&armsBound===arms.length&&legsBound===legs.length,anyPen,mainPct:100*hpOf(parts.find(p=>p.n==="Main Body")?"Main Body":"Head")/mainMax,fullHP:totalHP>=totalHPmax,turn:st.cur.turn};
+  const legDown=legs.some(p=>hpOf(p.n)<=0), limbDown=legDown||arms.some(p=>hpOf(p.n)<=0), hold=typeof holdsOf==='function'&&typeof TABS!=='undefined'&&TABS.includes(st)?holdsOf(st):{pen:[],bind:[]};
+  const S={pp:PP,transformed:isTransformed(st),anyBound:Object.values(st.bound).some(Boolean),anyLimbBound,armsBound,legsBound,legBound:legsBound>0,legDown,limbDown,holding:hold.pen.length+hold.bind.length>0,curses:(st.bc||[]).filter(o=>!o.dis&&(o.str|0)>0&&BYKEY[o.key]&&BYKEY[o.key].b==="Curse").map(o=>BYKEY[o.key].n),airborne:typeof fxFlag==='function'&&!!fxFlag(st,'airborne'),allLimbsBound:arms.length+legs.length>0&&armsBound===arms.length&&legsBound===legs.length,anyPen,mainPct:100*hpOf(parts.find(p=>p.n==="Main Body")?"Main Body":"Head")/mainMax,fullHP:totalHP>=totalHPmax,turn:st.cur.turn};
   C.S=S;
   // ---- contribution helpers ----
   const add=(key,v,src,extra)=>{ if(!v&&v!==0) return; const p=parseKey(key); C.contrib.push(Object.assign({k:p.k,z:p.z,op:p.op,v:+v,src},extra||{})); };
@@ -270,7 +271,7 @@ function compute(st){
     // characteristic transforms
     let scale=null;
     if(CHARBOOK(e.b)){
-      if((F.blank[e.g]||F.replaced[e.g])&&e.s==="Main"){ if(!F.blank[e.g]){ C.notes.push(e.n+" ignored (replaced by "+F.replaced[e.g]+")"); continue; } C.notes.push(e.n+" ignored ("+F.blank[e.g]+")"); continue; }
+      if((F.blank[e.g]||(F.replaced||{})[e.g])&&e.s==="Main"){ if(!F.blank[e.g]){ C.notes.push(e.n+" ignored (replaced by "+F.replaced[e.g]+")"); continue; } C.notes.push(e.n+" ignored ("+F.blank[e.g]+")"); continue; }
       const mx=F.mainX[e.g];
       scale=(key,v)=>{ const p=parseKey(key); if(p.op!=="+") return v; let r=v;
         if(mx&&e.s==="Main"&&(!mx.only||mx.only.includes(p.k))) r*=mx.k;
@@ -279,7 +280,7 @@ function compute(st){
         if(F.contrarian&&flippable) r=-r;
         if(F.doubleDown&&flippable) r*=2;
         if(F.mundane&&(p.k==="MM"||p.k==="MR")){ return 0; }
-        if(F.extraX&&(p.k==="MM"||p.k==="MR")) r*=2;
+        if(F.extraX&&e.b==="Body"&&(p.k==="MM"||p.k==="MR")) r*=2;
         if(F.mundane&&(p.k==="HP"||p.k==="SP")) r*=2;
         return r; };
       if(F.mundane){ const mm=((e.m||{}).MM||0), mr=((e.m||{}).MR||0); const t1=tierOf(e,o,1); const tm=t1?t1[1]:{}; const r=fl(((mm+(tm.MM||0)))/25)+fl(((mr+(tm.MR||0)))/5); if(r) add("RES",r,e.n+" (Mundane conversion)"); }
@@ -399,7 +400,7 @@ function compute(st){
   if(regRule(st,"multiHeaded")){ const h0=parts.filter(p=>/Head/.test(p.n)&&hpOf(p.n)<=0).length; if(h0) ["ATT","GRA","LEW","CUR","VIO","EVA","ESC","STR","RES"].forEach(r=>add(r,-10*h0,"Heads at 0 HP")); }
   // specialised AP (usable by one body part only): lost while that part is Bound or at 0 HP
   C.apSpec=[];
-  for(const [o,e,kind] of owned){ const sp=e&&AP_ONLY[e.n]; if(!sp||o.on===false||(kind==="trait"&&traitsOff)) continue; if(CHARBOOK(e.b)&&(F.blank[e.g]||F.replaced[e.g])&&e.s==="Main") continue;
+  for(const [o,e,kind] of owned){ const sp=e&&AP_ONLY[e.n]; if(!sp||o.on===false||(kind==="trait"&&traitsOff)) continue; if(CHARBOOK(e.b)&&(F.blank[e.g]||(F.replaced||{})[e.g])&&e.s==="Main") continue;
     const ap=(e.m&&e.m.AP)|0; if(!ap) continue; const P=parts.filter(p=>sp.re.test(p.n)); const why=sp.lost(st,P,hpOf);
     C.apSpec.push({src:e.n,label:sp.label,ap,lost:why}); if(why) add("AP",-ap,e.n+": "+sp.label+" AP lost ("+why+")"); }
   const T=totals(C.contrib); const SS=statsFrom(T);

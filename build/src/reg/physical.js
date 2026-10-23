@@ -515,3 +515,7 @@ REG("Work Up",{
 REG("Wrongful Insertion",{
   rules: {itemViolate:1}
 });
+// Zoom!: changes Position freely while Threatened or Surrounded (not with a leg Bound or at 0 HP); AP ×2 is its data toggle
+REG("Zoom!",{
+  rules: {freeMove:"legs"}
+});

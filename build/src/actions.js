@@ -103,7 +103,7 @@ function doCombatRoll(){
   if(R.noBonus){ if(add>0){ lines.push("Sacratus: Evasion bonuses ignored ("+sgn(add)+")"); add=0; } if(factor>1){ lines.push("Sacratus: Evasion multipliers ignored"); factor=1; } }
   const imbDue=key?imbueDue(key):{L:[],ap:0}; if(imbDue.ap&&ST.cur.ap<imbDue.ap){ log("✕ Not enough AP to Imbue",imbDue.L.join(", ")+" costs "+imbDue.ap+" AP the first time on this action (have "+ST.cur.ap+")"); commit(); return; }
   const imb=key?activeImbues(key):[]; if(imb.length) lines.push("Imbued: "+imb.join(", ")); { const ip=imbuePay(imbDue); if(ip) lines.push(ip); }
-  const corr=ST.id.type==="Enemy"?0:(+R.corr||0), sit=+R.sit||0, tgt=(()=>{ let v=vsPenalty(); if(v===null) v=(R.target===""?0:+R.target); if(imb.some(n=>IMBUE[n].flipPen)&&v<0){ lines.push("Ventus: "+v+" → +"+(-v)); v=-v; } return v; })(), rp=rangePenalty(!!(spell||ts),!!(spell||ts)||OFFR.includes(key));
+  const corr=ST.id.type==="Enemy"?0:(+R.corr||0), sit=+R.sit||0, tgt=(()=>{ let v=vsPenalty(); if(v===null) v=(R.target===""?0:+R.target); if(imb.some(n=>IMBUE[n].flipPen)&&v<0){ lines.push("Ventus: "+v+" → +"+(-v)); v=-v; } return v; })(), rp=rangePenalty(!!(spell||ts),!!(spell||ts)||OFFR.includes(key),key);
   const foc=ST.cur.focus|0; if(foc) lines.push("+"+5*foc+" Focused Release ("+foc+" AP)");
   total=fl(raw*factor)+add+corr+sit+tgt+rp+5*foc;
   const cap=imperious?200:(d.cap||100); let staticNote="";

@@ -5,7 +5,7 @@ const WT=[["Feathery",0],["Light",1],["Medium",2],["Heavy",4],["Cumbersome",8],[
 G("Warfare","Weapons",0);
 X("Weapon User",{},{d:"Custom weapon. Choose handedness & weight (sets OD and EPD) and Era.",cat:"Warfare",
   t:[].concat(...WT.map(([n,w],i)=>[["One-Handed · "+n+" (W"+w+", OD "+(4<<i)+", +"+(4<<i)+" EPD)",{EPD:4<<i},{},[],[],{w:w,od:4<<i}],["Two-Handed · "+n+" (W"+w+", OD "+(4<<i)+", +"+(8<<i)+" EPD)",{EPD:8<<i},{},[],[],{w:w,od:4<<i}]])),
-  t2:[["Melee · Antiquated (+2 SP per damaging hit)",{}],["Melee · Modern (ignore 5 DN)",{}],["Melee · Energy (+5 Attack)",{ATT:5}],["Ranged · Antiquated",{},{},[["Targeting Near (−10)",{ATT:-10}],["Far/Distant with Sharpshooter (+10)",{ATT:10}]]],["Ranged · Modern",{},{},[["Targeting Near (−10)",{ATT:-10}],["Far/Distant with Sharpshooter (+10)",{ATT:10}]]],["Ranged · Energy (+5 Attack)",{ATT:5},{},[["Targeting Near (−10)",{ATT:-10}],["Far/Distant with Sharpshooter (+10)",{ATT:10}]]]]});
+  t2:[["Melee · Antiquated (+2 SP per damaging hit)",{}],["Melee · Modern (ignore 5 DN)",{}],["Melee · Energy (+5 Attack)",{ATT:5}],["Ranged · Antiquated (+2 SP per damaging hit)",{}],["Ranged · Modern (ignore 5 DN)",{}],["Ranged · Energy (+5 Attack)",{ATT:5}]]});
 G("Warfare","Shields",0);
 X("Shield Bearer",{},{d:"Custom shield. Shield Roll is d100. Damage Negation dice = Weight × 12.",cat:"Warfare",t:WT.map(([n,w],i)=>[n+" (W"+w+", OD "+(16<<i)+", DN d"+(w*12)+")",{},{},[],[],{w:w,od:16<<i,dn:w*12}])});
 G("Expendable","Consumable",0);
@@ -45,7 +45,7 @@ X("Fragrant Mixture",{},{c:[["Applied (+5 Lewd, 10 turns)",{LEW:5}]]});
 X("Megaphone",{}); X("Banner",{}); X("Pom Pom",{}); X("Spirit Stick",{}); X("Foam Finger",{});
 X("Roller Skates",{EVA:4},{note:"+2 Evasion per skate (pair assumed)."});
 X("Skateboard",{},{c:[["Riding (+6 EVA)",{EVA:6}]]});
-X("Kick Scooter",{},{c:[["Riding (+8 EVA)",{EVA:8}]]});
+X("Kick Scooter",{EVA:8});
 N("Laser Pointer","Musical Instrument","Audio Recorder","Professional Camera","Flashlight","Cellphone","Umbrella","Sewing Kit","Heavy Duty Duct Tape","Universal Screwdriver","Crazy Glue","Machinist’s Hammer","Magic Marker","Mirror");
 G("Utility","Supernatural",0);
 N("Unrefined Gemstone","Cross","Tria Prima","Thoth Tarot","Spiritual Object","Iron Bell","Yoni Egg","Grimoire","Seals of Ars Goetia");

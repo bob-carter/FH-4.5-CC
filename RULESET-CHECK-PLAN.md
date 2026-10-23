@@ -4,6 +4,10 @@
 
 Written 2026-10-23 at v0.4.19, for a new session.
 
+**Status:** Phase 1 done (v0.4.20, 2026-10-23): 213 entries: 180 ok, 25 fixed, 8 gap (see check-log.json and HANDOFF.md). Next: Phase 2.
+
+**User decisions (2026-10-23):** one version per phase; easiest first (1 → 6); prompt only where a choice changes what happens mechanically (body-part targets, which roll gets halved, Petrified), pure GM / narrative calls stay rule text; readings that need the rules author go in `RULES-FOR-CLARIFICATION.md` (also when the user rules on them).
+
 ---
 
 ## 1. Tools
@@ -43,7 +47,7 @@ Effort scores (rule text length + slots + record size + partial note) per tier: 
 
 Each phase ends with the full check and, if the user wants, a version bump (see section 5). Inside a phase, work in batches of about 15–30 entries, or one family / school.
 
-### Phase 1: T1 short, data only (213; Body 176)
+### Phase 1: T1 short, data only (213; Body 176) — done, v0.4.20
 - **Semi-automatic.** Write `build/test/check-numbers.js`. It pulls "+N / −N Roll", "×N", "÷N", "Doubled / Halved" and "Lasts N Turns" from the rule text and compares them with `m` / `t` / `c` / `fl` in the data.
 - Read by hand only the flagged entries and those with words the data can't hold: "Once per", "instead", "can't", "Immune", "when", "if".
 - **Batches:** Body by group (Height, Weight, Hair, Eyes, Lips, Breast, Pussy, Cock …), then Physical / Soul / Item / BCTrait / Magic / Blessing (24 in all).

@@ -18,9 +18,20 @@ REG("Something of Note",{
   // clothing piece (sonSync); Scavenge hands out found things as one
   item: {mode:1,found:"other"}
 });
-REG("Weapon User",{
+// Weapon User's Era / Effective Distance (t2: Melee · Antiquated, Modern, Energy, then Ranged ·): Antiquated +2 SP per Attack
+// that deals damage, Modern ignores 5 Damage Negation, Energy +5 Attack (data); Ranged reaches any range, −10 against Near,
+// and against Distant unless the Character has Sharpshooter, which instead gives +10 against Far and Distant. A copy counts
+// when it is the Attack's weapon, or for "Unarmed / all EPD" (every equipped weapon adds its EPD then).
+const wpnOn=(st,o,key)=>key==="ATT"&&!st.roll.type.startsWith("SPELL:")&&(!st.roll.weapon||st.roll.weapon===o.id);
+const wpnEra=o=>["Antiquated","Modern","Energy"][(o.tier2|0)%3], wpnRanged=o=>(o.tier2|0)>=3;
+REG("Weapon User",{ order:30,
   // equipped, it is a weapon for Attacks (EPD, the Weapon picker, Disposable Weapon); Scavenge's Dubious Weapon is one
   item: {weapon:1,found:"weapon"},
+  rangeOK(st,o,key){ return wpnOn(st,o,key)&&wpnRanged(o); },
+  rangeMod(st,o,v,key,T){ if(!wpnOn(st,o,key)||!wpnRanged(o)) return; const at=r=>T.some(t=>rangeBetween(st,t)===r), ss=regRule(st,"anyRange");
+    if(at("Near")) return v-10; if(at("Distant")&&!ss) return v-10; if(ss&&(at("Far")||at("Distant"))) return v+10; },
+  send(st,o,P){ if(P.type!=="ATT"||!wpnOn(st,o,"ATT")) return; const era=wpnEra(o); if(era==="Modern") P.dnPierce=5; if(era==="Antiquated"&&!P.antiq) P.antiq=o.id; },
+  landed(A,o,T,p,dealt){ if(p.antiq!==o.id||!(dealt>0)) return; const mx=computeFor(A).stats.SP, b=A.cur.sp|0; A.cur.sp=Math.min(mx,b+2); return A.cur.sp>b?"Antiquated weapon: +2 SP":""; },
   proficiency: ["Weapons (including Armory Creation / White Armoury) can inflict any Physical Status Effect. Knock Down is still two-handed only.","Weapons can't inflict any Physical Status Effects."]
 });
 
@@ -373,6 +384,12 @@ REG("Earwear",{
 });
 REG("Hat",{ immuneTest: tierImmune({"Tin Foil":/Pathokinesis|Telepathy/}) });
 REG("Scarf",{ immune: ["Frigid","Chilled"] });
+REG("Tie",{ equipBlock(st,o){ return itemsNamed(st,"Tie").some(x=>x!==o)?"Only one Tie can be equipped to the Main Body at a time":""; } });
+// Kick Scooter: +8 Evasion while equipped (data); every successful Offensive Roll against the rider makes them drop it
+REG("Kick Scooter",{ order:30,
+  equipBlock(st){ return hasName(st,"Serpentine Creature")||hasName(st,"Multi-Legged")?"Characters with Serpentine Creature or Multi-Legged can't ride a Scooter":""; },
+  struck(T,o,A,p){ if(!OFFR.includes(p.type)&&p.type!=="SPELL") return; o.eq=false; o.dropped=true; itemEvent(T,o,"dropped"); return "Kick Scooter dropped"; }
+});
 REG("Gloves",{ immuneTest: tierImmune({Wool:COLD}) });
 REG("Socks",{ immuneTest: tierImmune({Wool:COLD}) });
 REG("Footwear",{ immuneTest: tierImmune({Boots:/Caltrops/}), equipBlock(st){ return clawFeet(st)?"Footwear can't be worn with Clawed Feet or Padded Paws":hasItem(st,"Roller Skates")||hasItem(st,"Jet Boots")?"Footwear can't be worn with Roller Skates or Jet Boots":""; } });

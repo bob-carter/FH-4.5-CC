@@ -153,6 +153,8 @@
 //   clothRepaired (a repair: piece), offensiveRoll (an Offensive roll sent: key, special → text), lactManaFree (Milker:
 //   true = no Mana lost), defeatGuard (bcDefeatCheck: true = no check), blessingDrop (a Curse Roll hits a Blessing:
 //   Strength lost, row → Strength lost).
+// Range (v0.4.20): rangeOK (rangeBlock: roll key → true = a Physical roll reaches Far / Distant targets), rangeMod
+//   (rangePenalty, own Offensive rolls: value, roll key, targets → value; a Ranged weapon's −10 / +10).
 //                  actions      BC_ACT                    {data-a name: function(el)} for buttons a record draws
 //                  prompts      EXTRA_PROMPT             {fn name: function}
 //                  trackers     TRK_DEF                  [[key, label, shown-for names, max?], …]
@@ -168,7 +170,7 @@ const REG_HOOKS=["mods","dice","caps","tierGate","tempMods","itemWeightX","noSac
   "afterHit","animaHit","trueOut","trueImmune","trueParts","trueTaken","trueDealt","sensSkipPost","orgasm","ejacRow","ejacGift","cumInto","lactResist","releaseBlock","releaseBlockBy",
   "resizeKeep","moveStop","companions","trapImmune","corrWatch","groupMods","actGate","targets","grantOut","grantIn","imbueMax","imbueCap","imbueCost","castCost","castBlock","castPaid",
   "coverMana","voiced","chargeCushion","chargeAttract","shadowFree","feedMilk","copyKeep","carryAP","techPart","trackerUI","rxButtons","moveCost",
-  "extraWeight","barrierDice","senDice","animaPay","chargeSpell","clothRepaired","offensiveRoll","lactManaFree","defeatGuard","blessingDrop"];
+  "extraWeight","barrierDice","senDice","animaPay","chargeSpell","clothRepaired","offensiveRoll","lactManaFree","defeatGuard","blessingDrop","rangeOK","rangeMod"];
 const REG_SLOTS=new Set(REG_HOOKS.concat(["name","book","order","orders","note","commit","immune","aura","always","onSpecial","onSpecialUsed","onSpell","onSpellCast","onAbility","boostScale","rules","boostRules","boosts","boostKey","boostTier","prompts","trackers","actions","manualUI","rowStatus",
   "ability","special","spell","spellFx","reaction","curse","manual","apOnly","advanced","imbue","blessing","boosts",
   "item","proficiency","use","equip","unequip","dropped","itemUI","applied","worn","peUI","peActions","stack","peStr","itemOpts","equipBlock","wornImmune"]));   // the last line: Item slots (reg/item.js)

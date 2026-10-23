@@ -54,14 +54,14 @@ X("Mutual Feelings",{}); X("Egg Nuke",{}); X("Autosuggestion",{}); X("Glutton",{
 X("Desperate Strength",{},{c:[["Forlorn active (Escape ×2)",{"ESC*":2},1,"S.allLimbsBound"]]});
 X("Cocky Bitch",{}); X("Overflowing Confidence",{}); X("Flasher",{}); X("Pitiable",{});
 X("Milk Drink",{});
-X("Rebellious Brat",{},{v:["Net permanent RES (succ. − 2×fail)",-99,99],f:{RES:"V"}});
+X("Rebellious Brat",{},{v:["Successful Resistance Rolls vs Lesser (+1 each)",0,99],f:{RES:"V"}});
 X("Freedom",{},{v:["Equipped Slutty clothing",0,10],f:{LEW:"2*V",VIO:"2*V",EVA:"2*V"}});
 X("Spank Material",{}); X("Positive Reinforcement",{}); X("Spaced Out",{}); X("Charm",{}); X("White Vampire",{}); X("Alt-Ego",{});
 X("Mana Overflow",{},{c:[["Resisted Sensitivity curse this battle (MR ×2)",{"MR*":2}]]});
 X("Reverse Flow",{},{k:[["Outside (+5 EVA)",{EVA:5},20],["Oral (+5 ESC)",{ESC:5},20],["Ass (+5 RES)",{RES:5},20],["Pussy (+5 STR)",{STR:5},20]]});
 X("Obedience Reward",{},{c:[["Obedient this battle",{ATT:5,LEW:5,VIO:5,EVA:5,ESC:5,STR:5,RES:-5}]]});
 X("Fatal Obsession",{}); X("Info Seducer",{});
-X("Hardcore Masochism",{},{c:[["Suffer active (−50 to other Sensitivity Rolls)",{SEN:-50}]]});
+X("Hardcore Masochism",{},{c:[["Under Suffer (−50 to other Sensitivity Rolls)",{SEN:-50},0,"S.curses.includes('Suffer')"]]});
 X("Premonition Of Perversion",{}); X("Compensation",{});
 X("Power Word",{},{k:[["Horny phrase (+10 MR)",{MR:10},999],["Submissive phrase (+100 MM)",{MM:100},999]]});
 X("Slutty Upgrade",{});

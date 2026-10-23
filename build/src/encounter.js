@@ -55,11 +55,12 @@ function rollTargets(){ const R=ST.roll, mode=rollMode();
 const isSpellRoll=()=>ST.roll.type.startsWith("SPELL:")||ST.roll.type.startsWith("TSPELL:");
 const multiTarget=()=>rollMode()!=="single";
 // Physical attacks need the target Near (Sharpshooter / Vacuum Blast reach further); Spells take −10 against Distant
-function rangeBlock(key,spell){ if(!key||spell||!OFFR.includes(key)) return ""; if(regRule(ST,"anyRange")) return "";
+function rangeBlock(key,spell){ if(!key||spell||!OFFR.includes(key)) return ""; if(regRule(ST,"anyRange")||regFirst("rangeOK",ST,key)) return "";
   const far=rollTargets().filter(t=>rangeBetween(ST,t)!=="Near"); return far.length?"Physical "+RNAME[key]+" can't reach "+far.map(tabName).join(", ")+" ("+rangeBetween(ST,far[0])+")":""; }
 // a record's rule rangeMod {Distant, Near} replaces this for its owner's Offensive Rolls (Eagle Eyed)
-function rangePenalty(spell,off){ const T=rollTargets(), at=r=>T.some(t=>rangeBetween(ST,t)===r); const rm=off&&regRule(ST,"rangeMod");
-  if(rm&&T.length){ if(at("Distant")) return rm.Distant|0; if(at("Near")) return rm.Near|0; } return spell&&at("Distant")?-10:0; }
+function rangePenalty(spell,off,key){ const T=rollTargets(), at=r=>T.some(t=>rangeBetween(ST,t)===r); const rm=off&&regRule(ST,"rangeMod");
+  let v=spell&&at("Distant")?-10:0; if(rm&&T.length) v=at("Distant")?rm.Distant|0:at("Near")?rm.Near|0:v;
+  return off&&!spell&&T.length&&REG_N?regReduce("rangeMod",ST,v,key,T):v; }
 function vsControls(){
   const R=ST.roll; const others=TABS.filter(s=>s!==ST); const selfOK=isSpellRoll();
   if(R.vs===TAB_ID(ST)&&!selfOK) R.vs="";
@@ -80,7 +81,7 @@ function vsControls(){
   if(T.length&&(R.type==="LEW"||R.type==="VIO")) h+=`<div><label>Their zone</label>${sel("roll.vsZone",[["O","Oral"],["P","Pussy"],["A","Ass"],["CK","Cock"],["B","Breasts"],["N","Nipples"],["CT","Clit"],["NE","Non-Erotic"]],R.vsZone||"P")}</div>`;
   h+=`</div>`; if(t) h+=clothAimNote(t);
   { const tsN=curTraitSpell(); if(T.length&&tsN&&!tsN.key){ h+=`<div class="small" style="margin-top:4px">${esc(tsN.name)} lands on <b>${esc(T.map(t=>t===ST?"yourself":tabName(t)).join(", "))}</b> (no roll needed).</div>`; return h; } }
-  if(T.length&&offensive){ const blk=rangeBlock(OFFR.includes(R.type)?R.type:"ATT",spell); const rp=rangePenalty(spell,true);
+  if(T.length&&offensive){ const blk=rangeBlock(OFFR.includes(R.type)?R.type:"ATT",spell); const rp=rangePenalty(spell,true,OFFR.includes(R.type)?R.type:null);
     const lines=T.map(x=>{ const xC=computeFor(x); const chain=defenseChain({type:spell?"SPELL":R.type,zone:R.vsZone||"P",done:[]},xC,x); return `<b>${esc(tabName(x))}</b> <span class="muted">(${rangeBetween(ST,x)})</span>: ${chain.map(a=>a.map(k=>`${RNAME[k]} d${xC.dice[k]} ${sgn(xC.rolls[k]?xC.rolls[k].add:0)}`).join(" or ")).join(" → ")||"no defence"}`; });
     h+=`<div class="small" style="margin-top:4px">${blk?`<div class="badline">✕ ${esc(blk)}.</div>`:""}${rp?`<div class="warnline">${rp===-10?"Distant target: −10 to the Spell.":"Range: "+sgn(rp)+" to the roll."}</div>`:""}Their defence — ${lines.join(" · ")}. ${multiTarget()?"One roll against every target's <b>Main Body</b>.":R.type==="VIO"?"No body-part penalty for Violate.":"Body-part penalty applied automatically."} Each target gets a prompt to accept, negate or contest.</div>`; }
   else if(T.length) h+=`<div class="small muted" style="margin-top:4px">Only offensive rolls (Attack, Grapple, Lewd, Curse, Violate, Combat Spells) are sent to other characters.</div>`;
@@ -99,8 +100,8 @@ function elemStatus(p){ const sx=["LEW","VIO"].includes(p.type), head=sx?p.zone=
     const im=immuneTo(ST,s.n); if(im){ out+=" · "+s.n+": immune ("+im+")"; return; }
     const r=!computeFor(ST).dice.disabled.has("RES")&&computeFor(ST).dice.RES?rollTotal(ST,"RES"):null; if(r&&r.total>=p.total){ out+=" · "+s.n+" resisted (Resistance "+r.total+" vs "+p.total+")"; return; }
     addStatus(s.n); out+=" · "+s.n+" inflicted (top 20%"+(r?"; Resistance "+r.total+" < "+p.total:"")+")"; }); return out; }
-function recvAdj(type,d){ if(!auto("recvMods")) return {d,txt:""}; if(regRule(ST,"directImmuneZeroPP")&&ST.cur.pp===0) return {d:0,txt:" (Godly: immune to Direct Damage at 0 PP)"};
-  const s=C.stats, sp=type==="SPELL", r=(sp?s.SDR:s.PDR)|0, n=(sp?s.SDN:s.PDN)|0; if(!r&&!n) return {d,txt:""};
+function recvAdj(type,d,p){ if(!auto("recvMods")) return {d,txt:""}; if(regRule(ST,"directImmuneZeroPP")&&ST.cur.pp===0) return {d:0,txt:" (Godly: immune to Direct Damage at 0 PP)"};
+  const s=C.stats, sp=type==="SPELL", r=(sp?s.SDR:s.PDR)|0, n=Math.max(0,((sp?s.SDN:s.PDN)|0)-(!sp&&p&&p.dnPierce|0)); if(!r&&!n) return {d,txt:""};   // p.dnPierce: a Modern weapon ignores 5
   const out=Math.max(0,d+r-n); return {d:out,txt:" ("+d+(r?" "+sgn(r)+" "+(sp?"Spell":"Physical")+" Damage Received":"")+(n?" −"+n+" "+(sp?"Spell":"Physical")+" Damage Negation":"")+")"}; }
 function sendIncoming(info){
   const R=ST.roll; const type=info.spell?"SPELL":info.key; if(!(OFFR.includes(type)||type==="SPELL")) return "";
@@ -150,7 +151,7 @@ const ENC_ACT={
     if(p.type==="ATT"&&p.textSpell){ msg=p.textSpell+" landed: apply its effect from the rule text"; }
     else if(p.type==="ATT"||p.type==="SPELL"){ const part=C.parts.some(x=>x.n===p.part)?p.part:(C.parts.find(x=>x.n==="Main Body")||C.parts[0]).n; let d=p.dmg|0; const A0=tabOf(p.fromId); if(p.imbue&&p.imbue.includes("Fulgur: Pure")&&charged(ST)&&A0&&regRule(A0,"staticCharge")) d*=3;
       if(regRule(ST,"adaptive")&&ST.cur.adaptPart===part&&d>0){ d=0; msg="Adaptive Immunity: "+part+" is immune · "; }
-      const rd=p.ignoreDN?{d:d+((p.type==="SPELL"?C.stats.SDR:C.stats.PDR)|0),txt:" (Fulgur: Damage Negation ignored)"}:recvAdj(p.type,d); d=rd.d; const fh=fxOnHit(part,d); d=fh[0]; rd.txt+=fh[1]; const half=auto("recvMods")&&!p.ignoreDN&&C.cyber.parts.has(part)&&CY_HALVE.test(part); if(half) d=fl(d/2); { const md=moreDamage(p,part,d); d=md.d; msg+=md.txt; } const AC=A0&&A0!==ST&&isAlly(A0,ST)&&regRule(A0,"aggressiveCare")&&p.pct!=null&&p.pct>0.2?(p.pct>0.8?4:p.pct>0.6?3:p.pct>0.4?2:1):0;
+      const rd=p.ignoreDN?{d:d+((p.type==="SPELL"?C.stats.SDR:C.stats.PDR)|0),txt:" (Fulgur: Damage Negation ignored)"}:recvAdj(p.type,d,p); d=rd.d; const fh=fxOnHit(part,d); d=fh[0]; rd.txt+=fh[1]; const half=auto("recvMods")&&!p.ignoreDN&&C.cyber.parts.has(part)&&CY_HALVE.test(part); if(half) d=fl(d/2); { const md=moreDamage(p,part,d); d=md.d; msg+=md.txt; } const AC=A0&&A0!==ST&&isAlly(A0,ST)&&regRule(A0,"aggressiveCare")&&p.pct!=null&&p.pct>0.2?(p.pct>0.8?4:p.pct>0.6?3:p.pct>0.4?2:1):0;
       if(AC){ const hl=d*AC; ST.hp[part]=Math.min(C.maxOf(part),C.hpOf(part)+hl); msg+=part+" +"+hl+" HP (Aggressive Care: "+d+" × "+AC+")"; d=0; } else { ST.hp[part]=Math.max(0,C.hpOf(part)-d); if(d||!p.trueDmg) msg+=part+" −"+d+" HP"+rd.txt+(half?" (cybernetic: halved)":""); } p._dealt=d; if(d>0&&regRule(ST,"adaptive")) ST.cur.adaptPart=part;
       (p.multiParts||[]).filter(x=>x!==part&&C.parts.some(q=>q.n===x)).forEach(x=>{ ST.hp[x]=Math.max(0,C.hpOf(x)-d); msg+=" · "+x+" −"+d+" HP"; });
       if(p.trueDmg){ C=compute(ST); const tt=trueApply(p,part); msg+=msg?tt:tt.slice(3); }

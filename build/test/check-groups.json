@@ -1,5 +1,5 @@
 {
- "version": "0.4.19",
+ "version": "0.4.20",
  "built": "2026-10-23",
  "entries": [
   {
@@ -6468,16 +6468,19 @@
    "b": "Soul",
    "g": "Idios Kosmos",
    "tier": "T1",
-   "effort": 2,
+   "effort": 3,
    "data": [
     "t"
    ],
    "slots": [],
    "refs": [
+    "Vitality Powered",
+    "Clothing Powered",
+    "Mana Powered",
     "Contrarian"
    ],
    "partial": null,
-   "len": 398
+   "len": 748
   },
   {
    "n": "Mana Powered",
@@ -6491,10 +6494,11 @@
    "slots": [],
    "refs": [
     "Vitality Powered",
-    "Clothing Powered"
+    "Clothing Powered",
+    "Determined"
    ],
    "partial": null,
-   "len": 336
+   "len": 250
   },
   {
    "n": "Prodigious Spellslinger",
@@ -8502,12 +8506,15 @@
    "n": "Zoom!",
    "b": "Physical",
    "g": "Movement",
-   "tier": "T1",
-   "effort": 1,
+   "tier": "T2",
+   "effort": 2,
    "data": [
     "c"
    ],
-   "slots": [],
+   "slots": [
+    "rules"
+   ],
+   "file": "physical.js",
    "refs": [],
    "partial": null,
    "len": 256
@@ -14716,13 +14723,18 @@
    "n": "Weapon User",
    "b": "Item",
    "g": "Warfare · Weapons",
-   "tier": "T1",
-   "effort": 1,
+   "tier": "T3",
+   "effort": 5,
    "data": [
     "t",
     "t2"
    ],
-   "slots": [],
+   "slots": [
+    "rangeOK",
+    "rangeMod",
+    "send",
+    "landed"
+   ],
    "file": "item.js",
    "refs": [],
    "partial": null,
@@ -15092,12 +15104,15 @@
    "n": "Tie",
    "b": "Item",
    "g": "Apparel · Accessories: Main Body",
-   "tier": "T1",
-   "effort": 1,
+   "tier": "T2",
+   "effort": 2,
    "data": [
     "m"
    ],
-   "slots": [],
+   "slots": [
+    "equipBlock"
+   ],
+   "file": "item.js",
    "refs": [],
    "partial": null,
    "len": 238
@@ -15545,12 +15560,16 @@
    "n": "Kick Scooter",
    "b": "Item",
    "g": "Utility · Ordinary",
-   "tier": "T1",
-   "effort": 2,
+   "tier": "T5",
+   "effort": 4,
    "data": [
-    "c"
+    "m"
    ],
-   "slots": [],
+   "slots": [
+    "equipBlock",
+    "struck"
+   ],
+   "file": "item.js",
    "refs": [
     "Serpentine Creature",
     "Roller Skates",
@@ -20092,13 +20111,16 @@
    "n": "Feel The Love",
    "b": "BCTrait",
    "g": "Curse Traits · Tainted",
-   "tier": "T1",
-   "effort": 1,
+   "tier": "T3",
+   "effort": 2,
    "data": [
     "v",
     "f"
    ],
-   "slots": [],
+   "slots": [
+    "battleEnd"
+   ],
+   "file": "bctrait.js",
    "refs": [
     "Violove"
    ],

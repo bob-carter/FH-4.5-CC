@@ -80,7 +80,7 @@ for(const e of entries){
   if(rest && !/^一/.test(rest)) lines.unshift(rest);
   // meta lines at the top
   const meta=[]; let k=0;
-  while(k<lines.length && (lines[k].trim()==="" || isMetaLine(lines[k].trim()) || (meta.length && /^\S.*\|/.test(lines[k].trim()) && meta[meta.length-1].endsWith("|")) || (meta.length && /^(or |Penetrated|Turn|Once|Removed|Ally|To |Shield\))/.test(lines[k].trim()) && !/[.!?]$/.test(meta[meta.length-1])))){
+  while(k<lines.length && (lines[k].trim()==="" || isMetaLine(lines[k].trim()) || (meta.length && /^\S.*\|/.test(lines[k].trim()) && meta[meta.length-1].endsWith("|")) || (meta.length && /^(or |Penetrated|Turns?(?:\s*\||[.,]|$)|Once|Removed|Ally|To |Shield\))/.test(lines[k].trim()) && !/[.!?]$/.test(meta[meta.length-1])))){
     const s=lines[k].trim(); if(s) meta.push(s); k++; if(meta.length>4) break;
   }
   // stat fragments that wrapped onto the next line (e.g. "| OD 3/3", "4 | OD 3/3", "Strength: 70 OD 20/20")
