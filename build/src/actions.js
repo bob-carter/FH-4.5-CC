@@ -107,7 +107,7 @@ function doCombatRoll(){
   const foc=ST.cur.focus|0; if(foc) lines.push("+"+5*foc+" Focused Release ("+foc+" AP)");
   total=fl(raw*factor)+add+corr+sit+tgt+rp+5*foc;
   const cap=imperious?200:(d.cap||100); let staticNote="";
-  if(C.flags.static50&&key&&(OFFR.includes(key)||["EVA","BAR","RES"].includes(key))){ total=50; staticNote="Master of None: static 50"; }
+  if(C.flags.static50&&key&&(OFFR.includes(key)||["EVA","BAR","RES","SHD","CHA"].includes(key))){ total=50; staticNote="Master of None: static 50"; }
   if(mo&&key&&(tierOf(BYKEY[mo.key],mo,1)[5]||{}).static100===key){ total=d.cap===200?200:100; staticNote="Master of One: static "+total; }
   { const w0=R.weapon&&ST.items.find(o=>o.id===R.weapon), vs0=R.vs||""; if(w0&&regRule(ST,"concealedSurprise")&&w0.wasHidden&&w0.eqTurn===ST.cur.turn&&!(w0.csUsed||{})[vs0]){ total*=2; (w0.csUsed=w0.csUsed||{})[vs0]=1; staticNote=(staticNote?staticNote+"; ":"")+"Concealed Surprise ×2"; } }
   if(imb&&imb.includes("Malignus")&&regBoost(ST,"malignusAgain")){ total*=2; staticNote=(staticNote?staticNote+"; ":"")+"Malignus taken again ×2"; }

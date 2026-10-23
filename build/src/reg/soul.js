@@ -12,14 +12,38 @@ REG("Apothecary",{
   ability: {cost:{AP:1},ok:()=>trkGet(ST,"vials")>0?"":"No Vials left (refill on a Rest)",ui:()=>pickTab([ST].concat(nearOf(ST)),"who drinks")+sel("",CONCOCT.map((c,j)=>[j,c[0]]),"0",'class="abil-in" data-in="k" style="width:auto"')+sel("",[["","— second effect —"]].concat(CONCOCT.map((c,j)=>[j,c[0]])),"",'class="abil-in" data-in="n" style="width:auto"'),
   use:i=>{ const t=tabOf(i.t)||ST; if(!isAlly(t,ST)&&t!==ST) note("Forcing it down an opponent's throat needs a Violate Roll (they may Struggle): roll it, then use this when it lands."); trkAdd(ST,"vials",-1); const L=[i.k,i.n].filter(x=>x!==""&&x!=null).map(x=>CONCOCT[+x]).filter(Boolean); const tC=computeFor(t); L.forEach(c=>c[1](t,tC)); return tabName(t)+" drinks a Concoction: "+L.map(c=>c[0]).join(" + ")+" ("+trkGet(ST,"vials")+" Vials left)"+tribute(t,ST); }}
 });
+// Apparition: no Body (data: Body Characteristics, Physical Traits, Mana, BPD, WC off); purely Physical actions (Attack, Grapple,
+// Lewd, Violate without an Elemental imbue) pass through them both ways until they are Made Physical (its toggle); the
+// immunities below. Left as rule text: shared HP, no healing, Items, Anima-only Spells
+const APP_PHYS=["ATT","GRA","LEW","VIO"];
+const appGhost=t=>{ const o=recOf(t,"Apparition"); return !!o&&!(o.c||{})["Made Physical (Milk / Semen / Anima / light)"]; };
+const physRoll=st=>{ const t=st.roll.type||""; return APP_PHYS.includes(t)&&!(curSR()&&curSR().spell)&&!activeImbues(t).length; };
 REG("Apparition",{
   order:5,
   rules: {scentless:1},   // Nosey Snout can't smell them
+  immune: ["Unseen Hand","Stop","Time Shift","Sonic Boom","Earthquake"],
+  immuneTest(st,o,n,b,e){ return !!(e&&e.b==="Magic"&&["Gyrokinesis","Vitakinesis","Polymorphism"].includes(e.g)); },
+  elemTaken(st,o,el){ if(el==="Terra") return {x:0,txt:"Apparition: Terra immune"}; },
+  block(st,o){ if(appGhost(st)&&physRoll(st)) return ["Apparition","Purely Physical actions pass through the mortal plane (not Made Physical)"]; },
+  always: {block(st){ if(!physRoll(st)) return; const T=rollTargets().find(t=>t!==st&&appGhost(t)); if(T) return ["Apparition",tabName(T)+" is a ghost: purely Physical actions pass through them"]; }},
   orders: {imbueCost:5.02},
   imbueCost(st,o,c){ return Math.min(c,1); }
 });
 REG("Battle Dancer",{
   apOnly: {label:"Legs",re:/Leg/,lost:(st,P,h)=>apPartLost(st,P,h,true)}
+});
+// Carnal Mode Transformation: triggers at 1000 PP (once per battle) and lasts until 0 PP; −100 PP at the start of each turn;
+// damage doesn't reduce HP but costs 5 PP per point. Its toggle carries the d100 Lewd / Violate (engine). Left as rule text:
+// Penetration can't be interrupted, Lewd / Violate penalties removed
+const CARNAL="Carnal Mode active (Lewd/Violate d100, no Lewd/Violate penalties)";
+const carnalOn=o=>!!(o.c||{})[CARNAL];
+function carnalOff(st,o,why){ (o.c=o.c||{})[CARNAL]=false; (st.log=st.log||[]).unshift({title:"Carnal Mode ended",body:why,turn:st.cur.turn,t:Date.now()}); }
+REG("Carnal Mode Transformation",{ order:30,
+  ppChange(st,o,before,now){ if(now>=1000&&before<1000&&!carnalOn(o)&&!st.cur.carnalUsed){ st.cur.carnalUsed=1; (o.c=o.c||{})[CARNAL]=true; (st.log=st.log||[]).unshift({title:"Carnal Mode",body:"Triggered at 1000 PP",turn:st.cur.turn,t:Date.now()}); }
+    else if(carnalOn(o)&&now<=0) carnalOff(st,o,"0 PP"); },
+  turnStart(st,o,notes){ if(!carnalOn(o)) return; st.cur.pp=Math.max(0,(st.cur.pp|0)-100); notes.push("Carnal Mode: −100 PP"); if(st.cur.pp<=0) carnalOff(st,o,"0 PP"); },
+  damaged(st,o,r){ if(!carnalOn(o)||!(r.d>0)) return r; const pp=5*r.d; st.cur.pp=Math.max(0,(st.cur.pp|0)-pp); r.txt=(r.txt||"")+"Carnal Mode: no HP lost, −"+pp+" PP · "; r.d=0; if(st.cur.pp<=0) carnalOff(st,o,"0 PP"); return r; },
+  battleEnd(st,o){ delete st.cur.carnalUsed; if(carnalOn(o)) carnalOff(st,o,"battle ended"); }
 });
 REG("Chastity Barrier",{
   rules: {chastityBarrier:1}
@@ -51,7 +75,10 @@ REG("Dedicated Warrior",{
 }
 });
 function imbalanceOf(st){ const o=recOf(st,"Elemental Imbalance"); const P=(o&&o.pairs)||[]; return {res:P.map(p=>p.res),vul:P.map(p=>p.vul)}; }
-REG("Demonic",{
+REG("Demonic",{ order:30,
+  // Sacratus damage against them doubled, Curse Rolls against them halved
+  elemTaken(st,o,el){ if(el==="Sacratus") return {x:2,dmgOnly:1,txt:"Demonic: Sacratus ×2"}; },
+  targeted(st,o,P){ if(P.type==="CUR"){ P.total=fl((P.total|0)/2); P.label+=" (½ against Demonic)"; } },
   // Trait boosts while it's active (boosts.js reads TRAIT_BOOSTS, filled from here)
   boosts: {grant:["Malignus"],traits:{
    "Malignus":"Automatically given. Rolls with Malignus are doubled if taken again.",
@@ -107,7 +134,11 @@ REG("Elemental Affinity",{
   order:5,
   orders: {imbueCost:5.01},
   // imbuing its Elemental costs 1 AP
-  imbueCost(st,o,c,n){ return IMB_ELEM[o.tier|0]===n.split(":")[0]?Math.min(c,1):c; }
+  imbueCost(st,o,c,n){ return IMB_ELEM[o.tier|0]===n.split(":")[0]?Math.min(c,1):c; },
+  // double damage with their Elemental, immune to Offensive Rolls with it; Malignus instead: Curse Rolls with a d100
+  damageX(st,o,imb){ const el=IMB_ELEM[o.tier|0]; if(el!=="Malignus"&&(imb||[]).some(n=>n.split(":")[0].trim()===el)) return {x:2,txt:"Elemental Affinity: "+el+" ×2"}; },
+  elemTaken(st,o,el){ if(el===IMB_ELEM[o.tier|0]&&el!=="Malignus") return {x:0,txt:"Elemental Affinity: "+el+" immune"}; },
+  dice(st,o,D){ if(IMB_ELEM[o.tier|0]==="Malignus") D.CUR=100; }
 });
 REG("Elemental Imbalance",{
   order:30,
@@ -120,7 +151,13 @@ REG("Elemental Imbalance",{
       if(i.k===i.r||used.has(i.k)||used.has(i.r)){ note("Each Elemental can be in only one pair."); return false; } if(o.pairs.length>=4){ note("Four pairs at most."); return false; }
       o.pairs.push({res:i.k,vul:i.r}); o.v=o.pairs.length; return "Resistant to "+i.k+" (½), Vulnerable to "+i.r+" (×2)"; }}
 });
+// Energy Blast: a burst of raw Mana for 20 Mana, any range, 2 damage +2 for each compatible Trait / Characteristic they
+// have. Left as rule text: the Charge / Rapid / Power / Dense casting modes
+const EB_COMPAT=["Whirlwind Dance","No Need for Spells","Weapon Mastery","Full Force","Armor Piercing Blow","Feint","Quick Strike","Lock On","Body Sacrifice","Rapid Fire","Power Bomb","Overcharged","Fulgur: Pure","Incendium: Pure","Glacialis: Pure","Terra: Pure","Ventus: Pure","Nympha: Pure","Tri Elemental Mastery","Sacratus","Malignus","Yin Yang Mastery","True Elemental Mastery","Elemental Boost","Anima","Prodigious Spellslinger","Elemental Affinity","Magical Girl Transformation","Super Mode Transformation","Transformative Mech Suit"];
+const ebCost=()=>manaAdj(20,true);
 REG("Energy Blast",{
+  special: {roll:"ATT",anyRange:1,ok:()=>ST.cur.mm<ebCost()?"Needs "+ebCost()+" Mana":"",dmg:()=>2+2*EB_COMPAT.filter(n=>hasName(ST,n)).length,
+   after:()=>{ ST.cur.mm=Math.max(0,ST.cur.mm-ebCost()); },label:"Energy Blast",note:"20 Mana · 2 damage +2 per compatible Trait / Characteristic"},
   rules: {gemTransfer:1}
 });
 REG("Fundamental Force Imbalance",{
@@ -154,7 +191,10 @@ REG("Hard Worker",{
 REG("Henshin A Go Go Baby!",{
   rules: {henshin:1}
 });
-REG("Holy",{
+REG("Holy",{ order:30,
+  // Sacratus damage against them halved, Curse Rolls against them doubled (left as rule text: positive Corruption doubled)
+  elemTaken(st,o,el){ if(el==="Sacratus") return {x:.5,dmgOnly:1,txt:"Holy: Sacratus ½"}; },
+  targeted(st,o,P){ if(P.type==="CUR"){ P.total=(P.total|0)*2; P.label+=" (×2 against Holy)"; } },
   // Trait boosts while it's active (boosts.js reads TRAIT_BOOSTS, filled from here)
   boosts: {grant:["Sacratus"],traits:{
    "Sacratus":"Automatically given. Additional damage from Sacratus is doubled if taken again.",
@@ -242,8 +282,11 @@ REG("Item Proficiency",{
      ${dup.length?`<div class="warnline">⚠ Each category can only be used once (${esc([...new Set(dup)].join(", "))})</div>`:""}`; }
 }
 });
-REG("Magic Null",{
-  rules: {magicNull:1}
+// Magic Null: Spells against them are nullified (incoming), their own Combat Spells and Magic Traits are disabled, and their
+// rolls ignore Mana Barriers
+REG("Magic Null",{ order:30,
+  rules: {magicNull:1,noCombatSpells:1},
+  send(st,o,P){ P.noBar=1; }
 });
 REG("Magic Resistant",{
   reaction: {when:p=>p.type==="SPELL"||!!p.textSpell,label:"Magic Resistant (d2)",run:p=>{ const r=rnd(2); return r===1?{negate:1,txt:"d2 = 1: the Spell fizzles"}:{txt:"d2 = 2: the Spell proceeds"}; }}
@@ -394,6 +437,10 @@ REG("Prodigious Spellslinger",{
    "Armory Creation":"Mana cost is halved (rounded down).",
    "Phantom Armor":"Mana cost is halved (rounded down)."}}
 });
+// Reserved Spirit: Combat Spells cost half the Mana, Mana Barrier double
+REG("Reserved Spirit",{ order:30, manaCost(st,o,c,c0,spell){ return spell?(st.roll.type.startsWith("SPELL:")?fl(c/2):c):c*2; } });
+// Reckless Drive: Combat Spells cost double the Mana, Mana Barrier half
+REG("Reckless Drive",{ order:30, manaCost(st,o,c,c0,spell){ return spell?(st.roll.type.startsWith("SPELL:")?c*2:c):fl(c/2); } });
 REG("Righteous",{
   order:30,
   sync(st,o){ brandSync(st,o,"Blessing"); },

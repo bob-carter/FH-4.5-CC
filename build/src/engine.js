@@ -263,8 +263,9 @@ function compute(st){
     if(o.on===false) continue;
     if(kind==="item"&&!o.eq) continue;
     if(kind==="trait"&&traitsOff) continue;
-    if(kind==="trait"&&F.weakness&&e.b==="Physical") continue;
-    if((kind==="char"||kind==="virt")&&((F.bodyOff&&e.b==="Body")||(F.soulOff&&e.b==="Soul"))){ C.notes.push(e.n+" disabled (Profane)"); continue; }
+    if(kind==="trait"&&(F.weakness||F.apparition)&&e.b==="Physical") continue;
+    if(kind==="trait"&&e.b==="Magic"&&regRule(st,"magicNull")) continue;   // Magic Null: their own Magic Traits are disabled
+    if((kind==="char"||kind==="virt")&&((F.bodyOff&&e.b==="Body")||(F.soulOff&&e.b==="Soul"))){ C.notes.push(e.n+(F.apparition&&e.b==="Body"?" disabled (Apparition)":" disabled (Profane)")); continue; }
     if(kind==="virt"&&traitsOff&&(e.b==="Physical"||e.b==="Magic"||e.b==="BCTrait")) continue;
     if(kind==="bc"){ if(o.dis) continue; if(e.b==="Blessing"&&(o.temp??o.str)<=0) continue; if(e.b==="Blessing"&&PP>=600&&e.n!=="Ascension"&&!regRule(st,"keepBlessings")&&st.bc.some(x=>BYKEY[x.key]&&BYKEY[x.key].n==="Ascension")) continue; }
     const src=e.n+(kind==="item"&&o.label?" ("+o.label+")":"")+(kind==="virt"?" (via "+o._via+")":"");
@@ -281,9 +282,9 @@ function compute(st){
         if(F.doubleDown&&flippable) r*=2;
         if(F.mundane&&(p.k==="MM"||p.k==="MR")){ return 0; }
         if(F.extraX&&e.b==="Body"&&(p.k==="MM"||p.k==="MR")) r*=2;
-        if(F.mundane&&(p.k==="HP"||p.k==="SP")) r*=2;
+        if(F.mundane&&e.b==="Body"&&(p.k==="HP"||p.k==="SP")) r*=2;
         return r; };
-      if(F.mundane){ const mm=((e.m||{}).MM||0), mr=((e.m||{}).MR||0); const t1=tierOf(e,o,1); const tm=t1?t1[1]:{}; const r=fl(((mm+(tm.MM||0)))/25)+fl(((mr+(tm.MR||0)))/5); if(r) add("RES",r,e.n+" (Mundane conversion)"); }
+      if(F.mundane&&e.b==="Body"){ const mm=((e.m||{}).MM||0), mr=((e.m||{}).MR||0); const t1=tierOf(e,o,1); const tm=t1?t1[1]:{}; const r=fl(((mm+(tm.MM||0)))/25)+fl(((mr+(tm.MR||0)))/5); if(r) add("RES",r,e.n+" (Mundane conversion)"); }
     }
     { const bx=typeof boostScale==="function"?boostScale(st,e):null; if(bx){ const prev=scale; scale=(k,v)=>bx(k,prev?prev(k,v):v); } }
     const gated=e.gate&&!entryConds(e,o,false).some((c,i)=>i===0&&(o.c||{})[c[0]]);
@@ -365,10 +366,10 @@ function compute(st){
     let ap=sv("AP",0); if(armsBound>0&&!regRule(st,"multiArmed")) ap=fl(ap/2); if(regRule(st,"multiArmed")) ap-=armsBound; R.AP=Math.max(0,ap);
     let bpdBase=(st.base.BPD||2); if(F.bpdBase) bpdBase=regRule(st,"keepBaseBPD")?2:F.bpdBase; if(F.bpdFromHP) bpdBase=fl(totalHPmax/10)+(F.bpdBase?F.bpdBase:0);
     R.BPDbase=bpdBase;
-    R.BPD=F.pdFixed?2:F.weakness?0:sv("BPD",bpdBase);
+    R.BPD=F.pdFixed?2:(F.weakness||F.apparition)?0:sv("BPD",bpdBase);
     R.EPD=F.pdFixed?0:sv("EPD",0);
     R.SD=g("SD").zero?0:fl(g("SD").add); // ×/÷ on SD scale the whole spell (see spells()), not the flat bonus
-    R.WC=sv("WC",fl(R.BPD/2));
+    R.WC=F.apparition?0:sv("WC",fl(R.BPD/2));
     R.CORR=g("CORR").add;
     R.HAIRMM=sv("HAIRMM",0); R.HAIRMR=sv("HAIRMR",0); R.ACCMM=sv("ACCMM",0); R.DNEG=g("DNEG").add; R.PDN=g("PDN").add; R.SDN=g("SDN").add; R.PDR=g("PDR").add; R.SDR=g("SDR").add; R.IMPR=g("IMPR").add;
     return R;

@@ -25,7 +25,7 @@ X("Carnal Mode Transformation",{},{cp:10,c:[["Carnal Mode active (Lewd/Violate d
 X("Sexual Learning",{},{req:"personality"});
 X("Draconic Spirit",{},{t:[["Scaly Defense",{},{DNEG:"floor(HPMAX/5)"}],["Reptilian Strength (BPD & PP ×2)",{"BPD*":2,"PP*":2}],["Mythical Might (SD & Mana cost ×2)",{"SD*":2}],["Debilitating Roar",{}],["Rapid Breath",{}],["Power Breath",{}],["Long Distant Breath",{}]],t2:[["No weakness",{}],["Western Origins (+10 Corruption)",{CORR:10}],["Eastern Origins (−10 Corruption)",{CORR:-10}],["Inexperienced",{}],["Hubris",{}],["Weak Spot",{}]]});
 X("Immortal",{},{fl:{immortal:1}});
-X("Apparition",{},{inc:"Magic Resistant,Magic Null",fl:{apparition:1}});
+X("Apparition",{},{inc:"Magic Resistant,Magic Null",fl:{apparition:1,bodyOff:1},c:[["Made Physical (Milk / Semen / Anima / light)",{},0]]});
 X("Holy",{},{cp:-100,inc:"Demonic"});
 X("Demonic",{},{cp:100,inc:"Holy"});
 X("Silver Heart",{},{cp:-50,req:"Demonic|Yin Yang Mastery"});
@@ -35,9 +35,9 @@ X("Sin Embodiment",{},{cp:10,inc:"Virtue Embodiment",t:[["Pride",{}],["Lust (+40
 X("Energy Blast",{},{inc:"Polemokinesis"});
 X("Inner Confidence",{},{v:["Net successes − failures",-20,20],f:{RES:"5*V"}});
 X("Idol Love",{},{f:{RES:"4*EXPOSED-2*COVERED"},note:"Counts the 11 eligible body parts automatically from the clothing grid."});
-X("Reserved Spirit",{"BAR*":2,"ESC*":2,"STR*":2,"RES*":2,"OFF/":2,"PD/":2,"SD/":2},{inc:"Reckless Drive,Master of None,Master of One"});
-X("Reckless Drive",{"OFF*":2,"PD*":2,"SD*":2,"BAR/":2,"ESC/":2,"STR/":2,"RES/":2},{inc:"Reserved Spirit,Master of None,Master of One"});
-X("Special",{TP:2,"OFF/":2,"EVA/":2,"BAR/":2,"RES/":2},{inc:"Master of None,Master of One,Hard Worker",fl:{tpRate:2}});
+X("Reserved Spirit",{"BAR*":2,"CHA*":2,"SHD*":2,"ESC*":2,"STR*":2,"RES*":2,"OFF/":2,"PD/":2,"SD/":2},{inc:"Reckless Drive,Master of None,Master of One"});
+X("Reckless Drive",{"OFF*":2,"PD*":2,"SD*":2,"BAR/":2,"CHA/":2,"SHD/":2,"ESC/":2,"STR/":2,"RES/":2},{inc:"Reserved Spirit,Master of None,Master of One"});
+X("Special",{TP:2,"OFF/":2,"EVA/":2,"BAR/":2,"CHA/":2,"SHD/":2,"RES/":2},{inc:"Master of None,Master of One,Hard Worker",fl:{tpRate:2}});
 X("Master Of None",{},{inc:"Master of One,Reserved Spirit,Reckless Drive,Special,Hard Worker",fl:{static50:1}});
 
 G("Koinos Kosmos","",0);
@@ -50,7 +50,7 @@ X("Chosen Discipline",{AP:1},{inc:"Multi-Tailed",t:[["Physical (Spells disabled)
 X("Battle Dancer",{AP:2},{inc:"Serpentine Creature,Multi-Tailed",f:{OFF:"-10*LEGSBOUND"},note:"+2 AP (Legs only) is lost while a leg is Bound or at 0 HP; −10 Offensive per Bound/0 HP leg is applied automatically."});
 X("Apothecary",{});
 X("Toxicology",{},{t:[["Toxic Trip",{}],["Mana Madness",{}],["Primrose Path",{}],["Dulled Desire",{}],["Bone Brittle",{}],["Anticoagulant Agent",{}],["Simulated Slumber",{}],["Numbed Nerves",{}],["Heavenway High",{}]]});
-X("Shinobi No Jutsu",{ATT:-20,GRA:-20});
+X("Shinobi No Jutsu",{ATT:-20,GRA:-20},{_from:"Physical Roll it’s being applied to."});   // its own heading, not the Toxicology table row
 X("Talisman User",{},{inc:"Magic Null,One Spell Pony"});
 X("Item Proficiency",{},{inc:"Refined Automatonic Pacification Equipment (R.A.P.E)",k:["Weapon User","Shield Bearer","Consumable Connoisseur","Explosive Crash","Medical Mending","Special Ammo","Clothing","Accessory","Ordinary","Supernatural","High Tech","Pacification Equipment","Something","Unique"].flatMap(c=>[["Proficient: "+c,{},1],["Skill Issue: "+c,{},1]]),note:"Up to three proficiencies, each paired with a Skill Issue."});
 X("Sharpshooter",{},{inc:"Vacuum Blast"});
@@ -65,8 +65,8 @@ X("Tool Conversion",{},{cp:60,t:[["Parasitization",{}],["Objectification",{}],["
 X("Minion Recruitment",{});
 X("Otherworldly Entity",{},{c:[["Entity summoned (rolls & damage ½, AP ½)",{"OFF/":2,"REACT/":2,"PD/":2,"SD/":2,"AP/":2}]]});
 X("Faithful Companion",{});
-X("Hard Worker",{TP:-1,"OFF*":2,"EVA*":2,"BAR*":2,"RES*":2},{inc:"Master of None,Master of One,Special",fl:{tpRate:0.5}});
-X("Master of One",{},{inc:"Master of None,Reserved Spirit,Reckless Drive,Special,Hard Worker",t:["ATT","GRA","LEW","CUR","VIO","EVA","BAR","RES"].map(r=>[r+" static 100",{},{},[],[],{static100:r}])});
+X("Hard Worker",{TP:-1,"OFF*":2,"EVA*":2,"BAR*":2,"CHA*":2,"SHD*":2,"RES*":2},{inc:"Master of None,Master of One,Special",fl:{tpRate:0.5}});
+X("Master of One",{},{inc:"Master of None,Reserved Spirit,Reckless Drive,Special,Hard Worker",t:["ATT","GRA","LEW","CUR","VIO","EVA","BAR","RES","SHD","CHA"].map(r=>[r+" static 100",{},{},[],[],{static100:r}])});
 X("Early Sacrifice Exchange",{},{inc:"Multi-Tailed,Multi-Armed"});
 X("Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation",{},{inc:"Magic Null"});
 X("The Art of War",{});
