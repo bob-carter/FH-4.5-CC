@@ -198,6 +198,12 @@ REG("Empathy Protection",{
 REG("Empower",{
   spellFx: (t,x)=>{ const v=EMPOWER[tierIx(t)], R=[x.inputs.roll||"ATT"].concat(hasName(x.caster,"Skilled Support")&&x.inputs.roll2?[x.inputs.roll2]:[]); return {mods:Object.fromEntries(R.map(r=>[r,v])),unique:1,note:"+"+v+" to "+R.map(r=>RNAME[r]).join(" and ")}; }
 });
+REG("Enfeeble",{
+  order:5,
+  // cast on someone: BPD ÷ 1.5 / 2 / 2.5 / 3 / 3.5 (its own toggle covers casting it on themselves; it switches off while the effect is on them)
+  spellFx: t=>({mods:{"BPD/":[1.5,2,2.5,3,3.5][tierIx(t)]},note:"Base Physical Damage ÷"+[1.5,2,2.5,3,3.5][tierIx(t)]}),
+  sync(st,o){ if(fxNamed(st,"Enfeeble")) setCond(o,"Affecting self",false); }
+});
 REG("Enhancement",{
   spell: ()=>{ const {o}=pickItem(); if(!o) return "choose the item"; if((o.mods||[]).some(x=>x&&x.n==="Enhanced Armory")) return "already Enhanced"; const tr=ST.traits.find(x=>x.on!==false&&!x.copied&&BYKEY[x.key]&&BYKEY[x.key].b!=="BCTrait"&&BYKEY[x.key].n===ST.roll.itemOpt)||ST.traits.find(x=>x.on!==false&&!x.copied&&BYKEY[x.key]&&BYKEY[x.key].b!=="BCTrait"); if(!tr) return "no Trait to imprint"; addMod(o,{n:"Enhanced Armory",trait:tr.key}); return itemName(o)+" Enhanced with "+BYKEY[tr.key].n; }
 });
@@ -277,6 +283,14 @@ REG("Final Rites",{
 });
 REG("Fixed",{
   spellFx: ()=>({flags:{fixed:1},note:"Rolls other than ATT/LEW/GRA/VIO/CUR/EVA/ESC/STR/RES/Sensitivity always roll the maximum"})
+});
+REG("Flight",{
+  order:5,
+  // Airborne, an extra Evasion Roll after a failed one, the trap / Knock Down immunities, free movement; overrides Levitation
+  spellFx: (t,x)=>{ if(x.apply&&x.target&&!x.target.status.some(s=>s.name==="Airborne")) x.target.status.push({name:"Airborne",turns:null,src:"Flight"}); return {flags:{airborne:1,freeMove:1,liftRetry:1},immune:LIFT_IMMUNE.slice(),note:"Airborne; one more Evasion Roll after a failed one; immune to Knock Down and traps; moves freely while Threatened / Surrounded. Restraints don't disable Evasion or movement (by hand); forced off while Airborne: 20% Max HP fall damage and Knock Down (by hand)"}; },
+  // the Spell gone: the Airborne it gave ends too
+  always: {turnStart(st,notes){ if(!fxNamed(st,"Flight")&&st.status.some(s=>s.name==="Airborne"&&s.src==="Flight")){ st.status=st.status.filter(s=>!(s.name==="Airborne"&&s.src==="Flight")); notes.push("Flight ended: Grounded"); } }},
+  reaction: {has:()=>!!fxFlag(ST,"liftRetry"),when:p=>(p.done||[]).includes("EVA")&&!p.liftRetry,label:"Another Evasion (Levitation / Flight)",run:p=>{ p.liftRetry=1; p.done=p.done.filter(k=>k!=="EVA"); (ST.incoming=ST.incoming||[]).includes(p)||ST.incoming.push(p); return {txt:"Evasion can be rolled again"}; }}
 });
 REG("Fling",{
   spell: t=>{ const second=TABS.find(x=>x!==t&&x!==ST&&!isAlly(x,ST)); const dmg=PK_BASE("Major")+(C.stats.SD|0); const sep=hasName(ST,"Separate")?(releaseAll(t)?" · Separate: everyone it held is freed":""):"";
@@ -445,6 +459,12 @@ REG("Inter-Dimensional Storage",{
 REG("Intertwined Stars",{
   spell: bondSpell("Intertwined Stars")
 });
+REG("Invigorate",{
+  order:5,
+  // cast on someone: BPD ×1.5 / 2 / 2.5 / 3 / 3.5 (its own toggle covers casting it on themselves; it switches off while the effect is on them)
+  spellFx: t=>({mods:{"BPD*":[1.5,2,2.5,3,3.5][tierIx(t)]},note:"Base Physical Damage ×"+[1.5,2,2.5,3,3.5][tierIx(t)]}),
+  sync(st,o){ if(fxNamed(st,"Invigorate")) setCond(o,"Sustained on self",false); }
+});
 REG("Invisibility",{
   spellFx: ()=>({flags:{invisible:1,endOnAttack:1},note:"Opponents roll d10 to attack them and d10 to defend against their Physical actions; ends when they attack or use Shield / Barrier"})
 });
@@ -480,6 +500,11 @@ REG("Leave Luck To The Heavens",{
 });
 REG("Level Drain",{
   rules: {levelDrain:1}
+});
+const LIFT_IMMUNE=["Knock Down","Shinobi No Jutsu: Traps","Rune Trap","Sticky Goop: Gooey Trap","Devious Trap","Earthquake"];
+REG("Levitation",{
+  // neither Grounded nor Airborne; an extra Evasion Roll after a failed one (the Flight reaction); the trap / Knock Down immunities
+  spellFx: ()=>({flags:{liftRetry:1},immune:LIFT_IMMUNE.slice(),note:"Neither Grounded nor Airborne; one more Evasion Roll after a failed one; immune to Knock Down and traps. Restraints don't disable Evasion or movement (by hand)"})
 });
 REG("Lewd Healing",{
   rules: {lewdHealing:1}

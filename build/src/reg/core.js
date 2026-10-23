@@ -276,6 +276,8 @@ function immuneTo(st,n){ if(!st||!n||!REG_N) return ""; const b=String(n).replac
   for(const [,,R] of regOwned(st)) if(Array.isArray(R.immune)&&(R.immune.includes(n)||R.immune.includes(b))) return R.name;
   // worn Pacification Equipment (Blindfold): wornImmune lists
   for(const [,R] of wornList(st)) if(Array.isArray(R.wornImmune)&&(R.wornImmune.includes(n)||R.wornImmune.includes(b))) return R.name;
+  // effects on them (a Spell cast on them: Levitation, Flight): their immune lists
+  for(const e of fxList(st)) if(Array.isArray(e.immune)&&(e.immune.includes(n)||e.immune.includes(b))) return e.name;
   const e=E.find(x=>x.n===b&&x.b!=="Item"); for(const [o,,R] of regOwned(st)) if(typeof R.immuneTest==="function"&&regSafe(R,"immuneTest",()=>R.immuneTest(st,o,n,b,e))) return R.name;
   return ""; }
 const immuneTxt=(st,n,src)=>tabName(st)+" is immune to "+n+" ("+src+")";
