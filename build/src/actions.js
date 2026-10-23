@@ -281,8 +281,9 @@ function addStatus(n,turns){ if(ST.status.some(s=>s.name===n)) return; const d=S
   if(d&&d.t==="Special"&&fxFlag(ST,"stillness")){ log("Stillness",n+" prevented"); return; }
   sustainBreak(ST,"afflicted with "+n); if(d&&d.t==="Special"&&regRule(ST,"noSpecialStatus")){ log("Shining Spirit",n+" blocked (immune to Special Status Effects)"); return; } ST.status.push({name:n,turns:turns!==undefined?turns:(d&&d.turns!=null?d.turns:null)}); }
 function climax(){ const before=ST.cur.pp; ST.cur.pp=Math.max(0,ST.cur.pp-800); ST.orgasms++; log("Climax","PP "+before+" → "+ST.cur.pp+" · Orgasm logged (#"+ST.orgasms+" this battle)","", "orgasm"); const held=heldItems(); prompt_("Climax","Orgasm logged. Drop all equipped Held items"+(held.length?" ("+held.map(o=>o.label||BYKEY[o.key].n).join(", ")+")?":"? (none equipped)"),held.length?[{label:"Drop held items",fn:"dropHeld",cls:"primary"},{label:"Keep (GM ruling)",fn:"noop"}]:[]); }
-// Refractory Period after an Ejaculation: 1 turn, +1 for each rule that lengthens it; none with noEjacDelay (Firehose)
-const refractoryTurns=st=>regRule(st,"noEjacDelay")?0:1+(regRule(st,"thickLoad")?1:0)+(regRule(st,"specialCum")?1:0)+(regRule(st,"extraRefractory")?1:0);
+// Refractory Period after an Ejaculation: 1 turn, +1 for each owned entry with the rule refractoryPlus (they stack); none
+// with noEjacDelay (Firehose)
+const refractoryTurns=st=>regRule(st,"noEjacDelay")?0:1+regOwned(st).filter(([,,R])=>R.rules&&R.rules.refractoryPlus).length;
 const PROMPT_FN={
   noop(){},
   sensAgain(){ doSensRoll(0,"Orgasm follow-up"); },

@@ -25,6 +25,8 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Girthy Tentacle (Body · Tentacle) | "a Successful Violate Roll during Stage 2 Penetration or Higher" | Stage at the time of the roll, or the Stage it reaches? | Like Girthy (Cock): the hole is already penetrated (Stage 1+) when the roll is sent, so the hit reaches Stage 2+. |
 | Mother Of A Thousand Young (Body · Womb) | "Penalties will be Flipped during Pregnancy … Upon giving Birth, the Penalty for Tiredness will be multiplied by the Number of Babies" | Is the after-birth Tiredness flipped too? | No: after birth it is a penalty again, × the number of babies. |
 | Hold It In (Body · Balls) | "Mana Loss and Damage for a Forced Ejaculation will be Doubled after the 3th Delay" | After the 3rd delay = from the 4th delay on? | Yes: with 4 or more delays used. |
+| Aphrodisiac / Brainwashing / Invigorating / Purifying / Corrupting Cum, Extra Thick Load (Body · Balls) | "Increases Refractory Period by 1 Turn" (each) | With several of them, does each add a turn? | Yes: each owned one adds +1 (Firehose: none at all). |
+| Starry (Body · Eyes) | "Defeat will reduce their Purity … replaced with Jaded" | Defeat by the Base Mechanics conditions? | Yes: Main Body at 0 HP; for a Heroine also 1000+ PP or an Ejaculation. |
 
 ## Settled (user rulings)
 

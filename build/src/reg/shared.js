@@ -39,6 +39,8 @@ const HELP_SPELLS=["Cleanse","Purify","Purge","Revive","Detox"];
 const rollIsSpell=()=>{ const t=ST.roll.type||""; return t.startsWith("SPELL:")||t.startsWith("TSPELL:")||t==="BAR"; };
 const physAttack=()=>ST.roll.type==="ATT"&&!curTraitSpell();
 // a Characteristic that turns into another (Clean Conscience → Perverted Thoughts, Starry → Jaded)
+// Defeat Condition (Base Mechanics): Main Body at 0 HP; Heroines also need 1000+ PP or an Ejaculation (in Refractory)
+const defeatedNow=st=>{ const sC=computeFor(st); if(!sC.parts.some(p=>p.n==="Main Body")||sC.hpOf("Main Body")>0) return false; return st.id.type!=="Heroine"||(st.cur.pp|0)>=1000||(st.ejac&&st.ejac.refractory>0); };
 const swapChar=(st,from,to,why)=>{ const o=st.chars.find(x=>BYKEY[x.key]&&BYKEY[x.key].n===from); const e=E.find(x=>x.n===to&&x.b==="Body"); if(!o||!e) return; o.key=e.key; delete o.c; (st.log=st.log||[]).unshift({title:from+" → "+to,body:why,turn:st.cur.turn,t:Date.now()}); };
 // infinite HP: Immortal (the Main Body; every part with Undead) and an Otherworldly Entity (every part)
 const entityOf=st=>st&&st.cur&&st.cur.entity;

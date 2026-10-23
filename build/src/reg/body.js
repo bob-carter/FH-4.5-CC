@@ -25,6 +25,7 @@ REG("Ankle Biter",{
 });
 REG("Aphrodisiac Cum",{
   order:5,
+  rules: {refractoryPlus:1},
   orders: {cumInto:5.01},
   cumInto(st,o,t,hole){ const i=CUM_AT[hole]??0; const pp=[5,10,15,20][i], sb=[2,4,6,8][i]; t.cur.pp=Math.min(computeFor(t).ppMax,t.cur.pp+pp); addEffect(t,{name:"Aphrodisiac Cum",src:tabName(st),next:true,mods:{SEN:sb},note:"+"+sb+" to the next Sensitivity Roll"+(hole==="Oral"?"; their Lewd / Violate force Oral Sensitivity":"")}); return tabName(t)+" +"+pp+" PP"; }
 });
@@ -108,6 +109,7 @@ REG("Bloom Tentacle",{
 });
 REG("Brainwashing Cum",{
   order:5,
+  rules: {refractoryPlus:1},
   orders: {cumInto:5.02},
   cumInto(st,o,t,hole){ const i=CUM_AT[hole]??0; stackFx(t,"Brainwashing Cum",tabName(st),"RES",-[2,4,6,8][i],e=>"Resistance "+e.mods.RES+" until "+tabName(st)+" is Defeated or the battle ends"); return tabName(t)+" Resistance "+-[2,4,6,8][i]; }
 });
@@ -155,7 +157,7 @@ REG("Contortionist",{
 const CUM_LOC={Outside:0,Oral:1,Ass:2,Pussy:3}, CUM_CORR=[2,4,6,8], CUM_DMG=[2,5,20,60];
 REG("Corrupting Cum",{
   order:30,
-  rules: {specialCum:1},
+  rules: {refractoryPlus:1},
   cum(A,o,hole,t){ const out=[]; const i=CUM_LOC[hole]??0;
     if(["Heroine","Villain","Distinguished"].includes(t.id.type)){ const resist=t.id.type==="Heroine"&&rollCheck(t,"RES",A.cur.lastHit|0||50,"Corrupting Cum"); if(resist) out.push("Corrupting Cum resisted"); else { t.cur.corrAdj=(t.cur.corrAdj|0)+CUM_CORR[i]; out.push("Corrupting Cum: +"+CUM_CORR[i]+" Corruption"); } }
     if(hasName(t,"Holy")||isMG(t)){ const tC=computeFor(t); t.hp["Main Body"]=Math.max(0,tC.hpOf("Main Body")-CUM_DMG[i]); out.push("Corrupting Cum burns: −"+CUM_DMG[i]+" HP"); }
@@ -312,7 +314,7 @@ REG("Extra Quiet",{
   rules: {extraQuiet:1}
 });
 REG("Extra Thick Load",{
-  rules: {thickLoad:1}
+  rules: {refractoryPlus:1}
 });
 REG("Extra Tight Pussy",{
   order:30,
@@ -520,7 +522,7 @@ REG("Intimidation",{
 });
 REG("Invigorating Cum",{
   order:5,
-  rules: {extraRefractory:1},   // Refractory Period +1 turn (actions.js refractoryTurns)
+  rules: {refractoryPlus:1},   // Refractory Period +1 turn (actions.js refractoryTurns)
   // whoever they're penetrating restores HP and Mana when they ejaculate
   ejacGift(st,o,forced,manaLost){ const out=[]; const x=st.id.type==="Enemy"?(INVIG_CAT[st.enemy.cat]||2):(st.lvl.level|0)||1;
     TABS.forEach(t=>{ if(t===st) return; Object.entries(t.penBy||{}).forEach(([hole,b])=>{ if(!b||b.by!==TAB_ID(st)) return; const tC=computeFor(t);
@@ -561,6 +563,7 @@ REG("Long Reach",{
 });
 REG("Lost In The Crowd",{
   order:5,
+  rules: {freeMove:"surrounded"},   // changes Position freely while Surrounded
   groupMods(st,o,d){ if(d.dyn==="Outnumber") return [["OFF",-d.allies,"Lost In The Crowd: no Outnumber bonus"]]; }
 });
 REG("Loving",{
@@ -713,7 +716,7 @@ REG("Professional Wrestler",{
 });
 REG("Purifying Cum",{
   order:30,
-  rules: {specialCum:1},
+  rules: {refractoryPlus:1},
   cum(A,o,hole,t){ const out=[]; const i=CUM_LOC[hole]??0;
     if(["Heroine","Villain","Distinguished"].includes(t.id.type)){ t.cur.corrAdj=(t.cur.corrAdj|0)-CUM_CORR[i]; out.push("Purifying Cum: −"+CUM_CORR[i]+" Corruption"); }
     if(["Demonic","Fallen Magical Girl","Undead"].some(n=>hasName(t,n))){ const tC=computeFor(t); t.hp["Main Body"]=Math.max(0,tC.hpOf("Main Body")-CUM_DMG[i]); out.push("Purifying Cum burns: −"+CUM_DMG[i]+" HP"); }
@@ -847,7 +850,7 @@ REG("Stallion",{
 });
 REG("Starry",{
   order:30,
-  sync(st){ const sC=computeFor(st); if(st.cur.inBattle&&sC.parts.some(p=>p.n==="Main Body")&&sC.hpOf("Main Body")<=0) swapChar(st,"Starry","Jaded","Defeated"); }
+  sync(st){ if(st.cur.inBattle&&defeatedNow(st)) swapChar(st,"Starry","Jaded","Defeated"); }
 });
 REG("Sticks & Stones",{
   special: {rolls:["ATT","LEW","CUR"],noAP:1,once:"turn",ok:voiceBlock,def:["RES"],noDmg:1,replace:1,land:p=>{ const b=C.hpOf("Main Body"), d=5*(p.amp?2:1); ST.hp["Main Body"]=Math.max(0,b-d); return d+" True Damage to the Main Body (ignores Damage Negation)"; }}
