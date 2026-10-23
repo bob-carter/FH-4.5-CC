@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.4.21",
+  "version": "0.4.22",
   "changelog": [
+    {
+      "v": "0.4.22",
+      "date": "2026-10-23",
+      "notes": [
+        "Ruleset check phase 3: the 134 T3 hook entries (102 ok, 16 fixed, 16 gap)"
+      ]
+    },
     {
       "v": "0.4.21",
       "date": "2026-10-23",

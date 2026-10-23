@@ -516,7 +516,7 @@ REG("Mana Drip",{
   orders: {landed:5.03},
   landed(A,o,T,p){ if(!OFFR.concat(["SPELL"]).includes(p.type)) return; const n=fl((computeFor(A).stats.MR|0)/(boosted(A,"Mana Drip")?2:4)); if(n){ A.cur.mm+=n; return "Mana Drip: +"+n+" Mana"; } }
 });
-const loanLocked=st=>trkGet(st,"loan")>0&&(st.cur.loanTurns|0)>=50+(boosted(st,"Mana Loan")?5:0);
+const loanLocked=st=>((st.trk||{}).loan|0)>0&&(st.cur.loanTurns|0)>=50+(boosted(st,"Mana Loan")?5:0);
 REG("Mana Loan",{
   order:5,
   orders: {trackerUI:5.01,"always.turnStart":50.07},

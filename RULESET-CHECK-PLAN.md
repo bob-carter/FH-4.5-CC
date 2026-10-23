@@ -6,7 +6,9 @@ Written 2026-10-23 at v0.4.19, for a new session.
 
 **Status:** Phase 1 done (v0.4.20, 2026-10-23): 213 entries: 180 ok, 25 fixed, 8 gap (see check-log.json and HANDOFF.md). 
 
-**Phase 2** done (v0.4.21, 2026-10-23): 230 entries: 148 ok, 45 fixed, 37 gap. Next: Phase 3.
+**Phase 2** done (v0.4.21, 2026-10-23): 230 entries: 148 ok, 45 fixed, 37 gap.
+
+**Phase 3** done (v0.4.22, 2026-10-23): 134 entries: 102 ok, 16 fixed, 16 gap. Next: Phase 4 (with Energy Blast's casting modes, user decision).
 
 **User decisions (2026-10-23):** one version per phase; easiest first (1 → 6); prompt only where a choice changes what happens mechanically (body-part targets, which roll gets halved, Petrified), pure GM / narrative calls stay rule text; readings that need the rules author go in `RULES-FOR-CLARIFICATION.md` (also when the user rules on them).
 
@@ -60,7 +62,7 @@ Each phase ends with the full check and, if the user wants, a version bump (see 
 - **T2 (181):** read every place that checks the rule or immunity (`regRule(…,"x")`, `immuneTo`). The 51 T2 entries without their own record, such as Healthy, Standard, Bald, Don't Think Feel and Padded Paws, live in shared code or another record. `check-entry.js` lists where.
 - **Batches by book:** Body 61, Physical 48, Item 40, Magic 39, Soul 29, BCTrait 12, Blessing 2.
 
-### Phase 3: T3 hooks (136)
+### Phase 3: T3 hooks (136) — done, v0.4.22 (134 in the T3 list at the time)
 - **Per entry:** set up the triggering event in the sheet (two tabs, Near, start battle) and check the outcome against the text. Do this for every hook the record has (`check-entry.js` shows them).
 - **Batches by book:** Item 26, Body 25, Physical 24, BCTrait 23, Magic 19, Blessing 15, Soul 4.
 - **Watch for:**
