@@ -1,0 +1,1422 @@
+{
+ "v": 2,
+ "id": {
+  "name": "Ion",
+  "player": "Rei Xi",
+  "type": "Heroine",
+  "genitals": "Pussy",
+  "heroineDice": false,
+  "notes": "",
+  "kinks": "",
+  "other": ""
+ },
+ "lvl": {
+  "level": 1,
+  "ep": 0,
+  "surcharge": 0,
+  "ups": {
+   "2": "HP",
+   "3": "HP"
+  },
+  "sac": {
+   "2": {
+    "dir": "toTrait",
+    "stat": ""
+   },
+   "3": {
+    "stat": ""
+   }
+  }
+ },
+ "enemy": {
+  "cat": "Devil",
+  "hp": 150,
+  "infMana": false,
+  "horde": false,
+  "members": 18
+ },
+ "base": {
+  "HP": 200,
+  "MM": 1000,
+  "MR": 20,
+  "SP": 20,
+  "AP": 2,
+  "TP": 2,
+  "BPD": 2,
+  "EPD": 0,
+  "SD": 0
+ },
+ "hpMax": {
+  "Head": 10,
+  "Left Arm": 10,
+  "Right Arm": 10,
+  "Left Leg": 15,
+  "Right Leg": 15
+ },
+ "hp": {
+  "Main Body": 100,
+  "Head": 10,
+  "Left Arm": 10,
+  "Right Arm": 10,
+  "Left Leg": 15,
+  "Right Leg": 15
+ },
+ "bound": {},
+ "cur": {
+  "mm": 2075,
+  "sp": 20,
+  "ap": 2,
+  "pp": 0,
+  "corrAdj": 0,
+  "corrSpent": 0,
+  "hair": 500,
+  "acc": 0,
+  "turn": 11,
+  "sensThisTurn": 9,
+  "cdLostBattle": 0,
+  "inBattle": false,
+  "henshinUsed": false
+ },
+ "pen": {
+  "Oral": 0,
+  "Ass": 0,
+  "Pussy": 0,
+  "Cock": 0,
+  "Nipples": 0
+ },
+ "status": [],
+ "temps": [],
+ "manual": {},
+ "chars": [
+  {
+   "id": "5golnvm",
+   "key": "Body|Athletic",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "ughy7pl",
+   "key": "Body|Magically Trained",
+   "tier": 2,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "isv6dkg",
+   "key": "Body|Petite",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "txgn7r6",
+   "key": "Body|Side Step",
+   "tier": 2,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "2xizjfx",
+   "key": "Body|Lost In The Crowd",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "webqo20",
+   "key": "Body|Intellectualist",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "i84pcgw",
+   "key": "Body|Emotional Intelligence",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "i2blfni",
+   "key": "Body|Don’t Think, Feel",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "oqpyqyg",
+   "key": "Body|Motionless Casting",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "hd3z6ze",
+   "key": "Body|Modulated",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "tqwqn3o",
+   "key": "Body|Assertive",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "2z9ms5n",
+   "key": "Body|Hip Length",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "g5nf218",
+   "key": "Body|Mana Porosity",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "ewm36gu",
+   "key": "Body|Prehensile Ponytail",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "v869ice",
+   "key": "Body|Gray",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "pyzwv2i",
+   "key": "Body|Through The Veil",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "1tj4y5x",
+   "key": "Body|Bow",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "l3mldg2",
+   "key": "Body|Gritted Defiance",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {
+    "Oral Struggle vs Stage 1 (×2)": true
+   },
+   "on": true
+  },
+  {
+   "id": "twpfbkx",
+   "key": "Body|Head Held High",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "a5gs45p",
+   "key": "Body|Itty Bitty Tits",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "ny87jwf",
+   "key": "Body|No Bindings Necessary",
+   "tier": 2,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "vbw6ubl",
+   "key": "Body|Concentrated Mana Milk",
+   "tier": 2,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "xs5dj2k",
+   "key": "Body|Protruding Gumballs",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "zbsylha",
+   "key": "Body|Eager",
+   "tier": 2,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "sllnl5m",
+   "key": "Body|Swollen",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "hskevel",
+   "key": "Body|Begging For Attention",
+   "tier": 2,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "rkrr8no",
+   "key": "Body|Tiny Tushie",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "ykpfmct",
+   "key": "Body|Mana Stuffed",
+   "tier": 2,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "pzo3d5m",
+   "key": "Body|Swift Form",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "rnp2qzp",
+   "key": "Soul|Prodigious Spellslinger",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "61sx66s",
+   "key": "Soul|Elemental Affinity",
+   "tier": 1,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "2z98odo",
+   "key": "Soul|Miasma Immunity",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "xvpdxjj",
+   "key": "Soul|Polemokinesis",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {
+    "13": 1,
+    "14": 1,
+    "15": 1
+   },
+   "c": {},
+   "on": true,
+   "adv": {
+    "t": {
+     "Minor": {
+      "roll": false,
+      "hp": false,
+      "sen": false
+     },
+     "Moderate": {
+      "roll": false,
+      "hp": false,
+      "sen": false
+     },
+     "Major": {
+      "roll": false,
+      "hp": false,
+      "sen": false
+     },
+     "Monumental": {
+      "roll": true,
+      "hp": true,
+      "sen": true
+     },
+     "Magnificent": {
+      "roll": false,
+      "hp": false,
+      "sen": false
+     }
+    }
+   }
+  },
+  {
+   "id": "dhzdye3",
+   "key": "Soul|Battle Dancer",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "nw2mlk8",
+   "key": "Soul|Mana Barrier",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {
+    "0": 1,
+    "8": 1
+   },
+   "c": {},
+   "on": true,
+   "adv": {
+    "spec": [
+     "Shatter Resistant",
+     "Barrier Burst"
+    ],
+    "burst": {
+     "viol": 0
+    }
+   }
+  }
+ ],
+ "traits": [
+  {
+   "id": "fojquzt",
+   "key": "Magic|Fulgur: Pure",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "qw0xp7y",
+   "key": "Magic|World Flow",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "3g062w4",
+   "key": "Magic|Polarity Charge",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "spbvnf9",
+   "key": "Magic|Static Charge",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "ak4uxz9",
+   "key": "Magic|Lock On",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "iiej1ou",
+   "key": "Magic|Double Cast",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  }
+ ],
+ "items": [
+  {
+   "id": "88twem8",
+   "key": "Item|Weapon User",
+   "tier": 6,
+   "tier2": 2,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true,
+   "eq": false,
+   "qty": 1,
+   "mods": [
+    {
+     "n": "Enhanced Armory",
+     "trait": "Physical|Quick Strike"
+    },
+    {
+     "n": "Material Means",
+     "material": "Exotic"
+    }
+   ],
+   "label": "Electrostaff",
+   "dropped": true
+  },
+  {
+   "id": "yr02uqq",
+   "key": "Item|Weapon User",
+   "tier": 6,
+   "tier2": 5,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true,
+   "eq": false,
+   "qty": 1,
+   "mods": [
+    {
+     "n": "Material Means",
+     "material": "Exotic"
+    }
+   ],
+   "label": "Electrolaser Pistol",
+   "dropped": true
+  }
+ ],
+ "clothes": [
+  {
+   "id": "k373vqy",
+   "name": "Boxer Briefs",
+   "layer": "Underwear",
+   "style": "",
+   "w": 0,
+   "parts": {
+    "Hips": {
+     "cd": 6,
+     "max": 6
+    },
+    "Genitalia": {
+     "cd": 8,
+     "max": 8
+    },
+    "Ass": {
+     "cd": 8,
+     "max": 8
+    },
+    "R Upper Leg": {
+     "cd": 4,
+     "max": 4
+    },
+    "L Upper Leg": {
+     "cd": 4,
+     "max": 4
+    }
+   },
+   "eq": true,
+   "desc": "Blends the length of Boxers with the support of Briefs.",
+   "mods": []
+  },
+  {
+   "id": "5w3eegp",
+   "name": "Sports Bra",
+   "layer": "Underwear",
+   "style": "",
+   "w": 0,
+   "parts": {
+    "Shoulders": {
+     "cd": 6,
+     "max": 6
+    },
+    "Chest": {
+     "cd": 4,
+     "max": 4
+    }
+   },
+   "eq": true,
+   "desc": "Prevents excessive bouncing and keeps a firm hold of Breasts.",
+   "mods": []
+  },
+  {
+   "id": "h4uqdjk",
+   "name": "Long Sleeved Crop Top",
+   "layer": "Outerwear",
+   "style": "",
+   "w": 0,
+   "parts": {
+    "Shoulders": {
+     "cd": 10,
+     "max": 10
+    },
+    "R Upper Arm": {
+     "cd": 4,
+     "max": 4
+    },
+    "L Upper Arm": {
+     "cd": 4,
+     "max": 4
+    },
+    "R Lower Arm": {
+     "cd": 4,
+     "max": 4
+    },
+    "L Lower Arm": {
+     "cd": 4,
+     "max": 4
+    },
+    "Chest": {
+     "cd": 14,
+     "max": 14
+    }
+   },
+   "eq": true,
+   "desc": "Wear this when you want to keep your Arms from getting cold, but still willing to sacrifice some warmth in exchange for showing off your cute tummy. Off-Shoulder Crop Top [ Without Lower Arm] | Total Max CD: 20/20 [ With Lower Arm ] | Total Max CD: 28/28 Protects: - Upper Arm | CD: 4/4",
+   "mods": []
+  },
+  {
+   "id": "hrb7qtg",
+   "name": "Cropped Jacket",
+   "layer": "Overwear",
+   "style": "",
+   "w": 0,
+   "parts": {
+    "Shoulders": {
+     "cd": 10,
+     "max": 10
+    },
+    "R Upper Arm": {
+     "cd": 8,
+     "max": 8
+    },
+    "L Upper Arm": {
+     "cd": 8,
+     "max": 8
+    },
+    "R Lower Arm": {
+     "cd": 8,
+     "max": 8
+    },
+    "L Lower Arm": {
+     "cd": 8,
+     "max": 8
+    },
+    "Chest": {
+     "cd": 8,
+     "max": 8
+    }
+   },
+   "eq": true,
+   "desc": "A Jacket with a hemline that sits above the waist. The design sacrifices some of its protection for the sake of looking chic.",
+   "mods": []
+  },
+  {
+   "id": "pgk6j18",
+   "name": "Booty Shorts",
+   "layer": "Outerwear",
+   "w": 0,
+   "parts": {
+    "Hips": {
+     "cd": 10,
+     "max": 10
+    },
+    "Genitalia": {
+     "cd": 6,
+     "max": 6
+    },
+    "Ass": {
+     "cd": 4,
+     "max": 4
+    }
+   },
+   "eq": true,
+   "desc": "Short to the point your cheeks are showing.",
+   "mods": []
+  }
+ ],
+ "bc": [],
+ "favored": "",
+ "ejac": {
+  "delays": 0,
+  "consec": 0,
+  "refractory": 0,
+  "bonus": 0
+ },
+ "preg": {
+  "stage": 0,
+  "mode": "Fast",
+  "turn": 0
+ },
+ "orgasms": 25,
+ "log": [],
+ "prompts": [],
+ "roll": {
+  "type": "ATT",
+  "override": false,
+  "ovr": 100,
+  "corr": 0,
+  "sit": 0,
+  "target": "",
+  "part": "Left Leg",
+  "weapon": "",
+  "zone": "P",
+  "src": "Violate",
+  "cloth": 0,
+  "ppMult": 1,
+  "sovr": false,
+  "sovrD": 100,
+  "sit2": 0,
+  "autoPP": true,
+  "autoMM": false,
+  "autoDmg": true,
+  "autoTemp": false,
+  "lastC": {
+   "total": 1,
+   "calc": "d100 → 2  ×1 = 2\n-3 modifiers \n= 1  (clamped 1–100)\nTop 20%? no (≥81)  · Bottom 20% · 12 dmg (BPD 12 + EPD 0) ×1 · −1 AP · sent to Orc Bruiser",
+   "summary": "Ion — Attack with Left Leg vs Orc Bruiser (Main Body)\nDice: d100 → 2\nFlat modifiers: -3 (Magical Girl Transformation: Magical Girl State +5; Petite -2; Side Step · III -8; Assertive +2)\nMultipliers: none\nResult: 1 · Bottom 20% · 12 damage"
+  },
+  "lastS": {
+   "total": 26,
+   "calc": "d50 → 18  +8 SEN = 26\nGeneral chart : Loud Moaning —  · Neutral Actions disabled 1 turn\nPP:   30 (Pussy band 26–50) ×2 PP mods ×2 Pussy stage 3 = +120\nMana: −40 (×2)   Damage: 12\nApplied: PP 150→270 · Main Body −12 HP",
+   "zone": "P",
+   "summary": "Ion — Sensitivity Roll · Pussy (from Orc Ravager)\nDice: d50 → 18\nFlat modifiers: +8 (Intellectualist +4; Polemokinesis · Monumental (Sensitivity) +4)\nMultipliers: none\nResult: 26 · General chart: Loud Moaning · +120 PP · −40 Mana · 12 damage"
+  },
+  "vs": "7weuzeu",
+  "vsPart": "Main Body",
+  "vsZone": "P",
+  "vsGroup": "",
+  "whirl": false,
+  "vsAim": "body",
+  "vsCloth": "",
+  "vsClothPart": "",
+  "vsWhole": false
+ },
+ "ui": {
+  "open": {
+   "s1": false,
+   "s2": true,
+   "s3": true,
+   "s4": false,
+   "s5": true,
+   "s6": true,
+   "s7": true,
+   "s8": false,
+   "s9": false,
+   "s5a": false,
+   "s0": false
+  },
+  "traitTab": "Physical",
+  "charBook": "Body",
+  "theme": "dark",
+  "pick_chars": {
+   "book": "Soul",
+   "group": "Idios Kosmos",
+   "q": "",
+   "sel": "Soul|Magical Girl Transformation"
+  },
+  "pick_traits_Physical": {
+   "book": "Physical",
+   "group": "Defense",
+   "q": "",
+   "sel": "Physical|Regeneration"
+  },
+  "pick_items": {
+   "book": "Item",
+   "group": "Utility · High Tech",
+   "q": "",
+   "sel": "Item|Augmented Reality Visor"
+  },
+  "pick_bc": {
+   "kind": "Curse",
+   "sel": "Curse|Animalistic",
+   "str": 50,
+   "loc": "Stomach"
+  },
+  "logOpen": true,
+  "clothOpen": false,
+  "pick_traits_BlessingCurseTraits": {
+   "book": "BCTrait",
+   "group": "Blessing Traits · General",
+   "q": "",
+   "sel": "BCTrait|Truly Heavenly"
+  },
+  "pick_traits_Magic": {
+   "book": "Magic",
+   "group": "Manakinesis · Spell Manipulation",
+   "q": "",
+   "sel": "Magic|Double Cast"
+  },
+  "cc": {
+   "s3:Clothing Durability": false,
+   "s3:Dice Sizes (automatic)": false,
+   "s3:Damage": false,
+   "s5:Add Characteristic": false,
+   "s4:Body Part Pleasure Table": false,
+   "s4:Sensitivity Chart Reference": false,
+   "s7:Clothing": false,
+   "s7:Modifications#7": false,
+   "s3:Mana Meter": false,
+   "s3:Mana Recovery": false,
+   "s3:Body Parts: HP & Binding": false,
+   "s1:Identity": false,
+   "s1:Level & Experience": false,
+   "s1:Level-Up Bonuses & Sacrifice Exchanges": false,
+   "s2:Combat Roll": false,
+   "s2:Sensitivity Roll": false,
+   "s3:Style Points": false,
+   "s3:Action Points": false,
+   "s3:Trait Points": true,
+   "s3:Weight": false,
+   "s3:Corruption": false,
+   "s3:Pleasure": false,
+   "s3:Penetration": false,
+   "s3:Status & Temporary Effects": false,
+   "s3:Roll Modifiers": false,
+   "s3:Sensitivity Modifiers": false,
+   "s4:Sensitivity Roll Buffs & Debuffs": false,
+   "s4:Pregnancy": false,
+   "s5:Base Stats (manual entry)": false,
+   "s6:Add Magic Trait": false,
+   "s7:Creation budget": false,
+   "s7:Weight": false,
+   "s7:Item Mana pool": false,
+   "s7:Equipped": false,
+   "s7:Modifications": false,
+   "s7:Modifications#2": false,
+   "s7:Modifications#3": false,
+   "s7:Modifications#4": false,
+   "s7:Modifications#5": false,
+   "s7:Items": false,
+   "s7:Modifications#6": false,
+   "s8:Add Blessing or Curse": false,
+   "s8:Favored Curses (wish-list)": false,
+   "s5a:Cybernetics": false,
+   "s5a:Polemokinesis": false,
+   "s5a:Mana Barrier": false,
+   "s6:Add Physical Trait": false,
+   "x:Transformation": false,
+   "s0:Group 1": false,
+   "s0:Move Ion": false,
+   "s1:Enemy Category": false,
+   "s1:Enemy Horde": false,
+   "s4:Ejaculation Tracker": false
+  },
+  "dashHit": "3|R Upper Arm",
+  "addTab": "cloth",
+  "clothPick": 66,
+  "cyc_Head": true,
+  "cyc_Arms & Legs": true,
+  "cyc_Main Body": true,
+  "cyc_Chest & Genitals": true,
+  "cyc_Non-Human": true,
+  "cyAll": false,
+  "cyc_Multi": true,
+  "pePick": {
+   "sub": "Restraints",
+   "key": "Item|Zip Tie",
+   "part": "Left Arm"
+  },
+  "grBPD": 0,
+  "lastHit": "Boxer Briefs (Hips): CD 6→0 (destroyed, next layer exposed) · Boxer Briefs (Genitalia): CD 8→0 (destroyed, next layer exposed) · Boxer Briefs (Ass): CD 8→0 (destroyed, next layer exposed)"
+ },
+ "simpleCloth": false,
+ "simple": {},
+ "boundStr": {},
+ "peApplied": [],
+ "uid": "r97yzk6",
+ "incoming": [],
+ "forms": {
+  "active": "jd2pvjh",
+  "list": [
+   {
+    "id": "jd2pvjh",
+    "name": "Magical Girl"
+   }
+  ],
+  "snap": {
+   "base": {
+    "hpMax": {
+     "Head": 10,
+     "Left Arm": 10,
+     "Right Arm": 10,
+     "Left Leg": 15,
+     "Right Leg": 15
+    },
+    "chars": [
+     {
+      "id": "ldgkjih",
+      "key": "Body|Athletic",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "cxn4y3h",
+      "key": "Body|Magically Trained",
+      "tier": 2,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "r8ocdis",
+      "key": "Body|Petite",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "botgbhv",
+      "key": "Body|Side Step",
+      "tier": 2,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "19bytkm",
+      "key": "Body|Lost In The Crowd",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "p4c2btl",
+      "key": "Body|Intellectualist",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "fpqeijd",
+      "key": "Body|Emotional Intelligence",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "t3svsg4",
+      "key": "Body|Don’t Think, Feel",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "68jxtot",
+      "key": "Body|Motionless Casting",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "aoi9251",
+      "key": "Body|Modulated",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "b24i0mw",
+      "key": "Body|Assertive",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "pivj0vv",
+      "key": "Body|Hip Length",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "10aqbyo",
+      "key": "Body|Mana Porosity",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "f9spys3",
+      "key": "Body|Prehensile Ponytail",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "rqgxul1",
+      "key": "Body|Gray",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "wm942qc",
+      "key": "Body|Through The Veil",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "ew9ndbx",
+      "key": "Body|Bow",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "6lsubxq",
+      "key": "Body|Gritted Defiance",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {
+       "Oral Struggle vs Stage 1 (×2)": true
+      },
+      "on": true
+     },
+     {
+      "id": "6mpopqc",
+      "key": "Body|Head Held High",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "lbx1bvj",
+      "key": "Body|Itty Bitty Tits",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "bguile9",
+      "key": "Body|No Bindings Necessary",
+      "tier": 2,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "di42r03",
+      "key": "Body|Concentrated Mana Milk",
+      "tier": 2,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "6vdlqwt",
+      "key": "Body|Protruding Gumballs",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "rq8qup3",
+      "key": "Body|Eager",
+      "tier": 2,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "b1q2aj6",
+      "key": "Body|Swollen",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "2iqvubi",
+      "key": "Body|Begging For Attention",
+      "tier": 2,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "ejb9a3l",
+      "key": "Body|Tiny Tushie",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "6an6003",
+      "key": "Body|Mana Stuffed",
+      "tier": 2,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "c7pt28j",
+      "key": "Body|Swift Form",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "l7wfx7a",
+      "key": "Soul|Prodigious Spellslinger",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "zq733fs",
+      "key": "Soul|Elemental Affinity",
+      "tier": 1,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "vdtu06i",
+      "key": "Soul|Miasma Immunity",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "03re3kv",
+      "key": "Soul|Polemokinesis",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {
+       "13": 1,
+       "14": 1,
+       "15": 1
+      },
+      "c": {},
+      "on": true,
+      "adv": {
+       "t": {
+        "Minor": {
+         "roll": false,
+         "hp": false,
+         "sen": false
+        },
+        "Moderate": {
+         "roll": false,
+         "hp": false,
+         "sen": false
+        },
+        "Major": {
+         "roll": false,
+         "hp": false,
+         "sen": false
+        },
+        "Monumental": {
+         "roll": true,
+         "hp": true,
+         "sen": true
+        },
+        "Magnificent": {
+         "roll": false,
+         "hp": false,
+         "sen": false
+        }
+       }
+      }
+     },
+     {
+      "id": "mkwdv2h",
+      "key": "Soul|Battle Dancer",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "f14j0wa",
+      "key": "Soul|Mana Barrier",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {
+       "0": 1,
+       "8": 1
+      },
+      "c": {},
+      "on": true,
+      "adv": {
+       "spec": [
+        "Shatter Resistant",
+        "Barrier Burst"
+       ],
+       "burst": {
+        "viol": 0
+       }
+      }
+     }
+    ],
+    "traits": [
+     {
+      "id": "49vt5e4",
+      "key": "Magic|Fulgur: Pure",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "hpbndfx",
+      "key": "Magic|World Flow",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "ua8ogbx",
+      "key": "Magic|Polarity Charge",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "0pxrvq4",
+      "key": "Magic|Static Charge",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "664o18o",
+      "key": "Magic|Lock On",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     },
+     {
+      "id": "u60jtg5",
+      "key": "Magic|Double Cast",
+      "tier": 0,
+      "tier2": 0,
+      "v": 0,
+      "k": {},
+      "c": {},
+      "on": true
+     }
+    ],
+    "bc": [],
+    "items": [],
+    "clothes": []
+   }
+  },
+  "disableTraits": true
+ }
+}

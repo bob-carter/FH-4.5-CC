@@ -1,0 +1,119 @@
+// ======================= AUTOMATION SETTINGS =======================
+// Global switches (saved with the browser data, not per character) for every place the sheet changes values on its own.
+const AUTO_INFO=[
+  ["Rolls",[["spellMana","Spells cost Mana","Combat Spells, Magic Trait Spells and Charge deduct their Mana cost (or the chosen alternative payment)."],
+    ["actAP","Actions spend AP","Offensive rolls and Spells spend AP: 1, AOE Spells 2, Omni Spells 4, Whirlwind Dance 2."],
+    ["barrierMana","Mana Barrier costs Mana","A Barrier roll deducts the rolled amount."],
+    ["askLanded","Ask whether a roll landed (single sheet)","When an Offensive Roll or Spell has no target on another sheet, ask whether it hit, so on-hit Traits (Mana Drip, Life Drain, Tension Relief, Weapon Mastery, Double Cast, Stylish Finisher…) can apply."],
+    ["elemStatus","Elemental Status Effects","A top-20% Elemental-imbued roll that lands on the right body part inflicts the Elemental's Status Effect, unless a Resistance Roll against the roll prevents it."],
+    ["curseFollow","Offer a Curse Roll after a top-20% hit","After an Attack, Lewd or Violate Roll in the top 20% lands, offer the follow-up Curse Roll."],
+    ["dmgRules","Automatic damage rules","Armor Piercing Blow ×2, Overcharged ×1.5 and other damage changes from Traits."]]],
+  ["Sensitivity Rolls",[["sensPP","PP gain","Sensitivity results add PP."],["sensMana","Mana loss","Sensitivity results, squirting and ejaculation remove Mana."],
+    ["sensDmg","Main Body damage","Sensitivity results damage the Main Body."],["sensTemp","Temporary penalties","Sensitivity results add their temporary roll penalties."]]],
+  ["End Turn",[["turnAP","AP resets","AP refills to the maximum."],["turnMR","Mana Recovery","MR is added (or drained by Mana Burn)."],
+    ["turnTimers","Effect timers count down","Status and temporary effect durations go down by 1 and expire."],["turnOther","Other counters","Refractory period, pregnancy and Mana Aura upkeep advance."]]],
+  ["Incoming rolls",[["recvMods","Damage adjustments","Damage Received, Damage Negation, Godly and cybernetic halving are applied when a hit is accepted."],
+    ["counterAuto","Counter Dodge hits automatically","Undodgeable Counter Dodge rolls are applied to the target without a prompt."],
+    ["openOnIncoming","Open the Actions and Reactions","The Actions and Reactions opens when a roll arrives."]]],
+  ["Abilities & items",[["abilityCost","Abilities spend their cost","Using an ability in the Abilities panel deducts its AP / SP / PP / Mana / HP and tracks once-per-turn use."],
+    ["equipAP","Equipping costs AP in battle","Equipping or unequipping an item costs 1 AP and clothing 2 AP during a battle (Quick Draw and Swift Withdraw reduce items, Quick Change reduces clothing, Quick Retrieval makes picking up free)."]]],
+  ["Spells & effects",[["sustainUpkeep","Sustained Spell upkeep","Each Sustained Spell's Mana cost is paid at the start of every turn; it is cancelled when the caster can't pay."],
+    ["sustainBreak","Sustained Spells break","A caster's Sustained Spells end on an Orgasm, Forced Ejaculation, a new Status Effect or a body part at 0 HP."],
+    ["fxTicks","Per-turn effects","Slow Heal, Soothing Aura and Auto-Revive act at the start of every turn."]]],
+  ["Trait automation",[["regTurnStart","Start-of-turn Trait effects","What Traits, Characteristics, Blessings and Curses do at the start of a turn (Regeneration, Ataraxia, Radiance, Chained …). A single entry can be set to “by hand” on its row instead."],
+    ["regOnHit","On-hit Trait effects","What entries do when a roll lands, deals damage, is defended or misses (Life Drain, Mana Drip, Exotic Meat, Immortal …), including damage changes."],
+    ["regAuras","Other characters' auras","Effects other characters' entries put on this one (Reverse Flow, Intimidation, Mana Void, Protector …)."],
+    ["regPrompts","Trait pop-up questions","Questions entries raise on their own (Cleave, Cracked, Reroute …). Off: the question is written to the log instead."]]],
+  ["Sheet",[["lockSweep","Clean up locked Characteristics","After Genitals or a Main change, offer to remove Characteristics that no longer qualify."]]]
+];
+const AUTO={}; AUTO_INFO.forEach(([,L])=>L.forEach(([k])=>AUTO[k]=true));
+const auto=k=>AUTO[k]!==false;
+function openAutoSettings(){ $("#modal").innerHTML=`<div class="box autoset" style="max-width:640px"><h3 style="margin-top:0">Automation settings</h3><p class="small muted">Turn off anything you'd rather track by hand. These apply to every character in this browser.</p>
+  ${AUTO_INFO.map(([g,L])=>`<h4 style="margin:12px 0 4px">${esc(g)}</h4>${L.map(([k,l,d])=>`<label class="autorow"><input type="checkbox" data-a="autoSet" data-ev="change" data-k="${k}" ${auto(k)?"checked":""}><span><b>${esc(l)}</b><br><span class="small muted">${esc(d)}</span></span></label>`).join("")}`).join("")}
+  <div class="flex" style="margin-top:14px"><button class="sm" data-a="autoAll" data-v="1">Turn all on</button><button class="sm" data-a="autoAll" data-v="0">Turn all off</button><button class="primary" data-a="closeModal" style="margin-left:auto">Done</button></div></div>`; $("#modal").hidden=false; }
+
+// ======================= MANA PAYMENT & SPELL COSTS =======================
+// Cast By Style / Cast From Lewd / Cast From Body let a character pay Mana costs with SP, PP or HP (Spells then roll d100).
+const PAY_SRC={SP:"Cast By Style",PP:"Cast From Lewd",HP:"Cast From Body",EROS:"Erotic Casting",ID:"Cast By Material"};
+const payWith=()=>{ const p=ST.ui.payWith; return p&&PAY_SRC[p]&&hasName(ST,PAY_SRC[p])?p:"MM"; };
+const altPay=()=>payWith()!=="MM";
+function canPay(c){ const p=payWith(); if(p==="EROS") return ST.cur.pp+c<=C.ppMax; if(p==="ID") return ST.items.filter(o=>o.eq).reduce((a,o)=>a+(o.od|0),0)>=c; return p==="MM"?(ST.cur.mm>=c||loanCover(c)):p==="SP"?ST.cur.sp>=c:p==="PP"?true:C.hpOf("Main Body")>c; }
+function payMana(c){ const p=payWith(); if(p==="EROS"){ ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+c); const t=ST.roll.type.startsWith("SPELL:")?ST.roll.type.slice(6):curTraitSpell()?tsTier(curTraitSpell()):"Minor"; const R=ST.roll, keep={sovr:R.sovr,sovrD:R.sovrD}; R.sovr=true; R.sovrD=[10,25,50,75,100][Math.max(0,TIERS5.indexOf(t))]; log("Erotic Casting","+"+c+" PP instead of Mana · "+sensAs(ST,"NE",0,"Erotic Casting")); Object.assign(R,keep); return; }
+  if(p==="ID"){ let left=c; ST.items.filter(o=>o.eq&&(o.od|0)>0).forEach(o=>{ const n=Math.min(left,o.od); o.od-=n; left-=n; }); log("Cast By Material",(c-left)+" ID spent from equipped items"); return; }
+  if(p==="MM") ST.cur.mm=Math.max(0,ST.cur.mm-c); else if(p==="SP") ST.cur.sp=Math.max(0,ST.cur.sp-c); else if(p==="PP") ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+c); else ST.hp["Main Body"]=Math.max(0,C.hpOf("Main Body")-c); }
+// Utility Mage halves Spells and Mana Barrier; Motionless Casting triples and Incantation halves the next Spell
+function manaAdj(c,spell){ if(spell&&ST.cur.freeMana) return 0; if(regRule(ST,"halfMana")) c=fl(c/2); if(spell&&ST.cur.motionless) c*=3; if(spell&&ST.cur.incant) c=fl(c/2); if(spell&&ST.cur.fatigue) c*=2; return c; }
+// AP for an action: Spells 1 / AOE 2 / Omni 4 (Boom Expert 1, Omni-Directional 3), Whirlwind Dance 2; Motionless Casting / Incantation 0; Showboasting −1
+function apCostOf(spell,ts){ let w=rollMode()==="whirl"?2:1; if(ts&&!ts.key&&ST.roll.selCast&&regRule(ST,"selectiveCasting")&&tsType(ts)==="Omni"&&!regBoost(ST,"selectiveFree")) w++;
+  if(fxFlag(ST,"apX")) w*=2;
+  if(spell||ts){ const tp=ts?tsType(ts):(ST.roll.spType||"Single"); if(tp==="AOE") w=regRule(ST,"boomExpert")?1:2; if(tp==="Omni") w=regRule(ST,"omniDirectional")?(regBoost(ST,"omniCheap")?2:3):4; if(ST.cur.motionless||ST.cur.incant) w=0; }
+  if(ST.cur.discount){ w=Math.max(0,w-ST.cur.discount); } return w; }
+function clearSpellFlags(){ delete ST.cur.motionless; delete ST.cur.incant; delete ST.cur.fatigue; delete ST.cur.freeMana; }
+
+// ======================= ABILITIES PANEL =======================
+// Every owned Active entry that isn't a roll option gets a Use button. Known abilities apply their effect; the others spend
+// their AP cost, track once-per-turn / once-per-battle use and log a reminder.
+const TIER_PURGE={Minor:40,Moderate:80,Major:120,Monumental:160,Magnificent:200};
+const nearAllies=()=>TABS.filter(t=>t!==ST&&rangeBetween(ST,t)==="Near"&&isAlly(t,ST));
+const nearOpps=()=>TABS.filter(t=>t!==ST&&rangeBetween(ST,t)==="Near"&&!isAlly(t,ST));
+const allies=()=>TABS.filter(t=>t!==ST&&isAlly(t,ST));
+const inBattle=()=>!!ST.cur.inBattle;
+const heldDown=()=>Object.values(ST.bound||{}).some(Boolean)||Object.values(ST.pen||{}).some(v=>v>0);
+const pickTab=(list,label)=>list.length?sel("",list.map(t=>[TAB_ID(t),tabName(t)]),"",'class="abil-in" data-in="t" style="width:auto" title="'+esc(label)+'"'):`<span class="tiny muted">no ${esc(label)}</span>`;
+const numIn=(ph,def)=>`<input type="number" class="n s abil-in" data-in="n" placeholder="${ph}" value="${def??""}">`;
+const ABIL={
+  "Repair":{name:"Repair item (rest)",ok:()=>inBattle()?"Only during a rest (outside battle)":"",ui:()=>{ const L=repairable(); return L.length?sel("",L.map(([o,mx])=>[o.id,(o.label||BYKEY[o.key].n)+" "+(o.od??mx)+"/"+mx]),"",'class="abil-in" data-in="w" style="width:auto"'):'<span class="tiny muted">nothing to repair</span>'; },
+    use:i=>{ const o=ST.items.find(x=>x.id===i.w); if(!o) return false; const mx=itemProps(BYKEY[o.key],o).od, cur=o.od??mx; const rep=ST.cur.repaired=ST.cur.repaired||{}; if(rep[o.id]){ note("Already repaired this rest."); return false; }
+      const full=regRule(ST,"properCleaning"); const r=full?mx-cur:rnd(mx); o.od=Math.min(mx,cur+r); rep[o.id]=1; return (o.label||BYKEY[o.key].n)+(full?" fully restored":" d"+mx+" = "+r)+" → "+o.od+"/"+mx; }}
+};
+// abilities that place an effect (effects engine)
+const boundByMe=()=>TABS.filter(t=>t!==ST&&Object.values(t.boundBy||{}).some(b=>b&&b.by===TAB_ID(ST)));
+
+function repairable(){ return ST.items.filter(o=>BYKEY[o.key]).map(o=>[o,itemProps(BYKEY[o.key],o).od]).filter(([o,mx])=>mx&&(o.od??mx)<mx); }
+// entries listed in the panel: known abilities, plus Active entries that aren't rolls (special rolls are in the roll-type list), Spells or handled elsewhere
+const ABIL_SKIP=new Set(["Parry","Counter Dodge",DTF,"Swift Form","Feint","Shake It Off","Cast By Style","Cast From Lewd","Cast From Body"]);
+function abilEntries(){ const seen=new Set(), out=[];
+  for(const [o,e,kind] of ownedEntries(ST)){ if(!e||o.on===false||seen.has(e.n)||ABIL_SKIP.has(e.n)) continue; if(kind==="item") continue;
+    const m=e.meta||""; const known=!!ABIL[e.n]; const generic=/\bActive\b/.test(m)&&!/\bSpell\b|Roll\b/.test(m)&&!SR[e.n]&&(e.b==="Physical"||e.b==="Magic"||e.b==="BCTrait"||e.b==="Body"||e.b==="Soul");
+    if(known||generic){ seen.add(e.n); out.push([e,known?ABIL[e.n]:null,o]); } }
+  return out; }
+function abilCost(e,A){ const c=Object.assign({},A&&A.cost||{}); const m=e.meta||""; if(!A||!A.cost){ const ap=m.match(/(?:Cost: |AP Cost: )(\d+) AP/i); if(ap) c.AP=+ap[1]; } return c; }
+const abilOnce=(e,A)=>A&&A.once||(/Once Per Battle/i.test(e.meta||"")?"battle":/Once Per Turn/i.test(e.meta||"")?"turn":"");
+function abilUsed(e,A){ const u=(ST.cur.abilUsed||{})[e.n], o=abilOnce(e,A); return !!u&&(o==="battle"||(o==="turn"&&u===ST.cur.turn)); }
+// hover tip (the sheet's data-tip; title tooltips aren't used): the rule text, then what Use does on the sheet.
+// An entry without its own ability whose effect is a situational toggle (Flex) points at that toggle.
+function abilToggle(e,o){ return o?(entryConds(e,o,regRule(ST,"dwUpgrades"))[0]||[])[0]||"":""; }
+function abilTip(e,A,c,tg){ const x=((e.d?e.d+"\n":"")+(e.x||"")).replace(/\s+/g," ").trim(); const rule=x.length>700?x.slice(0,700)+"…":x;
+  const spend=auto("abilityCost")&&Object.keys(c).length?" Spends "+Object.entries(c).map(([k,v])=>v+" "+k).join(" + ")+".":"";
+  const use=A?(A.toggle?"Use switches it on or off; the sheet applies the effect while it's on.":"Use applies the effect on the sheet."):tg?`Use spends the cost. For the effect, turn on the ${e.n} toggle (“${tg}”) in Situational toggles.`:"Use only logs it: the sheet doesn't apply this effect, so apply it by hand.";
+  return tip(`<h5>${esc(A&&A.name||e.n)}</h5>${rule?`<div style="max-width:340px">${esc(rule)}</div>`:""}<div class="tiny" style="max-width:340px;margin-top:6px">${esc(use+spend)}</div>${implOf(e)?`<div class="tiny warnline" style="max-width:340px;margin-top:4px">⚠ ${esc(implText(e))}</div>`:""}`); }
+function abilRow(e,A,o){ const c=abilCost(e,A), once=abilOnce(e,A), used=abilUsed(e,A), why=A&&A.ok?A.ok():""; const on=A&&A.toggle&&A.toggle(); const tg=A?"":abilToggle(e,o);
+  const costTxt=Object.entries(c).map(([k,v])=>v+" "+k).join(" + ")||(e.meta.match(/Cost: ([^|]+)/i)||[])[1]||"";
+  return `<div class="abil flex small" data-n="${esc(e.n)}"><b class="abil-n" data-tip="${abilTip(e,A,c,tg)}">${esc(A&&A.name||e.n)}</b>${implChip(e,1)}${costTxt?`<span class="chip">${esc(costTxt.trim())}</span>`:""}${once?`<span class="chip">once per ${once}</span>`:""}${A&&A.ui?A.ui():""}<button class="sm ${on?"primary":"alt"}" data-a="useAbil" data-n="${esc(e.n)}" ${used||why?"disabled":""} title="${esc(why||(used?"Already used":""))}">${on?"On":used?"Used":"Use"}</button>${why?`<span class="tiny muted">${esc(why)}</span>`:""}${!A?`<span class="tiny muted">${tg?"effect: its toggle":"apply by hand"}</span>`:""}</div>`; }
+// Abilities and Situational toggles: two cards side by side (one column on narrow screens)
+function abilitiesHTML(){ const L=abilEntries(), T=activeToggleRows(); if(!L.length&&!T.length) return "";
+  const ab=L.length?`<div class="card abilities" data-j="abil"><h4>Abilities <span class="r tiny muted">${auto("abilityCost")?"costs spent automatically":"costs not spent (Automation)"}</span></h4>${L.map(([e,A,o])=>abilRow(e,A,o)).join("")}</div>`:"";
+  const tg=T.length?`<div class="card abilities"><h4>Situational toggles <span class="r tiny muted">same as on the entry cards</span></h4>${T.join("")}</div>`:"";
+  return `<div class="grid g2 abilgrid">${ab}${tg}</div>`; }
+function useAbility(n,inputs){ const row=abilEntries().find(([e])=>e.n===n); if(!row) return; const [e,A]=row; if(abilUsed(e,A)) return;
+  const why=A&&A.ok?A.ok():""; if(why){ note(why); return; }
+  const c=abilCost(e,A); if(auto("abilityCost")){ if((c.AP|0)>ST.cur.ap){ note(e.n+" needs "+c.AP+" AP."); return; } if((c.SP|0)>ST.cur.sp){ note(e.n+" needs "+c.SP+" SP."); return; } if((c.MM|0)>ST.cur.mm){ note(e.n+" needs "+c.MM+" Mana."); return; } }
+  const res=A&&A.use?A.use(inputs||{}):"used (apply the effect from its rule text)"; if(res===false) return; { const at=actionTriggers(e.n); if(at) log("Triggered",at); }
+  if(auto("abilityCost")){ if(c.AP) ST.cur.ap-=c.AP; if(c.SP) ST.cur.sp-=c.SP; if(c.MM) ST.cur.mm-=c.MM; if(c.PP) ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+c.PP); }
+  if(abilOnce(e,A)) (ST.cur.abilUsed=ST.cur.abilUsed||{})[e.n]=ST.cur.turn;
+  log(A&&A.name||e.n,res+(auto("abilityCost")&&Object.keys(c).length?" · −"+Object.entries(c).map(([k,v])=>v+" "+k).join(", "):""));
+  commit(); }
+
+// ======================= NEUTRAL SPELL EFFECTS =======================
+// Effects applied to the chosen target (or the caster) when a Neutral-Action Magic Trait Spell is cast.
+const NEG_TEMP=t=>t.mods&&Object.values(t.mods).some(v=>+v<0);
+const SPELL_FX={};
+function spellFx(ts){ const f=SPELL_FX[ts.name]; if(!f) return ""; const t=(ST.roll.vs&&tabOf(ST.roll.vs))||ST; return " · "+f(t,tsTier(ts)); }
+
+const ABIL_ACT={
+  useAbil(el){ const row=el.closest(".abil"); const inp={}; row.querySelectorAll(".abil-in").forEach(x=>inp[x.dataset.in]=x.value); useAbility(el.dataset.n,inp); },
+  autoOpen(){ openAutoSettings(); },
+  autoSet(el){ AUTO[el.dataset.k]=el.checked; persist(); render(); },
+  autoAll(el){ const v=el.dataset.v==="1"; for(const k in AUTO) AUTO[k]=v; persist(); render(); openAutoSettings(); },
+  shakeOff(el){ const i=+el.dataset.i, s=ST.status[i]; if(!s) return; if(auto("abilityCost")){ if(ST.cur.ap<2){ note("Shake It Off needs 2 AP."); return; } ST.cur.ap-=2; } ST.status.splice(i,1); log("Shake It Off",s.name+" removed"+(auto("abilityCost")?" · −2 AP":"")); commit(); }
+};

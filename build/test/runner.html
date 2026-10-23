@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sheet Test Runner</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1f;--muted:#6b6b70;--line:#dedbd4;--ok:#2f7d4f;--bad:#b3261e;--warn:#9a6700;--acc:#5b4bb7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17171a;--card:#202024;--ink:#ececf0;--muted:#a0a0a8;--line:#34343a;--ok:#5cc28a;--bad:#ff7a70;--warn:#e0b050;--acc:#9d8cff}}
+:root[data-theme="dark"]{--bg:#17171a;--card:#202024;--ink:#ececf0;--muted:#a0a0a8;--line:#34343a;--ok:#5cc28a;--bad:#ff7a70;--warn:#e0b050;--acc:#9d8cff}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0 0 4px} .muted{color:var(--muted)} .small{font-size:12.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.primary{background:var(--acc);border-color:var(--acc);color:#fff} button:disabled{opacity:.5;cursor:default}
+input{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-width:0;flex:1 1 220px}
+.ok{color:var(--ok)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+progress{width:100%;height:10px}
+table{border-collapse:collapse;width:100%} td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top;font-size:12.5px}
+.tw{overflow-x:auto;max-height:520px;overflow-y:auto}
+code,pre{font:12px/1.4 ui-monospace,Consolas,monospace} pre{white-space:pre-wrap;word-break:break-word;margin:0}
+iframe{width:10px;height:10px;border:0;position:absolute;left:-9999px}
+</style></head><body><main>
+<h1>Sheet Test Runner</h1>
+<div class="small muted" id="ver">Loading…</div>
+
+<div class="card">
+  <div class="row">
+    <button class="primary" id="runAll">Run all and compare</button>
+    <button id="record">Record golden snapshots</button>
+    <input id="filter" placeholder="Only scenarios containing… (e.g. Curse: or setup:)"><input id="why" placeholder="Why re-record these? (needed with a filter)">
+  </div>
+  <div class="small muted" style="margin-top:6px">Compares every scenario with <code>golden.json</code>. Recording everything replaces it and saves the current build as <code>baseline.html</code> for Inspect; recording with a filter only replaces those scenarios, keeps the baseline, and stores the reason in golden.json.</div>
+  <progress id="prog" value="0" max="1" style="margin-top:10px"></progress>
+  <div id="status" class="small" style="margin-top:4px"></div>
+</div>
+
+<div class="card"><div id="summary" class="small muted">No run yet.</div><div class="tw" style="margin-top:8px"><table><thead><tr><th>Scenario</th><th>First difference</th><th>What changed</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></div>
+
+<div class="card">
+  <div class="row"><input id="inspectId" placeholder="Scenario id, e.g. Physical Trait:Relentless|H"><button id="inspect">Inspect against baseline</button><button id="tables">Compare tables with baseline</button><button id="inter">Run interaction scripts</button><button id="rules">Check the rules</button></div>
+  <div id="detail" class="small" style="margin-top:8px"></div>
+</div>
+<iframe id="appA"></iframe><iframe id="appB"></iframe>
+</main>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let VER=null, HARNESS="";
+async function boot(){ VER=await (await fetch("/build/version.json",{cache:"no-store"})).json(); HARNESS=await (await fetch("/build/test/harness.js",{cache:"no-store"})).text();
+  $("#ver").textContent=VER.name+" v"+VER.version+" · harness ready"; }
+// load a built sheet into a hidden frame and inject the harness
+function load(frame,src){ return new Promise((res,rej)=>{ const f=$(frame); f.onload=()=>{ try{ const d=f.contentDocument, s=d.createElement("script"); s.textContent=HARNESS; d.body.appendChild(s); if(!f.contentWindow.TEST) throw new Error("harness failed to start"); res(f.contentWindow.TEST); }catch(e){ rej(e); } };
+  f.onerror=rej; f.contentWindow&&f.contentWindow.localStorage&&f.contentWindow.localStorage.clear(); f.src=src+"?t="+Date.now(); }); }
+const current=()=>"/"+encodeURIComponent(VER.name)+".html";
+async function runMany(T,ids,onEach){ const out={}; let i=0; const t0=performance.now();
+  for(const id of ids){ out[id]=await T.run(id); i++; if(onEach) onEach(id,i); if(i%25===0){ $("#prog").value=i/ids.length; $("#status").textContent=i+" / "+ids.length+" scenarios · "+((performance.now()-t0)/1000).toFixed(1)+" s"; await new Promise(r=>setTimeout(r)); } }
+  $("#prog").value=1; $("#status").textContent=ids.length+" scenarios in "+((performance.now()-t0)/1000).toFixed(1)+" s"; return out; }
+const filt=ids=>{ const q=$("#filter").value.trim(); return q?ids.filter(id=>id.includes(q)):ids; };
+const busy=on=>["#runAll","#record","#inspect","#tables"].forEach(s=>$(s).disabled=on);
+async function save(name,obj){ const r=await fetch("/__save?name="+name,{method:"POST",body:JSON.stringify(obj)}); if(!r.ok) throw new Error(await r.text()); }
+
+async function record(){ busy(true); try{ const T=await load("#appA",current()); const ids=filt(T.list()); const res=await runMany(T,ids);
+    const crashes=Object.entries(res).filter(([,s])=>s.some(x=>x.step==="crash")).map(([id])=>id);
+    const old=$("#filter").value.trim()?await fetch("/build/test/golden.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null):null;
+    // a filtered re-record keeps the rest, the original recording and its baseline build, and notes what was re-recorded and why
+    const partial=!!$("#filter").value.trim(); let why="";
+    if(partial){ why=$("#why").value.trim(); if(!why){ $("#summary").innerHTML='<span class="warn">Re-recording only some scenarios needs a reason (the box next to the filter).</span>'; busy(false); return; } }
+    const golden=partial&&old?Object.assign({},old,{scenarios:Object.assign({},old.scenarios,res)}):{version:VER.version,recorded:new Date().toISOString(),scenarios:res};
+    if(partial) (golden.rerecorded=golden.rerecorded||[]).push({version:VER.version,date:new Date().toISOString().slice(0,10),filter:$("#filter").value.trim(),scenarios:ids,why});
+    golden.count=Object.keys(golden.scenarios).length;
+    await save("golden.json",golden); if(!partial) await fetch("/__baseline",{method:"POST"});
+    const errs=Object.values(res).reduce((a,s)=>a+s.filter(x=>x.err).length,0);
+    $("#summary").innerHTML=`<b>Recorded ${ids.length} scenarios</b> (${golden.count} in golden.json) from v${esc(VER.version)} · ${errs} steps ended in an error (kept as part of the snapshot)${crashes.length?` · <span class="bad">${crashes.length} crashed</span>`:""}`; window.__last={recorded:ids.length,errs,crashes};
+  }catch(e){ $("#summary").innerHTML=`<span class="bad">${esc(e.stack||e)}</span>`; } busy(false); }
+
+async function runAll(){ busy(true); try{ const golden=await fetch("/build/test/golden.json",{cache:"no-store"}).then(r=>r.ok?r.json():null); if(!golden){ $("#summary").innerHTML='<span class="warn">No golden.json yet: record first.</span>'; busy(false); return; }
+    const T=await load("#appA",current()); const ids=filt(T.list()); const res=await runMany(T,ids); const bad=[], fresh=[];
+    for(const id of ids){ const g=golden.scenarios[id], r=res[id]; if(!g){ fresh.push(id); continue; }
+      const n=Math.max(g.length,r.length); for(let i=0;i<n;i++){ const a=g[i]||{}, b=r[i]||{}; const what=[a.step!==b.step?"steps":"",a.s!==b.s?"state":"",a.l!==b.l?"log":"",(a.err||"")!==(b.err||"")?"error":""].filter(Boolean);
+        if(what.length){ bad.push({id,step:b.step||a.step,i,what,err:b.err||"",was:a.err||""}); break; } } }
+    const gone=filt(Object.keys(golden.scenarios)).filter(id=>!res[id]);
+    $("#summary").innerHTML=`<b class="${bad.length?"bad":"ok"}">${ids.length-bad.length-fresh.length} of ${ids.length} match</b> golden.json (v${esc(golden.version)}, recorded ${esc(golden.recorded.slice(0,16).replace("T"," "))})${bad.length?` · <span class="bad">${bad.length} differ</span>`:""}${fresh.length?` · ${fresh.length} new (not in golden)`:""}${gone.length?` · ${gone.length} missing from this build`:""}`;
+    $("#rows").innerHTML=bad.slice(0,500).map(b=>`<tr><td><code>${esc(b.id)}</code></td><td>${b.i}: ${esc(b.step)}</td><td>${esc(b.what.join(", "))}${b.err||b.was?`<br><span class="muted">${esc(b.was||"—")} → ${esc(b.err||"—")}</span>`:""}</td><td><button data-id="${esc(b.id)}" class="insp">Inspect</button></td></tr>`).join("");
+    document.querySelectorAll(".insp").forEach(x=>x.onclick=()=>{ $("#inspectId").value=x.dataset.id; inspect(); });
+    window.__last={total:ids.length,match:ids.length-bad.length-fresh.length,bad,fresh,gone}; await save("last-run.json",window.__last);
+  }catch(e){ $("#summary").innerHTML=`<span class="bad">${esc(e.stack||e)}</span>`; } busy(false); }
+
+// deep diff of two snapshots: list of [path, before, after]
+function diff(a,b,p,out){ if(out.length>80) return out; if(JSON.stringify(a)===JSON.stringify(b)) return out;
+  if(a&&b&&typeof a==="object"&&typeof b==="object"&&Array.isArray(a)===Array.isArray(b)){ const ks=[...new Set(Object.keys(a).concat(Object.keys(b)))]; ks.forEach(k=>diff(a[k],b[k],p+(Array.isArray(a)?"["+k+"]":"."+k),out)); return out; }
+  out.push([p||"(root)",a,b]); return out; }
+async function inspect(){ const id=$("#inspectId").value.trim(); if(!id) return; busy(true); $("#detail").textContent="Running "+id+"…";
+  try{ const A=await load("#appA","/build/test/baseline.html"), B=await load("#appB",current()); const ra=await A.run(id,true), rb=await B.run(id,true);
+    let h=`<div class="muted">Baseline v${esc(A.version)} vs current v${esc(B.version)}</div>`; let any=false;
+    for(let i=0;i<Math.max(ra.length,rb.length);i++){ const a=ra[i]||{}, b=rb[i]||{}; const ds=diff(a.state,b.state,"",[]), dl=diff(a.log,b.log,"",[]); if(!ds.length&&!dl.length&&(a.err||"")===(b.err||"")) continue; any=true;
+      h+=`<h4 style="margin:10px 0 4px">Step ${i}: ${esc(b.step||a.step)}</h4>${(a.err||b.err)?`<div>Error: ${esc(a.err||"—")} → ${esc(b.err||"—")}</div>`:""}<table>${ds.concat(dl.map(d=>["log"+d[0],d[1],d[2]])).map(([p,x,y])=>`<tr><td><code>${esc(p)}</code></td><td><pre>${esc(JSON.stringify(x))}</pre></td><td><pre>${esc(JSON.stringify(y))}</pre></td></tr>`).join("")}</table>`; }
+    $("#detail").innerHTML=any?h:h+'<div class="ok">No differences.</div>';
+  }catch(e){ $("#detail").innerHTML=`<span class="bad">${esc(e.stack||e)}</span>`; } busy(false); }
+// table fingerprints: every entry of the per-entry tables (key order, values, function source after all wrappers)
+const TABLES=["ABIL","SR","SPELL_FX","FX_DEFS","RX","IMBUE","CURSE","BC_MANUAL","AP_ONLY","ADV","TRAIT_BOOSTS","BOOST_TIER"];
+function fingerprint(win){ const out={}; const ser=(v,d)=>{ if(d>6) return "…"; if(typeof v==="function") return "ƒ "+v.toString(); if(v===null||typeof v!=="object") return v; if(Array.isArray(v)) return v.map(x=>ser(x,d+1)); const o={}; for(const k of Object.keys(v)) o[k]=ser(v[k],d+1); return o; };
+  for(const t of TABLES){ let T=null; try{ T=win.eval(t); }catch(e){ out[t]={missing:1}; continue; } out[t]={order:Object.keys(T),items:Object.fromEntries(Object.keys(T).map(k=>[k,JSON.stringify(ser(T[k],0))]))}; } return out; }
+async function tables(){ busy(true); try{ await load("#appA","/build/test/baseline.html"); await load("#appB",current()); const a=fingerprint($("#appA").contentWindow), b=fingerprint($("#appB").contentWindow); const rows=[];
+    for(const t of TABLES){ const A=a[t], B=b[t]; if(A.missing||B.missing){ if(!(A.missing&&B.missing)) rows.push([t,"","table "+(A.missing?"added":"missing")]); continue; }
+      if(A.order.join("\u0001")!==B.order.join("\u0001")) rows.push([t,"","key order differs"]);
+      new Set(A.order.concat(B.order)).forEach(k=>{ if(!(k in B.items)) rows.push([t,k,"missing"]); else if(!(k in A.items)) rows.push([t,k,"added"]); else if(A.items[k]!==B.items[k]) rows.push([t,k,"differs"]); }); }
+    const n=TABLES.reduce((s,t)=>s+(a[t].order?a[t].order.length:0),0);
+    $("#detail").innerHTML=`<b class="${rows.length?"bad":"ok"}">Tables: ${rows.length?rows.length+" differences":"identical"}</b> <span class="muted">(${n} entries in ${TABLES.length} tables)</span><table>${rows.slice(0,300).map(r=>`<tr><td><code>${esc(r[0])}</code></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</table>`;
+    window.__tables={n,rows}; await save("last-tables.json",window.__tables);
+  }catch(e){ $("#detail").innerHTML=`<span class="bad">${esc(e.stack||e)}</span>`; } busy(false); }
+// interaction scripts (interactions.js) on the baseline and the current build; a script id in the box shows its differences
+async function interactions(){ busy(true); try{ const src=await (await fetch("/build/test/interactions.js",{cache:"no-store"})).text(); const W={}; new Function("window",src)(W); const S=W.INTERACTIONS;
+    const A=await load("#appA","/build/test/baseline.html"), B=await load("#appB",current()); const only=$("#inspectId").value.trim(); let h="", bad=0; const res={};
+    const tbl=L=>"<table>"+L.map(([p,x,y])=>"<tr><td><code>"+esc(p)+"</code></td><td><pre>"+esc(JSON.stringify(x))+"</pre></td><td><pre>"+esc(JSON.stringify(y))+"</pre></td></tr>").join("")+"</table>";
+    for(const [id,fn] of Object.entries(S)){ if(only&&!id.includes(only)) continue; const ra=await A.custom(id,fn.toString(),!!only), rb=await B.custom(id,fn.toString(),!!only);
+      const d=ra.map((a,i)=>{ const b=rb[i]||{}; return a.s===b.s&&a.l===b.l&&(a.err||"")===(b.err||"")?null:[i,a,b]; }).filter(Boolean); const errs=[...new Set(rb.map(x=>x.err).filter(Boolean))];
+      res[id]={steps:rb.length,diff:d.map(([i,a,b])=>(b.step||a.step)+(a.s!==b.s?" state":"")+(a.l!==b.l?" log":"")),errs}; if(d.length||errs.length) bad++;
+      h+="<tr><td>"+esc(id)+"</td><td class='"+(d.length?"bad":"ok")+"'>"+(d.length?esc(res[id].diff.join(", ")):"same")+"</td><td>"+esc(errs.join("; "))+"</td></tr>";
+      if(only) d.forEach(([i,a,b])=>{ h+="<tr><td colspan='3'><h4 style='margin:8px 0 4px'>Step "+i+": "+esc(b.step||a.step)+"</h4>"+tbl(diff(a.state,b.state,"",[]).concat(diff(a.log,b.log,"",[]).map(x=>["log"+x[0],x[1],x[2]])))+"</td></tr>"; }); }
+    $("#detail").innerHTML="<b class='"+(bad?"bad":"ok")+"'>Interaction scripts: "+(bad?bad+" differ or error":"all match the baseline")+"</b> <span class='muted'>(baseline v"+esc(A.version)+" vs current v"+esc(B.version)+"; put a script id in the box to see its differences)</span><table>"+h+"</table>";
+    window.__inter=res; await save("last-interactions.json",res);
+  }catch(e){ $("#detail").innerHTML="<span class='bad'>"+esc(e.stack||e)+"</span>"; } busy(false); }
+$("#inter").onclick=interactions;
+// ruleset checks (rules.js) on the current build: rulebook statements as assertions
+async function rulesCheck(){ busy(true); try{ const src=await (await fetch("/build/test/rules.js",{cache:"no-store"})).text(); const W={}; new Function("window",src)(W);
+    const B=await load("#appB",current()); const r=await B.rules(W.RULES.toString(),W.RULES_ASYNC.toString()); const bad=r.filter(x=>!x.pass);
+    $("#detail").innerHTML="<b class='"+(bad.length?"bad":"ok")+"'>Rules: "+(r.length-bad.length)+" of "+r.length+" checks pass</b> <span class='muted'>(current v"+esc(B.version)+")</span><table>"+r.map(x=>"<tr><td class='"+(x.pass?"ok":"bad")+"'>"+(x.pass?"✓":"✕")+"</td><td><code>"+esc(x.id)+"</code></td><td class='small'>"+esc(x.rule)+(x.pass?"":"<div>expected "+esc(x.expect)+"<br>got "+esc(x.got)+"</div>")+"</td></tr>").join("")+"</table>";
+    window.__rules=r; await save("last-rules.json",r);
+  }catch(e){ $("#detail").innerHTML="<span class='bad'>"+esc(e.stack||e)+"</span>"; } busy(false); }
+$("#rules").onclick=rulesCheck;
+$("#runAll").onclick=runAll; $("#record").onclick=record; $("#inspect").onclick=inspect; $("#tables").onclick=tables;
+boot();
+</script></body></html>

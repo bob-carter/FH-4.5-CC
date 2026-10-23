@@ -1,0 +1,29 @@
+{
+  "_about": "Ruleset check progress (RULESET-CHECK-PLAN.md). One row per checked entry: v = version checked in, verdict = ok | fixed | gap (left as rule text, named in note) | ruling (waiting for the user), note = what was found / changed.",
+  "entries": {
+    "Polarity Charge": {"v":"0.4.19","verdict":"fixed","note":"same Charges can't share a group; dispel / replace / third-target rules; Lead Weight; Airborne grounding; attack dispels"},
+    "Polarity Crash": {"v":"0.4.19","verdict":"ok","note":"damage by distance through chargeAttract"},
+    "Polarity Cushion": {"v":"0.4.19","verdict":"fixed","note":"attracted allies not stuck at all (user ruling)"},
+    "Polarity Scatter": {"v":"0.4.19","verdict":"ok","note":"unbinds when every binder has the same Charge"},
+    "Item Charge": {"v":"0.4.19","verdict":"fixed","note":"stuck items drop when the Charge ends"},
+    "Environment Charge": {"v":"0.4.19","verdict":"fixed","note":"reacts to later Charges; same-Charge characters can't enter its Position"},
+    "Wall": {"v":"0.4.19","verdict":"fixed","note":"rolls its own Barrier Roll; Mana Barrier Specialties the Wall way. Gap: False Doll / Invisibility block, Counter Barrier / Bounce body-part choice, Blacksmith"},
+    "Reinforced Protection": {"v":"0.4.19","verdict":"ok","note":"Wall HP ×2"},
+    "Lock On": {"v":"0.4.9","verdict":"fixed","note":"Unavoidable timing; gap: Malignus variant, Status Effects at Strength 50"},
+    "Quick Strike": {"v":"0.4.9","verdict":"fixed","note":"Attack / Grapple / Lewd / Violate, own roll Unavoidable"},
+    "Incendium: Pure": {"v":"0.4.19","verdict":"fixed","note":"damage dealt; Mana Burn status. Gap: ×2 vs items"},
+    "Fulgur: Pure": {"v":"0.4.19","verdict":"fixed","note":"Shields / Cybernetics / Brace Yourself ignored, HP through clothing; Paralyzed"},
+    "Glacialis: Pure": {"v":"0.4.19","verdict":"fixed","note":"Ice binds keep Evasion; Frigid. Gap: attacking the Ice"},
+    "Terra: Pure": {"v":"0.4.19","verdict":"fixed","note":"Main Body only, damage dealt, real Weight; Brittle"},
+    "Ventus: Pure": {"v":"0.4.19","verdict":"ok","note":"penalty flip; Lightheaded"},
+    "Nympha: Pure": {"v":"0.4.19","verdict":"ok","note":"bonuses and Sustained Spells washed away; Wet"},
+    "Sacratus": {"v":"0.4.19","verdict":"fixed","note":"Barriers and Evasion bonuses ignored; Blemished or lower; Dazzled"},
+    "Incendium: Corrupted": {"v":"0.4.19","verdict":"fixed","note":"damage potential corrected; Flushed"},
+    "Fulgur: Corrupted": {"v":"0.4.19","verdict":"fixed","note":"no negative Sensitivity modifiers; zone effects; Ahegao. Gap: Milk Spray MJ not tracked"},
+    "Glacialis: Corrupted": {"v":"0.4.19","verdict":"fixed","note":"potential ÷ 4, 1 turn, no stacking; Chilled"},
+    "Terra: Corrupted": {"v":"0.4.19","verdict":"fixed","note":"Sensitivity Penalty Effect at potential ÷ 2; Petrified"},
+    "Ventus: Corrupted": {"v":"0.4.19","verdict":"fixed","note":"potential ÷ 10 Sensitivity Rolls without PP; Airhead"},
+    "Nympha: Corrupted": {"v":"0.4.19","verdict":"fixed","note":"Violate strength = potential; Thirsty"},
+    "Malignus": {"v":"0.4.19","verdict":"fixed","note":"Blemished or higher; Mindbreak"}
+  }
+}

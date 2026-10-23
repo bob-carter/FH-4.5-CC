@@ -1,0 +1,517 @@
+// ======================= REGISTRY: Physical Traits =======================
+// One REG("Name", { … }) per entry, in alphabetical order. Slots and their arguments: see reg/core.js.
+REG("Adoptive Muscle Memory",{
+  ability: {cost:{AP:1},ui:()=>{ const L=copyTraitOptions("Physical"); return L.length?sel("",L,"",'class="abil-in" data-in="k" style="width:auto"'):'<span class="tiny muted">no Physical Traits seen</span>'; },use:i=>i.k?copyTrait(i.k,"Adoptive Muscle Memory"):false}
+});
+REG("Afterimage",{
+  ability: {cost:{},ui:()=>numIn("copies",1),use:i=>{ const n=Math.max(1,+i.n||1); if(auto("abilityCost")){ if(ST.cur.ap<n){ note("Afterimage needs "+n+" AP."); return false; } ST.cur.ap-=n; }
+    addEffect(ST,{name:"Afterimage",src:"Afterimage",unique:1,turns:1,note:n+" copies: attackers roll d"+(n+1)+" first and only hit on a 1"}); return n+" copies for 1 turn"+(auto("abilityCost")?" (−"+n+" AP)":""); }}
+});
+REG("Alert",{
+  rules: {alert:1}
+});
+REG("Ambush",{
+  ability: {once:"turn",use:()=>{ ST.cur.ap++; return "+1 AP this turn"; }}
+});
+REG("Ammo Run",{
+  ability: {ok:()=>inBattle()?"Only during a Long Rest":"",ui:()=>pickTab([ST].concat(allies()),"who")+numIn("how many",10),use:i=>{ const t=tabOf(i.t)||ST; trkAdd(t,"ammo",Math.max(1,+i.n||1)); return tabName(t)+" +"+(+i.n||1)+" Ammo"; }}
+});
+REG("Aphrodisiac Breath",{
+  special: {roll:"LEW",land:p=>{ const n=Math.min(4,(ST.cur.aphroBreath|0)+1); ST.cur.aphroBreath=n; const pp=10*n, sb=5*n; ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+pp); addEffect(ST,{name:"Aphrodisiac Breath",src:p.from,next:true,unique:1,mods:{SEN:sb},note:"+"+sb+" to the next Sensitivity Roll (exposure "+n+")"}); return "Aphrodisiac Breath: +"+pp+" PP, next Sensitivity +"+sb; }}
+});
+REG("Aphrodisiac Fluid",{
+  special: {roll:"LEW",land:p=>{ addEffect(ST,{name:"Aphrodisiac Fluid",src:p.from,unique:1,flags:{aphroFluid:p.total},note:"Every Offensive / Reactionary Roll and Neutral Action forces a Non-Erotic Sensitivity Roll (−10) until a Resistance Roll of "+p.total+"+"}); if(p.zone==="O") addEffect(ST,{name:"Aphrodisiac Fluid (Oral)",src:p.from,unique:1,flags:{oralSens:1},note:"Lewd / Violate force Oral Sensitivity Rolls this battle"}); return "Aphrodisiac Fluid absorbed"+(p.zone==="O"?" (Oral)":""); }}
+});
+REG("Armor Piercing Blow",{
+  rules: {armorPiercing:1}
+});
+REG("Assassin",{
+  rules: {assassin:1}
+});
+REG("Beastly Desire",{
+  order:5,
+  orders: {landed:5.07},
+  landed(A,o,T,p){ if(!p.freeRoll&&p.type==="VIO") return freeNext(A,"VIO","Beastly Desire"); }
+});
+REG("Blacksmith",{
+  ability: ABIL.Repair
+});
+REG("Blinding Draw",{
+  rules: {blindingDraw:1}
+});
+REG("Block",{
+  reaction: {when:p=>OFFR.includes(p.type)&&!p.multi,label:"Block (limb / item)",run:p=>{ const c=computeFor(ST); const limb=c.parts.find(x=>/Arm|Tail|Tentacle/.test(x.n)&&c.hpOf(x.n)>0)||c.parts.find(x=>/Leg/.test(x.n)&&hasName(ST,"Battle Dancer")&&c.hpOf(x.n)>0);
+    const it=p.type==="ATT"?ST.items.find(o=>o.eq&&!o.dropped&&(o.od|0)>0):null; if(it){ p.blockItem=it.id; return {txt:"blocked with "+(it.label||BYKEY[it.key].n)+" (it takes the damage; its limb takes ¼) · now Accept"}; } if(limb){ p.part=limb.n; return {txt:"redirected to "+limb.n+" · now Accept"}; } return {txt:"nothing to block with"}; }}
+});
+REG("Blue Blood",{
+  order:20,
+  orders: {"always.turnStart":20.01},
+  // Bleeding with an opponent who has it: −2 Mana and HP per turn
+  always: {turnStart(st,notes){ if(st.status.some(s=>s.name==="Bleed")&&TABS.some(t=>t!==st&&!isAlly(t,st)&&hasName(t,"Blue Blood"))){ st.cur.mm=Math.max(0,st.cur.mm-2); st.hp["Main Body"]=Math.max(0,computeFor(st).hpOf("Main Body")-2); notes.push("Blue Blood: −2 Mana and HP"); } }}
+});
+REG("Brace Yourself",{
+  reaction: {when:p=>OFFR.includes(p.type)&&!p.ignoreDN&&!computeFor(ST).dice.disabled.has("EVA")&&!hasName(ST,"Indomitable"),label:"Brace Yourself (Struggle)",run:p=>{ const r=rollTotal(ST,"STR"); const cut=pctMult(r.raw/r.dice,[0.8,0.6,0.4,0.2,0]); p.dmg=Math.round((p.dmg|0)*(1-cut)*1000)/1000|0; p.sensCut=cut; return {txt:"Struggle d"+r.dice+" = "+r.raw+": −"+Math.round(cut*100)+"% damage and Sensitivity result · now Accept the hit"}; }}
+});
+REG("Breath Play",{
+  special: {roll:"GRA",part:"Neck",fixedPen:-40,replace:1,land:p=>{ ST.bound.Neck=true; (ST.boundBy=ST.boundBy||{}).Neck={by:p.fromId,name:p.from}; addEffect(ST,{name:"Breath Play",src:p.from,mods:{"EVA/":2},note:"Neck squeezed: Evasion as if one Leg were Bound, plus the listed effects"}); return "Neck Bound"; }}
+});
+REG("Breathless Succession",{
+  ability: {toggle:()=>!!ST.roll.breathless,use:()=>{ ST.roll.breathless=!ST.roll.breathless; return ST.roll.breathless?"All held items of the same roll type are used together (one AP)":"Off"; }}
+});
+REG("Brown Bagger",{
+  ability: {ok:()=>inBattle()?"Only during a Long Rest":"",ui:()=>pickTab([ST].concat(allies()),"who")+numIn("how many",1),use:i=>{ const t=tabOf(i.t)||ST; trkAdd(t,"food",Math.max(1,+i.n||1)); return tabName(t)+" +"+(+i.n||1)+" Consumables"+(hasName(ST,"Gourmet Chef")?" (two effects each)":""); }}
+});
+REG("Carry!",{
+  ability: {cost:{AP:1},ui:()=>pickTab(nearOf(ST).filter(t=>isAlly(t,ST)),"Near ally"),use:i=>{ const t=tabOf(i.t); if(!t) return false; const o=fxNamed(t,"Carried"); if(o){ removeEffect(t,o.id); return tabName(t)+" set down"; } const n=TABS.filter(x=>{ const c=fxNamed(x,"Carried"); return c&&c.flags.carriedBy===TAB_ID(ST); }).length; const lim=1+(hasName(ST,"Multi-Legged")?1:0)+(hasName(ST,"Giant")?2:0); if(n>=lim){ note("Carry limit reached ("+lim+")."); return false; }
+    addEffect(t,{name:"Carried",src:tabName(ST),flags:{carriedBy:TAB_ID(ST)},note:"Riding "+tabName(ST)+": uses their Evasion; moves with them"}); return tabName(t)+" is carried"; }}
+});
+REG("Charge!",{
+  rules: {charge:1}
+});
+REG("Cleave",{
+  order:20,
+  orders: {"always.statusAdded":20.02},
+  // an opponent is Severed: on the Head, Defeated (every Head with Multi-Headed)
+  always: {statusAdded(st,n){ if(n==="Severed"&&TABS.some(t=>t!==st&&!isAlly(t,st)&&hasName(t,"Cleave"))) st.prompts.push({id:uid(),title:"Cleave",text:"Was Severed placed on the Head? That Defeats them instantly (Multi-Headed: only once every Head is Severed).",btns:[{label:"Head: Defeated",fn:"cleaveYes",cls:"primary"},{label:"No",fn:"none"}]}); }},
+  prompts: {cleaveYes(){ const heads=C.parts.filter(p=>/Head/.test(p.n)); heads.forEach(p=>ST.hp[p.n]=0); if(heads.length<=1){ ST.hp["Main Body"]=0; log("Cleave","Head Severed: Defeated"); } else log("Cleave","One Head Severed"); }}
+});
+REG("Clit Play",{
+  order:5,
+  orders: {send:5.1},
+  send(st,o,P){ if(P.type==="LEW"&&P.zone==="CT") P.sensBonus=10; }
+});
+REG("Code Swap",{
+  ability: {ok:()=>inBattle()&&!hasName(ST,"Technokinesis")?"Only on a Rest":"",use:()=>"Swap one Trait on your Tech now (edit the Cybernetics / Frame / item)"}
+});
+REG("Combat Pragmatist",{
+  special: {roll:"ATT",ui:()=>{ const L=ST.items.filter(o=>!o.dropped&&BYKEY[o.key]); return `<div><label>Hit them with</label>${L.length?sel("roll.srItem",L.map(o=>[o.id,(o.label||BYKEY[o.key].n)+" (W"+itemProps(BYKEY[o.key],o).w+")"]),ST.roll.srItem||L[0].id):'<input disabled value="no items">'}</div>`; },
+    dmg:x=>{ const o=ST.items.find(i=>i.id===ST.roll.srItem); const w=o?itemProps(BYKEY[o.key],o).w:0; return fl((C.stats.BPD+Math.max(1,w*2))*C.pdFactor); }}
+});
+REG("Combo Craft",{
+  ability: {ok:()=>inBattle()?"Only during a Short or Long Rest":"",ui:()=>{ const L=ST.items.filter(o=>!o.combo&&BYKEY[o.key]); return L.length>1?sel("",L.map(o=>[o.id,"Base: "+itemName(o)]),"",'class="abil-in" data-in="k" style="width:auto"')+sel("",L.map(o=>[o.id,"Craft: "+itemName(o)]),"",'class="abil-in" data-in="t" style="width:auto"'):'<span class="tiny muted">needs two items</span>'; },
+    use:i=>{ const a=ST.items.find(x=>x.id===i.k), b=ST.items.find(x=>x.id===i.t); if(!a||!b||a===b) return false; ST.items=ST.items.filter(x=>x!==b); a.combo={craft:b}; a.label="Combo: "+itemName(a)+" + "+itemName(b); a.uses=Math.max(1,itemProps(BYKEY[a.key],a).w+itemProps(BYKEY[b.key],b).w); return a.label+" ("+a.uses+" uses)"; }}
+});
+REG("Concealed Surprise",{
+  rules: {concealedSurprise:1}
+});
+REG("Confused",{
+  order:20,
+  orders: {"always.turnStart":20.02},
+  // Concussed with an opponent who has it: d2, on a 2 they attack their own allies this turn
+  always: {turnStart(st,notes){ if(st.status.some(s=>s.name==="Concussed")&&TABS.some(t=>t!==st&&!isAlly(t,st)&&hasName(t,"Confused"))){ const r=rnd(2); notes.push("Confused: d2 = "+r+(r===2?": attacks their own allies this turn (or wastes the turn)":": acts normally")); if(r===2) addEffect(st,{name:"Confused",src:"Confused",unique:1,turns:1,note:"Must target allies with Offensive Rolls, or waste the turn"}); } }}
+});
+REG("Cool Down",{
+  rules: {coolDown:1}
+});
+REG("Counter Dodge",{
+  rules: {counterDodge:1}
+});
+REG("Coward",{
+  order:5,
+  orders: {rxButtons:5.02},
+  // hide behind a Near ally (2 AP)
+  rxButtons(st,o,p){ return TABS.filter(t=>t!==st&&isAlly(t,st)&&rangeBetween(st,t)==="Near").map(t=>`<button class="sm" data-a="incMove" data-id="${p.id}" data-to="${TAB_ID(t)}" data-k="coward">Hide behind ${esc(tabName(t))} (2 AP)</button>`).join(""); }
+});
+REG("Cracked",{
+  order:20,
+  orders: {"always.statusAdded":20.01},
+  // an opponent is Broken: on the Main Body, every AP cost doubles
+  always: {statusAdded(st,n){ if(n==="Broken"&&TABS.some(t=>t!==st&&!isAlly(t,st)&&hasName(t,"Cracked"))) st.prompts.push({id:uid(),title:"Cracked",text:"Was Broken placed on the Main Body? Then every AP cost is doubled while it lasts.",btns:[{label:"Main Body",fn:"crackedYes",cls:"primary"},{label:"No",fn:"none"}]}); }},
+  prompts: {crackedYes(){ addEffect(ST,{name:"Cracked",src:"Cracked",unique:1,flags:{apX:2},note:"Broken Main Body: every AP cost is doubled"}); log("Cracked","AP costs doubled while the Main Body is Broken"); }}
+});
+REG("Death Grip",{
+  rules: {deathGrip:1}
+});
+REG("Deflect",{
+  rules: {deflect:1}
+});
+REG("Determined",{
+  order:10,
+  // the Main Body at 0 HP: survives on 1 HP once per battle
+  defeat(st){ if(st.cur.determined) return; st.cur.determined=1; st.hp["Main Body"]=1; return " · Determined: survives on 1 HP (once per battle)"; }
+});
+REG("Devious Trap",{
+  ability: {use:()=>{ placeTrap("Devious Trap",{}); return "Trap set on "+groupLabel(groupOf(ST)||{id:"?"}); }}
+});
+REG("Disposable Weapon",{
+  ability: {ui:()=>{ const w=ST.items.filter(o=>o.eq&&BYKEY[o.key]&&BYKEY[o.key].n==="Weapon User"); return w.length?sel("",w.map(o=>[o.id,o.label||"Weapon"]),"",'class="abil-in" data-in="w" style="width:auto"'):'<span class="tiny muted">no weapon</span>'; },use:i=>{ if(!i.w) return false; ST.cur.dispose=i.w; ST.roll.weapon=i.w; return "Next Attack with it: its EPD ×3, then it breaks"; }}
+});
+REG("Drag!",{
+  order:20,
+  // a voluntary move drags held opponents (BPD no higher than theirs) along: 10 damage unless airborne
+  companions(st){ if(computeFor(st).dice.disabled.has("EVA")) return; const out=[]; const H=holdsOf(st); const L=new Set(H.bind.map(b=>b.t)); TABS.forEach(t=>{ if(Object.entries(t.boundBy||{}).length&&st.boundBy&&Object.values(st.boundBy).some(b=>b&&b.by===TAB_ID(t))) L.add(t); });
+    L.forEach(t=>{ if(isAlly(t,st)||(computeFor(t).stats.BPD|0)>(computeFor(st).stats.BPD|0)) return; BC_VOLUNTARY++; try{ placeInRaw(t,(groupOf(st)||{}).id); } finally{ BC_VOLUNTARY--; } if(!fxFlag(t,"airborne")){ const tC=computeFor(t); t.hp["Main Body"]=Math.max(0,tC.hpOf("Main Body")-10); } out.push(tabName(t)+" dragged along (10 damage)"); }); return out; }
+});
+REG("Dress Malfunction",{
+  rules: {lewdAimsCloth:1}
+});
+REG("Dressed For The Occasion",{
+  ability: {ok:()=>inBattle()?"Only during a Long Rest":"",use:()=>"Swap clothing in your inventory for new pieces now (Stunning Style Modifications allowed)"}
+});
+REG("Energy Conserver",{
+  ability: {cost:{AP:1},toggle:()=>!!fxNamed(ST,"Energy Conserver"),use:()=>{ const o=fxNamed(ST,"Energy Conserver"); if(o){ removeEffect(ST,o.id); return "Energy Conserver off"; } const n=fxNamed(ST,"Nitro Charge"); if(n) removeEffect(ST,n.id); addEffect(ST,{name:"Energy Conserver",src:"Energy Conserver",flags:{batteryX:0.5},note:"Mana Battery costs halved"}); return "Energy Conserver on"; }}
+});
+REG("Escape Artist",{
+  rules: {escapeArtist:1}
+});
+REG("Excitement",{
+  order:5,
+  orders: {landed:5.02},
+  landed(A,o,T,p){ if(p.type==="LEW"||p.type==="VIO"){ A.cur.pp=Math.min(computeFor(A).ppMax,A.cur.pp+5); return "Excitement: "+tabName(A)+" +5 PP"; } }
+});
+REG("Explosive Cook",{
+  ability: {ok:()=>inBattle()?"Only during a Long Rest":"",ui:()=>pickTab([ST].concat(allies()),"who")+numIn("how many",1),use:i=>{ const t=tabOf(i.t)||ST; trkAdd(t,"boom",Math.max(1,+i.n||1)); return tabName(t)+" +"+(+i.n||1)+" Explosives"+(hasName(ST,"Demolition Delight")?" (double damage)":""); }}
+});
+// its chosen style counts only when every equipped piece shares it
+function fashionStyle(st){ const o=recOf(st,"Fashion Coordinator"); if(!o) return ""; const e=BYKEY[o.key]; const s=((e.t||[])[o.tier|0]||[""])[0].replace(/\s*\(.*\)$/,""); const L=(st.simpleCloth?[]:st.clothes).filter(c=>c.eq!==false); return L.length&&L.every(c=>styleOf(c)===s)?s:""; }
+REG("Fashion Coordinator",{
+  order:30,
+  tierGate(st,o){ return !fashionStyle(st); },
+  // Ugly / Slutty PP and Passé SP to themselves and those around them
+  turnStart(st,o,notes){ const s=fashionStyle(st); const nearL=TABS.filter(t=>t!==st&&rangeBetween(st,t)==="Near"); const ppTo=(L,v)=>L.forEach(t=>{ const tc=computeFor(t); t.cur.pp=clamp((t.cur.pp|0)+v,0,tc.ppMax); });
+    if(s==="Ugly"){ ppTo([st].concat(nearL),-10); notes.push("Fashion Coordinator (Ugly): −10 PP to them and everyone Near"); }
+    if(s==="Slutty"){ ppTo([st].concat(nearL),10); notes.push("Fashion Coordinator (Slutty): +10 PP to them and everyone Near"); }
+    if(s==="Passé"){ [st].concat(TABS.filter(t=>t!==st&&["Near","Far"].includes(rangeBetween(st,t)))).forEach(t=>t.cur.sp=Math.max(0,(t.cur.sp|0)-4)); notes.push("Fashion Coordinator (Passé): −4 SP to them and everyone Near / Far"); } },
+  // Fortified: Max SP ÷ 2 Damage Negation
+  mods(st,o){ const mx=st.cur._spMax|0; if(fashionStyle(st)==="Fortified"&&mx) return [["PDN",fl(mx/2),"Fashion Coordinator (Fortified)"],["SDN",fl(mx/2),"Fashion Coordinator (Fortified)"]]; },
+  // Well-Worn: SP refills when a body part's CD reaches 0
+  clothHit(st,o,c,part,b){ if(b>0&&c.parts[part]&&effCd(c,part)===0&&fashionStyle(st)==="Well-Worn"){ st.cur.sp=computeFor(st).stats.SP; log("Fashion Coordinator (Well-Worn)","SP refilled"); } },
+  sync(st,o){ st.cur._spMax=computeFor(st).stats.SP|0; }
+});
+REG("Feint",{
+  rules: {feint:1}
+});
+REG("Fist Deep",{
+  rules: {fistDeep:1}
+});
+REG("Focused Release",{
+  ability: {ok:()=>ST.cur.ap>0?"":"No AP left",use:()=>{ const n=ST.cur.ap; if(auto("abilityCost")) ST.cur.ap=0; ST.cur.focus=n; return "All "+n+" AP: next roll +"+5*n+", damage +"+10*n; }}
+});
+REG("Follow!",{
+  ability: {ui:()=>pickTab(nearOf(ST),"Near character"),toggle:()=>!!fxNamed(ST,"Following"),use:i=>{ const o=fxNamed(ST,"Following"); if(o){ removeEffect(ST,o.id); return "No longer following"; } const t=tabOf(i.t); if(!t) return false; addEffect(ST,{name:"Following",src:tabName(t),flags:{follow:TAB_ID(t)},note:"Moves with "+tabName(t)+" (not through Teleportation / Exchange)"}); return "Following "+tabName(t); }}
+});
+REG("Full Nelson / Mating Press",{
+  ability: {ui:()=>pickTab(TABS.filter(t=>t!==ST&&Object.values(t.boundBy||{}).filter(b=>b&&b.by===TAB_ID(ST)).length>=2),"opponent with 2+ limbs Bound by you"),use:i=>{ const t=tabOf(i.t); if(!t) return false; addEffect(t,{name:"Full Nelson / Mating Press",src:tabName(ST),mods:{"AP*":0},note:"AP 0 while "+tabName(ST)+" lands a Violate each turn; Escape needs extra successes"}); return tabName(t)+" locked down (AP 0)"; }}
+});
+REG("Gremlin",{
+  ability: {once:"turn",ui:()=>pickTab(TABS.filter(t=>t!==ST&&!isAlly(t,ST)),"hacked opponent")+sel("",GREMLIN.map((g,j)=>[j,g[0]+" ("+g[1]+")"]),"",'class="abil-in" data-in="k" style="width:auto"'),
+    use:i=>{ const t=tabOf(i.t), g=GREMLIN[+i.k]; if(!t||!g) return false; const comp=fxNamed(t,"Virus: Companion"); const bonus=comp?5*(comp.age|0):0; const r=rollTotal(ST,"ATT").total+bonus; if(r<g[1]) return "Attack "+r+(bonus?" (+"+bonus+" Companion)":"")+" vs "+g[1]+": the hack fails";
+      t.temps=t.temps.filter(e=>!e.name.startsWith("Hacked:")); const flags={hackStr:g[1]}; const mods={}; if(g[0]==="Power Off"||g[0]==="BSOD") flags.techOff=1; if(g[0]==="BSOD"){ const c=computeFor(t); const half=fl(curTotalHP(t)/2); let left=half; c.parts.slice().sort((a,b)=>c.hpOf(b.n)-c.hpOf(a.n)).forEach(p=>{ const d=Math.min(left,c.hpOf(p.n)); t.hp[p.n]=c.hpOf(p.n)-d; left-=d; }); }
+      addEffect(t,{name:"Hacked: "+g[0],src:tabName(ST),flags,mods,note:g[2]+". Remove: Restart (1 AP, 1-turn cooldown), Resistance / Struggle "+g[1]+"+, or 2 AP with Tech Savvy."}); return "Attack "+r+": "+tabName(t)+" hacked ("+g[0]+")"; }}
+});
+REG("Handyman",{
+  ability: ABIL.Repair
+});
+REG("Hardened Body",{
+  order:30,
+  immune:["Bleed"]
+});
+REG("Hidden Stash",{
+  rules: {hiddenStash:1}
+});
+REG("Hold Back The Moan",{
+  reaction: {when:p=>p.type==="LEW"||p.type==="VIO",roll:"STR",label:"Hold back (Struggle)",win:p=>{ p.noSens=1; (ST.incoming=ST.incoming||[]).push(p); ST.cur.moanPen=(ST.cur.moanPen|0)+10; return "no Sensitivity Roll when accepted"; },keep:1,lose:"two Sensitivity Rolls",loseFx:p=>{ p.doubleSens=1; }}
+});
+REG("Hostage",{
+  order:20,
+  orders: {"always.turnStart":20.21,"always.damaged":20.03,"always.defended":20.01},
+  always: {
+    // released once the hostage can fight again
+    turnStart(st,notes){ const h=fxNamed(st,"Hostage"); if(h){ const t=tabOf(h.flags.hostage); if(!t||!["ATT","GRA","LEW","CUR","VIO"].every(k=>computeFor(t).dice.disabled.has(k))){ removeEffect(st,h.id); notes.push("Hostage released (they can fight again)"); } } },
+    // Offensive hits on the Main Body deal a quarter
+    damaged(st,r,p,part){ if(fxNamed(st,"Hostage")&&part==="Main Body"&&OFFR.includes(p.type)){ r.d=fl(r.d/4); r.txt+="Hostage: ¼ · "; } return r; },
+    // Offensive rolls they avoid hit the hostage
+    defended(st,p){ const h=fxNamed(st,"Hostage"); if(h&&OFFR.includes(p.type)){ const H=tabOf(h.flags.hostage); if(H){ const hc=computeFor(H); H.hp["Main Body"]=Math.max(0,hc.hpOf("Main Body")-(p.dmg|0)); return " · Hostage "+tabName(H)+" takes "+(p.dmg|0); } } }
+  },
+  ability: {ui:()=>pickTab(TABS.filter(t=>t!==ST&&!isAlly(t,ST)&&["ATT","GRA","LEW","CUR","VIO"].every(k=>computeFor(t).dice.disabled.has(k))),"opponent without Offensive Rolls"),use:i=>{ const t=tabOf(i.t); if(!t) return false; addEffect(ST,{name:"Hostage",src:tabName(t),unique:1,flags:{hostage:TAB_ID(t)},note:"Offensive Rolls against their Main Body are quartered; missed Offensive Rolls hit "+tabName(t)+"'s Main Body"}); return tabName(t)+" taken hostage"; }}
+});
+REG("How Dare You",{
+  special: {roll:"ATT",part:"Head",land:()=>{ ST.cur.sp=0; return "SP → 0"; }}
+});
+REG("Jump!",{
+  ability: {cost:{AP:1},ok:()=>C.parts.filter(p=>/Leg|Snake/.test(p.n)).some(p=>C.hpOf(p.n)<=0)?"A Leg is at 0 HP":"",use:()=>{ const old=groupOf(ST); placeIn(ST,"new"); const g=groupOf(ST); if(old&&g&&old!==g) ENC.rel[relKey(g.id,old.id)]="Distant"; return "Jumped to Distant"; }}
+});
+REG("Leave No Witnesses",{
+  order:20,
+  rules: {lnw:1},
+  // a one-action defeat keeps them hidden
+  always: {afterHit(st,p,A){ if(A&&A.cur.lnw&&A.cur.lnw.turn===A.cur.turn&&computeFor(st).hpOf("Main Body")<=0){ addEffect(A,A.cur.lnw.e); delete A.cur.lnw; return " · Leave No Witnesses: "+tabName(A)+" stays hidden"; } }}
+});
+REG("Lift",{
+  order:5,
+  orders: {"always.turnStart":5.02},
+  // Lifted ends once no body part is bound by the lifter
+  always: {turnStart(st,notes){ const lf=fxNamed(st,"Lifted"); if(lf&&!Object.entries(st.boundBy||{}).some(([l,b])=>b&&b.by===lf.flags.lifted&&st.bound[l])){ removeEffect(st,lf.id); notes.push("Lifted: set down (no longer bound)"); } }},
+  ability: {ok:()=>{ const B=holdsOf(ST).bind; if(!B.length) return "Bind a body part first"; return ""; },ui:()=>pickTab([...new Set(holdsOf(ST).bind.map(b=>b.t))],"bound opponent"),
+    use:i=>{ const t=tabOf(i.t); if(!t) return false; const can=heightTier(ST)>=heightTier(t)||hasName(ST,"Extreme Stretchiness")||computeFor(ST).parts.some(p=>/Tentacle/.test(p.n))||hasName(ST,"Unseen Hand")||fxFlag(ST,"airborne"); if(!can){ note("Lift needs equal or greater Height, Extreme Stretchiness, Tentacles, Unseen Hand or being Airborne."); return false; }
+      addEffect(t,{name:"Lifted",src:tabName(ST),unique:1,dis:["EVA"],flags:{lifted:TAB_ID(ST)},note:"Held in the air by "+tabName(ST)+": Evasion disabled until every bound body part is freed"}); return tabName(t)+" lifted: Evasion disabled"; }}
+});
+REG("Massage Therapist",{
+  order:5,
+  orders: {peApplied:5.02},
+  peApplied(by,o,r,init){ if(/Lewd/.test(init)) log("Massage Therapist",tabName(by)+" may apply it twice in a row for 1 AP"); }
+});
+REG("Mobile Pharmacy",{
+  order:5,
+  // Medical Supplies weigh 1 per 20
+  extraWeight(st,o,w){ return w+fl(((st.trk||{}).med|0)/20); }
+});
+REG("Molester",{
+  order:5,
+  orders: {landed:5.08},
+  landed(A,o,T,p){ if(!p.freeRoll&&p.type==="LEW") return freeNext(A,"LEW","Molester"); }
+});
+REG("Mouthful",{
+  rules: {mouthWeapon:1}
+});
+REG("My Turn Loser",{
+  order:5,
+  orders: {onAbility:5.02},
+  // the first Striking Pose of a turn before acting: the next action always succeeds if nothing harmed them since their last turn
+  onAbility: {"Striking Pose":{before(st){ return st.cur.poseTurn!==st.cur.turn&&st.cur.actedTurn!==st.cur.turn; },
+    after(st,o,i,r,first){ if(first) prompt_("My Turn Loser","Did you avoid every harmful effect and all damage to yourself and your items since your last turn? Then your next action always succeeds unless the target is Immune.",[{label:"Yes",fn:"turnLoser",cls:"primary"},{label:"No",fn:"none"}]); }}},
+  prompts: {turnLoser(){ ST.cur.unavoidNext=1; ST.cur.autoWin=1; log("My Turn Loser","Your next action always succeeds unless the target is Immune"); }}
+});
+REG("Natural Lube",{
+  order:30,
+  sync(st,o){ o.v=st.cur.lube|0; },
+  // +10 per stack to Pacification Equipment started by Violate
+  peApplied(by,o,r,init){ const n=by.cur.lube|0; if(n&&/Violate/.test(init||"")){ r.str=(r.str|0)+10*n; log("Natural Lube","+"+10*n+" to the equipment's Roll Strength"); } },
+  always:{ battleStart(st){ st.cur.lube=0; }, battleEnd(st){ st.cur.lube=0; } },
+  ability: {ok:()=>(ST.cur.lube|0)>=3?"Already stacked three times":"",use:()=>{ ST.cur.lube=(ST.cur.lube|0)+1; return "+"+10*ST.cur.lube+" to Pacification Equipment started by Violate for the rest of the battle"; }}
+});
+REG("Nipple Play",{
+  order:5,
+  orders: {send:5.09},
+  send(st,o,P){ if(P.type==="LEW"&&P.zone==="N") P.sensBonus=10; }
+});
+REG("Nitro Charge",{
+  ability: {cost:{AP:1},toggle:()=>!!fxNamed(ST,"Nitro Charge"),use:()=>{ const o=fxNamed(ST,"Nitro Charge"); if(o){ removeEffect(ST,o.id); return "Nitro Charge off"; } const e=fxNamed(ST,"Energy Conserver"); if(e) removeEffect(ST,e.id); const pa=ST.items.some(x=>x.eq&&/Power Armor/.test(itemName(x)))||(ST.items.some(x=>(x.mods||[]).some(m=>m&&m.n==="Power Armor Upgrade")));
+    addEffect(ST,{name:"Nitro Charge",src:"Nitro Charge",flags:{batteryX:2},mods:pa?{ATT:20,GRA:20,LEW:20,CUR:20,VIO:20,EVA:20,ESC:20,STR:20,BPD:20,"SD*":2}:{},note:"Mana Battery costs doubled"+(pa?"; Power Armor: +20 rolls, +20 BPD, ×3 Weight Capacity, Spell Damage ×2":"; R.A.P.E PP doubled / Mech Suit defences per the rule text")}); return "Nitro Charge on"; }}
+});
+REG("Observant",{
+  order:5,
+  trapImmune(){ return true; }
+});
+REG("Parry",{
+  rules: {parry:1}
+});
+REG("Patience Is A Virtue",{
+  order:5,
+  // unused AP carries into the next turn
+  carryAP(st){ return Math.max(0,st.cur.ap|0); }
+});
+REG("Pheromone Attraction",{
+  rules: {pheromoneAttraction:1}
+});
+REG("Pin Down",{
+  ability: {cost:{AP:2},ui:()=>pickTab(TABS.filter(t=>t!==ST&&rangeBetween(ST,t)==="Near"&&computeFor(t).dice.disabled.has("EVA")),"opponent with Evasion disabled"),use:i=>{ const t=tabOf(i.t); if(!t) return false;
+    addEffect(t,{name:"Pinned Down",src:tabName(ST),dis:["EVA"],note:"Pinned by "+tabName(ST)+": ends when they damage "+tabName(ST)+" or Escape"}); addEffect(ST,{name:"Pinning",src:tabName(t),dis:["EVA"],note:"Holding "+tabName(t)+" down"}); return tabName(t)+" pinned (both lose Evasion)"; }}
+});
+REG("Power Rest",{
+  rules: {powerRest:1}
+});
+REG("Prepared",{
+  order:30,
+  orders:{"always.turnStart":31},
+  // +1 AP next turn for every opponent that moves Near (once per opponent per turn)
+  aura:{ moved(t,o,st){ if(isAlly(t,st)||rangeBetween(st,t)!=="Near") return; t.cur.prepFrom=t.cur.prepFrom||{}; if(t.cur.prepFrom[TAB_ID(st)]===t.cur.turn) return; t.cur.prepFrom[TAB_ID(st)]=t.cur.turn; t.cur.prepAP=(t.cur.prepAP|0)+1; (t.log=t.log||[]).unshift({title:"Prepared",body:tabName(st)+" moved Near: +1 AP next turn",turn:t.cur.turn,t:Date.now()}); } },
+  always:{ turnStart(st,notes){ if(st.cur.prepAP){ st.cur.ap+=st.cur.prepAP; notes.push("Prepared: +"+st.cur.prepAP+" AP"); st.cur.prepAP=0; } }, battleStart(st){ st.cur.prepAP=0; }, battleEnd(st){ st.cur.prepAP=0; } }
+});
+REG("Prepared Aid",{
+  ability: {ok:()=>inBattle()?"Only during a Long Rest":"",ui:()=>pickTab([ST].concat(allies()),"who")+numIn("how many",5),use:i=>{ const t=tabOf(i.t)||ST; trkAdd(t,"med",Math.max(1,+i.n||1)); return tabName(t)+" +"+(+i.n||1)+" Medical Supplies"; }}
+});
+REG("Professional Dom",{
+  order:5,
+  orders: {peApplied:5.01},
+  // Violate restraints they apply start two stages in
+  peApplied(by,o,r,init){ const e=BYKEY[r.key], M=peMeta(e); if(!/Violate/.test(init)||!M.maxStage) return; r.stage=Math.min(2,M.maxStage,ST.penMax??6); const h=r.part==="Mouth"?"Oral":r.part; if(h in ST.pen) ST.pen[h]=Math.max(ST.pen[h]|0,r.stage); log("Professional Dom",e.n+" advances two stages"); }
+});
+REG("Proper Cleaning",{
+  rules: {properCleaning:1}
+});
+REG("Protector",{
+  order:5,
+  orders: {"aura.rxButtons":5.01},
+  // a Near ally can take a single-target roll for them
+  aura: {rxButtons(t,o,st,p){ if(p.multi||!isAlly(t,st)||rangeBetween(st,t)!=="Near") return; return `<button class="sm" data-a="incMove" data-id="${p.id}" data-to="${TAB_ID(t)}" data-k="protect">${esc(tabName(t))} protects</button>`; }}
+});
+REG("Quick Change",{
+  rules: {quickChange:1}
+});
+REG("Quick Draw",{
+  rules: {quickDraw:1}
+});
+REG("Quick Retrieval",{
+  rules: {quickRetrieval:1}
+});
+REG("Quick Strike",{
+  // any Physical Offensive Roll; damage is halved on Attacks
+  special: {rolls:["ATT","GRA","LEW","VIO"],unavoid:1,halfDmg:1,bypass:["Block","Portal Creation"],label:"Quick Strike (Unavoidable)"}
+});
+const REGEN=[[5,3],[10,2],[15,1],[20,0]];
+REG("Regeneration",{
+  order:30,
+  // % of Max Total HP to the most damaged body parts at the start of the turn; Physical Status Effects wear off
+  turnStart(st,o,notes){ const sC=computeFor(st); if(fxFlag(st,"noHeal")||!(sC.hpOf("Main Body")>0)) return; const [pct,turns]=REGEN[o.tier|0]||REGEN[0]; let left=Math.ceil(sC.totalHPmax*pct/100), got=0;
+    const P=sC.parts.slice().sort((a,b)=>(a.n==="Main Body"?-1:b.n==="Main Body"?1:0)||((sC.maxOf(b.n)-sC.hpOf(b.n))-(sC.maxOf(a.n)-sC.hpOf(a.n))));
+    for(const p of P){ if(left<=0) break; const miss=sC.maxOf(p.n)-sC.hpOf(p.n); if(miss<=0||sC.hpOf(p.n)<=0&&p.n!=="Main Body") continue; const h=Math.min(miss,left); st.hp[p.n]=sC.hpOf(p.n)+h; left-=h; got+=h; }
+    const gone=[]; st.status=st.status.filter(s=>{ if((STATUS[s.name]||{}).t!=="Physical") return true; s.regen=(s.regen|0)+1; if(s.regen>=turns){ gone.push(s.name); return false; } return true; });
+    notes.push("Regeneration: +"+got+" HP"+(gone.length?" · "+gone.join(", ")+" healed":"")); }
+});
+REG("Relaxing Massage",{
+  ability: {once:"battle",ui:()=>pickTab(allies(),"ally"),use:i=>{ const t=tabOf(i.t); if(!t) return false; const b=t.cur.pp; t.cur.pp=fl(b/2); return tabName(t)+" PP "+b+" → "+t.cur.pp; }}
+});
+function relentKey(){ const R=ST.roll, T=rollTargets(); if(T.length!==1) return null; const z=R.type==="LEW"||R.type==="VIO"?({N:"B",CT:"P"}[R.vsZone]||R.vsZone||"P"):(R.vsPart||"Main Body"); return TAB_ID(T[0])+"|"+z; }
+REG("Relentless",{
+  order:30,
+  // +5 per consecutive Offensive Roll at the same body part
+  preRoll(st,o){ const key=OFFR.includes(st.roll.type||"")?st.roll.type:null; if(!key) return; st.temps=st.temps.filter(e=>e.name!=="Relentless"); const k=relentKey(), cur=st.cur.relentless; const n=k&&cur&&cur.k===k?cur.n:0; if(n) st.temps.push({id:uid(),name:"Relentless",src:"Relentless",mods:{[key]:5*n},next:true,note:n+" in a row on the same body part"}); C=compute(st); },
+  afterRoll(st,o){ if(!OFFR.includes(st.roll.type||"")) return; const k=relentKey(), cur=st.cur.relentless; st.cur.relentless=k?{k,n:cur&&cur.k===k?cur.n+1:1}:null; },
+  sync(st,o){ o.v=(st.cur.relentless||{}).n|0; },
+  always:{ battleStart(st){ st.cur.relentless=null; }, battleEnd(st){ st.cur.relentless=null; st.temps=fxList(st).filter(e=>e.name!=="Relentless"); } }
+});
+// HP lost this battle (Reversal adds half of it to an unleashed attack)
+const revTrack=st=>{ if(!hasName(st,"Reversal")) return; const sC=computeFor(st); const hp=sC.parts.reduce((a,p)=>a+Math.max(0,sC.hpOf(p.n)),0); const was=st.cur._revHP; st.cur._revHP=hp; if(st.cur.inBattle&&was!=null&&hp<was) st.cur.revLost=(st.cur.revLost|0)+(was-hp); };
+REG("Reversal",{
+  order:30,
+  preRoll(st,o){ if(physAttack()&&(o.c||{})[condLabel(o,"Unleash")]){ const v=fl((st.cur.revLost|0)/2); if(v) st.cur.xDmg={v,src:"Reversal"}; } },
+  afterRoll(st,o){ if(physAttack()&&(o.c||{})[condLabel(o,"Unleash")]){ st.cur.revLost=0; setCond(o,"Unleash",false); } },
+  sync(st,o){ revTrack(st); o.v=st.cur.revLost|0; },
+  always:{ battleStart(st){ st.cur.revLost=0; delete st.cur._revHP; }, battleEnd(st){ st.cur.revLost=0; delete st.cur._revHP; } }
+});
+REG("Reverse Pickpocketing",{
+  ability: {cost:{AP:1},ui:()=>{ const L=ST.items.filter(o=>!o.eq&&!o.dropped&&BYKEY[o.key]); return pickTab(nearOf(ST).filter(t=>!isAlly(t,ST)),"Near opponent")+(L.length?sel("",L.map(o=>[o.id,o.label||BYKEY[o.key].n]),"",'class="abil-in" data-in="k" style="width:auto"'):'<span class="tiny muted">no unequipped items</span>'); },
+    use:i=>{ const t=tabOf(i.t); const j=ST.items.findIndex(o=>o.id===i.k); if(!t||j<0) return false; const o=ST.items.splice(j,1)[0]; o.eq=false; t.items.push(o); return (o.label||BYKEY[o.key].n)+" given to "+tabName(t); }}
+});
+REG("Right To Bear Legs",{
+  rules: {legWeapons:1}
+});
+REG("Scavenger",{
+  ability: {cost:{AP:1},once:"turn",use:()=>scavenge()}
+});
+REG("Shake It Off",{
+  rules: {shakeOff:1}
+});
+REG("Shove!",{
+  ability: {cost:{AP:1},ui:()=>pickTab(TABS.filter(t=>t!==ST&&rangeBetween(ST,t)==="Near"),"Near character"),use:i=>{ const t=tabOf(i.t); if(!t) return false; const tC=computeFor(t);
+    if((tC.stats.BPD|0)>(C.stats.BPD|0)){ note(tabName(t)+" has more BPD."); return false; } if(Object.values(t.bound||{}).some(Boolean)||Object.values(t.pen||{}).some(v=>v>0)||heldDown()){ note("Not while anyone involved is Bound or Penetrated."); return false; } placeIn(t,"new"); return tabName(t)+" shoved Far"; }}
+});
+REG("Sick Maneuvering",{
+  ability: {cost:{SP:20},ok:()=>ST.cur.sp<20?"Needs 20 SP":ST.cur.spGain!==ST.cur.turn?"Only after gaining SP this turn":"",use:()=>{ ST.cur.ap++; return "+1 AP"; }}
+});
+REG("Slam!",{
+  special: {rolls:["ATT","GRA"],part:"Main Body",land:()=>{ placeIn(ST,"new"); return "Slammed Far"; }}
+});
+REG("Slap",{
+  special: {roll:"ATT",noDmg:1,replace:1,zoneSel:1,land:p=>{ const R=ST.roll; const keep={zone:R.zone,cloth:R.cloth,src:R.src}; R.zone=p.zone||"B"; R.cloth=C.cov&&R.zone&&clothPenaltyFor(C,R.zone).armor?"auto":"0"; R.src="Other / forced"; doSensRoll(5,"Slap from "+p.from); const s=R.lastS?R.lastS.total:""; Object.assign(R,keep); return "Slap: Sensitivity Roll +5 ("+s+"), no HP or clothing damage"; }}
+});
+REG("Slow Breathing",{
+  ability: {cost:{AP:2},ok:()=>!inBattle()?"Battle only":heldDown()?"Not while Bound or Penetrated":"",use:()=>{ ST.cur.pp=Math.max(0,ST.cur.pp-50); return "PP −50"; }}
+});
+REG("Squeezing Hug",{
+  rules: {squeezingHug:1}
+});
+REG("Stance Change",{
+  order:30,
+  // the chosen bonus for Technical / Defense; back to Balanced when Bound or Evasion is disabled
+  mods(st,o){ const v=clamp(o.v|0,0,40); if(v&&((o.tier|0)===2||(o.tier|0)===3)) return [[o.stanceKey||"ATT",v,"Stance Change ("+(o.tier===2?"Technical":"Defense")+")"]]; },
+  sync(st,o){ if((o.tier|0)!==0&&(Object.values(st.bound||{}).some(Boolean)||computeFor(st).dice.disabled.has("EVA"))){ o.tier=0; (st.log=st.log||[]).unshift({title:"Stance Change",body:"Back to Balanced (Bound or Evasion disabled)",turn:st.cur.turn,t:Date.now()}); } },
+  ability: {cost:{AP:2},ui:()=>{ const o=recOf(ST,"Stance Change"); const k=o&&o.stanceKey||"ATT";
+      return sel("",[["0","Balanced"],["1","Power"],["2","Technical"],["3","Defense"]].filter(([v])=>+v!==((o&&o.tier)|0)),"",'class="abil-in" data-in="k" style="width:auto"')+numIn("≤40",(o&&o.v)||10)+sel("",["ATT","GRA","LEW","CUR","VIO","EVA","ESC","STR","RES","BAR","SHD","DNEG"].map(r=>[r,"+X to "+(RNAME[r]||"Damage Negation")]),k,'class="abil-in" data-in="r" style="width:auto"'); },
+    use:i=>{ const o=recOf(ST,"Stance Change"); if(!o) return false; const s=+i.k; if(s===(o.tier|0)){ note("Choose a different Stance."); return false; } const v=clamp(+i.n||0,0,40); const r=i.r||"ATT";
+      if(s===2&&!["ATT","GRA","LEW","CUR","VIO"].includes(r)){ note("Technical: pick an Offensive Roll."); return false; } if(s===3&&["ATT","GRA","LEW","CUR","VIO"].includes(r)){ note("Defense: pick a Reactionary or Damage Negation roll."); return false; }
+      o.tier=s; o.v=v; o.stanceKey=r; return ["Balanced","Power: −"+v+" Attack / Evasion, +"+v+" EPD / Resistance","Technical: −"+v+" BPD, +"+v+" "+RNAME[r],"Defense: −"+v+" Offensive, +"+v+" "+(RNAME[r]||"Damage Negation")][s]; }}
+});
+REG("Stealth",{
+  ability: {once:"battle",ok:()=>fxFlag(ST,"glow")?"Glow: can't hide":fxFlag(ST,"gleamed")?"Gleam: can't hide":"",use:()=>{ addEffect(ST,{name:"Stealth",src:"Stealth",unique:1,flags:{stealth:1,endOnAttack:1,endOnHit:1},note:"Opponents use d10 for Offensive and Evasion against them; ends when hit or after an Offensive Roll"}); return "Hidden"; }}
+});
+REG("Sticky Fingers",{
+  special: {roll:"GRA",replace:1,ui:()=>{ const t=ST.roll.vs&&tabOf(ST.roll.vs); const L=t?t.items.filter(o=>!o.eq&&!o.dropped&&BYKEY[o.key]&&!o.hidden&&!(hasName(t,"Hidden Stash")&&itemProps(BYKEY[o.key],o).w<=1)):[]; return `<div><label>Item to steal</label>${L.length?sel("roll.srItem",L.map(o=>[o.id,o.label||BYKEY[o.key].n]),ST.roll.srItem||L[0].id):'<input disabled value="no unequipped items">'}</div>`; },
+    info:()=>({item:ST.roll.srItem}),land:p=>{ const A=tabOf(p.fromId); const i=ST.items.findIndex(o=>o.id===p.item&&!o.eq); if(!A||i<0) return "nothing stolen"; const o=ST.items.splice(i,1)[0]; o.eq=true; A.items.push(o); return (o.label||BYKEY[o.key].n)+" stolen by "+p.from; }}
+});
+REG("Sticky Goop",{
+  ability: {use:()=>{ ["Sticky Rope","Clingy Glob","Gooey Trap"].forEach(n=>giveItem(ST,"Something of Note",n+" (Sticky Goop, Grapple only)",{eq:false})); return "Sticky Rope, Clingy Glob and Gooey Trap created"; }}
+});
+REG("Striking Pose",{
+  ability: {cost:{AP:1},ok:()=>TABS.length>1?"":"Nobody is watching",use:()=>{ const n=hasName(ST,"Flourish")&&ST.cur.actedTurn===ST.cur.turn?4:2; ST.cur.sp=Math.min(C.stats.SP,ST.cur.sp+n); ST.cur.spGain=ST.cur.turn; const t=["SP +"+n];
+    if(hasName(ST,"Showboasting")){ ST.cur.discount=1; t.push("next action −1 AP"); }
+    if(hasName(ST,"Centerpiece")) nearAllies().forEach(a=>{ a.cur.sp=Math.min(computeFor(a).stats.SP,a.cur.sp+4); t.push(tabName(a)+" +4 SP"); });
+    if(hasName(ST,"Outshine")) nearOpps().forEach(a=>{ a.cur.sp=Math.max(0,a.cur.sp-4); t.push(tabName(a)+" −4 SP"); });
+    ST.cur.poseTurn=ST.cur.turn; return t.join(" · "); }}
+});
+REG("Stylish Finisher",{
+  order:5,
+  orders: {landed:5.1},
+  rules: {finisherPrompt:1},
+  // defeating with full SP: EP = a quarter of their max SP
+  landed(A,o,T,p,dealt){ const aC=computeFor(A); if(dealt>0&&(T?computeFor(T).hpOf("Main Body")<=0:p.defeated)&&A.cur.sp>=aC.stats.SP){ const ep=fl(aC.stats.SP/4); A.lvl.ep=(A.lvl.ep|0)+ep; return "Stylish Finisher: +"+ep+" EP"; } }
+});
+REG("Swagger",{
+  rules: {swagger:1}
+});
+REG("Swift Withdraw",{
+  rules: {swiftWithdraw:1}
+});
+REG("Takedown Flip",{
+  ability: {cost:{AP:2},ui:()=>pickTab(boundByMe(),"character you have Bound"),use:i=>{ const t=tabOf(i.t); if(!t) return false; if(computeFor(t).dice.disabled.has("EVA")){ note("Their Evasion is already Disabled."); return false; }
+    if(!t.status.some(s=>s.name==="Knock Down")) t.status.push({name:"Knock Down",turns:STATUS["Knock Down"]&&STATUS["Knock Down"].turns!=null?STATUS["Knock Down"].turns:null});
+    let x=tabName(t)+" Knocked Down"; if(hasName(ST,"Bulldozed")){ addEffect(t,{name:"Bulldozed",src:tabName(ST),mods:{"AP/":2},turns:2,note:"AP halved for 2 turns"}); x+=", AP halved for 2 turns"; } return x; }}
+});
+REG("Tension Relief",{
+  order:5,
+  orders: {landed:5.01},
+  landed(A,o,T,p){ if(hitIsAtt(p)){ A.cur.pp=Math.max(0,A.cur.pp-5); return "Tension Relief: "+tabName(A)+" −5 PP"; } }
+});
+REG("Think Fast",{
+  special: {roll:"ATT",anyRange:1,label:"Think Fast (throw)",after:()=>{ if(!hasName(ST,"Right Back At Ya")){ const w=ST.items.find(o=>o.id===ST.roll.weapon); if(w){ w.eq=false; w.dropped=true; itemEvent(ST,w,"dropped"); } } }}
+});
+REG("Tight Hold",{
+  rules: {tightHold:1}
+});
+REG("Tinker",{
+  ability: ABIL.Repair
+});
+REG("Too Cool For You",{
+  order:5,
+  orders: {onAbility:5.01},
+  // Striking Pose: their last pending hit deals True Damage; a defeat with it gives +2 SP
+  onAbility: {"Striking Pose"(st,o,i,r){ let last=null; TABS.forEach(t=>(t.incoming||[]).forEach(p=>{ if(p.fromId===TAB_ID(st)&&(p.dmg|0)>0) last=p; })); if(last){ last.trueDmg=(last.trueDmg|0)+(last.dmg|0); last.dmg=0; last.coolSP=1; last.label+=" (True Damage)"; return r+" · Too Cool For You: "+last.label+" deals True Damage"; } }},
+  always: {trueDealt(st,T,p){ if(p.coolSP&&computeFor(T).hpOf("Main Body")<=0){ st.cur.sp=Math.min(computeFor(st).stats.SP,st.cur.sp+2); return " · Too Cool For You: "+tabName(st)+" +2 SP"; } }}
+});
+REG("Toss!",{
+  special: {roll:"GRA",cost:{AP:1},land:p=>{ const A=tabOf(p.fromId); const d=A?computeFor(A).stats.BPD|0:0; ST.hp["Main Body"]=Math.max(0,C.hpOf("Main Body")-d); placeIn(ST,"new"); return "Tossed Far · "+d+" damage (BPD) to the Main Body"; },replace:1}
+});
+REG("Trick Shot",{
+  rules: {trickShot:1}
+});
+REG("Vacuum Blast",{
+  rules: {anyRange:1}
+});
+REG("Vacuum Jump!",{
+  ability: {cost:{AP:1},toggle:()=>!!fxNamed(ST,"Airborne (Vacuum Jump!)"),use:()=>{ const o=fxNamed(ST,"Airborne (Vacuum Jump!)"); if(o){ removeEffect(ST,o.id); return "Landed"; }
+    addEffect(ST,{name:"Airborne (Vacuum Jump!)",src:"Vacuum Jump!",upkeepAP:1,flags:{airborne:1},note:"Immune to Knock Down, traps, Rune Trap, Gooey Trap and Earthquake; 1 AP per turn; ends if a Leg is Bound or at 0 HP"}); return "Airborne"; }}
+});
+REG("Virtual Illness",{
+  ability: {ui:()=>pickTab(TABS.filter(t=>t!==ST&&!isAlly(t,ST)&&techOf(t)),"opponent with Tech")+numIn("AP to spend",1)+sel("",[["","Plain virus"]].concat(["Polymorphic","Multipartite","Companion"].filter(n=>hasName(ST,n)).map(n=>[n,n])),"",'class="abil-in" data-in="k" style="width:auto"'),
+    use:i=>{ const t=tabOf(i.t); if(!t) return false; const ap=Math.max(1,+i.n||1); if(auto("abilityCost")){ if(ST.cur.ap<ap){ note("Not enough AP."); return false; } ST.cur.ap-=ap; } t.temps=t.temps.filter(e=>!e.name.startsWith("Virus")); const tech=techOf(t);
+      addEffect(t,{name:"Virus"+(i.k?": "+i.k:""),src:tabName(ST),hp:ap*10,flags:Object.assign({virus:1},i.k==="Multipartite"?{multipartite:1}:{},i.k==="Polymorphic"?{hidden:1}:{}),age:0,note:(VIRUS[tech]||"")+" · Virus HP "+ap*10+" (Anti-Virus attacks for half their base damage)"+(i.k==="Polymorphic"?" · hidden until Resistance 50+":"")+(i.k==="Multipartite"?" · 5 True Damage per turn":"")+(i.k==="Companion"?" · +5 to Gremlin per turn":"")});
+      return tabName(t)+" infected ("+tech+", "+ap*10+" HP)"; }}
+});
+REG("Waist Grab",{
+  special: {roll:"GRA",part:"Main Body",land:p=>{ addEffect(ST,{name:"Waist Grab",src:p.from,dis:["EVA"],note:"Grabbed around the waist by "+p.from}); return "Evasion disabled"; }}
+});
+REG("Weapon Mastery",{
+  order:5,
+  orders: {landed:5.06},
+  landed(A,o,T,p){ if(!p.freeRoll&&hitIsAtt(p)) return freeNext(A,"ATT","Weapon Mastery"); }
+});
+REG("Whirlwind Dance",{
+  rules: {whirlwind:1}
+});
+REG("Work Up",{
+  ability: {cost:{AP:1},ok:()=>inBattle()?"":"Battle only",use:()=>{ ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+50); return "PP +50"; }}
+});
+REG("Wrongful Insertion",{
+  rules: {itemViolate:1}
+});

@@ -1,0 +1,362 @@
+347	Weapon User	||	Active | Weight: Varies | OD: Varies | Held
+414	Shield Bearer	||	Active | Weight: Varies | OD: Varies | Held
+475	Consumable Connoisseur	||	Active | Weight: Varies | OD: 1/1 | Held
+658	Explosive Crash	||	Active | Weight: Varies | OD: 1/1 | Held
+720	Medical Mending	||	Weight: Various
+732	Pills & Injectables	||	Active | OD: 1/1 | Held | Cost: 1 AP
+812	Adhesive Bandages	||	Passive | Body Adornment | OD: 1/1 | Wearable | Cost: 1 AP
+820	Adhesive Surgical Tape	||	Passive | Body Adornment | OD: 1/1 | Wearable | Cost: 1 AP
+828	Compression Wrap	||	Passive | Body Adornment | OD: 10/10 | Wearable | Cost: 2 AP
+835	Rolled Gauze	||	Passive | Body Adornment | OD: 10/10 | Wearable | Cost: 2 AP
+846	Povidone-Iodine Wipe	||	Active | OD: 1/1 | Held | Cost: 1 AP | Number of Uses: 1
+852	Saline Solution Spray	||	Active | OD: 1/1 | Held | Cost: 1 AP | Number of Uses: 5
+856	Chlorhexidine Solution Spray	||	Active | OD: 1/1 | Held | Cost: 1 AP | Number of Uses: 3
+862	Quick Treatments	||	Active | OD: 1/1 | Held | Cost: 1 AP
+881	Special Ammo	||	Passive | Weight: Varies | Held | OD: 1/1 | Requires A Ranged Weapon To Use
+1067	Underpants	||	Passive | Equipped To: Genitalia or Head | Weight: Feathery
+1083	Bikini Panties	||	Total Max CD: 12/12
+1092	Boyshorts Panties	||	Total Max CD: 20/20
+1101	Brazilian Panties	||	Total Max CD: 14/14
+1111	Cheeky Panties	||	Total Max CD: 10/10
+1121	G-String	||	Total Max CD: 8/8
+1130	High-Waisted Panties	||	Total Max CD: 20/20
+1139	Hipster Panties	||	Total Max CD: 10/10
+1149	Tangas Panties	||	Total Max CD: 10/10
+1159	Thong	||	Total Max CD: 8/8
+1168	T-String	||	Total Max CD: 6/6
+1183	Custom Panties	||	Total Max CD: 30/30
+1194	Briefs	||	Total Max CD: 20/20
+1203	Boxers	||	Total Max CD: 20/20
+1213	Boxer Briefs	||	Total Max CD: 30/30
+1223	Trunks	||	Total Max CD: 20/20
+1234	Long Johns	||	Total Max CD: 50/50
+1245	Jockstrap	||	Total Max CD: 10/10
+1254	Custom Underwear	||	Total Max CD: 60/60
+1264	Bras	||	Passive | Equipped To: Chest | Weight: Feathery
+1281	Bikini Top	||	Total Max CD: 8/8
+1289	Bralette	||	Total Max CD: 10/10
+1297	Padded Bra	||	Total Max CD: 12/12
+1305	Plunge Bra	||	Total Max CD: 8/8
+1315	Push Up Bra	||	Total Max CD: 12/12
+1323	Sports Bra	||	Total Max CD: 10/10
+1337	T-Shirt Bra	||	Total Max CD: 12/12
+1345	Wireless	||	Total Max CD: 10/10
+1354	Custom Bra	||	Total Max CD: 20/20
+1361	Undershirt	||	Passive | Equipped To: Chest | Weight: Feathery
+1383	Crew Neck	||	Total Max CD: 20/20
+1394	Long-Sleeved	||	Total Max CD: 40/40
+1406	V-Neck	||	Total Max CD: 20/20
+1417	White Cotton Tank Top	||	Total Max CD: 10/10
+1428	Custom Undershirt	||	Total Max CD: 60/60
+1438	Shapewear	||	Passive | Equipped To: Varies | Weight: Feathery
+1445	Bodystocking	||	Equipped To: Chest
+1446	Equipped To: Chest	||	Total Max CD: 30/30
+1462	Bustier	||	Equipped To: Chest
+1463	Equipped To: Chest	||	Total Max CD: 10/10
+1472	Corset	||	Equipped To: Stomach
+1484	Girdle	||	Equipped To: Stomach
+1485	Equipped To: Stomach	||	Total Max CD: 30/30
+1497	Pantyhose	||	Equipped To: Hips
+1498	Equipped To: Hips	||	Total Max CD: 20/20
+1510	Custom Shapewear	||	Equipped To: Stomach
+1511	Equipped To: Stomach	||	Total Max CD: 50/50
+1535	Shirts	||	Passive | Equipped To: Chest | Weight: Feathery
+1543	Blouse	||	Total Max CD: 50/50
+1554	Bustier Top	||	Total Max CD: 20/20
+1562	Detachable Sleeve	||	Equipped To: Upper or Lower Arm
+1574	Draped Top	||	Total Max CD: 30/30
+1584	Dress Shirt	||	Total Max CD: 50/50
+1595	Long Sleeved Crop Top	||	Total Max CD: 40/40
+1627	Sweater	||	Total Max CD: 100/100
+1638	Tank Top	||	Total Max CD: 30/30
+1648	Tank Crop Top	||	Total Max CD: 20/20
+1674	Custom Shirt	||	Total Max CD: 120/120
+1683	Pants	||	Passive | Equipped To: Hips | Weight: Feathery
+1699	Bell Bottoms Pants	||	Total Max CD: 100/100
+1711	Bootcut Pants	||	Total Max CD: 110/110
+1722	Capri Pants	||	Total Max CD: 80/80
+1734	Cargo Pants	||	Total Max CD: 160/160
+1746	Culottes	||	Total Max CD: 90/90
+1769	Dress Pants	||	Total Max CD: 90/90
+1780	Harem Pants	||	Total Max CD: 100/100
+1793	Jeans	||	Total Max CD: 120/120
+1804	Leather Pants	||	Total Max CD: 70/70
+1815	Leggings	||	Total Max CD: 30/30
+1826	Palazzo Pants	||	Total Max CD: 90/90
+1838	Relaxed-Fit Pants	||	Total Max CD: 120/120
+1849	Skinny Pants	||	Total Max CD: 60/60
+1860	Slim-Fit Pants	||	Total Max CD: 90/90
+1872	Straight-Leg Pants	||	Total Max CD: 130/130
+1882	Stirrup Pants	||	Total Max CD: 40/40
+1895	Sweatpants	||	Total Max CD: 100/100
+1906	Tapered Pants	||	Total Max CD: 110/110
+1918	Yoga Pants	||	Total Max CD: 50/50
+1931	Custom Pants	||	Total Max CD: 180/180
+1941	Shorts	||	Passive | Equipped To: Hips | Weight: Feathery
+1957	Bermuda Shorts	||	Total Max CD: 60/60
+1967	Booty Shorts	||	Total Max CD: 20/20
+1976	Boyfriend Shorts	||	Total Max CD: 100/100
+1987	Cargo Shorts	||	Total Max CD: 120/120
+1997	Cut Off Shorts	||	Total Max CD: 90/90
+2008	Daisy Dukes Shorts	||	Total Max CD: 50/50
+2018	Dolphin Shorts	||	Total Max CD: 30/30
+2028	Hiking Shorts	||	Total Max CD: 120/120
+2039	Paperbag Shorts	||	Total Max CD: 60/60
+2051	Skorts	||	Total Max CD: 50/50
+2062	Custom Shorts	||	Total Max CD: 140/140
+2071	Skirts	||	Passive | Equipped To: Hips | Weight: Feathery
+2081	A-Line Skirt	||	Total Max CD: 90/90
+2092	Asymmetrical Skirt	||	Total Max CD: 50/50
+2103	Bell Skirt	||	Total Max CD: 150/150
+2116	Bubble Skirt	||	Total Max CD: 80/80
+2127	Circle Skirt	||	Total Max CD: 80/80
+2138	Cowl Skirt	||	Total Max CD: 60/60
+2149	Handkerchief Skirt	||	Total Max CD: 70/70
+2159	High Waist Skirt	||	Total Max CD: 80/80
+2171	Kilt	||	Total Max CD: 70/70
+2181	Mermaid Skirt	||	Total Max CD: 90/90
+2193	Mini Skirt	||	Total Max CD: 30/30
+2209	Mullet Skirt	||	Total Max CD: 70/70
+2220	Pencil Skirt	||	Total Max CD: 50/50
+2231	Peplum Skirt	||	Total Max CD: 50/50
+2242	Sarong	||	Total Max CD: 50/50
+2252	Tulip Skirt	||	Total Max CD: 50/50
+2269	Custom Skirt	||	Total Max CD: 160/160
+2280	Dresses	||	Passive | Equipped To: Chest | Weight: Feathery
+2291	Babydoll Dress	||	Total Max CD: 40/40
+2305	Ballroom Gown	||	Total Max CD: 100/100
+2319	Bardot Dress	||	Total Max CD: 80/80
+2335	Blazer Dress	||	Total Max CD: 130/130
+2351	Bodycon Dress	||	Total Max CD: 40/40
+2367	Coat Dress	||	Total Max CD: 210/210
+2405	Column Dress	||	Total Max CD: 80/80
+2420	Empire Dress	||	Total Max CD: 90/90
+2435	Traje De Flamenca	||	Total Max CD: 130/130
+2455	Halter Dress	||	Total Max CD: 70/70
+2469	Peasant Dress	||	Total Max CD: 160/160
+2487	Qipao	||	Total Max CD: 48/48
+2502	Skater Dress	||	Total Max CD: 40/40
+2517	Sheath Dress	||	Total Max CD: 30/30
+2531	Shift Dress	||	Total Max CD: 40/40
+2545	Slip Dress	||	Total Max CD: 20/20
+2559	Smock Dress	||	Total Max CD: 60/60
+2574	Sundress	||	Total Max CD: 90/90
+2589	Sweater Dress	||	Total Max CD: 180/180
+2604	Swing Dress	||	Total Max CD: 50/50
+2620	Tiered Dress	||	Total Max CD: 90/90
+2635	Trapeze Dress	||	Total Max CD: 50/50
+2651	Wrap Dress	||	Total Max CD: 50/50
+2666	Custom Dress	||	Total Max CD: 200/200
+2681	One-Piece	||	Passive | Equipped To: Shoulders | Weight: Feathery
+2687	Leotard	||	Total Max CD: 20/20
+2703	Unitard	||	Total Max CD: 40/40
+2719	One-Piece Swimsuit	||	Total Max CD: 20/20
+2734	Jumpsuit	||	Total Max CD: 60/60
+2750	Tunic	||	Total Max CD: 90/90
+2765	Custom One-Piece	||	Total Max CD: 120/120
+2788	Coat	||	Passive | Equipped To: Chest | Weight: Medium
+2803	Car Coat	||	Total Max CD: 240/240
+2820	Chesterfield Coat	||	Total Max CD: 190/190
+2838	Cocoon Coat	||	Total Max CD: 220/220
+2854	Duster Coat	||	Total Max CD: 100/100
+2871	Lab Coat	||	Total Max CD: 80/80
+2891	Parka	||	Total Max CD: 300/300
+2909	Peacoat	||	Total Max CD: 190/190
+2925	Raincoat	||	Total Max CD: 90/90
+2940	Swing Coat	||	Total Max CD: 150/150
+2956	Teddy Coat	||	Total Max CD: 170/170
+2971	Trench Coat	||	Total Max CD: 240/240
+2988	Wrap Coat	||	Total Max CD: 80/80
+3004	Custom Coat	||	Total Max CD: 330/330
+3019	Jacket	||	Passive | Equipped To: Shoulders | Weight: Feathery
+3029	Anorak	||	Total Max CD: 100/100
+3041	Aviator Jacket	||	Total Max CD: 100/100
+3055	Biker Jacket	||	Total Max CD: 110/110
+3070	Blazer	||	Total Max CD: 40/40
+3085	Bomber Jacket	||	Total Max CD: 80/80
+3101	Cropped Jacket	||	Total Max CD: 50/50
+3112	Field Jacket	||	Total Max CD: 120/120
+3126	Mess Jacket	||	Total Max CD: 30/30
+3139	Norfolk Jacket	||	Total Max CD: 60/60
+3156	Shacket	||	Total Max CD: 60/60
+3169	Softshell Jacket	||	Total Max CD: 40/40
+3185	Sport Jacket	||	Total Max CD: 60/60
+3201	Suit Jacket	||	Total Max CD: 50/50
+3216	Swallowtail Jacket	||	Total Max CD: 50/50
+3232	Trucker Jacket	||	Total Max CD: 90/90
+3248	Tuxedo	||	Total Max CD: 50/50
+3262	Varsity Jacket	||	Total Max CD: 80/80
+3276	Windbreaker	||	Total Max CD: 20/20
+3289	Custom Jacket	||	Total Max CD: 150/150
+3302	Robe	||	Passive | Equipped To: Shoulders | Weight: Light
+3312	Angarkha	||	Total Max CD: 60/60
+3331	Buffalo Robe	||	Total Max CD: 168/168
+3350	Clergy Robes	||	Total Max CD: 40/40
+3368	Kāṣāya	||	Total Max CD: 108/108
+3388	Kaftan	||	Total Max CD: 40/40
+3409	Kimono	||	Total Max CD: 112/112
+3428	Custom Robe	||	Total Max CD: 120/120
+3443	Protective Gear	||	Passive | Equipped To: Varies | Weight: Varies
+3452	Apron	||	Equipped To: Shoulders | Weight: Light
+3453	Equipped To: Shoulders | Weight: Light	||	Total Max CD: 120/120
+3478	Pinafore	||	Equipped To: Shoulders | Weight: Feathery
+3479	Equipped To: Shoulders | Weight: Feathery	||	Total Max CD: 50/50
+3498	Poncho	||	Equipped To: Shoulders | Weight: Feathery
+3499	Equipped To: Shoulders | Weight: Feathery	||	Total Max CD: 60/60
+3520	Gas Mask	||	Equipped To: Head | Weight: Feathery
+3544	Fire Proximity Suit	||	Equipped To: Chest | Weight: Heavy
+3545	Equipped To: Chest | Weight: Heavy	||	Total Max CD: 280/280
+3561	Fire Proximity Helmet	||	Equipped To: Head | Weight: Feathery
+3572	Hazmat Suit	||	Equipped To: Chest | Weight: Cumbersome
+3573	Equipped To: Chest | Weight: Cumbersome	||	Total Max CD: 420/420
+3588	Hazmat Helmet	||	Equipped To: Head | Weight: Feathery
+3600	Atmospheric Diver Suit	||	Equipped To: Chest | Weight: Leaden
+3601	Equipped To: Chest | Weight: Leaden	||	Total Max CD: 560/560
+3617	Atmospheric Diver Helmet	||	Equipped To: Head | Weight: Feathery
+3648	Armor Piece	||	Passive | Equipped To: Varies | Weight: Varies
+3762	Mask	||	Passive | Outerwear | Weight: Feathery | OD: 1/1
+3772	Eyewear	||	Passive | Outerwear | Weight: Feathery | OD: 1/1
+3801	Earplugs	||	Passive | Body Adornment | Weight: Feathery | OD: 1/1
+3827	Earmuffs	||	Passive | Outerwear | Weight: Feathery | OD: 5/5
+3831	Headphones	||	Passive | Outerwear | Weight: Light | OD: 2/2
+3853	Hat	||	Passive | Over Adornment | Weight: Light | OD: 5/5
+3913	Extra Storage	||	Passive | Over Adornment
+3936	Tie	||	Passive | Overwear | Weight: Feathery | OD: 5/5
+3943	Scarf	||	Passive | Overwear | Weight: Feathery | OD: 20/20
+3949	Cape	||	Passive | Over Adornment | Weight: Feathery | OD: 10/10
+3956	Pasties	||	Passive | Body Adornment | Weight: Feathery | OD: 1/1
+3974	Gloves	||	Passive | Overwear | Equipped To: Lower Arm | Weight: Feathery | OD: Variable
+4006	Fake Nails	||	Passive | Body Adornment | Weight: Feathery | OD: 1/1
+4014	Cufflink	||	Passive | Over Adornment | Weight: Feathery | OD: 1/1
+4022	Wristwatch	||	Passive | Overwear | Weight: Light | OD: 3/3
+4029	Footwear	||	Passive | Outerwear | Weight: Feathery | OD: Variable
+4051	Socks	||	Passive | Underclothes | Weight: Feathery | OD: 5/5
+4069	Belt	||	Passive | Outerwear | Weight: Light | OD: 10/10
+4075	Enchanted Jewelry	||	Active & Passive | Outerwear (Unless Attached) | Weight: Feathery | OD: 100/100
+4087	There are Two Methods they can use to store Mana.	||	Passive | Description
+4089	Passive | Description	||	Active
+4115	Enchanted Piercings	||	Active & Passive | Body Adornment | Weight: Feathery | Cannot be Targeted
+4136	There are Two Methods they can use to store Mana.	||	Passive | Description
+4137	Passive | Description	||	Active
+4190	Clasp	||	Passive | Weight: Light | Wearable: Outerwear | OD: 2/2 | Cost: 1 AP
+4197	Brush	||	Active | Weight: Light | Held | OD: 4/4 | Cost: 2 AP
+4211	Comb	||	Active | Weight: Light | Held | OD: 4/4 | Cost: 2 AP
+4218	Dryer	||	Active | Weight: Medium | Held | OD: 10/10 | Cost: 1 AP
+4223	Thermos	||	Active | Weight: Light | Held | OD: 5/5
+4244	Mimikaki	||	Active | Weight: Feathery | Held | OD: 1/1 | Cost: 1 AP
+4253	Fragrant Mixture	||	Active | Weight: Light | Held | OD: 1/1 | Cost: 2 AP
+4264	Megaphone	||	Active | Weight: Medium | Held | OD: 5/5 | Cost: 0 AP
+4278	Cheer Gear	||	Active
+4285	Banner	||	Passive | Weight: Medium | Held | OD: 1/1
+4289	Pom Pom	||	Passive | Weight: Light | Held | OD: 1/1
+4294	Spirit Stick	||	Passive | Weight: Light | Held | OD: 1/1
+4300	Foam Finger	||	Passive | Weight: Light | Held | OD: 1/1
+4310	Roller Skates	||	Passive | Weight: Light | Wearable: Overwear | OD: 20/20
+4320	Skateboard	||	Active | Weight: Medium | Held | OD: 10/10 | Cost: 1 AP To Ride Or Step Off
+4339	Kick Scooter	||	Passive | Weight: Medium | Held | OD: 10/10
+4351	Laser Pointer	||	Active | Weight: Light | Held | OD: 1/1 | Cost: 1 AP
+4362	Musical Instrument	||	Active | Weight: Varies | Held | OD: Varies | Cost: 1 AP
+4425	Audio Recorder	||	Active | Weight: Light | Held | OD: 5/5 | Cost: 1 AP
+4458	Professional Camera	||	Active | Weight: Heavy | Held | OD: 5/5 | Cost: 2 AP
+4467	Flashlight	||	Active | Weight: Medium | Held | OD: 10/10 | Cost: 1 AP
+4476	Cellphone	||	Active | Weight: Light | Held | OD: 1/1
+4504	Umbrella	||	Passive | Weight: Light | Held | OD: 5/5
+4574	Sewing Kit	||	Active | Weight: Light | Held | OD: 10/10 | Cost: 1 AP
+4586	Heavy Duty Duct Tape	||	Active | Weight: Light | Held | OD: 15/15 | Cost: 2 AP
+4592	Universal Screwdriver	||	Active | Weight: Light | Held | OD: 10/10 | Cost: 1 AP
+4601	Crazy Glue	||	Active | Weight: Light | Held | OD: 5/5 | Cost: 1 AP
+4608	Machinist’s Hammer	||	Active | Weight: Medium | Held | OD: 20/20 | Cost: 1 AP
+4617	Magic Marker	||	Active | Weight: Light | Held | OD: 1/1
+4626	Mirror	||	Active | Weight: Varies | Held | OD: 1/1 | Cost: 1 AP
+4667	Unrefined Gemstone	||	Active | Weight: Heavy | Held | OD: 20/20 | Cost: 1 AP
+4698	Cross	||	Active | Weight: Light | Held | OD: 1/1 | Cost: 1 AP | Requires Character to be Blessed To
+4747	Tria Prima	||	Active | Weight: Varies | Held | OD: 1/1 | Cost: 1 AP
+4883	Thoth Tarot	||	Active | Weight: Light | Held | OD: 1/1 | Cost: 1 AP
+5002	Spiritual Object	||	Active | Weight: Light | Held | OD: 10/10
+5030	Iron Bell	||	Active | Weight: Light | Held | OD: 3/3 | Cost: 1 AP
+5036	Yoni Egg	||	Passive | Weight: Feathery | Insertable: Pussy | Max Penetration Stage: 5 | OD: 20/20
+5049	Grimoire	||	Active | Weight: Varies | Held | OD: Varies | Cost: 1 AP To Cast Spell
+5088	Seals of Ars Goetia	||	Passive | Weight: Light | Held | OD: 10/10 | Requires Otherworldly Entity
+5783	Body will receive Damage at the Beginning of Their Turn as long as Focalor is	||	Active. The Amount of Damage is Equivalent to Twenty Percent of their Total
+6350	Photoacoustic Microphone	||	Passive | Weight: Light | Held | OD: 5/5
+6366	Hyperspace Cube	||	Active | Weight: Light | Held | OD: 10/10 | Cost: 1 AP
+6379	EMP Ray	||	Active | Weight: Heavy | Held | OD: 1/1 | Cost: 1 AP
+6442	Jetpack	||	Active | Weight: Cumbersome | Wearable: Over Adornment | OD: 30/30
+6452	Gravity Drive	||	Active | Weight: Medium | Wearable: Outerwear | OD: 10/10
+6457	Magnetic Rise	||	Active | Weight: Medium | Wearable: Outerwear | OD: 10/10
+6462	Jet Boots	||	Active | Weight: Light | Wearable: Outerwear | OD: 5/5
+6470	Augmented Reality Visor	||	Active | Weight: Light | Wearable: Outerwear | OD: 1/1
+6532	Shield)	||	Active | Weight: Varies | Wearable: Over Adornment | OD: 1/1 | Cost: 1 AP To Toggle On
+6560	O.R.A.L. (Oxygen Recycler Artificial Lung)	||	Passive | Weight: Feathery | Wearable: Body Adornment | OD: 1/1
+6577	M.A.T.E.D. (Mass Atomization Temporal Euclid Device)	||	Active | Weight: Light | Held | OD: 1/1 | Cost: 2 AP To Pair / 1 AP To Use
+6644	R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster)	||	Active | Weight: Cumbersome | Held | OD: 50/50 | Cost: 1 AP
+6697	T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle)	||	Active | Weight: Leaden | Held | OD: 30/30 | Cost: 1 AP To Fire & Disengage
+6714	C.A.P.T.U.R.E (Capsulize Atomic Portable Titanium Utilitarian Restrain Ellipsoid)	||	Active | Weight: Light | Held | OD: 10/10
+6761	P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)	||	Passive | Weight: Varies | Held | OD: Varies
+6821	S.U.C.C (Supernatural Unit Concavity Creator)	||	Active | Weight: Light | Held | OD: 1/1 | Cost: 1 AP
+6841	Suction Cups	||	Passive | Weight: Feathery | Wearable: Body Adornment | OD: 1/1
+6858	Pressure Tank	||	Active | Weight: Varies | Wearable: Over Adornment | OD: Varies
+6886	Milk Rifle	||	Active | Weight: Varies | Held | OD: Varies
+6916	D.R.A.I.N (Detain Remove Analyze Isolate Negate)	||	Active | Weight: Leaden | Held | OD: 10/10 | Cost: 2 AP
+7016	Blindfold	||	Passive | Initiated By Grapple | Weight: Feathery | Wearable: Underclothes | Roll Strength: 10 |
+7039	Trance Goggles	||	Passive | Initiated By Grapple | Weight: Feathery | Wearable: Outerwear | Roll Strength: 10
+7054	Brainwashing Headphones	||	Passive | Initiated By Grapple | Weight: Light | Wearable: Outerwear | Roll Strength: 25 |
+7083	Obedience Collar	||	Passive | Initiated By Grapple | Weight: Medium | Wearable: Outerwear | Roll Strength: 70 | OD
+7149	Shock Collar	||	Passive | Initiated By Grapple | Weight: Medium | Wearable: Outerwear | Roll Strength: 70 | OD
+7216	Shock Collar Remote	||	Active | Weight: Light | Held | OD 1/1
+7221	Victim Collar	||	Passive | Initiated By Grapple | Weight: Medium | Wearable: Outerwear | Roll Strength: 70 | OD
+7229	Bell Collar	||	Passive | Initiated By Grapple | Weight: Light | Wearable: Outerwear | Roll Strength: 70 |
+7266	Ball Gag	||	Passive | Initiated By Grapple | Weight: Feathery | Wearable: Body Adornment | Roll Strength: 50 |
+7274	Ring Gag	||	Passive | Initiated By Grapple | Weight: Feathery | Wearable: Body Adornment | Roll Strength: 70 |
+7284	Dildo Gag	||	Passive | Initiated By Violate | Weight: Medium | Insertable: Oral | Max Penetration Stage: 5 | Roll
+7294	Strap-On Gag	||	Passive | Initiated By Grapple | Weight: Medium | Wearable: Over Adornment | Roll Strength: 50 |
+7307	Funnel Gag	||	Passive | Initiated By Grapple | Weight: Medium | Wearable: Body Adornment | Roll Strength: 50 |
+7320	Bridle	||	Passive | Initiated By Grapple | Weight: Feathery | Wearable: Overwear | Roll Strength: 30 | OD
+7345	Tentacle Gag	||	Passive | Initiated By Grapple | Weight: Heavy | Wearable: Body Adornment | Roll Strength: 80 | HP
+7371	Wand Vibrator	||	Active | Initiated By Lewd or Violate | Weight: Medium | Insertable: Pussy | Max Penetration Stage:
+7379	Clitoral Vibrator	||	Active | Initiated By Lewd | Weight: Medium | Held | OD 3/3
+7388	Rabbit Vibrator	||	Active | Initiated By Violate | Weight: Medium | Insertable: Pussy | Max Penetration Stage: 4 | OD
+7400	Bullet Vibrator	||	Active | Initiated By Lewd or Violate | Weight: Light | Insertable: Pussy Or Ass | Max Penetration
+7410	Egg Vibrator	||	Active | Initiated By Lewd or Violate | Weight: Light | Insertable: Pussy Or Ass | Max Penetration
+7421	Payload Vibrator	||	Active | Initiated By Violate | Weight: Medium | Insertable: Pussy Or Ass | Max Penetration Stage: 4
+7439	Nipple Ring Vibrator	||	Passive | Initiated By Grapple | Weight: Feathery | Wearable: Body Adornment | Roll Strength: 25 |
+7447	Clit Ring Vibrator	||	Passive | Initiated By Grapple | Weight: Feathery | Wearable: Body Adornment | Roll Strength: 25 |
+7456	Vibrator Remote	||	Active | Weight: Feathery | Held | OD 1/1 | AP Cost: 2 To Pair & Unpair / 1 AP To Use
+7464	Strap-On Dildo	||	Active | Initiated By Violate | Weight: Medium | Wearable: Body Adornment | OD 20/20
+7472	Double-Sided Dildo	||	Active | Initiated By Violate | Weight: Medium | Held | OD 25/25
+7482	Exotic Dildo	||	Active | Initiated By Violate | Weight: Medium | Held | OD 25/25
+7491	Cursed Dildo	||	Active | Initiated By Violate | Weight: Heavy | Held | OD 40/40
+7507	Pussy Onahole	||	Active | Initiated By Violate | Weight: Light | Held | OD 5/5
+7528	Mouth Onahole	||	Active | Initiated By Violate | Weight: Light | Held | OD 5/5
+7547	Ass Onahole	||	Active | Initiated By Violate | Weight: Medium | Held | OD 10/10
+7564	Voodoo Onahole	||	Active | Initiated By Violate | Weight: Medium | Held | OD 10/10
+7582	Mimic Onahole	||	Active | Initiated By Violate | Weight: Light | Held | OD 5/5
+7593	Anal Beads	||	Active | Initiated By Violate | Weight: Light | Insertable: Ass | Max Penetration Stage: 5 | OD 6/6
+7604	Silicone Butt Plug	||	Active | Initiated By Violate | Weight: Various | Insertable: Ass | Max Penetration Stage: 5 | OD:
+7628	Crystal Butt Plug	||	Active | Initiated By Violate | Weight: Medium | Insertable: Ass | Max Penetration Stage: 5 | OD
+7638	Tail Butt Plug	||	Active | Initiated By Violate | Weight: Medium | Insertable: Ass | Max Penetration Stage: 5 | OD
+7651	Lube	||	Active | Initiated For 1 AP | Weight: Light | Held | OD 1/1
+7657	Aphrodisiac Oil	||	Active | Initiated By Lewd | Weight: Light | Held | OD 1/1
+7663	Sedative Oil	||	Active | Initiated By Lewd | Weight: Light | Held | OD 1/1
+7669	Brainwash Oil	||	Active | Initiated By Lewd | Weight: Light | Held | OD 1/1
+7678	Tape	||	Active | Initiated By Grapple | Weight: Feathery | Wearable: Over Adornment | Roll Strength: 25 |
+7691	Zip Tie	||	Passive | Initiated By Grapple | Weight: Feathery | Wearable: Overwear | Roll Strength: 50 | OD
+7703	Handcuffs	||	Passive | Initiated By Grapple | Weight: Light | Wearable: Overwear | Roll Strength: 50 | OD 20/20
+7714	Animal Gear	||	Passive | Initiated By Grapple | Weight: Feathery | Wearable: Overwear | Roll Strength: 10 | OD
+7729	Chastity Device	||	Passive | Initiated By Grapple | Weight: Medium | Wearable: Underclothes | Roll Strength: 90 | OD
+7746	Special Key	||	Active | Weight: Feathery | Held | OD 10/10 | Cost: 1 AP To Lock or Unlock
+7765	Rope	||	Active & Passive | Initiated By Grapple | Weight: Heavy | Wearable: Over Adornment | Roll Strength: 70 | OD
+7787	Hardening Glue	||	Active | Initiated By Grapple | Weight: Light | Held | Roll Strength: 70 | OD 1/1 (When used: OD
+7803	Steel Chains	||	Active & Passive | Initiated By Grapple | Weight: Heavy | Wearable: Over Adornment | Roll Strength: 90 | OD
+7826	Bodysack	||	Active & Passive | Initiated By Grapple | Weight: Heavy | Wearable: Over Adornment | Roll Strength: 50 | OD
+7858	Titanium Carbon Fiber Net	||	Passive | Initiated By Grapple | Weight: Cumbersome | Wearable: Over Adornment
+7870	Paddle	||	Active | Initiated By Lewd | Weight: Medium | Held | OD 3/3
+7877	Cane	||	Active | Initiated By Lewd | Weight: Medium | Held | OD 5/5
+7883	Balanced Flogger	||	Active | Initiated By Lewd | Weight: Light | Held | OD 3/3
+7889	Ball Handle Flogger	||	Active | Initiated By Lewd | Weight: Medium | Held | OD 2/2
+7898	Cat O' Nine Tails Flogger	||	Active | Initiated By Lewd | Weight: Medium | Held | OD 9/9
+7906	Leather Bullwhip	||	Active | Initiated By Attack, Lewd, or Grapple | Weight: Heavy | Held | OD 20/20
+7932	Something of Note	||	Passive | Weight: Varies | Held, Wearable, or Insertable | OD: Varies
+7959	Challenge Badge	||	Passive | Weight: Feathery | Wearable
+8266	Description	||	Passive  When at Max Mana, all excess Mana earned either through
+8271	Gemstone Accessories they have.	||	Active | The Character can choose to fill an Gemstone Accessory

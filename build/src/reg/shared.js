@@ -1,0 +1,46 @@
+// ======================= REGISTRY: SHARED HELPERS =======================
+// Small helpers several records use. Entry-specific helpers sit above their record in the book files.
+const recOf=(st,n)=>st.chars.concat(st.traits).find(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].n===n);
+// Items (Item registry plan): the record's static `item` properties, and lookups by name over the equipped copies
+function itemRec(e){ const R=e&&REGS[e.n]; return (R&&R.item)||{}; }
+function itemIs(o,flag){ return !!itemRec(o&&BYKEY[o.key])[flag]; }
+function itemsNamed(st,n){ return (st.items||[]).filter(o=>itemActive(o)&&BYKEY[o.key].n===n); }
+function hasItem(st,n){ return itemsNamed(st,n).length>0; }
+function itemCount(st,n){ return itemsNamed(st,n).reduce((a,o)=>a+(o.qty||1),0); }
+// the Item that plays a role (found:"weapon" …) for code that hands one out
+function itemFor(role){ const n=Object.keys(REGS).find(k=>REGS[k].item&&REGS[k].item.found===role); return n||""; }
+// does a record do anything the sheet runs (not only static Item properties)? "By hand" is offered only then
+function regActs(R){ return !!R&&Object.keys(R).some(k=>!["name","order","orders","note","item","proficiency","boosts","boostKey"].includes(k)); }
+// an Item's own events and Use (only its own record; "by hand" skips them)
+function itemEvent(st,o,ev,...a){ if(!o||o.manual) return; const e=BYKEY[o.key]||{}, R=REGS[e.n]; if(!R) return; if(typeof R[ev]==="function") return regSafe(R,ev,()=>R[ev](st,o,...a));
+  const pe=R.applied&&e.g==="Pacification Equipment"&&peWorn(e)&&R.applied[ev==="equip"?"placed":"removed"]; if(pe&&["equip","unequip","dropped"].includes(ev)) return regSafe(R,ev,()=>pe.call(R,st,o,null)); }
+const recsOf=(st,n)=>st.chars.concat(st.traits).filter(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].n===n);
+const condLabel=(o,start)=>{ const e=BYKEY[o.key]; const c=entryConds(e,o,false).find(c=>c[0].startsWith(start)); return c?c[0]:null; };
+const setCond=(o,start,v)=>{ const l=condLabel(o,start); if(!l) return; o.c=o.c||{}; o.c[l]=!!v; };
+const zoneCovered=(st,z)=>{ const c=computeFor(st).cov.parts[ZONE_PART[z]]; return !!(c&&c.covered); };
+const elemOf=n=>String(n).split(":")[0].trim();
+const DICE_STEPS=[200,100,75,50,25,10];
+const diceDown=(d,n)=>{ let i=DICE_STEPS.indexOf(d); if(i<0) i=DICE_STEPS.findIndex(x=>x<=d); i+=n; return i>=DICE_STEPS.length?0:DICE_STEPS[i]; };
+const ALL_ROLLS=["ATT","GRA","LEW","CUR","VIO","EVA","ESC","STR","RES","BAR","SHD"];
+const ROLL_KEY=/^(ATT|GRA|LEW|CUR|VIO|EVA|ESC|STR|RES|BAR|SHD|OFF|REACT|C5|CORE)$/;
+const isRollMod=k=>{ const p=parseKey(k); return p.op==="+"&&ROLL_KEY.test(p.k); };
+const spMaxOf=st=>computeFor(st).stats.SP|0;
+const addSP=(st,n,why)=>{ const mx=spMaxOf(st); const b=st.cur.sp|0; st.cur.sp=n==="max"?mx:Math.min(mx,b+n); if(st.cur.sp!==b) (st.log=st.log||[]).unshift({title:why,body:"SP "+b+" → "+st.cur.sp,turn:st.cur.turn,t:Date.now()}); };
+const rollInfoType=info=>info.spell?"SPELL":info.key;
+// a hit that landed: an Attack / a Spell / a Physical roll
+const hitIsAtt=p=>p.type==="ATT"&&!p.textSpell, hitIsSpell=p=>p.type==="SPELL"||!!p.textSpell, hitIsPhys=p=>["ATT","GRA","LEW","VIO"].includes(p.type)&&!p.textSpell;
+// a free follow-up action next turn (Weapon Mastery, Molester …)
+function freeNext(A,k,label){ const F=A.cur.freeNext=A.cur.freeNext||{}; F[k]=(F[k]|0)+1; return label+": a free "+(RNAME[k]||"Spell")+" next turn"; }
+// the Shadow made by Shadow Puppetry
+const shadowOf=st=>TABS.find(t=>t.id&&t.id.name==="Shadow of "+tabName(st));
+// Spells that help an ally (Soteriology, Tribute)
+const HELP_SPELLS=["Cleanse","Purify","Purge","Revive","Detox"];
+// the roll being set up: a Spell (Combat Spell, Magic Trait Spell or Mana Barrier) / a Physical Attack
+const rollIsSpell=()=>{ const t=ST.roll.type||""; return t.startsWith("SPELL:")||t.startsWith("TSPELL:")||t==="BAR"; };
+const physAttack=()=>ST.roll.type==="ATT"&&!curTraitSpell();
+// a Characteristic that turns into another (Clean Conscience → Perverted Thoughts, Starry → Jaded)
+const swapChar=(st,from,to,why)=>{ const o=st.chars.find(x=>BYKEY[x.key]&&BYKEY[x.key].n===from); const e=E.find(x=>x.n===to&&x.b==="Body"); if(!o||!e) return; o.key=e.key; delete o.c; (st.log=st.log||[]).unshift({title:from+" → "+to,body:why,turn:st.cur.turn,t:Date.now()}); };
+// infinite HP: Immortal (the Main Body; every part with Undead) and an Otherworldly Entity (every part)
+const entityOf=st=>st&&st.cur&&st.cur.entity;
+function infiniteParts(st){ if(entityOf(st)) return "all"; if(!hasName(st,"Immortal")||st.cur.immRent) return null; return hasName(st,"Undead")?"all":"main"; }
+const isInf=(st,part)=>{ const k=infiniteParts(st); return k==="all"||(k==="main"&&part==="Main Body"); };

@@ -1,0 +1,76 @@
+// ---------------------------------------------------------------- GEMSTONE HOST
+// Form comes from the entry's tier (0 Devil's Blessing, 1 Power Core). Damage bonus, Curse vulnerability and lust-check
+// strength scale with the Pleasure tier (pptier: 0 / 1–199 / 200–399 / 400–599 / 600–799 / 800+).
+const GEM={"Devil’s Blessing":{od:5,mm:100,mr:10,up:{OD:5,MM:100,MR:10},dmg:8,curse:10},"Power Core":{od:10,mm:50,mr:5,up:{OD:10,MM:50,MR:5},dmg:4,curse:5}};
+const GEM_PARTS=[["Head","Head"],["Tongue","Head"],["Shoulders","Shoulders"],["Right Upper Arm","R Upper Arm"],["Right Lower Arm","R Lower Arm"],["Left Upper Arm","L Upper Arm"],["Left Lower Arm","L Lower Arm"],["Chest","Chest"],["Breast","Chest"],["Stomach","Stomach"],["Genitalia","Genitalia"],["Ass","Ass"],["Hips","Hips"],["Right Upper Leg","R Upper Leg"],["Right Lower Leg","R Lower Leg"],["Left Upper Leg","L Upper Leg"],["Left Lower Leg","L Lower Leg"]];
+const PP_RANGES=["0 PP","1–199 PP","200–399 PP","400–599 PP","600–799 PP","800+ PP"];
+const hasMain=(st,g)=>st.chars.some(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].g===g&&BYKEY[o.key].s==="Main");
+function gemForm(o,e){ return (tierOf(e,o,1)||["Devil’s Blessing"])[0]; }
+function gemStats(o,e){ const A=advOf(o,e), G=GEM[gemForm(o,e)]; const lvl=1+fl((A.ep|0)/100); const s={lvl,od:G.od,mm:G.mm,mr:G.mr}; for(let L=2;L<=lvl;L++){ const u=(A.ups||{})[L]; if(u) s[u.toLowerCase()]+=G.up[u]; } return s; }
+function gemState(st){ const o=advChar(st,"Gemstone Host"); if(!o) return null; const e=BYKEY[o.key]; const A=advOf(o,e); const S=gemStats(o,e); if(A.od==null) A.od=S.od; if(A.mm==null) A.mm=S.mm; return {o,e,A,S,form:gemForm(o,e)}; }
+function gemHost(st,A){ const w=hasMain(st,"Womb"), b=hasMain(st,"Balls"); if(w&&b) return A.host==="Balls"?"Balls":"Womb"; return b?"Balls":"Womb"; }
+function gemLustStr(st,A,t){ return (gemHost(st,A)==="Balls"?30:15)*t; }
+function gemStoredMana(st){ const g=gemState(st); return g&&g.A.od>0?Math.max(0,g.A.mm|0):0; }
+// Mana loss drains the gemstone first; returns what is left for the character
+function gemDrain(n){ const g=gemState(ST); if(!g||g.A.od<=0||!n) return n; const take=Math.min(g.A.mm|0,n); g.A.mm-=take; return n-take; }
+// Power Core: sexual damage from Pussy penetration stage 5–6 hits its OD instead of the Main Body (overflow still blocked)
+function gemAbsorb(dmg,zone){ const g=gemState(ST); if(!g||g.form!=="Power Core"||g.A.od<=0||zone!=="P"||(ST.pen.Pussy|0)<5) return null; const b=g.A.od; g.A.od=Math.max(0,b-dmg); if(!g.A.od) g.A.mm=0; return "Power Core absorbed "+dmg+" (OD "+b+"→"+g.A.od+(g.A.od?"":", broken")+")"; }
+function gemTurn(notes){ const g=gemState(ST); if(!g||g.o.on===false||g.A.od<=0) return; const r=g.S.mr; if(g.A.mrTo==="char"){ const b=ST.cur.mm; ST.cur.mm=Math.min(Math.max(C.stats.MM,ST.cur.mm),ST.cur.mm+r); notes.push("Gemstone MR → character Mana "+b+"→"+ST.cur.mm); } else { const b=g.A.mm|0; g.A.mm=Math.min(g.S.mm,b+r); notes.push("Gemstone Mana "+b+"→"+g.A.mm); } }
+function gemLustPrompt(reason){ const g=gemState(ST); if(!g||g.o.on===false||g.form!=="Devil’s Blessing") return; const t=pptier(ST.cur.pp), s=gemLustStr(ST,g.A,t); if(!s) return;
+  prompt_("Gemstone lust check","Devil’s Blessing ("+reason+"): make a Resistance Roll of at least "+s+". Failing makes the character lose all reason to their lust (submit, rape friend or foe, or spend the whole turn masturbating).",[{label:"Roll Resistance",fn:"gemLust",arg:s,cls:"primary"},{label:"Passed",fn:"gemPass"},{label:"Failed",fn:"gemFail"}]); }
+function advHooks(){ const g=gemState(ST); if(!g) return;
+  if(g.A.lastLvl&&g.S.lvl>g.A.lastLvl){ g.A.od=g.S.od; g.A.mm=g.S.mm; log("Gemstone levelled up","Level "+g.S.lvl+": OD and Mana restored"); }
+  g.A.lastLvl=g.S.lvl; g.A.od=Math.min(g.A.od,g.S.od); g.A.mm=Math.min(g.A.mm,g.S.mm);
+  const t=pptier(ST.cur.pp); const last=g.A.lastT|0; if(t>last) gemLustPrompt("reached Pleasure tier "+t); g.A.lastT=t; }
+
+// ---------------------------------------------------------------- R.A.P.E
+const RAPE_BAT=[["Feathery",0,500],["Light",1,1000],["Medium",2,2000],["Heavy",4,3000],["Cumbersome",8,4000],["Leaden",16,5000]];
+const RAPE_PWR={Fulgur:"Magnokinesis & Telepathy",Incendium:"Erokinesis & Transmutation",Glacialis:"Mana Barrier & Chronokinesis",Terra:"Gyrokinesis & Polymorphism",Ventus:"Motokinesis & Tychokinesis",Nympha:"Vitakinesis & Hemokinesis",Sacratus:"Spatiokinesis & Lactokinesis",Malignus:"Umbrakinesis & Hallucikinesis"};
+const RAPE_MOVE={"Stationary":["All Grapple Rolls are doubled (applied).","Cannot change position without Magic.",1],
+ "Legs":["Functions the same as normal legs.","Functions the same as normal legs.",0],
+ "Wheels / Tracks":["Changing position doesn't cost AP. The leg rows in HP & Binding stand for the wheels/tracks.","All wheels/tracks at 0 HP disables changing position.",0],
+ "Power Efficient Propulsion":["Automatically given Levitation; it costs no Mana.","A successful attack against it disables Levitation and Evasion for 1 turn.",1],
+ "Powered Propulsion":["Automatically given the Flight Trait at half cost.","A successful attack against it disables Flight and Evasion for 2 turns.",1]};
+const RAPE_IMMUNE="All Status Effects, Mana Void, Toxicology, all Apothecary Concoctions, Consumables, all Vitakinesis, Animakinesis, Hemokinesis, Polymorphism and Sanitization Traits, Phantom Pain, Hibernate, Dribble, Lewd Healing, Breath Play, Aphrodisiac Breath / Fluid / Cum, Invigorating Cum, Ointments and all effects from Milk.";
+const INIT_ROLL={Grapple:"GRA",Lewd:"LEW",Violate:"VIO",Attack:"ATT",Curse:"CUR"};
+function peInit(e){ const m=(e.meta||"").match(/Initiated (?:By|For) ([^|]+)/); return m?m[1].trim():""; }
+function peRolls(e){ return (peInit(e).match(/Grapple|Lewd|Violate|Attack|Curse/g)||[]).map(x=>INIT_ROLL[x]); }
+const PE_LIST=()=>E.filter(e=>e.b==="Item"&&e.g==="Pacification Equipment");
+ADV_ORDER.splice(1,0,"Gemstone Host","Refined Automatonic Pacification Equipment (R.A.P.E)");
+
+// ---------------------------------------------------------------- BOUND ROLL STRENGTH & APPLIED PACIFICATION EQUIPMENT
+const PEN_HOLES=["Oral","Pussy","Ass","Cock","Nipples"];
+function peMeta(e){ const m=e.meta||""; const rs=m.match(/Roll Strength: (\d+)/), od=m.match(/OD:? (\d+)\/(\d+)/), ins=m.match(/Insertable: (\w+)/), mx=m.match(/Max Penetration Stage: (\d+)/), wear=m.match(/Wearable: ([^|]+)/);
+  return {str:rs?+rs[1]:0,od:od?+od[2]:0,hole:ins?ins[1]:"",maxStage:ins?(mx?+mx[1]:6):0,wear:wear?wear[1].trim():"",init:peInit(e)}; }
+// worn (Wearable / Insertable) rather than a held tool
+function peWorn(e){ const M=peMeta(e); return !!(M.wear||M.hole); }
+// after a landed roll: offer to place each equipped Pacification Equipment the roll can initiate (user decision, 2026-10-23)
+const PE_HOLE_OF={P:"Pussy",A:"Ass",O:"Oral",CK:"Cock",N:"Nipples"};
+function peOffer(A,T,p){ if(!A||!T||A===T) return ""; const L=(A.items||[]).filter(o=>itemActive(o)&&BYKEY[o.key].g==="Pacification Equipment"&&peRolls(BYKEY[o.key]).includes(p.type)); if(!L.length) return "";
+  A.prompts=A.prompts||[]; A.prompts.push({id:uid(),title:"Place equipment",text:"Your "+p.label+" landed on "+tabName(T)+". Place one of your Pacification Equipment on them?",btns:L.map(o=>({label:"Place "+itemName(o),fn:"pePlace",arg:{t:TAB_ID(T),id:o.id,type:p.type,zone:p.zone||"",part:p.part||""},cls:"primary"})).concat([{label:"Not now",fn:"none"}])}); return " · Place equipment? (prompt)"; }
+function pePlaceOn(A,T,o,a){ const e=BYKEY[o.key], M=peMeta(e); const part=a.type==="VIO"&&M.hole?(PE_HOLE_OF[a.zone]||peDefaultPart(e,M)):a.type==="LEW"&&!peWorn(e)?(PE_HOLE_OF[a.zone]||a.part||peDefaultPart(e,M)):peDefaultPart(e,M);
+  if((o.qty||1)>1) o.qty--; else A.items.splice(A.items.indexOf(o),1);
+  T.peApplied=T.peApplied||[]; const r={id:uid(),key:e.key,part,str:M.str,od:M.od,odMax:M.od,stage:0,dis:false,by:TAB_ID(A)}; T.peApplied.push(r); const x=peEvent(T,r,"placed"); peAddHook(r,A,M.init||"");
+  (T.log=T.log||[]).unshift({title:"Pacification Equipment applied",body:e.n+" → "+part+" by "+tabName(A)+(M.str?" (Roll Strength "+M.str+")":"")+(x?" · "+x:""),turn:T.cur.turn,t:Date.now()}); return e.n+" placed on "+tabName(T)+" ("+part+")"; }
+function peDefaultPart(e,M){ if(M.hole) return M.hole==="Mouth"?"Oral":M.hole; if(e.s==="Gags") return "Oral"; if(e.s==="Headwear"||e.s==="Collars") return "Head"; return "Main Body"; }
+function boundSum(){ return Object.keys(ST.bound).filter(p=>ST.bound[p]).reduce((a,p)=>a+((ST.boundStr||{})[p]|0),0); }
+function peActive(){ return (ST.peApplied||[]).filter(r=>!r.dis&&BYKEY[r.key]&&(r.odMax?r.od>0:true)); }
+function boundCalcHTML(){ const my=C.stats.BPD; const gb=ST.ui.grBPD; const v=gb===undefined||gb===""?null:50+((+gb)-my);
+  return `<div class="flex small" style="margin-top:6px"><span>Bound Roll Strength = 50 + (grappler BPD − your BPD ${my}):</span><input type="number" class="n s" data-bind="ui.grBPD" value="${esc(gb??"")}" placeholder="their BPD"><span>= <b>${v??"—"}</b></span><button class="sm" data-a="boundFill" ${v===null?"disabled":""}>Fill bound limbs without a value</button></div>`; }
+function peAppliedHTML(){
+  const L=ST.peApplied||(ST.peApplied=[]); const P=ST.ui.pePick||(ST.ui.pePick={sub:"Restraints",key:""});
+  const subs=[...new Set(PE_LIST().map(e=>e.s))]; if(!subs.includes(P.sub)) P.sub=subs[0];
+  const items=PE_LIST().filter(e=>e.s===P.sub); if(!items.some(e=>e.key===P.key)) P.key=items[0]?items[0].key:"";
+  const parts=C.parts.map(p=>p.n).concat(PEN_HOLES.filter(h=>!C.parts.some(p=>p.n===h)));
+  const rows=L.map((r,j)=>{ const e=BYKEY[r.key]; if(!e) return ""; const M=peMeta(e); const broken=r.odMax&&r.od<=0; const isR=e.s==="Restraints";
+    const state=broken?'<span class="chip neg">destroyed</span>':r.dis?'<span class="chip">disabled · spend AP to unequip</span>':'<span class="chip pos">active</span>';
+    return `<div class="perow ${broken||r.dis?"muted":""}"><div class="flex" style="gap:6px"><b data-tip="${tip(`<h5>${esc(e.n)}</h5><div style="max-width:340px">${esc(entrySummary(e))}</div><div class="tiny muted">${esc(e.meta||"")}</div>${implOf(e)?`<div class="tiny warnline" style="max-width:340px">⚠ ${esc(implText(e))}</div>`:""}`)}">${esc(e.n)}</b>${implChip(e,1)}<span class="tiny muted">${esc(e.s)} · ${esc(M.init||"—")}${M.wear?" · "+esc(M.wear):""}</span>${state}<span style="margin-left:auto" class="nowrap">${!broken&&!r.dis&&(r.str|0)>0?`<button class="sm alt" data-a="peEscape" data-j="${j}" title="Escape Roll against its Roll Strength${isR?"; Restraints come off automatically":""}">Escape</button>`:""}${r.dis||broken?`<button class="sm" data-a="peRm" data-j="${j}">Unequip</button>`:""}<button class="sm danger" data-a="peRm" data-j="${j}" title="Remove">✕</button></span></div>
+      <div class="flex small" style="gap:10px;margin-top:4px"><label class="inline">On ${sel(`peApplied.${j}.part`,parts,r.part,'style="width:auto"')}</label><label class="inline">Roll Str. ${num(`peApplied.${j}.str`,r.str|0,"s",'min="0" style="width:56px"')}${peStr(r)!==(r.str|0)?` <span class="chip ${r.locked?"neg":""}" title="${r.locked?"Locked with a Special Key: Roll Strength doubled":"Roll Strength from its applications"}">→ ${peStr(r)}${r.locked?" (locked)":""}</span>`:""}</label>${peRowUI(r,j)}${r.odMax?`<label class="inline">OD ${num(`peApplied.${j}.od`,r.od|0,"s",`min="0" max="${r.odMax}" style="width:52px"`)}/${r.odMax}</label>`:""}${M.maxStage?`<label class="inline">Penetration ${sel(`peApplied.${j}.stage`,Array.from({length:Math.min(M.maxStage,ST.penMax??6)+1},(_,k)=>[k,k?"Stage "+k:"—"]),r.stage|0,'style="width:auto"')}</label>`:""}</div></div>`; }).join("");
+  return `<div style="margin-top:12px"><b class="small">Pacification Equipment Applied</b>
+    <div class="row" style="margin-top:4px"><div><label>Category</label>${sel("ui.pePick.sub",subs,P.sub)}</div><div style="flex:2"><label>Equipment</label>${sel("ui.pePick.key",items.map(e=>[e.key,e.n+(peMeta(e).str?" (Roll Strength "+peMeta(e).str+")":"")]),P.key)}</div><div><label>Placed on</label>${sel("ui.pePick.part",[["","Suggested: "+(BYKEY[P.key]?peDefaultPart(BYKEY[P.key],peMeta(BYKEY[P.key])):"—")]].concat(parts),P.part||"")}</div>${TABS.length>1?`<div><label>Applied by</label>${sel("ui.pePick.by",[["","—"]].concat(TABS.filter(t=>t!==ST).map(t=>[TAB_ID(t),tabName(t)])),P.by||"")}</div>`:""}<div class="shrink"><label>&nbsp;</label><button class="sm primary" data-a="peAdd">Apply</button></div></div>
+    ${L.length?`<div style="margin-top:6px">${rows}</div>`:`<div class="muted small" style="margin-top:4px">Nothing applied.</div>`}
+    <div class="tiny muted" style="margin-top:4px">Escape Rolls: one per piece of equipment per turn, against its Roll Strength. Restraints don't bind a limb by themselves: tick Bound in HP & Binding for the limbs they hold. Restraints come off on success; anything else becomes disabled and costs AP to unequip. Layered Restraints on one limb each need their own success. Violate-initiated equipment can be delayed with Struggle and stays in until unequipped (1 AP) once it reaches Max Penetration. Its stage also sets that hole's stage above.</div></div>`;
+}
+// Gemstone Host level beside Level & Experience (same EP field as the Advanced editor)
+function gemLvlHTML(){ const g=gemState(ST); if(!g) return ""; const i=ST.chars.indexOf(g.o);
+  return `<div><label>Gemstone Host EP</label>${num(`chars.${i}.adv.ep`,g.A.ep|0)}<div class="tiny muted">Gemstone Level <b>${g.S.lvl}</b> · next at ${g.S.lvl*100} EP</div></div>`; }

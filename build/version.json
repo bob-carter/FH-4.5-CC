@@ -1,0 +1,337 @@
+{
+  "name": "Fallen Heroine 4.5 CC",
+  "version": "0.4.19",
+  "changelog": [
+    {
+      "v": "0.4.19",
+      "date": "2026-10-23",
+      "notes": [
+        "Polarity Charge follows the Magnokinesis rule text: same Charges can't share a group (move / placement), the same Charge again dispels, a third target drops the oldest, Successful Attacks dispel, same Charges in one group both scatter, Lead Weight isn't moved but pulls, Airborne is Grounded when stuck, Polarity Cushion allies aren't stuck, stuck items drop, Environment Charge reacts to later Charges and repels its Position.",
+        "Wall rolls its own Barrier Roll for its HP (Reinforced Protection ×2) and applies the Mana Barrier Specialties the Wall way: Shatter Resistant, Elemental Protection, Counter Barrier, Energy Efficient Barrier, Barrier Refund, Bounce, Barrier Guardian, Barrier Burst; no Mana Barrier while it's up.",
+        "Elemental imbues follow the rule text: damage potential for every imbue, Incendium / Terra use damage dealt, Fulgur skips Shields / Cybernetics / Brace Yourself and hits HP through clothing, Ice binds keep Evasion, Sacratus ignores Barriers and Evasion bonuses, Corrupted Fulgur / Glacialis / Terra / Ventus / Nympha effects, Sacratus and Malignus stage limits.",
+        "Elemental Status Effects: a top-20% imbued roll on the right body part inflicts the Elemental's status unless resisted (new automation switch)."
+      ]
+    },
+    {
+      "v": "0.4.18",
+      "date": "2026-10-23",
+      "notes": [
+        "Item registry plan, phase 7: the 15 Item / clothing modifications and the 16 clothing styles are registry records (reg/mods.js, reg/styles.js). No change to how the sheet plays.",
+        "Report: modifications and styles are listed (15 / 15 with a record; 11 / 16 styles with modifiers or rules). A third name counter (modification / style names outside the registry) is at 0.",
+        "Follow-ups: more Items work — Pom Pom (a Sustained Spell twice), Jetpack, Lube stacking, Cufflink, T.I.E.D.U.P (Grapple 70 beam), D.R.A.I.N (the ray), Cursed Dildo (a Favored Curse), Silicone Butt Plug, Rope / Bodysack / Titanium Carbon Fiber Net (binding several parts), Tentacle Gag and Payload Vibrator effects; equip restrictions (Footwear, Jet Boots, Fake Nails, Suction Cups, Jetpack).",
+        "Partial effects finished: Blindfold immunities, Prescription Eyewear's −8 when not worn, Animal Gear / Magnetic Rise / Jetpack movement AP, Anal Beads when moving, Cape's free Levitation / Flight, Mirror (not Unseen Hand), Cross banishing summons, Laser Pointer / Camera details, Spirit Stick dropped any way, Adhesive Surgical Tape keeping dressings through Short Rests; Talisman User refills on rest, Egg Laying Tentacle's Eggs grow and are laid, Phantom Pain's Resistance retry, Ritual Channeling's stored attack as a roll.",
+        "Boosts: Clairvoyance and Lesser Key (Holy) get a reroll; Cold Storage (Maternal Symbol) keeps Milk while casting is disabled (otherwise Milk is now lost then).",
+        "Entries that aren't fully implemented now say so: a ⚠ chip (hover for what the sheet applies and what to apply by hand) wherever they appear, and a notice when one is added to a character."
+      ]
+    },
+    {
+      "v": "0.4.17",
+      "date": "2026-10-23",
+      "notes": [
+        "Item registry plan, phase 6: Seals of Ars Goetia. Holding a Seal while summoning with Otherworldly Entity calls its Demon; 22 combat-relevant Authorities are automated while it is present.",
+        "Bael (can't be targeted), Vassago, Marbas, Barbatos, Paimon / Buer (Resistance dice), Sitri, Beleth (only Lewd / Violate), Leraje, Purson, Astaroth, Furfur, Focalor, Vepar, Balam, Gremory, Andras, Phenex, Cimeies, Andromalius, Orobas, Marchosias.",
+        "Holding the same Seal or a Cross protects from a Demon's Authority."
+      ]
+    },
+    {
+      "v": "0.4.16",
+      "date": "2026-10-23",
+      "notes": [
+        "Item registry plan, phase 5: combat Utility Items.",
+        "Banner and Spirit Stick help allies; Iron Bell ends Sustained Spells and clears cooldowns; Spiritual Object casts Minor / Moderate Spells for free.",
+        "Use actions: Laser Pointer, Professional Camera, Flashlight, EMP Ray, Cross (needs a Blessing; also immunity to Seal Authorities).",
+        "Reactions: Mirror reflects a Spell (up to its Tier), Unrefined Gemstone absorbs an Elemental, Jet Boots give another Evasion Roll while Airborne.",
+        "Gravity Drive / Magnetic Rise immunities while Airborne; Augmented Reality Visor modes (Aim Assist, Thermal); Pressure Tank and Milk Rifle use the MJ tracker."
+      ]
+    },
+    {
+      "v": "0.4.15",
+      "date": "2026-10-23",
+      "notes": [
+        "Item registry plan, phase 4: Apparel.",
+        "Mask keeps the Mouth Covered; Pasties keep Nipples and Pussy / Clit Covered, and taken off in battle give +10 to those Sensitivity Rolls.",
+        "Immunities while worn: Scarf, Wool Gloves / Socks and Earmuffs (Frigid, Chilled), Sunglasses (Flashbang, Flasher, Dazzled), Earplugs (voice and sound effects), Tin Foil Hat (Pathokinesis, Telepathy), Boots (Caltrops), Wristwatch (Stop).",
+        "Fake Nails: +5 to the opponent's Sensitivity Roll on a Lewd Roll with the hands. Cape: Evasion is disabled while grabbed (a limb Bound).",
+        "Report: Belt and Obedience Collar no longer count as done just because other records' lists name them."
+      ]
+    },
+    {
+      "v": "0.4.14",
+      "date": "2026-10-23",
+      "notes": [
+        "Item registry plan, phase 3: Expendables are used with their Use button (on the Item card and in the Items widget) and used up as their rules say.",
+        "Consumables: uses and AP by type and weight; HP / Mana / PP, a Status Effect, or a Lingering stat or roll bonus (picked on the item); can be fed to a willing ally; gags stop them.",
+        "Pills & Injectables: Benefits then Side Effects (Pill from next turn, 5 turns each; Injectable now, 3 turns); Overdosed after Max Total HP ÷ 40 doses between rests, and a dose while Overdosed defeats them.",
+        "Medical supplies weigh 0.1 each; bandages and gauze end Bleed, Compression Wrap negates Broken, the sprays end a Sustained Spell or clear temporary penalties, Quick Treatments clear their Status Effects.",
+        "Explosive Crash is a special Attack roll (damage by weight, its Physical Status Effect, used up) and goes off early when its carrier takes damage. Special Ammo's damage needs a Ranged Weapon and is used up per ranged Attack.",
+        "Report fix: one-line registry records count as their own records (Adhesive Surgical Tape was counted as done)."
+      ]
+    },
+    {
+      "v": "0.4.13",
+      "date": "2026-10-23",
+      "notes": [
+        "Item registry plan, phase 2: Pacification Equipment does what its rules say (43 of 58 pieces, some in part).",
+        "After a landed Grapple / Lewd / Violate (or Attack), you're offered to place a piece of Pacification Equipment you hold on the target; placed pieces remember who placed them.",
+        "Worn pieces act on the wearer: Blindfold (Attack and Evasion on a d10), Trance Goggles (Resistance 50 before acting), Brainwashing Headphones, Victim Collar (its four Status Effects while worn), Bell Collar (ends stealth and invisibility), the gags (no Oral Violate, no Consumables; Ring Gag: no Struggle until Oral Stage 3), Chastity Device (covers its parts), ring vibrators (a Sensitivity Roll every turn), Aphrodisiac / Sedative / Brainwash Oil (up to three applications), Anal Beads, Crystal Butt Plug, Tape (+25 Roll Strength per application), Zip Tie (2 damage on a failed Escape).",
+        "Held tools: Vibrator Remote and Shock Collar Remote (Use, 1 AP), Special Key (lock / unlock: Roll Strength ×2), Paddle, Cane, the floggers and the Leather Bullwhip (on a landed Lewd Roll), Wand / Rabbit / Clitoral Vibrator, Bullet and Egg Vibrator bonuses, Hardening Glue, Steel Chains.",
+        "Bug fix: a held Pacification Equipment's modifiers (Sedative Oil, Brainwash Oil) applied to whoever held it; they now apply to whoever it is placed on."
+      ]
+    },
+    {
+      "v": "0.4.12",
+      "date": "2026-10-23",
+      "notes": [
+        "Item registry plan, phase 1: Items are owners in the registry (one call per equipped copy; Pacification Equipment placed on someone acts on the wearer), with Use / equip / drop / Item-control slots and the by-hand switch on Item cards. The Item names in the shared code moved into Item records. No change to how the sheet plays."
+      ]
+    },
+    {
+      "v": "0.4.11",
+      "date": "2026-10-23",
+      "notes": [
+        "Item registry plan, phase 0: Items are covered by the test harness (golden scenarios), the unimplemented-entries report and the name-check counter. No change to how the sheet plays."
+      ]
+    },
+    {
+      "v": "0.4.10",
+      "date": "2026-10-23",
+      "notes": [
+        "Abilities and Situational toggles are now side by side at the top of Actions and Reactions. Hovering an ability shows its rule text and what Use does (applied by the sheet, by its toggle, or by hand).",
+        "Lewd, Violate and Curse rolls can use an erogenous zone (Mouth, Breasts, Pussy, Ass, as well as Cock) as the body part, which applies that zone's roll bonuses, e.g. Full lips +4 Lewd with the Mouth.",
+        "New Automation settings under Trait automation: start-of-turn Trait effects, on-hit Trait effects, other characters' auras and Trait pop-up questions. Any automated Characteristic, Trait, Blessing or Curse can also be set to \"by hand\" on its row, which stops its automatic effects but keeps its fixed modifiers and buttons.",
+        "On phones and narrow panes, the Characteristics, Traits and Blessings & Curses lists stack each entry (name and switches first, then options and modifiers) instead of scrolling sideways.",
+        "The Combat Dashboard has a compact Items card next to Trackers: each item on one line with where it is held or worn, its durability, and Equip or Pick up, plus carried weight against capacity."
+      ]
+    },
+    {
+      "v": "0.4.9",
+      "date": "2026-10-22",
+      "notes": [
+        "Registry plan, phase 8: clean-up. Wrapper layers that only passed through are gone, the unimplemented-entries report is built from the registry, HANDOFF rewritten. No change to how the sheet plays.",
+        "The unimplemented-entries report is rebuilt from the registry on every build.",
+        "Rules fixes found by the new rules check: a bound Hair disables Evasion (except with Tangled) and a bound Horn halves it; Long Reach's Arms are +20 to target instead of −5; Super Mini gives −10 / −50 Offensive to whoever targets it from Far / Distant; Exotic Meat's Bumpy Ride adds +5 to the opponent's Sensitivity Roll and 2 damage per Cock Violate; Reverse Flow's counts give opponents −5 Lewd / Grapple / Curse / Violate.",
+        "Quick Strike rolls Attack, Grapple, Lewd or Violate; Quick Strike and Lock On bypass Mana Barrier, Shields, Block and Parry (Quick Strike also Portal Creation) and pierce Don't Think, Feel only on the roll that used them. Lock On has no once-per-turn limit and a failed cast no longer makes the next roll Unavoidable. Special rolls no longer get a do-nothing Use button in the Abilities panel."
+      ]
+    },
+    {
+      "v": "0.4.8",
+      "date": "2026-10-22",
+      "notes": [
+        "Registry plan, phase 7: boosts (Holy, Demonic, Draconic Spirit, Singular Type, Prodigious Spellslinger, Maternal Symbol, Silver Heart) are registry data on their source entries; TRAIT_BOOSTS is a view. No change to how the sheet plays."
+      ]
+    },
+    {
+      "v": "0.4.7",
+      "date": "2026-10-22",
+      "notes": [
+        "Registry plan, phase 6: the entry name checks inside the core code (actions.js, encounter.js, ui.js, engine.js and the smaller files) now live in registry records. No change to how the sheet plays."
+      ]
+    },
+    {
+      "v": "0.4.6",
+      "date": "2026-10-22",
+      "notes": [
+        "Registry plan, phase 5: the entry code in more.js, extras.js, hooks.js, trackers.js and specials.js now lives in registry records. No change to how the sheet plays."
+      ]
+    },
+    {
+      "v": "0.4.5",
+      "date": "2026-10-22",
+      "notes": [
+        "Registry plan, phase 4: the Blessing and Curse code from bc.js now lives in registry records. No change to how the sheet plays.",
+        "The Curse Sensitivity now has its Forced Activation: the character who triggered it picks a Sensitivity Roll for them.",
+        "Tests: interaction scripts are kept in build/test/interactions.js and run from the runner."
+      ]
+    },
+    {
+      "v": "0.4.4",
+      "date": "2026-10-22",
+      "notes": [
+        "Registry plan, phase 3: the hook code from missed.js and large.js now lives in registry records; their wrappers are gone. No change to how the sheet plays.",
+        "Tests: the runner can re-record a filtered set of scenarios with a written reason (kept in golden.json) and run hand-written scripts against the baseline build (TEST.custom)."
+      ]
+    },
+    {
+      "v": "0.4.3",
+      "date": "2026-10-22",
+      "notes": [
+        "Registry plan, phase 2: the per-entry tables (abilities, special rolls, Spell effects, reactions, Curses, manual triggers, single-part AP, advanced editors) now live in registry records; the old table names are views built from them. No change to how the sheet plays."
+      ]
+    },
+    {
+      "v": "0.4.2",
+      "date": "2026-10-22",
+      "notes": [
+        "Bug fix: entries that had data for only part of their rule now do the rest. The audit counted them as done because they had a modifier or flag, and some flags (Packing Heat's opponent Sensitivity, White Fountain's Lactation, Afro replacing the Main Hair) were never read.",
+        "Sex and Sensitivity: Packing Heat / Stallion / Behemoth and Girthy add their opponent Sensitivity bonus to a Cock Violate at Stage 2+; Slurp, Slick Walls and Please Be Gentle remove the Struggle defence; Extra Tight Pussy / Vice Grip widen the Ejaculation threshold of the Cock inside her (+20% / +40%); Squeeze holds an Ejaculation back; Concentrated Mana Milk multiplies Lactation Mana loss and suckled Milk Jugs; Supercharged: Nipples / Clit force a Sensitivity Roll when moving or attacking while covered; Purifying / Corrupting Cum change Corruption and burn by where the Semen went (+1 Refractory turn); White Fountain keeps them Lactating; Clean Conscience becomes Perverted Thoughts at 1000 PP and Starry becomes Jaded on Defeat.",
+        "Spells and attacks: Hold (no Evasion or moves, Escape once per turn against 20–100), Heated (+10 to +50 Sensitivity on chosen body parts until each rolls), Weapon Of Ass Destruction (Ass attack +10 / 20 / 30), White Projectile (spend PP for CD damage / Mana loss, Wings), Reversal (HP lost ÷ 2 added to the unleashed attack), Relentless (+5 per consecutive roll at the same body part), Professional Wrestler (Bound Roll Strength 100 + BPD difference), Contortionist (limb targeting penalties doubled).",
+        "Passives: Regeneration (5–20% HP at turn start, Physical Status Effects wear off in 3 / 2 / 1 / 0 turns), Mana Void (Near characters' MR halved and given to her), Ethereal Beauty (Main Body HP 20 / 30 / 40), Chosen Discipline (the other discipline is blocked), Afro (replaces the Main Hair).",
+        "Casting options: Elemental Boost doubles its Elemental; Elemental Imbalance pairs (ability to set up to four) halve / double Elementals used by and against them; One Spell Pony casts its chosen Spell for 0 Mana and blocks all others.",
+        "Immunity checks: one helper used by statuses, effects, special rolls, Spell effects, abilities, Curses and Pacification Equipment. Blind Savant (its immunity list, dice two / three tiers lower against Far / Distant, ignores unseen and Marked), Lead Weight (Movement Traits, Push & Pull, Fling, Gravity Well, Lift, Knock Down…), Hardened Body (Bleed), Headless (Command, Task, Triggered, the Voice abilities…).",
+        "Former manual toggles now set themselves: Inner Confidence (landed / failed Offensive Rolls), Righteous / Tainted (a Branded tick on Blessing / Curse rows; disabled at 0 HP), Awakened Power (erect + played with, once per battle), Femininity / Masculinity Symbol (2 AP PP conversion, backlash on a forced Orgasm / Ejaculation), Disarming Smile (d100 vs the opponents' Attack Rolls), Sensational Dancer (rides an opponent with Evasion disabled; rhythm breaks when they succeed), Perverse Sacrifice (halved rolls against her until she strikes), Possessive (Near ally rolls Resistance against Curse Rolls), Prepared (+1 AP when an opponent moves Near), Style Is Substance (trend rolls; Aesthetic Weight and Outfit Composition applied), Fashion Coordinator (only with a matching outfit; Ugly / Slutty / Passé / Well-Worn / Fortified), Through The Veil (switch, drain, ignores Mana Barrier, destroys Spells), Stance Change (chosen bonus, back to Balanced when Bound), Popularity Contest (0-SP penalty, success at half the target's Max SP), Natural Lube (+10 per stack to Violate-started equipment).",
+        "Immortal: Main Body HP is infinite (every part with Undead); damage is counted, not taken. Two of the six conditions (AP at 0 when their turn starts, 1000 PP, three Orgasms in a turn, an Attack on the Head, Concussed, 200 damage to the Main Body / Head in a turn) Knock them Unconscious; Avatar uses its own Defeat rules. No Sacrifice Exchange, Cleave can't Defeat them, Soul Rend drops their HP to 1 for the battle.",
+        "Otherworldly Entity: summoning (all AP; once per Soul Characteristic until a Rest) opens the Entity as a tab Near the summoner with d200 rolls, infinite HP and Mana, Max AP ÷ 2, and Physical (Max HP ÷ 10) or Spell (Max MM ÷ 50) True Damage. It leaves after Max SP ÷ 10 turns or when dismissed; the summoner's penalty follows it.",
+        "Sin Embodiment: Pride ignores temporary roll modifiers in battle, Lust +40 PP a turn, Gluttony devours an equipped item (1 AP) for HP / Mana and lends its Traits until a Rest, Greed (unequipped weight 0, equipped ×2), Sloth (AP ×2, free repeat), Wrath (Spell Damage ×2 too, self-damage prompt), Envy (+4 SP for damaging items, stealing and Curses; full SP for a Defeat or a Virginity).",
+        "Virtue Embodiment: Humility (+5 to those of higher Level / Category), Chastity (−40 PP Near), Temperance (battle bonuses, healing, Mana gains and Mana costs halved for everyone), Charity (give an item: damage and ID doubled, never equipped by the giver again), Diligence (top 20%: allies +1 AP; bottom 20% fails), Patience (+2 BPD stacking and +2 SP each turn Near), Kindness (their bonuses halved and shared with allies; allies' penalties halved and shared with them).",
+        "Toxicology: the chosen toxin goes on eligible Physical rolls (uses = AP cost, refilled by a Rest; bottom 20% poisons the user). All nine toxins work: damage / Mana over time (stacking), PP ±1000, Broken / Concussed, Bleed, Slumber (woken by 5+ damage), Numbed Nerves, Heavenway High; the victim gets a Struggle prompt each turn to purge it.",
+        "Double Cocked: a 'Both Cocks' Violate option rolls twice (higher kept) with the main Cock's modifier doubled; on Accept the Pussy and Ass both advance with their own Sensitivity Rolls.",
+        "Fix: Mundane no longer breaks the sheet when another Characteristic has no plain modifiers.",
+        "Regression tests (build/test, not part of the sheet): seeded scenarios for every entry with golden snapshots and a step-by-step diff view; the build now also stops if new entry-name checks are added outside the registry.",
+        "Internal: entry registry core (build/src/reg/core.js) with hook points alongside the existing code; no change to how the sheet plays."
+      ]
+    },
+    {
+      "v": "0.4.1",
+      "date": "2026-10-22",
+      "notes": [
+        "Blessing & Curse engine: every Chaste Blessing and Lewd Curse now activates on its trigger (start of battle, damage, Orgasm / Ejaculation, Semen, being Bound or kissed, PP thresholds, turn start, Rests…). Curses roll Resistance against their Strength (location modifier) and apply their effect on a failure; every Curse has a Forced Activation button, and manual triggers (Orders, Objectives, oaths…) have buttons on their row in section 9.",
+        "Curse Rolls that land now place a Curse: random from the target's Favored list (all Curses when it is empty), Strength = the roll, a Blessing counterpart is corrupted first; a second Curse Roll from the same attacker triggers a Forced Activation (Twice Blight allows more, Infection spreads it). A top-20% Attack / Lewd / Violate offers the follow-up Curse Roll (new automation setting).",
+        "Blessing / Curse Traits on the engine: Radiance, Panacea, Unsullied Body, Preserved Form, Glitter Glue, All-Mother, Saintly Aura, Empyreal Plane, Blaze of Glory, Sacred Ground, Virgin Hope, Yoni Worship, Curse Sight, Delayed Disaster, Mutual Feelings, Egg Nuke, Overflowing Confidence, Flasher, Pitiable, Milk Drink, Spaced Out, White Vampire, Fatal Obsession, Info Seducer, Mating Bond, Handholding, Entwined Lives, Life Advice, Lesser Key, Generous Split, Exonerate and more.",
+        "Defensive reactions: Indomitable, Brace Yourself, Block, Wall (+ Reinforced Protection, Shield Mastery), Reverse, Portal Creation (+ Portal Slice, Reroute), Magic Devour, Teleportation and Darkness Dive as evasions; Mana Cocoon, Shift Phase, Stop, Hostage, Determined, Stubborn Teats, Shockwave.",
+        "Statuses and effects: Blue Blood, Confused, Cracked, Cleave, Leave No Witnesses, Aphrodisiac Fluid, Gravity Shift, Event Horizon, Singularity, Shadowless, Fetish Fuel, Ideal Self, Embiggen / Miniaturize (Height tier, items), Disorientation, Time Shift, Baleful Transformation, Possession, Unbirth / Vore stages.",
+        "Movement: Follow!, Carry!, Drag!, Push & Pull, Fling (+ Separate), Teleportation, Exchange, Darkness Dive, Border Crossing, Schrödinger, Polarity Scatter, Environment Charge. Fix: traps (Rune Trap, Devious Trap) now also fire on a normal Move.",
+        "Bonds: Empathy Protection, Share, Voodoo Protection, Voodoo Karma, Wordless Connection, Pain To Pleasure, Forced Bond, Intertwined Stars. Casting: Sacratus and Malignus imbues, Yin Yang Mastery, Lock On, Magic Mimicry, Charge Party, Careful / Selective Casting, Power Bomb, Dense Mix (new combined modes), Erotic Casting and Cast By Material payment, Projection, Anima (+ Inner Flow, Heavenly Depths, Deliberation), Elemental Break.",
+        "Items: Apothecary Vials, Hidden Compartment / Stash, Concealed Surprise, Wrongful Insertion, Scavenger, Combo Craft, Item Charge, Item Flux, Material Alteration, Perfect Fit, Item Shift, Replicate, Enhancement, Disenchant, Fashionista, Living Item, Forge, Gemstone Encrustment, Item Reconstruction, Resize Convenience, Miraculous / Malicious Gift, Sanctified / Profane Article (item Spells pick their item under the Spell).",
+        "Tech: Gremlin instructions, Virtual Illness (+ Polymorphic, Multipartite, Companion), Nitro Charge, Energy Conserver, Code Swap. Forms: True / False Shapeshifter, Tentacle Polymorphism, Grower Not A Shower, Slutty Upgrade. Extra sheets: Divide & Conquer (merge back), Minion Recruitment, Shadow follow-ups (Independence, Advanced Puppetry, Twilight, Reverse Shadow Puppetry, Meld), Necromancy, Animate Object, Astral Projection, Ego Swap. One-offs: Detachable, Breathless Succession, Rewind (turn snapshots), Lesser Key.",
+        "Boosts that now change numbers: Power Word, Freedom, Mana Overflow, Rebellious Brat (Lesser ×2), Reverse Flow (Siphoning ×2), Premonition Of Perversion (Sway halved), White Vampire, Hardcore Masochism, Obedience Reward, Sacratus / Malignus taken again, Desperate Strength, Cocky Bitch, A Little Beastly, Weaved Fate, Virgin Hope, Entwined Lives, Quick Prayer, Unsullied Body, Generous Split, Miraculous / Malicious Gift, Impeccable Timing, Adrenaline Rush, Preserved Form, Glitter Glue, Charm, Pitiable, Heroine Fallen, Magic Mimicry, Dense Mix, Mana Loan (MR goes to the debt after 10 / 20 turns), One-Man Army, Chi Block, Girthy, Roper, Bloom, Spindly, Sharp Fangs, Prehensile Tail, Fatal Obsession, Spaced Out, Slutty Upgrade, Alt-Ego, Modification Tentacle, Dribble, Wondrous Wings / Animal Ears (second Evasion).",
+        "Change: a Short Rest no longer restores lost Blessing Strength by itself (Blissful Soul does); a Long Rest still restores it fully.",
+        "Imbuing costs AP: 2 AP per Elemental the first time it is imbued on an action or item in a battle (every Polemokinesis Combat Spell counts as one action; a weapon is its own action). Elemental Affinity (its Elemental) and Apparition lower it to 1 AP, World Flow takes off 1 more. After that the action stays imbued for the rest of the battle at no cost. Ending a turn with an Imbuement selected and enough AP pays for it and keeps it on that roll for the battle. The Imbue row shows what is already imbued and the cost.",
+        "Unticking a paid Imbuement removes it from that action for free; imbuing it again costs AP again."
+      ]
+    },
+    {
+      "v": "0.4.0",
+      "date": "2026-10-22",
+      "notes": [
+        "Trackers card on the Combat Dashboard (shown when a character has the matching Trait): Milk Jugs, Mana Loan owed (with Repay), Ammo, Medical Supplies, Consumables, Explosives, stored Ritual Attacks, Talismans per tier, free actions, own traps and Polarity Charge.",
+        "Mana Loan borrows the shortfall automatically (up to 10,000 owed); Talisman User needs a Talisman of the Spell's tier and uses one per cast; ranged weapon Attacks use 1 Ammo.",
+        "When a roll lands the attacker gets: Tension Relief, Excitement, Mana Drip, Life Drain, Soul Absorption, Stylish Finisher, Egg Laying Tentacle; Weapon Mastery, Beastly Desire, Molester and Double Cast queue a free 0-AP follow-up for next turn (free rolls don't chain). Sadist / Masochist prompts.",
+        "Patience Is A Virtue carries unused AP into the next turn. Aphrodisiac Cum and Brainwashing Cum apply to whoever is being penetrated on Ejaculation.",
+        "Traps: Rune Trap (★ roll) and Devious Trap sit on your position and fire on an opponent entering or leaving it (Observant ignores them; Rune Trap hits Main Body and both legs).",
+        "Polarity Charge (choose + / −): up to two Charges; opposite Charges attract (Attracted: can't move, no Evasion unless Polarity Cushion), same Charges repel; Polarity Crash, Static Charge (×3 Fulgur: Pure) and Static Burst. Clear all Charges from the Trackers card.",
+        "Group auras: Lost In The Crowd, The Power of Friendship, Intimidation (by Height difference), Positive Reinforcement; Lust Aura (+40 PP), Brilliant Light and Pestilence at the start of a turn; Pheromone Attraction blocks leaving on a failed Resistance.",
+        "Checks before acting: On Your Knees For Your Queen / King, Heartthrob (action lost on a failed Resistance) and Fatigue (Spell costs double Mana).",
+        "Sensitivity hooks: Attractive Privilege (×2 Lewd / Violate against her), Gentle Lover (Gentle checkbox: PP equal to Sensitivity dice, no roll), G-Spot Expert (×4), Scrubber Tentacle (+10), Lewd Healing (heals instead of damage), Super Soaker, Level Drain (restored after the battle).",
+        "Penetration and holds: Possessive Hold and Knotty Tentacle block Release and Interrupt; Tight Hold needs one extra successful Escape; Thicker Than Oatmeal costs +1 AP to Violate the Ass.",
+        "Damage hooks: Adaptive Immunity (the last part hit is immune to the next hit); multi-part hits.",
+        "New abilities and effects: Adoptive Muscle Memory, Copycat, Devious Trap, Sticky Goop, White Armoury, Brown Bagger, Explosive Cook, Prepared Aid, Ammo Run, Come Get Some, Charm, Attack Order, Lust Aura, Heartthrob, Pestilence, Spank Material, Clench, Glutton, Blue Balled, Full Nelson / Mating Press; Lipstick Marking and Aphrodisiac Breath special rolls; Armory Creation, Phantom Armor, True / False Doll, Shadow Puppetry, Suckle and Inter-Dimensional Storage (stored items weigh nothing).",
+        "End Battle clears free actions, traps, Charges and Milk Jugs (kept with Cold Storage). Talismans are refilled by hand on Rest.",
+        "Single sheet: new automation setting \"Ask whether a roll landed\". An Offensive Roll or Spell with no target on another sheet asks Landed / Missed, so Mana Drip, Life Drain, Tension Relief, Weapon Mastery, Double Cast, Stylish Finisher and Sadist still apply.",
+        "Fix: Characteristic boosts (Prodigious Spellslinger, Holy, Demonic, Draconic Spirit, Singular Type, Maternal Symbol) now change the automated effect, not just the text (each boost toggle on the Trait still switches it off). Prodigious Spellslinger: Mana Drip ½ MR, Overcharged top 40%, Double Cast 2 free Spells, Boom Expert halves AOE Mana, Omni-Directional 2 AP, Rapid Fire 3 Spells, Rune Trap all body parts, Copycat keeps two, Sharing Is Caring / Mana Aura / Fatigue reach Far, Anti-Magic / Incorporeal cost as Moderate, Armory Creation / Phantom Armor half Mana.",
+        "Holy: Cleanse free, Purify / Stillness / Exonerate cheaper tiers, Purge doubled, Innocence −20, Divine Healer lowers Vitakinesis Spells a tier, Brilliant Light reaches Far, Soul Searching restores half, Social Faux Pas doubled, Ritual Channeling stores 6, Composure to −2000, The Power of Friendship cancels Surrounded. Demonic: Hypnotic Suggestion / Honeyed Words / Help Me / Hypnagogic Tone hit a whole group, Hibernate thresholds +10, Heart Knight costs as Major, Heartthrob / Spank Material / Blue Balled reach Far, Clingy Miasma needs three Resistances, Pestilence spares allies, Positive Reinforcement +2 AP.",
+        "Draconic Spirit: Horns / Claws Attacks and Elemental Spells cast with the Tongue deal double damage; Serpentine Creature lowers Motokinesis Spells a tier. Singular Type: Scrubber Tentacle doubles Lewd PP, Bumpy Tentacle +20, Knotty Tentacle from Stage 3. Maternal Symbol: Suckle doubled, Refresh also lowers PP, White Armoury MJ = damage / OD.",
+        "Fixes found during the check: White Armoury now uses MJ ÷ 2 for damage / OD; Pestilence also affects Near cursed allies (as written); Heartthrob only affects Near opponents; Animal Ears ignore Rune Trap and Devious Trap; Bumpy Tentacle adds its +5 to the Sensitivity Roll; Ritual Channeling caps at 3 stored.",
+        "True Damage on incoming hits: skips Damage Received, Damage Negation and cybernetic halving. Too Cool For You (Striking Pose turns your last pending hit into True Damage, +2 SP on a defeat), Truly Heavenly (+2 per Blessing, +4 with Holy), Justice Enforcer (every body part if the target is Damned, Sinful with Holy), Compensation (5 True Damage per Task, 10 with Demonic). Godly and Adaptive Immunity Holy boosts now cover True Damage.",
+        "New abilities: Ventriloquist, Comakinetic Generation, Spiral Pupils, Vacuum Sealed, Reverse Pickpocketing, Lift, Spaghettification, Final Rites, Meditation, Nurse, Pasteurization, Mother of Learning, Autosuggestion, Compensation.",
+        "New special rolls and Spell effects: Quick Strike, Space Lock, Fabricated Threat, Phantom Pain, Creampuff, Earthquake, Leave Luck To The Heavens (the 8- and 100-sided tables, with HP / Mana / PP / status / roll results applied).",
+        "Hooks: Seductive Whisper, Codependency and Attractive Privilege (ally gifts doubled), Extra Quiet, Quick Shot (Forced Direct), Invigorating Cum, Milker Tentacle, Bloom Tentacle, Death Grip, Fist Deep, Blinding Draw, Aggressive Care, Overflowing Vitality, Mobile Pharmacy, One-Man Army, Professional Dom (new \"Applied by\" choice on Pacification Equipment)."
+      ]
+    },
+    {
+      "v": "0.3.8",
+      "date": "2026-10-22",
+      "notes": [
+        "Spells can target the caster: \"Yourself\" in the Against character list (also when no other characters are open).",
+        "Fix: Social Faux Pas now also works when an incoming hit drains SP through a clothing piece (the usual case)."
+      ]
+    },
+    {
+      "v": "0.3.7",
+      "date": "2026-10-22",
+      "notes": [
+        "The Dice Roller section is now called Actions and Reactions.",
+        "Actions that need no roll (Neutral-Action Spells such as Accelerate) show a Cast button without the roll-modifier hover."
+      ]
+    },
+    {
+      "v": "0.3.6",
+      "date": "2026-10-22",
+      "notes": [
+        "Special rolls (★ in the Roll type list) for Characteristics and Traits that are rolls of their own: Sticks & Stones, High-Pitched Shriek (everyone Near, Head), Frizzled, Beaming Gaze, Lip Lock, Kiss Addiction, Sneak Peek Distraction, Sweet Suffocation, Stalker Tentacle, Toss!, Slam!, Sticky Fingers (steal an item), How Dare You, Waist Grab, Slap, Breath Play, Think Fast, Combat Pragmatist, Chi Block, Hypnotic Suggestion, Honeyed Words, Help Me, Heroine Fallen, Heroic Brainwashing… — each with its own roll, cost, once-per-turn limit, forced target, defence (e.g. Resistance only, or no defence) and landing effect.",
+        "Spells that resolve differently: Unseen Hand (physical damage), Sonic Boom (d200, no dice modifiers, Amplify), Love Bomb, Lacerate (Bleed, Struggle only), Harm, Orgasmic Gasp, Soul Rend.",
+        "Elemental Imbues on rolls: Incendium (drains Mana), Fulgur (ignores Damage Negation; Corrupted ignores clothing), Glacialis (−5 to a roll / stacking Sensitivity), Terra (+Weight), Ventus (targeting penalties become bonuses), Nympha (washes away bonuses and Sustained Spells); Tri Elemental Mastery / Arc-en-Ciel allow 3 / 6 at once.",
+        "Roll toggles: Feint (roll twice, keep higher), Charge! (move Near first), Trick Shot (they must roll under), Rapid Fire (two Rapid Spells for 1 AP); Ankle Biter changes body-part penalties; Nipple / Clit Play add +10.",
+        "Reactions on incoming rolls: Bite Down, Kegel Expert, Gut Smasher, Magic Resistant (d2), Premonition Of Perversion, Hold Back The Moan, Protector (an ally takes the hit), Coward (hide behind an ally, 2 AP); Swagger (top 20% Evasion succeeds), Squeezing Hug (binds the grappler's limbs), Clingy Miasma (two Resistance successes), Deflect (a parried Spell goes back), Social Faux Pas.",
+        "Fixes: Chi Block follows the Seal table; Love Bomb (PP ÷ 25/20/15/10/5) and Incendium Corrupted (damage potential ÷ 2) use the rulebook formulas; Quick Draw / Swift Withdraw only reduce items; Sustained Spells ended early (Invisibility / Stealth breaking, Decelerate, Highlight, a replaced Empower) no longer leave a Sustaining record behind that kept charging upkeep and blocked recasting; Afterimage charged 1 AP too many; Mana Aura charged AP when switched off."
+      ]
+    },
+    {
+      "v": "0.3.5",
+      "date": "2026-10-22",
+      "notes": [
+        "Effects engine: one system for statuses, temporary buffs / debuffs and Spells. Effects can carry roll modifiers, dice overrides, disabled rolls and rule flags, and show who cast them.",
+        "Sustained Spells land on their targets (Single: chosen character or self; AOE: chosen Group; Omni: everyone), cost their Mana again at the start of each of the caster's turns, and end when cancelled, when the caster can't pay, on an Orgasm, Forced Ejaculation, new Status Effect or a body part at 0 HP; a cancelled Spell can't be recast for 2 turns.",
+        "About 50 Spells and abilities apply automatically: Jinx, Lucky, Hope, Despair, Accelerate, Haste, Decelerate, Empower, Depower, Invisibility, Marked, Void, Black Box, Anti-Magic, Incorporeal, Immoveable, Weightless, Ethereal, Hibernate (stages), Don't Feel A Thing, Clot, Fate Defiance, Slow Heal, Soothing Aura, Auto-Revive, Stillness, Locked Potential, Heart Knight, Rigged, Fixed, Beyond The Impossible, Stealth, Pin Down, Takedown Flip, Vacuum Jump!, Hypnagogic Tone, Afterimage…; other lasting Spells are tracked as named effects with their rule summary.",
+        "Automation settings gain Spells & effects: Sustained upkeep, Sustained Spells breaking, per-turn effects."
+      ]
+    },
+    {
+      "v": "0.3.4",
+      "date": "2026-10-22",
+      "notes": [
+        "Automation settings (⚙ Automation in the top bar): turn each automatic change on or off — Spell Mana and AP, Barrier Mana, Sensitivity effects, End Turn AP / Mana Recovery / effect timers / other counters, incoming damage adjustments, Counter Dodge auto-hit, opening the Dice Roller, ability costs, equipping AP and Characteristic clean-up.",
+        "Abilities panel in the Dice Roller: every Active Characteristic / Trait that isn't a roll gets a Use button that spends its cost and tracks once-per-turn / once-per-battle use; about 30 apply their effect automatically (Striking Pose and its upgrades, Work Up, Slow Breathing, Sharing Is Caring, Mana Aura, Focused Release, Body Sacrifice, Audacious, Disposable Weapon, Motionless Casting, Incantation, Cock Metamorphose, Shove!, Jump!, Emergency Fix, Soul Searching, Blacksmith / Handyman / Tinker, Alt-Ego…).",
+        "Spells: AOE costs 2 AP and Omni 4 AP (was 1; Boom Expert / Omni-Directional reduce it); Utility Mage halves Spell and Barrier Mana and hides Combat Spells; Cast By Style / From Lewd / From Body pay Mana with SP / PP / HP; Purge, Cleanse, Purify, Detox, Innocence and Revive apply to their target.",
+        "Rules: Overcharged, Assassin, Godly, Miasma Immunity, Shining Spirit, Habitual Defense (armor weight), Impeccable Timing, Avatar, Escape Artist, Shake It Off, Mouthful / Right To Bear Legs held slots, equipping AP with Quick Draw / Swift Withdraw / Quick Change / Quick Retrieval."
+      ]
+    },
+    {
+      "v": "0.3.3",
+      "date": "2026-10-22",
+      "notes": [
+        "The compact layout now also applies to the single sheet: sticky header with HP / AP / PP, jump links and a Combat / Full sheet switch (single sheet defaults to Full sheet), resource strip, compact Combat Roll, folding Sensitivity Roll and roll log, tabbed reference tables and one-line clothing rows."
+      ]
+    },
+    {
+      "v": "0.3.2",
+      "date": "2026-10-22",
+      "notes": [
+        "Side by side: each pane has a Combat / Full sheet switch; Combat view shows only the Dice Roller and Combat Dashboard.",
+        "Sticky pane header with Main Body HP, AP and PP, and jump links (incoming, Roll, HP, Status, Clothing, Modifiers).",
+        "One-line resource strip (MM, MR, SP, AP, PP, WC, Corruption, turn buttons) instead of the stat cards in panes.",
+        "Encounter & Positions starts folded in side by side and shows the active character's group dynamic; Move buttons stay inside it.",
+        "Compact Combat Roll in panes: a wide Roll button, rarely used fields under More, Sensitivity Roll and the roll log fold.",
+        "Dice Sizes, Damage, Roll Modifiers and Sensitivity Modifiers become tabs of one card in panes.",
+        "Clothing in panes: one line per piece with each part's CD; click a line for the full card.",
+        "Sections remember open / closed separately for single sheet and side by side; HP bars turn amber below half; tighter spacing in panes."
+      ]
+    },
+    {
+      "v": "0.3.1",
+      "date": "2026-10-22",
+      "notes": [
+        "Armor Piercing Blow now doubles the damage of a top-20% Physical Attack; incoming hits apply Physical/Spell Damage Received and Damage Negation.",
+        "Requirement locks: Pussy/Clit/Womb/Cock/Balls Characteristics follow the Genitals; Characteristics whose requirement isn't met are hidden (Show locked to see them); entries that stop qualifying are offered for removal.",
+        "Beauty & Brawns, Emotional Intelligence, Pitch Control, Switch, Pussy Perfection and Cock Mastery unlock every Secondary of their group.",
+        "Genitals are stored per transformation state; Early Sacrifice Exchange adds a Level 1 exchange; Gemstone Host EP/Level beside Level & Experience.",
+        "Something of Note can be Held, Wearable (Underclothes/Outerwear/Overwear sit in the clothing layers) or Insertable.",
+        "Situational Toggles card in the Combat Dashboard; Chosen Characteristics / Traits lists fold.",
+        "Mouth (Fangs) and Hair as body parts to roll with; Hair can be Grappled and Bound; AP box shows body-part-only AP, lost while that part is Bound or at 0 HP.",
+        "Swift Form (Attack with Evasion), Don't Think, Feel (1 AP perfect evade), Counter Dodge (free undodgeable follow-up that hits automatically), Parry (Attack/Grapple instead of Evasion; a win offers a free 0 AP counter with the same roll, which the opponent can defend against).",
+        "Magic Trait Spells in the Combat Roll list (tier & targeting from the trait, Mana from the Combat Spell cost table, effect from the rule text).",
+        "Custom teams in Encounter & Positions; Neutral counts as everyone's opponent.",
+        "Incoming rolls and reaction prompts (Counter Dodge, Parry, Orgasm…) are shown at the top of the Dice Roller, which opens when a roll arrives."
+      ]
+    },
+    {
+      "v": "0.3.0",
+      "date": "2026-10-21",
+      "notes": [
+        "Penetration and binding tracking: who is penetrating or binding whom, shown on both characters, with Release buttons.",
+        "Characters penetrating with a Cock have Evasion disabled; attacks of Moderate+ Spell strength or at least half the penetrator's BPD end the penetration.",
+        "Defense While Grabbing & Penetrating An Opponent: Release, Interrupt, Endure and Defend options on incoming rolls.",
+        "Per-character max penetration stage limit; Struggle no longer offered from Stage 5."
+      ]
+    },
+    {
+      "v": "0.2.0",
+      "date": "2026-10-21",
+      "notes": [
+        "First versioned release of the Fallen Heroine 4.5 Character Creator.",
+        "Full character sheet: identity & levels, dice roller, combat dashboard, items & clothing, pleasure & penetration, characteristics (incl. advanced editors), traits, blessings & curses, raw sheet.",
+        "Encounters: character tabs, side-by-side view, rolls against other characters with accept / negate / contest prompts, positions & groups, AOE / Omni targeting.",
+        "Transformation states, clothing targeting by body part, Dress Malfunction, compact layout."
+      ]
+    }
+  ]
+}

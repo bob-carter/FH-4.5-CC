@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Character Sheet Mockup</title>
+<style>
+:root{
+  --bg:#14111a; --panel:#1d1926; --panel2:#251f31; --line:#3a3148; --text:#ece6f4; --muted:#a59cb5;
+  --accent:#d0679b; --accent2:#8f7cf0; --good:#5fc48d; --bad:#ec6a6a; --warn:#e7b04c; --chip:#2e2640;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
+.mock-banner{background:#3b2a12;color:#f4d9a6;padding:6px 16px;font-size:12px;text-align:center}
+header.top{position:sticky;top:0;z-index:20;background:#18141fef;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+header.top .name{font-weight:700;font-size:17px}
+.pill{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;white-space:nowrap}
+.pill b{color:var(--accent)}
+.toolbar{margin-left:auto;display:flex;gap:6px}
+main{max-width:1180px;margin:0 auto;padding:16px}
+details.sec{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:14px;overflow:hidden}
+details.sec>summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:10px;background:var(--panel2)}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::before{content:"▸";transition:transform .15s;color:var(--accent)}
+details.sec[open]>summary::before{transform:rotate(90deg)}
+details.sec>summary .hint{font-weight:400;color:var(--muted);font-size:12px;margin-left:auto}
+.body{padding:14px 16px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.card h4{margin:0 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:2px}
+input,select,textarea{background:#120f17;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:5px 7px;font:inherit;width:100%}
+input[type=checkbox]{width:auto}
+input.n{width:64px;text-align:right}
+button{background:var(--chip);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font:inherit;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#1a0d14;font-weight:700}
+button.alt{background:var(--accent2);border-color:var(--accent2);color:#120c2a;font-weight:700}
+button.danger{background:#5a2330;border-color:#7a3040}
+button:hover{filter:brightness(1.12)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+td.num,th.num{text-align:right}
+.row{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+.row>*{flex:1;min-width:110px}
+.row>.shrink{flex:0 0 auto;min-width:0}
+.bar{height:10px;background:#120f17;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent))}
+.bar.hp>i{background:linear-gradient(90deg,#3f9c6a,var(--good))}
+.bar.pp>i{background:linear-gradient(90deg,#b0477a,#ff7ab8)}
+.stat{display:flex;justify-content:space-between;align-items:baseline}
+.stat .v{font-size:20px;font-weight:700}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.chip{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:11px;margin:2px 3px 2px 0}
+.chip.pos{border-color:#2f6e4c;color:#9fe3bd}
+.chip.neg{border-color:#7a3040;color:#f3a3ad}
+.chip.cond{border-style:dashed;color:#e7cf96;border-color:#7b6531}
+.mod{cursor:help;font-weight:700;border-bottom:1px dotted var(--muted)}
+.mod.pos{color:var(--good)} .mod.neg{color:var(--bad)} .mod.zero{color:var(--muted)}
+.toggle{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:3px 8px;margin:3px;font-size:12px;cursor:pointer;user-select:none}
+.toggle.on{background:#5a2847;border-color:var(--accent)}
+.tabs{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{border-radius:6px 6px 0 0}
+.tabs button.on{background:var(--accent2);color:#120c2a;font-weight:700}
+.result{font-size:30px;font-weight:800;color:var(--accent)}
+.calc{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#120f17;border:1px solid var(--line);border-radius:6px;padding:8px;white-space:pre-wrap}
+.hl{background:#5a2847 !important;outline:1px solid var(--accent)}
+.bodyhp td{white-space:nowrap}
+.bound{color:var(--warn);font-weight:700}
+#tip{position:fixed;z-index:50;pointer-events:none;background:#0e0b12;border:1px solid var(--accent2);border-radius:8px;padding:8px 10px;font-size:12px;min-width:220px;max-width:340px;box-shadow:0 8px 24px #0009;display:none}
+#tip h5{margin:0 0 4px;font-size:12px;color:var(--accent2)}
+#tip table td{border:none;padding:1px 4px}
+.note{border-left:3px solid var(--warn);background:#2a2216;padding:6px 10px;border-radius:4px;font-size:12px;color:#f0dcb0;margin-top:8px}
+textarea.raw{font-family:ui-monospace,Consolas,monospace;font-size:12px;min-height:280px}
+.flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.logrow{border-bottom:1px solid var(--line);padding:4px 0;font-size:12px}
+.tattoo{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
+.tattoo div{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px;font-size:12px;min-height:54px}
+.tattoo div.c{border-color:#7a3040;background:#2c1820}
+.tattoo div.b{border-color:#2f6e4c;background:#16261d}
+@media (max-width:640px){main{padding:10px 16px} header.top{gap:8px}}
+</style>
+</head>
+<body>
+<div class="mock-banner">UI MOCKUP: the data shown is a placeholder sample. Collapsibles, tabs, toggles, tooltips and the dice demo all work, but nothing is wired to the full rules database yet.</div>
+
+<header class="top">
+  <span class="name">Aria Vale</span>
+  <span class="pill">Heroine · Lv <b>3</b></span>
+  <span class="pill">Main HP <b>84/100</b></span>
+  <span class="pill">MM <b>720/1050</b></span>
+  <span class="pill">PP <b>245</b> · Sens d<b>50</b></span>
+  <span class="pill">AP <b>3</b></span>
+  <span class="pill">Combat d<b>75</b> · Lewd d<b>25</b></span>
+  <span class="pill">Corruption <b>22</b> (Blemished)</span>
+  <div class="toolbar">
+    <button onclick="toggleAll(true)">Expand all</button>
+    <button onclick="toggleAll(false)">Collapse all</button>
+    <button>Save JSON</button><button>Load JSON</button>
+  </div>
+</header>
+
+<main>
+
+<!-- 1 IDENTITY -->
+<details class="sec" open>
+<summary>1 · Character Identity &amp; Levels <span class="hint">type, level, EP, level-up bonuses, sacrifice exchanges</span></summary>
+<div class="body grid g2">
+  <div class="card">
+    <h4>Identity</h4>
+    <div class="row">
+      <div><label>Name</label><input value="Aria Vale"></div>
+      <div><label>Player</label><input value="—"></div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <div><label>Character Type</label>
+        <select><option selected>Heroine</option><option>Villain</option><option>Distinguished</option><option>Enemy</option></select></div>
+      <div><label>Enemy Category <span class="muted">(Enemy only)</span></label>
+        <select disabled><option>Lowly</option><option>Monstrous</option><option>Devil</option><option>Fiend</option><option>Lord</option></select></div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <div><label>Genitals (selects which Sensitivity chart is used)</label>
+        <select><option selected>Pussy</option><option>Cock</option><option>Both</option><option>None</option></select></div>
+      <div><label>Dice rules</label>
+        <select><option selected>Type default</option><option>Use Heroine rules (Villain/Distinguished option)</option></select></div>
+    </div>
+    <p class="small muted" style="margin:8px 0 0">Changing the type swaps the default stats (Enemy uses the category table), the dice rules, and the starting Corruption (Heroine −20 / Villain 40 / Distinguished 0).</p>
+  </div>
+
+  <div class="card">
+    <h4>Level &amp; Experience</h4>
+    <div class="row">
+      <div><label>Level</label><input class="n" value="3"></div>
+      <div><label>EP</label><input class="n" value="64"></div>
+      <div><label>Next level at</label><input class="n" value="140" disabled></div>
+      <div><label>Blessing EP surcharge</label><input class="n" value="0"></div>
+    </div>
+    <div class="bar" style="margin-top:10px"><i style="width:46%"></i></div>
+    <div class="small muted" style="margin-top:4px">64 / 140 EP · requirement = 100 + 20 × (Level − 1) + Blessing sacrifices</div>
+    <div class="row" style="margin-top:10px">
+      <div><label>Add EP</label><input class="n" placeholder="+EP"></div>
+      <div class="shrink"><button>Add</button></div>
+      <div><label>EP from defeating…</label><select><option>Lowly (10)</option><option>Monstrous (25)</option><option>Devil (50)</option><option>Fiend (75)</option><option>Lord (100)</option><option>PC, same level (100)</option></select></div>
+      <div class="shrink"><button>Award</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>Level-Up Bonuses <span class="muted">(one per level)</span></h4>
+    <table>
+      <tr><th>Lv</th><th>Upgrade</th><th>Effect</th><th>Trait earned?</th></tr>
+      <tr><td>2</td><td><select><option selected>HP +20</option><option>MM +50</option><option>MR +5</option><option>SP +2</option></select></td><td>Distribute: <span class="chip">Main Body +20</span></td><td class="muted">—</td></tr>
+      <tr><td>3</td><td><select><option>HP +20</option><option selected>MM +50</option><option>MR +5</option><option>SP +2</option></select></td><td><span class="chip pos">Max MM +50</span></td><td><span class="chip pos">+1 TP</span></td></tr>
+    </table>
+    <p class="small muted">Trait schedule is computed automatically: every 2 levels, and the interval doubles after every 5 traits earned.</p>
+  </div>
+
+  <div class="card">
+    <h4>Sacrifice Exchanges <span class="muted">(one per level gained)</span></h4>
+    <table>
+      <tr><th>Lv</th><th>Direction</th><th>Stat</th><th>Result</th></tr>
+      <tr><td>3</td><td><select><option selected>Stat → Trait</option><option>Trait → Stat</option></select></td><td><select><option>40 HP</option><option>100 MM</option><option selected>10 MR</option><option>4 SP</option></select></td><td><span class="chip neg">MR −10</span><span class="chip pos">TP +1</span></td></tr>
+    </table>
+    <button style="margin-top:8px">+ Add exchange</button>
+  </div>
+</div>
+</details>
+
+<!-- 2 COMBAT DASHBOARD -->
+<details class="sec" open>
+<summary>2 · Combat Dashboard <span class="hint">hover any modifier to see where it comes from</span></summary>
+<div class="body">
+  <div class="grid g4">
+    <div class="card"><h4>Mana Meter</h4><div class="stat"><span class="v">720</span><span class="muted">/ <span class="mod pos" data-src="mm">1050</span></span></div><div class="bar" style="margin-top:6px"><i style="width:69%"></i></div><div class="flex small" style="margin-top:6px"><input class="n" placeholder="±"><button>Apply</button><button>+MR</button></div></div>
+    <div class="card"><h4>Mana Recovery</h4><div class="stat"><span class="v"><span class="mod pos" data-src="mr">+15</span></span><span class="muted">per Post</span></div></div>
+    <div class="card"><h4>Style Points</h4><div class="stat"><span class="v">14</span><span class="muted">/ <span class="mod zero" data-src="sp">20</span></span></div><div class="bar" style="margin-top:6px"><i style="width:70%"></i></div></div>
+    <div class="card"><h4>Action Points</h4><div class="stat"><span class="v">2</span><span class="muted">/ <span class="mod pos" data-src="ap">3</span> this turn</span></div><div class="flex small" style="margin-top:6px"><button>−1</button><button>Reset turn</button></div></div>
+    <div class="card"><h4>Trait Points</h4><div class="stat"><span class="v">4</span><span class="muted">/ <span class="mod pos" data-src="tp">4</span> used</span></div></div>
+    <div class="card"><h4>Weight</h4><div class="stat"><span class="v">5</span><span class="muted">/ <span class="mod pos" data-src="wc">6</span> WC</span></div><div class="small muted">Each point over WC: −2 to Offensive &amp; Reactionary (except RES)</div></div>
+    <div class="card"><h4>Corruption</h4><div class="stat"><span class="v">22</span><span class="muted">Blemished</span></div><div class="flex small" style="margin-top:6px">Spendable this battle: <input class="n" value="22"></div></div>
+    <div class="card"><h4>Clothing CD</h4><div class="stat"><span class="v">46</span><span class="muted">/ 60</span></div><div class="small muted">Max CD ÷ 30 → Lewd/Violate penalty <b>−2</b></div></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card">
+      <h4>Body Parts: HP &amp; Binding</h4>
+      <table class="bodyhp">
+        <tr><th>Part</th><th class="num">HP</th><th style="width:30%"></th><th>Bound</th><th>Covered</th><th>Opp. penalty</th></tr>
+        <tr><td>Head</td><td class="num"><input class="n" value="20">/20</td><td><div class="bar hp"><i style="width:100%"></i></div></td><td><input type="checkbox"></td><td>No</td><td>−40</td></tr>
+        <tr><td>Main Body</td><td class="num"><input class="n" value="84">/100</td><td><div class="bar hp"><i style="width:84%"></i></div></td><td>—</td><td>Yes</td><td>—</td></tr>
+        <tr><td>Left Arm</td><td class="num"><input class="n" value="20">/20</td><td><div class="bar hp"><i style="width:100%"></i></div></td><td><input type="checkbox" checked> <span class="bound">bound</span></td><td>No</td><td>−5</td></tr>
+        <tr><td>Right Arm</td><td class="num"><input class="n" value="12">/20</td><td><div class="bar hp"><i style="width:60%"></i></div></td><td><input type="checkbox"></td><td>No</td><td>−5</td></tr>
+        <tr><td>Left Leg</td><td class="num"><input class="n" value="20">/20</td><td><div class="bar hp"><i style="width:100%"></i></div></td><td><input type="checkbox"></td><td>Part</td><td>−10</td></tr>
+        <tr><td>Right Leg</td><td class="num"><input class="n" value="20">/20</td><td><div class="bar hp"><i style="width:100%"></i></div></td><td><input type="checkbox"></td><td>Part</td><td>−10</td></tr>
+        <tr class="muted"><td>Tail <span class="chip">from Prehensile Tail</span></td><td class="num"><input class="n" value="20">/20</td><td><div class="bar hp"><i style="width:100%"></i></div></td><td><input type="checkbox"></td><td>—</td><td>−20</td></tr>
+      </table>
+      <div class="note">One arm bound → Evasion uses <b>d60</b> instead of d75, and AP is halved. Both are applied automatically from the binding table. Extra parts (tail, tentacles, wings…) appear when a characteristic adds them.</div>
+    </div>
+
+    <div class="card">
+      <h4>Pleasure &amp; Penetration</h4>
+      <div class="stat"><span>Pleasure Points</span><span class="v">245 <span class="muted small">/ 1000</span></span></div>
+      <div class="bar pp" style="margin:6px 0"><i style="width:24.5%"></i></div>
+      <div class="flex small"><input class="n" placeholder="±PP"><button>Apply</button><button class="primary">Climax (−800)</button><span class="muted">Clit/Cock targetable at 150 PP ✓</span></div>
+      <table style="margin-top:10px">
+        <tr><th>Hole</th><th>Stage</th><th>Description</th><th>Multiplier</th></tr>
+        <tr><td>Oral</td><td><select><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></td><td class="muted">—</td><td>×1</td></tr>
+        <tr class="hl"><td>Pussy</td><td><select><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></td><td>Stretching Wider</td><td><b>×2</b></td></tr>
+        <tr><td>Ass</td><td><select><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></td><td class="muted">—</td><td>×1</td></tr>
+        <tr><td>Cock</td><td><select disabled><option>N/A</option></select></td><td class="muted">—</td><td>—</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <h4>Status Effects</h4>
+    <div class="small muted">Pure Elemental</div>
+    <span class="toggle">Mana Burn</span><span class="toggle">Paralyzed</span><span class="toggle">Frigid</span><span class="toggle">Brittle</span><span class="toggle on">Lightheaded · 2t</span><span class="toggle">Wet</span><span class="toggle">Dazzled</span>
+    <div class="small muted" style="margin-top:6px">Corrupted Elemental</div>
+    <span class="toggle">Flushed</span><span class="toggle">Ahegao</span><span class="toggle">Chilled</span><span class="toggle">Petrified</span><span class="toggle">Airhead</span><span class="toggle">Thirsty</span><span class="toggle">Mindbreak</span>
+    <div class="small muted" style="margin-top:6px">Physical</div>
+    <span class="toggle">Bleed</span><span class="toggle">Concussed</span><span class="toggle">Broken</span><span class="toggle">Severed</span><span class="toggle">Knock Down</span>
+    <div class="small muted" style="margin-top:6px">Special</div>
+    <span class="toggle">Heartache</span><span class="toggle">Stunted</span><span class="toggle">Vulnerable</span><span class="toggle">Weakness</span>
+    <div class="small muted" style="margin-top:6px">Other / Combat state</div>
+    <span class="toggle">Airborne</span><span class="toggle">Hidden</span><span class="toggle">Encumbered</span><span class="toggle">Lactating</span><span class="toggle">Pregnant (stage…)</span><span class="toggle">Surrendered</span>
+    <p class="small muted" style="margin:6px 0 0">Effects with mechanical impact apply automatically (Lightheaded drops every dice one tier; Weakness sets BPD to 0; Ahegao blocks RES). Turn counters tick down with the “End Turn” button.</p>
+  </div>
+
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card">
+      <h4>Dice Sizes (automatic)</h4>
+      <table>
+        <tr><th>Roll</th><th>Base</th><th>Final</th><th>Why</th></tr>
+        <tr><td>ATT / GRA / ESC / STR</td><td>d75</td><td><b>d50</b></td><td class="small muted">PP 245 → d75; Lightheaded −1 tier</td></tr>
+        <tr class="hl"><td>EVA</td><td>d75</td><td><b>d45</b></td><td class="small muted">d75 → Lightheaded d50 → one arm bound ×0.8 (rounded per binding chart)</td></tr>
+        <tr><td>LEW / CUR / VIO</td><td>d25</td><td><b>d10</b></td><td class="small muted">Corruption 22 → d25; Lightheaded −1 tier</td></tr>
+        <tr><td>RES</td><td>d100</td><td><b>d75</b></td><td class="small muted">Always d100; Lightheaded −1 tier</td></tr>
+        <tr><td>Sensitivity</td><td>d50</td><td><b>d50</b></td><td class="small muted">PP 100–299</td></tr>
+        <tr><td>Mana Barrier</td><td>d100</td><td>d100</td><td class="small muted">From Mana Barrier (Soul)</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h4>Damage</h4>
+      <table>
+        <tr><th>Type</th><th>Additive</th><th>×Mult</th><th>÷Div</th><th class="num">Total</th></tr>
+        <tr><td>Base Physical (BPD)</td><td><span class="mod pos" data-src="bpd">12</span></td><td>×1</td><td>÷1</td><td class="num"><b>12</b></td></tr>
+        <tr><td>Extra Physical (EPD)</td><td><span class="mod pos" data-src="epd">6</span></td><td>×1</td><td>÷1</td><td class="num"><b>6</b></td></tr>
+        <tr><td>Spell · Minor</td><td>0</td><td>×1</td><td>÷1</td><td class="num">0</td></tr>
+        <tr><td>Spell · Moderate</td><td>0</td><td>×1</td><td>÷1</td><td class="num">0</td></tr>
+        <tr><td>Spell · Major+</td><td colspan="4" class="muted small">(rows for Major / Monumental / Magnificent)</td></tr>
+      </table>
+      <div class="small" style="margin-top:6px">Conditional: <span class="chip cond">Full Force ×2 PD (off: limb bound)</span><span class="chip cond">Flex ×3 one attack (active, 1 AP)</span></div>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card">
+      <h4>Roll Modifiers</h4>
+      <table>
+        <tr><th>Roll</th><th class="num">Auto</th><th class="num">Manual</th><th class="num">Temp</th><th class="num">× / ÷</th><th class="num">Total</th></tr>
+        <tr><td>Attack [ATT]</td><td class="num">+0</td><td class="num"><input class="n" value="0"></td><td class="num">−5</td><td class="num">×1</td><td class="num"><span class="mod neg" data-src="att">−5</span></td></tr>
+        <tr><td>Grapple [GRA]</td><td class="num">−5</td><td class="num"><input class="n" value="0"></td><td class="num">−5</td><td class="num">×1</td><td class="num"><span class="mod neg" data-src="gra">−10</span></td></tr>
+        <tr><td>Lewd [LEW]</td><td class="num">+8</td><td class="num"><input class="n" value="0"></td><td class="num">0</td><td class="num">×1</td><td class="num"><span class="mod pos" data-src="lew">+8</span></td></tr>
+        <tr><td>Curse [CUR]</td><td class="num">+8</td><td class="num"><input class="n" value="0"></td><td class="num">0</td><td class="num">×1</td><td class="num"><span class="mod pos" data-src="cur">+8</span></td></tr>
+        <tr><td>Violate [VIO]</td><td class="num">−2</td><td class="num"><input class="n" value="0"></td><td class="num">0</td><td class="num">×1</td><td class="num"><span class="mod neg" data-src="vio">−2</span></td></tr>
+        <tr><td>Evasion [EVA]</td><td class="num">+0</td><td class="num"><input class="n" value="3"></td><td class="num">−5</td><td class="num">×1</td><td class="num"><span class="mod neg" data-src="eva">−2</span></td></tr>
+        <tr><td>Escape [ESC]</td><td class="num">−5</td><td class="num"><input class="n" value="0"></td><td class="num">−5</td><td class="num">×1</td><td class="num"><span class="mod neg" data-src="esc">−10</span></td></tr>
+        <tr><td>Struggle [STR]</td><td class="num">−5</td><td class="num"><input class="n" value="0"></td><td class="num">−5</td><td class="num">×1</td><td class="num"><span class="mod neg" data-src="str">−10</span></td></tr>
+        <tr><td>Resistance [RES]</td><td class="num">+5</td><td class="num"><input class="n" value="0"></td><td class="num">−5</td><td class="num">×1</td><td class="num"><span class="mod zero" data-src="res">0</span></td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h4>Sensitivity Modifiers</h4>
+      <table>
+        <tr><th>Zone</th><th class="num">Auto</th><th class="num">Manual</th><th class="num">Temp</th><th class="num">× / ÷</th><th class="num">Total</th></tr>
+        <tr><td>All [SEN]</td><td class="num">+0</td><td class="num"><input class="n" value="0"></td><td class="num">+10</td><td class="num">×1</td><td class="num"><span class="mod pos" data-src="sen">+10</span></td></tr>
+        <tr><td>Non-Erotic [SEN-NE]</td><td class="num">+6</td><td class="num"><input class="n" value="0"></td><td class="num">0</td><td class="num">×1</td><td class="num"><span class="mod pos" data-src="senne">+16</span></td></tr>
+        <tr><td>Oral [SEN-O]</td><td class="num">+0</td><td class="num"><input class="n" value="0"></td><td class="num">0</td><td class="num">×1</td><td class="num">+10</td></tr>
+        <tr><td>Breasts [SEN-B]</td><td class="num">+5</td><td class="num"><input class="n" value="0"></td><td class="num">0</td><td class="num">×1</td><td class="num">+15</td></tr>
+        <tr><td>Nipples [SEN-N]</td><td class="num">+0</td><td class="num"><input class="n" value="0"></td><td class="num">0</td><td class="num">×1</td><td class="num">+10</td></tr>
+        <tr><td>Ass [SEN-A]</td><td class="num">+0</td><td class="num"><input class="n" value="0"></td><td class="num">0</td><td class="num">×1</td><td class="num">+10</td></tr>
+        <tr><td>Pussy [SEN-P]</td><td class="num">−4</td><td class="num"><input class="n" value="0"></td><td class="num">0</td><td class="num">×1</td><td class="num"><span class="mod pos" data-src="senp">+6</span></td></tr>
+        <tr><td>Clit [SEN-CT]</td><td class="num">+0</td><td class="num"><input class="n" value="0"></td><td class="num">0</td><td class="num">×1</td><td class="num">+10</td></tr>
+        <tr class="muted"><td>Cock [SEN-CK]</td><td colspan="5">N/A for this character</td></tr>
+        <tr><td>Tail <span class="chip">extra part</span></td><td class="num">+0</td><td class="num"><input class="n" value="0"></td><td class="num">0</td><td class="num">×1</td><td class="num">+10</td></tr>
+      </table>
+      <p class="small muted" style="margin:6px 0 0">The "Temp" column is filled automatically by Sensitivity Roll results (e.g. Orgasmic Convulsion +5 to next roll) and by clothing type on the targeted part (Underclothes −4 / Outerwear −6 / Overwear −10).</p>
+    </div>
+  </div>
+</div>
+</details>
+
+<!-- 3 DICE ROLLER -->
+<details class="sec" open>
+<summary>3 · Dice Roller <span class="hint">combat rolls and sensitivity rolls, with a roll log</span></summary>
+<div class="body">
+  <div class="grid g2">
+    <div class="card">
+      <h4>Combat Roll</h4>
+      <div class="row">
+        <div><label>Roll type</label><select id="cType"><option>Attack</option><option>Grapple</option><option>Lewd</option><option>Curse</option><option>Violate</option><option selected>Evasion</option><option>Escape</option><option>Struggle</option><option>Resistance</option><option>Mana Barrier</option></select></div>
+        <div><label>Using body part</label><select><option>Right Arm</option><option>Left Arm (bound)</option><option>Legs</option><option>Tail</option></select></div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div><label>Dice (auto)</label><input value="d45" disabled></div>
+        <div><label><input type="checkbox" id="ovr"> Override dice size</label><input class="n" id="ovrSize" placeholder="e.g. 100"></div>
+        <div><label>Corruption to spend</label><input class="n" value="0"></div>
+        <div><label>Situational ±</label><input class="n" value="0"></div>
+      </div>
+      <div class="flex" style="margin-top:10px"><button class="alt" onclick="rollCombat()">Roll</button><span class="small muted">Includes target-part penalty, encumbrance and group modifiers when set</span></div>
+      <div class="grid" style="grid-template-columns:auto 1fr;gap:12px;margin-top:10px;align-items:center">
+        <div class="result" id="cRes">31</div>
+        <div class="calc" id="cCalc">d45 → 33  ×1  = 33
++3 manual  −5 temp (Intense Orgasm)
+= 31   (clamped 1–100)
+Top 20%? no (≥37 needed)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Sensitivity Roll</h4>
+      <div class="row">
+        <div><label>Target zone</label><select id="sZone"><option>Non-Erotic</option><option>Oral</option><option>Breasts</option><option>Nipples</option><option>Ass</option><option selected>Pussy</option><option>Clit</option><option>Tail</option></select></div>
+        <div><label>Source</label><select><option>Lewd</option><option selected>Violate</option><option>Forced masturbation</option></select></div>
+        <div><label>Clothing on zone</label><select><option selected>Exposed</option><option>Underclothes (−4)</option><option>Outerwear (−6)</option><option>Overwear (−10)</option></select></div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div><label>Dice (auto)</label><input value="d50" disabled></div>
+        <div><label>Penetration ×</label><input value="×2 (Stage 3)" disabled></div>
+        <div><label>PP multiplier</label><input class="n" id="ppMult" value="1"></div>
+        <div><label><input type="checkbox"> Override dice</label><input class="n" placeholder="size"></div>
+      </div>
+      <div style="margin-top:8px" class="small">
+        Auto-apply on roll:
+        <label style="display:inline"><input type="checkbox" checked> PP</label> ·
+        <label style="display:inline"><input type="checkbox" checked> Mana loss</label> ·
+        <label style="display:inline"><input type="checkbox" checked> Main Body damage</label> ·
+        <label style="display:inline"><input type="checkbox" checked> Temporary penalties</label>
+      </div>
+      <div class="flex" style="margin-top:10px"><button class="alt" onclick="rollSens()">Roll Sensitivity</button><button class="primary">Climax (PP −800)</button></div>
+      <div class="grid" style="grid-template-columns:auto 1fr;gap:12px;margin-top:10px;align-items:center">
+        <div class="result" id="sRes">22</div>
+        <div class="calc" id="sCalc">d50 → 12  +10 SEN  +6 SEN-P  −6 temp = 22
+Result 21–25: <b>Moaning</b>
+PP:    +30 (Pussy 11–25) ×2 pen ×1 mult = +60 → 305
+Mana:  −15 ×2 pen = −30 → 690
+Dmg:   4 ×2 pen = 8 Main Body → 76
+Next:  none</div>
+      </div>
+    </div>
+  </div>
+
+  <details class="card" style="margin-top:12px" open>
+    <summary style="cursor:pointer;font-weight:700">Roll log (6) <span class="small muted">· click to collapse · Clear · Export</span></summary>
+    <div id="log" style="margin-top:8px">
+      <div class="logrow"><b>Sensitivity · Pussy</b> d50=12 → 22 Moaning · +60 PP, −30 MM, −8 HP <span class="muted">· Turn 4</span></div>
+      <div class="logrow"><b>Evasion</b> d45=33 → 31 <span class="muted">· Turn 4</span></div>
+      <div class="logrow"><b>Sensitivity · Pussy</b> d50=48 → 63 Intense Orgasm · −5 to ATT/EVA/RES/ESC/STR next turn <span class="muted">· Turn 3</span></div>
+      <div class="logrow"><b>Struggle</b> d75=40 → 30 (failed vs 44) <span class="muted">· Turn 3</span></div>
+      <div class="logrow"><b>Attack</b> d75=70 → 70 · Top 20% ✓ · 18 dmg <span class="muted">· Turn 2</span></div>
+      <div class="logrow"><b>Resistance</b> d100=55 → 60 <span class="muted">· Turn 1</span></div>
+    </div>
+  </details>
+</div>
+</details>
+
+<!-- 4 PLEASURE -->
+<details class="sec">
+<summary>4 · Pleasure &amp; Penetration <span class="hint">Body Part Pleasure Table and temporary Sensitivity effects</span></summary>
+<div class="body grid g2">
+  <div class="card">
+    <h4>Body Part Pleasure Table</h4>
+    <table>
+      <tr><th>Zone</th><th class="num">1–10</th><th class="num">11–25</th><th class="num">26–50</th><th class="num">51–75</th><th class="num">76+</th></tr>
+      <tr><td>Non-Erotic</td><td class="num">0</td><td class="num">0</td><td class="num">5</td><td class="num">10</td><td class="num">15</td></tr>
+      <tr><td>Oral</td><td class="num">0</td><td class="num">5</td><td class="num">10</td><td class="num">15</td><td class="num">20</td></tr>
+      <tr><td>Ass</td><td class="num">5</td><td class="num">10</td><td class="num">15</td><td class="num">20</td><td class="num">25</td></tr>
+      <tr><td>Breast</td><td class="num">10</td><td class="num">15</td><td class="num">20</td><td class="num">25</td><td class="num">30</td></tr>
+      <tr><td>Nipples</td><td class="num">15</td><td class="num">20</td><td class="num">25</td><td class="num">30</td><td class="num">35</td></tr>
+      <tr><td>Pussy</td><td class="num">20</td><td class="num hl">25</td><td class="num">30</td><td class="num">35</td><td class="num">40</td></tr>
+      <tr><td>Clit</td><td class="num">25</td><td class="num">30</td><td class="num">35</td><td class="num">40</td><td class="num">45</td></tr>
+      <tr><td>Cock</td><td class="num">30</td><td class="num">35</td><td class="num">40</td><td class="num">45</td><td class="num">50</td></tr>
+      <tr class="muted"><td>Tail (Prehensile)</td><td class="num">30</td><td class="num">35</td><td class="num">40</td><td class="num">45</td><td class="num">50</td></tr>
+    </table>
+    <p class="small muted">The last roll's cell is highlighted. Extra-part rows (Tail, Ears, Snake Body, Tentacle) appear only when the matching characteristic is taken. PP-gain multipliers from characteristics and pregnancy (e.g. Swelling Breasts ×2) are shown per row.</p>
+  </div>
+  <div class="card">
+    <h4>Active Temporary Effects</h4>
+    <table>
+      <tr><th>Effect</th><th>Source</th><th>Modifier</th><th>Expires</th><th></th></tr>
+      <tr><td>Intense Orgasm</td><td>Sens. roll 63 (T3)</td><td><span class="chip neg">−5 ATT/EVA/RES/ESC/STR</span></td><td>end of T4</td><td><button class="danger">✕</button></td></tr>
+      <tr><td>Wiggle failed</td><td>Defense option</td><td><span class="chip pos">+10 next Sensitivity</span></td><td>next roll</td><td><button class="danger">✕</button></td></tr>
+      <tr><td>Lightheaded</td><td>Status effect</td><td><span class="chip neg">dice −1 tier</span></td><td>2 turns</td><td><button class="danger">✕</button></td></tr>
+      <tr><td>Conserve bonus</td><td>Defense option</td><td><span class="chip pos">+10 pool (ATT/ESC/STR)</span></td><td>when used</td><td><button class="danger">✕</button></td></tr>
+    </table>
+    <div class="row" style="margin-top:8px">
+      <div><label>Add manual temp effect</label><input placeholder="Name"></div>
+      <div><label>Applies to</label><select><option>EVA</option><option>SEN-All</option><option>…</option></select></div>
+      <div><label>Value</label><input class="n" value="0"></div>
+      <div><label>Turns</label><input class="n" value="1"></div>
+      <div class="shrink"><button>Add</button></div>
+    </div>
+    <div class="flex" style="margin-top:10px"><button class="alt">End Turn ▸ tick durations</button><span class="small muted">Turn 4</span></div>
+  </div>
+  <div class="card">
+    <h4>Sensitivity Chart Reference</h4>
+    <div class="small muted">Collapsible reference of the General (1–50), Pussy (51–100), Cock/Tentacle (51–100) charts, Ejaculation chances and the Natural 100 rule. The row for the current result is highlighted.</div>
+  </div>
+  <div class="card">
+    <h4>Ejaculation / Orgasm Tracker <span class="muted">(Cock or Tentacle only)</span></h4>
+    <div class="small muted">Delays used (0/3), Forced Direct chance bonus, consecutive Willing rolls, and refractory turn. Hidden for this character.</div>
+  </div>
+</div>
+</details>
+
+<!-- 5 CHARACTERISTICS -->
+<details class="sec" open>
+<summary>5 · Characteristics <span class="hint">Body &amp; Soul; modifiers apply automatically</span></summary>
+<div class="body">
+  <div class="card">
+    <h4>Add Characteristic</h4>
+    <div class="row">
+      <div><label>Book</label><select><option selected>Body</option><option>Soul</option></select></div>
+      <div><label>Group</label><select><option selected>Form · Main (max 1)</option><option>Form · Secondary (max 3)</option><option>Height</option><option>Mind</option><option>Voice</option><option>Hair</option><option>…</option></select></div>
+      <div><label>Characteristic <span class="muted">(searchable)</span></label><select><option>Porcelain Doll</option><option>Delicate</option><option selected>Dainty</option><option>Healthy</option><option>Athletic</option><option>Swole</option><option>Greek Statue</option></select></div>
+      <div><label>Tier / option</label><select disabled><option>—</option></select></div>
+      <div class="shrink"><button class="primary">Add</button></div>
+    </div>
+    <div class="calc" style="margin-top:8px"><b>Dainty</b> · Softer than most.
+○ +1 Magic Trait   ○ +5 Resistance   ○ −5 Escape / Struggle / Grapple
+Auto-applied: <span class="chip pos">TP(Magic) +1</span><span class="chip pos">RES +5</span><span class="chip neg">ESC −5</span><span class="chip neg">STR −5</span><span class="chip neg">GRA −5</span>
+Unlocks: Please Be Gentle, Attractive Privilege, Ethereal Beauty, Silk Hiding Steel</div>
+    <div class="note">Prerequisites (“Requires …”), incompatibilities and group limits (“Choose no more than one”) are checked; a warning appears, and you can override it.</div>
+  </div>
+
+  <table style="margin-top:12px">
+    <tr><th>#</th><th>Characteristic</th><th>Book · Group</th><th>Tier</th><th>Applied modifiers</th><th>Conditional / notes</th><th>On</th><th></th></tr>
+    <tr><td>1</td><td><b>Dainty</b></td><td>Body · Form (Main)</td><td>—</td><td><span class="chip pos">RES +5</span><span class="chip neg">ESC/STR/GRA −5</span><span class="chip pos">Magic TP +1</span></td><td></td><td><input type="checkbox" checked></td><td><button class="danger">✕</button></td></tr>
+    <tr><td>2</td><td><b>Hyper Sensitive Body</b></td><td>Body · Form (Secondary)</td><td>Mod <input class="n" value="6"> · Neck · MM bonus</td><td><span class="chip pos">SEN-NE +6</span><span class="chip pos">MM +60</span></td><td class="small muted">Value you choose (≤20); MM = mod×10 or MR = mod×2</td><td><input type="checkbox" checked></td><td><button class="danger">✕</button></td></tr>
+    <tr><td>3</td><td><b>Hidden Strength</b></td><td>Body · Form (Secondary)</td><td><select><option selected>I (+10 BPD)</option><option>II</option><option>III</option></select></td><td><span class="chip pos">BPD +10</span><span class="chip pos">STR +5</span><span class="chip neg">MR −10</span></td><td></td><td><input type="checkbox" checked></td><td><button class="danger">✕</button></td></tr>
+    <tr><td>4</td><td><b>Mana Barrier</b></td><td>Soul · Idios Kosmos</td><td>Specialties: <span class="chip">Shatter Resistant</span><span class="chip">Bounce</span></td><td><span class="chip">Barrier roll d100</span></td><td class="small muted">Costs Mana equal to the roll; min 100 MM</td><td><input type="checkbox" checked></td><td><button class="danger">✕</button></td></tr>
+    <tr><td>5</td><td><b>Prehensile Tail</b></td><td>Body · Non-Human</td><td>—</td><td><span class="chip">+Tail part (20 HP)</span></td><td class="small muted">Adds Tail pleasure row</td><td><input type="checkbox" checked></td><td><button class="danger">✕</button></td></tr>
+  </table>
+
+  <div class="card" style="margin-top:12px">
+    <h4>Base Stats (manual entry / overrides)</h4>
+    <div class="grid g4">
+      <div><label>Base HP</label><input class="n" value="200"></div>
+      <div><label>Base MM</label><input class="n" value="1000"></div>
+      <div><label>Base MR</label><input class="n" value="20"></div>
+      <div><label>Base SP</label><input class="n" value="20"></div>
+      <div><label>Base AP</label><input class="n" value="2"></div>
+      <div><label>Base TP</label><input class="n" value="2"></div>
+      <div><label>Base BPD</label><input class="n" value="2"></div>
+      <div><label>Base EPD</label><input class="n" value="0"></div>
+      <div><label>Base SD</label><input class="n" value="0"></div>
+      <div><label>Starting Corruption</label><input class="n" value="-20"></div>
+    </div>
+    <div class="small" style="margin-top:8px">HP distribution (Level 1, must total base HP): Head <input class="n" value="20"> Main <input class="n" value="100"> L Arm <input class="n" value="20"> R Arm <input class="n" value="20"> L Leg <input class="n" value="20"> R Leg <input class="n" value="20"> <span class="chip pos">200 / 200 ✓</span></div>
+  </div>
+</div>
+</details>
+
+<!-- 6 TRAITS -->
+<details class="sec">
+<summary>6 · Traits <span class="hint">Physical &amp; Magic; TP 4 / 4</span></summary>
+<div class="body">
+  <div class="tabs"><button class="on">Physical</button><button>Magic</button><button>Blessing Traits</button></div>
+  <div class="row">
+    <div><label>Category</label><select><option>Damage</option><option>Brutality</option><option selected>Technique</option><option>Movement</option><option>Defense</option><option>Sensitivity</option><option>…</option></select></div>
+    <div><label>Trait</label><select><option selected>Proficiency</option><option>Prepared</option><option>Patience Is A Virtue</option><option>Whirlwind Dance</option><option>Weapon Mastery</option></select></div>
+    <div class="shrink"><button class="primary">Add (1 TP)</button></div>
+  </div>
+  <table style="margin-top:12px">
+    <tr><th>#</th><th>Trait</th><th>Type</th><th>Cost</th><th>Summary</th><th>Modifiers</th><th>Conditions</th></tr>
+    <tr><td>1</td><td><b>Proficiency</b><div class="small muted">Physical · Technique</div></td><td>Passive</td><td>—</td><td class="small">+1 AP.</td><td><span class="chip pos">AP +1</span></td><td class="muted small">Always on</td></tr>
+    <tr><td>2</td><td><b>Full Force</b><div class="small muted">Physical · Damage</div></td><td>Passive</td><td>—</td><td class="small">Double the damage of all Physical Attacks.</td><td><span class="chip cond">PD ×2</span></td><td><span class="toggle">Active</span><div class="small bound">Auto-disabled: Left Arm bound</div></td></tr>
+    <tr><td>3</td><td><b>Flex</b><div class="small muted">Physical · Damage</div></td><td>Active</td><td>1 AP</td><td class="small">Triple the damage of one Physical Attack this turn. Once per turn.</td><td><span class="chip cond">next attack ×3</span></td><td><button>Use (−1 AP)</button></td></tr>
+    <tr><td>4</td><td><b>Incendium: Pure</b><div class="small muted">Magic · Elemental</div></td><td>Imbue</td><td>2 AP</td><td class="small">Imbued attacks drain Mana from the target; double damage vs Items; can inflict Mana Burn.</td><td class="muted">—</td><td><span class="toggle">Imbued: Attack</span></td></tr>
+  </table>
+  <div class="note">Trait Points come from Base TP + level-up schedule + Sacrifice Exchanges + characteristic bonuses (e.g. Dainty +1 Magic Trait). Magic-only TP is tracked separately.</div>
+</div>
+</details>
+
+<!-- 7 ITEMS -->
+<details class="sec">
+<summary>7 · Items <span class="hint">excluding Clothing · creation budget 82 / 100 pts · weight 5 / 6</span></summary>
+<div class="body">
+  <div class="row">
+    <div><label>Category</label><select><option>Warfare · Weapons</option><option>Warfare · Shields</option><option>Expendable · Consumable</option><option>Apparel · Accessories</option><option>Utility · Supernatural</option><option>Pacification Equipment · …</option><option>Narrative</option></select></div>
+    <div><label>Item</label><select><option selected>Longsword (example)</option></select></div>
+    <div><label>Qty</label><input class="n" value="1"></div>
+    <div class="shrink"><button class="primary">Add (10 pts)</button></div>
+  </div>
+  <table style="margin-top:12px">
+    <tr><th>Item</th><th>Category</th><th>Held / Wearable</th><th class="num">Weight</th><th class="num">OD</th><th>Equipped to</th><th>Effect</th><th>Applied</th></tr>
+    <tr><td><b>Longsword</b> <span class="small muted">(example)</span></td><td>Warfare · Weapon</td><td>Held</td><td class="num">2</td><td class="num">30/30</td><td><select><option selected>Right Arm</option><option>—</option></select></td><td class="small">+6 EPD on Attack.</td><td><span class="chip pos">EPD +6</span></td></tr>
+    <tr><td><b>Healing Salve</b> <span class="small muted">(example)</span></td><td>Expendable · Medical</td><td>—</td><td class="num">1</td><td class="num">—</td><td><button>Use</button></td><td class="small">Restore HP… (removed on use)</td><td class="muted">—</td></tr>
+    <tr><td><b>Charm</b> <span class="small muted">(example)</span></td><td>Apparel · Accessory</td><td>Wearable</td><td class="num">2</td><td class="num">10/10</td><td><select><option>Neck</option></select></td><td class="small">Passive effect text…</td><td><span class="chip pos">RES +?</span></td></tr>
+  </table>
+  <p class="small muted">Equipping an item applies its modifiers. A Held item is auto-dropped when its limb is bound or you orgasm. Weight above WC adds the encumbrance penalty to the roll modifier tables.</p>
+</div>
+</details>
+
+<!-- 8 BLESSINGS / CURSES -->
+<details class="sec">
+<summary>8 · Blessings &amp; Curses <span class="hint">tattoo placement by body part</span></summary>
+<div class="body">
+  <div class="row">
+    <div><label>Kind</label><select><option>Chaste Blessing</option><option selected>Lewd Curse</option></select></div>
+    <div><label>Name</label><select><option selected>(curse list…)</option><option>Ascension</option><option>…</option></select></div>
+    <div><label>Strength</label><select><option>20 Sympathetic</option><option>40 Giving</option><option selected>60</option><option>80</option><option>100</option></select></div>
+    <div><label>Location</label><select><option>Head (+20 RES)</option><option>Shoulders (+5)</option><option>Chest (−5)</option><option selected>Stomach (−5)</option><option>Pussy (−20)</option><option>…</option></select></div>
+    <div><label><input type="checkbox"> Favored (wish-list)</label></div>
+    <div class="shrink"><button class="primary">Place</button></div>
+  </div>
+  <div class="tattoo" style="margin-top:12px">
+    <div>Head</div><div>Shoulders</div><div>Upper Arm</div><div>Lower Arm</div>
+    <div class="b"><b>Chest</b><br>Blessing: Ascension · 40</div><div>Breast</div>
+    <div class="c"><b>Stomach</b><br>Curse: (example) · 60<br><span class="muted">Hidden: covered</span></div>
+    <div>Pussy</div><div>Ass</div><div>Hips</div><div>Upper Leg</div><div>Lower Leg</div>
+  </div>
+  <table style="margin-top:12px">
+    <tr><th>Name</th><th>Kind</th><th>Location</th><th class="num">Strength</th><th>Activation</th><th>Effects</th><th>Applied</th></tr>
+    <tr><td><b>Ascension</b></td><td>Blessing</td><td>Chest</td><td class="num">40 <span class="muted small">(temp 30)</span></td><td class="small">PP thresholds</td><td class="small">≤49 PP: Higher Dimensional Body…<br>≤99 PP: Overflowing Soul…</td><td><span class="chip cond">active at PP ≤ 99</span></td></tr>
+    <tr><td><b>(example curse)</b></td><td>Curse</td><td>Stomach</td><td class="num">60</td><td class="small">…</td><td class="small">…</td><td><span class="chip neg">…</span></td></tr>
+  </table>
+</div>
+</details>
+
+<!-- 9 RAW -->
+<details class="sec">
+<summary>9 · Raw Sheet <span class="hint">text export in the manual-sheet format</span></summary>
+<div class="body">
+  <div class="flex" style="margin-bottom:8px"><button class="alt">Copy</button><button>Download .txt</button><button>Download .json</button><button>Import .json</button></div>
+<textarea class="raw" readonly>====================
+==[ COMBAT ]==
+====================
+Lv: 3  EP: 64/140   (Heroine)
+Health Points [HP]
+➢ Head: 20/20
+➢ Main Body: 84/100
+➢ Left Arm: 20/20 (Bound)
+➢ Right Arm: 12/20
+...
+Mana Meter [MM]: 720/1050   Mana Recover [MR]: +15 per Post
+Style Points [SP]: 14/20
+Weight Capacity [WC]: 5/6
+Action Points [AP]: 3
+Corruption: 22 (Blemished)
+Offensive Roll Modifiers
+➢ Attack [ATT]: -5
+➢ Grapple [GRA]: -10
+...
+====================
+==[ PLEASURE ]==
+====================
+Pleasure Points [PP]: 245 (D50)
+...
+====================
+==[ CHARACTERISTICS ]==
+====================
+1. Dainty — +1 Magic Trait, +5 RES, -5 ESC/STR/GRA
+...</textarea>
+</div>
+</details>
+
+</main>
+
+<div id="tip"></div>
+
+<script>
+const SRC = {
+  mm:[["Base",1000],["Level 3 upgrade",50],["Hyper Sensitive Body (MM option)",60],["Sacrifice: none",0]],
+  mr:[["Base",20],["Hidden Strength I",-10],["Level-up",0],["Sacrifice Lv3 (10 MR → 1 TP)",-10],["Manual",15]],
+  sp:[["Base",20]],
+  ap:[["Base",2],["Proficiency",1],["Left Arm bound: halved? (rule shown, GM call)",0]],
+  tp:[["Base",2],["Level 3",1],["Sacrifice Lv3",1]],
+  wc:[["BPD 12 ÷ 2",6]],
+  bpd:[["Base",2],["Hidden Strength I",10]],
+  epd:[["Longsword (equipped)",6]],
+  att:[["Intense Orgasm (temp, T4)",-5]],
+  gra:[["Dainty",-5],["Intense Orgasm (temp)",-5]],
+  lew:[["Characteristic X (example)",10],["Clothing CD 60 ÷ 30",-2]],
+  cur:[["Voice: Silvery (example)",8]],
+  vio:[["Clothing CD 60 ÷ 30",-2]],
+  eva:[["Manual",3],["Intense Orgasm (temp)",-5]],
+  esc:[["Dainty",-5],["Intense Orgasm (temp)",-5]],
+  str:[["Dainty",-5],["Hidden Strength I",5],["Intense Orgasm (temp)",-5],["Item (example)",-5]],
+  res:[["Dainty",5],["Intense Orgasm (temp)",-5]],
+  sen:[["Wiggle failed (temp, next roll)",10]],
+  senne:[["Hyper Sensitive Body (Neck)",6],["SEN (all)",10]],
+  senp:[["Exposed",0],["Chastity Barrier? (not taken)",0],["Item (example)",-4],["SEN (all)",10]]
+};
+const tip=document.getElementById('tip');
+document.querySelectorAll('[data-src]').forEach(el=>{
+  el.addEventListener('mouseenter',e=>{
+    const rows=SRC[el.dataset.src]||[];
+    const total=rows.reduce((a,r)=>a+r[1],0);
+    tip.innerHTML=`<h5>Sources</h5><table>${rows.map(r=>`<tr><td>${r[0]}</td><td style="text-align:right;color:${r[1]>0?'var(--good)':r[1]<0?'var(--bad)':'var(--muted)'}">${r[1]>0?'+':''}${r[1]}</td></tr>`).join('')}<tr><td style="border-top:1px solid var(--line)"><b>Total</b></td><td style="text-align:right;border-top:1px solid var(--line)"><b>${total}</b></td></tr></table>`;
+    tip.style.display='block';
+  });
+  el.addEventListener('mousemove',e=>{tip.style.left=Math.min(e.clientX+14,innerWidth-360)+'px';tip.style.top=(e.clientY+14)+'px'});
+  el.addEventListener('mouseleave',()=>tip.style.display='none');
+});
+document.querySelectorAll('.toggle').forEach(t=>t.addEventListener('click',()=>t.classList.toggle('on')));
+document.querySelectorAll('.tabs').forEach(tb=>tb.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{tb.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')})));
+function toggleAll(o){document.querySelectorAll('details.sec').forEach(d=>d.open=o)}
+const r=n=>1+Math.floor(Math.random()*n);
+function log(html){const d=document.createElement('div');d.className='logrow';d.innerHTML=html+' <span class="muted">· Turn 4</span>';document.getElementById('log').prepend(d)}
+function rollCombat(){
+  const size=document.getElementById('ovr').checked?(+document.getElementById('ovrSize').value||100):45;
+  const raw=r(size), tot=Math.max(1,Math.min(100,raw+3-5));
+  const top=Math.ceil(size*0.8);
+  document.getElementById('cRes').textContent=tot;
+  document.getElementById('cCalc').textContent=`d${size} → ${raw}  ×1  = ${raw}\n+3 manual  −5 temp (Intense Orgasm)\n= ${tot}   (clamped 1–100)\nTop 20%? ${raw>=top?'YES':'no'} (≥${top} needed)`;
+  log(`<b>${document.getElementById('cType').value}</b> d${size}=${raw} → ${tot}`);
+}
+const GEN=[[4,'Nothing',0],[10,'Light Breathing',5],[20,'Heavy Breathing',10],[25,'Moaning',15],[30,'Loud Moaning',20],[35,'Screaming',25],[40,'Orgasmic Convulsion',30],[45,'Intense Orgasmic Convulsions',35],[50,'Full Body Convulsions',40],[55,'Deep Vaginal Convulsions',45],[60,'Orgasm',50],[65,'Intense Orgasm',55],[70,'Anal Contraction Climax',60],[75,'Vaginal Contraction Climax',65],[80,'Multiple Orgasms',70],[85,'Squirting Orgasm',75],[90,'Full Body Orgasm',80],[96,'Ahegao',85],[999,'Mindbreak',90]];
+function rollSens(){
+  const raw=r(50), tot=Math.max(1,raw+10+6-6), m=+document.getElementById('ppMult').value||1;
+  const row=GEN.find(g=>tot<=g[0]);
+  const band=tot<=10?0:tot<=25?1:tot<=50?2:tot<=75?3:4, pp=[20,25,30,35,40][band]*2*m, dmg=[2,4,6,8,10][band]*2;
+  document.getElementById('sRes').textContent=tot;
+  document.getElementById('sCalc').textContent=`d50 → ${raw}  +10 SEN  +6 SEN-P  −6 temp = ${tot}\nResult: ${row[1]}\nPP:    +${pp} (×2 pen ×${m} mult)\nMana:  −${row[2]*2} (×2 pen)\nDmg:   ${dmg} Main Body`;
+  log(`<b>Sensitivity · Pussy</b> d50=${raw} → ${tot} ${row[1]} · +${pp} PP, −${row[2]*2} MM, −${dmg} HP`);
+}
+</script>
+</body>
+</html>

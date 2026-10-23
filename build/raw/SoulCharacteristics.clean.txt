@@ -1,0 +1,3233 @@
+=== PAGE 1 ===
+Soul
+ Idios Kosmos
+ ➢ Utility Mage ➢ One Spell Pony ➢ Mana Barrier ➢ Chastity Barrier ➢ Power Inverter ➢ Mana Powered ➢ Prodigious Spellslinger ➢ Elemental Affinity ➢ Elemental Imbalance ➢ Magic Resistant ➢ Magic Null ➢ Mundane ➢ Extra Extraordinary ➢ Miasma Immunity ➢ Perfect Miasma Control ➢ Fundamental Force Imbalance ➢ Henshin A Go Go Baby! ➢ Magical Girl Transformation ➢ Super Mode Transformation ➢ Carnal Mode Transformation ➢ Sexual Learning ➢ Draconic Spirit ➢ Immortal ➢ Apparition ➢ Holy ➢ Demonic ➢ Silver Heart ➢ Tarnished Heart ➢ Virtue Embodiment ➢ Sin Embodiment ➢ Energy Blast ➢ Inner Confidence ➢ Idol Love ➢ Reserved Spirit ➢ Reckless Drive ➢ Special ➢ Master Of None ➢ Skip To Koinos Kosmos
+ === PAGE 2 ===
+ 一
+一
+一
+ Utility Mage
+ The Character has refined their magical prowess for the purpose of providing more effective support for themselves and their Allies. The Mana Cost for All Spells and Mana Barrier is Halved (
+Rounded Down
+) in exchange for losing the ability to Cast Combat Spells
+.
+ Incompatible with One Spell Pony
+, Magic Null and Polemokinesis
+.
+ 一
+一
+一
+ One Spell Pony
+ The Character has awakened a supernatural phenomenon within them and can innately wield the power of One Specific Spell at the expense of never being able to Cast any other Spell. This Specific Spell can be Combat Spells
+, Mana Barrier
+, or a Magic Trait Spell
+. For Magic Trait Spells, even Spells that require a Different Spell as a prerequisite can be chosen. Regardless of what Spell it is, it can be Cast for 0 Mana
+.
+ There are limitations to keep in mind depending on whether they chose to wield Combat Spells or a Magic Trait Spell
+.
+ Combat Spells
+ The Penalties for gaining Combat Spells from Polemokinesis are Doubled
+. Choosing All Three Penalties will make Any Status Effect triggered by their Combat Spell Guaranteed unless the Opponent is Immune to it.
+ 
+ Mana Barrier
+ Only One Specialization can be chosen.
+ Magic Trait Spell (Automatically Given If This Is Chosen)
+ Only Single-Target Spells can be Cast.
+ === PAGE 3 ===
+This limitation only applies to themselves. Spells from Enhanced Items or Power Armor can still be Cast.
+ Incompatible with Utility Mage
+, Magic Null
+, and Talisman User
+.
+ 
+ 一
+一
+一
+ Mana Barrier
+ The Character can create a protective shell of Mana to block Offensive Rolls
+. This grants them the ability to make Barrier Rolls that can be used after a Failed Evasion Roll or while Bound / Penetrated
+. The Character will always Roll a 100 Sided Dice and must have a minimum of 100 Mana to initiate the Roll, unless stated otherwise. The Amount of Mana spent on a Barrier Roll is Equivalent to the Number Rolled.
+ A Barrier Roll cannot be made if the Character is made incapable of Casting Spells.
+ A Failed Roll will cause the Mana Barrier to shatter, allowing the Offensive Roll to continue unhindered and increase its potency depending on the Roll.
+ Increased Effect Physical & Combat Spell Double Damage Grapple Double Roll Lewd Double Pleasure Violate Double Sensitivity Penalty Effect
+ Curse Double Curse Strength
+ Beware; All Barrier Rolls Cost Mana regardless of whether they Succeed or Fail
+.
+ Characters can Specialize with how they manifest and use their Mana Barrier
+. There are Nine Different Specialties
+. Characters are free to choose Two
+.
+ 
+ Shatter Resistant
+ A Failed Barrier Roll will still protect the Character.
+ === PAGE 4 ===
+Can only be used Once per Turn
+.
+ Elemental Absorption
+ Mana Barrier can be Imbued with any Elemental the Character has access to. This will allow them to block Any Attack or Roll that utilizes the corresponding Elemental regardless of Barrier Roll and absorb it. This will earn the Character Mana Equivalent to the Cost of the Spell it absorbed.
+ 
+ Counter Barrier
+ A Successful Barrier Roll will give them the opportunity to retaliate with a Mana Blast at the Opponent who Attacked them. The Character can choose which Body Part is Targeted and the Amount of Spell Damage is Equivalent to the Barrier Roll
+.
+ The Mana Blast can be avoided with a Reactionary Roll against the Barrier Roll or Defended against.
+ 
+ Energy Efficient Barrier
+ Characters can choose to use a 50 Sided Dice in place of the Default Dice Size for a Barrier Roll
+. Additionally, the 100 Mana threshold for initiating a Barrier Roll is lowered to 50 Mana
+.
+ Barrier Refund
+ Every time the Character Fails a Barrier Roll
+, they can Roll an Additional Barrier Roll to avoid wasting Mana
+. The Roll must be Equal or Higher to the previous Barrier Roll
+. Failing this Roll will instead Double the Cost
+.
+ 
+ Bounce
+ All Combat Spells can be Reflected back at an Opponent with a Successful Barrier Roll
+. Non-Damaging Spells can be Reflected back as well with Any Barrier Roll 50 or Above
+.
+ Reflected Combat Spells can be avoided with a Reactionary Roll against the Barrier Roll or defended against.
+ === PAGE 5 === Barrier Guardian
+ Characters can make a Barrier Roll to protect an Ally
+.
+ 
+ Heart Protection
+ A special intangible Barrier designed to repel foreign influence on their mind and soul. The Character can make a Barrier Roll after a Failed Resistance Roll as a final defense against any malicious intangible forces.
+ Cannot be used to protect against Impregnation
+.
+ 
+ Barrier Burst
+ By focusing and concentrating power into their Mana Barrier
+, they can rapidly expand it from their body, repelling and forcing off Everything Binding or Penetrating them. This can be used even when unable to Cast Spells
+. The Mana Cost for using their Mana Barrier in such a manner can be quite heavy depending on the Combined Strength of everything restraining them.
+ (Bound Roll Strength Per Bound Body Part + Equipment Roll Strength) + (Body Parts Violated x 5) = Mana Cost
+ 
+ Although Mana Barrier is a powerful defensive tool, it is not invulnerable to everything that uses an Offensive Roll
+. There are numerous Characteristics and Traits that utilize Offensive Rolls capable of bypassing its protection, making All Mana Barrier Rolls against them Automatically Fail
+. Anything that requires them to make a Resistance Roll can still be defended against with Heart Protection
+.
+ ● Sticks & Stones ● Through The Veil ● Magic Null ● Sacratus ● Lock On ● Space Lock ● Leave Luck To The Heavens ● Phantom Pain ● Orgasmic Gasp ● Defense Shatter ● Earthquake === PAGE 6 ===
+● Lacerate ● All Vitakinesis Spells ● All Sanitization Spells ● Soul Rend ● Possession ● Baleful Transformation ● Armor Piercing Blow
+ Incompatible with Magic Null
+.
+ 一
+一
+一
+ Chastity Barrier
+ Corruption Points Earned: -10
+ The last line of defense protecting the Character’s purity. This special magic is a more powerful version of the typical Mana Barrier and has the power to completely repel all Violate and Curse Rolls
+. Beware; it does have a limit. The Character must Roll Equal or Higher than the Opponent's Violate Roll. Successful Rolls will protect the Character and cause 5 True Damage to the Body Part or Pacification Equipment that made the Violate Roll
+. Failed Rolls will still protect the Character, but its protection will degrade in the process and the Opponent won’t suffer any Damage.
+ Dice Size 0 Fails 100 Dice
+ 1 Fail 75 Dice
+ 2 Fails 50 Dice
+ 3 Fails 25 Dice
+ 4 Fails 10 Dice
+ After Five Failed Rolls
+, it will be destroyed. The Chastity Barrier can be repaired with Mana before it is Destroyed. This can only be done outside of Battle
+. The Amount of Mana needed is Determined by how much it has degraded.
+ Mana Needed === PAGE 7 ===
+1 Fail 100 2 Fails 200 3 Fails 300 4 Fails 400 5 Fails 500
+ The Chastity Barrier does not repel Lewd Rolls
+. It does, however, give All Sensitivity Rolls for their Pussy and / or Cock a -20 Modifier
+. Additionally, Lewd Rolls will not cause it to degrade.
+ If their Pussy or Cock Virginity is lost, the -10 Corruption gained will be Removed and the Corruption for Loss of Virginity is Doubled
+.
+ Incompatible with Magic Null
+.
+ 一
+一
+一
+ Power Inverter
+ Requires Contrarian
+.
+ Contrary to their peers, their strength grows while others weaken in the same circumstances. The Dice for Attack, Grapple, Evasion, Escape, and Struggle is inverted depending on either their Pleasure or a chosen Powered Characteristic
+.
+ Pleasure Powered (Default For Heroines)
+ Dice Size +1000 ~ 800 PP 100 799 ~ 600 PP 75 599 ~ 400 PP 50 399 ~ 200 PP 25 === PAGE 8 ===
+199 ~ 0 PP 10
+ Mana Powered
+ Dice Size 199 ~ 0 Mana 100 399 ~ 200 Mana 75 599 ~ 400 Mana 50 799 ~ 600 Mana 25 +1000 ~ 800 Mana 10
+ Vitality Powered
+ Dice Size 39 ~ 0 HP 100 79 ~ 40 HP 75 119 ~ 80 HP 50 159 ~ 120 HP 25 +200 ~ 160 HP 10
+ Clothing Powered
+ Dice Size 39 ~ 0 CD 100 79 ~ 40 CD 75 119 ~ 80 CD 50 159 ~ 120 CD 25 === PAGE 9 ===
++200 ~ 160 CD 10
+ 一
+一
+一
+ Mana Powered
+ The Dice for Attack, Grapple, Evasion, Escape, and Struggle is Determined by MM
+.
+ 
+ Dice Size +1000 ~ 800 Mana 100 799 ~ 600 Mana 75 599 ~ 400 Mana 50 399 ~ 200 Mana 25 199 ~ 0 Mana
+ 10
+ Incompatible with Vitality Powered and Clothing Powered
+.
+ 一
+一
+一
+ Prodigious Spellslinger
+ Overwhelming arcane power flows through their veins. All Damage done by Spells are Doubled and their skill with Manakinesis is Increased
+. Although this makes their Spells incredibly potent, having such a concentrated amount of power raging inside them has made their body very responsive to sexual stimulation, Doubling All PP Earned
+.
+ Manakinesis: Spell Manipulation
+ Additional Benefits Overcharged Extra Damage if the number Rolled is within the Top Forty Percent
+. === PAGE 10 ===
+Lock On AOE Spells can be made guaranteed for Double the Mana. Double Cast Two Additional Combat Spells for Zero Action on their Next Turn. Boom Expert AOE Spell Cost is Halved (
+Rounded Down
+). Omni-Directional Omni AP Cost is lowered to 2 AP. Rune Trap All Body Parts are Targeted. Magic Mimicry Can choose Any Spell used by the Last Character from their Previous Turn. Copycat Can mimic and keep Two Magic Traits. Charge Party Can Charge All Allies. Careful Casting AOE and Omni Combat Spells will never Target Allies. Selective Casting No Additional AP Cost. Rapid Fire Three Rapid Combat Spells can be Cast back to back for 1 AP. Power Bomb Power AOE Combat Spells can Target All Characters. Dense Mix Combine Rapid, Power, and Dense into One Attack. Roll is Doubled, Damage is Tripled, and All Body Parts are Targeted. Mana Cost is Triple. Combo Spell Spend 1 TP to make a Combo Spell into a Magic Trait, allowing it to be permanently usable and regain the ability to Cast the Spells that made the Combo Spell.
+ Manakinesis: Mana Manipulation
+ Additional Benefits Mana Drip Increased to +1/2 (
+Rounded Down
+) of MR for Every Successful Offensive Roll. Sharing Is Caring Can transfer Mana to another Near or Far Ally. Mana Aura Can transfer Mana to all Near or Far Allies. Fatigue Can affect Near and Far Opponents. === PAGE 11 ===
+Mana Cocoon Mana Depleted is Halved.
+ Mana Loan The Amount of Turns before receiving a Penalty is Increased by +5.
+ Magic Devour Remove One Physical or Elemental Status Effect per Spell Devoured. Anti-Magic Spell Tier is lowered to Moderate. Incorporeal Spell Tier is lowered to Moderate. Shift Phase Become invincible to everything for 1 Turn. Can only be used Once per Battle. Armory Creation Mana Cost is Halved (
+Rounded Down
+). Phantom Armor Mana Cost is Halved (
+Rounded Down
+).
+ Incompatible with Magic Null
+.
+ 
+ 一
+一
+一
+ Elemental Affinity
+ There exists a deep symbiotic connection between the Character and one of the Elementals
+. The Chosen Elemental will be Automatically given to them and they will be bestowed the following Bonuses:
+ ★ Spell Cost with Chosen Elemental is Halved (
+Rounded Down
+). ★ Double Damage with Chosen Elemental
+. ★ Imbuement Cost 1 AP
+. ★ Immunity to All Offensive Rolls that utilizes Chosen Elemental. Offensive Rolls that utilize Multiple Elementals will still affect them, albeit with reduced efficiency. Only the effects of their Chosen Elemental will be Negated.
+ If Malignus is chosen, a Different Bonus is given. All Curse Rolls will be done with a 100 Sided Dice
+.
+ Because of how intertwined they are to their Chosen Elemental, they are unable to use Any Other Elemental
+.
+ Incompatible with Elemental Imbalance.
+ === PAGE 12 ===
+ 一
+一
+一
+ 
+ Elemental Imbalance
+ The effects Elementals have on them is a bit skewed. For Every Elemental they have a Resistance to, they will have a Vulnerability to another. Having a Resistance to an Elemental will Halve (
+Rounded Down
+) the Damage it will have when used both by and against them. Inversely, Having a Vulnerability to an Elemental will Double the Damage it will have when used both by and against them.
+ Multiple pairs of Elementals of Any Combination can be chosen. A Max of Four Pairs can be made. A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following:
+ ● Fuzzy Fluff: Extra Fluffy ● Shiny Scales: Heat Lover ● Plushy Plumage: Eye of the Storm ● Slippery Slime: Sponge ● Elemental Immunity
+ Incompatible with Elemental Affinity
+.
+ 
+ 一
+一
+一
+ Magic Resistant
+ All Spells Targeting them, including any Cast by their Allies or even themselves, have a tendency to fizzle into nothingness. The chances of this happening is Determined by a 2 Sided Dice
+. If the Character Rolls a 1
+, the Spell will Fail to affect them. A Roll of 2
+, however, will allow the Spell to proceed as normal. For Active Sustained Spells
+, the Character will Roll Once per Turn to see if it Fails.
+ Their powerful resistance to the supernatural even affects their own ability to use Magic of any kind. The Mana Cost for everything is Doubled
+.
+ Does not give immunity to Energy Blast
+, Unseen Hand (Attack Only), or Anima
+. Incompatible with Apparition
+, & Magic Null
+. Can Automatically Active Magic Devour upon Rolling a 1. === PAGE 13 ===
+ 一
+一
+一
+ Magic Null
+ No Magic can touch them. All Spells harmlessly disperse into nothingness upon contact. Mana Barrier
+, Chastity Barrier
+, Items from Armory Creation or White Armory
+, and Phantom Armor are ignored as if they don’t exist. Whether it be friend or foe, Any Spells or Magic Targeting them will be nullified.
+ Their nullification of the supernatural even affects their own ability to use Magic of any kind, including Magic Cast from Items
+. All Combat Spells and Magic Traits are Disabled
+.
+ Does not give immunity to Energy Blast
+, Unseen Hand (Attack Only), or Anima
+. Incompatible with the following:
+ ★ Utility Mage ★ One Spell Pony ★ Mana Barrier ★ Chastity Barrier ★ Prodigious Spellslinger ★ Magic Resistant ★ Magical Girl Transformation ★ Polemokinesis ★ Apparition ★ Talisman User ★ Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation
+ ★ Magic Devour
+ 一
+一
+一
+ Mundane
+ The Character was born without any supernatural potential. Their MM and MR will always be at Zero
+. Neither Characteristics or Level Up Bonuses will grant or lose them any MM or MR
+. All HP and SP gained from Body Characteristics and Level Up Bonuses are Doubled
+.
+ MM or MR Bonus and Penalties from Body Characteristics will instead affect their Resistance Rolls
+. Below is the Formula:
+ MM ÷ 25 = Resistance Roll Bonus === PAGE 14 === MR ÷ 5 = Resistance Roll Bonus
+ Incompatible with Extra Extraordinary
+. Bonuses gained are not affected by Contrarian or Double Down
+.
+ 一
+一
+一
+ Extra Extraordinary
+ The Character is overflowing with supernatural potential. All MM and MR gained from Body Characteristics and Level Up Bonuses are Doubled
+. This does come at the price of their own health. Their HP for All Body Parts will always remain at 1 and cannot be gained from Level Ups
+.
+ HP change can be overwritten by Immortal
+.
+ Incompatible with Mundane
+.
+ 
+ 一
+一
+一
+ Miasma Immunity
+ No matter how powerful a Curse is, it is incapable of tainting their Soul. They cannot be Cursed nor can they Curse others.
+ Incompatible with the following:
+ ★ Gemstone Host ★ Perfect Miasma Control ★ Tainted
+ 一
+一
+一
+ Perfect Miasma Control
+ === PAGE 15 ===
+Curses embedded into them cannot be Activated unless the Character desires it.
+ Incompatible with the following:
+ ★ Gemstone Host ★ Miasma Immunity ★ Holy ★ Sacratus ★ Sanitization
+ 一
+一
+一
+ Fundamental Force Imbalance
+ Their interactions with Physical
+, Magic
+, and Vehement within the world is a bit distorted. A Resilience to a Fundamental Force will decrease their connection to that Force while a Vulnerability will instead increase it.
+ Points can be spent on Any Fundamental Force to raise their Resilience or Vulnerability to it. A Resilience and Vulnerability for the Same Fundamental Force cannot be chosen. Each Point will increase both the Bonus and Penalty of a Fundamental Force
+. The chosen Bonus and Penalty can be from Different Fundamental Forces and do not need to be both Resiliences or Vulnerabilities
+.
+ Points Spent x Bonus & Penalty of a Fundamental Force
+ A Max of 200 Points can be spent in Total. Each Fundamental Force has a Cap of 100 Points
+. There are a handful of changes to the Bonuses and Penalties depending on if Fundamental Force Imbalance is being applied to the Character themselves or an Item
+.
+ Magic cannot be chosen if the Character or Item has Magic Null
+.
+ 
+ Character
+ Resilience
+ Bonus Penalty Physical +1 Physical Damage Negation. -2 Max Total HP. Cannot be dropped below 1 HP. Magic +1 Spell Damage Negation. -10 Max Total MM. Cannot be === PAGE 16 ===
+dropped below 0 MM. Vehement +1 Resistance Against Curse. +1 Corruption. Cannot go beyond 200.
+ Vulnerability
+ Bonus Penalty Physical +1 BPD.
+ +1 To All Physical Damage Received. Magic +1 SD. +1 To All Spell Damage Received. Vehement -1 Corruption. Cannot go beyond -200. -1 Resistance Against Curse.
+ 
+ Ideal Tsukumogami Item
+ Resilience
+ Bonus Penalty Physical +1 Physical Damage Negation. -1 Max Total ID. Cannot be dropped below 1 ID. Magic +1 Spell Damage Negation. -5 Max Total MM. Cannot be dropped below 0 MM. Vehement -1 to Strength of Any Curse placed on Item. -1 Curse when Rolled with Item.
+ 
+ Vulnerability
+ Bonus Penalty Physical +1 EPD
+ +1 To All Physical Damage Received Magic +1 SD for Spells Cast with Item. +1 To All Spell Damage Received Vehement +1 Curse when Rolled with Item.
+ +1 to Strength of Any Curse placed on Item.
+ 
+ 一
+一
+一 === PAGE 17 ===
+ Henshin A Go Go Baby!
+ Transform! The Character can switch from an Unpowered State to a Powered State
+, becoming a whole new person with the ability to fight off great foes!
+ Their Unpowered State is quite limited. These limitations include:
+ ★ The inability to utilize Mana or Spells
+. ★ Traits are Disabled
+.
+ Upon transforming into their Powered State
+, their limitations are removed. They will always start Battle in their Unpowered State and will need to Transform. The transformation itself requires 1 AP
+. Upon Transforming, All Penalties and HP Damage they received during Battle is Removed
+. This Transformation can only be done Once per Battle
+.
+ The Character can choose to give each State their own set of Body and Soul Characteristics if they wish. Items can be tied to a Specific State if they wish. Changing State can make them disappear and become inaccessible until they change back.
+ Characters with True Shapeshifter can have a Different Set of Characteristics and Traits every time they enter their Powered State
+.
+ Both Henshin A Go Go Baby and Magical Girl Transformation will always apply to Both States
+.
+ 一
+一
+一
+ Magical Girl Transformation
+ Requires Henshin A Go Go Baby! Incompatible with Magic Null
+.
+ The Character is a Magical Girl
+! This changes the Two States of Henshin A Go Go Baby from Unpowered and Powered to Civilian and Magical Girl
+. Her Unpowered Civilian State is burdened with Additional Limitations such as:
+ ★ All Level Up Bonuses are Disabled
+. ★ All Offensive
+, Evasion
+, Escape
+, and Struggle Rolls are limited to a 10 Sided Dice
+. ★ Can only Transform into a Magical Girl during a Successful Short Rest or Long Rest
+.
+ === PAGE 18 ===
+Maintaining her Magical Girl State will Cost 100 Mana per Turn
+. Once she has been completely depleted of Mana
+, she will be forced to revert back to her Civilian State
+. In order to transform back into a Magical Girl
+, she would need a Minimum of 100 Mana
+.
+ The Magical Girl State can be maintained for however long they have Mana
+.
+ Magical Transformation Relic
+ Special Item Modification
+ Transformation from her Civilian State to Magical Girl State and visa versa must be performed with her Relic
+. Any Item except Consumable or Unique can be given the Relic Modification and be used to control her Transformation
+. This Modification can only be given to One Item
+.
+ If Damaged
+, the Relic will Completely Restore its ID during a Successful Short Rest or Long Rest
+.
+ 
+ Pure
+ Corruption Points Earned: -10
+ Her new Powered Magical Girl State will bestow her with the following Bonuses:
+ ★ +1000 Max Mana Meter
+ ★ +20 Mana Gain
+ ★ +5 to All Offensive
+, Evasion
+, Escape, Struggle, and Resistance Rolls
+ She will become Fallen upon reaching Damned
+.
+ Fallen
+ Corruption Points Earned: +10
+ Her Soul had been corrupted, muddling her once strong sense of justice. Although Fallen
+, this has not diminished her Magical Girl powers at all. It has, in fact, grown even stronger.
+ ★ +1500 Max Mana Meter
+ ★ +30 Mana Gain ★ +10 to All Offensive
+, Evasion
+, Escape, Struggle, and Resistance Rolls
+ === PAGE 19 ===
+★ All Rolls against Pure Magical Girls are Doubled in exchange for taking Double Damage against them.
+ This new corrupted power does come at a price. Certain Traits have Unique Properties when used against a Fallen Magical Girl
+. These Traits are the following:
+ Additional Effects Sacratus
+ Inflicts Double Damage. Quadruple Damage if combined with Demonic or Undead. Instant Defeat if combined with both Demonic and Undead.
+ Cleanse Can be used as an Attack. Instantly reduces HP to Half (
+Rounded Down
+). Purify Can be used as an Attack. Instantly reduces HP to Half (
+Rounded Down
+) and inflicts Permanent -10 on all Rolls. Can be Stacked. Exonerate
+ Instantly reduces HP for the Main Body to 1
+. All Other Body Parts are reduced to Zero
+.
+ 一
+一
+一
+ Super Mode Transformation
+ The Character can temporarily exceed their limits by tapping into the wealth of power sleeping inside them. While in Super Mode State
+, they will gain the following:
+ ★ All Offensive
+, Evasion
+, Escape
+, and Struggle Rolls will use a 100 Sided Dice and are Doubled
+. ★ BPD and SD are Doubled
+. ★ Mana Recovery is Doubled
+. ★ All Action Points are Doubled
+. ★ All Damage received is Halved (
+Rounded Down
+). ★ All Status Effects are Removed and Ignored
+. ★ All Mana Loss
+, Damage
+, and Additional Effects from Sensitivity Roll Results are Ignored
+. PP is still gained. ★ Can Endure Attacks during Penetration
+.
+ Super Mode Costs 0 AP to Activate and Deactivate. It can be Triggered Multiple Times in Battle, but can only be used a Limited Amount of uses per Battle.
+ === PAGE 20 ===
+Beware
+; wielding such incredible power has dire Consequences. Once Super Mode has ended, they will suffer the following:
+ ★ All Rolls are Halved (
+Rounded Down
+). ★ BPD and SP are Halved (
+Rounded Down
+). ★ Mana Recovery is Halved (
+Rounded Down
+). ★ All Action Points are Halved (
+Rounded Down
+). ★ All Mana Loss
+, Damage
+, and Additional Effects from Sensitivity Roll Results are Doubled
+.
+ The number of Turns these Consequences last is Directly Equivalent to the number of Turns Super Mode was used.
+ Heroine / Villain / Distinguished Only
+ Activating Super Mode will give the Character access to an Extra Trait of their choosing. More Traits can be earned Every 2 Uses of Super Mode gained.
+ The Character will begin with a Max of One Use per Battle and One Extra Trait while Super Mode is Active. Each Use of Super Mode is Equivalent to One Turn
+. This Max will be raised by +1 Every Four Levels
+.
+ Enemy Only
+ Number of Extra Traits & Super Mode Uses Lowly 1 Monstrous 2 Devil 3 Fiend 4 Lord 5
+ 一
+一
+一
+ Carnal Mode Transformation
+ Corruption Points Earned: +10
+ === PAGE 21 ===
+Drowning in lust and an uncontrollable desire to breed, they become an unstoppable force who mindlessly pursues their need to satisfy their sins. While in Carnal Mode State
+, they will gain the following:
+ ★ Damage inflicted on them will not Reduce their HP
+. ★ Penetration cannot be interrupted by Attacks. ★ Lewd and Violate Rolls will use a 100 Sided Dice
+.
+ ★ All Roll Penalties for Lewd and Violate Rolls are Removed
+.
+ Carnal Mode is Triggered upon reaching 1000 PP
+. They will remain in Carnal Mode until they have reached 0 PP
+. There are Two Ways PP is Reduced during Carnal Mode.
+ ★ - 100 PP at the Beginning of Their Every Turn. ★ PP Loss when inflicted with anything that Damages them. -5 PP per 1 Damage
+.
+ Can only be Triggered Once per Battle.
+ 
+ 一
+一
+一
+ Sexual Learning
+ Heroine, Villain, & Distinguished Only. Requires a Main Personality Characteristic.
+ Overcoming Opponents is not the only way one can grow in power. For a lustful Soul like yours, power is gained from indulging in debauchery. EP is earned not from Defeating Opponents
+, but from having Sex
+. How exactly they gain EP is Determined by their Personality
+.
+ ★ Submissive Personalities (
+Agreeable, Subservient, or Beta) gain EP from being made to Orgasm by their Opponent.
+ ★ Dominant Personalities (
+Assertive, Commanding, or Alpha) gain EP from forcing Orgasms out of Opponents.
+ ★ A Switch can gain EP from both
+.
+ ★ A Balanced Personality cannot gain EP from having Sex with Opponents unless they are a Switch
+.
+ The EP gained is a lot different from Defeating Opponents
+.
+ Enemy EP
+ === PAGE 22 === EP Earned Lowly
+ 2 Monstrous
+ 4 Devil
+ 6 Fiend
+ 8 Lord
+ 10
+ Heroine, Villain, & Distinguished EP
+ 
+ EP Earned +5 Or Above 20 +4 18 +3 16 +2 14 +1 12 No Level Difference 10 -1 8 -2 6 -3 4 -4 2 -5 Or Below 0
+ All Personalities can gain EP from having Consensual Sex with an Ally
+. This will always give them 100 EP per loving session.
+ 
+ 一
+一
+一
+ === PAGE 23 ===
+Draconic Spirit
+ Their Soul possesses the qualities of a Dragon
+. While Dragons come in many different shapes and sizes, all possess the ability of Breath
+. This Special Attack has a number of unique properties that distinguish it from typical Spell and Physical Attacks
+.
+ Breath Unique Properties
+ ● Actions made with Breath are neither Physical or Magical
+. As such, they do not benefit or suffer from Any Characteristics or Traits that affect either.
+ ● It is possible to Imbue Breath with Elementals
+.
+ ● Breath can only be used Once per Turn and has a Cooldown of 1 Turn before it can be used again.
+ ● The Minimal Cost of Breath is 0 AP
+, but Damage is purely Determined by the Amount of AP Spent
+. All AP gained from Characteristics and Traits can be used to power Breath
+. This is the Formula: 20 + (20 x AP) = Damage
+ ● When Imbuing Breath with Malignus
+, All Calculated Damage will instead be converted directly into a Single Use Positive Curse Roll Modifier
+.
+ Ex: 20 Breath Damage will be Equivalent to +20 Curse
+.
+ ● Can Target Near and Far Opponents.
+ ● Breath will always Target All Characters in a Group
+, All Body Parts
+, and Equipped Items
+. The Character themselves is exempt.
+ ● They cannot use Breath if their Mouth is being Penetrated
+.
+ 
+ Different Dragons have different Additional Talents
+.
+ Choose No More than One
+ Effect Scaly Defense Negate Direct Damage against Character HP. The Amount Negated is Determined by a Dice and its Size depends on the Max Total HP the Character has. This is the formula:
+ Max HP ÷ 5 = Damage Negation Dice Size (Rounded Down) === PAGE 24 ===
+Reptilian Strength Base Physical Damage and Pleasure Earned Doubled. Mythical Might Spell Damage and Mana Cost Doubled. Debilitating Roar Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP | Once Per Turn
+ For 0 AP, make an Attack Roll to Prevent Near Characters from Spending AP for 1 Turn. This affects both Opponents and Allies. Attack Roll can be Challenged with a Struggle or Resistance Roll.
+ Can only be done Once per Turn. Cannot be used if their Mouth is being Penetrated. Rapid Breath Can Double Roll for Breath in exchange for Quartering Damage (
+Rounded Down
+).
+ Power Breath Can Triple Damage for Breath in exchange for Halving Roll (
+Rounded Down
+).
+ Long Distant Breath Can Target Distant Opponents.
+ In Addition to Breath and their Talent
+, Certain Non-Human Bestial Characteristics are given Additional Benefits when chosen together with Draconic Spirit
+.
+ 
+ Additional Benefits Wondrous Wings
+ One Additional Evasion Roll. Suffer -50 Evasion when lost. Prehensile Tail
+ Physical | Can inflict Knock Down with Tail.
+ Spell | Up Chance for Elemental Status Effects by 20%
+. Animal Ears
+ Super heightened awareness. One Additional Evasion Roll. Horny All Physical Attacks with their Horn will deal Double Damage. Nosey Snout Avatar, Metallic Frame, Refined Automatonic Pacification Equipment (R.A.P.E), Apparition Characters are not immune to their noses.
+ Beast Tongue
+ All Elemental Combat Spells Cast with their Tongue will deal Double Damage. Sharp Fangs Grapple with Fangs cannot be freed with an Escape Roll. === PAGE 25 ===
+Dangerous Claws All Physical Attacks with their Claws will deal Double Damage. Fuzzy Fluff Can Choose Two Effects. Shiny Scales Can Choose Two Effects. Plushy Plumage Can Choose Two Effects. Slippery Slime Can Choose Two Effects. Serpentine Creature Mana Cost for Motokinesis Traits is lowered by One Spell Tier.
+ Along with the Strengths of a Dragon, the Character possesses their Weaknesses as well. There are a Number of Different Weaknesses those with a Draconic Spirit can be susceptible to.
+ Choose No More than One
+ Effect Western Origins A symbol of chaos and evil. +10 Corruption. All Direct and Sexual Damage Dealt to Character by Blessed Characters are Doubled. Eastern Origins A symbol of prosperity and good fortune. -10 Corruption. All Direct and Sexual Damage Dealt to Character by Damned Characters are Doubled. Inexperienced Still young and without wisdom. Rolling within the Bottom 20% of an Offensive, Evasion, Escape, Struggle, or Resistance Roll will cause said Roll to Automatically Fail. Removed once Character has reached Level 9. Hubris Believes too strongly in their power. All EP earned is Halved (
+Rounded Down
+). Weak Spot
+ A kink in its armor. All Damage Dealt to Character HP is Doubled if Opponent Rolls within the Top 20%
+.
+ 一
+一
+一
+ Immortal
+ === PAGE 26 ===
+Death is a foreign concept to a being who is eternal. Main Body HP is infinite
+. This only applies to the Main Body
+. The HP of All Other Body Parts will follow the normal mechanics for how HP functions.
+ The lack of Death does make caring about striving to push their limits or improve themselves a lot harder. After all, they have all the time in the world. No need to rush. The EP required to Level Up is Doubled
+. Additionally, they cannot use Sacrifice Exchange
+.
+ Although Death is not a concern, they are not invincible and can still be Defeated
+. Or more accurately, Knocked Unconscious
+.
+ There are Several Conditions that can lead to them being Knocked Unconscious
+. Only Two of Any Combination is needed:
+ ★ Have their AP Reduced to Zero
+. ★ Reach 1000 PP
+. ★ Orgasm (
+Sensitivity Roll of 56 or Higher
+) Three Times within One Turn
+.
+ ★ Successful Attack against their Head
+. ★ Suffer Concussed
+. ★ Deal a combined minimum of 200 Damage to the Main Body or Head within One Turn
+.
+ Combining with the following Two Characteristics will change the following:
+ ★ Undead | HP for All Body Parts will be infinite
+. ★ Avatar | Main Body will have Infinite HP
+, but Defeat Conditions will follow the ones for Avatar
+.
+ It can be Disabled with Soul Rend
+. Their infinite HP will be reduced to a measly 1
+.
+ Cannot be Defeated with Cleave
+.
+ 
+ 一
+一
+一
+ Apparition
+ A Soul without a vessel. Without a Physical Body, everything within the mortal plane has trouble interacting with them, for better or worse. All Purely Physical interactions phase straight through them. Inversely, they are unable to do the same.
+ === PAGE 27 ===
+As a being who consists of only a naked Soul, they are capable of naturally using Animakinesis and are automatically granted Anima
+. Imbuement Cost is dropped to 1 AP
+.
+ Lacking a Body has many downsides:
+ ★ All Body Characteristics are Disabled
+. ★ All Body Parts share the Same HP
+. ★ Mana is Permanently set to Zero
+. ★ Base Physical Damage and WC are Permanently set to Zero
+. ★ Cannot carry Any Items except Soul Fragments or Apparition Tsukumogami
+. ★ Physical Traits are Disabled
+. ★ Can only Cast Anima Imbued Spells
+. ★ HP cannot be Restored
+. Does Reset at the End of Battle.
+ While Magic and Elemental Imbued Physical Actions are the only way to affect an Apparition while they in their unnatural ghostly state, there are Four Methods that can be used to forcibly make their bodies Physical
+;
+ ★ Contact with Milk or Semen
+. ★ Any Anima Imbued Physical Action or Spell. ★ Use of a Flashlight or Cellphone Light
+.
+ The above will make them both susceptible to and capable of Physical Actions for the Remainder of the Battle
+. The Fourth Method, Incorporeal
+, will only make them Physical for the duration the Spell is in effect.
+ Keep in mind not all Spells can affect them. They are Immune to the following:
+ ★ Pure and Corrupted Terra Imbued Physical Action or Spells
+ ★ Unseen Hand (
+Attack Only
+) ★ All Gyrokinesis Spells ★ All Vitakinesis Spells ★ Stop ★ Time Shift ★ Sonic Boom ★ Earthquake ★ All Polymorphism Spells
+ Incompatible with Magic Resistant and Magic Null
+.
+ 一
+一
+一
+ Holy === PAGE 28 === Corruption Points Earned: -100
+ The Character is a Blessed being with a strong affinity for Certain Traits. These Traits are the following:
+ 
+ Additional Benefits Sacratus Automatically given. Additional Damage from Sacratus is Doubled if taken Again
+.
+ Sanitization
+ Additional Benefits Cleanse
+ No Mana Cost. Purity
+ Minor Mana Cost Stillness
+ Moderate Mana Cost Purge
+ Double Pleasure Reduction Exonerate
+ Major Mana Cost Contraceptive Magic Protection against Two Impregnations. Innocence Increased to -20 Corruption. Divine Healer Vitakinesis Spells are Lowered by One Tier. Lowering a Minor Spell will make it Cost 0 Mana.
+ Blessing (
+General
+)
+ Additional Benefits Truly Heavenly True Damage Bonus Increased from +2 to +4. Miraculous Gift Can Target Items outside those in their Inventory. Generous Split Blessing Strength will not be split between the Two.
+ Blissful Soul The Original Strength of the Chaste Blessing will be Completely Restored. Radiance Affects All Near and Far Allies. === PAGE 29 ===
+Forbearance Increased to 100 Blessing Strength.
+ Brilliant Light Range Increased to All Near and Far Characters. Sanctified Article Decreased to +5 Corruption per Use.
+ Blessing (
+Righteous
+)
+ Additional Benefits Godly Immunity to True Damage. Soul Searching HP and Mana are Restored by a Half (Rounded Down) based on their Max. Panacea Miracle Egg can Remove One Curse. Character must be willing. Entwined Lives If only the Character or Partner has satisfied their Defeat Condition and 3 Turns have passed without the other reaching their Defeat Condition, All their HP will be Restored.
+ Quick Prayer Long Rests will Reduce their CM by -10. Unsullied Body Protection is extended to ingesting Semen or Milk. Refined Gold Soul Fragments created from them will retain the Improved Version of their Soul Characteristics. Adrenaline Rush Lasts 3 Turns. Preserved Form Remove All Body Characteristic Changes for 0 AP. The Power of Friendship Penalties from Surrounded are Nullified for Yourself and All Allies if there are Any Near Allies. Glitter Glue Can Disable and Enable Effect for 0 AP. Impeccable Timing Spend 20 SP to Active Imperious for 1 Turn even when the Character has less than Full HP or above 0 PP. 0 AP Cost. All-Mother Remove All Curses with a Strength Equal or Less than the Lajja Blessing Strength. Only works if the Character is willing. Adaptive Immunity Effects both Direct and True Damage. Weaved Fate Loom Blessing Strength = Added Max SP Handholding Spells can Cast using the Mana of their Partner. Clairvoyance +1 Additional Reroll. === PAGE 30 ===
+Mother of Learning Can reuse the Roll Result of Any Previous Rolls even if they are from a Different Roll Type. Social Faux Pas SP Reduction for Opponents are Double. Saintly Aura All Chaste Blessings that had their Strength degraded will be Restored by +2 per Post. Ritual Channeling A Max of Six Special Attacks can be Stored at Once. Chi Block Can work on Covered Body Parts as long as it isn’t being Covered with an Armor Piece. One-Man Army All Direct and True Damage on Hordes are Doubled. Lesser Key +1 Additional Reroll. Empyreal Plane Lasts 2 Turns. Blaze of Glory Burning a Soul will Reset the Roll needed to Nullify their Defeat back to being Equal or Greater than 10. Composure The Max Negative PP they can gain is Increased to -2000. Sacred Ground Curse Rolls are Disabled while on the Same Position as Sacred Ground. Life Advice Can Increase the Level of an Ally by +2 in exchange for Decreasing theirs by -2. Virgin Hope +4 To All Offensive and Reactionary (
+Except Sensitivity
+) Roll for Every Battle they finish with All Virginities Intact. Bonuses are Removed upon either losing a Virginity or Resting.
+ Justice Enforcer Effect can be Triggered if Target is Sinful or Higher.
+ Yoni Worship Can Remove Stunted.
+ Because of their Blessed existence, they cannot use the following Traits.
+ ★ Malignus ★ All Enthrallment Traits ★ All Curse Traits
+ Additionally, they are quite susceptible to Miasma and Corruption
+. All Positive Corruption Points gained and Curse Rolls against them will be Doubled
+. They are, however, resistant against magic matching their nature. Sacratus Damage will be Halved (
+Rounded Down
+).
+ 
+ Incompatible with Demonic
+.
+ 
+ 一
+一
+一
+ === PAGE 31 === Demonic
+ The Character is a Damned being with a strong affinity for Certain Traits. These Traits are the following:
+ Corruption Points Earned: +100
+ 
+ Additional Benefits Malignus Automatically given. Rolls with Malignus are Doubled if taken Again.
+ Enthrallment
+ Additional Benefits Hypnotic Suggestion Suggestions can apply to All Opponents within a Group. Honeyed Words Can be applied to All Opponents within a Group. Hypnagogic Tone Can be applied to All Opponents within a Group. Help Me Can be applied to All Opponents within a Group. Hibernate Resistance Roll thresholds raised by 10. Heart Knight Lower Spell Tier Cost to Major. Heartthrob Can affect Near and Far Opponents. Heroine Fallen Mindbreak will automatically convert Heroines.
+ Curse (
+General
+)
+ 
+ Curse Sight Allows them to Trigger the Forced Activation Effect of One Curse for 0 AP with their gaze Once per Character per Turn. Opponents can prevent the Activation by making a Resistance Roll against the Strength of the Curse. Malicious Gift Target an Opponent’s Item with a Curse Roll and Embed it with a Curse Trait. Twice Blight Can afflict a Third Curse to the Opponent or Item. === PAGE 32 ===
+Clingy Miasma Opponents must make Three Simultaneous Successful Resistance Rolls. Infection Affects All Near and Far Opponents. Delayed Disaster Zero Action Cost. Pestilence Allies are not Affected. Profane Article Decreased to -5 Corruption per Use.
+ Curse (
+Tainted
+)
+ Additional Benefits A Little Beastly +2 Lewd & Violate per Bestial Characteristic gained by Animalistic.
+ Mutual Feelings All Rolls for Far and Distant Opponents will suffer a -10 Modifier as long as they are not Near any Opponents. Egg Nuke Damage is Doubled. Autosuggestion Two Autosuggestions can be issued per Turn. Glutton Halve all Cum Penalties instead of Doubling (
+Rounded Down
+). Mating Bond Affected Opponent will Deal Double Damage. Desperate Strength Both Escape and Struggle Rolls are Doubled. Cocky Bitch +1 Physical Attack or Spell AP with Cock. Disabled if Cock is Penetrating.
+ Overflowing Confidence Double MR Bonus. Flasher Can be used Twice per Battle. Pitiable Can affect a Group of Opponents for 1 AP per Turn. Milk Drink Removes One Status Effect per 80 HP or Mana Gained. Rebellious Brat All Penalties and Bonuses from Lesser are Doubled. Freedom
+ Bonuses are improved. +2 is Increased to +4. Spank Material Can compel all Near and Far Opponents to Masturbate. Positive Reinforcement +2 AP to all Near Allies. === PAGE 33 ===
+Spaced Out Anything that Triggers with an Orgasm can be ignored by making a Successful Resistance Roll against the Strength of the Attack.
+ Charm
+ Freely Activate or Deactivate Pheromone Curse for 1 Action. White Vampire All Roll Penalties related to Receptacle no longer apply. Alt-Ego Personality can be switched as a Reactionary Action. Mana Overflow MR Tripled with a Successful Resistance Roll against Sensitivity. Reverse Flow All Penalties and Bonuses from Siphoning are Doubled. Obedience Reward All Penalties and Bonuses from Slave are Doubled. Fatal Obsession Can manifest a Cursed Chain to prevent Opponent who Activated Chained from becoming Far or Distant.
+ Info Seducer Double Damage and Rolls. Hardcore Masochism All Penalties and Bonuses from Suffer are Doubled. Premonition Of Perversion Roll Penalties from Sway are reduced to -5. Compensation Opponent is forced to pay 10 HP for every Task given to the Character. Power Word All MR and MM Bonuses are Doubled. Slutty Upgrade Freely change their Body Attributes afflicted by Vibrancy (
+General / Upper / Lower
+) for 0 AP. Any changes to HP and MM affect the Max of that Stat. Raising it does not Recovery Any HP or Mana. Lowering it will force them to lose Any Excess HP or Mana. Feel The Love +50 MR per Successful Resistance Roll against Violove. Blue Balled Can prevent Any Near or Far Opponent from Ejaculating anywhere but inside her Pussy.
+ Because of their Damned existence, they cannot use the following Traits.
+ ★ Sacratus
+ ★ All Sanitization Traits ★ All Blessing Traits
+ Additionally, All Sacratus Damage against them will be Doubled while Curse Rolls will be Halved (
+Rounded Down
+).
+ Incompatible with Holy. === PAGE 34 ===
+ 一
+一
+一
+ Silver Heart
+ Requires Demonic or Yin Yang Mastery
+.
+ Corruption Points Earned: -50
+ Although their Body is Damned
+, their Soul has remained untainted. The Character is capable of utilizing Sacratus, Sanitization
+, and Blessing Traits, but at a Heavy Cost.
+ Sacratus and Yin Yang Mastery is Automatically given upon taking Silver Heart
+.
+ Every use of Sacratus
+, Sanitization
+, or a Blessing Trait will inflict True Damage on themselves and make them suffer a Roll Penalty on their Next Turn
+. Passive Blessing Traits will cause these detrimental effects Every Turn
+, but can be avoided by Disabling the Blessing Trait for 0 AP
+. They can be Reinabled for 0 AP
+.
+ The Strength of the Damage and Penalty is Determined by what is being used.
+ Sacratus Imbument
+ Number Of Actions Imbued x 2 = True Damage & Roll Penalty Per Turn On Self
+ Sanitization Casting
+ 
+ Single-Target AOE Omni Minor -5 -10 -15 Moderate -10 -20 -30 Major -15 -30 -45 Monumental -20 -40 -60 Magnificent -25 -50 -75
+ Blessing Trait Activation === PAGE 35 === Max Blessing Strength ÷ 5 = True Damage & Roll Penalty Per Turn On Self (
+Rounded Down
+)
+ What Roll is Penalized is Determined by a 6 Sided Dice
+.
+ 1. Attack 2. Grapple 3. Evasion 4. Escape
+ 5. Struggle 6. Resistance
+ True Damage inflicted can be freely spread or confined to Any Number of Body Parts
+.
+ 
+ 一
+一
+一
+ Tarnished Heart
+ Requires Holy or Yin Yang Mastery
+.
+ Corruption Points Earned: +50
+ Although their Body is Blessed
+, their Soul is quite tainted. The Character is capable of utilizing Malignus
+, Enthrallment
+, and Curse Traits, but at a Heavy Cost.
+ Malignus and Yin Yang Mastery is automatically given upon taking Tarnished Heart
+.
+ Every use of Malignus, Enthrallment, or Curse Trait will Cost +1 Additional AP and force them to make a Non-Erotic Sensitivity Roll
+.
+ 
+ 一
+一
+一 Virtue Embodiment
+ Corruption Points Earned: -10
+ Nurture the goodness sleeping within your heart and use it to better those around you. The Character is free to choose Any One Virtue that they are most compatible with.
+ === PAGE 36 ===
+Humility
+ Show respect to those above you.
+ Grant +5 to All Offensive, Evasion, Escape, Struggle, and Resistance to All Characters above their Level or Enemy Category.
+ Chastity
+ Wholesome.
+ -40 PP to All Near Characters Every Turn.
+ Temperance
+ Everything in moderation.
+ All Roll Bonuses, Mana, and HP gained during Battle will be Halved (Rounded Down) for All Characters. The Mana Cost is also Halved (Rounded Down).
+ Charity
+ Better to give than receive.
+ Items given to Allies will have their Damage, ID, and MM Doubled. Any Item given away can never be Equipped by the Character ever again.
+ Diligence
+ Encourage effort.
+ Allies gain +1 AP for their Turn Every Time the Character makes a Roll within the Top Twenty Percent of their Dice. However, Rolling in the Bottom Twenty Percent will cause the Roll to Automatically Fail.
+ Patience
+ Slow and steady.
+ === PAGE 37 ===
+Allies Gain +2 to BPD and SP Every Turn they remain Near the Character. This is Cumulative and will continuously build up. Damage Bonus is Removed upon moving away from Character or upon the End of Battle.
+ Kindness
+ The happiness of others is your happiness.
+ All Roll Bonuses gained during Battle are Divided by Half (Rounded Down) and shared with All Allies.
+ Ex:
+ Character A is given +10 Attack. This Bonus is Halved, leaving them with +5 Attack and granting All Allies +5.
+ Inversely, All Roll Penalties placed on Allies are Halved (Rounded Down) and shared with the Character.
+ Incompatible with Sin Embodiment.
+ 一
+一
+一
+ Sin Embodiment
+ Corruption Points Earned: +10
+ Indulge in the darkness within your heart and use that to strengthen yourself. The Character is free to choose Any One Sin that they are most compatible with.
+ Pride
+ Excessive admiration of the self.
+ Immunity to All Temporary Roll Bonuses and Penalties during Battle.
+ Lust
+ Overflowing desire.
+ === PAGE 38 ===
++40 PP Every Turn.
+ Gluttony
+ Taking more than necessary.
+ Completely devour and permanently destroy Any Equipped Item for 1 AP. HP and Mana is Recovered based on the Remaining Item ID and Mana.
+ Any Traits and Souls from the Item will be usable as long as they have the requirements for them. Taking a Successful Short Rest or Long Rest will Remove All Traits and Souls acquired in this matter.
+ Greed
+ Hoarding for a neverending future.
+ Unequipped Items have 0 Weight while the Weight of Equipped Items are Doubled.
+ Sloth
+ Inherently wasteful.
+ AP Cost is Doubled in exchange for allowing the Character to repeat the Same Action twice in a row.
+ Wrath
+ Self-destructive rage.
+ Double Damage in exchange for inflicting the Same Damage onto themselves. Can choose what Body Part receives the self-inflicted Damage.
+ Envy
+ Always wanting what others have.
+ The Default methods for gaining SP do not apply. Instead, +4 SP is gained with the following criteria:
+ === PAGE 39 ===
+★ Damaging an Item. ★ Forcibly taking Items from a Character. ★ Inflicting Curses. ★ Triggering Any Curses on a Character other than themselves.
+ SP can be fully restored by either taking the Virginity of a Character or Defeating them.
+ Incompatible with Virtue Embodiment.
+ 
+ 一
+一
+一
+ Energy Blast
+ By foregoing the necessary steps to formulate proper Combat Spells and losing their ability to Cast them, the Character can release bursts of raw Mana at Opponents. Each Energy Blast created will cost 20 Mana and inflict 2 Damage by Default
+. Can Target Near, Far, and Distant Opponents.
+ Damage can be improved with Certain Traits and Characteristics that are compatible with Energy Blast
+, adding an Additional 2 Damage with each one. Each listed Characteristic or Trait can apply their Effect to Energy Blast
+.
+ ● Compatible Traits ○ Whirlwind Dance ○ No Need for Spells ○ Weapon Mastery ○ Full Force ○ Armor Piercing Blow ○ Feint ○ Quick Strike ○ Lock On ○ Body Sacrifice ○ Rapid Fire ○ Power Bomb
+: Whirlwind Dance Required ○ Overcharged
+:
+ ○ Fulgur
+: Pure Only ○ Incendium
+: Pure Only ○ Glacialis
+: Pure Only ○ Terra
+: Pure Only ○ Ventus
+: Pure Only ○ Nympha
+: Pure Only === PAGE 40 ===
+○ Tri Elemental Mastery
+: Pure Only ○ Sacratus ○ Malignus ○ Yang Ying Mastery ○ True Elemental Mastery
+: Pure Only ○ Elemental Boost ○ Anima
+ ● Compatible Characteristics ○ Prodigious Spellslinger ○ Elemental Affinity
+ ○ Magical Girl Transformation ○ Super Mode Transformation ○ Transformative Mech Suit
+ 
+ Casting Modes
+ Energy Blast has Five Different Casting Modes; Normal
+, Charge
+, Rapid
+, Power, and Dense
+.
+ Normal
+ Mana Cost: No Change
+ The gold standard. No alterations.
+ Charge
+ Mana Cost: Quartered (Rounded Down)
+ Instead of Attacking, the Character can Spend 1 AP to Add the Damage of their Energy Blast to the Next Attack they or an Ally make. Any Elementals the Character has can also be Imbued to their Ally’s Next Offensive Roll
+.
+ Charge is Lost if Succussfully Targeted with an Offensive Roll or if the Charged Offensive Roll Fails. Up to a Max of Three Charges can be held onto at a Time.
+ 
+ Rapid
+ Mana Cost: Halved (Rounded Down)
+ === PAGE 41 ===
+Nail them before they can react! Double Roll in exchange for Quartering Damage (
+Rounded Down
+).
+ Power
+ Mana Cost: Double
+ Slow, but devastating if it hits. Triple Damage in exchange for Halving Roll (
+Rounded Down
+).
+ 
+ Dense
+ Mana Cost: Triple
+ Completely engulf them. Target All Body Parts and Equipped Items with a Single Spell
+. This will be done as a Single Roll against the Main Body
+. Any Items Equipped will receive the Same Damage as the Targeted Character
+.
+ 
+ Incompatible with Polemokinesis
+.
+ 一
+一
+一
+ Inner Confidence
+ Their belief in themselves can help strengthen their mental will. +5 Resistance for Every Successful Offensive Roll that they land on an Opponent during Battle. However, just as easy as it is for them to build themselves up, they can be torn down. -5 Resistance for Every Failed Offensive Roll against an Opponent during Battle.
+ Both Bonuses and Penalties are Removed at the end of Battle.
+ 一
+一
+一
+ Idol Love
+ === PAGE 42 ===
+They absolutely love showing themselves off to others. Their body is a beautiful piece of art that must be shared with the world. They will gain Resistance Bonuses or Penalties depending on how many Body Parts are Covered with Clothing
+.
+ RES Modifier Covered -2 Exposed +4
+ Eligible Body Parts Head Shoulders Upper Arm Lower Arm Chest Stomach Genitalia Ass Hips Upper Leg Lower Leg
+ 一
+一
+一
+ Reserved Spirit
+ Their more cautious nature has them greatly prioritize Defense over Offense
+. All Barrier (
+Mana & Chastity
+)
+, Shield
+, Escape
+, Struggle
+, and Resistance Rolls are Doubled
+. This comes at the expense of Halving (
+Rounded Down
+) All Offensive Rolls and Damage
+.
+ Mana Barrier Costs are Doubled while the Costs for Combat Spells are Halved (
+Rounded Down
+).
+ Incompatible with Reckless Drive, Master of None, and Master of One
+.
+ === PAGE 43 ===
+ 一
+一
+一
+ Reckless Drive
+ Their more aggressive nature has them greatly prioritize Offense over Defense
+. All Offensive Rolls and Damage are Doubled
+. This comes at the expense of Halving (
+Rounded Down
+) All Barrier (
+Mana & Chastity
+)
+, Shield
+, Escape, Struggle, and Resistance Rolls
+.
+ Combat Spell Cost is Doubled while the Cost for Mana Barrier is Halved (
+Rounded Down
+).
+ Incompatible with Reserved Spirit, Master of None, Master of One
+.
+ 一
+一
+一
+ Special
+ The Character is naturally talented, rising above their peers with little effort.
+ Heroine / Villain / Distinguished
+ Default of 4 TP and will gain TP at Twice As Fast
+. They will start off earning Traits Every Level instead of Every 2 Levels
+.
+ Reward Double EP when Defeated
+.
+ Enemy
+ The Amount of Traits they can possess for their Category is Doubled
+. Reward Double EP when Defeated or Killed
+.
+ Being born with such immense potential has led to a life where they never had to push themselves or improve. Because of this, All Offensive
+, Evasion
+, Barrier (
+Mana & Chastity
+), Shield, and Resistance Rolls are Halved (
+Rounded Down
+).
+ Incompatible with Master of None, Master of One
+, and Hard Worker
+.
+ 一
+一
+一
+ Master of None
+ === PAGE 44 ===
+The Character is the definition of ‘good enough’. All Offensive
+, Evasion
+, Barrier (
+Mana & Chastity
+), Shield
+, and Resistance Rolls will always have a Static Strength of 50 regardless of Roll Modifiers or Roll Multipliers
+.
+ Incompatible with the following:
+ ● Master of One ● Reserved Spirit ● Reckless Drive
+ ● Special ● Hard Worker
+ 
+ 
+ Koinos Kosmos
+ ➢ Polemokinesis ➢ Dedicated Warrior ➢ Vitality Powered ➢ Clothing Powered ➢ Chosen Discipline ➢ Battle Dancer ➢ Apothecary ➢ Toxicology ➢ Shinobi No Jutsu ➢ Talisman User ➢ Item Proficiency ➢ Sharpshooter ➢ Popularity Contest ➢ Style Is Substance ➢ Habitual Defense ➢ Transformative Mech Suit ➢ Inked ➢ Righteous ➢ Tainted ➢ Tool Conversion ➢ Minion Recruitment ➢ Otherworldly Entity ➢ Faithful Companion ➢ Hard Worker ➢ Master of One === PAGE 45 ===
+➢ Early Sacrifice Exchange ➢ Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation ➢ The Art of War ➢ Dramatic Call ➢ Skip To Items
+ 
+ Polemokinesis
+ The Character can manipulate miraculous forces to strike down Opponents with Combat Spells
+. What form these Combat Spells take is dependent on both the disposition and personality of the Caster who called forth such ruinous magic. Regardless of their form, all Combat Spells are capable of inflicting Spell Damage on Opponents with an Attack Roll
+.
+ Combat Spell Tiers
+ Spell Damage is Determined by the Spell Tier a Combat Spell is Cast on.
+ 
+ Spell Damage Minor 4 Moderate 8 Major 16 Monumental 32 Magnificent 64
+ To gain access to Any Spell Tier
+, the Caster must be willing to sacrifice a portion of themselves in exchange for this Magic. Each Spell Tier gained will incur Penalties
+. There are Three Different Penalties that can be Chosen:
+ ● Negative Roll Modifier. Affects Grapple
+, Escape
+, and Struggle
+. ● HP Sacrifice
+. Lowers their Max HP
+. ● Increased Sensitivity
+. Adds a Positive Modifier to All Sensitivity Rolls
+.
+ 
+ Roll HP Sensitivity === PAGE 46 ===
+Minor -2 -10 +1 Moderate -4 -20 +2 Major -6 -30 +3 Monumental -8 -40 +4 Magnificent -10 -50 +5
+ Only One Penalty is needed to unlock a Spell Tier
+. Each Spell Tier unlocked will give a Bonus to MM
+.
+ 
+ MM Minor 50 Moderate 100 Major 150 Monumental 200 Magnificent 250
+ Additional Bonuses are obtained if the Character chooses to burden themselves with further Penalties.
+ Two Penalties
+ Double Spell Damage of Chosen Spell Tier
+.
+ Three Penalties
+ Halve (
+Rounded Down
+) the Mana Cost of Chosen Spell Tier.
+ 
+ Combat Spell Types Single-Target
+ A Single-Target Combat Spell is able to Target One Body Part or Item
+.
+ === PAGE 47 ===
+Area-of-Effect (AOE)
+ An Area-of-Effect (AOE) Combat Spell can Target All Characters or Items within a Group with either a Single Roll or a Roll for Each Target
+. Unlike Single-Target Combat Spells, AOEs can only Target the Main Body of a Character
+. Be careful when Casting an AOE as it will Target Allies if they are within the Same Group as the Opponents being Targeted.
+ For Items
+, only those Equipped to the Main Body can be Targeted.
+ Omni
+ An Omni Combat Spell can Target All Characters and Items regardless of their Position
+. Only the Caster themself is safe. Similar to AOEs
+, they can only Target the Main Body
+.
+ All Combat Spells are Immediate
+.
+ Casting Modes
+ Combat Spells have Five Different Casting Modes: Normal
+, Charge
+, Rapid
+, Power, and Dense
+.
+ 
+ Normal
+ Mana Cost: No Change
+ The gold standard. No alterations.
+ Charge
+ Mana Cost: Quartered (Rounded Down)
+ Instead of Attacking, the Character can Spend 1 AP to Add the Spell Damage of a Chosen Tier to the Next Attack they or an Ally make. Any Elementals the Character has can also be Imbued to their Ally’s Next Offensive Roll
+.
+ Charge is Lost if Succussfully Targeted with an Offensive Roll or if the Charged Offensive Roll Fails. Up to a Max of Three Charges can be held onto at a Time.
+ 
+ === PAGE 48 ===
+Rapid
+ Mana Cost: Halved (Rounded Down)
+ Nail them before they can react! Double Roll in exchange for Quartering Damage (
+Rounded Down
+).
+ Power
+ Mana Cost: Double
+ Slow, but devastating if it hits. Triple Damage in exchange for Halving Roll (
+Rounded Down
+).
+ 
+ Dense
+ Mana Cost: Triple
+ Completely engulf them. Target All Body Parts and Equipped Items with a Single Spell
+. This will be done as a Single Roll against the Main Body
+. Any Items Equipped will receive the Same Damage as the Targeted Character
+.
+ 
+ Incompatible with Utility Mage
+, Energy Blast and Magic Null
+.
+ 一
+一
+一
+ Dedicated Warrior
+ The true potential of all Physical Traits are unlocked in exchange for being incapable of spending Mana
+. This includes the use of Spells
+, Mana Barrier
+, Repairing Chastity Barrier
+, Repairing Items
+, Removing Curses and any Traits or Characteristics that require Mana
+.
+ Mana can be Exchanged for a Permanent Bonus for Physical Traits
+, Rolls
+, Base Physical Damage
+, SP
+, or HP
+. Roll Bonuses can be freely applied to Any Offensive or Reactionary Roll of Choice
+:
+ Physical Trait Bonus Roll Bonus Base Physical Damage Bonus SP Bonus HP Bonus === PAGE 49 ===
+MM 500 = +1 250 = +1 125 = +1 50 = +1 25 = +1 MR 20 = +1 10 = +1 5 = +1 2 = +1 1 = +1
+ Their MM or MR will remain static regardless of the changes made by the following during the game:
+ ➢ Amorphous Blob ➢ True Shapeshifter ➢ Cybernetics ➢ Henshin A Go Go Baby! ➢ Magical Girl Transformation ➢ False Shapeshifter ➢ Vibrancy
+ Below lists the Additions made for Each Trait:
+ ➢ Damage ➢ Brutality ➢ Technique ➢ Movement ➢ Deception ➢ Defense ➢ Style ➢ Restrain ➢ Sensitivity ➢ Perversion ➢ Item Mastery ➢ Tech Savvy ➢ Survival ➢ Roll Bonuses ➢ Next Trait
+ ~Damage~
+ Additional Benefits Professional Warrior Default Base Physical Damage is increased to 20
+. Characters with Stout Strength gain +20 Base Physical Damage
+ Full Force Triple Damage. === PAGE 50 ===
+Up Close & Personal Quadruple Physical Damage while Bound, Binding Opponents, or being Penetrated. Armor Piercing Blow Double Damage if Dice Roll is within the Top Sixty Percent
+. Flex
+ Temporarily Quadruple the Damage. Reversal HP Loss = Bonus Physical Damage
+ 
+ ~Brutality~
+ Additional Benefits Blue Blood Chance to Activate Bleed upped to Top Forty Percent of Dice. Confused Chance to Activate Concussed upped to Top Forty Percent of Dice. Cracked Chance to Activate Broken upped to Top Forty Percent of Dice. Cleave Chance to Activate Severed upped to Top Forty Percent of Dice. Bulldozed Chance to Activate Knock Down upped to Top Forty Percent of Dice.
+ 
+ ~Technique~
+ Additional Benefits Proficiency Increased to +2 AP
+. Prepared Increased to +2 AP
+. Patience Is A Virtue Can save AP for Two Turns
+. Whirlwind Dance Cost lowered to 1 AP
+. Weapon Mastery Will gain a Second Physical Attack as long as they Roll a 50 or Higher
+. === PAGE 51 ===
+No Need for Spells Immunity to Attack Penalties
+. Vacuum Blast No Distant Penalty. +10 Attack Roll against Far & Distant Enemies. Feint
+ Can make Two Additional Physical Offensive Rolls. Quick Strike Can Activate Twice per Turn. Counter Dodge One AOE can be used per Turn. Parry One AOE can be used per Turn. Relentless Bonus increased to +10
+. Stance Change Cost lowered to 1 AP
+. Adoptive Muscle Memory Can mimic and keep Two Physical Traits
+. Focused Release 1 AP = +10 To Roll & +20 Damage
+ ~Movement~
+ Additional Benefits Charge! +10 Extra Physical Damage. Jump! Can simultaneously change their Position and make a Physical Offensive Roll. Vacuum Jump! 0 AP Cost. Follow! One Extra Action. Carry! 0 AP Cost. Trick Riding +20 in Lewd and Grapple while Riding. Shove! Can be used on a Bound / Penetrated Character or an Opponent Binding / Penetrating an Ally. Toss! Full Base Physical Damage inflicted on the Second Opponent. Slam! Failing the Second Roll will still Damage the Opponent they moved. === PAGE 52 ===
+Drag! 5 Damage to any Appendages Binding them each time they change Positions. Zoom! AP is Tripled
+.
+ ~Deception~
+ Additional Benefits Devious Trap Two Items can be used per AP
+. Stealth Can Reactivate Stealth for 1 AP as long as they are not Near any Opponents.
+ Assassin Triple Damage. Leave No Witnesses Invisibility and Stealth retained if Main Body HP is depleted to Zero in Two Attacks
+. Ambush Two Extra AP. Sticky Fingers Can steal Equipped Items. Reverse Pickpocketing Can give Two Items at Once.
+ Hidden Stash Can hide Items up to 2 Weight.
+ Concealed Surprise Can Activate on the Same Opponent Twice
+. Afterimage 1 AP per 2 Copies
+.
+ 
+ ~Defense~
+ Additional Benefits Protector Can step in to receive an Offensive Roll in place of All Near Allies.
+ Coward Cost 1 Action
+. Hardened Body Negate Damage Dice Size is Doubled. Regeneration Double HP Gain. Determined Can Activate Twice per Battle. === PAGE 53 ===
+Brace Yourself Up Percentage Reduction by +20%. Deflect Redirected Attacks are Unavoidable.
+ Escape Artist Two Additional Escape Rolls
+.
+ Shake It Off Cost 1 Action
+. Observant +5 Evasion. Hostage All Offensive Rolls against them are Quartered (
+Rounded Down
+) regardless of which Body Part is Targeted. Block All Damage to Arms and Shields are Halved (
+Rounded Down
+). Shield Mastery Damage is Nullified if Opponent Rolls within the Bottom Forty Percent of their Dice. Swagger Evasion Roll will Automatically Succeed if within the Top Forty Percent of their Dice.
+ 
+ ~Style~
+ Additional Benefits Striking Pose SP Gain increased to +4
+. Centerpiece SP Gain increased to +6
+. Too Cool For You Can bypass Immunities
+. Outshine SP Loss increased to -6
+. Flourish SP Gain increased to +6
+. Showboasting AP Cost of the Next Offensive or Neutral Action is lowered by -2
+. My Turn Loser Increased to the Next Two Actions
+. Sick Maneuvering Spend 20 SP to gain +2 AP
+. Stylish Finisher Extra EP is Doubled
+. How Dare You Opponents cannot gain SP for 1 Turn. Fashion Coordinator +2 SP per Turn as long as All Equipped Clothing === PAGE 54 ===
+has the Same Style
+. Quick Change Unequipping Clothing Cost 0 AP
+. Unburdened Every 20 CD Lost from their Max Total during Battle will earn them +1 Evasion
+. Dressed For The Occasion New Clothing can be given One Additional Modification
+. Cast By Style SP Cost is Halved (
+Rounded Downed
+).
+ 
+ ~Restrain~
+ Additional Benefits Death Grip Ignore Broken
+.
+ Tight Hold Opponents must make Three Successful Escape Rolls to free a Body Part and Mana Cost is Tripled
+. Full Nelson / Mating Press Only One Arm or Leg is required to fulfill either Condition
+.
+ Lift All Escape Rolls are Halved (
+Rounded Down
+) while Active
+. Pin Down AP Cost reduced to 1 AP
+. Waist Grab +10 Grapple when Targeting Main Body
+. Takedown Flip Inflict Physical Damage based on their BPD to either the Main Body or Head
+. Squeezing Hug Actives if Opponent gets a Number within the Bottom Forty Percent of their Evasion Roll.
+ Sticky Goop Double HP.
+ 
+ ~Sensitivity~
+ Additional Benefits Hold Back The Moan Penalty lowered to -5
+.
+ === PAGE 55 ===
+Relaxing Massage Completely Reduce PP to Zero
+. Tension Relief Reduce PP by 10
+. Excitement Increase PP by 10
+. Slow Breathing Reduce PP by 100
+. Work Up Increase PP by 100
+.
+ 
+ ~Perversion~
+ Additional Benefits Slap Force Opponent to make a Sensitivity Roll with a +10 Modifier
+.
+ Skillful Fingers Can Bypass Two Clothing Layers
+. Panty Thief Grapple Roll not needed. Can Automatically steal One Panty / Sock for 1 AP as long as the Requirement is met. Dress Malfunction A Compromised Portion will require the Opponent to spend 2 AP to fix. Nipple Play Force Opponent to make a Nipple Sensitivity Roll with a +20 Modifier
+. Clit Play Force Opponent to make a Clit Sensitivity Roll with a +20 Modifier
+. Beastly Desire Every Successful Violate Roll will allow them to perform Two Additional Violate Rolls for Zero Action on their Next Turn
+. Molester Every Successful Lewd Roll will allow them to perform Two Additional Lewd Roll for Zero Action on their Next Turn
+.
+ Wrongful Insertion Items up to 2 Weight can be used as an Insertable.
+ Breath Play -10 Rolls instead of -5 per Turn Breath Play is Active.
+ === PAGE 56 ===
+Aphrodisiac Fluid Opponents must make a Successful Resistance Roll against Double the Strength of the Original Roll
+. Aphrodisiac Breath PP and Roll Modifier Values are Doubled
+. Pheromone Attraction Effects Both Near and Far Opponents.
+ 
+ ~Item Mastery~
+ Additional Benefits Quick Draw Newly Equipped Items can be used Twice immediately afterwards for 0 AP.
+ Quick Retrieval Equipping a Dropped Item will grant One Extra AP to use on their Current Turn
+. Only Once per Turn. Blinding Draw Newly Equipped Items can be used Twice immediately afterwards for 0 AP. Swift Withdraw Unequipping will grant One Extra AP to use on their Current Turn
+. Only Once per Turn. Think Fast Distant Characters and Positions are Targetable. Right Back At Ya Can hit Two Targets if the first hit is Successful.
+ Disposable Weapon Extra Physical Damage is Quadrupled
+.
+ Hoarder Weight Capacity for Items is Tripled
+. Scavenger Can search for Items Twice per Turn. Combat Pragmatist Extra Physical Damage from Shields, Pacification Equipment, and Unique Items are Doubled
+. Combo Craft Held Combo Item Uses are Doubled
+. Wearable Combo Items will last until All ID is reduced to Zero
+. Right To Bear Legs Penalty for Rolling within the Bottom Twenty Percent with Legs is Disabled for Any Leg Equipped with a Weapon.
+ Blacksmith
+ Double HP / CD earned for Roll. Can exceed Max. Handyman === PAGE 57 ===
+Tinker Lighten Load Every 1 Unused Point of WC = +1 Attack Burdened Blow Every 1 Point Over WC = +4 Extra Physical Damage Breathless Succession +5 Offensive Roll when using Breathless Succession. Massage Therapist All Pacification Equipment initiated by Lewd Rolls can be used T
+hree Times in a Row for 1 AP.
+ Professional Dom All Pacification Equipment initiated by Violate Rolls will advance Three Stages with a Successful Roll
+. Natural Lube Can give Any Pacification Equipment initiated by Violate Rolls a +20 to the Roll.
+ ~Tech Savvy~
+ Additional Benefits Gremlin Instructions higher than their Roll can be chosen if the Roll is within a range of 10 below.
+ Virtual Illness Virus HP is Doubled. Polymorphic Infected Character must make a Resistance Roll of 70 or Higher. Multipartite True Damage is Increased to 10. Companion Number of Turns x 10 = Bonus for Gremlin. Nitro Charge Toggling On or Off Cost 0 AP. Energy Conserver Toggling On or Off Cost 0 AP. Code Swap Can Swap out Two Traits.
+ ~Survival~
+ Additional Benefits Power Rest Resting will always Restore SP to Full. Brown Bagger Can create Consumables during a Short Rest. For Hostile Surroundings or Enemy Territory, Roll must be === PAGE 58 ===
+a 1. Gourmet Chef +1 Turn Duration to Effects for Consumables they cook. Explosive Cook Can create Explosives during a Short Rest. For Hostile Surroundings or Enemy Territory, Roll must be a 1. Demolition Delight Can Remotely Detonate Explosives they create for 1 AP. Prepared Aid Can create Medical Supplies during a Short Rest. For Hostile Surroundings or Enemy Territory, Roll must be a 1. Mobile Pharmacy Every 30 Medical Supplies will Equal 1 Weight. Ammo Run Can create Ammo during a Short Rest. Roll must be a 1. Trick Shot -10 Attack when using a Trick Shot. Proper Cleaning Item Gemstone Mana is Fully Recovered. Alert Ignore Consequences without the need to make a Struggle Roll.
+ Cool Down Reduce PP by 500.
+ ~Roll Bonuses~
+ Additional Benefits Fiery Increased to +10 Attack
+. Nimble Increased to +10 Evasion
+. Unwavering Increased to +10 Resistance
+. Flexible Increased to +10 Escape
+. Defiant Increased to +10 Struggle
+. Perverted Increased to +10 Lewd
+. Spiteful Increased to +10 Curse
+. Forceful Increased to +10 Violate
+.
+ === PAGE 59 === 一
+一
+一
+ Vitality Powered
+ The Dice for Attack, Grapple, Evasion, Escape, and Struggle is Determined by Total HP
+.
+ 
+ Dice Size +200 ~ 160 HP 100 159 ~ 120 HP 75 119 ~ 80 HP 50 79 ~ 40 HP 25 39 ~ 0 HP 10
+ Incompatible with Mana Powered and Clothing Powered
+.
+ 
+ 一
+一
+一
+ Clothing Powered
+ Their drip gives them strength. The Dice for Attack, Grapple, Evasion, Escape, and Struggle is Determined by CD
+.
+ 
+ Dice Size +200 ~ 160 CD 100 159 ~ 120 CD 75 119 ~ 80 CD 50 79 ~ 40 CD 25 39 ~ 0 CD 10
+ Incompatible with Mana Powered and Vitality Powered
+. === PAGE 60 ===
+ 一
+一
+一
+ Chosen Discipline
+ Make a choice. By devoting oneself to either Physical or Magic
+, the Character will earn +1 AP for their Chosen Discipline in exchange for Permanently Crippling the use of the other. Choosing Physical will Disable their ability to use Any Spells
+. Choosing Magic will Disable their ability to use Physical Attacks
+.
+ Incompatible with Multi-Tailed: Immediate
+ 一
+一
+一
+ Battle Dancer
+ Their skillful movements are both mesmerizing and deadly. They can perform an Additional 2 AP by incorporating their beautiful Legs in Battle. These Extra 2 AP must be performed with their Legs
+. Actions that can be performed are the following:
+ ● Movement ● Evasion ● Spells ● Attack Rolls ● Lewd Rolls ● Curse Rolls
+ Beware
+; if they Roll within the Bottom Twenty Percent of their Current Attack Dice against a Near Opponent with their Legs and the Opponent Successfully Evades their Attack, it will be Automatically Grappled and Bound. This will also inflict a Guaranteed Knock Down
+.
+ Their 2 Additional AP will be Disabled if at least One Leg is Bound or HP is Zero
+. Because of their greater reliance on their Legs for Battle
+, their ability to use Offensive Rolls will also be negatively affected. -10 to Offensive Rolls per Leg that is Bound or at Zero HP
+.
+ Incompatible with Serpentine Creature and Multi-Tailed: Immediate
+.
+ 
+ === PAGE 61 ===
+一
+一
+一
+ Apothecary
+ Tonics. Potions. Poisons. Concoctions. The Character can whip up all matter of chemical cocktails for any situation. Their crafted solutions are carried in small Vials
+, a Unique Item with a Feathery Weight and 1 OD
+.
+ How Concoctions Are Used
+ To use a Concoction
+, it must be Equipped and the Character must spend 1 AP
+. Characters can feed Allies with 1 AP or forcibly pour it down the throat of an Opponent with a Violate Roll
+. A Successful Violate Roll can be Challenged with an Oral Struggle Roll as a last ditch effort to prevent having something unwanted jammed down their throat.
+ There are Four Ways a Concoction can be applied:
+ 1. Drink it. This will apply the Effects of the Concoction onto the Character
+.
+ 2. If Destroyed by an Attack while in the possession of a Character, the contents will spill and apply their Effects on to them.
+ 3. Apply it to an Item
+. Every Successful Action with said Item that involves Physical Contact will apply the Effects of the Concoction onto the Targeted Character
+. The Number of Turns the Item can apply the Effects before the Concoction becomes unusable is Based on Turn Duration of the Concoction
+.
+ 4. Characters with Combat Pragmatist can apply its Effects by Attacking Opponents with the Vial itself. This will Destroy the Vial in the process though.
+ What Makes Up A Concoction
+ Heroines, Villains, & Distinguished
+ Heroines, Villains, and Distinguished start with Three Vials
+.
+ Enemy Only
+ The Amount Enemies receive is Determined by their Category
+.
+ Number of Vials === PAGE 62 ===
+Lowly 3 Monstrous 4 Devil 5 Fiend 6 Lord 7
+ Concoction Effect Limit
+ There are a large variety of Effects that can be crafted and poured into a Vial
+. A Vial can hold a Concoction with Multiple Effects
+. The Same Effect can be used Multiple Times within a Concoction
+.
+ Heroines, Villains, & Distinguished
+ Heroines, Villains, and Distinguished start with the choice of Two Effects and can craft a Concoction with up to Two Combined Effects
+. Once a Character has selected what Effects they want, it cannot be changed. However, what Combination of Effects a Particular Concoction has within a Vial can be changed every time they have a Successful Short Rest or Long Rest
+. All Vials are refilled anytime the Character Successful Short Rest or Long Rest
+.
+ Enemy Only
+ For Enemies
+, the Amount of Effects that can be chosen and used in a Single Concoction is Determined by their Category
+.
+ 
+ Number of Effects
+ Lowly 2 Monstrous 3 Devil 4 Fiend 5 Lord 6
+ Lingering Effect Explanation
+ === PAGE 63 ===
+Lingering Effects do not last very long and end after a Set Amount of Turns.
+ Heroines, Villains, & Distinguished
+ Heroines, Villains, and Distinguished start with only 1 Turn
+ Enemy Only
+ Turn Limit for Enemies is Determined by their Category
+.
+ Number of Turns Lowly 1 Monstrous 2 Devil 3 Fiend 4 Lord 5
+ Lasting Effect Explanation
+ Lasting Effects has the potential to bestow their Effects for an incredibly long period of time. Unlike Linging Effects
+, the Duration of Lasting Effects is measured by how many times a Character has Rested
+.
+ Heroines, Villains, & Distinguished
+ Heroines, Villains, and Distinguished start with it lasting until they have Rested Once.
+ Enemy Only
+ Rest Limit for Enemies is Determined by their Category
+.
+ Number of Rests Lowly 1 Monstrous 2 Devil 3 === PAGE 64 ===
+Fiend 4 Lord 5
+ Concoction Effects
+ Below is a List of Effects that a Concoction may have. All Effects have Positive and Negative Version
+. Each Version is considered its own Separate Effect and Count as One Effect in itself.
+ Milk sourced from Characters can also be used in Concoctions
+. It will be considered One Effect
+, but in exchange will Double All Effects of the Concoction it is a part of. Requires 25 MJ
+.
+ Single-Turn Effects
+ HP
+, Mana
+, and PP Effects can be Stacked
+.
+ HP
+ Restore or Reduce (Rounded Down) 20% of Max Total HP of Character.
+ Mana
+ Restore or Reduce (Rounded Down) 20% of Max Total Mana of Character.
+ PP
+ Increase or Decrease by 50.
+ Status Effect
+ Removes or Inflicts 1 Specific Status Effect on Character. The behavior of some Status Effects do differ when inflicted due to being Consumed.
+ Frigid
+ Halve (
+Rounded Down
+) All Offensive Rolls.
+ Brittle
+ Will affect All Body Parts.
+ === PAGE 65 ===
+Chilled
+ Halve (
+Rounded Down
+) All Reactionary Rolls.
+ Petrified
+ Will affect All Body Parts except the Head.
+ Bleed
+ Will affect All Body Parts.
+ Broken
+ Will affect All Arms and Legs.
+ Severed
+ Will affect All Tentacles, Tails, and Tongues.
+ Toxin
+ Removes or Inflicts 1 Specific Toxin on Character. Toxicology is required to apply this Effect. Only Toxins possessed by the Character or their Allies can be used.
+ Lingering Effects
+ Stat
+, Damage
+, and Roll Effects can be Stacked
+. The Turn Duration of the last Consumable will always replace the previous one. This applies to all Lingering Effect Consumables.
+ WC
+ Increase or Decrease by 6.
+ Corruption
+ Increase or Decrease by 5.
+ Base Physical Damage
+ Increase or Decrease by 4. === PAGE 66 === Spell Damage
+ Increase or Decrease by 4.
+ Physical Damage Received
+ Increase or Decrease by 10.
+ Spell Damage Received
+ Increase or Decrease by 10.
+ Offensive Roll
+ Increase or Decrease One Specific Roll by 4.
+ Reactionary Roll
+ Increase or Decrease One Specific Roll by 4.
+ Elemental
+ Gives or Removes 1 Pure or Corrupted Elemental.
+ Sustained Spell
+ Activates or Disables 1 Sustained Spell on Character. Does not Cost Mana or Additional AP and is Cast Immediately upon Consuming.
+ Tainted
+ Gives or Removes 1 Tainted Trait.
+ Status Effect
+ Gives or Removes Immunity to 1 Specific Status Effect on Character.
+ Toxin
+ Gives or Removes Immunity to 1 Specific Toxin on Character. Toxicology is required to apply this Effect. Only Toxins possessed by the Character or their Allies can be used. === PAGE 67 ===
+ Lasting Effects
+ The Turn Duration of the last Consumable will only replace the previous one if they are part of the Same Characteristic Category.
+ Humanoid Main Characteristic
+ Gain or Replace 1 Main Characteristic. Replaces their Current Characteristic if it belongs in the Same Category.
+ Humanoid Secondary Characteristic
+ Gain or Replace 1 Secondary Characteristic. Will Replace their Current Characteristic if it exceeds the Max allowed in the Same Category. What is Replaced can be chosen. Can only be used if the prerequisite for the Characteristic is met.
+ Bestial Characteristic
+ Gives, Replaces, or Removes 1 Bestial Characteristic. Will Replace their Current Characteristic if it is the Same Characteristic but with a Different Subcategory.
+ Multi Fantastical Characteristic
+ Gives, Replaces, or Removes 1 Multi Fantastical Characteristic. Will Replace their Current Characteristic if it is the Same Characteristic but with a Different Subcategory.
+ Missing Limb Fantastical Characteristic
+ Gives, Replaces, or Removes Armless, Legless, or Headless. Will Replace their Current Characteristic if it is the Same Characteristic but with a Different Subcategory.
+ Weight Fantastical Characteristic
+ Gives, Replaces, or Removes either Lead or Feather Weight. Lead will Replace Feather and vice versa.
+ Tentacle Main Characteristic
+ Gain, Replace, or Remove 1 Main Characteristic. The Removal Effect does not need to specifically target a Main Characteristic to work. Removing will automatically Remove all Tentacle Secondary Characteristics.
+ === PAGE 68 === Tentacle Secondary Characteristic
+ Gain or Replace 1 Secondary Characteristic. Will Replace their Current Characteristic if it exceeds the Max allowed in the Same Category. What is Replaced can be chosen. Can only be used if the prerequisite for the Characteristic is met.
+ Concoction Level Up Upgrades
+ Heroines, Villains, and Distinguished Only
+ Every Level will grant them the option to choose one of Five Permanent Upgrades; Number of Vials
+, Effects
+, The Amount of Effects that can be Combined
+, Turn Duration of Lingering Effects
+, and Rest Duration for Lasting Effects
+.
+ +1 Per Upgrade.
+ Default Limit Vials 3 Effects Per Vial 2 Effect Combinations 2 Lasting Turn Duration 1
+ Lingering Rest Duration 1
+ 一
+一
+一
+ Toxicology
+ The Character has a fondness for using Toxins on their Opponents. Toxins are administered with Any Successful Physical Offensive Roll using either an Eligible Body Part or Any Item that Offensive Rolls can be made with.
+ What Eligible Body Parts are available depends on what Characteristics they possess:
+ Eligible Body Part === PAGE 69 ===
+Prehensile Tail / Multi-Tailed Tail. Beast Tongue Tongue. Extremely Long Only. Sharp Fangs
+ Fangs. Dangerous Claws Claws. Amorphous Blob Any. Undead Any. Limited to Attack and Violate. Shinobi No Jutsu Mouth, Pussy, and Cock.
+ Toxins can only be applied a Limited Amount of Times in Battle. Beware; Failed Rolls will subtract from the Number of Uses. Uses correspond to AP. 1 Use per AP Cost for whatever Physical Roll it’s being applied to.
+ Once inflicted, the Opponent will be given a change to prevent the Toxin from working its way through their system with a Successful Struggle Roll
+. Each Roll is done Once per Turn and must be higher than the Original Roll that inflicted the Toxin
+.
+ There are Nine Different Toxin Types
+. Only One can be chosen. Be sure to handle your choice with care. Any Roll made within the Bottom Twenty Percent of their Dice when applying their Toxin will instead accidentally inflict it on themselves
+.
+ Toxin Types
+ Toxic Trip
+ This insidious poison can slowly wear down those inflicted by it. Causes Damage equivalent to 10% of Max Total HP (
+Rounded Up
+) Every Turn to the Main Body regardless of which Body Part was hit. Can be Stacked.
+ Player Characters Only ★ Max Default Number of Uses
+: 5
+ Mana Madness
+ Dissolves Mana within the body. Causes Mana Loss equivalent to 10% of Max Total MM (
+Rounded Up
+) Every Turn. Can be Stacked. === PAGE 70 === Player Characters Only ★ Max Default Number of Uses
+: 5
+ Primrose Path
+ Dumps huge amounts of aphrodisiac into the bloodstream of the victim. Increases PP by 1000
+.
+ Player Characters Only ★ Max Default Number of Uses
+: 4
+ Dulled Desire
+ Feels like having a bucket of ice water dumped onto you. Decreases PP by 1000
+.
+ Player Characters Only ★ Max Default Number of Uses
+: 4
+ Bone Brittle
+ Weakens the support system of the body. Apply a Guaranteed Broken or Concussed to Body Part of choice regardless of which Body Part was hit. Cannot be applied if Target is Immune to Broken or Concussed
+.
+ Player Characters Only ★ Max Default Number of Uses
+: 3
+ Anticoagulant Agent
+ Their blood keeps flowing. Apply a Guaranteed Bleed
+. Cannot be applied if Target is Immune to Bleed
+.
+ Player Characters Only ★ Max Default Number of Uses
+: 3
+ === PAGE 71 === Simulated Slumber
+ Put them to sleep. Can only make Struggle and Sensitivity Rolls
+. All other Actions Disabled
+. Any Damage about 5 or Above will wake them up.
+ Player Characters Only ★ Max Default Number of Uses
+: 2
+ Numbed Nerves
+ Can’t move an inch. Prevents an Opponent from making Evasion Rolls or Spending AP
+.
+ Player Characters Only ★ Max Default Number of Uses
+: 2
+ Heavenway High
+ Comatose and unresponsive. Instant Defeat.
+ Player Characters Only ★ Max Default Number of Uses
+: 1
+ Heroines, Villains, and Distinguished Only
+ Uses can be replenished by either taking a Successful Short Rest or Long Rest
+. The Max Default Amount of Uses depends on both the Toxin Type
+.
+ For Player Characters
+, they will gain +1 to their Max for Every Two Level Ups
+.
+ 
+ Enemy Only
+ For Enemies
+, their Category is what Determines their Max Amount
+.
+ Max Amount of Uses Lowly 3 === PAGE 72 ===
+Monstrous 4 Devil 5 Fiend 6 Lord 7
+ 一
+一
+一
+ Shinobi No Jutsu
+ The Character has mastered the use of Specialized Equipment to help shift the tide of battle in their favor. All are considered Unique Items and are Feathery in Weight. Their portable, discreet design allows them to be used without the need to be Equipped and prevents them from being Targeted while on their person. There are Three Main Types
+; Traps
+, Disruption
+, and Distraction
+.
+ Traps
+ These are designed to inconvenience and create openings to be exploited. They are used by Dropping the Item. Once Dropped, they are given their own Position to keep track of and can be Triggered in Two Ways.
+ ★ A Character approaches the Trap and becomes Near
+. ★ A Near Character moves away from its Position.
+ All Characters, with the exception of the one who laid down the Trap, must make a Successful Evasion Roll against the Trap when Triggered. What Number is needed to overcome the Trap will be stated for each Trap. Traps cannot be Targeted until they have been Triggered at least Once
+. Afterwards, they can be Targeted as normal with AOE and Omni Actions
+.
+ All Traps are disposable and cannot be picked back up to be used again once Dropped
+.
+ 
+ Caltrops
+ 
+ Held | OD: 4/4 | Evasion Roll of 70 or Greater
+ A small metal object that always stands upright when thrown and can puncture the soles of those who step on it. Those unfortunate enough to === PAGE 73 ===
+get stuck by them will be inflicted with a Guaranteed Bleed on All Legs
+. Can be used in conjunction with Toxicology to inflict a Toxin if the Character Rolls below a 50
+.
+ Cannot inflict Bleed if the Opponent is Immune
+.
+ Ball Bearings
+ Held | OD: 10/10 | Evasion Roll of 30 or Greater
+ A mess of metallic balls designed with perfect roundness and size to make people slip on them. Can inflict a Guaranteed Knock Down. They can be difficult to use and catch people off guard with so make sure to time their deployment for the right opportunity.
+ Cannot inflict Knock Down if the Opponent is Immune
+.
+ 
+ Noise Maker
+ Held | OD: 1/1 | Evasion Roll of 80 or Greater. Lowered to 40 if the Character has Padded Paws.
+ These Items come in a variety of different forms, ranging from loose gravel to bubblewrap. Their purpose is simple; make noise. This will Temporarily Negate the protection of Stealth and Invisibility against Near Characters for 1 Turn
+.
+ Explosive Powder
+ Held | OD: 1/1 | Evasion Roll of 50 or Greater
+ Highly volatile powder that ignites when impacted. Does Physical Damage Equivalent to Halve (
+Rounded Down
+) of the T
+otal Max HP of Each Leg
+.
+ Disruption
+ These are designed to create confusion and incapacitate. Using them requires an Attack Roll and the Default Range is Near
+. Be careful when deploying these Items. All === PAGE 74 ===
+are considered AOEs and Target All Characters in a Group
+, including the one who deployed the Item.
+ All Disruption Items are disposable and are Destroyed upon use.
+ Flashbang
+ Held | OD: 1/1
+ Can temporarily dazzle Characters with a bright flash of light and deafening noise. This will force them to Roll Two 5 Sided Dice to Determine which Offensive and Reactionary Rolls they will use. If an Offensive Roll cannot be used in the current situation, the Character will waste their AP
+. Likewise, if a Reactionary Roll is not possible, they will Automatically Fail against the opposing Offensive Roll.
+ Offensive Rolls
+ ★ Attack ★ Lewd
+ ★ Curse
+ ★ Grapple
+ ★ Violate
+ Reactionary Rolls
+ ★ Evasion ★ Barrier ★ Escape ★ Struggle ★ Resistance
+ Lasts 1 Turn
+.
+ Pulse Grenade
+ Held | OD: 1/1
+ Releases a sudden burst of electromagnetic waves that can force All Tech to cease functioning, Disabling their functions and requiring them to be Restarted
+. This affects the following.
+ === PAGE 75 ===
+★ Cybernetic Body Part ★ Metallic Frame ★ R.A.P.E ★ Transformative Mech Suit ★ Power Armor ★ Tool Conversion: War Trophy (Robotification Only) ★ Tool Conversion: Perverse Palladium (Robotification Only) ★ Tool Conversion: Battery Bitch
+ ★ Cellphone ★ Audio Recorder ★ All High Tech Items
+ Metallic Frame
+, R.A.P.E
+, Transformative Mech Suit
+, or Tool Characters will be prevented from making Any Actions except for Restarting
+.
+ Cybernetic Mod Effects will be Disabled
+.
+ To Enable those affected, they must be Restarted
+. This will Cost 1 AP and cause a 1 Turn Cooldown before the Affected Tech can be used again. Metallic Frame, R.A.P.E, and Transformative Mech Suit Characters will be prevented from making Any Actions for 1 Turn upon Restarting
+. It is less devastating for those who only use Cybernetics
+, only Disabling Mod Effects during the Cooldown
+.
+ 
+ Gooey Bomb
+ Held | OD: 1/1 (When Used: OD 100/100 For Each Bound Limb)
+ A massive, sticky explosion that covers those caught in it with a strange substance that Binds All Limbs
+. This stuff is incredibly hard to get off, requiring an Escape Roll of 80 or Greater to free One Limb
+.
+ As amazing as it is at restraining, it does have one fatal flaw; it becomes extremely brittle when exposed to sub-zero temperatures. Trapped Characters with Glacialis can break free immediately and Attacks Imbued Glacialis will automatically destroy Any Bindings Targeted by them.
+ 
+ Sonic Grenade
+ Held | OD: 1/1
+ === PAGE 76 ===
+Emits a high pitched sound not audible to normal humans, but very disruptive to those with Animal Ears
+. Inflicts -100 to All Rolls for 1 Turn
+.
+ It can also be deployed defensively against Incendium Spells
+, Negating them. This can be done for 1 AP without the need to Roll.
+ 
+ Distraction
+ These are designed to direct attention away from yourself. They must be used Near them and Cost 1 AP to deploy. All will allow them to freely Change Position while Threatened or Surrounded
+.
+ 
+ Smoke Bomb
+ Held | OD: 1/1
+ A compact ball that explodes into a massive black cloud upon impact. All Characters will be forced to Roll with a 10 Sided Dice for Evasion and Offensive Rolls against them and Any Characters Near them. Lasts 1 Turn
+. Allows Stealth to be Activated if the Character has the Trait.
+ While Smoke Bomb is Active, Characters cannot be Targeted by Any Neutral Action Spells or Physical Traits
+.
+ The Smoke Bomb is Destroyed upon use.
+ Fake Threat
+ Held | OD: 10/10
+ A small plushy that looks like a threatening animal or monster at a glance. AP is Halved (
+Rounded Down
+) for All Near Opponents for 1 Turn
+. Once used, it cannot be used again for the Remainder of the Battle. Nobody is going to be falling for it again.
+ Firecracker
+ Held | OD: 1/1
+ === PAGE 77 ===
+Loud and dangerous looking. It’s really good at catching Clothes on fire with its sparks. Does 20 CD Damage to the Chosen Character and -1 AP as they take the time to put it out.
+ Negated if Character has Zero CD
+. Cannot Damage Armor Pieces
+. Can still be used to freely Change Position while Threatened or Surrounded even if there is no Clothing to burn.
+ The Firecracker is Destroyed upon use.
+ Glitter Bomb
+ Held | OD: 1/1
+ Creates a rainbow colored mess that covers All Near Opponents
+. All that glitter and powder can cause sneezing, making any Offensive Rolls they make Fail if they Roll within the Top Twenty Percent of their Dice. The glitter can be Removed for 2 AP
+.
+ The Glitter Bomb is Destroyed upon use.
+ 
+ Unfortunately, their focus on indirect means of combating Opponents has made their direct combat skills suffer, giving them -
+20 in Attack and Grapple
+.
+ Characters are free to choose Any Specialized Equipment they want, but only a Limited Number can be used in Battle. Characters can choose their Loadout
+, picking what Specialized Equipment they want to bring in Battle.
+ 
+ Heroines, Villains, and Distinguished Only
+ The Default Loadout allows them to hold Three Different Specialized Equipment
+. They can change their Loadout whenever they have a Long Rest
+.
+ The Same Specialized Equipment can be used repeatedly as long as they have Uses left. The Default Number of Uses is Three
+. To replenish Uses
+, Player Characters must either take a Successful Short Rest or Long Rest
+.
+ Every Two Levels will give the Character the chance to upgrade either their Loadout or Uses by +1
+. === PAGE 78 ===
+ Enemy Only
+ For Enemies
+, their Category is what Determines their Max Amount for both their Loadout and Uses
+.
+ Loadout & Uses Lowly 3 Monstrous 4 Devil 5 Fiend 6 Lord 7
+ 
+ 一
+一
+一
+ Talisman User
+ Instead of calling forth magic with their body, the Character uses specially crafted paper as a median for their Spells and Barriers (
+Mana and Chastity
+). They will be unable to Cast Spells or Barriers on their own, making Talismans a necessity. Once they are used up, they will be unable to Cast anything. Refilled upon Resting
+.
+ There are Five Tiers of Talismans
+, each Tier corresponding with the Five Spell Tiers (
+Minor / Moderate / Major / Monumental / Magnificent
+). Regardless of which Tier for a Talisman is chosen, it will not Cost Mana
+. Talismans are, however, Destroyed upon use. The Amount of Talismans within Each Spell Tier they can use per Battle is limited
+.
+ Talismans are considered Unique Held Items and are Feathery in Weight
+. All Talismans have 5 OD and are incredibly hard to Target, giving a -50 Offensive Penalty to Any Opponent who tries to Target one. Only Equipped Talismans can be Targeted.
+ Characters with Energy Blast
+, Dedicated Warrior
+, or Mundane can use Talismans to Cast Spells
+. Spells from Enhanced Items or Power Armor can still be Cast.
+ Incompatible with Magic Null and One Spell Pony
+.
+ === PAGE 79 === Talisman Limit
+ Heroines, Villains, and Distinguished Talisman Limit
+ Starting Number of Talismans Minor
+ 25 Moderate
+ 20 Major
+ 15 Monumental
+ 10 Magnificent 5
+ The Max Amount of Talismans a Character can have for Each Spell Tier will be raised Every Level
+.
+ 
+ Talisman Increase Minor
+ +5 Moderate
+ +4 Major
+ +3 Monumental
+ +2 Magnificent +1
+ Enemy Talisman Limit
+ Minor Moderate Major Monumental Magnificent Lowly 25 20 15 10 5 Monstrous 50 40 30 20 10 Devil 75 60 45 30 15 Fiend 100 80 60 40 20 Lord 125 100 75 50 25 === PAGE 80 ===
+ Talisman Spell Type Rules
+ Multiple Talismans can be Equipped to the Same Limb
+. This will allow them to be Combined to Cast Different Spell Types for 1 AP
+.
+ Talisman Spell Target Range Rules
+ Single
+ Requires only One Talisman
+.
+ AOE
+ R
+equire the use of Two Talismans of the Same Spell Tier
+.
+ Omni
+ R
+equire the use of Four Talismans of the Same Spell Tier
+.
+ 
+ Talisman Turn Duration Casting Rules
+ Immediate
+ A Max of Four Different Spells can be Cast at Once as long as they have enough Talismans Equipped. Remember, for AOE and Omni Spells
+, they require Multiple Pairs
+.
+ Combat Spells can have their Damage Doubled by the Character spending the Mana Cost of Every Talisman being used.
+ Sustained
+ Will last a Max of 3 Turns before requiring Another Talisman to Maintain the Effects of the Spell
+. This can be increased by an Additional 3 Turns by Doubling the Amount of Talismans needed for the Spell
+.
+ Turn Duration can also be Doubled by the Character spending the Mana Cost of Every Talisman being used.
+ 
+ 
+ === PAGE 81 ===
+Barrier Talisman (
+Requires Mana Barrier
+)
+ Barrier Talismans work similar to Mana Barrier and draw from the same stock as Spell Talismans
+. Each Spell Tier will grant a Barrier Talisman a Set Amount of Strength
+. Multiple Barrier Talismans can be Combined to block One Offensive Roll
+.
+ Barrier Strength can also be Doubled by the Character spending the Mana Cost of Every Talisman being used.
+ 
+ Barrier Strength Minor
+ 20 Moderate
+ 40 Major
+ 60 Monumental
+ 80 Magnificent 100
+ Barrier Talismans are capable of using All Nine Mana Barrier Specializations
+. There are a few noticeable differences in how the Specializations function with Talismans. Only Two Specializations can be chosen per Turn
+.
+ 
+ Shatter Resistant
+ A Single Minor Talisman can be used to defend against Any Offensive Roll
+.
+ Can only be used Once per Turn
+.
+ Elemental Absorption
+ A Single Minor Talisman can be Imbued with Any Elemental the Character has access to. This will allow them to block Any Attack or Roll that utilizes the corresponding Elemental
+. This will earn the Character Mana Equivalent to the Cost of the Spell it absorbed.
+ 
+ Counter Barrier
+ === PAGE 82 ===
+Successfully blocking Any Offensive Roll will send a Mana Blast at the Opponent who Targeted them if they are Near
+. The Character can choose which Body Part is Targeted and the Amount of Damage is Determined by the Talismans that were used.
+ Spell Damage Minor
+ 20 Moderate
+ 40 Major
+ 60 Monumental
+ 80 Magnificent 100
+ The Mana Blast can be avoided with a Reactionary Roll against the Strength of the Barrier Talismans or defended against.
+ 
+ Energy Efficient Barrier
+ A Single Barrier Talisman can be used Twice on the Same Turn
+.
+ Barrier Refund
+ Gain Mana Equivalent to the Barrier Strength of the Talisman used.
+ 
+ Bounce
+ All Combat Spells can be Reflected back at an Opponent with. Non-Damaging Spells can be Reflected back as well with Any Moderate Talisman
+.
+ Reflected Combat Spells can be avoided with a Reactionary Roll against the Talisman Strength used to Reflect the Spell or defended against.
+ 
+ Barrier Guardian
+ Characters can use a Barrier Talisman to protect an Ally
+.
+ 
+ Heart Protection === PAGE 83 === A special intangible Barrier designed to repel foreign influence on their mind and soul. The Character can use a Barrier Talisman after a Failed Resistance Roll as a final defense against any malicious intangible forces.
+ Cannot be used to protect against Impregnation
+.
+ 
+ Barrier Burst
+ By focusing and concentrating power into their Barrier Talismans
+, they can repel and force off Everything Binding or Penetrating them. The Barrier Talismans used must be Equal or Greater than the following Combined
+.
+ (Bound Roll Strength Per Bound Body Part + Equipment Roll Strength) + (Body Parts Violated x 5) = Combined Strength Of All Equipped Barrier Talismans
+ 
+ Must have a Limb Unbond to use this Specialization
+.
+ 
+ Chastity Talisman (
+Requires Chastity Barrier
+)
+ A Special Chastity Talisman can be Equipped as an Wearable Body Adornment to their Genitalias or Nipples
+. It functions similarly to a Chastity Barrier
+. Each Spell Tier will grant a Chastity Talisman a Set Amount of Strength
+.
+ Chastity Talisman Creation
+ The Creation of a Chastity Talisman can only be achieved during a Successful Short Rest or Long Rest
+. It requires sacrificing Spell Talismans
+. The Barrier Strength of a Chastity Talisman is Determined by the Spell Tier of the Talisman and Number used. Each sacrifice will add to the Barrier Strength
+.
+ The Barrier Strength can reach a Max of 200
+.
+ Barrier Strength Minor
+ +2 Moderate
+ +4 === PAGE 84 ===
+Major
+ +6 Monumental
+ +8 Magnificent +10
+ Once created, a Chastity Talisman can be Equipped at any time and can be used by Any Character even if they do not possess Talisman User or Chastity Barrier
+.
+ Be aware that Removing an Equipped Chastity Talisman will Permanently Destroy it.
+ 
+ Protection
+ Only Lewd
+, Violate, and Grapple Actions have a chance to bypass the Protection provided by a Chastity Talisman
+. Neither Magic or Damage from anything else, including True Damage
+, can interfere with it.
+ It can inflict True Damage on anybody or anything that attempts to Remove or Destroy it. The Amount of True Damage is Determined by the Barrier Strength
+.
+ 
+ True Damage 1 ~ 20 2 21 ~ 40 4 41 ~ 60 6 61 ~ 80
+ 8 81 ~ 100 10 101 ~ 120 12 121 ~ 140 14 141 ~ 160 16 161 ~ 180
+ 18 181 ~ 200 20
+ Lewd
+ === PAGE 85 ===
+Chastity Talisman cannot repel Lewd Actions
+. It can, however, greatly reduce the Sensitivity of the Genitalias or Nipples they Cover
+, giving them a -40 Modifier
+.
+ Violate
+ Opponents can attempt to Destroy a Chastity Talisman with a Violate Roll
+. Any Roll Equal or Greater than the Barrier Strength of the Chastity Talisman will instead inflict 1 True Damage onto it.
+ Every time an Opponent Fails their Violate Roll against a Chastity Talisman
+, the Body Part or Pacification Equipment that made the Violate Roll will be inflicted with True Damage
+.
+ Grapple
+ Instead of trying to force their way through, an Opponent can Remove a Chastity Talisman with a Grapple Roll
+.
+ It can be peeled Halfway with Any Roll Equal or Greater than the Barrier Strength of the Chastity Talisman
+. For Genitalias
+, this will Expose their Clit or Cock and Remove the -40 Sensitivity Modifier against Lewd
+.
+ Once Halfway
+, a Second Successful Grapple Roll will Remove it. Failing the Grapple Roll will inflict Double True Damage upon the Body Part used to initiate the Roll
+.
+ 
+ Chastity Talisman Degradation & Maintenance
+ 
+ Degradation
+ A Chastity Talisman will Degrade with Every Attempt against it from Lewd or Violate Actions regardless if the attempt was Successful
+. This will Decrease the Barrier Strength of the Chastity Talisman and Reduce its effectiveness.
+ How much it Degrades is Determined by the Roll that Challenged it. The Higher the Roll
+, the Worse it Degrades
+.
+ Barrier Degradation 1 ~ 20 Roll -4 21 ~ 40 Roll -8 === PAGE 86 ===
+41 ~ 60 Roll -12 61 ~ 80 Roll -16 81 ~ 100+ Roll -20
+ If the Barrier Strength is Reduced to Zero
+, its Protection will no longer apply and it can be interacted with like normal.
+ Maintenance
+ A Chastity Talisman can have its Barrier Strength increased after its creation by sacrificing Spell Talismans
+. This can only be done during a Successful Short Rest or Long Rest
+.
+ If the Chastity Talisman has been peeled Halfway off, this can be fixed by spending 2 AP to carefully reapply it.
+ 
+ 一
+一
+一
+ Item Proficiency
+ The Character has extensively trained themselves in the use of a Specific Category of Items in Battle. Up to Three Item Categories can be chosen. They will receive a Bonus for Any Item they use within that Category
+. For each Item Category they are proficient with, they must choose a different Item Category where their skill falters.
+ Weapon User
+ Proficiency Bonus
+ A true master knows how to use their Weapon to its fullest potential. Weapons
+, including ones martialized with Armory Creation or White Armoury
+, can inflict Any Physical Status Effect
+. Knock Down is still limited to Two-Handed Weapons only.
+ Skill Issue Penalty
+ Are you sure you are supposed to be holding it that way? Weapons are incapable of inflicting Any Physical Status Effects
+.
+ === PAGE 87 ===
+Shield Bearer
+ Proficiency Bonus
+ They understand the best way to deflect blows. Shield Damage Negation is Doubled
+.
+ Skill Issue Penalty
+ There’s more to using a Shield than just holding it up and praying it protects you. Maybe one day you’ll learn. Shield Damage Negation is Halved (
+Rounded Down
+).
+ Consumable Connoisseur
+ Proficiency Bonus
+ You practically inhale your food. The AP Cost for Eating or Drinking Consumables is lowered by -1
+.
+ Skill Issue Penalty
+ Stop being so picky! The AP Cost for Eating or Drinking Consumables is increased by +1
+.
+ Explosive Crash
+ Proficiency Bonus
+ Ka-boom. Character is unaffected by their own Explosives
+.
+ Skill Issue Penalty
+ No, you cannot just put the pin back in. Any Explosive they Equip will prematurely explode after 1 Turn has passed.
+ Medical Mending
+ Proficiency Bonus
+ What a caring Soul. The recipient receiving your care will have their HP Restored by 5% of their Max Total HP (
+Rounded Down
+). HP is Restored to the Specific Body === PAGE 88 ===
+Part the Medical Supply is being applied to. For Pills
+, the Main Body will receive the healing.
+ Skill Issue Penalty
+ STOP IT! YOU’RE MAKING IT WORSE! Thanks to your unique approach to health care, the recipient receiving your care will be inflicted with True Damage equivalent to 5% of their Max Total HP (
+Rounded Down
+). True Damage is Inflicted to the Specific Body Part the Medical Supply is being applied to. For Pills
+, the Main Body will receive the Damage
+.
+ Special Ammo
+ Proficiency Bonus
+ Rapid fire assault. Can unload Multiple Ammo Equipped to a Weapon in quick succession from a Single Attack
+.
+ Skill Issue Penalty
+ Don’t just jam it in like that! Each use will Damage the Weapon it was Equipped to equal to the Extra Physical Damage of the Ammo
+.
+ Clothing
+ Proficiency Bonus
+ How do you keep your Clothes so fresh and crisp? All Damage inflicted on their Equipped Clothes is Halved (
+Rounded Down
+).
+ Skill Issue Penalty
+ Sweat and food stains galore. All Damage inflicted on their Equipped Clothes is Doubled
+.
+ Accessory
+ Proficiency Bonus
+ Whoa! You look so cool! Their Max SP is increased by +2 per Accessory worn.
+ Skill Issue Penalty === PAGE 89 === Your fashion sense lacks coordination. Their Max SP is decreased by -2 per Accessory worn.
+ Ordinary
+ Proficiency Bonus
+ Profound mastery of everyday objects. +2 SP with Every Successful Use of an Ordinary Item
+.
+ Skill Issue Penalty
+ Too incompetent to operate a blanket. Roll a 2 Sided Dice when using an Ordinary Item
+. Rolling a 2 will cause them to Spectacularly Fail and reduce the Item ID to Zero
+.
+ Supernatural
+ Proficiency Bonus
+ Feel the flow. MR is Doubled while Holding a Supernatural Item
+. This effect can be Stacked by Holding Multiple Items
+.
+ Skill Issue Penalty
+ Reverse flow. MR is Halved (
+Rounded Down
+) while Holding a Supernatural Item
+. This effect can be Stacked by Holding Multiple Items
+.
+ High Tech
+ Proficiency Bonus
+ Anybody trying to hack your stuff is wasting their time. Opponents cannot interfere with Tech Items using Tech Savvy Traits
+. This also protects Characters with the following:
+ ★ Cybernetic Body Part ★ Metallic Frame ★ R.A.P.E ★ Transformative Mech Suit === PAGE 90 ===
+★ Tool Conversion: War Trophy (Robotification Only) ★ Tool Conversion: Perverse Palladium (Robotification Only) ★ Tool Conversion: Battery Bitch
+ 
+ Skill Issue Penalty
+ Have you tried turning it on and off again? Cannot reverse the effects of Tech Savvy Traits or Repair Tech Items
+.
+ Pacification Equipment
+ Proficiency Bonus
+ You’re suspiciously good at using these. Spend Double AP for a Roll with Max Strength for their Dice Size when wielding Pacification Equipment
+.
+ Skill Issue Penalty
+ Some people will find your clumsiness kind of cute. AP Cost when using Pacification Equipment is Doubled
+.
+ Something
+ Proficiency Bonus
+ Glad to know you know how to use that thing. All Actions with a Something Item can be performed again for 0 AP
+.
+ Skill Issue Penalty
+ It might be useful. Maybe. Might be best to hand it off to someone else. All Actions with a Something Item will Cost Double AP
+.
+ Unique
+ Proficiency Bonus
+ You are the master at wielding the unconventional. Any Rolls from Opponents either Targeting your Equipped Unique Item or Challenging an Action made with your Equipped Unique Item will suffer a Roll Penalty
+. The Penalty given is Equivalent to Half (
+Rounded Down
+) of the Max Total SP of your Character
+.
+ === PAGE 91 ===
+Skill Issue Penalty
+ Maybe you should stick to using normal Items. Any Rolls from Opponents either Targeting your Equipped Unique Item or Challenging an Action made with your Equipped Unique Item will gain a Roll Bonus
+. The Bonus given is Equivalent to Half (
+Rounded Down
+) of the Max Total SP of the Opponent
+.
+ Incompatible with Refined Automatonic Pacification Equipment (R.A.P.E)
+ 一
+一
+一
+ 
+ Sharpshooter
+ Instead of slinging Spells at Far or Distant Opponents, the Character can utilize Ranged Physical Attacks
+. All Physical Attacks can reach Far or Distant Opponents in exchange for limiting All Spells to Near Range
+.
+ Incompatible with Vacuum Blast.
+ 一
+一
+一
+ Popularity Contest
+ Only the coolest shall win. If their SP is above 0
+, the Dice Size for the following Rolls will instead use the Current SP as their Dice Size
+.
+ ★ Attack ★ Lewd ★ Grapple ★ Violate ★ Curse ★ Evasion ★ Escape ★ Struggle ★ Resistance ★ Shield ★ Mana Barrier === PAGE 92 === This will override the following:
+ ★ Mana Powered ★ Vitality Powered ★ Clothing Powered
+ At 0 SP
+, they will revert back to their Normal Dice Size Rules
+, but they will suffer a Penalty to the above Rolls Equivalent to their Max Total SP
+.
+ Condition For A Successful Roll
+ As long as their Roll is Equal or Greater than Half (
+Rounded Down
+) the Max Total SP of the Opponent
+, their Roll will be Successful
+. This Roll will not be affected by Any Roll Modifiers
+.
+ Anything that is triggered by Rolling in the Top Twenty Percentage of their Dice Size will instead Activate if their Roll Succeeds
+. Likewise, anything triggered by Rolling in the Bottom Twenty Percentage of their Dice Size will Activate if their Roll Fails
+.
+ 一
+一
+一
+ Style Is Substance
+ The Character is in tune with the fashion world, to the point their sense of Style ebbs and flows with its movements. What Clothing they wear can have a drastic effect on their SP depending on what is currently Trending
+.
+ Fashion Trends move quickly. There are Three Trending Categories that must be taken account of; Outfit Composition
+, Flavor of the Moment
+, and Aesthetic Weight
+.
+ 
+ Player & GM Character Differences
+ Player Characters
+ For Player Characters
+, before the roleplay begins, each individual Player will make One Roll per Trending Category to Determine what fashion rules they will be subjected to. Afterwards, for Every 20 Posts made, the Players will Reroll and gain New Trending Categories to follow.
+ === PAGE 93 === GM Characters
+ At the beginning of a Battle, the GM will make Trending Rolls for Their Characters that will last throughout the course of the Battle
+. Separate Rolls for each GM Character is not required and they can all follow the Same Fashion Trends
+.
+ 
+ Trending Rolls & Their Effects
+ Once each Trend has been decided, the Character will gain Bonuses or Penalties based on if what they are Wearing matches the Current Trends
+. All Bonuses and Penalties will be swapped with each other if the Character has Contrarian
+.
+ Outfit Composition
+ 
+ It’s important to consider all the pieces that make up an Outfit Composition
+. They will Roll a 6 Sided Dice to Determine the Max Amount of Clothing they should be Wearing
+.
+ Bonus
+ All Direct and Sexual Damage against the Character will first deplete their SP
+.
+ Penalty
+ SP will not protect their Clothing from Any Damage
+.
+ 
+ Flavor of the Moment
+ 
+ Clothing Styles come and go in an endless cycle. The fickleness of the masses is what defines the Flavor of the Moment
+. They will Roll a 16 Sided Dice to Determine the Stunning Style the world has deemed the current sensation. As long as at least One Clothing Item has the chosen Style
+, they can breathe easy.
+ Stunning Style 1 Practical 2 Skimpy 3 Comfy === PAGE 94 ===
+4 Form Fitting 5 Classy 6 Plain 7 Cute 8 Well-Worn 9 Fortified 10 Super 11 Sexy 12 Ugly 13 Cool 14 Passé 15 Slutty 16 Conservative
+ Bonus
+ All SP gained during Battle and Level Up is Doubled
+.
+ Penalty
+ SP cannot be gained during Battle and Level Up
+.
+ 
+ Aesthetic Weight
+ The thickness and shape of Clothing can make quite the difference in its Aesthetic Weight
+. They will Roll a 10 Sided Dice to Determine the Max Amount of Total CD they must be careful not to cross.
+ 
+ Total CD 1 50 2 100 3 150 === PAGE 95 ===
+4 200 5 250 6 300 7 350 8 400 9 450 10 500
+ Bonus
+ Their Max Total SP is Doubled
+.
+ Penalty
+ Their Max Total SP is Halved (
+Rounded Down
+).
+ 
+ 一
+一
+一
+ Habitual Defense
+ Armor is more than something you wear to protect yourself, it is a part of your very identity. The combined Weight of All Equipped Armor Pieces are Quartered (
+Rounded Down
+) and Damage Negation for Armor is Increased depending on how risky they are dressed.
+ Max Total Armor Pieces CD
+ 
+ DN Multiplier 420+ x1 210~419 x2 105~209 x3 1~104
+ x4
+ The Multiplier is further Increased by +1 per each of the following Body Parts left unprotected. === PAGE 96 === ★ Chest ★ Stomach ★ Genitalia ★ Ass
+ Because of how reliant they are on their Armor protecting them, this leaves them quite vulnerable when it is Destroyed
+. Wearing Destroyed Armor Pieces will Double the Direct Damage the Body Part it is Equipped to will receive and ensure Any Actions that can inflict Status Effects will be Guaranteed unless they are Immune
+.
+ 一
+一
+一
+ Transformative Mech Suit
+ Requires Cybernetics
+. Prevents Armor Pieces from being Equipped.
+ The Character has had their whole body completely modified, enhancing their capabilities and allowing them to transform into a miniature Mech. The Mech has Two Modes
+, each with their own benefits and downsides. Characters can have a different Clothing for each Mode
+. The Character can Switch between the Two Modes for 1 AP
+. Cannot Transform while being Bound or during Penetration
+.
+ Compact Mode
+ In this Mode, they will gain the following:
+ ★ +10 to All Offensive and Certain Reactionary Rolls (
+Evasion / Escape / Struggle
+) ★ +10 Base Physical Damage ★ Double Weight Capacity
+. ★ Multiply Spell Damage by 1.5 (
+Rounded Down
+)
+.
+ They will be capable of Integrating Items to Non-Cybernetic Body Parts
+, but these Integrated Items can only be used in Full Mech Mode
+. Their Weight will remain at Zero while in Combat Mode
+.
+ Although they are enhanced substantially in this Mode, All Traits they possess are Disabled
+. Traits from Enhanced Items can still be used.
+ Full Mech Mode
+ In this Mode, they will gain the following:
+ === PAGE 97 ===
+★ +20 to All Offensive Rolls and Certain Reactionary Rolls (
+Escape / Struggle
+) ★ -10 Evasion
+ ★ +20 Base Physical Damage ★ Double Spell Damage ★ Triple Weight Capacity
+. ★ Only Grapple Rolls from the following can Bind them:
+ ○ Tentacles ○ Steel Chains
+ ○ Glacialis: Corrupted
+ ○ Sticky Goop
+ 
+ C.O.C.B.L.O.C (
+Calculating Onboard Computer Barrier Logic Operator Chip)
+ Requires Mana Barrier
+ While in Full Mech Mode
+, the Character will have access to an advanced AI that can assist with regulating their Mana Barrier
+. Named Calculating Onboard Computer Barrier Logic Operator Chip or C.O.C.B.L.O.C
+, this AI has Three Different Modes it can be Toggled to. The Character can Switch between the Three Modes for 1 AP
+.
+ Manual
+ Users will take full control of employing their Mana Barrier
+. No changes to how Mana Barrier is used.
+ Semi-Manual
+ AI will intervene to strengthen Mana Barrier against Any Offensive Roll that manages to break through. All Failed Barrier Rolls will protect the Character in exchange for Additional 100 Mana
+.
+ Auto
+ AI will employ Mana Barrier on its own accord. Evasion is Disabled in exchange for Automatically blocking All Offensive Rolls. Cost for Mana Barrier will Equate to the Opponent Roll Number plus an Additional 25 Mana
+.
+ Mana Battery Limit
+ Full Mech does not draw Mana from the Character, but from its own Internal Battery
+. Using Any Mana while in Full Mech can quickly deplete its Limited Reserves
+. The Max Total is === PAGE 98 ===
+Determined by the Weight of the Mana Battery. The Heavier the Battery, the Greater the Mana it can hold.
+ Weight Mana Feathery 0 500 Light 1 1000 Medium 2 2000 Heavy 4 3000 Cumbersome 8 4000 Leaden 16 5000
+ Traits they possess are Enabled in this Mode. Every Roll and Change in Position made while in this Mode will Cost 10 Mana
+.
+ Once its Mana has been reduced to Zero
+, Full Mech Mode will shutdown and be Disabled
+. The Internal Battery can be Recharged with the following:
+ ● Resting ● Mana Barrier: Elemental Absorption ● Incendium: Pure ● Mana Drip ● Magic Devour ● Life Devour
+ A Character with Gemstone Host or Battery Bitch can be used to power Full Mech Mode
+. If the Character has access to either and has chosen a Mana Battery
+, they can switch between the two power sources at any time for 1 AP
+. The Mana from a Gemstone Host will be drawn from the Special Gemstone itself.
+ MM Bonuses from Level Up can be used to increase their Mana Battery Limit
+.
+ Power Source
+ Select One Elemental to be used to power the Mana Battery for Full Mech Mode
+. Each Elemental has its own Benefits
+.
+ Benefits
+ === PAGE 99 ===
+Fulgur
+ Costs for Magnokinesis & Telepathy are Halved (
+Rounded Down
+). Incendium
+ Costs for Erokinesis & Transmutation are Halved (
+Rounded Down
+). Glacialis
+ Costs for Mana Barrier & Chronokinesis are Halved (
+Rounded Down
+). Terra Costs for Gyrokinesis & Polymorphism are Halved (
+Rounded Down
+). Ventus Costs for Motokinesis & Tychokinesis are Halved (
+Rounded Down
+). Nympha Costs for Vitakinesis & Hemokinesis are Halved (
+Rounded Down
+). Sacratus
+ Costs for Spatiokinesis & Lactokinesis are Halved (
+Rounded Down
+). Malignus
+ Costs for Umbrakinesis & Hallucikinesis are Halved (
+Rounded Down
+).
+ Selecting an Elemental to serve as a Power Source will not reduce the Total Amount of Traits the Character can have nor will it allow the Character to use it in Battle.
+ Enables Characters with the following to use Spells
+, Barriers (
+Mana and Chastity
+), remove Curses and Any Traits or Characteristics that require Mana while in Full Mech Mode
+.
+ ● Mundane ● One Spell Pony ● Chosen Discipline ● Dedicated Warrior
+ 
+ Reactive Armor Plating
+ Full Mech Mode not only increases their Offensive output, but their Defenses as well. Damage inflicted on them can be Negated with a Dice Roll
+. The Size of the Dice is Determined by the Amount of Cybernetics they possess.
+ Number of Cybernetics x 5 = Damage Negation Dice
+ This defense can be increased further by Integrating Armor Pieces into themselves. Their protection will only be Enabled in Full Mech Mode
+, enhancing defenses by combining the Damage Negation Dice of the Armor Pieces with the one gained from their Reactive Armor Plating and allowing it to Negate Armor Piercing Blow
+.
+ Weight of Armor Pieces will only affect them in Full Mech Mode
+. Power Armor Pieces cannot be Integrated
+.
+ === PAGE 100 === Increased Size
+ Entering Full Mech Mode will increase their size. The following Height Characteristics are Disabled:
+ ● Mini ● Shorty ● Petite ● Side Step ● Lost In The Crowd ● Ankle Bitter
+ If desired, a new Height can be chosen for whenever they enter Full Mech Mode
+. It must be bigger than their previous Height
+. Their Height cannot be reduced or increased by any other means as long as they are in Full Mech Mode
+. Characters who have been Converted into a Perverse Palladium or Sentient Sex Doll will be unable to change their Height with Full Mech Mode
+.
+ The following Height Characteristics will have their Roll Bonuses and Penalties increased.
+ ● Lanky ● Statuesque ● Giant ● Unneeded Aggression ● Intimidation
+ HP Increase
+ HP Decrease Upon Full Mech Ending (
+Rounded Up
+) Height Characteristic Bonus & Penalty Increase
+ x2 ÷2 x2
+ 
+ Incompatible with Power Armor.
+ 
+ 一
+一
+一
+ Inked
+ Corruption Points Earned: +2 Per Tattoo === PAGE 101 === Special Tattoos can be etched into their Body, boosting Any One Offensive or Reactionary Roll at the cost of heightening All Sensitivity Rolls by 2
+. Each Tattoo gives +2
+. Only One Tattoo per Body Part
+.
+ Head Shoulders Upper Arm Lower Arm Chest Breast Stomach Pussy Cock Balls Ass Hips Upper Leg Lower Leg
+ 
+ 一
+一
+一
+ Righteous
+ Characters can intentionally Sacrifice parts of their very being to Brand themselves with Blessings
+, gaining their Effects in Battle as Traits without the need to spend TP
+. Each Blessing gained in this manner will incur a -2 Penalty to All Offensive and Reactionary Rolls (
+Except Sensitivity
+)
+.
+ Multiple Blessings can be Branded at once. Both the Trait and Blessing itself will be Disabled if the Body Part it is Branded on has 0 HP
+.
+ Incompatible with Perfect Miasma Control
+.
+ === PAGE 102 ===
+一
+一
+一
+ Tainted
+ Characters can intentionally Brand themselves with Curses
+, gaining their Effects in Battle as Traits without the need to spend TP
+. Each Curse is Branded on their Body Parts
+, allowing them to use the Associated Trait and earn +2 Curse
+. All Branded Curses are Permanent and have a Strength of 50
+ Multiple Curses can be Branded at once. Both the Trait and Curse Bonus is Disabled if the Body Part it is Branded on has 0 HP
+.
+ Incompatible with Miasma Immunity
+.
+ 一
+一
+一
+ Tool Conversion
+ Corruption Points Earned: +60
+ By altering the body of the Opponent, Characters can transform captured Opponents into powerful living Tools to strengthen themselves with. Opponents who have been converted into a Tool will have All Offensive Rolls, Barrier Rolls, and Escape Rolls Disabled and be given a different set of abilities depending on what Form they are given.
+ There are Three Conversion Methods that can be used to transform an Opponent into a Tool; Parasitization
+, Objectification
+, and Robotification
+. Only One Method can be Chosen
+. Each Method has Six Stages
+. With each Stage, the Opponent will be subjected to a Penalty
+. The Penalties from Lower Stages will persist as the Opponent advances. These Penalties are Removed once they either become Successfully Converted into a Tool or the Opponent moves to a Lower Stage
+. Opponents cannot be afflicted with multiple different Methods. Once Conversation has been started by one, the Opponent becomes Immune to the remaining two.
+ Characters with Incomplete Conversions can Remove the Effects by Resting
+. A Successful Short Rest will Lower them by One Stage
+. If done on Stage 1
+, this will Cancel the Conversion
+. A Long Rest will Completely Remove the Conversion
+.
+ Those who have undergone a Successful Conversion and became a Tool are not as lucky. All changes to their Body due to Conversion into a Tool cannot be reversed or removed unless they regain their Original Form
+. What they need to accomplish in order to regain their Original Form will depend on which Method was used to Convert them. These cures can be used during an Incomplete Conversion as well.
+ === PAGE 103 ===
+ Parasitization
+ Methodology
+ Through the exchange of Sexual Fluids
+, the Character can implant Opponents with a tiny swarm of Parasites that can weaken and transform them into a Tool
+. There a Multiple Ways this can be accomplished:
+ ★ Ejaculation within Any Orifice
+. ★ Having their Pussy Juices swallowed when making a Lewd Roll against Oral during an Orgasm
+. ★ Orgasming while having a Cock or Tentacle inside their Pussy
+. ★ Consumption of their Milk
+.
+ Each time the Opponent exchanges sexual fluids with them they will advance by One Stage
+.
+ Stage Stage Penalty 1 Damage and Mana Loss from Sensitivity Rolls are Doubled. 2
+ All Physical and Spell Damage is reduced by Halve (
+Rounded Down
+).
+ 3
+ Evasion, Escape, and Struggle Rolls must be done with a 10 Sided Dice
+. 4 All Offensive Rolls must be done with a 10 Sided Dice
+. 5 AP is reduced to 1
+. 6 Converted into Tool
+.
+ Tool Form Removal
+ Heat
+ Cost: 2 AP | Requires Incendium to Perform.
+ By increasing the temperature within the Body
+, it is possible to create an environment hostile enough to kill the Parasites hosted inside. Careful === PAGE 104 ===
+manipulation of Incendium is required to purge the Parasites without harming the Host. This can be done Once per Turn with a Special 100 Sided Dice
+.
+ Roll too low and the Parasites will survive. Rolling too high will kill the Parasites but will inflict Damage to their Main Body Equivalent to Halve (
+Rounded Down
+) their Max Main Body HP
+. The Host will not take Damage if they have either Immunity or Absorption against Incendium
+.
+ 
+ Effect 1 ~ 40 Parasites Survive. 41 ~ 60 Parasites Purged. 61 ~ 100 Parasites Purged. Damage Inflicted on Main Body.
+ Medication
+ Requires Apothecary to Create.
+ A dose of Ivermectin can be used to help rid themselves of Parasites
+.
+ Alternatively, those skilled in the art of Concoctions can formulate a potent solution to purge the Host of any Parasites
+. Unlike a normal Concoction, this one is specialized in only one thing; ridding Parasites. As such, it cannot be given any other Effect.
+ Creating the Anti-Parasite Concoction requires collecting the Sexual Fluids of the Host by having the Host Orgasm
+. Both Semen and Pussy Juices can be used as material. The Anti-Parasite Concoction can only be made with fresh Sexual Fluids
+. As such, the Anti-Parasite Concoction must be crafted immediately after the Host has Orgasmed
+.
+ Regardless of which is used, neither will completely cure them. They will instead be reverted back to Stage 4 Parasitization
+. During this recovery period, Parasitization cannot advance up Stages until they are back to normal.
+ Taking a dose of Ivermectin or Anti-Parasite Concoction during an Incomplete Conversion will drop them by Two Stages
+.
+ 
+ === PAGE 105 ===
+Sanitize
+ Cost: 1 AP | Requires Any Sanitization Trait to Perform.
+ Use Blessed Magic to properly flush out all Parasites from the Host. It’s best to apply this treatment when the Host has an empty stomach. If the Host has eaten any Consumables or Concoctions and has not taken a Rest
+, they will experience extreme nausea and dizziness. This will last for 5 Turns
+, Halving (
+Rounded Down
+) All Rolls
+.
+ Characters vulnerable to Damage from Sanitization Traits will always be hit with a wave of dizziness, regardless of when they ate.
+ 
+ Objectification
+ Methodology
+ With clever manipulation of Miasma
+, the Character can slowly reduce the Opponent into a puppet incapable of any agency with each Successful Curse Roll
+.
+ Stage Stage Penalty 1 AP Cost for Movement is Doubled. 2
+ AP Cost for Offensive Rolls is Doubled.
+ 3
+ Must Spend 1 AP to use a Trait. 4 Cost 1 AP to make Evasion and Escape Rolls. 5 Cost 1 AP to make Struggle and Resistance Rolls. 6 Converted into Tool
+.
+ Tool Form Removal
+ Light
+ Cost: 2 AP | Requires Sacratus to Perform.
+ === PAGE 106 ===
+By bathing themselves in purifying light, it is possible to wash away the Miasma that has transformed them. Those with Positive Corruption will experience an unpleasant burning sensation and take Damage to All Body Parts
+. The Amount of Damage is Directly Equivalent to the Amount of Positive Corruption they have.
+ 
+ Exonerate
+ Requires Exonerate to Perform.
+ Just simply Cast Exonerate to remove the Miasma clinging onto their Body and Soul.
+ 
+ Form Transfer
+ Cost: 1 AP | Requires Malignus to Perform.
+ Make it someone else’s problem. Pick a Target and begin the transfer process, Removing their status as a Tool from them and inflicting it on the Target. This process takes a bit of concentration and time to complete. The Character initiating the transfer must last 1 Turn without taking Damage
+.
+ 
+ Robotification
+ Methodology
+ Using the power of Nanomachines
+, a Character can wrest control of their body away from their Opponent. These Nanomachines can be injected with Any Physical Attack
+, Lewd
+, or Violate Roll
+. Once inside, they will begin devouring their Mana to power themselves and modify them into a Tool
+.
+ Stage Stage Penalty 1 ~ 5 +20% Decrease (
+Rounded Down
+) in Max Total of MM and MR per Stage.
+ 6 Converted into Tool
+.
+ === PAGE 107 ===
+Characters with Dedicated Warrior or Mundane are Immune
+. Likewise, Characters with 0 or Negative MR are Immune
+.
+ 
+ Tool Form Removal
+ Electricity
+ Cost: 2 AP | Requires Fulgur to Perform.
+ Zap! Overload the Nanomachines with electrons. There is a chance the Tool cannot withstand the shocks running through their insides, inflicting Paralyzed on them and dropping their Head HP to Zero
+. The one administering the shocks will Roll a Special 100 Sided Dice while the Tool on the receiving end makes a Struggle Roll
+. As long as the Struggle Roll is Equal or Greater than the Special Roll they will suffer no negative consequences. Even if they Fail the Roll, their Tool Form will still be Removed
+.
+ No Rolls are needed if they have either Immunity or Absorption against Fulgur
+.
+ 
+ Degaussing
+ Requires Polarity Charge to Perform.
+ Disrupt the systems upkeeping the functions of the Nanomachines
+. A Charge must be placed onto the Tool and allowed to Remain for 3 Consecutive Turns without being Removed
+.
+ 
+ Hacking
+ Cost: 1 AP | Requires Any Tech Savvy Trait to Perform
+ Permanently shut down the Nanomachines
+. This will cause the Tool to Temporarily Shut Down as well, preventing them from making Any Actions for 1 Turn
+.
+ 
+ Tool Forms
+ === PAGE 108 ===
+There are Seven Different Tool Forms an Opponent can be converted into; Healslut
+, War Trophy
+, Perverse Palladium
+, Seedbed
+, Sentient Sex Doll , Battery Bitch
+, and Willing Tool
+. What Form they can be Converted to depends on what Method was used. Up to Two Forms can be used at Once as long as Both Forms can be achieved with the Same Method
+.
+ 
+ Healslut
+ Obtainable with Parasitization / Objectification
+ Anybody who forces them to make a Sensitivity Roll will be rewarded with HP and Mana
+. The Amount depends on the Sexual Damage and Mana Loss from their Sensitivity Roll
+.
+ Sexual Damage & Mana Loss x 10 = HP & Mana Restored
+ 
+ HP and Mana Gained is Doubled if the Healslut has Lewd Healing
+.
+ War Trophy
+ Obtainable with Objectification / Robotification
+ By touching them in the right places, Characters can force a War Trophy to Cast Spells against their will. The Spell Tier for what can be Cast is Determined by their Sensitivity Roll Result
+.
+ 
+ Spell Tier SEN Result | 1~20 Minor SEN Result | 21~40 Moderate SEN Result | 41~60 Major SEN Result | 61~80 Monumental SEN Result | 81~100 Magnificent
+ The Character molesting them can freely choose what Spell is used as long as it matches or is lower than the Spell Tier chosen and their War Trophy is capable of Casting. Rolls for Spells are done by the Character.
+ 
+ Perverse Palladium === PAGE 109 === Obtainable with Robotification / Parasitization
+ Characters can shamelessly use the Body of a Perverse Palladium as a means of protecting themselves. The Body of a Perverse Palladium is surprisingly versatile, changing its size to best serve whoever has Equipped them.
+ There are Two Different Perverse Palladium Forms they can become. Each one will Disable Any Height Characteristics they have and transform them into an Unique Item
+. Their Weight is Determined by whether the Perverse Palladium has Feather or Lead Weight
+.
+ 
+ Weight Feather 0 Lead 16 Neither 8
+ 
+ As its purpose is to sacrifice its own wellbeing to protect its Owner, a Perverse Palladium has a durable Body. Both forms can Negate Damage
+. The Amount Negated is Determined by a Dice
+. Below is the Formula:
+ Max HP ÷ 5 = Damage Negation Dice Size (
+Rounded Down
+)
+ While Equipped, Evasion is Disabled
+.
+ Victim Shield
+ Weight: Varies | HP: Varies | Held
+ Against Any Offensive Roll
+, the Character will be capable of making An Additional Roll for their Shield
+. This Shield Roll will always be done with a 100 Sided Dice and is classified as a Reactionary Roll
+. Succeeding this Roll will allow them to use their Shield to block the incoming Offensive Roll
+.
+ The Limb the Shield is Equipped to will receive a Quarter (
+Rounded Down
+) of the Damage that had been inflicted on the Shield
+. For Arms
+, If they have Any Lower Arm Armor Pieces Equipped, the Damage will be absorbed by them. This Damage === PAGE 110 ===
+will not force the Character to Drop their Shield. They will only Drop their Shield if the HP of their Limb is Reduced to Zero
+.
+ Any Limb Equipped with a Shield cannot be used to perform Offensive Rolls
+.
+ Rune Trap
+, and Devious Trap can Bypass Shields. Fulgur can Bypass its Damage Negation
+, doing Full Damage to both the Shield and Limb its Equipped to
+.
+ Because of the unorthodox shape of a Victim Shield
+, there are a few noticeable differences between it and a more traditional Shield.
+ ★ The Victim Shield cannot be used once it is Defeated
+. ★ All Physical and Spell Damage blocked or directed at the Victim Shield will always Target its Main Body
+. ★ The Character Equipped with the Victim Shield can dictate what Body Parts are Targeted when blocking Lewd or Violate Rolls
+. ★ It cannot be Integrated
+.
+ Living Armor
+ Weight: Varies | HP: Varies | Wearable
+ Living Armor can be worn while Nude, over Clothing, or even over more traditional Armor to act as an extra layer of protection. It can only prevent Offensive Rolls from Targeting the Main Body of the Character who has it Equipped
+, but unlike traditional Armor, the Main Body will not receive Any Damage whatsoever whenever Living Armor itself is Damaged. Only One Living Armor can be Equipped to the Main Body at one time
+.
+ The protection provided by Living Armor is not perfect. Opponents can circumnavigate this protection by either Targeting the Side or Back of their Main Body
+.
+ Side
+ Requires less maneuvering then aiming for their Back
+, but has a good chance of accidentally hitting the Living Armour instead. Offensive Rolls must be within the Top === PAGE 111 ===
+Forty Percent of their Dice Size to avoid Targeting the Living Armour
+.
+ Back
+ Requires more effort to execute than aiming for their Side
+, but has a much greater chance to Succeed. Offensive Rolls will Cost Double AP and will avoid Targeting the Living Armour as long as they don’t Roll within the Bottom Twenty Percent of their Dice Size
+.
+ 
+ Seedbed
+ Obtainable with Parasitization
+ Her Womb has been remodeled, making it easy to Impregnate her. Any Character who Ejaculates inside her Pussy will immediately Impregnate her, placing her at Impregnation Stage 5 and forcing her to give Birth
+.
+ On her Next Turn
+, she will attempt to give Birth. The Opponent, if she chooses, can make a Struggle Roll to delay the Birth. Challenging Rolls require a Roll Strength of 50 or Greater
+. This can be done Once per Turn
+.
+ After succeeding the initial Struggle Roll, all following Rolls on each Turn will add a - 10 Modifier until the Opponent can no longer hold back. This Penalty is Cumulative
+. All Penalties will be removed upon giving birth, but they will suffer both Birthing Effects and Ahegao
+. The baby will be a twisted abomination of either the Opponent or the Character that implanted her.
+ This Copy can be played by either the Players or the GM. Its stats will be nearly identical to a Lowly Enemy with a few differences:
+ ★ 1 HP for All Body Parts
+.
+ ★ Only Bestial
+, Fantastical
+, Tentacle
+, and Idios Kosmos Characteristics possessed by their parents can be choosen. ★ No Traits
+.
+ 
+ Sentient Sex Doll
+ Obtainable with Objectification
+ Initiated By Lewd or Violate Roll === PAGE 112 === The Opponent will have their body shrunk, changing their Height to Mini and giving them the Super Mini Secondary. Any Height Secondary that Requires Lanky
+, Statuesque
+, or Giant will be Disabled
+. Once the transformation is complete, they will become an Unique Item
+. It will be impossible to change their Height as long as they are in this Form
+.
+ There are Two Different Sentient Sex Doll Forms they can become. Regardless of which form they take, they can be used with a Lewd Roll
+. This will cause the Sex Doll to make Sensitivity Rolls depending on what Body Part is being used to pleasure others with.
+ A Bonus to Lewd is gained when using them. This Bonus is Determined by their PP
+.
+ PP ÷ 4 = Lewd Bonus (
+Rounded Down
+)
+ Stretchable Onahole
+ Weight: Light | HP: Varies | Held
+ A Former Person designed to pleasure Cocks and Tentacles
+. Their Form is quite elastic and can take Any Size no matter how big. Penetration of All Holes can reach Stage 6
+. Violate Rolls made with the Stretchable Onahole will cause it to make Sensitivity Rolls depending on what Body Part is being used.
+ Their Body, despite their miniature stature, is very accommodating to guests who enter them. Struggle Rolls against Violate are Disabled
+.
+ 
+ Bad Dildo
+ Weight: Light | HP: Varies | Held | Requires Character To Have A Cock
+ A Former Person designed to pleasure Holes. Their Cock compared to their Body is dispositionally large, its size changed to Behemoth
+. Violate Rolls made with the Bad Dildo will cause it to make Cock Sensitivity Rolls
+.
+ === PAGE 113 ===
+If the Character does not have a Cock, they will be forced to have one, giving them a Main Cock Characteristic and either have All Pussy Characteristics Disabled or the Dual Set Secondary.
+ Their Cock, despite its massive presence, can be easily engulfed. Struggle Rolls against Violate are Disabled
+.
+ 
+ Battery Bitch
+ Obtainable with Robotification
+ This Form transforms them into an amazing Power Source for Any Character with the following:
+ ● Metallic Frame ● Cybernetics ● Power Armor ● Transformative Mech Suit ● Refined Automatonic Pacification Equipment (R.A.P.E)
+ Characters can feed off their Mana to power their tech instead of using their Mana or Limited Mana Battery by reaching Stage 5 Penetration
+. Additionally, every Offensive Roll or Spell that requires the spending of Mana will force the Battery Bitch to make a Non-Erotic Sensitivity Roll
+. The Size is Determined by the Spell Tier.
+ 
+ Sensitivity Roll Dice Size Non-Spell Mana Cost 10 Minor 25 Moderate 50 Major 75 Monumental 100
+ Reaching Stage 5 Penetration will allow the Character to freely Change Positions with the Opponent attached to their body and will not release them from Penetration until Defeated.
+ Willing Tool
+ === PAGE 114 ===
+Obtainable with Parasitization / Objectification / Robotification
+ A Special Form only obtainable by Heroines who have been converted by Heroine Fallen
+, turned into a Tool by a Character with Possessive
+, or Any Character with Support Slut
+. They retain their autonomy, allowing them to make Rolls while also being capable of having fellow Allies use them as a Tool
+.
+ Because of their autonomy, there are differences in how Certain Forms behave.
+ Differences Healslut All Near Allies receive Healing regardless if they have touched them. War Trophy Spells triggered by Sensitivity Rolls can be chosen and Rolled by them.
+ Perverse Palladium Evasion Rolls are Enabled while Equipped. This will allow both themselves and the one who they are Equipped to to Evade if either Roll is successful. Seedbed Can give Birth whenever they want when Impregnated and will not suffer Any Birthing Effects or Ahegao
+.
+ Sentient Sex Doll
+ Struggle Rolls against Violate are no longer Disabled. Additionally, Sensitivity Damage inflicted on them during Penetration will also affect the Character who caused it.
+ Battery Bitch They can use their own Mana as a Power Source if they have Power Armor or Transformative Mech Suit
+.
+ 
+ 一
+一
+一
+ 
+ Minion Recruitment
+ Having numbers on your side can make a world of difference. A Character can Summon an Enemy into Battle. Unlike regular Enemies, those who are Summoned are far more limited and their Category is Determined by the Amount of Action Points Spent
+. The Max HP and MM of the Minion can be increased by spending either HP or Mana
+. The increase can only be applied to either HP or MM
+.
+ HP ÷ 20 = Minion Multiplier For Either HP Or MM
+ Mana ÷ 100 = Minion Multiplier For Either HP Or MM
+ === PAGE 115 === Action Cost To Summon Max HP Max MM Max Number of Traits Lowly 1 10 50 1 Monstrous 2 20 100 2 Devil 3 30 150 3 Fiend 4 40 200 4 Lord 5 50 250 5
+ All Summoned Minions Appear Near the Character who called for it.
+ 一
+一
+一
+ Otherworldly Entity
+ The Character can temporarily call forth a being from beyond their world to smite Opponents. When Summoned
+, it will appear Near them and will remain within the Material World for a Limited Amount of Turns
+. Their power is tremendous and is capable of the following:
+ ★ All Rolls are done with a 200 Sided Dice
+. ★ Infinite HP
+. ★ Infinite Mana
+. ★ Any Spell Tier can be Cast
+. ★ Can freely pick whether to inflict Physical or Spell Damage
+. Both inflict True Damage
+.
+ Entities can possess Any Number of Body Parts
+. Only the Base Usage for a Body Part will be accounted for however.
+ 
+ Beware
+; wielding such incredible power has dire consequences. While the Entity is Summoned
+, the Character will suffer the following Penalties
+:
+ ★ All Offensive and Reactionary Rolls
+, except Sensitivity
+, are Halved (
+Rounded Down
+). ★ All Damage Dealt is Halved (
+Rounded Down
+). ★ Max Total AP is Halved (
+Rounded Down
+).
+ Summoning Costs All AP to Activate. An Entity can only be Summoned a Limited Amount of Times
+. Once the Character has reached their Summon Limi
+t, they must have a Successful Short Rest or Long Rest to regain their ability to Summon
+.
+ === PAGE 116 ===
+The Entity can be Dismissed early, but this will make the Character lose out on any of its Unused Turns
+.
+ Entity Stats
+ The Max Number of AP, Turn Limit, Summon Limit, Physical Damage, Spell Damage, and Traits the Entity has is Determined by the Stats of the Summoner
+.
+ AP Turn Limit Summon Limit Max Total AP ÷ 2 (Rounded Down
+)
+ Max Total SP ÷ 10 (Rounded Down
+) Number of Soul Characteristics
+ Traits Physical Damage Spell Damage TP ÷ 2 (Rounded Down
+)
+ Max Total HP ÷ 10 (
+Rounded Down
+) Max Total MM ÷ 50 (
+Rounded Down
+)
+ Every Entity Summoned will have its own Set of Traits it can utilize in Battle
+. Traits can be freely changed each time an Entity is Summoned
+. All Entities are, however, incompatible with the following Traits:
+ ★ Sensitivity ★ Style ★ Vehement
+ 
+ 一
+一
+一
+ Faithful Companion
+ Heroine, Villain, & Distinguished Only
+ The Character isn’t alone! Accompanying them is a loyal Ally that will stay by their side through thick and thin. Their Companion will use their own Character Sheet
+:
+ 
+ 
+ ==================== ==[ COMBAT ]== ==================== Lv: 1 EP:
+ === PAGE 117 ===
+Health Points [HP] Main Body: X/X Body Part: X/X
+ Mana [MP] : 250 / 250
+ Mana Recover : +5 per Post
+ WC:
+ Actions: 1
+ Offensive Roll Modifiers Attack [ATT] : +0 Grapple [GRA] : +0 Lewd [LEW] : +0 Curse [CUR] : +0 Violate [VIO] : +0
+ Reactionary Roll Modifiers Evasion [EVA] : +0 Escape [ESC] : +0 Struggle [STR] : +0 Resistance [RES] : +0
+ Damage Modifiers Spell : Physical :
+ ==================== ==[ PLEASURE ]== ==================== Meter : 0
+ ==================== ==[ PENETRATION ]== ====================
+ Oral : Stage 0 Ass : Stage 0 Pussy : Stage 0 Cock : Stage 0
+ ==================== ==[ PASSIVE BONUSES/PENALTIES ]== === PAGE 118 ===
+====================
+ List all Bonuses / Penalties gained from Characteristics and Traits.
+ ==================== ==[ TEMPORARY BONUSES/PENALTIES ]== ====================
+ List all Bonuses / Penalties gained during Battle.
+ ==================== ==[ CHARACTERISTICS ]== ====================
+ List and number each Characteristic.
+ ==================== ==[ TRAITS ]== ====================
+ List and number each Trait.
+ ==================== ==[ OTHER ]== ====================
+ 
+ All Offensive
+, Evasion
+, Escape
+, Struggle
+, and Resistance Rolls are done with a 100 Sided Dice
+. All Companions have the following Default Stats:
+ ● 25 HP ● 250 MP ● 5 MR ● 2 Base Physical Damage ● 1 AP ● 1 Trait
+ Companions can be Leveled up with EP in the same way as a Heroine or Villain. All EP must be split between the Character and their Companion. This will Restore their Mana and HP to Full. Every Level Up will grant them the option to choose Two of Five Permanent Upgrades; Health Points (HP)
+, Mana Meter (MM), Mana Recovery (MR), Base Physical Damage, Action Point (AP), and Trait. Two of the Same Upgrade can be chosen. === PAGE 119 ===
+ Upgrade HP +25 Max Health
+ MM +250 Max Mana Meter MR +5 Mana Every Turn Base Physical Damage +2 AP +1 Trait +1
+ They are Incompatible with the following Traits:
+ ● All Sensitivity Traits
+ ● All Style Traits ● All Curse Traits
+ All Traits that require a Specific Stage of Corruption can be used.
+ Their Companion will be Defeated and unable to participate in the Battle if their Main Body HP is Depleted
+. Their HP will be Fully Restored after the Battle has Ended.
+ Non-Human is the only Body Characteristics that can be given.
+ Most Soul Characteristics can be given. The exceptions are the following:
+ ● Idios Kosmos ○ Prodigious Spellslinger ○ Miasma Immunity ○ Perfect Miasma Control ○ Magical Girl Transformation ○ Silver Heart ○ Tarnished Heart ○ Special ○ Early Sacrifice Exchange
+ ● Koinos Kosmos ○ Inked ○ Tainted === PAGE 120 ===
+○ Tool Conversion ○ Minion Recruitment ○ Otherworldly Entity ○ Faithful Companion ○ Hard Worker
+ 一
+一
+一
+ Hard Worker
+ The Character is naturally less talented and skilled than their peers.
+ Heroine / Villain / Distinguished
+ Default of 1 TP and will gain TP at Half As Fast
+. They will start off earning Traits Every 4 Levels instead of Every 2 Levels
+.
+ Reward Double EP when Defeated
+.
+ Enemy
+ The Amount of Traits they can possess for their Category is Halved (
+Rounded Down
+). Reward Double EP when Defeated or Killed
+.
+ However, being born with such lacking potential has led to a life where they continuously push to surpass the limitations placed on them. Because of this, All Offensive
+, Evasion
+, Barrier (
+Mana & Chastity
+), Shield
+, and Resistance Rolls are Doubled
+.
+ 
+ Incompatible with Master of None
+, Master of One
+, and Special
+.
+ 一
+一
+一
+ Master of One
+ This Character has extensively trained themselves to use a perfected form of One Offensive
+, Evasion
+, Barrier (
+Mana & Chastity
+), Shield
+, or Resistance Roll at the expense of the Remaining Rolls
+. The Chosen Roll will always have a Static Strength of 100 unless Disabled
+. All the Remaining Rolls will, however, be Halved (
+Rounded Down
+) in exchange.
+ Incompatible with the following:
+ === PAGE 121 ===
+● Master of None ● Reserved Spirit ● Reckless Drive
+ ● Special ● Hard Worker
+ 一
+一
+一
+ Early Sacrifice Exchange
+ Heroine, Villain, & Distinguished Only
+ The Character can choose to use Sacrifice Exchange before the game begins. Only One Exchange can be chosen
+.
+ Incompatible with Multi-Tailed: Immediate and Multi-Armed
+.
+ 一
+一
+一
+ Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation
+ Through experimentation and gathering esoteric knowledge, they can craft their very own unique Custom Spells
+. These can be Original Spells or Modified Existing Spells from Traits
+. Creation is divided into Four Parts; Identity
+, Spell Tier
+, Roll Type
+, and Effect
+. Each Custom Spell will be considered a Magic Trait and thus will be treated as such. Crafting a Custom Spell is the same as selecting a Trait.
+ 
+ Identity
+ Give the Custom Spell a Name and Description
+.
+ 
+ 
+ Spell Tier
+ What Spell Tier any Custom Spell is categorized as is Determined by how many Points are gained when choosing Effects
+. The more Points are gained, the higher the Tier and thus the Mana Cost
+.
+ === PAGE 122 ===
+ Cost: Single Cost: AOE Cost: Omni Point Range Minor 40 120 200 0 ~ 20 Moderate 80 240 400 21 ~ 40 Major 120 360 600 41 ~ 60 Monumental 160 480 800 61 ~ 80 Magnificent 200 600 1000 81 ~ 100
+ 
+ Roll Type
+ Choose Two Roll Types; One Offensive Roll to initiate the Spell and One Reactionary Roll that Opponents will use to Challenge the Spell. For Sustained Spells
+, the Opponent will Roll against the Original Roll Strength of the Spell Once per Turn
+.
+ The Chosen Offensive Roll will follow the standard rules for said Roll with a few differences.
+ Character Offensive Roll
+ Attack
+ No Damage based on Tier. Lewd
+ No changes. Curse
+ No changes. Grapple
+ Must be a Sustained Spell. Opponents can free themselves by Rolling against the Original Spell Roll. Caster can still make Evasion Rolls. Violate Caster can still make Evasion Rolls.
+ Opponent Reactionary Roll
+ Evasion
+ Escape
+ === PAGE 123 ===
+Struggle
+ Resistance
+ 
+ 
+ Effect
+ 
+ Choose what Effects the Spell will have. Each Effect will earn Points, raising the Spell Tier and Mana Cost. The Max Number Points is 100
+.
+ Spell Origin (
+Choose Only One
+)
+ Effect Points Earned Original N/A 0 Modified : Minor Use the effect of an existing Minor Spell. 10 Modified : Moderate Use the effect of an existing Moderate Spell. 20 Modified : Major Use the effect of an existing Major Spell. 30 Modified : Monumental Use the effect of an existing Monumental Spell. 40 Modified: Magnificent Use the effect of an existing Magnificent Spell. 50 Modified : Variable
+ Use the effect of an existing Variable Spell. x2 To All Points Earned
+ Spell Type: Target Range (
+Multiple Can Be Chosen
+)
+ Modified Spells can only choose the Target Ranges they originally had.
+ 
+ Points Earned Single-Target 0 AOE 5 Omni 10
+ Who Can Be Targeted (
+Choose Only One
+) === PAGE 124 ===
+ Points Earned Yourself 0 Allies 5 Yourself & Allies 10 Opponents 15 Anyone 20
+ Note
+: Spells that Target yourself or Allies do not require Rolls.
+ Spell Type: Duration (
+Choose Only One
+)
+ Modified Spells can only choose the Duration they originally had.
+ 
+ Points Earned Immediate 0 Sustained 5
+ Category (
+Choose Only One
+)
+ Effect Points Earned Manakinesis N/A 0 Telepathy Ignore Offensive Penalty for Targeting the Head.
+ 10 Telekinesis Spell is defined as Physical. 5 Magnokinesis Main Stat and Roll Effects are Doubled on Characters with a Charge
+. 5 Chronokinesis Delay Spell Effect on Target for Any Amount of Turns. 5 Spatiokinesis Bypass Armor, Shields, Barrier, and Wall.
+ 10 Tychokinesis Can Reroll Once if Spell Fails Roll. 20 Gyrokinesis The Effects of Lead and Feather Weight are ignored. 5 === PAGE 125 ===
+Motokinesis Can be combined with Any Motokinesis Trait. 20 Hallucikinesis Combat Spell Damage can be set to Zero. 5 Enthrallment Can only be Rolled with Curse, but Mana Cost is Zero.
+ 20 Erokinesis PP Effect is Quadrupled. 10 Acoustikinesis: Audible Is affected by Seductive Whisper
+, Disorientation
+, Silence
+, and Amplify
+. 5 Acoustikinesis: Force Is affected by Defense Shatter
+, Silence
+, and Amplify
+. 5 Hemokinesis Main Stat and Roll Effects are Doubled if Target has Bleed. 10 Vitakinesis Positive Effects from Main Stats and Roll Modifiers become Negative and vice versa for Undead Targets.
+ 10 Sanitization Positive Effects from Main Stats and Roll Modifiers become Negative and vice versa for Demonic Targets. 10 Animakinesis Can only be Cast with Anima
+, but Max HP Cost is Halved (
+Rounded Down
+). 5 Transmutation Can inflict Status Effects on Cybernetic
+, Metallic Frame
+, Avatar
+, and R.A.P.E Targets.
+ 5 Polymorphism Change, Remove, or Give One Humanoid / Non-Human Characteristic. Lasts the Remainder of Battle.
+ 20 Lactokinesis Instead of using Mana, the Caster can substitute the Cost with MJ. 5
+ 
+ Main Stats (
+Multiple Can Be Chosen
+)
+ Effect Points Earned Combat Spell Damage +1 Direct Damage. 1 Restore 20% of Max Total HP. 20 Repair 20% of Max Total CD. 20 Mana Damage 10 Mana. 1 PP +/- 10 1 AP (
+Sustained Only
+) +/- 1
+ 20 === PAGE 126 ===
+WC (
+Sustained Only
+) +/- 2
+ 5 Corruption (
+Sustained Only
+) +/- 1 1
+ Status Effects (
+Multiple Can Be Chosen
+)
+ General
+ Effect Points Earned Immunity (
+Sustained Only
+) Prevent +1 Chosen Status Effect. 5 Cure Remove +1 Chosen Status Effect. 10 Strip Protection (
+Sustained Only
+) Remove Immunity of +1 Chosen Elemental or Special Status Effect. 10 Long Lasting Status Effect lasts until Successful Opponent Roll.
+ Double Points of All Elemental and Special Status Effects Selected.
+ Elemental: Pure
+ Effect Points Earned Mana Burn +20% of Top Dice Roll 10 Paralyzed +20% of Top Dice Roll 20 Frigid +20% of Top Dice Roll 10 Brittle +20% of Top Dice Roll 10 Lightheaded
+ +20% of Top Dice Roll 10 Wet +20% of Top Dice Roll 10 Dazzled +20% of Top Dice Roll 10
+ Elemental: Corruption
+ Effect Points Earned Flushed +20% of Top Dice Roll 10 === PAGE 127 ===
+Ahegao +20% of Top Dice Roll 20 Chilled +20% of Top Dice Roll 10 Petrified +20% of Top Dice Roll 20 Airhead +20% of Top Dice Roll 10 Thirsty +20% of Top Dice Roll 10 Mindbreak +20% of Top Dice Roll 20
+ Special
+ Effect Points Earned Heartache +20% of Bottom Dice Roll of Opponent 20 Stunted
+ +20% of Bottom Dice Roll of Opponent 20 Vulnerable
+ +20% of Bottom Dice Roll of Opponent 20 Weakness
+ +20% of Bottom Dice Roll of Opponent 20
+ Roll Modifiers (
+Multiple Can Be Chosen
+)
+ Note
+: The Turn Duration for Immediate Spells is 1 Turn. Can be Stacked
+.
+ Offensive Roll
+ 
+ Effect Points Earned Attack
+ +/- 1 2 Lewd
+ +/- 1 2 Curse
+ +/- 1 2 Grapple
+ +/- 1 2 Violate +/- 1 2
+ Reactionary Rolls === PAGE 128 ===
+ Effect Points Earned Evasion
+ +/- 1 2 Barrier +/- 1 2 Escape
+ +/- 1 2 Struggle
+ +/- 1 2 Resistance
+ +/- 1 2 Sensitivity
+ +/- 1 2
+ Unique Rolls
+ Effect Points Earned Chastity Barrier +/- 1 2 Shield +/- 1 2 Damage Negation +/- 5 2
+ Incompatible with Magic Null
+.
+ 一
+一
+一
+ The Art of War
+ Becoming a master at combat takes more than learning techniques and skills from those before you. Innovating is key to staying ahead of your Opponents. Using their knowledge of fighting techniques and creativity, they can craft their own Custom Physical
+. Creation is divided into Four Parts; Identity
+, Action Cost
+, Roll Type
+, and Effect
+. Each Custom Physical will be considered a Physical Trait and thus will be treated as such. Crafting a Custom Physical is the same as selecting a Trait.
+ 
+ Identity
+ Give the Custom Physical a Name and Description
+.
+ === PAGE 129 ===
+ 
+ Action Cost
+ How much AP a Custom Physical Costs is Determined by how many Points are gained when choosing Effects
+. The more Points gained, the higher the AP needed.
+ 
+ Point Range 1 AP 0 ~ 24 2 AP 25 ~ 49 3 AP 50 ~ 74 4 AP 75 ~ 100
+ Roll Type
+ Choose Two Roll Types; One Offensive Roll to initiate the Custom Physical and One Reactionary Roll that Opponents will use to Challenge the Custom Physical.
+ The chosen Offensive Roll will follow the standard rules for said Roll.
+ 
+ Offensive Roll (
+Choose Only One
+)
+ Attack
+ Lewd
+ Curse
+ Grapple
+ Violate
+ Reactionary Rolls
+ Evasion
+ === PAGE 130 ===
+Escape
+ Struggle
+ Resistance
+ 
+ 
+ Effect
+ Choose what Effects the Martial Skill will have. Each Effect will earn Points, raising the AP Cost. The Max Number of Points is 100
+.
+ Who Can Be Targeted (
+Choose Only One
+)
+ Points Earned Yourself 0 Allies 5 Yourself & Allies 10 Opponents 15 Anyone 20
+ Note
+: Martial Skills that Target yourself or Allies do not require Rolls.
+ 
+ Method (
+Choose Only One
+)
+ Requirement Effect Points Earned Arms N/A N/A 0 Legs Battle Dancer One Reroll if Roll is within the Bottom 20%
+. 5 Head N/A Double Damage against Head. 5 Voice N/A Is affected by Seductive Whisper
+, Disorientation
+, Defense Shatter
+, Silence
+, and Amplify
+. 10 Ass Weapon of Ass Destruction Effects for Main Stats are Doubled 10 === PAGE 131 ===
+if Target has their Evasion Disabled.
+ Horns Horny Can be combined with Shove or Toss
+. 5 Tail Prehensile Tail / Multi-Tailed Can be used even if dispositioned for only Spells. 10 Tongue Beast Tongue: Extremely Long +1 Sensitivity Roll for Target. 5 Tentacle Non-Human: Tentacle +1 Sensitivity Roll for Target. 5 Wings Wondrous Wings Can change to Any Position for 0 AP after Successful Roll.
+ 20
+ 
+ Category (
+Choose Only One
+)
+ Effect Points Earned Damage All Damage is Doubled. 20 Brutality Points for Status Effects are Halved. 40 Technique Can only be used Once per Turn in exchange for lowering AP Cost by 1. 20 Movement Every Successful Roll will earn +1 AP for Changing Positions on their Next Turn. Only lasts 1 Turn. 20 Deception Can choose to use the Modifiers from a Different Roll instead of the Roll being made.
+ 10 Defense All Effects are Doubled in exchange for only being able to Target themselves. 20 Style Will give SP based on Half (
+Rounded Down
+) their Max as long as the Action doesn’t Fail.
+ 20 Restrain Ignore Offensive Penalties when Targeting Limbs.
+ 10 Sensitivity Anytime the Target is forced to make a Sensitivity Roll, it will always be done with a 100 Sided Dice. 10 Perversion PP Effect is Quadrupled. 10 === PAGE 132 ===
+Item Mastery Can Choose Item Use Effects. 0 Tech Savvy Can only affect Cybernetic Body Parts, Metallic Frame, R.A.P.E, Transformative Mech Suit, and Power Armor in exchange for Doubling Rolls.
+ 5 Survival HP and Mana are Restored by a Quarter (
+Rounded Down
+) based on their Max in exchange for only being able to Target themselves. Cannot perform Any Active Actions during their Turn. Counts as a Successful Short Rest.
+ 60 Roll Bonuses Duration of Roll Modifiers last 2 Turns. 40
+ 
+ Item Use (
+Multiple Can Be Chosen | Item Mastery Only
+)
+ Weapons
+ Effect Points Earned Combo Attack Attack with All Equipped Weapons. The Extra Damage from them are all combined. 20 Guaranteed Status Effect The Status Effect of the Weapon will always be inflicted upon a Successful Roll. Cannot inflict Any Status Effects that the Opponent is Immune to.
+ 40
+ Ammo
+ Effect Points Earned Leading Shot One Additional Roll after a Failed Roll. 20 Unload Use up all Equipped Ammo at once. The Extra Physical Damage of the Ammo used is combined. 40
+ Shield === PAGE 133 ===
+ Effect Points Earned Cautious Their Damage is Halved (
+Rounded Down
+) in exchange for Doubling the Shield Roll on their Current Turn.
+ 10 Turtle Their Offensive Roll is Halved (
+Rounded Down
+) in exchange for Doubling the Shield Damage Negation Roll on their Current Turn. 10
+ Pacification Equipment
+ Effect Points Earned Headwear +40 to Offensive Roll when Targeting the Head. 10 Collars Extra tight. Removing Requires Opponent to make Two Successful Escape Rolls.
+ 20 Gags Can be performed with Lewd. 10 Vibrators Violate Rolls can reach Stage 5 Penetration. 10 Dildos Penetration Stage advancement is Doubled.
+ 20 Onaholes Penetration Stage advancement is Doubled.
+ 20 Ointments Can be Stacked up to Five Times. 20 Restraints Can be performed with Attack. 10 Impact The Sensitivity Roll Modifier from using Lewd on a Covered Body Part is ignored.
+ 10
+ 
+ Main Stats (
+Can Choose Each Multiple Times
+)
+ Effect Points Earned Physical Damage 1 HP & ID. 1 Mana Damage 10 Mana. 1 PP +/- 10 1
+ === PAGE 134 ===
+ Status Effects (
+Multiple Can Be Chosen
+)
+ Physical
+ Effect Points Earned Bleed +20% of Top Dice Roll
+ 10 Concussed +20% of Top Dice Roll 10 Broken +20% of Top Dice Roll 10 Severed +20% of Top Dice Roll 10 Knock Down +20% of Top Dice Roll 20
+ Special
+ Effect Points Earned Heartache +20% of Bottom Dice Roll of Opponent 20 Stunted
+ +20% of Bottom Dice Roll of Opponent 20 Vulnerable
+ +20% of Bottom Dice Roll of Opponent 20 Weakness
+ +20% of Bottom Dice Roll of Opponent 20
+ 
+ Roll Modifiers (
+Can Choose Each Multiple Times
+)
+ Note
+: The Turn Duration is 1 Turn. Can be Stacked
+.
+ Offensive Roll
+ 
+ Effect Points Earned Attack
+ +/- 1 2 Lewd
+ +/- 1 2 Curse
+ +/- 1 2 === PAGE 135 ===
+Grapple
+ +/- 1 2 Violate +/- 1 2
+ Reactionary Rolls
+ Effect Points Earned Evasion
+ +/- 1 2 Barrier +/- 1 2 Escape
+ +/- 1 2 Struggle
+ +/- 1 2 Resistance
+ +/- 1 2 Sensitivity
+ +/- 1 2
+ Unique Rolls
+ Effect Points Earned Shield +/- 1 2 Damage Negation +/- 5 2
+ 一
+一
+一
+ Dramatic Call
+ Add more oomph to spice up Actions or Traits you perform with a powerful Shout
+! Increase their potential by Energizing them with your fiery spirit! Energizing is divided into Three Parts; Chosen Action, Extra Effect, and Technique Name
+!
+ 
+ Chosen Action!
+ === PAGE 136 ===
+Pick what Action or Trait you wish to Energize! Your choices are the following! Multiple can be chosen!
+ Offensive Roll!
+ Attack
+ Lewd
+ Curse
+ Grapple
+ Violate
+ Reactionary Roll!
+ Evasion
+ Escape
+ Struggle
+ Resistance
+ 
+ Unique Rolls!
+ Shield Damage Negation
+ Trait!
+ Magic Physical Curse
+ === PAGE 137 === Energized Rolls Cost an Extra 1 AP
+! An Energized Trait that requires AP to use will not Cost Extra AP! Passive Traits that do not Cost AP, however, will remain dormant until the Character announces them to the world for 1 AP
+! Once they do, they will bestow their powers to the Character for 3 Turns before needing to be renewed! Only One Energized Passive Trait can be active at a time!
+ 
+ Energized Traits are limited to One Specific Trait and said Trait must be used in place of its Non-Energized Version! All Energized Actions can only be used by loudly announcing the Technique Name to the heavens! This is the only way to manifest your burning passion! It also has the unfortunate drawback of Disabling Stealth and Invisibility upon letting loose the fire in your heart!
+ Of course, if your Mouth is currently occupied with something Penetrating it or under the influence of a nefarious Silence Spell, Energized Actions cannot be used! DO NOT LET SUCH A TRAGIC FATE BEFALL YOU! YOUR VOICE MUST BE HEARD! LET IT CARRY ON THE BACKS OF THE WINDS ITSELF!
+ Heroines, Villains and Distinguished can create as many Energized Actions as they want, but only up to Three can be placed on their Call List and used in Battle! The Energized Actions on their Call List can be swapped out whenever they Rest
+! It is not necessary to fill the whole Call List, BUT WHY WOULDN’T YOU!?
+ 
+ The Max for the Call List will be raised by +1 every Three Levels
+!
+ Enemies can also create Energized Actions as well! The Max for their Call List is Determined by their Category!
+ Max Call List Lowly 3 Monstrous 4 Devil 5 Fiend 6 Lord 7
+ Extra Effect!
+ Choose what Extra Effects an Energized Action will have! Each Effect will earn Points! The Max Number Points is 100
+! === PAGE 138 ===
+ Universal (
+Only Affects The Character Being Targeted
+)
+ Main Stats (
+Multiple Can Be Chosen)
+ Effect Points Earned Damage 1 HP & CD. 5 Mana Damage 10 Mana. 5 PP +/- 10 5 AP (
+Lasts 1 Turn
+) +/- 1
+ 75
+ Offensive Roll (
+Multiple Can Be Chosen)
+ 
+ Effect Points Earned Attack
+ +/- 1 10 Lewd
+ +/- 1 10 Curse
+ +/- 1 10 Grapple
+ +/- 1 10 Violate +/- 1 10
+ Reactionary Rolls (
+Multiple Can Be Chosen)
+ Effect Points Earned Evasion
+ +/- 1 10 Barrier +/- 1 10 Escape
+ +/- 1 10 Struggle
+ +/- 1 10 Resistance
+ +/- 1 10 === PAGE 139 ===
+Sensitivity
+ +/- 1 10
+ Unique Rolls (
+Multiple Can Be Chosen)
+ Effect Points Earned Chastity Barrier +/- 1 5 Shield +/- 1 5 Damage Negation +/- 5 5
+ Note
+: The Turn Duration for Rolls is 1 Turn! Can be Stacked
+!
+ Magic (
+Multiple Can Be Chosen)
+ Effect Points Earned Reduced Mana Cost -20% 20 Sunstained Cooldown Reduced -1 Turn 40
+ Physical (
+Effect Can Only Be Chosen Once)
+ Effect Points Earned Pose Spend an Extra AP to strike an awesome pose, Doubling Universal Effects for Trait.
+ 20 Dedicated Allow Character to use the upgraded Dedicated Warrior Version of Trait without the need of the Characteristic.
+ 40
+ Curse (
+Effect Can Only Be Chosen Once)
+ Effect Points Earned No Backlash Effects of the Curse connected to the Trait is Disabled for the Duration its Trait is used. 20 === PAGE 140 ===
+Once More Can be used twice in a row in the Same Turn. 40
+ Technique Name
+!
+ Now is time for the most important part; giving it a kickass name! Make sure to fill your yell full of passion to get the full effect of your improved technique!
+ 

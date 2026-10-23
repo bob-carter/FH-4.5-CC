@@ -1,0 +1,27 @@
+// ======================= GROUP AURAS, SENSITIVITY & PENETRATION HOOKS =======================
+const HEIGHTS=["Mini","Shorty","Petite","Standard","Lanky","Statuesque","Giant"];
+const heightTier=st=>{ const o=st.chars.find(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].g==="Height"&&BYKEY[o.key].s==="Main"); const s=fxFlag(st,"heightShift"); return clamp((o?HEIGHTS.indexOf(BYKEY[o.key].n):3)+(s?s.flags.heightShift|0:0),0,6); };
+const nearOf=st=>TABS.filter(t=>t!==st&&rangeBetween(st,t)==="Near");
+// Near, plus Far when the boost on Trait n raises its range to "Near and Far"
+const reachOf=(st,n)=>TABS.filter(t=>t!==st&&(rangeBetween(st,t)==="Near"||rangeBetween(st,t)==="Far"&&boosted(st,n)));
+const blessingOn=(st,n)=>st.bc.some(o=>BYKEY[o.key]&&BYKEY[o.key].n===n&&!o.dis&&((o.temp??o.str)|0)>0);
+// a character's Resistance Roll against a fixed number (On Your Knees, Heartthrob, Pheromone Attraction, Fatigue…)
+function resCheck(st,need,label){ const sC=computeFor(st); const d=sC.dice.RES||100, r=rnd(d); const t=fl(r*(sC.rolls.RES.factor||1))+(sC.rolls.RES.add|0); const ok=t>=need; st.log.unshift({title:label+": Resistance "+t+" vs "+need,body:ok?"resisted":"failed",turn:st.cur.turn,t:Date.now()}); return ok; }
+
+// ---- extra group modifiers (added to encMods): the records' groupMods
+function auraMods(st){ const d=groupDyn(st); const mem=d.g?d.g.members.map(tabOf).filter(s=>s&&s!==st):[]; return regFire("groupMods",st,d,mem).flat(); }
+
+// ---- checks before acting against / moving / casting (run in doCombatRoll and moveTo): the records' actGate
+// (text = the action is lost or changed, "fatigue" = the Spell fizzles)
+function actGate(key,spell,ts){ return regFirst("actGate",ST,key,spell,ts,rollTargets())||""; }
+
+// ---- start of a character's turn (from End Turn), before the Blessing & Curse band: turnStart orders 0–10
+function auraTurnStart(st,notes){ regFire("turnStart@0-10",st,notes); }
+
+// ---- Sensitivity hooks (doSensRoll reads ST.cur.sensMul / ST.cur.lewdHeal for this roll)
+function sensOrgasm(total){ return regFire("orgasm",ST,total).filter(x=>typeof x==="string").join(" · "); }
+
+// ---- penetration hooks: a hold that can't be released (the held one's records, then the penetrator's)
+function releaseBlocked(t,hole,by){ const A=tabOf(by); return regFirst("releaseBlock",t,hole,A)||(A?regFirst("releaseBlockBy",A,t,hole):"")||""; }
+
+const HOOK_ACT={};

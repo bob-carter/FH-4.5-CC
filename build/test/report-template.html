@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remaining Entries Review</title>
+<style>
+:root{--bg:#e9edf2;--panel:#f6f8fa;--panel2:#fff;--line:#c9d2dd;--text:#1d2733;--muted:#5b6b7d;--chip:#e3e9f0;--accent:#3f6e9e;--hl:#d6e4f3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161b22;--panel:#1d242d;--panel2:#232c37;--line:#344150;--text:#dbe3ec;--muted:#93a3b5;--chip:#2a3542;--accent:#7fa7d4;--hl:#2c3d52}}
+:root[data-theme="dark"]{--bg:#161b22;--panel:#1d242d;--panel2:#232c37;--line:#344150;--text:#dbe3ec;--muted:#93a3b5;--chip:#2a3542;--accent:#7fa7d4;--hl:#2c3d52}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}p{margin:6px 0}
+.muted{color:var(--muted)}.small{font-size:12.5px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.kpi b{font-size:22px;display:block}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;padding:1px 7px;border-radius:999px;background:var(--chip);border:1px solid var(--line);white-space:nowrap}
+.tag.s{background:var(--hl)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:12px;position:sticky;top:0;background:var(--panel)}
+td.n{font-weight:600;min-width:150px}td.g{color:var(--muted);font-size:12px;min-width:130px}
+.tw{overflow:auto;max-height:75vh;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+input,select{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:100%}
+input[type=search]{flex:1;min-width:180px}
+ol li{margin:4px 0}
+.blk h3{margin:0 0 4px;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ex{font-size:12px;color:var(--muted);margin-top:4px}
+details summary{cursor:pointer;color:var(--accent);font-size:12px}
+@media (max-width:640px){td.g{display:none}}
+</style></head><body><main>
+<h1>What's Left to Implement</h1>
+<p class="muted">{{SUB}}</p>
+<div class="grid" id="kpis"></div>
+
+<h2>How this list was made</h2>
+<div class="card small">{{HOW}}</div>
+
+<h2>The work, grouped</h2>
+<p class="small muted">Each group is one piece of work. Effort is for the shared system: S = a few hours, M = a session, L = a larger build. After the system exists, each entry is mostly data.</p>
+<div id="blocks"></div>
+
+<h2>Where things stand</h2>
+<div class="card small">{{STAND}}</div>
+
+<h2>Partly done</h2>
+<p class="small muted">These work in the sheet, but part of the rule is still text.</p>
+<div class="tw" style="max-height:none"><table><thead><tr><th>Entry</th><th>What works now</th><th>What's missing</th></tr></thead><tbody id="partial"></tbody></table></div>
+
+<h2>Handled by name in the shared code</h2>
+<p class="small muted">These have behaviour, but it lives in the shared code under the entry's name (a table such as IMBUE options, a list such as the Heights or the Mana payment options, or a direct check) instead of in a registry record. They count as done; moving them into records is clean-up.</p>
+<div class="tw" style="max-height:none"><table><thead><tr><th>Entry</th><th>Book / group</th><th>Where</th></tr></thead><tbody id="shared"></tbody></table></div>
+
+<h2>All remaining entries</h2>
+<div class="ctl">
+<input type="search" id="q" placeholder="Search name, group or proposal…">
+<select id="fk"><option value="">All work groups</option></select>
+<select id="fb"><option value="">All books</option></select>
+<span class="small muted" id="cnt"></span>
+</div>
+<div class="tw"><table><thead><tr><th>Entry</th><th>Book / group</th><th>Work group</th><th>What it needs</th></tr></thead><tbody id="rows"></tbody></table></div>
+
+<h2>Boost texts that change nothing yet</h2>
+<p class="small muted">"Base done = not yet" means the boosted entry itself isn't built, so its boost comes with it. "Base done = yes" means the base works and only the boost is missing.</p>
+<div class="ctl"><select id="bb"><option value="">All</option><option value="yes">Base done</option><option value="not yet">Base not done</option></select><span class="small muted" id="bcnt"></span></div>
+<div class="tw"><table><thead><tr><th>Entry</th><th>Boost from</th><th>Base done</th><th>Boost text</th></tr></thead><tbody id="boosts"></tbody></table></div>
+</main>
+<script>
+const D={{D}};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const BN=Object.fromEntries(D.blocks.map(b=>[b.k,b.name]));
+const real=D.rows.filter(r=>r.blk!=="NONE"&&r.blk!=="GM").length;
+document.getElementById("kpis").innerHTML=[["Entries checked",D.total],["Done",D.built],["Still to do",real],["Narrative / no effect",D.rows.length-real],["Handled inside another record",D.missed],["Handled by name in shared code",(D.shared||[]).length],["Name only",D.rows.filter(r=>r.kind==="name only").length],["Boost texts left",D.boosts.length]].map(([l,v])=>`<div class="kpi"><b>${v}</b><span class="small muted">${l}</span></div>`).join("");
+document.getElementById("blocks").innerHTML=D.blocks.filter(b=>b.n).map(b=>{ const ex=D.rows.filter(r=>r.blk===b.k).map(r=>r.n); return `<div class="card blk"><h3>${esc(b.name)} <span class="tag">${b.n} entries</span>${b.eff!=="—"?`<span class="tag s">effort ${b.eff}</span>`:""}</h3><div class="small">${esc(b.d)}</div><div class="ex">${esc(ex.slice(0,14).join(", "))}${ex.length>14?` and ${ex.length-14} more`:""}</div></div>`; }).join("");
+document.getElementById("shared").innerHTML=(D.shared||[]).map(r=>`<tr><td class="n">${esc(r.n)}</td><td class="g">${esc(r.b)}<br>${esc(r.g)}</td><td class="small">${esc(r.files.join(", "))}</td></tr>`).join("")||`<tr><td colspan="3" class="small muted">None.</td></tr>`;
+document.getElementById("partial").innerHTML=D.partial.map(([n,a,b])=>`<tr><td class="n">${esc(n)}</td><td class="small">${esc(a)}</td><td class="small">${esc(b)}</td></tr>`).join("");
+const fk=document.getElementById("fk"), fb=document.getElementById("fb");
+D.blocks.filter(b=>b.n).forEach(b=>fk.insertAdjacentHTML("beforeend",`<option value="${b.k}">${esc(b.name)} (${b.n})</option>`));
+[...new Set(D.rows.map(r=>r.b))].forEach(b=>fb.insertAdjacentHTML("beforeend",`<option>${esc(b)}</option>`));
+function draw(){ const q=document.getElementById("q").value.toLowerCase(), k=fk.value, b=fb.value;
+  const L=D.rows.filter(r=>(!k||r.blk===k)&&(!b||r.b===b)&&(!q||(r.n+" "+r.g+" "+r.p+" "+r.x).toLowerCase().includes(q)));
+  document.getElementById("cnt").textContent=L.length+" shown";
+  document.getElementById("rows").innerHTML=L.map(r=>`<tr><td class="n">${esc(r.n)}${r.kind?` <span class="tag${r.missed?" s":""}">${esc(r.kind)}</span>`:""}</td><td class="g">${esc(r.b)}<br>${esc(r.g)}${r.meta?`<br>${esc(r.meta)}`:""}</td><td><span class="tag">${esc(BN[r.blk])}</span></td><td class="small">${r.now?`<div class="muted">Works now: ${esc(r.now)}</div>`:""}${esc(r.p)}${r.x?`<details><summary>Rule text</summary>${esc(r.x)}${r.x.length>=420?"…":""}</details>`:""}</td></tr>`).join(""); }
+["q","fk","fb"].forEach(id=>document.getElementById(id).addEventListener("input",draw)); draw();
+const bb=document.getElementById("bb");
+function drawB(){ const L=D.boosts.filter(x=>!bb.value||x.base===bb.value); document.getElementById("bcnt").textContent=L.length+" shown";
+  document.getElementById("boosts").innerHTML=L.map(x=>`<tr><td class="n">${esc(x.n)}</td><td class="g">${esc(x.s)}</td><td>${esc(x.base)}</td><td class="small">${esc(x.t)}</td></tr>`).join(""); }
+bb.addEventListener("input",drawB); drawB();
+</script>
+</body></html>

@@ -1,0 +1,913 @@
+// ======================= REGISTRY: Magic Traits =======================
+// One REG("Name", { … }) per entry, in alphabetical order. Slots and their arguments: see reg/core.js.
+REG("Accelerate",{
+  spellFx: ()=>({mods:{"OFF*":2,"EVA*":2},cancels:["Decelerate"],flags:{freeMove:1},note:"Offensive and Evasion ×2; can move while Threatened / Surrounded"})
+});
+REG("Advanced Puppetry",{
+  ability: {once:"turn",ok:()=>shadowOf(ST)?"":"Needs your Shadow",use:()=>{ const s=shadowOf(ST); s.id.genitals="Both"; addEffect(s,{name:"Advanced Puppetry",src:tabName(ST),unique:1,note:"Grows any body parts it needs for Grapple, Lewd and Violate (base use only)"}); return "The Shadow reshapes itself"; }}
+});
+REG("Aggressive Care",{
+  rules: {aggressiveCare:1}
+});
+REG("Amplify",{
+  order:5,
+  orders: {send:5.08},
+  send(st,o,P,t,info){ if(info&&info.sr&&info.sr.name==="Sticks & Stones") P.amp=1; }
+});
+REG("Anima",{
+  ability: {ok:()=>ST.cur.ap<(hasName(ST,"Inner Flow")?1:2)&&auto("abilityCost")?"Needs "+(hasName(ST,"Inner Flow")?1:2)+" AP":"",ui:()=>sel("",[["on","Imbue (rolls become Resistance Rolls)"],["off","Remove the Imbuement"]],"on",'class="abil-in" data-in="k" style="width:auto"'),use:i=>{ if(auto("abilityCost")) ST.cur.ap-=hasName(ST,"Inner Flow")?1:2; if(i.k==="off"){ delete ST.cur.anima; return "Anima removed"; } ST.cur.anima=1; return "Anima imbued: Spells cost Max HP instead of Mana, Physical Actions 10 Max HP, damage lowers the target's Max HP"+(hasName(ST,"Inner Flow")?" (Inner Flow: 1 AP)":""); }}
+});
+REG("Animate Object",{
+  spell: (t,tier)=>{ const L=ST.items.filter(o=>(o.mods||[]).some(m=>m&&m.n==="Tsukumogami")); if(!L.length) return "needs a Tsukumogami item"; const o=L.find(x=>x.id===ST.roll.srItem)||L[0]; const d=[10,25,50,75,100][tierN(tier)]; const m=newState(); m.id.name="Animated "+itemName(o); m.cur.ap=1; m.cur.animated=o.id; m.hpMax={"Main Body":Math.max(1,o.od|0||10)}; m.hp={"Main Body":Math.max(1,o.od|0||10)};
+    spawnTab(m,ST,sideOf(ST)); addEffect(m,{name:"Animated Object",src:tabName(ST),dice:{ATT:d,GRA:d,LEW:d,VIO:d,EVA:d,ESC:d,STR:d},flags:{noRes:1},note:"1 AP; immune to Resistance / Struggle / Sensitivity effects; d"+d}); return itemName(o)+" comes to life (d"+d+")"; }
+});
+REG("Anti-Magic",{
+  // boosted: its Mana cost uses this Spell tier
+  boostTier: "Moderate",
+  spellFx: ()=>({flags:{noSpells:1,immuneMagic:1},note:"Immune to Magic (except the listed); can't cast or maintain other Spells"})
+});
+REG("Arc-en-Ciel",{
+  order:5,
+  imbueMax(st,o,v){ return Math.max(v,6); }
+});
+REG("Armory Creation",{
+  spell: t=>{ giveItem(t,"Weapon User","Armory weapon (Unique, Feathery)"); return tabName(t)+" receives a materialized Weapon"; }
+});
+REG("Astral Projection",{
+  ability: {once:"turn",ok:()=>hasName(ST,"Apparition")?"Already an Apparition":"",toggle:()=>!!fxNamed(ST,"Astral Projection"),use:()=>{ const o=fxNamed(ST,"Astral Projection"); if(o){ const b=TABS.find(t=>t.cur.bodyOf===TAB_ID(ST)); if(b&&rangeBetween(ST,b)!=="Near"){ note("You must be Near your Body to return."); return false; } if(b) removeTab(b); removeEffect(ST,o.id); return "Returned to the Body"; }
+    const b=newState(); b.id.name="Body of "+tabName(ST); b.cur.bodyOf=TAB_ID(ST); b.hpMax=JSON.parse(JSON.stringify(ST.hpMax)); b.hp=JSON.parse(JSON.stringify(ST.hp)); b.cur.ap=0; spawnTab(b,ST,sideOf(ST)); addEffect(ST,{name:"Astral Projection",src:"Anima",flags:{immunePhys:1},note:"An Apparition; whatever happens to the Body happens to them"}); return "Left the Body behind"; }}
+});
+REG("Auto-Revive",{
+  spellFx: ()=>({flags:{autoRevive:1},sustained:false,note:"Revived at their next turn if Defeated (once per battle)"})
+});
+REG("Baleful Transformation",{
+  special: {spell:1,roll:"CUR",def:["RES"],replace:1,land:p=>{ if(["True Shapeshifter","Amorphous Blob","Animalistic"].some(n=>hasName(ST,n))||cOn(ST,"Animalistic")) return "Immune to Baleful Transformation"; const m=rnd(2), s=rnd(10);
+    const FX=[{dis:["ATT"],mods:{"LEW*":2,"VIO*":2},t:"Attack disabled; Lewd and Violate doubled"},{mods:{"PP*":2},t:"all PP earned doubled"},{t:"all Traits disabled",traitsOff:1},{t:"the caster may swap their Traits"},{t:"can only speak in animal noises",silence:1},{t:"believes they always lived in this body"},{t:"HP of every body part set to 1",hp1:1},{mods:{"HP*":2},t:"HP of every body part doubled"},{mods:{"PD/":999,"SD/":999},t:"Spells and Physical Attacks deal 1 damage"},{mods:{"PD*":2,"SD*":2},t:"Spell and Physical damage doubled"}][s-1];
+    if(FX.hp1){ const c=computeFor(ST); c.parts.forEach(x=>ST.hp[x.n]=1); } addEffect(ST,{name:"Baleful Transformation",src:p.from,unique:1,flags:Object.assign({resistStr:p.total},FX.silence?{silenced:1}:{},FX.traitsOff?{traitsOff:1}:{}),mods:FX.mods||{},dis:FX.dis||[],note:"Body Characteristics replaced by the caster. Mind: "+(m===1?"under the caster's control":"keeps their personality")+". d10 = "+s+": "+FX.t+". Two successful Resistance Rolls undo it."});
+    return "Transformed (mind d2 = "+m+", effect d10 = "+s+": "+FX.t+")"; }}
+});
+REG("Beyond The Impossible",{
+  spellFx: ()=>({flags:{noClamp:1},note:"Roll results can go above the cap and below 1"})
+});
+REG("Black Box",{
+  spellFx: ()=>({flags:{noMove:1,noTarget:1},note:"Sensory deprivation: can't move or target (and the other listed disables)"})
+});
+REG("Body Sacrifice",{
+  ability: {ui:()=>sel("",C.parts.map(p=>p.n),"Main Body",'class="abil-in" data-in="p" style="width:auto"')+numIn("HP"),use:i=>{ const n=+i.n||0; if(n<=0) return false; ST.hp[i.p]=Math.max(0,C.hpOf(i.p)-n); ST.cur.sacrifice=(ST.cur.sacrifice|0)+n; return i.p+" −"+n+" HP: next Attack +"+ST.cur.sacrifice+" damage"; }}
+});
+REG("Boom Expert",{
+  boostRules: {aoeHalf:1},
+  rules: {boomExpert:1}
+});
+REG("Border Crossing",{
+  ability: {once:"turn",ok:()=>hasName(ST,"Portal Creation")?"":"Needs Portal Creation",ui:()=>sel("",ENC.groups.filter(g=>g!==groupOf(ST)).map(g=>[g.id,groupLabel(g)]).concat([["new","A new position"]]),"",'class="abil-in" data-in="k" style="width:auto"'),use:i=>{ const r=rnd(100)+rnd(100); if(auto("spellMana")){ if(ST.cur.mm<r){ note("The portals need "+r+" Mana."); return false; } ST.cur.mm-=r; } BC_VOLUNTARY++; try{ placeIn(ST,i.k||"new"); } finally{ BC_VOLUNTARY--; } return "Stepped through the portals (−"+r+" Mana, 0 AP)"; }}
+});
+REG("Careful Casting",{
+  order:20,
+  orders: {targets:20.01},
+  // group / Omni Spells skip allies (unless an opponent holds them; Holy: always)
+  targets(st,o,L){ const R=st.roll, mode=rollMode(), ts=curTraitSpell(); const spell=R.type.startsWith("SPELL:")||!!ts; if(spell&&(mode==="group"||mode==="omni")&&(R.type.startsWith("SPELL:")||(ts&&ts.key))) return L.filter(t=>!isAlly(t,st)||(!boosted(st,"Careful Casting")&&heldByOpp(t))); }
+});
+// Charge Party: charging a Spell also charges allies (in the group; Holy: everyone) (actions.js)
+function chargeParty(spell){ const L=TABS.filter(t=>t!==ST&&isAlly(t,ST)&&(boosted(ST,"Charge Party")||groupOf(t)===groupOf(ST))); L.forEach(t=>addEffect(t,{name:"Charged ("+spell.tier+")",src:tabName(ST),next:true,flags:{charge:spell.dmg},note:"+"+spell.dmg+" Spell Damage on the next Energy Blast or Combat Spell"})); return L.length?L.map(tabName).join(", ")+" charged":"no allies to charge"; }
+REG("Charge Party",{
+  order:5,
+  chargeSpell(st,o,spell){ return "Charge Party: "+chargeParty(spell); }
+
+});
+REG("Chronic Wound",{
+  spellFx: ()=>({flags:{noHeal:1},note:"Can't recover HP or remove the listed effects"})
+});
+REG("Cleanse",{
+  boostRules: {freeCleanse:1},
+  spell: t=>{ const st=t.status.shift(); const n=t.temps.length; t.temps=t.temps.filter(x=>!NEG_TEMP(x)); return tabName(t)+": "+(st?st.name+" removed, ":"")+(n-t.temps.length)+" temporary penalties removed"; }
+});
+REG("Clot",{
+  spellFx: ()=>({flags:{clot:1},note:"Body parts other than the Main Body can't drop below 1 HP; prevents Bleed"})
+});
+REG("Cold Storage",{
+  order:5,
+  rules: {keepMilk:1},
+  // Milk is lost when casting is disabled (Suckle); Maternal Symbol: Cold Storage keeps it then too
+  always: {turnStart(st,notes){ if(!fxFlag(st,"noSpells")||!(trkGet(st,"mj")>0)) return; if(hasName(st,"Cold Storage")&&boosted(st,"Cold Storage")) return; trk(st).mj=0; notes.push("Milk lost: casting is disabled"); }}
+});
+REG("Contraceptive Magic",{
+  spellFx: ()=>({sustained:false,note:"Prevents the next "+(boosted(ST,"Contraceptive Magic")?"two Impregnations":"Impregnation")+" (given or received); remove the effect once used"})
+});
+REG("Copycat",{
+  order:5,
+  // Holy: keeps one earlier copy
+  copyKeep(st,o,v,src){ return src==="Copycat"&&boosted(st,"Copycat")?1:v; },
+  ability: {cost:{AP:1},ui:()=>{ const L=copyTraitOptions("Magic"); return L.length?sel("",L,"",'class="abil-in" data-in="k" style="width:auto"'):'<span class="tiny muted">no Magic Traits seen</span>'; },use:i=>i.k?copyTrait(i.k,"Copycat"):false}
+});
+REG("Creampuff",{
+  special: {spell:1,roll:"ATT",ui:()=>`<div><label>MJ to spend</label>${num("roll.mjSpend",ST.roll.mjSpend||0,"s",'min="0" max="'+trkGet(ST,"mj")+'"')}</div>`,
+    ok:()=>(+ST.roll.mjSpend||0)>0&&(+ST.roll.mjSpend)<=trkGet(ST,"mj")?"":"Set the MJ to spend (have "+trkGet(ST,"mj")+")",dmg:()=>+ST.roll.mjSpend||0,note:"MJ spent",
+    info:()=>({mj:+ST.roll.mjSpend||0}),after:()=>{ if(!boosted(ST,"Creampuff")) trkAdd(ST,"mj",-(+ST.roll.mjSpend||0)); },land:p=>{ const A=tabOf(p.fromId); if(A&&boosted(A,"Creampuff")) trkAdd(A,"mj",-(p.mj|0)); return ""; }}
+});
+REG("Darkness Dive",{
+  reaction: {has:()=>hasName(ST,"Darkness Dive")&&!ST.cur.diveFail,when:p=>OFFR.includes(p.type)&&!p.top&&TABS.some(t=>t!==ST&&!fxFlag(t,"shadowless")),label:"Darkness Dive",run:()=>{ const c=manaAdj(pkCost("Major","Single","Normal",0),true); if(auto("spellMana")){ if(!canPay(c)) return {txt:"needs "+c+" Mana"}; payMana(c); } return {negate:1,txt:"sinks into a shadow (−"+c+" Mana)"}; }},
+  spell: t=>{ if(fxFlag(t,"shadowless")) return tabName(t)+" has no Shadow"; placeIn(ST,(groupOf(t)||{}).id); return "emerged from "+tabName(t)+"'s Shadow"; }
+});
+REG("Decelerate",{
+  spellFx: ()=>({mods:{"OFF/":2,"EVA/":2},cancels:["Accelerate"],note:"Offensive and Evasion halved"})
+});
+REG("Dense Mix",{
+  boostRules: {tripleMix:1},
+  rules: {denseMix:1}
+});
+REG("Depower",{
+  spellFx: (t,x)=>{ const v=-EMPOWER[tierIx(t)], R=[x.inputs.roll||"ATT"].concat(hasName(x.caster,"Skilled Support")&&x.inputs.roll2?[x.inputs.roll2]:[]); return {mods:Object.fromEntries(R.map(r=>[r,v])),unique:1,note:v+" to "+R.map(r=>RNAME[r]).join(" and ")}; }
+});
+REG("Despair",{
+  spellFx: ()=>({dice:{CORE:10},note:"Offensive, Evasion, Escape and Struggle use d10"})
+});
+REG("Detox",{
+  spell: t=>{ const re=/Aphrodisiac|Brainwash|Sedative|Toxic|Pheromone/i; const n=t.temps.length; t.temps=t.temps.filter(x=>!re.test((x.name||"")+" "+(x.src||""))); return tabName(t)+": "+(n-t.temps.length)+" toxin effects removed"; }
+});
+REG("Disenchant",{
+  spell: ()=>{ const {o}=pickItem(); if(!o) return "choose the item"; o.mods=(o.mods||[]).filter(x=>!(x&&x.spell)); (o.mods||[]).forEach(x=>{ if(x&&["Gemstone Accessory","Enhanced Armory","Magick Foci","Enchanted Jewelry","Enchanted Piercing"].includes(x.n)) x.disabled=1; }); delete o.shift; if(o.styleWas){ o.style=o.styleWas; delete o.styleWas; } return itemName(o)+" disenchanted for the battle"; }
+});
+REG("Disorientation",{
+  order:20,
+  orders: {"always.damaged":20.09},
+  // sonic hits on an unarmoured Head
+  always: {damaged(st,r,p,part){ const A=tabOf(p.fromId); if(p.sonic&&part==="Head"&&A&&hasName(A,"Disorientation")&&!st.clothes.some(c=>c.eq!==false&&c.layer==="Armor"&&c.parts&&c.parts.Head)){ addEffect(st,{name:"Disoriented",src:p.from,unique:1,turns:1,note:"Every Attack / Evasion / Escape / Struggle / Resistance / Barrier needs two successes in a row; failing both deals 5 True Damage to one of their own body parts"}); r.txt+="Disoriented · "; } return r; }}
+});
+REG("Divine Healer",{
+  rules: {fullRevive:1},
+  boostRules: {vitaTierDown:1}
+});
+REG("Don’t Feel A Thing",{
+  spellFx: ()=>({flags:{numb:1},count:0,deferred:{hp:0,mm:0},note:"Sensitivity results give PP only; the rest is applied when the Spell ends (after 20 Sensitivity Rolls)"})
+});
+REG("Double Cast",{
+  order:5,
+  orders: {landed:5.09},
+  landed(A,o,T,p){ if(p.freeRoll||!hitIsSpell(p)) return; const t=[freeNext(A,"SPELL","Double Cast")]; if(boosted(A,"Double Cast")) t.push(freeNext(A,"SPELL","Double Cast")); return t.join(" · "); }
+});
+REG("Dribble",{
+  order:20,
+  // taken again: self-cast for 0 AP
+  apCost(st,o,w,spell,ts){ if(ts&&ts.name==="Dribble"&&boosted(st,"Dribble")&&(!st.roll.vs||st.roll.vs===TAB_ID(st))) return 0; },
+  spellFx: (t,x)=>{ if(x.apply&&!x.target.status.some(s=>s.name==="Lactating")&&lactForce(x.target)) x.target.status.push({name:"Lactating",turns:null}); return {sustained:false,turns:1,note:"Lactating (recasting doubles Milk Jugs and Mana loss once)"}; }
+});
+REG("Earthquake",{
+  spell: (t,tier)=>{ const s={Minor:20,Moderate:40,Major:60,Monumental:80,Magnificent:100}[tier]||20; const L=TABS.filter(x=>x!==ST&&!fxFlag(x,"airborne")); const down=L.filter(x=>!rollCheck(x,"STR",s,"Earthquake"));
+    down.forEach(x=>{ if(!x.status.some(q=>q.name==="Knock Down")) x.status.push({name:"Knock Down",turns:STATUS["Knock Down"].turns}); }); return "Struggle "+s+"+: "+(down.length?down.map(tabName).join(", ")+" Knocked Down":"everyone kept their footing"); }
+});
+REG("Ego Swap",{
+  spell: t=>{ const a=ST.id.player, b=t.id.player; ST.id.player=b; t.id.player=a; [ST,t].forEach(x=>addEffect(x,{name:"Ego Swap",src:tabName(ST),unique:1,note:"Souls swapped: players use each other's sheets (Animakinesis stays with the original Soul)"})); return "Souls swapped with "+tabName(t)+" (players swapped)"; }
+});
+REG("Elemental Boost",{
+  order:30,
+  // doubles the damage of its Elemental (one record per Elemental chosen)
+  damageX(st,o,imb){ const els=[...new Set((imb||[]).map(elemOf))]; if(!els.length) return; const boost=new Set(recsOf(st,"Elemental Boost").map(x=>IMB_ELEM[x.tier|0])); let x=1; const t=[]; els.forEach(el=>{ if(boost.has(el)){ x*=2; t.push("Elemental Boost "+el+" ×2"); } }); return t.length?{x,txt:t.join(" · ")}:undefined; }
+});
+REG("Elemental Break",{
+  rules: {elemBreak:1}
+});
+REG("Embiggen",{
+  spell: (t,tier)=>sizeShift(t,tier,1)
+});
+REG("Emergency Fix",{
+  ability: {cost:{AP:1},ok:()=>Object.values(ST.pen||{}).some(v=>v>0)?"Not while penetrated":"",ui:()=>{ const L=ST.items.filter(o=>o.eq&&!o.dropped&&BYKEY[o.key]).map(o=>[o,itemProps(BYKEY[o.key],o).od]).filter(([o,mx])=>mx&&(o.od??mx)>0&&(o.od??mx)<mx); return L.length?sel("",L.map(([o,mx])=>[o.id,(o.label||BYKEY[o.key].n)+" "+(o.od??mx)+"/"+mx]),"",'class="abil-in" data-in="w" style="width:auto"')+numIn("OD"):'<span class="tiny muted">nothing damaged</span>'; },
+    use:i=>{ const o=ST.items.find(x=>x.id===i.w); if(!o) return false; const mx=itemProps(BYKEY[o.key],o).od, cur=o.od??mx; const n=Math.min(+i.n||0,mx-cur,fl(ST.cur.mm/2)); if(n<=0) return false; ST.cur.mm-=2*n; o.od=cur+n; return (o.label||BYKEY[o.key].n)+" +"+n+" OD (−"+2*n+" Mana)"; }}
+});
+REG("Empathy Protection",{
+  spell: bondSpell("Empathy Protection")
+});
+REG("Empower",{
+  spellFx: (t,x)=>{ const v=EMPOWER[tierIx(t)], R=[x.inputs.roll||"ATT"].concat(hasName(x.caster,"Skilled Support")&&x.inputs.roll2?[x.inputs.roll2]:[]); return {mods:Object.fromEntries(R.map(r=>[r,v])),unique:1,note:"+"+v+" to "+R.map(r=>RNAME[r]).join(" and ")}; }
+});
+REG("Enhancement",{
+  spell: ()=>{ const {o}=pickItem(); if(!o) return "choose the item"; if((o.mods||[]).some(x=>x&&x.n==="Enhanced Armory")) return "already Enhanced"; const tr=ST.traits.find(x=>x.on!==false&&!x.copied&&BYKEY[x.key]&&BYKEY[x.key].b!=="BCTrait"&&BYKEY[x.key].n===ST.roll.itemOpt)||ST.traits.find(x=>x.on!==false&&!x.copied&&BYKEY[x.key]&&BYKEY[x.key].b!=="BCTrait"); if(!tr) return "no Trait to imprint"; addMod(o,{n:"Enhanced Armory",trait:tr.key}); return itemName(o)+" Enhanced with "+BYKEY[tr.key].n; }
+});
+REG("Environment Charge",{
+  ability: {ok:()=>hasName(ST,"Polarity Charge")?"":"Needs Polarity Charge",ui:()=>sel("",ENC.groups.map(g=>[g.id,groupLabel(g)]),"",'class="abil-in" data-in="k" style="width:auto"')+sel("",[["+","Positive"],["-","Negative"]],"+",'class="abil-in" data-in="n" style="width:auto"'),
+    use:i=>{ const g=ENC.groups.find(x=>x.id===i.k); if(!g) return false; ENC.envCharge={group:g.id,sign:i.n||"+"}; const out=(ENC.charges||[]).map(c=>tabOf(c.t)).filter(Boolean).map(envReact).filter(Boolean); return groupLabel(g)+" charged "+(i.n||"+")+(out.length?" · "+out.join(", "):""); }}
+});
+REG("Ethereal",{
+  spellFx: ()=>({flags:{anyDmgZero:1},note:"Feather Weight ×4; any damage sets that body part to 0 HP"})
+});
+REG("Event Horizon",{
+  ability: {cost:{AP:1},toggle:()=>!!fxNamed(ST,"Event Horizon"),use:()=>{ const o=fxNamed(ST,"Event Horizon"); if(o){ removeEffect(ST,o.id); return "Event Horizon off"; } addEffect(ST,{name:"Event Horizon",src:"Gravity Well",flags:{horizon:1},note:"Spells, thrown items and ranged attacks made Near the Gravity Well can only target the one who made them. Lead Weight / Clawed Feet need extra AP to resist the pull."}); return "Event Horizon: nothing can leave"; }}
+});
+REG("Exchange",{
+  spell: t=>{ if(holdsAny(t)||Object.values(t.bound||{}).some(Boolean)) return "can't Exchange a Bound / holding character"; const a=(groupOf(ST)||{}).id, b=(groupOf(t)||{}).id; if(a===b) return "already together"; placeIn(t,a); placeIn(ST,b); return "swapped places with "+tabName(t); }
+});
+// Exonerate: the target chooses a Curse to remove (it must be willing)
+REG("Exonerate",{
+  // boosted: its Mana cost uses this Spell tier
+  boostTier: "Major",
+  spell: t=>{ const L=t.bc.map((o,j)=>[o,j]).filter(([o])=>BYKEY[o.key]&&BYKEY[o.key].b==="Curse"); if(!L.length) return tabName(t)+" has no Curses";
+  t.prompts.push({id:uid(),title:"Exonerate",text:tabName(ST)+" offers to remove a Curse (only if you are willing).",btns:L.map(([o])=>({label:"Remove "+BYKEY[o.key].n,fn:"bcRemove",arg:o.id})).concat([{label:"Refuse",fn:"none"}])}); return tabName(t)+" may choose a Curse to remove"; }
+});
+REG("Eyes On Me",{
+  spellFx: (t,x)=>({flags:{taunt:x.caster?TAB_ID(x.caster):"",hold:HOLD[tierIx(t)]},note:"Must target "+(x.caster?tabName(x.caster):"the caster")+" unless a Resistance Roll ≥ "+HOLD[tierIx(t)]+" (once per turn)"})
+});
+REG("Fabricated Threat",{
+  special: {spell:1,roll:"ATT",noDmg:1,gate:(raw,dice,tier)=>{ const pct={Minor:20,Moderate:40,Major:60,Monumental:80,Magnificent:100}[tier]||20; return raw>dice-Math.ceil(dice*pct/100)?"":"Not convincing (needs the top "+pct+"% of the dice): the opponents see through the illusion"; },
+    land:()=>"An illusion: no damage, but it looked real (they had to use every defence)"}
+});
+REG("False Doll",{
+  spell: (t,tier)=>{ const n=tierIx(tier)+1; addEffect(t,{name:"False Doll",src:"False Doll",unique:1,turns:1,note:n+" decoy(s): attackers roll d"+(n+1)+" first and only hit on a 1; decoys can't Evade"}); return n+" decoys"; }
+});
+REG("False Shapeshifter",{
+  ability: {ok:()=>Object.values(ST.cur.fsLeft||{}).some(v=>v>0)?"":"Cast False Shapeshifter first (each cast gives changes by tier)",ui:()=>{ const L=Object.entries(ST.cur.fsLeft||{}).filter(([,v])=>v>0).map(([id,v])=>[id,tabName(tabOf(id)||ST)+" ("+v+" left)"]); const t=tabOf((L[0]||[])[0])||ST; return sel("",L,"",'class="abil-in" data-in="t" style="width:auto"')+sel("",shapeOptions(t),"",'class="abil-in" data-in="k" style="width:auto"'); },
+    use:i=>{ const t=tabOf(i.t); if(!t) return false; const r=shapeApply(t,i.k); if(!r) return false; ST.cur.fsLeft[i.t]--; return tabName(t)+": "+r+" (until the battle ends)"; }},
+  spell: (t,tier)=>{ const n=[1,3,5,7,9][tierN(tier)]; (ST.cur.fsLeft=ST.cur.fsLeft||{})[TAB_ID(t)]=n; return tabName(t)+" can be changed "+n+" times (use the False Shapeshifter ability)"; }
+});
+REG("Fashionista",{
+  itemOpts: ["Slutty","Cute","Elegant","Casual","Sporty","Gothic","Fortified"],
+  spell: ()=>{ const {o}=pickItem(); if(!o||!o.parts) return "choose a piece of clothing"; o.styleWas=o.styleWas??(o.style||""); o.style=ST.roll.itemOpt||"Slutty"; return o.name+" restyled: "+o.style; }
+});
+REG("Fate Defiance",{
+  spellFx: ()=>({flags:{noDefeat:1},note:"Actions that would Defeat them are prevented (Main Body stays at 1 HP)"})
+});
+REG("Fatigue",{
+  order:5,
+  orders: {"always.actGate":5.04},
+  // opponents in its reach casting: Resistance 50, or the Spell fizzles
+  always: {actGate(st,key,spell,ts){ if((spell||ts)&&TABS.some(t=>t!==st&&!isAlly(t,st)&&hasName(t,"Fatigue")&&reachOf(t,"Fatigue").includes(st))&&!resCheck(st,50,"Fatigue")) return "fatigue"; }}
+});
+REG("Fertilization Mark",{
+  spellFx: ()=>({sustained:false,note:"The next Impregnation (given or received) is guaranteed; remove the effect once used"})
+});
+REG("Fetish Fuel",{
+  prompts: {fetishSet(a){ const t=tabOf(a.t); if(!t) return; t.temps=t.temps.filter(e=>e.name!=="Fetish Fuel"); addEffect(t,{name:"Fetish Fuel",src:tabName(ST),flags:{fetish:a.n},note:"Using "+a.n+" (or having it used on them) forces a Non-Erotic Sensitivity Roll until the battle ends"}); log("Fetish Fuel",tabName(t)+" fixates on "+a.n); }},
+  spell: t=>{ const L=t.traits.filter(o=>o.on!==false&&BYKEY[o.key]&&/Active/.test(BYKEY[o.key].meta||"")); if(!L.length) return tabName(t)+" has no active Traits to fixate on"; ST.prompts.push({id:uid(),title:"Fetish Fuel",text:"Choose the Fetish for "+tabName(t)+".",btns:L.slice(0,10).map(o=>({label:BYKEY[o.key].n,fn:"fetishSet",arg:{t:TAB_ID(t),n:BYKEY[o.key].n}}))}); return "choose the Fetish"; }
+});
+REG("Final Rites",{
+  ability: {once:"battle",ok:()=>C.hpOf("Main Body")<=0?"":"Only upon Defeat",use:()=>{ const F=ST.cur.free||(ST.cur.free={}); F.SPELL=(F.SPELL|0)+1; ST.cur.freeMana=1; return "Cast any one Spell now for 0 AP and 0 Mana (Sustained Spells stay until the battle ends)"; }}
+});
+REG("Fixed",{
+  spellFx: ()=>({flags:{fixed:1},note:"Rolls other than ATT/LEW/GRA/VIO/CUR/EVA/ESC/STR/RES/Sensitivity always roll the maximum"})
+});
+REG("Fling",{
+  spell: t=>{ const second=TABS.find(x=>x!==t&&x!==ST&&!isAlly(x,ST)); const dmg=PK_BASE("Major")+(C.stats.SD|0); const sep=hasName(ST,"Separate")?(releaseAll(t)?" · Separate: everyone it held is freed":""):"";
+    if(!second){ placeIn(t,"new"); const tC=computeFor(t); t.hp["Main Body"]=Math.max(0,tC.hpOf("Main Body")-5); return tabName(t)+" flung (5 True Damage, no second opponent)"+sep; }
+    const r=rollTotal(ST,"ATT").total, ev=rollTotal(second,"EVA").total; placeIn(t,(groupOf(second)||{}).id);
+    if(r>=ev){ [t,second].forEach(x=>{ const xC=computeFor(x); x.hp["Main Body"]=Math.max(0,xC.hpOf("Main Body")-dmg); }); return tabName(t)+" smashed into "+tabName(second)+" (Attack "+r+" vs "+ev+"): "+dmg+" Spell Damage to both"+sep; }
+    const tC=computeFor(t); t.hp["Main Body"]=Math.max(0,tC.hpOf("Main Body")-5); return tabName(t)+" flung, "+tabName(second)+" dodged ("+r+" vs "+ev+"): 5 True Damage"+sep; }
+});
+REG("Forced Bond",{
+  spell: bondSpell("Forced Bond")
+});
+REG("Forge",{
+  spell: ()=>{ const {t,o}=pickItem(); const k=ST.roll.itemOpt&&BYKEY[ST.roll.itemOpt]?ST.roll.itemOpt:null; if(!k) return "choose what to Forge"; if(o){ const i=t.items.indexOf(o); if(i>=0) t.items.splice(i,1); } ST.items.push({id:uid(),key:k,tier:0,tier2:0,v:0,k:{},c:{},on:true,eq:true,qty:1,mods:[],label:"Forged "+BYKEY[k].n}); return "Forged "+BYKEY[k].n+(o?" (from "+itemName(o)+")":""); }
+});
+REG("Fulgur: Corrupted",{
+  // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
+  imbue: {rolls:["LEW"],corrupt:1,send:{bareSkin:1,noNegSens:1},status:{n:"Ahegao",at:"Head"},land:p=>{ const v=p.dmgPot|0, z=p.zone;
+    // Breast: Milk Spray · Nipples: Extra Tingly (÷2) · Ass / Pussy: Twitching (÷4) · Clit / Cock: Forced To Cum; penalties last 1 turn
+    if(z==="B"){ const m=Math.min(v,ST.cur.mm); ST.cur.mm-=m; return "Fulgur Milk Spray: −"+m+" Mana, "+v+" MJ of Milk released"; }
+    if(z==="N"||z==="A"||z==="P"){ const add=fl(v/(z==="N"?2:4)); if(!add) return "Fulgur: no negative Sensitivity modifiers"; addEffect(ST,{name:"Fulgur: "+(z==="N"?"Extra Tingly":"Twitching"),src:p.from,mods:{[SENKEY[z]]:add},turns:1,note:"+"+add+" "+ZONENAME[z]+" Sensitivity (stacks)"}); return "Fulgur "+(z==="N"?"Extra Tingly":"Twitching")+": +"+add+" "+ZONENAME[z]+" Sensitivity for 1 turn"; }
+    if(z==="CT"||z==="CK"){ const m=Math.min(v,ST.cur.mm), q=Math.min(v,ST.cur.pp); ST.cur.mm-=m; ST.cur.pp-=q; return "Fulgur Forced To Cum: −"+m+" Mana, −"+q+" PP"; }
+    return "Fulgur: no negative Sensitivity modifiers"; }}
+});
+REG("Fulgur: Pure",{
+  // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
+  // Damage Negation ignored (encounter.js): the listed Traits, Shields / Block, Cybernetics halving, Brace Yourself; a hit on clothing also hits HP
+  imbue: {rolls:["ATT"],send:{ignoreDN:1},status:{n:"Paralyzed",at:"Head",wet:1},land:()=>"Fulgur: ignores Damage Negation"}
+});
+REG("Gemstone Encrustment",{
+  ability: {cost:{AP:2},ui:()=>{ const L=ST.items.concat(ST.clothes).filter(o=>o.parts||BYKEY[o.key]); return sel("",L.map(o=>[o.id,itemName(o)]),"",'class="abil-in" data-in="k" style="width:auto"')+numIn("Max MM to sacrifice",100); },
+    use:i=>{ const o=ST.items.concat(ST.clothes).find(x=>x.id===i.k); const n=Math.max(0,+i.n||0); if(!o||!n) return false; const g=GEMS.slice().reverse().find(x=>x[2]<=n)||GEMS[0]; addMod(o,{n:"Gemstone Accessory",gem:g[0]}); addEffect(ST,{name:"Gemstone Encrustment",src:"Gemstone Encrustment",mods:{MM:-n},note:"Max MM sacrificed until a successful Rest"}); return itemName(o)+" gets an empty "+g[0]+" Gemstone (−"+n+" Max MM until you Rest)"; }}
+});
+REG("Glacialis: Corrupted",{
+  // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
+  imbue: {rolls:["LEW"],corrupt:1,status:{n:"Chilled",at:"any"},land:p=>{ const k=SENKEY[p.zone]||"SEN", v=fl((p.dmgPot|0)/4); if(!v) return "Glacialis: no Sensitivity modifier (damage potential "+(p.dmgPot|0)+")";
+    addEffect(ST,{name:"Glacialis chill",src:p.from,unique:1,mods:{[k]:v},turns:1,note:"+"+v+" Sensitivity on the targeted part (doesn't stack)"}); return "Glacialis: +"+v+" "+(ZONENAME[p.zone]||"")+" Sensitivity for 1 turn"; }}
+});
+REG("Glacialis: Pure",{
+  // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
+  imbue: {rolls:["ATT","GRA"],status:{n:"Frigid",at:"any"},land:p=>{ if(p.type==="GRA"){ const b=(ST.boundBy||{})[p.part]; const hp=p.dmgPot|0; if(b) b.ice={hp};
+      return "Glacialis: "+p.part+" encased in Ice (strength "+((ST.boundStr||{})[p.part]|0)+", Ice HP "+hp+"; they keep Evasion; Escape vs the Ice or destroy it with an Attack)"; }
+    addEffect(ST,{name:"Glacialis −5",src:p.from,mods:{[p.iceRoll||"EVA"]:-5},turns:1}); return "Glacialis: −5 "+RNAME[p.iceRoll||"EVA"]+" for 1 turn"; }}
+});
+REG("Gravity Shift",{
+  spell: (t)=>{ const lead=!fxNamed(t,"Gravity Shift: Lead"); t.temps=t.temps.filter(e=>!e.name.startsWith("Gravity Shift")); addEffect(t,{name:"Gravity Shift: "+(lead?"Lead":"Feather"),src:tabName(ST),flags:lead?{lead:1}:{feather:1},note:(lead?"Lead":"Feather")+" Weight for this battle (cast again to switch)"}); return tabName(t)+": "+(lead?"Lead":"Feather")+" Weight"; }
+});
+REG("Gravity Well",{
+  spellFx: ()=>({flags:{noMove:1},note:"Pulled to the Gravity Well's position; can't move away"})
+});
+REG("Harm",{
+  special: {spell:1,def:["RES","STR"],dmg:x=>PK_BASE(x.tier)+C.stats.SD}
+});
+REG("Haste",{
+  spellFx: ()=>({mods:{"OFF*":2,"EVA*":2,"AP*":2},cancels:["Accelerate","Decelerate","Slow"],note:"Offensive and Evasion ×2; AP ×2"})
+});
+REG("Heart Knight",{
+  // boosted: its Mana cost uses this Spell tier
+  boostTier: "Major",
+  spellFx: ()=>({dice:{CORE:100},mods:{"OFF*":2,"EVA*":2,"ESC*":2,"STR*":2},note:"Offensive / Evasion / Escape / Struggle use d100 and are doubled (plus the listed boosts)"})
+});
+REG("Heartthrob",{
+  order:5,
+  orders: {"always.actGate":5.03},
+  // active: anyone in its reach acting against them needs Resistance 50, or the action is wasted
+  always: {actGate(st,key,spell,ts,T){ for(const t of T){ if(isAlly(t,st)) continue; if(fxNamed(t,"Heartthrob")&&reachOf(t,"Heartthrob").includes(st)&&!resCheck(st,50,"Heartthrob")) return "Heartthrob: failed Resistance — the action is wasted"; } }},
+  ability: {toggle:()=>!!fxNamed(ST,"Heartthrob"),use:()=>{ const o=fxNamed(ST,"Heartthrob"); if(o){ removeEffect(ST,o.id); return "Heartthrob off"; } addEffect(ST,{name:"Heartthrob",src:"Heartthrob",note:"Near opponents need Resistance 50+ before acting against them, or the action is wasted"}); return "Heartthrob on"; }}
+});
+const HEAT_ZONES=[["P","Pussy"],["CK","Cock"],["A","Ass"],["O","Oral"],["B","Breasts"],["N","Nipples"],["CT","Clit"],["NE","Non-Erotic"]];
+REG("Heated",{
+  order:30,
+  rollUI(st,o,rtype,ts,R){ if(ts&&ts.name==="Heated") return `<div style="flex-basis:100%"><label>Heated body parts</label><div class="flex" style="gap:8px">${HEAT_ZONES.map(([z,l])=>chk("roll.heat."+z,!!(R.heat||{})[z],l)).join("")}</div></div>`; },
+  always:{
+    // Heated wears off the body part that just rolled, and ends with the battle
+    sensPost(st){ const zone=st.roll.zone||"P"; st.temps.forEach(e=>{ if(e.flags&&e.flags.heated&&e.flags.heated[zone]){ delete e.flags.heated[zone]; delete e.mods[SENKEY[zone]]; } }); st.temps=st.temps.filter(e=>!(e.flags&&e.flags.heated&&!Object.keys(e.flags.heated).length)); },
+    battleEnd(st){ st.temps=fxList(st).filter(e=>!(e.flags&&e.flags.heated)); }
+  },
+  spellFx: (t,x)=>{ const v=10*(tierIx(t)+1); const Z=HEAT_ZONES.map(z=>z[0]).filter(z=>(ST.roll.heat||{})[z]); if(!Z.length) Z.push("P");
+  x.target.temps=(x.target.temps||[]).filter(e=>{ if(!(e.flags&&e.flags.heated)) return true; Z.forEach(z=>{ delete e.flags.heated[z]; delete e.mods[SENKEY[z]]; }); return Object.keys(e.flags.heated).length>0; });
+  return {sustained:false,mods:Object.fromEntries(Z.map(z=>[SENKEY[z],v])),flags:{heated:Object.fromEntries(Z.map(z=>[z,1]))},note:"+"+v+" Sensitivity ("+Z.map(z=>ZONENAME[z]).join(", ")+"); each wears off after that body part's next Sensitivity Roll, all at End Battle"}; }
+});
+REG("Heavenly Depths",{
+  rules: {animaHalf:1}
+});
+REG("Help Me",{
+  special: {roll:"CUR",boostAoe:"group",noAP:1,once:"turn",ok:voiceBlock,def:["RES"],replace:1,land:p=>{ addEffect(ST,{name:"Help Me",src:p.from,turns:1,note:"Must use one of their Spells to benefit "+p.from+" next turn"}); return "Compelled to help "+p.from; }}
+});
+REG("Heroic Brainwashing",{
+  special: {roll:"CUR",def:["RES"],replace:1,land:p=>{ const A=tabOf(p.fromId); if(A) ST.side=sideOf(A); return "Brainwashed: now on "+p.from+"'s side"; }}
+});
+REG("Heroine Fallen",{
+  order:20,
+  orders: {"always.statusAdded":20.5},
+  // Demonic: a Mindbroken Heroine joins the side of an opponent who has it
+  always: {statusAdded(st,n){ if(n==="Mindbreak"&&st.id.type==="Heroine"){ const by=TABS.find(t=>t!==st&&!isAlly(t,st)&&boosted(t,"Heroine Fallen")); if(by){ st.side=sideOf(by); st.log.unshift({title:"Heroine Fallen",body:"Mindbroken: now fights for "+tabName(by)+"'s side",turn:st.cur.turn,t:Date.now()}); } } }},
+  special: {roll:"CUR",ok:()=>{ const t=ST.roll.vs&&tabOf(ST.roll.vs); return !t?"Choose the Heroine":!t.status.some(s=>s.name==="Mindbreak")?"The Heroine must suffer Mindbreak":""; },def:["RES"],replace:1,land:p=>{ const A=tabOf(p.fromId); if(A) ST.side=sideOf(A); return "Turned: now on "+p.from+"'s side"; }}
+});
+REG("Hibernate",{
+  boostRules: {hibernateHarder:1},
+  spellFx: ()=>({stage:1,flags:{hibernate:1},note:"Stage 1. A Resistance Roll once per turn moves the stage (80+ back one, 50–79 stays, 21–49 +1, ≤20 +2)"})
+});
+// ======================= SPELLS & ABILITIES =======================
+// Hold (Telekinesis, Sustained): no Evasion or physical moves; Escape once per turn against its strength
+REG("Hold",{
+  order:30,
+  // one Escape Roll per turn against its strength, for whoever is held
+  always:{ afterRoll(st,res){ if(st.roll.type!=="ESC") return; const h=fxFlag(st,"holdStr"); if(h&&h.tried!==st.cur.turn){ h.tried=st.cur.turn; if(res.total>=h.flags.holdStr){ fxEnd(st,h,"broke free"); log("Hold broken","Escape "+res.total+" ≥ "+h.flags.holdStr+": free (the Spell ends)"); } else log("Hold","Escape "+res.total+" < "+h.flags.holdStr+": still held"); } } },
+  spellFx: t=>({dis:["EVA"],flags:{noMove:1,holdStr:HOLD[tierIx(t)]},note:"Held by an invisible force: no Evasion or physical position changes. Escape Roll ≥ "+HOLD[tierIx(t)]+" once per turn ends it (Actions and Reactions → Escape)"})
+});
+REG("Honeyed Words",{
+  special: {roll:"CUR",boostAoe:"group",noAP:1,once:"turn",ok:voiceBlock,def:["RES"],replace:1,land:p=>{ addEffect(ST,{name:"Honeyed Words",src:p.from,turns:1,note:"Must move Near "+p.from+" on their next turn (Airborne are grounded)"}); return "Compelled to move Near "+p.from; }}
+});
+REG("Hope",{
+  spellFx: ()=>({dice:{CORE:100},note:"Offensive, Evasion, Escape and Struggle use d100"})
+});
+REG("Hypnagogic Tone",{
+  ability: {once:"turn",ui:()=>pickTab(TABS.filter(t=>t!==ST&&!isAlly(t,ST)),boosted(ST,"Hypnagogic Tone")?"opponent (whole group)":"opponent"),use:i=>{ const t0=tabOf(i.t); if(!t0) return false; const g=groupOf(t0);
+    const hv=fxFlag(ST,"spiral")?10:5; const L=boosted(ST,"Hypnagogic Tone")&&g?g.members.map(tabOf).filter(x=>x&&x!==ST&&!isAlly(x,ST)):[t0];
+    return L.map(t=>{ const o=fxNamed(t,"Hypnagogic Tone"); if(o){ o.mods.RES=(o.mods.RES|0)-hv; } else addEffect(t,{name:"Hypnagogic Tone",src:tabName(ST),mods:{RES:-hv},note:"Cumulative −"+hv+" Resistance until the listed removal conditions"}); return tabName(t)+" Resistance "+(o?o.mods.RES:-hv); }).join(", "); }}
+});
+REG("Hypnotic Suggestion",{
+  special: {roll:"CUR",boostAoe:"group",noAP:1,once:"turn",ok:voiceBlock,def:["RES"],replace:1,land:p=>{ addEffect(ST,{name:"Hypnotic Suggestion",src:p.from,turns:1,dis:["ATT","GRA","LEW","CUR","VIO"],note:"Loses their next turn following "+p.from+"'s instructions"}); return "Hypnotized for 1 turn"; }}
+});
+REG("Ideal Self",{
+  spell: t=>{ const c=computeFor(t); const m={}; const names=new Set(t.chars.filter(o=>o.on!==false&&BYKEY[o.key]).map(o=>BYKEY[o.key].n)); ["ATT","GRA","LEW","CUR","VIO","EVA","ESC","STR","RES","BAR","SHD"].forEach(k=>{ const g=c.g(k); (g.list||[]).forEach(x=>{ const v=+(x.v??x.add??0); const src=String(x.src||""); if(v<0&&[...names].some(n=>src.startsWith(n))) m[k]=(m[k]|0)-v; }); }); addEffect(t,{name:"Ideal Self",src:tabName(ST),unique:1,mods:m,note:"Additive and subtractive roll penalties from Characteristics removed"}); return tabName(t)+" becomes their Ideal Self"+(Object.keys(m).length?" ("+Object.entries(m).map(([k,v])=>"+"+v+" "+k).join(", ")+")":""); }
+});
+REG("Immoveable",{
+  spellFx: ()=>({dis:["EVA"].concat(ROLLSETS.PHYS),flags:{noMove:1},note:"Evasion and all Physical actions disabled; can't move"})
+});
+REG("Incendium: Corrupted",{
+  // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
+  imbue: {rolls:["LEW"],corrupt:1,status:{n:"Flushed",at:"Main Body"},land:p=>{ const n=fl((p.dmgPot|0)/2); ST.cur.pp=Math.min(computeFor(ST).ppMax,ST.cur.pp+n); return "Incendium: +"+n+" PP (damage potential "+(p.dmgPot|0)+" ÷ 2)"; }}
+});
+REG("Incendium: Pure",{
+  // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
+  // a hit that deals Direct Damage: roll a die the size of the damage dealt; that much Mana moves from the target to the attacker
+  imbue: {rolls:["ATT"],status:{n:"Mana Burn",at:"any"},land:p=>{ const d=p._dealt|0; if(d<1) return ""; const A=tabOf(p.fromId); const n=Math.min(rnd(d),ST.cur.mm); ST.cur.mm-=n; if(A) A.cur.mm+=n; return "Incendium: d"+d+" → "+n+" Mana drained"; }}
+});
+REG("Incorporeal",{
+  // boosted: its Mana cost uses this Spell tier
+  boostTier: "Moderate",
+  spellFx: ()=>({dis:ROLLSETS.PHYS,flags:{immunePhys:1},note:"Immune to Physical actions; can't use Physical actions"})
+});
+REG("Independence",{
+  order:20,
+  // their Shadow (Shadow Puppetry) moves on its own
+  shadowFree(){ return " · Independence: it moves on its own"; }
+});
+REG("Innocence",{
+  spell: t=>{ if(t.cur.innocence){ return tabName(t)+": already used this battle"; } t.cur.innocence=1; const v=boosted(ST,"Innocence")?20:10; t.cur.corrAdj=(t.cur.corrAdj|0)-v; return tabName(t)+" −"+v+" Corruption (permanent)"; }
+});
+REG("Inter-Dimensional Storage",{
+  spell: t=>{ const o=ST.items.find(x=>x.id===ST.roll.srItem); if(!o) return "choose the item under the Spell"; o.stored=!o.stored; if(o.stored) o.eq=false; return (o.label||BYKEY[o.key].n)+(o.stored?" stored (weightless, untargetable)":" retrieved"); }
+});
+REG("Intertwined Stars",{
+  spell: bondSpell("Intertwined Stars")
+});
+REG("Invisibility",{
+  spellFx: ()=>({flags:{invisible:1,endOnAttack:1},note:"Opponents roll d10 to attack them and d10 to defend against their Physical actions; ends when they attack or use Shield / Barrier"})
+});
+REG("Item Charge",{
+  ability: {ok:()=>hasName(ST,"Polarity Charge")?"":"Needs Polarity Charge",ui:()=>{ const L=[]; TABS.forEach(t=>t.items.forEach(o=>L.push([TAB_ID(t)+"|"+o.id,tabName(t)+": "+itemName(o)]))); return sel("",L,"",'class="abil-in" data-in="k" style="width:auto"')+sel("",[["+","Positive"],["-","Negative"]],"+",'class="abil-in" data-in="n" style="width:auto"'); },
+    use:i=>{ const [tid,iid]=(i.k||"").split("|"); const t=tabOf(tid); const o=t&&t.items.find(x=>x.id===iid); if(!o) return false; const sign=i.n||"+"; const tgt=(ENC.charges||[]).map(c=>tabOf(c.t)).find(x=>x&&charged(x).sign!==sign); if(tgt&&tgt!==t){ t.items=t.items.filter(x=>x!==o); o.eq=false; o.stuck=1; tgt.items.push(o); return itemName(o)+" flies to "+tabName(tgt)+" and sticks (can't be equipped)"; } o.eq=false; o.dropped=true; return itemName(o)+" repelled and dropped"; }}
+});
+REG("Item Flux",{
+  spell: (t,tier)=>{ const {o}=pickItem(); if(!o) return "choose the item under the Spell"; const n=[1,2,4,8,16][tierN(tier)]*(ST.roll.itemOpt==="-"?-1:1); const m=(o.mods||[]).find(x=>x&&x.n==="Item Flux"); if(m) m.delta+=n; else addMod(o,{n:"Item Flux",delta:n,spell:1,by:TAB_ID(ST)}); return itemName(o)+" weight "+sgn(n); }
+});
+REG("Item Reconstruction",{
+  order:20,
+  orders: {turnStart:20.15},
+  // equipped items and clothing mend once per turn (10% per copy, up to 50%)
+  turnStart(st,o,notes){ const n=st.traits.filter(x=>x.on!==false&&BYKEY[x.key]&&BYKEY[x.key].n==="Item Reconstruction").length; if(!n) return; const pc=[0.1,0.2,0.3,0.4,0.5][Math.min(4,n)]; let k=0;
+    st.items.forEach(x=>{ if(x.eq&&x.odMax&&x.od>0&&x.od<x.odMax){ x.od=Math.min(x.odMax,x.od+Math.ceil(x.odMax*pc)); k++; } });
+    st.clothes.forEach(c=>{ if(c.eq===false) return; for(const p in c.parts){ const mx=effMax(c,p); if(c.parts[p].cd>0&&c.parts[p].cd<mx){ c.parts[p].cd=Math.min(mx,c.parts[p].cd+Math.ceil(mx*pc)); k++; } } });
+    if(k) notes.push("Item Reconstruction: "+k+" pieces mended ("+Math.round(pc*100)+"%)"); }
+});
+REG("Item Shift",{
+  spell: ()=>{ const {o}=pickItem(); if(!o) return "choose the item"; o.shift=ST.roll.itemOpt||"Weapon"; return itemName(o)+" now works as a "+o.shift+" (same weight tier, same OD; reverts after battle)"; }
+});
+REG("Jinx",{
+  spellFx: t=>({flags:{jinx:PCT20[tierIx(t)]},note:"Rolls in the bottom "+PCT20[tierIx(t)]+"% of the dice fail automatically (5 True Damage to the Main Body)"})
+});
+REG("Lacerate",{
+  special: {spell:1,def:["STR"],noDmg:1,replace:1,land:()=>{ addStatus("Bleed"); return "Bleed inflicted"; }}
+});
+REG("Leave Luck To The Heavens",{
+  spell: ()=>{ const who=rnd(8), c=rnd(100); const opp=TABS.filter(x=>x!==ST&&!isAlly(x,ST)), al=TABS.filter(x=>x!==ST&&isAlly(x,ST)); const pick=ST.roll.vs&&tabOf(ST.roll.vs);
+    const W=[[ST],pick&&isAlly(pick,ST)?[pick]:al.length?[al[0]]:[ST],al.length?al:[ST],[ST].concat(al),pick&&!isAlly(pick,ST)?[pick]:opp.slice(0,1),opp,TABS.filter(x=>x!==ST),TABS.slice()][who-1];
+    return "d8 = "+who+", d100 = "+c+" → "+W.map(tabName).join(", ")+": "+luckApply(c,W); }
+});
+REG("Level Drain",{
+  rules: {levelDrain:1}
+});
+REG("Lewd Healing",{
+  rules: {lewdHealing:1}
+});
+REG("Life Drain",{
+  order:5,
+  orders: {landed:5.04},
+  landed(A,o,T,p,dealt){ if(hitIsPhys(p)&&dealt>0){ const aC=computeFor(A); A.hp["Main Body"]=Math.min(aC.maxOf("Main Body"),aC.hpOf("Main Body")+dealt); return "Life Drain: "+tabName(A)+" +"+dealt+" HP"; } }
+});
+REG("Living Item",{
+  spell: ()=>{ const {t,o}=pickItem(); if(!o) return "choose the item"; const frag=ST.items.findIndex(x=>/Soul Fragment/.test(itemName(x))); if(frag<0) return "needs an equipped Soul Fragment"; ST.items.splice(frag,1); addMod(o,{n:"Tsukumogami",mode:"",soul:""}); return itemName(o)+" becomes a Tsukumogami (choose its Soul on the item)"; }
+});
+// Lock On applies to this Spell: ticked, Single-Target (AOE with Holy), and not stored as a Charge
+function lockOnNow(st,tp){ const R=st.roll; return !!R.lockOn&&hasName(st,"Lock On")&&R.spMode!=="Charge"&&(tp==="Single"||(tp==="AOE"&&boosted(st,"Lock On"))); }
+REG("Lock On",{
+  order:20,
+  orders: {castCost:20.01,rollUI:20.01},
+  // ×3 Mana (AOE ×2 with Holy): the Spell can't be avoided (sent Unavoidable in doCombatRoll)
+  castCost(st,o,c,tp){ if(lockOnNow(st,tp)) c*=tp==="AOE"?2:3; return c; },
+  rollUI(st,o,rtype,ts,R){ if(rtype.startsWith("SPELL:")||(ts&&ts.key)) return `<div class="shrink"><label>&nbsp;</label>${chk("roll.lockOn",R.lockOn,"Lock On (×3 Mana, guaranteed)")}</div>`; }
+});
+REG("Locked Potential",{
+  spellFx: ()=>({flags:{traitsOff:1},note:"Their Traits are disabled"})
+});
+REG("Love Bomb",{
+  special: {spell:1,dmg:x=>fl((fl(ST.cur.pp/[25,20,15,10,5][tierIx(x.tier)])+C.stats.SD)*(x.sdF||1)),note:"PP ÷ tier divisor"}
+});
+REG("Lucky",{
+  spellFx: t=>({flags:{lucky:PCT20[tierIx(t)]},note:"Rolls in the top "+PCT20[tierIx(t)]+"% of the dice succeed automatically"})
+});
+REG("Lust Aura",{
+  order:5,
+  orders: {"always.turnStart":5.03},
+  // active: everyone Near gains 40 PP at the start of their turn
+  always: {turnStart(st,notes){ TABS.filter(t=>t!==st).forEach(t=>{ if(rangeBetween(st,t)==="Near"&&fxNamed(t,"Lust Aura")){ st.cur.pp=Math.min(computeFor(st).ppMax,st.cur.pp+40); notes.push("Lust Aura from "+tabName(t)+": +40 PP"); } }); }},
+  ability: {toggle:()=>!!fxNamed(ST,"Lust Aura"),use:()=>{ const o=fxNamed(ST,"Lust Aura"); if(o){ removeEffect(ST,o.id); return "Lust Aura off"; } addEffect(ST,{name:"Lust Aura",src:"Lust Aura",note:"All Near characters gain +40 PP at the start of their turn"}); return "Lust Aura on"; }}
+});
+REG("Magic Devour",{
+  reaction: {has:()=>hasName(ST,"Magic Devour")&&(hasName(ST,"Mana Barrier")||hasName(ST,"Elemental Immunity")||hasName(ST,"Elemental Resistance")||hasName(ST,"Elemental Absorption")||hasName(ST,"Elemental Affinity")||hasName(ST,"Magic Resistant")),when:p=>p.type==="SPELL"||!!p.textSpell,label:"Magic Devour",
+    run:p=>{ const n=fl(Math.max(p.dmg|0,p.dmgPot|0,p.cost|0,40)/2); ST.cur.mm+=n; let x=""; if(boosted(ST,"Magic Devour")){ const s=ST.status.find(z=>["Physical","Elemental"].includes((STATUS[z.name]||{}).t)); if(s){ ST.status=ST.status.filter(z=>z!==s); x=" · "+s.name+" removed"; } } return {negate:1,txt:"Spell consumed: +"+n+" Mana"+x}; }}
+});
+REG("Magic Mimicry",{
+  ability: {cost:{AP:1},ok:()=>ENC.lastSpell&&ENC.lastSpell.by!==TAB_ID(ST)?"":"No Spell to mimic yet",ui:()=>{ const H=(ENC.spellHist||[]).filter(s=>s.by!==TAB_ID(ST)); const last=H.length?H[H.length-1].by:null; const L=boosted(ST,"Magic Mimicry")?H.filter(s=>s.by===last):H.slice(-1); return sel("",L.map((s,j)=>[H.indexOf(s),s.label+" ("+s.total+")"]),"",'class="abil-in" data-in="k" style="width:auto"')+pickTab(TABS.filter(t=>t!==ST),"target"); },
+    use:i=>{ { const H=ENC.spellHist||[]; if(i.k!=null&&H[+i.k]) ENC.lastSpell=H[+i.k]; } const L=ENC.lastSpell, t=tabOf(i.t); if(!L||!t) return false; pushIncoming(t,ST,{type:L.type,label:"Mimicked "+L.label,total:L.total,dmg:L.dmg,part:L.part||"Main Body",textSpell:L.textSpell||null}); return "Mimicked "+L.label+" ("+L.total+") at "+tabName(t); }}
+});
+REG("Malignus",{
+  order:20,
+  orders: {castCost:20.02},
+  // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands
+  imbue: {rolls:["CUR","ATT"],corrupt:1,minStage:"Blemished",status:{n:"Mindbreak",at:"Head"},land:p=>"Malignus: Curse Roll without conditions"},
+  boostRules: {malignusAgain:st=>st.traits.some(o=>BYKEY[o.key]&&BYKEY[o.key].n==="Malignus")},
+  // Spells imbued with Malignus are free
+  castCost(st,o,c){ if((st.roll.imbue||[]).includes("Malignus")) return 0; }
+});
+REG("Mana Aura",{
+  boostRules: {manaAuraFar:1},
+  ability: {cost:{},ui:()=>numIn("Mana each",ST.cur.manaAura||""),toggle:()=>!!ST.cur.manaAura,use:i=>{ if(ST.cur.manaAura){ delete ST.cur.manaAura; return "Mana Aura off"; } const n=+i.n||0; if(n<=0) return false; if(auto("abilityCost")){ if(ST.cur.ap<1){ note("Mana Aura needs 1 AP."); return false; } ST.cur.ap--; } ST.cur.manaAura=n; return "Mana Aura on: "+n+" Mana to each "+(boosted(ST,"Mana Aura")?"Near or Far":"Near")+" ally at End Turn (1 AP per turn)"; }}
+});
+REG("Mana Cocoon",{
+  order:20,
+  orders: {"always.damaged":20.06},
+  // damage drains Mana instead (×10, Holy ×5) until it runs out
+  always: {damaged(st,r){ if(fxFlag(st,"cocoon")&&r.d>0){ const x=boosted(st,"Mana Cocoon")?5:10; const need=r.d*x; if(st.cur.mm>=need){ st.cur.mm-=need; r.txt+="Mana Cocoon: −"+need+" Mana instead · "; r.d=0; } else { const cov=fl(st.cur.mm/x); st.cur.mm=0; r.d-=cov; r.txt+="Mana Cocoon: Mana ran out · "; } } return r; }},
+  ability: {once:"turn",toggle:()=>!!fxNamed(ST,"Mana Cocoon"),use:()=>{ const o=fxNamed(ST,"Mana Cocoon"); if(o){ removeEffect(ST,o.id); return "Mana Cocoon off"; } addEffect(ST,{name:"Mana Cocoon",src:"Mana Cocoon",flags:{cocoon:1,noPhysStatus:1},note:"Damage to them and their items drains Mana instead (Damage × "+(boosted(ST,"Mana Cocoon")?5:10)+")"}); return "Mana Cocoon on"; }}
+});
+REG("Mana Drip",{
+  order:5,
+  orders: {landed:5.03},
+  landed(A,o,T,p){ if(!OFFR.concat(["SPELL"]).includes(p.type)) return; const n=fl((computeFor(A).stats.MR|0)/(boosted(A,"Mana Drip")?2:4)); if(n){ A.cur.mm+=n; return "Mana Drip: +"+n+" Mana"; } }
+});
+REG("Mana Loan",{
+  order:5,
+  orders: {trackerUI:5.01,"always.turnStart":50.07},
+  // when Mana runs short, borrow the rest (max 10,000 owed)
+  coverMana(st,o,c){ if(payWith()!=="MM") return false; const short=c-st.cur.mm; if(short<=0) return true; if(trkGet(st,"loan")+short>10000) return false; trkAdd(st,"loan",short); st.cur.mm+=short; log("Mana Loan","Borrowed "+short+" Mana (owed "+trkGet(st,"loan")+")"); return true; },
+  trackerUI(st){ if(trkGet(st,"loan")) return `<button class="sm" data-a="loanRepay">Repay from Mana</button>`; },
+  actions: {loanRepay(){ const n=Math.min(ST.cur.mm,trkGet(ST,"loan")); ST.cur.mm-=n; trkAdd(ST,"loan",-n); log("Mana Loan","Repaid "+n+" (owed "+trkGet(ST,"loan")+")"); commit(); }},
+  // unpaid debt eats MR after 10 / 20 turns (+5 each with Prodigious Spellslinger)
+  always: {turnStart(st,notes){ if(trkGet(st,"loan")>0){ st.cur.loanTurns=(st.cur.loanTurns|0)+1; const add=boosted(st,"Mana Loan")?5:0; const mr=computeFor(st).stats.MR|0; const part=st.cur.loanTurns>=20+add?mr:st.cur.loanTurns>=10+add?fl(mr/2):0; if(part>0){ const n=Math.min(part,trkGet(st,"loan"),st.cur.mm); st.cur.mm-=n; trkAdd(st,"loan",-n); notes.push("Mana Loan ("+st.cur.loanTurns+" turns owed): "+n+" MR goes to the debt"); } } else st.cur.loanTurns=0; }}
+});
+REG("Marked",{
+  spellFx: ()=>({flags:{marked:1},note:"Offensive Rolls against them use d100 and ignore negative modifiers"})
+});
+REG("Material Alteration",{
+  spell: ()=>{ const {o}=pickItem(); if(!o) return "choose the item"; const mat=ST.roll.itemOpt&&MATERIALS[ST.roll.itemOpt]?ST.roll.itemOpt:"Metal"; addMod(o,{n:"Material Means",material:mat,spell:1,replace:1}); return itemName(o)+" becomes "+mat+" ("+MATERIALS[mat].d+")"; }
+});
+REG("Meditation",{
+  ability: {cost:{AP:2},use:()=>{ const n=ST.temps.length; ST.temps=ST.temps.filter(t=>!(t.mods&&Object.entries(t.mods).some(([k,v])=>/^(HP|MaxHP)/.test(k)&&+v<0))); return "Max Total HP restored ("+(n-ST.temps.length)+" reductions removed); lost HP stays lost"; }}
+});
+REG("Meld",{
+  ability: {ok:()=>TABS.some(t=>/^Shadow of /.test(tabName(t))&&t.cur&&t.id.name==="Shadow of "+tabName(ST))?"":"Needs your Shadow",ui:()=>pickTab(TABS.filter(t=>t!==ST&&!isAlly(t,ST)&&!fxFlag(t,"shadowless")),"opponent"),use:i=>{ const t=tabOf(i.t); if(!t) return false; addEffect(t,{name:"Meld",src:tabName(ST),unique:1,flags:{resistStr:50},note:tabName(ST)+"'s Shadow can waste their AP or force their actions. Resistance 50+ resists each turn, 90+ cancels (+5 per failure)."}); return "Shadow melds into "+tabName(t)+"'s Shadow"; }}
+});
+REG("Miniaturize",{
+  spell: (t,tier)=>sizeShift(t,tier,-1)
+});
+REG("Moovement",{
+  spellFx: ()=>({dis:["EVA"].concat(ROLLSETS.PHYS),flags:{puppet:1},note:"Puppeted through the Milk they drank; no Physical Offensive Rolls or Evasion"})
+});
+REG("Necromancy",{
+  spell: t=>{ const c=computeFor(t); let n=0; c.parts.forEach(p=>{ if(c.hpOf(p.n)<=0){ t.hp[p.n]=1; n++; } }); t.side=sideOf(ST); const uk=Object.keys(BYKEY).find(k=>BYKEY[k].n==="Undead"); if(uk&&!t.chars.some(o=>o.key===uk)) t.chars.push({id:uid(),key:uk,tier:0,tier2:0,v:0,k:{},c:{},on:true}); return tabName(t)+" rises as an Undead ally ("+n+" parts at 1 HP)"; }
+});
+REG("Nurse",{
+  ability: {ok:()=>trkGet(ST,"mj")?"":"No Milk Jugs",ui:()=>pickTab([ST].concat(TABS.filter(t=>t!==ST)),"who")+numIn("MJ"),
+    use:i=>{ const t=tabOf(i.t)||ST, n=Math.min(+i.n||0,trkGet(ST,"mj")); if(n<1) return false; if(!isAlly(t,ST)&&t!==ST){ note("Feeding an opponent needs an Attack or Lewd Roll: roll it, then use Nurse when it lands."); }
+      const free=boosted(ST,"Nurse")&&(t===ST||rangeBetween(ST,t)==="Near"&&isAlly(t,ST)); if(!free&&auto("abilityCost")){ if(ST.cur.ap<1){ note("Nurse needs 1 AP."); return false; } ST.cur.ap--; }
+      trkAdd(ST,"mj",-n); return mjFeed(ST,t,n)+(free?" (0 AP, Maternal Symbol)":""); }}
+});
+REG("Nympha: Corrupted",{
+  // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
+  // the Violate Roll's strength is the damage potential (set when sent, Casting Modes don't change it)
+  imbue: {rolls:["VIO"],corrupt:1,status:{n:"Thirsty",at:"Mouth"},land:p=>"Nympha: slips past tightness / size limits; can't be challenged with a Violate Roll"}
+});
+REG("Nympha: Pure",{
+  // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
+  imbue: {rolls:["ATT"],status:{n:"Wet",at:"Main Body"},land:()=>{ const n=fxList(ST).length; ST.temps=fxList(ST).filter(e=>!(e.mods&&Object.values(e.mods).some(v=>+v>0))&&!e.sus); (ST.cur.sustain||[]).slice().forEach(s=>sustainCancel(ST,s.link,"Nympha")); return "Nympha: "+(n-ST.temps.length)+" bonuses and Sustained Spells washed away"; }}
+});
+REG("Omni-Directional",{
+  boostRules: {omniCheap:1},
+  rules: {omniDirectional:1}
+});
+REG("Orgasmic Gasp",{
+  special: {spell:1,def:["RES"],replace:1,land:p=>{ const R=ST.roll; R.zone=p.zone||"P"; doSensRoll(Math.max(0,56-1),"Orgasmic Gasp from "+p.from); return "Forced Orgasm (Sensitivity Roll pushed to 56+)"; }}
+});
+REG("Overcharged",{
+  boostRules: {overchargeTop40:1},
+  rules: {overcharged:1}
+});
+REG("Overflowing Vitality",{
+  rules: {vitalityX2:1}
+});
+REG("Overwhelming Force",{
+  spellFx: ()=>({flags:{noMove:1},mods:{},note:"Lead Weight Evasion penalty ×2; can't move except by Teleportation / Exchange"})
+});
+REG("Pain To Pleasure",{
+  spell: bondSpell("Pain To Pleasure")
+});
+REG("Pasteurization",{
+  ability: {ok:()=>trkGet(ST,"mj")>=(boosted(ST,"Pasteurization")?50:100)?"":"Needs "+(boosted(ST,"Pasteurization")?50:100)+" MJ",
+    ui:()=>{ const src=TABS.filter(t=>t!==ST&&t.status.some(s=>s.name==="Lactating")); const L=[]; src.forEach(t=>t.traits.forEach(o=>{ const e=BYKEY[o.key]; if(e&&!o.copied) L.push([e.key,e.n+" ("+tabName(t)+")"]); })); return pickTab([ST].concat(allies()),"who drinks")+(L.length?sel("",L,"",'class="abil-in" data-in="k" style="width:auto"'):'<span class="tiny muted">no Lactating source</span>'); },
+    use:i=>{ const t=tabOf(i.t)||ST; if(!i.k) return false; const need=boosted(ST,"Pasteurization")?50:100; trkAdd(ST,"mj",-need); t.traits.push({id:uid(),key:i.k,tier:0,tier2:0,v:0,k:{},c:{},on:true,copied:"Pasteurization",free:true}); return tabName(t)+" gains "+BYKEY[i.k].n+" until the battle ends (−"+need+" MJ; drinking costs 1 AP per 100 MJ)"; }}
+});
+REG("Perfect Fit",{
+  spell: ()=>{ const {o}=pickItem(); if(!o) return "choose the item"; const s=ST.roll.itemOpt||"Enlarged"; o.mods=(o.mods||[]).filter(x=>!(x&&x.n==="Size Matters")); if(s!=="Normal") o.mods.push({n:"Size Matters",size:s,spell:1}); return itemName(o)+": "+s; }
+});
+REG("Phantom Armor",{
+  spell: t=>{ t.clothes.push({id:uid(),name:"Phantom Armor",layer:"Armor",style:"",w:0,parts:{Chest:{cd:10,max:10}},eq:true,mods:[]}); return tabName(t)+" gains a Phantom Armor piece (Chest)"; }
+});
+REG("Phantom Pain",{
+  order:5,
+  // once per turn a Resistance Roll against the Spell's original strength undoes it (+5 to the next try after each failure)
+  always: {turnStart(st,notes){ fxList(st).filter(x=>x.flags&&x.flags.phantom).forEach(x=>{ const r=rollTotal(st,"RES"), tot=r.total+5*(x.fails|0); if(tot>=(x.flags.phantomStr|0)){ removeEffect(st,x.id); notes.push(x.name+": shaken off (Resistance "+tot+")"); } else { x.fails=(x.fails|0)+1; notes.push(x.name+": Resistance "+tot+" < "+x.flags.phantomStr); } }); }},
+  special: {spell:1,roll:"CUR",def:["RES"],replace:1,land:p=>{ const part=p.part==="Main Body"?"Head":p.part; addEffect(ST,{name:"Phantom Pain: "+part,src:p.from,unique:1,flags:{phantom:part,phantomStr:p.total},note:part+" acts as if at 0 HP. Resistance Roll once per turn against "+p.total+" to undo (+5 per failure)."}); return part+" feels destroyed (Phantom Pain)"; }}
+});
+REG("Polarity Charge",{
+  spell: (t,tier)=>chargeApply(t,ST.roll.polSign||"+",tsType(curTraitSpell())==="AOE")
+});
+REG("Polarity Crash",{
+  order:5,
+  // two opponents attracted to each other: damage by the distance they crossed
+  chargeAttract(st,o,a,b,dist){ if(isAlly(a,st)||isAlly(b,st)) return; const d={Near:2,Far:5,Distant:20}[dist]||2; [a,b].forEach(x=>{ const xC=computeFor(x); x.hp["Main Body"]=Math.max(0,xC.hpOf("Main Body")-d); }); return "Polarity Crash: "+d+" damage to both"; }
+});
+REG("Polarity Cushion",{
+  order:5,
+  // allies they attract keep their Evasion
+  chargeCushion(){ return true; }
+});
+REG("Polarity Scatter",{
+  ability: {ui:()=>pickTab([ST].concat(allies()),"bound character"),use:i=>{ const t=tabOf(i.t)||ST; const bs=Object.entries(t.boundBy||{}).filter(([l,b])=>b&&t.bound[l]).map(([l,b])=>[l,tabOf(b.by)]); const ct=charged(t); if(!ct||!bs.length) return "needs a Charge and a binder"; if(!bs.every(([,b])=>b&&charged(b)&&charged(b).sign===ct.sign)){ note("Every binder needs the same Charge."); return false; }
+    bs.forEach(([l])=>{ t.bound[l]=false; delete t.boundBy[l]; if(t.boundStr) delete t.boundStr[l]; }); placeIn(t,"new"); return tabName(t)+" repelled free of every bind"; }}
+});
+REG("Portal Creation",{
+  reaction: {has:()=>hasName(ST,"Portal Creation"),when:p=>OFFR.includes(p.type)||p.type==="SPELL",label:"Portal (two Barrier Rolls)",run:p=>{ const r1=rnd(100), r2=rnd(100); if(auto("barrierMana")) payMana(manaAdj(r1+r2,false)); if((p.total|0)>=r1+r2) return {txt:"Portals "+r1+" + "+r2+" = "+(r1+r2)+": too slow, the hit still lands"};
+    const A=tabOf(p.fromId); let x=""; if(A){ pushIncoming(A,ST,{type:p.type,label:"Portal: "+p.label,total:p.total,dmg:p.dmg,part:p.part}); if(hasName(ST,"Portal Slice")&&!isRanged(p)&&p.type!=="SPELL"&&ST.cur.sliceTurn!==ST.cur.turn&&p.using){ ST.cur.sliceTurn=ST.cur.turn; const pr=rnd(100)+rnd(100); A.hp[p.using]=0; x=" · Portal Slice ("+pr+"): "+p.from+"'s "+p.using+" at 0 HP (lasting)"; } }
+    return {negate:1,txt:"Portals "+r1+" + "+r2+": redirected at "+p.from+x}; }}
+});
+REG("Possession",{
+  special: {roll:"VIO",ok:()=>hasName(ST,"Apparition")||fxNamed(ST,"Astral Projection")?"":"Needs Apparition",replace:1,land:p=>{ addEffect(ST,{name:"Possessed",src:p.from,unique:1,flags:{resistStr:p.total,possessed:p.fromId},note:p.from+" controls their actions and can use their Traits. Resistance once per turn against "+p.total+" (+5 per failure)."}); return "Possessed by "+p.from; }}
+});
+REG("Power Bomb",{
+  order:20,
+  orders: {targets:20.03},
+  // a Power-mode group Combat Spell also hits whoever is Far from that group (Holy: everyone)
+  targets(st,o,L){ const R=st.roll; if(!(R.type.startsWith("SPELL:")&&rollMode()==="group"&&/Power/.test(R.spMode||""))) return; const g=ENC.groups.find(x=>x.id===R.vsGroup); const extra=TABS.filter(t=>t!==st&&!L.includes(t)&&(boosted(st,"Power Bomb")||(g&&g.members.some(m=>tabOf(m)&&rangeBetween(tabOf(m),t)==="Far")))); return L.concat(extra); }
+});
+REG("Projection",{
+  order:20,
+  orders: {targets:20.04},
+  // these voice special rolls reach everyone they could (Near opponents, or everyone Near)
+  targets(st,o,L){ const sr=curSR(); if(rollMode()==="near"&&sr&&["High-Pitched Shriek","Hypnotic Suggestion","Hypnagogic Tone","Help Me"].includes(sr.name)) return TABS.filter(t=>t!==st&&(sr.aoe==="near"||!isAlly(t,st))); }
+});
+REG("Purge",{
+  spell: (t,tier)=>{ const n=(TIER_PURGE[tier]||40)*(boosted(ST,"Purge")?2:1), b=t.cur.pp; t.cur.pp=Math.max(0,b-n); return tabName(t)+" PP "+b+" → "+t.cur.pp; }
+});
+REG("Purify",{
+  // boosted: its Mana cost uses this Spell tier
+  boostTier: "Minor",
+  spell: t=>{ const n=t.status.length+t.temps.filter(NEG_TEMP).length; t.status=[]; t.temps=t.temps.filter(x=>!NEG_TEMP(x)); return tabName(t)+": "+n+" effects removed"; }
+});
+REG("Push & Pull",{
+  spell: t=>{ if(holdsAny(t)||Object.values(t.bound||{}).some(Boolean)||Object.values(t.pen||{}).some(v=>v>0)) return "can't move a Bound / Penetrated character or one holding someone"; const same=groupOf(t)===groupOf(ST); placeIn(t,same?"new":(groupOf(ST)||{}).id); return tabName(t)+(same?" pushed Far":" pulled Near (grounded for 1 turn if Airborne)"); }
+});
+REG("Rapid Fire",{
+  boostRules: {rapidTwice:1},
+  rules: {rapidFire:1}
+});
+REG("Red Strings",{
+  spellFx: ()=>({dis:["EVA"].concat(ROLLSETS.PHYS),flags:{puppet:1},note:"The caster decides their actions; no Physical Offensive Rolls, Evasion or limb Spells"})
+});
+REG("Refresh",{
+  order:5,
+  orders: {feedMilk:5.01,trackerUI:5.02},
+  // Milk Jugs they feed (or drink) restore that much HP and Mana and remove a Physical Status Effect per 25 (Holy: also −PP)
+  feedMilk(by,o,t,n){ const tC=computeFor(t); const g=n*grantX(by,t); t.hp["Main Body"]=Math.min(tC.maxOf("Main Body"),tC.hpOf("Main Body")+g); t.cur.mm+=g; const k=fl(n/25); const gone=t.status.filter(x=>(STATUS[x.name]||{}).t==="Physical").slice(0,k).map(x=>x.name); t.status=t.status.filter(x=>!gone.includes(x.name)); if(boosted(by,"Refresh")) t.cur.pp=Math.max(0,t.cur.pp-n); return " · +"+g+" HP and Mana"+(gone.length?", removed "+gone.join(", "):""); },
+  trackerUI(st){ if(trkGet(st,"mj")) return `<button class="sm" data-a="mjDrink">Drink Milk (restore HP & Mana = MJ)</button>`; },
+  actions: {
+    mjDrink(){ const n=trkGet(ST,"mj"); if(!n) return; trk(ST).mj=0; ST.hp["Main Body"]=Math.min(C.maxOf("Main Body"),C.hpOf("Main Body")+n); ST.cur.mm+=n; if(boosted(ST,"Refresh")) ST.cur.pp=Math.max(0,ST.cur.pp-n); const k=fl(n/25); const gone=ST.status.filter(s=>(STATUS[s.name]||{}).t==="Physical").slice(0,k).map(s=>s.name); ST.status=ST.status.filter(s=>!gone.includes(s.name)); log("Refresh","Drank "+n+" MJ: +"+n+" HP and Mana"+(gone.length?", removed "+gone.join(", "):"")); commit(); }
+  }
+});
+REG("Replicate",{
+  spell: ()=>{ const {t,o}=pickItem(); if(!o||o.name) return "choose an item (not clothing)"; const c=JSON.parse(JSON.stringify(o)); c.id=uid(); c.eq=false; c.label="Replica of "+itemName(o); addMod(c,{n:"Replica"}); t.items.push(c); return c.label+" created (stats halved)"; }
+});
+REG("Reroute",{
+  order:20,
+  orders: {missed:20.02},
+  // with Portal Creation: a Spell or ranged attack that was evaded can be sent back
+  missed(A,o,p,k,T){ if((p.type==="SPELL"||isRanged(p))&&hasName(A,"Portal Creation")) A.prompts.push({id:uid(),title:"Reroute",text:tabName(T)+" evaded your "+p.label+". Reroute it back at them with two Barrier Rolls?",btns:[{label:"Reroute",fn:"reroute",arg:{t:TAB_ID(T),label:p.label,total:p.total,dmg:p.dmg|0,type:p.type,part:p.part},cls:"primary"},{label:"No",fn:"none"}]}); },
+  prompts: {reroute(a){ const t=tabOf(a.t); if(!t) return; const r=rnd(100)+rnd(100); if(auto("barrierMana")) payMana(manaAdj(r,false)); pushIncoming(t,ST,{type:a.type,label:"Rerouted "+a.label,total:a.total,dmg:a.dmg,part:a.part}); log("Reroute",a.label+" rerouted at "+tabName(t)+" (portals "+r+" Mana)"); }}
+});
+REG("Resize Convenience",{
+  order:20,
+  // Embiggen / Miniaturize don't tear their clothing or drop their items
+  resizeKeep(st,o,what){ return what==="all"; }
+});
+REG("Reverse",{
+  reaction: {when:p=>OFFR.includes(p.type)||p.type==="SPELL",label:"Reverse (time)",run:p=>{ const spell=p.type==="SPELL"||!!p.textSpell; const tier=spell?(p.tier||"Moderate"):isRanged(p)?TIERS5[Math.min(4,fl((p.total|0)/20.01))]:"Moderate"; const c=manaAdj(pkCost(tier,"Single","Normal",0),true);
+    if(auto("spellMana")){ if(!canPay(c)){ return {txt:"needs "+c+" Mana"}; } payMana(c); } const A=tabOf(p.fromId); if((spell||isRanged(p))&&A){ pushIncoming(A,ST,{type:p.type,label:"Reversed "+p.label,total:p.total,dmg:p.dmg,part:p.part}); return {negate:1,txt:"redirected back at "+p.from+" (−"+c+" Mana)"}; } return {negate:1,txt:"undone (−"+c+" Mana)"}; }}
+});
+REG("Reverse Shadow Puppetry",{
+  ability: {ok:()=>TABS.some(t=>t.id.name==="Shadow of "+tabName(ST)&&rangeBetween(ST,t)==="Near")?"":"Your Shadow must be Near",use:()=>{ const sh=TABS.find(t=>t.id.name==="Shadow of "+tabName(ST)); const L=sh&&sh.roll&&sh.roll.lastC; Object.keys(ST.bound||{}).forEach(l=>{ ST.bound[l]=false; }); return "Mimics the Shadow"+(L?" (its last roll "+L.total+")":"")+": bound parts freed, AP and Mana as the Shadow spent"; }}
+});
+REG("Reversed Fortune",{
+  spellFx: ()=>({flags:{reverse:1},note:"Their contests are reversed: wins become losses and vice versa"})
+});
+REG("Revive",{
+  spell: t=>{ const tC=computeFor(t); let n=0; tC.parts.forEach(p=>{ if(tC.hpOf(p.n)<=0){ t.hp[p.n]=1; n++; } }); return tabName(t)+" revived ("+n+" parts at 1 HP)"; }
+});
+REG("Rewind",{
+  order:60,
+  // snapshots of every sheet at the start of each of their turns (the last 6)
+  turnStart(st){ const L=REWIND[TAB_ID(st)]=REWIND[TAB_ID(st)]||[]; L.push({turn:st.cur.turn,data:JSON.stringify({tabs:TABS.map(t=>[TAB_ID(t),t]),enc:ENC})}); if(L.length>6) L.shift(); },
+  spell: ()=>{ const L=REWIND[TAB_ID(ST)]||[]; if(ST.cur.rewound) return "already used this battle"; if(L.length<2) return "no earlier turn to return to"; const s=L[L.length-2]; const d=JSON.parse(s.data); d.tabs.forEach(([id,obj])=>{ const t=tabOf(id); if(t){ Object.keys(t).forEach(k=>{ if(k!=="uid") delete t[k]; }); Object.assign(t,obj); } }); Object.assign(ENC,d.enc);
+  ST.cur.rewound=1; addEffect(ST,{name:"Rewind",src:"Rewind",unique:1,turns:1,flags:{clairvoyant:1},note:"Knows what's coming: actions against them are evaded, theirs are Unavoidable"}); return "Time rewound to the start of turn "+s.turn; }
+});
+REG("Rigged",{
+  spellFx: ()=>({flags:{rigged:1},note:"Rolls other than ATT/LEW/GRA/VIO/CUR/EVA/ESC/STR/RES/Sensitivity always roll 1"})
+});
+REG("Rune Trap",{
+  boostRules: {runeAllParts:1},
+  special: {spell:1,trap:1,noDmg:1}
+});
+REG("Sacratus",{
+  order:20,
+  orders: {"always.damaged":20.02},
+  // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands
+  imbue: {rolls:["ATT"],maxStage:"Blemished",send:{noBar:1,noEvaBonus:1},status:{n:"Dazzled",at:"Head"},land:(p,d)=>"Sacratus: Evasion bonuses and Barriers ignored"+(unholy(ST)?" · damage doubled":"")},
+  // imbued hits on a Fallen Magical Girl, Undead or Demonic deal double damage (×3 for a Sacratus user with Holy)
+  always: {damaged(st,r,p){ if((p.imbue||[]).includes("Sacratus")&&unholy(st)){ const A2=tabOf(p.fromId); const again=A2&&boosted(A2,"Sacratus")&&A2.traits.some(o=>BYKEY[o.key]&&BYKEY[o.key].n==="Sacratus"); r.d*=again?3:2; r.txt+="Sacratus ×"+(again?3:2)+" · "; } return r; }}
+});
+REG("Schrödinger",{
+  ability: {ok:()=>!(fxFlag(ST,"stealth")||fxFlag(ST,"invisible")||fxNamed(ST,"Stop"))?"Only while unobserved (Invisible, Stealth, Stop…)":TABS.some(t=>["Through The Veil","Blind Savant","Animal Ears","Observant"].some(n=>hasName(t,n)))?"Someone can still perceive you":"",ui:()=>sel("",ENC.groups.filter(g=>g!==groupOf(ST)).map(g=>[g.id,groupLabel(g)]).concat([["new","A new position"]]),"",'class="abil-in" data-in="k" style="width:auto"'),use:i=>{ BC_VOLUNTARY++; try{ placeIn(ST,i.k||"new"); } finally{ BC_VOLUNTARY--; } return "Moved for 0 AP while unobserved"; }}
+});
+REG("Selective Casting",{
+  order:20,
+  orders: {targets:20.02,rollUI:20.02},
+  boostRules: {selectiveFree:1},
+  rules: {selectiveCasting:1},
+  // Omni Magic Trait Spells: only opponents or only allies
+  targets(st,o,L){ const R=st.roll, ts=curTraitSpell(); const spell=R.type.startsWith("SPELL:")||!!ts; if(spell&&rollMode()==="omni"&&R.selCast&&ts&&!ts.key) return L.filter(t=>R.selCast==="ally"?isAlly(t,st):!isAlly(t,st)); },
+  rollUI(st,o,rtype,ts,R){ if(ts&&!ts.key&&tsType(ts)==="Omni") return `<div><label>Selective Casting</label>${sel("roll.selCast",[["","Everyone"],["opp","Opponents only"],["ally","Allies only"]],R.selCast||"")}</div>`; }
+});
+REG("Shadow Puppetry",{
+  spell: t=>{ const c=newState(); c.uid=uid(); c.id.name="Shadow of "+tabName(ST); c.side=sideOf(ST); c.id.type=ST.id.type; c.chars=JSON.parse(JSON.stringify(ST.chars.filter(o=>BYKEY[o.key]&&BYKEY[o.key].g==="Form"))); TABS.push(migrate(c)); const g=groupOf(ST); if(g) g.members.push(TAB_ID(c));
+    const s=shadowOf(ST), free=regFirst("shadowFree",ST); if(s&&!free) addEffect(s,{name:"Following",src:tabName(ST),flags:{follow:TAB_ID(ST)},note:"Bound to its Caster's position (Independence frees it)"}); return "Shadow created (Physical Offensive Rolls only)"+(free||""); }
+});
+REG("Shadowless",{
+  spell: t=>{ addEffect(t,{name:"Shadowless",src:tabName(ST),unique:1,flags:{shadowless:1},note:"No Shadow: no Shadow Puppetry, can't be used for Darkness Dive; Incendium and Sacratus damage doubled"}); return tabName(t)+" has no Shadow"; }
+});
+REG("Share",{
+  spell: bondSpell("Share")
+});
+REG("Sharing Is Caring",{
+  ability: {cost:{AP:1},ui:()=>(boosted(ST,"Sharing Is Caring")?pickTab(allies().filter(t=>rangeBetween(ST,t)!=="Distant"),"Near or Far ally"):pickTab(nearAllies(),"Near ally"))+numIn("Mana"),use:i=>{ const t=tabOf(i.t), n=Math.min(+i.n||0,ST.cur.mm); if(!t||n<=0) return false; ST.cur.mm-=n; const g=n*grantX(ST,t); t.cur.mm+=g; return g+" Mana to "+tabName(t)+(g>n?" (doubled)":""); }}
+});
+REG("Shift Phase",{
+  ability: {cost:{AP:1},ok:()=>ST.cur.phaseTurn===ST.cur.turn?"Already switched this turn":"",ui:()=>sel("",[["blue","Blue: immune to Spells"],["red","Red: immune to Physical"],["off","Off"]].concat(boosted(ST,"Shift Phase")&&!ST.cur.phaseInv?[["inv","Invincible for 1 turn (once per battle)"]]:[]),"blue",'class="abil-in" data-in="k" style="width:auto"'),
+    use:i=>{ ST.cur.phaseTurn=ST.cur.turn; ST.temps=ST.temps.filter(t=>t.name!=="Shift Phase"); if(i.k==="off") return "Shift Phase off"; if(i.k==="inv"){ ST.cur.phaseInv=1; addEffect(ST,{name:"Shift Phase",src:"Shift Phase",turns:1,flags:{immunePhys:1,immuneMagic:1},note:"Invincible this turn"}); return "Invincible for 1 turn"; }
+      addEffect(ST,{name:"Shift Phase",src:"Shift Phase",flags:i.k==="blue"?{immuneMagic:1}:{immunePhys:1},note:i.k==="blue"?"Mode Blue: immune to Spells":"Mode Red: immune to Physical"}); return i.k==="blue"?"Mode Blue":"Mode Red"; }}
+});
+REG("Shining Spirit",{
+  rules: {noSpecialStatus:1}
+});
+REG("Shockwave",{
+  order:20,
+  orders: {missed:20.01},
+  // a sonic attack Evaded: Struggle against it or take half its damage
+  missed(A,o,p,k,T){ if(!p.sonic||k!=="EVA") return; if(!rollCheck(T,"STR",p.total,"Shockwave")){ const d=fl((p.dmg|0)/2); const pt=C.parts.some(x=>x.n===p.part)?p.part:"Main Body"; T.hp[pt]=Math.max(0,C.hpOf(pt)-d); return " · Shockwave: "+pt+" −"+d; } return " · Shockwave resisted"; }
+});
+REG("Silence",{
+  spellFx: ()=>({flags:{silenced:1},note:"Can't use, and isn't affected by, the listed Voice abilities"})
+});
+REG("Singularity",{
+  ability: {cost:{AP:1},toggle:()=>!!fxNamed(ST,"Singularity"),use:()=>{ const o=fxNamed(ST,"Singularity"); if(o){ removeEffect(ST,o.id); return "Singularity off"; } addEffect(ST,{name:"Singularity",src:"Gravity Well",flags:{singularity:1},note:"Chronokinesis and Spatiokinesis Spells are delayed: Near 6, Far 4, Distant 2 turns"}); return "Singularity active"; }}
+});
+REG("Skilled Support",{
+  rules: {secondFxRoll:1}
+});
+REG("Slow Heal",{
+  spellFx: t=>({tick:{heal:HEALPCT[tierIx(t)]},unique:1,sustained:false,note:"Restores "+HEALPCT[tierIx(t)]+"% of Max Total HP at the start of every turn until the battle ends"})
+});
+REG("Sonic Boom",{
+  special: {spell:1,dice:200,noMods:1,dmg:x=>fl((PK_BASE(x.tier)+C.stats.SD)*(x.sdF||1))*(hasName(ST,"Amplify")?2:1),info:()=>({sonic:1,shatter:hasName(ST,"Defense Shatter")})}
+});
+REG("Soothing Aura",{
+  spellFx: t=>({tick:{heal:HEALPCT[tierIx(t)],all:1},note:"Restores "+HEALPCT[tierIx(t)]+"% of each body part's HP at the start of every turn"})
+});
+REG("Soul Absorption",{
+  order:5,
+  orders: {landed:5.05},
+  landed(A,o,T,p,dealt){ if(!(dealt>0)) return; const e=fxNamed(A,"Soul Absorption"); if(e) e.mods.HP=(e.mods.HP|0)+dealt; else addEffect(A,{name:"Soul Absorption",src:"Soul Absorption",mods:{HP:dealt},note:"Max HP raised by Soul Absorption for this battle"}); return "Soul Absorption: +"+dealt+" Max HP"; }
+});
+REG("Soul Rend",{
+  special: {spell:1,def:["RES"],replace:1,land:()=>"Soul Rend: disable one Soul Characteristic of the caster's choice (switch it off under Characteristics)"}
+});
+REG("Space Lock",{
+  special: {spell:1,roll:"GRA",replace:1,info:()=>({slTier:tsTier(curTraitSpell())}),land:p=>{ const s={Minor:20,Moderate:40,Major:60,Monumental:80,Magnificent:100}[p.slTier]||20; ST.bound[p.part]=true; (ST.boundStr=ST.boundStr||{})[p.part]=s; (ST.boundBy=ST.boundBy||{})[p.part]={by:"",name:"Space Lock ("+p.from+")"}; return p.part+" locked in space (Bound Roll Strength "+s+"; nobody has to hold it)"; }}
+});
+REG("Spaghettification",{
+  ability: {cost:{AP:1},use:()=>{ const L=nearOf(ST); const w=L.concat([ST]).reduce((a,t)=>a+(computeFor(t).weight|0),0)+L.length*10; L.forEach(t=>{ const tC=computeFor(t); tC.parts.forEach(p=>{ t.hp[p.n]=Math.max(0,tC.hpOf(p.n)-w); }); }); return L.length?w+" Direct Physical Damage to every body part of "+L.map(tabName).join(", "):"nobody is Near"; }}
+});
+REG("Static Burst",{
+  rules: {staticBurst:1}
+});
+REG("Static Charge",{
+  rules: {staticCharge:1}
+});
+REG("Stillness",{
+  // boosted: its Mana cost uses this Spell tier
+  boostTier: "Moderate",
+  spellFx: ()=>({flags:{stillness:1},note:"Elemental / Special Status Effects, toxins and new roll penalties can't be applied"})
+});
+REG("Stop",{
+  ability: {ok:()=>fxNamed(ST,"Stop")?"Already active":"",use:()=>{ const c=1000; if(auto("spellMana")){ if(!canPay(c)){ note("Stop needs 1000 Mana per activation."); return false; } payMana(c); } addEffect(ST,{name:"Stop",src:"Stop",unique:1,turns:1,flags:{clairvoyant:1,immunePhys:1,immuneMagic:1},note:"Time is stopped: actions against them fail, theirs succeed (immune: Apparition, Holy, Demonic, Chronokinesis, active Haste)"}); return "Time stopped (−1000 Mana)"; }}
+});
+REG("Suckle",{
+  spell: t=>{ if(!t.status.some(s=>s.name==="Lactating")) return tabName(t)+" isn't Lactating"; const n=boosted(ST,"Suckle")?100:50; trkAdd(ST,"mj",n); return "+"+n+" MJ from "+tabName(t)+" (they roll Nipple Sensitivity)"; }
+});
+REG("Teleportation",{
+  reaction: {has:()=>hasName(ST,"Teleportation"),when:p=>OFFR.includes(p.type)&&!p.top,label:"Teleport away",run:()=>{ const c=manaAdj(pkCost("Magnificent","Single","Normal",0),true); if(auto("spellMana")){ if(!canPay(c)) return {txt:"needs "+c+" Mana"}; payMana(c); } return {negate:1,txt:"teleported out of the way (−"+c+" Mana)"}; }},
+  spell: t=>{ const same=groupOf(t)===groupOf(ST); if(t===ST){ return "teleported (choose the new position with Move)"; } placeIn(t,same?"new":(groupOf(ST)||{}).id); return tabName(t)+" teleported "+(same?"away":"to "+tabName(ST)); }
+});
+REG("Terra: Corrupted",{
+  // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
+  // one extra Sensitivity Penalty Effect: the chart result for damage potential ÷ 2, no Sensitivity Roll and no PP
+  imbue: {rolls:["LEW"],corrupt:1,status:{n:"Petrified",at:"any"},land:p=>{ const n=fl((p.dmgPot|0)/2); if(n<1) return "Terra: no Sensitivity Penalty (damage potential "+(p.dmgPot|0)+")";
+    ST.cur.sensFixed=n; ST.cur.sensNoPP=1; const t=sensAs(ST,p.zone||"P",0,"Terra: Corrupted"); delete ST.cur.sensFixed; delete ST.cur.sensNoPP; return "Terra: Sensitivity Penalty Effect for "+n+" ("+t+")"; }}
+});
+REG("Terra: Pure",{
+  // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
+  // a hit on the Main Body: damage dealt ÷ 5 Weight for 1 turn (stacks)
+  imbue: {rolls:["ATT"],status:{n:"Brittle",at:"any"},land:p=>{ if(p.part!=="Main Body") return ""; const w=fl((p._dealt|0)/5); if(!w) return ""; addEffect(ST,{name:"Terra weight",src:p.from,flags:{addWeight:w},turns:1,note:"+"+w+" Weight for 1 turn"}); return "Terra: +"+w+" Weight for 1 turn"; }}
+});
+REG("Time Shift",{
+  special: {spell:1,roll:"CUR",def:["RES"],replace:1,ui:()=>`<div><label>Direction</label>${sel("roll.shiftDir",[["back","Backwards"],["fwd","Forwards"]],ST.roll.shiftDir||"back")}</div>`,info:()=>({dir:ST.roll.shiftDir||"back"}),
+    land:p=>{ if(["Undead","Avatar","Immortal","Apparition","Holy","Demonic"].some(n=>hasName(ST,n))) return "Immune to Time Shift"; addEffect(ST,{name:"Time Shift ("+(p.dir==="fwd"?"Forwards":"Backwards")+")",src:p.from,unique:1,flags:{resistStr:p.total},mods:{"HP/":4,"MM/":4},dice:{ATT:10,GRA:10,LEW:10,CUR:10,VIO:10,EVA:10},note:"Max HP and Mana quartered; Offensive and Evasion use d10 (special Characteristics react as written). Resistance once per turn (+5 per failure)."}); return "Time Shifted "+(p.dir==="fwd"?"forwards":"backwards"); }}
+});
+REG("Tri Elemental Mastery",{
+  order:5,
+  imbueMax(st,o,v){ return Math.max(v,3); }
+});
+REG("True Doll",{
+  spell: t=>{ const c=JSON.parse(JSON.stringify(t)); c.uid=uid(); c.incoming=[]; c.log=[]; c.prompts=[]; c.id.name="Doll of "+tabName(t); TABS.push(c); const g=groupOf(t); if(g) g.members.push(TAB_ID(c)); return "Doll of "+tabName(t)+" created"; }
+});
+REG("True Elemental Mastery",{
+  order:5,
+  imbueMax(st,o,v){ return Math.max(v,6); }
+});
+REG("Twilight",{
+  ability: {ok:()=>shadowOf(ST)?"":"Needs your Shadow",use:()=>{ const s=shadowOf(ST); let n=0; ST.traits.forEach(o=>{ const e=BYKEY[o.key]; if(e&&e.b==="Magic"&&e.g!=="Umbrakinesis"&&/Spell/.test(e.meta||"")&&!s.traits.some(x=>x.key===o.key)){ s.traits.push({id:uid(),key:o.key,tier:o.tier|0,tier2:0,v:0,k:{},c:{},on:true,copied:"Twilight",free:true}); n++; } }); s.cur.mm=ST.cur.mm; return "The Shadow can cast "+n+" of your Spells (Mana comes from you)"; }}
+});
+REG("Unseen Danger",{
+  spellFx: ()=>({flags:{unseen:1},note:"Opponents defend against their Combat Spells with d10; attacking doesn't end Invisibility / Stealth"})
+});
+// Magic Trait Spells that resolve differently
+REG("Unseen Hand",{
+  special: {spell:1,dmg:x=>fl((PK_BASE(x.tier)+C.stats.SD)*C.pdFactor),note:"Physical damage"}
+});
+REG("Ventus: Corrupted",{
+  // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
+  // damage potential ÷ 10 Sensitivity Rolls without PP
+  imbue: {rolls:["LEW"],corrupt:1,status:{n:"Airhead",at:"Head"},land:p=>{ const n=fl((p.dmgPot|0)/10); if(n<1) return "Ventus: no extra Sensitivity Rolls (damage potential "+(p.dmgPot|0)+")";
+    ST.cur.sensNoPP=1; const t=sensAs(ST,p.zone||"P",0,"Ventus: Corrupted",n); delete ST.cur.sensNoPP; return "Ventus: "+n+" Sensitivity Roll"+(n>1?"s":"")+" without PP ("+t+")"; }}
+});
+REG("Ventus: Pure",{
+  // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
+  imbue: {rolls:["ATT"],flipPen:1,status:{n:"Lightheaded",at:"Head"},land:()=>"Ventus: targeting penalty became a bonus"}
+});
+REG("Void",{
+  spellFx: ()=>({dis:["EVA"],flags:{noMove:1,noTarget:1,hidden:1},note:"Can't move, target or Evade; can't be targeted from outside"})
+});
+REG("Voodoo Karma",{
+  spell: bondSpell("Voodoo Karma")
+});
+REG("Voodoo Protection",{
+  spell: bondSpell("Voodoo Protection")
+});
+// Wall: a Barrier Roll (Mana Barrier dice and modifiers) sets its HP; it takes Offensive Rolls in the character's stead, and only
+// Physical / Combat Spell damage wears it down. Mana Barrier Specialties work the Wall way (Elemental Absorption = Elemental Protection)
+const wallSpec=(st,n)=>advHas(st,"Mana Barrier",A=>(A.spec||[]).includes(n));
+// the Wall protecting st: their own, or a Near ally's with Barrier Guardian
+function wallFor(st){ const up=x=>x.cur.wall&&x.cur.wall.hp>0; if(up(st)) return st; const g=groupOf(st);
+  return g?g.members.map(tabOf).find(x=>x&&x!==st&&isAlly(x,st)&&up(x)&&wallSpec(x,"Barrier Guardian"))||null:null; }
+// the Wall comes down: cooldown 2 turns (1 with Energy Efficient Barrier, +extra), Barrier Refund returns its Mana
+function wallBreak(O,extra){ const W=O.cur.wall; O.cur.wall=null; const cd=(wallSpec(O,"Energy Efficient Barrier")?1:2)+(extra|0); O.cur.wallCD=O.cur.turn+cd; let t="Wall destroyed ("+cd+"-turn cooldown)";
+  if(W&&W.mana&&wallSpec(O,"Barrier Refund")){ const mx=computeFor(O).stats.MM; O.cur.mm=Math.min(Math.max(mx,O.cur.mm),O.cur.mm+W.mana); t+=" · Barrier Refund: +"+W.mana+" Mana"; } return t; }
+const WALL_ELEM=/^(Incendium|Fulgur|Glacialis|Terra|Ventus|Nympha)/;
+REG("Wall",{
+  reaction: {has:()=>!!wallFor(ST),when:p=>OFFR.includes(p.type)||p.type==="SPELL",label:"Wall takes it",run:p=>{ const O=wallFor(ST), W=O.cur.wall, by=O===ST?"":" ("+tabName(O)+"'s, Barrier Guardian)";
+    if(p.imbue&&p.imbue.some(n=>/Sacratus/.test(n))||/Rune Trap/.test(p.label)) return {txt:"bypasses Wall"};
+    const A=tabOf(p.fromId), hurts=p.type==="ATT"||p.type==="SPELL", x=[];
+    let d=!hurts?0:(hasName(O,"Shield Mastery")&&pctOf(p)<=0.2)?0:(p.dmg|0);
+    if(d&&wallSpec(O,"Elemental Absorption")&&(p.imbue||[]).some(n=>WALL_ELEM.test(n))){ d=fl(d/2); x.push("Elemental Protection: Elemental damage halved"); }
+    W.hp-=d;
+    if(W.hp<=0&&wallSpec(O,"Shatter Resistant")&&!W.held){ W.hp=1; W.held=1; x.push("Shatter Resistant: holds at 1 HP (once per Wall)"); }
+    const near=A&&!isAlly(A,O)&&rangeBetween(O,A)==="Near";
+    // Counter Barrier: a chunk of Wall flies back at a Near attacker who damaged it (avoidable against the Wall's Barrier Roll)
+    if(near&&d>0&&wallSpec(O,"Counter Barrier")){ pushIncoming(A,O,{type:"ATT",label:"Counter Barrier (chunk of Wall)",total:W.roll,dmg:d,part:"Main Body"}); x.push("Counter Barrier: "+d+" damage sent at "+tabName(A)); }
+    // Bounce: a Near Physical Attack is reflected; unavoidable on the attacking body part, ranged ones can be avoided
+    if(near&&p.type==="ATT"&&wallSpec(O,"Bounce")){ if(isRanged(p)){ pushIncoming(A,O,{type:"ATT",label:"Bounce (reflected "+p.label+")",total:W.roll,dmg:p.dmg|0,part:"Main Body"}); x.push("Bounce: reflected at "+tabName(A)); }
+      else x.push("Bounce: "+hitTab(A,p.using||"Main Body",p.dmg|0)); }
+    let t="Wall"+by+" absorbs "+d+(hurts?"":" (only Physical / Combat Spell damage wears it down)")+" ("+Math.max(0,W.hp)+" HP left)"; if(W.hp<=0) t+=" · "+wallBreak(O);
+    return {negate:1,txt:t+x.map(s=>" · "+s).join("")}; }},
+  ability: {cost:{AP:1},
+    ok:()=>{ if(ST.cur.wall) return wallSpec(ST,"Barrier Burst")?"":"Wall is already up"; if((ST.cur.wallCD|0)>ST.cur.turn) return "Cooldown until turn "+ST.cur.wallCD; if(!C.dice.BAR) return "Can't make Barrier Rolls";
+      const th=wallSpec(ST,"Energy Efficient Barrier")?50:100; return ST.cur.mm<th?"Needs "+th+" Mana to start a Barrier Roll":""; },
+    ui:()=>ST.cur.wall?'<span class="tiny muted">Barrier Burst at</span>'+sel("",ENC.groups.map(g=>[g.id,groupLabel(g)]),(groupOf(ST)||{}).id||"",'class="abil-in" data-in="k" style="width:auto"')
+      :wallSpec(ST,"Energy Efficient Barrier")?sel("",[["50","d50"],["100","d100"]],"50",'class="abil-in" data-in="k" style="width:auto"'):"",
+    use:i=>{ const W=ST.cur.wall;
+      // Barrier Burst: the Wall becomes an AOE Physical Attack, damage = its remaining HP; +1 turn of cooldown
+      if(W){ const g=ENC.groups.find(x=>x.id===i.k)||groupOf(ST); const T=(g?g.members.map(tabOf):[]).filter(x=>x&&x!==ST&&!isAlly(x,ST)); if(!T.length){ note("No opponents in that group."); return false; }
+        const r=rollTotal(ST,"ATT"); T.forEach(t=>pushIncoming(t,ST,{type:"ATT",label:"Barrier Burst (Wall)",total:r.total,dmg:W.hp,part:"Main Body",wallBurst:1}));
+        return "Barrier Burst: Attack "+r.total+", "+W.hp+" damage at "+T.map(tabName).join(", ")+" · "+wallBreak(ST,1); }
+      const dice=i.k==="100"?100:C.dice.BAR, rr=C.rolls.BAR||{}, raw=rnd(dice), total=Math.max(1,fl(raw*(rr.factor||1))+(rr.add|0));
+      const cost=auto("barrierMana")?manaAdj(raw,false):0; if(cost) payMana(cost); const rp=hasName(ST,"Reinforced Protection"), hp=total*(rp?2:1);
+      ST.cur.wall={hp,max:hp,roll:total,mana:cost};
+      return "Wall: Barrier Roll d"+dice+" "+raw+(total!==raw?" → "+total:"")+" · "+hp+" HP"+(rp?" (Reinforced Protection ×2)":"")+(cost?" · −"+cost+" Mana":"")+" (Offensive Rolls hit the Wall first)"; }},
+  // Barrier Burst landed: Penetration is disrupted and Grapple Rolls are disabled for 1 turn
+  always: {afterHit(st,p){ if(!p.wallBurst) return; const h=holdsOf(st).pen; h.forEach(x=>endPen(x.t,x.hole,"disrupted by Barrier Burst")); addEffect(st,{name:"Barrier Burst",src:p.from,dis:["GRA"],turns:1,note:"Can't make Grapple Rolls"}); return "Barrier Burst: "+(h.length?"Penetration disrupted, ":"")+"no Grapple Rolls for 1 turn"; }}
+});
+REG("Weightless",{
+  spellFx: ()=>({mods:{"WC/":4},flags:{dmgTakenX:4},note:"Feather Weight bonuses ×2, Escape / Struggle penalties ×2, damage taken ×4, WC ÷4"})
+});
+REG("White Armoury",{
+  ability: {cost:{AP:1},ui:()=>numIn("MJ"),use:i=>{ const n=Math.min(+i.n||0,trkGet(ST,"mj")); const v=boosted(ST,"White Armoury")?n:fl(n/2); if(v<1){ note("Needs enough Milk Jugs for OD 1 (MJ ÷ 2)."); return false; } trkAdd(ST,"mj",-n); giveItem(ST,"Weapon User","Milk weapon ("+n+" MJ: damage & OD "+v+")",{od:v}); return "Milk weapon from "+n+" MJ (damage & OD "+v+")"; }}
+});
+REG("Wordless Connection",{
+  spell: bondSpell("Wordless Connection")
+});
+REG("World Flow",{
+  order:5,
+  orders: {imbueCost:5.03},
+  imbueCost(st,o,c){ return c-1; }
+});
+REG("Yin Yang Mastery",{
+  order:20,
+  // Sacratus and Malignus together in one roll
+  imbueCap(st,o,v){ const I=st.roll.imbue||[]; return I.includes("Sacratus")&&I.includes("Malignus")?Math.max(v,2):v; }
+});

@@ -1,0 +1,90 @@
+=== PAGE 1 ===
+General Character Sheet (Manual Version)
+ ==================== ==[ COMBAT ]== ==================== Lv: X (
+Heroine / Villain / Distinguished Only
+) EP: X (
+Heroine / Villain / Distinguished Only
+) Category: (
+Enemy Only
+)
+ Health Points [HP] ➢ Main Body: X/X ➢ Body Part: X/X
+ Mana Meter [MM] : X/X Mana Recover [MR]: +X per Post
+ Style Points [SP]: X/X
+ Weight Capacity [WC]: X/X
+ Action Points [AP]: X
+ Corruption: X/X
+ Offensive Roll Modifiers ➢ Attack [ATT] : +0 ➢ Grapple [GRA] : +0 ➢ Lewd [LEW] : +0 ➢ Curse [CUR] : +0 ➢ Violate [VIO] : +0
+ Reactionary Roll Modifiers ➢ Evasion [EVA] : +0 ➢ Escape [ESC] : +0 ➢ Struggle [STR] : +0 ➢ Resistance [RES] : +0
+ General Damage Formula: (Additive + Additive) x (Multiplier + Multiplier) / (Divider + Divider)
+ Physical Damage [PD]
+ ➢ Base Physical [BPD] : (2) x (1) / (1) ➢ Extra Physical [EPD]: (0) x (1) / (1)
+ Spell Damage [SP]
+ === PAGE 2 ===
+➢ Minor : (0) x (1) / (1)
+ ➢ Moderate : (0) x (1) / (1)
+ ➢ Major : (0) x (1) / (1)
+ ➢ Monumental : (0) x (1) / (1)
+ ➢ Magnificent : (0) x (1) / (1)
+ Damage Modifiers List All Passive Damage Modifiers And What Circumstances They Would Be Applied. If They Do Not Require Specific Circumstances To Use, State 'Always On”.
+ ➢ Base Physical : ➢ Extra Physical : ➢ Spell :
+ ==================== ==[ CLOTHING ]== ====================
+ Underclothes Outerwear Overwear Covered Head
+ 
+ Shoulders
+ 
+ Right Upper Arm
+ 
+ Right Lower Arm
+ 
+ Left Upper Arm
+ 
+ Left Lower Arm
+ 
+ Chest X/X
+ 
+ Stomach X/X
+ 
+ Hips
+ X/X
+ Ass
+ X/X
+ Genitalia
+ X/X
+ Right Upper Leg
+ X/X
+ Right Lower Leg
+ 
+ Left Upper Leg
+ X/X
+ Left Lower Leg
+ 
+ Total
+ 
+ === PAGE 3 === Max Total CD: X Total Max CD of All Equipped Clothing ÷ 30 = Lewd & Violate Penalty (Rounded Down)
+ Clothing Name | Wearable Type: Total Clothing Durability [CD]: X/X ➢ Body Part A ➢ Body Part B
+ Clothing Name | Wearable Type: Total Clothing Durability [CD]: X/X ➢ Body Part A ➢ Body Part B ➢ Body Part C ➢ Body Part D ➢ Body Part E
+ ==================== ==[ PLEASURE ]== ==================== Pleasure Points [PP] : 0 (D10)
+ Roll Modifiers ALL [SEN] : +0 —--------- Non-Erotic [SEN-NE] : +0 Oral [SEN-O] : +0 Breasts [SEN-B] : +0 Ass [SEN-A] : +0 Nipples [SEN-N] : +0 Pussy [SEN-P] : +0 Clit [SEN-CT] : +0 Cock [SEN-CK] : +0
+ ==================== ==[ PENETRATION ]== ==================== Oral : Stage 0 Ass : Stage 0 Pussy : Stage 0 Cock : Stage 0
+ ==================== ==[ PASSIVE BONUSES/PENALTIES ]== ====================
+ === PAGE 4 ===
+List all Bonuses / Penalties gained from Characteristics and Traits.
+ ==================== ==[ TEMPORARY BONUSES/PENALTIES ]== ====================
+ List all Bonuses / Penalties gained during Battle.
+ ==================== ==[ CHARACTERISTICS ]== ====================
+ List and number each Characteristic.
+ ==================== ==[ TRAITS ]== ====================
+ Trait Points [TP] : X/X
+ List and number each Trait.
+ ==================== ==[ ITEMS ]== ====================
+ List all Items along with their Weight.
+ ==================== ==[ KINKS & LIMITS ]== ====================
+ ==================== ==[ ACTIVE BLESSINGS & CURSES ]== ====================
+ List and number each Curse gained.
+ ==================== ==[ BLESSING & CURSE EFFECTS ]== ====================
+ List the Effects of all Active Curses.
+ === PAGE 5 ===
+==================== ==[ FAVORED CURSES ]== ====================
+ List and number each Curse you wish to have your character afflicted with.
+ ==================== ==[ OTHER ]== ====================
+ 

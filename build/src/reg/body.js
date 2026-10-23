@@ -1,0 +1,862 @@
+// ======================= REGISTRY: Body Characteristics =======================
+// One REG("Name", { … }) per entry, in alphabetical order. Slots and their arguments: see reg/core.js.
+REG("Aggressive",{
+  apOnly: {label:"Tentacle",re:/^Tentacle$/,lost:apPartLost}
+});
+REG("Animal Ears",{
+  order:5,
+  boostRules: {secondEvasion:1},
+  trapImmune(){ return true; }
+});
+REG("Ankle Biter",{
+  rules: {smallTarget:1}
+});
+REG("Aphrodisiac Cum",{
+  order:5,
+  orders: {cumInto:5.01},
+  cumInto(st,o,t,hole){ const i=CUM_AT[hole]??0; const pp=[5,10,15,20][i], sb=[2,4,6,8][i]; t.cur.pp=Math.min(computeFor(t).ppMax,t.cur.pp+pp); addEffect(t,{name:"Aphrodisiac Cum",src:tabName(st),next:true,mods:{SEN:sb},note:"+"+sb+" to the next Sensitivity Roll"+(hole==="Oral"?"; their Lewd / Violate force Oral Sensitivity":"")}); return tabName(t)+" +"+pp+" PP"; }
+});
+REG("Attack Order",{
+  ability: {ok:voiceBlock,use:()=>{ const L=[ST].concat(nearOf(ST).filter(t=>isAlly(t,ST))); const b=2*L.length; L.forEach(t=>addEffect(t,{name:"Attack Order",src:tabName(ST),unique:1,mods:{OFF:b*grantX(ST,t)},turns:1,note:"Coordinated: +"+b*grantX(ST,t)+" while targeting the same opponent (participants spend 1 AP)"})); return L.length+" participants: +"+b+" Offensive this turn"; }}
+});
+REG("Attractive Privilege",{
+  order:5,
+  orders: {targeted:5.03},
+  // Lewd / Violate against them are doubled
+  targeted(st,o,P){ if(P.type==="LEW"||P.type==="VIO"){ P.total*=2; P.label+=" (×2 Attractive Privilege)"; } },
+  grantIn(st,o,x){ return x*2; }
+});
+REG("Audacious",{
+  ability: {toggle:()=>!!ST.cur.audacious,use:()=>{ ST.cur.audacious=!ST.cur.audacious; return ST.cur.audacious?"Next combat roll: d2 after modifiers (1 = ×2, 2 = 0)":"Audacious cancelled"; }}
+});
+// Awakened Power: once per battle, Awakened for 3 turns then Backlash for 3
+const NIP_ERECT=s=>{ const c=s.chars.find(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].g==="Nipples"&&BYKEY[o.key].s==="Main"); const f=c&&BYKEY[c.key].fl; return f&&f.nipT!=null?f.nipT:100; };
+const CLIT_ERECT=s=>{ const c=s.chars.find(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].g==="Clit"&&BYKEY[o.key].s==="Main"); const f=c&&BYKEY[c.key].fl; return f&&f.clitT!=null?f.clitT:100; };
+function awakenStart(st,z){ const n=z==="N"?"Awakened Power: Nipples":"Awakened Power: Clit"; const o=recOf(st,n); if(!o||!st.cur.inBattle) return; st.cur.awaken=st.cur.awaken||{}; if(st.cur.awaken[z]) return;
+  if((st.cur.pp|0)<(z==="N"?NIP_ERECT(st):CLIT_ERECT(st))) return; st.cur.awaken[z]=st.cur.turn; awakenSync(st); log(n,"Awakened for 3 turns, then Backlash for 3"); }
+function awakenSync(st){ [["N","Awakened Power: Nipples"],["CT","Awakened Power: Clit"]].forEach(([z,n])=>{ const o=recOf(st,n); if(!o) return; const t0=(st.cur.awaken||{})[z]; const age=t0==null?-1:st.cur.turn-t0; setCond(o,"Awakened",age>=0&&age<3); setCond(o,"Backlash",age>=3&&age<6); }); }
+REG("Avatar",{
+  rules: {avatar:1}
+});
+REG("Awakened Power: Clit",{
+  order:30,
+  sensPost(st,o){ if((st.roll.zone||"P")==="CT"&&st.roll.src!=="Other / forced") awakenStart(st,"CT"); },
+  sync(st){ awakenSync(st); },
+  always:{ battleStart(st){ st.cur.awaken={}; }, battleEnd(st){ st.cur.awaken={}; } }
+});
+REG("Awakened Power: Nipples",{
+  order:30,
+  sensPost(st,o){ if((st.roll.zone||"P")==="N"&&st.roll.src!=="Other / forced") awakenStart(st,"N"); },
+  sync(st){ awakenSync(st); }
+});
+REG("Barded",{
+  apOnly: {label:"Tentacle",re:/^Tentacle$/,lost:apPartLost}
+});
+REG("Beaming Gaze",{
+  special: {roll:"ATT",noAP:1,once:"turn",cost:{SP:10},anyRange:1,dmg:()=>C.stats.SP,label:"Beaming Gaze"}
+});
+REG("Beast Tongue",{
+  boostRules: {tongueDouble:1},
+  apOnly: {label:"Tongue",re:/Tongue/,lost:apPartLost}
+});
+// Packing Heat / Stallion / Behemoth and Girthy: opponent Sensitivity bonus on a successful Cock Violate at Stage 2+ (one label for the total)
+const OPP_SEN_GIRTHY=[4,8,12];
+function cockOppSen(st,P,t,info,b){ const R=st.roll, type=rollInfoType(info); if(!b||!(type==="VIO"&&/Cock/.test(R.part||"Cock")&&!/Tentacle|Arm|Item/.test(R.part||""))) return;
+  const h=holeFor(P.zone), stg=h?(t.pen[h]|0):0; if(stg<1) return; P.sensBonus=(P.sensBonus|0)+b;
+  const re=/ \(\+(\d+) opponent Sensitivity\)/; if(re.test(P.label)) P.label=P.label.replace(re,(m,x)=>" (+"+(+x+b)+" opponent Sensitivity)"); else P.label+=" (+"+b+" opponent Sensitivity)"; }
+const mainCockOppSen=(st,P,t,info)=>cockOppSen(st,P,t,info,C.flags.blank&&C.flags.blank.Cock?0:(C.flags.oppSen|0));
+REG("Behemoth",{
+  order:30,
+  send(st,o,P,t,info){ mainCockOppSen(st,P,t,info); }
+});
+REG("Bite Down",{
+  reaction: {when:p=>p.type==="VIO"&&p.zone==="O",roll:"ATT",label:"Bite Down (Attack)",win:p=>{ const A=tabOf(p.fromId); return A?hitTab(A,penetrator(p),C.stats.BPD+C.stats.EPD):""; }}
+});
+REG("Blind Savant",{
+  order:30,
+  immune:["Sneak Peek Distraction","Stalker Tentacle","Smoke Bomb","Flashbang","Fake Threat","Bael","Void","Invisibility","Unseen Danger","Stealth","Flasher","Positive Reinforcement","Blindfold","Trance Goggles","Dazzled"],
+  // defending: Stalker Tentacle's d10 Evasion doesn't apply; Evasion two / three dice tiers lower against Far / Distant attackers
+  targeted(st,o,P,A){ const tC=computeFor(st); if(P.sr==="Stalker Tentacle") delete P.defDice; const rg=rangeBetween(A,st); if(rg==="Far"||rg==="Distant"){ const d=diceDown(tC.dice.EVA||100,rg==="Far"?2:3); P.defDice=Object.assign({},P.defDice||{},{EVA:d||1}); if(!d) P.undodge=true; } },
+  // attacking: unseen / Marked targets don't change their dice; two / three tiers lower against Far / Distant
+  diceVs(st,o,a,key,t,dice){ const [dv,dn]=a; if(!OFFR.includes(key)) return a; const T=rollTargets(); if(T.length!==1) return a;
+    let d=dice, n=""; if(dn&&!/unseen|Marked/.test(dn)){ d=dv; n=dn; }
+    const rg=rangeBetween(ST,T[0]); if(rg==="Far"||rg==="Distant"){ const x=diceDown(d,rg==="Far"?2:3); return [x||1,(n?n+"; ":"")+"Blind Savant vs "+rg+": d"+(x||"— (disabled)")]; } return [d,n]; },
+  block(st){ const t=ST.roll.type||""; if(!OFFR.includes(t)) return; const T0=rollTargets(); if(T0.length!==1) return; const rg=rangeBetween(ST,T0[0]); if((rg==="Far"||rg==="Distant")&&!diceDown(C.dice[t]||100,rg==="Far"?2:3)) return ["Blind Savant","Dice lowered below d10 against a "+rg+" target: the roll is disabled"]; }
+});
+REG("Bloom Tentacle",{
+  order:20,
+  orders: {send:5.02},
+  // Nipple / Clit Tentacle rolls ignore clothing (Singular Type: penalties doubled)
+  send(st,o,P){ if((P.type==="LEW"||P.type==="VIO")&&/Tentacle/.test(st.roll.part||"")&&(P.zone==="N"||P.zone==="CT")){ P.bareSkin=1; if(boosted(st,"Bloom Tentacle")) P.bloom=1; } },
+  // Singular Type: Nipple / Clit penalty results doubled (bloomX is set by its Lewd Rolls)
+  always: {sensPenalty(st,mods){ if(mods&&st.cur.bloomX) return Object.fromEntries(Object.entries(mods).map(([k,v])=>[k,v*2])); }}
+});
+REG("Brainwashing Cum",{
+  order:5,
+  orders: {cumInto:5.02},
+  cumInto(st,o,t,hole){ const i=CUM_AT[hole]??0; stackFx(t,"Brainwashing Cum",tabName(st),"RES",-[2,4,6,8][i],e=>"Resistance "+e.mods.RES+" until "+tabName(st)+" is Defeated or the battle ends"); return tabName(t)+" Resistance "+-[2,4,6,8][i]; }
+});
+REG("Bumpy Tentacle",{
+  order:5,
+  orders: {send:5.06},
+  send(st,o,P){ if(P.type==="VIO"&&/Tentacle/.test(st.roll.part||"")) P.sensBonus=(P.sensBonus|0)+(boosted(st,"Bumpy Tentacle")?20:5); }
+});
+REG("Clean Conscience",{
+  order:30,
+  sync(st){ if((st.cur.pp|0)>=1000) swapChar(st,"Clean Conscience","Perverted Thoughts","1000 PP reached: Purity lost"); }
+});
+REG("Clench",{
+  ability: {cost:{AP:1},ok:()=>(ST.pen.Ass|0)>0?"":"Nothing is in your Ass",use:()=>{ const b=(ST.penBy||{}).Ass; const A=b&&tabOf(b.by); if(A){ A.ejac.delays=(A.ejac.delays|0)+1; addEffect(A,{name:"Clenched",src:tabName(ST),turns:1,note:"Ejaculation delayed by "+tabName(ST)}); } return "Ejaculation delayed"+(A?" for "+tabName(A):""); }}
+});
+REG("Cock Metamorphose",{
+  ability: {cost:{AP:1},use:()=>{ const g=ST.id.genitals; ST.id.genitals=g==="Both"?"Pussy":"Both"; setTimeout(()=>lockSweep("Genitals changed to "+ST.id.genitals+"."),0); return "Genitals "+g+" → "+ST.id.genitals; }}
+});
+REG("Codependency",{
+  order:5,
+  grantOut(st,o,x){ return x*2; }
+});
+REG("Comakinetic Generation",{
+  ability: {once:"turn",ui:()=>{ const L=E.filter(e=>e.b==="Body"&&e.g==="Hair"&&e.s==="Main"); const cur=ST.chars.find(o=>BYKEY[o.key]&&BYKEY[o.key].g==="Hair"&&BYKEY[o.key].s==="Main"); return sel("",L.map(e=>[e.key,e.n]),cur?cur.key:"",'class="abil-in" data-in="k" style="width:auto"'); },
+    use:i=>{ const o=ST.chars.find(o=>BYKEY[o.key]&&BYKEY[o.key].g==="Hair"&&BYKEY[o.key].s==="Main"); if(!i.k) return false; const was=o?BYKEY[o.key].n:"none"; if(o) o.key=i.k; else ST.chars.push({id:uid(),key:i.k,tier:0,tier2:0,v:0,k:{},on:true}); return "Main Hair "+was+" → "+BYKEY[i.k].n+" (extra Hair Mana returns to MM; Secondaries that need a longer length are disabled)"; }}
+});
+REG("Come Get Some",{
+  ability: {once:"turn",ok:voiceBlock,ui:()=>{ const G=ENC.groups.filter(g=>g!==groupOf(ST)||g.members.length>1); return sel("",G.map(g=>[g.id,groupLabel(g)]),"",'class="abil-in" data-in="g" style="width:auto"'); },use:i=>{ const g=ENC.groups.find(x=>x.id===i.g); if(!g) return false; const L=g.members.map(tabOf).filter(t=>t&&t!==ST&&!isAlly(t,ST));
+    L.forEach(t=>{ const o=fxNamed(t,"Come Get Some"); if(o){ o.mods.OFF=(o.mods.OFF|0)+5; o.turns=3; } else addEffect(t,{name:"Come Get Some",src:tabName(ST),mods:{OFF:5},turns:3,flags:{taunt:TAB_ID(ST)},note:"Must target "+tabName(ST)+" (spend 1 AP to ignore)"}); }); return "Taunted "+L.map(tabName).join(", "); }}
+});
+REG("Concentrated Mana Milk",{
+  order:30,
+  // Mana lost through Lactation ×2 / ×4 / ×6
+  sensPre(st,o){ const zone=st.roll.zone||"P"; if((zone==="B"||zone==="N")&&st.status.some(s=>s.name==="Lactating")) st.cur.manaX=(st.cur.manaX??1)*([2,4,6][o.tier|0]||2); },
+  // Milk Jugs suckled from her ×2 / ×4 / ×6
+  onSpell:{ "Suckle"(t,o,caster,r){ if(!/MJ from/.test(String(r))) return r; const k=[2,4,6][o.tier|0]||2, got=boosted(caster,"Suckle")?100:50; trkAdd(caster,"mj",got*(k-1)); return r+" · Concentrated Mana Milk ×"+k+" ("+got*k+" MJ)"; } }
+});
+REG("Contortionist",{
+  order:30,
+  // penalties for targeting their limbs are doubled
+  targetPen(st,o,v){ if(v&&/Arm|Leg/.test(ST.roll.vsPart||"")) return v*2; },
+  sync(st,o){ setCond(o,"Escape",Object.values(st.bound||{}).some(Boolean)||Object.values(st.pen||{}).some(v=>v>0)||(st.peApplied||[]).some(r=>!r.dis)); }
+});
+// Purifying / Corrupting Cum: Corruption and damage by where the Semen went
+const CUM_LOC={Outside:0,Oral:1,Ass:2,Pussy:3}, CUM_CORR=[2,4,6,8], CUM_DMG=[2,5,20,60];
+REG("Corrupting Cum",{
+  order:30,
+  rules: {specialCum:1},
+  cum(A,o,hole,t){ const out=[]; const i=CUM_LOC[hole]??0;
+    if(["Heroine","Villain","Distinguished"].includes(t.id.type)){ const resist=t.id.type==="Heroine"&&rollCheck(t,"RES",A.cur.lastHit|0||50,"Corrupting Cum"); if(resist) out.push("Corrupting Cum resisted"); else { t.cur.corrAdj=(t.cur.corrAdj|0)+CUM_CORR[i]; out.push("Corrupting Cum: +"+CUM_CORR[i]+" Corruption"); } }
+    if(hasName(t,"Holy")||isMG(t)){ const tC=computeFor(t); t.hp["Main Body"]=Math.max(0,tC.hpOf("Main Body")-CUM_DMG[i]); out.push("Corrupting Cum burns: −"+CUM_DMG[i]+" HP"); }
+    return out.join(" · ")||undefined; }
+});
+REG("Cybernetics",{
+  advanced: {
+  init(o,e){ const cy={}; (e.k||[]).forEach((k,j)=>{ const n=(o.k||{})[j]|0; if(!n) return; const [grp,mod]=k[0].split(": "); let gid=CY_LEGACY[grp];
+      if(grp==="Main Body") gid=["Strength","Reinforced","Balance"].includes(mod)?"External":"Internal";
+      const g=CY_BY[gid]; if(!g) return; const nm=mod.replace(/ \(.*\)$/,"");
+      const host=g.multi?"*":g.host.test("Main Body")?"Main Body":g.host.test("Head")?"Head":g.id==="Arm"?"Right Arm":g.id==="Leg"?"Right Leg":g.id==="Tail"?"Tail":g.id==="Tentacle"?"Tentacle":"Main Body";
+      cy[host+"|"+gid+"|"+nm]=n; }); o.adv.cy=cy; o.adv.oc="off"; o.adv.lifter="RES"; o.adv.integ={}; },
+  contrib(o,e,X){
+    const A=advOf(o,e), cy=A.cy||{}; let total=0;
+    const cyb=cyParts(cy,X.parts);
+    for(const key in cy){ const n=cy[key]|0; if(n<=0) continue; const [part,gid,mn]=key.split("|"); const g=CY_BY[gid]; const m=g&&g.mods.find(x=>x[0]===mn); if(!m) continue;
+      total+=n;
+      const related=X.parts.filter(p=>g.host.test(p.n));
+      if(part!=="*"&&!X.parts.some(p=>p.n===part)){ X.C.notes.push("Cybernetics: "+mn+" is on "+part+", which this character doesn't have"); continue; }
+      const off=part==="*"?related.length&&related.every(p=>X.hpOf(p.n)<=0):X.hpOf(part)<=0;
+      if(off){ X.C.notes.push("Cybernetics: "+g.label+" "+mn+" disabled ("+(part==="*"?"all related parts":part)+" at 0 HP)"); continue; }
+      const src=e.n+" · "+g.label.replace(/ Mods$/,"")+": "+mn+(part!=="*"&&part!=="Main Body"?" ("+part+")":"")+(n>1?" ×"+n:"");
+      for(const k in m[1]){ const v=m[1][k]*n; if(g.local&&!m[5]) X.addPart(k,part,v,src); else X.add(k,v,src); }
+    }
+    if(total){
+      const has=nm=>Object.keys(cy).some(k=>k.split("|")[2]===nm&&(cy[k]|0)>0);
+      const resTo=has("Soul Lifter")&&A.lifter&&A.lifter!=="RES"?A.lifter:"RES";
+      X.add(resTo,-total,e.n+" ("+total+" Mods)"+(resTo!=="RES"?" · moved by Soul Lifter":""));
+      X.add("MR",-2*total,e.n+" ("+total+" Mods)");
+      if(has("Overclock")&&A.oc==="active") X.add("MR",10*total,e.n+" · Overclock (active)");
+      if(has("Overclock")&&A.oc==="spent") X.add("MR*",0,e.n+" · Overclock spent (MR 0 for the rest of the Battle)");
+      if(has("Coordination")){ const c=X.parts.filter(p=>/Extra Arm/.test(p.n)&&cyb.has(p.n)).length; if(c) X.add("OFF",3*c,e.n+" · Coordination ("+c+" cybernetic extra arm"+(c>1?"s":"")+")"); }
+      if(has("Stabilizer")){ const c=X.parts.filter(p=>/Leg/.test(p.n)&&cyb.has(p.n)&&X.hpOf(p.n)<=0).length; if(c) X.add("EVA",5*c,e.n+" · Stabilizer"); }
+      if(has("Hard Headed")){ const c=X.parts.filter(p=>/Extra Head/.test(p.n)&&cyb.has(p.n)&&X.hpOf(p.n)<=0).length; if(c) ["OFF","EVA","ESC","STR","RES"].forEach(r=>X.add(r,5*c,e.n+" · Hard Headed")); }
+    }
+    X.C.cyber={parts:cyb,total};
+  },
+  chips(o,e){ const cy=advOf(o,e).cy||{}; const t=Object.values(cy).reduce((a,b)=>a+(b|0),0); return t?`<span class="chip">${t} Mod${t>1?"s":""}</span><span class="chip neg">Resistance −${t}</span><span class="chip neg">MR −${2*t}</span>`:`<span class="chip">No Mods yet</span>`; },
+  raw(o,e){ const cy=advOf(o,e).cy||{}; const L=[]; for(const k in cy){ const n=cy[k]|0; if(!n) continue; const [p,g,m]=k.split("|"); L.push("   "+(p==="*"?"All":p)+" · "+CY_BY[g].label+": "+m+(n>1?" ×"+n:"")); } return L; },
+  ui(o,i,e){
+    const A=advOf(o,e), cy=A.cy||(A.cy={}); const all=!!ST.ui.cyAll;
+    const total=Object.values(cy).reduce((a,b)=>a+(b|0),0);
+    const cyb=cyParts(cy,C.parts);
+    const has=nm=>Object.keys(cy).some(k=>k.split("|")[2]===nm&&(cy[k]|0)>0);
+    let h=`<div class="flex small" style="margin-bottom:8px"><span><b>${total}</b> Mod${total===1?"":"s"}</span><span>Resistance <b class="neg">−${total}</b>${has("Soul Lifter")&&A.lifter!=="RES"?" (moved to "+RNAME[A.lifter]+")":""}</span><span>MR <b class="neg">−${2*total}</b></span><span>Cybernetic parts: ${cyb.size?[...cyb].map(p=>`<span class="chip">⚙ ${esc(p)}</span>`).join(""):'<span class="muted">none</span>'}</span>
+      <label class="inline" style="margin-left:auto">${`<input type="checkbox" data-bind="ui.cyAll" ${all?"checked":""}>`}Show groups the character doesn't qualify for</label></div>`;
+    for(const cat of CY_CATS){
+      const groups=CY_GROUPS.filter(g=>g.cat===cat);
+      let body="", catN=0;
+      for(const g of groups){
+        const ok=cyReqOK(ST,g), hosts=cyHosts(g,C.parts);
+        const n=Object.keys(cy).filter(k=>k.split("|")[1]===g.id).reduce((a,k)=>a+(cy[k]|0),0); catN+=n;
+        if(!all&&(!ok||!hosts.length)&&!n) continue;
+        const head=g.mods.map(m=>`<th class="num">${esc(m[0])} ${advInfo(m[0],m[3]+(Object.keys(m[1]).length?" ("+Object.keys(m[1]).map(k=>modTxt(k,m[1][k])).join(", ")+")":""))}<div class="tiny muted">max ${cyLimit(ST,g,m)}${g.per?" each":""}</div>${m[4]&&!hasName(ST,m[4])?`<div class="tiny warnline">needs ${esc(m[4])}</div>`:""}</th>`).join("");
+        const rows=(hosts.length?hosts:["Main Body"]).map(p=>{
+          const dis=p==="*"?false:C.parts.some(x=>x.n===p)&&C.hpOf(p)<=0;
+          const lab=p==="*"?"All "+g.label.replace(/^Multi-/,"").toLowerCase():p;
+          return `<tr class="${dis?"muted":""}"><td>${esc(lab)}${dis?' <span class="chip neg">0 HP · disabled</span>':""}</td>${g.mods.map(m=>{ const key=p+"|"+g.id+"|"+m[0]; const v=cy[key]|0; const lim=cyLimit(ST,g,m); const reqBad=m[4]&&!hasName(ST,m[4]);
+            return `<td class="num"><input type="number" class="n s${v>lim?" over":""}" min="0" max="${lim}" data-bind="chars.${i}.adv.cy.${key}" value="${v}" ${reqBad&&!v?"disabled title=\"Requires "+esc(m[4])+"\"":""}></td>`; }).join("")}</tr>`; }).join("");
+        const warn=[]; if(!ok) warn.push("Requires "+(g.req==="pussy"?"a Pussy":g.req==="cock"?"a Cock":g.req==="breast"?"a Breast Characteristic":g.req));
+        if(!hosts.length) warn.push("The character has no matching body part");
+        Object.keys(cy).forEach(k=>{ const [p,gid,mn]=k.split("|"); if(gid!==g.id) return; const m=g.mods.find(x=>x[0]===mn); if(m&&(cy[k]|0)>cyLimit(ST,g,m)) warn.push(mn+" on "+(p==="*"?"all":p)+" is over its limit ("+cyLimit(ST,g,m)+")"); });
+        body+=`<div class="cyg"><div class="small"><b>${esc(g.label)}</b>${g.local?' <span class="tiny muted">· bonuses apply to rolls made with that limb (pick it under “Using body part” in the Actions and Reactions)</span>':""}${g.multi?' <span class="tiny muted">· one Mod makes all of these parts cybernetic</span>':""}</div>${warn.map(w=>`<div class="warnline tiny">⚠ ${esc(w)}</div>`).join("")}
+          <div class="tw"><table class="cyt"><tr><th>Part</th>${head}</tr>${rows}</table></div></div>`;
+      }
+      if(body) h+=`<details class="more cycat" ${ST.ui["cyc_"+cat]===false?"":"open"} data-a="cyCat" data-ev="toggle" data-cat="${esc(cat)}"><summary>${esc(cat)} <span class="muted small">· ${catN} Mod${catN===1?"":"s"}</span></summary>${body}</details>`;
+    }
+    // magicktech controls
+    if(has("Overclock")||has("Soul Lifter")) h+=`<div class="row" style="margin-top:8px">${has("Overclock")?`<div><label>Overclock</label>${sel(`chars.${i}.adv.oc`,[["off","Not used"],["active","Active (+"+10*total+" MR, 3 turns)"],["spent","Spent (MR 0 rest of Battle)"]],A.oc||"off")}</div>`:""}${has("Soul Lifter")?`<div><label>Soul Lifter: Resistance penalty applies to</label>${sel(`chars.${i}.adv.lifter`,[["RES","Resistance"],["EVA","Evasion"],["ESC","Escape"],["STR","Struggle"]],A.lifter||"RES")}</div>`:""}</div>`;
+    // integration
+    const integ=A.integ||(A.integ={});
+    const cand=ST.items.filter(it=>{ const x=BYKEY[it.key]; return x&&(x.s==="Weapons"||x.s==="Shields"||x.s==="High Tech"||x.s==="Something"); });
+    const used=cand.filter(it=>integ[it.id]&&integ[it.id].part).length;
+    const partOpts=[["","— not integrated —"]].concat([...cyb].map(p=>[p,p]));
+    h+=`<details class="more" style="margin-top:10px" ${cand.length?"open":""}><summary>Weapon, Shield, High Tech & Something Integration <span class="muted small">· ${used}/${total} slots</span></summary>
+      <div class="small muted" style="margin:4px 0">Integrated items can't be dropped or taken, keep their weight and toggle on or off for 1 AP (one per body part, and only while that part holds nothing). Usable while the part has at least 1 HP. Slots = number of Mods. Power Armor can't be integrated.</div>
+      ${cand.length?`<div class="tw"><table><tr><th>Item</th><th>Integrated into</th><th>Toggled on</th></tr>${cand.map(it=>{ const x=BYKEY[it.key]; const g=integ[it.id]||{}; const dead=g.part&&C.hpOf(g.part)<=0; return `<tr><td>${esc(it.label||x.n)} <span class="tiny muted">${esc(x.s)}</span></td><td>${sel(`chars.${i}.adv.integ.${it.id}.part`,partOpts,g.part||"")}${g.part&&!cyb.has(g.part)?'<div class="warnline tiny">⚠ that part is no longer cybernetic</div>':""}</td><td>${g.part?chk(`chars.${i}.adv.integ.${it.id}.on`,g.on,dead?"part at 0 HP":""):""}</td></tr>`; }).join("")}</table></div>${used>total?`<div class="warnline">⚠ ${used} items integrated but only ${total} slots</div>`:""}`:`<div class="muted small">No weapons, shields, High Tech or Something items in the inventory.</div>`}</details>`;
+    const lost=[...cyb].reduce((a,p)=>a+Math.max(0,C.maxOf(p)-C.hpOf(p)),0);
+    h+=`<div class="flex small" style="margin-top:10px"><button class="sm" data-a="cyRepair" ${lost?"":"disabled"}>Repair cybernetic parts (${lost} Mana)</button><span class="muted">Cybernetic parts are immune to Physical Status Effects and Mana Burn, Flushed, Brittle, Frigid, Chilled & Petrified. Damage to cybernetic Head, Arm, Leg, Main Body, Tail, Long Tongue, Snake Body & Tentacle is halved (not Sensitivity damage); the Combat Dashboard applies this. Rests and healing don't restore them: repair after Battle with Mana or Tinker. Mods can be added or removed during a Long Rest.</span></div>`;
+    return h;
+  }
+}
+});
+REG("Dangerous Claws",{
+  boostRules: {clawDouble:1}
+});
+REG("Detachable",{
+  order:20,
+  orders: {damaged:20.08},
+  // a blow of half a part's Max HP knocks it off
+  damaged(st,o,r,p,part){ if(r.d>0&&part!=="Main Body"&&!/Ass|Genital/.test(part)&&r.d>=fl(C.maxOf(part)/2)&&!(st.cur.detached||{})[part]){ (st.cur.detached=st.cur.detached||{})[part]=true; detachSync(st); r.txt+=part+" knocked off (Detachable) · "; } return r; },
+  ability: {cost:{AP:1},ui:()=>sel("",computeFor(ST).parts.filter(p=>p.n!=="Main Body").map(p=>[p.n,(ST.cur.detached||{})[p.n]?"Reattach "+p.n:"Detach "+p.n]),"",'class="abil-in" data-in="k" style="width:auto"'),use:i=>{ if(!i.k) return false; const D=ST.cur.detached=ST.cur.detached||{}; D[i.k]=!D[i.k]; detachSync(ST); return i.k+(D[i.k]?" detached (it has its own position and actions)":" reattached"); }}
+});
+// d100 against the opponents' combined Attack Rolls
+function disarmingSmile(){ const O=TABS.filter(t=>t!==ST&&!isAlly(t,ST)); if(!O.length) return "No opponents"; const r=rnd(100); const sum=O.reduce((a,t)=>a+rollTotal(t,"ATT").total,0);
+  if(r>=sum) return "d100 "+r+" ≥ "+sum+": they're convinced not to fight (half the EP for defeating them)";
+  O.forEach(t=>addEffect(t,{name:"Unconvinced",src:tabName(ST),mods:{OFF:5,EVA:5,RES:5},flags:{battleOnly:1},note:"Disarming Smile failed: +5 Offensive, Evasion and Resistance for the battle"})); return "d100 "+r+" < "+sum+": failed, opponents +5 Offensive / Evasion / Resistance"; }
+REG("Disarming Smile",{
+  ability: {once:"battle",ok:()=>inBattle()?"":"Start the battle first",use:()=>disarmingSmile()}
+});
+REG("Divide & Conquer",{
+  ability: {ui:()=>sel("",[["new","Create a Duplicate"]].concat(TABS.filter(t=>t.cur.dupOf===TAB_ID(ST)).map(t=>["merge:"+TAB_ID(t),"Merge "+tabName(t)+" (1 AP)"])),"new",'class="abil-in" data-in="k" style="width:auto"')+numIn("AP to give",1)+`<input type="number" class="n s abil-in" data-in="t" placeholder="Max HP to give" value="20">`,use:i=>{ if((i.k||"").startsWith("merge:")){ const d=tabOf(i.k.slice(6)); if(!d) return false; if(auto("abilityCost")){ if(ST.cur.ap<1){ note("Needs 1 AP."); return false; } ST.cur.ap--; } ST.items=ST.items.concat(d.items); const e=fxNamed(ST,"Divided"); if(e){ e.mods.AP=Math.min(0,(e.mods.AP|0)+(d.cur.ap|0)); e.mods.HP=Math.min(0,(e.mods.HP|0)+((d.hpMax||{})["Main Body"]|0)); } removeTab(d); return tabName(d)+" merged back (items, Max HP and AP returned)"; } const ap=Math.max(1,+i.n||1); const hp=Math.max(10,+i.t||20); if(ap>C.stats.AP-1+(ST.cur.dupAP|0)||ap>ST.cur.ap){ note("Not enough AP."); return false; } if(C.totalHPmax-hp<=0){ note("Not enough HP."); return false; }
+    const d=JSON.parse(JSON.stringify(ST)); d.id.name=tabName(ST)+" (Duplicate)"; d.items=[]; d.hpMax={"Main Body":hp}; d.hp={"Main Body":hp}; d.cur.ap=ap; d.cur.dupOf=TAB_ID(ST); d.temps=[]; d.status=[]; spawnTab(d,ST,sideOf(ST));
+    ST.cur.ap-=ap; addEffect(ST,{name:"Divided",src:"Divide & Conquer",mods:{AP:-ap,HP:-hp},note:"AP and Max HP given to Duplicates"}); return "Duplicate created ("+ap+" AP, "+hp+" HP)"; }}
+});
+// Extra Tight Pussy / Vice Grip lower the Ejaculation threshold of the Cock inside her
+function ejacTighten(host,st,b,label){ const pr=st.prompts.find(p=>/^Ejaculation check/.test(p.title)); if(!pr) return; if(!((host.pen.Pussy|0)>0&&(host.penBy||{}).Pussy&&host.penBy.Pussy.by===TAB_ID(st))) return;
+  pr.text=pr.text.replace(/top (\d+)%/i,(m,x)=>"top "+Math.min(100,+x+b)+"%").replace(/Top (\d+)%/,(m,x)=>"Top "+Math.min(100,+x+b)+"%")+" ("+tabName(host)+"'s "+label+": threshold +"+b+"%)"; }
+const ETHEREAL_HP=[20,30,40];
+const doubleCockOK=()=>hasName(ST,"Double Cocked")&&/Cock/.test(ST.roll.part||"Cock");
+const mainCockVio=st=>{ const o=st.chars.find(x=>x.on!==false&&BYKEY[x.key]&&BYKEY[x.key].g==="Cock"&&BYKEY[x.key].s==="Main"); return o?((BYKEY[o.key].m||{})["VIO@CK"]|0):0; };
+REG("Double Cocked",{
+  order:40,
+  rollUI(st,o,rtype,ts,R){ if(R.type==="VIO"&&/Cock/.test(R.part||"Cock")) return `<div class="shrink"><label>&nbsp;</label>${chk("roll.dual",R.dual,"Both Cocks (Pussy + Ass)")}</div>`; },
+  // two rolls, the higher counts, with the main Cock's Violate modifier counted twice
+  raw(st,o,r,dice,type){ if(type==="VIO"&&st.roll.dual&&doubleCockOK()){ const r2=rnd(dice); return [Math.max(r,r2),"Double Cocked: rolled "+r+" and "+r2+", higher kept"]; } },
+  preRoll(st,o){ const R=st.roll; if(R.dual&&(R.type||"")==="VIO"&&doubleCockOK()){ const v=mainCockVio(st); st.temps=st.temps.filter(e=>e.name!=="Double Cocked"); if(v){ st.temps.push({id:uid(),name:"Double Cocked",src:"Double Cocked",mods:{"VIO@CK":v},next:true}); C=compute(st); } } },
+  send(st,o,P,t){ const R=st.roll; if(R.dual&&P.type==="VIO"&&doubleCockOK()){ P.dual=1; P.zone="P"; const b=C.flags.blank&&C.flags.blank.Cock?0:(C.flags.oppSen|0); if(b&&(t.pen.Pussy|0)+(t.pen.Ass|0)>=1){ P.sensBonus=(P.sensBonus|0)+b; } P.label+=" (Both Cocks: Pussy + Ass)"; } },
+  // on Accept the Ass advances too, with its own Sensitivity Roll
+  always:{ accepted(st,p,accept){ if(!p.dual) return; const q=Object.assign({},p,{id:uid(),dual:0,zone:"A",label:p.label.replace(" (Both Cocks: Pussy + Ass)"," (second Cock: Ass)"),toxin:null}); (st.incoming=st.incoming||[]).push(q); accept(q.id); } }
+});
+REG("Dual Set",{
+  rules: {dualSet:1}
+});
+REG("Egg Laying Tentacle",{
+  order:5,
+  // the Eggs grow over 10 turns: each turn −1 per Egg (at most −5 a turn, −50 in all) to Offensive, Evasion, Escape, Struggle
+  // and MR; at 10 turns they are laid (what hatches is rule text)
+  always: {turnStart(st,notes){ const e=fxNamed(st,"Eggs"); if(!e) return; e.age=(e.age|0)+1; e.pen=Math.min(50,(e.pen|0)+Math.min(5,e.count|0)); ["OFF","EVA","ESC","STR","MR"].forEach(k=>e.mods[k]=-e.pen);
+    if(e.age>=10){ removeEffect(st,e.id); notes.push("Eggs: "+e.count+" Egg"+(e.count>1?"s are":" is")+" laid (apply the result by hand)"); } else notes.push("Eggs growing: −"+e.pen+" ("+e.age+" / 10 turns)"); }},
+  orders: {landed:10.5},
+  // a Violate reaching Stage 4 (Pussy) or 5 (Mouth / Ass) lays an Egg (after Violence)
+  landed(A,o,T,p){ if(!T||p.type!=="VIO") return; const h=holeFor(p.zone); const s=h?(T.pen[h]|0):0; if((h==="Pussy"&&s>=4)||((h==="Oral"||h==="Ass")&&s>=5)){ const e=fxNamed(T,"Eggs"); if(e){ e.count++; e.mods.SEN=10*e.count; e.note=e.count+" Eggs ("+h+"), growing over 10 turns"; } else addEffect(T,{name:"Eggs",src:p.from,count:1,mods:{SEN:10},note:"1 Egg ("+h+"), growing over 10 turns"}); return "an Egg is laid"; } }
+});
+REG("Ethereal Beauty",{
+  order:30,
+  // permanent low Main Body HP (not with Healthy, Athletic, Swole or Greek Statue)
+  caps(st,o,C0){ const cap=ETHEREAL_HP[o.tier|0]; if(cap&&!["Healthy","Athletic","Swole","Greek Statue"].some(n=>charNamed(st,n))&&C0.parts.some(p=>p.n==="Main Body")){ const mo=C0.maxOf, ho=C0.hpOf; C0.maxOf=n=>n==="Main Body"?Math.min(mo(n),cap):mo(n); C0.hpOf=n=>n==="Main Body"?Math.min(ho(n),C0.maxOf(n)):ho(n); C0.notes.push("Ethereal Beauty: Main Body HP "+cap); } }
+});
+// Exotic Meat's Bumpy Ride is chosen (its chosen effect, or a second chosen effect)
+const exoticBumpy=(st,o)=>{ const e=BYKEY[o.key]; return [tierOf(e,o,1),secondTier(st,e,o)].some(t=>t&&/^Bumpy Ride/.test(t[0])); };
+REG("Exotic Meat",{
+  order:5,
+  orders: {send:5.11},
+  // +5 to the opponent's Sensitivity Roll and a fixed 2 damage on every Cock Violate Roll (its −5 Cock Violate is data)
+  send(st,o,P){ if(P.type!=="VIO"||!/Cock/.test(st.roll.part||"Cock")||!exoticBumpy(st,o)) return; P.sensBonus=(P.sensBonus|0)+5; P.bumpy=1; },
+  landed(A,o,T,p){ if(!T||!p.bumpy) return; trueHit(T,"Main Body",2,"Bumpy Ride ("+tabName(A)+")"); return "Bumpy Ride: 2 damage"; }
+});
+REG("Extra Quiet",{
+  rules: {extraQuiet:1}
+});
+REG("Extra Thick Load",{
+  rules: {thickLoad:1}
+});
+REG("Extra Tight Pussy",{
+  order:30,
+  aura:{ sensPost(host,o,st){ if(!hasName(host,"Vice Grip")) ejacTighten(host,st,20,"Extra Tight Pussy"); } }
+});
+// Femininity / Masculinity Symbol: 20 PP = +1 to a chosen roll or damage until the battle ends; lost (and d10 dice) on a forced Orgasm / Ejaculation
+const SYM_KEYS=["ATT","GRA","LEW","CUR","VIO","EVA","ESC","STR","RES","BPD","SD"];
+const symbolUI=()=>numIn("PP (×20)",20)+sel("",SYM_KEYS.map(k=>[k,"+ "+(RNAME[k]||(k==="BPD"?"Physical Damage":"Spell Damage"))]),"ATT",'class="abil-in" data-in="k" style="width:auto"');
+function symbolUse(n,i){ const pp=fl(Math.min(+i.n||0,ST.cur.pp)/20)*20, v=pp/20; if(v<1){ note("Needs at least 20 PP."); return false; } const k=i.k||"ATT"; ST.cur.pp-=pp;
+  const o=fxNamed(ST,n); if(o) o.mods[k]=(o.mods[k]|0)+v; else addEffect(ST,{name:n,src:n,mods:{[k]:v},flags:{battleOnly:1,symbol:1},note:"Converted from PP until the battle ends; lost on a forced "+(n==="Femininity Symbol"?"Orgasm":"Ejaculation")});
+  ST.cur.symPP=(ST.cur.symPP|0)+pp; return pp+" PP → +"+v+" "+(RNAME[k]||k); }
+function symbolBacklash(st,turns){ const had=fxList(st).filter(e=>e.flags&&e.flags.symbol); st.temps=fxList(st).filter(e=>!(e.flags&&e.flags.symbol)); st.cur.symPP=0;
+  st.temps=st.temps.filter(e=>e.name!=="Symbol backlash"); st.temps.push({id:uid(),name:"Symbol backlash",src:had[0]?had[0].name:"Symbol",dice:{ATT:10,EVA:10,GRA:10,ESC:10,STR:10},turns,note:"The converted Mana went berserk: Attack, Evasion, Grapple, Escape and Struggle use d10"});
+  return "Symbol backlash: bonuses lost"+(had.length?"":" (none were active)")+", d10 for "+turns+" turn"+(turns>1?"s":""); }
+REG("Extreme Stretchiness",{
+  rules: {boundEvaFree:1}
+});
+REG("Femininity Symbol",{
+  order:30,
+  sensResult(st,o,total,chart){ if(total>=56&&chart!=="Cock") return symbolBacklash(st,1); },
+  sync(st,o){ o.v=fl((st.cur.symPP|0)/20); setCond(o,"Converted",(st.cur.symPP|0)>0); },
+  always:{ battleStart(st){ st.cur.symPP=0; }, battleEnd(st){ st.cur.symPP=0; st.temps=fxList(st).filter(e=>e.name!=="Symbol backlash"); } },
+  ability: {cost:{AP:2},ui:()=>symbolUI(),use:i=>symbolUse("Femininity Symbol",i)}
+});
+REG("Firehose",{
+  rules: {noEjacDelay:1}
+});
+REG("Flexible",{
+  apOnly: {label:"Tentacle",re:/^Tentacle$/,lost:apPartLost}
+});
+REG("Frizzled",{
+  special: {roll:"ATT",noAP:1,once:"turn",ok:()=>(ST.cur.hair|0)<5?"Not enough Hair Mana":"",aoe:"near",def:[],dmg:()=>fl((ST.cur.hair|0)/5),after:()=>{ ST.cur.hair=0; addEffect(ST,{name:"Frizzled",src:"Frizzled",note:"Hair can't store Mana and Hair Secondaries are unusable for the rest of the battle"}); }}
+});
+REG("Fuckable Nipples",{
+  rules: {nipplePen:1}
+});
+REG("G-Spot Expert",{
+  rules: {gSpot:1}
+});
+REG("Gemstone Host",{
+  advanced: {
+  init(o,e){ o.adv.ep=0; o.adv.ups={}; o.adv.mrTo="gem"; o.adv.part="Chest"; },
+  contrib(o,e,X){ const A=advOf(o,e), G=GEM[gemForm(o,e)], t=pptier(X.st.cur.pp), S=gemStats(o,e); if(A.od==null) A.od=S.od; if(A.lastLvl==null) A.lastLvl=S.lvl;
+    if(t&&A.od>0) X.add("EPD",G.dmg*t,e.n+" · "+gemForm(o,e)+" (Pleasure tier "+t+")"); else if(t) X.C.notes.push("Gemstone OD is 0: no damage bonus, Mana or MR");
+    if(t) X.add("RES@CUR",-G.curse*t,e.n+" · Curse vulnerability (Pleasure tier "+t+")"); },
+  chips(o,e){ const A=advOf(o,e), S=gemStats(o,e); return `<span class="chip">${esc(gemForm(o,e))}</span><span class="chip">Lv ${S.lvl}</span><span class="chip ${A.od>0?"":"neg"}">OD ${A.od??S.od}/${S.od}</span><span class="chip">Mana ${A.mm??S.mm}/${S.mm}</span>`; },
+  raw(o,e){ const A=advOf(o,e), S=gemStats(o,e); return ["   "+gemForm(o,e)+" · Lv "+S.lvl+" · OD "+(A.od??S.od)+"/"+S.od+" · Mana "+(A.mm??S.mm)+"/"+S.mm+" · MR "+S.mr+(gemForm(o,e)==="Devil’s Blessing"?" · bonded to "+(A.part||"Chest"):"")]; },
+  ui(o,i,e){ const A=advOf(o,e), form=gemForm(o,e), G=GEM[form], S=gemStats(o,e); if(A.od==null) A.od=S.od; if(A.mm==null) A.mm=S.mm;
+    const t=pptier(ST.cur.pp), womb=hasMain(ST,"Womb"), balls=hasMain(ST,"Balls"); const host=gemHost(ST,A);
+    const reqBad=form==="Power Core"?!womb:!(womb||balls);
+    let h=`<div class="row"><div><label>Form</label>${sel(`chars.${i}.tier`,[[0,"Devil’s Blessing"],[1,"Power Core"]],o.tier|0)}${reqBad?`<div class="warnline tiny">⚠ Requires a Main Womb Characteristic${form==="Power Core"?"":" or Main Balls Characteristic"}</div>`:""}</div>
+      ${form==="Devil’s Blessing"&&womb&&balls?`<div><label>Lust check uses</label>${sel(`chars.${i}.adv.host`,[["Womb","Womb"],["Balls","Balls"]],host)}</div>`:""}
+      <div><label>Gemstone EP</label>${num(`chars.${i}.adv.ep`,A.ep|0)}<div class="tiny muted">Level ${S.lvl} · next at ${S.lvl*100} EP</div></div>
+      <div><label>MR goes to</label>${sel(`chars.${i}.adv.mrTo`,[["gem","Gemstone Mana"],["char","Character Mana"]],A.mrTo||"gem")}</div></div>`;
+    if(S.lvl>1) h+=`<div class="small" style="margin-top:6px"><b>Level-up upgrades</b> <span class="muted">(choose any time; levelling up restores OD and Mana)</span><div class="flex" style="margin-top:4px">${Array.from({length:S.lvl-1},(_,j)=>j+2).map(L=>`<label class="inline">Lv ${L} ${sel(`chars.${i}.adv.ups.${L}`,[["","— choose —"],["OD","+"+G.up.OD+" Max OD"],["MM","+"+G.up.MM+" Max Mana"],["MR","+"+G.up.MR+" MR"]],(A.ups||{})[L]||"",'style="width:auto"')}</label>`).join("")}</div></div>`;
+    h+=`<div class="grid g4" style="margin-top:8px"><div><label>OD</label><div class="flex">${num(`chars.${i}.adv.od`,A.od,"s",`min="0" max="${S.od}"`)}<span>/ ${S.od}</span></div>${bar(A.od,S.od,"cd")}</div>
+      <div><label>Stored Mana</label><div class="flex">${num(`chars.${i}.adv.mm`,A.mm,"s",`min="0" max="${S.mm}"`)}<span>/ ${S.mm}</span></div>${bar(A.mm,S.mm,"mm")}</div>
+      <div><label>MR</label><input class="n" value="${A.od>0?S.mr:0} per turn" disabled></div>
+      <div><label>Combined Mana</label><input class="n" value="${ST.cur.mm+(A.od>0?A.mm|0:0)}" disabled><div class="tiny muted">counts for Mana Powered dice</div></div></div>
+     <div class="flex small" style="margin-top:6px"><input type="number" class="n s" id="gemAmt-${i}" placeholder="amount"><button class="sm" data-a="gemXfer" data-i="${i}" data-d="out" title="0 AP">Absorb into character</button><button class="sm" data-a="gemXfer" data-i="${i}" data-d="in" title="1 AP">Transfer to gemstone (1 AP)</button><button class="sm" data-a="gemOD" data-i="${i}">Damage OD</button><button class="sm" data-a="gemFull" data-i="${i}">Restore OD & Mana</button></div>
+     <div class="tiny muted" style="margin-top:2px">All Mana loss from Sensitivity Rolls drains the gemstone first (applied automatically). Only Energy Blast or Dedicated Warrior can transfer Mana in and cast from it.${!hasName(ST,"Energy Blast")&&!hasName(ST,"Dedicated Warrior")?" This character has neither.":""} At 0 OD its Mana, MR and damage bonus drop to 0.</div>`;
+    h+=`<div class="tw" style="margin-top:8px"><table><tr><th>Pleasure tier</th><th>PP</th><th class="num">Damage bonus (EPD)</th><th class="num">Resistance vs Curse</th>${form==="Devil’s Blessing"?`<th class="num">Lust check (${host})</th>`:""}</tr>
+      ${PP_RANGES.map((r,k)=>`<tr class="${k===t?"hl":""}"><td>Tier ${k}</td><td>${r}</td><td class="num">${k?"+"+G.dmg*k:"0"}</td><td class="num">${k?"−"+G.curse*k:"0"}</td>${form==="Devil’s Blessing"?`<td class="num">${gemLustStr(ST,A,k)}</td>`:""}</tr>`).join("")}</table></div>`;
+    if(form==="Devil’s Blessing"){ const cp=(GEM_PARTS.find(p=>p[0]===(A.part||"Chest"))||[])[1]; const cov=C.cov.parts[cp]; const hidden=cov&&cov.covered;
+      h+=`<div class="row" style="margin-top:8px"><div><label>Bonded to</label>${sel(`chars.${i}.adv.part`,GEM_PARTS.map(p=>p[0]),A.part||"Chest")}</div><div style="flex:2"><label>&nbsp;</label><div class="small">${hidden?`<span class="chip pos">Hidden</span> covered by ${esc(cov.top?cov.top.name||cov.top.layer:"clothing")}`:'<span class="chip neg">Exposed</span>'} · Attacks targeting the gemstone get −50 Attack.</div></div>
+       <div class="shrink"><label>&nbsp;</label><button class="sm alt" data-a="gemLustNow">Lust check (≥${gemLustStr(ST,A,t)})</button></div></div>
+       <div class="tiny muted">A lust check is prompted automatically whenever a new Pleasure tier is reached and when a Battle starts.</div>`; }
+    else h+=`<div class="small muted" style="margin-top:8px">Bonded to the Womb. Only Sexual Damage from Pussy Penetration Stage 5–6 reduces its OD; it absorbs that damage instead of the Main Body until broken (applied automatically to Pussy Sensitivity Rolls).</div>`;
+    return h; }
+}
+});
+REG("Gentle Lover",{
+  order:5,
+  orders: {send:5.04},
+  send(st,o,P){ if((P.type==="LEW"||P.type==="VIO")&&st.roll.gentle) P.gentle=1; },
+  rules: {gentle:1}
+});
+REG("Girthy",{
+  order:30,
+  send(st,o,P,t,info){ cockOppSen(st,P,t,info,OPP_SEN_GIRTHY[o.tier|0]||4); }
+});
+REG("Girthy Tentacle",{
+  boostRules: {girthyInterrupt:1}
+});
+REG("Grower, Not A Shower",{
+  order:20,
+  orders: {turnStart:20.3},
+  // at 300 PP the Cock grows (back below 300)
+  turnStart(st){ const big=st.cur.pp>=300; const o=st.chars.find(x=>BYKEY[x.key]&&BYKEY[x.key].g==="Cock"&&BYKEY[x.key].s==="Main"); if(!o) return;
+    if(big&&!st.cur.grown){ st.cur.grown=o.key; const tgt=E.find(e=>e.g==="Cock"&&e.s==="Main"&&e.n===(st.cur.growTo||"Packing Heat")); if(tgt){ o.key=tgt.key; bcLog(st,"Grower, Not A Shower","300 PP: grows into "+tgt.n+" (MR bonus, Violate and Sensitivity penalties to opponents doubled)"); } }
+    else if(!big&&st.cur.grown){ o.key=st.cur.grown; delete st.cur.grown; bcLog(st,"Grower, Not A Shower","Below 300 PP: back to normal"); } },
+  ability: {ui:()=>sel("",["Packing Heat","Stallion","Behemoth"].map(n=>[n,n]),ST.cur.growTo||"Packing Heat",'class="abil-in" data-in="k" style="width:auto"'),use:i=>{ ST.cur.growTo=i.k||"Packing Heat"; return "At 300 PP the Cock grows into "+ST.cur.growTo; }}
+});
+REG("Gut Smasher",{
+  reaction: {when:p=>p.type==="VIO"&&p.zone==="CK",roll:"VIO",label:"Gut Smasher (Violate challenge)",win:p=>{ const A=tabOf(p.fromId); return A?hitTab(A,"Main Body",C.stats.BPD):""; },lose:"double PP"}
+});
+REG("Headless",{
+  order:30,
+  immune:["High-Pitched Shriek","Debilitating Roar","Hypnotic Suggestion","Honeyed Words","Hypnagogic Tone","Help Me","Autosuggestion","Command","Task","Triggered"]
+});
+REG("Hidden Compartment",{
+  ability: {ok:()=>isExposed(ST,"Chest")?"Breasts are exposed":"",ui:()=>{ const mx=hasName(ST,"Gargantuan Mana Jugs")?8:hasName(ST,"Massive Mana Jugs")?4:2; const L=ST.items.filter(o=>!o.eq&&!o.dropped&&BYKEY[o.key]&&itemProps(BYKEY[o.key],o).w<=mx); return L.length?sel("",L.map(o=>[o.id,itemName(o)+(o.hidden?" (hidden)":"")]),"",'class="abil-in" data-in="k" style="width:auto"'):'<span class="tiny muted">nothing small enough</span>'; },
+    use:i=>{ const o=ST.items.find(x=>x.id===i.k); if(!o) return false; ST.items.forEach(x=>{ if(x.hidden==="cleavage") delete x.hidden; }); if(o.hidden) { delete o.hidden; return itemName(o)+" taken out"; } o.hidden="cleavage"; o.wasHidden=1; return itemName(o)+" hidden in her cleavage"; }}
+});
+REG("High-Pitched Shriek",{
+  special: {roll:"ATT",noAP:1,once:"turn",ok:voiceBlock,aoe:"near",part:"Head",noPartPen:1,def:["STR"],noDmg:1,replace:1,land:()=>{ if(C.parts.some(x=>x.n==="Head")){ ST.hp.Head=0; return "Head HP → 0"; } return "no Head"; }}
+});
+REG("Hold It In",{
+  rules: {longEjacDelay:1}
+});
+REG("Horny",{
+  boostRules: {hornDouble:1},
+  apOnly: {label:"Horns",re:/^Horns$/,lost:apPartLost}
+});
+REG("Incantation",{
+  ability: {once:"turn",ok:()=>Object.values(ST.pen||{}).some(v=>v>0)&&(ST.pen.Oral|0)>0?"Mouth is penetrated":"",use:()=>{ ST.cur.incant=1; delete ST.cur.motionless; return "Next Spell: 0 AP, half Mana (no other Spells this turn)"; }}
+});
+REG("Indomitable",{
+  reaction: {when:p=>["ATT","SPELL"].includes(p.type)&&(p.dmg|0)>0&&!computeFor(ST).dice.disabled.has("EVA"),label:"Indomitable (Resistance negates damage)",run:p=>{ const r=rollTotal(ST,"RES"); const was=p.dmg|0; p.dmg=Math.max(0,was-r.total); return {txt:"Resistance "+r.total+": damage "+was+" → "+p.dmg+(p.dmg?"":" (Physical / Pure Elemental Status Effects negated)")+" · now Accept the hit"}; }}
+});
+REG("Intimidation",{
+  order:5,
+  orders: {"aura.groupMods":5.03},
+  // opponents in their group: −2 Offensive / Evasion / Resistance per Height tier they're above them (×5 for a Super Giant)
+  aura: {groupMods(m,o,st,d,mem){ if(!mem.includes(m)||isAlly(m,st)) return; const n=heightTier(m)-heightTier(st); if(n>0){ const x=hasName(m,"Super Giant")?5:1; return ["OFF","EVA","RES"].map(k=>[k,-2*n*x,"Intimidated by "+tabName(m)]); } }}
+});
+REG("Invigorating Cum",{
+  order:5,
+  // whoever they're penetrating restores HP and Mana when they ejaculate
+  ejacGift(st,o,forced,manaLost){ const out=[]; const x=st.id.type==="Enemy"?(INVIG_CAT[st.enemy.cat]||2):(st.lvl.level|0)||1;
+    TABS.forEach(t=>{ if(t===st) return; Object.entries(t.penBy||{}).forEach(([hole,b])=>{ if(!b||b.by!==TAB_ID(st)) return; const tC=computeFor(t);
+      const [mm,hp]=forced?[manaLost,manaLost]:(INVIG_HOLE[hole]||[10,2]).map(v=>v*x);
+      t.hp["Main Body"]=Math.min(tC.maxOf("Main Body"),tC.hpOf("Main Body")+hp); t.cur.mm=Math.min(tC.stats.MM,t.cur.mm+mm); out.push(tabName(t)+" +"+hp+" HP, +"+mm+" Mana"); }); });
+    if(out.length) st.ejac.refractory=(st.ejac.refractory|0)+1; return out.join(" · "); }
+});
+REG("Kegel Expert",{
+  reaction: {when:p=>p.type==="VIO"&&p.zone==="P",roll:"VIO",label:"Kegel (Violate challenge)",win:p=>{ const A=tabOf(p.fromId); return A?hitTab(A,penetrator(p),C.stats.BPD):""; },lose:"the two Sensitivity Rolls from failing give double PP"}
+});
+REG("Kiss Addiction",{
+  special: {roll:"LEW",zone:"O",land:()=>"Oral Sensitivity Roll (they may Challenge with Lewd: on a win the attacker rolls Oral Sensitivity instead)"}
+});
+REG("Knotty Tentacle",{
+  order:5,
+  releaseBlockBy(A,o,t,hole){ const s=(t.pen||{})[hole]|0; if(s>=(boosted(A,"Knotty Tentacle")?3:4)&&/Tentacle/.test(((t.penBy||{})[hole]||{}).with||"")) return "Knotted: can't be released until Defeat or Ejaculation (Knotty Tentacle)"; }
+});
+REG("Lead Weight",{
+  rules: {chargeFixed:1},
+  order:30,
+  immune:["Push & Pull","Fling","Separate","Gravity Well","Lift","Lifted","Knock Down","Carry!","Drag!","Exchange"],
+  // and every Movement Trait
+  immuneTest(st,o,n,b,e){ return !!(e&&e.g==="Movement"); }
+});
+REG("Lean",{
+  apOnly: {label:"Tentacle",re:/^Tentacle$/,lost:apPartLost}
+});
+REG("Lip Lock",{
+  special: {roll:"LEW",zone:"O",land:p=>{ const A=tabOf(p.fromId); addEffect(ST,{name:"Lip Lock",src:p.from,dis:["EVA"],note:"Kissed by "+p.from+": Escape vs "+p.total+" or a successful Attack on either ends it"}); if(A) addEffect(A,{name:"Lip Lock",src:tabName(ST),dis:["EVA"],note:"Kissing "+tabName(ST)}); return "Lip Lock: both lose Evasion"; }}
+});
+REG("Lipstick Marking",{
+  special: {roll:"LEW",land:p=>{ const k=SENKEY[p.zone]||"SEN"; stackFx(ST,"Lipstick Marks ("+(ZONENAME[p.zone]||p.zone)+")",p.from,k,2,o=>o.count+" Mark(s): +"+(2*o.count)+" Sensitivity; remove all for 1 AP"); return "Lipstick Mark (+2 Sensitivity)"; }}
+});
+REG("Long Reach",{
+  order:5,
+  // their long Arms are easy to hit: targeting an Arm gets +20 instead of its usual −5 (not Violate / clothing aim)
+  targetPen(st,o,v,Rl){ const sr=curSR(); const part=sr&&sr.part||Rl.vsPart; if(Rl.type==="VIO"||Rl.vsAim==="cloth"||!/Arm/.test(part||"")) return; const p=computeFor(st).parts.find(x=>x.n===part); return v-(p?+(p.pen||0):0)+20; }
+});
+REG("Lost In The Crowd",{
+  order:5,
+  groupMods(st,o,d){ if(d.dyn==="Outnumber") return [["OFF",-d.allies,"Lost In The Crowd: no Outnumber bonus"]]; }
+});
+REG("Loving",{
+  apOnly: {label:"Tentacle",re:/^Tentacle$/,lost:apPartLost}
+});
+REG("Malicious",{
+  apOnly: {label:"Tentacle",re:/^Tentacle$/,lost:apPartLost}
+});
+REG("Mana Void",{
+  order:30,
+  // half the MR of every Near character goes to her each turn
+  turnStart(st,o,notes){ const sC=computeFor(st); const L=TABS.filter(t=>t!==st&&rangeBetween(st,t)==="Near"); const g=L.reduce((a,t)=>a+Math.max(0,computeFor(t).stats.MR|0),0); if(g){ st.cur.mm=Math.min(sC.stats.MM,st.cur.mm+g); notes.push("Mana Void: +"+g+" Mana from "+L.map(tabName).join(", ")); } },
+  aura:{ caps(owner,o,st,C0){ if(rangeBetween(st,owner)==="Near"&&!C0._manaVoid){ C0._manaVoid=1; C0.stats.MR=fl((C0.stats.MR|0)/2); C0.notes.push("MR halved: Near a Mana Void"); } } }
+});
+REG("Masculinity Symbol",{
+  order:30,
+  ejac(st,o,forced){ if(forced) return symbolBacklash(st,2); },
+  sync(st,o){ o.v=fl((st.cur.symPP|0)/20); setCond(o,"Converted",(st.cur.symPP|0)>0); },
+  ability: {cost:{AP:2},ui:()=>symbolUI(),use:i=>symbolUse("Masculinity Symbol",i)}
+});
+REG("Masochist",{
+  rules: {masochist:1}
+});
+REG("Maternal Symbol",{
+  // Trait boosts while it's active (boosts.js reads TRAIT_BOOSTS, filled from here)
+  boosts: {grant:["Dribble"],traits:{
+   "Dribble":"Automatically given. Can be cast on themselves for 0 AP if taken again.","Suckle":"MJ gathered is doubled.",
+   "Creampuff":"Missed attacks don't waste MJ.","Pasteurization":"Required MJ is reduced to 50.","Moovement":"Required MJ is reduced to 100.",
+   "Nurse":"Feeding herself or Near allies costs 0 AP.","Refresh":"Reduce PP equal to the MJ spent.",
+   "Cold Storage":"MJ gathered is kept even if their ability to cast Spells is disabled.","White Armoury":"MJ = Damage or HP."}}
+});
+REG("Metallic Frame",{
+  order:20,
+  // viruses hit the Main Body
+  techPart(){ return "Main Body"; }
+});
+REG("Milker Tentacle",{
+  order:5,
+  orders: {send:5.01},
+  boostRules: {milkerLactates:1},
+  send(st,o,P){ if(P.type==="LEW"&&/Tentacle/.test(st.roll.part||"")){ P.zone="B"; P.milker=1; P.label+=" (Milker: Breasts)"; } }
+});
+REG("Modification Tentacle",{
+  special: {roll:"LEW",land:p=>{ const A=tabOf(p.fromId); return "Modification Tentacle: apply the permanent change for the targeted body part (rule table)"+(A&&boosted(A,"Modification Tentacle")?" (all effects doubled: Singular Type)":""); }}
+});
+REG("Mother Of A Thousand Young",{
+  rules: {pregnancyFlip:1}
+});
+REG("Motionless Casting",{
+  ability: {once:"turn",use:()=>{ ST.cur.motionless=1; delete ST.cur.incant; return "Next Spell this turn: 0 AP, ×3 Mana"; }}
+});
+REG("Multi-Armed",{
+  rules: {multiArmed:1}
+});
+REG("Multi-Headed",{
+  rules: {multiHeaded:1}
+});
+REG("Multi-Legged",{
+  rules: {multiLegged:1}
+});
+REG("Off With Their Head",{
+  order:5,
+  // Sensitivity dice never above d50
+  senDice(st,o,sd){ return Math.min(sd,50); }
+});
+REG("On Your Knees for Your King",{
+  order:5,
+  orders: {"always.actGate":5.02},
+  // acting against them with their Cock exposed: Resistance 50, or only Lewd / Violate on it
+  always: {actGate(st,key,spell,ts,T){ for(const t of T){ if(isAlly(t,st)) continue; const exP=!(computeFor(t).cov.parts.Genitalia||{}).covered;
+    if(exP&&hasName(t,"On Your Knees for Your King")&&(t.id.genitals==="Cock"||t.id.genitals==="Both")&&key!=="LEW"&&key!=="VIO"){ if(!resCheck(st,50,"On Your Knees")) return "On Your Knees: failed Resistance — must Lewd or Violate "+tabName(t)+"'s "+(t.id.genitals==="Cock"?"Cock (Oral)":"Pussy")+" instead"; } } }}
+});
+REG("On Your Knees For Your Queen",{
+  order:5,
+  orders: {"always.actGate":5.01},
+  // acting against them with their Pussy exposed: Resistance 50, or only Lewd / Violate on it
+  always: {actGate(st,key,spell,ts,T){ for(const t of T){ if(isAlly(t,st)) continue; const exP=!(computeFor(t).cov.parts.Genitalia||{}).covered;
+    if(exP&&hasName(t,"On Your Knees For Your Queen")&&(t.id.genitals==="Pussy"||t.id.genitals==="Both")&&key!=="LEW"&&key!=="VIO"){ if(!resCheck(st,50,"On Your Knees")) return "On Your Knees: failed Resistance — must Lewd or Violate "+tabName(t)+"'s "+(t.id.genitals==="Cock"?"Cock (Oral)":"Pussy")+" instead"; } } }}
+});
+REG("Overflow",{
+  ability: {cost:{PP:200},use:()=>"Next ejaculation: semen Mana loss, Impregnation bonus and the listed Balls effects doubled"}
+});
+REG("Packing Heat",{
+  order:30,
+  send(st,o,P,t,info){ mainCockOppSen(st,P,t,info); }
+});
+const psacActive=t=>!!(t&&t.cur.psac&&t.cur.psac.on&&!(t.cur.psac.strike&&t.cur.psac.strike<t.cur.turn));
+const psacStrike=st=>!!(st.cur.psac&&st.cur.psac.strike===st.cur.turn);
+REG("Perverse Sacrifice",{
+  order:30,
+  sync(st,o){ setCond(o,"Attack turn",psacStrike(st)); },
+  always:{
+    // rolls against her are halved while she plays along; her strike halves their Evasion (evaHalfOf)
+    targeted(st,P,A){ if(psacActive(st)&&!isAlly(A,st)){ P.total=fl(P.total/2); P.label+=" (½ Perverse Sacrifice)"; } },
+    send(st,P){ if(psacStrike(st)) P.evaHalf=1; },
+    // the turn she strikes
+    preRoll(st){ const key=OFFR.includes(st.roll.type||"")?st.roll.type:null; if(key&&st.cur.psac&&st.cur.psac.on&&!st.cur.psac.strike){ st.cur.psac.strike=st.cur.turn; const o=recOf(st,"Perverse Sacrifice"); if(o) setCond(o,"Attack turn",true); C=compute(st); } },
+    battleStart(st){ delete st.cur.psac; }, battleEnd(st){ delete st.cur.psac; }
+  },
+  ability: {once:"battle",ok:()=>inBattle()?"":"Start the battle first",use:()=>{ const w=ST.items.filter(o=>o.eq&&!o.dropped&&BYKEY[o.key]&&itemProps(BYKEY[o.key],o).held); w.forEach(o=>{ o.eq=false; o.dropped=true; }); ST.cur.psac={on:1,turn:ST.cur.turn}; return "Offers herself"+(w.length?" (dropped "+w.map(itemName).join(", ")+")":"")+": opponents' rolls against her are halved until she strikes; that turn her damage and Grapple are doubled and their Evasion halved"; }}
+});
+// Slurp disables Oral Struggle, Slick Walls Pussy Struggle, Please Be Gentle Struggle against Violate at Stage 2+
+const noStrChain=L=>L.map(g=>g.filter(k=>k!=="STR")).filter(g=>g.length);
+REG("Please Be Gentle",{
+  order:30,
+  chain(st,o,L,p){ const h=holeFor(p.zone); if(p.type==="VIO"&&h&&(st.pen[h]|0)>=2) return noStrChain(L); }
+});
+// Possessive: a Near ally rolls Resistance in their place against Curse Rolls
+REG("Possessive",{
+  reaction: {has:()=>TABS.some(t=>t!==ST&&isAlly(t,ST)&&rangeBetween(ST,t)==="Near"&&hasName(t,"Possessive")),when:p=>p.type==="CUR",label:"Possessive ally resists",
+  run:p=>{ const t=TABS.find(x=>x!==ST&&isAlly(x,ST)&&rangeBetween(ST,x)==="Near"&&hasName(x,"Possessive")); const r=rollTotal(t,"RES");
+    if(r.total>=p.total) return {negate:1,txt:tabName(t)+"'s Resistance "+r.total+" ≥ "+p.total+": protected"};
+    const o=fxNamed(t,"Possessive strain"); if(o) o.mods.RES=(o.mods.RES|0)-5; else addEffect(t,{name:"Possessive strain",src:"Possessive",mods:{RES:-5},flags:{battleOnly:1},note:"Cumulative −5 Resistance until the battle ends"});
+    return {txt:tabName(t)+"'s Resistance "+r.total+" < "+p.total+": failed (−5 Resistance for "+tabName(t)+"); you can still contest it yourself"}; }}
+});
+REG("Possessive Hold",{
+  order:5,
+  releaseBlock(st,o,hole){ if(hole==="Pussy"&&((st.pen||{})[hole]|0)>=4) return tabName(st)+" won't let go (Possessive Hold)"; }
+});
+REG("Prehensile Ponytail",{
+  apOnly: {label:"Hair",re:/^$/,lost:st=>st.bound.Hair?"Hair Bound":""}
+});
+REG("Prehensile Tail",{
+  order:20,
+  orders: {"always.damaged":20.5},
+  // Draconic: Tail Attacks can Knock Down
+  always: {damaged(st,r,p){ const A=tabOf(p.fromId); if(A&&/Tail/.test(p.using||"")&&p.type==="ATT"&&boosted(A,"Prehensile Tail")&&r.d>0){ statusOn(st,"Knock Down"); r.txt+="Tail: Knock Down · "; } return r; }},
+  apOnly: {label:"Tail",re:/^Tail$/,lost:apPartLost}
+});
+REG("Prehensile Twintail",{
+  apOnly: {label:"Hair",re:/^$/,lost:st=>st.bound.Hair?"Hair Bound":""}
+});
+REG("Professional Wrestler",{
+  order:30,
+  // Bound Roll Strength = 100 + (own BPD − their BPD)
+  send(st,o,P,t,info){ if(rollInfoType(info)==="GRA") P.bstr=100+((C.stats.BPD|0)-(computeFor(t).stats.BPD|0)); }
+});
+REG("Purifying Cum",{
+  order:30,
+  rules: {specialCum:1},
+  cum(A,o,hole,t){ const out=[]; const i=CUM_LOC[hole]??0;
+    if(["Heroine","Villain","Distinguished"].includes(t.id.type)){ t.cur.corrAdj=(t.cur.corrAdj|0)-CUM_CORR[i]; out.push("Purifying Cum: −"+CUM_CORR[i]+" Corruption"); }
+    if(["Demonic","Fallen Magical Girl","Undead"].some(n=>hasName(t,n))){ const tC=computeFor(t); t.hp["Main Body"]=Math.max(0,tC.hpOf("Main Body")-CUM_DMG[i]); out.push("Purifying Cum burns: −"+CUM_DMG[i]+" HP"); }
+    return out.join(" · ")||undefined; }
+});
+REG("Quick Shot",{
+  order:5,
+  rules: {quickShot:1},
+  // Forced Direct ejaculation uses the next row's chance and Mana
+  ejacRow(st,o,i){ return Math.min(i+1,COCK_CHART.length-1); }
+});
+REG("Refined Automatonic Pacification Equipment (R.A.P.E)",{
+  advanced: {
+  init(o,e){ o.adv.power=""; o.adv.move="Legs"; o.adv.form="Creature"; o.adv.integ=[]; },
+  flags(o,e,f){ const A=advOf(o,e); if((RAPE_MOVE[A.move]||[])[2]) f.noLegs=1;
+    if(A.form==="Object"){ const ok=new Set(); (A.integ||[]).forEach(r=>{ const x=BYKEY[r.key]; if(x) peRolls(x).forEach(k=>ok.add(k)); }); f.rapeAllowed=[...ok]; } },
+  contrib(o,e,X){ const A=advOf(o,e); const b=RAPE_BAT[o.tier|0]||RAPE_BAT[0]; X.C.mmFixed={v:b[2],src:e.n+" · "+b[0]+" battery"};
+    if(A.move==="Stationary") X.add("GRA*",2,e.n+" · Stationary"); },
+  chips(o,e){ const A=advOf(o,e), b=RAPE_BAT[o.tier|0]||RAPE_BAT[0]; return `<span class="chip">${b[0]} battery · ${b[2]} Mana</span>${A.power?`<span class="chip">${esc(A.power)}</span>`:""}<span class="chip">${esc(A.move||"Legs")}</span><span class="chip">${esc(A.form||"Creature")}</span>`; },
+  raw(o,e){ const A=advOf(o,e), b=RAPE_BAT[o.tier|0]||RAPE_BAT[0]; return ["   Battery "+b[0]+" ("+b[2]+" Mana) · Power Source "+(A.power||"—")+" · "+(A.move||"Legs")+" · "+(A.form||"Creature")].concat((A.integ||[]).filter(r=>BYKEY[r.key]).map(r=>"   Integrated: "+BYKEY[r.key].n+" → "+(r.part||"?"))); },
+  ui(o,i,e){ const A=advOf(o,e); A.integ=A.integ||[]; const b=RAPE_BAT[o.tier|0]||RAPE_BAT[0]; const mv=RAPE_MOVE[A.move||"Legs"];
+    const hostParts=C.parts.filter(p=>/Main Body|Arm|Tail|Tongue|Tentacle/.test(p.n)).map(p=>p.n);
+    const peOpts=[["","— choose equipment —"]].concat(PE_LIST().map(x=>[x.key,x.s+" · "+x.n]));
+    const used={}; A.integ.forEach(r=>{ if(r.part) used[r.part]=(used[r.part]||0)+1; });
+    const allowed=new Set(); A.integ.forEach(r=>{ const x=BYKEY[r.key]; if(x) peRolls(x).forEach(k=>allowed.add(k)); });
+    const w=A.integ.reduce((a,r)=>{ const x=BYKEY[r.key]; return a+(x?itemProps(x,{}).w||0:0); },0);
+    const warns=[]; if(ST.id.type!=="Enemy") warns.push("R.A.P.E is Enemy only");
+    const bodyC=ST.chars.filter(x=>x!==o&&x.on!==false&&BYKEY[x.key]&&BYKEY[x.key].b==="Body").map(x=>BYKEY[x.key].n);
+    if(A.form==="Object"&&bodyC.length) warns.push("Objects are incompatible with all Body Characteristics: "+bodyC.join(", "));
+    if(ST.status.length) warns.push("Immune to all Status Effects, but "+ST.status.map(s=>s.name).join(", ")+" is active");
+    if(ST.items.some(x=>x.eq)) warns.push("R.A.P.E can't equip Items");
+    Object.keys(used).forEach(p=>{ if(used[p]>1) warns.push(p+" has "+used[p]+" integrated items; the limit is one per body part"); });
+    let h=`${warns.map(x=>`<div class="warnline">⚠ ${esc(x)}</div>`).join("")}<div class="row"><div><label>Mana Battery</label>${sel(`chars.${i}.tier`,RAPE_BAT.map((x,j)=>[j,x[0]+" (weight "+x[1]+") · "+x[2]+" Mana"]),o.tier|0)}<div class="tiny muted">Max Mana = battery (now ${C.stats.MM}); MR is 0. Shuts down at 0 Mana.</div></div>
+      <div><label>Power Source</label>${sel(`chars.${i}.adv.power`,[["","— choose Elemental —"]].concat(Object.keys(RAPE_PWR)),A.power||"")}<div class="tiny muted">${A.power?"Costs for "+esc(RAPE_PWR[A.power])+" are halved (rounded down).":"Doesn't add Traits or let it use the Elemental in Battle."}</div></div>
+      <div><label>Movement</label>${sel(`chars.${i}.adv.move`,Object.keys(RAPE_MOVE),A.move||"Legs")}<div class="tiny"><span class="pos">+</span> ${esc(mv[0])}<br><span class="neg">−</span> ${esc(mv[1])}</div></div>
+      <div><label>Form</label>${sel(`chars.${i}.adv.form`,["Creature","Object"],A.form||"Creature")}<div class="tiny muted">${A.form==="Object"?"Offensive Rolls only through integrated equipment; no ejaculation; a Unique Item others can equip (they use its Traits by draining its Mana).":"All Offensive Rolls usable; can't be equipped by others."}</div></div></div>
+     ${/Propulsion/.test(A.move||"")?`<div class="flex small" style="margin-top:6px"><button class="sm" data-a="rapeHit" data-n="${A.move==="Powered Propulsion"?2:1}">Successful attack landed: disable ${A.move==="Powered Propulsion"?"Flight":"Levitation"} & Evasion (${A.move==="Powered Propulsion"?2:1} turn${A.move==="Powered Propulsion"?"s":""})</button></div>`:""}
+     <div class="small" style="margin-top:10px"><b>Integrated Pacification Equipment</b> <span class="muted">· one per body part (Main Body / Arm / Tail / Tongue / Tentacle), used as a function of that part${A.form==="Object"?` · Object weight ${w}`:""}</span></div>
+     ${A.integ.length?`<div class="tw"><table><tr><th>Equipment</th><th>Body part</th><th>Initiated by</th><th>Effect</th><th></th></tr>${A.integ.map((r,j)=>{ const x=BYKEY[r.key]; return `<tr><td>${sel(`chars.${i}.adv.integ.${j}.key`,peOpts,r.key||"")}</td><td>${sel(`chars.${i}.adv.integ.${j}.part`,[["","—"]].concat(hostParts),r.part||"")}</td><td class="small">${x?esc(peInit(x)):""}</td><td class="tiny">${x?esc(entrySummary(x)):""}</td><td><button class="sm danger" data-a="rapeRm" data-i="${i}" data-j="${j}">✕</button></td></tr>`; }).join("")}</table></div>`:`<div class="muted small">Nothing integrated yet.</div>`}
+     <div class="flex small" style="margin-top:6px"><button class="sm" data-a="rapeAdd" data-i="${i}">+ Integrate equipment</button>${A.form==="Object"?`<span>Usable Offensive Rolls: ${allowed.size?[...allowed].map(k=>`<span class="chip pos">${RNAME[k]}</span>`).join(""):'<span class="chip neg">none</span>'} <span class="muted">(others are disabled in the Actions and Reactions; Traits can still use them)</span></span>`:""}</div>
+     <details class="more" style="margin-top:8px"><summary>Immunities ▾</summary><div class="small">${esc(RAPE_IMMUNE)}</div></details>`;
+    return h; }
+}
+});
+function dancerBroken(her,opp){ removeEffect(opp,(fxNamed(opp,"Sensational Dancer")||{}).id); addEffect(her,{name:"Rhythm broken",src:"Sensational Dancer",unique:1,turns:2,mods:{"ATT/":2,"STR/":2,"ESC/":2,"LEW/":2,"VIO/":2},note:"Her rhythm is thrown off: Attack, Struggle, Escape, Lewd and Violate halved"}); return " · "+tabName(her)+"'s rhythm is broken (her rolls halved for 2 turns)"; }
+const whisperTargets=i=>{ const t=tabOf(i.t); const g=i.g&&ENC.groups.find(x=>x.id===i.g); return t?[t]:g?g.members.map(tabOf).filter(Boolean):[]; };
+REG("Roper Tentacle",{
+  order:20,
+  // a Tentacle Grapple binds one more limb (Singular Type: every free limb)
+  always: {bound(st,p){ const A=tabOf(p.fromId); if(!A||!/Tentacle/.test(p.using||"")||!hasName(A,"Roper Tentacle")) return; const L=C.parts.filter(x=>/Arm|Leg/.test(x.n)&&!st.bound[x.n]&&x.n!==p.part); const take=boosted(A,"Roper Tentacle")?L:L.slice(0,1);
+    take.forEach(x=>{ st.bound[x.n]=true; (st.boundStr=st.boundStr||{})[x.n]=p.bstr; (st.boundBy=st.boundBy||{})[x.n]={by:p.fromId,name:p.from,with:p.using}; }); if(take.length) return " · Roper Tentacle: "+take.map(x=>x.n).join(", ")+" also Bound"; }}
+});
+REG("Rough Master",{
+  order:5,
+  orders: {peApplied:5.03},
+  peApplied(by,o,r,init){ if(/Lewd|Violate/.test(init)) log("Rough Master",tabName(by)+" may roll Attack instead of "+init); }
+});
+REG("Sadist",{
+  rules: {sadist:1}
+});
+REG("Scrubber Tentacle",{
+  order:5,
+  orders: {send:5.05},
+  send(st,o,P){ if((P.type==="LEW"||P.type==="VIO")&&/Tentacle/.test(st.roll.part||"")){ P.sensBonus=(P.sensBonus|0)+10; if(P.type==="LEW"&&boosted(st,"Scrubber Tentacle")) P.ppX=2; } }
+});
+REG("Seductive Whisper",{
+  order:5,
+  // voice actions make everyone in the target's group roll a Non-Erotic Sensitivity Roll
+  voiced(st,o,targets){ if(voiceBlock()) return; const out=new Set();
+    targets.forEach(t=>{ const g=groupOf(t); (g?g.members.map(tabOf):[t]).filter(x=>x&&x!==st).forEach(x=>out.add(x)); });
+    out.forEach(x=>x.prompts.push({id:uid(),title:"Seductive Whisper",text:tabName(st)+"'s voice: make a Non-Erotic Sensitivity Roll.",btns:[{label:"Roll Non-Erotic Sensitivity",fn:"sensNE",cls:"primary"},{label:"Done by hand",fn:"none"}]}));
+    if(out.size) return " · Seductive Whisper: "+[...out].map(tabName).join(", ")+" roll Non-Erotic Sensitivity"; },
+  onAbility: {"Come Get Some":(st,o,i,r)=>r+whisperAt(whisperTargets(i)),"Hypnagogic Tone":(st,o,i,r)=>r+whisperAt(whisperTargets(i))},
+  prompts: {sensNE(){ const R=ST.roll, keep={zone:R.zone,src:R.src,cloth:R.cloth}; R.zone="NE"; R.src="Other / forced"; R.cloth="0"; doSensRoll(0,"Seductive Whisper"); Object.assign(R,keep); }}
+});
+REG("Sensational Dancer",{
+  order:30,
+  // riding / grinding an opponent with Evasion disabled
+  send(st,o,P,t,info){ const type=rollInfoType(info); if((type==="VIO"||type==="LEW")&&computeFor(t).dice.disabled.has("EVA")) P.dancer=1; },
+  always:{
+    landed(A,T,p){ let x=""; if(A&&T&&p.dancer){ addEffect(T,{name:"Sensational Dancer",src:tabName(A),unique:1,mods:{"ATT/":2,"LEW/":2,"STR/":2,"ESC/":2,"VIO/":2},flags:{dancer:TAB_ID(A),battleOnly:1},note:tabName(A)+" is on top: Attack, Lewd, Struggle, Escape and Violate halved"}); x=" · "+tabName(T)+" is ridden (rolls halved)"; }
+      if(A&&T&&["ATT","LEW","STR","ESC","VIO"].includes(p.type)){ const d=fxNamed(A,"Sensational Dancer"); if(d&&d.flags.dancer===TAB_ID(T)) x+=dancerBroken(T,A); } return x; },
+    defended(st,p,k,A){ if(A&&["STR","ESC"].includes(k)){ const d=fxNamed(st,"Sensational Dancer"); if(d&&d.flags.dancer===TAB_ID(A)) return dancerBroken(A,st); } },
+    battleEnd(st){ st.temps=fxList(st).filter(e=>e.name!=="Rhythm broken"); TABS.forEach(t=>{ t.temps=fxList(t).filter(e=>!(e.flags&&e.flags.dancer===TAB_ID(st))); }); }
+  }
+});
+REG("Serpentine Creature",{
+  boostRules: {motoTierDown:1}
+});
+REG("Sharp Fangs",{
+  boostRules: {fangHold:1},
+  rules: {fangs:1},
+  apOnly: {label:"Mouth",re:/^Head$/,lost:(st,P,h)=>P.length&&h("Head")<=0?"Head at 0 HP":""}
+});
+REG("Slick Walls",{
+  order:30,
+  chain(st,o,L,p){ if((p.type==="VIO"||p.type==="LEW")&&p.zone==="P") return noStrChain(L); }
+});
+REG("Slurp",{
+  order:30,
+  chain(st,o,L,p){ if((p.type==="VIO"||p.type==="LEW")&&p.zone==="O") return noStrChain(L); }
+});
+REG("Sneak Peek Distraction",{
+  special: {roll:"LEW",cost:{AP:1},aoe:"nearOpp",def:["RES"],zone:"NE",replace:1,land:p=>{ const A=tabOf(p.fromId); if(A) A.cur.unavoidNext=1; return "Distracted: "+p.from+"'s next Offensive Roll is Unavoidable"; }}
+});
+REG("Spindly Tentacle",{
+  ability: {ok:()=>"",ui:()=>pickTab(TABS.filter(t=>!isAlly(t,ST)&&rangeBetween(ST,t)==="Far"&&(boosted(ST,"Spindly Tentacle")&&t.id.type!=="Enemy"||Object.values(t.boundBy||{}).some(b=>b&&b.by===TAB_ID(ST)))),"Far opponent"),use:i=>{ const t=tabOf(i.t); if(!t) return false; const free=boosted(ST,"Spindly Tentacle")&&t.id.type!=="Enemy"; if(!free&&auto("abilityCost")){ if(ST.cur.ap<1){ note("Needs 1 AP."); return false; } ST.cur.ap--; } placeIn(t,(groupOf(ST)||{}).id); return tabName(t)+" pulled Near"+(free?" (0 actions)":" (1 AP)"); }}
+});
+REG("Spiral Pupils",{
+  ability: {toggle:()=>!!fxNamed(ST,"Spiral Pupils"),use:()=>{ const o=fxNamed(ST,"Spiral Pupils"); if(o){ removeEffect(ST,o.id); return "Spiral Pupils off"; } addEffect(ST,{name:"Spiral Pupils",src:"Spiral Pupils",flags:{spiral:1},note:"No Attacks this turn. Improves Hypnotic Suggestion (+1 AP to resist), Honeyed Words (stay Near 3 turns), Hypnagogic Tone (−10, applied), Help Me (two Spells), Hibernate (+1 stage below 50, applied), Command (Resistance halved), Task, Triggered. Ends if the target defends with Evasion, Shield or Barrier."}); return "Spiral Pupils on"; }}
+});
+REG("Squeeze",{
+  order:30,
+  // the Cock held back by her Pussy doesn't get an Ejaculation check
+  always:{ sensPost(st){ const pr=st.prompts.find(p=>/^Ejaculation check/.test(p.title)); if(!pr) return; const sq=fxNamed(st,"Squeezed"); if(sq){ st.prompts=st.prompts.filter(p=>p!==pr); log("Squeezed",sq.src+" holds the Ejaculation back"); } } },
+  ability: {ok:()=>(ST.pen.Pussy|0)>0&&(ST.penBy||{}).Pussy&&tabOf(ST.penBy.Pussy.by)?"":"Nothing is inside her Pussy",
+    use:()=>{ const t=tabOf(ST.penBy.Pussy.by); addEffect(t,{name:"Squeezed",src:tabName(ST),unique:1,turns:1,note:"Ejaculation is held back by "+tabName(ST)+"'s Pussy"}); return tabName(t)+"'s Ejaculation is delayed"; }}
+});
+REG("Stalker Tentacle",{
+  boostRules: {stalkerUnavoid:1},
+  special: {roll:"GRA",once:"battle",defDice:{EVA:10},label:"Stalker Tentacle (Grapple)"}
+});
+REG("Stallion",{
+  order:30,
+  send(st,o,P,t,info){ mainCockOppSen(st,P,t,info); }
+});
+REG("Starry",{
+  order:30,
+  sync(st){ const sC=computeFor(st); if(st.cur.inBattle&&sC.parts.some(p=>p.n==="Main Body")&&sC.hpOf("Main Body")<=0) swapChar(st,"Starry","Jaded","Defeated"); }
+});
+REG("Sticks & Stones",{
+  special: {rolls:["ATT","LEW","CUR"],noAP:1,once:"turn",ok:voiceBlock,def:["RES"],noDmg:1,replace:1,land:p=>{ const b=C.hpOf("Main Body"), d=5*(p.amp?2:1); ST.hp["Main Body"]=Math.max(0,b-d); return d+" True Damage to the Main Body (ignores Damage Negation)"; }}
+});
+// Supercharged: a Physical Attack or a position change while the Nipples (Clit) are covered
+function superchargedRoll(st,z){ const n=z==="N"?"Supercharged: Nipples":"Supercharged: Clit"; if(!hasName(st,n)||!zoneCovered(st,z)) return ""; const t=sensAs(st,z,0,n); if(st===ST) log(n,"Covered while moving: "+t); return t; }
+REG("Stout Strength",{
+  rules: {keepBaseBPD:1}
+});
+REG("Stubborn Teats",{
+  order:20,
+  // forced Lactation: Struggle 50+ (+10 per earlier success) resists it; failing doubles it
+  lactResist(st){ const need=50+10*(st.cur.teats|0); if(rollCheck(st,"STR",need,"Stubborn Teats")){ st.cur.teats=(st.cur.teats|0)+1; return true; } st.cur.lactX=2; return false; }
+});
+REG("Super Mini",{
+  order:5,
+  // tiny and hard to see: −10 Offensive for whoever targets them from Far, −50 from Distant
+  targetPen(st,o,v){ const rg=rangeBetween(ST,st); return rg==="Far"?v-10:rg==="Distant"?v-50:v; }
+});
+REG("Super Soaker",{
+  order:5,
+  orders: {orgasm:5.01},
+  orgasm(st,o,total){ if(total<56) return; const r=rnd(100); st.cur.mm=Math.max(0,st.cur.mm-r); st.cur.pp=Math.max(0,st.cur.pp-r); addEffect(st,{name:"Super Soaker",src:"Super Soaker",mods:{RES:r},turns:1,note:"+"+r+" Resistance after squirting"}); return "Super Soaker: d100 = "+r+" (−"+r+" Mana, −"+r+" PP, +"+r+" Resistance for 1 turn)"; }
+});
+REG("Supercharged: Clit",{
+  order:30,
+  afterRoll(st,o){ if(physAttack()&&hasName(st,"Battle Dancer")&&/Leg/.test(st.roll.part||"")) superchargedRoll(st,"CT"); },
+  moved(st,o,voluntary){ if(voluntary) superchargedRoll(st,"CT"); }
+});
+REG("Supercharged: Nipples",{
+  order:30,
+  afterRoll(st,o){ if(physAttack()) superchargedRoll(st,"N"); },
+  moved(st,o,voluntary){ if(voluntary) superchargedRoll(st,"N"); }
+});
+REG("Sweet Suffocation",{
+  special: {roll:"GRA",part:"Head",land:p=>{ const A=tabOf(p.fromId); addEffect(ST,{name:"Sweet Suffocation",src:p.from,dis:["EVA"],note:"Head buried: Non-Erotic Sensitivity Roll at the end of each turn; penalties grow after 1 turn"}); if(A) addEffect(A,{name:"Smothering",src:tabName(ST),dis:["EVA"]}); return "Smothered (both lose Evasion)"; }}
+});
+REG("Swift Form",{
+  rules: {swiftForm:1}
+});
+REG("Tangled",{
+  // a bound Hair only disables that tendril: Evasion stays
+  rules: {tangledHair:1}
+});
+REG("Tentacle Abomination",{
+  boostKey: "Singular Type",
+  // Trait boosts while it's active (boosts.js reads TRAIT_BOOSTS, filled from here)
+  boosts: {label:"Singular Type (Tentacle Abomination)",on:st=>st.chars.some(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].n==="Tentacle Abomination"&&(o.tier|0)===0),traits:{
+   "Modification Tentacle":"All effects are doubled.",
+   "Scrubber Tentacle":"All Pleasure gained from Lewd Rolls is doubled.",
+   "Milker Tentacle":"Lewd Rolls force the Heroine to Lactate; she rolls a d25 for the Mana lost.",
+   "Bloom Tentacle":"All Nipple or Clit Sensitivity Roll penalty results are doubled.",
+   "Roper Tentacle":"Can target all limbs with one Grapple Attack.",
+   "Stalker Tentacle":"The first Grapple Attack in Battle is unavoidable.",
+   "Spindly Tentacle":"Can forcibly pull Far Heroines to Near for 0 actions.",
+   "Knotty Tentacle":"Violate Attacks can't be interrupted once Stage 3 of Ass or Pussy Penetration is reached.",
+   "Bumpy Tentacle":"+20 to the Sensitivity Roll on every Violate Attack.",
+   "Girthy Tentacle":"All Violate Attacks used to interrupt the Heroine's attacks are doubled.",
+   "Slippery Tentacle":{t:"Raised to +20 Violate / −20 Grapple (applied).",m:{"VIO@TENT":10,"GRA@TENT":-10}}}}
+});
+REG("Tentacle Polymorphism",{
+  ability: {cost:{AP:1},ui:()=>sel("",E.filter(e=>e.b==="Body"&&e.g==="Tentacle"&&e.s==="Main").map(e=>[e.key,e.n]),"",'class="abil-in" data-in="k" style="width:auto"'),use:i=>{ if(!i.k) return false; ST.chars=ST.chars.filter(c=>!(BYKEY[c.key]&&BYKEY[c.key].g==="Tentacle"&&BYKEY[c.key].s==="Main")); ST.chars.push({id:uid(),key:i.k,tier:0,tier2:0,v:0,k:{},c:{},on:true}); return "Tentacle becomes "+BYKEY[i.k].n+" (pick its Secondary set on the sheet)"; }}
+});
+const veilOn=st=>!!(st&&st.cur&&st.cur.veil&&hasName(st,"Through The Veil"));
+REG("Thicker Than Oatmeal",{
+  rules: {thickCheeks:1}
+});
+REG("Through The Veil",{
+  order:30,
+  // while Active: immune to Hallucikinesis, Offensive Rolls ignore Mana Barrier, the Head and Main Body lose 5 HP each turn
+  immuneTest(st,o,n,b,e){ return !!(veilOn(st)&&e&&e.g==="Hallucikinesis"); },
+  send(st,o,P,t,info){ if(veilOn(st)&&OFFR.includes(rollInfoType(info))) P.noBar=1; },
+  turnStart(st,o,notes){ if(!veilOn(st)) return; const sC=computeFor(st); ["Head","Main Body"].forEach(p=>{ if(sC.parts.some(x=>x.n===p)) st.hp[p]=Math.max(0,sC.hpOf(p)-5); }); notes.push("Through The Veil: −5 HP to the Head and Main Body"); },
+  sync(st,o){ setCond(o,"Active",veilOn(st)); },
+  always:{ battleEnd(st){ st.cur.veil=false; const o=recOf(st,"Through The Veil"); if(o) setCond(o,"Active",false); } },
+  ability: {once:"turn",skipOnce:i=>!!(i&&i.k),toggle:()=>veilOn(ST),ui:()=>{ const L=TABS.flatMap(t=>fxList(t).filter(e=>e.sus).map(e=>[TAB_ID(t)+"|"+e.id,tabName(t)+": "+e.name])); return veilOn(ST)&&L.length?sel("",[["","Switch off"]].concat(L.map(([v,l])=>[v,"Destroy "+l])),"",'class="abil-in" data-in="k" style="width:auto"'):""; },
+    use:i=>{ if(veilOn(ST)&&i.k){ const [tid,id]=i.k.split("|"), t=tabOf(tid), e=t&&fxList(t).find(x=>x.id===id); if(!e) return false; if(auto("abilityCost")){ if(ST.cur.ap<1){ note("Needs 1 AP."); return false; } ST.cur.ap--; } fxEnd(t,e,"destroyed (Through The Veil)"); delete (ST.cur.abilUsed||{})["Through The Veil"]; return e.name+" on "+tabName(t)+" destroyed (−1 AP)"; }
+      ST.cur.veil=!veilOn(ST); const o=recOf(ST,"Through The Veil"); if(o) setCond(o,"Active",ST.cur.veil); return ST.cur.veil?"Active: −5 Resistance, −5 HP to the Head and Main Body each turn":"Switched off"; }}
+});
+REG("True Shapeshifter",{
+  ability: {ok:()=>hasName(ST,"Preserved Form")&&bOn(ST,"Figuration")?"Preserved Form: your body can't change":"",ui:()=>sel("",shapeOptions(ST),"",'class="abil-in" data-in="k" style="width:auto"')+sel("",[["slow","Slow (1 AP)"],["fast","Fast (0 AP, 10 HP)"]],"slow",'class="abil-in" data-in="n" style="width:auto"'),
+    use:i=>{ if(i.n!=="fast"&&auto("abilityCost")){ if(ST.cur.ap<1){ note("Needs 1 AP."); return false; } ST.cur.ap--; } const t=shapeApply(ST,i.k); if(!t) return false; if(i.n==="fast"&&!hasName(ST,"Extreme Stretchiness")&&!hasName(ST,"Amorphous Blob")) ST.hp["Main Body"]=Math.max(0,C.hpOf("Main Body")-10); return "Shapeshift ("+(i.n==="fast"?"fast, −10 HP":"slow")+"): "+t; }}
+});
+REG("Twitchy",{
+  apOnly: {label:"Tentacle",re:/^Tentacle$/,lost:apPartLost}
+});
+REG("Unbirth Reincarnation",{
+  special: {roll:"VIO",ok:()=>{ const t=ST.roll.vs&&tabOf(ST.roll.vs); return t&&!computeFor(t).dice.disabled.has("EVA")?"Their Evasion must be Disabled":""; },label:"Unbirth (Pussy)",replace:1,land:p=>devour(p,"Unbirth")}
+});
+REG("Vacuum Sealed",{
+  ability: {cost:{AP:1},toggle:()=>!!fxNamed(ST,"Vacuum Sealed"),use:()=>{ const o=fxNamed(ST,"Vacuum Sealed"); if(o){ removeEffect(ST,o.id); return "Vacuum Sealed off"; } addEffect(ST,{name:"Vacuum Sealed",src:"Vacuum Sealed",flags:{vacuum:1},note:"Anything in their Mouth has its Violate and Struggle Rolls halved; their own Oral Violate can't advance Penetration"}); return "Vacuum Sealed on"; }}
+});
+REG("Ventriloquist",{
+  order:5,
+  // the thrown voice makes their next Offensive Roll Unavoidable
+  always: {offensiveRoll(st){ const vo=fxNamed(st,"Ventriloquist"); if(vo){ st.cur.unavoidNext=1; removeEffect(st,vo.id); return " · Ventriloquist: Unavoidable"; } }},
+  ability: {once:"turn",ok:voiceBlock,use:()=>{ const used=ST.cur.ventUsed||(ST.cur.ventUsed=[]); const O=nearOf(ST).filter(t=>!isAlly(t,ST)&&!used.includes(TAB_ID(t))); if(!O.length){ note("Every Near opponent has already been distracted this battle."); return false; }
+    O.forEach(t=>used.push(TAB_ID(t))); [ST].concat(nearOf(ST).filter(t=>isAlly(t,ST))).forEach(t=>addEffect(t,{name:"Ventriloquist",src:tabName(ST),unique:1,turns:1,flags:{unavoidOne:1},note:"Next Offensive Roll is Unavoidable"})); return "Distracted "+O.map(tabName).join(", ")+": you and Near allies get one Unavoidable Offensive Roll"; }}
+});
+REG("Vice Grip",{
+  order:30,
+  aura:{ sensPost(host,o,st){ ejacTighten(host,st,40,"Vice Grip"); } }
+});
+REG("Vore-ior",{
+  special: {roll:"VIO",ok:()=>{ const t=ST.roll.vs&&tabOf(ST.roll.vs); if(!t) return "Choose the opponent"; let n=0; if(heightTier(t)<heightTier(ST)) n++; if(heightTier(t)<4&&heightTier(ST)>=4) n++; if(hasName(ST,"Super Giant")||fxFlag(ST,"bigMax")) n++; if(hasName(t,"Super Mini")||fxFlag(t,"miniMax")) n++; if(computeFor(t).dice.disabled.has("EVA")) n++; return n>=2?"":"Needs two of the listed conditions"; },label:"Swallow (Vore)",replace:1,land:p=>devour(p,"Vore")}
+});
+REG("Weapon Of Ass Destruction",{
+  special: {roll:"ATT",part:"Main Body",noPartPen:1,ok:()=>C.dice.disabled.has("EVA")?"Can't be used while Evasion is disabled":"",
+    dmg:()=>{ const o=recOf(ST,"Weapon Of Ass Destruction"); const x=[10,20,30][o?o.tier|0:0]; return fl(((C.stats.BPD|0)+(C.stats.EPD|0))*C.pdFactor)+x; },note:"Ass attack: BPD + EPD plus +10 / 20 / 30 by size",label:"Weapon Of Ass Destruction (Attack)"}
+});
+REG("White Fountain",{
+  order:30,
+  // permanently Lactating
+  sync(st){ if(!st.status.some(s=>s.name==="Lactating")) st.status.push({name:"Lactating",turns:null}); }
+});
+REG("White Projectile",{
+  special: {roll:"ATT",anyRange:1,noDmg:1,replace:1,cost:{AP:1},
+    ok:()=>ST.cur.pp<100?"Needs 100 PP":Object.values(ST.pen||{}).some(v=>v>0)||TABS.some(t=>t!==ST&&Object.values(t.penBy||{}).some(b=>b&&b.by===TAB_ID(ST)))?"Not during Penetration":"",
+    ui:()=>`<div><label>PP to spend</label>${num("roll.wpPP",ST.roll.wpPP||100,"s")}</div>`,
+    info:()=>({wpPP:Math.max(0,Math.min(+ST.roll.wpPP||100,ST.cur.pp))}),
+    after:()=>{ const n=Math.max(0,Math.min(+ST.roll.wpPP||100,ST.cur.pp)); ST.cur.pp-=n; },
+    land:p=>{ const n=p.wpPP|0, out=[]; const part=p.cloth?p.cloth.part:({"Main Body":"Chest",Head:"Head"})[p.part]||(/Arm/.test(p.part)?"Lower Arm":/Leg/.test(p.part)?"Upper Leg":"Chest");
+      const c=outerPieceAt(ST,part); if(c&&n){ hitCloth(c,part,n*2); out.push(ST.ui.lastHit||c.name+" −"+n*2+" CD"); } else if(n){ const b=ST.cur.mm; ST.cur.mm=Math.max(0,b-n); out.push(part+" Exposed: Mana −"+(b-ST.cur.mm)); }
+      if(/Wing/.test(p.part||"")){ addEffect(ST,{name:"White Projectile (Wings)",src:p.from,turns:3,note:"Wings glued: no extra Wing Evasion Roll, anyone can become Near (Cleanse / Purify remove it)"}); out.push("Wings glued for 3 turns"); }
+      return "White Projectile ("+n+" PP): "+(out.join(" · ")||"no effect"); }}
+});
+REG("Wondrous Wings",{
+  boostRules: {secondEvasion:1}
+});

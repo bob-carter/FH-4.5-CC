@@ -1,0 +1,149 @@
+// ======================= BLESSING & CURSE ENGINE =======================
+// Chaste Blessings and Lewd Curses become active on their trigger. What each one does is in its registry record
+// (reg/blessing.js, reg/curse.js, and reg/bctrait.js for the Blessing / Curse Traits); this file holds the shared rules and
+// the hook points the roll, damage, Semen, rest and turn code call. A Curse is resisted with a Resistance Roll against its
+// Strength (location modifier applies); a failure applies its effect. Every Curse also has a Forced Activation. Per-record
+// state lives in o.s.
+const bcRec=(st,n)=>(st.bc||[]).find(o=>BYKEY[o.key]&&BYKEY[o.key].n===n&&!o.dis);
+// Ascension at 600+ PP: Earth-bound, every other Blessing is inactive (not with Silver Heart / Tarnished Heart)
+const earthBound=st=>st.cur.pp>=600&&st.bc.some(x=>BYKEY[x.key]&&BYKEY[x.key].n==="Ascension"&&!x.dis)&&!regRule(st,"keepBlessings");
+function bOn(st,n){ const o=st&&bcRec(st,n); return o&&BYKEY[o.key].b==="Blessing"&&((o.temp??o.str)|0)>0&&(n==="Ascension"||!earthBound(st))?o:null; }
+function cOn(st,n){ const o=st&&bcRec(st,n); return o&&BYKEY[o.key].b==="Curse"&&(o.str|0)>0?o:null; }
+const bcS=o=>o.s||(o.s={});
+const bcLocMod=o=>(BC_LOCS.find(x=>x[0]===o.loc)||[0,0])[1];
+const bcLog=(st,title,body)=>st.log.unshift({title,body,turn:st.cur.turn,t:Date.now()});
+const bStr=o=>(o.temp??o.str)|0;
+const inBattleOf=st=>!!st.cur.inBattle;
+const bcFx=(st,n,o)=>addEffect(st,Object.assign({name:n,src:n},o));
+const isOrgasm=(total,chart)=>total>=56||(chart==="Cock"&&total>=51);
+
+// ---- Resistance Roll against a Curse (a record's resistCurse can answer instead: Perfect Miasma Control)
+function resTotal(st,mod){ const sC=computeFor(st); const z=sC.g("RES","CUR"); const r=rnd(sC.dice.RES||100); return clamp(fl(r*sC.rolls.RES.factor)+sC.rolls.RES.add+z.add+(mod|0),1,sC.dice.cap||100); }
+function curseResist(st,o,mod){ const v=regFirst("resistCurse",st,o); if(v) return v;
+  const sC=computeFor(st); const z=sC.g("RES","CUR"); const r=rnd(sC.dice.RES||100); const tot=clamp(fl(r*sC.rolls.RES.factor)+sC.rolls.RES.add+z.add+bcLocMod(o)+(mod|0),1,sC.dice.cap||100);
+  const ok=tot>=o.str; return {ok,total:tot,txt:"Resistance "+tot+" vs "+o.str+(mod?" ("+sgn(mod)+")":"")+(ok?": resisted":": failed")}; }
+// trigger a Curse (mode "on" or "forced"); returns a log line
+function curseAct(st,n,ctx,mode){ const o=cOn(st,n), D=CURSE[n]; if(!o||!D) return ""; ctx=ctx||{}; mode=mode||"on";
+  if(mode==="on"&&D.can&&!D.can(st,o,ctx)) return "";
+  const r=D.noRoll&&mode==="on"?{ok:false,txt:"cannot be resisted"}:curseResist(st,o,(D.mod?D.mod(st,o,ctx):0)+(ctx.mod|0));
+  let t; if(r.ok) t=D.resisted?D.resisted(st,o,ctx)||"":"";
+  else t=((mode==="forced"?(D.forced||D.on):D.on)||(()=>""))(st,o,ctx)||"";
+  const line=n+(mode==="forced"?" (Forced Activation)":"")+": "+r.txt+(t?" · "+t:""); bcLog(st,"Curse: "+n,line); return line; }
+const curseForced=(st,n,ctx)=>curseAct(st,n,ctx,"forced");
+// helpers used by several entries
+function sensAs(st,zone,extra,label,times){ if(st!==ST) { st.prompts.push({id:uid(),title:label,text:"Make "+(times>1?times+" ":"a ")+(ZONENAME[zone]||zone)+" Sensitivity Roll"+(times>1?"s":"")+(extra?" ("+sgn(extra)+")":"")+".",btns:[{label:"OK",fn:"none"}]}); return label+": "+(ZONENAME[zone]||zone)+" Sensitivity Roll prompted"; }
+  const R=ST.roll, keep={zone:R.zone,src:R.src,cloth:R.cloth}; R.zone=zone; R.src="Other / forced"; R.cloth=zone==="NE"?"0":"auto"; const out=[]; for(let i=0;i<(times||1);i++){ doSensRoll(extra||0,label); out.push(R.lastS?R.lastS.total:"?"); } Object.assign(R,keep); return (ZONENAME[zone]||zone)+" Sensitivity "+out.join(", "); }
+const genZone=st=>st.id.genitals==="Cock"?"CK":"P";
+const isExposed=(st,part)=>{ const c=computeFor(st).cov.parts[part]; return !c||!c.covered; };
+const lewdExposed=st=>["Chest","Genitalia","Ass"].some(p=>isExposed(st,p));
+const allLimbsBound=st=>{ const L=computeFor(st).parts.filter(p=>/Arm|Leg/.test(p.n)); return L.length&&L.every(p=>st.bound[p.n]); };
+const disFx=(st,n,keys,note)=>addEffect(st,{name:n,src:n,turns:1,dis:keys,note});
+const statusOn=(st,n)=>{ if(typeof immuneTo==="function"&&immuneTo(st,n)) return; if(!st.status.some(s=>s.name===n)) st.status.push({name:n,turns:STATUS[n]&&STATUS[n].turns!=null?STATUS[n].turns:null}); };
+const tabByName=n=>TABS.find(t=>tabName(t)===n);
+const fromLabel=label=>{ const m=/from (.+?)( \(|$)/.exec(label||""); return m?tabByName(m[1]):null; };
+const ppBand=pp=>pp>=1000?1000:pp>=600?600:pp>=300?300:pp>=100?100:pp>=50?50:0;
+function unhide(st){ ["Invisibility","Stealth","Afterimage","False Doll"].forEach(n=>{ const e=fxNamed(st,n); if(e) fxEnd(st,e,"revealed"); }); }
+// Curse rows disabled for some turns (All-Mother); they come back at the start of the turn it ends (bcTurnStart)
+function bcDisableTraits(st,n,turns,why){ const L=st.bc.filter(o=>BYKEY[o.key]&&BYKEY[o.key].b==="Curse"&&!o.dis); L.forEach(o=>{ o.dis=true; bcS(o).allMother=st.cur.turn+turns; }); return L.length?L.length+" Curses disabled for "+turns+" turns ("+why+")":""; }
+
+// the Curse records' curse slots (reg/views.js fills it)
+const CURSE={};
+
+// ======================= HOOK POINTS (called from the rest of the app) =======================
+// Each fires its record slot (see reg/core.js). "@in": only the Blessing & Curse layer (order < 20) fires here; the core
+// fires the outer layers where they ran.
+// sendIncoming, per target t (ST = the sender), before immunities: effects that leave a defence open, then send / targeted
+function bcSend(P,t){
+  if(P.type==="GRA"&&fxFlag(t,"graOpen")) P.undodge=1;
+  if(P.type==="LEW"&&(fxFlag(t,"lewdOpen")||P.zone==="O"&&fxFlag(t,"oralOpen"))) P.undodge=1;
+  if(P.type==="VIO"&&fxFlag(t,"vioOpen")) P.undodge=1;
+  regSendFire(ST,t,P,undefined,"@in"); }
+// accepting an Offensive hit (ST = the target): after the damage, then the defeat check
+function bcDamaged(p,part,d){ return regText(regFire("hurt",ST,p,part,d,tabOf(p.fromId)))+bcDefeatCheck(ST); }
+// the Main Body at 0 HP (not while Steadfast holds): a record can keep them standing
+function bcDefeatCheck(st){ const sC=computeFor(st); if(sC.hpOf("Main Body")>0||regFirst("defeatGuard",st)) return ""; return regFirst("defeat",st)||""; }
+// a Grapple accepted / a Lewd or Violate accepted (Semen Addiction and Aphrodisiac Fluid's oralSens turn it into an Oral roll)
+function bcBound(p){ return regText(regFire("bound",ST,p)); }
+function bcLewd(p){ let t=regText(regFire("lewdHit",ST,p,tabOf(p.fromId)));
+  if(fxFlag(ST,"oralSens")) { p.zone="O"; ST.roll.zone="O"; t+=" · Semen Addiction: Oral Sensitivity"; }
+  return t; }
+// a defence succeeded (k = the roll used)
+function bcDefended(p,k){ return regText(regFire("defended@in",ST,p,k,tabOf(p.fromId))); }
+// Sensitivity Roll start, caused by another character (return text to skip the roll)
+function bcSensSkip(label){ const from=fromLabel(label); if(!from||from===ST) return ""; return regFirst("sensSkip",ST,label,from)||""; }
+// after the total is known, before PP / Mana / damage; Animalistic's Non-Erotic ×2 effect (neX)
+function bcSensMid(total,zone,chart,label){ const out=regFire("sensMid",ST,total,zone,chart,label,isOrgasm(total,chart)).filter(x=>typeof x==="string");
+  if(zone==="NE"&&fxFlag(ST,"neX")) ST.cur.sensMul=(ST.cur.sensMul??1)*2;
+  return out.join(" · "); }
+// temporary penalties from a Sensitivity Roll (none when this Orgasm is ignored or Lajja nullifies them)
+function bcPenalty(mods,total){ if(ST.cur.sensIgnore) return null; if(ST.cur.lajja) return null; return regReduce("sensPenalty",ST,mods,total); }
+// after a Sensitivity Roll
+function bcSensPost(total,chart,label){ delete ST.cur.lajja; delete ST.cur.sensIgnore; return regJoin("",regFire("sensResult@in",ST,total,chart,label)); }
+// this character's own Forced Ejaculation: returns the Mana loss to apply
+function bcEjacMana(st,mana){ return mana?regReduce("ejacMana",st,mana):mana; }
+// start of a battle: per-battle row state (the records' battleStart calls follow, reg/core.js)
+function bcBattleStart(st){ delete st.cur.steadfast;
+  st.bc.forEach(o=>{ const S=bcS(o); delete S.used; delete S.on; delete S.by; delete S.vs; delete S.need; delete S.turns; S.alone=0; });
+  return regFire("battleStart",st).filter(x=>typeof x==="string"); }
+function bcBattleEnd(st){ regFire("battleEnd@in",st); }
+// start of a turn (End Turn): rows All-Mother disabled come back, then the records; Glow keeps them from hiding
+function bcTurnStart(st,notes){
+  st.bc.forEach(o=>{ if(bcS(o).allMother&&bcS(o).allMother<=st.cur.turn){ o.dis=false; delete bcS(o).allMother; notes.push(BYKEY[o.key].n+" re-enabled (All-Mother wore off)"); } });
+  regFire("turnStart@in",st,notes);
+  if(fxFlag(st,"glow")) unhide(st); }
+// PP changes (watched on every commit, in battle)
+function bcWatch(st){ const p=st.cur.pp|0, was=st.cur._pp; st.cur._pp=p; if(was===undefined||!st.cur.inBattle) return;
+  if(p>was) for(let i=fl(p/100)-fl(was/100);i>0;i--) regFire("pp100",st);
+  regFire("ppChange",st,was,p); }
+// Rests: a record can block the benefits (Task)
+function bcRestBlocked(st){ return regFirst("restBlock",st)||""; }
+function bcRest(st,kind){ return regFire("rest",st,kind).filter(x=>typeof x==="string"); }
+
+// ---- Curse Rolls that land (ST = the target): place a Curse, or trigger the Forced Activation of the one already placed
+function curseLanded(p){ const A=tabOf(p.fromId); const by=p.fromId; const mine=ST.bc.filter(o=>o.by===by&&BYKEY[o.key]&&BYKEY[o.key].b==="Curse");
+  const limit=A?regReduce("curseLimit",A,1,ST):1;
+  if(mine.length>=limit){ const o=mine[rnd(mine.length)-1]; return "Curse Roll: Forced Activation · "+curseForced(ST,BYKEY[o.key].n,{by}); }
+  // pick a Curse at random from the target's Favored list (all Curses when the list is empty)
+  const all=E.filter(e=>e.b==="Curse"); const fav=(ST.favored||"").split(/\n/).map(s=>s.trim()).filter(Boolean).map(n=>all.find(e=>e.n.toLowerCase()===n.toLowerCase())).filter(Boolean);
+  const list=fav.length?fav:all; let e=list[rnd(list.length)-1]; { const have=x=>ST.bc.some(o=>o.key===x.key); const o0=ST.bc.find(o=>o.key===e.key); if(o0&&(p.total|0)<=o0.str){ const rest=list.filter(x=>!have(x)); if(rest.length) e=rest[rnd(rest.length)-1]; } } const str=p.total|0; const loc=partLoc(p.part);
+  const bn=blessingOf(e.n), cp=bn?ST.bc.find(o=>BYKEY[o.key]&&BYKEY[o.key].n===bn):null;
+  if(cp){ const drop=ST.cur.pp>=600&&BYKEY[cp.key].n==="Ascension"?20:regReduce("blessingDrop",ST,10,cp); cp.temp=Math.max(0,bStr(cp)-drop); if(cp.temp>0) return e.n+" (d"+list.length+") hits "+BYKEY[cp.key].n+": Blessing Strength −"+drop+" ("+cp.temp+" left)";
+    ST.bc=ST.bc.filter(x=>x!==cp); }
+  const old=ST.bc.find(o=>o.key===e.key); if(old){ if(str>old.str){ old.str=str; return e.n+" (d"+list.length+"): Strength raised to "+str; } return e.n+" rolled again but weaker: no change"; }
+  ST.bc.push({id:uid(),key:e.key,str,temp:str,loc,tier:0,c:{},k:{},v:e.v?e.v[1]:0,by}); let t=(cp?BYKEY[cp.key].n+" corrupted into ":"Cursed with ")+e.n+" (Strength "+str+", "+loc+(fav.length?", d"+list.length+" from the Favored list":", from the full list")+")";
+  if(A) t+=regText(regFire("cursePlaced",A,ST,e,str,loc,by));
+  return t; }
+const blessingOf=curse=>{ const b=E.find(e=>e.b==="Blessing"&&e.counter===curse); return b?b.n:""; };
+const partLoc=part=>/Head/.test(part||"")?"Head":/Arm/.test(part||"")?"Upper Arm":/Leg/.test(part||"")?"Upper Leg":"Stomach";
+
+// ---- prompt buttons (Exonerate and All-Mother offer bcRemove; a top-20% hit on an exposed part offers curseFollow)
+Object.assign(EXTRA_PROMPT,{
+  bcRemove(id){ const o=ST.bc.find(x=>x.id===id); if(!o) return; ST.bc=ST.bc.filter(x=>x!==o); log("Exonerate",BYKEY[o.key].n+" removed"); },
+  curseFollow(){ ST.roll.type="CUR"; log("Curse Roll","Top 20% on an exposed body part: roll the Curse Roll now (Actions and Reactions)"); }
+});
+
+// ---- Blessing / Curse row controls (section 9) and their actions; a record adds its own (manualUI, rowUI, rowStatus,
+// curseControls, actions)
+const BC_MANUAL={};
+function bcRowHTML(i,o,e){ const S=o.s||{}; const n=e.n; let h=""; const M=BC_MANUAL[n], R=REGS[n];
+  const own=(slot,...a)=>R&&typeof R[slot]==="function"?regSafe(R,slot,()=>R[slot](ST,o,i,...a))||"":"";
+  const who=`<select class="s" id="bcWho-${i}" style="width:auto">${TABS.filter(t=>t!==ST).map(t=>`<option value="${TAB_ID(t)}">${esc(tabName(t))}</option>`).join("")}</select>`;
+  if(e.b==="Curse"&&CURSE[n]){ h+=`<div class="flex" style="gap:4px;margin-top:4px">${M?`${M[1]&&TABS.length>1?who:""}${M[2]?`<input class="s" id="bcTxt-${i}" placeholder="what" style="width:110px">`:""}<button class="sm" data-a="bcTrigger" data-i="${i}">${esc(M[0])}</button>`:""}<button class="sm alt" data-a="bcForced" data-i="${i}">Forced Activation</button>${regFire("curseControls",ST,i,o).filter(v=>typeof v==="string").join("")}</div>`; }
+  if(e.b==="Blessing"&&M) h+=`<div class="flex" style="gap:4px;margin-top:4px">${own("manualUI")}<button class="sm" data-a="bcTrigger" data-i="${i}">${esc(M[0])}</button></div>`;
+  h+=own("rowUI");
+  const st=[]; { const x=own("rowStatus"); if(x) st.push(x); } if(S.on) st.push("active");
+  if(o.radiance) st.push("from Radiance ("+tabName(tabOf(o.radiance)||{id:{name:"?"}})+")"); if(o.by&&tabOf(o.by)) st.push("placed by "+tabName(tabOf(o.by)));
+  if(st.length) h+=`<div class="tiny muted" style="margin-top:3px">${esc(st.join(" · "))}</div>`;
+  return h+regFire("bcRowUI",ST,i,o,e).filter(v=>typeof v==="string").join(""); }
+const BC_ACT={
+  bcTrigger(el){ const i=+el.dataset.i, o=ST.bc[i]; if(!o) return; const e=BYKEY[o.key], n=e.n; const by=($("#bcWho-"+i)||{}).value, what=($("#bcTxt-"+i)||{}).value||"";
+    if(e.b==="Curse"){ const ctx={by,order:what,n:1,near:1,band:ppBand(ST.cur.pp),hole:"Outside"}; const r=CURSE[n].can&&!CURSE[n].can(ST,o,ctx)?n+": not possible right now":curseAct(ST,n,ctx)||n+": nothing happens"; if(r) log("Curse: "+n,r); commit(); return; }
+    const B=REGS[n]&&REGS[n].blessing; if(B&&B.on&&regSafe(REGS[n],"blessing",()=>B.on(ST,o))===false) return;
+    commit(); },
+  bcForced(el){ const o=ST.bc[+el.dataset.i]; if(!o) return; const n=BYKEY[o.key].n; log("Curse: "+n,curseForced(ST,n,{by:($("#bcWho-"+el.dataset.i)||{}).value})||n+": no Forced Activation effect"); commit(); }
+};
+
+// ---- voluntary moves (moveTo, or code that raises BC_VOLUNTARY) can't be blocked; any other change of group can (moveBlock)
+let BC_VOLUNTARY=0;
+{ const mv=moveTo; moveTo=async function(...a){ BC_VOLUNTARY++; try{ return await mv.apply(this,a); } finally{ BC_VOLUNTARY--; } }; }
+{ const pi=placeIn; placeIn=function(st,gid){ if(!BC_VOLUNTARY){ const b=regFirst("moveBlock",st,gid); if(b){ st.log.unshift({title:"Not moved",body:b,turn:st.cur.turn,t:Date.now()}); return; } } return pi(st,gid); }; }

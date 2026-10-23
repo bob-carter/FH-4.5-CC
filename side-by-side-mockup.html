@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Side-by-Side Mockup</title>
+<style>
+:root{
+  --bg:#e9edf2; --panel:#f6f8fa; --panel2:#ffffff; --line:#c9d2dd; --text:#1d2733; --muted:#5b6b7d; --chip:#e3e9f0;
+  --accent:#3f6e9e; --accentText:#ffffff; --good:#2f8a5f; --bad:#b84a4a; --warn:#a8741a; --hl:#d6e4f3; --input:#ffffff;
+  --note:#c2410c; --noteBg:#fff1e6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161b22; --panel:#1d242d; --panel2:#232c37; --line:#344150; --text:#dbe3ec; --muted:#93a3b5; --chip:#2a3542;
+    --accent:#7fa7d4; --accentText:#0f1720; --good:#6fc39b; --bad:#e38787; --warn:#e2b867; --hl:#2c3d52; --input:#121820;
+    --note:#fb923c; --noteBg:#3a2414;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161b22; --panel:#1d242d; --panel2:#232c37; --line:#344150; --text:#dbe3ec; --muted:#93a3b5; --chip:#2a3542;
+  --accent:#7fa7d4; --accentText:#0f1720; --good:#6fc39b; --bad:#e38787; --warn:#e2b867; --hl:#2c3d52; --input:#121820;
+  --note:#fb923c; --noteBg:#3a2414;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:13px/1.4 system-ui,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
+button,select,input{font:inherit;color:var(--text)}
+button{background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:3px 9px;cursor:pointer;white-space:nowrap}
+button.primary{background:var(--accent);color:var(--accentText);border-color:var(--accent)}
+button.alt{border-color:var(--accent);color:var(--accent)}
+button.sm{padding:1px 7px;font-size:12px}
+select,input{background:var(--input);border:1px solid var(--line);border-radius:6px;padding:3px 6px;min-width:0}
+input.n{width:46px;text-align:right}
+.muted{color:var(--muted)} .tiny{font-size:11px} .small{font-size:12px}
+.good{color:var(--good)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+.chip{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:0 7px;font-size:11px;white-space:nowrap}
+.chip.neg{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+.chip.pos{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,var(--line))}
+.flex{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+
+/* legend + annotations */
+.legend{background:var(--noteBg);border-bottom:1px solid var(--line);padding:6px 12px;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font-size:12px}
+.legend b{color:var(--note)}
+.n-badge{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:var(--note);color:#fff;font-size:10px;font-weight:700;flex:none}
+.ann{outline:2px dashed var(--note);outline-offset:2px;position:relative}
+.ann>.n-badge.pin{position:absolute;top:-9px;left:-9px;z-index:3}
+body.noann .ann{outline:none} body.noann .n-badge.pin{display:none}
+
+/* app top bar (unchanged, shown for context) */
+header.top{background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.ctab{background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:12px}
+.ctab.on{background:var(--panel2);border-color:var(--accent);font-weight:700}
+.ctab .badge{background:var(--bad);color:#fff;border-radius:999px;padding:0 5px;font-size:10px;margin-left:4px}
+
+/* ③ positions summary bar */
+.posbar{background:var(--panel2);border-bottom:1px solid var(--line);padding:4px 12px}
+.posbar>summary{list-style:none;cursor:pointer;display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;font-size:12px}
+.posbar>summary::-webkit-details-marker{display:none}
+.posbar>summary::before{content:"▸";color:var(--accent)}
+.posbar[open]>summary::before{content:"▾"}
+.posbar .grp{display:inline-flex;gap:4px;align-items:center}
+.posbar .full{padding:8px 0 4px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.posbar .gcard{border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:var(--panel)}
+
+/* panes */
+.panes{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px}
+.pane{min-height:0;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;position:relative}
+.pane.focus{border-color:var(--accent)}
+@media (max-width:760px){ .panes{grid-template-columns:1fr} .pane{max-height:none} body{height:auto} }
+
+/* ④ sticky pane header */
+.phead{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--panel2) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:6px 8px;display:grid;gap:4px}
+.phead .row1{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.phead .nm{font-weight:700;font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-left:auto}
+.seg button{border:0;border-radius:0;padding:1px 8px;font-size:12px}
+.seg button.on{background:var(--accent);color:var(--accentText)}
+.hpbar{height:6px;border-radius:3px;background:var(--chip);overflow:hidden;flex:1;min-width:60px}
+.hpbar i{display:block;height:100%;background:var(--good)}
+.hpbar.mid i{background:var(--warn)} .hpbar.low i{background:var(--bad)}
+.jump{display:flex;gap:2px;flex-wrap:wrap}
+.jump a{font-size:12px;color:var(--accent);text-decoration:none;padding:1px 6px;border-radius:4px}
+.jump a:hover{background:var(--hl)}
+.jump .inc{color:var(--bad);font-weight:700}
+
+.pbody{padding:8px;display:grid;gap:8px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:7px 9px;min-width:0}
+.card h4{margin:0 0 6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;gap:6px;align-items:center}
+.card h4 .r{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:400}
+
+/* ② resource strip */
+.res{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:12px}
+.res .it{display:inline-flex;gap:3px;align-items:center;white-space:nowrap}
+.res .k{color:var(--muted)} .res .v{font-weight:700}
+.res .sub{font-size:11px;color:var(--muted)}
+.res .div{width:1px;height:16px;background:var(--line)}
+
+/* incoming */
+.incoming{border-color:var(--bad)}
+.incoming h4{color:var(--bad)}
+.prompt{border-left:3px solid var(--bad);padding:4px 8px;background:color-mix(in srgb,var(--bad) 7%,transparent);border-radius:4px}
+
+/* ⑤ compact roll */
+.rollrow{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr auto;gap:5px;align-items:end}
+.rollrow label{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.rollrow select{width:100%}
+@media (max-width:1100px){ .rollrow{grid-template-columns:1fr 1fr} .rollrow .go{grid-column:1/-1} }
+.result{display:flex;gap:8px;align-items:center;margin-top:6px}
+.result .tot{font-size:22px;font-weight:800;color:var(--accent);min-width:40px;text-align:center;border:1px solid var(--line);border-radius:6px;padding:0 6px}
+details.more>summary{cursor:pointer;font-size:12px;color:var(--accent);list-style:none;margin-top:5px}
+details.more>summary::-webkit-details-marker{display:none}
+.morebox{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:4px}
+.morebox label{font-size:10px;color:var(--muted);display:block}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:2px 5px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:600;font-size:11px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.mini{height:4px;border-radius:2px;background:var(--chip);overflow:hidden;width:60px;display:inline-block;vertical-align:middle}
+.mini i{display:block;height:100%;background:var(--good)}
+
+/* ⑥ reference tabs */
+.rtabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:-2px -2px 6px}
+.rtabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;font-size:12px;padding:3px 8px;color:var(--muted)}
+.rtabs button.on{border-bottom-color:var(--accent);color:var(--text);font-weight:600}
+.rpanel{display:none} .rpanel.on{display:block}
+
+/* full-sheet sections (collapsed) */
+.sec{border:1px solid var(--line);border-radius:7px;background:var(--panel2);padding:6px 9px;display:flex;gap:8px;font-weight:600}
+.sec .hint{margin-left:auto;font-weight:400;color:var(--muted);font-size:11px}
+.sec::before{content:"▸";color:var(--accent)}
+.fullonly{display:none} .pane.full .fullonly{display:flex}
+.hidenote{font-size:11px;color:var(--muted);text-align:center;padding:2px}
+.pane.full .hidenote{display:none}
+</style>
+</head>
+<body>
+
+<div class="legend">
+  <b>Mockup · Side-by-side compact layout</b>
+  <span><span class="n-badge">1</span> Combat / Full sheet switch</span>
+  <span><span class="n-badge">2</span> Resource strip</span>
+  <span><span class="n-badge">3</span> Positions summary bar</span>
+  <span><span class="n-badge">4</span> Sticky pane header + jump links</span>
+  <span><span class="n-badge">5</span> Compact Combat Roll</span>
+  <span><span class="n-badge">6</span> Tabbed reference tables</span>
+  <label class="small" style="margin-left:auto"><input type="checkbox" id="annT" checked> Show annotations</label>
+</div>
+
+<header class="top">
+  <div class="tabs">
+    <span class="ctab">New Character</span><span class="ctab on">Batgirl <span class="muted tiny">Heroine G2</span><span class="badge">1</span></span>
+    <span class="ctab">Goblin Cutthroat</span><span class="ctab">Goblin Snatcher</span><span class="ctab">Orc Bruiser</span><span class="ctab">Orc Ravager</span>
+    <button class="sm">+ New</button>
+  </div>
+  <div class="flex" style="margin-left:auto"><select><option>2 side by side</option></select><label class="small"><input type="checkbox"> Follow incoming rolls</label><button class="sm">Characters…</button></div>
+</header>
+
+<!-- ③ -->
+<details class="posbar ann" id="posbar"><span class="n-badge pin">3</span>
+  <summary>
+    <b>Positions</b>
+    <span class="grp"><span class="chip">G1</span> New Character</span>
+    <span class="grp"><span class="chip">G2</span> Batgirl <span class="chip neg">Surrounded</span> · Goblin Cutthroat · Goblin Snatcher</span>
+    <span class="grp"><span class="chip">G3</span> Orc Bruiser · Orc Ravager <span class="muted">(Far)</span></span>
+    <span class="muted tiny" style="margin-left:auto">click to edit groups, teams &amp; ranges</span>
+  </summary>
+  <div class="full">
+    <div class="gcard"><b class="small">Group 1</b><div class="small">● New Character <span class="chip">Solo</span> <select><option>Heroes</option></select></div><div class="tiny muted">G2: Far · G3: Far</div></div>
+    <div class="gcard"><b class="small">Group 2</b><div class="small">● Batgirl <span class="chip neg">Surrounded</span> <select><option>Heroes</option></select></div><div class="small">● Goblin Cutthroat <span class="chip pos">Outnumber</span> <select><option>Enemies</option></select></div><div class="small">● Goblin Snatcher <span class="chip pos">Outnumber</span> <select><option>Enemies</option></select></div></div>
+    <div class="gcard"><b class="small">Group 3</b><div class="small">● Orc Bruiser <span class="chip pos">Harmonized</span> <select><option>Enemies</option></select></div><div class="small">● Orc Ravager <span class="chip pos">Harmonized</span> <select><option>Enemies</option></select></div><div class="flex small" style="margin-top:4px">Teams: <span class="chip">Heroes</span><span class="chip">Enemies</span><span class="chip">Neutral</span><button class="sm">+ Team</button></div></div>
+  </div>
+</details>
+
+<div class="panes">
+  <!-- ================= LEFT PANE: Batgirl ================= -->
+  <section class="pane focus" id="paneA">
+    <div class="phead ann"><span class="n-badge pin">4</span>
+      <div class="row1">
+        <select style="font-weight:700"><option>Batgirl</option></select>
+        <span class="chip">Heroine · Lv 1</span><span class="chip">Turn 1</span>
+        <div class="seg ann" data-seg><span class="n-badge pin">1</span><button class="on" data-mode="combat">Combat</button><button data-mode="full">Full sheet</button></div>
+      </div>
+      <div class="row1 small">
+        <span class="muted">Main Body</span><span class="hpbar"><i style="width:82%"></i></span><b>82/100</b>
+        <span class="muted">AP</span><b>2/2</b>
+        <span class="muted">PP</span><b>140</b>
+      </div>
+      <div class="row1">
+        <nav class="jump">
+          <a href="#a-inc" class="inc">⚔ 1 incoming</a><a href="#a-roll">Roll</a><a href="#a-hp">HP</a><a href="#a-status">Status</a><a href="#a-cloth">Clothing</a><a href="#a-ref">Modifiers</a>
+        </nav>
+        <span class="tiny muted" style="margin-left:auto">Move: <button class="sm">→ G1 Near (1 AP)</button><button class="sm">→ G3 Near (1 AP)</button></span>
+      </div>
+    </div>
+
+    <div class="pbody">
+      <!-- ② -->
+      <div class="card ann" style="padding:5px 9px"><span class="n-badge pin">2</span>
+        <div class="res">
+          <span class="it"><span class="k">MM</span><span class="v">625</span><span class="sub">/625</span><input class="n" placeholder="±"></span>
+          <span class="it"><span class="k">MR</span><span class="v">+20</span></span>
+          <span class="it"><span class="k">SP</span><span class="v">20</span><span class="sub">/20</span></span>
+          <span class="it"><span class="k">AP</span><span class="v">2</span><span class="sub">/2 · Legs 2</span><button class="sm">−1</button></span>
+          <span class="it"><span class="k">PP</span><span class="v">140</span><span class="sub">/1000</span><input class="n" placeholder="±"></span>
+          <span class="it"><span class="k">WC</span><span class="v">3</span><span class="sub">/6</span></span>
+          <span class="it"><span class="k">Corr</span><span class="v">−20</span><span class="sub">Blessed</span></span>
+          <span class="div"></span>
+          <button class="sm primary">End Turn ▸</button><button class="sm">Start Battle</button><button class="sm">Rest…</button>
+        </div>
+      </div>
+
+      <!-- incoming -->
+      <div class="card incoming" id="a-inc">
+        <h4>⚔ Rolls against Batgirl <span class="r">1 pending</span></h4>
+        <div class="prompt">
+          <div><b>Goblin Snatcher</b> rolled <b>Grapple with Right Arm</b> = <b>64</b> at your <b>Left Arm</b>. <span class="muted">If it lands: Left Arm Bound (strength 50).</span></div>
+          <div class="flex" style="margin-top:4px"><button class="sm primary">Accept</button><button class="sm">Negate</button><button class="sm alt">Contest: Evasion d100 +1</button><button class="sm alt">Parry: Attack</button><button class="sm alt">Parry: Grapple</button></div>
+        </div>
+      </div>
+
+      <!-- ⑤ -->
+      <div class="card ann" id="a-roll"><span class="n-badge pin">5</span>
+        <h4>Combat Roll <span class="r tiny">hover Roll for the breakdown</span></h4>
+        <div class="rollrow">
+          <div><label>Roll</label><select><option>Attack</option><option>Grapple</option><option>Evasion</option><option>Spell · Rune Trap</option></select></div>
+          <div><label>Using</label><select><option>Right Arm</option><option>Left Leg</option></select></div>
+          <div><label>Against</label><select><option>Goblin Snatcher (Near)</option></select></div>
+          <div><label>Their part</label><select><option>Main Body (0)</option><option>Head (−40)</option></select></div>
+          <div class="go"><button class="primary" style="width:100%">Roll d100</button></div>
+        </div>
+        <details class="more"><summary>More ▾ <span class="muted">weapon · override · corruption · situational · zone</span></summary>
+          <div class="morebox">
+            <div><label>Weapon</label><select style="width:100%"><option>Batarang</option></select></div>
+            <div><label>Override dice</label><input style="width:100%" value="100"></div>
+            <div><label>Corruption</label><input style="width:100%" value="0"></div>
+            <div><label>Situational ±</label><input style="width:100%" value="0"></div>
+            <div><label>Zone mods</label><select style="width:100%"><option>—</option></select></div>
+            <div><label>Aim</label><select style="width:100%"><option>Body</option><option>Clothing</option></select></div>
+          </div>
+        </details>
+        <div class="result"><span class="tot">71</span><span class="small">d100 → 70 ×1 +1 Surrounded… · <b>14 dmg</b> to Goblin Snatcher · −1 AP <span class="muted">(click to copy)</span></span></div>
+        <details class="more"><summary>Sensitivity Roll ▾ <span class="muted">Pussy · Stage 0 · d10</span></summary>
+          <div class="rollrow" style="margin-top:4px;grid-template-columns:1fr 1fr 1fr auto">
+            <div><label>Zone</label><select><option>Pussy</option></select></div>
+            <div><label>Source</label><select><option>Lewd</option></select></div>
+            <div><label>Clothing</label><select><option>auto</option></select></div>
+            <div class="go"><button class="alt">Roll Sensitivity</button></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- HP -->
+      <div class="card" id="a-hp">
+        <h4>Body Parts <span class="r tiny muted">HP · bound</span></h4>
+        <table>
+          <tr><th>Part</th><th class="num">HP</th><th></th><th>Bound</th></tr>
+          <tr><td>Main Body</td><td class="num"><b>82</b>/100</td><td><span class="mini"><i style="width:82%"></i></span></td><td><input type="checkbox"></td></tr>
+          <tr><td>Head</td><td class="num"><b>20</b>/20</td><td><span class="mini"><i style="width:100%"></i></span></td><td><input type="checkbox"></td></tr>
+          <tr><td>Left Arm</td><td class="num"><b>8</b>/20</td><td><span class="mini"><i style="width:40%;background:var(--warn)"></i></span></td><td><input type="checkbox"></td></tr>
+          <tr><td>Right Arm · Left Leg · Right Leg</td><td class="num">20/20</td><td></td><td></td></tr>
+        </table>
+        <div class="flex small" style="margin-top:5px">Damage <select><option>Main Body</option></select><input class="n" placeholder="dmg"><button class="sm">Apply</button><button class="sm">Heal</button></div>
+      </div>
+
+      <div class="card" id="a-status">
+        <h4>Status &amp; Toggles</h4>
+        <div class="flex"><span class="chip neg">Bleed · 2t</span><span class="chip">Wet</span><select style="width:auto"><option>+ Add status…</option></select></div>
+        <div class="flex small" style="margin-top:4px"><label class="small"><input type="checkbox"> Sensational Dancer: Rhythm broken</label></div>
+      </div>
+
+      <div class="card" id="a-cloth">
+        <h4>Clothing <span class="r tiny muted">outermost takes the hit</span></h4>
+        <div class="small">Bat Suit <span class="chip">Outerwear</span> Chest 18/20 · Stomach 20/20 · Hips 20/20 · Arms 10/10 …</div>
+        <div class="small">Utility Belt <span class="chip">Overwear</span> Hips 10/10</div>
+        <div class="tiny muted">(unchanged clothing card, shortened here; compact clothing is suggestion 7)</div>
+      </div>
+
+      <!-- ⑥ -->
+      <div class="card ann" id="a-ref" data-rtabs><span class="n-badge pin">6</span>
+        <div class="rtabs"><button class="on" data-t="dice">Dice</button><button data-t="dmg">Damage</button><button data-t="mods">Roll mods</button><button data-t="sens">Sensitivity</button></div>
+        <div class="rpanel on" data-p="dice"><table>
+          <tr><th>Roll</th><th class="num">Dice</th><th>Roll</th><th class="num">Dice</th></tr>
+          <tr><td>Attack</td><td class="num">d100</td><td>Evasion</td><td class="num">d100</td></tr>
+          <tr><td>Grapple</td><td class="num">d100</td><td>Escape</td><td class="num">d100</td></tr>
+          <tr><td>Lewd</td><td class="num">d10</td><td>Struggle</td><td class="num">d100</td></tr>
+          <tr><td>Curse</td><td class="num">d10</td><td>Resistance</td><td class="num">d100</td></tr>
+          <tr><td>Violate</td><td class="num">d10</td><td>Sensitivity</td><td class="num">d10</td></tr>
+        </table></div>
+        <div class="rpanel" data-p="dmg"><table>
+          <tr><th>Type</th><th class="num">Value</th><th class="num">×/÷</th><th class="num">Damage</th></tr>
+          <tr><td>BPD</td><td class="num">12</td><td class="num">×1</td><td class="num"><b>12</b></td></tr>
+          <tr><td>EPD (Batarang)</td><td class="num">2</td><td class="num">×1</td><td class="num"><b>2</b></td></tr>
+          <tr><td>Physical Attack</td><td></td><td></td><td class="num"><b>14</b></td></tr>
+          <tr><td>Spell Damage bonus</td><td class="num">0</td><td></td><td></td></tr>
+        </table><div class="tiny muted" style="margin-top:3px">Manual damage modifiers ± × ÷ live here too.</div></div>
+        <div class="rpanel" data-p="mods"><table>
+          <tr><th>Roll</th><th class="num">Total</th><th class="num">×</th><th class="num">Manual</th></tr>
+          <tr><td>Attack</td><td class="num good">+6</td><td class="num">×1</td><td class="num"><input class="n" value="0"></td></tr>
+          <tr><td>Grapple</td><td class="num good">+1</td><td class="num">×1</td><td class="num"><input class="n" value="0"></td></tr>
+          <tr><td>Evasion</td><td class="num bad">−1</td><td class="num">×1</td><td class="num"><input class="n" value="0"></td></tr>
+          <tr><td>Escape</td><td class="num">0</td><td class="num">×1</td><td class="num"><input class="n" value="0"></td></tr>
+        </table></div>
+        <div class="rpanel" data-p="sens"><table>
+          <tr><th>Zone</th><th class="num">Sens</th><th>Zone</th><th class="num">Sens</th></tr>
+          <tr><td>Pussy</td><td class="num">+4</td><td>Breasts</td><td class="num">+2</td></tr>
+          <tr><td>Ass</td><td class="num">0</td><td>Nipples</td><td class="num">+2</td></tr>
+          <tr><td>Oral</td><td class="num">0</td><td>Clit</td><td class="num">+4</td></tr>
+        </table></div>
+      </div>
+
+      <div class="hidenote">Combat view hides: Identity &amp; Levels · Items &amp; Clothing · Pleasure &amp; Penetration · Characteristics · Traits · Blessings &amp; Curses · Raw Sheet</div>
+      <div class="sec fullonly">1 · Character Identity &amp; Levels<span class="hint">type, level, EP</span></div>
+      <div class="sec fullonly">4 · Items &amp; Clothing<span class="hint">4 items</span></div>
+      <div class="sec fullonly">5 · Pleasure &amp; Penetration<span class="hint">stages, ejaculation</span></div>
+      <div class="sec fullonly">6 · Characteristics<span class="hint">14 chosen</span></div>
+      <div class="sec fullonly">8 · Traits<span class="hint">6 traits</span></div>
+      <div class="sec fullonly">9 · Blessings &amp; Curses<span class="hint">—</span></div>
+      <div class="sec fullonly">10 · Raw Sheet<span class="hint">copyable text</span></div>
+    </div>
+  </section>
+
+  <!-- ================= RIGHT PANE: Orc Ravager ================= -->
+  <section class="pane" id="paneB">
+    <div class="phead">
+      <div class="row1">
+        <select style="font-weight:700"><option>Orc Ravager</option></select>
+        <span class="chip">Enemy · Monstrous</span>
+        <div class="seg" data-seg><button class="on" data-mode="combat">Combat</button><button data-mode="full">Full sheet</button></div>
+      </div>
+      <div class="row1 small">
+        <span class="muted">Main Body</span><span class="hpbar low"><i style="width:22%"></i></span><b>44/200</b>
+        <span class="muted">AP</span><b>1/2</b>
+        <span class="muted">PP</span><b>0</b>
+      </div>
+      <div class="row1"><nav class="jump"><a href="#b-roll">Roll</a><a href="#b-hp">HP</a><a href="#b-status">Status</a><a href="#b-ref">Modifiers</a></nav><span class="tiny muted" style="margin-left:auto">click to make active</span></div>
+    </div>
+    <div class="pbody">
+      <div class="card" style="padding:5px 9px"><div class="res">
+        <span class="it"><span class="k">MM</span><span class="v">1500</span><span class="sub">/1500</span></span>
+        <span class="it"><span class="k">MR</span><span class="v">+40</span></span>
+        <span class="it"><span class="k">SP</span><span class="v">30</span><span class="sub">/30</span></span>
+        <span class="it"><span class="k">AP</span><span class="v">1</span><span class="sub">/2</span><button class="sm">−1</button></span>
+        <span class="it"><span class="k">PP</span><span class="v">0</span><span class="sub">/1000</span></span>
+        <span class="it"><span class="k">WC</span><span class="v">8</span><span class="sub">/22</span></span>
+        <span class="div"></span><button class="sm primary">End Turn ▸</button>
+      </div></div>
+      <div class="card" id="b-roll">
+        <h4>Combat Roll</h4>
+        <div class="rollrow">
+          <div><label>Roll</label><select><option>Violate</option></select></div>
+          <div><label>Using</label><select><option>Cock</option></select></div>
+          <div><label>Against</label><select><option>Batgirl (Far)</option></select></div>
+          <div><label>Their zone</label><select><option>Pussy</option></select></div>
+          <div class="go"><button class="primary" style="width:100%">Roll d25</button></div>
+        </div>
+        <div class="small warn" style="margin-top:4px">✕ Physical rolls can't reach Batgirl (Far). Move Near first.</div>
+        <details class="more"><summary>More ▾</summary><div class="tiny muted">…</div></details>
+        <div class="result"><span class="tot">–</span><span class="small muted">Roll to see the breakdown.</span></div>
+      </div>
+      <div class="card" id="b-hp"><h4>Body Parts</h4><table>
+        <tr><th>Part</th><th class="num">HP</th><th></th><th>Bound</th></tr>
+        <tr><td>Main Body</td><td class="num"><b class="bad">44</b>/200</td><td><span class="mini"><i style="width:22%;background:var(--bad)"></i></span></td><td><input type="checkbox"></td></tr>
+        <tr><td>Head · Arms · Legs</td><td class="num">20/20</td><td></td><td></td></tr>
+      </table></div>
+      <div class="card" id="b-status"><h4>Status &amp; Toggles</h4><div class="muted small">None.</div></div>
+      <div class="card" id="b-ref" data-rtabs>
+        <div class="rtabs"><button class="on" data-t="dice">Dice</button><button data-t="dmg">Damage</button><button data-t="mods">Roll mods</button><button data-t="sens">Sensitivity</button></div>
+        <div class="rpanel on" data-p="dice"><table><tr><th>Roll</th><th class="num">Dice</th><th>Roll</th><th class="num">Dice</th></tr><tr><td>Attack</td><td class="num">d25</td><td>Evasion</td><td class="num">d25</td></tr><tr><td>Violate</td><td class="num">d25</td><td>Struggle</td><td class="num">d25</td></tr></table></div>
+        <div class="rpanel" data-p="dmg"><table><tr><th>Type</th><th class="num">Damage</th></tr><tr><td>Physical Attack</td><td class="num"><b>22</b></td></tr></table></div>
+        <div class="rpanel" data-p="mods"><table><tr><th>Roll</th><th class="num">Total</th></tr><tr><td>Violate</td><td class="num good">+10</td></tr></table></div>
+        <div class="rpanel" data-p="sens"><table><tr><th>Zone</th><th class="num">Sens</th></tr><tr><td>Cock</td><td class="num">+2</td></tr></table></div>
+      </div>
+      <div class="hidenote">Combat view hides the rest of the sheet.</div>
+      <div class="sec fullonly">1 · Character Identity &amp; Levels<span class="hint">enemy category &amp; horde</span></div>
+      <div class="sec fullonly">6 · Characteristics<span class="hint">9 chosen</span></div>
+      <div class="sec fullonly">8 · Traits<span class="hint">3 traits</span></div>
+    </div>
+  </section>
+</div>
+
+<script>
+// annotations on/off
+document.getElementById("annT").addEventListener("change",e=>document.body.classList.toggle("noann",!e.target.checked));
+// ① Combat / Full sheet per pane
+document.querySelectorAll("[data-seg]").forEach(seg=>seg.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+  seg.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); seg.closest(".pane").classList.toggle("full",b.dataset.mode==="full"); }));
+// ⑥ reference tabs
+document.querySelectorAll("[data-rtabs]").forEach(card=>card.querySelector(".rtabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+  card.querySelectorAll(".rtabs button").forEach(x=>x.classList.toggle("on",x===b)); card.querySelectorAll(".rpanel").forEach(p=>p.classList.toggle("on",p.dataset.p===b.dataset.t)); }));
+// ④ jump links scroll inside their own pane, below the sticky header
+document.querySelectorAll(".jump a").forEach(a=>a.addEventListener("click",e=>{ e.preventDefault(); const pane=a.closest(".pane"); const t=document.querySelector(a.getAttribute("href")); if(!t) return;
+  const head=pane.querySelector(".phead").offsetHeight; pane.scrollTo({top:t.offsetTop-head-6}); }));
+// focused pane outline
+document.querySelectorAll(".pane").forEach(p=>p.addEventListener("mousedown",()=>document.querySelectorAll(".pane").forEach(x=>x.classList.toggle("focus",x===p))));
+</script>
+</body>
+</html>

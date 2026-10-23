@@ -1,0 +1,180 @@
+// ======================= ENCOUNTER: CHARACTER TABS, ROLLS AGAINST OTHER CHARACTERS, ROLL SUMMARIES =======================
+// TABS holds every open character state; ST is always one of them. Rolls made "against" another tab queue an entry in that
+// character's ST.incoming, where the defender can accept it, negate it, or contest it with their own reactionary rolls.
+let TABS=[];
+const TAB_ID=st=>st.uid||(st.uid=uid());
+function tabOf(id){ return TABS.find(s=>TAB_ID(s)===id); }
+// compute() for a character that isn't the active one (helpers read the global ST, so swap it briefly)
+function computeFor(st){ if(st===ST&&C) return C; const prev=ST; ST=st; try{ return compute(st); } finally{ ST=prev; } }
+function openTab(st,silent){ st=migrate(st); if(TABS.some(s=>s.uid===st.uid)) st.uid=uid(); st.incoming=st.incoming||[]; TABS.push(st); ST=st; if(!silent) window.scrollTo(0,0); }
+function tabName(st){ return st.id.name||"Unnamed"; }
+
+function renderTabs(){
+  return `<div class="tabbar">${TABS.map((s,i)=>{ const n=(s.incoming||[]).length; return `<span class="ctab ${s===ST?"on":""}" data-a="tabGo" data-i="${i}" title="${esc(tabName(s))} · ${esc(s.id.type)}"><b>${esc(tabName(s))}</b><span class="tiny muted"> ${esc(s.id.type==="Enemy"?s.enemy.cat:s.id.type)}</span>${hasHenshin(s)&&isTransformed(s)?` <span class="tiny accent">✦ ${esc(formName(s))}</span>`:""}${TABS.length>1&&groupOf(s)?` <span class="tiny muted" title="${esc(groupLabel(groupOf(s)))}">${groupLabel(groupOf(s)).replace("Group ","G")}</span>`:""}${n?`<span class="badge" title="${n} roll${n>1?"s":""} made against this character">${n}</span>`:""}<button class="x" data-a="tabClose" data-i="${i}" title="Close tab">✕</button></span>`; }).join("")}
+   <button class="sm" data-a="tabNew" title="New blank character in a new tab">+ New</button><button class="sm" data-a="tabDup" title="Copy this character into a new tab (e.g. several identical enemies)">Duplicate</button>${layoutControls()}</div>`;
+}
+
+// ---- reactionary chains (Base Mechanics: Roll Order)
+function defenseChain(p,tC,tst){
+  const has=k=>(tC.dice[k]|0)>0&&!tC.dice.disabled.has(k);
+  let chain;
+  if(p.type==="ATT"||p.type==="SPELL") chain=["EVA","BAR"];
+  else if(p.type==="LEW") chain=["EVA|STR","BAR"];
+  else if(p.type==="CUR") chain=["EVA","BAR","RES"];
+  else if(p.type==="GRA"){ const limbs=tC.parts.filter(x=>/Arm|Leg/.test(x.n)); const b=limbs.filter(x=>tst.bound[x.n]&&!((tst.boundBy||{})[x.n]||{}).ice).length; chain=!b?["EVA","BAR"]:b<limbs.length?["ESC","EVA","BAR"]:["ESC"]; }
+  else if(p.type==="VIO"){ const h=holeFor(p.zone); const stg=h?(tst.pen[h]|0):0; chain=stg>=5?["BAR"]:stg>0?["STR","BAR"]:["EVA","BAR"]; }
+  else chain=[];
+  if(p.def) chain=p.def.slice();
+  if(p.noBar) chain=chain.map(g=>g.split("|").filter(k=>k!=="BAR").join("|")).filter(Boolean);
+  // no Mana Barrier while their Wall is up
+  if(tst.cur&&tst.cur.wall) chain=chain.map(g=>g.split("|").filter(k=>k!=="BAR").join("|")).filter(Boolean);
+  if(p.undodge) chain=chain.map(g=>g.split("|").filter(k=>k!=="EVA").join("|")).filter(Boolean);
+  const done=p.done||[]; return chain.map(s=>s.split("|")).filter(g=>!g.some(k=>done.includes(k))).map(g=>g.filter(has)).filter(a=>a.length);
+}
+const OUT_TEXT={ATT:p=>p.dmg+" damage to "+p.part, SPELL:p=>p.dmg+" Spell Damage to "+p.part, GRA:p=>p.part+" Bound (Bound Roll Strength "+p.bstr+")", LEW:p=>"Lewd: Sensitivity Roll on "+(ZONENAME[p.zone]||p.zone), VIO:p=>"Violate: "+(holeFor(p.zone)||ZONENAME[p.zone]||p.zone)+" penetration +1 stage and a Sensitivity Roll", CUR:p=>"Curse lands"};
+
+function renderIncoming(){
+  const L=ST.incoming||[]; if(!L.length) return "";
+  return `<div class="card incoming" data-j="inc"><h4>⚔ Rolls against ${esc(tabName(ST))} <span class="r small muted">${L.length} pending</span></h4>${L.map(p=>{ const chain=defenseChain(p,C,ST); const next=chain[0]||[];
+    return `<div class="prompt"><b>${esc(p.from)}</b> rolled <b>${esc(p.label)}</b> = <b>${p.total}</b>${p.top?" (top 20%)":""} at your <b>${p.cloth?esc(p.cloth.part+" clothing ("+p.cloth.name+(p.cloth.whole?", whole piece":"")+")"):esc(p.type==="VIO"?(holeFor(p.zone)||ZONENAME[p.zone]||p.zone):p.type==="LEW"?(p.part||"—")+" ("+(ZONENAME[p.zone]||p.zone)+")":(p.part||"—"))}</b>.<div class="small">If it lands: ${esc(p.cloth?clothOutText(p):p.textSpell&&p.type==="ATT"?p.textSpell+" takes effect (see its rule text)":OUT_TEXT[p.type]?OUT_TEXT[p.type](p):p.label)}.${p.tried&&p.tried.length?` <span class="muted">Already failed: ${p.tried.map(t=>esc(t)).join(", ")}.</span>`:""}</div>
+      <div class="flex" style="margin-top:6px"><button class="sm primary" data-a="incAccept" data-id="${p.id}">Accept outcome</button><button class="sm" data-a="incNegate" data-id="${p.id}">Negate</button>${next.map(k=>`<button class="sm alt" data-a="incDefend" data-id="${p.id}" data-k="${k}" title="Roll ${RNAME[k]} with this character's modifiers; ${ST.id.type==="Enemy"?"must beat":"must equal or beat"} ${p.total}">Contest: ${RNAME[k]} (d${C.dice[k]} ${sgn(C.rolls[k]?C.rolls[k].add:0)})</button>`).join("")}${reactButtons(p,next)}${rxButtons(p)}${!next.length?'<span class="small muted">No reactionary roll left to contest with.</span>':""}</div>${holdOptions(p)?`<div class="flex" style="margin-top:4px">${holdOptions(p)}</div>`:""}</div>`; }).join("")}</div>`;
+}
+
+// ---- attacker side: who a roll is aimed at (single character, a whole Group for AOE / Whirlwind Dance, everyone for Omni)
+function rollMode(){ const R=ST.roll, ts=curTraitSpell(), spell=R.type.startsWith("SPELL:")||!!ts, tp=ts?tsType(ts):R.spType;
+  if(R.counter&&R.vs===R.counter.vs) return "single"; // Counter Dodge / Parry follow-ups are single-target
+  { const sr=curSR(); if(sr&&sr.aoe) return sr.aoe==="group"?"group":"near"; }
+  if(spell&&tp==="Omni") return "omni"; if(spell&&tp==="AOE") return "group";
+  if(R.type==="ATT"&&R.whirl&&regRule(ST,"whirlwind")) return "whirl"; return "single"; }
+function rollTargets(){ const R=ST.roll, mode=rollMode();
+  if(mode==="omni") return TABS.filter(s=>s!==ST);
+  if(mode==="near"){ const sr=curSR(); return TABS.filter(s=>s!==ST&&rangeBetween(ST,s)==="Near"&&(sr.aoe==="near"||!isAlly(s,ST))); }
+  if(mode==="group"||mode==="whirl"){ encNormalize(); const g=ENC.groups.find(x=>x.id===R.vsGroup); if(!g) return []; return g.members.map(tabOf).filter(s=>s&&s!==ST&&(mode==="group"&&!(curSR()||{}).boostAoe||!isAlly(s,ST))); }
+  const t=R.vs&&tabOf(R.vs); return t&&(t!==ST||isSpellRoll())?[t]:[]; }
+// Spells (Combat Spells and Magic Trait Spells) may target the caster, e.g. to buff themselves
+const isSpellRoll=()=>ST.roll.type.startsWith("SPELL:")||ST.roll.type.startsWith("TSPELL:");
+const multiTarget=()=>rollMode()!=="single";
+// Physical attacks need the target Near (Sharpshooter / Vacuum Blast reach further); Spells take −10 against Distant
+function rangeBlock(key,spell){ if(!key||spell||!OFFR.includes(key)) return ""; if(regRule(ST,"anyRange")) return "";
+  const far=rollTargets().filter(t=>rangeBetween(ST,t)!=="Near"); return far.length?"Physical "+RNAME[key]+" can't reach "+far.map(tabName).join(", ")+" ("+rangeBetween(ST,far[0])+")":""; }
+function rangePenalty(spell){ return spell&&rollTargets().some(t=>rangeBetween(ST,t)==="Distant")?-10:0; }
+function vsControls(){
+  const R=ST.roll; const others=TABS.filter(s=>s!==ST); const selfOK=isSpellRoll();
+  if(R.vs===TAB_ID(ST)&&!selfOK) R.vs="";
+  if(!others.length&&!selfOK) return `<div class="small muted" style="margin-top:8px">Open more characters with <b>+ New</b> or <b>Duplicate</b> in the tab bar to roll against them.</div>`;
+  encNormalize(); const mode=rollMode(); const spell=R.type.startsWith("SPELL:"); const offensive=OFFR.includes(R.type)||spell||R.type.startsWith("TSPELL:");
+  let h=`<div class="row" style="margin-top:8px">`;
+  if(mode==="omni") h+=`<div><label>Targets</label><input value="Omni: everyone except ${esc(tabName(ST))} (Main Body)" disabled></div>`;
+  else if(mode==="near"){ const T=rollTargets(); h+=`<div><label>Targets</label><input value="${esc(T.length?T.map(tabName).join(", "):"nobody Near")}" disabled></div>`; }
+  else if(mode==="group"||mode==="whirl"){ if(!ENC.groups.some(g=>g.id===R.vsGroup)) R.vsGroup=(ENC.groups.find(g=>!g.members.includes(TAB_ID(ST)))||ENC.groups[0]||{}).id||"";
+    h+=`<div><label>${mode==="whirl"?"Whirlwind Dance: opponents in":"AOE target group"}</label>${sel("roll.vsGroup",ENC.groups.map(g=>[g.id,groupLabel(g)+" ("+relOf(groupOf(ST),g)+"): "+g.members.map(m=>tabName(tabOf(m))).join(", ")]),R.vsGroup)}</div>`; }
+  else h+=`<div><label>Against character</label>${sel("roll.vs",[["","— nobody (manual target) —"]].concat(selfOK?[[TAB_ID(ST),"Yourself ("+tabName(ST)+")"]]:[],others.map(s=>[TAB_ID(s),tabName(s)+" ("+rangeBetween(ST,s)+")"])),R.vs||"")}</div>`;
+  if(R.type==="ATT"&&regRule(ST,"whirlwind")) h+=`<div class="shrink"><label>&nbsp;</label>${chk("roll.whirl",R.whirl,"Whirlwind Dance (AOE, 2 AP)")}</div>`;
+  const T=rollTargets(); const t=mode==="single"?T[0]:null;
+  if(t){ const tC=computeFor(t); const parts=tC.parts.map(p=>[p.n,p.n+" ("+(p.pen||0)+")"+(t.bound[p.n]?" · bound":"")+(tC.hpOf(p.n)<=0?" · 0 HP":"")]);
+    if(R.type==="GRA"&&hasHair(t)) parts.push(["Hair","Hair (grapple)"+(t.bound.Hair?" · bound":"")]);
+    if(!parts.some(x=>x[0]===R.vsPart)) R.vsPart=parts.some(x=>x[0]==="Main Body")?"Main Body":(parts[0]||[""])[0];
+    h+=clothAimControls(t); if(R.type!=="VIO"&&!(R.vsAim==="cloth"&&canAimCloth())) h+=`<div><label>Their body part</label>${sel("roll.vsPart",parts,R.vsPart)}</div>`; }
+  if(T.length&&(R.type==="LEW"||R.type==="VIO")) h+=`<div><label>Their zone</label>${sel("roll.vsZone",[["O","Oral"],["P","Pussy"],["A","Ass"],["CK","Cock"],["B","Breasts"],["N","Nipples"],["CT","Clit"],["NE","Non-Erotic"]],R.vsZone||"P")}</div>`;
+  h+=`</div>`; if(t) h+=clothAimNote(t);
+  { const tsN=curTraitSpell(); if(T.length&&tsN&&!tsN.key){ h+=`<div class="small" style="margin-top:4px">${esc(tsN.name)} lands on <b>${esc(T.map(t=>t===ST?"yourself":tabName(t)).join(", "))}</b> (no roll needed).</div>`; return h; } }
+  if(T.length&&offensive){ const blk=rangeBlock(OFFR.includes(R.type)?R.type:"ATT",spell); const rp=rangePenalty(spell);
+    const lines=T.map(x=>{ const xC=computeFor(x); const chain=defenseChain({type:spell?"SPELL":R.type,zone:R.vsZone||"P",done:[]},xC,x); return `<b>${esc(tabName(x))}</b> <span class="muted">(${rangeBetween(ST,x)})</span>: ${chain.map(a=>a.map(k=>`${RNAME[k]} d${xC.dice[k]} ${sgn(xC.rolls[k]?xC.rolls[k].add:0)}`).join(" or ")).join(" → ")||"no defence"}`; });
+    h+=`<div class="small" style="margin-top:4px">${blk?`<div class="badline">✕ ${esc(blk)}.</div>`:""}${rp?`<div class="warnline">Distant target: −10 to the Spell.</div>`:""}Their defence — ${lines.join(" · ")}. ${multiTarget()?"One roll against every target's <b>Main Body</b>.":R.type==="VIO"?"No body-part penalty for Violate.":"Body-part penalty applied automatically."} Each target gets a prompt to accept, negate or contest.</div>`; }
+  else if(T.length) h+=`<div class="small muted" style="margin-top:4px">Only offensive rolls (Attack, Grapple, Lewd, Curse, Violate, Combat Spells) are sent to other characters.</div>`;
+  else if(mode!=="single") h+=`<div class="small warnline" style="margin-top:4px">No characters to hit in that group.</div>`;
+  return h;
+}
+function vsPenalty(){ const R=ST.roll; const T=rollTargets(); if(!T.length) return null; const sr=curSR(); if(sr&&sr.noPartPen) return 0; if(sr&&sr.fixedPen!=null) return sr.fixedPen;
+  const cp=clothAimPenalty(); if(cp!==null&&!multiTarget()) return cp; if(multiTarget()||R.type==="VIO") return 0; const tC=computeFor(T[0]); const part=sr&&sr.part||R.vsPart; const p=tC.parts.find(x=>x.n===part); let v=p?+(p.pen||0):0;
+  if(regRule(T[0],"smallTarget")){ if(/Leg/.test(part)) v=0; else if(/Arm/.test(part)) v-=5; else if(part==="Head") v-=10; } return v; }
+// Damage Received (PDR/SDR, added) and flat Damage Negation (PDN/SDN, subtracted) on HP hits; additives go before any halving.
+// a top-20% Elemental-imbued roll that lands on the right body part inflicts that Elemental's Status Effect; a Resistance Roll
+// against the original roll prevents it. Lewd / Violate: the Mouth counts as the Head, every other zone as the Main Body
+function elemStatus(p){ const sx=["LEW","VIO"].includes(p.type), head=sx?p.zone==="O":p.part==="Head", body=sx?p.zone!=="O":p.part==="Main Body", wet=ST.status.some(x=>x.name==="Wet"); let out="";
+  (p.imbue||[]).forEach(n=>{ const s=IMBUE[n]&&IMBUE[n].status; if(!s||ST.status.some(x=>x.name===s.n)) return;
+    if(!(s.at==="any"||s.at==="Head"&&(head||s.wet&&wet&&body)||s.at==="Main Body"&&body||s.at==="Mouth"&&(sx?p.zone==="O":p.part==="Head"))) return;
+    const im=immuneTo(ST,s.n); if(im){ out+=" · "+s.n+": immune ("+im+")"; return; }
+    const r=!computeFor(ST).dice.disabled.has("RES")&&computeFor(ST).dice.RES?rollTotal(ST,"RES"):null; if(r&&r.total>=p.total){ out+=" · "+s.n+" resisted (Resistance "+r.total+" vs "+p.total+")"; return; }
+    addStatus(s.n); out+=" · "+s.n+" inflicted (top 20%"+(r?"; Resistance "+r.total+" < "+p.total:"")+")"; }); return out; }
+function recvAdj(type,d){ if(!auto("recvMods")) return {d,txt:""}; if(regRule(ST,"directImmuneZeroPP")&&ST.cur.pp===0) return {d:0,txt:" (Godly: immune to Direct Damage at 0 PP)"};
+  const s=C.stats, sp=type==="SPELL", r=(sp?s.SDR:s.PDR)|0, n=(sp?s.SDN:s.PDN)|0; if(!r&&!n) return {d,txt:""};
+  const out=Math.max(0,d+r-n); return {d:out,txt:" ("+d+(r?" "+sgn(r)+" "+(sp?"Spell":"Physical")+" Damage Received":"")+(n?" −"+n+" "+(sp?"Spell":"Physical")+" Damage Negation":"")+")"}; }
+function sendIncoming(info){
+  const R=ST.roll; const type=info.spell?"SPELL":info.key; if(!(OFFR.includes(type)||type==="SPELL")) return "";
+  const T=rollTargets(); if(!T.length) return ""; const multi=multiTarget();
+  let autoN=0, immune=[]; T.forEach(t=>{ const tC=computeFor(t); if(type==="CUR"&&regRule(t,"curseImmune")){ immune.push(tabName(t)); return; } if(type==="SPELL"&&fxFlag(t,"immuneMagic")){ immune.push(tabName(t)); return; } if(["ATT","GRA","LEW","VIO"].includes(type)&&!info.ts&&fxFlag(t,"immunePhys")){ immune.push(tabName(t)); return; }
+    const P=({id:uid(),fromId:TAB_ID(ST),from:tabName(ST),type,label:info.label+(multi?" ("+(rollMode()==="omni"?"Omni":"AOE")+")":""),total:info.total,top:info.top,dmg:info.dmg|0,using:R.part||"",part:info.sr&&info.sr.part?info.sr.part:multi?"Main Body":(R.vsPart||"Main Body"),multi,cloth:multi?null:clothPayload(t),zone:R.vsZone||"P",bstr:50+((C.stats.BPD|0)-(tC.stats.BPD|0)),fromEnemy:ST.id.type==="Enemy",done:[],tried:[],t:Date.now(),textSpell:info.ts||null,undodge:!!(info.counter||info.unavoid),parry:!!info.parry});
+    if(info.pierce&&info.pierce.length){ P.pierce=info.pierce.slice(); P.noBar=1; P.bypass=[...new Set(info.bypass)]; }
+    if(info.sr){ const S=info.sr; P.sr=S.name; if(S.def) P.def=S.def.slice(); if(S.defDice) P.defDice=S.defDice; if(S.zone) P.zone=S.zone; if(S.info) Object.assign(P,S.info()); }
+    if(info.imb&&info.imb.length){ P.imbue=info.imb.slice(); info.imb.forEach(n=>{ if(IMBUE[n].send) Object.assign(P,IMBUE[n].send); }); if(info.imb.includes("Glacialis: Pure")) P.iceRoll=R.iceRoll||"EVA"; { const sp=info.spell, md=R.spMode||"Normal"; let dp=sp?sp.dmg:fl(C.stats.BPD*C.pdFactor); P.dmgPotBase=dp; if(sp&&/Rapid/.test(md)) dp=fl(dp/4); if(sp&&/Power/.test(md)) dp*=3; P.dmgPot=dp; }
+      if(info.imb.includes("Nympha: Corrupted")&&type==="VIO"){ P.total=P.dmgPotBase; P.label+=" (Nympha: Strength "+P.total+")"; } }
+    if(R.trick&&regRule(ST,"trickShot")) P.under=1;
+    if(R._free) P.freeRoll=1; P.pct=info.pct; if(info.anima) P.anima=1; if(info.dense) P.multiParts=computeFor(t).parts.map(x=>x.n); if(info.spell) P.tier=info.spell.tier; if(regRule(ST,"elemBreak")&&info.imb&&info.imb.length) P.elemBreak=1;
+    regSendFire(ST,t,P,info,"@0-5.025");   // the sender's send / the target's targeted, orders below 10 (Fist Deep's bonus comes between)
+    if(type==="VIO"&&/Cock|Tentacle/.test(R.part||"Cock")){ const fb=fistDeepBonus(t,{P:"Pussy",A:"Ass"}[P.zone]); if(fb){ P.total+=fb; P.label+=" (+30 Fist Deep)"; } }
+    regSendFire(ST,t,P,info,"@5.025-10");
+    bcSend(P,t); if(P.immuneLofty){ immune.push(tabName(t)); return; }
+    (t.incoming=t.incoming||[]).push(P); if(info.counter&&P.undodge&&autoHit(t,P)) autoN++; });
+  if(R.trick) R.trick=false; delete R._free;
+  layoutFollow(T);
+  return " · sent to "+T.filter(t=>!immune.includes(tabName(t))).map(tabName).join(", ")+(autoN?" (Counter Dodge: hits automatically)":"")+(immune.length?" · immune: "+immune.join(", "):"");
+}
+function tellAttacker(p,msg){ const a=tabOf(p.fromId); if(a&&a!==ST){ a.log.unshift({title:"vs "+tabName(ST)+": "+p.label+" "+p.total,body:msg,turn:a.cur.turn,t:Date.now()}); } }
+function takeIncoming(id){ const L=ST.incoming||[]; const i=L.findIndex(p=>p.id===id); return i<0?null:L.splice(i,1)[0]; }
+
+// ---- roll summaries for the clipboard
+function fmtFlat(list){ return list.map(c=>(c.src||"")+" "+sgn(c.v)).join("; "); }
+function fmtMul(list){ return list.map(c=>(c.src||"")+" "+(c.op==="*"?(c.v===0?"=0":"×"+c.v):"÷"+c.v)).join("; "); }
+function rollSummary(o){ const L=[tabName(ST)+" — "+o.title+(o.vs?" vs "+o.vs:""),"Dice: d"+o.dice+" → "+o.raw,
+  "Flat modifiers: "+(o.flatTotal?sgn(o.flatTotal):"0")+(o.flat.length?" ("+o.flat.join("; ")+")":""),
+  "Multipliers: "+(o.factor===1?"none":factorTxt(o.factor))+(o.mult.length?" ("+o.mult.join("; ")+")":""),
+  "Result: "+o.total+(o.extra?" · "+o.extra:"")]; return L.join("\n"); }
+function showToast(msg){ let t=$("#toast"); if(!t){ t=document.createElement("div"); t.id="toast"; document.body.appendChild(t); } t.textContent=msg; t.className="show"; clearTimeout(showToast._t); showToast._t=setTimeout(()=>t.className="",1600); }
+function copyText(txt){ const fb=()=>{ const ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); let ok=false; try{ ok=document.execCommand("copy"); }catch(e){} ta.remove(); return ok; };
+  return (navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(txt).then(()=>true,()=>fb()):Promise.resolve(fb())); }
+
+// ---- actions & helpers wired in by actions.js
+const ENC_ACT={
+  tabGo(el,ev){ if(ev&&ev.target.closest(".x")) return; const s=TABS[+el.dataset.i]; if(!s||s===ST) return; ST=s; commit(); },
+  async tabClose(el){ const i=+el.dataset.i, s=TABS[i]; if(!s) return; if(!(await ask("Close "+tabName(s)+"? Save it under Characters… first if you want to keep it.","Close tab"))) return;
+    TABS.splice(i,1); TABS.forEach(t=>{ (t.incoming=t.incoming||[]); t.incoming=t.incoming.filter(p=>p.fromId!==TAB_ID(s)); if(t.roll.vs===TAB_ID(s)) t.roll.vs=""; }); if(!TABS.length) openTab(newState(),true); if(s===ST) ST=TABS[Math.min(i,TABS.length-1)]; commit(); },
+  tabNew(){ openTab(newState()); commit(); },
+  tabDup(){ const c=JSON.parse(JSON.stringify(ST)); c.uid=uid(); c.incoming=[]; c.log=[]; c.prompts=[]; c.roll.vs=""; const base=(c.id.name||"Character").replace(/ \d+$/,""); let n=2; while(TABS.some(s=>tabName(s)===base+" "+n)) n++; c.id.name=base+" "+n; openTab(c); commit(); },
+  copyRoll(el){ const r=ST.roll[el.dataset.k==="S"?"lastS":"lastC"]; if(!r||!r.summary){ showToast("Roll first"); return; } copyText(r.summary).then(ok=>showToast(ok?"Roll summary copied":"Couldn't copy: your browser blocked clipboard access")); },
+  incAccept(el){ const p=takeIncoming(el.dataset.id); if(!p) return; let msg="";
+    const S=p.sr&&SR[p.sr]; if(S&&S.replace){ msg=S.land(p)||""; log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); return; }
+    if(p.cloth){ msg=clothAccept(p); if(p.ignoreDN&&!p.cloth.dress&&(p.dmg|0)>0){ const bp=C.parts.some(x=>x.n===p.cloth.part)?p.cloth.part:"Main Body"; ST.hp[bp]=Math.max(0,C.hpOf(bp)-(p.dmg|0)); msg+=" · Fulgur: "+bp+" −"+(p.dmg|0)+" HP as well"; } log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); return; }
+    if(p.type==="ATT"&&p.textSpell){ msg=p.textSpell+" landed: apply its effect from the rule text"; }
+    else if(p.type==="ATT"||p.type==="SPELL"){ const part=C.parts.some(x=>x.n===p.part)?p.part:(C.parts.find(x=>x.n==="Main Body")||C.parts[0]).n; let d=p.dmg|0; const A0=tabOf(p.fromId); if(p.imbue&&p.imbue.includes("Fulgur: Pure")&&charged(ST)&&A0&&regRule(A0,"staticCharge")) d*=3;
+      if(regRule(ST,"adaptive")&&ST.cur.adaptPart===part&&d>0){ d=0; msg="Adaptive Immunity: "+part+" is immune · "; }
+      const rd=p.ignoreDN?{d:d+((p.type==="SPELL"?C.stats.SDR:C.stats.PDR)|0),txt:" (Fulgur: Damage Negation ignored)"}:recvAdj(p.type,d); d=rd.d; const fh=fxOnHit(part,d); d=fh[0]; rd.txt+=fh[1]; const half=auto("recvMods")&&!p.ignoreDN&&C.cyber.parts.has(part)&&CY_HALVE.test(part); if(half) d=fl(d/2); { const md=moreDamage(p,part,d); d=md.d; msg+=md.txt; } const AC=A0&&A0!==ST&&isAlly(A0,ST)&&regRule(A0,"aggressiveCare")&&p.pct!=null&&p.pct>0.2?(p.pct>0.8?4:p.pct>0.6?3:p.pct>0.4?2:1):0;
+      if(AC){ const hl=d*AC; ST.hp[part]=Math.min(C.maxOf(part),C.hpOf(part)+hl); msg+=part+" +"+hl+" HP (Aggressive Care: "+d+" × "+AC+")"; d=0; } else { ST.hp[part]=Math.max(0,C.hpOf(part)-d); if(d||!p.trueDmg) msg+=part+" −"+d+" HP"+rd.txt+(half?" (cybernetic: halved)":""); } p._dealt=d; if(d>0&&regRule(ST,"adaptive")) ST.cur.adaptPart=part;
+      (p.multiParts||[]).filter(x=>x!==part&&C.parts.some(q=>q.n===x)).forEach(x=>{ ST.hp[x]=Math.max(0,C.hpOf(x)-d); msg+=" · "+x+" −"+d+" HP"; });
+      if(p.trueDmg){ C=compute(ST); const tt=trueApply(p,part); msg+=msg?tt:tt.slice(3); }
+      msg+=bcDamaged(p,part,p._dealt|0)+moreAfterHit(p);
+      if(d>0&&charged(ST)&&A0&&regRule(A0,"staticBurst")){ const g=groupOf(ST); (g?g.members.map(tabOf):[]).filter(x=>x&&x!==ST&&isAlly(x,ST)).forEach(x=>addEffect(x,{name:"Static Burst",src:tabName(A0),mods:{OFF:-10,REACT:-10,RES:-10},turns:1})); msg+=" · Static Burst on "+tabName(ST)+"'s group"; }
+      if(p.type==="ATT"&&charged(ST)) msg+=" · "+chargeDrop(TAB_ID(ST))+" (Successful Attack)";
+      if(d>0&&regRule(ST,"masochist")&&!(ST.ejac.refractory>0)) prompt_("Masochist","The hit lets you make a Lewd or Violate Roll for a Willing Ejaculation regardless of PP.",[{label:"OK",fn:"none"}]); if(ST.hp[part]<=0){ const sb=sustainBreak(ST,part+" at 0 HP"); if(sb) msg+=" · "+sb; } const A=tabOf(p.fromId); if(A) msg+=penInterruptCheck(ST,A,p,d); C=compute(ST); if(ST.id.type==="Enemy"&&C.hpOf("Main Body")<=0&&regRule(ST,"avatar")) msg+=" · Avatar: not Defeated, its Traits are disabled"; else if(ST.id.type==="Enemy"&&C.hpOf("Main Body")<=0&&releaseAll(ST)) msg+=" · defeated: lets go of everyone"; }
+    else if(p.type==="GRA"){ ST.bound[p.part]=true; ST.boundStr=ST.boundStr||{}; ST.boundStr[p.part]=p.bstr; ST.boundBy=ST.boundBy||{}; ST.boundBy[p.part]={by:p.fromId,name:p.from}; ST.boundBy[p.part].with=p.using||""; msg=p.part+" Bound (strength "+p.bstr+")"+bcBound(p); }
+    else if(p.type==="LEW"||p.type==="VIO"){ const R=ST.roll; R.zone=p.zone; R.src=p.type==="LEW"?"Lewd":"Violate"; const h=holeFor(p.zone); if(p.type==="VIO"&&h&&h in ST.pen){ const lim=Math.min(ST.penMax??6,/^Item:/.test(p.using||"")?5:9), was=ST.pen[h]|0; ST.pen[h]=Math.min(lim,was+1); ST.penBy=ST.penBy||{}; ST.penBy[h]={by:p.fromId,name:p.from,with:p.using||"Cock"}; msg=h+" penetration Stage "+ST.pen[h]+(was>=lim?" (held at the character's limit)":"")+" · "; { const AF=tabOf(p.fromId); if(AF&&/Arm/.test(p.using||"")&&(h==="Pussy"||h==="Ass")&&ST.pen[h]>=5&&regRule(AF,"fistDeep")&&!(ENC.fistDeep||[]).some(f=>f.t===TAB_ID(ST)&&f.hole===h)){ (ENC.fistDeep=ENC.fistDeep||[]).push({t:TAB_ID(ST),hole:h,side:sideOf(AF),by:p.fromId}); msg+="Fist Deep: +30 Violate (Cock / Tentacle) on this "+h+" for "+tabName(AF)+"'s team · "; } } } C=compute(ST); msg+=bcLewd(p); const A1=tabOf(p.fromId); if(A1&&p.type==="VIO"&&regRule(A1,"gSpot")&&(ST.pen.Pussy|0)>=4&&holeFor(p.zone)==="Pussy") ST.cur.sensMul=4; if(A1&&regRule(A1,"lewdHealing")) ST.cur.lewdHeal=1;
+      if(p.gentle){ const n=C.dice.SEN; if(auto("sensPP")) ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+n); msg+="Gentle Lover: +"+n+" PP without a Sensitivity Roll"; } else if(p.noSens) msg+="Sensitivity Roll held back"; else { const kc=R.cloth; if(p.bareSkin) R.cloth="0"; if(p.noNegSens) ST.cur.noNegSens=1; const ex=(p.sensBonus|0); ST.cur.lastHit=p.total|0; if(p.ppX) ST.cur.ppX=p.ppX; if(p.sensCut) ST.cur.sensCut=p.sensCut; if(p.bloom) ST.cur.bloomX=1; if(p.milker){ const lac=ST.status.some(s=>s.name==="Lactating"); const lj=lac&&!!regFirst("lactManaFree",ST); if(lac&&!lj) ST.cur.manaX=3; if(lj) msg+="Lajja: no Mana lost from Lactation · "; else if(regBoost(tabOf(p.fromId),"milkerLactates")){ if(!lac&&lactForce(ST)) ST.status.push({name:"Lactating",turns:null}); const r=rnd(25); ST.cur.mm=Math.max(0,ST.cur.mm-r); msg+="Milker Tentacle: Lactating, d25 = "+r+" Mana lost · "; } else if(lac) msg+="Milker Tentacle: Lactation Mana loss ×3 · "; } doSensRoll(ex,"from "+p.from); const s1=R.lastS?R.lastS.total:""; if(p.doubleSens) doSensRoll(ex,"from "+p.from+" (second roll)"); R.cloth=kc; msg+="Sensitivity Roll "+s1+(p.doubleSens?" and "+(R.lastS?R.lastS.total:""):"")+(ex?" (+"+ex+")":""); } openSec(ST,"s2"); }
+    else if(p.type==="CUR"){ msg=curseLanded(p); openSec(ST,"s8"); }
+    if(S&&S.land){ const t=S.land(p); if(t) msg+=" · "+t; }
+    if((p.type==="LEW"||p.type==="VIO")&&ST.roll.lastS&&ST.roll.lastS.total>=56){ const A2=tabOf(p.fromId); if(A2&&regRule(A2,"levelDrain")&&!p.gentle&&!p.noSens&&!resCheck(ST,ST.roll.lastS.total,"Level Drain")){ ST.lvl.level=Math.max(1,ST.lvl.level-1); ST.cur.drained=(ST.cur.drained|0)+1; msg+=" · Level Drain: −1 Level (restored after battle)"; } }
+    msg+=onLanded(p,p._dealt|0);
+    { const A3=tabOf(p.fromId); if(A3&&A3!==ST&&["ATT","CUR","VIO"].includes(p.type)&&regRule(A3,"sadist")&&!(A3.ejac.refractory>0)) A3.prompts.push({id:uid(),title:"Sadist",text:"Your "+p.label+" landed: you may make one extra Lewd or Violate Roll for a Willing Ejaculation regardless of PP.",btns:[{label:"OK",fn:"none"}]}); }
+    if(p.imbue) p.imbue.forEach(n=>{ const I=IMBUE[n]; if(I&&I.land){ const t=I.land(p,p.dmg|0); if(t) msg+=" · "+t; } });
+    if(p.imbue&&p.top&&auto("elemStatus")) msg+=elemStatus(p);
+    log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); },
+  incNegate(el){ const p=takeIncoming(el.dataset.id); if(!p) return; log("Negated "+p.from+"'s "+p.label+" ("+p.total+")",""); tellAttacker(p,"Negated"); commit(); },
+  incDefend(el){ const L=ST.incoming||[]; const p=L.find(x=>x.id===el.dataset.id); if(!p) return; const k=el.dataset.k; const R=ST.roll;
+    const keep={type:R.type,part:R.part,vs:R.vs,override:R.override,ovr:R.ovr}; R.type=k; R.vs=""; if(C.parts.some(x=>x.n===p.part)&&k==="ESC") R.part=p.part; if(p.defDice&&p.defDice[k]){ R.override=true; R.ovr=p.defDice[k]; } const prev=R.lastC; R.noBonus=k==="EVA"&&!!p.noEvaBonus; doCombatRoll(); delete R.noBonus; Object.assign(R,keep);
+    if(R.lastC===prev){ commit(); return; } const t=evaHalfOf(p,k,R.lastC.total); let win=p.under?t<p.total:ST.id.type==="Enemy"?t>p.total:t>=p.total;
+    if(k==="EVA"&&!win&&R.lastC.top&&regRule(ST,"swagger")){ win=true; log("Swagger","Top 20% Evasion: automatic success"); }
+    if(k==="EVA"&&p.type==="GRA"&&/Arm|Leg/.test(p.part)&&R.lastC.bot&&regRule(ST,"squeezingHug")){ const A=tabOf(p.fromId); if(A){ const lim=/Arm/.test(p.part)?/Arm/:/Leg/; computeFor(A).parts.filter(x=>lim.test(x.n)).forEach(x=>{ A.bound[x.n]=true; (A.boundBy=A.boundBy||{})[x.n]={by:TAB_ID(ST),name:tabName(ST)}; (A.boundStr=A.boundStr||{})[x.n]=50; }); log("Squeezing Hug",tabName(A)+"'s "+(/Arm/.test(p.part)?"Arms":"Legs")+" are Bound"); } }
+    { const need=p.clingy===2?3:2; if(win&&k==="RES"&&p.clingy&&(p.res1|0)<need-1){ p.res1=(p.res1|0)+1; p.tried.push("Resistance "+t+" ("+p.res1+" of "+need+")"); log("Clingy Miasma",(need-p.res1)+" more successful Resistance Roll"+(need-p.res1>1?"s are":" is")+" needed"); commit(); return; } }
+    if(win){ takeIncoming(p.id); log("Defended against "+p.from+"'s "+p.label,RNAME[k]+" "+t+" vs "+p.total+": negated"+bcDefended(p,k)+moreDefended(p,k)); tellAttacker(p,"Contested with "+RNAME[k]+" "+t+": negated"); if(k==="EVA") offerCounter(p); }
+    else { p.tried.push(RNAME[k]+" "+t); (p.done=p.done||[]).push(k); log("Failed to contest "+p.from+"'s "+p.label,RNAME[k]+" "+t+" vs "+p.total); }
+    commit(); }
+};

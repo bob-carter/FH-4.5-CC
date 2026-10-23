@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avatar Mockup</title>
+<style>
+:root{--bg:#1b2029;--card:#232a35;--line:#334052;--txt:#d9e1ec;--mut:#8b99ad;--acc:#7fa6d6}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#e9eef4;--card:#f6f8fb;--line:#c9d3df;--txt:#1d2733;--mut:#5d6b7c;--acc:#3d6ea8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,Segoe UI,sans-serif;padding:16px}
+h1{font-size:18px;margin:0 0 4px}h2{font-size:14px;margin:0 0 8px;color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
+.mut{color:var(--mut)}.wrap{display:grid;grid-template-columns:minmax(300px,390px) 1fr;gap:16px;max-width:1260px;margin:auto}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+canvas.av{image-rendering:pixelated;image-rendering:crisp-edges;display:block;margin:auto;max-width:100%;height:auto;background:repeating-conic-gradient(#0000 0 25%,#8881 0 50%) 0 0/24px 24px;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;background:#7fa6d622;border:1px solid #7fa6d655;margin:2px 2px 0 0}
+.tag.r{background:#d66b7f22;border-color:#d66b7f66}
+.wheels{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.wheel{text-align:center}.wheel canvas{cursor:crosshair;border-radius:50%;touch-action:none}
+input[type=range]{width:150px}.wheel.sm input[type=range]{width:96px}
+.sw{display:flex;gap:4px;justify-content:center;margin-top:4px;flex-wrap:wrap}.sw b{width:18px;height:18px;border-radius:4px;cursor:pointer;border:1px solid #0004}
+select,label{font:inherit;color:inherit}select{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.cap{font-size:12px;margin-top:6px;text-align:center}
+.ribbon{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+details.sub{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+details.sub>summary{cursor:pointer;font-weight:600;color:var(--acc);font-size:13px}
+</style></head><body>
+<h1>Avatar style mockup · v8</h1>
+<div class="mut" style="margin-bottom:12px">384 × 576 pixel sprites (twice v7) drawn in code. The Soft style (default) follows the reference images: the torso reference for body shape, palette, black outlines and shading, and the portrait reference for the face. Bodies are slender with long legs, standing feet apart with the knees slightly bent, one hand on the hip; the arms join the torso as one shape. Worn clothing is shown from the sheet's coverage, coloured per layer. Bound limbs are held by an opponent's hands. At Stage 1–2 the appendage presses over the penetrated part; from Stage 3 it disappears into the body.</div>
+<div class="wrap">
+ <div class="card">
+  <h2>Live preview</h2>
+  <canvas class="av" id="live" width="384" height="576"></canvas>
+  <div class="ribbon" id="liveRibbon"></div>
+  <div class="wheels" style="margin-top:12px">
+   <div class="wheel"><div class="mut" style="font-size:12px">Skin</div><canvas id="wSkin" width="120" height="120"></canvas><br><input type="range" id="lSkin" min="10" max="95" value="62"><div class="sw" id="swSkin"></div></div>
+   <div class="wheel"><div class="mut" style="font-size:12px">Hair</div><canvas id="wHair" width="120" height="120"></canvas><br><input type="range" id="lHair" min="8" max="92" value="24"><div class="sw" id="swHair"></div></div>
+  </div>
+  <details class="sub"><summary>Clothing colours</summary>
+   <div class="row"><label>Outfit <select id="selCl"><option value="adv" selected>Adventurer (crop top, shorts, thigh-highs, boots)</option><option value="casual">Casual (shirt, skirt, stockings)</option><option value="jacket">Jacket over top & trousers</option><option value="under">Underwear only</option><option value="armor">Armoured (overwear)</option><option value="none">None</option></select></label></div>
+   <div class="wheels" style="margin-top:8px">
+    <div class="wheel sm"><div class="mut" style="font-size:12px">Underwear</div><canvas id="wU" width="86" height="86"></canvas><br><input type="range" id="lU" min="10" max="95" value="22"></div>
+    <div class="wheel sm"><div class="mut" style="font-size:12px">Outerwear</div><canvas id="wO" width="86" height="86"></canvas><br><input type="range" id="lO" min="10" max="95" value="88"></div>
+    <div class="wheel sm"><div class="mut" style="font-size:12px">Overwear</div><canvas id="wV" width="86" height="86"></canvas><br><input type="range" id="lV" min="10" max="95" value="36"></div>
+   </div>
+   <div class="row"><span class="mut" style="font-size:12px">Footwear & belt</span><div class="sw" id="swBoot"></div></div>
+   <div class="row"><span class="mut" style="font-size:12px">Trim</span><div class="sw" id="swTrim"></div><label><input type="checkbox" id="cFur" checked> Fur trims</label></div>
+   <div class="tiny mut" style="font-size:11px;margin-top:4px">In the sheet each body part shows the outermost worn layer from Items & Clothing (or the Simplified Clothing table); destroyed pieces disappear.</div>
+  </details>
+  <div class="row"><label>Art style <select id="selSt"><option value="soft" selected>Soft (v6, torso reference)</option><option value="flat">Flat (v5)</option><option value="cel">Cel-shaded (v4)</option></select></label><label>View <select id="selV"><option value="34" selected>¾ angle</option><option value="front">Front</option></select></label></div>
+  <div class="row"><label>Hair <select id="selHair"><option>Close Cut</option><option selected>Shoulder Length</option><option>Hip Length</option><option>Whole Body Length</option><option>Prehensile Ponytail</option><option>Prehensile Twintail</option><option>Afro</option><option>Bald</option></select></label>
+   <label>Front hair <select id="selFr"><option selected>Wispy (portrait)</option><option>Spiky</option><option>Blunt bangs</option><option>Hime cut</option><option>Parted in middle</option><option>Side-swept</option><option>Curtain bangs</option><option>None</option></select></label>
+   <label>Eyes <select id="selEye"><option>Green</option><option>Blue</option><option>Red</option><option>Violet</option><option>Amber</option><option>Gray</option></select></label></div>
+  <div class="row"><label>Breasts <select id="selBr"><option value="0">Ironing Board</option><option value="1">Itty Bitty</option><option value="2" selected>Perfect Pear</option><option value="3">Mana Jugs</option><option value="4">Massive</option><option value="5">Gargantuan</option></select></label>
+   <label>Height <select id="selH"><option value="0.84">Petite</option><option value="1" selected>Standard</option><option value="1.1">Statuesque</option></select></label></div>
+  <div class="row"><label><input type="checkbox" id="cEars" checked> Animal Ears</label><label><input type="checkbox" id="cTail" checked> Tail</label><label><input type="checkbox" id="cHorns"> Horns</label><label><input type="checkbox" id="cWings"> Wings</label><label><input type="checkbox" id="cFang" checked> Sharp Fangs</label><label><input type="checkbox" id="cInk" checked> Inked</label></div>
+  <div class="row"><b class="mut" style="font-size:12px">Bound:</b><label><input type="checkbox" id="cArmL" checked> Left arm</label><label><input type="checkbox" id="cArmR" checked> Right arm</label><label><input type="checkbox" id="cLegs"> Legs</label><label><input type="checkbox" id="cHead"> Head</label></div>
+  <div class="row"><b class="mut" style="font-size:12px">Penetration:</b>
+   <label>Oral <select id="pO"><option value="0">—</option><option>1</option><option>2</option><option>3</option><option>6</option></select></label>
+   <label>Pussy <select id="pP"><option value="0">—</option><option>1</option><option>2</option><option>3</option><option>6</option></select></label>
+   <label>Ass <select id="pA"><option value="0">—</option><option>1</option><option>2</option><option>3</option><option>6</option></select></label>
+   <label>Nipples <select id="pN"><option value="0">—</option><option>1</option><option>2</option><option>3</option><option>6</option></select></label></div>
+ </div>
+ <div>
+  <div class="card"><h2>Examples built from sheet data</h2><div class="grid" id="examples"></div></div>
+  <div class="card" style="margin-top:12px"><h2>What drives the sprite</h2>
+   <div class="mut" style="font-size:13px">
+   <b>Body:</b> slender, long-legged build in a relaxed contrapposto pose (weight on one leg, a hand on the hip), Height (scales the whole sprite evenly, so proportions stay adult), Breast size, Snake Body, Multi-Armed, Metallic Frame, Undead, Inked markings.<br>
+   <b>Head:</b> Hair length & style built from pointed locks with an angel-ring highlight, front hair (spiky, blunt bangs, hime cut, parted in the middle, side-swept, curtain bangs or none), Main Eye colour + Heterochromia, Spiral Pupils, Sharp Fangs, Animal Ears with tufts, Horns.<br>
+   <b>Clothing:</b> each body part shows its outermost worn layer. Underwear draws as a bra, panties and thigh-high or full stockings; Outerwear as a crop top or shirt, shorts or trousers, sleeves and laced boots; Overwear as a jacket, skirt, sleeves and greaves. Each layer has its own colour wheel, and there are trim and footwear swatches plus optional fur trims.<br>
+   <b>Binding:</b> each bound limb is gripped by an opponent's hand; a bound arm is pulled up and out by the wrist, bound legs are held at the ankles and a bound head has a hand on top.<br>
+   <b>Penetration:</b> an appendage reaches in from off-sprite. At Stage 1–2 its tip presses over the part; from Stage 3 it ends at the body as if it has gone in, with a contact shadow. For the Ass it comes from behind the hips. Blush, sweat and hearts rise with the stage.<br>
+   <b>Never drawn:</b> weapons, held items or equipment. Uncovered bodies stay featureless; the appendage is a plain tapered tentacle.</div></div>
+ </div>
+</div>
+<script>
+// ===================== pixel avatar generator (192 × 288) =====================
+// Shapes are authored in 96 × 144 design units and rasterised per output pixel through a body warp:
+// everything is narrowed (slender build), the head is scaled down and the legs are lengthened.
+const K=4, W=96*K, H=144*K;
+const SX=0.86;                                     // horizontal slimming
+const YT=[[-20,-20*0.84],[40,40*0.84],[88,40*0.84+48*0.95],[160,40*0.84+48*0.95+72*1.2]]; // design y → output y (head 0.84, torso 0.95, legs 1.2)
+const mapY=y=>{ for(let i=1;i<YT.length;i++) if(y<=YT[i][0]||i===YT.length-1){ const [a,b]=YT[i-1],[c,d]=YT[i]; return b+(y-a)*(d-b)/(c-a); } };
+const invY=v=>{ for(let i=1;i<YT.length;i++) if(v<=YT[i][1]||i===YT.length-1){ const [a,b]=YT[i-1],[c,d]=YT[i]; return a+(v-b)*(c-a)/(d-b); } };
+const fwd=(x,y)=>[(48+(x-48)*SX)*K, mapY(y)*K];
+const inv=(fx,fy)=>[48+((fx+0.5)/K-48)/SX, invY((fy+0.5)/K)];
+const hsl=(h,s,l)=>`hsl(${Math.round((h%360+360)%360)},${Math.round(Math.max(0,Math.min(100,s)))}%,${Math.round(Math.max(0,Math.min(100,l)))}%)`;
+function parseHSL(c){ const m=String(c).match(/hsl\(([\d.]+),([\d.]+)%,([\d.]+)%\)/); return m?[+m[1],+m[2],+m[3]]:[0,0,50]; }
+function pal(c){ const [h,s,l]=parseHSL(c); return [hsl(h+4,s-4,l+11),hsl(h,s,l),hsl(h-8,s+8,l-13),hsl(h-14,s+10,l-25)]; }
+const EYE={Blue:[208,82,56],Red:[355,78,52],Green:[140,55,50],Violet:[275,62,60],Amber:[38,90,54],Gray:[210,10,60],Brown:[25,55,38],Yellow:[52,95,56],Black:[220,15,24],Hazel:[60,40,40]};
+const qbez=(a,b,c,n)=>Array.from({length:n+1},(_,i)=>{ const t=i/n, u=1-t; return [u*u*a[0]+2*u*t*b[0]+t*t*c[0], u*u*a[1]+2*u*t*b[1]+t*t*c[1]]; });
+const mk=()=>Array.from({length:H},()=>Array(W).fill(null));
+const LAYER_KEY={Underwear:"under",Outerwear:"outer",Overwear:"over",Armor:"over"};
+
+function avatar(cv,o){
+  const ctx=cv.getContext("2d");
+  const base=mk();
+  const st=o.style||"soft", flat=st==="flat", soft=st==="soft", small=flat||soft, turn=(o.view||"34")==="34"?1:0;
+  const td=soft?1:-1; // sign of the far side
+  // ¾ view: the far side (viewer's left) is foreshortened and the near side slightly widened
+  const XF=SX*(turn?0.78:1), XN=SX*(turn?1.08:1);
+  const sxAt=(d,y)=>(soft&&y<41)?SX:(d*td>0?XF:XN); // the head stays front-facing in the soft style
+  const fwd=(x,y)=>[(48+(x-48)*sxAt(x-48,y))*K, mapY(y)*K];
+  const inv=(fx,fy)=>{ const u=(fx+0.5)/K-48; const yy=invY((fy+0.5)/K); return [48+u/sxAt(u,yy), yy]; };
+  const FLATK=new Set(["skin","under","outer","over","boot","trim","metal","grip","sleeve","app","wing","snake","tail","horn","belly"]);
+  const PAL={skin:pal(o.skin),hair:pal(o.hair),under:pal(o.underC||hsl(220,22,22)),outer:pal(o.outerC||hsl(40,25,88)),over:pal(o.overC||hsl(215,30,36)),boot:pal(o.bootC||hsl(18,45,34)),trim:pal(o.trimC||hsl(40,20,92)),
+    metal:pal(hsl(212,12,66)),grip:pal(o.gripC||hsl(28,32,56)),sleeve:pal(o.sleeveC||hsl(232,22,30)),app:pal(o.appC||hsl(292,40,48)),wing:pal(hsl(282,30,34)),snake:pal(hsl(152,38,38)),belly:pal(hsl(48,40,72)),
+    horn:pal(hsl(350,28,30)),tail:pal(o.tailC||o.hair),pink:pal(hsl(345,62,78)),white:pal(hsl(40,20,95)),ink:pal(o.inkC||hsl(40,25,92)),gem:pal(hsl(320,85,60)),glow:pal(hsl(185,95,62)),heart:pal(hsl(345,85,62)),sweat:pal(hsl(200,75,80)),dark:pal(hsl(225,30,14)),mouth:pal(hsl(350,45,30))};
+  if(soft) for(const k in PAL){ const [hh,ss,ll]=parseHSL(PAL[k][1]); PAL[k]=[hsl(hh+3,ss,ll+6),PAL[k][1],hsl(hh-17,ss*0.72,ll-10),hsl(hh-20,ss*0.68,ll-17)]; }
+  let L,LK;
+  const put=(fx,fy,r)=>{ if(!r||fx<0||fy<0||fx>=W||fy>=H) return; let t=r[1]; if(flat&&typeof t==="number"&&FLATK.has(r[0])) t=t===0?1:t===3?2:t; L[fy][fx]=typeof t==="string"?t:PAL[r[0]][t]; LK[fy][fx]=r[0]; };
+  // rasterise any design-space shape: bbox in design units, fn(x,y) → [palKey,tone] or null
+  const region=(x0,y0,x1,y1,fn)=>{ const [a,b]=fwd(x0,y0), [c,d]=fwd(x1,y1); for(let fy=Math.floor(Math.min(b,d))-1;fy<=Math.ceil(Math.max(b,d))+1;fy++) for(let fx=Math.floor(Math.min(a,c))-1;fx<=Math.ceil(Math.max(a,c))+1;fx++){ if(fx<0||fy<0||fx>=W||fy>=H) continue; const [x,y]=inv(fx,fy); if(x<Math.min(x0,x1)-0.01||x>Math.max(x0,x1)+0.01||y<Math.min(y0,y1)-0.01||y>Math.max(y0,y1)+0.01) continue; put(fx,fy,fn(x,y)); } };
+  const E=(cx,cy,rx,ry,fn)=>region(cx-rx,cy-ry,cx+rx,cy+ry,(x,y)=>{ const d=((x-cx)/rx)**2+((y-cy)/ry)**2; return d<=1?fn(x,y,d):null; });
+  const poly=(pts,fn)=>{ const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]); region(Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys),(x,y)=>{ let inside=false; for(let i=0,j=pts.length-1;i<pts.length;j=i++){ const [xi,yi]=pts[i],[xj,yj]=pts[j]; if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi)) inside=!inside; } return inside?fn(x,y):null; }); };
+  // tube: distance to a polyline; fn(side −1..1, t 0..1, x, y)
+  const tube=(pts,r0,r1,fn,cap)=>{ const seg=[]; let len=0; for(let i=1;i<pts.length;i++){ const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])||1e-6; seg.push([len,l]); len+=l; }
+    const rm=Math.max(r0,r1), xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]);
+    region(Math.min(...xs)-rm,Math.min(...ys)-rm,Math.max(...xs)+rm,Math.max(...ys)+rm,(x,y)=>{ let best=null;
+      for(let i=1;i<pts.length;i++){ const [ax,ay]=pts[i-1],[bx,by]=pts[i], [s0,l]=seg[i-1]; const dx=(bx-ax)/l, dy=(by-ay)/l; let u=(x-ax)*dx+(y-ay)*dy; const raw=u; u=Math.max(0,Math.min(l,u));
+        if(cap===false&&i===pts.length-1&&raw>l) continue; const px=ax+dx*u, py=ay+dy*u, d=Math.hypot(x-px,y-py); const t=(s0+u)/len, r=r0+(r1-r0)*t;
+        if(d<=r&&(!best||d/r<best.q)) best={q:d/r,side:((x-px)*-dy+(y-py)*dx)/r,t}; }
+      return best?fn(best.side,best.t,x,y):null; }); };
+  const SKH=parseHSL(o.skin)[0];
+  const OUT=c=>{ const [h,s,l]=parseHSL(c); if(soft) return "hsl(18,32%,8%)"; if(flat) return (Math.abs(h-SKH)<14&&s>18&&l>40)?hsl(h-6,58,24):hsl(h,Math.min(28,s),7); return s<12?hsl(222,28,12):hsl(h-6,Math.min(42,s),Math.max(8,Math.min(15,l*0.2))); };
+  const compose=(opt)=>{ const ring=mk(), edge=mk(); const bl=(opt.blend||[]).map(([bx,by,br])=>{ const [fx,fy]=fwd(bx,by); return [fx,fy,br*K*SX]; });
+    if(!opt.noOutline){ for(let y=0;y<H;y++) for(let x=0;x<W;x++) if(!L[y][x]) for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const v=(L[y+dy]||[])[x+dx]; if(v){ ring[y][x]=OUT(v); break; } }
+      if(!opt.thin){ const passes=small?2:1; for(let p=0;p<passes;p++){ const r1=ring.map(r=>r.slice()); for(let y=0;y<H;y++) for(let x=0;x<W;x++) if(!L[y][x]&&!r1[y][x]) for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const v=(r1[y+dy]||[])[x+dx]; if(v){ ring[y][x]=v; break; } } } } }
+    if(!opt.noEdges) for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const k=LK[y][x]; if(!k||k==="skin"||k==="hair") continue; for(const [dx,dy] of [[1,0],[0,1],[2,0],[0,2]]){ const kk=(LK[y+dy]||[])[x+dx]; if(kk&&kk!==k&&(kk==="skin"||opt.allEdges)){ edge[y][x]=OUT(L[y][x]); break; } } }
+    for(let y=0;y<H;y++) for(let x=0;x<W;x++){ if(ring[y][x]&&base[y][x]&&bl.some(([fx,fy,br])=>Math.hypot(x-fx,y-fy)<br)) ring[y][x]=null; if(ring[y][x]&&!(opt.behind&&base[y][x])) base[y][x]=ring[y][x]; if(L[y][x]&&!(opt.behind&&base[y][x])) base[y][x]=edge[y][x]||L[y][x]; } };
+  const layer=(fn,opt)=>{ L=mk(); LK=mk(); fn(); compose(opt||{}); };
+  const lerpTab=(tab,y)=>{ if(y<=tab[0][0]) return tab[0][1]; for(let i=1;i<tab.length;i++) if(y<=tab[i][0]){ const [y0,v0]=tab[i-1],[y1,v1]=tab[i]; return v0+(v1-v0)*(y-y0)/(y1-y0); } return tab[tab.length-1][1]; };
+  const lit=(v)=>soft?(v<-0.72?0:v>0.38?2:1):(v<-0.55?0:v>0.6?3:v>0.25?2:1);
+
+  // ---- coverage, flags
+  const cov=o.cover||{}; const C=n=>LAYER_KEY[cov[n]]||null;
+  const chest=C("Chest"), stom=C("Stomach"), hips=C("Hips")||C("Genitalia")||C("Ass"), shoulders=C("Shoulders");
+  const legCov=(s,lower)=>C((s<0?"L ":"R ")+(lower?"Lower Leg":"Upper Leg")), armCov=(s,lower)=>C((s<0?"L ":"R ")+(lower?"Lower Arm":"Upper Arm"));
+  const cyb=n=>o.cyber&&o.cyber.includes(n);
+  const pen=o.pen||{}; const maxPen=Math.max(0,...Object.values(pen)); const lust=Math.max(maxPen,Math.floor((o.pp||0)/200));
+  const hs=o.hairStyle||"Shoulder Length", fr=o.fringe||"Spiky";
+  const hl={"Bald":0,"Close Cut":0,"Shoulder Length":52,"Hip Length":86,"Whole Body Length":118,"Rapunzel":140,"Afro":0,"Prehensile Ponytail":96,"Prehensile Twintail":92}[hs]??52;
+  const bs=[0,3.4,4.8,6.2,7.6,9.4][o.breasts??2], bustBot=52+bs*0.85;
+  const fur=o.fur!==false;
+  // relaxed contrapposto: weight on the left leg, right knee bent in, right hand on the hip
+  const LEG={[-1]:[[41,84],[38.4,108.5],[39.6,134]],[1]:[[55,84],[57.4,108.5],[56.2,134]]};
+  if(o.legsBound){ LEG[-1]=[[44,84],[45.4,109],[46,134]]; LEG[1]=[[52,84],[50.6,109],[50,134]]; }
+
+  const appendage=(from,ctrl,to,stage,behind)=>{ const inside=stage>=3; const dir=[to[0]-ctrl[0],to[1]-ctrl[1]], dl=Math.hypot(...dir)||1;
+    const end=inside?to:[to[0]+dir[0]/dl*(stage===1?0.4:2.2),to[1]+dir[1]/dl*(stage===1?0.4:2.2)];
+    const pts=qbez(from,ctrl,end,40);
+    if(inside&&!behind) layer(()=>E(to[0],to[1],3.8,3,()=>["skin",3]),{noOutline:true});
+    layer(()=>tube(pts,4.2,inside?3:2.2,(sd,t)=>{ const ring=Math.floor(t*60)%6===0; return ["app",sd<-0.5?0:sd>0.45?3:ring?2:1]; },inside?false:true)); };
+
+  // ================= BACK LAYERS =================
+  if(o.wings) layer(()=>{ for(const s of [-1,1]){ const sx=48+s*10, sy=50; const tips=[[48+s*46,16],[48+s*46,44],[48+s*36,66]];
+      poly([[sx,sy],tips[0],[48+s*42,30],tips[1],[48+s*40,56],tips[2],[48+s*14,62]],(x,y)=>["wing",(Math.floor(x+y*2)%11===0)?2:1]);
+      for(const t of tips) tube(qbez([sx,sy],[(sx+t[0])/2,Math.min(sy,t[1])-6],t,18),1.3,0.6,(sd)=>["wing",sd<0?2:3]); } });
+  if(o.tail) layer(()=>{ const pts=qbez([57,86],[94,104],[84,58],34); tube(pts,2.3,1.4,(sd)=>["tail",lit(sd)]);
+    const e=pts[pts.length-1]; if(o.tailTip==="spade") poly([[e[0],e[1]-7],[e[0]-5,e[1]+1],[e[0],e[1]-1],[e[0]+5,e[1]+1]],(x)=>["tail",x<e[0]?0:2]);
+    else E(e[0],e[1]-1,3.2,4.4,(x,y)=>["white",y<e[1]-2?0:(x>e[0]+1?2:1)]); });
+  if(pen.Ass) appendage([2,143],[12,108],[40,88],pen.Ass,true);
+  if(hl&&!/Ponytail|Twintail/.test(hs)) layer(()=>{ const n=11; for(let i=0;i<n;i++){ const u=i/(n-1), x0=35+u*26, x1=31+u*34+((i*7)%3-1)*1.6, ye=hl-((i*5)%4)*2.6;
+      poly([[x0-4.4,15],[x0+4.4,15],[x1+3.4,ye-7],[x1,ye],[x1-3.4,ye-7]],(x,y)=>["hair",u<0.22?2:(x-x1)>1.6&&u>0.6?0:(Math.abs(x-x1)<0.7&&y>ye-10?2:1)]); } });
+  if(hs==="Afro") layer(()=>E(48,18,23,19,(x,y,d)=>{ const n=(Math.floor(x*1.3)*13+Math.floor(y*1.3)*7)%11; return ["hair",d>0.8&&x<48?3:d>0.84?2:n===0?2:n===5?0:1]; }));
+  if(hs==="Prehensile Ponytail") layer(()=>{ tube(qbez([60,12],[88,40],[66,hl],40),5.2,1.6,(sd,t)=>["hair",sd<-0.45?0:sd>0.45?2:(Math.floor(t*40)%7===0?2:1)]); E(60,13,2.8,2.8,()=>["trim",1]); });
+  if(hs==="Prehensile Twintail") layer(()=>{ for(const s of [-1,1]){ tube(qbez([48+s*13,14],[48+s*30,40],[48+s*22,hl],40),4.8,1.6,(sd,t)=>["hair",sd*s<-0.45?0:sd*s>0.45?2:(Math.floor(t*40)%7===0?2:1)]); E(48+s*13,14,2.8,2.8,()=>["trim",1]); } });
+
+  // ================= LEGS / SNAKE =================
+  let drawLegs=null;
+  if(o.snake) layer(()=>{ const cxAt=t=>48+Math.sin(t*4.4)*8*t;
+    region(30,82,70,141,(x,y)=>{ const t=(y-82)/58, cx=cxAt(t), w=13-t*8.5; if(Math.abs(x-cx)>w) return null; const u=(x-(cx-w))/(2*w); const sc=((Math.floor(y/2.6)+Math.floor((x+(Math.floor(y/2.6)%2)*1.6)/3.2))%2);
+      return u>0.62&&u<0.9?["belly",Math.floor(y*1.5)%4?1:2]:["snake",u<0.14?3:sc?1:2]; });
+    tube(qbez([cxAt(1),140],[78,143],[86,128],16),4.5,1.8,(sd)=>["snake",sd<0?1:2]); });
+  else drawLegs=()=>{ for(const s of [-1,1]){ const name=s<0?"Left Leg":"Right Leg", m=cyb(name); const pts=LEG[s];
+      const up=legCov(s,false), lo=legCov(s,true); const boot=lo==="outer", greave=lo==="over"; const knee=pts[1][1];
+      tube(pts,6.6,boot?3.3:2.5,(sd,t,x,y)=>{ const v=sd*s; const tone=lit(soft?sd:v);
+        let k=m?"metal":"skin";
+        if(y>=knee+1.5&&lo) k=boot?"boot":greave?"over":"under";
+        else if(y<knee+1.5&&up){ if(up==="under"){ if(y>=97) k="under"; } else k=up; }
+        else if(y<knee+1.5&&!up&&(lo==="under"||cov._thigh)&&y>=97) k="under";
+        if(boot&&y>=knee+1.5&&y<=knee+4.2&&fur) return ["trim",(Math.floor(x*2)+Math.floor(y*2))%2?0:1];
+        if(boot&&y>knee+4.2&&Math.abs(sd)<0.32&&Math.floor(y*1.6)%3===0) return ["trim",1];
+        if(k==="under"&&y>=97&&y<98.6&&!up&&lo!=="under"||(k==="under"&&y>=97&&y<98.6&&cov._thigh)) return ["trim",1];
+        if(m&&!lo&&Math.floor(y)%9===0&&Math.abs(sd)<0.3) return ["glow",1];
+        return [k,(Math.abs(y-knee)<0.7&&v>0.15&&k==="skin")?2:tone]; });
+      const a=pts[2]; E(a[0]+s*0.6,a[1]+3.6,3.6,2.4,(x,y)=>[boot?"boot":greave?"over":lo==="under"?"under":m?"metal":"skin",y>a[1]+4.4?3:((x-a[0])*s>1.6?2:1)]);
+    } };
+
+  // ================= TORSO =================
+  const TW=[[42,14.6],[50,14],[58,11.6],[66,8.8],[72,11],[78,14.6],[86,14.2],[89,11.6]];
+  const torsoKey=(x,y)=>{ const ax=Math.abs(x-48);
+    if(y<=bustBot+3&&chest){ if(chest==="under"){ if(y>=50-bs*0.6&&y<=bustBot+1&&!(ax<0.8&&y<52)) return "under"; if(y<50-bs*0.6&&Math.abs(ax-7)<0.7) return "under"; }
+      else if(chest==="outer"){ if(y>=45&&!(y<52&&ax<(52-y)*0.9)) return "outer"; } else return "over"; }
+    if(y>bustBot+3&&y<=77){ if(stom==="over"&&!(ax<1.6&&chest!=="over"&&chest)) return "over"; if(stom==="outer"||(chest==="outer"&&stom)) return stom||"outer"; if(chest==="over"&&y<=bustBot+6) return "over"; }
+    if(y>77&&hips){ if(hips==="under"){ if(y<=80||ax<=14-(y-80)*1.5) return "under"; } else return hips; }
+    return null; };
+  layer(()=>{
+    if(drawLegs) drawLegs();
+    region(30,42,66,89,(x,y)=>{ const w=lerpTab(TW,y); if(Math.abs(x-48)>w) return null; const u=(x-(48-w))/(2*w); let tone=u<0.12?3:u<0.24?2:u>0.88?2:(u>0.62&&u<0.74&&y>58&&y<74)?0:1;
+      if(soft){ tone=u<0.17?2:1; if(u<0.08&&y>58&&y<78) tone=3; // shadow band down the near (left) side, deepest in the waist curve
+        for(const [hx,hy,rx,ry] of [[48+td*3.4,61,2.2,3.2],[48+td*4.6,73.5,2.6,4.2],[48+td*2.2,82.5,2,2.2],[48-td*1.6,66,1.1,3.4]]) if(((x-hx)/rx)**2+((y-hy)/ry)**2<1) tone=0; } // soft highlight blobs
+      if(!soft&&bs&&y>bustBot&&y<bustBot+1.8&&Math.abs(x-48)<bs+8) tone=2;
+      const k=torsoKey(x,y)||(o.metalFrame?"metal":"skin"); if(k==="skin"&&!torsoKey(x,y)){ const cl=48+td*1.4*turn*(soft?1:0); if(soft){ if(Math.abs(x-cl-0.3)<0.75&&y>66.6&&y<70.2) tone=2; } else { if(Math.abs(x-48)<0.45&&y>bustBot+4&&y<66) tone=2; if(Math.hypot(x-48,y-68.5)<0.7) tone=3; } }
+      return [k,tone]; });
+    region(44,34,52,43,(x,y)=>Math.abs(x-48)<=3.8?["skin",soft?((y<40.9||x<45)?2:1):(x<45.6||y>41?2:1)]:null);
+    if(!torsoKey(40,44)) for(const s of [-1,1]) tube([[48+s*2.5,44],[48+s*9,45.5]],0.4,0.3,()=>["skin",2]);
+    if(bs) for(const s of [-1,1]){ const farB=soft&&turn&&s===td; const bx=48+s*(3.6+bs*0.4)+(farB?td*(2.2+bs*0.3):0);
+      if(soft) E(bx,52,bs*(farB?0.92:1),bs*0.9,(x,y,d)=>{ const ly=y-52, lx=(x-bx)/bs; const k=torsoKey(x,y)||"skin"; return [k,(d>0.55&&ly>bs*0.1)?2:(ly>bs*0.45&&lx<0.25)?2:(d<0.34&&ly<-bs*0.15&&lx>-0.2)?0:(lx<-0.7&&!farB)?2:1]; });
+      else E(bx,52,bs,bs*0.9,(x,y,d)=>{ const ly=y-52; const k=torsoKey(x,y)||"skin"; return [k,d>0.7&&ly>0?3:ly>bs*0.42?2:(k!=="skin"&&d<0.28&&ly<-1&&(x-48)*s<7?0:1)]; }); }
+    if(soft&&bs>=4&&!torsoKey(48,52)) tube([[48+td*0.3,50.5],[48+td*0.2,52+bs*0.45]],0.36,0.3,()=>["skin",2]);
+    if(soft&&!torsoKey(48,82)){ for(const s of [-1,1]) tube([[48+s*7.4+td*0.8,79.6],[48+s*3.6+td*0.8,84.4]],0.42,0.36,()=>["skin",2]); tube([[48+td*0.6,56.5],[48+td*0.9,63]],0.32,0.28,()=>["skin",2]); }
+    if(bs>=5&&!chest) region(47.6,48,48.4,bustBot-1,()=>["skin",2]);
+    if(hips==="outer"){ region(33,77.6,63,79.4,(x,y)=>{ const w=lerpTab(TW,y); if(Math.abs(x-48)>w) return null; return Math.abs(x-48)<1.3?["trim",y<78.5?0:1]:["boot",y<78.5?1:2]; }); }
+    if(hips==="under") region(33,78.8,63,79.6,(x,y)=>Math.abs(x-48)<=lerpTab(TW,y)?["under",0]:null);
+    if(o.ink) for(const [x,y] of [[39.5,64],[55.5,70]]) for(const dy of [0,2]) if(!torsoKey(x+1,y+dy)) tube([[x,y+dy],[x+3.2,y+dy+0.6]],0.45,0.35,()=>["ink",1]);
+    if(o.undead){ tube([[38,60],[46,65]],0.4,0.4,()=>["dark",1]); for(let i=0;i<4;i++) tube([[39.5+i*2,60.2+i*1.2],[40.3+i*2,62.4+i*1.2]],0.3,0.3,()=>["dark",1]); }
+    if(o.gem){ const [gx,gy]=o.gem; poly([[gx,gy-3],[gx+3,gy],[gx,gy+3],[gx-3,gy]],(x,y)=>["gem",x<gx&&y<gy?0:x>=gx&&y>=gy?3:1]); E(gx-1,gy-1,0.6,0.6,()=>["white",0]); }
+  },{allEdges:true});
+  if(hips==="outer") layer(()=>{ for(const s of [-1,1]){ const p=LEG[s]; const a=p[0], b=[p[0][0]+(p[1][0]-p[0][0])*0.42,p[0][1]+(p[1][1]-p[0][1])*0.42]; tube([a,b],7.3,6.9,(sd)=>["outer",lit(sd*s)]);
+      if(fur) tube([[b[0]-6.8,b[1]+0.6],[b[0]+6.8,b[1]+0.6]],1.1,1.1,(sd,t,x,y)=>["trim",(Math.floor(x*2)%3)?1:0]); } });
+  if(hips==="over") layer(()=>poly([[33.5,77],[62.5,77],[68,103],[28,103]],(x,y)=>["over",(Math.floor(x)%5===0&&y>84)?2:(x<38?2:1)]));
+  if(shoulders==="over") layer(()=>{ for(const s of [-1,1]) E(48+s*14.6,46,5.4,4,(x,y)=>["over",y>47?2:(x-48)*s>15?2:1]); });
+
+  // ================= ARMS =================
+  const hand=(wx,wy,ang,k,mode)=>{ const fx=Math.cos(ang), fy=Math.sin(ang), px=-fy, py=fx;
+    E(wx+fx*2.2,wy+fy*2.2,2.6,2.8,(x,y)=>[k,((x-wx)*px+(y-wy)*py)>0.9?2:1]);
+    if(mode!=="hip") for(let f=-1;f<=1;f++){ const bx=wx+fx*3.8+px*f*1.35, by=wy+fy*3.8+py*f*1.35; tube([[bx,by],[bx+fx*(mode==="open"?3.4:2.4),by+fy*(mode==="open"?3.4:2.4)]],0.85,0.7,(sd)=>[k,sd>0.3?2:1]); }
+    tube([[wx+fx*1.8-px*2.2,wy+fy*1.8-py*2.2],[wx+fx*3.6-px*3.8,wy+fy*3.6-py*3.8]],0.9,0.75,()=>[k,2]); };
+  const armPose=(s,bound)=>bound?{sh:[48+s*14,46],el:[48+s*24.5,42],wr:[48+s*34,33]}:
+    s<0?{sh:[48-14,46],el:[48-18.5,62],wr:[48-19.5,77.5]}:{sh:[48+14,46],el:[48+23,61],wr:[48+14.6,76]};
+  for(const s of [-1,1]) layer(()=>{ const name=s<0?"Left Arm":"Right Arm", bound=s<0?o.armL:o.armR, m=cyb(name); const {sh,el,wr}=armPose(s,bound);
+    const ku=armCov(s,false)||(shoulders==="outer"?"outer":null), kl=armCov(s,true);
+    const keyU=ku||(m?"metal":"skin"), keyL=kl||(m?"metal":"skin");
+    tube([sh,el],3.7,2.9,(sd)=>[keyU,lit(soft?sd*(bound?-1:1):sd*s*(bound?-1:1))]); tube([el,wr],2.9,kl==="over"?2.8:2.2,(sd,t)=>[kl==="over"&&t>0.82?"trim":keyL,lit(soft?sd*(bound?-1:1):sd*s*(bound?-1:1))]);
+    if(m) for(const p of [el,[(sh[0]+el[0])/2,(sh[1]+el[1])/2],[(el[0]+wr[0])/2,(el[1]+wr[1])/2]]) E(p[0],p[1],0.7,0.7,()=>["glow",1]);
+    const ang=Math.atan2(wr[1]-el[1],wr[0]-el[0]); const hk=kl==="under"?"under":m?"metal":"skin";
+    if(bound) hand(wr[0],wr[1],ang,hk,"open"); else if(s>0) hand(wr[0],wr[1],Math.PI*0.95,hk,"hip"); else hand(wr[0],wr[1],ang+0.15,hk,"relaxed");
+  },{blend:[[48+s*14,46,7.2]]});
+  if(o.multiArm) for(const s of [-1,1]) layer(()=>{ tube([[48+s*11,62],[48+s*17.5,72],[48+s*19,85]],3,2.2,(sd)=>["skin",lit(sd*s)]); hand(48+s*19,85,Math.PI/2+s*0.15,"skin","relaxed"); });
+
+  // ================= HEAD =================
+  const HW=[[13,12.4],[22,12.9],[28,12.4],[33,10.2],[37,6.6],[40.2,2.6]];
+  layer(()=>{ region(34,6,62,41,(x,y)=>{ if(y<13){ return ((x-48)/12.4)**2+((y-18)/8)**2<=1?["skin",1]:null; } const w=lerpTab(HW,y); if(Math.abs(x-48)>w) return null; const u=(x-(48-w))/(2*w); if(soft) return ["skin",(u<0.09||(y>38.6&&Math.abs(x-48)<w-0.4))?2:(u>0.6&&u<0.8&&y>27&&y<33?0:1)]; return ["skin",u<0.1?2:(y>34&&u>0.72?2:1)]; });
+    if(!o.ears) for(const s of [-1,1]) if(soft||!(turn&&s===td)) E(48+s*12.7,soft?28.6:29,1.8,soft?3.2:3,(x,y)=>["skin",soft?((((x-48-s*12.9)/0.9)**2+((y-28.8)/1.9)**2<1)?2:1):((x-48)*s>12.9?2:1)]); });
+  layer(()=>{ const eyes=[EYE[o.eye]||EYE.Green, EYE[o.eye2||o.eye]||EYE.Green];
+    if(soft){ const fc=48, ey=26.4, lid="hsl(18,40%,9%)";
+      for(const s of [-1,1]){ const ex=fc+s*5.8, ec=eyes[s<0?0:1];
+        const ip=[hsl(ec[0]+6,Math.min(100,ec[1]+12),Math.min(88,ec[2]+20)),hsl(...ec),hsl(ec[0]-4,ec[1]+4,ec[2]-15),hsl(ec[0]-8,ec[1],Math.max(6,ec[2]-34))];
+        const inEye=(x,y)=>((x-ex)/3.25)**2+((y-ey-0.5)/2.55)**2<=1;
+        E(ex,ey+0.5,3.25,2.55,(x,y)=>["white",y<ey-0.6?1:0]);                                         // white of the eye
+        E(ex+s*0.15,ey+0.45,2.1,2.7,(x,y)=>inEye(x,y)?["dark",y<ey-0.9?ip[3]:y<ey+0.2?ip[2]:y<ey+1.35?ip[1]:ip[0]]:null); // iris, dark top to warm bottom
+        if(o.spiral){ for(let a=0;a<8;a+=0.2){ const r=a*0.15; E(ex+Math.cos(a)*r,ey+0.4+Math.sin(a)*r,0.25,0.25,()=>["white",0]); } }
+        else E(ex+s*0.15,ey+0.15,0.78,1.0,(x,y)=>inEye(x,y)?["dark",ip[3]]:null);                    // pupil
+        tube([[ex-s*3.4,ey+1.2],[ex-s*2.6,ey-1.0],[ex-s*0.6,ey-2.1],[ex+s*1.8,ey-2.05],[ex+s*3.4,ey-0.9],[ex+s*4.3,ey+0.3]],0.95,0.62,()=>["dark",lid]); // heavy upper lid
+        tube([[ex+s*3.2,ey-0.9],[ex+s*4.5,ey-1.9]],0.36,0.2,()=>["dark",lid]); tube([[ex+s*2.3,ey-1.75],[ex+s*3.1,ey-2.8]],0.3,0.18,()=>["dark",lid]); // lashes
+        tube([[ex+s*2.2,ey+2.7],[ex+s*3.4,ey+1.7]],0.34,0.24,()=>["dark",lid]);                      // outer lower lash
+        tube([[ex-s*2.4,ey+3.35],[ex+s*0.2,ey+3.65],[ex+s*2,ey+3.3]],0.3,0.22,()=>["skin",2]);        // soft lower lid
+        E(ex+0.95,ey-0.55,0.68,0.62,()=>["white",0]); E(ex-0.85,ey+1.35,0.36,0.3,()=>["white",0]);  // highlights
+        tube([[ex-s*2.7,ey-3.9],[ex+s*0.1,ey-4.7],[ex+s*3.1,ey-4.25]],0.4,0.22,()=>["hair",3]);       // thin brow
+      }
+      E(fc-0.3,31.2,0.32,0.5,()=>["skin",0]); tube([[fc+0.35,32],[fc+0.95,32.55]],0.32,0.26,()=>["skin",2]); // nose: lit bridge, small shadow
+      const oral=pen.Oral||0, my=35;
+      if(oral||lust>=3){ E(fc,my+0.6,1.65,1.3,()=>["mouth",3]); E(fc,my+1.3,1.0,0.55,()=>["pink",2]); }
+      else { tube([[fc-1.9,my+0.1],[fc-0.7,my-0.05],[fc,my+0.2],[fc+0.7,my-0.05],[fc+1.9,my+0.1]],0.33,0.3,()=>["pink","hsl(356,52%,46%)"]); // upper lip line
+        E(fc,my+0.85,1.3,0.55,()=>["pink",lust>=1?"hsl(358,62%,64%)":"hsl(6,66%,72%)"]); E(fc-0.35,my+0.7,0.4,0.2,()=>["pink","hsl(10,72%,83%)"]); } // lower lip + shine
+      if(o.fang&&!oral) poly([[fc+0.7,my+0.2],[fc+1.5,my+0.2],[fc+1.1,my+1.4]],()=>["white",0]);
+      for(const s of [-1,1]) E(fc+s*7.3,30.8,2.7,1.05,()=>["pink",lust>=3?1:0]);                       // soft blush under the eyes
+      if(lust>=1) for(const s of [-1,1]) for(let i=0;i<3;i++){ const bx=fc+s*(6.2+i*1.2); tube([[bx,31.3],[bx+0.7,30.3]],0.26,0.26,()=>["pink",2]); }
+      if(o.ink) for(const s of [-1,1]) for(let i=0;i<2;i++) tube([[fc+s*9.6,29+i*1.4],[fc+s*11.4,29.4+i*1.4]],0.35,0.3,()=>["ink",1]);
+      if(o.undead){ tube([[38,22],[43,27]],0.35,0.35,()=>["dark",1]); for(let i=0;i<3;i++) tube([[38.6+i*1.6,23.6+i*1.6],[39.8+i*1.6,22.4+i*1.6]],0.25,0.25,()=>["dark",1]); }
+      return; }
+    const fc=48+td*2.4*turn; // face centre line
+    [[-1,eyes[0]],[1,eyes[1]]].forEach(([s,ec])=>{ const far=turn&&s===td, sq=far?0.78:1; const ex=fc+s*(small?5.3:6.2)*(far?0.85:1), ey=small?28.6:28; const ip=pal(hsl(...ec));
+      const rx=(small?2.05:2.9)*sq, ry=small?2.6:3.5;
+      E(ex,ey+1,rx,ry,(x,y)=>["dark",y<ey-0.2?ip[3]:y>ey+(small?1.8:2.5)?ip[0]:ip[1]]);
+      if(o.spiral){ for(let a=0;a<9;a+=0.25){ const r=a*0.16; E(ex+Math.cos(a)*r*sq,ey+1.2+Math.sin(a)*r,0.32,0.32,()=>["white",0]); } }
+      else E(ex,ey+1.3,(small?0.75:1.05)*sq,small?1.4:1.9,()=>["dark",ip[3]]);
+      const lw=small?1.15:0.85; tube([[ex-s*(rx+1.2),ey-1.8],[ex-s*0.8*sq,ey-(small?2.9:3.6)],[ex+s*rx*0.9,ey-(small?2.7:3.4)],[ex+s*(rx+1.3),ey-2.2]].concat(small?[]:[[ex+s*5.6,ey-4.2]]),lw,lw*0.65,()=>["dark",1]);
+      E(ex-0.8*sq,ey-0.1,small?0.6:0.95,small?0.6:0.95,()=>["white",0]); if(!small) E(ex+1.2,ey+3,0.5,0.5,()=>["white",0]);
+      tube([[ex+s*1.2*sq,ey+(small?3.9:4.7)],[ex+s*(rx+0.6),ey+(small?3.4:4)]],0.32,0.28,()=>["skin",3]);
+      tube([[ex-s*2.4*sq,ey-(small?5.8:6.6)],[ex+s*0.4,ey-(small?6.5:7.4)],[ex+s*2.6*sq,ey-(small?6.2:7)]],0.5,0.38,()=>["hair",3]);
+    });
+    if(turn) tube([[fc+td*1.4,32.2],[fc+td*2.3,33.8],[fc+td*1.2,34]],0.38,0.32,()=>["skin",2]); else E(49,33,0.4,0.55,()=>["skin",2]);
+    const mc=fc+td*0.4*turn, oral=pen.Oral||0;
+    if(oral||lust>=3){ E(mc,36.6,(small?1.8:2.2),(small?1.5:1.9),()=>["mouth",3]); E(mc,37.5,1.1,0.7,()=>["pink",2]); }
+    else if(lust>=1) tube([[mc-1.6,36],[mc,36.8],[mc+1.6,36]],0.45,0.45,()=>["mouth",2]);
+    else tube([[mc-1.4,36.2],[mc,36.5],[mc+1.4,36.2]],0.38,0.38,()=>["skin",3]);
+    if(o.fang&&!oral) poly([[mc+0.5,36.2],[mc+1.5,36.2],[mc+1,37.7]],()=>["white",0]);
+    if(lust>=1) for(const s of [-1,1]) for(let i=0;i<3;i++){ const bx=fc+s*(7.4+i*1.4)*(turn&&s===td?0.7:1); tube([[bx,33.4],[bx+0.9,32.2]],0.42,0.42,()=>["pink",1]); }
+    if(lust>=3) for(const s of [-1,1]) E(fc+s*8.4*(turn&&s===td?0.7:1),33.6,3*(turn&&s===td?0.7:1),1.1,()=>["pink",0]);
+    if(o.ink) for(const s of [-1,1]) for(let i=0;i<2;i++) tube([[fc+s*9.6,30+i*1.4],[fc+s*11.4,30.4+i*1.4]],0.35,0.3,()=>["ink",1]);
+    if(o.undead){ tube([[38,22],[43,27]],0.35,0.35,()=>["dark",1]); for(let i=0;i<3;i++) tube([[38.6+i*1.6,23.6+i*1.6],[39.8+i*1.6,22.4+i*1.6]],0.25,0.25,()=>["dark",1]); }
+  },{noOutline:true,noEdges:true});
+
+  // ================= FRONT HAIR (crown + fringe style) =================
+  if(hs!=="Bald") layer(()=>{
+    const openF=["None","Curtain bangs","Parted in middle","Wispy (portrait)"].includes(fr)&&hs!=="Close Cut";
+    E(48,15,13.6,10.2,(x,y,d)=>{ if(openF&&y>13.2+((x-48)/11)**2*9) return null; return ["hair",d>0.34&&d<0.48&&y<14&&x>40&&Math.floor(x*1.5)%3!==0?0:d>0.75&&x<44?2:1]; });
+    const sideLen=hs==="Close Cut"?30:hs==="Shoulder Length"?46:50;
+    const sideLocks=(cut)=>{ for(const s of [-1,1]) poly(cut?[[48+s*10.6,15],[48+s*14.6,16],[48+s*14.6,cut],[48+s*11,cut]]:[[48+s*10.6,15],[48+s*14.6,17],[48+s*13.4,sideLen],[48+s*11.3,35]],(x)=>["hair",(x-48)*s>13?3:2]); };
+    const fringe=hs==="Close Cut"&&fr!=="None"?"Spiky":fr;
+    if(fringe==="Spiky"){ const locks=7, lens=[9,12,8,15,9,12,8]; for(let i=0;i<locks;i++){ const lx=35.5+i*(25/(locks-1)), len=hs==="Close Cut"?6:lens[i], tip=lx+(i<locks/2?1.3:-1.3);
+        poly([[lx-3.6,13.5],[lx+3.6,13.5],[tip,15+len]],(x,y)=>["hair",x<lx-1.2?2:(y>14+len*0.6?2:1)]); } if(hs!=="Close Cut"&&hs!=="Afro") sideLocks(); else if(hs==="Close Cut") sideLocks(30); }
+    if(fringe==="Blunt bangs"||fringe==="Hime cut"){ region(35,10,61,25,(x,y)=>{ const edge=23.4+((Math.floor(x*1.2))%3===0?0.8:0); return y<=edge&&Math.abs(x-48)<=12.6+(y-10)*0.05?["hair",y>edge-1.6?2:(x<38?2:1)]:null; });
+      if(fringe==="Hime cut") sideLocks(38); else if(hs!=="Close Cut"&&hs!=="Afro") sideLocks(); }
+    if(fringe==="Parted in middle"){ for(const s of [-1,1]){ poly([[48,6],[48+s*13.8,12],[48+s*13.6,24],[48+s*9,22.5],[48+s*4.6,17],[48+s*0.8,11]],(x,y)=>["hair",(x-48)*s<4&&y>13?2:(x-48)*s>11?2:1]); tube(qbez([48+s*1,9],[48+s*5,13],[48+s*9.2,22],12),0.5,0.3,()=>["hair",2]); } if(hs!=="Close Cut"&&hs!=="Afro") sideLocks(); }
+    if(fringe==="Side-swept"){ poly([[61,9],[62,15],[52,22.5],[42,25.6],[36.5,23],[40,16],[48,11]],(x,y)=>["hair",y>21?2:(x>56?2:1)]); tube(qbez([58,11],[50,17],[40,23.5],12),0.5,0.3,()=>["hair",2]); if(hs!=="Close Cut"&&hs!=="Afro") sideLocks(); }
+    if(fringe==="Curtain bangs"){ for(const s of [-1,1]){ poly([[48+s*0.4,9],[48+s*6,10],[48+s*13.6,18],[48+s*13.8,32],[48+s*10.2,27],[48+s*6.4,21.5],[48+s*2.2,18.5],[48+s*0.6,15]],(x,y)=>["hair",(x-48)*s<4.5?2:((x-48)*s>11.5?2:1)]); tube(qbez([48+s*1.2,11],[48+s*6,15],[48+s*11.6,27],12),0.45,0.3,()=>["hair",2]); } if(hs!=="Close Cut"&&hs!=="Afro") sideLocks(); }
+    if(fringe==="Wispy (portrait)"){ const locks=[[42.5,8,37,19.6],[45,8.5,41.4,20.8],[47.5,8.5,46.6,19.2],[49.5,8.5,51.8,20.6],[52,9,56.6,19.4],[54.5,9.5,59.6,20.4]];
+      for(const [tx,ty,bx,by] of locks){ poly([[tx-3,ty],[tx+3,ty],[bx+1.2,by-3],[bx,by],[bx-1.4,by-3.4]],(x,y)=>{ const t=(y-ty)/(by-ty), cx=tx+(bx-tx)*t, half=3-(3-1.3)*t; const e=(x-cx)/half; return ["hair",e<-0.62?2:(e>0.15&&e<0.45&&t<0.75?0:1)]; }); tube(qbez([tx,ty+1],[(tx+bx)/2+0.4,(ty+by)/2],[bx+0.2,by-2.4],10),0.28,0.18,()=>["hair",0]); }
+      for(const s of [-1,1]){ tube(qbez([48+s*11.4,14],[48+s*13.6,26],[48+s*12.2,38.6],16),1.2,0.25,(sd)=>["hair",sd*s>0.2?2:1]); tube(qbez([48+s*12.4,16],[48+s*14.4,25],[48+s*14,33],12),0.8,0.2,()=>["hair",2]); }
+      if(hs!=="Close Cut"&&hs!=="Afro") sideLocks(); }
+    if(fringe==="None"){ if(hs!=="Close Cut"&&hs!=="Afro") sideLocks(); }
+    if(C("Head")==="outer") tube([[35.4,13.4],[48,11.8],[60.6,13.4]],0.9,0.9,(sd,t,x)=>["trim",Math.floor(x)%4?1:2]);
+  },{allEdges:true});
+  if(o.ears) layer(()=>{ for(const s of [-1,1]){ poly([[48+s*4,10],[48+s*14,0],[48+s*14,15]],(x)=>["hair",(x-48)*s>12?3:1]); poly([[48+s*7,10],[48+s*12.3,4],[48+s*12.3,12.4]],()=>["pink",1]);
+      for(let i=0;i<4;i++) tube([[48+s*(7.6+i),11.6-i*0.3],[48+s*(8.2+i),9.2-i*0.4]],0.35,0.25,()=>["white",0]); } });
+  if(o.horns) layer(()=>{ for(const s of [-1,1]) tube(qbez([48+s*8,10],[48+s*16,6],[48+s*14,4],16).concat(qbez([48+s*14,4],[48+s*12,-2],[48+s*17,-2],8)),2.6,0.8,(sd,t)=>["horn",Math.floor(t*14)%3===0?3:(sd*s<0?0:2)]); });
+
+  // ================= BINDING: opponent hands =================
+  const gripHand=(cx,cy,ang,len)=>layer(()=>{ const fx=Math.cos(ang), fy=Math.sin(ang), L2=len||24, px=-fy, py=fx;
+    tube([[cx+fx*L2,cy+fy*L2],[cx+fx*8.5,cy+fy*8.5]],4.2,3.9,(sd)=>["sleeve",lit(sd)]);
+    tube([[cx+fx*8.5,cy+fy*8.5],[cx+fx*3,cy+fy*3]],3.1,2.9,(sd)=>["grip",lit(sd)]);
+    E(cx,cy,4,4,(x,y)=>["grip",((x-cx)*fx+(y-cy)*fy)>1.4?2:1]);
+    for(let f=-1.5;f<=1.5;f+=1){ const bx=cx+px*f*1.9, by=cy+py*f*1.9; tube([[bx,by],[bx-fx*7.8,by-fy*7.8]],1.3,1.05,(sd)=>["grip",sd>0.35?3:sd<-0.4?0:1]); }
+    tube([[cx-px*3.1,cy-py*3.1],[cx-fx*4.2-px*5.6,cy-fy*4.2-py*5.6]],1.35,1.1,(sd)=>["grip",sd>0.3?3:2]); },{allEdges:true});
+  for(const s of [-1,1]) if(s<0?o.armL:o.armR){ const {wr}=armPose(s,true); gripHand(wr[0]-s*1.6,wr[1]+1,s<0?Math.PI*1.18:-Math.PI*0.18,22); }
+  if(o.legsBound&&!o.snake){ gripHand(LEG[-1][2][0]-1,LEG[-1][2][1]-4,Math.PI*0.72,22); gripHand(LEG[1][2][0]+1,LEG[1][2][1]-4,Math.PI*0.28,22); }
+  if(o.headBound) gripHand(48,7,-Math.PI*0.25,24);
+
+  // ================= PENETRATION (front) =================
+  if(pen.Pussy) appendage([94,143],[70,126],[48,88],pen.Pussy);
+  if(pen.Cock) appendage([94,143],[70,126],[48,88],pen.Cock);
+  if(pen.Oral) appendage([95,4],[84,30],[50.6,36.6],pen.Oral);
+  if(pen.Nipples){ appendage([95,74],[84,56],[48+6+bs*0.18,52],pen.Nipples); appendage([1,74],[12,56],[48-6-bs*0.18,52],pen.Nipples); }
+
+  // ================= EFFECTS =================
+  if(lust>=2) layer(()=>{ for(const [x,y] of [[63,16],[33,22]].slice(0,lust>=4?2:1)){ poly([[x,y],[x+1.4,y+2.4],[x-1.4,y+2.4]],()=>["sweat",0]); E(x,y+3,1.5,1.5,(xx,yy)=>["sweat",xx>x?2:1]); } });
+  if(lust>=3) layer(()=>{ [[78,10],[12,22],[82,34]].slice(0,lust-2).forEach(([x,y])=>{ E(x+1.5,y+1.4,1.8,1.6,()=>["heart",1]); E(x+4.5,y+1.4,1.8,1.6,()=>["heart",1]); poly([[x-0.3,y+1.8],[x+6.3,y+1.8],[x+3,y+6]],()=>["heart",1]); E(x+1.3,y+0.9,0.5,0.5,()=>["heart",0]); }); });
+
+  // ================= HEIGHT SCALE (uniform, bottom-anchored) & DRAW =================
+  let G=base; const sc=o.height||1, gy=Math.round(mapY(141)*K), cx=48*K;
+  if(sc!==1){ G=mk(); for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const sx=Math.round(cx+(x-cx)/sc), sy=Math.round(gy-(gy-y)/sc); if(sx>=0&&sx<W&&sy>=0&&sy<H) G[y][x]=base[sy][sx]; } }
+  const S=cv.width/W; ctx.clearRect(0,0,cv.width,cv.height);
+  for(let y=0;y<H;y++) for(let x=0;x<W;x++) if(G[y][x]){ ctx.fillStyle=G[y][x]; ctx.fillRect(x*S,y*S,S,S); }
+}
+
+
+// ===================== colour wheels =====================
+function wheel(cv,light,onPick,init){ const ctx=cv.getContext("2d"), r=cv.width/2; let pick=init;
+  const draw=()=>{ const img=ctx.createImageData(cv.width,cv.height); for(let y=0;y<cv.height;y++) for(let x=0;x<cv.width;x++){ const dx=x-r,dy=y-r,d=Math.hypot(dx,dy); if(d>r) continue; const h=(Math.atan2(dy,dx)*180/Math.PI+360)%360, s=d/r*100; const c=hslRgb(h,s,+light.value); const i=(y*cv.width+x)*4; img.data[i]=c[0]; img.data[i+1]=c[1]; img.data[i+2]=c[2]; img.data[i+3]=255; } ctx.putImageData(img,0,0);
+    const a=pick[0]*Math.PI/180, rr=pick[1]/100*r; ctx.strokeStyle="#fff"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(r+Math.cos(a)*rr,r+Math.sin(a)*rr,5,0,7); ctx.stroke(); ctx.strokeStyle="#000"; ctx.lineWidth=1; ctx.stroke(); };
+  const at=e=>{ const b=cv.getBoundingClientRect(); const k=cv.width/b.width; const x=(e.clientX-b.left)*k-r, y=(e.clientY-b.top)*k-r; const d=Math.min(r,Math.hypot(x,y)); pick=[(Math.atan2(y,x)*180/Math.PI+360)%360,d/r*100]; draw(); onPick(hsl(pick[0],pick[1],+light.value)); };
+  let down=false; cv.addEventListener("pointerdown",e=>{ down=true; cv.setPointerCapture(e.pointerId); at(e); }); cv.addEventListener("pointermove",e=>{ if(down) at(e); }); cv.addEventListener("pointerup",()=>down=false);
+  light.addEventListener("input",()=>{ draw(); onPick(hsl(pick[0],pick[1],+light.value)); });
+  draw(); return { set(h,s,l){ pick=[h,s]; light.value=l; draw(); } };
+}
+function hslRgb(h,s,l){ s/=100; l/=100; const k=n=>(n+h/30)%12, a=s*Math.min(l,1-l), f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1))); return [f(0)*255,f(8)*255,f(4)*255]; }
+
+// ===================== outfits (coverage per sheet body part) =====================
+const ALL_PARTS=["Head","Shoulders","R Upper Arm","R Lower Arm","L Upper Arm","L Lower Arm","Chest","Stomach","Hips","Ass","Genitalia","R Upper Leg","R Lower Leg","L Upper Leg","L Lower Leg"];
+const both=(n,v)=>({["R "+n]:v,["L "+n]:v});
+const OUTFITS={
+  adv:Object.assign({Chest:"Outerwear",Hips:"Outerwear",Ass:"Outerwear",Genitalia:"Outerwear"},both("Lower Leg","Outerwear")),
+  casual:Object.assign({Chest:"Outerwear",Stomach:"Outerwear",Hips:"Overwear",Ass:"Overwear",Genitalia:"Overwear",Shoulders:"Outerwear"},both("Upper Arm","Outerwear"),both("Lower Leg","Underwear"),both("Upper Leg","Underwear")),
+  jacket:Object.assign({Chest:"Overwear",Stomach:"Overwear",Shoulders:"Overwear",Hips:"Outerwear",Ass:"Outerwear",Genitalia:"Outerwear"},both("Upper Arm","Overwear"),both("Lower Arm","Overwear"),both("Upper Leg","Outerwear"),both("Lower Leg","Outerwear")),
+  under:{Chest:"Underwear",Hips:"Underwear",Ass:"Underwear",Genitalia:"Underwear"},
+  armor:Object.assign({Chest:"Overwear",Stomach:"Outerwear",Shoulders:"Overwear",Hips:"Overwear",Ass:"Overwear",Genitalia:"Overwear"},both("Lower Arm","Overwear"),both("Lower Leg","Overwear"),both("Upper Leg","Outerwear")),
+  none:{}};
+OUTFITS.adv._thigh=true; // thigh-high stockings above the boots
+
+// ===================== ribbon =====================
+function ribbon(o){ const t=[]; const b=[o.armL&&"L Arm",o.armR&&"R Arm",o.legsBound&&"Legs",o.headBound&&"Head"].filter(Boolean); if(b.length) t.push(`<span class="tag r">Bound: ${b.join(", ")}</span>`);
+  for(const [k,v] of Object.entries(o.pen||{})) if(v) t.push(`<span class="tag r">${k} · Stage ${v} ${"♥".repeat(Math.ceil(v/2))}</span>`);
+  return t.join("")||'<span class="tag">No binding or penetration</span>'; }
+
+// ===================== live preview =====================
+const LV={skin:hsl(24,45,62),hair:hsl(250,25,24),under:hsl(225,20,22),outer:hsl(40,20,88),over:hsl(215,30,36),boot:hsl(18,45,34),trim:hsl(40,20,92)};
+const $=id=>document.getElementById(id);
+function live(){
+  const o={skin:LV.skin,hair:LV.hair,underC:LV.under,outerC:LV.outer,overC:LV.over,bootC:LV.boot,trimC:LV.trim,fur:$("cFur").checked,
+    style:$("selSt").value,view:$("selV").value,hairStyle:$("selHair").value,fringe:$("selFr").value,eye:$("selEye").value,breasts:+$("selBr").value,height:+$("selH").value,ears:$("cEars").checked,tail:$("cTail").checked,horns:$("cHorns").checked,wings:$("cWings").checked,fang:$("cFang").checked,ink:$("cInk").checked,
+    armL:$("cArmL").checked,armR:$("cArmR").checked,legsBound:$("cLegs").checked,headBound:$("cHead").checked,
+    pen:{Oral:+$("pO").value,Pussy:+$("pP").value,Ass:+$("pA").value,Nipples:+$("pN").value},cover:OUTFITS[$("selCl").value]};
+  avatar($("live"),o); $("liveRibbon").innerHTML=ribbon(o); }
+const wS=wheel($("wSkin"),$("lSkin"),c=>{LV.skin=c;live();},[24,45]); const wH=wheel($("wHair"),$("lHair"),c=>{LV.hair=c;live();},[250,25]);
+wheel($("wU"),$("lU"),c=>{LV.under=c;live();},[225,20]); wheel($("wO"),$("lO"),c=>{LV.outer=c;live();},[40,20]); wheel($("wV"),$("lV"),c=>{LV.over=c;live();},[215,30]);
+const SKIN=[[28,60,88],[25,55,76],[24,45,62],[22,40,48],[20,35,32],[210,15,80]], HAIR=[[45,85,70],[25,60,30],[250,25,24],[355,70,50],[200,70,60],[300,55,70]];
+const BOOT=[[18,45,34],[25,30,20],[0,0,15],[30,40,55],[215,25,30]], TRIM=[[40,20,92],[45,80,60],[0,0,15],[350,60,55],[200,60,60]];
+const swatches=(id,list,fn)=>list.forEach(c=>{ const b=document.createElement("b"); b.style.background=hsl(...c); b.onclick=()=>fn(c); $(id).appendChild(b); });
+swatches("swSkin",SKIN,c=>{ wS.set(...c); LV.skin=hsl(...c); live(); }); swatches("swHair",HAIR,c=>{ wH.set(...c); LV.hair=hsl(...c); live(); });
+swatches("swBoot",BOOT,c=>{ LV.boot=hsl(...c); live(); }); swatches("swTrim",TRIM,c=>{ LV.trim=hsl(...c); live(); });
+document.querySelectorAll("select,input[type=checkbox]").forEach(el=>el.addEventListener("change",live)); live();
+
+// ===================== examples =====================
+const EX=[
+ {t:"Catgirl, arms held (reference)",tags:["Animal Ears","Tail","Sharp Fangs","Inked","Green eyes","Arms bound"],o:{skin:hsl(24,45,62),hair:hsl(250,25,24),hairStyle:"Shoulder Length",fringe:"Spiky",eye:"Green",breasts:2,ears:true,tail:true,fang:true,ink:true,armL:true,armR:true,pp:120,cover:OUTFITS.adv}},
+ {t:"Human heroine, casual",tags:["Hip Length","Parted in middle","Blue eyes","Mana Jugs","Skirt & stockings"],o:{skin:hsl(25,55,80),hair:hsl(42,80,64),hairStyle:"Hip Length",fringe:"Parted in middle",eye:"Blue",breasts:3,outerC:hsl(210,45,60),overC:hsl(350,45,40),underC:hsl(0,0,96),cover:OUTFITS.casual}},
+ {t:"Demon villain, Stage 4",tags:["Hime cut","Horny","Wondrous Wings","Spade tail","Heterochromia","Massive","Pussy Stage 4"],o:{skin:hsl(350,30,74),hair:hsl(0,0,92),hairStyle:"Hip Length",fringe:"Hime cut",eye:"Red",eye2:"Violet",breasts:4,horns:true,wings:true,tail:true,tailC:hsl(350,25,40),tailTip:"spade",pen:{Pussy:4},height:1.1,underC:hsl(345,55,35),cover:{Chest:"Underwear",Hips:"Underwear"}}},
+ {t:"Cyborg, legs held",tags:["Cybernetics: R Arm, L Leg","Gemstone Host","Close Cut","Petite","Jacket"],o:{skin:hsl(22,40,55),hair:hsl(190,70,55),hairStyle:"Close Cut",eye:"Amber",breasts:1,height:0.84,cyber:["Right Arm","Left Leg"],legsBound:true,gem:[48,66],overC:hsl(150,25,32),outerC:hsl(220,15,28),cover:Object.assign({},OUTFITS.jacket,{"R Upper Arm":undefined,"R Lower Arm":undefined,"L Lower Leg":undefined})}},
+ {t:"Lamia, Oral Stage 1",tags:["Side-swept","Serpentine Creature","Multi-Armed","Spiral Pupils","Oral Stage 1"],o:{skin:hsl(140,20,72),hair:hsl(285,40,32),hairStyle:"Hip Length",fringe:"Side-swept",eye:"Yellow",spiral:true,breasts:3,snake:true,multiArm:true,pen:{Oral:1},overC:hsl(45,60,50),cover:{Chest:"Overwear"}}},
+ {t:"Undead, one arm held",tags:["Undead","Afro","Gray eyes","Right arm bound","Ass Stage 3"],o:{skin:hsl(200,12,72),hair:hsl(270,35,30),hairStyle:"Afro",fringe:"Curtain bangs",eye:"Gray",breasts:2,undead:true,armR:true,pen:{Ass:3},cover:OUTFITS.armor}}
+];
+const ex=$("examples"); EX.forEach(e=>{ const d=document.createElement("div"); d.innerHTML=`<canvas class="av" width="384" height="576"></canvas><div class="cap"><b>${e.t}</b></div><div style="text-align:center">${e.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div><div class="ribbon">${ribbon(e.o)}</div>`; ex.appendChild(d); avatar(d.querySelector("canvas"),e.o); });
+</script></body></html>

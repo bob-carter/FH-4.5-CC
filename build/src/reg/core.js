@@ -1,0 +1,336 @@
+// ======================= ENTRY REGISTRY: CORE (registry plan, phases 1–5) =======================
+// One record per Characteristic / Trait / Blessing / Curse holds everything its rule does beyond the data:
+//   REG("Regeneration", { order: 30, turnStart(st, o, notes){ … } })
+// The core calls fixed hook points (below); records never need a name check for themselves. Three ways a record joins in:
+//   own     rec.<slot>(st, o, …)            for the character who has the entry (o = its record on that character)
+//   aura    rec.aura.<slot>(owner, o, st, …) for every *other* character st, from each character who has the entry
+//   always  rec.always.<slot>(st, …)        for every character, whether or not they have the entry (state the entry left
+//                                           on them: its effects, flags on a roll, per-battle counters everyone keeps)
+//
+// Order: a record keeps the layer its code came from as `order` (bc 10, more 20, missed 30, large 40; the old layers ran
+// inner → outer in that order). "After" slots run in ascending order, "before" slots (REG_BEFORE) in descending order,
+// like a wrapper's code after / before the inner call. At the same order: always, then own, then aura. A slot can move
+// with rec.orders = {"always.turnStart": 41, …} (orders can be fractions: 10.5 runs after 10). The Blessing & Curse
+// records use 10.01, 10.02 … to keep the sequence bc.js had when several of them answer the same call.
+// Bands: where one slot is called from several places in sequence (End Turn calls auraTurnStart, bcTurnStart,
+// moreTurnStart, techTurnStart, boostTurnStart, rewindSnap), each place fires only its band of orders: "slot@a-b" fires
+// orders a ≤ order < b ("slot@30-" has no upper end). "slot@in" is the Blessing & Curse band 10–20, "slot@out" is 20 and
+// up. A slot without @ fires every order. Bands in use: turnStart 0–10 auraTurnStart, 10–20 bcTurnStart, 20–21
+// moreTurnStart, 21–45 after it, 50–60 boostTurnStart, 60–70 rewindSnap; damaged / defended / missed 20–30 inside
+// moreDamage / moreDefended, 30 and up after them.
+// A Blessing other than Ascension does nothing while the character is Earth-bound (Ascension at 600+ PP, bc.js).
+//
+// Hook points (slot → where it fires → arguments after (st, o) → what to return):
+//   Sheet          mods         encMods             —                        [[key, value, source], …]
+//                  dice         compute             D (dice), C              change D in place
+//                  caps         compute             C                        change C in place (maxOf / hpOf / stats / notes)
+//                  tierGate     engine tier mods    —                        true = skip the entry's tier modifiers (own row)
+//                  tempMods     engine temp effects mods, effect             the effect's mods to use
+//                  itemWeightX  engine weight       factor, item             the factor
+//                  noSacrifice  engine level-ups    —                        true = no Sacrifice Exchange
+//   Every commit   sync         commit (before)     —                        —      (rec.commit() runs once per commit)
+//   Own rolls      block        doCombatRoll        —                        [title, reason] or a reason: stop the roll
+//                  preRoll      doCombatRoll        —                        —
+//                  raw          fxRaw               raw, dice, type          [raw, note] or a new raw
+//                  damageX      elemDmgX            imbues                   {x, txt} damage multiplier
+//                  afterRoll    doCombatRoll        result, sent [[t, P]]    —
+//                  rollAborted  doCombatRoll        —                        —      (the roll didn't happen)
+//                  apCost       apCostOf            AP, Spell, trait Spell   AP
+//                  manaCost     manaAdj             cost, spell?             cost
+//                  send         sendIncoming        P, target, info          change P (the roll the owner sent)
+//                  targeted     sendIncoming        P, attacker, info        change P (a roll sent at the owner)
+//                               (order < 20: bcSend, per target before immunities: P, target / P, attacker)
+//   Being targeted chain        defenseChain        list, p                  the defence chain
+//                  targetPen    vsPenalty           value, roll              the body-part penalty
+//                  diceVs       fxDiceVs (attacker) [dice, note], key, target, dice     [dice, note]
+//                  diceAgainst  fxDiceVs (target)   [dice, note], key, attacker, dice   [dice, note]
+//   Hits           landed       landedHooks (A)     target, p, dealt         text   (T is null on a single sheet)
+//                  struck       landedHooks (T)     attacker, p, dealt       text
+//                  damaged      moreDamage          r = {d, txt}, p, part, d r
+//                  defended     moreDefended (def.) p, roll key, attacker    text
+//                  missed       moreDefended (att.) p, roll key, defender    text
+//                  accepted     incAccept           p, accept(id)            —
+//                  curseInflicted curseLanded (A)   p, result                —
+//                  curseLimit   curseLanded (A)     limit, target            how many Curses they can keep on one character
+//                  cursePlaced  curseLanded (A)     target, curse entry, Strength, location, by   text (a new Curse was placed)
+//                  hurt         bcDamaged (target)  p, part, dealt, attacker text (after the damage)
+//                  afterHit     moreAfterHit (target) p, attacker            text (after the defeat check)
+//                  animaHit     moreDamage (target) dmg, part                text: the Anima cost is paid another way (first wins)
+//                  trueOut      trueApply (attacker) True Damage, target, p  True Damage
+//                  trueImmune   trueApply (target)  part, attacker, p        text: immune (first answer wins)
+//                  trueParts    trueApply (attacker) target, part, p         [parts, label] instead of one part
+//                  trueTaken    trueApply (target)  part, amount, attacker, p   —
+//                  trueDealt    trueApply (attacker) target, p               text
+//                  defeat       bcDefeatCheck       —                        text: kept standing at 0 HP (first answer wins)
+//                  bound        bcBound (target)    p                        text (a Grapple landed)
+//                  lewdHit      bcLewd (target)     p, attacker              text (a Lewd / Violate landed)
+//   Effects        effectIn     addEffect           def                      def (or null to stop it)
+//                  resizeKeep   sizeShift (target)  "all" | "armor"          true = Embiggen / Miniaturize leaves that alone
+//                  statusAdded  statusHook          name                     —
+//   Sensitivity    sensSkip     bcSensSkip          label, from              text: the roll doesn't happen (first answer wins)
+//                  sensSkipPost bcSensPost (more.js) total, chart, label     text: nothing triggers on this Orgasm (first wins)
+//                  orgasm       sensOrgasm          total                    text
+//                  ejacRow      quickShotRow        Cock chart row           the row a Forced Direct ejaculation uses
+//                  ejacGift     invigCum            forced, Mana lost        text (whoever they're penetrating)
+//                  cumInto      cumHook             receiver, hole           text (before the receiver's semen calls)
+//                  lactResist   lactForce           —                        true = forced Lactation resisted
+//                  releaseBlock releaseBlocked (held)  hole, by              text: can't be released (first wins)
+//                  releaseBlockBy releaseBlocked (penetrator)  held, hole    text: can't be released (first wins)
+//                  sensPre      doSensRoll          extra, label             —
+//                  sensPost     doSensRoll          result (roll.lastS), label   —
+//                  sensMid      bcSensMid           total, zone, chart, label, orgasm   text (before PP / Mana / damage)
+//                  sensPenalty  bcPenalty           mods, total              the penalties to apply (null: none)
+//                  sensResult   bcSensPost          total, chart, label      text
+//                  ejac         bcEjac              forced                   text
+//                  ejacMana     bcEjacMana          Mana lost                Mana lost (their own Forced Ejaculation)
+//                  semenGuard   bcSemen (receiver)  hole, from               true = the semen slots get guarded = true
+//                  semen        bcSemen (receiver)  hole, from, guarded      text
+//                  cum          bcSemen (giver)     hole, receiver           text
+//   Clothing       clothHitBefore hitCloth          piece, part, amount      true = SP doesn't protect it
+//                  clothHit     hitCloth            piece, part, CD before   —
+//                  clothHitBy   hitCloth (attacker) piece, part              —
+//                  itemEPD      itemEPD             EPD, item                EPD
+//                  peApplied    peAdd (applier)     equipment row, initiated by   —
+//   Time           turnStart    moreTurnStart       notes                    —      (push to notes)
+//                  battleStart  bcBattleStart       —                        text
+//                  battleEnd    moreBattleEnd       —                        —
+//                  rest         bcRest              "short" | "long"         text
+//                  restBlock    bcRestBlocked       —                        text: the Rest gives no benefits (first answer wins)
+//                  pp100        bcWatch (commit, in battle)  —               —      (once per 100 PP earned)
+//                  ppChange     bcWatch (commit, in battle)  PP before, PP now    —
+//                  moved        posChanged          voluntary                —
+//                  moveBlock    placeIn (bc.js)     group id                 text: a forced move doesn't happen (first answer wins)
+//                  moveStop     moveTo (more.js)    target, range            text: no move away (first answer wins)
+//                  companions   moveCompanions      group                    text(s): who comes along on a voluntary move
+//                  trapImmune   trapCheck           trap                     true = the trap doesn't trigger on them
+//                  corrWatch    virginWatch (commit) CM adjustment before    —
+//   Groups         groupMods    auraMods            group dynamics, group members   [[key, value, source], …]
+//                  actGate      actGate (before a roll)  key, spell, trait Spell, targets   text: the action is lost
+//                                                                            ("fatigue": the Spell fizzles); first wins
+//                  targets      rollTargets (more.js) the target list         the target list
+//                  grantOut     grantX (giver)      factor, receiver         factor (bonuses / Mana / HP to an ally)
+//                  grantIn      grantX (receiver)   factor, giver            factor
+//   Casting        imbueMax     imbueMax            max Elementals           max Elementals per roll
+//                  imbueCap     activeImbues        max                      max for the roll set up now
+//                  imbueCost    imbueCostOf         AP, Elemental            AP
+//                  castCost     castExtras          Mana, Spell type         Mana
+//                  castBlock    talismanBlock       tier                     text: can't cast (first wins)
+//                  castPaid     talismanUse         tier                     —
+//                  coverMana    loanCover           Mana needed              true = covered
+//                  voiced       whisperAt           targets                  text (a voice action used on them)
+//                  chargeCushion chargeApply (caster)  attracted character   true = they keep Evasion
+//                  chargeAttract chargeApply (caster)  a, b, range           text
+//                  shadowFree   Shadow Puppetry     —                        text: the Shadow moves on its own
+//   Items etc.     feedMilk     mjFeed (feeder)     drinker, MJ              text
+//                  copyKeep     copyTrait           kept copies, source      copies kept
+//                  carryAP      carryAP             AP carried               AP carried into the next turn
+//                  techPart     techTurnStart       —                        the body part a virus hits
+//                  trackerUI    trackersHTML        —                        HTML (buttons on the Trackers card)
+//                  rxButtons    rxButtons           p                        HTML (buttons beside Accept)
+//   UI             rollUI       moreRollUI          roll type, trait Spell, roll   HTML
+//                  rowUI        bcRowHTML (own row) row index                HTML under the row's buttons
+//                  manualUI     bcRowHTML (own row) row index                HTML before a Blessing's trigger button
+//                  rowStatus    bcRowHTML (own row) row index                status text
+//                  bcRowUI      bcRowHTML (any row) row index, row, entry    HTML
+//                  curseControls bcRowHTML (each Curse row)  row index, row   HTML next to its Forced Activation button
+//   Curses         resistCurse  curseResist         the Curse's row          a result {ok, total, txt} instead of rolling
+//   Immunities     immune       immuneTo            (a list of names)
+//                  immuneTest   immuneTo            name, base name, entry   true = immune
+//   Named tables   onSpecial    SR[name].land (target)    {name: (st, o, p, result) → result}
+//                  onSpecialUsed SR[name].land (attacker) {name: (A, o, p, result) → result}
+//                  onSpell      SPELL_FX[name] (target)   {name: (t, o, caster, result) → result}
+//                  onSpellCast  SPELL_FX[name] (caster)   {name: (caster, o, t, result) → result}   (neither runs on an immune target)
+//                  onAbility    ABIL[name].use (user)     {name: (st, o, inputs, result) → result, or {before(st, o, inputs) → x,
+//                                                          after(st, o, inputs, result, x) → result}} (not when the use fails)
+//                  boostScale   compute (direct)          (st) → (key, value) → value: scales this entry's own modifiers
+// Rules           rules        regRule(st, key)          {key: value}: a switch the shared code reads (Multi-Armed, Quick Draw …)
+// Boosts          boostRules   regBoost(st, key)         {key: 1 or (st) → bool}: what its boost changes in the shared code
+//                  boosts       TRAIT_BOOSTS view         the Trait boosts a source entry gives (Holy, Demonic …; boostKey
+//                                                          names the source when it isn't the record's name)
+//                  boostTier    BOOST_TIER view           the Spell tier its boosted Mana cost uses
+// More slots (phase 6): extraWeight (compute: weight → weight), barrierDice (compute: Mana Barrier dice), senDice (compute:
+//   Sensitivity dice), animaPay (doCombatRoll: Mana → true = paid another way), chargeSpell (Charge: Spell → text),
+//   clothRepaired (a repair: piece), offensiveRoll (an Offensive roll sent: key, special → text), lactManaFree (Milker:
+//   true = no Mana lost), defeatGuard (bcDefeatCheck: true = no check), blessingDrop (a Curse Roll hits a Blessing:
+//   Strength lost, row → Strength lost).
+//                  actions      BC_ACT                    {data-a name: function(el)} for buttons a record draws
+//                  prompts      EXTRA_PROMPT             {fn name: function}
+//                  trackers     TRK_DEF                  [[key, label, shown-for names, max?], …]
+// Table slots (reg/views.js copies them into the old tables): ability → ABIL, special → SR, spell → SPELL_FX,
+// spellFx → FX_DEFS, reaction → RX, curse → CURSE, manual → BC_MANUAL, apOnly → AP_ONLY, advanced → ADV. An ability can
+// have skipOnce(inputs) → true: that use doesn't count toward (or check) its once-per-turn limit.
+// blessing: {on(st, o)} runs when a Blessing's trigger button (its manual slot) is pressed; false = no commit.
+// imbue → IMBUE (an Elemental imbue: rolls, send, flipPen, corrupt, land).
+const REGS={}; let REG_N=0; const REG_ALWAYS={}, REG_AURA={}, REG_APPLIED={};
+const REG_BEFORE=new Set(["block","preRoll","sensPre","sync","clothHitBefore","effectIn"]);
+const REG_HOOKS=["mods","dice","caps","tierGate","tempMods","itemWeightX","noSacrifice","sync","block","preRoll","raw","damageX","afterRoll","rollAborted","apCost","manaCost","send","targeted","chain","targetPen","diceVs","diceAgainst","landed","struck","damaged","defended","missed","accepted","curseInflicted","effectIn","statusAdded","sensPre","sensPost","sensResult","ejac","semen","cum","clothHitBefore","clothHit","clothHitBy","itemEPD","peApplied","turnStart","battleStart","battleEnd","rest","moved","rollUI","rowUI","bcRowUI","immuneTest",
+  "hurt","defeat","bound","lewdHit","sensSkip","sensMid","sensPenalty","ejacMana","semenGuard","restBlock","ppChange","pp100","moveBlock","curseLimit","cursePlaced","resistCurse","curseControls",
+  "afterHit","animaHit","trueOut","trueImmune","trueParts","trueTaken","trueDealt","sensSkipPost","orgasm","ejacRow","ejacGift","cumInto","lactResist","releaseBlock","releaseBlockBy",
+  "resizeKeep","moveStop","companions","trapImmune","corrWatch","groupMods","actGate","targets","grantOut","grantIn","imbueMax","imbueCap","imbueCost","castCost","castBlock","castPaid",
+  "coverMana","voiced","chargeCushion","chargeAttract","shadowFree","feedMilk","copyKeep","carryAP","techPart","trackerUI","rxButtons","moveCost",
+  "extraWeight","barrierDice","senDice","animaPay","chargeSpell","clothRepaired","offensiveRoll","lactManaFree","defeatGuard","blessingDrop"];
+const REG_SLOTS=new Set(REG_HOOKS.concat(["name","book","order","orders","note","commit","immune","aura","always","onSpecial","onSpecialUsed","onSpell","onSpellCast","onAbility","boostScale","rules","boostRules","boosts","boostKey","boostTier","prompts","trackers","actions","manualUI","rowStatus",
+  "ability","special","spell","spellFx","reaction","curse","manual","apOnly","advanced","imbue","blessing","boosts",
+  "item","proficiency","use","equip","unequip","dropped","itemUI","applied","worn","peUI","peActions","stack","peStr","itemOpts","equipBlock","wornImmune"]));   // the last line: Item slots (reg/item.js)
+const REG_BOOKS=["Body","Soul","Physical","Magic","BCTrait","Blessing","Curse","Item"];
+function REG(name,rec){ if(REGS[name]) throw new Error("REG: "+name+" registered twice");
+  const bad=Object.keys(rec).filter(k=>!REG_SLOTS.has(k)).concat(["aura","always","applied"].flatMap(g=>Object.keys(rec[g]||{}).filter(s=>!REG_HOOKS.includes(s)&&!(g==="applied"&&["placed","removed","escapeFail"].includes(s))).map(s=>g+"."+s)));
+  if(bad.length) console.warn("REG "+name+": unknown slot(s) "+bad.join(", "));
+  if(!E.some(e=>e.n===name&&REG_BOOKS.includes(e.b))) console.warn("REG "+name+": no Characteristic, Trait, Blessing, Curse or Item has this name");
+  if(!rec.order&&(Object.keys(rec).some(k=>REG_HOOKS.includes(k)&&!["rowUI","immuneTest","tierGate"].includes(k))||rec.always||rec.aura||rec.applied)) console.warn("REG "+name+": hook slots need an order");
+  const R=REGS[name]=Object.assign({name,order:0},rec); REG_N++; regCache=new WeakMap();
+  for(const s in R.always||{}) (REG_ALWAYS[s]=REG_ALWAYS[s]||[]).push(R); for(const s in R.aura||{}) REG_AURA[s]=1; for(const s in R.applied||{}) REG_APPLIED[s]=1; return R; }
+// the records a character has: [o, entry, record]; cached until their entries change
+let regCache=new WeakMap();
+const regSig=st=>[st.chars,st.traits,st.bc,st.items,st.simpleCloth?[]:st.clothes].map(L=>(L||[]).map(o=>o.key+":"+(o.on===false?0:1)+":"+(o.dis?1:0)+":"+((o.temp??o.str)|0)+":"+(o.eq===false?0:o.eq?1:2)+":"+(o.dropped?1:0)+":"+(o.mods?JSON.stringify(o.mods).length:0)+(o.manual?":m":"")+(o.stored?":s":"")).join(",")).join("|")+(st.bc&&earthBound(st)?"|eb":"");
+function regOwned(st){ if(!REG_N||!st||!st.chars) return []; const sig=regSig(st), c=regCache.get(st); if(c&&c.sig===sig) return c.list; const seen=new Set(), list=[];
+  for(const [o,e,kind] of ownedEntries(st)){ if(!e||kind==="item"||!REG_BOOKS.includes(e.b)||o.on===false||o.manual||seen.has(e.n)) continue; const R=REGS[e.n]; if(!R) continue;
+    if(kind==="bc"&&(o.dis||(e.b==="Curse"?(o.str|0)<=0:((o.temp??o.str)|0)<=0))) continue; if(e.b==="Blessing"&&e.n!=="Ascension"&&earthBound(st)) continue; seen.add(e.n); list.push([o,e,R]); }
+  // Items (Item registry plan): one row per equipped copy, no de-duplication by name
+  for(const o of st.items||[]){ if(!itemActive(o)||o.manual) continue; const e=BYKEY[o.key], R=REGS[e.n]; if(R) list.push([o,e,R]); }
+  regCache.set(st,{sig,list}); return list; }
+// an Item copy whose record runs: equipped, not dropped, not stored away
+function itemActive(o){ return !!(o&&o.eq&&!o.dropped&&!o.stored&&BYKEY[o.key]); }
+REG_LIVE=true;
+const regOrd=(R,key)=>R.orders&&R.orders[key]!=null?R.orders[key]:(+R.order||0);
+const REG_INNER=20;   // "slot@in" = the Blessing & Curse band (10 to 20), "slot@out" = 20 and up
+const regBand=lv=>{ if(!lv) return [-Infinity,Infinity]; if(lv==="in") return [10,REG_INNER]; if(lv==="out") return [REG_INNER,Infinity]; const [a,b]=lv.split("-"); return [a===""?-Infinity:+a,b===undefined||b===""?Infinity:+b]; };
+const regSafe=(R,slot,fn)=>{ try{ return fn(); }catch(err){ console.error("REG "+R.name+"."+slot+": ",err); return undefined; } };
+// Automation settings that switch off a kind of entry effect (the "always" calls are shared rules and keep running)
+const REG_ONHIT=new Set(["landed","struck","damaged","defended","missed"]);
+const regOff=slot=>slot==="turnStart"?!auto("regTurnStart"):REG_ONHIT.has(slot)?!auto("regOnHit"):false;
+// every call for a slot on character st, in order: [order, kind, record, call(...args)]
+function regCalls(slot,st){ const L=[]; if(!REG_N) return L; const at=slot.indexOf("@"), [lo,hi]=regBand(at<0?"":slot.slice(at+1)); if(at>=0) slot=slot.slice(0,at);
+  const off=regOff(slot);
+  const add=(ord,kind,R,fn)=>{ if(ord>=lo&&ord<hi) L.push([ord,kind,R,fn]); };
+  for(const R of REG_ALWAYS[slot]||[]) add(regOrd(R,"always."+slot),0,R,(...a)=>R.always[slot].call(R,st,...a));
+  if(!off) for(const [o,,R] of regOwned(st)) if(typeof R[slot]==="function") add(regOrd(R,slot),1,R,(...a)=>R[slot].call(R,st,o,...a));
+  // Pacification Equipment placed on st: its record's applied slots, for the wearer (the placer, when known, as the third argument)
+  if(!off&&REG_APPLIED[slot]) for(const [r,R,by] of wornList(st)) if(R.applied&&typeof R.applied[slot]==="function") add(regOrd(R,"applied."+slot),3,R,(...a)=>R.applied[slot].call(R,st,r,by,...a));
+  if(!off&&REG_AURA[slot]&&TABS.includes(st)&&auto("regAuras")) for(const T of TABS){ if(T===st) continue; for(const [o,,R] of regOwned(T)) if(R.aura&&typeof R.aura[slot]==="function") add(regOrd(R,"aura."+slot),2,R,(...a)=>R.aura[slot].call(R,T,o,st,...a)); }
+  const before=REG_BEFORE.has(slot); return L.map((c,i)=>c.concat(i)).sort((a,b)=>(before?b[0]-a[0]:a[0]-b[0])||a[1]-b[1]||a[4]-b[4]); }
+function regRun(c,slot,args){ const run=()=>regSafe(c[2],slot,()=>c[3](...args)); if(auto("regPrompts")) return run();
+  const L=TABS.includes(ST)?TABS:TABS.concat([ST]), was=L.map(t=>new Set(t.prompts||[])); const v=run();
+  L.forEach((t,i)=>{ const P=t.prompts||[], nu=P.filter(p=>!was[i].has(p)); if(!nu.length) return; t.prompts=P.filter(p=>was[i].has(p));
+    nu.forEach(p=>(t.log=t.log||[]).unshift({title:"Not asked: "+p.title,body:(p.text||"")+" (Trait pop-up questions are off in Automation)",turn:t.cur.turn,t:Date.now()})); });
+  return v; }
+// every answer (empty ones dropped) · the first answer · a value passed through every call (undefined keeps it)
+function regFire(slot,st,...args){ const out=[]; for(const c of regCalls(slot,st)){ const v=regRun(c,slot,args); if(v!==undefined&&v!==null&&v!=="") out.push(v); } return out; }
+function regFirst(slot,st,...args){ for(const c of regCalls(slot,st)){ const v=regRun(c,slot,args); if(v) return v; } return null; }
+function regReduce(slot,st,value,...args){ for(const c of regCalls(slot,st)){ const v=regRun(c,slot,[value,...args]); if(v!==undefined) value=v; } return value; }
+const regText=L=>L.filter(x=>typeof x==="string").map(x=>x.startsWith(" · ")?x:" · "+x).join("");
+// a roll sent from A at t: A's send and t's targeted calls, merged by order (lv "@in" / "@out")
+function regSendFire(A,t,P,info,lv){ const calls=regCalls("send"+lv,A).map(c=>[c,[P,t,info],"send"]).concat(regCalls("targeted"+lv,t).map(c=>[c,[P,A,info],"targeted"])).map((x,j)=>x.concat(j)).sort((a,b)=>a[0][0]-b[0][0]||a[0][1]-b[0][1]||a[3]-b[3]);
+  calls.forEach(([c,args,slot])=>regRun(c,slot,args)); }
+const regJoin=(r,L)=>{ const t=L.filter(x=>typeof x==="string"); return t.length?[r].concat(t).filter(Boolean).join(" · "):r; };
+// rules: switches an entry turns on in the shared formulas (rec.rules = {multiArmed: 1}): the value of the first entry the
+// character has (Characteristics and Traits, the same entries hasName sees), else undefined
+function regRule(st,k){ if(!REG_LIVE||!st||!st.chars) return undefined; const v=n=>{ const R=REGS[n]; return R&&R.rules?R.rules[k]:undefined; }; let x;
+  for(const L of [st.chars,st.traits]) for(const o of L||[]){ if(o.on===false||o.manual||!BYKEY[o.key]) continue; x=v(BYKEY[o.key].n); if(x!==undefined) return x; }
+  for(const [k2] of grantedTraits(st)){ x=v(BYKEY[k2].n); if(x!==undefined) return x; }
+  for(const k2 of itemGrantedKeys(st)){ if(!BYKEY[k2]) continue; x=v(BYKEY[k2].n); if(x!==undefined) return x; }
+  for(const o of st.items||[]){ if(!itemActive(o)||o.manual) continue; x=v(BYKEY[o.key].n); if(x!==undefined) return x; }
+  return undefined; }
+// boost rules: what a boost changes in the shared code (rec.boostRules = {hornDouble: 1}, or a function (st) → true when the
+// boost also needs something else): the boost source (Holy, Demonic …) of the first entry the character has whose boost is
+// on, else ""
+function regBoost(st,k){ if(!REG_LIVE||!st||!st.chars) return ""; const seen=new Set();
+  const one=n=>{ if(seen.has(n)) return ""; seen.add(n); const R=REGS[n]; const v=R&&R.boostRules&&R.boostRules[k]; if(!v||(typeof v==="function"&&!v(st))) return ""; return boosted(st,n)||""; }; let x;
+  for(const L of [st.chars,st.traits]) for(const o of L||[]){ if(o.on===false||o.manual||!BYKEY[o.key]) continue; x=one(BYKEY[o.key].n); if(x) return x; }
+  for(const [k2] of grantedTraits(st)){ x=one(BYKEY[k2].n); if(x) return x; }
+  for(const k2 of itemGrantedKeys(st)){ if(!BYKEY[k2]) continue; x=one(BYKEY[k2].n); if(x) return x; }
+  for(const o of st.items||[]){ if(!itemActive(o)||o.manual) continue; x=one(BYKEY[o.key].n); if(x) return x; }
+  return ""; }
+// for the console: what one record defines
+function regInfo(n){ const R=REGS[n]; return R?Object.keys(R).filter(k=>!["name","order"].includes(k)):null; }
+
+// ======================= SERVICES THE REST OF THE CODE CALLS =======================
+function tierGate(st,e,o){ const R=REG_N&&REGS[e.n]; return !!(R&&typeof R.tierGate==="function"&&regSafe(R,"tierGate",()=>R.tierGate(st,o))); }
+function tempMods(st,t){ return REG_N?regReduce("tempMods",st,t.mods,t):t.mods; }
+function greedX(st,o){ return REG_N?regReduce("itemWeightX",st,1,o):1; }
+function noSacrifice(st){ return !!regFirst("noSacrifice",st); }
+function elemDmgX(st,imb){ let x=1; const t=[]; regFire("damageX",st,imb).forEach(v=>{ if(v&&v.x!=null){ x*=v.x; if(v.txt) t.push(v.txt); } }); return {x,txt:t.join(" · ")}; }
+function posChanged(st,voluntary){ regFire("moved",st,voluntary); }
+function peAddHook(r,by,init){ if(by) regFire("peApplied",by,r,init); }
+// Worn Pacification Equipment on st: [piece, record, placer] for each placed piece that still works, then each one st wears
+// themselves (an equipped Wearable / Insertable piece; placer null). "By hand" skips a piece.
+function wornList(st){ const out=[];
+  for(const r of st.peApplied||[]){ if(r.dis||r.manual||(r.odMax&&!(r.od>0))) continue; const e=BYKEY[r.key], R=e&&REGS[e.n]; if(R) out.push([r,R,(r.by&&tabOf(r.by))||null]); }
+  for(const o of st.items||[]){ if(!itemActive(o)||o.manual) continue; const e=BYKEY[o.key]; if(e.g!=="Pacification Equipment"||!peWorn(e)) continue; const R=REGS[e.n]; if(R) out.push([o,R,null]); }
+  return out; }
+// a worn rule (record `worn: {noOral: 1}` or worn(piece) → {…}): the first worn piece that sets it
+function wornRule(st,k){ for(const [r,R] of wornList(st)){ const w=typeof R.worn==="function"?R.worn(r):R.worn; if(w&&w[k]) return R.name; } return ""; }
+// a placed piece's own event (placed / removed / escapeFail), and its Roll Strength (doubled while locked with a Special Key)
+function peEvent(st,r,ev){ if(!r||r.manual) return ""; const e=BYKEY[r.key], R=e&&REGS[e.n]; const f=R&&R.applied&&R.applied[ev]; return typeof f==="function"?regSafe(R,ev,()=>f.call(R,st,r,(r.by&&tabOf(r.by))||null))||"":""; }
+function peStr(r){ const e=BYKEY[r.key], R=e&&REGS[e.n]; return (R&&typeof R.peStr==="function"?R.peStr(r):(r.str|0))*(r.locked?2:1); }
+// Semen entering t (hole) from A (actions.js, trackers.js): semenGuard on t, then t's semen and A's cum calls, the Blessing & Curse
+// layer first; ejaculating (forced or willing): ejac
+function bcSemen(t,hole,A){ if(!REG_N) return ""; const guard=!!regFirst("semenGuard",t,hole,A), out=[];
+  ["@in","@out"].forEach(lv=>{ out.push(...regFire("semen"+lv,t,hole,A,guard)); if(A) out.push(...regFire("cum"+lv,A,hole,t)); }); return regJoin("",out); }
+function bcEjac(st,forced){ return REG_N?regJoin("",regFire("ejac",st,forced)):""; }
+// immunities: a record's immune list, then its immuneTest
+function immuneTo(st,n){ if(!st||!n||!REG_N) return ""; const b=String(n).replace(/\s*\(.*\)$/,"").split(":")[0].trim();
+  for(const [,,R] of regOwned(st)) if(Array.isArray(R.immune)&&(R.immune.includes(n)||R.immune.includes(b))) return R.name;
+  // worn Pacification Equipment (Blindfold): wornImmune lists
+  for(const [,R] of wornList(st)) if(Array.isArray(R.wornImmune)&&(R.wornImmune.includes(n)||R.wornImmune.includes(b))) return R.name;
+  const e=E.find(x=>x.n===b&&x.b!=="Item"); for(const [o,,R] of regOwned(st)) if(typeof R.immuneTest==="function"&&regSafe(R,"immuneTest",()=>R.immuneTest(st,o,n,b,e))) return R.name;
+  return ""; }
+const immuneTxt=(st,n,src)=>tabName(st)+" is immune to "+n+" ("+src+")";
+function peBlock(e){ const src=immuneTo(ST,e.n); if(src){ log("Immune",immuneTxt(ST,e.n,src)); return true; } return false; }
+// effects other characters put on them (their own Stealth / Invisibility etc. are never blocked)
+const IMMUNE_FX=["Dazzled","Sneak Peek Distraction","Flasher","Gravity Well","Lifted","Knock Down","Bleed","Honeyed Words","Hypnagogic Tone","Hypnotic Suggestion","Help Me","Autosuggestion","Debilitating Roar"];
+// Perverse Sacrifice: a roll sent with evaHalf has its Evasion contest halved (encounter.js incDefend)
+function evaHalfOf(p,k,t){ return p&&p.evaHalf&&k==="EVA"?fl(t/2):t; }
+
+// ======================= HOOK POINTS =======================
+// Each wraps the current outermost version of the function.
+{ const em=encMods; encMods=function(st){ const L=em.apply(this,arguments); if(!REG_N) return L; const out=L.slice(); regFire("mods",st).forEach(a=>{ if(Array.isArray(a)) a.forEach(m=>{ if(Array.isArray(m)) out.push(m); }); }); return out; }; }
+{ const cp=compute; compute=function(st){ const C0=cp.apply(this,arguments); if(REG_N){ regFire("dice",st,C0.dice,C0); regFire("caps",st,C0); } return C0; }; }
+// commit: sync slots by order level (outer first), every character at a level, then that level's rec.commit()
+{ const cm=commit; commit=function(){ if(REG_N){ const lv=new Set(); Object.values(REGS).forEach(R=>{ if(R.sync) lv.add(regOrd(R,"sync")); if(R.always&&R.always.sync) lv.add(regOrd(R,"always.sync")); if(R.commit) lv.add(regOrd(R,"commit")); });
+    [...lv].sort((a,b)=>b-a).forEach(l=>{ TABS.slice().forEach(t=>regCalls("sync",t).filter(c=>c[0]===l).forEach(c=>regRun(c,"sync",[]))); Object.values(REGS).filter(R=>R.commit&&regOrd(R,"commit")===l).forEach(R=>regSafe(R,"commit",()=>R.commit())); }); }
+  return cm.apply(this,arguments); }; }
+{ const dc=doCombatRoll; doCombatRoll=function(){ if(!REG_N) return dc.apply(this,arguments); const R=ST.roll, prev=R.lastC; const T=rollTargets(), before=new Map(T.map(t=>[t,(t.incoming||[]).length]));
+  const b=regFirst("block",ST); if(b){ const [t,why]=Array.isArray(b)?b:["Blocked",b]; log("✕ "+t,why); commit(); return; }
+  regFire("preRoll",ST); const r=dc.apply(this,arguments);
+  if(R.lastC!==prev){ const sent=[]; T.forEach(t=>{ const L=t.incoming||[]; for(let i=before.get(t)||0;i<L.length;i++) if(L[i].fromId===TAB_ID(ST)) sent.push([t,L[i]]); }); regFire("afterRoll",ST,R.lastC,sent); }
+  else regFire("rollAborted",ST);
+  delete ST.cur.xDmg; return r; }; }   // xDmg: one-attack extra damage set before a roll (actions.js reads it)
+{ const fr=fxRaw; fxRaw=function(type,raw,dice){ let [r,n]=fr.apply(this,arguments); if(!REG_N) return [r,n]; n=n.slice();
+  for(const c of regCalls("raw",ST)){ const v=regRun(c,"raw",[r,dice,type]); if(Array.isArray(v)){ r=v[0]; if(v[1]) n.push(v[1]); } else if(typeof v==="number") r=v; } return [r,n]; }; }
+{ const ac=apCostOf; apCostOf=function(spell,ts){ const w=ac.apply(this,arguments); return REG_N?regReduce("apCost",ST,w,spell,ts):w; }; }
+{ const ma=manaAdj; manaAdj=function(c,spell){ const v=ma.apply(this,arguments); return REG_N?regReduce("manaCost",ST,v,c,spell):v; }; }
+// each new incoming roll: the sender's send and the target's targeted calls, by order
+{ const si=sendIncoming; sendIncoming=function(info){ if(!REG_N) return si.apply(this,arguments); const T=rollTargets(), before=new Map(T.map(t=>[t,(t.incoming||[]).length])); const out=si.apply(this,arguments); const A=ST;
+  T.forEach(t=>{ const L=t.incoming||[]; for(let i=before.get(t)||0;i<L.length;i++){ const P=L[i]; if(P.fromId!==TAB_ID(A)) continue;
+    regSendFire(A,t,P,info,"@out"); } }); return out; }; }
+{ const dc=defenseChain; defenseChain=function(p,tC,tst){ const L=dc.apply(this,arguments); return REG_N?regReduce("chain",tst,L,p):L; }; }
+{ const vp=vsPenalty; vsPenalty=function(){ const v=vp.apply(this,arguments); if(!REG_N||v===null) return v; const T=rollTargets(); return T.length===1?regReduce("targetPen",T[0],v,ST.roll):v; }; }
+{ const fd=fxDiceVs; fxDiceVs=function(key,dice){ let a=fd.apply(this,arguments); if(!REG_N) return a; const T=rollTargets(); const t=T.length===1?T[0]:null;
+  a=regReduce("diceVs",ST,a,key,t,dice); if(t) a=regReduce("diceAgainst",t,a,key,ST,dice); return a; }; }
+{ const ia=ENC_ACT.incAccept; ENC_ACT.incAccept=function(el){ const p=(ST.incoming||[]).find(x=>x.id===el.dataset.id); const self=this; const r=ia.apply(this,arguments); if(REG_N&&p) regFire("accepted",ST,p,id=>ia.call(self,{dataset:{id}})); return r; }; }
+{ const cl=curseLanded; curseLanded=function(p){ const r=cl.apply(this,arguments); const A=REG_N&&tabOf(p.fromId); if(A) regFire("curseInflicted",A,p,r); return r; }; }
+// effects: the records' effectIn, then immunities
+{ const ae=addEffect; addEffect=function(st,def){ if(REG_N){ def=regReduce("effectIn",st,def); if(!def) return null; }
+  const n=def&&def.name||""; const b=n.replace(/\s*\(.*\)$/,""); const src=(IMMUNE_FX.includes(b)||(def&&def.sus&&def.sus.by!==TAB_ID(st)))?immuneTo(st,b):"";
+  if(src){ (st.log=st.log||[]).unshift({title:"Immune",body:immuneTxt(st,b,src),turn:st.cur.turn,t:Date.now()}); return null; } return ae.call(this,st,def); }; }
+{ const as=addStatus; addStatus=function(n){ const src=immuneTo(ST,n); if(src){ log("Immune",immuneTxt(ST,n,src)); return; } return as.apply(this,arguments); }; }
+{ const ca=curseAct; curseAct=function(st,n){ const src=immuneTo(st,n); if(src) return n+": "+immuneTxt(st,n,src); return ca.apply(this,arguments); }; }
+// a Status Effect landed on st
+function statusHook(st,n){ if(REG_N) regFire("statusAdded",st,n); }
+// Positive Reinforcement (and any aura bonus named after an entry) doesn't reach someone immune to it
+{ const am=auraMods; auraMods=function(st){ const L=am(st); return REG_N?L.filter(m=>!(m[2]&&E.some(e=>e.n===m[2]&&e.b!=="Item")&&immuneTo(st,m[2]))):L; }; }
+{ const ds=doSensRoll; doSensRoll=function(extra,label){ if(!REG_N) return ds.apply(this,arguments); const R=ST.roll, prev=R.lastS; regFire("sensPre",ST,extra,label); const r=ds.apply(this,arguments); if(R.lastS!==prev) regFire("sensPost",ST,R.lastS,label); return r; }; }
+{ const sp=bcSensPost; bcSensPost=function(total,chart,label){ const r=sp.apply(this,arguments); return REG_N?regJoin(r,regFire("sensResult@out",ST,total,chart,label)):r; }; }
+// clothing hits: clothHitBefore can make SP not protect the piece; clothHit / clothHitBy afterwards
+{ const hc=hitCloth; hitCloth=function(c,part,amt){ if(!REG_N) return hc.apply(this,arguments); const A=typeof HIT_FROM!=="undefined"&&HIT_FROM&&tabOf(HIT_FROM.fromId); const b=c.parts[part]?effCd(c,part):0; let r;
+  if(regFirst("clothHitBefore",ST,c,part,amt)){ const k=ST.ui.hitDirect; ST.ui.hitDirect=true; try{ r=hc.apply(this,arguments); } finally{ ST.ui.hitDirect=k; } } else r=hc.apply(this,arguments);
+  regFire("clothHit",ST,c,part,b); if(A) regFire("clothHitBy",A,c,part); return r; }; }
+{ const ie=itemEPD; itemEPD=function(o){ const v=ie.apply(this,arguments); return REG_N?regReduce("itemEPD",ST,v,o):v; }; }
+
+// position changes: a costed move (voluntary) or any other change of group
+{ const mv=moveTo; moveTo=async function(st){ const g0=(groupOf(st)||{}).id, r0=TABS.map(t=>rangeBetween(st,t)).join(); const r=await mv.apply(this,arguments); if((groupOf(st)||{}).id!==g0||TABS.map(t=>rangeBetween(st,t)).join()!==r0){ posChanged(st,true); commit(); } return r; }; }
+{ const pi=placeIn; placeIn=function(st,gid){ const g0=(groupOf(st)||{}).id; const r=pi.apply(this,arguments); if(!BC_VOLUNTARY&&(groupOf(st)||{}).id!==g0) posChanged(st,false); return r; }; }
+// abilities with skipOnce(inputs): that use neither checks nor sets the once-per-turn mark
+{ const ua=useAbility; useAbility=function(n,inputs){ const A=ABIL[n]; if(!(A&&typeof A.skipOnce==="function"&&A.skipOnce(inputs||{}))) return ua.apply(this,arguments);
+  const U=ST.cur.abilUsed=ST.cur.abilUsed||{}, was=U[n]; delete U[n]; const r=ua.apply(this,arguments); if(was===undefined) delete U[n]; else U[n]=was; commit(); return r; }; }

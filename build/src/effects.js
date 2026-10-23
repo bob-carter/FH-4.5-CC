@@ -1,0 +1,119 @@
+// ======================= EFFECTS ENGINE =======================
+// One store for every temporary buff / debuff and every Sustained or lasting Spell: st.temps.
+// An effect: {id,name,src,mods,turns|null,next,note, dis:[rolls], dice:{set:size}, flags:{...}, tick:{heal,all}, stage,
+//             sus:{link,by,byName,spell,tier,cost}} — mods / dis / dice feed compute(); flags are read by the roll, damage and
+// turn hooks below. Sustained Spells are paid by their caster at the start of every turn (Base Mechanics) and end on the
+// listed cancel conditions; a cancelled Spell can't be recast for 2 turns. Status Effects (st.status) share the panel and timers.
+const FX_TIERS=["Minor","Moderate","Major","Monumental","Magnificent"];
+const tierIx=t=>Math.max(0,FX_TIERS.indexOf(t));
+const ROLLSETS={OFF:["ATT","GRA","LEW","CUR","VIO"],CORE:["ATT","GRA","LEW","CUR","VIO","EVA","ESC","STR"],PHYS:["ATT","GRA","LEW","VIO"]};
+const fxList=st=>st.temps||(st.temps=[]);
+const fxFlag=(st,f)=>fxList(st).find(t=>t.flags&&t.flags[f]);
+const fxNamed=(st,n)=>fxList(st).find(t=>t.name===n);
+function addEffect(st,def){
+  const e=Object.assign({id:uid(),name:"Effect",src:"",mods:{},turns:null},def);
+  if(fxFlag(st,"stillness")&&e.mods&&Object.values(e.mods).some(v=>+v<0)&&!e.sus) return null; // Stillness blocks new penalties
+  if(e.unique){ const old=fxNamed(st,e.name); if(old) fxEnd(st,old,"replaced"); }
+  fxList(st).push(e); return e; }
+function removeEffect(st,id){ st.temps=fxList(st).filter(t=>t.id!==id); }
+// timers: effects with a turn count tick down at End Turn; sustained ones last until cancelled
+function tickEffects(st,notes){ const tick=a=>a.filter(x=>{ if(x.next||x.turns==null) return true; x.turns--; if(x.turns<=0){ notes.push(x.name+" ended"); return false; } return true; });
+  st.temps=tick(fxList(st)); st.status=tick(st.status); }
+
+// ---- per-Spell definitions: (tier, ctx) → effect fields. ctx = {caster, target, ts, inputs}
+const PCT20=[20,40,60,80,95], HEALPCT=[5,10,15,20,25], EMPOWER=[8,16,24,32,40], HOLD=[20,40,60,80,100];
+const FX_DEFS={};
+
+// who a Neutral Spell lands on: Single → the chosen character (or the caster); AOE → the chosen Group; Omni → everyone
+function fxTargets(ts){ const R=ST.roll, tp=tsType(ts);
+  if(tp==="Omni") return TABS.slice();
+  if(tp==="AOE"){ encNormalize(); const g=ENC.groups.find(x=>x.id===R.vsGroup)||groupOf(ST); return g?g.members.map(tabOf).filter(Boolean):[ST]; }
+  const t=R.vs&&tabOf(R.vs); return [t||ST]; }
+const isSustained=ts=>/Sustained Spell/.test(ts.e.meta||"");
+function fxCooldown(st,name){ const c=(st.cur.fxCD||{})[name]; return c&&c>st.cur.turn?c-st.cur.turn:0; }
+// can this Spell be cast now? (cooldown after a cancel, one instance per caster)
+function fxCastBlock(ts){ if(!FX_DEFS[ts.name]&&!isSustained(ts)) return ""; const cd=fxCooldown(ST,ts.name); if(cd) return ts.name+" was cancelled: it can be cast again in "+cd+" turn"+(cd>1?"s":"");
+  if(isSustained(ts)&&(ST.cur.sustain||[]).filter(s=>s.name===ts.name).length>=(regRule(ST,"sustainTwice")&&sustainTwiceReady(ST)?2:1)) return ts.name+" is already being sustained (cancel it first)"; return ""; }
+function castFx(ts,cost){ const tier=tsTier(ts), def=FX_DEFS[ts.name], sus=isSustained(ts); if(!def&&!sus) return "";
+  const T=fxTargets(ts), link=uid(), out=[]; let anySus=false;
+  T.forEach(t=>{ const x={caster:ST,target:t,ts,apply:1,inputs:{roll:ST.roll.fxRoll,roll2:ST.roll.fxRoll2}};
+    const f=def?def(tier,x):{note:entrySummary(ts.e)};
+    const isSus=f.sustained!==false&&sus; if(isSus) anySus=true;
+    (f.cancels||[]).forEach(n=>{ const o=fxNamed(t,n); if(o) fxEnd(t,o,ts.name); });
+    const e=addEffect(t,Object.assign({name:ts.name,src:(t===ST?"":tabName(ST)+" · ")+tier+" "+tsType(ts)+(isSus?" · Sustained":"")},f,{sustained:undefined,cancels:undefined},isSus?{sus:{link,by:TAB_ID(ST),byName:tabName(ST),spell:ts.name,tier,cost}}:{}));
+    if(e&&e.flags&&e.flags.hibernate) hibernateApply(e);
+    if(e) out.push(tabName(t)); else out.push(tabName(t)+" (blocked by Stillness)"); });
+  if(anySus) (ST.cur.sustain=ST.cur.sustain||[]).push({link,name:ts.name,tier,cost,targets:T.map(TAB_ID)});
+  if(ts.name==="Highlight") TABS.forEach(t=>{ ["Invisibility","Stealth"].forEach(n=>{ const o=fxNamed(t,n); if(o) fxEnd(t,o,"Highlight"); }); });
+  return " · "+ts.name+" on "+out.join(", ")+(anySus?" (sustained: "+cost+" Mana at the start of each turn)":""); }
+// end one sustained Spell (link) or all of a caster's (link null); starts the 2-turn cooldown
+function sustainCancel(st,link,why){ const L=(st.cur.sustain||[]).filter(s=>!link||s.link===link); if(!L.length) return "";
+  L.forEach(s=>{ TABS.forEach(t=>{ t.temps=fxList(t).filter(e=>!(e.sus&&e.sus.link===s.link)); }); (st.cur.fxCD=st.cur.fxCD||{})[s.name]=st.cur.turn+2; });
+  st.cur.sustain=(st.cur.sustain||[]).filter(s=>!L.includes(s)); const txt=L.map(s=>s.name).join(", ")+" cancelled"+(why?" ("+why+")":"");
+  if(st===ST) log("Sustained Spell cancelled",txt); else st.log.unshift({title:"Sustained Spell cancelled",body:txt,turn:st.cur.turn,t:Date.now()}); return txt; }
+const sustainBreak=(st,why)=>auto("sustainBreak")&&(st.cur.sustain||[]).length?sustainCancel(st,null,why):"";
+
+// ---- start of the next turn (run from End Turn): upkeep, heals, Auto-Revive
+function fxTurnStart(st,notes){ const sC=st===ST?C:computeFor(st);
+  if(auto("sustainUpkeep")) for(const s of (st.cur.sustain||[]).slice()){ if(st.cur.mm>=s.cost){ st.cur.mm-=s.cost; notes.push(s.name+" sustained (−"+s.cost+" Mana)"); } else notes.push(sustainCancel(st,s.link,"not enough Mana")); }
+  for(const e of fxList(st).filter(e=>e.upkeepAP)){ if(st.cur.ap>=e.upkeepAP){ st.cur.ap-=e.upkeepAP; notes.push(e.name+" kept up (−"+e.upkeepAP+" AP)"); } else { removeEffect(st,e.id); notes.push(e.name+" ended (no AP)"); } }
+  if(!auto("fxTicks")) return;
+  for(const e of fxList(st)){
+    if(e.tick&&e.tick.heal&&!fxFlag(st,"noHeal")&&sC.hpOf("Main Body")>0){ if(e.tick.all){ sC.parts.forEach(p=>{ const mx=sC.maxOf(p.n); st.hp[p.n]=Math.min(mx*ovX(e,st),sC.hpOf(p.n)+Math.ceil(mx*e.tick.heal/100)); }); notes.push(e.name+": +"+e.tick.heal+"% HP to every body part"); }
+      else { const h=Math.ceil(sC.totalHPmax*e.tick.heal/100); st.hp["Main Body"]=Math.min(sC.maxOf("Main Body")*ovX(e,st),sC.hpOf("Main Body")+h); notes.push(e.name+": +"+h+" HP"); } }
+    if(e.flags&&e.flags.autoRevive&&sC.hpOf("Main Body")<=0){ const full=regRule(tabOf(e.sus&&e.sus.by)||st,"fullRevive"); sC.parts.forEach(p=>{ if(sC.hpOf(p.n)<=0) st.hp[p.n]=full?sC.maxOf(p.n):1; }); removeEffect(st,e.id); notes.push("Auto-Revive: revived"); } } }
+
+// ---- Hibernate stages: penalties grow with the stage; a Resistance Roll once per turn moves it
+function hibernateApply(e){ const s=e.stage|0, p=-2*s; e.mods={OFF:p,EVA:p,ESC:p,STR:p,RES:p}; if(s>=3) e.mods["SD/"]=2; if(s>=4) e.mods["PD/"]=2;
+  e.dis=s>=6?["ATT","GRA","LEW","CUR","VIO","EVA","ESC","STR"]:[]; if(s>=5) e.flags.twice=1; else delete e.flags.twice; e.note="Stage "+s+(s>=5?" · rolls made twice, lower kept":"")+(s>=6?" · only Resistance and Sensitivity":""); }
+function hibernateCheck(total){ const e=fxFlag(ST,"hibernate"); if(!e||e.checked===ST.cur.turn) return ""; e.checked=ST.cur.turn; const s0=e.stage|0; const up=e.sus&&regBoost(tabOf(e.sus.by),"hibernateHarder")?10:0;
+  if(total>=80+up){ if(s0<=1){ const by=e.sus&&tabOf(e.sus.by); if(by) sustainCancel(by,e.sus.link,"broke free"); else removeEffect(ST,e.id); return " · Hibernate broken"; } e.stage=s0-1; }
+  else if(total>=50+up){} else if(total>=21+up) e.stage=Math.min(6,s0+1); else e.stage=Math.min(6,s0+2);
+  { const cs=e.sus&&tabOf(e.sus.by); if(total<50+up&&cs&&fxFlag(cs,"spiral")) e.stage=Math.min(6,e.stage+1); }
+  hibernateApply(e); return " · Hibernate stage "+s0+" → "+e.stage; }
+// Overflowing Vitality: the caster's heals may go up to double Max HP
+function ovX(e,st){ const by=(e.sus&&tabOf(e.sus.by))||TABS.find(t=>tabName(t)===e.src)||st; return regRule(by,"vitalityX2")?2:1; }
+
+// ---- roll hooks (doCombatRoll)
+// before rolling: Marked / Invisibility on the target change the attacker's dice
+function fxDiceVs(key,dice){ if(!OFFR.includes(key)) return [dice,""]; const T=rollTargets(); if(T.length!==1) return [dice,""]; const t=T[0];
+  if(fxFlag(t,"marked")) return [100,"Marked target: d100"]; if((fxFlag(t,"invisible")||fxFlag(t,"stealth"))&&!fxFlag(t,"gleamed")&&!fxFlag(t,"glow")&&!(regRule(ST,"seesCursed")&&t.bc.some(o=>BYKEY[o.key]&&BYKEY[o.key].b==="Curse"&&!o.dis))) return [10,tabName(t)+" is unseen: d10"];
+  return [dice,""]; }
+// after rolling: Jinx / Lucky / Rigged / Fixed / Hibernate (roll twice) on the roller
+function fxRaw(type,raw,dice){ const notes=[]; const core=ROLLS.includes(type)||type.startsWith("SPELL")||type.startsWith("TSPELL");
+  if(!core&&fxFlag(ST,"rigged")){ raw=1; notes.push("Rigged: 1"); } if(!core&&fxFlag(ST,"fixed")){ raw=dice; notes.push("Fixed: max"); }
+  const h=fxFlag(ST,"twice"); if(h&&core){ const r2=rnd(dice); if(r2<raw){ notes.push("Hibernate: rolled twice ("+raw+", "+r2+"), lower kept"); raw=r2; } else notes.push("Hibernate: rolled twice ("+raw+", "+r2+"), lower kept"); }
+  return [raw,notes]; }
+function fxResult(raw,dice,total,cap){ let out=total, note="", jinxed=false; const j=fxFlag(ST,"jinx"), l=fxFlag(ST,"lucky");
+  if(j&&raw<=Math.ceil(dice*j.flags.jinx/100)){ out=1; jinxed=true; note="Jinx: automatic failure (bottom "+j.flags.jinx+"%)"; }
+  else if(l&&raw>dice-Math.ceil(dice*l.flags.lucky/100)){ out=cap; note="Lucky: automatic success (top "+l.flags.lucky+"%)"; }
+  if(jinxed){ ST.hp["Main Body"]=Math.max(0,C.hpOf("Main Body")-5); note+=" · 5 True Damage to the Main Body"; }
+  return [out,note]; }
+// offensive rolls end Invisibility / Stealth on the roller
+// end an effect early; a Sustained Spell is cancelled for everyone it affects (and its caster's upkeep and cooldown follow)
+function fxEnd(st,e,why){ const by=e.sus&&tabOf(e.sus.by); if(by) sustainCancel(by,e.sus.link,why); else removeEffect(st,e.id); }
+function fxOnAttack(){ if(fxFlag(ST,"unseen")) return ""; const L=fxList(ST).filter(e=>e.flags&&e.flags.endOnAttack); if(L.length&&regRule(ST,"lnw")) ST.cur.lnw={turn:ST.cur.turn,e:JSON.parse(JSON.stringify(Object.assign({},L[0],{id:undefined})))}; L.forEach(e=>fxEnd(ST,e,"attacked")); return L.length?" · "+L.map(e=>e.name).join(", ")+" ended":""; }
+// incoming hit on the active character: damage multipliers and HP floors
+function fxOnHit(part,d){ const msgs=[]; const x=fxFlag(ST,"dmgTakenX"); if(x&&d){ d*=x.flags.dmgTakenX; msgs.push(x.name+" ×"+x.flags.dmgTakenX); }
+  if(fxFlag(ST,"anyDmgZero")&&d>0){ d=C.hpOf(part); msgs.push("Ethereal: "+part+" to 0"); }
+  const cur=C.hpOf(part); let floor=0; if(part!=="Main Body"&&fxFlag(ST,"clot")) floor=1; if(part==="Main Body"&&fxFlag(ST,"noDefeat")) floor=1;
+  if(floor&&cur-d<floor){ d=Math.max(0,cur-floor); msgs.push((part==="Main Body"?"Fate Defiance":"Clot")+": stays at "+floor+" HP"); }
+  const st=fxList(ST).filter(e=>e.flags&&e.flags.endOnHit); st.forEach(e=>fxEnd(ST,e,"hit")); if(st.length) msgs.push(st.map(e=>e.name).join(", ")+" ended");
+  return [d,msgs.length?" ("+msgs.join("; ")+")":""]; }
+// Don't Feel A Thing: hold Sensitivity damage / Mana loss back; release it after 20 Sensitivity Rolls
+function fxNumb(mana,dmg){ const e=fxFlag(ST,"numb"); if(!e) return ""; e.deferred=e.deferred||{hp:0,mm:0}; e.deferred.hp+=dmg; e.deferred.mm+=mana; e.count=(e.count|0)+1;
+  if(e.count>=20){ const D=e.deferred; ST.cur.mm=Math.max(0,ST.cur.mm-D.mm); ST.hp["Main Body"]=Math.max(0,C.hpOf("Main Body")-D.hp); const by=e.sus&&tabOf(e.sus.by); if(by) sustainCancel(by,e.sus.link,"20 Sensitivity Rolls"); else removeEffect(ST,e.id); return "Don’t Feel A Thing ended: −"+D.mm+" Mana, −"+D.hp+" HP applied at once"; }
+  e.note="Sensitivity results give PP only ("+e.count+"/20 · held back: "+e.deferred.mm+" Mana, "+e.deferred.hp+" HP)"; return "numbed ("+e.count+"/20)"; }
+
+// ---- effects panel rows (Status & Temporary Effects card)
+function fxDetail(t){ const b=[]; if(t.mods&&Object.keys(t.mods).length) b.push(chipsFor(t.mods)); if(t.dice) b.push(Object.entries(t.dice).map(([k,v])=>`<span class="chip">${esc(k==="CORE"?"Offensive/EVA/ESC/STR":k)} d${v}</span>`).join(""));
+  if(t.dis&&t.dis.length) b.push(`<span class="chip neg">disabled: ${esc(t.dis.join(", "))}</span>`); if(t.tick&&t.tick.heal) b.push(`<span class="chip pos">+${t.tick.heal}% HP per turn</span>`);
+  if(t.note) b.push(`<div class="small">${esc(t.note)}</div>`); return b.join(""); }
+function fxDuration(t,i){ if(t.sus) return `<span class="small">sustained by <b>${esc(t.sus.byName)}</b><br><span class="tiny muted">${t.sus.cost} Mana per turn</span></span>`; return t.next?"next roll":t.turns==null?"until removed":num(`temps.${i}.turns`,t.turns,"s")+" turns"; }
+function fxButtons(t,i){ return t.sus?`<button class="sm danger" data-a="fxCancel" data-by="${esc(t.sus.by)}" data-link="${esc(t.sus.link)}" title="Cancel the Spell for everyone it affects">Cancel</button>`:`<button class="sm danger" data-a="rmTemp" data-i="${i}">✕</button>`; }
+function sustainingHTML(){ const L=ST.cur.sustain||[]; const cds=Object.entries(ST.cur.fxCD||{}).filter(([,v])=>v>ST.cur.turn);
+  if(!L.length&&!cds.length) return ""; return `<div class="small sustaining" style="margin-top:6px"><b>Sustaining:</b> ${L.map(s=>`<span class="chip">${esc(s.name)} · ${esc(s.tier)} · ${s.cost} Mana/turn · on ${esc(s.targets.map(id=>tabName(tabOf(id)||{id:{name:"?"}})).join(", "))} <button class="sm" data-a="fxCancel" data-by="${esc(TAB_ID(ST))}" data-link="${esc(s.link)}">Cancel</button></span>`).join(" ")||"nothing"}${cds.length?` <span class="tiny muted">· cooldown: ${cds.map(([n,v])=>esc(n)+" "+(v-ST.cur.turn)+"t").join(", ")}</span>`:""}</div>`; }
+
+const FX_ACT={
+  fxCancel(el){ const by=tabOf(el.dataset.by); if(by) sustainCancel(by,el.dataset.link,"cancelled"); commit(); }
+};
