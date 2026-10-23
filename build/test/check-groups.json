@@ -177,12 +177,17 @@
    "n": "Handicapped",
    "b": "Body",
    "g": "Form · Secondary",
-   "tier": "T1",
-   "effort": 7,
+   "tier": "T5",
+   "effort": 11,
    "data": [
     "t"
    ],
-   "slots": [],
+   "slots": [
+    "block",
+    "raw",
+    "moveCost"
+   ],
+   "file": "body.js",
    "refs": [
     "Serpentine Creature",
     "Right To Bear Legs",
@@ -581,13 +586,16 @@
    "n": "Super Mini",
    "b": "Body",
    "g": "Height · Secondary",
-   "tier": "T2",
-   "effort": 11,
+   "tier": "T5",
+   "effort": 14,
    "data": [
     "m",
     "fl"
    ],
    "slots": [
+    "immune",
+    "block",
+    "moveCost",
     "targetPen"
    ],
    "file": "body.js",
@@ -650,13 +658,18 @@
    "n": "Super Giant",
    "b": "Body",
    "g": "Height · Secondary",
-   "tier": "T1",
-   "effort": 12,
+   "tier": "T5",
+   "effort": 16,
    "data": [
     "m",
     "fl"
    ],
-   "slots": [],
+   "slots": [
+    "immune",
+    "rules",
+    "moveCost"
+   ],
+   "file": "body.js",
    "refs": [
     "Border Crossing",
     "Wondrous Wings",
@@ -2783,7 +2796,7 @@
    "n": "Lovely Teat",
    "b": "Body",
    "g": "Nipples · Main",
-   "tier": "no effect",
+   "tier": "T2",
    "effort": 0,
    "data": [],
    "slots": [],
@@ -4106,11 +4119,12 @@
    "n": "Mother Of A Thousand Young",
    "b": "Body",
    "g": "Womb · Secondary",
-   "tier": "T2",
-   "effort": 4,
+   "tier": "T5",
+   "effort": 5,
    "data": [],
    "slots": [
-    "rules"
+    "rules",
+    "sync"
    ],
    "file": "body.js",
    "refs": [
@@ -4889,9 +4903,10 @@
    "b": "Body",
    "g": "Balls · Secondary",
    "tier": "T3",
-   "effort": 4,
+   "effort": 5,
    "data": [],
    "slots": [
+    "rules",
     "ejacGift"
    ],
    "file": "body.js",
@@ -5026,14 +5041,17 @@
    "n": "Wondrous Wings",
    "b": "Body",
    "g": "Non-Human · Bestial",
-   "tier": "T2",
-   "effort": 6,
+   "tier": "T5",
+   "effort": 10,
    "data": [
     "c",
     "parts"
    ],
    "slots": [
-    "boostRules"
+    "boostRules",
+    "immuneTest",
+    "trapImmune",
+    "reaction"
    ],
    "file": "body.js",
    "refs": [
@@ -5152,12 +5170,15 @@
    "n": "Twitchy Antennae",
    "b": "Body",
    "g": "Non-Human · Bestial",
-   "tier": "T1",
-   "effort": 2,
+   "tier": "T4",
+   "effort": 3,
    "data": [
     "m"
    ],
-   "slots": [],
+   "slots": [
+    "reaction"
+   ],
+   "file": "body.js",
    "refs": [
     "Round"
    ],
@@ -5169,9 +5190,13 @@
    "b": "Body",
    "g": "Non-Human · Bestial",
    "tier": "T2",
-   "effort": 4,
+   "effort": 6,
    "data": [],
-   "slots": [],
+   "slots": [
+    "rules",
+    "immuneTest"
+   ],
+   "file": "body.js",
    "refs": [
     "Refined Automatonic Pacification Equipment (R.A.P.E)",
     "On Your Knees For Your Queen",
@@ -5260,9 +5285,12 @@
    "b": "Body",
    "g": "Non-Human · Bestial",
    "tier": "T2",
-   "effort": 3,
+   "effort": 4,
    "data": [],
-   "slots": [],
+   "slots": [
+    "rules"
+   ],
+   "file": "body.js",
    "refs": [
     "Shinobi No Jutsu",
     "Roller Skates",
@@ -5280,12 +5308,18 @@
    "n": "Fuzzy Fluff",
    "b": "Body",
    "g": "Non-Human · Bestial",
-   "tier": "T1",
-   "effort": 4,
+   "tier": "T5",
+   "effort": 10,
    "data": [
     "t"
    ],
-   "slots": [],
+   "slots": [
+    "struck",
+    "targetPen",
+    "mods",
+    "damaged"
+   ],
+   "file": "body.js",
    "refs": [
     "Plushy Plumage",
     "Slippery Slime",
@@ -5301,12 +5335,15 @@
    "n": "Shiny Scales",
    "b": "Body",
    "g": "Non-Human · Bestial",
-   "tier": "T1",
-   "effort": 4,
+   "tier": "T5",
+   "effort": 5,
    "data": [
     "t"
    ],
-   "slots": [],
+   "slots": [
+    "elemTaken"
+   ],
+   "file": "body.js",
    "refs": [
     "Plushy Plumage",
     "Slippery Slime",
@@ -5323,12 +5360,18 @@
    "n": "Plushy Plumage",
    "b": "Body",
    "g": "Non-Human · Bestial",
-   "tier": "T1",
-   "effort": 4,
+   "tier": "T5",
+   "effort": 9,
    "data": [
     "t"
    ],
-   "slots": [],
+   "slots": [
+    "targetPen",
+    "aura",
+    "damaged",
+    "immune"
+   ],
+   "file": "body.js",
    "refs": [
     "Slippery Slime",
     "Shiny Scales",
@@ -5415,13 +5458,14 @@
    "b": "Body",
    "g": "Non-Human · Fantastical",
    "tier": "T2",
-   "effort": 4,
+   "effort": 6,
    "data": [
     "v",
     "f"
    ],
    "slots": [
-    "rules"
+    "rules",
+    "targetPen"
    ],
    "file": "body.js",
    "refs": [
@@ -5503,12 +5547,13 @@
    "b": "Body",
    "g": "Non-Human · Fantastical",
    "tier": "T2",
-   "effort": 10,
+   "effort": 12,
    "data": [
     "v"
    ],
    "slots": [
-    "rules"
+    "rules",
+    "targetPen"
    ],
    "file": "body.js",
    "refs": [
@@ -5528,15 +5573,12 @@
    "n": "Headless",
    "b": "Body",
    "g": "Non-Human · Fantastical",
-   "tier": "T2",
-   "effort": 4,
+   "tier": "T1",
+   "effort": 3,
    "data": [
     "fl"
    ],
-   "slots": [
-    "immune"
-   ],
-   "file": "body.js",
+   "slots": [],
    "refs": [
     "High-Pitched Shriek",
     "Hypnotic Suggestion",
@@ -5580,13 +5622,16 @@
    "n": "Multi-Breasted",
    "b": "Body",
    "g": "Non-Human · Fantastical",
-   "tier": "T1",
-   "effort": 4,
+   "tier": "T2",
+   "effort": 5,
    "data": [
     "t",
     "v"
    ],
-   "slots": [],
+   "slots": [
+    "mods"
+   ],
+   "file": "body.js",
    "refs": [
     "Super Itty Bitty Tits",
     "Supercharged: Nipples",
@@ -5650,12 +5695,17 @@
    "n": "Rooted",
    "b": "Body",
    "g": "Non-Human · Fantastical",
-   "tier": "T1",
-   "effort": 2,
+   "tier": "T3",
+   "effort": 6,
    "data": [
     "c"
    ],
-   "slots": [],
+   "slots": [
+    "moveBlock",
+    "moveStop",
+    "battleEnd"
+   ],
+   "file": "body.js",
    "refs": [],
    "partial": null,
    "len": 400
@@ -5664,11 +5714,15 @@
    "n": "Extreme Stretchiness",
    "b": "Body",
    "g": "Non-Human · Fantastical",
-   "tier": "T2",
-   "effort": 8,
+   "tier": "T3",
+   "effort": 13,
    "data": [],
    "slots": [
-    "rules"
+    "rules",
+    "immune",
+    "elemTaken",
+    "damaged",
+    "rangeOK"
    ],
    "file": "body.js",
    "refs": [
@@ -5681,12 +5735,18 @@
    "n": "Amorphous Blob",
    "b": "Body",
    "g": "Non-Human · Fantastical",
-   "tier": "T1",
-   "effort": 18,
+   "tier": "T5",
+   "effort": 23,
    "data": [
     "t"
    ],
-   "slots": [],
+   "slots": [
+    "immuneTest",
+    "damaged",
+    "block",
+    "always"
+   ],
+   "file": "body.js",
    "refs": [
     "Energy Blast",
     "Sensitivity",
@@ -5763,10 +5823,12 @@
    "b": "Body",
    "g": "Non-Human · Fantastical",
    "tier": "T2",
-   "effort": 10,
+   "effort": 13,
    "data": [],
    "slots": [
-    "rules"
+    "rules",
+    "immune",
+    "immuneTest"
    ],
    "file": "body.js",
    "refs": [
@@ -5786,13 +5848,18 @@
    "n": "Undead",
    "b": "Body",
    "g": "Non-Human · Fantastical",
-   "tier": "T1",
-   "effort": 10,
+   "tier": "T5",
+   "effort": 14,
    "data": [
     "m",
     "cp"
    ],
-   "slots": [],
+   "slots": [
+    "immune",
+    "immuneTest",
+    "elemTaken"
+   ],
+   "file": "body.js",
    "refs": [
     "Metallic Frame",
     "Soothing Aura",
@@ -5842,7 +5909,7 @@
    "b": "Body",
    "g": "Non-Human · Fantastical",
    "tier": "T5",
-   "effort": 48,
+   "effort": 53,
    "data": [
     "k",
     "kAll"
@@ -5867,18 +5934,19 @@
     "Shinobi No Jutsu"
    ],
    "partial": null,
-   "len": 8561
+   "len": 9655
   },
   {
    "n": "Metallic Frame",
    "b": "Body",
    "g": "Non-Human · Fantastical",
    "tier": "T5",
-   "effort": 14,
+   "effort": 15,
    "data": [
     "m"
    ],
    "slots": [
+    "rules",
     "techPart"
    ],
    "file": "body.js",
@@ -5900,13 +5968,14 @@
    "b": "Body",
    "g": "Non-Human · Fantastical",
    "tier": "T5",
-   "effort": 32,
+   "effort": 33,
    "data": [
     "m",
     "t",
     "enemy"
    ],
    "slots": [
+    "rules",
     "advanced",
     "init",
     "flags",
@@ -6102,18 +6171,23 @@
    "b": "Body",
    "g": "Tentacle · Secondary",
    "tier": "T1",
-   "effort": 8,
+   "effort": 4,
    "data": [
     "v",
     "f"
    ],
    "slots": [],
    "refs": [
-    "Metallic Frame",
-    "Cybernetics"
+    "Early Sacrifice Exchange",
+    "Battle Dancer",
+    "Multi-Tailed",
+    "Beast Tongue",
+    "Multi-Armed",
+    "Exchange",
+    "Horny"
    ],
    "partial": null,
-   "len": 1894
+   "len": 879
   },
   {
    "n": "Tentacle Polymorphism",
@@ -6318,12 +6392,13 @@
    "n": "Girthy Tentacle",
    "b": "Body",
    "g": "Tentacle · Secondary",
-   "tier": "T2",
-   "effort": 2,
+   "tier": "T3",
+   "effort": 3,
    "data": [
     "m"
    ],
    "slots": [
+    "send",
     "boostRules"
    ],
    "file": "body.js",
@@ -6883,11 +6958,12 @@
    "b": "Soul",
    "g": "Idios Kosmos",
    "tier": "T2",
-   "effort": 9,
+   "effort": 10,
    "data": [
     "fl"
    ],
    "slots": [
+    "rules",
     "imbueCost"
    ],
    "file": "soul.js",
@@ -13587,7 +13663,7 @@
    "n": "Heal",
    "b": "Magic",
    "g": "Vitakinesis",
-   "tier": "no effect",
+   "tier": "T2",
    "effort": 3,
    "data": [],
    "slots": [],

@@ -14,6 +14,7 @@ REG("Apothecary",{
 });
 REG("Apparition",{
   order:5,
+  rules: {scentless:1},   // Nosey Snout can't smell them
   orders: {imbueCost:5.02},
   imbueCost(st,o,c){ return Math.min(c,1); }
 });

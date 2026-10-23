@@ -66,7 +66,7 @@ X("Barded",{AP:1,"ATT@TENT":10,"LEW@TENT":-10,"VIO@TENT":-10},{parts:TENT,d:"+10
 X("Twitchy",{AP:1,"EVA@TENT":10,"GRA@TENT":-10,"CUR@TENT":-10},{parts:TENT,d:"+10 Tentacle Evasion; −10 Tentacle Grapple & Curse."});
 X("Malicious",{AP:1,"CUR@TENT":10,"GRA@TENT":-10,"EVA@TENT":-10},{parts:TENT,d:"+10 Tentacle Curse; −10 Tentacle Grapple & Evasion."});
 G("Tentacle","Secondary",2); FROM("Lewd Focused");
-X("Multi-Tentacled",{},{v:["Extra tentacles",1,19],f:{AP:"V"},inc:"Multi-Tailed,Beast Tongue,Horny,Multi-Armed",note:"Opponents gain +4 Offensive per tentacle when targeting tentacles. Damage to tentacles also damages the Main Body."});
+X("Multi-Tentacled",{},{_from:"(Only One Can Be Chosen Per Character)",v:["Extra tentacles",1,19],f:{AP:"V"},inc:"Multi-Tailed,Beast Tongue,Horny,Multi-Armed",note:"Opponents gain +4 Offensive per tentacle when targeting tentacles. Damage to tentacles also damages the Main Body."});
 X("Tentacle Polymorphism",{});
 X("Tentacle Abomination",{},{enemy:1,t:[["Singular Type",{}],["Hydra Type",{}],["Internal Organ Type",{},{AP:"floor(HPMAIN/10)"}]]});
 X("Modification Tentacle",{},{inc:"Knotty Tentacle,Bumpy Tentacle,Girthy Tentacle,Slippery Tentacle,Egg Laying Tentacle"});

@@ -3,6 +3,18 @@
 REG("Aggressive",{
   apOnly: {label:"Tentacle",re:/^Tentacle$/,lost:apPartLost}
 });
+// Amorphous Blob (tiers = States: Solid, Semi-Solid, Liquid). Solid: immune to Physical Status Effects but Knock Down;
+// Semi-Solid: immune to all of them, Direct Physical Damage halved, Combat Spells ×2; Liquid: can't be targeted by Offensive
+// Rolls and can't act. Left as rule text: Stuck, Super Gelatinous Bound Roll Strength, Limited Transformation, Unusual
+// Penetration, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle.
+const PHYS_SE=["Bleed","Concussed","Broken","Severed","Knock Down"];
+const blobLiquid=t=>{ const o=recOf(t,"Amorphous Blob"); return !!o&&(o.tier|0)===2; };
+REG("Amorphous Blob",{ order:30,
+  immuneTest(st,o,n,b){ const k=o.tier|0; return k===1?PHYS_SE.includes(b):k===0?PHYS_SE.includes(b)&&b!=="Knock Down":false; },
+  damaged(st,o,r,p){ if((o.tier|0)!==1||!(r.d>0)||!p) return r; if(p.type==="SPELL"){ r.d*=2; r.txt=(r.txt||"")+"Semi-Solid: Spell damage ×2 · "; } else if(p.type==="ATT"){ r.d=fl(r.d/2); r.txt=(r.txt||"")+"Semi-Solid: Physical Damage halved · "; } return r; },
+  block(st,o){ if((o.tier|0)===2) return ["Liquid","A Puddle can't make Actions"]; },
+  always: {block(st){ const t=st.roll.type||""; if(!OFFR.includes(t)&&!t.startsWith("SPELL:")&&!t.startsWith("TSPELL:")) return; const L=rollTargets().find(x=>x!==st&&blobLiquid(x)); if(L) return ["Liquid",tabName(L)+" is a Puddle: immune to Offensive Rolls"]; }}
+});
 REG("Animal Ears",{
   order:5,
   boostRules: {secondEvasion:1},
@@ -35,8 +47,11 @@ const CLIT_ERECT=s=>{ const c=s.chars.find(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[
 function awakenStart(st,z){ const n=z==="N"?"Awakened Power: Nipples":"Awakened Power: Clit"; const o=recOf(st,n); if(!o||!st.cur.inBattle) return; st.cur.awaken=st.cur.awaken||{}; if(st.cur.awaken[z]) return;
   if((st.cur.pp|0)<(z==="N"?NIP_ERECT(st):CLIT_ERECT(st))) return; st.cur.awaken[z]=st.cur.turn; awakenSync(st); log(n,"Awakened for 3 turns, then Backlash for 3"); }
 function awakenSync(st){ [["N","Awakened Power: Nipples"],["CT","Awakened Power: Clit"]].forEach(([z,n])=>{ const o=recOf(st,n); if(!o) return; const t0=(st.cur.awaken||{})[z]; const age=t0==null?-1:st.cur.turn-t0; setCond(o,"Awakened",age>=0&&age<3); setCond(o,"Backlash",age>=3&&age<6); }); }
-REG("Avatar",{
-  rules: {avatar:1}
+REG("Avatar",{ order:30,
+  rules: {avatar:1,scentless:1},
+  immune: ["Bleed","Concussed","Broken","Severed","Knock Down","Mana Void","Hibernate","Lewd Healing","Breath Play","Aphrodisiac Breath","Aphrodisiac Fluid","Aphrodisiac Cum","Invigorating Cum"],
+  // and every Hemokinesis Trait, Consumable, Ointment, Apothecary Concoction and effect from Milk
+  immuneTest(st,o,n,b,e){ const it=E.find(x=>x.b==="Item"&&x.n===b); return !!(e&&e.g==="Hemokinesis")||!!(it&&(it.s==="Consumable"||it.s==="Ointments"))||/Concoction|Milk/.test(b); }
 });
 REG("Awakened Power: Clit",{
   order:30,
@@ -312,8 +327,14 @@ function symbolUse(n,i){ const pp=fl(Math.min(+i.n||0,ST.cur.pp)/20)*20, v=pp/20
 function symbolBacklash(st,turns){ const had=fxList(st).filter(e=>e.flags&&e.flags.symbol); st.temps=fxList(st).filter(e=>!(e.flags&&e.flags.symbol)); st.cur.symPP=0;
   st.temps=st.temps.filter(e=>e.name!=="Symbol backlash"); st.temps.push({id:uid(),name:"Symbol backlash",src:had[0]?had[0].name:"Symbol",dice:{ATT:10,EVA:10,GRA:10,ESC:10,STR:10},turns,note:"The converted Mana went berserk: Attack, Evasion, Grapple, Escape and Struggle use d10"});
   return "Symbol backlash: bonuses lost"+(had.length?"":" (none were active)")+", d10 for "+turns+" turn"+(turns>1?"s":""); }
-REG("Extreme Stretchiness",{
-  rules: {boundEvaFree:1}
+// Extreme Stretchiness: Direct Physical Damage without an Elemental imbue does nothing; Incendium / Glacialis ×2; Physical
+// actions reach Far characters
+REG("Extreme Stretchiness",{ order:30,
+  rules: {boundEvaFree:1},
+  immune: ["Bleed","Broken","Concussed","Severed","Knock Down"],
+  elemTaken(st,o,el){ if(el==="Incendium"||el==="Glacialis") return {x:2,txt:"Extreme Stretchiness: "+el+" ×2"}; },
+  damaged(st,o,r,p){ if(r.d>0&&p&&p.type==="ATT"&&!(p.imbue&&p.imbue.length)){ r.txt=(r.txt||"")+"Extreme Stretchiness: Physical Damage shrugged off · "; r.d=0; } return r; },
+  rangeOK(st,o,key){ return OFFR.includes(key)&&!rollTargets().some(t=>rangeBetween(st,t)==="Distant"); }
 });
 REG("Femininity Symbol",{
   order:30,
@@ -379,7 +400,10 @@ REG("Girthy",{
   order:30,
   send(st,o,P,t,info){ cockOppSen(st,P,t,info,OPP_SEN_GIRTHY[o.tier|0]||4); }
 });
-REG("Girthy Tentacle",{
+// Girthy Tentacle: a successful Tentacle Violate at Stage 2+ gives the opponent +20 to their Sensitivity Roll (same Stage reading
+// as Girthy: the hole is already penetrated when the roll is sent)
+REG("Girthy Tentacle",{ order:30,
+  send(st,o,P,t){ if(P.type!=="VIO"||!/Tentacle/.test(st.roll.part||"")||!t) return; const h=holeFor(P.zone); if(!h||(t.pen[h]|0)<1) return; P.sensBonus=(P.sensBonus|0)+20; P.label+=" (+20 opponent Sensitivity: Girthy Tentacle)"; },
   boostRules: {girthyInterrupt:1}
 });
 // Gritted Defiance: a Violate that breaks past the Lips (lands at Stage 1) goes straight to Stage 5
@@ -398,6 +422,67 @@ REG("Grower, Not A Shower",{
 REG("Gut Smasher",{
   reaction: {when:p=>p.type==="VIO"&&p.zone==="CK",roll:"VIO",label:"Gut Smasher (Violate challenge)",win:p=>{ const A=tabOf(p.fromId); return A?hitTab(A,"Main Body",C.stats.BPD):""; },lose:"double PP"}
 });
+// Handicapped (tiers: Missing Arm, Missing Arms, Missing Leg, Missing Legs): no arms → no Offensive Rolls or Spells; a
+// missing leg doubles the AP for moving while Grounded and halves rolls made with a Leg; both legs disable them
+const grounded=st=>!st.status.some(s=>s.name==="Airborne");
+REG("Handicapped",{ order:30,
+  block(st,o){ const t=st.roll.type||"", k=o.tier|0;
+    if(k===1&&(OFFR.includes(t)||t.startsWith("SPELL:")||t.startsWith("TSPELL:"))) return ["Missing both Arms","No Offensive Rolls or Spells"];
+    if(k===3&&/Leg/.test(st.roll.part||"")) return ["Missing both Legs","Rolls with Legs are disabled"]; },
+  raw(st,o,r){ if((o.tier|0)===2&&/Leg/.test(st.roll.part||"")) return [fl(r/2),"Missing Leg: halved"]; },
+  moveCost(st,o,c){ return (o.tier|0)>=2&&grounded(st)?c*2:c; }
+});
+// The Bestial coats (Fuzzy Fluff, Shiny Scales, Plushy Plumage, Slippery Slime): how much of an Elemental imbue reaches them.
+// base = the coat's own effect, t = per chosen effect (tier, and the second effect a boost allows); 0 = immunity;
+// d: damage only (not the Corrupted effects)
+const COATS={
+  "Fuzzy Fluff":{base:{Glacialis:.5,Incendium:2},t:[{Glacialis:0},{Malignus:.5},{Nympha:.5},{Fulgur:.5},{}]},
+  "Shiny Scales":{base:{Incendium:.5,Glacialis:2},t:[{Incendium:0},{Sacratus:.5,d:1},{Nympha:.5},{},{}]},
+  "Plushy Plumage":{base:{Ventus:.5,Terra:2},t:[{Ventus:0},{Glacialis:.5},{Nympha:.5},{},{}]},
+  "Slippery Slime":{base:{Nympha:.5},dmgOnly:{Sacratus:2},t:[{Nympha:0},{Terra:.5,d:1},{Ventus:.5},{},{}]}};
+const coatTiers=(st,o)=>{ const e=BYKEY[o.key], L=[o.tier|0]; const t2=secondTier(st,e,o); if(t2) L.push(e.t.indexOf(t2)); return L; };
+const coatHas=(st,o,i)=>coatTiers(st,o).includes(i);
+function coatTaken(name){ return function(st,o,el){ const C0=COATS[name]; let x=1, d=false;
+  const f=(m,dm)=>{ if(m&&m[el]!=null){ x*=m[el]; if(dm||m.d) d=true; } }; f(C0.base); f(C0.dmgOnly,true); coatTiers(st,o).forEach(i=>f(C0.t[i]));
+  if(x===1) return; return {x,dmgOnly:d&&x!==0,txt:name+": "+el+(x===0?" immune":" ×"+x)}; }; }
+REG("Fuzzy Fluff",{ order:30, elemTaken:coatTaken("Fuzzy Fluff"),
+  // Spines: 5 Extra Physical Damage to whoever lands an Attack or Grapple on them
+  struck(st,o,A,p){ if(!A||A===st||!coatHas(st,o,4)||!["ATT","GRA"].includes(p.type)) return; trueHit(A,"Main Body",5,"Spines ("+tabName(st)+")"); return "Spines: "+tabName(A)+" takes 5 damage"; } });
+// Legless: moving costs double AP unless Airborne (Levitation counts through Airborne)
+REG("Legless",{ order:30, moveCost(st,o,c){ return grounded(st)?c*2:c; } });
+// Rooted: once Entrenched (its toggle), nobody can move them, themselves included
+const rootedIn=o=>!!(o.c||{})["Entrenched (EVA dice d10)"];
+// Multi-Tentacled: +4 Offensive per Tentacle for whoever targets one; a Tentacle at 0 HP takes away its AP; damage to a
+// Tentacle also hits the Main Body
+const tentDown=st=>Object.keys(st.hp||{}).filter(n=>/^Tentacle( \d+)?$/.test(n)&&st.hp[n]<=0).length;
+REG("Multi-Tentacled",{ order:30,
+  targetPen(st,o,v,Rl){ const sr=curSR(), part=sr&&sr.part||Rl.vsPart||""; return /Tentacle/.test(part)?v+4*((o.v|0)+1):v; },
+  mods(st,o){ const n=tentDown(st); if(n) return [["AP",-n,"Multi-Tentacled: Tentacles at 0 HP"]]; },
+  damaged(st,o,r,p,part){ if(!(r.d>0)||!/^Tentacle/.test(part||"")) return r; const mb=computeFor(st).hpOf("Main Body"); st.hp["Main Body"]=Math.max(0,mb-r.d); r.txt=(r.txt||"")+"Main Body −"+r.d+" as well (Multi-Tentacled) · "; return r; }
+});
+// Nosey Snout: smells the unseen (rule seesHidden: no d10 against Invisible / Stealth targets, except scentless ones) and
+// isn't affected by the hiding / blinding effects below. Left as rule text: its weaknesses to scents (Oils, Pheromones …)
+REG("Nosey Snout",{
+  rules: {seesHidden:1},
+  immuneTest(st,o,n,b){ return /^(Shinobi No Jutsu: Flashbang|Void|False Doll|Doppelganger|Invisib|Stealth|Stalker Tentacle|Flasher|Bael|Blindfold)/.test(n); }
+});
+// Padded Paws: hidden (Stealth / Invisibility) they can't be targeted and their attacks can't be dodged, like Extra Quiet
+REG("Padded Paws",{
+  rules: {extraQuiet:1}
+});
+REG("Rooted",{ order:30,
+  moveBlock(st,o){ if(rootedIn(o)) return "Rooted: Entrenched until the end of the battle"; },
+  moveStop(st,o){ if(rootedIn(o)) return tabName(st)+" is Entrenched (Rooted): can't move until the end of the battle."; },
+  battleEnd(st,o){ if(o.c) delete o.c["Entrenched (EVA dice d10)"]; }
+});
+REG("Shiny Scales",{ order:30, elemTaken:coatTaken("Shiny Scales") });
+REG("Plushy Plumage",{ order:30, elemTaken:coatTaken("Plushy Plumage"),
+  // Vibrant: Offensive Rolls against them +10, against their Near allies −10
+  targetPen(st,o,v){ return coatHas(st,o,3)?v+10:v; },
+  aura: {targetPen(owner,o,st,v){ if(!coatHas(owner,o,3)||!isAlly(owner,st)||rangeBetween(owner,st)!=="Near") return; return v-10; }} });
+REG("Slippery Slime",{ order:30, elemTaken:coatTaken("Slippery Slime"),
+  // Thick Coating: Direct Damage depletes SP first
+  damaged(st,o,r){ if(!coatHas(st,o,4)||!(r.d>0)||!(st.cur.sp>0)) return r; const a=Math.min(st.cur.sp|0,r.d); st.cur.sp-=a; r.d-=a; r.txt=(r.txt||"")+"Thick Coating: "+a+" absorbed by SP · "; return r; } });
 REG("Headless",{
   order:30,
   immune:["High-Pitched Shriek","Debilitating Roar","Hypnotic Suggestion","Honeyed Words","Hypnagogic Tone","Help Me","Autosuggestion","Command","Task","Triggered"]
@@ -435,12 +520,13 @@ REG("Intimidation",{
 });
 REG("Invigorating Cum",{
   order:5,
+  rules: {extraRefractory:1},   // Refractory Period +1 turn (actions.js refractoryTurns)
   // whoever they're penetrating restores HP and Mana when they ejaculate
   ejacGift(st,o,forced,manaLost){ const out=[]; const x=st.id.type==="Enemy"?(INVIG_CAT[st.enemy.cat]||2):(st.lvl.level|0)||1;
     TABS.forEach(t=>{ if(t===st) return; Object.entries(t.penBy||{}).forEach(([hole,b])=>{ if(!b||b.by!==TAB_ID(st)) return; const tC=computeFor(t);
       const [mm,hp]=forced?[manaLost,manaLost]:(INVIG_HOLE[hole]||[10,2]).map(v=>v*x);
       t.hp["Main Body"]=Math.min(tC.maxOf("Main Body"),tC.hpOf("Main Body")+hp); t.cur.mm=Math.min(tC.stats.MM,t.cur.mm+mm); out.push(tabName(t)+" +"+hp+" HP, +"+mm+" Mana"); }); });
-    if(out.length) st.ejac.refractory=(st.ejac.refractory|0)+1; return out.join(" · "); }
+    return out.join(" · "); }
 });
 REG("Kegel Expert",{
   reaction: {when:p=>p.type==="VIO"&&p.zone==="P",roll:"VIO",label:"Kegel (Violate challenge)",win:p=>{ const A=tabOf(p.fromId); return A?hitTab(A,penetrator(p),C.stats.BPD):""; },lose:"the two Sensitivity Rolls from failing give double PP"}
@@ -508,6 +594,7 @@ REG("Maternal Symbol",{
 });
 REG("Metallic Frame",{
   order:20,
+  rules: {scentless:1},   // Nosey Snout can't smell them
   // viruses hit the Main Body
   techPart(){ return "Main Body"; }
 });
@@ -520,17 +607,29 @@ REG("Milker Tentacle",{
 REG("Modification Tentacle",{
   special: {roll:"LEW",land:p=>{ const A=tabOf(p.fromId); return "Modification Tentacle: apply the permanent change for the targeted body part (rule table)"+(A&&boosted(A,"Modification Tentacle")?" (all effects doubled: Singular Type)":""); }}
 });
-REG("Mother Of A Thousand Young",{
-  rules: {pregnancyFlip:1}
+// Mother Of A Thousand Young: rolls how many babies on Impregnation (Tiredness after birth × babies, engine.js)
+REG("Mother Of A Thousand Young",{ order:30,
+  rules: {pregnancyFlip:1},
+  sync(st){ const P=st.preg; if(!P.stage){ delete P.babies; return; } if(P.babies) return; const r=rnd(100); P.babies=r>50?1:r>20?2:r>5?3:4; (st.log=st.log||[]).unshift({title:"Mother Of A Thousand Young",body:"d100 = "+r+": "+P.babies+" "+(P.babies>1?"babies":"baby"),turn:st.cur.turn,t:Date.now()}); }
 });
 REG("Motionless Casting",{
   ability: {once:"turn",use:()=>{ ST.cur.motionless=1; delete ST.cur.incant; return "Next Spell this turn: 0 AP, ×3 Mana"; }}
 });
-REG("Multi-Armed",{
-  rules: {multiArmed:1}
+REG("Multi-Armed",{ order:5,
+  rules: {multiArmed:1},
+  // easier to hit: +5 Offensive per extra arm for whoever targets them (max +30)
+  targetPen(st,o,v){ return v+5*Math.min(6,o.v|0); }
 });
-REG("Multi-Headed",{
-  rules: {multiHeaded:1}
+REG("Multi-Headed",{ order:5,
+  rules: {multiHeaded:1},
+  // +10 Attack per extra head when targeting any of their Heads
+  targetPen(st,o,v,Rl){ const sr=curSR(), part=sr&&sr.part||Rl.vsPart||""; return /Head/.test(part)&&Rl.type==="ATT"?v+10*(o.v|0):v; }
+});
+// Multi-Breasted: MR bonus by the Main Nipples, × the same factor as the MM bonus (×2 per extra pair), ×3 with Supercharged: Nipples
+const MB_NIP={"Inverted":2,"Pancake":4,"Teensy Nub":6,"Lovely Teat":8,"Suckable Gumballs":10,"Protruding Gumballs":12,"Massive Gumballs":14};
+REG("Multi-Breasted",{ order:5,
+  mods(st,o){ const n=st.chars.find(x=>x.on!==false&&BYKEY[x.key]&&BYKEY[x.key].g==="Nipples"&&BYKEY[x.key].s==="Main"); const b=n&&MB_NIP[BYKEY[n.key].n]; if(!b) return;
+    return [["MR",b*2*(o.v|0)*(hasName(st,"Supercharged: Nipples")?3:1),"Multi-Breasted (Main Nipples)"]]; }
 });
 REG("Multi-Legged",{
   rules: {multiLegged:1}
@@ -631,6 +730,7 @@ REG("Reckless Desire",{ order:30,
   send(st,o,P){ if((P.type==="LEW"||P.type==="VIO")&&P.using==="Pussy") P.sexDmgX=(P.sexDmgX||1)*2; }
 });
 REG("Refined Automatonic Pacification Equipment (R.A.P.E)",{
+  rules: {scentless:1},   // Nosey Snout can't smell them
   advanced: {
   init(o,e){ o.adv.power=""; o.adv.move="Legs"; o.adv.form="Creature"; o.adv.integ=[]; },
   flags(o,e,f){ const A=advOf(o,e); if((RAPE_MOVE[A.move]||[])[2]) f.noLegs=1;
@@ -762,8 +862,17 @@ REG("Stubborn Teats",{
   // forced Lactation: Struggle 50+ (+10 per earlier success) resists it; failing doubles it
   lactResist(st){ const need=50+10*(st.cur.teats|0); if(rollCheck(st,"STR",need,"Stubborn Teats")){ st.cur.teats=(st.cur.teats|0)+1; return true; } st.cur.lactX=2; return false; }
 });
+// Super Giant: can't grow further; moving costs 2 AP less (read like Jetpack's "+2 AP"); no Distant penalty against them
+REG("Super Giant",{ order:5,
+  immune: ["Embiggen"],
+  rules: {seenFar:1},
+  moveCost(st,o,c){ return Math.max(0,c-2); }
+});
 REG("Super Mini",{
   order:5,
+  immune: ["Miniaturize"],
+  block(st){ if(st.roll.type==="GRA") return ["Super Mini","Grapple Rolls are disabled"]; },
+  moveCost(st,o,c){ return c*2; },
   // tiny and hard to see: −10 Offensive for whoever targets them from Far, −50 from Distant
   targetPen(st,o,v){ const rg=rangeBetween(ST,st); return rg==="Far"?v-10:rg==="Distant"?v-50:v; }
 });
@@ -834,8 +943,20 @@ REG("True Shapeshifter",{
 REG("Twitchy",{
   apOnly: {label:"Tentacle",re:/^Tentacle$/,lost:apPartLost}
 });
+// Twitchy Antennae: 1 AP (this turn's, or next turn's) to perfectly evade a Spell while Evasion works
+REG("Twitchy Antennae",{
+  reaction: {has:()=>!C.dice.disabled.has("EVA"),when:p=>p.type==="SPELL",label:"Twitchy Antennae (1 AP)",run:()=>({negate:1,txt:"sensed and evaded ("+spendDTF()+")"})}
+});
 REG("Unbirth Reincarnation",{
   special: {roll:"VIO",ok:()=>{ const t=ST.roll.vs&&tabOf(ST.roll.vs); return t&&!computeFor(t).dice.disabled.has("EVA")?"Their Evasion must be Disabled":""; },label:"Unbirth (Pussy)",replace:1,land:p=>devour(p,"Unbirth")}
+});
+// Undead: immunities (Malignus only without Holy, which instead makes them immune to the healing Spells); the defeat rule
+// and the Trait interactions live in holds.js / more.js and those Traits' records
+const UNDEAD_HOLY=["Heal","Slow Heal","Revive","Harm","Soothing Aura","Cleanse","Purify","Exonerate"];
+REG("Undead",{ order:30,
+  immune: ["Bleed","Concussed","Broken","Mana Void","Toxicology","Hibernate"],
+  immuneTest(st,o,n,b,e){ const holy=hasName(st,"Holy"); return (b==="Malignus"&&!holy)||(holy&&UNDEAD_HOLY.includes(b))||!!(e&&e.g==="Hemokinesis"&&e.b==="Magic"); },
+  elemTaken(st,o,el){ if(el==="Malignus"&&!hasName(st,"Holy")) return {x:0,txt:"Undead: Malignus immune"}; }
 });
 REG("Vacuum Sealed",{
   ability: {cost:{AP:1},toggle:()=>!!fxNamed(ST,"Vacuum Sealed"),use:()=>{ const o=fxNamed(ST,"Vacuum Sealed"); if(o){ removeEffect(ST,o.id); return "Vacuum Sealed off"; } addEffect(ST,{name:"Vacuum Sealed",src:"Vacuum Sealed",flags:{vacuum:1},note:"Anything in their Mouth has its Violate and Struggle Rolls halved; their own Oral Violate can't advance Penetration"}); return "Vacuum Sealed on"; }}
@@ -874,6 +995,14 @@ REG("White Projectile",{
       if(/Wing/.test(p.part||"")){ addEffect(ST,{name:"White Projectile (Wings)",src:p.from,turns:3,note:"Wings glued: no extra Wing Evasion Roll, anyone can become Near (Cleanse / Purify remove it)"}); out.push("Wings glued for 3 turns"); }
       return "White Projectile ("+n+" PP): "+(out.join(" · ")||"no effect"); }}
 });
-REG("Wondrous Wings",{
-  boostRules: {secondEvasion:1}
+// Wondrous Wings: while Airborne and the Wings aren't broken (its toggle or 0 HP): a second Evasion Roll after a failed one,
+// once per opponent each turn, and immunity to ground effects
+const wingsUp=st=>{ const o=recOf(st,"Wondrous Wings"); return !!o&&!grounded(st)&&!(o.c||{})["Wings broken (−20 EVA)"]&&!(st.hp&&st.hp.Wings<=0); };
+const wingEva=p=>{ const m=ST.cur.wingEva=ST.cur.wingEva||{}; m[p.fromId]=ST.cur.turn; };
+REG("Wondrous Wings",{ order:30,
+  boostRules: {secondEvasion:1},
+  immuneTest(st,o,n,b){ return wingsUp(st)&&["Knock Down","Shinobi No Jutsu","Rune Trap","Sticky Goop","Devious Trap","Earthquake"].includes(b); },
+  trapImmune(st){ return wingsUp(st); },
+  reaction: {has:()=>wingsUp(ST),when:p=>(p.tried||[]).some(x=>/^Evasion/.test(x))&&!(p.tried||[]).some(x=>/^Wondrous Wings/.test(x))&&(ST.cur.wingEva||{})[p.fromId]!==ST.cur.turn,
+   roll:"EVA",label:"Second Evasion (Wondrous Wings)",win:p=>{ wingEva(p); return "evaded on the second try"; },loseFx:wingEva}
 });

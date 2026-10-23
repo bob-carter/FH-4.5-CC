@@ -324,9 +324,9 @@ function compute(st){
   // pregnancy
   const pg=st.preg.stage; if(pg){ const P=PREG[pg]; const lab="Pregnancy "+(pg==="B"?"(after birth)":"stage "+pg);
     const motherFlip=regRule(st,"pregnancyFlip");
-    if(P.tired) ["ATT","GRA","EVA","ESC","STR","RES"].forEach(r=>add(r,(motherFlip?1:-1)*P.tired*(pg==="B"?1:1),lab+": Tiredness"));
+    if(P.tired) ["ATT","GRA","EVA","ESC","STR","RES"].forEach(r=>add(r,(motherFlip&&pg!=="B"?1:-1)*P.tired*(pg==="B"?(st.preg.babies|0)||1:1),lab+": Tiredness"+(pg==="B"&&st.preg.babies>1?" ×"+st.preg.babies+" babies":"")));
     if(P.horm&&!motherFlip) add("SEN",P.horm,lab+": Hormone Flood");
-    if(P.mr) add("MR*",0,lab,{mrPct:(motherFlip?-1:1)*P.mr});
+    if(P.mr) add("MR*",0,lab,{mrPct:(motherFlip&&pg!=="B"?-1:1)*P.mr});
     if(P.flow) add("STR@P",-P.flow,lab+": Increased Flow");
     if(P.breast) { add("PP_B*",P.breast,lab+": Swelling Breasts"); add("PP_N*",P.breast,lab+": Swelling Breasts"); }
   }

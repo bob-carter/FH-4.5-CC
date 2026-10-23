@@ -59,7 +59,7 @@ function rangeBlock(key,spell){ if(!key||spell||!OFFR.includes(key)) return ""; 
   const far=rollTargets().filter(t=>rangeBetween(ST,t)!=="Near"); return far.length?"Physical "+RNAME[key]+" can't reach "+far.map(tabName).join(", ")+" ("+rangeBetween(ST,far[0])+")":""; }
 // a record's rule rangeMod {Distant, Near} replaces this for its owner's Offensive Rolls (Eagle Eyed)
 function rangePenalty(spell,off,key){ const T=rollTargets(), at=r=>T.some(t=>rangeBetween(ST,t)===r); const rm=off&&regRule(ST,"rangeMod");
-  let v=spell&&at("Distant")?-10:0; if(rm&&T.length) v=at("Distant")?rm.Distant|0:at("Near")?rm.Near|0:v;
+  let v=spell&&T.some(t=>rangeBetween(ST,t)==="Distant"&&!regRule(t,"seenFar"))?-10:0;   // rule seenFar: no Distant penalty against them if(rm&&T.length) v=at("Distant")?rm.Distant|0:at("Near")?rm.Near|0:v;
   return off&&!spell&&T.length&&REG_N?regReduce("rangeMod",ST,v,key,T):v; }
 function vsControls(){
   const R=ST.roll; const others=TABS.filter(s=>s!==ST); const selfOK=isSpellRoll();
@@ -88,9 +88,19 @@ function vsControls(){
   else if(mode!=="single") h+=`<div class="small warnline" style="margin-top:4px">No characters to hit in that group.</div>`;
   return h;
 }
+// the target's records scale what an Elemental imbue does to them (slot elemTaken: Element, p → {x, txt, dmgOnly}): x
+// multiplies the damage of an imbued Attack / Spell and, unless dmgOnly, its damage potential (what Corrupted imbues
+// read); x = 0 is immunity: that imbue does nothing, and an Attack whose every imbue is resisted deals no damage
+function elemTakenApply(p){ if(!p.imbue||!p.imbue.length||!REG_N) return; const keep=[], txt=[]; let dx=1, px=1;
+  for(const n of p.imbue){ const el=n.split(":")[0].trim(); let f=1, fp=1; for(const v of regFire("elemTaken",ST,el,p)) if(v&&v.x!=null){ f*=v.x; if(!v.dmgOnly) fp*=v.x; if(v.txt) txt.push(v.txt); }
+    if(f===0){ continue; } keep.push(n); dx*=f; px*=fp; }
+  if(!txt.length) return; if(!keep.length) dx=0; p.imbue=keep;
+  if(p.dmg!=null&&(p.type==="ATT"||p.type==="SPELL")) p.dmg=fl((p.dmg|0)*dx); if(p.dmgPot!=null) p.dmgPot=fl((p.dmgPot|0)*px);
+  p.label=(p.label||"")+" ("+txt.join(", ")+")"; }
 function vsPenalty(){ const R=ST.roll; const T=rollTargets(); if(!T.length) return null; const sr=curSR(); if(sr&&sr.noPartPen) return 0; if(sr&&sr.fixedPen!=null) return sr.fixedPen;
   const cp=clothAimPenalty(); if(cp!==null&&!multiTarget()) return cp; if(multiTarget()||R.type==="VIO") return 0; const tC=computeFor(T[0]); const part=sr&&sr.part||R.vsPart; const p=tC.parts.find(x=>x.n===part); let v=p?+(p.pen||0):0;
-  if(regRule(T[0],"smallTarget")){ if(/Leg/.test(part)) v=0; else if(/Arm/.test(part)) v-=5; else if(part==="Head") v-=10; } return v; }
+  if(regRule(ST,"smallTarget")){   // rule smallTarget (Ankle Biter): their own rolls ignore the Leg penalty, Arms −5 / Head −10 more
+    if(/Leg/.test(part)) v=0; else if(/Arm/.test(part)) v-=5; else if(part==="Head") v-=10; } return v; }
 // Damage Received (PDR/SDR, added) and flat Damage Negation (PDN/SDN, subtracted) on HP hits; additives go before any halving.
 // a top-20% Elemental-imbued roll that lands on the right body part inflicts that Elemental's Status Effect; a Resistance Roll
 // against the original roll prevents it. Lewd / Violate: the Mouth counts as the Head, every other zone as the Main Body
@@ -145,7 +155,7 @@ const ENC_ACT={
   tabNew(){ openTab(newState()); commit(); },
   tabDup(){ const c=JSON.parse(JSON.stringify(ST)); c.uid=uid(); c.incoming=[]; c.log=[]; c.prompts=[]; c.roll.vs=""; const base=(c.id.name||"Character").replace(/ \d+$/,""); let n=2; while(TABS.some(s=>tabName(s)===base+" "+n)) n++; c.id.name=base+" "+n; openTab(c); commit(); },
   copyRoll(el){ const r=ST.roll[el.dataset.k==="S"?"lastS":"lastC"]; if(!r||!r.summary){ showToast("Roll first"); return; } copyText(r.summary).then(ok=>showToast(ok?"Roll summary copied":"Couldn't copy: your browser blocked clipboard access")); },
-  incAccept(el){ const p=takeIncoming(el.dataset.id); if(!p) return; let msg="";
+  incAccept(el){ const p=takeIncoming(el.dataset.id); if(!p) return; let msg=""; elemTakenApply(p);
     const S=p.sr&&SR[p.sr]; if(S&&S.replace){ msg=S.land(p)||""; log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); return; }
     if(p.cloth){ msg=clothAccept(p); if(p.ignoreDN&&!p.cloth.dress&&(p.dmg|0)>0){ const bp=C.parts.some(x=>x.n===p.cloth.part)?p.cloth.part:"Main Body"; ST.hp[bp]=Math.max(0,C.hpOf(bp)-(p.dmg|0)); msg+=" · Fulgur: "+bp+" −"+(p.dmg|0)+" HP as well"; } log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); return; }
     if(p.type==="ATT"&&p.textSpell){ msg=p.textSpell+" landed: apply its effect from the rule text"; }

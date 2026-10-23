@@ -77,7 +77,7 @@ function ovX(e,st){ const by=(e.sus&&tabOf(e.sus.by))||TABS.find(t=>tabName(t)==
 // ---- roll hooks (doCombatRoll)
 // before rolling: Marked / Invisibility on the target change the attacker's dice
 function fxDiceVs(key,dice){ if(!OFFR.includes(key)) return [dice,""]; const T=rollTargets(); if(T.length!==1) return [dice,""]; const t=T[0];
-  if(fxFlag(t,"marked")) return [100,"Marked target: d100"]; if((fxFlag(t,"invisible")||fxFlag(t,"stealth"))&&!fxFlag(t,"gleamed")&&!fxFlag(t,"glow")&&!(regRule(ST,"seesCursed")&&t.bc.some(o=>BYKEY[o.key]&&BYKEY[o.key].b==="Curse"&&!o.dis))) return [10,tabName(t)+" is unseen: d10"];
+  if(fxFlag(t,"marked")) return [100,"Marked target: d100"]; if((fxFlag(t,"invisible")||fxFlag(t,"stealth"))&&!fxFlag(t,"gleamed")&&!fxFlag(t,"glow")&&!(regRule(ST,"seesHidden")&&!regRule(t,"scentless"))&&!(regRule(ST,"seesCursed")&&t.bc.some(o=>BYKEY[o.key]&&BYKEY[o.key].b==="Curse"&&!o.dis))) return [10,tabName(t)+" is unseen: d10"];
   return [dice,""]; }
 // after rolling: Jinx / Lucky / Rigged / Fixed / Hibernate (roll twice) on the roller
 function fxRaw(type,raw,dice){ const notes=[]; const core=ROLLS.includes(type)||type.startsWith("SPELL")||type.startsWith("TSPELL");
