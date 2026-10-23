@@ -2127,14 +2127,25 @@ function vsControls(){
   else if(mode!=="single") h+=`<div class="small warnline" style="margin-top:4px">No characters to hit in that group.</div>`;
   return h;
 }
-// the target's records scale what an Elemental imbue does to them (slot elemTaken: Element, p → {x, txt, dmgOnly}): x
-// multiplies the damage of an imbued Attack / Spell and, unless dmgOnly, its damage potential (what Corrupted imbues
-// read); x = 0 is immunity: that imbue does nothing, and an Attack whose every imbue is resisted deals no damage
-function elemTakenApply(p){ if(!p.imbue||!p.imbue.length||!REG_N) return; const keep=[], txt=[]; let dx=1, px=1;
-  for(const n of p.imbue){ const el=n.split(":")[0].trim(); let f=1, fp=1; for(const v of regFire("elemTaken",ST,el,p)) if(v&&v.x!=null){ f*=v.x; if(!v.dmgOnly) fp*=v.x; if(v.txt) txt.push(v.txt); }
-    if(f===0){ continue; } keep.push(n); dx*=f; px*=fp; }
+// the target's records scale what an Elemental imbue does to them (slot elemTaken: Element, p → {x, txt, dmgOnly} or
+// {up: "neg" | "abs"}). x multiplies the damage of an imbued Attack / Spell and, unless dmgOnly, its damage potential (what
+// Corrupted imbues read); x = 0 is immunity: that imbue does nothing, and an Attack whose every imbue is resisted deals no
+// damage. Reductions count once per Elemental (several halvings = ½); weaknesses multiply. up "neg" (Elemental Immunity)
+// turns a reduction into immunity, up "abs" (Elemental Absorption) turns immunity into absorbing: damage ÷ 2 goes into a
+// stockpile (st.cur.elemAbsorb, max +100). An attacker with Elemental Break (p.elemBreak) ignores reductions, gets ½
+// through immunity and ¼ through absorption (nothing absorbed).
+function elemCombine(L,brk){ let red=false, imm=false, inc=1; L.forEach(v=>{ if(v.x===0) imm=true; else if(v.x<1) red=true; else inc*=v.x; });
+  const up=k=>L.some(v=>v.up===k); if(red&&up("neg")) imm=true; const abs=imm&&up("abs");
+  if(brk) return imm?{f:abs?.25:.5}:{f:inc}; if(imm) return {f:0,abs}; return {f:(red?.5:1)*inc}; }
+function elemTakenApply(p){ if(!p.imbue||!p.imbue.length||!REG_N) return; const keep=[], txt=[]; let dx=1, px=1, absorbed=0;
+  for(const n of p.imbue){ const el=n.split(":")[0].trim(); const L=regFire("elemTaken",ST,el,p).filter(v=>v&&(v.x!=null||v.up)); if(!L.length){ keep.push(n); continue; }
+    L.forEach(v=>{ if(v.txt) txt.push(v.txt); }); const d=elemCombine(L,!!p.elemBreak), pt=elemCombine(L.filter(v=>!v.dmgOnly),!!p.elemBreak);
+    if(p.elemBreak) txt.push("Elemental Break: ×"+d.f);
+    if(d.f===0&&!L.some(v=>v.x===0)) txt.push(el+" reduction upgraded to immunity");
+    if(d.f===0){ if(d.abs) absorbed+=fl(((p.dmg|0)||(p.dmgPot|0))/2); continue; } keep.push(n); dx*=d.f; px*=pt.f; }
   if(!txt.length) return; if(!keep.length) dx=0; p.imbue=keep;
   if(p.dmg!=null&&(p.type==="ATT"||p.type==="SPELL")) p.dmg=fl((p.dmg|0)*dx); if(p.dmgPot!=null) p.dmgPot=fl((p.dmgPot|0)*px);
+  if(absorbed){ ST.cur.elemAbsorb=Math.min(100,(ST.cur.elemAbsorb|0)+absorbed); txt.push("absorbed +"+absorbed+" (stockpile +"+ST.cur.elemAbsorb+")"); }
   p.label=(p.label||"")+" ("+txt.join(", ")+")"; }
 function vsPenalty(){ const R=ST.roll; const T=rollTargets(); if(!T.length) return null; const sr=curSR(); if(sr&&sr.noPartPen) return 0; if(sr&&sr.fixedPen!=null) return sr.fixedPen;
   const cp=clothAimPenalty(); if(cp!==null&&!multiTarget()) return cp; if(multiTarget()||R.type==="VIO") return 0; const tC=computeFor(T[0]); const part=sr&&sr.part||R.vsPart; const p=tC.parts.find(x=>x.n===part); let v=p?+(p.pen||0):0;
@@ -6129,6 +6140,17 @@ REG("Earthquake",{
 REG("Ego Swap",{
   spell: t=>{ const a=ST.id.player, b=t.id.player; ST.id.player=b; t.id.player=a; [ST,t].forEach(x=>addEffect(x,{name:"Ego Swap",src:tabName(ST),unique:1,note:"Souls swapped: players use each other's sheets (Animakinesis stays with the original Soul)"})); return "Souls swapped with "+tabName(t)+" (players swapped)"; }
 });
+// Elemental Resistance / Immunity / Absorption (one copy per Elemental; every copy is read through recsOf): Resistance
+// halves the damage of its Elemental and protects from its Status Effects; Immunity upgrades any reduction of that
+// Elemental to immunity, Absorption upgrades immunity to absorbing (encounter.js elemTakenApply)
+const elemPicked=(st,n,el)=>recsOf(st,n).some(x=>IMB_ELEM[x.tier|0]===el);
+const elemStatuses=el=>Object.keys(IMBUE).filter(k=>k.split(":")[0].trim()===el).map(k=>IMBUE[k].status&&IMBUE[k].status.n).filter(Boolean);
+REG("Elemental Resistance",{ order:30,
+  elemTaken(st,o,el){ if(elemPicked(st,"Elemental Resistance",el)) return {x:.5,dmgOnly:1,txt:"Elemental Resistance: "+el+" ½"}; },
+  immuneTest(st,o,n,b){ return recsOf(st,"Elemental Resistance").some(x=>elemStatuses(IMB_ELEM[x.tier|0]).includes(b)); }
+});
+REG("Elemental Immunity",{ order:30, elemTaken(st,o,el){ if(elemPicked(st,"Elemental Immunity",el)) return {up:"neg"}; } });
+REG("Elemental Absorption",{ order:30, elemTaken(st,o,el){ if(elemPicked(st,"Elemental Absorption",el)) return {up:"abs"}; } });
 REG("Elemental Boost",{
   order:30,
   // doubles the damage of its Elemental (one record per Elemental chosen)
@@ -9160,7 +9182,7 @@ function doSensRoll(extra,label){
   let manaLoss=fl(mana*pm*sexX*(zone==="P"&&C.flags.pussyDmgX?2:1));
   let dmg=SEXDMG[b]*pm*sexX; if(C.flags.sensDmgHalf) dmg=fl(dmg/2); if(C.flags.dmgTakenHalf) dmg=fl(dmg/2); if(C.flags.dmgTakenX) dmg*=2; if(zone==="P"&&C.flags.pussyDmgX) dmg*=2;
   dmg*=(ST.cur.sensMul??1)*(ST.cur.sexDmgX??1); delete ST.cur.sensMul; delete ST.cur.sexDmgX; delete ST.cur.ppX; manaLoss*=(ST.cur.manaX??1); delete ST.cur.manaX;
-  let healTxt=""; if(ST.cur.lewdHeal){ delete ST.cur.lewdHeal; const mp=C.parts.find(p=>p.n==="Main Body")?"Main Body":"Head"; ST.hp[mp]=Math.min(C.maxOf(mp),C.hpOf(mp)+dmg); ST.cur.mm+=manaLoss; healTxt="Lewd Healing: +"+dmg+" HP, +"+manaLoss+" Mana instead of damage"; dmg=0; manaLoss=0; }
+  let healTxt=""; if(ST.cur.lewdHeal){ delete ST.cur.lewdHeal; const mp=C.parts.find(p=>p.n==="Main Body")?"Main Body":"Head", hx=10*dmg, mx=10*manaLoss; ST.hp[mp]=Math.min(C.maxOf(mp),C.hpOf(mp)+hx); ST.cur.mm=Math.min(C.stats.MM,ST.cur.mm+mx); healTxt="Lewd Healing: +"+hx+" HP, +"+mx+" Mana instead of damage (×10)"; dmg=0; manaLoss=0; }
   let numbTxt=""; if(fxFlag(ST,"numb")){ numbTxt=fxNumb(manaLoss,dmg); }
   if(ignore){ manaLoss=0; dmg=0; }
   const applied=[]; if(numbTxt) applied.push(numbTxt); if(healTxt) applied.push(healTxt); { const so=sensOrgasm(total); if(so) applied.push(so); }

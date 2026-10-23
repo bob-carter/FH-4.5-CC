@@ -232,7 +232,7 @@ function doSensRoll(extra,label){
   let manaLoss=fl(mana*pm*sexX*(zone==="P"&&C.flags.pussyDmgX?2:1));
   let dmg=SEXDMG[b]*pm*sexX; if(C.flags.sensDmgHalf) dmg=fl(dmg/2); if(C.flags.dmgTakenHalf) dmg=fl(dmg/2); if(C.flags.dmgTakenX) dmg*=2; if(zone==="P"&&C.flags.pussyDmgX) dmg*=2;
   dmg*=(ST.cur.sensMul??1)*(ST.cur.sexDmgX??1); delete ST.cur.sensMul; delete ST.cur.sexDmgX; delete ST.cur.ppX; manaLoss*=(ST.cur.manaX??1); delete ST.cur.manaX;
-  let healTxt=""; if(ST.cur.lewdHeal){ delete ST.cur.lewdHeal; const mp=C.parts.find(p=>p.n==="Main Body")?"Main Body":"Head"; ST.hp[mp]=Math.min(C.maxOf(mp),C.hpOf(mp)+dmg); ST.cur.mm+=manaLoss; healTxt="Lewd Healing: +"+dmg+" HP, +"+manaLoss+" Mana instead of damage"; dmg=0; manaLoss=0; }
+  let healTxt=""; if(ST.cur.lewdHeal){ delete ST.cur.lewdHeal; const mp=C.parts.find(p=>p.n==="Main Body")?"Main Body":"Head", hx=10*dmg, mx=10*manaLoss; ST.hp[mp]=Math.min(C.maxOf(mp),C.hpOf(mp)+hx); ST.cur.mm=Math.min(C.stats.MM,ST.cur.mm+mx); healTxt="Lewd Healing: +"+hx+" HP, +"+mx+" Mana instead of damage (×10)"; dmg=0; manaLoss=0; }
   let numbTxt=""; if(fxFlag(ST,"numb")){ numbTxt=fxNumb(manaLoss,dmg); }
   if(ignore){ manaLoss=0; dmg=0; }
   const applied=[]; if(numbTxt) applied.push(numbTxt); if(healTxt) applied.push(healTxt); { const so=sensOrgasm(total); if(so) applied.push(so); }

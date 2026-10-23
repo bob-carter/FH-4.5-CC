@@ -88,14 +88,25 @@ function vsControls(){
   else if(mode!=="single") h+=`<div class="small warnline" style="margin-top:4px">No characters to hit in that group.</div>`;
   return h;
 }
-// the target's records scale what an Elemental imbue does to them (slot elemTaken: Element, p → {x, txt, dmgOnly}): x
-// multiplies the damage of an imbued Attack / Spell and, unless dmgOnly, its damage potential (what Corrupted imbues
-// read); x = 0 is immunity: that imbue does nothing, and an Attack whose every imbue is resisted deals no damage
-function elemTakenApply(p){ if(!p.imbue||!p.imbue.length||!REG_N) return; const keep=[], txt=[]; let dx=1, px=1;
-  for(const n of p.imbue){ const el=n.split(":")[0].trim(); let f=1, fp=1; for(const v of regFire("elemTaken",ST,el,p)) if(v&&v.x!=null){ f*=v.x; if(!v.dmgOnly) fp*=v.x; if(v.txt) txt.push(v.txt); }
-    if(f===0){ continue; } keep.push(n); dx*=f; px*=fp; }
+// the target's records scale what an Elemental imbue does to them (slot elemTaken: Element, p → {x, txt, dmgOnly} or
+// {up: "neg" | "abs"}). x multiplies the damage of an imbued Attack / Spell and, unless dmgOnly, its damage potential (what
+// Corrupted imbues read); x = 0 is immunity: that imbue does nothing, and an Attack whose every imbue is resisted deals no
+// damage. Reductions count once per Elemental (several halvings = ½); weaknesses multiply. up "neg" (Elemental Immunity)
+// turns a reduction into immunity, up "abs" (Elemental Absorption) turns immunity into absorbing: damage ÷ 2 goes into a
+// stockpile (st.cur.elemAbsorb, max +100). An attacker with Elemental Break (p.elemBreak) ignores reductions, gets ½
+// through immunity and ¼ through absorption (nothing absorbed).
+function elemCombine(L,brk){ let red=false, imm=false, inc=1; L.forEach(v=>{ if(v.x===0) imm=true; else if(v.x<1) red=true; else inc*=v.x; });
+  const up=k=>L.some(v=>v.up===k); if(red&&up("neg")) imm=true; const abs=imm&&up("abs");
+  if(brk) return imm?{f:abs?.25:.5}:{f:inc}; if(imm) return {f:0,abs}; return {f:(red?.5:1)*inc}; }
+function elemTakenApply(p){ if(!p.imbue||!p.imbue.length||!REG_N) return; const keep=[], txt=[]; let dx=1, px=1, absorbed=0;
+  for(const n of p.imbue){ const el=n.split(":")[0].trim(); const L=regFire("elemTaken",ST,el,p).filter(v=>v&&(v.x!=null||v.up)); if(!L.length){ keep.push(n); continue; }
+    L.forEach(v=>{ if(v.txt) txt.push(v.txt); }); const d=elemCombine(L,!!p.elemBreak), pt=elemCombine(L.filter(v=>!v.dmgOnly),!!p.elemBreak);
+    if(p.elemBreak) txt.push("Elemental Break: ×"+d.f);
+    if(d.f===0&&!L.some(v=>v.x===0)) txt.push(el+" reduction upgraded to immunity");
+    if(d.f===0){ if(d.abs) absorbed+=fl(((p.dmg|0)||(p.dmgPot|0))/2); continue; } keep.push(n); dx*=d.f; px*=pt.f; }
   if(!txt.length) return; if(!keep.length) dx=0; p.imbue=keep;
   if(p.dmg!=null&&(p.type==="ATT"||p.type==="SPELL")) p.dmg=fl((p.dmg|0)*dx); if(p.dmgPot!=null) p.dmgPot=fl((p.dmgPot|0)*px);
+  if(absorbed){ ST.cur.elemAbsorb=Math.min(100,(ST.cur.elemAbsorb|0)+absorbed); txt.push("absorbed +"+absorbed+" (stockpile +"+ST.cur.elemAbsorb+")"); }
   p.label=(p.label||"")+" ("+txt.join(", ")+")"; }
 function vsPenalty(){ const R=ST.roll; const T=rollTargets(); if(!T.length) return null; const sr=curSR(); if(sr&&sr.noPartPen) return 0; if(sr&&sr.fixedPen!=null) return sr.fixedPen;
   const cp=clothAimPenalty(); if(cp!==null&&!multiTarget()) return cp; if(multiTarget()||R.type==="VIO") return 0; const tC=computeFor(T[0]); const part=sr&&sr.part||R.vsPart; const p=tC.parts.find(x=>x.n===part); let v=p?+(p.pen||0):0;

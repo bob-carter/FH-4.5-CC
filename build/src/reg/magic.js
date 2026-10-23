@@ -159,6 +159,17 @@ REG("Earthquake",{
 REG("Ego Swap",{
   spell: t=>{ const a=ST.id.player, b=t.id.player; ST.id.player=b; t.id.player=a; [ST,t].forEach(x=>addEffect(x,{name:"Ego Swap",src:tabName(ST),unique:1,note:"Souls swapped: players use each other's sheets (Animakinesis stays with the original Soul)"})); return "Souls swapped with "+tabName(t)+" (players swapped)"; }
 });
+// Elemental Resistance / Immunity / Absorption (one copy per Elemental; every copy is read through recsOf): Resistance
+// halves the damage of its Elemental and protects from its Status Effects; Immunity upgrades any reduction of that
+// Elemental to immunity, Absorption upgrades immunity to absorbing (encounter.js elemTakenApply)
+const elemPicked=(st,n,el)=>recsOf(st,n).some(x=>IMB_ELEM[x.tier|0]===el);
+const elemStatuses=el=>Object.keys(IMBUE).filter(k=>k.split(":")[0].trim()===el).map(k=>IMBUE[k].status&&IMBUE[k].status.n).filter(Boolean);
+REG("Elemental Resistance",{ order:30,
+  elemTaken(st,o,el){ if(elemPicked(st,"Elemental Resistance",el)) return {x:.5,dmgOnly:1,txt:"Elemental Resistance: "+el+" ½"}; },
+  immuneTest(st,o,n,b){ return recsOf(st,"Elemental Resistance").some(x=>elemStatuses(IMB_ELEM[x.tier|0]).includes(b)); }
+});
+REG("Elemental Immunity",{ order:30, elemTaken(st,o,el){ if(elemPicked(st,"Elemental Immunity",el)) return {up:"neg"}; } });
+REG("Elemental Absorption",{ order:30, elemTaken(st,o,el){ if(elemPicked(st,"Elemental Absorption",el)) return {up:"abs"}; } });
 REG("Elemental Boost",{
   order:30,
   // doubles the damage of its Elemental (one record per Elemental chosen)
