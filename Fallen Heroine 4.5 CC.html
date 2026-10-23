@@ -5931,7 +5931,9 @@ REG("Toss!",{
 REG("Trick Shot",{
   rules: {trickShot:1}
 });
-REG("Vacuum Blast",{
+// Vacuum Blast: Physical Attacks reach Far / Distant, with a Spell's −10 against Distant targets
+REG("Vacuum Blast",{ order:30,
+  rangeMod(st,o,v,key,T){ if(T.some(t=>rangeBetween(st,t)==="Distant"&&!regRule(t,"seenFar"))&&!regRule(st,"rangeMod")) return v-10; },
   rules: {anyRange:1}
 });
 REG("Vacuum Jump!",{
