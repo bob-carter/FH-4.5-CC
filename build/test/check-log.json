@@ -316,7 +316,7 @@
     "Demonic": {"v":"0.4.21","verdict":"fixed","note":"the boosts / bans and Corruption matched; added: Sacratus damage against them ×2, Curse Rolls against them ½"},
     "Silver Heart": {"v":"0.4.21","verdict":"gap","note":"grants Sacratus, keeps Blessings. Left: the True Damage / roll penalty per use"},
     "Tarnished Heart": {"v":"0.4.21","verdict":"gap","note":"keeps Blessings. Left: grants Malignus, +1 AP and the Non-Erotic Sensitivity Roll per use"},
-    "Energy Blast": {"v":"0.4.21","verdict":"fixed","note":"had no attack; added the Energy Blast special roll (20 Mana, any range, 2 + 2 per compatible entry). Left: the compatible entries' own effects, the casting modes"},
+    "Energy Blast": {"v":"0.4.21","verdict":"fixed","note":"had no attack; added the Energy Blast special roll (20 Mana, any range, 2 + 2 per compatible entry, each applying its own effect: damage multipliers, Armor Piercing Blow, Overcharged, Body Sacrifice; roll effects through the Attack Roll). Left: the casting modes"},
     "Reserved Spirit": {"v":"0.4.21","verdict":"fixed","note":"added Shield / Chastity Barrier ×2 and the Mana costs (Combat Spells ½, Mana Barrier ×2)"},
     "Reckless Drive": {"v":"0.4.21","verdict":"fixed","note":"added Shield / Chastity Barrier ½ and the Mana costs (Combat Spells ×2, Mana Barrier ½)"},
     "Special": {"v":"0.4.21","verdict":"fixed","note":"TP / trait rate / EP matched; added Shield / Chastity Barrier ½"},

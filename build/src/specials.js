@@ -2,7 +2,7 @@
 // SR: Characteristics / Traits that are rolls of their own ("SR:<name>" in the Roll type list) or that change how a Magic
 // Trait Spell resolves (spell:1). Fields: roll (or rolls to choose from), cost {AP,SP}, noAP, once, ok() → reason,
 // part / zone (forced target), noPartPen, aoe ("near" = everyone Near, "nearOpp" = Near opponents), anyRange,
-// def (the target's defence chain, [] = can't be defended), dmg(ctx) → damage, noDmg, trueDmg, land(p) → text
+// def (the target's defence chain, [] = can't be defended), dmg(ctx {tier, sdF, top, raw, dice}) → damage, noDmg, trueDmg, land(p) → text
 // (runs on Accept with ST = the target), replace (skip the normal Accept effect), ui() → extra inputs, info() → data sent along.
 const PK_BASE=n=>(PK_TIERS.find(t=>t[0]===n)||PK_TIERS[0])[1];
 const voiceBlock=()=>fxFlag(ST,"telepathy")?"":fxFlag(ST,"silenced")?"Silenced":(ST.pen.Oral|0)>0?"Mouth is penetrated":animalBabble();

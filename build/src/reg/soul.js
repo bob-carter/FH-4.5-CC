@@ -152,12 +152,23 @@ REG("Elemental Imbalance",{
       o.pairs.push({res:i.k,vul:i.r}); o.v=o.pairs.length; return "Resistant to "+i.k+" (½), Vulnerable to "+i.r+" (×2)"; }}
 });
 // Energy Blast: a burst of raw Mana for 20 Mana, any range, 2 damage +2 for each compatible Trait / Characteristic they
-// have. Left as rule text: the Charge / Rapid / Power / Dense casting modes
+// have, and each of them applies its own effect: their damage multipliers (Full Force, Prodigious Spellslinger, Super Mode
+// …: × / ÷ on PD or SD from those entries, multipliers add), Armor Piercing Blow ×2 and Overcharged ×1.5 in the top 20%,
+// Body Sacrifice's extra damage; roll effects (Feint, Lock On, No Need for Spells, Weapon Mastery, the imbues, Elemental
+// Boost / Affinity, Anima) come through the Attack Roll itself. Left as rule text: the Charge / Rapid / Power / Dense
+// casting modes (and Rapid Fire / Power Bomb / Whirlwind Dance with them)
 const EB_COMPAT=["Whirlwind Dance","No Need for Spells","Weapon Mastery","Full Force","Armor Piercing Blow","Feint","Quick Strike","Lock On","Body Sacrifice","Rapid Fire","Power Bomb","Overcharged","Fulgur: Pure","Incendium: Pure","Glacialis: Pure","Terra: Pure","Ventus: Pure","Nympha: Pure","Tri Elemental Mastery","Sacratus","Malignus","Yin Yang Mastery","True Elemental Mastery","Elemental Boost","Anima","Prodigious Spellslinger","Elemental Affinity","Magical Girl Transformation","Super Mode Transformation","Transformative Mech Suit"];
 const ebCost=()=>manaAdj(20,true);
+function ebDamage(x){ const own=EB_COMPAT.filter(n=>hasName(ST,n)), txt=[]; let d=2+2*own.length;
+  let mul=0, div=0; C.contrib.filter(c=>(c.k==="PD"||c.k==="SD")&&(c.op==="*"||c.op==="/")&&own.some(n=>String(c.src).startsWith(n))).forEach(c=>{ if(c.op==="*") mul+=c.v; else div+=c.v; txt.push(c.src+" "+(c.op==="*"?"×":"÷")+c.v); });
+  const f=(mul||1)/(div||1); if(f!==1) d=fl(d*f);
+  if(auto("dmgRules")&&x.top&&own.includes("Armor Piercing Blow")){ d*=2; txt.push("Armor Piercing Blow ×2"); }
+  const ocB=regBoost(ST,"overchargeTop40"), ocTop=ocB?x.raw>=x.dice-fl(x.dice*0.4)+1:x.top; if(auto("dmgRules")&&ocTop&&own.includes("Overcharged")){ d=Math.ceil(d*1.5); txt.push("Overcharged ×1.5"); }
+  const sac=ST.cur.sacrifice|0; if(sac&&own.includes("Body Sacrifice")){ d+=sac; txt.push("+"+sac+" Body Sacrifice"); delete ST.cur.sacrifice; }
+  ST.cur.ebTxt=(own.length?own.length+" compatible (+"+2*own.length+")":"no compatible entries")+(txt.length?" · "+txt.join(" · "):""); return d; }
 REG("Energy Blast",{
-  special: {roll:"ATT",anyRange:1,ok:()=>ST.cur.mm<ebCost()?"Needs "+ebCost()+" Mana":"",dmg:()=>2+2*EB_COMPAT.filter(n=>hasName(ST,n)).length,
-   after:()=>{ ST.cur.mm=Math.max(0,ST.cur.mm-ebCost()); },label:"Energy Blast",note:"20 Mana · 2 damage +2 per compatible Trait / Characteristic"},
+  special: {roll:"ATT",anyRange:1,ok:()=>ST.cur.mm<ebCost()?"Needs "+ebCost()+" Mana":"",dmg:ebDamage,
+   after:()=>{ ST.cur.mm=Math.max(0,ST.cur.mm-ebCost()); log("Energy Blast",(ST.cur.ebTxt||"")+" · −"+ebCost()+" Mana"); delete ST.cur.ebTxt; },label:"Energy Blast",note:"20 Mana · 2 damage +2 per compatible Trait / Characteristic, with their effects"},
   rules: {gemTransfer:1}
 });
 REG("Fundamental Force Imbalance",{

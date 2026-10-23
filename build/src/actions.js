@@ -150,7 +150,7 @@ function doCombatRoll(){
     if(ST.dmgOnce&&DMG_MAN.some(k=>+(ST.manual||{})[k])){ DMG_MAN.forEach(k=>delete ST.manual[k]); dmgTxt+=" · one-roll damage modifiers applied and cleared"; }
   }
   if(ts){ if(auto("spellMana")) payMana(spCost); dmgTxt=` · ${ts.name} (${tsTier(ts)} ${tsType(ts)} Spell) · −${spCost} Mana`+(sr?"":" · effect from the rule text"); }
-  if(sr&&sr.dmg){ const sdF=(C.g("SD").mul||1)/(C.g("SD").div||1); outDmg=sr.dmg({tier:ts?tsTier(ts):null,sdF}); if(R.assassin&&regRule(ST,"assassin")){ outDmg*=2; R.assassin=false; } if(aud!==1) outDmg*=aud; { const ex=elemDmgX(ST,imb); if(ex.x!==1){ outDmg=fl(outDmg*ex.x); dmgTxt+=" · "+ex.txt; } } dmgTxt+=" · "+outDmg+" dmg"+(sr.note?" ("+sr.note+")":""); }
+  if(sr&&sr.dmg){ const sdF=(C.g("SD").mul||1)/(C.g("SD").div||1); outDmg=sr.dmg({tier:ts?tsTier(ts):null,sdF,top,raw,dice}); if(R.assassin&&regRule(ST,"assassin")){ outDmg*=2; R.assassin=false; } if(aud!==1) outDmg*=aud; { const ex=elemDmgX(ST,imb); if(ex.x!==1){ outDmg=fl(outDmg*ex.x); dmgTxt+=" · "+ex.txt; } } dmgTxt+=" · "+outDmg+" dmg"+(sr.note?" ("+sr.note+")":""); }
   if(sr&&sr.noDmg) outDmg=0;
   if(sr&&sr.cost&&sr.cost.SP){ ST.cur.sp=Math.max(0,ST.cur.sp-sr.cost.SP); dmgTxt+=" · −"+sr.cost.SP+" SP"; }
   if(sr&&sr.once) (ST.cur.srUsed=ST.cur.srUsed||{})[sr.name]=ST.cur.turn;
