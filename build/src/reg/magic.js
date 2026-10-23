@@ -109,6 +109,10 @@ REG("Creampuff",{
     info:()=>({mj:+ST.roll.mjSpend||0}),after:()=>{ if(!boosted(ST,"Creampuff")) trkAdd(ST,"mj",-(+ST.roll.mjSpend||0)); },land:p=>{ const A=tabOf(p.fromId); if(A&&boosted(A,"Creampuff")) trkAdd(A,"mj",-(p.mj|0)); return ""; }}
 });
 REG("Darkness Dive",{
+  order:20,
+  // a top-20% Offensive Roll that lands: no more dives until their next turn
+  accepted(st,o,p){ if(p.top&&OFFR.includes(p.type)) st.cur.diveFail=1; },
+  turnStart(st){ delete st.cur.diveFail; },
   reaction: {has:()=>hasName(ST,"Darkness Dive")&&!ST.cur.diveFail,when:p=>OFFR.includes(p.type)&&!p.top&&TABS.some(t=>t!==ST&&!fxFlag(t,"shadowless")),label:"Darkness Dive",run:()=>{ const c=manaAdj(pkCost("Major","Single","Normal",0),true); if(auto("spellMana")){ if(!canPay(c)) return {txt:"needs "+c+" Mana"}; payMana(c); } return {negate:1,txt:"sinks into a shadow (−"+c+" Mana)"}; }},
   spell: t=>{ if(fxFlag(t,"shadowless")) return tabName(t)+" has no Shadow"; placeIn(ST,(groupOf(t)||{}).id); return "emerged from "+tabName(t)+"'s Shadow"; }
 });
@@ -202,7 +206,8 @@ REG("Environment Charge",{
     use:i=>{ const g=ENC.groups.find(x=>x.id===i.k); if(!g) return false; ENC.envCharge={group:g.id,sign:i.n||"+"}; const out=(ENC.charges||[]).map(c=>tabOf(c.t)).filter(Boolean).map(envReact).filter(Boolean); return groupLabel(g)+" charged "+(i.n||"+")+(out.length?" · "+out.join(", "):""); }}
 });
 REG("Ethereal",{
-  spellFx: ()=>({flags:{anyDmgZero:1},note:"Feather Weight ×4; any damage sets that body part to 0 HP"})
+  // Feather Weight's ±25 quadrupled (+75 / −75 on top), WC 0, any damage takes the part to 0 HP, free movement
+  spellFx: ()=>({mods:{EVA:75,ATT:75,LEW:75,ESC:-75,STR:-75,"WC*":0},flags:{anyDmgZero:1,freeMove:1},note:"Feather Weight ×4 (Evasion / Attack / Lewd +100, Escape / Struggle −100), WC 0, any damage sets that body part to 0 HP; moves freely while Threatened / Surrounded"})
 });
 REG("Event Horizon",{
   ability: {cost:{AP:1},toggle:()=>!!fxNamed(ST,"Event Horizon"),use:()=>{ const o=fxNamed(ST,"Event Horizon"); if(o){ removeEffect(ST,o.id); return "Event Horizon off"; } addEffect(ST,{name:"Event Horizon",src:"Gravity Well",flags:{horizon:1},note:"Spells, thrown items and ranged attacks made Near the Gravity Well can only target the one who made them. Lead Weight / Clawed Feet need extra AP to resist the pull."}); return "Event Horizon: nothing can leave"; }}
@@ -327,7 +332,7 @@ REG("Harm",{
   special: {spell:1,def:["RES","STR"],dmg:x=>PK_BASE(x.tier)+C.stats.SD}
 });
 REG("Haste",{
-  spellFx: ()=>({mods:{"OFF*":2,"EVA*":2,"AP*":2},cancels:["Accelerate","Decelerate","Slow"],note:"Offensive and Evasion ×2; AP ×2"})
+  spellFx: ()=>({mods:{"OFF*":2,"EVA*":2,"AP*":2},cancels:["Accelerate","Decelerate","Slow"],flags:{freeMove:1},note:"Offensive and Evasion ×2; AP ×2; can move while Threatened / Surrounded"})
 });
 REG("Heart Knight",{
   // boosted: its Mana cost uses this Spell tier
@@ -659,7 +664,7 @@ REG("Polarity Scatter",{
     bs.forEach(([l])=>{ t.bound[l]=false; delete t.boundBy[l]; if(t.boundStr) delete t.boundStr[l]; }); placeIn(t,"new"); return tabName(t)+" repelled free of every bind"; }}
 });
 REG("Portal Creation",{
-  reaction: {has:()=>hasName(ST,"Portal Creation"),when:p=>OFFR.includes(p.type)||p.type==="SPELL",label:"Portal (two Barrier Rolls)",run:p=>{ const r1=rnd(100), r2=rnd(100); if(auto("barrierMana")) payMana(manaAdj(r1+r2,false)); if((p.total|0)>=r1+r2) return {txt:"Portals "+r1+" + "+r2+" = "+(r1+r2)+": too slow, the hit still lands"};
+  reaction: {has:()=>hasName(ST,"Portal Creation"),when:p=>OFFR.includes(p.type)||p.type==="SPELL",label:"Portal (two Barrier Rolls)",run:p=>{ const b1=rollTotal(ST,"BAR"), b2=rollTotal(ST,"BAR"), r1=b1.total, r2=b2.total; if(auto("barrierMana")) payMana(manaAdj(b1.raw+b2.raw,false));   // two Barrier Rolls (Mana Barrier dice and modifiers; Mana = the dice rolled) if((p.total|0)>=r1+r2) return {txt:"Portals "+r1+" + "+r2+" = "+(r1+r2)+": too slow, the hit still lands"};
     const A=tabOf(p.fromId); let x=""; if(A){ pushIncoming(A,ST,{type:p.type,label:"Portal: "+p.label,total:p.total,dmg:p.dmg,part:p.part}); if(hasName(ST,"Portal Slice")&&!isRanged(p)&&p.type!=="SPELL"&&ST.cur.sliceTurn!==ST.cur.turn&&p.using){ ST.cur.sliceTurn=ST.cur.turn; const pr=rnd(100)+rnd(100); A.hp[p.using]=0; x=" · Portal Slice ("+pr+"): "+p.from+"'s "+p.using+" at 0 HP (lasting)"; } }
     return {negate:1,txt:"Portals "+r1+" + "+r2+": redirected at "+p.from+x}; }}
 });
@@ -718,7 +723,7 @@ REG("Reroute",{
   orders: {missed:20.02},
   // with Portal Creation: a Spell or ranged attack that was evaded can be sent back
   missed(A,o,p,k,T){ if((p.type==="SPELL"||isRanged(p))&&hasName(A,"Portal Creation")) A.prompts.push({id:uid(),title:"Reroute",text:tabName(T)+" evaded your "+p.label+". Reroute it back at them with two Barrier Rolls?",btns:[{label:"Reroute",fn:"reroute",arg:{t:TAB_ID(T),label:p.label,total:p.total,dmg:p.dmg|0,type:p.type,part:p.part},cls:"primary"},{label:"No",fn:"none"}]}); },
-  prompts: {reroute(a){ const t=tabOf(a.t); if(!t) return; const r=rnd(100)+rnd(100); if(auto("barrierMana")) payMana(manaAdj(r,false)); pushIncoming(t,ST,{type:a.type,label:"Rerouted "+a.label,total:a.total,dmg:a.dmg,part:a.part}); log("Reroute",a.label+" rerouted at "+tabName(t)+" (portals "+r+" Mana)"); }}
+  prompts: {reroute(a){ const t=tabOf(a.t); if(!t) return; const b1=rollTotal(ST,"BAR"), b2=rollTotal(ST,"BAR"), r=b1.raw+b2.raw; if(auto("barrierMana")) payMana(manaAdj(r,false)); pushIncoming(t,ST,{type:a.type,label:"Rerouted "+a.label,total:a.total,dmg:a.dmg,part:a.part}); log("Reroute",a.label+" rerouted at "+tabName(t)+" (portals "+r+" Mana)"); }}
 });
 REG("Resize Convenience",{
   order:20,
@@ -736,7 +741,8 @@ REG("Reversed Fortune",{
   spellFx: ()=>({flags:{reverse:1},note:"Their contests are reversed: wins become losses and vice versa"})
 });
 REG("Revive",{
-  spell: t=>{ const tC=computeFor(t); let n=0; tC.parts.forEach(p=>{ if(tC.hpOf(p.n)<=0){ t.hp[p.n]=1; n++; } }); return tabName(t)+" revived ("+n+" parts at 1 HP)"; }
+  // parts at 0 back to 1 HP; a revived Heroine's PP goes down to 500
+  spell: t=>{ const tC=computeFor(t); let n=0; tC.parts.forEach(p=>{ if(tC.hpOf(p.n)<=0){ t.hp[p.n]=1; n++; } }); const pp=n&&t.id.type==="Heroine"&&(t.cur.pp|0)>500; if(pp) t.cur.pp=500; return tabName(t)+" revived ("+n+" parts at 1 HP"+(pp?", PP 500":"")+")"; }
 });
 REG("Rewind",{
   order:60,
@@ -809,7 +815,7 @@ REG("Skilled Support",{
   rules: {secondFxRoll:1}
 });
 REG("Slow Heal",{
-  spellFx: t=>({tick:{heal:HEALPCT[tierIx(t)]},unique:1,sustained:false,note:"Restores "+HEALPCT[tierIx(t)]+"% of Max Total HP at the start of every turn until the battle ends"})
+  spellFx: t=>({tick:{heal:HEALPCT[tierIx(t)],physEvery:2},unique:1,sustained:false,flags:{battleOnly:1},note:"Restores "+HEALPCT[tierIx(t)]+"% of Max Total HP at the start of every turn until the battle ends; one Physical Status Effect removed every second turn"})
 });
 REG("Sonic Boom",{
   special: {spell:1,dice:200,noMods:1,dmg:x=>fl((PK_BASE(x.tier)+C.stats.SD)*(x.sdF||1))*(hasName(ST,"Amplify")?2:1),info:()=>({sonic:1,shatter:hasName(ST,"Defense Shatter")})}
@@ -872,7 +878,10 @@ REG("Tri Elemental Mastery",{
   imbueMax(st,o,v){ return Math.max(v,3); }
 });
 REG("True Doll",{
-  spell: t=>{ const c=JSON.parse(JSON.stringify(t)); c.uid=uid(); c.incoming=[]; c.log=[]; c.prompts=[]; c.id.name="Doll of "+tabName(t); TABS.push(c); const g=groupOf(t); if(g) g.members.push(TAB_ID(c)); return "Doll of "+tabName(t)+" created"; }
+  order:5,
+  // a copy Near the original that lasts 1 / 3 / 5 / 7 / 9 turns on a fixed 1 AP
+  spell: (t,tier)=>{ const c=JSON.parse(JSON.stringify(t)); c.uid=uid(); c.incoming=[]; c.log=[]; c.prompts=[]; c.id.name="Doll of "+tabName(t); const n=tierIx(tier)*2+1; c.cur.doll=n; c.cur.ap=1; TABS.push(c); const g=groupOf(t); if(g) g.members.push(TAB_ID(c)); return "Doll of "+tabName(t)+" created ("+n+" turn"+(n>1?"s":"")+", 1 AP, no EP)"; },
+  always: {turnStart(st,notes){ if(st.cur.doll==null) return; st.cur.ap=1; st.cur.doll--; if(st.cur.doll<=0){ const c=computeFor(st); c.parts.forEach(p=>st.hp[p.n]=0); delete st.cur.doll; notes.push("True Doll: it turns into goo (with its Items)"); } else notes.push("True Doll: 1 AP, "+st.cur.doll+" turn(s) left"); }}
 });
 REG("True Elemental Mastery",{
   order:5,
@@ -951,7 +960,8 @@ REG("Wall",{
   always: {afterHit(st,p){ if(!p.wallBurst) return; const h=holdsOf(st).pen; h.forEach(x=>endPen(x.t,x.hole,"disrupted by Barrier Burst")); addEffect(st,{name:"Barrier Burst",src:p.from,dis:["GRA"],turns:1,note:"Can't make Grapple Rolls"}); return "Barrier Burst: "+(h.length?"Penetration disrupted, ":"")+"no Grapple Rolls for 1 turn"; }}
 });
 REG("Weightless",{
-  spellFx: ()=>({mods:{"WC/":4},flags:{dmgTakenX:4},note:"Feather Weight bonuses ×2, Escape / Struggle penalties ×2, damage taken ×4, WC ÷4"})
+  // Feather Weight's ±25 doubled (+25 / −25 on top)
+  spellFx: ()=>({mods:{EVA:25,ATT:25,LEW:25,ESC:-25,STR:-25,"WC/":4},flags:{dmgTakenX:4},note:"Feather Weight bonuses ×2 (Evasion / Attack / Lewd +50), Escape / Struggle penalties ×2 (−50), damage taken ×4, WC ÷4"})
 });
 REG("White Armoury",{
   ability: {cost:{AP:1},ui:()=>numIn("MJ"),use:i=>{ const n=Math.min(+i.n||0,trkGet(ST,"mj")); const v=boosted(ST,"White Armoury")?n:fl(n/2); if(v<1){ note("Needs enough Milk Jugs for OD 1 (MJ ÷ 2)."); return false; } trkAdd(ST,"mj",-n); giveItem(ST,"Weapon User","Milk weapon ("+n+" MJ: damage & OD "+v+")",{od:v}); return "Milk weapon from "+n+" MJ (damage & OD "+v+")"; }}

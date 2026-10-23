@@ -59,6 +59,7 @@ function fxTurnStart(st,notes){ const sC=st===ST?C:computeFor(st);
   for(const e of fxList(st).filter(e=>e.upkeepAP)){ if(st.cur.ap>=e.upkeepAP){ st.cur.ap-=e.upkeepAP; notes.push(e.name+" kept up (−"+e.upkeepAP+" AP)"); } else { removeEffect(st,e.id); notes.push(e.name+" ended (no AP)"); } }
   if(!auto("fxTicks")) return;
   for(const e of fxList(st)){
+    if(e.tick&&e.tick.physEvery&&sC.hpOf("Main Body")>0){ e.tc=(e.tc|0)+1; if(e.tc%e.tick.physEvery===0){ const i=st.status.findIndex(x=>(STATUS[x.name]||{}).t==="Physical"); if(i>=0) notes.push(e.name+": "+st.status.splice(i,1)[0].name+" removed"); } }   // tick.physEvery: a Physical Status Effect removed every n turns
     if(e.tick&&e.tick.heal&&!fxFlag(st,"noHeal")&&sC.hpOf("Main Body")>0){ if(e.tick.all){ sC.parts.forEach(p=>{ const mx=sC.maxOf(p.n); st.hp[p.n]=Math.min(mx*ovX(e,st),sC.hpOf(p.n)+Math.ceil(mx*e.tick.heal/100)); }); notes.push(e.name+": +"+e.tick.heal+"% HP to every body part"); }
       else { const h=Math.ceil(sC.totalHPmax*e.tick.heal/100); st.hp["Main Body"]=Math.min(sC.maxOf("Main Body")*ovX(e,st),sC.hpOf("Main Body")+h); notes.push(e.name+": +"+h+" HP"); } }
     if(e.flags&&e.flags.autoRevive&&sC.hpOf("Main Body")<=0){ const full=regRule(tabOf(e.sus&&e.sus.by)||st,"fullRevive"); sC.parts.forEach(p=>{ if(sC.hpOf(p.n)<=0) st.hp[p.n]=full?sC.maxOf(p.n):1; }); removeEffect(st,e.id); notes.push("Auto-Revive: revived"); } } }
