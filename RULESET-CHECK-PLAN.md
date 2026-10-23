@@ -8,7 +8,9 @@ Written 2026-10-23 at v0.4.19, for a new session.
 
 **Phase 2** done (v0.4.21, 2026-10-23): 230 entries: 148 ok, 45 fixed, 37 gap.
 
-**Phase 3** done (v0.4.22, 2026-10-23): 134 entries: 102 ok, 16 fixed, 16 gap. Next: Phase 4 (with Energy Blast's casting modes, user decision).
+**Phase 3** done (v0.4.22, 2026-10-23): 134 entries: 102 ok, 16 fixed, 16 gap.
+
+**Phase 4** done (v0.4.23, 2026-10-23): 249 T4 entries (15 had been checked earlier) plus Weightless, Shield Bearer, Energy Blast (casting modes), Levitation, Flight, Invigorate / Enfeeble: 255 rows, 166 ok, 59 fixed, 30 gap. Next: Phase 5 (T5 families).
 
 **User decisions (2026-10-23):** one version per phase; easiest first (1 → 6); prompt only where a choice changes what happens mechanically (body-part targets, which roll gets halved, Petrified), pure GM / narrative calls stay rule text; readings that need the rules author go in `RULES-FOR-CLARIFICATION.md` (also when the user rules on them).
 
@@ -71,7 +73,7 @@ Each phase ends with the full check and, if the user wants, a version bump (see 
   - "once per turn / battle" limits;
   - stacking.
 
-### Phase 4: T4 interactive (263)
+### Phase 4: T4 interactive (263) — done, v0.4.23
 - **Sub-phases:**
   - 4a Magic Traits by school (107): Tychokinesis, Enthrallment, Hemokinesis, Hallucikinesis, Erokinesis, Animakinesis, Transmutation, Telepathy, Lactokinesis, Manakinesis, Gyrokinesis …
   - 4b Physical (45).

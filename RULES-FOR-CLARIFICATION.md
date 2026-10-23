@@ -32,6 +32,13 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Life Drain (Magic · Hemokinesis) | "Each Successful Use of Life Drain will Remove One Physical Status Effect." | Removed from the caster or from the target? | From the caster (it heals them). |
 | Self-Sufficiency (Blessing) | "Roll Results can exceed 100. The Max Dice Size is 200." | What is the highest result: 200, or no cap? | Results are capped at 200. |
 | Continence (Blessing) | "Mana Loss ÷ 5 = Temporary Blessing Strength Lost / Result Of Failed Resistance Roll = …" | Which Mana Loss does Semen entering an orifice cause? | A flat −5 Strength for Semen (Unsullied Body's number); a Forced Ejaculation costs its Mana ÷ 5. |
+| Leave Luck To The Heavens (Magic · Tychokinesis) | The Consequence table numbers "54" twice (Halve AP; Temporarily Gain One Trait) and still ends at 100 | Which one is 54, and is the list really 101 long? | The printed numbers: 54 = Halve AP; gaining a Trait isn't reachable. |
+| Invisibility (Magic · Hallucikinesis) | "Opponents … 10 Sided Dice for Evasion, Shield, and Barrier Rolls against Physical Actions … Using an Offensive Roll … will prematurely end this effect" | Does the Offensive Roll that ends Invisibility still get the d10 defences? | Yes (otherwise the clause only matters with Unseen Danger). |
+| Hibernate (Magic · Enthrallment) | Stage table: "Barely conscious. All Rolls … done Twice. Lower Roll is Chosen. / AP Cost is Doubled. / Can only make Resistance and Sensitivity Rolls" | Is "AP Cost is Doubled" Stage 5 or Stage 6? | Stage 5 (and it stays at Stage 6). |
+| Hostage (Physical · Defense) | "All Offensive Rolls against their Main Body are Quartered (Rounded Down)" | The roll, or the damage? | The roll's total (v0.4.22 and before: the damage). |
+| Stealth (Physical · Deception) | "All Opponents will be forced to Roll with a 10 Sided Dice for All Offensive Rolls and Evasion against them. This lasts until they are hit or they make an Offensive Roll." | Does the Offensive Roll that ends Stealth get the d10 Evasion? | Yes, as with Invisibility. |
+| Minion Recruitment (Soul · Koinos Kosmos) | "HP ÷ 20 = Minion Multiplier For Either HP Or MM / Mana ÷ 100 = …" | Is the multiplier the quotient itself (40 HP → ×2) or added to ×1 (40 HP → ×3)? | Added to ×1: 1 + HP ÷ 20 (rounded down). |
+| Energy Blast (Soul · Idios Kosmos) | Charge: "Add the Damage of their Energy Blast to the Next Attack they or an Ally make … Up to a Max of Three Charges" | Do several held Charges all go into one Attack? | Yes: the next Attack uses every held Charge. Polemokinesis Charge works the same. |
 
 ## Settled (user rulings)
 

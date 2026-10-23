@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.4.22",
+  "version": "0.4.23",
   "changelog": [
+    {
+      "v": "0.4.23",
+      "date": "2026-10-23",
+      "notes": [
+        "Ruleset check phase 4: the 249 T4 interactive entries, Energy Blast casting modes, Shield Bearer's Shield Roll, Levitation / Flight / Invigorate / Enfeeble"
+      ]
+    },
     {
       "v": "0.4.22",
       "date": "2026-10-23",
