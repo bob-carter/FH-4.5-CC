@@ -12,7 +12,7 @@ function resCheck(st,need,label){ const sC=computeFor(st); const d=sC.dice.RES||
 function auraMods(st){ const d=groupDyn(st); const mem=d.g?d.g.members.map(tabOf).filter(s=>s&&s!==st):[]; return regFire("groupMods",st,d,mem).flat(); }
 
 // ---- checks before acting against / moving / casting (run in doCombatRoll and moveTo): the records' actGate
-// (text = the action is lost or changed, "fatigue" = the Spell fizzles)
+// (text = the action is lost or changed, "fatigue" = the Spell costs double Mana)
 function actGate(key,spell,ts){ return regFirst("actGate",ST,key,spell,ts,rollTargets())||""; }
 
 // ---- start of a character's turn (from End Turn), before the Blessing & Curse band: turnStart orders 0–10

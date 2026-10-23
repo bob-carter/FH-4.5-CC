@@ -148,6 +148,8 @@ function lactForce(st){ return !regFirst("lactResist",st); }
 // actions that trigger a Non-Erotic Sensitivity Roll for the roller (Aphrodisiac Fluid, Fetish Fuel)
 function actionTriggers(name){ const out=[]; if(fxFlag(ST,"aphroFluid")) out.push("Aphrodisiac Fluid: "+sensAs(ST,"NE",-10,"Aphrodisiac Fluid")); const f=fxFlag(ST,"fetish"); if(f&&name&&f.flags.fetish===name) out.push("Fetish Fuel: "+sensAs(ST,"NE",0,"Fetish Fuel")); return out.join(" · "); }
 // target selection: the records' targets calls
+// the roller with this id is binding or penetrating them
+function heldBy(t,id){ return id!=null&&(Object.entries(t.boundBy||{}).some(([l,b])=>b&&t.bound[l]&&b.by===id)||Object.entries(t.penBy||{}).some(([h,b])=>b&&(t.pen[h]|0)>0&&b.by===id)); }
 function heldByOpp(t){ return Object.entries(t.boundBy||{}).some(([l,b])=>b&&t.bound[l]&&tabOf(b.by)&&!isAlly(tabOf(b.by),t))||Object.entries(t.penBy||{}).some(([h,b])=>b&&(t.pen[h]|0)>0&&tabOf(b.by)&&!isAlly(tabOf(b.by),t)); }
 { const rt=rollTargets; rollTargets=function(){ const L=rt(); return REG_N?regReduce("targets",ST,L):L; }; }
 

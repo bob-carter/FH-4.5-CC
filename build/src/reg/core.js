@@ -106,7 +106,7 @@
 //                  corrWatch    virginWatch (commit) CM adjustment before    —
 //   Groups         groupMods    auraMods            group dynamics, group members   [[key, value, source], …]
 //                  actGate      actGate (before a roll)  key, spell, trait Spell, targets   text: the action is lost
-//                                                                            ("fatigue": the Spell fizzles); first wins
+//                                                                            ("fatigue": the Spell costs double Mana); first wins
 //                  targets      rollTargets (more.js) the target list         the target list
 //                  grantOut     grantX (giver)      factor, receiver         factor (bonuses / Mana / HP to an ally)
 //                  grantIn      grantX (receiver)   factor, giver            factor

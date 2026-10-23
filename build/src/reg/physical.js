@@ -78,7 +78,7 @@ REG("Cleave",{
 REG("Clit Play",{
   order:5,
   orders: {send:5.1},
-  send(st,o,P){ if(P.type==="LEW"&&P.zone==="CT") P.sensBonus=10; }
+  send(st,o,P){ if(P.type==="LEW"&&P.zone==="CT") P.sensBonus=(P.sensBonus|0)+10; }
 });
 REG("Code Swap",{
   ability: {ok:()=>inBattle()&&!hasName(ST,"Technokinesis")?"Only on a Rest":"",use:()=>"Swap one Trait on your Tech now (edit the Cybernetics / Frame / item)"}
@@ -283,7 +283,7 @@ REG("Natural Lube",{
 REG("Nipple Play",{
   order:5,
   orders: {send:5.09},
-  send(st,o,P){ if(P.type==="LEW"&&P.zone==="N") P.sensBonus=10; }
+  send(st,o,P){ if(P.type==="LEW"&&P.zone==="N") P.sensBonus=(P.sensBonus|0)+10; }
 });
 REG("Nitro Charge",{
   ability: {cost:{AP:1},toggle:()=>!!fxNamed(ST,"Nitro Charge"),use:()=>{ const o=fxNamed(ST,"Nitro Charge"); if(o){ removeEffect(ST,o.id); return "Nitro Charge off"; } const e=fxNamed(ST,"Energy Conserver"); if(e) removeEffect(ST,e.id); const pa=ST.items.some(x=>x.eq&&/Power Armor/.test(itemName(x)))||(ST.items.some(x=>(x.mods||[]).some(m=>m&&m.n==="Power Armor Upgrade")));
@@ -298,8 +298,8 @@ REG("Parry",{
 });
 REG("Patience Is A Virtue",{
   order:5,
-  // unused AP carries into the next turn
-  carryAP(st){ return Math.max(0,st.cur.ap|0); }
+  // unused AP carries into the next turn; carried AP is spent first and isn't carried again
+  carryAP(st){ return Math.max(0,Math.min(st.cur.ap|0,computeFor(st).stats.AP|0)); }
 });
 REG("Pheromone Attraction",{
   rules: {pheromoneAttraction:1}
@@ -333,8 +333,8 @@ REG("Proper Cleaning",{
 REG("Protector",{
   order:5,
   orders: {"aura.rxButtons":5.01},
-  // a Near ally can take a single-target roll for them
-  aura: {rxButtons(t,o,st,p){ if(p.multi||!isAlly(t,st)||rangeBetween(st,t)!=="Near") return; return `<button class="sm" data-a="incMove" data-id="${p.id}" data-to="${TAB_ID(t)}" data-k="protect">${esc(tabName(t))} protects</button>`; }}
+  // a Near ally can take a single-target roll for them (not against an opponent grappling / penetrating them)
+  aura: {rxButtons(t,o,st,p){ if(p.multi||!isAlly(t,st)||rangeBetween(st,t)!=="Near"||heldBy(st,p.fromId)) return; return `<button class="sm" data-a="incMove" data-id="${p.id}" data-to="${TAB_ID(t)}" data-k="protect">${esc(tabName(t))} protects</button>`; }}
 });
 REG("Quick Change",{
   rules: {quickChange:1}

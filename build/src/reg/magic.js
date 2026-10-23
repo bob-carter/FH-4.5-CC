@@ -239,7 +239,7 @@ REG("Fate Defiance",{
 REG("Fatigue",{
   order:5,
   orders: {"always.actGate":5.04},
-  // opponents in its reach casting: Resistance 50, or the Spell fizzles
+  // opponents in its reach casting: Resistance 50, or the Spell costs double Mana
   always: {actGate(st,key,spell,ts){ if((spell||ts)&&TABS.some(t=>t!==st&&!isAlly(t,st)&&hasName(t,"Fatigue")&&reachOf(t,"Fatigue").includes(st))&&!resCheck(st,50,"Fatigue")) return "fatigue"; }}
 });
 REG("Fertilization Mark",{
@@ -423,7 +423,7 @@ REG("Item Flux",{
 REG("Item Reconstruction",{
   order:20,
   orders: {turnStart:20.15},
-  // equipped items and clothing mend once per turn (10% per copy, up to 50%)
+  // equipped items and clothing mend once per turn (20% with one copy, +10% per extra copy, up to 50%)
   turnStart(st,o,notes){ const n=st.traits.filter(x=>x.on!==false&&BYKEY[x.key]&&BYKEY[x.key].n==="Item Reconstruction").length; if(!n) return; const pc=[0.1,0.2,0.3,0.4,0.5][Math.min(4,n)]; let k=0;
     st.items.forEach(x=>{ if(x.eq&&x.odMax&&x.od>0&&x.od<x.odMax){ x.od=Math.min(x.odMax,x.od+Math.ceil(x.odMax*pc)); k++; } });
     st.clothes.forEach(c=>{ if(c.eq===false) return; for(const p in c.parts){ const mx=effMax(c,p); if(c.parts[p].cd>0&&c.parts[p].cd<mx){ c.parts[p].cd=Math.min(mx,c.parts[p].cd+Math.ceil(mx*pc)); k++; } } });
@@ -452,7 +452,8 @@ REG("Lewd Healing",{
 REG("Life Drain",{
   order:5,
   orders: {landed:5.04},
-  landed(A,o,T,p,dealt){ if(hitIsPhys(p)&&dealt>0){ const aC=computeFor(A); A.hp["Main Body"]=Math.min(aC.maxOf("Main Body"),aC.hpOf("Main Body")+dealt); return "Life Drain: "+tabName(A)+" +"+dealt+" HP"; } }
+  // a Physical Offensive Roll that deals damage heals their Main Body by that much and removes one of their Physical Status Effects
+  landed(A,o,T,p,dealt){ if(hitIsPhys(p)&&dealt>0){ const aC=computeFor(A); A.hp["Main Body"]=Math.min(aC.maxOf("Main Body"),aC.hpOf("Main Body")+dealt); const i=A.status.findIndex(x=>(STATUS[x.name]||{}).t==="Physical"), gone=i>=0?A.status.splice(i,1)[0].name:""; return "Life Drain: "+tabName(A)+" +"+dealt+" HP"+(gone?", "+gone+" removed":""); } }
 });
 REG("Living Item",{
   spell: ()=>{ const {t,o}=pickItem(); if(!o) return "choose the item"; const frag=ST.items.findIndex(x=>/Soul Fragment/.test(itemName(x))); if(frag<0) return "needs an equipped Soul Fragment"; ST.items.splice(frag,1); addMod(o,{n:"Tsukumogami",mode:"",soul:""}); return itemName(o)+" becomes a Tsukumogami (choose its Soul on the item)"; }
@@ -515,15 +516,21 @@ REG("Mana Drip",{
   orders: {landed:5.03},
   landed(A,o,T,p){ if(!OFFR.concat(["SPELL"]).includes(p.type)) return; const n=fl((computeFor(A).stats.MR|0)/(boosted(A,"Mana Drip")?2:4)); if(n){ A.cur.mm+=n; return "Mana Drip: +"+n+" Mana"; } }
 });
+const loanLocked=st=>trkGet(st,"loan")>0&&(st.cur.loanTurns|0)>=50+(boosted(st,"Mana Loan")?5:0);
 REG("Mana Loan",{
   order:5,
   orders: {trackerUI:5.01,"always.turnStart":50.07},
   // when Mana runs short, borrow the rest (max 10,000 owed)
-  coverMana(st,o,c){ if(payWith()!=="MM") return false; const short=c-st.cur.mm; if(short<=0) return true; if(trkGet(st,"loan")+short>10000) return false; trkAdd(st,"loan",short); st.cur.mm+=short; log("Mana Loan","Borrowed "+short+" Mana (owed "+trkGet(st,"loan")+")"); return true; },
+  coverMana(st,o,c){ if(payWith()!=="MM"||loanLocked(st)) return false; const short=c-st.cur.mm; if(short<=0) return true; if(trkGet(st,"loan")+short>10000) return false; trkAdd(st,"loan",short); st.cur.mm+=short; log("Mana Loan","Borrowed "+short+" Mana (owed "+trkGet(st,"loan")+")"); return true; },
   trackerUI(st){ if(trkGet(st,"loan")) return `<button class="sm" data-a="loanRepay">Repay from Mana</button>`; },
   actions: {loanRepay(){ const n=Math.min(ST.cur.mm,trkGet(ST,"loan")); ST.cur.mm-=n; trkAdd(ST,"loan",-n); log("Mana Loan","Repaid "+n+" (owed "+trkGet(ST,"loan")+")"); commit(); }},
-  // unpaid debt eats MR after 10 / 20 turns (+5 each with Prodigious Spellslinger)
-  always: {turnStart(st,notes){ if(trkGet(st,"loan")>0){ st.cur.loanTurns=(st.cur.loanTurns|0)+1; const add=boosted(st,"Mana Loan")?5:0; const mr=computeFor(st).stats.MR|0; const part=st.cur.loanTurns>=20+add?mr:st.cur.loanTurns>=10+add?fl(mr/2):0; if(part>0){ const n=Math.min(part,trkGet(st,"loan"),st.cur.mm); st.cur.mm-=n; trkAdd(st,"loan",-n); notes.push("Mana Loan ("+st.cur.loanTurns+" turns owed): "+n+" MR goes to the debt"); } } else st.cur.loanTurns=0; }}
+  // unpaid debt (+5 turns each with Prodigious Spellslinger): MR to the debt after 10 / 20 turns, 5% Max HP True Damage
+  // to the Main Body each turn after 30, other HP / Mana gains to the debt after 40 (by hand), no Mana use after 50
+  always: {turnStart(st,notes){ if(trkGet(st,"loan")>0){ const n0=st.cur.loanTurns=(st.cur.loanTurns|0)+1; const add=boosted(st,"Mana Loan")?5:0; const sc=computeFor(st), mr=sc.stats.MR|0; const part=n0>=20+add?mr:n0>=10+add?fl(mr/2):0; if(part>0){ const n=Math.min(part,trkGet(st,"loan"),st.cur.mm); st.cur.mm-=n; trkAdd(st,"loan",-n); notes.push("Mana Loan ("+n0+" turns owed): "+n+" MR goes to the debt"); }
+      if(n0>=30+add){ const d=fl(sc.totalHPmax*0.05); st.hp["Main Body"]=Math.max(0,sc.hpOf("Main Body")-d); notes.push("Mana Loan: "+d+" True Damage to the Main Body"); }
+      if(n0>=40+add) notes.push("Mana Loan: all HP and Mana gained goes to the debt (by hand)");
+      if(n0>=50+add) notes.push("Mana Loan: anything that requires Mana is disabled"); } else st.cur.loanTurns=0; },
+    actGate(st,key,spell){ if(spell&&loanLocked(st)) return "Mana Loan: 50 turns in debt, anything that requires Mana is disabled"; }}
 });
 REG("Marked",{
   spellFx: ()=>({flags:{marked:1},note:"Offensive Rolls against them use d100 and ignore negative modifiers"})
