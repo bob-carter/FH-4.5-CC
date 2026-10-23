@@ -133,6 +133,7 @@ function sendIncoming(info){
     if(info.sr){ const S=info.sr; P.sr=S.name; if(S.def) P.def=S.def.slice(); if(S.defDice) P.defDice=S.defDice; if(S.zone) P.zone=S.zone; if(S.info) Object.assign(P,S.info()); }
     if(info.imb&&info.imb.length){ P.imbue=info.imb.slice(); info.imb.forEach(n=>{ if(IMBUE[n].send) Object.assign(P,IMBUE[n].send); }); if(info.imb.includes("Glacialis: Pure")) P.iceRoll=R.iceRoll||"EVA"; { const sp=info.spell, md=R.spMode||"Normal"; let dp=sp?sp.dmg:fl(C.stats.BPD*C.pdFactor); P.dmgPotBase=dp; if(sp&&/Rapid/.test(md)) dp=fl(dp/4); if(sp&&/Power/.test(md)) dp*=3; P.dmgPot=dp; }
       if(info.imb.includes("Nympha: Corrupted")&&type==="VIO"){ P.total=P.dmgPotBase; P.label+=" (Nympha: Strength "+P.total+")"; } }
+    fxHiddenDef(P,t,["ATT","GRA","LEW","VIO"].includes(type)&&!info.ts,type==="SPELL");
     if(R.trick&&regRule(ST,"trickShot")) P.under=1;
     if(R._free) P.freeRoll=1; P.pct=info.pct; if(info.anima) P.anima=1; if(info.dense) P.multiParts=computeFor(t).parts.map(x=>x.n); if(info.spell) P.tier=info.spell.tier; if(regRule(ST,"elemBreak")&&info.imb&&info.imb.length) P.elemBreak=1;
     regSendFire(ST,t,P,info,"@0-5.025");   // the sender's send / the target's targeted, orders below 10 (Fist Deep's bonus comes between)
@@ -195,6 +196,7 @@ const ENC_ACT={
   incDefend(el){ const L=ST.incoming||[]; const p=L.find(x=>x.id===el.dataset.id); if(!p) return; const k=el.dataset.k; const R=ST.roll;
     const keep={type:R.type,part:R.part,vs:R.vs,override:R.override,ovr:R.ovr}; R.type=k; R.vs=""; if(C.parts.some(x=>x.n===p.part)&&k==="ESC") R.part=p.part; if(p.defDice&&p.defDice[k]){ R.override=true; R.ovr=p.defDice[k]; } const prev=R.lastC; R.noBonus=k==="EVA"&&!!p.noEvaBonus; doCombatRoll(); delete R.noBonus; Object.assign(R,keep);
     if(R.lastC===prev){ commit(); return; } const t=evaHalfOf(p,k,R.lastC.total); let win=p.under?t<p.total:ST.id.type==="Enemy"?t>p.total:t>=p.total;
+    { const A0=tabOf(p.fromId), rv=[ST,A0].filter(x=>x&&fxFlag(x,"reverse")); if(rv.length%2){ win=!win; log(fxFlag(rv[0],"reverse").name,rv.map(tabName).join(", ")+": the contest's result is reversed"); } }   // a reverse effect on either side flips the contest
     if(k==="EVA"&&!win&&R.lastC.top&&regRule(ST,"swagger")){ win=true; log("Swagger","Top 20% Evasion: automatic success"); }
     if(k==="EVA"&&p.type==="GRA"&&/Arm|Leg/.test(p.part)&&R.lastC.bot&&regRule(ST,"squeezingHug")){ const A=tabOf(p.fromId); if(A){ const lim=/Arm/.test(p.part)?/Arm/:/Leg/; computeFor(A).parts.filter(x=>lim.test(x.n)).forEach(x=>{ A.bound[x.n]=true; (A.boundBy=A.boundBy||{})[x.n]={by:TAB_ID(ST),name:tabName(ST)}; (A.boundStr=A.boundStr||{})[x.n]=50; }); log("Squeezing Hug",tabName(A)+"'s "+(/Arm/.test(p.part)?"Arms":"Legs")+" are Bound"); } }
     { const need=p.clingy===2?3:2; if(win&&k==="RES"&&p.clingy&&(p.res1|0)<need-1){ p.res1=(p.res1|0)+1; p.tried.push("Resistance "+t+" ("+p.res1+" of "+need+")"); log("Clingy Miasma",(need-p.res1)+" more successful Resistance Roll"+(need-p.res1>1?"s are":" is")+" needed"); commit(); return; } }

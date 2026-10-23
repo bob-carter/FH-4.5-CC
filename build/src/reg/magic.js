@@ -50,7 +50,10 @@ REG("Beyond The Impossible",{
   spellFx: ()=>({flags:{noClamp:1},note:"Roll results can go above the cap and below 1"})
 });
 REG("Black Box",{
-  spellFx: ()=>({flags:{noMove:1,noTarget:1},note:"Sensory deprivation: can't move or target (and the other listed disables)"})
+  order:5,
+  spellFx: ()=>({dis:["EVA"],flags:{noMove:1,noTarget:1,blackBox:1},note:"Sensory deprivation: can't move, target or Evade. Resistance 70 at the start of each turn breaks free (+10 per failure)"}),
+  // at the start of their turn: Resistance 70 to regain their senses, +10 per earlier failure
+  always: {turnStart(st,notes){ fxList(st).filter(x=>x.flags&&x.flags.blackBox).forEach(x=>{ const tot=rollTotal(st,"RES").total+10*(x.fails|0); if(tot>=70){ removeEffect(st,x.id); notes.push(x.name+": senses regained (Resistance "+tot+")"); } else { x.fails=(x.fails|0)+1; notes.push(x.name+": Resistance "+tot+" < 70"); } }); }}
 });
 REG("Body Sacrifice",{
   ability: {ui:()=>sel("",C.parts.map(p=>p.n),"Main Body",'class="abil-in" data-in="p" style="width:auto"')+numIn("HP"),use:i=>{ const n=+i.n||0; if(n<=0) return false; ST.hp[i.p]=Math.max(0,C.hpOf(i.p)-n); ST.cur.sacrifice=(ST.cur.sacrifice|0)+n; return i.p+" −"+n+" HP: next Attack +"+ST.cur.sacrifice+" damage"; }}
@@ -215,14 +218,28 @@ REG("Exonerate",{
   t.prompts.push({id:uid(),title:"Exonerate",text:tabName(ST)+" offers to remove a Curse (only if you are willing).",btns:L.map(([o])=>({label:"Remove "+BYKEY[o.key].n,fn:"bcRemove",arg:o.id})).concat([{label:"Refuse",fn:"none"}])}); return tabName(t)+" may choose a Curse to remove"; }
 });
 REG("Eyes On Me",{
-  spellFx: (t,x)=>({flags:{taunt:x.caster?TAB_ID(x.caster):"",hold:HOLD[tierIx(t)]},note:"Must target "+(x.caster?tabName(x.caster):"the caster")+" unless a Resistance Roll ≥ "+HOLD[tierIx(t)]+" (once per turn)"})
+  order:5,
+  // strength: the tier's 20 / 40 / 60 / 80 / 100 plus the caster's Attack or Lewd modifier (the higher)
+  spellFx: (t,x)=>{ const cc=x.caster?computeFor(x.caster):null, m=cc?Math.max((cc.rolls.ATT||{}).add|0,(cc.rolls.LEW||{}).add|0):0, h=HOLD[tierIx(t)]+m;
+    return {flags:{taunt:x.caster?TAB_ID(x.caster):"",hold:h},note:"Must target "+(x.caster?tabName(x.caster):"the caster")+" with Offensive Rolls; Resistance "+h+"+ once per turn breaks free (and ends the Spell)"}; },
+  always: {
+    // Offensive Rolls and Spells only at the caster
+    actGate(st,key,spell,ts,T){ const e=fxFlag(st,"taunt"); if(!e||!(OFFR.includes(key)||spell)) return; const by=tabOf(e.flags.taunt); if(by&&T.some(t=>t!==by&&!isAlly(t,st))) return e.name+": "+tabName(st)+" can only target "+tabName(by); },
+    // once per turn, at the start of their turn: Resistance against its strength; breaking free ends the Spell
+    turnStart(st,notes){ const e=fxFlag(st,"taunt"); if(!e) return; const tot=rollTotal(st,"RES").total; if(tot>=(e.flags.hold|0)){ fxEnd(st,e,"broke free"); notes.push(e.name+": Resistance "+tot+" ≥ "+e.flags.hold+": broke free (the Spell ends)"); } else notes.push(e.name+": Resistance "+tot+" < "+e.flags.hold); }
+  }
 });
 REG("Fabricated Threat",{
   special: {spell:1,roll:"ATT",noDmg:1,gate:(raw,dice,tier)=>{ const pct={Minor:20,Moderate:40,Major:60,Monumental:80,Magnificent:100}[tier]||20; return raw>dice-Math.ceil(dice*pct/100)?"":"Not convincing (needs the top "+pct+"% of the dice): the opponents see through the illusion"; },
     land:()=>"An illusion: no damage, but it looked real (they had to use every defence)"}
 });
 REG("False Doll",{
-  spell: (t,tier)=>{ const n=tierIx(tier)+1; addEffect(t,{name:"False Doll",src:"False Doll",unique:1,turns:1,note:n+" decoy(s): attackers roll d"+(n+1)+" first and only hit on a 1; decoys can't Evade"}); return n+" decoys"; }
+  // 1 / 3 / 5 / 7 / 9 Dolls until the Original is found; moves freely while Threatened / Surrounded
+  spell: (t,tier)=>{ const n=tierIx(tier)*2+1; addEffect(t,{name:"False Doll",src:"False Doll",unique:1,dolls:n,flags:{freeMove:1},note:n+" decoy(s): a single-target roll at them rolls d(Dolls + 1) first and only hits on a 1 (an AOE: 1 + extra targets, by hand); a miss removes a Doll"}); return n+" decoys"; },
+  // single-target rolls at the caster: the decoy roll
+  always: {block(st){ const k=st.roll.type||""; if(!OFFR.includes(k)&&!k.startsWith("SPELL")&&!k.startsWith("SR:")) return; const T=rollTargets(); if(T.length!==1||T[0]===st) return; const t=T[0], e=fxNamed(t,"False Doll"); if(!e||immuneTo(st,"False Doll")) return; const n=e.dolls|0, r=rnd(n+1);
+    if(r===1){ fxEnd(t,e,"the Original was found"); log("False Doll","d"+(n+1)+" = 1: "+tabName(st)+" found the Original; every Doll disappears"); return; }
+    if(auto("actAP")&&st.cur.ap>0) st.cur.ap--; e.dolls=n-1; e.note=e.dolls+" decoy(s) left"; if(e.dolls<=0) fxEnd(t,e,"every Doll is gone"); return ["False Doll","d"+(n+1)+" = "+r+": a decoy was hit and disappears ("+Math.max(0,e.dolls)+" left)"]; }}
 });
 REG("False Shapeshifter",{
   ability: {ok:()=>Object.values(ST.cur.fsLeft||{}).some(v=>v>0)?"":"Cast False Shapeshifter first (each cast gives changes by tier)",ui:()=>{ const L=Object.entries(ST.cur.fsLeft||{}).filter(([,v])=>v>0).map(([id,v])=>[id,tabName(tabOf(id)||ST)+" ("+v+" left)"]); const t=tabOf((L[0]||[])[0])||ST; return sel("",L,"",'class="abil-in" data-in="t" style="width:auto"')+sel("",shapeOptions(t),"",'class="abil-in" data-in="k" style="width:auto"'); },
@@ -283,6 +300,9 @@ REG("Fulgur: Pure",{
   imbue: {rolls:["ATT"],send:{ignoreDN:1},status:{n:"Paralyzed",at:"Head",wet:1},land:()=>"Fulgur: ignores Damage Negation"}
 });
 REG("Gemstone Encrustment",{
+  order:10,
+  // a successful rest gives the sacrificed Max MM back
+  rest(st){ const L=fxList(st).filter(e=>e.name==="Gemstone Encrustment"); if(!L.length) return; L.forEach(e=>removeEffect(st,e.id)); return "Gemstone Encrustment: sacrificed Max MM restored"; },
   ability: {cost:{AP:2},ui:()=>{ const L=ST.items.concat(ST.clothes).filter(o=>o.parts||BYKEY[o.key]); return sel("",L.map(o=>[o.id,itemName(o)]),"",'class="abil-in" data-in="k" style="width:auto"')+numIn("Max MM to sacrifice",100); },
     use:i=>{ const o=ST.items.concat(ST.clothes).find(x=>x.id===i.k); const n=Math.max(0,+i.n||0); if(!o||!n) return false; const g=GEMS.slice().reverse().find(x=>x[2]<=n)||GEMS[0]; addMod(o,{n:"Gemstone Accessory",gem:g[0]}); addEffect(ST,{name:"Gemstone Encrustment",src:"Gemstone Encrustment",mods:{MM:-n},note:"Max MM sacrificed until a successful Rest"}); return itemName(o)+" gets an empty "+g[0]+" Gemstone (−"+n+" Max MM until you Rest)"; }}
 });
@@ -312,7 +332,7 @@ REG("Haste",{
 REG("Heart Knight",{
   // boosted: its Mana cost uses this Spell tier
   boostTier: "Major",
-  spellFx: ()=>({dice:{CORE:100},mods:{"OFF*":2,"EVA*":2,"ESC*":2,"STR*":2},note:"Offensive / Evasion / Escape / Struggle use d100 and are doubled (plus the listed boosts)"})
+  spellFx: ()=>({dice:{CORE:100},mods:{"OFF*":2,"EVA*":2,"ESC*":2,"STR*":2,"BPD*":2,"SP*":2,"MR*":2,"AP*":2},flags:{dmgTakenHalf:1},note:"Offensive / Evasion / Escape / Struggle use d100 and are doubled; BPD, SP, MR and AP doubled; damage received halved. Status Effects and Sensitivity results ignored (by hand); devoted to the caster"})
 });
 REG("Heartthrob",{
   order:5,
@@ -340,8 +360,12 @@ REG("Heavenly Depths",{
 REG("Help Me",{
   special: {roll:"CUR",boostAoe:"group",noAP:1,once:"turn",ok:voiceBlock,def:["RES"],replace:1,land:p=>{ addEffect(ST,{name:"Help Me",src:p.from,turns:1,note:"Must use one of their Spells to benefit "+p.from+" next turn"}); return "Compelled to help "+p.from; }}
 });
+// the conditions met by t (two are needed, or a Surrender)
+const brainConds=(t,by)=>[["AP 0",(t.cur.ap|0)<=0],["1000 PP",(t.cur.pp|0)>=1000],["Cursed by them",t.bc.some(o=>BYKEY[o.key]&&BYKEY[o.key].b==="Curse"&&o.by===TAB_ID(by)&&!o.dis)],["Ahegao",t.status.some(s=>s.name==="Ahegao")],["Mindbreak",t.status.some(s=>s.name==="Mindbreak")]].filter(c=>c[1]).map(c=>c[0]);
 REG("Heroic Brainwashing",{
-  special: {roll:"CUR",def:["RES"],replace:1,land:p=>{ const A=tabOf(p.fromId); if(A) ST.side=sideOf(A); return "Brainwashed: now on "+p.from+"'s side"; }}
+  // no roll: any two conditions (or a Surrender) convert the opponent to their side
+  ability: {ui:()=>pickTab(TABS.filter(t=>t!==ST&&!isAlly(t,ST)),"opponent"),use:i=>{ const t=tabOf(i.t); if(!t) return false; const L=brainConds(t,ST), sur=t.status.some(s=>s.name==="Surrender");
+    if(L.length<2&&!sur) return tabName(t)+" meets "+(L.length?L.join(", "):"no condition")+": two are needed (or a Surrender)"; t.side=sideOf(ST); return tabName(t)+" is now on "+tabName(ST)+"'s side ("+(sur?"Surrender":L.join(" + "))+")"; }}
 });
 REG("Heroine Fallen",{
   order:20,
@@ -369,9 +393,14 @@ REG("Hope",{
   spellFx: ()=>({dice:{CORE:100},note:"Offensive, Evasion, Escape and Struggle use d100"})
 });
 REG("Hypnagogic Tone",{
+  order:5,
   ability: {once:"turn",ui:()=>pickTab(TABS.filter(t=>t!==ST&&!isAlly(t,ST)),boosted(ST,"Hypnagogic Tone")?"opponent (whole group)":"opponent"),use:i=>{ const t0=tabOf(i.t); if(!t0) return false; const g=groupOf(t0);
     const hv=fxFlag(ST,"spiral")?10:5; const L=boosted(ST,"Hypnagogic Tone")&&g?g.members.map(tabOf).filter(x=>x&&x!==ST&&!isAlly(x,ST)):[t0];
-    return L.map(t=>{ const o=fxNamed(t,"Hypnagogic Tone"); if(o){ o.mods.RES=(o.mods.RES|0)-hv; } else addEffect(t,{name:"Hypnagogic Tone",src:tabName(ST),mods:{RES:-hv},note:"Cumulative −"+hv+" Resistance until the listed removal conditions"}); return tabName(t)+" Resistance "+(o?o.mods.RES:-hv); }).join(", "); }}
+    return L.map(t=>{ const o=fxNamed(t,"Hypnagogic Tone"); if(o){ o.mods.RES=(o.mods.RES|0)-hv; } else addEffect(t,{name:"Hypnagogic Tone",src:tabName(ST),by:TAB_ID(ST),mods:{RES:-hv},note:"Cumulative −"+hv+" Resistance until the caster is Defeated, the battle ends or they take an Attack / Violate"}); return tabName(t)+" Resistance "+(o?o.mods.RES:-hv); }).join(", "); }},
+  // the penalty ends when they take an Attack / Violate, the caster is Defeated, or the battle ends
+  always: {accepted(st,p){ if(p.type!=="ATT"&&p.type!=="VIO") return; const e=fxNamed(st,"Hypnagogic Tone"); if(e) removeEffect(st,e.id); },
+    turnStart(st){ const e=fxNamed(st,"Hypnagogic Tone"), by=e&&tabOf(e.by); if(e&&by&&defeatedNow(by)) removeEffect(st,e.id); },
+    battleEnd(st){ const e=fxNamed(st,"Hypnagogic Tone"); if(e) removeEffect(st,e.id); }}
 });
 REG("Hypnotic Suggestion",{
   special: {roll:"CUR",boostAoe:"group",noAP:1,once:"turn",ok:voiceBlock,def:["RES"],replace:1,land:p=>{ addEffect(ST,{name:"Hypnotic Suggestion",src:p.from,turns:1,dis:["ATT","GRA","LEW","CUR","VIO"],note:"Loses their next turn following "+p.from+"'s instructions"}); return "Hypnotized for 1 turn"; }}
@@ -539,7 +568,9 @@ REG("Material Alteration",{
   spell: ()=>{ const {o}=pickItem(); if(!o) return "choose the item"; const mat=ST.roll.itemOpt&&MATERIALS[ST.roll.itemOpt]?ST.roll.itemOpt:"Metal"; addMod(o,{n:"Material Means",material:mat,spell:1,replace:1}); return itemName(o)+" becomes "+mat+" ("+MATERIALS[mat].d+")"; }
 });
 REG("Meditation",{
-  ability: {cost:{AP:2},use:()=>{ const n=ST.temps.length; ST.temps=ST.temps.filter(t=>!(t.mods&&Object.entries(t.mods).some(([k,v])=>/^(HP|MaxHP)/.test(k)&&+v<0))); return "Max Total HP restored ("+(n-ST.temps.length)+" reductions removed); lost HP stays lost"; }}
+  // Max HP reductions (effects, and Anima's soul damage) are undone; lost HP stays lost
+  ability: {cost:{AP:2},use:()=>{ const n=ST.temps.length; ST.temps=ST.temps.filter(t=>!(t.mods&&Object.entries(t.mods).some(([k,v])=>/^(HP|MaxHP)/.test(k)&&+v<0))); let a=0; if(ST.cur.animaLoss){ for(const p in ST.cur.animaLoss){ if(ST.hpMax&&ST.hpMax[p]!=null){ ST.hpMax[p]+=ST.cur.animaLoss[p]; a+=ST.cur.animaLoss[p]; } } delete ST.cur.animaLoss; }
+    return "Max Total HP restored ("+(n-ST.temps.length)+" reductions removed"+(a?", +"+a+" Max HP from Anima":"")+"); lost HP stays lost"; }}
 });
 REG("Meld",{
   ability: {ok:()=>TABS.some(t=>/^Shadow of /.test(tabName(t))&&t.cur&&t.id.name==="Shadow of "+tabName(ST))?"":"Needs your Shadow",ui:()=>pickTab(TABS.filter(t=>t!==ST&&!isAlly(t,ST)&&!fxFlag(t,"shadowless")),"opponent"),use:i=>{ const t=tabOf(i.t); if(!t) return false; addEffect(t,{name:"Meld",src:tabName(ST),unique:1,flags:{resistStr:50},note:tabName(ST)+"'s Shadow can waste their AP or force their actions. Resistance 50+ resists each turn, 90+ cancels (+5 per failure)."}); return "Shadow melds into "+tabName(t)+"'s Shadow"; }}
@@ -548,7 +579,7 @@ REG("Miniaturize",{
   spell: (t,tier)=>sizeShift(t,tier,-1)
 });
 REG("Moovement",{
-  spellFx: ()=>({dis:["EVA"].concat(ROLLSETS.PHYS),flags:{puppet:1},note:"Puppeted through the Milk they drank; no Physical Offensive Rolls or Evasion"})
+  spellFx: ()=>({dis:RED_DIS.slice(),flags:{puppet:1,noMove:1},note:"Puppeted through the Milk they drank; no Physical Offensive Rolls, Evasion or moving. Struggle 50 at the start of each turn: in control for that turn"})
 });
 REG("Necromancy",{
   spell: t=>{ const c=computeFor(t); let n=0; c.parts.forEach(p=>{ if(c.hpOf(p.n)<=0){ t.hp[p.n]=1; n++; } }); t.side=sideOf(ST); const uk=Object.keys(BYKEY).find(k=>BYKEY[k].n==="Undead"); if(uk&&!t.chars.some(o=>o.key===uk)) t.chars.push({id:uid(),key:uk,tier:0,tier2:0,v:0,k:{},c:{},on:true}); return tabName(t)+" rises as an Undead ally ("+n+" parts at 1 HP)"; }
@@ -573,7 +604,12 @@ REG("Omni-Directional",{
   rules: {omniDirectional:1}
 });
 REG("Orgasmic Gasp",{
-  special: {spell:1,def:["RES"],replace:1,land:p=>{ const R=ST.roll; R.zone=p.zone||"P"; doSensRoll(Math.max(0,56-1),"Orgasmic Gasp from "+p.from); return "Forced Orgasm (Sensitivity Roll pushed to 56+)"; }}
+  order:30,
+  // the caster picks: Orgasm (a 56 result), Direct Ejaculation (51) or both
+  rollUI(st,o,rtype,ts,R){ if(ts&&ts.name==="Orgasmic Gasp") return `<div><label>Force</label>${sel("roll.gasp",[["56","Orgasm (56)"],["51","Direct Ejaculation (51)"],["both","Both"]],R.gasp||"56")}</div>`; },
+  // a Lewd Roll Spell, contested with Struggle; the Sensitivity Roll's result is set, not raised
+  special: {spell:1,roll:"LEW",def:["STR"],replace:1,info:()=>({gasp:ST.roll.gasp||"56"}),land:p=>{ const L=p.gasp==="both"?[56,51]:[+p.gasp||56];
+    return L.map(n=>{ ST.cur.sensFixed=n; const t=sensAs(ST,p.zone||"P",0,"Orgasmic Gasp from "+p.from); delete ST.cur.sensFixed; return t; }).join(" · "); }}
 });
 REG("Overcharged",{
   boostRules: {overchargeTop40:1},
@@ -657,8 +693,12 @@ REG("Rapid Fire",{
   boostRules: {rapidTwice:1},
   rules: {rapidFire:1}
 });
+const RED_DIS=["EVA"].concat(ROLLSETS.PHYS);
 REG("Red Strings",{
-  spellFx: ()=>({dis:["EVA"].concat(ROLLSETS.PHYS),flags:{puppet:1},note:"The caster decides their actions; no Physical Offensive Rolls, Evasion or limb Spells"})
+  order:5,
+  spellFx: ()=>({dis:RED_DIS.slice(),flags:{puppet:1,noMove:1},note:"The caster decides their actions; no Physical Offensive Rolls, Evasion, limb Spells or moving. Struggle 50 at the start of each turn: in control for that turn"}),
+  // at the start of their turn: Struggle 50 to control their body this turn
+  always: {turnStart(st,notes){ fxList(st).filter(x=>x.flags&&x.flags.puppet).forEach(x=>{ const tot=rollTotal(st,"STR").total, ok=tot>=50; x.dis=ok?[]:RED_DIS.slice(); x.flags.noMove=ok?0:1; notes.push(x.name+": Struggle "+tot+(ok?" ≥ 50: in control this turn":" < 50: still a puppet")); }); }}
 });
 REG("Refresh",{
   order:5,

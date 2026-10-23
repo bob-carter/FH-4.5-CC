@@ -43,7 +43,7 @@ function curMaxClamp(){ const s=C.stats; ST.cur.mm=clamp(ST.cur.mm,0,Math.max(s.
 function itemEPD(o){ const e=BYKEY[o.key]; if(!e) return 0; const t=tierOf(e,o,1); const base=((t&&t[1])||{}).EPD||0; let ep=base; for(const m of (o.mods||[])){ if(!m||typeof m==="string") continue; const R=MODS[m.n]; if(R&&R.epd) ep+=R.epd(o,m,base); } return ep; }
 function rollBreakdown(list){ return list.filter(c=>c.v!==0||c.op!=="+").map(c=>(c.op==="+"?sgn(c.v):c.op==="*"?"×"+c.v:"÷"+c.v)+" "+c.src).join(" · "); }
 
-function doCombatRoll(){
+function doCombatRoll(){ HID_E=null;
   const R=ST.roll, d=C.dice; let type=R.type, key=null, spell=null;
   if(ROLLS.includes(type)) key=type; else if(type.startsWith("SPELL:")){ key="ATT"; spell=C.spell.find(s=>s.tier===type.slice(6)); }
   const ts=curTraitSpell(); if(type.startsWith("TSPELL:")&&!ts){ log("✕ Spell not found","Pick the Spell again"); commit(); return; } if(ts) key=ts.key; if(ts&&!key&&SR[ts.name]&&SR[ts.name].spell&&SR[ts.name].roll) key=SR[ts.name].roll;
@@ -105,7 +105,10 @@ function doCombatRoll(){
   const imb=key?activeImbues(key):[]; if(imb.length) lines.push("Imbued: "+imb.join(", ")); { const ip=imbuePay(imbDue); if(ip) lines.push(ip); }
   const corr=ST.id.type==="Enemy"?0:(+R.corr||0), sit=+R.sit||0, tgt=(()=>{ let v=vsPenalty(); if(v===null) v=(R.target===""?0:+R.target); if(imb.some(n=>IMBUE[n].flipPen)&&v<0){ lines.push("Ventus: "+v+" → +"+(-v)); v=-v; } return v; })(), rp=rangePenalty(!!(spell||ts),!!(spell||ts)||OFFR.includes(key),key);
   const foc=ST.cur.focus|0; if(foc) lines.push("+"+5*foc+" Focused Release ("+foc+" AP)");
-  total=fl(raw*factor)+add+corr+sit+tgt+rp+5*foc;
+  // a Marked target: Offensive Rolls against it ignore negative modifiers
+  const mk=OFFR.includes(key)&&(()=>{ const T0=rollTargets(); return T0.length===1&&!!fxFlag(T0[0],"marked"); })(), pos=v=>mk?Math.max(0,v):v;
+  if(mk){ const neg=flatL.filter(c=>c.v<0).reduce((a,c)=>a+c.v,0); add-=neg; if(factor<1) factor=1; if(neg||corr<0||sit<0||tgt<0||rp<0) lines.push("Marked target: negative modifiers ignored"); }
+  total=fl(raw*factor)+add+pos(corr)+pos(sit)+pos(tgt)+pos(rp)+5*foc;
   const cap=imperious?200:(d.cap||100); let staticNote="";
   if(C.flags.static50&&key&&(OFFR.includes(key)||["EVA","BAR","RES","SHD","CHA"].includes(key))){ total=50; staticNote="Master of None: static 50"; }
   if(mo&&key&&(tierOf(BYKEY[mo.key],mo,1)[5]||{}).static100===key){ total=d.cap===200?200:100; staticNote="Master of One: static "+total; }
@@ -164,7 +167,7 @@ function doCombatRoll(){
     if(w){ ST.cur.ap=Math.max(0,ST.cur.ap-w); dmgTxt+=" · −"+w+" AP"; } if(ST.cur.discount){ dmgTxt+=" · Showboasting −1 AP"; ST.cur.discount=0; } }
   if(type==="ESC"&&R.part&&ST.bound[R.part]){ const bb=(ST.boundBy||{})[R.part], BB=bb&&tabOf(bb.by); if(BB&&/Fangs/.test(bb.with||"")&&regBoost(BB,"fangHold")){ log("✕ Escape",R.part+" is held in "+tabName(BB)+"'s Fangs: Escape Rolls can't free it"); commit(); return; } }
   if(type==="ESC"&&R.part&&ST.bound[R.part]&&((ST.boundStr||{})[R.part]|0)>0){ const bs=ST.boundStr[R.part]|0; const tb=(ST.boundBy||{})[R.part], TH=tb&&tabOf(tb.by); if(total>=bs&&TH&&regRule(TH,"tightHold")&&!(ST.cur.tight||{})[R.part]){ (ST.cur.tight=ST.cur.tight||{})[R.part]=1; dmgTxt+=" · Tight Hold: one more successful Escape needed"; } else if(total>=bs){ if(ST.cur.tight) delete ST.cur.tight[R.part]; ST.bound[R.part]=false; delete ST.boundStr[R.part]; if(ST.boundBy) delete ST.boundBy[R.part]; dmgTxt+=" · vs Bound Roll Strength "+bs+": "+R.part+" freed"; } else { dmgTxt+=" · vs Bound Roll Strength "+bs+": still bound"; if(regRule(ST,"escapeArtist")&&ST.cur.escArtist!==ST.cur.turn) prompt_("Escape Artist","The Escape failed. Roll one more Escape for "+R.part+"?",[{label:"Roll Escape again",fn:"escAgain",cls:"alt"},{label:"No",fn:"none"}]); } }
-  if(foc) delete ST.cur.focus; if(spell||ts) clearSpellFlags(); if(OFFR.includes(key)){ ST.cur.actedTurn=ST.cur.turn; dmgTxt+=fxOnAttack(); }
+  if(foc) delete ST.cur.focus; if(spell||ts) clearSpellFlags(); if(OFFR.includes(key)){ ST.cur.actedTurn=ST.cur.turn; HID_E=fxFlag(ST,"invisible")||null; dmgTxt+=fxOnAttack(); }
   if(type==="BAR"||type==="SHD") dmgTxt+=fxOnAttack();
   if(type==="RES") dmgTxt+=hibernateCheck(total);
   if(spell||ts){ const cf=ts?castFx(ts,spCost):""; if(cf) dmgTxt+=cf; }
@@ -181,7 +184,7 @@ function doCombatRoll(){
   const pierce=[sr&&sr.unavoid?sr.name:"",(spell||ts)&&lockOnNow(ST,spell?(R.spType||"Single"):tsType(ts))?"Lock On":""].filter(Boolean);
   const bypass=pierce.length?["Block"].concat(sr&&sr.bypass||[]):[];
   const vsT=R.vs&&tabOf(R.vs); const sent=key&&type!=="BAR"&&!(sr&&sr.trap)&&!gateTxt?sendIncoming({key,spell,label:rTitle,total,top,dmg:outDmg,ts:ts&&!(sr&&(sr.dmg||sr.land||sr.def))?ts.name:null,counter:counter&&R.counter.kind!=="parry",parry:counter&&R.counter.kind==="parry",sr,imb,pct:raw/dice,anima:!!ST.cur.anima,dense:spell&&/Dense/.test(R.spMode||""),unavoid:!!ST.cur.unavoidNext||pierce.length>0,pierce,bypass}):""; if(sent){ dmgTxt+=sent; delete ST.cur.unavoidNext; } if(counter) R.counter=null;
-  if(sr&&sr.after&&!gateTxt) sr.after();
+  HID_E=null; if(sr&&sr.after&&!gateTxt) sr.after();
   if(sent&&(spell||ts)){ ENC.lastSpell={by:TAB_ID(ST),type:spell?"SPELL":key,label:rTitle,total,dmg:outDmg,textSpell:ts&&!spell?ts.name:null,part:R.vsPart,turn:ST.cur.turn}; (ENC.spellHist=ENC.spellHist||[]).push(ENC.lastSpell); if(ENC.spellHist.length>20) ENC.spellHist.shift(); }
   { const at=actionTriggers(sr?sr.name:ts?ts.name:null); if(at) dmgTxt+=" · "+at; }
   if(sent&&sr&&WHISPER.includes(sr.name)) dmgTxt+=whisperAt(rollTargets());

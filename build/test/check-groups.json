@@ -1,5 +1,5 @@
 {
- "version": "0.4.21",
+ "version": "0.4.22",
  "built": "2026-10-23",
  "entries": [
   {
@@ -551,9 +551,10 @@
    "b": "Body",
    "g": "Height · Secondary",
    "tier": "T3",
-   "effort": 2,
+   "effort": 4,
    "data": [],
    "slots": [
+    "rules",
     "groupMods"
    ],
    "file": "body.js",
@@ -4871,9 +4872,10 @@
    "b": "Body",
    "g": "Balls · Secondary",
    "tier": "T3",
-   "effort": 4,
+   "effort": 5,
    "data": [],
    "slots": [
+    "rules",
     "cumInto"
    ],
    "file": "body.js",
@@ -4888,9 +4890,10 @@
    "b": "Body",
    "g": "Balls · Secondary",
    "tier": "T3",
-   "effort": 4,
+   "effort": 5,
    "data": [],
    "slots": [
+    "rules",
     "cumInto"
    ],
    "file": "body.js",
@@ -11420,7 +11423,7 @@
    "b": "Magic",
    "g": "Manakinesis · Mana Manipulation",
    "tier": "T3",
-   "effort": 9,
+   "effort": 10,
    "data": [],
    "slots": [
     "coverMana",
@@ -17879,13 +17882,14 @@
    "b": "Blessing",
    "g": "Chaste Blessing",
    "tier": "T3",
-   "effort": 4,
+   "effort": 5,
    "data": [
     "v",
     "c"
    ],
    "slots": [
-    "turnStart"
+    "turnStart",
+    "dice"
    ],
    "file": "blessing.js",
    "refs": [
@@ -19803,12 +19807,13 @@
    "b": "BCTrait",
    "g": "Curse Traits · Tainted",
    "tier": "T3",
-   "effort": 4,
+   "effort": 5,
    "data": [
     "c"
    ],
    "slots": [
     "boostScale",
+    "dice",
     "always"
    ],
    "file": "bctrait.js",
@@ -20276,9 +20281,11 @@
    "b": "Item",
    "g": "Utility · Ars Goetia Demons",
    "tier": "T3",
-   "effort": 4,
+   "effort": 6,
    "data": [],
    "slots": [
+    "rules",
+    "send",
     "always"
    ],
    "file": "item.js",

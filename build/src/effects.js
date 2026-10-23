@@ -65,7 +65,7 @@ function fxTurnStart(st,notes){ const sC=st===ST?C:computeFor(st);
 
 // ---- Hibernate stages: penalties grow with the stage; a Resistance Roll once per turn moves it
 function hibernateApply(e){ const s=e.stage|0, p=-2*s; e.mods={OFF:p,EVA:p,ESC:p,STR:p,RES:p}; if(s>=3) e.mods["SD/"]=2; if(s>=4) e.mods["PD/"]=2;
-  e.dis=s>=6?["ATT","GRA","LEW","CUR","VIO","EVA","ESC","STR"]:[]; if(s>=5) e.flags.twice=1; else delete e.flags.twice; e.note="Stage "+s+(s>=5?" · rolls made twice, lower kept":"")+(s>=6?" · only Resistance and Sensitivity":""); }
+  e.dis=s>=6?["ATT","GRA","LEW","CUR","VIO","EVA","ESC","STR"]:[]; if(s>=5){ e.flags.twice=1; e.flags.apX=1; } else { delete e.flags.twice; delete e.flags.apX; } e.note="Stage "+s+(s>=5?" · rolls made twice, lower kept · AP costs doubled":"")+(s>=6?" · only Resistance and Sensitivity":""); }
 function hibernateCheck(total){ const e=fxFlag(ST,"hibernate"); if(!e||e.checked===ST.cur.turn) return ""; e.checked=ST.cur.turn; const s0=e.stage|0; const up=e.sus&&regBoost(tabOf(e.sus.by),"hibernateHarder")?10:0;
   if(total>=80+up){ if(s0<=1){ const by=e.sus&&tabOf(e.sus.by); if(by) sustainCancel(by,e.sus.link,"broke free"); else removeEffect(ST,e.id); return " · Hibernate broken"; } e.stage=s0-1; }
   else if(total>=50+up){} else if(total>=21+up) e.stage=Math.min(6,s0+1); else e.stage=Math.min(6,s0+2);
@@ -76,9 +76,16 @@ function ovX(e,st){ const by=(e.sus&&tabOf(e.sus.by))||TABS.find(t=>tabName(t)==
 
 // ---- roll hooks (doCombatRoll)
 // before rolling: Marked / Invisibility on the target change the attacker's dice
+// t is hidden (flag names: invisible / stealth) from the viewer v
+const seesThrough=(t,v)=>!!(fxFlag(t,"gleamed")||fxFlag(t,"glow")||regRule(v,"seesHidden")&&!regRule(t,"scentless")||regRule(v,"seesCursed")&&t.bc.some(o=>BYKEY[o.key]&&BYKEY[o.key].b==="Curse"&&!o.dis));
+function hiddenFrom(t,v,flags){ return (flags||["invisible","stealth"]).some(f=>fxFlag(t,f))&&!seesThrough(t,v); }
 function fxDiceVs(key,dice){ if(!OFFR.includes(key)) return [dice,""]; const T=rollTargets(); if(T.length!==1) return [dice,""]; const t=T[0];
-  if(fxFlag(t,"marked")) return [100,"Marked target: d100"]; if((fxFlag(t,"invisible")||fxFlag(t,"stealth"))&&!fxFlag(t,"gleamed")&&!fxFlag(t,"glow")&&!(regRule(ST,"seesHidden")&&!regRule(t,"scentless"))&&!(regRule(ST,"seesCursed")&&t.bc.some(o=>BYKEY[o.key]&&BYKEY[o.key].b==="Curse"&&!o.dis))) return [10,tabName(t)+" is unseen: d10"];
+  if(fxFlag(t,"marked")) return [100,"Marked target: d100"]; if(hiddenFrom(t,ST)) return [10,tabName(t)+" is unseen: d10"];
   return [dice,""]; }
+// sending: an Invisible attacker's Physical actions (an Unseen Danger caster's Combat Spells) are defended with d10 Evasion / Shield / Barrier
+// (the attack that ends Invisibility still counts: HID_E keeps it from before fxOnAttack, for that one send)
+let HID_E=null;
+function fxHiddenDef(P,t,phys,spell){ const e=phys?(HID_E||fxFlag(ST,"invisible")):spell?fxFlag(ST,"unseen"):null; if(!e||(phys&&seesThrough(ST,t))||immuneTo(t,e.name)) return; P.defDice=Object.assign({},P.defDice,{EVA:10,SHD:10,BAR:10}); P.label+=" (unseen: d10 defences)"; }
 // after rolling: Jinx / Lucky / Rigged / Fixed / Hibernate (roll twice) on the roller
 function fxRaw(type,raw,dice){ const notes=[]; const core=ROLLS.includes(type)||type.startsWith("SPELL")||type.startsWith("TSPELL");
   if(!core&&fxFlag(ST,"rigged")){ raw=1; notes.push("Rigged: 1"); } if(!core&&fxFlag(ST,"fixed")){ raw=dice; notes.push("Fixed: max"); }
@@ -96,8 +103,8 @@ function fxOnAttack(){ if(fxFlag(ST,"unseen")) return ""; const L=fxList(ST).fil
 // incoming hit on the active character: damage multipliers and HP floors
 function fxOnHit(part,d){ const msgs=[]; const x=fxFlag(ST,"dmgTakenX"); if(x&&d){ d*=x.flags.dmgTakenX; msgs.push(x.name+" ×"+x.flags.dmgTakenX); }
   else if(C.flags.dmgTakenX&&d){ d*=C.flags.dmgTakenX; msgs.push("Direct Damage taken ×"+C.flags.dmgTakenX); }   // an entry's flag (Sexual Damage: doSensRoll)
-  if(C.flags.dmgTakenHalf&&d){ d=fl(d/2); msgs.push("Direct Damage taken halved"); }
-  if(fxFlag(ST,"anyDmgZero")&&d>0){ d=C.hpOf(part); msgs.push("Ethereal: "+part+" to 0"); }
+  { const h=fxFlag(ST,"dmgTakenHalf"); if((C.flags.dmgTakenHalf||h)&&d){ d=fl(d/2); msgs.push(h&&!C.flags.dmgTakenHalf?h.name+": damage halved":"Direct Damage taken halved"); } }
+  { const az=fxFlag(ST,"anyDmgZero"); if(az&&d>0){ d=C.hpOf(part); msgs.push(az.name+": "+part+" to 0"); } }
   const cur=C.hpOf(part); let floor=0; if(part!=="Main Body"&&fxFlag(ST,"clot")) floor=1; if(part==="Main Body"&&fxFlag(ST,"noDefeat")) floor=1;
   if(floor&&cur-d<floor){ d=Math.max(0,cur-floor); msgs.push((part==="Main Body"?"Fate Defiance":"Clot")+": stays at "+floor+" HP"); }
   const st=fxList(ST).filter(e=>e.flags&&e.flags.endOnHit); st.forEach(e=>fxEnd(ST,e,"hit")); if(st.length) msgs.push(st.map(e=>e.name).join(", ")+" ended");
