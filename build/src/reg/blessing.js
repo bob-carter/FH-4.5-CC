@@ -41,7 +41,8 @@ REG("Conduct",{
 REG("Continence",{
   order:10,
   orders: {semen:10.01},
-  semen(st,o){ const lost=5; o.temp=Math.max(0,bStr(o)-lost); return "Continence: Mana loss and Impregnation nullified (−"+lost+" Strength)"; },
+  // Semen into an orifice (on the outside only with Unsullied Body, which nullifies its contact): −5 Strength
+  semen(st,o,hole){ const out=hole==="Outside"; if(out&&!hasName(st,"Unsullied Body")) return; const lost=5; o.temp=Math.max(0,bStr(o)-lost); return out?"Unsullied Body: Semen contact nullified (Continence −"+lost+" Strength)":"Continence: Mana loss and Impregnation nullified (−"+lost+" Strength)"; },
   // their own Forced Ejaculation: no Mana lost, for a fifth of it in Strength
   ejacMana(st,o,mana){ const drop=fl(mana/5); o.temp=Math.max(0,bStr(o)-drop); bcLog(st,"Continence","Ejaculation Mana loss "+mana+" nullified (−"+drop+" Strength)"); return 0; }
 });
@@ -123,7 +124,9 @@ REG("Rite",{
 REG("Self-Sufficiency",{
   order:10,
   orders: {turnStart:10.04},
-  turnStart(st,o){ const d=groupDyn(st); const on=!nearOf(st).some(t=>isAlly(t,st))&&d.dyn==="Surrounded"; o.v=on?d.opps:0; (o.c=o.c||{})[entryConds(BYKEY[o.key],o,false)[0][0]]=on; }
+  turnStart(st,o){ const d=groupDyn(st); const on=!nearOf(st).some(t=>isAlly(t,st))&&d.dyn==="Surrounded"; o.v=on?d.opps:0; (o.c=o.c||{})[entryConds(BYKEY[o.key],o,false)[0][0]]=on; },
+  // active: Offensive / Evasion / Escape / Struggle / Resistance dice +5 per surrounding opponent (up to d200), results past 100
+  dice(st,o,D){ const n=o.v|0; if(!n||!(o.c||{})[entryConds(BYKEY[o.key],o,false)[0][0]]) return; ["ATT","GRA","LEW","CUR","VIO","EVA","ESC","STR","RES"].forEach(k=>{ if(D[k]) D[k]=Math.min(200,D[k]+5*n); }); D.cap=Math.max(D.cap||100,200); D.why.selfSuff="Self-Sufficiency: +"+5*n+" dice"; }
 });
 REG("Solomon",{
   order:10,

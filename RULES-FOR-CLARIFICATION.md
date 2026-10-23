@@ -27,6 +27,11 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Hold It In (Body · Balls) | "Mana Loss and Damage for a Forced Ejaculation will be Doubled after the 3th Delay" | After the 3rd delay = from the 4th delay on? | Yes: with 4 or more delays used. |
 | Aphrodisiac / Brainwashing / Invigorating / Purifying / Corrupting Cum, Extra Thick Load (Body · Balls) | "Increases Refractory Period by 1 Turn" (each) | With several of them, does each add a turn? | Yes: each owned one adds +1 (Firehose: none at all). |
 | Starry (Body · Eyes) | "Defeat will reduce their Purity … replaced with Jaded" | Defeat by the Base Mechanics conditions? | Yes: Main Body at 0 HP; for a Heroine also 1000+ PP or an Ejaculation. |
+| Patience Is A Virtue (Physical · Technique) | "Unused AP can be carried over to their Next Turn. Any AP carried over must be used or else it will be lost." | When some AP is spent, is the carried AP spent first? | Yes: carried AP is spent first, so at most one turn's AP (Max AP) carries on. |
+| Mana Loan (Magic · Manakinesis) | "After 30 Turns Take True Damage Equivalent of 5% (Rounded Down) of Max HP to Main Body per Turn" | Max Total HP, or the Main Body's Max HP? Does Prodigious Spellslinger's +5 turns push back every threshold? | 5% of Max Total HP; the +5 applies to every threshold (10 / 20 / 30 / 40 / 50). |
+| Life Drain (Magic · Hemokinesis) | "Each Successful Use of Life Drain will Remove One Physical Status Effect." | Removed from the caster or from the target? | From the caster (it heals them). |
+| Self-Sufficiency (Blessing) | "Roll Results can exceed 100. The Max Dice Size is 200." | What is the highest result: 200, or no cap? | Results are capped at 200. |
+| Continence (Blessing) | "Mana Loss ÷ 5 = Temporary Blessing Strength Lost / Result Of Failed Resistance Roll = …" | Which Mana Loss does Semen entering an orifice cause? | A flat −5 Strength for Semen (Unsullied Body's number); a Forced Ejaculation costs its Mana ÷ 5. |
 
 ## Settled (user rulings)
 

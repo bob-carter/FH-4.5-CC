@@ -2289,7 +2289,7 @@ async function moveTo(st,tg,to){ { const nm=fxFlag(st,"noMove"); if(nm){ note(ta
   { const ph=TABS.find(t=>t!==st&&!isAlly(t,st)&&rangeBetween(st,t)==="Near"&&regRule(t,"pheromoneAttraction")); if(ph&&!resCheck(st,50,"Pheromone Attraction")){ note(tabName(st)+" can't bring themselves to leave "+tabName(ph)+" (Pheromone Attraction: Resistance below 50)."); commit(); return; } }
   const g=groupOf(st); const from=relOf(g,tg); if(from===to||(from==="Near"&&to==="Near")) return;
   const why=[]; if(Object.values(st.bound||{}).some(Boolean)) why.push("it is Bound"); if(Object.values(st.pen||{}).some(v=>v>0)) why.push("it is being Penetrated");
-  const d=groupDyn(st); const fm=regRule(st,"freeMove"), free=fm&&!(fm==="legs"&&(()=>{ const s=computeFor(st).S; return s.legBound||s.legDown; })())&&!(fm==="surrounded"&&d.dyn!=="Surrounded");   // rule freeMove: moves freely while Threatened / Surrounded ("legs": not with a leg Bound or at 0 HP; "surrounded": only while Surrounded)
+  const d=groupDyn(st); let fm=regRule(st,"freeMove"); if(typeof fm==="function") fm=fm(st); if(!fm&&fxFlag(st,"freeMove")) fm=1; const free=fm&&!(fm==="legs"&&(()=>{ const s=computeFor(st).S; return s.legBound||s.legDown; })())&&!(fm==="surrounded"&&d.dyn!=="Surrounded");   // rule freeMove (or an effect's freeMove flag): moves freely while Threatened / Surrounded ("legs": not with a leg Bound or at 0 HP; "surrounded": only while Surrounded)
   const challenged=!free&&(d.dyn==="Threatened"||d.dyn==="Surrounded")&&(from==="Near"||g.members.length>1);
   if(to==="Near"){ const rp=repelPartner(st,tg); if(rp){ note(tabName(st)+" and "+tabName(rp)+" have the same Polarity Charge: they repel and can't be in the same group."); return; } if(envRepels(st,tg)){ note(tabName(st)+" has the same Charge as the Environment Charge there: repelled."); return; } }
   const cost=REG_N?regReduce("moveCost",st,MOVE_COST[from+">"+to]||1,from,to):(MOVE_COST[from+">"+to]||1);
@@ -7057,6 +7057,8 @@ REG("Desperate Strength",{
   order:50,
   orders: {"always.turnStart":50.02},
   boostScale(st){ if(boosted(st,"Desperate Strength")) return (k,v)=>v; },
+  // Forlorn active (every limb bound): Escape results can pass the cap (the ×2 is the entry's condition)
+  dice(st,o,D,C0){ const L=C0.parts.filter(p=>/Arm|Leg/.test(p.n)); if(L.length&&L.every(p=>st.bound[p.n])) (D.noCap=D.noCap||new Set()).add("ESC"); },
   // Demonic: Struggle ×2 while every limb is bound
   always: {turnStart(st){ st.temps=st.temps.filter(e=>e.name!=="Desperate Strength (Demonic)"); if(boosted(st,"Desperate Strength")&&allLimbsBound(st)) addEffect(st,{name:"Desperate Strength (Demonic)",src:"Demonic",turns:1,mods:{"STR*":2}}); }}
 });
@@ -7372,7 +7374,8 @@ REG("Conduct",{
 REG("Continence",{
   order:10,
   orders: {semen:10.01},
-  semen(st,o){ const lost=5; o.temp=Math.max(0,bStr(o)-lost); return "Continence: Mana loss and Impregnation nullified (−"+lost+" Strength)"; },
+  // Semen into an orifice (on the outside only with Unsullied Body, which nullifies its contact): −5 Strength
+  semen(st,o,hole){ const out=hole==="Outside"; if(out&&!hasName(st,"Unsullied Body")) return; const lost=5; o.temp=Math.max(0,bStr(o)-lost); return out?"Unsullied Body: Semen contact nullified (Continence −"+lost+" Strength)":"Continence: Mana loss and Impregnation nullified (−"+lost+" Strength)"; },
   // their own Forced Ejaculation: no Mana lost, for a fifth of it in Strength
   ejacMana(st,o,mana){ const drop=fl(mana/5); o.temp=Math.max(0,bStr(o)-drop); bcLog(st,"Continence","Ejaculation Mana loss "+mana+" nullified (−"+drop+" Strength)"); return 0; }
 });
@@ -7454,7 +7457,9 @@ REG("Rite",{
 REG("Self-Sufficiency",{
   order:10,
   orders: {turnStart:10.04},
-  turnStart(st,o){ const d=groupDyn(st); const on=!nearOf(st).some(t=>isAlly(t,st))&&d.dyn==="Surrounded"; o.v=on?d.opps:0; (o.c=o.c||{})[entryConds(BYKEY[o.key],o,false)[0][0]]=on; }
+  turnStart(st,o){ const d=groupDyn(st); const on=!nearOf(st).some(t=>isAlly(t,st))&&d.dyn==="Surrounded"; o.v=on?d.opps:0; (o.c=o.c||{})[entryConds(BYKEY[o.key],o,false)[0][0]]=on; },
+  // active: Offensive / Evasion / Escape / Struggle / Resistance dice +5 per surrounding opponent (up to d200), results past 100
+  dice(st,o,D){ const n=o.v|0; if(!n||!(o.c||{})[entryConds(BYKEY[o.key],o,false)[0][0]]) return; ["ATT","GRA","LEW","CUR","VIO","EVA","ESC","STR","RES"].forEach(k=>{ if(D[k]) D[k]=Math.min(200,D[k]+5*n); }); D.cap=Math.max(D.cap||100,200); D.why.selfSuff="Self-Sufficiency: +"+5*n+" dice"; }
 });
 REG("Solomon",{
   order:10,
@@ -8011,7 +8016,7 @@ REG("Chastity Device",{
 REG("Hardening Glue",{
   order:5,
   // a successful Attack on its carrier sets it off: −10 Evasion for the rest of the battle (and the glue is gone)
-  struck(T,o,A,p,dealt){ if(p.type!=="ATT") return; const i=T.items.indexOf(o); if(i>=0) T.items.splice(i,1); rollFx(T,"Hardening Glue",{EVA:-10},null); return "Hardening Glue burst: −10 Evasion for the rest of the battle (remove the effect when it ends)"; }
+  struck(T,o,A,p,dealt){ if(p.type!=="ATT") return; const i=T.items.indexOf(o); if(i>=0) T.items.splice(i,1); addEffect(T,{name:"Hardening Glue",src:"Hardening Glue",mods:{EVA:-10},flags:{battleOnly:1}}); return "Hardening Glue burst: −10 Evasion for the rest of the battle"; }
 });
 const KEY_OK=["Obedience Collar","Shock Collar","Victim Collar","Bell Collar","Handcuffs","Chastity Device"];
 function keyTargets(st){ const L=[]; TABS.forEach(T=>(T.peApplied||[]).forEach(r=>{ const e=BYKEY[r.key]; if(e&&KEY_OK.includes(e.n)&&(!r.by||r.by===TAB_ID(st))) L.push([T,r,e]); })); return L; }
@@ -8421,6 +8426,9 @@ function sealSummon(st,e){ const o=(st.items||[]).find(x=>itemActive(x)&&/^Seal:
 
 REG("Seal: Bael (True Invisibility)",{
   order:5,
+  rules: {freeMove:st=>demonOf(st)===sealFull("Bael")},   // moves freely while Threatened / Surrounded
+  // opponents the summoner targets defend with Evasion / Shield / Barrier on a d10
+  send(st,o,P,t){ if(sealOn(st,o)&&t&&sealHits(t,o)) P.defDice=Object.assign({},P.defDice,{EVA:10,SHD:10,BAR:10}); },
   // True Invisibility: nobody can target the summoner
   always: {block(st){ const T=rollTargets().find(t=>t!==st&&demonOf(t)===sealFull("Bael")&&!hasItem(st,sealFull("Bael"))&&!immuneTo(st,sealFull("Bael"))); if(T) return ["True Invisibility",tabName(T)+" can't be targeted (Bael)"]; }}
 });
@@ -9092,7 +9100,7 @@ function doCombatRoll(){
   if(mo&&key&&(tierOf(BYKEY[mo.key],mo,1)[5]||{}).static100===key){ total=d.cap===200?200:100; staticNote="Master of One: static "+total; }
   { const w0=R.weapon&&ST.items.find(o=>o.id===R.weapon), vs0=R.vs||""; if(w0&&regRule(ST,"concealedSurprise")&&w0.wasHidden&&w0.eqTurn===ST.cur.turn&&!(w0.csUsed||{})[vs0]){ total*=2; (w0.csUsed=w0.csUsed||{})[vs0]=1; staticNote=(staticNote?staticNote+"; ":"")+"Concealed Surprise ×2"; } }
   if(imb&&imb.includes("Malignus")&&regBoost(ST,"malignusAgain")){ total*=2; staticNote=(staticNote?staticNote+"; ":"")+"Malignus taken again ×2"; }
-  if(!fxFlag(ST,"noClamp")) total=clamp(total,1,cap);
+  if(!fxFlag(ST,"noClamp")) total=clamp(total,1,d.noCap&&d.noCap.has(key)?Infinity:cap);   // dice noCap: those rolls can pass the cap
   { const T0=rollTargets()[0], sn=t=>{ staticNote=(staticNote?staticNote+"; ":"")+t; };
     if(key==="VIO"&&T0&&R.vsZone==="O"&&fxFlag(T0,"vacuum")){ total=fl(total/2); sn("Vacuum Sealed ½"); }
     if(key==="STR"&&holdsOf(ST).pen.some(x=>x.hole==="Oral"&&fxFlag(x.t,"vacuum"))){ total=fl(total/2); sn("Vacuum Sealed ½"); }

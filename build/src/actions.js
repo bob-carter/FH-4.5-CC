@@ -111,7 +111,7 @@ function doCombatRoll(){
   if(mo&&key&&(tierOf(BYKEY[mo.key],mo,1)[5]||{}).static100===key){ total=d.cap===200?200:100; staticNote="Master of One: static "+total; }
   { const w0=R.weapon&&ST.items.find(o=>o.id===R.weapon), vs0=R.vs||""; if(w0&&regRule(ST,"concealedSurprise")&&w0.wasHidden&&w0.eqTurn===ST.cur.turn&&!(w0.csUsed||{})[vs0]){ total*=2; (w0.csUsed=w0.csUsed||{})[vs0]=1; staticNote=(staticNote?staticNote+"; ":"")+"Concealed Surprise ×2"; } }
   if(imb&&imb.includes("Malignus")&&regBoost(ST,"malignusAgain")){ total*=2; staticNote=(staticNote?staticNote+"; ":"")+"Malignus taken again ×2"; }
-  if(!fxFlag(ST,"noClamp")) total=clamp(total,1,cap);
+  if(!fxFlag(ST,"noClamp")) total=clamp(total,1,d.noCap&&d.noCap.has(key)?Infinity:cap);   // dice noCap: those rolls can pass the cap
   { const T0=rollTargets()[0], sn=t=>{ staticNote=(staticNote?staticNote+"; ":"")+t; };
     if(key==="VIO"&&T0&&R.vsZone==="O"&&fxFlag(T0,"vacuum")){ total=fl(total/2); sn("Vacuum Sealed ½"); }
     if(key==="STR"&&holdsOf(ST).pen.some(x=>x.hole==="Oral"&&fxFlag(x.t,"vacuum"))){ total=fl(total/2); sn("Vacuum Sealed ½"); }

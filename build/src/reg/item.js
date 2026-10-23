@@ -156,7 +156,7 @@ REG("Chastity Device",{
 REG("Hardening Glue",{
   order:5,
   // a successful Attack on its carrier sets it off: −10 Evasion for the rest of the battle (and the glue is gone)
-  struck(T,o,A,p,dealt){ if(p.type!=="ATT") return; const i=T.items.indexOf(o); if(i>=0) T.items.splice(i,1); rollFx(T,"Hardening Glue",{EVA:-10},null); return "Hardening Glue burst: −10 Evasion for the rest of the battle (remove the effect when it ends)"; }
+  struck(T,o,A,p,dealt){ if(p.type!=="ATT") return; const i=T.items.indexOf(o); if(i>=0) T.items.splice(i,1); addEffect(T,{name:"Hardening Glue",src:"Hardening Glue",mods:{EVA:-10},flags:{battleOnly:1}}); return "Hardening Glue burst: −10 Evasion for the rest of the battle"; }
 });
 const KEY_OK=["Obedience Collar","Shock Collar","Victim Collar","Bell Collar","Handcuffs","Chastity Device"];
 function keyTargets(st){ const L=[]; TABS.forEach(T=>(T.peApplied||[]).forEach(r=>{ const e=BYKEY[r.key]; if(e&&KEY_OK.includes(e.n)&&(!r.by||r.by===TAB_ID(st))) L.push([T,r,e]); })); return L; }
@@ -566,6 +566,9 @@ function sealSummon(st,e){ const o=(st.items||[]).find(x=>itemActive(x)&&/^Seal:
 
 REG("Seal: Bael (True Invisibility)",{
   order:5,
+  rules: {freeMove:st=>demonOf(st)===sealFull("Bael")},   // moves freely while Threatened / Surrounded
+  // opponents the summoner targets defend with Evasion / Shield / Barrier on a d10
+  send(st,o,P,t){ if(sealOn(st,o)&&t&&sealHits(t,o)) P.defDice=Object.assign({},P.defDice,{EVA:10,SHD:10,BAR:10}); },
   // True Invisibility: nobody can target the summoner
   always: {block(st){ const T=rollTargets().find(t=>t!==st&&demonOf(t)===sealFull("Bael")&&!hasItem(st,sealFull("Bael"))&&!immuneTo(st,sealFull("Bael"))); if(T) return ["True Invisibility",tabName(T)+" can't be targeted (Bael)"]; }}
 });

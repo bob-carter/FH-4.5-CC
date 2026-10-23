@@ -126,6 +126,8 @@ REG("Desperate Strength",{
   order:50,
   orders: {"always.turnStart":50.02},
   boostScale(st){ if(boosted(st,"Desperate Strength")) return (k,v)=>v; },
+  // Forlorn active (every limb bound): Escape results can pass the cap (the ×2 is the entry's condition)
+  dice(st,o,D,C0){ const L=C0.parts.filter(p=>/Arm|Leg/.test(p.n)); if(L.length&&L.every(p=>st.bound[p.n])) (D.noCap=D.noCap||new Set()).add("ESC"); },
   // Demonic: Struggle ×2 while every limb is bound
   always: {turnStart(st){ st.temps=st.temps.filter(e=>e.name!=="Desperate Strength (Demonic)"); if(boosted(st,"Desperate Strength")&&allLimbsBound(st)) addEffect(st,{name:"Desperate Strength (Demonic)",src:"Demonic",turns:1,mods:{"STR*":2}}); }}
 });
