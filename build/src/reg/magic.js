@@ -231,7 +231,7 @@ REG("Eyes On Me",{
     // Offensive Rolls and Spells only at the caster
     actGate(st,key,spell,ts,T){ const e=fxFlag(st,"taunt"); if(!e||!(OFFR.includes(key)||spell)) return; const by=tabOf(e.flags.taunt); if(by&&T.some(t=>t!==by&&!isAlly(t,st))) return e.name+": "+tabName(st)+" can only target "+tabName(by); },
     // once per turn, at the start of their turn: Resistance against its strength; breaking free ends the Spell
-    turnStart(st,notes){ const e=fxFlag(st,"taunt"); if(!e) return; const tot=rollTotal(st,"RES").total; if(tot>=(e.flags.hold|0)){ fxEnd(st,e,"broke free"); notes.push(e.name+": Resistance "+tot+" ≥ "+e.flags.hold+": broke free (the Spell ends)"); } else notes.push(e.name+": Resistance "+tot+" < "+e.flags.hold); }
+    turnStart(st,notes){ const e=fxList(st).find(x=>x.flags&&x.flags.taunt&&x.flags.hold); if(!e) return; const tot=rollTotal(st,"RES").total; if(tot>=(e.flags.hold|0)){ fxEnd(st,e,"broke free"); notes.push(e.name+": Resistance "+tot+" ≥ "+e.flags.hold+": broke free (the Spell ends)"); } else notes.push(e.name+": Resistance "+tot+" < "+e.flags.hold); }
   }
 });
 REG("Fabricated Threat",{

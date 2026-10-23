@@ -53,6 +53,8 @@ REG("Blissful Soul",{
     return "Blissful Soul: Blessing Strength restored"+(boosted(st,"Blissful Soul")?" fully":" by half"); }
 });
 REG("Blue Balled",{
+  order:10,
+  always: {ejac(st){ const e=fxNamed(st,"Blue Balled"); if(e) removeEffect(st,e.id); }},   // it ends once they Ejaculate
   ability: {ui:()=>pickTab(reachOf(ST,"Blue Balled").filter(t=>!isAlly(t,ST)),boosted(ST,"Blue Balled")?"Near or Far opponent":"Near opponent"),use:i=>{ const t=tabOf(i.t); if(!t) return false; addEffect(t,{name:"Blue Balled",src:tabName(ST),mods:{"VIO*":2},note:"Can only Ejaculate inside "+tabName(ST)+"'s Pussy; Violate doubled until then"}); return tabName(t)+" Blue Balled"; }}
 });
 REG("Brilliant Light",{
@@ -248,9 +250,7 @@ REG("One-Man Army",{
 });
 REG("Pestilence",{
   order:10,
-  orders: {"always.turnStart":10.22,"aura.turnStart":5.05},
-  // Near cursed characters (allies too, unless Demonic boosts it) are told to roll Resistance
-  aura: {turnStart(t,o,st){ if(rangeBetween(st,t)==="Near"&&fxNamed(t,"Pestilence")&&!(isAlly(t,st)&&boosted(t,"Pestilence"))&&st.bc.some(x=>BYKEY[x.key]&&BYKEY[x.key].b==="Curse")) prompt_("Pestilence","Make a Resistance Roll: on a failure one of your Curses (strength above the roll) activates.",[{label:"OK",fn:"none"}]); }},
+  orders: {"always.turnStart":10.22},
   // Near a character with Pestilence (not an ally's with Holy): Curses stronger than a Resistance Roll trigger their Forced Activation
   always: {turnStart(st,notes){ nearOf(st).forEach(t=>{ if(!fxNamed(t,"Pestilence")||(isAlly(t,st)&&boosted(t,"Pestilence"))) return; const L=st.bc.filter(o=>BYKEY[o.key]&&BYKEY[o.key].b==="Curse"&&!o.dis); if(!L.length) return; const tot=resTotal(st); bcLog(st,"Pestilence","Resistance "+tot); L.filter(o=>o.str>tot).forEach(o=>notes.push("Pestilence: "+curseForced(st,BYKEY[o.key].n,{by:TAB_ID(t)}))); }); }},
   ability: {toggle:()=>!!fxNamed(ST,"Pestilence"),use:()=>{ const o=fxNamed(ST,"Pestilence"); if(o){ removeEffect(ST,o.id); return "Pestilence off"; } addEffect(ST,{name:"Pestilence",src:"Pestilence",note:"Near cursed characters roll Resistance at the start of each turn"}); return "Pestilence on"; }}
@@ -269,7 +269,8 @@ REG("Power Word",{
   boostScale(st){ if(boosted(st,"Power Word")) return (k,v)=>v*2; }
 });
 REG("Premonition Of Perversion",{
-  reaction: {when:p=>(p.type==="LEW"||p.type==="VIO")&&!computeFor(ST).dice.disabled.has("EVA"),label:"Premonition (dodge)",run:()=>({negate:1,txt:"predicted and dodged"})}
+  // dodging this way triggers Sway's Forced Activation
+  reaction: {when:p=>(p.type==="LEW"||p.type==="VIO")&&!computeFor(ST).dice.disabled.has("EVA"),label:"Premonition (dodge)",run:()=>({negate:1,txt:"predicted and dodged · Sway: "+(curseForced(ST,"Sway",{})||"Forced Activation (by hand)")})}
 });
 REG("Preserved Form",{
   ability: {ok:()=>boosted(ST,"Preserved Form")?"":"Needs Holy",use:()=>{ const n=ST.chars.filter(o=>o.shaped).length; ST.chars=ST.chars.filter(o=>!o.shaped); const v=bcRec(ST,"Vibrancy"); if(v) v.k={}; const f=bcRec(ST,"Futafication"); if(f&&bcS(f).prev){ ST.id.genitals=bcS(f).prev; delete bcS(f).prev; } return "Body Characteristic changes removed ("+n+" shapeshifts, Vibrancy, Futafication)"; }}
@@ -360,7 +361,9 @@ REG("Spaced Out",{
   sensSkipPost(st,o,total,chart){ if(isOrgasm(total,chart)&&boosted(st,"Spaced Out")&&st.cur.lastHit&&rollCheck(st,"RES",st.cur.lastHit,"Spaced Out")) return "Spaced Out: Resistance beat "+st.cur.lastHit+", nothing triggers on this Orgasm"; }
 });
 REG("Spank Material",{
-  ability: {use:()=>{ const s=(ST.bc.find(o=>BYKEY[o.key]&&BYKEY[o.key].n==="Libido")||{}); const str=(s.temp??s.str)|0||50; const L=reachOf(ST,"Spank Material").filter(t=>!isAlly(t,ST)); const lost=L.filter(t=>!resCheck(t,str,"Spank Material")); lost.forEach(t=>addEffect(t,{name:"Spank Material",src:tabName(ST),mods:{AP:-1},turns:1,note:"Wasting 1 AP masturbating"})); return lost.length?lost.map(tabName).join(", ")+" lose 1 AP":"everyone resisted"; }}
+  // once per turn, 0 AP: Near opponents waste 1 AP; they themselves resist Libido's Strength or join in
+  ability: {once:"turn",use:()=>{ const s=(ST.bc.find(o=>BYKEY[o.key]&&BYKEY[o.key].n==="Libido")||{}); const str=(s.temp??s.str)|0||50; const L=reachOf(ST,"Spank Material").filter(t=>!isAlly(t,ST)); const fx=t=>addEffect(t,{name:"Spank Material",src:tabName(ST),mods:{AP:-1},turns:1,note:"Wasting 1 AP masturbating"}); L.forEach(fx);
+    const self=resCheck(ST,str,"Spank Material"); if(!self) fx(ST); return (L.length?L.map(tabName).join(", ")+" lose 1 AP":"no Near opponents")+(self?"":" · "+tabName(ST)+" fails the Resistance and joins in (−1 AP)"); }}
 });
 REG("The Power of Friendship",{
   order:5,

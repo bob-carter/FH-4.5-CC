@@ -96,6 +96,8 @@ REG("Loom",{
   rest(st){ st.clothes.forEach(c=>{ for(const p in c.parts) c.parts[p].cd=effMax(c,p); }); return "Loom: CD fully restored"; }
 });
 REG("Love",{
+  order:10,
+  battleEnd(st,o){ delete bcS(o).used; },   // once per completed battle
   blessing: {on(st,o){ if(bcS(o).used){ note("Love can activate once per battle."); return false; } bcS(o).used=1; st.cur.corrAdj=(st.cur.corrAdj|0)-10; log("Love","CM −10"); }},
   manual: ["Consensual sex with an ally",0,0]
 });

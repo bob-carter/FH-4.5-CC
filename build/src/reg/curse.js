@@ -69,7 +69,7 @@ REG("Command",{
   order:10,
   orders: {turnStart:10.15},
   // every turn under an Order: a Resistance Roll; three successes in a row cancel it (5-turn cooldown)
-  turnStart(st,o,notes){ const S=bcS(o); if(!S.cmd) return; const by=tabOf(S.cmd.by); if(!by||computeFor(by).hpOf("Main Body")<=0){ delete S.cmd; S.cd=st.cur.turn+5; notes.push("Command cancelled (the orderer is gone)"); return; }
+  turnStart(st,o,notes){ const S=bcS(o); if(!S.cmd) return; const by=tabOf(S.cmd.by); if(!by||defeatedNow(by)){ delete S.cmd; S.cd=st.cur.turn+5; notes.push("Command cancelled (the orderer is gone)"); return; }
     const r=curseResist(st,o,0); if(r.ok){ S.cmd.succ++; if(S.cmd.succ>=3){ delete S.cmd; S.cd=st.cur.turn+5; notes.push("Command: "+r.txt+" · third success, cancelled (5-turn cooldown)"); } else notes.push("Command: "+r.txt+" ("+S.cmd.succ+"/3)"); } else { S.cmd.succ=0; notes.push("Command: "+r.txt+" · follows the Order"+(S.cmd.order?": "+S.cmd.order:"")); } },
   rowStatus(st,o){ const S=o.s||{}; if(S.cmd) return "Order"+(S.cmd.order?": "+S.cmd.order:"")+" · "+S.cmd.succ+"/3 Resistances"; },
   curse: {can:(st,o)=>!(bcS(o).cd>st.cur.turn),on:(st,o,c)=>{ bcS(o).cmd={by:c.by,succ:(bcS(o).cmd||{}).succ|0,order:c.order||""}; return "must follow the Order"+(c.order?": "+c.order:""); },

@@ -6270,7 +6270,7 @@ REG("Eyes On Me",{
     // Offensive Rolls and Spells only at the caster
     actGate(st,key,spell,ts,T){ const e=fxFlag(st,"taunt"); if(!e||!(OFFR.includes(key)||spell)) return; const by=tabOf(e.flags.taunt); if(by&&T.some(t=>t!==by&&!isAlly(t,st))) return e.name+": "+tabName(st)+" can only target "+tabName(by); },
     // once per turn, at the start of their turn: Resistance against its strength; breaking free ends the Spell
-    turnStart(st,notes){ const e=fxFlag(st,"taunt"); if(!e) return; const tot=rollTotal(st,"RES").total; if(tot>=(e.flags.hold|0)){ fxEnd(st,e,"broke free"); notes.push(e.name+": Resistance "+tot+" ≥ "+e.flags.hold+": broke free (the Spell ends)"); } else notes.push(e.name+": Resistance "+tot+" < "+e.flags.hold); }
+    turnStart(st,notes){ const e=fxList(st).find(x=>x.flags&&x.flags.taunt&&x.flags.hold); if(!e) return; const tot=rollTotal(st,"RES").total; if(tot>=(e.flags.hold|0)){ fxEnd(st,e,"broke free"); notes.push(e.name+": Resistance "+tot+" ≥ "+e.flags.hold+": broke free (the Spell ends)"); } else notes.push(e.name+": Resistance "+tot+" < "+e.flags.hold); }
   }
 });
 REG("Fabricated Threat",{
@@ -7075,6 +7075,8 @@ REG("Blissful Soul",{
     return "Blissful Soul: Blessing Strength restored"+(boosted(st,"Blissful Soul")?" fully":" by half"); }
 });
 REG("Blue Balled",{
+  order:10,
+  always: {ejac(st){ const e=fxNamed(st,"Blue Balled"); if(e) removeEffect(st,e.id); }},   // it ends once they Ejaculate
   ability: {ui:()=>pickTab(reachOf(ST,"Blue Balled").filter(t=>!isAlly(t,ST)),boosted(ST,"Blue Balled")?"Near or Far opponent":"Near opponent"),use:i=>{ const t=tabOf(i.t); if(!t) return false; addEffect(t,{name:"Blue Balled",src:tabName(ST),mods:{"VIO*":2},note:"Can only Ejaculate inside "+tabName(ST)+"'s Pussy; Violate doubled until then"}); return tabName(t)+" Blue Balled"; }}
 });
 REG("Brilliant Light",{
@@ -7270,9 +7272,7 @@ REG("One-Man Army",{
 });
 REG("Pestilence",{
   order:10,
-  orders: {"always.turnStart":10.22,"aura.turnStart":5.05},
-  // Near cursed characters (allies too, unless Demonic boosts it) are told to roll Resistance
-  aura: {turnStart(t,o,st){ if(rangeBetween(st,t)==="Near"&&fxNamed(t,"Pestilence")&&!(isAlly(t,st)&&boosted(t,"Pestilence"))&&st.bc.some(x=>BYKEY[x.key]&&BYKEY[x.key].b==="Curse")) prompt_("Pestilence","Make a Resistance Roll: on a failure one of your Curses (strength above the roll) activates.",[{label:"OK",fn:"none"}]); }},
+  orders: {"always.turnStart":10.22},
   // Near a character with Pestilence (not an ally's with Holy): Curses stronger than a Resistance Roll trigger their Forced Activation
   always: {turnStart(st,notes){ nearOf(st).forEach(t=>{ if(!fxNamed(t,"Pestilence")||(isAlly(t,st)&&boosted(t,"Pestilence"))) return; const L=st.bc.filter(o=>BYKEY[o.key]&&BYKEY[o.key].b==="Curse"&&!o.dis); if(!L.length) return; const tot=resTotal(st); bcLog(st,"Pestilence","Resistance "+tot); L.filter(o=>o.str>tot).forEach(o=>notes.push("Pestilence: "+curseForced(st,BYKEY[o.key].n,{by:TAB_ID(t)}))); }); }},
   ability: {toggle:()=>!!fxNamed(ST,"Pestilence"),use:()=>{ const o=fxNamed(ST,"Pestilence"); if(o){ removeEffect(ST,o.id); return "Pestilence off"; } addEffect(ST,{name:"Pestilence",src:"Pestilence",note:"Near cursed characters roll Resistance at the start of each turn"}); return "Pestilence on"; }}
@@ -7291,7 +7291,8 @@ REG("Power Word",{
   boostScale(st){ if(boosted(st,"Power Word")) return (k,v)=>v*2; }
 });
 REG("Premonition Of Perversion",{
-  reaction: {when:p=>(p.type==="LEW"||p.type==="VIO")&&!computeFor(ST).dice.disabled.has("EVA"),label:"Premonition (dodge)",run:()=>({negate:1,txt:"predicted and dodged"})}
+  // dodging this way triggers Sway's Forced Activation
+  reaction: {when:p=>(p.type==="LEW"||p.type==="VIO")&&!computeFor(ST).dice.disabled.has("EVA"),label:"Premonition (dodge)",run:()=>({negate:1,txt:"predicted and dodged · Sway: "+(curseForced(ST,"Sway",{})||"Forced Activation (by hand)")})}
 });
 REG("Preserved Form",{
   ability: {ok:()=>boosted(ST,"Preserved Form")?"":"Needs Holy",use:()=>{ const n=ST.chars.filter(o=>o.shaped).length; ST.chars=ST.chars.filter(o=>!o.shaped); const v=bcRec(ST,"Vibrancy"); if(v) v.k={}; const f=bcRec(ST,"Futafication"); if(f&&bcS(f).prev){ ST.id.genitals=bcS(f).prev; delete bcS(f).prev; } return "Body Characteristic changes removed ("+n+" shapeshifts, Vibrancy, Futafication)"; }}
@@ -7382,7 +7383,9 @@ REG("Spaced Out",{
   sensSkipPost(st,o,total,chart){ if(isOrgasm(total,chart)&&boosted(st,"Spaced Out")&&st.cur.lastHit&&rollCheck(st,"RES",st.cur.lastHit,"Spaced Out")) return "Spaced Out: Resistance beat "+st.cur.lastHit+", nothing triggers on this Orgasm"; }
 });
 REG("Spank Material",{
-  ability: {use:()=>{ const s=(ST.bc.find(o=>BYKEY[o.key]&&BYKEY[o.key].n==="Libido")||{}); const str=(s.temp??s.str)|0||50; const L=reachOf(ST,"Spank Material").filter(t=>!isAlly(t,ST)); const lost=L.filter(t=>!resCheck(t,str,"Spank Material")); lost.forEach(t=>addEffect(t,{name:"Spank Material",src:tabName(ST),mods:{AP:-1},turns:1,note:"Wasting 1 AP masturbating"})); return lost.length?lost.map(tabName).join(", ")+" lose 1 AP":"everyone resisted"; }}
+  // once per turn, 0 AP: Near opponents waste 1 AP; they themselves resist Libido's Strength or join in
+  ability: {once:"turn",use:()=>{ const s=(ST.bc.find(o=>BYKEY[o.key]&&BYKEY[o.key].n==="Libido")||{}); const str=(s.temp??s.str)|0||50; const L=reachOf(ST,"Spank Material").filter(t=>!isAlly(t,ST)); const fx=t=>addEffect(t,{name:"Spank Material",src:tabName(ST),mods:{AP:-1},turns:1,note:"Wasting 1 AP masturbating"}); L.forEach(fx);
+    const self=resCheck(ST,str,"Spank Material"); if(!self) fx(ST); return (L.length?L.map(tabName).join(", ")+" lose 1 AP":"no Near opponents")+(self?"":" · "+tabName(ST)+" fails the Resistance and joins in (−1 AP)"); }}
 });
 REG("The Power of Friendship",{
   order:5,
@@ -7520,6 +7523,8 @@ REG("Loom",{
   rest(st){ st.clothes.forEach(c=>{ for(const p in c.parts) c.parts[p].cd=effMax(c,p); }); return "Loom: CD fully restored"; }
 });
 REG("Love",{
+  order:10,
+  battleEnd(st,o){ delete bcS(o).used; },   // once per completed battle
   blessing: {on(st,o){ if(bcS(o).used){ note("Love can activate once per battle."); return false; } bcS(o).used=1; st.cur.corrAdj=(st.cur.corrAdj|0)-10; log("Love","CM −10"); }},
   manual: ["Consensual sex with an ally",0,0]
 });
@@ -7684,7 +7689,7 @@ REG("Command",{
   order:10,
   orders: {turnStart:10.15},
   // every turn under an Order: a Resistance Roll; three successes in a row cancel it (5-turn cooldown)
-  turnStart(st,o,notes){ const S=bcS(o); if(!S.cmd) return; const by=tabOf(S.cmd.by); if(!by||computeFor(by).hpOf("Main Body")<=0){ delete S.cmd; S.cd=st.cur.turn+5; notes.push("Command cancelled (the orderer is gone)"); return; }
+  turnStart(st,o,notes){ const S=bcS(o); if(!S.cmd) return; const by=tabOf(S.cmd.by); if(!by||defeatedNow(by)){ delete S.cmd; S.cd=st.cur.turn+5; notes.push("Command cancelled (the orderer is gone)"); return; }
     const r=curseResist(st,o,0); if(r.ok){ S.cmd.succ++; if(S.cmd.succ>=3){ delete S.cmd; S.cd=st.cur.turn+5; notes.push("Command: "+r.txt+" · third success, cancelled (5-turn cooldown)"); } else notes.push("Command: "+r.txt+" ("+S.cmd.succ+"/3)"); } else { S.cmd.succ=0; notes.push("Command: "+r.txt+" · follows the Order"+(S.cmd.order?": "+S.cmd.order:"")); } },
   rowStatus(st,o){ const S=o.s||{}; if(S.cmd) return "Order"+(S.cmd.order?": "+S.cmd.order:"")+" · "+S.cmd.succ+"/3 Resistances"; },
   curse: {can:(st,o)=>!(bcS(o).cd>st.cur.turn),on:(st,o,c)=>{ bcS(o).cmd={by:c.by,succ:(bcS(o).cmd||{}).succ|0,order:c.order||""}; return "must follow the Order"+(c.order?": "+c.order:""); },
