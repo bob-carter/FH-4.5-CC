@@ -133,7 +133,8 @@ function sendIncoming(info){
     if(info.sr){ const S=info.sr; P.sr=S.name; if(S.def) P.def=S.def.slice(); if(S.defDice) P.defDice=S.defDice; if(S.zone) P.zone=S.zone; if(S.info) Object.assign(P,S.info()); }
     if(info.imb&&info.imb.length){ P.imbue=info.imb.slice(); info.imb.forEach(n=>{ if(IMBUE[n].send) Object.assign(P,IMBUE[n].send); }); if(info.imb.includes("Glacialis: Pure")) P.iceRoll=R.iceRoll||"EVA"; { const sp=info.spell, md=R.spMode||"Normal"; let dp=sp?sp.dmg:fl(C.stats.BPD*C.pdFactor); P.dmgPotBase=dp; if(sp&&/Rapid/.test(md)) dp=fl(dp/4); if(sp&&/Power/.test(md)) dp*=3; P.dmgPot=dp; }
       if(info.imb.includes("Nympha: Corrupted")&&type==="VIO"){ P.total=P.dmgPotBase; P.label+=" (Nympha: Strength "+P.total+")"; } }
-    fxHiddenDef(P,t,["ATT","GRA","LEW","VIO"].includes(type)&&!info.ts,type==="SPELL");
+    fxHiddenDef(P,t,["ATT","GRA","LEW","VIO"].includes(type)&&!info.ts,type==="SPELL",OFFR.includes(type));
+    if(info.foc&&(type==="LEW"||type==="VIO")){ P.sensBonus=(P.sensBonus|0)+5*info.foc; }   // Focused Release's roll bonus also goes to the Sensitivity Roll
     if(R.trick&&regRule(ST,"trickShot")) P.under=1;
     if(R._free) P.freeRoll=1; P.pct=info.pct; if(info.anima) P.anima=1; if(info.dense) P.multiParts=computeFor(t).parts.map(x=>x.n); if(info.spell) P.tier=info.spell.tier; if(regRule(ST,"elemBreak")&&info.imb&&info.imb.length) P.elemBreak=1;
     regSendFire(ST,t,P,info,"@0-5.025");   // the sender's send / the target's targeted, orders below 10 (Fist Deep's bonus comes between)

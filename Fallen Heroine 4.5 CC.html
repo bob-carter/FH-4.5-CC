@@ -2172,7 +2172,8 @@ function sendIncoming(info){
     if(info.sr){ const S=info.sr; P.sr=S.name; if(S.def) P.def=S.def.slice(); if(S.defDice) P.defDice=S.defDice; if(S.zone) P.zone=S.zone; if(S.info) Object.assign(P,S.info()); }
     if(info.imb&&info.imb.length){ P.imbue=info.imb.slice(); info.imb.forEach(n=>{ if(IMBUE[n].send) Object.assign(P,IMBUE[n].send); }); if(info.imb.includes("Glacialis: Pure")) P.iceRoll=R.iceRoll||"EVA"; { const sp=info.spell, md=R.spMode||"Normal"; let dp=sp?sp.dmg:fl(C.stats.BPD*C.pdFactor); P.dmgPotBase=dp; if(sp&&/Rapid/.test(md)) dp=fl(dp/4); if(sp&&/Power/.test(md)) dp*=3; P.dmgPot=dp; }
       if(info.imb.includes("Nympha: Corrupted")&&type==="VIO"){ P.total=P.dmgPotBase; P.label+=" (Nympha: Strength "+P.total+")"; } }
-    fxHiddenDef(P,t,["ATT","GRA","LEW","VIO"].includes(type)&&!info.ts,type==="SPELL");
+    fxHiddenDef(P,t,["ATT","GRA","LEW","VIO"].includes(type)&&!info.ts,type==="SPELL",OFFR.includes(type));
+    if(info.foc&&(type==="LEW"||type==="VIO")){ P.sensBonus=(P.sensBonus|0)+5*info.foc; }   // Focused Release's roll bonus also goes to the Sensitivity Roll
     if(R.trick&&regRule(ST,"trickShot")) P.under=1;
     if(R._free) P.freeRoll=1; P.pct=info.pct; if(info.anima) P.anima=1; if(info.dense) P.multiParts=computeFor(t).parts.map(x=>x.n); if(info.spell) P.tier=info.spell.tier; if(regRule(ST,"elemBreak")&&info.imb&&info.imb.length) P.elemBreak=1;
     regSendFire(ST,t,P,info,"@0-5.025");   // the sender's send / the target's targeted, orders below 10 (Fist Deep's bonus comes between)
@@ -2640,7 +2641,10 @@ function fxDiceVs(key,dice){ if(!OFFR.includes(key)) return [dice,""]; const T=r
 // sending: an Invisible attacker's Physical actions (an Unseen Danger caster's Combat Spells) are defended with d10 Evasion / Shield / Barrier
 // (the attack that ends Invisibility still counts: HID_E keeps it from before fxOnAttack, for that one send)
 let HID_E=null;
-function fxHiddenDef(P,t,phys,spell){ const e=phys?(HID_E||fxFlag(ST,"invisible")):spell?fxFlag(ST,"unseen"):null; if(!e||(phys&&seesThrough(ST,t))||immuneTo(t,e.name)) return; P.defDice=Object.assign({},P.defDice,{EVA:10,SHD:10,BAR:10}); P.label+=" (unseen: d10 defences)"; }
+// (Stealth: every Offensive Roll, Evasion only)
+function fxHiddenDef(P,t,phys,spell,off){ const inv=HID_E&&HID_E.flags&&HID_E.flags.invisible?HID_E:fxFlag(ST,"invisible"), stl=HID_E&&HID_E.flags&&HID_E.flags.stealth?HID_E:fxFlag(ST,"stealth");
+  const e=phys&&inv?inv:spell&&fxFlag(ST,"unseen")?fxFlag(ST,"unseen"):off&&stl?stl:null; if(!e||(e!==fxFlag(ST,"unseen")&&seesThrough(ST,t))||immuneTo(t,e.name)) return;
+  P.defDice=Object.assign({},P.defDice,e===stl&&e!==inv?{EVA:10}:{EVA:10,SHD:10,BAR:10}); P.label+=" (unseen: d10 "+(e===stl&&e!==inv?"Evasion":"defences")+")"; }
 // after rolling: Jinx / Lucky / Rigged / Fixed / Hibernate (roll twice) on the roller
 function fxRaw(type,raw,dice){ const notes=[]; const core=ROLLS.includes(type)||type.startsWith("SPELL")||type.startsWith("TSPELL");
   if(!core&&fxFlag(ST,"rigged")){ raw=1; notes.push("Rigged: 1"); } if(!core&&fxFlag(ST,"fixed")){ raw=dice; notes.push("Fixed: max"); }
@@ -5495,8 +5499,8 @@ REG("Adoptive Muscle Memory",{
   ability: {cost:{AP:1},ui:()=>{ const L=copyTraitOptions("Physical"); return L.length?sel("",L,"",'class="abil-in" data-in="k" style="width:auto"'):'<span class="tiny muted">no Physical Traits seen</span>'; },use:i=>i.k?copyTrait(i.k,"Adoptive Muscle Memory"):false}
 });
 REG("Afterimage",{
-  ability: {cost:{},ui:()=>numIn("copies",1),use:i=>{ const n=Math.max(1,+i.n||1); if(auto("abilityCost")){ if(ST.cur.ap<n){ note("Afterimage needs "+n+" AP."); return false; } ST.cur.ap-=n; }
-    addEffect(ST,{name:"Afterimage",src:"Afterimage",unique:1,turns:1,note:n+" copies: attackers roll d"+(n+1)+" first and only hit on a 1"}); return n+" copies for 1 turn"+(auto("abilityCost")?" (−"+n+" AP)":""); }}
+  ability: {cost:{},ok:()=>C.parts.filter(p=>/Leg|Snake/.test(p.n)).some(p=>C.hpOf(p.n)<=0||ST.bound[p.n])?"A Leg or the Snake Body is Bound or at 0 HP":"",ui:()=>numIn("copies",1),use:i=>{ const n=Math.max(1,+i.n||1); if(auto("abilityCost")){ if(ST.cur.ap<n){ note("Afterimage needs "+n+" AP."); return false; } ST.cur.ap-=n; }
+    addEffect(ST,{name:"Afterimage",src:"Afterimage",unique:1,turns:1,dolls:n,flags:{decoy:"keep",freeMove:1},note:n+" copies: a single-target roll at them rolls d"+(n+1)+" first and only targets the Original on a 1 (then every copy goes); AOE / Omni: −"+10*n+" to the roll (by hand)"}); return n+" copies for 1 turn"+(auto("abilityCost")?" (−"+n+" AP)":""); }}
 });
 REG("Alert",{
   rules: {alert:1}
@@ -5508,7 +5512,9 @@ REG("Ammo Run",{
   ability: {ok:()=>inBattle()?"Only during a Long Rest":"",ui:()=>pickTab([ST].concat(allies()),"who")+numIn("how many",10),use:i=>{ const t=tabOf(i.t)||ST; trkAdd(t,"ammo",Math.max(1,+i.n||1)); return tabName(t)+" +"+(+i.n||1)+" Ammo"; }}
 });
 REG("Aphrodisiac Breath",{
-  special: {roll:"LEW",land:p=>{ const n=Math.min(4,(ST.cur.aphroBreath|0)+1); ST.cur.aphroBreath=n; const pp=10*n, sb=5*n; ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+pp); addEffect(ST,{name:"Aphrodisiac Breath",src:p.from,next:true,unique:1,mods:{SEN:sb},note:"+"+sb+" to the next Sensitivity Roll (exposure "+n+")"}); return "Aphrodisiac Breath: +"+pp+" PP, next Sensitivity +"+sb; }}
+  // Near only; each exposure +10 / 20 / 30 / 40 PP and +5 / 10 / 15 / 20 to the next Sensitivity Roll; any exposure: Lewd / Violate force Oral Sensitivity for the battle
+  special: {roll:"LEW",ok:()=>{ const t=ST.roll.vs&&tabOf(ST.roll.vs); return t&&rangeBetween(ST,t)!=="Near"?"The opponent must be Near":""; },land:p=>{ const n=Math.min(4,(ST.cur.aphroBreath|0)+1); ST.cur.aphroBreath=n; const pp=10*n, sb=5*n; ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+pp); addEffect(ST,{name:"Aphrodisiac Breath",src:p.from,next:true,unique:1,mods:{SEN:sb},note:"+"+sb+" to the next Sensitivity Roll (exposure "+n+")"});
+    if(!fxNamed(ST,"Aphrodisiac Breath (Oral)")) addEffect(ST,{name:"Aphrodisiac Breath (Oral)",src:p.from,unique:1,flags:{oralSens:1,battleOnly:1},note:"Lewd / Violate force Oral Sensitivity Rolls this battle"}); return "Aphrodisiac Breath: +"+pp+" PP, next Sensitivity +"+sb+"; Lewd / Violate now force Oral Sensitivity Rolls"; }}
 });
 REG("Aphrodisiac Fluid",{
   special: {roll:"LEW",land:p=>{ addEffect(ST,{name:"Aphrodisiac Fluid",src:p.from,unique:1,flags:{aphroFluid:p.total},note:"Every Offensive / Reactionary Roll and Neutral Action forces a Non-Erotic Sensitivity Roll (−10) until a Resistance Roll of "+p.total+"+"}); if(p.zone==="O") addEffect(ST,{name:"Aphrodisiac Fluid (Oral)",src:p.from,unique:1,flags:{oralSens:1},note:"Lewd / Violate force Oral Sensitivity Rolls this battle"}); return "Aphrodisiac Fluid absorbed"+(p.zone==="O"?" (Oral)":""); }}
@@ -5531,8 +5537,12 @@ REG("Blinding Draw",{
   rules: {blindingDraw:1}
 });
 REG("Block",{
-  reaction: {when:p=>OFFR.includes(p.type)&&!p.multi,label:"Block (limb / item)",run:p=>{ const c=computeFor(ST); const limb=c.parts.find(x=>/Arm|Tail|Tentacle/.test(x.n)&&c.hpOf(x.n)>0)||c.parts.find(x=>/Leg/.test(x.n)&&hasName(ST,"Battle Dancer")&&c.hpOf(x.n)>0);
-    const it=p.type==="ATT"?ST.items.find(o=>o.eq&&!o.dropped&&(o.od|0)>0):null; if(it){ p.blockItem=it.id; return {txt:"blocked with "+(it.label||BYKEY[it.key].n)+" (it takes the damage; its limb takes ¼) · now Accept"}; } if(limb){ p.part=limb.n; return {txt:"redirected to "+limb.n+" · now Accept"}; } return {txt:"nothing to block with"}; }}
+  order:5,
+  // the defender picks the Arm / Tail / Tentacle (Legs with Battle Dancer) or, against an Attack, the equipped Item
+  reaction: {when:p=>OFFR.includes(p.type)&&!p.multi,label:"Block (limb / item)",run:p=>{ const c=computeFor(ST); const L=c.parts.filter(x=>(/Arm|Tail|Tentacle/.test(x.n)||/Leg/.test(x.n)&&hasName(ST,"Battle Dancer"))&&c.hpOf(x.n)>0);
+    const I=p.type==="ATT"?ST.items.filter(o=>o.eq&&!o.dropped&&(o.od|0)>0):[]; if(!L.length&&!I.length) return {txt:"nothing to block with"};
+    ST.prompts.push({id:uid(),title:"Block",text:"Block "+p.from+"'s "+p.label+" with:",btns:I.map(o=>({label:o.label||BYKEY[o.key].n,fn:"blockWith",arg:{p:p.id,item:o.id}})).concat(L.map(x=>({label:x.n,fn:"blockWith",arg:{p:p.id,part:x.n}})))}); return {txt:"choose what blocks it, then Accept"}; }},
+  prompts: {blockWith(a){ const p=(ST.incoming||[]).find(x=>x.id===a.p); if(!p) return; if(a.item){ const it=ST.items.find(o=>o.id===a.item); p.blockItem=a.item; log("Block","blocked with "+(it?it.label||BYKEY[it.key].n:"the item")+" (it takes the damage; its limb takes ¼) · now Accept"); } else { p.part=a.part; log("Block","redirected to "+a.part+" · now Accept"); } }}
 });
 REG("Blue Blood",{
   order:20,
@@ -5682,7 +5692,10 @@ REG("Follow!",{
   ability: {ui:()=>pickTab(nearOf(ST),"Near character"),toggle:()=>!!fxNamed(ST,"Following"),use:i=>{ const o=fxNamed(ST,"Following"); if(o){ removeEffect(ST,o.id); return "No longer following"; } const t=tabOf(i.t); if(!t) return false; addEffect(ST,{name:"Following",src:tabName(t),flags:{follow:TAB_ID(t)},note:"Moves with "+tabName(t)+" (not through Teleportation / Exchange)"}); return "Following "+tabName(t); }}
 });
 REG("Full Nelson / Mating Press",{
-  ability: {ui:()=>pickTab(TABS.filter(t=>t!==ST&&Object.values(t.boundBy||{}).filter(b=>b&&b.by===TAB_ID(ST)).length>=2),"opponent with 2+ limbs Bound by you"),use:i=>{ const t=tabOf(i.t); if(!t) return false; addEffect(t,{name:"Full Nelson / Mating Press",src:tabName(ST),mods:{"AP*":0},note:"AP 0 while "+tabName(ST)+" lands a Violate each turn; Escape needs extra successes"}); return tabName(t)+" locked down (AP 0)"; }}
+  ability: {ui:()=>pickTab(TABS.filter(t=>t!==ST&&Object.values(t.boundBy||{}).filter(b=>b&&b.by===TAB_ID(ST)).length>=2),"opponent with 2+ limbs Bound by you"),use:i=>{ const t=tabOf(i.t); if(!t) return false; const mine=Object.entries(t.boundBy||{}).filter(([l,b])=>b&&b.by===TAB_ID(ST)&&t.bound[l]).map(([l])=>l), arms=mine.filter(l=>/Arm/.test(l)).length>=2, legs=mine.filter(l=>/Leg/.test(l)).length>=2, ex=z=>isExposed(t,z==="A"?"Ass":"Genitalia");
+    // Full Nelson: both Arms Bound and the Ass Exposed; Mating Press: both Legs Bound and the Pussy Exposed
+    const fn=arms&&ex("A"), mp=legs&&t.id.genitals!=="Cock"&&ex("P"); if(!fn&&!mp){ note("Needs both Arms Bound with the Ass Exposed (Full Nelson) or both Legs Bound with the Pussy Exposed (Mating Press)."); return false; }
+    const tech=fn?"Full Nelson":"Mating Press"; addEffect(t,{name:tech,src:tabName(ST),mods:fn?{"AP*":0,STR:-10}:{"AP*":0,STR:-20},dis:fn?["EVA"]:[],note:"AP 0 while "+tabName(ST)+" lands a Violate each turn; Escape needs every bound limb to succeed in the same turn"+(fn?"; Evasion disabled, −10 Struggle":"; −20 Struggle, −10 against Impregnation")}); return tabName(t)+": "+tech+" (AP 0)"; }}
 });
 REG("Gremlin",{
   ability: {once:"turn",ui:()=>pickTab(TABS.filter(t=>t!==ST&&!isAlly(t,ST)),"hacked opponent")+sel("",GREMLIN.map((g,j)=>[j,g[0]+" ("+g[1]+")"]),"",'class="abil-in" data-in="k" style="width:auto"'),
@@ -5701,16 +5714,16 @@ REG("Hidden Stash",{
   rules: {hiddenStash:1}
 });
 REG("Hold Back The Moan",{
-  reaction: {when:p=>p.type==="LEW"||p.type==="VIO",roll:"STR",label:"Hold back (Struggle)",win:p=>{ p.noSens=1; (ST.incoming=ST.incoming||[]).push(p); ST.cur.moanPen=(ST.cur.moanPen|0)+10; return "no Sensitivity Roll when accepted"; },keep:1,lose:"two Sensitivity Rolls",loseFx:p=>{ p.doubleSens=1; }}
+  reaction: {when:p=>p.type==="LEW"||p.type==="VIO",roll:"STR",label:"Hold back (Struggle)",win:p=>{ p.noSens=1; (ST.incoming=ST.incoming||[]).push(p); ST.cur.moanPen=(ST.cur.moanPen|0)+10; return "no Sensitivity Roll when accepted"; },keep:1,lose:"two Sensitivity Rolls",loseFx:p=>{ p.doubleSens=1; ST.cur.moanPen=0; }}
 });
 REG("Hostage",{
   order:20,
-  orders: {"always.turnStart":20.21,"always.damaged":20.03,"always.defended":20.01},
+  orders: {"always.turnStart":20.21,"always.defended":20.01},
   always: {
     // released once the hostage can fight again
     turnStart(st,notes){ const h=fxNamed(st,"Hostage"); if(h){ const t=tabOf(h.flags.hostage); if(!t||!["ATT","GRA","LEW","CUR","VIO"].every(k=>computeFor(t).dice.disabled.has(k))){ removeEffect(st,h.id); notes.push("Hostage released (they can fight again)"); } } },
-    // Offensive hits on the Main Body deal a quarter
-    damaged(st,r,p,part){ if(fxNamed(st,"Hostage")&&part==="Main Body"&&OFFR.includes(p.type)){ r.d=fl(r.d/4); r.txt+="Hostage: ¼ · "; } return r; },
+    // Offensive Rolls at their Main Body are quartered
+    targeted(st,P){ if(fxNamed(st,"Hostage")&&(P.part||"Main Body")==="Main Body"&&OFFR.includes(P.type)){ P.total=fl((P.total|0)/4); P.label+=" (¼ Hostage)"; } },
     // Offensive rolls they avoid hit the hostage
     defended(st,p){ const h=fxNamed(st,"Hostage"); if(h&&OFFR.includes(p.type)){ const H=tabOf(h.flags.hostage); if(H){ const hc=computeFor(H); H.hp["Main Body"]=Math.max(0,hc.hpOf("Main Body")-(p.dmg|0)); return " · Hostage "+tabName(H)+" takes "+(p.dmg|0); } } }
   },
@@ -5720,7 +5733,7 @@ REG("How Dare You",{
   special: {roll:"ATT",part:"Head",land:()=>{ ST.cur.sp=0; return "SP → 0"; }}
 });
 REG("Jump!",{
-  ability: {cost:{AP:1},ok:()=>C.parts.filter(p=>/Leg|Snake/.test(p.n)).some(p=>C.hpOf(p.n)<=0)?"A Leg is at 0 HP":"",use:()=>{ const old=groupOf(ST); placeIn(ST,"new"); const g=groupOf(ST); if(old&&g&&old!==g) ENC.rel[relKey(g.id,old.id)]="Distant"; return "Jumped to Distant"; }}
+  ability: {cost:{AP:1},ok:()=>C.parts.filter(p=>/Leg|Snake/.test(p.n)).some(p=>C.hpOf(p.n)<=0||ST.bound[p.n])?"A Leg is Bound or at 0 HP":"",use:()=>{ const old=groupOf(ST); placeIn(ST,"new"); const g=groupOf(ST); if(old&&g&&old!==g) ENC.rel[relKey(g.id,old.id)]="Distant"; return "Jumped to Distant"; }}
 });
 REG("Leave No Witnesses",{
   order:20,
@@ -5795,9 +5808,17 @@ REG("Patience Is A Virtue",{
 REG("Pheromone Attraction",{
   rules: {pheromoneAttraction:1}
 });
+const pinEnd=(t,P)=>{ [[t,"Pinned Down"],[P,"Pinning"]].forEach(([x,n])=>{ const e=fxNamed(x,n); if(e) removeEffect(x,e.id); }); };
 REG("Pin Down",{
+  order:20,
+  always: {
+    // an Escape Roll at least the Pin Roll Strength (50 + BPD difference) pushes them off (not a Lead Weight pinner)
+    afterRoll(st,res){ if(st.roll.type!=="ESC") return; const e=fxNamed(st,"Pinned Down"), P=e&&tabOf(e.flags.pinBy); if(!e||!P) return; const need=50+((computeFor(P).stats.BPD|0)-(computeFor(st).stats.BPD|0)); if(res.total>=need&&!hasName(P,"Lead Weight")){ pinEnd(st,P); log("Pin Down","Escape "+res.total+" ≥ "+need+": pushed "+tabName(P)+" off"); } else log("Pin Down","Escape "+res.total+(hasName(P,"Lead Weight")?": a Lead Weight pinner can't be pushed off with Escape":" < "+need)); },
+    // damaging the pinner pushes them off
+    hurt(st,p,part,d,A){ const e=fxNamed(st,"Pinning"), T=e&&tabOf(e.flags.pinOf); if(e&&T&&A===T&&d>0){ pinEnd(T,st); return " · Pin Down: pushed off"; } }
+  },
   ability: {cost:{AP:2},ui:()=>pickTab(TABS.filter(t=>t!==ST&&rangeBetween(ST,t)==="Near"&&computeFor(t).dice.disabled.has("EVA")),"opponent with Evasion disabled"),use:i=>{ const t=tabOf(i.t); if(!t) return false;
-    addEffect(t,{name:"Pinned Down",src:tabName(ST),dis:["EVA"],note:"Pinned by "+tabName(ST)+": ends when they damage "+tabName(ST)+" or Escape"}); addEffect(ST,{name:"Pinning",src:tabName(t),dis:["EVA"],note:"Holding "+tabName(t)+" down"}); return tabName(t)+" pinned (both lose Evasion)"; }}
+    addEffect(t,{name:"Pinned Down",src:tabName(ST),dis:["EVA"],flags:{pinBy:TAB_ID(ST)},note:"Pinned by "+tabName(ST)+": ends when they damage "+tabName(ST)+" or Escape at 50 + the BPD difference"}); addEffect(ST,{name:"Pinning",src:tabName(t),dis:["EVA"],flags:{pinOf:TAB_ID(t)},note:"Holding "+tabName(t)+" down"}); return tabName(t)+" pinned (both lose Evasion)"; }}
 });
 REG("Power Rest",{
   rules: {powerRest:1}
@@ -5945,7 +5966,7 @@ REG("Swift Withdraw",{
   rules: {swiftWithdraw:1}
 });
 REG("Takedown Flip",{
-  ability: {cost:{AP:2},ui:()=>pickTab(boundByMe(),"character you have Bound"),use:i=>{ const t=tabOf(i.t); if(!t) return false; if(computeFor(t).dice.disabled.has("EVA")){ note("Their Evasion is already Disabled."); return false; }
+  ability: {cost:{AP:2},ui:()=>pickTab(boundByMe(),"character you have Bound"),use:i=>{ const t=tabOf(i.t); if(!t) return false; if(computeFor(t).dice.disabled.has("EVA")){ note("Their Evasion is already Disabled."); return false; } if(immuneTo(t,"Knock Down")){ note(tabName(t)+" is immune to Knock Down."); return false; }
     if(!t.status.some(s=>s.name==="Knock Down")) t.status.push({name:"Knock Down",turns:STATUS["Knock Down"]&&STATUS["Knock Down"].turns!=null?STATUS["Knock Down"].turns:null});
     let x=tabName(t)+" Knocked Down"; if(hasName(ST,"Bulldozed")){ addEffect(t,{name:"Bulldozed",src:tabName(ST),mods:{"AP/":2},turns:2,note:"AP halved for 2 turns"}); x+=", AP halved for 2 turns"; } return x; }}
 });
@@ -5971,7 +5992,10 @@ REG("Too Cool For You",{
   always: {trueDealt(st,T,p){ if(p.coolSP&&computeFor(T).hpOf("Main Body")<=0){ st.cur.sp=Math.min(computeFor(st).stats.SP,st.cur.sp+2); return " · Too Cool For You: "+tabName(st)+" +2 SP"; } }}
 });
 REG("Toss!",{
-  special: {roll:"GRA",cost:{AP:1},land:p=>{ const A=tabOf(p.fromId); const d=A?computeFor(A).stats.BPD|0:0; ST.hp["Main Body"]=Math.max(0,C.hpOf("Main Body")-d); placeIn(ST,"new"); return "Tossed Far · "+d+" damage (BPD) to the Main Body"; },replace:1}
+  order:20,
+  // a failed toss still moves them, with 1 damage to the Main Body
+  missed(A,o,p,k,T){ if(p.sr!=="Toss!") return; const tC=computeFor(T); T.hp["Main Body"]=Math.max(0,tC.hpOf("Main Body")-1); placeIn(T,"new"); return " · Toss!: still thrown Far (1 damage)"; },
+  special: {roll:"GRA",cost:{AP:1},ok:()=>{ const t=ST.roll.vs&&tabOf(ST.roll.vs); return heldDown()||holdsAny(ST)||t&&(holdsAny(t)||Object.values(t.bound||{}).some(Boolean)||Object.values(t.pen||{}).some(v=>v>0))?"Not while anyone involved is Bound / Penetrated or holding someone":""; },land:p=>{ const A=tabOf(p.fromId); const d=A?computeFor(A).stats.BPD|0:0; ST.hp["Main Body"]=Math.max(0,C.hpOf("Main Body")-d); placeIn(ST,"new"); return "Tossed Far · "+d+" damage (BPD) to the Main Body"; },replace:1}
 });
 REG("Trick Shot",{
   rules: {trickShot:1}
@@ -6255,11 +6279,12 @@ REG("Fabricated Threat",{
 });
 REG("False Doll",{
   // 1 / 3 / 5 / 7 / 9 Dolls until the Original is found; moves freely while Threatened / Surrounded
-  spell: (t,tier)=>{ const n=tierIx(tier)*2+1; addEffect(t,{name:"False Doll",src:"False Doll",unique:1,dolls:n,flags:{freeMove:1},note:n+" decoy(s): a single-target roll at them rolls d(Dolls + 1) first and only hits on a 1 (an AOE: 1 + extra targets, by hand); a miss removes a Doll"}); return n+" decoys"; },
-  // single-target rolls at the caster: the decoy roll
-  always: {block(st){ const k=st.roll.type||""; if(!OFFR.includes(k)&&!k.startsWith("SPELL")&&!k.startsWith("SR:")) return; const T=rollTargets(); if(T.length!==1||T[0]===st) return; const t=T[0], e=fxNamed(t,"False Doll"); if(!e||immuneTo(st,"False Doll")) return; const n=e.dolls|0, r=rnd(n+1);
-    if(r===1){ fxEnd(t,e,"the Original was found"); log("False Doll","d"+(n+1)+" = 1: "+tabName(st)+" found the Original; every Doll disappears"); return; }
-    if(auto("actAP")&&st.cur.ap>0) st.cur.ap--; e.dolls=n-1; e.note=e.dolls+" decoy(s) left"; if(e.dolls<=0) fxEnd(t,e,"every Doll is gone"); return ["False Doll","d"+(n+1)+" = "+r+": a decoy was hit and disappears ("+Math.max(0,e.dolls)+" left)"]; }}
+  spell: (t,tier)=>{ const n=tierIx(tier)*2+1; addEffect(t,{name:"False Doll",src:"False Doll",unique:1,dolls:n,flags:{freeMove:1,decoy:"lose"},note:n+" decoy(s): a single-target roll at them rolls d(Dolls + 1) first and only hits on a 1 (an AOE: 1 + extra targets, by hand); a miss removes a Doll"}); return n+" decoys"; },
+  // single-target rolls at someone with decoys (flags.decoy: "lose" = a miss removes one, "keep" = it doesn't): the decoy roll
+  always: {block(st){ const k=st.roll.type||""; if(!OFFR.includes(k)&&!k.startsWith("SPELL")&&!k.startsWith("SR:")) return; const T=rollTargets(); if(T.length!==1||T[0]===st) return; const t=T[0], e=fxList(t).find(x=>x.flags&&x.flags.decoy&&(x.dolls|0)>0); if(!e||immuneTo(st,e.name)) return; const n=e.dolls|0, r=rnd(n+1);
+    if(r===1){ fxEnd(t,e,"the Original was found"); log(e.name,"d"+(n+1)+" = 1: "+tabName(st)+" found the Original; every copy disappears"); return; }
+    if(auto("actAP")&&st.cur.ap>0) st.cur.ap--; if(e.flags.decoy!=="lose") return [e.name,"d"+(n+1)+" = "+r+": a copy was targeted"];
+    e.dolls=n-1; e.note=e.dolls+" decoy(s) left"; if(e.dolls<=0) fxEnd(t,e,"every Doll is gone"); return [e.name,"d"+(n+1)+" = "+r+": a decoy was hit and disappears ("+Math.max(0,e.dolls)+" left)"]; }}
 });
 REG("False Shapeshifter",{
   ability: {ok:()=>Object.values(ST.cur.fsLeft||{}).some(v=>v>0)?"":"Cast False Shapeshifter first (each cast gives changes by tier)",ui:()=>{ const L=Object.entries(ST.cur.fsLeft||{}).filter(([,v])=>v>0).map(([id,v])=>[id,tabName(tabOf(id)||ST)+" ("+v+" left)"]); const t=tabOf((L[0]||[])[0])||ST; return sel("",L,"",'class="abil-in" data-in="t" style="width:auto"')+sel("",shapeOptions(t),"",'class="abil-in" data-in="k" style="width:auto"'); },
@@ -9222,7 +9247,7 @@ function doCombatRoll(){ HID_E=null;
     if(w){ ST.cur.ap=Math.max(0,ST.cur.ap-w); dmgTxt+=" · −"+w+" AP"; } if(ST.cur.discount){ dmgTxt+=" · Showboasting −1 AP"; ST.cur.discount=0; } }
   if(type==="ESC"&&R.part&&ST.bound[R.part]){ const bb=(ST.boundBy||{})[R.part], BB=bb&&tabOf(bb.by); if(BB&&/Fangs/.test(bb.with||"")&&regBoost(BB,"fangHold")){ log("✕ Escape",R.part+" is held in "+tabName(BB)+"'s Fangs: Escape Rolls can't free it"); commit(); return; } }
   if(type==="ESC"&&R.part&&ST.bound[R.part]&&((ST.boundStr||{})[R.part]|0)>0){ const bs=ST.boundStr[R.part]|0; const tb=(ST.boundBy||{})[R.part], TH=tb&&tabOf(tb.by); if(total>=bs&&TH&&regRule(TH,"tightHold")&&!(ST.cur.tight||{})[R.part]){ (ST.cur.tight=ST.cur.tight||{})[R.part]=1; dmgTxt+=" · Tight Hold: one more successful Escape needed"; } else if(total>=bs){ if(ST.cur.tight) delete ST.cur.tight[R.part]; ST.bound[R.part]=false; delete ST.boundStr[R.part]; if(ST.boundBy) delete ST.boundBy[R.part]; dmgTxt+=" · vs Bound Roll Strength "+bs+": "+R.part+" freed"; } else { dmgTxt+=" · vs Bound Roll Strength "+bs+": still bound"; if(regRule(ST,"escapeArtist")&&ST.cur.escArtist!==ST.cur.turn) prompt_("Escape Artist","The Escape failed. Roll one more Escape for "+R.part+"?",[{label:"Roll Escape again",fn:"escAgain",cls:"alt"},{label:"No",fn:"none"}]); } }
-  if(foc) delete ST.cur.focus; if(spell||ts) clearSpellFlags(); if(OFFR.includes(key)){ ST.cur.actedTurn=ST.cur.turn; HID_E=fxFlag(ST,"invisible")||null; dmgTxt+=fxOnAttack(); }
+  if(foc) delete ST.cur.focus; if(spell||ts) clearSpellFlags(); if(OFFR.includes(key)){ ST.cur.actedTurn=ST.cur.turn; HID_E=fxFlag(ST,"invisible")||fxFlag(ST,"stealth")||null; dmgTxt+=fxOnAttack(); }
   if(type==="BAR"||type==="SHD") dmgTxt+=fxOnAttack();
   if(type==="RES") dmgTxt+=hibernateCheck(total);
   if(spell||ts){ const cf=ts?castFx(ts,spCost):""; if(cf) dmgTxt+=cf; }
@@ -9238,7 +9263,7 @@ function doCombatRoll(){ HID_E=null;
   // Quick Strike / Lock On: Unavoidable, past Mana Barrier and Shields, and the reactions they name (only this roll)
   const pierce=[sr&&sr.unavoid?sr.name:"",(spell||ts)&&lockOnNow(ST,spell?(R.spType||"Single"):tsType(ts))?"Lock On":""].filter(Boolean);
   const bypass=pierce.length?["Block"].concat(sr&&sr.bypass||[]):[];
-  const vsT=R.vs&&tabOf(R.vs); const sent=key&&type!=="BAR"&&!(sr&&sr.trap)&&!gateTxt?sendIncoming({key,spell,label:rTitle,total,top,dmg:outDmg,ts:ts&&!(sr&&(sr.dmg||sr.land||sr.def))?ts.name:null,counter:counter&&R.counter.kind!=="parry",parry:counter&&R.counter.kind==="parry",sr,imb,pct:raw/dice,anima:!!ST.cur.anima,dense:spell&&/Dense/.test(R.spMode||""),unavoid:!!ST.cur.unavoidNext||pierce.length>0,pierce,bypass}):""; if(sent){ dmgTxt+=sent; delete ST.cur.unavoidNext; } if(counter) R.counter=null;
+  const vsT=R.vs&&tabOf(R.vs); const sent=key&&type!=="BAR"&&!(sr&&sr.trap)&&!gateTxt?sendIncoming({key,spell,label:rTitle,total,top,dmg:outDmg,foc,ts:ts&&!(sr&&(sr.dmg||sr.land||sr.def))?ts.name:null,counter:counter&&R.counter.kind!=="parry",parry:counter&&R.counter.kind==="parry",sr,imb,pct:raw/dice,anima:!!ST.cur.anima,dense:spell&&/Dense/.test(R.spMode||""),unavoid:!!ST.cur.unavoidNext||pierce.length>0,pierce,bypass}):""; if(sent){ dmgTxt+=sent; delete ST.cur.unavoidNext; } if(counter) R.counter=null;
   HID_E=null; if(sr&&sr.after&&!gateTxt) sr.after();
   if(sent&&(spell||ts)){ ENC.lastSpell={by:TAB_ID(ST),type:spell?"SPELL":key,label:rTitle,total,dmg:outDmg,textSpell:ts&&!spell?ts.name:null,part:R.vsPart,turn:ST.cur.turn}; (ENC.spellHist=ENC.spellHist||[]).push(ENC.lastSpell); if(ENC.spellHist.length>20) ENC.spellHist.shift(); }
   { const at=actionTriggers(sr?sr.name:ts?ts.name:null); if(at) dmgTxt+=" · "+at; }

@@ -240,11 +240,12 @@ REG("Fabricated Threat",{
 });
 REG("False Doll",{
   // 1 / 3 / 5 / 7 / 9 Dolls until the Original is found; moves freely while Threatened / Surrounded
-  spell: (t,tier)=>{ const n=tierIx(tier)*2+1; addEffect(t,{name:"False Doll",src:"False Doll",unique:1,dolls:n,flags:{freeMove:1},note:n+" decoy(s): a single-target roll at them rolls d(Dolls + 1) first and only hits on a 1 (an AOE: 1 + extra targets, by hand); a miss removes a Doll"}); return n+" decoys"; },
-  // single-target rolls at the caster: the decoy roll
-  always: {block(st){ const k=st.roll.type||""; if(!OFFR.includes(k)&&!k.startsWith("SPELL")&&!k.startsWith("SR:")) return; const T=rollTargets(); if(T.length!==1||T[0]===st) return; const t=T[0], e=fxNamed(t,"False Doll"); if(!e||immuneTo(st,"False Doll")) return; const n=e.dolls|0, r=rnd(n+1);
-    if(r===1){ fxEnd(t,e,"the Original was found"); log("False Doll","d"+(n+1)+" = 1: "+tabName(st)+" found the Original; every Doll disappears"); return; }
-    if(auto("actAP")&&st.cur.ap>0) st.cur.ap--; e.dolls=n-1; e.note=e.dolls+" decoy(s) left"; if(e.dolls<=0) fxEnd(t,e,"every Doll is gone"); return ["False Doll","d"+(n+1)+" = "+r+": a decoy was hit and disappears ("+Math.max(0,e.dolls)+" left)"]; }}
+  spell: (t,tier)=>{ const n=tierIx(tier)*2+1; addEffect(t,{name:"False Doll",src:"False Doll",unique:1,dolls:n,flags:{freeMove:1,decoy:"lose"},note:n+" decoy(s): a single-target roll at them rolls d(Dolls + 1) first and only hits on a 1 (an AOE: 1 + extra targets, by hand); a miss removes a Doll"}); return n+" decoys"; },
+  // single-target rolls at someone with decoys (flags.decoy: "lose" = a miss removes one, "keep" = it doesn't): the decoy roll
+  always: {block(st){ const k=st.roll.type||""; if(!OFFR.includes(k)&&!k.startsWith("SPELL")&&!k.startsWith("SR:")) return; const T=rollTargets(); if(T.length!==1||T[0]===st) return; const t=T[0], e=fxList(t).find(x=>x.flags&&x.flags.decoy&&(x.dolls|0)>0); if(!e||immuneTo(st,e.name)) return; const n=e.dolls|0, r=rnd(n+1);
+    if(r===1){ fxEnd(t,e,"the Original was found"); log(e.name,"d"+(n+1)+" = 1: "+tabName(st)+" found the Original; every copy disappears"); return; }
+    if(auto("actAP")&&st.cur.ap>0) st.cur.ap--; if(e.flags.decoy!=="lose") return [e.name,"d"+(n+1)+" = "+r+": a copy was targeted"];
+    e.dolls=n-1; e.note=e.dolls+" decoy(s) left"; if(e.dolls<=0) fxEnd(t,e,"every Doll is gone"); return [e.name,"d"+(n+1)+" = "+r+": a decoy was hit and disappears ("+Math.max(0,e.dolls)+" left)"]; }}
 });
 REG("False Shapeshifter",{
   ability: {ok:()=>Object.values(ST.cur.fsLeft||{}).some(v=>v>0)?"":"Cast False Shapeshifter first (each cast gives changes by tier)",ui:()=>{ const L=Object.entries(ST.cur.fsLeft||{}).filter(([,v])=>v>0).map(([id,v])=>[id,tabName(tabOf(id)||ST)+" ("+v+" left)"]); const t=tabOf((L[0]||[])[0])||ST; return sel("",L,"",'class="abil-in" data-in="t" style="width:auto"')+sel("",shapeOptions(t),"",'class="abil-in" data-in="k" style="width:auto"'); },

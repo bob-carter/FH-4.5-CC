@@ -86,7 +86,10 @@ function fxDiceVs(key,dice){ if(!OFFR.includes(key)) return [dice,""]; const T=r
 // sending: an Invisible attacker's Physical actions (an Unseen Danger caster's Combat Spells) are defended with d10 Evasion / Shield / Barrier
 // (the attack that ends Invisibility still counts: HID_E keeps it from before fxOnAttack, for that one send)
 let HID_E=null;
-function fxHiddenDef(P,t,phys,spell){ const e=phys?(HID_E||fxFlag(ST,"invisible")):spell?fxFlag(ST,"unseen"):null; if(!e||(phys&&seesThrough(ST,t))||immuneTo(t,e.name)) return; P.defDice=Object.assign({},P.defDice,{EVA:10,SHD:10,BAR:10}); P.label+=" (unseen: d10 defences)"; }
+// (Stealth: every Offensive Roll, Evasion only)
+function fxHiddenDef(P,t,phys,spell,off){ const inv=HID_E&&HID_E.flags&&HID_E.flags.invisible?HID_E:fxFlag(ST,"invisible"), stl=HID_E&&HID_E.flags&&HID_E.flags.stealth?HID_E:fxFlag(ST,"stealth");
+  const e=phys&&inv?inv:spell&&fxFlag(ST,"unseen")?fxFlag(ST,"unseen"):off&&stl?stl:null; if(!e||(e!==fxFlag(ST,"unseen")&&seesThrough(ST,t))||immuneTo(t,e.name)) return;
+  P.defDice=Object.assign({},P.defDice,e===stl&&e!==inv?{EVA:10}:{EVA:10,SHD:10,BAR:10}); P.label+=" (unseen: d10 "+(e===stl&&e!==inv?"Evasion":"defences")+")"; }
 // after rolling: Jinx / Lucky / Rigged / Fixed / Hibernate (roll twice) on the roller
 function fxRaw(type,raw,dice){ const notes=[]; const core=ROLLS.includes(type)||type.startsWith("SPELL")||type.startsWith("TSPELL");
   if(!core&&fxFlag(ST,"rigged")){ raw=1; notes.push("Rigged: 1"); } if(!core&&fxFlag(ST,"fixed")){ raw=dice; notes.push("Fixed: max"); }
