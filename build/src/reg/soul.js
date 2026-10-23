@@ -158,18 +158,31 @@ REG("Elemental Imbalance",{
 // Boost / Affinity, Anima) come through the Attack Roll itself. Left as rule text: the Charge / Rapid / Power / Dense
 // casting modes (and Rapid Fire / Power Bomb / Whirlwind Dance with them)
 const EB_COMPAT=["Whirlwind Dance","No Need for Spells","Weapon Mastery","Full Force","Armor Piercing Blow","Feint","Quick Strike","Lock On","Body Sacrifice","Rapid Fire","Power Bomb","Overcharged","Fulgur: Pure","Incendium: Pure","Glacialis: Pure","Terra: Pure","Ventus: Pure","Nympha: Pure","Tri Elemental Mastery","Sacratus","Malignus","Yin Yang Mastery","True Elemental Mastery","Elemental Boost","Anima","Prodigious Spellslinger","Elemental Affinity","Magical Girl Transformation","Super Mode Transformation","Transformative Mech Suit"];
-const ebCost=()=>manaAdj(20,true);
+// casting modes: Mana and the roll / damage factors (Charge is the ability below)
+const EB_MODES={Normal:[1,1,1],Rapid:[0.5,2,0.25],Power:[2,0.5,3],Dense:[3,1,1]};
+const ebMode=()=>EB_MODES[ST.roll.ebMode]?ST.roll.ebMode:"Normal";
+const ebCost=m=>manaAdj(fl(20*(m==="Charge"?0.25:EB_MODES[m||ebMode()][0])),true);
 function ebDamage(x){ const own=EB_COMPAT.filter(n=>hasName(ST,n)), txt=[]; let d=2+2*own.length;
   let mul=0, div=0; C.contrib.filter(c=>(c.k==="PD"||c.k==="SD")&&(c.op==="*"||c.op==="/")&&own.some(n=>String(c.src).startsWith(n))).forEach(c=>{ if(c.op==="*") mul+=c.v; else div+=c.v; txt.push(c.src+" "+(c.op==="*"?"×":"÷")+c.v); });
   const f=(mul||1)/(div||1); if(f!==1) d=fl(d*f);
   if(auto("dmgRules")&&x.top&&own.includes("Armor Piercing Blow")){ d*=2; txt.push("Armor Piercing Blow ×2"); }
   const ocB=regBoost(ST,"overchargeTop40"), ocTop=ocB?x.raw>=x.dice-fl(x.dice*0.4)+1:x.top; if(auto("dmgRules")&&ocTop&&own.includes("Overcharged")){ d=Math.ceil(d*1.5); txt.push("Overcharged ×1.5"); }
   const sac=ST.cur.sacrifice|0; if(sac&&own.includes("Body Sacrifice")){ d+=sac; txt.push("+"+sac+" Body Sacrifice"); delete ST.cur.sacrifice; }
+  { const m=x.mode||ebMode(), f=(EB_MODES[m]||EB_MODES.Normal)[2]; if(f!==1){ d=fl(d*f); txt.push(m+" ×"+(f<1?"¼":f)); } }
   ST.cur.ebTxt=(own.length?own.length+" compatible (+"+2*own.length+")":"no compatible entries")+(txt.length?" · "+txt.join(" · "):""); return d; }
 REG("Energy Blast",{
+  order:20,
   special: {roll:"ATT",anyRange:1,ok:()=>ST.cur.mm<ebCost()?"Needs "+ebCost()+" Mana":"",dmg:ebDamage,
-   after:()=>{ ST.cur.mm=Math.max(0,ST.cur.mm-ebCost()); log("Energy Blast",(ST.cur.ebTxt||"")+" · −"+ebCost()+" Mana"); delete ST.cur.ebTxt; },label:"Energy Blast",note:"20 Mana · 2 damage +2 per compatible Trait / Characteristic, with their effects"},
-  rules: {gemTransfer:1}
+   after:()=>{ const c=ebCost(); ST.cur.mm=Math.max(0,ST.cur.mm-c); log("Energy Blast",ebMode()+" · "+(ST.cur.ebTxt||"")+" · −"+c+" Mana"); delete ST.cur.ebTxt; },label:"Energy Blast",note:"20 Mana · 2 damage +2 per compatible Trait / Characteristic, with their effects"},
+  rules: {gemTransfer:1},
+  rollUI(st,o,rtype,ts,R){ if(rtype==="SR:Energy Blast") return `<div><label>Casting mode</label>${sel("roll.ebMode",Object.keys(EB_MODES).map(m=>[m,m+" ("+ebCost(m)+" Mana)"]),ebMode())}</div>`; },
+  // Rapid: roll ×2; Power: roll ÷2
+  raw(st,o,r,dice,type){ if(st.roll.type!=="SR:Energy Blast") return; const m=ebMode(), f=EB_MODES[m][1]; if(f!==1) return [fl(r*f),m+": roll "+(f>1?"×2":"÷2")]; },
+  // Dense: every body part with one roll against the Main Body (equipped Items' damage is by hand)
+  send(st,o,P,t,info){ if(info.sr&&info.sr.name==="Energy Blast"&&ebMode()==="Dense"&&t){ P.multiParts=computeFor(t).parts.map(x=>x.n); P.label+=" (Dense: every body part)"; } },
+  // Charge: 1 AP and a quarter of the Mana, the Blast's damage goes to the next Attack of them or an ally
+  ability: {cost:{AP:1},ok:()=>ST.cur.mm<ebCost("Charge")?"Needs "+ebCost("Charge")+" Mana":"",ui:()=>pickTab([ST].concat(allies()),"who gets the Charge"),
+    use:i=>{ const t=tabOf(i.t)||ST, d=ebDamage({top:false,raw:0,dice:100,mode:"Normal"}), c=ebCost("Charge"); delete ST.cur.ebTxt; const r=chargeAdd(t,d,"Energy Blast Charge ("+tabName(ST)+")"); if(!r) return false; ST.cur.mm=Math.max(0,ST.cur.mm-c); return r+" · −"+c+" Mana"; }}
 });
 REG("Fundamental Force Imbalance",{
   advanced: {
@@ -327,8 +340,10 @@ REG("Miasma Immunity",{
   rules: {curseImmune:1}
 });
 REG("Minion Recruitment",{
-  ability: {ui:()=>sel("",MINION_CAT.map((c,j)=>[j,c[0]+" ("+(j+1)+" AP, "+c[1]+" HP, "+c[2]+" MM)"]),"0",'class="abil-in" data-in="k" style="width:auto"')+numIn("HP or Mana spent to boost (optional)",0)+sel("",[["HP","boost HP"],["MM","boost MM"]],"HP",'class="abil-in" data-in="t" style="width:auto"'),
-    use:i=>{ const c=MINION_CAT[+i.k||0]; const ap=(+i.k||0)+1; if(auto("abilityCost")){ if(ST.cur.ap<ap){ note("Needs "+ap+" AP."); return false; } ST.cur.ap-=ap; } const spent=+i.n||0; let mult=1; if(spent>0){ mult=1+(i.t==="HP"?fl(spent/20):fl(spent/100)); }
+  // the boost: HP spent ÷ 20 or Mana spent ÷ 100 multiplies the Minion's Max HP or MM (one of them)
+  ability: {ui:()=>sel("",MINION_CAT.map((c,j)=>[j,c[0]+" ("+(j+1)+" AP, "+c[1]+" HP, "+c[2]+" MM)"]),"0",'class="abil-in" data-in="k" style="width:auto"')+numIn("HP or Mana spent to boost (optional)",0)+sel("",[["HP","spend HP"],["MM","spend Mana"]],"HP",'class="abil-in" data-in="s" style="width:auto"')+sel("",[["HP","boost HP"],["MM","boost MM"]],"HP",'class="abil-in" data-in="t" style="width:auto"'),
+    use:i=>{ const c=MINION_CAT[+i.k||0]; const ap=(+i.k||0)+1, src=i.s==="MM"?"MM":"HP"; const spent=Math.max(0,+i.n||0); if(spent&&(src==="HP"?C.hpOf("Main Body")-spent<1:ST.cur.mm<spent)){ note("Not enough "+(src==="HP"?"HP":"Mana")+"."); return false; }
+      if(auto("abilityCost")){ if(ST.cur.ap<ap){ note("Needs "+ap+" AP."); return false; } ST.cur.ap-=ap; } let mult=1; if(spent>0){ if(src==="HP") ST.hp["Main Body"]=C.hpOf("Main Body")-spent; else ST.cur.mm-=spent; mult=1+(src==="HP"?fl(spent/20):fl(spent/100)); }
       const m=newState(); m.id.name=c[0]+" Minion of "+tabName(ST); m.id.type="Enemy"; m.enemy.cat=c[0]; const hp=c[1]*(i.t==="HP"?mult:1), mm=c[2]*(i.t==="MM"?mult:1); m.hpMax={"Main Body":hp}; m.hp={"Main Body":hp}; m.cur.mm=mm; m.cur.minionOf=TAB_ID(ST); spawnTab(m,ST,sideOf(ST)); return c[0]+" Minion summoned ("+hp+" HP, "+mm+" MM, "+c[3]+" Traits to pick)"; }}
 });
 // One Spell Pony: one Spell (Combat Spells, Mana Barrier or one Magic Trait Spell) for 0 Mana, no other Spells

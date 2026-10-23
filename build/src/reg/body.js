@@ -86,7 +86,9 @@ REG("Behemoth",{
   send(st,o,P,t,info){ mainCockOppSen(st,P,t,info); }
 });
 REG("Bite Down",{
-  reaction: {when:p=>p.type==="VIO"&&p.zone==="O",roll:"ATT",label:"Bite Down (Attack)",win:p=>{ const A=tabOf(p.fromId); return A?hitTab(A,penetrator(p),C.stats.BPD+C.stats.EPD):""; }}
+  // won: Physical Damage to what penetrated them; lost: a Cock / Tentacle Ejaculates (the doubled pleasure is by hand)
+  reaction: {when:p=>p.type==="VIO"&&p.zone==="O",roll:"ATT",label:"Bite Down (Attack)",win:p=>{ const A=tabOf(p.fromId); return A?hitTab(A,penetrator(p),C.stats.BPD+C.stats.EPD):""; },
+    lose:"an accidental Ejaculation",loseFx:p=>{ const A=tabOf(p.fromId); if(A&&/Cock|Tentacle/.test(p.using||"Cock")) A.prompts.push({id:uid(),title:"Bite Down",text:tabName(ST)+"'s failed bite sets you off: Ejaculate.",btns:[{label:"Forced Ejaculation",fn:"ejacForced",arg:-1,cls:"primary"}]}); }}
 });
 REG("Blind Savant",{
   order:30,
@@ -534,7 +536,10 @@ REG("Kegel Expert",{
   reaction: {when:p=>p.type==="VIO"&&p.zone==="P",roll:"VIO",label:"Kegel (Violate challenge)",win:p=>{ const A=tabOf(p.fromId); return A?hitTab(A,penetrator(p),C.stats.BPD):""; },lose:"the two Sensitivity Rolls from failing give double PP"}
 });
 REG("Kiss Addiction",{
-  special: {roll:"LEW",zone:"O",land:()=>"Oral Sensitivity Roll (they may Challenge with Lewd: on a win the attacker rolls Oral Sensitivity instead)"}
+  order:20,
+  // the target challenges with a Lewd Roll; winning, the kisser makes the Oral Sensitivity Roll instead
+  missed(A,o,p,k,T){ if(p.sr==="Kiss Addiction"&&k==="LEW") return " · Kiss Addiction backfires: "+sensAs(A,"O",0,"Kiss Addiction"); },
+  special: {roll:"LEW",zone:"O",def:["LEW"],land:()=>"Oral Sensitivity Roll"}
 });
 REG("Knotty Tentacle",{
   order:5,
@@ -550,8 +555,16 @@ REG("Lead Weight",{
 REG("Lean",{
   apOnly: {label:"Tentacle",re:/^Tentacle$/,lost:apPartLost}
 });
+const lipEnd=st=>{ const e=fxNamed(st,"Lip Lock"), o=e&&tabOf(e.flags.lipWith); [st,o].forEach(x=>{ const f=x&&fxNamed(x,"Lip Lock"); if(f) removeEffect(x,f.id); }); };
 REG("Lip Lock",{
-  special: {roll:"LEW",zone:"O",land:p=>{ const A=tabOf(p.fromId); addEffect(ST,{name:"Lip Lock",src:p.from,dis:["EVA"],note:"Kissed by "+p.from+": Escape vs "+p.total+" or a successful Attack on either ends it"}); if(A) addEffect(A,{name:"Lip Lock",src:tabName(ST),dis:["EVA"],note:"Kissing "+tabName(ST)}); return "Lip Lock: both lose Evasion"; }}
+  order:20,
+  special: {roll:"LEW",zone:"O",land:p=>{ const A=tabOf(p.fromId); addEffect(ST,{name:"Lip Lock",src:p.from,dis:["EVA"],flags:{lipWith:p.fromId,lipStr:p.total},note:"Kissed by "+p.from+": Escape vs "+p.total+" or a successful Attack on them ends it"}); if(A) addEffect(A,{name:"Lip Lock",src:tabName(ST),dis:["EVA"],flags:{lipWith:TAB_ID(ST)},note:"Kissing "+tabName(ST)}); return "Lip Lock: both lose Evasion"; }},
+  always: {
+    // the kissed one breaks free with an Escape at the Lewd Roll's strength
+    afterRoll(st,res){ if(st.roll.type!=="ESC") return; const e=fxNamed(st,"Lip Lock"); if(!e||!e.flags.lipStr) return; if(res.total>=e.flags.lipStr){ lipEnd(st); log("Lip Lock","Escape "+res.total+" ≥ "+e.flags.lipStr+": the kiss is broken"); } },
+    // a successful Attack on the kisser ends it
+    accepted(st,p){ if(p.type==="ATT"&&fxNamed(st,"Lip Lock")) lipEnd(st); }
+  }
 });
 REG("Lipstick Marking",{
   special: {roll:"LEW",land:p=>{ const k=SENKEY[p.zone]||"SEN"; stackFx(ST,"Lipstick Marks ("+(ZONENAME[p.zone]||p.zone)+")",p.from,k,2,o=>o.count+" Mark(s): +"+(2*o.count)+" Sensitivity; remove all for 1 AP"); return "Lipstick Mark (+2 Sensitivity)"; }}
@@ -824,8 +837,12 @@ REG("Slurp",{
   order:30,
   chain(st,o,L,p){ if((p.type==="VIO"||p.type==="LEW")&&p.zone==="O") return noStrChain(L); }
 });
+const peekSeen=t=>{ if(fxNamed(t,"Seen it before")) return ""; addEffect(t,{name:"Seen it before",src:"Sneak Peek Distraction",mods:{LEW:10},flags:{battleOnly:1},note:"+10 Lewd; ignores further Sneak Peek distractions this battle"}); return tabName(t)+" +10 Lewd, ignores further distractions"; };
 REG("Sneak Peek Distraction",{
-  special: {roll:"LEW",cost:{AP:1},aoe:"nearOpp",def:["RES"],zone:"NE",replace:1,land:p=>{ const A=tabOf(p.fromId); if(A) A.cur.unavoidNext=1; return "Distracted: "+p.from+"'s next Offensive Roll is Unavoidable"; }}
+  // either way the opponent gets +10 Lewd and ignores later distractions for the battle; not with the Breasts Exposed
+  order:20,
+  missed(A,o,p,k,T){ if(p.sr==="Sneak Peek Distraction") return " · "+peekSeen(T); },
+  special: {roll:"LEW",cost:{AP:1},aoe:"nearOpp",def:["RES"],zone:"NE",replace:1,ok:()=>isExposed(ST,"Chest")?"Breasts are Exposed":"",land:p=>{ if(fxNamed(ST,"Seen it before")) return "ignores the distraction (seen it before)"; const A=tabOf(p.fromId); if(A) A.cur.unavoidNext=1; return "Distracted: "+p.from+"'s next Offensive Roll is Unavoidable · "+peekSeen(ST); }}
 });
 REG("Spindly Tentacle",{
   ability: {ok:()=>"",ui:()=>pickTab(TABS.filter(t=>!isAlly(t,ST)&&rangeBetween(ST,t)==="Far"&&(boosted(ST,"Spindly Tentacle")&&t.id.type!=="Enemy"||Object.values(t.boundBy||{}).some(b=>b&&b.by===TAB_ID(ST)))),"Far opponent"),use:i=>{ const t=tabOf(i.t); if(!t) return false; const free=boosted(ST,"Spindly Tentacle")&&t.id.type!=="Enemy"; if(!free&&auto("abilityCost")){ if(ST.cur.ap<1){ note("Needs 1 AP."); return false; } ST.cur.ap--; } placeIn(t,(groupOf(ST)||{}).id); return tabName(t)+" pulled Near"+(free?" (0 actions)":" (1 AP)"); }}
@@ -853,6 +870,10 @@ REG("Starry",{
   sync(st){ if(st.cur.inBattle&&defeatedNow(st)) swapChar(st,"Starry","Jaded","Defeated"); }
 });
 REG("Sticks & Stones",{
+  order:20,
+  // resisted: the target picks +5 Attack, Lewd or Curse for the rest of the battle
+  missed(A,o,p,k,T){ if(p.sr!=="Sticks & Stones") return; T.prompts.push({id:uid(),title:"Sticks & Stones",text:"You shrugged off "+tabName(A)+"'s insults. Take +5 to which roll for the rest of the battle?",btns:["ATT","LEW","CUR"].map(r=>({label:"+5 "+RNAME[r],fn:"sticksBonus",arg:r}))}); return " · Sticks & Stones: emboldened (+5, their choice)"; },
+  prompts: {sticksBonus(r){ addEffect(ST,{name:"Emboldened ("+RNAME[r]+")",src:"Sticks & Stones",mods:{[r]:5},flags:{battleOnly:1},note:"+5 "+RNAME[r]+" for the rest of the battle"}); log("Sticks & Stones","+5 "+RNAME[r]+" for the battle"); }},
   special: {rolls:["ATT","LEW","CUR"],noAP:1,once:"turn",ok:voiceBlock,def:["RES"],noDmg:1,replace:1,land:p=>{ const b=C.hpOf("Main Body"), d=5*(p.amp?2:1); ST.hp["Main Body"]=Math.max(0,b-d); return d+" True Damage to the Main Body (ignores Damage Negation)"; }}
 });
 // Supercharged: a Physical Attack or a position change while the Nipples (Clit) are covered

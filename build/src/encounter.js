@@ -169,6 +169,7 @@ const ENC_ACT={
   tabDup(){ const c=JSON.parse(JSON.stringify(ST)); c.uid=uid(); c.incoming=[]; c.log=[]; c.prompts=[]; c.roll.vs=""; const base=(c.id.name||"Character").replace(/ \d+$/,""); let n=2; while(TABS.some(s=>tabName(s)===base+" "+n)) n++; c.id.name=base+" "+n; openTab(c); commit(); },
   copyRoll(el){ const r=ST.roll[el.dataset.k==="S"?"lastS":"lastC"]; if(!r||!r.summary){ showToast("Roll first"); return; } copyText(r.summary).then(ok=>showToast(ok?"Roll summary copied":"Couldn't copy: your browser blocked clipboard access")); },
   incAccept(el){ const p=takeIncoming(el.dataset.id); if(!p) return; let msg=""; elemTakenApply(p);
+    if((OFFR.includes(p.type)||p.type==="SPELL")&&(ST.cur.charged||[]).length){ delete ST.cur.charged; log("Charge","lost: "+p.from+"'s "+p.label+" landed"); }   // a landed Offensive Roll ends held Charges
     const S=p.sr&&SR[p.sr]; if(S&&S.replace){ msg=S.land(p)||""; log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); return; }
     if(p.cloth){ msg=clothAccept(p); if(p.ignoreDN&&!p.cloth.dress&&(p.dmg|0)>0){ const bp=C.parts.some(x=>x.n===p.cloth.part)?p.cloth.part:"Main Body"; ST.hp[bp]=Math.max(0,C.hpOf(bp)-(p.dmg|0)); msg+=" · Fulgur: "+bp+" −"+(p.dmg|0)+" HP as well"; } log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); return; }
     if(p.type==="ATT"&&p.textSpell){ msg=p.textSpell+" landed: apply its effect from the rule text"; }

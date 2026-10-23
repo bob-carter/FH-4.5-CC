@@ -43,6 +43,8 @@ function curMaxClamp(){ const s=C.stats; ST.cur.mm=clamp(ST.cur.mm,0,Math.max(s.
 function itemEPD(o){ const e=BYKEY[o.key]; if(!e) return 0; const t=tierOf(e,o,1); const base=((t&&t[1])||{}).EPD||0; let ep=base; for(const m of (o.mods||[])){ if(!m||typeof m==="string") continue; const R=MODS[m.n]; if(R&&R.epd) ep+=R.epd(o,m,base); } return ep; }
 function rollBreakdown(list){ return list.filter(c=>c.v!==0||c.op!=="+").map(c=>(c.op==="+"?sgn(c.v):c.op==="*"?"×"+c.v:"÷"+c.v)+" "+c.src).join(" · "); }
 
+// Charge (Polemokinesis, Energy Blast): damage held for the holder's next Attack, up to 3, lost when an Offensive Roll lands on them
+function chargeAdd(t,v,src){ const L=t.cur.charged=t.cur.charged||[]; if(L.length>=3){ note(tabName(t)+" already holds 3 Charges."); return ""; } L.push({v,src}); return "+"+v+" damage held for "+tabName(t)+"'s next Attack ("+L.length+" of 3)"; }
 function doCombatRoll(){ HID_E=null;
   const R=ST.roll, d=C.dice; let type=R.type, key=null, spell=null;
   if(ROLLS.includes(type)) key=type; else if(type.startsWith("SPELL:")){ key="ATT"; spell=C.spell.find(s=>s.tier===type.slice(6)); }
@@ -80,7 +82,7 @@ function doCombatRoll(){ HID_E=null;
   let spCost=0; if(spell){ const md=R.spMode||"Normal", tp=R.spType||"Single"; spCost=manaAdj(boostAOE(pkCost(spell.tier,tp,md,spell.pens),tp),true); if(/\+/.test(md)&&(!regRule(ST,"denseMix")||md==="Rapid+Power+Dense"&&!regBoost(ST,"tripleMix"))){ log("✕ Dense Mix","Combining modes needs Dense Mix"); commit(); return; } spCost=castExtras(spCost,tp);
     if(auto("spellMana")&&!canPay(spCost)){ log("✕ Not enough "+(payWith()==="MM"?"Mana":payWith()),spell.tier+" "+tp+" ("+md+") costs "+spCost); commit(); return; }
     if(md==="Charge"&&counter){ log("✕ Counter Dodge","Charge can't be used for a Counter Dodge"); commit(); return; }
-    if(md==="Charge"){ if(auto("spellMana")) payMana(spCost); if(auto("actAP")&&ST.cur.ap>0) ST.cur.ap--; clearSpellFlags(); log("Charge · "+spell.tier,"+"+spell.dmg+" Spell Damage added to the next Attack (you or an ally) · −"+spCost+" Mana · −1 AP. Max 3 charges; lost if you are hit or the charged roll fails."+regText(regFire("chargeSpell",ST,spell))); commit(); return; } }
+    if(md==="Charge"){ const ct=R.vs&&tabOf(R.vs)&&isAlly(tabOf(R.vs),ST)?tabOf(R.vs):ST; const cr=chargeAdd(ct,spell.dmg,"Charge · "+spell.tier+" ("+tabName(ST)+")"); if(!cr){ commit(); return; } if(auto("spellMana")) payMana(spCost); if(auto("actAP")&&ST.cur.ap>0) ST.cur.ap--; clearSpellFlags(); log("Charge · "+spell.tier,cr+" · −"+spCost+" Mana · −1 AP. Lost if "+tabName(ct)+" is hit; used up by the next Attack."+regText(regFire("chargeSpell",ST,spell))); commit(); return; } }
   if(ts){ spCost=castExtras(manaAdj(tsMana(ts),true),tsType(ts)); if(auto("spellMana")&&!canPay(spCost)){ log("✕ Not enough "+(payWith()==="MM"?"Mana":payWith()),ts.name+" costs "+spCost); commit(); return; } }
   const flatL=[], mulL=[]; const use=l=>l.forEach(c=>{ if(c.op==="+"){ if(c.v) flatL.push(c); } else mulL.push(c); });
   let [raw,fxRawNotes]=fxRaw(type,rnd(dice),dice); let add=0, mul=0, div=0, lines=fxRawNotes.slice();
@@ -132,7 +134,8 @@ function doCombatRoll(){ HID_E=null;
     const pe=R.part?C.g("EPD","PART:"+R.part).add:0; if(pe) epd+=pe;
     let dmg=spell?spell.dmg:fl((s.BPD+epd)*C.pdFactor); const md=R.spMode||"Normal";
     if(spell&&/Rapid/.test(md)) dmg=fl(dmg/4); if(spell&&/Power/.test(md)) dmg*=3; if(spell&&md==="Rapid+Power+Dense") dmg=spell.dmg*3;
-    const extra=[]; const sac=type==="ATT"?ST.cur.sacrifice|0:0; if(sac){ dmg+=sac; extra.push("+"+sac+" Body Sacrifice"); delete ST.cur.sacrifice; } if(foc){ dmg+=10*foc; extra.push("+"+10*foc+" Focused Release"); } { const xb=type==="ATT"&&!spell?ST.cur.xDmg:null; if(xb&&xb.v){ dmg+=xb.v; extra.push("+"+xb.v+" "+xb.src); } }
+    const extra=[]; { const ch=type==="ATT"?ST.cur.charged:null; if(ch&&ch.length){ const v=ch.reduce((a,c)=>a+(c.v|0),0); dmg+=v; extra.push("+"+v+" Charge"); delete ST.cur.charged; } }
+    const sac=type==="ATT"?ST.cur.sacrifice|0:0; if(sac){ dmg+=sac; extra.push("+"+sac+" Body Sacrifice"); delete ST.cur.sacrifice; } if(foc){ dmg+=10*foc; extra.push("+"+10*foc+" Focused Release"); } { const xb=type==="ATT"&&!spell?ST.cur.xDmg:null; if(xb&&xb.v){ dmg+=xb.v; extra.push("+"+xb.v+" "+xb.src); } }
     const apb=auto("dmgRules")&&top&&!spell&&regRule(ST,"armorPiercing"); if(apb) dmg*=2;
     { const ocB=regBoost(ST,"overchargeTop40"), ocTop=ocB?raw>=dice-fl(dice*0.4)+1:top; if(auto("dmgRules")&&spell&&ocTop&&regRule(ST,"overcharged")){ dmg=Math.ceil(dmg*1.5); extra.push("Overcharged ×1.5 (top "+(ocB?40:20)+"%)"); } }
     if(auto("dmgRules")&&!spell&&type==="ATT"){ const pt=R.part||""; const cl=ST.chars.find(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].n==="Dangerous Claws"), cn=cl&&BYKEY[cl.key].t?(BYKEY[cl.key].t[cl.tier|0]||[""])[0]:"";

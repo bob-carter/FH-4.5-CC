@@ -112,7 +112,7 @@ function shapeOptions(st){ const own=st.chars.filter(o=>BYKEY[o.key]&&SHAPE_GROU
 function shapeApply(st,v){ const [k,x]=(v||"").split(/:(.*)/); if(k==="rm"){ const o=st.chars.find(c=>c.id===x); if(!o) return ""; st.chars=st.chars.filter(c=>c!==o); return "removed "+BYKEY[o.key].n; } if(k==="add"&&BYKEY[x]){ const e=BYKEY[x]; if(e.s==="Main") st.chars=st.chars.filter(c=>!(BYKEY[c.key]&&BYKEY[c.key].g===e.g&&BYKEY[c.key].s==="Main")); st.chars.push({id:uid(),key:x,tier:0,tier2:0,v:0,k:{},c:{},on:true,shaped:1}); return "added "+e.n; } return ""; }
 
 // ======================= EXTRA SHEETS =======================
-const MINION_CAT=[["Lowly",10,50,0],["Monstrous",20,100,1],["Devil",30,150,2],["Fiend",40,200,3],["Lord",50,250,4]];
+const MINION_CAT=[["Lowly",10,50,1],["Monstrous",20,100,2],["Devil",30,150,3],["Fiend",40,200,4],["Lord",50,250,5]];
 
 // ======================= ONE-OFFS =======================
 // Detachable: detach / reattach parts (penalties applied); strong blows knock a part off

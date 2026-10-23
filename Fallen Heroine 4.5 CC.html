@@ -2208,6 +2208,7 @@ const ENC_ACT={
   tabDup(){ const c=JSON.parse(JSON.stringify(ST)); c.uid=uid(); c.incoming=[]; c.log=[]; c.prompts=[]; c.roll.vs=""; const base=(c.id.name||"Character").replace(/ \d+$/,""); let n=2; while(TABS.some(s=>tabName(s)===base+" "+n)) n++; c.id.name=base+" "+n; openTab(c); commit(); },
   copyRoll(el){ const r=ST.roll[el.dataset.k==="S"?"lastS":"lastC"]; if(!r||!r.summary){ showToast("Roll first"); return; } copyText(r.summary).then(ok=>showToast(ok?"Roll summary copied":"Couldn't copy: your browser blocked clipboard access")); },
   incAccept(el){ const p=takeIncoming(el.dataset.id); if(!p) return; let msg=""; elemTakenApply(p);
+    if((OFFR.includes(p.type)||p.type==="SPELL")&&(ST.cur.charged||[]).length){ delete ST.cur.charged; log("Charge","lost: "+p.from+"'s "+p.label+" landed"); }   // a landed Offensive Roll ends held Charges
     const S=p.sr&&SR[p.sr]; if(S&&S.replace){ msg=S.land(p)||""; log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); return; }
     if(p.cloth){ msg=clothAccept(p); if(p.ignoreDN&&!p.cloth.dress&&(p.dmg|0)>0){ const bp=C.parts.some(x=>x.n===p.cloth.part)?p.cloth.part:"Main Body"; ST.hp[bp]=Math.max(0,C.hpOf(bp)-(p.dmg|0)); msg+=" · Fulgur: "+bp+" −"+(p.dmg|0)+" HP as well"; } log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); return; }
     if(p.type==="ATT"&&p.textSpell){ msg=p.textSpell+" landed: apply its effect from the rule text"; }
@@ -3357,7 +3358,7 @@ function shapeOptions(st){ const own=st.chars.filter(o=>BYKEY[o.key]&&SHAPE_GROU
 function shapeApply(st,v){ const [k,x]=(v||"").split(/:(.*)/); if(k==="rm"){ const o=st.chars.find(c=>c.id===x); if(!o) return ""; st.chars=st.chars.filter(c=>c!==o); return "removed "+BYKEY[o.key].n; } if(k==="add"&&BYKEY[x]){ const e=BYKEY[x]; if(e.s==="Main") st.chars=st.chars.filter(c=>!(BYKEY[c.key]&&BYKEY[c.key].g===e.g&&BYKEY[c.key].s==="Main")); st.chars.push({id:uid(),key:x,tier:0,tier2:0,v:0,k:{},c:{},on:true,shaped:1}); return "added "+e.n; } return ""; }
 
 // ======================= EXTRA SHEETS =======================
-const MINION_CAT=[["Lowly",10,50,0],["Monstrous",20,100,1],["Devil",30,150,2],["Fiend",40,200,3],["Lord",50,250,4]];
+const MINION_CAT=[["Lowly",10,50,1],["Monstrous",20,100,2],["Devil",30,150,3],["Fiend",40,200,4],["Lord",50,250,5]];
 
 // ======================= ONE-OFFS =======================
 // Detachable: detach / reattach parts (penalties applied); strong blows knock a part off
@@ -3916,7 +3917,9 @@ REG("Behemoth",{
   send(st,o,P,t,info){ mainCockOppSen(st,P,t,info); }
 });
 REG("Bite Down",{
-  reaction: {when:p=>p.type==="VIO"&&p.zone==="O",roll:"ATT",label:"Bite Down (Attack)",win:p=>{ const A=tabOf(p.fromId); return A?hitTab(A,penetrator(p),C.stats.BPD+C.stats.EPD):""; }}
+  // won: Physical Damage to what penetrated them; lost: a Cock / Tentacle Ejaculates (the doubled pleasure is by hand)
+  reaction: {when:p=>p.type==="VIO"&&p.zone==="O",roll:"ATT",label:"Bite Down (Attack)",win:p=>{ const A=tabOf(p.fromId); return A?hitTab(A,penetrator(p),C.stats.BPD+C.stats.EPD):""; },
+    lose:"an accidental Ejaculation",loseFx:p=>{ const A=tabOf(p.fromId); if(A&&/Cock|Tentacle/.test(p.using||"Cock")) A.prompts.push({id:uid(),title:"Bite Down",text:tabName(ST)+"'s failed bite sets you off: Ejaculate.",btns:[{label:"Forced Ejaculation",fn:"ejacForced",arg:-1,cls:"primary"}]}); }}
 });
 REG("Blind Savant",{
   order:30,
@@ -4364,7 +4367,10 @@ REG("Kegel Expert",{
   reaction: {when:p=>p.type==="VIO"&&p.zone==="P",roll:"VIO",label:"Kegel (Violate challenge)",win:p=>{ const A=tabOf(p.fromId); return A?hitTab(A,penetrator(p),C.stats.BPD):""; },lose:"the two Sensitivity Rolls from failing give double PP"}
 });
 REG("Kiss Addiction",{
-  special: {roll:"LEW",zone:"O",land:()=>"Oral Sensitivity Roll (they may Challenge with Lewd: on a win the attacker rolls Oral Sensitivity instead)"}
+  order:20,
+  // the target challenges with a Lewd Roll; winning, the kisser makes the Oral Sensitivity Roll instead
+  missed(A,o,p,k,T){ if(p.sr==="Kiss Addiction"&&k==="LEW") return " · Kiss Addiction backfires: "+sensAs(A,"O",0,"Kiss Addiction"); },
+  special: {roll:"LEW",zone:"O",def:["LEW"],land:()=>"Oral Sensitivity Roll"}
 });
 REG("Knotty Tentacle",{
   order:5,
@@ -4380,8 +4386,16 @@ REG("Lead Weight",{
 REG("Lean",{
   apOnly: {label:"Tentacle",re:/^Tentacle$/,lost:apPartLost}
 });
+const lipEnd=st=>{ const e=fxNamed(st,"Lip Lock"), o=e&&tabOf(e.flags.lipWith); [st,o].forEach(x=>{ const f=x&&fxNamed(x,"Lip Lock"); if(f) removeEffect(x,f.id); }); };
 REG("Lip Lock",{
-  special: {roll:"LEW",zone:"O",land:p=>{ const A=tabOf(p.fromId); addEffect(ST,{name:"Lip Lock",src:p.from,dis:["EVA"],note:"Kissed by "+p.from+": Escape vs "+p.total+" or a successful Attack on either ends it"}); if(A) addEffect(A,{name:"Lip Lock",src:tabName(ST),dis:["EVA"],note:"Kissing "+tabName(ST)}); return "Lip Lock: both lose Evasion"; }}
+  order:20,
+  special: {roll:"LEW",zone:"O",land:p=>{ const A=tabOf(p.fromId); addEffect(ST,{name:"Lip Lock",src:p.from,dis:["EVA"],flags:{lipWith:p.fromId,lipStr:p.total},note:"Kissed by "+p.from+": Escape vs "+p.total+" or a successful Attack on them ends it"}); if(A) addEffect(A,{name:"Lip Lock",src:tabName(ST),dis:["EVA"],flags:{lipWith:TAB_ID(ST)},note:"Kissing "+tabName(ST)}); return "Lip Lock: both lose Evasion"; }},
+  always: {
+    // the kissed one breaks free with an Escape at the Lewd Roll's strength
+    afterRoll(st,res){ if(st.roll.type!=="ESC") return; const e=fxNamed(st,"Lip Lock"); if(!e||!e.flags.lipStr) return; if(res.total>=e.flags.lipStr){ lipEnd(st); log("Lip Lock","Escape "+res.total+" ≥ "+e.flags.lipStr+": the kiss is broken"); } },
+    // a successful Attack on the kisser ends it
+    accepted(st,p){ if(p.type==="ATT"&&fxNamed(st,"Lip Lock")) lipEnd(st); }
+  }
 });
 REG("Lipstick Marking",{
   special: {roll:"LEW",land:p=>{ const k=SENKEY[p.zone]||"SEN"; stackFx(ST,"Lipstick Marks ("+(ZONENAME[p.zone]||p.zone)+")",p.from,k,2,o=>o.count+" Mark(s): +"+(2*o.count)+" Sensitivity; remove all for 1 AP"); return "Lipstick Mark (+2 Sensitivity)"; }}
@@ -4654,8 +4668,12 @@ REG("Slurp",{
   order:30,
   chain(st,o,L,p){ if((p.type==="VIO"||p.type==="LEW")&&p.zone==="O") return noStrChain(L); }
 });
+const peekSeen=t=>{ if(fxNamed(t,"Seen it before")) return ""; addEffect(t,{name:"Seen it before",src:"Sneak Peek Distraction",mods:{LEW:10},flags:{battleOnly:1},note:"+10 Lewd; ignores further Sneak Peek distractions this battle"}); return tabName(t)+" +10 Lewd, ignores further distractions"; };
 REG("Sneak Peek Distraction",{
-  special: {roll:"LEW",cost:{AP:1},aoe:"nearOpp",def:["RES"],zone:"NE",replace:1,land:p=>{ const A=tabOf(p.fromId); if(A) A.cur.unavoidNext=1; return "Distracted: "+p.from+"'s next Offensive Roll is Unavoidable"; }}
+  // either way the opponent gets +10 Lewd and ignores later distractions for the battle; not with the Breasts Exposed
+  order:20,
+  missed(A,o,p,k,T){ if(p.sr==="Sneak Peek Distraction") return " · "+peekSeen(T); },
+  special: {roll:"LEW",cost:{AP:1},aoe:"nearOpp",def:["RES"],zone:"NE",replace:1,ok:()=>isExposed(ST,"Chest")?"Breasts are Exposed":"",land:p=>{ if(fxNamed(ST,"Seen it before")) return "ignores the distraction (seen it before)"; const A=tabOf(p.fromId); if(A) A.cur.unavoidNext=1; return "Distracted: "+p.from+"'s next Offensive Roll is Unavoidable · "+peekSeen(ST); }}
 });
 REG("Spindly Tentacle",{
   ability: {ok:()=>"",ui:()=>pickTab(TABS.filter(t=>!isAlly(t,ST)&&rangeBetween(ST,t)==="Far"&&(boosted(ST,"Spindly Tentacle")&&t.id.type!=="Enemy"||Object.values(t.boundBy||{}).some(b=>b&&b.by===TAB_ID(ST)))),"Far opponent"),use:i=>{ const t=tabOf(i.t); if(!t) return false; const free=boosted(ST,"Spindly Tentacle")&&t.id.type!=="Enemy"; if(!free&&auto("abilityCost")){ if(ST.cur.ap<1){ note("Needs 1 AP."); return false; } ST.cur.ap--; } placeIn(t,(groupOf(ST)||{}).id); return tabName(t)+" pulled Near"+(free?" (0 actions)":" (1 AP)"); }}
@@ -4683,6 +4701,10 @@ REG("Starry",{
   sync(st){ if(st.cur.inBattle&&defeatedNow(st)) swapChar(st,"Starry","Jaded","Defeated"); }
 });
 REG("Sticks & Stones",{
+  order:20,
+  // resisted: the target picks +5 Attack, Lewd or Curse for the rest of the battle
+  missed(A,o,p,k,T){ if(p.sr!=="Sticks & Stones") return; T.prompts.push({id:uid(),title:"Sticks & Stones",text:"You shrugged off "+tabName(A)+"'s insults. Take +5 to which roll for the rest of the battle?",btns:["ATT","LEW","CUR"].map(r=>({label:"+5 "+RNAME[r],fn:"sticksBonus",arg:r}))}); return " · Sticks & Stones: emboldened (+5, their choice)"; },
+  prompts: {sticksBonus(r){ addEffect(ST,{name:"Emboldened ("+RNAME[r]+")",src:"Sticks & Stones",mods:{[r]:5},flags:{battleOnly:1},note:"+5 "+RNAME[r]+" for the rest of the battle"}); log("Sticks & Stones","+5 "+RNAME[r]+" for the battle"); }},
   special: {rolls:["ATT","LEW","CUR"],noAP:1,once:"turn",ok:voiceBlock,def:["RES"],noDmg:1,replace:1,land:p=>{ const b=C.hpOf("Main Body"), d=5*(p.amp?2:1); ST.hp["Main Body"]=Math.max(0,b-d); return d+" True Damage to the Main Body (ignores Damage Negation)"; }}
 });
 // Supercharged: a Physical Attack or a position change while the Nipples (Clit) are covered
@@ -5000,18 +5022,31 @@ REG("Elemental Imbalance",{
 // Boost / Affinity, Anima) come through the Attack Roll itself. Left as rule text: the Charge / Rapid / Power / Dense
 // casting modes (and Rapid Fire / Power Bomb / Whirlwind Dance with them)
 const EB_COMPAT=["Whirlwind Dance","No Need for Spells","Weapon Mastery","Full Force","Armor Piercing Blow","Feint","Quick Strike","Lock On","Body Sacrifice","Rapid Fire","Power Bomb","Overcharged","Fulgur: Pure","Incendium: Pure","Glacialis: Pure","Terra: Pure","Ventus: Pure","Nympha: Pure","Tri Elemental Mastery","Sacratus","Malignus","Yin Yang Mastery","True Elemental Mastery","Elemental Boost","Anima","Prodigious Spellslinger","Elemental Affinity","Magical Girl Transformation","Super Mode Transformation","Transformative Mech Suit"];
-const ebCost=()=>manaAdj(20,true);
+// casting modes: Mana and the roll / damage factors (Charge is the ability below)
+const EB_MODES={Normal:[1,1,1],Rapid:[0.5,2,0.25],Power:[2,0.5,3],Dense:[3,1,1]};
+const ebMode=()=>EB_MODES[ST.roll.ebMode]?ST.roll.ebMode:"Normal";
+const ebCost=m=>manaAdj(fl(20*(m==="Charge"?0.25:EB_MODES[m||ebMode()][0])),true);
 function ebDamage(x){ const own=EB_COMPAT.filter(n=>hasName(ST,n)), txt=[]; let d=2+2*own.length;
   let mul=0, div=0; C.contrib.filter(c=>(c.k==="PD"||c.k==="SD")&&(c.op==="*"||c.op==="/")&&own.some(n=>String(c.src).startsWith(n))).forEach(c=>{ if(c.op==="*") mul+=c.v; else div+=c.v; txt.push(c.src+" "+(c.op==="*"?"×":"÷")+c.v); });
   const f=(mul||1)/(div||1); if(f!==1) d=fl(d*f);
   if(auto("dmgRules")&&x.top&&own.includes("Armor Piercing Blow")){ d*=2; txt.push("Armor Piercing Blow ×2"); }
   const ocB=regBoost(ST,"overchargeTop40"), ocTop=ocB?x.raw>=x.dice-fl(x.dice*0.4)+1:x.top; if(auto("dmgRules")&&ocTop&&own.includes("Overcharged")){ d=Math.ceil(d*1.5); txt.push("Overcharged ×1.5"); }
   const sac=ST.cur.sacrifice|0; if(sac&&own.includes("Body Sacrifice")){ d+=sac; txt.push("+"+sac+" Body Sacrifice"); delete ST.cur.sacrifice; }
+  { const m=x.mode||ebMode(), f=(EB_MODES[m]||EB_MODES.Normal)[2]; if(f!==1){ d=fl(d*f); txt.push(m+" ×"+(f<1?"¼":f)); } }
   ST.cur.ebTxt=(own.length?own.length+" compatible (+"+2*own.length+")":"no compatible entries")+(txt.length?" · "+txt.join(" · "):""); return d; }
 REG("Energy Blast",{
+  order:20,
   special: {roll:"ATT",anyRange:1,ok:()=>ST.cur.mm<ebCost()?"Needs "+ebCost()+" Mana":"",dmg:ebDamage,
-   after:()=>{ ST.cur.mm=Math.max(0,ST.cur.mm-ebCost()); log("Energy Blast",(ST.cur.ebTxt||"")+" · −"+ebCost()+" Mana"); delete ST.cur.ebTxt; },label:"Energy Blast",note:"20 Mana · 2 damage +2 per compatible Trait / Characteristic, with their effects"},
-  rules: {gemTransfer:1}
+   after:()=>{ const c=ebCost(); ST.cur.mm=Math.max(0,ST.cur.mm-c); log("Energy Blast",ebMode()+" · "+(ST.cur.ebTxt||"")+" · −"+c+" Mana"); delete ST.cur.ebTxt; },label:"Energy Blast",note:"20 Mana · 2 damage +2 per compatible Trait / Characteristic, with their effects"},
+  rules: {gemTransfer:1},
+  rollUI(st,o,rtype,ts,R){ if(rtype==="SR:Energy Blast") return `<div><label>Casting mode</label>${sel("roll.ebMode",Object.keys(EB_MODES).map(m=>[m,m+" ("+ebCost(m)+" Mana)"]),ebMode())}</div>`; },
+  // Rapid: roll ×2; Power: roll ÷2
+  raw(st,o,r,dice,type){ if(st.roll.type!=="SR:Energy Blast") return; const m=ebMode(), f=EB_MODES[m][1]; if(f!==1) return [fl(r*f),m+": roll "+(f>1?"×2":"÷2")]; },
+  // Dense: every body part with one roll against the Main Body (equipped Items' damage is by hand)
+  send(st,o,P,t,info){ if(info.sr&&info.sr.name==="Energy Blast"&&ebMode()==="Dense"&&t){ P.multiParts=computeFor(t).parts.map(x=>x.n); P.label+=" (Dense: every body part)"; } },
+  // Charge: 1 AP and a quarter of the Mana, the Blast's damage goes to the next Attack of them or an ally
+  ability: {cost:{AP:1},ok:()=>ST.cur.mm<ebCost("Charge")?"Needs "+ebCost("Charge")+" Mana":"",ui:()=>pickTab([ST].concat(allies()),"who gets the Charge"),
+    use:i=>{ const t=tabOf(i.t)||ST, d=ebDamage({top:false,raw:0,dice:100,mode:"Normal"}), c=ebCost("Charge"); delete ST.cur.ebTxt; const r=chargeAdd(t,d,"Energy Blast Charge ("+tabName(ST)+")"); if(!r) return false; ST.cur.mm=Math.max(0,ST.cur.mm-c); return r+" · −"+c+" Mana"; }}
 });
 REG("Fundamental Force Imbalance",{
   advanced: {
@@ -5169,8 +5204,10 @@ REG("Miasma Immunity",{
   rules: {curseImmune:1}
 });
 REG("Minion Recruitment",{
-  ability: {ui:()=>sel("",MINION_CAT.map((c,j)=>[j,c[0]+" ("+(j+1)+" AP, "+c[1]+" HP, "+c[2]+" MM)"]),"0",'class="abil-in" data-in="k" style="width:auto"')+numIn("HP or Mana spent to boost (optional)",0)+sel("",[["HP","boost HP"],["MM","boost MM"]],"HP",'class="abil-in" data-in="t" style="width:auto"'),
-    use:i=>{ const c=MINION_CAT[+i.k||0]; const ap=(+i.k||0)+1; if(auto("abilityCost")){ if(ST.cur.ap<ap){ note("Needs "+ap+" AP."); return false; } ST.cur.ap-=ap; } const spent=+i.n||0; let mult=1; if(spent>0){ mult=1+(i.t==="HP"?fl(spent/20):fl(spent/100)); }
+  // the boost: HP spent ÷ 20 or Mana spent ÷ 100 multiplies the Minion's Max HP or MM (one of them)
+  ability: {ui:()=>sel("",MINION_CAT.map((c,j)=>[j,c[0]+" ("+(j+1)+" AP, "+c[1]+" HP, "+c[2]+" MM)"]),"0",'class="abil-in" data-in="k" style="width:auto"')+numIn("HP or Mana spent to boost (optional)",0)+sel("",[["HP","spend HP"],["MM","spend Mana"]],"HP",'class="abil-in" data-in="s" style="width:auto"')+sel("",[["HP","boost HP"],["MM","boost MM"]],"HP",'class="abil-in" data-in="t" style="width:auto"'),
+    use:i=>{ const c=MINION_CAT[+i.k||0]; const ap=(+i.k||0)+1, src=i.s==="MM"?"MM":"HP"; const spent=Math.max(0,+i.n||0); if(spent&&(src==="HP"?C.hpOf("Main Body")-spent<1:ST.cur.mm<spent)){ note("Not enough "+(src==="HP"?"HP":"Mana")+"."); return false; }
+      if(auto("abilityCost")){ if(ST.cur.ap<ap){ note("Needs "+ap+" AP."); return false; } ST.cur.ap-=ap; } let mult=1; if(spent>0){ if(src==="HP") ST.hp["Main Body"]=C.hpOf("Main Body")-spent; else ST.cur.mm-=spent; mult=1+(src==="HP"?fl(spent/20):fl(spent/100)); }
       const m=newState(); m.id.name=c[0]+" Minion of "+tabName(ST); m.id.type="Enemy"; m.enemy.cat=c[0]; const hp=c[1]*(i.t==="HP"?mult:1), mm=c[2]*(i.t==="MM"?mult:1); m.hpMax={"Main Body":hp}; m.hp={"Main Body":hp}; m.cur.mm=mm; m.cur.minionOf=TAB_ID(ST); spawnTab(m,ST,sideOf(ST)); return c[0]+" Minion summoned ("+hp+" HP, "+mm+" MM, "+c[3]+" Traits to pick)"; }}
 });
 // One Spell Pony: one Spell (Combat Spells, Mana Barrier or one Magic Trait Spell) for 0 Mana, no other Spells
@@ -9141,6 +9178,8 @@ function curMaxClamp(){ const s=C.stats; ST.cur.mm=clamp(ST.cur.mm,0,Math.max(s.
 function itemEPD(o){ const e=BYKEY[o.key]; if(!e) return 0; const t=tierOf(e,o,1); const base=((t&&t[1])||{}).EPD||0; let ep=base; for(const m of (o.mods||[])){ if(!m||typeof m==="string") continue; const R=MODS[m.n]; if(R&&R.epd) ep+=R.epd(o,m,base); } return ep; }
 function rollBreakdown(list){ return list.filter(c=>c.v!==0||c.op!=="+").map(c=>(c.op==="+"?sgn(c.v):c.op==="*"?"×"+c.v:"÷"+c.v)+" "+c.src).join(" · "); }
 
+// Charge (Polemokinesis, Energy Blast): damage held for the holder's next Attack, up to 3, lost when an Offensive Roll lands on them
+function chargeAdd(t,v,src){ const L=t.cur.charged=t.cur.charged||[]; if(L.length>=3){ note(tabName(t)+" already holds 3 Charges."); return ""; } L.push({v,src}); return "+"+v+" damage held for "+tabName(t)+"'s next Attack ("+L.length+" of 3)"; }
 function doCombatRoll(){ HID_E=null;
   const R=ST.roll, d=C.dice; let type=R.type, key=null, spell=null;
   if(ROLLS.includes(type)) key=type; else if(type.startsWith("SPELL:")){ key="ATT"; spell=C.spell.find(s=>s.tier===type.slice(6)); }
@@ -9178,7 +9217,7 @@ function doCombatRoll(){ HID_E=null;
   let spCost=0; if(spell){ const md=R.spMode||"Normal", tp=R.spType||"Single"; spCost=manaAdj(boostAOE(pkCost(spell.tier,tp,md,spell.pens),tp),true); if(/\+/.test(md)&&(!regRule(ST,"denseMix")||md==="Rapid+Power+Dense"&&!regBoost(ST,"tripleMix"))){ log("✕ Dense Mix","Combining modes needs Dense Mix"); commit(); return; } spCost=castExtras(spCost,tp);
     if(auto("spellMana")&&!canPay(spCost)){ log("✕ Not enough "+(payWith()==="MM"?"Mana":payWith()),spell.tier+" "+tp+" ("+md+") costs "+spCost); commit(); return; }
     if(md==="Charge"&&counter){ log("✕ Counter Dodge","Charge can't be used for a Counter Dodge"); commit(); return; }
-    if(md==="Charge"){ if(auto("spellMana")) payMana(spCost); if(auto("actAP")&&ST.cur.ap>0) ST.cur.ap--; clearSpellFlags(); log("Charge · "+spell.tier,"+"+spell.dmg+" Spell Damage added to the next Attack (you or an ally) · −"+spCost+" Mana · −1 AP. Max 3 charges; lost if you are hit or the charged roll fails."+regText(regFire("chargeSpell",ST,spell))); commit(); return; } }
+    if(md==="Charge"){ const ct=R.vs&&tabOf(R.vs)&&isAlly(tabOf(R.vs),ST)?tabOf(R.vs):ST; const cr=chargeAdd(ct,spell.dmg,"Charge · "+spell.tier+" ("+tabName(ST)+")"); if(!cr){ commit(); return; } if(auto("spellMana")) payMana(spCost); if(auto("actAP")&&ST.cur.ap>0) ST.cur.ap--; clearSpellFlags(); log("Charge · "+spell.tier,cr+" · −"+spCost+" Mana · −1 AP. Lost if "+tabName(ct)+" is hit; used up by the next Attack."+regText(regFire("chargeSpell",ST,spell))); commit(); return; } }
   if(ts){ spCost=castExtras(manaAdj(tsMana(ts),true),tsType(ts)); if(auto("spellMana")&&!canPay(spCost)){ log("✕ Not enough "+(payWith()==="MM"?"Mana":payWith()),ts.name+" costs "+spCost); commit(); return; } }
   const flatL=[], mulL=[]; const use=l=>l.forEach(c=>{ if(c.op==="+"){ if(c.v) flatL.push(c); } else mulL.push(c); });
   let [raw,fxRawNotes]=fxRaw(type,rnd(dice),dice); let add=0, mul=0, div=0, lines=fxRawNotes.slice();
@@ -9230,7 +9269,8 @@ function doCombatRoll(){ HID_E=null;
     const pe=R.part?C.g("EPD","PART:"+R.part).add:0; if(pe) epd+=pe;
     let dmg=spell?spell.dmg:fl((s.BPD+epd)*C.pdFactor); const md=R.spMode||"Normal";
     if(spell&&/Rapid/.test(md)) dmg=fl(dmg/4); if(spell&&/Power/.test(md)) dmg*=3; if(spell&&md==="Rapid+Power+Dense") dmg=spell.dmg*3;
-    const extra=[]; const sac=type==="ATT"?ST.cur.sacrifice|0:0; if(sac){ dmg+=sac; extra.push("+"+sac+" Body Sacrifice"); delete ST.cur.sacrifice; } if(foc){ dmg+=10*foc; extra.push("+"+10*foc+" Focused Release"); } { const xb=type==="ATT"&&!spell?ST.cur.xDmg:null; if(xb&&xb.v){ dmg+=xb.v; extra.push("+"+xb.v+" "+xb.src); } }
+    const extra=[]; { const ch=type==="ATT"?ST.cur.charged:null; if(ch&&ch.length){ const v=ch.reduce((a,c)=>a+(c.v|0),0); dmg+=v; extra.push("+"+v+" Charge"); delete ST.cur.charged; } }
+    const sac=type==="ATT"?ST.cur.sacrifice|0:0; if(sac){ dmg+=sac; extra.push("+"+sac+" Body Sacrifice"); delete ST.cur.sacrifice; } if(foc){ dmg+=10*foc; extra.push("+"+10*foc+" Focused Release"); } { const xb=type==="ATT"&&!spell?ST.cur.xDmg:null; if(xb&&xb.v){ dmg+=xb.v; extra.push("+"+xb.v+" "+xb.src); } }
     const apb=auto("dmgRules")&&top&&!spell&&regRule(ST,"armorPiercing"); if(apb) dmg*=2;
     { const ocB=regBoost(ST,"overchargeTop40"), ocTop=ocB?raw>=dice-fl(dice*0.4)+1:top; if(auto("dmgRules")&&spell&&ocTop&&regRule(ST,"overcharged")){ dmg=Math.ceil(dmg*1.5); extra.push("Overcharged ×1.5 (top "+(ocB?40:20)+"%)"); } }
     if(auto("dmgRules")&&!spell&&type==="ATT"){ const pt=R.part||""; const cl=ST.chars.find(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].n==="Dangerous Claws"), cn=cl&&BYKEY[cl.key].t?(BYKEY[cl.key].t[cl.tier|0]||[""])[0]:"";
