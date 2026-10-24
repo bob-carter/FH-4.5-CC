@@ -581,11 +581,16 @@ REG("Augmented Reality Visor",{
 // Attacks spend up to its limit as Extra Physical Damage
 const TANK_MAX={Light:100,Medium:200,Heavy:400,Cumbersome:800,Leaden:1600}, RIFLE_MAX={Feathery:10,Light:20,Medium:40,Heavy:80,Cumbersome:160,Leaden:320};
 const wPick=(i,o,key,L,def)=>`<label class="inline">Weight ${sel(`items.${i}.${key}`,L,o[key]||def,'style="width:auto"')}</label>`;
+// the Milk in a Pressure Tank (o.mj) is part of the owner's Milk Jugs; spending Milk empties tanks too (capped by the pool)
+const tankMj=(st,o)=>Math.min(o.mj|0,trkGet(st,"mj"));
 REG("Pressure Tank",{
   order:5,
-  itemUI: (st,o,i)=>wPick(i,o,"tw",Object.keys(TANK_MAX),"Light")+chk(`items.${i}.on2`,!!o.on2,"extracting")+`<span class="muted">${trkGet(st,"mj")|0} / ${TANK_MAX[o.tw||"Light"]} MJ</span>`,
-  turnStart(st,o,notes){ if(!o.on2) return; const cups=itemsNamed(st,"Suction Cups").length; if(!cups) return; const mx=TANK_MAX[o.tw||"Light"]; for(let k=0;k<cups;k++) notes.push("Pressure Tank: "+sensAs(st,"N",0,"Pressure Tank"));
-    if((trkGet(st,"mj")|0)>=mx){ o.on2=false; notes.push("Pressure Tank full ("+mx+" MJ): extraction off"); } }
+  itemUI: (st,o,i)=>wPick(i,o,"tw",Object.keys(TANK_MAX),"Light")+chk(`items.${i}.on2`,!!o.on2,"extracting")+`<span class="muted">${tankMj(st,o)} / ${TANK_MAX[o.tw||"Light"]} MJ</span>`,
+  // extracting: the sprayed Milk goes into the tank, up to its size; full, extraction turns off
+  milkStore(st,o,n,src){ if(!o.on2) return; const mx=TANK_MAX[o.tw||"Light"], have=tankMj(st,o), k=Math.min(n,mx-have); if(k<=0){ o.on2=false; return; } o.mj=have+k; mjGain(st,k,src); if(o.mj>=mx) o.on2=false; return k+" MJ into the Pressure Tank"+(o.mj>=mx?" (full: extraction off)":""); },
+  turnStart(st,o,notes){ o.mj=tankMj(st,o); if(!o.on2) return; const cups=itemsNamed(st,"Suction Cups").length; if(!cups) return; for(let k=0;k<cups&&o.on2;k++) notes.push("Pressure Tank: "+sensAs(st,"N",0,"Pressure Tank")); },
+  // OD 0: the Milk inside is lost for good
+  destroyed(st,o){ const n=tankMj(st,o); if(n){ mjSpend(st,n); o.mj=0; return "the Pressure Tank's "+n+" MJ are lost"; } }
 });
 REG("Milk Rifle",{
   order:5,

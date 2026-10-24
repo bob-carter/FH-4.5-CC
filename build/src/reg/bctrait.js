@@ -207,6 +207,8 @@ REG("Info Seducer",{
   orders: {semen:10.04},
   // Semen from an opponent shows their weakness: allies deal double damage to them this battle
   semen(st,o,hole,A){ if(!A||isAlly(A,st)) return; (ENC.infoSeduced=ENC.infoSeduced||[]).push({t:TAB_ID(A),side:sideOf(st),x:boosted(st,"Info Seducer")?2:2}); return "Info Seducer: "+tabName(A)+"'s weakness is shown (allies deal double damage)"; },
+  // Milk from an opponent works the same way
+  milk(st,o,A){ return REGS["Info Seducer"].semen(st,o,"Outside",A); },
   always: {battleEnd(st){ if(ENC.infoSeduced) ENC.infoSeduced=ENC.infoSeduced.filter(x=>x.t!==TAB_ID(st)); }}
 });
 REG("Justice Enforcer",{
@@ -396,7 +398,9 @@ REG("Twice Blight",{
 REG("Unsullied Body",{
   order:10,
   // with Continence active, Semen on the outside (anywhere with Holy) doesn't trigger their Curses
-  semenGuard(st,o,hole){ return !!bOn(st,"Continence")&&(hole==="Outside"||boosted(st,"Unsullied Body")); }
+  semenGuard(st,o,hole){ return !!bOn(st,"Continence")&&(hole==="Outside"||boosted(st,"Unsullied Body")); },
+  // Milk on the outside the same (drunk too with Holy)
+  milkGuard(st,o,src,ingested){ return !!bOn(st,"Continence")&&(!ingested||boosted(st,"Unsullied Body")); }
 });
 REG("Virgin Hope",{
   order:10,

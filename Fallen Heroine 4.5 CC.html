@@ -1779,7 +1779,7 @@ function itemAccept(p){ const k=p.item, A=tabOf(p.fromId);
   if(p.type==="GRA") return (own&&own.txt)||"Grapple on "+itemName(o)+": no effect";
   const x=(p.imbue||[]).reduce((m,n)=>m*((IMBUE[n]&&IMBUE[n].itemX)||1),1), d=fl((p.dmg|0)*x); if(ip.od==null) return itemName(o)+" has no OD"+(own&&own.txt?" · "+own.txt:"");
   const was=o.od??ip.od; o.od=Math.max(0,was-d); let t=itemName(o)+" −"+d+" OD"+(x!==1?" (×"+x+")":"")+" ("+o.od+"/"+ip.od+")";
-  if(o.od<=0&&!o.broken){ o.broken=1; if(o.eq){ o.eq=false; itemEvent(ST,o,"unequip"); } t+=" · Destroyed (unusable until repaired)"; }
+  if(o.od<=0&&!o.broken){ o.broken=1; const dx=itemEvent(ST,o,"destroyed"); if(o.eq){ o.eq=false; itemEvent(ST,o,"unequip"); } t+=" · Destroyed (unusable until repaired)"+(dx?" · "+dx:""); }
   return t+(own&&own.txt?" · "+own.txt:""); }
 
 // ======================= ADVANCED CHARACTERISTICS =======================
@@ -2274,7 +2274,7 @@ const ENC_ACT={
       if(d>0&&regRule(ST,"masochist")&&!(ST.ejac.refractory>0)) prompt_("Masochist","The hit lets you make a Lewd or Violate Roll for a Willing Ejaculation regardless of PP.",[{label:"OK",fn:"none"}]); if(ST.hp[part]<=0){ const sb=sustainBreak(ST,part+" at 0 HP"); if(sb) msg+=" · "+sb; } const A=tabOf(p.fromId); if(A) msg+=penInterruptCheck(ST,A,p,d); C=compute(ST); if(ST.id.type==="Enemy"&&C.hpOf("Main Body")<=0&&regRule(ST,"avatar")) msg+=" · Avatar: not Defeated, its Traits are disabled"; else if(ST.id.type==="Enemy"&&C.hpOf("Main Body")<=0&&releaseAll(ST)) msg+=" · defeated: lets go of everyone"; }
     else if(p.type==="GRA"){ ST.bound[p.part]=true; ST.boundStr=ST.boundStr||{}; ST.boundStr[p.part]=p.bstr; ST.boundBy=ST.boundBy||{}; ST.boundBy[p.part]={by:p.fromId,name:p.from}; ST.boundBy[p.part].with=p.using||""; msg=p.part+" Bound (strength "+p.bstr+")"+bcBound(p); }
     else if(p.type==="LEW"||p.type==="VIO"){ const R=ST.roll; R.zone=p.zone; R.src=p.type==="LEW"?"Lewd":"Violate"; const h=holeFor(p.zone); if(p.type==="VIO"&&h&&h in ST.pen&&!p.noPen){ const lim=Math.min(ST.penMax??6,/^Item:/.test(p.using||"")?5:9), was=ST.pen[h]|0; ST.pen[h]=Math.min(lim,was+1); ST.penBy=ST.penBy||{}; ST.penBy[h]={by:p.fromId,name:p.from,with:p.using||"Cock"}; msg=h+" penetration Stage "+ST.pen[h]+(was>=lim?" (held at the character's limit)":"")+" · "; { const AF=tabOf(p.fromId); if(AF&&/Arm/.test(p.using||"")&&(h==="Pussy"||h==="Ass")&&ST.pen[h]>=5&&regRule(AF,"fistDeep")&&!(ENC.fistDeep||[]).some(f=>f.t===TAB_ID(ST)&&f.hole===h)){ (ENC.fistDeep=ENC.fistDeep||[]).push({t:TAB_ID(ST),hole:h,side:sideOf(AF),by:p.fromId}); msg+="Fist Deep: +30 Violate (Cock / Tentacle) on this "+h+" for "+tabName(AF)+"'s team · "; } } } C=compute(ST); msg+=bcLewd(p); const A1=tabOf(p.fromId); if(A1&&p.type==="VIO"&&regRule(A1,"gSpot")&&(ST.pen.Pussy|0)>=4&&holeFor(p.zone)==="Pussy") ST.cur.sensMul=4; if(A1&&regRule(A1,"lewdHealing")) ST.cur.lewdHeal=1;
-      if(p.gentle){ const n=C.dice.SEN; if(auto("sensPP")) ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+n); msg+="Gentle Lover: +"+n+" PP without a Sensitivity Roll"; } else if(p.noSens) msg+="Sensitivity Roll held back"; else { const kc=R.cloth; if(p.bareSkin) R.cloth="0"; if(p.noNegSens) ST.cur.noNegSens=1; const ex=(p.sensBonus|0); ST.cur.lastHit=p.total|0; if(p.ppX) ST.cur.ppX=p.ppX; if(p.sexDmgX){ ST.cur.sexDmgX=p.sexDmgX; ST.cur.manaX=(ST.cur.manaX??1)*p.sexDmgX; } if(p.sensCut) ST.cur.sensCut=p.sensCut; if(p.bloom) ST.cur.bloomX=1; if(p.barPen) ST.cur.barPenX=1; if(p.milker){ const lac=ST.status.some(s=>s.name==="Lactating"); const lj=lac&&!!regFirst("lactManaFree",ST); if(lac&&!lj) ST.cur.lactX=(ST.cur.lactX??1)*3; if(lj) msg+="Lajja: no Mana lost from Lactation · "; else if(regBoost(tabOf(p.fromId),"milkerLactates")){ if(!lac&&lactForce(ST)) lactCause(ST,"Milker Tentacle"); const r=rnd(25); ST.cur.mm=Math.max(0,ST.cur.mm-r); msg+="Milker Tentacle: Lactating, d25 = "+r+" Mana lost · "; } else if(lac) msg+="Milker Tentacle: Lactation Mana loss ×3 · "; } doSensRoll(ex,"from "+p.from); const s1=R.lastS?R.lastS.total:""; if(p.doubleSens){ if(p.ppX) ST.cur.ppX=p.ppX; doSensRoll(ex,"from "+p.from+" (second roll)"); } R.cloth=kc; msg+="Sensitivity Roll "+s1+(p.doubleSens?" and "+(R.lastS?R.lastS.total:""):"")+(ex?" (+"+ex+")":""); } openSec(ST,"s2"); }
+      if(p.gentle){ const n=C.dice.SEN; if(auto("sensPP")) ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+n); msg+="Gentle Lover: +"+n+" PP without a Sensitivity Roll"; } else if(p.noSens) msg+="Sensitivity Roll held back"; else { const kc=R.cloth; if(p.bareSkin) R.cloth="0"; if(p.noNegSens) ST.cur.noNegSens=1; const ex=(p.sensBonus|0); ST.cur.lastHit=p.total|0; if(p.ppX) ST.cur.ppX=p.ppX; if(p.sexDmgX){ ST.cur.sexDmgX=p.sexDmgX; ST.cur.manaX=(ST.cur.manaX??1)*p.sexDmgX; } if(p.sensCut) ST.cur.sensCut=p.sensCut; if(p.bloom) ST.cur.bloomX=1; if(p.barPen) ST.cur.barPenX=1; if(p.milker){ const lac=ST.status.some(s=>s.name==="Lactating"); const lj=lac&&!!regFirst("lactManaFree",ST); if(lac&&!lj) ST.cur.lactX=(ST.cur.lactX??1)*3; if(lj) msg+="Lajja: no Mana lost from Lactation · "; else if(regBoost(tabOf(p.fromId),"milkerLactates")){ if(!lac&&lactForce(ST)) lactCause(ST,"Milker Tentacle"); const r=rnd(25); ST.cur.mm=Math.max(0,ST.cur.mm-r); msg+="Milker Tentacle: Lactating, d25 = "+r+" Mana lost · "; } else if(lac) msg+="Milker Tentacle: Lactation Mana loss ×3 · "; } doSensRoll(ex,"from "+p.from); const s1=R.lastS?R.lastS.total:""; if((p.zone==="B"||p.zone==="N")&&ST.status.some(s=>s.name==="Lactating")){ const A=tabOf(p.fromId), mc=A?milkContact(A,ST,false):""; if(mc) msg+=mc.slice(3)+" · "; }   /* the sprayed Milk touches whoever stimulated them */ if(p.doubleSens){ if(p.ppX) ST.cur.ppX=p.ppX; doSensRoll(ex,"from "+p.from+" (second roll)"); } R.cloth=kc; msg+="Sensitivity Roll "+s1+(p.doubleSens?" and "+(R.lastS?R.lastS.total:""):"")+(ex?" (+"+ex+")":""); } openSec(ST,"s2"); }
     else if(p.type==="CUR"){ msg=curseLanded(p); openSec(ST,"s8"); }
     if(S&&S.land){ const t=S.land(p); if(t) msg+=" · "+t; }
     if((p.type==="LEW"||p.type==="VIO")&&ST.roll.lastS&&ST.roll.lastS.total>=56){ const A2=tabOf(p.fromId); if(A2&&regRule(A2,"levelDrain")&&!p.gentle&&!p.noSens&&!resCheck(ST,ST.roll.lastS.total,"Level Drain")){ ST.lvl.level=Math.max(1,ST.lvl.level-1); ST.cur.drained=(ST.cur.drained|0)+1; msg+=" · Level Drain: −1 Level (restored after battle)"; } }
@@ -2999,6 +2999,14 @@ const TRK_DEF=[ // [key, label, shown when the character has any of these, max]
 const trk=st=>st.trk||(st.trk={});
 const trkGet=(st,k)=>trk(st)[k]|0;
 function trkAdd(st,k,n){ const T=trk(st); T[k]=Math.max(0,(T[k]|0)+n); return T[k]; }
+// ---- Milk: the Milk Jugs a character holds (trk mj) and whose Milk it is (trk mjBy: source id → MJ; shrinks with the pool when Milk
+// is spent). milkStore records (Pressure Tank) take sprayed Milk first; otherwise only a gatherer (rule milkGather) keeps it.
+// milkContact: Milk from src touches st (ingested: drunk) — the milk calls (Info Seducer; Unsullied Body guards the outside)
+function mjGain(st,n,src){ if(!(n>0)) return 0; trkAdd(st,"mj",n); if(src){ const B=trk(st).mjBy=trk(st).mjBy||{}; B[src]=(B[src]|0)+n; } return n; }
+function mjBy(st){ const T=trk(st), B=T.mjBy||{}; const tot=Object.values(B).reduce((a,b)=>a+b,0), mj=T.mj|0; if(tot>mj){ for(const k in B){ B[k]=fl(B[k]*mj/tot); if(!B[k]) delete B[k]; } } return B; }
+function mjSpend(st,n,src){ const B=mjBy(st); trkAdd(st,"mj",-n); if(src&&B[src]){ B[src]=Math.max(0,B[src]-n); if(!B[src]) delete B[src]; } mjBy(st); }
+function milkKeep(st,n,src){ if(!(n>0)) return ""; const s=REG_N?regFirst("milkStore",st,n,src):""; if(s) return s; if(regRule(st,"milkGather")){ mjGain(st,n,src); return "gathered"; } return ""; }
+function milkContact(st,src,ingested){ if(!REG_N||!st||!src||st===src) return ""; if(regFirst("milkGuard",st,src,!!ingested)) return ""; const t=regJoin("",regFire("milk",st,src,!!ingested)); return t?" · "+t:""; }   // " · …" or ""
 
 // ---- when a roll lands (called from Accept with ST = the target): attacker-side gains and follow-ups
 function onLanded(p,dealt){ const A=tabOf(p.fromId); if(!A||A===ST) return ""; return landedHooks(A,ST,p,dealt); }
@@ -3516,11 +3524,11 @@ function lactForce(st){ return !regFirst("lactResist",st); }
 // a cause of Lactation: they stack, each one adds to the Milk and Mana sprayed
 function lactCause(st,src){ let s=st.status.find(x=>x.name==="Lactating"); if(!s){ s={name:"Lactating",turns:null}; st.status.push(s); } const L=s.causes=s.causes||[]; if(src&&!L.includes(src)) L.push(src); return s; }
 // a Breast / Nipple Sensitivity Roll while Lactating sprays Max MM ÷ 25 Milk Jugs (×mjX) and Mana (×lactX) per cause; at 0 Mana, Max HP ÷ 5 Milk Jugs.
-// Lactation Mana loss is skipped by lactManaFree (Lajja); the Milk is kept only by a gatherer (rule milkGather)
+// Lactation Mana loss is skipped by lactManaFree (Lajja); the Milk is kept by a store or a gatherer (milkKeep)
 function lactSpray(st,c){ const s=st.status.find(x=>x.name==="Lactating"), x=st.cur.lactX??1, mx=st.cur.mjX??1; delete st.cur.lactX; delete st.cur.mjX; if(!s) return ""; const n=Math.max(1,(s.causes||[]).length);
   const dry=(st.cur.mm|0)<=0; let mj, mana=0; if(!dry){ const b=fl(c.stats.MM/25)*n; mj=b*mx; if(!regFirst("lactManaFree",st)) mana=Math.min(st.cur.mm,fl(b*x)); } else mj=fl(c.totalHPmax/5)*n*mx;
-  if(auto("sensMana")) st.cur.mm-=mana; if(regRule(st,"milkGather")) trkAdd(st,"mj",mj);
-  return "Lactation: "+mj+" MJ sprayed"+(n>1?" ("+n+" causes)":"")+(mana?", Mana −"+mana:dry?" (no Mana: Max HP ÷ 5)":"")+(regRule(st,"milkGather")?" (gathered)":""); }
+  if(auto("sensMana")) st.cur.mm-=mana; const kept=milkKeep(st,mj,TAB_ID(st));
+  return "Lactation: "+mj+" MJ sprayed"+(n>1?" ("+n+" causes)":"")+(mana?", Mana −"+mana:dry?" (no Mana: Max HP ÷ 5)":"")+(kept?" ("+kept+")":""); }
 // actions that trigger a Non-Erotic Sensitivity Roll for the roller (Aphrodisiac Fluid, Fetish Fuel)
 function actionTriggers(name){ const out=[]; if(fxFlag(ST,"aphroFluid")) out.push("Aphrodisiac Fluid: "+sensAs(ST,"NE",-10,"Aphrodisiac Fluid")); const f=fxFlag(ST,"fetish"); if(f&&name&&f.flags.fetish===name) out.push("Fetish Fuel: "+sensAs(ST,"NE",0,"Fetish Fuel")); return out.join(" · "); }
 // target selection: the records' targets calls
@@ -3665,7 +3673,11 @@ Object.assign(RX,{
 //                  itemTargetHit itemAccept         p, attacker              text: it handled a roll aimed at one of those (first wins)
 //                  equipDeny    equipping an item   the item copy            text: the character can't equip it (Handicapped)
 //                  staysAirborne fallDown           what failed              truthy: they have another way to stay in the air (Wondrous Wings)
+//                  milkStore    milkKeep            MJ, source id            text: it stored the Milk (Pressure Tank)
+//                  milkGuard    milkContact         source, ingested         truthy: the Milk doesn't touch them (Unsullied Body)
+//                  milk         milkContact         source, ingested         text: Milk from someone touched them (Info Seducer)
 //   item records:  itemHit(st, o, attacker, p) → {txt, done}: the item itself was aimed at (Hardening Glue, Pasties); done skips the OD damage
+//                  destroyed(st, o) → text: its OD reached 0 (Pressure Tank loses its Milk)
 //                  semenGuard   bcSemen (receiver)  hole, from               true = the semen slots get guarded = true
 //                  semen        bcSemen (receiver)  hole, from, guarded      text
 //                  cum          bcSemen (giver)     hole, receiver           text
@@ -3755,14 +3767,14 @@ Object.assign(RX,{
 const REGS={}; let REG_N=0; const REG_ALWAYS={}, REG_AURA={}, REG_APPLIED={};
 const REG_BEFORE=new Set(["block","preRoll","sensPre","sync","clothHitBefore","effectIn"]);
 const REG_HOOKS=["mods","dice","caps","tierGate","tempMods","itemWeightX","noSacrifice","sync","block","preRoll","raw","damageX","afterRoll","rollAborted","apCost","manaCost","send","targeted","chain","targetPen","diceVs","diceAgainst","landed","struck","damaged","defended","missed","accepted","curseInflicted","effectIn","statusAdded","sensPre","sensPost","sensResult","ejac","semen","cum","clothHitBefore","clothHit","clothHitBy","itemEPD","peApplied","turnStart","battleStart","battleEnd","rest","moved","rollUI","rowUI","bcRowUI","immuneTest",
-  "hurt","defeat","bound","lewdHit","sensSkip","sensMid","sensPenalty","ejacMana","corrGainX","imbueAllow","rxBlock","elemSure","itemTargets","itemTargetHit","equipDeny","staysAirborne","semenGuard","restBlock","ppChange","pp100","moveBlock","curseLimit","cursePlaced","resistCurse","curseControls",
+  "hurt","defeat","bound","lewdHit","sensSkip","sensMid","sensPenalty","ejacMana","corrGainX","imbueAllow","rxBlock","elemSure","itemTargets","itemTargetHit","equipDeny","staysAirborne","milkStore","milkGuard","milk","semenGuard","restBlock","ppChange","pp100","moveBlock","curseLimit","cursePlaced","resistCurse","curseControls",
   "afterHit","animaHit","trueOut","trueImmune","trueParts","trueTaken","trueDealt","sensSkipPost","orgasm","ejacRow","ejacGift","cumInto","lactResist","releaseBlock","releaseBlockBy",
   "resizeKeep","moveStop","companions","trapImmune","corrWatch","groupMods","actGate","targets","grantOut","grantIn","imbueMax","imbueCap","imbueCombo","physStatus","imbueCost","castCost","castBlock","castPaid",
   "coverMana","voiced","chargeCushion","chargeAttract","shadowFree","feedMilk","copyKeep","carryAP","techPart","trackerUI","rxButtons","moveCost",
   "extraWeight","barrierDice","senDice","animaPay","chargeSpell","clothRepaired","offensiveRoll","lactManaFree","defeatGuard","blessingDrop","rangeOK","rangeMod","elemTaken","epGain","barrierResult","defendResult"];
 const REG_SLOTS=new Set(REG_HOOKS.concat(["name","book","order","orders","note","commit","immune","aura","always","onSpecial","onSpecialUsed","onSpell","onSpellCast","onAbility","boostScale","rules","boostRules","boosts","boostKey","boostTier","prompts","trackers","actions","manualUI","rowStatus",
   "ability","special","spell","spellFx","spellLand","reaction","curse","manual","apOnly","advanced","imbue","blessing","boosts",
-  "item","proficiency","use","equip","unequip","dropped","itemUI","applied","worn","peUI","peActions","stack","peStr","itemOpts","equipBlock","wornImmune","itemHit"]));   // the last line: Item slots (reg/item.js)
+  "item","proficiency","use","equip","unequip","dropped","itemUI","applied","worn","peUI","peActions","stack","peStr","itemOpts","equipBlock","wornImmune","itemHit","destroyed"]));   // the last line: Item slots (reg/item.js)
 const REG_BOOKS=["Body","Soul","Physical","Magic","BCTrait","Blessing","Curse","Item"];
 function REG(name,rec){ if(REGS[name]) throw new Error("REG: "+name+" registered twice");
   const bad=Object.keys(rec).filter(k=>!REG_SLOTS.has(k)).concat(["aura","always","applied"].flatMap(g=>Object.keys(rec[g]||{}).filter(s=>!REG_HOOKS.includes(s)&&!(g==="applied"&&["placed","removed","escapeFail"].includes(s))).map(s=>g+"."+s)));
@@ -6715,7 +6727,7 @@ REG("Fulgur: Corrupted",{
   // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
   imbue: {rolls:["LEW"],corrupt:1,send:{bareSkin:1,noNegSens:1},status:{n:"Ahegao",at:"Head"},land:p=>{ const v=p.dmgPot|0, z=p.zone;
     // Breast: Milk Spray · Nipples: Extra Tingly (÷2) · Ass / Pussy: Twitching (÷4) · Clit / Cock: Forced To Cum; penalties last 1 turn
-    if(z==="B"){ const m=Math.min(v,ST.cur.mm); ST.cur.mm-=m; return "Fulgur Milk Spray: −"+m+" Mana, "+v+" MJ of Milk released"; }
+    if(z==="B"){ const m=Math.min(v,ST.cur.mm); ST.cur.mm-=m; const kept=milkKeep(ST,v,TAB_ID(ST)); const A=tabOf(p.fromId), mc=A?milkContact(A,ST,false):""; return "Fulgur Milk Spray: −"+m+" Mana, "+v+" MJ of Milk released"+(kept?" ("+kept+")":"")+mc; }
     if(z==="N"||z==="A"||z==="P"){ const add=fl(v/(z==="N"?2:4)); if(!add) return "Fulgur: no negative Sensitivity modifiers"; addEffect(ST,{name:"Fulgur: "+(z==="N"?"Extra Tingly":"Twitching"),src:p.from,mods:{[SENKEY[z]]:add},turns:1,note:"+"+add+" "+ZONENAME[z]+" Sensitivity (stacks)"}); return "Fulgur "+(z==="N"?"Extra Tingly":"Twitching")+": +"+add+" "+ZONENAME[z]+" Sensitivity for 1 turn"; }
     if(z==="CT"||z==="CK"){ const m=Math.min(v,ST.cur.mm), q=Math.min(v,ST.cur.pp); ST.cur.mm-=m; ST.cur.pp-=q; return "Fulgur Forced To Cum: −"+m+" Mana, −"+q+" PP"; }
     return "Fulgur: no negative Sensitivity modifiers"; }}
@@ -7086,10 +7098,15 @@ REG("Overwhelming Force",{
 REG("Pain To Pleasure",{
   spell: bondSpell("Pain To Pleasure")
 });
+// Pasteurized Milk gives the Traits of whoever it came from (trk mjBy): pick a source with enough Milk, then one of their Traits
+const pastNeed=()=>boosted(ST,"Pasteurization")?50:100;
+const pastSources=()=>{ const B=mjBy(ST); return Object.keys(B).filter(id=>B[id]>=pastNeed()&&tabOf(id)); };
 REG("Pasteurization",{
-  ability: {ok:()=>trkGet(ST,"mj")>=(boosted(ST,"Pasteurization")?50:100)?"":"Needs "+(boosted(ST,"Pasteurization")?50:100)+" MJ",
-    ui:()=>{ const src=TABS.filter(t=>t!==ST&&t.status.some(s=>s.name==="Lactating")); const L=[]; src.forEach(t=>t.traits.forEach(o=>{ const e=BYKEY[o.key]; if(e&&!o.copied) L.push([e.key,e.n+" ("+tabName(t)+")"]); })); return pickTab([ST].concat(allies()),"who drinks")+(L.length?sel("",L,"",'class="abil-in" data-in="k" style="width:auto"'):'<span class="tiny muted">no Lactating source</span>'); },
-    use:i=>{ const t=tabOf(i.t)||ST; if(!i.k) return false; const need=boosted(ST,"Pasteurization")?50:100; trkAdd(ST,"mj",-need); t.traits.push({id:uid(),key:i.k,tier:0,tier2:0,v:0,k:{},c:{},on:true,copied:"Pasteurization",free:true}); return tabName(t)+" gains "+BYKEY[i.k].n+" until the battle ends (−"+need+" MJ; drinking costs 1 AP per 100 MJ)"; }}
+  // drinking costs 1 AP per 100 MJ
+  ability: {cost:()=>ST.cur.inBattle?{AP:Math.max(1,Math.ceil(pastNeed()/100))}:{},ok:()=>pastSources().length?"":"Needs "+pastNeed()+" MJ of one character's Milk",
+    ui:()=>{ const L=[]; pastSources().forEach(id=>{ const t=tabOf(id); t.traits.forEach(o=>{ const e=BYKEY[o.key]; if(e&&!o.copied) L.push([id+"|"+e.key,e.n+" ("+tabName(t)+"'s Milk)"]); }); }); return pickTab([ST].concat(allies()),"who drinks")+(L.length?sel("",L,"",'class="abil-in" data-in="k" style="width:auto"'):'<span class="tiny muted">no Traits in the Milk held</span>'); },
+    use:i=>{ const d=tabOf(i.t)||ST; if(!i.k) return false; const cut=i.k.indexOf("|"), src=i.k.slice(0,cut), key=i.k.slice(cut+1), s=tabOf(src); if(!s||!BYKEY[key]) return false; const need=pastNeed(); if((mjBy(ST)[src]|0)<need){ note("Not enough of "+tabName(s)+"'s Milk."); return false; }
+      mjSpend(ST,need,src); d.traits.push({id:uid(),key,tier:0,tier2:0,v:0,k:{},c:{},on:true,copied:"Pasteurization",free:true}); return tabName(d)+" drinks "+tabName(s)+"'s Milk and gains "+BYKEY[key].n+" until the battle ends (−"+need+" MJ)"+milkContact(d,s,true); }}
 });
 REG("Perfect Fit",{
   spell: ()=>{ const {o}=pickItem(); if(!o) return "choose the item"; const s=ST.roll.itemOpt||"Enlarged"; o.mods=(o.mods||[]).filter(x=>!(x&&x.n==="Size Matters")); if(s!=="Normal") o.mods.push({n:"Size Matters",size:s,spell:1}); return itemName(o)+": "+s; }
@@ -7322,7 +7339,7 @@ REG("Stop",{
   ability: {ok:()=>fxNamed(ST,"Stop")?"Already active":"",use:()=>{ const c=1000; if(auto("spellMana")){ if(!canPay(c)){ note("Stop needs 1000 Mana per activation."); return false; } payMana(c); } addEffect(ST,{name:"Stop",src:"Stop",unique:1,turns:1,flags:{clairvoyant:1,immunePhys:1,immuneMagic:1},note:"Time is stopped: actions against them fail, theirs succeed (immune: Apparition, Holy, Demonic, Chronokinesis, active Haste)"}); return "Time stopped (−1000 Mana)"; }}
 });
 REG("Suckle",{
-  spell: t=>{ if(!t.status.some(s=>s.name==="Lactating")) return tabName(t)+" isn't Lactating"; const n=boosted(ST,"Suckle")?100:50; trkAdd(ST,"mj",n); return "+"+n+" MJ from "+tabName(t)+" (they roll Nipple Sensitivity)"; }
+  spell: t=>{ if(!t.status.some(s=>s.name==="Lactating")) return tabName(t)+" isn't Lactating"; const n=boosted(ST,"Suckle")?100:50; mjGain(ST,n,TAB_ID(t)); const mc=milkContact(ST,t,true); return "+"+n+" MJ from "+tabName(t)+" (they roll Nipple Sensitivity)"+mc; }
 });
 REG("Teleportation",{
   reaction: {has:()=>hasName(ST,"Teleportation"),when:p=>OFFR.includes(p.type)&&!p.top,label:"Teleport away",run:()=>{ const c=manaAdj(pkCost("Magnificent","Single","Normal",0),true); if(auto("spellMana")){ if(!canPay(c)) return {txt:"needs "+c+" Mana"}; payMana(c); } return {negate:1,txt:"teleported out of the way (−"+c+" Mana)"}; }},
@@ -7665,6 +7682,8 @@ REG("Info Seducer",{
   orders: {semen:10.04},
   // Semen from an opponent shows their weakness: allies deal double damage to them this battle
   semen(st,o,hole,A){ if(!A||isAlly(A,st)) return; (ENC.infoSeduced=ENC.infoSeduced||[]).push({t:TAB_ID(A),side:sideOf(st),x:boosted(st,"Info Seducer")?2:2}); return "Info Seducer: "+tabName(A)+"'s weakness is shown (allies deal double damage)"; },
+  // Milk from an opponent works the same way
+  milk(st,o,A){ return REGS["Info Seducer"].semen(st,o,"Outside",A); },
   always: {battleEnd(st){ if(ENC.infoSeduced) ENC.infoSeduced=ENC.infoSeduced.filter(x=>x.t!==TAB_ID(st)); }}
 });
 REG("Justice Enforcer",{
@@ -7854,7 +7873,9 @@ REG("Twice Blight",{
 REG("Unsullied Body",{
   order:10,
   // with Continence active, Semen on the outside (anywhere with Holy) doesn't trigger their Curses
-  semenGuard(st,o,hole){ return !!bOn(st,"Continence")&&(hole==="Outside"||boosted(st,"Unsullied Body")); }
+  semenGuard(st,o,hole){ return !!bOn(st,"Continence")&&(hole==="Outside"||boosted(st,"Unsullied Body")); },
+  // Milk on the outside the same (drunk too with Holy)
+  milkGuard(st,o,src,ingested){ return !!bOn(st,"Continence")&&(!ingested||boosted(st,"Unsullied Body")); }
 });
 REG("Virgin Hope",{
   order:10,
@@ -8998,11 +9019,16 @@ REG("Augmented Reality Visor",{
 // Attacks spend up to its limit as Extra Physical Damage
 const TANK_MAX={Light:100,Medium:200,Heavy:400,Cumbersome:800,Leaden:1600}, RIFLE_MAX={Feathery:10,Light:20,Medium:40,Heavy:80,Cumbersome:160,Leaden:320};
 const wPick=(i,o,key,L,def)=>`<label class="inline">Weight ${sel(`items.${i}.${key}`,L,o[key]||def,'style="width:auto"')}</label>`;
+// the Milk in a Pressure Tank (o.mj) is part of the owner's Milk Jugs; spending Milk empties tanks too (capped by the pool)
+const tankMj=(st,o)=>Math.min(o.mj|0,trkGet(st,"mj"));
 REG("Pressure Tank",{
   order:5,
-  itemUI: (st,o,i)=>wPick(i,o,"tw",Object.keys(TANK_MAX),"Light")+chk(`items.${i}.on2`,!!o.on2,"extracting")+`<span class="muted">${trkGet(st,"mj")|0} / ${TANK_MAX[o.tw||"Light"]} MJ</span>`,
-  turnStart(st,o,notes){ if(!o.on2) return; const cups=itemsNamed(st,"Suction Cups").length; if(!cups) return; const mx=TANK_MAX[o.tw||"Light"]; for(let k=0;k<cups;k++) notes.push("Pressure Tank: "+sensAs(st,"N",0,"Pressure Tank"));
-    if((trkGet(st,"mj")|0)>=mx){ o.on2=false; notes.push("Pressure Tank full ("+mx+" MJ): extraction off"); } }
+  itemUI: (st,o,i)=>wPick(i,o,"tw",Object.keys(TANK_MAX),"Light")+chk(`items.${i}.on2`,!!o.on2,"extracting")+`<span class="muted">${tankMj(st,o)} / ${TANK_MAX[o.tw||"Light"]} MJ</span>`,
+  // extracting: the sprayed Milk goes into the tank, up to its size; full, extraction turns off
+  milkStore(st,o,n,src){ if(!o.on2) return; const mx=TANK_MAX[o.tw||"Light"], have=tankMj(st,o), k=Math.min(n,mx-have); if(k<=0){ o.on2=false; return; } o.mj=have+k; mjGain(st,k,src); if(o.mj>=mx) o.on2=false; return k+" MJ into the Pressure Tank"+(o.mj>=mx?" (full: extraction off)":""); },
+  turnStart(st,o,notes){ o.mj=tankMj(st,o); if(!o.on2) return; const cups=itemsNamed(st,"Suction Cups").length; if(!cups) return; for(let k=0;k<cups&&o.on2;k++) notes.push("Pressure Tank: "+sensAs(st,"N",0,"Pressure Tank")); },
+  // OD 0: the Milk inside is lost for good
+  destroyed(st,o){ const n=tankMj(st,o); if(n){ mjSpend(st,n); o.mj=0; return "the Pressure Tank's "+n+" MJ are lost"; } }
 });
 REG("Milk Rifle",{
   order:5,

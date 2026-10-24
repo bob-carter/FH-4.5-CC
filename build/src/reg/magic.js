@@ -326,7 +326,7 @@ REG("Fulgur: Corrupted",{
   // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
   imbue: {rolls:["LEW"],corrupt:1,send:{bareSkin:1,noNegSens:1},status:{n:"Ahegao",at:"Head"},land:p=>{ const v=p.dmgPot|0, z=p.zone;
     // Breast: Milk Spray · Nipples: Extra Tingly (÷2) · Ass / Pussy: Twitching (÷4) · Clit / Cock: Forced To Cum; penalties last 1 turn
-    if(z==="B"){ const m=Math.min(v,ST.cur.mm); ST.cur.mm-=m; return "Fulgur Milk Spray: −"+m+" Mana, "+v+" MJ of Milk released"; }
+    if(z==="B"){ const m=Math.min(v,ST.cur.mm); ST.cur.mm-=m; const kept=milkKeep(ST,v,TAB_ID(ST)); const A=tabOf(p.fromId), mc=A?milkContact(A,ST,false):""; return "Fulgur Milk Spray: −"+m+" Mana, "+v+" MJ of Milk released"+(kept?" ("+kept+")":"")+mc; }
     if(z==="N"||z==="A"||z==="P"){ const add=fl(v/(z==="N"?2:4)); if(!add) return "Fulgur: no negative Sensitivity modifiers"; addEffect(ST,{name:"Fulgur: "+(z==="N"?"Extra Tingly":"Twitching"),src:p.from,mods:{[SENKEY[z]]:add},turns:1,note:"+"+add+" "+ZONENAME[z]+" Sensitivity (stacks)"}); return "Fulgur "+(z==="N"?"Extra Tingly":"Twitching")+": +"+add+" "+ZONENAME[z]+" Sensitivity for 1 turn"; }
     if(z==="CT"||z==="CK"){ const m=Math.min(v,ST.cur.mm), q=Math.min(v,ST.cur.pp); ST.cur.mm-=m; ST.cur.pp-=q; return "Fulgur Forced To Cum: −"+m+" Mana, −"+q+" PP"; }
     return "Fulgur: no negative Sensitivity modifiers"; }}
@@ -697,10 +697,15 @@ REG("Overwhelming Force",{
 REG("Pain To Pleasure",{
   spell: bondSpell("Pain To Pleasure")
 });
+// Pasteurized Milk gives the Traits of whoever it came from (trk mjBy): pick a source with enough Milk, then one of their Traits
+const pastNeed=()=>boosted(ST,"Pasteurization")?50:100;
+const pastSources=()=>{ const B=mjBy(ST); return Object.keys(B).filter(id=>B[id]>=pastNeed()&&tabOf(id)); };
 REG("Pasteurization",{
-  ability: {ok:()=>trkGet(ST,"mj")>=(boosted(ST,"Pasteurization")?50:100)?"":"Needs "+(boosted(ST,"Pasteurization")?50:100)+" MJ",
-    ui:()=>{ const src=TABS.filter(t=>t!==ST&&t.status.some(s=>s.name==="Lactating")); const L=[]; src.forEach(t=>t.traits.forEach(o=>{ const e=BYKEY[o.key]; if(e&&!o.copied) L.push([e.key,e.n+" ("+tabName(t)+")"]); })); return pickTab([ST].concat(allies()),"who drinks")+(L.length?sel("",L,"",'class="abil-in" data-in="k" style="width:auto"'):'<span class="tiny muted">no Lactating source</span>'); },
-    use:i=>{ const t=tabOf(i.t)||ST; if(!i.k) return false; const need=boosted(ST,"Pasteurization")?50:100; trkAdd(ST,"mj",-need); t.traits.push({id:uid(),key:i.k,tier:0,tier2:0,v:0,k:{},c:{},on:true,copied:"Pasteurization",free:true}); return tabName(t)+" gains "+BYKEY[i.k].n+" until the battle ends (−"+need+" MJ; drinking costs 1 AP per 100 MJ)"; }}
+  // drinking costs 1 AP per 100 MJ
+  ability: {cost:()=>ST.cur.inBattle?{AP:Math.max(1,Math.ceil(pastNeed()/100))}:{},ok:()=>pastSources().length?"":"Needs "+pastNeed()+" MJ of one character's Milk",
+    ui:()=>{ const L=[]; pastSources().forEach(id=>{ const t=tabOf(id); t.traits.forEach(o=>{ const e=BYKEY[o.key]; if(e&&!o.copied) L.push([id+"|"+e.key,e.n+" ("+tabName(t)+"'s Milk)"]); }); }); return pickTab([ST].concat(allies()),"who drinks")+(L.length?sel("",L,"",'class="abil-in" data-in="k" style="width:auto"'):'<span class="tiny muted">no Traits in the Milk held</span>'); },
+    use:i=>{ const d=tabOf(i.t)||ST; if(!i.k) return false; const cut=i.k.indexOf("|"), src=i.k.slice(0,cut), key=i.k.slice(cut+1), s=tabOf(src); if(!s||!BYKEY[key]) return false; const need=pastNeed(); if((mjBy(ST)[src]|0)<need){ note("Not enough of "+tabName(s)+"'s Milk."); return false; }
+      mjSpend(ST,need,src); d.traits.push({id:uid(),key,tier:0,tier2:0,v:0,k:{},c:{},on:true,copied:"Pasteurization",free:true}); return tabName(d)+" drinks "+tabName(s)+"'s Milk and gains "+BYKEY[key].n+" until the battle ends (−"+need+" MJ)"+milkContact(d,s,true); }}
 });
 REG("Perfect Fit",{
   spell: ()=>{ const {o}=pickItem(); if(!o) return "choose the item"; const s=ST.roll.itemOpt||"Enlarged"; o.mods=(o.mods||[]).filter(x=>!(x&&x.n==="Size Matters")); if(s!=="Normal") o.mods.push({n:"Size Matters",size:s,spell:1}); return itemName(o)+": "+s; }
@@ -933,7 +938,7 @@ REG("Stop",{
   ability: {ok:()=>fxNamed(ST,"Stop")?"Already active":"",use:()=>{ const c=1000; if(auto("spellMana")){ if(!canPay(c)){ note("Stop needs 1000 Mana per activation."); return false; } payMana(c); } addEffect(ST,{name:"Stop",src:"Stop",unique:1,turns:1,flags:{clairvoyant:1,immunePhys:1,immuneMagic:1},note:"Time is stopped: actions against them fail, theirs succeed (immune: Apparition, Holy, Demonic, Chronokinesis, active Haste)"}); return "Time stopped (−1000 Mana)"; }}
 });
 REG("Suckle",{
-  spell: t=>{ if(!t.status.some(s=>s.name==="Lactating")) return tabName(t)+" isn't Lactating"; const n=boosted(ST,"Suckle")?100:50; trkAdd(ST,"mj",n); return "+"+n+" MJ from "+tabName(t)+" (they roll Nipple Sensitivity)"; }
+  spell: t=>{ if(!t.status.some(s=>s.name==="Lactating")) return tabName(t)+" isn't Lactating"; const n=boosted(ST,"Suckle")?100:50; mjGain(ST,n,TAB_ID(t)); const mc=milkContact(ST,t,true); return "+"+n+" MJ from "+tabName(t)+" (they roll Nipple Sensitivity)"+mc; }
 });
 REG("Teleportation",{
   reaction: {has:()=>hasName(ST,"Teleportation"),when:p=>OFFR.includes(p.type)&&!p.top,label:"Teleport away",run:()=>{ const c=manaAdj(pkCost("Magnificent","Single","Normal",0),true); if(auto("spellMana")){ if(!canPay(c)) return {txt:"needs "+c+" Mana"}; payMana(c); } return {negate:1,txt:"teleported out of the way (−"+c+" Mana)"}; }},

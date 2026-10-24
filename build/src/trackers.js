@@ -14,6 +14,14 @@ const TRK_DEF=[ // [key, label, shown when the character has any of these, max]
 const trk=st=>st.trk||(st.trk={});
 const trkGet=(st,k)=>trk(st)[k]|0;
 function trkAdd(st,k,n){ const T=trk(st); T[k]=Math.max(0,(T[k]|0)+n); return T[k]; }
+// ---- Milk: the Milk Jugs a character holds (trk mj) and whose Milk it is (trk mjBy: source id → MJ; shrinks with the pool when Milk
+// is spent). milkStore records (Pressure Tank) take sprayed Milk first; otherwise only a gatherer (rule milkGather) keeps it.
+// milkContact: Milk from src touches st (ingested: drunk) — the milk calls (Info Seducer; Unsullied Body guards the outside)
+function mjGain(st,n,src){ if(!(n>0)) return 0; trkAdd(st,"mj",n); if(src){ const B=trk(st).mjBy=trk(st).mjBy||{}; B[src]=(B[src]|0)+n; } return n; }
+function mjBy(st){ const T=trk(st), B=T.mjBy||{}; const tot=Object.values(B).reduce((a,b)=>a+b,0), mj=T.mj|0; if(tot>mj){ for(const k in B){ B[k]=fl(B[k]*mj/tot); if(!B[k]) delete B[k]; } } return B; }
+function mjSpend(st,n,src){ const B=mjBy(st); trkAdd(st,"mj",-n); if(src&&B[src]){ B[src]=Math.max(0,B[src]-n); if(!B[src]) delete B[src]; } mjBy(st); }
+function milkKeep(st,n,src){ if(!(n>0)) return ""; const s=REG_N?regFirst("milkStore",st,n,src):""; if(s) return s; if(regRule(st,"milkGather")){ mjGain(st,n,src); return "gathered"; } return ""; }
+function milkContact(st,src,ingested){ if(!REG_N||!st||!src||st===src) return ""; if(regFirst("milkGuard",st,src,!!ingested)) return ""; const t=regJoin("",regFire("milk",st,src,!!ingested)); return t?" · "+t:""; }   // " · …" or ""
 
 // ---- when a roll lands (called from Accept with ST = the target): attacker-side gains and follow-ups
 function onLanded(p,dealt){ const A=tabOf(p.fromId); if(!A||A===ST) return ""; return landedHooks(A,ST,p,dealt); }

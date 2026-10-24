@@ -91,7 +91,11 @@
 //                  itemTargetHit itemAccept         p, attacker              text: it handled a roll aimed at one of those (first wins)
 //                  equipDeny    equipping an item   the item copy            text: the character can't equip it (Handicapped)
 //                  staysAirborne fallDown           what failed              truthy: they have another way to stay in the air (Wondrous Wings)
+//                  milkStore    milkKeep            MJ, source id            text: it stored the Milk (Pressure Tank)
+//                  milkGuard    milkContact         source, ingested         truthy: the Milk doesn't touch them (Unsullied Body)
+//                  milk         milkContact         source, ingested         text: Milk from someone touched them (Info Seducer)
 //   item records:  itemHit(st, o, attacker, p) → {txt, done}: the item itself was aimed at (Hardening Glue, Pasties); done skips the OD damage
+//                  destroyed(st, o) → text: its OD reached 0 (Pressure Tank loses its Milk)
 //                  semenGuard   bcSemen (receiver)  hole, from               true = the semen slots get guarded = true
 //                  semen        bcSemen (receiver)  hole, from, guarded      text
 //                  cum          bcSemen (giver)     hole, receiver           text
@@ -181,14 +185,14 @@
 const REGS={}; let REG_N=0; const REG_ALWAYS={}, REG_AURA={}, REG_APPLIED={};
 const REG_BEFORE=new Set(["block","preRoll","sensPre","sync","clothHitBefore","effectIn"]);
 const REG_HOOKS=["mods","dice","caps","tierGate","tempMods","itemWeightX","noSacrifice","sync","block","preRoll","raw","damageX","afterRoll","rollAborted","apCost","manaCost","send","targeted","chain","targetPen","diceVs","diceAgainst","landed","struck","damaged","defended","missed","accepted","curseInflicted","effectIn","statusAdded","sensPre","sensPost","sensResult","ejac","semen","cum","clothHitBefore","clothHit","clothHitBy","itemEPD","peApplied","turnStart","battleStart","battleEnd","rest","moved","rollUI","rowUI","bcRowUI","immuneTest",
-  "hurt","defeat","bound","lewdHit","sensSkip","sensMid","sensPenalty","ejacMana","corrGainX","imbueAllow","rxBlock","elemSure","itemTargets","itemTargetHit","equipDeny","staysAirborne","semenGuard","restBlock","ppChange","pp100","moveBlock","curseLimit","cursePlaced","resistCurse","curseControls",
+  "hurt","defeat","bound","lewdHit","sensSkip","sensMid","sensPenalty","ejacMana","corrGainX","imbueAllow","rxBlock","elemSure","itemTargets","itemTargetHit","equipDeny","staysAirborne","milkStore","milkGuard","milk","semenGuard","restBlock","ppChange","pp100","moveBlock","curseLimit","cursePlaced","resistCurse","curseControls",
   "afterHit","animaHit","trueOut","trueImmune","trueParts","trueTaken","trueDealt","sensSkipPost","orgasm","ejacRow","ejacGift","cumInto","lactResist","releaseBlock","releaseBlockBy",
   "resizeKeep","moveStop","companions","trapImmune","corrWatch","groupMods","actGate","targets","grantOut","grantIn","imbueMax","imbueCap","imbueCombo","physStatus","imbueCost","castCost","castBlock","castPaid",
   "coverMana","voiced","chargeCushion","chargeAttract","shadowFree","feedMilk","copyKeep","carryAP","techPart","trackerUI","rxButtons","moveCost",
   "extraWeight","barrierDice","senDice","animaPay","chargeSpell","clothRepaired","offensiveRoll","lactManaFree","defeatGuard","blessingDrop","rangeOK","rangeMod","elemTaken","epGain","barrierResult","defendResult"];
 const REG_SLOTS=new Set(REG_HOOKS.concat(["name","book","order","orders","note","commit","immune","aura","always","onSpecial","onSpecialUsed","onSpell","onSpellCast","onAbility","boostScale","rules","boostRules","boosts","boostKey","boostTier","prompts","trackers","actions","manualUI","rowStatus",
   "ability","special","spell","spellFx","spellLand","reaction","curse","manual","apOnly","advanced","imbue","blessing","boosts",
-  "item","proficiency","use","equip","unequip","dropped","itemUI","applied","worn","peUI","peActions","stack","peStr","itemOpts","equipBlock","wornImmune","itemHit"]));   // the last line: Item slots (reg/item.js)
+  "item","proficiency","use","equip","unequip","dropped","itemUI","applied","worn","peUI","peActions","stack","peStr","itemOpts","equipBlock","wornImmune","itemHit","destroyed"]));   // the last line: Item slots (reg/item.js)
 const REG_BOOKS=["Body","Soul","Physical","Magic","BCTrait","Blessing","Curse","Item"];
 function REG(name,rec){ if(REGS[name]) throw new Error("REG: "+name+" registered twice");
   const bad=Object.keys(rec).filter(k=>!REG_SLOTS.has(k)).concat(["aura","always","applied"].flatMap(g=>Object.keys(rec[g]||{}).filter(s=>!REG_HOOKS.includes(s)&&!(g==="applied"&&["placed","removed","escapeFail"].includes(s))).map(s=>g+"."+s)));
