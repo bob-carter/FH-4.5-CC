@@ -253,15 +253,21 @@ const CONS_FX=[["HP","HP (20% of Max Total HP)"],["MM","Mana (20% of Max Mana)"]
 const CONS_AMT={WC:6,CORR:5,BPD:4,SD:4,PDR:10,SDR:10,roll:4};
 const consTier=o=>{ const t=tierOf(BYKEY[o.key],o,1)||[""]; const m=t[0].match(/^(\w+).*?(\d+) uses?, (\d+) turns?/)||[]; return {solid:m[1]!=="Liquid",uses:+m[2]||1,turns:+m[3]||1}; };
 // lt: the Lingering turns when they don't come from the item's tier (Apothecary)
-function consApply(st,o,t,lt){ const fx=o.fx||"HP", up=(o.sign||"+")==="+", c=computeFor(t), s=up?1:-1;
+// o.x multiplies every amount (Apothecary's Milk); o.apo: from an Apothecary Concoction (consumed Status Effects behave differently)
+const APO_STATUS={Frigid:{"ATT/":2,"GRA/":2,"LEW/":2,"CUR/":2,"VIO/":2},Chilled:{"EVA/":2,"ESC/":2,"STR/":2,"RES/":2,"BAR/":2}};
+function apoStatus(t,n){ const c=computeFor(t), turns=(STATUS[n]||{}).turns??null;
+  if(APO_STATUS[n]){ addEffect(t,{name:n+" (consumed)",src:"Apothecary",mods:APO_STATUS[n],turns:turns||3,note:n==="Frigid"?"All Offensive Rolls halved":"All Reactionary Rolls halved"}); return n+" (consumed): all "+(n==="Frigid"?"Offensive":"Reactionary")+" Rolls halved"; }
+  const P=n==="Bleed"||n==="Brittle"?c.parts:n==="Petrified"?c.parts.filter(p=>p.n!=="Head"):n==="Broken"?c.parts.filter(p=>/Arm|Leg/.test(p.n)):n==="Severed"?c.parts.filter(p=>/Tail|Tentacle|Tongue/.test(p.n)):null;
+  if(!P) return null; P.forEach(p=>{ if(t.status.some(x=>x.name===n&&x.part===p.n)) return; t.status.push(Object.assign({name:n,turns,part:p.n},n==="Bleed"?{dmg:2}:{})); if(n==="Severed") t.hp[p.n]=0; }); statusHook(t,n); return n+" on "+(P.length?P.map(p=>p.n).join(", "):"no body part"); }
+function consApply(st,o,t,lt){ const fx=o.fx||"HP", up=(o.sign||"+")==="+", c=computeFor(t), s=(up?1:-1)*(o.x||1);
   if(fxFlag(t,"noConsume")) return "it does nothing ("+fxFlag(t,"noConsume").name+")";
   if(fx==="HP"){ const a=fl((c.totalHPmax||c.stats.HP)*0.2); return healPart(t,"Main Body",s*a); }
-  if(fx==="MM"){ const a=fl((c.stats.MM|0)*0.2); t.cur.mm=Math.max(0,Math.min(c.stats.MM,t.cur.mm+s*a)); return (up?"+":"−")+a+" Mana"; }
-  if(fx==="PP"){ t.cur.pp=Math.max(0,Math.min(c.ppMax,t.cur.pp+s*50)); return (up?"+":"−")+"50 PP"; }
-  if(fx==="status"){ const n=o.fxArg||"Bleed"; if(up){ if(!t.status.some(x=>x.name===n)) t.status.push({name:n,turns:(STATUS[n]||{}).turns??null}); return n+" inflicted"; } return dropStatus(t,[n]).length?n+" removed":"no "+n+" to remove"; }
+  if(fx==="MM"){ const a=fl((c.stats.MM|0)*0.2); t.cur.mm=Math.max(0,Math.min(c.stats.MM,t.cur.mm+s*a)); return (up?"+":"−")+Math.abs(s*a)+" Mana"; }
+  if(fx==="PP"){ t.cur.pp=Math.max(0,Math.min(c.ppMax,t.cur.pp+s*50)); return (up?"+":"−")+Math.abs(s*50)+" PP"; }
+  if(fx==="status"){ const n=o.fxArg||"Bleed"; if(up&&o.apo&&!immuneTo(t,n)){ const r=apoStatus(t,n); if(r) return r; } if(up){ if(!t.status.some(x=>x.name===n)) t.status.push({name:n,turns:(STATUS[n]||{}).turns??null}); return n+" inflicted"; } return dropStatus(t,[n]).length?n+" removed":"no "+n+" to remove"; }
   if(fx==="other") return "apply its effect from the rule text";
   const k=fx==="roll"?(o.fxArg||"ATT"):fx, turns=lt||consTier(o).turns; fxList(t).filter(x=>x.src==="Consumable").forEach(x=>x.turns=turns);
-  rollFx(t,"Consumable: "+(fx==="roll"?RNAME[k]:k)+" "+(up?"+":"−")+CONS_AMT[fx],{[k]:s*CONS_AMT[fx]},turns).src="Consumable"; return (fx==="roll"?RNAME[k]:k)+" "+(up?"+":"−")+CONS_AMT[fx]+" for "+turns+" turn"+(turns>1?"s":"")+" (every Lingering Consumable now lasts "+turns+")"; }
+  rollFx(t,"Consumable: "+(fx==="roll"?RNAME[k]:k)+" "+(up?"+":"−")+Math.abs(s*CONS_AMT[fx]),{[k]:s*CONS_AMT[fx]},turns).src="Consumable"; return (fx==="roll"?RNAME[k]:k)+" "+(up?"+":"−")+Math.abs(s*CONS_AMT[fx])+" for "+turns+" turn"+(turns>1?"s":"")+" (every Lingering Consumable now lasts "+turns+")"; }
 REG("Consumable Connoisseur",{
   proficiency: ["AP cost to eat or drink Consumables −1.","AP cost to eat or drink Consumables +1."],
   itemUI: (st,o,i)=>{ const fx=o.fx||"HP"; return `<label class="inline">Effect ${sel(`items.${i}.fx`,CONS_FX,fx,'style="width:auto"')}</label>${fx!=="other"?sel(`items.${i}.sign`,[["+",fx==="status"?"inflict":"+"],["-",fx==="status"?"remove":"−"]],o.sign||"+",'style="width:auto"'):""}${fx==="roll"?sel(`items.${i}.fxArg`,ROLLS.slice(0,9).map(r=>[r,RNAME[r]]),o.fxArg||"ATT",'style="width:auto"'):fx==="status"?sel(`items.${i}.fxArg`,Object.keys(STATUS),o.fxArg||"Bleed",'style="width:auto"'):""}<span class="muted">${usesOf(o,consTier(o).uses)} use(s) left</span>${targetPick(st,o,i,"Feed")}`; },

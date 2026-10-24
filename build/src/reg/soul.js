@@ -1,22 +1,41 @@
 // Apothecary: Vials holding a Concoction of up to N effects (the Consumable effects); counts by category for Enemies
 const APO_CAT={Lowly:0,Monstrous:1,Devil:2,Fiend:3,Lord:4};
 const apoN=(st,base,up)=>(st.id.type==="Enemy"?base+(APO_CAT[st.enemy.cat]|0):base)+(up|0);   // vials 3–7, combined effects 2–6, Lingering turns 1–5
-const APO_FX=()=>CONS_FX.filter(([k])=>k!=="other");
-// ======================= REGISTRY: Soul Characteristics =======================
-// One REG("Name", { … }) per entry, in alphabetical order. Slots and their arguments: see reg/core.js.
+// the Consumable effects plus Apothecary's own: immunity, a Sustained Spell, an Elemental, a Tainted Trait, a Characteristic (Lasting),
+// Milk (25 MJ: every effect of that Concoction ×2)
+const APO_FX=()=>CONS_FX.filter(([k])=>k!=="other").concat([["immune","Immunity to a Status Effect"],["spell","A Sustained Spell"],["elem","An Elemental"],["taint","A Tainted Trait"],["char","A Characteristic (Lasting)"],["milk","Milk (25 MJ: all ×2)"]]);
+// names for the effect's argument (a datalist)
+function apoArgList(){ const L=ROLLS.slice(0,9).map(r=>RNAME[r]).concat(Object.keys(STATUS),Object.keys(IMBUE),E.filter(e=>e.b==="BCTrait"&&e.s==="Tainted"||e.b==="Body").map(e=>e.n),E.filter(e=>e.b==="Magic"&&/Sustained Spell/.test(e.meta||"")).map(e=>e.n)); return `<datalist id="apoArgs">${[...new Set(L)].map(n=>`<option value="${esc(n)}">`).join("")}</datalist>`; }
+const apoEntry=n=>E.find(e=>e.n===n&&e.b!=="Item");
+// what an Apothecary effect does beyond the Consumable ones (t drinks; lt Lingering turns, lr Lasting rests)
+function apoApply(st,c,t,lt,lr){ const up=c.sign!=="-", n=c.fxArg||"";
+  if(c.fx==="immune"){ if(up){ addEffect(t,{name:"Concoction: immune to "+n,src:"Apothecary",immune:[n],turns:lt}); return "immune to "+n+" for "+lt+" turn"+(lt>1?"s":""); } const had=fxList(t).filter(e=>(e.immune||[]).includes(n)); had.forEach(e=>e.immune=e.immune.filter(x=>x!==n)); return had.length?"immunity to "+n+" removed":"no immunity to "+n+" to remove"; }
+  if(c.fx==="spell"){ if(up){ t.cur.freeMana=1; return "their next Spell ("+(n||"a Sustained Spell")+") is cast at once with no Mana"; } const e=fxList(t).find(x=>x.sus&&(!n||x.name===n)); if(!e) return "no Sustained Spell to disable"; fxEnd(t,e,"Concoction"); return e.name+" disabled"; }
+  if(c.fx==="elem"||c.fx==="taint"){ const e=apoEntry(n); if(!e) return "choose the "+(c.fx==="elem"?"Elemental":"Tainted Trait"); if(up){ if(hasName(t,e.n)) return tabName(t)+" already has "+e.n; t.traits.push({id:uid(),key:e.key,tier:0,tier2:0,v:0,k:{},c:{},on:true,copied:"Apothecary",free:true}); addEffect(t,{name:"Concoction: "+e.n,src:"Apothecary",turns:lt,flags:{apoTrait:e.key}}); return e.n+" for "+lt+" turn"+(lt>1?"s":""); }
+    const o=t.traits.find(x=>x.key===e.key&&x.on!==false); if(!o) return "no "+e.n+" to remove"; o.on=false; o.apoOff=1; addEffect(t,{name:"Concoction: no "+e.n,src:"Apothecary",turns:lt,flags:{apoRestore:e.key}}); return e.n+" removed for "+lt+" turn"+(lt>1?"s":""); }
+  if(c.fx==="char"){ const e=apoEntry(n); if(!e||e.b!=="Body") return "choose a Body Characteristic"; if(up){ if(hasName(t,e.n)) return tabName(t)+" already has "+e.n; const rep=e.s==="Main"?t.chars.find(x=>x.on!==false&&BYKEY[x.key]&&BYKEY[x.key].g===e.g&&BYKEY[x.key].s==="Main"):null; const id=uid();
+      if(rep){ rep.on=false; rep.apoOff=1; rep.apoBy=id; } t.chars.push({id,key:e.key,tier:0,tier2:0,v:0,k:{},c:{},on:true,copied:"Apothecary",apoRests:lr}); return e.n+(rep?" (replacing "+BYKEY[rep.key].n+")":"")+" until "+lr+" Rest"+(lr>1?"s":""); }
+    const o=t.chars.find(x=>x.key===e.key&&x.on!==false); if(!o) return "no "+e.n+" to remove"; o.on=false; o.apoOff=1; o.apoRests=lr; return e.n+" removed until "+lr+" Rest"+(lr>1?"s":""); }
+  return consApply(st,Object.assign({apo:1},c),t,lt); }
 REG("Apothecary",{
   order:20,
   trackers: [["vials","Vials (Apothecary)",["Apothecary"]]],
   rest(st,o){ const n=apoN(st,3,o.vialUp); if(trkGet(st,"vials")<n){ trk(st).vials=n; return "Apothecary: Vials refilled ("+n+")"; } },
+  // Lingering Elemental / Tainted Traits end with their effect; Lasting Characteristics count down by Rests (whoever drank them)
+  always: {turnStart(st){ st.traits=st.traits.filter(o=>!(o.copied==="Apothecary"&&!fxList(st).some(e=>e.flags&&e.flags.apoTrait===o.key))); st.traits.forEach(o=>{ if(o.apoOff&&!fxList(st).some(e=>e.flags&&e.flags.apoRestore===o.key)){ o.on=true; delete o.apoOff; } }); },
+    rest(st){ const out=[]; st.chars.slice().forEach(o=>{ if(o.apoRests==null) return; o.apoRests--; if(o.apoRests>0) return; delete o.apoRests; if(o.copied==="Apothecary"){ st.chars=st.chars.filter(x=>x!==o); st.chars.forEach(x=>{ if(x.apoBy===o.id){ x.on=true; delete x.apoOff; delete x.apoBy; } }); out.push(BYKEY[o.key].n+" (Concoction) wears off"); } else { o.on=true; delete o.apoOff; out.push(BYKEY[o.key].n+" returns"); } }); return out.length?"Apothecary: "+out.join(", "):""; }},
   ability: {cost:{AP:1},ok:()=>trkGet(ST,"vials")>0?"":"No Vials left (refill on a Rest)",
-  ui:()=>{ const o=recOf(ST,"Apothecary")||{}, n=apoN(ST,2,o.mixUp), args=[["","(roll / status)"]].concat(ROLLS.slice(0,9).map(r=>[r,RNAME[r]]),Object.keys(STATUS).map(x=>[x,x]));
-    let h=pickTab([ST].concat(nearOf(ST)),"who drinks");
-    for(let j=0;j<n;j++) h+=sel("",[["","— effect "+(j+1)+" —"]].concat(APO_FX()),j?"":"HP",`class="abil-in" data-in="f${j}" style="width:auto"`)+sel("",[["+","+ / inflict"],["-","− / remove"]],"+",`class="abil-in" data-in="s${j}" style="width:auto"`)+sel("",args,"",`class="abil-in" data-in="a${j}" style="width:auto"`);
+  ui:()=>{ const o=recOf(ST,"Apothecary")||{}, n=apoN(ST,2,o.mixUp), ix=ST.chars.indexOf(o);
+    let h=pickTab([ST].concat(nearOf(ST)),"who drinks")+apoArgList();
+    for(let j=0;j<n;j++) h+=sel("",[["","— effect "+(j+1)+" —"]].concat(APO_FX()),j?"":"HP",`class="abil-in" data-in="f${j}" style="width:auto"`)+sel("",[["+","+ / give"],["-","− / remove"]],"+",`class="abil-in" data-in="s${j}" style="width:auto"`)+`<input class="abil-in s" data-in="a${j}" list="apoArgs" placeholder="roll / status / name" style="width:130px">`;
+    // the level-up upgrades (one per Level): Vials, Effects per Concoction, Lingering turns, Lasting Rests
+    if(ix>=0&&ST.id.type!=="Enemy") h+=`<span class="tiny muted">Upgrades</span> Vials ${num(`chars.${ix}.vialUp`,o.vialUp|0,"s","min=0")} Effects ${num(`chars.${ix}.mixUp`,o.mixUp|0,"s","min=0")} Lingering ${num(`chars.${ix}.turnUp`,o.turnUp|0,"s","min=0")} Lasting ${num(`chars.${ix}.restUp`,o.restUp|0,"s","min=0")}`;
     return h; },
   use:i=>{ const t=tabOf(i.t)||ST, o=recOf(ST,"Apothecary")||{}; if(!isAlly(t,ST)&&t!==ST) note("Forcing it down an opponent's throat needs a Violate Roll (they may Struggle): roll it, then use this when it lands.");
-    const L=[]; for(let j=0;j<apoN(ST,2,o.mixUp);j++) if(i["f"+j]) L.push({fx:i["f"+j],sign:i["s"+j]||"+",fxArg:i["a"+j]||(i["f"+j]==="status"?"Bleed":"ATT")});
-    if(!L.length) return false; trkAdd(ST,"vials",-1); const lt=apoN(ST,1,o.turnUp);
-    return tabName(t)+" drinks a Concoction: "+L.map(c=>consApply(ST,c,t,lt)).join(" · ")+" ("+trkGet(ST,"vials")+" Vials left)"+tribute(t,ST); }}
+    const L=[]; for(let j=0;j<apoN(ST,2,o.mixUp);j++) if(i["f"+j]){ let a=i["a"+j]||""; const rk=ROLLS.find(r=>RNAME[r]===a); if(rk) a=rk; L.push({fx:i["f"+j],sign:i["s"+j]||"+",fxArg:a||(i["f"+j]==="status"?"Bleed":i["f"+j]==="roll"?"ATT":"")}); }
+    if(!L.length) return false; const milk=L.some(c=>c.fx==="milk"); if(milk&&trkGet(ST,"mj")<25){ note("Milk in a Concoction needs 25 MJ."); return false; } if(milk) mjSpend(ST,25);
+    trkAdd(ST,"vials",-1); const lt=apoN(ST,1,o.turnUp), lr=apoN(ST,1,o.restUp), x=milk?2:1;
+    return tabName(t)+" drinks a Concoction"+(milk?" (with Milk: ×2)":"")+": "+L.filter(c=>c.fx!=="milk").map(c=>apoApply(ST,Object.assign({x},c),t,lt,lr)).join(" · ")+" ("+trkGet(ST,"vials")+" Vials left)"+tribute(t,ST)+(milk?milkContact(t,ST,true):""); }}
 });
 // Apparition: no Body (data: Body Characteristics, Physical Traits, Mana, BPD, WC off); purely Physical actions (Attack, Grapple,
 // Lewd, Violate without an Elemental imbue) pass through them both ways until they are Made Physical (its toggle); the
