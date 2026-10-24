@@ -2702,7 +2702,8 @@ const sustainBreak=(st,why)=>auto("sustainBreak")&&(st.cur.sustain||[]).length?s
 
 // ---- start of the next turn (run from End Turn): upkeep, heals, Auto-Revive
 function fxTurnStart(st,notes){ const sC=st===ST?C:computeFor(st);
-  if(auto("sustainUpkeep")) for(const s of (st.cur.sustain||[]).slice()){ if(st.cur.mm>=s.cost){ st.cur.mm-=s.cost; notes.push(s.name+" sustained (−"+s.cost+" Mana)"); } else notes.push(sustainCancel(st,s.link,"not enough Mana")); }
+  // upkeep: a record can keep it up another way (Talisman User's Talismans)
+  if(auto("sustainUpkeep")) for(const s of (st.cur.sustain||[]).slice()){ const u=REG_N&&regFirst("upkeep",st,s); if(u){ notes.push(u); continue; } if(st.cur.mm>=s.cost){ st.cur.mm-=s.cost; notes.push(s.name+" sustained (−"+s.cost+" Mana)"); } else notes.push(sustainCancel(st,s.link,"not enough Mana")); }
   for(const e of fxList(st).filter(e=>e.upkeepAP)){ if(st.cur.ap>=e.upkeepAP){ st.cur.ap-=e.upkeepAP; notes.push(e.name+" kept up (−"+e.upkeepAP+" AP)"); } else { removeEffect(st,e.id); notes.push(e.name+" ended (no AP)"); } }
   if(!auto("fxTicks")) return;
   for(const e of fxList(st)){
@@ -3706,6 +3707,7 @@ Object.assign(RX,{
 //                  milkGuard    milkContact         source, ingested         truthy: the Milk doesn't touch them (Unsullied Body)
 //                  milk         milkContact         source, ingested         text: Milk from someone touched them (Info Seducer)
 //                  autoReact    autoReact           the incoming roll        {negate, txt, name}: a reaction that happens by itself as the roll arrives (Wall)
+//                  upkeep       sustained upkeep    the sustained entry      text: it kept the Spell up instead of Mana (Talisman User)
 //   item records:  itemHit(st, o, attacker, p) → {txt, done}: the item itself was aimed at (Hardening Glue, Pasties); done skips the OD damage
 //                  destroyed(st, o) → text: its OD reached 0 (Pressure Tank loses its Milk)
 //                  semenGuard   bcSemen (receiver)  hole, from               true = the semen slots get guarded = true
@@ -3797,7 +3799,7 @@ Object.assign(RX,{
 const REGS={}; let REG_N=0; const REG_ALWAYS={}, REG_AURA={}, REG_APPLIED={};
 const REG_BEFORE=new Set(["block","preRoll","sensPre","sync","clothHitBefore","effectIn"]);
 const REG_HOOKS=["mods","dice","caps","tierGate","tempMods","itemWeightX","noSacrifice","sync","block","preRoll","raw","damageX","afterRoll","rollAborted","apCost","manaCost","send","targeted","chain","targetPen","diceVs","diceAgainst","landed","struck","damaged","defended","missed","accepted","curseInflicted","effectIn","statusAdded","sensPre","sensPost","sensResult","ejac","semen","cum","clothHitBefore","clothHit","clothHitBy","itemEPD","peApplied","turnStart","battleStart","battleEnd","rest","moved","rollUI","rowUI","bcRowUI","immuneTest",
-  "hurt","defeat","bound","lewdHit","sensSkip","sensMid","sensPenalty","ejacMana","corrGainX","imbueAllow","rxBlock","elemSure","itemTargets","itemTargetHit","equipDeny","staysAirborne","milkStore","milkGuard","milk","autoReact","semenGuard","restBlock","ppChange","pp100","moveBlock","curseLimit","cursePlaced","resistCurse","curseControls",
+  "hurt","defeat","bound","lewdHit","sensSkip","sensMid","sensPenalty","ejacMana","corrGainX","imbueAllow","rxBlock","elemSure","itemTargets","itemTargetHit","equipDeny","staysAirborne","milkStore","milkGuard","milk","autoReact","upkeep","semenGuard","restBlock","ppChange","pp100","moveBlock","curseLimit","cursePlaced","resistCurse","curseControls",
   "afterHit","animaHit","trueOut","trueImmune","trueParts","trueTaken","trueDealt","sensSkipPost","orgasm","ejacRow","ejacGift","cumInto","lactResist","releaseBlock","releaseBlockBy",
   "resizeKeep","moveStop","companions","trapImmune","corrWatch","groupMods","actGate","targets","grantOut","grantIn","imbueMax","imbueCap","imbueCombo","physStatus","imbueCost","castCost","castBlock","castPaid",
   "coverMana","voiced","chargeCushion","chargeAttract","shadowFree","feedMilk","copyKeep","carryAP","techPart","trackerUI","rxButtons","moveCost",
@@ -5765,15 +5767,61 @@ function toxStruggle(id){ const e=fxList(ST).find(x=>x.id===id); if(!e) return; 
 const TAL_T=["Minor","Moderate","Major","Monumental","Magnificent"], TAL_BASE=[25,20,15,10,5], TAL_UP=[5,4,3,2,1], TAL_CAT={Lowly:1,Monstrous:2,Devil:3,Fiend:4,Lord:5};
 const talMax=(st,t)=>{ const j=TAL_T.indexOf(t); return st.id.type==="Enemy"?TAL_BASE[j]*(TAL_CAT[st.enemy.cat]||1):TAL_BASE[j]+TAL_UP[j]*Math.max(0,(st.lvl.level|0)-1); };
 const talNeed=st=>{ const ts=curTraitSpell(), tp=ts?tsType(ts):(st.roll.spType||"Single"); return {Single:1,AOE:2,Omni:4}[tp]||1; };
+// the Spell Tier the current cast uses (a Combat Spell, or a Trait Spell's tier)
+const talTier=st=>{ const t=st.roll.type||""; if(t.startsWith("SPELL:")) return t.slice(6); const ts=curTraitSpell(); return ts?tsTier(ts):"Minor"; };
+const TAL_STR=[20,40,60,80,100];
+// the Mana Cost of one Talisman of a tier (what doubling pays per Talisman)
+const talMana=tier=>pkCost(tier,"Single","Normal",0);
+// Chastity Talisman (trk chast: {str, loc, half}): True Damage it deals by Strength band; degradation by the challenging roll
+const CTAL_DMG=s=>2*Math.max(1,Math.min(10,Math.ceil(s/20))), CTAL_DEG=r=>4*Math.max(1,Math.min(5,Math.ceil(r/20)));
+const CTAL_ZONES={Genitalia:["P","CT","CK"],Nipples:["N"]};
+const ctalOf=st=>{ const c=trk(st).chast; return c&&c.str>0?c:null; };
+function ctalTrue(A,part,d){ if(!A) return ""; const c=computeFor(A), p=c.parts.some(x=>x.n===part)?part:"Main Body"; A.hp[p]=Math.max(0,c.hpOf(p)-d); return tabName(A)+"'s "+p+" −"+d+" True Damage"; }
 REG("Talisman User",{
   order:5,
   orders: {rest:5},
-  // Spells and Barriers need Talismans of that tier (2 for AOE, 4 for Omni); they don't cost Mana
-  castBlock(st,o,tier){ const n=talNeed(st); return trkGet(st,"tal_"+tier)>=n?"":"Needs "+n+" "+tier+" Talisman"+(n>1?"s":"")+" ("+(trkGet(st,"tal_"+tier)|0)+" left, refill on a Rest)"; },
-  castPaid(st,o,tier){ trkAdd(st,"tal_"+tier,-talNeed(st)); },
-  castCost(){ return 0; },
-  sync(st){ const T=trk(st); TAL_T.forEach(t=>{ if(T["tal_"+t]===undefined) T["tal_"+t]=talMax(st,t); }); },
-  rest(st){ let n=0; TAL_T.forEach(t=>{ const d=talMax(st,t)-(trkGet(st,"tal_"+t)|0); if(d>0){ trkAdd(st,"tal_"+t,d); n+=d; } }); return n?"Talisman User: "+n+" Talisman"+(n>1?"s":"")+" refilled":""; }
+  // Spells and Barriers need Talismans of that tier (2 for AOE, 4 for Omni; doubled for a longer Sustained Spell); they don't cost Mana
+  castBlock(st,o,tier){ const n=talNeed(st)*(st.roll.talExtend?2:1); return trkGet(st,"tal_"+tier)>=n?"":"Needs "+n+" "+tier+" Talisman"+(n>1?"s":"")+" ("+(trkGet(st,"tal_"+tier)|0)+" left, refill on a Rest)"; },
+  // paid: the Talismans go; a Sustained Spell just cast lasts 3 turns per Talisman set (6 when the Talismans or their Mana are doubled)
+  castPaid(st,o,tier){ const n=talNeed(st)*(st.roll.talExtend?2:1); trkAdd(st,"tal_"+tier,-n); const s=(st.cur.sustain||[]).slice().reverse().find(x=>x.tier===tier&&x.talLeft==null); if(s){ s.talN=talNeed(st); s.talLeft=3*(st.roll.talExtend?2:1)*(st.roll.talMana?2:1); s.talTurns=s.talLeft; } st.roll.talExtend=false; st.roll.talMana=false; },
+  // paying every Talisman's Mana Cost (roll.talMana): Combat Spell damage ×2, Sustained duration ×2
+  castCost(st){ return st.roll.talMana?talNeed(st)*(st.roll.talExtend?2:1)*talMana(talTier(st)):0; },
+  damageX(st){ if((st.roll.type||"").startsWith("SPELL:")&&st.roll.talMana) return {x:2,txt:"Talisman Mana paid: ×2"}; },
+  rollUI(st,o,rtype,ts){ if(!(rtype.startsWith("SPELL:")||ts)) return ""; return `<div class="shrink"><label>&nbsp;</label>${chk("roll.talMana",st.roll.talMana,"Pay the Talismans' Mana (damage / duration ×2)")}</div>`+(ts&&isSustained(ts)?`<div class="shrink"><label>&nbsp;</label>${chk("roll.talExtend",st.roll.talExtend,"Double the Talismans (+3 turns)")}</div>`:""); },
+  // a Sustained Spell runs on Talismans, not Mana: another set every 3 (6) turns, or it ends
+  upkeep(st,o,s){ if(s.talLeft==null) return; s.talLeft--; if(s.talLeft>0) return s.name+" sustained by Talisman ("+s.talLeft+" turn"+(s.talLeft>1?"s":"")+" left)"; const n=s.talN||1; if(trkGet(st,"tal_"+s.tier)<n) return sustainCancel(st,s.link,"no "+s.tier+" Talisman left"); trkAdd(st,"tal_"+s.tier,-n); s.talLeft=s.talTurns||3; return s.name+": "+n+" more "+s.tier+" Talisman"+(n>1?"s":"")+" used ("+s.talLeft+" turns)"; },
+  // Barriers only through Barrier Talismans
+  dice(st,o,D){ if(D.BAR){ D.BAR=0; D.disabled.add("BAR"); D.why.talisman="Talisman User: Barriers only through Barrier Talismans"; } },
+  sync(st){ const T=trk(st); TAL_T.forEach(t=>{ if(T["tal_"+t]===undefined) T["tal_"+t]=talMax(st,t); }); if(hasName(st,"Mana Barrier")&&!st.cur.talBar) st.cur.talBar={tier:"Minor",n:1,dbl:false}; },
+  rest(st){ let n=0; TAL_T.forEach(t=>{ const d=talMax(st,t)-(trkGet(st,"tal_"+t)|0); if(d>0){ trkAdd(st,"tal_"+t,d); n+=d; } }); return n?"Talisman User: "+n+" Talisman"+(n>1?"s":"")+" refilled":""; },
+  // Talismans can be aimed at (−50, 5 OD: a hit of 5 or more destroys one); the Chastity Talisman can be Grappled off
+  itemTargets(st){ const L=TAL_T.filter(t=>trkGet(st,"tal_"+t)>0).map(t=>({id:"tal:"+t,label:t+" Talisman ("+trkGet(st,"tal_"+t)+")",pen:-50,unique:true})); if(ctalOf(st)) L.push({id:"ctal",label:"Chastity Talisman ("+ctalOf(st).str+")",pen:0}); return L; },
+  itemTargetHit(st,o,p,A){ const id=(p.item||{}).id||"";
+    if(id.startsWith("tal:")){ const t=id.slice(4); if(p.type==="GRA") return "Grapple on a Talisman: no effect"; if((p.dmg|0)<5) return t+" Talisman holds ("+(p.dmg|0)+" < 5 OD)"; trkAdd(st,"tal_"+t,-1); return "a "+t+" Talisman is destroyed"; }
+    if(id!=="ctal") return; const c=ctalOf(st); if(!c) return "no Chastity Talisman"; if(p.type!=="GRA") return "the Chastity Talisman ignores anything but Lewd, Violate and Grapple";
+    if((p.total|0)>=c.str){ if(!c.half){ c.half=1; return "Chastity Talisman peeled halfway"+(c.loc==="Genitalia"?" (Clit / Cock exposed, the −40 gone)":""); } trk(st).chast=null; return "Chastity Talisman removed (destroyed)"; }
+    return "the Chastity Talisman holds: "+ctalTrue(A,p.using,2*CTAL_DMG(c.str)); },
+  // the Chastity Talisman: −40 Sensitivity where it covers (not once peeled halfway on the Genitalia)
+  mods(st){ const c=ctalOf(st); if(!c||c.half&&c.loc==="Genitalia") return; return (CTAL_ZONES[c.loc]||[]).map(z=>[SENKEY[z],-40,"Chastity Talisman"]); },
+  // Lewd and Violate at what it covers degrade it; a Violate never gets through while it stands: at or above its Strength it takes 1,
+  // below it the body part that tried takes True Damage
+  autoReact(st,o,p){ const c=ctalOf(st); if(!c||!(p.type==="LEW"||p.type==="VIO")||!(CTAL_ZONES[c.loc]||[]).includes(p.zone)) return; const deg=CTAL_DEG(p.total|0); c.str=Math.max(0,c.str-deg); let t="Chastity Talisman −"+deg+" Strength ("+c.str+" left)";
+    if(p.type==="LEW") { st.log.unshift({title:"Chastity Talisman",body:t,turn:st.cur.turn,t:Date.now()}); return; }
+    if((p.total|0)>=c.str+deg){ c.str=Math.max(0,c.str-1); t+=", and 1 more from the Violate"; } else t+=" · "+ctalTrue(tabOf(p.fromId),p.using,CTAL_DMG(c.str+deg));
+    return {negate:1,name:"Chastity Talisman",txt:"Violate stopped: "+t}; },
+  // Barrier Talismans (with Mana Barrier): a set of the chosen tier and number blocks a roll if their Strength reaches it;
+  // making a Chastity Talisman (with Chastity Barrier, at a Rest) from Spell Talismans; reapplying a half-peeled one (2 AP)
+  ability: {name:"Talismans",ui:()=>{ const B=ST.cur.talBar||{}, c=trk(ST).chast; return `<span class="tiny muted">Barrier set</span>`+sel("cur.talBar.tier",TAL_T,B.tier||"Minor")+num("cur.talBar.n",B.n||1,"s",'min="1"')+chk("cur.talBar.dbl",!!B.dbl,"Pay Mana (×2)")
+      +(hasName(ST,"Chastity Barrier")?`<span class="tiny muted">· Chastity Talisman${c?" "+c.str+(c.half?" (half off)":""):""}</span>`+sel("",TAL_T.map(t=>[t,t]),"Minor",'class="abil-in" data-in="k" style="width:auto"')+sel("",[["Genitalia","Genitalia"],["Nipples","Nipples"]],(c&&c.loc)||"Genitalia",'class="abil-in" data-in="r" style="width:auto"')+numIn("n",1):""); },
+    ok:()=>"",use:i=>{ const c=trk(ST).chast; if(c&&c.half&&ST.cur.inBattle){ if(auto("abilityCost")){ if(ST.cur.ap<2){ note("Reapplying needs 2 AP."); return false; } ST.cur.ap-=2; } c.half=0; return "Chastity Talisman carefully reapplied (2 AP)"; }
+      if(!hasName(ST,"Chastity Barrier")) return "Barrier Talisman set: "+((ST.cur.talBar||{}).n||1)+" × "+((ST.cur.talBar||{}).tier||"Minor");
+      if(ST.cur.inBattle){ note("A Chastity Talisman is made (or strengthened) during a Short or Long Rest."); return false; }
+      const t=i.k||"Minor", n=Math.max(1,+i.n||1); if(trkGet(ST,"tal_"+t)<n){ note("Not enough "+t+" Talismans."); return false; } trkAdd(ST,"tal_"+t,-n); const per=[2,4,6,8,10][TAL_T.indexOf(t)];
+      const C2=trk(ST).chast=c||{str:0,loc:i.r||"Genitalia",half:0}; C2.str=Math.min(200,C2.str+per*n); return "Chastity Talisman ("+C2.loc+"): Strength "+C2.str+" (−"+n+" "+t+")"; }},
+  reaction: {has:()=>hasName(ST,"Mana Barrier"),when:p=>OFFR.includes(p.type)||p.type==="SPELL",label:"Barrier Talismans",run:p=>{ const B=ST.cur.talBar||{}, t=B.tier||"Minor", n=Math.max(1,B.n|0||1);
+    if(trkGet(ST,"tal_"+t)<n) return {txt:"needs "+n+" "+t+" Talisman"+(n>1?"s":"")};
+    const mm=B.dbl?n*talMana(t):0; if(mm&&auto("spellMana")&&ST.cur.mm<mm) return {txt:"needs "+mm+" Mana to double"}; trkAdd(ST,"tal_"+t,-n); if(mm&&auto("spellMana")) ST.cur.mm-=mm;
+    const str=n*TAL_STR[TAL_T.indexOf(t)]*(B.dbl?2:1); return str>=(p.total|0)?{negate:1,txt:n+" "+t+" Barrier Talisman"+(n>1?"s":"")+": Strength "+str+" ≥ "+p.total+", blocked"}:{txt:n+" "+t+" Barrier Talisman"+(n>1?"s":"")+": Strength "+str+" < "+p.total+", not enough"}; }}
 });
 
 REG("Tarnished Heart",{

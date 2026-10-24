@@ -70,7 +70,8 @@ const sustainBreak=(st,why)=>auto("sustainBreak")&&(st.cur.sustain||[]).length?s
 
 // ---- start of the next turn (run from End Turn): upkeep, heals, Auto-Revive
 function fxTurnStart(st,notes){ const sC=st===ST?C:computeFor(st);
-  if(auto("sustainUpkeep")) for(const s of (st.cur.sustain||[]).slice()){ if(st.cur.mm>=s.cost){ st.cur.mm-=s.cost; notes.push(s.name+" sustained (−"+s.cost+" Mana)"); } else notes.push(sustainCancel(st,s.link,"not enough Mana")); }
+  // upkeep: a record can keep it up another way (Talisman User's Talismans)
+  if(auto("sustainUpkeep")) for(const s of (st.cur.sustain||[]).slice()){ const u=REG_N&&regFirst("upkeep",st,s); if(u){ notes.push(u); continue; } if(st.cur.mm>=s.cost){ st.cur.mm-=s.cost; notes.push(s.name+" sustained (−"+s.cost+" Mana)"); } else notes.push(sustainCancel(st,s.link,"not enough Mana")); }
   for(const e of fxList(st).filter(e=>e.upkeepAP)){ if(st.cur.ap>=e.upkeepAP){ st.cur.ap-=e.upkeepAP; notes.push(e.name+" kept up (−"+e.upkeepAP+" AP)"); } else { removeEffect(st,e.id); notes.push(e.name+" ended (no AP)"); } }
   if(!auto("fxTicks")) return;
   for(const e of fxList(st)){
