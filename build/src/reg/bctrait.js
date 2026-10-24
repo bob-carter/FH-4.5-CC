@@ -1,5 +1,7 @@
 REG("A Little Beastly",{
   order:50,
+  // Petting Addiction: Lewd against them +1 AP; Wild Side (1000+ PP): Violate against them +1 AP (with Animalistic)
+  aura: {apCost(owner,o,st,w){ if(st===owner||isAlly(st,owner)||!cOn(owner,"Animalistic")||!rollTargets().includes(owner)) return; const k=st.roll.type||""; if(k==="LEW"||k==="VIO"&&(owner.cur.pp|0)>=1000) return (w|0)+1; }},
   orders: {"always.turnStart":50.01},
   // Demonic: +2 Lewd / Violate per count
   always: {turnStart(st){ const o=st.traits.find(x=>BYKEY[x.key]&&BYKEY[x.key].n==="A Little Beastly"); st.temps=st.temps.filter(e=>e.name!=="A Little Beastly (Demonic)"); if(o&&boosted(st,"A Little Beastly")&&(o.v|0)) addEffect(st,{name:"A Little Beastly (Demonic)",src:"Demonic",mods:{LEW:2*o.v,VIO:2*o.v}}); }}
