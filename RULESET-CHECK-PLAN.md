@@ -12,7 +12,7 @@ Written 2026-10-23 at v0.4.19, for a new session.
 
 **Phase 4** done (v0.4.23, 2026-10-23): 249 T4 entries (15 had been checked earlier) plus Weightless, Shield Bearer, Energy Blast (casting modes), Levitation, Flight, Invigorate / Enfeeble: 255 rows, 166 ok, 59 fixed, 30 gap. 
 
-**Phase 5** done (v0.4.24, 2026-10-24): 219 T5 family entries plus Yin Yang / True Elemental Mastery: 151 ok, 55 fixed, 13 gap. Rules check review (v0.4.25): all checks compared with the rulebook, 80 / 80. Next: Phase 6 (6a pre-plan entries, 6b table audit, 6c shared mechanics).
+**Phase 5** done (v0.4.24, 2026-10-24): 219 T5 family entries plus Yin Yang / True Elemental Mastery: 151 ok, 55 fixed, 13 gap. Rules check review (v0.4.25): all checks compared with the rulebook, 80 / 80. **Phase 6** done (v0.4.26, 2026-10-24): 6a 22 verdicts re-checked, 6b table audit (Consumable table fixed), 6c Physical Status pipeline, Elemental / Special shake-off, Lactation spray and the receiver's Willing Ejaculation Mana loss added, with 6 new rules checks (86 / 86). Not covered by 6c: rests, the Sensitivity chart effects and item Elemental immunity got no new checks; still rule text: Broken Leg +1 AP to Evade, Horde per-Unit-Size modifiers, Mana Battery DN bonus, Butt Plug Violate penalty.
 
 **User decisions (2026-10-23):** one version per phase; easiest first (1 → 6); prompt only where a choice changes what happens mechanically (body-part targets, which roll gets halved, Petrified), pure GM / narrative calls stay rule text; readings that need the rules author go in `RULES-FOR-CLARIFICATION.md` (also when the user rules on them).
 
@@ -101,7 +101,7 @@ Added at v0.4.25, after the rules check review (Lock On and Quick Strike had bee
 - **6b, table audit:** every number an entry takes from a rulebook table (option labels, tier data, lookup constants in the records) is compared with the table in `build/raw/*.layout.txt`, column by column, since the extracted tables are scrambled. Start with the multi-column tables (weight / uses / turns, tier / dice / damage, category rows).
 - **6c, shared mechanics:**
 
-Extend `build/test/rules.js`, which has 80 checks so far (all reviewed against the rulebook at v0.4.25), with the Base Mechanics that entries point to:
+Extend `build/test/rules.js`, which had 80 checks at the start (86 after 6c) (all reviewed against the rulebook at v0.4.25), with the Base Mechanics that entries point to:
 - the Status Effect table (`STATUS` in engine.js vs BaseMechanics pages 77–81: Frigid / Chilled per-part choices, Dazzled's d5 rolls, Petrified, Mindbreak's falling threshold, Mana Burn);
 - the once-per-turn Resistance against Elemental Status Effects;
 - Physical Status Effects (Silk Hiding Steel), and the rule that imbued attacks can't trigger them;
