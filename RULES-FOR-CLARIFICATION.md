@@ -39,6 +39,11 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Stealth (Physical · Deception) | "All Opponents will be forced to Roll with a 10 Sided Dice for All Offensive Rolls and Evasion against them. This lasts until they are hit or they make an Offensive Roll." | Does the Offensive Roll that ends Stealth get the d10 Evasion? | Yes, as with Invisibility. |
 | Minion Recruitment (Soul · Koinos Kosmos) | "HP ÷ 20 = Minion Multiplier For Either HP Or MM / Mana ÷ 100 = …" | Is the multiplier the quotient itself (40 HP → ×2) or added to ×1 (40 HP → ×3)? | Added to ×1: 1 + HP ÷ 20 (rounded down). |
 | Energy Blast (Soul · Idios Kosmos) | Charge: "Add the Damage of their Energy Blast to the Next Attack they or an Ally make … Up to a Max of Three Charges" | Do several held Charges all go into one Attack? | Yes: the next Attack uses every held Charge. Polemokinesis Charge works the same. |
+| Slave (Lewd Curse) | "The Amount of True Damage inflicted is Determined by the Curse Strength of Slave." | How much: the Strength itself, or a fraction? | Strength ÷ 5 (rounded down) to the Head and to the Main Body. |
+| Chaste Blessings (shared rules) | "Blessing Strength will be Restored to its Original Amount upon a Successful Short Rest or Long Rest." / Blissful Soul: "Lost Blessing Strength can be Restored with a Successful Short Rest … about Half" | Does a Short Rest restore lowered Blessing Strength by itself? | No: a Long Rest restores it fully, a Short Rest only with Blissful Soul (half). |
+| Ascension (Chaste Blessing) | Thresholds "Earth Bound (≤600 PP)", "Downward (≤1000 PP)" after "≤49 … ≤599" | Are these "600 or more" and "1000 or more"? | Yes: Earth Bound from 600 PP, Downward (−20 per failed Resistance) from 1000 PP. |
+| Gemstone Host (Body) | "The Higher their PP, the Greater the Bonus to Direct Damage for EPD and SP." | Is "SP" Spell Damage here, or Style Points? | Read as an EPD bonus only (the table's "Damage Bonus"); SP isn't changed. |
+| Metallic Frame (Body) | "Negate Damage inflicted on it by Attacks … the Size of the Dice is the Equivalent of the Potential Damage of the Attack." | Physical Attacks only, or Combat Spells too? | Attack Rolls only; rolled automatically as d(damage). |
 
 ## Settled (user rulings)
 

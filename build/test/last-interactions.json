@@ -1,1 +1,1 @@
-{"damage chain":{"steps":5,"diff":["hits log","cocoon on state log","defended state log","turn state log"],"errs":[]}}
+{"boosts":{"steps":7,"diff":["rolls state log","chained and moved state","turns state","battle end state"],"errs":[]}}

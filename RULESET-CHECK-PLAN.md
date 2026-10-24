@@ -10,7 +10,9 @@ Written 2026-10-23 at v0.4.19, for a new session.
 
 **Phase 3** done (v0.4.22, 2026-10-23): 134 entries: 102 ok, 16 fixed, 16 gap.
 
-**Phase 4** done (v0.4.23, 2026-10-23): 249 T4 entries (15 had been checked earlier) plus Weightless, Shield Bearer, Energy Blast (casting modes), Levitation, Flight, Invigorate / Enfeeble: 255 rows, 166 ok, 59 fixed, 30 gap. Next: Phase 5 (T5 families).
+**Phase 4** done (v0.4.23, 2026-10-23): 249 T4 entries (15 had been checked earlier) plus Weightless, Shield Bearer, Energy Blast (casting modes), Levitation, Flight, Invigorate / Enfeeble: 255 rows, 166 ok, 59 fixed, 30 gap. 
+
+**Phase 5** done (v0.4.24, 2026-10-24): 219 T5 family entries plus Yin Yang / True Elemental Mastery: 151 ok, 55 fixed, 13 gap. Next: Phase 6 (shared mechanics).
 
 **User decisions (2026-10-23):** one version per phase; easiest first (1 → 6); prompt only where a choice changes what happens mechanically (body-part targets, which roll gets halved, Petrified), pure GM / narrative calls stay rule text; readings that need the rules author go in `RULES-FOR-CLARIFICATION.md` (also when the user rules on them).
 
@@ -88,7 +90,7 @@ Each phase ends with the full check and, if the user wants, a version bump (see 
   - its duration and cooldown;
   - the opponent's view (incoming card, reactions).
 
-### Phase 5: T5 families (223)
+### Phase 5: T5 families (223) — done, v0.4.24 (219 in the list at the time)
 - **Families by size:** Lewd Curse (25), Non-Human (12), Chaste Blessing (12), Koinos Kosmos (10), Item Utility (9), Manakinesis (8), Blessing Traits (8), Personality (7), Idios Kosmos (6), Sanitization (6), Curse Traits (6), Voice / Pussy / Gyrokinesis / Acoustikinesis (5 each), then the small ones.
 - **Per family:** read the family's whole rule section in `build/raw` first: shared rules, Specialties, combinations, "requires", "incompatible". Then check each member and their interactions.
 - **Already done:** Magnokinesis, Wall with the Mana Barrier Specialties (Wall side only), the 14 Elementals. Still to do: the Mana Barrier Specialties on Mana Barrier itself, and Tri Elemental Mastery / Arc-en-Ciel (combination immunity rules).
