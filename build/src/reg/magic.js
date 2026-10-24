@@ -540,6 +540,9 @@ REG("Item Charge",{
     use:i=>{ const [tid,iid]=(i.k||"").split("|"); const t=tabOf(tid); const o=t&&t.items.find(x=>x.id===iid); if(!o) return false; const sign=i.n||"+"; const tgt=(ENC.charges||[]).map(c=>tabOf(c.t)).find(x=>x&&charged(x).sign!==sign); if(tgt&&tgt!==t){ t.items=t.items.filter(x=>x!==o); o.eq=false; o.stuck=1; tgt.items.push(o); return itemName(o)+" flies to "+tabName(tgt)+" and sticks (can't be equipped)"; } o.eq=false; o.dropped=true; return itemName(o)+" repelled and dropped"; }}
 });
 REG("Item Flux",{
+  order:20,
+  // the caster Defeated: every weight change they made reverts
+  always: {defeat(st){ const id=TAB_ID(st); TABS.forEach(t=>(t.items||[]).forEach(o=>{ if(o.mods) o.mods=o.mods.filter(m=>!(m&&m.n==="Item Flux"&&m.by===id)); })); }},
   spell: (t,tier)=>{ const {o}=pickItem(); if(!o) return "choose the item under the Spell"; const n=[1,2,4,8,16][tierN(tier)]*(ST.roll.itemOpt==="-"?-1:1); const m=(o.mods||[]).find(x=>x&&x.n==="Item Flux"); if(m) m.delta+=n; else addMod(o,{n:"Item Flux",delta:n,spell:1,by:TAB_ID(ST)}); return itemName(o)+" weight "+sgn(n); }
 });
 REG("Item Reconstruction",{
@@ -748,9 +751,16 @@ REG("Pasteurization",{
 REG("Perfect Fit",{
   spell: ()=>{ const {o}=pickItem(); if(!o) return "choose the item"; const s=ST.roll.itemOpt||"Enlarged"; o.mods=(o.mods||[]).filter(x=>!(x&&x.n==="Size Matters")); if(s!=="Normal") o.mods.push({n:"Size Matters",size:s,spell:1}); return itemName(o)+": "+s; }
 });
+const PA_PARTS=["Chest","Stomach","Genitalia","Ass","Head","L Upper Arm","R Upper Arm","L Upper Leg","R Upper Leg"];
 REG("Phantom Armor",{
+  order:20,
+  // several pieces in one cast (roll.paN, on the parts in order from roll.paPart), each costing the Spell's Mana
+  rollUI(st,o,rtype,ts){ if(!ts||ts.name!=="Phantom Armor") return ""; return `<div class="shrink"><label>Pieces</label>${num("roll.paN",st.roll.paN||1,"s","min=1 max=9")}</div><div><label>Starting at</label>${sel("roll.paPart",PA_PARTS,st.roll.paPart||"Chest")}</div>`; },
+  castCost(st,o,c){ const ts=curTraitSpell(); return ts&&ts.name==="Phantom Armor"?c*Math.max(1,st.roll.paN|0||1):c; },
   // CD 16 / 24 / 32 / 40 / 48 by tier (×2 with Prodigious Spellslinger); Damage Negation dice = CD ÷ 4
-  spell: (t,tier)=>{ const cd=[16,24,32,40,48][tierIx(tier)]*(hasName(ST,"Prodigious Spellslinger")?2:1); t.clothes.push({id:uid(),name:"Phantom Armor",layer:"Armor",style:"",w:0,parts:{Chest:{cd,max:cd}},eq:true,mods:[]}); return tabName(t)+" gains a Phantom Armor piece (Chest, "+cd+" CD, d"+fl(cd/4)+" Damage Negation)"; }
+  spell: (t,tier)=>{ const cd=[16,24,32,40,48][tierIx(tier)]*(hasName(ST,"Prodigious Spellslinger")?2:1), n=Math.max(1,Math.min(9,ST.roll.paN|0||1)), i0=Math.max(0,PA_PARTS.indexOf(ST.roll.paPart||"Chest")), P=[];
+    for(let k=0;k<n;k++){ const part=PA_PARTS[(i0+k)%PA_PARTS.length]; P.push(part); t.clothes.push({id:uid(),name:"Phantom Armor ("+part+")",layer:"Armor",style:"",w:0,parts:{[part]:{cd,max:cd}},eq:true,mods:[]}); }
+    return tabName(t)+" gains "+n+" Phantom Armor piece"+(n>1?"s":"")+" ("+P.join(", ")+"; "+cd+" CD each, d"+fl(cd/4)+" Damage Negation)"; }
 });
 REG("Phantom Pain",{
   order:5,

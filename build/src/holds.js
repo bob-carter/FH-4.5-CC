@@ -12,7 +12,7 @@ function holdsOf(st){ const id=TAB_ID(st), out={pen:[],bind:[]};
     for(const l in (t.boundBy||{})) if(t.boundBy[l]&&t.boundBy[l].by===id&&t.bound[l]) out.bind.push({t,limb:l}); });
   return out; }
 // Ejaculation chance added by the holes they're penetrating (rule ejacHole on the penetrated: Thicker Than Oatmeal, Beast Tongue)
-function ejacHoleNote(st){ const L=holdsOf(st).pen.map(x=>{ const r=regRule(x.t,"ejacHole"); return r&&r.hole===x.hole&&x.stage>=r.stage?"+"+r.pct+"% ("+r.why+")":""; }).filter(Boolean); return L.length?" "+L.join(", "):""; }
+function ejacHoleNote(st){ const L=holdsOf(st).pen.flatMap(x=>{ const r=regRule(x.t,"ejacHole"), s=x.t.cur.assShock; return [r&&r.hole===x.hole&&x.stage>=r.stage?"+"+r.pct+"% ("+r.why+")":"", s&&x.hole==="Ass"&&x.t.cur.turn<=s.turn+1?"+"+s.pct+"% (Shock Collar)":""]; }).filter(Boolean); return L.length?" "+L.join(", "):""; }
 const holdsAny=st=>{ const h=holdsOf(st); return h.pen.length+h.bind.length>0; };
 function cockPenetrating(st){ return holdsOf(st).pen.filter(x=>!/Tentacle|Arm|Hand|Tongue|Tail/i.test(x.with||"Cock")); }
 function endPen(t,h,why){ if(!t||!(h in t.pen)) return; t.pen[h]=0; if(t.penBy) delete t.penBy[h]; t.log.unshift({title:"Penetration ended",body:h+(why?": "+why:""),turn:t.cur.turn,t:Date.now()}); }

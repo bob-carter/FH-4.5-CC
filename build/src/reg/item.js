@@ -122,10 +122,12 @@ const SHOCK=[["Arms","NE"],["Legs","NE"],["Breast","B"],["Nipples","N"],["Ass","
 function shockOnce(T){ const g=T.id.genitals, pussy=g!=="Cock", cock=g==="Cock"||g==="Both", parts=computeFor(T).parts.map(p=>p.n);
   const L=SHOCK.filter(([n])=>n==="Arms"?parts.some(p=>/Arm/.test(p)):n==="Legs"?parts.some(p=>/Leg/.test(p)):n==="Pussy"||n==="Clit"?pussy:n==="Cock"?cock:true);
   const [n,z]=L[rnd(L.length)-1], pw=rnd(3), P=["Low","Mid","High"][pw-1]; let t=n+" ("+P+" Power)";
+  // Fulgur: immune → nothing; resistant (Wooly, Fulgur Resistance) → only High Power; Absorption → a positive modifier instead
+  const et=REG_N?regFirst("elemTaken",T,"Fulgur"):null; if(immuneTo(T,"Fulgur")||et&&et.x===0) return t+": immune to Fulgur, no effect"; if(et&&et.absorb){ rollFx(T,"Shock Collar (absorbed)",{OFF:[2,4,8][pw-1]},1); return t+": absorbed, +"+[2,4,8][pw-1]+" Offensive next turn"; } if(et&&et.x<1&&pw<3) return t+": resisted (only High Power affects them)";
   if(n==="Arms"||n==="Legs") rollFx(T,"Shock Collar: Numbed "+n,{[n==="Arms"?"ATT":"EVA"]:-5*pw},2);
   else if(["Breast","Pussy","Cock"].includes(n)){ const d=rnd(25*pw); T.cur.mm=Math.max(0,T.cur.mm-d); t+=", −"+d+" Mana"; }
   else if(n==="Nipples"||n==="Clit") rollFx(T,"Shock Collar: "+(n==="Clit"?"Aching":"Extra Tingly"),{["SEN_"+z]:5+5*pw},1);
-  else t+=", Ejaculation threshold lowered "+20*pw+"% next turn (apply by hand)";
+  else { T.cur.assShock={pct:20*pw,turn:T.cur.turn}; t+=", Ejaculation threshold lowered "+20*pw+"% for whoever penetrates their Ass next turn"; }
   return t+" · "+sensAs(T,z,-10,"Shock Collar"); }
 REG("Shock Collar Remote",{
   use: {cost:{AP:1},run(st){ const L=TABS.filter(T=>T!==st&&(T.peApplied||[]).some(r=>BYKEY[r.key]&&BYKEY[r.key].n==="Shock Collar"&&!r.dis&&(!r.by||r.by===TAB_ID(st))));
@@ -325,11 +327,30 @@ REG("Pills & Injectables",{
 
 // ---- Medical supplies (10 = 1 Weight). Dressings are worn; cleansers and treatments are used up.
 const MED={w:0.1};
+// Suction Cups: attached (2 AP, Nipples Exposed) they collect the Milk Lactation releases; a Grapple aimed at them detaches them and
+// forces a Nipple Sensitivity Roll
+const STORE_MAX=[4,8,16,32];
+REG("Extra Storage",{
+  order:5,
+  itemUI: (st,o,i)=>{ const L=st.items.filter(x=>x!==o&&!x.stored&&!x.dropped&&BYKEY[x.key]&&BYKEY[x.key].n!=="Extra Storage"); const inside=st.items.filter(x=>x.stored===o.id);
+    return `<span class="tiny muted">${inside.length?"holds "+inside.map(itemName).join(", "):"empty"} · max ${STORE_MAX[o.tier|0]} W</span>`+(L.length?sel(`items.${i}.put`,[["","— put in —"]].concat(L.map(x=>[x.id,itemName(x)])),o.put||"",'style="width:auto"'):""); },
+  use: {cost:{AP:1},run(st,o){ const x=st.items.find(y=>y.id===o.put); if(!x){ note("Pick the item to put in."); return false; } const w=st.items.filter(y=>y.stored===o.id).reduce((a,y)=>a+(itemProps(BYKEY[y.key],y).w||0)*(y.qty||1),0)+(itemProps(BYKEY[x.key],x).w||0)*(x.qty||1);
+    if(w>STORE_MAX[o.tier|0]){ note("Too heavy: "+w+" > "+STORE_MAX[o.tier|0]+" W."); return false; } x.stored=o.id; x.eq=false; o.put=""; return itemName(x)+" put in (contents "+w+" W, the "+itemName(o)+" weighs "+fl(w/2)+")"; }},
+  sync(st,o){ o.wPlus=fl(st.items.filter(y=>y.stored===o.id).reduce((a,y)=>a+(itemProps(BYKEY[y.key],y).w||0)*(y.qty||1),0)/2); },
+  destroyed(st,o){ const L=st.items.filter(y=>y.stored===o.id); L.forEach(y=>{ delete y.stored; y.dropped=true; }); return L.length?L.map(itemName).join(", ")+" spill out (dropped)":""; }
+});
+REG("Suction Cups",{
+  order:5,
+  itemUI: (st,o,i)=>`<span class="tiny muted">${o.attached?"attached":"detached"}</span>`,
+  use: {cost:{AP:2},run(st,o){ if(o.attached){ o.attached=0; return "Suction Cups detached"; } if(zoneCovered(st,"N")) { note("The Nipples must be Exposed."); return false; } o.attached=1; return "Suction Cups attached: Milk is collected"; }},
+  milkStore(st,o,n,src){ if(!o.attached||!itemActive(o)) return; mjGain(st,n,src); return n+" MJ through the Suction Cups"; },
+  itemHit(T,o,A,p){ if(p.type!=="GRA"||!o.attached) return; o.attached=0; const pS=ST, pC=C; ST=T; C=compute(T); const s=sensAs(T,"N",0,"Suction Cups pulled off"); ST=pS; C=pC; return {done:1,txt:"Suction Cups detached · "+s}; }
+});
 REG("Adhesive Bandages",{
   order:5,
   item: MED,
-  // worn: Bleed of 10 or less on that body part is negated (the Bleed status ends; it can be inflicted again)
-  equip(st,o){ return dropStatus(st,["Bleed"]).length?"Bleed negated":""; }
+  // worn on a body part: its Bleed is negated if it does 10 or less (it can be inflicted again)
+  equip(st,o){ const b=st.status.find(s=>s.name==="Bleed"&&(!o.slot||!s.part||s.part===o.slot)); if(!b) return ""; if((b.dmg|0)>10) return "Bleed too heavy ("+b.dmg+" > 10): not negated"; st.status=st.status.filter(s=>s!==b); return "Bleed"+(b.part?" on "+b.part:"")+" negated"; }
 });
 REG("Adhesive Surgical Tape",{ item:MED, note:"Worn: Compression Wrap and Rolled Gauze last through Short Rests (their records check for it); protecting dressings from being removed or targeted is rule text." });
 REG("Compression Wrap",{
@@ -351,7 +372,7 @@ REG("Rolled Gauze",{
 });
 REG("Povidone-Iodine Wipe",{
   item: MED,
-  use: {cost:{AP:1},consume:1,run(st,o){ const t=useTarget(st,o); return t.status.some(s=>s.name==="Bleed")?"Bleed damage on "+tabName(t)+" reduced to 2 (set it on the bleeding part)":"no Bleed to clean"; }},
+  use: {cost:{AP:1},consume:1,run(st,o){ const t=useTarget(st,o); const b=t.status.filter(s=>s.name==="Bleed").sort((x,y)=>(y.dmg|0)-(x.dmg|0))[0]; if(!b) return "no Bleed to clean"; b.dmg=Math.min(b.dmg|0||2,2); return tabName(t)+"'s Bleed"+(b.part?" on "+b.part:"")+" reduced to 2 damage"; }},
   itemUI: (st,o,i)=>targetPick(st,o,i)
 });
 REG("Saline Solution Spray",{

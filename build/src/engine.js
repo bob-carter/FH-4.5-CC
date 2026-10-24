@@ -168,6 +168,7 @@ function itemProps(e,o){ // weight, od, slot from meta or tier
   const wear=!held&&!ins;
   w=modWeight(o,w,false); od=modOD(o,od);
   if(o&&o.vanish) w=0;   // materialized: Feathery
+  if(o&&o.wPlus) w+=o.wPlus;   // what it carries inside (Extra Storage)
   return {w,od,dn,held,ins,wear};
 }
 
