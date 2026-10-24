@@ -12,7 +12,7 @@ Written 2026-10-23 at v0.4.19, for a new session.
 
 **Phase 4** done (v0.4.23, 2026-10-23): 249 T4 entries (15 had been checked earlier) plus Weightless, Shield Bearer, Energy Blast (casting modes), Levitation, Flight, Invigorate / Enfeeble: 255 rows, 166 ok, 59 fixed, 30 gap. 
 
-**Phase 5** done (v0.4.24, 2026-10-24): 219 T5 family entries plus Yin Yang / True Elemental Mastery: 151 ok, 55 fixed, 13 gap. Next: Phase 6 (shared mechanics).
+**Phase 5** done (v0.4.24, 2026-10-24): 219 T5 family entries plus Yin Yang / True Elemental Mastery: 151 ok, 55 fixed, 13 gap. Rules check review (v0.4.25): all checks compared with the rulebook, 80 / 80. Next: Phase 6 (6a pre-plan entries, 6b table audit, 6c shared mechanics).
 
 **User decisions (2026-10-23):** one version per phase; easiest first (1 → 6); prompt only where a choice changes what happens mechanically (body-part targets, which roll gets halved, Petrified), pure GM / narrative calls stay rule text; readings that need the rules author go in `RULES-FOR-CLARIFICATION.md` (also when the user rules on them).
 
@@ -35,7 +35,7 @@ Written 2026-10-23 at v0.4.19, for a new session.
   - **gap:** left as rule text; say what is missing.
   - **ruling:** waiting for the user.
   
-  It is seeded with the 24 entries checked in v0.4.19 and v0.4.9.
+  It was seeded with the 24 entries checked in v0.4.19 and v0.4.9; those get a fresh check in Phase 6a (Lock On and Quick Strike done in v0.4.25).
 - Full rule text is in `build/raw/*.clean.txt`. Use it when an entry's `x` text is cut short or a mechanic is defined elsewhere, such as Status Effects in BaseMechanics.
 
 ## 2. Tiers (how easy an entry is to check)
@@ -96,6 +96,11 @@ Each phase ends with the full check and, if the user wants, a version bump (see 
 - **Already done:** Magnokinesis, Wall with the Mana Barrier Specialties (Wall side only), the 14 Elementals. Still to do: the Mana Barrier Specialties on Mana Barrier itself, and Tri Elemental Mastery / Arc-en-Ciel (combination immunity rules).
 
 ### Phase 6: shared mechanics that entries rely on
+Added at v0.4.25, after the rules check review (Lock On and Quick Strike had been carried in from v0.4.9 unchecked; the Consumable table had been read one column off):
+- **6a, entries checked before this plan:** the 22 verdicts carried in from v0.4.19 (Polarity Charge, Crash, Cushion, Scatter, Item Charge, Environment Charge; Wall, Reinforced Protection; the 14 Elementals) are read against their rule text like any other entry. New verdicts replace the seeded ones. Lock On and Quick Strike were redone in v0.4.25.
+- **6b, table audit:** every number an entry takes from a rulebook table (option labels, tier data, lookup constants in the records) is compared with the table in `build/raw/*.layout.txt`, column by column, since the extracted tables are scrambled. Start with the multi-column tables (weight / uses / turns, tier / dice / damage, category rows).
+- **6c, shared mechanics:**
+
 Extend `build/test/rules.js`, which has 80 checks so far (all reviewed against the rulebook at v0.4.25), with the Base Mechanics that entries point to:
 - the Status Effect table (`STATUS` in engine.js vs BaseMechanics pages 77–81: Frigid / Chilled per-part choices, Dazzled's d5 rolls, Petrified, Mindbreak's falling threshold, Mana Burn);
 - the once-per-turn Resistance against Elemental Status Effects;
