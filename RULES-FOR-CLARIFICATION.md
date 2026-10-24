@@ -60,6 +60,9 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Silicone Butt Plug (Item) | "When Inserting or Pulling Out, the Bigger the Plug, the Bigger the … Penalty to Violate." | Whose Violate gets the penalty, and when: the roll that inserts it, or Violates against the Ass while it is in? | Left as rule text until read. |
 | Enemy Hordes (Base Mechanics p.92–94) | "Whether Outnumber or Surrounded is used is Determined by the Member Number of the Enemy Hoard compared to the Player Characters." | Does a Horde count as its members everywhere group dynamics are worked out? | Yes: a Horde counts as its member number for Outnumber / Threatened / Surrounded; its own Harmonized / Outnumber bonus and the Surrounded penalty it gives are its Unit Size (+n / −n). |
 | Soothing Aura (Magic) | "All Near Undead Characters will be forced to make a Resistance or Struggle Roll Equal or Above 50" | The Undead character picks the roll; the sheet rolls automatically at the start of their turn | It rolls whichever of the two has the larger die (Resistance on a tie). |
+| Unique Items (Item Proficiency) | Base Mechanics: "Unique: Any Item gained from a Characteristic or Trait." | Which items in a character's inventory are Unique? | Items an entry gave them (giveItem) and the Gemstone; items bought at creation are not. |
+| Talisman User (Soul) | "Only Equipped Talismans can be Targeted." / "Multiple Talismans can be Equipped to the Same Limb." | The sheet keeps a count per tier, not which Talismans are equipped | Every Talisman held counts as equipped (each tier can be aimed at, −50). |
+| Chastity Talisman (Talisman User) | The True Damage and Degradation tables (bands of 20) | The PDF columns are shifted | True Damage 2 per 20 Strength (1–20: 2 … 181–200: 20); Degradation −4 per 20 of the roll (1–20: −4 … 81+: −20). |
 
 ## Settled (user rulings)
 

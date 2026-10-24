@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.4.28",
+  "version": "0.4.29",
   "changelog": [
+    {
+      "v": "0.4.29",
+      "date": "2026-10-24",
+      "notes": [
+        "Ruleset check phase 8a: Item Proficiency (every category), Talisman User (Barrier / Chastity Talismans, targeting, Mana doubling, Talisman upkeep), Apothecary (Milk, immunity, Spells, Elementals / Tainted, Lasting Characteristics, consumed Status variants, upgrades)"
+      ]
+    },
     {
       "v": "0.4.28",
       "date": "2026-10-24",

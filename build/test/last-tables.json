@@ -1,1 +1,1 @@
-{"n":436,"rows":[["ABIL","Jump!","differs"],["ABIL","Pasteurization","differs"],["ABIL","Wall","differs"],["FX_DEFS","Slow Heal","differs"],["FX_DEFS","Flight","differs"],["FX_DEFS","Levitation","differs"],["RX","Wall","differs"],["RX","Shield Bearer","differs"],["IMBUE","Incendium: Pure","differs"],["IMBUE","Fulgur: Corrupted","differs"]]}
+{"n":436,"rows":[["ABIL","","key order differs"],["ABIL","Apothecary","differs"],["ABIL","Talisman User","added"],["RX","","key order differs"],["RX","Talisman User","added"]]}

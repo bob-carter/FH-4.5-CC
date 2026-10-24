@@ -142,7 +142,7 @@ function useItem(i){ const o=ST.items[i], e=o&&BYKEY[o.key], R=e&&REGS[e.n]; if(
   if(auto("abilityCost")){ if((c.AP|0)>ST.cur.ap){ note(e.n+" needs "+c.AP+" AP."); return; } if((c.MM|0)>ST.cur.mm){ note(e.n+" needs "+c.MM+" Mana."); return; } }
   if(e.s==="Ordinary"&&ip.bad.has("Ordinary")&&!o.manual){ const r=rnd(2); if(r===2){ if(auto("abilityCost")&&c.AP) ST.cur.ap-=c.AP; const mx=itemProps(e,o).od; if(mx!=null){ o.od=0; o.broken=1; } o.eq=false; log(itemName(o),"Skill issue: d2 = 2, a spectacular failure"+(mx!=null?" (ID 0)":"")); commit(); return; } }
   const res=o.manual?"used (by hand: apply its effect from the rule text)":regSafe(R,"use",()=>U.run?U.run(ST,o,i):"used"); if(res===false) return;
-  o.usedTurn=ST.cur.turn; let ipx=""; if(e.s==="Ordinary"&&ip.pro.has("Ordinary")){ ST.cur.sp=Math.min(C.stats.SP,(ST.cur.sp|0)+2); ipx=" · Ordinary proficiency: +2 SP"; }
+  if(e.s==="Something") o.usedTurn=ST.cur.turn; let ipx=""; if(e.s==="Ordinary"&&ip.pro.has("Ordinary")){ ST.cur.sp=Math.min(C.stats.SP,(ST.cur.sp|0)+2); ipx=" · Ordinary proficiency: +2 SP"; }
   if(auto("abilityCost")){ if(c.AP) ST.cur.ap-=c.AP; if(c.MM) ST.cur.mm-=c.MM; if(c.SP) ST.cur.sp=Math.max(0,ST.cur.sp-c.SP); }
   let gone=""; if(typeof U.consume==="function"?U.consume(o):U.consume){ if((o.qty||1)>1) o.qty=(o.qty||1)-1; else { ST.items.splice(i,1); gone=" · used up"; } }
   log(itemName(o),(res||"used")+ipx+(auto("abilityCost")&&Object.keys(c).filter(k=>c[k]).length?" · −"+Object.entries(c).filter(([,v])=>v).map(([k,v])=>v+" "+k).join(", "):"")+gone); commit(); }

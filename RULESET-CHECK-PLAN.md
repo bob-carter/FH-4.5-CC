@@ -134,7 +134,7 @@ Each piece: read the rule text again, implement it, test it, update the verdict 
 
 ### Phase 8: the user's picks (after v0.4.28)
 User decision (2026-10-24): GM / narrative calls and entries that need extra character sheets are skipped entirely (the player handles them by hand).
-- **8a, three large tables (v0.4.29):** Talisman User (Barrier and Chastity Talismans, the −50 targeting penalty, Mana-doubling options, Sustained 3-turn upkeep), Apothecary (Milk doubling, immunities, Sustained Spells, Elementals, Characteristics, consumed-status variants, Lasting effects, level-up upgrades), Item Proficiency (the per-category effects).
+- **8a, three large tables (v0.4.29) — done:** Talisman User (Barrier and Chastity Talismans, the −50 targeting penalty, Mana-doubling options, Sustained 3-turn upkeep), Apothecary (Milk doubling, immunities, Sustained Spells, Elementals, Characteristics, consumed-status variants, Lasting effects, level-up upgrades), Item Proficiency (the per-category effects).
 - **8b, fifteen entries (v0.4.30):** Battle Dancer, Draconic Spirit, One Spell Pony, Shinobi No Jutsu, Super Mode Transformation, Tarnished Heart, Armor Piercing Blow, Breath Play, Flex, Shield Mastery, Armory Creation, Static Charge, Roller Skates, Steel Chains, Mana Barrier's Barrier Burst strength check. Their "Left:" texts are in `REMAINING-GAPS.md`.
 
 ## 4. How to check one batch
