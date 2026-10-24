@@ -2665,7 +2665,7 @@ function fxResult(raw,dice,total,cap){ let out=total, note="", jinxed=false; con
 function fxEnd(st,e,why){ const by=e.sus&&tabOf(e.sus.by); if(by) sustainCancel(by,e.sus.link,why); else removeEffect(st,e.id); }
 function fxOnAttack(){ if(fxFlag(ST,"unseen")) return ""; const L=fxList(ST).filter(e=>e.flags&&e.flags.endOnAttack); if(L.length&&regRule(ST,"lnw")) ST.cur.lnw={turn:ST.cur.turn,e:JSON.parse(JSON.stringify(Object.assign({},L[0],{id:undefined})))}; L.forEach(e=>fxEnd(ST,e,"attacked")); return L.length?" · "+L.map(e=>e.name).join(", ")+" ended":""; }
 // incoming hit on the active character: damage multipliers and HP floors
-function fxOnHit(part,d){ const msgs=[]; const x=fxFlag(ST,"dmgTakenX"); if(x&&d){ d*=x.flags.dmgTakenX; msgs.push(x.name+" ×"+x.flags.dmgTakenX); }
+function fxOnHit(part,d){ const msgs=[]; const x=fxFlag(ST,"dmgTakenX"); if(x&&d){ d=fl(d*x.flags.dmgTakenX); msgs.push(x.name+" ×"+x.flags.dmgTakenX); }
   else if(C.flags.dmgTakenX&&d){ d*=C.flags.dmgTakenX; msgs.push("Direct Damage taken ×"+C.flags.dmgTakenX); }   // an entry's flag (Sexual Damage: doSensRoll)
   { const h=fxFlag(ST,"dmgTakenHalf"); if((C.flags.dmgTakenHalf||h)&&d){ d=fl(d/2); msgs.push(h&&!C.flags.dmgTakenHalf?h.name+": damage halved":"Direct Damage taken halved"); } }
   { const az=fxFlag(ST,"anyDmgZero"); if(az&&d>0){ d=C.hpOf(part); msgs.push(az.name+": "+part+" to 0"); } }
@@ -6247,9 +6247,15 @@ REG("Charge Party",{
 REG("Chronic Wound",{
   spellFx: ()=>({flags:{noHeal:1},note:"Can't recover HP or remove the listed effects"})
 });
+// Cleanse / Purify / Exonerate used on an Undead, Demonic or Fallen Magical Girl opponent (after the Attack Roll beats their Resistance / Struggle)
+function sanitizeHit(t,how){ if(isAlly(t,ST)||!unholy(t)) return ""; const c=computeFor(t), part=c.parts.some(x=>x.n===ST.roll.vsPart)?ST.roll.vsPart:"Main Body", und=hasName(t,"Undead");
+  if(how==="exonerate"){ if(und){ c.parts.forEach(x=>t.hp[x.n]=0); t.cur.noRevive=1; return " · Undead: Defeated (no Necromancy)"; } c.parts.forEach(x=>t.hp[x.n]=x.n==="Main Body"?Math.min(1,c.hpOf(x.n)):0); return " · Main Body to 1 HP, every other body part to 0"; }
+  t.hp[part]=und?0:fl(c.hpOf(part)/2); let x=" · "+part+(und?" to 0 HP":" HP halved");
+  if(how==="purify"){ const e=fxNamed(t,"Purified")||addEffect(t,{name:"Purified",src:"Purify",mods:{},flags:{battleOnly:1},stack:0}); if(e){ e.stack=(e.stack|0)+1; const v=-10*e.stack; e.mods={OFF:v,REACT:v,SEN:v}; x+=" · "+v+" to all rolls for the battle"; } }
+  return x+" (the Attack Roll is contested by Resistance or Struggle)"; }
 REG("Cleanse",{
   boostRules: {freeCleanse:1},
-  spell: t=>{ const st=t.status.shift(); const n=t.temps.length; t.temps=t.temps.filter(x=>!NEG_TEMP(x)); return tabName(t)+": "+(st?st.name+" removed, ":"")+(n-t.temps.length)+" temporary penalties removed"; }
+  spell: t=>{ const h=sanitizeHit(t,"cleanse"); if(h) return tabName(t)+h; const st=t.status.shift(); const n=t.temps.length; t.temps=t.temps.filter(x=>!NEG_TEMP(x)); return tabName(t)+": "+(st?st.name+" removed, ":"")+(n-t.temps.length)+" temporary penalties removed"; }
 });
 REG("Clot",{
   spellFx: ()=>({flags:{clot:1},note:"Body parts other than the Main Body can't drop below 1 HP; prevents Bleed"})
@@ -6296,7 +6302,10 @@ REG("Despair",{
   spellFx: ()=>({dice:{CORE:10},note:"Offensive, Evasion, Escape and Struggle use d10"})
 });
 REG("Detox",{
-  spell: t=>{ const re=/Aphrodisiac|Brainwash|Sedative|Toxic|Pheromone/i; const n=t.temps.length; t.temps=t.temps.filter(x=>!re.test((x.name||"")+" "+(x.src||""))); return tabName(t)+": "+(n-t.temps.length)+" toxin effects removed"; }
+  // each cure: +2 Offensive / Evasion / Resistance for the battle (up to 5 times)
+  spell: t=>{ const re=/Aphrodisiac|Brainwash|Sedative|Toxi|Pheromone/i; const n=t.temps.length; t.temps=t.temps.filter(x=>!re.test((x.name||"")+" "+(x.src||""))); const k=n-t.temps.length; if(!k) return tabName(t)+": nothing to cure";
+    let e=fxNamed(t,"Detoxed"); if(!e) e=addEffect(t,{name:"Detoxed",src:"Detox",mods:{},flags:{battleOnly:1},stack:0}); const s=e?Math.min(5,(e.stack|0)+k):0; if(e){ e.stack=s; e.mods={OFF:2*s,EVA:2*s,RES:2*s}; }
+    return tabName(t)+": "+k+" toxin effect"+(k>1?"s":"")+" removed (+"+2*s+" Offensive / Evasion / Resistance for the battle)"; }
 });
 REG("Disenchant",{
   spell: ()=>{ const {o}=pickItem(); if(!o) return "choose the item"; o.mods=(o.mods||[]).filter(x=>!(x&&x.spell)); (o.mods||[]).forEach(x=>{ if(x&&["Gemstone Accessory","Enhanced Armory","Magick Foci","Enchanted Jewelry","Enchanted Piercing"].includes(x.n)) x.disabled=1; }); delete o.shift; if(o.styleWas){ o.style=o.styleWas; delete o.styleWas; } return itemName(o)+" disenchanted for the battle"; }
@@ -6391,7 +6400,7 @@ REG("Exchange",{
 REG("Exonerate",{
   // boosted: its Mana cost uses this Spell tier
   boostTier: "Major",
-  spell: t=>{ const L=t.bc.map((o,j)=>[o,j]).filter(([o])=>BYKEY[o.key]&&BYKEY[o.key].b==="Curse"); if(!L.length) return tabName(t)+" has no Curses";
+  spell: t=>{ const h=sanitizeHit(t,"exonerate"); if(h) return tabName(t)+h; const L=t.bc.map((o,j)=>[o,j]).filter(([o])=>BYKEY[o.key]&&BYKEY[o.key].b==="Curse"); if(!L.length) return tabName(t)+" has no Curses";
   t.prompts.push({id:uid(),title:"Exonerate",text:tabName(ST)+" offers to remove a Curse (only if you are willing).",btns:L.map(([o])=>({label:"Remove "+BYKEY[o.key].n,fn:"bcRemove",arg:o.id})).concat([{label:"Refuse",fn:"none"}])}); return tabName(t)+" may choose a Curse to remove"; }
 });
 REG("Eyes On Me",{
@@ -6509,8 +6518,16 @@ REG("Gravity Shift",{
 REG("Gravity Well",{
   spellFx: ()=>({flags:{noMove:1},note:"Pulled to the Gravity Well's position; can't move away"})
 });
+// Harm: 20–100% of the target's Max Total HP by tier; heals the Undead; no effect on the listed
+const HARM_NO=["Magic Null","Apparition","Metallic Frame","Refined Automatonic Pacification Equipment (R.A.P.E)"];
 REG("Harm",{
-  special: {spell:1,def:["RES","STR"],dmg:x=>PK_BASE(x.tier)+C.stats.SD}
+  order:30,
+  special: {spell:1,def:["RES","STR"],dmg:x=>PK_BASE(x.tier)+C.stats.SD,info:()=>({harmPct:(tierIx(tsTier(curTraitSpell()||{tier:"Minor"}))+1)*20}),
+    land:p=>{ if(!p.harmHeal) return ""; const c=computeFor(ST); c.parts.forEach(x=>ST.hp[x.n]=Math.min(c.maxOf(x.n),c.hpOf(x.n)+p.harmHeal)); return "Undead: healed "+p.harmHeal+" HP instead"; }},
+  send(st,o,P,t,info){ if(!(info&&info.sr&&info.sr.name==="Harm")||!t) return; const tC=computeFor(t), d=fl((tC.totalHPmax|0)*(P.harmPct|20)/100);
+    if(HARM_NO.some(n=>hasName(t,n))||fxFlag(t,"immuneMagic")||fxFlag(t,"immunePhys")||(tC.cyber&&tC.cyber.parts.has(P.part))){ P.dmg=0; P.label+=" (Harm can't damage "+tabName(t)+")"; return; }
+    if(hasName(t,"Undead")){ P.dmg=0; P.harmHeal=d; P.label+=" (heals the Undead)"; return; }
+    P.dmg=d; P.label+=" ("+P.harmPct+"% of Max HP: "+d+")"; }
 });
 REG("Haste",{
   spellFx: ()=>({mods:{"OFF*":2,"EVA*":2,"AP*":2},cancels:["Accelerate","Decelerate","Slow"],flags:{freeMove:1},note:"Offensive and Evasion ×2; AP ×2; can move while Threatened / Surrounded"})
@@ -6595,7 +6612,8 @@ REG("Ideal Self",{
   spell: t=>{ const c=computeFor(t); const m={}; const names=new Set(t.chars.filter(o=>o.on!==false&&BYKEY[o.key]).map(o=>BYKEY[o.key].n)); ["ATT","GRA","LEW","CUR","VIO","EVA","ESC","STR","RES","BAR","SHD"].forEach(k=>{ const g=c.g(k); (g.list||[]).forEach(x=>{ const v=+(x.v??x.add??0); const src=String(x.src||""); if(v<0&&[...names].some(n=>src.startsWith(n))) m[k]=(m[k]|0)-v; }); }); addEffect(t,{name:"Ideal Self",src:tabName(ST),unique:1,mods:m,note:"Additive and subtractive roll penalties from Characteristics removed"}); return tabName(t)+" becomes their Ideal Self"+(Object.keys(m).length?" ("+Object.entries(m).map(([k,v])=>"+"+v+" "+k).join(", ")+")":""); }
 });
 REG("Immoveable",{
-  spellFx: ()=>({dis:["EVA"].concat(ROLLSETS.PHYS),flags:{noMove:1},note:"Evasion and all Physical actions disabled; can't move"})
+  // Lead Weight ×4: Escape / Struggle +75 more; BPD ×6 (Lead Weight's ×2 included); Direct Damage nullified
+  spellFx: ()=>({dis:["EVA"].concat(ROLLSETS.PHYS),flags:{noMove:1,dmgTakenX:0},mods:{ESC:75,STR:75,"BPD*":3},cancels:["Overwhelming Force"],note:"Evasion and all Physical actions disabled; can't move (unless BPD 360+); BPD ×6, Escape / Struggle bonuses ×4, Direct Damage nullified"})
 });
 REG("Incendium: Corrupted",{
   // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
@@ -6816,7 +6834,8 @@ REG("Overflowing Vitality",{
   rules: {vitalityX2:1}
 });
 REG("Overwhelming Force",{
-  spellFx: ()=>({flags:{noMove:1},mods:{},note:"Lead Weight Evasion penalty ×2; can't move except by Teleportation / Exchange"})
+  // Lead Weight doubled: Evasion −25 more, Escape / Struggle +25 more; BPD ×4 (Lead Weight's ×2 included), Direct Damage taken ¼
+  spellFx: ()=>({flags:{noMove:1,dmgTakenX:0.25},mods:{EVA:-25,ESC:25,STR:25,"BPD*":2},note:"Lead Weight Evasion penalty and Escape / Struggle bonuses ×2, BPD ×4, Direct Damage taken ¼; can't move except by Teleportation / Exchange (unless BPD 120+)"})
 });
 REG("Pain To Pleasure",{
   spell: bondSpell("Pain To Pleasure")
@@ -6830,7 +6849,8 @@ REG("Perfect Fit",{
   spell: ()=>{ const {o}=pickItem(); if(!o) return "choose the item"; const s=ST.roll.itemOpt||"Enlarged"; o.mods=(o.mods||[]).filter(x=>!(x&&x.n==="Size Matters")); if(s!=="Normal") o.mods.push({n:"Size Matters",size:s,spell:1}); return itemName(o)+": "+s; }
 });
 REG("Phantom Armor",{
-  spell: t=>{ t.clothes.push({id:uid(),name:"Phantom Armor",layer:"Armor",style:"",w:0,parts:{Chest:{cd:10,max:10}},eq:true,mods:[]}); return tabName(t)+" gains a Phantom Armor piece (Chest)"; }
+  // CD 16 / 24 / 32 / 40 / 48 by tier (×2 with Prodigious Spellslinger); Damage Negation dice = CD ÷ 4
+  spell: (t,tier)=>{ const cd=[16,24,32,40,48][tierIx(tier)]*(hasName(ST,"Prodigious Spellslinger")?2:1); t.clothes.push({id:uid(),name:"Phantom Armor",layer:"Armor",style:"",w:0,parts:{Chest:{cd,max:cd}},eq:true,mods:[]}); return tabName(t)+" gains a Phantom Armor piece (Chest, "+cd+" CD, d"+fl(cd/4)+" Damage Negation)"; }
 });
 REG("Phantom Pain",{
   order:5,
@@ -6881,7 +6901,7 @@ REG("Purge",{
 REG("Purify",{
   // boosted: its Mana cost uses this Spell tier
   boostTier: "Minor",
-  spell: t=>{ const n=t.status.length+t.temps.filter(NEG_TEMP).length; t.status=[]; t.temps=t.temps.filter(x=>!NEG_TEMP(x)); return tabName(t)+": "+n+" effects removed"; }
+  spell: t=>{ const h=sanitizeHit(t,"purify"); if(h) return tabName(t)+h; const n=t.status.length+t.temps.filter(NEG_TEMP).length; t.status=[]; t.temps=t.temps.filter(x=>!NEG_TEMP(x)); return tabName(t)+": "+n+" effects removed"; }
 });
 REG("Push & Pull",{
   spell: t=>{ if(holdsAny(t)||Object.values(t.bound||{}).some(Boolean)||Object.values(t.pen||{}).some(v=>v>0)) return "can't move a Bound / Penetrated character or one holding someone"; const same=groupOf(t)===groupOf(ST); placeIn(t,same?"new":(groupOf(ST)||{}).id); return tabName(t)+(same?" pushed Far":" pulled Near (grounded for 1 turn if Airborne)"); }
@@ -7013,7 +7033,7 @@ REG("Sonic Boom",{
   special: {spell:1,dice:200,noMods:1,dmg:x=>fl((PK_BASE(x.tier)+C.stats.SD)*(x.sdF||1))*(hasName(ST,"Amplify")?2:1),info:()=>({sonic:1,shatter:hasName(ST,"Defense Shatter")})}
 });
 REG("Soothing Aura",{
-  spellFx: t=>({tick:{heal:HEALPCT[tierIx(t)],all:1},note:"Restores "+HEALPCT[tierIx(t)]+"% of each body part's HP at the start of every turn"})
+  spellFx: t=>({tick:{heal:HEALPCT[tierIx(t)],all:1,physEvery:2},note:"Restores "+HEALPCT[tierIx(t)]+"% of each body part's HP at the start of every turn; Physical Status Effects removed every second turn"})
 });
 REG("Soul Absorption",{
   order:5,

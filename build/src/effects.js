@@ -105,7 +105,7 @@ function fxResult(raw,dice,total,cap){ let out=total, note="", jinxed=false; con
 function fxEnd(st,e,why){ const by=e.sus&&tabOf(e.sus.by); if(by) sustainCancel(by,e.sus.link,why); else removeEffect(st,e.id); }
 function fxOnAttack(){ if(fxFlag(ST,"unseen")) return ""; const L=fxList(ST).filter(e=>e.flags&&e.flags.endOnAttack); if(L.length&&regRule(ST,"lnw")) ST.cur.lnw={turn:ST.cur.turn,e:JSON.parse(JSON.stringify(Object.assign({},L[0],{id:undefined})))}; L.forEach(e=>fxEnd(ST,e,"attacked")); return L.length?" · "+L.map(e=>e.name).join(", ")+" ended":""; }
 // incoming hit on the active character: damage multipliers and HP floors
-function fxOnHit(part,d){ const msgs=[]; const x=fxFlag(ST,"dmgTakenX"); if(x&&d){ d*=x.flags.dmgTakenX; msgs.push(x.name+" ×"+x.flags.dmgTakenX); }
+function fxOnHit(part,d){ const msgs=[]; const x=fxFlag(ST,"dmgTakenX"); if(x&&d){ d=fl(d*x.flags.dmgTakenX); msgs.push(x.name+" ×"+x.flags.dmgTakenX); }
   else if(C.flags.dmgTakenX&&d){ d*=C.flags.dmgTakenX; msgs.push("Direct Damage taken ×"+C.flags.dmgTakenX); }   // an entry's flag (Sexual Damage: doSensRoll)
   { const h=fxFlag(ST,"dmgTakenHalf"); if((C.flags.dmgTakenHalf||h)&&d){ d=fl(d/2); msgs.push(h&&!C.flags.dmgTakenHalf?h.name+": damage halved":"Direct Damage taken halved"); } }
   { const az=fxFlag(ST,"anyDmgZero"); if(az&&d>0){ d=C.hpOf(part); msgs.push(az.name+": "+part+" to 0"); } }
