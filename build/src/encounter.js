@@ -165,6 +165,9 @@ function rollSummary(o){ const L=[tabName(ST)+" — "+o.title+(o.vs?" vs "+o.vs:
   "Multipliers: "+(o.factor===1?"none":factorTxt(o.factor))+(o.mult.length?" ("+o.mult.join("; ")+")":""),
   "Result: "+o.total+(o.extra?" · "+o.extra:"")]; return L.join("\n"); }
 function showToast(msg){ let t=$("#toast"); if(!t){ t=document.createElement("div"); t.id="toast"; document.body.appendChild(t); } t.textContent=msg; t.className="show"; clearTimeout(showToast._t); showToast._t=setTimeout(()=>t.className="",1600); }
+// a brief confirmation card after an ability or a Special roll: what was used and what it did (2.5 s; click to close)
+function showConfirm(title,body){ let t=$("#confirmpop"); if(!t){ t=document.createElement("div"); t.id="confirmpop"; t.onclick=()=>t.className=""; document.body.appendChild(t); }
+  t.innerHTML=`<b>✓ ${esc(title)}</b>${body?`<div class="small">${esc(String(body).slice(0,240))}</div>`:""}`; t.className="show"; clearTimeout(showConfirm._t); showConfirm._t=setTimeout(()=>t.className="",2500); }
 function copyText(txt){ const fb=()=>{ const ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); let ok=false; try{ ok=document.execCommand("copy"); }catch(e){} ta.remove(); return ok; };
   return (navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(txt).then(()=>true,()=>fb()):Promise.resolve(fb())); }
 

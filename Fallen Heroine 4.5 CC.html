@@ -386,6 +386,8 @@ body.split .pane .row>*{min-width:84px}
 .autoset{max-height:85vh;overflow:auto}
 .fxsus td:first-child b{color:var(--accent)}
 .sustaining .chip{margin:2px 4px 2px 0;display:inline-flex;gap:4px;align-items:center}
+#confirmpop{position:fixed;left:50%;top:calc(var(--hdr,48px) + 12px);transform:translateX(-50%) translateY(-10px);background:var(--panel);border:1px solid var(--accent);border-left:4px solid var(--accent);padding:8px 14px;border-radius:8px;opacity:0;pointer-events:none;transition:all .2s;z-index:101;max-width:min(420px,92vw);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#confirmpop.show{opacity:1;transform:translateX(-50%);pointer-events:auto;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1050,9 +1052,9 @@ function renderTop(){
   return renderTabs()+`<span class="name">${esc(ST.id.name||"Unnamed")}</span><span class="pill btn ver" data-a="showVersion" title="${esc(APP.name)} v${esc(APP.version)}: click for the changelog">v${esc(APP.version)}</span>
   <span class="pill">${esc(t)}${t==="Enemy"?" · <b>"+esc(ST.enemy.cat)+"</b>":" · Lv <b>"+ST.lvl.level+"</b>"}</span>
   <span class="pill ${C.hpOf(main)<=0?"bad":""}">${main} <b>${C.hpOf(main)}/${C.maxOf(main)}</b></span>
-  <span class="pill">MM <b>${ST.cur.mm}/${s.MM}</b></span>
   <span class="pill">SP <b>${ST.cur.sp}/${s.SP}</b></span>
   <span class="pill">PP <b>${ST.cur.pp}</b> · Sens d<b>${d.SEN}</b></span>
+  <span class="pill ${ST.cur.mm<=0?"bad":""}" title="Mana (current / Max Mana)">Mana <b>${ST.cur.mm}/${s.MM}</b></span>
   <span class="pill">AP <b>${ST.cur.ap}/${s.AP}</b></span>
   <span class="pill">Combat <b>${d.ATT?"d"+d.ATT:"✕"}</b> · EVA <b>${d.EVA?"d"+d.EVA:"✕"}</b> · Lewd <b>${d.LEW?"d"+d.LEW:"✕"}</b></span>
   ${t!=="Enemy"?`<span class="pill">Corruption <b>${C.corr}</b> (${C.stage})</span>`:""}
@@ -1121,6 +1123,18 @@ function rollTypeOptions(){
 }
 const TARGETS=[["","— target part (opponent penalty) —"],["0","Main Body (0)"],["-40","Head (−40)"],["-5","Arm (−5)"],["-10","Leg (−10)"],["-20","Tail / Tentacle / Long Tongue (−20)"],["-40","Horns (−40)"],["-10","Wings (−10)"],["-20","Item in possession (−20)"],["-5","Shoulders (−5)"],["-10","Hips / Upper/Lower Leg (−10)"]];
 const ZONES=[["","— zone-specific mods —"],["O","Oral"],["P","Pussy"],["A","Ass"],["CK","Cock"],["B","Breasts"],["N","Nipples"],["CT","Clit"],["H","Hair"],["TAIL","Tail"],["TENT","Tentacle"],["TONGUE","Tongue"],["SNAKE","Snake Body"],["ARM","Arms"],["CUR","vs Curse"],["ENTH","vs Enthrallment"],["IMP","vs Impregnation"],["VIO","vs Violate"]];
+// what the roll set up in the Combat Roll card will cost (AP and Mana), shown beside the Roll button; a preview only, the roll
+// itself still works the cost out and pays it
+function rollCostPreview(){ const R=ST.roll, t=R.type||"", ts=curTraitSpell(), sr=curSR(), spell=t.startsWith("SPELL:")?C.spell.find(x=>x.tier===t.slice(6)):null; const key=ROLLS.includes(t)?t:spell?"ATT":sr&&!sr.spell?srKey(sr):ts?ts.key:null;
+  let ap=0, mana=null, note="";
+  try{ if(R.counter&&R.vs===R.counter.vs) note="counter: no AP"; else if(sr&&sr.noAP) ap=0; else if(sr&&sr.cost&&sr.cost.AP!=null) ap=sr.cost.AP; else if(OFFR.includes(key)||spell||ts) ap=apCostOf(spell,ts);
+    if(spell){ const md=R.spMode||"Normal", tp=R.spType||"Single"; mana=castExtras(manaAdj(boostAOE(pkCost(spell.tier,tp,md,spell.pens),tp),true),tp); }
+    else if(ts) mana=castExtras(manaAdj(tsMana(ts),true),tsType(ts));
+    else if(t==="BAR") note="Mana = the number rolled";
+    if(sr&&sr.cost) Object.entries(sr.cost).filter(([k])=>k!=="AP").forEach(([k,v])=>note+=(note?" · ":"")+v+" "+k); }catch(e){ return ""; }
+  if(!ap&&mana==null&&!note) return "";
+  const short=ap>(ST.cur.ap|0)||mana!=null&&mana>(ST.cur.mm|0);
+  return `<span class="chip ${short?"bad":""}" title="What this roll will cost (you have ${ST.cur.ap} AP, ${ST.cur.mm} Mana)">Cost: ${ap} AP${mana!=null?" · "+mana+" Mana":""}${note?" · "+esc(note):""}</span>`; }
 function renderS2(){
   const R=ST.roll; const d=C.dice;
   const hasCock=ST.id.genitals==="Cock"||ST.id.genitals==="Both"; const cockCovered=hasCock&&C.cov.parts.Genitalia&&C.cov.parts.Genitalia.covered;
@@ -1149,7 +1163,7 @@ function renderS2(){
    <div><label>${chk("roll.override",R.override,"Override dice")}</label>${num("roll.ovr",R.ovr)}</div>
    ${ST.id.type!=="Enemy"?`<div><label>Corruption to spend (${ST.cur.corrSpent}/${Math.abs(C.corr)} used)</label>${num("roll.corr",R.corr)}</div>`:""}
    <div><label>Situational ±</label>${num("roll.sit",R.sit)}</div>`;
-  const rollBtn=`<div class="flex" style="margin-top:10px">${noRoll?`<button class="alt rollwide" data-a="rollCombat" title="No roll needed: spends the cost and applies the effect">Cast</button>`:`<button class="alt rollwide" data-a="rollCombat" data-tip="${tip(combatPreview())}">Roll${autoD?" d"+autoD:""}</button>`}${d.disabled.has(rtype)?`<span class="badline">${RNAME[rtype]} is disabled by a status effect.</span>`:""}${R.part==="Cock"&&(rtype==="VIO"||rtype==="LEW")&&cockCovered?`<span class="warnline">The Cock must be Exposed to Lewd or Violate with it.</span>`:""}${R.part==="Cock"&&!hasCock?`<span class="warnline">This character has no Cock.</span>`:""}${rtype==="EVA"&&!d.EVA?`<span class="badline">Evasion disabled (${esc(d.why.bound||"")})</span>`:""}</div>`;
+  const rollBtn=`<div class="flex" style="margin-top:10px">${noRoll?`<button class="alt rollwide" data-a="rollCombat" title="No roll needed: spends the cost and applies the effect">Cast</button>`:`<button class="alt rollwide" data-a="rollCombat" data-tip="${tip(combatPreview())}">Roll${autoD?" d"+autoD:""}</button>`}${rollCostPreview()}${d.disabled.has(rtype)?`<span class="badline">${RNAME[rtype]} is disabled by a status effect.</span>`:""}${R.part==="Cock"&&(rtype==="VIO"||rtype==="LEW")&&cockCovered?`<span class="warnline">The Cock must be Exposed to Lewd or Violate with it.</span>`:""}${R.part==="Cock"&&!hasCock?`<span class="warnline">This character has no Cock.</span>`:""}${rtype==="EVA"&&!d.EVA?`<span class="badline">Evasion disabled (${esc(d.why.bound||"")})</span>`:""}</div>`;
   const result=`<div class="flex" style="margin-top:10px;align-items:stretch"><div class="result copyable" data-a="copyRoll" data-k="C" title="Click to copy a summary of this roll">${R.lastC?R.lastC.total:"–"}</div><div class="calc" style="flex:1">${R.lastC?esc(R.lastC.calc):"Roll to see the breakdown."}</div></div>`;
   const typeRow=`<div class="row"><div><label>Roll type</label>${sel("roll.type",rollTypeOptions(),rtype)}</div>
    <div><label>Using body part</label>${sel("roll.part",usingParts,R.part)}</div></div>`;
@@ -2257,6 +2271,9 @@ function rollSummary(o){ const L=[tabName(ST)+" — "+o.title+(o.vs?" vs "+o.vs:
   "Multipliers: "+(o.factor===1?"none":factorTxt(o.factor))+(o.mult.length?" ("+o.mult.join("; ")+")":""),
   "Result: "+o.total+(o.extra?" · "+o.extra:"")]; return L.join("\n"); }
 function showToast(msg){ let t=$("#toast"); if(!t){ t=document.createElement("div"); t.id="toast"; document.body.appendChild(t); } t.textContent=msg; t.className="show"; clearTimeout(showToast._t); showToast._t=setTimeout(()=>t.className="",1600); }
+// a brief confirmation card after an ability or a Special roll: what was used and what it did (2.5 s; click to close)
+function showConfirm(title,body){ let t=$("#confirmpop"); if(!t){ t=document.createElement("div"); t.id="confirmpop"; t.onclick=()=>t.className=""; document.body.appendChild(t); }
+  t.innerHTML=`<b>✓ ${esc(title)}</b>${body?`<div class="small">${esc(String(body).slice(0,240))}</div>`:""}`; t.className="show"; clearTimeout(showConfirm._t); showConfirm._t=setTimeout(()=>t.className="",2500); }
 function copyText(txt){ const fb=()=>{ const ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); let ok=false; try{ ok=document.execCommand("copy"); }catch(e){} ta.remove(); return ok; };
   return (navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(txt).then(()=>true,()=>fb()):Promise.resolve(fb())); }
 
@@ -3001,7 +3018,7 @@ function useAbility(n,inputs){ const row=abilEntries().find(([e])=>e.n===n); if(
   if(auto("abilityCost")){ if(c.AP) ST.cur.ap-=c.AP; if(c.SP) ST.cur.sp-=c.SP; if(c.MM) ST.cur.mm-=c.MM; if(c.PP) ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+c.PP); }
   if(abilOnce(e,A)) (ST.cur.abilUsed=ST.cur.abilUsed||{})[e.n]=ST.cur.turn;
   log(A&&A.name||e.n,res+(auto("abilityCost")&&Object.keys(c).length?" · −"+Object.entries(c).map(([k,v])=>v+" "+k).join(", "):""));
-  commit(); }
+  commit(); showConfirm(A&&A.name||e.n,res); }
 
 // ======================= NEUTRAL SPELL EFFECTS =======================
 // Effects applied to the chosen target (or the caster) when a Neutral-Action Magic Trait Spell is cast.
@@ -9793,7 +9810,7 @@ function viewSeg(s){ const v=paneView(s); return `<span class="seg" title="Comba
 function headStats(s,sC,inline){ const n=(s.incoming||[]).length;
   const mb=sC.parts.find(p=>p.n==="Main Body")||sC.parts[0]; const mx=mb?sC.maxOf(mb.n):0, cu=mb?sC.hpOf(mb.n):0;
   const J=[["roll","Roll"],["hp","HP"],["status","Status"],["cloth","Clothing"],["ref","Modifiers"]];
-  const stats=`<span class="muted">${esc(mb?mb.n:"HP")}</span>${bar(cu,mx,"hp")}<b>${cu}/${mx}</b><span class="muted">AP</span><b>${s.cur.ap}/${sC.stats.AP}</b><span class="muted">PP</span><b>${s.cur.pp}/${sC.ppMax}</b>`;
+  const stats=`<span class="muted">${esc(mb?mb.n:"HP")}</span>${bar(cu,mx,"hp")}<b>${cu}/${mx}</b><span class="muted">AP</span><b>${s.cur.ap}/${sC.stats.AP}</b><span class="muted">PP</span><b>${s.cur.pp}/${sC.ppMax}</b><span class="muted">Mana</span><b>${s.cur.mm}/${sC.stats.MM}</b>`;
   const jump=`<nav class="jump">${n?`<a data-a="paneJump" data-k="inc" class="inc">⚔ ${n} incoming</a>`:""}${J.map(([k,l])=>`<a data-a="paneJump" data-k="${k}">${l}</a>`).join("")}</nav>`;
   return inline?`<span class="ph2">${stats}</span>${jump}`:`<div class="ph2">${stats}</div>${jump}`; }
 function layoutControls(){ if(TABS.length<2) return "";
@@ -10308,7 +10325,7 @@ const note=msg=>dlg(msg,{ok:"OK"});
 // ======================= EVENTS =======================
 const ACT={
   expand(el){ const v=el.dataset.v==="1", O=openOf(ST); for(const k in O) O[k]=v; ["s1","s2","s3","s4","s5","s5a","s6","s7","s8","s9"].forEach(k=>O[k]=v); commit(); },
-  rollCombat(){ doCombatRoll(); commit(); },
+  rollCombat(){ const sr=curSR(), L0=(ST.log||[])[0]; doCombatRoll(); commit(); const L1=(ST.log||[])[0]; if(sr&&L1&&L1!==L0) showConfirm(sr.name,L1.body); },   // a Special roll: brief confirmation
   rollSens(){ doSensRoll(); commit(); },
   climax(){ climax(); commit(); },
   promptBtn(el){ const p=ST.prompts.find(x=>x.id===el.dataset.id); if(!p) return; const b=p.btns[+el.dataset.i]; ST.prompts=ST.prompts.filter(x=>x!==p); if(b&&PROMPT_FN[b.fn]) PROMPT_FN[b.fn](b.arg); commit(); },

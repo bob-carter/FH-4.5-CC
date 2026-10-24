@@ -29,9 +29,9 @@ function renderTop(){
   return renderTabs()+`<span class="name">${esc(ST.id.name||"Unnamed")}</span><span class="pill btn ver" data-a="showVersion" title="${esc(APP.name)} v${esc(APP.version)}: click for the changelog">v${esc(APP.version)}</span>
   <span class="pill">${esc(t)}${t==="Enemy"?" · <b>"+esc(ST.enemy.cat)+"</b>":" · Lv <b>"+ST.lvl.level+"</b>"}</span>
   <span class="pill ${C.hpOf(main)<=0?"bad":""}">${main} <b>${C.hpOf(main)}/${C.maxOf(main)}</b></span>
-  <span class="pill">MM <b>${ST.cur.mm}/${s.MM}</b></span>
   <span class="pill">SP <b>${ST.cur.sp}/${s.SP}</b></span>
   <span class="pill">PP <b>${ST.cur.pp}</b> · Sens d<b>${d.SEN}</b></span>
+  <span class="pill ${ST.cur.mm<=0?"bad":""}" title="Mana (current / Max Mana)">Mana <b>${ST.cur.mm}/${s.MM}</b></span>
   <span class="pill">AP <b>${ST.cur.ap}/${s.AP}</b></span>
   <span class="pill">Combat <b>${d.ATT?"d"+d.ATT:"✕"}</b> · EVA <b>${d.EVA?"d"+d.EVA:"✕"}</b> · Lewd <b>${d.LEW?"d"+d.LEW:"✕"}</b></span>
   ${t!=="Enemy"?`<span class="pill">Corruption <b>${C.corr}</b> (${C.stage})</span>`:""}
@@ -100,6 +100,18 @@ function rollTypeOptions(){
 }
 const TARGETS=[["","— target part (opponent penalty) —"],["0","Main Body (0)"],["-40","Head (−40)"],["-5","Arm (−5)"],["-10","Leg (−10)"],["-20","Tail / Tentacle / Long Tongue (−20)"],["-40","Horns (−40)"],["-10","Wings (−10)"],["-20","Item in possession (−20)"],["-5","Shoulders (−5)"],["-10","Hips / Upper/Lower Leg (−10)"]];
 const ZONES=[["","— zone-specific mods —"],["O","Oral"],["P","Pussy"],["A","Ass"],["CK","Cock"],["B","Breasts"],["N","Nipples"],["CT","Clit"],["H","Hair"],["TAIL","Tail"],["TENT","Tentacle"],["TONGUE","Tongue"],["SNAKE","Snake Body"],["ARM","Arms"],["CUR","vs Curse"],["ENTH","vs Enthrallment"],["IMP","vs Impregnation"],["VIO","vs Violate"]];
+// what the roll set up in the Combat Roll card will cost (AP and Mana), shown beside the Roll button; a preview only, the roll
+// itself still works the cost out and pays it
+function rollCostPreview(){ const R=ST.roll, t=R.type||"", ts=curTraitSpell(), sr=curSR(), spell=t.startsWith("SPELL:")?C.spell.find(x=>x.tier===t.slice(6)):null; const key=ROLLS.includes(t)?t:spell?"ATT":sr&&!sr.spell?srKey(sr):ts?ts.key:null;
+  let ap=0, mana=null, note="";
+  try{ if(R.counter&&R.vs===R.counter.vs) note="counter: no AP"; else if(sr&&sr.noAP) ap=0; else if(sr&&sr.cost&&sr.cost.AP!=null) ap=sr.cost.AP; else if(OFFR.includes(key)||spell||ts) ap=apCostOf(spell,ts);
+    if(spell){ const md=R.spMode||"Normal", tp=R.spType||"Single"; mana=castExtras(manaAdj(boostAOE(pkCost(spell.tier,tp,md,spell.pens),tp),true),tp); }
+    else if(ts) mana=castExtras(manaAdj(tsMana(ts),true),tsType(ts));
+    else if(t==="BAR") note="Mana = the number rolled";
+    if(sr&&sr.cost) Object.entries(sr.cost).filter(([k])=>k!=="AP").forEach(([k,v])=>note+=(note?" · ":"")+v+" "+k); }catch(e){ return ""; }
+  if(!ap&&mana==null&&!note) return "";
+  const short=ap>(ST.cur.ap|0)||mana!=null&&mana>(ST.cur.mm|0);
+  return `<span class="chip ${short?"bad":""}" title="What this roll will cost (you have ${ST.cur.ap} AP, ${ST.cur.mm} Mana)">Cost: ${ap} AP${mana!=null?" · "+mana+" Mana":""}${note?" · "+esc(note):""}</span>`; }
 function renderS2(){
   const R=ST.roll; const d=C.dice;
   const hasCock=ST.id.genitals==="Cock"||ST.id.genitals==="Both"; const cockCovered=hasCock&&C.cov.parts.Genitalia&&C.cov.parts.Genitalia.covered;
@@ -128,7 +140,7 @@ function renderS2(){
    <div><label>${chk("roll.override",R.override,"Override dice")}</label>${num("roll.ovr",R.ovr)}</div>
    ${ST.id.type!=="Enemy"?`<div><label>Corruption to spend (${ST.cur.corrSpent}/${Math.abs(C.corr)} used)</label>${num("roll.corr",R.corr)}</div>`:""}
    <div><label>Situational ±</label>${num("roll.sit",R.sit)}</div>`;
-  const rollBtn=`<div class="flex" style="margin-top:10px">${noRoll?`<button class="alt rollwide" data-a="rollCombat" title="No roll needed: spends the cost and applies the effect">Cast</button>`:`<button class="alt rollwide" data-a="rollCombat" data-tip="${tip(combatPreview())}">Roll${autoD?" d"+autoD:""}</button>`}${d.disabled.has(rtype)?`<span class="badline">${RNAME[rtype]} is disabled by a status effect.</span>`:""}${R.part==="Cock"&&(rtype==="VIO"||rtype==="LEW")&&cockCovered?`<span class="warnline">The Cock must be Exposed to Lewd or Violate with it.</span>`:""}${R.part==="Cock"&&!hasCock?`<span class="warnline">This character has no Cock.</span>`:""}${rtype==="EVA"&&!d.EVA?`<span class="badline">Evasion disabled (${esc(d.why.bound||"")})</span>`:""}</div>`;
+  const rollBtn=`<div class="flex" style="margin-top:10px">${noRoll?`<button class="alt rollwide" data-a="rollCombat" title="No roll needed: spends the cost and applies the effect">Cast</button>`:`<button class="alt rollwide" data-a="rollCombat" data-tip="${tip(combatPreview())}">Roll${autoD?" d"+autoD:""}</button>`}${rollCostPreview()}${d.disabled.has(rtype)?`<span class="badline">${RNAME[rtype]} is disabled by a status effect.</span>`:""}${R.part==="Cock"&&(rtype==="VIO"||rtype==="LEW")&&cockCovered?`<span class="warnline">The Cock must be Exposed to Lewd or Violate with it.</span>`:""}${R.part==="Cock"&&!hasCock?`<span class="warnline">This character has no Cock.</span>`:""}${rtype==="EVA"&&!d.EVA?`<span class="badline">Evasion disabled (${esc(d.why.bound||"")})</span>`:""}</div>`;
   const result=`<div class="flex" style="margin-top:10px;align-items:stretch"><div class="result copyable" data-a="copyRoll" data-k="C" title="Click to copy a summary of this roll">${R.lastC?R.lastC.total:"–"}</div><div class="calc" style="flex:1">${R.lastC?esc(R.lastC.calc):"Roll to see the breakdown."}</div></div>`;
   const typeRow=`<div class="row"><div><label>Roll type</label>${sel("roll.type",rollTypeOptions(),rtype)}</div>
    <div><label>Using body part</label>${sel("roll.part",usingParts,R.part)}</div></div>`;

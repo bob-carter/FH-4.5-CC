@@ -380,3 +380,5 @@ body.split .pane .row>*{min-width:84px}
 .autoset{max-height:85vh;overflow:auto}
 .fxsus td:first-child b{color:var(--accent)}
 .sustaining .chip{margin:2px 4px 2px 0;display:inline-flex;gap:4px;align-items:center}
+#confirmpop{position:fixed;left:50%;top:calc(var(--hdr,48px) + 12px);transform:translateX(-50%) translateY(-10px);background:var(--panel);border:1px solid var(--accent);border-left:4px solid var(--accent);padding:8px 14px;border-radius:8px;opacity:0;pointer-events:none;transition:all .2s;z-index:101;max-width:min(420px,92vw);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#confirmpop.show{opacity:1;transform:translateX(-50%);pointer-events:auto;cursor:pointer}

@@ -31,7 +31,7 @@ function viewSeg(s){ const v=paneView(s); return `<span class="seg" title="Comba
 function headStats(s,sC,inline){ const n=(s.incoming||[]).length;
   const mb=sC.parts.find(p=>p.n==="Main Body")||sC.parts[0]; const mx=mb?sC.maxOf(mb.n):0, cu=mb?sC.hpOf(mb.n):0;
   const J=[["roll","Roll"],["hp","HP"],["status","Status"],["cloth","Clothing"],["ref","Modifiers"]];
-  const stats=`<span class="muted">${esc(mb?mb.n:"HP")}</span>${bar(cu,mx,"hp")}<b>${cu}/${mx}</b><span class="muted">AP</span><b>${s.cur.ap}/${sC.stats.AP}</b><span class="muted">PP</span><b>${s.cur.pp}/${sC.ppMax}</b>`;
+  const stats=`<span class="muted">${esc(mb?mb.n:"HP")}</span>${bar(cu,mx,"hp")}<b>${cu}/${mx}</b><span class="muted">AP</span><b>${s.cur.ap}/${sC.stats.AP}</b><span class="muted">PP</span><b>${s.cur.pp}/${sC.ppMax}</b><span class="muted">Mana</span><b>${s.cur.mm}/${sC.stats.MM}</b>`;
   const jump=`<nav class="jump">${n?`<a data-a="paneJump" data-k="inc" class="inc">⚔ ${n} incoming</a>`:""}${J.map(([k,l])=>`<a data-a="paneJump" data-k="${k}">${l}</a>`).join("")}</nav>`;
   return inline?`<span class="ph2">${stats}</span>${jump}`:`<div class="ph2">${stats}</div>${jump}`; }
 function layoutControls(){ if(TABS.length<2) return "";

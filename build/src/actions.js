@@ -361,7 +361,7 @@ const note=msg=>dlg(msg,{ok:"OK"});
 // ======================= EVENTS =======================
 const ACT={
   expand(el){ const v=el.dataset.v==="1", O=openOf(ST); for(const k in O) O[k]=v; ["s1","s2","s3","s4","s5","s5a","s6","s7","s8","s9"].forEach(k=>O[k]=v); commit(); },
-  rollCombat(){ doCombatRoll(); commit(); },
+  rollCombat(){ const sr=curSR(), L0=(ST.log||[])[0]; doCombatRoll(); commit(); const L1=(ST.log||[])[0]; if(sr&&L1&&L1!==L0) showConfirm(sr.name,L1.body); },   // a Special roll: brief confirmation
   rollSens(){ doSensRoll(); commit(); },
   climax(){ climax(); commit(); },
   promptBtn(el){ const p=ST.prompts.find(x=>x.id===el.dataset.id); if(!p) return; const b=p.btns[+el.dataset.i]; ST.prompts=ST.prompts.filter(x=>x!==p); if(b&&PROMPT_FN[b.fn]) PROMPT_FN[b.fn](b.arg); commit(); },
