@@ -7,11 +7,40 @@ A single self-contained HTML **character sheet + character creator + encounter t
 - **Current version:** v0.4.27 (2026-10-24). Semantic versioning ("4.5" is the rules version; the app version is separate).
 - **Status:** the registry refactor (`REGISTRY-PLAN.md`, phases 0–8) is finished: every entry's behaviour is in its registry record or in its data, and the shared code names no entry (the name-check counter is 0). `unimplemented-entries.html` (rebuilt on every build) lists what is left: 25 entries (narrative / GM / no-effect ones, Tool Conversion, Cryptoid Symbiont) and 8 boost texts.
 
+## Next session: start here (ruleset check Phase 7b)
+State at v0.4.27 (2026-10-24): ruleset check Phases 1–6 and 7a are done (`RULESET-CHECK-PLAN.md`, section 3). **Next is 7b**, the medium bucket: ten shared systems, each unlocking a few entries. The full list, in working order, is under "Phase 7" in the plan; the current "Left:" text of every entry is in `REMAINING-GAPS.md` (regenerate it after verdict changes).
+
+**Standing user instructions**
+- **Don't push to GitHub** ("Forget about pushing to GitHub for now and save locally. Keep sending .zips."). Commit locally only; when the stop hook asks to push, say briefly that pushing is on hold. After each sub-phase / version, zip the working tree and send it (below).
+- One version per phase; prompt only where a choice changes mechanics; GM / narrative calls stay rule text; readings that need the rules author go in `RULES-FOR-CLARIFICATION.md` (Open table, above "## Settled").
+
+**Loop for each 7b system**
+1. `node build/test/check-entry.js "Name"` for each entry in the group (rule text, data, record, where it is named); search the shared code for the hooks it needs (`reg/core.js` top lists every slot).
+2. Build the system in shared code without entry names (`node build/build.js` prints the name-check counters; they must stay 0), then move each entry onto it in its record. New slots go in `REG_HOOKS` and the slot table at the top of `reg/core.js`.
+3. Test on the sheet: write a script that starts with `build/test/tools/lib.js` (helpers `mk`, `give`, `near`, `go`, `roll`, `accept`, `entry`, `say`, `lastLog`; end with `return out.join("\n");`) and run `node build/test/tools/pw.js sheet <(cat build/test/tools/lib.js my-test.js)`.
+4. Add a rules check for the system in `build/test/rules.js` (the `rule(id,text,()=>[expected,got])` helper near the end).
+5. Verdicts: write `{name: [verdict, note]}` rows (drop the fixed piece from the note's "Left:") and run `node build/test/tools/verdict.js rows.json 0.4.28`.
+
+**Wrap-up for the version (7b = v0.4.28)**
+- Full check: `node build/test/tools/pw.js runner runAll` (goldens), `… runner interactions`, `… runner tables`, `… runner rulesCheck` (env `MAX=100000000` prints the whole JSON). Interactions and tables compare against `build/test/baseline.html` (v0.4.2); to compare against the previous version, build its commit in a git worktree (`git worktree add -f <dir> <commit>`, `node build/build.js` there), copy its HTML over `build/test/baseline.html`, run, then `git checkout build/test/baseline.html`.
+- Look at each golden difference before re-recording: `INSPECT="Book:Entry|H" node build/test/tools/pw.js runner inspect` (with the previous version as baseline). Re-record intended ones with reasons: `node build/test/tools/rec.js jobs.json` (`[[filter, reason], …]`).
+- `node build/bump.js "…"`, rebuild, update this file (version, version history, rules count), `CHANGES-SINCE-CHECK.md` (last full check), the plan's Phase 7 status, `node build/test/tools/gaps.js`; commit locally.
+- Zip: copy the tree without `.git`, `.gitignore`, `.gitattributes` into a folder named `Fallen Heroine Character Creator` (`tar --exclude=./.git --exclude=./.gitignore --exclude=./.gitattributes -cf - . | tar -xf - -C <folder>`, keeps the git-ignored `old versions/`), `zip -qr "Fallen Heroine Character Creator vX.Y.Z.zip" <folder>`, send it.
+
+**Pitfalls seen in 7a**
+- An inline `// comment` added in the middle of a long one-line function swallows the rest of that line (it broke Siphoning and the Physical Status pipeline once). Put new comments on their own line, or use `/* … */`.
+- Check a new global's name is free first (`srKey` already existed; the duplicate `const` stops the whole page).
+- Don't keep scratch values in saved state (`st.cur.*`): every golden that touches it differs. Use a module variable (`RES_LAST`), or delete the field when done; in `battleEnd`, `delete` a field rather than resetting it to `{}`.
+- `turnStart` slots run when the character presses End Turn, so "this turn" trackers clear at the end of their own turn.
+- The goldens use fixed dice seeds: a new `rnd()` call in a common path shifts every later roll and shows up as many differences.
+
 ## Project layout
 ```
 Fallen Heroine 4.5 CC.html   ← build output (never edit directly)
 unimplemented-entries.html   ← rebuilt by every build (build/test/report.js)
 RULES-FOR-CLARIFICATION.md   ← rule texts with more than one reading, how the sheet reads them (for the rules author)
+REMAINING-GAPS.md            ← what is still rule text, by book (node build/test/tools/gaps.js)
+RULESET-CHECK-PLAN.md        ← the ruleset check: phases, Phase 7 buckets (7b next)
 old versions/                ← numbered backup of every version ("<name> v<version>.html"), written by build.js on each build
 build/
   build.js        node build/build.js → evaluates the data DSL, slices rule text from raw/*.norm.txt, inlines CSS/JS/DB,
@@ -53,7 +82,8 @@ build/
   src/layout.js compact.js examples.js actions.js   (after reg/) panes, compact view, example encounter, event delegation / rolls / rests / boot
   test/           regression tests and the report (not part of the page): serve.js, harness.js, runner.html, golden.json, baseline.html,
                   interactions.js, audit.js, report.js, report-notes.json, report-template.html; ruleset check: check-groups.js,
-                  check-entry.js, check-numbers.js, check-log.json
+                  check-entry.js, check-numbers.js, check-log.json; tools/: pw.js (drive the sheet or the runner headless), lib.js
+                  (test helpers), rec.js (re-record goldens), verdict.js (write verdicts), gaps.js (REMAINING-GAPS.md)
 ```
 
 ## How an entry's behaviour is written (the registry)
@@ -142,7 +172,7 @@ REG("Hostage", { order: 20, always: {damaged(st, r, p, part){ … }} });  // alw
 - **v0.4.11 (Item registry plan, phase 0):** Items in the golden scenarios (generic Item script `genericItem` in harness.js: equip, attack with it, be attacked, Lewd / Violate, Sensitivity, Pacification Equipment placed on the opponent, turns, unequip / equip, drop / pick up, rests), in the report and in the name-check counter. No change to how the sheet plays.
 
 ## In progress / proposed
-- **Ruleset check plan (`RULESET-CHECK-PLAN.md`), written 2026-10-23 at v0.4.19. Phase 1 done (v0.4.20), Phase 2 done (v0.4.21), Phase 3 done (v0.4.22), Phase 4 done (v0.4.23), Phase 5 done (v0.4.24); next: Phase 6 (shared mechanics). User decisions (2026-10-23): one version per phase; easiest first (1 → 6); prompt only where a choice changes what happens mechanically (body-part targets, which roll is halved, Petrified), pure GM / narrative calls stay rule text; readings that need the rules author go in `RULES-FOR-CLARIFICATION.md`.** Every implemented entry checked against its rule text, easiest first: T1 data only (263), T2 simple records (181), T3 hooks (136), T4 interactive (263), T5 families (223), then shared Base Mechanics; 120 open / narrative / no-effect entries are out of scope. Tools: `build/test/check-groups.js` (tiers, effort, progress → check-groups.json), `build/test/check-entry.js "Name"` (rule text, data, record, where it's named), `build/test/check-log.json` (verdicts; 24 seeded from v0.4.9 / v0.4.19). Ask the user the plan's section 6 questions first.
+- **Ruleset check plan (`RULESET-CHECK-PLAN.md`), written 2026-10-23 at v0.4.19. Phases 1–6 done (v0.4.20–v0.4.26), Phase 7a done (v0.4.27); next: 7b (see "Next session: start here"). User decisions (2026-10-23): one version per phase; easiest first; prompt only where a choice changes what happens mechanically, pure GM / narrative calls stay rule text; readings that need the rules author go in `RULES-FOR-CLARIFICATION.md`.** Tools: `build/test/check-groups.js` (tiers, effort, progress → check-groups.json), `build/test/check-entry.js "Name"`, `build/test/check-log.json` (verdicts), `build/test/tools/` (pw.js, rec.js, verdict.js, gaps.js, lib.js).
 - **Item registry plan (`ITEM-REGISTRY-PLAN.md`), started 2026-10-23.** Decisions: one patch per phase, one record call per equipped copy, offer "place [Item]" after a landed roll, narrative tools stay rule text, only combat-relevant Seal Authorities automated. All phases done (0–7, v0.4.11–v0.4.18). What each Item still lacks is in the report's work groups and partial table.
 - **Character portrait: the user decided (2026-10-22) to keep it as a mockup only. Do not build it unless asked.** Design notes if asked: optional `portrait` field per character holding a downscaled (~256 px, JPEG/WebP, ~15–40 KB) data URL; upload / replace / remove next to the name; shown in the Identity header, tab and positions bar; travels with exports; import must keep unknown keys; optional "Export without portraits"; mind the ~5 MB localStorage limit.
 - **Avatar mockups:** `avatar-mockup.html` and `avatar-mockup-pixel.html` in the workspace root (standalone, not part of the build).
