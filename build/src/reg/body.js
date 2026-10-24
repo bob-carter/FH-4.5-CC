@@ -384,7 +384,7 @@ REG("G-Spot Expert",{
 REG("Gemstone Host",{
   order:20,
   // a Devil's Blessing can be Attacked directly (−50); the hit lowers the gem's OD (an Incendium imbue doubles it, as for Items)
-  itemTargets(st,o){ const e=BYKEY[o.key]; if(gemForm(o,e)!=="Devil’s Blessing") return; const A=advOf(o,e), S=gemStats(o,e); return [{id:"gem:"+o.id,label:"Gemstone on the "+(A.part||"Chest")+" ("+(A.od??S.od)+"/"+S.od+" OD)",pen:-50}]; },
+  itemTargets(st,o){ const e=BYKEY[o.key]; if(gemForm(o,e)!=="Devil’s Blessing") return; const A=advOf(o,e), S=gemStats(o,e); return [{id:"gem:"+o.id,label:"Gemstone on the "+(A.part||"Chest")+" ("+(A.od??S.od)+"/"+S.od+" OD)",pen:-50,unique:true}]; },
   itemTargetHit(st,o,p){ if((p.item||{}).id!=="gem:"+o.id) return; const e=BYKEY[o.key], A=advOf(o,e), S=gemStats(o,e); if(p.type==="GRA") return "Grapple on the Gemstone: no effect";
     const x=(p.imbue||[]).reduce((m,n)=>m*((IMBUE[n]&&IMBUE[n].itemX)||1),1), d=fl((p.dmg|0)*x), was=A.od??S.od; A.od=Math.max(0,was-d);
     return "Gemstone −"+d+" OD"+(x!==1?" (×"+x+")":"")+" ("+A.od+"/"+S.od+")"+(A.od<=0?": its Mana, MR and damage bonus drop to 0":""); },

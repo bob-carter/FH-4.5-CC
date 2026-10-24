@@ -1684,12 +1684,17 @@ function itemUseBtn(o,i){ const R=REGS[(BYKEY[o.key]||{}).n]; if(!R||!R.use||o.d
   return `<button class="sm alt" data-a="useItem" data-i="${i}" ${o.eq?"":"disabled"} title="${esc(o.eq?(c?"Costs "+c:""):"Equip it first")}">Use${c?" ("+esc(c)+")":""}</button>`; }
 function itemUIHTML(o,i){ const R=REGS[(BYKEY[o.key]||{}).n]; if(!R||typeof R.itemUI!=="function"||o.dropped) return ""; const h=regSafe(R,"itemUI",()=>R.itemUI(ST,o,i)); return h?`<span class="flex tiny itui">${h}</span>`:""; }
 // Use: cost (with "Abilities spend their cost"), the record's effect ("by hand": only logged), then consumption (quantity or OD)
-function useItem(i){ const o=ST.items[i], e=o&&BYKEY[o.key], R=e&&REGS[e.n]; if(!R||!R.use||!o.eq||o.dropped) return; const U=R.use, c=itemUseCost(U,o);
+// Item Proficiency on use: Something (proficient: again this turn for 0 AP; skill issue: double AP), Ordinary (proficient: +2 SP;
+// skill issue: a d2, on a 2 it fails and its ID drops to 0)
+function useItem(i){ const o=ST.items[i], e=o&&BYKEY[o.key], R=e&&REGS[e.n]; if(!R||!R.use||!o.eq||o.dropped) return; const U=R.use, c=Object.assign({},itemUseCost(U,o)), ip=ipState(ST);
+  if(e.s==="Something"&&c.AP){ if(ip.bad.has("Something")) c.AP*=2; else if(ip.pro.has("Something")&&o.usedTurn===ST.cur.turn&&ST.cur.inBattle) c.AP=0; }
   if(auto("abilityCost")){ if((c.AP|0)>ST.cur.ap){ note(e.n+" needs "+c.AP+" AP."); return; } if((c.MM|0)>ST.cur.mm){ note(e.n+" needs "+c.MM+" Mana."); return; } }
+  if(e.s==="Ordinary"&&ip.bad.has("Ordinary")&&!o.manual){ const r=rnd(2); if(r===2){ if(auto("abilityCost")&&c.AP) ST.cur.ap-=c.AP; const mx=itemProps(e,o).od; if(mx!=null){ o.od=0; o.broken=1; } o.eq=false; log(itemName(o),"Skill issue: d2 = 2, a spectacular failure"+(mx!=null?" (ID 0)":"")); commit(); return; } }
   const res=o.manual?"used (by hand: apply its effect from the rule text)":regSafe(R,"use",()=>U.run?U.run(ST,o,i):"used"); if(res===false) return;
+  o.usedTurn=ST.cur.turn; let ipx=""; if(e.s==="Ordinary"&&ip.pro.has("Ordinary")){ ST.cur.sp=Math.min(C.stats.SP,(ST.cur.sp|0)+2); ipx=" · Ordinary proficiency: +2 SP"; }
   if(auto("abilityCost")){ if(c.AP) ST.cur.ap-=c.AP; if(c.MM) ST.cur.mm-=c.MM; if(c.SP) ST.cur.sp=Math.max(0,ST.cur.sp-c.SP); }
   let gone=""; if(typeof U.consume==="function"?U.consume(o):U.consume){ if((o.qty||1)>1) o.qty=(o.qty||1)-1; else { ST.items.splice(i,1); gone=" · used up"; } }
-  log(itemName(o),(res||"used")+(auto("abilityCost")&&Object.keys(c).length?" · −"+Object.entries(c).map(([k,v])=>v+" "+k).join(", "):"")+gone); commit(); }
+  log(itemName(o),(res||"used")+ipx+(auto("abilityCost")&&Object.keys(c).filter(k=>c[k]).length?" · −"+Object.entries(c).filter(([,v])=>v).map(([k,v])=>v+" "+k).join(", "):"")+gone); commit(); }
 const ITEM_ACT={ useItem(el){ useItem(+el.dataset.i); } };
 // Something of Note: choose how it is equipped; worn clothing types appear in the clothing layers as a linked piece
 function sonControls(i,o){ const m=o.mode||"Held"; let h=sel(`items.${i}.mode`,["Held","Wearable","Insertable"],m,'style="width:auto" title="How this Something is equipped"');
@@ -1766,8 +1771,12 @@ const CLOTHAIM_ACT={
 const ITEM_AIM_PEN=-20;
 // item.noAim (a value or a function (st, o)): it can't be aimed at (Cufflink; Eyewear under an Enclosed Helmet; loaded Special Ammo)
 const itemNoAim=(st,o)=>{ const n=itemRec(BYKEY[o.key]).noAim; return typeof n==="function"?!!n(st,o):!!n; };
-function itemAimList(t){ const L=(t.items||[]).filter(o=>BYKEY[o.key]&&!o.hidden&&!o.stored&&!itemNoAim(t,o)).map(o=>{ const ip=itemProps(BYKEY[o.key],o), od=o.od??ip.od; return {id:o.id,label:itemName(o)+(od!=null?" ("+od+"/"+ip.od+" OD)":"")+(o.dropped?" · dropped":"")+(o.broken?" · destroyed":""),pen:o.dropped?0:ITEM_AIM_PEN,dropped:!!o.dropped}; });
-  return REG_N?L.concat(...regFire("itemTargets",t).filter(Array.isArray)):L; }
+// an equipped Unique Item (given by an entry; the Gemstone): Item Proficiency moves the penalty by half Max SP (the holder's when
+// proficient, the attacker's on a skill issue)
+function itemAimList(t){ const L=(t.items||[]).filter(o=>BYKEY[o.key]&&!o.hidden&&!o.stored&&!itemNoAim(t,o)).map(o=>{ const ip=itemProps(BYKEY[o.key],o), od=o.od??ip.od; return {id:o.id,label:itemName(o)+(od!=null?" ("+od+"/"+ip.od+" OD)":"")+(o.dropped?" · dropped":"")+(o.broken?" · destroyed":""),pen:o.dropped?0:ITEM_AIM_PEN,dropped:!!o.dropped,unique:!!o.unique&&!!o.eq}; });
+  const all=REG_N?L.concat(...regFire("itemTargets",t).filter(Array.isArray)):L, s=ipState(t);
+  if(s.pro.has("Unique")||s.bad.has("Unique")) all.forEach(x=>{ if(!x.unique||x.dropped) return; if(s.pro.has("Unique")) x.pen-=fl((computeFor(t).stats.SP|0)/2); if(s.bad.has("Unique")) x.pen+=fl((computeFor(ST).stats.SP|0)/2); });
+  return all; }
 function canAimItem(t){ const k=ST.roll.type||""; return !!t&&(k==="ATT"||k==="GRA"||k.startsWith("SPELL:"))&&itemAimList(t).length>0; }
 function itemAimControls(t){ const R=ST.roll, L=itemAimList(t); if(!L.some(x=>x.id===R.vsItem)) R.vsItem=(L[0]||{}).id||"";
   const x=L.find(y=>y.id===R.vsItem); return `<div style="flex:2"><label>Item</label>${sel("roll.vsItem",L.map(y=>[y.id,y.label+" · "+y.pen]),R.vsItem)}</div>${x&&x.dropped?'<div class="tiny muted" style="flex-basis:100%">Dropped: hit without a roll.</div>':""}`; }
@@ -1934,7 +1943,7 @@ const IP_CATS={
  "High Tech":["Opponents can't interfere with their Tech Items (or cybernetic parts, Metallic Frame, R.A.P.E, Mech Suit…) using Tech Savvy Traits.","Can't reverse Tech Savvy effects or repair Tech Items."],
  "Pacification Equipment":["Spend double AP for a roll at max strength for their dice size with Pacification Equipment.","AP cost of using Pacification Equipment is doubled."],
  "Something":["All actions with a Something Item can be performed again for 0 AP.","All actions with a Something Item cost double AP."],
- "Unique":["See the Item Proficiency rule text for Unique Items.","See the Item Proficiency rule text for Unique Items."]};
+ "Unique":["Opponents aiming at their equipped Unique Item (one given by a Characteristic or Trait, the Gemstone) take −½ their Max SP.","Opponents aiming at their equipped Unique Item get +½ the opponent's Max SP."]};
 function ipState(st){ const o=advChar(st,"Item Proficiency"); const r={pro:new Set(),bad:new Set()}; if(!o) return r; (advOf(o,BYKEY[o.key]).pairs||[]).forEach(p=>{ if(p.pro) r.pro.add(p.pro); if(p.bad) r.bad.add(p.bad); }); return r; }
 
 // ---------------------------------------------------------------- MANA BARRIER
@@ -2949,7 +2958,8 @@ const ABIL={
 // abilities that place an effect (effects engine)
 const boundByMe=()=>TABS.filter(t=>t!==ST&&Object.values(t.boundBy||{}).some(b=>b&&b.by===TAB_ID(ST)));
 
-function repairable(){ return ST.items.filter(o=>BYKEY[o.key]).map(o=>[o,itemProps(BYKEY[o.key],o).od]).filter(([o,mx])=>mx&&(o.od??mx)<mx); }
+// a High Tech skill issue (Item Proficiency) can't repair Tech Items
+function repairable(){ const noTech=ipState(ST).bad.has("High Tech"); return ST.items.filter(o=>BYKEY[o.key]&&!(noTech&&BYKEY[o.key].s==="High Tech")).map(o=>[o,itemProps(BYKEY[o.key],o).od]).filter(([o,mx])=>mx&&(o.od??mx)<mx); }
 // entries listed in the panel: known abilities, plus Active entries that aren't rolls (special rolls are in the roll-type list), Spells or handled elsewhere
 const ABIL_SKIP=new Set(["Parry","Counter Dodge",DTF,"Swift Form","Feint","Shake It Off","Cast By Style","Cast From Lewd","Cast From Body"]);
 function abilEntries(){ const seen=new Set(), out=[];
@@ -3112,7 +3122,8 @@ function chargeClear(){ (ENC.charges||[]).slice().forEach(c=>chargeDrop(c.t)); E
 
 // ---- created items and copies
 const ITEM_KEY=n=>(E.find(e=>e.n===n)||{}).key;
-function giveItem(st,name,label,extra){ const k=ITEM_KEY(name); if(!k) return ""; st.items.push(Object.assign({id:uid(),key:k,tier:0,tier2:0,v:0,k:{},c:{},on:true,eq:true,qty:1,mods:[],label},extra||{})); return label; }
+// an Item given by a Characteristic or Trait is a Unique Item (o.unique: Item Proficiency's Unique category)
+function giveItem(st,name,label,extra){ const k=ITEM_KEY(name); if(!k) return ""; st.items.push(Object.assign({id:uid(),key:k,tier:0,tier2:0,v:0,k:{},c:{},on:true,eq:true,qty:1,mods:[],label,unique:1},extra||{})); return label; }
 function copyTraitOptions(book){ const seen=new Map(); TABS.filter(t=>t!==ST).forEach(t=>t.traits.forEach(o=>{ const e=BYKEY[o.key]; if(e&&e.b===book&&!hasName(ST,e.n)) seen.set(e.key,e.n); })); return [...seen].map(([k,n])=>[k,n]); }
 function copyTrait(key,src){ { const keep=regReduce("copyKeep",ST,0,src), old=ST.traits.filter(o=>o.copied===src), drop=old.slice(0,Math.max(0,old.length-keep)); ST.traits=ST.traits.filter(o=>!drop.includes(o)); } ST.traits.push({id:uid(),key,tier:0,tier2:0,v:0,k:{},c:{},on:true,copied:src,free:true}); return BYKEY[key].n+" copied ("+src+")"; }
 
@@ -4400,7 +4411,7 @@ REG("G-Spot Expert",{
 REG("Gemstone Host",{
   order:20,
   // a Devil's Blessing can be Attacked directly (−50); the hit lowers the gem's OD (an Incendium imbue doubles it, as for Items)
-  itemTargets(st,o){ const e=BYKEY[o.key]; if(gemForm(o,e)!=="Devil’s Blessing") return; const A=advOf(o,e), S=gemStats(o,e); return [{id:"gem:"+o.id,label:"Gemstone on the "+(A.part||"Chest")+" ("+(A.od??S.od)+"/"+S.od+" OD)",pen:-50}]; },
+  itemTargets(st,o){ const e=BYKEY[o.key]; if(gemForm(o,e)!=="Devil’s Blessing") return; const A=advOf(o,e), S=gemStats(o,e); return [{id:"gem:"+o.id,label:"Gemstone on the "+(A.part||"Chest")+" ("+(A.od??S.od)+"/"+S.od+" OD)",pen:-50,unique:true}]; },
   itemTargetHit(st,o,p){ if((p.item||{}).id!=="gem:"+o.id) return; const e=BYKEY[o.key], A=advOf(o,e), S=gemStats(o,e); if(p.type==="GRA") return "Grapple on the Gemstone: no effect";
     const x=(p.imbue||[]).reduce((m,n)=>m*((IMBUE[n]&&IMBUE[n].itemX)||1),1), d=fl((p.dmg|0)*x), was=A.od??S.od; A.od=Math.max(0,was-d);
     return "Gemstone −"+d+" OD"+(x!==1?" (×"+x+")":"")+" ("+A.od+"/"+S.od+")"+(A.od<=0?": its Mana, MR and damage bonus drop to 0":""); },
@@ -5435,7 +5446,17 @@ REG("Inner Confidence",{
     defended(st,p,k,A){ if(A&&(OFFR.includes(p.type)||p.type==="SPELL")) A.cur.icNet=(A.cur.icNet|0)-1; },
     battleStart(st){ st.cur.icNet=0; }, battleEnd(st){ st.cur.icNet=0; } }
 });
+// a roll that could place an equipped Pacification Equipment piece (its roll types)
+const ipPE=st=>{ const t=st.roll.type||""; return (st.items||[]).some(o=>itemActive(o)&&BYKEY[o.key].g==="Pacification Equipment"&&peRolls(BYKEY[o.key]).includes(t)); };
 REG("Item Proficiency",{
+  order:20,
+  // Pacification Equipment: proficient, double AP for a roll at the dice's maximum (roll.peMax); skill issue, the AP cost doubled
+  apCost(st,o,w){ if(!ipPE(st)) return w; const s=ipState(st); if(s.bad.has("Pacification Equipment")) w*=2; if(s.pro.has("Pacification Equipment")&&st.roll.peMax) w*=2; return w; },
+  raw(st,o,r,dice){ if(st.roll.peMax&&ipState(st).pro.has("Pacification Equipment")&&ipPE(st)&&r<dice) return [dice,"Pacification Equipment proficiency: maximum Strength (double AP)"]; },
+  rollUI(st){ return ipState(st).pro.has("Pacification Equipment")&&ipPE(st)?`<div class="shrink"><label>&nbsp;</label>${chk("roll.peMax",st.roll.peMax,"Max Strength (double AP)")}</div>`:""; },
+  afterRoll(st){ if(st.roll.peMax) st.roll.peMax=false; },
+  // High Tech proficient: opponents' Tech Savvy Traits don't reach them (their Tech Items, cybernetics, Metallic Frame …)
+  immuneTest(st,o,n,b,e){ return !!(e&&e.g==="Tech Savvy"&&ipState(st).pro.has("High Tech")); },
   advanced: {
   init(o,e){ const pro=[],bad=[]; (e.k||[]).forEach((k,j)=>{ if(!((o.k||{})[j]|0)) return; const m=k[0].match(/^(Proficient|Skill Issue): (.*)$/); if(m) (m[1]==="Proficient"?pro:bad).push(m[2]); }); o.adv.pairs=[0,1,2].map(j=>({pro:pro[j]||"",bad:bad[j]||""})); },
   contrib(o,e,X){ const s=ipState(X.st); const eqItems=X.st.items.filter(it=>it.eq&&!it.dropped&&BYKEY[it.key]);
@@ -8834,8 +8855,11 @@ REG("Explosive Crash",{
     land:p=>{ const n=p.boomFx; if(n&&!ST.status.some(s=>s.name===n)){ ST.status.push({name:n,turns:(STATUS[n]||{}).turns??null}); return "Explosive: "+n; } },
     info:()=>({boomFx:(boomOf(ST)||{}).fxArg||""}),
     after:()=>{ const o=boomOf(ST); if(!o) return; if((o.qty||1)>1) o.qty--; else ST.items.splice(ST.items.indexOf(o),1); }},
-  // damage to its carrier sets it off: its damage to the carrier (the body part hit, or all of them for the wider blasts)
-  struck(T,o,A,p,dealt){ if(!(dealt>0)) return; const d=boomDmg(o); const i=T.items.indexOf(o); if(i>=0){ if((o.qty||1)>1) o.qty--; else T.items.splice(i,1); }
+  // damage to its carrier sets it off: its damage to the carrier (the body part hit, or all of them for the wider blasts);
+  // Item Proficiency: proficient, unaffected by their own Explosives; skill issue, an equipped one goes off after 1 turn
+  equip(st,o){ if(ipState(st).bad.has("Explosive Crash")) o.armed=st.cur.turn; },
+  turnStart(st,o,notes){ if(o.armed==null||st.cur.turn<=o.armed) return; delete o.armed; const t=REGS["Explosive Crash"].struck(st,o,null,{part:"Main Body"},1); if(t) notes.push("Skill issue: "+t); },
+  struck(T,o,A,p,dealt){ if(!(dealt>0)) return; const d=ipState(T).pro.has("Explosive Crash")?0:boomDmg(o); const i=T.items.indexOf(o); if(i>=0){ if((o.qty||1)>1) o.qty--; else T.items.splice(i,1); }
     const part=p.part||"Main Body", c=computeFor(T); if(boomWide(o)||/Small/.test((tierOf(BYKEY[o.key],o,2)||[""])[0])) c.parts.forEach(x=>{ T.hp[x.n]=Math.max(0,c.hpOf(x.n)-d); }); else T.hp[part]=Math.max(0,c.hpOf(part)-d);
     return "Explosive set off early: "+d+" damage"+(boomWide(o)?" to "+tabName(T)+" and everyone in its blast (apply to the others by hand)":" to "+tabName(T)); }
 });
@@ -8848,10 +8872,14 @@ REG("Special Ammo",{
   item: {noAim:(st,o)=>!!o.eq},
   proficiency: ["Can unload multiple Ammo equipped to a Weapon from a single Attack.","Each use damages the Weapon by the Ammo's Extra Physical Damage."],
   tierGate(st,o){ return !rangedHeld(st); },
-  offensiveRoll(st,o,key){ if(key!=="ATT"||!rangedHeld(st)||!st.roll.weapon) return; const w=st.items.find(x=>x.id===st.roll.weapon); if(!w||!/^Ranged/.test((tierOf(BYKEY[w.key],w,2)||[""])[0])) return; if((o.qty||1)>1) o.qty--; else st.items.splice(st.items.indexOf(o),1);
+  // proficient: a volley (o.volley Ammo) from one Attack, each adding its EPD
+  itemUI: (st,o,i)=>ipState(st).pro.has("Special Ammo")?`<label class="inline">Per Attack ${num(`items.${i}.volley`,o.volley||1,"s",'min="1"')}</label>`:"",
+  preRoll(st,o){ const n=Math.min(o.volley|0,o.qty||1); st.temps=st.temps.filter(t=>t.name!=="Special Ammo volley"); if(n>1&&ipState(st).pro.has("Special Ammo")&&(st.roll.type||"")==="ATT"&&rangedHeld(st)){ st.temps.push({id:uid(),name:"Special Ammo volley",src:"Special Ammo",mods:{EPD:([2,4,8,16,32][o.tier|0]||2)*(n-1)},next:true}); C=compute(st); } },
+  offensiveRoll(st,o,key){ if(key!=="ATT"||!rangedHeld(st)||!st.roll.weapon) return; const w=st.items.find(x=>x.id===st.roll.weapon); if(!w||!/^Ranged/.test((tierOf(BYKEY[w.key],w,2)||[""])[0])) return;
+    const vol=st.temps.some(t=>t.name==="Special Ammo volley")?Math.min(o.volley|0,o.qty||1):1; st.temps=st.temps.filter(t=>t.name!=="Special Ammo volley"); for(let k=0;k<vol;k++){ if((o.qty||1)>1) o.qty--; else { st.items.splice(st.items.indexOf(o),1); break; } }
     // Item Proficiency skill issue: the Weapon takes the Ammo's EPD as damage
     let x=""; if(ipState(st).bad.has("Special Ammo")){ const d=[2,4,8,16,32][o.tier|0]||2, mx=itemProps(BYKEY[w.key],w).od; if(mx){ w.od=Math.max(0,(w.od??mx)-d); x=" (skill issue: the Weapon −"+d+" OD)"; } }
-    return " · Special Ammo used"+x; }
+    return " · Special Ammo used"+(vol>1?" ×"+vol+" (volley)":"")+x; }
 });
 
 // ======================= APPAREL (Item registry plan, phase 4) =======================

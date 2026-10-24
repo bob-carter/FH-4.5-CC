@@ -135,12 +135,17 @@ function itemUseBtn(o,i){ const R=REGS[(BYKEY[o.key]||{}).n]; if(!R||!R.use||o.d
   return `<button class="sm alt" data-a="useItem" data-i="${i}" ${o.eq?"":"disabled"} title="${esc(o.eq?(c?"Costs "+c:""):"Equip it first")}">Use${c?" ("+esc(c)+")":""}</button>`; }
 function itemUIHTML(o,i){ const R=REGS[(BYKEY[o.key]||{}).n]; if(!R||typeof R.itemUI!=="function"||o.dropped) return ""; const h=regSafe(R,"itemUI",()=>R.itemUI(ST,o,i)); return h?`<span class="flex tiny itui">${h}</span>`:""; }
 // Use: cost (with "Abilities spend their cost"), the record's effect ("by hand": only logged), then consumption (quantity or OD)
-function useItem(i){ const o=ST.items[i], e=o&&BYKEY[o.key], R=e&&REGS[e.n]; if(!R||!R.use||!o.eq||o.dropped) return; const U=R.use, c=itemUseCost(U,o);
+// Item Proficiency on use: Something (proficient: again this turn for 0 AP; skill issue: double AP), Ordinary (proficient: +2 SP;
+// skill issue: a d2, on a 2 it fails and its ID drops to 0)
+function useItem(i){ const o=ST.items[i], e=o&&BYKEY[o.key], R=e&&REGS[e.n]; if(!R||!R.use||!o.eq||o.dropped) return; const U=R.use, c=Object.assign({},itemUseCost(U,o)), ip=ipState(ST);
+  if(e.s==="Something"&&c.AP){ if(ip.bad.has("Something")) c.AP*=2; else if(ip.pro.has("Something")&&o.usedTurn===ST.cur.turn&&ST.cur.inBattle) c.AP=0; }
   if(auto("abilityCost")){ if((c.AP|0)>ST.cur.ap){ note(e.n+" needs "+c.AP+" AP."); return; } if((c.MM|0)>ST.cur.mm){ note(e.n+" needs "+c.MM+" Mana."); return; } }
+  if(e.s==="Ordinary"&&ip.bad.has("Ordinary")&&!o.manual){ const r=rnd(2); if(r===2){ if(auto("abilityCost")&&c.AP) ST.cur.ap-=c.AP; const mx=itemProps(e,o).od; if(mx!=null){ o.od=0; o.broken=1; } o.eq=false; log(itemName(o),"Skill issue: d2 = 2, a spectacular failure"+(mx!=null?" (ID 0)":"")); commit(); return; } }
   const res=o.manual?"used (by hand: apply its effect from the rule text)":regSafe(R,"use",()=>U.run?U.run(ST,o,i):"used"); if(res===false) return;
+  o.usedTurn=ST.cur.turn; let ipx=""; if(e.s==="Ordinary"&&ip.pro.has("Ordinary")){ ST.cur.sp=Math.min(C.stats.SP,(ST.cur.sp|0)+2); ipx=" · Ordinary proficiency: +2 SP"; }
   if(auto("abilityCost")){ if(c.AP) ST.cur.ap-=c.AP; if(c.MM) ST.cur.mm-=c.MM; if(c.SP) ST.cur.sp=Math.max(0,ST.cur.sp-c.SP); }
   let gone=""; if(typeof U.consume==="function"?U.consume(o):U.consume){ if((o.qty||1)>1) o.qty=(o.qty||1)-1; else { ST.items.splice(i,1); gone=" · used up"; } }
-  log(itemName(o),(res||"used")+(auto("abilityCost")&&Object.keys(c).length?" · −"+Object.entries(c).map(([k,v])=>v+" "+k).join(", "):"")+gone); commit(); }
+  log(itemName(o),(res||"used")+ipx+(auto("abilityCost")&&Object.keys(c).filter(k=>c[k]).length?" · −"+Object.entries(c).filter(([,v])=>v).map(([k,v])=>v+" "+k).join(", "):"")+gone); commit(); }
 const ITEM_ACT={ useItem(el){ useItem(+el.dataset.i); } };
 // Something of Note: choose how it is equipped; worn clothing types appear in the clothing layers as a linked piece
 function sonControls(i,o){ const m=o.mode||"Held"; let h=sel(`items.${i}.mode`,["Held","Wearable","Insertable"],m,'style="width:auto" title="How this Something is equipped"');

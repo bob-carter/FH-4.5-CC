@@ -146,7 +146,7 @@ const IP_CATS={
  "High Tech":["Opponents can't interfere with their Tech Items (or cybernetic parts, Metallic Frame, R.A.P.E, Mech Suit…) using Tech Savvy Traits.","Can't reverse Tech Savvy effects or repair Tech Items."],
  "Pacification Equipment":["Spend double AP for a roll at max strength for their dice size with Pacification Equipment.","AP cost of using Pacification Equipment is doubled."],
  "Something":["All actions with a Something Item can be performed again for 0 AP.","All actions with a Something Item cost double AP."],
- "Unique":["See the Item Proficiency rule text for Unique Items.","See the Item Proficiency rule text for Unique Items."]};
+ "Unique":["Opponents aiming at their equipped Unique Item (one given by a Characteristic or Trait, the Gemstone) take −½ their Max SP.","Opponents aiming at their equipped Unique Item get +½ the opponent's Max SP."]};
 function ipState(st){ const o=advChar(st,"Item Proficiency"); const r={pro:new Set(),bad:new Set()}; if(!o) return r; (advOf(o,BYKEY[o.key]).pairs||[]).forEach(p=>{ if(p.pro) r.pro.add(p.pro); if(p.bad) r.bad.add(p.bad); }); return r; }
 
 // ---------------------------------------------------------------- MANA BARRIER

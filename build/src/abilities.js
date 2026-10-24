@@ -70,7 +70,8 @@ const ABIL={
 // abilities that place an effect (effects engine)
 const boundByMe=()=>TABS.filter(t=>t!==ST&&Object.values(t.boundBy||{}).some(b=>b&&b.by===TAB_ID(ST)));
 
-function repairable(){ return ST.items.filter(o=>BYKEY[o.key]).map(o=>[o,itemProps(BYKEY[o.key],o).od]).filter(([o,mx])=>mx&&(o.od??mx)<mx); }
+// a High Tech skill issue (Item Proficiency) can't repair Tech Items
+function repairable(){ const noTech=ipState(ST).bad.has("High Tech"); return ST.items.filter(o=>BYKEY[o.key]&&!(noTech&&BYKEY[o.key].s==="High Tech")).map(o=>[o,itemProps(BYKEY[o.key],o).od]).filter(([o,mx])=>mx&&(o.od??mx)<mx); }
 // entries listed in the panel: known abilities, plus Active entries that aren't rolls (special rolls are in the roll-type list), Spells or handled elsewhere
 const ABIL_SKIP=new Set(["Parry","Counter Dodge",DTF,"Swift Form","Feint","Shake It Off","Cast By Style","Cast From Lewd","Cast From Body"]);
 function abilEntries(){ const seen=new Set(), out=[];

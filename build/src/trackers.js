@@ -109,7 +109,8 @@ function chargeClear(){ (ENC.charges||[]).slice().forEach(c=>chargeDrop(c.t)); E
 
 // ---- created items and copies
 const ITEM_KEY=n=>(E.find(e=>e.n===n)||{}).key;
-function giveItem(st,name,label,extra){ const k=ITEM_KEY(name); if(!k) return ""; st.items.push(Object.assign({id:uid(),key:k,tier:0,tier2:0,v:0,k:{},c:{},on:true,eq:true,qty:1,mods:[],label},extra||{})); return label; }
+// an Item given by a Characteristic or Trait is a Unique Item (o.unique: Item Proficiency's Unique category)
+function giveItem(st,name,label,extra){ const k=ITEM_KEY(name); if(!k) return ""; st.items.push(Object.assign({id:uid(),key:k,tier:0,tier2:0,v:0,k:{},c:{},on:true,eq:true,qty:1,mods:[],label,unique:1},extra||{})); return label; }
 function copyTraitOptions(book){ const seen=new Map(); TABS.filter(t=>t!==ST).forEach(t=>t.traits.forEach(o=>{ const e=BYKEY[o.key]; if(e&&e.b===book&&!hasName(ST,e.n)) seen.set(e.key,e.n); })); return [...seen].map(([k,n])=>[k,n]); }
 function copyTrait(key,src){ { const keep=regReduce("copyKeep",ST,0,src), old=ST.traits.filter(o=>o.copied===src), drop=old.slice(0,Math.max(0,old.length-keep)); ST.traits=ST.traits.filter(o=>!drop.includes(o)); } ST.traits.push({id:uid(),key,tier:0,tier2:0,v:0,k:{},c:{},on:true,copied:src,free:true}); return BYKEY[key].n+" copied ("+src+")"; }
 

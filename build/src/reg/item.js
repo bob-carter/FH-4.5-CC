@@ -369,8 +369,11 @@ REG("Explosive Crash",{
     land:p=>{ const n=p.boomFx; if(n&&!ST.status.some(s=>s.name===n)){ ST.status.push({name:n,turns:(STATUS[n]||{}).turns??null}); return "Explosive: "+n; } },
     info:()=>({boomFx:(boomOf(ST)||{}).fxArg||""}),
     after:()=>{ const o=boomOf(ST); if(!o) return; if((o.qty||1)>1) o.qty--; else ST.items.splice(ST.items.indexOf(o),1); }},
-  // damage to its carrier sets it off: its damage to the carrier (the body part hit, or all of them for the wider blasts)
-  struck(T,o,A,p,dealt){ if(!(dealt>0)) return; const d=boomDmg(o); const i=T.items.indexOf(o); if(i>=0){ if((o.qty||1)>1) o.qty--; else T.items.splice(i,1); }
+  // damage to its carrier sets it off: its damage to the carrier (the body part hit, or all of them for the wider blasts);
+  // Item Proficiency: proficient, unaffected by their own Explosives; skill issue, an equipped one goes off after 1 turn
+  equip(st,o){ if(ipState(st).bad.has("Explosive Crash")) o.armed=st.cur.turn; },
+  turnStart(st,o,notes){ if(o.armed==null||st.cur.turn<=o.armed) return; delete o.armed; const t=REGS["Explosive Crash"].struck(st,o,null,{part:"Main Body"},1); if(t) notes.push("Skill issue: "+t); },
+  struck(T,o,A,p,dealt){ if(!(dealt>0)) return; const d=ipState(T).pro.has("Explosive Crash")?0:boomDmg(o); const i=T.items.indexOf(o); if(i>=0){ if((o.qty||1)>1) o.qty--; else T.items.splice(i,1); }
     const part=p.part||"Main Body", c=computeFor(T); if(boomWide(o)||/Small/.test((tierOf(BYKEY[o.key],o,2)||[""])[0])) c.parts.forEach(x=>{ T.hp[x.n]=Math.max(0,c.hpOf(x.n)-d); }); else T.hp[part]=Math.max(0,c.hpOf(part)-d);
     return "Explosive set off early: "+d+" damage"+(boomWide(o)?" to "+tabName(T)+" and everyone in its blast (apply to the others by hand)":" to "+tabName(T)); }
 });
@@ -383,10 +386,14 @@ REG("Special Ammo",{
   item: {noAim:(st,o)=>!!o.eq},
   proficiency: ["Can unload multiple Ammo equipped to a Weapon from a single Attack.","Each use damages the Weapon by the Ammo's Extra Physical Damage."],
   tierGate(st,o){ return !rangedHeld(st); },
-  offensiveRoll(st,o,key){ if(key!=="ATT"||!rangedHeld(st)||!st.roll.weapon) return; const w=st.items.find(x=>x.id===st.roll.weapon); if(!w||!/^Ranged/.test((tierOf(BYKEY[w.key],w,2)||[""])[0])) return; if((o.qty||1)>1) o.qty--; else st.items.splice(st.items.indexOf(o),1);
+  // proficient: a volley (o.volley Ammo) from one Attack, each adding its EPD
+  itemUI: (st,o,i)=>ipState(st).pro.has("Special Ammo")?`<label class="inline">Per Attack ${num(`items.${i}.volley`,o.volley||1,"s",'min="1"')}</label>`:"",
+  preRoll(st,o){ const n=Math.min(o.volley|0,o.qty||1); st.temps=st.temps.filter(t=>t.name!=="Special Ammo volley"); if(n>1&&ipState(st).pro.has("Special Ammo")&&(st.roll.type||"")==="ATT"&&rangedHeld(st)){ st.temps.push({id:uid(),name:"Special Ammo volley",src:"Special Ammo",mods:{EPD:([2,4,8,16,32][o.tier|0]||2)*(n-1)},next:true}); C=compute(st); } },
+  offensiveRoll(st,o,key){ if(key!=="ATT"||!rangedHeld(st)||!st.roll.weapon) return; const w=st.items.find(x=>x.id===st.roll.weapon); if(!w||!/^Ranged/.test((tierOf(BYKEY[w.key],w,2)||[""])[0])) return;
+    const vol=st.temps.some(t=>t.name==="Special Ammo volley")?Math.min(o.volley|0,o.qty||1):1; st.temps=st.temps.filter(t=>t.name!=="Special Ammo volley"); for(let k=0;k<vol;k++){ if((o.qty||1)>1) o.qty--; else { st.items.splice(st.items.indexOf(o),1); break; } }
     // Item Proficiency skill issue: the Weapon takes the Ammo's EPD as damage
     let x=""; if(ipState(st).bad.has("Special Ammo")){ const d=[2,4,8,16,32][o.tier|0]||2, mx=itemProps(BYKEY[w.key],w).od; if(mx){ w.od=Math.max(0,(w.od??mx)-d); x=" (skill issue: the Weapon −"+d+" OD)"; } }
-    return " · Special Ammo used"+x; }
+    return " · Special Ammo used"+(vol>1?" ×"+vol+" (volley)":"")+x; }
 });
 
 // ======================= APPAREL (Item registry plan, phase 4) =======================

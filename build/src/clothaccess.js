@@ -67,8 +67,12 @@ const CLOTHAIM_ACT={
 const ITEM_AIM_PEN=-20;
 // item.noAim (a value or a function (st, o)): it can't be aimed at (Cufflink; Eyewear under an Enclosed Helmet; loaded Special Ammo)
 const itemNoAim=(st,o)=>{ const n=itemRec(BYKEY[o.key]).noAim; return typeof n==="function"?!!n(st,o):!!n; };
-function itemAimList(t){ const L=(t.items||[]).filter(o=>BYKEY[o.key]&&!o.hidden&&!o.stored&&!itemNoAim(t,o)).map(o=>{ const ip=itemProps(BYKEY[o.key],o), od=o.od??ip.od; return {id:o.id,label:itemName(o)+(od!=null?" ("+od+"/"+ip.od+" OD)":"")+(o.dropped?" · dropped":"")+(o.broken?" · destroyed":""),pen:o.dropped?0:ITEM_AIM_PEN,dropped:!!o.dropped}; });
-  return REG_N?L.concat(...regFire("itemTargets",t).filter(Array.isArray)):L; }
+// an equipped Unique Item (given by an entry; the Gemstone): Item Proficiency moves the penalty by half Max SP (the holder's when
+// proficient, the attacker's on a skill issue)
+function itemAimList(t){ const L=(t.items||[]).filter(o=>BYKEY[o.key]&&!o.hidden&&!o.stored&&!itemNoAim(t,o)).map(o=>{ const ip=itemProps(BYKEY[o.key],o), od=o.od??ip.od; return {id:o.id,label:itemName(o)+(od!=null?" ("+od+"/"+ip.od+" OD)":"")+(o.dropped?" · dropped":"")+(o.broken?" · destroyed":""),pen:o.dropped?0:ITEM_AIM_PEN,dropped:!!o.dropped,unique:!!o.unique&&!!o.eq}; });
+  const all=REG_N?L.concat(...regFire("itemTargets",t).filter(Array.isArray)):L, s=ipState(t);
+  if(s.pro.has("Unique")||s.bad.has("Unique")) all.forEach(x=>{ if(!x.unique||x.dropped) return; if(s.pro.has("Unique")) x.pen-=fl((computeFor(t).stats.SP|0)/2); if(s.bad.has("Unique")) x.pen+=fl((computeFor(ST).stats.SP|0)/2); });
+  return all; }
 function canAimItem(t){ const k=ST.roll.type||""; return !!t&&(k==="ATT"||k==="GRA"||k.startsWith("SPELL:"))&&itemAimList(t).length>0; }
 function itemAimControls(t){ const R=ST.roll, L=itemAimList(t); if(!L.some(x=>x.id===R.vsItem)) R.vsItem=(L[0]||{}).id||"";
   const x=L.find(y=>y.id===R.vsItem); return `<div style="flex:2"><label>Item</label>${sel("roll.vsItem",L.map(y=>[y.id,y.label+" · "+y.pen]),R.vsItem)}</div>${x&&x.dropped?'<div class="tiny muted" style="flex-basis:100%">Dropped: hit without a roll.</div>':""}`; }

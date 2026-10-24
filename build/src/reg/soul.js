@@ -301,7 +301,17 @@ REG("Inner Confidence",{
     defended(st,p,k,A){ if(A&&(OFFR.includes(p.type)||p.type==="SPELL")) A.cur.icNet=(A.cur.icNet|0)-1; },
     battleStart(st){ st.cur.icNet=0; }, battleEnd(st){ st.cur.icNet=0; } }
 });
+// a roll that could place an equipped Pacification Equipment piece (its roll types)
+const ipPE=st=>{ const t=st.roll.type||""; return (st.items||[]).some(o=>itemActive(o)&&BYKEY[o.key].g==="Pacification Equipment"&&peRolls(BYKEY[o.key]).includes(t)); };
 REG("Item Proficiency",{
+  order:20,
+  // Pacification Equipment: proficient, double AP for a roll at the dice's maximum (roll.peMax); skill issue, the AP cost doubled
+  apCost(st,o,w){ if(!ipPE(st)) return w; const s=ipState(st); if(s.bad.has("Pacification Equipment")) w*=2; if(s.pro.has("Pacification Equipment")&&st.roll.peMax) w*=2; return w; },
+  raw(st,o,r,dice){ if(st.roll.peMax&&ipState(st).pro.has("Pacification Equipment")&&ipPE(st)&&r<dice) return [dice,"Pacification Equipment proficiency: maximum Strength (double AP)"]; },
+  rollUI(st){ return ipState(st).pro.has("Pacification Equipment")&&ipPE(st)?`<div class="shrink"><label>&nbsp;</label>${chk("roll.peMax",st.roll.peMax,"Max Strength (double AP)")}</div>`:""; },
+  afterRoll(st){ if(st.roll.peMax) st.roll.peMax=false; },
+  // High Tech proficient: opponents' Tech Savvy Traits don't reach them (their Tech Items, cybernetics, Metallic Frame …)
+  immuneTest(st,o,n,b,e){ return !!(e&&e.g==="Tech Savvy"&&ipState(st).pro.has("High Tech")); },
   advanced: {
   init(o,e){ const pro=[],bad=[]; (e.k||[]).forEach((k,j)=>{ if(!((o.k||{})[j]|0)) return; const m=k[0].match(/^(Proficient|Skill Issue): (.*)$/); if(m) (m[1]==="Proficient"?pro:bad).push(m[2]); }); o.adv.pairs=[0,1,2].map(j=>({pro:pro[j]||"",bad:bad[j]||""})); },
   contrib(o,e,X){ const s=ipState(X.st); const eqItems=X.st.items.filter(it=>it.eq&&!it.dropped&&BYKEY[it.key]);
