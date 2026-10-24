@@ -96,7 +96,7 @@ Each phase ends with the full check and, if the user wants, a version bump (see 
 - **Already done:** Magnokinesis, Wall with the Mana Barrier Specialties (Wall side only), the 14 Elementals. Still to do: the Mana Barrier Specialties on Mana Barrier itself, and Tri Elemental Mastery / Arc-en-Ciel (combination immunity rules).
 
 ### Phase 6: shared mechanics that entries rely on
-Extend `build/test/rules.js`, which has 72 checks so far, with the Base Mechanics that entries point to:
+Extend `build/test/rules.js`, which has 80 checks so far (all reviewed against the rulebook at v0.4.25), with the Base Mechanics that entries point to:
 - the Status Effect table (`STATUS` in engine.js vs BaseMechanics pages 77–81: Frigid / Chilled per-part choices, Dazzled's d5 rolls, Petrified, Mindbreak's falling threshold, Mana Burn);
 - the once-per-turn Resistance against Elemental Status Effects;
 - Physical Status Effects (Silk Hiding Steel), and the rule that imbued attacks can't trigger them;

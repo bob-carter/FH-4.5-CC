@@ -542,14 +542,17 @@ REG("Life Drain",{
 REG("Living Item",{
   spell: ()=>{ const {t,o}=pickItem(); if(!o) return "choose the item"; const frag=ST.items.findIndex(x=>/Soul Fragment/.test(itemName(x))); if(frag<0) return "needs an equipped Soul Fragment"; ST.items.splice(frag,1); addMod(o,{n:"Tsukumogami",mode:"",soul:""}); return itemName(o)+" becomes a Tsukumogami (choose its Soul on the item)"; }
 });
-// Lock On applies to this Spell: ticked, Single-Target (AOE with Holy), and not stored as a Charge
-function lockOnNow(st,tp){ const R=st.roll; return !!R.lockOn&&hasName(st,"Lock On")&&R.spMode!=="Charge"&&(tp==="Single"||(tp==="AOE"&&boosted(st,"Lock On"))); }
+// Lock On applies to this Spell: ticked, Single-Target (AOE with Holy), not stored as a Charge, and not used yet this turn
+function lockOnNow(st,tp){ const R=st.roll; return !!R.lockOn&&hasName(st,"Lock On")&&R.spMode!=="Charge"&&st.cur.lockOnTurn!==st.cur.turn&&(tp==="Single"||(tp==="AOE"&&boosted(st,"Lock On"))); }
+const lockOnType=st=>{ const ts=curTraitSpell(); return ts?tsType(ts):(st.roll.spType||"Single"); };
 REG("Lock On",{
   order:20,
   orders: {castCost:20.01,rollUI:20.01},
   // ×3 Mana (AOE ×2 with Holy): the Spell can't be avoided (sent Unavoidable in doCombatRoll)
   castCost(st,o,c,tp){ if(lockOnNow(st,tp)) c*=tp==="AOE"?2:3; return c; },
-  rollUI(st,o,rtype,ts,R){ if(rtype.startsWith("SPELL:")||(ts&&ts.key)) return `<div class="shrink"><label>&nbsp;</label>${chk("roll.lockOn",R.lockOn,"Lock On (×3 Mana, guaranteed)")}</div>`; }
+  rollUI(st,o,rtype,ts,R){ if(rtype.startsWith("SPELL:")||(ts&&ts.key)) return `<div class="shrink"><label>&nbsp;</label>${st.cur.lockOnTurn===st.cur.turn?'<span class="tiny muted">Lock On used this turn</span>':chk("roll.lockOn",R.lockOn,"Lock On (×3 Mana, guaranteed)")}</div>`; },
+  // once per turn: a cast that went out with it uses it up
+  afterRoll(st,o,res,sent){ const t=st.roll.type||""; if((t.startsWith("SPELL:")||t.startsWith("TSPELL:"))&&sent&&sent.length&&lockOnNow(st,lockOnType(st))){ st.cur.lockOnTurn=st.cur.turn; st.roll.lockOn=false; } }
 });
 REG("Locked Potential",{
   spellFx: ()=>({flags:{traitsOff:1},note:"Their Traits are disabled"})

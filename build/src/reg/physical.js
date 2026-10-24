@@ -367,8 +367,8 @@ REG("Quick Retrieval",{
   rules: {quickRetrieval:1}
 });
 REG("Quick Strike",{
-  // any Physical Offensive Roll; damage is halved on Attacks
-  special: {rolls:["ATT","GRA","LEW","VIO"],unavoid:1,halfDmg:1,bypass:["Block","Portal Creation"],label:"Quick Strike (Unavoidable)"}
+  // any Physical Offensive Roll, once per turn; damage is halved on Attacks
+  special: {rolls:["ATT","GRA","LEW","VIO"],once:"turn",unavoid:1,halfDmg:1,bypass:["Block","Portal Creation"],label:"Quick Strike (Unavoidable)"}
 });
 const REGEN=[[5,3],[10,2],[15,1],[20,0]];
 REG("Regeneration",{
