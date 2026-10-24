@@ -112,6 +112,7 @@
 //                  grantIn      grantX (receiver)   factor, giver            factor
 //   Casting        imbueMax     imbueMax            max Elementals           max Elementals per roll
 //                  imbueCap     activeImbues        max                      max for the roll set up now
+//                  imbueCombo   imbueComboOk        ok, list of Elementals   true when this record allows them in one roll
 //                  imbueCost    imbueCostOf         AP, Elemental            AP
 //                  castCost     castExtras          Mana, Spell type         Mana
 //                  castBlock    talismanBlock       tier                     text: can't cast (first wins)
@@ -156,7 +157,9 @@
 // Range (v0.4.20): rangeOK (rangeBlock: roll key → true = a Physical roll reaches Far / Distant targets), rangeMod
 //   (rangePenalty, own Offensive rolls: value, roll key, targets → value; a Ranged weapon's −10 / +10). elemTaken (incAccept,
 //   target: Element, p → {x, txt, dmgOnly}: what an Elemental imbue does to them, x = 0 immune; encounter.js elemTakenApply).
-//   epGain (awardEP: EP awarded → EP received; Conduct).
+//   epGain (awardEP: EP awarded → EP received; Conduct). barrierResult (incDefend, the defender after a Barrier Roll:
+//   {win, txt}, p, total → {win, txt}; Mana Barrier's Specialties; a lost one marks p.barFail).
+//   defendResult (incDefend, the defender after any Reactionary Roll: win, p, roll type, lastC {total, raw, top, bot} → win).
 //                  actions      BC_ACT                    {data-a name: function(el)} for buttons a record draws
 //                  prompts      EXTRA_PROMPT             {fn name: function}
 //                  trackers     TRK_DEF                  [[key, label, shown-for names, max?], …]
@@ -170,9 +173,9 @@ const REG_BEFORE=new Set(["block","preRoll","sensPre","sync","clothHitBefore","e
 const REG_HOOKS=["mods","dice","caps","tierGate","tempMods","itemWeightX","noSacrifice","sync","block","preRoll","raw","damageX","afterRoll","rollAborted","apCost","manaCost","send","targeted","chain","targetPen","diceVs","diceAgainst","landed","struck","damaged","defended","missed","accepted","curseInflicted","effectIn","statusAdded","sensPre","sensPost","sensResult","ejac","semen","cum","clothHitBefore","clothHit","clothHitBy","itemEPD","peApplied","turnStart","battleStart","battleEnd","rest","moved","rollUI","rowUI","bcRowUI","immuneTest",
   "hurt","defeat","bound","lewdHit","sensSkip","sensMid","sensPenalty","ejacMana","semenGuard","restBlock","ppChange","pp100","moveBlock","curseLimit","cursePlaced","resistCurse","curseControls",
   "afterHit","animaHit","trueOut","trueImmune","trueParts","trueTaken","trueDealt","sensSkipPost","orgasm","ejacRow","ejacGift","cumInto","lactResist","releaseBlock","releaseBlockBy",
-  "resizeKeep","moveStop","companions","trapImmune","corrWatch","groupMods","actGate","targets","grantOut","grantIn","imbueMax","imbueCap","imbueCost","castCost","castBlock","castPaid",
+  "resizeKeep","moveStop","companions","trapImmune","corrWatch","groupMods","actGate","targets","grantOut","grantIn","imbueMax","imbueCap","imbueCombo","imbueCost","castCost","castBlock","castPaid",
   "coverMana","voiced","chargeCushion","chargeAttract","shadowFree","feedMilk","copyKeep","carryAP","techPart","trackerUI","rxButtons","moveCost",
-  "extraWeight","barrierDice","senDice","animaPay","chargeSpell","clothRepaired","offensiveRoll","lactManaFree","defeatGuard","blessingDrop","rangeOK","rangeMod","elemTaken","epGain"];
+  "extraWeight","barrierDice","senDice","animaPay","chargeSpell","clothRepaired","offensiveRoll","lactManaFree","defeatGuard","blessingDrop","rangeOK","rangeMod","elemTaken","epGain","barrierResult","defendResult"];
 const REG_SLOTS=new Set(REG_HOOKS.concat(["name","book","order","orders","note","commit","immune","aura","always","onSpecial","onSpecialUsed","onSpell","onSpellCast","onAbility","boostScale","rules","boostRules","boosts","boostKey","boostTier","prompts","trackers","actions","manualUI","rowStatus",
   "ability","special","spell","spellFx","reaction","curse","manual","apOnly","advanced","imbue","blessing","boosts",
   "item","proficiency","use","equip","unequip","dropped","itemUI","applied","worn","peUI","peActions","stack","peStr","itemOpts","equipBlock","wornImmune"]));   // the last line: Item slots (reg/item.js)

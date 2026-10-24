@@ -44,6 +44,7 @@ function itemEPD(o){ const e=BYKEY[o.key]; if(!e) return 0; const t=tierOf(e,o,1
 function rollBreakdown(list){ return list.filter(c=>c.v!==0||c.op!=="+").map(c=>(c.op==="+"?sgn(c.v):c.op==="*"?"×"+c.v:"÷"+c.v)+" "+c.src).join(" · "); }
 
 // Charge (Polemokinesis, Energy Blast): damage held for the holder's next Attack, up to 3, lost when an Offensive Roll lands on them
+let LAST_BAR_COST=0;   // the Mana the last Barrier Roll cost (Barrier Refund)
 function chargeAdd(t,v,src){ const L=t.cur.charged=t.cur.charged||[]; if(L.length>=3){ note(tabName(t)+" already holds 3 Charges."); return ""; } L.push({v,src}); return "+"+v+" damage held for "+tabName(t)+"'s next Attack ("+L.length+" of 3)"; }
 function doCombatRoll(){ HID_E=null;
   const R=ST.roll, d=C.dice; let type=R.type, key=null, spell=null;
@@ -160,7 +161,7 @@ function doCombatRoll(){ HID_E=null;
   if(sr&&sr.noDmg) outDmg=0;
   if(sr&&sr.cost&&sr.cost.SP){ ST.cur.sp=Math.max(0,ST.cur.sp-sr.cost.SP); dmgTxt+=" · −"+sr.cost.SP+" SP"; }
   if(sr&&sr.once) (ST.cur.srUsed=ST.cur.srUsed||{})[sr.name]=ST.cur.turn;
-  if(type==="BAR"&&auto("barrierMana")){ const bc=manaAdj(raw,false); payMana(bc); dmgTxt+=" · Barrier costs "+bc+" "+(payWith()==="MM"?"Mana":payWith()); }
+  if(type==="BAR"&&auto("barrierMana")){ const bc=manaAdj(raw,false); payMana(bc); LAST_BAR_COST=bc; dmgTxt+=" · Barrier costs "+bc+" "+(payWith()==="MM"?"Mana":payWith()); }
   if(counter) dmgTxt+=" · "+(R.counter.kind==="parry"?"Parry counter":"Counter Dodge")+" (no AP)";
   if(OFFR.includes(key)&&R.autoAP!==false&&auto("actAP")&&!counter&&ST.cur.ap>0){ let w=sr&&sr.noAP?0:sr&&sr.cost&&sr.cost.AP!=null?sr.cost.AP:apCostOf(spell,ts);
     { const T0=rollTargets()[0]; if(key==="VIO"&&T0&&R.vsZone==="A"&&regRule(T0,"thickCheeks")&&!(T0.pen.Ass|0)){ w+=1; dmgTxt+=" · +1 AP to spread "+tabName(T0)+"'s cheeks"; } }
@@ -199,7 +200,7 @@ function doCombatRoll(){ HID_E=null;
   if(!sent) delete R._free;
   if(spell&&R.spMode==="Rapid"&&R.rapidFire&&regRule(ST,"rapidFire")&&!R._rf&&sent){ R._rf=1; const d0=ST.cur.discount; const nrf=regBoost(ST,"rapidTwice")?2:1; for(let i=0;i<nrf;i++){ ST.cur.discount=99; doCombatRoll(); } ST.cur.discount=d0; delete R._rf; dmgTxt+=" · Rapid Fire: "+(nrf+1)+" Spells rolled"; }
   const calc=`d${dice} → ${raw}  ${factorTxt(factor)} = ${fl(raw*factor)}\n${add?sgn(add)+" modifiers ":""}${corr?sgn(corr)+" corruption ":""}${sit?sgn(sit)+" situational ":""}${tgt?sgn(tgt)+" target ":""}${rp?sgn(rp)+(rp===-10?" distant ":" range "):""}\n= ${total}${staticNote?" ("+staticNote+")":""}  (clamped 1–${cap})\nTop 20%? ${top?"YES":"no"} (≥${dice-fl(dice*0.2)+1})${bot?"  · Bottom 20%":""}${dmgTxt}`;
-  R.lastC={total,calc,dmg:outDmg,top,bot};
+  R.lastC={total,calc,dmg:outDmg,top,bot,raw};
   R.lastC.summary=rollSummary({title:rTitle,vs:sent&&multiTarget()?rollTargets().map(tabName).join(", ")+" (Main Body)":sent&&vsT?tabName(vsT)+" ("+(type==="VIO"?(ZONENAME[R.vsZone]||R.vsZone):(R.vsAim==="cloth"&&canAimCloth()&&clothPayload(vsT))?(k=>k.part+" clothing — "+k.name+(k.whole?", whole piece":""))(clothPayload(vsT)):(R.vsPart||"Main Body"))+")":"",dice,raw,flat:flatL.map(c=>c.src+" "+sgn(c.v)).concat(corr?["Corruption "+sgn(corr)]:[],sit?["Situational "+sgn(sit)]:[],tgt?["Target body part "+sgn(tgt)]:[],rp?["Distant target "+sgn(rp)]:[]),flatTotal:add+corr+sit+tgt+rp,mult:mulL.map(c=>c.src+" "+(c.op==="*"?(c.v===0?"=0":"×"+c.v):"÷"+c.v)),factor,total,extra:[top?"Top 20%":"",bot?"Bottom 20%":"",staticNote,outDmg?outDmg+" damage":""].filter(Boolean).join(" · ")});
   const title=(spell?"Combat Spell "+spell.tier:ts?"Spell: "+ts.name:swift?"Attack (Swift Form)":RNAME[type]||type)+(R.zone2?" ("+ZONENAME[R.zone2]+")":"");
   log(title,`d${dice}=${raw} → ${total}${top?" · Top 20% ✓":""}${bot?" · Bottom 20%":""}${dmgTxt}`,lines.filter(Boolean).concat([corr?"corruption "+sgn(corr):"",sit?"situational "+sgn(sit):"",tgt?"target "+sgn(tgt):"",rp?(rp===-10?"distant ":"range ")+sgn(rp):"",R.override?"dice override d"+dice:("dice: "+Object.values(d.why).join("; "))]).filter(Boolean).join("\n"));
@@ -270,7 +271,7 @@ function doSensRoll(extra,label){
   if(total>=56&&chart!=="Cock"){ ST.orgasms++; { const sb=sustainBreak(ST,"Orgasm"); } const held=heldItems(); prompt_("Orgasm (56+)","Drop all equipped Held items"+(held.length?" ("+held.map(o=>o.label||BYKEY[o.key].n).join(", ")+")":" (none equipped)")+"."+(ST.cur.pp>=1000&&total>=61?" PP is at 1000+: Orgasm Pleasure Reduction applies.":""),[held.length?{label:"Drop held items",fn:"dropHeld",cls:"primary"}:null,ST.cur.pp>=1000&&total>=61?{label:"Reduce PP by 800",fn:"ppMinus800",cls:"alt"}:null].filter(Boolean)); }
   if(ST.cur.sensThisTurn>=2&&total>=26) effect+=" · Neutral Actions disabled 1 turn";
   if(ST.cur.sensThisTurn>=4&&total>=51) effect+=" · Offensive Actions disabled 1 turn";
-  delete ST.cur.bloomX; if(bcMid) effect+=" · "+bcMid; { const fb=bondSensSpread(total,manaLoss); if(fb) effect+=" · "+fb; } { const bp=bcSensPost(total,chart,label); if(bp) effect+=" · "+bp; }
+  delete ST.cur.bloomX; delete ST.cur.barPenX; if(bcMid) effect+=" · "+bcMid; { const fb=bondSensSpread(total,manaLoss); if(fb) effect+=" · "+fb; } { const bp=bcSensPost(total,chart,label); if(bp) effect+=" · "+bp; }
   const calc=`d${dice} → ${raw}${factor!==1?" "+factorTxt(factor)+" = "+fl(raw*factor):""}${sa.add?"  "+sgn(sa.add)+" SEN":""}${sz.add?"  "+sgn(sz.add)+" "+ZONENAME[zone]:""}${cp.v?"  "+sgn(cp.v)+" clothing":""}${sit?"  "+sgn(sit)+" situational":""}${ex?"  "+sgn(ex)+" "+(label||"extra"):""} = ${total}${nat?" (NATURAL 100)":""}
 ${chart} chart ${total>50?"(51+)":""}: ${name}${effect?" — "+effect:""}
 PP:   ${PLEASURE[zone][b]} (${ZONENAME[zone]||zone} band ${["1–10","11–25","26–50","51–75","76+"][b]})${ppF!==1?" ×"+ppF+" PP mods":""}${pm!==1?" ×"+pm+" "+hole+" stage "+stg:""}${(+R.ppMult||1)!==1?" ×"+R.ppMult+" mult":""}${sexX!==1?" ×"+sexX:""} = +${pp}

@@ -21,11 +21,14 @@ function srControls(sr){ let h=""; if(sr.rolls) h+=`<div><label>Rolled with</lab
 // ---- Elemental imbues: chosen per roll, applied when the roll lands
 const IMBUE={};   // the imbue slot of the Elemental records (reg/views.js)
 const imbueMax=()=>regReduce("imbueMax",ST,1);
+// which Elementals may share one roll: a single one always; a combination needs a Combination Trait that allows it
+const imbueComboOk=L=>L.length<=1||!!regReduce("imbueCombo",ST,false,L);
+const imbueFit=L=>L.reduce((a,n)=>imbueComboOk(a.concat(n))?a.concat(n):a,[]);
 const imbueStageOk=I=>{ if(ST.id.type==="Enemy") return true; const i=STAGE_ORDER.indexOf(C.stage), lo=I.minStage||(I.corrupt?"Sinful":""); return !(lo&&i<STAGE_ORDER.indexOf(lo))&&!(I.maxStage&&i>STAGE_ORDER.indexOf(I.maxStage)); };
 function imbueOptions(key){ return Object.keys(IMBUE).filter(n=>hasName(ST,n)&&IMBUE[n].rolls.includes(key)&&imbueStageOk(IMBUE[n])); }
 function imbueControls(key){ const L=imbueOptions(key); if(!L.length) return ""; const act=imbueActionKey(key), have=imbuedOn(act); const cur=[...new Set(have.concat(ST.roll.imbue||[]))].filter(n=>L.includes(n)), max=imbueMax(); const due=imbueDue(key);
   const costTxt=have.length?" · already imbued: "+have.join(", "):""; const dueTxt=due.L.length?(due.ap?" · imbuing costs "+due.ap+" AP":" · imbuing is free"+(imbueCharged()?"":" outside battle")):"";
-  return `<div style="flex-basis:100%"><label>Imbue (${cur.length}/${max})${esc(costTxt+dueTxt)}</label><div class="flex small">${L.map(n=>`<label class="inline"><input type="checkbox" data-a="imbueTog" data-ev="change" data-n="${esc(n)}" ${cur.includes(n)?"checked":""} ${!cur.includes(n)&&cur.length>=max?"disabled":""} ${have.includes(n)?'title="Imbued for this battle"':""}>${esc(n.replace(": Pure","").replace(": Corrupted"," (C)"))}</label>`).join("")}${cur.includes("Glacialis: Pure")&&key==="ATT"?sel("roll.iceRoll",["EVA","ATT","GRA","ESC","STR","RES"].map(r=>[r,"Glacialis −5 to "+RNAME[r]]),ST.roll.iceRoll||"EVA",'style="width:auto"'):""}</div></div>`; }
+  return `<div style="flex-basis:100%"><label>Imbue (${cur.length}/${max})${esc(costTxt+dueTxt)}</label><div class="flex small">${L.map(n=>`<label class="inline"><input type="checkbox" data-a="imbueTog" data-ev="change" data-n="${esc(n)}" ${cur.includes(n)?"checked":""} ${!cur.includes(n)&&(cur.length>=max||!imbueComboOk(cur.concat(n)))?"disabled":""} ${have.includes(n)?'title="Imbued for this battle"':""}>${esc(n.replace(": Pure","").replace(": Corrupted"," (C)"))}</label>`).join("")}${cur.includes("Glacialis: Pure")&&key==="ATT"?sel("roll.iceRoll",["EVA","ATT","GRA","ESC","STR","RES"].map(r=>[r,"Glacialis −5 to "+RNAME[r]]),ST.roll.iceRoll||"EVA",'style="width:auto"'):""}</div></div>`; }
 // ---- Imbuing costs AP the first time per action or item per battle; after that the action stays Imbued for the battle.
 // An "action" is the item used, or else the roll (every Polemokinesis Combat Spell counts as one action).
 const IMB_ELEM=["Incendium","Fulgur","Glacialis","Terra","Ventus","Nympha","Sacratus","Malignus"];
@@ -38,7 +41,7 @@ function imbueDue(key){ const act=imbueActionKey(key), have=imbuedOn(act); const
 function imbuePay(due){ if(!due.L.length) return ""; if(due.ap) ST.cur.ap=Math.max(0,ST.cur.ap-due.ap); if(ST.cur.inBattle){ const I=ST.cur.imbued=ST.cur.imbued||{}; I[due.act]=[...new Set((I[due.act]||[]).concat(due.L))]; } return due.L.join(", ")+" imbued"+(due.ap?" (−"+due.ap+" AP)":"")+(ST.cur.inBattle?" for the rest of the battle":""); }
 // the roll currently set up in Actions and Reactions (for End Turn)
 function imbueRollKey(){ const R=ST.roll, t=R.type||""; if(ROLLS.includes(t)) return t; if(t.startsWith("SPELL:")) return "ATT"; const ts=curTraitSpell(); if(ts) return ts.key; if(t.startsWith("SR:")){ const sr=curSR(); return sr?srKey(sr):null; } return null; }
-const activeImbues=key=>{ const ok=imbueOptions(key), act=ST.roll?imbueActionKey(key):key; const L=[...new Set(imbuedOn(act).concat(ST.roll.imbue||[]))].filter(n=>ok.includes(n)); return L.slice(0,regReduce("imbueCap",ST,imbueMax())); };
+const activeImbues=key=>{ const ok=imbueOptions(key), act=ST.roll?imbueActionKey(key):key; const L=[...new Set(imbuedOn(act).concat(ST.roll.imbue||[]))].filter(n=>ok.includes(n)); return imbueFit(L).slice(0,regReduce("imbueCap",ST,imbueMax())); };
 
 // ---- reactions on incoming rolls (shown beside Accept / Negate / Contest)
 const penetrator=p=>p.using==="Cock"||!p.using?"Main Body":p.using;

@@ -76,7 +76,7 @@ function bcSensMid(total,zone,chart,label){ const out=regFire("sensMid",ST,total
   if(zone==="NE"&&fxFlag(ST,"neX")) ST.cur.sensMul=(ST.cur.sensMul??1)*2;
   return out.join(" · "); }
 // temporary penalties from a Sensitivity Roll (none when this Orgasm is ignored or Lajja nullifies them)
-function bcPenalty(mods,total){ if(ST.cur.sensIgnore) return null; if(ST.cur.lajja) return null; return regReduce("sensPenalty",ST,mods,total); }
+function bcPenalty(mods,total){ if(ST.cur.sensIgnore) return null; if(ST.cur.lajja) return null; const m=regReduce("sensPenalty",ST,mods,total); return m&&ST.cur.barPenX?Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v*2])):m; }   // barPenX: a shattered Mana Barrier against a Violate
 // after a Sensitivity Roll
 function bcSensPost(total,chart,label){ delete ST.cur.lajja; delete ST.cur.sensIgnore; return regJoin("",regFire("sensResult@in",ST,total,chart,label)); }
 // this character's own Forced Ejaculation: returns the Mana loss to apply

@@ -26,9 +26,15 @@ REG("Anti-Magic",{
   boostTier: "Moderate",
   spellFx: ()=>({flags:{noSpells:1,immuneMagic:1},note:"Immune to Magic (except the listed); can't cast or maintain other Spells"})
 });
+// Combination Traits: which Elementals can share one roll
+const ELEM6=["Incendium","Fulgur","Glacialis","Terra","Ventus","Nympha"];
+const elemSplit=L=>{ const pure=L.filter(n=>ELEM6.includes(n.replace(/: Pure$/,""))&&/: Pure$/.test(n)), corr=L.filter(n=>ELEM6.includes(n.replace(/: Corrupted$/,""))&&/: Corrupted$/.test(n)); return {pure,corr,other:L.filter(n=>!pure.includes(n)&&!corr.includes(n))}; };
+// Tri Elemental Mastery / Arc-en-Ciel: up to 3 / 6 of the six, all Pure or all Corrupted
+const elemSet=(L,max)=>{ const S=elemSplit(L); return L.length<=max&&!S.other.length&&(!S.pure.length||!S.corr.length); };
 REG("Arc-en-Ciel",{
   order:5,
-  imbueMax(st,o,v){ return Math.max(v,6); }
+  imbueMax(st,o,v){ return Math.max(v,6); },
+  imbueCombo(st,o,ok,L){ return ok||elemSet(L,6); }
 });
 REG("Armory Creation",{
   spell: t=>{ giveItem(t,"Weapon User","Armory weapon (Unique, Feathery)"); return tabName(t)+" receives a materialized Weapon"; }
@@ -901,7 +907,8 @@ REG("Time Shift",{
 });
 REG("Tri Elemental Mastery",{
   order:5,
-  imbueMax(st,o,v){ return Math.max(v,3); }
+  imbueMax(st,o,v){ return Math.max(v,3); },
+  imbueCombo(st,o,ok,L){ return ok||elemSet(L,3); }
 });
 REG("True Doll",{
   order:5,
@@ -911,7 +918,9 @@ REG("True Doll",{
 });
 REG("True Elemental Mastery",{
   order:5,
-  imbueMax(st,o,v){ return Math.max(v,6); }
+  // the Pure six with Malignus, or the Corrupted six with Sacratus
+  imbueMax(st,o,v){ return Math.max(v,7); },
+  imbueCombo(st,o,ok,L){ if(ok) return ok; const S=elemSplit(L); return S.other.length<=1&&(!S.corr.length&&S.other.every(n=>n==="Malignus")||!S.pure.length&&S.other.every(n=>n==="Sacratus")); }
 });
 REG("Twilight",{
   ability: {ok:()=>shadowOf(ST)?"":"Needs your Shadow",use:()=>{ const s=shadowOf(ST); let n=0; ST.traits.forEach(o=>{ const e=BYKEY[o.key]; if(e&&e.b==="Magic"&&e.g!=="Umbrakinesis"&&/Spell/.test(e.meta||"")&&!s.traits.some(x=>x.key===o.key)){ s.traits.push({id:uid(),key:o.key,tier:o.tier|0,tier2:0,v:0,k:{},c:{},on:true,copied:"Twilight",free:true}); n++; } }); s.cur.mm=ST.cur.mm; return "The Shadow can cast "+n+" of your Spells (Mana comes from you)"; }}
@@ -1003,5 +1012,6 @@ REG("World Flow",{
 REG("Yin Yang Mastery",{
   order:20,
   // Sacratus and Malignus together in one roll
-  imbueCap(st,o,v){ const I=st.roll.imbue||[]; return I.includes("Sacratus")&&I.includes("Malignus")?Math.max(v,2):v; }
+  imbueMax(st,o,v){ return Math.max(v,2); },
+  imbueCombo(st,o,ok,L){ return ok||L.every(n=>n==="Sacratus"||n==="Malignus"); }
 });

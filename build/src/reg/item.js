@@ -244,19 +244,20 @@ const CONS_FX=[["HP","HP (20% of Max Total HP)"],["MM","Mana (20% of Max Mana)"]
   ["SD","Spell Damage (4)"],["PDR","Physical Damage Received (10)"],["SDR","Spell Damage Received (10)"],["roll","One roll (4)"],["other","Other (rule text)"]];
 const CONS_AMT={WC:6,CORR:5,BPD:4,SD:4,PDR:10,SDR:10,roll:4};
 const consTier=o=>{ const t=tierOf(BYKEY[o.key],o,1)||[""]; const m=t[0].match(/^(\w+).*?(\d+) uses?, (\d+) turns?/)||[]; return {solid:m[1]!=="Liquid",uses:+m[2]||1,turns:+m[3]||1}; };
-function consApply(st,o,t){ const fx=o.fx||"HP", up=(o.sign||"+")==="+", c=computeFor(t), s=up?1:-1;
+// lt: the Lingering turns when they don't come from the item's tier (Apothecary)
+function consApply(st,o,t,lt){ const fx=o.fx||"HP", up=(o.sign||"+")==="+", c=computeFor(t), s=up?1:-1;
   if(fxFlag(t,"noConsume")) return "it does nothing ("+fxFlag(t,"noConsume").name+")";
   if(fx==="HP"){ const a=fl((c.totalHPmax||c.stats.HP)*0.2); return healPart(t,"Main Body",s*a); }
   if(fx==="MM"){ const a=fl((c.stats.MM|0)*0.2); t.cur.mm=Math.max(0,Math.min(c.stats.MM,t.cur.mm+s*a)); return (up?"+":"−")+a+" Mana"; }
   if(fx==="PP"){ t.cur.pp=Math.max(0,Math.min(c.ppMax,t.cur.pp+s*50)); return (up?"+":"−")+"50 PP"; }
   if(fx==="status"){ const n=o.fxArg||"Bleed"; if(up){ if(!t.status.some(x=>x.name===n)) t.status.push({name:n,turns:(STATUS[n]||{}).turns??null}); return n+" inflicted"; } return dropStatus(t,[n]).length?n+" removed":"no "+n+" to remove"; }
   if(fx==="other") return "apply its effect from the rule text";
-  const k=fx==="roll"?(o.fxArg||"ATT"):fx, turns=consTier(o).turns; fxList(t).filter(x=>x.src==="Consumable").forEach(x=>x.turns=turns);
+  const k=fx==="roll"?(o.fxArg||"ATT"):fx, turns=lt||consTier(o).turns; fxList(t).filter(x=>x.src==="Consumable").forEach(x=>x.turns=turns);
   rollFx(t,"Consumable: "+(fx==="roll"?RNAME[k]:k)+" "+(up?"+":"−")+CONS_AMT[fx],{[k]:s*CONS_AMT[fx]},turns).src="Consumable"; return (fx==="roll"?RNAME[k]:k)+" "+(up?"+":"−")+CONS_AMT[fx]+" for "+turns+" turn"+(turns>1?"s":"")+" (every Lingering Consumable now lasts "+turns+")"; }
 REG("Consumable Connoisseur",{
   proficiency: ["AP cost to eat or drink Consumables −1.","AP cost to eat or drink Consumables +1."],
   itemUI: (st,o,i)=>{ const fx=o.fx||"HP"; return `<label class="inline">Effect ${sel(`items.${i}.fx`,CONS_FX,fx,'style="width:auto"')}</label>${fx!=="other"?sel(`items.${i}.sign`,[["+",fx==="status"?"inflict":"+"],["-",fx==="status"?"remove":"−"]],o.sign||"+",'style="width:auto"'):""}${fx==="roll"?sel(`items.${i}.fxArg`,ROLLS.slice(0,9).map(r=>[r,RNAME[r]]),o.fxArg||"ATT",'style="width:auto"'):fx==="status"?sel(`items.${i}.fxArg`,Object.keys(STATUS),o.fxArg||"Bleed",'style="width:auto"'):""}<span class="muted">${usesOf(o,consTier(o).uses)} use(s) left</span>${targetPick(st,o,i,"Feed")}`; },
-  use: {cost:o=>({AP:consTier(o).solid?2:1}), consume:o=>spendUse(o),
+  use: {cost:o=>{ const pf=ipState(ST); return {AP:Math.max(0,(consTier(o).solid?2:1)-(pf.pro.has("Consumable Connoisseur")?1:0)+(pf.bad.has("Consumable Connoisseur")?1:0))}; }, consume:o=>spendUse(o),
     run(st,o){ const t=useTarget(st,o), T=consTier(o); usesOf(o,T.uses); const g=wornRule(t,"noConsumables")||(T.solid&&wornRule(t,"noSolid")); if(g){ note(tabName(t)+" can't eat or drink it ("+g+")."); return false; }
       return (t!==st?"fed to "+tabName(t)+": ":"")+consApply(st,o,t); }}
 });

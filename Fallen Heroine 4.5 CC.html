@@ -2208,6 +2208,8 @@ const ENC_ACT={
   tabDup(){ const c=JSON.parse(JSON.stringify(ST)); c.uid=uid(); c.incoming=[]; c.log=[]; c.prompts=[]; c.roll.vs=""; const base=(c.id.name||"Character").replace(/ \d+$/,""); let n=2; while(TABS.some(s=>tabName(s)===base+" "+n)) n++; c.id.name=base+" "+n; openTab(c); commit(); },
   copyRoll(el){ const r=ST.roll[el.dataset.k==="S"?"lastS":"lastC"]; if(!r||!r.summary){ showToast("Roll first"); return; } copyText(r.summary).then(ok=>showToast(ok?"Roll summary copied":"Couldn't copy: your browser blocked clipboard access")); },
   incAccept(el){ const p=takeIncoming(el.dataset.id); if(!p) return; let msg=""; elemTakenApply(p);
+    // a shattered Mana Barrier: Physical / Spell damage ×2, Grapple roll ×2, Lewd Pleasure ×2, Violate Sensitivity penalties ×2, Curse Strength ×2
+    if(p.barFail){ delete p.barFail; if(p.type==="ATT"||p.type==="SPELL"){ p.dmg=(p.dmg|0)*2; } else if(p.type==="GRA"){ p.total=(p.total|0)*2; p.bstr=(p.bstr|0)*2; } else if(p.type==="LEW"){ p.ppX=(p.ppX||1)*2; } else if(p.type==="VIO"){ p.barPen=1; } else if(p.type==="CUR"){ p.total=(p.total|0)*2; } log("Mana Barrier shattered",{ATT:"damage ×2",SPELL:"damage ×2",GRA:"Grapple roll ×2",LEW:"Pleasure ×2",VIO:"Sensitivity penalties ×2",CUR:"Curse Strength ×2"}[p.type]||""); }
     if((OFFR.includes(p.type)||p.type==="SPELL")&&(ST.cur.charged||[]).length){ delete ST.cur.charged; log("Charge","lost: "+p.from+"'s "+p.label+" landed"); }   // a landed Offensive Roll ends held Charges
     const S=p.sr&&SR[p.sr]; if(S&&S.replace){ msg=S.land(p)||""; log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); return; }
     if(p.cloth){ msg=clothAccept(p); if(p.ignoreDN&&!p.cloth.dress&&(p.dmg|0)>0){ const bp=C.parts.some(x=>x.n===p.cloth.part)?p.cloth.part:"Main Body"; ST.hp[bp]=Math.max(0,C.hpOf(bp)-(p.dmg|0)); msg+=" · Fulgur: "+bp+" −"+(p.dmg|0)+" HP as well"; } log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); return; }
@@ -2224,7 +2226,7 @@ const ENC_ACT={
       if(d>0&&regRule(ST,"masochist")&&!(ST.ejac.refractory>0)) prompt_("Masochist","The hit lets you make a Lewd or Violate Roll for a Willing Ejaculation regardless of PP.",[{label:"OK",fn:"none"}]); if(ST.hp[part]<=0){ const sb=sustainBreak(ST,part+" at 0 HP"); if(sb) msg+=" · "+sb; } const A=tabOf(p.fromId); if(A) msg+=penInterruptCheck(ST,A,p,d); C=compute(ST); if(ST.id.type==="Enemy"&&C.hpOf("Main Body")<=0&&regRule(ST,"avatar")) msg+=" · Avatar: not Defeated, its Traits are disabled"; else if(ST.id.type==="Enemy"&&C.hpOf("Main Body")<=0&&releaseAll(ST)) msg+=" · defeated: lets go of everyone"; }
     else if(p.type==="GRA"){ ST.bound[p.part]=true; ST.boundStr=ST.boundStr||{}; ST.boundStr[p.part]=p.bstr; ST.boundBy=ST.boundBy||{}; ST.boundBy[p.part]={by:p.fromId,name:p.from}; ST.boundBy[p.part].with=p.using||""; msg=p.part+" Bound (strength "+p.bstr+")"+bcBound(p); }
     else if(p.type==="LEW"||p.type==="VIO"){ const R=ST.roll; R.zone=p.zone; R.src=p.type==="LEW"?"Lewd":"Violate"; const h=holeFor(p.zone); if(p.type==="VIO"&&h&&h in ST.pen){ const lim=Math.min(ST.penMax??6,/^Item:/.test(p.using||"")?5:9), was=ST.pen[h]|0; ST.pen[h]=Math.min(lim,was+1); ST.penBy=ST.penBy||{}; ST.penBy[h]={by:p.fromId,name:p.from,with:p.using||"Cock"}; msg=h+" penetration Stage "+ST.pen[h]+(was>=lim?" (held at the character's limit)":"")+" · "; { const AF=tabOf(p.fromId); if(AF&&/Arm/.test(p.using||"")&&(h==="Pussy"||h==="Ass")&&ST.pen[h]>=5&&regRule(AF,"fistDeep")&&!(ENC.fistDeep||[]).some(f=>f.t===TAB_ID(ST)&&f.hole===h)){ (ENC.fistDeep=ENC.fistDeep||[]).push({t:TAB_ID(ST),hole:h,side:sideOf(AF),by:p.fromId}); msg+="Fist Deep: +30 Violate (Cock / Tentacle) on this "+h+" for "+tabName(AF)+"'s team · "; } } } C=compute(ST); msg+=bcLewd(p); const A1=tabOf(p.fromId); if(A1&&p.type==="VIO"&&regRule(A1,"gSpot")&&(ST.pen.Pussy|0)>=4&&holeFor(p.zone)==="Pussy") ST.cur.sensMul=4; if(A1&&regRule(A1,"lewdHealing")) ST.cur.lewdHeal=1;
-      if(p.gentle){ const n=C.dice.SEN; if(auto("sensPP")) ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+n); msg+="Gentle Lover: +"+n+" PP without a Sensitivity Roll"; } else if(p.noSens) msg+="Sensitivity Roll held back"; else { const kc=R.cloth; if(p.bareSkin) R.cloth="0"; if(p.noNegSens) ST.cur.noNegSens=1; const ex=(p.sensBonus|0); ST.cur.lastHit=p.total|0; if(p.ppX) ST.cur.ppX=p.ppX; if(p.sexDmgX){ ST.cur.sexDmgX=p.sexDmgX; ST.cur.manaX=(ST.cur.manaX??1)*p.sexDmgX; } if(p.sensCut) ST.cur.sensCut=p.sensCut; if(p.bloom) ST.cur.bloomX=1; if(p.milker){ const lac=ST.status.some(s=>s.name==="Lactating"); const lj=lac&&!!regFirst("lactManaFree",ST); if(lac&&!lj) ST.cur.manaX=3; if(lj) msg+="Lajja: no Mana lost from Lactation · "; else if(regBoost(tabOf(p.fromId),"milkerLactates")){ if(!lac&&lactForce(ST)) ST.status.push({name:"Lactating",turns:null}); const r=rnd(25); ST.cur.mm=Math.max(0,ST.cur.mm-r); msg+="Milker Tentacle: Lactating, d25 = "+r+" Mana lost · "; } else if(lac) msg+="Milker Tentacle: Lactation Mana loss ×3 · "; } doSensRoll(ex,"from "+p.from); const s1=R.lastS?R.lastS.total:""; if(p.doubleSens) doSensRoll(ex,"from "+p.from+" (second roll)"); R.cloth=kc; msg+="Sensitivity Roll "+s1+(p.doubleSens?" and "+(R.lastS?R.lastS.total:""):"")+(ex?" (+"+ex+")":""); } openSec(ST,"s2"); }
+      if(p.gentle){ const n=C.dice.SEN; if(auto("sensPP")) ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+n); msg+="Gentle Lover: +"+n+" PP without a Sensitivity Roll"; } else if(p.noSens) msg+="Sensitivity Roll held back"; else { const kc=R.cloth; if(p.bareSkin) R.cloth="0"; if(p.noNegSens) ST.cur.noNegSens=1; const ex=(p.sensBonus|0); ST.cur.lastHit=p.total|0; if(p.ppX) ST.cur.ppX=p.ppX; if(p.sexDmgX){ ST.cur.sexDmgX=p.sexDmgX; ST.cur.manaX=(ST.cur.manaX??1)*p.sexDmgX; } if(p.sensCut) ST.cur.sensCut=p.sensCut; if(p.bloom) ST.cur.bloomX=1; if(p.barPen) ST.cur.barPenX=1; if(p.milker){ const lac=ST.status.some(s=>s.name==="Lactating"); const lj=lac&&!!regFirst("lactManaFree",ST); if(lac&&!lj) ST.cur.manaX=3; if(lj) msg+="Lajja: no Mana lost from Lactation · "; else if(regBoost(tabOf(p.fromId),"milkerLactates")){ if(!lac&&lactForce(ST)) ST.status.push({name:"Lactating",turns:null}); const r=rnd(25); ST.cur.mm=Math.max(0,ST.cur.mm-r); msg+="Milker Tentacle: Lactating, d25 = "+r+" Mana lost · "; } else if(lac) msg+="Milker Tentacle: Lactation Mana loss ×3 · "; } doSensRoll(ex,"from "+p.from); const s1=R.lastS?R.lastS.total:""; if(p.doubleSens) doSensRoll(ex,"from "+p.from+" (second roll)"); R.cloth=kc; msg+="Sensitivity Roll "+s1+(p.doubleSens?" and "+(R.lastS?R.lastS.total:""):"")+(ex?" (+"+ex+")":""); } openSec(ST,"s2"); }
     else if(p.type==="CUR"){ msg=curseLanded(p); openSec(ST,"s8"); }
     if(S&&S.land){ const t=S.land(p); if(t) msg+=" · "+t; }
     if((p.type==="LEW"||p.type==="VIO")&&ST.roll.lastS&&ST.roll.lastS.total>=56){ const A2=tabOf(p.fromId); if(A2&&regRule(A2,"levelDrain")&&!p.gentle&&!p.noSens&&!resCheck(ST,ST.roll.lastS.total,"Level Drain")){ ST.lvl.level=Math.max(1,ST.lvl.level-1); ST.cur.drained=(ST.cur.drained|0)+1; msg+=" · Level Drain: −1 Level (restored after battle)"; } }
@@ -2237,6 +2239,8 @@ const ENC_ACT={
   incDefend(el){ const L=ST.incoming||[]; const p=L.find(x=>x.id===el.dataset.id); if(!p) return; const k=el.dataset.k; const R=ST.roll;
     const keep={type:R.type,part:R.part,vs:R.vs,override:R.override,ovr:R.ovr}; R.type=k; R.vs=""; if(C.parts.some(x=>x.n===p.part)&&k==="ESC") R.part=p.part; if(p.defDice&&p.defDice[k]){ R.override=true; R.ovr=p.defDice[k]; } const prev=R.lastC; R.noBonus=k==="EVA"&&!!p.noEvaBonus; doCombatRoll(); delete R.noBonus; Object.assign(R,keep);
     if(R.lastC===prev){ commit(); return; } const t=evaHalfOf(p,k,R.lastC.total); let win=p.under?t<p.total:ST.id.type==="Enemy"?t>p.total:t>=p.total;
+    win=regReduce("defendResult",ST,win,p,k,R.lastC);
+    if(k==="BAR"){ LAST_BAR_COST=LAST_BAR_COST|0; const br=regReduce("barrierResult",ST,{win,txt:""},p,t); win=br.win; if(br.txt) log("Mana Barrier",br.txt.replace(/^ · /,"")); if(!win) p.barFail=1; }   // a lost Barrier: what follows is doubled (incAccept)
     { const A0=tabOf(p.fromId), rv=[ST,A0].filter(x=>x&&fxFlag(x,"reverse")); if(rv.length%2){ win=!win; log(fxFlag(rv[0],"reverse").name,rv.map(tabName).join(", ")+": the contest's result is reversed"); } }   // a reverse effect on either side flips the contest
     if(k==="EVA"&&!win&&R.lastC.top&&regRule(ST,"swagger")){ win=true; log("Swagger","Top 20% Evasion: automatic success"); }
     if(k==="EVA"&&p.type==="GRA"&&/Arm|Leg/.test(p.part)&&R.lastC.bot&&regRule(ST,"squeezingHug")){ const A=tabOf(p.fromId); if(A){ const lim=/Arm/.test(p.part)?/Arm/:/Leg/; computeFor(A).parts.filter(x=>lim.test(x.n)).forEach(x=>{ A.bound[x.n]=true; (A.boundBy=A.boundBy||{})[x.n]={by:TAB_ID(ST),name:tabName(ST)}; (A.boundStr=A.boundStr||{})[x.n]=50; }); log("Squeezing Hug",tabName(A)+"'s "+(/Arm/.test(p.part)?"Arms":"Legs")+" are Bound"); } }
@@ -2710,11 +2714,14 @@ function srControls(sr){ let h=""; if(sr.rolls) h+=`<div><label>Rolled with</lab
 // ---- Elemental imbues: chosen per roll, applied when the roll lands
 const IMBUE={};   // the imbue slot of the Elemental records (reg/views.js)
 const imbueMax=()=>regReduce("imbueMax",ST,1);
+// which Elementals may share one roll: a single one always; a combination needs a Combination Trait that allows it
+const imbueComboOk=L=>L.length<=1||!!regReduce("imbueCombo",ST,false,L);
+const imbueFit=L=>L.reduce((a,n)=>imbueComboOk(a.concat(n))?a.concat(n):a,[]);
 const imbueStageOk=I=>{ if(ST.id.type==="Enemy") return true; const i=STAGE_ORDER.indexOf(C.stage), lo=I.minStage||(I.corrupt?"Sinful":""); return !(lo&&i<STAGE_ORDER.indexOf(lo))&&!(I.maxStage&&i>STAGE_ORDER.indexOf(I.maxStage)); };
 function imbueOptions(key){ return Object.keys(IMBUE).filter(n=>hasName(ST,n)&&IMBUE[n].rolls.includes(key)&&imbueStageOk(IMBUE[n])); }
 function imbueControls(key){ const L=imbueOptions(key); if(!L.length) return ""; const act=imbueActionKey(key), have=imbuedOn(act); const cur=[...new Set(have.concat(ST.roll.imbue||[]))].filter(n=>L.includes(n)), max=imbueMax(); const due=imbueDue(key);
   const costTxt=have.length?" · already imbued: "+have.join(", "):""; const dueTxt=due.L.length?(due.ap?" · imbuing costs "+due.ap+" AP":" · imbuing is free"+(imbueCharged()?"":" outside battle")):"";
-  return `<div style="flex-basis:100%"><label>Imbue (${cur.length}/${max})${esc(costTxt+dueTxt)}</label><div class="flex small">${L.map(n=>`<label class="inline"><input type="checkbox" data-a="imbueTog" data-ev="change" data-n="${esc(n)}" ${cur.includes(n)?"checked":""} ${!cur.includes(n)&&cur.length>=max?"disabled":""} ${have.includes(n)?'title="Imbued for this battle"':""}>${esc(n.replace(": Pure","").replace(": Corrupted"," (C)"))}</label>`).join("")}${cur.includes("Glacialis: Pure")&&key==="ATT"?sel("roll.iceRoll",["EVA","ATT","GRA","ESC","STR","RES"].map(r=>[r,"Glacialis −5 to "+RNAME[r]]),ST.roll.iceRoll||"EVA",'style="width:auto"'):""}</div></div>`; }
+  return `<div style="flex-basis:100%"><label>Imbue (${cur.length}/${max})${esc(costTxt+dueTxt)}</label><div class="flex small">${L.map(n=>`<label class="inline"><input type="checkbox" data-a="imbueTog" data-ev="change" data-n="${esc(n)}" ${cur.includes(n)?"checked":""} ${!cur.includes(n)&&(cur.length>=max||!imbueComboOk(cur.concat(n)))?"disabled":""} ${have.includes(n)?'title="Imbued for this battle"':""}>${esc(n.replace(": Pure","").replace(": Corrupted"," (C)"))}</label>`).join("")}${cur.includes("Glacialis: Pure")&&key==="ATT"?sel("roll.iceRoll",["EVA","ATT","GRA","ESC","STR","RES"].map(r=>[r,"Glacialis −5 to "+RNAME[r]]),ST.roll.iceRoll||"EVA",'style="width:auto"'):""}</div></div>`; }
 // ---- Imbuing costs AP the first time per action or item per battle; after that the action stays Imbued for the battle.
 // An "action" is the item used, or else the roll (every Polemokinesis Combat Spell counts as one action).
 const IMB_ELEM=["Incendium","Fulgur","Glacialis","Terra","Ventus","Nympha","Sacratus","Malignus"];
@@ -2727,7 +2734,7 @@ function imbueDue(key){ const act=imbueActionKey(key), have=imbuedOn(act); const
 function imbuePay(due){ if(!due.L.length) return ""; if(due.ap) ST.cur.ap=Math.max(0,ST.cur.ap-due.ap); if(ST.cur.inBattle){ const I=ST.cur.imbued=ST.cur.imbued||{}; I[due.act]=[...new Set((I[due.act]||[]).concat(due.L))]; } return due.L.join(", ")+" imbued"+(due.ap?" (−"+due.ap+" AP)":"")+(ST.cur.inBattle?" for the rest of the battle":""); }
 // the roll currently set up in Actions and Reactions (for End Turn)
 function imbueRollKey(){ const R=ST.roll, t=R.type||""; if(ROLLS.includes(t)) return t; if(t.startsWith("SPELL:")) return "ATT"; const ts=curTraitSpell(); if(ts) return ts.key; if(t.startsWith("SR:")){ const sr=curSR(); return sr?srKey(sr):null; } return null; }
-const activeImbues=key=>{ const ok=imbueOptions(key), act=ST.roll?imbueActionKey(key):key; const L=[...new Set(imbuedOn(act).concat(ST.roll.imbue||[]))].filter(n=>ok.includes(n)); return L.slice(0,regReduce("imbueCap",ST,imbueMax())); };
+const activeImbues=key=>{ const ok=imbueOptions(key), act=ST.roll?imbueActionKey(key):key; const L=[...new Set(imbuedOn(act).concat(ST.roll.imbue||[]))].filter(n=>ok.includes(n)); return imbueFit(L).slice(0,regReduce("imbueCap",ST,imbueMax())); };
 
 // ---- reactions on incoming rolls (shown beside Accept / Negate / Contest)
 const penetrator=p=>p.using==="Cock"||!p.using?"Main Body":p.using;
@@ -3172,7 +3179,7 @@ function bcSensMid(total,zone,chart,label){ const out=regFire("sensMid",ST,total
   if(zone==="NE"&&fxFlag(ST,"neX")) ST.cur.sensMul=(ST.cur.sensMul??1)*2;
   return out.join(" · "); }
 // temporary penalties from a Sensitivity Roll (none when this Orgasm is ignored or Lajja nullifies them)
-function bcPenalty(mods,total){ if(ST.cur.sensIgnore) return null; if(ST.cur.lajja) return null; return regReduce("sensPenalty",ST,mods,total); }
+function bcPenalty(mods,total){ if(ST.cur.sensIgnore) return null; if(ST.cur.lajja) return null; const m=regReduce("sensPenalty",ST,mods,total); return m&&ST.cur.barPenX?Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v*2])):m; }   // barPenX: a shattered Mana Barrier against a Violate
 // after a Sensitivity Roll
 function bcSensPost(total,chart,label){ delete ST.cur.lajja; delete ST.cur.sensIgnore; return regJoin("",regFire("sensResult@in",ST,total,chart,label)); }
 // this character's own Forced Ejaculation: returns the Mana loss to apply
@@ -3557,6 +3564,7 @@ Object.assign(RX,{
 //                  grantIn      grantX (receiver)   factor, giver            factor
 //   Casting        imbueMax     imbueMax            max Elementals           max Elementals per roll
 //                  imbueCap     activeImbues        max                      max for the roll set up now
+//                  imbueCombo   imbueComboOk        ok, list of Elementals   true when this record allows them in one roll
 //                  imbueCost    imbueCostOf         AP, Elemental            AP
 //                  castCost     castExtras          Mana, Spell type         Mana
 //                  castBlock    talismanBlock       tier                     text: can't cast (first wins)
@@ -3601,7 +3609,9 @@ Object.assign(RX,{
 // Range (v0.4.20): rangeOK (rangeBlock: roll key → true = a Physical roll reaches Far / Distant targets), rangeMod
 //   (rangePenalty, own Offensive rolls: value, roll key, targets → value; a Ranged weapon's −10 / +10). elemTaken (incAccept,
 //   target: Element, p → {x, txt, dmgOnly}: what an Elemental imbue does to them, x = 0 immune; encounter.js elemTakenApply).
-//   epGain (awardEP: EP awarded → EP received; Conduct).
+//   epGain (awardEP: EP awarded → EP received; Conduct). barrierResult (incDefend, the defender after a Barrier Roll:
+//   {win, txt}, p, total → {win, txt}; Mana Barrier's Specialties; a lost one marks p.barFail).
+//   defendResult (incDefend, the defender after any Reactionary Roll: win, p, roll type, lastC {total, raw, top, bot} → win).
 //                  actions      BC_ACT                    {data-a name: function(el)} for buttons a record draws
 //                  prompts      EXTRA_PROMPT             {fn name: function}
 //                  trackers     TRK_DEF                  [[key, label, shown-for names, max?], …]
@@ -3615,9 +3625,9 @@ const REG_BEFORE=new Set(["block","preRoll","sensPre","sync","clothHitBefore","e
 const REG_HOOKS=["mods","dice","caps","tierGate","tempMods","itemWeightX","noSacrifice","sync","block","preRoll","raw","damageX","afterRoll","rollAborted","apCost","manaCost","send","targeted","chain","targetPen","diceVs","diceAgainst","landed","struck","damaged","defended","missed","accepted","curseInflicted","effectIn","statusAdded","sensPre","sensPost","sensResult","ejac","semen","cum","clothHitBefore","clothHit","clothHitBy","itemEPD","peApplied","turnStart","battleStart","battleEnd","rest","moved","rollUI","rowUI","bcRowUI","immuneTest",
   "hurt","defeat","bound","lewdHit","sensSkip","sensMid","sensPenalty","ejacMana","semenGuard","restBlock","ppChange","pp100","moveBlock","curseLimit","cursePlaced","resistCurse","curseControls",
   "afterHit","animaHit","trueOut","trueImmune","trueParts","trueTaken","trueDealt","sensSkipPost","orgasm","ejacRow","ejacGift","cumInto","lactResist","releaseBlock","releaseBlockBy",
-  "resizeKeep","moveStop","companions","trapImmune","corrWatch","groupMods","actGate","targets","grantOut","grantIn","imbueMax","imbueCap","imbueCost","castCost","castBlock","castPaid",
+  "resizeKeep","moveStop","companions","trapImmune","corrWatch","groupMods","actGate","targets","grantOut","grantIn","imbueMax","imbueCap","imbueCombo","imbueCost","castCost","castBlock","castPaid",
   "coverMana","voiced","chargeCushion","chargeAttract","shadowFree","feedMilk","copyKeep","carryAP","techPart","trackerUI","rxButtons","moveCost",
-  "extraWeight","barrierDice","senDice","animaPay","chargeSpell","clothRepaired","offensiveRoll","lactManaFree","defeatGuard","blessingDrop","rangeOK","rangeMod","elemTaken","epGain"];
+  "extraWeight","barrierDice","senDice","animaPay","chargeSpell","clothRepaired","offensiveRoll","lactManaFree","defeatGuard","blessingDrop","rangeOK","rangeMod","elemTaken","epGain","barrierResult","defendResult"];
 const REG_SLOTS=new Set(REG_HOOKS.concat(["name","book","order","orders","note","commit","immune","aura","always","onSpecial","onSpecialUsed","onSpell","onSpellCast","onAbility","boostScale","rules","boostRules","boosts","boostKey","boostTier","prompts","trackers","actions","manualUI","rowStatus",
   "ability","special","spell","spellFx","reaction","curse","manual","apOnly","advanced","imbue","blessing","boosts",
   "item","proficiency","use","equip","unequip","dropped","itemUI","applied","worn","peUI","peActions","stack","peStr","itemOpts","equipBlock","wornImmune"]));   // the last line: Item slots (reg/item.js)
@@ -4868,19 +4878,25 @@ REG("Wondrous Wings",{ order:30,
    roll:"EVA",label:"Second Evasion (Wondrous Wings)",win:p=>{ wingEva(p); return "evaded on the second try"; },loseFx:wingEva}
 });
 
-// Apothecary: Vials (3, refilled on a Rest) holding a Concoction of chosen effects
-const CONCOCT=[["HP +20%",(t,c)=>{ c.parts.forEach(p=>t.hp[p.n]=Math.min(c.maxOf(p.n),c.hpOf(p.n)+fl(c.maxOf(p.n)*0.2))); }],["HP −20%",(t,c)=>{ c.parts.forEach(p=>t.hp[p.n]=Math.max(0,c.hpOf(p.n)-fl(c.maxOf(p.n)*0.2))); }],["Mana +20%",(t,c)=>{ t.cur.mm=Math.min(c.stats.MM,t.cur.mm+fl(c.stats.MM*0.2)); }],["Mana −20%",(t,c)=>{ t.cur.mm=Math.max(0,t.cur.mm-fl(c.stats.MM*0.2)); }],
-  ["PP +50",(t,c)=>{ t.cur.pp=Math.min(c.ppMax,t.cur.pp+50); }],["PP −50",t=>{ t.cur.pp=Math.max(0,t.cur.pp-50); }],["Remove a Status Effect",t=>{ t.status.shift(); }],
-  ["+4 Offensive (1 turn)",t=>addEffect(t,{name:"Concoction",src:"Apothecary",turns:1,mods:{OFF:4}})],["−4 Offensive (1 turn)",t=>addEffect(t,{name:"Concoction",src:"Apothecary",turns:1,mods:{OFF:-4}})],["+4 Reactionary (1 turn)",t=>addEffect(t,{name:"Concoction",src:"Apothecary",turns:1,mods:{REACT:4}})],["−4 Reactionary (1 turn)",t=>addEffect(t,{name:"Concoction",src:"Apothecary",turns:1,mods:{REACT:-4}})],
-  ["+4 Base Physical Damage (1 turn)",t=>addEffect(t,{name:"Concoction",src:"Apothecary",turns:1,mods:{BPD:4}})],["+4 Spell Damage (1 turn)",t=>addEffect(t,{name:"Concoction",src:"Apothecary",turns:1,mods:{SD:4}})],["−10 Physical Damage Received (1 turn)",t=>addEffect(t,{name:"Concoction",src:"Apothecary",turns:1,mods:{PDR:-10}})]];
+// Apothecary: Vials holding a Concoction of up to N effects (the Consumable effects); counts by category for Enemies
+const APO_CAT={Lowly:0,Monstrous:1,Devil:2,Fiend:3,Lord:4};
+const apoN=(st,base,up)=>(st.id.type==="Enemy"?base+(APO_CAT[st.enemy.cat]|0):base)+(up|0);   // vials 3–7, combined effects 2–6, Lingering turns 1–5
+const APO_FX=()=>CONS_FX.filter(([k])=>k!=="other");
 // ======================= REGISTRY: Soul Characteristics =======================
 // One REG("Name", { … }) per entry, in alphabetical order. Slots and their arguments: see reg/core.js.
 REG("Apothecary",{
   order:20,
   trackers: [["vials","Vials (Apothecary)",["Apothecary"]]],
-  rest(st){ const n=3+(st.cur.vialUp|0); if(trkGet(st,"vials")<n){ trk(st).vials=n; return "Apothecary: Vials refilled ("+n+")"; } },
-  ability: {cost:{AP:1},ok:()=>trkGet(ST,"vials")>0?"":"No Vials left (refill on a Rest)",ui:()=>pickTab([ST].concat(nearOf(ST)),"who drinks")+sel("",CONCOCT.map((c,j)=>[j,c[0]]),"0",'class="abil-in" data-in="k" style="width:auto"')+sel("",[["","— second effect —"]].concat(CONCOCT.map((c,j)=>[j,c[0]])),"",'class="abil-in" data-in="n" style="width:auto"'),
-  use:i=>{ const t=tabOf(i.t)||ST; if(!isAlly(t,ST)&&t!==ST) note("Forcing it down an opponent's throat needs a Violate Roll (they may Struggle): roll it, then use this when it lands."); trkAdd(ST,"vials",-1); const L=[i.k,i.n].filter(x=>x!==""&&x!=null).map(x=>CONCOCT[+x]).filter(Boolean); const tC=computeFor(t); L.forEach(c=>c[1](t,tC)); return tabName(t)+" drinks a Concoction: "+L.map(c=>c[0]).join(" + ")+" ("+trkGet(ST,"vials")+" Vials left)"+tribute(t,ST); }}
+  rest(st,o){ const n=apoN(st,3,o.vialUp); if(trkGet(st,"vials")<n){ trk(st).vials=n; return "Apothecary: Vials refilled ("+n+")"; } },
+  ability: {cost:{AP:1},ok:()=>trkGet(ST,"vials")>0?"":"No Vials left (refill on a Rest)",
+  ui:()=>{ const o=recOf(ST,"Apothecary")||{}, n=apoN(ST,2,o.mixUp), args=[["","(roll / status)"]].concat(ROLLS.slice(0,9).map(r=>[r,RNAME[r]]),Object.keys(STATUS).map(x=>[x,x]));
+    let h=pickTab([ST].concat(nearOf(ST)),"who drinks");
+    for(let j=0;j<n;j++) h+=sel("",[["","— effect "+(j+1)+" —"]].concat(APO_FX()),j?"":"HP",`class="abil-in" data-in="f${j}" style="width:auto"`)+sel("",[["+","+ / inflict"],["-","− / remove"]],"+",`class="abil-in" data-in="s${j}" style="width:auto"`)+sel("",args,"",`class="abil-in" data-in="a${j}" style="width:auto"`);
+    return h; },
+  use:i=>{ const t=tabOf(i.t)||ST, o=recOf(ST,"Apothecary")||{}; if(!isAlly(t,ST)&&t!==ST) note("Forcing it down an opponent's throat needs a Violate Roll (they may Struggle): roll it, then use this when it lands.");
+    const L=[]; for(let j=0;j<apoN(ST,2,o.mixUp);j++) if(i["f"+j]) L.push({fx:i["f"+j],sign:i["s"+j]||"+",fxArg:i["a"+j]||(i["f"+j]==="status"?"Bleed":"ATT")});
+    if(!L.length) return false; trkAdd(ST,"vials",-1); const lt=apoN(ST,1,o.turnUp);
+    return tabName(t)+" drinks a Concoction: "+L.map(c=>consApply(ST,c,t,lt)).join(" · ")+" ("+trkGet(ST,"vials")+" Vials left)"+tribute(t,ST); }}
 });
 // Apparition: no Body (data: Body Characteristics, Physical Traits, Mana, BPD, WC off); purely Physical actions (Attack, Grapple,
 // Lewd, Violate without an Elemental imbue) pass through them both ways until they are Made Physical (its toggle); the
@@ -5183,13 +5199,36 @@ REG("Magic Null",{ order:30,
   send(st,o,P){ P.noBar=1; }
 });
 REG("Magic Resistant",{
-  reaction: {when:p=>p.type==="SPELL"||!!p.textSpell,label:"Magic Resistant (d2)",run:p=>{ const r=rnd(2); return r===1?{negate:1,txt:"d2 = 1: the Spell fizzles"}:{txt:"d2 = 2: the Spell proceeds"}; }}
+  order:30,
+  // their own Mana costs are doubled
+  manaCost(st,o,c){ return c*2; },
+  // Energy Blast and Anima still affect them
+  reaction: {when:p=>(p.type==="SPELL"||!!p.textSpell)&&!/Energy Blast/.test(p.label||"")&&!p.anima,label:"Magic Resistant (d2)",run:p=>{ const r=rnd(2); return r===1?{negate:1,txt:"d2 = 1: the Spell fizzles"}:{txt:"d2 = 2: the Spell proceeds"}; }}
 });
 REG("Magical Girl Transformation",{
   rules: {magicalGirl:1}
 });
+// the Elementals a character has access to (owned imbue entries)
+const mbGuard=st=>{ const g=groupOf(st); return g?g.members.map(tabOf).find(x=>x&&x!==st&&isAlly(x,st)&&wallSpec(x,"Barrier Guardian")&&(computeFor(x).dice.BAR|0)>0&&x.cur.mm>=(wallSpec(x,"Energy Efficient Barrier")?50:100))||null:null; };
+const mbElems=st=>Object.keys(IMBUE).filter(n=>hasName(st,n)).map(n=>n.split(":")[0]);
 REG("Mana Barrier",{
   order:5,
+  // after their Barrier Roll: the Specialties (the Wall versions are in magic.js)
+  barrierResult(st,o,res,p,t){ const has=n=>wallSpec(st,n), A=tabOf(p.fromId), out=[], rolled=res.win;
+    if(has("Elemental Absorption")){ const el=(p.imbue||[]).map(n=>n.split(":")[0]).find(e=>mbElems(st).includes(e)); if(el){ const g=p.tier?pkCost(p.tier,"Single","Normal",0):(p.dmgPotBase|0); st.cur.mm+=g; out.push("Elemental Absorption: "+el+" absorbed (+"+g+" Mana)"); res.win=true; } }
+    if(!res.win&&has("Barrier Refund")&&LAST_BAR_COST){ const r=rollTotal(st,"BAR"); if(r.total>=t){ st.cur.mm+=LAST_BAR_COST; out.push("Barrier Refund: "+r.total+" ≥ "+t+", "+LAST_BAR_COST+" Mana back"); } else { st.cur.mm=Math.max(0,st.cur.mm-LAST_BAR_COST); out.push("Barrier Refund: "+r.total+" < "+t+", the cost doubles (−"+LAST_BAR_COST+" Mana)"); } }
+    if(!res.win&&has("Shatter Resistant")&&st.cur.shatterTurn!==st.cur.turn){ st.cur.shatterTurn=st.cur.turn; res.win=true; out.push("Shatter Resistant: the broken Barrier still protects (once per turn)"); }
+    if(rolled&&A&&A!==st){   // a successful Barrier Roll (not a Shatter Resistant save)
+      // Counter Barrier: a Mana Blast back, Spell Damage = the Barrier Roll (Main Body; other parts by hand)
+      if(has("Counter Barrier")) { pushIncoming(A,st,{type:"SPELL",label:"Counter Barrier (Mana Blast)",total:t,dmg:t,part:"Main Body"}); out.push("Counter Barrier: a "+t+" Mana Blast at "+tabName(A)); }
+      // Bounce: Combat Spells back on a win, non-damaging Spells on a 50+
+      if(has("Bounce")&&p.type==="SPELL"&&((p.dmg|0)>0||t>=50)){ pushIncoming(A,st,{type:"SPELL",label:"Bounce ("+p.label+")",total:t,dmg:p.dmg|0,part:"Main Body",textSpell:p.textSpell||null}); out.push("Bounce: "+p.label+" reflected at "+tabName(A)); }
+    }
+    if(out.length) res.txt+=" · "+out.join(" · "); return res; },
+  // Heart Protection: a Barrier Roll after a failed Resistance Roll (not against Impregnation)
+  chain(st,o,L,p){ if(wallSpec(st,"Heart Protection")&&L.length&&L[L.length-1]==="RES") return L.concat(["BAR"]); },
+  // Barrier Guardian: a Near ally with it can make the Barrier Roll for them
+  reaction: {has:()=>!!mbGuard(ST),when:p=>(OFFR.includes(p.type)||p.type==="SPELL")&&!p.noBar,label:"Barrier Guardian (an ally's Barrier)",run:p=>{ const G=mbGuard(ST), r=rollTotal(G,"BAR"); const c=manaAdj(r.raw,false); G.cur.mm=Math.max(0,G.cur.mm-c); if(r.total>=(p.total|0)) return {negate:1,txt:tabName(G)+"'s Barrier "+r.total+" vs "+p.total+": blocked (−"+c+" Mana)"}; return {txt:tabName(G)+"'s Barrier "+r.total+" vs "+p.total+": shattered (−"+c+" Mana)"}; }},
   // Barrier dice d100 (d50 with the Energy Efficient Barrier specialisation)
   barrierDice(st){ return advHas(st,"Mana Barrier",A=>(A.spec||[]).includes("Energy Efficient Barrier"))?50:100; },
   advanced: {
@@ -5199,7 +5238,7 @@ REG("Mana Barrier",{
   raw(o,e){ return (advOf(o,e).spec||[]).filter(Boolean).map(s=>"   Specialty: "+s); },
   ui(o,i,e){ const A=advOf(o,e); const S=A.spec||(A.spec=["",""]); const ee=S.includes("Energy Efficient Barrier"); const opts=[["","— choose —"]].concat(Object.keys(MB_SPECS));
     const B=A.burst||{}; const bs=boundSum(), es=peActive().reduce((s,r)=>s+(r.str|0),0), vc=PEN_HOLES.filter(h=>(ST.pen[h]|0)>0).length; const burst=bs+es+5*vc+(B.extra|0);
-    return `<div class="small muted" style="margin-bottom:6px">Barrier Rolls can follow a failed Evasion Roll or be made while Bound / Penetrated. They cost Mana equal to the number rolled, success or failure. A failed Barrier shatters: Grapple deals double damage, Lewd doubles the roll, Violate doubles Pleasure, Curse doubles the Sensitivity penalty effect and Curse Strength.</div>
+    return `<div class="small muted" style="margin-bottom:6px">Barrier Rolls can follow a failed Evasion Roll or be made while Bound / Penetrated. They cost Mana equal to the number rolled, success or failure. A failed Barrier shatters: Physical / Spell damage ×2, Grapple roll ×2, Lewd Pleasure ×2, Violate Sensitivity penalties ×2, Curse Strength ×2.</div>
      <div class="row">${[0,1].map(j=>`<div><label>Specialty ${j+1}</label>${sel(`chars.${i}.adv.spec.${j}`,opts,S[j]||"")}${S[j]?`<div class="tiny">${esc(MB_SPECS[S[j]])}</div>`:""}</div>`).join("")}</div>
      ${S[0]&&S[0]===S[1]?'<div class="warnline">⚠ Choose two different Specialties</div>':""}
      <div class="small" style="margin-top:6px">Barrier dice <b>d${ee?50:100}</b> · needs at least <b>${ee?50:100}</b> Mana to roll (current ${ST.cur.mm}${ST.cur.mm<(ee?50:100)?' <span class="warnline">⚠ not enough</span>':""}).</div>
@@ -5295,6 +5334,8 @@ REG("Popularity Contest",{
   order:30,
   // a roll of at least half the target's Max SP succeeds outright (while SP > 0)
   send(st,o,P,t,info){ const type=rollInfoType(info); if(st.cur.sp>0&&OFFR.includes(type)&&info.pct!=null){ const raw=Math.round(info.pct*(C.dice[type]||100)), need=fl((computeFor(t).stats.SP|0)/2); if(raw>=need){ P.def=[]; P.label+=" (Popularity Contest: "+raw+" ≥ "+need+", succeeds)"; } } },
+  // defending works the same way: the die (no modifiers) at least half the attacker's Max SP wins
+  defendResult(st,o,win,p,k,lc){ const A=tabOf(p.fromId); if(win||!(st.cur.sp>0)||!A||!lc||!["EVA","ESC","STR","RES","SHD","BAR"].includes(k)) return win; const need=fl((computeFor(A).stats.SP|0)/2); if((lc.raw|0)>=need){ log("Popularity Contest","Roll "+lc.raw+" ≥ "+need+" (half "+tabName(A)+"'s Max SP): succeeds"); return true; } return win; },
   // at 0 SP: a penalty equal to Max SP
   mods(st,o){ const mx=st.cur._spMax|0; if((st.cur.sp|0)<=0&&mx) return ["ATT","LEW","GRA","VIO","CUR","EVA","ESC","STR","RES","SHD","BAR"].map(k=>[k,-mx,"Popularity Contest (0 SP)"]); },
   sync(st,o){ st.cur._spMax=computeFor(st).stats.SP|0; }
@@ -5436,16 +5477,21 @@ function toxApply(t,by,n,total){ const i=TOX.indexOf(n); if(i<0) return ""; cons
   return tabName(t)+": "+n+" inflicted"; }
 function toxStruggle(id){ const e=fxList(ST).find(x=>x.id===id); if(!e) return; if(e.tried===ST.cur.turn){ note("Already tried this turn."); return; } e.tried=ST.cur.turn; const r=rollTotal(ST,"STR");
   if(r.total>e.flags.str){ removeEffect(ST,e.id); log("Toxin purged",e.flags.toxin+": Struggle "+r.total+" > "+e.flags.str); } else log("Toxin holds",e.flags.toxin+": Struggle "+r.total+" ≤ "+e.flags.str); }
+// Talisman User: per-tier stock (refilled on a Rest), no Mana; a Single Spell uses 1 Talisman, AOE 2, Omni 4
+const TAL_T=["Minor","Moderate","Major","Monumental","Magnificent"], TAL_BASE=[25,20,15,10,5], TAL_UP=[5,4,3,2,1], TAL_CAT={Lowly:1,Monstrous:2,Devil:3,Fiend:4,Lord:5};
+const talMax=(st,t)=>{ const j=TAL_T.indexOf(t); return st.id.type==="Enemy"?TAL_BASE[j]*(TAL_CAT[st.enemy.cat]||1):TAL_BASE[j]+TAL_UP[j]*Math.max(0,(st.lvl.level|0)-1); };
+const talNeed=st=>{ const ts=curTraitSpell(), tp=ts?tsType(ts):(st.roll.spType||"Single"); return {Single:1,AOE:2,Omni:4}[tp]||1; };
 REG("Talisman User",{
   order:5,
-  orders: {battleStart:5,rest:5},
-  // Spells and Barriers need a Talisman of that tier
-  castBlock(st,o,tier){ return trkGet(st,"tal_"+tier)>0?"":"No "+tier+" Talisman left (refill on Rest)"; },
-  castPaid(st,o,tier){ trkAdd(st,"tal_"+tier,-1); },
-  // the counts at the start of a battle are the per-battle amount; a rest refills them
-  battleStart(st){ const T=st.trk||{}; if(!st.cur.talFull&&!["Minor","Moderate","Major","Monumental","Magnificent"].some(t=>(T["tal_"+t]|0)>0)) return; st.cur.talFull=Object.fromEntries(["Minor","Moderate","Major","Monumental","Magnificent"].map(t=>[t,Math.max(trkGet(st,"tal_"+t)|0,((st.cur.talFull||{})[t])|0)])); },
-  rest(st){ const F=st.cur.talFull; if(!F) return; let n=0; for(const t in F){ const d=F[t]-(trkGet(st,"tal_"+t)|0); if(d>0){ trkAdd(st,"tal_"+t,d); n+=d; } } return n?"Talisman User: "+n+" Talisman"+(n>1?"s":"")+" refilled":""; }
+  orders: {rest:5},
+  // Spells and Barriers need Talismans of that tier (2 for AOE, 4 for Omni); they don't cost Mana
+  castBlock(st,o,tier){ const n=talNeed(st); return trkGet(st,"tal_"+tier)>=n?"":"Needs "+n+" "+tier+" Talisman"+(n>1?"s":"")+" ("+(trkGet(st,"tal_"+tier)|0)+" left, refill on a Rest)"; },
+  castPaid(st,o,tier){ trkAdd(st,"tal_"+tier,-talNeed(st)); },
+  castCost(){ return 0; },
+  sync(st){ const T=trk(st); TAL_T.forEach(t=>{ if(T["tal_"+t]===undefined) T["tal_"+t]=talMax(st,t); }); },
+  rest(st){ let n=0; TAL_T.forEach(t=>{ const d=talMax(st,t)-(trkGet(st,"tal_"+t)|0); if(d>0){ trkAdd(st,"tal_"+t,d); n+=d; } }); return n?"Talisman User: "+n+" Talisman"+(n>1?"s":"")+" refilled":""; }
 });
+
 REG("Tarnished Heart",{
   rules: {keepBlessings:1}
 });
@@ -6108,9 +6154,15 @@ REG("Anti-Magic",{
   boostTier: "Moderate",
   spellFx: ()=>({flags:{noSpells:1,immuneMagic:1},note:"Immune to Magic (except the listed); can't cast or maintain other Spells"})
 });
+// Combination Traits: which Elementals can share one roll
+const ELEM6=["Incendium","Fulgur","Glacialis","Terra","Ventus","Nympha"];
+const elemSplit=L=>{ const pure=L.filter(n=>ELEM6.includes(n.replace(/: Pure$/,""))&&/: Pure$/.test(n)), corr=L.filter(n=>ELEM6.includes(n.replace(/: Corrupted$/,""))&&/: Corrupted$/.test(n)); return {pure,corr,other:L.filter(n=>!pure.includes(n)&&!corr.includes(n))}; };
+// Tri Elemental Mastery / Arc-en-Ciel: up to 3 / 6 of the six, all Pure or all Corrupted
+const elemSet=(L,max)=>{ const S=elemSplit(L); return L.length<=max&&!S.other.length&&(!S.pure.length||!S.corr.length); };
 REG("Arc-en-Ciel",{
   order:5,
-  imbueMax(st,o,v){ return Math.max(v,6); }
+  imbueMax(st,o,v){ return Math.max(v,6); },
+  imbueCombo(st,o,ok,L){ return ok||elemSet(L,6); }
 });
 REG("Armory Creation",{
   spell: t=>{ giveItem(t,"Weapon User","Armory weapon (Unique, Feathery)"); return tabName(t)+" receives a materialized Weapon"; }
@@ -6983,7 +7035,8 @@ REG("Time Shift",{
 });
 REG("Tri Elemental Mastery",{
   order:5,
-  imbueMax(st,o,v){ return Math.max(v,3); }
+  imbueMax(st,o,v){ return Math.max(v,3); },
+  imbueCombo(st,o,ok,L){ return ok||elemSet(L,3); }
 });
 REG("True Doll",{
   order:5,
@@ -6993,7 +7046,9 @@ REG("True Doll",{
 });
 REG("True Elemental Mastery",{
   order:5,
-  imbueMax(st,o,v){ return Math.max(v,6); }
+  // the Pure six with Malignus, or the Corrupted six with Sacratus
+  imbueMax(st,o,v){ return Math.max(v,7); },
+  imbueCombo(st,o,ok,L){ if(ok) return ok; const S=elemSplit(L); return S.other.length<=1&&(!S.corr.length&&S.other.every(n=>n==="Malignus")||!S.pure.length&&S.other.every(n=>n==="Sacratus")); }
 });
 REG("Twilight",{
   ability: {ok:()=>shadowOf(ST)?"":"Needs your Shadow",use:()=>{ const s=shadowOf(ST); let n=0; ST.traits.forEach(o=>{ const e=BYKEY[o.key]; if(e&&e.b==="Magic"&&e.g!=="Umbrakinesis"&&/Spell/.test(e.meta||"")&&!s.traits.some(x=>x.key===o.key)){ s.traits.push({id:uid(),key:o.key,tier:o.tier|0,tier2:0,v:0,k:{},c:{},on:true,copied:"Twilight",free:true}); n++; } }); s.cur.mm=ST.cur.mm; return "The Shadow can cast "+n+" of your Spells (Mana comes from you)"; }}
@@ -7085,7 +7140,8 @@ REG("World Flow",{
 REG("Yin Yang Mastery",{
   order:20,
   // Sacratus and Malignus together in one roll
-  imbueCap(st,o,v){ const I=st.roll.imbue||[]; return I.includes("Sacratus")&&I.includes("Malignus")?Math.max(v,2):v; }
+  imbueMax(st,o,v){ return Math.max(v,2); },
+  imbueCombo(st,o,ok,L){ return ok||L.every(n=>n==="Sacratus"||n==="Malignus"); }
 });
 
 REG("A Little Beastly",{
@@ -8280,19 +8336,20 @@ const CONS_FX=[["HP","HP (20% of Max Total HP)"],["MM","Mana (20% of Max Mana)"]
   ["SD","Spell Damage (4)"],["PDR","Physical Damage Received (10)"],["SDR","Spell Damage Received (10)"],["roll","One roll (4)"],["other","Other (rule text)"]];
 const CONS_AMT={WC:6,CORR:5,BPD:4,SD:4,PDR:10,SDR:10,roll:4};
 const consTier=o=>{ const t=tierOf(BYKEY[o.key],o,1)||[""]; const m=t[0].match(/^(\w+).*?(\d+) uses?, (\d+) turns?/)||[]; return {solid:m[1]!=="Liquid",uses:+m[2]||1,turns:+m[3]||1}; };
-function consApply(st,o,t){ const fx=o.fx||"HP", up=(o.sign||"+")==="+", c=computeFor(t), s=up?1:-1;
+// lt: the Lingering turns when they don't come from the item's tier (Apothecary)
+function consApply(st,o,t,lt){ const fx=o.fx||"HP", up=(o.sign||"+")==="+", c=computeFor(t), s=up?1:-1;
   if(fxFlag(t,"noConsume")) return "it does nothing ("+fxFlag(t,"noConsume").name+")";
   if(fx==="HP"){ const a=fl((c.totalHPmax||c.stats.HP)*0.2); return healPart(t,"Main Body",s*a); }
   if(fx==="MM"){ const a=fl((c.stats.MM|0)*0.2); t.cur.mm=Math.max(0,Math.min(c.stats.MM,t.cur.mm+s*a)); return (up?"+":"−")+a+" Mana"; }
   if(fx==="PP"){ t.cur.pp=Math.max(0,Math.min(c.ppMax,t.cur.pp+s*50)); return (up?"+":"−")+"50 PP"; }
   if(fx==="status"){ const n=o.fxArg||"Bleed"; if(up){ if(!t.status.some(x=>x.name===n)) t.status.push({name:n,turns:(STATUS[n]||{}).turns??null}); return n+" inflicted"; } return dropStatus(t,[n]).length?n+" removed":"no "+n+" to remove"; }
   if(fx==="other") return "apply its effect from the rule text";
-  const k=fx==="roll"?(o.fxArg||"ATT"):fx, turns=consTier(o).turns; fxList(t).filter(x=>x.src==="Consumable").forEach(x=>x.turns=turns);
+  const k=fx==="roll"?(o.fxArg||"ATT"):fx, turns=lt||consTier(o).turns; fxList(t).filter(x=>x.src==="Consumable").forEach(x=>x.turns=turns);
   rollFx(t,"Consumable: "+(fx==="roll"?RNAME[k]:k)+" "+(up?"+":"−")+CONS_AMT[fx],{[k]:s*CONS_AMT[fx]},turns).src="Consumable"; return (fx==="roll"?RNAME[k]:k)+" "+(up?"+":"−")+CONS_AMT[fx]+" for "+turns+" turn"+(turns>1?"s":"")+" (every Lingering Consumable now lasts "+turns+")"; }
 REG("Consumable Connoisseur",{
   proficiency: ["AP cost to eat or drink Consumables −1.","AP cost to eat or drink Consumables +1."],
   itemUI: (st,o,i)=>{ const fx=o.fx||"HP"; return `<label class="inline">Effect ${sel(`items.${i}.fx`,CONS_FX,fx,'style="width:auto"')}</label>${fx!=="other"?sel(`items.${i}.sign`,[["+",fx==="status"?"inflict":"+"],["-",fx==="status"?"remove":"−"]],o.sign||"+",'style="width:auto"'):""}${fx==="roll"?sel(`items.${i}.fxArg`,ROLLS.slice(0,9).map(r=>[r,RNAME[r]]),o.fxArg||"ATT",'style="width:auto"'):fx==="status"?sel(`items.${i}.fxArg`,Object.keys(STATUS),o.fxArg||"Bleed",'style="width:auto"'):""}<span class="muted">${usesOf(o,consTier(o).uses)} use(s) left</span>${targetPick(st,o,i,"Feed")}`; },
-  use: {cost:o=>({AP:consTier(o).solid?2:1}), consume:o=>spendUse(o),
+  use: {cost:o=>{ const pf=ipState(ST); return {AP:Math.max(0,(consTier(o).solid?2:1)-(pf.pro.has("Consumable Connoisseur")?1:0)+(pf.bad.has("Consumable Connoisseur")?1:0))}; }, consume:o=>spendUse(o),
     run(st,o){ const t=useTarget(st,o), T=consTier(o); usesOf(o,T.uses); const g=wornRule(t,"noConsumables")||(T.solid&&wornRule(t,"noSolid")); if(g){ note(tabName(t)+" can't eat or drink it ("+g+")."); return false; }
       return (t!==st?"fed to "+tabName(t)+": ":"")+consApply(st,o,t); }}
 });
@@ -9222,6 +9279,7 @@ function itemEPD(o){ const e=BYKEY[o.key]; if(!e) return 0; const t=tierOf(e,o,1
 function rollBreakdown(list){ return list.filter(c=>c.v!==0||c.op!=="+").map(c=>(c.op==="+"?sgn(c.v):c.op==="*"?"×"+c.v:"÷"+c.v)+" "+c.src).join(" · "); }
 
 // Charge (Polemokinesis, Energy Blast): damage held for the holder's next Attack, up to 3, lost when an Offensive Roll lands on them
+let LAST_BAR_COST=0;   // the Mana the last Barrier Roll cost (Barrier Refund)
 function chargeAdd(t,v,src){ const L=t.cur.charged=t.cur.charged||[]; if(L.length>=3){ note(tabName(t)+" already holds 3 Charges."); return ""; } L.push({v,src}); return "+"+v+" damage held for "+tabName(t)+"'s next Attack ("+L.length+" of 3)"; }
 function doCombatRoll(){ HID_E=null;
   const R=ST.roll, d=C.dice; let type=R.type, key=null, spell=null;
@@ -9338,7 +9396,7 @@ function doCombatRoll(){ HID_E=null;
   if(sr&&sr.noDmg) outDmg=0;
   if(sr&&sr.cost&&sr.cost.SP){ ST.cur.sp=Math.max(0,ST.cur.sp-sr.cost.SP); dmgTxt+=" · −"+sr.cost.SP+" SP"; }
   if(sr&&sr.once) (ST.cur.srUsed=ST.cur.srUsed||{})[sr.name]=ST.cur.turn;
-  if(type==="BAR"&&auto("barrierMana")){ const bc=manaAdj(raw,false); payMana(bc); dmgTxt+=" · Barrier costs "+bc+" "+(payWith()==="MM"?"Mana":payWith()); }
+  if(type==="BAR"&&auto("barrierMana")){ const bc=manaAdj(raw,false); payMana(bc); LAST_BAR_COST=bc; dmgTxt+=" · Barrier costs "+bc+" "+(payWith()==="MM"?"Mana":payWith()); }
   if(counter) dmgTxt+=" · "+(R.counter.kind==="parry"?"Parry counter":"Counter Dodge")+" (no AP)";
   if(OFFR.includes(key)&&R.autoAP!==false&&auto("actAP")&&!counter&&ST.cur.ap>0){ let w=sr&&sr.noAP?0:sr&&sr.cost&&sr.cost.AP!=null?sr.cost.AP:apCostOf(spell,ts);
     { const T0=rollTargets()[0]; if(key==="VIO"&&T0&&R.vsZone==="A"&&regRule(T0,"thickCheeks")&&!(T0.pen.Ass|0)){ w+=1; dmgTxt+=" · +1 AP to spread "+tabName(T0)+"'s cheeks"; } }
@@ -9377,7 +9435,7 @@ function doCombatRoll(){ HID_E=null;
   if(!sent) delete R._free;
   if(spell&&R.spMode==="Rapid"&&R.rapidFire&&regRule(ST,"rapidFire")&&!R._rf&&sent){ R._rf=1; const d0=ST.cur.discount; const nrf=regBoost(ST,"rapidTwice")?2:1; for(let i=0;i<nrf;i++){ ST.cur.discount=99; doCombatRoll(); } ST.cur.discount=d0; delete R._rf; dmgTxt+=" · Rapid Fire: "+(nrf+1)+" Spells rolled"; }
   const calc=`d${dice} → ${raw}  ${factorTxt(factor)} = ${fl(raw*factor)}\n${add?sgn(add)+" modifiers ":""}${corr?sgn(corr)+" corruption ":""}${sit?sgn(sit)+" situational ":""}${tgt?sgn(tgt)+" target ":""}${rp?sgn(rp)+(rp===-10?" distant ":" range "):""}\n= ${total}${staticNote?" ("+staticNote+")":""}  (clamped 1–${cap})\nTop 20%? ${top?"YES":"no"} (≥${dice-fl(dice*0.2)+1})${bot?"  · Bottom 20%":""}${dmgTxt}`;
-  R.lastC={total,calc,dmg:outDmg,top,bot};
+  R.lastC={total,calc,dmg:outDmg,top,bot,raw};
   R.lastC.summary=rollSummary({title:rTitle,vs:sent&&multiTarget()?rollTargets().map(tabName).join(", ")+" (Main Body)":sent&&vsT?tabName(vsT)+" ("+(type==="VIO"?(ZONENAME[R.vsZone]||R.vsZone):(R.vsAim==="cloth"&&canAimCloth()&&clothPayload(vsT))?(k=>k.part+" clothing — "+k.name+(k.whole?", whole piece":""))(clothPayload(vsT)):(R.vsPart||"Main Body"))+")":"",dice,raw,flat:flatL.map(c=>c.src+" "+sgn(c.v)).concat(corr?["Corruption "+sgn(corr)]:[],sit?["Situational "+sgn(sit)]:[],tgt?["Target body part "+sgn(tgt)]:[],rp?["Distant target "+sgn(rp)]:[]),flatTotal:add+corr+sit+tgt+rp,mult:mulL.map(c=>c.src+" "+(c.op==="*"?(c.v===0?"=0":"×"+c.v):"÷"+c.v)),factor,total,extra:[top?"Top 20%":"",bot?"Bottom 20%":"",staticNote,outDmg?outDmg+" damage":""].filter(Boolean).join(" · ")});
   const title=(spell?"Combat Spell "+spell.tier:ts?"Spell: "+ts.name:swift?"Attack (Swift Form)":RNAME[type]||type)+(R.zone2?" ("+ZONENAME[R.zone2]+")":"");
   log(title,`d${dice}=${raw} → ${total}${top?" · Top 20% ✓":""}${bot?" · Bottom 20%":""}${dmgTxt}`,lines.filter(Boolean).concat([corr?"corruption "+sgn(corr):"",sit?"situational "+sgn(sit):"",tgt?"target "+sgn(tgt):"",rp?(rp===-10?"distant ":"range ")+sgn(rp):"",R.override?"dice override d"+dice:("dice: "+Object.values(d.why).join("; "))]).filter(Boolean).join("\n"));
@@ -9448,7 +9506,7 @@ function doSensRoll(extra,label){
   if(total>=56&&chart!=="Cock"){ ST.orgasms++; { const sb=sustainBreak(ST,"Orgasm"); } const held=heldItems(); prompt_("Orgasm (56+)","Drop all equipped Held items"+(held.length?" ("+held.map(o=>o.label||BYKEY[o.key].n).join(", ")+")":" (none equipped)")+"."+(ST.cur.pp>=1000&&total>=61?" PP is at 1000+: Orgasm Pleasure Reduction applies.":""),[held.length?{label:"Drop held items",fn:"dropHeld",cls:"primary"}:null,ST.cur.pp>=1000&&total>=61?{label:"Reduce PP by 800",fn:"ppMinus800",cls:"alt"}:null].filter(Boolean)); }
   if(ST.cur.sensThisTurn>=2&&total>=26) effect+=" · Neutral Actions disabled 1 turn";
   if(ST.cur.sensThisTurn>=4&&total>=51) effect+=" · Offensive Actions disabled 1 turn";
-  delete ST.cur.bloomX; if(bcMid) effect+=" · "+bcMid; { const fb=bondSensSpread(total,manaLoss); if(fb) effect+=" · "+fb; } { const bp=bcSensPost(total,chart,label); if(bp) effect+=" · "+bp; }
+  delete ST.cur.bloomX; delete ST.cur.barPenX; if(bcMid) effect+=" · "+bcMid; { const fb=bondSensSpread(total,manaLoss); if(fb) effect+=" · "+fb; } { const bp=bcSensPost(total,chart,label); if(bp) effect+=" · "+bp; }
   const calc=`d${dice} → ${raw}${factor!==1?" "+factorTxt(factor)+" = "+fl(raw*factor):""}${sa.add?"  "+sgn(sa.add)+" SEN":""}${sz.add?"  "+sgn(sz.add)+" "+ZONENAME[zone]:""}${cp.v?"  "+sgn(cp.v)+" clothing":""}${sit?"  "+sgn(sit)+" situational":""}${ex?"  "+sgn(ex)+" "+(label||"extra"):""} = ${total}${nat?" (NATURAL 100)":""}
 ${chart} chart ${total>50?"(51+)":""}: ${name}${effect?" — "+effect:""}
 PP:   ${PLEASURE[zone][b]} (${ZONENAME[zone]||zone} band ${["1–10","11–25","26–50","51–75","76+"][b]})${ppF!==1?" ×"+ppF+" PP mods":""}${pm!==1?" ×"+pm+" "+hole+" stage "+stg:""}${(+R.ppMult||1)!==1?" ×"+R.ppMult+" mult":""}${sexX!==1?" ×"+sexX:""} = +${pp}

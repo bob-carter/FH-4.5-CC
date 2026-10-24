@@ -1,16 +1,22 @@
-// Apothecary: Vials (3, refilled on a Rest) holding a Concoction of chosen effects
-const CONCOCT=[["HP +20%",(t,c)=>{ c.parts.forEach(p=>t.hp[p.n]=Math.min(c.maxOf(p.n),c.hpOf(p.n)+fl(c.maxOf(p.n)*0.2))); }],["HP −20%",(t,c)=>{ c.parts.forEach(p=>t.hp[p.n]=Math.max(0,c.hpOf(p.n)-fl(c.maxOf(p.n)*0.2))); }],["Mana +20%",(t,c)=>{ t.cur.mm=Math.min(c.stats.MM,t.cur.mm+fl(c.stats.MM*0.2)); }],["Mana −20%",(t,c)=>{ t.cur.mm=Math.max(0,t.cur.mm-fl(c.stats.MM*0.2)); }],
-  ["PP +50",(t,c)=>{ t.cur.pp=Math.min(c.ppMax,t.cur.pp+50); }],["PP −50",t=>{ t.cur.pp=Math.max(0,t.cur.pp-50); }],["Remove a Status Effect",t=>{ t.status.shift(); }],
-  ["+4 Offensive (1 turn)",t=>addEffect(t,{name:"Concoction",src:"Apothecary",turns:1,mods:{OFF:4}})],["−4 Offensive (1 turn)",t=>addEffect(t,{name:"Concoction",src:"Apothecary",turns:1,mods:{OFF:-4}})],["+4 Reactionary (1 turn)",t=>addEffect(t,{name:"Concoction",src:"Apothecary",turns:1,mods:{REACT:4}})],["−4 Reactionary (1 turn)",t=>addEffect(t,{name:"Concoction",src:"Apothecary",turns:1,mods:{REACT:-4}})],
-  ["+4 Base Physical Damage (1 turn)",t=>addEffect(t,{name:"Concoction",src:"Apothecary",turns:1,mods:{BPD:4}})],["+4 Spell Damage (1 turn)",t=>addEffect(t,{name:"Concoction",src:"Apothecary",turns:1,mods:{SD:4}})],["−10 Physical Damage Received (1 turn)",t=>addEffect(t,{name:"Concoction",src:"Apothecary",turns:1,mods:{PDR:-10}})]];
+// Apothecary: Vials holding a Concoction of up to N effects (the Consumable effects); counts by category for Enemies
+const APO_CAT={Lowly:0,Monstrous:1,Devil:2,Fiend:3,Lord:4};
+const apoN=(st,base,up)=>(st.id.type==="Enemy"?base+(APO_CAT[st.enemy.cat]|0):base)+(up|0);   // vials 3–7, combined effects 2–6, Lingering turns 1–5
+const APO_FX=()=>CONS_FX.filter(([k])=>k!=="other");
 // ======================= REGISTRY: Soul Characteristics =======================
 // One REG("Name", { … }) per entry, in alphabetical order. Slots and their arguments: see reg/core.js.
 REG("Apothecary",{
   order:20,
   trackers: [["vials","Vials (Apothecary)",["Apothecary"]]],
-  rest(st){ const n=3+(st.cur.vialUp|0); if(trkGet(st,"vials")<n){ trk(st).vials=n; return "Apothecary: Vials refilled ("+n+")"; } },
-  ability: {cost:{AP:1},ok:()=>trkGet(ST,"vials")>0?"":"No Vials left (refill on a Rest)",ui:()=>pickTab([ST].concat(nearOf(ST)),"who drinks")+sel("",CONCOCT.map((c,j)=>[j,c[0]]),"0",'class="abil-in" data-in="k" style="width:auto"')+sel("",[["","— second effect —"]].concat(CONCOCT.map((c,j)=>[j,c[0]])),"",'class="abil-in" data-in="n" style="width:auto"'),
-  use:i=>{ const t=tabOf(i.t)||ST; if(!isAlly(t,ST)&&t!==ST) note("Forcing it down an opponent's throat needs a Violate Roll (they may Struggle): roll it, then use this when it lands."); trkAdd(ST,"vials",-1); const L=[i.k,i.n].filter(x=>x!==""&&x!=null).map(x=>CONCOCT[+x]).filter(Boolean); const tC=computeFor(t); L.forEach(c=>c[1](t,tC)); return tabName(t)+" drinks a Concoction: "+L.map(c=>c[0]).join(" + ")+" ("+trkGet(ST,"vials")+" Vials left)"+tribute(t,ST); }}
+  rest(st,o){ const n=apoN(st,3,o.vialUp); if(trkGet(st,"vials")<n){ trk(st).vials=n; return "Apothecary: Vials refilled ("+n+")"; } },
+  ability: {cost:{AP:1},ok:()=>trkGet(ST,"vials")>0?"":"No Vials left (refill on a Rest)",
+  ui:()=>{ const o=recOf(ST,"Apothecary")||{}, n=apoN(ST,2,o.mixUp), args=[["","(roll / status)"]].concat(ROLLS.slice(0,9).map(r=>[r,RNAME[r]]),Object.keys(STATUS).map(x=>[x,x]));
+    let h=pickTab([ST].concat(nearOf(ST)),"who drinks");
+    for(let j=0;j<n;j++) h+=sel("",[["","— effect "+(j+1)+" —"]].concat(APO_FX()),j?"":"HP",`class="abil-in" data-in="f${j}" style="width:auto"`)+sel("",[["+","+ / inflict"],["-","− / remove"]],"+",`class="abil-in" data-in="s${j}" style="width:auto"`)+sel("",args,"",`class="abil-in" data-in="a${j}" style="width:auto"`);
+    return h; },
+  use:i=>{ const t=tabOf(i.t)||ST, o=recOf(ST,"Apothecary")||{}; if(!isAlly(t,ST)&&t!==ST) note("Forcing it down an opponent's throat needs a Violate Roll (they may Struggle): roll it, then use this when it lands.");
+    const L=[]; for(let j=0;j<apoN(ST,2,o.mixUp);j++) if(i["f"+j]) L.push({fx:i["f"+j],sign:i["s"+j]||"+",fxArg:i["a"+j]||(i["f"+j]==="status"?"Bleed":"ATT")});
+    if(!L.length) return false; trkAdd(ST,"vials",-1); const lt=apoN(ST,1,o.turnUp);
+    return tabName(t)+" drinks a Concoction: "+L.map(c=>consApply(ST,c,t,lt)).join(" · ")+" ("+trkGet(ST,"vials")+" Vials left)"+tribute(t,ST); }}
 });
 // Apparition: no Body (data: Body Characteristics, Physical Traits, Mana, BPD, WC off); purely Physical actions (Attack, Grapple,
 // Lewd, Violate without an Elemental imbue) pass through them both ways until they are Made Physical (its toggle); the
@@ -313,13 +319,36 @@ REG("Magic Null",{ order:30,
   send(st,o,P){ P.noBar=1; }
 });
 REG("Magic Resistant",{
-  reaction: {when:p=>p.type==="SPELL"||!!p.textSpell,label:"Magic Resistant (d2)",run:p=>{ const r=rnd(2); return r===1?{negate:1,txt:"d2 = 1: the Spell fizzles"}:{txt:"d2 = 2: the Spell proceeds"}; }}
+  order:30,
+  // their own Mana costs are doubled
+  manaCost(st,o,c){ return c*2; },
+  // Energy Blast and Anima still affect them
+  reaction: {when:p=>(p.type==="SPELL"||!!p.textSpell)&&!/Energy Blast/.test(p.label||"")&&!p.anima,label:"Magic Resistant (d2)",run:p=>{ const r=rnd(2); return r===1?{negate:1,txt:"d2 = 1: the Spell fizzles"}:{txt:"d2 = 2: the Spell proceeds"}; }}
 });
 REG("Magical Girl Transformation",{
   rules: {magicalGirl:1}
 });
+// the Elementals a character has access to (owned imbue entries)
+const mbGuard=st=>{ const g=groupOf(st); return g?g.members.map(tabOf).find(x=>x&&x!==st&&isAlly(x,st)&&wallSpec(x,"Barrier Guardian")&&(computeFor(x).dice.BAR|0)>0&&x.cur.mm>=(wallSpec(x,"Energy Efficient Barrier")?50:100))||null:null; };
+const mbElems=st=>Object.keys(IMBUE).filter(n=>hasName(st,n)).map(n=>n.split(":")[0]);
 REG("Mana Barrier",{
   order:5,
+  // after their Barrier Roll: the Specialties (the Wall versions are in magic.js)
+  barrierResult(st,o,res,p,t){ const has=n=>wallSpec(st,n), A=tabOf(p.fromId), out=[], rolled=res.win;
+    if(has("Elemental Absorption")){ const el=(p.imbue||[]).map(n=>n.split(":")[0]).find(e=>mbElems(st).includes(e)); if(el){ const g=p.tier?pkCost(p.tier,"Single","Normal",0):(p.dmgPotBase|0); st.cur.mm+=g; out.push("Elemental Absorption: "+el+" absorbed (+"+g+" Mana)"); res.win=true; } }
+    if(!res.win&&has("Barrier Refund")&&LAST_BAR_COST){ const r=rollTotal(st,"BAR"); if(r.total>=t){ st.cur.mm+=LAST_BAR_COST; out.push("Barrier Refund: "+r.total+" ≥ "+t+", "+LAST_BAR_COST+" Mana back"); } else { st.cur.mm=Math.max(0,st.cur.mm-LAST_BAR_COST); out.push("Barrier Refund: "+r.total+" < "+t+", the cost doubles (−"+LAST_BAR_COST+" Mana)"); } }
+    if(!res.win&&has("Shatter Resistant")&&st.cur.shatterTurn!==st.cur.turn){ st.cur.shatterTurn=st.cur.turn; res.win=true; out.push("Shatter Resistant: the broken Barrier still protects (once per turn)"); }
+    if(rolled&&A&&A!==st){   // a successful Barrier Roll (not a Shatter Resistant save)
+      // Counter Barrier: a Mana Blast back, Spell Damage = the Barrier Roll (Main Body; other parts by hand)
+      if(has("Counter Barrier")) { pushIncoming(A,st,{type:"SPELL",label:"Counter Barrier (Mana Blast)",total:t,dmg:t,part:"Main Body"}); out.push("Counter Barrier: a "+t+" Mana Blast at "+tabName(A)); }
+      // Bounce: Combat Spells back on a win, non-damaging Spells on a 50+
+      if(has("Bounce")&&p.type==="SPELL"&&((p.dmg|0)>0||t>=50)){ pushIncoming(A,st,{type:"SPELL",label:"Bounce ("+p.label+")",total:t,dmg:p.dmg|0,part:"Main Body",textSpell:p.textSpell||null}); out.push("Bounce: "+p.label+" reflected at "+tabName(A)); }
+    }
+    if(out.length) res.txt+=" · "+out.join(" · "); return res; },
+  // Heart Protection: a Barrier Roll after a failed Resistance Roll (not against Impregnation)
+  chain(st,o,L,p){ if(wallSpec(st,"Heart Protection")&&L.length&&L[L.length-1]==="RES") return L.concat(["BAR"]); },
+  // Barrier Guardian: a Near ally with it can make the Barrier Roll for them
+  reaction: {has:()=>!!mbGuard(ST),when:p=>(OFFR.includes(p.type)||p.type==="SPELL")&&!p.noBar,label:"Barrier Guardian (an ally's Barrier)",run:p=>{ const G=mbGuard(ST), r=rollTotal(G,"BAR"); const c=manaAdj(r.raw,false); G.cur.mm=Math.max(0,G.cur.mm-c); if(r.total>=(p.total|0)) return {negate:1,txt:tabName(G)+"'s Barrier "+r.total+" vs "+p.total+": blocked (−"+c+" Mana)"}; return {txt:tabName(G)+"'s Barrier "+r.total+" vs "+p.total+": shattered (−"+c+" Mana)"}; }},
   // Barrier dice d100 (d50 with the Energy Efficient Barrier specialisation)
   barrierDice(st){ return advHas(st,"Mana Barrier",A=>(A.spec||[]).includes("Energy Efficient Barrier"))?50:100; },
   advanced: {
@@ -329,7 +358,7 @@ REG("Mana Barrier",{
   raw(o,e){ return (advOf(o,e).spec||[]).filter(Boolean).map(s=>"   Specialty: "+s); },
   ui(o,i,e){ const A=advOf(o,e); const S=A.spec||(A.spec=["",""]); const ee=S.includes("Energy Efficient Barrier"); const opts=[["","— choose —"]].concat(Object.keys(MB_SPECS));
     const B=A.burst||{}; const bs=boundSum(), es=peActive().reduce((s,r)=>s+(r.str|0),0), vc=PEN_HOLES.filter(h=>(ST.pen[h]|0)>0).length; const burst=bs+es+5*vc+(B.extra|0);
-    return `<div class="small muted" style="margin-bottom:6px">Barrier Rolls can follow a failed Evasion Roll or be made while Bound / Penetrated. They cost Mana equal to the number rolled, success or failure. A failed Barrier shatters: Grapple deals double damage, Lewd doubles the roll, Violate doubles Pleasure, Curse doubles the Sensitivity penalty effect and Curse Strength.</div>
+    return `<div class="small muted" style="margin-bottom:6px">Barrier Rolls can follow a failed Evasion Roll or be made while Bound / Penetrated. They cost Mana equal to the number rolled, success or failure. A failed Barrier shatters: Physical / Spell damage ×2, Grapple roll ×2, Lewd Pleasure ×2, Violate Sensitivity penalties ×2, Curse Strength ×2.</div>
      <div class="row">${[0,1].map(j=>`<div><label>Specialty ${j+1}</label>${sel(`chars.${i}.adv.spec.${j}`,opts,S[j]||"")}${S[j]?`<div class="tiny">${esc(MB_SPECS[S[j]])}</div>`:""}</div>`).join("")}</div>
      ${S[0]&&S[0]===S[1]?'<div class="warnline">⚠ Choose two different Specialties</div>':""}
      <div class="small" style="margin-top:6px">Barrier dice <b>d${ee?50:100}</b> · needs at least <b>${ee?50:100}</b> Mana to roll (current ${ST.cur.mm}${ST.cur.mm<(ee?50:100)?' <span class="warnline">⚠ not enough</span>':""}).</div>
@@ -425,6 +454,8 @@ REG("Popularity Contest",{
   order:30,
   // a roll of at least half the target's Max SP succeeds outright (while SP > 0)
   send(st,o,P,t,info){ const type=rollInfoType(info); if(st.cur.sp>0&&OFFR.includes(type)&&info.pct!=null){ const raw=Math.round(info.pct*(C.dice[type]||100)), need=fl((computeFor(t).stats.SP|0)/2); if(raw>=need){ P.def=[]; P.label+=" (Popularity Contest: "+raw+" ≥ "+need+", succeeds)"; } } },
+  // defending works the same way: the die (no modifiers) at least half the attacker's Max SP wins
+  defendResult(st,o,win,p,k,lc){ const A=tabOf(p.fromId); if(win||!(st.cur.sp>0)||!A||!lc||!["EVA","ESC","STR","RES","SHD","BAR"].includes(k)) return win; const need=fl((computeFor(A).stats.SP|0)/2); if((lc.raw|0)>=need){ log("Popularity Contest","Roll "+lc.raw+" ≥ "+need+" (half "+tabName(A)+"'s Max SP): succeeds"); return true; } return win; },
   // at 0 SP: a penalty equal to Max SP
   mods(st,o){ const mx=st.cur._spMax|0; if((st.cur.sp|0)<=0&&mx) return ["ATT","LEW","GRA","VIO","CUR","EVA","ESC","STR","RES","SHD","BAR"].map(k=>[k,-mx,"Popularity Contest (0 SP)"]); },
   sync(st,o){ st.cur._spMax=computeFor(st).stats.SP|0; }
@@ -566,16 +597,21 @@ function toxApply(t,by,n,total){ const i=TOX.indexOf(n); if(i<0) return ""; cons
   return tabName(t)+": "+n+" inflicted"; }
 function toxStruggle(id){ const e=fxList(ST).find(x=>x.id===id); if(!e) return; if(e.tried===ST.cur.turn){ note("Already tried this turn."); return; } e.tried=ST.cur.turn; const r=rollTotal(ST,"STR");
   if(r.total>e.flags.str){ removeEffect(ST,e.id); log("Toxin purged",e.flags.toxin+": Struggle "+r.total+" > "+e.flags.str); } else log("Toxin holds",e.flags.toxin+": Struggle "+r.total+" ≤ "+e.flags.str); }
+// Talisman User: per-tier stock (refilled on a Rest), no Mana; a Single Spell uses 1 Talisman, AOE 2, Omni 4
+const TAL_T=["Minor","Moderate","Major","Monumental","Magnificent"], TAL_BASE=[25,20,15,10,5], TAL_UP=[5,4,3,2,1], TAL_CAT={Lowly:1,Monstrous:2,Devil:3,Fiend:4,Lord:5};
+const talMax=(st,t)=>{ const j=TAL_T.indexOf(t); return st.id.type==="Enemy"?TAL_BASE[j]*(TAL_CAT[st.enemy.cat]||1):TAL_BASE[j]+TAL_UP[j]*Math.max(0,(st.lvl.level|0)-1); };
+const talNeed=st=>{ const ts=curTraitSpell(), tp=ts?tsType(ts):(st.roll.spType||"Single"); return {Single:1,AOE:2,Omni:4}[tp]||1; };
 REG("Talisman User",{
   order:5,
-  orders: {battleStart:5,rest:5},
-  // Spells and Barriers need a Talisman of that tier
-  castBlock(st,o,tier){ return trkGet(st,"tal_"+tier)>0?"":"No "+tier+" Talisman left (refill on Rest)"; },
-  castPaid(st,o,tier){ trkAdd(st,"tal_"+tier,-1); },
-  // the counts at the start of a battle are the per-battle amount; a rest refills them
-  battleStart(st){ const T=st.trk||{}; if(!st.cur.talFull&&!["Minor","Moderate","Major","Monumental","Magnificent"].some(t=>(T["tal_"+t]|0)>0)) return; st.cur.talFull=Object.fromEntries(["Minor","Moderate","Major","Monumental","Magnificent"].map(t=>[t,Math.max(trkGet(st,"tal_"+t)|0,((st.cur.talFull||{})[t])|0)])); },
-  rest(st){ const F=st.cur.talFull; if(!F) return; let n=0; for(const t in F){ const d=F[t]-(trkGet(st,"tal_"+t)|0); if(d>0){ trkAdd(st,"tal_"+t,d); n+=d; } } return n?"Talisman User: "+n+" Talisman"+(n>1?"s":"")+" refilled":""; }
+  orders: {rest:5},
+  // Spells and Barriers need Talismans of that tier (2 for AOE, 4 for Omni); they don't cost Mana
+  castBlock(st,o,tier){ const n=talNeed(st); return trkGet(st,"tal_"+tier)>=n?"":"Needs "+n+" "+tier+" Talisman"+(n>1?"s":"")+" ("+(trkGet(st,"tal_"+tier)|0)+" left, refill on a Rest)"; },
+  castPaid(st,o,tier){ trkAdd(st,"tal_"+tier,-talNeed(st)); },
+  castCost(){ return 0; },
+  sync(st){ const T=trk(st); TAL_T.forEach(t=>{ if(T["tal_"+t]===undefined) T["tal_"+t]=talMax(st,t); }); },
+  rest(st){ let n=0; TAL_T.forEach(t=>{ const d=talMax(st,t)-(trkGet(st,"tal_"+t)|0); if(d>0){ trkAdd(st,"tal_"+t,d); n+=d; } }); return n?"Talisman User: "+n+" Talisman"+(n>1?"s":"")+" refilled":""; }
 });
+
 REG("Tarnished Heart",{
   rules: {keepBlessings:1}
 });
