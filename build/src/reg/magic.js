@@ -582,7 +582,7 @@ REG("Malignus",{
   order:20,
   orders: {castCost:20.02},
   // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands
-  imbue: {rolls:["CUR","ATT"],corrupt:1,minStage:"Blemished",status:{n:"Mindbreak",at:"Head"},land:p=>"Malignus: Curse Roll without conditions"},
+  imbue: {rolls:["CUR","ATT"],spellOnly:1,corrupt:1,minStage:"Blemished",status:{n:"Mindbreak",at:"Head"},land:p=>"Malignus: Curse Roll without conditions"},
   boostRules: {malignusAgain:st=>st.traits.some(o=>BYKEY[o.key]&&BYKEY[o.key].n==="Malignus")},
   // Spells imbued with Malignus are free
   castCost(st,o,c){ if((st.roll.imbue||[]).includes("Malignus")) return 0; }
@@ -1001,7 +1001,7 @@ REG("Wall",{
     let t="Wall"+by+" absorbs "+d+(hurts?"":" (only Physical / Combat Spell damage wears it down)")+" ("+Math.max(0,W.hp)+" HP left)"; if(W.hp<=0) t+=" · "+wallBreak(O);
     return {negate:1,txt:t+x.map(s=>" · "+s).join("")}; }},
   ability: {cost:{AP:1},
-    ok:()=>{ if(ST.cur.wall) return wallSpec(ST,"Barrier Burst")?"":"Wall is already up"; if((ST.cur.wallCD|0)>ST.cur.turn) return "Cooldown until turn "+ST.cur.wallCD; if(!C.dice.BAR) return "Can't make Barrier Rolls";
+    ok:()=>{ if(ST.cur.wall) return wallSpec(ST,"Barrier Burst")?"":"Wall is already up"; if((ST.cur.wallCD|0)>=ST.cur.turn) return "Cooldown: castable again on turn "+((ST.cur.wallCD|0)+1); if(!C.dice.BAR) return "Can't make Barrier Rolls";
       const th=wallSpec(ST,"Energy Efficient Barrier")?50:100; return ST.cur.mm<th?"Needs "+th+" Mana to start a Barrier Roll":""; },
     ui:()=>ST.cur.wall?'<span class="tiny muted">Barrier Burst at</span>'+sel("",ENC.groups.map(g=>[g.id,groupLabel(g)]),(groupOf(ST)||{}).id||"",'class="abil-in" data-in="k" style="width:auto"')
       :wallSpec(ST,"Energy Efficient Barrier")?sel("",[["50","d50"],["100","d100"]],"50",'class="abil-in" data-in="k" style="width:auto"'):"",
@@ -1014,6 +1014,8 @@ REG("Wall",{
       const cost=auto("barrierMana")?manaAdj(raw,false):0; if(cost) payMana(cost); const rp=hasName(ST,"Reinforced Protection"), hp=total*(rp?2:1);
       ST.cur.wall={hp,max:hp,roll:total,mana:cost};
       return "Wall: Barrier Roll d"+dice+" "+raw+(total!==raw?" → "+total:"")+" · "+hp+" HP"+(rp?" (Reinforced Protection ×2)":"")+(cost?" · −"+cost+" Mana":"")+" (Offensive Rolls hit the Wall first)"; }},
+  // while a Wall is up: no False Doll or Invisibility (Mana Barrier is closed off in the reaction chain)
+  castBlock(st){ const ts=curTraitSpell(); if(st.cur.wall&&ts&&/^(False Doll|Invisibility)$/.test(ts.name)) return ts.name+" can't be used while Wall is Active"; },
   // Barrier Burst landed: Penetration is disrupted and Grapple Rolls are disabled for 1 turn
   always: {afterHit(st,p){ if(!p.wallBurst) return; const h=holdsOf(st).pen; h.forEach(x=>endPen(x.t,x.hole,"disrupted by Barrier Burst")); addEffect(st,{name:"Barrier Burst",src:p.from,dis:["GRA"],turns:1,note:"Can't make Grapple Rolls"}); return "Barrier Burst: "+(h.length?"Penetration disrupted, ":"")+"no Grapple Rolls for 1 turn"; }}
 });

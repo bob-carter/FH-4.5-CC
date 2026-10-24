@@ -25,7 +25,9 @@ const imbueMax=()=>regReduce("imbueMax",ST,1);
 const imbueComboOk=L=>L.length<=1||!!regReduce("imbueCombo",ST,false,L);
 const imbueFit=L=>L.reduce((a,n)=>imbueComboOk(a.concat(n))?a.concat(n):a,[]);
 const imbueStageOk=I=>{ if(ST.id.type==="Enemy") return true; const i=STAGE_ORDER.indexOf(C.stage), lo=I.minStage||(I.corrupt?"Sinful":""); return !(lo&&i<STAGE_ORDER.indexOf(lo))&&!(I.maxStage&&i>STAGE_ORDER.indexOf(I.maxStage)); };
-function imbueOptions(key){ return Object.keys(IMBUE).filter(n=>hasName(ST,n)&&IMBUE[n].rolls.includes(key)&&imbueStageOk(IMBUE[n])); }
+// spellOnly: an imbue whose Attack key means Combat Spells only (not Physical Attacks)
+const imbueSpellRoll=()=>{ const t=(ST.roll&&ST.roll.type)||""; return t.startsWith("SPELL:")||!!curTraitSpell(); };
+function imbueOptions(key){ return Object.keys(IMBUE).filter(n=>hasName(ST,n)&&IMBUE[n].rolls.includes(key)&&imbueStageOk(IMBUE[n])&&!(IMBUE[n].spellOnly&&key==="ATT"&&!imbueSpellRoll())); }
 function imbueControls(key){ const L=imbueOptions(key); if(!L.length) return ""; const act=imbueActionKey(key), have=imbuedOn(act); const cur=[...new Set(have.concat(ST.roll.imbue||[]))].filter(n=>L.includes(n)), max=imbueMax(); const due=imbueDue(key);
   const costTxt=have.length?" · already imbued: "+have.join(", "):""; const dueTxt=due.L.length?(due.ap?" · imbuing costs "+due.ap+" AP":" · imbuing is free"+(imbueCharged()?"":" outside battle")):"";
   return `<div style="flex-basis:100%"><label>Imbue (${cur.length}/${max})${esc(costTxt+dueTxt)}</label><div class="flex small">${L.map(n=>`<label class="inline"><input type="checkbox" data-a="imbueTog" data-ev="change" data-n="${esc(n)}" ${cur.includes(n)?"checked":""} ${!cur.includes(n)&&(cur.length>=max||!imbueComboOk(cur.concat(n)))?"disabled":""} ${have.includes(n)?'title="Imbued for this battle"':""}>${esc(n.replace(": Pure","").replace(": Corrupted"," (C)"))}</label>`).join("")}${cur.includes("Glacialis: Pure")&&key==="ATT"?sel("roll.iceRoll",["EVA","ATT","GRA","ESC","STR","RES"].map(r=>[r,"Glacialis −5 to "+RNAME[r]]),ST.roll.iceRoll||"EVA",'style="width:auto"'):""}</div></div>`; }
@@ -37,7 +39,8 @@ const imbuedOn=act=>((ST.cur.imbued||{})[act]||[]);
 // AP for one Elemental: 2, or 1 for the Elemental Affinity Elemental / an Apparition, then −1 for World Flow
 function imbueCostOf(n){ return Math.max(0,regReduce("imbueCost",ST,2,n)); }
 const imbueCharged=()=>ST.cur.inBattle&&auto("actAP");
-function imbueDue(key){ const act=imbueActionKey(key), have=imbuedOn(act); const L=activeImbues(key).filter(n=>!have.includes(n)); return {act,L,ap:imbueCharged()?L.reduce((a,n)=>a+imbueCostOf(n),0):0}; }
+// several Elementals imbued at the same time (a Combination Trait) cost one imbue's AP, not one each
+function imbueDue(key){ const act=imbueActionKey(key), have=imbuedOn(act); const L=activeImbues(key).filter(n=>!have.includes(n)); return {act,L,ap:imbueCharged()&&L.length?Math.max(...L.map(imbueCostOf)):0}; }
 function imbuePay(due){ if(!due.L.length) return ""; if(due.ap) ST.cur.ap=Math.max(0,ST.cur.ap-due.ap); if(ST.cur.inBattle){ const I=ST.cur.imbued=ST.cur.imbued||{}; I[due.act]=[...new Set((I[due.act]||[]).concat(due.L))]; } return due.L.join(", ")+" imbued"+(due.ap?" (−"+due.ap+" AP)":"")+(ST.cur.inBattle?" for the rest of the battle":""); }
 // the roll currently set up in Actions and Reactions (for End Turn)
 function imbueRollKey(){ const R=ST.roll, t=R.type||""; if(ROLLS.includes(t)) return t; if(t.startsWith("SPELL:")) return "ATT"; const ts=curTraitSpell(); if(ts) return ts.key; if(t.startsWith("SR:")){ const sr=curSR(); return sr?srKey(sr):null; } return null; }

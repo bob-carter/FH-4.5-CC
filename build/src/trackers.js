@@ -90,7 +90,7 @@ function chargeApply(t,sign,group){ ENC.charges=ENC.charges||[]; const out=[];
       [a,b].forEach(x=>{ const st1=stuck.includes(x); addEffect(x,{name:"Attracted",src:tabName(ST),unique:1,dis:st1?["EVA"]:[],flags:st1?{noMove:1,attracted:1}:{attracted:1},note:(st1?"Stuck to ":"Attracted to ")+tabName(x===a?b:a)+(st1?"":" (Polarity Cushion: not stuck, keeps Evasion)")}); });
       out.push(mover?"opposite Charges attract: "+tabName(mover)+" pulled to "+tabName(anchor):"opposite Charges attract, but both are Lead Weight: neither moves");
       // stuck to a Grounded character, an Airborne one is Grounded
-      if(stuck.length===2){ const air=x=>x.status.some(s=>s.name==="Airborne"); [a,b].forEach(x=>{ const y=x===a?b:a; if(air(x)&&!air(y)){ x.status=x.status.filter(s=>s.name!=="Airborne"); out.push(tabName(x)+" Grounded while stuck to "+tabName(y)); } }); }
+      if(stuck.length===2){ const air=x=>x.status.some(s=>s.name==="Airborne")||!!fxFlag(x,"airborne"); [a,b].forEach(x=>{ const y=x===a?b:a; if(air(x)&&!air(y)){ x.status=x.status.filter(s=>s.name!=="Airborne"); fxList(x).filter(e=>e.flags&&e.flags.airborne).forEach(e=>removeEffect(x,e.id)); out.push(tabName(x)+" Grounded while stuck to "+tabName(y)); } }); }
       out.push(...regFire("chargeAttract",ST,a,b,dist).filter(x=>typeof x==="string")); } } }
   const ev=envReact(t); if(ev) out.push("Environment Charge: "+ev);
   return out.filter(Boolean).join(" · "); }

@@ -167,7 +167,7 @@
 // spellFx → FX_DEFS, reaction → RX, curse → CURSE, manual → BC_MANUAL, apOnly → AP_ONLY, advanced → ADV. An ability can
 // have skipOnce(inputs) → true: that use doesn't count toward (or check) its once-per-turn limit.
 // blessing: {on(st, o)} runs when a Blessing's trigger button (its manual slot) is pressed; false = no commit.
-// imbue → IMBUE (an Elemental imbue: rolls, send, flipPen, corrupt, land).
+// imbue → IMBUE (an Elemental imbue: rolls, send, flipPen, corrupt, spellOnly (its ATT means Combat Spells only), land).
 const REGS={}; let REG_N=0; const REG_ALWAYS={}, REG_AURA={}, REG_APPLIED={};
 const REG_BEFORE=new Set(["block","preRoll","sensPre","sync","clothHitBefore","effectIn"]);
 const REG_HOOKS=["mods","dice","caps","tierGate","tempMods","itemWeightX","noSacrifice","sync","block","preRoll","raw","damageX","afterRoll","rollAborted","apCost","manaCost","send","targeted","chain","targetPen","diceVs","diceAgainst","landed","struck","damaged","defended","missed","accepted","curseInflicted","effectIn","statusAdded","sensPre","sensPost","sensResult","ejac","semen","cum","clothHitBefore","clothHit","clothHitBy","itemEPD","peApplied","turnStart","battleStart","battleEnd","rest","moved","rollUI","rowUI","bcRowUI","immuneTest",
