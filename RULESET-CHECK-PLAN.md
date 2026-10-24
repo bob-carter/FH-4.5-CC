@@ -117,7 +117,7 @@ Entries that passed (ok / fixed) or were logged as gap with a "Left:" piece that
 - **7b, medium (one small shared system each):** fall damage (Flight, Wondrous Wings, Vacuum Jump!, Jump!), an Undead type (Revive, Slow Heal, Soothing Aura), Milk per source (Fulgur: Corrupted, Pasteurization, Pressure Tank, Milk contact, Apothecary), restraints that keep Evasion (Flight, Levitation), per-limb equip / hold rules, damage to items, AOE rules (Afterimage, Pain To Pleasure, Mirror), automatic Wall reactions.
 - **7c, stays by hand:** GM / narrative calls, entries that need extra sheets (Apparition, Multi-Headed, Detachable, Shadow Puppetry …), large tables (Leave Luck To The Heavens, Apothecary variants), readings waiting on the rules author (Slave, Continence).
 
-**7a done (v0.4.27):** 45 entries; Kick Scooter, Gemstone Host and Popularity Contest moved to 7b, False Doll's AOE odds to 7c, Extra Thick Load and Hypnagogic Tone's Heartache to RULES-FOR-CLARIFICATION.md. 7b also gets the shared pieces 7a showed: per-target turn tracking is per character's own End Turn.
+**7a done (v0.4.27):** 45 entries; Kick Scooter, Gemstone Host and Popularity Contest moved to 7b, False Doll's AOE odds to 7c, Extra Thick Load and Hypnagogic Tone's Heartache to RULES-FOR-CLARIFICATION.md.
 
 Each piece: read the rule text again, implement it, test it, update the verdict note (drop the piece from "Left:"). A rules check per new shared system in 7b. One version per sub-phase (7a, 7b).
 
