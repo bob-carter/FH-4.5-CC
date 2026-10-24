@@ -256,7 +256,7 @@ function compute(st){
     const noSac=typeof noSacrifice==="function"&&noSacrifice(st);
     if(regRule(st,"earlySacrifice")&&!noSac){ const s=st.lvl.sac[1]; if(s&&s.stat){ const R={HP:40,MM:100,MR:10,SP:4}; const sign=s.dir==="toStat"?1:-1; add(s.stat,sign*R[s.stat],"Early Sacrifice Exchange (Lv 1)"); add("TP",-sign,"Early Sacrifice Exchange (Lv 1)"); } }
     for(let L=2;L<=st.lvl.level;L++){
-      const u=(isMG(st)&&!isTransformed(st))?null:st.lvl.ups[L]; if(u){ const map={HP:["HP",20],MM:["MM",50],MR:["MR",5],SP:["SP",2]}; const [k,v]=map[u]||[]; if(k){ let vv=v; if(F.mundane&&(k==="HP"||k==="SP")) vv*=2; if(F.extraX&&(k==="MM"||k==="MR")) vv*=2; if(F.mundane&&(k==="MM"||k==="MR")) vv=0; add(k,vv,"Level "+L+" upgrade",{lvl:1}); } }
+      const u=(isMG(st)&&!isTransformed(st))?null:st.lvl.ups[L]; if(u){ const map={HP:["HP",20],MM:["MM",50],MR:["MR",5],SP:["SP",2],HAIRMR:["HAIRMR",5]}; const [k,v]=map[u]||[]; if(k){ let vv=v; if(F.mundane&&(k==="HP"||k==="SP")) vv*=2; if(F.extraX&&(k==="MM"||k==="MR")) vv*=2; if(F.mundane&&(k==="MM"||k==="MR")) vv=0; add(k,vv,"Level "+L+" upgrade",{lvl:1}); } }
       const s=st.lvl.sac[L]; if(s&&s.stat&&!noSac){ const R={HP:40,MM:100,MR:10,SP:4}; const sign=s.dir==="toStat"?1:-1; add(s.stat,sign*R[s.stat],"Sacrifice Exchange (Lv "+L+")"); add("TP",-sign,"Sacrifice Exchange (Lv "+L+")"); }
     }
     // trait schedule

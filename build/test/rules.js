@@ -117,7 +117,7 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     A.cur.mm=0; h.roll(A,X,"SPELL:Minor",{lockOn:true}); A.cur.mm=99999; const after=h.roll(A,X,"ATT",{lockOn:false})[0]||{}; X.incoming=[]; const c3=cast();
     eq("entry.lockOn","Lock On: ×3 Mana makes a Single-Target Spell a guaranteed hit past Mana Barrier, Shields, Block and Parry; Can only be Activated Once per Turn; a cast that fails leaves it unused",[[3,true],[1,false],false,[3,true]],[c1,c2,!!after.undodge,c3]); });
   try_("abilities.noSpecialRolls","Special rolls are rolled from the roll-type list, so the Abilities panel has no Use button for them",()=>{ fresh(); const X=h.mk("Brawler","Heroine","Pussy"); ["Quick Strike","Slam!","Toss!"].forEach(n=>h.give(X,n)); h.go(X);
-    eq("abilities.noSpecialRolls","Special rolls are rolled from the roll-type list, so the Abilities panel has no Use button for them",[],abilEntries().map(([e])=>e.n).filter(n=>SR[n])); });
+    eq("abilities.noSpecialRolls","Special rolls are rolled from the roll-type list, so the Abilities panel has no Use button for them",[],abilEntries().filter(([e,A])=>SR[e.n]&&!(A&&A.name)).map(([e])=>e.n)); });   // a named follow-up ability (Slam! (smash)) is not the Special itself
   // ---- Pacification Equipment (Items book, Item registry plan phase 2): placed on X by A unless noted
   const I=n=>h.entry(n,"Item");
   const pair=()=>{ fresh(); const A=h.mk("Placer","Heroine","Both"), X=h.mk("Wearer","Enemy","Both"); h.near(A,X); [A,X].forEach(t=>{ h.go(t); ACT.startBattle(); t.cur.ap=9; }); return [A,X]; };

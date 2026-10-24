@@ -224,11 +224,16 @@ REG("Focused Release",{
 REG("Follow!",{
   ability: {ui:()=>pickTab(nearOf(ST),"Near character"),toggle:()=>!!fxNamed(ST,"Following"),use:i=>{ const o=fxNamed(ST,"Following"); if(o){ removeEffect(ST,o.id); return "No longer following"; } const t=tabOf(i.t); if(!t) return false; addEffect(ST,{name:"Following",src:tabName(t),flags:{follow:TAB_ID(t)},note:"Moves with "+tabName(t)+" (not through Teleportation / Exchange)"}); return "Following "+tabName(t); }}
 });
+// a Violate from the holder keeps it going; a turn without one ends it
+const fnHold=st=>fxNamed(st,"Full Nelson")||fxNamed(st,"Mating Press");
 REG("Full Nelson / Mating Press",{
+  order:20,
+  always: {accepted(st,p){ const e=fnHold(st); if(e&&p.type==="VIO"&&p.fromId===e.by) e.vio=st.cur.turn; },
+    turnStart(st,notes){ const e=fnHold(st); if(!e) return; if(st.cur.turn>((e.vio!=null?e.vio:e.made)|0)+1){ removeEffect(st,e.id); delete st.cur.simEsc; notes.push(e.name+" ends: no Violate landed last turn"); } }},
   ability: {ui:()=>pickTab(TABS.filter(t=>t!==ST&&Object.values(t.boundBy||{}).filter(b=>b&&b.by===TAB_ID(ST)).length>=2),"opponent with 2+ limbs Bound by you"),use:i=>{ const t=tabOf(i.t); if(!t) return false; const mine=Object.entries(t.boundBy||{}).filter(([l,b])=>b&&b.by===TAB_ID(ST)&&t.bound[l]).map(([l])=>l), arms=mine.filter(l=>/Arm/.test(l)).length>=2, legs=mine.filter(l=>/Leg/.test(l)).length>=2, ex=z=>isExposed(t,z==="A"?"Ass":"Genitalia");
     // Full Nelson: both Arms Bound and the Ass Exposed; Mating Press: both Legs Bound and the Pussy Exposed
     const fn=arms&&ex("A"), mp=legs&&t.id.genitals!=="Cock"&&ex("P"); if(!fn&&!mp){ note("Needs both Arms Bound with the Ass Exposed (Full Nelson) or both Legs Bound with the Pussy Exposed (Mating Press)."); return false; }
-    const tech=fn?"Full Nelson":"Mating Press"; addEffect(t,{name:tech,src:tabName(ST),mods:fn?{"AP*":0,STR:-10}:{"AP*":0,STR:-20},dis:fn?["EVA"]:[],note:"AP 0 while "+tabName(ST)+" lands a Violate each turn; Escape needs every bound limb to succeed in the same turn"+(fn?"; Evasion disabled, −10 Struggle":"; −20 Struggle, −10 against Impregnation")}); return tabName(t)+": "+tech+" (AP 0)"; }}
+    const tech=fn?"Full Nelson":"Mating Press"; t.cur.simEsc={by:TAB_ID(ST),need:mine.length,label:tech}; addEffect(t,{name:tech,src:tabName(ST),by:TAB_ID(ST),made:t.cur.turn,flags:{simHold:1},mods:fn?{"AP*":0,STR:-10}:{"AP*":0,STR:-20},dis:fn?["EVA"]:[],note:"AP 0 while "+tabName(ST)+" lands a Violate each turn; Escape needs every bound limb to succeed in the same turn"+(fn?"; Evasion disabled, −10 Struggle":"; −20 Struggle, −10 against Impregnation")}); return tabName(t)+": "+tech+" (AP 0)"; }}
 });
 REG("Gremlin",{
   ability: {once:"turn",ui:()=>pickTab(TABS.filter(t=>t!==ST&&!isAlly(t,ST)),"hacked opponent")+sel("",GREMLIN.map((g,j)=>[j,g[0]+" ("+g[1]+")"]),"",'class="abil-in" data-in="k" style="width:auto"'),
@@ -469,7 +474,11 @@ REG("Sick Maneuvering",{
   ability: {cost:{SP:20},ok:()=>ST.cur.sp<20?"Needs 20 SP":ST.cur.spGain!==ST.cur.turn?"Only after gaining SP this turn":"",use:()=>{ ST.cur.ap++; return "+1 AP"; }}
 });
 REG("Slam!",{
-  special: {rolls:["ATT","GRA"],part:"Main Body",land:()=>{ if(Object.values(ST.bound||{}).some(Boolean)||Object.values(ST.pen||{}).some(v=>v>0)||holdsAny(ST)) return "can't be Slammed while Bound / Penetrated or holding someone"; placeIn(ST,"new"); return "Slammed Far (a second Attack Roll can smash them into another opponent: their BPD to both Main Bodies)"; }}
+  order:20,
+  ability: {name:"Slam! (smash)",ok:()=>{ const s=ST.cur.slam; return s&&s.turn===ST.cur.turn&&tabOf(s.t)?"":"Slam someone first (this turn)"; },ui:()=>pickTab(TABS.filter(t=>t!==ST&&!isAlly(t,ST)&&(!ST.cur.slam||TAB_ID(t)!==ST.cur.slam.t)),"second opponent"),
+    use:i=>{ const t=tabOf(i.t), s=ST.cur.slam, m=s&&tabOf(s.t); if(!t||!m){ note("Pick the second opponent."); return false; } const r=rollTotal(ST,"ATT"); pushIncoming(t,ST,{type:"ATT",label:"Slam! ("+tabName(m)+" smashed into them)",total:r.total,dmg:computeFor(ST).stats.BPD|0,landBy:"Slam!",slamT:s.t}); delete ST.cur.slam; return "Attack Roll "+r.total+": "+tabName(m)+" hurled at "+tabName(t); }},
+  spellLand(p){ const d=p.dmg|0, m=tabOf(p.slamT); ST.hp["Main Body"]=Math.max(0,C.hpOf("Main Body")-d); if(m){ const mC=computeFor(m); m.hp["Main Body"]=Math.max(0,mC.hpOf("Main Body")-d); } return "Slam! smash: "+d+" damage (BPD) to "+tabName(ST)+"'s Main Body"+(m?" and "+tabName(m)+"'s":""); },
+  special: {rolls:["ATT","GRA"],part:"Main Body",land:p=>{ if(Object.values(ST.bound||{}).some(Boolean)||Object.values(ST.pen||{}).some(v=>v>0)||holdsAny(ST)) return "can't be Slammed while Bound / Penetrated or holding someone"; placeIn(ST,"new"); const A=tabOf(p.fromId); if(A) A.cur.slam={t:TAB_ID(ST),turn:A.cur.turn}; return "Slammed Far (Slam! (smash): a second Attack Roll can hurl them into another opponent, BPD to both Main Bodies)"; }}
 });
 REG("Slap",{
   special: {roll:"ATT",noDmg:1,replace:1,zoneSel:1,land:p=>{ const R=ST.roll; const keep={zone:R.zone,cloth:R.cloth,src:R.src}; R.zone=p.zone||"B"; R.cloth=C.cov&&R.zone&&clothPenaltyFor(C,R.zone).armor?"auto":"0"; R.src="Other / forced"; doSensRoll(5,"Slap from "+p.from); const s=R.lastS?R.lastS.total:""; Object.assign(R,keep); return "Slap: Sensitivity Roll +5 ("+s+"), no HP or clothing damage"; }}
@@ -521,6 +530,11 @@ REG("Swagger",{
 REG("Swift Withdraw",{
   rules: {swiftWithdraw:1}
 });
+// Bulldozed: a Knock Down they inflict halves the target's AP for 2 turns (Takedown Flip applies it itself)
+REG("Bulldozed",{
+  order:20,
+  inflicted(A,o,T,L){ if(!L.includes("Knock Down")||fxNamed(T,"Bulldozed")) return; addEffect(T,{name:"Bulldozed",src:tabName(A),mods:{"AP/":2},turns:2,note:"AP halved for 2 turns"}); return " · Bulldozed: AP halved for 2 turns"; }
+});
 REG("Takedown Flip",{
   ability: {cost:{AP:2},ui:()=>pickTab(boundByMe(),"character you have Bound"),use:i=>{ const t=tabOf(i.t); if(!t) return false; if(computeFor(t).dice.disabled.has("EVA")){ note("Their Evasion is already Disabled."); return false; } if(immuneTo(t,"Knock Down")){ note(tabName(t)+" is immune to Knock Down."); return false; }
     if(!t.status.some(s=>s.name==="Knock Down")) t.status.push({name:"Knock Down",turns:STATUS["Knock Down"]&&STATUS["Knock Down"].turns!=null?STATUS["Knock Down"].turns:null});
@@ -551,7 +565,8 @@ REG("Toss!",{
   order:20,
   // a failed toss still moves them, with 1 damage to the Main Body
   missed(A,o,p,k,T){ if(p.sr!=="Toss!") return; const tC=computeFor(T); T.hp["Main Body"]=Math.max(0,tC.hpOf("Main Body")-1); placeIn(T,"new"); return " · Toss!: still thrown Far (1 damage)"; },
-  special: {roll:"GRA",cost:{AP:1},ok:()=>{ const t=ST.roll.vs&&tabOf(ST.roll.vs); return heldDown()||holdsAny(ST)||t&&(holdsAny(t)||Object.values(t.bound||{}).some(Boolean)||Object.values(t.pen||{}).some(v=>v>0))?"Not while anyone involved is Bound / Penetrated or holding someone":""; },land:p=>{ const A=tabOf(p.fromId); const d=A?computeFor(A).stats.BPD|0:0; ST.hp["Main Body"]=Math.max(0,C.hpOf("Main Body")-d); placeIn(ST,"new"); return "Tossed Far · "+d+" damage (BPD) to the Main Body"; },replace:1}
+  special: {roll:"GRA",cost:{AP:1},ok:()=>{ const t=ST.roll.vs&&tabOf(ST.roll.vs); return heldDown()||holdsAny(ST)||t&&(holdsAny(t)||Object.values(t.bound||{}).some(Boolean)||Object.values(t.pen||{}).some(v=>v>0))?"Not while anyone involved is Bound / Penetrated or holding someone":""; },land:p=>{ const A=tabOf(p.fromId); const d=A?computeFor(A).stats.BPD|0:0; ST.hp["Main Body"]=Math.max(0,C.hpOf("Main Body")-d); placeIn(ST,"new"); const t2=p.tossInto&&tabOf(p.tossInto); let x=""; if(t2&&t2!==ST){ const h=fl(d/2), t2C=computeFor(t2); t2.hp["Main Body"]=Math.max(0,t2C.hpOf("Main Body")-h); x=" · "+tabName(t2)+" hit for "+h+" (half BPD)"; } return "Tossed Far · "+d+" damage (BPD) to the Main Body"+x; },replace:1,
+    info:()=>({tossInto:ST.roll.tossInto||""}),ui:()=>`<div><label>Toss into</label>${sel("roll.tossInto",[["","a hard surface"]].concat(TABS.filter(t=>t!==ST&&rangeBetween(ST,t)!=="Near").map(t=>[TAB_ID(t),tabName(t)+" ("+rangeBetween(ST,t)+")"])),ST.roll.tossInto||"")}</div>`}
 });
 REG("Trick Shot",{
   rules: {trickShot:1}

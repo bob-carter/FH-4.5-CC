@@ -53,7 +53,7 @@ function doCombatRoll(){ HID_E=null;
   const sr=curSR(); if(type.startsWith("SR:")&&!sr){ log("✕ Not available",type.slice(3)); commit(); return; } if(sr&&!sr.spell) key=srKey(sr);
   { const b=srBlock(sr); if(b){ log("✕ "+sr.name,b); commit(); return; } }
   if(key==="ATT"&&!spell&&!ts&&fxFlag(ST,"spiral")){ log("✕ Spiral Pupils","No Attacks while Spiral Pupils is active"); commit(); return; }
-  { const xq=OFFR.includes(key)&&rollTargets().find(t=>t!==ST&&regRule(t,"extraQuiet")&&(fxFlag(t,"stealth")||fxFlag(t,"invisible"))); if(xq){ log("✕ Extra Quiet",tabName(xq)+" is hidden: Offensive Rolls against them are disabled"); commit(); return; } }
+  { const xq=OFFR.includes(key)&&rollTargets().find(t=>t!==ST&&quietOn(t)&&(fxFlag(t,"stealth")||fxFlag(t,"invisible")||fxFlag(t,"smoke"))); if(xq){ log("✕ Extra Quiet",tabName(xq)+" is hidden: Offensive Rolls against them are disabled"); commit(); return; } }
   const swift=swiftOn(), sk=swift?"EVA":key, counter=!!(R.counter&&R.vs&&R.vs===R.counter.vs);
   if((spell||ts)&&fxFlag(ST,"noSpells")&&!(ts&&ts.name==="Anti-Magic")){ log("✕ Anti-Magic","Spells can't be cast or maintained under Anti-Magic"); commit(); return; }
   if(ts){ const blk=fxCastBlock(ts); if(blk){ log("✕ "+ts.name,blk); commit(); return; } }
@@ -75,7 +75,7 @@ function doCombatRoll(){ HID_E=null;
   if(!dice){ log("✕ "+(RNAME[type]||type)+" disabled",d.why.bound||"dice size 0"); return; }
   if(sk&&d.disabled.has(sk)&&!R.override){ log("✕ "+RNAME[sk]+" disabled by a status effect",""); return; }
   if(fxFlag(ST,"noTarget")&&R.vs&&tabOf(R.vs)){ log("✕ Can't target anyone","Void / Black Box: targeting is disabled"); return; }
-  if(key){ const [dv,dn]=fxDiceVs(key,dice); if(dn&&!R.override){ dice=dv; } }
+  if(key){ const [dv,dn]=fxDiceVs(key,dice); if(dn&&!R.override){ dice=dv; if(!dice){ log("✕ "+(RNAME[key]||key)+" disabled",dn); return; } } }   // a dice size taken below d10 (Inferiority): Disabled
   if(sr&&sr.dice&&!R.override) dice=sr.dice;
   if(R.charge&&regRule(ST,"charge")&&OFFR.includes(key)){ const T=rollTargets(); if(T.length===1&&rangeBetween(ST,T[0])!=="Near"&&groupOf(T[0])){ placeIn(ST,groupOf(T[0]).id); R.charge=false; log("Charge!","Moved Near "+tabName(T[0])); } }
   { const blk=sr&&sr.anyRange?"":rangeBlock(key,spell||ts); if(blk){ log("✕ "+blk,"Move Near first (Encounter & Positions), or use Sharpshooter / a Spell."); return; } }
@@ -173,7 +173,7 @@ function doCombatRoll(){ HID_E=null;
     { const bd=ST.cur.bdraw; if(w&&key==="ATT"&&R.weapon&&bd&&bd.id===R.weapon&&bd.turn===ST.cur.turn&&!bd.used){ w=0; bd.used=1; dmgTxt+=" · Blinding Draw (0 AP)"; } }
     if(w){ ST.cur.ap=Math.max(0,ST.cur.ap-w); dmgTxt+=" · −"+w+" AP"; } if(ST.cur.discount){ dmgTxt+=" · Showboasting −1 AP"; ST.cur.discount=0; } }
   if(type==="ESC"&&R.part&&ST.bound[R.part]){ const bb=(ST.boundBy||{})[R.part], BB=bb&&tabOf(bb.by); if(BB&&/Fangs/.test(bb.with||"")&&regBoost(BB,"fangHold")){ log("✕ Escape",R.part+" is held in "+tabName(BB)+"'s Fangs: Escape Rolls can't free it"); commit(); return; } }
-  if(type==="ESC"&&R.part&&ST.bound[R.part]&&((ST.boundStr||{})[R.part]|0)>0){ const bs=ST.boundStr[R.part]|0; const tb=(ST.boundBy||{})[R.part], TH=tb&&tabOf(tb.by); if(total>=bs&&TH&&regRule(TH,"tightHold")&&!(ST.cur.tight||{})[R.part]){ (ST.cur.tight=ST.cur.tight||{})[R.part]=1; dmgTxt+=" · Tight Hold: one more successful Escape needed"; } else if(total>=bs){ if(ST.cur.tight) delete ST.cur.tight[R.part]; ST.bound[R.part]=false; delete ST.boundStr[R.part]; if(ST.boundBy) delete ST.boundBy[R.part]; dmgTxt+=" · vs Bound Roll Strength "+bs+": "+R.part+" freed"; } else { dmgTxt+=" · vs Bound Roll Strength "+bs+": still bound"; if(regRule(ST,"escapeArtist")&&ST.cur.escArtist!==ST.cur.turn) prompt_("Escape Artist","The Escape failed. Roll one more Escape for "+R.part+"?",[{label:"Roll Escape again",fn:"escAgain",cls:"alt"},{label:"No",fn:"none"}]); } }
+  if((type==="ESC"||type==="RES"&&R._escRes)&&R.part&&ST.bound[R.part]&&((ST.boundStr||{})[R.part]|0)>0){ const bs=ST.boundStr[R.part]|0; const tb=(ST.boundBy||{})[R.part], TH=tb&&tabOf(tb.by); if(total>=bs&&TH&&regRule(TH,"tightHold")&&!(ST.cur.tight||{})[R.part]){ (ST.cur.tight=ST.cur.tight||{})[R.part]=1; dmgTxt+=" · Tight Hold: one more successful Escape needed"; } else if(total>=bs&&simEscHit(ST,R.part)){ dmgTxt+=" · "+ST.cur._simTxt; delete ST.cur._simTxt; } else if(total>=bs){ if(ST.cur.tight) delete ST.cur.tight[R.part]; ST.bound[R.part]=false; delete ST.boundStr[R.part]; if(ST.boundBy) delete ST.boundBy[R.part]; dmgTxt+=" · vs Bound Roll Strength "+bs+": "+R.part+" freed"; } else { dmgTxt+=" · vs Bound Roll Strength "+bs+": still bound"; if(regRule(ST,"escapeArtist")&&ST.cur.escArtist!==ST.cur.turn) prompt_("Escape Artist","The Escape failed. Roll one more Escape for "+R.part+"?",[{label:"Roll Escape again",fn:"escAgain",cls:"alt"},{label:"No",fn:"none"}]); } }
   if(foc) delete ST.cur.focus; if(spell||ts) clearSpellFlags(); if(OFFR.includes(key)){ ST.cur.actedTurn=ST.cur.turn; HID_E=fxFlag(ST,"invisible")||fxFlag(ST,"stealth")||null; dmgTxt+=fxOnAttack(); }
   if(type==="BAR"||type==="SHD") dmgTxt+=fxOnAttack();
   if(type==="RES") dmgTxt+=hibernateCheck(total);
@@ -185,7 +185,7 @@ function doCombatRoll(){ HID_E=null;
   if(sr&&sr.name==="Stalker Tentacle"&&regBoost(ST,"stalkerUnavoid")) ST.cur.unavoidNext=1;
   if(OFFR.includes(key)){ dmgTxt+=regText(regFire("offensiveRoll",ST,key,sr));
     if(autoSugNow(key)||fxFlag(ST,"clairvoyant")) ST.cur.unavoidNext=1; if(ST.cur.autoWin){ ST.cur.unavoidNext=1; delete ST.cur.autoWin; }
-    if(regRule(ST,"extraQuiet")&&(fxFlag(ST,"stealth")||fxFlag(ST,"invisible"))){ ST.cur.unavoidNext=1; dmgTxt+=" · Extra Quiet: their Evasion is disabled"; } }
+    if(quietOn(ST)&&(fxFlag(ST,"stealth")||fxFlag(ST,"invisible")||fxFlag(ST,"smoke"))){ ST.cur.unavoidNext=1; dmgTxt+=" · Extra Quiet: their Evasion is disabled"; } }
   let gateTxt=""; if(sr&&sr.gate){ gateTxt=sr.gate(raw,dice,ts?tsTier(ts):""); if(gateTxt) dmgTxt+=" · "+gateTxt; }
   // Quick Strike / Lock On: Unavoidable, past Mana Barrier and Shields, and the reactions they name (only this roll)
   const pierce=[sr&&sr.unavoid?sr.name:"",(spell||ts)&&lockOnNow(ST,spell?(R.spType||"Single"):tsType(ts))?"Lock On":""].filter(Boolean);
@@ -270,7 +270,7 @@ function doSensRoll(extra,label){
     if(/Convulsions|Contraction/.test(name)) effect+=" (note for the opponent)";
   }
   if(chart==="Cock"&&!ignore){
-    if(ST.cur.pp>=400||zone==="CK") prompt_("Ejaculation check",(zone==="CK"?"Forced Direct: ejaculates if the opponent's roll was in the "+quickShotRow(COCK_CHART.indexOf(row))[3]+(regRule(ST,"quickShot")?" (Quick Shot)":"")+(ST.ejac.bonus?" (+"+ST.ejac.bonus+"% from earlier failures)":""):"Forced Indirect: ejaculates if the triggering roll was in the opponent's top 20%")+". Did they ejaculate?",[{label:"Ejaculated",fn:"ejacForced",arg:zone==="CK"?COCK_CHART.indexOf(row):-1,cls:"primary"},{label:"No ejaculation",fn:"ejacNo",arg:zone==="CK"?COCK_CHART.indexOf(row):-1}]);
+    if(ST.cur.pp>=400||zone==="CK") prompt_("Ejaculation check",(zone==="CK"?"Forced Direct: ejaculates if the opponent's roll was in the "+quickShotRow(COCK_CHART.indexOf(row))[3]+(regRule(ST,"quickShot")?" (Quick Shot)":"")+(ST.ejac.bonus?" (+"+ST.ejac.bonus+"% from earlier failures)":"")+ejacHoleNote(ST):"Forced Indirect: ejaculates if the triggering roll was in the opponent's top 20%")+". Did they ejaculate?",[{label:"Ejaculated",fn:"ejacForced",arg:zone==="CK"?COCK_CHART.indexOf(row):-1,cls:"primary"},{label:"No ejaculation",fn:"ejacNo",arg:zone==="CK"?COCK_CHART.indexOf(row):-1}]);
   }
   if(genit==="Both"&&chart==="Pussy"&&ST.cur.pp>=400&&!ignore) prompt_("Ejaculation check (Forced Indirect)","51+ result not targeting the Cock: ejaculates if the triggering roll was in the opponent's top 20%.",[{label:"Ejaculated",fn:"ejacForced",arg:-1,cls:"primary"},{label:"No",fn:"ejacNo",arg:-1}]);
   if(total>=56&&chart!=="Cock"){ ST.orgasms++; { const sb=sustainBreak(ST,"Orgasm"); } const held=heldItems(); prompt_("Orgasm (56+)","Drop all equipped Held items"+(held.length?" ("+held.map(o=>o.label||BYKEY[o.key].n).join(", ")+")":" (none equipped)")+"."+(ST.cur.pp>=1000&&total>=61?" PP is at 1000+: Orgasm Pleasure Reduction applies.":""),[held.length?{label:"Drop held items",fn:"dropHeld",cls:"primary"}:null,ST.cur.pp>=1000&&total>=61?{label:"Reduce PP by 800",fn:"ppMinus800",cls:"alt"}:null].filter(Boolean)); }
@@ -488,7 +488,14 @@ function hitCloth(c,part,amt){
 }
 
 // ---- binding, applied Pacification Equipment, Gemstone Host & R.A.P.E actions
-function escapeRoll(part){ const R=ST.roll; const prev=R.lastC; R.type="ESC"; if(part&&C.parts.some(p=>p.n===part)) R.part=part; doCombatRoll(); return R.lastC!==prev?R.lastC.total:null; }
+// a hold that needs several successful Escapes in the same turn (st.cur.simEsc = {by, need, label}: Full Nelson / Mating Press, a coil):
+// a success on a part it holds counts; when enough different parts succeed in one turn, every part it holds is freed. true = handled
+function simEscHit(st,part){ const s=st.cur.simEsc, b=(st.boundBy||{})[part]; if(!s||!b||b.by!==s.by) return false;
+  if(s.turn!==st.cur.turn){ s.turn=st.cur.turn; s.got=[]; } if(!s.got.includes(part)) s.got.push(part);
+  const held=Object.keys(st.bound).filter(p=>st.bound[p]&&(st.boundBy||{})[p]&&st.boundBy[p].by===s.by), need=Math.min(s.need,held.length);
+  if(s.got.length<need){ st.cur._simTxt=s.label+": "+s.got.length+" of "+need+" Escapes this turn (all in the same turn)"; return true; }
+  held.forEach(p=>{ st.bound[p]=false; delete (st.boundStr||{})[p]; delete st.boundBy[p]; }); delete st.cur.simEsc; st.temps=st.temps.filter(e=>!(e.flags&&e.flags.simHold)); st.cur._simTxt=s.label+": "+need+" Escapes in one turn, "+held.join(", ")+" freed"; return true; }
+function escapeRoll(part){ const R=ST.roll; const prev=R.lastC; const indo=regRule(ST,"indomitable"); if(indo&&C.dice.disabled.has("ESC")){ log("✕ Escape disabled","Indomitable: Resistance can't stand in for it"); return null; } R.type=indo?"RES":"ESC"; R._escRes=indo?1:0; if(part&&C.parts.some(p=>p.n===part)) R.part=part; doCombatRoll(); delete R._escRes; return R.lastC!==prev?R.lastC.total:null; }
 function unbindIfFree(part){ if(!part||!ST.bound[part]) return; const still=peActive().some(r=>r.part===part&&BYKEY[r.key].s==="Restraints"); if(!still&&!((ST.boundStr||{})[part]>0)) ST.bound[part]=false; }
 Object.assign(PROMPT_FN,{
   landedYes(a){ if(!a) return; const t=landedHooks(ST,null,a,a.dmg|0); log("Landed: "+a.label,t?t.slice(3):"no on-hit effects");
@@ -505,6 +512,8 @@ Object.assign(ACT,{
     log("Pacification Equipment applied",e.n+" → "+part+(M.str?" (Roll Strength "+M.str+")":"")+(px?" · "+px:"")); commit(); },
   peRm(el){ const r=ST.peApplied[+el.dataset.j]; if(!r) return; if(r.locked){ note("Locked with a Special Key: unlock it first (or Escape)."); return; } ST.peApplied.splice(+el.dataset.j,1); peEvent(ST,r,"removed"); const e=BYKEY[r.key]; const h=r.part==="Mouth"?"Oral":r.part; if(e&&peMeta(e).hole&&h in ST.pen) ST.pen[h]=0; log("Pacification Equipment removed",(e?e.n:"?")+" from "+r.part); commit(); },
   peEscape(el){ const r=ST.peApplied[+el.dataset.j]; if(!r) return; const e=BYKEY[r.key]; const t=escapeRoll(r.part); if(t==null){ commit(); return; } const str=peStr(r);
+    // applied.escNeed: how many successful Escapes it needs within one turn (Bodysack, Titanium Carbon Fiber Net)
+    { const RA=(REGS[e.n]||{}).applied, need=RA&&typeof RA.escNeed==="function"?RA.escNeed(ST,r)|0:1; if(t>=str&&need>1){ if(r.escTurn!==ST.cur.turn){ r.escTurn=ST.cur.turn; r.escHits=0; } r.escHits++; if(r.escHits<need){ log("Escape "+r.escHits+" of "+need+": "+e.n,t+" ≥ "+str+": "+(need-r.escHits)+" more this turn"); commit(); return; } } }
     if(t>=str){ r.locked=false; if(e.s==="Restraints"){ ST.peApplied.splice(+el.dataset.j,1); peEvent(ST,r,"removed"); log("Escaped "+e.n,t+" ≥ "+str+": removed (no AP needed)"+(ST.bound[r.part]?". Untick Bound on "+r.part+" if nothing else holds it":"")); } else { r.dis=true; log("Escaped "+e.n,t+" ≥ "+str+": disabled; spend AP to unequip it"); } }
     else { const x=peEvent(ST,r,"escapeFail"); log("Failed to escape "+e.n,t+" < "+str+(x?" · "+x:"")); } commit(); },
   gemXfer(el){ const o=ST.chars[+el.dataset.i]; const g=gemState(ST); if(!g) return; const amt=+(($("#gemAmt-"+el.dataset.i)||{}).value||0); if(g.A.od<=0){ note("The gemstone's OD is 0: it holds no Mana."); return; }

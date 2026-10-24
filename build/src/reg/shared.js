@@ -26,7 +26,15 @@ const ALL_ROLLS=["ATT","GRA","LEW","CUR","VIO","EVA","ESC","STR","RES","BAR","SH
 const ROLL_KEY=/^(ATT|GRA|LEW|CUR|VIO|EVA|ESC|STR|RES|BAR|SHD|OFF|REACT|C5|CORE)$/;
 const isRollMod=k=>{ const p=parseKey(k); return p.op==="+"&&ROLL_KEY.test(p.k); };
 const spMaxOf=st=>computeFor(st).stats.SP|0;
-const addSP=(st,n,why)=>{ const mx=spMaxOf(st); const b=st.cur.sp|0; st.cur.sp=n==="max"?mx:Math.min(mx,b+n); if(st.cur.sp!==b) (st.log=st.log||[]).unshift({title:why,body:"SP "+b+" → "+st.cur.sp,turn:st.cur.turn,t:Date.now()}); };
+// t makes a Sensitivity Roll now (as the active character); returns the Mana it cost them (Suckle, Refresh)
+function sensManaLost(t,zone,label){ const pS=ST, pC=C; ST=t; C=compute(t); const b=t.cur.mm|0; try{ sensAs(t,zone,0,label); } finally{ const lost=Math.max(0,b-(t.cur.mm|0)); ST=pS; C=pC; return lost; } }
+// pull t one step closer to st: Far → Near (into their Group), Distant → Far (a Group of their own, Far from st's)
+function pullStep(st,t){ const rg=rangeBetween(st,t), g=groupOf(st); if(rg==="Near"||rg==="Self") return rg; if(rg==="Far"){ if(g) placeIn(t,g.id); return "Near"; }
+  placeIn(t,"new"); encNormalize(); const tg=groupOf(t); if(tg&&g) ENC.rel[relKey(tg.id,g.id)]="Far"; return "Far"; }
+// the extraQuiet rule may be a condition (Padded Paws: Grounded, Paws exposed)
+const quietOn=t=>{ let q=regRule(t,"extraQuiet"); if(typeof q==="function") q=q(t); return !!q; };
+// SP gains go through the spGain calls (Style Is Substance: Flavor of the Moment)
+const addSP=(st,n,why)=>{ if(typeof n==="number"&&REG_N){ n=regReduce("spGain",st,n,why); if(!n) return; } const mx=spMaxOf(st); const b=st.cur.sp|0; st.cur.sp=n==="max"?mx:Math.min(mx,b+n); if(st.cur.sp!==b) (st.log=st.log||[]).unshift({title:why,body:"SP "+b+" → "+st.cur.sp,turn:st.cur.turn,t:Date.now()}); };
 const rollInfoType=info=>info.spell?"SPELL":info.key;
 // a hit that landed: an Attack / a Spell / a Physical roll
 const hitIsAtt=p=>p.type==="ATT"&&!p.textSpell, hitIsSpell=p=>p.type==="SPELL"||!!p.textSpell, hitIsPhys=p=>["ATT","GRA","LEW","VIO"].includes(p.type)&&!p.textSpell;

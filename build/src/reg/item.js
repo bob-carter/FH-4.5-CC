@@ -183,6 +183,8 @@ REG("Chastity Device",{
 });
 REG("Hardening Glue",{
   order:5,
+  // placed on a limb it binds it and hardens to OD 30 (an Escape removes it, Restraints are destroyed then)
+  applied: {placed(w,r){ r.od=30; r.odMax=30; return peBindParts(w,r,{test:p=>p===r.part})+" (hardened: OD 30)"; }, removed(w,r){ return peFreeParts(w,r); }},
   // a successful Attack aimed at it while carried sets it off: −10 Evasion for the rest of the battle (and the glue is gone)
   itemHit(T,o,A,p){ if(p.type==="GRA") return; const i=T.items.indexOf(o); if(i>=0) T.items.splice(i,1); addEffect(T,{name:"Hardening Glue",src:"Hardening Glue",mods:{EVA:-10},flags:{battleOnly:1}}); return {done:1,txt:"Hardening Glue burst over "+tabName(T)+": −10 Evasion for the rest of the battle"}; }
 });
@@ -213,6 +215,9 @@ REG("Ball Handle Flogger",{ order:5, landed:impactLand((A,o,T)=>{ const n=Math.m
 REG("Cat O' Nine Tails Flogger",{ order:5, landed:impactLand((A,o,T,p)=>{ rollFx(T,"Cat O' Nine Tails",{ALL:-30},1); return "Cat O' Nine Tails: −30 to all rolls for 1 turn · "+sensAs(T,p.zone||"NE",-10,"Cat O' Nine Tails",9); }) });
 REG("Leather Bullwhip",{
   order:5,
+  itemUI: (st,o,i)=>lassoUI(st,o,i),
+  use: {cost:{AP:1},run:(st,o)=>lassoUse(st,o)},
+  applied: {placed(w,r){ return peBindParts(w,r,{test:p=>p===r.part}); }, removed(w,r){ return peFreeParts(w,r); }},
   // Lewd: three Sensitivity Rolls and −10 Offensive / Reactionary for 1 turn; Attack: a Sensitivity Roll at −20. Grapple
   // (bind and pull) is rule text.
   landed(A,o,T,p){ if(!T) return; if(p.type==="LEW"&&usingIt(o)){ rollFx(T,"Leather Bullwhip",{OFF:-10,REACT:-10},1); return "Leather Bullwhip: −10 Offensive and Reactionary for 1 turn · "+sensAs(T,p.zone||"NE",0,"Leather Bullwhip",3); }
@@ -802,7 +807,8 @@ REG("Cufflink",{
 REG("T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle)",{
   order:5,
   // the beam: a Grapple of 70 at any range, Bound Roll Strength 70 (pulling closer is rule text)
-  special: {roll:"GRA",anyRange:1,noMods:1,label:"T.I.E.D.U.P beam",info:()=>({bstr:70})},
+  special: {roll:"GRA",anyRange:1,noMods:1,label:"T.I.E.D.U.P beam",info:()=>({bstr:70,beam:1})},
+  use: {cost:{AP:1},run(st,o){ const L=TABS.filter(t=>t!==st&&Object.values(t.boundBy||{}).some(b=>b&&b.by===TAB_ID(st))&&rangeBetween(st,t)!=="Near"); const t=L[0]; if(!t) return "no one held by the beam at range"; return tabName(t)+" pulled to "+pullStep(st,t); }},
   raw(st,o,r,dice,type){ if(st.roll.type==="SR:"+BYKEY[o.key].n) return [70,"T.I.E.D.U.P beam: Grapple 70"]; }
 });
 REG("D.R.A.I.N (Detain Remove Analyze Isolate Negate)",{
@@ -840,13 +846,16 @@ function peFreeParts(w,r){ (r.boundParts||[]).forEach(p=>{ delete w.bound[p]; if
 REG("Titanium Carbon Fiber Net",{
   order:5,
   // every limb at once, Non-Human ones too (four simultaneous Escape Rolls are rule text)
-  applied: {placed(w,r){ return peBindParts(w,r,/Arm|Leg|Tail|Tentacle|Wing|Snake/); }, removed(w,r){ return peFreeParts(w,r); }}
+  applied: {placed(w,r){ return peBindParts(w,r,/Arm|Leg|Tail|Tentacle|Wing|Snake/); }, removed(w,r){ return peFreeParts(w,r); }, escNeed(){ return 4; }}
 });
 REG("Bodysack",{
   order:5,
   // over the top half (Head, Arms, Wings, Horns) or the bottom half (Legs, Snake Body, Tails); stuffing them in fully is rule text
   peUI: (st,r,j)=>`<label class="inline">Half ${sel(`peApplied.${j}.half`,[["Top","Top half"],["Bottom","Bottom half"]],r.half||"Top",'style="width:auto"')}</label>`,
-  applied: {placed(w,r){ return peBindParts(w,r,(r.half||"Top")==="Top"?/Head|Arm|Wing|Horn/:/Leg|Snake|Tail/); }, removed(w,r){ return peFreeParts(w,r); }}
+  applied: {placed(w,r){ return peBindParts(w,r,(r.half||"Top")==="Top"?/Head|Arm|Wing|Horn/:/Leg|Snake|Tail/); }, removed(w,r){ return peFreeParts(w,r); },
+    escNeed(w,r){ return r.full?4:2; }},
+  // the one who placed it spends 2 AP to stuff them in fully: every body part Bound
+  peActions: {"Stuff in fully (2 AP)":(w,r)=>{ if(r.full) return "already stuffed in fully"; const A=r.by&&tabOf(r.by); if(A&&auto("abilityCost")){ if((A.cur.ap|0)<2){ note(tabName(A)+" needs 2 AP."); return ""; } A.cur.ap-=2; } r.full=1; peFreeParts(w,r); return "stuffed in fully: "+peBindParts(w,r,/./)+" (four Escapes in one turn to get out)"; }}
 });
 // Rope and Steel Chains: with any Arm or Leg already Bound, or with Evasion disabled, they restrain every Arm and Leg (Evasion
 // disabled); otherwise the limb they are placed on. The lasso (Use, 1 AP): bind one limb of a Near character, or pull a Far one

@@ -7,6 +7,7 @@ function anySecOf(st){ const s=new Set(); st.chars.forEach(o=>{ const e=BYKEY[o.
 function genLock(st,e){ if(e.b!=="Body"||!GEN_GATE[e.g]) return "";
   const g=st.id.genitals; if(!GEN_GATE[e.g].includes(g)) return "Needs "+(GEN_GATE[e.g][0]==="Pussy"?"a Pussy":"a Cock")+" (Genitals: "+g+")";
   if(e.g==="Balls"&&e.s==="Main"&&regRule(st,"dualSet")) return "Dual Set has no Balls (Balls Secondaries only)";
+  if(e.g==="Balls"&&e.s!=="Main"&&regRule(st,"dualSet")&&st.chars.filter(o=>o.key!==e.key&&BYKEY[o.key]&&BYKEY[o.key].g==="Balls"&&BYKEY[o.key].s!=="Main").length>=2) return "Dual Set: at most two Balls Secondaries";
   return ""; }
 const REQ_SPECIAL={cock:st=>st.id.genitals==="Cock"||st.id.genitals==="Both",
   breast:st=>st.chars.some(o=>BYKEY[o.key]&&BYKEY[o.key].g==="Breast"&&BYKEY[o.key].s==="Main"),

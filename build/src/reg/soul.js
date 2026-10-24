@@ -98,8 +98,16 @@ REG("Super Mode Transformation",{ order:30,
   sensPre(st,o){ if(superOn(o)){ st.cur.manaX=0; st.cur.sexDmgX=0; st.cur.sensIgnore=1; } else if(superAft(o)){ st.cur.manaX=(st.cur.manaX??1)*2; st.cur.sexDmgX=(st.cur.sexDmgX??1)*2; st.cur.barPenX=1; } },
   battleEnd(st,o){ delete st.cur.superUsed; delete st.cur.superTurns; delete st.cur.superAft; if(o.c){ o.c[SUPER]=false; o.c[SUPER_AFT]=false; } }
 });
+// Chastity Barrier: rolled against a Violate or Curse Roll it always protects; equal or higher deals 5 True Damage to what made the
+// Violate (the using part), lower degrades it one step (d100 → d75 → … → destroyed after five); repaired outside battle for 100 Mana a step
 REG("Chastity Barrier",{
-  rules: {chastityBarrier:1}
+  order:20,
+  rules: {chastityBarrier:1},
+  reaction: {when:p=>["VIO","CUR"].includes(p.type)&&chaDice()>0,label:"Chastity Barrier",run:p=>{ const o=recOf(ST,"Chastity Barrier"), d=chaDice(), r=rnd(d); if(!o) return {txt:""};
+    if(ST.id.type==="Enemy"?r>(p.total|0):r>=(p.total|0)){ const A=tabOf(p.fromId); let x=""; if(A&&p.type==="VIO"){ trueHit(A,/Cock|Arm|Leg|Head|Tail|Tentacle/.test(p.using||"")?p.using:"Main Body",5,"Chastity Barrier"); x=" · 5 True Damage to "+tabName(A)+"'s "+(p.using||"Main Body"); } return {negate:1,txt:"d"+d+" = "+r+" ≥ "+p.total+": repelled"+x}; }
+    o.fails=(o.fails|0)+1; return {negate:1,txt:"d"+d+" = "+r+" < "+p.total+": repelled, but it degrades ("+(o.fails>=5?"destroyed":"now d"+[100,75,50,25,10][o.fails])+")"}; }},
+  ability: {name:"Repair Chastity Barrier",ok:()=>{ const o=recOf(ST,"Chastity Barrier"), f=o?(o.fails|0):0; if(ST.cur.inBattle) return "Only outside battle"; if(!f) return "Not degraded"; if(f>=5) return "Destroyed: it can't be repaired"; return ST.cur.mm<f*100?"Needs "+f*100+" Mana":""; },
+    use:()=>{ const o=recOf(ST,"Chastity Barrier"), f=o.fails|0; ST.cur.mm-=f*100; o.fails=0; return "Repaired for "+f*100+" Mana (back to d100)"; }}
 });
 REG("Chosen Discipline",{
   order:30,
@@ -176,7 +184,8 @@ REG("Draconic Spirit",{
     dmg:()=>{ const n=Math.min(ST.roll.breathAP|0,ST.cur.ap|0); let d=20+20*n; if(drakeTal(ST)==="Rapid Breath") d=fl(d/4); if(drakeTal(ST)==="Power Breath") d*=3; return (ST.roll.imbue||[]).includes("Malignus")?0:d; },
     after:()=>{ const n=Math.min(ST.roll.breathAP|0,ST.cur.ap|0); if(auto("abilityCost")) ST.cur.ap-=n; ST.cur.breathTurn=ST.cur.turn; if((ST.roll.imbue||[]).includes("Malignus")){ const d=20+20*n; addEffect(ST,{name:"Malignus Breath",src:"Draconic Spirit",mods:{CUR:d},next:true,note:"+"+d+" to the next Curse Roll"}); } }},
   // Breath reaches every body part; Rapid / Power Breath change the roll (twice / halved)
-  send(st,o,P,t){ if(P.sr!=="Draconic Spirit"||!t) return; P.multiParts=computeFor(t).parts.map(x=>x.n); },
+  send(st,o,P,t){ if((o.tier2|0)===3&&(st.lvl.level|0)<9&&P.bot&&OFFR.concat(["SPELL"]).includes(P.type)){ P.total=0; P.label+=" (Inexperienced: a bottom-20% roll fails)"; }   // Inexperienced, Offensive side
+    if(P.sr!=="Draconic Spirit"||!t) return; P.multiParts=computeFor(t).parts.map(x=>x.n); },
   raw(st,o,r,dice,type){ if((st.roll.type||"")!=="SR:Draconic Spirit") return; if(drakeTal(st)==="Power Breath") return [fl(r/2),"Power Breath: roll halved"]; if(drakeTal(st)==="Rapid Breath"){ const r2=rnd(dice); return [Math.max(r,r2),"Rapid Breath: rolled twice ("+r+", "+r2+")"]; } },
   // Debilitating Roar (0 AP, once per turn): an Attack Roll at every Near character; landed (not resisted with Struggle / Resistance), they can't spend AP for 1 turn
   ability: {name:"Debilitating Roar",once:"turn",ok:()=>drakeTal(ST)!=="Debilitating Roar"?"Needs the Debilitating Roar talent":mouthShut(),use:()=>{ const r=rollTotal(ST,"ATT"), L=TABS.filter(t=>t!==ST&&rangeBetween(ST,t)==="Near"); L.forEach(t=>pushIncoming(t,ST,{type:"ATT",label:"Debilitating Roar",total:r.total,dmg:0,def:["STR","RES"],landBy:"Draconic Spirit"})); return "Attack Roll "+r.total+" sent at "+(L.map(tabName).join(", ")||"no one"); }},
@@ -411,7 +420,7 @@ REG("Magic Resistant",{
   // their own Mana costs are doubled
   manaCost(st,o,c){ return c*2; },
   // Energy Blast and Anima still affect them
-  reaction: {when:p=>(p.type==="SPELL"||!!p.textSpell)&&!/Energy Blast/.test(p.label||"")&&!p.anima,label:"Magic Resistant (d2)",run:p=>{ const r=rnd(2); return r===1?{negate:1,txt:"d2 = 1: the Spell fizzles"}:{txt:"d2 = 2: the Spell proceeds"}; }}
+  reaction: {when:p=>(p.type==="SPELL"||!!p.textSpell)&&!/Energy Blast/.test(p.label||"")&&!p.anima,label:"Magic Resistant (d2)",run:p=>{ const r=rnd(2); if(r!==1) return {txt:"d2 = 2: the Spell proceeds"}; const MD=hasName(ST,"Magic Devour")&&REGS["Magic Devour"]; return {negate:1,txt:"d2 = 1: the Spell fizzles"+(MD?" · Magic Devour: "+MD.reaction.run(p).txt:"")}; }}
 });
 REG("Magical Girl Transformation",{
   rules: {magicalGirl:1}
@@ -652,10 +661,25 @@ REG("Shinobi No Jutsu",{
   rest(st,o){ if(o.used&&Object.keys(o.used).length){ o.used={}; return "Shinobi No Jutsu: Specialized Equipment uses refilled"; } },
   battleEnd(st){ delete st.cur.fakeThreat; }
 });
+// Silver Heart: each use of Sacratus (2 per action imbued), a Sanitization Spell (by tier and type) or a Blessing Trait (Max Blessing
+// Strength ÷ 5) costs that much True Damage (Main Body; spread it by hand) and the same penalty on a d6 roll on their next turn;
+// passive Blessing Traits every turn while on (switch them off for 0 AP)
+const SH_SAN={Minor:[5,10,15],Moderate:[10,20,30],Major:[15,30,45],Monumental:[20,40,60],Magnificent:[25,50,75]}, SH_ROLL=["ATT","GRA","EVA","ESC","STR","RES"];
+const shBless=st=>fl(Math.max(0,...st.bc.filter(o=>BYKEY[o.key]&&BYKEY[o.key].b==="Blessing").map(o=>o.str|0))/5);
+function silverCost(st,n,why){ if(!(n>0)) return ""; trueHit(st,"Main Body",n,"Silver Heart"); const d=rnd(6), k=SH_ROLL[d-1]; addEffect(st,{name:"Silver Heart ("+why+")",src:"Silver Heart",turns:2,mods:{[k]:-n},note:"−"+n+" "+RNAME[k]+" on their next turn"}); return "Silver Heart ("+why+"): "+n+" True Damage, d6 = "+d+": −"+n+" "+RNAME[k]+" next turn"; }
+const shIsBless=e=>!!e&&e.b==="BCTrait"&&e.g==="Blessing Traits";
 REG("Silver Heart",{
+  order:20,
   // Trait boosts while it's active (boosts.js reads TRAIT_BOOSTS, filled from here)
   boosts: {grant:["Sacratus"],traits:{}},
-  rules: {keepBlessings:1}
+  rules: {keepBlessings:1},
+  afterRoll(st,o,res,sent){ if(!sent||!sent.length) return; const ts=curTraitSpell(); let n=0, why="";
+    if((st.roll.imbue||[]).includes("Sacratus")){ n+=2; why="Sacratus"; }
+    if(ts&&ts.e&&ts.e.g==="Sanitization"){ const v=(SH_SAN[tsTier(ts)]||[0,0,0])[["Single","AOE","Omni"].indexOf(tsType(ts))]|0; n+=v; why=(why?why+", ":"")+ts.name; }
+    if(ts&&shIsBless(ts.e)){ n+=shBless(st); why=(why?why+", ":"")+ts.name; }
+    const t=silverCost(st,n,why); if(t) log("Silver Heart",t); },
+  abilityUsed(st,o,e){ if(shIsBless(e)) return silverCost(st,shBless(st),e.n); },
+  turnStart(st,o,notes){ const L=st.traits.filter(x=>x.on!==false&&shIsBless(BYKEY[x.key])&&/Passive/.test(BYKEY[x.key].meta||"")); if(L.length){ const t=silverCost(st,shBless(st)*L.length,L.map(x=>BYKEY[x.key].n).join(", ")); if(t) notes.push(t); } }
 });
 REG("Sin Embodiment",{
   order:40,
@@ -680,6 +704,7 @@ REG("Sin Embodiment",{
   clothHitBy(A,o){ if((o.tier|0)===6) addSP(A,4,"Envy (damaged an item)"); },
   onSpecialUsed:{ "Sticky Fingers"(A,o,p,r){ if((o.tier|0)===6&&!/nothing/.test(r)) addSP(A,4,"Envy (took an item)"); return r; } },
   curseInflicted(A,o){ if((o.tier|0)===6) addSP(A,4,"Envy (inflicted a Curse)"); },
+  curseOn(A,o){ if((o.tier|0)===6) addSP(A,4,"Envy (triggered a Curse)"); },
   landed(A,o,T,p){ if((o.tier|0)!==6||!T||!p) return; const tC=computeFor(T); const h=p.type==="VIO"?{P:"Pussy",A:"Ass",O:"Oral",CK:"Cock"}[p.zone]:null; const vir={Pussy:"Untouched Flower",Ass:"Unstretched",Oral:"Oral Innocence",Cock:"Herbivore"}[h];
     if(tC.parts.some(x=>x.n==="Main Body")&&tC.hpOf("Main Body")<=0) addSP(A,"max","Envy (Defeated "+tabName(T)+")"); else if(vir&&(T.pen[h]|0)>=5&&charNamed(T,vir)) addSP(A,"max","Envy (took "+tabName(T)+"'s Virginity)"); },
   // Gluttony: devoured items' Traits fade with a Rest
@@ -706,6 +731,8 @@ REG("Style Is Substance",{
   // Outfit Composition met: Direct and Sexual damage hits SP first; not met: SP doesn't protect clothing
   damaged(st,o,r){ const s=trendState(st); if(s&&s.outfit&&r.d>0&&st.cur.sp>0){ const n=Math.min(st.cur.sp,r.d); st.cur.sp-=n; r.d-=n; r.txt+="Style Is Substance: SP absorbs "+n+" · "; } return r; },
   clothHitBefore(st,o){ const s=trendState(st); return !!(s&&!s.outfit); },
+  // Flavor of the Moment: SP gains doubled when met, none when not
+  spGain(st,o,n){ const s=trendState(st); return s&&n>0?(s.flavor?n*2:0):n; },
   // Aesthetic Weight: Max SP ×2 or ½
   sync(st,o){ const s=trendState(st); if(s){ setCond(o,"Aesthetic Weight bonus",s.weight); setCond(o,"Aesthetic Weight penalty",!s.weight); } },
   ability: {ui:()=>{ const t=ST.cur.trend; return t?`<span class="tiny">${esc("Trend: ≤"+t.max+" pieces · "+t.style+" · ≤"+t.cd+" CD")}</span>`:""; },

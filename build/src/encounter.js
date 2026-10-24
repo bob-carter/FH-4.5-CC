@@ -212,14 +212,20 @@ const ENC_ACT={
     msg+=onLanded(p,p._dealt|0);
     { const A3=tabOf(p.fromId); if(A3&&A3!==ST&&["ATT","CUR","VIO"].includes(p.type)&&regRule(A3,"sadist")&&!(A3.ejac.refractory>0)) A3.prompts.push({id:uid(),title:"Sadist",text:"Your "+p.label+" landed: you may make one extra Lewd or Violate Roll for a Willing Ejaculation regardless of PP.",btns:[{label:"OK",fn:"none"}]}); }
     if(p.imbue) p.imbue.forEach(n=>{ const I=IMBUE[n]; if(I&&I.land){ const t=I.land(p,p.dmg|0); if(t) msg+=" · "+t; } });
-    if(p.imbue&&auto("elemStatus")) msg+=elemStatus(p);
-    if(p.pstat&&auto("elemStatus")) msg+=physStatusLand(p);
+    { const had=new Set(ST.status.map(s=>s.name));
+      if(p.imbue&&auto("elemStatus")) msg+=elemStatus(p);
+      if(p.pstat&&auto("elemStatus")) msg+=physStatusLand(p);
+      // the attacker's inflicted calls: Status Effects this roll added (Bulldozed)
+      const nu=ST.status.map(s=>s.name).filter(n=>!had.has(n)), A4=tabOf(p.fromId); if(nu.length&&A4&&A4!==ST&&REG_N) msg+=regText(regFire("inflicted",A4,ST,nu,p)); }
     delete ST.cur._apb; log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); },
   incNegate(el){ const p=takeIncoming(el.dataset.id); if(!p) return; log("Negated "+p.from+"'s "+p.label+" ("+p.total+")",""); tellAttacker(p,"Negated"); commit(); },
   incDefend(el){ const L=ST.incoming||[]; const p=L.find(x=>x.id===el.dataset.id); if(!p) return; const k=el.dataset.k; const R=ST.roll;
     // a Broken Leg: Evading costs 1 AP
     if(k==="EVA"&&ST.status.some(s=>s.name==="Broken"&&/Leg/.test(s.part||""))&&auto("abilityCost")){ if((ST.cur.ap|0)<1){ note("A Broken Leg: Evading costs 1 AP."); return; } ST.cur.ap--; log("Broken Leg","Evading costs 1 AP"); }
-    const keep={type:R.type,part:R.part,vs:R.vs,override:R.override,ovr:R.ovr}; R.type=k; R.vs=""; if(C.parts.some(x=>x.n===p.part)&&k==="ESC") R.part=p.part; if(p.defDice&&p.defDice[k]){ R.override=true; R.ovr=p.defDice[k]; } const prev=R.lastC; R.noBonus=k==="EVA"&&!!p.noEvaBonus; R.vsKind=defKinds(p); doCombatRoll(); delete R.noBonus; delete R.vsKind; Object.assign(R,keep);
+    if(p.defDice&&p.defDice[k]===0){ log("✕ "+RNAME[k]+" disabled","its dice size went below d10 against "+p.from); commit(); return; }   // Inferiority
+    // Indomitable: Resistance stands in for Evasion / Escape / Struggle (not when those are disabled); Attacks are met with its reaction instead
+    const indo=["EVA","ESC","STR"].includes(k)&&regRule(ST,"indomitable"); if(indo&&C.dice.disabled.has(k)){ log("✕ "+RNAME[k]+" disabled","Indomitable: Resistance can't stand in for it"); commit(); return; } if(indo&&k==="EVA"&&["ATT","SPELL"].includes(p.type)){ note("Indomitable doesn't dodge: use its reaction (Resistance negates the damage)."); return; }
+    const keep={type:R.type,part:R.part,vs:R.vs,override:R.override,ovr:R.ovr}; R.type=indo?"RES":k; R.vs=""; if(C.parts.some(x=>x.n===p.part)&&k==="ESC") R.part=p.part; if(p.defDice&&p.defDice[k]){ R.override=true; R.ovr=p.defDice[k]; } const prev=R.lastC; R.noBonus=k==="EVA"&&!!p.noEvaBonus; R.vsKind=defKinds(p); doCombatRoll(); delete R.noBonus; delete R.vsKind; Object.assign(R,keep);
     if(R.lastC===prev){ commit(); return; } const t=evaHalfOf(p,k,R.lastC.total); let win=p.under?t<p.total:ST.id.type==="Enemy"?t>p.total:t>=p.total;
     win=regReduce("defendResult",ST,win,p,k,R.lastC);
     if(k==="EVA"&&!win) p.evaBot=!!R.lastC.bot;   // a failed Evasion in the bottom 20% (Roller Skates)

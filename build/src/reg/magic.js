@@ -184,11 +184,19 @@ REG("Double Cast",{
 });
 REG("Dribble",{
   order:20,
+  rollUI(st,o,rtype,ts){ if(!ts||ts.name!=="Dribble") return ""; return `<div><label>Dribble</label>${sel("roll.dribble",[["","Make them Lactate (or double it)"],["Remove","Remove their Lactation"]],st.roll.dribble||"")}</div>`; },
+  // doubled Lactation (Milk Jugs and Mana loss, once); Dribble's own Lactation ends with Defeat or the battle; a removed one comes back after it
+  always: {sensPre(st){ const s=st.status.find(x=>x.name==="Lactating"); const z=st.roll.zone||"P"; if(s&&s.dbl&&(z==="B"||z==="N")){ st.cur.lactX=(st.cur.lactX??1)*2; st.cur.mjX=(st.cur.mjX??1)*2; } },
+    battleEnd(st){ const s=st.status.find(x=>x.name==="Lactating"); if(s){ if(s.causes) s.causes=s.causes.filter(c=>c!=="Dribble"); delete s.dbl; if(s.causes&&!s.causes.length&&(s.causesWas||[]).includes("Dribble")) st.status=st.status.filter(x=>x!==s); } if(st.cur.lactOff){ st.status.push(st.cur.lactOff); delete st.cur.lactOff; } },
+    defeat(st){ const s=st.status.find(x=>x.name==="Lactating"); if(s&&(s.causes||[]).length===1&&s.causes[0]==="Dribble") st.status=st.status.filter(x=>x!==s); }},
   // gathers Milk (Base Mechanics: Thermos, S.P.L.U.R and Dribble gather it)
   rules: {milkGather:1},
   // taken again: self-cast for 0 AP
   apCost(st,o,w,spell,ts){ if(ts&&ts.name==="Dribble"&&boosted(st,"Dribble")&&(!st.roll.vs||st.roll.vs===TAB_ID(st))) return 0; },
-  spellFx: (t,x)=>{ if(x.apply&&lactForce(x.target)) lactCause(x.target,"Dribble"); return {sustained:false,turns:1,note:"Lactating (recasting doubles Milk Jugs and Mana loss once)"}; }
+  spellFx: (t,x)=>{ const T=x.target; if(x.apply&&T){ const s=T.status.find(y=>y.name==="Lactating");
+      if(ST.roll.dribble==="Remove"){ if(s){ T.status=T.status.filter(y=>y!==s); if(!((s.causes||[]).length===1&&s.causes[0]==="Dribble")) T.cur.lactOff=s; } return {sustained:false,turns:1,note:"Lactation removed"+(s?"":" (there was none)")}; }
+      if(s){ s.dbl=1; return {sustained:false,turns:1,note:"Lactation doubled (Milk Jugs and Mana loss)"}; } if(lactForce(T)){ const n=lactCause(T,"Dribble"); n.causesWas=["Dribble"]; } }
+    return {sustained:false,turns:1,note:"Lactating (recasting doubles Milk Jugs and Mana loss once)"}; }
 });
 REG("Earthquake",{
   spell: (t,tier)=>{ const s={Minor:20,Moderate:40,Major:60,Monumental:80,Magnificent:100}[tier]||20; const L=TABS.filter(x=>x!==ST&&!fxFlag(x,"airborne")); const down=L.filter(x=>!rollCheck(x,"STR",s,"Earthquake"));
@@ -247,6 +255,10 @@ REG("Ethereal",{
   spellFx: ()=>({mods:{EVA:75,ATT:75,LEW:75,ESC:-75,STR:-75,"WC*":0},flags:{anyDmgZero:1,freeMove:1},note:"Feather Weight ×4 (Evasion / Attack / Lewd +100, Escape / Struggle −100), WC 0, any damage sets that body part to 0 HP; moves freely while Threatened / Surrounded"})
 });
 REG("Event Horizon",{
+  order:20,
+  // Near an Event Horizon at the start of their turn: Lead Weight costs 1 AP (unless Immovable), Clawed Feet 1 AP more, or they are pulled in
+  always: {turnStart(st,notes){ const H=TABS.find(t=>t!==st&&fxNamed(t,"Event Horizon")&&rangeBetween(st,t)==="Near"); if(!H||fxNamed(st,"Immoveable")) return; const n=(hasName(st,"Lead Weight")?1:0)+(hasName(st,"Clawed Feet")?1:0); if(!n) return;
+    if((st.cur.ap|0)>=n){ st.cur.ap-=n; notes.push("Event Horizon: −"+n+" AP to resist the pull"); } else notes.push("Event Horizon: not enough AP to resist, pulled into the Gravity Well"); }},
   ability: {cost:{AP:1},toggle:()=>!!fxNamed(ST,"Event Horizon"),use:()=>{ const o=fxNamed(ST,"Event Horizon"); if(o){ removeEffect(ST,o.id); return "Event Horizon off"; } addEffect(ST,{name:"Event Horizon",src:"Gravity Well",flags:{horizon:1},note:"Spells, thrown items and ranged attacks made Near the Gravity Well can only target the one who made them. Lead Weight / Clawed Feet need extra AP to resist the pull."}); return "Event Horizon: nothing can leave"; }}
 });
 REG("Exchange",{
@@ -369,8 +381,14 @@ REG("Glacialis: Pure",{
       return "Glacialis: "+p.part+" encased in Ice (strength "+((ST.boundStr||{})[p.part]|0)+", Ice HP "+hp+"; they keep Evasion; Escape vs the Ice or destroy it with an Attack)"; }
     addEffect(ST,{name:"Glacialis −5",src:p.from,mods:{[p.iceRoll||"EVA"]:-5},turns:1}); return "Glacialis: −5 "+RNAME[p.iceRoll||"EVA"]+" for 1 turn"; }}
 });
+// Gravity Shift: the caster picks Lead, Feather, or removing the target's own Lead / Feather Weight for the battle (roll.gsMode)
+const GS_W=["Lead Weight","Feather Weight"];
 REG("Gravity Shift",{
-  spell: (t)=>{ const lead=!fxNamed(t,"Gravity Shift: Lead"); t.temps=t.temps.filter(e=>!e.name.startsWith("Gravity Shift")); addEffect(t,{name:"Gravity Shift: "+(lead?"Lead":"Feather"),src:tabName(ST),flags:lead?{lead:1}:{feather:1},note:(lead?"Lead":"Feather")+" Weight for this battle (cast again to switch)"}); return tabName(t)+": "+(lead?"Lead":"Feather")+" Weight"; }
+  order:20,
+  rollUI(st,o,rtype,ts){ if(!ts||ts.name!=="Gravity Shift") return ""; return `<div><label>Gravity Shift</label>${sel("roll.gsMode",[["","Lead (or switch)"],["Feather","Feather"],["Remove","Remove their Lead / Feather Weight"]],st.roll.gsMode||"")}</div>`; },
+  always: {battleEnd(st){ st.chars.concat(st.traits).forEach(o=>{ if(o.gsOff){ o.on=true; delete o.gsOff; } }); }},
+  spell: (t)=>{ if(ST.roll.gsMode==="Remove"){ const L=t.chars.concat(t.traits).filter(o=>o.on!==false&&BYKEY[o.key]&&GS_W.includes(BYKEY[o.key].n)); t.temps=t.temps.filter(e=>!e.name.startsWith("Gravity Shift")); L.forEach(o=>{ o.on=false; o.gsOff=1; }); return tabName(t)+": "+(L.length?L.map(o=>BYKEY[o.key].n).join(", ")+" removed for the battle":"no Lead / Feather Weight to remove"); }
+    if(ST.roll.gsMode==="Feather"){ t.temps=t.temps.filter(e=>!e.name.startsWith("Gravity Shift")); addEffect(t,{name:"Gravity Shift: Feather",src:tabName(ST),flags:{feather:1},note:"Feather Weight for this battle"}); return tabName(t)+": Feather Weight"; } const lead=!fxNamed(t,"Gravity Shift: Lead"); t.temps=t.temps.filter(e=>!e.name.startsWith("Gravity Shift")); addEffect(t,{name:"Gravity Shift: "+(lead?"Lead":"Feather"),src:tabName(ST),flags:lead?{lead:1}:{feather:1},note:(lead?"Lead":"Feather")+" Weight for this battle (cast again to switch)"}); return tabName(t)+": "+(lead?"Lead":"Feather")+" Weight"; }
 });
 REG("Gravity Well",{
   spellFx: ()=>({flags:{noMove:1},note:"Pulled to the Gravity Well's position; can't move away"})
@@ -461,7 +479,7 @@ REG("Hope",{
 });
 REG("Hypnagogic Tone",{
   order:5,
-  ability: {once:"turn",ui:()=>pickTab(TABS.filter(t=>t!==ST&&!isAlly(t,ST)),boosted(ST,"Hypnagogic Tone")?"opponent (whole group)":"opponent"),use:i=>{ const t0=tabOf(i.t); if(!t0) return false; const g=groupOf(t0);
+  ability: {once:"turn",ok:()=>(ST.pen.Oral|0)>0?"The Mouth is being penetrated":"",ui:()=>pickTab(TABS.filter(t=>t!==ST&&!isAlly(t,ST)&&rangeBetween(ST,t)==="Near"),boosted(ST,"Hypnagogic Tone")?"opponent (whole group)":"opponent"),use:i=>{ const t0=tabOf(i.t); if(!t0) return false; const g=groupOf(t0);
     const hv=fxFlag(ST,"spiral")?10:5; const L=boosted(ST,"Hypnagogic Tone")&&g?g.members.map(tabOf).filter(x=>x&&x!==ST&&!isAlly(x,ST)):[t0];
     return L.map(t=>{ const o=fxNamed(t,"Hypnagogic Tone"); if(o){ o.mods.RES=(o.mods.RES|0)-hv; } else addEffect(t,{name:"Hypnagogic Tone",src:tabName(ST),by:TAB_ID(ST),mods:{RES:-hv},note:"Cumulative −"+hv+" Resistance until the caster is Defeated, the battle ends or they take an Attack / Violate"}); return tabName(t)+" Resistance "+(o?o.mods.RES:-hv); }).join(", "); }},
   // the penalty ends when they take an Attack / Violate, the caster is Defeated, or the battle ends
@@ -577,7 +595,9 @@ REG("Lock On",{
   castCost(st,o,c,tp){ if(lockOnNow(st,tp)) c*=tp==="AOE"?2:3; return c; },
   rollUI(st,o,rtype,ts,R){ if(rtype.startsWith("SPELL:")||(ts&&ts.key)) return `<div class="shrink"><label>&nbsp;</label>${st.cur.lockOnTurn===st.cur.turn?'<span class="tiny muted">Lock On used this turn</span>':chk("roll.lockOn",R.lockOn,"Lock On (×3 Mana, guaranteed)")}</div>`; },
   // its Elemental Status Effects are guaranteed, at Strength 50
-  send(st,o,P){ if(lockOnNow(st,lockOnType(st))&&(P.type==="SPELL"||P.textSpell)) P.str50=1; },
+  send(st,o,P){ if(lockOnNow(st,lockOnType(st))&&(P.type==="SPELL"||P.textSpell)){ P.str50=1; if((P.imbue||[]).includes("Malignus")) P.lockMal=1; } },
+  // with Malignus: the one it hits makes a Non-Erotic Sensitivity Roll
+  landed(A,o,T,p){ if(p.lockMal) return " · Lock On (Malignus): "+sensAs(T,"NE",0,"Lock On (Malignus)"); },
   // once per turn: a cast that went out with it uses it up
   afterRoll(st,o,res,sent){ const t=st.roll.type||""; if((t.startsWith("SPELL:")||t.startsWith("TSPELL:"))&&sent&&sent.length&&lockOnNow(st,lockOnType(st))){ st.cur.lockOnTurn=st.cur.turn; st.roll.lockOn=false; } }
 });
@@ -599,7 +619,8 @@ REG("Lust Aura",{
 });
 REG("Magic Devour",{
   reaction: {has:()=>hasName(ST,"Magic Devour")&&(hasName(ST,"Mana Barrier")||hasName(ST,"Elemental Immunity")||hasName(ST,"Elemental Resistance")||hasName(ST,"Elemental Absorption")||hasName(ST,"Elemental Affinity")||hasName(ST,"Magic Resistant")),when:p=>p.type==="SPELL"||!!p.textSpell,label:"Magic Devour",
-    run:p=>{ const n=fl(Math.max(p.dmg|0,p.dmgPot|0,p.cost|0,40)/2); ST.cur.mm+=n; let x=""; if(boosted(ST,"Magic Devour")){ const s=ST.status.find(z=>["Physical","Elemental"].includes((STATUS[z.name]||{}).t)); if(s){ ST.status=ST.status.filter(z=>z!==s); x=" · "+s.name+" removed"; } } return {negate:1,txt:"Spell consumed: +"+n+" Mana"+x}; }}
+    run:p=>{ const corr=(p.imbue||[]).some(n=>/Corrupted/.test(n)), sp=p.type==="SPELL"&&!p.textSpell; const cost=p.cost!=null?p.cost:(()=>{ const e=E.find(x=>x.n===p.textSpell); const tr=e&&((e.meta||"").match(/Tier: (\w+)/)||[])[1]; return PK_NAMES.includes(tr)?pkCost(tr,"Single","Normal",0):40; })();
+      const n=fl((sp?(corr?p.dmgPot|0:p.dmg|0):cost)/2), room=Math.max(0,C.stats.MM-ST.cur.mm), mm=Math.min(n,room), hp=n-mm; ST.cur.mm+=mm; if(hp>0) ST.hp["Main Body"]=Math.min(C.maxOf("Main Body"),C.hpOf("Main Body")+hp); let x=hp>0?" (+"+hp+" Main Body HP; split it by hand)":""; if(boosted(ST,"Magic Devour")){ const s=ST.status.find(z=>["Physical","Elemental"].includes((STATUS[z.name]||{}).t)); if(s){ ST.status=ST.status.filter(z=>z!==s); x=" · "+s.name+" removed"; } } return {negate:1,txt:"Spell consumed: +"+mm+" Mana"+x}; }}
 });
 REG("Magic Mimicry",{
   ability: {cost:{AP:1},ok:()=>ENC.lastSpell&&ENC.lastSpell.by!==TAB_ID(ST)?"":"No Spell to mimic yet",ui:()=>{ const H=(ENC.spellHist||[]).filter(s=>s.by!==TAB_ID(ST)); const last=H.length?H[H.length-1].by:null; const L=boosted(ST,"Magic Mimicry")?H.filter(s=>s.by===last):H.slice(-1); return sel("",L.map((s,j)=>[H.indexOf(s),s.label+" ("+s.total+")"]),"",'class="abil-in" data-in="k" style="width:auto"')+pickTab(TABS.filter(t=>t!==ST),"target"); },
@@ -798,6 +819,9 @@ REG("Red Strings",{
 });
 REG("Refresh",{
   order:5,
+  ability: {name:"Nurse (Refresh)",ok:()=>ST.status.some(s=>s.name==="Lactating")?"":"Only while Lactating",ui:()=>pickTab(TABS.filter(t=>t!==ST&&isAlly(t,ST)&&rangeBetween(ST,t)==="Near"),"ally who drinks"),
+    use:i=>{ const t=tabOf(i.t); if(!t) return false; if(auto("abilityCost")){ if((t.cur.ap|0)<1){ note(tabName(t)+" needs 1 AP."); return false; } t.cur.ap--; } const lost=sensManaLost(ST,"N","Refresh (nursing)"), tC=computeFor(t);
+      t.hp["Main Body"]=Math.min(tC.maxOf("Main Body"),tC.hpOf("Main Body")+lost); t.cur.mm+=lost; return tabName(t)+" drinks (1 AP): "+lost+" Mana lost to the Nipple Sensitivity Roll, +"+lost+" HP and Mana for them"; }},
   orders: {feedMilk:5.01,trackerUI:5.02},
   // Milk Jugs they feed (or drink) restore that much HP and Mana and remove a Physical Status Effect per 25 (Holy: also −PP)
   feedMilk(by,o,t,n){ const tC=computeFor(t); const g=n*grantX(by,t); t.hp["Main Body"]=Math.min(tC.maxOf("Main Body"),tC.hpOf("Main Body")+g); t.cur.mm+=g; const k=fl(n/25); const gone=t.status.filter(x=>(STATUS[x.name]||{}).t==="Physical").slice(0,k).map(x=>x.name); t.status=t.status.filter(x=>!gone.includes(x.name)); if(boosted(by,"Refresh")) t.cur.pp=Math.max(0,t.cur.pp-n); return " · +"+g+" HP and Mana"+(gone.length?", removed "+gone.join(", "):""); },
@@ -955,7 +979,7 @@ REG("Stop",{
   ability: {ok:()=>fxNamed(ST,"Stop")?"Already active":"",use:()=>{ const c=1000; if(auto("spellMana")){ if(!canPay(c)){ note("Stop needs 1000 Mana per activation."); return false; } payMana(c); } addEffect(ST,{name:"Stop",src:"Stop",unique:1,turns:1,flags:{clairvoyant:1,immunePhys:1,immuneMagic:1},note:"Time is stopped: actions against them fail, theirs succeed (immune: Apparition, Holy, Demonic, Chronokinesis, active Haste)"}); return "Time stopped (−1000 Mana)"; }}
 });
 REG("Suckle",{
-  spell: t=>{ if(!t.status.some(s=>s.name==="Lactating")) return tabName(t)+" isn't Lactating"; const n=boosted(ST,"Suckle")?100:50; mjGain(ST,n,TAB_ID(t)); const mc=milkContact(ST,t,true); return "+"+n+" MJ from "+tabName(t)+" (they roll Nipple Sensitivity)"+mc; }
+  spell: t=>{ if(!t.status.some(s=>s.name==="Lactating")) return tabName(t)+" isn't Lactating"; const lost=sensManaLost(t,"N","Suckle"), cov=zoneCovered(t,"B"); if(cov) return tabName(t)+" makes a Nipple Sensitivity Roll (−"+lost+" Mana), but the Breasts are covered: no Milk collected"; const n=lost*(boosted(ST,"Suckle")?2:1); if(n) mjGain(ST,n,TAB_ID(t)); const mc=milkContact(ST,t,true); return tabName(t)+"'s Nipple Sensitivity Roll cost "+lost+" Mana: +"+n+" MJ"+mc; }
 });
 REG("Teleportation",{
   reaction: {has:()=>hasName(ST,"Teleportation"),when:p=>OFFR.includes(p.type)&&!p.top,label:"Teleport away",run:()=>{ const c=manaAdj(pkCost("Magnificent","Single","Normal",0),true); if(auto("spellMana")){ if(!canPay(c)) return {txt:"needs "+c+" Mana"}; payMana(c); } return {negate:1,txt:"teleported out of the way (−"+c+" Mana)"}; }},

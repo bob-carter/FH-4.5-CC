@@ -181,7 +181,7 @@ REG("Glitter Glue",{
   ability: {ok:()=>boosted(ST,"Glitter Glue")?"":"Needs Holy",toggle:()=>!ST.cur.glitterOff,use:()=>{ ST.cur.glitterOff=!ST.cur.glitterOff; return ST.cur.glitterOff?"Glitter Glue off":"Glitter Glue on"; }}
 });
 REG("Glutton",{
-  ability: {use:()=>{ const L=Object.values(ST.penBy||{}).map(b=>b&&tabOf(b.by)).filter(Boolean); L.forEach(A=>{ A.prompts.push({id:uid(),title:"Glutton",text:tabName(ST)+" forces you to Ejaculate (Cum penalties "+(boosted(ST,"Glutton")?"halved, rounded down":"doubled")+").",btns:[{label:"Forced Ejaculation",fn:"ejacForced",arg:-1,cls:"primary"}]}); }); return L.length?"Forcing "+L.map(tabName).join(", ")+" to Ejaculate":"nobody is penetrating you"; }}
+  ability: {use:()=>{ const L=Object.values(ST.penBy||{}).map(b=>b&&tabOf(b.by)).filter(Boolean); L.forEach(A=>{ addEffect(A,{name:"Glutton (drained)",src:tabName(ST),turns:1,dis:ALL_ROLLS,note:"Drained dry: no actions for 1 turn"}); A.ejac.refractory=Math.max(A.ejac.refractory|0,3); A.prompts.push({id:uid(),title:"Glutton",text:tabName(ST)+" forces you to Ejaculate (Cum penalties "+(boosted(ST,"Glutton")?"halved, rounded down":"doubled")+").",btns:[{label:"Forced Ejaculation",fn:"ejacForced",arg:-1,cls:"primary"}]}); }); return L.length?"Forcing "+L.map(tabName).join(", ")+" to Ejaculate":"nobody is penetrating you"; }}
 });
 REG("Godly",{
   order:5,
@@ -415,4 +415,12 @@ REG("Virgin Hope",{
 });
 REG("Yoni Worship",{
   ability: {cost:{AP:2},ok:()=>ST.cur.mrDebt?"":"Only on a turn Womanhood lowered your MR",use:()=>{ const d=ST.cur.mrDebt; delete ST.cur.mrDebt; ST.cur.mm+=d; let x=""; if(boosted(ST,"Yoni Worship")){ const n=ST.status.length; ST.status=ST.status.filter(s=>s.name!=="Stunted"); if(n!==ST.status.length) x=" · Stunted removed"; } return "MR fully restored (−"+d+" undone)"+x; }}
+});
+// Obedience Reward: Accepting a mind-control effect without a Resistance Roll turns on the Obedient bonuses for the battle and forces
+// a Non-Erotic Sensitivity Roll (−10) (the sources Slave punishes resisting)
+const OBEY_SRC=/Command|Task|Reprogram|Trance Goggles|Brainwashing|Obedience Collar/i;
+REG("Obedience Reward",{
+  order:20,
+  accepted(st,o,p){ const en=(E.find(e=>e.n===(p.sr||p.textSpell))||{}).g==="Enthrallment"; if(!(en||OBEY_SRC.test((p.label||"")+" "+(p.sr||"")))||(p.done||[]).includes("RES")) return;
+    const l=condLabel(o,"Obedient"); const was=l&&(o.c||{})[l]; setCond(o,"Obedient",true); log("Obedience Reward","obedient"+(was?"":" (+5 to most rolls, −5 Resistance this battle)")+" · "+sensAs(st,"NE",-10,"Obedience Reward")); }
 });

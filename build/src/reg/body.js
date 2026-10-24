@@ -30,7 +30,7 @@ REG("Aphrodisiac Cum",{
   order:5,
   rules: {refractoryPlus:1},
   orders: {cumInto:5.01},
-  cumInto(st,o,t,hole){ const i=CUM_AT[hole]??0; const pp=[5,10,15,20][i], sb=[2,4,6,8][i]; t.cur.pp=Math.min(computeFor(t).ppMax,t.cur.pp+pp); addEffect(t,{name:"Aphrodisiac Cum",src:tabName(st),next:true,mods:{SEN:sb},note:"+"+sb+" to the next Sensitivity Roll"+(hole==="Oral"?"; their Lewd / Violate force Oral Sensitivity":"")}); return tabName(t)+" +"+pp+" PP"; }
+  cumInto(st,o,t,hole){ const i=CUM_AT[hole]??0; const pp=[5,10,15,20][i], sb=[2,4,6,8][i]; t.cur.pp=Math.min(computeFor(t).ppMax,t.cur.pp+pp); addEffect(t,{name:"Aphrodisiac Cum",src:tabName(st),next:true,mods:{SEN:sb},note:"+"+sb+" to the next Sensitivity Roll"}); if(hole==="Oral"&&!fxNamed(t,"Aphrodisiac Cum (Oral)")) addEffect(t,{name:"Aphrodisiac Cum (Oral)",src:tabName(st),unique:1,flags:{oralSens:1,battleOnly:1},note:"Lewd / Violate force Oral Sensitivity Rolls this battle"}); return tabName(t)+" +"+pp+" PP"; }
 });
 REG("Attack Order",{
   ability: {ok:voiceBlock,use:()=>{ const L=[ST].concat(nearOf(ST).filter(t=>isAlly(t,ST))); const b=2*L.length; L.forEach(t=>addEffect(t,{name:"Attack Order",src:tabName(ST),unique:1,mods:{OFF:b*grantX(ST,t)},turns:1,note:"Coordinated: +"+b*grantX(ST,t)+" while targeting the same opponent (participants spend 1 AP)"})); return L.length+" participants: +"+b+" Offensive this turn"; }}
@@ -78,6 +78,7 @@ REG("Beaming Gaze",{
 const maskOn=st=>(st.items||[]).some(o=>itemActive(o)&&BYKEY[o.key].n==="Mask");
 REG("Beast Tongue",{
   boostRules: {tongueDouble:1},
+  rules: {ejacHole:{hole:"Oral",stage:1,pct:20,why:"Beast Tongue"}},
   apOnly: {label:"Tongue",re:/Tongue/,lost:(st,P,h)=>maskOn(st)?"Mask equipped":apPartLost(st,P,h)}
 });
 // Packing Heat / Stallion / Behemoth and Girthy: opponent Sensitivity bonus on a successful Cock Violate at Stage 2+ (one label for the total)
@@ -351,6 +352,8 @@ function symbolBacklash(st,turns){ const had=fxList(st).filter(e=>e.flags&&e.fla
 // Extreme Stretchiness: Direct Physical Damage without an Elemental imbue does nothing; Incendium / Glacialis ×2; Physical
 // actions reach Far characters
 REG("Extreme Stretchiness",{ order:30,
+  // pulling a Far character Near for 1 AP (not Lead Weight; one with BPD at least theirs may pull them instead)
+  ability: {name:"Stretch & pull",cost:{AP:1},ui:()=>pickTab(TABS.filter(t=>t!==ST&&rangeBetween(ST,t)==="Far"),"Far character"),use:i=>{ const t=tabOf(i.t); if(!t) return false; if(hasName(t,"Lead Weight")) return tabName(t)+" (Lead Weight) can't be pulled"; const bp=(computeFor(t).stats.BPD|0)>=(C.stats.BPD|0)?" · "+tabName(t)+"'s BPD is at least theirs: they may pull them instead (1 AP)":""; pullStep(ST,t); return tabName(t)+" pulled Near"+bp; }},
   rules: {boundEvaFree:1},
   immune: ["Bleed","Broken","Concussed","Severed","Knock Down"],
   elemTaken(st,o,el){ if(el==="Incendium"||el==="Glacialis") return {x:2,txt:"Extreme Stretchiness: "+el+" ×2"}; },
@@ -379,6 +382,9 @@ REG("Fuckable Nipples",{
   rules: {nipplePen:1}
 });
 REG("G-Spot Expert",{
+  order:20,
+  // their Stage 4+ Pussy Violate Challenged successfully (the defender's own Violate Roll): the ×4 hits them instead
+  missed(A,o,p,k,T){ if(p.type!=="VIO"||k!=="VIO"||!T||(T.pen.Pussy|0)<4||holeFor(p.zone)!=="Pussy") return; A.cur.sensMul=4; return " · G-Spot Expert reversed: "+sensAs(A,"CK",0,"G-Spot Expert (Challenged): ×4 Pleasure and damage"); },
   rules: {gSpot:1}
 });
 REG("Gemstone Host",{
@@ -502,7 +508,7 @@ REG("Nosey Snout",{
 });
 // Padded Paws: hidden (Stealth / Invisibility) they can't be targeted and their attacks can't be dodged, like Extra Quiet
 REG("Padded Paws",{
-  rules: {extraQuiet:1}
+  rules: {extraQuiet:st=>grounded(st)&&!["Footwear","Roller Skates","Jet Boots"].some(n=>itemsNamed(st,n).length)}
 });
 REG("Rooted",{ order:30,
   // Entrench for 2 AP (the Entrenched toggle, until the end of the battle)
@@ -511,7 +517,10 @@ REG("Rooted",{ order:30,
   moveStop(st,o){ if(rootedIn(o)) return tabName(st)+" is Entrenched (Rooted): can't move until the end of the battle."; },
   battleEnd(st,o){ if(o.c) delete o.c["Entrenched (EVA dice d10)"]; }
 });
-REG("Shiny Scales",{ order:30, elemTaken:coatTaken("Shiny Scales") });
+REG("Shiny Scales",{ order:30, elemTaken:coatTaken("Shiny Scales"),
+  // Shed Skin: every Elemental Status Effect removed for 1 AP, once per 3 turns
+  ability: {name:"Shed Skin",cost:{AP:1},ok:()=>{ const o=recOf(ST,"Shiny Scales"); if(!o||!coatHas(ST,o,3)) return "Needs the Shed Skin scales"; const t=ST.cur.shedTurn; return t!=null&&ST.cur.turn<t+3?"Again on turn "+(t+3):""; },
+    use:()=>{ const L=ST.status.filter(s=>/Elemental/.test((STATUS[s.name]||{}).t||"")); ST.status=ST.status.filter(s=>!L.includes(s)); ST.cur.shedTurn=ST.cur.turn; return L.length?"Shed: "+L.map(s=>s.name).join(", ")+" removed":"Shed: no Elemental Status Effects"; }} });
 REG("Plushy Plumage",{ order:30, elemTaken:coatTaken("Plushy Plumage"),
   // Vibrant: Offensive Rolls against them +10, against their Near allies −10
   targetPen(st,o,v){ return coatHas(st,o,3)?v+10:v; },
@@ -551,6 +560,7 @@ REG("Incantation",{
   ability: {once:"turn",ok:()=>(ST.pen.Oral|0)>0?"Mouth is penetrated":"",use:()=>{ ST.cur.incant=1; ST.cur.incantTurn=ST.cur.turn; delete ST.cur.motionless; return "Next Spell: 0 AP, half Mana; it takes effect on their next turn (no other Spells this turn; taking damage or an Oral Lewd interrupts it)"; }}
 });
 REG("Indomitable",{
+  rules: {indomitable:1},   // Resistance rolled wherever Evasion / Escape / Struggle would be (incDefend, escapeRoll)
   reaction: {when:p=>["ATT","SPELL"].includes(p.type)&&(p.dmg|0)>0&&!computeFor(ST).dice.disabled.has("EVA"),label:"Indomitable (Resistance negates damage)",run:p=>{ const r=rollTotal(ST,"RES"); const was=p.dmg|0; p.dmg=Math.max(0,was-r.total); return {txt:"Resistance "+r.total+": damage "+was+" → "+p.dmg+(p.dmg?"":" (Physical / Pure Elemental Status Effects negated)")+" · now Accept the hit"}; }}
 });
 REG("Intimidation",{
@@ -881,8 +891,16 @@ REG("Sensational Dancer",{
     battleEnd(st){ st.temps=fxList(st).filter(e=>e.name!=="Rhythm broken"); TABS.forEach(t=>{ t.temps=fxList(t).filter(e=>!(e.flags&&e.flags.dancer===TAB_ID(st))); }); }
   }
 });
+// Serpentine Creature: the coil, a Grapple with the Snake Body: the first lands on the Legs / Snake Body, a second (later) on the Main
+// Body Binds every remaining limb, then four Escapes in one turn against that roll are needed. No Snake Body Escapes while Penetrated
 REG("Serpentine Creature",{
-  boostRules: {motoTierDown:1}
+  order:20,
+  boostRules: {motoTierDown:1},
+  special: {roll:"GRA",label:"Coil (Snake Body)",ok:()=>C.parts.some(p=>p.n==="Snake Body")&&!ST.bound["Snake Body"]?"":"The Snake Body must be free",
+    land:p=>{ const by=p.fromId, c=ST.cur.coil, str=p.total|0, bind=re=>computeFor(ST).parts.map(x=>x.n).filter(n=>re.test(n)&&!ST.bound[n]).map(n=>{ ST.bound[n]=true; (ST.boundStr=ST.boundStr||{})[n]=str; (ST.boundBy=ST.boundBy||{})[n]={by,name:p.from}; return n; });
+      if(c&&c.by===by&&c.turn!==ST.cur.turn){ const L=bind(/Arm|Leg|Snake|Tail|Wing|Tentacle|Head/); ST.cur.simEsc={by,need:4,label:"Coil"}; delete ST.cur.coil; return "Coiled completely: "+(L.join(", ")||"nothing more")+" Bound (four Escapes in one turn against "+str+")"; }
+      const L=bind(/Leg|Snake/); ST.cur.coil={by,turn:ST.cur.turn}; return "Coil begins: "+(L.join(", ")||"nothing")+" Bound (next turn: the rest)"; }},
+  block(st,o){ if((st.roll.type||"")==="ESC"&&st.roll.part==="Snake Body"&&Object.values(st.pen||{}).some(v=>v>0)) return ["Serpentine Creature","No Escape for the Snake Body during Penetration"]; }
 });
 REG("Sharp Fangs",{
   order:30,
@@ -1025,7 +1043,7 @@ REG("Tentacle Polymorphism",{
 });
 const veilOn=st=>!!(st&&st.cur&&st.cur.veil&&hasName(st,"Through The Veil"));
 REG("Thicker Than Oatmeal",{
-  rules: {thickCheeks:1}
+  rules: {thickCheeks:1,ejacHole:{hole:"Ass",stage:2,pct:20,why:"Thicker Than Oatmeal"}}
 });
 REG("Through The Veil",{
   order:30,

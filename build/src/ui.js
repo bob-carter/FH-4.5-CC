@@ -64,7 +64,7 @@ function renderS1(){
     let rows="";
     const early=regRule(ST,"earlySacrifice");
     for(let L=early?1:2;L<=ST.lvl.level;L++){ const s=ST.lvl.sac[L]||{};
-      rows+=`<tr><td>${L===1?"1 (Early)":L}</td><td>${L===1?'<span class="muted small">Early Sacrifice Exchange</span>':sel(`lvl.ups.${L}`,[["","—"],["HP","HP +20"],["MM","MM +50"],["MR","MR +5"],["SP","SP +2"]],ST.lvl.ups[L]||"")}</td>
+      rows+=`<tr><td>${L===1?"1 (Early)":L}</td><td>${L===1?'<span class="muted small">Early Sacrifice Exchange</span>':sel(`lvl.ups.${L}`,[["","—"],["HP","HP +20"],["MM","MM +50"],["MR","MR +5"],["SP","SP +2"]].concat((C.stats.HAIRMR|0)>0||ST.lvl.ups[L]==="HAIRMR"?[["HAIRMR","Hair MR +5"]]:[]),ST.lvl.ups[L]||"")}</td>
        ${regRule(ST,"doubleEPNeed")?`<td colspan="2" class="small muted">Immortal: no Sacrifice Exchange</td>`:`<td>${sel(`lvl.sac.${L}.dir`,[["toTrait","Stat → Trait"],["toStat","Trait → Stat"]],s.dir||"toTrait")}</td><td>${sel(`lvl.sac.${L}.stat`,[["","No exchange"],["HP","40 HP"],["MM","100 MM"],["MR","10 MR"],["SP","4 SP"]],s.stat||"")}</td>`}</tr>`; }
     h+=`<div class="card" style="grid-column:1/-1"><h4>Level-Up Bonuses & Sacrifice Exchanges <span class="r small muted">One upgrade and at most one exchange per level. Level-up HP goes to the body-part table's unallocated pool.</span></h4>
      ${rows?`<div class="tw"><table><tr><th>Lv</th><th>Upgrade</th><th>Exchange direction</th><th>Exchange (1 Trait each)</th></tr>${rows}</table></div>`:`<div class="muted small">Level 1, no level-ups yet.</div>`}</div>`;

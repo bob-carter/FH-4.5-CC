@@ -141,12 +141,12 @@ REG("Inferiority",{
   order:10,
   orders: {turnStart:10.21,sensResult:10.03,diceVs:10,targeted:10.05},
   // opponents it fears: their Offensive dice one size down
-  diceVs(st,o,a,key,t,dice){ if(!t||!OFFR.includes(key)||a[1]||!(bcS(o).vs||{})[TAB_ID(t)]) return a; const d=[200,100,75,50,25,10].find(x=>x<dice)||10; return [d,"Inferiority vs "+tabName(t)+": d"+d]; },
+  diceVs(st,o,a,key,t,dice){ if(!t||!OFFR.includes(key)||a[1]||!(bcS(o).vs||{})[TAB_ID(t)]) return a; const d=[200,100,75,50,25,10].find(x=>x<dice)||0; return [d,"Inferiority vs "+tabName(t)+": "+(d?"d"+d:"Disabled")]; },
   // an Orgasm caused by an opponent; Defeated opponents are forgotten
   sensResult(st,o,total,chart,label){ const A=fromLabel(label); if(isOrgasm(total,chart)&&A&&A!==st&&!isAlly(A,st)){ const i=curseAct(st,"Inferiority",{by:TAB_ID(A)}); if(i) return i; } },
   turnStart(st,o){ const S=bcS(o); if(S.vs) Object.keys(S.vs).forEach(id=>{ const t=tabOf(id); if(!t||defeatedNow(t)) delete S.vs[id]; }); },
   // their Evasion / Escape / Struggle against that opponent are a tier smaller too
-  targeted(st,o,P,A){ if(!A||!(bcS(o).vs||{})[TAB_ID(A)]) return; const D=computeFor(st).dice, dn=d=>[200,100,75,50,25,10].find(x=>x<d)||10; P.defDice=Object.assign({},P.defDice); ["EVA","ESC","STR"].forEach(k=>{ if(D[k]&&!P.defDice[k]) P.defDice[k]=dn(D[k]); }); },
+  targeted(st,o,P,A){ if(!A||!(bcS(o).vs||{})[TAB_ID(A)]) return; const D=computeFor(st).dice, dn=d=>[200,100,75,50,25,10].find(x=>x<d)||0; P.defDice=Object.assign({},P.defDice); ["EVA","ESC","STR"].forEach(k=>{ if(D[k]&&P.defDice[k]==null) P.defDice[k]=dn(D[k]); }); },
   rowStatus(st,o){ const S=o.s||{}; if(S.vs) return "vs "+Object.keys(S.vs).map(id=>tabName(tabOf(id)||{id:{name:"?"}})).join(", "); },
   curse: {can:(st,o,c)=>c.by&&!(bcS(o).vs||{})[c.by],on:(st,o,c)=>{ (bcS(o).vs=bcS(o).vs||{})[c.by]=1; return "dice one tier smaller against "+tabName(tabOf(c.by)||st)+" until they are Defeated"; }},
   manual: ["Forced Orgasm by…",1,0]
@@ -186,13 +186,15 @@ REG("Libido",{
 });
 // Messaging is active (Positive Reinforcement reads it, hooks.js)
 const msgActive=st=>{ const o=cOn(st,"Messaging"); return !!(o&&bcS(o).on); };
+// hidden in smoke, Invisible or in Stealth (Bael's True Invisibility sets invisible): the writing can't be read
+const msgHidden=st=>!!(fxFlag(st,"smoke")||fxFlag(st,"invisible")||fxFlag(st,"stealth"));
 REG("Messaging",{
   order:10,
   orders: {turnStart:10.18,targeted:10.03},
   // while active, an opponent who is Near and targets them gains 1 AP (once per turn)
-  targeted(st,o,P,A){ if(bcS(o).on&&!isAlly(A,st)&&rangeBetween(A,st)==="Near"&&A.cur.msgTurn!==A.cur.turn){ A.cur.msgTurn=A.cur.turn; A.cur.ap+=1; P.label+=" (+1 AP from Messaging)"; } },
+  targeted(st,o,P,A){ if(bcS(o).on&&!msgHidden(st)&&!isAlly(A,st)&&rangeBetween(A,st)==="Near"&&A.cur.msgTurn!==A.cur.turn){ A.cur.msgTurn=A.cur.turn; A.cur.ap+=1; P.label+=" (+1 AP from Messaging)"; } },
   // triggers once a battle; covering up (no Glow) cancels it
-  turnStart(st,o,notes){ if(!inBattleOf(st)) return; if(!bcS(o).used){ const x=curseAct(st,"Messaging"); if(x) notes.push(x); } else if(bcS(o).on&&!lewdExposed(st)&&!fxFlag(st,"glow")){ bcS(o).on=0; notes.push("Messaging covered: cancelled"); } },
+  turnStart(st,o,notes){ if(!inBattleOf(st)) return; if(!bcS(o).used){ const x=curseAct(st,"Messaging"); if(x) notes.push(x); } else if(bcS(o).on&&(!lewdExposed(st)&&!fxFlag(st,"glow")||msgHidden(st))){ bcS(o).on=0; notes.push("Messaging "+(msgHidden(st)?"hidden (smoke / invisible / stealth)":"covered")+": cancelled"); } },
   curse: {can:(st,o)=>!bcS(o).used&&(lewdExposed(st)||fxFlag(st,"glow")),on:(st,o)=>{ bcS(o).used=1; bcS(o).on=1; return "lewd writing appears: Near opponents who target them get +1 AP"; },resisted:(st,o)=>{ bcS(o).used=1; },
    forced:(st,o)=>{ bcS(o).on=1; return "lewd writing appears on an exposed body part"; }},
   battleEnd(st,o){ const S=bcS(o); delete S.used; delete S.on; },   // once per battle

@@ -27,7 +27,9 @@ function curseAct(st,n,ctx,mode){ const o=cOn(st,n), D=CURSE[n]; if(!o||!D) retu
   if(mode==="on"&&D.can&&!D.can(st,o,ctx)) return "";
   const r=D.noRoll&&mode==="on"?{ok:false,txt:"cannot be resisted"}:curseResist(st,o,(D.mod?D.mod(st,o,ctx):0)+(ctx.mod|0));
   let t; if(r.ok) t=D.resisted?D.resisted(st,o,ctx)||"":"";
-  else t=((mode==="forced"?(D.forced||D.on):D.on)||(()=>""))(st,o,ctx)||"";
+  else { t=((mode==="forced"?(D.forced||D.on):D.on)||(()=>""))(st,o,ctx)||"";
+    // whoever set it off (ctx.by, or the hit being accepted): their curseOn calls (Sin Embodiment: Envy)
+    const by=ctx.by?tabOf(ctx.by):HIT_FROM?tabOf(HIT_FROM.fromId):null; if(by&&by!==st&&REG_N) regFire("curseOn",by,st,n); }
   const line=n+(mode==="forced"?" (Forced Activation)":"")+": "+r.txt+(t?" · "+t:""); bcLog(st,"Curse: "+n,line); return line; }
 const curseForced=(st,n,ctx)=>curseAct(st,n,ctx,"forced");
 // helpers used by several entries

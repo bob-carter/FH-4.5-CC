@@ -103,6 +103,7 @@ function useAbility(n,inputs){ const row=abilEntries().find(([e])=>e.n===n); if(
   const res=A&&A.use?A.use(inputs||{}):"used (apply the effect from its rule text)"; if(res===false) return; { const at=actionTriggers(e.n); if(at) log("Triggered",at); }
   if(auto("abilityCost")){ if(c.AP) ST.cur.ap-=c.AP; if(c.SP) ST.cur.sp-=c.SP; if(c.MM) ST.cur.mm-=c.MM; if(c.PP) ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+c.PP); }
   if(abilOnce(e,A)) (ST.cur.abilUsed=ST.cur.abilUsed||{})[e.n]=ST.cur.turn;
+  { const au=regText(regFire("abilityUsed",ST,e,res)); if(au) log("Triggered",au.replace(/^ · /,"")); }
   log(A&&A.name||e.n,res+(auto("abilityCost")&&Object.keys(c).length?" · −"+Object.entries(c).map(([k,v])=>v+" "+k).join(", "):""));
   commit(); showConfirm(A&&A.name||e.n,res); }
 
