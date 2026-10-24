@@ -21,8 +21,11 @@ REG("Shield Bearer",{
       const fulgur=(p.imbue||[]).some(n=>/^Fulgur/.test(n)); const dn=dnD&&!fulgur?rnd(dnD):0, d=Math.max(0,(p.dmg|0)-dn), out=[];
       if(dn) out.push("Damage Negation d"+dnD+" = "+dn); if(fulgur&&dnD) out.push("Fulgur bypasses its Damage Negation");
       if(d>0&&(p.type==="ATT"||p.type==="SPELL")){ const mx=ip.od||0, cur=o.od??mx; o.od=Math.max(0,cur-d); out.push("Shield OD "+cur+" → "+o.od); if(mx&&o.od<=0){ ST.items.splice(ST.items.indexOf(o),1); out.push("the Shield breaks (it still protects this time)"); } }
-      const c=computeFor(ST), limb=o.slot&&c.parts.some(x=>x.n===o.slot)?o.slot:(c.parts.find(x=>/Arm/.test(x.n))||{}).n, q=fl(d/4);
-      if(limb&&q>0){ ST.hp[limb]=Math.max(0,c.hpOf(limb)-q); out.push(limb+" −"+q+" (¼)"); if(c.hpOf(limb)-q<=0&&ST.items.includes(o)){ o.dropped=true; o.eq=false; itemEvent(ST,o,"dropped"); out.push("the Shield is dropped"); } }
+      // the limb takes a quarter (Fulgur: the full damage); on an Arm, Lower Arm Armor absorbs it instead (and the Shield stays held)
+      const c=computeFor(ST), limb=o.slot&&c.parts.some(x=>x.n===o.slot)?o.slot:(c.parts.find(x=>/Arm/.test(x.n))||{}).n, q=fulgur?d:fl(d/4);
+      const lap=limb&&/Arm/.test(limb)?(/Left/.test(limb)?"L":"R")+" Lower Arm":"", arm=lap&&!ST.simpleCloth?(ST.clothes||[]).find(x=>x.eq!==false&&x.layer==="Armor"&&x.parts[lap]&&effCd(x,lap)>0):null;
+      if(arm&&q>0){ const was=effCd(arm,lap); arm.parts[lap].cd=Math.max(0,was-q); out.push(arm.name+" ("+lap+") absorbs "+q+(fulgur?"":" (¼)")+": CD "+was+" → "+arm.parts[lap].cd); }
+      else if(limb&&q>0){ ST.hp[limb]=Math.max(0,c.hpOf(limb)-q); out.push(limb+" −"+q+(fulgur?" (Fulgur: full damage)":" (¼)")); if(c.hpOf(limb)-q<=0&&ST.items.includes(o)){ o.dropped=true; o.eq=false; itemEvent(ST,o,"dropped"); out.push("the Shield is dropped"); } }
       return "blocked with the Shield"+(out.length?": "+out.join(", "):""); }}
 });
 REG("Something of Note",{
@@ -172,8 +175,8 @@ REG("Chastity Device",{
 });
 REG("Hardening Glue",{
   order:5,
-  // a successful Attack on its carrier sets it off: −10 Evasion for the rest of the battle (and the glue is gone)
-  struck(T,o,A,p,dealt){ if(p.type!=="ATT") return; const i=T.items.indexOf(o); if(i>=0) T.items.splice(i,1); addEffect(T,{name:"Hardening Glue",src:"Hardening Glue",mods:{EVA:-10},flags:{battleOnly:1}}); return "Hardening Glue burst: −10 Evasion for the rest of the battle"; }
+  // a successful Attack aimed at it while carried sets it off: −10 Evasion for the rest of the battle (and the glue is gone)
+  itemHit(T,o,A,p){ if(p.type==="GRA") return; const i=T.items.indexOf(o); if(i>=0) T.items.splice(i,1); addEffect(T,{name:"Hardening Glue",src:"Hardening Glue",mods:{EVA:-10},flags:{battleOnly:1}}); return {done:1,txt:"Hardening Glue burst over "+tabName(T)+": −10 Evasion for the rest of the battle"}; }
 });
 const KEY_OK=["Obedience Collar","Shock Collar","Victim Collar","Bell Collar","Handcuffs","Chastity Device"];
 function keyTargets(st){ const L=[]; TABS.forEach(T=>(T.peApplied||[]).forEach(r=>{ const e=BYKEY[r.key]; if(e&&KEY_OK.includes(e.n)&&(!r.by||r.by===TAB_ID(st))) L.push([T,r,e]); })); return L; }
@@ -376,6 +379,8 @@ REG("Explosive Crash",{
 const rangedHeld=st=>(st.items||[]).some(o=>itemActive(o)&&itemIs(o,"weapon")&&/^Ranged/.test((tierOf(BYKEY[o.key],o,2)||[""])[0]));
 REG("Special Ammo",{
   order:5,
+  // loaded into a Ranged Weapon (equipped), it can't be aimed at
+  item: {noAim:(st,o)=>!!o.eq},
   proficiency: ["Can unload multiple Ammo equipped to a Weapon from a single Attack.","Each use damages the Weapon by the Ammo's Extra Physical Damage."],
   tierGate(st,o){ return !rangedHeld(st); },
   offensiveRoll(st,o,key){ if(key!=="ATT"||!rangedHeld(st)||!st.roll.weapon) return; const w=st.items.find(x=>x.id===st.roll.weapon); if(!w||!/^Ranged/.test((tierOf(BYKEY[w.key],w,2)||[""])[0])) return; if((o.qty||1)>1) o.qty--; else st.items.splice(st.items.indexOf(o),1);
@@ -398,7 +403,10 @@ REG("Mask",{
   // Oral stays Covered whatever the clothing's CD; Mouthful can't hold items in the Mouth (flag mouthShut; Beast Tongue: maskOn in body.js)
   caps(st,o,C){ coverParts(C,["Head"],"Mask"); C.flags.mouthShut=1; }
 });
-REG("Eyewear",{ order:5, immuneTest: tierImmune({Sunglasses:/Flashbang|Flasher|Dazzled/}),
+REG("Eyewear",{ order:5,
+  // under an Enclosed Helmet (read as an Armor piece covering the Head) it can't be aimed at
+  item: {noAim:(st,o)=>o.eq&&!st.simpleCloth&&(st.clothes||[]).some(c=>c.eq!==false&&c.layer==="Armor"&&c.parts&&c.parts.Head)},
+  immuneTest: tierImmune({Sunglasses:/Flashbang|Flasher|Dazzled/}),
   // Prescription: −8 Evasion / Attack / Lewd for its owner while it isn't worn
   always: {mods(st){ const o=(st.items||[]).find(x=>BYKEY[x.key]&&BYKEY[x.key].n==="Eyewear"&&/Prescription/.test(tierName(x))); if(o&&!itemActive(o)) return [["EVA",-8,"Prescription Eyewear not worn"],["ATT",-8,"Prescription Eyewear not worn"],["LEW",-8,"Prescription Eyewear not worn"]]; }} });
 REG("Earwear",{
@@ -418,7 +426,9 @@ REG("Skateboard",{ order:30,
 });
 // Kick Scooter: +8 Evasion while equipped (data); every successful Offensive Roll against the rider makes them drop it
 REG("Kick Scooter",{ order:30,
-  equipBlock(st){ return hasName(st,"Serpentine Creature")||hasName(st,"Multi-Legged")?"Characters with Serpentine Creature or Multi-Legged can't ride a Scooter":""; },
+  // equipped to two Arms (both usable)
+  item: {twoArms:1},
+  equipBlock(st){ if(hasName(st,"Serpentine Creature")||hasName(st,"Multi-Legged")) return "Characters with Serpentine Creature or Multi-Legged can't ride a Scooter"; const c=computeFor(st), A=c.parts.filter(p=>/Arm/.test(p.n)&&c.hpOf(p.n)>0&&!st.bound[p.n]); return A.length<2?"A Kick Scooter needs two free Arms":""; },
   struck(T,o,A,p){ if(!OFFR.includes(p.type)&&p.type!=="SPELL") return; o.eq=false; o.dropped=true; itemEvent(T,o,"dropped"); return "Kick Scooter dropped"; }
 });
 REG("Gloves",{ immuneTest: tierImmune({Wool:COLD}) });
@@ -433,15 +443,24 @@ REG("Cape",{
 });
 REG("Fake Nails",{
   order:5,
-  equipBlock(st){ return itemsNamed(st,"Gloves").some(g=>!/Fingerless/.test(tierName(g)))?"Fake Nails can't be used with Gloves (except Fingerless)":""; },
+  // not with Gloves (except Fingerless) or Lower Arm Armor
+  equipBlock(st){ if(itemsNamed(st,"Gloves").some(g=>!/Fingerless/.test(tierName(g)))) return "Fake Nails can't be used with Gloves (except Fingerless)"; return !st.simpleCloth&&(st.clothes||[]).some(c=>c.eq!==false&&c.layer==="Armor"&&Object.keys(c.parts||{}).some(p=>/Lower Arm/.test(p)))?"Fake Nails can't be used with Lower Arm Armor":""; },
   // a Lewd Roll with their hands (no other body part picked) gives +5 to the opponent's Sensitivity Roll
   send(st,o,P){ const part=st.roll.part||""; if(P.type==="LEW"&&(!part||/Arm/.test(part))) P.sensBonus=(P.sensBonus|0)+5; }
 });
+// the three pieces; each can be aimed at (Attack or Grapple: Destroyed or Removed) and is listed in o.lost once gone
+const PASTY=[["Right Nipple","Chest",{SEN_N:10}],["Left Nipple","Chest",{SEN_N:10}],["Pussy/Clit","Genitalia",{SEN_P:10,SEN_CT:10}]];
 REG("Pasties",{
   order:5,
   // Nipples and Pussy / Clit stay Covered while worn (−10 Nipple / Clit Sensitivity is data); taken off or lost in battle,
   // those zones get +10 to Lewd Sensitivity Rolls for the rest of the battle
-  caps(st,o,C){ coverParts(C,["Chest","Genitalia"],"Pasties"); },
+  caps(st,o,C){ const lost=o.lost||[]; coverParts(C,["Chest","Genitalia"].filter(z=>!PASTY.some(([n,zz])=>zz===z&&lost.includes(n))),"Pasties"); },
+  // a lost piece takes its −10 away too
+  mods(st,o){ const lost=o.lost||[], L=[]; if(lost.some(n=>/Nipple/.test(n))) L.push(["SEN_N",10,"Pasties (Nipple Pasty gone)"]); if(lost.includes("Pussy/Clit")) L.push(["SEN_CT",10,"Pasties (Pussy/Clit Pasty gone)"]); return L; },
+  itemTargets(st,o){ const lost=o.lost||[]; return PASTY.filter(([n])=>!lost.includes(n)).map(([n])=>({id:"pasty:"+o.id+":"+n,label:n+" Pasty",pen:-20})); },
+  itemTargetHit(st,o,p){ const m=/^pasty:([^:]+):(.+)$/.exec((p.item||{}).id||""); if(!m||m[1]!==o.id) return; const n=m[2], pc=PASTY.find(x=>x[0]===n); if(!pc||(o.lost||[]).includes(n)) return n+" Pasty is already gone";
+    (o.lost=o.lost||[]).push(n); if(st.cur.inBattle) addEffect(st,{name:"Pasties lost ("+n+")",src:"Pasties",mods:pc[2],flags:{battleOnly:1},note:"Exposed: +10 to its Sensitivity Rolls until the end of the battle"});
+    return n+" Pasty "+(p.type==="GRA"?"removed":"destroyed")+": exposed, +10 to its Sensitivity Rolls for the rest of the battle"; },
   unequip(st,o){ if(!st.cur.inBattle) return; addEffect(st,{name:"Pasties lost",src:"Pasties",mods:{SEN_N:10,SEN_P:10,SEN_CT:10},flags:{battleOnly:1},note:"Until the end of the battle"}); return "Nipples, Pussy and Clit exposed: +10 to their Sensitivity Rolls for the rest of the battle"; },
   dropped(st,o){ return REGS.Pasties.unequip(st,o); }
 });
@@ -747,8 +766,10 @@ REG("Silicone Butt Plug",{
 });
 REG("Cufflink",{
   order:5,
-  // attached to a coat or jacket: that piece's Max Lower Arm CD is doubled (effMax)
-  itemUI: (st,o,i)=>{ const L=(st.clothes||[]).filter(c=>Object.keys(c.parts||{}).some(p=>/Lower Arm/.test(p))); return L.length?`<label class="inline">On ${sel(`items.${i}.cuffFor`,[["","—"]].concat(L.map(c=>[c.id,c.name])),o.cuffFor||"",'style="width:auto"')}</label>`:'<span class="muted">no clothing with Lower Arms</span>'; },
+  // can't be aimed at with Attacks (it can still be taken)
+  item: {noAim:1},
+  // attached to a coat or jacket (an Outerwear / Overwear piece with Lower Arms, one Cufflink per piece): that piece's Max Lower Arm CD is doubled (effMax)
+  itemUI: (st,o,i)=>{ const L=(st.clothes||[]).filter(c=>/Outerwear|Overwear/.test(c.layer||"")&&Object.keys(c.parts||{}).some(p=>/Lower Arm/.test(p))&&(!c.cuffed||c.cuffed===o.id)); return L.length?`<label class="inline">On ${sel(`items.${i}.cuffFor`,[["","—"]].concat(L.map(c=>[c.id,c.name])),o.cuffFor||"",'style="width:auto"')}</label>`:'<span class="muted">no clothing with Lower Arms</span>'; },
   sync(st,o){ (st.clothes||[]).forEach(c=>{ if(c.cuffed===o.id&&c.id!==o.cuffFor) delete c.cuffed; if(c.id===o.cuffFor) c.cuffed=o.id; }); },
   unequip(st,o){ (st.clothes||[]).forEach(c=>{ if(c.cuffed===o.id) delete c.cuffed; }); },
   dropped(st,o){ REGS.Cufflink.unequip(st,o); }

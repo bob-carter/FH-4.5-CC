@@ -79,7 +79,7 @@ function vsControls(){
   if(t){ const tC=computeFor(t); const parts=tC.parts.map(p=>[p.n,p.n+" ("+(p.pen||0)+")"+(t.bound[p.n]?" · bound":"")+(tC.hpOf(p.n)<=0?" · 0 HP":"")]);
     if(R.type==="GRA"&&hasHair(t)) parts.push(["Hair","Hair (grapple)"+(t.bound.Hair?" · bound":"")]);
     if(!parts.some(x=>x[0]===R.vsPart)) R.vsPart=parts.some(x=>x[0]==="Main Body")?"Main Body":(parts[0]||[""])[0];
-    h+=clothAimControls(t); if(R.type!=="VIO"&&!(R.vsAim==="cloth"&&canAimCloth())) h+=`<div><label>Their body part</label>${sel("roll.vsPart",parts,R.vsPart)}</div>`; }
+    h+=clothAimControls(t); if(R.type!=="VIO"&&!(R.vsAim==="cloth"&&canAimCloth())&&!(R.vsAim==="item"&&canAimItem(t))) h+=`<div><label>Their body part</label>${sel("roll.vsPart",parts,R.vsPart)}</div>`; }
   if(T.length&&(R.type==="LEW"||R.type==="VIO")) h+=`<div><label>Their zone</label>${sel("roll.vsZone",[["O","Oral"],["P","Pussy"],["A","Ass"],["CK","Cock"],["B","Breasts"],["N","Nipples"],["CT","Clit"],["NE","Non-Erotic"]],R.vsZone||"P")}</div>`;
   h+=`</div>`; if(t) h+=clothAimNote(t);
   { const tsN=curTraitSpell(); if(T.length&&tsN&&!tsN.key){ h+=`<div class="small" style="margin-top:4px">${esc(tsN.name)} lands on <b>${esc(T.map(t=>t===ST?"yourself":tabName(t)).join(", "))}</b> (no roll needed).</div>`; return h; } }
@@ -111,7 +111,7 @@ function elemTakenApply(p){ if(!p.imbue||!p.imbue.length||!REG_N) return; const 
   if(absorbed){ ST.cur.elemAbsorb=Math.min(100,(ST.cur.elemAbsorb|0)+absorbed); txt.push("absorbed +"+absorbed+" (stockpile +"+ST.cur.elemAbsorb+")"); }
   p.label=(p.label||"")+" ("+txt.join(", ")+")"; }
 function vsPenalty(){ const R=ST.roll; const T=rollTargets(); if(!T.length) return null; const sr=curSR(); if(sr&&sr.noPartPen) return 0; if(sr&&sr.fixedPen!=null) return sr.fixedPen;
-  const cp=clothAimPenalty(); if(cp!==null&&!multiTarget()) return cp; if(multiTarget()||R.type==="VIO") return 0; const tC=computeFor(T[0]); const part=sr&&sr.part||R.vsPart; const p=tC.parts.find(x=>x.n===part); let v=p?+(p.pen||0):0;
+  const cp=clothAimPenalty(); if(cp!==null&&!multiTarget()) return cp; { const ip=itemAimPenalty(); if(ip!==null) return ip; } if(multiTarget()||R.type==="VIO") return 0; const tC=computeFor(T[0]); const part=sr&&sr.part||R.vsPart; const p=tC.parts.find(x=>x.n===part); let v=p?+(p.pen||0):0;
   if(regRule(ST,"smallTarget")){   // rule smallTarget (Ankle Biter): their own rolls ignore the Leg penalty, Arms −5 / Head −10 more
     if(/Leg/.test(part)) v=0; else if(/Arm/.test(part)) v-=5; else if(part==="Head") v-=10; } return v; }
 // Damage Received (PDR/SDR, added) and flat Damage Negation (PDN/SDN, subtracted) on HP hits; additives go before any halving.
@@ -131,7 +131,7 @@ function sendIncoming(info){
   const R=ST.roll; const type=info.spell?"SPELL":info.key; if(!(OFFR.includes(type)||type==="SPELL")) return "";
   const T=rollTargets(); if(!T.length) return ""; const multi=multiTarget();
   let autoN=0, immune=[]; T.forEach(t=>{ const tC=computeFor(t); if(type==="CUR"&&regRule(t,"curseImmune")){ immune.push(tabName(t)); return; } if(type==="SPELL"&&(fxFlag(t,"immuneMagic")||regRule(t,"magicNull"))){ immune.push(tabName(t)); return; } if(["ATT","GRA","LEW","VIO"].includes(type)&&!info.ts&&!(info.imb&&info.imb.length)&&fxFlag(t,"immunePhys")){ immune.push(tabName(t)); return; }
-    const P=({id:uid(),fromId:TAB_ID(ST),from:tabName(ST),type,label:info.label+(multi?" ("+(rollMode()==="omni"?"Omni":"AOE")+")":""),total:info.total,top:info.top,dmg:info.dmg|0,using:R.part||"",part:info.sr&&info.sr.part?info.sr.part:multi?"Main Body":(R.vsPart||"Main Body"),multi,cloth:multi?null:clothPayload(t),zone:R.vsZone||"P",bstr:50+((C.stats.BPD|0)-(tC.stats.BPD|0)),fromEnemy:ST.id.type==="Enemy",done:[],tried:[],t:Date.now(),textSpell:info.ts||null,undodge:!!(info.counter||info.unavoid),parry:!!info.parry});
+    const P=({id:uid(),fromId:TAB_ID(ST),from:tabName(ST),type,label:info.label+(multi?" ("+(rollMode()==="omni"?"Omni":"AOE")+")":""),total:info.total,top:info.top,dmg:info.dmg|0,using:R.part||"",part:info.sr&&info.sr.part?info.sr.part:multi?"Main Body":(R.vsPart||"Main Body"),multi,cloth:multi?null:clothPayload(t),item:multi?null:itemPayload(t),zone:R.vsZone||"P",bstr:50+((C.stats.BPD|0)-(tC.stats.BPD|0)),fromEnemy:ST.id.type==="Enemy",done:[],tried:[],t:Date.now(),textSpell:info.ts||null,undodge:!!(info.counter||info.unavoid),parry:!!info.parry});
     if(info.pierce&&info.pierce.length){ P.pierce=info.pierce.slice(); P.noBar=1; P.bypass=[...new Set(info.bypass)]; }
     if(info.sr){ const S=info.sr; P.sr=S.name; if(S.def) P.def=S.def.slice(); if(S.defDice) P.defDice=S.defDice; if(S.zone) P.zone=S.zone; if(S.info) Object.assign(P,S.info()); }
     if(info.imb&&info.imb.length){ P.imbue=info.imb.slice(); info.imb.forEach(n=>{ if(IMBUE[n].send) Object.assign(P,IMBUE[n].send); }); if(info.imb.includes("Glacialis: Pure")) P.iceRoll=R.iceRoll||"EVA"; { const sp=info.spell, md=R.spMode||"Normal"; let dp=sp?sp.dmg:fl(C.stats.BPD*C.pdFactor); P.dmgPotBase=dp; if(sp&&/Rapid/.test(md)) dp=fl(dp/4); if(sp&&/Power/.test(md)) dp*=3; P.dmgPot=dp; }
@@ -181,7 +181,10 @@ const ENC_ACT={
     if(p.barFail){ delete p.barFail; if(p.type==="ATT"||p.type==="SPELL"){ p.dmg=(p.dmg|0)*2; } else if(p.type==="GRA"){ p.total=(p.total|0)*2; p.bstr=(p.bstr|0)*2; } else if(p.type==="LEW"){ p.ppX=(p.ppX||1)*2; } else if(p.type==="VIO"){ p.barPen=1; } else if(p.type==="CUR"){ p.total=(p.total|0)*2; } log("Mana Barrier shattered",{ATT:"damage ×2",SPELL:"damage ×2",GRA:"Grapple roll ×2",LEW:"Pleasure ×2",VIO:"Sensitivity penalties ×2",CUR:"Curse Strength ×2"}[p.type]||""); }
     if((OFFR.includes(p.type)||p.type==="SPELL")&&(ST.cur.charged||[]).length){ delete ST.cur.charged; log("Charge","lost: "+p.from+"'s "+p.label+" landed"); }   // a landed Offensive Roll ends held Charges
     const S=p.sr&&SR[p.sr]; if(S&&S.replace){ msg=S.land(p)||""; log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); return; }
+    if(p.item){ msg=itemAccept(p); log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); return; }
     if(p.cloth){ msg=clothAccept(p); if(p.ignoreDN&&!p.cloth.dress&&(p.dmg|0)>0){ const bp=C.parts.some(x=>x.n===p.cloth.part)?p.cloth.part:"Main Body"; ST.hp[bp]=Math.max(0,C.hpOf(bp)-(p.dmg|0)); msg+=" · Fulgur: "+bp+" −"+(p.dmg|0)+" HP as well"; } log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); return; }
+    // a Trait Spell sent as a roll whose landing its record handles (p.landBy → spellLand: Revive / Slow Heal against Undead)
+    { const LR=p.landBy&&REGS[p.landBy]; if(LR&&typeof LR.spellLand==="function"){ msg=regSafe(LR,"spellLand",()=>LR.spellLand(p,tabOf(p.fromId)))||""; log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); return; } }
     if(p.type==="ATT"&&p.textSpell){ msg=p.textSpell+" landed: apply its effect from the rule text"; }
     else if(p.type==="ATT"||p.type==="SPELL"){ const part=C.parts.some(x=>x.n===p.part)?p.part:(C.parts.find(x=>x.n==="Main Body")||C.parts[0]).n; let d=p.dmg|0; const A0=tabOf(p.fromId); if(p.imbue&&p.imbue.includes("Fulgur: Pure")&&charged(ST)&&A0&&regRule(A0,"staticCharge")) d*=3;
       if(regRule(ST,"adaptive")&&ST.cur.adaptPart===part&&d>0){ d=0; msg="Adaptive Immunity: "+part+" is immune · "; }

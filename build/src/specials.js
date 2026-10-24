@@ -5,8 +5,8 @@
 // def (the target's defence chain, [] = can't be defended), dmg(ctx {tier, sdF, top, raw, dice}) → damage, noDmg, trueDmg, land(p) → text
 // (runs on Accept with ST = the target), replace (skip the normal Accept effect), ui() → extra inputs, info() → data sent along.
 const PK_BASE=n=>(PK_TIERS.find(t=>t[0]===n)||PK_TIERS[0])[1];
-// an item held in the Mouth (Mouthful: wpart "Head (Mouthful)") also blocks voice actions
-const mouthItem=st=>(st.items||[]).some(o=>o.eq&&!o.dropped&&o.wpart==="Head (Mouthful)");
+// an item held in the Mouth (Mouthful: slot "Head (Mouthful)") also blocks voice actions
+const mouthItem=st=>(st.items||[]).some(o=>o.eq&&!o.dropped&&o.slot==="Head (Mouthful)");
 const voiceBlock=()=>fxFlag(ST,"telepathy")?"":fxFlag(ST,"silenced")?"Silenced":(ST.pen.Oral|0)>0?"Mouth is penetrated":mouthItem(ST)?"An item is held in their Mouth":animalBabble();
 const SR={};
 // Chi Block pressure points (Seal): body part → disabled action

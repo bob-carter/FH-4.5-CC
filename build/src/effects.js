@@ -40,6 +40,7 @@ function castFx(ts,cost){ const tier=tsTier(ts), def=FX_DEFS[ts.name], sus=isSus
   const T=fxTargets(ts), link=uid(), out=[]; let anySus=false;
   T.forEach(t=>{ const x={caster:ST,target:t,ts,apply:1,inputs:{roll:ST.roll.fxRoll,roll2:ST.roll.fxRoll2}};
     const f=def?def(tier,x):{note:entrySummary(ts.e)};
+    if(f&&f.skip){ out.push(tabName(t)+" ("+f.skip+")"); return; }   // the record sent it another way (a roll against Undead)
     const isSus=f.sustained!==false&&sus; if(isSus) anySus=true;
     (f.cancels||[]).forEach(n=>{ const o=fxNamed(t,n); if(o) fxEnd(t,o,ts.name); });
     const e=addEffect(t,Object.assign({name:ts.name,src:(t===ST?"":tabName(ST)+" · ")+tier+" "+tsType(ts)+(isSus?" · Sustained":"")},f,{sustained:undefined,cancels:undefined},isSus?{sus:{link,by:TAB_ID(ST),byName:tabName(ST),spell:ts.name,tier,cost}}:{}));
@@ -48,10 +49,22 @@ function castFx(ts,cost){ const tier=tsTier(ts), def=FX_DEFS[ts.name], sus=isSus
   if(anySus) (ST.cur.sustain=ST.cur.sustain||[]).push({link,name:ts.name,tier,cost,targets:T.map(TAB_ID)});
   if(ts.name==="Highlight") TABS.forEach(t=>{ ["Invisibility","Stealth"].forEach(n=>{ const o=fxNamed(t,n); if(o) fxEnd(t,o,"Highlight"); }); });
   return " · "+ts.name+" on "+out.join(", ")+(anySus?" (sustained: "+cost+" Mana at the start of each turn)":""); }
+// falling from the air (Flight undone, Vacuum Jump! disabled, Wings broken): Physical Direct Damage to every body part equal to 20% of
+// their Max Total HP (rounded up) and Knock Down, unless something else keeps them Airborne (an airborne effect, staysAirborne) or they
+// can land safely (rule safeLanding: Jump!, with no Leg / Snake Body Bound or at 0 HP). Returns the text, or "" when they don't fall
+function fallDown(t,src){ if(fxList(t).some(e=>e.flags&&e.flags.airborne)||REG_N&&regFirst("staysAirborne",t,src)) return "";
+  t.status=t.status.filter(s=>s.name!=="Airborne"); const c=computeFor(t);
+  if(regRule(t,"safeLanding")&&!c.parts.some(p=>/Leg|Snake/.test(p.n)&&(c.hpOf(p.n)<=0||t.bound[p.n]))) return src+": lands safely (Grounded)";
+  const d=Math.ceil(c.totalHPmax*0.2); c.parts.forEach(p=>{ t.hp[p.n]=Math.max(0,c.hpOf(p.n)-d); });
+  let kd=""; if(!immuneTo(t,"Knock Down")&&!t.status.some(s=>s.name==="Knock Down")){ t.status.push({name:"Knock Down",turns:STATUS["Knock Down"]&&STATUS["Knock Down"].turns!=null?STATUS["Knock Down"].turns:null}); statusHook(t,"Knock Down"); kd=", Knock Down"; }
+  return src+": falls, −"+d+" HP to every body part"+kd; }
 // end one sustained Spell (link) or all of a caster's (link null); starts the 2-turn cooldown
 function sustainCancel(st,link,why){ const L=(st.cur.sustain||[]).filter(s=>!link||s.link===link); if(!L.length) return "";
-  L.forEach(s=>{ TABS.forEach(t=>{ t.temps=fxList(t).filter(e=>!(e.sus&&e.sus.link===s.link)); }); (st.cur.fxCD=st.cur.fxCD||{})[s.name]=st.cur.turn+2; });
-  st.cur.sustain=(st.cur.sustain||[]).filter(s=>!L.includes(s)); const txt=L.map(s=>s.name).join(", ")+" cancelled"+(why?" ("+why+")":"");
+  const falls=[];
+  L.forEach(s=>{ TABS.forEach(t=>{ const gone=fxList(t).filter(e=>e.sus&&e.sus.link===s.link); t.temps=fxList(t).filter(e=>!(e.sus&&e.sus.link===s.link));
+    // forcibly undone while it kept them in the air (flags.fallOnLoss: Flight): they fall
+    gone.filter(e=>e.flags&&e.flags.fallOnLoss).forEach(e=>{ if(why!=="cancelled"&&why!=="battle ended"){ const f=fallDown(t,e.name); if(f) falls.push(tabName(t)+": "+f); } }); }); (st.cur.fxCD=st.cur.fxCD||{})[s.name]=st.cur.turn+2; });
+  st.cur.sustain=(st.cur.sustain||[]).filter(s=>!L.includes(s)); const txt=L.map(s=>s.name).join(", ")+" cancelled"+(why?" ("+why+")":"")+(falls.length?" · "+falls.join(" · "):"");
   if(st===ST) log("Sustained Spell cancelled",txt); else st.log.unshift({title:"Sustained Spell cancelled",body:txt,turn:st.cur.turn,t:Date.now()}); return txt; }
 const sustainBreak=(st,why)=>auto("sustainBreak")&&(st.cur.sustain||[]).length?sustainCancel(st,null,why):"";
 
@@ -62,6 +75,8 @@ function fxTurnStart(st,notes){ const sC=st===ST?C:computeFor(st);
   if(!auto("fxTicks")) return;
   for(const e of fxList(st)){
     if(e.tick&&e.tick.physEvery&&sC.hpOf("Main Body")>0){ e.tc=(e.tc|0)+1; if(e.tc%e.tick.physEvery===0){ const i=st.status.findIndex(x=>(STATUS[x.name]||{}).t==="Physical"); if(i>=0) notes.push(e.name+": "+st.status.splice(i,1)[0].name+" removed"); } }   // tick.physEvery: a Physical Status Effect removed every n turns
+    // tick.harm: the same percentage as damage instead (all: every body part), and that much PP gained (healing turned on the Undead)
+    if(e.tick&&e.tick.harm){ const h=e.tick.all?null:Math.ceil(sC.totalHPmax*e.tick.harm/100); let pp=0; if(e.tick.all) sC.parts.forEach(p=>{ const d=Math.ceil(sC.maxOf(p.n)*e.tick.harm/100); st.hp[p.n]=Math.max(0,sC.hpOf(p.n)-d); pp+=d; }); else { st.hp["Main Body"]=Math.max(0,sC.hpOf("Main Body")-h); pp=h; } st.cur.pp=Math.min(sC.ppMax,(st.cur.pp|0)+pp); notes.push(e.name+": −"+(e.tick.all?e.tick.harm+"% HP to every body part":h+" HP")+", +"+pp+" PP"); }
     if(e.tick&&e.tick.heal&&!fxFlag(st,"noHeal")&&sC.hpOf("Main Body")>0){ if(e.tick.all){ sC.parts.forEach(p=>{ const mx=sC.maxOf(p.n); st.hp[p.n]=Math.min(mx*ovX(e,st),sC.hpOf(p.n)+Math.ceil(mx*e.tick.heal/100)); }); notes.push(e.name+": +"+e.tick.heal+"% HP to every body part"); }
       else { const h=Math.ceil(sC.totalHPmax*e.tick.heal/100); st.hp["Main Body"]=Math.min(sC.maxOf("Main Body")*ovX(e,st),sC.hpOf("Main Body")+h); notes.push(e.name+": +"+h+" HP"); } }
     if(e.flags&&e.flags.autoRevive&&sC.hpOf("Main Body")<=0){ const full=regRule(tabOf(e.sus&&e.sus.by)||st,"fullRevive"); sC.parts.forEach(p=>{ if(sC.hpOf(p.n)<=0) st.hp[p.n]=full?sC.maxOf(p.n):1; }); removeEffect(st,e.id); notes.push("Auto-Revive: revived"); } } }

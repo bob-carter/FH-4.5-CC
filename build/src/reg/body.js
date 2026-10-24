@@ -382,6 +382,12 @@ REG("G-Spot Expert",{
   rules: {gSpot:1}
 });
 REG("Gemstone Host",{
+  order:20,
+  // a Devil's Blessing can be Attacked directly (−50); the hit lowers the gem's OD (an Incendium imbue doubles it, as for Items)
+  itemTargets(st,o){ const e=BYKEY[o.key]; if(gemForm(o,e)!=="Devil’s Blessing") return; const A=advOf(o,e), S=gemStats(o,e); return [{id:"gem:"+o.id,label:"Gemstone on the "+(A.part||"Chest")+" ("+(A.od??S.od)+"/"+S.od+" OD)",pen:-50}]; },
+  itemTargetHit(st,o,p){ if((p.item||{}).id!=="gem:"+o.id) return; const e=BYKEY[o.key], A=advOf(o,e), S=gemStats(o,e); if(p.type==="GRA") return "Grapple on the Gemstone: no effect";
+    const x=(p.imbue||[]).reduce((m,n)=>m*((IMBUE[n]&&IMBUE[n].itemX)||1),1), d=fl((p.dmg|0)*x), was=A.od??S.od; A.od=Math.max(0,was-d);
+    return "Gemstone −"+d+" OD"+(x!==1?" (×"+x+")":"")+" ("+A.od+"/"+S.od+")"+(A.od<=0?": its Mana, MR and damage bonus drop to 0":""); },
   advanced: {
   init(o,e){ o.adv.ep=0; o.adv.ups={}; o.adv.mrTo="gem"; o.adv.part="Chest"; },
   contrib(o,e,X){ const A=advOf(o,e), G=GEM[gemForm(o,e)], t=pptier(X.st.cur.pp), S=gemStats(o,e); if(A.od==null) A.od=S.od; if(A.lastLvl==null) A.lastLvl=S.lvl;
@@ -451,6 +457,8 @@ REG("Gut Smasher",{
 // missing leg doubles the AP for moving while Grounded and halves rolls made with a Leg; both legs disable them
 const grounded=st=>!st.status.some(s=>s.name==="Airborne");
 REG("Handicapped",{ order:30,
+  // missing both Arms: no holding or equipping Items
+  equipDeny(st,o){ if((o.tier|0)===1) return "Missing both Arms: they can't hold or equip Items"; },
   block(st,o){ const t=st.roll.type||"", k=o.tier|0;
     if(k===1&&(OFFR.includes(t)||t.startsWith("SPELL:")||t.startsWith("TSPELL:"))) return ["Missing both Arms","No Offensive Rolls or Spells"];
     if(k===3&&/Leg/.test(st.roll.part||"")) return ["Missing both Legs","Rolls with Legs are disabled"]; },
@@ -1094,6 +1102,13 @@ REG("White Projectile",{
 const wingsUp=st=>{ const o=recOf(st,"Wondrous Wings"); return !!o&&!grounded(st)&&!(o.c||{})["Wings broken (−20 EVA)"]&&!(st.hp&&st.hp.Wings<=0); };
 const wingEva=p=>{ const m=ST.cur.wingEva=ST.cur.wingEva||{}; m[p.fromId]=ST.cur.turn; };
 REG("Wondrous Wings",{ order:30,
+  // Restraints don't disable Evasion or movement while the Wings work
+  rules: {restraintFree:st=>wingsUp(st),freeMove:1},
+  // still up while the Wings work (another way out of a fall)
+  staysAirborne(st,o,src){ return src!=="Wondrous Wings"&&wingsUp(st); },
+  // a single damaging hit breaks the Wings (−20 Evasion for the battle); Bound (Grapple / Restraint) disables them; either while Airborne: a fall
+  damaged(st,o,r,p,part){ if(part!=="Wings"||!(r.d>0)) return r; (o.c=o.c||{})["Wings broken (−20 EVA)"]=true; r.txt=(r.txt||"")+"Wings broken (−20 Evasion for the battle) · "; if(!grounded(st)){ const f=fallDown(st,"Wondrous Wings"); if(f) r.txt+=f+" · "; } return r; },
+  sync(st,o){ if(st.bound.Wings&&!grounded(st)&&!st.cur.wingFell){ st.cur.wingFell=1; const f=fallDown(st,"Wondrous Wings"); if(f) st.log.unshift({title:"Wondrous Wings",body:"Wings Bound: "+f,turn:st.cur.turn,t:Date.now()}); } if(!st.bound.Wings) delete st.cur.wingFell; },
   boostRules: {secondEvasion:1},
   immuneTest(st,o,n,b){ return wingsUp(st)&&["Knock Down","Shinobi No Jutsu","Rune Trap","Sticky Goop","Devious Trap","Earthquake"].includes(b); },
   trapImmune(st){ return wingsUp(st); },

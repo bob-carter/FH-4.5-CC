@@ -129,6 +129,10 @@ function saveAll(o){ try{ localStorage.setItem(SAVEKEY,JSON.stringify(o)); }catc
 function persist(){ const all=loadAll(); if(TABS.length){ all.tabs=TABS; all.active=Math.max(0,TABS.indexOf(ST)); all.enc=ENC; all.layout=LAYOUT; } all.current=ST; all.auto=AUTO; saveAll(all); }
 function migrate(s){ (s.items||[]).forEach(o=>normMods(o)); (s.clothes||[]).forEach(c=>normMods(c)); const d=newState(); for(const k in d){ if(s[k]===undefined) s[k]=d[k]; else if(d[k]&&typeof d[k]==="object"&&!Array.isArray(d[k])){ for(const kk in d[k]) if(s[k][kk]===undefined) s[k][kk]=d[k][kk]; } } if(!s.uid) s.uid=uid(); if(!Array.isArray(s.incoming)) s.incoming=[]; return s; }
 
+// a part held only by Restraint Pacification Equipment (no Grapple on it) doesn't count as Bound for Evasion or movement while
+// restraintFree is on (an effect flag: Flight, Levitation; or a rule, possibly a function of st: Wondrous Wings)
+function restraintFree(st){ if(typeof fxFlag==="function"&&fxFlag(st,"restraintFree")) return true; const r=typeof regRule==="function"?regRule(st,"restraintFree"):undefined; return typeof r==="function"?!!r(st):!!r; }
+function boundFree(st,part){ return !!st.bound[part]&&!((st.boundStr||{})[part]>0)&&(st.peApplied||[]).some(r=>r.part===part&&!r.dis&&BYKEY[r.key]&&BYKEY[r.key].s==="Restraints")&&restraintFree(st); }
 // ======================= OWNERSHIP HELPERS =======================
 function ownedEntries(st){
   const out=[];
@@ -493,10 +497,10 @@ function computeDice(st,C,F,S){
   if(F.evaDice){ D.EVA=F.evaDice; why.leg="Legless: Evasion d10"; }
   if(condOn("Rooted","Entrenched")){ D.EVA=10; why.root="Rooted: Evasion d10"; }
   // binding → evasion dice
-  const iceB=re=>C.parts.filter(p=>re.test(p.n)&&st.bound[p.n]&&((st.boundBy||{})[p.n]||{}).ice).length;   // Glacialis Ice keeps Evasion
+  const iceB=re=>C.parts.filter(p=>re.test(p.n)&&st.bound[p.n]&&(((st.boundBy||{})[p.n]||{}).ice||boundFree(st,p.n))).length;   // Glacialis Ice keeps Evasion; so do Restraints for boundFree
   const aB=C.armsBound-iceB(/Arm/), lB=C.legsBound-iceB(/Leg/), legsN=C.parts.filter(p=>/Leg/.test(p.n)).length, armsN=C.parts.filter(p=>/Arm/.test(p.n)).length;
   let bf=1, blab="";
-  if(st.bound["Head"]||st.bound["Snake Body"]) { bf=0; blab=st.bound["Head"]?"Head bound":"Snake Body bound"; }
+  if(st.bound["Head"]&&!boundFree(st,"Head")||st.bound["Snake Body"]&&!boundFree(st,"Snake Body")) { bf=0; blab=st.bound["Head"]?"Head bound":"Snake Body bound"; }
   else if(regRule(st,"multiLegged")&&lB>0){ bf=0; blab="Multi-Legged: a leg is bound"; }
   else if(aB||lB){
     const bothL=legsN>0&&lB>=2, oneL=lB===1, bothA=armsN>0&&aB>=2, oneA=aB===1;

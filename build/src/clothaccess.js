@@ -23,8 +23,11 @@ function clothPartLabel(st,p){ if(st.simpleCloth) return p+" · "+simpleTop(st,p
 // ---- attacker controls (single target): aim at the body or at the clothing on a body part
 function canAimCloth(){ const t=ST.roll.type; return t==="ATT"||t.startsWith("SPELL:")||(t==="LEW"&&regRule(ST,"lewdAimsCloth")); }
 function clothAimControls(t){
-  const R=ST.roll; if(!canAimCloth()) return "";
-  let h=`<div><label>Aim at</label>${sel("roll.vsAim",[["body","Their body"],["cloth",R.type==="LEW"?"Their clothing (Dress Malfunction)":"Their clothing"]],R.vsAim||"body")}</div>`;
+  const R=ST.roll; const ci=canAimCloth(), ii=canAimItem(t); if(!ci&&!ii) return "";
+  const opts=[["body","Their body"]].concat(ci?[["cloth",R.type==="LEW"?"Their clothing (Dress Malfunction)":"Their clothing"]]:[],ii?[["item","An item they carry"]]:[]);
+  if(!opts.some(o=>o[0]===R.vsAim)) R.vsAim="body";
+  let h=`<div><label>Aim at</label>${sel("roll.vsAim",opts,R.vsAim||"body")}</div>`;
+  if(R.vsAim==="item") return h+itemAimControls(t);
   if(R.vsAim!=="cloth") return h;
   const parts=clothTargetParts(t); if(!parts.includes(R.vsClothPart)) R.vsClothPart=parts[0]||"";
   h+=`<div style="flex:2"><label>Clothing on body part</label>${parts.length?sel("roll.vsClothPart",parts.map(p=>[p,clothPartLabel(t,p)]),R.vsClothPart):'<input disabled value="Nothing is covered">'}</div>`;
@@ -56,3 +59,28 @@ function fauxPas(n){ const A=HIT_FROM&&tabOf(HIT_FROM.fromId); if(!A||!n||!regRu
 const CLOTHAIM_ACT={
   fixDisplaced(el){ const c=ST.clothes[+el.dataset.i]; if(!c) return; c.displaced=false; for(const p in c.parts) delete c.parts[p].disp; if(ST.cur.ap>0) ST.cur.ap--; log("Clothing fixed",c.name+" put back in place · −1 AP"); commit(); }
 };
+
+// ---- items as targets (Base Mechanics p.41): any item in their possession can be Attacked at −20 (records add other targets and penalties:
+// itemTargets, Gemstone Host −50); the holder defends with their usual Evasion; a Dropped item is hit without a roll. Damage lowers its OD
+// (an imbue's itemX multiplies it: Incendium ×2); at 0 OD it is Destroyed (unequipped, unusable until repaired). The item's own record
+// can react (itemHit: Hardening Glue bursts, a Grapple takes off one Pasty)
+const ITEM_AIM_PEN=-20;
+// item.noAim (a value or a function (st, o)): it can't be aimed at (Cufflink; Eyewear under an Enclosed Helmet; loaded Special Ammo)
+const itemNoAim=(st,o)=>{ const n=itemRec(BYKEY[o.key]).noAim; return typeof n==="function"?!!n(st,o):!!n; };
+function itemAimList(t){ const L=(t.items||[]).filter(o=>BYKEY[o.key]&&!o.hidden&&!o.stored&&!itemNoAim(t,o)).map(o=>{ const ip=itemProps(BYKEY[o.key],o), od=o.od??ip.od; return {id:o.id,label:itemName(o)+(od!=null?" ("+od+"/"+ip.od+" OD)":"")+(o.dropped?" · dropped":"")+(o.broken?" · destroyed":""),pen:o.dropped?0:ITEM_AIM_PEN,dropped:!!o.dropped}; });
+  return REG_N?L.concat(...regFire("itemTargets",t).filter(Array.isArray)):L; }
+function canAimItem(t){ const k=ST.roll.type||""; return !!t&&(k==="ATT"||k==="GRA"||k.startsWith("SPELL:"))&&itemAimList(t).length>0; }
+function itemAimControls(t){ const R=ST.roll, L=itemAimList(t); if(!L.some(x=>x.id===R.vsItem)) R.vsItem=(L[0]||{}).id||"";
+  const x=L.find(y=>y.id===R.vsItem); return `<div style="flex:2"><label>Item</label>${sel("roll.vsItem",L.map(y=>[y.id,y.label+" · "+y.pen]),R.vsItem)}</div>${x&&x.dropped?'<div class="tiny muted" style="flex-basis:100%">Dropped: hit without a roll.</div>':""}`; }
+function itemAimPenalty(){ const R=ST.roll, T=rollTargets(); if(R.vsAim!=="item"||T.length!==1||!canAimItem(T[0])) return null; const x=itemAimList(T[0]).find(y=>y.id===R.vsItem); return x?x.pen:null; }
+function itemPayload(t){ const R=ST.roll; if(R.vsAim!=="item"||!canAimItem(t)) return null; const x=itemAimList(t).find(y=>y.id===R.vsItem); return x?{id:x.id,name:x.label.replace(/ \(.*$/,""),dropped:x.dropped}:null; }
+// the defender accepts a roll aimed at one of their items
+function itemAccept(p){ const k=p.item, A=tabOf(p.fromId);
+  { const t=REG_N&&regFirst("itemTargetHit",ST,p,A); if(t) return t; }
+  const o=ST.items.find(x=>x.id===k.id); if(!o) return k.name+" is no longer there"; const e=BYKEY[o.key], R=REGS[e.n], ip=itemProps(e,o);
+  const own=R&&typeof R.itemHit==="function"?regSafe(R,"itemHit",()=>R.itemHit(ST,o,A,p)):""; if(own&&own.done) return own.txt;
+  if(p.type==="GRA") return (own&&own.txt)||"Grapple on "+itemName(o)+": no effect";
+  const x=(p.imbue||[]).reduce((m,n)=>m*((IMBUE[n]&&IMBUE[n].itemX)||1),1), d=fl((p.dmg|0)*x); if(ip.od==null) return itemName(o)+" has no OD"+(own&&own.txt?" · "+own.txt:"");
+  const was=o.od??ip.od; o.od=Math.max(0,was-d); let t=itemName(o)+" −"+d+" OD"+(x!==1?" (×"+x+")":"")+" ("+o.od+"/"+ip.od+")";
+  if(o.od<=0&&!o.broken){ o.broken=1; if(o.eq){ o.eq=false; itemEvent(ST,o,"unequip"); } t+=" · Destroyed (unusable until repaired)"; }
+  return t+(own&&own.txt?" · "+own.txt:""); }

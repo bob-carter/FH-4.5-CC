@@ -245,7 +245,14 @@ REG("How Dare You",{
   special: {roll:"ATT",part:"Head",ok:()=>{ const t=tabOf(ST.roll.vs); return t&&!(ST.cur.lewdBy||{})[TAB_ID(t)]?tabName(t)+" hasn't targeted them with Lewd or Violate this turn":""; },land:()=>{ ST.cur.sp=0; return "SP → 0"; }}
 });
 REG("Jump!",{
-  ability: {cost:{AP:1},ok:()=>C.parts.filter(p=>/Leg|Snake/.test(p.n)).some(p=>C.hpOf(p.n)<=0||ST.bound[p.n])?"A Leg is Bound or at 0 HP":"",use:()=>{ const old=groupOf(ST); placeIn(ST,"new"); const g=groupOf(ST); if(old&&g&&old!==g) ENC.rel[relKey(g.id,old.id)]="Distant"; return "Jumped to Distant"; }}
+  order:20,
+  // can always land safely while no Leg / Snake Body is Bound or at 0 HP (fallDown)
+  rules: {safeLanding:1},
+  // Near an Airborne character this turn: back to Far at the start of the next one, unless they can stay Airborne
+  turnStart(st,o,notes){ const j=st.cur.jumpNear; if(!j) return; delete st.cur.jumpNear; if(!grounded(st)||fxFlag(st,"airborne")) return; const old=groupOf(st); placeIn(st,"new"); const g=groupOf(st); if(old&&g&&old!==g) ENC.rel[relKey(g.id,old.id)]="Far"; notes.push("Jump!: back down, Far from "+(tabOf(j)?tabName(tabOf(j)):"them")); },
+  ability: {cost:{AP:1},ok:()=>C.parts.filter(p=>/Leg|Snake/.test(p.n)).some(p=>C.hpOf(p.n)<=0||ST.bound[p.n])?"A Leg is Bound or at 0 HP":"",
+    ui:()=>{ const A=TABS.filter(t=>t!==ST&&(!grounded(t)||fxFlag(t,"airborne"))); return A.length?sel("",[["","to Distant"]].concat(A.map(t=>[TAB_ID(t),"Near "+tabName(t)+" (Airborne)"])),"",'class="abil-in" data-in="t" style="width:auto"'):""; },
+    use:i=>{ const t=i.t&&tabOf(i.t); if(t&&groupOf(t)){ placeIn(ST,groupOf(t).id); ST.cur.jumpNear=TAB_ID(t); return "Jumped Near "+tabName(t)+" (back to Far next turn unless they stay Airborne)"; } const old=groupOf(ST); placeIn(ST,"new"); const g=groupOf(ST); if(old&&g&&old!==g) ENC.rel[relKey(g.id,old.id)]="Distant"; return "Jumped to Distant"; }}
 });
 REG("Leave No Witnesses",{
   order:20,
@@ -530,6 +537,9 @@ REG("Vacuum Blast",{ order:30,
   rules: {anyRange:1}
 });
 REG("Vacuum Jump!",{
+  order:20,
+  // disabled while Airborne (a Leg Bound or at 0 HP): the effect ends and they fall
+  sync(st){ const e=fxNamed(st,"Airborne (Vacuum Jump!)"); if(!e) return; const c=computeFor(st); if(!c.parts.some(p=>/Leg/.test(p.n)&&(c.hpOf(p.n)<=0||st.bound[p.n]))) return; removeEffect(st,e.id); const f=fallDown(st,"Vacuum Jump!"); st.log.unshift({title:"Vacuum Jump!",body:"Disabled (a Leg is Bound or at 0 HP)"+(f?": "+f:""),turn:st.cur.turn,t:Date.now()}); },
   ability: {cost:{AP:1},toggle:()=>!!fxNamed(ST,"Airborne (Vacuum Jump!)"),use:()=>{ const o=fxNamed(ST,"Airborne (Vacuum Jump!)"); if(o){ removeEffect(ST,o.id); return "Landed"; }
     addEffect(ST,{name:"Airborne (Vacuum Jump!)",src:"Vacuum Jump!",upkeepAP:1,flags:{airborne:1},immune:["Knock Down","Rune Trap","Gooey Trap","Devious Trap","Earthquake"],note:"Immune to Knock Down, traps, Rune Trap, Gooey Trap and Earthquake; 1 AP per turn; ends if a Leg is Bound or at 0 HP"}); return "Airborne"; }}
 });

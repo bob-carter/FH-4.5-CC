@@ -24,7 +24,7 @@ function afterBind(path,val){
   if(path.startsWith("hpMax.")){ const p=path.slice(6); if(ST.hp[p]!==undefined&&ST.hp[p]>val) ST.hp[p]=val; }
   if(path==="lvl.level"&&val<1) ST.lvl.level=1;
   if(path==="roll.vs"&&ST.roll.counter&&val!==ST.roll.counter.vs) ST.roll.counter=null;
-  { const m=path.match(/^items\.(\d+)\.eq$/); if(m&&val){ const o=ST.items[+m[1]], R=o&&REGS[(BYKEY[o.key]||{}).n]; const why=R&&typeof R.equipBlock==="function"?regSafe(R,"equipBlock",()=>R.equipBlock(ST,o)):""; if(why){ o.eq=false; note(why); return; } } }
+  { const m=path.match(/^items\.(\d+)\.eq$/); if(m&&val){ const o=ST.items[+m[1]], R=o&&REGS[(BYKEY[o.key]||{}).n]; const why=(R&&typeof R.equipBlock==="function"?regSafe(R,"equipBlock",()=>R.equipBlock(ST,o)):"")||(REG_N&&o?regFirst("equipDeny",ST,o):""); if(why){ o.eq=false; note(why); return; } if(o&&itemRec(BYKEY[o.key]).twoArms) o.slot="Both Arms"; } }   // equipDeny: the character can't equip it (Handicapped); twoArms: held in both Arms
   { const m=path.match(/^items\.(\d+)\.eq$/); if(m) itemEvent(ST,ST.items[+m[1]],val?"equip":"unequip"); }
   { const m=path.match(/^(items|clothes)\.(\d+)\.eq$/); if(m&&auto("equipAP")&&ST.cur.inBattle){ const cl=m[1]==="clothes"; let c=cl?2:1;
       if(!cl&&val){ const it=ST.items[+m[2]]; it.eqTurn=ST.cur.turn; if(regRule(ST,"hiddenStash")&&BYKEY[it.key]&&itemProps(BYKEY[it.key],it).w<=1) it.wasHidden=1; }

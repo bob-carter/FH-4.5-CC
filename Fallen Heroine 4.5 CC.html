@@ -525,6 +525,10 @@ function saveAll(o){ try{ localStorage.setItem(SAVEKEY,JSON.stringify(o)); }catc
 function persist(){ const all=loadAll(); if(TABS.length){ all.tabs=TABS; all.active=Math.max(0,TABS.indexOf(ST)); all.enc=ENC; all.layout=LAYOUT; } all.current=ST; all.auto=AUTO; saveAll(all); }
 function migrate(s){ (s.items||[]).forEach(o=>normMods(o)); (s.clothes||[]).forEach(c=>normMods(c)); const d=newState(); for(const k in d){ if(s[k]===undefined) s[k]=d[k]; else if(d[k]&&typeof d[k]==="object"&&!Array.isArray(d[k])){ for(const kk in d[k]) if(s[k][kk]===undefined) s[k][kk]=d[k][kk]; } } if(!s.uid) s.uid=uid(); if(!Array.isArray(s.incoming)) s.incoming=[]; return s; }
 
+// a part held only by Restraint Pacification Equipment (no Grapple on it) doesn't count as Bound for Evasion or movement while
+// restraintFree is on (an effect flag: Flight, Levitation; or a rule, possibly a function of st: Wondrous Wings)
+function restraintFree(st){ if(typeof fxFlag==="function"&&fxFlag(st,"restraintFree")) return true; const r=typeof regRule==="function"?regRule(st,"restraintFree"):undefined; return typeof r==="function"?!!r(st):!!r; }
+function boundFree(st,part){ return !!st.bound[part]&&!((st.boundStr||{})[part]>0)&&(st.peApplied||[]).some(r=>r.part===part&&!r.dis&&BYKEY[r.key]&&BYKEY[r.key].s==="Restraints")&&restraintFree(st); }
 // ======================= OWNERSHIP HELPERS =======================
 function ownedEntries(st){
   const out=[];
@@ -889,10 +893,10 @@ function computeDice(st,C,F,S){
   if(F.evaDice){ D.EVA=F.evaDice; why.leg="Legless: Evasion d10"; }
   if(condOn("Rooted","Entrenched")){ D.EVA=10; why.root="Rooted: Evasion d10"; }
   // binding → evasion dice
-  const iceB=re=>C.parts.filter(p=>re.test(p.n)&&st.bound[p.n]&&((st.boundBy||{})[p.n]||{}).ice).length;   // Glacialis Ice keeps Evasion
+  const iceB=re=>C.parts.filter(p=>re.test(p.n)&&st.bound[p.n]&&(((st.boundBy||{})[p.n]||{}).ice||boundFree(st,p.n))).length;   // Glacialis Ice keeps Evasion; so do Restraints for boundFree
   const aB=C.armsBound-iceB(/Arm/), lB=C.legsBound-iceB(/Leg/), legsN=C.parts.filter(p=>/Leg/.test(p.n)).length, armsN=C.parts.filter(p=>/Arm/.test(p.n)).length;
   let bf=1, blab="";
-  if(st.bound["Head"]||st.bound["Snake Body"]) { bf=0; blab=st.bound["Head"]?"Head bound":"Snake Body bound"; }
+  if(st.bound["Head"]&&!boundFree(st,"Head")||st.bound["Snake Body"]&&!boundFree(st,"Snake Body")) { bf=0; blab=st.bound["Head"]?"Head bound":"Snake Body bound"; }
   else if(regRule(st,"multiLegged")&&lB>0){ bf=0; blab="Multi-Legged: a leg is bound"; }
   else if(aB||lB){
     const bothL=legsN>0&&lB>=2, oneL=lB===1, bothA=armsN>0&&aB>=2, oneA=aB===1;
@@ -1648,12 +1652,14 @@ function renderS7(){
   h+=`</div>`;
   // items list
   h+=`<div class="card" style="margin-top:12px"><h4>Items <span class="r small muted">${ST.items.length} item(s)</span></h4>`;
+  // an item held in both Arms (item.twoArms: Kick Scooter) has just that one choice
+  const heldPartsFor=o=>itemRec(BYKEY[o.key]).twoArms?["Both Arms"]:heldParts;
   const heldParts=C.parts.filter(p=>/Arm|Tail|Tentacle|Tongue/.test(p.n)).map(p=>p.n).sort((a,b)=>(/Right Arm/.test(b)?1:0)-(/Right Arm/.test(a)?1:0)).concat(regRule(ST,"legWeapons")?C.parts.filter(p=>/Leg/.test(p.n)).map(p=>p.n):[]).concat(regRule(ST,"mouthWeapon")&&!C.flags.mouthShut&&C.parts.some(p=>p.n==="Head")?["Head (Mouthful)"]:[]);
   h+=ST.items.length?`<div class="grid g2">${ST.items.map((o,i)=>{ const e=BYKEY[o.key]; if(!e) return ""; normMods(o); const ip=itemProps(e,o);
     return `<div class="card ${o.dropped?"muted":""}"><div class="flex"><b>${esc(e.n)}</b>${implChip(e)}<span class="tiny muted">${esc(e.g)}${e.s?" · "+esc(e.s):""}</span><button class="sm danger" data-a="rmEntry" data-k="items" data-i="${i}" style="margin-left:auto">Remove</button></div>
      ${e.meta?`<div class="tiny muted">${esc(e.meta)}</div>`:""}
      <div class="row" style="margin-top:6px"><div style="flex:2"><label>Label / notes</label>${txt(`items.${i}.label`,o.label,'placeholder="e.g. Longsword"')}</div><div><label>Qty</label>${num(`items.${i}.qty`,o.qty||1,"s","min=1")}</div><div><label>Weight</label><input class="n s" value="${ip.w*(o.qty||1)}" disabled></div>${ip.od?`<div><label>OD</label>${num(`items.${i}.od`,o.od??ip.od,"s")} / ${ip.od}</div>`:""}</div>
-     <div class="flex small" style="margin-top:6px">${o.dropped?`<span class="warnline">Dropped</span><button class="sm" data-a="pickUp" data-i="${i}">Pick up</button>`:chk(`items.${i}.eq`,o.eq,"Equipped")+(hasHenshin(ST)?chk(`items.${i}.formOnly`,o.formOnly,"only in this state"):"")+(o.eq&&ip.held?sel(`items.${i}.slot`,heldParts,o.slot||heldParts[0],'style="width:auto"'):o.eq&&ip.ins?sel(`items.${i}.slot`,["Pussy","Ass","Oral"],o.slot||"Pussy",'style="width:auto"'):"")}${itemRec(e).mode?sonControls(i,o):""}<span class="tiny muted">${ip.held?"Held":ip.ins?"Insertable":"Wearable"}${ip.dn?" · DN d"+ip.dn:""}</span>${chk(`items.${i}.noCost`,o.noCost,"no point cost")}${itemUseBtn(o,i)}${handChk("items",i,o,e)}</div>${itemUIHTML(o,i)}
+     <div class="flex small" style="margin-top:6px">${o.dropped?`<span class="warnline">Dropped</span><button class="sm" data-a="pickUp" data-i="${i}">Pick up</button>`:chk(`items.${i}.eq`,o.eq,"Equipped")+(hasHenshin(ST)?chk(`items.${i}.formOnly`,o.formOnly,"only in this state"):"")+(o.eq&&ip.held?sel(`items.${i}.slot`,heldPartsFor(o),o.slot||heldPartsFor(o)[0],'style="width:auto"'):o.eq&&ip.ins?sel(`items.${i}.slot`,["Pussy","Ass","Oral"],o.slot||"Pussy",'style="width:auto"'):"")}${itemRec(e).mode?sonControls(i,o):""}<span class="tiny muted">${ip.held?"Held":ip.ins?"Insertable":"Wearable"}${ip.dn?" · DN d"+ip.dn:""}</span>${chk(`items.${i}.noCost`,o.noCost,"no point cost")}${itemUseBtn(o,i)}${handChk("items",i,o,e)}</div>${itemUIHTML(o,i)}
      ${entryControls("items",i,o,e)}
      <div style="margin-top:6px">${entryModChips(e,o)}</div><div class="small" style="margin-top:4px">${esc(entrySummary(e))}</div>
      <details class="more"><summary>Full rule text ▾</summary><div class="entry-text">${esc(((e.d?e.d+"\n\n":"")+(e.x||"")).trim())}</div>${e.note?`<div class="note">${esc(e.note)}</div>`:""}</details>
@@ -1714,8 +1720,11 @@ function clothPartLabel(st,p){ if(st.simpleCloth) return p+" · "+simpleTop(st,p
 // ---- attacker controls (single target): aim at the body or at the clothing on a body part
 function canAimCloth(){ const t=ST.roll.type; return t==="ATT"||t.startsWith("SPELL:")||(t==="LEW"&&regRule(ST,"lewdAimsCloth")); }
 function clothAimControls(t){
-  const R=ST.roll; if(!canAimCloth()) return "";
-  let h=`<div><label>Aim at</label>${sel("roll.vsAim",[["body","Their body"],["cloth",R.type==="LEW"?"Their clothing (Dress Malfunction)":"Their clothing"]],R.vsAim||"body")}</div>`;
+  const R=ST.roll; const ci=canAimCloth(), ii=canAimItem(t); if(!ci&&!ii) return "";
+  const opts=[["body","Their body"]].concat(ci?[["cloth",R.type==="LEW"?"Their clothing (Dress Malfunction)":"Their clothing"]]:[],ii?[["item","An item they carry"]]:[]);
+  if(!opts.some(o=>o[0]===R.vsAim)) R.vsAim="body";
+  let h=`<div><label>Aim at</label>${sel("roll.vsAim",opts,R.vsAim||"body")}</div>`;
+  if(R.vsAim==="item") return h+itemAimControls(t);
   if(R.vsAim!=="cloth") return h;
   const parts=clothTargetParts(t); if(!parts.includes(R.vsClothPart)) R.vsClothPart=parts[0]||"";
   h+=`<div style="flex:2"><label>Clothing on body part</label>${parts.length?sel("roll.vsClothPart",parts.map(p=>[p,clothPartLabel(t,p)]),R.vsClothPart):'<input disabled value="Nothing is covered">'}</div>`;
@@ -1747,6 +1756,31 @@ function fauxPas(n){ const A=HIT_FROM&&tabOf(HIT_FROM.fromId); if(!A||!n||!regRu
 const CLOTHAIM_ACT={
   fixDisplaced(el){ const c=ST.clothes[+el.dataset.i]; if(!c) return; c.displaced=false; for(const p in c.parts) delete c.parts[p].disp; if(ST.cur.ap>0) ST.cur.ap--; log("Clothing fixed",c.name+" put back in place · −1 AP"); commit(); }
 };
+
+// ---- items as targets (Base Mechanics p.41): any item in their possession can be Attacked at −20 (records add other targets and penalties:
+// itemTargets, Gemstone Host −50); the holder defends with their usual Evasion; a Dropped item is hit without a roll. Damage lowers its OD
+// (an imbue's itemX multiplies it: Incendium ×2); at 0 OD it is Destroyed (unequipped, unusable until repaired). The item's own record
+// can react (itemHit: Hardening Glue bursts, a Grapple takes off one Pasty)
+const ITEM_AIM_PEN=-20;
+// item.noAim (a value or a function (st, o)): it can't be aimed at (Cufflink; Eyewear under an Enclosed Helmet; loaded Special Ammo)
+const itemNoAim=(st,o)=>{ const n=itemRec(BYKEY[o.key]).noAim; return typeof n==="function"?!!n(st,o):!!n; };
+function itemAimList(t){ const L=(t.items||[]).filter(o=>BYKEY[o.key]&&!o.hidden&&!o.stored&&!itemNoAim(t,o)).map(o=>{ const ip=itemProps(BYKEY[o.key],o), od=o.od??ip.od; return {id:o.id,label:itemName(o)+(od!=null?" ("+od+"/"+ip.od+" OD)":"")+(o.dropped?" · dropped":"")+(o.broken?" · destroyed":""),pen:o.dropped?0:ITEM_AIM_PEN,dropped:!!o.dropped}; });
+  return REG_N?L.concat(...regFire("itemTargets",t).filter(Array.isArray)):L; }
+function canAimItem(t){ const k=ST.roll.type||""; return !!t&&(k==="ATT"||k==="GRA"||k.startsWith("SPELL:"))&&itemAimList(t).length>0; }
+function itemAimControls(t){ const R=ST.roll, L=itemAimList(t); if(!L.some(x=>x.id===R.vsItem)) R.vsItem=(L[0]||{}).id||"";
+  const x=L.find(y=>y.id===R.vsItem); return `<div style="flex:2"><label>Item</label>${sel("roll.vsItem",L.map(y=>[y.id,y.label+" · "+y.pen]),R.vsItem)}</div>${x&&x.dropped?'<div class="tiny muted" style="flex-basis:100%">Dropped: hit without a roll.</div>':""}`; }
+function itemAimPenalty(){ const R=ST.roll, T=rollTargets(); if(R.vsAim!=="item"||T.length!==1||!canAimItem(T[0])) return null; const x=itemAimList(T[0]).find(y=>y.id===R.vsItem); return x?x.pen:null; }
+function itemPayload(t){ const R=ST.roll; if(R.vsAim!=="item"||!canAimItem(t)) return null; const x=itemAimList(t).find(y=>y.id===R.vsItem); return x?{id:x.id,name:x.label.replace(/ \(.*$/,""),dropped:x.dropped}:null; }
+// the defender accepts a roll aimed at one of their items
+function itemAccept(p){ const k=p.item, A=tabOf(p.fromId);
+  { const t=REG_N&&regFirst("itemTargetHit",ST,p,A); if(t) return t; }
+  const o=ST.items.find(x=>x.id===k.id); if(!o) return k.name+" is no longer there"; const e=BYKEY[o.key], R=REGS[e.n], ip=itemProps(e,o);
+  const own=R&&typeof R.itemHit==="function"?regSafe(R,"itemHit",()=>R.itemHit(ST,o,A,p)):""; if(own&&own.done) return own.txt;
+  if(p.type==="GRA") return (own&&own.txt)||"Grapple on "+itemName(o)+": no effect";
+  const x=(p.imbue||[]).reduce((m,n)=>m*((IMBUE[n]&&IMBUE[n].itemX)||1),1), d=fl((p.dmg|0)*x); if(ip.od==null) return itemName(o)+" has no OD"+(own&&own.txt?" · "+own.txt:"");
+  const was=o.od??ip.od; o.od=Math.max(0,was-d); let t=itemName(o)+" −"+d+" OD"+(x!==1?" (×"+x+")":"")+" ("+o.od+"/"+ip.od+")";
+  if(o.od<=0&&!o.broken){ o.broken=1; if(o.eq){ o.eq=false; itemEvent(ST,o,"unequip"); } t+=" · Destroyed (unusable until repaired)"; }
+  return t+(own&&own.txt?" · "+own.txt:""); }
 
 // ======================= ADVANCED CHARACTERISTICS =======================
 // Structured editors for characteristics whose options don't fit a flat counter list.
@@ -2121,7 +2155,7 @@ function vsControls(){
   if(t){ const tC=computeFor(t); const parts=tC.parts.map(p=>[p.n,p.n+" ("+(p.pen||0)+")"+(t.bound[p.n]?" · bound":"")+(tC.hpOf(p.n)<=0?" · 0 HP":"")]);
     if(R.type==="GRA"&&hasHair(t)) parts.push(["Hair","Hair (grapple)"+(t.bound.Hair?" · bound":"")]);
     if(!parts.some(x=>x[0]===R.vsPart)) R.vsPart=parts.some(x=>x[0]==="Main Body")?"Main Body":(parts[0]||[""])[0];
-    h+=clothAimControls(t); if(R.type!=="VIO"&&!(R.vsAim==="cloth"&&canAimCloth())) h+=`<div><label>Their body part</label>${sel("roll.vsPart",parts,R.vsPart)}</div>`; }
+    h+=clothAimControls(t); if(R.type!=="VIO"&&!(R.vsAim==="cloth"&&canAimCloth())&&!(R.vsAim==="item"&&canAimItem(t))) h+=`<div><label>Their body part</label>${sel("roll.vsPart",parts,R.vsPart)}</div>`; }
   if(T.length&&(R.type==="LEW"||R.type==="VIO")) h+=`<div><label>Their zone</label>${sel("roll.vsZone",[["O","Oral"],["P","Pussy"],["A","Ass"],["CK","Cock"],["B","Breasts"],["N","Nipples"],["CT","Clit"],["NE","Non-Erotic"]],R.vsZone||"P")}</div>`;
   h+=`</div>`; if(t) h+=clothAimNote(t);
   { const tsN=curTraitSpell(); if(T.length&&tsN&&!tsN.key){ h+=`<div class="small" style="margin-top:4px">${esc(tsN.name)} lands on <b>${esc(T.map(t=>t===ST?"yourself":tabName(t)).join(", "))}</b> (no roll needed).</div>`; return h; } }
@@ -2153,7 +2187,7 @@ function elemTakenApply(p){ if(!p.imbue||!p.imbue.length||!REG_N) return; const 
   if(absorbed){ ST.cur.elemAbsorb=Math.min(100,(ST.cur.elemAbsorb|0)+absorbed); txt.push("absorbed +"+absorbed+" (stockpile +"+ST.cur.elemAbsorb+")"); }
   p.label=(p.label||"")+" ("+txt.join(", ")+")"; }
 function vsPenalty(){ const R=ST.roll; const T=rollTargets(); if(!T.length) return null; const sr=curSR(); if(sr&&sr.noPartPen) return 0; if(sr&&sr.fixedPen!=null) return sr.fixedPen;
-  const cp=clothAimPenalty(); if(cp!==null&&!multiTarget()) return cp; if(multiTarget()||R.type==="VIO") return 0; const tC=computeFor(T[0]); const part=sr&&sr.part||R.vsPart; const p=tC.parts.find(x=>x.n===part); let v=p?+(p.pen||0):0;
+  const cp=clothAimPenalty(); if(cp!==null&&!multiTarget()) return cp; { const ip=itemAimPenalty(); if(ip!==null) return ip; } if(multiTarget()||R.type==="VIO") return 0; const tC=computeFor(T[0]); const part=sr&&sr.part||R.vsPart; const p=tC.parts.find(x=>x.n===part); let v=p?+(p.pen||0):0;
   if(regRule(ST,"smallTarget")){   // rule smallTarget (Ankle Biter): their own rolls ignore the Leg penalty, Arms −5 / Head −10 more
     if(/Leg/.test(part)) v=0; else if(/Arm/.test(part)) v-=5; else if(part==="Head") v-=10; } return v; }
 // Damage Received (PDR/SDR, added) and flat Damage Negation (PDN/SDN, subtracted) on HP hits; additives go before any halving.
@@ -2173,7 +2207,7 @@ function sendIncoming(info){
   const R=ST.roll; const type=info.spell?"SPELL":info.key; if(!(OFFR.includes(type)||type==="SPELL")) return "";
   const T=rollTargets(); if(!T.length) return ""; const multi=multiTarget();
   let autoN=0, immune=[]; T.forEach(t=>{ const tC=computeFor(t); if(type==="CUR"&&regRule(t,"curseImmune")){ immune.push(tabName(t)); return; } if(type==="SPELL"&&(fxFlag(t,"immuneMagic")||regRule(t,"magicNull"))){ immune.push(tabName(t)); return; } if(["ATT","GRA","LEW","VIO"].includes(type)&&!info.ts&&!(info.imb&&info.imb.length)&&fxFlag(t,"immunePhys")){ immune.push(tabName(t)); return; }
-    const P=({id:uid(),fromId:TAB_ID(ST),from:tabName(ST),type,label:info.label+(multi?" ("+(rollMode()==="omni"?"Omni":"AOE")+")":""),total:info.total,top:info.top,dmg:info.dmg|0,using:R.part||"",part:info.sr&&info.sr.part?info.sr.part:multi?"Main Body":(R.vsPart||"Main Body"),multi,cloth:multi?null:clothPayload(t),zone:R.vsZone||"P",bstr:50+((C.stats.BPD|0)-(tC.stats.BPD|0)),fromEnemy:ST.id.type==="Enemy",done:[],tried:[],t:Date.now(),textSpell:info.ts||null,undodge:!!(info.counter||info.unavoid),parry:!!info.parry});
+    const P=({id:uid(),fromId:TAB_ID(ST),from:tabName(ST),type,label:info.label+(multi?" ("+(rollMode()==="omni"?"Omni":"AOE")+")":""),total:info.total,top:info.top,dmg:info.dmg|0,using:R.part||"",part:info.sr&&info.sr.part?info.sr.part:multi?"Main Body":(R.vsPart||"Main Body"),multi,cloth:multi?null:clothPayload(t),item:multi?null:itemPayload(t),zone:R.vsZone||"P",bstr:50+((C.stats.BPD|0)-(tC.stats.BPD|0)),fromEnemy:ST.id.type==="Enemy",done:[],tried:[],t:Date.now(),textSpell:info.ts||null,undodge:!!(info.counter||info.unavoid),parry:!!info.parry});
     if(info.pierce&&info.pierce.length){ P.pierce=info.pierce.slice(); P.noBar=1; P.bypass=[...new Set(info.bypass)]; }
     if(info.sr){ const S=info.sr; P.sr=S.name; if(S.def) P.def=S.def.slice(); if(S.defDice) P.defDice=S.defDice; if(S.zone) P.zone=S.zone; if(S.info) Object.assign(P,S.info()); }
     if(info.imb&&info.imb.length){ P.imbue=info.imb.slice(); info.imb.forEach(n=>{ if(IMBUE[n].send) Object.assign(P,IMBUE[n].send); }); if(info.imb.includes("Glacialis: Pure")) P.iceRoll=R.iceRoll||"EVA"; { const sp=info.spell, md=R.spMode||"Normal"; let dp=sp?sp.dmg:fl(C.stats.BPD*C.pdFactor); P.dmgPotBase=dp; if(sp&&/Rapid/.test(md)) dp=fl(dp/4); if(sp&&/Power/.test(md)) dp*=3; P.dmgPot=dp; }
@@ -2223,7 +2257,10 @@ const ENC_ACT={
     if(p.barFail){ delete p.barFail; if(p.type==="ATT"||p.type==="SPELL"){ p.dmg=(p.dmg|0)*2; } else if(p.type==="GRA"){ p.total=(p.total|0)*2; p.bstr=(p.bstr|0)*2; } else if(p.type==="LEW"){ p.ppX=(p.ppX||1)*2; } else if(p.type==="VIO"){ p.barPen=1; } else if(p.type==="CUR"){ p.total=(p.total|0)*2; } log("Mana Barrier shattered",{ATT:"damage ×2",SPELL:"damage ×2",GRA:"Grapple roll ×2",LEW:"Pleasure ×2",VIO:"Sensitivity penalties ×2",CUR:"Curse Strength ×2"}[p.type]||""); }
     if((OFFR.includes(p.type)||p.type==="SPELL")&&(ST.cur.charged||[]).length){ delete ST.cur.charged; log("Charge","lost: "+p.from+"'s "+p.label+" landed"); }   // a landed Offensive Roll ends held Charges
     const S=p.sr&&SR[p.sr]; if(S&&S.replace){ msg=S.land(p)||""; log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); return; }
+    if(p.item){ msg=itemAccept(p); log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); return; }
     if(p.cloth){ msg=clothAccept(p); if(p.ignoreDN&&!p.cloth.dress&&(p.dmg|0)>0){ const bp=C.parts.some(x=>x.n===p.cloth.part)?p.cloth.part:"Main Body"; ST.hp[bp]=Math.max(0,C.hpOf(bp)-(p.dmg|0)); msg+=" · Fulgur: "+bp+" −"+(p.dmg|0)+" HP as well"; } log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); return; }
+    // a Trait Spell sent as a roll whose landing its record handles (p.landBy → spellLand: Revive / Slow Heal against Undead)
+    { const LR=p.landBy&&REGS[p.landBy]; if(LR&&typeof LR.spellLand==="function"){ msg=regSafe(LR,"spellLand",()=>LR.spellLand(p,tabOf(p.fromId)))||""; log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); return; } }
     if(p.type==="ATT"&&p.textSpell){ msg=p.textSpell+" landed: apply its effect from the rule text"; }
     else if(p.type==="ATT"||p.type==="SPELL"){ const part=C.parts.some(x=>x.n===p.part)?p.part:(C.parts.find(x=>x.n==="Main Body")||C.parts[0]).n; let d=p.dmg|0; const A0=tabOf(p.fromId); if(p.imbue&&p.imbue.includes("Fulgur: Pure")&&charged(ST)&&A0&&regRule(A0,"staticCharge")) d*=3;
       if(regRule(ST,"adaptive")&&ST.cur.adaptPart===part&&d>0){ d=0; msg="Adaptive Immunity: "+part+" is immune · "; }
@@ -2308,7 +2345,7 @@ function placeIn0(st,gid){ const g=groupOf(st); if(gid==="new"){ splitOff(st); r
 async function moveTo(st,tg,to){ { const nm=fxFlag(st,"noMove"); if(nm&&!(nm.flags.moveBpd&&(computeFor(st).stats.BPD|0)>=nm.flags.moveBpd)){ note(tabName(st)+" can't move ("+nm.name+")."); return; } }
   { const ph=TABS.find(t=>t!==st&&!isAlly(t,st)&&rangeBetween(st,t)==="Near"&&regRule(t,"pheromoneAttraction")); if(ph&&!resCheck(st,50,"Pheromone Attraction")){ specialChance(st,"Vulnerable","Pheromone Attraction"); note(tabName(st)+" can't bring themselves to leave "+tabName(ph)+" (Pheromone Attraction: Resistance below 50)."); commit(); return; } }
   const g=groupOf(st); const from=relOf(g,tg); if(from===to||(from==="Near"&&to==="Near")) return;
-  const why=[]; if(Object.values(st.bound||{}).some(Boolean)) why.push("it is Bound"); if(Object.values(st.pen||{}).some(v=>v>0)) why.push("it is being Penetrated"); if(holdsAny(st)) why.push("it is Binding or Penetrating someone");
+  const why=[]; if(Object.entries(st.bound||{}).some(([p,b])=>b&&!boundFree(st,p))) why.push("it is Bound"); if(Object.values(st.pen||{}).some(v=>v>0)) why.push("it is being Penetrated"); if(holdsAny(st)) why.push("it is Binding or Penetrating someone");
   const d=groupDyn(st); let fm=regRule(st,"freeMove"); if(typeof fm==="function") fm=fm(st); if(!fm&&fxFlag(st,"freeMove")) fm=1; const free=fm&&!(fm==="legs"&&(()=>{ const s=computeFor(st).S; return s.legBound||s.legDown; })())&&!(fm==="surrounded"&&d.dyn!=="Surrounded");   // rule freeMove (or an effect's freeMove flag): moves freely while Threatened / Surrounded ("legs": not with a leg Bound or at 0 HP; "surrounded": only while Surrounded)
   const challenged=!free&&(d.dyn==="Threatened"||d.dyn==="Surrounded")&&(from==="Near"||g.members.length>1);
   if(to==="Near"){ const rp=repelPartner(st,tg); if(rp){ note(tabName(st)+" and "+tabName(rp)+" have the same Polarity Charge: they repel and can't be in the same group."); return; } if(envRepels(st,tg)){ note(tabName(st)+" has the same Charge as the Environment Charge there: repelled."); return; } }
@@ -2612,6 +2649,7 @@ function castFx(ts,cost){ const tier=tsTier(ts), def=FX_DEFS[ts.name], sus=isSus
   const T=fxTargets(ts), link=uid(), out=[]; let anySus=false;
   T.forEach(t=>{ const x={caster:ST,target:t,ts,apply:1,inputs:{roll:ST.roll.fxRoll,roll2:ST.roll.fxRoll2}};
     const f=def?def(tier,x):{note:entrySummary(ts.e)};
+    if(f&&f.skip){ out.push(tabName(t)+" ("+f.skip+")"); return; }   // the record sent it another way (a roll against Undead)
     const isSus=f.sustained!==false&&sus; if(isSus) anySus=true;
     (f.cancels||[]).forEach(n=>{ const o=fxNamed(t,n); if(o) fxEnd(t,o,ts.name); });
     const e=addEffect(t,Object.assign({name:ts.name,src:(t===ST?"":tabName(ST)+" · ")+tier+" "+tsType(ts)+(isSus?" · Sustained":"")},f,{sustained:undefined,cancels:undefined},isSus?{sus:{link,by:TAB_ID(ST),byName:tabName(ST),spell:ts.name,tier,cost}}:{}));
@@ -2620,10 +2658,22 @@ function castFx(ts,cost){ const tier=tsTier(ts), def=FX_DEFS[ts.name], sus=isSus
   if(anySus) (ST.cur.sustain=ST.cur.sustain||[]).push({link,name:ts.name,tier,cost,targets:T.map(TAB_ID)});
   if(ts.name==="Highlight") TABS.forEach(t=>{ ["Invisibility","Stealth"].forEach(n=>{ const o=fxNamed(t,n); if(o) fxEnd(t,o,"Highlight"); }); });
   return " · "+ts.name+" on "+out.join(", ")+(anySus?" (sustained: "+cost+" Mana at the start of each turn)":""); }
+// falling from the air (Flight undone, Vacuum Jump! disabled, Wings broken): Physical Direct Damage to every body part equal to 20% of
+// their Max Total HP (rounded up) and Knock Down, unless something else keeps them Airborne (an airborne effect, staysAirborne) or they
+// can land safely (rule safeLanding: Jump!, with no Leg / Snake Body Bound or at 0 HP). Returns the text, or "" when they don't fall
+function fallDown(t,src){ if(fxList(t).some(e=>e.flags&&e.flags.airborne)||REG_N&&regFirst("staysAirborne",t,src)) return "";
+  t.status=t.status.filter(s=>s.name!=="Airborne"); const c=computeFor(t);
+  if(regRule(t,"safeLanding")&&!c.parts.some(p=>/Leg|Snake/.test(p.n)&&(c.hpOf(p.n)<=0||t.bound[p.n]))) return src+": lands safely (Grounded)";
+  const d=Math.ceil(c.totalHPmax*0.2); c.parts.forEach(p=>{ t.hp[p.n]=Math.max(0,c.hpOf(p.n)-d); });
+  let kd=""; if(!immuneTo(t,"Knock Down")&&!t.status.some(s=>s.name==="Knock Down")){ t.status.push({name:"Knock Down",turns:STATUS["Knock Down"]&&STATUS["Knock Down"].turns!=null?STATUS["Knock Down"].turns:null}); statusHook(t,"Knock Down"); kd=", Knock Down"; }
+  return src+": falls, −"+d+" HP to every body part"+kd; }
 // end one sustained Spell (link) or all of a caster's (link null); starts the 2-turn cooldown
 function sustainCancel(st,link,why){ const L=(st.cur.sustain||[]).filter(s=>!link||s.link===link); if(!L.length) return "";
-  L.forEach(s=>{ TABS.forEach(t=>{ t.temps=fxList(t).filter(e=>!(e.sus&&e.sus.link===s.link)); }); (st.cur.fxCD=st.cur.fxCD||{})[s.name]=st.cur.turn+2; });
-  st.cur.sustain=(st.cur.sustain||[]).filter(s=>!L.includes(s)); const txt=L.map(s=>s.name).join(", ")+" cancelled"+(why?" ("+why+")":"");
+  const falls=[];
+  L.forEach(s=>{ TABS.forEach(t=>{ const gone=fxList(t).filter(e=>e.sus&&e.sus.link===s.link); t.temps=fxList(t).filter(e=>!(e.sus&&e.sus.link===s.link));
+    // forcibly undone while it kept them in the air (flags.fallOnLoss: Flight): they fall
+    gone.filter(e=>e.flags&&e.flags.fallOnLoss).forEach(e=>{ if(why!=="cancelled"&&why!=="battle ended"){ const f=fallDown(t,e.name); if(f) falls.push(tabName(t)+": "+f); } }); }); (st.cur.fxCD=st.cur.fxCD||{})[s.name]=st.cur.turn+2; });
+  st.cur.sustain=(st.cur.sustain||[]).filter(s=>!L.includes(s)); const txt=L.map(s=>s.name).join(", ")+" cancelled"+(why?" ("+why+")":"")+(falls.length?" · "+falls.join(" · "):"");
   if(st===ST) log("Sustained Spell cancelled",txt); else st.log.unshift({title:"Sustained Spell cancelled",body:txt,turn:st.cur.turn,t:Date.now()}); return txt; }
 const sustainBreak=(st,why)=>auto("sustainBreak")&&(st.cur.sustain||[]).length?sustainCancel(st,null,why):"";
 
@@ -2634,6 +2684,8 @@ function fxTurnStart(st,notes){ const sC=st===ST?C:computeFor(st);
   if(!auto("fxTicks")) return;
   for(const e of fxList(st)){
     if(e.tick&&e.tick.physEvery&&sC.hpOf("Main Body")>0){ e.tc=(e.tc|0)+1; if(e.tc%e.tick.physEvery===0){ const i=st.status.findIndex(x=>(STATUS[x.name]||{}).t==="Physical"); if(i>=0) notes.push(e.name+": "+st.status.splice(i,1)[0].name+" removed"); } }   // tick.physEvery: a Physical Status Effect removed every n turns
+    // tick.harm: the same percentage as damage instead (all: every body part), and that much PP gained (healing turned on the Undead)
+    if(e.tick&&e.tick.harm){ const h=e.tick.all?null:Math.ceil(sC.totalHPmax*e.tick.harm/100); let pp=0; if(e.tick.all) sC.parts.forEach(p=>{ const d=Math.ceil(sC.maxOf(p.n)*e.tick.harm/100); st.hp[p.n]=Math.max(0,sC.hpOf(p.n)-d); pp+=d; }); else { st.hp["Main Body"]=Math.max(0,sC.hpOf("Main Body")-h); pp=h; } st.cur.pp=Math.min(sC.ppMax,(st.cur.pp|0)+pp); notes.push(e.name+": −"+(e.tick.all?e.tick.harm+"% HP to every body part":h+" HP")+", +"+pp+" PP"); }
     if(e.tick&&e.tick.heal&&!fxFlag(st,"noHeal")&&sC.hpOf("Main Body")>0){ if(e.tick.all){ sC.parts.forEach(p=>{ const mx=sC.maxOf(p.n); st.hp[p.n]=Math.min(mx*ovX(e,st),sC.hpOf(p.n)+Math.ceil(mx*e.tick.heal/100)); }); notes.push(e.name+": +"+e.tick.heal+"% HP to every body part"); }
       else { const h=Math.ceil(sC.totalHPmax*e.tick.heal/100); st.hp["Main Body"]=Math.min(sC.maxOf("Main Body")*ovX(e,st),sC.hpOf("Main Body")+h); notes.push(e.name+": +"+h+" HP"); } }
     if(e.flags&&e.flags.autoRevive&&sC.hpOf("Main Body")<=0){ const full=regRule(tabOf(e.sus&&e.sus.by)||st,"fullRevive"); sC.parts.forEach(p=>{ if(sC.hpOf(p.n)<=0) st.hp[p.n]=full?sC.maxOf(p.n):1; }); removeEffect(st,e.id); notes.push("Auto-Revive: revived"); } } }
@@ -2741,8 +2793,8 @@ const FX_ACT={
 // def (the target's defence chain, [] = can't be defended), dmg(ctx {tier, sdF, top, raw, dice}) → damage, noDmg, trueDmg, land(p) → text
 // (runs on Accept with ST = the target), replace (skip the normal Accept effect), ui() → extra inputs, info() → data sent along.
 const PK_BASE=n=>(PK_TIERS.find(t=>t[0]===n)||PK_TIERS[0])[1];
-// an item held in the Mouth (Mouthful: wpart "Head (Mouthful)") also blocks voice actions
-const mouthItem=st=>(st.items||[]).some(o=>o.eq&&!o.dropped&&o.wpart==="Head (Mouthful)");
+// an item held in the Mouth (Mouthful: slot "Head (Mouthful)") also blocks voice actions
+const mouthItem=st=>(st.items||[]).some(o=>o.eq&&!o.dropped&&o.slot==="Head (Mouthful)");
 const voiceBlock=()=>fxFlag(ST,"telepathy")?"":fxFlag(ST,"silenced")?"Silenced":(ST.pen.Oral|0)>0?"Mouth is penetrated":mouthItem(ST)?"An item is held in their Mouth":animalBabble();
 const SR={};
 // Chi Block pressure points (Seal): body part → disabled action
@@ -3609,6 +3661,11 @@ Object.assign(RX,{
 //                  imbueAllow   imbueOptions        true / false             whether an Elemental can be imbued (Elemental Affinity)
 //                  rxBlock      reaction buttons    truthy = hidden          a reaction (Block, Parry …) that can't be used (Gremory)
 //                  elemSure     elemStatus          Elemental name           truthy: its Elemental Status Effect lands on them, no roll (Extreme Stretchiness)
+//                  itemTargets  itemAimList         —                        more things on them that can be aimed at: [{id, label, pen, dropped}] (Gemstone Host)
+//                  itemTargetHit itemAccept         p, attacker              text: it handled a roll aimed at one of those (first wins)
+//                  equipDeny    equipping an item   the item copy            text: the character can't equip it (Handicapped)
+//                  staysAirborne fallDown           what failed              truthy: they have another way to stay in the air (Wondrous Wings)
+//   item records:  itemHit(st, o, attacker, p) → {txt, done}: the item itself was aimed at (Hardening Glue, Pasties); done skips the OD damage
 //                  semenGuard   bcSemen (receiver)  hole, from               true = the semen slots get guarded = true
 //                  semen        bcSemen (receiver)  hole, from, guarded      text
 //                  cum          bcSemen (giver)     hole, receiver           text
@@ -3698,14 +3755,14 @@ Object.assign(RX,{
 const REGS={}; let REG_N=0; const REG_ALWAYS={}, REG_AURA={}, REG_APPLIED={};
 const REG_BEFORE=new Set(["block","preRoll","sensPre","sync","clothHitBefore","effectIn"]);
 const REG_HOOKS=["mods","dice","caps","tierGate","tempMods","itemWeightX","noSacrifice","sync","block","preRoll","raw","damageX","afterRoll","rollAborted","apCost","manaCost","send","targeted","chain","targetPen","diceVs","diceAgainst","landed","struck","damaged","defended","missed","accepted","curseInflicted","effectIn","statusAdded","sensPre","sensPost","sensResult","ejac","semen","cum","clothHitBefore","clothHit","clothHitBy","itemEPD","peApplied","turnStart","battleStart","battleEnd","rest","moved","rollUI","rowUI","bcRowUI","immuneTest",
-  "hurt","defeat","bound","lewdHit","sensSkip","sensMid","sensPenalty","ejacMana","corrGainX","imbueAllow","rxBlock","elemSure","semenGuard","restBlock","ppChange","pp100","moveBlock","curseLimit","cursePlaced","resistCurse","curseControls",
+  "hurt","defeat","bound","lewdHit","sensSkip","sensMid","sensPenalty","ejacMana","corrGainX","imbueAllow","rxBlock","elemSure","itemTargets","itemTargetHit","equipDeny","staysAirborne","semenGuard","restBlock","ppChange","pp100","moveBlock","curseLimit","cursePlaced","resistCurse","curseControls",
   "afterHit","animaHit","trueOut","trueImmune","trueParts","trueTaken","trueDealt","sensSkipPost","orgasm","ejacRow","ejacGift","cumInto","lactResist","releaseBlock","releaseBlockBy",
   "resizeKeep","moveStop","companions","trapImmune","corrWatch","groupMods","actGate","targets","grantOut","grantIn","imbueMax","imbueCap","imbueCombo","physStatus","imbueCost","castCost","castBlock","castPaid",
   "coverMana","voiced","chargeCushion","chargeAttract","shadowFree","feedMilk","copyKeep","carryAP","techPart","trackerUI","rxButtons","moveCost",
   "extraWeight","barrierDice","senDice","animaPay","chargeSpell","clothRepaired","offensiveRoll","lactManaFree","defeatGuard","blessingDrop","rangeOK","rangeMod","elemTaken","epGain","barrierResult","defendResult"];
 const REG_SLOTS=new Set(REG_HOOKS.concat(["name","book","order","orders","note","commit","immune","aura","always","onSpecial","onSpecialUsed","onSpell","onSpellCast","onAbility","boostScale","rules","boostRules","boosts","boostKey","boostTier","prompts","trackers","actions","manualUI","rowStatus",
-  "ability","special","spell","spellFx","reaction","curse","manual","apOnly","advanced","imbue","blessing","boosts",
-  "item","proficiency","use","equip","unequip","dropped","itemUI","applied","worn","peUI","peActions","stack","peStr","itemOpts","equipBlock","wornImmune"]));   // the last line: Item slots (reg/item.js)
+  "ability","special","spell","spellFx","spellLand","reaction","curse","manual","apOnly","advanced","imbue","blessing","boosts",
+  "item","proficiency","use","equip","unequip","dropped","itemUI","applied","worn","peUI","peActions","stack","peStr","itemOpts","equipBlock","wornImmune","itemHit"]));   // the last line: Item slots (reg/item.js)
 const REG_BOOKS=["Body","Soul","Physical","Magic","BCTrait","Blessing","Curse","Item"];
 function REG(name,rec){ if(REGS[name]) throw new Error("REG: "+name+" registered twice");
   const bad=Object.keys(rec).filter(k=>!REG_SLOTS.has(k)).concat(["aura","always","applied"].flatMap(g=>Object.keys(rec[g]||{}).filter(s=>!REG_HOOKS.includes(s)&&!(g==="applied"&&["placed","removed","escapeFail"].includes(s))).map(s=>g+"."+s)));
@@ -3724,7 +3781,7 @@ function regOwned(st){ if(!REG_N||!st||!st.chars) return []; const sig=regSig(st
   for(const o of st.items||[]){ if(!itemActive(o)||o.manual) continue; const e=BYKEY[o.key], R=REGS[e.n]; if(R) list.push([o,e,R]); }
   regCache.set(st,{sig,list}); return list; }
 // an Item copy whose record runs: equipped, not dropped, not stored away
-function itemActive(o){ return !!(o&&o.eq&&!o.dropped&&!o.stored&&BYKEY[o.key]); }
+function itemActive(o){ return !!(o&&o.eq&&!o.dropped&&!o.stored&&!(o.broken&&!(o.od>0))&&BYKEY[o.key]); }
 REG_LIVE=true;
 const regOrd=(R,key)=>R.orders&&R.orders[key]!=null?R.orders[key]:(+R.order||0);
 const REG_INNER=20;   // "slot@in" = the Blessing & Curse band (10 to 20), "slot@out" = 20 and up
@@ -4310,6 +4367,12 @@ REG("G-Spot Expert",{
   rules: {gSpot:1}
 });
 REG("Gemstone Host",{
+  order:20,
+  // a Devil's Blessing can be Attacked directly (−50); the hit lowers the gem's OD (an Incendium imbue doubles it, as for Items)
+  itemTargets(st,o){ const e=BYKEY[o.key]; if(gemForm(o,e)!=="Devil’s Blessing") return; const A=advOf(o,e), S=gemStats(o,e); return [{id:"gem:"+o.id,label:"Gemstone on the "+(A.part||"Chest")+" ("+(A.od??S.od)+"/"+S.od+" OD)",pen:-50}]; },
+  itemTargetHit(st,o,p){ if((p.item||{}).id!=="gem:"+o.id) return; const e=BYKEY[o.key], A=advOf(o,e), S=gemStats(o,e); if(p.type==="GRA") return "Grapple on the Gemstone: no effect";
+    const x=(p.imbue||[]).reduce((m,n)=>m*((IMBUE[n]&&IMBUE[n].itemX)||1),1), d=fl((p.dmg|0)*x), was=A.od??S.od; A.od=Math.max(0,was-d);
+    return "Gemstone −"+d+" OD"+(x!==1?" (×"+x+")":"")+" ("+A.od+"/"+S.od+")"+(A.od<=0?": its Mana, MR and damage bonus drop to 0":""); },
   advanced: {
   init(o,e){ o.adv.ep=0; o.adv.ups={}; o.adv.mrTo="gem"; o.adv.part="Chest"; },
   contrib(o,e,X){ const A=advOf(o,e), G=GEM[gemForm(o,e)], t=pptier(X.st.cur.pp), S=gemStats(o,e); if(A.od==null) A.od=S.od; if(A.lastLvl==null) A.lastLvl=S.lvl;
@@ -4379,6 +4442,8 @@ REG("Gut Smasher",{
 // missing leg doubles the AP for moving while Grounded and halves rolls made with a Leg; both legs disable them
 const grounded=st=>!st.status.some(s=>s.name==="Airborne");
 REG("Handicapped",{ order:30,
+  // missing both Arms: no holding or equipping Items
+  equipDeny(st,o){ if((o.tier|0)===1) return "Missing both Arms: they can't hold or equip Items"; },
   block(st,o){ const t=st.roll.type||"", k=o.tier|0;
     if(k===1&&(OFFR.includes(t)||t.startsWith("SPELL:")||t.startsWith("TSPELL:"))) return ["Missing both Arms","No Offensive Rolls or Spells"];
     if(k===3&&/Leg/.test(st.roll.part||"")) return ["Missing both Legs","Rolls with Legs are disabled"]; },
@@ -5022,6 +5087,13 @@ REG("White Projectile",{
 const wingsUp=st=>{ const o=recOf(st,"Wondrous Wings"); return !!o&&!grounded(st)&&!(o.c||{})["Wings broken (−20 EVA)"]&&!(st.hp&&st.hp.Wings<=0); };
 const wingEva=p=>{ const m=ST.cur.wingEva=ST.cur.wingEva||{}; m[p.fromId]=ST.cur.turn; };
 REG("Wondrous Wings",{ order:30,
+  // Restraints don't disable Evasion or movement while the Wings work
+  rules: {restraintFree:st=>wingsUp(st),freeMove:1},
+  // still up while the Wings work (another way out of a fall)
+  staysAirborne(st,o,src){ return src!=="Wondrous Wings"&&wingsUp(st); },
+  // a single damaging hit breaks the Wings (−20 Evasion for the battle); Bound (Grapple / Restraint) disables them; either while Airborne: a fall
+  damaged(st,o,r,p,part){ if(part!=="Wings"||!(r.d>0)) return r; (o.c=o.c||{})["Wings broken (−20 EVA)"]=true; r.txt=(r.txt||"")+"Wings broken (−20 Evasion for the battle) · "; if(!grounded(st)){ const f=fallDown(st,"Wondrous Wings"); if(f) r.txt+=f+" · "; } return r; },
+  sync(st,o){ if(st.bound.Wings&&!grounded(st)&&!st.cur.wingFell){ st.cur.wingFell=1; const f=fallDown(st,"Wondrous Wings"); if(f) st.log.unshift({title:"Wondrous Wings",body:"Wings Bound: "+f,turn:st.cur.turn,t:Date.now()}); } if(!st.bound.Wings) delete st.cur.wingFell; },
   boostRules: {secondEvasion:1},
   immuneTest(st,o,n,b){ return wingsUp(st)&&["Knock Down","Shinobi No Jutsu","Rune Trap","Sticky Goop","Devious Trap","Earthquake"].includes(b); },
   trapImmune(st){ return wingsUp(st); },
@@ -5989,7 +6061,14 @@ REG("How Dare You",{
   special: {roll:"ATT",part:"Head",ok:()=>{ const t=tabOf(ST.roll.vs); return t&&!(ST.cur.lewdBy||{})[TAB_ID(t)]?tabName(t)+" hasn't targeted them with Lewd or Violate this turn":""; },land:()=>{ ST.cur.sp=0; return "SP → 0"; }}
 });
 REG("Jump!",{
-  ability: {cost:{AP:1},ok:()=>C.parts.filter(p=>/Leg|Snake/.test(p.n)).some(p=>C.hpOf(p.n)<=0||ST.bound[p.n])?"A Leg is Bound or at 0 HP":"",use:()=>{ const old=groupOf(ST); placeIn(ST,"new"); const g=groupOf(ST); if(old&&g&&old!==g) ENC.rel[relKey(g.id,old.id)]="Distant"; return "Jumped to Distant"; }}
+  order:20,
+  // can always land safely while no Leg / Snake Body is Bound or at 0 HP (fallDown)
+  rules: {safeLanding:1},
+  // Near an Airborne character this turn: back to Far at the start of the next one, unless they can stay Airborne
+  turnStart(st,o,notes){ const j=st.cur.jumpNear; if(!j) return; delete st.cur.jumpNear; if(!grounded(st)||fxFlag(st,"airborne")) return; const old=groupOf(st); placeIn(st,"new"); const g=groupOf(st); if(old&&g&&old!==g) ENC.rel[relKey(g.id,old.id)]="Far"; notes.push("Jump!: back down, Far from "+(tabOf(j)?tabName(tabOf(j)):"them")); },
+  ability: {cost:{AP:1},ok:()=>C.parts.filter(p=>/Leg|Snake/.test(p.n)).some(p=>C.hpOf(p.n)<=0||ST.bound[p.n])?"A Leg is Bound or at 0 HP":"",
+    ui:()=>{ const A=TABS.filter(t=>t!==ST&&(!grounded(t)||fxFlag(t,"airborne"))); return A.length?sel("",[["","to Distant"]].concat(A.map(t=>[TAB_ID(t),"Near "+tabName(t)+" (Airborne)"])),"",'class="abil-in" data-in="t" style="width:auto"'):""; },
+    use:i=>{ const t=i.t&&tabOf(i.t); if(t&&groupOf(t)){ placeIn(ST,groupOf(t).id); ST.cur.jumpNear=TAB_ID(t); return "Jumped Near "+tabName(t)+" (back to Far next turn unless they stay Airborne)"; } const old=groupOf(ST); placeIn(ST,"new"); const g=groupOf(ST); if(old&&g&&old!==g) ENC.rel[relKey(g.id,old.id)]="Distant"; return "Jumped to Distant"; }}
 });
 REG("Leave No Witnesses",{
   order:20,
@@ -6274,6 +6353,9 @@ REG("Vacuum Blast",{ order:30,
   rules: {anyRange:1}
 });
 REG("Vacuum Jump!",{
+  order:20,
+  // disabled while Airborne (a Leg Bound or at 0 HP): the effect ends and they fall
+  sync(st){ const e=fxNamed(st,"Airborne (Vacuum Jump!)"); if(!e) return; const c=computeFor(st); if(!c.parts.some(p=>/Leg/.test(p.n)&&(c.hpOf(p.n)<=0||st.bound[p.n]))) return; removeEffect(st,e.id); const f=fallDown(st,"Vacuum Jump!"); st.log.unshift({title:"Vacuum Jump!",body:"Disabled (a Leg is Bound or at 0 HP)"+(f?": "+f:""),turn:st.cur.turn,t:Date.now()}); },
   ability: {cost:{AP:1},toggle:()=>!!fxNamed(ST,"Airborne (Vacuum Jump!)"),use:()=>{ const o=fxNamed(ST,"Airborne (Vacuum Jump!)"); if(o){ removeEffect(ST,o.id); return "Landed"; }
     addEffect(ST,{name:"Airborne (Vacuum Jump!)",src:"Vacuum Jump!",upkeepAP:1,flags:{airborne:1},immune:["Knock Down","Rune Trap","Gooey Trap","Devious Trap","Earthquake"],note:"Immune to Knock Down, traps, Rune Trap, Gooey Trap and Earthquake; 1 AP per turn; ends if a Leg is Bound or at 0 HP"}); return "Airborne"; }}
 });
@@ -6611,7 +6693,7 @@ REG("Fixed",{
 REG("Flight",{
   order:5,
   // Airborne, an extra Evasion Roll after a failed one, the trap / Knock Down immunities, free movement; overrides Levitation
-  spellFx: (t,x)=>{ if(x.apply&&x.target&&!x.target.status.some(s=>s.name==="Airborne")) x.target.status.push({name:"Airborne",turns:null,src:"Flight"}); return {flags:{airborne:1,freeMove:1,liftRetry:1},immune:LIFT_IMMUNE.slice(),note:"Airborne; one more Evasion Roll after a failed one; immune to Knock Down and traps; moves freely while Threatened / Surrounded. Restraints don't disable Evasion or movement (by hand); forced off while Airborne: 20% Max HP fall damage and Knock Down (by hand)"}; },
+  spellFx: (t,x)=>{ if(x.apply&&x.target&&!x.target.status.some(s=>s.name==="Airborne")) x.target.status.push({name:"Airborne",turns:null,src:"Flight"}); return {flags:{airborne:1,freeMove:1,liftRetry:1,fallOnLoss:1,restraintFree:1},immune:LIFT_IMMUNE.slice(),note:"Airborne; one more Evasion Roll after a failed one; immune to Knock Down and traps; moves freely while Threatened / Surrounded. Restraints don't disable Evasion or movement; forced off while Airborne: 20% Max Total HP fall damage to every part and Knock Down"}; },
   // the Spell gone: the Airborne it gave ends too
   always: {turnStart(st,notes){ if(!fxNamed(st,"Flight")&&st.status.some(s=>s.name==="Airborne"&&s.src==="Flight")){ st.status=st.status.filter(s=>!(s.name==="Airborne"&&s.src==="Flight")); notes.push("Flight ended: Grounded"); } }},
   reaction: {has:()=>!!fxFlag(ST,"liftRetry"),when:p=>(p.done||[]).includes("EVA")&&!p.liftRetry,label:"Another Evasion (Levitation / Flight)",run:p=>{ p.liftRetry=1; p.done=p.done.filter(k=>k!=="EVA"); (ST.incoming=ST.incoming||[]).includes(p)||ST.incoming.push(p); return {txt:"Evasion can be rolled again"}; }}
@@ -6778,7 +6860,8 @@ REG("Incendium: Corrupted",{
 REG("Incendium: Pure",{
   // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
   // a hit that deals Direct Damage: roll a die the size of the damage dealt; that much Mana moves from the target to the attacker
-  imbue: {rolls:["ATT"],status:{n:"Mana Burn",at:"any"},land:p=>{ const d=p._dealt|0; if(d<1) return ""; const A=tabOf(p.fromId); const n=Math.min(rnd(d),ST.cur.mm); ST.cur.mm-=n; if(A) A.cur.mm+=n; return "Incendium: d"+d+" → "+n+" Mana drained"; }}
+  // itemX: Items aimed at take double damage
+  imbue: {rolls:["ATT"],itemX:2,status:{n:"Mana Burn",at:"any"},land:p=>{ const d=p._dealt|0; if(d<1) return ""; const A=tabOf(p.fromId); const n=Math.min(rnd(d),ST.cur.mm); ST.cur.mm-=n; if(A) A.cur.mm+=n; return "Incendium: d"+d+" → "+n+" Mana drained"; }}
 });
 REG("Incorporeal",{
   // boosted: its Mana cost uses this Spell tier
@@ -6844,7 +6927,7 @@ REG("Level Drain",{
 const LIFT_IMMUNE=["Knock Down","Shinobi No Jutsu: Traps","Rune Trap","Sticky Goop: Gooey Trap","Devious Trap","Earthquake"];
 REG("Levitation",{
   // neither Grounded nor Airborne; an extra Evasion Roll after a failed one (the Flight reaction); the trap / Knock Down immunities
-  spellFx: ()=>({flags:{liftRetry:1},immune:LIFT_IMMUNE.slice(),note:"Neither Grounded nor Airborne; one more Evasion Roll after a failed one; immune to Knock Down and traps. Restraints don't disable Evasion or movement (by hand)"})
+  spellFx: ()=>({flags:{liftRetry:1,restraintFree:1},immune:LIFT_IMMUNE.slice(),note:"Neither Grounded nor Airborne; one more Evasion Roll after a failed one; immune to Knock Down and traps. Restraints don't disable Evasion or movement"})
 });
 REG("Lewd Healing",{
   rules: {lewdHealing:1}
@@ -7115,9 +7198,14 @@ REG("Reverse Shadow Puppetry",{
 REG("Reversed Fortune",{
   spellFx: ()=>({flags:{reverse:1},note:"Their contests are reversed: wins become losses and vice versa"})
 });
+// a healing Spell cast at an Undead opponent: an Attack Roll they Challenge with Resistance or Struggle; the record's spellLand applies it
+const undeadFoe=t=>!!t&&t!==ST&&!isAlly(t,ST)&&hasName(t,"Undead");
+function sendAtUndead(t,name,extra){ const r=rollTotal(ST,"ATT"); pushIncoming(t,ST,Object.assign({type:"ATT",label:name+" (against Undead)",total:r.total,dmg:0,def:["RES","STR"],textSpell:name,landBy:name},extra)); return name+" sent at "+tabName(t)+" as an Attack Roll ("+r.total+"): Resistance or Struggle to Challenge"; }
 REG("Revive",{
+  // against an Undead opponent: an Attack Roll; landed, they are Defeated outright
+  spellLand(p){ C=computeFor(ST); C.parts.forEach(x=>{ ST.hp[x.n]=0; }); return "Revive: the Undead "+tabName(ST)+" is Defeated"; },
   // parts at 0 back to 1 HP; a revived Heroine's PP goes down to 500
-  spell: t=>{ const tC=computeFor(t); let n=0; tC.parts.forEach(p=>{ if(tC.hpOf(p.n)<=0){ t.hp[p.n]=1; n++; } }); const pp=n&&t.id.type==="Heroine"&&(t.cur.pp|0)>500; if(pp) t.cur.pp=500; return tabName(t)+" revived ("+n+" parts at 1 HP"+(pp?", PP 500":"")+")"; }
+  spell: t=>{ if(undeadFoe(t)) return sendAtUndead(t,"Revive"); const tC=computeFor(t); let n=0; tC.parts.forEach(p=>{ if(tC.hpOf(p.n)<=0){ t.hp[p.n]=1; n++; } }); const pp=n&&t.id.type==="Heroine"&&(t.cur.pp|0)>500; if(pp) t.cur.pp=500; return tabName(t)+" revived ("+n+" parts at 1 HP"+(pp?", PP 500":"")+")"; }
 });
 REG("Rewind",{
   order:60,
@@ -7190,12 +7278,19 @@ REG("Skilled Support",{
   rules: {secondFxRoll:1}
 });
 REG("Slow Heal",{
-  spellFx: t=>({tick:{heal:HEALPCT[tierIx(t)],physEvery:2},unique:1,sustained:false,flags:{battleOnly:1},note:"Restores "+HEALPCT[tierIx(t)]+"% of Max Total HP at the start of every turn until the battle ends; one Physical Status Effect removed every second turn"})
+  // against an Undead opponent: an Attack Roll; landed, the healing becomes damage each turn, with that much PP gained
+  spellLand(p){ const tier=p.healTier|0; addEffect(ST,{name:"Slow Heal (Undead)",src:p.from,unique:1,tick:{harm:HEALPCT[tier]},flags:{battleOnly:1},note:"−"+HEALPCT[tier]+"% of Max Total HP and that much PP at the start of every turn until the battle ends"}); return "Slow Heal turned on the Undead: −"+HEALPCT[tier]+"% Max Total HP and PP every turn"; },
+  spellFx: (t,x)=>x&&x.apply&&undeadFoe(x.target)?{skip:sendAtUndead(x.target,"Slow Heal",{healTier:tierIx(t)})}:({tick:{heal:HEALPCT[tierIx(t)],physEvery:2},unique:1,sustained:false,flags:{battleOnly:1},note:"Restores "+HEALPCT[tierIx(t)]+"% of Max Total HP at the start of every turn until the battle ends; one Physical Status Effect removed every second turn"})
 });
 REG("Sonic Boom",{
   special: {spell:1,dice:200,noMods:1,dmg:x=>fl((PK_BASE(x.tier)+C.stats.SD)*(x.sdF||1))*(hasName(ST,"Amplify")?2:1),info:()=>({sonic:1,shatter:hasName(ST,"Defense Shatter")})}
 });
 REG("Soothing Aura",{
+  order:20,
+  // Near Undead: a Resistance or Struggle Roll of 50+ each turn (whichever is better), or every body part takes the healing as damage, with that much PP
+  always: {turnStart(st,notes){ if(!hasName(st,"Undead")) return; const src=TABS.find(t=>t!==st&&rangeBetween(st,t)==="Near"&&fxNamed(t,"Soothing Aura")); if(!src) return; const e=fxNamed(src,"Soothing Aura"), pct=(e.tick&&e.tick.heal)|0; if(!pct) return;
+    const c=computeFor(st), k=!c.dice.disabled.has("STR")&&(c.dice.STR|0)>(c.dice.RES|0)?"STR":"RES"; if(rollCheck(st,k,50,"Soothing Aura")){ notes.push("Soothing Aura: resisted ("+RNAME[k]+" 50+)"); return; }
+    let pp=0; c.parts.forEach(p=>{ const d=Math.ceil(c.maxOf(p.n)*pct/100); st.hp[p.n]=Math.max(0,c.hpOf(p.n)-d); pp+=d; }); st.cur.pp=Math.min(c.ppMax,(st.cur.pp|0)+pp); notes.push("Soothing Aura (Undead): −"+pct+"% HP to every body part, +"+pp+" PP"); }},
   spellFx: t=>({tick:{heal:HEALPCT[tierIx(t)],all:1,physEvery:2},note:"Restores "+HEALPCT[tierIx(t)]+"% of each body part's HP at the start of every turn; Physical Status Effects removed every second turn"})
 });
 REG("Soul Absorption",{
@@ -8343,8 +8438,11 @@ REG("Shield Bearer",{
       const fulgur=(p.imbue||[]).some(n=>/^Fulgur/.test(n)); const dn=dnD&&!fulgur?rnd(dnD):0, d=Math.max(0,(p.dmg|0)-dn), out=[];
       if(dn) out.push("Damage Negation d"+dnD+" = "+dn); if(fulgur&&dnD) out.push("Fulgur bypasses its Damage Negation");
       if(d>0&&(p.type==="ATT"||p.type==="SPELL")){ const mx=ip.od||0, cur=o.od??mx; o.od=Math.max(0,cur-d); out.push("Shield OD "+cur+" → "+o.od); if(mx&&o.od<=0){ ST.items.splice(ST.items.indexOf(o),1); out.push("the Shield breaks (it still protects this time)"); } }
-      const c=computeFor(ST), limb=o.slot&&c.parts.some(x=>x.n===o.slot)?o.slot:(c.parts.find(x=>/Arm/.test(x.n))||{}).n, q=fl(d/4);
-      if(limb&&q>0){ ST.hp[limb]=Math.max(0,c.hpOf(limb)-q); out.push(limb+" −"+q+" (¼)"); if(c.hpOf(limb)-q<=0&&ST.items.includes(o)){ o.dropped=true; o.eq=false; itemEvent(ST,o,"dropped"); out.push("the Shield is dropped"); } }
+      // the limb takes a quarter (Fulgur: the full damage); on an Arm, Lower Arm Armor absorbs it instead (and the Shield stays held)
+      const c=computeFor(ST), limb=o.slot&&c.parts.some(x=>x.n===o.slot)?o.slot:(c.parts.find(x=>/Arm/.test(x.n))||{}).n, q=fulgur?d:fl(d/4);
+      const lap=limb&&/Arm/.test(limb)?(/Left/.test(limb)?"L":"R")+" Lower Arm":"", arm=lap&&!ST.simpleCloth?(ST.clothes||[]).find(x=>x.eq!==false&&x.layer==="Armor"&&x.parts[lap]&&effCd(x,lap)>0):null;
+      if(arm&&q>0){ const was=effCd(arm,lap); arm.parts[lap].cd=Math.max(0,was-q); out.push(arm.name+" ("+lap+") absorbs "+q+(fulgur?"":" (¼)")+": CD "+was+" → "+arm.parts[lap].cd); }
+      else if(limb&&q>0){ ST.hp[limb]=Math.max(0,c.hpOf(limb)-q); out.push(limb+" −"+q+(fulgur?" (Fulgur: full damage)":" (¼)")); if(c.hpOf(limb)-q<=0&&ST.items.includes(o)){ o.dropped=true; o.eq=false; itemEvent(ST,o,"dropped"); out.push("the Shield is dropped"); } }
       return "blocked with the Shield"+(out.length?": "+out.join(", "):""); }}
 });
 REG("Something of Note",{
@@ -8494,8 +8592,8 @@ REG("Chastity Device",{
 });
 REG("Hardening Glue",{
   order:5,
-  // a successful Attack on its carrier sets it off: −10 Evasion for the rest of the battle (and the glue is gone)
-  struck(T,o,A,p,dealt){ if(p.type!=="ATT") return; const i=T.items.indexOf(o); if(i>=0) T.items.splice(i,1); addEffect(T,{name:"Hardening Glue",src:"Hardening Glue",mods:{EVA:-10},flags:{battleOnly:1}}); return "Hardening Glue burst: −10 Evasion for the rest of the battle"; }
+  // a successful Attack aimed at it while carried sets it off: −10 Evasion for the rest of the battle (and the glue is gone)
+  itemHit(T,o,A,p){ if(p.type==="GRA") return; const i=T.items.indexOf(o); if(i>=0) T.items.splice(i,1); addEffect(T,{name:"Hardening Glue",src:"Hardening Glue",mods:{EVA:-10},flags:{battleOnly:1}}); return {done:1,txt:"Hardening Glue burst over "+tabName(T)+": −10 Evasion for the rest of the battle"}; }
 });
 const KEY_OK=["Obedience Collar","Shock Collar","Victim Collar","Bell Collar","Handcuffs","Chastity Device"];
 function keyTargets(st){ const L=[]; TABS.forEach(T=>(T.peApplied||[]).forEach(r=>{ const e=BYKEY[r.key]; if(e&&KEY_OK.includes(e.n)&&(!r.by||r.by===TAB_ID(st))) L.push([T,r,e]); })); return L; }
@@ -8698,6 +8796,8 @@ REG("Explosive Crash",{
 const rangedHeld=st=>(st.items||[]).some(o=>itemActive(o)&&itemIs(o,"weapon")&&/^Ranged/.test((tierOf(BYKEY[o.key],o,2)||[""])[0]));
 REG("Special Ammo",{
   order:5,
+  // loaded into a Ranged Weapon (equipped), it can't be aimed at
+  item: {noAim:(st,o)=>!!o.eq},
   proficiency: ["Can unload multiple Ammo equipped to a Weapon from a single Attack.","Each use damages the Weapon by the Ammo's Extra Physical Damage."],
   tierGate(st,o){ return !rangedHeld(st); },
   offensiveRoll(st,o,key){ if(key!=="ATT"||!rangedHeld(st)||!st.roll.weapon) return; const w=st.items.find(x=>x.id===st.roll.weapon); if(!w||!/^Ranged/.test((tierOf(BYKEY[w.key],w,2)||[""])[0])) return; if((o.qty||1)>1) o.qty--; else st.items.splice(st.items.indexOf(o),1);
@@ -8720,7 +8820,10 @@ REG("Mask",{
   // Oral stays Covered whatever the clothing's CD; Mouthful can't hold items in the Mouth (flag mouthShut; Beast Tongue: maskOn in body.js)
   caps(st,o,C){ coverParts(C,["Head"],"Mask"); C.flags.mouthShut=1; }
 });
-REG("Eyewear",{ order:5, immuneTest: tierImmune({Sunglasses:/Flashbang|Flasher|Dazzled/}),
+REG("Eyewear",{ order:5,
+  // under an Enclosed Helmet (read as an Armor piece covering the Head) it can't be aimed at
+  item: {noAim:(st,o)=>o.eq&&!st.simpleCloth&&(st.clothes||[]).some(c=>c.eq!==false&&c.layer==="Armor"&&c.parts&&c.parts.Head)},
+  immuneTest: tierImmune({Sunglasses:/Flashbang|Flasher|Dazzled/}),
   // Prescription: −8 Evasion / Attack / Lewd for its owner while it isn't worn
   always: {mods(st){ const o=(st.items||[]).find(x=>BYKEY[x.key]&&BYKEY[x.key].n==="Eyewear"&&/Prescription/.test(tierName(x))); if(o&&!itemActive(o)) return [["EVA",-8,"Prescription Eyewear not worn"],["ATT",-8,"Prescription Eyewear not worn"],["LEW",-8,"Prescription Eyewear not worn"]]; }} });
 REG("Earwear",{
@@ -8740,7 +8843,9 @@ REG("Skateboard",{ order:30,
 });
 // Kick Scooter: +8 Evasion while equipped (data); every successful Offensive Roll against the rider makes them drop it
 REG("Kick Scooter",{ order:30,
-  equipBlock(st){ return hasName(st,"Serpentine Creature")||hasName(st,"Multi-Legged")?"Characters with Serpentine Creature or Multi-Legged can't ride a Scooter":""; },
+  // equipped to two Arms (both usable)
+  item: {twoArms:1},
+  equipBlock(st){ if(hasName(st,"Serpentine Creature")||hasName(st,"Multi-Legged")) return "Characters with Serpentine Creature or Multi-Legged can't ride a Scooter"; const c=computeFor(st), A=c.parts.filter(p=>/Arm/.test(p.n)&&c.hpOf(p.n)>0&&!st.bound[p.n]); return A.length<2?"A Kick Scooter needs two free Arms":""; },
   struck(T,o,A,p){ if(!OFFR.includes(p.type)&&p.type!=="SPELL") return; o.eq=false; o.dropped=true; itemEvent(T,o,"dropped"); return "Kick Scooter dropped"; }
 });
 REG("Gloves",{ immuneTest: tierImmune({Wool:COLD}) });
@@ -8755,15 +8860,24 @@ REG("Cape",{
 });
 REG("Fake Nails",{
   order:5,
-  equipBlock(st){ return itemsNamed(st,"Gloves").some(g=>!/Fingerless/.test(tierName(g)))?"Fake Nails can't be used with Gloves (except Fingerless)":""; },
+  // not with Gloves (except Fingerless) or Lower Arm Armor
+  equipBlock(st){ if(itemsNamed(st,"Gloves").some(g=>!/Fingerless/.test(tierName(g)))) return "Fake Nails can't be used with Gloves (except Fingerless)"; return !st.simpleCloth&&(st.clothes||[]).some(c=>c.eq!==false&&c.layer==="Armor"&&Object.keys(c.parts||{}).some(p=>/Lower Arm/.test(p)))?"Fake Nails can't be used with Lower Arm Armor":""; },
   // a Lewd Roll with their hands (no other body part picked) gives +5 to the opponent's Sensitivity Roll
   send(st,o,P){ const part=st.roll.part||""; if(P.type==="LEW"&&(!part||/Arm/.test(part))) P.sensBonus=(P.sensBonus|0)+5; }
 });
+// the three pieces; each can be aimed at (Attack or Grapple: Destroyed or Removed) and is listed in o.lost once gone
+const PASTY=[["Right Nipple","Chest",{SEN_N:10}],["Left Nipple","Chest",{SEN_N:10}],["Pussy/Clit","Genitalia",{SEN_P:10,SEN_CT:10}]];
 REG("Pasties",{
   order:5,
   // Nipples and Pussy / Clit stay Covered while worn (−10 Nipple / Clit Sensitivity is data); taken off or lost in battle,
   // those zones get +10 to Lewd Sensitivity Rolls for the rest of the battle
-  caps(st,o,C){ coverParts(C,["Chest","Genitalia"],"Pasties"); },
+  caps(st,o,C){ const lost=o.lost||[]; coverParts(C,["Chest","Genitalia"].filter(z=>!PASTY.some(([n,zz])=>zz===z&&lost.includes(n))),"Pasties"); },
+  // a lost piece takes its −10 away too
+  mods(st,o){ const lost=o.lost||[], L=[]; if(lost.some(n=>/Nipple/.test(n))) L.push(["SEN_N",10,"Pasties (Nipple Pasty gone)"]); if(lost.includes("Pussy/Clit")) L.push(["SEN_CT",10,"Pasties (Pussy/Clit Pasty gone)"]); return L; },
+  itemTargets(st,o){ const lost=o.lost||[]; return PASTY.filter(([n])=>!lost.includes(n)).map(([n])=>({id:"pasty:"+o.id+":"+n,label:n+" Pasty",pen:-20})); },
+  itemTargetHit(st,o,p){ const m=/^pasty:([^:]+):(.+)$/.exec((p.item||{}).id||""); if(!m||m[1]!==o.id) return; const n=m[2], pc=PASTY.find(x=>x[0]===n); if(!pc||(o.lost||[]).includes(n)) return n+" Pasty is already gone";
+    (o.lost=o.lost||[]).push(n); if(st.cur.inBattle) addEffect(st,{name:"Pasties lost ("+n+")",src:"Pasties",mods:pc[2],flags:{battleOnly:1},note:"Exposed: +10 to its Sensitivity Rolls until the end of the battle"});
+    return n+" Pasty "+(p.type==="GRA"?"removed":"destroyed")+": exposed, +10 to its Sensitivity Rolls for the rest of the battle"; },
   unequip(st,o){ if(!st.cur.inBattle) return; addEffect(st,{name:"Pasties lost",src:"Pasties",mods:{SEN_N:10,SEN_P:10,SEN_CT:10},flags:{battleOnly:1},note:"Until the end of the battle"}); return "Nipples, Pussy and Clit exposed: +10 to their Sensitivity Rolls for the rest of the battle"; },
   dropped(st,o){ return REGS.Pasties.unequip(st,o); }
 });
@@ -9069,8 +9183,10 @@ REG("Silicone Butt Plug",{
 });
 REG("Cufflink",{
   order:5,
-  // attached to a coat or jacket: that piece's Max Lower Arm CD is doubled (effMax)
-  itemUI: (st,o,i)=>{ const L=(st.clothes||[]).filter(c=>Object.keys(c.parts||{}).some(p=>/Lower Arm/.test(p))); return L.length?`<label class="inline">On ${sel(`items.${i}.cuffFor`,[["","—"]].concat(L.map(c=>[c.id,c.name])),o.cuffFor||"",'style="width:auto"')}</label>`:'<span class="muted">no clothing with Lower Arms</span>'; },
+  // can't be aimed at with Attacks (it can still be taken)
+  item: {noAim:1},
+  // attached to a coat or jacket (an Outerwear / Overwear piece with Lower Arms, one Cufflink per piece): that piece's Max Lower Arm CD is doubled (effMax)
+  itemUI: (st,o,i)=>{ const L=(st.clothes||[]).filter(c=>/Outerwear|Overwear/.test(c.layer||"")&&Object.keys(c.parts||{}).some(p=>/Lower Arm/.test(p))&&(!c.cuffed||c.cuffed===o.id)); return L.length?`<label class="inline">On ${sel(`items.${i}.cuffFor`,[["","—"]].concat(L.map(c=>[c.id,c.name])),o.cuffFor||"",'style="width:auto"')}</label>`:'<span class="muted">no clothing with Lower Arms</span>'; },
   sync(st,o){ (st.clothes||[]).forEach(c=>{ if(c.cuffed===o.id&&c.id!==o.cuffFor) delete c.cuffed; if(c.id===o.cuffFor) c.cuffed=o.id; }); },
   unequip(st,o){ (st.clothes||[]).forEach(c=>{ if(c.cuffed===o.id) delete c.cuffed; }); },
   dropped(st,o){ REGS.Cufflink.unequip(st,o); }
@@ -9513,7 +9629,7 @@ function afterBind(path,val){
   if(path.startsWith("hpMax.")){ const p=path.slice(6); if(ST.hp[p]!==undefined&&ST.hp[p]>val) ST.hp[p]=val; }
   if(path==="lvl.level"&&val<1) ST.lvl.level=1;
   if(path==="roll.vs"&&ST.roll.counter&&val!==ST.roll.counter.vs) ST.roll.counter=null;
-  { const m=path.match(/^items\.(\d+)\.eq$/); if(m&&val){ const o=ST.items[+m[1]], R=o&&REGS[(BYKEY[o.key]||{}).n]; const why=R&&typeof R.equipBlock==="function"?regSafe(R,"equipBlock",()=>R.equipBlock(ST,o)):""; if(why){ o.eq=false; note(why); return; } } }
+  { const m=path.match(/^items\.(\d+)\.eq$/); if(m&&val){ const o=ST.items[+m[1]], R=o&&REGS[(BYKEY[o.key]||{}).n]; const why=(R&&typeof R.equipBlock==="function"?regSafe(R,"equipBlock",()=>R.equipBlock(ST,o)):"")||(REG_N&&o?regFirst("equipDeny",ST,o):""); if(why){ o.eq=false; note(why); return; } if(o&&itemRec(BYKEY[o.key]).twoArms) o.slot="Both Arms"; } }   // equipDeny: the character can't equip it (Handicapped); twoArms: held in both Arms
   { const m=path.match(/^items\.(\d+)\.eq$/); if(m) itemEvent(ST,ST.items[+m[1]],val?"equip":"unequip"); }
   { const m=path.match(/^(items|clothes)\.(\d+)\.eq$/); if(m&&auto("equipAP")&&ST.cur.inBattle){ const cl=m[1]==="clothes"; let c=cl?2:1;
       if(!cl&&val){ const it=ST.items[+m[2]]; it.eqTurn=ST.cur.turn; if(regRule(ST,"hiddenStash")&&BYKEY[it.key]&&itemProps(BYKEY[it.key],it).w<=1) it.wasHidden=1; }

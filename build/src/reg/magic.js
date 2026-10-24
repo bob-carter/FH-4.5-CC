@@ -304,7 +304,7 @@ REG("Fixed",{
 REG("Flight",{
   order:5,
   // Airborne, an extra Evasion Roll after a failed one, the trap / Knock Down immunities, free movement; overrides Levitation
-  spellFx: (t,x)=>{ if(x.apply&&x.target&&!x.target.status.some(s=>s.name==="Airborne")) x.target.status.push({name:"Airborne",turns:null,src:"Flight"}); return {flags:{airborne:1,freeMove:1,liftRetry:1},immune:LIFT_IMMUNE.slice(),note:"Airborne; one more Evasion Roll after a failed one; immune to Knock Down and traps; moves freely while Threatened / Surrounded. Restraints don't disable Evasion or movement (by hand); forced off while Airborne: 20% Max HP fall damage and Knock Down (by hand)"}; },
+  spellFx: (t,x)=>{ if(x.apply&&x.target&&!x.target.status.some(s=>s.name==="Airborne")) x.target.status.push({name:"Airborne",turns:null,src:"Flight"}); return {flags:{airborne:1,freeMove:1,liftRetry:1,fallOnLoss:1,restraintFree:1},immune:LIFT_IMMUNE.slice(),note:"Airborne; one more Evasion Roll after a failed one; immune to Knock Down and traps; moves freely while Threatened / Surrounded. Restraints don't disable Evasion or movement; forced off while Airborne: 20% Max Total HP fall damage to every part and Knock Down"}; },
   // the Spell gone: the Airborne it gave ends too
   always: {turnStart(st,notes){ if(!fxNamed(st,"Flight")&&st.status.some(s=>s.name==="Airborne"&&s.src==="Flight")){ st.status=st.status.filter(s=>!(s.name==="Airborne"&&s.src==="Flight")); notes.push("Flight ended: Grounded"); } }},
   reaction: {has:()=>!!fxFlag(ST,"liftRetry"),when:p=>(p.done||[]).includes("EVA")&&!p.liftRetry,label:"Another Evasion (Levitation / Flight)",run:p=>{ p.liftRetry=1; p.done=p.done.filter(k=>k!=="EVA"); (ST.incoming=ST.incoming||[]).includes(p)||ST.incoming.push(p); return {txt:"Evasion can be rolled again"}; }}
@@ -471,7 +471,8 @@ REG("Incendium: Corrupted",{
 REG("Incendium: Pure",{
   // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
   // a hit that deals Direct Damage: roll a die the size of the damage dealt; that much Mana moves from the target to the attacker
-  imbue: {rolls:["ATT"],status:{n:"Mana Burn",at:"any"},land:p=>{ const d=p._dealt|0; if(d<1) return ""; const A=tabOf(p.fromId); const n=Math.min(rnd(d),ST.cur.mm); ST.cur.mm-=n; if(A) A.cur.mm+=n; return "Incendium: d"+d+" → "+n+" Mana drained"; }}
+  // itemX: Items aimed at take double damage
+  imbue: {rolls:["ATT"],itemX:2,status:{n:"Mana Burn",at:"any"},land:p=>{ const d=p._dealt|0; if(d<1) return ""; const A=tabOf(p.fromId); const n=Math.min(rnd(d),ST.cur.mm); ST.cur.mm-=n; if(A) A.cur.mm+=n; return "Incendium: d"+d+" → "+n+" Mana drained"; }}
 });
 REG("Incorporeal",{
   // boosted: its Mana cost uses this Spell tier
@@ -537,7 +538,7 @@ REG("Level Drain",{
 const LIFT_IMMUNE=["Knock Down","Shinobi No Jutsu: Traps","Rune Trap","Sticky Goop: Gooey Trap","Devious Trap","Earthquake"];
 REG("Levitation",{
   // neither Grounded nor Airborne; an extra Evasion Roll after a failed one (the Flight reaction); the trap / Knock Down immunities
-  spellFx: ()=>({flags:{liftRetry:1},immune:LIFT_IMMUNE.slice(),note:"Neither Grounded nor Airborne; one more Evasion Roll after a failed one; immune to Knock Down and traps. Restraints don't disable Evasion or movement (by hand)"})
+  spellFx: ()=>({flags:{liftRetry:1,restraintFree:1},immune:LIFT_IMMUNE.slice(),note:"Neither Grounded nor Airborne; one more Evasion Roll after a failed one; immune to Knock Down and traps. Restraints don't disable Evasion or movement"})
 });
 REG("Lewd Healing",{
   rules: {lewdHealing:1}
@@ -808,9 +809,14 @@ REG("Reverse Shadow Puppetry",{
 REG("Reversed Fortune",{
   spellFx: ()=>({flags:{reverse:1},note:"Their contests are reversed: wins become losses and vice versa"})
 });
+// a healing Spell cast at an Undead opponent: an Attack Roll they Challenge with Resistance or Struggle; the record's spellLand applies it
+const undeadFoe=t=>!!t&&t!==ST&&!isAlly(t,ST)&&hasName(t,"Undead");
+function sendAtUndead(t,name,extra){ const r=rollTotal(ST,"ATT"); pushIncoming(t,ST,Object.assign({type:"ATT",label:name+" (against Undead)",total:r.total,dmg:0,def:["RES","STR"],textSpell:name,landBy:name},extra)); return name+" sent at "+tabName(t)+" as an Attack Roll ("+r.total+"): Resistance or Struggle to Challenge"; }
 REG("Revive",{
+  // against an Undead opponent: an Attack Roll; landed, they are Defeated outright
+  spellLand(p){ C=computeFor(ST); C.parts.forEach(x=>{ ST.hp[x.n]=0; }); return "Revive: the Undead "+tabName(ST)+" is Defeated"; },
   // parts at 0 back to 1 HP; a revived Heroine's PP goes down to 500
-  spell: t=>{ const tC=computeFor(t); let n=0; tC.parts.forEach(p=>{ if(tC.hpOf(p.n)<=0){ t.hp[p.n]=1; n++; } }); const pp=n&&t.id.type==="Heroine"&&(t.cur.pp|0)>500; if(pp) t.cur.pp=500; return tabName(t)+" revived ("+n+" parts at 1 HP"+(pp?", PP 500":"")+")"; }
+  spell: t=>{ if(undeadFoe(t)) return sendAtUndead(t,"Revive"); const tC=computeFor(t); let n=0; tC.parts.forEach(p=>{ if(tC.hpOf(p.n)<=0){ t.hp[p.n]=1; n++; } }); const pp=n&&t.id.type==="Heroine"&&(t.cur.pp|0)>500; if(pp) t.cur.pp=500; return tabName(t)+" revived ("+n+" parts at 1 HP"+(pp?", PP 500":"")+")"; }
 });
 REG("Rewind",{
   order:60,
@@ -883,12 +889,19 @@ REG("Skilled Support",{
   rules: {secondFxRoll:1}
 });
 REG("Slow Heal",{
-  spellFx: t=>({tick:{heal:HEALPCT[tierIx(t)],physEvery:2},unique:1,sustained:false,flags:{battleOnly:1},note:"Restores "+HEALPCT[tierIx(t)]+"% of Max Total HP at the start of every turn until the battle ends; one Physical Status Effect removed every second turn"})
+  // against an Undead opponent: an Attack Roll; landed, the healing becomes damage each turn, with that much PP gained
+  spellLand(p){ const tier=p.healTier|0; addEffect(ST,{name:"Slow Heal (Undead)",src:p.from,unique:1,tick:{harm:HEALPCT[tier]},flags:{battleOnly:1},note:"−"+HEALPCT[tier]+"% of Max Total HP and that much PP at the start of every turn until the battle ends"}); return "Slow Heal turned on the Undead: −"+HEALPCT[tier]+"% Max Total HP and PP every turn"; },
+  spellFx: (t,x)=>x&&x.apply&&undeadFoe(x.target)?{skip:sendAtUndead(x.target,"Slow Heal",{healTier:tierIx(t)})}:({tick:{heal:HEALPCT[tierIx(t)],physEvery:2},unique:1,sustained:false,flags:{battleOnly:1},note:"Restores "+HEALPCT[tierIx(t)]+"% of Max Total HP at the start of every turn until the battle ends; one Physical Status Effect removed every second turn"})
 });
 REG("Sonic Boom",{
   special: {spell:1,dice:200,noMods:1,dmg:x=>fl((PK_BASE(x.tier)+C.stats.SD)*(x.sdF||1))*(hasName(ST,"Amplify")?2:1),info:()=>({sonic:1,shatter:hasName(ST,"Defense Shatter")})}
 });
 REG("Soothing Aura",{
+  order:20,
+  // Near Undead: a Resistance or Struggle Roll of 50+ each turn (whichever is better), or every body part takes the healing as damage, with that much PP
+  always: {turnStart(st,notes){ if(!hasName(st,"Undead")) return; const src=TABS.find(t=>t!==st&&rangeBetween(st,t)==="Near"&&fxNamed(t,"Soothing Aura")); if(!src) return; const e=fxNamed(src,"Soothing Aura"), pct=(e.tick&&e.tick.heal)|0; if(!pct) return;
+    const c=computeFor(st), k=!c.dice.disabled.has("STR")&&(c.dice.STR|0)>(c.dice.RES|0)?"STR":"RES"; if(rollCheck(st,k,50,"Soothing Aura")){ notes.push("Soothing Aura: resisted ("+RNAME[k]+" 50+)"); return; }
+    let pp=0; c.parts.forEach(p=>{ const d=Math.ceil(c.maxOf(p.n)*pct/100); st.hp[p.n]=Math.max(0,c.hpOf(p.n)-d); pp+=d; }); st.cur.pp=Math.min(c.ppMax,(st.cur.pp|0)+pp); notes.push("Soothing Aura (Undead): −"+pct+"% HP to every body part, +"+pp+" PP"); }},
   spellFx: t=>({tick:{heal:HEALPCT[tierIx(t)],all:1,physEvery:2},note:"Restores "+HEALPCT[tierIx(t)]+"% of each body part's HP at the start of every turn; Physical Status Effects removed every second turn"})
 });
 REG("Soul Absorption",{
