@@ -132,6 +132,11 @@ Entries that passed (ok / fixed) or were logged as gap with a "Left:" piece that
 
 Each piece: read the rule text again, implement it, test it, update the verdict note (drop the piece from "Left:"). A rules check per new shared system in 7b. One version per sub-phase (7a, 7b).
 
+### Phase 8: the user's picks (after v0.4.28)
+User decision (2026-10-24): GM / narrative calls and entries that need extra character sheets are skipped entirely (the player handles them by hand).
+- **8a, three large tables (v0.4.29):** Talisman User (Barrier and Chastity Talismans, the −50 targeting penalty, Mana-doubling options, Sustained 3-turn upkeep), Apothecary (Milk doubling, immunities, Sustained Spells, Elementals, Characteristics, consumed-status variants, Lasting effects, level-up upgrades), Item Proficiency (the per-category effects).
+- **8b, fifteen entries (v0.4.30):** Battle Dancer, Draconic Spirit, One Spell Pony, Shinobi No Jutsu, Super Mode Transformation, Tarnished Heart, Armor Piercing Blow, Breath Play, Flex, Shield Mastery, Armory Creation, Static Charge, Roller Skates, Steel Chains, Mana Barrier's Barrier Burst strength check. Their "Left:" texts are in `REMAINING-GAPS.md`.
+
 ## 4. How to check one batch
 
 1. Run `node build/test/check-entry.js` for each entry in the batch. Read the rule text clause by clause, and mark each clause automated / by hand / missing / wrong.
