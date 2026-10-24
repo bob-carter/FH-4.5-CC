@@ -148,7 +148,7 @@ REG("Come Get Some",{
 REG("Concentrated Mana Milk",{
   order:30,
   // Mana lost through Lactation ×2 / ×4 / ×6
-  sensPre(st,o){ const zone=st.roll.zone||"P"; if((zone==="B"||zone==="N")&&st.status.some(s=>s.name==="Lactating")) st.cur.manaX=(st.cur.manaX??1)*([2,4,6][o.tier|0]||2); },
+  sensPre(st,o){ const zone=st.roll.zone||"P"; if((zone==="B"||zone==="N")&&st.status.some(s=>s.name==="Lactating")) st.cur.lactX=(st.cur.lactX??1)*([2,4,6][o.tier|0]||2); },
   // Milk Jugs suckled from her ×2 / ×4 / ×6
   onSpell:{ "Suckle"(t,o,caster,r){ if(!/MJ from/.test(String(r))) return r; const k=[2,4,6][o.tier|0]||2, got=boosted(caster,"Suckle")?100:50; trkAdd(caster,"mj",got*(k-1)); return r+" · Concentrated Mana Milk ×"+k+" ("+got*k+" MJ)"; } }
 });
@@ -1053,7 +1053,7 @@ REG("Weapon Of Ass Destruction",{
 REG("White Fountain",{
   order:30,
   // permanently Lactating
-  sync(st){ if(!st.status.some(s=>s.name==="Lactating")) st.status.push({name:"Lactating",turns:null}); }
+  sync(st){ lactCause(st,"White Fountain"); }
 });
 REG("White Projectile",{
   special: {roll:"ATT",anyRange:1,noDmg:1,replace:1,cost:{AP:1},

@@ -756,7 +756,7 @@ REG("D.R.A.I.N (Detain Remove Analyze Isolate Negate)",{
   // Spell. The random Special Status Effects on low rolls are rule text.
   itemUI: (st,o,i)=>{ const L=TABS.filter(t=>t!==st&&!isAlly(t,st)); return L.length?`<label class="inline">At ${sel(`items.${i}.to`,L.map(t=>[TAB_ID(t),tabName(t)]),o.to||TAB_ID(L[0]),'style="width:auto"')}</label>`:""; },
   use: {cost:{AP:2},run(st,o){ const t=tabOf(o.to)||TABS.find(x=>x!==st&&!isAlly(x,st)); if(!t) return false; if(hasName(t,"Mundane")) return tabName(t)+" is immune (Mundane)"; const r=rollTotal(t,"RES"); if(r.total>=70) return tabName(t)+" resists (Resistance "+r.total+")";
-    if(!t.status.some(s=>s.name==="Lactating")) t.status.push({name:"Lactating",turns:null}); addEffect(t,{name:"D.R.A.I.N",src:tabName(st),unique:1,turns:null,flags:{drain:1},note:"Milk sprays after every Attack and Spell until the battle ends"}); return tabName(t)+" is drained (Resistance "+r.total+")"; }},
+    lactCause(t,"D.R.A.I.N"); addEffect(t,{name:"D.R.A.I.N",src:tabName(st),unique:1,turns:null,flags:{drain:1},note:"Milk sprays after every Attack and Spell until the battle ends"}); return tabName(t)+" is drained (Resistance "+r.total+")"; }},
   always: {afterRoll(st,res){ if(!fxNamed(st,"D.R.A.I.N")) return; const t=st.roll.type||""; if(t.startsWith("SPELL")||t.startsWith("TSPELL")) log("D.R.A.I.N",sensAs(st,"N",-10,"D.R.A.I.N")); else if(["ATT","GRA","LEW","VIO"].includes(t)) log("D.R.A.I.N",sensAs(st,"B",-10,"D.R.A.I.N")); },
     battleEnd(st){ const e=fxNamed(st,"D.R.A.I.N"); if(e) removeEffect(st,e.id); }}
 });

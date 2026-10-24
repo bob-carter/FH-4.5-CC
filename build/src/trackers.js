@@ -34,12 +34,15 @@ function talismanUse(tier){ regFire("castPaid",ST,tier); }
 
 // ---- marks and stacks that other characters leave on this one
 function stackFx(st,name,src,key,v,note){ const o=fxNamed(st,name); if(o){ o.mods[key]=(o.mods[key]|0)+v; o.count=(o.count|0)+1; if(note) o.note=note(o); return o; } const e=addEffect(st,{name,src,mods:{[key]:v},count:1}); if(e&&note) e.note=note(e); return e; }
-// semen they leave in whoever they penetrate (called when they ejaculate): their cumInto calls, then the receiver's semen
-const CUM_AT={Outside:0,Oral:1,Ass:2,Pussy:3};
-function cumHook(st){ const out=[];
+// semen they leave in whoever they penetrate (called when they ejaculate): their cumInto calls, then the receiver's semen.
+// A Willing Ejaculation also costs the receiver Mana: Outside 25 (avoided with an Evasion Roll), Oral 50, Ass 100, Pussy 200 (semenGuard blocks it)
+const CUM_AT={Outside:0,Oral:1,Ass:2,Pussy:3}, CUM_MANA=[25,50,100,200];
+function cumHook(st,willing){ const out=[]; let inside=0;
   TABS.forEach(t=>{ if(t===st) return; Object.entries(t.penBy||{}).forEach(([hole,b])=>{ if(!b||b.by!==TAB_ID(st)) return;
     out.push(...regFire("cumInto",st,t,hole).filter(x=>typeof x==="string"));
+    if(willing&&hole in CUM_AT&&(t.pen[hole]|0)>0){ inside=1; if(!regFirst("semenGuard",t,hole,st)&&auto("sensMana")){ const m=Math.min(t.cur.mm|0,CUM_MANA[CUM_AT[hole]]); t.cur.mm=(t.cur.mm|0)-m; out.push(tabName(t)+" Mana −"+m+" ("+hole+")"); } }
     { const b=bcSemen(t,hole,st); if(b) out.push(tabName(t)+": "+b); } }); });
+  if(willing&&!inside) out.push("Outside: whoever it lands on loses "+CUM_MANA[0]+" Mana unless they Evade");
   return out.length?" · "+out.join(" · "):""; }
 
 // ---- traps on a position (Devious Trap, Rune Trap): triggered when an opponent enters or leaves that group

@@ -145,6 +145,14 @@ function moreDefended(p,k){ const A=tabOf(p.fromId); let t=regText(regFire("defe
   t+=regText(regFire("defended@30-",ST,p,k,A)); if(A) t+=regText(regFire("missed@30-",A,p,k,ST)); return t; }
 // forced Lactation happens unless a record resists it (lactResist: Stubborn Teats)
 function lactForce(st){ return !regFirst("lactResist",st); }
+// a cause of Lactation: they stack, each one adds to the Milk and Mana sprayed
+function lactCause(st,src){ let s=st.status.find(x=>x.name==="Lactating"); if(!s){ s={name:"Lactating",turns:null}; st.status.push(s); } const L=s.causes=s.causes||[]; if(src&&!L.includes(src)) L.push(src); return s; }
+// a Breast / Nipple Sensitivity Roll while Lactating sprays Max MM ÷ 25 Milk Jugs and Mana per cause (×lactX); at 0 Mana, Max HP ÷ 5 Milk Jugs.
+// Lactation Mana loss is skipped by lactManaFree (Lajja); the Milk is kept only by a gatherer (rule milkGather)
+function lactSpray(st,c){ const s=st.status.find(x=>x.name==="Lactating"), x=st.cur.lactX??1; delete st.cur.lactX; if(!s) return ""; const n=Math.max(1,(s.causes||[]).length);
+  const dry=(st.cur.mm|0)<=0; let mj, mana=0; if(!dry){ mj=fl(c.stats.MM/25)*n; if(!regFirst("lactManaFree",st)) mana=Math.min(st.cur.mm,fl(mj*x)); } else mj=fl(c.totalHPmax/5)*n;
+  if(auto("sensMana")) st.cur.mm-=mana; if(regRule(st,"milkGather")) trkAdd(st,"mj",mj);
+  return "Lactation: "+mj+" MJ sprayed"+(n>1?" ("+n+" causes)":"")+(mana?", Mana −"+mana:dry?" (no Mana: Max HP ÷ 5)":"")+(regRule(st,"milkGather")?" (gathered)":""); }
 // actions that trigger a Non-Erotic Sensitivity Roll for the roller (Aphrodisiac Fluid, Fetish Fuel)
 function actionTriggers(name){ const out=[]; if(fxFlag(ST,"aphroFluid")) out.push("Aphrodisiac Fluid: "+sensAs(ST,"NE",-10,"Aphrodisiac Fluid")); const f=fxFlag(ST,"fetish"); if(f&&name&&f.flags.fetish===name) out.push("Fetish Fuel: "+sensAs(ST,"NE",0,"Fetish Fuel")); return out.join(" · "); }
 // target selection: the records' targets calls

@@ -2229,7 +2229,7 @@ const ENC_ACT={
       if(d>0&&regRule(ST,"masochist")&&!(ST.ejac.refractory>0)) prompt_("Masochist","The hit lets you make a Lewd or Violate Roll for a Willing Ejaculation regardless of PP.",[{label:"OK",fn:"none"}]); if(ST.hp[part]<=0){ const sb=sustainBreak(ST,part+" at 0 HP"); if(sb) msg+=" · "+sb; } const A=tabOf(p.fromId); if(A) msg+=penInterruptCheck(ST,A,p,d); C=compute(ST); if(ST.id.type==="Enemy"&&C.hpOf("Main Body")<=0&&regRule(ST,"avatar")) msg+=" · Avatar: not Defeated, its Traits are disabled"; else if(ST.id.type==="Enemy"&&C.hpOf("Main Body")<=0&&releaseAll(ST)) msg+=" · defeated: lets go of everyone"; }
     else if(p.type==="GRA"){ ST.bound[p.part]=true; ST.boundStr=ST.boundStr||{}; ST.boundStr[p.part]=p.bstr; ST.boundBy=ST.boundBy||{}; ST.boundBy[p.part]={by:p.fromId,name:p.from}; ST.boundBy[p.part].with=p.using||""; msg=p.part+" Bound (strength "+p.bstr+")"+bcBound(p); }
     else if(p.type==="LEW"||p.type==="VIO"){ const R=ST.roll; R.zone=p.zone; R.src=p.type==="LEW"?"Lewd":"Violate"; const h=holeFor(p.zone); if(p.type==="VIO"&&h&&h in ST.pen){ const lim=Math.min(ST.penMax??6,/^Item:/.test(p.using||"")?5:9), was=ST.pen[h]|0; ST.pen[h]=Math.min(lim,was+1); ST.penBy=ST.penBy||{}; ST.penBy[h]={by:p.fromId,name:p.from,with:p.using||"Cock"}; msg=h+" penetration Stage "+ST.pen[h]+(was>=lim?" (held at the character's limit)":"")+" · "; { const AF=tabOf(p.fromId); if(AF&&/Arm/.test(p.using||"")&&(h==="Pussy"||h==="Ass")&&ST.pen[h]>=5&&regRule(AF,"fistDeep")&&!(ENC.fistDeep||[]).some(f=>f.t===TAB_ID(ST)&&f.hole===h)){ (ENC.fistDeep=ENC.fistDeep||[]).push({t:TAB_ID(ST),hole:h,side:sideOf(AF),by:p.fromId}); msg+="Fist Deep: +30 Violate (Cock / Tentacle) on this "+h+" for "+tabName(AF)+"'s team · "; } } } C=compute(ST); msg+=bcLewd(p); const A1=tabOf(p.fromId); if(A1&&p.type==="VIO"&&regRule(A1,"gSpot")&&(ST.pen.Pussy|0)>=4&&holeFor(p.zone)==="Pussy") ST.cur.sensMul=4; if(A1&&regRule(A1,"lewdHealing")) ST.cur.lewdHeal=1;
-      if(p.gentle){ const n=C.dice.SEN; if(auto("sensPP")) ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+n); msg+="Gentle Lover: +"+n+" PP without a Sensitivity Roll"; } else if(p.noSens) msg+="Sensitivity Roll held back"; else { const kc=R.cloth; if(p.bareSkin) R.cloth="0"; if(p.noNegSens) ST.cur.noNegSens=1; const ex=(p.sensBonus|0); ST.cur.lastHit=p.total|0; if(p.ppX) ST.cur.ppX=p.ppX; if(p.sexDmgX){ ST.cur.sexDmgX=p.sexDmgX; ST.cur.manaX=(ST.cur.manaX??1)*p.sexDmgX; } if(p.sensCut) ST.cur.sensCut=p.sensCut; if(p.bloom) ST.cur.bloomX=1; if(p.barPen) ST.cur.barPenX=1; if(p.milker){ const lac=ST.status.some(s=>s.name==="Lactating"); const lj=lac&&!!regFirst("lactManaFree",ST); if(lac&&!lj) ST.cur.manaX=3; if(lj) msg+="Lajja: no Mana lost from Lactation · "; else if(regBoost(tabOf(p.fromId),"milkerLactates")){ if(!lac&&lactForce(ST)) ST.status.push({name:"Lactating",turns:null}); const r=rnd(25); ST.cur.mm=Math.max(0,ST.cur.mm-r); msg+="Milker Tentacle: Lactating, d25 = "+r+" Mana lost · "; } else if(lac) msg+="Milker Tentacle: Lactation Mana loss ×3 · "; } doSensRoll(ex,"from "+p.from); const s1=R.lastS?R.lastS.total:""; if(p.doubleSens) doSensRoll(ex,"from "+p.from+" (second roll)"); R.cloth=kc; msg+="Sensitivity Roll "+s1+(p.doubleSens?" and "+(R.lastS?R.lastS.total:""):"")+(ex?" (+"+ex+")":""); } openSec(ST,"s2"); }
+      if(p.gentle){ const n=C.dice.SEN; if(auto("sensPP")) ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+n); msg+="Gentle Lover: +"+n+" PP without a Sensitivity Roll"; } else if(p.noSens) msg+="Sensitivity Roll held back"; else { const kc=R.cloth; if(p.bareSkin) R.cloth="0"; if(p.noNegSens) ST.cur.noNegSens=1; const ex=(p.sensBonus|0); ST.cur.lastHit=p.total|0; if(p.ppX) ST.cur.ppX=p.ppX; if(p.sexDmgX){ ST.cur.sexDmgX=p.sexDmgX; ST.cur.manaX=(ST.cur.manaX??1)*p.sexDmgX; } if(p.sensCut) ST.cur.sensCut=p.sensCut; if(p.bloom) ST.cur.bloomX=1; if(p.barPen) ST.cur.barPenX=1; if(p.milker){ const lac=ST.status.some(s=>s.name==="Lactating"); const lj=lac&&!!regFirst("lactManaFree",ST); if(lac&&!lj) ST.cur.lactX=(ST.cur.lactX??1)*3; if(lj) msg+="Lajja: no Mana lost from Lactation · "; else if(regBoost(tabOf(p.fromId),"milkerLactates")){ if(!lac&&lactForce(ST)) lactCause(ST,"Milker Tentacle"); const r=rnd(25); ST.cur.mm=Math.max(0,ST.cur.mm-r); msg+="Milker Tentacle: Lactating, d25 = "+r+" Mana lost · "; } else if(lac) msg+="Milker Tentacle: Lactation Mana loss ×3 · "; } doSensRoll(ex,"from "+p.from); const s1=R.lastS?R.lastS.total:""; if(p.doubleSens) doSensRoll(ex,"from "+p.from+" (second roll)"); R.cloth=kc; msg+="Sensitivity Roll "+s1+(p.doubleSens?" and "+(R.lastS?R.lastS.total:""):"")+(ex?" (+"+ex+")":""); } openSec(ST,"s2"); }
     else if(p.type==="CUR"){ msg=curseLanded(p); openSec(ST,"s8"); }
     if(S&&S.land){ const t=S.land(p); if(t) msg+=" · "+t; }
     if((p.type==="LEW"||p.type==="VIO")&&ST.roll.lastS&&ST.roll.lastS.total>=56){ const A2=tabOf(p.fromId); if(A2&&regRule(A2,"levelDrain")&&!p.gentle&&!p.noSens&&!resCheck(ST,ST.roll.lastS.total,"Level Drain")){ ST.lvl.level=Math.max(1,ST.lvl.level-1); ST.cur.drained=(ST.cur.drained|0)+1; msg+=" · Level Drain: −1 Level (restored after battle)"; } }
@@ -2952,12 +2952,15 @@ function talismanUse(tier){ regFire("castPaid",ST,tier); }
 
 // ---- marks and stacks that other characters leave on this one
 function stackFx(st,name,src,key,v,note){ const o=fxNamed(st,name); if(o){ o.mods[key]=(o.mods[key]|0)+v; o.count=(o.count|0)+1; if(note) o.note=note(o); return o; } const e=addEffect(st,{name,src,mods:{[key]:v},count:1}); if(e&&note) e.note=note(e); return e; }
-// semen they leave in whoever they penetrate (called when they ejaculate): their cumInto calls, then the receiver's semen
-const CUM_AT={Outside:0,Oral:1,Ass:2,Pussy:3};
-function cumHook(st){ const out=[];
+// semen they leave in whoever they penetrate (called when they ejaculate): their cumInto calls, then the receiver's semen.
+// A Willing Ejaculation also costs the receiver Mana: Outside 25 (avoided with an Evasion Roll), Oral 50, Ass 100, Pussy 200 (semenGuard blocks it)
+const CUM_AT={Outside:0,Oral:1,Ass:2,Pussy:3}, CUM_MANA=[25,50,100,200];
+function cumHook(st,willing){ const out=[]; let inside=0;
   TABS.forEach(t=>{ if(t===st) return; Object.entries(t.penBy||{}).forEach(([hole,b])=>{ if(!b||b.by!==TAB_ID(st)) return;
     out.push(...regFire("cumInto",st,t,hole).filter(x=>typeof x==="string"));
+    if(willing&&hole in CUM_AT&&(t.pen[hole]|0)>0){ inside=1; if(!regFirst("semenGuard",t,hole,st)&&auto("sensMana")){ const m=Math.min(t.cur.mm|0,CUM_MANA[CUM_AT[hole]]); t.cur.mm=(t.cur.mm|0)-m; out.push(tabName(t)+" Mana −"+m+" ("+hole+")"); } }
     { const b=bcSemen(t,hole,st); if(b) out.push(tabName(t)+": "+b); } }); });
+  if(willing&&!inside) out.push("Outside: whoever it lands on loses "+CUM_MANA[0]+" Mana unless they Evade");
   return out.length?" · "+out.join(" · "):""; }
 
 // ---- traps on a position (Devious Trap, Rune Trap): triggered when an opponent enters or leaves that group
@@ -3436,6 +3439,14 @@ function moreDefended(p,k){ const A=tabOf(p.fromId); let t=regText(regFire("defe
   t+=regText(regFire("defended@30-",ST,p,k,A)); if(A) t+=regText(regFire("missed@30-",A,p,k,ST)); return t; }
 // forced Lactation happens unless a record resists it (lactResist: Stubborn Teats)
 function lactForce(st){ return !regFirst("lactResist",st); }
+// a cause of Lactation: they stack, each one adds to the Milk and Mana sprayed
+function lactCause(st,src){ let s=st.status.find(x=>x.name==="Lactating"); if(!s){ s={name:"Lactating",turns:null}; st.status.push(s); } const L=s.causes=s.causes||[]; if(src&&!L.includes(src)) L.push(src); return s; }
+// a Breast / Nipple Sensitivity Roll while Lactating sprays Max MM ÷ 25 Milk Jugs and Mana per cause (×lactX); at 0 Mana, Max HP ÷ 5 Milk Jugs.
+// Lactation Mana loss is skipped by lactManaFree (Lajja); the Milk is kept only by a gatherer (rule milkGather)
+function lactSpray(st,c){ const s=st.status.find(x=>x.name==="Lactating"), x=st.cur.lactX??1; delete st.cur.lactX; if(!s) return ""; const n=Math.max(1,(s.causes||[]).length);
+  const dry=(st.cur.mm|0)<=0; let mj, mana=0; if(!dry){ mj=fl(c.stats.MM/25)*n; if(!regFirst("lactManaFree",st)) mana=Math.min(st.cur.mm,fl(mj*x)); } else mj=fl(c.totalHPmax/5)*n;
+  if(auto("sensMana")) st.cur.mm-=mana; if(regRule(st,"milkGather")) trkAdd(st,"mj",mj);
+  return "Lactation: "+mj+" MJ sprayed"+(n>1?" ("+n+" causes)":"")+(mana?", Mana −"+mana:dry?" (no Mana: Max HP ÷ 5)":"")+(regRule(st,"milkGather")?" (gathered)":""); }
 // actions that trigger a Non-Erotic Sensitivity Roll for the roller (Aphrodisiac Fluid, Fetish Fuel)
 function actionTriggers(name){ const out=[]; if(fxFlag(ST,"aphroFluid")) out.push("Aphrodisiac Fluid: "+sensAs(ST,"NE",-10,"Aphrodisiac Fluid")); const f=fxFlag(ST,"fetish"); if(f&&name&&f.flags.fetish===name) out.push("Fetish Fuel: "+sensAs(ST,"NE",0,"Fetish Fuel")); return out.join(" · "); }
 // target selection: the records' targets calls
@@ -4031,7 +4042,7 @@ REG("Come Get Some",{
 REG("Concentrated Mana Milk",{
   order:30,
   // Mana lost through Lactation ×2 / ×4 / ×6
-  sensPre(st,o){ const zone=st.roll.zone||"P"; if((zone==="B"||zone==="N")&&st.status.some(s=>s.name==="Lactating")) st.cur.manaX=(st.cur.manaX??1)*([2,4,6][o.tier|0]||2); },
+  sensPre(st,o){ const zone=st.roll.zone||"P"; if((zone==="B"||zone==="N")&&st.status.some(s=>s.name==="Lactating")) st.cur.lactX=(st.cur.lactX??1)*([2,4,6][o.tier|0]||2); },
   // Milk Jugs suckled from her ×2 / ×4 / ×6
   onSpell:{ "Suckle"(t,o,caster,r){ if(!/MJ from/.test(String(r))) return r; const k=[2,4,6][o.tier|0]||2, got=boosted(caster,"Suckle")?100:50; trkAdd(caster,"mj",got*(k-1)); return r+" · Concentrated Mana Milk ×"+k+" ("+got*k+" MJ)"; } }
 });
@@ -4936,7 +4947,7 @@ REG("Weapon Of Ass Destruction",{
 REG("White Fountain",{
   order:30,
   // permanently Lactating
-  sync(st){ if(!st.status.some(s=>s.name==="Lactating")) st.status.push({name:"Lactating",turns:null}); }
+  sync(st){ lactCause(st,"White Fountain"); }
 });
 REG("White Projectile",{
   special: {roll:"ATT",anyRange:1,noDmg:1,replace:1,cost:{AP:1},
@@ -6385,9 +6396,11 @@ REG("Double Cast",{
 });
 REG("Dribble",{
   order:20,
+  // gathers Milk (Base Mechanics: Thermos, S.P.L.U.R and Dribble gather it)
+  rules: {milkGather:1},
   // taken again: self-cast for 0 AP
   apCost(st,o,w,spell,ts){ if(ts&&ts.name==="Dribble"&&boosted(st,"Dribble")&&(!st.roll.vs||st.roll.vs===TAB_ID(st))) return 0; },
-  spellFx: (t,x)=>{ if(x.apply&&!x.target.status.some(s=>s.name==="Lactating")&&lactForce(x.target)) x.target.status.push({name:"Lactating",turns:null}); return {sustained:false,turns:1,note:"Lactating (recasting doubles Milk Jugs and Mana loss once)"}; }
+  spellFx: (t,x)=>{ if(x.apply&&lactForce(x.target)) lactCause(x.target,"Dribble"); return {sustained:false,turns:1,note:"Lactating (recasting doubles Milk Jugs and Mana loss once)"}; }
 });
 REG("Earthquake",{
   spell: (t,tier)=>{ const s={Minor:20,Moderate:40,Major:60,Monumental:80,Magnificent:100}[tier]||20; const L=TABS.filter(x=>x!==ST&&!fxFlag(x,"airborne")); const down=L.filter(x=>!rollCheck(x,"STR",s,"Earthquake"));
@@ -8018,7 +8031,7 @@ REG("Lactation",{
   orders: {battleStart:10.04},
   // after Glow and Pheromone
   battleStart(st){ return curseAct(st,"Lactation"); },
-  curse: {noRoll:1,on:st=>{ statusOn(st,"Lactating"); return "Lactating"; },forced:st=>sensAs(st,"B",0,"Lactation")}
+  curse: {noRoll:1,on:st=>{ lactCause(st,"Lactation"); return "Lactating"; },forced:st=>sensAs(st,"B",0,"Lactation")}
 });
 REG("Lesser",{
   boostScale(st){ if(boosted(st,"Rebellious Brat")) return (k,v)=>v*2; },
@@ -8960,7 +8973,7 @@ REG("D.R.A.I.N (Detain Remove Analyze Isolate Negate)",{
   // Spell. The random Special Status Effects on low rolls are rule text.
   itemUI: (st,o,i)=>{ const L=TABS.filter(t=>t!==st&&!isAlly(t,st)); return L.length?`<label class="inline">At ${sel(`items.${i}.to`,L.map(t=>[TAB_ID(t),tabName(t)]),o.to||TAB_ID(L[0]),'style="width:auto"')}</label>`:""; },
   use: {cost:{AP:2},run(st,o){ const t=tabOf(o.to)||TABS.find(x=>x!==st&&!isAlly(x,st)); if(!t) return false; if(hasName(t,"Mundane")) return tabName(t)+" is immune (Mundane)"; const r=rollTotal(t,"RES"); if(r.total>=70) return tabName(t)+" resists (Resistance "+r.total+")";
-    if(!t.status.some(s=>s.name==="Lactating")) t.status.push({name:"Lactating",turns:null}); addEffect(t,{name:"D.R.A.I.N",src:tabName(st),unique:1,turns:null,flags:{drain:1},note:"Milk sprays after every Attack and Spell until the battle ends"}); return tabName(t)+" is drained (Resistance "+r.total+")"; }},
+    lactCause(t,"D.R.A.I.N"); addEffect(t,{name:"D.R.A.I.N",src:tabName(st),unique:1,turns:null,flags:{drain:1},note:"Milk sprays after every Attack and Spell until the battle ends"}); return tabName(t)+" is drained (Resistance "+r.total+")"; }},
   always: {afterRoll(st,res){ if(!fxNamed(st,"D.R.A.I.N")) return; const t=st.roll.type||""; if(t.startsWith("SPELL")||t.startsWith("TSPELL")) log("D.R.A.I.N",sensAs(st,"N",-10,"D.R.A.I.N")); else if(["ATT","GRA","LEW","VIO"].includes(t)) log("D.R.A.I.N",sensAs(st,"B",-10,"D.R.A.I.N")); },
     battleEnd(st){ const e=fxNamed(st,"D.R.A.I.N"); if(e) removeEffect(st,e.id); }}
 });
@@ -9606,6 +9619,7 @@ function doSensRoll(extra,label){
   const applied=[]; if(numbTxt) applied.push(numbTxt); if(healTxt) applied.push(healTxt); { const so=sensOrgasm(total); if(so) applied.push(so); }
   if(auto("sensPP")){ const before=ST.cur.pp; ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+pp); applied.push("PP "+before+"→"+ST.cur.pp); }
   if(auto("sensMana")&&manaLoss){ const left=gemDrain(manaLoss); ST.cur.mm=Math.max(0,ST.cur.mm-left); applied.push("Mana −"+manaLoss+(left<manaLoss?" ("+(manaLoss-left)+" from the Gemstone)":"")); }
+  if((zone==="B"||zone==="N")&&!ignore){ const ls=lactSpray(ST,C); if(ls) applied.push(ls); } else delete ST.cur.lactX;
   const gab=auto("sensDmg")&&dmg?gemAbsorb(dmg,zone):null; if(gab){ applied.push(gab); dmg=0; }
   if(auto("sensDmg")&&dmg){ const mp=C.parts.find(p=>p.n==="Main Body")?"Main Body":"Head"; ST.hp[mp]=Math.max(0,C.hpOf(mp)-dmg); applied.push(mp+" −"+dmg+" HP"); }
   ST.cur.sensThisTurn++;
@@ -9784,7 +9798,7 @@ const ACT={
     log("Resistance vs "+(e.b==="Curse"?e.n:"Curse on "+o.loc),"d"+(C.dice.RES||100)+"="+r+" → "+tot+" vs Strength "+str+(ok?" ✓ resisted":" ✕ failed")+(e.b==="Blessing"&&!ok?" · "+e.n+" weakened to "+o.temp:""),[rollBreakdown(C.rolls.RES.list),z.add?"vs Curse "+sgn(z.add):"","location "+o.loc+" "+sgn(loc)].filter(Boolean).join("\n")); commit(); },
   awardEP(){ const n=+$("#epPick").value||0, g=n>0?regReduce("epGain",ST,n):n; ST.lvl.ep=(ST.lvl.ep|0)+g; if(g!==n) log("EP","+"+g+" (of "+n+")"); commit(); },
   levelUp(){ if(ST.lvl.ep<C.epNeed) return; ST.lvl.ep-=C.epNeed; ST.lvl.level++; log("Level up!","Now level "+ST.lvl.level+". Choose the upgrade in section 1."); commit(); },
-  ejaculate(el){ if(el.dataset.k==="Forced") PROMPT_FN.ejacForced(-1); else { { const ch=cumHook(ST); if(ch) log("Semen",ch.slice(3)); } { const iv=invigCum(ST,false,0); if(iv) log("Invigorating Cum",iv); } { const be=bcEjac(ST,false); if(be) log("Curses",be); } const b=ST.cur.pp; ST.cur.pp=Math.max(0,ST.cur.pp-800); ST.ejac.refractory=refractoryTurns(ST); ST.ejac.consec=0; ST.ejac.delays=0; ST.orgasms++; log("Willing Ejaculation","PP "+b+" → "+ST.cur.pp,"","orgasm"); PROMPT_FN.askDrop(); } commit(); },
+  ejaculate(el){ if(el.dataset.k==="Forced") PROMPT_FN.ejacForced(-1); else { { const ch=cumHook(ST,true); if(ch) log("Semen",ch.slice(3)); } { const iv=invigCum(ST,false,0); if(iv) log("Invigorating Cum",iv); } { const be=bcEjac(ST,false); if(be) log("Curses",be); } const b=ST.cur.pp; ST.cur.pp=Math.max(0,ST.cur.pp-800); ST.ejac.refractory=refractoryTurns(ST); ST.ejac.consec=0; ST.ejac.delays=0; ST.orgasms++; log("Willing Ejaculation","PP "+b+" → "+ST.cur.pp,"","orgasm"); PROMPT_FN.askDrop(); } commit(); },
   delayEjac(){ const mx=regRule(ST,"longEjacDelay")?6:3; if(regRule(ST,"noEjacDelay")){ note("Firehose: Ejaculation cannot be delayed."); return; } if(ST.ejac.delays>=mx){ note("No delays left."); return; } ST.ejac.delays++; log("Ejaculation delayed",ST.ejac.delays+"/"+mx); commit(); },
   saves(){ openSaves(); },
   exportJSON(){ download((ST.id.name||"character").replace(/[^\w-]+/g,"_")+".json",JSON.stringify(Object.assign({cc:APP.name+" v"+APP.version},ST),null,1),"application/json"); },

@@ -156,7 +156,7 @@ REG("Lactation",{
   orders: {battleStart:10.04},
   // after Glow and Pheromone
   battleStart(st){ return curseAct(st,"Lactation"); },
-  curse: {noRoll:1,on:st=>{ statusOn(st,"Lactating"); return "Lactating"; },forced:st=>sensAs(st,"B",0,"Lactation")}
+  curse: {noRoll:1,on:st=>{ lactCause(st,"Lactation"); return "Lactating"; },forced:st=>sensAs(st,"B",0,"Lactation")}
 });
 REG("Lesser",{
   boostScale(st){ if(boosted(st,"Rebellious Brat")) return (k,v)=>v*2; },

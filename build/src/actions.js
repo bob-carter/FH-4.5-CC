@@ -245,6 +245,7 @@ function doSensRoll(extra,label){
   const applied=[]; if(numbTxt) applied.push(numbTxt); if(healTxt) applied.push(healTxt); { const so=sensOrgasm(total); if(so) applied.push(so); }
   if(auto("sensPP")){ const before=ST.cur.pp; ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+pp); applied.push("PP "+before+"→"+ST.cur.pp); }
   if(auto("sensMana")&&manaLoss){ const left=gemDrain(manaLoss); ST.cur.mm=Math.max(0,ST.cur.mm-left); applied.push("Mana −"+manaLoss+(left<manaLoss?" ("+(manaLoss-left)+" from the Gemstone)":"")); }
+  if((zone==="B"||zone==="N")&&!ignore){ const ls=lactSpray(ST,C); if(ls) applied.push(ls); } else delete ST.cur.lactX;
   const gab=auto("sensDmg")&&dmg?gemAbsorb(dmg,zone):null; if(gab){ applied.push(gab); dmg=0; }
   if(auto("sensDmg")&&dmg){ const mp=C.parts.find(p=>p.n==="Main Body")?"Main Body":"Head"; ST.hp[mp]=Math.max(0,C.hpOf(mp)-dmg); applied.push(mp+" −"+dmg+" HP"); }
   ST.cur.sensThisTurn++;
@@ -423,7 +424,7 @@ const ACT={
     log("Resistance vs "+(e.b==="Curse"?e.n:"Curse on "+o.loc),"d"+(C.dice.RES||100)+"="+r+" → "+tot+" vs Strength "+str+(ok?" ✓ resisted":" ✕ failed")+(e.b==="Blessing"&&!ok?" · "+e.n+" weakened to "+o.temp:""),[rollBreakdown(C.rolls.RES.list),z.add?"vs Curse "+sgn(z.add):"","location "+o.loc+" "+sgn(loc)].filter(Boolean).join("\n")); commit(); },
   awardEP(){ const n=+$("#epPick").value||0, g=n>0?regReduce("epGain",ST,n):n; ST.lvl.ep=(ST.lvl.ep|0)+g; if(g!==n) log("EP","+"+g+" (of "+n+")"); commit(); },
   levelUp(){ if(ST.lvl.ep<C.epNeed) return; ST.lvl.ep-=C.epNeed; ST.lvl.level++; log("Level up!","Now level "+ST.lvl.level+". Choose the upgrade in section 1."); commit(); },
-  ejaculate(el){ if(el.dataset.k==="Forced") PROMPT_FN.ejacForced(-1); else { { const ch=cumHook(ST); if(ch) log("Semen",ch.slice(3)); } { const iv=invigCum(ST,false,0); if(iv) log("Invigorating Cum",iv); } { const be=bcEjac(ST,false); if(be) log("Curses",be); } const b=ST.cur.pp; ST.cur.pp=Math.max(0,ST.cur.pp-800); ST.ejac.refractory=refractoryTurns(ST); ST.ejac.consec=0; ST.ejac.delays=0; ST.orgasms++; log("Willing Ejaculation","PP "+b+" → "+ST.cur.pp,"","orgasm"); PROMPT_FN.askDrop(); } commit(); },
+  ejaculate(el){ if(el.dataset.k==="Forced") PROMPT_FN.ejacForced(-1); else { { const ch=cumHook(ST,true); if(ch) log("Semen",ch.slice(3)); } { const iv=invigCum(ST,false,0); if(iv) log("Invigorating Cum",iv); } { const be=bcEjac(ST,false); if(be) log("Curses",be); } const b=ST.cur.pp; ST.cur.pp=Math.max(0,ST.cur.pp-800); ST.ejac.refractory=refractoryTurns(ST); ST.ejac.consec=0; ST.ejac.delays=0; ST.orgasms++; log("Willing Ejaculation","PP "+b+" → "+ST.cur.pp,"","orgasm"); PROMPT_FN.askDrop(); } commit(); },
   delayEjac(){ const mx=regRule(ST,"longEjacDelay")?6:3; if(regRule(ST,"noEjacDelay")){ note("Firehose: Ejaculation cannot be delayed."); return; } if(ST.ejac.delays>=mx){ note("No delays left."); return; } ST.ejac.delays++; log("Ejaculation delayed",ST.ejac.delays+"/"+mx); commit(); },
   saves(){ openSaves(); },
   exportJSON(){ download((ST.id.name||"character").replace(/[^\w-]+/g,"_")+".json",JSON.stringify(Object.assign({cc:APP.name+" v"+APP.version},ST),null,1),"application/json"); },

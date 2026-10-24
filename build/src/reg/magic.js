@@ -170,9 +170,11 @@ REG("Double Cast",{
 });
 REG("Dribble",{
   order:20,
+  // gathers Milk (Base Mechanics: Thermos, S.P.L.U.R and Dribble gather it)
+  rules: {milkGather:1},
   // taken again: self-cast for 0 AP
   apCost(st,o,w,spell,ts){ if(ts&&ts.name==="Dribble"&&boosted(st,"Dribble")&&(!st.roll.vs||st.roll.vs===TAB_ID(st))) return 0; },
-  spellFx: (t,x)=>{ if(x.apply&&!x.target.status.some(s=>s.name==="Lactating")&&lactForce(x.target)) x.target.status.push({name:"Lactating",turns:null}); return {sustained:false,turns:1,note:"Lactating (recasting doubles Milk Jugs and Mana loss once)"}; }
+  spellFx: (t,x)=>{ if(x.apply&&lactForce(x.target)) lactCause(x.target,"Dribble"); return {sustained:false,turns:1,note:"Lactating (recasting doubles Milk Jugs and Mana loss once)"}; }
 });
 REG("Earthquake",{
   spell: (t,tier)=>{ const s={Minor:20,Moderate:40,Major:60,Monumental:80,Magnificent:100}[tier]||20; const L=TABS.filter(x=>x!==ST&&!fxFlag(x,"airborne")); const down=L.filter(x=>!rollCheck(x,"STR",s,"Earthquake"));
