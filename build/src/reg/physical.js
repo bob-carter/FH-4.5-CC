@@ -238,7 +238,11 @@ REG("Hostage",{
   ability: {ui:()=>pickTab(TABS.filter(t=>t!==ST&&!isAlly(t,ST)&&["ATT","GRA","LEW","CUR","VIO"].every(k=>computeFor(t).dice.disabled.has(k))),"opponent without Offensive Rolls"),use:i=>{ const t=tabOf(i.t); if(!t) return false; addEffect(ST,{name:"Hostage",src:tabName(t),unique:1,flags:{hostage:TAB_ID(t)},note:"Offensive Rolls against their Main Body are quartered; missed Offensive Rolls hit "+tabName(t)+"'s Main Body"}); return tabName(t)+" taken hostage"; }}
 });
 REG("How Dare You",{
-  special: {roll:"ATT",part:"Head",land:()=>{ ST.cur.sp=0; return "SP → 0"; }}
+  order:10,
+  // who targeted them with Lewd or Violate since their own last turn
+  targeted(st,o,P,A){ if(A&&(P.type==="LEW"||P.type==="VIO")) (st.cur.lewdBy=st.cur.lewdBy||{})[TAB_ID(A)]=1; },
+  turnStart(st){ st.cur.lewdBy={}; },
+  special: {roll:"ATT",part:"Head",ok:()=>{ const t=tabOf(ST.roll.vs); return t&&!(ST.cur.lewdBy||{})[TAB_ID(t)]?tabName(t)+" hasn't targeted them with Lewd or Violate this turn":""; },land:()=>{ ST.cur.sp=0; return "SP → 0"; }}
 });
 REG("Jump!",{
   ability: {cost:{AP:1},ok:()=>C.parts.filter(p=>/Leg|Snake/.test(p.n)).some(p=>C.hpOf(p.n)<=0||ST.bound[p.n])?"A Leg is Bound or at 0 HP":"",use:()=>{ const old=groupOf(ST); placeIn(ST,"new"); const g=groupOf(ST); if(old&&g&&old!==g) ENC.rel[relKey(g.id,old.id)]="Distant"; return "Jumped to Distant"; }}
@@ -273,8 +277,14 @@ REG("Molester",{
   orders: {landed:5.08},
   landed(A,o,T,p){ if(!p.freeRoll&&p.type==="LEW") return freeNext(A,"LEW","Molester"); }
 });
+// what an item held in the Mouth blocks besides voice actions (voiceBlock): these Spells and actions
+const MOUTH_BLOCK=["Attack Order","Incantation","Hypnotic Suggestion","Honeyed Words","Hypnagogic Tone","Help Me","Autosuggestion","Command","Task","Triggered"];
 REG("Mouthful",{
-  rules: {mouthWeapon:1}
+  order:10,
+  rules: {mouthWeapon:1},
+  castBlock(st){ const ts=curTraitSpell(); if(mouthItem(st)&&ts&&MOUTH_BLOCK.includes(ts.name)) return ts.name+" can't be used with an item in their Mouth"; },
+  // and Oral can't be penetrated while it is there
+  targeted(st,o,P){ if(P.type==="VIO"&&P.zone==="O"&&mouthItem(st)){ P.noPen=1; P.label+=" (Mouth full: no Oral Penetration)"; } }
 });
 REG("My Turn Loser",{
   order:5,
@@ -367,6 +377,9 @@ REG("Quick Retrieval",{
   rules: {quickRetrieval:1}
 });
 REG("Quick Strike",{
+  order:20,
+  // its Status Effects are guaranteed, at Strength 50
+  send(st,o,P){ if(P.sr==="Quick Strike") P.str50=1; },
   // any Physical Offensive Roll, once per turn; damage is halved on Attacks
   special: {rolls:["ATT","GRA","LEW","VIO"],once:"turn",unavoid:1,halfDmg:1,bypass:["Block","Portal Creation"],label:"Quick Strike (Unavoidable)"}
 });
@@ -388,6 +401,8 @@ REG("Relentless",{
   order:30,
   // +5 per consecutive Offensive Roll at the same body part
   preRoll(st,o){ const key=OFFR.includes(st.roll.type||"")?st.roll.type:null; if(!key) return; st.temps=st.temps.filter(e=>e.name!=="Relentless"); const k=relentKey(), cur=st.cur.relentless; const n=k&&cur&&cur.k===k?cur.n:0; if(n) st.temps.push({id:uid(),name:"Relentless",src:"Relentless",mods:{[key]:5*n},next:true,note:n+" in a row on the same body part"}); C=compute(st); },
+  // the bonus counts for the Curse Roll but not for the Curse's Strength
+  send(st,o,P){ if(P.type!=="CUR") return; const e=fxNamed(st,"Relentless"); const b=e&&e.mods?e.mods.CUR|0:0; if(b) P.strCut=(P.strCut|0)+b; },
   afterRoll(st,o){ if(!OFFR.includes(st.roll.type||"")) return; const k=relentKey(), cur=st.cur.relentless; st.cur.relentless=k?{k,n:cur&&cur.k===k?cur.n+1:1}:null; },
   sync(st,o){ o.v=(st.cur.relentless||{}).n|0; },
   always:{ battleStart(st){ st.cur.relentless=null; }, battleEnd(st){ st.cur.relentless=null; st.temps=fxList(st).filter(e=>e.name!=="Relentless"); } }

@@ -31,7 +31,7 @@ REG("Camaraderie",{
 REG("Conduct",{
   order:10,
   orders: {"always.rest":10.03},
-  blessing: {on(st,o){ bcS(o).broke=1; o.dis=true; st.cur.corrAdj=(st.cur.corrAdj|0)+10; log("Conduct","Oath broken: +10 CM, Conduct disabled until a Long Rest"); }},
+  blessing: {on(st,o){ bcS(o).broke=1; o.dis=true; const dC=corrGain(st,10); log("Conduct","Oath broken: +"+dC+" CM, Conduct disabled until a Long Rest"); }},
   // while the Oath holds: +20% of the EP they receive
   epGain(st,o,n){ if(!bcS(o).broke) return n+fl(n*0.2); },
   manualUI(st,o,i){ return `<input class="s" data-bind="bc.${i}.s.oath" value="${esc((o.s||{}).oath||"")}" placeholder="Righteous Oath" style="width:160px">`; },
@@ -122,7 +122,10 @@ REG("Reverence",{
   rowUI(){ return `<div class="tiny muted" style="margin-top:3px">EP surcharge to Bless them or for them to Bless: Strength 20 → 10, 40 → 20, 60 → 30, 80 → 40, 100 → 50</div>`; }
 });
 REG("Rite",{
-  blessing: {on(st){ addEffect(st,{name:"Rite",src:"Rite",unique:1,turns:10,mods:{"HP*":2,"MM*":2},note:"Max HP and MM doubled for 10 turns (no HP / Mana recovered from this Rest)"}); log("Rite","Max HP and MM doubled for 10 turns"); }},
+  order:10,
+  // when it ends, HP and Mana above the normal maximum are lost
+  turnStart(st,o,notes){ if(!st.cur.riteOn||fxNamed(st,"Rite")) return; delete st.cur.riteOn; const c=computeFor(st); let lost=0; c.parts.forEach(p=>{ const mx=c.maxOf(p.n), h=c.hpOf(p.n); if(h>mx){ lost+=h-mx; st.hp[p.n]=mx; } }); const mm=Math.max(0,st.cur.mm-c.stats.MM); st.cur.mm-=mm; notes.push("Rite ended: excess lost ("+lost+" HP, "+mm+" Mana)"); },
+  blessing: {on(st){ st.cur.riteOn=1; addEffect(st,{name:"Rite",src:"Rite",unique:1,turns:10,mods:{"HP*":2,"MM*":2},note:"Max HP and MM doubled for 10 turns (no HP / Mana recovered from this Rest)"}); log("Rite","Max HP and MM doubled for 10 turns"); }},
   manual: ["Perform Rite (instead of resting)",0,0]
 });
 REG("Self-Sufficiency",{

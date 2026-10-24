@@ -105,7 +105,7 @@ function renderS7(){
   h+=`</div>`;
   // items list
   h+=`<div class="card" style="margin-top:12px"><h4>Items <span class="r small muted">${ST.items.length} item(s)</span></h4>`;
-  const heldParts=C.parts.filter(p=>/Arm|Tail|Tentacle|Tongue/.test(p.n)).map(p=>p.n).sort((a,b)=>(/Right Arm/.test(b)?1:0)-(/Right Arm/.test(a)?1:0)).concat(regRule(ST,"legWeapons")?C.parts.filter(p=>/Leg/.test(p.n)).map(p=>p.n):[]).concat(regRule(ST,"mouthWeapon")&&C.parts.some(p=>p.n==="Head")?["Head (Mouthful)"]:[]);
+  const heldParts=C.parts.filter(p=>/Arm|Tail|Tentacle|Tongue/.test(p.n)).map(p=>p.n).sort((a,b)=>(/Right Arm/.test(b)?1:0)-(/Right Arm/.test(a)?1:0)).concat(regRule(ST,"legWeapons")?C.parts.filter(p=>/Leg/.test(p.n)).map(p=>p.n):[]).concat(regRule(ST,"mouthWeapon")&&!C.flags.mouthShut&&C.parts.some(p=>p.n==="Head")?["Head (Mouthful)"]:[]);
   h+=ST.items.length?`<div class="grid g2">${ST.items.map((o,i)=>{ const e=BYKEY[o.key]; if(!e) return ""; normMods(o); const ip=itemProps(e,o);
     return `<div class="card ${o.dropped?"muted":""}"><div class="flex"><b>${esc(e.n)}</b>${implChip(e)}<span class="tiny muted">${esc(e.g)}${e.s?" · "+esc(e.s):""}</span><button class="sm danger" data-a="rmEntry" data-k="items" data-i="${i}" style="margin-left:auto">Remove</button></div>
      ${e.meta?`<div class="tiny muted">${esc(e.meta)}</div>`:""}

@@ -35,6 +35,8 @@ function fxCooldown(st,name){ const c=(st.cur.fxCD||{})[name]; return c&&c>st.cu
 function fxCastBlock(ts){ if(!FX_DEFS[ts.name]&&!isSustained(ts)) return ""; const cd=fxCooldown(ST,ts.name); if(cd) return ts.name+" was cancelled: it can be cast again in "+cd+" turn"+(cd>1?"s":"");
   if(isSustained(ts)&&(ST.cur.sustain||[]).filter(s=>s.name===ts.name).length>=(regRule(ST,"sustainTwice")&&sustainTwiceReady(ST)?2:1)) return ts.name+" is already being sustained (cancel it first)"; return ""; }
 function castFx(ts,cost){ const tier=tsTier(ts), def=FX_DEFS[ts.name], sus=isSustained(ts); if(!def&&!sus) return "";
+  // cast at triple cost (Motionless Casting): the upkeep from the next turn is the original cost
+  if(ST.cur.motionless||ST.cur.motionlessLast===ST.cur.turn){ cost=fl(cost/3); delete ST.cur.motionlessLast; }
   const T=fxTargets(ts), link=uid(), out=[]; let anySus=false;
   T.forEach(t=>{ const x={caster:ST,target:t,ts,apply:1,inputs:{roll:ST.roll.fxRoll,roll2:ST.roll.fxRoll2}};
     const f=def?def(tier,x):{note:entrySummary(ts.e)};
@@ -137,10 +139,11 @@ function physOptions(key){ if(!REG_N||!key) return []; const L=regReduce("physSt
 function physStatusUI(k){ const L=physOptions(ROLLS.includes(k)?k:"ATT"); if(!L.length) return ""; const R=ST.roll;
   return `<div><label>Physical Status Effect</label>${sel("roll.pstat",[["","— none —"]].concat(L.map(o=>[o.n,o.n+(o.g?" (guaranteed)":"")+" · "+o.src])),R.pstat||"")}</div>`; }
 // the defender (ST) after accepting p
-function physStatusLand(p){ const n=p.pstat; if(!n||(!p.pstatG&&!p.top)) return ""; const part=p.part||"Main Body", tC=computeFor(ST);
+// str50: guaranteed at Strength 50 (Quick Strike)
+function physStatusLand(p){ const n=p.pstat; if(!n||(!p.pstatG&&!p.top&&!p.str50)) return ""; const str=p.str50?50:p.total|0; const part=p.part||"Main Body", tC=computeFor(ST);
   if(!physPartOk(n,part)) return " · "+n+": needs "+PHYS_PART_TXT[n]+" as the target";
   const im=immuneTo(ST,n)||(tC.cyber&&tC.cyber.parts.has(part)?"cybernetic part":"")||(fxFlag(ST,"noPhysStatus")?fxFlag(ST,"noPhysStatus").name:""); if(im) return " · "+n+": immune ("+im+")";
-  if(!tC.dice.disabled.has("STR")&&tC.dice.STR){ const r=rollTotal(ST,"STR"), won=ST.id.type==="Enemy"?r.total>p.total:r.total>=p.total; if(won) return " · "+n+" prevented (Struggle "+r.total+" vs "+p.total+")"; }
+  if(!tC.dice.disabled.has("STR")&&tC.dice.STR){ const r=rollTotal(ST,"STR"), won=ST.id.type==="Enemy"?r.total>str:r.total>=str; if(won) return " · "+n+" prevented (Struggle "+r.total+" vs "+str+")"; }
   if(n==="Bleed"){ const b=ST.status.find(x=>x.name==="Bleed"&&x.part===part); if(b){ b.dmg=(b.dmg|0)+2; return " · Bleed on "+part+" worsens (+2: "+b.dmg+" next)"; } ST.status.push({name:"Bleed",turns:null,part,dmg:2}); statusHook(ST,"Bleed"); return " · Bleed on "+part+" (−2 HP at the end of their turn, doubling)"; }
   if(n==="Severed"){ ST.hp[part]=0; if(!ST.status.some(x=>x.name==="Severed"&&x.part===part)){ ST.status.push({name:"Severed",turns:null,part}); statusHook(ST,"Severed"); } return " · "+part+" Severed (0 HP)"; }
   if(n==="Broken"){ if(!ST.status.some(x=>x.name==="Broken"&&x.part===part)){ ST.status.push({name:"Broken",turns:null,part}); statusHook(ST,"Broken"); } return " · "+part+" Broken"+(/Arm/.test(part)?" (its attacks deal half damage)":" (+1 AP to Evade)"); }

@@ -286,7 +286,7 @@ REG("Fatigue",{
   order:5,
   orders: {"always.actGate":5.04},
   // opponents in its reach casting: Resistance 50, or the Spell costs double Mana
-  always: {actGate(st,key,spell,ts){ if((spell||ts)&&TABS.some(t=>t!==st&&!isAlly(t,st)&&hasName(t,"Fatigue")&&reachOf(t,"Fatigue").includes(st))&&!resCheck(st,50,"Fatigue")) return "fatigue"; }}
+  always: {actGate(st,key,spell,ts){ if((spell||ts)&&TABS.some(t=>t!==st&&!isAlly(t,st)&&hasName(t,"Fatigue")&&reachOf(t,"Fatigue").includes(st))&&!resCheck(st,50,"Fatigue")){ specialChance(st,"Stunted","Fatigue"); return "fatigue"; } }}
 });
 REG("Fertilization Mark",{
   spellFx: ()=>({sustained:false,note:"The next Impregnation (given or received) is guaranteed; remove the effect once used"})
@@ -383,7 +383,7 @@ REG("Heartthrob",{
   order:5,
   orders: {"always.actGate":5.03},
   // active: anyone in its reach acting against them needs Resistance 50, or the action is wasted
-  always: {actGate(st,key,spell,ts,T){ for(const t of T){ if(isAlly(t,st)) continue; if(fxNamed(t,"Heartthrob")&&reachOf(t,"Heartthrob").includes(st)&&!resCheck(st,50,"Heartthrob")) return "Heartthrob: failed Resistance — the action is wasted"; } }},
+  always: {actGate(st,key,spell,ts,T){ for(const t of T){ if(isAlly(t,st)) continue; if(fxNamed(t,"Heartthrob")&&reachOf(t,"Heartthrob").includes(st)&&!resCheck(st,50,"Heartthrob")){ let v=""; if(t.cur.heartVul!==t.cur.turn){ v=specialChance(st,"Vulnerable","Heartthrob"); if(v) t.cur.heartVul=t.cur.turn; } return "Heartthrob: failed Resistance — the action is wasted"+(v?" · "+v:""); } } }},
   ability: {toggle:()=>!!fxNamed(ST,"Heartthrob"),use:()=>{ const o=fxNamed(ST,"Heartthrob"); if(o){ removeEffect(ST,o.id); return "Heartthrob off"; } addEffect(ST,{name:"Heartthrob",src:"Heartthrob",note:"Near opponents need Resistance 50+ before acting against them, or the action is wasted"}); return "Heartthrob on"; }}
 });
 const HEAT_ZONES=[["P","Pussy"],["CK","Cock"],["A","Ass"],["O","Oral"],["B","Breasts"],["N","Nipples"],["CT","Clit"],["NE","Non-Erotic"]];
@@ -403,21 +403,28 @@ REG("Heavenly Depths",{
   rules: {animaHalf:1}
 });
 REG("Help Me",{
-  special: {roll:"CUR",boostAoe:"group",noAP:1,once:"turn",ok:voiceBlock,def:["RES"],replace:1,land:p=>{ addEffect(ST,{name:"Help Me",src:p.from,turns:1,note:"Must use one of their Spells to benefit "+p.from+" next turn"}); return "Compelled to help "+p.from; }}
+  // not on a Bound / Penetrated opponent; a Spell without a set Tier is cast at a d5 Tier
+  special: {roll:"CUR",boostAoe:"group",noAP:1,once:"turn",ok:()=>{ const v=voiceBlock(); if(v) return v; const t=tabOf(ST.roll.vs); return t&&(Object.values(t.bound||{}).some(Boolean)||Object.values(t.pen||{}).some(x=>(x|0)>0))?"Can't be used on a Bound or Penetrated opponent":""; },def:["RES"],replace:1,
+    land:p=>{ const r=rnd(5), tier=TIERS5[r-1]; addEffect(ST,{name:"Help Me",src:p.from,turns:1,note:"Must use one of their Spells to benefit "+p.from+" next turn (a Spell without a set Tier: d5 = "+r+", "+tier+")"}); return "Compelled to help "+p.from+" · d5 = "+r+": "+tier+" if the Spell has no set Tier"; }}
 });
 // the conditions met by t (two are needed, or a Surrender)
 const brainConds=(t,by)=>[["AP 0",(t.cur.ap|0)<=0],["1000 PP",(t.cur.pp|0)>=1000],["Cursed by them",t.bc.some(o=>BYKEY[o.key]&&BYKEY[o.key].b==="Curse"&&o.by===TAB_ID(by)&&!o.dis)],["Ahegao",t.status.some(s=>s.name==="Ahegao")],["Mindbreak",t.status.some(s=>s.name==="Mindbreak")]].filter(c=>c[1]).map(c=>c[0]);
 REG("Heroic Brainwashing",{
-  // no roll: any two conditions (or a Surrender) convert the opponent to their side
-  ability: {ui:()=>pickTab(TABS.filter(t=>t!==ST&&!isAlly(t,ST)),"opponent"),use:i=>{ const t=tabOf(i.t); if(!t) return false; const L=brainConds(t,ST), sur=t.status.some(s=>s.name==="Surrender");
-    if(L.length<2&&!sur) return tabName(t)+" meets "+(L.length?L.join(", "):"no condition")+": two are needed (or a Surrender)"; t.side=sideOf(ST); return tabName(t)+" is now on "+tabName(ST)+"'s side ("+(sur?"Surrender":L.join(" + "))+")"; }}
+  order:20,
+  // the conversions of both Heroic Brainwashing and Heroine Fallen end by their duration (convEnd, reg/shared.js)
+  always: {turnStart(st,notes){ convEnd(st,notes); }},
+  // no roll: any two conditions (or a Surrender) convert the opponent to their side, for the chosen duration
+  ability: {ui:()=>pickTab(TABS.filter(t=>t!==ST&&!isAlly(t,ST)),"opponent")+convSel("k"),use:i=>{ const t=tabOf(i.t); if(!t) return false; const L=brainConds(t,ST), sur=t.status.some(s=>s.name==="Surrender");
+    if(L.length<2&&!sur) return tabName(t)+" meets "+(L.length?L.join(", "):"no condition")+": two are needed (or a Surrender)"; return tabName(t)+" is "+convertTo(t,ST,i.k,"Heroic Brainwashing")+" ("+(sur?"Surrender":L.join(" + "))+")"; }}
 });
 REG("Heroine Fallen",{
   order:20,
   orders: {"always.statusAdded":20.5},
   // Demonic: a Mindbroken Heroine joins the side of an opponent who has it
-  always: {statusAdded(st,n){ if(n==="Mindbreak"&&st.id.type==="Heroine"){ const by=TABS.find(t=>t!==st&&!isAlly(t,st)&&boosted(t,"Heroine Fallen")); if(by){ st.side=sideOf(by); st.log.unshift({title:"Heroine Fallen",body:"Mindbroken: now fights for "+tabName(by)+"'s side",turn:st.cur.turn,t:Date.now()}); } } }},
-  special: {roll:"CUR",ok:()=>{ const t=ST.roll.vs&&tabOf(ST.roll.vs); return !t?"Choose the Heroine":!t.status.some(s=>s.name==="Mindbreak")?"The Heroine must suffer Mindbreak":""; },def:["RES"],replace:1,land:p=>{ const A=tabOf(p.fromId); if(A) ST.side=sideOf(A); return "Turned: now on "+p.from+"'s side"; }}
+  // a Surrender converts her with no Resistance Roll (an opponent with Heroine Fallen)
+  always: {statusAdded(st,n){ if(n==="Mindbreak"&&st.id.type==="Heroine"){ const by=TABS.find(t=>t!==st&&!isAlly(t,st)&&boosted(t,"Heroine Fallen")); if(by){ const x=convertTo(st,by,by.cur.fallenMode,"Heroine Fallen"); st.log.unshift({title:"Heroine Fallen",body:"Mindbroken: "+x,turn:st.cur.turn,t:Date.now()}); } }
+    if(n==="Surrender"&&st.id.type==="Heroine"){ const by=TABS.find(t=>t!==st&&!isAlly(t,st)&&hasName(t,"Heroine Fallen")); if(by){ const x=convertTo(st,by,by.cur.fallenMode,"Heroine Fallen"); st.log.unshift({title:"Heroine Fallen",body:"Surrender: converted with no Resistance Roll, "+x,turn:st.cur.turn,t:Date.now()}); } } }},
+  special: {roll:"CUR",ui:()=>`<div><label>Duration</label>${sel("cur.fallenMode",CONV_MODES.map(m=>[m,m]),ST.cur.fallenMode||"Short-Term")}</div>`,ok:()=>{ const t=ST.roll.vs&&tabOf(ST.roll.vs); return !t?"Choose the Heroine":!t.status.some(s=>s.name==="Mindbreak")?"The Heroine must suffer Mindbreak":""; },def:["RES"],replace:1,land:p=>{ const A=tabOf(p.fromId); return A?"Turned: "+convertTo(ST,A,A.cur.fallenMode,"Heroine Fallen"):"Turned"; }}
 });
 REG("Hibernate",{
   boostRules: {hibernateHarder:1},
@@ -455,7 +462,7 @@ REG("Ideal Self",{
 });
 REG("Immoveable",{
   // Lead Weight ×4: Escape / Struggle +75 more; BPD ×6 (Lead Weight's ×2 included); Direct Damage nullified
-  spellFx: ()=>({dis:["EVA"].concat(ROLLSETS.PHYS),flags:{noMove:1,dmgTakenX:0},mods:{ESC:75,STR:75,"BPD*":3},cancels:["Overwhelming Force"],note:"Evasion and all Physical actions disabled; can't move (unless BPD 360+); BPD ×6, Escape / Struggle bonuses ×4, Direct Damage nullified"})
+  spellFx: ()=>({dis:["EVA"].concat(ROLLSETS.PHYS),flags:{noMove:1,moveBpd:360,freeBpd:360,dmgTakenX:0},mods:{ESC:75,STR:75,"BPD*":3},cancels:["Overwhelming Force"],note:"Evasion and all Physical actions disabled; can't move (unless BPD 360+); BPD ×6, Escape / Struggle bonuses ×4, Direct Damage nullified"})
 });
 REG("Incendium: Corrupted",{
   // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
@@ -553,6 +560,8 @@ REG("Lock On",{
   // ×3 Mana (AOE ×2 with Holy): the Spell can't be avoided (sent Unavoidable in doCombatRoll)
   castCost(st,o,c,tp){ if(lockOnNow(st,tp)) c*=tp==="AOE"?2:3; return c; },
   rollUI(st,o,rtype,ts,R){ if(rtype.startsWith("SPELL:")||(ts&&ts.key)) return `<div class="shrink"><label>&nbsp;</label>${st.cur.lockOnTurn===st.cur.turn?'<span class="tiny muted">Lock On used this turn</span>':chk("roll.lockOn",R.lockOn,"Lock On (×3 Mana, guaranteed)")}</div>`; },
+  // its Elemental Status Effects are guaranteed, at Strength 50
+  send(st,o,P){ if(lockOnNow(st,lockOnType(st))&&(P.type==="SPELL"||P.textSpell)) P.str50=1; },
   // once per turn: a cast that went out with it uses it up
   afterRoll(st,o,res,sent){ const t=st.roll.type||""; if((t.startsWith("SPELL:")||t.startsWith("TSPELL:"))&&sent&&sent.length&&lockOnNow(st,lockOnType(st))){ st.cur.lockOnTurn=st.cur.turn; st.roll.lockOn=false; } }
 });
@@ -586,6 +595,8 @@ REG("Malignus",{
   // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands
   imbue: {rolls:["CUR","ATT"],spellOnly:1,corrupt:1,minStage:"Blemished",status:{n:"Mindbreak",at:"Head"},land:p=>"Malignus: Curse Roll without conditions"},
   boostRules: {malignusAgain:st=>st.traits.some(o=>BYKEY[o.key]&&BYKEY[o.key].n==="Malignus")},
+  // Spell Modes (Rapid / Power / Dense) can't be used with Malignus
+  block(st){ const R=st.roll; if(/^SPELL:/.test(R.type||"")&&(R.imbue||[]).includes("Malignus")&&(R.spMode||"Normal")!=="Normal") return ["Malignus","Spell Modes can't be used with Malignus"]; },
   // Spells imbued with Malignus are free
   castCost(st,o,c){ if((st.roll.imbue||[]).includes("Malignus")) return 0; }
 });
@@ -680,7 +691,7 @@ REG("Overflowing Vitality",{
 });
 REG("Overwhelming Force",{
   // Lead Weight doubled: Evasion −25 more, Escape / Struggle +25 more; BPD ×4 (Lead Weight's ×2 included), Direct Damage taken ¼
-  spellFx: ()=>({flags:{noMove:1,dmgTakenX:0.25},mods:{EVA:-25,ESC:25,STR:25,"BPD*":2},note:"Lead Weight Evasion penalty and Escape / Struggle bonuses ×2, BPD ×4, Direct Damage taken ¼; can't move except by Teleportation / Exchange (unless BPD 120+)"})
+  spellFx: ()=>({flags:{noMove:1,moveBpd:120,dmgTakenX:0.25},mods:{EVA:-25,ESC:25,STR:25,"BPD*":2},note:"Lead Weight Evasion penalty and Escape / Struggle bonuses ×2, BPD ×4, Direct Damage taken ¼; can't move except by Teleportation / Exchange (unless BPD 120+)"})
 });
 REG("Pain To Pleasure",{
   spell: bondSpell("Pain To Pleasure")

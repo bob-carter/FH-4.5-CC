@@ -16,7 +16,7 @@ const OFFR=["ATT","GRA","LEW","CUR","VIO"], REACTR=["EVA","ESC","STR","RES"];
 const RNAME={ATT:"Attack",GRA:"Grapple",LEW:"Lewd",CUR:"Curse",VIO:"Violate",EVA:"Evasion",ESC:"Escape",STR:"Struggle",RES:"Resistance",BAR:"Barrier",SHD:"Shield"};
 const ALIAS={OFF:OFFR,REACT:REACTR,C5:["ATT","EVA","RES","ESC","STR"],ALL:ROLLS.slice(0,9)};
 const SENZ=[["SEN","All","All Sensitivity"],["SEN_NE","NE","Non-Erotic"],["SEN_O","O","Oral"],["SEN_B","B","Breasts"],["SEN_N","N","Nipples"],["SEN_A","A","Ass"],["SEN_P","P","Pussy"],["SEN_CT","CT","Clit"],["SEN_CK","CK","Cock"],["SEN_TAIL","TAIL","Tail"],["SEN_EARS","EARS","Ears"],["SEN_SNAKE","SNAKE","Snake Body"],["SEN_TENT","TENT","Tentacle"]];
-const ZONENAME={O:"Oral",B:"Breasts",N:"Nipples",A:"Ass",P:"Pussy",CT:"Clit",CK:"Cock",NE:"Non-Erotic",H:"Hair",TAIL:"Tail",TENT:"Tentacle",TONGUE:"Tongue",SNAKE:"Snake Body",ARM:"Arms",CUR:"vs Curse",IMP:"vs Impregnation",VIO:"vs Violate"};
+const ZONENAME={O:"Oral",B:"Breasts",N:"Nipples",A:"Ass",P:"Pussy",CT:"Clit",CK:"Cock",NE:"Non-Erotic",H:"Hair",TAIL:"Tail",TENT:"Tentacle",TONGUE:"Tongue",SNAKE:"Snake Body",ARM:"Arms",CUR:"vs Curse",ENTH:"vs Enthrallment",IMP:"vs Impregnation",VIO:"vs Violate"};
 const STATNAME={PDN:"Physical Damage Negation",SDN:"Spell Damage Negation",PDR:"Physical Damage received",SDR:"Spell Damage received",HP:"Max HP",MM:"Max Mana",MR:"Mana Recovery",SP:"Max SP",AP:"Action Points",TP:"Trait Points",TPM:"Magic Trait slots",TPP:"Physical Trait slots",BPD:"Base Physical Dmg",EPD:"Extra Physical Dmg",SD:"Spell Damage",WC:"Weight Capacity",CORR:"Corruption",HAIRMM:"Hair Mana",HAIRMR:"Hair MR",ACCMM:"Accessory Mana",DNEG:"Damage Negation dice",IMPR:"Impregnation roll",PD:"Physical Damage",PP:"Pleasure gain",HPbase:"Default HP",MMbase:"Default MM"};
 const PLEASURE={NE:[0,0,5,10,15],O:[0,5,10,15,20],A:[5,10,15,20,25],B:[10,15,20,25,30],N:[15,20,25,30,35],P:[20,25,30,35,40],CT:[25,30,35,40,45],CK:[30,35,40,45,50],TAIL:[30,35,40,45,50],EARS:[20,25,30,35,40],SNAKE:[10,15,20,25,30],TENT:[35,40,45,50,55]};
 const SEXDMG=[2,4,6,8,10];
@@ -287,6 +287,8 @@ function compute(st){
       if(F.mundane&&e.b==="Body"){ const mm=((e.m||{}).MM||0), mr=((e.m||{}).MR||0); const t1=tierOf(e,o,1); const tm=t1?t1[1]:{}; const r=fl(((mm+(tm.MM||0)))/25)+fl(((mr+(tm.MR||0)))/5); if(r) add("RES",r,e.n+" (Mundane conversion)"); }
     }
     { const bx=typeof boostScale==="function"?boostScale(st,e):null; if(bx){ const prev=scale; scale=(k,v)=>bx(k,prev?prev(k,v):v); } }
+    // an item given away with a multiplier (o.charityX: Virtue Embodiment's Charity): its MM is multiplied
+    if(kind==="item"&&o.charityX){ const prev=scale; scale=(k,v)=>{ const r=prev?prev(k,v):v, p=parseKey(k); return p.k==="MM"&&p.op==="+"?r*o.charityX:r; }; }
     const gated=e.gate&&!entryConds(e,o,false).some((c,i)=>i===0&&(o.c||{})[c[0]]);
     let base=(hasDW&&e.dw&&e.dw.m)?e.dw.m:e.m||{};
     const heldPE=kind==="item"&&e.g==="Pacification Equipment"&&!peWorn(e);
@@ -519,7 +521,8 @@ function computeDice(st,C,F,S){
   D.SEN=sd;
   // statuses that disable rolls
   const dis=new Set(); st.status.forEach(s=>{ const d=STATUS[s.name]; if(d&&d.dis) d.dis.forEach(r=>dis.add(r)); if(s.name==="Paralyzed") ["EVA","ESC","STR","ATT","GRA","LEW","CUR","VIO"].forEach(r=>dis.add(r)); });
-  st.temps.forEach(t=>{ if(t.dis) t.dis.forEach(r=>dis.add(r)); if(t.dice) for(const k in t.dice){ (ROLLSETS[k]||[k]).forEach(r=>{ D[r]=t.dice[k]; }); why["fx"+t.id]=t.name+": d"+t.dice[k]; } });
+  st.temps.forEach(t=>{ if(t.dis&&!(t.flags&&t.flags.freeBpd&&(C.stats.BPD|0)>=t.flags.freeBpd)) t.dis.forEach(r=>dis.add(r));   // freeBpd: strong enough (BPD) to act anyway (Immoveable)
+    if(t.dice) for(const k in t.dice){ (ROLLSETS[k]||[k]).forEach(r=>{ D[r]=t.dice[k]; }); why["fx"+t.id]=t.name+": d"+t.dice[k]; } });
   if(typeof cockPenetrating==="function"&&TABS.includes(st)&&cockPenetrating(st).length){ dis.add("EVA"); why.pen="Penetrating with a Cock: Evasion disabled"; }
   if(F.rapeAllowed) OFFR.filter(r=>!F.rapeAllowed.includes(r)).forEach(r=>dis.add(r));
   D.disabled=dis; D.why=why;

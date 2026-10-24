@@ -74,24 +74,27 @@ REG("Barded",{
 REG("Beaming Gaze",{
   special: {roll:"ATT",noAP:1,once:"turn",cost:{SP:10},anyRange:1,dmg:()=>C.stats.SP,label:"Beaming Gaze"}
 });
+// an equipped Mask keeps the Mouth closed: Beast Tongue and Mouthful can't be used
+const maskOn=st=>(st.items||[]).some(o=>itemActive(o)&&BYKEY[o.key].n==="Mask");
 REG("Beast Tongue",{
   boostRules: {tongueDouble:1},
-  apOnly: {label:"Tongue",re:/Tongue/,lost:apPartLost}
+  apOnly: {label:"Tongue",re:/Tongue/,lost:(st,P,h)=>maskOn(st)?"Mask equipped":apPartLost(st,P,h)}
 });
 // Packing Heat / Stallion / Behemoth and Girthy: opponent Sensitivity bonus on a successful Cock Violate at Stage 2+ (one label for the total)
 const OPP_SEN_GIRTHY=[4,8,12];
 function cockOppSen(st,P,t,info,b){ const R=st.roll, type=rollInfoType(info); if(!b||!(type==="VIO"&&/Cock/.test(R.part||"Cock")&&!/Tentacle|Arm|Item/.test(R.part||""))) return;
   const h=holeFor(P.zone), stg=h?(t.pen[h]|0):0; if(stg<1) return; P.sensBonus=(P.sensBonus|0)+b;
   const re=/ \(\+(\d+) opponent Sensitivity\)/; if(re.test(P.label)) P.label=P.label.replace(re,(m,x)=>" (+"+(+x+b)+" opponent Sensitivity)"); else P.label+=" (+"+b+" opponent Sensitivity)"; }
-const mainCockOppSen=(st,P,t,info)=>cockOppSen(st,P,t,info,C.flags.blank&&C.flags.blank.Cock?0:(C.flags.oppSen|0));
+// grown by Grower, Not A Shower: doubled
+const mainCockOppSen=(st,P,t,info)=>cockOppSen(st,P,t,info,C.flags.blank&&C.flags.blank.Cock?0:(C.flags.oppSen|0)*(st.cur.grown&&hasName(st,"Grower, Not A Shower")?2:1));
 REG("Behemoth",{
   order:30,
   send(st,o,P,t,info){ mainCockOppSen(st,P,t,info); }
 });
 REG("Bite Down",{
-  // won: Physical Damage to what penetrated them; lost: a Cock / Tentacle Ejaculates (the doubled pleasure is by hand)
+  // won: Physical Damage to what penetrated them; lost: a Cock / Tentacle Ejaculates, and the Violate lands with two Oral Sensitivity Rolls at double PP
   reaction: {when:p=>p.type==="VIO"&&p.zone==="O",roll:"ATT",label:"Bite Down (Attack)",win:p=>{ const A=tabOf(p.fromId); return A?hitTab(A,penetrator(p),C.stats.BPD+C.stats.EPD):""; },
-    lose:"an accidental Ejaculation",loseFx:p=>{ const A=tabOf(p.fromId); if(A&&/Cock|Tentacle/.test(p.using||"Cock")) A.prompts.push({id:uid(),title:"Bite Down",text:tabName(ST)+"'s failed bite sets you off: Ejaculate.",btns:[{label:"Forced Ejaculation",fn:"ejacForced",arg:-1,cls:"primary"}]}); }}
+    lose:"an accidental Ejaculation; two Oral Sensitivity Rolls at double PP",loseFx:p=>{ p.doubleSens=1; p.ppX=(p.ppX||1)*2; const A=tabOf(p.fromId); if(A&&/Cock|Tentacle/.test(p.using||"Cock")) A.prompts.push({id:uid(),title:"Bite Down",text:tabName(ST)+"'s failed bite sets you off: Ejaculate.",btns:[{label:"Forced Ejaculation",fn:"ejacForced",arg:-1,cls:"primary"}]}); }}
 });
 REG("Blind Savant",{
   order:30,
@@ -164,7 +167,7 @@ REG("Corrupting Cum",{
   order:30,
   rules: {refractoryPlus:1},
   cum(A,o,hole,t){ const out=[]; const i=CUM_LOC[hole]??0;
-    if(["Heroine","Villain","Distinguished"].includes(t.id.type)){ const resist=t.id.type==="Heroine"&&rollCheck(t,"RES",A.cur.lastHit|0||50,"Corrupting Cum"); if(resist) out.push("Corrupting Cum resisted"); else { t.cur.corrAdj=(t.cur.corrAdj|0)+CUM_CORR[i]; out.push("Corrupting Cum: +"+CUM_CORR[i]+" Corruption"); } }
+    if(["Heroine","Villain","Distinguished"].includes(t.id.type)){ const resist=t.id.type==="Heroine"&&rollCheck(t,"RES",A.cur.lastHit|0||50,"Corrupting Cum"); if(resist) out.push("Corrupting Cum resisted"); else { const dC=corrGain(t,CUM_CORR[i]); out.push("Corrupting Cum: +"+dC+" Corruption"); } }
     if(hasName(t,"Holy")||isMG(t)||dragonOrigin(t)===2){ const tC=computeFor(t); t.hp["Main Body"]=Math.max(0,tC.hpOf("Main Body")-CUM_DMG[i]); out.push("Corrupting Cum burns: −"+CUM_DMG[i]+" HP"); }
     return out.join(" · ")||undefined; }
 });
@@ -351,6 +354,8 @@ REG("Extreme Stretchiness",{ order:30,
   rules: {boundEvaFree:1},
   immune: ["Bleed","Broken","Concussed","Severed","Knock Down"],
   elemTaken(st,o,el){ if(el==="Incendium"||el==="Glacialis") return {x:2,txt:"Extreme Stretchiness: "+el+" ×2"}; },
+  // and their Elemental Status Effects are guaranteed (unless immune)
+  elemSure(st,o,el){ return el==="Incendium"||el==="Glacialis"; },
   damaged(st,o,r,p){ if(r.d>0&&p&&p.type==="ATT"&&!(p.imbue&&p.imbue.length)){ r.txt=(r.txt||"")+"Extreme Stretchiness: Physical Damage shrugged off · "; r.d=0; } return r; },
   rangeOK(st,o,key){ return OFFR.includes(key)&&!rollTargets().some(t=>rangeBetween(st,t)==="Distant"); }
 });
@@ -431,6 +436,8 @@ REG("Gritted Defiance",{ order:30,
 REG("Grower, Not A Shower",{
   order:20,
   orders: {turnStart:20.3},
+  // grown: the new Main Cock's MR bonus and Violate penalty doubled (the opponent Sensitivity bonus in mainCockOppSen)
+  mods(st,o){ if(!st.cur.grown) return; const c=st.chars.find(x=>BYKEY[x.key]&&BYKEY[x.key].g==="Cock"&&BYKEY[x.key].s==="Main"), e=c&&BYKEY[c.key]; if(!e||!e.m) return; return [["MR",e.m.MR|0,"Grower, Not A Shower (×2)"],["VIO@CK",e.m["VIO@CK"]|0,"Grower, Not A Shower (×2)"]].filter(x=>x[1]); },
   // at 300 PP the Cock grows (back below 300)
   turnStart(st){ const big=st.cur.pp>=300; const o=st.chars.find(x=>BYKEY[x.key]&&BYKEY[x.key].g==="Cock"&&BYKEY[x.key].s==="Main"); if(!o) return;
     if(big&&!st.cur.grown){ st.cur.grown=o.key; const tgt=E.find(e=>e.g==="Cock"&&e.s==="Main"&&e.n===(st.cur.growTo||"Packing Heat")); if(tgt){ o.key=tgt.key; bcLog(st,"Grower, Not A Shower","300 PP: grows into "+tgt.n+" (MR bonus, Violate and Sensitivity penalties to opponents doubled)"); } }
@@ -489,6 +496,8 @@ REG("Padded Paws",{
   rules: {extraQuiet:1}
 });
 REG("Rooted",{ order:30,
+  // Entrench for 2 AP (the Entrenched toggle, until the end of the battle)
+  ability: {cost:{AP:2},ok:()=>{ const o=recOf(ST,"Rooted"); return o&&rootedIn(o)?"Already Entrenched":""; },use:()=>{ const o=recOf(ST,"Rooted"); if(!o) return false; (o.c=o.c||{})["Entrenched (EVA dice d10)"]=true; return "Entrenched: nobody can move them, Evasion dice d10, until the end of the battle"; }},
   moveBlock(st,o){ if(rootedIn(o)) return "Rooted: Entrenched until the end of the battle"; },
   moveStop(st,o){ if(rootedIn(o)) return tabName(st)+" is Entrenched (Rooted): can't move until the end of the battle."; },
   battleEnd(st,o){ if(o.c) delete o.c["Entrenched (EVA dice d10)"]; }
@@ -677,6 +686,8 @@ REG("Multi-Headed",{ order:5,
 // Multi-Breasted: MR bonus by the Main Nipples, × the same factor as the MM bonus (×2 per extra pair), ×3 with Supercharged: Nipples
 const MB_NIP={"Inverted":2,"Pancake":4,"Teensy Nub":6,"Lovely Teat":8,"Suckable Gumballs":10,"Protruding Gumballs":12,"Massive Gumballs":14};
 REG("Multi-Breasted",{ order:5,
+  // Milk Jugs and Mana lost during Lactation ×2 / ×4 / ×6 by extra pairs
+  sensPre(st,o){ const zone=st.roll.zone||"P", v=o.v|0; if(v&&(zone==="B"||zone==="N")&&st.status.some(s=>s.name==="Lactating")) { st.cur.lactX=(st.cur.lactX??1)*2*v; st.cur.mjX=(st.cur.mjX??1)*2*v; } },
   mods(st,o){ const n=st.chars.find(x=>x.on!==false&&BYKEY[x.key]&&BYKEY[x.key].g==="Nipples"&&BYKEY[x.key].s==="Main"); const b=n&&MB_NIP[BYKEY[n.key].n]; if(!b) return;
     return [["MR",b*2*(o.v|0)*(hasName(st,"Supercharged: Nipples")?3:1),"Multi-Breasted (Main Nipples)"]]; }
 });
@@ -755,6 +766,9 @@ REG("Prehensile Tail",{
   apOnly: {label:"Tail",re:/^Tail$/,lost:apPartLost}
 });
 REG("Prehensile Twintail",{
+  order:20,
+  // the Hair Evasion penalty doubled (the Main Hair's penalty counted again)
+  mods(st){ const h=st.chars.find(x=>x.on!==false&&BYKEY[x.key]&&BYKEY[x.key].g==="Hair"&&BYKEY[x.key].s==="Main"), e=h&&BYKEY[h.key], v=e&&e.m?e.m["EVA@H"]|0:0; if(v<0) return [["EVA@H",v,"Prehensile Twintail (Hair Evasion penalty ×2)"]]; },
   apOnly: {label:"Hair",re:/^$/,lost:st=>st.bound.Hair?"Hair Bound":""}
 });
 REG("Professional Wrestler",{
@@ -863,6 +877,11 @@ REG("Serpentine Creature",{
 });
 REG("Sharp Fangs",{
   order:30,
+  // a Grapple with the Mouth: Evasion disabled for both while they hold on (sync clears it when the hold ends)
+  send(st,o,P,t){ if(P.type==="GRA"&&t&&/Head|Mouth/.test(usingPart(st))) st.cur.mouthHold=TAB_ID(t); },
+  sync(st){ const t=st.cur.mouthHold&&tabOf(st.cur.mouthHold), held=t&&Object.entries(t.boundBy||{}).some(([l,b])=>b&&t.bound[l]&&b.by===TAB_ID(st));
+    const set=(x,on)=>{ const e=fxNamed(x,"Mouth Grapple"); if(on&&!e) addEffect(x,{name:"Mouth Grapple",src:"Sharp Fangs",unique:1,dis:["EVA"],note:"Evasion disabled while "+tabName(st)+" holds on with their Mouth"}); if(!on&&e) removeEffect(x,e.id); };
+    if(t&&held){ set(st,true); set(t,true); } else if(st.cur.mouthHold!=null){ if(t) set(t,false); set(st,false); delete st.cur.mouthHold; } },
   physStatus(st,o,L,key){ if((key==="ATT"||key==="GRA")&&/Head|Mouth/.test(usingPart(st))) return L.concat([{n:"Bleed",src:"Sharp Fangs"}]); },
   boostRules: {fangHold:1},
   rules: {fangs:1},
@@ -913,7 +932,7 @@ REG("Sticks & Stones",{
   // resisted: the target picks +5 Attack, Lewd or Curse for the rest of the battle
   missed(A,o,p,k,T){ if(p.sr!=="Sticks & Stones") return; T.prompts.push({id:uid(),title:"Sticks & Stones",text:"You shrugged off "+tabName(A)+"'s insults. Take +5 to which roll for the rest of the battle?",btns:["ATT","LEW","CUR"].map(r=>({label:"+5 "+RNAME[r],fn:"sticksBonus",arg:r}))}); return " · Sticks & Stones: emboldened (+5, their choice)"; },
   prompts: {sticksBonus(r){ addEffect(ST,{name:"Emboldened ("+RNAME[r]+")",src:"Sticks & Stones",mods:{[r]:5},flags:{battleOnly:1},note:"+5 "+RNAME[r]+" for the rest of the battle"}); log("Sticks & Stones","+5 "+RNAME[r]+" for the battle"); }},
-  special: {rolls:["ATT","LEW","CUR"],noAP:1,once:"turn",ok:voiceBlock,def:["RES"],noDmg:1,replace:1,land:p=>{ const b=C.hpOf("Main Body"), d=5*(p.amp?2:1); ST.hp["Main Body"]=Math.max(0,b-d); return d+" True Damage to the Main Body (ignores Damage Negation)"; }}
+  special: {rolls:["ATT","LEW","CUR"],noAP:1,once:"target",ok:voiceBlock,def:["RES"],noDmg:1,replace:1,land:p=>{ const b=C.hpOf("Main Body"), d=5*(p.amp?2:1); ST.hp["Main Body"]=Math.max(0,b-d); return d+" True Damage to the Main Body (ignores Damage Negation)"; }}
 });
 // Supercharged: a Physical Attack or a position change while the Nipples (Clit) are covered
 function superchargedRoll(st,z){ const n=z==="N"?"Supercharged: Nipples":"Supercharged: Clit"; if(!hasName(st,n)||!zoneCovered(st,z)) return ""; const t=sensAs(st,z,0,n); if(st===ST) log(n,"Covered while moving: "+t); return t; }
@@ -959,7 +978,11 @@ REG("Sweet Suffocation",{
   // smothered: no Evasion (both), a Non-Erotic Sensitivity Roll every turn, −10 Offensive / Resistance per turn after the first, Defeated after 3 turns
   special: {roll:"GRA",part:"Head",land:p=>{ const A=tabOf(p.fromId); if(["Undead","Avatar","Metallic Frame"].some(n=>hasName(ST,n))) return "no effect on "+tabName(ST);
     addEffect(ST,{name:"Sweet Suffocation",src:p.from,dis:["EVA"],mods:{},flags:{smother:A?TAB_ID(A):"",battleOnly:1},note:"Head buried: Non-Erotic Sensitivity Roll each turn; −10 Offensive / Resistance per turn after the first; Defeated after 3 turns without Escaping"}); if(A) addEffect(A,{name:"Smothering",src:tabName(ST),dis:["EVA"],flags:{battleOnly:1}}); return "Smothered (both lose Evasion)"; }},
-  always:{ turnStart(st,notes){ const e=fxNamed(st,"Sweet Suffocation"); if(!e) return; e.n=(e.n|0)+1;
+  always:{ turnStart(st,notes){ const e=fxNamed(st,"Sweet Suffocation"); if(!e) return;
+    // freed (the Head no longer Bound): Evasion back, the penalty fades 10 a turn
+    if(!e.freed&&!(st.bound&&st.bound.Head)){ e.freed=1; e.dis=[]; const A=tabOf(e.flags.smother), s2=A&&fxNamed(A,"Smothering"); if(s2) removeEffect(A,s2.id); e.note="Freed: the penalty fades by 10 a turn"; }
+    if(e.freed){ const x=Math.min(0,((e.mods&&e.mods.OFF)|0)+10); if(x>=0){ removeEffect(st,e.id); notes.push("Sweet Suffocation: penalty gone"); } else { e.mods={OFF:x,RES:x}; notes.push("Sweet Suffocation fading: "+x+" Offensive / Resistance"); } return; }
+    e.n=(e.n|0)+1;
     if(e.n>3){ st.hp["Main Body"]=0; removeEffect(st,e.id); const A=tabOf(e.flags.smother), s2=A&&fxNamed(A,"Smothering"); if(s2) removeEffect(A,s2.id); notes.push("Sweet Suffocation: passed out after 3 turns (Defeated)"); return; }
     if(e.n>=2){ const x=-10*(e.n-1); e.mods={OFF:x,RES:x}; notes.push("Sweet Suffocation: "+x+" Offensive / Resistance"); }
     st.prompts.push({id:uid(),title:"Sweet Suffocation",text:"Smothered: make a Non-Erotic Sensitivity Roll.",btns:[{label:"Roll Non-Erotic Sensitivity",fn:"sensNE",cls:"primary"},{label:"Done by hand",fn:"none"}]}); } }

@@ -40,6 +40,12 @@ const rollIsSpell=()=>{ const t=ST.roll.type||""; return t.startsWith("SPELL:")|
 const physAttack=()=>ST.roll.type==="ATT"&&!curTraitSpell();
 // a Characteristic that turns into another (Clean Conscience → Perverted Thoughts, Starry → Jaded)
 // Defeat Condition (Base Mechanics): Main Body at 0 HP; Heroines also need 1000+ PP or an Ejaculation (in Refractory)
+// a character converted to another side (Heroic Brainwashing, Heroine Fallen): Short-Term ends at the converter's Defeat,
+// Long-Term at their own, Permanent never (convEnd checks at each End Turn)
+const CONV_MODES=["Short-Term","Long-Term","Permanent"];
+function convertTo(t,by,mode,src){ if(!t.conv) t.conv={was:t.side||null}; Object.assign(t.conv,{by:TAB_ID(by),mode:mode||"Short-Term",src}); t.side=sideOf(by); return "now on "+tabName(by)+"'s side ("+t.conv.mode+")"; }
+function convEnd(st,notes){ const c=st.conv; if(!c||c.mode==="Permanent") return; const by=tabOf(c.by); if(c.mode==="Short-Term"?!by||defeatedNow(by):defeatedNow(st)){ if(c.was) st.side=c.was; else delete st.side; delete st.conv; notes.push(c.src+" ended ("+(c.mode==="Short-Term"?"the converter":"they")+" Defeated): back to their own side"); } }
+const convSel=k=>sel("",CONV_MODES.map(m=>[m,m]),"Short-Term",'class="abil-in" data-in="'+k+'" style="width:auto"');
 const defeatedNow=st=>{ const sC=computeFor(st); if(!sC.parts.some(p=>p.n==="Main Body")||sC.hpOf("Main Body")>0) return false; return st.id.type!=="Heroine"||(st.cur.pp|0)>=1000||(st.ejac&&st.ejac.refractory>0); };
 const swapChar=(st,from,to,why)=>{ const o=st.chars.find(x=>BYKEY[x.key]&&BYKEY[x.key].n===from); const e=E.find(x=>x.n===to&&x.b==="Body"); if(!o||!e) return; o.key=e.key; delete o.c; (st.log=st.log||[]).unshift({title:from+" → "+to,body:why,turn:st.cur.turn,t:Date.now()}); };
 // infinite HP: Immortal (the Main Body; every part with Undead) and an Otherworldly Entity (every part)

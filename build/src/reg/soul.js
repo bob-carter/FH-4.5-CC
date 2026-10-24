@@ -139,6 +139,10 @@ REG("Early Sacrifice Exchange",{
 REG("Elemental Affinity",{
   order:5,
   orders: {imbueCost:5.01},
+  // only its own Elemental can be imbued
+  imbueAllow(st,o,ok,n){ return ok&&n.split(":")[0].trim()===IMB_ELEM[o.tier|0]; },
+  // a Spell imbued with its Elemental costs half the Mana
+  manaCost(st,o,v,c,spell){ const el=IMB_ELEM[o.tier|0]; return spell&&el!=="Malignus"&&(st.roll.imbue||[]).some(n=>n.split(":")[0].trim()===el)?fl(v/2):v; },
   // imbuing its Elemental costs 1 AP
   imbueCost(st,o,c,n){ return IMB_ELEM[o.tier|0]===n.split(":")[0]?Math.min(c,1):c; },
   // double damage with their Elemental, immune to Offensive Rolls with it; Malignus instead: Curse Rolls with a d100
@@ -154,7 +158,9 @@ REG("Elemental Imbalance",{
   ability: {ui:()=>{ const o=recOf(ST,"Elemental Imbalance"); const P=(o&&o.pairs)||[]; return `<span class="tiny">${P.length?esc(P.map(p=>p.res+" ½ / "+p.vul+" ×2").join(" · ")):"no pairs"}</span>`+sel("",IMB_ELEM.map(e=>[e,"Resist "+e]),"",'class="abil-in" data-in="k" style="width:auto"')+sel("",IMB_ELEM.map(e=>[e,"Vulnerable "+e]),IMB_ELEM[1],'class="abil-in" data-in="r" style="width:auto"'); },
     use:i=>{ const o=recOf(ST,"Elemental Imbalance"); if(!o) return false; o.pairs=o.pairs||[]; const used=new Set(o.pairs.flatMap(p=>[p.res,p.vul]));
       const ex=o.pairs.findIndex(p=>p.res===i.k); if(ex>=0){ o.pairs.splice(ex,1); return i.k+" pair removed"; }
-      if(i.k===i.r||used.has(i.k)||used.has(i.r)){ note("Each Elemental can be in only one pair."); return false; } if(o.pairs.length>=4){ note("Four pairs at most."); return false; }
+      if(i.k===i.r||used.has(i.k)||used.has(i.r)){ note("Each Elemental can be in only one pair."); return false; }
+      { const imm=[i.k,i.r].find(el=>regFire("elemTaken",ST,el,{}).some(v=>v&&v.x===0)); if(imm){ note("They are immune to "+imm+": it can't be a Resistance or Vulnerability."); return false; } }
+      if(o.pairs.length>=4){ note("Four pairs at most."); return false; }
       o.pairs.push({res:i.k,vul:i.r}); o.v=o.pairs.length; return "Resistant to "+i.k+" (½), Vulnerable to "+i.r+" (×2)"; }}
 });
 // Energy Blast: a burst of raw Mana for 20 Mana, any range, 2 damage +2 for each compatible Trait / Characteristic they
@@ -222,7 +228,8 @@ REG("Henshin A Go Go Baby!",{
   rules: {henshin:1}
 });
 REG("Holy",{ order:30,
-  // Sacratus damage against them halved, Curse Rolls against them doubled (left as rule text: positive Corruption doubled)
+  // Sacratus damage against them halved, Curse Rolls against them doubled, positive Corruption gained doubled
+  corrGainX(st,o,x){ return x*2; },
   elemTaken(st,o,el){ if(el==="Sacratus") return {x:.5,dmgOnly:1,txt:"Holy: Sacratus ½"}; },
   targeted(st,o,P){ if(P.type==="CUR"){ P.total=(P.total|0)*2; P.label+=" (×2 against Holy)"; } },
   // Trait boosts while it's active (boosts.js reads TRAIT_BOOSTS, filled from here)
@@ -320,6 +327,8 @@ REG("Magic Null",{ order:30,
 });
 REG("Magic Resistant",{
   order:30,
+  // once per turn, a d2 for each active Sustained Spell on them: on a 1 it stops affecting them
+  turnStart(st,o,notes){ fxList(st).filter(e=>e.sus).forEach(e=>{ const r=rnd(2); if(r===1){ removeEffect(st,e.id); notes.push("Magic Resistant: d2 = 1, "+e.name+" fizzles"); } else notes.push("Magic Resistant: d2 = 2, "+e.name+" holds"); }); },
   // their own Mana costs are doubled
   manaCost(st,o,c){ return c*2; },
   // Energy Blast and Anima still affect them
@@ -506,7 +515,7 @@ REG("Righteous",{
 const SIN=["Pride","Lust","Gluttony","Greed","Sloth","Wrath","Envy"];
 const sinOf=st=>{ const o=recOf(st,"Sin Embodiment"); return o?(o.tier|0):-1; };
 REG("Sharpshooter",{
-  rules: {anyRange:1}
+  rules: {anyRange:1,spellsNear:1}
 });
 REG("Silver Heart",{
   // Trait boosts while it's active (boosts.js reads TRAIT_BOOSTS, filled from here)
@@ -699,5 +708,5 @@ REG("Virtue Embodiment",{
   },
   ability: {cost:{},ui:()=>{ const v=virtueOf(ST); if(v!==3) return `<span class="tiny muted">${esc(VIRTUE[v]||"")}</span>`; const L=ST.items.filter(o=>BYKEY[o.key]&&!o.dropped); return (L.length?sel("",L.map(o=>[o.id,itemName(o)]),"",'class="abil-in" data-in="k" style="width:auto"'):"")+pickTab(allies(),"ally"); },
   ok:()=>virtueOf(ST)===3?"":VIRTUE[virtueOf(ST)]+" has no action (it works by itself)",
-  use:i=>{ const o=ST.items.find(x=>x.id===i.k), t=tabOf(i.t); if(!o||!t) return false; ST.items=ST.items.filter(x=>x!==o); o.eq=false; o.charityX=2; o.givenBy=TAB_ID(ST); const mx=itemProps(BYKEY[o.key],o).od; o.od=(o.od??mx)*2; t.items.push(o); return itemName(o)+" given to "+tabName(t)+": damage and ID doubled; "+tabName(ST)+" can never equip it again"; }}
+  use:i=>{ const o=ST.items.find(x=>x.id===i.k), t=tabOf(i.t); if(!o||!t) return false; ST.items=ST.items.filter(x=>x!==o); o.eq=false; o.charityX=2; o.givenBy=TAB_ID(ST); const mx=itemProps(BYKEY[o.key],o).od; o.od=(o.od??mx)*2; t.items.push(o); return itemName(o)+" given to "+tabName(t)+": damage, ID and MM doubled; "+tabName(ST)+" can never equip it again"; }}
 });

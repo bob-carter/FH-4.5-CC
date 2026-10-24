@@ -83,6 +83,10 @@
 //                  sensResult   bcSensPost          total, chart, label      text
 //                  ejac         bcEjac              forced                   text
 //                  ejacMana     bcEjacMana          Mana lost                Mana lost (their own Forced Ejaculation)
+//                  corrGainX    corrGain            multiplier               positive Corruption they gain (Holy ×2)
+//                  imbueAllow   imbueOptions        true / false             whether an Elemental can be imbued (Elemental Affinity)
+//                  rxBlock      reaction buttons    truthy = hidden          a reaction (Block, Parry …) that can't be used (Gremory)
+//                  elemSure     elemStatus          Elemental name           truthy: its Elemental Status Effect lands on them, no roll (Extreme Stretchiness)
 //                  semenGuard   bcSemen (receiver)  hole, from               true = the semen slots get guarded = true
 //                  semen        bcSemen (receiver)  hole, from, guarded      text
 //                  cum          bcSemen (giver)     hole, receiver           text
@@ -172,7 +176,7 @@
 const REGS={}; let REG_N=0; const REG_ALWAYS={}, REG_AURA={}, REG_APPLIED={};
 const REG_BEFORE=new Set(["block","preRoll","sensPre","sync","clothHitBefore","effectIn"]);
 const REG_HOOKS=["mods","dice","caps","tierGate","tempMods","itemWeightX","noSacrifice","sync","block","preRoll","raw","damageX","afterRoll","rollAborted","apCost","manaCost","send","targeted","chain","targetPen","diceVs","diceAgainst","landed","struck","damaged","defended","missed","accepted","curseInflicted","effectIn","statusAdded","sensPre","sensPost","sensResult","ejac","semen","cum","clothHitBefore","clothHit","clothHitBy","itemEPD","peApplied","turnStart","battleStart","battleEnd","rest","moved","rollUI","rowUI","bcRowUI","immuneTest",
-  "hurt","defeat","bound","lewdHit","sensSkip","sensMid","sensPenalty","ejacMana","semenGuard","restBlock","ppChange","pp100","moveBlock","curseLimit","cursePlaced","resistCurse","curseControls",
+  "hurt","defeat","bound","lewdHit","sensSkip","sensMid","sensPenalty","ejacMana","corrGainX","imbueAllow","rxBlock","elemSure","semenGuard","restBlock","ppChange","pp100","moveBlock","curseLimit","cursePlaced","resistCurse","curseControls",
   "afterHit","animaHit","trueOut","trueImmune","trueParts","trueTaken","trueDealt","sensSkipPost","orgasm","ejacRow","ejacGift","cumInto","lactResist","releaseBlock","releaseBlockBy",
   "resizeKeep","moveStop","companions","trapImmune","corrWatch","groupMods","actGate","targets","grantOut","grantIn","imbueMax","imbueCap","imbueCombo","physStatus","imbueCost","castCost","castBlock","castPaid",
   "coverMana","voiced","chargeCushion","chargeAttract","shadowFree","feedMilk","copyKeep","carryAP","techPart","trackerUI","rxButtons","moveCost",

@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.4.26",
+  "version": "0.4.27",
   "changelog": [
+    {
+      "v": "0.4.27",
+      "date": "2026-10-24",
+      "notes": [
+        "Ruleset check phase 7a: the easy pieces left as rule text (about 45 entries): multipliers, AP costs and once-per limits, blocks, Special Status chances, conditions and timers, Status Effects at Strength 50; defences use the vs Curse / vs Violate modifiers automatically"
+      ]
+    },
     {
       "v": "0.4.26",
       "date": "2026-10-24",

@@ -99,7 +99,7 @@ function rollTypeOptions(){
   return o;
 }
 const TARGETS=[["","— target part (opponent penalty) —"],["0","Main Body (0)"],["-40","Head (−40)"],["-5","Arm (−5)"],["-10","Leg (−10)"],["-20","Tail / Tentacle / Long Tongue (−20)"],["-40","Horns (−40)"],["-10","Wings (−10)"],["-20","Item in possession (−20)"],["-5","Shoulders (−5)"],["-10","Hips / Upper/Lower Leg (−10)"]];
-const ZONES=[["","— zone-specific mods —"],["O","Oral"],["P","Pussy"],["A","Ass"],["CK","Cock"],["B","Breasts"],["N","Nipples"],["CT","Clit"],["H","Hair"],["TAIL","Tail"],["TENT","Tentacle"],["TONGUE","Tongue"],["SNAKE","Snake Body"],["ARM","Arms"],["CUR","vs Curse"],["IMP","vs Impregnation"],["VIO","vs Violate"]];
+const ZONES=[["","— zone-specific mods —"],["O","Oral"],["P","Pussy"],["A","Ass"],["CK","Cock"],["B","Breasts"],["N","Nipples"],["CT","Clit"],["H","Hair"],["TAIL","Tail"],["TENT","Tentacle"],["TONGUE","Tongue"],["SNAKE","Snake Body"],["ARM","Arms"],["CUR","vs Curse"],["ENTH","vs Enthrallment"],["IMP","vs Impregnation"],["VIO","vs Violate"]];
 function renderS2(){
   const R=ST.roll; const d=C.dice;
   const hasCock=ST.id.genitals==="Cock"||ST.id.genitals==="Both"; const cockCovered=hasCock&&C.cov.parts.Genitalia&&C.cov.parts.Genitalia.covered;

@@ -163,7 +163,11 @@ REG("Fatal Obsession",{
 REG("Feel The Love",{ order:30,
   battleEnd(st,o){ o.v=0; }
 });
+const FLASH_OFF=["ATT","LEW","CUR","VIO"], FLASH_REACT=["EVA","ESC","STR","RES"];
 REG("Flasher",{
+  order:10,
+  // the Flashed roll two d4 at the start of each of their turns: only that Offensive and that Reactionary Roll can be used
+  always: {turnStart(st,notes){ const e=fxNamed(st,"Flashed"); if(!e) return; const a=rnd(4), b=rnd(4); e.dis=["GRA"].concat(FLASH_OFF.filter((r,i)=>i!==a-1),FLASH_REACT.filter((r,i)=>i!==b-1)); e.note="Blinded: this turn only "+RNAME[FLASH_OFF[a-1]]+" (Offensive) and "+RNAME[FLASH_REACT[b-1]]+" (Reactionary); unusable rolls waste the AP"; notes.push("Flashed: d4 = "+a+" ("+RNAME[FLASH_OFF[a-1]]+"), d4 = "+b+" ("+RNAME[FLASH_REACT[b-1]]+")"); }},
   ability: {ok:()=>fxFlag(ST,"glow")?((ST.cur.flasher|0)>=(boosted(ST,"Flasher")?2:1)?"Already used this battle":""):"Glow must be active",use:()=>{ ST.cur.flasher=(ST.cur.flasher|0)+1; const n=Math.min(5,ST.bc.filter(o=>BYKEY[o.key]&&BYKEY[o.key].b==="Curse").length); const L=nearOf(ST); L.forEach(t=>addEffect(t,{name:"Flashed",src:tabName(ST),unique:1,turns:n,note:"Blinded: roll two d4 each turn for which Offensive (Attack/Lewd/Curse/Violate) and Reactionary (Evasion/Escape/Struggle/Resistance) Roll to use; unusable rolls waste the AP"})); return L.length?L.map(tabName).join(", ")+" blinded for "+n+" turn(s)":"nobody is Near"; }}
 });
 REG("Freedom",{
@@ -218,7 +222,10 @@ REG("Lesser Key",{
     if(boosted(ST,"Lesser Key")) ST.prompts.push({id:uid(),title:"Lesser Key",text:"The d72 gave "+n+". Holy: reroll it once?",btns:[{label:"Reroll",fn:"lesserKeyReroll",arg:{n},cls:"primary"},{label:"Keep",fn:"none"}]}); return "d72 = "+r+": the Authority of "+n+" for the rest of the battle"+(it?" (its Seal is added to your items)":""); }}
 });
 REG("Life Advice",{
-  ability: {ok:()=>inBattle()?"Only during a Long Rest":ST.lvl.level<=1?"Already Level 1":"",ui:()=>pickTab(allies(),"ally"),use:i=>{ const t=tabOf(i.t); if(!t) return false; const n=boosted(ST,"Life Advice")?2:1; t.lvl.level+=n; ST.lvl.level=Math.max(1,ST.lvl.level-n); return tabName(t)+" Level +"+n+", "+tabName(ST)+" Level −"+n+" (the lost level-up bonuses are gone)"; }}
+  order:10,
+  // one Level per ally per Long Rest: the list of allies helped clears on each Long Rest
+  rest(st,o,kind){ if(kind==="long") st.cur.lifeAdvised=[]; },
+  ability: {ok:()=>inBattle()?"Only during a Long Rest":ST.lvl.level<=1?"Already Level 1":"",ui:()=>pickTab(allies(),"ally"),use:i=>{ const t=tabOf(i.t); if(!t) return false; const done=ST.cur.lifeAdvised=ST.cur.lifeAdvised||[]; if(done.includes(TAB_ID(t))){ note(tabName(t)+" already got a Level from Life Advice this Long Rest."); return false; } done.push(TAB_ID(t)); const n=boosted(ST,"Life Advice")?2:1; t.lvl.level+=n; ST.lvl.level=Math.max(1,ST.lvl.level-n); return tabName(t)+" Level +"+n+", "+tabName(ST)+" Level −"+n+" (the lost level-up bonuses are gone)"; }}
 });
 // Malicious / Miraculous Gift: infuse an item with a Curse / Blessing Trait (Holy / Demonic: anyone's item)
 const bcTraitOf=(kind,st)=>E.filter(e=>e.b===kind).map(e=>[e.n,E.find(x=>x.b==="BCTrait"&&x.n===e.trait)]).filter(([,t])=>t);
@@ -281,7 +288,7 @@ REG("Preserved Form",{
 // Profane / Sanctified Article: worn clothing carries a Curse / Blessing Trait and gives its Curse / Blessing
 function articleUI(kind){ const L=ST.clothes.filter(c=>c.eq!==false); const T=bcTraitOf(kind); return (L.length?sel("",L.map(c=>[c.id,c.name]),"",'class="abil-in" data-in="k" style="width:auto"'):'<span class="tiny muted">no worn clothing</span>')+sel("",T.map(([n,t])=>[t.key,n+" | "+t.n]),"",'class="abil-in" data-in="t" style="width:auto"'); }
 function articleUse(i,mod){ const c=ST.clothes.find(x=>x.id===i.k); const tk=i.t; if(!c||!tk) return false; const tr=BYKEY[tk]; const bc=E.find(e=>e.trait===tr.n&&(e.b==="Blessing"||e.b==="Curse")); addMod(c,{n:mod,e1:"",e2:"",trait:tk});
-  ST.cur.corrAdj=(ST.cur.corrAdj|0)+(mod==="Sanctified"?(boosted(ST,"Sanctified Article")?5:10):-(boosted(ST,"Profane Article")?5:10)); let x="";
+  const dC=corrGain(ST,mod==="Sanctified"?(boosted(ST,"Sanctified Article")?5:10):-(boosted(ST,"Profane Article")?5:10)); let x="";
   if(bc&&!ST.bc.some(o=>o.key===bc.key)){ ST.bc.push({id:uid(),key:bc.key,str:50,temp:50,loc:"Stomach",tier:0,c:{},k:{},v:bc.v?bc.v[1]:0}); x=" · "+bc.n+" given"+(mod==="Sanctified"?" (EP surcharge for blessing yourself doubled)":" (Strength 50)"); }
   return c.name+" becomes a "+mod+" Item ("+tr.n+")"+x; }
 REG("Profane Article",{

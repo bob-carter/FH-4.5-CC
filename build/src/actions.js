@@ -92,6 +92,8 @@ function doCombatRoll(){ HID_E=null;
   let total;
   if(sk){ const tt=C.g(sk); add=tt.add; mul=tt.mul; div=tt.div; if(tt.zero) mul=0; lines.push(rollBreakdown(tt.list)); use(tt.list);
     if(R.zone2){ const z=C.g(sk,R.zone2); add+=z.add; mul+=z.mul; div+=z.div; if(z.list.length){ lines.push("zone "+ZONENAME[R.zone2]+": "+rollBreakdown(z.list)); use(z.list); } }
+    // defending an incoming roll: its "vs" mods (vs Curse, vs Violate, vs Enthrallment), set by incDefend
+    (R.vsKind||[]).filter(k=>k!==R.zone2).forEach(k=>{ const z=C.g(sk,k); if(z.list.length){ add+=z.add; mul+=z.mul; div+=z.div; lines.push(ZONENAME[k]+": "+rollBreakdown(z.list)); use(z.list); } });
     if(R.part){ const z=C.g(sk,"PART:"+R.part); if(z.list.length){ add+=z.add; mul+=z.mul; div+=z.div; lines.push(R.part+": "+rollBreakdown(z.list)); use(z.list); } }
     if(ST.cur.persona&&regRule(ST,"persona")){ add=-add; lines.push("Alt-Ego persona: modifiers flipped"); }
     { const uz=USE_ZONE[R.part]; if(uz&&R.zone2!==uz){ const z=C.g(sk,uz); if(z.list.length){ add+=z.add; mul+=z.mul; div+=z.div; lines.push(R.part+": "+rollBreakdown(z.list)); use(z.list); } } }
@@ -160,7 +162,7 @@ function doCombatRoll(){ HID_E=null;
   if(sr&&sr.dmg){ const sdF=(C.g("SD").mul||1)/(C.g("SD").div||1); outDmg=sr.dmg({tier:ts?tsTier(ts):null,sdF,top,raw,dice}); if(R.assassin&&regRule(ST,"assassin")){ outDmg*=2; R.assassin=false; } if(aud!==1) outDmg*=aud; { const ex=elemDmgX(ST,imb); if(ex.x!==1){ outDmg=fl(outDmg*ex.x); dmgTxt+=" · "+ex.txt; } } dmgTxt+=" · "+outDmg+" dmg"+(sr.note?" ("+sr.note+")":""); }
   if(sr&&sr.noDmg) outDmg=0;
   if(sr&&sr.cost&&sr.cost.SP){ ST.cur.sp=Math.max(0,ST.cur.sp-sr.cost.SP); dmgTxt+=" · −"+sr.cost.SP+" SP"; }
-  if(sr&&sr.once) (ST.cur.srUsed=ST.cur.srUsed||{})[sr.name]=ST.cur.turn;
+  if(sr&&sr.once) (ST.cur.srUsed=ST.cur.srUsed||{})[srUseKey(sr)]=ST.cur.turn;
   if(type==="BAR"&&auto("barrierMana")){ const bc=manaAdj(raw,false); payMana(bc); LAST_BAR_COST=bc; dmgTxt+=" · Barrier costs "+bc+" "+(payWith()==="MM"?"Mana":payWith()); }
   if(counter) dmgTxt+=" · "+(R.counter.kind==="parry"?"Parry counter":"Counter Dodge")+" (no AP)";
   if(OFFR.includes(key)&&R.autoAP!==false&&auto("actAP")&&!counter&&ST.cur.ap>0){ let w=sr&&sr.noAP?0:sr&&sr.cost&&sr.cost.AP!=null?sr.cost.AP:apCostOf(spell,ts);
@@ -239,21 +241,22 @@ function doSensRoll(extra,label){
   let manaLoss=fl(mana*pm*sexX*(zone==="P"&&C.flags.pussyDmgX?2:1));
   let dmg=SEXDMG[b]*pm*sexX; if(C.flags.sensDmgHalf) dmg=fl(dmg/2); if(C.flags.dmgTakenHalf) dmg=fl(dmg/2); if(C.flags.dmgTakenX) dmg*=2; if(zone==="P"&&C.flags.pussyDmgX) dmg*=2;
   dmg*=(ST.cur.sensMul??1)*(ST.cur.sexDmgX??1); delete ST.cur.sensMul; delete ST.cur.sexDmgX; delete ST.cur.ppX; manaLoss*=(ST.cur.manaX??1); delete ST.cur.manaX;
-  let healTxt=""; if(ST.cur.lewdHeal){ delete ST.cur.lewdHeal; const mp=C.parts.find(p=>p.n==="Main Body")?"Main Body":"Head", hx=10*dmg, mx=10*manaLoss; ST.hp[mp]=Math.min(C.maxOf(mp),C.hpOf(mp)+hx); ST.cur.mm=Math.min(C.stats.MM,ST.cur.mm+mx); healTxt="Lewd Healing: +"+hx+" HP, +"+mx+" Mana instead of damage (×10)"; dmg=0; manaLoss=0; }
+  const lewdHeal=!!ST.cur.lewdHeal; let healTxt=""; if(ST.cur.lewdHeal){ delete ST.cur.lewdHeal; const mp=C.parts.find(p=>p.n==="Main Body")?"Main Body":"Head", hx=10*dmg, mx=10*manaLoss; ST.hp[mp]=Math.min(C.maxOf(mp),C.hpOf(mp)+hx); ST.cur.mm=Math.min(C.stats.MM,ST.cur.mm+mx); healTxt="Lewd Healing: +"+hx+" HP, +"+mx+" Mana instead of damage (×10)"; dmg=0; manaLoss=0; }
   let numbTxt=""; if(fxFlag(ST,"numb")){ numbTxt=fxNumb(manaLoss,dmg); }
   if(ignore){ manaLoss=0; dmg=0; }
   const applied=[]; if(numbTxt) applied.push(numbTxt); if(healTxt) applied.push(healTxt); { const so=sensOrgasm(total); if(so) applied.push(so); }
   if(auto("sensPP")){ const before=ST.cur.pp; ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+pp); applied.push("PP "+before+"→"+ST.cur.pp); }
   if(auto("sensMana")&&manaLoss){ const left=gemDrain(manaLoss); ST.cur.mm=Math.max(0,ST.cur.mm-left); applied.push("Mana −"+manaLoss+(left<manaLoss?" ("+(manaLoss-left)+" from the Gemstone)":"")); }
-  if((zone==="B"||zone==="N")&&!ignore){ const ls=lactSpray(ST,C); if(ls) applied.push(ls); } else delete ST.cur.lactX;
+  if((zone==="B"||zone==="N")&&!ignore){ const ls=lactSpray(ST,C); if(ls) applied.push(ls); } else { delete ST.cur.lactX; delete ST.cur.mjX; }
   const gab=auto("sensDmg")&&dmg?gemAbsorb(dmg,zone):null; if(gab){ applied.push(gab); dmg=0; }
   if(auto("sensDmg")&&dmg){ const mp=C.parts.find(p=>p.n==="Main Body")?"Main Body":"Head"; ST.hp[mp]=Math.max(0,C.hpOf(mp)-dmg); applied.push(mp+" −"+dmg+" HP"); }
   ST.cur.sensThisTurn++;
   // temporary penalties & prompts
-  const T=(name,mods,o)=>{ mods=bcPenalty(mods,total); if(mods&&auto("sensTemp")&&!ignore) ST.temps.push(Object.assign({id:uid(),name,src:"Sensitivity "+total,mods,fromSens:1},o)); };
+  const T=(name,mods,o)=>{ mods=bcPenalty(mods,total); if(lewdHeal&&mods) mods=Object.fromEntries(Object.entries(mods).map(([k,v])=>[k,typeof v==="number"&&v<0?-v:v]));   // Lewd Healing: subtractive modifiers become additive
+    if(mods&&auto("sensTemp")&&!ignore) ST.temps.push(Object.assign({id:uid(),name,src:"Sensitivity "+total,mods,fromSens:1},o)); };
   const name=row[1];
   consumeNext(["SEN"].concat(Object.values(SENKEY)));
-  if(nat){ ST.status.push({name:"Surrender",turns:null}); if(auto("sensMana")) ST.cur.mm=0; prompt_("Surrender","Natural 100! The character becomes an obedient slave (Mana −9999) until a Resistance Roll of 90+.",[{label:"Roll Resistance (90+)",fn:"resist90"}]); }
+  if(nat){ addStatus("Surrender"); if(auto("sensMana")) ST.cur.mm=0; prompt_("Surrender","Natural 100! The character becomes an obedient slave (Mana −9999) until a Resistance Roll of 90+.",[{label:"Roll Resistance (90+)",fn:"resist90"}]); }
   if(chart==="General"){ if(total>=36&&total<=40) T(name,{SEN:5},{next:true}); if(total>=41&&total<=45) T(name,{SEN:10},{next:true}); if(total>=46) T(name,{SEN:15},{next:true}); }
   if(chart==="Pussy"&&!ignore&&!bcWombHold(name,total)){
     if(name==="Intense Orgasm") T(name,{C5:-5},{turns:1});

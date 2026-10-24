@@ -395,8 +395,8 @@ const COLD=/^(Frigid|Chilled)$/;
 function coverParts(C,parts,name){ parts.forEach(p=>{ if(C.cov.parts[p]) C.cov.parts[p].covered=true; else C.cov.parts[p]={covered:true,top:{layer:"Body Adornment",name,armor:false}}; }); }
 REG("Mask",{
   order:5,
-  // Oral stays Covered whatever the clothing's CD (Beast Tongue / Mouthful being unusable is rule text)
-  caps(st,o,C){ coverParts(C,["Head"],"Mask"); }
+  // Oral stays Covered whatever the clothing's CD; Mouthful can't hold items in the Mouth (flag mouthShut; Beast Tongue: maskOn in body.js)
+  caps(st,o,C){ coverParts(C,["Head"],"Mask"); C.flags.mouthShut=1; }
 });
 REG("Eyewear",{ order:5, immuneTest: tierImmune({Sunglasses:/Flashbang|Flasher|Dazzled/}),
   // Prescription: −8 Evasion / Attack / Lewd for its owner while it isn't worn
@@ -411,6 +411,8 @@ REG("Tie",{ equipBlock(st,o){ return itemsNamed(st,"Tie").some(x=>x!==o)?"Only o
 // Skateboard: riding (its toggle) ends on a successful Offensive Roll against the rider; damage while riding knocks them down
 const SK_RIDE="Riding (+6 EVA)";
 REG("Skateboard",{ order:30,
+  // 1 AP to jump on (it is dropped to ride) or step off: the Riding toggle
+  use: {cost:{AP:1},run(st,o){ const on=!(o.c||{})[SK_RIDE]; (o.c=o.c||{})[SK_RIDE]=on; return on?"drops the board and starts Riding (+6 Evasion; still −20 Attack as an equipped item)":"steps off the Skateboard"; }},
   equipBlock(st){ return hasName(st,"Serpentine Creature")||hasName(st,"Multi-Legged")?"Characters with Serpentine Creature or Multi-Legged can't ride a Skateboard":""; },
   struck(T,o,A,p,dealt){ if(!(o.c||{})[SK_RIDE]||(!OFFR.includes(p.type)&&p.type!=="SPELL")) return; o.c[SK_RIDE]=false; let t="knocked off the Skateboard"; if(dealt>0&&T===ST&&!immuneTo(T,"Knock Down")){ addStatus("Knock Down"); t+=" · Knock Down"; } return t; }
 });
@@ -606,10 +608,10 @@ REG("Seal: Marbas (Reconstruction)",{
 });
 REG("Seal: Barbatos (Beast Tamer)",{
   order:5,
-  // Beast Tamer: Bestial opponents can't damage the summoner; the summoner's damage to them is doubled (PP doubling is rule text)
+  // Beast Tamer: Bestial opponents can't damage the summoner; the summoner's damage and PP to them are doubled
   damaged(st,o,r,p){ const A=tabOf(p.fromId); if(sealOn(st,o)&&A&&A.chars.some(x=>x.on!==false&&BYKEY[x.key]&&BYKEY[x.key].s==="Bestial")&&r.d>0){ r.txt+="Barbatos: no damage from a Bestial opponent · "; r.d=0; } return r; },
   orders: {damaged:20.03},
-  send(st,o,P,t){ if(sealOn(st,o)&&t&&sealHits(t,o)&&t.chars.some(x=>x.on!==false&&BYKEY[x.key]&&BYKEY[x.key].s==="Bestial")&&P.dmg){ P.dmg*=2; P.label+=" (Barbatos ×2)"; } }
+  send(st,o,P,t){ if(sealOn(st,o)&&t&&sealHits(t,o)&&t.chars.some(x=>x.on!==false&&BYKEY[x.key]&&BYKEY[x.key].s==="Bestial")){ if(P.dmg) P.dmg*=2; if(P.type==="LEW"||P.type==="VIO") P.ppX=(P.ppX||1)*2; if(P.dmg||P.ppX) P.label+=" (Barbatos ×2)"; } }
 });
 REG("Seal: Paimon (Subliminal Messaging)",{
   order:5,
@@ -634,8 +636,9 @@ REG("Seal: Beleth (Make Love Not War)",{
 });
 REG("Seal: Leraje (Absolute Precision)",{
   order:5,
-  // Absolute Precision: one chosen Offensive Roll always rolls its maximum
-  itemUI: (st,o,i)=>`<label class="inline">Max roll ${sel(`items.${i}.fxArg`,OFFR.map(r=>[r,RNAME[r]]),o.fxArg||"ATT",'style="width:auto"')}</label>`,
+  // Absolute Precision: one chosen Offensive Roll always rolls its maximum; in battle, changing it costs 1 AP (Use)
+  itemUI: (st,o,i)=>st.cur.inBattle?`<label class="inline">Max roll: ${esc(RNAME[o.fxArg||"ATT"])} · change to ${sel(`items.${i}.fxNext`,OFFR.map(r=>[r,RNAME[r]]),o.fxNext||o.fxArg||"ATT",'style="width:auto"')}</label>`:`<label class="inline">Max roll ${sel(`items.${i}.fxArg`,OFFR.map(r=>[r,RNAME[r]]),o.fxArg||"ATT",'style="width:auto"')}</label>`,
+  use: {cost:o=>ST.cur.inBattle?{AP:1}:{},run(st,o){ const r=o.fxNext||o.fxArg||"ATT"; if(r===(o.fxArg||"ATT")){ note("Pick a different roll first."); return false; } o.fxArg=r; return "Absolute Precision moved to "+RNAME[r]; }},
   raw(st,o,r,dice,type){ if(sealOn(st,o)&&type===(o.fxArg||"ATT")&&r<dice) return [dice,"Leraje: maximum roll"]; }
 });
 const PURSON_CAT={Lowly:1,Monstrous:5,Devil:10,Fiend:15,Lord:20};
@@ -657,13 +660,17 @@ REG("Seal: Furfur (Tempest)",{
   aura: {mods(owner,o,st){ if(sealOn(owner,o)&&rangeBetween(owner,st)!=="Near"&&sealHits(st,o)&&!["Lead Weight","Apparition","Ventus: Pure","Ventus: Corrupted"].some(n=>hasName(st,n))&&!(st.items||[]).some(x=>x.charged==="Ventus")) return [["EVA/",2,"Furfur: Tempest"]]; }}
 });
 const FOCALOR_DICE=["Fuzzy Fluff","Shiny Scales","Plushy Plumage","Slippery Slime","Apparition"], FOCALOR_AIR=FOCALOR_DICE.concat(["Undead","Avatar","Metallic Frame"]);
-const focalorDice=(st,D)=>{ if(FOCALOR_DICE.concat(["Nympha: Pure","Nympha: Corrupted"]).some(n=>hasName(st,n))||(st.items||[]).some(x=>x.charged==="Nympha")) return; ["ATT","GRA","LEW","CUR","VIO","EVA","ESC","STR"].forEach(k=>{ if(D[k]>10) D[k]=10; }); D.why.focalor="Focalor: Offensive / Evasion / Escape / Struggle on a d10"; };
+// immune to the dice and movement effects: the listed entries, Nympha, a Nympha-charged item, any Gyrokinesis Trait
+const focalorFree=st=>FOCALOR_DICE.concat(["Nympha: Pure","Nympha: Corrupted"]).some(n=>hasName(st,n))||(st.items||[]).some(x=>x.charged==="Nympha")||(st.traits||[]).some(x=>x.on!==false&&BYKEY[x.key]&&BYKEY[x.key].g==="Gyrokinesis");
+const focalorDice=(st,D)=>{ if(focalorFree(st)) return; ["ATT","GRA","LEW","CUR","VIO","EVA","ESC","STR"].forEach(k=>{ if(D[k]>10) D[k]=10; }); D.why.focalor="Focalor: Offensive / Evasion / Escape / Struggle on a d10"; };
 const focalorDrown=(st,notes)=>{ if(FOCALOR_AIR.some(n=>hasName(st,n))) return; const c=computeFor(st), d=fl((c.totalHPmax||c.stats.HP)*0.2); st.hp["Main Body"]=Math.max(0,c.hpOf("Main Body")-d); notes.push("Focalor: drowning, Main Body −"+d+" HP"); };
 REG("Seal: Focalor (Submerged)",{
   order:5,
   // Submerged: everyone's Offensive / Evasion / Escape / Struggle on a d10 and 20% of Max Total HP lost each turn start (with the listed immunities)
   dice(st,o,D){ if(sealOn(st,o)) focalorDice(st,D); },
-  aura: {dice(owner,o,st,D){ if(sealOn(owner,o)&&sealHits(st,o)) focalorDice(st,D); }, turnStart(owner,o,st,notes){ if(sealOn(owner,o)&&sealHits(st,o)) focalorDrown(st,notes); }},
+  // moving costs double the AP
+  moveCost(st,o,c){ return sealOn(st,o)&&!focalorFree(st)?c*2:c; },
+  aura: {dice(owner,o,st,D){ if(sealOn(owner,o)&&sealHits(st,o)) focalorDice(st,D); }, moveCost(owner,o,st,c){ return sealOn(owner,o)&&sealHits(st,o)&&!focalorFree(st)?c*2:c; }, turnStart(owner,o,st,notes){ if(sealOn(owner,o)&&sealHits(st,o)) focalorDrown(st,notes); }},
   turnStart(st,o,notes){ if(sealOn(st,o)) focalorDrown(st,notes); }
 });
 REG("Seal: Vepar (Bell Toll)",{
@@ -680,7 +687,10 @@ REG("Seal: Gremory (Captivated)",{
   // Captivated: the summoner's Lewd and Violate Rolls can't be evaded or defended against
   send(st,o,P,t){ if(sealOn(st,o)&&t&&sealHits(t,o)&&(P.type==="LEW"||P.type==="VIO")){ P.def=[]; P.undodge=1; P.label+=" (Gremory: can't be defended)"; } },
   // and Mana Barrier, Chastity Barrier and Shield Rolls are disabled for everyone it reaches
-  aura: {dice(owner,o,st,D){ if(!sealOn(owner,o)||!sealHits(st,o)) return; let n=0; ["BAR","CHA","SHD"].forEach(k=>{ if(D[k]){ D.disabled.add(k); n++; } }); if(n) D.why.gremory="Gremory: Barriers and Shields disabled"; }}
+  // Wall, Block and Parry are disabled outright
+  aura: {rxBlock(owner,o,st,n){ return sealOn(owner,o)&&sealHits(st,o)&&(n==="Block"||n==="Parry"); },
+    castBlock(owner,o,st){ const ts=curTraitSpell(); if(sealOn(owner,o)&&sealHits(st,o)&&ts&&ts.name==="Wall") return "Wall is disabled while Gremory is Active"; },
+    dice(owner,o,st,D){ if(!sealOn(owner,o)||!sealHits(st,o)) return; let n=0; ["BAR","CHA","SHD"].forEach(k=>{ if(D[k]){ D.disabled.add(k); n++; } }); if(n) D.why.gremory="Gremory: Barriers and Shields disabled"; }}
 });
 REG("Seal: Andras (Crippling Fear)",{
   order:5,

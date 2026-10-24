@@ -48,7 +48,7 @@ function apCostOf(spell,ts){ let w=rollMode()==="whirl"?2:1; if(ts&&!ts.key&&ST.
   if(fxFlag(ST,"apX")) w*=2;
   if(spell||ts){ const tp=ts?tsType(ts):(ST.roll.spType||"Single"); if(tp==="AOE") w=regRule(ST,"boomExpert")?1:2; if(tp==="Omni") w=regRule(ST,"omniDirectional")?(regBoost(ST,"omniCheap")?2:3):4; if(ST.cur.motionless||ST.cur.incant) w=0; }
   if(ST.cur.discount){ w=Math.max(0,w-ST.cur.discount); } return w; }
-function clearSpellFlags(){ delete ST.cur.motionless; delete ST.cur.incant; delete ST.cur.fatigue; delete ST.cur.freeMana; }
+function clearSpellFlags(){ if(ST.cur.motionless) ST.cur.motionlessLast=ST.cur.turn; delete ST.cur.motionless; delete ST.cur.incant; delete ST.cur.fatigue; delete ST.cur.freeMana; }
 
 // ======================= ABILITIES PANEL =======================
 // Every owned Active entry that isn't a roll option gets a Use button. Known abilities apply their effect; the others spend

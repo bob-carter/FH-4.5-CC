@@ -1,6 +1,6 @@
 // Body Characteristics, part 3 (Bestial cont., Fantastical, Tentacle)
 G("Non-Human","Bestial",0);
-X("Twitchy Antennae",{"RES@CUR/":2},{note:"Resistance vs Curse Rolls and Enthrallment Traits is halved."});
+X("Twitchy Antennae",{"RES@CUR/":2,"RES@ENTH/":2},{note:"Resistance vs Curse Rolls and Enthrallment Traits is halved."});
 X("Nosey Snout",{});
 X("Beast Tongue",{AP:1,"STR@O":-20},{t:[["Rough (+5 Sens on Oral Lewd/Violate)",{}],["Forked (Hallucikinesis −1 tier cost)",{}],["Extremely Long (Physical Offensive; Tongue part)",{},{},[],[["Tongue",20,-20]]]],inc:"Multi-Tailed"});
 X("Sharp Fangs",{AP:1});

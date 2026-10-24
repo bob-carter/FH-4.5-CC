@@ -100,7 +100,8 @@ function bcRestBlocked(st){ return regFirst("restBlock",st)||""; }
 function bcRest(st,kind){ return regFire("rest",st,kind).filter(x=>typeof x==="string"); }
 
 // ---- Curse Rolls that land (ST = the target): place a Curse, or trigger the Forced Activation of the one already placed
-function curseLanded(p){ const A=tabOf(p.fromId); const by=p.fromId; const mine=ST.bc.filter(o=>o.by===by&&BYKEY[o.key]&&BYKEY[o.key].b==="Curse");
+function curseLanded(p){ if(p.strCut){ p.total=Math.max(1,(p.total|0)-p.strCut); delete p.strCut; }   // a bonus that doesn't count for Curse Strength (strCut: Relentless)
+  const A=tabOf(p.fromId); const by=p.fromId; const mine=ST.bc.filter(o=>o.by===by&&BYKEY[o.key]&&BYKEY[o.key].b==="Curse");
   const limit=A?regReduce("curseLimit",A,1,ST):1;
   if(mine.length>=limit){ const o=mine[rnd(mine.length)-1]; return "Curse Roll: Forced Activation · "+curseForced(ST,BYKEY[o.key].n,{by}); }
   // pick a Curse at random from the target's Favored list (all Curses when the list is empty)

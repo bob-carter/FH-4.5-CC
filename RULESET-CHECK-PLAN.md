@@ -111,11 +111,13 @@ Gaps the earlier phases leave because the shared rule is missing get fixed here.
 
 **Suggested order:** 1 → 2 → 3 → 4 → 5 → 6. Easy tiers first, because they're fast, cover the most entries, and their fixes feed the later tiers. If the user would rather start with the entries they play most, do 5 and 4a first.
 
-### Phase 7: the pieces left as rule text (after v0.4.26)
+### Phase 7: the pieces left as rule text (after v0.4.26) — 7a done, v0.4.27
 Entries that passed (ok / fixed) or were logged as gap with a "Left:" piece that the sheet could apply. Sorted from the notes into three buckets (the full list: the "Remaining rule-text gaps" report built from `check-log.json`):
 - **7a, easy (fits existing systems, about 60):** missing multipliers (Bite Down, Grower Not A Shower, Prehensile Twintail, Twitchy Antennae, Extra Thick Load, Gemstone Host, Multi-Breasted, Holy, Virtue Embodiment Charity, Lewd Healing, Immoveable / Overwhelming Force exceptions, Seal: Barbatos); AP costs and once-per limits (Rooted, Skateboard, Seal: Focalor, Seal: Leraje, Sticks & Stones, Life Advice, Magic Resistant, Flasher); blocks (Elemental Affinity, Elemental Imbalance, Sharpshooter, Malignus, Seal: Gremory, Sharp Fangs, Mouthful, Mask, Kick Scooter, Stealth / Invisibility vs Neutral Spells and Physical Traits); chance rolls rolled by the sheet (Pheromone Attraction, Heartthrob, Hypnagogic Tone, Fatigue, False Doll, Help Me); conditions and timers (How Dare You, Popularity Contest, Sweet Suffocation, Siphoning, Rite, Motionless Casting, Heroic Brainwashing / Heroine Fallen durations, Relentless); Status Effects at Strength 50 (Quick Strike, Lock On, Extreme Stretchiness) through the Phase 6 pipeline.
 - **7b, medium (one small shared system each):** fall damage (Flight, Wondrous Wings, Vacuum Jump!, Jump!), an Undead type (Revive, Slow Heal, Soothing Aura), Milk per source (Fulgur: Corrupted, Pasteurization, Pressure Tank, Milk contact, Apothecary), restraints that keep Evasion (Flight, Levitation), per-limb equip / hold rules, damage to items, AOE rules (Afterimage, Pain To Pleasure, Mirror), automatic Wall reactions.
 - **7c, stays by hand:** GM / narrative calls, entries that need extra sheets (Apparition, Multi-Headed, Detachable, Shadow Puppetry …), large tables (Leave Luck To The Heavens, Apothecary variants), readings waiting on the rules author (Slave, Continence).
+
+**7a done (v0.4.27):** 45 entries; Kick Scooter, Gemstone Host and Popularity Contest moved to 7b, False Doll's AOE odds to 7c, Extra Thick Load and Hypnagogic Tone's Heartache to RULES-FOR-CLARIFICATION.md. 7b also gets the shared pieces 7a showed: per-target turn tracking is per character's own End Turn.
 
 Each piece: read the rule text again, implement it, test it, update the verdict note (drop the piece from "Left:"). A rules check per new shared system in 7b. One version per sub-phase (7a, 7b).
 

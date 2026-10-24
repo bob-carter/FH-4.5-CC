@@ -254,11 +254,14 @@ REG("Siphoning",{
   semen(st,o,hole,A,guard){ if(!guard) return curseAct(st,"Siphoning",{hole,by:TAB_ID(A)}); },
   // a Forced Ejaculation: into the hole they're penetrating, if any
   ejac(st,o,forced){ if(!forced) return; let hole="Outside", by=""; TABS.forEach(t=>Object.entries(t.penBy||{}).forEach(([h,b])=>{ if(b&&b.by===TAB_ID(st)){ hole=h; by=TAB_ID(t); } })); return curseAct(st,"Siphoning",{hole,by}); },
-  curse: {on:(st,o,c)=>{ const i=c.hole==="Oral"?1:c.hole==="Ass"?2:c.hole==="Pussy"?3:0; (o.k=o.k||{})[i]=((o.k||{})[i]|0)+1; const A=tabOf(c.by); const b=["LEW","GRA","CUR","VIO"][i];
+  curse: {on:(st,o,c)=>{ const i=c.hole==="Oral"?1:c.hole==="Ass"?2:c.hole==="Pussy"?3:0; (o.k=o.k||{})[i]=((o.k||{})[i]|0)+1; const A=tabOf(c.by);
+    { const S=bcS(o).sip=bcS(o).sip||{}, m=S[c.by||""]=S[c.by||""]||{}; m[i]=(m[i]|0)+1; }   /* per opponent, for ending at their Defeat */ const b=["LEW","GRA","CUR","VIO"][i];
     if(A){ const e=fxNamed(A,"Siphoning bonus ("+tabName(st)+")"); if(e) e.mods[b]=(e.mods[b]|0)+5; else addEffect(A,{name:"Siphoning bonus ("+tabName(st)+")",src:"Siphoning",mods:{[b]:5},flags:{battleOnly:1},note:"Until "+tabName(st)+"'s battle ends"}); }
     return ["−5 Evasion","−5 Escape","−5 Resistance","−5 Struggle"][i]+(A?" · "+tabName(A)+" +5 "+RNAME[b]:""); },
    forced:(st,o,c)=>CURSE.Siphoning.on(st,o,Object.assign({hole:["Outside","Oral","Ass","Pussy"][rnd(4)-1]},c))},
-  battleEnd(st,o){ o.k={}; },   // the penalties last until the battle ends
+  battleEnd(st,o){ o.k={}; delete bcS(o).sip; },   // the penalties last until the battle ends
+  // or until the opponent who gave them is Defeated: their share and their bonus go
+  turnStart(st,o,notes){ const S=bcS(o).sip||{}; for(const by of Object.keys(S)){ const A=by&&tabOf(by); if(!A||!defeatedNow(A)) continue; for(const i in S[by]) o.k[i]=Math.max(0,(o.k[i]|0)-S[by][i]); delete S[by]; const e=fxNamed(A,"Siphoning bonus ("+tabName(st)+")"); if(e) removeEffect(A,e.id); notes.push("Siphoning: "+tabName(A)+" is Defeated, their penalties end"); } },
   manual: ["Contact with Semen from…",1,0]
 });
 REG("Slave",{

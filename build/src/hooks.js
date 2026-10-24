@@ -6,7 +6,11 @@ const nearOf=st=>TABS.filter(t=>t!==st&&rangeBetween(st,t)==="Near");
 const reachOf=(st,n)=>TABS.filter(t=>t!==st&&(rangeBetween(st,t)==="Near"||rangeBetween(st,t)==="Far"&&boosted(st,n)));
 const blessingOn=(st,n)=>st.bc.some(o=>BYKEY[o.key]&&BYKEY[o.key].n===n&&!o.dis&&((o.temp??o.str)|0)>0);
 // a character's Resistance Roll against a fixed number (On Your Knees, Heartthrob, Pheromone Attraction, Fatigue…)
-function resCheck(st,need,label){ const sC=computeFor(st); const d=sC.dice.RES||100, r=rnd(d); const t=fl(r*(sC.rolls.RES.factor||1))+(sC.rolls.RES.add|0); const ok=t>=need; st.log.unshift({title:label+": Resistance "+t+" vs "+need,body:ok?"resisted":"failed",turn:st.cur.turn,t:Date.now()}); return ok; }
+// "Has a Chance to inflict" a Special Status Effect: it lands when the Reactionary Roll against the Trait (the last resCheck) failed
+// in the bottom 20% of its dice (Base Mechanics, Special Status Effects). Returns the note, or ""
+let RES_LAST=null;   // the last resCheck (not saved with the character)
+function specialChance(st,n,src){ const L=RES_LAST&&RES_LAST.st===st?RES_LAST:null; RES_LAST=null; if(!L||L.ok||!L.bot||st.status.some(s=>s.name===n)) return ""; if(immuneTo(st,n)) return ""; statusOn(st,n); const t=n+" ("+src+": failed in the bottom 20%)"; st.log.unshift({title:"Status Effect",body:t,turn:st.cur.turn,t:Date.now()}); return t; }
+function resCheck(st,need,label){ const sC=computeFor(st); const d=sC.dice.RES||100, r=rnd(d); const t=fl(r*(sC.rolls.RES.factor||1))+(sC.rolls.RES.add|0); const ok=t>=need; RES_LAST={st,ok,bot:r<=fl(d*0.2)}; st.log.unshift({title:label+": Resistance "+t+" vs "+need,body:ok?"resisted":"failed",turn:st.cur.turn,t:Date.now()}); return ok; }
 
 // ---- extra group modifiers (added to encMods): the records' groupMods
 function auraMods(st){ const d=groupDyn(st); const mem=d.g?d.g.members.map(tabOf).filter(s=>s&&s!==st):[]; return regFire("groupMods",st,d,mem).flat(); }

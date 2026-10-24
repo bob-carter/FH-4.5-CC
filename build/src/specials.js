@@ -5,15 +5,19 @@
 // def (the target's defence chain, [] = can't be defended), dmg(ctx {tier, sdF, top, raw, dice}) → damage, noDmg, trueDmg, land(p) → text
 // (runs on Accept with ST = the target), replace (skip the normal Accept effect), ui() → extra inputs, info() → data sent along.
 const PK_BASE=n=>(PK_TIERS.find(t=>t[0]===n)||PK_TIERS[0])[1];
-const voiceBlock=()=>fxFlag(ST,"telepathy")?"":fxFlag(ST,"silenced")?"Silenced":(ST.pen.Oral|0)>0?"Mouth is penetrated":animalBabble();
+// an item held in the Mouth (Mouthful: wpart "Head (Mouthful)") also blocks voice actions
+const mouthItem=st=>(st.items||[]).some(o=>o.eq&&!o.dropped&&o.wpart==="Head (Mouthful)");
+const voiceBlock=()=>fxFlag(ST,"telepathy")?"":fxFlag(ST,"silenced")?"Silenced":(ST.pen.Oral|0)>0?"Mouth is penetrated":mouthItem(ST)?"An item is held in their Mouth":animalBabble();
 const SR={};
 // Chi Block pressure points (Seal): body part → disabled action
 const CHI={Head:{txt:"Resistance Rolls",dis:["RES"]},Shoulders:{txt:"SP Recovery",flags:{noSPRec:1}},Chest:{txt:"Struggle Rolls",dis:["STR"]},Stomach:{txt:"HP Recovery",flags:{noHeal:1}},Genitalia:{txt:"Mana Recovery",flags:{noMR:1}},Ass:{txt:"Lewd Rolls",dis:["LEW"]},Hips:{txt:"Violate Rolls",dis:["VIO"]},Leg:{txt:"Evasion Rolls",dis:["EVA"]},Wings:{txt:"Airborne (Wings only)",flags:{noFly:1}}};
 function ownedSR(){ return Object.keys(SR).filter(n=>!SR[n].spell&&(hasName(ST,n)||hasItem(ST,n))); }
 const curSR=()=>{ const t=ST.roll.type; if(t.startsWith("SR:")){ const n=t.slice(3); return SR[n]&&(hasName(ST,n)||hasItem(ST,n))?Object.assign({name:n},SR[n],SR[n].boostAoe&&boosted(ST,n)?{aoe:SR[n].boostAoe}:{}):null; } const ts=curTraitSpell(); return ts&&SR[ts.name]&&SR[ts.name].spell?Object.assign({name:ts.name},SR[ts.name]):null; };
 const srKey=sr=>sr.rolls?(sr.rolls.includes(ST.roll.srRoll)?ST.roll.srRoll:sr.rolls[0]):sr.roll;
-const srUsed=sr=>{ const u=(ST.cur.srUsed||{})[sr.name]; return sr.once==="battle"?!!u:sr.once==="turn"?u===ST.cur.turn:false; };
-function srBlock(sr){ if(!sr) return ""; if(srUsed(sr)) return sr.name+" was already used this "+(sr.once||"turn"); if(sr.cost&&sr.cost.SP&&ST.cur.sp<sr.cost.SP) return "Needs "+sr.cost.SP+" SP"; return sr.ok?sr.ok():""; }
+// once: "battle", "turn", or "target" (once per opponent per turn)
+const srUseKey=sr=>sr.once==="target"?sr.name+"@"+(ST.roll.vs||""):sr.name;
+const srUsed=sr=>{ const u=(ST.cur.srUsed||{})[srUseKey(sr)]; return sr.once==="battle"?!!u:sr.once==="turn"||sr.once==="target"?u===ST.cur.turn:false; };
+function srBlock(sr){ if(!sr) return ""; if(srUsed(sr)) return sr.name+" was already used "+(sr.once==="target"?"on them this turn":"this "+(sr.once||"turn")); if(sr.cost&&sr.cost.SP&&ST.cur.sp<sr.cost.SP) return "Needs "+sr.cost.SP+" SP"; return sr.ok?sr.ok():""; }
 function srControls(sr){ let h=""; if(sr.rolls) h+=`<div><label>Rolled with</label>${sel("roll.srRoll",sr.rolls.map(r=>[r,RNAME[r]]),srKey(sr))}</div>`; if(sr.ui) h+=sr.ui(); if(sr.zoneSel) h+=`<div><label>Their body part</label>${sel("roll.vsZone",[["B","Breasts"],["A","Ass"],["P","Pussy"],["CK","Cock"],["N","Nipples"],["CT","Clit"],["NE","Non-Erotic"]],ST.roll.vsZone||"B")}</div>`;
   const b=srBlock(sr); const facts=[sr.def?(sr.def.length?"defended with "+sr.def.map(k=>RNAME[k]).join(" or "):"can't be defended"):"", sr.aoe?(sr.aoe==="near"?"everyone Near":"all Near opponents"):"", sr.part?"targets the "+sr.part:"", sr.noAP?"0 AP":"", sr.cost?Object.entries(sr.cost).map(([k,v])=>v+" "+k).join(", "):"", sr.once?"once per "+sr.once:"", sr.note||""].filter(Boolean);
   return h+`<div class="small muted" style="flex-basis:100%">${esc(sr.name)}: ${esc(facts.join(" · "))}</div>${b?`<div class="small badline" style="flex-basis:100%">✕ ${esc(b)}</div>`:""}`; }
@@ -27,7 +31,7 @@ const imbueFit=L=>L.reduce((a,n)=>imbueComboOk(a.concat(n))?a.concat(n):a,[]);
 const imbueStageOk=I=>{ if(ST.id.type==="Enemy") return true; const i=STAGE_ORDER.indexOf(C.stage), lo=I.minStage||(I.corrupt?"Sinful":""); return !(lo&&i<STAGE_ORDER.indexOf(lo))&&!(I.maxStage&&i>STAGE_ORDER.indexOf(I.maxStage)); };
 // spellOnly: an imbue whose Attack key means Combat Spells only (not Physical Attacks)
 const imbueSpellRoll=()=>{ const t=(ST.roll&&ST.roll.type)||""; return t.startsWith("SPELL:")||!!curTraitSpell(); };
-function imbueOptions(key){ return Object.keys(IMBUE).filter(n=>hasName(ST,n)&&IMBUE[n].rolls.includes(key)&&imbueStageOk(IMBUE[n])&&!(IMBUE[n].spellOnly&&key==="ATT"&&!imbueSpellRoll())); }
+function imbueOptions(key){ return Object.keys(IMBUE).filter(n=>hasName(ST,n)&&IMBUE[n].rolls.includes(key)&&imbueStageOk(IMBUE[n])&&!(IMBUE[n].spellOnly&&key==="ATT"&&!imbueSpellRoll())&&(!REG_N||regReduce("imbueAllow",ST,true,n))); }
 function imbueControls(key){ const L=imbueOptions(key); if(!L.length) return ""; const act=imbueActionKey(key), have=imbuedOn(act); const cur=[...new Set(have.concat(ST.roll.imbue||[]))].filter(n=>L.includes(n)), max=imbueMax(); const due=imbueDue(key);
   const costTxt=have.length?" · already imbued: "+have.join(", "):""; const dueTxt=due.L.length?(due.ap?" · imbuing costs "+due.ap+" AP":" · imbuing is free"+(imbueCharged()?"":" outside battle")):"";
   return `<div style="flex-basis:100%"><label>Imbue (${cur.length}/${max})${esc(costTxt+dueTxt)}</label><div class="flex small">${L.map(n=>`<label class="inline"><input type="checkbox" data-a="imbueTog" data-ev="change" data-n="${esc(n)}" ${cur.includes(n)?"checked":""} ${!cur.includes(n)&&(cur.length>=max||!imbueComboOk(cur.concat(n)))?"disabled":""} ${have.includes(n)?'title="Imbued for this battle"':""}>${esc(n.replace(": Pure","").replace(": Corrupted"," (C)"))}</label>`).join("")}${cur.includes("Glacialis: Pure")&&key==="ATT"?sel("roll.iceRoll",["EVA","ATT","GRA","ESC","STR","RES"].map(r=>[r,"Glacialis −5 to "+RNAME[r]]),ST.roll.iceRoll||"EVA",'style="width:auto"'):""}</div></div>`; }
@@ -51,7 +55,7 @@ const penetrator=p=>p.using==="Cock"||!p.using?"Main Body":p.using;
 function hitTab(t,part,d){ const tC=computeFor(t); const P=tC.parts.some(x=>x.n===part)?part:"Main Body"; t.hp[P]=Math.max(0,tC.hpOf(P)-d); return tabName(t)+" "+P+" −"+d+" HP"; }
 const RX={};
 function rxButtons(p){ let b="";
-  for(const n in RX){ const r=RX[n]; if(!(r.has?r.has():hasName(ST,n))||!r.when(p)||(p.bypass||[]).includes(n)) continue; b+=`<button class="sm alt" data-a="incRx" data-id="${p.id}" data-n="${esc(n)}">${esc(r.label)}</button>`; }
+  for(const n in RX){ const r=RX[n]; if(!(r.has?r.has():hasName(ST,n))||!r.when(p)||(p.bypass||[]).includes(n)||REG_N&&regFirst("rxBlock",ST,n,p)) continue; b+=`<button class="sm alt" data-a="incRx" data-id="${p.id}" data-n="${esc(n)}">${esc(r.label)}</button>`; }
   // the records' buttons (Protector, Coward: a redirect to a Near ally, incMove)
   return b+regFire("rxButtons",ST,p).filter(x=>typeof x==="string").join(""); }
 function rxContest(p,k){ const R=ST.roll; const keep={type:R.type,vs:R.vs,autoAP:R.autoAP}; R.type=k; R.vs=""; R.autoAP=false; const prev=R.lastC; doCombatRoll(); const res=R.lastC; Object.assign(R,keep); return res===prev?null:res; }

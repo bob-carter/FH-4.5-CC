@@ -143,14 +143,16 @@ function moreAfterHit(p){ return regText(regFire("afterHit",ST,p,tabOf(p.fromId)
 // a defence succeeded: the defender's defended and the attacker's missed calls, orders 20–30 (the core runs 30 and up)
 function moreDefended(p,k){ const A=tabOf(p.fromId); let t=regText(regFire("defended@20-30",ST,p,k,A)); if(A) t+=regText(regFire("missed@20-30",A,p,k,ST));
   t+=regText(regFire("defended@30-",ST,p,k,A)); if(A) t+=regText(regFire("missed@30-",A,p,k,ST)); return t; }
+// Corruption gained or lost in play; a gain is multiplied by corrGainX (Holy). Returns the change
+function corrGain(st,n){ if(n>0&&REG_N) n=fl(n*regReduce("corrGainX",st,1)); st.cur.corrAdj=(st.cur.corrAdj|0)+n; return n; }
 // forced Lactation happens unless a record resists it (lactResist: Stubborn Teats)
 function lactForce(st){ return !regFirst("lactResist",st); }
 // a cause of Lactation: they stack, each one adds to the Milk and Mana sprayed
 function lactCause(st,src){ let s=st.status.find(x=>x.name==="Lactating"); if(!s){ s={name:"Lactating",turns:null}; st.status.push(s); } const L=s.causes=s.causes||[]; if(src&&!L.includes(src)) L.push(src); return s; }
-// a Breast / Nipple Sensitivity Roll while Lactating sprays Max MM ÷ 25 Milk Jugs and Mana per cause (×lactX); at 0 Mana, Max HP ÷ 5 Milk Jugs.
+// a Breast / Nipple Sensitivity Roll while Lactating sprays Max MM ÷ 25 Milk Jugs (×mjX) and Mana (×lactX) per cause; at 0 Mana, Max HP ÷ 5 Milk Jugs.
 // Lactation Mana loss is skipped by lactManaFree (Lajja); the Milk is kept only by a gatherer (rule milkGather)
-function lactSpray(st,c){ const s=st.status.find(x=>x.name==="Lactating"), x=st.cur.lactX??1; delete st.cur.lactX; if(!s) return ""; const n=Math.max(1,(s.causes||[]).length);
-  const dry=(st.cur.mm|0)<=0; let mj, mana=0; if(!dry){ mj=fl(c.stats.MM/25)*n; if(!regFirst("lactManaFree",st)) mana=Math.min(st.cur.mm,fl(mj*x)); } else mj=fl(c.totalHPmax/5)*n;
+function lactSpray(st,c){ const s=st.status.find(x=>x.name==="Lactating"), x=st.cur.lactX??1, mx=st.cur.mjX??1; delete st.cur.lactX; delete st.cur.mjX; if(!s) return ""; const n=Math.max(1,(s.causes||[]).length);
+  const dry=(st.cur.mm|0)<=0; let mj, mana=0; if(!dry){ const b=fl(c.stats.MM/25)*n; mj=b*mx; if(!regFirst("lactManaFree",st)) mana=Math.min(st.cur.mm,fl(b*x)); } else mj=fl(c.totalHPmax/5)*n*mx;
   if(auto("sensMana")) st.cur.mm-=mana; if(regRule(st,"milkGather")) trkAdd(st,"mj",mj);
   return "Lactation: "+mj+" MJ sprayed"+(n>1?" ("+n+" causes)":"")+(mana?", Mana −"+mana:dry?" (no Mana: Max HP ÷ 5)":"")+(regRule(st,"milkGather")?" (gathered)":""); }
 // actions that trigger a Non-Erotic Sensitivity Roll for the roller (Aphrodisiac Fluid, Fetish Fuel)
@@ -159,7 +161,9 @@ function actionTriggers(name){ const out=[]; if(fxFlag(ST,"aphroFluid")) out.pus
 // the roller with this id is binding or penetrating them
 function heldBy(t,id){ return id!=null&&(Object.entries(t.boundBy||{}).some(([l,b])=>b&&t.bound[l]&&b.by===id)||Object.entries(t.penBy||{}).some(([h,b])=>b&&(t.pen[h]|0)>0&&b.by===id)); }
 function heldByOpp(t){ return Object.entries(t.boundBy||{}).some(([l,b])=>b&&t.bound[l]&&tabOf(b.by)&&!isAlly(tabOf(b.by),t))||Object.entries(t.penBy||{}).some(([h,b])=>b&&(t.pen[h]|0)>0&&tabOf(b.by)&&!isAlly(tabOf(b.by),t)); }
-{ const rt=rollTargets; rollTargets=function(){ const L=rt(); return REG_N?regReduce("targets",ST,L):L; }; }
+// hidden (flags stealth / invisible): opponents can't target them with a Neutral Action Spell or a Physical Trait
+function hiddenFromAction(){ const ts=curTraitSpell(), sr=curSR(); const n=ts?ts.name:sr?sr.name:""; const e=n&&E.find(x=>x.n===n&&x.b!=="Item"); return !!e&&(ts&&/Neutral Action/.test(e.meta||"")||!!sr&&e.b==="Physical"); }
+{ const rt=rollTargets; rollTargets=function(){ let L=rt(); if(L.length&&hiddenFromAction()) L=L.filter(t=>t===ST||isAlly(t,ST)||!(fxFlag(t,"stealth")||fxFlag(t,"invisible"))); return REG_N?regReduce("targets",ST,L):L; }; }
 
 function moreBattleEnd(st){ st.temps=st.temps.filter(e=>!["Anima cost","Divided","Fetish Fuel","Gravity Shift: Lead","Gravity Shift: Feather","Shadowless"].includes(e.name)); if(st.cur.animaLoss){ for(const p in st.cur.animaLoss){ if(st.hpMax&&st.hpMax[p]!=null) st.hpMax[p]+=st.cur.animaLoss[p]; } delete st.cur.animaLoss; }
   st.items.forEach(o=>{ o.mods=(o.mods||[]).filter(m=>!(m&&m.spell)); (o.mods||[]).forEach(m=>{ if(m) delete m.disabled; }); delete o.shift; delete o.csUsed; }); st.clothes.forEach(c=>{ if(c.styleWas!=null){ c.style=c.styleWas; delete c.styleWas; } });
