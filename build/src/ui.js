@@ -329,7 +329,7 @@ function handChk(kind,i,o,e){ return regActs(REGS[e.n])?`<div class="tiny handch
 // when it is added
 const implOf=e=>e&&(window.IMPL||{})[e.n];
 function implText(e){ const x=implOf(e); if(!x) return "";
-  return x.s==="partial"?"Partly automated. Applied by the sheet: "+x.w+" Apply by hand: "+x.m
+  return x.s==="partial"?"Partly automated."+(x.w&&x.w!=="."?" Applied by the sheet: "+x.w:"")+" Apply by hand: "+x.m
     :x.s==="narrative"?"Narrative / GM entry: the sheet doesn't automate it; apply it from the rule text."+(x.m?" "+x.m:"")
     :"Not implemented yet: the sheet doesn't apply its effects; apply them from the rule text."+(x.m?" "+x.m:""); }
 const implLabel=x=>x.s==="partial"?"partly automated":x.s==="narrative"?"rule text only":"not implemented";

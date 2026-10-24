@@ -6,4 +6,4 @@ Small changes and bugfixes made without a full check (goldens, interaction scrip
 
 ## Since then
 
-(nothing yet)
+- **Advisories from the ruleset check (2026-10-24):** the ⚠ "partly automated" chips and toasts now come from `build/test/check-log.json` (gap verdicts and the "Left:" part of each note, the same source as `REMAINING-GAPS.md`), so they follow every verdict update. The hand-written partial table in `report-notes.json` is used only for names the log doesn't have (5 combined rows such as Sadist / Masochist). Advisories: 199 partial (was 71; stale ones such as Rope / Steel Chains' lasso are gone), 17 open, 89 narrative. A long "Applied by the sheet" text is cut at about 400 characters; "Apply by hand" is kept whole. A gap note with no "Left:" shows as "Apply by hand" alone (`build/build.js`, `implText` in ui.js).

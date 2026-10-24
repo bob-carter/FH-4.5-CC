@@ -171,8 +171,13 @@ console.log("entries",out.length,counts,"clothing",clothing.length,"mods",itemMo
 if(warn.length) console.log("WARN\n"+warn.join("\n"));
 // the unimplemented-entries report, from the registry and the data just built
 { const r=require("./test/report.js").write(); console.log("report: "+r.D.built+" / "+r.D.total+" entries have behaviour, "+r.D.rows.length+" left");
-  // the sheet's advisories for entries that aren't fully implemented: open entries (not the "no effect" ones), narrative ones and the partial table
+  // the sheet's advisories for entries that aren't fully implemented: open entries (not the "no effect" ones), narrative ones, and
+  // partly automated ones from the ruleset check (check-log.json: gap verdicts and the "Left:" part of a note, as in REMAINING-GAPS.md).
+  // The hand-written partial table (report-notes.json) only covers entries the check log doesn't have
   const IMPL={}; r.D.rows.forEach(x=>{ if(x.blk==="NONE") return; IMPL[x.n]=x.blk==="GM"||x.blk==="ISEAL"?{s:"narrative",m:x.p||""}:{s:"open",m:x.p||""}; });
-  r.D.partial.forEach(([n,w,m])=>{ if(!IMPL[n]&&m&&m!=="—") IMPL[n]={s:"partial",w:w||"",m}; });
+  const CL=JSON.parse(fs.readFileSync(path.join(__dirname,"test","check-log.json"),"utf8")).entries, tidy=t=>t.replace(/\bv0\.\d+\.\d+: /g,"").replace(/[\s.;,]+$/,"").trim();
+  for(const [n,v] of Object.entries(CL)){ if(IMPL[n]) continue; const m=/(?:Left|Still rule text|still rule text)\s*:?\s*(.*)$/.exec(v.note||"");
+    if(m&&m[1].trim()) { const w=tidy(v.note.slice(0,m.index)); IMPL[n]={s:"partial",w:w.length>400?w.slice(0,w.lastIndexOf(" ",400))+" …":w+".",m:tidy(m[1])+"."}; } else if(v.verdict==="gap") IMPL[n]={s:"partial",w:"",m:tidy(v.note)+"."}; }
+  r.D.partial.forEach(([n,w,m])=>{ if(!IMPL[n]&&!CL[n]&&m&&m!=="—") IMPL[n]={s:"partial",w:w||"",m}; });
   const inj=h=>h.replace("window.APP=",()=>"window.IMPL="+JSON.stringify(IMPL).split("</script").join("<"+String.fromCharCode(92)+"/script")+";window.APP=");
   fs.writeFileSync(OUT,inj(html)); fs.writeFileSync(path.join(OLD,VER.name+" v"+VER.version+".html"),inj(html)); console.log("advisories: "+Object.keys(IMPL).length); }
