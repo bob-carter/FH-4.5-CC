@@ -96,10 +96,10 @@ function ovX(e,st){ const by=(e.sus&&tabOf(e.sus.by))||TABS.find(t=>tabName(t)==
 // ---- roll hooks (doCombatRoll)
 // before rolling: Marked / Invisibility on the target change the attacker's dice
 // t is hidden (flag names: invisible / stealth) from the viewer v
-const seesThrough=(t,v)=>!!(fxFlag(t,"gleamed")||fxFlag(t,"glow")||regRule(v,"seesHidden")&&!regRule(t,"scentless")||regRule(v,"seesCursed")&&t.bc.some(o=>BYKEY[o.key]&&BYKEY[o.key].b==="Curse"&&!o.dis));
+const seesThrough=(t,v)=>!!(fxFlag(t,"gleamed")||fxFlag(t,"glow")||regRule(v,"seesHidden")&&(!regRule(t,"scentless")||regBoost(v,"noseAll"))||regRule(v,"seesCursed")&&t.bc.some(o=>BYKEY[o.key]&&BYKEY[o.key].b==="Curse"&&!o.dis));
 function hiddenFrom(t,v,flags){ return (flags||["invisible","stealth"]).some(f=>fxFlag(t,f))&&!seesThrough(t,v); }
 function fxDiceVs(key,dice){ if(!OFFR.includes(key)) return [dice,""]; const T=rollTargets(); if(T.length!==1) return [dice,""]; const t=T[0];
-  if(fxFlag(t,"marked")) return [100,"Marked target: d100"]; if(hiddenFrom(t,ST)) return [10,tabName(t)+" is unseen: d10"];
+  if(fxFlag(t,"marked")) return [100,"Marked target: d100"]; if(fxFlag(t,"smoke")) return [10,"In the smoke: d10"]; if(hiddenFrom(t,ST)) return [10,tabName(t)+" is unseen: d10"];
   return [dice,""]; }
 // sending: an Invisible attacker's Physical actions (an Unseen Danger caster's Combat Spells) are defended with d10 Evasion / Shield / Barrier
 // (the attack that ends Invisibility still counts: HID_E keeps it from before fxOnAttack, for that one send)
@@ -156,10 +156,10 @@ function physStatusUI(k){ const L=physOptions(ROLLS.includes(k)?k:"ATT"); if(!L.
   return `<div><label>Physical Status Effect</label>${sel("roll.pstat",[["","— none —"]].concat(L.map(o=>[o.n,o.n+(o.g?" (guaranteed)":"")+" · "+o.src])),R.pstat||"")}</div>`; }
 // the defender (ST) after accepting p
 // str50: guaranteed at Strength 50 (Quick Strike)
-function physStatusLand(p){ const n=p.pstat; if(!n||(!p.pstatG&&!p.top&&!p.str50)) return ""; const str=p.str50?50:p.total|0; const part=p.part||"Main Body", tC=computeFor(ST);
+function physStatusLand(p){ const n=p.pstat; if(!n||(!p.pstatG&&!p.top&&!p.str50&&!p.statusSure)) return ""; const str=p.str50?50:p.total|0; const part=p.part||"Main Body", tC=computeFor(ST);
   if(!physPartOk(n,part)) return " · "+n+": needs "+PHYS_PART_TXT[n]+" as the target";
   const im=immuneTo(ST,n)||(tC.cyber&&tC.cyber.parts.has(part)?"cybernetic part":"")||(fxFlag(ST,"noPhysStatus")?fxFlag(ST,"noPhysStatus").name:""); if(im) return " · "+n+": immune ("+im+")";
-  if(!tC.dice.disabled.has("STR")&&tC.dice.STR){ const r=rollTotal(ST,"STR"), won=ST.id.type==="Enemy"?r.total>str:r.total>=str; if(won) return " · "+n+" prevented (Struggle "+r.total+" vs "+str+")"; }
+  if(!p.statusSure&&!tC.dice.disabled.has("STR")&&tC.dice.STR){ const r=rollTotal(ST,"STR"), won=ST.id.type==="Enemy"?r.total>str:r.total>=str; if(won) return " · "+n+" prevented (Struggle "+r.total+" vs "+str+")"; }
   if(n==="Bleed"){ const b=ST.status.find(x=>x.name==="Bleed"&&x.part===part); if(b){ b.dmg=(b.dmg|0)+2; return " · Bleed on "+part+" worsens (+2: "+b.dmg+" next)"; } ST.status.push({name:"Bleed",turns:null,part,dmg:2}); statusHook(ST,"Bleed"); return " · Bleed on "+part+" (−2 HP at the end of their turn, doubling)"; }
   if(n==="Severed"){ ST.hp[part]=0; if(!ST.status.some(x=>x.name==="Severed"&&x.part===part)){ ST.status.push({name:"Severed",turns:null,part}); statusHook(ST,"Severed"); } return " · "+part+" Severed (0 HP)"; }
   if(n==="Broken"){ if(!ST.status.some(x=>x.name==="Broken"&&x.part===part)){ ST.status.push({name:"Broken",turns:null,part}); statusHook(ST,"Broken"); } return " · "+part+" Broken"+(/Arm/.test(part)?" (its attacks deal half damage)":" (+1 AP to Evade)"); }

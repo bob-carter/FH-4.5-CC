@@ -119,19 +119,21 @@ function vsPenalty(){ const R=ST.roll; const T=rollTargets(); if(!T.length) retu
 // against the original roll prevents it. Lewd / Violate: the Mouth counts as the Head, every other zone as the Main Body
 function elemStatus(p){ const sx=["LEW","VIO"].includes(p.type), head=sx?p.zone==="O":p.part==="Head", body=sx?p.zone!=="O":p.part==="Main Body", wet=ST.status.some(x=>x.name==="Wet"); let out="";
   // top 20% of the roll, or guaranteed: at Strength 50 (str50: Quick Strike, Lock On), or with no Resistance (elemSure: Extreme Stretchiness)
-  (p.imbue||[]).forEach(n=>{ const s=IMBUE[n]&&IMBUE[n].status; if(!s||ST.status.some(x=>x.name===s.n)) return; const sure=REG_N&&!!regFirst("elemSure",ST,n.split(":")[0].trim()); if(!p.top&&!p.str50&&!sure) return; const str=p.str50?50:p.total|0;
+  (p.imbue||[]).forEach(n=>{ const s=IMBUE[n]&&IMBUE[n].status; if(!s||ST.status.some(x=>x.name===s.n)) return; const sure=!!p.statusSure||REG_N&&!!regFirst("elemSure",ST,n.split(":")[0].trim()); if(!p.top&&!p.str50&&!sure) return; const str=p.str50?50:p.total|0;
     if(!(s.at==="any"||s.at==="Head"&&(head||s.wet&&wet&&body)||s.at==="Main Body"&&body||s.at==="Mouth"&&(sx?p.zone==="O":p.part==="Head"))) return;
     const im=immuneTo(ST,s.n); if(im){ out+=" · "+s.n+": immune ("+im+")"; return; }
     const r=!sure&&!computeFor(ST).dice.disabled.has("RES")&&computeFor(ST).dice.RES?rollTotal(ST,"RES"):null; if(r&&(ST.id.type==="Enemy"?r.total>str:r.total>=str)){ out+=" · "+s.n+" resisted (Resistance "+r.total+" vs "+str+")"; return; }
     addStatus(s.n); { const st1=ST.status.find(x=>x.name===s.n); if(st1) st1.str=str; } out+=" · "+s.n+" inflicted ("+(sure?"guaranteed":p.str50?"guaranteed, Strength 50":"top 20%")+(r?"; Resistance "+r.total+" < "+str:"")+")"; }); return out; }
+// the clothing part an Armor Piercing Blow hits with a body part (Main Body: Chest / Stomach; a limb: Upper / Lower)
+function apbClothPart(part,pick){ if(part==="Main Body") return pick==="Stomach"?"Stomach":"Chest"; if(part==="Head") return "Head"; const m=/^(Left|Right) (Arm|Leg)$/.exec(part); return m?(m[1]==="Left"?"L":"R")+" "+(pick==="Lower"?"Lower":"Upper")+" "+m[2]:null; }
 function recvAdj(type,d,p){ if(!auto("recvMods")) return {d,txt:""}; if(regRule(ST,"directImmuneZeroPP")&&ST.cur.pp===0) return {d:0,txt:" (Godly: immune to Direct Damage at 0 PP)"};
-  const s=C.stats, sp=type==="SPELL", r=(sp?s.SDR:s.PDR)|0, n=Math.max(0,((sp?s.SDN:s.PDN)|0)-(!sp&&p&&p.dnPierce|0)); if(!r&&!n) return {d,txt:""};   // p.dnPierce: a Modern weapon ignores 5
+  const s=C.stats, sp=type==="SPELL", r=(sp?s.SDR:s.PDR)|0, n=p&&p.apb?0:Math.max(0,((sp?s.SDN:s.PDN)|0)-(!sp&&p&&p.dnPierce|0)); if(!r&&!n) return {d,txt:""};   // p.apb: Armor Piercing Blow ignores Damage Negation; p.dnPierce: a Modern weapon ignores 5
   const out=Math.max(0,d+r-n); return {d:out,txt:" ("+d+(r?" "+sgn(r)+" "+(sp?"Spell":"Physical")+" Damage Received":"")+(n?" −"+n+" "+(sp?"Spell":"Physical")+" Damage Negation":"")+")"}; }
 function sendIncoming(info){
   const R=ST.roll; const type=info.spell?"SPELL":info.key; if(!(OFFR.includes(type)||type==="SPELL")) return "";
   const T=rollTargets(); if(!T.length) return ""; const multi=multiTarget();
   let autoN=0, immune=[]; T.forEach(t=>{ const tC=computeFor(t); if(type==="CUR"&&regRule(t,"curseImmune")){ immune.push(tabName(t)); return; } if(type==="SPELL"&&(fxFlag(t,"immuneMagic")||regRule(t,"magicNull"))){ immune.push(tabName(t)); return; } if(["ATT","GRA","LEW","VIO"].includes(type)&&!info.ts&&!(info.imb&&info.imb.length)&&fxFlag(t,"immunePhys")){ immune.push(tabName(t)); return; }
-    const P=({id:uid(),fromId:TAB_ID(ST),from:tabName(ST),type,label:info.label+(multi?" ("+(rollMode()==="omni"?"Omni":"AOE")+")":""),total:info.total,top:info.top,dmg:info.dmg|0,using:R.part||"",part:info.sr&&info.sr.part?info.sr.part:multi?"Main Body":(R.vsPart||"Main Body"),multi,cloth:multi?null:clothPayload(t),item:multi?null:itemPayload(t),zone:R.vsZone||"P",bstr:50+((C.stats.BPD|0)-(tC.stats.BPD|0)),fromEnemy:ST.id.type==="Enemy",done:[],tried:[],t:Date.now(),textSpell:info.ts||null,undodge:!!(info.counter||info.unavoid),parry:!!info.parry}); itemAimDef(P);
+    const P=({id:uid(),fromId:TAB_ID(ST),from:tabName(ST),type,label:info.label+(multi?" ("+(rollMode()==="omni"?"Omni":"AOE")+")":""),total:info.total,top:info.top,bot:!!info.bot,dmg:info.dmg|0,using:R.part||"",part:info.sr&&info.sr.part?info.sr.part:multi?"Main Body":(R.vsPart||"Main Body"),multi,cloth:multi?null:clothPayload(t),item:multi?null:itemPayload(t),zone:R.vsZone||"P",bstr:50+((C.stats.BPD|0)-(tC.stats.BPD|0)),fromEnemy:ST.id.type==="Enemy",done:[],tried:[],t:Date.now(),textSpell:info.ts||null,undodge:!!(info.counter||info.unavoid),parry:!!info.parry}); itemAimDef(P);
     if(info.pierce&&info.pierce.length){ P.pierce=info.pierce.slice(); P.noBar=1; P.bypass=[...new Set(info.bypass)]; }
     if(info.sr){ const S=info.sr; P.sr=S.name; if(S.def) P.def=S.def.slice(); if(S.defDice) P.defDice=S.defDice; if(S.zone) P.zone=S.zone; if(S.info) Object.assign(P,S.info()); }
     if(info.imb&&info.imb.length){ P.imbue=info.imb.slice(); info.imb.forEach(n=>{ if(IMBUE[n].send) Object.assign(P,IMBUE[n].send); }); if(info.imb.includes("Glacialis: Pure")) P.iceRoll=R.iceRoll||"EVA"; { const sp=info.spell, md=R.spMode||"Normal"; let dp=sp?sp.dmg:fl(C.stats.BPD*C.pdFactor); P.dmgPotBase=dp; if(sp&&/Rapid/.test(md)) dp=fl(dp/4); if(sp&&/Power/.test(md)) dp*=3; P.dmgPot=dp; }
@@ -186,9 +188,11 @@ const ENC_ACT={
     // a Trait Spell sent as a roll whose landing its record handles (p.landBy → spellLand: Revive / Slow Heal against Undead)
     { const LR=p.landBy&&REGS[p.landBy]; if(LR&&typeof LR.spellLand==="function"){ msg=regSafe(LR,"spellLand",()=>LR.spellLand(p,tabOf(p.fromId)))||""; log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); return; } }
     if(p.type==="ATT"&&p.textSpell){ msg=p.textSpell+" landed: apply its effect from the rule text"; }
-    else if(p.type==="ATT"||p.type==="SPELL"){ const part=C.parts.some(x=>x.n===p.part)?p.part:(C.parts.find(x=>x.n==="Main Body")||C.parts[0]).n; let d=p.dmg|0; const A0=tabOf(p.fromId); if(p.imbue&&p.imbue.includes("Fulgur: Pure")&&charged(ST)&&A0&&regRule(A0,"staticCharge")) d*=3;
+    else if(p.type==="ATT"||p.type==="SPELL"){ const part=C.parts.some(x=>x.n===p.part)?p.part:(C.parts.find(x=>x.n==="Main Body")||C.parts[0]).n; let d=p.dmg|0; const A0=tabOf(p.fromId);
+      // Armor Piercing Blow: the clothing over the part takes its share first; Determined can't save them (ST.cur._apb)
+      if(p.apb){ ST.cur._apb=1; if(p.apbCloth>0&&d>0){ const cp=apbClothPart(part,p.apbPart), c=Math.min(p.apbCloth,d); if(cp){ msg+=clothAccept(Object.assign({},p,{cloth:{part:cp,whole:false,simple:!!ST.simpleCloth,dress:false,name:"clothing"},dmg:c}))+" · "; d-=c; } } } if(p.imbue&&p.imbue.includes("Fulgur: Pure")&&charged(ST)&&A0&&regRule(A0,"staticCharge")) d*=3;
       if(regRule(ST,"adaptive")&&ST.cur.adaptPart===part&&d>0){ d=0; msg="Adaptive Immunity: "+part+" is immune · "; }
-      const rd=p.ignoreDN?{d:d+((p.type==="SPELL"?C.stats.SDR:C.stats.PDR)|0),txt:" (Fulgur: Damage Negation ignored)"}:recvAdj(p.type,d,p); d=rd.d; const fh=fxOnHit(part,d); d=fh[0]; rd.txt+=fh[1]; const half=auto("recvMods")&&!p.ignoreDN&&C.cyber.parts.has(part)&&CY_HALVE.test(part); if(half) d=fl(d/2); { const md=moreDamage(p,part,d); d=md.d; msg+=md.txt; } const AC=A0&&A0!==ST&&isAlly(A0,ST)&&regRule(A0,"aggressiveCare")&&p.pct!=null&&p.pct>0.2?(p.pct>0.8?4:p.pct>0.6?3:p.pct>0.4?2:1):0;
+      const rd=p.ignoreDN?{d:d+((p.type==="SPELL"?C.stats.SDR:C.stats.PDR)|0),txt:" (Fulgur: Damage Negation ignored)"}:recvAdj(p.type,d,p); d=rd.d; const fh=fxOnHit(part,d); d=fh[0]; rd.txt+=fh[1]; const half=auto("recvMods")&&!p.ignoreDN&&!p.apb&&C.cyber.parts.has(part)&&CY_HALVE.test(part); if(half) d=fl(d/2); { const md=moreDamage(p,part,d); d=md.d; msg+=md.txt; } const AC=A0&&A0!==ST&&isAlly(A0,ST)&&regRule(A0,"aggressiveCare")&&p.pct!=null&&p.pct>0.2?(p.pct>0.8?4:p.pct>0.6?3:p.pct>0.4?2:1):0;
       if(AC){ const hl=d*AC; ST.hp[part]=Math.min(C.maxOf(part),C.hpOf(part)+hl); msg+=part+" +"+hl+" HP (Aggressive Care: "+d+" × "+AC+")"; d=0; } else { ST.hp[part]=Math.max(0,C.hpOf(part)-d); if(d||!p.trueDmg) msg+=part+" −"+d+" HP"+rd.txt+(half?" (cybernetic: halved)":""); } p._dealt=d; if(d>0&&regRule(ST,"adaptive")) ST.cur.adaptPart=part;
       (p.multiParts||[]).filter(x=>x!==part&&C.parts.some(q=>q.n===x)).forEach(x=>{ ST.hp[x]=Math.max(0,C.hpOf(x)-d); msg+=" · "+x+" −"+d+" HP"; });
       if(p.trueDmg){ C=compute(ST); const tt=trueApply(p,part); msg+=msg?tt:tt.slice(3); }
@@ -207,7 +211,7 @@ const ENC_ACT={
     if(p.imbue) p.imbue.forEach(n=>{ const I=IMBUE[n]; if(I&&I.land){ const t=I.land(p,p.dmg|0); if(t) msg+=" · "+t; } });
     if(p.imbue&&auto("elemStatus")) msg+=elemStatus(p);
     if(p.pstat&&auto("elemStatus")) msg+=physStatusLand(p);
-    log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); },
+    delete ST.cur._apb; log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); },
   incNegate(el){ const p=takeIncoming(el.dataset.id); if(!p) return; log("Negated "+p.from+"'s "+p.label+" ("+p.total+")",""); tellAttacker(p,"Negated"); commit(); },
   incDefend(el){ const L=ST.incoming||[]; const p=L.find(x=>x.id===el.dataset.id); if(!p) return; const k=el.dataset.k; const R=ST.roll;
     // a Broken Leg: Evading costs 1 AP
@@ -215,6 +219,7 @@ const ENC_ACT={
     const keep={type:R.type,part:R.part,vs:R.vs,override:R.override,ovr:R.ovr}; R.type=k; R.vs=""; if(C.parts.some(x=>x.n===p.part)&&k==="ESC") R.part=p.part; if(p.defDice&&p.defDice[k]){ R.override=true; R.ovr=p.defDice[k]; } const prev=R.lastC; R.noBonus=k==="EVA"&&!!p.noEvaBonus; R.vsKind=defKinds(p); doCombatRoll(); delete R.noBonus; delete R.vsKind; Object.assign(R,keep);
     if(R.lastC===prev){ commit(); return; } const t=evaHalfOf(p,k,R.lastC.total); let win=p.under?t<p.total:ST.id.type==="Enemy"?t>p.total:t>=p.total;
     win=regReduce("defendResult",ST,win,p,k,R.lastC);
+    if(k==="EVA"&&!win) p.evaBot=!!R.lastC.bot;   // a failed Evasion in the bottom 20% (Roller Skates)
     if(k==="BAR"){ LAST_BAR_COST=LAST_BAR_COST|0; const br=regReduce("barrierResult",ST,{win,txt:""},p,t); win=br.win; if(br.txt) log("Mana Barrier",br.txt.replace(/^ · /,"")); if(!win) p.barFail=1; }   // a lost Barrier: what follows is doubled (incAccept)
     { const A0=tabOf(p.fromId), rv=[ST,A0].filter(x=>x&&fxFlag(x,"reverse")); if(rv.length%2){ win=!win; log(fxFlag(rv[0],"reverse").name,rv.map(tabName).join(", ")+": the contest's result is reversed"); } }   // a reverse effect on either side flips the contest
     if(k==="EVA"&&!win&&R.lastC.top&&regRule(ST,"swagger")){ win=true; log("Swagger","Top 20% Evasion: automatic success"); }

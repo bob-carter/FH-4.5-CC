@@ -48,7 +48,8 @@ function peWorn(e){ const M=peMeta(e); return !!(M.wear||M.hole); }
 const PE_HOLE_OF={P:"Pussy",A:"Ass",O:"Oral",CK:"Cock",N:"Nipples"};
 function peOffer(A,T,p){ if(!A||!T||A===T) return ""; const L=(A.items||[]).filter(o=>itemActive(o)&&BYKEY[o.key].g==="Pacification Equipment"&&peRolls(BYKEY[o.key]).includes(p.type)); if(!L.length) return "";
   A.prompts=A.prompts||[]; A.prompts.push({id:uid(),title:"Place equipment",text:"Your "+p.label+" landed on "+tabName(T)+". Place one of your Pacification Equipment on them?",btns:L.map(o=>({label:"Place "+itemName(o),fn:"pePlace",arg:{t:TAB_ID(T),id:o.id,type:p.type,zone:p.zone||"",part:p.part||""},cls:"primary"})).concat([{label:"Not now",fn:"none"}])}); return " · Place equipment? (prompt)"; }
-function pePlaceOn(A,T,o,a){ const e=BYKEY[o.key], M=peMeta(e); const part=a.type==="VIO"&&M.hole?(PE_HOLE_OF[a.zone]||peDefaultPart(e,M)):a.type==="LEW"&&!peWorn(e)?(PE_HOLE_OF[a.zone]||a.part||peDefaultPart(e,M)):peDefaultPart(e,M);
+// a.at: a set part (the Rope / Steel Chains lasso)
+function pePlaceOn(A,T,o,a){ const e=BYKEY[o.key], M=peMeta(e); const part=a.at?a.at:a.type==="VIO"&&M.hole?(PE_HOLE_OF[a.zone]||peDefaultPart(e,M)):a.type==="LEW"&&!peWorn(e)?(PE_HOLE_OF[a.zone]||a.part||peDefaultPart(e,M)):peDefaultPart(e,M);
   if((o.qty||1)>1) o.qty--; else A.items.splice(A.items.indexOf(o),1);
   T.peApplied=T.peApplied||[]; const r={id:uid(),key:e.key,part,str:M.str,od:M.od,odMax:M.od,stage:0,dis:false,by:TAB_ID(A)}; T.peApplied.push(r); const x=peEvent(T,r,"placed"); peAddHook(r,A,M.init||"");
   (T.log=T.log||[]).unshift({title:"Pacification Equipment applied",body:e.n+" → "+part+" by "+tabName(A)+(M.str?" (Roll Strength "+M.str+")":"")+(x?" · "+x:""),turn:T.cur.turn,t:Date.now()}); return e.n+" placed on "+tabName(T)+" ("+part+")"; }

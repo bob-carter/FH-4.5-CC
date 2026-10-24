@@ -94,6 +94,7 @@
 //                  milkStore    milkKeep            MJ, source id            text: it stored the Milk (Pressure Tank)
 //                  milkGuard    milkContact         source, ingested         truthy: the Milk doesn't touch them (Unsullied Body)
 //                  milk         milkContact         source, ingested         text: Milk from someone touched them (Info Seducer)
+//                  burstPay     mbBurst / its UI    cost, dry                {txt} paid another way, or {err} (Talisman User: Barrier Talismans)
 //                  autoReact    autoReact           the incoming roll        {negate, txt, name}: a reaction that happens by itself as the roll arrives (Wall)
 //                  upkeep       sustained upkeep    the sustained entry      text: it kept the Spell up instead of Mana (Talisman User)
 //   item records:  itemHit(st, o, attacker, p) → {txt, done}: the item itself was aimed at (Hardening Glue, Pasties); done skips the OD damage
@@ -187,7 +188,7 @@
 const REGS={}; let REG_N=0; const REG_ALWAYS={}, REG_AURA={}, REG_APPLIED={};
 const REG_BEFORE=new Set(["block","preRoll","sensPre","sync","clothHitBefore","effectIn"]);
 const REG_HOOKS=["mods","dice","caps","tierGate","tempMods","itemWeightX","noSacrifice","sync","block","preRoll","raw","damageX","afterRoll","rollAborted","apCost","manaCost","send","targeted","chain","targetPen","diceVs","diceAgainst","landed","struck","damaged","defended","missed","accepted","curseInflicted","effectIn","statusAdded","sensPre","sensPost","sensResult","ejac","semen","cum","clothHitBefore","clothHit","clothHitBy","itemEPD","peApplied","turnStart","battleStart","battleEnd","rest","moved","rollUI","rowUI","bcRowUI","immuneTest",
-  "hurt","defeat","bound","lewdHit","sensSkip","sensMid","sensPenalty","ejacMana","corrGainX","imbueAllow","rxBlock","elemSure","itemTargets","itemTargetHit","equipDeny","staysAirborne","milkStore","milkGuard","milk","autoReact","upkeep","semenGuard","restBlock","ppChange","pp100","moveBlock","curseLimit","cursePlaced","resistCurse","curseControls",
+  "hurt","defeat","bound","lewdHit","sensSkip","sensMid","sensPenalty","ejacMana","corrGainX","imbueAllow","rxBlock","elemSure","itemTargets","itemTargetHit","equipDeny","staysAirborne","milkStore","milkGuard","milk","autoReact","upkeep","burstPay","semenGuard","restBlock","ppChange","pp100","moveBlock","curseLimit","cursePlaced","resistCurse","curseControls",
   "afterHit","animaHit","trueOut","trueImmune","trueParts","trueTaken","trueDealt","sensSkipPost","orgasm","ejacRow","ejacGift","cumInto","lactResist","releaseBlock","releaseBlockBy",
   "resizeKeep","moveStop","companions","trapImmune","corrWatch","groupMods","actGate","targets","grantOut","grantIn","imbueMax","imbueCap","imbueCombo","physStatus","imbueCost","castCost","castBlock","castPaid",
   "coverMana","voiced","chargeCushion","chargeAttract","shadowFree","feedMilk","copyKeep","carryAP","techPart","trackerUI","rxButtons","moveCost",

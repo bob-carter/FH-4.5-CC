@@ -147,7 +147,8 @@ function ownedEntries(st){
 }
 function itemGrantedKeys(st){ const out=[]; const scan=o=>(o.mods||[]).forEach(m=>{ if(!m||typeof m==="string") return; if(m.disabled) return; const R=MODS[m.n]; if(!R) return; if(R.grantKeys) R.grantKeys(m).forEach(k=>out.push(k)); if(R.soulKey){ const k=R.soulKey(m); if(k) out.push(k); } }); (st.items||[]).forEach(o=>{ if(o.eq&&!o.dropped) scan(o); }); (st.simpleCloth?[]:(st.clothes||[])).forEach(c=>{ if(c.eq!==false) scan(c); }); return out; }
 function hasName(st,n){ return grantedTraits(st).some(([k])=>BYKEY[k].n===n) || st.chars.some(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].n===n) || st.traits.some(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].n===n) || itemGrantedKeys(st).some(k=>BYKEY[k]&&BYKEY[k].n===n); }
-function tierOf(e,o,which){ const T=which===2?e.t2:e.t; if(!T||!T.length) return null; const i=clamp((which===2?o.tier2:o.tier)|0,0,T.length-1); return T[i]; }
+// o.tierSet: a copy that carries its own first tier (materialized items: Armory Creation)
+function tierOf(e,o,which){ if(which!==2&&o&&o.tierSet) return o.tierSet; const T=which===2?e.t2:e.t; if(!T||!T.length) return null; const i=clamp((which===2?o.tier2:o.tier)|0,0,T.length-1); return T[i]; }
 function entryConds(e,o,dwOn){
   const base=(dwOn&&e.dw&&e.dw.c)?e.dw.c:(e.c||[]);
   const t1=tierOf(e,o,1), t2=tierOf(e,o,2), tB=ST?secondTier(ST,e,o):null;
@@ -166,6 +167,7 @@ function itemProps(e,o){ // weight, od, slot from meta or tier
   if(itemRec(e).mode){ const m=(o&&o.mode)||"Held"; held=m==="Held"; ins=m==="Insertable"; }
   const wear=!held&&!ins;
   w=modWeight(o,w,false); od=modOD(o,od);
+  if(o&&o.vanish) w=0;   // materialized: Feathery
   return {w,od,dn,held,ins,wear};
 }
 

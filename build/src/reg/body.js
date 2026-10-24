@@ -497,6 +497,7 @@ REG("Multi-Tentacled",{ order:30,
 // isn't affected by the hiding / blinding effects below. Left as rule text: its weaknesses to scents (Oils, Pheromones …)
 REG("Nosey Snout",{
   rules: {seesHidden:1},
+  boostRules: {noseAll:1},   // Draconic Spirit boost: scentless characters aren't immune to the nose
   immuneTest(st,o,n,b){ return /^(Shinobi No Jutsu: Flashbang|Void|False Doll|Doppelganger|Invisib|Stealth|Stalker Tentacle|Flasher|Bael|Blindfold)/.test(n); }
 });
 // Padded Paws: hidden (Stealth / Invisibility) they can't be targeted and their attacks can't be dodged, like Extra Quiet
@@ -653,7 +654,7 @@ REG("Metallic Frame",{
   order:20,
   immune:["Bleed","Concussed","Broken","Severed","Knock Down","Mana Burn","Flushed","Brittle","Frigid","Chilled","Petrified","Mana Void","Toxicology","Phantom Pain","Hibernate","Dribble","Lewd Healing","Breath Play","Aphrodisiac Breath","Aphrodisiac Fluid","Aphrodisiac Cum","Invigorating Cum"],
   // an Attack's damage is negated by a die the size of that damage
-  damaged(st,o,r,p){ if(p&&p.type==="ATT"&&r.d>0){ const n=rnd(r.d); r.d-=n; r.txt+="Metallic Frame: d"+(r.d+n)+" = "+n+" negated · "; } return r; },
+  damaged(st,o,r,p){ if(p&&p.type==="ATT"&&r.d>0&&!p.apb){ const n=rnd(r.d); r.d-=n; r.txt+="Metallic Frame: d"+(r.d+n)+" = "+n+" negated · "; } return r; },
   rules: {scentless:1},   // Nosey Snout can't smell them
   // viruses hit the Main Body
   techPart(){ return "Main Body"; }

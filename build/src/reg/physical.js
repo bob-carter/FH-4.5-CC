@@ -28,7 +28,12 @@ REG("Aphrodisiac Fluid",{
   special: {roll:"LEW",land:p=>{ addEffect(ST,{name:"Aphrodisiac Fluid",src:p.from,unique:1,flags:{aphroFluid:p.total},note:"Every Offensive / Reactionary Roll and Neutral Action forces a Non-Erotic Sensitivity Roll (−10) until a Resistance Roll of "+p.total+"+"}); if(p.zone==="O") addEffect(ST,{name:"Aphrodisiac Fluid (Oral)",src:p.from,unique:1,flags:{oralSens:1},note:"Lewd / Violate force Oral Sensitivity Rolls this battle"}); return "Aphrodisiac Fluid absorbed"+(p.zone==="O"?" (Oral)":""); }}
 });
 REG("Armor Piercing Blow",{
-  rules: {armorPiercing:1}
+  order:20,
+  rules: {armorPiercing:1},
+  // a Physical Attack past Mana Barrier, Shields, Brace Yourself, Damage Negation, Cybernetics, Metallic Frame and Determined
+  // (P.apb); part of its damage can go to the clothing over the part (roll.apbCloth, Chest / Stomach or Upper / Lower: roll.apbPart)
+  send(st,o,P){ if(P.type!=="ATT"||P.textSpell) return; P.apb=1; P.noBar=1; P.bypass=[...new Set((P.bypass||[]).concat(["Shield Bearer","Brace Yourself"]))]; if((st.roll.apbCloth|0)>0){ P.apbCloth=st.roll.apbCloth|0; P.apbPart=st.roll.apbPart||""; } P.label+=" (Armor Piercing)"; },
+  rollUI(st,o,rtype){ if(rtype!=="ATT") return ""; return `<div class="shrink"><label>To clothing</label>${num("roll.apbCloth",st.roll.apbCloth|0,"s","min=0")}${sel("roll.apbPart",[["","(Chest / Upper)"],["Stomach","Stomach"],["Lower","Lower"]],st.roll.apbPart||"")}</div>`; }
 });
 REG("Assassin",{
   rules: {assassin:1}
@@ -59,10 +64,20 @@ REG("Blue Blood",{
   always: {turnStart(st,notes){ if(st.status.some(s=>s.name==="Bleed")&&TABS.some(t=>t!==st&&!isAlly(t,st)&&hasName(t,"Blue Blood"))){ st.cur.mm=Math.max(0,st.cur.mm-2); st.hp["Main Body"]=Math.max(0,computeFor(st).hpOf("Main Body")-2); notes.push("Blue Blood: −2 Mana and HP"); } }}
 });
 REG("Brace Yourself",{
-  reaction: {when:p=>OFFR.includes(p.type)&&!p.ignoreDN&&!computeFor(ST).dice.disabled.has("EVA")&&!hasName(ST,"Indomitable"),label:"Brace Yourself (Struggle)",run:p=>{ const r=rollTotal(ST,"STR"); const cut=pctMult(r.raw/r.dice,[0.8,0.6,0.4,0.2,0]); p.dmg=Math.round((p.dmg|0)*(1-cut)*1000)/1000|0; p.sensCut=cut; return {txt:"Struggle d"+r.dice+" = "+r.raw+": −"+Math.round(cut*100)+"% damage and Sensitivity result · now Accept the hit"}; }}
+  reaction: {when:p=>OFFR.includes(p.type)&&!p.ignoreDN&&!p.apb&&!computeFor(ST).dice.disabled.has("EVA")&&!hasName(ST,"Indomitable"),label:"Brace Yourself (Struggle)",run:p=>{ const r=rollTotal(ST,"STR"); const cut=pctMult(r.raw/r.dice,[0.8,0.6,0.4,0.2,0]); p.dmg=Math.round((p.dmg|0)*(1-cut)*1000)/1000|0; p.sensCut=cut; return {txt:"Struggle d"+r.dice+" = "+r.raw+": −"+Math.round(cut*100)+"% damage and Sensitivity result · now Accept the hit"}; }}
 });
 REG("Breath Play",{
-  special: {roll:"GRA",part:"Neck",fixedPen:-40,replace:1,land:p=>{ ST.bound.Neck=true; (ST.boundBy=ST.boundBy||{}).Neck={by:p.fromId,name:p.from}; addEffect(ST,{name:"Breath Play",src:p.from,mods:{"EVA/":2},note:"Neck squeezed: Evasion as if one Leg were Bound, plus the listed effects"}); return "Neck Bound"; }}
+  order:20,
+  // Neck Bound: Evasion as if one Leg were Bound; a failed Evasion in the bottom 20% inflicts Stunted
+  special: {roll:"GRA",part:"Neck",fixedPen:-40,replace:1,land:p=>{ ST.bound.Neck=true; (ST.boundBy=ST.boundBy||{}).Neck={by:p.fromId,name:p.from}; addEffect(ST,{name:"Breath Play",src:p.from,mods:{"EVA/":2},flags:{choke:p.fromId,battleOnly:1},note:"Neck squeezed: Evasion as if one Leg were Bound; a Non-Erotic Sensitivity Roll each turn; −5 Offensive / Evasion / Resistance per turn after the first"});
+    let x=""; if(p.evaBot&&!immuneTo(ST,"Stunted")&&!ST.status.some(s=>s.name==="Stunted")){ statusOn(ST,"Stunted"); x=" · Stunted (a bottom-20% Evasion)"; } return "Neck Bound"+x; }},
+  // each turn: a Non-Erotic Sensitivity Roll, −5 more per turn after the first (Attack disabled while Lifted); freed, the penalty fades 5 a turn
+  always: {turnStart(st,notes){ const e=fxNamed(st,"Breath Play"); if(!e) return;
+    if(!e.freed&&!st.bound.Neck){ e.freed=1; e.mods={OFF:(e.pen|0),EVA:(e.pen|0),RES:(e.pen|0)}; e.dis=[]; e.note="Freed: the penalty fades by 5 a turn"; }
+    if(e.freed){ const x=Math.min(0,(e.pen|0)+5); e.pen=x; if(x>=0){ removeEffect(st,e.id); notes.push("Breath Play: penalty gone"); } else { e.mods={OFF:x,EVA:x,RES:x}; notes.push("Breath Play fading: "+x); } return; }
+    e.n=(e.n|0)+1; if(e.n>=2){ e.pen=-5*(e.n-1); e.mods={"EVA/":2,OFF:e.pen,EVA:e.pen,RES:e.pen}; notes.push("Breath Play: "+e.pen+" Offensive / Evasion / Resistance"); }
+    e.dis=fxFlag(st,"lifted")?["ATT"]:[];
+    st.prompts.push({id:uid(),title:"Breath Play",text:"Choked: make a Non-Erotic Sensitivity Roll.",btns:[{label:"Roll Non-Erotic Sensitivity",fn:"sensNE",cls:"primary"},{label:"Done by hand",fn:"none"}]}); }}
 });
 REG("Breathless Succession",{
   ability: {toggle:()=>!!ST.roll.breathless,use:()=>{ ST.roll.breathless=!ST.roll.breathless; return ST.roll.breathless?"All held items of the same roll type are used together (one AP)":"Off"; }}
@@ -140,7 +155,7 @@ REG("Deflect",{
 REG("Determined",{
   order:10,
   // the Main Body at 0 HP: survives on 1 HP once per battle
-  defeat(st){ if(st.cur.determined) return; st.cur.determined=1; st.hp["Main Body"]=1; return " · Determined: survives on 1 HP (once per battle)"; }
+  defeat(st){ if(st.cur.determined||st.cur._apb) return; st.cur.determined=1; st.hp["Main Body"]=1; return " · Determined: survives on 1 HP (once per battle)"; }
 });
 REG("Devious Trap",{
   ability: {use:()=>{ placeTrap("Devious Trap",{}); return "Trap set on "+groupLabel(groupOf(ST)||{id:"?"}); }}
@@ -195,6 +210,13 @@ REG("Feint",{
 });
 REG("Fist Deep",{
   rules: {fistDeep:1}
+});
+// Flex: the toggle ends with the Physical Attack it was on; once per turn
+const flexOn=o=>Object.keys(o.c||{}).filter(k=>/^Flexing/.test(k)&&o.c[k]);
+REG("Flex",{
+  order:20,
+  block(st,o){ if((st.roll.type||"")==="ATT"&&flexOn(o).length&&st.cur.flexTurn===st.cur.turn) return ["Flex","Already used this turn"]; },
+  afterRoll(st,o,res,sent){ if((st.roll.type||"")!=="ATT"||!flexOn(o).length||!(sent&&sent.length)) return; flexOn(o).forEach(k=>o.c[k]=false); st.cur.flexTurn=st.cur.turn; }
 });
 REG("Focused Release",{
   ability: {ok:()=>ST.cur.ap>0?"":"No AP left",use:()=>{ const n=ST.cur.ap; if(auto("abilityCost")) ST.cur.ap=0; ST.cur.focus=n; return "All "+n+" AP: next roll +"+5*n+", damage +"+10*n; }}

@@ -55,6 +55,10 @@ REG("Apparition",{
   imbueCost(st,o,c){ return Math.min(c,1); }
 });
 REG("Battle Dancer",{
+  order:20,
+  // a Leg Attack in the bottom 20% that a Near opponent Evades: the Leg is Grappled and Bound, with a guaranteed Knock Down
+  missed(A,o,p,k,T){ if(p.type!=="ATT"||k!=="EVA"||!p.bot||!/Leg/.test(p.using||"")||!T||rangeBetween(A,T)!=="Near") return; A.bound[p.using]=true; (A.boundBy=A.boundBy||{})[p.using]={by:TAB_ID(T),name:tabName(T)}; (A.boundStr=A.boundStr||{})[p.using]=50;
+    let kd=""; if(!immuneTo(A,"Knock Down")&&!A.status.some(s=>s.name==="Knock Down")){ A.status.push({name:"Knock Down",turns:(STATUS["Knock Down"]||{}).turns??null}); statusHook(A,"Knock Down"); kd=", Knock Down"; } return " · Battle Dancer: "+p.using+" caught by "+tabName(T)+" (Bound"+kd+")"; },
   apOnly: {label:"Legs",re:/Leg/,lost:(st,P,h)=>apPartLost(st,P,h,true)}
 });
 // Carnal Mode Transformation: triggers at 1000 PP (once per battle) and lasts until 0 PP; −100 PP at the start of each turn;
@@ -69,6 +73,30 @@ REG("Carnal Mode Transformation",{ order:30,
   turnStart(st,o,notes){ if(!carnalOn(o)) return; st.cur.pp=Math.max(0,(st.cur.pp|0)-100); notes.push("Carnal Mode: −100 PP"); if(st.cur.pp<=0) carnalOff(st,o,"0 PP"); },
   damaged(st,o,r){ if(!carnalOn(o)||!(r.d>0)) return r; const pp=5*r.d; st.cur.pp=Math.max(0,(st.cur.pp|0)-pp); r.txt=(r.txt||"")+"Carnal Mode: no HP lost, −"+pp+" PP · "; r.d=0; if(st.cur.pp<=0) carnalOff(st,o,"0 PP"); return r; },
   battleEnd(st,o){ delete st.cur.carnalUsed; if(carnalOn(o)) carnalOff(st,o,"battle ended"); }
+});
+// Super Mode Transformation: the toggle carries the d100 and the doubling (engine); 0 AP on / off, one use per turn active, uses per
+// battle 1 + 1 per 4 Levels (Enemies by category, Lowly 1 … Lord 5). Active: damage received halved, Status Effects removed and
+// ignored, Sensitivity results' Mana loss / damage / penalties ignored. Ended: the Aftermath for as many turns as it was active,
+// those results doubled. Left as rule text: the Extra Trait(s), enduring Attacks during Penetration
+const SUPER="Super Mode active (d100, ×2 rolls/BPD/SD/MR/AP)", SUPER_AFT="Aftermath (halved)";
+const superOn=o=>!!(o.c||{})[SUPER], superAft=o=>!!(o.c||{})[SUPER_AFT];
+const superMax=st=>st.id.type==="Enemy"?Math.max(1,CAT.indexOf(st.enemy.cat)+1):1+fl((st.lvl.level|0)/4);
+function superEnd(st,o,why){ const n=st.cur.superTurns|0; o.c[SUPER]=false; delete st.cur.superTurns; if(n>0){ o.c[SUPER_AFT]=true; st.cur.superAft=n; } return "Super Mode ended ("+why+")"+(n?": Aftermath for "+n+" turn"+(n>1?"s":""):""); }
+REG("Super Mode Transformation",{ order:30,
+  ability: {name:"Super Mode",toggle:()=>{ const o=recOf(ST,"Super Mode Transformation"); return !!o&&superOn(o); },
+    ui:()=>`<span class="tiny muted">${(ST.cur.superUsed|0)+" / "+superMax(ST)} uses this battle${ST.cur.superAft?" · Aftermath "+ST.cur.superAft+" turn(s) left":""}</span>`,
+    ok:()=>{ const o=recOf(ST,"Super Mode Transformation"); return o&&!superOn(o)&&(ST.cur.superUsed|0)>=superMax(ST)?"No Super Mode uses left this battle":""; },
+    use:()=>{ const o=recOf(ST,"Super Mode Transformation"); o.c=o.c||{}; if(superOn(o)) return superEnd(ST,o,"by choice");
+      o.c[SUPER]=true; o.c[SUPER_AFT]=false; delete ST.cur.superAft; ST.cur.superUsed=(ST.cur.superUsed|0)+1; ST.cur.superTurns=1; const L=ST.status.map(x=>x.name); ST.status=[];
+      return "Super Mode (use "+ST.cur.superUsed+" / "+superMax(ST)+")"+(L.length?": "+L.join(", ")+" removed":""); }},
+  // each further turn active is another use; out of uses it ends. The Aftermath counts down
+  turnStart(st,o,notes){ o.c=o.c||{};
+    if(superOn(o)){ if((st.cur.superUsed|0)>=superMax(st)){ notes.push(superEnd(st,o,"out of uses")); return; } st.cur.superUsed=(st.cur.superUsed|0)+1; st.cur.superTurns=(st.cur.superTurns|0)+1; notes.push("Super Mode: use "+st.cur.superUsed+" / "+superMax(st)); return; }
+    if(st.cur.superAft){ st.cur.superAft--; if(st.cur.superAft<=0){ delete st.cur.superAft; o.c[SUPER_AFT]=false; notes.push("Super Mode Aftermath over"); } } },
+  damaged(st,o,r){ if(superOn(o)&&r.d>0){ r.d=fl(r.d/2); r.txt+="Super Mode: halved · "; } return r; },
+  immuneTest(st,o,n,b){ return superOn(o)&&!!STATUS[b||n]; },
+  sensPre(st,o){ if(superOn(o)){ st.cur.manaX=0; st.cur.sexDmgX=0; st.cur.sensIgnore=1; } else if(superAft(o)){ st.cur.manaX=(st.cur.manaX??1)*2; st.cur.sexDmgX=(st.cur.sexDmgX??1)*2; st.cur.barPenX=1; } },
+  battleEnd(st,o){ delete st.cur.superUsed; delete st.cur.superTurns; delete st.cur.superAft; if(o.c){ o.c[SUPER]=false; o.c[SUPER_AFT]=false; } }
 });
 REG("Chastity Barrier",{
   rules: {chastityBarrier:1}
@@ -135,7 +163,29 @@ REG("Demonic",{ order:30,
    "Feel The Love":"+50 MR per successful Resistance Roll against Violove.","Blue Balled":"Can prevent any Near or Far opponent from ejaculating anywhere but inside her Pussy."},
    ban:[["Sacratus",e=>e.n==="Sacratus"],["Sanitization Traits",e=>e.g==="Sanitization"],["Blessing Traits",e=>e.g==="Blessing Traits"]],banUnless:"Silver Heart"}
 });
+// Draconic Spirit: Breath (20 + 20 × AP spent, every character in a group, every body part, once per turn with a turn's cooldown,
+// Malignus: the damage becomes a one-use Curse bonus), Debilitating Roar (the 4th talent), the weaknesses (tier2)
+const DRAKE_TAL=["Scaly Defense","Reptilian Strength","Mythical Might","Debilitating Roar","Rapid Breath","Power Breath","Long Distant"];
+const drakeTal=st=>{ const o=recOf(st,"Draconic Spirit"); return o?DRAKE_TAL[o.tier|0]:""; }, drakeWeak=st=>{ const o=recOf(st,"Draconic Spirit"); return o?(o.tier2|0):0; };
+const mouthShut=()=>(ST.pen.Oral|0)>0?"Mouth is penetrated":"";
 REG("Draconic Spirit",{
+  order:20,
+  special: {roll:"ATT",label:"Breath",aoe:"group",anyRange:1,noAP:1,once:"turn",
+    ok:()=>{ const m=mouthShut(); if(m) return m; if((ST.cur.breathTurn|0)&&ST.cur.turn<=(ST.cur.breathTurn|0)+1) return "Breath is cooling down (again on turn "+((ST.cur.breathTurn|0)+2)+")"; const g=ENC.groups.find(x=>x.id===ST.roll.vsGroup); const far=g&&g.members.map(tabOf).filter(Boolean).find(t=>rangeBetween(ST,t)==="Distant"); return far&&drakeTal(ST)!=="Long Distant"?"Distant groups need the Long Distant talent":""; },
+    ui:()=>`<div><label>AP into Breath</label>${num("roll.breathAP",ST.roll.breathAP|0,"s","min=0")}</div>`,
+    dmg:()=>{ const n=Math.min(ST.roll.breathAP|0,ST.cur.ap|0); let d=20+20*n; if(drakeTal(ST)==="Rapid Breath") d=fl(d/4); if(drakeTal(ST)==="Power Breath") d*=3; return (ST.roll.imbue||[]).includes("Malignus")?0:d; },
+    after:()=>{ const n=Math.min(ST.roll.breathAP|0,ST.cur.ap|0); if(auto("abilityCost")) ST.cur.ap-=n; ST.cur.breathTurn=ST.cur.turn; if((ST.roll.imbue||[]).includes("Malignus")){ const d=20+20*n; addEffect(ST,{name:"Malignus Breath",src:"Draconic Spirit",mods:{CUR:d},next:true,note:"+"+d+" to the next Curse Roll"}); } }},
+  // Breath reaches every body part; Rapid / Power Breath change the roll (twice / halved)
+  send(st,o,P,t){ if(P.sr!=="Draconic Spirit"||!t) return; P.multiParts=computeFor(t).parts.map(x=>x.n); },
+  raw(st,o,r,dice,type){ if((st.roll.type||"")!=="SR:Draconic Spirit") return; if(drakeTal(st)==="Power Breath") return [fl(r/2),"Power Breath: roll halved"]; if(drakeTal(st)==="Rapid Breath"){ const r2=rnd(dice); return [Math.max(r,r2),"Rapid Breath: rolled twice ("+r+", "+r2+")"]; } },
+  // Debilitating Roar (0 AP, once per turn): an Attack Roll at every Near character; landed (not resisted with Struggle / Resistance), they can't spend AP for 1 turn
+  ability: {name:"Debilitating Roar",once:"turn",ok:()=>drakeTal(ST)!=="Debilitating Roar"?"Needs the Debilitating Roar talent":mouthShut(),use:()=>{ const r=rollTotal(ST,"ATT"), L=TABS.filter(t=>t!==ST&&rangeBetween(ST,t)==="Near"); L.forEach(t=>pushIncoming(t,ST,{type:"ATT",label:"Debilitating Roar",total:r.total,dmg:0,def:["STR","RES"],landBy:"Draconic Spirit"})); return "Attack Roll "+r.total+" sent at "+(L.map(tabName).join(", ")||"no one"); }},
+  spellLand(p){ addEffect(ST,{name:"Debilitating Roar",src:p.from,turns:1,dis:OFFR.concat(["EVA","ESC","STR","BAR"]),note:"Can't spend AP for 1 turn"}); return "Debilitating Roar: no AP for 1 turn"; },
+  // weaknesses: Western / Eastern Origins (damage from Blessed / Damned ×2), Weak Spot (damage ×2 from a top-20% roll), Inexperienced
+  // (a bottom-20% roll fails, below Level 9), Hubris (EP halved)
+  damaged(st,o,r,p){ const w=o.tier2|0, A=p&&tabOf(p.fromId); if(!(r.d>0)) return r; if((w===1||w===2)&&A&&computeFor(A).stage===(w===1?"Blessed":"Damned")){ r.d*=2; r.txt+=(w===1?"Western":"Eastern")+" Origins ×2 · "; } if(w===5&&p.top){ r.d*=2; r.txt+="Weak Spot ×2 · "; } return r; },
+  defendResult(st,o,win,p,k,lc){ return (o.tier2|0)===3&&(st.lvl.level|0)<9&&lc&&lc.bot?false:win; },
+  epGain(st,o,n){ return (o.tier2|0)===4?fl(n/2):n; },
   // Trait boosts while it's active (boosts.js reads TRAIT_BOOSTS, filled from here)
   boosts: {traits:{
    "Wondrous Wings":"One additional Evasion Roll. Suffer −50 Evasion when the wings are lost.",
@@ -281,7 +331,7 @@ REG("Holy",{ order:30,
    "Sacred Ground":"Curse Rolls are disabled while on the same Position as Sacred Ground.","Life Advice":"Can raise an ally's Level by +2 in exchange for lowering theirs by −2.",
    "Virgin Hope":"+4 to all Offensive and Reactionary Rolls (not Sensitivity) for every Battle finished with all Virginities intact. Removed on losing a Virginity or Resting.",
    "Justice Enforcer":"Can be triggered if the target is Sinful or higher.","Yoni Worship":"Can remove Stunted."},
-   ban:[["Malignus",e=>e.n==="Malignus"],["Enthrallment Traits",e=>e.g==="Enthrallment"],["Curse Traits",e=>e.g==="Curse Traits"]]}
+   ban:[["Malignus",e=>e.n==="Malignus"],["Enthrallment Traits",e=>e.g==="Enthrallment"],["Curse Traits",e=>e.g==="Curse Traits"]],banUnless:"Tarnished Heart"}
 });
 REG("Immortal",{
   order:40,
@@ -395,12 +445,12 @@ REG("Mana Barrier",{
   chips(o,e){ const s=(advOf(o,e).spec||[]).filter(Boolean); return s.length?s.map(x=>`<span class="chip">${esc(x)}</span>`).join(""):`<span class="chip">No Specialties chosen</span>`; },
   raw(o,e){ return (advOf(o,e).spec||[]).filter(Boolean).map(s=>"   Specialty: "+s); },
   ui(o,i,e){ const A=advOf(o,e); const S=A.spec||(A.spec=["",""]); const ee=S.includes("Energy Efficient Barrier"); const opts=[["","— choose —"]].concat(Object.keys(MB_SPECS));
-    const B=A.burst||{}; const bs=boundSum(), es=peActive().reduce((s,r)=>s+(r.str|0),0), vc=PEN_HOLES.filter(h=>(ST.pen[h]|0)>0).length; const burst=bs+es+5*vc+(B.extra|0);
+    const B=A.burst||{}; const bs=boundSum(), es=peActive().reduce((s,r)=>s+(r.str|0),0), vc=PEN_HOLES.filter(h=>(ST.pen[h]|0)>0).length; const burst=bs+es+5*vc+(B.extra|0); const bp=regFirst("burstPay",ST,burst,true);
     return `<div class="small muted" style="margin-bottom:6px">Barrier Rolls can follow a failed Evasion Roll or be made while Bound / Penetrated. They cost Mana equal to the number rolled, success or failure. A failed Barrier shatters: Physical / Spell damage ×2, Grapple roll ×2, Lewd Pleasure ×2, Violate Sensitivity penalties ×2, Curse Strength ×2.</div>
      <div class="row">${[0,1].map(j=>`<div><label>Specialty ${j+1}</label>${sel(`chars.${i}.adv.spec.${j}`,opts,S[j]||"")}${S[j]?`<div class="tiny">${esc(MB_SPECS[S[j]])}</div>`:""}</div>`).join("")}</div>
      ${S[0]&&S[0]===S[1]?'<div class="warnline">⚠ Choose two different Specialties</div>':""}
      <div class="small" style="margin-top:6px">Barrier dice <b>d${ee?50:100}</b> · needs at least <b>${ee?50:100}</b> Mana to roll (current ${ST.cur.mm}${ST.cur.mm<(ee?50:100)?' <span class="warnline">⚠ not enough</span>':""}).</div>
-     ${S.includes("Barrier Burst")?`<div class="calcgrid"><div><label>Bound Roll Strength</label><input class="n" value="${bs}" disabled></div><div><label>Equipment Roll Strength</label><input class="n" value="${es}" disabled></div><div><label>Holes penetrated × 5</label><input class="n" value="${vc} × 5" disabled></div><div><label>Adjustment</label>${num(`chars.${i}.adv.burst.extra`,B.extra|0)}</div><div><label>Barrier Burst cost</label><div class="flex" style="gap:6px;flex-wrap:nowrap"><input class="n" value="${burst}" disabled><button class="alt" data-a="mbBurst" data-c="${burst}" ${burst&&ST.cur.mm>=burst?"":"disabled"}>Burst</button></div></div></div><div class="tiny muted" style="margin-top:2px">Bound limbs and applied equipment come from the Combat Dashboard.</div>`:""}`; }
+     ${S.includes("Barrier Burst")?`<div class="calcgrid"><div><label>Bound Roll Strength</label><input class="n" value="${bs}" disabled></div><div><label>Equipment Roll Strength</label><input class="n" value="${es}" disabled></div><div><label>Holes penetrated × 5</label><input class="n" value="${vc} × 5" disabled></div><div><label>Adjustment</label>${num(`chars.${i}.adv.burst.extra`,B.extra|0)}</div><div><label>Barrier Burst cost</label><div class="flex" style="gap:6px;flex-wrap:nowrap"><input class="n" value="${burst}" disabled><button class="alt" data-a="mbBurst" data-c="${burst}" ${burst&&(bp?!bp.err:ST.cur.mm>=burst)?"":"disabled"} title="${esc(bp?bp.err||bp.txt:"Costs "+burst+" Mana")}">Burst</button></div></div></div><div class="tiny muted" style="margin-top:2px">Bound limbs and applied equipment come from the Combat Dashboard.</div>`:""}`; }
 }
 });
 REG("Miasma Immunity",{
@@ -418,8 +468,13 @@ const ospName=o=>["Combat Spells","Mana Barrier",o.osp||"its chosen Magic Trait 
 function ospAllowed(){ const o=recOf(ST,"One Spell Pony"); if(!o) return true; const t=ST.roll.type||"", ts=curTraitSpell();
   if((o.tier|0)===0) return t.startsWith("SPELL:"); if((o.tier|0)===1) return t==="BAR"; return !!ts&&ts.name===o.osp; }
 const traitSpellNames=()=>ST.traits.filter(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].b==="Magic"&&/Spell/.test(BYKEY[o.key].meta||"")).map(o=>BYKEY[o.key].n);
+// Combat Spells chosen: the Polemokinesis penalties taken (roll / HP / Sensitivity per tier) count twice; a tier with all three makes
+// the Status Effects of its Combat Spells guaranteed (P.statusSure)
+const ospPolemo=st=>{ const o=recOf(st,"Polemokinesis"), e=o&&BYKEY[o.key]; return o&&e?(e.k||[]).map((k,j)=>[k,(o.k||{})[j]|0]).filter(([,on])=>on).map(([k])=>k):[]; };
 REG("One Spell Pony",{
   order:30,
+  mods(st,o){ if((o.tier|0)!==0) return; const L=[]; ospPolemo(st).filter(k=>!/unlocked/.test(k[0])).forEach(k=>{ for(const m in k[1]) L.push([m,k[1][m],"One Spell Pony (doubled "+k[0].split(" (")[0]+")"]); }); return L; },
+  send(st,o,P){ if((o.tier|0)!==0||P.type!=="SPELL") return; const tier=(st.roll.type||"").slice(6), n=ospPolemo(st).filter(k=>k[0].startsWith(tier+":")&&!/unlocked/.test(k[0])).length; if(n>=3){ P.statusSure=1; P.label+=" (One Spell Pony: Status Effects guaranteed)"; } },
   block(st,o){ if(rollIsSpell()&&!ospAllowed()) return ["One Spell Pony","Only "+ospName(o)+" can be cast"]; },
   manaCost(st,o,v,c,spell){ const t=ST.roll.type||""; if(ospAllowed()&&(spell||t==="BAR")) return 0; },
   rollUI(st,o,rtype,ts){ if(ts&&ts.name&&ospAllowed()) return `<div class="small muted" style="flex-basis:100%">One Spell Pony: cast for 0 Mana.</div>`; },
@@ -545,6 +600,57 @@ const SIN=["Pride","Lust","Gluttony","Greed","Sloth","Wrath","Envy"];
 const sinOf=st=>{ const o=recOf(st,"Sin Embodiment"); return o?(o.tier|0):-1; };
 REG("Sharpshooter",{
   rules: {anyRange:1,spellsNear:1}
+});
+// Shinobi No Jutsu: Specialized Equipment (Unique, Feathery, never equipped or aimed at). A Loadout of 3 kinds and 3 uses of each,
+// refilled on a Rest (+1 to either every two Levels: o.upLoad / o.upUses; Enemies 3–7 by category). Traps are dropped on their
+// Position and spring on everyone but the one who laid them who comes Near or leaves (an Evasion Roll of the number shown);
+// Disruption is an Attack Roll at a whole Group (themselves included); Distraction costs 1 AP, Near.
+// Left as rule text: aiming at a sprung Trap, Caltrops' Toxin below 50, restarting after a Pulse Grenade, the Sonic Grenade
+// against Incendium Spells, Smoke Bomb's block on Neutral Spells / Physical Traits, changing Position while Threatened
+const SHIN={"Caltrops":{k:"trap",ev:70},"Ball Bearings":{k:"trap",ev:30},"Noise Maker":{k:"trap",ev:80},"Explosive Powder":{k:"trap",ev:50},
+  "Flashbang":{k:"dis"},"Pulse Grenade":{k:"dis"},"Gooey Bomb":{k:"dis"},"Sonic Grenade":{k:"dis"},
+  "Smoke Bomb":{k:"dist"},"Fake Threat":{k:"dist"},"Firecracker":{k:"dist"},"Glitter Bomb":{k:"dist"}};
+const shinMax=(st,o,up)=>st.id.type==="Enemy"?CAT.indexOf(st.enemy.cat)+3:3+(up|0);
+const SHIN_TECH=["Metallic Frame","Refined Automatonic Pacification Equipment (R.A.P.E)","Transformative Mech Suit"];
+function shinLegs(st,f){ return computeFor(st).parts.filter(p=>/Leg/.test(p.n)).map(p=>f(p.n)).filter(Boolean).join(", "); }
+REG("Shinobi No Jutsu",{
+  order:20,
+  ability: {name:"Specialized Equipment",
+    ui:()=>{ const o=recOf(ST,"Shinobi No Jutsu"); if(!o) return ""; const ix=ST.chars.indexOf(o), n=shinMax(ST,o,o.upLoad), L=o.load=(o.load||[]).slice(0,n); while(L.length<n) L.push("");
+      let h=`<span class="tiny muted">Loadout</span>`+L.map((x,j)=>sel(`chars.${ix}.load.${j}`,[["","—"]].concat(Object.keys(SHIN)),x,'style="width:auto"')).join("");
+      const use=L.filter(Boolean); h+=use.length?sel("",use.map(x=>[x,x+" ("+(shinMax(ST,o,o.upUses)-((o.used||{})[x]|0))+" left)"]),"",'class="abil-in" data-in="k" style="width:auto"'):"";
+      h+=pickTab(TABS.filter(t=>t!==ST&&rangeBetween(ST,t)==="Near"),"Firecracker target")+sel("",ENC.groups.map(g=>[g.id,groupLabel(g)]),(groupOf(ST)||{}).id||"",'class="abil-in" data-in="g" style="width:auto" title="Disruption: the Group"');
+      if(ST.id.type!=="Enemy") h+=`<span class="tiny muted">Upgrades (${fl((ST.lvl.level|0)/2)})</span> Loadout ${num(`chars.${ix}.upLoad`,o.upLoad|0,"s","min=0")} Uses ${num(`chars.${ix}.upUses`,o.upUses|0,"s","min=0")}`;
+      return h; },
+    use:i=>{ const o=recOf(ST,"Shinobi No Jutsu"), n=i.k, S=SHIN[n]; if(!o||!S) return false; o.used=o.used||{}; if((o.used[n]|0)>=shinMax(ST,o,o.upUses)){ note("No "+n+" uses left (refilled on a Rest)."); return false; }
+      if(S.k!=="trap"&&auto("abilityCost")){ if(ST.cur.ap<1){ note("Needs 1 AP."); return false; } }
+      if(n==="Fake Threat"&&ST.cur.fakeThreat){ note("Fake Threat only works once a battle."); return false; }
+      let out="";
+      if(S.k==="trap"){ const ev=n==="Noise Maker"&&hasName(ST,"Padded Paws")?40:S.ev; placeTrap("Shinobi No Jutsu: "+n,{shin:n,ev,allies:1,keep:1}); out=n+" laid on "+groupLabel(groupOf(ST)||{id:"?"})+" (Evasion "+ev+"+ to avoid)"; }
+      else if(S.k==="dis"){ const g=ENC.groups.find(x=>x.id===i.g)||groupOf(ST); const T=g?g.members.map(tabOf).filter(Boolean):[ST]; const r=rollTotal(ST,"ATT");
+        T.forEach(t=>pushIncoming(t,ST,{type:"ATT",label:n,total:r.total,dmg:0,landBy:"Shinobi No Jutsu",shin:n})); out=n+": Attack Roll "+r.total+" at "+T.map(tabName).join(", "); }
+      else if(n==="Smoke Bomb"){ const T=[ST].concat(TABS.filter(t=>t!==ST&&rangeBetween(ST,t)==="Near")); T.forEach(t=>addEffect(t,{name:"Smoke Bomb",src:tabName(ST),turns:1,flags:{smoke:1},note:"Evasion and Offensive Rolls against them use a d10"})); out="Smoke Bomb: "+T.map(tabName).join(", ")+" in the smoke (1 turn)"; }
+      else if(n==="Fake Threat"){ ST.cur.fakeThreat=1; const T=TABS.filter(t=>t!==ST&&!isAlly(t,ST)&&rangeBetween(ST,t)==="Near"); T.forEach(t=>{ t.cur.ap=fl((t.cur.ap|0)/2); }); out="Fake Threat: AP halved for "+(T.map(tabName).join(", ")||"no one"); }
+      else if(n==="Firecracker"){ const t=tabOf(i.t); if(!t||rangeBetween(ST,t)!=="Near"){ note("Pick a Near character."); return false; } pushIncoming(t,ST,{type:"ATT",label:"Firecracker",total:0,dmg:0,def:[],landBy:"Shinobi No Jutsu",shin:n}); out="Firecracker thrown at "+tabName(t); }
+      else if(n==="Glitter Bomb"){ const T=TABS.filter(t=>t!==ST&&!isAlly(t,ST)&&rangeBetween(ST,t)==="Near"); T.forEach(t=>addEffect(t,{name:"Glitter Bomb",src:tabName(ST),flags:{glitter:1},note:"Offensive Rolls in the top 20% fail (sneezing); 2 AP to remove"})); out="Glitter Bomb: "+(T.map(tabName).join(", ")||"no one")+" covered"; }
+      if(S.k!=="trap"&&auto("abilityCost")) ST.cur.ap-=1; o.used[n]=(o.used[n]|0)+1; return out+" ("+(shinMax(ST,o,o.upUses)-o.used[n])+" "+n+" left)"; }},
+  // what a Trap or a Disruption / Firecracker does when it lands (ST: whoever it hit)
+  spellLand(p){ const n=p.shin, im=s=>immuneTo(ST,s);
+    if(n==="Caltrops") return "Caltrops: "+(im("Bleed")?"immune to Bleed":shinLegs(ST,l=>{ if(ST.status.some(x=>x.name==="Bleed"&&x.part===l)) return ""; ST.status.push({name:"Bleed",turns:null,part:l,dmg:2}); statusHook(ST,"Bleed"); return l+" Bleed"; })||"no Legs");
+    if(n==="Ball Bearings"){ if(im("Knock Down")) return "Ball Bearings: immune to Knock Down"; if(!ST.status.some(x=>x.name==="Knock Down")){ ST.status.push({name:"Knock Down",turns:(STATUS["Knock Down"]||{}).turns??null}); statusHook(ST,"Knock Down"); } return "Ball Bearings: Knock Down"; }
+    if(n==="Noise Maker"){ addEffect(ST,{name:"Noise Maker",src:p.from,turns:1,flags:{gleamed:1},note:"Stealth / Invisibility don't hide them from Near characters"}); return "Noise Maker: Stealth / Invisibility negated for 1 turn"; }
+    if(n==="Explosive Powder"){ const c=computeFor(ST); return "Explosive Powder: "+(shinLegs(ST,l=>{ const d=fl(c.maxOf(l)/2); ST.hp[l]=Math.max(0,c.hpOf(l)-d); return l+" −"+d+" HP"; })||"no Legs"); }
+    if(n==="Flashbang"){ const OF=["ATT","LEW","CUR","GRA","VIO"], RE=["EVA","BAR","ESC","STR","RES"], a=rnd(5), b=rnd(5); addEffect(ST,{name:"Flashbang",src:p.from,turns:1,dis:OF.filter((x,j)=>j!==a-1).concat(RE.filter((x,j)=>j!==b-1)),note:"Dazzled: only "+RNAME[OF[a-1]]+" and "+RNAME[RE[b-1]]+" (an impossible roll wastes the AP / fails)"}); return "Flashbang: d5 = "+a+", d5 = "+b+": only "+RNAME[OF[a-1]]+" and "+RNAME[RE[b-1]]+" for 1 turn"; }
+    if(n==="Pulse Grenade"){ const frame=SHIN_TECH.some(x=>hasName(ST,x)), cy=computeFor(ST).cyber&&computeFor(ST).cyber.parts.size; if(!frame&&!cy) return "Pulse Grenade: no Tech affected (Items: by hand)";
+      addEffect(ST,{name:"Pulse Grenade",src:p.from,dis:frame?ALL_ROLLS:[],flags:{pulse:1},note:(frame?"No actions but Restarting":"Cybernetic Mod Effects disabled")+" until Restarted (1 AP, then 1 turn of cooldown); High Tech Items stop too"}); return "Pulse Grenade: "+(frame?"Tech body shut down":"Cybernetic Mods disabled")+" until Restarted"; }
+    if(n==="Gooey Bomb"){ if(ST.traits.some(o=>o.on!==false&&BYKEY[o.key]&&/^Glacialis/.test(BYKEY[o.key].n))) return "Gooey Bomb: Glacialis breaks it at once"; const L=computeFor(ST).parts.map(x=>x.n).filter(x=>/Arm|Leg/.test(x)); ST.boundStr=ST.boundStr||{}; ST.boundBy=ST.boundBy||{}; L.forEach(l=>{ ST.bound[l]=true; ST.boundStr[l]=80; ST.boundBy[l]={by:p.fromId,name:"Gooey Bomb"}; }); return "Gooey Bomb: "+(L.join(", ")||"nothing")+" Bound (Escape 80+ frees one limb)"; }
+    if(n==="Sonic Grenade"){ if(!hasName(ST,"Animal Ears")) return "Sonic Grenade: no Animal Ears, no effect"; addEffect(ST,{name:"Sonic Grenade",src:p.from,turns:1,mods:{OFF:-100,REACT:-100},note:"−100 to all rolls"}); return "Sonic Grenade: −100 to all rolls for 1 turn"; }
+    if(n==="Firecracker"){ ST.cur.ap=Math.max(0,(ST.cur.ap|0)-1); const c=computeFor(ST).cov.parts.Chest; if(!c||!c.covered) return "Firecracker: no clothing to burn, −1 AP"; return "Firecracker: "+clothAccept(Object.assign({},p,{cloth:{part:"Chest",whole:false,simple:!!ST.simpleCloth,dress:false,name:"clothing"},dmg:20}))+" · −1 AP"; }
+    return ""; },
+  // Glitter Bomb: an Offensive Roll in the top 20% fails
+  always: {raw(st,r,dice,type){ const g=fxFlag(st,"glitter"); if(g&&OFFR.includes(type)&&dice&&r>0.8*dice) return [0,"Glitter Bomb: a top-20% roll, sneezing, it fails"]; }},
+  rest(st,o){ if(o.used&&Object.keys(o.used).length){ o.used={}; return "Shinobi No Jutsu: Specialized Equipment uses refilled"; } },
+  battleEnd(st){ delete st.cur.fakeThreat; }
 });
 REG("Silver Heart",{
   // Trait boosts while it's active (boosts.js reads TRAIT_BOOSTS, filled from here)
@@ -690,14 +796,28 @@ REG("Talisman User",{
       if(ST.cur.inBattle){ note("A Chastity Talisman is made (or strengthened) during a Short or Long Rest."); return false; }
       const t=i.k||"Minor", n=Math.max(1,+i.n||1); if(trkGet(ST,"tal_"+t)<n){ note("Not enough "+t+" Talismans."); return false; } trkAdd(ST,"tal_"+t,-n); const per=[2,4,6,8,10][TAL_T.indexOf(t)];
       const C2=trk(ST).chast=c||{str:0,loc:i.r||"Genitalia",half:0}; C2.str=Math.min(200,C2.str+per*n); return "Chastity Talisman ("+C2.loc+"): Strength "+C2.str+" (−"+n+" "+t+")"; }},
+  // Barrier Burst through the Barrier Talisman set: their combined Strength must reach the cost, with a limb unbound
+  burstPay(st,o,cost,dry){ const B=st.cur.talBar||{}, t=B.tier||"Minor", n=Math.max(1,B.n|0||1), str=n*TAL_STR[TAL_T.indexOf(t)]*(B.dbl?2:1), mm=B.dbl?n*talMana(t):0;
+    if(!computeFor(st).parts.some(p=>/Arm|Leg|Tentacle|Tail|Wing/.test(p.n)&&!st.bound[p.n])) return {err:"Barrier Burst needs a limb unbound"};
+    if(trkGet(st,"tal_"+t)<n) return {err:"needs "+n+" "+t+" Barrier Talisman"+(n>1?"s":"")};
+    if(str<cost) return {err:n+" "+t+" Barrier Talisman"+(n>1?"s":"")+": Strength "+str+" < "+cost};
+    if(mm&&auto("spellMana")&&st.cur.mm<mm) return {err:"needs "+mm+" Mana to double"};
+    if(!dry){ trkAdd(st,"tal_"+t,-n); if(mm&&auto("spellMana")) st.cur.mm-=mm; } return {txt:n+" "+t+" Barrier Talisman"+(n>1?"s":"")+" (Strength "+str+" ≥ "+cost+")"}; },
   reaction: {has:()=>hasName(ST,"Mana Barrier"),when:p=>OFFR.includes(p.type)||p.type==="SPELL",label:"Barrier Talismans",run:p=>{ const B=ST.cur.talBar||{}, t=B.tier||"Minor", n=Math.max(1,B.n|0||1);
     if(trkGet(ST,"tal_"+t)<n) return {txt:"needs "+n+" "+t+" Talisman"+(n>1?"s":"")};
     const mm=B.dbl?n*talMana(t):0; if(mm&&auto("spellMana")&&ST.cur.mm<mm) return {txt:"needs "+mm+" Mana to double"}; trkAdd(ST,"tal_"+t,-n); if(mm&&auto("spellMana")) ST.cur.mm-=mm;
     const str=n*TAL_STR[TAL_T.indexOf(t)]*(B.dbl?2:1); return str>=(p.total|0)?{negate:1,txt:n+" "+t+" Barrier Talisman"+(n>1?"s":"")+": Strength "+str+" ≥ "+p.total+", blocked"}:{txt:n+" "+t+" Barrier Talisman"+(n>1?"s":"")+": Strength "+str+" < "+p.total+", not enough"}; }}
 });
 
+// Tarnished Heart: Malignus, Enthrallment and Curse Traits allowed, each use +1 AP and a Non-Erotic Sensitivity Roll
+const tarnishedUse=st=>{ const ts=curTraitSpell(); return !!(ts&&ts.e&&["Enthrallment","Curse Traits"].includes(ts.e.g))||(st.roll.imbue||[]).includes("Malignus"); };
 REG("Tarnished Heart",{
-  rules: {keepBlessings:1}
+  order:20,
+  rules: {keepBlessings:1},
+  boosts: {grant:["Malignus","Yin Yang Mastery"],traits:{}},
+  apCost(st,o,w,spell,ts){ return ts&&ts.e&&["Enthrallment","Curse Traits"].includes(ts.e.g)?w+1:w; },
+  imbueCost(st,o,c,n){ return n==="Malignus"?c+1:c; },
+  afterRoll(st,o,res,sent){ if(!tarnishedUse(st)) return; log("Tarnished Heart",sensAs(st,"NE",0,"Tarnished Heart")); }
 });
 REG("Toxicology",{
   order:40,

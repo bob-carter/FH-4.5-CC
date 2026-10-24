@@ -36,8 +36,22 @@ REG("Arc-en-Ciel",{
   imbueMax(st,o,v){ return Math.max(v,6); },
   imbueCombo(st,o,ok,L){ return ok||elemSet(L,6); }
 });
+// Armory Creation: one materialized Weapon / Shield / 6 Ammo / Pacification Equipment (Sinful or higher; its Weight sets the Tier
+// needed) for every target, Unique, Feathery, gone once dropped, unequipped or destroyed. By Spell Tier (×2 with Prodigious
+// Spellslinger): Weapon EPD 8 / 16 one- / two-handed doubling per tier, 1 OD, no Physical Status Effect; Shield OD 32 doubling,
+// DN dice = OD ÷ 4; Ammo EPD 4 doubling. Left as rule text: imbuing the Shield with an Elemental
+const ARM_T=["Minor","Moderate","Major","Monumental","Magnificent"], ARM_PE_W=[0,1,2,4,8,16];
+const armKinds=()=>[["W1","Weapon (one-handed)"],["W2","Weapon (two-handed)"],["S","Shield"],["A","Ammo (6)"]].concat(["Sinful","Lewd","Fallen"].includes(C.stage)?[["P","Pacification Equipment"]]:[]);
+const armPEs=()=>E.filter(e=>e.b==="Item"&&e.g==="Pacification Equipment").map(e=>[e.key,e.n]);
 REG("Armory Creation",{
-  spell: t=>{ giveItem(t,"Weapon User","Armory weapon (Unique, Feathery)"); return tabName(t)+" receives a materialized Weapon"; }
+  rollUI(st,o,rtype,ts){ if(!ts||ts.name!=="Armory Creation") return ""; const k=st.roll.armKind||"W1", W=E.find(e=>e.n==="Weapon User"&&e.b==="Item");
+    return `<div><label>Materialize</label>${sel("roll.armKind",armKinds(),k)}</div>`+(k==="W1"||k==="W2"||k==="A"?`<div><label>Type / Era</label>${sel("roll.armEra",((W&&W.t2)||[]).map((x,j)=>[String(j),x[0]]),st.roll.armEra||"0")}</div>`:"")+(k==="P"?`<div><label>Equipment</label>${sel("roll.armPE",armPEs(),st.roll.armPE||"")}</div>`:""); },
+  spell: (t,tier)=>{ const i=Math.max(0,ARM_T.indexOf(tier)), x=hasName(ST,"Prodigious Spellslinger")?2:1, k=ST.roll.armKind||"W1", ex={vanish:1};
+    if(k==="W1"||k==="W2"){ const d=(k==="W1"?8:16)*2**i*x; giveItem(t,"Weapon User","Materialized "+(k==="W1"?"one":"two")+"-handed Weapon (+"+d+" EPD)",Object.assign(ex,{tier:k==="W1"?0:1,tier2:+ST.roll.armEra||0,armory:1,od:1,tierSet:[(k==="W1"?"One":"Two")+"-Handed · Materialized",{EPD:d},{},[],[],{w:0,od:1}]})); return tabName(t)+" receives a materialized Weapon (+"+d+" EPD, 1 OD)"; }
+    if(k==="S"){ const od=32*2**i*x, dn=fl(od/4); giveItem(t,"Shield Bearer","Materialized Shield (OD "+od+", DN d"+dn+")",Object.assign(ex,{od,tierSet:["Materialized",{},{},[],[],{w:0,od,dn}]})); return tabName(t)+" receives a materialized Shield (OD "+od+", DN d"+dn+")"; }
+    if(k==="A"){ const d=4*2**i*x; giveItem(t,"Special Ammo","Materialized Ammo (+"+d+" EPD)",Object.assign(ex,{qty:6,od:1,tierSet:["Materialized",{EPD:d},{},[],[],{w:0}]})); return tabName(t)+" receives 6 materialized Ammo (+"+d+" EPD)"; }
+    const e=BYKEY[ST.roll.armPE]; if(!e) return "Pick the Pacification Equipment to materialize"; const need=ARM_PE_W.indexOf(itemProps(e,{}).w)-1; if(need>i) return e.n+" needs a "+ARM_T[need]+" cast";
+    t.items.push({id:uid(),key:e.key,tier:0,tier2:0,v:0,k:{},c:{},on:true,eq:false,qty:1,mods:[],label:"Materialized "+e.n,unique:1,vanish:1,od:1}); return tabName(t)+" receives a materialized "+e.n+" (1 OD)"; }
 });
 REG("Astral Projection",{
   ability: {once:"turn",ok:()=>hasName(ST,"Apparition")?"Already an Apparition":"",toggle:()=>!!fxNamed(ST,"Astral Projection"),use:()=>{ const o=fxNamed(ST,"Astral Projection"); if(o){ const b=TABS.find(t=>t.cur.bodyOf===TAB_ID(ST)); if(b&&rangeBetween(ST,b)!=="Near"){ note("You must be Near your Body to return."); return false; } if(b) removeTab(b); removeEffect(ST,o.id); return "Returned to the Body"; }
@@ -327,7 +341,8 @@ REG("Fulgur: Corrupted",{
   imbue: {rolls:["LEW"],corrupt:1,send:{bareSkin:1,noNegSens:1},status:{n:"Ahegao",at:"Head"},land:p=>{ const v=p.dmgPot|0, z=p.zone;
     // Breast: Milk Spray · Nipples: Extra Tingly (÷2) · Ass / Pussy: Twitching (÷4) · Clit / Cock: Forced To Cum; penalties last 1 turn
     if(z==="B"){ const m=Math.min(v,ST.cur.mm); ST.cur.mm-=m; const kept=milkKeep(ST,v,TAB_ID(ST)); const A=tabOf(p.fromId), mc=A?milkContact(A,ST,false):""; return "Fulgur Milk Spray: −"+m+" Mana, "+v+" MJ of Milk released"+(kept?" ("+kept+")":"")+mc; }
-    if(z==="N"||z==="A"||z==="P"){ const add=fl(v/(z==="N"?2:4)); if(!add) return "Fulgur: no negative Sensitivity modifiers"; addEffect(ST,{name:"Fulgur: "+(z==="N"?"Extra Tingly":"Twitching"),src:p.from,mods:{[SENKEY[z]]:add},turns:1,note:"+"+add+" "+ZONENAME[z]+" Sensitivity (stacks)"}); return "Fulgur "+(z==="N"?"Extra Tingly":"Twitching")+": +"+add+" "+ZONENAME[z]+" Sensitivity for 1 turn"; }
+    // Static Charge: the modifiers doubled against a Charged opponent
+    if(z==="N"||z==="A"||z==="P"){ const A2=tabOf(p.fromId), add=fl(v/(z==="N"?2:4))*(A2&&regRule(A2,"staticCharge")&&charged(ST)?2:1); if(!add) return "Fulgur: no negative Sensitivity modifiers"; addEffect(ST,{name:"Fulgur: "+(z==="N"?"Extra Tingly":"Twitching"),src:p.from,mods:{[SENKEY[z]]:add},turns:1,note:"+"+add+" "+ZONENAME[z]+" Sensitivity (stacks)"}); return "Fulgur "+(z==="N"?"Extra Tingly":"Twitching")+": +"+add+" "+ZONENAME[z]+" Sensitivity for 1 turn"; }
     if(z==="CT"||z==="CK"){ const m=Math.min(v,ST.cur.mm), q=Math.min(v,ST.cur.pp); ST.cur.mm-=m; ST.cur.pp-=q; return "Fulgur Forced To Cum: −"+m+" Mana, −"+q+" PP"; }
     return "Fulgur: no negative Sensitivity modifiers"; }}
 });

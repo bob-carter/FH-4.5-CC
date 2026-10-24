@@ -55,9 +55,10 @@ function cumHook(st,willing){ const out=[]; let inside=0;
 
 // ---- traps on a position (Devious Trap, Rune Trap): triggered when an opponent enters or leaves that group
 function placeTrap(kind,info){ (ENC.traps=ENC.traps||[]).push(Object.assign({id:uid(),kind,owner:TAB_ID(ST),ownerName:tabName(ST),group:(groupOf(ST)||{}).id},info)); }
-function trapCheck(st,fromG,toG){ const out=[]; (ENC.traps=ENC.traps||[]).slice().forEach(tr=>{ const O=tabOf(tr.owner); if(!O||O===st||isAlly(O,st)) return; if(tr.group!==fromG&&tr.group!==toG) return;
+function trapCheck(st,fromG,toG){ const out=[]; (ENC.traps=ENC.traps||[]).slice().forEach(tr=>{ const O=tabOf(tr.owner); if(!O||O===st||isAlly(O,st)&&!tr.allies) return; if(tr.group!==fromG&&tr.group!==toG) return;
     if(regFirst("trapImmune",st,tr)||fxFlag(st,"airborne")&&tr.kind==="Rune Trap") return;
-    ENC.traps=ENC.traps.filter(x=>x!==tr);
+    if(tr.keep) tr.sprung=1; else ENC.traps=ENC.traps.filter(x=>x!==tr);   // tr.keep: it stays on its Position
+    if(tr.shin){ (st.incoming=st.incoming||[]).push({id:uid(),fromId:tr.owner,from:tr.ownerName,type:"ATT",label:tr.kind,total:st.id.type==="Enemy"?tr.ev-1:tr.ev,dmg:0,part:"Main Body",def:["EVA"],done:[],tried:[],landBy:"Shinobi No Jutsu",shin:tr.shin}); out.push(tr.kind+" sprung by "+tabName(st)); return; }
     const P={id:uid(),fromId:tr.owner,from:tr.ownerName,type:"ATT",label:tr.kind+(tr.tier?" ("+tr.tier+")":""),total:tr.total||50,dmg:tr.dmg|0,part:"Main Body",multiParts:tr.kind==="Rune Trap"?(tr.allParts?computeFor(st).parts.map(x=>x.n):["Main Body","Left Leg","Right Leg"]):null,done:[],tried:[],textSpell:tr.kind==="Devious Trap"?"Devious Trap":null};
     (st.incoming=st.incoming||[]).push(P); out.push(tr.kind+" triggered on "+tabName(st)); });
   return out; }

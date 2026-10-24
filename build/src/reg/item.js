@@ -8,6 +8,12 @@
 REG("Medical Mending",{
   proficiency: ["Medical Supplies they apply also restore 5% of the recipient's Max Total HP to that body part (Main Body for Pills).","Medical Supplies they apply inflict True Damage equal to 5% of the recipient's Max Total HP instead."]
 });
+// Roller Skates: not with Footwear or Jet Boots; hit by an Attack after an Evasion Roll in the bottom 20%: Knock Down
+REG("Roller Skates",{
+  order:30,
+  equipBlock(st){ return itemsNamed(st,"Footwear").length||itemsNamed(st,"Jet Boots").length?"Roller Skates can't be worn with Footwear or Jet Boots":""; },
+  struck(T,o,A,p,dealt){ if(p.type!=="ATT"||!p.evaBot||immuneTo(T,"Knock Down")||T.status.some(s=>s.name==="Knock Down")) return; T.status.push({name:"Knock Down",turns:(STATUS["Knock Down"]||{}).turns??null}); statusHook(T,"Knock Down"); return "Roller Skates: a bottom-20% Evasion and hit: Knock Down"; }
+});
 REG("Shield Bearer",{
   order:5,
   // equipped, it adds the Shield roll (d100) to the roll types
@@ -18,6 +24,8 @@ REG("Shield Bearer",{
   // its limb takes a quarter, and past its OD it breaks but still protects
   reaction: {has:()=>ST.items.some(o=>o.eq&&!o.dropped&&itemIs(o,"shield")),when:p=>(OFFR.includes(p.type)||p.type==="SPELL")&&!["Rune Trap","Devious Trap"].includes(p.sr)&&!(p.pierce&&p.pierce.length),roll:"SHD",label:"Shield (d100)",
     win:p=>{ const o=ST.items.find(x=>x.eq&&!x.dropped&&itemIs(x,"shield")); if(!o) return ""; const ip=itemProps(BYKEY[o.key],o), pf=ipState(ST); let dnD=ip.dn|0; if(pf.pro.has("Shield Bearer")) dnD*=2; if(pf.bad.has("Shield Bearer")) dnD=fl(dnD/2);
+      // Shield Mastery: an attacker's roll in the bottom 20% does no damage to the Shield
+      if(hasName(ST,"Shield Mastery")&&(p.bot||pctOf(p)<=0.2)) return "blocked with the Shield (Shield Mastery: their bottom-20% roll does no damage)";
       const fulgur=(p.imbue||[]).some(n=>/^Fulgur/.test(n)); const dn=dnD&&!fulgur?rnd(dnD):0, d=Math.max(0,(p.dmg|0)-dn), out=[];
       if(dn) out.push("Damage Negation d"+dnD+" = "+dn); if(fulgur&&dnD) out.push("Fulgur bypasses its Damage Negation");
       if(d>0&&(p.type==="ATT"||p.type==="SPELL")){ const mx=ip.od||0, cur=o.od??mx; o.od=Math.max(0,cur-d); out.push("Shield OD "+cur+" → "+o.od); if(mx&&o.od<=0){ ST.items.splice(ST.items.indexOf(o),1); out.push("the Shield breaks (it still protects this time)"); } }
@@ -43,7 +51,7 @@ const wpnEra=o=>["Antiquated","Modern","Energy"][(o.tier2|0)%3], wpnRanged=o=>(o
 const wpnTwoHanded=o=>/^Two-Handed/.test(((tierOf(BYKEY[o.key],o,1)||[""])[0])||"");
 REG("Weapon User",{ order:30,
   itemUI: (st,o,i)=>`<label class="inline">Status Effect ${sel(`items.${i}.pstat`,[["","— none —"]].concat(PHYS_ST.filter(n=>n!=="Knock Down"||wpnTwoHanded(o)).map(n=>[n,n])),o.pstat||"",'style="width:auto"')}</label>`,
-  physStatus(st,o,L,key){ if(!o.eq||!wpnOn(st,o,key)||(st.roll.weapon&&st.roll.weapon!==o.id)) return; const pf=ipState(st); if(pf.bad.has("Weapon User")) return;
+  physStatus(st,o,L,key){ if(!o.eq||!wpnOn(st,o,key)||(st.roll.weapon&&st.roll.weapon!==o.id)) return; const pf=ipState(st); if(pf.bad.has("Weapon User")) return; if(o.armory&&!pf.pro.has("Weapon User")) return;
     const ok=n=>n!=="Knock Down"||wpnTwoHanded(o); const L2=(pf.pro.has("Weapon User")?PHYS_ST:(o.pstat?[o.pstat]:[])).filter(ok); return L.concat(L2.map(n=>({n,src:itemName(o)}))); },
   // equipped, it is a weapon for Attacks (EPD, the Weapon picker, Disposable Weapon); Scavenge's Dubious Weapon is one
   item: {weapon:1,found:"weapon"},
@@ -185,7 +193,6 @@ REG("Special Key",{
   itemUI: (st,o,i)=>{ const L=keyTargets(st); return L.length?`<label class="inline">Pairs with ${sel(`items.${i}.keyFor`,L.map(([T,r,e])=>[r.id,e.n+" on "+tabName(T)+(r.locked?" (locked)":"")]),o.keyFor||L[0][1].id,'style="width:auto"')}</label>`:'<span class="muted">nothing of yours to lock</span>'; },
   use: {cost:{AP:1},run(st,o){ const L=keyTargets(st); const x=L.find(([T,r])=>r.id===o.keyFor)||L[0]; if(!x) return false; const [T,r,e]=x; r.locked=!r.locked; return e.n+" on "+tabName(T)+(r.locked?" locked (Roll Strength ×2)":" unlocked"); }}
 });
-REG("Steel Chains",{ order:5, mods(st,o){ return [["GRA",-20,"Steel Chains (unwieldy)"]]; } });
 REG("Tape",{
   // up to four applications on one body part: +25 Roll Strength each
   stack: 4,
@@ -841,11 +848,23 @@ REG("Bodysack",{
   peUI: (st,r,j)=>`<label class="inline">Half ${sel(`peApplied.${j}.half`,[["Top","Top half"],["Bottom","Bottom half"]],r.half||"Top",'style="width:auto"')}</label>`,
   applied: {placed(w,r){ return peBindParts(w,r,(r.half||"Top")==="Top"?/Head|Arm|Wing|Horn/:/Leg|Snake|Tail/); }, removed(w,r){ return peFreeParts(w,r); }}
 });
+// Rope and Steel Chains: with any Arm or Leg already Bound, or with Evasion disabled, they restrain every Arm and Leg (Evasion
+// disabled); otherwise the limb they are placed on. The lasso (Use, 1 AP): bind one limb of a Near character, or pull a Far one
+// Near with Knock Down (not Lead Weight; one with BPD at least theirs may pull back instead)
+const ROPE_LIMB=/Arm|Leg/;
+const ropeApplied=nm=>({placed(w,r){ const all=Object.keys(w.bound||{}).some(p=>w.bound[p]&&ROPE_LIMB.test(p))||computeFor(w).dice.disabled.has("EVA"); return all?peBindParts(w,r,ROPE_LIMB)+" (Evasion disabled)":peBindParts(w,r,{test:p=>p===r.part}); },
+  removed(w,r){ return peFreeParts(w,r); },
+  dice(w,r,by,D){ if((r.boundParts||[]).length>1&&D.EVA){ D.disabled.add("EVA"); D.why.rope=nm+": every limb restrained, Evasion disabled"; } }});
+const lassoUI=(st,o,i)=>{ const L=TABS.filter(t=>foeOf(t,st)&&rangeBetween(st,t)!=="Distant"); return L.length?`<label class="inline">Lasso ${sel(`items.${i}.to`,L.map(t=>[TAB_ID(t),tabName(t)+" ("+rangeBetween(st,t)+")"]),o.to||TAB_ID(L[0]),'style="width:auto"')}</label>`:""; };
+function lassoUse(st,o){ const t=o.to&&tabOf(o.to); if(!t||t===st){ note("Pick who to lasso."); return false; } const rg=rangeBetween(st,t);
+  if(rg==="Near"){ const c=computeFor(t), part=c.parts.find(p=>ROPE_LIMB.test(p.n)&&!t.bound[p.n]); if(!part) return tabName(t)+" has no free limb to bind"; return pePlaceOn(st,t,o,{type:"GRA",at:part.n,zone:""}); }
+  if(rg!=="Far") return tabName(t)+" is too far"; if(hasName(t,"Lead Weight")) return tabName(t)+" (Lead Weight) can't be pulled";
+  if((computeFor(t).stats.BPD|0)>=(computeFor(st).stats.BPD|0)) note(tabName(t)+"'s BPD is at least theirs: they may pull "+tabName(st)+" instead (1 AP).");
+  const g=groupOf(st); if(g) placeIn(t,g.id); let kd=""; if(!immuneTo(t,"Knock Down")&&!t.status.some(s=>s.name==="Knock Down")){ t.status.push({name:"Knock Down",turns:(STATUS["Knock Down"]||{}).turns??null}); statusHook(t,"Knock Down"); kd=", Knock Down"; } return tabName(t)+" pulled Near"+kd; }
 REG("Rope",{
   order:5,
-  // with any Arm or Leg already Bound it restrains all of them (and Evasion is disabled); otherwise the limb it is placed on.
-  // The lasso (bind a Near limb or pull a Far character) is rule text.
-  applied: {placed(w,r){ const limb=/Arm|Leg/; return Object.keys(w.bound||{}).some(p=>w.bound[p]&&limb.test(p))?peBindParts(w,r,limb)+" (Evasion disabled)":peBindParts(w,r,{test:p=>p===r.part}); },
-    removed(w,r){ return peFreeParts(w,r); },
-    dice(w,r,by,D){ if((r.boundParts||[]).length>1&&D.EVA){ D.disabled.add("EVA"); D.why.rope="Rope: every limb restrained, Evasion disabled"; } }}
+  itemUI: lassoUI,
+  use: {cost:{AP:1},run:(st,o)=>lassoUse(st,o)},
+  applied: ropeApplied("Rope")
 });
+REG("Steel Chains",{ order:5, mods(st,o){ return [["GRA",-20,"Steel Chains (unwieldy)"]]; }, itemUI: lassoUI, use: {cost:{AP:1},run:(st,o)=>lassoUse(st,o)}, applied: ropeApplied("Steel Chains") });
