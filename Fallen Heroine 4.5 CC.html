@@ -1127,7 +1127,7 @@ function renderS2(){
   let h=renderIncoming()+(ST.prompts.length?`<div class="card prompts" style="margin-bottom:12px">${renderPrompts()}</div>`:"")+abilitiesHTML()+`<div class="grid g2">`;
   // Combat Roll card: compact, rarely used fields under "More"
   const tgtZone=`${R.vs&&tabOf(R.vs)?"":`<div><label>Target</label>${sel("roll.target",TARGETS,R.target)}</div>`}<div><label>Zone</label>${sel("roll.zone2",ZONES,R.zone2||"")}</div>`;
-  const spellBits=`${rtype.startsWith("SPELL:")?`<div><label>Spell type</label>${sel("roll.spType",[["Single","Single-Target"],["AOE","AOE"],["Omni","Omni"]],R.spType||"Single")}</div><div><label>Casting mode</label>${sel("roll.spMode",Object.keys(PK_MODES).map(k=>[k,k+" ("+PK_MODES[k][0]+")"]),R.spMode||"Normal")}</div>`:""}${ts?tsControls(ts):""}${(rtype==="ATT")?`<div><label>Weapon</label>${sel("roll.weapon",[["","Unarmed / all EPD"]].concat(weapons),R.weapon)}</div>`:""}${rtype==="ATT"&&regRule(ST,"swiftForm")?`<div class="shrink"><label>&nbsp;</label>${chk("roll.swift",R.swift,"Swift Form: use Evasion")}</div>`:""}${(()=>{ const sr=curSR(); const k=sr&&!sr.spell?srKey(sr):ROLLS.includes(rtype)?rtype:rtype.startsWith("SPELL")?"ATT":ts?ts.key:null; let x=sr?srControls(sr):""; if(k) x+=imbueControls(k);
+  const spellBits=`${rtype.startsWith("SPELL:")?`<div><label>Spell type</label>${sel("roll.spType",[["Single","Single-Target"],["AOE","AOE"],["Omni","Omni"]],R.spType||"Single")}</div><div><label>Casting mode</label>${sel("roll.spMode",Object.keys(PK_MODES).map(k=>[k,k+" ("+PK_MODES[k][0]+")"]),R.spMode||"Normal")}</div>`:""}${ts?tsControls(ts):""}${(rtype==="ATT")?`<div><label>Weapon</label>${sel("roll.weapon",[["","Unarmed / all EPD"]].concat(weapons),R.weapon)}</div>`:""}${rtype==="ATT"&&regRule(ST,"swiftForm")?`<div class="shrink"><label>&nbsp;</label>${chk("roll.swift",R.swift,"Swift Form: use Evasion")}</div>`:""}${(()=>{ const sr=curSR(); const k=sr&&!sr.spell?srKey(sr):ROLLS.includes(rtype)?rtype:rtype.startsWith("SPELL")?"ATT":ts?ts.key:null; let x=sr?srControls(sr):""; if(k) x+=imbueControls(k)+physStatusUI(k);
       const phys=["ATT","GRA","LEW","VIO"].includes(k); const tg=(l,b,v)=>`<div class="shrink"><label>&nbsp;</label>${chk(b,v,l)}</div>`;
       if(phys&&regRule(ST,"feint")) x+=tg("Feint (roll twice, keep higher)","roll.feint",R.feint); if(k&&OFFR.includes(k)&&regRule(ST,"charge")) x+=tg("Charge! (move Near first)","roll.charge",R.charge);
       if(k==="ATT"&&regRule(ST,"trickShot")) x+=tg("Trick Shot (they must roll under)","roll.trick",R.trick); if(rtype.startsWith("SPELL:")&&R.spMode==="Rapid"&&regRule(ST,"rapidFire")) x+=tg("Rapid Fire (cast twice, 1 AP)","roll.rapidFire",R.rapidFire); return x; })()}${regRule(ST,"assassin")&&(rtype==="ATT"||rtype.startsWith("SPELL:"))?`<div class="shrink"><label>&nbsp;</label>${chk("roll.assassin",R.assassin,"Assassin ×2 (after stealth / teleport)")}</div>`:""}${(rtype.startsWith("SPELL")||rtype.startsWith("TSPELL")||rtype==="BAR")&&Object.values(PAY_SRC).some(n=>hasName(ST,n))?`<div><label>Pay Mana with</label>${sel("ui.payWith",[["MM","Mana"]].concat(Object.entries(PAY_SRC).filter(([,n])=>hasName(ST,n)).map(([k,n])=>[k,k+" ("+n+")"])),payWith())}</div>`:""}${(()=>{ const ts2=rtype.startsWith("TSPELL")?curTraitSpell():null, nm=ts2&&ts2.name; let x=""; if(nm==="Polarity Charge") x+=`<div><label>Charge</label>${sel("roll.polSign",[["+","Positive (+)"],["-","Negative (−)"]],R.polSign||"+")}</div>`; if(nm==="Inter-Dimensional Storage") x+=`<div><label>Item</label>${sel("roll.srItem",[["","— choose —"]].concat(ST.items.map(o=>[o.id,(o.label||BYKEY[o.key].n)+(o.stored?" (stored)":"")])),R.srItem||"")}</div>`; x+=moreRollUI(rtype,ts2,R); if((rtype.startsWith("SPELL")||rtype.startsWith("TSPELL"))&&womanhoodOK()) x+=`<div class="shrink"><label>&nbsp;</label>${chk("roll.womb",R.womb,"Cast with the Womb (Womanhood)")}</div>`; if((rtype==="LEW"||rtype==="VIO")&&regRule(ST,"gentle")) x+=`<div class="shrink"><label>&nbsp;</label>${chk("roll.gentle",R.gentle,"Gentle (PP only, no roll)")}</div>`; return x; })()}`;
@@ -2158,8 +2158,8 @@ function elemStatus(p){ const sx=["LEW","VIO"].includes(p.type), head=sx?p.zone=
   (p.imbue||[]).forEach(n=>{ const s=IMBUE[n]&&IMBUE[n].status; if(!s||ST.status.some(x=>x.name===s.n)) return;
     if(!(s.at==="any"||s.at==="Head"&&(head||s.wet&&wet&&body)||s.at==="Main Body"&&body||s.at==="Mouth"&&(sx?p.zone==="O":p.part==="Head"))) return;
     const im=immuneTo(ST,s.n); if(im){ out+=" · "+s.n+": immune ("+im+")"; return; }
-    const r=!computeFor(ST).dice.disabled.has("RES")&&computeFor(ST).dice.RES?rollTotal(ST,"RES"):null; if(r&&r.total>=p.total){ out+=" · "+s.n+" resisted (Resistance "+r.total+" vs "+p.total+")"; return; }
-    addStatus(s.n); out+=" · "+s.n+" inflicted (top 20%"+(r?"; Resistance "+r.total+" < "+p.total:"")+")"; }); return out; }
+    const r=!computeFor(ST).dice.disabled.has("RES")&&computeFor(ST).dice.RES?rollTotal(ST,"RES"):null; if(r&&(ST.id.type==="Enemy"?r.total>p.total:r.total>=p.total)){ out+=" · "+s.n+" resisted (Resistance "+r.total+" vs "+p.total+")"; return; }
+    addStatus(s.n); { const st1=ST.status.find(x=>x.name===s.n); if(st1) st1.str=p.total|0; } out+=" · "+s.n+" inflicted (top 20%"+(r?"; Resistance "+r.total+" < "+p.total:"")+")"; }); return out; }
 function recvAdj(type,d,p){ if(!auto("recvMods")) return {d,txt:""}; if(regRule(ST,"directImmuneZeroPP")&&ST.cur.pp===0) return {d:0,txt:" (Godly: immune to Direct Damage at 0 PP)"};
   const s=C.stats, sp=type==="SPELL", r=(sp?s.SDR:s.PDR)|0, n=Math.max(0,((sp?s.SDN:s.PDN)|0)-(!sp&&p&&p.dnPierce|0)); if(!r&&!n) return {d,txt:""};   // p.dnPierce: a Modern weapon ignores 5
   const out=Math.max(0,d+r-n); return {d:out,txt:" ("+d+(r?" "+sgn(r)+" "+(sp?"Spell":"Physical")+" Damage Received":"")+(n?" −"+n+" "+(sp?"Spell":"Physical")+" Damage Negation":"")+")"}; }
@@ -2173,6 +2173,9 @@ function sendIncoming(info){
     if(info.imb&&info.imb.length){ P.imbue=info.imb.slice(); info.imb.forEach(n=>{ if(IMBUE[n].send) Object.assign(P,IMBUE[n].send); }); if(info.imb.includes("Glacialis: Pure")) P.iceRoll=R.iceRoll||"EVA"; { const sp=info.spell, md=R.spMode||"Normal"; let dp=sp?sp.dmg:fl(C.stats.BPD*C.pdFactor); P.dmgPotBase=dp; if(sp&&/Rapid/.test(md)) dp=fl(dp/4); if(sp&&/Power/.test(md)) dp*=3; P.dmgPot=dp; }
       if(info.imb.includes("Nympha: Corrupted")&&type==="VIO"){ P.total=P.dmgPotBase; P.label+=" (Nympha: Strength "+P.total+")"; } }
     fxHiddenDef(P,t,["ATT","GRA","LEW","VIO"].includes(type)&&!info.ts,type==="SPELL",OFFR.includes(type));
+    // a Physical Status Effect picked for this roll (never on an imbued one); a Broken Arm's attacks deal half damage
+    if(R.pstat&&!(info.imb&&info.imb.length)){ const ps=physOptions(type==="SPELL"?"SPELL":type).find(o=>o.n===R.pstat); if(ps){ P.pstat=ps.n; P.pstatG=ps.g?1:0; } }
+    if(type==="ATT"&&brokenPart(ST,R.part)){ P.dmg=fl((P.dmg|0)/2); P.label+=" (Broken Arm: half damage)"; }
     if(info.foc&&(type==="LEW"||type==="VIO")){ P.sensBonus=(P.sensBonus|0)+5*info.foc; }   // Focused Release's roll bonus also goes to the Sensitivity Roll
     if(R.trick&&regRule(ST,"trickShot")) P.under=1;
     if(R._free) P.freeRoll=1; P.pct=info.pct; if(info.anima) P.anima=1; if(info.dense) P.multiParts=computeFor(t).parts.map(x=>x.n); if(info.spell) P.tier=info.spell.tier; if(regRule(ST,"elemBreak")&&info.imb&&info.imb.length) P.elemBreak=1;
@@ -2234,6 +2237,7 @@ const ENC_ACT={
     { const A3=tabOf(p.fromId); if(A3&&A3!==ST&&["ATT","CUR","VIO"].includes(p.type)&&regRule(A3,"sadist")&&!(A3.ejac.refractory>0)) A3.prompts.push({id:uid(),title:"Sadist",text:"Your "+p.label+" landed: you may make one extra Lewd or Violate Roll for a Willing Ejaculation regardless of PP.",btns:[{label:"OK",fn:"none"}]}); }
     if(p.imbue) p.imbue.forEach(n=>{ const I=IMBUE[n]; if(I&&I.land){ const t=I.land(p,p.dmg|0); if(t) msg+=" · "+t; } });
     if(p.imbue&&p.top&&auto("elemStatus")) msg+=elemStatus(p);
+    if(p.pstat&&auto("elemStatus")) msg+=physStatusLand(p);
     log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); },
   incNegate(el){ const p=takeIncoming(el.dataset.id); if(!p) return; log("Negated "+p.from+"'s "+p.label+" ("+p.total+")",""); tellAttacker(p,"Negated"); commit(); },
   incDefend(el){ const L=ST.incoming||[]; const p=L.find(x=>x.id===el.dataset.id); if(!p) return; const k=el.dataset.k; const R=ST.roll;
@@ -2686,6 +2690,34 @@ function fxDuration(t,i){ if(t.sus) return `<span class="small">sustained by <b>
 function fxButtons(t,i){ return t.sus?`<button class="sm danger" data-a="fxCancel" data-by="${esc(t.sus.by)}" data-link="${esc(t.sus.link)}" title="Cancel the Spell for everyone it affects">Cancel</button>`:`<button class="sm danger" data-a="rmTemp" data-i="${i}">✕</button>`; }
 function sustainingHTML(){ const L=ST.cur.sustain||[]; const cds=Object.entries(ST.cur.fxCD||{}).filter(([,v])=>v>ST.cur.turn);
   if(!L.length&&!cds.length) return ""; return `<div class="small sustaining" style="margin-top:6px"><b>Sustaining:</b> ${L.map(s=>`<span class="chip">${esc(s.name)} · ${esc(s.tier)} · ${s.cost} Mana/turn · on ${esc(s.targets.map(id=>tabName(tabOf(id)||{id:{name:"?"}})).join(", "))} <button class="sm" data-a="fxCancel" data-by="${esc(TAB_ID(ST))}" data-link="${esc(s.link)}">Cancel</button></span>`).join(" ")||"nothing"}${cds.length?` <span class="tiny muted">· cooldown: ${cds.map(([n,v])=>esc(n)+" "+(v-ST.cur.turn)+"t").join(", ")}</span>`:""}</div>`; }
+
+// ---- Physical Status Effects (Base Mechanics p.81–83). Records offer them through the physStatus slot (list, roll key →
+// list of {n, g: guaranteed, src}); the attacker picks one in the roll setup (R.pstat). It lands on a top-20% roll (or
+// always when guaranteed), never on an imbued roll, only on the body part it fits, and the target may Struggle against the roll.
+const PHYS_ST=["Bleed","Concussed","Broken","Severed","Knock Down"];
+const physPartOk=(n,part)=>n==="Concussed"?part==="Head":n==="Broken"?/Arm|Leg/.test(part):n==="Severed"?/Tail|Tentacle|Tongue/.test(part):n==="Knock Down"?part==="Main Body":true;
+const PHYS_PART_TXT={Concussed:"the Head",Broken:"an Arm or Leg",Severed:"a Tail, Tentacle or Tongue","Knock Down":"the Main Body"};
+function physOptions(key){ if(!REG_N||!key) return []; const L=regReduce("physStatus",ST,[],key)||[]; const seen=new Map(); L.forEach(o=>{ const x=seen.get(o.n); if(!x||(o.g&&!x.g)) seen.set(o.n,o); }); return [...seen.values()]; }
+function physStatusUI(k){ const L=physOptions(ROLLS.includes(k)?k:"ATT"); if(!L.length) return ""; const R=ST.roll;
+  return `<div><label>Physical Status Effect</label>${sel("roll.pstat",[["","— none —"]].concat(L.map(o=>[o.n,o.n+(o.g?" (guaranteed)":"")+" · "+o.src])),R.pstat||"")}</div>`; }
+// the defender (ST) after accepting p
+function physStatusLand(p){ const n=p.pstat; if(!n||(!p.pstatG&&!p.top)) return ""; const part=p.part||"Main Body", tC=computeFor(ST);
+  if(!physPartOk(n,part)) return " · "+n+": needs "+PHYS_PART_TXT[n]+" as the target";
+  const im=immuneTo(ST,n)||(tC.cyber&&tC.cyber.parts.has(part)?"cybernetic part":"")||(fxFlag(ST,"noPhysStatus")?fxFlag(ST,"noPhysStatus").name:""); if(im) return " · "+n+": immune ("+im+")";
+  if(!tC.dice.disabled.has("STR")&&tC.dice.STR){ const r=rollTotal(ST,"STR"), won=ST.id.type==="Enemy"?r.total>p.total:r.total>=p.total; if(won) return " · "+n+" prevented (Struggle "+r.total+" vs "+p.total+")"; }
+  if(n==="Bleed"){ const b=ST.status.find(x=>x.name==="Bleed"&&x.part===part); if(b){ b.dmg=(b.dmg|0)+2; return " · Bleed on "+part+" worsens (+2: "+b.dmg+" next)"; } ST.status.push({name:"Bleed",turns:null,part,dmg:2}); statusHook(ST,"Bleed"); return " · Bleed on "+part+" (−2 HP at the end of their turn, doubling)"; }
+  if(n==="Severed"){ ST.hp[part]=0; if(!ST.status.some(x=>x.name==="Severed"&&x.part===part)){ ST.status.push({name:"Severed",turns:null,part}); statusHook(ST,"Severed"); } return " · "+part+" Severed (0 HP)"; }
+  if(n==="Broken"){ if(!ST.status.some(x=>x.name==="Broken"&&x.part===part)){ ST.status.push({name:"Broken",turns:null,part}); statusHook(ST,"Broken"); } return " · "+part+" Broken"+(/Arm/.test(part)?" (its attacks deal half damage)":" (+1 AP to Evade)"); }
+  const had=ST.status.some(x=>x.name===n); addStatus(n); return ST.status.some(x=>x.name===n)&&!had?" · "+n+" inflicted":""; }
+const brokenPart=(st,part)=>!!part&&st.status.some(x=>x.name==="Broken"&&x.part===part);
+// end of their turn: Bleed damage (2, doubling each turn)
+function bleedTick(st,notes){ const sC=computeFor(st); st.status.filter(x=>x.name==="Bleed").forEach(b=>{ const part=b.part&&sC.parts.some(q=>q.n===b.part)?b.part:"Main Body", d=b.dmg|0||2; st.hp[part]=Math.max(0,sC.hpOf(part)-d); notes.push("Bleed: "+part+" −"+d+" HP"); b.dmg=d*2; }); }
+// once per turn: end an Elemental Status Effect with Resistance against the roll that caused it, a Special one with Resistance or Struggle above 50
+const shakeKind=s=>{ const t=(STATUS[s.name]||{}).t||""; return /Elemental/.test(t)&&s.name!=="Mindbreak"&&s.str?"elem":t==="Special"?"special":""; };
+function shakePrompts(st){ st.prompts=st.prompts.filter(p=>!/^Shake off /.test(p.title)); st.status.forEach(s=>{ const k=shakeKind(s); if(!k) return;
+  st.prompts.push({id:uid(),title:"Shake off "+s.name,text:k==="elem"?"Resistance Roll of "+s.str+" or more ends it (once per turn).":"A Resistance or Struggle Roll above 50 ends it (once per turn).",btns:[{label:"Roll Resistance",fn:"statusShake",arg:{n:s.name,k:"RES"},cls:"alt"}].concat(k==="special"?[{label:"Roll Struggle",fn:"statusShake",arg:{n:s.name,k:"STR"}}]:[]).concat([{label:"Not now",fn:"none"}])}); }); }
+function statusShake(a){ const s=ST.status.find(x=>x.name===a.n); if(!s) return; if(s.tried===ST.cur.turn){ note("Already tried this turn."); return; } s.tried=ST.cur.turn; const k=shakeKind(s), r=rollTotal(ST,a.k||"RES");
+  const ok=k==="elem"?r.total>=s.str:r.total>50; if(ok){ ST.status=ST.status.filter(x=>x!==s); log(s.name+" ended",RNAME[a.k||"RES"]+" "+r.total+(k==="elem"?" ≥ "+s.str:" > 50")); } else log(s.name+" holds",RNAME[a.k||"RES"]+" "+r.total+(k==="elem"?" < "+s.str:" ≤ 50")); }
 
 const FX_ACT={
   fxCancel(el){ const by=tabOf(el.dataset.by); if(by) sustainCancel(by,el.dataset.link,"cancelled"); commit(); }
@@ -3568,6 +3600,7 @@ Object.assign(RX,{
 //   Casting        imbueMax     imbueMax            max Elementals           max Elementals per roll
 //                  imbueCap     activeImbues        max                      max for the roll set up now
 //                  imbueCombo   imbueComboOk        ok, list of Elementals   true when this record allows them in one roll
+//                  physStatus   physOptions (roller)  list, roll key ("SPELL" for Spells)  list + {n, g (guaranteed), src}: Physical Status Effects this roll can inflict
 //                  imbueCost    imbueCostOf         AP, Elemental            AP
 //                  castCost     castExtras          Mana, Spell type         Mana
 //                  castBlock    talismanBlock       tier                     text: can't cast (first wins)
@@ -3628,7 +3661,7 @@ const REG_BEFORE=new Set(["block","preRoll","sensPre","sync","clothHitBefore","e
 const REG_HOOKS=["mods","dice","caps","tierGate","tempMods","itemWeightX","noSacrifice","sync","block","preRoll","raw","damageX","afterRoll","rollAborted","apCost","manaCost","send","targeted","chain","targetPen","diceVs","diceAgainst","landed","struck","damaged","defended","missed","accepted","curseInflicted","effectIn","statusAdded","sensPre","sensPost","sensResult","ejac","semen","cum","clothHitBefore","clothHit","clothHitBy","itemEPD","peApplied","turnStart","battleStart","battleEnd","rest","moved","rollUI","rowUI","bcRowUI","immuneTest",
   "hurt","defeat","bound","lewdHit","sensSkip","sensMid","sensPenalty","ejacMana","semenGuard","restBlock","ppChange","pp100","moveBlock","curseLimit","cursePlaced","resistCurse","curseControls",
   "afterHit","animaHit","trueOut","trueImmune","trueParts","trueTaken","trueDealt","sensSkipPost","orgasm","ejacRow","ejacGift","cumInto","lactResist","releaseBlock","releaseBlockBy",
-  "resizeKeep","moveStop","companions","trapImmune","corrWatch","groupMods","actGate","targets","grantOut","grantIn","imbueMax","imbueCap","imbueCombo","imbueCost","castCost","castBlock","castPaid",
+  "resizeKeep","moveStop","companions","trapImmune","corrWatch","groupMods","actGate","targets","grantOut","grantIn","imbueMax","imbueCap","imbueCombo","physStatus","imbueCost","castCost","castBlock","castPaid",
   "coverMana","voiced","chargeCushion","chargeAttract","shadowFree","feedMilk","copyKeep","carryAP","techPart","trackerUI","rxButtons","moveCost",
   "extraWeight","barrierDice","senDice","animaPay","chargeSpell","clothRepaired","offensiveRoll","lactManaFree","defeatGuard","blessingDrop","rangeOK","rangeMod","elemTaken","epGain","barrierResult","defendResult"];
 const REG_SLOTS=new Set(REG_HOOKS.concat(["name","book","order","orders","note","commit","immune","aura","always","onSpecial","onSpecialUsed","onSpell","onSpellCast","onAbility","boostScale","rules","boostRules","boosts","boostKey","boostTier","prompts","trackers","actions","manualUI","rowStatus",
@@ -4096,7 +4129,16 @@ REG("Cybernetics",{
   }
 }
 });
+// Physical Status Effects from a body part used for the roll (Base Mechanics p.81–83 list the Characteristics)
+const usingPart=st=>st.roll.part||"";
+// Silk Hiding Steel: a guaranteed Bleed, Broken, Concussed or Severed with Physical Attacks
+REG("Silk Hiding Steel",{ order:30, physStatus(st,o,L,key){ if(key==="ATT") return L.concat(["Bleed","Broken","Concussed","Severed"].map(n=>({n,g:1,src:"Silk Hiding Steel"}))); } });
+// Surgical Precision: Combat Spells can inflict any Physical Status Effect while its condition (Spell Damage halved) is on
+REG("Surgical Precision",{ order:30, physStatus(st,o,L,key){ const l=condLabel(o,"Inflicting"); if(key==="SPELL"&&l&&(o.c||{})[l]) return L.concat(PHYS_ST.map(n=>({n,src:"Surgical Precision"}))); } });
 REG("Dangerous Claws",{
+  order:30,
+  physStatus(st,o,L,key){ if(key!=="ATT"&&key!=="GRA") return; const lab=((tierOf(BYKEY[o.key],o,1)||[""])[0])||"", p=usingPart(st);
+    const ok=(/Arm/.test(p)&&!/^Feet/.test(lab))||(/Leg/.test(p)&&/^(Feet|Both)/.test(lab)); if(ok) return L.concat([{n:"Bleed",src:"Dangerous Claws"},{n:"Severed",src:"Dangerous Claws"}]); },
   boostRules: {clawDouble:1}
 });
 REG("Detachable",{
@@ -4362,6 +4404,8 @@ REG("Hold It In",{
   rules: {longEjacDelay:1}
 });
 REG("Horny",{
+  order:30,
+  physStatus(st,o,L,key){ if(key!=="ATT"||!/Horn/.test(usingPart(st))) return; const t=o.tier|0; if(t===0) return L.concat([{n:"Bleed",src:"Horny: Straight"}]); if(t===1) return L.concat([{n:"Knock Down",src:"Horny: Curved"},{n:"Concussed",src:"Horny: Curved"}]); },
   boostRules: {hornDouble:1},
   apOnly: {label:"Horns",re:/^Horns$/,lost:apPartLost}
 });
@@ -4520,6 +4564,8 @@ REG("Multi-Breasted",{ order:5,
     return [["MR",b*2*(o.v|0)*(hasName(st,"Supercharged: Nipples")?3:1),"Multi-Breasted (Main Nipples)"]]; }
 });
 REG("Multi-Legged",{
+  order:30,
+  physStatus(st,o,L,key){ if(key==="ATT"&&/Leg/.test(usingPart(st))&&hasName(st,"Armless")) return L.concat([{n:"Knock Down",src:"Multi-Legged"}]); },
   rules: {multiLegged:1}
 });
 REG("Off With Their Head",{
@@ -4699,6 +4745,8 @@ REG("Serpentine Creature",{
   boostRules: {motoTierDown:1}
 });
 REG("Sharp Fangs",{
+  order:30,
+  physStatus(st,o,L,key){ if((key==="ATT"||key==="GRA")&&/Head|Mouth/.test(usingPart(st))) return L.concat([{n:"Bleed",src:"Sharp Fangs"}]); },
   boostRules: {fangHold:1},
   rules: {fangs:1},
   apOnly: {label:"Mouth",re:/^Head$/,lost:(st,P,h)=>P.length&&h("Head")<=0?"Head at 0 HP":""}
@@ -8192,7 +8240,12 @@ REG("Something of Note",{
 // when it is the Attack's weapon, or for "Unarmed / all EPD" (every equipped weapon adds its EPD then).
 const wpnOn=(st,o,key)=>key==="ATT"&&!st.roll.type.startsWith("SPELL:")&&(!st.roll.weapon||st.roll.weapon===o.id);
 const wpnEra=o=>["Antiquated","Modern","Energy"][(o.tier2|0)%3], wpnRanged=o=>(o.tier2|0)>=3;
+// a Weapon's chosen Physical Status Effect (Knock Down needs a Two-Handed one); proficient: any; skill issue: none
+const wpnTwoHanded=o=>/^Two-Handed/.test(((tierOf(BYKEY[o.key],o,1)||[""])[0])||"");
 REG("Weapon User",{ order:30,
+  itemUI: (st,o,i)=>`<label class="inline">Status Effect ${sel(`items.${i}.pstat`,[["","— none —"]].concat(PHYS_ST.filter(n=>n!=="Knock Down"||wpnTwoHanded(o)).map(n=>[n,n])),o.pstat||"",'style="width:auto"')}</label>`,
+  physStatus(st,o,L,key){ if(!o.eq||!wpnOn(st,o,key)||(st.roll.weapon&&st.roll.weapon!==o.id)) return; const pf=ipState(st); if(pf.bad.has("Weapon User")) return;
+    const ok=n=>n!=="Knock Down"||wpnTwoHanded(o); const L2=(pf.pro.has("Weapon User")?PHYS_ST:(o.pstat?[o.pstat]:[])).filter(ok); return L.concat(L2.map(n=>({n,src:itemName(o)}))); },
   // equipped, it is a weapon for Attacks (EPD, the Weapon picker, Disposable Weapon); Scavenge's Dubious Weapon is one
   item: {weapon:1,found:"weapon"},
   rangeOK(st,o,key){ return wpnOn(st,o,key)&&wpnRanged(o); },
@@ -8699,6 +8752,8 @@ REG("Magnetic Rise",{ order:5, item:{empProof:1}, immuneTest(st,o,n,b,e){ return
 const VISOR=["Off","Scanner","Aim Assist","Thermal","X-Ray"];
 REG("Augmented Reality Visor",{
   order:5,
+  // X-Ray: can inflict Broken and Concussed
+  physStatus(st,o,L,key){ if(key==="ATT"&&o.mode2==="X-Ray") return L.concat([{n:"Broken",src:"X-Ray"},{n:"Concussed",src:"X-Ray"}]); },
   itemUI: (st,o,i)=>`<span class="muted">Mode: ${esc(o.mode2||"Off")}</span><label class="inline">switch to ${sel(`items.${i}.next`,VISOR,o.next||"Aim Assist",'style="width:auto"')}</label>`,
   use: {cost:{AP:1},run(st,o){ o.mode2=o.next||"Aim Assist"; return "Visor: "+o.mode2; }},
   raw(st,o,r,dice,type){ if(o.mode2!=="Aim Assist"||!OFFR.includes(type)) return; const T=rollTargets()[0]; if(!T||T===st) return; const r2=rnd(dice), far=rangeBetween(st,T)!=="Near", v=far?Math.max(r,r2):Math.min(r,r2); return [v,"Aim Assist: "+r+" / "+r2+", the "+(far?"higher":"lower")+" counts"]; },
@@ -9599,6 +9654,7 @@ function climax(){ const before=ST.cur.pp; ST.cur.pp=Math.max(0,ST.cur.pp-800); 
 const refractoryTurns=st=>regRule(st,"noEjacDelay")?0:1+regOwned(st).filter(([,,R])=>R.rules&&R.rules.refractoryPlus).length;
 const PROMPT_FN={
   noop(){},
+  statusShake(a){ statusShake(a); },
   sensAgain(){ doSensRoll(0,"Orgasm follow-up"); },
   sensThree(){ for(let i=0;i<3;i++){ compute_(); doSensRoll(-10,"Multiple Orgasms "+(i+1)+"/3"); } },
   squirt(){ const r=rnd(50); if(auto("sensMana")) ST.cur.mm=Math.max(0,ST.cur.mm-r); log("Squirting Orgasm","d50 = "+r+" extra Mana lost"+(auto("sensMana")?" (applied)":"")); },
@@ -9639,7 +9695,7 @@ function endTurn(){
   ST.items.forEach(o=>{ if(o.hidden==="cleavage"&&isExposed(ST,"Chest")){ delete o.hidden; o.dropped=true; o.eq=false; itemEvent(ST,o,"dropped"); notes.push(itemName(o)+" falls out of her cleavage"); } });
   if(auto("turnOther")&&ST.ejac.refractory>0) ST.ejac.refractory--;
   if(auto("turnOther")&&ST.preg.stage&&ST.preg.stage!=="B"){ ST.preg.turn++; const per=ST.preg.mode==="Slow"?20:2; const ns=Math.min(5,1+fl(ST.preg.turn/per)); if(ns!==ST.preg.stage){ ST.preg.stage=ns; notes.push("Pregnancy stage "+ns); } const lim=ST.preg.mode==="Slow"?100:10; if(ST.preg.turn>=lim) prompt_("Birthing","The pregnancy has reached its turn limit. Give birth now (or delay until after battle)?",[{label:"Give birth",fn:"birth",cls:"primary"}]); }
-  const bleed=ST.status.filter(x=>x.name==="Bleed"); if(bleed.length) notes.push("Bleed: apply its damage to the bleeding part (doubles each turn)");
+  if(auto("turnOther")) bleedTick(ST,notes); shakePrompts(ST);
   if(ST.status.some(x=>x.name==="Mindbreak")) prompt_("Mindbreak","Make a Resistance Roll at the start of the turn (≥80 from the status, ≥50 from a Sensitivity result; −10 per failure).",[{label:"Roll Resistance",fn:"mindbreakRoll",cls:"alt"}]);
   log("End of turn → Turn "+ST.cur.turn,notes.join(" · "));
 }

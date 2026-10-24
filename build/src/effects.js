@@ -127,6 +127,34 @@ function fxButtons(t,i){ return t.sus?`<button class="sm danger" data-a="fxCance
 function sustainingHTML(){ const L=ST.cur.sustain||[]; const cds=Object.entries(ST.cur.fxCD||{}).filter(([,v])=>v>ST.cur.turn);
   if(!L.length&&!cds.length) return ""; return `<div class="small sustaining" style="margin-top:6px"><b>Sustaining:</b> ${L.map(s=>`<span class="chip">${esc(s.name)} · ${esc(s.tier)} · ${s.cost} Mana/turn · on ${esc(s.targets.map(id=>tabName(tabOf(id)||{id:{name:"?"}})).join(", "))} <button class="sm" data-a="fxCancel" data-by="${esc(TAB_ID(ST))}" data-link="${esc(s.link)}">Cancel</button></span>`).join(" ")||"nothing"}${cds.length?` <span class="tiny muted">· cooldown: ${cds.map(([n,v])=>esc(n)+" "+(v-ST.cur.turn)+"t").join(", ")}</span>`:""}</div>`; }
 
+// ---- Physical Status Effects (Base Mechanics p.81–83). Records offer them through the physStatus slot (list, roll key →
+// list of {n, g: guaranteed, src}); the attacker picks one in the roll setup (R.pstat). It lands on a top-20% roll (or
+// always when guaranteed), never on an imbued roll, only on the body part it fits, and the target may Struggle against the roll.
+const PHYS_ST=["Bleed","Concussed","Broken","Severed","Knock Down"];
+const physPartOk=(n,part)=>n==="Concussed"?part==="Head":n==="Broken"?/Arm|Leg/.test(part):n==="Severed"?/Tail|Tentacle|Tongue/.test(part):n==="Knock Down"?part==="Main Body":true;
+const PHYS_PART_TXT={Concussed:"the Head",Broken:"an Arm or Leg",Severed:"a Tail, Tentacle or Tongue","Knock Down":"the Main Body"};
+function physOptions(key){ if(!REG_N||!key) return []; const L=regReduce("physStatus",ST,[],key)||[]; const seen=new Map(); L.forEach(o=>{ const x=seen.get(o.n); if(!x||(o.g&&!x.g)) seen.set(o.n,o); }); return [...seen.values()]; }
+function physStatusUI(k){ const L=physOptions(ROLLS.includes(k)?k:"ATT"); if(!L.length) return ""; const R=ST.roll;
+  return `<div><label>Physical Status Effect</label>${sel("roll.pstat",[["","— none —"]].concat(L.map(o=>[o.n,o.n+(o.g?" (guaranteed)":"")+" · "+o.src])),R.pstat||"")}</div>`; }
+// the defender (ST) after accepting p
+function physStatusLand(p){ const n=p.pstat; if(!n||(!p.pstatG&&!p.top)) return ""; const part=p.part||"Main Body", tC=computeFor(ST);
+  if(!physPartOk(n,part)) return " · "+n+": needs "+PHYS_PART_TXT[n]+" as the target";
+  const im=immuneTo(ST,n)||(tC.cyber&&tC.cyber.parts.has(part)?"cybernetic part":"")||(fxFlag(ST,"noPhysStatus")?fxFlag(ST,"noPhysStatus").name:""); if(im) return " · "+n+": immune ("+im+")";
+  if(!tC.dice.disabled.has("STR")&&tC.dice.STR){ const r=rollTotal(ST,"STR"), won=ST.id.type==="Enemy"?r.total>p.total:r.total>=p.total; if(won) return " · "+n+" prevented (Struggle "+r.total+" vs "+p.total+")"; }
+  if(n==="Bleed"){ const b=ST.status.find(x=>x.name==="Bleed"&&x.part===part); if(b){ b.dmg=(b.dmg|0)+2; return " · Bleed on "+part+" worsens (+2: "+b.dmg+" next)"; } ST.status.push({name:"Bleed",turns:null,part,dmg:2}); statusHook(ST,"Bleed"); return " · Bleed on "+part+" (−2 HP at the end of their turn, doubling)"; }
+  if(n==="Severed"){ ST.hp[part]=0; if(!ST.status.some(x=>x.name==="Severed"&&x.part===part)){ ST.status.push({name:"Severed",turns:null,part}); statusHook(ST,"Severed"); } return " · "+part+" Severed (0 HP)"; }
+  if(n==="Broken"){ if(!ST.status.some(x=>x.name==="Broken"&&x.part===part)){ ST.status.push({name:"Broken",turns:null,part}); statusHook(ST,"Broken"); } return " · "+part+" Broken"+(/Arm/.test(part)?" (its attacks deal half damage)":" (+1 AP to Evade)"); }
+  const had=ST.status.some(x=>x.name===n); addStatus(n); return ST.status.some(x=>x.name===n)&&!had?" · "+n+" inflicted":""; }
+const brokenPart=(st,part)=>!!part&&st.status.some(x=>x.name==="Broken"&&x.part===part);
+// end of their turn: Bleed damage (2, doubling each turn)
+function bleedTick(st,notes){ const sC=computeFor(st); st.status.filter(x=>x.name==="Bleed").forEach(b=>{ const part=b.part&&sC.parts.some(q=>q.n===b.part)?b.part:"Main Body", d=b.dmg|0||2; st.hp[part]=Math.max(0,sC.hpOf(part)-d); notes.push("Bleed: "+part+" −"+d+" HP"); b.dmg=d*2; }); }
+// once per turn: end an Elemental Status Effect with Resistance against the roll that caused it, a Special one with Resistance or Struggle above 50
+const shakeKind=s=>{ const t=(STATUS[s.name]||{}).t||""; return /Elemental/.test(t)&&s.name!=="Mindbreak"&&s.str?"elem":t==="Special"?"special":""; };
+function shakePrompts(st){ st.prompts=st.prompts.filter(p=>!/^Shake off /.test(p.title)); st.status.forEach(s=>{ const k=shakeKind(s); if(!k) return;
+  st.prompts.push({id:uid(),title:"Shake off "+s.name,text:k==="elem"?"Resistance Roll of "+s.str+" or more ends it (once per turn).":"A Resistance or Struggle Roll above 50 ends it (once per turn).",btns:[{label:"Roll Resistance",fn:"statusShake",arg:{n:s.name,k:"RES"},cls:"alt"}].concat(k==="special"?[{label:"Roll Struggle",fn:"statusShake",arg:{n:s.name,k:"STR"}}]:[]).concat([{label:"Not now",fn:"none"}])}); }); }
+function statusShake(a){ const s=ST.status.find(x=>x.name===a.n); if(!s) return; if(s.tried===ST.cur.turn){ note("Already tried this turn."); return; } s.tried=ST.cur.turn; const k=shakeKind(s), r=rollTotal(ST,a.k||"RES");
+  const ok=k==="elem"?r.total>=s.str:r.total>50; if(ok){ ST.status=ST.status.filter(x=>x!==s); log(s.name+" ended",RNAME[a.k||"RES"]+" "+r.total+(k==="elem"?" ≥ "+s.str:" > 50")); } else log(s.name+" holds",RNAME[a.k||"RES"]+" "+r.total+(k==="elem"?" < "+s.str:" ≤ 50")); }
+
 const FX_ACT={
   fxCancel(el){ const by=tabOf(el.dataset.by); if(by) sustainCancel(by,el.dataset.link,"cancelled"); commit(); }
 };

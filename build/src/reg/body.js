@@ -246,7 +246,16 @@ REG("Cybernetics",{
   }
 }
 });
+// Physical Status Effects from a body part used for the roll (Base Mechanics p.81–83 list the Characteristics)
+const usingPart=st=>st.roll.part||"";
+// Silk Hiding Steel: a guaranteed Bleed, Broken, Concussed or Severed with Physical Attacks
+REG("Silk Hiding Steel",{ order:30, physStatus(st,o,L,key){ if(key==="ATT") return L.concat(["Bleed","Broken","Concussed","Severed"].map(n=>({n,g:1,src:"Silk Hiding Steel"}))); } });
+// Surgical Precision: Combat Spells can inflict any Physical Status Effect while its condition (Spell Damage halved) is on
+REG("Surgical Precision",{ order:30, physStatus(st,o,L,key){ const l=condLabel(o,"Inflicting"); if(key==="SPELL"&&l&&(o.c||{})[l]) return L.concat(PHYS_ST.map(n=>({n,src:"Surgical Precision"}))); } });
 REG("Dangerous Claws",{
+  order:30,
+  physStatus(st,o,L,key){ if(key!=="ATT"&&key!=="GRA") return; const lab=((tierOf(BYKEY[o.key],o,1)||[""])[0])||"", p=usingPart(st);
+    const ok=(/Arm/.test(p)&&!/^Feet/.test(lab))||(/Leg/.test(p)&&/^(Feet|Both)/.test(lab)); if(ok) return L.concat([{n:"Bleed",src:"Dangerous Claws"},{n:"Severed",src:"Dangerous Claws"}]); },
   boostRules: {clawDouble:1}
 });
 REG("Detachable",{
@@ -512,6 +521,8 @@ REG("Hold It In",{
   rules: {longEjacDelay:1}
 });
 REG("Horny",{
+  order:30,
+  physStatus(st,o,L,key){ if(key!=="ATT"||!/Horn/.test(usingPart(st))) return; const t=o.tier|0; if(t===0) return L.concat([{n:"Bleed",src:"Horny: Straight"}]); if(t===1) return L.concat([{n:"Knock Down",src:"Horny: Curved"},{n:"Concussed",src:"Horny: Curved"}]); },
   boostRules: {hornDouble:1},
   apOnly: {label:"Horns",re:/^Horns$/,lost:apPartLost}
 });
@@ -670,6 +681,8 @@ REG("Multi-Breasted",{ order:5,
     return [["MR",b*2*(o.v|0)*(hasName(st,"Supercharged: Nipples")?3:1),"Multi-Breasted (Main Nipples)"]]; }
 });
 REG("Multi-Legged",{
+  order:30,
+  physStatus(st,o,L,key){ if(key==="ATT"&&/Leg/.test(usingPart(st))&&hasName(st,"Armless")) return L.concat([{n:"Knock Down",src:"Multi-Legged"}]); },
   rules: {multiLegged:1}
 });
 REG("Off With Their Head",{
@@ -849,6 +862,8 @@ REG("Serpentine Creature",{
   boostRules: {motoTierDown:1}
 });
 REG("Sharp Fangs",{
+  order:30,
+  physStatus(st,o,L,key){ if((key==="ATT"||key==="GRA")&&/Head|Mouth/.test(usingPart(st))) return L.concat([{n:"Bleed",src:"Sharp Fangs"}]); },
   boostRules: {fangHold:1},
   rules: {fangs:1},
   apOnly: {label:"Mouth",re:/^Head$/,lost:(st,P,h)=>P.length&&h("Head")<=0?"Head at 0 HP":""}

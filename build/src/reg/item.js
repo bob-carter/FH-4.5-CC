@@ -36,7 +36,12 @@ REG("Something of Note",{
 // when it is the Attack's weapon, or for "Unarmed / all EPD" (every equipped weapon adds its EPD then).
 const wpnOn=(st,o,key)=>key==="ATT"&&!st.roll.type.startsWith("SPELL:")&&(!st.roll.weapon||st.roll.weapon===o.id);
 const wpnEra=o=>["Antiquated","Modern","Energy"][(o.tier2|0)%3], wpnRanged=o=>(o.tier2|0)>=3;
+// a Weapon's chosen Physical Status Effect (Knock Down needs a Two-Handed one); proficient: any; skill issue: none
+const wpnTwoHanded=o=>/^Two-Handed/.test(((tierOf(BYKEY[o.key],o,1)||[""])[0])||"");
 REG("Weapon User",{ order:30,
+  itemUI: (st,o,i)=>`<label class="inline">Status Effect ${sel(`items.${i}.pstat`,[["","— none —"]].concat(PHYS_ST.filter(n=>n!=="Knock Down"||wpnTwoHanded(o)).map(n=>[n,n])),o.pstat||"",'style="width:auto"')}</label>`,
+  physStatus(st,o,L,key){ if(!o.eq||!wpnOn(st,o,key)||(st.roll.weapon&&st.roll.weapon!==o.id)) return; const pf=ipState(st); if(pf.bad.has("Weapon User")) return;
+    const ok=n=>n!=="Knock Down"||wpnTwoHanded(o); const L2=(pf.pro.has("Weapon User")?PHYS_ST:(o.pstat?[o.pstat]:[])).filter(ok); return L.concat(L2.map(n=>({n,src:itemName(o)}))); },
   // equipped, it is a weapon for Attacks (EPD, the Weapon picker, Disposable Weapon); Scavenge's Dubious Weapon is one
   item: {weapon:1,found:"weapon"},
   rangeOK(st,o,key){ return wpnOn(st,o,key)&&wpnRanged(o); },
@@ -543,6 +548,8 @@ REG("Magnetic Rise",{ order:5, item:{empProof:1}, immuneTest(st,o,n,b,e){ return
 const VISOR=["Off","Scanner","Aim Assist","Thermal","X-Ray"];
 REG("Augmented Reality Visor",{
   order:5,
+  // X-Ray: can inflict Broken and Concussed
+  physStatus(st,o,L,key){ if(key==="ATT"&&o.mode2==="X-Ray") return L.concat([{n:"Broken",src:"X-Ray"},{n:"Concussed",src:"X-Ray"}]); },
   itemUI: (st,o,i)=>`<span class="muted">Mode: ${esc(o.mode2||"Off")}</span><label class="inline">switch to ${sel(`items.${i}.next`,VISOR,o.next||"Aim Assist",'style="width:auto"')}</label>`,
   use: {cost:{AP:1},run(st,o){ o.mode2=o.next||"Aim Assist"; return "Visor: "+o.mode2; }},
   raw(st,o,r,dice,type){ if(o.mode2!=="Aim Assist"||!OFFR.includes(type)) return; const T=rollTargets()[0]; if(!T||T===st) return; const r2=rnd(dice), far=rangeBetween(st,T)!=="Near", v=far?Math.max(r,r2):Math.min(r,r2); return [v,"Aim Assist: "+r+" / "+r2+", the "+(far?"higher":"lower")+" counts"]; },

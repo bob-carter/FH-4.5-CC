@@ -293,6 +293,7 @@ function climax(){ const before=ST.cur.pp; ST.cur.pp=Math.max(0,ST.cur.pp-800); 
 const refractoryTurns=st=>regRule(st,"noEjacDelay")?0:1+regOwned(st).filter(([,,R])=>R.rules&&R.rules.refractoryPlus).length;
 const PROMPT_FN={
   noop(){},
+  statusShake(a){ statusShake(a); },
   sensAgain(){ doSensRoll(0,"Orgasm follow-up"); },
   sensThree(){ for(let i=0;i<3;i++){ compute_(); doSensRoll(-10,"Multiple Orgasms "+(i+1)+"/3"); } },
   squirt(){ const r=rnd(50); if(auto("sensMana")) ST.cur.mm=Math.max(0,ST.cur.mm-r); log("Squirting Orgasm","d50 = "+r+" extra Mana lost"+(auto("sensMana")?" (applied)":"")); },
@@ -333,7 +334,7 @@ function endTurn(){
   ST.items.forEach(o=>{ if(o.hidden==="cleavage"&&isExposed(ST,"Chest")){ delete o.hidden; o.dropped=true; o.eq=false; itemEvent(ST,o,"dropped"); notes.push(itemName(o)+" falls out of her cleavage"); } });
   if(auto("turnOther")&&ST.ejac.refractory>0) ST.ejac.refractory--;
   if(auto("turnOther")&&ST.preg.stage&&ST.preg.stage!=="B"){ ST.preg.turn++; const per=ST.preg.mode==="Slow"?20:2; const ns=Math.min(5,1+fl(ST.preg.turn/per)); if(ns!==ST.preg.stage){ ST.preg.stage=ns; notes.push("Pregnancy stage "+ns); } const lim=ST.preg.mode==="Slow"?100:10; if(ST.preg.turn>=lim) prompt_("Birthing","The pregnancy has reached its turn limit. Give birth now (or delay until after battle)?",[{label:"Give birth",fn:"birth",cls:"primary"}]); }
-  const bleed=ST.status.filter(x=>x.name==="Bleed"); if(bleed.length) notes.push("Bleed: apply its damage to the bleeding part (doubles each turn)");
+  if(auto("turnOther")) bleedTick(ST,notes); shakePrompts(ST);
   if(ST.status.some(x=>x.name==="Mindbreak")) prompt_("Mindbreak","Make a Resistance Roll at the start of the turn (≥80 from the status, ≥50 from a Sensitivity result; −10 per failure).",[{label:"Roll Resistance",fn:"mindbreakRoll",cls:"alt"}]);
   log("End of turn → Turn "+ST.cur.turn,notes.join(" · "));
 }

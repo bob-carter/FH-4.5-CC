@@ -119,8 +119,8 @@ function elemStatus(p){ const sx=["LEW","VIO"].includes(p.type), head=sx?p.zone=
   (p.imbue||[]).forEach(n=>{ const s=IMBUE[n]&&IMBUE[n].status; if(!s||ST.status.some(x=>x.name===s.n)) return;
     if(!(s.at==="any"||s.at==="Head"&&(head||s.wet&&wet&&body)||s.at==="Main Body"&&body||s.at==="Mouth"&&(sx?p.zone==="O":p.part==="Head"))) return;
     const im=immuneTo(ST,s.n); if(im){ out+=" · "+s.n+": immune ("+im+")"; return; }
-    const r=!computeFor(ST).dice.disabled.has("RES")&&computeFor(ST).dice.RES?rollTotal(ST,"RES"):null; if(r&&r.total>=p.total){ out+=" · "+s.n+" resisted (Resistance "+r.total+" vs "+p.total+")"; return; }
-    addStatus(s.n); out+=" · "+s.n+" inflicted (top 20%"+(r?"; Resistance "+r.total+" < "+p.total:"")+")"; }); return out; }
+    const r=!computeFor(ST).dice.disabled.has("RES")&&computeFor(ST).dice.RES?rollTotal(ST,"RES"):null; if(r&&(ST.id.type==="Enemy"?r.total>p.total:r.total>=p.total)){ out+=" · "+s.n+" resisted (Resistance "+r.total+" vs "+p.total+")"; return; }
+    addStatus(s.n); { const st1=ST.status.find(x=>x.name===s.n); if(st1) st1.str=p.total|0; } out+=" · "+s.n+" inflicted (top 20%"+(r?"; Resistance "+r.total+" < "+p.total:"")+")"; }); return out; }
 function recvAdj(type,d,p){ if(!auto("recvMods")) return {d,txt:""}; if(regRule(ST,"directImmuneZeroPP")&&ST.cur.pp===0) return {d:0,txt:" (Godly: immune to Direct Damage at 0 PP)"};
   const s=C.stats, sp=type==="SPELL", r=(sp?s.SDR:s.PDR)|0, n=Math.max(0,((sp?s.SDN:s.PDN)|0)-(!sp&&p&&p.dnPierce|0)); if(!r&&!n) return {d,txt:""};   // p.dnPierce: a Modern weapon ignores 5
   const out=Math.max(0,d+r-n); return {d:out,txt:" ("+d+(r?" "+sgn(r)+" "+(sp?"Spell":"Physical")+" Damage Received":"")+(n?" −"+n+" "+(sp?"Spell":"Physical")+" Damage Negation":"")+")"}; }
@@ -134,6 +134,9 @@ function sendIncoming(info){
     if(info.imb&&info.imb.length){ P.imbue=info.imb.slice(); info.imb.forEach(n=>{ if(IMBUE[n].send) Object.assign(P,IMBUE[n].send); }); if(info.imb.includes("Glacialis: Pure")) P.iceRoll=R.iceRoll||"EVA"; { const sp=info.spell, md=R.spMode||"Normal"; let dp=sp?sp.dmg:fl(C.stats.BPD*C.pdFactor); P.dmgPotBase=dp; if(sp&&/Rapid/.test(md)) dp=fl(dp/4); if(sp&&/Power/.test(md)) dp*=3; P.dmgPot=dp; }
       if(info.imb.includes("Nympha: Corrupted")&&type==="VIO"){ P.total=P.dmgPotBase; P.label+=" (Nympha: Strength "+P.total+")"; } }
     fxHiddenDef(P,t,["ATT","GRA","LEW","VIO"].includes(type)&&!info.ts,type==="SPELL",OFFR.includes(type));
+    // a Physical Status Effect picked for this roll (never on an imbued one); a Broken Arm's attacks deal half damage
+    if(R.pstat&&!(info.imb&&info.imb.length)){ const ps=physOptions(type==="SPELL"?"SPELL":type).find(o=>o.n===R.pstat); if(ps){ P.pstat=ps.n; P.pstatG=ps.g?1:0; } }
+    if(type==="ATT"&&brokenPart(ST,R.part)){ P.dmg=fl((P.dmg|0)/2); P.label+=" (Broken Arm: half damage)"; }
     if(info.foc&&(type==="LEW"||type==="VIO")){ P.sensBonus=(P.sensBonus|0)+5*info.foc; }   // Focused Release's roll bonus also goes to the Sensitivity Roll
     if(R.trick&&regRule(ST,"trickShot")) P.under=1;
     if(R._free) P.freeRoll=1; P.pct=info.pct; if(info.anima) P.anima=1; if(info.dense) P.multiParts=computeFor(t).parts.map(x=>x.n); if(info.spell) P.tier=info.spell.tier; if(regRule(ST,"elemBreak")&&info.imb&&info.imb.length) P.elemBreak=1;
@@ -195,6 +198,7 @@ const ENC_ACT={
     { const A3=tabOf(p.fromId); if(A3&&A3!==ST&&["ATT","CUR","VIO"].includes(p.type)&&regRule(A3,"sadist")&&!(A3.ejac.refractory>0)) A3.prompts.push({id:uid(),title:"Sadist",text:"Your "+p.label+" landed: you may make one extra Lewd or Violate Roll for a Willing Ejaculation regardless of PP.",btns:[{label:"OK",fn:"none"}]}); }
     if(p.imbue) p.imbue.forEach(n=>{ const I=IMBUE[n]; if(I&&I.land){ const t=I.land(p,p.dmg|0); if(t) msg+=" · "+t; } });
     if(p.imbue&&p.top&&auto("elemStatus")) msg+=elemStatus(p);
+    if(p.pstat&&auto("elemStatus")) msg+=physStatusLand(p);
     log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); },
   incNegate(el){ const p=takeIncoming(el.dataset.id); if(!p) return; log("Negated "+p.from+"'s "+p.label+" ("+p.total+")",""); tellAttacker(p,"Negated"); commit(); },
   incDefend(el){ const L=ST.incoming||[]; const p=L.find(x=>x.id===el.dataset.id); if(!p) return; const k=el.dataset.k; const R=ST.roll;
