@@ -77,7 +77,7 @@ function abilEntries(){ const seen=new Set(), out=[];
     const m=e.meta||""; const known=!!ABIL[e.n]; const generic=/\bActive\b/.test(m)&&!/\bSpell\b|Roll\b/.test(m)&&!SR[e.n]&&(e.b==="Physical"||e.b==="Magic"||e.b==="BCTrait"||e.b==="Body"||e.b==="Soul");
     if(known||generic){ seen.add(e.n); out.push([e,known?ABIL[e.n]:null,o]); } }
   return out; }
-function abilCost(e,A){ const c=Object.assign({},A&&A.cost||{}); const m=e.meta||""; if(!A||!A.cost){ const ap=m.match(/(?:Cost: |AP Cost: )(\d+) AP/i); if(ap) c.AP=+ap[1]; } return c; }
+function abilCost(e,A){ const c=Object.assign({},A&&(typeof A.cost==="function"?A.cost():A.cost)||{}); const m=e.meta||""; if(!A||!A.cost){ const ap=m.match(/(?:Cost: |AP Cost: )(\d+) AP/i); if(ap) c.AP=+ap[1]; } return c; }
 const abilOnce=(e,A)=>A&&A.once||(/Once Per Battle/i.test(e.meta||"")?"battle":/Once Per Turn/i.test(e.meta||"")?"turn":"");
 function abilUsed(e,A){ const u=(ST.cur.abilUsed||{})[e.n], o=abilOnce(e,A); return !!u&&(o==="battle"||(o==="turn"&&u===ST.cur.turn)); }
 // hover tip (the sheet's data-tip; title tooltips aren't used): the rule text, then what Use does on the sheet.
