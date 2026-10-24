@@ -68,7 +68,10 @@ REG("Brown Bagger",{
   ability: {ok:()=>inBattle()?"Only during a Long Rest":"",ui:()=>pickTab([ST].concat(allies()),"who")+numIn("how many",1),use:i=>{ const t=tabOf(i.t)||ST; trkAdd(t,"food",Math.max(1,+i.n||1)); return tabName(t)+" +"+(+i.n||1)+" Consumables"+(hasName(ST,"Gourmet Chef")?" (two effects each)":""); }}
 });
 REG("Carry!",{
-  ability: {cost:{AP:1},ui:()=>pickTab(nearOf(ST).filter(t=>isAlly(t,ST)),"Near ally"),use:i=>{ const t=tabOf(i.t); if(!t) return false; const o=fxNamed(t,"Carried"); if(o){ removeEffect(t,o.id); return tabName(t)+" set down"; } const n=TABS.filter(x=>{ const c=fxNamed(x,"Carried"); return c&&c.flags.carriedBy===TAB_ID(ST); }).length; const lim=1+(hasName(ST,"Multi-Legged")?1:0)+(hasName(ST,"Giant")?2:0); if(n>=lim){ note("Carry limit reached ("+lim+")."); return false; }
+  ability: {cost:{AP:1},ui:()=>pickTab(nearOf(ST).filter(t=>isAlly(t,ST)),"Near ally"),use:i=>{ const t=tabOf(i.t); if(!t) return false; const o=fxNamed(t,"Carried"); if(o){ removeEffect(t,o.id); return tabName(t)+" set down"; } const n=TABS.filter(x=>{ const c=fxNamed(x,"Carried"); return c&&c.flags.carriedBy===TAB_ID(ST); }).length; const sm=x=>hasName(x,"Super Mini")||!!fxFlag(x,"miniMax"), sg=x=>hasName(x,"Super Giant")||!!fxFlag(x,"bigMax");
+    if(sm(ST)&&!sm(t)){ note("A Super Mini can only carry Super Mini allies."); return false; } if(sg(t)&&!sg(ST)){ note("Only another Super Giant can carry a Super Giant."); return false; }
+    // carry limit: 1, Super Giant +5 (1 if the ally is a Super Giant), Multi-Legged +1 (+2 with Giant); Super Mini allies don't count unless they carry
+    const lim=sg(ST)&&sg(t)?1:1+(sg(ST)?5:0)+(hasName(ST,"Multi-Legged")?(hasName(ST,"Giant")?2:1):0); if(!(sm(t)&&!sm(ST))&&n>=lim){ note("Carry limit reached ("+lim+")."); return false; }
     addEffect(t,{name:"Carried",src:tabName(ST),flags:{carriedBy:TAB_ID(ST)},note:"Riding "+tabName(ST)+": uses their Evasion; moves with them"}); return tabName(t)+" is carried"; }}
 });
 REG("Charge!",{
@@ -296,10 +299,11 @@ REG("Nipple Play",{
 });
 REG("Nitro Charge",{
   ability: {cost:{AP:1},toggle:()=>!!fxNamed(ST,"Nitro Charge"),use:()=>{ const o=fxNamed(ST,"Nitro Charge"); if(o){ removeEffect(ST,o.id); return "Nitro Charge off"; } const e=fxNamed(ST,"Energy Conserver"); if(e) removeEffect(ST,e.id); const pa=ST.items.some(x=>x.eq&&/Power Armor/.test(itemName(x)))||(ST.items.some(x=>(x.mods||[]).some(m=>m&&m.n==="Power Armor Upgrade")));
-    addEffect(ST,{name:"Nitro Charge",src:"Nitro Charge",flags:{batteryX:2},mods:pa?{ATT:20,GRA:20,LEW:20,CUR:20,VIO:20,EVA:20,ESC:20,STR:20,BPD:20,"SD*":2}:{},note:"Mana Battery costs doubled"+(pa?"; Power Armor: +20 rolls, +20 BPD, ×3 Weight Capacity, Spell Damage ×2":"; R.A.P.E PP doubled / Mech Suit defences per the rule text")}); return "Nitro Charge on"; }}
+    addEffect(ST,{name:"Nitro Charge",src:"Nitro Charge",flags:{batteryX:2},mods:pa?{ATT:20,GRA:20,LEW:20,CUR:20,VIO:20,EVA:20,ESC:20,STR:20,BPD:20,"SD*":2,"WC*":3}:{},note:"Mana Battery costs doubled"+(pa?"; Power Armor: +20 rolls, +20 BPD, ×3 Weight Capacity, Spell Damage ×2":"; R.A.P.E PP doubled / Mech Suit defences per the rule text")}); return "Nitro Charge on"; }}
 });
 REG("Observant",{
   order:5,
+  immune:["Bael","Void","False Doll","Rune Trap","Invisibility","Unseen Danger","Doppelganger","Stealth","Devious Trap","Stalker Tentacle","Ambush","Hidden Compartment","Hidden Stash","Concealed Surprise","Afterimage"],
   trapImmune(){ return true; }
 });
 REG("Parry",{
@@ -418,7 +422,7 @@ REG("Sick Maneuvering",{
   ability: {cost:{SP:20},ok:()=>ST.cur.sp<20?"Needs 20 SP":ST.cur.spGain!==ST.cur.turn?"Only after gaining SP this turn":"",use:()=>{ ST.cur.ap++; return "+1 AP"; }}
 });
 REG("Slam!",{
-  special: {rolls:["ATT","GRA"],part:"Main Body",land:()=>{ placeIn(ST,"new"); return "Slammed Far"; }}
+  special: {rolls:["ATT","GRA"],part:"Main Body",land:()=>{ if(Object.values(ST.bound||{}).some(Boolean)||Object.values(ST.pen||{}).some(v=>v>0)||holdsAny(ST)) return "can't be Slammed while Bound / Penetrated or holding someone"; placeIn(ST,"new"); return "Slammed Far (a second Attack Roll can smash them into another opponent: their BPD to both Main Bodies)"; }}
 });
 REG("Slap",{
   special: {roll:"ATT",noDmg:1,replace:1,zoneSel:1,land:p=>{ const R=ST.roll; const keep={zone:R.zone,cloth:R.cloth,src:R.src}; R.zone=p.zone||"B"; R.cloth=C.cov&&R.zone&&clothPenaltyFor(C,R.zone).armor?"auto":"0"; R.src="Other / forced"; doSensRoll(5,"Slap from "+p.from); const s=R.lastS?R.lastS.total:""; Object.assign(R,keep); return "Slap: Sensitivity Roll +5 ("+s+"), no HP or clothing damage"; }}
@@ -512,7 +516,7 @@ REG("Vacuum Blast",{ order:30,
 });
 REG("Vacuum Jump!",{
   ability: {cost:{AP:1},toggle:()=>!!fxNamed(ST,"Airborne (Vacuum Jump!)"),use:()=>{ const o=fxNamed(ST,"Airborne (Vacuum Jump!)"); if(o){ removeEffect(ST,o.id); return "Landed"; }
-    addEffect(ST,{name:"Airborne (Vacuum Jump!)",src:"Vacuum Jump!",upkeepAP:1,flags:{airborne:1},note:"Immune to Knock Down, traps, Rune Trap, Gooey Trap and Earthquake; 1 AP per turn; ends if a Leg is Bound or at 0 HP"}); return "Airborne"; }}
+    addEffect(ST,{name:"Airborne (Vacuum Jump!)",src:"Vacuum Jump!",upkeepAP:1,flags:{airborne:1},immune:["Knock Down","Rune Trap","Gooey Trap","Devious Trap","Earthquake"],note:"Immune to Knock Down, traps, Rune Trap, Gooey Trap and Earthquake; 1 AP per turn; ends if a Leg is Bound or at 0 HP"}); return "Airborne"; }}
 });
 REG("Virtual Illness",{
   ability: {ui:()=>pickTab(TABS.filter(t=>t!==ST&&!isAlly(t,ST)&&techOf(t)),"opponent with Tech")+numIn("AP to spend",1)+sel("",[["","Plain virus"]].concat(["Polymorphic","Multipartite","Companion"].filter(n=>hasName(ST,n)).map(n=>[n,n])),"",'class="abil-in" data-in="k" style="width:auto"'),

@@ -289,6 +289,8 @@ REG("Pills & Injectables",{
       const c=computeFor(t), lim=Math.max(1,fl((c.totalHPmax||c.stats.HP)/40)); t.cur.doses=(t.cur.doses|0)+1;
       if(P){ if(inj){ pillPart(t,name,P[0],3); pillPart(t,name,P[1],3,false,true); } else { pillPart(t,name,P[0],5,true); (t.cur.pillQ=t.cur.pillQ||[]).push({name,at:(t.cur.turn|0)+6}); } }
       let x=name+(inj?" injected":" swallowed")+(t!==st?" ("+tabName(t)+")":"")+" · dose "+t.cur.doses+" of "+lim;
+      // Item Proficiency (Medical Mending): 5% of the recipient's Max Total HP healed / True Damage to the Main Body
+      { const pf=ipState(st), mh=fl((c.totalHPmax||c.stats.HP)*0.05); if(mh&&pf.pro.has("Medical Mending")) x+=" · Medical Mending: "+healPart(t,"Main Body",mh); else if(mh&&pf.bad.has("Medical Mending")){ trueHit(t,"Main Body",mh,"Medical Mending (skill issue)"); x+=" · Medical Mending skill issue: "+mh+" True Damage"; } }
       if(t.cur.doses>lim&&!t.status.some(s=>s.name==="Overdosed")){ t.status.push({name:"Overdosed",turns:null}); x+=" · Overdosed"; } return x; }},
   // a swallowed Pill's Side Effects follow its Benefits; doses and Overdosed reset on a rest
   always: {turnStart(st,notes){ const Q=st.cur.pillQ||[]; if(!Q.length) return; st.cur.pillQ=Q.filter(q=>{ if((st.cur.turn|0)<q.at) return true; const P=PILLS[q.name]; if(P) pillPart(st,q.name,P[1],5,false,true); notes.push(q.name+": side effects for 5 turns"); return false; }); },
@@ -371,7 +373,10 @@ REG("Special Ammo",{
   order:5,
   proficiency: ["Can unload multiple Ammo equipped to a Weapon from a single Attack.","Each use damages the Weapon by the Ammo's Extra Physical Damage."],
   tierGate(st,o){ return !rangedHeld(st); },
-  offensiveRoll(st,o,key){ if(key!=="ATT"||!rangedHeld(st)||!st.roll.weapon) return; const w=st.items.find(x=>x.id===st.roll.weapon); if(!w||!/^Ranged/.test((tierOf(BYKEY[w.key],w,2)||[""])[0])) return; if((o.qty||1)>1) o.qty--; else st.items.splice(st.items.indexOf(o),1); return " · Special Ammo used"; }
+  offensiveRoll(st,o,key){ if(key!=="ATT"||!rangedHeld(st)||!st.roll.weapon) return; const w=st.items.find(x=>x.id===st.roll.weapon); if(!w||!/^Ranged/.test((tierOf(BYKEY[w.key],w,2)||[""])[0])) return; if((o.qty||1)>1) o.qty--; else st.items.splice(st.items.indexOf(o),1);
+    // Item Proficiency skill issue: the Weapon takes the Ammo's EPD as damage
+    let x=""; if(ipState(st).bad.has("Special Ammo")){ const d=[2,4,8,16,32][o.tier|0]||2, mx=itemProps(BYKEY[w.key],w).od; if(mx){ w.od=Math.max(0,(w.od??mx)-d); x=" (skill issue: the Weapon −"+d+" OD)"; } }
+    return " · Special Ammo used"+x; }
 });
 
 // ======================= APPAREL (Item registry plan, phase 4) =======================
@@ -642,10 +647,10 @@ REG("Seal: Astaroth (Lethargy)",{
 REG("Seal: Furfur (Tempest)",{
   order:5,
   // Tempest: Far or Distant characters have their Evasion halved (Lead Weight, Apparition, Ventus are immune); the Lightning Bolt is rule text
-  aura: {mods(owner,o,st){ if(sealOn(owner,o)&&rangeBetween(owner,st)!=="Near"&&sealHits(st,o)&&!hasName(st,"Lead Weight")&&!hasName(st,"Apparition")) return [["EVA/",2,"Furfur: Tempest"]]; }}
+  aura: {mods(owner,o,st){ if(sealOn(owner,o)&&rangeBetween(owner,st)!=="Near"&&sealHits(st,o)&&!["Lead Weight","Apparition","Ventus: Pure","Ventus: Corrupted"].some(n=>hasName(st,n))&&!(st.items||[]).some(x=>x.charged==="Ventus")) return [["EVA/",2,"Furfur: Tempest"]]; }}
 });
 const FOCALOR_DICE=["Fuzzy Fluff","Shiny Scales","Plushy Plumage","Slippery Slime","Apparition"], FOCALOR_AIR=FOCALOR_DICE.concat(["Undead","Avatar","Metallic Frame"]);
-const focalorDice=(st,D)=>{ if(FOCALOR_DICE.some(n=>hasName(st,n))) return; ["ATT","GRA","LEW","CUR","VIO","EVA","ESC","STR"].forEach(k=>{ if(D[k]>10) D[k]=10; }); D.why.focalor="Focalor: Offensive / Evasion / Escape / Struggle on a d10"; };
+const focalorDice=(st,D)=>{ if(FOCALOR_DICE.concat(["Nympha: Pure","Nympha: Corrupted"]).some(n=>hasName(st,n))||(st.items||[]).some(x=>x.charged==="Nympha")) return; ["ATT","GRA","LEW","CUR","VIO","EVA","ESC","STR"].forEach(k=>{ if(D[k]>10) D[k]=10; }); D.why.focalor="Focalor: Offensive / Evasion / Escape / Struggle on a d10"; };
 const focalorDrown=(st,notes)=>{ if(FOCALOR_AIR.some(n=>hasName(st,n))) return; const c=computeFor(st), d=fl((c.totalHPmax||c.stats.HP)*0.2); st.hp["Main Body"]=Math.max(0,c.hpOf("Main Body")-d); notes.push("Focalor: drowning, Main Body −"+d+" HP"); };
 REG("Seal: Focalor (Submerged)",{
   order:5,
@@ -666,7 +671,9 @@ REG("Seal: Balam (Kingly Aura)",{ order:5, immuneTest(st,o,n){ return sealOn(st,
 REG("Seal: Gremory (Captivated)",{
   order:5,
   // Captivated: the summoner's Lewd and Violate Rolls can't be evaded or defended against
-  send(st,o,P,t){ if(sealOn(st,o)&&t&&sealHits(t,o)&&(P.type==="LEW"||P.type==="VIO")){ P.def=[]; P.undodge=1; P.label+=" (Gremory: can't be defended)"; } }
+  send(st,o,P,t){ if(sealOn(st,o)&&t&&sealHits(t,o)&&(P.type==="LEW"||P.type==="VIO")){ P.def=[]; P.undodge=1; P.label+=" (Gremory: can't be defended)"; } },
+  // and Mana Barrier, Chastity Barrier and Shield Rolls are disabled for everyone it reaches
+  aura: {dice(owner,o,st,D){ if(!sealOn(owner,o)||!sealHits(st,o)) return; let n=0; ["BAR","CHA","SHD"].forEach(k=>{ if(D[k]){ D.disabled.add(k); n++; } }); if(n) D.why.gremory="Gremory: Barriers and Shields disabled"; }}
 });
 REG("Seal: Andras (Crippling Fear)",{
   order:5,
