@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.4.32",
+  "version": "0.4.33",
   "changelog": [
+    {
+      "v": "0.4.33",
+      "date": "2026-10-24",
+      "notes": [
+        "Armor Damage Negation (Max Total Armor CD ÷ 4, rolled with the Damage Negation stat on accepted Physical Attacks; Habitual Defense, Nitro Charge, Phantom Armor); Roll Summary carries an import code; roll import and Rewind proposals"
+      ]
+    },
     {
       "v": "0.4.32",
       "date": "2026-10-24",

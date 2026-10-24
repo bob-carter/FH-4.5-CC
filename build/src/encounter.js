@@ -126,6 +126,13 @@ function elemStatus(p){ const sx=["LEW","VIO"].includes(p.type), head=sx?p.zone=
     addStatus(s.n); { const st1=ST.status.find(x=>x.name===s.n); if(st1) st1.str=str; } out+=" · "+s.n+" inflicted ("+(sure?"guaranteed":p.str50?"guaranteed, Strength 50":"top 20%")+(r?"; Resistance "+r.total+" < "+str:"")+")"; }); return out; }
 // the clothing part an Armor Piercing Blow hits with a body part (Main Body: Chest / Stomach; a limb: Upper / Lower)
 function apbClothPart(part,pick){ if(part==="Main Body") return pick==="Stomach"?"Stomach":"Chest"; if(part==="Head") return "Head"; const m=/^(Left|Right) (Arm|Leg)$/.exec(part); return m?(m[1]==="Left"?"L":"R")+" "+(pick==="Lower"?"Lower":"Upper")+" "+m[2]:null; }
+// Armor Damage Negation (Items book): a die of the Max Total CD of the equipped, intact Armor Pieces ÷ 4, rolled against a Physical
+// Attack on a body part the armor fully covers (Main Body: Chest and Stomach; a limb: Upper and Lower). armorDN calls change the die
+const ARMOR_COVER={"Main Body":["Chest","Stomach"],"Head":["Head"],"Left Arm":["L Upper Arm","L Lower Arm"],"Right Arm":["R Upper Arm","R Lower Arm"],"Left Leg":["L Upper Leg","L Lower Leg"],"Right Leg":["R Upper Leg","R Lower Leg"]};
+const armorPieces=st=>(st.simpleCloth?[]:st.clothes||[]).filter(c=>c.eq!==false&&c.layer==="Armor");
+function armorTotal(st){ return armorPieces(st).reduce((a,c)=>a+Object.keys(c.parts).reduce((b,p)=>b+(effCd(c,p)>0?effMax(c,p):0),0),0); }
+const armorCovers=(st,part)=>(ARMOR_COVER[part]||[]).length>0&&ARMOR_COVER[part].every(cp=>armorPieces(st).some(c=>c.parts[cp]&&effCd(c,cp)>0));
+function armorDie(st,part,p){ if(!armorCovers(st,part)) return 0; let d=fl(armorTotal(st)/4); if(REG_N) d=regReduce("armorDN",st,d,part,p); return Math.max(0,d|0); }
 function recvAdj(type,d,p){ if(!auto("recvMods")) return {d,txt:""}; if(regRule(ST,"directImmuneZeroPP")&&ST.cur.pp===0) return {d:0,txt:" (Godly: immune to Direct Damage at 0 PP)"};
   const s=C.stats, sp=type==="SPELL", r=(sp?s.SDR:s.PDR)|0, n=p&&p.apb?0:Math.max(0,((sp?s.SDN:s.PDN)|0)-(!sp&&p&&p.dnPierce|0)); if(!r&&!n) return {d,txt:""};   // p.apb: Armor Piercing Blow ignores Damage Negation; p.dnPierce: a Modern weapon ignores 5
   const out=Math.max(0,d+r-n); return {d:out,txt:" ("+d+(r?" "+sgn(r)+" "+(sp?"Spell":"Physical")+" Damage Received":"")+(n?" −"+n+" "+(sp?"Spell":"Physical")+" Damage Negation":"")+")"}; }
@@ -160,10 +167,15 @@ function takeIncoming(id){ const L=ST.incoming||[]; const i=L.findIndex(p=>p.id=
 // ---- roll summaries for the clipboard
 function fmtFlat(list){ return list.map(c=>(c.src||"")+" "+sgn(c.v)).join("; "); }
 function fmtMul(list){ return list.map(c=>(c.src||"")+" "+(c.op==="*"?(c.v===0?"=0":"×"+c.v):"÷"+c.v)).join("; "); }
+// the incoming rolls the last Combat Roll sent ([target name, payload]); the Roll Summary carries them as an import code
+let SENT_LAST=[];
+// "FH-ROLL v1 <base64 JSON>": the sheet that made the roll, and per target its name and the incoming payload (no ids or progress)
+function rollImportCode(){ if(!SENT_LAST.length) return ""; const strip=p=>{ const q=Object.assign({},p); ["id","done","tried","t","evaBot","barFail","_dealt"].forEach(k=>delete q[k]); return q; };
+  const d={v:1,from:tabName(ST),type:ST.id.type,rolls:SENT_LAST.map(([n,p])=>({target:n,p:strip(p)}))}; try{ return "FH-ROLL v1 "+btoa(unescape(encodeURIComponent(JSON.stringify(d)))); }catch(e){ return ""; } }
 function rollSummary(o){ const L=[tabName(ST)+" — "+o.title+(o.vs?" vs "+o.vs:""),"Dice: d"+o.dice+" → "+o.raw,
   "Flat modifiers: "+(o.flatTotal?sgn(o.flatTotal):"0")+(o.flat.length?" ("+o.flat.join("; ")+")":""),
   "Multipliers: "+(o.factor===1?"none":factorTxt(o.factor))+(o.mult.length?" ("+o.mult.join("; ")+")":""),
-  "Result: "+o.total+(o.extra?" · "+o.extra:"")]; return L.join("\n"); }
+  "Result: "+o.total+(o.extra?" · "+o.extra:"")]; if(o.code) L.push("",o.code); return L.join("\n"); }
 function showToast(msg){ let t=$("#toast"); if(!t){ t=document.createElement("div"); t.id="toast"; document.body.appendChild(t); } t.textContent=msg; t.className="show"; clearTimeout(showToast._t); showToast._t=setTimeout(()=>t.className="",1600); }
 // a brief confirmation card after an ability or a Special roll: what was used and what it did (2.5 s; click to close)
 function showConfirm(title,body){ let t=$("#confirmpop"); if(!t){ t=document.createElement("div"); t.id="confirmpop"; t.onclick=()=>t.className=""; document.body.appendChild(t); }
@@ -195,6 +207,8 @@ const ENC_ACT={
       // Armor Piercing Blow: the clothing over the part takes its share first; Determined can't save them (ST.cur._apb)
       if(p.apb){ ST.cur._apb=1; if(p.apbCloth>0&&d>0){ const cp=apbClothPart(part,p.apbPart), c=Math.min(p.apbCloth,d); if(cp){ msg+=clothAccept(Object.assign({},p,{cloth:{part:cp,whole:false,simple:!!ST.simpleCloth,dress:false,name:"clothing"},dmg:c}))+" · "; d-=c; } } } if(p.imbue&&p.imbue.includes("Fulgur: Pure")&&charged(ST)&&A0&&regRule(A0,"staticCharge")) d*=3;
       if(regRule(ST,"adaptive")&&ST.cur.adaptPart===part&&d>0){ d=0; msg="Adaptive Immunity: "+part+" is immune · "; }
+      // armor Damage Negation and the Damage Negation stat (Natural Armor, Scaly Defense): Physical Attacks only; not Armor Piercing / Fulgur
+      if(p.type==="ATT"&&!p.textSpell&&!p.apb&&!p.ignoreDN&&!(p.imbue||[]).some(n=>/^Fulgur/.test(n))&&auto("recvMods")&&d>0){ const ad=armorDie(ST,part,p), sd=C.stats.DNEG|0; const n=(ad?rnd(ad):0)+(sd?rnd(sd):0); if(ad||sd){ const was=d; d=Math.max(0,d-n); msg+="Damage Negation"+(ad?" (armor d"+ad+")":"")+(sd?" (d"+sd+")":"")+": "+Math.min(n,was)+" negated · "; } }
       const rd=p.ignoreDN?{d:d+((p.type==="SPELL"?C.stats.SDR:C.stats.PDR)|0),txt:" (Fulgur: Damage Negation ignored)"}:recvAdj(p.type,d,p); d=rd.d; const fh=fxOnHit(part,d); d=fh[0]; rd.txt+=fh[1]; const half=auto("recvMods")&&!p.ignoreDN&&!p.apb&&C.cyber.parts.has(part)&&CY_HALVE.test(part); if(half) d=fl(d/2); { const md=moreDamage(p,part,d); d=md.d; msg+=md.txt; } const AC=A0&&A0!==ST&&isAlly(A0,ST)&&regRule(A0,"aggressiveCare")&&p.pct!=null&&p.pct>0.2?(p.pct>0.8?4:p.pct>0.6?3:p.pct>0.4?2:1):0;
       if(AC){ const hl=d*AC; ST.hp[part]=Math.min(C.maxOf(part),C.hpOf(part)+hl); msg+=part+" +"+hl+" HP (Aggressive Care: "+d+" × "+AC+")"; d=0; } else { ST.hp[part]=Math.max(0,C.hpOf(part)-d); if(d||!p.trueDmg) msg+=part+" −"+d+" HP"+rd.txt+(half?" (cybernetic: halved)":""); } p._dealt=d; if(d>0&&regRule(ST,"adaptive")) ST.cur.adaptPart=part;
       (p.multiParts||[]).filter(x=>x!==part&&C.parts.some(q=>q.n===x)).forEach(x=>{ ST.hp[x]=Math.max(0,C.hpOf(x)-d); msg+=" · "+x+" −"+d+" HP"; });

@@ -98,6 +98,7 @@
 //                  abilityUsed  useAbility          entry, result            text: an ability was used (Silver Heart)
 //                  inflicted    incAccept (attacker) target, status names, p text: their roll added these Status Effects (Bulldozed)
 //                  spGain       addSP               n, why                   the SP gained (Style Is Substance)
+//                  armorDN      armorDie            die, body part, p        the armor Damage Negation die (Habitual Defense, Nitro Charge)
 //                  curseOn      curseAct (others)   the cursed, curse name   —: a Curse activated on someone else (Sin Embodiment: Envy)
 //                  autoReact    autoReact           the incoming roll        {negate, txt, name}: a reaction that happens by itself as the roll arrives (Wall)
 //                  upkeep       sustained upkeep    the sustained entry      text: it kept the Spell up instead of Mana (Talisman User)
@@ -192,7 +193,7 @@
 const REGS={}; let REG_N=0; const REG_ALWAYS={}, REG_AURA={}, REG_APPLIED={};
 const REG_BEFORE=new Set(["block","preRoll","sensPre","sync","clothHitBefore","effectIn"]);
 const REG_HOOKS=["mods","dice","caps","tierGate","tempMods","itemWeightX","noSacrifice","sync","block","preRoll","raw","damageX","afterRoll","rollAborted","apCost","manaCost","send","targeted","chain","targetPen","diceVs","diceAgainst","landed","struck","damaged","defended","missed","accepted","curseInflicted","effectIn","statusAdded","sensPre","sensPost","sensResult","ejac","semen","cum","clothHitBefore","clothHit","clothHitBy","itemEPD","peApplied","turnStart","battleStart","battleEnd","rest","moved","rollUI","rowUI","bcRowUI","immuneTest",
-  "hurt","defeat","bound","lewdHit","sensSkip","sensMid","sensPenalty","ejacMana","corrGainX","imbueAllow","rxBlock","elemSure","itemTargets","itemTargetHit","equipDeny","staysAirborne","milkStore","milkGuard","milk","autoReact","upkeep","burstPay","abilityUsed","inflicted","spGain","curseOn","semenGuard","restBlock","ppChange","pp100","moveBlock","curseLimit","cursePlaced","resistCurse","curseControls",
+  "hurt","defeat","bound","lewdHit","sensSkip","sensMid","sensPenalty","ejacMana","corrGainX","imbueAllow","rxBlock","elemSure","itemTargets","itemTargetHit","equipDeny","staysAirborne","milkStore","milkGuard","milk","autoReact","upkeep","burstPay","abilityUsed","inflicted","spGain","curseOn","armorDN","semenGuard","restBlock","ppChange","pp100","moveBlock","curseLimit","cursePlaced","resistCurse","curseControls",
   "afterHit","animaHit","trueOut","trueImmune","trueParts","trueTaken","trueDealt","sensSkipPost","orgasm","ejacRow","ejacGift","cumInto","lactResist","releaseBlock","releaseBlockBy",
   "resizeKeep","moveStop","companions","trapImmune","corrWatch","groupMods","actGate","targets","grantOut","grantIn","imbueMax","imbueCap","imbueCombo","physStatus","imbueCost","castCost","castBlock","castPaid",
   "coverMana","voiced","chargeCushion","chargeAttract","shadowFree","feedMilk","copyKeep","carryAP","techPart","trackerUI","rxButtons","moveCost",
@@ -333,7 +334,7 @@ function evaHalfOf(p,k,t){ return p&&p.evaHalf&&k==="EVA"?fl(t/2):t; }
 // each new incoming roll: the sender's send and the target's targeted calls, by order
 { const si=sendIncoming; sendIncoming=function(info){ if(!REG_N) return si.apply(this,arguments); const T=rollTargets(), before=new Map(T.map(t=>[t,(t.incoming||[]).length])); const out=si.apply(this,arguments); const A=ST;
   T.forEach(t=>{ const L=t.incoming||[]; for(let i=before.get(t)||0;i<L.length;i++){ const P=L[i]; if(P.fromId!==TAB_ID(A)) continue;
-    regSendFire(A,t,P,info,"@out"); } }); return out; }; }
+    regSendFire(A,t,P,info,"@out"); SENT_LAST.push([tabName(t),P]); } }); return out; }; }
 { const dc=defenseChain; defenseChain=function(p,tC,tst){ const L=dc.apply(this,arguments); return REG_N?regReduce("chain",tst,L,p):L; }; }
 { const vp=vsPenalty; vsPenalty=function(){ const v=vp.apply(this,arguments); if(!REG_N||v===null) return v; const T=rollTargets(); return T.length===1?regReduce("targetPen",T[0],v,ST.roll):v; }; }
 { const fd=fxDiceVs; fxDiceVs=function(key,dice){ let a=fd.apply(this,arguments); if(!REG_N) return a; const T=rollTargets(); const t=T.length===1?T[0]:null;

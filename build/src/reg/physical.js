@@ -345,6 +345,8 @@ REG("Nipple Play",{
   send(st,o,P){ if(P.type==="LEW"&&P.zone==="N") P.sensBonus=(P.sensBonus|0)+10; }
 });
 REG("Nitro Charge",{
+  order:20,
+  armorDN(st,o,d,part,p){ return fxNamed(st,"Nitro Charge")&&p&&(p.undodge||p.unavoid||(p.pierce||[]).length)?d*2:d; },
   ability: {cost:{AP:1},toggle:()=>!!fxNamed(ST,"Nitro Charge"),use:()=>{ const o=fxNamed(ST,"Nitro Charge"); if(o){ removeEffect(ST,o.id); return "Nitro Charge off"; } const e=fxNamed(ST,"Energy Conserver"); if(e) removeEffect(ST,e.id); const pa=ST.items.some(x=>x.eq&&/Power Armor/.test(itemName(x)))||(ST.items.some(x=>(x.mods||[]).some(m=>m&&m.n==="Power Armor Upgrade")));
     addEffect(ST,{name:"Nitro Charge",src:"Nitro Charge",flags:{batteryX:2},mods:pa?{ATT:20,GRA:20,LEW:20,CUR:20,VIO:20,EVA:20,ESC:20,STR:20,BPD:20,"SD*":2,"WC*":3}:{},note:"Mana Battery costs doubled"+(pa?"; Power Armor: +20 rolls, +20 BPD, ×3 Weight Capacity, Spell Damage ×2":"; R.A.P.E PP doubled / Mech Suit defences per the rule text")}); return "Nitro Charge on"; }}
 });

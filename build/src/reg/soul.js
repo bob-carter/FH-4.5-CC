@@ -297,7 +297,10 @@ function immMark(st,c){ if(!hasName(st,"Immortal")||hasName(st,"Avatar")||!st.cu
   (st.log=st.log||[]).unshift({title:"Immortal",body:"Knock-out condition: "+IMM_COND[c]+" ("+n.length+" of 2)",turn:st.cur.turn,t:Date.now()}); return ""; }
 function immDamage(st,part,d){ if(!(part==="Main Body"||part==="Head")||d<=0) return ""; const K=immTurn(st); K.dmg+=d; return K.dmg>=200?immMark(st,"dmg"):""; }
 REG("Habitual Defense",{
-  rules: {armorLight:1}
+  order:20,
+  rules: {armorLight:1},
+  armorDN(st,o,d){ if(!d) return d; const t=armorTotal(st), m=(t>=420?1:t>=210?2:t>=105?3:4)+["Chest","Stomach","Genitalia","Ass"].filter(cp=>!armorPieces(st).some(c=>c.parts[cp]&&effCd(c,cp)>0)).length; return d*m; },
+  damaged(st,o,r,p,part){ const L=ARMOR_COVER[part]||[]; if(r.d>0&&armorPieces(st).some(c=>L.some(cp=>c.parts[cp]&&effCd(c,cp)<=0))){ r.d*=2; r.txt+="Habitual Defense: destroyed armor ×2 · "; } return r; }
 });
 REG("Hard Worker",{
   rules: {halfTraits:1,doubleEP:1}
