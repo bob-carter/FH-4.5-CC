@@ -220,8 +220,10 @@ function compute(st){
     if(e.n==="Multi-Tentacled"){ for(let i=1;i<=(o.v|0);i++) addPart("Tentacle "+(i+1),20,-20,"SEN_TENT",e.n); }
   }
   C.parts=parts;
-  const hpOf=n=>{ const p=parts.find(x=>x.n===n); if(!p) return 0; const mx=(st.hpMax[n]??p.def); return st.hp[n]??mx; };
-  const maxOf=n=>{ const p=parts.find(x=>x.n===n); if(!p) return 0; return F.extraX?1:(st.hpMax[n]??p.def); };
+  // an Enemy Horde: every body part's HP × the number of members (Base Mechanics p.91)
+  const hordeN=st.id.type==="Enemy"&&st.enemy&&st.enemy.horde?Math.max(1,st.enemy.members|0):1;
+  const hpOf=n=>{ const p=parts.find(x=>x.n===n); if(!p) return 0; const mx=(st.hpMax[n]??p.def*hordeN); return st.hp[n]??mx; };
+  const maxOf=n=>{ const p=parts.find(x=>x.n===n); if(!p) return 0; return F.extraX?1:(st.hpMax[n]??p.def*hordeN); };
   const arms=parts.filter(p=>/Arm/.test(p.n)), legs=parts.filter(p=>/Leg/.test(p.n));
   const armsBound=arms.filter(p=>st.bound[p.n]).length, legsBound=legs.filter(p=>st.bound[p.n]).length;
   const anyLimbBound=armsBound+legsBound>0;

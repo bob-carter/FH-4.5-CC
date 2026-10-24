@@ -20,16 +20,22 @@ function sideOf(st){ const s=st.side||(st.id.type==="Enemy"?"Enemies":"Heroes");
 const BASE_TEAMS=["Heroes","Enemies","Neutral"];
 function teamList(){ return BASE_TEAMS.concat((ENC.teams||[]).filter(t=>!BASE_TEAMS.includes(t))); }
 function isAlly(a,b){ const s=sideOf(a); return s!=="Neutral"&&s===sideOf(b); }
+// an Enemy Horde counts as its members for who outnumbers whom; its Unit Size sets the group modifiers (Base Mechanics p.92–94)
+const isHorde=s=>!!s&&s.id.type==="Enemy"&&!!(s.enemy&&s.enemy.horde);
+const hordeW=s=>isHorde(s)?Math.max(1,s.enemy.members|0):1;
 function groupDyn(st){
   const g=groupOf(st); if(!g) return {dyn:"Solo",allies:0,opps:0};
   const mem=g.members.map(tabOf).filter(s=>s&&s!==st); const allies=mem.filter(s=>isAlly(s,st)).length, opps=mem.length-allies;
-  const dyn=!mem.length?"Solo":!opps?"Harmonized":allies+1===opps?"Threatened":allies+1>opps?"Outnumber":"Surrounded";
-  return {dyn,allies,opps,g};
+  const aw=mem.filter(s=>isAlly(s,st)).reduce((a,s)=>a+hordeW(s),0)+hordeW(st), ow=mem.filter(s=>!isAlly(s,st)).reduce((a,s)=>a+hordeW(s),0);
+  const dyn=!mem.length?"Solo":!opps?"Harmonized":aw===ow?"Threatened":aw>ow?"Outnumber":"Surrounded";
+  return {dyn,allies,opps,g,hordeOpp:mem.filter(s=>!isAlly(s,st)&&isHorde(s))};
 }
 // Group Modifiers: Harmonized / Outnumber +1 Offensive per ally; Surrounded −1 Evasion & Barrier per opponent
 function encMods(st){ return encModsBase(st).concat(TABS.includes(st)&&TABS.length>1?auraMods(st):[]); }
 function encModsBase(st){ if(!TABS.includes(st)||TABS.length<2) return []; const d=groupDyn(st);
+  if(isHorde(st)&&(d.dyn==="Harmonized"||d.dyn==="Outnumber")&&(d.allies||d.opps)){ const u=hordeUnit(st.enemy.members); return [["OFF",u.idx,"Horde "+d.dyn+" ("+u.name+")"]]; }
   if((d.dyn==="Harmonized"||d.dyn==="Outnumber")&&d.allies) return [["OFF",d.allies,d.dyn+" group (+1 per ally)"]];
+  if(d.dyn==="Surrounded"&&d.hordeOpp.length&&st.id.type!=="Enemy"){ const u=Math.max(...d.hordeOpp.map(h=>hordeUnit(h.enemy.members).idx)); return [["EVA",-u,"Surrounded by a Horde (Unit Size)"],["BAR",-u,"Surrounded by a Horde (Unit Size)"]]; }
   if(d.dyn==="Surrounded") return [["EVA",-d.opps,"Surrounded (−1 per opponent)"],["BAR",-d.opps,"Surrounded (−1 per opponent)"]];
   return []; }
 const MOVE_COST={"Near>Far":1,"Distant>Far":1,"Near>Distant":2,"Far>Distant":1,"Far>Near":1,"Distant>Near":2};

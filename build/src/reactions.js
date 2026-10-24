@@ -40,6 +40,8 @@ function offerCounter(p){ if(!regRule(ST,"counterDodge")) return; const A=tabOf(
 function offerParry(p,k){ const A=tabOf(p.fromId); if(!A||A===ST) return;
   prompt_("Parry","Free "+RNAME[k]+" vs "+p.from+" (0 AP).",[{label:RNAME[k]+" "+p.from,fn:"counterGo",arg:{k,vs:p.fromId,kind:"parry"},cls:"primary"},{label:"Skip",fn:"none"}]); }
 // a Counter Dodge roll lands automatically unless the target has Don't Think, Feel (then it waits for their answer)
+// a reaction the rules make automatic (autoReact slot, e.g. Wall): run as the target when the roll arrives; negated, it's taken off
+function autoReact(t,p){ if(!REG_N||!auto("autoReact")) return false; const prev=ST; ST=t; C=compute(ST); try{ const r=regFirst("autoReact",ST,p); if(!r) return false; if(r.negate){ takeIncoming(p.id); tellAttacker(p,r.txt); } log(r.name||"Reaction",p.from+"'s "+p.label+": "+r.txt); commit(); return true; } finally{ ST=prev; C=compute(ST); } }
 function autoHit(t,p){ if(!auto("counterAuto")||hasName(t,DTF)) return false; const prev=ST; ST=t; C=compute(ST); try{ ENC_ACT.incAccept({dataset:{id:p.id}}); } finally{ ST=prev; C=compute(ST); } return true; }
 
 const REACT_FN={

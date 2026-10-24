@@ -74,6 +74,8 @@ function itemAimControls(t){ const R=ST.roll, L=itemAimList(t); if(!L.some(x=>x.
   const x=L.find(y=>y.id===R.vsItem); return `<div style="flex:2"><label>Item</label>${sel("roll.vsItem",L.map(y=>[y.id,y.label+" · "+y.pen]),R.vsItem)}</div>${x&&x.dropped?'<div class="tiny muted" style="flex-basis:100%">Dropped: hit without a roll.</div>':""}`; }
 function itemAimPenalty(){ const R=ST.roll, T=rollTargets(); if(R.vsAim!=="item"||T.length!==1||!canAimItem(T[0])) return null; const x=itemAimList(T[0]).find(y=>y.id===R.vsItem); return x?x.pen:null; }
 function itemPayload(t){ const R=ST.roll; if(R.vsAim!=="item"||!canAimItem(t)) return null; const x=itemAimList(t).find(y=>y.id===R.vsItem); return x?{id:x.id,name:x.label.replace(/ \(.*$/,""),dropped:x.dropped}:null; }
+// a Dropped item is hit without a roll: nothing defends it
+const itemAimDef=P=>{ if(P.item&&P.item.dropped){ P.def=[]; P.label+=" (Dropped item: no roll)"; } };
 // the defender accepts a roll aimed at one of their items
 function itemAccept(p){ const k=p.item, A=tabOf(p.fromId);
   { const t=REG_N&&regFirst("itemTargetHit",ST,p,A); if(t) return t; }

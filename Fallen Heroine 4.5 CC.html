@@ -616,8 +616,10 @@ function compute(st){
     if(e.n==="Multi-Tentacled"){ for(let i=1;i<=(o.v|0);i++) addPart("Tentacle "+(i+1),20,-20,"SEN_TENT",e.n); }
   }
   C.parts=parts;
-  const hpOf=n=>{ const p=parts.find(x=>x.n===n); if(!p) return 0; const mx=(st.hpMax[n]??p.def); return st.hp[n]??mx; };
-  const maxOf=n=>{ const p=parts.find(x=>x.n===n); if(!p) return 0; return F.extraX?1:(st.hpMax[n]??p.def); };
+  // an Enemy Horde: every body part's HP × the number of members (Base Mechanics p.91)
+  const hordeN=st.id.type==="Enemy"&&st.enemy&&st.enemy.horde?Math.max(1,st.enemy.members|0):1;
+  const hpOf=n=>{ const p=parts.find(x=>x.n===n); if(!p) return 0; const mx=(st.hpMax[n]??p.def*hordeN); return st.hp[n]??mx; };
+  const maxOf=n=>{ const p=parts.find(x=>x.n===n); if(!p) return 0; return F.extraX?1:(st.hpMax[n]??p.def*hordeN); };
   const arms=parts.filter(p=>/Arm/.test(p.n)), legs=parts.filter(p=>/Leg/.test(p.n));
   const armsBound=arms.filter(p=>st.bound[p.n]).length, legsBound=legs.filter(p=>st.bound[p.n]).length;
   const anyLimbBound=armsBound+legsBound>0;
@@ -1771,6 +1773,8 @@ function itemAimControls(t){ const R=ST.roll, L=itemAimList(t); if(!L.some(x=>x.
   const x=L.find(y=>y.id===R.vsItem); return `<div style="flex:2"><label>Item</label>${sel("roll.vsItem",L.map(y=>[y.id,y.label+" · "+y.pen]),R.vsItem)}</div>${x&&x.dropped?'<div class="tiny muted" style="flex-basis:100%">Dropped: hit without a roll.</div>':""}`; }
 function itemAimPenalty(){ const R=ST.roll, T=rollTargets(); if(R.vsAim!=="item"||T.length!==1||!canAimItem(T[0])) return null; const x=itemAimList(T[0]).find(y=>y.id===R.vsItem); return x?x.pen:null; }
 function itemPayload(t){ const R=ST.roll; if(R.vsAim!=="item"||!canAimItem(t)) return null; const x=itemAimList(t).find(y=>y.id===R.vsItem); return x?{id:x.id,name:x.label.replace(/ \(.*$/,""),dropped:x.dropped}:null; }
+// a Dropped item is hit without a roll: nothing defends it
+const itemAimDef=P=>{ if(P.item&&P.item.dropped){ P.def=[]; P.label+=" (Dropped item: no roll)"; } };
 // the defender accepts a roll aimed at one of their items
 function itemAccept(p){ const k=p.item, A=tabOf(p.fromId);
   { const t=REG_N&&regFirst("itemTargetHit",ST,p,A); if(t) return t; }
@@ -2207,7 +2211,7 @@ function sendIncoming(info){
   const R=ST.roll; const type=info.spell?"SPELL":info.key; if(!(OFFR.includes(type)||type==="SPELL")) return "";
   const T=rollTargets(); if(!T.length) return ""; const multi=multiTarget();
   let autoN=0, immune=[]; T.forEach(t=>{ const tC=computeFor(t); if(type==="CUR"&&regRule(t,"curseImmune")){ immune.push(tabName(t)); return; } if(type==="SPELL"&&(fxFlag(t,"immuneMagic")||regRule(t,"magicNull"))){ immune.push(tabName(t)); return; } if(["ATT","GRA","LEW","VIO"].includes(type)&&!info.ts&&!(info.imb&&info.imb.length)&&fxFlag(t,"immunePhys")){ immune.push(tabName(t)); return; }
-    const P=({id:uid(),fromId:TAB_ID(ST),from:tabName(ST),type,label:info.label+(multi?" ("+(rollMode()==="omni"?"Omni":"AOE")+")":""),total:info.total,top:info.top,dmg:info.dmg|0,using:R.part||"",part:info.sr&&info.sr.part?info.sr.part:multi?"Main Body":(R.vsPart||"Main Body"),multi,cloth:multi?null:clothPayload(t),item:multi?null:itemPayload(t),zone:R.vsZone||"P",bstr:50+((C.stats.BPD|0)-(tC.stats.BPD|0)),fromEnemy:ST.id.type==="Enemy",done:[],tried:[],t:Date.now(),textSpell:info.ts||null,undodge:!!(info.counter||info.unavoid),parry:!!info.parry});
+    const P=({id:uid(),fromId:TAB_ID(ST),from:tabName(ST),type,label:info.label+(multi?" ("+(rollMode()==="omni"?"Omni":"AOE")+")":""),total:info.total,top:info.top,dmg:info.dmg|0,using:R.part||"",part:info.sr&&info.sr.part?info.sr.part:multi?"Main Body":(R.vsPart||"Main Body"),multi,cloth:multi?null:clothPayload(t),item:multi?null:itemPayload(t),zone:R.vsZone||"P",bstr:50+((C.stats.BPD|0)-(tC.stats.BPD|0)),fromEnemy:ST.id.type==="Enemy",done:[],tried:[],t:Date.now(),textSpell:info.ts||null,undodge:!!(info.counter||info.unavoid),parry:!!info.parry}); itemAimDef(P);
     if(info.pierce&&info.pierce.length){ P.pierce=info.pierce.slice(); P.noBar=1; P.bypass=[...new Set(info.bypass)]; }
     if(info.sr){ const S=info.sr; P.sr=S.name; if(S.def) P.def=S.def.slice(); if(S.defDice) P.defDice=S.defDice; if(S.zone) P.zone=S.zone; if(S.info) Object.assign(P,S.info()); }
     if(info.imb&&info.imb.length){ P.imbue=info.imb.slice(); info.imb.forEach(n=>{ if(IMBUE[n].send) Object.assign(P,IMBUE[n].send); }); if(info.imb.includes("Glacialis: Pure")) P.iceRoll=R.iceRoll||"EVA"; { const sp=info.spell, md=R.spMode||"Normal"; let dp=sp?sp.dmg:fl(C.stats.BPD*C.pdFactor); P.dmgPotBase=dp; if(sp&&/Rapid/.test(md)) dp=fl(dp/4); if(sp&&/Power/.test(md)) dp*=3; P.dmgPot=dp; }
@@ -2223,7 +2227,7 @@ function sendIncoming(info){
     if(type==="VIO"&&/Cock|Tentacle/.test(R.part||"Cock")){ const fb=fistDeepBonus(t,{P:"Pussy",A:"Ass"}[P.zone]); if(fb){ P.total+=fb; P.label+=" (+30 Fist Deep)"; } }
     regSendFire(ST,t,P,info,"@5.025-10");
     bcSend(P,t); if(P.immuneLofty){ immune.push(tabName(t)); return; }
-    (t.incoming=t.incoming||[]).push(P); if(info.counter&&P.undodge&&autoHit(t,P)) autoN++; });
+    (t.incoming=t.incoming||[]).push(P); if(info.counter&&P.undodge&&autoHit(t,P)) autoN++; else autoReact(t,P); });
   if(R.trick) R.trick=false; delete R._free;
   layoutFollow(T);
   return " · sent to "+T.filter(t=>!immune.includes(tabName(t))).map(tabName).join(", ")+(autoN?" (Counter Dodge: hits automatically)":"")+(immune.length?" · immune: "+immune.join(", "):"");
@@ -2286,6 +2290,8 @@ const ENC_ACT={
     log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); },
   incNegate(el){ const p=takeIncoming(el.dataset.id); if(!p) return; log("Negated "+p.from+"'s "+p.label+" ("+p.total+")",""); tellAttacker(p,"Negated"); commit(); },
   incDefend(el){ const L=ST.incoming||[]; const p=L.find(x=>x.id===el.dataset.id); if(!p) return; const k=el.dataset.k; const R=ST.roll;
+    // a Broken Leg: Evading costs 1 AP
+    if(k==="EVA"&&ST.status.some(s=>s.name==="Broken"&&/Leg/.test(s.part||""))&&auto("abilityCost")){ if((ST.cur.ap|0)<1){ note("A Broken Leg: Evading costs 1 AP."); return; } ST.cur.ap--; log("Broken Leg","Evading costs 1 AP"); }
     const keep={type:R.type,part:R.part,vs:R.vs,override:R.override,ovr:R.ovr}; R.type=k; R.vs=""; if(C.parts.some(x=>x.n===p.part)&&k==="ESC") R.part=p.part; if(p.defDice&&p.defDice[k]){ R.override=true; R.ovr=p.defDice[k]; } const prev=R.lastC; R.noBonus=k==="EVA"&&!!p.noEvaBonus; R.vsKind=defKinds(p); doCombatRoll(); delete R.noBonus; delete R.vsKind; Object.assign(R,keep);
     if(R.lastC===prev){ commit(); return; } const t=evaHalfOf(p,k,R.lastC.total); let win=p.under?t<p.total:ST.id.type==="Enemy"?t>p.total:t>=p.total;
     win=regReduce("defendResult",ST,win,p,k,R.lastC);
@@ -2321,16 +2327,22 @@ function sideOf(st){ const s=st.side||(st.id.type==="Enemy"?"Enemies":"Heroes");
 const BASE_TEAMS=["Heroes","Enemies","Neutral"];
 function teamList(){ return BASE_TEAMS.concat((ENC.teams||[]).filter(t=>!BASE_TEAMS.includes(t))); }
 function isAlly(a,b){ const s=sideOf(a); return s!=="Neutral"&&s===sideOf(b); }
+// an Enemy Horde counts as its members for who outnumbers whom; its Unit Size sets the group modifiers (Base Mechanics p.92–94)
+const isHorde=s=>!!s&&s.id.type==="Enemy"&&!!(s.enemy&&s.enemy.horde);
+const hordeW=s=>isHorde(s)?Math.max(1,s.enemy.members|0):1;
 function groupDyn(st){
   const g=groupOf(st); if(!g) return {dyn:"Solo",allies:0,opps:0};
   const mem=g.members.map(tabOf).filter(s=>s&&s!==st); const allies=mem.filter(s=>isAlly(s,st)).length, opps=mem.length-allies;
-  const dyn=!mem.length?"Solo":!opps?"Harmonized":allies+1===opps?"Threatened":allies+1>opps?"Outnumber":"Surrounded";
-  return {dyn,allies,opps,g};
+  const aw=mem.filter(s=>isAlly(s,st)).reduce((a,s)=>a+hordeW(s),0)+hordeW(st), ow=mem.filter(s=>!isAlly(s,st)).reduce((a,s)=>a+hordeW(s),0);
+  const dyn=!mem.length?"Solo":!opps?"Harmonized":aw===ow?"Threatened":aw>ow?"Outnumber":"Surrounded";
+  return {dyn,allies,opps,g,hordeOpp:mem.filter(s=>!isAlly(s,st)&&isHorde(s))};
 }
 // Group Modifiers: Harmonized / Outnumber +1 Offensive per ally; Surrounded −1 Evasion & Barrier per opponent
 function encMods(st){ return encModsBase(st).concat(TABS.includes(st)&&TABS.length>1?auraMods(st):[]); }
 function encModsBase(st){ if(!TABS.includes(st)||TABS.length<2) return []; const d=groupDyn(st);
+  if(isHorde(st)&&(d.dyn==="Harmonized"||d.dyn==="Outnumber")&&(d.allies||d.opps)){ const u=hordeUnit(st.enemy.members); return [["OFF",u.idx,"Horde "+d.dyn+" ("+u.name+")"]]; }
   if((d.dyn==="Harmonized"||d.dyn==="Outnumber")&&d.allies) return [["OFF",d.allies,d.dyn+" group (+1 per ally)"]];
+  if(d.dyn==="Surrounded"&&d.hordeOpp.length&&st.id.type!=="Enemy"){ const u=Math.max(...d.hordeOpp.map(h=>hordeUnit(h.enemy.members).idx)); return [["EVA",-u,"Surrounded by a Horde (Unit Size)"],["BAR",-u,"Surrounded by a Horde (Unit Size)"]]; }
   if(d.dyn==="Surrounded") return [["EVA",-d.opps,"Surrounded (−1 per opponent)"],["BAR",-d.opps,"Surrounded (−1 per opponent)"]];
   return []; }
 const MOVE_COST={"Near>Far":1,"Distant>Far":1,"Near>Distant":2,"Far>Distant":1,"Far>Near":1,"Distant>Near":2};
@@ -2582,6 +2594,8 @@ function offerCounter(p){ if(!regRule(ST,"counterDodge")) return; const A=tabOf(
 function offerParry(p,k){ const A=tabOf(p.fromId); if(!A||A===ST) return;
   prompt_("Parry","Free "+RNAME[k]+" vs "+p.from+" (0 AP).",[{label:RNAME[k]+" "+p.from,fn:"counterGo",arg:{k,vs:p.fromId,kind:"parry"},cls:"primary"},{label:"Skip",fn:"none"}]); }
 // a Counter Dodge roll lands automatically unless the target has Don't Think, Feel (then it waits for their answer)
+// a reaction the rules make automatic (autoReact slot, e.g. Wall): run as the target when the roll arrives; negated, it's taken off
+function autoReact(t,p){ if(!REG_N||!auto("autoReact")) return false; const prev=ST; ST=t; C=compute(ST); try{ const r=regFirst("autoReact",ST,p); if(!r) return false; if(r.negate){ takeIncoming(p.id); tellAttacker(p,r.txt); } log(r.name||"Reaction",p.from+"'s "+p.label+": "+r.txt); commit(); return true; } finally{ ST=prev; C=compute(ST); } }
 function autoHit(t,p){ if(!auto("counterAuto")||hasName(t,DTF)) return false; const prev=ST; ST=t; C=compute(ST); try{ ENC_ACT.incAccept({dataset:{id:p.id}}); } finally{ ST=prev; C=compute(ST); } return true; }
 
 const REACT_FN={
@@ -2879,6 +2893,7 @@ const AUTO_INFO=[
     ["turnTimers","Effect timers count down","Status and temporary effect durations go down by 1 and expire."],["turnOther","Other counters","Refractory period, pregnancy and Mana Aura upkeep advance."]]],
   ["Incoming rolls",[["recvMods","Damage adjustments","Damage Received, Damage Negation, Godly and cybernetic halving are applied when a hit is accepted."],
     ["counterAuto","Counter Dodge hits automatically","Undodgeable Counter Dodge rolls are applied to the target without a prompt."],
+    ["autoReact","Automatic reactions","Reactions the rules make automatic take an incoming roll as it arrives (Wall)."],
     ["openOnIncoming","Open the Actions and Reactions","The Actions and Reactions opens when a roll arrives."]]],
   ["Abilities & items",[["abilityCost","Abilities spend their cost","Using an ability in the Abilities panel deducts its AP / SP / PP / Mana / HP and tracks once-per-turn use."],
     ["equipAP","Equipping costs AP in battle","Equipping or unequipping an item costs 1 AP and clothing 2 AP during a battle (Quick Draw and Swift Withdraw reduce items, Quick Change reduces clothing, Quick Retrieval makes picking up free)."]]],
@@ -2973,7 +2988,10 @@ function useAbility(n,inputs){ const row=abilEntries().find(([e])=>e.n===n); if(
 // Effects applied to the chosen target (or the caster) when a Neutral-Action Magic Trait Spell is cast.
 const NEG_TEMP=t=>t.mods&&Object.values(t.mods).some(v=>+v<0);
 const SPELL_FX={};
-function spellFx(ts){ const f=SPELL_FX[ts.name]; if(!f) return ""; const t=(ST.roll.vs&&tabOf(ST.roll.vs))||ST; return " · "+f(t,tsTier(ts)); }
+// spellMulti on the record (Pain To Pleasure): an AOE / Omni cast applies the spell slot to every target, not only the one picked
+function spellFx(ts){ const f=SPELL_FX[ts.name]; if(!f) return ""; const R=REGS[ts.name];
+  if(R&&R.spellMulti&&tsType(ts)!=="Single"){ const T=fxTargets(ts).filter(t=>t!==ST); return T.length?" · "+T.map(t=>f(t,tsTier(ts))).join(" · "):" · no one to target"; }
+  const t=(ST.roll.vs&&tabOf(ST.roll.vs))||ST; return " · "+f(t,tsTier(ts)); }
 
 const ABIL_ACT={
   useAbil(el){ const row=el.closest(".abil"); const inp={}; row.querySelectorAll(".abil-in").forEach(x=>inp[x.dataset.in]=x.value); useAbility(el.dataset.n,inp); },
@@ -3676,6 +3694,7 @@ Object.assign(RX,{
 //                  milkStore    milkKeep            MJ, source id            text: it stored the Milk (Pressure Tank)
 //                  milkGuard    milkContact         source, ingested         truthy: the Milk doesn't touch them (Unsullied Body)
 //                  milk         milkContact         source, ingested         text: Milk from someone touched them (Info Seducer)
+//                  autoReact    autoReact           the incoming roll        {negate, txt, name}: a reaction that happens by itself as the roll arrives (Wall)
 //   item records:  itemHit(st, o, attacker, p) → {txt, done}: the item itself was aimed at (Hardening Glue, Pasties); done skips the OD damage
 //                  destroyed(st, o) → text: its OD reached 0 (Pressure Tank loses its Milk)
 //                  semenGuard   bcSemen (receiver)  hole, from               true = the semen slots get guarded = true
@@ -3767,13 +3786,13 @@ Object.assign(RX,{
 const REGS={}; let REG_N=0; const REG_ALWAYS={}, REG_AURA={}, REG_APPLIED={};
 const REG_BEFORE=new Set(["block","preRoll","sensPre","sync","clothHitBefore","effectIn"]);
 const REG_HOOKS=["mods","dice","caps","tierGate","tempMods","itemWeightX","noSacrifice","sync","block","preRoll","raw","damageX","afterRoll","rollAborted","apCost","manaCost","send","targeted","chain","targetPen","diceVs","diceAgainst","landed","struck","damaged","defended","missed","accepted","curseInflicted","effectIn","statusAdded","sensPre","sensPost","sensResult","ejac","semen","cum","clothHitBefore","clothHit","clothHitBy","itemEPD","peApplied","turnStart","battleStart","battleEnd","rest","moved","rollUI","rowUI","bcRowUI","immuneTest",
-  "hurt","defeat","bound","lewdHit","sensSkip","sensMid","sensPenalty","ejacMana","corrGainX","imbueAllow","rxBlock","elemSure","itemTargets","itemTargetHit","equipDeny","staysAirborne","milkStore","milkGuard","milk","semenGuard","restBlock","ppChange","pp100","moveBlock","curseLimit","cursePlaced","resistCurse","curseControls",
+  "hurt","defeat","bound","lewdHit","sensSkip","sensMid","sensPenalty","ejacMana","corrGainX","imbueAllow","rxBlock","elemSure","itemTargets","itemTargetHit","equipDeny","staysAirborne","milkStore","milkGuard","milk","autoReact","semenGuard","restBlock","ppChange","pp100","moveBlock","curseLimit","cursePlaced","resistCurse","curseControls",
   "afterHit","animaHit","trueOut","trueImmune","trueParts","trueTaken","trueDealt","sensSkipPost","orgasm","ejacRow","ejacGift","cumInto","lactResist","releaseBlock","releaseBlockBy",
   "resizeKeep","moveStop","companions","trapImmune","corrWatch","groupMods","actGate","targets","grantOut","grantIn","imbueMax","imbueCap","imbueCombo","physStatus","imbueCost","castCost","castBlock","castPaid",
   "coverMana","voiced","chargeCushion","chargeAttract","shadowFree","feedMilk","copyKeep","carryAP","techPart","trackerUI","rxButtons","moveCost",
   "extraWeight","barrierDice","senDice","animaPay","chargeSpell","clothRepaired","offensiveRoll","lactManaFree","defeatGuard","blessingDrop","rangeOK","rangeMod","elemTaken","epGain","barrierResult","defendResult"];
 const REG_SLOTS=new Set(REG_HOOKS.concat(["name","book","order","orders","note","commit","immune","aura","always","onSpecial","onSpecialUsed","onSpell","onSpellCast","onAbility","boostScale","rules","boostRules","boosts","boostKey","boostTier","prompts","trackers","actions","manualUI","rowStatus",
-  "ability","special","spell","spellFx","spellLand","reaction","curse","manual","apOnly","advanced","imbue","blessing","boosts",
+  "ability","special","spell","spellFx","spellLand","spellMulti","reaction","curse","manual","apOnly","advanced","imbue","blessing","boosts",
   "item","proficiency","use","equip","unequip","dropped","itemUI","applied","worn","peUI","peActions","stack","peStr","itemOpts","equipBlock","wornImmune","itemHit","destroyed"]));   // the last line: Item slots (reg/item.js)
 const REG_BOOKS=["Body","Soul","Physical","Magic","BCTrait","Blessing","Curse","Item"];
 function REG(name,rec){ if(REGS[name]) throw new Error("REG: "+name+" registered twice");
@@ -5577,9 +5596,9 @@ REG("Polemokinesis",{
 REG("Popularity Contest",{
   order:30,
   // a roll of at least half the target's Max SP succeeds outright (while SP > 0)
-  send(st,o,P,t,info){ const type=rollInfoType(info); if(st.cur.sp>0&&OFFR.includes(type)&&info.pct!=null){ const raw=Math.round(info.pct*(C.dice[type]||100)), need=fl((computeFor(t).stats.SP|0)/2); if(raw>=need){ P.def=[]; P.label+=" (Popularity Contest: "+raw+" ≥ "+need+", succeeds)"; } } },
+  send(st,o,P,t,info){ const type=rollInfoType(info); if(st.cur.sp>0&&OFFR.includes(type)&&info.pct!=null){ const raw=Math.round(info.pct*(C.dice[type]||100)), need=fl((computeFor(t).stats.SP|0)/2); if(raw>=need){ P.def=[]; P.label+=" (Popularity Contest: "+raw+" ≥ "+need+", succeeds)"; } P.top=raw>=need; P.bot=raw<need; } },   // what the top / bottom 20% triggers follows success / failure
   // defending works the same way: the die (no modifiers) at least half the attacker's Max SP wins
-  defendResult(st,o,win,p,k,lc){ const A=tabOf(p.fromId); if(win||!(st.cur.sp>0)||!A||!lc||!["EVA","ESC","STR","RES","SHD","BAR"].includes(k)) return win; const need=fl((computeFor(A).stats.SP|0)/2); if((lc.raw|0)>=need){ log("Popularity Contest","Roll "+lc.raw+" ≥ "+need+" (half "+tabName(A)+"'s Max SP): succeeds"); return true; } return win; },
+  defendResult(st,o,win,p,k,lc){ const A=tabOf(p.fromId); if(!(st.cur.sp>0)||!A||!lc||!["EVA","ESC","STR","RES","SHD","BAR"].includes(k)) return win; if(win){ lc.top=true; lc.bot=false; return win; } const need=fl((computeFor(A).stats.SP|0)/2); if((lc.raw|0)>=need){ lc.top=true; lc.bot=false; log("Popularity Contest","Roll "+lc.raw+" ≥ "+need+" (half "+tabName(A)+"'s Max SP): succeeds"); return true; } lc.top=false; lc.bot=true; return win; },
   // at 0 SP: a penalty equal to Max SP
   mods(st,o){ const mx=st.cur._spMax|0; if((st.cur.sp|0)<=0&&mx) return ["ATT","LEW","GRA","VIO","CUR","EVA","ESC","STR","RES","SHD","BAR"].map(k=>[k,-mx,"Popularity Contest (0 SP)"]); },
   sync(st,o){ st.cur._spMax=computeFor(st).stats.SP|0; }
@@ -5832,8 +5851,11 @@ REG("Adoptive Muscle Memory",{
   ability: {cost:{AP:1},ui:()=>{ const L=copyTraitOptions("Physical"); return L.length?sel("",L,"",'class="abil-in" data-in="k" style="width:auto"'):'<span class="tiny muted">no Physical Traits seen</span>'; },use:i=>i.k?copyTrait(i.k,"Adoptive Muscle Memory"):false}
 });
 REG("Afterimage",{
+  order:20,
+  // an AOE / Omni roll that reaches them: −10 per copy (no decoy roll)
+  targeted(st,o,P){ const e=fxNamed(st,"Afterimage"); if(!P.multi||!e||!(e.dolls>0)||!(P.total>0)) return; const x=10*e.dolls; P.total=Math.max(1,P.total-x); P.label+=" (Afterimage −"+x+")"; },
   ability: {cost:{},ok:()=>C.parts.filter(p=>/Leg|Snake/.test(p.n)).some(p=>C.hpOf(p.n)<=0||ST.bound[p.n])?"A Leg or the Snake Body is Bound or at 0 HP":"",ui:()=>numIn("copies",1),use:i=>{ const n=Math.max(1,+i.n||1); if(auto("abilityCost")){ if(ST.cur.ap<n){ note("Afterimage needs "+n+" AP."); return false; } ST.cur.ap-=n; }
-    addEffect(ST,{name:"Afterimage",src:"Afterimage",unique:1,turns:1,dolls:n,flags:{decoy:"keep",freeMove:1},note:n+" copies: a single-target roll at them rolls d"+(n+1)+" first and only targets the Original on a 1 (then every copy goes); AOE / Omni: −"+10*n+" to the roll (by hand)"}); return n+" copies for 1 turn"+(auto("abilityCost")?" (−"+n+" AP)":""); }}
+    addEffect(ST,{name:"Afterimage",src:"Afterimage",unique:1,turns:1,dolls:n,flags:{decoy:"keep",freeMove:1},note:n+" copies: a single-target roll at them rolls d"+(n+1)+" first and only targets the Original on a 1 (then every copy goes); AOE / Omni: −"+10*n+" to the roll"}); return n+" copies for 1 turn"+(auto("abilityCost")?" (−"+n+" AP)":""); }}
 });
 REG("Alert",{
   rules: {alert:1}
@@ -7096,6 +7118,8 @@ REG("Overwhelming Force",{
   spellFx: ()=>({flags:{noMove:1,moveBpd:120,dmgTakenX:0.25},mods:{EVA:-25,ESC:25,STR:25,"BPD*":2},note:"Lead Weight Evasion penalty and Escape / Struggle bonuses ×2, BPD ×4, Direct Damage taken ¼; can't move except by Teleportation / Exchange (unless BPD 120+)"})
 });
 REG("Pain To Pleasure",{
+  // AOE / Omni casts bond every target
+  spellMulti: 1,
   spell: bondSpell("Pain To Pleasure")
 });
 // Pasteurized Milk gives the Traits of whoever it came from (trk mjBy): pick a source with enough Milk, then one of their Traits
@@ -7417,6 +7441,9 @@ function wallBreak(O,extra){ const W=O.cur.wall; O.cur.wall=null; const cd=(wall
   if(W&&W.mana&&wallSpec(O,"Barrier Refund")){ const mx=computeFor(O).stats.MM; O.cur.mm=Math.min(Math.max(mx,O.cur.mm),O.cur.mm+W.mana); t+=" · Barrier Refund: +"+W.mana+" Mana"; } return t; }
 const WALL_ELEM=/^(Incendium|Fulgur|Glacialis|Terra|Ventus|Nympha)/;
 REG("Wall",{
+  order:20,
+  // every Offensive Roll is taken by Wall as it arrives (theirs, or a Barrier Guardian's); the reaction button stays for "by hand"
+  always: {autoReact(st,p){ if(!wallFor(st)||!(OFFR.includes(p.type)||p.type==="SPELL")) return; const r=REGS.Wall.reaction.run(p); return Object.assign({name:"Wall"},r); }},
   reaction: {has:()=>!!wallFor(ST),when:p=>OFFR.includes(p.type)||p.type==="SPELL",label:"Wall takes it",run:p=>{ const O=wallFor(ST), W=O.cur.wall, by=O===ST?"":" ("+tabName(O)+"'s, Barrier Guardian)";
     if(p.imbue&&p.imbue.some(n=>/Sacratus/.test(n))||/Rune Trap/.test(p.label)) return {txt:"bypasses Wall"};
     const A=tabOf(p.fromId), hurts=p.type==="ATT"||p.type==="SPELL", x=[];
@@ -7426,7 +7453,7 @@ REG("Wall",{
     if(W.hp<=0&&wallSpec(O,"Shatter Resistant")&&!W.held){ W.hp=1; W.held=1; x.push("Shatter Resistant: holds at 1 HP (once per Wall)"); }
     const near=A&&!isAlly(A,O)&&rangeBetween(O,A)==="Near";
     // Counter Barrier: a chunk of Wall flies back at a Near attacker who damaged it (avoidable against the Wall's Barrier Roll)
-    if(near&&d>0&&wallSpec(O,"Counter Barrier")){ pushIncoming(A,O,{type:"ATT",label:"Counter Barrier (chunk of Wall)",total:W.roll,dmg:d,part:"Main Body"}); x.push("Counter Barrier: "+d+" damage sent at "+tabName(A)); }
+    if(near&&d>0&&wallSpec(O,"Counter Barrier")){ pushIncoming(A,O,{type:"ATT",label:"Counter Barrier (chunk of Wall)",total:W.roll,dmg:d,part:computeFor(A).parts.some(x=>x.n===O.cur.counterPart)?O.cur.counterPart:"Main Body"}); x.push("Counter Barrier: "+d+" damage sent at "+tabName(A)); }
     // Bounce: a Near Physical Attack is reflected; unavoidable on the attacking body part, ranged ones can be avoided
     if(near&&p.type==="ATT"&&wallSpec(O,"Bounce")){ if(isRanged(p)){ pushIncoming(A,O,{type:"ATT",label:"Bounce (reflected "+p.label+")",total:W.roll,dmg:p.dmg|0,part:"Main Body"}); x.push("Bounce: reflected at "+tabName(A)); }
       else x.push("Bounce: "+hitTab(A,p.using||"Main Body",p.dmg|0)); }
@@ -7435,7 +7462,7 @@ REG("Wall",{
   ability: {cost:{AP:1},
     ok:()=>{ if(ST.cur.wall) return wallSpec(ST,"Barrier Burst")?"":"Wall is already up"; if((ST.cur.wallCD|0)>=ST.cur.turn) return "Cooldown: castable again on turn "+((ST.cur.wallCD|0)+1); if(!C.dice.BAR) return "Can't make Barrier Rolls";
       const th=wallSpec(ST,"Energy Efficient Barrier")?50:100; return ST.cur.mm<th?"Needs "+th+" Mana to start a Barrier Roll":""; },
-    ui:()=>ST.cur.wall?'<span class="tiny muted">Barrier Burst at</span>'+sel("",ENC.groups.map(g=>[g.id,groupLabel(g)]),(groupOf(ST)||{}).id||"",'class="abil-in" data-in="k" style="width:auto"')
+    ui:()=>ST.cur.wall?'<span class="tiny muted">Barrier Burst at</span>'+sel("",ENC.groups.map(g=>[g.id,groupLabel(g)]),(groupOf(ST)||{}).id||"",'class="abil-in" data-in="k" style="width:auto"')+(wallSpec(ST,"Counter Barrier")?'<span class="tiny muted">Counter Barrier aims at</span>'+sel("cur.counterPart",["Main Body","Head","Left Arm","Right Arm","Left Leg","Right Leg"],ST.cur.counterPart||"Main Body"):"")
       :wallSpec(ST,"Energy Efficient Barrier")?sel("",[["50","d50"],["100","d100"]],"50",'class="abil-in" data-in="k" style="width:auto"'):"",
     use:i=>{ const W=ST.cur.wall;
       // Barrier Burst: the Wall becomes an AOE Physical Attack, damage = its remaining HP; +1 turn of cooldown
@@ -9777,6 +9804,7 @@ function doCombatRoll(){ HID_E=null;
       else if(!R.weapon&&cl&&regBoost(ST,"clawDouble")&&(/Hands/.test(cn)&&/Arm/.test(pt)||/Feet/.test(cn)&&/Leg/.test(pt))){ dmg*=2; extra.push("Claws ×2 (Draconic Spirit)"); } }
     if(auto("dmgRules")&&spell&&imb.length&&/Tongue/.test(R.part||"")&&regBoost(ST,"tongueDouble")){ dmg*=2; extra.push("Tongue ×2 (Draconic Spirit)"); }
     if(sr&&sr.halfDmg){ dmg=fl(dmg/2); extra.push(sr.name+" ½"); }
+    if(C.horde&&C.horde.idx>1&&key==="ATT"){ dmg*=C.horde.idx; extra.push("Horde ("+C.horde.name+") ×"+C.horde.idx); }   // Direct Damage by Unit Size
     { const T0=rollTargets()[0]; if(T0&&T0.enemy&&T0.enemy.horde&&regBoost(ST,"hordeDouble")){ dmg*=2; extra.push("One-Man Army ×2 vs a Horde"); } if(T0&&(ENC.infoSeduced||[]).some(x=>x.t===TAB_ID(T0)&&x.side===sideOf(ST))){ dmg*=2; extra.push("Info Seducer ×2"); } }
     { const ak=spell?"SPELL":"PHYS"; if(autoSugNow(ak)){ dmg*=3; extra.push("Autosuggestion ×3"); } const aq=ST.cur.autoSugQuarter; if(aq&&aq.turn===ST.cur.turn&&aq.k.includes(ak)){ dmg=fl(dmg/4); extra.push("Autosuggestion backlash ¼"); } }
     if(R.assassin&&regRule(ST,"assassin")){ dmg*=2; extra.push("Assassin ×2"); R.assassin=false; }

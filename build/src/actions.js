@@ -146,6 +146,7 @@ function doCombatRoll(){ HID_E=null;
       else if(!R.weapon&&cl&&regBoost(ST,"clawDouble")&&(/Hands/.test(cn)&&/Arm/.test(pt)||/Feet/.test(cn)&&/Leg/.test(pt))){ dmg*=2; extra.push("Claws ×2 (Draconic Spirit)"); } }
     if(auto("dmgRules")&&spell&&imb.length&&/Tongue/.test(R.part||"")&&regBoost(ST,"tongueDouble")){ dmg*=2; extra.push("Tongue ×2 (Draconic Spirit)"); }
     if(sr&&sr.halfDmg){ dmg=fl(dmg/2); extra.push(sr.name+" ½"); }
+    if(C.horde&&C.horde.idx>1&&key==="ATT"){ dmg*=C.horde.idx; extra.push("Horde ("+C.horde.name+") ×"+C.horde.idx); }   // Direct Damage by Unit Size
     { const T0=rollTargets()[0]; if(T0&&T0.enemy&&T0.enemy.horde&&regBoost(ST,"hordeDouble")){ dmg*=2; extra.push("One-Man Army ×2 vs a Horde"); } if(T0&&(ENC.infoSeduced||[]).some(x=>x.t===TAB_ID(T0)&&x.side===sideOf(ST))){ dmg*=2; extra.push("Info Seducer ×2"); } }
     { const ak=spell?"SPELL":"PHYS"; if(autoSugNow(ak)){ dmg*=3; extra.push("Autosuggestion ×3"); } const aq=ST.cur.autoSugQuarter; if(aq&&aq.turn===ST.cur.turn&&aq.k.includes(ak)){ dmg=fl(dmg/4); extra.push("Autosuggestion backlash ¼"); } }
     if(R.assassin&&regRule(ST,"assassin")){ dmg*=2; extra.push("Assassin ×2"); R.assassin=false; }

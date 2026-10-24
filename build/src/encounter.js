@@ -131,7 +131,7 @@ function sendIncoming(info){
   const R=ST.roll; const type=info.spell?"SPELL":info.key; if(!(OFFR.includes(type)||type==="SPELL")) return "";
   const T=rollTargets(); if(!T.length) return ""; const multi=multiTarget();
   let autoN=0, immune=[]; T.forEach(t=>{ const tC=computeFor(t); if(type==="CUR"&&regRule(t,"curseImmune")){ immune.push(tabName(t)); return; } if(type==="SPELL"&&(fxFlag(t,"immuneMagic")||regRule(t,"magicNull"))){ immune.push(tabName(t)); return; } if(["ATT","GRA","LEW","VIO"].includes(type)&&!info.ts&&!(info.imb&&info.imb.length)&&fxFlag(t,"immunePhys")){ immune.push(tabName(t)); return; }
-    const P=({id:uid(),fromId:TAB_ID(ST),from:tabName(ST),type,label:info.label+(multi?" ("+(rollMode()==="omni"?"Omni":"AOE")+")":""),total:info.total,top:info.top,dmg:info.dmg|0,using:R.part||"",part:info.sr&&info.sr.part?info.sr.part:multi?"Main Body":(R.vsPart||"Main Body"),multi,cloth:multi?null:clothPayload(t),item:multi?null:itemPayload(t),zone:R.vsZone||"P",bstr:50+((C.stats.BPD|0)-(tC.stats.BPD|0)),fromEnemy:ST.id.type==="Enemy",done:[],tried:[],t:Date.now(),textSpell:info.ts||null,undodge:!!(info.counter||info.unavoid),parry:!!info.parry});
+    const P=({id:uid(),fromId:TAB_ID(ST),from:tabName(ST),type,label:info.label+(multi?" ("+(rollMode()==="omni"?"Omni":"AOE")+")":""),total:info.total,top:info.top,dmg:info.dmg|0,using:R.part||"",part:info.sr&&info.sr.part?info.sr.part:multi?"Main Body":(R.vsPart||"Main Body"),multi,cloth:multi?null:clothPayload(t),item:multi?null:itemPayload(t),zone:R.vsZone||"P",bstr:50+((C.stats.BPD|0)-(tC.stats.BPD|0)),fromEnemy:ST.id.type==="Enemy",done:[],tried:[],t:Date.now(),textSpell:info.ts||null,undodge:!!(info.counter||info.unavoid),parry:!!info.parry}); itemAimDef(P);
     if(info.pierce&&info.pierce.length){ P.pierce=info.pierce.slice(); P.noBar=1; P.bypass=[...new Set(info.bypass)]; }
     if(info.sr){ const S=info.sr; P.sr=S.name; if(S.def) P.def=S.def.slice(); if(S.defDice) P.defDice=S.defDice; if(S.zone) P.zone=S.zone; if(S.info) Object.assign(P,S.info()); }
     if(info.imb&&info.imb.length){ P.imbue=info.imb.slice(); info.imb.forEach(n=>{ if(IMBUE[n].send) Object.assign(P,IMBUE[n].send); }); if(info.imb.includes("Glacialis: Pure")) P.iceRoll=R.iceRoll||"EVA"; { const sp=info.spell, md=R.spMode||"Normal"; let dp=sp?sp.dmg:fl(C.stats.BPD*C.pdFactor); P.dmgPotBase=dp; if(sp&&/Rapid/.test(md)) dp=fl(dp/4); if(sp&&/Power/.test(md)) dp*=3; P.dmgPot=dp; }
@@ -147,7 +147,7 @@ function sendIncoming(info){
     if(type==="VIO"&&/Cock|Tentacle/.test(R.part||"Cock")){ const fb=fistDeepBonus(t,{P:"Pussy",A:"Ass"}[P.zone]); if(fb){ P.total+=fb; P.label+=" (+30 Fist Deep)"; } }
     regSendFire(ST,t,P,info,"@5.025-10");
     bcSend(P,t); if(P.immuneLofty){ immune.push(tabName(t)); return; }
-    (t.incoming=t.incoming||[]).push(P); if(info.counter&&P.undodge&&autoHit(t,P)) autoN++; });
+    (t.incoming=t.incoming||[]).push(P); if(info.counter&&P.undodge&&autoHit(t,P)) autoN++; else autoReact(t,P); });
   if(R.trick) R.trick=false; delete R._free;
   layoutFollow(T);
   return " · sent to "+T.filter(t=>!immune.includes(tabName(t))).map(tabName).join(", ")+(autoN?" (Counter Dodge: hits automatically)":"")+(immune.length?" · immune: "+immune.join(", "):"");
@@ -210,6 +210,8 @@ const ENC_ACT={
     log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); },
   incNegate(el){ const p=takeIncoming(el.dataset.id); if(!p) return; log("Negated "+p.from+"'s "+p.label+" ("+p.total+")",""); tellAttacker(p,"Negated"); commit(); },
   incDefend(el){ const L=ST.incoming||[]; const p=L.find(x=>x.id===el.dataset.id); if(!p) return; const k=el.dataset.k; const R=ST.roll;
+    // a Broken Leg: Evading costs 1 AP
+    if(k==="EVA"&&ST.status.some(s=>s.name==="Broken"&&/Leg/.test(s.part||""))&&auto("abilityCost")){ if((ST.cur.ap|0)<1){ note("A Broken Leg: Evading costs 1 AP."); return; } ST.cur.ap--; log("Broken Leg","Evading costs 1 AP"); }
     const keep={type:R.type,part:R.part,vs:R.vs,override:R.override,ovr:R.ovr}; R.type=k; R.vs=""; if(C.parts.some(x=>x.n===p.part)&&k==="ESC") R.part=p.part; if(p.defDice&&p.defDice[k]){ R.override=true; R.ovr=p.defDice[k]; } const prev=R.lastC; R.noBonus=k==="EVA"&&!!p.noEvaBonus; R.vsKind=defKinds(p); doCombatRoll(); delete R.noBonus; delete R.vsKind; Object.assign(R,keep);
     if(R.lastC===prev){ commit(); return; } const t=evaHalfOf(p,k,R.lastC.total); let win=p.under?t<p.total:ST.id.type==="Enemy"?t>p.total:t>=p.total;
     win=regReduce("defendResult",ST,win,p,k,R.lastC);

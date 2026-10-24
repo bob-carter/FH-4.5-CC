@@ -695,6 +695,8 @@ REG("Overwhelming Force",{
   spellFx: ()=>({flags:{noMove:1,moveBpd:120,dmgTakenX:0.25},mods:{EVA:-25,ESC:25,STR:25,"BPD*":2},note:"Lead Weight Evasion penalty and Escape / Struggle bonuses ×2, BPD ×4, Direct Damage taken ¼; can't move except by Teleportation / Exchange (unless BPD 120+)"})
 });
 REG("Pain To Pleasure",{
+  // AOE / Omni casts bond every target
+  spellMulti: 1,
   spell: bondSpell("Pain To Pleasure")
 });
 // Pasteurized Milk gives the Traits of whoever it came from (trk mjBy): pick a source with enough Milk, then one of their Traits
@@ -1016,6 +1018,9 @@ function wallBreak(O,extra){ const W=O.cur.wall; O.cur.wall=null; const cd=(wall
   if(W&&W.mana&&wallSpec(O,"Barrier Refund")){ const mx=computeFor(O).stats.MM; O.cur.mm=Math.min(Math.max(mx,O.cur.mm),O.cur.mm+W.mana); t+=" · Barrier Refund: +"+W.mana+" Mana"; } return t; }
 const WALL_ELEM=/^(Incendium|Fulgur|Glacialis|Terra|Ventus|Nympha)/;
 REG("Wall",{
+  order:20,
+  // every Offensive Roll is taken by Wall as it arrives (theirs, or a Barrier Guardian's); the reaction button stays for "by hand"
+  always: {autoReact(st,p){ if(!wallFor(st)||!(OFFR.includes(p.type)||p.type==="SPELL")) return; const r=REGS.Wall.reaction.run(p); return Object.assign({name:"Wall"},r); }},
   reaction: {has:()=>!!wallFor(ST),when:p=>OFFR.includes(p.type)||p.type==="SPELL",label:"Wall takes it",run:p=>{ const O=wallFor(ST), W=O.cur.wall, by=O===ST?"":" ("+tabName(O)+"'s, Barrier Guardian)";
     if(p.imbue&&p.imbue.some(n=>/Sacratus/.test(n))||/Rune Trap/.test(p.label)) return {txt:"bypasses Wall"};
     const A=tabOf(p.fromId), hurts=p.type==="ATT"||p.type==="SPELL", x=[];
@@ -1025,7 +1030,7 @@ REG("Wall",{
     if(W.hp<=0&&wallSpec(O,"Shatter Resistant")&&!W.held){ W.hp=1; W.held=1; x.push("Shatter Resistant: holds at 1 HP (once per Wall)"); }
     const near=A&&!isAlly(A,O)&&rangeBetween(O,A)==="Near";
     // Counter Barrier: a chunk of Wall flies back at a Near attacker who damaged it (avoidable against the Wall's Barrier Roll)
-    if(near&&d>0&&wallSpec(O,"Counter Barrier")){ pushIncoming(A,O,{type:"ATT",label:"Counter Barrier (chunk of Wall)",total:W.roll,dmg:d,part:"Main Body"}); x.push("Counter Barrier: "+d+" damage sent at "+tabName(A)); }
+    if(near&&d>0&&wallSpec(O,"Counter Barrier")){ pushIncoming(A,O,{type:"ATT",label:"Counter Barrier (chunk of Wall)",total:W.roll,dmg:d,part:computeFor(A).parts.some(x=>x.n===O.cur.counterPart)?O.cur.counterPart:"Main Body"}); x.push("Counter Barrier: "+d+" damage sent at "+tabName(A)); }
     // Bounce: a Near Physical Attack is reflected; unavoidable on the attacking body part, ranged ones can be avoided
     if(near&&p.type==="ATT"&&wallSpec(O,"Bounce")){ if(isRanged(p)){ pushIncoming(A,O,{type:"ATT",label:"Bounce (reflected "+p.label+")",total:W.roll,dmg:p.dmg|0,part:"Main Body"}); x.push("Bounce: reflected at "+tabName(A)); }
       else x.push("Bounce: "+hitTab(A,p.using||"Main Body",p.dmg|0)); }
@@ -1034,7 +1039,7 @@ REG("Wall",{
   ability: {cost:{AP:1},
     ok:()=>{ if(ST.cur.wall) return wallSpec(ST,"Barrier Burst")?"":"Wall is already up"; if((ST.cur.wallCD|0)>=ST.cur.turn) return "Cooldown: castable again on turn "+((ST.cur.wallCD|0)+1); if(!C.dice.BAR) return "Can't make Barrier Rolls";
       const th=wallSpec(ST,"Energy Efficient Barrier")?50:100; return ST.cur.mm<th?"Needs "+th+" Mana to start a Barrier Roll":""; },
-    ui:()=>ST.cur.wall?'<span class="tiny muted">Barrier Burst at</span>'+sel("",ENC.groups.map(g=>[g.id,groupLabel(g)]),(groupOf(ST)||{}).id||"",'class="abil-in" data-in="k" style="width:auto"')
+    ui:()=>ST.cur.wall?'<span class="tiny muted">Barrier Burst at</span>'+sel("",ENC.groups.map(g=>[g.id,groupLabel(g)]),(groupOf(ST)||{}).id||"",'class="abil-in" data-in="k" style="width:auto"')+(wallSpec(ST,"Counter Barrier")?'<span class="tiny muted">Counter Barrier aims at</span>'+sel("cur.counterPart",["Main Body","Head","Left Arm","Right Arm","Left Leg","Right Leg"],ST.cur.counterPart||"Main Body"):"")
       :wallSpec(ST,"Energy Efficient Barrier")?sel("",[["50","d50"],["100","d100"]],"50",'class="abil-in" data-in="k" style="width:auto"'):"",
     use:i=>{ const W=ST.cur.wall;
       // Barrier Burst: the Wall becomes an AOE Physical Attack, damage = its remaining HP; +1 turn of cooldown

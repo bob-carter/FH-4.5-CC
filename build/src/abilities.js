@@ -14,6 +14,7 @@ const AUTO_INFO=[
     ["turnTimers","Effect timers count down","Status and temporary effect durations go down by 1 and expire."],["turnOther","Other counters","Refractory period, pregnancy and Mana Aura upkeep advance."]]],
   ["Incoming rolls",[["recvMods","Damage adjustments","Damage Received, Damage Negation, Godly and cybernetic halving are applied when a hit is accepted."],
     ["counterAuto","Counter Dodge hits automatically","Undodgeable Counter Dodge rolls are applied to the target without a prompt."],
+    ["autoReact","Automatic reactions","Reactions the rules make automatic take an incoming roll as it arrives (Wall)."],
     ["openOnIncoming","Open the Actions and Reactions","The Actions and Reactions opens when a roll arrives."]]],
   ["Abilities & items",[["abilityCost","Abilities spend their cost","Using an ability in the Abilities panel deducts its AP / SP / PP / Mana / HP and tracks once-per-turn use."],
     ["equipAP","Equipping costs AP in battle","Equipping or unequipping an item costs 1 AP and clothing 2 AP during a battle (Quick Draw and Swift Withdraw reduce items, Quick Change reduces clothing, Quick Retrieval makes picking up free)."]]],
@@ -108,7 +109,10 @@ function useAbility(n,inputs){ const row=abilEntries().find(([e])=>e.n===n); if(
 // Effects applied to the chosen target (or the caster) when a Neutral-Action Magic Trait Spell is cast.
 const NEG_TEMP=t=>t.mods&&Object.values(t.mods).some(v=>+v<0);
 const SPELL_FX={};
-function spellFx(ts){ const f=SPELL_FX[ts.name]; if(!f) return ""; const t=(ST.roll.vs&&tabOf(ST.roll.vs))||ST; return " · "+f(t,tsTier(ts)); }
+// spellMulti on the record (Pain To Pleasure): an AOE / Omni cast applies the spell slot to every target, not only the one picked
+function spellFx(ts){ const f=SPELL_FX[ts.name]; if(!f) return ""; const R=REGS[ts.name];
+  if(R&&R.spellMulti&&tsType(ts)!=="Single"){ const T=fxTargets(ts).filter(t=>t!==ST); return T.length?" · "+T.map(t=>f(t,tsTier(ts))).join(" · "):" · no one to target"; }
+  const t=(ST.roll.vs&&tabOf(ST.roll.vs))||ST; return " · "+f(t,tsTier(ts)); }
 
 const ABIL_ACT={
   useAbil(el){ const row=el.closest(".abil"); const inp={}; row.querySelectorAll(".abil-in").forEach(x=>inp[x.dataset.in]=x.value); useAbility(el.dataset.n,inp); },

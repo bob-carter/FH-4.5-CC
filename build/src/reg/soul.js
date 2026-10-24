@@ -462,9 +462,9 @@ REG("Polemokinesis",{
 REG("Popularity Contest",{
   order:30,
   // a roll of at least half the target's Max SP succeeds outright (while SP > 0)
-  send(st,o,P,t,info){ const type=rollInfoType(info); if(st.cur.sp>0&&OFFR.includes(type)&&info.pct!=null){ const raw=Math.round(info.pct*(C.dice[type]||100)), need=fl((computeFor(t).stats.SP|0)/2); if(raw>=need){ P.def=[]; P.label+=" (Popularity Contest: "+raw+" ≥ "+need+", succeeds)"; } } },
+  send(st,o,P,t,info){ const type=rollInfoType(info); if(st.cur.sp>0&&OFFR.includes(type)&&info.pct!=null){ const raw=Math.round(info.pct*(C.dice[type]||100)), need=fl((computeFor(t).stats.SP|0)/2); if(raw>=need){ P.def=[]; P.label+=" (Popularity Contest: "+raw+" ≥ "+need+", succeeds)"; } P.top=raw>=need; P.bot=raw<need; } },   // what the top / bottom 20% triggers follows success / failure
   // defending works the same way: the die (no modifiers) at least half the attacker's Max SP wins
-  defendResult(st,o,win,p,k,lc){ const A=tabOf(p.fromId); if(win||!(st.cur.sp>0)||!A||!lc||!["EVA","ESC","STR","RES","SHD","BAR"].includes(k)) return win; const need=fl((computeFor(A).stats.SP|0)/2); if((lc.raw|0)>=need){ log("Popularity Contest","Roll "+lc.raw+" ≥ "+need+" (half "+tabName(A)+"'s Max SP): succeeds"); return true; } return win; },
+  defendResult(st,o,win,p,k,lc){ const A=tabOf(p.fromId); if(!(st.cur.sp>0)||!A||!lc||!["EVA","ESC","STR","RES","SHD","BAR"].includes(k)) return win; if(win){ lc.top=true; lc.bot=false; return win; } const need=fl((computeFor(A).stats.SP|0)/2); if((lc.raw|0)>=need){ lc.top=true; lc.bot=false; log("Popularity Contest","Roll "+lc.raw+" ≥ "+need+" (half "+tabName(A)+"'s Max SP): succeeds"); return true; } lc.top=false; lc.bot=true; return win; },
   // at 0 SP: a penalty equal to Max SP
   mods(st,o){ const mx=st.cur._spMax|0; if((st.cur.sp|0)<=0&&mx) return ["ATT","LEW","GRA","VIO","CUR","EVA","ESC","STR","RES","SHD","BAR"].map(k=>[k,-mx,"Popularity Contest (0 SP)"]); },
   sync(st,o){ st.cur._spMax=computeFor(st).stats.SP|0; }

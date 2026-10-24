@@ -4,8 +4,11 @@ REG("Adoptive Muscle Memory",{
   ability: {cost:{AP:1},ui:()=>{ const L=copyTraitOptions("Physical"); return L.length?sel("",L,"",'class="abil-in" data-in="k" style="width:auto"'):'<span class="tiny muted">no Physical Traits seen</span>'; },use:i=>i.k?copyTrait(i.k,"Adoptive Muscle Memory"):false}
 });
 REG("Afterimage",{
+  order:20,
+  // an AOE / Omni roll that reaches them: −10 per copy (no decoy roll)
+  targeted(st,o,P){ const e=fxNamed(st,"Afterimage"); if(!P.multi||!e||!(e.dolls>0)||!(P.total>0)) return; const x=10*e.dolls; P.total=Math.max(1,P.total-x); P.label+=" (Afterimage −"+x+")"; },
   ability: {cost:{},ok:()=>C.parts.filter(p=>/Leg|Snake/.test(p.n)).some(p=>C.hpOf(p.n)<=0||ST.bound[p.n])?"A Leg or the Snake Body is Bound or at 0 HP":"",ui:()=>numIn("copies",1),use:i=>{ const n=Math.max(1,+i.n||1); if(auto("abilityCost")){ if(ST.cur.ap<n){ note("Afterimage needs "+n+" AP."); return false; } ST.cur.ap-=n; }
-    addEffect(ST,{name:"Afterimage",src:"Afterimage",unique:1,turns:1,dolls:n,flags:{decoy:"keep",freeMove:1},note:n+" copies: a single-target roll at them rolls d"+(n+1)+" first and only targets the Original on a 1 (then every copy goes); AOE / Omni: −"+10*n+" to the roll (by hand)"}); return n+" copies for 1 turn"+(auto("abilityCost")?" (−"+n+" AP)":""); }}
+    addEffect(ST,{name:"Afterimage",src:"Afterimage",unique:1,turns:1,dolls:n,flags:{decoy:"keep",freeMove:1},note:n+" copies: a single-target roll at them rolls d"+(n+1)+" first and only targets the Original on a 1 (then every copy goes); AOE / Omni: −"+10*n+" to the roll"}); return n+" copies for 1 turn"+(auto("abilityCost")?" (−"+n+" AP)":""); }}
 });
 REG("Alert",{
   rules: {alert:1}
