@@ -94,9 +94,10 @@ function abilRow(e,A,o){ const c=abilCost(e,A), once=abilOnce(e,A), used=abilUse
   return `<div class="abil flex small" data-n="${esc(e.n)}"><b class="abil-n" data-tip="${abilTip(e,A,c,tg)}">${esc(A&&A.name||e.n)}</b>${implChip(e,1)}${costTxt?`<span class="chip">${esc(costTxt.trim())}</span>`:""}${once?`<span class="chip">once per ${once}</span>`:""}${A&&A.ui?A.ui():""}<button class="sm ${on?"primary":"alt"}" data-a="useAbil" data-n="${esc(e.n)}" ${used||why?"disabled":""} title="${esc(why||(used?"Already used":""))}">${on?"On":used?"Used":"Use"}</button>${why?`<span class="tiny muted">${esc(why)}</span>`:""}${!A?`<span class="tiny muted">${tg?"effect: its toggle":"apply by hand"}</span>`:""}</div>`; }
 // Abilities and Situational toggles: two cards side by side (one column on narrow screens)
 function abilitiesHTML(){ const L=abilEntries(), T=activeToggleRows(); if(!L.length&&!T.length) return "";
-  const ab=L.length?`<div class="card abilities" data-j="abil"><h4>Abilities <span class="r tiny muted">${auto("abilityCost")?"costs spent automatically":"costs not spent (Automation)"}</span></h4>${L.map(([e,A,o])=>abilRow(e,A,o)).join("")}</div>`:"";
-  const tg=T.length?`<div class="card abilities"><h4>Situational toggles <span class="r tiny muted">same as on the entry cards</span></h4>${T.join("")}</div>`:"";
-  return `<div class="grid g2 abilgrid">${ab}${tg}</div>`; }
+  // one full-width card: abilities, then the situational toggles
+  const ab=L.length?`<h4>Abilities <span class="r tiny muted">${auto("abilityCost")?"costs spent automatically":"costs not spent (Automation)"}</span></h4>${L.map(([e,A,o])=>abilRow(e,A,o)).join("")}`:"";
+  const tg=T.length?`<h4${L.length?' style="margin-top:12px"':""}>Situational toggles <span class="r tiny muted">same as on the entry cards</span></h4>${T.join("")}`:"";
+  return `<div class="card abilities abilwide" data-j="abil" style="margin-bottom:12px">${ab}${tg}</div>`; }
 function useAbility(n,inputs){ const row=abilEntries().find(([e])=>e.n===n); if(!row) return; const [e,A]=row; if(abilUsed(e,A)) return;
   const why=A&&A.ok?A.ok():""; if(why){ note(why); return; }
   const c=abilCost(e,A); if(auto("abilityCost")){ if((c.AP|0)>ST.cur.ap){ note(e.n+" needs "+c.AP+" AP."); return; } if((c.SP|0)>ST.cur.sp){ note(e.n+" needs "+c.SP+" SP."); return; } if((c.MM|0)>ST.cur.mm){ note(e.n+" needs "+c.MM+" Mana."); return; } }

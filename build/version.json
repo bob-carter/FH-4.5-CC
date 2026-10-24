@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.4.33",
+  "version": "0.5.0",
   "changelog": [
+    {
+      "v": "0.5.0",
+      "date": "2026-10-24",
+      "notes": [
+        "Asynchronous play: every Combat Roll carries an import code (also with no target); combat-log lines copy their code; Import roll (button / Ctrl+V): to the matching name or the active character, a stand-in for an unknown roller; reactionary effects on an imported roller logged with their own code that applies to the active character; settings: copy format (text + code / text / code), refuse duplicate imports; Rewind screen (last 10 turn-end snapshots per character, diff, report-only links); Abilities and Situational toggles in one full-width card"
+      ]
+    },
     {
       "v": "0.4.33",
       "date": "2026-10-24",

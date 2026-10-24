@@ -136,10 +136,8 @@ function armorDie(st,part,p){ if(!armorCovers(st,part)) return 0; let d=fl(armor
 function recvAdj(type,d,p){ if(!auto("recvMods")) return {d,txt:""}; if(regRule(ST,"directImmuneZeroPP")&&ST.cur.pp===0) return {d:0,txt:" (Godly: immune to Direct Damage at 0 PP)"};
   const s=C.stats, sp=type==="SPELL", r=(sp?s.SDR:s.PDR)|0, n=p&&p.apb?0:Math.max(0,((sp?s.SDN:s.PDN)|0)-(!sp&&p&&p.dnPierce|0)); if(!r&&!n) return {d,txt:""};   // p.apb: Armor Piercing Blow ignores Damage Negation; p.dnPierce: a Modern weapon ignores 5
   const out=Math.max(0,d+r-n); return {d:out,txt:" ("+d+(r?" "+sgn(r)+" "+(sp?"Spell":"Physical")+" Damage Received":"")+(n?" −"+n+" "+(sp?"Spell":"Physical")+" Damage Negation":"")+")"}; }
-function sendIncoming(info){
-  const R=ST.roll; const type=info.spell?"SPELL":info.key; if(!(OFFR.includes(type)||type==="SPELL")) return "";
-  const T=rollTargets(); if(!T.length) return ""; const multi=multiTarget();
-  let autoN=0, immune=[]; T.forEach(t=>{ const tC=computeFor(t); if(type==="CUR"&&regRule(t,"curseImmune")){ immune.push(tabName(t)); return; } if(type==="SPELL"&&(fxFlag(t,"immuneMagic")||regRule(t,"magicNull"))){ immune.push(tabName(t)); return; } if(["ATT","GRA","LEW","VIO"].includes(type)&&!info.ts&&!(info.imb&&info.imb.length)&&fxFlag(t,"immunePhys")){ immune.push(tabName(t)); return; }
+// the incoming roll as it is sent at t (also built for a stand-in target when nothing is targeted, for the roll's import code)
+function buildPayload(info,type,t,multi,tC){ const R=ST.roll;
     const P=({id:uid(),fromId:TAB_ID(ST),from:tabName(ST),type,label:info.label+(multi?" ("+(rollMode()==="omni"?"Omni":"AOE")+")":""),total:info.total,top:info.top,bot:!!info.bot,dmg:info.dmg|0,using:R.part||"",part:info.sr&&info.sr.part?info.sr.part:multi?"Main Body":(R.vsPart||"Main Body"),multi,cloth:multi?null:clothPayload(t),item:multi?null:itemPayload(t),zone:R.vsZone||"P",bstr:50+((C.stats.BPD|0)-(tC.stats.BPD|0)),fromEnemy:ST.id.type==="Enemy",done:[],tried:[],t:Date.now(),textSpell:info.ts||null,undodge:!!(info.counter||info.unavoid),parry:!!info.parry}); itemAimDef(P);
     if(info.pierce&&info.pierce.length){ P.pierce=info.pierce.slice(); P.noBar=1; P.bypass=[...new Set(info.bypass)]; }
     if(info.sr){ const S=info.sr; P.sr=S.name; if(S.def) P.def=S.def.slice(); if(S.defDice) P.defDice=S.defDice; if(S.zone) P.zone=S.zone; if(S.info) Object.assign(P,S.info()); }
@@ -155,6 +153,14 @@ function sendIncoming(info){
     regSendFire(ST,t,P,info,"@0-5.025");   // the sender's send / the target's targeted, orders below 10 (Fist Deep's bonus comes between)
     if(type==="VIO"&&/Cock|Tentacle/.test(R.part||"Cock")){ const fb=fistDeepBonus(t,{P:"Pussy",A:"Ass"}[P.zone]); if(fb){ P.total+=fb; P.label+=" (+30 Fist Deep)"; } }
     regSendFire(ST,t,P,info,"@5.025-10");
+    return P; }
+function sendIncoming(info){
+  const R=ST.roll; const type=info.spell?"SPELL":info.key; if(!(OFFR.includes(type)||type==="SPELL")) return "";
+  const T=rollTargets(); if(!T.length){ // no target: build the roll against a blank stand-in so the Roll Summary still carries a code
+    try{ const g=newState(); g.id.name=""; const P=buildPayload(info,type,g,false,computeFor(g)); P.cloth=null; P.item=null; if(REG_N) regSendFire(ST,g,P,info,"@out"); SENT_LAST.push(["",P]); }catch(e){} return ""; }
+  const multi=multiTarget();
+  let autoN=0, immune=[]; T.forEach(t=>{ const tC=computeFor(t); if(type==="CUR"&&regRule(t,"curseImmune")){ immune.push(tabName(t)); return; } if(type==="SPELL"&&(fxFlag(t,"immuneMagic")||regRule(t,"magicNull"))){ immune.push(tabName(t)); return; } if(["ATT","GRA","LEW","VIO"].includes(type)&&!info.ts&&!(info.imb&&info.imb.length)&&fxFlag(t,"immunePhys")){ immune.push(tabName(t)); return; }
+    const P=buildPayload(info,type,t,multi,tC);
     bcSend(P,t); if(P.immuneLofty){ immune.push(tabName(t)); return; }
     (t.incoming=t.incoming||[]).push(P); if(info.counter&&P.undodge&&autoHit(t,P)) autoN++; else autoReact(t,P); });
   if(R.trick) R.trick=false; delete R._free;
@@ -175,7 +181,7 @@ function rollImportCode(){ if(!SENT_LAST.length) return ""; const strip=p=>{ con
 function rollSummary(o){ const L=[tabName(ST)+" — "+o.title+(o.vs?" vs "+o.vs:""),"Dice: d"+o.dice+" → "+o.raw,
   "Flat modifiers: "+(o.flatTotal?sgn(o.flatTotal):"0")+(o.flat.length?" ("+o.flat.join("; ")+")":""),
   "Multipliers: "+(o.factor===1?"none":factorTxt(o.factor))+(o.mult.length?" ("+o.mult.join("; ")+")":""),
-  "Result: "+o.total+(o.extra?" · "+o.extra:"")]; if(o.code) L.push("",o.code); return L.join("\n"); }
+  "Result: "+o.total+(o.extra?" · "+o.extra:"")]; return L.join("\n"); }
 function showToast(msg){ let t=$("#toast"); if(!t){ t=document.createElement("div"); t.id="toast"; document.body.appendChild(t); } t.textContent=msg; t.className="show"; clearTimeout(showToast._t); showToast._t=setTimeout(()=>t.className="",1600); }
 // a brief confirmation card after an ability or a Special roll: what was used and what it did (2.5 s; click to close)
 function showConfirm(title,body){ let t=$("#confirmpop"); if(!t){ t=document.createElement("div"); t.id="confirmpop"; t.onclick=()=>t.className=""; document.body.appendChild(t); }

@@ -1,0 +1,122 @@
+// ======================= ROLL IMPORT / EXPORT AND REWIND =======================
+// Asynchronous play between two copies of the sheet: every Combat Roll carries a code ("FH-ROLL v1 <base64 JSON>") that another copy
+// imports as an incoming roll; what a reaction or an accepted hit does to the roller (who only exists here as a stand-in) goes back
+// as a second code that applies those changes to the active character. Rewind: a snapshot of each character at each End Turn
+// (the last 10), restored from its own screen.
+
+// settings saved with the browser data (all.settings): what a copied Roll Summary holds, and whether a code may be imported twice
+const SETTINGS={copyFormat:"both",importDupBlock:true};
+try{ Object.assign(SETTINGS,loadAll().settings||{}); }catch(e){}
+{ const ps=persist; persist=function(){ ps.apply(this,arguments); const all=loadAll(); all.settings=SETTINGS; saveAll(all); }; }
+
+const encCode=d=>{ try{ return "FH-ROLL v1 "+btoa(unescape(encodeURIComponent(JSON.stringify(d)))); }catch(e){ return ""; } };
+function decCode(txt){ const m=/FH-ROLL v1 ([A-Za-z0-9+/=]+)/.exec(txt||""); if(!m) return null; try{ return JSON.parse(decodeURIComponent(escape(atob(m[1])))); }catch(e){ return null; } }
+const codeId=()=>Date.now().toString(36)+uid();
+// readable text and / or the code, as the setting says
+function copyFormat(text,code){ const f=SETTINGS.copyFormat; if(!code||f==="text") return text; if(f==="code") return code; return text+"\n\n"+code; }
+
+// the code for the incoming rolls the last Combat Roll built (SENT_LAST; with no target, one entry with target "")
+rollImportCode=function(){ if(!SENT_LAST.length) return ""; const strip=p=>{ const q=Object.assign({},p); ["id","done","tried","t","evaBot","barFail","_dealt","imported"].forEach(k=>delete q[k]); return q; };
+  return encCode({v:1,kind:"roll",id:codeId(),from:tabName(ST),type:ST.id.type,rolls:SENT_LAST.map(([n,p])=>({target:n,p:strip(p)}))}); };
+
+const nameKey=s=>String(s||"").toLowerCase().replace(/\s+/g,"");
+function tabNamed(n){ if(!n) return null; return TABS.find(t=>tabName(t)===n)||TABS.find(t=>nameKey(tabName(t))===nameKey(n))||null; }
+// the roller on this copy: their open sheet, or a stand-in sheet (marked imported) placed Near the target
+function importSender(d,target){ let s=tabNamed(d.from); if(s&&s!==target) return s; const prevST=ST, prevC=C;
+  s=newState(); s.id.name=d.from||"Imported roller"; s.id.type=d.type==="Enemy"?"Enemy":d.type||"Heroine"; if(s.id.type==="Enemy"&&s.enemy) s.enemy.cat=s.enemy.cat||"Devil"; s.imported=1;
+  openTab(s,true); ST=prevST; C=prevC; encNormalize(); const g=groupOf(target); if(g) placeIn0(s,g.id); encNormalize(); return s; }
+function importText(txt){ const d=decCode(txt); if(!d){ note("No roll code found (a line starting FH-ROLL v1)."); return false; }
+  const seen=ENC.importedIds=ENC.importedIds||[]; if(SETTINGS.importDupBlock&&d.id&&seen.includes(d.id)){ note("This code was already imported (Automation settings can allow repeats)."); return false; }
+  let msg;
+  if(d.kind==="fx") msg=applyFx(ST,d);
+  else { const out=[]; (d.rolls||[]).forEach(r=>{ const t=tabNamed(r.target)||ST, A=importSender(d,t);
+      const P=Object.assign({},r.p,{id:uid(),fromId:TAB_ID(A),from:tabName(A),done:[],tried:[],t:Date.now(),imported:d.id||1});
+      (t.incoming=t.incoming||[]).push(P); out.push(P.label+" "+P.total+" → "+tabName(t)+(r.target&&tabName(t)!==r.target?" (meant for "+(r.target||"no one")+")":"")); });
+    msg="Imported from "+d.from+": "+out.join(" · "); }
+  if(d.id) { seen.push(d.id); if(seen.length>200) seen.shift(); }
+  log("Roll imported",msg); commit(); showConfirm("Roll imported",msg); return true; }
+
+// ---- reactionary effects: what handling an imported roll did to its stand-in roller, sent back as a code
+const FX_FIELDS=["hp","cur","status","temps","bound","boundStr","boundBy","pen","penBy","prompts","peApplied"];
+const fxSnap=st=>{ const c=computeFor(st), o=JSON.parse(JSON.stringify(Object.fromEntries(FX_FIELDS.map(k=>[k,st[k]])))); o.hpv=Object.fromEntries(c.parts.map(p=>[p.n,c.hpOf(p.n)])); return o; };
+function fxDiff(a,b){ const ch={}; const num=k=>{ const x=(a.cur||{})[k]|0, y=(b.cur||{})[k]|0; if(x!==y) ch[k]=y-x; };
+  ["mm","sp","pp","ap"].forEach(num); const hp={}; Object.keys(b.hpv||{}).forEach(p=>{ const x=(a.hpv||{})[p], y=b.hpv[p]; if(x!=null&&x!==y) hp[p]=y-x; }); if(Object.keys(hp).length) ch.hp=hp;
+  const nm=L=>(L||[]).map(s=>s.name); const sAdd=(b.status||[]).filter(s=>!nm(a.status).includes(s.name)); if(sAdd.length) ch.status=sAdd;
+  const tid=new Set((a.temps||[]).map(t=>t.id)); const tAdd=(b.temps||[]).filter(t=>!tid.has(t.id)); if(tAdd.length) ch.temps=tAdd;
+  const bAdd=Object.keys(b.bound||{}).filter(p=>b.bound[p]&&!(a.bound||{})[p]); if(bAdd.length) ch.bound=bAdd.map(p=>[p,(b.boundStr||{})[p]|0]);
+  const pid=new Set((a.prompts||[]).map(p=>p.id)); const pAdd=(b.prompts||[]).filter(p=>!pid.has(p.id)); if(pAdd.length) ch.prompts=pAdd;
+  return Object.keys(ch).length?ch:null; }
+const fxText=ch=>[ch.hp?Object.entries(ch.hp).map(([p,v])=>p+" "+sgn(v)+" HP").join(", "):"",ch.mm?sgn(ch.mm)+" Mana":"",ch.sp?sgn(ch.sp)+" SP":"",ch.pp?sgn(ch.pp)+" PP":"",ch.ap?sgn(ch.ap)+" AP":"",
+  ch.status?ch.status.map(s=>s.name).join(", "):"",ch.temps?ch.temps.map(t=>t.name).join(", "):"",ch.bound?ch.bound.map(([p])=>p+" Bound").join(", "):"",ch.prompts?ch.prompts.length+" question(s)":""].filter(Boolean).join(" · ");
+function applyFx(st,d){ const ch=d.changes||{}, c=computeFor(st);
+  if(ch.hp) Object.entries(ch.hp).forEach(([p,v])=>{ const q=c.parts.some(x=>x.n===p)?p:"Main Body"; st.hp[q]=Math.max(0,Math.min(c.maxOf(q),c.hpOf(q)+v)); });
+  ["mm","sp","pp","ap"].forEach(k=>{ if(ch[k]) st.cur[k]=Math.max(0,(st.cur[k]|0)+ch[k]); });
+  (ch.status||[]).forEach(s=>{ if(!st.status.some(x=>x.name===s.name)&&!immuneTo(st,s.name)) st.status.push(Object.assign({},s)); });
+  (ch.temps||[]).forEach(t=>st.temps.push(Object.assign({},t,{id:uid()})));
+  (ch.bound||[]).forEach(([p,s])=>{ st.bound[p]=true; (st.boundStr=st.boundStr||{})[p]=s; });
+  (ch.prompts||[]).forEach(p=>st.prompts.push(Object.assign({},p,{id:uid()})));
+  return "Reactionary effects from "+(d.from||"?")+" applied to "+tabName(st)+": "+(fxText(ch)||"nothing"); }
+// handling an imported roll: snapshot its stand-in roller, then log what changed with a code for the roller's own copy
+function fxWrap(name){ const f=ACT[name]; if(typeof f!=="function") return; ACT[name]=function(el){ const p=(ST.incoming||[]).find(x=>x.id===(el&&el.dataset&&el.dataset.id)); const A=p&&p.imported?tabOf(p.fromId):null;
+    if(!A) return f.apply(this,arguments); const me=ST, before=fxSnap(A); const r=f.apply(this,arguments); const ch=fxDiff(before,fxSnap(A));
+    if(ch){ const code=encCode({v:1,kind:"fx",id:codeId(),ref:p.imported,from:tabName(me),target:tabName(A),changes:ch}); me.log.unshift({title:"Reactionary effects on "+tabName(A),body:fxText(ch)+" (click to copy the code for "+tabName(A)+"'s sheet)",turn:me.cur.turn,t:Date.now(),code}); if(ST===me) render(); }
+    return r; }; }
+["incAccept","incDefend","incNegate","incParry","incDodgedOther","incDTF","incRx"].forEach(fxWrap);
+
+// ---- the clipboard: Roll Summaries, log lines, the import box
+Object.assign(ACT,{
+  copyRoll(el){ const r=ST.roll[el.dataset.k==="S"?"lastS":"lastC"]; if(!r||!r.summary){ showToast("Roll first"); return; } copyText(copyFormat(r.summary,r.code)).then(ok=>showToast(ok?"Roll summary copied":"Couldn't copy: your browser blocked clipboard access")); },
+  copyLog(el){ const l=ST.log[+el.dataset.i]; if(!l) return; const txt=l.title+" — "+(l.body||""); copyText(copyFormat(txt,l.code)).then(ok=>showToast(ok?(l.code?"Log line and code copied":"Log line copied"):"Couldn't copy")); },
+  importOpen(){ $("#modal").innerHTML=`<div class="box" style="max-width:560px"><h3 style="margin-top:0">Import a roll</h3><p class="small muted">Paste a Roll Summary or a combat-log line copied from another copy of the sheet. The roll goes to the open character whose name matches its target, otherwise to the active one (${esc(tabName(ST))}). Reactionary-effect codes apply to the active character.</p><textarea id="importBox" rows="6" style="width:100%"></textarea><div class="flex" style="margin-top:10px"><button class="sm" data-a="importClip">Paste from clipboard</button><button class="primary" data-a="importGo" style="margin-left:auto">Import</button><button data-a="closeModal">Cancel</button></div></div>`; $("#modal").hidden=false; },
+  async importClip(){ try{ const t=await navigator.clipboard.readText(); $("#importBox").value=t; }catch(e){ note("The browser didn't allow reading the clipboard: paste with Ctrl+V instead."); } },
+  importGo(){ const t=($("#importBox")||{}).value||""; if(importText(t)) $("#modal").hidden=true; },
+  copyFmtSet(el){ SETTINGS.copyFormat=el.value; persist(); },
+  importDupSet(el){ SETTINGS.importDupBlock=el.checked; persist(); }
+});
+// Ctrl+V anywhere outside a text field with a code on the clipboard imports it
+document.addEventListener("paste",ev=>{ const tg=ev.target; if(tg&&(/INPUT|TEXTAREA|SELECT/.test(tg.tagName)||tg.isContentEditable)) return; const t=(ev.clipboardData||window.clipboardData).getData("text"); if(decCode(t)){ ev.preventDefault(); importText(t); } });
+// the Automation screen gains the copy format and duplicate settings
+{ const oa=openAutoSettings; openAutoSettings=function(){ oa.apply(this,arguments); const box=document.querySelector("#modal .autoset"); if(!box) return; const div=document.createElement("div");
+  div.innerHTML=`<h4 style="margin:12px 0 4px">Sharing rolls between sheets</h4><label class="autorow"><span><b>Copied Roll Summary holds</b><br><span class="small muted">What clicking a roll's result or a combat-log line copies.</span></span><select data-a="copyFmtSet" data-ev="change"><option value="both" ${SETTINGS.copyFormat==="both"?"selected":""}>Readable text + code</option><option value="text" ${SETTINGS.copyFormat==="text"?"selected":""}>Readable text only</option><option value="code" ${SETTINGS.copyFormat==="code"?"selected":""}>Code only</option></select></label><label class="autorow"><input type="checkbox" data-a="importDupSet" data-ev="change" ${SETTINGS.importDupBlock?"checked":""}><span><b>Refuse a code imported twice</b><br><span class="small muted">Each code can be imported once in this encounter. Off: the same code can be imported again.</span></span></label>`;
+  const last=box.querySelector(".flex:last-child"); box.insertBefore(div,last); }; }
+
+// ======================= REWIND =======================
+// at each End Turn, a snapshot of that character's sheet (and what they hold on others), the last 10 per character, kept in the browser
+const RW_KEY="fh-rewind", RW_MAX=10;
+const rwLoad=()=>{ try{ return JSON.parse(localStorage.getItem(RW_KEY)||"{}"); }catch(e){ return {}; } };
+const rwSave=o=>{ try{ localStorage.setItem(RW_KEY,JSON.stringify(o)); }catch(e){ /* storage full: drop the oldest half */ try{ Object.keys(o).forEach(k=>o[k]=o[k].slice(-5)); localStorage.setItem(RW_KEY,JSON.stringify(o)); }catch(e2){} } };
+const rwHolds=st=>{ const h=holdsOf(st); return h.bind.map(x=>[tabName(x.t),"bind",x.limb]).concat(h.pen.map(x=>[tabName(x.t),"pen",x.hole])); };
+function rwSnap(st){ const all=rwLoad(), k=st.uid, L=all[k]=all[k]||[]; L.push({turn:Math.max(1,st.cur.turn-1),t:Date.now(),name:tabName(st),data:JSON.stringify(st),holds:rwHolds(st)}); if(L.length>RW_MAX) L.splice(0,L.length-RW_MAX); rwSave(all); }
+{ const et=endTurn; endTurn=function(){ const me=ST; const r=et.apply(this,arguments); try{ rwSnap(me); }catch(e){} return r; }; }
+const rwSum=s=>{ const c=computeFor(s), mb=c.parts.some(p=>p.n==="Main Body")?"Main Body":"Head"; return mb+" "+c.hpOf(mb)+"/"+c.maxOf(mb)+" · Mana "+s.cur.mm+" · SP "+s.cur.sp+" · PP "+s.cur.pp+" · AP "+s.cur.ap+(s.status.length?" · "+s.status.map(x=>x.name).join(", "):""); };
+function rwDiff(cur,old){ const out=[], cc=computeFor(cur), oc=computeFor(old);
+  cc.parts.forEach(p=>{ const a=cc.hpOf(p.n), b=oc.parts.some(x=>x.n===p.n)?oc.hpOf(p.n):null; if(b!=null&&a!==b) out.push(p.n+" HP "+a+" → "+b); });
+  [["mm","Mana"],["sp","SP"],["pp","PP"],["ap","AP"]].forEach(([k,l])=>{ if((cur.cur[k]|0)!==(old.cur[k]|0)) out.push(l+" "+cur.cur[k]+" → "+old.cur[k]); });
+  const sn=x=>x.status.map(s=>s.name), add=sn(old).filter(n=>!sn(cur).includes(n)), rem=sn(cur).filter(n=>!sn(old).includes(n)); if(add.length) out.push("Status back: "+add.join(", ")); if(rem.length) out.push("Status gone: "+rem.join(", "));
+  const tn=x=>(x.temps||[]).map(t=>t.name), ta=tn(old).filter(n=>!tn(cur).includes(n)), tr=tn(cur).filter(n=>!tn(old).includes(n)); if(ta.length) out.push("Effects back: "+ta.join(", ")); if(tr.length) out.push("Effects gone: "+tr.join(", "));
+  const bd=x=>Object.keys(x.bound||{}).filter(p=>x.bound[p]); const ba=bd(old).filter(p=>!bd(cur).includes(p)), br=bd(cur).filter(p=>!bd(old).includes(p)); if(ba.length) out.push("Bound again: "+ba.join(", ")); if(br.length) out.push("Freed: "+br.join(", "));
+  const pn=x=>Object.keys(x.pen||{}).filter(h=>(x.pen[h]|0)>0).map(h=>h+" "+x.pen[h]); const pa=pn(old).join(", "), pc=pn(cur).join(", "); if(pa!==pc) out.push("Penetration "+(pc||"none")+" → "+(pa||"none"));
+  if((cur.items||[]).length!==(old.items||[]).length) out.push("Items "+cur.items.length+" → "+old.items.length);
+  if(old.cur.turn!==cur.cur.turn) out.push("Turn "+cur.cur.turn+" → "+old.cur.turn);
+  return out; }
+// links between sheets the rewind can't restore from this sheet alone (holds on others are kept on their sheets): reported only
+function rwLinks(st,snap){ const now=rwHolds(st).map(x=>x.join("|")), then=(snap.holds||[]).map(x=>x.join("|")); const lab=s=>{ const [n,k,w]=s.split("|"); return n+"'s "+w+(k==="bind"?" Bound":" penetrated"); };
+  return then.filter(x=>!now.includes(x)).map(x=>lab(x)+" by them then, not now").concat(now.filter(x=>!then.includes(x)).map(x=>lab(x)+" by them now, not then")); }
+Object.assign(ACT,{
+  rewindOpen(el){ const st=(el&&el.dataset.u&&TABS.find(t=>t.uid===el.dataset.u))||ST; const L=(rwLoad()[st.uid]||[]).slice().reverse(); const pick=+(el&&el.dataset.i||0);
+    const opts=TABS.map(t=>`<option value="${esc(t.uid)}" ${t===st?"selected":""}>${esc(tabName(t))}</option>`).join("");
+    let body=`<p class="small muted">A snapshot is taken at the end of each of the character's turns; the last ${RW_MAX} are kept in this browser. Rewinding restores this character's sheet as it was then; other sheets are left as they are, and links between sheets that no longer match are reported.</p>
+      <div class="flex"><label class="inline">Character <select data-a="rewindChar" data-ev="change">${opts}</select></label></div>`;
+    if(!L.length) body+=`<p class="muted" style="margin-top:10px">No snapshots yet: one is saved each time ${esc(tabName(st))} ends a turn.</p>`;
+    else { const s=L[Math.min(pick,L.length-1)], old=JSON.parse(s.data), D=rwDiff(st,old), K=rwLinks(st,s);
+      body+=`<div style="margin-top:10px">${L.map((x,i)=>`<label class="autorow"><input type="radio" name="rwpick" data-a="rewindPick" data-ev="change" data-i="${i}" data-u="${esc(st.uid)}" ${i===pick?"checked":""}><span><b>End of turn ${x.turn}</b> <span class="tiny muted">${new Date(x.t).toLocaleTimeString()}</span><br><span class="small muted">${esc(rwSum(JSON.parse(x.data)))}</span></span></label>`).join("")}</div>
+        <h4 style="margin:12px 0 4px">What changes</h4>${D.length?`<ul class="small">${D.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:'<p class="small muted">Nothing on this sheet differs.</p>'}
+        ${K.length?`<h4 style="margin:12px 0 4px">Links to other sheets (report only)</h4><ul class="small warnline">${K.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+        <div class="flex" style="margin-top:12px"><button class="primary" data-a="rewindGo" data-u="${esc(st.uid)}" data-i="${Math.min(pick,L.length-1)}">Rewind ${esc(tabName(st))} to the end of turn ${s.turn}</button></div>`; }
+    $("#modal").innerHTML=`<div class="box" style="max-width:640px"><h3 style="margin-top:0">Rewind</h3>${body}<div class="flex" style="margin-top:12px"><button data-a="closeModal" style="margin-left:auto">Close</button></div></div>`; $("#modal").hidden=false; },
+  rewindChar(el){ ACT.rewindOpen({dataset:{u:el.value,i:0}}); },
+  rewindPick(el){ ACT.rewindOpen({dataset:{u:el.dataset.u,i:el.dataset.i}}); },
+  rewindGo(el){ const st=TABS.find(t=>t.uid===el.dataset.u); const L=(rwLoad()[el.dataset.u]||[]).slice().reverse(), s=L[+el.dataset.i]; if(!st||!s) return; const K=rwLinks(st,s), old=JSON.parse(s.data);
+    Object.keys(st).forEach(k=>{ if(k!=="uid") delete st[k]; }); Object.assign(st,old,{uid:el.dataset.u}); const prev=ST; ST=st; C=compute(st);
+    log("Rewound","to the end of turn "+s.turn+(K.length?" · links to check: "+K.join("; "):"")); ST=prev; C=compute(ST); $("#modal").hidden=true; commit(); showConfirm("Rewound "+tabName(st),"End of turn "+s.turn+(K.length?" · "+K.length+" link(s) to check (see the log)":"")); }
+});

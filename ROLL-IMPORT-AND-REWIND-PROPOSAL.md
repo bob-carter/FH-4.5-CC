@@ -1,6 +1,6 @@
 # Proposals: roll import and Rewind
 
-Status: proposals, not built (written at v0.4.32). Already built for the import: the Roll Summary's new import code (below).
+Status: built in v0.5.0 with the user's decisions: no name match → the active pane; codes even with no target; combat-log lines copy codes; reactionary effects travel as their own code; copy-format and duplicate settings in Automation; Rewind keeps 10 turns, reports links only, on its own screen. The Rewind spell still uses its own in-memory snapshots.
 
 ## 1. Roll import
 
