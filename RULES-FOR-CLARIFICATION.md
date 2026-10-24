@@ -55,6 +55,11 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | How Dare You (Physical) | "an Opponent who Targeted them with a Lewd or Violate Action during that Same Turn" | Which turn: the round, or since the character's own last turn? | Since the character's own last End Turn. |
 | Extra Thick Load (Body · Balls) | "giving them -5 Evasion if their Legs are Targeted. Can be Stacked." | Targeted by what: Semen deposited Outside on the Legs, or any of their actions at the Legs? | Left as rule text until read. |
 | Defence modifiers "vs Curse" / "vs Violate" (shared) | Entries giving "Resistance vs Curse", "Struggle vs Violate" and so on | Do they apply automatically to the defence against an incoming Curse / Violate Roll? | Yes (v0.4.27); before, only when the zone was picked by hand. |
+| Cufflink (Item) | "Double the Max Lower Arm CD of Any Coat or Jacket it is Equipped to." | The sheet's clothing has layers, not garment types: which pieces are coats / jackets? | Outerwear and Overwear pieces that cover the Lower Arms. |
+| Eyewear (Item) | "Cannot be Targeted when Equipped along with an Enclosed Helmet." | There is no Enclosed Helmet entry: what counts? | An Armor piece covering the Head. |
+| Silicone Butt Plug (Item) | "When Inserting or Pulling Out, the Bigger the Plug, the Bigger the … Penalty to Violate." | Whose Violate gets the penalty, and when: the roll that inserts it, or Violates against the Ass while it is in? | Left as rule text until read. |
+| Enemy Hordes (Base Mechanics p.92–94) | "Whether Outnumber or Surrounded is used is Determined by the Member Number of the Enemy Hoard compared to the Player Characters." | Does a Horde count as its members everywhere group dynamics are worked out? | Yes: a Horde counts as its member number for Outnumber / Threatened / Surrounded; its own Harmonized / Outnumber bonus and the Surrounded penalty it gives are its Unit Size (+n / −n). |
+| Soothing Aura (Magic) | "All Near Undead Characters will be forced to make a Resistance or Struggle Roll Equal or Above 50" | The Undead character picks the roll; the sheet rolls automatically at the start of their turn | It rolls whichever of the two has the larger die (Resistance on a tie). |
 
 ## Settled (user rulings)
 

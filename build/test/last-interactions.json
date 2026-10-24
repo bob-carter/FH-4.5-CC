@@ -1,1 +1,1 @@
-{"incoming rules":{"steps":5,"diff":["tentacle rolls state","accept rules state log","defences state log","restraint state"],"errs":[]}}
+{"group mods":{"steps":3,"diff":["setup state","mods state","ally away state log"],"errs":[]}}

@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.4.27",
+  "version": "0.4.28",
   "changelog": [
+    {
+      "v": "0.4.28",
+      "date": "2026-10-24",
+      "notes": [
+        "Ruleset check phase 7b: shared systems for the medium pieces: item targeting (−20, OD, Destroyed; Pasties, Gemstone, Hardening Glue, Incendium ×2), per-limb equip rules, fall damage, Restraint exemption, Undead healing, Milk per source, AOE rules, automatic Wall, success-based 20 %, Broken Leg, Horde Unit Size"
+      ]
+    },
     {
       "v": "0.4.27",
       "date": "2026-10-24",

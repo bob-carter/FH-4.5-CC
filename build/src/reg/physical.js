@@ -255,7 +255,7 @@ REG("Jump!",{
   turnStart(st,o,notes){ const j=st.cur.jumpNear; if(!j) return; delete st.cur.jumpNear; if(!grounded(st)||fxFlag(st,"airborne")) return; const old=groupOf(st); placeIn(st,"new"); const g=groupOf(st); if(old&&g&&old!==g) ENC.rel[relKey(g.id,old.id)]="Far"; notes.push("Jump!: back down, Far from "+(tabOf(j)?tabName(tabOf(j)):"them")); },
   ability: {cost:{AP:1},ok:()=>C.parts.filter(p=>/Leg|Snake/.test(p.n)).some(p=>C.hpOf(p.n)<=0||ST.bound[p.n])?"A Leg is Bound or at 0 HP":"",
     ui:()=>{ const A=TABS.filter(t=>t!==ST&&(!grounded(t)||fxFlag(t,"airborne"))); return A.length?sel("",[["","to Distant"]].concat(A.map(t=>[TAB_ID(t),"Near "+tabName(t)+" (Airborne)"])),"",'class="abil-in" data-in="t" style="width:auto"'):""; },
-    use:i=>{ const t=i.t&&tabOf(i.t); if(t&&groupOf(t)){ placeIn(ST,groupOf(t).id); ST.cur.jumpNear=TAB_ID(t); return "Jumped Near "+tabName(t)+" (back to Far next turn unless they stay Airborne)"; } const old=groupOf(ST); placeIn(ST,"new"); const g=groupOf(ST); if(old&&g&&old!==g) ENC.rel[relKey(g.id,old.id)]="Distant"; return "Jumped to Distant"; }}
+    use:i=>{ const t=i.t&&tabOf(i.t); if(t&&t!==ST&&(!grounded(t)||fxFlag(t,"airborne"))&&groupOf(t)){ placeIn(ST,groupOf(t).id); ST.cur.jumpNear=TAB_ID(t); return "Jumped Near "+tabName(t)+" (back to Far next turn unless they stay Airborne)"; } const old=groupOf(ST); placeIn(ST,"new"); const g=groupOf(ST); if(old&&g&&old!==g) ENC.rel[relKey(g.id,old.id)]="Distant"; return "Jumped to Distant"; }}
 });
 REG("Leave No Witnesses",{
   order:20,

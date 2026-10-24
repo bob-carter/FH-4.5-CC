@@ -588,7 +588,7 @@ REG("Pressure Tank",{
   itemUI: (st,o,i)=>wPick(i,o,"tw",Object.keys(TANK_MAX),"Light")+chk(`items.${i}.on2`,!!o.on2,"extracting")+`<span class="muted">${tankMj(st,o)} / ${TANK_MAX[o.tw||"Light"]} MJ</span>`,
   // extracting: the sprayed Milk goes into the tank, up to its size; full, extraction turns off
   milkStore(st,o,n,src){ if(!o.on2) return; const mx=TANK_MAX[o.tw||"Light"], have=tankMj(st,o), k=Math.min(n,mx-have); if(k<=0){ o.on2=false; return; } o.mj=have+k; mjGain(st,k,src); if(o.mj>=mx) o.on2=false; return k+" MJ into the Pressure Tank"+(o.mj>=mx?" (full: extraction off)":""); },
-  turnStart(st,o,notes){ o.mj=tankMj(st,o); if(!o.on2) return; const cups=itemsNamed(st,"Suction Cups").length; if(!cups) return; for(let k=0;k<cups&&o.on2;k++) notes.push("Pressure Tank: "+sensAs(st,"N",0,"Pressure Tank")); },
+  turnStart(st,o,notes){ if(o.mj) o.mj=tankMj(st,o); if(!o.on2) return; const cups=itemsNamed(st,"Suction Cups").length; if(!cups) return; for(let k=0;k<cups&&o.on2;k++) notes.push("Pressure Tank: "+sensAs(st,"N",0,"Pressure Tank")); },
   // OD 0: the Milk inside is lost for good
   destroyed(st,o){ const n=tankMj(st,o); if(n){ mjSpend(st,n); o.mj=0; return "the Pressure Tank's "+n+" MJ are lost"; } }
 });
