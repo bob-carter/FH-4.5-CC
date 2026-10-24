@@ -1,8 +1,8 @@
 REG("Ascension",{
   order:10,
   orders: {turnStart:10.01,blessingDrop:10},
-  // at 600+ PP a Curse Roll that hits a Blessing takes 20 Strength
-  blessingDrop(st,o,v){ return st.cur.pp>=600?20:v; },
+  // Downward (1000+ PP): a Curse Roll that hits a Blessing takes 20 Strength
+  blessingDrop(st,o,v){ return st.cur.pp>=1000?20:v; },
   // Overflowing Soul (0–99 PP): Mana over the cap burns every body part
   turnStart(st,o,notes){ if(st.cur.pp>99) return; const sC=computeFor(st); const over=fl((st.cur.mm+sC.stats.MR-sC.stats.MM)/10); if(over>0){ sC.parts.forEach(p=>st.hp[p.n]=Math.max(0,sC.hpOf(p.n)-over)); notes.push("Ascension (Overflowing Soul): "+over+" True Damage to every body part"); } }
 });
@@ -32,6 +32,8 @@ REG("Conduct",{
   order:10,
   orders: {"always.rest":10.03},
   blessing: {on(st,o){ bcS(o).broke=1; o.dis=true; st.cur.corrAdj=(st.cur.corrAdj|0)+10; log("Conduct","Oath broken: +10 CM, Conduct disabled until a Long Rest"); }},
+  // while the Oath holds: +20% of the EP they receive
+  epGain(st,o,n){ if(!bcS(o).broke) return n+fl(n*0.2); },
   manualUI(st,o,i){ return `<input class="s" data-bind="bc.${i}.s.oath" value="${esc((o.s||{}).oath||"")}" placeholder="Righteous Oath" style="width:160px">`; },
   rowStatus(st,o){ if((o.s||{}).broke) return "Oath broken: disabled until a Long Rest"; },
   // a Long Rest turns a broken Conduct back on (its row is disabled until then)
@@ -133,7 +135,8 @@ REG("Self-Sufficiency",{
 REG("Solomon",{
   order:10,
   orders: {send:10.01},
-  send(st,o,P,t){ if(P.type==="GRA"&&hasName(t,"Demonic")){ P.bstr+=bStr(o); P.label+=" (+"+bStr(o)+" Solomon)"; } }
+  // Grapples on a Demonic character or a summoned Demon (Pacification Equipment hold strength by hand)
+  send(st,o,P,t){ if(P.type==="GRA"&&t&&(hasName(t,"Demonic")||entityOf(t))){ P.bstr+=bStr(o); P.label+=" (+"+bStr(o)+" Solomon)"; } }
 });
 // Soteriology: +1 EP for helping an ally (helpful Spells here; other records call soter too)
 function soter(st,why){ const o=bOn(st,"Soteriology"); if(!o) return ""; st.lvl.ep=(st.lvl.ep|0)+1; bcLog(st,"Soteriology",why+": +1 EP"); return " · Soteriology +1 EP"; }

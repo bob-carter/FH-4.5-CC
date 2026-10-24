@@ -105,10 +105,13 @@ function curseLanded(p){ const A=tabOf(p.fromId); const by=p.fromId; const mine=
   if(mine.length>=limit){ const o=mine[rnd(mine.length)-1]; return "Curse Roll: Forced Activation · "+curseForced(ST,BYKEY[o.key].n,{by}); }
   // pick a Curse at random from the target's Favored list (all Curses when the list is empty)
   const all=E.filter(e=>e.b==="Curse"); const fav=(ST.favored||"").split(/\n/).map(s=>s.trim()).filter(Boolean).map(n=>all.find(e=>e.n.toLowerCase()===n.toLowerCase())).filter(Boolean);
-  const list=fav.length?fav:all; let e=list[rnd(list.length)-1]; { const have=x=>ST.bc.some(o=>o.key===x.key); const o0=ST.bc.find(o=>o.key===e.key); if(o0&&(p.total|0)<=o0.str){ const rest=list.filter(x=>!have(x)); if(rest.length) e=rest[rnd(rest.length)-1]; } } const str=p.total|0; const loc=partLoc(p.part);
+  const list=fav.length?fav:all; let e=list[rnd(list.length)-1]; { const have=x=>ST.bc.some(o=>o.key===x.key); const o0=ST.bc.find(o=>o.key===e.key); if(o0&&(p.total|0)<=o0.str){ const rest=list.filter(x=>!have(x)); if(rest.length) e=rest[rnd(rest.length)-1]; } } let str=p.total|0; const loc=partLoc(p.part);
   const bn=blessingOf(e.n), cp=bn?ST.bc.find(o=>BYKEY[o.key]&&BYKEY[o.key].n===bn):null;
-  if(cp){ const drop=ST.cur.pp>=600&&BYKEY[cp.key].n==="Ascension"?20:regReduce("blessingDrop",ST,10,cp); cp.temp=Math.max(0,bStr(cp)-drop); if(cp.temp>0) return e.n+" (d"+list.length+") hits "+BYKEY[cp.key].n+": Blessing Strength −"+drop+" ("+cp.temp+" left)";
-    ST.bc=ST.bc.filter(x=>x!==cp); }
+  // a Blessing in the way: −10 Strength (it can't drop below 0); it holds while its Strength is still greater than the
+  // Curse's, otherwise it turns into the Curse at the Blessing's original Strength
+  let cStr=0; if(cp){ const drop=regReduce("blessingDrop",ST,10,cp); cp.temp=Math.max(0,bStr(cp)-drop); if(cp.temp>(p.total|0)) return e.n+" (d"+list.length+") hits "+BYKEY[cp.key].n+": Blessing Strength −"+drop+" ("+cp.temp+" left, still above the Curse's "+(p.total|0)+")";
+    cStr=cp.str|0; ST.bc=ST.bc.filter(x=>x!==cp); }
+  if(cp){ str=cStr; }
   const old=ST.bc.find(o=>o.key===e.key); if(old){ if(str>old.str){ old.str=str; return e.n+" (d"+list.length+"): Strength raised to "+str; } return e.n+" rolled again but weaker: no change"; }
   ST.bc.push({id:uid(),key:e.key,str,temp:str,loc,tier:0,c:{},k:{},v:e.v?e.v[1]:0,by}); let t=(cp?BYKEY[cp.key].n+" corrupted into ":"Cursed with ")+e.n+" (Strength "+str+", "+loc+(fav.length?", d"+list.length+" from the Favored list":", from the full list")+")";
   if(A) t+=regText(regFire("cursePlaced",A,ST,e,str,loc,by));

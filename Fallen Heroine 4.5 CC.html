@@ -3201,10 +3201,13 @@ function curseLanded(p){ const A=tabOf(p.fromId); const by=p.fromId; const mine=
   if(mine.length>=limit){ const o=mine[rnd(mine.length)-1]; return "Curse Roll: Forced Activation · "+curseForced(ST,BYKEY[o.key].n,{by}); }
   // pick a Curse at random from the target's Favored list (all Curses when the list is empty)
   const all=E.filter(e=>e.b==="Curse"); const fav=(ST.favored||"").split(/\n/).map(s=>s.trim()).filter(Boolean).map(n=>all.find(e=>e.n.toLowerCase()===n.toLowerCase())).filter(Boolean);
-  const list=fav.length?fav:all; let e=list[rnd(list.length)-1]; { const have=x=>ST.bc.some(o=>o.key===x.key); const o0=ST.bc.find(o=>o.key===e.key); if(o0&&(p.total|0)<=o0.str){ const rest=list.filter(x=>!have(x)); if(rest.length) e=rest[rnd(rest.length)-1]; } } const str=p.total|0; const loc=partLoc(p.part);
+  const list=fav.length?fav:all; let e=list[rnd(list.length)-1]; { const have=x=>ST.bc.some(o=>o.key===x.key); const o0=ST.bc.find(o=>o.key===e.key); if(o0&&(p.total|0)<=o0.str){ const rest=list.filter(x=>!have(x)); if(rest.length) e=rest[rnd(rest.length)-1]; } } let str=p.total|0; const loc=partLoc(p.part);
   const bn=blessingOf(e.n), cp=bn?ST.bc.find(o=>BYKEY[o.key]&&BYKEY[o.key].n===bn):null;
-  if(cp){ const drop=ST.cur.pp>=600&&BYKEY[cp.key].n==="Ascension"?20:regReduce("blessingDrop",ST,10,cp); cp.temp=Math.max(0,bStr(cp)-drop); if(cp.temp>0) return e.n+" (d"+list.length+") hits "+BYKEY[cp.key].n+": Blessing Strength −"+drop+" ("+cp.temp+" left)";
-    ST.bc=ST.bc.filter(x=>x!==cp); }
+  // a Blessing in the way: −10 Strength (it can't drop below 0); it holds while its Strength is still greater than the
+  // Curse's, otherwise it turns into the Curse at the Blessing's original Strength
+  let cStr=0; if(cp){ const drop=regReduce("blessingDrop",ST,10,cp); cp.temp=Math.max(0,bStr(cp)-drop); if(cp.temp>(p.total|0)) return e.n+" (d"+list.length+") hits "+BYKEY[cp.key].n+": Blessing Strength −"+drop+" ("+cp.temp+" left, still above the Curse's "+(p.total|0)+")";
+    cStr=cp.str|0; ST.bc=ST.bc.filter(x=>x!==cp); }
+  if(cp){ str=cStr; }
   const old=ST.bc.find(o=>o.key===e.key); if(old){ if(str>old.str){ old.str=str; return e.n+" (d"+list.length+"): Strength raised to "+str; } return e.n+" rolled again but weaker: no change"; }
   ST.bc.push({id:uid(),key:e.key,str,temp:str,loc,tier:0,c:{},k:{},v:e.v?e.v[1]:0,by}); let t=(cp?BYKEY[cp.key].n+" corrupted into ":"Cursed with ")+e.n+" (Strength "+str+", "+loc+(fav.length?", d"+list.length+" from the Favored list":", from the full list")+")";
   if(A) t+=regText(regFire("cursePlaced",A,ST,e,str,loc,by));
@@ -3598,6 +3601,7 @@ Object.assign(RX,{
 // Range (v0.4.20): rangeOK (rangeBlock: roll key → true = a Physical roll reaches Far / Distant targets), rangeMod
 //   (rangePenalty, own Offensive rolls: value, roll key, targets → value; a Ranged weapon's −10 / +10). elemTaken (incAccept,
 //   target: Element, p → {x, txt, dmgOnly}: what an Elemental imbue does to them, x = 0 immune; encounter.js elemTakenApply).
+//   epGain (awardEP: EP awarded → EP received; Conduct).
 //                  actions      BC_ACT                    {data-a name: function(el)} for buttons a record draws
 //                  prompts      EXTRA_PROMPT             {fn name: function}
 //                  trackers     TRK_DEF                  [[key, label, shown-for names, max?], …]
@@ -3613,7 +3617,7 @@ const REG_HOOKS=["mods","dice","caps","tierGate","tempMods","itemWeightX","noSac
   "afterHit","animaHit","trueOut","trueImmune","trueParts","trueTaken","trueDealt","sensSkipPost","orgasm","ejacRow","ejacGift","cumInto","lactResist","releaseBlock","releaseBlockBy",
   "resizeKeep","moveStop","companions","trapImmune","corrWatch","groupMods","actGate","targets","grantOut","grantIn","imbueMax","imbueCap","imbueCost","castCost","castBlock","castPaid",
   "coverMana","voiced","chargeCushion","chargeAttract","shadowFree","feedMilk","copyKeep","carryAP","techPart","trackerUI","rxButtons","moveCost",
-  "extraWeight","barrierDice","senDice","animaPay","chargeSpell","clothRepaired","offensiveRoll","lactManaFree","defeatGuard","blessingDrop","rangeOK","rangeMod","elemTaken"];
+  "extraWeight","barrierDice","senDice","animaPay","chargeSpell","clothRepaired","offensiveRoll","lactManaFree","defeatGuard","blessingDrop","rangeOK","rangeMod","elemTaken","epGain"];
 const REG_SLOTS=new Set(REG_HOOKS.concat(["name","book","order","orders","note","commit","immune","aura","always","onSpecial","onSpecialUsed","onSpell","onSpellCast","onAbility","boostScale","rules","boostRules","boosts","boostKey","boostTier","prompts","trackers","actions","manualUI","rowStatus",
   "ability","special","spell","spellFx","reaction","curse","manual","apOnly","advanced","imbue","blessing","boosts",
   "item","proficiency","use","equip","unequip","dropped","itemUI","applied","worn","peUI","peActions","stack","peStr","itemOpts","equipBlock","wornImmune"]));   // the last line: Item slots (reg/item.js)
@@ -7106,7 +7110,7 @@ REG("Adrenaline Rush",{
   order:50,
   orders: {"always.turnStart":50.08},
   // when it ends: Defeated if opponents remain, then the aftermath penalties
-  always: {turnStart(st,notes){ if(st.cur.rushEnd&&st.cur.turn>=st.cur.rushEnd){ delete st.cur.rushEnd; addEffect(st,{name:"Adrenaline Rush aftermath",src:"Adrenaline Rush",mods:{OFF:-50,REACT:-50,SEN:50,"PD/":4,"SD/":4},note:"For the rest of the battle"}); if(TABS.some(t=>t!==st&&!isAlly(t,st)&&computeFor(t).hpOf("Main Body")>0)){ st.hp["Main Body"]=0; notes.push("Adrenaline Rush over: opponents remain, so they fall unconscious (Defeated)"); } } }},
+  always: {turnStart(st,notes){ if(st.cur.rushEnd&&st.cur.turn>=st.cur.rushEnd){ delete st.cur.rushEnd; addEffect(st,{name:"Adrenaline Rush aftermath",src:"Adrenaline Rush",mods:{OFF:-50,REACT:-50,SEN:50,"PD/":4,"SD/":4},flags:{battleOnly:1},note:"For the rest of the battle"}); if(TABS.some(t=>t!==st&&!isAlly(t,st)&&computeFor(t).hpOf("Main Body")>0)){ st.hp["Main Body"]=0; notes.push("Adrenaline Rush over: opponents remain, so they fall unconscious (Defeated)"); } } }},
   ability: {ok:()=>faithActive()?"":"Faith must be active",once:"battle",use:()=>{ const n=boosted(ST,"Adrenaline Rush")?3:2; addEffect(ST,{name:"Adrenaline Rush",src:"Faith",turns:n,mods:{OFF:50,REACT:50,SEN:-50,"PD*":4,"SD*":4},note:"Rush for "+n+" turns"}); ST.cur.rushEnd=ST.cur.turn+n; return "Adrenaline Rush for "+n+" turns"; }}
 });
 // All-Mother: drinking her Milk (with Lajja) disables the drinker's Curses for a while (Milk Drink and Nurse call it too)
@@ -7156,8 +7160,9 @@ REG("Charm",{
   ability: {ui:()=>boosted(ST,"Charm")&&cOn(ST,"Pheromone")?sel("",[["taunt","Charm Far / Distant opponents"],["toggle","Switch Pheromone "+(bcS(cOn(ST,"Pheromone")).on?"off":"on")+" (1 action)"]],"taunt",'class="abil-in" data-in="k" style="width:auto"'):"",use:i=>{ if(i&&i.k==="toggle"){ const o=cOn(ST,"Pheromone"); bcS(o).on=!bcS(o).on; return "Pheromone "+(bcS(o).on?"on":"off"); } const L=TABS.filter(t=>t!==ST&&!isAlly(t,ST)&&rangeBetween(ST,t)!=="Near"); L.forEach(t=>addEffect(t,{name:"Charm",src:tabName(ST),unique:1,turns:1,flags:{taunt:TAB_ID(ST)},note:"Must target "+tabName(ST)+" this turn"})); return L.length?"Charmed "+L.map(tabName).join(", "):"no Far / Distant opponents"; }}
 });
 REG("Chi Block",{
-  special: {roll:"ATT",cost:{AP:1},noDmg:1,replace:1,ok:()=>{ const t=ST.roll.vs&&tabOf(ST.roll.vs); if(!t) return ""; const c=computeFor(t).cov.parts[ST.roll.srPoint||"Shoulders"]; if(!c||!c.covered) return ""; if(boosted(ST,"Chi Block")) return c.top&&c.top.armor?"That pressure point is covered by Armor":""; return "That pressure point is covered"; },ui:()=>`<div><label>Pressure point</label>${sel("roll.srPoint",Object.keys(CHI),ST.roll.srPoint||"Shoulders")}</div>`,info:()=>({point:ST.roll.srPoint||"Shoulders"}),
-    land:p=>{ const c=CHI[p.point]||{}; addEffect(ST,{name:"Chi Block: "+p.point,src:p.from,dis:c.dis||[],flags:Object.assign({},c.flags||{}),note:"Disabled: "+c.txt}); return p.point+": "+c.txt+" disabled"; }}
+  special: {roll:"ATT",cost:{AP:1},noDmg:1,replace:1,ok:()=>{ const t=ST.roll.vs&&tabOf(ST.roll.vs); if(!t) return ""; const c=computeFor(t).cov.parts[ST.roll.srPoint||"Shoulders"]; if(!c||!c.covered) return ""; if(boosted(ST,"Chi Block")) return c.top&&c.top.armor?"That pressure point is covered by Armor":""; return "That pressure point is covered"; },ui:()=>`<div><label>Pressure point</label>${sel("roll.srPoint",Object.keys(CHI),ST.roll.srPoint||"Shoulders")}</div>`,info:()=>({point:ST.roll.srPoint||"Shoulders",chiTurns:Math.max(1,Math.ceil(bStr(bOn(ST,"Seal")||{str:20})/20))}),
+    // it lasts Seal's Blessing Strength ÷ 20 turns (rounded up)
+    land:p=>{ const c=CHI[p.point]||{}, n=p.chiTurns||1; addEffect(ST,{name:"Chi Block: "+p.point,src:p.from,turns:n,dis:c.dis||[],flags:Object.assign({},c.flags||{}),note:"Disabled: "+c.txt+" ("+n+" turn"+(n>1?"s":"")+")"}); return p.point+": "+c.txt+" disabled for "+n+" turn"+(n>1?"s":""); }}
 });
 REG("Clairvoyance",{
   order:10,
@@ -7494,8 +7499,8 @@ REG("Yoni Worship",{
 REG("Ascension",{
   order:10,
   orders: {turnStart:10.01,blessingDrop:10},
-  // at 600+ PP a Curse Roll that hits a Blessing takes 20 Strength
-  blessingDrop(st,o,v){ return st.cur.pp>=600?20:v; },
+  // Downward (1000+ PP): a Curse Roll that hits a Blessing takes 20 Strength
+  blessingDrop(st,o,v){ return st.cur.pp>=1000?20:v; },
   // Overflowing Soul (0–99 PP): Mana over the cap burns every body part
   turnStart(st,o,notes){ if(st.cur.pp>99) return; const sC=computeFor(st); const over=fl((st.cur.mm+sC.stats.MR-sC.stats.MM)/10); if(over>0){ sC.parts.forEach(p=>st.hp[p.n]=Math.max(0,sC.hpOf(p.n)-over)); notes.push("Ascension (Overflowing Soul): "+over+" True Damage to every body part"); } }
 });
@@ -7525,6 +7530,8 @@ REG("Conduct",{
   order:10,
   orders: {"always.rest":10.03},
   blessing: {on(st,o){ bcS(o).broke=1; o.dis=true; st.cur.corrAdj=(st.cur.corrAdj|0)+10; log("Conduct","Oath broken: +10 CM, Conduct disabled until a Long Rest"); }},
+  // while the Oath holds: +20% of the EP they receive
+  epGain(st,o,n){ if(!bcS(o).broke) return n+fl(n*0.2); },
   manualUI(st,o,i){ return `<input class="s" data-bind="bc.${i}.s.oath" value="${esc((o.s||{}).oath||"")}" placeholder="Righteous Oath" style="width:160px">`; },
   rowStatus(st,o){ if((o.s||{}).broke) return "Oath broken: disabled until a Long Rest"; },
   // a Long Rest turns a broken Conduct back on (its row is disabled until then)
@@ -7626,7 +7633,8 @@ REG("Self-Sufficiency",{
 REG("Solomon",{
   order:10,
   orders: {send:10.01},
-  send(st,o,P,t){ if(P.type==="GRA"&&hasName(t,"Demonic")){ P.bstr+=bStr(o); P.label+=" (+"+bStr(o)+" Solomon)"; } }
+  // Grapples on a Demonic character or a summoned Demon (Pacification Equipment hold strength by hand)
+  send(st,o,P,t){ if(P.type==="GRA"&&t&&(hasName(t,"Demonic")||entityOf(t))){ P.bstr+=bStr(o); P.label+=" (+"+bStr(o)+" Solomon)"; } }
 });
 // Soteriology: +1 EP for helping an ally (helpful Spells here; other records call soter too)
 function soter(st,why){ const o=bOn(st,"Soteriology"); if(!o) return ""; st.lvl.ep=(st.lvl.ep|0)+1; bcLog(st,"Soteriology",why+": +1 EP"); return " · Soteriology +1 EP"; }
@@ -9587,9 +9595,9 @@ const ACT={
   async addBC(){ const P=ST.ui.pick_bc; const e=BYKEY[P.sel]; if(!e) return; if(ST.bc.some(o=>o.loc===P.loc&&BYKEY[o.key]&&BYKEY[o.key].b!==e.b)&&!(await ask("That location already holds a "+(e.b==="Curse"?"Blessing":"Curse")+". A Curse cannot be placed on a Blessing (it must corrupt it). Place anyway?","Place anyway"))) return; const e2=e.b==="Blessing"&&P.sel2&&BYKEY[P.sel2]; const s1=e2&&!TABS.some(t=>regBoost(t,"generousFull"))?fl((+P.str||0)/2):(+P.str||0); ST.bc.push({id:uid(),key:e.key,str:s1,temp:s1,loc:P.loc,tier:0,c:{},k:{},v:e.v?e.v[1]:0}); if(e2){ ST.bc.push({id:uid(),key:e2.key,str:s1,temp:s1,loc:P.loc,tier:0,c:{},k:{},v:e2.v?e2.v[1]:0}); P.sel2=""; } implAdvise(e2&&implOf(e2)&&!implOf(e)?e2:e); log((e.b==="Curse"?"Cursed":"Blessed")+": "+e.n+(e2?" and "+e2.n+" (Generous Split)":""),"Strength "+s1+" on "+P.loc); commit(); },
   addFavored(){ const e=BYKEY[ST.ui.pick_bc.sel]; if(e&&e.b==="Curse"){ ST.favored=(ST.favored?ST.favored+"\n":"")+e.n; commit(); } },
   async resistCurse(el){ const o=ST.bc[+el.dataset.i]; const e=BYKEY[o.key]; const loc=(BC_LOCS.find(x=>x[0]===o.loc)||[0,0])[1]; const z=C.g("RES","CUR"); const r=rnd(C.dice.RES||100); const tot=clamp(fl(r*C.rolls.RES.factor)+C.rolls.RES.add+z.add+loc,1,C.dice.cap||100); const str=e.b==="Curse"?o.str:+(await askText("Strength of the incoming Curse?","50"))||0; const ok=tot>=str;
-    if(e.b==="Blessing"&&!ok){ const drop=(ST.cur.pp>=600&&o.key.endsWith("Ascension"))?20:10; o.temp=Math.max(0,(o.temp??o.str)-drop); }
+    if(e.b==="Blessing"&&!ok){ const drop=regReduce("blessingDrop",ST,10,o); o.temp=Math.max(0,(o.temp??o.str)-drop); }
     log("Resistance vs "+(e.b==="Curse"?e.n:"Curse on "+o.loc),"d"+(C.dice.RES||100)+"="+r+" → "+tot+" vs Strength "+str+(ok?" ✓ resisted":" ✕ failed")+(e.b==="Blessing"&&!ok?" · "+e.n+" weakened to "+o.temp:""),[rollBreakdown(C.rolls.RES.list),z.add?"vs Curse "+sgn(z.add):"","location "+o.loc+" "+sgn(loc)].filter(Boolean).join("\n")); commit(); },
-  awardEP(){ ST.lvl.ep=(ST.lvl.ep|0)+(+$("#epPick").value||0); commit(); },
+  awardEP(){ const n=+$("#epPick").value||0, g=n>0?regReduce("epGain",ST,n):n; ST.lvl.ep=(ST.lvl.ep|0)+g; if(g!==n) log("EP","+"+g+" (of "+n+")"); commit(); },
   levelUp(){ if(ST.lvl.ep<C.epNeed) return; ST.lvl.ep-=C.epNeed; ST.lvl.level++; log("Level up!","Now level "+ST.lvl.level+". Choose the upgrade in section 1."); commit(); },
   ejaculate(el){ if(el.dataset.k==="Forced") PROMPT_FN.ejacForced(-1); else { { const ch=cumHook(ST); if(ch) log("Semen",ch.slice(3)); } { const iv=invigCum(ST,false,0); if(iv) log("Invigorating Cum",iv); } { const be=bcEjac(ST,false); if(be) log("Curses",be); } const b=ST.cur.pp; ST.cur.pp=Math.max(0,ST.cur.pp-800); ST.ejac.refractory=refractoryTurns(ST); ST.ejac.consec=0; ST.ejac.delays=0; ST.orgasms++; log("Willing Ejaculation","PP "+b+" → "+ST.cur.pp,"","orgasm"); PROMPT_FN.askDrop(); } commit(); },
   delayEjac(){ const mx=regRule(ST,"longEjacDelay")?6:3; if(regRule(ST,"noEjacDelay")){ note("Firehose: Ejaculation cannot be delayed."); return; } if(ST.ejac.delays>=mx){ note("No delays left."); return; } ST.ejac.delays++; log("Ejaculation delayed",ST.ejac.delays+"/"+mx); commit(); },

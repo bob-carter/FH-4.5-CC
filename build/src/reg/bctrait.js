@@ -20,7 +20,7 @@ REG("Adrenaline Rush",{
   order:50,
   orders: {"always.turnStart":50.08},
   // when it ends: Defeated if opponents remain, then the aftermath penalties
-  always: {turnStart(st,notes){ if(st.cur.rushEnd&&st.cur.turn>=st.cur.rushEnd){ delete st.cur.rushEnd; addEffect(st,{name:"Adrenaline Rush aftermath",src:"Adrenaline Rush",mods:{OFF:-50,REACT:-50,SEN:50,"PD/":4,"SD/":4},note:"For the rest of the battle"}); if(TABS.some(t=>t!==st&&!isAlly(t,st)&&computeFor(t).hpOf("Main Body")>0)){ st.hp["Main Body"]=0; notes.push("Adrenaline Rush over: opponents remain, so they fall unconscious (Defeated)"); } } }},
+  always: {turnStart(st,notes){ if(st.cur.rushEnd&&st.cur.turn>=st.cur.rushEnd){ delete st.cur.rushEnd; addEffect(st,{name:"Adrenaline Rush aftermath",src:"Adrenaline Rush",mods:{OFF:-50,REACT:-50,SEN:50,"PD/":4,"SD/":4},flags:{battleOnly:1},note:"For the rest of the battle"}); if(TABS.some(t=>t!==st&&!isAlly(t,st)&&computeFor(t).hpOf("Main Body")>0)){ st.hp["Main Body"]=0; notes.push("Adrenaline Rush over: opponents remain, so they fall unconscious (Defeated)"); } } }},
   ability: {ok:()=>faithActive()?"":"Faith must be active",once:"battle",use:()=>{ const n=boosted(ST,"Adrenaline Rush")?3:2; addEffect(ST,{name:"Adrenaline Rush",src:"Faith",turns:n,mods:{OFF:50,REACT:50,SEN:-50,"PD*":4,"SD*":4},note:"Rush for "+n+" turns"}); ST.cur.rushEnd=ST.cur.turn+n; return "Adrenaline Rush for "+n+" turns"; }}
 });
 // All-Mother: drinking her Milk (with Lajja) disables the drinker's Curses for a while (Milk Drink and Nurse call it too)
@@ -70,8 +70,9 @@ REG("Charm",{
   ability: {ui:()=>boosted(ST,"Charm")&&cOn(ST,"Pheromone")?sel("",[["taunt","Charm Far / Distant opponents"],["toggle","Switch Pheromone "+(bcS(cOn(ST,"Pheromone")).on?"off":"on")+" (1 action)"]],"taunt",'class="abil-in" data-in="k" style="width:auto"'):"",use:i=>{ if(i&&i.k==="toggle"){ const o=cOn(ST,"Pheromone"); bcS(o).on=!bcS(o).on; return "Pheromone "+(bcS(o).on?"on":"off"); } const L=TABS.filter(t=>t!==ST&&!isAlly(t,ST)&&rangeBetween(ST,t)!=="Near"); L.forEach(t=>addEffect(t,{name:"Charm",src:tabName(ST),unique:1,turns:1,flags:{taunt:TAB_ID(ST)},note:"Must target "+tabName(ST)+" this turn"})); return L.length?"Charmed "+L.map(tabName).join(", "):"no Far / Distant opponents"; }}
 });
 REG("Chi Block",{
-  special: {roll:"ATT",cost:{AP:1},noDmg:1,replace:1,ok:()=>{ const t=ST.roll.vs&&tabOf(ST.roll.vs); if(!t) return ""; const c=computeFor(t).cov.parts[ST.roll.srPoint||"Shoulders"]; if(!c||!c.covered) return ""; if(boosted(ST,"Chi Block")) return c.top&&c.top.armor?"That pressure point is covered by Armor":""; return "That pressure point is covered"; },ui:()=>`<div><label>Pressure point</label>${sel("roll.srPoint",Object.keys(CHI),ST.roll.srPoint||"Shoulders")}</div>`,info:()=>({point:ST.roll.srPoint||"Shoulders"}),
-    land:p=>{ const c=CHI[p.point]||{}; addEffect(ST,{name:"Chi Block: "+p.point,src:p.from,dis:c.dis||[],flags:Object.assign({},c.flags||{}),note:"Disabled: "+c.txt}); return p.point+": "+c.txt+" disabled"; }}
+  special: {roll:"ATT",cost:{AP:1},noDmg:1,replace:1,ok:()=>{ const t=ST.roll.vs&&tabOf(ST.roll.vs); if(!t) return ""; const c=computeFor(t).cov.parts[ST.roll.srPoint||"Shoulders"]; if(!c||!c.covered) return ""; if(boosted(ST,"Chi Block")) return c.top&&c.top.armor?"That pressure point is covered by Armor":""; return "That pressure point is covered"; },ui:()=>`<div><label>Pressure point</label>${sel("roll.srPoint",Object.keys(CHI),ST.roll.srPoint||"Shoulders")}</div>`,info:()=>({point:ST.roll.srPoint||"Shoulders",chiTurns:Math.max(1,Math.ceil(bStr(bOn(ST,"Seal")||{str:20})/20))}),
+    // it lasts Seal's Blessing Strength ÷ 20 turns (rounded up)
+    land:p=>{ const c=CHI[p.point]||{}, n=p.chiTurns||1; addEffect(ST,{name:"Chi Block: "+p.point,src:p.from,turns:n,dis:c.dis||[],flags:Object.assign({},c.flags||{}),note:"Disabled: "+c.txt+" ("+n+" turn"+(n>1?"s":"")+")"}); return p.point+": "+c.txt+" disabled for "+n+" turn"+(n>1?"s":""); }}
 });
 REG("Clairvoyance",{
   order:10,

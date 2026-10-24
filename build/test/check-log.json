@@ -881,6 +881,26 @@
     "A Little Beastly": {"v":"0.4.24","verdict":"fixed","note":"Beast Empowerment (+10 BPD / SP per Bestial) matched; added: Petting Addiction (Lewd against them +1 AP) and Wild Side (Violate +1 AP at 1000+ PP). Left: Animal Whisper, Heat Valve, Needy Mate"},
     "Autosuggestion": {"v":"0.4.24","verdict":"ok","note":"0 AP self-Command per turn, next turn's backlash (disables / quarter damage)"},
     "Milk Drink": {"v":"0.4.24","verdict":"ok","note":"1 AP Nursing: her Nipple Sensitivity −10, HP and Mana = MJ × sexual damage, +10 rolls for 3 turns"},
-    "Spaced Out": {"v":"0.4.24","verdict":"ok","note":"a resisted Mindmelt Orgasm is ignored (Mindmelt's record)"}
+    "Spaced Out": {"v":"0.4.24","verdict":"ok","note":"a resisted Mindmelt Orgasm is ignored (Mindmelt's record)"},
+    "Ascension": {"v":"0.4.24","verdict":"fixed","note":"Overflowing Soul MR × Souls and its overflow True Damage, Earth Bound (600+ PP) disabling Blessings matched; Downward's −20 now starts at 1000 PP (it started at 600, read with Earth Bound) for every Blessing hit. Left: Higher Dimensional Body, Piece of Divine, Blessed Affinity's ±Strength by Corruption"},
+    "Bountiful": {"v":"0.4.24","verdict":"ok","note":"a Miracle Egg per instance; eating it removes Status Effects and temporary penalties (Panacea)"},
+    "Conduct": {"v":"0.4.24","verdict":"fixed","note":"a broken Oath: +10 CM, disabled until a Long Rest; added: +20% of awarded EP while the Oath holds (new epGain slot)"},
+    "Deliberation": {"v":"0.4.24","verdict":"ok","note":"Anima paid with Corruption (Max HP ÷ 10 / Mana ÷ 10)"},
+    "Faith": {"v":"0.4.24","verdict":"ok","note":"Main Body ≤20% or 1000+ PP: nullify one action per opponent per turn, 0 AP"},
+    "Gleam": {"v":"0.4.24","verdict":"ok","note":"no one Near can hide (Glitter Glue: 3 turns)"},
+    "Lajja": {"v":"0.4.24","verdict":"ok","note":"Breast / Nipple penalties and Lactation Mana loss nullified"},
+    "Poise": {"v":"0.4.24","verdict":"ok","note":"−4 SP per Sensitivity Roll avoided, needs 1 SP"},
+    "Reverence": {"v":"0.4.24","verdict":"ok","note":"the halved EP surcharge shown (the surcharge itself is entered by hand)"},
+    "Solomon": {"v":"0.4.24","verdict":"fixed","note":"+Strength to Bound Roll Strength of Grapples on Demonic characters; added: on summoned Demons too. Left: Pacification Equipment hold strength"},
+    "Vestal": {"v":"0.4.24","verdict":"ok","note":"Long Rest: the lost-Virginity Characteristics turn back"},
+    "Violence": {"v":"0.4.24","verdict":"ok","note":"landed actions on an opponent: Strength ÷ 5 True Damage to the targeted part or Main Body"},
+    "Sanctified Article": {"v":"0.4.24","verdict":"ok","note":"1 AP: a Wearable becomes Sanctified with a Blessed Trait, CM +10 (articleUse)"},
+    "Refined Gold": {"v":"0.4.24","verdict":"gap","note":"Perfect Miasma Control's two actions (Curse immunity / disable a Curse Trait for 2 turns). Left: the rest of the improved-Soul table"},
+    "Adrenaline Rush": {"v":"0.4.24","verdict":"fixed","note":"once per battle with Faith: +50 / −50 SEN / damage ×4 for 2 turns, then Defeated if opponents remain; the aftermath never ended, now it ends with the battle"},
+    "Impeccable Timing": {"v":"0.4.24","verdict":"ok","note":"Barrier / Chastity / Shield d200 while Imperious (rule imperiousBarrier)"},
+    "Chi Block": {"v":"0.4.24","verdict":"fixed","note":"Attack at an Exposed pressure point disables its action; it never ended, now it lasts Seal's Strength ÷ 20 turns (rounded up)"},
+    "Sacred Ground": {"v":"0.4.24","verdict":"ok","note":"2 AP: the group's Position for Tithe ÷ 10 turns, Damned take 5 True Damage per part each turn, Curse Rolls halved"},
+    "Virgin Hope": {"v":"0.4.24","verdict":"ok","note":"CM can't rise with every Virginity intact; Untouched Flower: Pregnant by a miracle. Left: Herbivore's Violate-only Forced Ejaculation"},
+    "Yoni Worship": {"v":"0.4.24","verdict":"ok","note":"2 AP on a Womanhood turn: MR fully restored"}
   }
 }
