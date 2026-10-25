@@ -4,7 +4,7 @@
 A single self-contained HTML **character sheet + character creator + encounter tool** for the *Fallen Heroine 4.5* lewd TTRPG, built from the user's rulebook PDFs (`C:\Users\justi\Downloads\`: Base Mechanics-combined, Body Characteristics, Soul Characteristics, Physical Traits, Magic Traits, Curses and Blessings, Items, Character Sheet Template). Every rulebook entry (~1,186 Characteristics / Traits / Items / Curses / Blessings, 169 clothing presets, item modifications) is selectable, and modifiers and rules are applied automatically.
 
 - **Deliverable:** `Fallen Heroine 4.5 CC.html` (~1.9 MB, works offline, data in `localStorage` key `tabletop-sheet.v2`).
-- **Current version:** v0.5.1 (2026-10-25). Semantic versioning ("4.5" is the rules version; the app version is separate).
+- **Current version:** v0.5.2 (2026-10-25). Semantic versioning ("4.5" is the rules version; the app version is separate).
 - **Status:** the registry refactor (`REGISTRY-PLAN.md`, phases 0–8) is finished: every entry's behaviour is in its registry record or in its data, and the shared code names no entry (the name-check counter is 0). `unimplemented-entries.html` (rebuilt on every build) lists what is left: 25 entries (narrative / GM / no-effect ones, Tool Conversion, Cryptoid Symbiont) and 8 boost texts.
 
 ## Next session: start here (ruleset check after Phase 8)
@@ -123,6 +123,7 @@ REG("Hostage", { order: 20, always: {damaged(st, r, p, part){ … }} });  // alw
 - **When to run the full check (user's rule, 2026-10-23):** small changes and bugfixes are logged in `CHANGES-SINCE-CHECK.md` instead (no full goldens run, no HANDOFF update). Run all four checks when building a new version number or when asked; then move the log's entries into this file and clear it.
 
 ## Version history (condensed)
+- **v0.5.2 (checked in full):** importable summary (`rollText` / `fxTextBlock` / `codeText`, parsed by `parseText`: `FH ROLL` / `FH EFFECTS` blocks, ASCII only, minimum From / Roll / Target / Result); `SETTINGS.copyFormat` qc / q / c / ic / i (`COPY_FMT`); v1 codes dropped.
 - **v0.5.1 (checked in full: goldens 2417 / 2417 after Jump! re-recorded, interactions unchanged, rules 98 / 98):** roll codes `FH2 <base64url>` (`encCode` / `decCode` / `packP` / `unpackP`, `CODE_DEF`, `CODE_KEY`; `FH-ROLL v1` still decodes), duplicate check by `codeHash` of the code; automatic-change notices (`ntTake` on capture-phase clicks / changes, `ntSum` / `ntLines` after `commit`, `#notepop`; AUTO `notifyAuto`).
 - **v0.5.0 (asynchronous play and Rewind; checked in full: goldens 2417 / 2417 after Jump! re-recorded (a group id shift), interactions unchanged, rules 98 / 98):**
   - *Codes:* `FH-ROLL v1 <base64 JSON>`, kind `roll` ({id, from, type, rolls:[{target, p}]}) or `fx` ({id, ref, from, target, changes}). `buildPayload` (encounter.js) makes the incoming roll; with no target it's built against a blank stand-in (`SENT_LAST` with target ""). `R.lastC.code`, and the roll's log entry keeps `code`.

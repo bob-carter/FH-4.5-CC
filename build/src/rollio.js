@@ -1,12 +1,14 @@
 // ======================= ROLL IMPORT / EXPORT AND REWIND =======================
-// Asynchronous play between two copies of the sheet: every Combat Roll carries a code ("FH-ROLL v1 <base64 JSON>") that another copy
+// Asynchronous play between two copies of the sheet: every Combat Roll carries a short code ("FH2 <base64url>") and an importable summary ("FH ROLL" + Key: value lines) that another copy
 // imports as an incoming roll; what a reaction or an accepted hit does to the roller (who only exists here as a stand-in) goes back
 // as a second code that applies those changes to the active character. Rewind: a snapshot of each character at each End Turn
 // (the last 10), restored from its own screen.
 
 // settings saved with the browser data (all.settings): what a copied Roll Summary holds, and whether a code may be imported twice
-const SETTINGS={copyFormat:"both",importDupBlock:true};
+const SETTINGS={copyFormat:"qc",importDupBlock:true};
 try{ Object.assign(SETTINGS,loadAll().settings||{}); }catch(e){}
+{ const old={both:"qc",text:"q",code:"c"}; if(old[SETTINGS.copyFormat]) SETTINGS.copyFormat=old[SETTINGS.copyFormat]; }   // v0.5.0 / v0.5.1 values
+const COPY_FMT=[["qc","Quick summary + code"],["q","Quick summary only"],["c","Code only"],["ic","Importable summary + code"],["i","Importable summary only"]];
 { const ps=persist; persist=function(){ ps.apply(this,arguments); const all=loadAll(); all.settings=SETTINGS; saveAll(all); }; }
 
 // v2 codes are short: "FH2 " + base64url of a packed JSON (default values left out, short keys, no ids). v1 codes still import
@@ -24,11 +26,67 @@ function encCode(d){ try{ const o={f:d.from}; if(TYPE_C[d.type]) o.y=TYPE_C[d.ty
     return "FH2 "+b64u(JSON.stringify(o)); }catch(e){ return ""; } }
 function decCode(txt){ txt=txt||""; const m2=/FH2 ([A-Za-z0-9_-]+)/.exec(txt);
   if(m2){ try{ const o=JSON.parse(unb64u(m2[1])); const d={from:o.f,type:TYPE_U[o.y]||"Heroine",key:m2[1]}; if(o.k==="x"){ d.kind="fx"; d.target=o.g; d.changes=o.c||{}; } else { d.kind="roll"; d.rolls=(o.r||[]).map(([p,t])=>({target:t||"",p:unpackP(p)})); } return d; }catch(e){ return null; } }
-  const m=/FH-ROLL v1 ([A-Za-z0-9+/=]+)/.exec(txt); if(!m) return null; try{ const d=JSON.parse(decodeURIComponent(escape(atob(m[1])))); d.key=m[1].slice(-40); return d; }catch(e){ return null; } }
+  return parseText(txt); }
+// ---- the importable summary: "Key: value" lines in plain keyboard characters, which a person can also type by hand.
+// A roll:   FH ROLL / From: Aria (Heroine) / Roll: Attack / Target: Brute / Result: 80 (top 20%) / Damage: 34 / ... optional lines
+// Effects:  FH EFFECTS / From: Brute / To: Aria / HP: Main Body -5 / Status: Knock Down / ...
+// Several targets: one FH ROLL block per target. Unknown lines are ignored; anything unusual is on an "Other:" line as key=value
+const ZN_INV=Object.fromEntries(Object.entries(ZONENAME).map(([k,v])=>[v.toLowerCase(),k]));
+const RN_INV=Object.assign(Object.fromEntries(Object.entries(RNAME).map(([k,v])=>[v.toLowerCase(),k])),{spell:"SPELL","combat spell":"SPELL"});
+const yes=v=>/^(yes|y|true|1)$/i.test(String(v||"").trim());
+const asc=v=>String(v).replace(/[–—]/g,"-").replace(/[×]/g,"x").replace(/[÷]/g,"/").replace(/[→]/g,"->").replace(/[·]/g,",").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[^\x20-\x7e]/g,"");
+const txtVal=v=>v===true?"yes":v===false?"no":Array.isArray(v)?v.map(asc).join(", "):typeof v==="object"&&v?asc(JSON.stringify(v)):asc(v);
+// payload fields that have their own line (the rest go on Other:)
+const TXT_DONE=new Set(["type","label","total","top","bot","dmg","using","part","zone","multi","bstr","fromEnemy","textSpell","undodge","parry","pct","imbue","pstat","pstatG","sr","def","tier","dmgPot","dmgPotBase","sensBonus","under","cloth","item","multiParts","pierce","noBar","bypass","apb","statusSure","str50"]);
+function rollText(r,d){ const p=r.p, L=["FH ROLL","From: "+txtVal(d.from)+" ("+(d.type||"Heroine")+")","Roll: "+(p.type==="SPELL"?"Spell":RNAME[p.type]||p.type)];
+  if(p.label&&p.label!==defLabel(p.type)) L.push("Name: "+txtVal(p.label));
+  L.push("Target: "+(r.target?txtVal(r.target):"none"));
+  if(["LEW","VIO"].includes(p.type)||p.zone&&p.zone!=="P") L.push("Zone: "+(ZONENAME[p.zone]||p.zone)); if(p.part&&p.part!=="Main Body") L.push("Part: "+txtVal(p.part));
+  L.push("Result: "+p.total+(p.top?" (top 20%)":p.bot?" (bottom 20%)":"")+(p.pct!=null?" ("+Math.round(p.pct*100)+"% of the die)":"")); if(p.dmg) L.push("Damage: "+p.dmg);
+  if(p.using) L.push("Using: "+txtVal(p.using)); if(p.sr) L.push("Special: "+txtVal(p.sr)); if(p.textSpell) L.push("Spell: "+txtVal(p.textSpell)); if(p.tier) L.push("Tier: "+p.tier);
+  if(p.imbue&&p.imbue.length) L.push("Imbue: "+txtVal(p.imbue)); if(p.pstat) L.push("Status: "+txtVal(p.pstat)+(p.pstatG?" (guaranteed)":"")); if(p.statusSure) L.push("Status Effects guaranteed: yes"); if(p.str50) L.push("Status at Strength 50: yes");
+  if(p.def) L.push("Defend with: "+(p.def.length?p.def.map(k=>RNAME[k]||k).join(", "):"none")); if(p.undodge) L.push("Unavoidable: yes"); if(p.parry) L.push("Parry counter: yes"); if(p.apb) L.push("Armor Piercing: yes");
+  if(p.pierce&&p.pierce.length) L.push("Pierces: "+txtVal(p.pierce)); if(p.noBar) L.push("Past Mana Barrier: yes"); if(p.bypass&&p.bypass.length) L.push("Bypasses: "+txtVal(p.bypass));
+  if(p.bstr!=null&&p.bstr!==50) L.push("Bound Strength: "+p.bstr); if(p.multi) L.push("Area: yes"); if(p.multiParts) L.push("All parts: "+txtVal(p.multiParts));
+  if(p.dmgPot!=null) L.push("Damage Potential: "+p.dmgPot+(p.dmgPotBase!=null&&p.dmgPotBase!==p.dmgPot?" (base "+p.dmgPotBase+")":"")); if(p.sensBonus) L.push("Sensitivity bonus: "+p.sensBonus); if(p.under) L.push("Roll under: yes");
+  if(p.cloth) L.push("Clothing: "+txtVal(p.cloth.part)+", "+txtVal(p.cloth.name)+(p.cloth.whole?", whole piece":"")+(p.cloth.dress?", displace":"")); if(p.item) L.push("Item: "+txtVal(p.item.name)+(p.item.dropped?" (dropped)":""));
+  const other=Object.entries(p).filter(([k,v])=>!TXT_DONE.has(k)&&v!=null&&v!==false&&v!==""&&!["fromId","from","id","done","tried","t","imported"].includes(k)).map(([k,v])=>k+"="+txtVal(v).replace(/;/g,",")); if(other.length) L.push("Other: "+other.join("; "));
+  return L.join("\n"); }
+function fxTextBlock(d){ const ch=d.changes||{}, L=["FH EFFECTS","From: "+txtVal(d.from),"To: "+txtVal(d.target)];
+  if(ch.hp) L.push("HP: "+Object.entries(ch.hp).map(([p,v])=>p+" "+(v>0?"+":"")+v).join(", ")); [["mm","Mana"],["sp","SP"],["pp","PP"],["ap","AP"]].forEach(([k,l])=>{ if(ch[k]) L.push(l+": "+(ch[k]>0?"+":"")+ch[k]); });
+  if(ch.status) L.push("Status: "+ch.status.map(x=>asc(x.name)+(x.part?" ("+x.part+")":"")+(x.turns!=null?" (turns "+x.turns+")":"")).join("; "));
+  (ch.temps||[]).forEach(t=>L.push("Effect: "+txtVal(t.name)+(t.turns!=null?"; turns="+t.turns:"")+(t.mods&&Object.keys(t.mods).length?"; mods="+Object.entries(t.mods).map(([k,v])=>k+" "+v).join(", "):"")+(t.dis&&t.dis.length?"; disabled="+t.dis.join(", "):"")+(t.note?"; note="+txtVal(t.note).replace(/;/g,","):"")));
+  if(ch.bound) L.push("Bound: "+ch.bound.map(([p,s])=>p+(s?" ("+s+")":"")).join(", ")); (ch.prompts||[]).forEach(q=>L.push("Ask: "+txtVal(q.title)+(q.text?" | "+txtVal(q.text).replace(/\|/g,"/"):"")));
+  return L.join("\n"); }
+function codeText(d){ if(!d) return ""; return d.kind==="fx"?fxTextBlock(d):(d.rolls||[]).map(r=>rollText(r,d)).join("\n\n"); }
+// one or more blocks back into the same data a code gives
+function parseText(txt){ const blocks=String(txt||"").split(/^\s*(?=FH (?:ROLL|EFFECTS)\s*$)/im).map(b=>b.trim()).filter(b=>/^FH (ROLL|EFFECTS)\s*$/i.test(b.split(/\r?\n/)[0])); if(!blocks.length) return null;
+  const kv=b=>{ const o={}; b.split(/\r?\n/).slice(1).forEach(l=>{ const m=/^\s*([A-Za-z][A-Za-z0-9 %]*?)\s*:\s*(.*)$/.exec(l); if(m){ const k=m[1].toLowerCase(); (o[k]=o[k]||[]).push(m[2].trim()); } }); return o; };
+  const list=v=>v?v.split(/\s*,\s*/).filter(Boolean):[];
+  if(/^FH EFFECTS/i.test(blocks[0])){ const o=kv(blocks[0]), ch={}, g=k=>(o[k]||[])[0];
+    if(g("hp")) ch.hp=Object.fromEntries(list(g("hp")).map(x=>{ const m=/^(.*?)\s+([+-]?\d+)$/.exec(x); return m?[m[1],+m[2]]:null; }).filter(Boolean));
+    [["mm","mana"],["sp","sp"],["pp","pp"],["ap","ap"]].forEach(([k,l])=>{ if(g(l)) ch[k]=parseInt(g(l),10)||0; });
+    if(g("status")) ch.status=g("status").split(/\s*;\s*/).filter(Boolean).map(x=>{ const n=x.replace(/\s*\(.*$/,"").trim(), part=/\((?!turns)([^)]*)\)/.exec(x), tu=/\(turns (\d+)\)/.exec(x); const st={name:n,turns:tu?+tu[1]:((STATUS[n]||{}).turns??null)}; if(part) st.part=part[1]; return st; });
+    if(o.effect) ch.temps=o.effect.map(e=>{ const [n,...rest]=e.split(/\s*;\s*/); const t={name:n,mods:{},dis:[]}; rest.forEach(x=>{ const i=x.indexOf("="); const k=x.slice(0,i).trim(), v=x.slice(i+1).trim(); if(k==="turns") t.turns=+v; else if(k==="mods") list(v).forEach(m=>{ const q=/^(\S+)\s+(-?[\d.]+)$/.exec(m); if(q) t.mods[q[1]]=+q[2]; }); else if(k==="disabled") t.dis=list(v); else if(k==="note") t.note=v; }); return t; });
+    if(g("bound")) ch.bound=list(g("bound")).map(x=>{ const m=/^(.*?)(?:\s*\((\d+)\))?$/.exec(x); return [m[1],+(m[2]||50)]; });
+    if(o.ask) ch.prompts=o.ask.map(a=>{ const i=a.indexOf("|"); return {title:(i<0?a:a.slice(0,i)).trim(),text:i<0?"":a.slice(i+1).trim(),btns:[{label:"OK",fn:"none"}]}; });
+    return {kind:"fx",from:g("from")||"?",target:g("to")||"",changes:ch,key:blocks[0]}; }
+  let from="", type="Heroine"; const rolls=blocks.map(b=>{ const o=kv(b), g=k=>(o[k]||[])[0]; const fm=/^(.*?)(?:\s*\(([^)]*)\))?$/.exec(g("from")||""); from=fm[1]||from||"Imported roller"; if(fm[2]) type=fm[2];
+    const tp=RN_INV[(g("roll")||"attack").toLowerCase()]||"ATT"; const p={type:tp,label:g("name")||defLabel(tp)}; const res=g("result")||"0"; p.total=parseInt(res,10)||0; p.top=/top/i.test(res); p.bot=/bottom/i.test(res); { const q=/(\d+)%\s*of/.exec(res); if(q) p.pct=+q[1]/100; }
+    p.dmg=parseInt(g("damage")||"0",10)||0; p.zone=ZN_INV[(g("zone")||"").toLowerCase()]||"P"; p.part=g("part")||"Main Body"; if(g("using")) p.using=g("using"); if(g("special")) p.sr=g("special"); if(g("spell")) p.textSpell=g("spell"); if(g("tier")) p.tier=g("tier");
+    if(g("imbue")) p.imbue=list(g("imbue")); if(g("status")){ p.pstat=g("status").replace(/\s*\(guaranteed\)/i,""); p.pstatG=/guaranteed/i.test(g("status"))?1:0; } if(yes(g("status effects guaranteed"))) p.statusSure=1; if(yes(g("status at strength 50"))) p.str50=1;
+    if(g("defend with")) p.def=/^none$/i.test(g("defend with"))?[]:list(g("defend with")).map(x=>RN_INV[x.toLowerCase()]||x); if(yes(g("unavoidable"))) p.undodge=true; if(yes(g("parry counter"))) p.parry=true; if(yes(g("armor piercing"))){ p.apb=1; p.noBar=1; }
+    if(g("pierces")) p.pierce=list(g("pierces")); if(yes(g("past mana barrier"))) p.noBar=1; if(g("bypasses")) p.bypass=list(g("bypasses")); if(g("bound strength")) p.bstr=parseInt(g("bound strength"),10)||50; if(yes(g("area"))) p.multi=true; if(g("all parts")) p.multiParts=list(g("all parts"));
+    if(g("damage potential")){ const q=/^(\d+)(?:.*base (\d+))?/.exec(g("damage potential")); if(q){ p.dmgPot=+q[1]; p.dmgPotBase=q[2]!=null?+q[2]:+q[1]; } } if(g("sensitivity bonus")) p.sensBonus=parseInt(g("sensitivity bonus"),10)||0; if(yes(g("roll under"))) p.under=1;
+    if(g("clothing")){ const c=list(g("clothing")); p.cloth={part:c[0],name:c[1]||"clothing",whole:c.includes("whole piece"),dress:c.includes("displace"),simple:false}; }
+    if(g("other")) g("other").split(/\s*;\s*/).forEach(x=>{ const i=x.indexOf("="); if(i<1) return; const k=x.slice(0,i).trim(), v=x.slice(i+1).trim(); let val=v; if(/^-?\d+(\.\d+)?$/.test(v)) val=+v; else if(/^(yes|no)$/.test(v)) val=v==="yes"?1:0; else if(/^[\[{]/.test(v)){ try{ val=JSON.parse(v); }catch(e){} } p[k]=val; });
+    const tg=g("target")||""; return {target:/^none$/i.test(tg)?"":tg,p:Object.assign({},CODE_DEF,p)}; });
+  return {kind:"roll",from,type,rolls,key:blocks.join("\n")}; }
 // a code's fingerprint for the duplicate check (no ids in v2 codes)
 const codeHash=k=>{ let h=5381; for(let i=0;i<k.length;i++) h=((h<<5)+h+k.charCodeAt(i))|0; return (h>>>0).toString(36); };
 // readable text and / or the code, as the setting says
-function copyFormat(text,code){ const f=SETTINGS.copyFormat; if(!code||f==="text") return text; if(f==="code") return code; return text+"\n\n"+code; }
+function copyFormat(text,code){ const f=SETTINGS.copyFormat; if(!code||f==="q") return text; if(f==="c") return code; if(f==="qc") return text+"\n\n"+code;
+  const imp=codeText(decCode(code))||text; return f==="i"?imp:imp+"\n\n"+code; }
 
 // the code for the incoming rolls the last Combat Roll built (SENT_LAST; with no target, one entry with target "")
 rollImportCode=function(){ if(!SENT_LAST.length) return ""; const strip=p=>{ const q=Object.assign({},p); ["id","done","tried","t","evaBot","barFail","_dealt","imported"].forEach(k=>delete q[k]); return q; };
@@ -40,7 +98,7 @@ function tabNamed(n){ if(!n) return null; return TABS.find(t=>tabName(t)===n)||T
 function importSender(d,target){ let s=tabNamed(d.from); if(s&&s!==target) return s; const prevST=ST, prevC=C;
   s=newState(); s.id.name=d.from||"Imported roller"; s.id.type=d.type==="Enemy"?"Enemy":d.type||"Heroine"; if(s.id.type==="Enemy"&&s.enemy) s.enemy.cat=s.enemy.cat||"Devil"; s.imported=1;
   openTab(s,true); ST=prevST; C=prevC; encNormalize(); const g=groupOf(target); if(g) placeIn0(s,g.id); encNormalize(); return s; }
-function importText(txt){ const d=decCode(txt); if(!d){ note("No roll code found (a line starting FH2, or FH-ROLL v1 from older versions)."); return false; }
+function importText(txt){ const d=decCode(txt); if(!d){ note("Nothing to import: paste a code (a line starting FH2) or an importable summary (starting FH ROLL or FH EFFECTS)."); return false; }
   const seen=ENC.importedIds=ENC.importedIds||[]; const hk=codeHash(d.key||""); if(SETTINGS.importDupBlock&&seen.includes(hk)){ note("This code was already imported (Automation settings can allow repeats)."); return false; }
   let msg;
   if(d.kind==="fx") msg=applyFx(ST,d);
@@ -82,7 +140,7 @@ function fxWrap(name){ const f=ACT[name]; if(typeof f!=="function") return; ACT[
 Object.assign(ACT,{
   copyRoll(el){ const r=ST.roll[el.dataset.k==="S"?"lastS":"lastC"]; if(!r||!r.summary){ showToast("Roll first"); return; } copyText(copyFormat(r.summary,r.code)).then(ok=>showToast(ok?"Roll summary copied":"Couldn't copy: your browser blocked clipboard access")); },
   copyLog(el){ const l=ST.log[+el.dataset.i]; if(!l) return; const txt=l.title+" — "+(l.body||""); copyText(copyFormat(txt,l.code)).then(ok=>showToast(ok?(l.code?"Log line and code copied":"Log line copied"):"Couldn't copy")); },
-  importOpen(){ $("#modal").innerHTML=`<div class="box" style="max-width:560px"><h3 style="margin-top:0">Import a roll</h3><p class="small muted">Paste a Roll Summary or a combat-log line copied from another copy of the sheet. The roll goes to the open character whose name matches its target, otherwise to the active one (${esc(tabName(ST))}). Reactionary-effect codes apply to the active character.</p><textarea id="importBox" rows="6" style="width:100%"></textarea><div class="flex" style="margin-top:10px"><button class="sm" data-a="importClip">Paste from clipboard</button><button class="primary" data-a="importGo" style="margin-left:auto">Import</button><button data-a="closeModal">Cancel</button></div></div>`; $("#modal").hidden=false; },
+  importOpen(){ $("#modal").innerHTML=`<div class="box" style="max-width:560px"><h3 style="margin-top:0">Import a roll</h3><p class="small muted">Paste a Roll Summary, a combat-log line or a code copied from another copy of the sheet. The roll goes to the open character whose name matches its target, otherwise to the active one (${esc(tabName(ST))}). Reactionary-effect codes apply to the active character.</p><textarea id="importBox" rows="6" style="width:100%"></textarea><div class="flex" style="margin-top:10px"><button class="sm" data-a="importClip">Paste from clipboard</button><button class="primary" data-a="importGo" style="margin-left:auto">Import</button><button data-a="closeModal">Cancel</button></div></div>`; $("#modal").hidden=false; },
   async importClip(){ try{ const t=await navigator.clipboard.readText(); $("#importBox").value=t; }catch(e){ note("The browser didn't allow reading the clipboard: paste with Ctrl+V instead."); } },
   importGo(){ const t=($("#importBox")||{}).value||""; if(importText(t)) $("#modal").hidden=true; },
   copyFmtSet(el){ SETTINGS.copyFormat=el.value; persist(); },
@@ -92,7 +150,7 @@ Object.assign(ACT,{
 document.addEventListener("paste",ev=>{ const tg=ev.target; if(tg&&(/INPUT|TEXTAREA|SELECT/.test(tg.tagName)||tg.isContentEditable)) return; const t=(ev.clipboardData||window.clipboardData).getData("text"); if(decCode(t)){ ev.preventDefault(); importText(t); } });
 // the Automation screen gains the copy format and duplicate settings
 { const oa=openAutoSettings; openAutoSettings=function(){ oa.apply(this,arguments); const box=document.querySelector("#modal .autoset"); if(!box) return; const div=document.createElement("div");
-  div.innerHTML=`<h4 style="margin:12px 0 4px">Sharing rolls between sheets</h4><label class="autorow"><span><b>Copied Roll Summary holds</b><br><span class="small muted">What clicking a roll's result or a combat-log line copies.</span></span><select data-a="copyFmtSet" data-ev="change"><option value="both" ${SETTINGS.copyFormat==="both"?"selected":""}>Readable text + code</option><option value="text" ${SETTINGS.copyFormat==="text"?"selected":""}>Readable text only</option><option value="code" ${SETTINGS.copyFormat==="code"?"selected":""}>Code only</option></select></label><label class="autorow"><input type="checkbox" data-a="importDupSet" data-ev="change" ${SETTINGS.importDupBlock?"checked":""}><span><b>Refuse a code imported twice</b><br><span class="small muted">Each code can be imported once in this encounter. Off: the same code can be imported again.</span></span></label>`;
+  div.innerHTML=`<h4 style="margin:12px 0 4px">Sharing rolls between sheets</h4><label class="autorow"><span><b>Copied Roll Summary holds</b><br><span class="small muted">What clicking a roll's result or a combat-log line copies. The quick summary is for reading; the importable summary is plain "Key: value" lines another sheet can import (and a person can type).</span></span><select data-a="copyFmtSet" data-ev="change">${COPY_FMT.map(([v,l])=>`<option value="${v}" ${SETTINGS.copyFormat===v?"selected":""}>${l}</option>`).join("")}</select></label><label class="autorow"><input type="checkbox" data-a="importDupSet" data-ev="change" ${SETTINGS.importDupBlock?"checked":""}><span><b>Refuse a code imported twice</b><br><span class="small muted">Each code can be imported once in this encounter. Off: the same code can be imported again.</span></span></label>`;
   const last=box.querySelector(".flex:last-child"); box.insertBefore(div,last); }; }
 
 // ======================= REWIND =======================

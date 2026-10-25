@@ -2,7 +2,7 @@
 
 Small changes and bugfixes made without a full check (goldens, interaction scripts, table fingerprints, rules check). Run the full check when building a new version number or on request, re-record expected differences with a reason, move these notes into HANDOFF.md, and clear this list.
 
-**Last full check:** 2026-10-25, v0.5.1 — goldens 2417 / 2417 (Jump! re-recorded); interactions unchanged; rules 98 / 98.
+**Last full check:** 2026-10-25, v0.5.2.
 
 ## Since then
 
