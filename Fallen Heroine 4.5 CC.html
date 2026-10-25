@@ -1078,6 +1078,7 @@ function renderS1(){
    <div class="row" style="margin-top:8px"><div><label>Character Type</label>${sel("id.type",["Heroine","Villain","Distinguished","Enemy"],t)}</div>
    <div><label>Genitals (chooses Sensitivity chart)${hasHenshin(ST)?" · "+esc(formName(ST))+" only":""}</label>${sel("id.genitals",["Pussy","Cock","Both","None"],ST.id.genitals)}</div></div>
    ${(t==="Villain"||t==="Distinguished")?`<div style="margin-top:8px">${chk("id.heroineDice",ST.id.heroineDice,"Use the Heroine dice rules (optional for Villains / Distinguished)")}</div>`:""}
+   <div style="margin-top:8px">${chk("id.curseApp",!!ST.id.curseApp,"Curse Application: offer a Curse Roll after a top-20% Attack / Lewd / Violate lands")}</div>
    <div class="small muted" style="margin-top:8px">Type sets the default stats, dice rules and starting Corruption (Heroine −20 · Villain 40 · Distinguished 0). Enemies use their Category instead.</div></div>`;
   if(!isE){
     const need=C.epNeed;
@@ -10347,7 +10348,7 @@ function doCombatRoll(){ HID_E=null; SENT_LAST=[];
   if(sent&&(spell||ts)){ ENC.lastSpell={by:TAB_ID(ST),type:spell?"SPELL":key,label:rTitle,total,dmg:outDmg,textSpell:ts&&!spell?ts.name:null,part:R.vsPart,turn:ST.cur.turn}; (ENC.spellHist=ENC.spellHist||[]).push(ENC.lastSpell); if(ENC.spellHist.length>20) ENC.spellHist.shift(); }
   { const at=actionTriggers(sr?sr.name:ts?ts.name:null); if(at) dmgTxt+=" · "+at; }
   if(sent&&sr&&WHISPER.includes(sr.name)) dmgTxt+=whisperAt(rollTargets());
-  if(sent&&top&&["ATT","LEW","VIO"].includes(key)&&!spell&&!ts&&!sr&&auto("curseFollow")) prompt_("Curse Roll","Top 20%: if the targeted body part is exposed, you can follow up with a Curse Roll (its total is the Curse Strength).",[{label:"Set up a Curse Roll",fn:"curseFollow",cls:"primary"},{label:"No",fn:"none"}]);
+  if(sent&&top&&["ATT","LEW","VIO"].includes(key)&&!spell&&!ts&&!sr&&auto("curseFollow")&&ST.id.curseApp) prompt_("Curse Roll","Top 20%: if the targeted body part is exposed, you can follow up with a Curse Roll (its total is the Curse Strength).",[{label:"Set up a Curse Roll",fn:"curseFollow",cls:"primary"},{label:"No",fn:"none"}]);
   if(!sent&&key&&type!=="BAR"&&!(sr&&(sr.trap||sr.replace))&&auto("askLanded")&&!rollTargets().length&&(OFFR.includes(key)||spell||ts)&&LANDED_TRAITS.some(n=>hasName(ST,n))){
     const arg={type:spell?"SPELL":key,label:rTitle,dmg:outDmg|0,zone:R.vsZone,freeRoll:R._free?1:0,textSpell:ts?ts.name:null}; const btn=[{label:"Landed",fn:"landedYes",arg,cls:"primary"}];
     if(outDmg&&regRule(ST,"finisherPrompt")) btn.push({label:"Landed and defeated them",fn:"landedYes",arg:Object.assign({defeated:1},arg)}); btn.push({label:"Missed",fn:"none"});
@@ -10915,7 +10916,7 @@ function ntLines(st,b,a){ const L=[], add=(x,y)=>x.filter(v=>!y.includes(v));
   Object.entries(a.pen).forEach(([h,v])=>{ if((b.pen[h]|0)<v) L.push(h+" penetration stage "+v); });
   add(a.items,b.items).forEach(id=>L.push("gained "+a.inm[id]));
   add(a.pe,b.pe).forEach(id=>L.push(a.pen2[id]+" placed"));
-  add(a.prompts,b.prompts).forEach(id=>L.push("asked: "+a.pt[id]));
+  add(a.prompts,b.prompts).filter(id=>a.pt[id]!=="Curse Roll").forEach(id=>L.push("asked: "+a.pt[id]));   // the Curse Roll offer has its own prompt
   if(NT_ACTION!=="rollSens") st.log.filter(l=>l.t>b.log&&/^Sensitivity/.test(l.title)).forEach(l=>L.push("rolled "+l.title.replace(/^Sensitivity · /,"Sensitivity: ")+" → "+String(l.body||"").split(" ·")[0]));
   return L; }
 function showNotice(rows){ let t=$("#notepop"); if(!t){ t=document.createElement("div"); t.id="notepop"; t.onclick=()=>t.className=""; document.body.appendChild(t); }

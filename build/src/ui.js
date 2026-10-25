@@ -51,6 +51,7 @@ function renderS1(){
    <div class="row" style="margin-top:8px"><div><label>Character Type</label>${sel("id.type",["Heroine","Villain","Distinguished","Enemy"],t)}</div>
    <div><label>Genitals (chooses Sensitivity chart)${hasHenshin(ST)?" · "+esc(formName(ST))+" only":""}</label>${sel("id.genitals",["Pussy","Cock","Both","None"],ST.id.genitals)}</div></div>
    ${(t==="Villain"||t==="Distinguished")?`<div style="margin-top:8px">${chk("id.heroineDice",ST.id.heroineDice,"Use the Heroine dice rules (optional for Villains / Distinguished)")}</div>`:""}
+   <div style="margin-top:8px">${chk("id.curseApp",!!ST.id.curseApp,"Curse Application: offer a Curse Roll after a top-20% Attack / Lewd / Violate lands")}</div>
    <div class="small muted" style="margin-top:8px">Type sets the default stats, dice rules and starting Corruption (Heroine −20 · Villain 40 · Distinguished 0). Enemies use their Category instead.</div></div>`;
   if(!isE){
     const need=C.epNeed;

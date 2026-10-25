@@ -195,7 +195,7 @@ function doCombatRoll(){ HID_E=null; SENT_LAST=[];
   if(sent&&(spell||ts)){ ENC.lastSpell={by:TAB_ID(ST),type:spell?"SPELL":key,label:rTitle,total,dmg:outDmg,textSpell:ts&&!spell?ts.name:null,part:R.vsPart,turn:ST.cur.turn}; (ENC.spellHist=ENC.spellHist||[]).push(ENC.lastSpell); if(ENC.spellHist.length>20) ENC.spellHist.shift(); }
   { const at=actionTriggers(sr?sr.name:ts?ts.name:null); if(at) dmgTxt+=" · "+at; }
   if(sent&&sr&&WHISPER.includes(sr.name)) dmgTxt+=whisperAt(rollTargets());
-  if(sent&&top&&["ATT","LEW","VIO"].includes(key)&&!spell&&!ts&&!sr&&auto("curseFollow")) prompt_("Curse Roll","Top 20%: if the targeted body part is exposed, you can follow up with a Curse Roll (its total is the Curse Strength).",[{label:"Set up a Curse Roll",fn:"curseFollow",cls:"primary"},{label:"No",fn:"none"}]);
+  if(sent&&top&&["ATT","LEW","VIO"].includes(key)&&!spell&&!ts&&!sr&&auto("curseFollow")&&ST.id.curseApp) prompt_("Curse Roll","Top 20%: if the targeted body part is exposed, you can follow up with a Curse Roll (its total is the Curse Strength).",[{label:"Set up a Curse Roll",fn:"curseFollow",cls:"primary"},{label:"No",fn:"none"}]);
   if(!sent&&key&&type!=="BAR"&&!(sr&&(sr.trap||sr.replace))&&auto("askLanded")&&!rollTargets().length&&(OFFR.includes(key)||spell||ts)&&LANDED_TRAITS.some(n=>hasName(ST,n))){
     const arg={type:spell?"SPELL":key,label:rTitle,dmg:outDmg|0,zone:R.vsZone,freeRoll:R._free?1:0,textSpell:ts?ts.name:null}; const btn=[{label:"Landed",fn:"landedYes",arg,cls:"primary"}];
     if(outDmg&&regRule(ST,"finisherPrompt")) btn.push({label:"Landed and defeated them",fn:"landedYes",arg:Object.assign({defeated:1},arg)}); btn.push({label:"Missed",fn:"none"});

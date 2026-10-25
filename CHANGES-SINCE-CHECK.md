@@ -5,5 +5,4 @@ Small changes and bugfixes made without a full check (goldens, interaction scrip
 **Last full check:** 2026-10-25, v0.5.2.
 
 ## Since then
-
-(nothing yet)
+- **Bugfix (2026-10-25, no version change):** Identity has a "Curse Application" toggle (`id.curseApp`, off by default); the Curse Roll offer after a top-20% Attack / Lewd / Violate only appears when it is on. The automatic-change notice no longer lists the Curse Roll offer. Goldens re-recorded (all 2417: the offer was in every scenario with a top-20% hit; with the toggle forced on they all matched before re-recording); rules 98 / 98.

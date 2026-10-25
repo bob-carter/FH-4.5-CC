@@ -212,7 +212,7 @@ function ntLines(st,b,a){ const L=[], add=(x,y)=>x.filter(v=>!y.includes(v));
   Object.entries(a.pen).forEach(([h,v])=>{ if((b.pen[h]|0)<v) L.push(h+" penetration stage "+v); });
   add(a.items,b.items).forEach(id=>L.push("gained "+a.inm[id]));
   add(a.pe,b.pe).forEach(id=>L.push(a.pen2[id]+" placed"));
-  add(a.prompts,b.prompts).forEach(id=>L.push("asked: "+a.pt[id]));
+  add(a.prompts,b.prompts).filter(id=>a.pt[id]!=="Curse Roll").forEach(id=>L.push("asked: "+a.pt[id]));   // the Curse Roll offer has its own prompt
   if(NT_ACTION!=="rollSens") st.log.filter(l=>l.t>b.log&&/^Sensitivity/.test(l.title)).forEach(l=>L.push("rolled "+l.title.replace(/^Sensitivity · /,"Sensitivity: ")+" → "+String(l.body||"").split(" ·")[0]));
   return L; }
 function showNotice(rows){ let t=$("#notepop"); if(!t){ t=document.createElement("div"); t.id="notepop"; t.onclick=()=>t.className=""; document.body.appendChild(t); }
