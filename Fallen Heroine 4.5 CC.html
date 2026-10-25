@@ -10626,20 +10626,41 @@ const ACT={
   dupOnce(){ ACT.tabDup(); $("#modal").hidden=true; showConfirm("Copy added",tabName(ST)+" opened in a new tab"); },
   exportJSON(){ download((ST.id.name||"character").replace(/[^\w-]+/g,"_")+".json",JSON.stringify(Object.assign({cc:APP.name+" v"+APP.version},ST),null,1),"application/json"); },
   showVersion(){ $("#modal").innerHTML=`<div class="box"><h3 style="margin-top:0">${esc(APP.name)} <span class="muted">v${esc(APP.version)}</span></h3>${APP.changelog.map(c=>`<div style="margin-top:8px"><b>v${esc(c.v)}</b> <span class="muted small">${esc(c.date||"")}</span><ul class="small" style="margin:4px 0 0 18px;padding:0">${c.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`).join("")}<div class="flex" style="margin-top:12px"><button data-a="closeModal" style="margin-left:auto">Close</button></div></div>`; $("#modal").hidden=false; },
-  importJSON(){ const inp=document.createElement("input"); inp.type="file"; inp.accept=".json,application/json"; inp.onchange=()=>{ const f=inp.files[0]; if(!f) return; f.text().then(t=>{ try{ const d=JSON.parse(t); const L=Array.isArray(d)?d:(d&&Array.isArray(d.tabs))?d.tabs:[d]; const before=L.map(s=>s.uid); L.forEach(x=>openTab(x,true)); if(d&&d.enc&&L.every((s,i)=>!before[i]||TABS.some(t=>t.uid===before[i]))){ encNormalize(); const ids=new Set(before); ENC.groups=ENC.groups.filter(g=>!g.members.some(m=>ids.has(m))).concat(d.enc.groups||[]); Object.assign(ENC.rel,d.enc.rel||{}); } commit(); }catch(e){ note("Could not read that file: "+e.message); } }); }; inp.click(); },
+  importJSON(){ const inp=document.createElement("input"); inp.type="file"; inp.accept=".json,application/json"; inp.onchange=()=>{ const f=inp.files[0]; if(f) f.text().then(importChars,e=>note("Could not read that file: "+e.message)); }; inp.click(); },
   copyRaw(){ const t=rawSheet(); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>log("Raw sheet copied",""),()=>{ const ta=$("#rawOut"); ta.select(); document.execCommand("copy"); }).finally(()=>commit()); },
   dlRaw(){ download((ST.id.name||"character").replace(/[^\w-]+/g,"_")+".txt",rawSheet(),"text/plain"); },
   printSheet(){ window.print(); },
   closeModal(){ $("#modal").hidden=true; },
   async saveAs(){ const n=await askText("Save this character as:",ST.id.name||"Character"); if(!n){ openSaves(); return; } const all=loadAll(); all.slots=all.slots||{}; all.slots[n]=JSON.parse(JSON.stringify(ST)); saveAll(all); openSaves(); },
-  async loadSlot(el){ const all=loadAll(); const s=all.slots&&all.slots[el.dataset.n]; if(!s) return; if(await ask("Open "+el.dataset.n+" in a new tab?","Open")){ openTab(JSON.parse(JSON.stringify(s))); $("#modal").hidden=true; commit(); } else openSaves(); },
+  async loadSlot(el){ const all=loadAll(); const s=all.slots&&all.slots[el.dataset.n]; if(!s) return; if(await ask("Open "+el.dataset.n+" in a new tab?","Open")){ openTab(JSON.parse(JSON.stringify(s))); encNormalize(); importGroup(ST); $("#modal").hidden=true; commit(); } else openSaves(); },
   async delSlot(el){ if(!(await ask("Delete saved character "+el.dataset.n+"?","Delete"))){ openSaves(); return; } const all=loadAll(); delete all.slots[el.dataset.n]; saveAll(all); openSaves(); },
   async newChar(){ openTab(newState()); $("#modal").hidden=true; commit(); },
 };
-function openSaves(){ const all=loadAll(); const slots=Object.keys(all.slots||{}); $("#modal").innerHTML=`<div class="box"><h3 style="margin-top:0">Characters</h3><p class="small muted">Every open tab autosaves in this browser. Save a character to a slot to keep it after closing its tab; opening a slot (or importing a JSON file) adds a new tab.</p>
+function openSaves(){ const all=loadAll(); const slots=Object.keys(all.slots||{}); $("#modal").innerHTML=`<div class="box"><h3 style="margin-top:0">Characters</h3><p class="small muted">Every open tab autosaves in this browser. The compendium below keeps saved characters after their tab is closed: save the current one with Save current as…, and importing a JSON file saves every character in it here (you choose whether to open them in tabs too). Loading one adds a new tab.</p>
   <div class="flex"><button class="primary" data-a="saveAs">Save current as…</button><button data-a="newChar">New character</button><button data-a="dupOnce" title="Open one copy of the current character in a new tab">Add a copy of ${esc(tabName(ST)||"this character")}</button><button data-a="closeModal" style="margin-left:auto">Close</button></div>
-  <div class="flex" style="margin-top:8px"><span class="small muted">Files:</span><button class="sm" data-a="exportJSON" title="This character as a .json file">Export character</button><button class="sm" data-a="exportEncounter" title="Every open tab in one file; Import opens them all again">Export all tabs</button><button class="sm" data-a="clOpen" title="Every character's combat log in one file, in the order things happened">Export combat log</button><button class="sm" data-a="importJSON" title="Open characters from a .json file in new tabs">Import from file</button></div>
-  <table style="margin-top:10px">${slots.map(n=>`<tr><td>${esc(n)}</td><td class="num"><button class="sm" data-a="loadSlot" data-n="${esc(n)}">Load</button> <button class="sm danger" data-a="delSlot" data-n="${esc(n)}">Delete</button></td></tr>`).join("")||'<tr><td class="muted">No saved slots yet.</td></tr>'}</table>${examplesHTML()}</div>`; $("#modal").hidden=false; }
+  <div class="flex" style="margin-top:8px"><span class="small muted">Files:</span><button class="sm" data-a="exportJSON" title="This character as a .json file">Export character</button><button class="sm" data-a="exportEncounter" title="Every open tab in one file; Import opens them all again">Export all tabs</button><button class="sm" data-a="clOpen" title="Every character's combat log in one file, in the order things happened">Export combat log</button><button class="sm" data-a="importJSON" title="Save the characters in a .json file to the compendium, and open them in new tabs if you like">Import from file</button></div>
+  <div class="small" style="margin-top:10px"><b>Compendium</b> <span class="muted">(saved characters)</span></div><table style="margin-top:4px">${slots.map(n=>`<tr><td>${esc(n)}</td><td class="num"><button class="sm" data-a="loadSlot" data-n="${esc(n)}">Load</button> <button class="sm danger" data-a="delSlot" data-n="${esc(n)}">Delete</button></td></tr>`).join("")||'<tr><td class="muted">No saved slots yet.</td></tr>'}</table>${examplesHTML()}</div>`; $("#modal").hidden=false; }
+// Import from file: every character in it is saved to the compendium (the saved slots; same uid → that slot is updated), then
+// opened in new tabs if the user wants. New tabs join a group by type (IMPORT_GROUP) unless the file is an encounter that keeps its own groups.
+function slotPut(s){ const all=loadAll(); all.slots=all.slots||{}; const c=migrate(JSON.parse(JSON.stringify(s))); delete c.cc; c.incoming=[];
+  const base=(c.id.name||"Character").trim()||"Character"; let n=base, k=2; while(all.slots[n]&&all.slots[n].uid!==c.uid) n=base+" ("+(k++)+")";
+  all.slots[n]=c; saveAll(all); return (loadAll().slots||{})[n]?n:""; }
+// a new tab joins Group 1 (Heroines), 2 (Enemies, Villains) or 3 (Distinguished); with fewer groups open it keeps its own new group
+const IMPORT_GROUP={Heroine:0,Enemy:1,Villain:1,Distinguished:2};
+function importGroup(st){ const i=IMPORT_GROUP[st.id.type], me=TAB_ID(st), g=groupOf(st), t=i==null?null:ENC.groups[i]; if(!g||!t||t===g) return;
+  g.members=g.members.filter(m=>m!==me); t.members.push(me); encNormalize(); }
+async function importChars(t){ let d, L;
+  try{ d=JSON.parse(t); L=(Array.isArray(d)?d:(d&&Array.isArray(d.tabs))?d.tabs:[d]).filter(s=>s&&typeof s==="object"&&s.id); if(!L.length) throw new Error("there are no characters in it"); }
+  catch(e){ note("Could not read that file: "+e.message); return; }
+  const ok=L.map(slotPut).filter(Boolean), one=L.length===1;
+  const msg=[ok.length?(one?ok[0]+" was saved":ok.length+" characters were saved")+" to the compendium (Characters → Compendium):\n• "+ok.join("\n• "):"",
+    ok.length<L.length?(L.length-ok.length)+" could not be saved (the browser's storage is full or blocked); they can still be opened in tabs.":"",
+    "Open "+(one?"it":"them")+" in new tabs too?"].filter(Boolean).join("\n\n");
+  if(!(await dlg(msg,{ok:one?"Open in a new tab":"Open in new tabs",cancel:"Compendium only"}))){ openSaves(); return; }
+  const before=L.map(s=>s.uid); L.forEach(x=>openTab(x,true)); encNormalize();
+  if(d&&d.enc&&L.every((s,i)=>!before[i]||TABS.some(t=>t.uid===before[i]))){ const ids=new Set(before); ENC.groups=ENC.groups.filter(g=>!g.members.some(m=>ids.has(m))).concat(d.enc.groups||[]); Object.assign(ENC.rel,d.enc.rel||{}); }
+  else { const opened=TABS.slice(-L.length); opened.slice().sort((a,b)=>(IMPORT_GROUP[a.id.type]??9)-(IMPORT_GROUP[b.id.type]??9)).forEach(importGroup); }
+  $("#modal").hidden=true; commit(); }
 function download(name,text,type){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }
 
 document.addEventListener("click",ev=>{
