@@ -1139,6 +1139,11 @@ function rollCostPreview(){ const R=ST.roll, t=R.type||"", ts=curTraitSpell(), s
   if(!ap&&mana==null&&!note) return "";
   const short=ap>(ST.cur.ap|0)||mana!=null&&mana>(ST.cur.mm|0);
   return `<span class="chip ${short?"bad":""}" title="What this roll will cost (you have ${ST.cur.ap} AP, ${ST.cur.mm} Mana)">Cost: ${ap} AP${mana!=null?" · "+mana+" Mana":""}${note?" · "+esc(note):""}</span>`; }
+// roll-log colours by team (Heroes green, Enemies red, Neutral grey, other teams a colour of their own); a line's actor is whoever rolled:
+// the character themselves, or the roller a line names ("Accepted Brute's Attack", "Reactionary effects on Aria")
+const SIDE_COL={Heroes:"#2e8b57",Enemies:"#c0392b",Neutral:"#7f8c8d"};
+function sideColor(side){ if(SIDE_COL[side]) return SIDE_COL[side]; let h=0; for(const c of String(side)) h=(h*31+c.charCodeAt(0))%360; return "hsl("+h+",55%,45%)"; }
+function logActor(st,l){ const m=/^(?:Accepted|Negated|Failed to contest|Dodged|Contested) (.+?)'s /.exec(l.title||"")||/^Reactionary effects on (.+)$/.exec(l.title||""); const t=m&&TABS.find(x=>tabName(x)===m[1]); return t||st; }
 function renderS2(){
   const R=ST.roll; const d=C.dice;
   const hasCock=ST.id.genitals==="Cock"||ST.id.genitals==="Both"; const cockCovered=hasCock&&C.cov.parts.Genitalia&&C.cov.parts.Genitalia.covered;
@@ -1193,7 +1198,7 @@ function renderS2(){
    </details></div>`;
   // log
   h+=`<details class="card" style="margin-top:12px" ${(layoutOn()?ST.ui.logOpenSplit===true:ST.ui.logOpen1===true)?"open":""} data-a="logToggle"><summary style="cursor:pointer;font-weight:700;display:flex;align-items:center;gap:8px">Roll log <span class="small muted">(${ST.log.length})</span><span style="margin-left:auto" class="flex"><button class="sm" data-a="exportLog" title="This character's log">Export</button><button class="sm" data-a="clOpen" title="Every character's log in one file, in the order things happened">Combat log (all)</button><button class="sm danger" data-a="clearLog">Clear log</button></span></summary>
-   <div style="margin-top:8px;max-height:420px;overflow:auto">${ST.log.map((l,li)=>`<div class="logrow copyable ${l.cls||""}" data-a="copyLog" data-i="${li}" title="Click to copy${l.code?" (with its import code)":""}"><b>${esc(l.title)}</b>${l.code?' <span class="chip">code</span>':""} ${esc(l.body||"")} <span class="muted">· Turn ${l.turn}</span>${l.mods?`<div class="mods">${esc(l.mods)}</div>`:""}</div>`).join("")||'<div class="muted small">No rolls yet.</div>'}</div></details>`;
+   <div style="margin-top:8px;max-height:420px;overflow:auto">${ST.log.map((l,li)=>`<div class="logrow copyable ${l.cls||""}" data-a="copyLog" data-i="${li}" style="border-left:3px solid ${sideColor(sideOf(logActor(ST,l)))};padding-left:6px" title="Click to copy${l.code?" (with its import code)":""}"><b>${esc(l.title)}</b>${l.code?' <span class="chip">code</span>':""} ${esc(l.body||"")} <span class="muted">· Turn ${l.turn}</span>${l.mods?`<div class="mods">${esc(l.mods)}</div>`:""}</div>`).join("")||'<div class="muted small">No rolls yet.</div>'}</div></details>`;
   return sec("s2","2 · Actions and Reactions",(pend?"⚔ "+pend+" incoming roll"+(pend>1?"s":"")+" · ":"")+(ST.prompts.length?ST.prompts.length+" prompt"+(ST.prompts.length>1?"s":"")+" · ":"")+"combat & sensitivity rolls with a log",h);
 }
 function renderPrompts(){ return ST.prompts.map(p=>`<div class="prompt"><b>⚠ ${esc(p.title)}:</b> ${esc(p.text)}<div class="flex" style="margin-top:6px">${p.btns.map((b,i)=>`<button class="sm ${b.cls||""}" data-a="promptBtn" data-id="${p.id}" data-i="${i}">${esc(b.label)}</button>`).join("")}<button class="sm" data-a="promptDismiss" data-id="${p.id}">Dismiss</button></div></div>`).join(""); }
@@ -10384,7 +10389,7 @@ function doSensRoll(extra,label){
   const hole=holeFor(zone), stg=hole?ST.pen[hole]:0, pm=hole==="Nipples"?NIP_PEN_MULT[stg]:PEN_MULT[stg];
   let ppF=C.pp[zone]?C.pp[zone].f:1; const ppNotes=[];
   const mainDead=C.parts.some(p=>p.n==="Main Body")&&C.hpOf("Main Body")<=0&&ST.id.type==="Heroine";
-  if(mainDead){ ppF=ppF>1?ppF+2:2; ppNotes.push("Main Body 0 HP ×2"); }
+  if(mainDead){ ppF=ppF>1?ppF+2:2; ppNotes.push("Main Body 0 HP: PP gained ×2 (not the roll)"); }
   const sexX=C.flags.sexX||1;
   const ignore=superActive()||!!fxFlag(ST,"numb");
   const genit=ST.id.genitals;
@@ -10435,12 +10440,12 @@ function doSensRoll(extra,label){
   delete ST.cur.bloomX; delete ST.cur.barPenX; if(bcMid) effect+=" · "+bcMid; { const fb=bondSensSpread(total,manaLoss); if(fb) effect+=" · "+fb; } { const bp=bcSensPost(total,chart,label); if(bp) effect+=" · "+bp; }
   const calc=`d${dice} → ${raw}${factor!==1?" "+factorTxt(factor)+" = "+fl(raw*factor):""}${sa.add?"  "+sgn(sa.add)+" SEN":""}${sz.add?"  "+sgn(sz.add)+" "+ZONENAME[zone]:""}${cp.v?"  "+sgn(cp.v)+" clothing":""}${sit?"  "+sgn(sit)+" situational":""}${ex?"  "+sgn(ex)+" "+(label||"extra"):""} = ${total}${nat?" (NATURAL 100)":""}
 ${chart} chart ${total>50?"(51+)":""}: ${name}${effect?" — "+effect:""}
-PP:   ${PLEASURE[zone][b]} (${ZONENAME[zone]||zone} band ${["1–10","11–25","26–50","51–75","76+"][b]})${ppF!==1?" ×"+ppF+" PP mods":""}${pm!==1?" ×"+pm+" "+hole+" stage "+stg:""}${(+R.ppMult||1)!==1?" ×"+R.ppMult+" mult":""}${sexX!==1?" ×"+sexX:""} = +${pp}
-Mana: −${manaLoss}${pm!==1&&mana?" (×"+pm+")":""}   Damage: ${dmg}${ignore?" (ignored: Super Mode / Heart Knight)":""}
+PP:   ${PLEASURE[zone][b]} (${ZONENAME[zone]||zone} band ${["1–10","11–25","26–50","51–75","76+"][b]})${ppF!==1?" ×"+ppF+" PP mods":""}${pm!==1?" ×"+pm+" "+hole+" stage "+stg:""}${(+R.ppMult||1)!==1?" ×"+R.ppMult+" mult":""}${sexX!==1?" ×"+sexX:""} = +${pp}   (these multiply the PP, not the roll)
+Mana: −${manaLoss}${pm!==1&&mana?" (×"+pm+" "+hole+" stage: the Mana loss, not the roll)":""}   Damage: ${dmg}${pm!==1&&dmg?" (×"+pm+" "+hole+" stage: the damage, not the roll)":""}${ignore?" (ignored: Super Mode / Heart Knight)":""}
 ${applied.length?"Applied: "+applied.join(" · "):"(nothing auto-applied)"}`;
   R.lastS={total,calc,zone};
   R.lastS.summary=rollSummary({title:"Sensitivity Roll · "+(ZONENAME[zone]||zone)+(label?" ("+label+")":""),dice,raw,flat:sa.list.concat(sz.list).filter(c=>c.op==="+"&&c.v).map(c=>c.src+" "+sgn(c.v)).concat(cp.v?["Clothing ("+cp.txt+") "+sgn(cp.v)]:[],sit?["Situational "+sgn(sit)]:[],ex?[(label||"Extra")+" "+sgn(ex)]:[]),flatTotal:sa.add+sz.add+cp.v+sit+ex,mult:sa.list.concat(sz.list).filter(c=>c.op!=="+").map(c=>c.src+" "+(c.op==="*"?"×"+c.v:"÷"+c.v)),factor,total,extra:[chart+" chart: "+name,"+"+pp+" PP","−"+manaLoss+" Mana",dmg?dmg+" damage":"",nat?"NATURAL 100":""].filter(Boolean).join(" · ")});
-  log("Sensitivity · "+(ZONENAME[zone]||zone)+(label?" ("+label+")":""),`d${dice}=${raw} → ${total} ${name} · +${pp} PP, −${manaLoss} MM, −${dmg} HP${nat?" · NATURAL 100":""}`,[rollBreakdown(sa.list),rollBreakdown(sz.list),cp.v?sgn(cp.v)+" "+cp.txt:"",sit?sgn(sit)+" situational":"",ex?sgn(ex)+" "+(label||""):"",pm!==1?"×"+pm+" "+hole+" Stage "+stg:"",ppNotes.join(", "),(+R.ppMult||1)!==1?"×"+R.ppMult+" PP multiplier":"",R.sovr?"dice override d"+dice:"dice "+C.dice.why.sen].filter(Boolean).join("\n"),total>=56?"orgasm":"");
+  log("Sensitivity · "+(ZONENAME[zone]||zone)+(label?" ("+label+")":""),`d${dice}=${raw} → ${total} ${name} · +${pp} PP, −${manaLoss} MM, −${dmg} HP${nat?" · NATURAL 100":""}`,[rollBreakdown(sa.list),rollBreakdown(sz.list),cp.v?sgn(cp.v)+" "+cp.txt:"",sit?sgn(sit)+" situational":"",ex?sgn(ex)+" "+(label||""):"",pm!==1?hole+" Stage "+stg+": PP, Mana loss and damage ×"+pm+" (not the roll)":"",ppNotes.join(", "),(+R.ppMult||1)!==1?"PP multiplier: PP gained ×"+R.ppMult+" (not the roll)":"",sexX!==1?"PP, Mana loss and damage ×"+sexX+" (not the roll)":"",R.sovr?"dice override d"+dice:"dice "+C.dice.why.sen].filter(Boolean).join("\n"),total>=56?"orgasm":"");
 }
 function superActive(){ const o=ST.chars.find(o=>BYKEY[o.key]&&BYKEY[o.key].n==="Super Mode Transformation"&&o.on!==false); if(o&&(o.c||{})["Super Mode active (d100, ×2 rolls/BPD/SD/MR/AP)"]) return true; return false; }
 function heldItems(){ return ST.items.filter(o=>o.eq&&!o.dropped&&BYKEY[o.key]&&itemProps(BYKEY[o.key],o).held); }
@@ -10933,7 +10938,7 @@ function showNotice(rows){ let t=$("#notepop"); if(!t){ t=document.createElement
 // first passes the highest one seen (each character counts their own turns). Text / spreadsheet (CSV) / web page (HTML)
 function clGather(o){ const L=[]; TABS.forEach(t=>{ if(o.who&&!o.who.includes(t.uid)) return; const log=t.log||[];
     let from=0; if(o.range==="battle"){ const b=log.find(l=>l.title==="Battle started"); from=b?b.t:0; }
-    const maxT=Math.max(0,...log.map(l=>l.turn|0)); log.slice().reverse().forEach(l=>{   /* oldest first: same-moment lines keep their order */ if((l.t||0)<from) return; if(o.range==="last"&&(l.turn|0)<=maxT-(o.lastN|0)) return; if(!o.auto&&/^(Triggered|Reactionary effects|Not asked)/.test(l.title)) return; L.push({who:tabName(t),l}); }); });
+    const maxT=Math.max(0,...log.map(l=>l.turn|0)); log.slice().reverse().forEach(l=>{   /* oldest first: same-moment lines keep their order */ if((l.t||0)<from) return; if(o.range==="last"&&(l.turn|0)<=maxT-(o.lastN|0)) return; if(!o.auto&&/^(Triggered|Reactionary effects|Not asked)/.test(l.title)) return; L.push({who:tabName(t),l,col:sideColor(sideOf(logActor(t,l)))}); }); });
   L.sort((a,b)=>(a.l.t||0)-(b.l.t||0)); let hi=0; L.forEach(x=>{ const tn=x.l.turn|0; x.head=tn>hi?tn:0; if(tn>hi) hi=tn; }); return L; }
 const clRowText=(x,o)=>asc(x.l.title+(x.l.body?": "+x.l.body:""));
 function clText(L,o){ const out=[asc(APP.name)+" v"+APP.version+" - combat log, exported "+new Date().toLocaleString(),""]; L.forEach(x=>{ if(x.head) out.push("","=== Turn "+x.head+" ===");
@@ -10941,7 +10946,7 @@ function clText(L,o){ const out=[asc(APP.name)+" v"+APP.version+" - combat log, 
 function clCsv(L,o){ const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"'; const rows=[["Time","Turn","Character","Title","Details"].concat(o.mods?["Modifiers"]:[],o.codes?["Code"]:[])];
   L.forEach(x=>rows.push([new Date(x.l.t||0).toISOString(),x.l.turn|0,asc(x.who),asc(x.l.title),asc(x.l.body||"")].concat(o.mods?[asc(x.l.mods||"")]:[],o.codes?[x.l.code||""]:[]))); return rows.map(r=>r.map(q).join(",")).join("\r\n"); }
 function clHtml(L,o){ const names=[...new Set(L.map(x=>x.who))], hue=n=>Math.round(names.indexOf(n)*360/Math.max(1,names.length));
-  const body=L.map(x=>(x.head?`<h2>Turn ${x.head}</h2>`:"")+`<div class="r" style="border-left-color:hsl(${hue(x.who)},55%,45%)"><span class="t">T${x.l.turn|0}</span> <b style="color:hsl(${hue(x.who)},55%,35%)">${esc(x.who)}</b> <b>${esc(x.l.title)}</b> ${esc(x.l.body||"")}${o.mods&&x.l.mods?`<div class="m">${esc(x.l.mods)}</div>`:""}${o.codes&&x.l.code?`<div class="c">${esc(x.l.code)}</div>`:""}</div>`).join("");
+  const body=L.map(x=>(x.head?`<h2>Turn ${x.head}</h2>`:"")+`<div class="r" style="border-left-color:${x.col}"><span class="t">T${x.l.turn|0}</span> <b style="color:${x.col}">${esc(x.who)}</b> <b>${esc(x.l.title)}</b> ${esc(x.l.body||"")}${o.mods&&x.l.mods?`<div class="m">${esc(x.l.mods)}</div>`:""}${o.codes&&x.l.code?`<div class="c">${esc(x.l.code)}</div>`:""}</div>`).join("");
   return `<!doctype html><html><head><meta charset="utf-8"><title>Combat log</title><style>body{font:14px/1.45 system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#222}h1{font-size:20px}h2{font-size:15px;margin:18px 0 6px;border-bottom:1px solid #ccc}.r{border-left:4px solid #888;padding:3px 8px;margin:3px 0}.t{color:#888;font-size:12px}.m{white-space:pre-wrap;color:#666;font-size:12px;margin-top:2px}.c{font:11px monospace;color:#777;word-break:break-all}@media print{.r{break-inside:avoid}}</style></head><body><h1>${esc(APP.name)} v${esc(APP.version)}: combat log</h1><p style="color:#666">${esc(names.join(", "))} · exported ${esc(new Date().toLocaleString())}</p>${body}</body></html>`; }
 Object.assign(ACT,{
   clOpen(){ $("#modal").innerHTML=`<div class="box" style="max-width:560px"><h3 style="margin-top:0">Export combat log</h3><p class="small muted">Every chosen character's log in one file, in the order things happened. A "Turn N" heading starts when someone's own turn number first reaches N.</p>

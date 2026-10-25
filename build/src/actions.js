@@ -231,7 +231,7 @@ function doSensRoll(extra,label){
   const hole=holeFor(zone), stg=hole?ST.pen[hole]:0, pm=hole==="Nipples"?NIP_PEN_MULT[stg]:PEN_MULT[stg];
   let ppF=C.pp[zone]?C.pp[zone].f:1; const ppNotes=[];
   const mainDead=C.parts.some(p=>p.n==="Main Body")&&C.hpOf("Main Body")<=0&&ST.id.type==="Heroine";
-  if(mainDead){ ppF=ppF>1?ppF+2:2; ppNotes.push("Main Body 0 HP ×2"); }
+  if(mainDead){ ppF=ppF>1?ppF+2:2; ppNotes.push("Main Body 0 HP: PP gained ×2 (not the roll)"); }
   const sexX=C.flags.sexX||1;
   const ignore=superActive()||!!fxFlag(ST,"numb");
   const genit=ST.id.genitals;
@@ -282,12 +282,12 @@ function doSensRoll(extra,label){
   delete ST.cur.bloomX; delete ST.cur.barPenX; if(bcMid) effect+=" · "+bcMid; { const fb=bondSensSpread(total,manaLoss); if(fb) effect+=" · "+fb; } { const bp=bcSensPost(total,chart,label); if(bp) effect+=" · "+bp; }
   const calc=`d${dice} → ${raw}${factor!==1?" "+factorTxt(factor)+" = "+fl(raw*factor):""}${sa.add?"  "+sgn(sa.add)+" SEN":""}${sz.add?"  "+sgn(sz.add)+" "+ZONENAME[zone]:""}${cp.v?"  "+sgn(cp.v)+" clothing":""}${sit?"  "+sgn(sit)+" situational":""}${ex?"  "+sgn(ex)+" "+(label||"extra"):""} = ${total}${nat?" (NATURAL 100)":""}
 ${chart} chart ${total>50?"(51+)":""}: ${name}${effect?" — "+effect:""}
-PP:   ${PLEASURE[zone][b]} (${ZONENAME[zone]||zone} band ${["1–10","11–25","26–50","51–75","76+"][b]})${ppF!==1?" ×"+ppF+" PP mods":""}${pm!==1?" ×"+pm+" "+hole+" stage "+stg:""}${(+R.ppMult||1)!==1?" ×"+R.ppMult+" mult":""}${sexX!==1?" ×"+sexX:""} = +${pp}
-Mana: −${manaLoss}${pm!==1&&mana?" (×"+pm+")":""}   Damage: ${dmg}${ignore?" (ignored: Super Mode / Heart Knight)":""}
+PP:   ${PLEASURE[zone][b]} (${ZONENAME[zone]||zone} band ${["1–10","11–25","26–50","51–75","76+"][b]})${ppF!==1?" ×"+ppF+" PP mods":""}${pm!==1?" ×"+pm+" "+hole+" stage "+stg:""}${(+R.ppMult||1)!==1?" ×"+R.ppMult+" mult":""}${sexX!==1?" ×"+sexX:""} = +${pp}   (these multiply the PP, not the roll)
+Mana: −${manaLoss}${pm!==1&&mana?" (×"+pm+" "+hole+" stage: the Mana loss, not the roll)":""}   Damage: ${dmg}${pm!==1&&dmg?" (×"+pm+" "+hole+" stage: the damage, not the roll)":""}${ignore?" (ignored: Super Mode / Heart Knight)":""}
 ${applied.length?"Applied: "+applied.join(" · "):"(nothing auto-applied)"}`;
   R.lastS={total,calc,zone};
   R.lastS.summary=rollSummary({title:"Sensitivity Roll · "+(ZONENAME[zone]||zone)+(label?" ("+label+")":""),dice,raw,flat:sa.list.concat(sz.list).filter(c=>c.op==="+"&&c.v).map(c=>c.src+" "+sgn(c.v)).concat(cp.v?["Clothing ("+cp.txt+") "+sgn(cp.v)]:[],sit?["Situational "+sgn(sit)]:[],ex?[(label||"Extra")+" "+sgn(ex)]:[]),flatTotal:sa.add+sz.add+cp.v+sit+ex,mult:sa.list.concat(sz.list).filter(c=>c.op!=="+").map(c=>c.src+" "+(c.op==="*"?"×"+c.v:"÷"+c.v)),factor,total,extra:[chart+" chart: "+name,"+"+pp+" PP","−"+manaLoss+" Mana",dmg?dmg+" damage":"",nat?"NATURAL 100":""].filter(Boolean).join(" · ")});
-  log("Sensitivity · "+(ZONENAME[zone]||zone)+(label?" ("+label+")":""),`d${dice}=${raw} → ${total} ${name} · +${pp} PP, −${manaLoss} MM, −${dmg} HP${nat?" · NATURAL 100":""}`,[rollBreakdown(sa.list),rollBreakdown(sz.list),cp.v?sgn(cp.v)+" "+cp.txt:"",sit?sgn(sit)+" situational":"",ex?sgn(ex)+" "+(label||""):"",pm!==1?"×"+pm+" "+hole+" Stage "+stg:"",ppNotes.join(", "),(+R.ppMult||1)!==1?"×"+R.ppMult+" PP multiplier":"",R.sovr?"dice override d"+dice:"dice "+C.dice.why.sen].filter(Boolean).join("\n"),total>=56?"orgasm":"");
+  log("Sensitivity · "+(ZONENAME[zone]||zone)+(label?" ("+label+")":""),`d${dice}=${raw} → ${total} ${name} · +${pp} PP, −${manaLoss} MM, −${dmg} HP${nat?" · NATURAL 100":""}`,[rollBreakdown(sa.list),rollBreakdown(sz.list),cp.v?sgn(cp.v)+" "+cp.txt:"",sit?sgn(sit)+" situational":"",ex?sgn(ex)+" "+(label||""):"",pm!==1?hole+" Stage "+stg+": PP, Mana loss and damage ×"+pm+" (not the roll)":"",ppNotes.join(", "),(+R.ppMult||1)!==1?"PP multiplier: PP gained ×"+R.ppMult+" (not the roll)":"",sexX!==1?"PP, Mana loss and damage ×"+sexX+" (not the roll)":"",R.sovr?"dice override d"+dice:"dice "+C.dice.why.sen].filter(Boolean).join("\n"),total>=56?"orgasm":"");
 }
 function superActive(){ const o=ST.chars.find(o=>BYKEY[o.key]&&BYKEY[o.key].n==="Super Mode Transformation"&&o.on!==false); if(o&&(o.c||{})["Super Mode active (d100, ×2 rolls/BPD/SD/MR/AP)"]) return true; return false; }
 function heldItems(){ return ST.items.filter(o=>o.eq&&!o.dropped&&BYKEY[o.key]&&itemProps(BYKEY[o.key],o).held); }
