@@ -25,7 +25,7 @@ const AUTO_INFO=[
     ["regOnHit","On-hit Trait effects","What entries do when a roll lands, deals damage, is defended or misses (Life Drain, Mana Drip, Exotic Meat, Immortal …), including damage changes."],
     ["regAuras","Other characters' auras","Effects other characters' entries put on this one (Reverse Flow, Intimidation, Mana Void, Protector …)."],
     ["regPrompts","Trait pop-up questions","Questions entries raise on their own (Cleave, Cracked, Reroute …). Off: the question is written to the log instead."]]],
-  ["Sheet",[["lockSweep","Clean up locked Characteristics","After Genitals or a Main change, offer to remove Characteristics that no longer qualify."]]]
+  ["Sheet",[["notifyAuto","Notify automatic changes","After an action, a card lists what the sheet did on its own: new Status Effects and effects, Bound or penetrated parts, items gained or placed, questions and forced rolls, automatic Sensitivity Rolls."],["lockSweep","Clean up locked Characteristics","After Genitals or a Main change, offer to remove Characteristics that no longer qualify."]]]
 ];
 const AUTO={}; AUTO_INFO.forEach(([,L])=>L.forEach(([k])=>AUTO[k]=true));
 const auto=k=>AUTO[k]!==false;

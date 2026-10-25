@@ -9,15 +9,30 @@ const SETTINGS={copyFormat:"both",importDupBlock:true};
 try{ Object.assign(SETTINGS,loadAll().settings||{}); }catch(e){}
 { const ps=persist; persist=function(){ ps.apply(this,arguments); const all=loadAll(); all.settings=SETTINGS; saveAll(all); }; }
 
-const encCode=d=>{ try{ return "FH-ROLL v1 "+btoa(unescape(encodeURIComponent(JSON.stringify(d)))); }catch(e){ return ""; } };
-function decCode(txt){ const m=/FH-ROLL v1 ([A-Za-z0-9+/=]+)/.exec(txt||""); if(!m) return null; try{ return JSON.parse(decodeURIComponent(escape(atob(m[1])))); }catch(e){ return null; } }
-const codeId=()=>Date.now().toString(36)+uid();
+// v2 codes are short: "FH2 " + base64url of a packed JSON (default values left out, short keys, no ids). v1 codes still import
+const CODE_DEF={top:false,bot:false,multi:false,cloth:null,item:null,zone:"P",bstr:50,fromEnemy:false,textSpell:null,undodge:false,parry:false,using:"",part:"Main Body"};
+const CODE_KEY={type:"t",label:"l",total:"n",top:"T",bot:"B",dmg:"d",using:"u",part:"p",multi:"m",cloth:"c",item:"i",zone:"z",bstr:"s",fromEnemy:"e",textSpell:"x",undodge:"U",parry:"P",pct:"q",imbue:"im",pstat:"ps",pstatG:"pg",sr:"sr",def:"df",defDice:"dd",pierce:"pi",noBar:"nb",bypass:"by",multiParts:"mp",tier:"tr",dmgPot:"dp",dmgPotBase:"db",sensBonus:"sb",freeRoll:"fr",under:"un"};
+const CODE_UNKEY=Object.fromEntries(Object.entries(CODE_KEY).map(([a,b])=>[b,a]));
+const defLabel=t=>RNAME[t]||(t==="SPELL"?"Spell":t);
+function packP(p){ const o={}; for(const [k,v] of Object.entries(p)){ if(["fromId","from","id","done","tried","t","imported"].includes(k)||v===undefined) continue; if(k in CODE_DEF&&JSON.stringify(CODE_DEF[k])===JSON.stringify(v)) continue; if(k==="label"&&v===defLabel(p.type)) continue; o[CODE_KEY[k]||k]=k==="pct"?Math.round(v*100)/100:v; } return o; }
+function unpackP(o){ const p=Object.assign({},CODE_DEF); for(const [k,v] of Object.entries(o)) p[CODE_UNKEY[k]||k]=v; if(p.label==null) p.label=defLabel(p.type); return p; }
+const TYPE_C={Heroine:"",Villain:"V",Distinguished:"D",Enemy:"E"}, TYPE_U={V:"Villain",D:"Distinguished",E:"Enemy"};
+const b64u=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const unb64u=s=>decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((s.length+3)%4))));
+function encCode(d){ try{ const o={f:d.from}; if(TYPE_C[d.type]) o.y=TYPE_C[d.type];
+    if(d.kind==="fx"){ o.k="x"; o.g=d.target; o.c=d.changes; } else o.r=(d.rolls||[]).map(r=>r.target?[packP(r.p),r.target]:[packP(r.p)]);
+    return "FH2 "+b64u(JSON.stringify(o)); }catch(e){ return ""; } }
+function decCode(txt){ txt=txt||""; const m2=/FH2 ([A-Za-z0-9_-]+)/.exec(txt);
+  if(m2){ try{ const o=JSON.parse(unb64u(m2[1])); const d={from:o.f,type:TYPE_U[o.y]||"Heroine",key:m2[1]}; if(o.k==="x"){ d.kind="fx"; d.target=o.g; d.changes=o.c||{}; } else { d.kind="roll"; d.rolls=(o.r||[]).map(([p,t])=>({target:t||"",p:unpackP(p)})); } return d; }catch(e){ return null; } }
+  const m=/FH-ROLL v1 ([A-Za-z0-9+/=]+)/.exec(txt); if(!m) return null; try{ const d=JSON.parse(decodeURIComponent(escape(atob(m[1])))); d.key=m[1].slice(-40); return d; }catch(e){ return null; } }
+// a code's fingerprint for the duplicate check (no ids in v2 codes)
+const codeHash=k=>{ let h=5381; for(let i=0;i<k.length;i++) h=((h<<5)+h+k.charCodeAt(i))|0; return (h>>>0).toString(36); };
 // readable text and / or the code, as the setting says
 function copyFormat(text,code){ const f=SETTINGS.copyFormat; if(!code||f==="text") return text; if(f==="code") return code; return text+"\n\n"+code; }
 
 // the code for the incoming rolls the last Combat Roll built (SENT_LAST; with no target, one entry with target "")
 rollImportCode=function(){ if(!SENT_LAST.length) return ""; const strip=p=>{ const q=Object.assign({},p); ["id","done","tried","t","evaBot","barFail","_dealt","imported"].forEach(k=>delete q[k]); return q; };
-  return encCode({v:1,kind:"roll",id:codeId(),from:tabName(ST),type:ST.id.type,rolls:SENT_LAST.map(([n,p])=>({target:n,p:strip(p)}))}); };
+  return encCode({kind:"roll",from:tabName(ST),type:ST.id.type,rolls:SENT_LAST.map(([n,p])=>({target:n,p:strip(p)}))}); };
 
 const nameKey=s=>String(s||"").toLowerCase().replace(/\s+/g,"");
 function tabNamed(n){ if(!n) return null; return TABS.find(t=>tabName(t)===n)||TABS.find(t=>nameKey(tabName(t))===nameKey(n))||null; }
@@ -25,15 +40,15 @@ function tabNamed(n){ if(!n) return null; return TABS.find(t=>tabName(t)===n)||T
 function importSender(d,target){ let s=tabNamed(d.from); if(s&&s!==target) return s; const prevST=ST, prevC=C;
   s=newState(); s.id.name=d.from||"Imported roller"; s.id.type=d.type==="Enemy"?"Enemy":d.type||"Heroine"; if(s.id.type==="Enemy"&&s.enemy) s.enemy.cat=s.enemy.cat||"Devil"; s.imported=1;
   openTab(s,true); ST=prevST; C=prevC; encNormalize(); const g=groupOf(target); if(g) placeIn0(s,g.id); encNormalize(); return s; }
-function importText(txt){ const d=decCode(txt); if(!d){ note("No roll code found (a line starting FH-ROLL v1)."); return false; }
-  const seen=ENC.importedIds=ENC.importedIds||[]; if(SETTINGS.importDupBlock&&d.id&&seen.includes(d.id)){ note("This code was already imported (Automation settings can allow repeats)."); return false; }
+function importText(txt){ const d=decCode(txt); if(!d){ note("No roll code found (a line starting FH2, or FH-ROLL v1 from older versions)."); return false; }
+  const seen=ENC.importedIds=ENC.importedIds||[]; const hk=codeHash(d.key||""); if(SETTINGS.importDupBlock&&seen.includes(hk)){ note("This code was already imported (Automation settings can allow repeats)."); return false; }
   let msg;
   if(d.kind==="fx") msg=applyFx(ST,d);
   else { const out=[]; (d.rolls||[]).forEach(r=>{ const t=tabNamed(r.target)||ST, A=importSender(d,t);
-      const P=Object.assign({},r.p,{id:uid(),fromId:TAB_ID(A),from:tabName(A),done:[],tried:[],t:Date.now(),imported:d.id||1});
+      const P=Object.assign({},r.p,{id:uid(),fromId:TAB_ID(A),from:tabName(A),done:[],tried:[],t:Date.now(),imported:1});
       (t.incoming=t.incoming||[]).push(P); out.push(P.label+" "+P.total+" → "+tabName(t)+(r.target&&tabName(t)!==r.target?" (meant for "+(r.target||"no one")+")":"")); });
     msg="Imported from "+d.from+": "+out.join(" · "); }
-  if(d.id) { seen.push(d.id); if(seen.length>200) seen.shift(); }
+  seen.push(hk); if(seen.length>200) seen.shift();
   log("Roll imported",msg); commit(); showConfirm("Roll imported",msg); return true; }
 
 // ---- reactionary effects: what handling an imported roll did to its stand-in roller, sent back as a code
@@ -42,9 +57,9 @@ const fxSnap=st=>{ const c=computeFor(st), o=JSON.parse(JSON.stringify(Object.fr
 function fxDiff(a,b){ const ch={}; const num=k=>{ const x=(a.cur||{})[k]|0, y=(b.cur||{})[k]|0; if(x!==y) ch[k]=y-x; };
   ["mm","sp","pp","ap"].forEach(num); const hp={}; Object.keys(b.hpv||{}).forEach(p=>{ const x=(a.hpv||{})[p], y=b.hpv[p]; if(x!=null&&x!==y) hp[p]=y-x; }); if(Object.keys(hp).length) ch.hp=hp;
   const nm=L=>(L||[]).map(s=>s.name); const sAdd=(b.status||[]).filter(s=>!nm(a.status).includes(s.name)); if(sAdd.length) ch.status=sAdd;
-  const tid=new Set((a.temps||[]).map(t=>t.id)); const tAdd=(b.temps||[]).filter(t=>!tid.has(t.id)); if(tAdd.length) ch.temps=tAdd;
+  const tid=new Set((a.temps||[]).map(t=>t.id)); const tAdd=(b.temps||[]).filter(t=>!tid.has(t.id)).map(t=>{ const q=Object.assign({},t); delete q.id; return q; }); if(tAdd.length) ch.temps=tAdd;
   const bAdd=Object.keys(b.bound||{}).filter(p=>b.bound[p]&&!(a.bound||{})[p]); if(bAdd.length) ch.bound=bAdd.map(p=>[p,(b.boundStr||{})[p]|0]);
-  const pid=new Set((a.prompts||[]).map(p=>p.id)); const pAdd=(b.prompts||[]).filter(p=>!pid.has(p.id)); if(pAdd.length) ch.prompts=pAdd;
+  const pid=new Set((a.prompts||[]).map(p=>p.id)); const pAdd=(b.prompts||[]).filter(p=>!pid.has(p.id)).map(p=>{ const q=Object.assign({},p); delete q.id; return q; }); if(pAdd.length) ch.prompts=pAdd;
   return Object.keys(ch).length?ch:null; }
 const fxText=ch=>[ch.hp?Object.entries(ch.hp).map(([p,v])=>p+" "+sgn(v)+" HP").join(", "):"",ch.mm?sgn(ch.mm)+" Mana":"",ch.sp?sgn(ch.sp)+" SP":"",ch.pp?sgn(ch.pp)+" PP":"",ch.ap?sgn(ch.ap)+" AP":"",
   ch.status?ch.status.map(s=>s.name).join(", "):"",ch.temps?ch.temps.map(t=>t.name).join(", "):"",ch.bound?ch.bound.map(([p])=>p+" Bound").join(", "):"",ch.prompts?ch.prompts.length+" question(s)":""].filter(Boolean).join(" · ");
@@ -59,7 +74,7 @@ function applyFx(st,d){ const ch=d.changes||{}, c=computeFor(st);
 // handling an imported roll: snapshot its stand-in roller, then log what changed with a code for the roller's own copy
 function fxWrap(name){ const f=ACT[name]; if(typeof f!=="function") return; ACT[name]=function(el){ const p=(ST.incoming||[]).find(x=>x.id===(el&&el.dataset&&el.dataset.id)); const A=p&&p.imported?tabOf(p.fromId):null;
     if(!A) return f.apply(this,arguments); const me=ST, before=fxSnap(A); const r=f.apply(this,arguments); const ch=fxDiff(before,fxSnap(A));
-    if(ch){ const code=encCode({v:1,kind:"fx",id:codeId(),ref:p.imported,from:tabName(me),target:tabName(A),changes:ch}); me.log.unshift({title:"Reactionary effects on "+tabName(A),body:fxText(ch)+" (click to copy the code for "+tabName(A)+"'s sheet)",turn:me.cur.turn,t:Date.now(),code}); if(ST===me) render(); }
+    if(ch){ const code=encCode({kind:"fx",from:tabName(me),target:tabName(A),changes:ch}); me.log.unshift({title:"Reactionary effects on "+tabName(A),body:fxText(ch)+" (click to copy the code for "+tabName(A)+"'s sheet)",turn:me.cur.turn,t:Date.now(),code}); if(ST===me) render(); }
     return r; }; }
 ["incAccept","incDefend","incNegate","incParry","incDodgedOther","incDTF","incRx"].forEach(fxWrap);
 
@@ -120,3 +135,28 @@ Object.assign(ACT,{
     Object.keys(st).forEach(k=>{ if(k!=="uid") delete st[k]; }); Object.assign(st,old,{uid:el.dataset.u}); const prev=ST; ST=st; C=compute(st);
     log("Rewound","to the end of turn "+s.turn+(K.length?" · links to check: "+K.join("; "):"")); ST=prev; C=compute(ST); $("#modal").hidden=true; commit(); showConfirm("Rewound "+tabName(st),"End of turn "+s.turn+(K.length?" · "+K.length+" link(s) to check (see the log)":"")); }
 });
+
+// ======================= AUTOMATIC-CHANGE NOTICES =======================
+// before each action (a click or a change on a [data-a] control; not typing into a field) every sheet is summarised; after its commit,
+// what appeared is listed on a card: Status Effects, effects, Bound / penetrated parts, items, placed equipment, questions, automatic
+// Sensitivity Rolls
+const ntSum=st=>({status:st.status.map(s=>s.name+(s.part?" ("+s.part+")":"")),temps:(st.temps||[]).map(t=>t.id),tn:Object.fromEntries((st.temps||[]).map(t=>[t.id,t.name])),
+  bound:Object.keys(st.bound||{}).filter(p=>st.bound[p]),pen:Object.fromEntries(Object.entries(st.pen||{}).filter(([,v])=>(v|0)>0)),items:(st.items||[]).map(o=>o.id),inm:Object.fromEntries((st.items||[]).map(o=>[o.id,itemName(o)])),
+  pe:(st.peApplied||[]).map(r=>r.id),pen2:Object.fromEntries((st.peApplied||[]).map(r=>[r.id,(BYKEY[r.key]||{}).n+" on "+r.part])),prompts:(st.prompts||[]).map(p=>p.id),pt:Object.fromEntries((st.prompts||[]).map(p=>[p.id,p.title])),log:(st.log[0]||{}).t||0});
+let NT_BEFORE=null, NT_ACTION="";
+function ntTake(el){ if(!auto("notifyAuto")) return; NT_ACTION=el&&el.dataset?el.dataset.a||"":""; NT_BEFORE=new Map(TABS.map(t=>[t,ntSum(t)])); }
+document.addEventListener("click",ev=>{ const el=ev.target.closest&&ev.target.closest("[data-a]"); if(el&&el.dataset.ev!=="change"&&el.tagName!=="DETAILS") ntTake(el); },true);
+document.addEventListener("change",ev=>{ const el=ev.target; if(el&&el.dataset&&el.dataset.a&&el.dataset.ev==="change") ntTake(el); },true);
+function ntLines(st,b,a){ const L=[], add=(x,y)=>x.filter(v=>!y.includes(v));
+  add(a.status,b.status).forEach(n=>L.push("+ "+n));
+  add(a.temps,b.temps).forEach(id=>L.push("+ "+a.tn[id]));
+  add(a.bound,b.bound).forEach(p=>L.push(p+" Bound"));
+  Object.entries(a.pen).forEach(([h,v])=>{ if((b.pen[h]|0)<v) L.push(h+" penetration stage "+v); });
+  add(a.items,b.items).forEach(id=>L.push("gained "+a.inm[id]));
+  add(a.pe,b.pe).forEach(id=>L.push(a.pen2[id]+" placed"));
+  add(a.prompts,b.prompts).forEach(id=>L.push("asked: "+a.pt[id]));
+  if(NT_ACTION!=="rollSens") st.log.filter(l=>l.t>b.log&&/^Sensitivity/.test(l.title)).forEach(l=>L.push("rolled "+l.title.replace(/^Sensitivity · /,"Sensitivity: ")+" → "+String(l.body||"").split(" ·")[0]));
+  return L; }
+function showNotice(rows){ let t=$("#notepop"); if(!t){ t=document.createElement("div"); t.id="notepop"; t.onclick=()=>t.className=""; document.body.appendChild(t); }
+  t.innerHTML=`<b>⚑ Automatic changes</b>${rows.map(([n,L])=>`<div class="small"><b>${esc(n)}:</b> ${esc(L.join(" · "))}</div>`).join("")}<div class="tiny muted">click to close · Automation: Notify automatic changes</div>`; t.className="show"; clearTimeout(showNotice._t); showNotice._t=setTimeout(()=>t.className="",7000); }
+{ const cm=commit; commit=function(){ const r=cm.apply(this,arguments); if(NT_BEFORE&&auto("notifyAuto")){ const B=NT_BEFORE; NT_BEFORE=null; const rows=[]; TABS.forEach(t=>{ const b=B.get(t); if(!b) return; const L=ntLines(t,b,ntSum(t)); if(L.length) rows.push([tabName(t),L]); }); if(rows.length) showNotice(rows); } return r; }; }
