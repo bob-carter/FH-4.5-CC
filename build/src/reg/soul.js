@@ -479,7 +479,9 @@ REG("Minion Recruitment",{
 const ospName=o=>["Combat Spells","Mana Barrier",o.osp||"its chosen Magic Trait Spell"][o.tier|0];
 function ospAllowed(){ const o=recOf(ST,"One Spell Pony"); if(!o) return true; const t=ST.roll.type||"", ts=curTraitSpell();
   if((o.tier|0)===0) return t.startsWith("SPELL:"); if((o.tier|0)===1) return t==="BAR"; return !!ts&&ts.name===o.osp; }
-const traitSpellNames=()=>ownedTraitSpells(ST).map(x=>x.name);
+// the Magic Trait Spells it can choose: the character's Active Magic Traits (Spell headers first)
+const traitSpellNames=()=>{ const L=ST.traits.filter(o=>o.on!==false).map(o=>BYKEY[o.key]).filter(e=>e&&e.b==="Magic"&&/\b(Spell|Active)\b/.test(e.meta||""));
+  return [...new Set(L.filter(e=>/\bSpell\b/.test(e.meta)).concat(L).map(e=>e.n))]; };
 // Combat Spells chosen: the Polemokinesis penalties taken (roll / HP / Sensitivity per tier) count twice; a tier with all three makes
 // the Status Effects of its Combat Spells guaranteed (P.statusSure). Read from Polemokinesis's Advanced editor: [[tier, {roll, hp, sen}], …]
 const ospPolemo=st=>{ const o=recOf(st,"Polemokinesis"), e=o&&BYKEY[o.key]; if(!o||!e) return []; const A=advOf(o,e); return PK_TIERS.filter(([n])=>pkPens(A,n)).map(([n])=>[n,A.t[n]]); };
@@ -489,7 +491,8 @@ REG("One Spell Pony",{
     if(x.roll) ["GRA","ESC","STR"].forEach(k=>L.push([k,-r,src+"Roll penalty)"])); if(x.hp) L.push(["HP",-hp,src+"HP sacrifice)"]); if(x.sen) L.push(["SEN",s,src+"Sensitivity)"]); }); return L; },
   send(st,o,P){ const t=st.roll.type||""; if((o.tier|0)!==0||P.type!=="SPELL"||!t.startsWith("SPELL:")) return; const x=(ospPolemo(st).find(([n])=>n===t.slice(6))||[])[1]; if(x&&x.roll&&x.hp&&x.sen){ P.statusSure=1; P.label+=" (One Spell Pony: Status Effects guaranteed)"; } },
   // Magic Trait Spell chosen: pick the Spell on the row, from the Magic Trait Spells the character has
-  entryUI(st,o,list,i){ if((o.tier|0)!==2) return ""; const L=traitSpellNames(); if(!L.length) return `<div class="tiny muted" style="margin-top:4px">Take a Magic Trait with a Spell to choose it here.</div>`;
+  entryUI(st,o,list,i){ if((o.tier|0)!==2) return ""; const L=traitSpellNames();
+    if(!L.length) return `<div style="margin-top:4px">${sel(`${list}.${i}.osp`,[["","— no Magic Trait Spells taken —"]],"","disabled")}<div class="tiny muted">Add an Active Magic Trait in Traits to choose it here.</div></div>`;
     return `<div style="margin-top:4px">${sel(`${list}.${i}.osp`,(L.includes(o.osp)?[]:[["","— choose the Magic Trait Spell —"]]).concat(L.map(n=>[n,n])),L.includes(o.osp)?o.osp:"")}</div>`; },
   block(st,o){ if(rollIsSpell()&&!ospAllowed()) return ["One Spell Pony","Only "+ospName(o)+" can be cast"]; },
   manaCost(st,o,v,c,spell){ const t=ST.roll.type||""; if(ospAllowed()&&(spell||t==="BAR")) return 0; },
