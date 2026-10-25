@@ -117,7 +117,7 @@ function rollCostPreview(){ const R=ST.roll, t=R.type||"", ts=curTraitSpell(), s
 const SIDE_COL={Heroes:"#2e8b57",Enemies:"#c0392b",Neutral:"#7f8c8d"};
 function sideColor(side){ if(SIDE_COL[side]) return SIDE_COL[side]; let h=0; for(const c of String(side)) h=(h*31+c.charCodeAt(0))%360; return "hsl("+h+",55%,45%)"; }
 // the roll type label on a log line: stored with the roll (l.rt) or read from the title; colour group per type
-const RT_GROUP={ATT:"red",SPELL:"red",GRA:"green",EVA:"blue",LEW:"purple",VIO:"purple",ESC:"orange",STR:"orange",RES:"orange"};
+const RT_GROUP={ATT:"red",SPELL:"red",GRA:"green",EVA:"blue",LEW:"purple",VIO:"purple",ESC:"orange",STR:"orange",RES:"orange",SEN:"pink"};
 const RT_WORD={attack:"ATT",grapple:"GRA",evasion:"EVA",lewd:"LEW",violate:"VIO",escape:"ESC",struggle:"STR",resistance:"RES",curse:"CUR",barrier:"BAR",shield:"SHD",sensitivity:"SEN",spell:"SPELL"};
 function logType(l){ let k=l.rt; if(!k){ const m=/\b(Attack|Grapple|Evasion|Lewd|Violate|Escape|Struggle|Resistance|Curse|Barrier|Shield|Sensitivity|Spell)\b/i.exec(l.title||""); k=m?RT_WORD[m[1].toLowerCase()]:""; }
   if(!k) return null; if(/^SR:/.test(k)) k="ATT"; const name=k==="SPELL"?"Spell":k==="SEN"?"Sensitivity":k==="CHA"?"Chastity Barrier":RNAME[k]||k; return {name,grp:RT_GROUP[k]||"plain"}; }

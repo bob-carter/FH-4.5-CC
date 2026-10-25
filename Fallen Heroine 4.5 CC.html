@@ -392,11 +392,11 @@ body.split .pane .row>*{min-width:84px}
 #notepop.show{opacity:1;pointer-events:auto;cursor:pointer}
 #notepop .small{margin-top:4px}
 /* roll-type labels in the roll log: light and dark shades with readable contrast */
-:root{--rt-red:#b42318;--rt-green:#1e7a3c;--rt-blue:#1d5fb8;--rt-purple:#7a3bb0;--rt-orange:#a85a00;--rt-plain:#1d2733}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--rt-red:#ff8a80;--rt-green:#7ddc9b;--rt-blue:#8ab8ff;--rt-purple:#d1a4ff;--rt-orange:#ffb866;--rt-plain:#e8edf3} }
-:root[data-theme="dark"]{--rt-red:#ff8a80;--rt-green:#7ddc9b;--rt-blue:#8ab8ff;--rt-purple:#d1a4ff;--rt-orange:#ffb866;--rt-plain:#e8edf3}
+:root{--rt-red:#b42318;--rt-green:#1e7a3c;--rt-blue:#1d5fb8;--rt-purple:#7a3bb0;--rt-orange:#a85a00;--rt-pink:#b0246e;--rt-plain:#1d2733}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--rt-red:#ff8a80;--rt-green:#7ddc9b;--rt-blue:#8ab8ff;--rt-purple:#d1a4ff;--rt-orange:#ffb866;--rt-pink:#ff8fc8;--rt-plain:#e8edf3} }
+:root[data-theme="dark"]{--rt-red:#ff8a80;--rt-green:#7ddc9b;--rt-blue:#8ab8ff;--rt-purple:#d1a4ff;--rt-orange:#ffb866;--rt-pink:#ff8fc8;--rt-plain:#e8edf3}
 .rtchip{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;margin-right:6px;border-radius:9px;border:1px solid currentColor;line-height:16px}
-.rt-red{color:var(--rt-red)}.rt-green{color:var(--rt-green)}.rt-blue{color:var(--rt-blue)}.rt-purple{color:var(--rt-purple)}.rt-orange{color:var(--rt-orange)}.rt-plain{color:var(--rt-plain)}
+.rt-red{color:var(--rt-red)}.rt-green{color:var(--rt-green)}.rt-blue{color:var(--rt-blue)}.rt-purple{color:var(--rt-purple)}.rt-orange{color:var(--rt-orange)}.rt-pink{color:var(--rt-pink)}.rt-plain{color:var(--rt-plain)}
 </style>
 </head>
 <body>
@@ -1150,7 +1150,7 @@ function rollCostPreview(){ const R=ST.roll, t=R.type||"", ts=curTraitSpell(), s
 const SIDE_COL={Heroes:"#2e8b57",Enemies:"#c0392b",Neutral:"#7f8c8d"};
 function sideColor(side){ if(SIDE_COL[side]) return SIDE_COL[side]; let h=0; for(const c of String(side)) h=(h*31+c.charCodeAt(0))%360; return "hsl("+h+",55%,45%)"; }
 // the roll type label on a log line: stored with the roll (l.rt) or read from the title; colour group per type
-const RT_GROUP={ATT:"red",SPELL:"red",GRA:"green",EVA:"blue",LEW:"purple",VIO:"purple",ESC:"orange",STR:"orange",RES:"orange"};
+const RT_GROUP={ATT:"red",SPELL:"red",GRA:"green",EVA:"blue",LEW:"purple",VIO:"purple",ESC:"orange",STR:"orange",RES:"orange",SEN:"pink"};
 const RT_WORD={attack:"ATT",grapple:"GRA",evasion:"EVA",lewd:"LEW",violate:"VIO",escape:"ESC",struggle:"STR",resistance:"RES",curse:"CUR",barrier:"BAR",shield:"SHD",sensitivity:"SEN",spell:"SPELL"};
 function logType(l){ let k=l.rt; if(!k){ const m=/\b(Attack|Grapple|Evasion|Lewd|Violate|Escape|Struggle|Resistance|Curse|Barrier|Shield|Sensitivity|Spell)\b/i.exec(l.title||""); k=m?RT_WORD[m[1].toLowerCase()]:""; }
   if(!k) return null; if(/^SR:/.test(k)) k="ATT"; const name=k==="SPELL"?"Spell":k==="SEN"?"Sensitivity":k==="CHA"?"Chastity Barrier":RNAME[k]||k; return {name,grp:RT_GROUP[k]||"plain"}; }
@@ -10959,7 +10959,7 @@ function clText(L,o){ const out=[asc(APP.name)+" v"+APP.version+" - combat log, 
 function clCsv(L,o){ const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"'; const rows=[["Time","Turn","Character","Title","Details"].concat(o.mods?["Modifiers"]:[],o.codes?["Code"]:[])];
   L.forEach(x=>rows.push([new Date(x.l.t||0).toISOString(),x.l.turn|0,asc(x.who),asc(x.l.title),asc(x.l.body||"")].concat(o.mods?[asc(x.l.mods||"")]:[],o.codes?[x.l.code||""]:[]))); return rows.map(r=>r.map(q).join(",")).join("\r\n"); }
 function clHtml(L,o){ const names=[...new Set(L.map(x=>x.who))], hue=n=>Math.round(names.indexOf(n)*360/Math.max(1,names.length));
-  const body=L.map(x=>(x.head?`<h2>Turn ${x.head}</h2>`:"")+`<div class="r" style="border-left-color:${x.col}"><span class="t">T${x.l.turn|0}</span> <b style="color:${x.col}">${esc(x.who)}</b>${(t=>t?` <span style="font-size:11px;font-weight:700;padding:0 6px;border:1px solid;border-radius:9px;color:${({red:"#b42318",green:"#1e7a3c",blue:"#1d5fb8",purple:"#7a3bb0",orange:"#a85a00"})[t.grp]||"#1d2733"}">${esc(t.name)}</span>`:"")(logType(x.l))} <b>${esc(x.l.title)}</b> ${esc(x.l.body||"")}${o.mods&&x.l.mods?`<div class="m">${esc(x.l.mods)}</div>`:""}${o.codes&&x.l.code?`<div class="c">${esc(x.l.code)}</div>`:""}</div>`).join("");
+  const body=L.map(x=>(x.head?`<h2>Turn ${x.head}</h2>`:"")+`<div class="r" style="border-left-color:${x.col}"><span class="t">T${x.l.turn|0}</span> <b style="color:${x.col}">${esc(x.who)}</b>${(t=>t?` <span style="font-size:11px;font-weight:700;padding:0 6px;border:1px solid;border-radius:9px;color:${({red:"#b42318",green:"#1e7a3c",blue:"#1d5fb8",purple:"#7a3bb0",orange:"#a85a00",pink:"#b0246e"})[t.grp]||"#1d2733"}">${esc(t.name)}</span>`:"")(logType(x.l))} <b>${esc(x.l.title)}</b> ${esc(x.l.body||"")}${o.mods&&x.l.mods?`<div class="m">${esc(x.l.mods)}</div>`:""}${o.codes&&x.l.code?`<div class="c">${esc(x.l.code)}</div>`:""}</div>`).join("");
   return `<!doctype html><html><head><meta charset="utf-8"><title>Combat log</title><style>body{font:14px/1.45 system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#222}h1{font-size:20px}h2{font-size:15px;margin:18px 0 6px;border-bottom:1px solid #ccc}.r{border-left:4px solid #888;padding:3px 8px;margin:3px 0}.t{color:#888;font-size:12px}.m{white-space:pre-wrap;color:#666;font-size:12px;margin-top:2px}.c{font:11px monospace;color:#777;word-break:break-all}@media print{.r{break-inside:avoid}}</style></head><body><h1>${esc(APP.name)} v${esc(APP.version)}: combat log</h1><p style="color:#666">${esc(names.join(", "))} · exported ${esc(new Date().toLocaleString())}</p>${body}</body></html>`; }
 Object.assign(ACT,{
   clOpen(){ $("#modal").innerHTML=`<div class="box" style="max-width:560px"><h3 style="margin-top:0">Export combat log</h3><p class="small muted">Every chosen character's log in one file, in the order things happened. A "Turn N" heading starts when someone's own turn number first reaches N.</p>
