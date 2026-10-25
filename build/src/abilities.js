@@ -8,7 +8,7 @@ const AUTO_INFO=[
     ["elemStatus","Elemental Status Effects","A top-20% Elemental-imbued roll that lands on the right body part inflicts the Elemental's Status Effect, unless a Resistance Roll against the roll prevents it."],
     ["curseFollow","Offer a Curse Roll after a top-20% hit","After an Attack, Lewd or Violate Roll in the top 20% lands, offer the follow-up Curse Roll."],
     ["dmgRules","Automatic damage rules","Armor Piercing Blow ×2, Overcharged ×1.5 and other damage changes from Traits."]]],
-  ["Sensitivity Rolls",[["sensPP","PP gain","Sensitivity results add PP."],["sensMana","Mana loss","Sensitivity results, squirting and ejaculation remove Mana."],
+  ["Sensitivity Rolls",[["orgasmAuto","Orgasms handle themselves","An Orgasm (56+) drops the Held items and reduces PP by 800 without asking (off by default)."],["sensPP","PP gain","Sensitivity results add PP."],["sensMana","Mana loss","Sensitivity results, squirting and ejaculation remove Mana."],
     ["sensDmg","Main Body damage","Sensitivity results damage the Main Body."],["sensTemp","Temporary penalties","Sensitivity results add their temporary roll penalties."]]],
   ["End Turn",[["turnAP","AP resets","AP refills to the maximum."],["turnMR","Mana Recovery","MR is added (or drained by Mana Burn)."],
     ["turnTimers","Effect timers count down","Status and temporary effect durations go down by 1 and expire."],["turnOther","Other counters","Refractory period, pregnancy and Mana Aura upkeep advance."]]],
@@ -27,7 +27,7 @@ const AUTO_INFO=[
     ["regPrompts","Trait pop-up questions","Questions entries raise on their own (Cleave, Cracked, Reroute …). Off: the question is written to the log instead."]]],
   ["Sheet",[["notifyAuto","Notify automatic changes","After an action, a card lists what the sheet did on its own: new Status Effects and effects, Bound or penetrated parts, items gained or placed, questions and forced rolls, automatic Sensitivity Rolls."],["lockSweep","Clean up locked Characteristics","After Genitals or a Main change, offer to remove Characteristics that no longer qualify."]]]
 ];
-const AUTO={}; AUTO_INFO.forEach(([,L])=>L.forEach(([k])=>AUTO[k]=true));
+const AUTO={}; AUTO_INFO.forEach(([,L])=>L.forEach(([k])=>AUTO[k]=true)); AUTO.orgasmAuto=false;   // opt-in
 const auto=k=>AUTO[k]!==false;
 function openAutoSettings(){ $("#modal").innerHTML=`<div class="box autoset" style="max-width:640px"><h3 style="margin-top:0">Automation settings</h3><p class="small muted">Turn off anything you'd rather track by hand. These apply to every character in this browser.</p>
   ${AUTO_INFO.map(([g,L])=>`<h4 style="margin:12px 0 4px">${esc(g)}</h4>${L.map(([k,l,d])=>`<label class="autorow"><input type="checkbox" data-a="autoSet" data-ev="change" data-k="${k}" ${auto(k)?"checked":""}><span><b>${esc(l)}</b><br><span class="small muted">${esc(d)}</span></span></label>`).join("")}`).join("")}

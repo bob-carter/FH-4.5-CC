@@ -397,6 +397,10 @@ body.split .pane .row>*{min-width:84px}
 :root[data-theme="dark"]{--rt-red:#ff8a80;--rt-green:#7ddc9b;--rt-blue:#8ab8ff;--rt-purple:#d1a4ff;--rt-orange:#ffb866;--rt-pink:#ff8fc8;--rt-plain:#e8edf3}
 .rtchip{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;margin-right:6px;border-radius:9px;border:1px solid currentColor;line-height:16px}
 .rt-red{color:var(--rt-red)}.rt-green{color:var(--rt-green)}.rt-blue{color:var(--rt-blue)}.rt-purple{color:var(--rt-purple)}.rt-orange{color:var(--rt-orange)}.rt-pink{color:var(--rt-pink)}.rt-plain{color:var(--rt-plain)}
+#orgpop{position:fixed;left:50%;bottom:64px;transform:translateX(-50%) translateY(10px);background:#ffe3f1;color:#7a1048;border:1px solid #e07ab0;border-left:5px solid #d6337f;padding:8px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:all .2s;z-index:102;box-shadow:0 4px 14px rgba(0,0,0,.2);max-width:min(460px,92vw)}
+#orgpop.show{opacity:1;transform:translateX(-50%);pointer-events:auto;cursor:pointer}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) #orgpop{background:#4a1530;color:#ffd0e8;border-color:#b24d82} }
+:root[data-theme="dark"] #orgpop{background:#4a1530;color:#ffd0e8;border-color:#b24d82}
 </style>
 </head>
 <body>
@@ -2972,7 +2976,7 @@ const AUTO_INFO=[
     ["elemStatus","Elemental Status Effects","A top-20% Elemental-imbued roll that lands on the right body part inflicts the Elemental's Status Effect, unless a Resistance Roll against the roll prevents it."],
     ["curseFollow","Offer a Curse Roll after a top-20% hit","After an Attack, Lewd or Violate Roll in the top 20% lands, offer the follow-up Curse Roll."],
     ["dmgRules","Automatic damage rules","Armor Piercing Blow ×2, Overcharged ×1.5 and other damage changes from Traits."]]],
-  ["Sensitivity Rolls",[["sensPP","PP gain","Sensitivity results add PP."],["sensMana","Mana loss","Sensitivity results, squirting and ejaculation remove Mana."],
+  ["Sensitivity Rolls",[["orgasmAuto","Orgasms handle themselves","An Orgasm (56+) drops the Held items and reduces PP by 800 without asking (off by default)."],["sensPP","PP gain","Sensitivity results add PP."],["sensMana","Mana loss","Sensitivity results, squirting and ejaculation remove Mana."],
     ["sensDmg","Main Body damage","Sensitivity results damage the Main Body."],["sensTemp","Temporary penalties","Sensitivity results add their temporary roll penalties."]]],
   ["End Turn",[["turnAP","AP resets","AP refills to the maximum."],["turnMR","Mana Recovery","MR is added (or drained by Mana Burn)."],
     ["turnTimers","Effect timers count down","Status and temporary effect durations go down by 1 and expire."],["turnOther","Other counters","Refractory period, pregnancy and Mana Aura upkeep advance."]]],
@@ -2991,7 +2995,7 @@ const AUTO_INFO=[
     ["regPrompts","Trait pop-up questions","Questions entries raise on their own (Cleave, Cracked, Reroute …). Off: the question is written to the log instead."]]],
   ["Sheet",[["notifyAuto","Notify automatic changes","After an action, a card lists what the sheet did on its own: new Status Effects and effects, Bound or penetrated parts, items gained or placed, questions and forced rolls, automatic Sensitivity Rolls."],["lockSweep","Clean up locked Characteristics","After Genitals or a Main change, offer to remove Characteristics that no longer qualify."]]]
 ];
-const AUTO={}; AUTO_INFO.forEach(([,L])=>L.forEach(([k])=>AUTO[k]=true));
+const AUTO={}; AUTO_INFO.forEach(([,L])=>L.forEach(([k])=>AUTO[k]=true)); AUTO.orgasmAuto=false;   // opt-in
 const auto=k=>AUTO[k]!==false;
 function openAutoSettings(){ $("#modal").innerHTML=`<div class="box autoset" style="max-width:640px"><h3 style="margin-top:0">Automation settings</h3><p class="small muted">Turn off anything you'd rather track by hand. These apply to every character in this browser.</p>
   ${AUTO_INFO.map(([g,L])=>`<h4 style="margin:12px 0 4px">${esc(g)}</h4>${L.map(([k,l,d])=>`<label class="autorow"><input type="checkbox" data-a="autoSet" data-ev="change" data-k="${k}" ${auto(k)?"checked":""}><span><b>${esc(l)}</b><br><span class="small muted">${esc(d)}</span></span></label>`).join("")}`).join("")}
@@ -10386,6 +10390,8 @@ function doCombatRoll(){ HID_E=null; SENT_LAST=[];
 function consumeNext(keys){ const before=ST.temps.length; ST.temps=ST.temps.filter(t=>{ if(!t.next) return true; const ks=Object.keys(t.mods||{}).map(k=>parseKey(k).k).flatMap(k=>ALIAS[k]||[k]); return !ks.some(k=>keys.includes(k)); }); return before!==ST.temps.length; }
 
 const SENKEY={NE:"SEN_NE",O:"SEN_O",B:"SEN_B",N:"SEN_N",A:"SEN_A",P:"SEN_P",CT:"SEN_CT",CK:"SEN_CK",TAIL:"SEN_TAIL",EARS:"SEN_EARS",SNAKE:"SEN_SNAKE",TENT:"SEN_TENT"};
+// "(×2)" after PP / Mana loss / damage when multipliers (penetration stage, Main Body 0 HP, …) changed it from the chart value
+const sensX=(v,base)=>{ if(!base||!v) return ""; const x=Math.round(v/base*100)/100; return x!==1?" (×"+x+")":""; };
 function doSensRoll(extra,label){
   const R=ST.roll, zone=R.zone||"P";
   if(bondSensRedirect(label,zone,extra)){ R.lastS={total:0,calc:"redirected",dmg:0}; return; }
@@ -10446,8 +10452,10 @@ function doSensRoll(extra,label){
     if(ST.cur.pp>=400||zone==="CK") prompt_("Ejaculation check",(zone==="CK"?"Forced Direct: ejaculates if the opponent's roll was in the "+quickShotRow(COCK_CHART.indexOf(row))[3]+(regRule(ST,"quickShot")?" (Quick Shot)":"")+(ST.ejac.bonus?" (+"+ST.ejac.bonus+"% from earlier failures)":"")+ejacHoleNote(ST):"Forced Indirect: ejaculates if the triggering roll was in the opponent's top 20%")+". Did they ejaculate?",[{label:"Ejaculated",fn:"ejacForced",arg:zone==="CK"?COCK_CHART.indexOf(row):-1,cls:"primary"},{label:"No ejaculation",fn:"ejacNo",arg:zone==="CK"?COCK_CHART.indexOf(row):-1}]);
   }
   if(genit==="Both"&&chart==="Pussy"&&ST.cur.pp>=400&&!ignore) prompt_("Ejaculation check (Forced Indirect)","51+ result not targeting the Cock: ejaculates if the triggering roll was in the opponent's top 20%.",[{label:"Ejaculated",fn:"ejacForced",arg:-1,cls:"primary"},{label:"No",fn:"ejacNo",arg:-1}]);
-  if(total>=56&&chart!=="Cock"){ ST.orgasms++; { const sb=sustainBreak(ST,"Orgasm"); } const held=heldItems(); prompt_("Orgasm (56+)","Drop all equipped Held items"+(held.length?" ("+held.map(o=>o.label||BYKEY[o.key].n).join(", ")+")":" (none equipped)")+"."+(ST.cur.pp>=1000&&total>=61?" PP is at 1000+: Orgasm Pleasure Reduction applies.":""),(()=>{ const red=ST.cur.pp>=1000&&total>=61; // both apply: one button does both (drop the Held items and −800 PP)
-    return held.length&&red?[{label:"Drop held items and reduce PP by 800",fn:"orgasmBoth",cls:"primary"}]:[held.length?{label:"Drop held items",fn:"dropHeld",cls:"primary"}:null,red?{label:"Reduce PP by 800",fn:"ppMinus800",cls:"primary"}:null].filter(Boolean); })()); }
+  if(total>=56&&chart!=="Cock"){ ST.orgasms++; { const sb=sustainBreak(ST,"Orgasm"); } const held=heldItems(), hn=held.map(o=>o.label||BYKEY[o.key].n).join(", ");
+    // Orgasm: drop the Held items and −800 PP; automatic with Automation "Orgasms handle themselves", otherwise a prompt that always offers the PP reduction
+    if(auto("orgasmAuto")){ if(held.length) PROMPT_FN.dropHeld(); PROMPT_FN.ppMinus800(); orgasmNotice(ST,"Orgasm ("+total+")"+(held.length?": dropped "+hn:"")+", PP −800"); }
+    else { prompt_("Orgasm (56+)","Drop all equipped Held items"+(held.length?" ("+hn+")":" (none equipped)")+" and reduce PP by 800.",held.length?[{label:"Drop held items and reduce PP by 800",fn:"orgasmBoth",cls:"primary"},{label:"Drop held items only",fn:"dropHeld"},{label:"Reduce PP by 800 only",fn:"ppMinus800"}]:[{label:"Reduce PP by 800",fn:"ppMinus800",cls:"primary"},{label:"Not now",fn:"none"}]); orgasmNotice(ST,"Orgasm ("+total+")"); } }
   if(ST.cur.sensThisTurn>=2&&total>=26) effect+=" · Neutral Actions disabled 1 turn";
   if(ST.cur.sensThisTurn>=4&&total>=51) effect+=" · Offensive Actions disabled 1 turn";
   delete ST.cur.bloomX; delete ST.cur.barPenX; if(bcMid) effect+=" · "+bcMid; { const fb=bondSensSpread(total,manaLoss); if(fb) effect+=" · "+fb; } { const bp=bcSensPost(total,chart,label); if(bp) effect+=" · "+bp; }
@@ -10458,7 +10466,7 @@ Mana: −${manaLoss}${pm!==1&&mana?" (×"+pm+" "+hole+" stage)":""}   Damage: ${
 ${applied.length?"Applied: "+applied.join(" · "):"(nothing auto-applied)"}`;
   R.lastS={total,calc,zone};
   R.lastS.summary=rollSummary({title:"Sensitivity Roll · "+(ZONENAME[zone]||zone)+(label?" ("+label+")":""),dice,raw,flat:sa.list.concat(sz.list).filter(c=>c.op==="+"&&c.v).map(c=>c.src+" "+sgn(c.v)).concat(cp.v?["Clothing ("+cp.txt+") "+sgn(cp.v)]:[],sit?["Situational "+sgn(sit)]:[],ex?[(label||"Extra")+" "+sgn(ex)]:[]),flatTotal:sa.add+sz.add+cp.v+sit+ex,mult:sa.list.concat(sz.list).filter(c=>c.op!=="+").map(c=>c.src+" "+(c.op==="*"?"×"+c.v:"÷"+c.v)),factor,total,extra:[chart+" chart: "+name,"+"+pp+" PP","−"+manaLoss+" Mana",dmg?dmg+" damage":"",nat?"NATURAL 100":""].filter(Boolean).join(" · ")});
-  log("Sensitivity · "+(ZONENAME[zone]||zone)+(label?" ("+label+")":""),`d${dice}=${raw} → ${total} ${name} · +${pp} PP, −${manaLoss} MM, −${dmg} HP${nat?" · NATURAL 100":""}`,[rollBreakdown(sa.list),rollBreakdown(sz.list),cp.v?sgn(cp.v)+" "+cp.txt:"",sit?sgn(sit)+" situational":"",ex?sgn(ex)+" "+(label||""):"",pm!==1?hole+" Stage "+stg+": PP, Mana loss and damage ×"+pm+"":"",ppNotes.join(", "),(+R.ppMult||1)!==1?"PP multiplier: PP gained ×"+R.ppMult+"":"",sexX!==1?"PP, Mana loss and damage ×"+sexX+"":"",R.sovr?"dice override d"+dice:"dice "+C.dice.why.sen].filter(Boolean).join("\n"),total>=56?"orgasm":""); if(ST.log[0]) ST.log[0].rt="SEN";
+  log("Sensitivity · "+(ZONENAME[zone]||zone)+(label?" ("+label+")":""),`d${dice}=${raw} → ${total} ${name} · +${pp} PP${sensX(pp,PLEASURE[zone][b])}, −${manaLoss} MM${sensX(manaLoss,mana)}, −${dmg} HP${sensX(dmg,SEXDMG[b])}${nat?" · NATURAL 100":""}`,[rollBreakdown(sa.list),rollBreakdown(sz.list),cp.v?sgn(cp.v)+" "+cp.txt:"",sit?sgn(sit)+" situational":"",ex?sgn(ex)+" "+(label||""):"",pm!==1?hole+" Stage "+stg+": PP, Mana loss and damage ×"+pm+"":"",ppNotes.join(", "),(+R.ppMult||1)!==1?"PP multiplier: PP gained ×"+R.ppMult+"":"",sexX!==1?"PP, Mana loss and damage ×"+sexX+"":"",R.sovr?"dice override d"+dice:"dice "+C.dice.why.sen].filter(Boolean).join("\n"),total>=56?"orgasm":""); if(ST.log[0]) ST.log[0].rt="SEN";
 }
 function superActive(){ const o=ST.chars.find(o=>BYKEY[o.key]&&BYKEY[o.key].n==="Super Mode Transformation"&&o.on!==false); if(o&&(o.c||{})["Super Mode active (d100, ×2 rolls/BPD/SD/MR/AP)"]) return true; return false; }
 function heldItems(){ return ST.items.filter(o=>o.eq&&!o.dropped&&BYKEY[o.key]&&itemProps(BYKEY[o.key],o).held); }
@@ -10466,7 +10474,7 @@ function addStatus(n,turns){ if(ST.status.some(s=>s.name===n)) return; const d=S
   if(n==="Bleed"&&fxFlag(ST,"clot")){ log("Clot","Bleed prevented"); return; }
   if(d&&d.t==="Special"&&fxFlag(ST,"stillness")){ log("Stillness",n+" prevented"); return; }
   sustainBreak(ST,"afflicted with "+n); if(d&&d.t==="Special"&&regRule(ST,"noSpecialStatus")){ log("Shining Spirit",n+" blocked (immune to Special Status Effects)"); return; } ST.status.push({name:n,turns:turns!==undefined?turns:(d&&d.turns!=null?d.turns:null)}); }
-function climax(){ const before=ST.cur.pp; ST.cur.pp=Math.max(0,ST.cur.pp-800); ST.orgasms++; log("Climax","PP "+before+" → "+ST.cur.pp+" · Orgasm logged (#"+ST.orgasms+" this battle)","", "orgasm"); const held=heldItems(); prompt_("Climax","Orgasm logged. Drop all equipped Held items"+(held.length?" ("+held.map(o=>o.label||BYKEY[o.key].n).join(", ")+")?":"? (none equipped)"),held.length?[{label:"Drop held items",fn:"dropHeld",cls:"primary"},{label:"Keep (GM ruling)",fn:"noop"}]:[]); }
+function climax(){ const before=ST.cur.pp; ST.cur.pp=Math.max(0,ST.cur.pp-800); ST.orgasms++; orgasmNotice(ST,"Climax: PP "+before+" → "+ST.cur.pp); log("Climax","PP "+before+" → "+ST.cur.pp+" · Orgasm logged (#"+ST.orgasms+" this battle)","", "orgasm"); const held=heldItems(); prompt_("Climax","Orgasm logged. Drop all equipped Held items"+(held.length?" ("+held.map(o=>o.label||BYKEY[o.key].n).join(", ")+")?":"? (none equipped)"),held.length?[{label:"Drop held items",fn:"dropHeld",cls:"primary"},{label:"Keep (GM ruling)",fn:"noop"}]:[]); }
 // Refractory Period after an Ejaculation: 1 turn, +1 for each owned entry with the rule refractoryPlus (they stack); none
 // with noEjacDelay (Firehose)
 const refractoryTurns=st=>regRule(st,"noEjacDelay")?0:1+regOwned(st).filter(([,,R])=>R.rules&&R.rules.refractoryPlus).length;
@@ -10971,6 +10979,10 @@ Object.assign(ACT,{
     const L=clGather(o); if(!L.length){ note("Nothing to export with those choices."); return; } const f=el.dataset.f, base="combat-log-"+new Date().toISOString().slice(0,16).replace(/[:T]/g,"-");
     if(f==="csv") download(base+".csv",clCsv(L,o),"text/csv"); else if(f==="html") download(base+".html",clHtml(L,o),"text/html"); else download(base+".txt",clText(L,o),"text/plain"); showToast(L.length+" lines exported"); }
 });
+
+// a pink card whenever anyone has an Orgasm (or a Climax), whoever's tab it happens on
+function orgasmNotice(st,txt){ let t=document.getElementById("orgpop"); if(!t){ t=document.createElement("div"); t.id="orgpop"; t.onclick=()=>t.className=""; document.body.appendChild(t); }
+  t.innerHTML=`<b>♥ ${esc(tabName(st))}</b> <span class="small">${esc(txt)}</span>`; t.className="show"; clearTimeout(orgasmNotice._t); orgasmNotice._t=setTimeout(()=>t.className="",5000); }
 </script>
 </body>
 </html>

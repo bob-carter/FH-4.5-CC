@@ -247,3 +247,7 @@ Object.assign(ACT,{
     const L=clGather(o); if(!L.length){ note("Nothing to export with those choices."); return; } const f=el.dataset.f, base="combat-log-"+new Date().toISOString().slice(0,16).replace(/[:T]/g,"-");
     if(f==="csv") download(base+".csv",clCsv(L,o),"text/csv"); else if(f==="html") download(base+".html",clHtml(L,o),"text/html"); else download(base+".txt",clText(L,o),"text/plain"); showToast(L.length+" lines exported"); }
 });
+
+// a pink card whenever anyone has an Orgasm (or a Climax), whoever's tab it happens on
+function orgasmNotice(st,txt){ let t=document.getElementById("orgpop"); if(!t){ t=document.createElement("div"); t.id="orgpop"; t.onclick=()=>t.className=""; document.body.appendChild(t); }
+  t.innerHTML=`<b>♥ ${esc(tabName(st))}</b> <span class="small">${esc(txt)}</span>`; t.className="show"; clearTimeout(orgasmNotice._t); orgasmNotice._t=setTimeout(()=>t.className="",5000); }

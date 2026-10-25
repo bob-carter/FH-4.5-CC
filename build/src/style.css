@@ -391,3 +391,7 @@ body.split .pane .row>*{min-width:84px}
 :root[data-theme="dark"]{--rt-red:#ff8a80;--rt-green:#7ddc9b;--rt-blue:#8ab8ff;--rt-purple:#d1a4ff;--rt-orange:#ffb866;--rt-pink:#ff8fc8;--rt-plain:#e8edf3}
 .rtchip{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;margin-right:6px;border-radius:9px;border:1px solid currentColor;line-height:16px}
 .rt-red{color:var(--rt-red)}.rt-green{color:var(--rt-green)}.rt-blue{color:var(--rt-blue)}.rt-purple{color:var(--rt-purple)}.rt-orange{color:var(--rt-orange)}.rt-pink{color:var(--rt-pink)}.rt-plain{color:var(--rt-plain)}
+#orgpop{position:fixed;left:50%;bottom:64px;transform:translateX(-50%) translateY(10px);background:#ffe3f1;color:#7a1048;border:1px solid #e07ab0;border-left:5px solid #d6337f;padding:8px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:all .2s;z-index:102;box-shadow:0 4px 14px rgba(0,0,0,.2);max-width:min(460px,92vw)}
+#orgpop.show{opacity:1;transform:translateX(-50%);pointer-events:auto;cursor:pointer}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) #orgpop{background:#4a1530;color:#ffd0e8;border-color:#b24d82} }
+:root[data-theme="dark"] #orgpop{background:#4a1530;color:#ffd0e8;border-color:#b24d82}
