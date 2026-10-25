@@ -287,6 +287,7 @@ function entryControls(list,i,o,e){
   if(e.t&&e.t.length) h+=`<div style="margin-top:4px">${sel(`${list}.${i}.tier`,e.t.map((t,j)=>[j,t[0]]),o.tier|0)}</div>`;
   if(e.t2&&e.t2.length) h+=`<div style="margin-top:4px">${sel(`${list}.${i}.tier2`,e.t2.map((t,j)=>[j,t[0]]),o.tier2|0)}</div>`;
   if(e.v) h+=`<div class="small" style="margin-top:4px">${esc(e.v[0])}: ${num(`${list}.${i}.v`,o.v??e.v[1],"s",`min="${e.v[1]}" max="${e.v[2]}"`)}</div>`;
+  { const R=REGS[e.n]; if(R&&R.entryUI) h+=R.entryUI(ST,o,list,i)||""; }
   if(ADV[e.n]) h+=`<div style="margin-top:4px"><button class="sm alt" data-a="gotoAdv" data-i="${i}">Configure in Characteristics - Advanced ▸</button></div>`;
   else if(e.k){ const tot=Object.values(o.k||{}).reduce((a,b)=>a+(b|0),0); h+=`<details class="more" style="margin-top:4px"><summary>${e.k.length} options · ${tot} chosen ▾</summary><div class="kgrid">${e.k.map((k,j)=>`<label title="${esc(Object.keys(k[1]).map(x=>modTxt(x,k[1][x])).join(", "))}"><span>${esc(k[0])}</span><input type="number" class="n s" min="0" max="${k[2]}" data-a="kset" data-ev="change" data-list="${list}" data-i="${i}" data-j="${j}" value="${(o.k||{})[j]|0}"></label>`).join("")}</div></details>`; }
   h+=boostControls(list,i,o,e);

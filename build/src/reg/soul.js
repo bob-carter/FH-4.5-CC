@@ -479,18 +479,22 @@ REG("Minion Recruitment",{
 const ospName=o=>["Combat Spells","Mana Barrier",o.osp||"its chosen Magic Trait Spell"][o.tier|0];
 function ospAllowed(){ const o=recOf(ST,"One Spell Pony"); if(!o) return true; const t=ST.roll.type||"", ts=curTraitSpell();
   if((o.tier|0)===0) return t.startsWith("SPELL:"); if((o.tier|0)===1) return t==="BAR"; return !!ts&&ts.name===o.osp; }
-const traitSpellNames=()=>ST.traits.filter(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].b==="Magic"&&/Spell/.test(BYKEY[o.key].meta||"")).map(o=>BYKEY[o.key].n);
+const traitSpellNames=()=>ownedTraitSpells(ST).map(x=>x.name);
 // Combat Spells chosen: the Polemokinesis penalties taken (roll / HP / Sensitivity per tier) count twice; a tier with all three makes
-// the Status Effects of its Combat Spells guaranteed (P.statusSure)
-const ospPolemo=st=>{ const o=recOf(st,"Polemokinesis"), e=o&&BYKEY[o.key]; return o&&e?(e.k||[]).map((k,j)=>[k,(o.k||{})[j]|0]).filter(([,on])=>on).map(([k])=>k):[]; };
+// the Status Effects of its Combat Spells guaranteed (P.statusSure). Read from Polemokinesis's Advanced editor: [[tier, {roll, hp, sen}], …]
+const ospPolemo=st=>{ const o=recOf(st,"Polemokinesis"), e=o&&BYKEY[o.key]; if(!o||!e) return []; const A=advOf(o,e); return PK_TIERS.filter(([n])=>pkPens(A,n)).map(([n])=>[n,A.t[n]]); };
 REG("One Spell Pony",{
   order:30,
-  mods(st,o){ if((o.tier|0)!==0) return; const L=[]; ospPolemo(st).filter(k=>!/unlocked/.test(k[0])).forEach(k=>{ for(const m in k[1]) L.push([m,k[1][m],"One Spell Pony (doubled "+k[0].split(" (")[0]+")"]); }); return L; },
-  send(st,o,P){ if((o.tier|0)!==0||P.type!=="SPELL") return; const tier=(st.roll.type||"").slice(6), n=ospPolemo(st).filter(k=>k[0].startsWith(tier+":")&&!/unlocked/.test(k[0])).length; if(n>=3){ P.statusSure=1; P.label+=" (One Spell Pony: Status Effects guaranteed)"; } },
+  mods(st,o){ if((o.tier|0)!==0) return; const L=[]; ospPolemo(st).forEach(([n,x])=>{ const [,,r,hp,s]=PK_TIERS.find(t=>t[0]===n), src="One Spell Pony (doubled "+n+" ";
+    if(x.roll) ["GRA","ESC","STR"].forEach(k=>L.push([k,-r,src+"Roll penalty)"])); if(x.hp) L.push(["HP",-hp,src+"HP sacrifice)"]); if(x.sen) L.push(["SEN",s,src+"Sensitivity)"]); }); return L; },
+  send(st,o,P){ const t=st.roll.type||""; if((o.tier|0)!==0||P.type!=="SPELL"||!t.startsWith("SPELL:")) return; const x=(ospPolemo(st).find(([n])=>n===t.slice(6))||[])[1]; if(x&&x.roll&&x.hp&&x.sen){ P.statusSure=1; P.label+=" (One Spell Pony: Status Effects guaranteed)"; } },
+  // Magic Trait Spell chosen: pick the Spell on the row, from the Magic Trait Spells the character has
+  entryUI(st,o,list,i){ if((o.tier|0)!==2) return ""; const L=traitSpellNames(); if(!L.length) return `<div class="tiny muted" style="margin-top:4px">Take a Magic Trait with a Spell to choose it here.</div>`;
+    return `<div style="margin-top:4px">${sel(`${list}.${i}.osp`,(L.includes(o.osp)?[]:[["","— choose the Magic Trait Spell —"]]).concat(L.map(n=>[n,n])),L.includes(o.osp)?o.osp:"")}</div>`; },
   block(st,o){ if(rollIsSpell()&&!ospAllowed()) return ["One Spell Pony","Only "+ospName(o)+" can be cast"]; },
   manaCost(st,o,v,c,spell){ const t=ST.roll.type||""; if(ospAllowed()&&(spell||t==="BAR")) return 0; },
   rollUI(st,o,rtype,ts){ if(ts&&ts.name&&ospAllowed()) return `<div class="small muted" style="flex-basis:100%">One Spell Pony: cast for 0 Mana.</div>`; },
-  ability: {ui:()=>{ const o=recOf(ST,"One Spell Pony"); if(!o||(o.tier|0)!==2) return `<span class="tiny muted">${esc(o?ospName(o):"")} for 0 Mana</span>`; const L=traitSpellNames(); return L.length?sel("",L.map(n=>[n,n]),o.osp||L[0],'class="abil-in" data-in="k" style="width:auto"'):'<span class="tiny muted">no Magic Trait Spells</span>'; },
+  ability: {ui:()=>{ const o=recOf(ST,"One Spell Pony"); if(!o||(o.tier|0)!==2) return `<span class="tiny muted">${esc(o?ospName(o):"")} for 0 Mana</span>`; const L=traitSpellNames(); return L.length?sel("",(L.includes(o.osp)?[]:[["","— choose —"]]).concat(L.map(n=>[n,n])),L.includes(o.osp)?o.osp:"",'class="abil-in" data-in="k" style="width:auto"'):'<span class="tiny muted">no Magic Trait Spells</span>'; },
     use:i=>{ const o=recOf(ST,"One Spell Pony"); if(!o) return false; if((o.tier|0)!==2) return ospName(o)+" are cast for 0 Mana; every other Spell is blocked"; if(!i.k) return false; o.osp=i.k; return i.k+" chosen: cast for 0 Mana, every other Spell blocked"; }}
 });
 const entOf=st=>TABS.find(t=>entityOf(t)&&t.cur.entity.by===TAB_ID(st)&&!t.cur.entity.gone);
