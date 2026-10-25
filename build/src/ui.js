@@ -37,9 +37,8 @@ function renderTop(){
   ${t!=="Enemy"?`<span class="pill">Corruption <b>${C.corr}</b> (${C.stage})</span>`:""}
   <span class="pill">Turn <b>${ST.cur.turn}</b></span>
   <div class="toolbar">
-    <button class="sm" data-a="autoOpen" title="Choose what the sheet changes automatically">⚙ Automation</button><button class="sm" data-a="importOpen" title="Import a roll or reactionary effects copied from another copy of the sheet">⇩ Import roll</button><button class="sm" data-a="rewindOpen" title="Roll a character back to the end of one of their last 10 turns">⟲ Rewind</button><button class="sm" data-a="expand" data-v="1">Expand all</button><button class="sm" data-a="expand" data-v="0">Collapse all</button><button class="sm" data-a="cards" data-v="1" title="Collapse every subsection card">Fold cards</button><button class="sm" data-a="cards" data-v="0" title="Expand every subsection card">Unfold cards</button>
-    <button class="sm" data-a="saves">Characters…</button>
-    <button class="sm" data-a="exportJSON">Export</button><button class="sm" data-a="importJSON">Import</button>
+    <button class="sm" data-a="autoOpen" title="Choose what the sheet changes automatically">⚙ Automation</button><button class="sm" data-a="importOpen" title="Import a roll or reactionary effects copied from another copy of the sheet">⇩ Import roll</button><button class="sm" data-a="rewindOpen" title="Roll a character back to the end of one of their last 10 turns">⟲ Rewind</button>${(()=>{ const O=openOf(ST), allOpen=["s1","s2","s3","s4","s5","s6","s7","s8","s9"].every(k=>O[k]); return `<button class="sm" data-a="expand" data-v="${allOpen?0:1}" title="${allOpen?"Collapse every section":"Expand every section"}">${allOpen?"Collapse all":"Expand all"}</button>`; })()}<button class="sm" data-a="cards" data-v="${ST.ui.cardsFolded?0:1}" title="${ST.ui.cardsFolded?"Expand every subsection card":"Collapse every subsection card"}">${ST.ui.cardsFolded?"Unfold cards":"Fold cards"}</button>
+    <button class="sm" data-a="saves" title="Saved characters, duplicating, exporting and importing">Characters…</button>
     ${sel("ui.theme",[["auto","Theme: auto"],["light","Light"],["dark","Dark"]],ST.ui.theme,'style="width:auto"')}${sel("ui.density",[["compact","Compact"],["comfy","Comfortable"]],ST.ui.density||"compact",'style="width:auto" title="Layout density"')}
   </div>`;
 }

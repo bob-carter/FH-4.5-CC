@@ -4,7 +4,7 @@
 A single self-contained HTML **character sheet + character creator + encounter tool** for the *Fallen Heroine 4.5* lewd TTRPG, built from the user's rulebook PDFs (`C:\Users\justi\Downloads\`: Base Mechanics-combined, Body Characteristics, Soul Characteristics, Physical Traits, Magic Traits, Curses and Blessings, Items, Character Sheet Template). Every rulebook entry (~1,186 Characteristics / Traits / Items / Curses / Blessings, 169 clothing presets, item modifications) is selectable, and modifiers and rules are applied automatically.
 
 - **Deliverable:** `Fallen Heroine 4.5 CC.html` (~1.9 MB, works offline, data in `localStorage` key `tabletop-sheet.v2`).
-- **Current version:** v0.5.2 (2026-10-25). Semantic versioning ("4.5" is the rules version; the app version is separate).
+- **Current version:** v0.5.3 (2026-10-25). Semantic versioning ("4.5" is the rules version; the app version is separate).
 - **Status:** the registry refactor (`REGISTRY-PLAN.md`, phases 0–8) is finished: every entry's behaviour is in its registry record or in its data, and the shared code names no entry (the name-check counter is 0). `unimplemented-entries.html` (rebuilt on every build) lists what is left: 25 entries (narrative / GM / no-effect ones, Tool Conversion, Cryptoid Symbiont) and 8 boost texts.
 
 ## Next session: start here (ruleset check after Phase 8)
