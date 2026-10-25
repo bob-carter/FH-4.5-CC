@@ -385,3 +385,9 @@ body.split .pane .row>*{min-width:84px}
 #notepop{position:fixed;right:16px;top:calc(var(--hdr,48px) + 12px);background:var(--panel);border:1px solid var(--accent);border-left:4px solid #c79a2b;padding:8px 14px;border-radius:8px;opacity:0;pointer-events:none;transition:all .2s;z-index:101;max-width:min(420px,92vw);box-shadow:0 4px 14px rgba(0,0,0,.25)}
 #notepop.show{opacity:1;pointer-events:auto;cursor:pointer}
 #notepop .small{margin-top:4px}
+/* roll-type labels in the roll log: light and dark shades with readable contrast */
+:root{--rt-red:#b42318;--rt-green:#1e7a3c;--rt-blue:#1d5fb8;--rt-purple:#7a3bb0;--rt-orange:#a85a00;--rt-plain:#1d2733}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--rt-red:#ff8a80;--rt-green:#7ddc9b;--rt-blue:#8ab8ff;--rt-purple:#d1a4ff;--rt-orange:#ffb866;--rt-plain:#e8edf3} }
+:root[data-theme="dark"]{--rt-red:#ff8a80;--rt-green:#7ddc9b;--rt-blue:#8ab8ff;--rt-purple:#d1a4ff;--rt-orange:#ffb866;--rt-plain:#e8edf3}
+.rtchip{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;margin-right:6px;border-radius:9px;border:1px solid currentColor;line-height:16px}
+.rt-red{color:var(--rt-red)}.rt-green{color:var(--rt-green)}.rt-blue{color:var(--rt-blue)}.rt-purple{color:var(--rt-purple)}.rt-orange{color:var(--rt-orange)}.rt-plain{color:var(--rt-plain)}

@@ -116,6 +116,12 @@ function rollCostPreview(){ const R=ST.roll, t=R.type||"", ts=curTraitSpell(), s
 // the character themselves, or the roller a line names ("Accepted Brute's Attack", "Reactionary effects on Aria")
 const SIDE_COL={Heroes:"#2e8b57",Enemies:"#c0392b",Neutral:"#7f8c8d"};
 function sideColor(side){ if(SIDE_COL[side]) return SIDE_COL[side]; let h=0; for(const c of String(side)) h=(h*31+c.charCodeAt(0))%360; return "hsl("+h+",55%,45%)"; }
+// the roll type label on a log line: stored with the roll (l.rt) or read from the title; colour group per type
+const RT_GROUP={ATT:"red",SPELL:"red",GRA:"green",EVA:"blue",LEW:"purple",VIO:"purple",ESC:"orange",STR:"orange",RES:"orange"};
+const RT_WORD={attack:"ATT",grapple:"GRA",evasion:"EVA",lewd:"LEW",violate:"VIO",escape:"ESC",struggle:"STR",resistance:"RES",curse:"CUR",barrier:"BAR",shield:"SHD",sensitivity:"SEN",spell:"SPELL"};
+function logType(l){ let k=l.rt; if(!k){ const m=/\b(Attack|Grapple|Evasion|Lewd|Violate|Escape|Struggle|Resistance|Curse|Barrier|Shield|Sensitivity|Spell)\b/i.exec(l.title||""); k=m?RT_WORD[m[1].toLowerCase()]:""; }
+  if(!k) return null; if(/^SR:/.test(k)) k="ATT"; const name=k==="SPELL"?"Spell":k==="SEN"?"Sensitivity":k==="CHA"?"Chastity Barrier":RNAME[k]||k; return {name,grp:RT_GROUP[k]||"plain"}; }
+const rtChip=l=>{ const t=logType(l); return t?`<span class="rtchip rt-${t.grp}">${esc(t.name)}</span>`:""; };
 function logActor(st,l){ const m=/^(?:Accepted|Negated|Failed to contest|Dodged|Contested) (.+?)'s /.exec(l.title||"")||/^Reactionary effects on (.+)$/.exec(l.title||""); const t=m&&TABS.find(x=>tabName(x)===m[1]); return t||st; }
 function renderS2(){
   const R=ST.roll; const d=C.dice;
@@ -171,7 +177,7 @@ function renderS2(){
    </details></div>`;
   // log
   h+=`<details class="card" style="margin-top:12px" ${(layoutOn()?ST.ui.logOpenSplit===true:ST.ui.logOpen1===true)?"open":""} data-a="logToggle"><summary style="cursor:pointer;font-weight:700;display:flex;align-items:center;gap:8px">Roll log <span class="small muted">(${ST.log.length})</span><span style="margin-left:auto" class="flex"><button class="sm" data-a="exportLog" title="This character's log">Export</button><button class="sm" data-a="clOpen" title="Every character's log in one file, in the order things happened">Combat log (all)</button><button class="sm danger" data-a="clearLog">Clear log</button></span></summary>
-   <div style="margin-top:8px;max-height:420px;overflow:auto">${ST.log.map((l,li)=>`<div class="logrow copyable ${l.cls||""}" data-a="copyLog" data-i="${li}" style="border-left:3px solid ${sideColor(sideOf(logActor(ST,l)))};padding-left:6px" title="Click to copy${l.code?" (with its import code)":""}"><b>${esc(l.title)}</b>${l.code?' <span class="chip">code</span>':""} ${esc(l.body||"")} <span class="muted">· Turn ${l.turn}</span>${l.mods?`<div class="mods">${esc(l.mods)}</div>`:""}</div>`).join("")||'<div class="muted small">No rolls yet.</div>'}</div></details>`;
+   <div style="margin-top:8px;max-height:420px;overflow:auto">${ST.log.map((l,li)=>`<div class="logrow copyable ${l.cls||""}" data-a="copyLog" data-i="${li}" style="border-left:3px solid ${sideColor(sideOf(logActor(ST,l)))};padding-left:6px" title="Click to copy${l.code?" (with its import code)":""}">${rtChip(l)}<b>${esc(l.title)}</b>${l.code?' <span class="chip">code</span>':""} ${esc(l.body||"")} <span class="muted">· Turn ${l.turn}</span>${l.mods?`<div class="mods">${esc(l.mods)}</div>`:""}</div>`).join("")||'<div class="muted small">No rolls yet.</div>'}</div></details>`;
   return sec("s2","2 · Actions and Reactions",(pend?"⚔ "+pend+" incoming roll"+(pend>1?"s":"")+" · ":"")+(ST.prompts.length?ST.prompts.length+" prompt"+(ST.prompts.length>1?"s":"")+" · ":"")+"combat & sensitivity rolls with a log",h);
 }
 function renderPrompts(){ return ST.prompts.map(p=>`<div class="prompt"><b>⚠ ${esc(p.title)}:</b> ${esc(p.text)}<div class="flex" style="margin-top:6px">${p.btns.map((b,i)=>`<button class="sm ${b.cls||""}" data-a="promptBtn" data-id="${p.id}" data-i="${i}">${esc(b.label)}</button>`).join("")}<button class="sm" data-a="promptDismiss" data-id="${p.id}">Dismiss</button></div></div>`).join(""); }
