@@ -6,3 +6,4 @@ Small changes and bugfixes made without a full check (goldens, interaction scrip
 
 ## Since then
 - **Bugfix (2026-10-25, no version change):** Identity has a "Curse Application" toggle (`id.curseApp`, off by default); the Curse Roll offer after a top-20% Attack / Lewd / Violate only appears when it is on. The automatic-change notice no longer lists the Curse Roll offer. Goldens re-recorded (all 2417: the offer was in every scenario with a top-20% hit; with the toggle forced on they all matched before re-recording); rules 98 / 98.
+- **Importable summary (2026-10-25, no version change):** Damage Negation and clothing / armor effects have their own lines instead of Other: "Ignores Damage Negation", "Damage Negation pierced: N", "Clothing share: N (part)", "Ignores clothing", "Ignores negative Sensitivity modifiers" (parsed back by parseText).
