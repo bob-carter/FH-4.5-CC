@@ -89,4 +89,5 @@ function itemAccept(p){ const k=p.item, A=tabOf(p.fromId);
   const x=(p.imbue||[]).reduce((m,n)=>m*((IMBUE[n]&&IMBUE[n].itemX)||1),1), d=fl((p.dmg|0)*x); if(ip.od==null) return itemName(o)+" has no OD"+(own&&own.txt?" · "+own.txt:"");
   const was=o.od??ip.od; o.od=Math.max(0,was-d); let t=itemName(o)+" −"+d+" OD"+(x!==1?" (×"+x+")":"")+" ("+o.od+"/"+ip.od+")";
   if(o.od<=0&&!o.broken){ o.broken=1; const dx=itemEvent(ST,o,"destroyed"); if(o.eq){ o.eq=false; itemEvent(ST,o,"unequip"); } t+=" · Destroyed (unusable until repaired)"+(dx?" · "+dx:""); }
+  if(d>0&&o.eq&&!o.dropped&&isHeldItem(o)&&!itemIs(o,"shield")) t+=" · "+heldDropOne(ST,o,"hit");
   return t+(own&&own.txt?" · "+own.txt:""); }

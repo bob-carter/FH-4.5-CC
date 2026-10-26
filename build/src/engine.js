@@ -487,7 +487,6 @@ function computeDice(st,C,F,S){
   }
   for(const r of combat) D[r]=cd; for(const r of lewd) D[r]=ld; D.RES=rd;
   if(F.artifact){ combat.forEach(r=>D[r]=100); why.artifact="Artifact of Power ("+F.artifact+"): ATT/GRA/EVA/ESC/STR d100"; }
-  if(F.nympho){ D.LEW=D.ATT; D.VIO=D.ATT; why.nympho="Nymphomaniac: Lewd/Violate use Attack dice"; }
   if(F.attackD100){ D.ATT=100; why.att="No Need for Spells: Attack d100"; }
   // conditionals that set dice
   const condOn=(n,label)=>{ const o=st.chars.concat(st.traits,st.bc).find(x=>BYKEY[x.key]&&BYKEY[x.key].n===n&&x.on!==false); if(!o) return false; const e=BYKEY[o.key]; const c=entryConds(e,o,false).find(c=>c[0].startsWith(label)); if(!c) return false; return c[3]?evalCond(c[3],C.S)&&(o.c||{})[c[0]]!==false:!!(o.c||{})[c[0]]; };

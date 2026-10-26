@@ -751,15 +751,15 @@ REG("Pasteurization",{
 REG("Perfect Fit",{
   spell: ()=>{ const {o}=pickItem(); if(!o) return "choose the item"; const s=ST.roll.itemOpt||"Enlarged"; o.mods=(o.mods||[]).filter(x=>!(x&&x.n==="Size Matters")); if(s!=="Normal") o.mods.push({n:"Size Matters",size:s,spell:1}); return itemName(o)+": "+s; }
 });
-const PA_PARTS=["Chest","Stomach","Genitalia","Ass","Head","L Upper Arm","R Upper Arm","L Upper Leg","R Upper Leg"];
+// the caster ticks the body parts (roll.paParts; none ticked: Chest), one piece per part, each costing the Spell's Mana
+const paPicked=st=>{ const P=st.roll.paParts||{}, L=CLOTH_PARTS.filter(p=>P[p]); return L.length?L:["Chest"]; };
 REG("Phantom Armor",{
   order:20,
-  // several pieces in one cast (roll.paN, on the parts in order from roll.paPart), each costing the Spell's Mana
-  rollUI(st,o,rtype,ts){ if(!ts||ts.name!=="Phantom Armor") return ""; return `<div class="shrink"><label>Pieces</label>${num("roll.paN",st.roll.paN||1,"s","min=1 max=9")}</div><div><label>Starting at</label>${sel("roll.paPart",PA_PARTS,st.roll.paPart||"Chest")}</div>`; },
-  castCost(st,o,c){ const ts=curTraitSpell(); return ts&&ts.name==="Phantom Armor"?c*Math.max(1,st.roll.paN|0||1):c; },
+  rollUI(st,o,rtype,ts){ if(!ts||ts.name!=="Phantom Armor") return ""; const P=st.roll.paParts||{}; return `<div style="flex-basis:100%"><label>Phantom Armor pieces (${paPicked(st).length})</label><div class="flex small" style="flex-wrap:wrap;gap:4px 10px">${CLOTH_PARTS.map(p=>chk("roll.paParts."+p,!!P[p],p)).join("")}</div></div>`; },
+  castCost(st,o,c){ const ts=curTraitSpell(); return ts&&ts.name==="Phantom Armor"?c*paPicked(st).length:c; },
   // CD 16 / 24 / 32 / 40 / 48 by tier (×2 with Prodigious Spellslinger); Damage Negation dice = CD ÷ 4
-  spell: (t,tier)=>{ const cd=[16,24,32,40,48][tierIx(tier)]*(hasName(ST,"Prodigious Spellslinger")?2:1), n=Math.max(1,Math.min(9,ST.roll.paN|0||1)), i0=Math.max(0,PA_PARTS.indexOf(ST.roll.paPart||"Chest")), P=[];
-    for(let k=0;k<n;k++){ const part=PA_PARTS[(i0+k)%PA_PARTS.length]; P.push(part); t.clothes.push({id:uid(),name:"Phantom Armor ("+part+")",layer:"Armor",style:"",w:0,parts:{[part]:{cd,max:cd}},eq:true,mods:[]}); }
+  spell: (t,tier)=>{ const cd=[16,24,32,40,48][tierIx(tier)]*(hasName(ST,"Prodigious Spellslinger")?2:1), P=paPicked(ST), n=P.length;
+    for(const part of P){ t.clothes.push({id:uid(),name:"Phantom Armor ("+part+")",layer:"Armor",style:"",w:0,parts:{[part]:{cd,max:cd}},eq:true,mods:[]}); }
     return tabName(t)+" gains "+n+" Phantom Armor piece"+(n>1?"s":"")+" ("+P.join(", ")+"; "+cd+" CD each, d"+fl(cd/4)+" Damage Negation)"; }
 });
 REG("Phantom Pain",{
@@ -950,7 +950,8 @@ REG("Slow Heal",{
   spellFx: (t,x)=>x&&x.apply&&undeadFoe(x.target)?{skip:sendAtUndead(x.target,"Slow Heal",{healTier:tierIx(t)})}:({tick:{heal:HEALPCT[tierIx(t)],physEvery:2},unique:1,sustained:false,flags:{battleOnly:1},note:"Restores "+HEALPCT[tierIx(t)]+"% of Max Total HP at the start of every turn until the battle ends; one Physical Status Effect removed every second turn"})
 });
 REG("Sonic Boom",{
-  special: {spell:1,dice:200,noMods:1,dmg:x=>fl((PK_BASE(x.tier)+C.stats.SD)*(x.sdF||1))*(hasName(ST,"Amplify")?2:1),info:()=>({sonic:1,shatter:hasName(ST,"Defense Shatter")})}
+  // a Polemokinesis Combat Spell cast as Sonic Boom: d200 Attack (Smoke / unseen dice still change it), no dice modifiers, no Elemental Magic
+  spellForm: {dice:200,noMods:1,noImbue:1,dmgX:st=>hasName(st,"Amplify")?2:1,info:()=>({sonic:1,shatter:hasName(ST,"Defense Shatter")})}
 });
 REG("Soothing Aura",{
   order:20,

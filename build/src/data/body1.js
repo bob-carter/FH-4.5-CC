@@ -107,7 +107,7 @@ X("Assuming Control",{},{t:[["I",{ATT:2,VIO:2,STR:-2}],["II",{ATT:4,VIO:4,STR:-4
 X("The Joys of Surrendering",{},{t:[["I",{STR:2,ESC:2,RES:-2}],["II",{STR:4,ESC:4,RES:-4}],["III",{STR:8,ESC:8,RES:-8}]]});
 X("Blank Slate: Personality",{},{fl:{blank:"Personality"}});
 X("Switch",{},{fl:{anySec:"Personality"}});
-X("Nymphomaniac",{},{fl:{nympho:1}});
+X("Nymphomaniac",{});
 X("Insatiable",{},{fl:{ppMax:2000}});
 X("Codependency",{},{req:"Agreeable|Subservient|Beta"});
 X("Support Slut",{},{req:"Agreeable|Subservient|Beta"});

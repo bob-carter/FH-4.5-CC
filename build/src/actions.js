@@ -1,6 +1,6 @@
 // ======================= ACTIONS =======================
 const rnd=n=>1+Math.floor((window.__testRand?window.__testRand():Math.random())*Math.max(1,n));
-function commit(){ advHooks(); sonSync(ST); TABS.forEach(bcWatch); TABS.forEach(virginWatch); persist(); render(); }
+function commit(){ advHooks(); sonSync(ST); TABS.forEach(heldSweep); TABS.forEach(bcWatch); TABS.forEach(virginWatch); persist(); render(); }
 function log(title,body,mods,cls){ ST.log.unshift({title,body,mods,cls,turn:ST.cur.turn,t:Date.now()}); if(ST.log.length>500) ST.log.length=500; }
 function prompt_(title,text,btns){ ST.prompts=ST.prompts.filter(p=>p.title!==title); ST.prompts.push({id:uid(),title,text,btns}); if(ST.prompts.length>8) ST.prompts.shift(); }
 function setPath(path,val){
@@ -24,7 +24,8 @@ function afterBind(path,val){
   if(path.startsWith("hpMax.")){ const p=path.slice(6); if(ST.hp[p]!==undefined&&ST.hp[p]>val) ST.hp[p]=val; }
   if(path==="lvl.level"&&val<1) ST.lvl.level=1;
   if(path==="roll.vs"&&ST.roll.counter&&val!==ST.roll.counter.vs) ST.roll.counter=null;
-  { const m=path.match(/^items\.(\d+)\.eq$/); if(m&&val){ const o=ST.items[+m[1]], R=o&&REGS[(BYKEY[o.key]||{}).n]; const why=(R&&typeof R.equipBlock==="function"?regSafe(R,"equipBlock",()=>R.equipBlock(ST,o)):"")||(REG_N&&o?regFirst("equipDeny",ST,o):""); if(why){ o.eq=false; note(why); return; } if(o&&itemRec(BYKEY[o.key]).twoArms) o.slot="Both Arms"; } }   // equipDeny: the character can't equip it (Handicapped); twoArms: held in both Arms
+  { const m=path.match(/^items\.(\d+)\.eq$/); if(m&&val){ const o=ST.items[+m[1]], R=o&&REGS[(BYKEY[o.key]||{}).n]; const why=(R&&typeof R.equipBlock==="function"?regSafe(R,"equipBlock",()=>R.equipBlock(ST,o)):"")||(REG_N&&o?regFirst("equipDeny",ST,o):""); if(why){ o.eq=false; note(why); return; } if(o){ const h=heldAssign(ST,o); if(h){ o.eq=false; note(h+"."); return; } } } }   // equipDeny: the character can't equip it (Handicapped); twoArms: held in both Arms
+  { const m=path.match(/^items\.(\d+)\.slot$/); if(m) heldSwap(ST,ST.items[+m[1]]); }
   { const m=path.match(/^items\.(\d+)\.eq$/); if(m) itemEvent(ST,ST.items[+m[1]],val?"equip":"unequip"); }
   { const m=path.match(/^(items|clothes)\.(\d+)\.eq$/); if(m&&auto("equipAP")&&ST.cur.inBattle){ const cl=m[1]==="clothes"; let c=cl?2:1;
       if(!cl&&val){ const it=ST.items[+m[2]]; it.eqTurn=ST.cur.turn; if(regRule(ST,"hiddenStash")&&BYKEY[it.key]&&itemProps(BYKEY[it.key],it).w<=1) it.wasHidden=1; }
@@ -72,6 +73,7 @@ function doCombatRoll(){ HID_E=null; SENT_LAST=[];
   if((spell||ts)&&altPay()&&!R.override) dice=100;
   const imperious=["BAR","SHD","CHA"].includes(type)&&regRule(ST,"imperiousBarrier")&&(ST.bc.some(o=>BYKEY[o.key]&&BYKEY[o.key].n==="Imperious"&&!o.dis&&((o.temp??o.str)|0)>0)||!!fxNamed(ST,"Imperious (Impeccable Timing)"));
   if(imperious&&!R.override) dice=200;
+  const sf=spell?spellFormOn(ST):null; if(sf&&sf.dice&&!R.override) dice=sf.dice;   // a Combat Spell form's own dice (before the target's Smoke / unseen dice)
   if(!dice){ log("✕ "+(RNAME[type]||type)+" disabled",d.why.bound||"dice size 0"); return; }
   if(sk&&d.disabled.has(sk)&&!R.override){ log("✕ "+RNAME[sk]+" disabled by a status effect",""); return; }
   if(fxFlag(ST,"noTarget")&&R.vs&&tabOf(R.vs)){ log("✕ Can't target anyone","Void / Black Box: targeting is disabled"); return; }
@@ -104,17 +106,17 @@ function doCombatRoll(){ HID_E=null; SENT_LAST=[];
   if(swift) lines.push("Swift Form: Attack rolled with Evasion dice & modifiers");
   let factor=factorOf(mul,div); if(sk&&C.g(sk).zero) factor=0;
   if(mo&&key){ const r=(tierOf(BYKEY[mo.key],mo,1)[5]||{}).static100; if(r&&r!==key){ factor=factorOf(mul,div+2); lines.push("÷2 Master of One (not chosen roll)"); mulL.push({src:"Master of One (not chosen roll)",op:"/",v:2}); } }
-  if(sr&&sr.noMods){ add=0; factor=1; lines.push(sr.name+": dice modifiers don't apply"); }
+  if(sr&&sr.noMods||sf&&sf.noMods){ add=0; factor=1; lines.push((sf||sr).name+": dice modifiers don't apply"); }
   if(R.noBonus){ if(add>0){ lines.push("Sacratus: Evasion bonuses ignored ("+sgn(add)+")"); add=0; } if(factor>1){ lines.push("Sacratus: Evasion multipliers ignored"); factor=1; } }
-  const imbDue=key?imbueDue(key):{L:[],ap:0}; if(imbDue.ap&&ST.cur.ap<imbDue.ap){ log("✕ Not enough AP to Imbue",imbDue.L.join(", ")+" costs "+imbDue.ap+" AP the first time on this action (have "+ST.cur.ap+")"); commit(); return; }
-  const imb=key?activeImbues(key):[]; if(imb.length) lines.push("Imbued: "+imb.join(", ")); { const ip=imbuePay(imbDue); if(ip) lines.push(ip); }
+  const imbDue=key&&!(sf&&sf.noImbue)?imbueDue(key):{L:[],ap:0}; if(imbDue.ap&&ST.cur.ap<imbDue.ap){ log("✕ Not enough AP to Imbue",imbDue.L.join(", ")+" costs "+imbDue.ap+" AP the first time on this action (have "+ST.cur.ap+")"); commit(); return; }
+  const imb=key&&!(sf&&sf.noImbue)?activeImbues(key):[]; if(imb.length) lines.push("Imbued: "+imb.join(", ")); { const ip=imbuePay(imbDue); if(ip) lines.push(ip); }
   const corr=ST.id.type==="Enemy"?0:(+R.corr||0), sit=+R.sit||0, tgt=(()=>{ let v=vsPenalty(); if(v===null) v=(R.target===""?0:+R.target); if(imb.some(n=>IMBUE[n].flipPen)&&v<0){ lines.push("Ventus: "+v+" → +"+(-v)); v=-v; } return v; })(), rp=rangePenalty(!!(spell||ts),!!(spell||ts)||OFFR.includes(key),key);
   const foc=ST.cur.focus|0; if(foc) lines.push("+"+5*foc+" Focused Release ("+foc+" AP)");
   // a Marked target: Offensive Rolls against it ignore negative modifiers
   const mk=OFFR.includes(key)&&(()=>{ const T0=rollTargets(); return T0.length===1&&!!fxFlag(T0[0],"marked"); })(), pos=v=>mk?Math.max(0,v):v;
   if(mk){ const neg=flatL.filter(c=>c.v<0).reduce((a,c)=>a+c.v,0); add-=neg; if(factor<1) factor=1; if(neg||corr<0||sit<0||tgt<0||rp<0) lines.push("Marked target: negative modifiers ignored"); }
   total=fl(raw*factor)+add+pos(corr)+pos(sit)+pos(tgt)+pos(rp)+5*foc;
-  const cap=imperious?200:(d.cap||100); let staticNote="";
+  const cap=imperious?200:Math.max(d.cap||100,sf&&sf.dice||0); let staticNote="";
   if(C.flags.static50&&key&&(OFFR.includes(key)||["EVA","BAR","RES","SHD","CHA"].includes(key))){ total=50; staticNote="Master of None: static 50"; }
   if(mo&&key&&(tierOf(BYKEY[mo.key],mo,1)[5]||{}).static100===key){ total=d.cap===200?200:100; staticNote="Master of One: static "+total; }
   { const w0=R.weapon&&ST.items.find(o=>o.id===R.weapon), vs0=R.vs||""; if(w0&&regRule(ST,"concealedSurprise")&&w0.wasHidden&&w0.eqTurn===ST.cur.turn&&!(w0.csUsed||{})[vs0]){ total*=2; (w0.csUsed=w0.csUsed||{})[vs0]=1; staticNote=(staticNote?staticNote+"; ":"")+"Concealed Surprise ×2"; } }
@@ -137,7 +139,7 @@ function doCombatRoll(){ HID_E=null; SENT_LAST=[];
     const pe=R.part?C.g("EPD","PART:"+R.part).add:0; if(pe) epd+=pe;
     let dmg=spell?spell.dmg:fl((s.BPD+epd)*C.pdFactor); const md=R.spMode||"Normal";
     if(spell&&/Rapid/.test(md)) dmg=fl(dmg/4); if(spell&&/Power/.test(md)) dmg*=3; if(spell&&md==="Rapid+Power+Dense") dmg=spell.dmg*3;
-    const extra=[]; { const ch=type==="ATT"?ST.cur.charged:null; if(ch&&ch.length){ const v=ch.reduce((a,c)=>a+(c.v|0),0); dmg+=v; extra.push("+"+v+" Charge"); delete ST.cur.charged; } }
+    const extra=[]; if(sf&&sf.dmgX){ const x=sf.dmgX(ST); if(x&&x!==1){ dmg*=x; extra.push(sf.name+" ×"+x); } } { const ch=type==="ATT"?ST.cur.charged:null; if(ch&&ch.length){ const v=ch.reduce((a,c)=>a+(c.v|0),0); dmg+=v; extra.push("+"+v+" Charge"); delete ST.cur.charged; } }
     const sac=type==="ATT"?ST.cur.sacrifice|0:0; if(sac){ dmg+=sac; extra.push("+"+sac+" Body Sacrifice"); delete ST.cur.sacrifice; } if(foc){ dmg+=10*foc; extra.push("+"+10*foc+" Focused Release"); } { const xb=type==="ATT"&&!spell?ST.cur.xDmg:null; if(xb&&xb.v){ dmg+=xb.v; extra.push("+"+xb.v+" "+xb.src); } }
     const apb=auto("dmgRules")&&top&&!spell&&regRule(ST,"armorPiercing"); if(apb) dmg*=2;
     { const ocB=regBoost(ST,"overchargeTop40"), ocTop=ocB?raw>=dice-fl(dice*0.4)+1:top; if(auto("dmgRules")&&spell&&ocTop&&regRule(ST,"overcharged")){ dmg=Math.ceil(dmg*1.5); extra.push("Overcharged ×1.5 (top "+(ocB?40:20)+"%)"); } }
@@ -178,7 +180,7 @@ function doCombatRoll(){ HID_E=null; SENT_LAST=[];
   if(type==="BAR"||type==="SHD") dmgTxt+=fxOnAttack();
   if(type==="RES") dmgTxt+=hibernateCheck(total);
   if(spell||ts){ const cf=ts?castFx(ts,spCost):""; if(cf) dmgTxt+=cf; }
-  const rTitle=(spell?"Combat Spell "+spell.tier:ts?"Spell: "+ts.name:sr?(sr.label||sr.name)+(sr.rolls?" ("+RNAME[key]+")":""):swift?"Attack (Swift Form)":RNAME[type]||type)+(R.part&&key?" with "+R.part:"")+(R.zone2?" ("+ZONENAME[R.zone2]+")":"");
+  const rTitle=(spell?(sf?sf.name+" · ":"")+"Combat Spell "+spell.tier:ts?"Spell: "+ts.name:sr?(sr.label||sr.name)+(sr.rolls?" ("+RNAME[key]+")":""):swift?"Attack (Swift Form)":RNAME[type]||type)+(R.part&&key?" with "+R.part:"")+(R.zone2?" ("+ZONENAME[R.zone2]+")":"");
   if(sr&&sr.trap){ placeTrap(sr.name,{tier:ts?tsTier(ts):"",dmg:ts?PK_BASE(tsTier(ts))+(C.stats.SD|0):0,total,allParts:sr.name==="Rune Trap"&&regBoost(ST,"runeAllParts")?1:0}); dmgTxt+=" · "+sr.name+(sr.name==="Rune Trap"&&regBoost(ST,"runeAllParts")?" (all body parts)":"")+" set on your position"; }
   if(type==="ATT"&&R.weapon){ const wo=ST.items.find(o=>o.id===R.weapon); const t2=wo&&tierOf(BYKEY[wo.key],wo,2); if(t2&&/^Ranged/.test(t2[0])&&trkGet(ST,"ammo")){ trkAdd(ST,"ammo",-1); dmgTxt+=" · −1 Ammo ("+trkGet(ST,"ammo")+" left)"; } }
   if(spell||ts) talismanUse(spell?spell.tier:tsTier(ts));
@@ -190,7 +192,7 @@ function doCombatRoll(){ HID_E=null; SENT_LAST=[];
   // Quick Strike / Lock On: Unavoidable, past Mana Barrier and Shields, and the reactions they name (only this roll)
   const pierce=[sr&&sr.unavoid?sr.name:"",(spell||ts)&&lockOnNow(ST,spell?(R.spType||"Single"):tsType(ts))?"Lock On":""].filter(Boolean);
   const bypass=pierce.length?["Block"].concat(sr&&sr.bypass||[]):[];
-  const vsT=R.vs&&tabOf(R.vs); const sent=key&&type!=="BAR"&&!(sr&&sr.trap)&&!gateTxt?sendIncoming({key,spell,label:rTitle,total,top,bot,dmg:outDmg,foc,ts:ts&&!(sr&&(sr.dmg||sr.land||sr.def))?ts.name:null,counter:counter&&R.counter.kind!=="parry",parry:counter&&R.counter.kind==="parry",sr,imb,pct:raw/dice,anima:!!ST.cur.anima,dense:spell&&/Dense/.test(R.spMode||""),unavoid:!!ST.cur.unavoidNext||pierce.length>0,pierce,bypass}):""; if(sent){ dmgTxt+=sent; delete ST.cur.unavoidNext; } if(counter) R.counter=null;
+  const vsT=R.vs&&tabOf(R.vs); const sent=key&&type!=="BAR"&&!(sr&&sr.trap)&&!gateTxt?sendIncoming({key,spell,label:rTitle,total,top,bot,dmg:outDmg,foc,ts:ts&&!(sr&&(sr.dmg||sr.land||sr.def))?ts.name:null,counter:counter&&R.counter.kind!=="parry",parry:counter&&R.counter.kind==="parry",sr,imb,spellForm:sf,pct:raw/dice,anima:!!ST.cur.anima,dense:spell&&/Dense/.test(R.spMode||""),unavoid:!!ST.cur.unavoidNext||pierce.length>0,pierce,bypass}):""; if(sent){ dmgTxt+=sent; delete ST.cur.unavoidNext; } if(counter) R.counter=null;
   HID_E=null; if(sr&&sr.after&&!gateTxt) sr.after();
   if(sent&&(spell||ts)){ ENC.lastSpell={by:TAB_ID(ST),type:spell?"SPELL":key,label:rTitle,total,dmg:outDmg,textSpell:ts&&!spell?ts.name:null,part:R.vsPart,turn:ST.cur.turn}; (ENC.spellHist=ENC.spellHist||[]).push(ENC.lastSpell); if(ENC.spellHist.length>20) ENC.spellHist.shift(); }
   { const at=actionTriggers(sr?sr.name:ts?ts.name:null); if(at) dmgTxt+=" · "+at; }

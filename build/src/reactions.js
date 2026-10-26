@@ -12,6 +12,9 @@ function traitSpell(o){ const e=o&&BYKEY[o.key]; if(!e||e.b!=="Magic"||!/\bSpell
   const rk=Object.keys(TS_ROLL).find(k=>m.includes(k)); const key=rk?TS_ROLL[rk]:null;
   const tm=m.match(/Tier: ([^|]+)/); let tiers=tm?(/Any/.test(tm[1])?PK_NAMES:PK_NAMES.filter(n=>tm[1].includes(n))):PK_NAMES; if(!tiers.length) tiers=PK_NAMES;
   const types=["Single","AOE","Omni"].filter(t=>m.includes(t==="Single"?"Single-Target":t)); return {o,e,name:e.n,key,tiers,types:types.length?types:["Single"]}; }
+// Combat Spell forms (record slot spellForm): a Magic Trait that is cast as a Polemokinesis Combat Spell with its own dice / damage rules
+function spellForms(st){ return REG_N?regOwned(st).filter(x=>x[2].spellForm).map(x=>x[2].name):[]; }
+function spellFormOn(st){ const n=st.roll.spForm; if(!n||!spellForms(st).includes(n)) return null; return Object.assign({name:n},REGS[n].spellForm); }
 function ownedTraitSpells(st){ return st.traits.filter(o=>o.on!==false).map(traitSpell).filter(Boolean); }
 const curTraitSpell=()=>{ const t=ST.roll.type; if(!t.startsWith("TSPELL:")) return null; return traitSpell(ST.traits.find(o=>o.id===t.slice(7))); };
 function tsTier(ts){ const R=ST.roll; return ts.tiers.includes(R.spTier)?R.spTier:ts.tiers[0]; }

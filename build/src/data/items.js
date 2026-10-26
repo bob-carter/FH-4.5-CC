@@ -4,7 +4,7 @@ BOOK("Item","Items");
 const WT=[["Feathery",0],["Light",1],["Medium",2],["Heavy",4],["Cumbersome",8],["Leaden",16]];
 G("Warfare","Weapons",0);
 X("Weapon User",{},{d:"Custom weapon. Choose handedness & weight (sets OD and EPD) and Era.",cat:"Warfare",
-  t:[].concat(...WT.map(([n,w],i)=>[["One-Handed · "+n+" (W"+w+", OD "+(4<<i)+", +"+(4<<i)+" EPD)",{EPD:4<<i},{},[],[],{w:w,od:4<<i}],["Two-Handed · "+n+" (W"+w+", OD "+(4<<i)+", +"+(8<<i)+" EPD)",{EPD:8<<i},{},[],[],{w:w,od:4<<i}]])),
+  t:[].concat(...WT.map(([n,w],i)=>[["One-Handed · "+n+" (W"+w+", OD "+(4<<i)+", +"+(4<<i)+" EPD)",{EPD:4<<i},{},[],[],{w:w,od:4<<i}],["Two-Handed · "+n+" (W"+w+", OD "+(4<<i)+", +"+(8<<i)+" EPD)",{EPD:8<<i},{},[],[],{w:w,od:4<<i,hands:2}]])),
   t2:[["Melee · Antiquated (+2 SP per damaging hit)",{}],["Melee · Modern (ignore 5 DN)",{}],["Melee · Energy (+5 Attack)",{ATT:5}],["Ranged · Antiquated (+2 SP per damaging hit)",{}],["Ranged · Modern (ignore 5 DN)",{}],["Ranged · Energy (+5 Attack)",{ATT:5}]]});
 G("Warfare","Shields",0);
 X("Shield Bearer",{},{d:"Custom shield. Shield Roll is d100. Damage Negation dice = Weight × 12.",cat:"Warfare",t:WT.map(([n,w],i)=>[n+" (W"+w+", OD "+(16<<i)+", DN d"+(w*12)+")",{},{},[],[],{w:w,od:16<<i,dn:w*12}])});

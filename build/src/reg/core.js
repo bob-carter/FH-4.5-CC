@@ -151,6 +151,7 @@
 //                  trackerUI    trackersHTML        —                        HTML (buttons on the Trackers card)
 //                  rxButtons    rxButtons           p                        HTML (buttons beside Accept)
 //   UI             rollUI       moreRollUI          roll type, trait Spell, roll   HTML
+//                  spellForm    doCombatRoll (a Combat Spell cast in this form: roll.spForm = the record's name)   {dice, noMods, noImbue, dmgX(), info()}
 //                  entryUI      entryControls (own Characteristic / Trait row)  list, row index   HTML under the row's tier selects
 //                  rowUI        bcRowHTML (own row) row index                HTML under the row's buttons
 //                  manualUI     bcRowHTML (own row) row index                HTML before a Blessing's trigger button
@@ -199,7 +200,7 @@ const REG_HOOKS=["mods","dice","caps","tierGate","tempMods","itemWeightX","noSac
   "resizeKeep","moveStop","companions","trapImmune","corrWatch","groupMods","actGate","targets","grantOut","grantIn","imbueMax","imbueCap","imbueCombo","physStatus","imbueCost","castCost","castBlock","castPaid",
   "coverMana","voiced","chargeCushion","chargeAttract","shadowFree","feedMilk","copyKeep","carryAP","techPart","trackerUI","rxButtons","moveCost",
   "extraWeight","barrierDice","senDice","animaPay","chargeSpell","clothRepaired","offensiveRoll","lactManaFree","defeatGuard","blessingDrop","rangeOK","rangeMod","elemTaken","epGain","barrierResult","defendResult"];
-const REG_SLOTS=new Set(REG_HOOKS.concat(["name","book","order","orders","note","commit","immune","aura","always","onSpecial","onSpecialUsed","onSpell","onSpellCast","onAbility","boostScale","rules","boostRules","boosts","boostKey","boostTier","prompts","trackers","actions","manualUI","rowStatus","entryUI",
+const REG_SLOTS=new Set(REG_HOOKS.concat(["name","book","order","orders","note","spellForm","commit","immune","aura","always","onSpecial","onSpecialUsed","onSpell","onSpellCast","onAbility","boostScale","rules","boostRules","boosts","boostKey","boostTier","prompts","trackers","actions","manualUI","rowStatus","entryUI",
   "ability","special","spell","spellFx","spellLand","spellMulti","reaction","curse","manual","apOnly","advanced","imbue","blessing","boosts",
   "item","proficiency","use","equip","unequip","dropped","itemUI","applied","worn","peUI","peActions","stack","peStr","itemOpts","equipBlock","wornImmune","itemHit","destroyed"]));   // the last line: Item slots (reg/item.js)
 const REG_BOOKS=["Body","Soul","Physical","Magic","BCTrait","Blessing","Curse","Item"];

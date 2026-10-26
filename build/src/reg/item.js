@@ -14,27 +14,30 @@ REG("Roller Skates",{
   equipBlock(st){ return itemsNamed(st,"Footwear").length||itemsNamed(st,"Jet Boots").length?"Roller Skates can't be worn with Footwear or Jet Boots":""; },
   struck(T,o,A,p,dealt){ if(p.type!=="ATT"||!p.evaBot||immuneTo(T,"Knock Down")||T.status.some(s=>s.name==="Knock Down")) return; T.status.push({name:"Knock Down",turns:(STATUS["Knock Down"]||{}).turns??null}); statusHook(T,"Knock Down"); return "Roller Skates: a bottom-20% Evasion and hit: Knock Down"; }
 });
+// a Shield takes a hit (a won Shield Roll, or Block redirecting to it): its Damage Negation dice (Weight × 12; Fulgur bypasses it) come off,
+// the rest wears its OD down (Attacks and Spells only), its limb takes a quarter, and past its OD it breaks but still protects
+function shieldTake(o,p){ const ip=itemProps(BYKEY[o.key],o), pf=ipState(ST); let dnD=ip.dn|0; if(pf.pro.has("Shield Bearer")) dnD*=2; if(pf.bad.has("Shield Bearer")) dnD=fl(dnD/2);
+  // Shield Mastery: an attacker's roll in the bottom 20% does no damage to the Shield
+  if(hasName(ST,"Shield Mastery")&&(p.bot||pctOf(p)<=0.2)) return "blocked with "+itemName(o)+" (Shield Mastery: their bottom-20% roll does no damage)";
+  const fulgur=(p.imbue||[]).some(n=>/^Fulgur/.test(n)); const dn=dnD&&!fulgur?rnd(dnD):0, d=Math.max(0,(p.dmg|0)-dn), out=[];
+  if(dn) out.push("Damage Negation d"+dnD+" = "+dn); if(fulgur&&dnD) out.push("Fulgur bypasses its Damage Negation");
+  if(d>0&&(p.type==="ATT"||p.type==="SPELL")){ const mx=ip.od||0, cur=o.od??mx; o.od=Math.max(0,cur-d); out.push("Shield OD "+cur+" → "+o.od); if(mx&&o.od<=0){ ST.items.splice(ST.items.indexOf(o),1); out.push("the Shield breaks (it still protects this time)"); } }
+  // the limb takes a quarter (Fulgur: the full damage); on an Arm, Lower Arm Armor absorbs it instead (and the Shield stays held)
+  const c=computeFor(ST); if(!o.slot) heldAssign(ST,o,c); const limb=slotParts(o.slot).find(x=>c.parts.some(q=>q.n===x))||(c.parts.find(x=>/Arm/.test(x.n))||{}).n, q=fulgur?d:fl(d/4);
+  const lap=limb&&/Arm/.test(limb)?(/Left/.test(limb)?"L":"R")+" Lower Arm":"", arm=lap&&!ST.simpleCloth?(ST.clothes||[]).find(x=>x.eq!==false&&x.layer==="Armor"&&x.parts[lap]&&effCd(x,lap)>0):null;
+  if(arm&&q>0){ const was=effCd(arm,lap); arm.parts[lap].cd=Math.max(0,was-q); out.push(arm.name+" ("+lap+") absorbs "+q+(fulgur?"":" (¼)")+": CD "+was+" → "+arm.parts[lap].cd); }
+  else if(limb&&q>0){ ST.hp[limb]=Math.max(0,c.hpOf(limb)-q); out.push(limb+" −"+q+(fulgur?" (Fulgur: full damage)":" (¼)")); if(c.hpOf(limb)-q<=0&&ST.items.includes(o)){ o.dropped=true; o.eq=false; itemEvent(ST,o,"dropped"); out.push("the Shield is dropped"); } }
+  return "blocked with "+itemName(o)+(out.length?": "+out.join(", "):""); }
+// the Shield that meets a roll: the one held on the body part it aims at, else the first
+const shieldFor=p=>{ const L=ST.items.filter(x=>itemActive(x)&&itemIs(x,"shield")); return L.find(x=>slotParts(x.slot).includes(p&&p.part))||L[0]; };
 REG("Shield Bearer",{
   order:5,
-  // equipped, it adds the Shield roll (d100) to the roll types
-  item: {shield:1},
+  // equipped, it adds the Shield roll (d100) to the roll types; Block can send a hit to it (blockTake)
+  item: {shield:1,blockTake:(o,p)=>shieldTake(o,p)},
   proficiency: ["Shield Damage Negation is doubled.","Shield Damage Negation is halved (rounded down)."],
-  // against any Offensive Roll (not Rune Trap / Devious Trap): a Shield Roll (d100). Won, the Shield takes the hit: its
-  // Damage Negation dice (Weight × 12; Fulgur bypasses it) come off, the rest wears its OD down (Attacks and Spells only),
-  // its limb takes a quarter, and past its OD it breaks but still protects
+  // against any Offensive Roll (not Rune Trap / Devious Trap): a Shield Roll (d100). Won, the Shield takes the hit (shieldTake)
   reaction: {has:()=>ST.items.some(o=>o.eq&&!o.dropped&&itemIs(o,"shield")),when:p=>(OFFR.includes(p.type)||p.type==="SPELL")&&!["Rune Trap","Devious Trap"].includes(p.sr)&&!(p.pierce&&p.pierce.length),roll:"SHD",label:"Shield (d100)",
-    win:p=>{ const o=ST.items.find(x=>x.eq&&!x.dropped&&itemIs(x,"shield")); if(!o) return ""; const ip=itemProps(BYKEY[o.key],o), pf=ipState(ST); let dnD=ip.dn|0; if(pf.pro.has("Shield Bearer")) dnD*=2; if(pf.bad.has("Shield Bearer")) dnD=fl(dnD/2);
-      // Shield Mastery: an attacker's roll in the bottom 20% does no damage to the Shield
-      if(hasName(ST,"Shield Mastery")&&(p.bot||pctOf(p)<=0.2)) return "blocked with the Shield (Shield Mastery: their bottom-20% roll does no damage)";
-      const fulgur=(p.imbue||[]).some(n=>/^Fulgur/.test(n)); const dn=dnD&&!fulgur?rnd(dnD):0, d=Math.max(0,(p.dmg|0)-dn), out=[];
-      if(dn) out.push("Damage Negation d"+dnD+" = "+dn); if(fulgur&&dnD) out.push("Fulgur bypasses its Damage Negation");
-      if(d>0&&(p.type==="ATT"||p.type==="SPELL")){ const mx=ip.od||0, cur=o.od??mx; o.od=Math.max(0,cur-d); out.push("Shield OD "+cur+" → "+o.od); if(mx&&o.od<=0){ ST.items.splice(ST.items.indexOf(o),1); out.push("the Shield breaks (it still protects this time)"); } }
-      // the limb takes a quarter (Fulgur: the full damage); on an Arm, Lower Arm Armor absorbs it instead (and the Shield stays held)
-      const c=computeFor(ST), limb=o.slot&&c.parts.some(x=>x.n===o.slot)?o.slot:(c.parts.find(x=>/Arm/.test(x.n))||{}).n, q=fulgur?d:fl(d/4);
-      const lap=limb&&/Arm/.test(limb)?(/Left/.test(limb)?"L":"R")+" Lower Arm":"", arm=lap&&!ST.simpleCloth?(ST.clothes||[]).find(x=>x.eq!==false&&x.layer==="Armor"&&x.parts[lap]&&effCd(x,lap)>0):null;
-      if(arm&&q>0){ const was=effCd(arm,lap); arm.parts[lap].cd=Math.max(0,was-q); out.push(arm.name+" ("+lap+") absorbs "+q+(fulgur?"":" (¼)")+": CD "+was+" → "+arm.parts[lap].cd); }
-      else if(limb&&q>0){ ST.hp[limb]=Math.max(0,c.hpOf(limb)-q); out.push(limb+" −"+q+(fulgur?" (Fulgur: full damage)":" (¼)")); if(c.hpOf(limb)-q<=0&&ST.items.includes(o)){ o.dropped=true; o.eq=false; itemEvent(ST,o,"dropped"); out.push("the Shield is dropped"); } }
-      return "blocked with the Shield"+(out.length?": "+out.join(", "):""); }}
+    win:p=>{ const o=shieldFor(p); return o?shieldTake(o,p):""; }}
 });
 REG("Something of Note",{
   // its owner picks how it is equipped (Held / Wearable / Insertable, sonControls); a worn one shows up as a linked

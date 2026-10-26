@@ -715,6 +715,11 @@ REG("Multi-Legged",{
   physStatus(st,o,L,key){ if(key==="ATT"&&/Leg/.test(usingPart(st))&&hasName(st,"Armless")) return L.concat([{n:"Knock Down",src:"Multi-Legged"}]); },
   rules: {multiLegged:1}
 });
+REG("Nymphomaniac",{
+  order:90,
+  // Lewd and Violate take the Attack dice as they end up after every other dice change (Super Mode, No Need for Spells, Berserk, effects)
+  dice(st,o,D){ if(!D.ATT) return; D.LEW=D.ATT; D.VIO=D.ATT; D.why.nympho="Nymphomaniac: Lewd / Violate use the Attack dice (d"+D.ATT+")"; }
+});
 REG("Off With Their Head",{
   order:5,
   // Sensitivity dice never above d50
@@ -1066,7 +1071,7 @@ REG("Twitchy",{
 });
 // Twitchy Antennae: 1 AP (this turn's, or next turn's) to perfectly evade a Spell while Evasion works
 REG("Twitchy Antennae",{
-  reaction: {has:()=>!C.dice.disabled.has("EVA"),when:p=>p.type==="SPELL",label:"Twitchy Antennae (1 AP)",run:()=>({negate:1,txt:"sensed and evaded ("+spendDTF()+")"})}
+  reaction: {has:()=>hasName(ST,"Twitchy Antennae")&&!C.dice.disabled.has("EVA"),when:p=>p.type==="SPELL",label:"Twitchy Antennae (1 AP)",run:()=>({negate:1,txt:"sensed and evaded ("+spendDTF()+")"})}
 });
 REG("Unbirth Reincarnation",{
   special: {roll:"VIO",ok:()=>{ const t=ST.roll.vs&&tabOf(ST.roll.vs); return t&&!computeFor(t).dice.disabled.has("EVA")?"Their Evasion must be Disabled":""; },label:"Unbirth (Pussy)",replace:1,land:p=>devour(p,"Unbirth")}
