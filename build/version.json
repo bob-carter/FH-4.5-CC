@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.5.4",
+  "version": "0.5.5.0",
   "changelog": [
+    {
+      "v": "0.5.5.0",
+      "date": "2026-10-26",
+      "notes": [
+        "Bugfixes: Twitchy Antennae reaction needs the Characteristic; plain Grapple Rolls can't aim at the Main Body (Waist Grab can); Phantom Armor on any of the 15 clothing parts, picked by checkbox; Nymphomaniac copies the final Attack dice to Lewd / Violate",
+        "Sonic Boom is cast as a form of the Polemokinesis Combat Spell (Cast as): Spell damage, Mana and modes, d200 up to 200, no dice modifiers or imbues, defended as a Spell",
+        "Held items sit on a limb (one per limb, Two-Handed on both Arms, swap on the card); binding or hitting the limb drops the item (a Shield only when bound or at 0 HP); Shield and Block use the item's own limb; Block can send an Attack or Combat Spell to a Shield (no Shield Roll) or any equipped item"
+      ]
+    },
     {
       "v": "0.5.4",
       "date": "2026-10-25",

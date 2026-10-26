@@ -901,7 +901,7 @@ REG("Sensational Dancer",{
 REG("Serpentine Creature",{
   order:20,
   boostRules: {motoTierDown:1},
-  special: {roll:"GRA",label:"Coil (Snake Body)",ok:()=>C.parts.some(p=>p.n==="Snake Body")&&!ST.bound["Snake Body"]?"":"The Snake Body must be free",
+  special: {roll:"GRA",part:"Main Body",label:"Coil (Snake Body)",ok:()=>C.parts.some(p=>p.n==="Snake Body")&&!ST.bound["Snake Body"]?"":"The Snake Body must be free",
     land:p=>{ const by=p.fromId, c=ST.cur.coil, str=p.total|0, bind=re=>computeFor(ST).parts.map(x=>x.n).filter(n=>re.test(n)&&!ST.bound[n]).map(n=>{ ST.bound[n]=true; (ST.boundStr=ST.boundStr||{})[n]=str; (ST.boundBy=ST.boundBy||{})[n]={by,name:p.from}; return n; });
       if(c&&c.by===by&&c.turn!==ST.cur.turn){ const L=bind(/Arm|Leg|Snake|Tail|Wing|Tentacle|Head/); ST.cur.simEsc={by,need:4,label:"Coil"}; delete ST.cur.coil; return "Coiled completely: "+(L.join(", ")||"nothing more")+" Bound (four Escapes in one turn against "+str+")"; }
       const L=bind(/Leg|Snake/); ST.cur.coil={by,turn:ST.cur.turn}; return "Coil begins: "+(L.join(", ")||"nothing")+" Bound (next turn: the rest)"; }},

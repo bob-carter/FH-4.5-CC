@@ -48,6 +48,8 @@ function rollBreakdown(list){ return list.filter(c=>c.v!==0||c.op!=="+").map(c=>
 let LAST_BAR_COST=0;   // the Mana the last Barrier Roll cost (Barrier Refund)
 function chargeAdd(t,v,src){ const L=t.cur.charged=t.cur.charged||[]; if(L.length>=3){ note(tabName(t)+" already holds 3 Charges."); return ""; } L.push({v,src}); return "+"+v+" damage held for "+tabName(t)+"'s next Attack ("+L.length+" of 3)"; }
 function doCombatRoll(){ HID_E=null; SENT_LAST=[];
+  // a Combat Spell form picked as its own Spell (an older roll setting): cast as the Combat Spell of its tier in that form
+  { const t0=curTraitSpell(); if(t0&&spellForms(ST).includes(t0.name)){ const sp=C.spell.find(s=>s.tier===tsTier(t0))||C.spell[0]; if(!sp){ log("✕ "+t0.name,"Cast as a Polemokinesis Combat Spell: no Combat Spell Tier unlocked"); commit(); return; } ST.roll.type="SPELL:"+sp.tier; ST.roll.spForm=t0.name; } }
   const R=ST.roll, d=C.dice; let type=R.type, key=null, spell=null;
   if(ROLLS.includes(type)) key=type; else if(type.startsWith("SPELL:")){ key="ATT"; spell=C.spell.find(s=>s.tier===type.slice(6)); }
   const ts=curTraitSpell(); if(type.startsWith("TSPELL:")&&!ts){ log("✕ Spell not found","Pick the Spell again"); commit(); return; } if(ts) key=ts.key; if(ts&&!key&&SR[ts.name]&&SR[ts.name].spell&&SR[ts.name].roll) key=SR[ts.name].roll;
