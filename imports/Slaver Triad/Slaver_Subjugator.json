@@ -1,0 +1,530 @@
+{
+ "cc": "Fallen Heroine 4.5 CC v0.5.4",
+ "v": 2,
+ "uid": "uo8pv4s",
+ "incoming": [],
+ "id": {
+  "name": "Slaver Subjugator",
+  "player": "",
+  "type": "Enemy",
+  "genitals": "Cock",
+  "heroineDice": false,
+  "notes": "Imported from Slaver Triad Character Sheets 4.0 (Import Summary).\nNot converted:\n- Sweet Suffocation (female only): left off (female version only; needs Mana Jugs)",
+  "kinks": "",
+  "other": ""
+ },
+ "lvl": {
+  "level": 1,
+  "ep": 0,
+  "surcharge": 0,
+  "ups": {},
+  "sac": {}
+ },
+ "enemy": {
+  "cat": "Devil",
+  "hp": 180,
+  "infMana": false,
+  "horde": false,
+  "members": 18
+ },
+ "base": {
+  "HP": 200,
+  "MM": 1000,
+  "MR": 20,
+  "SP": 20,
+  "AP": 2,
+  "TP": 2,
+  "BPD": 2,
+  "EPD": 0,
+  "SD": 0
+ },
+ "hpMax": {
+  "Main Body": 80,
+  "Head": 20,
+  "Left Arm": 20,
+  "Right Arm": 20,
+  "Left Leg": 20,
+  "Right Leg": 20
+ },
+ "hp": {},
+ "bound": {},
+ "cur": {
+  "mm": 0,
+  "sp": 40,
+  "ap": 3,
+  "pp": 0,
+  "corrAdj": 0,
+  "corrSpent": 0,
+  "hair": 0,
+  "acc": 0,
+  "turn": 1,
+  "sensThisTurn": 0,
+  "cdLostBattle": 0,
+  "inBattle": false,
+  "henshinUsed": false
+ },
+ "pen": {
+  "Oral": 0,
+  "Ass": 0,
+  "Pussy": 0,
+  "Cock": 0,
+  "Nipples": 0
+ },
+ "status": [],
+ "temps": [],
+ "manual": {},
+ "chars": [
+  {
+   "id": "fh60ajc",
+   "key": "Body|Athletic",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "hrl1kcz",
+   "key": "Body|Hidden Strength",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "d8mqn7c",
+   "key": "Body|Powerhouse",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "w2jnpbx",
+   "key": "Body|Intimidation",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "vgyrgba",
+   "key": "Body|Lanky",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "ncjniye",
+   "key": "Body|Sympathetic",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "6d8vrg3",
+   "key": "Body|Don’t Think, Feel",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "vqsy76w",
+   "key": "Body|Gruff",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "pn770g3",
+   "key": "Body|Vocalist",
+   "tier": 2,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "snk5fdm",
+   "key": "Body|Assuming Control",
+   "tier": 2,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "td8twdz",
+   "key": "Body|Ventriloquist",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "ub986xa",
+   "key": "Body|Commanding",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "6pm4vck",
+   "key": "Body|Nymphomaniac",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "tgu7hft",
+   "key": "Body|Rough Master",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "di2fm89",
+   "key": "Body|Head Skills",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "vx6caj1",
+   "key": "Body|Lip Lock",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "c6frfbj",
+   "key": "Body|Kiss Addiction",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "v9dcj75",
+   "key": "Body|Mindless Fulfillment: Forceful Entry",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "1vxtikk",
+   "key": "Body|Primal Desire: Rock Hard",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "a64eimk",
+   "key": "Body|Sadist",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "2l8jdfp",
+   "key": "Body|White Projectile",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "rnqegyr",
+   "key": "Body|Quick Shot",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "iy6onq6",
+   "key": "Body|Aphrodisiac Cum",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "x7b2yd6",
+   "key": "Soul|Mundane",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "cgdz8gn",
+   "key": "Soul|Dedicated Warrior",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  }
+ ],
+ "traits": [
+  {
+   "id": "643fjkj",
+   "key": "Physical|Dress Malfunction",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "xs1z4g6",
+   "key": "Physical|Professional Dom",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "tzl95sm",
+   "key": "Physical|Aphrodisiac Fluid",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "1x5tp1u",
+   "key": "Physical|Molester",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "jincsrl",
+   "key": "Physical|Massage Therapist",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "khdv9jz",
+   "key": "Physical|Beastly Desire",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "s4hbbwt",
+   "key": "Physical|No Need for Spells",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  }
+ ],
+ "items": [
+  {
+   "id": "h8u3s6j",
+   "key": "Item|Weapon User",
+   "tier": 4,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true,
+   "label": "Dildo Bat",
+   "pstat": "Concussed",
+   "eq": true,
+   "qty": 1,
+   "mods": []
+  },
+  {
+   "id": "xm24xrp",
+   "key": "Item|Tape",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true,
+   "eq": true,
+   "qty": 1,
+   "mods": []
+  },
+  {
+   "id": "q65e0vj",
+   "key": "Item|Anal Beads",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true,
+   "eq": true,
+   "qty": 1,
+   "mods": []
+  },
+  {
+   "id": "3epvwmw",
+   "key": "Item|Leather Bullwhip",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true,
+   "eq": true,
+   "qty": 1,
+   "mods": []
+  }
+ ],
+ "clothes": [],
+ "bc": [],
+ "favored": "",
+ "penMax": 6,
+ "penBy": {},
+ "boundBy": {},
+ "simpleCloth": false,
+ "simple": {},
+ "boundStr": {},
+ "peApplied": [],
+ "ejac": {
+  "delays": 0,
+  "consec": 0,
+  "refractory": 0,
+  "bonus": 0
+ },
+ "preg": {
+  "stage": 0,
+  "mode": "Fast",
+  "turn": 0
+ },
+ "orgasms": 0,
+ "log": [],
+ "prompts": [],
+ "roll": {
+  "type": "ATT",
+  "vs": "",
+  "vsPart": "",
+  "vsZone": "P",
+  "vsGroup": "",
+  "whirl": false,
+  "vsAim": "body",
+  "vsCloth": "",
+  "vsClothPart": "",
+  "vsWhole": false,
+  "override": false,
+  "ovr": 100,
+  "corr": 0,
+  "sit": 0,
+  "target": "",
+  "part": "Right Arm",
+  "weapon": "",
+  "zone": "P",
+  "src": "Violate",
+  "cloth": "auto",
+  "ppMult": 1,
+  "sovr": false,
+  "sovrD": 100,
+  "sit2": 0,
+  "autoPP": true,
+  "autoMM": true,
+  "autoDmg": true,
+  "autoTemp": true,
+  "lastC": null,
+  "lastS": null
+ },
+ "ui": {
+  "open": {
+   "s0": true,
+   "s1": true,
+   "s2": true,
+   "s3": true,
+   "s4": false,
+   "s5": true,
+   "s5a": true,
+   "s6": false,
+   "s7": false,
+   "s8": false,
+   "s9": false
+  },
+  "traitTab": "Physical",
+  "charBook": "Body",
+  "theme": "auto"
+ }
+}

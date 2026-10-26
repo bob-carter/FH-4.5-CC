@@ -1,0 +1,215 @@
+{
+ "cc": "Fallen Heroine 4.5 CC v0.5.4",
+ "v": 2,
+ "uid": "vw53efr",
+ "incoming": [],
+ "id": {
+  "name": "Writhing Duskwolf",
+  "player": "",
+  "type": "Enemy",
+  "genitals": "Cock",
+  "heroineDice": false,
+  "notes": "Will retreat at 50+ upon 2 limb loss or main body <50%hp. Targets closest heroine.\n\nThe most common form of Yeguai, the Duskwolf is an opportunistic pack predator that relies on dexterity and sheer numbers to overwhelm its prey.  Individually a nonfactor, groups of these corrupted canines are capable of taking down adventurers and heroines far stronger than themselves.\n\nA symbiotic relationship between a Duskwolf and the common Futa Worm, the Writhing Duskwolf has three prehensile tentacles tails in place of its normal one. The tentacles wriggle and twist in combat and can act to spoil incoming attacks by binding the offending limb.\n\nPassive effects: Follow-up Violate, can attack while moving, +5 to repeated attacks at the same target, Immune to stealth effects\n\nImported from Yeguai - Fallen Heroine.xlsx.\nSkipped (no match in the creator): Knotty Cock; Strange Ears; Multi-Armed Terror; Chase",
+  "kinks": "",
+  "other": ""
+ },
+ "lvl": {
+  "level": 1,
+  "ep": 0,
+  "surcharge": 0,
+  "ups": {},
+  "sac": {}
+ },
+ "enemy": {
+  "cat": "Monstrous",
+  "hp": 30,
+  "infMana": false,
+  "horde": false,
+  "members": 18
+ },
+ "base": {
+  "HP": 200,
+  "MM": 1000,
+  "MR": 20,
+  "SP": 20,
+  "AP": 2,
+  "TP": 2,
+  "BPD": 2,
+  "EPD": 0,
+  "SD": 0
+ },
+ "hpMax": {
+  "Main Body": 15,
+  "Head": 3,
+  "Left Arm": 3,
+  "Right Arm": 3,
+  "Left Leg": 3,
+  "Right Leg": 3
+ },
+ "hp": {},
+ "bound": {},
+ "cur": {
+  "mm": 1500,
+  "sp": 30,
+  "ap": 2,
+  "pp": 0,
+  "corrAdj": 0,
+  "corrSpent": 0,
+  "hair": 0,
+  "acc": 0,
+  "turn": 1,
+  "sensThisTurn": 0,
+  "cdLostBattle": 0,
+  "inBattle": false,
+  "henshinUsed": false
+ },
+ "pen": {
+  "Oral": 0,
+  "Ass": 0,
+  "Pussy": 0,
+  "Cock": 0,
+  "Nipples": 0
+ },
+ "status": [],
+ "temps": [],
+ "manual": {},
+ "chars": [
+  {
+   "id": "4edt2sy",
+   "key": "Body|Multi-Tentacled",
+   "tier": 0,
+   "tier2": 0,
+   "v": 3,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "wb3wkh5",
+   "key": "Body|Aphrodisiac Cum",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  }
+ ],
+ "traits": [
+  {
+   "id": "dnsipzz",
+   "key": "Physical|Beastly Desire",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "5fk2z9r",
+   "key": "Physical|Aphrodisiac Breath",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "i19r0wy",
+   "key": "Physical|Relentless",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "ojfljoo",
+   "key": "Physical|Counter Dodge",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  }
+ ],
+ "items": [],
+ "clothes": [],
+ "bc": [],
+ "favored": "",
+ "penMax": 6,
+ "penBy": {},
+ "boundBy": {},
+ "simpleCloth": false,
+ "simple": {},
+ "boundStr": {},
+ "peApplied": [],
+ "ejac": {
+  "delays": 0,
+  "consec": 0,
+  "refractory": 0,
+  "bonus": 0
+ },
+ "preg": {
+  "stage": 0,
+  "mode": "Fast",
+  "turn": 0
+ },
+ "orgasms": 0,
+ "log": [],
+ "prompts": [],
+ "roll": {
+  "type": "ATT",
+  "vs": "",
+  "vsPart": "",
+  "vsZone": "P",
+  "vsGroup": "",
+  "whirl": false,
+  "vsAim": "body",
+  "vsCloth": "",
+  "vsClothPart": "",
+  "vsWhole": false,
+  "override": false,
+  "ovr": 100,
+  "corr": 0,
+  "sit": 0,
+  "target": "",
+  "part": "Right Arm",
+  "weapon": "",
+  "zone": "P",
+  "src": "Violate",
+  "cloth": "auto",
+  "ppMult": 1,
+  "sovr": false,
+  "sovrD": 100,
+  "sit2": 0,
+  "autoPP": true,
+  "autoMM": true,
+  "autoDmg": true,
+  "autoTemp": true,
+  "lastC": null,
+  "lastS": null
+ },
+ "ui": {
+  "open": {
+   "s0": true,
+   "s1": true,
+   "s2": true,
+   "s3": true,
+   "s4": false,
+   "s5": true,
+   "s5a": true,
+   "s6": false,
+   "s7": false,
+   "s8": false,
+   "s9": false
+  },
+  "traitTab": "Physical",
+  "charBook": "Body",
+  "theme": "auto"
+ }
+}

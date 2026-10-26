@@ -1,0 +1,453 @@
+{
+ "cc": "Fallen Heroine 4.5 CC v0.5.4",
+ "v": 2,
+ "uid": "r05qftv",
+ "incoming": [],
+ "id": {
+  "name": "Slaver Bodyguard",
+  "player": "",
+  "type": "Enemy",
+  "genitals": "Cock",
+  "heroineDice": false,
+  "notes": "Imported from Slaver Triad Character Sheets 4.0 (Import Summary).\nNot converted:\n- Vibrators: pick 3 (not chosen in the spreadsheet)\n- Shield HP 200 in the 4.0 sheet; the 4.5 Shield Bearer weight sets its OD",
+  "kinks": "",
+  "other": ""
+ },
+ "lvl": {
+  "level": 1,
+  "ep": 0,
+  "surcharge": 0,
+  "ups": {},
+  "sac": {}
+ },
+ "enemy": {
+  "cat": "Monstrous",
+  "hp": 200,
+  "infMana": false,
+  "horde": false,
+  "members": 18
+ },
+ "base": {
+  "HP": 200,
+  "MM": 1000,
+  "MR": 20,
+  "SP": 20,
+  "AP": 2,
+  "TP": 2,
+  "BPD": 2,
+  "EPD": 0,
+  "SD": 0
+ },
+ "hpMax": {
+  "Main Body": 100,
+  "Head": 20,
+  "Left Arm": 20,
+  "Right Arm": 20,
+  "Left Leg": 20,
+  "Right Leg": 20
+ },
+ "hp": {},
+ "bound": {},
+ "cur": {
+  "mm": 0,
+  "sp": 30,
+  "ap": 2,
+  "pp": 0,
+  "corrAdj": 0,
+  "corrSpent": 0,
+  "hair": 0,
+  "acc": 0,
+  "turn": 1,
+  "sensThisTurn": 0,
+  "cdLostBattle": 0,
+  "inBattle": false,
+  "henshinUsed": false
+ },
+ "pen": {
+  "Oral": 0,
+  "Ass": 0,
+  "Pussy": 0,
+  "Cock": 0,
+  "Nipples": 0
+ },
+ "status": [],
+ "temps": [],
+ "manual": {},
+ "chars": [
+  {
+   "id": "be4ahsh",
+   "key": "Body|Swole",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "tceirjn",
+   "key": "Body|Hidden Strength",
+   "tier": 1,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "1e0jdcl",
+   "key": "Body|Powerhouse",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "uqwug0f",
+   "key": "Body|Extreme Endurance",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "bvuy78q",
+   "key": "Body|Statuesque",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "d5xnwjb",
+   "key": "Body|Unneeded Aggression",
+   "tier": 2,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "p51sn0y",
+   "key": "Body|Long Reach",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "yj39f9y",
+   "key": "Body|Husky",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "d6b87su",
+   "key": "Body|Come Get Some",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "tklardz",
+   "key": "Body|Commanding",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "gaxr32m",
+   "key": "Body|Rough Master",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "vrp7o5b",
+   "key": "Body|Indomitable",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "jbq4gln",
+   "key": "Body|Lip Lock",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "efeizkf",
+   "key": "Body|Kiss Addiction",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "2yryzyk",
+   "key": "Body|Mindless Fulfillment: Forceful Entry",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "7beu0ou",
+   "key": "Soul|Mundane",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "x2nz78a",
+   "key": "Soul|Dedicated Warrior",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  }
+ ],
+ "traits": [
+  {
+   "id": "0c3dooo",
+   "key": "Physical|No Need for Spells",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "ddfxsu2",
+   "key": "Physical|Charge!",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "7ydz3yc",
+   "key": "Physical|Protector",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "ypydfxr",
+   "key": "Physical|Block",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "f9jyuoa",
+   "key": "Physical|Lift",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "0uie0g8",
+   "key": "Physical|Breath Play",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  }
+ ],
+ "items": [
+  {
+   "id": "ipfaitr",
+   "key": "Item|Weapon User",
+   "tier": 10,
+   "tier2": 1,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true,
+   "label": "Riot Baton",
+   "pstat": "Broken",
+   "eq": true,
+   "qty": 1,
+   "mods": []
+  },
+  {
+   "id": "9jvzqyo",
+   "key": "Item|Shield Bearer",
+   "tier": 4,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true,
+   "eq": true,
+   "qty": 1,
+   "mods": []
+  },
+  {
+   "id": "bnhg8c5",
+   "key": "Item|Steel Chains",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true,
+   "eq": true,
+   "qty": 1,
+   "mods": []
+  },
+  {
+   "id": "d09vv26",
+   "key": "Item|Tape",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true,
+   "eq": true,
+   "qty": 1,
+   "mods": []
+  },
+  {
+   "id": "qrra0xi",
+   "key": "Item|Blindfold",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true,
+   "eq": true,
+   "qty": 1,
+   "mods": []
+  }
+ ],
+ "clothes": [],
+ "bc": [],
+ "favored": "",
+ "penMax": 6,
+ "penBy": {},
+ "boundBy": {},
+ "simpleCloth": false,
+ "simple": {},
+ "boundStr": {},
+ "peApplied": [],
+ "ejac": {
+  "delays": 0,
+  "consec": 0,
+  "refractory": 0,
+  "bonus": 0
+ },
+ "preg": {
+  "stage": 0,
+  "mode": "Fast",
+  "turn": 0
+ },
+ "orgasms": 0,
+ "log": [],
+ "prompts": [],
+ "roll": {
+  "type": "ATT",
+  "vs": "",
+  "vsPart": "",
+  "vsZone": "P",
+  "vsGroup": "",
+  "whirl": false,
+  "vsAim": "body",
+  "vsCloth": "",
+  "vsClothPart": "",
+  "vsWhole": false,
+  "override": false,
+  "ovr": 100,
+  "corr": 0,
+  "sit": 0,
+  "target": "",
+  "part": "Right Arm",
+  "weapon": "",
+  "zone": "P",
+  "src": "Violate",
+  "cloth": "auto",
+  "ppMult": 1,
+  "sovr": false,
+  "sovrD": 100,
+  "sit2": 0,
+  "autoPP": true,
+  "autoMM": true,
+  "autoDmg": true,
+  "autoTemp": true,
+  "lastC": null,
+  "lastS": null
+ },
+ "ui": {
+  "open": {
+   "s0": true,
+   "s1": true,
+   "s2": true,
+   "s3": true,
+   "s4": false,
+   "s5": true,
+   "s5a": true,
+   "s6": false,
+   "s7": false,
+   "s8": false,
+   "s9": false
+  },
+  "traitTab": "Physical",
+  "charBook": "Body",
+  "theme": "auto"
+ }
+}
