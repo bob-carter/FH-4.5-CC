@@ -62,6 +62,9 @@ function modCost(o){ return (o.mods||[]).reduce((a,m)=>{ const d=ITEMMODS.find(x
 // ---- one clothing piece per slot: two worn pieces of the same layer may not cover the same body part
 function clothConflict(c,list){ if(!c||c.eq===false) return null; const L=c.layer; const mine=Object.keys(c.parts||{});
   for(const d of list){ if(d===c||d.eq===false||d.layer!==L) continue; const both=mine.filter(p=>d.parts&&d.parts[p]); if(both.length) return {other:d,parts:both}; } return null; }
+function armorSplit(st){ if(!st||st.simpleCloth||!(st.clothes||[]).some(c=>c.layer==="Armor"&&Object.keys(c.parts||{}).length>1)) return; const out=[];
+  st.clothes.forEach(c=>{ const P=Object.keys(c.parts||{}); if(c.layer!=="Armor"||P.length<2){ out.push(c); return; } P.forEach((p,i)=>out.push(Object.assign(JSON.parse(JSON.stringify(c)),{id:i?uid():c.id,name:c.name+" ("+p+")",parts:{[p]:c.parts[p]}}))); });
+  st.clothes=out; }
 function clothSlotName(c,parts){ const secs=Object.keys(CLOTH_SECTIONS).filter(s=>CLOTH_SECTIONS[s].some(p=>parts.includes(p))); return secs.join(" / ")+" "+(c.layer==="Armor"?"Armor":c.layer)+" ("+parts.join(", ")+")"; }
 
 // ---- Something of Note: Held / Wearable / Insertable (o.mode). Worn as Underclothes / Outerwear / Overwear it sits in the

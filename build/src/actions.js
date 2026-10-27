@@ -1,6 +1,6 @@
 // ======================= ACTIONS =======================
 const rnd=n=>1+Math.floor((window.__testRand?window.__testRand():Math.random())*Math.max(1,n));
-function commit(){ advHooks(); sonSync(ST); TABS.forEach(heldSweep); TABS.forEach(bcWatch); TABS.forEach(virginWatch); persist(); render(); }
+function commit(){ advHooks(); sonSync(ST); TABS.forEach(armorSplit); TABS.forEach(heldSweep); TABS.forEach(bcWatch); TABS.forEach(virginWatch); persist(); render(); }
 function log(title,body,mods,cls){ ST.log.unshift({title,body,mods,cls,turn:ST.cur.turn,t:Date.now()}); if(ST.log.length>500) ST.log.length=500; }
 function prompt_(title,text,btns){ ST.prompts=ST.prompts.filter(p=>p.title!==title); ST.prompts.push({id:uid(),title,text,btns}); if(ST.prompts.length>8) ST.prompts.shift(); }
 function setPath(path,val){

@@ -1036,6 +1036,9 @@ REG("Unseen Danger",{
 });
 // Magic Trait Spells that resolve differently
 REG("Unseen Hand",{
+  order:20,
+  // Item Manipulation with Motionless Casting: any number of items, not on a limb, weightless; dropped by a successful Attack or Grapple on the Head
+  heldSlots(st){ return hasName(st,"Motionless Casting")?[{slot:"Unseen Hand",multi:1,dropOn:"Head",noWeight:1}]:[]; },
   special: {spell:1,dmg:x=>fl((PK_BASE(x.tier)+C.stats.SD)*C.pdFactor),note:"Physical damage"}
 });
 REG("Ventus: Corrupted",{

@@ -690,6 +690,7 @@ REG("Mother Of A Thousand Young",{ order:30,
   sync(st){ const P=st.preg; if(!P.stage){ delete P.babies; return; } if(P.babies) return; const r=rnd(100); P.babies=r>50?1:r>20?2:r>5?3:4; (st.log=st.log||[]).unshift({title:"Mother Of A Thousand Young",body:"d100 = "+r+": "+P.babies+" "+(P.babies>1?"babies":"baby"),turn:st.cur.turn,t:Date.now()}); }
 });
 REG("Motionless Casting",{
+  rules: {motionless:1},
   ability: {once:"turn",use:()=>{ ST.cur.motionless=1; delete ST.cur.incant; return "Next Spell this turn: 0 AP, ×3 Mana"; }}
 });
 REG("Multi-Armed",{ order:5,

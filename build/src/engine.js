@@ -387,7 +387,8 @@ function compute(st){
   }
   let T0=totals(C.contrib); let S0=statsFrom(T0);
   // weight
-  let weight=0, armorW=0; for(const o of st.items){ if(o.dropped||o.stored) continue; const e=BYKEY[o.key]; if(!e) continue; weight+=(itemProps(e,o).w||0)*(o.qty||1)*(typeof greedX==="function"?greedX(st,o):1); }
+  const noW=new Set(typeof heldExtra==="function"?heldExtra(st).filter(x=>x.noWeight).map(x=>x.slot):[]);
+  let weight=0, armorW=0; for(const o of st.items){ if(o.dropped||o.stored||o.eq&&noW.has(o.slot)) continue; const e=BYKEY[o.key]; if(!e) continue; weight+=(itemProps(e,o).w||0)*(o.qty||1)*(typeof greedX==="function"?greedX(st,o):1); }
   for(const c of (st.simpleCloth?[]:st.clothes)){ if(c.eq===false) continue; { const w=modWeight(c,c.w||0,true); if(c.layer==="Armor"&&regRule(st,"armorLight")) armorW+=w; else weight+=w; } }
   if(F.weightX&&F.weightX!==1) weight=fl(weight*F.weightX);
   if(st.preg.stage&&PREG[st.preg.stage]&&PREG[st.preg.stage].w) weight+=PREG[st.preg.stage].w;
@@ -520,6 +521,8 @@ function computeDice(st,C,F,S){
   if(D.EVA&&C.parts.some(p=>/Horn/.test(p.n)&&st.bound[p.n])&&!regRule(st,"boundEvaFree")){ D.EVAraw=D.EVAraw||D.EVA; D.EVA=fl(D.EVA/2); why.horn="Horn bound (Evasion halved)"; }
   D.BAR=regReduce("barrierDice",st,0);
   if(st.status.some(s=>s.name==="Heartache")&&D.BAR){ D.BAR=0; why.heart="Heartache: can't use Mana (no Barrier Rolls or Spells)"; }
+  // a Barrier Roll needs a limb that isn't bound (rule motionless: casting without limbs); Barrier Burst is paid in Mana, not rolled
+  if(D.BAR&&!regRule(st,"motionless")){ const L=C.parts.filter(p=>/Arm|Leg|Tail|Tentacle|Tongue|Snake Body/.test(p.n)); if(L.length&&L.every(p=>st.bound[p.n])){ D.BAR=0; why.barBound="Every limb is bound: no Barrier Rolls (Barrier Burst still works)"; } }
   D.SHD=100;
   // sensitivity dice
   let sd=senDiceFor(pp); why.sen="PP "+pp+" → d"+sd;

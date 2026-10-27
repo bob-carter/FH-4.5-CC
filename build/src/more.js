@@ -81,38 +81,49 @@ const UNHOLY=["Fallen Magical Girl","Undead","Demonic"], unholy=st=>UNHOLY.some(
 
 // ======================= ITEMS =======================
 // Held items sit on a limb (o.slot): an Arm, Tail, Long Tongue or Tentacle (Legs with rule legWeapons, the mouth with mouthWeapon), one item
-// per limb. "Both Arms": item.twoArms (Kick Scooter) or a Two-Handed weapon (tier flag hands:2; not with Multi-Armed, only one at a time).
-// Binding the limb or damaging it drops the item (a Shield only when bound or brought to 0 HP; Block never drops its item); so does damaging a held item.
+// per limb. Items held in two Arms (item.twoArms: Kick Scooter; Two-Handed weapons, tier flag hands:2) take "Both Arms" or, with more arms,
+// a pair ("Extra Arm 1 + Extra Arm 2"); one Two-Handed weapon at a time, one per pair of arms with rule multiArmed.
+// Records add slots of their own (heldSlots → [{slot, multi: any number of items, dropOn: body part, noWeight}]).
+// Binding the limb or damaging it drops the item (a Shield only when bound or brought to 0 HP; Block never drops its item; a hit through
+// armor only at 0 HP); so does damaging a held item. A record slot's items drop when its dropOn part takes a successful Attack or Grapple.
+function heldExtra(st){ return REG_N&&st?[].concat(...regFire("heldSlots",st).filter(Array.isArray)):[]; }
+const extraOf=(st,s)=>!!s&&heldExtra(st).find(x=>x.slot===s)||null;
 function heldLimbs(st,c){ c=c||computeFor(st); return c.parts.filter(p=>/Arm|Tail|Tentacle|Tongue/.test(p.n)).map(p=>p.n).sort((a,b)=>(/Right Arm/.test(b)?1:0)-(/Right Arm/.test(a)?1:0))
-  .concat(regRule(st,"legWeapons")?c.parts.filter(p=>/Leg/.test(p.n)).map(p=>p.n):[]).concat(regRule(st,"mouthWeapon")&&!c.flags.mouthShut&&c.parts.some(p=>p.n==="Head")?["Head (Mouthful)"]:[]); }
+  .concat(regRule(st,"legWeapons")?c.parts.filter(p=>/Leg/.test(p.n)).map(p=>p.n):[]).concat(regRule(st,"mouthWeapon")&&!c.flags.mouthShut&&c.parts.some(p=>p.n==="Head")?["Head (Mouthful)"]:[]).concat(heldExtra(st).map(x=>x.slot)); }
+// the pairs of arms an item held in two Arms can take
+function armPairs(c){ const A=c.parts.filter(p=>/Arm/.test(p.n)).map(p=>p.n), L=[]; if(A.includes("Left Arm")&&A.includes("Right Arm")) L.push("Both Arms");
+  const X=A.filter(n=>!/^(Left|Right) Arm$/.test(n)); for(let i=0;i+1<X.length;i+=2) L.push(X[i]+" + "+X[i+1]); return L; }
 const isHeldItem=o=>{ const e=o&&BYKEY[o.key]; return !!(e&&itemProps(e,o).held); };
 const twoHanded=o=>{ const e=BYKEY[o.key], t=e&&tierOf(e,o,1); return !!(t&&t[5]&&t[5].hands===2); };
 const bothArmsItem=o=>!!(BYKEY[o.key]&&(itemRec(BYKEY[o.key]).twoArms||twoHanded(o)));
 // the body parts a held item's slot stands for (the mouth counts as the Head)
-const slotParts=s=>!s?[]:s==="Both Arms"?["Left Arm","Right Arm"]:s==="Head (Mouthful)"?["Head"]:[s];
+const slotParts=s=>!s?[]:s==="Both Arms"?["Left Arm","Right Arm"]:s==="Head (Mouthful)"?["Head"]:/ \+ /.test(s)?s.split(" + "):[s];
 const heldNow=st=>(st.items||[]).filter(o=>itemActive(o)&&isHeldItem(o));
 function heldOn(st,part){ return heldNow(st).filter(o=>slotParts(o.slot).includes(part)||o.slot===part); }
-// the slots o can take now: limbs that exist, aren't bound and hold nothing else
-function heldChoices(st,o,c){ c=c||computeFor(st); const ok=s=>slotParts(s).every(p=>c.parts.some(x=>x.n===p)&&(s==="Head (Mouthful)"||!(st.bound||{})[p]));
-  const used=new Set(); heldNow(st).filter(x=>x!==o).forEach(x=>{ used.add(x.slot); slotParts(x.slot).forEach(p=>used.add(p)); if(slotParts(x.slot).some(p=>/Arm/.test(p))) used.add("Both Arms"); });
-  const L=bothArmsItem(o)?["Both Arms"]:heldLimbs(st,c); return L.filter(s=>ok(s)&&!used.has(s)&&!slotParts(s).some(p=>used.has(p))); }
+// the slots o can take now: limbs that exist, aren't bound and hold nothing else (a multi record slot takes any number)
+function heldChoices(st,o,c){ c=c||computeFor(st); const X=heldExtra(st), xs=s=>X.find(y=>y.slot===s);
+  const ok=s=>!!xs(s)||slotParts(s).every(p=>c.parts.some(x=>x.n===p)&&(s==="Head (Mouthful)"||!(st.bound||{})[p]));
+  const used=new Set(); heldNow(st).filter(x=>x!==o&&!(xs(x.slot)||{}).multi).forEach(x=>{ used.add(x.slot); slotParts(x.slot).forEach(p=>used.add(p)); });
+  const L=bothArmsItem(o)?armPairs(c).concat(X.map(x=>x.slot)):heldLimbs(st,c); return L.filter(s=>ok(s)&&((xs(s)||{}).multi||!used.has(s)&&!slotParts(s).some(p=>used.has(p)))); }
 // give a held item a limb (keeps a valid one); "" or why it can't be held
 function heldAssign(st,o,c){ if(!isHeldItem(o)) return ""; c=c||computeFor(st);
-  if(twoHanded(o)){ if(regRule(st,"multiArmed")) return "Multi-Armed characters can't equip Two-Handed Weapons"; if(heldNow(st).some(x=>x!==o&&twoHanded(x))) return "Only one Two-Handed Weapon can be equipped at a time"; }
-  const ch=heldChoices(st,o,c); if(o.slot&&ch.includes(o.slot)) return ""; if(!ch.length) return bothArmsItem(o)?itemName(o)+" needs both Arms free":"No free Arm, Tail, Long Tongue or Tentacle to hold "+itemName(o); o.slot=ch[0]; return ""; }
+  if(twoHanded(o)){ const n=heldNow(st).filter(x=>x!==o&&twoHanded(x)&&x.slot&&!extraOf(st,x.slot)).length, mx=regRule(st,"multiArmed")?Math.max(1,armPairs(c).length):1; if(n>=mx) return mx>1?"Every pair of Arms already holds a Two-Handed Weapon":"Only one Two-Handed Weapon can be equipped at a time"; }
+  const ch=heldChoices(st,o,c); if(o.slot&&ch.includes(o.slot)) return ""; if(!ch.length) return bothArmsItem(o)?itemName(o)+" needs two free Arms":"No free Arm, Tail, Long Tongue or Tentacle to hold "+itemName(o); o.slot=ch[0]; return ""; }
 // the picker: free slots, plus limbs another one-limb item holds (picking one swaps the two)
 function heldPicker(st,o,c){ c=c||computeFor(st); const L=heldChoices(st,o,c).map(s=>[s,s]); if(o.slot&&!L.some(x=>x[0]===o.slot)) L.unshift([o.slot,o.slot]);
-  if(!bothArmsItem(o)&&o.slot&&o.slot!=="Both Arms") heldNow(st).filter(x=>x!==o&&x.slot&&!bothArmsItem(x)&&!L.some(y=>y[0]===x.slot)&&!(st.bound||{})[x.slot]).forEach(x=>L.push([x.slot,x.slot+" (swap with "+itemName(x)+")"]));
+  if(!bothArmsItem(o)&&o.slot&&!extraOf(st,o.slot)) heldNow(st).filter(x=>x!==o&&x.slot&&!bothArmsItem(x)&&!extraOf(st,x.slot)&&!L.some(y=>y[0]===x.slot)&&!(st.bound||{})[x.slot]).forEach(x=>L.push([x.slot,x.slot+" (swap with "+itemName(x)+")"]));
   return L; }
 // o was moved onto a limb another item holds: that item takes the limb o left
-function heldSwap(st,o){ const x=heldNow(st).find(y=>y!==o&&y.slot===o.slot); if(x){ delete x.slot; heldAssign(st,x); } }
+function heldSwap(st,o){ if(extraOf(st,o.slot)) return; const x=heldNow(st).find(y=>y!==o&&y.slot===o.slot); if(x){ delete x.slot; heldAssign(st,x); } }
 function heldDropOne(st,o,why){ o.eq=false; o.dropped=true; itemEvent(st,o,"dropped"); return itemName(o)+" dropped ("+why+")"; }
-// the limb took damage: what it holds is dropped (a Shield only at 0 HP; Block keeps its item)
-function heldHitDrop(st,part,keep){ const c=computeFor(st); return heldOn(st,part).filter(o=>o.id!==keep&&(!itemIs(o,"shield")||c.hpOf(part)<=0)).map(o=>" · "+heldDropOne(st,o,part+" hit")).join(""); }
+// the limb took damage: what it holds is dropped (a Shield, or any item when the hit came through armor, only at 0 HP; Block keeps its item)
+function heldHitDrop(st,part,keep,zeroOnly){ const c=computeFor(st); return heldOn(st,part).filter(o=>o.id!==keep&&(!itemIs(o,"shield")&&!zeroOnly||c.hpOf(part)<=0)).map(o=>" · "+heldDropOne(st,o,part+" hit")).join(""); }
 function heldBoundDrop(st,part){ return heldOn(st,part).map(o=>" · "+heldDropOne(st,o,part+" bound")).join(""); }
+// a successful Attack or Grapple on a body part: record slots that drop then (dropOn)
+function heldTargetDrop(st,part){ const X=heldExtra(st).filter(x=>x.dropOn===part).map(x=>x.slot); return X.length?heldNow(st).filter(o=>X.includes(o.slot)).map(o=>" · "+heldDropOne(st,o,part+" hit")).join(""):""; }
 // after each change: held items get a limb; a bound limb drops what it holds (damage drops at the hit: heldHitDrop)
 function heldSweep(st){ if(!st||!st.items||!st.items.length) return; const c=computeFor(st), out=[];
-  heldNow(st).forEach(o=>{ const P=slotParts(o.slot); if(o.slot&&P.some(p=>c.parts.some(x=>x.n===p))){ const b=P.find(p=>o.slot!=="Head (Mouthful)"&&(st.bound||{})[p]); if(b){ out.push(heldDropOne(st,o,b+" bound")); return; } if(P.every(p=>c.parts.some(x=>x.n===p))) return; }
+  heldNow(st).forEach(o=>{ if(extraOf(st,o.slot)) return; const P=slotParts(o.slot); if(o.slot&&P.every(p=>c.parts.some(x=>x.n===p))){ const b=P.find(p=>o.slot!=="Head (Mouthful)"&&(st.bound||{})[p]); if(b) out.push(heldDropOne(st,o,b+" bound")); return; }
     const was=o.slot; delete o.slot; if(heldAssign(st,o,c)&&was) o.slot=was; });
   if(out.length) st.log.unshift({title:"Dropped held items",body:out.join(" · "),turn:st.cur.turn,t:Date.now()}); }
 const ITEM_SPELLS=["Item Flux","Material Alteration","Perfect Fit","Item Shift","Replicate","Enhancement","Disenchant","Fashionista","Living Item","Item Charge"];
