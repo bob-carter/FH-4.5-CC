@@ -1,4 +1,5 @@
 Physical
+
 - Damage
 - Brutality
 - Technique
@@ -20,21 +21,20 @@ Professional Warrior
 
 Passive
 
-The Default Base Damage for Physical of 2 is increased to 10. If the Character has Stout
-Strength, they will instead gain +10 Base Physical Damage.
+The Default Base Damage for Physical of 2 is increased to 10. If the Character has Stout Strength, they will instead gain +10 Base Physical Damage.
 
 ~~~~
 Full Force
 
 Passive
 
-Double the Damage of All Physical Attacks. If any Limbs are Bound or at 0 HP this Trait is
-Disabled.
+Double the Damage of All Physical Attacks. If any Limbs are Bound or at 0 HP this Trait is Disabled.
 
 ~~~~
 Up Close & Personal
 
 Passive
+
 Triple Physical Damage while Bound, Binding Opponents, or during Penetration.
 
 ~~~~
@@ -42,14 +42,9 @@ Armor Piercing Blow
 
 Passive
 
-By focusing on the weak points within the Opponent's protection, the Character can inflict both
-Direct Damage to the Opponent and All Clothing that is Covering the Body Part being
-Targeted at once with a Physical Attack. When Targeting the Main Body, this will Damage
-either Clothing protecting the Chest or Stomach. Likewise, Attacks that Target Arms or Legs
-will need to choose either Upper or Lower for Clothing.
+By focusing on the weak points within the Opponent's protection, the Character can inflict both Direct Damage to the Opponent and All Clothing that is Covering the Body Part being Targeted at once with a Physical Attack. When Targeting the Main Body, this will Damage either Clothing protecting the Chest or Stomach. Likewise, Attacks that Target Arms or Legs will need to choose either Upper or Lower for Clothing.
 
-When dealing Damage to Multiple Clothing and HP, the Total Damage inflicted is divided
-among all them. The Character can decide how much Damage each one receives.
+When dealing Damage to Multiple Clothing and HP, the Total Damage inflicted is divided among all them. The Character can decide how much Damage each one receives.
 
 This also allows them to Bypass the Protection and Damage Reduction from the following:
 
@@ -64,116 +59,134 @@ This also allows them to Bypass the Protection and Damage Reduction from the fol
 - Determined
 - Brace Yourself
 
-Additionally, If a Physical Attack gets a number within the Top Twenty Percent of their Dice,
-they will inflict Double Damage.
+Additionally, If a Physical Attack gets a number within the Top Twenty Percent of their Dice, they will inflict Double Damage.
 
 ~~~~
 Flex
 
 Active | Cost: 1 AP
+
 Temporarily Triple the Damage of One Physical Attack on their Current Turn.
+
 Can only be Activated Once per Turn.
 
 ~~~~
 Reversal
+
 Active
-The Character can repay back all the pain and humiliation they endured throughout the fight in
-one massive Physical Attack. All HP Damage inflicted on the Character during Battle can be
-used to increase the Physical Damage of One Attack. How much Damage can be added is
-Determined by the Amount of HP Lost.
+
+The Character can repay back all the pain and humiliation they endured throughout the fight in one massive Physical Attack. All HP Damage inflicted on the Character during Battle can be used to increase the Physical Damage of One Attack. How much Damage can be added is Determined by the Amount of HP Lost.
+
 HP Loss ÷ 2 = Bonus Physical Damage (Rounded Down)
-Once used, the accumulated Bonus Physical Damage they had been building up will be reset
-to Zero and will have to be built up again. This will reset even if they miss so be careful!
+
+Once used, the accumulated Bonus Physical Damage they had been building up will be reset to Zero and will have to be built up again. This will reset even if they miss so be careful!
 
 Brutality
 
 Blue Blood
+
 Passive | Requires Bleed.
+
 Cut through both the lifeblood that fuels the Body and Magic. -2 Mana and HP with Bleed.
 
 ~~~~
 Confused
+
 Passive | Requires Concussed.
-Seeing stars. Concussed Characters will no longer be able to tell friends from foes. They must
-Roll a 2 Sided Dice at the beginning of their Turn to Determine their state of mind. If the
-Character Rolls a 1, they can continue as normal. A Roll of 2, however, will have them wildly
-Target their own Allies with Offensive Rolls or simply waste their Turn if they do not have Allies.
+
+Seeing stars. Concussed Characters will no longer be able to tell friends from foes. They must Roll a 2 Sided Dice at the beginning of their Turn to Determine their state of mind. If the Character Rolls a 1, they can continue as normal. A Roll of 2, however, will have them wildly Target their own Allies with Offensive Rolls or simply waste their Turn if they do not have Allies.
 
 ~~~~
 Cracked
+
 Passive | Requires Broken.
-Definitely will feel it in the morning. Can apply Broken on the Main Body, Doubling the Cost of
-AP needed to perform anything.
+
+Definitely will feel it in the morning. Can apply Broken on the Main Body, Doubling the Cost of AP needed to perform anything.
 
 ~~~~
 Cleave
+
 Passive | Requires Severed.
-No Mercy. Can apply Severed on Arms, Legs, and Head. Will Instantly Defeat Opponents if
-Successfully applied to their Head.
-Characters with Multi-Headed will not be Defeated unless All Heads are Successfully inflicted
-with Severed.
+
+No Mercy. Can apply Severed on Arms, Legs, and Head. Will Instantly Defeat Opponents if Successfully applied to their Head.
+
+Characters with Multi-Headed will not be Defeated unless All Heads are Successfully inflicted with Severed.
 
 ~~~~
 Bulldozed
+
 Passive | Requires Knock Down.
+
 Send them rolling. Knock Down will Halve AP (Rounded Down) for 2 Turns.
+
 Technique
 
 Proficiency
+
 Passive
-Repetition is the mother of learning. Through training and experience, the Character has refined
-their prowess in combat. +1 AP.
+
+Repetition is the mother of learning. Through training and experience, the Character has refined their prowess in combat. +1 AP.
 
 ~~~~
 Prepared
+
 Passive
+
 One Extra AP on their Next Turn if Any Opponents change their Position to Near them.
+
 Will only Activate Once per Opponent per Turn.
 
 ~~~~
 Patience Is A Virtue
+
 Passive
-Sometimes it’s best to bide your time for the right opportunity. Unused AP can be carried over
-to their Next Turn. Any AP carried over must be used or else it will be lost.
+
+Sometimes it’s best to bide your time for the right opportunity. Unused AP can be carried over to their Next Turn. Any AP carried over must be used or else it will be lost.
 
 ~~~~
 Whirlwind Dance
+
 Active | Cost: 2 AP
-Physical Attacks can function as an AOE and can be used to Target Multiple Opponents
-within a Group or All Body Parts on a Single Opponent.
+
+Physical Attacks can function as an AOE and can be used to Target Multiple Opponents within a Group or All Body Parts on a Single Opponent.
+
 ~~~~
 Weapon Mastery
+
 Passive
-The Character intimately knows how to wield their weapon of choice. Every Successful
-Physical Attack will allow them to perform an Additional Physical Attack for Zero AP on their
-Next Turn.
-All Additional Physical Attacks earned from Weapon Mastery cannot be used to activate the
-Trait again.
+
+The Character intimately knows how to wield their weapon of choice. Every Successful Physical Attack will allow them to perform an Additional Physical Attack for Zero AP on their Next Turn.
+
+All Additional Physical Attacks earned from Weapon Mastery cannot be used to activate the Trait again.
 
 ~~~~
 No Need for Spells
+
 Passive
-Physical Attacks will use a 100 Sized Dice and never have their Dice Size reduced regardless
-of Enemy Category, how much PP, Mana, CD, or HP the Character has.
+
+Physical Attacks will use a 100 Sized Dice and never have their Dice Size reduced regardless of Enemy Category, how much PP, Mana, CD, or HP the Character has.
 
 ~~~~
-
 Vacuum Blast
+
 Active
-Allows a Character to make Physical Attack Rolls against Far & Distant Opponents with a
-concentrated blast of wind. Shares the Same Penalties as a Spell when used on a Distant
-Opponent.
+
+Allows a Character to make Physical Attack Rolls against Far & Distant Opponents with a concentrated blast of wind. Shares the Same Penalties as a Spell when used on a Distant Opponent.
+
 Incompatible with Sharpshooter. Cannot be Imbued with Elementals.
 
 ~~~~
 Feint
+
 Active
-Use skillful movements to trick an Opponent into mistakenly moving too soon. A Character can
-make One Additional Physical Offensive Roll and choose the Higher Roll.
+
+Use skillful movements to trick an Opponent into mistakenly moving too soon. A Character can make One Additional Physical Offensive Roll and choose the Higher Roll.
 
 ~~~~
 Quick Strike
+
 Active
+
 Launch an Undodgeable Physical Offensive Roll. Can bypass the following:
 
 - Shields
@@ -181,19 +194,17 @@ Launch an Undodgeable Physical Offensive Roll. Can bypass the following:
 - Mana Barrier
 - Parry
 - Portal Creation
-All Physical Attacks made with Quick Strike will have their Damage Halved (Rounded Down).
-Unless the Opponent is Immune, Any Status Effects and Effects from Toxicology they
-possess are Guaranteed to be inflicted but will always have a Strength of 50. Cannot inflict Any
-Status Effects that the Opponent is Immune to.
+
+All Physical Attacks made with Quick Strike will have their Damage Halved (Rounded Down). Unless the Opponent is Immune, Any Status Effects and Effects from Toxicology they possess are Guaranteed to be inflicted but will always have a Strength of 50. Cannot inflict Any Status Effects that the Opponent is Immune to.
+
 Can only be Activated Once per Turn.
 
 ~~~~
 Counter Dodge
+
 Active
-A Successful Evasion Roll can be followed up with either an Undodgeable Physical
-Offensive Roll or Single-Target Minor Spell on the Opponent who attacked them. An Attack
-made with Counter Dodge does not subtract from their overall amount of AP for their Current
-Turn.
+
+Any Action that allows them to Successful Dodge can be followed up with either an Undodgeable Physical Offensive Roll or Single-Target Minor Spell on the Opponent who attacked them. An Attack made with Counter Dodge does not subtract from their overall amount of AP for their Current Turn.
 
 The following cannot be Activated during or by Counter Dodge:
 
@@ -201,8 +212,7 @@ The following cannot be Activated during or by Counter Dodge:
 - Double Cast
 - Weapon Mastery
 
-If they choose to use Counter Dodge while Stealth or Invisibility is Active, it will end their
-Effect unless paired with Leave No Witnesses or Unseen Danger.
+If they choose to use Counter Dodge while Stealth or Invisibility is Active, it will end their Effect unless paired with Leave No Witnesses or Unseen Danger.
 
 Opponent must be Near.
 
@@ -211,11 +221,7 @@ Parry
 
 Active
 
-Instead of making an Evasion Roll, the Character can make an attempt to interrupt an
-Opponent’s Offensive Roll with an Attack or Grapple Roll. Actions made with Parry can be
-avoided or defended against by the Opponent. An Action made with Parry does not subtract
-from their Overall Amount of AP. Beware; Mana Barrier or Shields cannot be used
-afterwards if they Fail their Roll.
+Instead of making an Evasion Roll, the Character can make an attempt to interrupt an Opponent’s Offensive Roll with an Attack or Grapple Roll. Actions made with Parry can be avoided or defended against by the Opponent. An Action made with Parry does not subtract from their Overall Amount of AP. Beware; Mana Barrier or Shields cannot be used afterwards if they Fail their Roll.
 
 The following cannot be Activated during or by Parry:
 
@@ -224,86 +230,69 @@ The following cannot be Activated during or by Parry:
 - Double Cast
 - Weapon Mastery
 
-If they choose to use Parry while Stealth or Invisibility is Active, it will end their Effect unless
-paired with Leave No Witnesses or Unseen Danger. Physical Attacks can be used to Parry
-Offensive Rolls from Far or Distant Opponents, but they cannot Target them unless the
-Character possesses a Ranged Weapon, Sharpshooter, or Deflect.
+If they choose to use Parry while Stealth or Invisibility is Active, it will end their Effect unless paired with Leave No Witnesses or Unseen Danger. Physical Attacks can be used to Parry Offensive Rolls from Far or Distant Opponents, but they cannot Target them unless the Character possesses a Ranged Weapon, Sharpshooter, or Deflect.
 
 ~~~~
 Relentless
 
 Passive
 
-By repeatedly Targeting the Same Body Part with the Same Offensive Roll in a row,
-Characters will be rewarded with a +5 Bonus for that Particular Offensive Roll.
+By repeatedly Targeting the Same Body Part with the Same Offensive Roll in a row, Characters will be rewarded with a +5 Bonus for that Particular Offensive Roll.
 
-This effect is Cumulative and is lost if a Roll is directed at a Different Body Part. The only
-exception to losing the Bonus for Targeting a Different Body Part is if the Character switches
-from Breast to Nipples or Pussy to Clit.
+This effect is Cumulative and is lost if a Roll is directed at a Different Body Part. The only exception to losing the Bonus for Targeting a Different Body Part is if the Character switches from Breast to Nipples or Pussy to Clit.
 
-Bonuses for an Offensive Roll can be transferred to a Different Offensive Roll as long as it is
-still Targeting the Same Body Part.
+Bonuses for an Offensive Roll can be transferred to a Different Offensive Roll as long as it is still Targeting the Same Body Part.
 
-An Attack, Lewd, and Violate Roll that has been changed into a Curse Roll can retain the
-Bonus. This Bonus, however, will not be taken into consideration when Determining the
-Strength of the Curse being applied to an Opponent.
+An Attack, Lewd, and Violate Roll that has been changed into a Curse Roll can retain the Bonus. This Bonus, however, will not be taken into consideration when Determining the Strength of the Curse being applied to an Opponent.
 
 ~~~~
 Stance Change
 
 Active | Cost: 2 AP
 
-By shifting their posture and mentality, they can strengthen certain aspects of their fighting style
-at the expense of weakening other areas. There are Four Stances they can take; Balanced,
-Power, Technical, and Defense.
+By shifting their posture and mentality, they can strengthen certain aspects of their fighting style at the expense of weakening other areas. There are Four Stances they can take; Balanced, Power, Technical, and Defense.
 
-Whenever they shift into Power, Technical, or Defense, there is a limit to how big of a Bonus
-can be gained. Any Bonus gained cannot exceed 40. Once they decide what Penalty and
-Bonus they receive from the Stance, they are stuck with it until they either Change or Lose
-their Stance.
+Whenever they shift into Power, Technical, or Defense, there is a limit to how big of a Bonus can be gained. Any Bonus gained cannot exceed 40. Once they decide what Penalty and Bonus they receive from the Stance, they are stuck with it until they either Change or Lose their Stance.
 
-Only the Effects of One Stance can be used at a time. Changing will Remove the Effects of the
-Previous Stance. They must choose a Different Stance when Changing. Will automatically
-revert back to Balanced if Any Body Part is Bound or Evasion has been Disabled.
+Only the Effects of One Stance can be used at a time. Changing will Remove the Effects of the Previous Stance. They must choose a Different Stance when Changing. Will automatically revert back to Balanced if Any Body Part is Bound or Evasion has been Disabled.
 
 Balanced
 
 Back to normal. No Changes.
+
 Power
-Pour all your strength and mental focus into Damaging your Opponents. Sacrifice Attack
-and Evasion for Extra Physical Damage and Resistance.
+
+Pour all your strength and mental focus into Damaging your Opponents. Sacrifice Attack and Evasion for Extra Physical Damage and Resistance.
+
 -1 Attack & Evasion Roll = +1 Extra Physical Damage & Resistance
 
 Technical
-Aim for precision. Sacrifice Base Physical Damage for Positive Modifiers on Offensive
-Rolls. This will not affect WC.
+
+Aim for precision. Sacrifice Base Physical Damage for Positive Modifiers on Offensive Rolls. This will not affect WC.
+
 -1 Base Physical Damage = +1 To Any Chosen Offensive Roll
 
 Defense
+
 Focus on survival. Sacrifice Offensive Rolls for Reactionary or Damage Negating Rolls.
--1 To All Offensive Rolls = +1 To Any Chosen Reactionary Or Damage Negating
-Roll
+
+-1 To All Offensive Rolls = +1 To Any Chosen Reactionary Or Damage Negating Roll
 
 ~~~~
 Adoptive Muscle Memory
+
 Active | Cost: 1 AP | Neutral Action
-By intensely observing the movements of others, they can mimic the Physical Trait of Another
-Character as long as they qualify for its prerequisites and it has been used at least Once. Once
-the Trait has been Copied, they are free to use it Indefinitely. They can only have One Copied
-Physical Trait in their possession at any given time, but they can swap it with a Different
-Physical Trait.
-Once a Physical Trait has been swapped out, it can no longer be used. If they want to use
-any previously Copied Physical Traits, they would need to be Copied again from another
-Character.
+
+By intensely observing the movements of others, they can mimic the Physical Trait of Another Character as long as they qualify for its prerequisites and it has been used at least Once. Once the Trait has been Copied, they are free to use it Indefinitely. They can only have One Copied Physical Trait in their possession at any given time, but they can swap it with a Different Physical Trait.
+
+Once a Physical Trait has been swapped out, it can no longer be used. If they want to use any previously Copied Physical Traits, they would need to be Copied again from another Character.
+
 ~~~~
 Focused Release
 
-Active | Cost: All AP | Requires 3 Combined Physical Traits from Damage, Brutality, or
-Technique.
+Active | Cost: All AP | Requires 3 Combined Physical Traits from Damage, Brutality, or Technique.
 
-Pour everything into a Single Action. All AP is Spent to amplify One Offensive Roll or Neutral
-Action, giving it a Bonus to its Roll and Damage. The Roll Bonus is also added to Any
-Sensitivity Roll triggered by them.
+Pour everything into a Single Action. All AP is Spent to amplify One Offensive Roll or Neutral Action, giving it a Bonus to its Roll and Damage. The Roll Bonus is also added to Any Sensitivity Roll triggered by them.
 
 1 AP = +5 To Roll & +10 Damage
 
@@ -313,8 +302,7 @@ Charge!
 
 Active
 
-Allows a Character to simultaneously make an Offensive Roll while moving towards any Far
-Opponent.
+Allows a Character to simultaneously make an Offensive Roll while moving towards any Far Opponent.
 
 Can freely Change Position while Threatened or Surrounded during the use of this Trait.
 
@@ -323,12 +311,9 @@ Jump!
 
 Active | Cost: 1 AP | Neutral Action
 
-Allows a Character to move from Near to Distant and Temporarily become Near Airborne
-Characters during their Current Turn. Character will automatically become Far from the
-Airborne Character at the beginning of their Next Turn if they chose to become Near an
-Airborne Character and cannot remain Airborne themselves.
-As long as none of their Legs or Snake Body has been Reduced to 0 HP or Bound, they can
-always safely become Grounded.
+Allows a Character to move from Near to Distant and Temporarily become Near Airborne Characters during their Current Turn. Character will automatically become Far from the Airborne Character at the beginning of their Next Turn if they chose to become Near an Airborne Character and cannot remain Airborne themselves.
+
+As long as none of their Legs or Snake Body has been Reduced to 0 HP or Bound, they can always safely become Grounded.
 
 Can be used to freely Change Position while Threatened or Surrounded.
 
@@ -337,8 +322,7 @@ Vacuum Jump!
 
 Active | Cost: 1 AP per Turn | Neutral Action | Requires Jump! & Legs
 
-Their tenaciousness has allowed them to remain Airborne by repeatedly Jumping in midair.
-Gives Immunity to the following:
+Their tenaciousness has allowed them to remain Airborne by repeatedly Jumping in midair. Gives Immunity to the following:
 
 - Knock Down
 - Shinobi No Jutsu: Traps
@@ -347,11 +331,7 @@ Gives Immunity to the following:
 - Devious Trap
 - Earthquake
 
-They must spend 1 AP per Turn to remain Airborne. Vacuum Jump is Disabled if Any Leg is
-Bound or Reduced to 0 HP. If Disabled while Airborne, the Character will fall and sustain
-Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP
-(Rounded Up) and Automatically inflict Knock Down if they lack the means to remain Airborne
-or safely become Grounded.
+They must spend 1 AP per Turn to remain Airborne. Vacuum Jump is Disabled if Any Leg is Bound or Reduced to 0 HP. If Disabled while Airborne, the Character will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically inflict Knock Down if they lack the means to remain Airborne or safely become Grounded.
 
 Can be used to freely Change Position while Threatened or Surrounded.
 
@@ -360,11 +340,9 @@ Follow!
 
 Active
 
-Allows a Character to automatically change their Position to match Any Character Near them
-who moves to a Different Position.
-Cannot be Activated if the Character they are trying to Follow moves with the use of a
-Teleportation or Exchange. They can Follow an Airborne Character as long as they also
-possess the means to become Airborne themselves.
+Allows a Character to automatically change their Position to match Any Character Near them who moves to a Different Position.
+
+Cannot be Activated if the Character they are trying to Follow moves with the use of a Teleportation or Exchange. They can Follow an Airborne Character as long as they also possess the means to become Airborne themselves.
 
 ~~~~
 Carry!
@@ -373,46 +351,37 @@ Active | Cost: 1 AP | Neutral Action
 
 Corruption Stage: Any
 
-Allows a Character to transport an Ally and bring them along with them whenever they change
-to a different Position. Most Characters can only Carry One Ally at a time. Additional Allies
-can be Carried depending on their Characteristics.
+Allows a Character to transport an Ally and bring them along with them whenever they change to a different Position. Most Characters can only Carry One Ally at a time. Additional Allies can be Carried depending on their Characteristics.
 
-Super Mini | Carry Limit
-Super Giant
-Multi-Legged | Can only Carry Super Mini Allies.
-Dangerous Claws: Feet  +5. Only 1 can be Carried if Ally has Super Giant.
+| Carry Limit
 
-+1. +2 if Character has Giant.
-+1. Must be capable of becoming Airborne. Will
+Super Mini | Can only Carry Super Mini Allies.
 
-Disable Battle Dancer.
+Super Giant | +5. Only 1 can be Carried if Ally has Super Giant.
 
-An Unlimited Number of Super Mini Characters can be Carried as long as the Character
-themself doesn’t possess Super Mini. On the opposite end of the spectrum, a Super Giant
-Character can only be Carried by Another Super Giant.
+Multi-Legged | +1. +2 if Character has Giant.
 
-Characters Targeted by Offensive Rolls while Riding will use the Evasion Roll of the one being
-ridden upon.
+Dangerous Claws: Feet | +1. Must be capable of becoming Airborne. Will Disable Battle Dancer.
 
-Riding Character cannot Target Opponents with Physical Actions unless they possess one of
-the following:
+An Unlimited Number of Super Mini Characters can be Carried as long as the Character themself doesn’t possess Super Mini. On the opposite end of the spectrum, a Super Giant Character can only be Carried by Another Super Giant.
+
+Characters Targeted by Offensive Rolls while Riding will use the Evasion Roll of the one being ridden upon.
+
+Riding Character cannot Target Opponents with Physical Actions unless they possess one of the following:
 
 - Prehensile Tail / Multi-Tailed
 - Ponytail
 - Weapon User
 - Sharpshooter
 - Vacuum Blast
-Getting off or on a Character with ‘Carry!’ will Cost 1 AP. Alternatively, the Character with
-‘Carry!’ can spend 1 AP to place an Ally on them or remove them.
 
-Beware; the Character will be forced to drop their Allies if their Evasion is Disabled or they are
-Defeated. Alternatively, an Ally can be forced off if they are inflicted with Knock Down.
+Getting off or on a Character with ‘Carry!’ will Cost 1 AP. Alternatively, the Character with ‘Carry!’ can spend 1 AP to place an Ally on them or remove them.
+
+Beware; the Character will be forced to drop their Allies if their Evasion is Disabled or they are Defeated. Alternatively, an Ally can be forced off if they are inflicted with Knock Down.
 
 Corruption Stage: Sinful Or Higher
 
-Opponents can be forcibly placed on the Character, Disabling their Evasion and allowing any
-Allies riding with them to make Actions against them without the restrictions of ‘Carry!’. This can
-be done with the use of the following:
+Opponents can be forcibly placed on the Character, Disabling their Evasion and allowing any Allies riding with them to make Actions against them without the restrictions of ‘Carry!’. This can be done with the use of the following:
 
 - Lift
 - Teleportation
@@ -421,8 +390,7 @@ be done with the use of the following:
 - Honeyed Words
 - Stage 6 Penetration
 
-Opponents who have been forced to ride can remove themselves at the cost of 1 AP. However,
-if they are Bound, they will be unable to get off.
+Opponents who have been forced to ride can remove themselves at the cost of 1 AP. However, if they are Bound, they will be unable to get off.
 
 ~~~~
 Trick Riding
@@ -431,19 +399,16 @@ Corruption Stage: Sinful Or Higher
 
 Passive
 
-Their skill in riding is phenomenal. Characters riding on those who have ‘Carry!’ or a Bridled
-Equipped gain +10 in Lewd and Grapple. Their skill is so great that they can make Lewd Rolls
-without the need for Additional Traits.
+Their skill in riding is phenomenal. Characters riding on those who have ‘Carry!’ or a Bridled Equipped gain +10 in Lewd and Grapple. Their skill is so great that they can make Lewd Rolls without the need for Additional Traits.
 
 ~~~~
 Shove!
 
 Active | Cost: 1 AP | Neutral Action
-Allows a Character to forcibly change the Position of Any Character Near them to Far as long
-as their BPD is Equal or Greater than the Character they are Shoving.
 
-Cannot be used on any Character being Bound / Penetrated or Binding / Penetrating
-Another Character.
+Allows a Character to forcibly change the Position of Any Character Near them to Far as long as their BPD is Equal or Greater than the Character they are Shoving.
+
+Cannot be used on any Character being Bound / Penetrated or Binding / Penetrating Another Character.
 
 ~~~~
 Toss!
@@ -452,52 +417,35 @@ Active | Cost: 1 AP | Neutral Action | Requires Shove!
 
 Allows a Character to move Any Character Near them by throwing them to a Different Position.
 
-Opponents can be smashed into a hard surface or into a Far or Distant Second Opponent with
-a Successful Grapple Roll, dealing Base Physical Damage to the Main Body. Opponents
-who had their Allies Tossed into them will receive Half (Rounded Down) Base Physical
-Damage to their Main Body.
+Opponents can be smashed into a hard surface or into a Far or Distant Second Opponent with a Successful Grapple Roll, dealing Base Physical Damage to the Main Body. Opponents who had their Allies Tossed into them will receive Half (Rounded Down) Base Physical Damage to their Main Body.
 
-A Failed Roll will still move the Opponent and inflict 1 Physical Direct Damage to their Main
-Body.
+A Failed Roll will still move the Opponent and inflict 1 Physical Direct Damage to their Main Body.
 
-Cannot be used on any Character being Bound / Penetrated or Binding / Penetrating
-Another Character.
+Cannot be used on any Character being Bound / Penetrated or Binding / Penetrating Another Character.
 
 ~~~~
 Slam!
 
 Active | Requires Shove!
 
-Allows a Character to violently change the Position of Any Opponent Near them to Far with Any
-Physical Attack against their Main Body or Grapple Roll.
+Allows a Character to violently change the Position of Any Opponent Near them to Far with Any Physical Attack against their Main Body or Grapple Roll.
 
-Any Opponent moved with this Trait can be used as a living projectile to smash into a Second
-Opponent by making a Second Attack Roll. If Successful, it will deal Additional Damage
-Equivalent to their Base Physical Damage to the Main Body of the Opponent chosen to be
-moved and the Same Physical Damage to the Main Body of the Second Opponent. Only
-Certain Physical Traits are compatible with this Second Physical Roll. These Traits are the
-following:
+Any Opponent moved with this Trait can be used as a living projectile to smash into a Second Opponent by making a Second Attack Roll. If Successful, it will deal Additional Damage Equivalent to their Base Physical Damage to the Main Body of the Opponent chosen to be moved and the Same Physical Damage to the Main Body of the Second Opponent. Only Certain Physical Traits are compatible with this Second Physical Roll. These Traits are the following:
 
 - Professional Warrior
 - No Need for Spells
 - Full Force
 
-Cannot be used on any Character being Bound / Penetrated or Binding / Penetrating
-Another Character.
+Cannot be used on any Character being Bound / Penetrated or Binding / Penetrating Another Character.
 
 ~~~~
 Drag!
 
 Active
 
-Allows a Character to violently change the Position of Any Opponent they have Bound or is
-Binding them by forcibly taking them with them and scraping their bodies against the ground
-whenever they Change Position. Their New Position will be the same as Character Dragging
-them about. This can be done as long as the Character hasn’t had their Evasion Disabled and
-the BPD of the Opponent is Equal or Lower then theirs.
+Allows a Character to violently change the Position of Any Opponent they have Bound or is Binding them by forcibly taking them with them and scraping their bodies against the ground whenever they Change Position. Their New Position will be the same as Character Dragging them about. This can be done as long as the Character hasn’t had their Evasion Disabled and the BPD of the Opponent is Equal or Lower then theirs.
 
-Opponents will take 10 Physical Direct Damage to their Main Body each time they change
-Positions while Grounded.
+Opponents will take 10 Physical Direct Damage to their Main Body each time they change Positions while Grounded.
 
 ~~~~
 Zoom!
@@ -506,115 +454,82 @@ Passive | Requires 6 Combined Physical Traits from either Technique or Movement.
 
 What tremendous speed! AP is Doubled while on the ground.
 
-Zoom is Disabled if Any Leg is Bound or reduced to 0 HP. Can freely Change Position while
-Threatened or Surrounded.
+Zoom is Disabled if Any Leg is Bound or reduced to 0 HP. Can freely Change Position while Threatened or Surrounded.
+
 Deception
 
 Devious Trap
 
 Active
 
-With some ingenuity and a resourceful mind, a Character can create fun surprises for any
-unfortunate Opponent who happens to trigger their cleverly placed Trap. This Trap is placed at
-their Position and can be triggered in Two Ways.
+With some ingenuity and a resourceful mind, a Character can create fun surprises for any unfortunate Opponent who happens to trigger their cleverly placed Trap. This Trap is placed at their Position and can be triggered in Two Ways.
 
 - An Opponent approaches it and becomes Near.
 - A Near Opponent moves away from its Position.
 
-When entering or leaving a Position with a Trap, the Opponent must make a Successful
-Evasion Roll against Every Roll used to create the Trap to avoid Triggering it. Any Trap
-placed will be given its own Position to keep track of it.
+When entering or leaving a Position with a Trap, the Opponent must make a Successful Evasion Roll against Every Roll used to create the Trap to avoid Triggering it. Any Trap placed will be given its own Position to keep track of it.
 
 There are Two Main Components to the creation of a Devious Trap; Items and Set Up Time.
 
 Item
 
-What Item is used Determines what Effect the Trap will have and the Roll used to Determine its
-Strength. A Trap can be created with Multiple Rolls.
+What Item is used Determines what Effect the Trap will have and the Roll used to Determine its Strength. A Trap can be created with Multiple Rolls.
 
-All Traps have HP. Their HP is Equivalent to the Total HP of All Items used in its creation.
-Traps can be Destroyed, but cannot be Targeted until they have Activated at least Once.
-Destroying a Trap will Drop All the Items used to create it, leaving them at 1 HP.
+All Traps have HP. Their HP is Equivalent to the Total HP of All Items used in its creation. Traps can be Destroyed, but cannot be Targeted until they have Activated at least Once. Destroying a Trap will Drop All the Items used to create it, leaving them at 1 HP.
 
 Weapons
 
 Roll Used: Attack.
 
-Effect: Inflict Physical Damage Equivalent to the Weapon used. Multiple Weapons can
-be used, adding to the Total Damage.
+Effect: Inflict Physical Damage Equivalent to the Weapon used. Multiple Weapons can be used, adding to the Total Damage.
 
 Shields
 
+Roll Used: None.
 
+Effect: Protects Trap from Damage. Adds the HP of the Shield used and allows it to Negate Damage to itself. Multiple Shields can be used, adding to the Total HP and Damage Negation Dice.
 
-  Roll Used: None.
-
-Effect: Protects Trap from Damage. Adds the HP of the Shield used and allows it to
-Negate Damage to itself. Multiple Shields can be used, adding to the Total HP and
-Damage Negation Dice.
 Max Trap HP ÷ 5 = Damage Negation Dice Size (Rounded Down)
 
 Pacification Equipment
 
 Roll Used: Depends on Pacification Equipment.
 
-Effect: Activates the Effect of the Pacification Equipment used. Each Pacification
-Equipment used must be assigned a Body Part to Target. Multiple can Activate at Once if
-they use the Same Roll and belong to the Same Category.
+Effect: Activates the Effect of the Pacification Equipment used. Each Pacification Equipment used must be assigned a Body Part to Target. Multiple can Activate at Once if they use the Same Roll and belong to the Same Category.
 
 Launcher
 
 Roll Used: Grapple
 
-Effect: Allows Trap to Trigger against Any Opponent who changes their Position and
-becomes Far from it. If Triggered in this way, it will Activate the Effect of the Launcher,
-sending Every Restraint Pacification Equipment it has that is compatible with the
-Launcher at the Opponent all at once. What Body Parts each Restraint Pacification
-Equipment Target must be determined during the creation of the Trap.
+Effect: Allows Trap to Trigger against Any Opponent who changes their Position and becomes Far from it. If Triggered in this way, it will Activate the Effect of the Launcher, sending Every Restraint Pacification Equipment it has that is compatible with the Launcher at the Opponent all at once. What Body Parts each Restraint Pacification Equipment Target must be determined during the creation of the Trap.
 
-Trap will Deactivate and will not Trigger again unless given more Restraint Pacification
-Equipment. Can be used to Target Characters with Wondrous Wings or under the
-Effects of Levitation / Flight / Vacuum Jump.
+Trap will Deactivate and will not Trigger again unless given more Restraint Pacification Equipment. Can be used to Target Characters with Wondrous Wings or under the Effects of Levitation / Flight / Vacuum Jump.
 
 Set Up Time
 
-This determines how many Actions it can perform against the Opponent who Triggered it. The
-Amount of Actions is Equivalent to the Number of AP spent creating the Trap. For every 1 AP
-Spent, they will choose what Item will Activate and make a Roll to Determine its Strength.
-Opponents can only make One Evasion Roll and it must be Successful against Every Roll
-made in the creation of the Trap. If they Fail against even a Single Roll from the Trap, it will
-Activate.
+This determines how many Actions it can perform against the Opponent who Triggered it. The Amount of Actions is Equivalent to the Number of AP spent creating the Trap. For every 1 AP Spent, they will choose what Item will Activate and make a Roll to Determine its Strength. Opponents can only make One Evasion Roll and it must be Successful against Every Roll made in the creation of the Trap. If they Fail against even a Single Roll from the Trap, it will Activate.
 
-Once Triggered, the Trap will perform its Actions Once per Turn on the Opponent who
-Triggered it until they either move to a Different Position or the Trap is Destroyed. Only
-Actions tied to Attack, Lewd, and Violate Rolls can be done after the First Turn the Trap is
-Activated. If the Opponent chooses to move to a Different Position, the Trap will Deactivate
-until Triggered again.
+Once Triggered, the Trap will perform its Actions Once per Turn on the Opponent who Triggered it until they either move to a Different Position or the Trap is Destroyed. Only Actions tied to Attack, Lewd, and Violate Rolls can be done after the First Turn the Trap is Activated. If the Opponent chooses to move to a Different Position, the Trap will Deactivate until Triggered again.
 
 Escape and Struggle Rolls will be made against the Specific Item and its Roll.
+
 ~~~~
 Stealth
 
 Active
 
-The Character can hide themselves from Opponents at the beginning of Any Battle. While
-hidden, All Opponents will be forced to Roll with a 10 Sided Dice for All Offensive Rolls and
-Evasion against them. This lasts until they are hit or they make an Offensive Roll.
+The Character can hide themselves from Opponents at the beginning of Any Battle. While hidden, All Opponents will be forced to Roll with a 10 Sided Dice for All Offensive Rolls and Evasion against them. This lasts until they are hit or they make an Offensive Roll.
 
-While Stealth is Active, Characters cannot be Targeted by Any Neutral Action Spells or
-Physical Traits.
+While Stealth is Active, Characters cannot be Targeted by Any Neutral Action Spells or Physical Traits.
 
-Can freely Change Position while Threatened or Surrounded. Charge can be used without
-ending Stealth.
+Can freely Change Position while Threatened or Surrounded. Charge can be used without ending Stealth.
 
 ~~~~
 Assassin
 
 Passive
 
-Spell & Physical Attacks will inflict Double Damage with use of a Kunoichi Smoke Bomb,
-Bael: True Invisibility, Gaap: Chasm, or Activation of Certain Traits. These Traits are the
-following:
+Spell & Physical Attacks will inflict Double Damage with use of a Kunoichi Smoke Bomb, Bael: True Invisibility, Gaap: Chasm, or Activation of Certain Traits. These Traits are the following:
 
 - False Doll
 - Invisibility
@@ -631,17 +546,14 @@ Leave No Witnesses
 
 Passive | Requires Invisibility or Stealth
 
-Invisibility and Stealth can be retained if the Targeted Opponent has their Main Body HP
-depleted to Zero in One Action.
+Invisibility and Stealth can be retained if the Targeted Opponent has their Main Body HP depleted to Zero in One Action.
 
 ~~~~
 Ambush
 
 Passive
 
-One Extra AP on their Current Turn against Opponents if they change their Position to Near
-them with the use of a Kunoichi Smoke Bomb, Bael: True Invisibility, Gaap: Chasm, or
-Activation of Certain Traits. This includes:
+One Extra AP on their Current Turn against Opponents if they change their Position to Near them with the use of a Kunoichi Smoke Bomb, Bael: True Invisibility, Gaap: Chasm, or Activation of Certain Traits. This includes:
 
 - Accelerate
 - Haste
@@ -661,50 +573,48 @@ Will only Activate Once per Opponent per Turn.
 Sticky Fingers
 
 Active | Grapple Roll
-Lighten the pockets of everyone you meet. A Grapple Roll can be used to Target One
-Unequipped Item and liberate it from its owner. Stolen Items can be Automatically Equipped.
+
+Lighten the pockets of everyone you meet. A Grapple Roll can be used to Target One Unequipped Item and liberate it from its owner. Stolen Items can be Automatically Equipped.
 
 ~~~~
 Reverse Pickpocketing
+
 Active | Cost: 1 AP | Neutral Action | Requires Sticky Fingers
+
 Generous, aren’t we? Give a Near Opponent One Item.
 
 ~~~~
 Hidden Stash
+
 Passive
-All Unequipped Items with a Weight of 1 or Lighter are kept tucked away and Hidden,
-preventing Opponents from Targeting them.
+
+All Unequipped Items with a Weight of 1 or Lighter are kept tucked away and Hidden, preventing Opponents from Targeting them.
 
 ~~~~
 Concealed Surprise
+
 Active | Requires Hidden Compartment or Hidden Stash.
-Where were you hiding that!? Any Weapon or Pacification Equipment affected by Hidden
-Compartment or Hidden Stash that has not been Equipped during Battle will Double the Roll
-used with it when Equipped. Must be used on the Same Turn it was Equipped.
+
+Where were you hiding that!? Any Weapon or Pacification Equipment affected by Hidden Compartment or Hidden Stash that has not been Equipped during Battle will Double the Roll used with it when Equipped. Must be used on the Same Turn it was Equipped.
+
 Will only Activate Once per Weapon per Opponent.
 
 ~~~~
 Afterimage
-Active | Cost: 1 AP per Copy | Neutral Action | Requires Legs Or Snake Body
-The Character can make swift, skillful motions to give off the illusion that there are Multiple
-Copies of themselves. Every AP Spent is Equivalent to One Copy. These Copies only Last 1
-Turn and will also remain Near the Original due to being nothing more than a fancy trick.
 
-Any Opponent Targeting them will have to first Roll a Dice Size Equivalent to the Number of
-Copies plus the Original. If the Opponent is using a Single-Target Action and Rolls a 1, they
-will be able to Target the Original. Even if the Opponent does manage to Target them, the
-Character can still Evade or Defend themselves.
+Active | Cost: 1 AP per Copy | Neutral Action | Requires Legs Or Snake Body
+
+The Character can make swift, skillful motions to give off the illusion that there are Multiple Copies of themselves. Every AP Spent is Equivalent to One Copy. These Copies only Last 1 Turn and will also remain Near the Original due to being nothing more than a fancy trick.
+
+Any Opponent Targeting them will have to first Roll a Dice Size Equivalent to the Number of Copies plus the Original. If the Opponent is using a Single-Target Action and Rolls a 1, they will be able to Target the Original. Even if the Opponent does manage to Target them, the Character can still Evade or Defend themselves.
 
 All Copies will disappear if the Character is Successfully Targeted.
 
-AOE or Omni Actions do not require the Opponent to make this Roll, but they will suffer a Roll
-Penalty against the Character if the Action they are trying to perform requires a Roll. This
-Penalty is Determined by how many Copies have been made.
+AOE or Omni Actions do not require the Opponent to make this Roll, but they will suffer a Roll Penalty against the Character if the Action they are trying to perform requires a Roll. This Penalty is Determined by how many Copies have been made.
 
 Number of Copies x 10 = Roll Penalty
 
-Afterimage is Disabled if Any Leg or Snake Body is Bound or Reduced to 0 HP. Can freely
-Change Position while Threatened or Surrounded.
+Afterimage is Disabled if Any Leg or Snake Body is Bound or Reduced to 0 HP. Can freely Change Position while Threatened or Surrounded.
 
 Defense
 
@@ -712,74 +622,79 @@ Protector
 
 Active
 
-Can step in to receive Any Single-Target Offensive Rolls in place of an Near Ally. Any
-Damage received will be directed to their Main Body.
+Can step in to receive Any Single-Target Offensive Rolls in place of an Near Ally. Any Damage received will be directed to their Main Body.
 
-Protector cannot be used to help Allies against Opponents who are currently Physically
-Grappling and/or Penetrating them.
+Protector cannot be used to help Allies against Opponents who are currently Physically Grappling and/or Penetrating them.
 
 Incompatible with Coward.
 
 ~~~~
 Coward
+
 Corruption Stage: Blemished Or Higher
+
 Active | Cost: 2 AP | Neutral Action
-Will use Any Ally Near Them to protect themselves from Offensive Rolls. All Damage received
-will be directed to the Main Body of the Ally they choose to hide behind.
+
+Will use Any Ally Near Them to protect themselves from Offensive Rolls. All Damage received will be directed to the Main Body of the Ally they choose to hide behind.
+
 Incompatible with Protector.
 
 ~~~~
 Hardened Body
+
 Passive
-Is able to Negate Damage inflicted on them by Attacks. The Amount Negated is Determined by
-a Dice and its Size depends on their Max AP. This is the formula:
+
+Is able to Negate Damage inflicted on them by Attacks. The Amount Negated is Determined by a Dice and its Size depends on their Max AP. This is the formula:
+
 Max AP x 10 = Damage Negation Dice Size
+
 AP gained from the following does not contribute to the formula:
 
 - Double Cast
 - Weapon Mastery
 - Ambush
+
 Allows Character to Endure Attacks during Penetration and gives them Immunity to Bleed.
 
 ~~~~
 Regeneration
+
 Passive
-Allows a Character to Passively Restore HP at the Beginning of their Turn. This Trait can be
-taken up to Four Times, improving the healing factor each time and replacing the previous
-version. Characters can distribute the HP gained however they want.
-First | Speed | HP Restored | Removal Of
-Second | (Rounded Up) | Physical Status
-Slow
-Third | Mid | 5% of Max Total HP | Effects
-Fourth | Fast | 10% of Max Total HP
-Extreme | 15% of Max Total HP | Within 3 Turn
-20% of Max Total HP
-Within 2 Turn
 
-Within 1 Turn
+Allows a Character to Passively Restore HP at the Beginning of their Turn. This Trait can be taken up to Four Times, improving the healing factor each time and replacing the previous version. Characters can distribute the HP gained however they want.
 
-Immediately
+| Speed | HP Restored (Rounded Up) | Removal Of Physical Status Effects
+
+First | Slow | 5% of Max Total HP | Within 3 Turn
+
+Second | Mid | 10% of Max Total HP | Within 2 Turn
+
+Third | Fast | 15% of Max Total HP | Within 1 Turn
+
+Fourth | Extreme | 20% of Max Total HP | Immediately
 
 ~~~~
 Determined
+
 Passive
+
 The Main Body can survive a lethal blow and live on 1 HP. Only Once per Battle.
+
 Allows Character to Endure Attacks during Penetration.
 
 ~~~~
 Brace Yourself
+
 Active | Struggle Roll
-Don’t bother dodging. When faced against an Offensive Roll that seems impossible to
-overcome with an Evasion Roll, the Character can instead make a Struggle Roll in its place to
-reduce its potency. This can lessen both the potential Damage and Sensitivity Roll Result they
-receive. Cannot be used if Evasion is Disabled.
 
-Top Twenty Percent of Dice  Percentage Reduction (Rounded
-Top Forty Percent of Dice | Down)
+Don’t bother dodging. When faced against an Offensive Roll that seems impossible to overcome with an Evasion Roll, the Character can instead make a Struggle Roll in its place to reduce its potency. This can lessen both the potential Damage and Sensitivity Roll Result they receive. Cannot be used if Evasion is Disabled.
 
-80%
+| Percentage Reduction (Rounded Down)
 
-60%
+Top Twenty Percent of Dice | 80%
+
+Top Forty Percent of Dice | 60%
+
 Top Sixty Percent of Dice | 40%
 
 Top Eighty Percent of Dice | 20%
@@ -793,34 +708,30 @@ Deflect
 
 Active | Requires Parry
 
-Physical Attacks can send Spell, Ranged Weapon, and Sharpshooter Attacks back at the
-Opponent.
+Physical Attacks can send Spell, Ranged Weapon, and Sharpshooter Attacks back at the Opponent.
 
-The Redirected Attacks can be avoided with a Reactionary Roll against their Original Roll or
-with Certain Traits.
+The Redirected Attacks can be avoided with a Reactionary Roll against their Original Roll or with Certain Traits.
 
 ~~~~
 Escape Artist
 
 Active
 
-The Character is quite flexible, able to untangle and free themselves more easily than most.
-They can initiate an Additional Escape Roll after a Failed Roll.
+The Character is quite flexible, able to untangle and free themselves more easily than most. They can initiate an Additional Escape Roll after a Failed Roll.
 
 ~~~~
 Shake It Off
 
 Active | Cost: 2 AP Per Status Effect | Neutral Action
 
-With grit and determination, they are capable of powering through and ignoring Any Status
-Effect.
+With grit and determination, they are capable of powering through and ignoring Any Status Effect.
+
 ~~~~
 Observant
 
 Passive
 
-Their heightened senses allow them to notice the unnoticeable. They are unaffected by the
-following:
+Their heightened senses allow them to notice the unnoticeable. They are unaffected by the following:
 
 - Baal: True Invisibility
 - Void
@@ -845,114 +756,118 @@ Corruption Stage: Sinful Or Higher
 
 Active
 
-There is no such thing as honor to this Character. If they manage to Disable the Offensive
-Rolls of an Opponent, they can use them as a means to protect themselves. All Offensive
-Rolls against their Main Body are Quartered (Rounded Down) and All Missed Offensive
-Rolls will instead Target the Main Body of the Hostage.
-The captured Opponent will remain a Hostage until they have regained their ability to use
-Offensive Rolls again.
+There is no such thing as honor to this Character. If they manage to Disable the Offensive Rolls of an Opponent, they can use them as a means to protect themselves. All Offensive Rolls against their Main Body are Quartered (Rounded Down) and All Missed Offensive Rolls will instead Target the Main Body of the Hostage.
+
+The captured Opponent will remain a Hostage until they have regained their ability to use Offensive Rolls again.
 
 ~~~~
 Block
+
 Active
-Any Offensive Roll Targeting them can be redirected to one of their Arms / Tails / Tentacles /
-Legs (Battle Dancer) or an Equipped Item if it's an Attack Roll.
-Using Block with an Item will not cause it to be Dropped. The Body Part the Item is Equipped
-to will receive a Quarter (Rounded Down) of the Damage that had been inflicted on it. With the
-exception of Shields, Damage that exceeds its ID will force the Character to receive the full
-brunt of the Damage to the Body Part it was Equipped to.
+
+Any Offensive Roll Targeting them can be redirected to one of their Arms / Tails / Tentacles / Legs (Battle Dancer) or an Equipped Item if it's an Attack Roll.
+
+Using Block with an Item will not cause it to be Dropped. The Body Part the Item is Equipped to will receive a Quarter (Rounded Down) of the Damage that had been inflicted on it. With the exception of Shields, Damage that exceeds its ID will force the Character to receive the full brunt of the Damage to the Body Part it was Equipped to.
+
 Damage Negation from Block does not stack with Shields.
 
 ~~~~
 Shield Mastery
+
 Passive | Requires Shield or Wall
-Damage on Shields and Wall are Nullified if Opponent Rolls within the Bottom Twenty
-Percent of their Dice.
+
+Damage on Shields and Wall are Nullified if Opponent Rolls within the Bottom Twenty Percent of their Dice.
 
 ~~~~
 Swagger
+
 Passive | Requires 6 Combined Physical Traits from either Technique or Movement.
-Move with the grace of a blade of grass in the wind. All Evasion Rolls within the Top Twenty
-Percent of their Dice will Automatically Succeed.
+
+Move with the grace of a blade of grass in the wind. All Evasion Rolls within the Top Twenty Percent of their Dice will Automatically Succeed.
+
 Style
 
 Striking Pose
+
 Active | Cost: 1 AP | Neutral Action
-What an impressive display! Each Pose made will Gain them +2 SP as long there is someone
-around to lay witness to their awesomeness. Otherwise, nothing will happen.
+
+What an impressive display! Each Pose made will Gain them +2 SP as long there is someone around to lay witness to their awesomeness. Otherwise, nothing will happen.
 
 ~~~~
 Centerpiece
+
 Passive | Requires Striking Pose
-Be the shining presence that inspires awe in those around you! All Near Allies will gain +4 SP
-whenever they make a Striking Pose.
+
+Be the shining presence that inspires awe in those around you! All Near Allies will gain +4 SP whenever they make a Striking Pose.
 
 ~~~~
 Too Cool For You
+
 Passive | Requires Striking Pose
-Did you see that!? Making a Striking Pose immediately after Any Action that can inflict Direct
-Damage will transform it into True Damage.
+
+Did you see that!? Making a Striking Pose immediately after Any Action that can inflict Direct Damage will transform it into True Damage.
+
 If the Action they buffed Defeats the Opponent, they gain an Additional +2 SP.
 
 ~~~~
 Outshine
+
 Passive | Requires Striking Pose
-Your foes are nothing compared to your brilliance! All Near Opponents will lose -4 SP
-whenever they make a Striking Pose.
+
+Your foes are nothing compared to your brilliance! All Near Opponents will lose -4 SP whenever they make a Striking Pose.
 
 ~~~~
 Flourish
+
 Passive | Requires Striking Pose
-Add a little more oomph to make your movements more captivating. Making a Striking Pose
-immediately after Any Offensive or Neutral Action will increase the SP gained from the Pose
-to +4.
+
+Add a little more oomph to make your movements more captivating. Making a Striking Pose immediately after Any Offensive or Neutral Action will increase the SP gained from the Pose to +4.
 
 ~~~~
 Showboasting
+
 Passive | Requires Striking Pose
-Now you’re just showing off. Making a Striking Pose will reduce the AP Cost of the Next
-Offensive or Neutral Action by -1 during their Current Turn. The AP Cost of an Action cannot
-go below 0.
+
+Now you’re just showing off. Making a Striking Pose will reduce the AP Cost of the Next Offensive or Neutral Action by -1 during their Current Turn. The AP Cost of an Action cannot go below 0.
 
 ~~~~
 My Turn Loser
+
 Passive | Requires Striking Pose
-Show up your Opponents and teach them how it’s really done. If the Character manages to
-avoid being inflicted by any harmful effects and taking Any Damage to Themselves or their
-Items, making a Striking Pose as their First Neutral Action will make their Next Action
-always Succeed unless the Target is Immune.
+
+Show up your Opponents and teach them how it’s really done. If the Character manages to avoid being inflicted by any harmful effects and taking Any Damage to Themselves or their Items, making a Striking Pose as their First Neutral Action will make their Next Action always Succeed unless the Target is Immune.
 
 ~~~~
 Sick Maneuvering
+
 Active | Cost: 0 AP | Neutral Action
-So Cool! Anytime they Gain SP, they may Spend 20 SP to gain +1 AP to use on their Current
-Turn.
+
+So Cool! Anytime they Gain SP, they may Spend 20 SP to gain +1 AP to use on their Current Turn.
 
 ~~~~
 Stylish Finisher
+
 Passive
-What a spectacular end! Extra EP is gained if the Opponent is Defeated while SP is Full. The
-Higher their Max SP is, the More EP is gained.
+
+What a spectacular end! Extra EP is gained if the Opponent is Defeated while SP is Full. The Higher their Max SP is, the More EP is gained.
 
 Max SP ÷ 4 = Extra EP (Rounded Down)
 
 ~~~~
 How Dare You
+
 Active | Attack Roll
-Shame anybody who makes unsolicited sexual advances towards you with a slap to the face. If
-the Character manages to Successfully Target the Head of an Opponent who Targeted them
-with a Lewd or Violate Action during that Same Turn, their stinging slap will Reduce the SP of
-their Opponent to Zero.
+
+Shame anybody who makes unsolicited sexual advances towards you with a slap to the face. If the Character manages to Successfully Target the Head of an Opponent who Targeted them with a Lewd or Violate Action during that Same Turn, their stinging slap will Reduce the SP of their Opponent to Zero.
 
 ~~~~
 Fashion Coordinator
 
 Passive
 
-Looking good! Having All Equipped Clothing of the Same Style will increase that Style’s
-Effects.
+Looking good! Having All Equipped Clothing of the Same Style will increase that Style’s Effects.
 
-Increased Effect
+| Increased Effect
 
 Practical | All Body Part CD has to be Zero for it to be Taken in Battle.
 
@@ -960,7 +875,7 @@ Skimpy | Additional +1 Evasion.
 
 Comfy | Can Cast each Enhanced or Integrated Spell for Zero Mana Once per battle.
 
-Form Fitting  Additional +1 Attack.
+Form Fitting | Additional +1 Attack.
 
 Classy | SP x 20 = CD Restored
 
@@ -984,34 +899,38 @@ Passé | Both Yourself and All Near / Far Characters receive -4 SP per Turn.
 
 Slutty | Additional +10 PP to Yourself and All Near Characters per Turn.
 
-Conservative  +2 Struggle and Resistance.
+Conservative | +2 Struggle and Resistance.
 
 ~~~~
 Quick Change
+
 Passive
+
 No time to find a telephone booth! -1 AP Cost for Equipping and Unequipping Clothing.
 
 ~~~~
 Unburdened
+
 Passive
-Yeah! Take it all off! The Less CD the Character has, the Bigger the Evasion Bonus they
-receive. Every 30 CD Lost from their Max Total during Battle will earn them +1 Evasion.
-Bonus is Removed once the Battle has Ended.
+
+Yeah! Take it all off! The Less CD the Character has, the Bigger the Evasion Bonus they receive. Every 30 CD Lost from their Max Total during Battle will earn them +1 Evasion. Bonus is Removed once the Battle has Ended.
 
 ~~~~
 Dressed For The Occasion
+
 Active
-Staying on top of the latest fashion trends is hard work. They can swap out Clothing in their
-Inventory for completely new ones during a Long Rest. New Clothing can be given Stunning
-Style Modifications.
+
+Staying on top of the latest fashion trends is hard work. They can swap out Clothing in their Inventory for completely new ones during a Long Rest. New Clothing can be given Stunning Style Modifications.
 
 ~~~~
 Cast By Style
+
 Active
-Channel the power of awesomeness. Instead of using Mana, the Character can substitute the
-Cost for Anything that requires Mana from their SP.
-All Spells that require to Roll against an Opponent will be done with a 100 Sided Dice. The SP
-Cost is directly Equivalent to the Amount of Mana that would have been spent.
+
+Channel the power of awesomeness. Instead of using Mana, the Character can substitute the Cost for Anything that requires Mana from their SP.
+
+All Spells that require to Roll against an Opponent will be done with a 100 Sided Dice. The SP Cost is directly Equivalent to the Amount of Mana that would have been spent.
+
 Restrain
 
 Death Grip
@@ -1030,36 +949,28 @@ The Opponent must make One Additional Successful Escape Roll to free a Body Part
 Tight Hold Doubles the Mana Cost for Grapple Rolls when using Barrier Burst.
 
 ~~~~
-
 Full Nelson / Mating Press
 
 Corruption Stage: Sinful Or Higher
 
 Active
 
-If the right conditions are met, the Character can Trigger a Special Binding Technique. These
-Two Techniques will Reduce the AP of the Bond Opponent to Zero as long as they make at
-least One Successful Violate Roll per Turn. Which Technique is used depends on which
-Limbs are Bound. Regardless of Technique, Escaping will require Simultaneous Successful
-Escape Rolls from All Bond Limbs within the Same Turn.
+If the right conditions are met, the Character can Trigger a Special Binding Technique. These Two Techniques will Reduce the AP of the Bond Opponent to Zero as long as they make at least One Successful Violate Roll per Turn. Which Technique is used depends on which Limbs are Bound. Regardless of Technique, Escaping will require Simultaneous Successful Escape Rolls from All Bond Limbs within the Same Turn.
 
 There are Additional Penalties unique to each Technique.
-Full Nelson | Condition | Additional Penalties
-Mating Press
-Two Arms Bound & Ass | Evasion Disabled / -10 Struggle
-Exposed. | Roll
 
-Two Legs Bound & Pussy  -10 Against Impregnation / -20
-Exposed. | Struggle Roll
+| Condition | Additional Penalties
+
+Full Nelson | Two Arms Bound & Ass Exposed. | Evasion Disabled / -10 Struggle Roll
+
+Mating Press | Two Legs Bound & Pussy Exposed. | -10 Against Impregnation / -20 Struggle Roll
 
 ~~~~
-
 Lift
 
 Active
 
-If they manage to Successfully Bind One Body Part, the Character can use their superior
-strength to raise their Opponent into the air as long as One of the following Conditions are met:
+If they manage to Successfully Bind One Body Part, the Character can use their superior strength to raise their Opponent into the air as long as One of the following Conditions are met:
 
 - Their Height is Equal or Greater then their Opponent.
 - They possess Extreme Stretchiness.
@@ -1074,104 +985,74 @@ Pin Down
 
 Active | Cost: 2 AP | Neutral Action
 
-Whenever the Opponent has their Evasion Disabled, they can take advantage of the situation
-to keep them pinned to the ground. This will prevent both Themselves and the Opponent from
-making Any Evasion Rolls until they are forced off. The Opponent can push them off by either
-Successfully Damaging them or making an Escape Roll.
+Whenever the Opponent has their Evasion Disabled, they can take advantage of the situation to keep them pinned to the ground. This will prevent both Themselves and the Opponent from making Any Evasion Rolls until they are forced off. The Opponent can push them off by either Successfully Damaging them or making an Escape Roll.
 
-In order for an Escape Roll to be Successful, it must be Equal or Greater than the Pin Roll
-Strength of the Character holding them down. The Pin Roll Strength is Determined by 50 plus
-the difference between the BPD of the Pinning Character and Restrained Opponent.
+In order for an Escape Roll to be Successful, it must be Equal or Greater than the Pin Roll Strength of the Character holding them down. The Pin Roll Strength is Determined by 50 plus the difference between the BPD of the Pinning Character and Restrained Opponent.
+
 50 + (Pinning Character BPD - Restrained Opponent BPD) = Pin Roll Strength
+
 Lead Weight Characters cannot be forced off with an Escape Roll.
 
 ~~~~
 Waist Grab
+
 Active | Grapple Roll
-Instead of aiming to lock down a Limb, this move Targets an Opponent's Main Body with a
-Grapple Roll. This will Disable Evasion for the Opponent.
+
+Instead of aiming to lock down a Limb, this move Targets an Opponent's Main Body with a Grapple Roll. This will Disable Evasion for the Opponent.
 
 ~~~~
 Takedown Flip
+
 Active | Cost: 2 AP | Neutral Action
-Any Opponent they currently have Bound can be dramatically thrown onto the ground,
-inflicting Knock Down on them. This cannot be performed if the Evasion of the Opponent is
-Disabled or they are Immune to Knock Down
+
+Any Opponent they currently have Bound can be dramatically thrown onto the ground, inflicting Knock Down on them. This cannot be performed if the Evasion of the Opponent is Disabled or they are Immune to Knock Down
 
 ~~~~
 Squeezing Hug
+
 Active
-The Character utilizes their massive size and strength to Bind Either All Arms or Legs of the
-Opponent in a Single Grapple if they get a Number within the Bottom Twenty Percent of their
-Evasion Dice against Any Grapple Targeting their Arm or Leg.
-Characters with Serpentine Creature will be capable of Binding All Limbs with their Snake
-Body with a Single Grapple Roll.
+
+The Character utilizes their massive size and strength to Bind Either All Arms or Legs of the Opponent in a Single Grapple if they get a Number within the Bottom Twenty Percent of their Evasion Dice against Any Grapple Targeting their Arm or Leg.
+
+Characters with Serpentine Creature will be capable of Binding All Limbs with their Snake Body with a Single Grapple Roll.
 
 ~~~~
 Sticky Goop
 
 Active
 
-By taking advantage of the natural adhesive produced by their body, they can create Three
-Different Unique Items; Sticky Rope, Clingy Glob, and Gooey Trap. These Items can only
-be used with Grapple Rolls and can be Automatically Equipped upon creation. Because of
-how clingy they are, they will stick to anybody who attempts to Equip them, preventing them
-from being Unequipped unless they either Destroy them or make an Escape Roll Equal or
-Greater than 50. Escape can be Rolled Once per Turn against One Item. They can even be
-stuck onto other Items, giving the now gooped Items their sticky properties.
+By taking advantage of the natural adhesive produced by their body, they can create Three Different Unique Items; Sticky Rope, Clingy Glob, and Gooey Trap. These Items can only be used with Grapple Rolls and can be Automatically Equipped upon creation. Because of how clingy they are, they will stick to anybody who attempts to Equip them, preventing them from being Unequipped unless they either Destroy them or make an Escape Roll Equal or Greater than 50. Escape can be Rolled Once per Turn against One Item. They can even be stuck onto other Items, giving the now gooped Items their sticky properties.
 
 Those who possess Sticky Goop are Immune to all its Effects.
 
-All Sticky Goop Items have OD. How much OD they have is Directly Equivalent to the
-Amount of HP the Character is willing to spend. A Minimum Cost of 1 HP is needed to create
-a Sticky Goop Item.
+All Sticky Goop Items have OD. How much OD they have is Directly Equivalent to the Amount of HP the Character is willing to spend. A Minimum Cost of 1 HP is needed to create a Sticky Goop Item.
 
 Sticky Rope
 
-Allows Character to Target Far or Distant both Characters and Items if used on the
-Same Turn it was created. If Successful, the Character can pull them closer to them.
-The Character can still perform Evasion Rolls, but the Sticky Rope attached to them
-can be Targeted without any need to Roll.
+Allows Character to Target Far or Distant both Characters and Items if used on the Same Turn it was created. If Successful, the Character can pull them closer to them. The Character can still perform Evasion Rolls, but the Sticky Rope attached to them can be Targeted without any need to Roll.
 
 - Distant to Far: 1 AP
 - Far to Near: 2 AP
 
-Opponents can Remove the Rope off them by making a Successful Escape Roll
-against the Original Grapple Roll. This Roll can be done Once per Turn to Remove All
-Ropes attached to them, Dropping them. If the Rope is Dropped, but was Successfully
-stuck to a Character or Item and hasn’t been Removed, it will always remain Near
-whatever it was attached to and can be Equipped again.
+Opponents can Remove the Rope off them by making a Successful Escape Roll against the Original Grapple Roll. This Roll can be done Once per Turn to Remove All Ropes attached to them, Dropping them. If the Rope is Dropped, but was Successfully stuck to a Character or Item and hasn’t been Removed, it will always remain Near whatever it was attached to and can be Equipped again.
 
-Pulling will inflict Knock Down unless the Character is Immune. Cannot pull Lead
-Weight Characters. Target can pull them instead for 1 AP if their BPD is Equal or
-Greater then theirs.
+Pulling will inflict Knock Down unless the Character is Immune. Cannot pull Lead Weight Characters. Target can pull them instead for 1 AP if their BPD is Equal or Greater then theirs.
 
 Clingy Glob
+
 Weight: Medium | Held
 
-A ball of adhesive that can be launched at Near, Far, and Distant Opponents to restrain
-Limbs or Items to goop them if used on the Same Turn it was created. Each Glob will
-add its Weight onto the Character or Item it is stuck to. Once attached, Opponents will
-need Two Successful Escape Rolls against the Original Grapple Roll to remove it
-and will be unable to Equip New Items to that Limb. This Roll can be done Once per
-Turn for Each Stuck Limb.
+A ball of adhesive that can be launched at Near, Far, and Distant Opponents to restrain Limbs or Items to goop them if used on the Same Turn it was created. Each Glob will add its Weight onto the Character or Item it is stuck to. Once attached, Opponents will need Two Successful Escape Rolls against the Original Grapple Roll to remove it and will be unable to Equip New Items to that Limb. This Roll can be done Once per Turn for Each Stuck Limb.
 
 Gooey Trap
 
 Weight: Heavy | Held
 
-A Character can Drop this web of stickiness to stall anyone unfortunate enough to step
-into it. This Trap will be Triggered Every Turn the Opponent is on the Same Position
-as the Trap. Any Dropped Items on the Same Position as the Trap will be sticky and
-require Double AP to pick up.
+A Character can Drop this web of stickiness to stall anyone unfortunate enough to step into it. This Trap will be Triggered Every Turn the Opponent is on the Same Position as the Trap. Any Dropped Items on the Same Position as the Trap will be sticky and require Double AP to pick up.
 
-Any Trap placed will be given its own Position to keep track of it. Adding Multiple
-Traps at the Same Position will do Nothing.
+Any Trap placed will be given its own Position to keep track of it. Adding Multiple Traps at the Same Position will do Nothing.
 
-The Strength of the Trap is Determined by their Grapple Roll when Dropping it. While
-the Opponent is inside the Trap, they will need to make an Escape Roll against the
-Strength of the Trap at the Beginning of Every Turn. Failing this Roll will Disable their
-ability to change Positions without Spells or make Evasion Rolls.
+The Strength of the Trap is Determined by their Grapple Roll when Dropping it. While the Opponent is inside the Trap, they will need to make an Escape Roll against the Strength of the Trap at the Beginning of Every Turn. Failing this Roll will Disable their ability to change Positions without Spells or make Evasion Rolls.
 
 Sensitivity
 
@@ -1179,111 +1060,119 @@ Hold Back The Moan
 
 Active
 
-The Character can avoid making a Sensitivity Roll with a Successful Struggle Roll. In order
-for it to Succeed, it must be Equal to or Higher than the Roll that forced them to make the
-Sensitivity Roll. Failure will result in them making Two Sensitivity Rolls.
+The Character can avoid making a Sensitivity Roll with a Successful Struggle Roll. In order for it to Succeed, it must be Equal to or Higher than the Roll that forced them to make the Sensitivity Roll. Failure will result in them making Two Sensitivity Rolls.
 
-After Succeeding the initial Struggle Roll, All following Rolls will add a -10 Penalty until they Fail
-or the Battle ends. This Penalty is Cumulative.
+After Succeeding the initial Struggle Roll, All following Rolls will add a -10 Penalty until they Fail or the Battle ends. This Penalty is Cumulative.
+
 ~~~~
 Relaxing Massage
+
 Active
-Using gentle hands, the Character can rub and squeeze Allies in all the right ways to relieve
-their burning bodies. A Character can reduce the PP of an Ally by Half (Rounded Down).
+
+Using gentle hands, the Character can rub and squeeze Allies in all the right ways to relieve their burning bodies. A Character can reduce the PP of an Ally by Half (Rounded Down).
+
 Can only be used Once per Completed Battle.
 
 ~~~~
 Tension Relief
+
 Passive
+
 Every Successful Attack the Character makes will reduce PP by 5.
 
 ~~~~
 Excitement
+
 Passive
+
 Every Successful Lewd or Violate the Character makes will increase their PP by 5.
 
 ~~~~
 Slow Breathing
+
 Active | Cost: 2 AP
-By controlling their breath and keeping their mind focused, the Character can calm their lustful
-body, lowering their PP by 50. Can only be used in Battle.
+
+By controlling their breath and keeping their mind focused, the Character can calm their lustful body, lowering their PP by 50. Can only be used in Battle.
+
 Cannot be used while Bound or during Penetration.
 
 ~~~~
 Work Up
+
 Active | Cost: 1 AP
-By thinking naughty thoughts, the Character can encourage the growing lust inside them,
-increasing their PP by 50. Can only be used in Battle.
+
+By thinking naughty thoughts, the Character can encourage the growing lust inside them, increasing their PP by 50. Can only be used in Battle.
 
 Perversion
 
 Slap
+
 Corruption Stage: Blemished Or Higher
 
 Active | Attack Roll
-The Character can give an Opponent a hard, but playful smack across any of their more
-Sensitive Body Parts with an Attack Roll, forcing them to make a Sensitivity Roll with a +5
-Modifier. Unlike a regular Attack, Slap cannot Damage Clothing or Directly Damage HP, but
-can ignore the Sensitivity Roll Modifier from All Clothing except for Armor Pieces.
+
+The Character can give an Opponent a hard, but playful smack across any of their more Sensitive Body Parts with an Attack Roll, forcing them to make a Sensitivity Roll with a +5 Modifier. Unlike a regular Attack, Slap cannot Damage Clothing or Directly Damage HP, but can ignore the Sensitivity Roll Modifier from All Clothing except for Armor Pieces.
 
 ~~~~
 Fist Deep
+
 Corruption Stage: Sinful Or Higher
 
 Active | Violate Roll
-Can initiate a Violate Roll with their Arms that’s capable of completing All Five Stages of
-Penetration for Pussy and Ass. Reaching the Fifth Stage will grant themselves and All Allies
-+30 on All Violate Rolls for Cocks/Tentacles for that Particular Hole until the Battle has
-Ended.
+
+Can initiate a Violate Roll with their Arms that’s capable of completing All Five Stages of Penetration for Pussy and Ass. Reaching the Fifth Stage will grant themselves and All Allies +30 on All Violate Rolls for Cocks/Tentacles for that Particular Hole until the Battle has Ended.
 
 ~~~~
 Dress Malfunction
+
 Corruption Stage: Sinful Or Higher
 
 Active | Cost: 1 AP
-Instead of Destroying Clothes, the Character will simply pull them aside to Expose their
-Opponent's vulnerable parts with a Lewd Roll. Any Clothing Body Part above 0 CD can be
-Compromised, allowing access to the Clothing underneath it or Expose one of their Body
-Parts.
-A Compromised Portion can be fixed by the Opponent for 1 AP. Cannot Bypass Armor
-Pieces.
-Can be used to steal Items in an Opponent’s Hidden Compartment if Character has Sticky
-Fingers and they Successfully Target their Breasts.
+
+Instead of Destroying Clothes, the Character will simply pull them aside to Expose their Opponent's vulnerable parts with a Lewd Roll. Any Clothing Body Part above 0 CD can be Compromised, allowing access to the Clothing underneath it or Expose one of their Body Parts.
+
+A Compromised Portion can be fixed by the Opponent for 1 AP. Cannot Bypass Armor Pieces.
+
+Can be used to steal Items in an Opponent’s Hidden Compartment if Character has Sticky Fingers and they Successfully Target their Breasts.
 
 ~~~~
 Nipple Play
+
 Corruption Stage: Sinful Or Higher
 
 Passive
-The Character loves to focus their attention on engorged teats. Lewd Rolls can immediately
-Target Nipples and force their Opponent to make a Nipple Sensitivity Roll with a +10
-Modifier.
+
+The Character loves to focus their attention on engorged teats. Lewd Rolls can immediately Target Nipples and force their Opponent to make a Nipple Sensitivity Roll with a +10 Modifier.
 
 ~~~~
 Clit Play
+
 Corruption Stage: Sinful Or Higher
 
 Passive
-The Character loves to focus their attention on sensitive buds. Lewd Rolls can immediately
-Target Clits and force their Opponent to make a Clit Sensitivity Roll with a +10 Modifier.
+
+The Character loves to focus their attention on sensitive buds. Lewd Rolls can immediately Target Clits and force their Opponent to make a Clit Sensitivity Roll with a +10 Modifier.
 
 ~~~~
 Beastly Desire
+
 Corruption Stage: Perverse Or Higher
 
 Active
-The Character intimately knows how to move their body. Every Successful Violate Roll will
-allow them to perform an Additional Violate Roll for 0 AP on their Next Turn.
-All Additional Violate Rolls earned from Beastly Desire cannot be used to Active the Trait
-again.
+
+The Character intimately knows how to move their body. Every Successful Violate Roll will allow them to perform an Additional Violate Roll for 0 AP on their Next Turn.
+
+All Additional Violate Rolls earned from Beastly Desire cannot be used to Active the Trait again.
 
 ~~~~
 Molester
+
 Corruption Stage: Perverse Or Higher
 
 Active
-The Enemy intimately knows where to touch to make their victim moan. Every Successful
-Lewd Roll will allow them to perform an Additional Lewd Roll for 0 AP on their Next Turn.
+
+The Enemy intimately knows where to touch to make their victim moan. Every Successful Lewd Roll will allow them to perform an Additional Lewd Roll for 0 AP on their Next Turn.
+
 All Additional Lewd Rolls earned from Molester cannot be used to Active the Trait again.
 
 ~~~~
@@ -1293,15 +1182,9 @@ Corruption Stage: Perverse Or Higher
 
 Active | Grapple Roll
 
-Using the right amount of force, a Character can squeeze their Opponent's Neck with a Grapple
-Roll and skillfully asphyxiate them to give them dangerous pleasure. Targeting an Opponent’s
-Neck has the Same -40 Offensive Roll Penalty as Targeting their Head. Evasion is reduced to
-the Equivalent of having One Leg Bound and the Opponent is forced to make a Non-Erotic
-Sensitivity Roll Every Turn this Trait is Active.
+Using the right amount of force, a Character can squeeze their Opponent's Neck with a Grapple Roll and skillfully asphyxiate them to give them dangerous pleasure. Targeting an Opponent’s Neck has the Same -40 Offensive Roll Penalty as Targeting their Head. Evasion is reduced to the Equivalent of having One Leg Bound and the Opponent is forced to make a Non-Erotic Sensitivity Roll Every Turn this Trait is Active.
 
-If Breath Play is still Active after 1 Turn, the Opponent will start receiving Penalties to All
-Offensive, Evasion, and Resistance Rolls. -5 per Turn Breath Play is Active. The Effect is
-Cumulative. Once freed, these Penalties will be removed at a rate of 5 per Turn.
+If Breath Play is still Active after 1 Turn, the Opponent will start receiving Penalties to All Offensive, Evasion, and Resistance Rolls. -5 per Turn Breath Play is Active. The Effect is Cumulative. Once freed, these Penalties will be removed at a rate of 5 per Turn.
 
 When combined with Lift, the Opponent will have their Attack Disabled.
 
@@ -1309,26 +1192,23 @@ Has a Chance to inflict Stunted.
 
 ~~~~
 Wrongful Insertion
+
 Corruption Stage: Perverse Or Higher
 
 Active | Violate Roll
-Just because it can go up there doesn’t mean it should. With enough creativity and
-determination, a Character can use Any Item with a Weight of 1 or Lighter as an Insertable.
-The Max Penetration for All Items is Stage 5.
+
+Just because it can go up there doesn’t mean it should. With enough creativity and determination, a Character can use Any Item with a Weight of 1 or Lighter as an Insertable. The Max Penetration for All Items is Stage 5.
 
 ~~~~
 Aphrodisiac Fluid
 
 Corruption Stage: Damned
+
 Active | Lewd Roll
 
-A Lewd Roll that consists of a concentrated liquid that when absorbed can cause the Opponent
-to lose themselves to pleasure. This will force the Opponent to make a Non-Erotic Sensitivity
-Roll with a -10 Modifier for Every Offensive Roll, Reactionary Roll, and Neutral Action
-made until they have made a Successful Resistance Roll against the Original Roll.
+A Lewd Roll that consists of a concentrated liquid that when absorbed can cause the Opponent to lose themselves to pleasure. This will force the Opponent to make a Non-Erotic Sensitivity Roll with a -10 Modifier for Every Offensive Roll, Reactionary Roll, and Neutral Action made until they have made a Successful Resistance Roll against the Original Roll.
 
-A Successful Roll on Oral will allow Lewd and Violate Rolls to force the Opponent to make
-Oral Sensitivity Rolls for the remainder of the Battle.
+A Successful Roll on Oral will allow Lewd and Violate Rolls to force the Opponent to make Oral Sensitivity Rolls for the remainder of the Battle.
 
 Has a Chance to inflict Heartache.
 
@@ -1339,56 +1219,58 @@ Corruption Stage: Damned
 
 Active | Lewd Roll
 
-A Lewd Roll that creates a concentrated cloud of aphrodisiac gas that increases Pleasure and
-adds to the Next Sensitivity Roll. How much depends on the Amount of Times the Opponent
-has been exposed to it during Battle.
+A Lewd Roll that creates a concentrated cloud of aphrodisiac gas that increases Pleasure and adds to the Next Sensitivity Roll. How much depends on the Amount of Times the Opponent has been exposed to it during Battle.
 
-PP | Roll Modifier
+| PP | Roll Modifier
 
-First | +10  +5
+First | +10 | +5
 
-Second | +20  +10
+Second | +20 | +10
 
-Third | +30  +15
+Third | +30 | +15
 
-Fourth (Max) | +40  +20
+Fourth (Max) | +40 | +20
 
-
-
-Any exposure to Aphrodisiac Breath will allow All Lewd and Violate Rolls to force the
-Opponent to make Oral Sensitivity Rolls for the Remainder of the Battle.
+Any exposure to Aphrodisiac Breath will allow All Lewd and Violate Rolls to force the Opponent to make Oral Sensitivity Rolls for the Remainder of the Battle.
 
 Has a Chance to inflict Heartache.
 
 Opponent must be Near. Can be Stacked.
+
 ~~~~
 Pheromone Attraction
+
 Corruption Stage: Damned
 
 Passive
-Their enticing scent makes it difficult for Any Opponent to leave their presence. All Near
-Opponents must make a Resistance Roll of 50 Or Greater before their Post to Determine if
-they can change their Position.
+
+Their enticing scent makes it difficult for Any Opponent to leave their presence. All Near Opponents must make a Resistance Roll of 50 Or Greater before their Post to Determine if they can change their Position.
+
 Has a Chance to inflict Vulnerable.
 
 Item Mastery
 
 Quick Draw
+
 Passive
+
 Equipping Items or Toggling Integrated Items On requires One Less AP.
 
 ~~~~
 Quick Retrieval
+
 Passive
+
 Any Dropped Item can be picked up and Equipped without spending any AP.
+
 Item must be Near.
 
 ~~~~
 Blinding Draw
+
 Active
 
-Upon Equipping an Item or Toggling On an Integrated Item, it can be used Once immediately
-afterwards for 0 AP. Can only be triggered Once per Turn.
+Upon Equipping an Item or Toggling On an Integrated Item, it can be used Once immediately afterwards for 0 AP. Can only be triggered Once per Turn.
 
 ~~~~
 Swift Withdraw
@@ -1402,63 +1284,53 @@ Think Fast
 
 Active | Attack Roll
 
-Equipped Weapons, Shinobi No Jutsu: Disruption Items, and Explosives can be thrown
-directly at Far Characters with an Attack Roll to inflict Physical Damage. Alternatively, All
-Items can be harmlessly tossed at Far Allies or any Far Position away from the Character.
-Targeted Characters can either defend against the incoming Item or Intercept it with a Grapple
-Roll. Intercepting will not only allow them to avoid taking Damage but also Equip the Item if
-they so choose. Choosing to Intercept does come with a risk. They will be unable to Barrier or
-Shield themselves if they Fail to Intercept the Item and will take Double Damage.
+Equipped Weapons, Shinobi No Jutsu: Disruption Items, and Explosives can be thrown directly at Far Characters with an Attack Roll to inflict Physical Damage. Alternatively, All Items can be harmlessly tossed at Far Allies or any Far Position away from the Character. Targeted Characters can either defend against the incoming Item or Intercept it with a Grapple Roll. Intercepting will not only allow them to avoid taking Damage but also Equip the Item if they so choose. Choosing to Intercept does come with a risk. They will be unable to Barrier or Shield themselves if they Fail to Intercept the Item and will take Double Damage.
 
 All Items can be thrown to Damage Opponents if the Character has Combat Pragmatist.
 
-Except for Explosives, unless the Item is Intercepted, it will be considered Dropped at the
-Position it was tossed at.
+Except for Explosives, unless the Item is Intercepted, it will be considered Dropped at the Position it was tossed at.
 
 Cannot be used with Whirlwind Dance.
 
 ~~~~
 Right Back At Ya
+
 Active | Requires Think Fast
-Items thrown with Think Fast using an Attack Roll can boomerang back to the Character as
-long as it hasn’t been Intercepted. If the Item had been dodged with an Evasion Roll by the
-Chosen Target, the Character who threw the Item can choose to Target Them Again or pick a
-Different Target for the Item to hit on its return journey on their Next Turn for 0 AP. Damage
-for the return trip is limited to the Extra Damage of the Item itself.
-Be careful. Having Any Body Part Bound will hamper their ability to catch their own returning
-Item. They will need to either Intercept it with a Grapple Roll or avoid it with an Evasion Roll.
-Avoiding will cause it to crash into the ground Near them, making it a Dropped Item.
+
+Items thrown with Think Fast using an Attack Roll can boomerang back to the Character as long as it hasn’t been Intercepted. If the Item had been dodged with an Evasion Roll by the Chosen Target, the Character who threw the Item can choose to Target Them Again or pick a Different Target for the Item to hit on its return journey on their Next Turn for 0 AP. Damage for the return trip is limited to the Extra Damage of the Item itself.
+
+Be careful. Having Any Body Part Bound will hamper their ability to catch their own returning Item. They will need to either Intercept it with a Grapple Roll or avoid it with an Evasion Roll. Avoiding will cause it to crash into the ground Near them, making it a Dropped Item.
+
 Failure to Intercept or Avoid will cause it smack into them, inflicting Damage onto them.
-Can be used with Whirlwind Dance, but will require Multiple Items to toss at Each Target and
-Quick Draw to use Unequipped Items.
+
+Can be used with Whirlwind Dance, but will require Multiple Items to toss at Each Target and Quick Draw to use Unequipped Items.
+
 Cannot be used Integrated Items.
 
 ~~~~
 Disposable Weapon
+
 Active | Cost: 0 AP | Requires a Weapon
-By abusing and pushing their Weapon past its limit, they can greatly increase its Extra Damage
-by Triple the Amount. This comes at the Cost of its destruction, reducing its HP to 0.
+
+By abusing and pushing their Weapon past its limit, they can greatly increase its Extra Damage by Triple the Amount. This comes at the Cost of its destruction, reducing its HP to 0.
 
 ~~~~
 Hoarder
+
 Passive
-The Character has somehow managed to figure out how to carry around an entire store’s worth
-of gear. WC is Doubled.
+
+The Character has somehow managed to figure out how to carry around an entire store’s worth of gear. WC is Doubled.
 
 ~~~~
 Scavenger
 
 Active | Cost: 1 AP | Neutral Action
 
-They call it trash. You call it treasure. The Character can search their surroundings for any
-nearby Items that can be of use Once per Turn. All are considered Unique Items but don’t
-mistake that for usefulness. They pale in comparison to most standard Items, but as the saying
-goes; beggars cannot be choosers.
+They call it trash. You call it treasure. The Character can search their surroundings for any nearby Items that can be of use Once per Turn. All are considered Unique Items but don’t mistake that for usefulness. They pale in comparison to most standard Items, but as the saying goes; beggars cannot be choosers.
 
-First they will make Two Dice Rolls; a 6 Sided Dice To Determine the Item Category and a 6
-Sided Dice to Determine its Weight.
+First they will make Two Dice Rolls; a 6 Sided Dice To Determine the Item Category and a 6 Sided Dice to Determine its Weight.
 
-Type of Item
+| Type of Item
 
 1 | Something Dangerous
 
@@ -1472,27 +1344,27 @@ Type of Item
 
 6 | Roll again.
 
-Weight
+| Weight
 
-1  Feathery
+1 | Feathery
 
-2  Light
+2 | Light
 
-3  Medium
+3 | Medium
 
-4  Heavy
+4 | Heavy
 
-5  Cumbersome
+5 | Cumbersome
 
-6  Leaden
+6 | Leaden
 
 Next they will Roll a Third Dice based on the Item Category they had randomly gotten earlier.
+
 Something Dangerous
 
-This Item can be used as a Dubious Weapon. These Dubious Weapons have only
-Handedness and EPD. First, Roll a 2 Sided Dice to Determine its Handedness.
+This Item can be used as a Dubious Weapon. These Dubious Weapons have only Handedness and EPD. First, Roll a 2 Sided Dice to Determine its Handedness.
 
-Handedness
+| Handedness
 
 1 | One-Handed
 
@@ -1500,62 +1372,51 @@ Handedness
 
 Next, Roll Two 7 Sided Dice to Determine its OD and EPD.
 
-OD | EPD
+| OD | EPD
 
-1  5 | +1
+1 | 5 | +1
 
-2  10 | +2
+2 | 10 | +2
 
-3  20 | +4
+3 | 20 | +4
 
-4  40 | +8
+4 | 40 | +8
 
-5  80 | +16
+5 | 80 | +16
 
-6  160  +32
+6 | 160 | +32
 
-7  320  +64
+7 | 320 | +64
 
 Something Sturdy
 
-This Item would make for a decent Dubious Shield. Against Any Offensive Roll, the
-Character will be capable of making An Additional Roll for their Dubious Shield. This
-Shield Roll will always be done with a 100 Sided Dice and is classified as a
-Reactionary Roll. Succeeding this Roll will allow them to use their Dubious Shield to
-block the incoming Offensive Roll.
+This Item would make for a decent Dubious Shield. Against Any Offensive Roll, the Character will be capable of making An Additional Roll for their Dubious Shield. This Shield Roll will always be done with a 100 Sided Dice and is classified as a Reactionary Roll. Succeeding this Roll will allow them to use their Dubious Shield to block the incoming Offensive Roll.
 
 Roll a 6 Sided Dice to Determine its OD.
-OD
 
-1  10
+| OD
 
-2  25
+1 | 10
 
-3  50
+2 | 25
 
-4  100
+3 | 50
 
-5  200
+4 | 100
 
-6  400
+5 | 200
 
-OD is only reduced by Spell or Physical Attacks. They are incapable of Negating
-Damage like a real Shield.
+6 | 400
 
-The Limb the Dubious Shield is Equipped to will receive a Quarter (Rounded Down) of
-the Damage that had been inflicted on the Dubious Shield. For Arms, If they have Any
-Lower Arm Armor Pieces Equipped, the Damage will be absorbed by them. This
-Damage will not force the Character to Drop their Dubious Shield. They will only Drop
-their Dubious Shield if the HP of their Limb is Reduced to Zero.
+OD is only reduced by Spell or Physical Attacks. They are incapable of Negating Damage like a real Shield.
 
-Damage that exceeds its OD will break it, but it will still protect the Character from the
-Attack.
+The Limb the Dubious Shield is Equipped to will receive a Quarter (Rounded Down) of the Damage that had been inflicted on the Dubious Shield. For Arms, If they have Any Lower Arm Armor Pieces Equipped, the Damage will be absorbed by them. This Damage will not force the Character to Drop their Dubious Shield. They will only Drop their Dubious Shield if the HP of their Limb is Reduced to Zero.
+
+Damage that exceeds its OD will break it, but it will still protect the Character from the Attack.
 
 Any Limb Equipped with a Dubious Shield cannot be used to perform Offensive Rolls.
 
-Rune Trap, and Devious Trap can Bypass Dubious Shields. Fulgur can do Full
-Damage to both the Dubious Shield and Limb its Equipped to. Imbuing Fulgur to a
-Dubious Shield will prevent it from being Bypassed by Fulgur.
+Rune Trap, and Devious Trap can Bypass Dubious Shields. Fulgur can do Full Damage to both the Dubious Shield and Limb its Equipped to. Imbuing Fulgur to a Dubious Shield will prevent it from being Bypassed by Fulgur.
 
 Dubious Shields can Negate the following:
 
@@ -1567,81 +1428,19 @@ Dubious Shields can Negate the following:
 
 Something Edible
 
-This Dubious Consumable might be safe to eat. Stuff your Mouth for 1 AP. Opponents
-can be force fed with a Violate Roll. A Successful Violate Roll can be Challenged with
-an Oral Struggle Roll as a last ditch effort to prevent having something unwanted
-jammed down their throat.
-Roll a 60 Sided Dice to Determine its Effect and a 2 Sided Dice to see if it gives a
-Positive or Negative Effect. If an Effect between 1 ~ 23 is chosen, Roll a 5 Sided Dice
-and multiply the Effect with the number given.
-Next use a 5 Sided Dice to Determine the Turn Duration of said Effect. Once used, the
-Dubious Consumable is permanently gone.
+This Dubious Consumable might be safe to eat. Stuff your Mouth for 1 AP. Opponents can be force fed with a Violate Roll. A Successful Violate Roll can be Challenged with an Oral Struggle Roll as a last ditch effort to prevent having something unwanted jammed down their throat.
+
+Roll a 60 Sided Dice to Determine its Effect and a 2 Sided Dice to see if it gives a Positive or Negative Effect. If an Effect between 1 ~ 23 is chosen, Roll a 5 Sided Dice and multiply the Effect with the number given.
+
+Next use a 5 Sided Dice to Determine the Turn Duration of said Effect. Once used, the Dubious Consumable is permanently gone.
 
 Full Effect Table
 
-HP
-Restore or Reduce (Rounded Down) 20% of Max Total HP of Character.
-
-Mana
-Restore or Reduce (Rounded Down) 20% of Max Total Mana of Character.
-
-PP
-Increase or Decrease by 50.
-
-WC
-Increase or Decrease by 6.
-
-Corruption
-Increase or Decrease by 5.
-
-Base Physical Damage
-Increase or Decrease by 4.
-
-Spell Damage
-Increase or Decrease by 4.
-
-Physical Damage Received
-Increase or Decrease by 10.
-Spell Damage Received
-
-Increase or Decrease by 10.
-Offensive Roll
-
-Increase or Decrease One Specific Roll by 4.
-Reactionary Roll
-
-Increase or Decrease One Specific Roll by 4.
-Elemental
-
-Gives or Removes 1 Pure or Corrupted Elemental.
-Status Effect
-
-Removes or Inflicts 1 Specific Status Effect on Character. The behavior of some
-Status Effects do differ when inflicted due to being Consumed.
-Frigid
-
-Halve (Rounded Down) All Offensive Rolls.
-Brittle
-
-Will affect All Body Parts.
-Chilled
-
-Halve (Rounded Down) All Reactionary Rolls.
-Petrified
-
-Will affect All Body Parts except the Head.
-Bleed
-
-Will affect All Body Parts.
-Broken
-Will affect All Arms and Legs.
-
-Severed
-Will affect All Tentacles, Tails, and Tongues.
+HP Restore or Reduce (Rounded Down) 20% of Max Total HP of Character. Mana Restore or Reduce (Rounded Down) 20% of Max Total Mana of Character. PP Increase or Decrease by 50. WC Increase or Decrease by 6. Corruption Increase or Decrease by 5. Base Physical Damage Increase or Decrease by 4. Spell Damage Increase or Decrease by 4. Physical Damage Received Increase or Decrease by 10. Spell Damage Received Increase or Decrease by 10. Offensive Roll Increase or Decrease One Specific Roll by 4. Reactionary Roll Increase or Decrease One Specific Roll by 4. Elemental Gives or Removes 1 Pure or Corrupted Elemental. Status Effect Removes or Inflicts 1 Specific Status Effect on Character. The behavior of some Status Effects do differ when inflicted due to being Consumed. Frigid Halve (Rounded Down) All Offensive Rolls. Brittle Will affect All Body Parts. Chilled Halve (Rounded Down) All Reactionary Rolls. Petrified Will affect All Body Parts except the Head. Bleed Will affect All Body Parts. Broken Will affect All Arms and Legs. Severed Will affect All Tentacles, Tails, and Tongues.
 
 Roll Table
 
-Effect
+| Effect
 
 1 | HP
 
@@ -1661,112 +1460,113 @@ Effect
 
 9 | SP Received
 
-10  Attack
+10 | Attack
 
-11  Lewd
+11 | Lewd
 
-12  Curse
+12 | Curse
 
-13  Grapple
+13 | Grapple
 
-14  Violate
+14 | Violate
 
-15  Evasion
+15 | Evasion
 
-16  Escape
+16 | Escape
 
-17  Struggle
+17 | Struggle
 
-18  Resistance
-19  Sensitivity
+18 | Resistance
 
-20  Barrier
+19 | Sensitivity
 
-21  Chastity Barrier
+20 | Barrier
 
-22  Shield
+21 | Chastity Barrier
 
-23  Damage Negation
+22 | Shield
 
-24  Pure Incendium
+23 | Damage Negation
 
-25  Pure Fulgur
+24 | Pure Incendium
 
-26  Pure Glacialis
+25 | Pure Fulgur
 
-27  Pure Terra
+26 | Pure Glacialis
 
-28  Pure Ventus
+27 | Pure Terra
 
-29  Pure Nympha
+28 | Pure Ventus
 
-30  Sacratus
+29 | Pure Nympha
 
-31  Corrupted Incendium
+30 | Sacratus
 
-32  Corrupted Fulgur
+31 | Corrupted Incendium
 
-33  Corrupted Glacialis
+32 | Corrupted Fulgur
 
-34  Corrupted Terra
+33 | Corrupted Glacialis
 
-35  Corrupted Ventus
+34 | Corrupted Terra
 
-36  Corrupted Nympha
+35 | Corrupted Ventus
 
-37  Malignus
+36 | Corrupted Nympha
 
-38  Mana Burn
+37 | Malignus
 
-39  Paralyzed
+38 | Mana Burn
 
-40  Frigid
+39 | Paralyzed
 
-41  Brittle
+40 | Frigid
 
-42  Lightheaded
+41 | Brittle
 
-43  Wet
+42 | Lightheaded
 
-44  Dazzled
-45  Flushed
+43 | Wet
 
-46  Ahegao
+44 | Dazzled
 
-47  Chilled
+45 | Flushed
 
-48  Petrified
+46 | Ahegao
 
-49  Airhead
+47 | Chilled
 
-50  Thirsty
+48 | Petrified
 
-51  Mindbreak
+49 | Airhead
 
-52  Bleed
+50 | Thirsty
 
-53  Concussed
+51 | Mindbreak
 
-54  Broken
+52 | Bleed
 
-55  Severed
+53 | Concussed
 
-56  Knock Down
+54 | Broken
 
-57  Heartache
+55 | Severed
 
-58  Stunted
+56 | Knock Down
 
-59  Vulnerable
+57 | Heartache
 
-60  Weakness
+58 | Stunted
+
+59 | Vulnerable
+
+60 | Weakness
 
 Something Questionable
 
-A Dubious Pacification Equipment that makes you question why it's there. Roll a 72
-Sided Dice to Determine what you get.
+A Dubious Pacification Equipment that makes you question why it's there. Roll a 72 Sided Dice to Determine what you get.
 
-Pacification Equipment
+| Pacification Equipment
 
 1 | Blindfold
 
@@ -1777,6 +1577,7 @@ Pacification Equipment
 4 | Obedience Collar
 
 5 | Shock Collar
+
 6 | Shock Collar Remote
 
 7 | Victim Collar
@@ -1785,180 +1586,163 @@ Pacification Equipment
 
 9 | Ball Gag
 
-10  Ring Gag
+10 | Ring Gag
 
-11  Dildo Gag
+11 | Dildo Gag
 
-12  Strap-On Gag
+12 | Strap-On Gag
 
-13  Funnel Gag
+13 | Funnel Gag
 
-14  Tentacle Gag: Aphrodisiac Cum
+14 | Tentacle Gag: Aphrodisiac Cum
 
-15  Tentacle Gag: Brainwashing Cum
+15 | Tentacle Gag: Brainwashing Cum
 
-16  Tentacle Gag: Invigorating Cum
+16 | Tentacle Gag: Invigorating Cum
 
-17  Tentacle Gag: Purifying Cum
+17 | Tentacle Gag: Purifying Cum
 
-18  Tentacle Gag: Corrupting Cum
+18 | Tentacle Gag: Corrupting Cum
 
-19  Wand Vibrator
+19 | Wand Vibrator
 
-20  Clitoral Vibrator
+20 | Clitoral Vibrator
 
-21  Rabbit Vibrator
+21 | Rabbit Vibrator
 
-22  Bullet Vibrator
+22 | Bullet Vibrator
 
-23  Egg Vibrator
+23 | Egg Vibrator
 
-24  Payload Vibrator: Aphrodisiac Cum
+24 | Payload Vibrator: Aphrodisiac Cum
 
-25  Payload Vibrator: Brainwashing Cum
+25 | Payload Vibrator: Brainwashing Cum
 
-26  Payload Vibrator: Invigorating Cum
+26 | Payload Vibrator: Invigorating Cum
 
-27  Payload Vibrator: Purifying Cum
+27 | Payload Vibrator: Purifying Cum
 
-28  Payload Vibrator: Corrupting Cum
+28 | Payload Vibrator: Corrupting Cum
 
-29  Nipple Ring Vibrator
+29 | Nipple Ring Vibrator
 
-30  Clit Ring Vibrator
+30 | Clit Ring Vibrator
 
-31  Vibrator Remote
+31 | Vibrator Remote
 
-32  Strap-On Dildo: Normal
-33  Strap-On Dildo: Magical
+32 | Strap-On Dildo: Normal
 
-34  Strap-On Dildo: Cursed
+33 | Strap-On Dildo: Magical
 
-35  Double Sided Dildo
+34 | Strap-On Dildo: Cursed
 
-36  Exotic Dildo
+35 | Double Sided Dildo
 
-37  Cursed Dildo
+36 | Exotic Dildo
 
-38  Bad Dildo
+37 | Cursed Dildo
 
-39  Pussy Onahole: Tight
+38 | Bad Dildo
 
-40  Pussy Onahole: Adjustable Suckage
+39 | Pussy Onahole: Tight
 
-41  Pussy Onahole: Pleasure Bumps
+40 | Pussy Onahole: Adjustable Suckage
 
-42  Pussy Onahole: Soft
+41 | Pussy Onahole: Pleasure Bumps
 
-43  Mouth Onahole: Living Tongue
+42 | Pussy Onahole: Soft
 
-44  Mouth Onahole: Super Suckage
+43 | Mouth Onahole: Living Tongue
 
-45  Mouth Onahole: Warm
+44 | Mouth Onahole: Super Suckage
 
-46  Mouth Onahole: Lubricated
+45 | Mouth Onahole: Warm
 
-47  Ass Onahole: Extra Thick
+46 | Mouth Onahole: Lubricated
 
-48  Ass Onahole: Fuckable Cheeks
+47 | Ass Onahole: Extra Thick
 
-49  Ass Onahole: Gripping
+48 | Ass Onahole: Fuckable Cheeks
 
-50  Ass Onahole: Irresistibly Tight
+49 | Ass Onahole: Gripping
 
-51  Voodoo Onahole
+50 | Ass Onahole: Irresistibly Tight
 
-52  Mimic Onahole
+51 | Voodoo Onahole
 
-53  Stretchable Onahole
+52 | Mimic Onahole
 
-54  Anal Beads
+53 | Stretchable Onahole
 
-55  Crystal Butt Plug
+54 | Anal Beads
 
-56  Tail Butt Plug
+55 | Crystal Butt Plug
 
-57  Lube
+56 | Tail Butt Plug
 
-58  Aphrodisiac Oil
+57 | Lube
 
-59  Sedative Oil
-60  Brainwash Oil
+58 | Aphrodisiac Oil
 
-61  Tape
+59 | Sedative Oil
 
-62  Handcuffs
+60 | Brainwash Oil
 
-63  Enchanted Rope
+61 | Tape
 
-64  Hardening Glue
+62 | Handcuffs
 
-65  Steel Chains
+63 | Enchanted Rope
 
-66  Titanium Carbon Fiber Net
+64 | Hardening Glue
 
-67  Paddle
+65 | Steel Chains
 
-68  Cane
+66 | Titanium Carbon Fiber Net
 
-69  Balanced Flogger
+67 | Paddle
 
-70  Ball Handle Flogger
+68 | Cane
 
-71  Cat O' Nine Tails Flogger
+69 | Balanced Flogger
 
-72  Leather Bullwhip
+70 | Ball Handle Flogger
+
+71 | Cat O' Nine Tails Flogger
+
+72 | Leather Bullwhip
 
 Junk
-This Item is Unique in the worst way possible. All Junk has 1 OD and is considered a Held
-Item. Their Effect is Active as long as they are on their person regardless if they are Equipped
-or not. Roll a 6 Sided Dice to Determine its Category
+
+This Item is Unique in the worst way possible. All Junk has 1 OD and is considered a Held Item. Their Effect is Active as long as they are on their person regardless if they are Equipped or not. Roll a 6 Sided Dice to Determine its Category
 
 Full Effect Table
 
-Useless
-Does nothing but take up space.
-
-Viscous
-AP Cost for Equipping, Unequipping, and Dropping Items is Doubled.
-
-Horribly Smelly
-Take 2 True Damage to Head Every Turn.
-Unnecessarily Big
-
-WC is Halved (Rounded Down).
-Cursed
-
-All Opponents can use 100 Sided Dice Curse Rolls against Character.
-Jagged
-
-Will inflict a Garrented Bleed on the Body Part it is Equipped to. Does not affect
-Character if they are Immune.
+Useless Does nothing but take up space. Viscous AP Cost for Equipping, Unequipping, and Dropping Items is Doubled. Horribly Smelly Take 2 True Damage to Head Every Turn. Unnecessarily Big WC is Halved (Rounded Down). Cursed All Opponents can use 100 Sided Dice Curse Rolls against Character. Jagged Will inflict a Garrented Bleed on the Body Part it is Equipped to. Does not affect Character if they are Immune.
 
 Roll Table
 
-Effect
+| Effect
 
-1  Useless
+1 | Useless
 
-2  Viscous
+2 | Viscous
 
-3  Horribly Smelly
+3 | Horribly Smelly
 
-4  Unnecessarily Big
+4 | Unnecessarily Big
 
-5  Cursed
+5 | Cursed
 
-6  Jagged
+6 | Jagged
 
 ~~~~
 Combat Pragmatist
 
 Active | Attack Roll
 
-Anything can be used as a Weapon if you try hard enough. The Character can use Attack
-Rolls with Any Item to Damage Opponents. Their Extra Physical Damage is Determined by
-their Weight.
+Anything can be used as a Weapon if you try hard enough. The Character can use Attack Rolls with Any Item to Damage Opponents. Their Extra Physical Damage is Determined by their Weight.
+
 Item Weight x 2 = Extra Physical Damage
 
 Items with 0 Weight will inflict +1 Extra Physical Damage.
@@ -1968,19 +1752,15 @@ Combo Craft
 
 Active
 
-With a bit of ingenuity, a Character can take Two Items and combine them together either
-during a Successful Short Rest or Long Rest to create an Unique Combo Item that has the
-properties of both.
-When combining, one Item must be designated as the Base Item and the other as the Craft
-Item. This will Determine the Stats, Effects, Method of Use, and Stability of the newly created
-Combo Item.
+With a bit of ingenuity, a Character can take Two Items and combine them together either during a Successful Short Rest or Long Rest to create an Unique Combo Item that has the properties of both.
+
+When combining, one Item must be designated as the Base Item and the other as the Craft Item. This will Determine the Stats, Effects, Method of Use, and Stability of the newly created Combo Item.
 
 A Combo Item cannot be used in the creation of another Combo Item.
 
 Stats
 
-The Secondary Category (Held / Wearable / Insertable) and Most Stats of the Combo
-Item are derived directly from the Base Item. This includes:
+The Secondary Category (Held / Wearable / Insertable) and Most Stats of the Combo Item are derived directly from the Base Item. This includes:
 
 - ID
 - MM
@@ -1990,13 +1770,11 @@ Weight is a combination of Both the Base and Craft Item.
 
 Effects
 
-The effects from Both Items are inherited by the Combo Item. Any Effect that will
-Permanently Destroy the Item upon use will not occur if it is inherited from a Craft
-Item.
+The effects from Both Items are inherited by the Combo Item. Any Effect that will Permanently Destroy the Item upon use will not occur if it is inherited from a Craft Item.
 
 Method of Use
-A Combo Item can have Effects with multiple different ways to trigger them. What
-Method is used depends on the combination of Passive and Active Effects.
+
+A Combo Item can have Effects with multiple different ways to trigger them. What Method is used depends on the combination of Passive and Active Effects.
 
 Passive / Passive
 
@@ -2004,77 +1782,67 @@ Will work as normal without the need to Spend AP or make Rolls.
 
 Active / Passive
 
-The Combo Item will Spend AP or make Rolls derived from the Base or Craft
-Item with the Active Effect. This will only trigger the Active Effect. Its Passive
-Effect will work as normal without the need to Spend AP or make Rolls.
+The Combo Item will Spend AP or make Rolls derived from the Base or Craft Item with the Active Effect. This will only trigger the Active Effect. Its Passive Effect will work as normal without the need to Spend AP or make Rolls.
 
 Active / Active
 
-The Combo Item will Spend AP or make Rolls derived by the Base Item. This
-will trigger Both Effects from the Base and Craft Item at Once.
+The Combo Item will Spend AP or make Rolls derived by the Base Item. This will trigger Both Effects from the Base and Craft Item at Once.
 
 Stability
 
-Because of the makeshift nature of its creation, a Combo Item can only be used for so
-long before they start to fall apart and revert back into the Base Item. How they degrade
-depends on whether the Base Item is Held or Wearable.
+Because of the makeshift nature of its creation, a Combo Item can only be used for so long before they start to fall apart and revert back into the Base Item. How they degrade depends on whether the Base Item is Held or Wearable.
 
 Held
 
-Has a Limited Amount of Uses. How many times it can be used is Directly
-Equivalent to the Weight of the Combo Item. If the Combo Item has Zero
-Weight or its Base Item is an Explosive, it will be given One Use.
+Has a Limited Amount of Uses. How many times it can be used is Directly Equivalent to the Weight of the Combo Item. If the Combo Item has Zero Weight or its Base Item is an Explosive, it will be given One Use.
 
-Uses can be Restored back to Max during a Successful Short Rest or Long
-Rest. Choosing to Restore their existing Combo Items will, however, prevent
-the Character from creating new ones during that Rest.
+Uses can be Restored back to Max during a Successful Short Rest or Long Rest. Choosing to Restore their existing Combo Items will, however, prevent the Character from creating new ones during that Rest.
 
 Wearable
 
-Will revert back into the Base Item upon having its ID reduced to Half or Below
-its Max Total.
+Will revert back into the Base Item upon having its ID reduced to Half or Below its Max Total.
 
-Below is a chart that details what combinations between Item Categories are capable.
-Characters who possess either Item Shift or Material Alteration can combine Almost Every
-Item in any way they please regardless of how illogical the combination with Two Casts of
-either Spell. The exception is Unique Items.
-Weapon  Shield  Consumable Explosive  Medical  Ammo | Craft | Accessory  Ordinary | Supernatural High Tech  Pacification  Narrative  Unique
-Equipment
-Weapon | Yes | Yes | No | Yes | No | No | Clothing | No | Yes | Yes  Yes | Yes | Yes
-Yes | No | No | No | Yes | Yes | Yes | Yes
-Shield | Yes | No | No | Yes | Yes | No | No | No | No | Yes  Yes | No | Yes | No
-No | No | No | No | No | No | No | Yes | No
-Consumable | No | No | Yes  Yes | Yes | No | No | No | No | No | No | No | Yes | No
-No | No | Yes | No | No | No | No | Yes | Yes
-Explosive | Yes | Yes | No | Yes | No | No | No | Yes | Yes | No | No | No | Yes | Yes
-Yes | No | No | No | Yes | Yes | Yes | Yes | Yes
-Medical | No | No | Yes  Yes | No | No | Yes | No | Yes | No | No | No | Yes | Yes
-No | No | No | No | No | Yes | Yes | Yes | Yes
-Ammo | No | No | No | Yes | No | No | No | No | Yes | No | No | Yes | Yes | Yes
-No | Yes
-Base Clothing  Yes | No | No | Yes | No | No | No | No | Yes  Yes | Yes | Yes
+Below is a chart that details what combinations between Item Categories are capable. Characters who possess either Item Shift or Material Alteration can combine Almost Every Item in any way they please regardless of how illogical the combination with Two Casts of either Spell. The exception is Unique Items.
 
-Accessory | Yes | Yes | No | Yes | Yes | Yes | No | Yes | Yes  Yes | Yes | Yes
-Yes | No | No | Yes | Yes | No
-Ordinary | Yes | No | Yes | Yes | Yes  Yes
-Yes
-Supernatural | Yes | No | Yes | Yes  Yes
+Craft
 
-High Tech | Yes | No | Yes | Yes  Yes
+Base | | Weapon | Shield | Consumable | Explosive | Medical | Ammo | Clothing | Accessory | Ordinary | Supernatural | High Tech | Pacification Equipment | Narrative | Unique
 
-Pacification | Yes | No | Yes | No | No | No | Yes
-Equipment
+Weapon | Yes | Yes | No | Yes | No | No | No | No | Yes | Yes | Yes | Yes | Yes | Yes
 
-Narrative | Yes | Yes  Yes | Yes | Yes  Yes | Yes
+Shield | Yes | Yes | No | Yes | No | No | No | No | Yes | Yes | Yes | No | Yes | Yes
 
-Unique | Yes | No | Yes | Yes | Yes  Yes | Yes
+Consumable | No | No | Yes | Yes | Yes | No | No | No | No | No | No | No | Yes | No
+
+Explosive | Yes | No | No | Yes | No | No | No | No | No | No | No | No | Yes | No
+
+Medical | No | No | Yes | Yes | Yes | No | No | No | No | No | No | No | Yes | No
+
+Ammo | No | No | No | Yes | No | Yes | No | No | No | No | No | No | Yes | Yes
+
+Clothing | Yes | Yes | No | Yes | No | No | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes
+
+Accessory | Yes | Yes | No | Yes | No | No | No | Yes | Yes | Yes | Yes | No | Yes | Yes
+
+Ordinary | Yes | No | No | Yes | No | No | No | No | Yes | Yes | Yes | Yes | Yes | Yes
+
+Supernatural | Yes | No | No | Yes | No | No | No | No | Yes | Yes | Yes | Yes | Yes | Yes
+
+High Tech | Yes | No | No | Yes | No | No | No | No | Yes | Yes | Yes | Yes | Yes | Yes
+
+Pacification Equipment | Yes | No | No | Yes | No | No | No | No | No | No | No | Yes | Yes | Yes
+
+Narrative | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes
+
+Unique | Yes | Yes | No | Yes | No | No | Yes | Yes | Yes | Yes | Yes | Yes | Yes | No
 
 ~~~~
 Mouthful
+
 Passive
-Just a tad unsanitary. Held Items can be Equipped to and used with their Head. If willing,
-Wearable Items can be Held. Equipping an Item in their Mouth will prevent Oral Penetration
-and the use of the following:
+
+Just a tad unsanitary. Held Items can be Equipped to and used with their Head. If willing, Wearable Items can be Held. Equipping an Item in their Mouth will prevent Oral Penetration and the use of the following:
+
 - Sticks & Stones
 - Come Get Some
 - High-Pitched Shriek
@@ -2100,48 +1868,51 @@ Right To Bear Legs
 
 Passive | Requires Battle Dancer.
 
-Armed literally from head to toe. Held Items can be Equipped and used with their Legs. Even
-Wearable Items can be Held.
+Armed literally from head to toe. Held Items can be Equipped and used with their Legs. Even Wearable Items can be Held.
 
 ~~~~
 Blacksmith
 
 Active
 
-A Character can repair Weapons, Shields, and Armor Pieces without using Mana with a little
-bit of hard work and ingenuity. The Amount of ID regained is Determined by a Dice Roll and its
-Size is Equivalent to its Max Total ID.
+A Character can repair Weapons, Shields, and Armor Pieces without using Mana with a little bit of hard work and ingenuity. The Amount of ID regained is Determined by a Dice Roll and its Size is Equivalent to its Max Total ID.
 
 Can Only be used Once Per Item during a Successful Short Rest or Long Rest.
+
 ~~~~
 Handyman
+
 Active
-A Character can mend Apparel, Ordinary, Pacification Equipment, and Something without
-using Mana with a can-do attitude and some elbow grease. The Amount of ID regained is
-Determined by a Dice Roll and its Size is Equivalent to its Max Total ID.
+
+A Character can mend Apparel, Ordinary, Pacification Equipment, and Something without using Mana with a can-do attitude and some elbow grease. The Amount of ID regained is Determined by a Dice Roll and its Size is Equivalent to its Max Total ID.
+
 Can Only be used Once Per Item during a Successful Short Rest or Long Rest.
 
 ~~~~
 Tinker
+
 Active
-A Character can restore High Tech, Metallic Frame, Cybernetic Body Parts, R.A.P.E,
-Transformative Mech Suit, and Power Armor without using Mana with their technical
-knowledge. The Amount of HP or ID regained is Determined by a Dice Roll and its Size is
-Equivalent to its Max Total HP or ID.
+
+A Character can restore High Tech, Metallic Frame, Cybernetic Body Parts, R.A.P.E, Transformative Mech Suit, and Power Armor without using Mana with their technical knowledge. The Amount of HP or ID regained is Determined by a Dice Roll and its Size is Equivalent to its Max Total HP or ID.
+
 Can Only be used Once Per Item during a Successful Short Rest or Long Rest.
 
 ~~~~
 Lighten Load
+
 Passive
-With nothing weighting the Character down, their movements when Attacking are graceful and
-smooth. Every point of Weight left unused will give them an Attack Roll Bonus.
+
+With nothing weighting the Character down, their movements when Attacking are graceful and smooth. Every point of Weight left unused will give them an Attack Roll Bonus.
+
 Every 2 Unused Points of WC = +1 Attack
 
 ~~~~
 Burdened Blow
+
 Passive
-Turn that extra Weight into something useful. Every point of Weight over their WC limit will give
-Extra Physical Damage Bonus.
+
+Turn that extra Weight into something useful. Every point of Weight over their WC limit will give Extra Physical Damage Bonus.
+
 Every 1 Point Over WC = +2 Extra Physical Damage
 
 ~~~~
@@ -2149,36 +1920,38 @@ Breathless Succession
 
 Active | Requires 6 Combined Physical Traits from either Technique or Item Mastery.
 
-All Held Items that use the Same Roll Type can be used All at Once for the Same Amount of
-AP it would Cost to Use One. The Character can choose to either Roll for Each Item or use a
-Single Roll for all of them.
+All Held Items that use the Same Roll Type can be used All at Once for the Same Amount of AP it would Cost to Use One. The Character can choose to either Roll for Each Item or use a Single Roll for all of them.
 
 ~~~~
 Massage Therapist
+
 Corruption Stage: Blemished Or Higher
 
 Active
-The Character knows how to skillfully use their tools to render Opponents into a quivering mess.
-All Pacification Equipment initiated by Lewd Rolls can be initiated Twice in a Row for 1 AP.
+
+The Character knows how to skillfully use their tools to render Opponents into a quivering mess. All Pacification Equipment initiated by Lewd Rolls can be initiated Twice in a Row for 1 AP.
 
 ~~~~
-Professional Dom  Corruption Stage: Blemished Or Higher
+Professional Dom
+
+Corruption Stage: Blemished Or Higher
+
 Active
-The Character is quite adept at filling holes. All Pacification Equipment initiated by Violate
-Rolls will advance Two Stages with a Successful Roll.
+
+The Character is quite adept at filling holes. All Pacification Equipment initiated by Violate Rolls will advance Two Stages with a Successful Roll.
 
 ~~~~
 Natural Lube
+
 Active | Cost: 1 AP | Neutral Action
 
 Corruption Stage: Sinful Or Higher
-Using their own bodily fluids, they can give any Pacification Equipment initiated by Violate
-Rolls a +10 to the Roll for the remainder of the Battle. Can be Stacked up to Three Times.
+
+Using their own bodily fluids, they can give any Pacification Equipment initiated by Violate Rolls a +10 to the Roll for the remainder of the Battle. Can be Stacked up to Three Times.
 
 Tech Savvy
 
-All Traits within this Category Require Studious, Intellectualist, or Belletristic. Must have
-at least one of the following to properly use Any Tech Savvy Trait.
+All Traits within this Category Require Studious, Intellectualist, or Belletristic. Must have at least one of the following to properly use Any Tech Savvy Trait.
 
 - Cybernetics
 - Metallic Frame
@@ -2192,36 +1965,22 @@ at least one of the following to properly use Any Tech Savvy Trait.
 - Augmented Reality Visor
 - Fulgur
 - Polarity Charge
+
 All Tech Savvy Traits can be used on Near, Far, and Distant Characters or Items.
 
 Gremlin
+
 Active | Cost: Varies
 
-Wreak havoc and interfere with their Tech by giving them disruptive Instructions. To execute an
-Instruction, the Hacker will make an Attack Roll. Each Instruction has a Roll Threshold that
-must be satisfied to be able to execute that Instruction. Only One Instruction per Turn can be
-issued. Issuing a Second Instruction to Tech that is already hacked will replace the Previous
-Instruction with the new hack.
+Wreak havoc and interfere with their Tech by giving them disruptive Instructions. To execute an Instruction, the Hacker will make an Attack Roll. Each Instruction has a Roll Threshold that must be satisfied to be able to execute that Instruction. Only One Instruction per Turn can be issued. Issuing a Second Instruction to Tech that is already hacked will replace the Previous Instruction with the new hack.
 
-All Instructions can be stopped by the always reliable technique of Restarting whatever had
-been hacked. This will Cost 1 AP and cause a 1 Turn Cooldown before the Affected Tech can
-be used again. Metallic Frame, R.A.P.E, and Transformative Mech Suit Characters should be
-wary of Resetting as a means to remove hacks as this will prevent them from making Any
-Actions for 1 Turn. It is less devastating for those who only use Cybernetics, only Disabling
-Mod Effects during the Cooldown.
+All Instructions can be stopped by the always reliable technique of Restarting whatever had been hacked. This will Cost 1 AP and cause a 1 Turn Cooldown before the Affected Tech can be used again. Metallic Frame, R.A.P.E, and Transformative Mech Suit Characters should be wary of Resetting as a means to remove hacks as this will prevent them from making Any Actions for 1 Turn. It is less devastating for those who only use Cybernetics, only Disabling Mod Effects during the Cooldown.
 
-Those with Cybernetics, Metallic Frame, or R.A.P.E who find themselves affected have a safer
-way to combat hacks to their systems. They can Challenge the Instructions with a Resistance
-Roll. This can be done Once per Turn to Remove multiple unwanted Instructions. The Roll
-must be Equal or Higher then the Roll Threshold for the Instructions.
+Those with Cybernetics, Metallic Frame, or R.A.P.E who find themselves affected have a safer way to combat hacks to their systems. They can Challenge the Instructions with a Resistance Roll. This can be done Once per Turn to Remove multiple unwanted Instructions. The Roll must be Equal or Higher then the Roll Threshold for the Instructions.
 
-If the Hacked Character has Any Tech Savvy Traits, they can Challenge the Instructions with
-a Struggle Roll. This can be done Once per Turn to Remove multiple unwanted Instructions.
-The Roll must be Equal or Higher then the Roll Threshold for the Instructions. Alternatively,
-they can spend 2 AP to Remove All Hacks without the need to Restart.
+If the Hacked Character has Any Tech Savvy Traits, they can Challenge the Instructions with a Struggle Roll. This can be done Once per Turn to Remove multiple unwanted Instructions. The Roll must be Equal or Higher then the Roll Threshold for the Instructions. Alternatively, they can spend 2 AP to Remove All Hacks without the need to Restart.
 
-Below is a set of Instructions mischievous Hackers can issue. They are categorized by what
-Tech they can affect.
+Below is a set of Instructions mischievous Hackers can issue. They are categorized by what Tech they can affect.
 
 General
 
@@ -2232,85 +1991,38 @@ Can Target the Following:
 - R.A.P.E
 - Transformative Mech Suit
 - Power Armor
-- Tool Conversion: War Trophy (Robotification
-
-Only)
-- Tool Conversion: Perverse Palladium
-
-(Robotification Only)
+- Tool Conversion: War Trophy (Robotification Only)
+- Tool Conversion: Perverse Palladium (Robotification Only)
 - Tool Conversion: Battery Bitch
 - Cellphone
 - Audio Recorder
 - All High Tech Items
 
-Loop | Roll Threshold: 20
+Loop | Roll Threshold: 20 Tech repeats its Last Action. This Action must be something capable of Targeting a Character. The Hacked Character will be forced to make a Struggle Roll to ensure they either don’t accidently Target Themselves or an Ally. Any Modifiers to Struggle are taken account of. Rolling within the Bottom Twenty Percent will have the Hacked Character Successfully Target Themselves. Rolling within the Bottom Forty Percent will have the Hacked Character Target an Ally. Which Ally is Targeted is decided by the Character who incited Loop. Targeted Allies are able to defend themselves. Rolling within the Top Twenty Percent will have the Hacked Character Target an Opponent. Targeted Opponents are able to defend themselves. All Alternative Results will have the Hacked Character Target nobody.
 
-Tech repeats its Last Action. This Action must be something capable of Targeting a
-Character. The Hacked Character will be forced to make a Struggle Roll to ensure they either
-don’t accidently Target Themselves or an Ally. Any Modifiers to Struggle are taken account
-of.
+Crossed Wires | Roll Threshold: 40 The Hacker can choose to lock the Affected Tech into being only usable with an Offensive Roll of their choice, forcing the Hacked Character to use that Roll if they want to use the Affected Tech.
 
-- Rolling within the Bottom Twenty Percent will have the Hacked Character
-Successfully Target Themselves.
+Resource Mismanagement | Roll Threshold: 60 Making Any Action with the Affected Tech will Cost Double AP and Mana. Cost 1 AP to Reset Tech. This will cause a 1 Turn Cooldown before the Affected Tech can be used again.
 
-- Rolling within the Bottom Forty Percent will have the Hacked Character Target an
-Ally. Which Ally is Targeted is decided by the Character who incited Loop. Targeted
-Allies are able to defend themselves.
+Power Off | Roll Threshold: 80 Disables Tech and prevents it from being used. Metallic Frame, R.A.P.E, Transformative Mech Suit, or Tool Characters will be prevented from making Any Actions except for Resistance Rolls against Power Off and Restarting. Cybernetic Mod Effects will be Disabled.
 
-- Rolling within the Top Twenty Percent will have the Hacked Character Target an
-Opponent. Targeted Opponents are able to defend themselves.
-
-All Alternative Results will have the Hacked Character Target nobody.
-
-Crossed Wires | Roll Threshold: 40
-
-The Hacker can choose to lock the Affected Tech into being only usable with an Offensive
-Roll of their choice, forcing the Hacked Character to use that Roll if they want to use the
-Affected Tech.
-
-Resource Mismanagement | Roll Threshold: 60
-
-Making Any Action with the Affected Tech will Cost Double AP and Mana. Cost 1 AP to
-Reset Tech. This will cause a 1 Turn Cooldown before the Affected Tech can be used again.
-
-Power Off | Roll Threshold: 80
-
-Disables Tech and prevents it from being used.
-
-Metallic Frame, R.A.P.E, Transformative Mech Suit, or Tool Characters will be prevented
-from making Any Actions except for Resistance Rolls against Power Off and Restarting.
-
-Cybernetic Mod Effects will be Disabled.
 Devices
 
 Can Target the Following:
 
 - R.A.P.E
-- Tool Conversion: Perverse Palladium
-
-(Robotification Only)
+- Tool Conversion: Perverse Palladium (Robotification Only)
 - Cellphone
 - Audio Recorder
 - All High Tech Items
 
-Trash Bin | Roll Threshold: 10
+Trash Bin | Roll Threshold: 10 Disables Any Traits the Affected Tech has. If the Affected Tech is a Cellphone or Audio Recorder, it will have their Recordings wiped as well.
 
-Disables Any Traits the Affected Tech has. If the Affected Tech is a Cellphone or Audio
-Recorder, it will have their Recordings wiped as well.
+Malfunction | Roll Threshold: 30 All Failed Actions with the Affected Tech will cause it to incur a Fixed 5 Damage on itself.
 
-Malfunction | Roll Threshold: 30
+Memory Leak | Roll Threshold: 50 Every Action made with the Affected Tech will incur a Cumulative -5 Roll Penalty. This is applied even to Items that have Fixed Roll Strength.
 
-All Failed Actions with the Affected Tech will cause it to incur a Fixed 5 Damage on itself.
-
-Memory Leak | Roll Threshold: 50
-
-Every Action made with the Affected Tech will incur a Cumulative -5 Roll Penalty. This is
-applied even to Items that have Fixed Roll Strength.
-
-Hazard | Roll Threshold: 70
-
-Every Action made with the Affected Tech will incur 10 Physical Damage on the Body Part it
-is Equipped to.
+Hazard | Roll Threshold: 70 Every Action made with the Affected Tech will incur 10 Physical Damage on the Body Part it is Equipped to.
 
 Character
 
@@ -2321,125 +2033,79 @@ Can Target Those With The Following:
 - R.A.P.E
 - Transformative Mech Suit
 - Power Armor
-- Tool Conversion: War Trophy (Robotification
-Only)
-
-- Tool Conversion: Perverse Palladium
-(Robotification Only)
-
+- Tool Conversion: War Trophy (Robotification Only)
+- Tool Conversion: Perverse Palladium (Robotification Only)
 - Tool Conversion: Battery Bitch
 
-GIGO | Roll Threshold: 30
+GIGO | Roll Threshold: 30 The Hacker can make a Special Roll with a 100 Sided Dice. Whatever Result they get will be Roll Strength of Every Action that requires a Roll for Affected Tech. This can be Rerolled Once per Turn while GIGO is Active.
 
-The Hacker can make a Special Roll with a 100 Sided Dice. Whatever Result they get will be
-Roll Strength of Every Action that requires a Roll for Affected Tech. This can be Rerolled
-Once per Turn while GIGO is Active.
+Toggle Trouble | Roll Threshold: 50 Anything that can be Toggled On or Off can be done so by the Hacker.
 
-Toggle Trouble | Roll Threshold: 50
+Drained Batteries | Roll Threshold: 70 Their Mana Battery will lose 20 Percent of its Max Total Mana Once per Turn. When used on Any Cybernetic, Metallic Frame, or Tool Character, it will affect MM of the Character themselves.
 
-Anything that can be Toggled On or Off can be done so by the Hacker.
-
-Drained Batteries | Roll Threshold: 70
-
-Their Mana Battery will lose 20 Percent of its Max Total Mana Once per Turn. When used on
-Any Cybernetic, Metallic Frame, or Tool Character, it will affect MM of the Character
-themselves.
-
-BSOD | Roll Threshold: 90
-
-The Affected Tech has a meltdown, crashing and becoming unusable. This will Disable it,
-preventing it from being used and Damaging the Character for Halve (Rounded Down) their
-Current Total HP. This Damage cannot be Negated, but the Hacked Character can choose
-what Body Parts lose HP.
-
-Metallic Frame, R.A.P.E, Transformative Mech Suit, and Tool Characters will be prevented
-from making Any Actions except for Resistance Rolls against BSOD and Restarting.
-
-Cybernetic Mod Effects will be Disabled.
+BSOD | Roll Threshold: 90 The Affected Tech has a meltdown, crashing and becoming unusable. This will Disable it, preventing it from being used and Damaging the Character for Halve (Rounded Down) their Current Total HP. This Damage cannot be Negated, but the Hacked Character can choose what Body Parts lose HP. Metallic Frame, R.A.P.E, Transformative Mech Suit, and Tool Characters will be prevented from making Any Actions except for Resistance Rolls against BSOD and Restarting. Cybernetic Mod Effects will be Disabled.
 
 ~~~~
 Virtual Illness
+
 Active | Cost: Varies
-Gift your Opponents with a lovely Virus designed by yours truly to wreak their internal systems.
-A Character can only be infected by One Virus at a Time. What Effect the Virus has is
-Determined by what Characteristics or Tool Form the Infected Character has.
+
+Gift your Opponents with a lovely Virus designed by yours truly to wreak their internal systems. A Character can only be infected by One Virus at a Time. What Effect the Virus has is Determined by what Characteristics or Tool Form the Infected Character has.
 
 Virus Effects
 
-Cybernetics
-The Resistance and MR Penalty from installing Mods is Doubled. This can force MR into the
-negatives.
+Cybernetics The Resistance and MR Penalty from installing Mods is Doubled. This can force MR into the negatives.
 
-Metallic Frame
-Their sensors are pushed into overdrive, forcing All Sensitivity Rolls to be Doubled.
+Metallic Frame Their sensors are pushed into overdrive, forcing All Sensitivity Rolls to be Doubled.
 
-R.A.P.E
-Their ability to administer Pleasure has been made clumsy and uncoordinated. All Sensitivity
-Rolls caused by them are Halved (Rounded Down).
+R.A.P.E Their ability to administer Pleasure has been made clumsy and uncoordinated. All Sensitivity Rolls caused by them are Halved (Rounded Down).
 
-Transformative Mech Suit
-They are locked into Compact Mode, preventing them from switching into Full Mech Mode. If
-they are already in Full Mech Mode, they will be forcibly switched back to Compact Mode.
-This will Cost them 1 AP.
+Transformative Mech Suit They are locked into Compact Mode, preventing them from switching into Full Mech Mode. If they are already in Full Mech Mode, they will be forcibly switched back to Compact Mode. This will Cost them 1 AP.
 
-Power Armor
-The Virus makes everything terribly ineffective, Quadrupling the Mana Cost of anything
-drawing on the Mana Battery.
+Power Armor The Virus makes everything terribly ineffective, Quadrupling the Mana Cost of anything drawing on the Mana Battery.
 
-War Trophy
-Makes their body feel really numb. Sensitivity Rolls are locked to a 10 Sided Dice
-regardless of their PP.
+War Trophy Makes their body feel really numb. Sensitivity Rolls are locked to a 10 Sided Dice regardless of their PP.
 
-Perverse Palladium
-The Nanomachines within them are failing to harden, reducing their defenses. The Damage
-Negation gained from their Tool Form is Disabled.
+Perverse Palladium The Nanomachines within them are failing to harden, reducing their defenses. The Damage Negation gained from their Tool Form is Disabled.
 
-Battery Bitch
+Battery Bitch Battery drain. Their Positive MR is reversed, causing them to instead take a Mana Loss Once per Turn.
 
-Battery drain. Their Positive MR is reversed, causing them to instead take a Mana Loss
-Once per Turn.
+Of course, those inflicted with your cleverly designed Virus all have a robust Anti-Virus Software to defend themselves with. Their Anti-Virus Software can Damage the Virus with either Physical or Combat Spells without the need to Roll. The AP, Mana Cost, and Damage for Attacks done by the Anti-Virus Software is identical to the Infected Character.
 
-Of course, those inflicted with your cleverly designed Virus all have a robust Anti-Virus
-Software to defend themselves with. Their Anti-Virus Software can Damage the Virus with
-either Physical or Combat Spells without the need to Roll. The AP and Mana Cost for Attacks
-done by the Anti-Virus Software is identical to the Infected Character. Damage, however, is
-Equivalent to Half (Rounded Down) of the Base Physical or Spell Damage of the Infected
-Character.
+Due to these factors, All Viruses need HP in order to survive. How much HP they have is Determined by the Amount of AP spent to create them.
 
-Due to these factors, All Viruses need HP in order to survive. How much HP they have is
-Determined by the Amount of AP spent to create them.
-
-AP Spent x 10 = Virus HP
+AP Spent x 20 = Virus HP
 
 ~~~~
 Polymorphic
 
 Passive | Requires Virtual Illness.
 
-A Special Virus capable of self-encrypting itself to avoid detection from Anti-Virus Software. In
-order for this sneaky bug to be found, the Infected Character must make a Resistance Roll of
-50 or Higher before their Anti-Virus Software can start to eradicate it.
+A Special Virus capable of self-encrypting itself to avoid detection from Anti-Virus Software. In order for this sneaky bug to be found, the Infected Character must make a Resistance Roll of 50 or Higher before their Anti-Virus Software can start to eradicate it.
 
-The Resistance Roll can only be done Once per Turn. Once found, the Polymorphic Virus
-cannot hide itself again.
+The Resistance Roll can only be done Once per Turn. Once found, the Polymorphic Virus cannot hide itself again.
 
 Cannot be used simultaneously with Multipartite or Companion.
 
 ~~~~
 Multipartite
+
 Passive | Requires Virtual Illness.
 
-A Special Virus capable of affecting both the boot sector and executable files simultaneously,
-causing 5 True Damage per Turn. Where this Damage is applied depends on the
-Characteristic or Tool Form.
+A Special Virus capable of affecting both the boot sector and executable files simultaneously, causing 5 True Damage per Turn. Where this Damage is applied depends on the Characteristic or Tool Form.
+
+|
 
 Cybernetics | Only Cybernetic Body Parts.
+
 Metallic Frame | Main Body and Head.
 
 R.A.P.E | Body Parts with Integrated Items.
+
 Transformative Mech Suit | Head.
 
 War Trophy | Main Body.
+
 Perverse Palladium | All Body Parts.
 
 Battery Bitch | Main Body.
@@ -2451,10 +2117,7 @@ Companion
 
 Passive | Requires Virtual Illness.
 
-A Special Virus capable of opening a backdoor link that allows a Hacker to more easily cause
-mischief. For Every Turn the Companion Virus manages to stay inside its host, this will add a
-Cumulative +5 Bonus when Rolling Gremlin against the Infected Character. This Bonus is lost
-upon the Companion Virus being reduced to Zero HP and being erased.
+A Special Virus capable of opening a backdoor link that allows a Hacker to more easily cause mischief. For Every Turn the Companion Virus manages to stay inside its host, this will add a Cumulative +5 Bonus when Rolling Gremlin against the Infected Character. This Bonus is lost upon the Companion Virus being reduced to Zero HP and being erased.
 
 Number of Turns x 5 = Bonus for Gremlin
 
@@ -2462,37 +2125,27 @@ Cannot be used simultaneously with Polymorphic or Multipartite.
 
 ~~~~
 Nitro Charge
+
 Active | Cost: 1 AP
-Push the Mana Battery beyond its limits! This will Double the Mana Cost of Rolls and Spells
-that draw from their Mana Battery in exchange for Special Bonuses depending on the
-Characteristic. Nitro Charge can be Toggled On or Off for 1 AP.
+
+Push the Mana Battery beyond its limits! This will Double the Mana Cost of Rolls and Spells that draw from their Mana Battery in exchange for Special Bonuses depending on the Characteristic. Nitro Charge can be Toggled On or Off for 1 AP.
 
 Nitro Bonuses
 
-R.A.P.E
-All PP increases caused by them are Doubled.
+R.A.P.E All PP increases caused by them are Doubled.
 
-Transformative Mech Suit: Full Mech Only
-Defensive capables are greatly increased. Speed-wise, their Evasion Penalty is Disabled.
-For anything they can’t dodge, the Damage Negation from Reactive Armor Plating and
-Armor Pieces is Doubled.
+Transformative Mech Suit: Full Mech Only Defensive capables are greatly increased. Speed-wise, their Evasion Penalty is Disabled. For anything they can’t dodge, the Damage Negation from Reactive Armor Plating and Armor Pieces is Doubled.
 
-Power Armor
-The following benefits are granted as long as at least One Active Power Armor Piece is
-Equipped:
-- +20 to All Offensive and Certain Reactionary Rolls (Evasion / Escape / Struggle)
-- +20 Base Physical Damage
-- Triple Weight Capacity.
-- Multiply Spell Damage by Double.
+Power Armor The following benefits are granted as long as at least One Active Power Armor Piece is Equipped: +20 to All Offensive and Certain Reactionary Rolls (Evasion / Escape / Struggle) +20 Base Physical Damage Triple Weight Capacity. Multiply Spell Damage by Double.
 
 Toggling On Nitro Charge while Energy Conserver is On will switch both.
 
 ~~~~
 Energy Conserver
+
 Active | Cost: 1 AP
-Save your Mana for a better opportunity. The Mana Cost of Rolls and Spells that draw from
-their Mana Battery is Halved (Rounded Down). Energy Conserver can be Toggled On or Off
-for 1 AP.
+
+Save your Mana for a better opportunity. The Mana Cost of Rolls and Spells that draw from their Mana Battery is Halved (Rounded Down). Energy Conserver can be Toggled On or Off for 1 AP.
 
 Toggling On Energy Conserver while Nitro Charge is On will switch both.
 
@@ -2501,10 +2154,10 @@ Code Swap
 
 Active
 
-Swap out One Trait on Any of the following whenever they take a Long Rest or a Successful
-Short Rest.
+Swap out One Trait on Any of the following whenever they take a Long Rest or a Successful Short Rest.
 
 - Cybernetics
+
 - Metallic Frame
 - R.A.P.E
 - Transformative Mech Suit
@@ -2519,127 +2172,152 @@ Short Rest.
 Survival
 
 Power Rest
+
 Passive
-Just a minute to Rest is all they need. HP and Mana Restored by Short Rests will always
-Restore them to Full.
+
+Just a minute to Rest is all they need. HP and Mana Restored by Short Rests will always Restore them to Full.
 
 ~~~~
 Brown Bagger
 
 Active
 
-You never know when your next meal could be. The Character can whip up Any Number of
-Consumables and pass them out to their Allies whenever they have a Long Rest.
+You never know when your next meal could be. The Character can whip up Any Number of Consumables and pass them out to their Allies whenever they have a Long Rest.
 
 ~~~~
 Gourmet Chef
 
 Passive | Requires Brown Bagger.
 
-Everything the Character makes is a delight to the taste buds. All Consumables created by
-them will have Two Effects.
+Everything the Character makes is a delight to the taste buds. All Consumables created by them will have Two Effects.
 
 ~~~~
 Explosive Cook
 
 Active
 
-What the hell are you cooking?! The Character can assemble Any Number of Explosives and
-pass them out to their Allies whenever they have a Long Rest.
+What the hell are you cooking?! The Character can assemble Any Number of Explosives and pass them out to their Allies whenever they have a Long Rest.
 
 ~~~~
 Demolition Delight
+
 Passive | Requires Explosive Cook.
-The Character knows how to get the most bang out of their questionably assembled bomb. All
-Explosives created by them will have their Damage Doubled.
+
+The Character knows how to get the most bang out of their questionably assembled bomb. All Explosives created by them will have their Damage Doubled.
 
 ~~~~
 Prepared Aid
+
 Active
-Always keep your first aid kit stocked. The Character can get their hands on Any Number of
-Medical Supplies and pass them out to their Allies whenever they have a Long Rest.
+
+Always keep your first aid kit stocked. The Character can get their hands on Any Number of Medical Supplies and pass them out to their Allies whenever they have a Long Rest.
 
 ~~~~
 Mobile Pharmacy
+
 Passive | Requires Prepared Aid.
+
 Good prep saves lives. Every 20 Medical Supplies will Equal 1 Weight.
 
 Number of Medical Supplies ÷ 20 = Total Weight (Rounded Down)
 
 ~~~~
 Ammo Run
+
 Active
-Don’t let your ammo box run out. The Character can secure Any Number of Ammo and pass
-them out to their Allies whenever they have a Long Rest.
+
+Don’t let your ammo box run out. The Character can secure Any Number of Ammo and pass them out to their Allies whenever they have a Long Rest.
 
 ~~~~
 Trick Shot
+
 Active | Requires Ammo Run.
-Hold on, did you miss on purpose? The Character can choose to make Any Attack that spends
-Ammo a Trick Shot, requiring the Opponent to Roll under their Attack Roll to Successfully
-defend against it.
+
+Hold on, did you miss on purpose? The Character can choose to make Any Attack that spends Ammo a Trick Shot, requiring the Opponent to Roll under their Attack Roll to Successfully defend against it.
 
 ~~~~
 Proper Cleaning
+
 Passive | Requires Blacksmith, Handyman, or Tinker.
-Keep everything in tip top shape. Blacksmith, Handyman, and Tinker can be used to Fully
-Restore the ID of their Items or Artificial Body (Metallic Frame / Cybernetics) whenever they
-have a Long Rest.
-ID can be raised above their Max and up to Double its Amount if they have the corresponding
-Handyman’s Friend Items.
+
+Keep everything in tip top shape. Blacksmith, Handyman, and Tinker can be used to Fully Restore the ID of their Items or Artificial Body (Metallic Frame / Cybernetics) whenever they have a Long Rest.
+
+ID can be raised above their Max and up to Double its Amount if they have the corresponding Handyman’s Friend Items.
 
 ~~~~
 Alert
+
 Active | Struggle Roll
-Never drop your guard. If the Danger Level during a Short Rest is Enemy Territory and
-anything higher than a 4 is Rolled, they can ignore the Consequence with a Struggle Roll.
-Challenging Rolls require a Roll Strength of 50 or Greater.
+
+Never drop your guard. If the Danger Level during a Short Rest is Enemy Territory and anything higher than a 4 is Rolled, they can ignore the Consequence with a Struggle Roll. Challenging Rolls require a Roll Strength of 50 or Greater.
 
 ~~~~
 Cool Down
+
 Passive
+
 Take a nice breath. Short Rests will Reduce PP by 250 whenever they Recover HP and Mana.
+
 Roll Bonuses
 
 Fiery
+
 Passive
+
 Fight with a heart full of passion. +5 Attack.
 
 ~~~~
 Nimble
+
 Passive
+
 Move like a blade of grass in the wind. +5 Evasion.
 
 ~~~~
 Unwavering
+
 Passive
+
 Steel against unwanted influences. +5 Resistance.
 
 ~~~~
 Flexible
+
 Passive
+
 Keep pushing forward no matter what. +5 Escape.
+
 ~~~~
 Defiant
+
 Passive
+
 Never surrender. +5 Struggle.
 
 ~~~~
 Perverted
+
 Passive
+
 A Head filled with naughty thoughts. +5 Lewd.
 
 ~~~~
 Spiteful
+
 Passive
+
 Vengeful without reason. +5 Curse.
 
 ~~~~
 Clingy
+
 Passive
+
 Rough and tumble. +5 Grapple.
 
 ~~~~
 Forceful
+
 Passive
+
 Never take ‘No’ for an answer. +5 Violate.

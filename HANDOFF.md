@@ -65,6 +65,9 @@ A single self-contained HTML **character sheet + character creator + encounter t
 - `turnStart` slots run when the character presses End Turn, so "this turn" trackers clear at the end of their own turn.
 - The goldens use fixed dice seeds: a new `rnd()` call in a common path shifts every later roll and shows up as many differences.
 
+## Rule text source (since 2026-10-28)
+The rules author's Google Doc (https://docs.google.com/document/d/1rzu_bKwJCISiIQ2dZ130WgTCeXrTQlEp190v9d8jKLI, shared "anyone with the link") replaces the PDF text. To take a newer version: `node build/tools/gdoc-import.js` (downloads the HTML export, about 70 MB with images, a minute or two; or pass a saved `.html`), then `node build/build.js` and read its warnings (entries whose heading wasn't found). Compare the rule text with the previous build before committing: entries whose wording changed may need their data or record updated. The importer turns tables into `cell | cell` rows, list items into `- `, numbered lists keep numbers, `一一一` separators into `~~~~`; books are found by their tables of contents, Items landmarks (clothing layers, Armor Piece, modifications, Ars Goetia) by text in `itemsAt()` (build.js). A table row is only a heading when the text after the bar is a meta line (entries with their own `d` excepted); `HEAD_ALIAS` (build.js) maps a name cut short by the PDF to its full heading.
+
 ## Project layout
 ```
 Fallen Heroine 4.5 CC.html   ← build output (never edit directly)
@@ -78,7 +81,10 @@ build/
                   checks the name-check counter, writes the backup and the report
   bump.js         node build/bump.js [--minor|--major] "note" → patch +1 by default, changelog entry (run BEFORE the first build of a version)
   version.json    name, version, changelog (injected as window.APP)
-  raw/            extracted rulebook text (*.norm.txt / *.layout.txt) used for slicing & research
+  raw/            rulebook text: *.norm.txt (one per book, sliced by build.js) and BaseMechanics.norm.txt come from the Google Doc since 2026-10-28
+                  (tools/gdoc-import.js; raw/gdoc/rulebook.txt is the converted doc, source.json when it was taken); *.layout.txt / *.clean.txt
+                  are the old PDF extracts, kept for research only
+  tools/          gdoc-import.js: re-import the rulebook from the Google Doc (see "Rule text source" below)
   src/shell.html  page template; src/style.css grey-blue light/dark theme, "body.dense" compact layer
   src/data/*.js   data DSL: body1-3, soul, physical, magic, items, curses
   src/*.js        shared code, concatenated in this order (no entry names in it, only rules and services):

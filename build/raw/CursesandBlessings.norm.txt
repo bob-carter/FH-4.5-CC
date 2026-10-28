@@ -7,75 +7,71 @@ Chaste Blessings
 
 Blessing Manifestation
 
-Characters can gift Chaste Blessings to their Allies to empower them. A Chaste Blessing is a
-manifestation of love and selflessness given form. To Bless, the following conditions must be
-met:
+Characters can gift Chaste Blessings to their Allies to empower them. A Chaste Blessing is a manifestation of love and selflessness given form. To Bless, the following conditions must be met:
 
 - Target must be Near.
-- The Character bestowing the Blessing must have the Heroine, Distinguished, or
-
-Villain Role.
+- The Character bestowing the Blessing must have the Heroine, Distinguished, or Villain Role.
 - Target is not marked with the Curse Counterpart of the Blessing they wish to give.
 
-When these conditions are met, a Character can Bless for 1 AP. This can be done at any time,
-but it does come at a hefty price. The Amount of EP required to Level Up will be Permanently
-Increased per Blessing. There are Five Sacrifice Tiers that can be chosen. The Higher the
-Tier, the Greater both the Increase of EP for Future Levels and the Strength of the Blessing.
+When these conditions are met, a Character can Bless for 1 AP. This can be done at any time, but it does come at a hefty price. The Amount of EP required to Level Up will be Permanently Increased per Blessing. There are Five Sacrifice Tiers that can be chosen. The Higher the Tier, the Greater both the Increase of EP for Future Levels and the Strength of the Blessing.
 
-The Blessing Strength is Equivalent to the Increase of EP. An already established Blessing
-can have its Strength Increased with Additional Sacrifice. A Blessing Strength cannot
-exceed 100.
+The Blessing Strength is Equivalent to the Increase of EP. An already established Blessing can have its Strength Increased with Additional Sacrifice. A Blessing Strength cannot exceed 100.
 
-Sympathetic | Blessing Strength
-Giving | 20
+| Blessing Strength
 
-Generous | 40
-Cherishable | 60
-80
+Sympathetic | 20
+
+Giving | 40
+
+Generous | 60
+
+Cherishable | 80
+
 Altruistic | 100
+
 Blessing Placement
 
-Chaste Blessings manifest as benignant Tattoos on the Body of the Character. Their
-placement is Determined by the Character bestowing the Blessing. A Chaste Blessing cannot
-be placed on a Body Part that has a Lewd Curse.
+Chaste Blessings manifest as benignant Tattoos on the Body of the Character. Their placement is Determined by the Character bestowing the Blessing. A Chaste Blessing cannot be placed on a Body Part that has a Lewd Curse.
 
 Head
+
 Shoulders
+
 Upper Arm
+
 Lower Arm
 
 Chest
+
 Breast
+
 Stomach
+
 Pussy
+
 Cock
+
 Balls
 
 Ass
+
 Hips
+
 Upper Leg
+
 Lower Leg
 
 Corrupt Transformation
 
-Chaste Blessings cannot be Removed once bestowed. They can, however, be Corrupted into
-their Lewd Counterpart. This can be accomplished by overwhelming the Chaste Blessing with
-a pinpointed concentrated manifestation of Miasma directed at the Tattoo on their Body.
+Chaste Blessings cannot be Removed once bestowed. They can, however, be Corrupted into their Lewd Counterpart. This can be accomplished by overwhelming the Chaste Blessing with a pinpointed concentrated manifestation of Miasma directed at the Tattoo on their Body.
 
-Any attempt to apply a Curse upon a Body Part where a Chaste Blessing dwells has the
-potential to Transform it into a Lewd Curse. Thankfully, Chaste Blessings have a natural
-resilience to being twisted by Miasma. Even if the Character Fails their Resistance Roll, the
-Lewd Curse will Fail to take hold as long as the Strength of the Chaste Blessing is Greater
-than the Curse.
-It is not wise to solely depend on the Chaste Blessing for protection. Each Failed Resistance
-Roll against a Curse Roll will Temporarily Reduce the Blessing Strength by -10. Zero is the
-Minimal it can drop and once it does, the Blessing Effect it provides will be Disabled.
+Any attempt to apply a Curse upon a Body Part where a Chaste Blessing dwells has the potential to Transform it into a Lewd Curse. Thankfully, Chaste Blessings have a natural resilience to being twisted by Miasma. Even if the Character Fails their Resistance Roll, the Lewd Curse will Fail to take hold as long as the Strength of the Chaste Blessing is Greater than the Curse.
 
-This degradation is, thankfully, temporary. Blessing Strength will be Restored to its Original
-Amount upon a Successful Short Rest or Long Rest.
+It is not wise to solely depend on the Chaste Blessing for protection. Each Failed Resistance Roll against a Curse Roll will Temporarily Reduce the Blessing Strength by -10. Zero is the Minimal it can drop and once it does, the Blessing Effect it provides will be Disabled.
 
-If the Chaste Blessing is overcome by a Curse, it will Transform into its Curse Counterpart.
-The Curse Strength will be Equivalent to the Chaste Blessing at its Original Strength.
+This degradation is, thankfully, temporary. Blessing Strength will be Restored to its Original Amount upon a Successful Short Rest or Long Rest.
+
+If the Chaste Blessing is overcome by a Curse, it will Transform into its Curse Counterpart. The Curse Strength will be Equivalent to the Chaste Blessing at its Original Strength.
 
 Blessing List
 
@@ -114,88 +110,27 @@ Blessing List
 
 Ascension
 
-Description
-Become a vessel overflowing with potential. By distancing yourself from worldly desires of
-the flesh, your Soul can swell with power far beyond what your Body can hold.
+Description Become a vessel overflowing with potential. By distancing yourself from worldly desires of the flesh, your Soul can swell with power far beyond what your Body can hold. Activation Reaching Certain Pleasure Thresholds. Effects Higher Dimensional Body (≤49 PP) Their very Being has transcended the limitations of their Three-Dimensional surroundings and has greatly warped their perspective. Time becomes strange, its movements both stretching onward into infinity while simultaneously condensing into a single point. Evasion cannot be Disabled or have its Dice Size Reduced by Opponents during Battle and can be Rolled to Challenge Anything Targeting them. For Actions that do not use Rolls or have a Roll Strength, they must make a Roll that is Equal or Greater than 50. Overflowing Soul (≤99 PP) A wellspring of power flows through their Being, filling them to the point of overflowing. Stats (MR / SP) will dramatically Increase based on the Number of Soul Characteristics they possess. Souls that have been Disabled or from Items do not count. MR x Number of Soul Characteristics The magnitude of this power is great enough to easily overwhelm them, potentially breaking down their Body if they do not manage it properly. For Every Post made during Roleplay, if their MR is capable of filling their MM beyond its capacity, All Body Parts will be inflicted with True Damage. The Amount of True Damage inflicted is Determined by the Amount of Overflow. ((Current Mana + MR) - Max MM) ÷ 10 = True Damage (Rounded Down) Piece of Divine (≤299 PP) Unique | Passive | Over Adornment | Weight: Feathery | Wearable OD: Based On Max SP A strange object composed of ethereal light that rests suspended above or around your Being. Comes in many different designs, each reflecting the inner will of the Wearer. Impossible to Take and Immune to All Physical Damage. Will always be Equipped to their Soul while manifested and cannot be Unequipped or Permanently Destroyed. The following Traits can be utilized on a Piece of Divine: Miracle Gift Sanctified Article Item Shift Material Alteration Forge Enhancement Disenchant Gemstone Encrustment Piece of Divine will disappear anytime the Character is 300 PP or Higher, but any modifications done to it will remain when it returns. Blessed Affinity (≤599 PP) The Strength of their Chaste Blessings are Increased or Decreased depending on their Corruption. | Strength Change
 
-Activation
-Reaching Certain Pleasure Thresholds.
+Blessed | +40
 
-Effects
-Higher Dimensional Body (≤49 PP)
-Their very Being has transcended the limitations of their Three-Dimensional
-surroundings and has greatly warped their perspective. Time becomes strange, its
-movements both stretching onward into infinity while simultaneously condensing into a
-single point.
+Blemished | +20
 
-Evasion cannot be Disabled or have its Dice Size Reduced by Opponents during
-Battle and can be Rolled to Challenge Anything Targeting them. For Actions that do
-not use Rolls or have a Roll Strength, they must make a Roll that is Equal or Greater
-than 50.
+Sinful | 0
 
-Overflowing Soul (≤99 PP)
+Perverse | -20
 
-A wellspring of power flows through their Being, filling them to the point of overflowing.
-Stats (MR / SP) will dramatically Increase based on the Number of Soul
-Characteristics they possess. Souls that have been Disabled or from Items do not
-count.
-
-MR x Number of Soul Characteristics
-
-The magnitude of this power is great enough to easily overwhelm them, potentially
-breaking down their Body if they do not manage it properly. For Every Post made
-during Roleplay, if their MR is capable of filling their MM beyond its capacity, All Body
-Parts will be inflicted with True Damage. The Amount of True Damage inflicted is
-Determined by the Amount of Overflow.
-
-((Current Mana + MR) - Max MM) ÷ 10 = True Damage (Rounded Down)
-
-Piece of Divine (≤299 PP)
-
-Unique | Passive | Over Adornment | Weight: Feathery | Wearable
-OD: Based On Max SP
-
-A strange object composed of ethereal light that rests suspended above or around your
-Being. Comes in many different designs, each reflecting the inner will of the Wearer.
-Impossible to Take and Immune to All Physical Damage. Will always be Equipped to
-their Soul while manifested and cannot be Unequipped or Permanently Destroyed.
-
-The following Traits can be utilized on a Piece of Divine:
-
-- Miracle Gift
-- Sanctified Article
-- Item Shift
-- Material Alteration
-- Forge
-- Enhancement
-- Disenchant
-- Gemstone Encrustment
-Piece of Divine will disappear anytime the Character is 300 PP or Higher, but any
-modifications done to it will remain when it returns.
-
-Blessed Affinity (≤599 PP)
-
-The Strength of their Chaste Blessings are Increased or Decreased depending on
-their Corruption.
-
-Blessed | Strength Change
-Blemished
-+40
-Sinful | +20
-Perverse
-Damned | 0
--20
--40
+Damned | -40
 
 Earth Bound (≤600 PP)
-Their worldly desires have completely obstructed their ability to ascend beyond their
-standing within the Martial World. All Chaste Blessing Effects are Disabled.
+
+Their worldly desires have completely obstructed their ability to ascend beyond their standing within the Martial World. All Chaste Blessing Effects are Disabled.
+
 This Effect is Nullified if the Character has Silver or Tarnished Heart.
 
 Downward (≤1000 PP)
-Nothing matters but the sensation of flesh. Chaste Blessings become easier to
-Corrupt. Each Failed Resistance Roll against a Curse will Reduce the Blessing
-Strength by -20.
+
+Nothing matters but the sensation of flesh. Chaste Blessings become easier to Corrupt. Each Failed Resistance Roll against a Curse will Reduce the Blessing Strength by -20.
 
 Blessing Trait
 
@@ -208,742 +143,276 @@ Animalistic
 ~~~~
 Ataraxia
 
-Description
-Inner peace brought about through solitude.
+Description Inner peace brought about through solitude. Activation No Near Characters. Effects Any Negative Corruption used during Battle will be slowly Recovered. The rate is -2 Corruption per Turn. Blessing Trait Soul Searching Curse Counterpart Attraction
 
-Activation
-No Near Characters.
-
-Effects
-Any Negative Corruption used during Battle will be slowly Recovered. The rate is -2
-Corruption per Turn.
-
-Blessing Trait
-Soul Searching
-
-Curse Counterpart
-Attraction
 ~~~~
 Bountiful
 
-Description
-A gift actualized by two lovers. As long as either partner has a Womb, an Egg can be birthed
-between them as crystallized proof of their bond. Partaking in this Miracle Egg can cure any
-grievous affliction one is suffering.
-
-Activation
-Consensual Sex with an Ally. Creates One Miracle Egg for Every Instance of Sex between
-the Character and Ally is Roleplayed.
-
-Effects
-Miracle Egg
-Unique | Consumable: Solid | Active | Weight: Feathery | OD: 1/1
-A strange egg that glows with a soft blue light. Removes the following upon Consumption:
-
-- All Status Effects
-- Toxicology
-- Sabnock: Strange Illness
-- Temporary Roll Penalties Earned During Battle
-- Effects of Tool Conversion
-Is completely used up upon a Single Use.
-Blessing Trait
-Panacea
-Curse Counterpart
-Breedgasm
+Description A gift actualized by two lovers. As long as either partner has a Womb, an Egg can be birthed between them as crystallized proof of their bond. Partaking in this Miracle Egg can cure any grievous affliction one is suffering. Activation Consensual Sex with an Ally. Creates One Miracle Egg for Every Instance of Sex between the Character and Ally is Roleplayed. Effects Miracle Egg Unique | Consumable: Solid | Active | Weight: Feathery | OD: 1/1 A strange egg that glows with a soft blue light. Removes the following upon Consumption: All Status Effects Toxicology Sabnock: Strange Illness Temporary Roll Penalties Earned During Battle Effects of Tool Conversion Is completely used up upon a Single Use. Blessing Trait Panacea Curse Counterpart Breedgasm
 
 ~~~~
 Camaraderie
-Description
-The red string of fate can tightly entwine and bind together people forevermore.
 
-Activation
-Near an Ally who they consider their Partner.
+Description The red string of fate can tightly entwine and bind together people forevermore. Activation Near an Ally who they consider their Partner. Effects While Near each other, neither the Character or their Partner can be forcibly separated against their will by any means. Anything that could make them Far or Distant from each other will be Nullified. Blessing Trait Entwined Lives Curse Counterpart Chained
 
-Effects
-While Near each other, neither the Character or their Partner can be forcibly separated
-against their will by any means. Anything that could make them Far or Distant from each
-other will be Nullified.
-
-Blessing Trait
-Entwined Lives
-
-Curse Counterpart
-Chained
 ~~~~
 Conduct
 
-Description
-The way one holds themselves and their convictions speaks volumes about their character.
-
-Activation
-Upon receiving this Blessing, the Character must create a Righteous Oath that they must do
-everything in their power to follow. This Righteous Oath cannot be vague; it must be
-something reasonably achievable and specific to their Character.
-Ex:
-- I will always try to rescue those in danger.
-- I will attempt to stop wrongdoers with words before I resort to force.
-- I will never lie.
-
-Effects
-As long as they maintain their Righteous Oath, they will gain an Extra 20% (Rounded
-Down) of All EP they receive.
-
-If their Righteous Oath is ever broken, they will gain +10 CM and Conduct will be Disabled
-until they take a Long Rest.
-
-Blessing Trait
-
-Quick Prayer
-
-Curse Counterpart
-
-Command
+Description The way one holds themselves and their convictions speaks volumes about their character. Activation Upon receiving this Blessing, the Character must create a Righteous Oath that they must do everything in their power to follow. This Righteous Oath cannot be vague; it must be something reasonably achievable and specific to their Character. Ex: I will always try to rescue those in danger. I will attempt to stop wrongdoers with words before I resort to force. I will never lie. Effects As long as they maintain their Righteous Oath, they will gain an Extra 20% (Rounded Down) of All EP they receive. If their Righteous Oath is ever broken, they will gain +10 CM and Conduct will be Disabled until they take a Long Rest. Blessing Trait Quick Prayer Curse Counterpart Command
 
 ~~~~
 Continence
 
-Description
-Indulgence in vice can weaken the spirit and lead one to a sloven state.
-
-Activation
-Semen entering Any Orifice (Mouth / Pussy / Ass) or a Forced Ejaculation.
-
-Effects
-Chance of Mana Loss and Impregnation is Nullified in exchange for Temporarily
-Decreasing the Blessing Strength of Continence. They will be protected as long as the
-Blessing Strength is Greater than Zero before the Loss. Use the Formula below to
-Determine how much Blessing Strength is Decreased.
-Mana Loss ÷ 5 = Temporary Blessing Strength Lost
-Result Of Failed Resistance Roll = Temporary Blessing Strength Lost
-If they are unable to make a Resistance Roll against Impregnation, they will lose 100
-Blessing Strength.
-Blessing Trait
-Unsullied Body
-Curse Counterpart
-Cumdiction
+Description Indulgence in vice can weaken the spirit and lead one to a sloven state. Activation Semen entering Any Orifice (Mouth / Pussy / Ass) or a Forced Ejaculation. Effects Chance of Mana Loss and Impregnation is Nullified in exchange for Temporarily Decreasing the Blessing Strength of Continence. They will be protected as long as the Blessing Strength is Greater than Zero before the Loss. Use the Formula below to Determine how much Blessing Strength is Decreased. Mana Loss ÷ 5 = Temporary Blessing Strength Lost Result Of Failed Resistance Roll = Temporary Blessing Strength Lost If they are unable to make a Resistance Roll against Impregnation, they will lose 100 Blessing Strength. Blessing Trait Unsullied Body Curse Counterpart Cumdiction
 
 ~~~~
 Deliberation
-Description
 
-Dive deep within oneself and refine your Soul into gold.
-
-Activation
-
-Use of or Affected by Anima Imbued Actions.
-
-Effects
-
-Should the Character wish to when using Anima or Fail to protect themselves from an
-Anima Imbued Action, the Character will Automatically Spend Corruption to prevent
-themselves from being negatively affected. This includes both having their Total Max HP
-Reduced and being affected by Non-Combat Spells Cast with Anima.
-
-Receiving Damage Or Using Anima Imbued Actions
-Total Max HP Spent On Action (Character Or Opponent) ÷ 10 = Positive Or Negative
-Corruption Spent (Rounded Down)
-
-Blessing Trait
-Refined Gold
-
-Curse Counterpart
-Deep Focus
+Description Dive deep within oneself and refine your Soul into gold. Activation Use of or Affected by Anima Imbued Actions. Effects Should the Character wish to when using Anima or Fail to protect themselves from an Anima Imbued Action, the Character will Automatically Spend Corruption to prevent themselves from being negatively affected. This includes both having their Total Max HP Reduced and being affected by Non-Combat Spells Cast with Anima. Receiving Damage Or Using Anima Imbued Actions Total Max HP Spent On Action (Character Or Opponent) ÷ 10 = Positive Or Negative Corruption Spent (Rounded Down) Blessing Trait Refined Gold Curse Counterpart Deep Focus
 
 ~~~~
 Faith
-Description
-This isn’t the end. Although all hope may seem lost, those who push forward despite the
-circumstances have a chance to create a miracle.
 
-Activation
-- Main Body HP at 20% Or Less (Rounded Down).
-- +1000 PP (Heroines Only).
-
-Effects
-Completely Nullify Any One Action from an Opponent against them for 0 AP. Once per
-Turn per Opponent.
-
-Blessing Trait
-Adrenaline Rush
-
-Curse Counterpart
-Forlorn
+Description This isn’t the end. Although all hope may seem lost, those who push forward despite the circumstances have a chance to create a miracle. Activation Main Body HP at 20% Or Less (Rounded Down). +1000 PP (Heroines Only). Effects Completely Nullify Any One Action from an Opponent against them for 0 AP. Once per Turn per Opponent. Blessing Trait Adrenaline Rush Curse Counterpart Forlorn
 
 ~~~~
 Figuration
-Description
 
-An idealized body crafted to withstand earthly wants.
-
-Activation
-
-300 PP or Lower.
-
-Effects
-
-Their Genitalia have disappeared, leaving only a smooth doll-like area. They no longer have
-a Pussy or Cock to Target nor can Any Pussy or Cock Sensitivity Effects be Triggered by
-any means.
-
-All Pussy, Cock, and Balls Characteristics will be Disabled and cannot be given to the
-Character by any means while Figuration is Active.
-
-Blessing Trait
-Preserved Form
-Curse Counterpart
-
-Futafication
+Description An idealized body crafted to withstand earthly wants. Activation 300 PP or Lower. Effects Their Genitalia have disappeared, leaving only a smooth doll-like area. They no longer have a Pussy or Cock to Target nor can Any Pussy or Cock Sensitivity Effects be Triggered by any means. All Pussy, Cock, and Balls Characteristics will be Disabled and cannot be given to the Character by any means while Figuration is Active. Blessing Trait Preserved Form Curse Counterpart Futafication
 
 ~~~~
 Galvanize
 
-Description
-To be surrounded by friends and loved ones is one of the greatest feelings in the world.
-
-Activation
-Near Allies.
-Effects
-Their Body is filled with the combined strength of their Allies. BPD will be a combination of
-both theirs and the BPD of All Near Allies.
-
-Blessing Trait
-The Power of Friendship
-
-Curse Counterpart
-Gaze
+Description To be surrounded by friends and loved ones is one of the greatest feelings in the world. Activation Near Allies. Effects Their Body is filled with the combined strength of their Allies. BPD will be a combination of both theirs and the BPD of All Near Allies. Blessing Trait The Power of Friendship Curse Counterpart Gaze
 
 ~~~~
 Gleam
 
-Description
-Reveal truths that lay concealed within the darkness.
-
-Activation
-Near Hidden Items and Characters.
-
-Effects
-
-A near imperceivable blue light radiates from the Character, allowing All Near Hidden Items
-to be Targetable and Disabling the Effects of the following for both Near Characters and
-Themselves:
-
-- False Doll
-- Invisibility
-- Stealth
-- Afterimage
-
-Blessing Trait
-
-Glitter Glue
-
-Curse Counterpart
-
-Glow
+Description Reveal truths that lay concealed within the darkness. Activation Near Hidden Items and Characters. Effects A near imperceivable blue light radiates from the Character, allowing All Near Hidden Items to be Targetable and Disabling the Effects of the following for both Near Characters and Themselves: False Doll Invisibility Stealth Afterimage Blessing Trait Glitter Glue Curse Counterpart Glow
 
 ~~~~
 Imperious
 
-Description
-A Body and Soul free of blemishes allows one to perform feats far beyond what they are
-normally capable of.
-
-Activation
-Full HP and 0 PP.
-
-Effects
-The Dice Size and Roll Result Cap of Offensive, Evasion, Escape, Struggle, and
-Resistance Rolls are Increased to 200.
-For Master of One, the Chosen Roll will have its Static Strength increased to 200.
-
-Blessing Trait
-Impeccable Timing
-Curse Counterpart
-Inferiority
+Description A Body and Soul free of blemishes allows one to perform feats far beyond what they are normally capable of. Activation Full HP and 0 PP. Effects The Dice Size and Roll Result Cap of Offensive, Evasion, Escape, Struggle, and Resistance Rolls are Increased to 200. For Master of One, the Chosen Roll will have its Static Strength increased to 200. Blessing Trait Impeccable Timing Curse Counterpart Inferiority
 
 ~~~~
 Lajja
 
-Description
-A blooming flower rising from muddy waters. The gift of life is a symbol of modesty, not
-sexual deviancy.
-
-Activation
-Anytime the Character Lactate.
-
-Effects
-All Breast and Nipple Sensitivity Roll Penalties along with Mana Loss from Lactation are
-Nullified.
-Blessing Trait
-All-Mother
-Curse Counterpart
-Lactation
+Description A blooming flower rising from muddy waters. The gift of life is a symbol of modesty, not sexual deviancy. Activation Anytime the Character Lactate. Effects All Breast and Nipple Sensitivity Roll Penalties along with Mana Loss from Lactation are Nullified. Blessing Trait All-Mother Curse Counterpart Lactation
 
 ~~~~
 Lofty
 
-Description
-There is a difference between confidence and arrogance. Understanding that difference is
-the key to your success.
-
-Activation
-Successful Resistance Roll.
-Effects
-
-Making a Successful Resistance Roll against the Effects of Any Trait or Status Effect
-Targeting them will render them Immune to it for the Reminder of the Battle. For Actions
-that do not use Rolls or have a Roll Strength, they must make a Roll that is Equal or
-Greater than 50.
-Blessing Trait
-Adaptive Immunity
-Curse Counterpart
-Lesser
+Description There is a difference between confidence and arrogance. Understanding that difference is the key to your success. Activation Successful Resistance Roll. Effects Making a Successful Resistance Roll against the Effects of Any Trait or Status Effect Targeting them will render them Immune to it for the Reminder of the Battle. For Actions that do not use Rolls or have a Roll Strength, they must make a Roll that is Equal or Greater than 50. Blessing Trait Adaptive Immunity Curse Counterpart Lesser
 
 ~~~~
 Loom
 
-Description
-The Clothing you wear is an expression of your persona to the world.
+Description The Clothing you wear is an expression of your persona to the world. Activation A Successful Short Rest or Long Rest. Effects CD is Restored to Full whenever they take a Successful Short Rest or Long Rest. Blessing Trait Weaved Fate Curse Counterpart Liberated
 
-Activation
-A Successful Short Rest or Long Rest.
-
-Effects
-CD is Restored to Full whenever they take a Successful Short Rest or Long Rest.
-
-Blessing Trait
-Weaved Fate
-
-Curse Counterpart
-Liberated
 ~~~~
 Love
 
-Description
-Tightly embrace those you hold dear and cherish their presence.
+Description Tightly embrace those you hold dear and cherish their presence. Activation Consensual Sex with an Ally. Can only be Activated Once per Completed Battle. Effects Every Instance of Sex between the Character and Ally that is Roleplayed will lower their CM by -10. Blessing Trait Handholding Curse Counterpart Libido
 
-Activation
-Consensual Sex with an Ally. Can only be Activated Once per Completed Battle.
-
-Effects
-Every Instance of Sex between the Character and Ally that is Roleplayed will lower their CM
-by -10.
-
-Blessing Trait
-Handholding
-
-Curse Counterpart
-Libido
 ~~~~
 Memorandum
 
-Description
-Prophetic dreams that have the potential to change the course of your fate.
+Description Prophetic dreams that have the potential to change the course of your fate. Activation A Long Rest. Effects The GM will impart vague hints to what may come in the future to the Character. Blessing Trait Clairvoyance Curse Counterpart Messaging
 
-Activation
-A Long Rest.
-
-Effects
-The GM will impart vague hints to what may come in the future to the Character.
-
-Blessing Trait
-Clairvoyance
-
-Curse Counterpart
-Messaging
 ~~~~
 Memorize
 
-Description
-Clear your mind and please try to remember who you once were.
-
-Activation
-Loss of PP.
-
-Effects
-Any Characteristics or Traits that were Disabled thanks to the Actions of an Opponent
-are Enabled again.
-Blessing Trait
-Mother of Learning
-
-Curse Counterpart
-Mindmelt
+Description Clear your mind and please try to remember who you once were. Activation Loss of PP. Effects Any Characteristics or Traits that were Disabled thanks to the Actions of an Opponent are Enabled again. Blessing Trait Mother of Learning Curse Counterpart Mindmelt
 
 ~~~~
 Poise
 
-Description
-Grace in the face of those who wish to see you fall into debauchery.
-Activation
-At Least 1 SP.
-
-Effects
-The need to make a Sensitivity Roll will be Nullified in exchange for SP. -4 SP for every
-instance that would trigger a Sensitivity Roll.
-
-Blessing Trait
-Social Faux Pas
-
-Curse Counterpart
-Pheromone
+Description Grace in the face of those who wish to see you fall into debauchery. Activation At Least 1 SP. Effects The need to make a Sensitivity Roll will be Nullified in exchange for SP. -4 SP for every instance that would trigger a Sensitivity Roll. Blessing Trait Social Faux Pas Curse Counterpart Pheromone
 
 ~~~~
 Reverence
 
-Description
-What it means to Bless and be Blessed.
+Description What it means to Bless and be Blessed. Activation Always Active. Effects The EP Increase to Bless them and for themselves to grant Blessings has been Decreased. | EP Increase | Blessing Strength
 
-Activation
-Always Active.
+Sympathetic | 10 | 20
 
-Effects
-The EP Increase to Bless them and for themselves to grant Blessings has been
-Decreased.
+Giving | 20 | 40
 
-EP Increase Blessing Strength
+Generous | 30 | 60
 
-Sympathetic  10 | 20
-Giving
-20 | 40
-Generous
-30 | 60
-Cherishable  40 | 80
+Cherishable | 40 | 80
 
 Altruistic | 50 | 100
 
 Blessing Trait
+
 Saintly Aura
 
 Curse Counterpart
+
 Receptacle
 
 ~~~~
 Rite
 
-Description
-
-Everyone has their own ceremony they perform daily unique to themselves even if they don’t
-consciously realize it.
-Activation
-Perform a ceremony that holds significant meaning to you during a Succussful Short Rest or
-Long Rest.
-
-Effects
-In exchange for Recovering their HP and Mana or performing Any Action that require
-Resting, they will instead Temporarily Double their Max HP and MM for 10 Turns During
-Battle. Raising it does not Recover Any HP or Mana. Once the Effects of Rite are finished,
-they will lose Any Excess HP or Mana when their HP and Mana returns to normal.
-
-Blessing Trait
-Ritual Channeling
-
-Curse Counterpart
-Reprogram
+Description Everyone has their own ceremony they perform daily unique to themselves even if they don’t consciously realize it. Activation Perform a ceremony that holds significant meaning to you during a Succussful Short Rest or Long Rest. Effects In exchange for Recovering their HP and Mana or performing Any Action that require Resting, they will instead Temporarily Double their Max HP and MM for 10 Turns During Battle. Raising it does not Recover Any HP or Mana. Once the Effects of Rite are finished, they will lose Any Excess HP or Mana when their HP and Mana returns to normal. Blessing Trait Ritual Channeling Curse Counterpart Reprogram
 
 ~~~~
 Seal
-Description
-Your Body is a castle. Continuous vigilance is required to keep it pristine and upright.
 
-Activation
-300 PP or Less.
-
-Effects
-Prevents Sensitivity Dice Size from becoming higher than 10.
-
-Blessing Trait
-Chi Block
-
-Curse Counterpart
-Sensitivity
+Description Your Body is a castle. Continuous vigilance is required to keep it pristine and upright. Activation 300 PP or Less. Effects Prevents Sensitivity Dice Size from becoming higher than 10. Blessing Trait Chi Block Curse Counterpart Sensitivity
 
 ~~~~
 Self-Sufficiency
 
-Description
-There will be times when you must face adversity on your own. Do not fret. The potential for
-greatness sleeps within you.
-
-Activation
-No Near Allies and Surrounded.
-
-Effects
-Dice Size for All Offensive, Evasion, Escape, Struggle, and Resistance Rolls are
-Increased based on the Number of Opponents that Surround them. Roll Results can
-exceed 100.
-The Max Dice Size is 200.
-
-Number of Opponents x 5 = + Dice Size Increase To Current Dice
-Blessing Trait
-
-One-Man Army
-Curse Counterpart
-
-Siphoning
+Description There will be times when you must face adversity on your own. Do not fret. The potential for greatness sleeps within you. Activation No Near Allies and Surrounded. Effects Dice Size for All Offensive, Evasion, Escape, Struggle, and Resistance Rolls are Increased based on the Number of Opponents that Surround them. Roll Results can exceed 100. The Max Dice Size is 200. Number of Opponents x 5 = + Dice Size Increase To Current Dice Blessing Trait One-Man Army Curse Counterpart Siphoning
 
 ~~~~
 Solomon
 
-Description
-The ancient wisdom and power of a long lost king.
-
-Activation
-Binding Any Character With Demonic or Demon Summoned with a Seal of Ars Goetia.
-
-Effects
-The Bound Roll Strength of Any Grapple and the Hold Strength of Any Pacification
-Equipment used by them will be Increased based on the Blessing Strength of Solomon.
-Blessing Strength + Bound Roll Strength Or Hold Strength
-
-Blessing Trait
-Lesser Key
-Curse Counterpart
-Slave
+Description The ancient wisdom and power of a long lost king. Activation Binding Any Character With Demonic or Demon Summoned with a Seal of Ars Goetia. Effects The Bound Roll Strength of Any Grapple and the Hold Strength of Any Pacification Equipment used by them will be Increased based on the Blessing Strength of Solomon. Blessing Strength + Bound Roll Strength Or Hold Strength Blessing Trait Lesser Key Curse Counterpart Slave
 
 ~~~~
 Soteriology
 
-Description
-
-Show your version of salvation through your good deeds.
-
-Activation
-
-Saving a Character. This will Activate under the following conditions:
-
-- Forcing an Opponent to let go of an Ally they have Grappled.
-- Interrupting an Opponent when they are at Penetration Stage 1 or Higher with an Ally.
-- Restoring the HP, Mana, or SP of an Ally.
-- Removing a Status Effect from an Ally.
-- Ridding an Ally of their Defeat Condition.
-
-Effects
-Each act of salvation will earn them +1 EP.
-
-Blessing Trait
-Empyreal Plane
-
-Curse Counterpart
-Statistics
+Description Show your version of salvation through your good deeds. Activation Saving a Character. This will Activate under the following conditions: Forcing an Opponent to let go of an Ally they have Grappled. Interrupting an Opponent when they are at Penetration Stage 1 or Higher with an Ally. Restoring the HP, Mana, or SP of an Ally. Removing a Status Effect from an Ally. Ridding an Ally of their Defeat Condition. Effects Each act of salvation will earn them +1 EP. Blessing Trait Empyreal Plane Curse Counterpart Statistics
 
 ~~~~
 Steadfast
-Description
-Determination fills their Body and Soul with the will to continue.
 
-Activation
-Upon Defeat.
-
-Effects
-Make a Roll with a Dice Size Equivalent to the Blessing Strength of Steadiness. The
-First Roll must be Equivalent or Greater than 10. A Successful Roll will allow them to
-Nullify their Defeat for 1 Turn.
-If there are Any Remaining Opponents or they haven’t managed to recover enough to
-prevent the Defeat Condition from triggering, they will at the Beginning of Their Following
-Turn make Another Roll and the Number needed to Succeed will Increase by +10. This
-Increase is Cumulative and will only reset once the Battle has Finished.
-
-Blessing Trait
-Blaze of Glory
-
-Curse Counterpart
-Suffer
+Description Determination fills their Body and Soul with the will to continue. Activation Upon Defeat. Effects Make a Roll with a Dice Size Equivalent to the Blessing Strength of Steadiness. The First Roll must be Equivalent or Greater than 10. A Successful Roll will allow them to Nullify their Defeat for 1 Turn. If there are Any Remaining Opponents or they haven’t managed to recover enough to prevent the Defeat Condition from triggering, they will at the Beginning of Their Following Turn make Another Roll and the Number needed to Succeed will Increase by +10. This Increase is Cumulative and will only reset once the Battle has Finished. Blessing Trait Blaze of Glory Curse Counterpart Suffer
 
 ~~~~
 Stringent
 
-Description
-Stay strong in the face of debauchery.
-
-Activation
-Character prevents themselves from making a Sensitivity Roll.
-
-Effects
-Every time an Opponent Targets the Character with an Action that would trigger a
-Sensitivity Roll and Fails, the Character will have their PP lowered by -10.
-
-Blessing Trait
-Composure
-
-Curse Counterpart
-Sway
+Description Stay strong in the face of debauchery. Activation Character prevents themselves from making a Sensitivity Roll. Effects Every time an Opponent Targets the Character with an Action that would trigger a Sensitivity Roll and Fails, the Character will have their PP lowered by -10. Blessing Trait Composure Curse Counterpart Sway
 
 ~~~~
 Tithe
 
-Description
-Force your adversaries to pay for their impiousness.
-
-Activation
-Any Damage inflicted on Yourself or Allies.
-
-Effects
-The Main Body of the Opponent who Activated Tithe will take 1 True Damage.
-
-Blessing Trait
-Sacred Ground
-Curse Counterpart
-Task
+Description Force your adversaries to pay for their impiousness. Activation Any Damage inflicted on Yourself or Allies. Effects The Main Body of the Opponent who Activated Tithe will take 1 True Damage. Blessing Trait Sacred Ground Curse Counterpart Task
 
 ~~~~
 Tribute
 
-Description
-
-True respect is a feeling earned through deeds and trust.
-
-Activation
-
-An Ally helps the Character. This will Activate under the following conditions:
-
-- Gift an Item.
-- Restore their HP, Mana, or SP.
-- Cast a helpful Spell on them.
-Effects
-Character will gain a +10 Bonus to All Offensive, Evasion, Escape, Struggle, and
-Resistance Rolls for 1 Turn per Activation. This can Stack.
-
-Blessing Trait
-Life Advice
-
-Curse Counterpart
-Triggered
+Description True respect is a feeling earned through deeds and trust. Activation An Ally helps the Character. This will Activate under the following conditions: Gift an Item. Restore their HP, Mana, or SP. Cast a helpful Spell on them. Effects Character will gain a +10 Bonus to All Offensive, Evasion, Escape, Struggle, and Resistance Rolls for 1 Turn per Activation. This can Stack. Blessing Trait Life Advice Curse Counterpart Triggered
 
 ~~~~
 Vestal
-Description
-Although purity has been lost, whether it be by their will or through conquest of their Body,
-they can regain what has been taken. Forever may their Soul remain Pure.
 
-Activation
-A Long Rest.
+Description Although purity has been lost, whether it be by their will or through conquest of their Body, they can regain what has been taken. Forever may their Soul remain Pure. Activation A Long Rest. Effects Their Oral, Ass, and Gential (Pussy or Cock) Virginites are Restored. | Restored Virginity
 
-Effects
-Their Oral, Ass, and Gential (Pussy or Cock) Virginites are Restored.
+Popped Throat Barrier | Oral Innocence
 
-Popped Throat Barrier  Restored Virginity
-Forbidden Pleasure
-Deflowered | Oral Innocence
-Stud | Unstretched
+Forbidden Pleasure | Unstretched
 
-Untouched Flower
-Herbivore
+Deflowered | Untouched Flower
+
+Stud | Herbivore
 
 Blessing Trait
+
 Virgin Hope
 
 Curse Counterpart
+
 Vibrancy
 
 ~~~~
 Violence
 
-Description
-Virtue without the power to enforce righteousness or punish evil is meaningless.
-
-Activation
-Any Successful Action against an Opponent.
-
-Effects
-True Damage will be inflicted on the Opponent. If the Action being performed is Targeting a
-Specific Body Part, True Damage will be applied to them. Otherwise, it will be inflicted on
-their Main Body. The Amount of True Damage is Determined by the Blessing Strength of
-Violence.
-Blessing Strength ÷ 5 = True Damage (Rounded Down)
-
-Blessing Trait
-Justice Enforcer
-Curse Counterpart
-
-Violove
+Description Virtue without the power to enforce righteousness or punish evil is meaningless. Activation Any Successful Action against an Opponent. Effects True Damage will be inflicted on the Opponent. If the Action being performed is Targeting a Specific Body Part, True Damage will be applied to them. Otherwise, it will be inflicted on their Main Body. The Amount of True Damage is Determined by the Blessing Strength of Violence. Blessing Strength ÷ 5 = True Damage (Rounded Down) Blessing Trait Justice Enforcer Curse Counterpart Violove
 
 ~~~~
 Womanhood
 
-Description
-A sacred symbol of femininity and worshipped by many.
+Description A sacred symbol of femininity and worshipped by many. Activation Pussy Penetration is at Stage 1 or None. Requires Character to have a Womb Characteristic. Effects Allows Character to Cast Spells with their Womb for 0 AP. Instead of depleting their Mana, it will instead Temporarily Decrease their MR on their Next Turn. The Spell Tier being Cast will Determine how much their MR is Decreased. All Modifications to the Cost of Any Spell Cast with their Womb will be Negated. Their MR cannot be Decreased below Zero. | Cost: Single | Cost: AOE | Cost: Omni
 
-Activation
-Pussy Penetration is at Stage 1 or None. Requires Character to have a Womb Characteristic.
-Effects
+Minor | 10 | 30 | 50
 
-Allows Character to Cast Spells with their Womb for 0 AP. Instead of depleting their Mana, it
-will instead Temporarily Decrease their MR on their Next Turn. The Spell Tier being Cast
-will Determine how much their MR is Decreased. All Modifications to the Cost of Any Spell
-Cast with their Womb will be Negated.
+Moderate | 20 | 60 | 100
 
-Their MR cannot be Decreased below Zero.
+Major | 30 | 90 | 150
 
-Minor | Cost: Single  Cost: AOE  Cost: Omni
-Moderate
-10 | 30 | 50
-Major | 20 | 60 | 100
-Monumental | 30 | 90 | 150
-Magnificent | 40 | 120 | 200
-50 | 150 | 250
+Monumental | 40 | 120 | 200
+
+Magnificent | 50 | 150 | 250
 
 Blessing Trait
+
 Yoni Worship
 
 Curse Counterpart
+
 Wombgasm
 
 Bless General
 
 Truly Heavenly
+
 Passive
+
 Corruption Stage: Blessed
-Your Chaste Blessings hum with a mysterious power. Every Blessing in your possession will
-add +2 to Any True Damage inflicted on an Opponent.
+
+Your Chaste Blessings hum with a mysterious power. Every Blessing in your possession will add +2 to Any True Damage inflicted on an Opponent.
 
 ~~~~
 Miraculous Gift
+
 Active | Cost: 1 AP | Will Not Increase EP Needed For Level Ups
 
 Corruption Stage: Blessed
-Embed an Item within their Inventory with One Blessed Trait, transforming it into a Miracle
-Infused Item. The Character can only choose to embed Blessed Traits they already possess
-and the Item cannot be Profane or Malice Infused.
+
+Embed an Item within their Inventory with One Blessed Trait, transforming it into a Miracle Infused Item. The Character can only choose to embed Blessed Traits they already possess and the Item cannot be Profane or Malice Infused.
 
 ~~~~
 Generous Split
+
 Passive
 
 Corruption Stage: Blessed
-Can bequest Two Blessings at Once for the Cost of One. This will split the Blessing Strength
-in Half between them.
+
+Can bequest Two Blessings at Once for the Cost of One. This will split the Blessing Strength in Half between them.
 
 ~~~~
 Blissful Soul
+
 Passive
 
 Corruption Stage: Blessed
-Lost Blessing Strength can be Restored with a Successful Short Rest. The Amount
-Restored is about Half (Rounded Down) the Original Strength of the Chaste Blessing.
+
+Lost Blessing Strength can be Restored with a Successful Short Rest. The Amount Restored is about Half (Rounded Down) the Original Strength of the Chaste Blessing.
+
 ~~~~
 Radiance
+
 Passive
 
 Corruption Stage: Blessed
-Bathe your Allies in your light. All Near Allies will receive the Effects of Any Blessings you
-possess as long as they are not marked with the Curse Counterpart of your Blessings.
+
+Bathe your Allies in your light. All Near Allies will receive the Effects of Any Blessings you possess as long as they are not marked with the Curse Counterpart of your Blessings.
 
 ~~~~
 Forbearance
+
 Active
 
 Corruption Stage: Blessed
-Good things come to those who wait. They can grant One Chaste Blessing with a 50 Blessing
-Strength without the Increased EP Level Up Cost whenever they earn 1000 EP.
+
+Good things come to those who wait. They can grant One Chaste Blessing with a 50 Blessing Strength without the Increased EP Level Up Cost whenever they earn 1000 EP.
 
 ~~~~
 Brilliant Light
+
 Passive
 
 Corruption Stage: Blessed
-Share your warmth. All Near Allies with Blessings that have had their Blessing Strength
-Temporarily Reduced will be Restored at a rate of +4 per Turn.
-Their Blessed presence is powerful enough to completely suppress both Miasma Infused and
-Damned Items, Negating their Effects when they are Near them.
+
+Share your warmth. All Near Allies with Blessings that have had their Blessing Strength Temporarily Reduced will be Restored at a rate of +4 per Turn.
+
+Their Blessed presence is powerful enough to completely suppress both Miasma Infused and Damned Items, Negating their Effects when they are Near them.
+
 ~~~~
 Sanctified Article
 
@@ -951,15 +420,11 @@ Active | Neutral Action | Cost: 1 AP
 
 Corruption Stage: Blessed
 
-Pour your essence into a Wearable Item to transform it into a Sanctified Item. This will raise
-their CM by +10.
+Pour your essence into a Wearable Item to transform it into a Sanctified Item. This will raise their CM by +10.
 
 Righteous
 
-If the Character does not possess the Corresponding Blessing connected to the Trait, they
-will be automatically given the Blessing. This will, however, Double the Increased EP Level
-Up Cost for the Character in order to Bless themselves. There is No Extra Cost for Characters
-who do possess the right Corresponding Blessing.
+If the Character does not possess the Corresponding Blessing connected to the Trait, they will be automatically given the Blessing. This will, however, Double the Increased EP Level Up Cost for the Character in order to Bless themselves. There is No Extra Cost for Characters who do possess the right Corresponding Blessing.
 
 Character must be at Corruption Stage: Blessed to choose any of the below Blessed Traits.
 
@@ -1001,41 +466,45 @@ Godly
 
 Passive | Ascension | Requires Character To Be At 0 PP
 
-They exist simultaneously within the Material World and somewhere beyond mortal
-comprehension. It has become impossible for Direct Damage to affect them.
+They exist simultaneously within the Material World and somewhere beyond mortal comprehension. It has become impossible for Direct Damage to affect them.
 
 ~~~~
 Soul Searching
 
 Active | Ataraxia | Neutral Action | Cost: No Actions During Turn
 
-Close your eyes. Take a Short Rest during Battle. HP and Mana are Restored by a Quarter
-(Rounded Down) based on their Max. Counts as a Successful Short Rest.
+Close your eyes. Take a Short Rest during Battle. HP and Mana are Restored by a Quarter (Rounded Down) based on their Max. Counts as a Successful Short Rest.
 
 Will Fail if they are forced to make Any Action or Take Damage during their Turn.
+
 ~~~~
 Panacea
+
 Passive | Bountiful
-The potency of the Miracle Egg has been increased due to the powerful love that helped create
-it. It gains the Additional Benefit of Fully Restore HP and MM upon Consumption.
+
+The potency of the Miracle Egg has been increased due to the powerful love that helped create it. It gains the Additional Benefit of Fully Restore HP and MM upon Consumption.
 
 ~~~~
 Entwined Lives
+
 Passive | Camaraderie
-Both the Character and their Partner have to simultaneously meet their Defeat Condition to
-truly be considered Defeated.
+
+Both the Character and their Partner have to simultaneously meet their Defeat Condition to truly be considered Defeated.
 
 ~~~~
 Quick Prayer
+
 Passive | Conduct
+
 Ask for forgiveness and try again. Conduct can be Enabled with a Successful Short Rest.
 
 ~~~~
 Unsullied Body
+
 Passive | Continence
-Ensure the bodily fluids of others never stain your skin. All direct contact against their Exposed
-Body with Semen or Milk will be Nullified, preventing them from affecting the Character in
-exchange for Temporarily Decreasing the Blessing Strength of Continence by 5.
+
+Ensure the bodily fluids of others never stain your skin. All direct contact against their Exposed Body with Semen or Milk will be Nullified, preventing them from affecting the Character in exchange for Temporarily Decreasing the Blessing Strength of Continence by 5.
+
 This protection does not apply if the Semen or Milk is ingested.
 
 ~~~~
@@ -1043,104 +512,146 @@ Refined Gold
 
 Passive | Deliberation
 
-Your Soul glows with a golden light. All Soul Characteristics they possess have been
-Improved. These Effects do not stack with the Resonate or Mastery Effects from
-Tsukumogami Items.
+Your Soul glows with a golden light. All Soul Characteristics they possess have been Improved. These Effects do not stack with the Resonate or Mastery Effects from Tsukumogami Items.
 
 Idios Kosmos
 
-Utility Mage | Improved Effect
-One Spell Pony | Cooldown for Sustained Spells is reduced by 1 Turn.
-Allows Any Equipped Enhanced Item to use its Spell for Zero Mana.
-Mana Barrier
-Chastity Barrier | Immunity to Sacratus and Armor Piercing Blow.
-Power Inverter | Unbreakable Chastity Barrier.
-Mana Powered
-Prodigious Spellslinger  Spend 1 AP to invert the Loss or Gain of either HP, Mana, PP, or CD from a Single Instance on
-Elemental Affinity | themselves or a Near Character. Only affects Instances within the Current Turn of the Target.
-Elemental Imbalance
-Magic Resistant | Dice Size cannot fall below 25.
-Spell Damage is Increased from Double to Triple.
-Magic Null | Automatically given World Flow. +1 TP for Elemental if they already possess World Flow.
-Mundane | Can shift Elemental Resistances and Vulnerabilities during a Long Rest.
-Extra Extraordinary
-Miasma Immunity | +1 Additional Reroll.
-Perfect Miasma Control | Can allow Spells to affect them if they wish.
+| Improved Effect
 
-All EPD is Doubled.
-Max HP for All Body Parts will remain at its Default.
-Give One Near Character Immunity to Curses for 1 AP. Lasts 2 Turns.
-Disable One Curse Trait on a Near Character for 1 AP. Lasts 2 Turns.
+Utility Mage | Cooldown for Sustained Spells is reduced by 1 Turn.
+
+One Spell Pony | Allows Any Equipped Enhanced Item to use its Spell for Zero Mana.
+
+Mana Barrier | Immunity to Sacratus and Armor Piercing Blow.
+
+Chastity Barrier | Unbreakable Chastity Barrier.
+
+Power Inverter | Spend 1 AP to invert the Loss or Gain of either HP, Mana, PP, or CD from a Single Instance on themselves or a Near Character. Only affects Instances within the Current Turn of the Target.
+
+Mana Powered | Dice Size cannot fall below 25.
+
+Prodigious Spellslinger | Spell Damage is Increased from Double to Triple.
+
+Elemental Affinity | Automatically given World Flow. +1 TP for Elemental if they already possess World Flow.
+
+Elemental Imbalance | Can shift Elemental Resistances and Vulnerabilities during a Long Rest.
+
+Magic Resistant | +1 Additional Reroll.
+
+Magic Null | Can allow Spells to affect them if they wish.
+
+Mundane | All EPD is Doubled.
+
+Extra Extraordinary | Max HP for All Body Parts will remain at its Default.
+
+Miasma Immunity | Give One Near Character Immunity to Curses for 1 AP. Lasts 2 Turns.
+
+Perfect Miasma Control | Disable One Curse Trait on a Near Character for 1 AP. Lasts 2 Turns.
+
 Fundamental Force Imbalance | Can shift Points for Resistances and Vulnerabilities during a Long Rest.
+
 Henshin A Go Go Baby! | The limitations of their Unpowered State are Removed.
 
-Magical Girl Transformation  Max MM and MR from Transformation is improved, Adding an Extra +1000 MM and +20 MR.
+Magical Girl Transformation | Max MM and MR from Transformation is improved, Adding an Extra +1000 MM and +20 MR.
+
 Super Mode Transformation | +1 Turn of Super Mode per Defeated Opponent while the Transformation is Active.
+
 Carnal Mode Transformation | -100 PP per Turn Penalty is Disabled.
-EP earned is Doubled.
-Sexual Learning | +1 Extra Talent.
-Draconic Spirit | Requires Three Conditions to knock them Unconscious.
-Can always carry Items and are capable of Physical Actions.
-Immortal | Character gains Immunity to Enthrallment Spells.
-Apparition | Character gains Immunity to Sanitization Spells.
-Negative consequences for using Sacratus and Sanitization Spells are Removed.
-Holy | Negative consequences for using Malignus and Enthrallment Spells are Removed.
-Demonic | Can pick a Second Virtue.
-Silver Heart | Can pick a Second Sin.
-Tarnished Heart | Double Damage.
-Virtue Embodiment | Bonuses and Penalties are Doubled.
-Sin Embodiment | Bonuses and Penalties are Doubled.
-Energy Blast | Mana Barrier Penalty Cost is Disabled.
-Inner Confidence | Combat Spell Penalty Cost is Disabled.
-Idol Love | EP Earned is Doubled.
-Reserved Spirit | Static Strength is Increased to 70.
-Reckless Drive
-Special
-Master Of None
+
+Sexual Learning | EP earned is Doubled.
+
+Draconic Spirit | +1 Extra Talent.
+
+Immortal | Requires Three Conditions to knock them Unconscious.
+
+Apparition | Can always carry Items and are capable of Physical Actions.
+
+Holy | Character gains Immunity to Enthrallment Spells.
+
+Demonic | Character gains Immunity to Sanitization Spells.
+
+Silver Heart | Negative consequences for using Sacratus and Sanitization Spells are Removed.
+
+Tarnished Heart | Negative consequences for using Malignus and Enthrallment Spells are Removed.
+
+Virtue Embodiment | Can pick a Second Virtue.
+
+Sin Embodiment | Can pick a Second Sin.
+
+Energy Blast | Double Damage.
+
+Inner Confidence | Bonuses and Penalties are Doubled.
+
+Idol Love | Bonuses and Penalties are Doubled.
+
+Reserved Spirit | Mana Barrier Penalty Cost is Disabled.
+
+Reckless Drive | Combat Spell Penalty Cost is Disabled.
+
+Special | EP Earned is Doubled.
+
+Master Of None | Static Strength is Increased to 70.
 
 Koinos Kosmos
 
-Improved Effect
+| Improved Effect
+
 Polemokinesis | Penalties Disabled.
+
 Dedicated Warrior | +2 Base Physical per Physical Trait possessed by the Character.
-Vitality Powered
+
+Vitality Powered | Cannot go below a 25 Dice Size.
+
 Clothing Powered | Cannot go below a 25 Dice Size.
-Chosen Discipline | Cannot go below a 25 Dice Size.
 
-Battle Dancer | Increased to +2 AP.
-Rolling within the Bottom Twenty Percent will not endanger them to having their Leg Grappled
-Apothecary
-Toxicology | and Bound.
-Shinobi No Jutsu | Can refill One Vial in Battle for 2 AP.
-Talisman User
-Item Proficiency | Immune to their chosen Toxin.
-Sharpshooter | Roll Penalties from Soul are Removed.
-Popularity Contest | Can refill Halve (Rounded up) of the Max of Any Tier of Talismans at the Cost of their Turn.
-Style Is Substance | All Penalties from Soul are Removed.
-Habitual Defense
-Transformative Mech Suit | Magic is no longer limited to Near.
-No Penalties for being at 0 SP.
-Inked
-Righteous | Can make an Additional Reroll for Each Fashion Trend.
-Damage Negated is Doubled.
-Tainted
-Tool Conversion | Every Roll and Change in Position will Cost 5 Mana in Full Mech Mode.
-Minion Recruitment | Bonuses are Doubled.
-Otherworldly Entity
-Faithful Companion | Roll Penalties Reduced to -1.
-Curse Bonus Increased to +4.
-Hard Worker | Can choose Any Tool Form regardless of the Method.
+Chosen Discipline | Increased to +2 AP.
 
-Main Stats are Doubled.
-Roll Penalties from Soul are Removed.
+Battle Dancer | Rolling within the Bottom Twenty Percent will not endanger them to having their Leg Grappled and Bound.
 
-Main Stats are Doubled.
-EP Gain is Doubled.
+Apothecary | Can refill One Vial in Battle for 2 AP.
+
+Toxicology | Immune to their chosen Toxin.
+
+Shinobi No Jutsu | Roll Penalties from Soul are Removed.
+
+Talisman User | Can refill Halve (Rounded up) of the Max of Any Tier of Talismans at the Cost of their Turn.
+
+Item Proficiency | All Penalties from Soul are Removed.
+
+Sharpshooter | Magic is no longer limited to Near.
+
+Popularity Contest | No Penalties for being at 0 SP.
+
+Style Is Substance | Can make an Additional Reroll for Each Fashion Trend.
+
+Habitual Defense | Damage Negated is Doubled.
+
+Transformative Mech Suit | Every Roll and Change in Position will Cost 5 Mana in Full Mech Mode.
+
+Inked | Bonuses are Doubled.
+
+Righteous | Roll Penalties Reduced to -1.
+
+Tainted | Curse Bonus Increased to +4.
+
+Tool Conversion | Can choose Any Tool Form regardless of the Method.
+
+Minion Recruitment | Main Stats are Doubled.
+
+Otherworldly Entity | Roll Penalties from Soul are Removed.
+
+Faithful Companion | Main Stats are Doubled.
+
+Hard Worker | EP Gain is Doubled.
+
 Master of One | Roll Penalties from Soul are Removed.
+
 Early Sacrifice Exchange | Allows the use of Sacrifice Exchange in Battle for 2 AP. Raising a Stat does not Restore it.
-The Tier of All Spells created are lowered by One Tier. Minor Spells can be Cast for Zero Mana.
-S.P.E.L.L Creation
+
+S.P.E.L.L Creation | The Tier of All Spells created are lowered by One Tier. Minor Spells can be Cast for Zero Mana.
+
 The Art of War | AP Cost for Custom Physical Traits are Halved (Rounded Up).
+
 Dramatic Call | +1 to Call List.
 
 ~~~~
@@ -1148,18 +659,14 @@ Adrenaline Rush
 
 Active | Faith | Neutral Action | Cost: 0 AP
 
-You have one chance to push through and turn around this impossible situation. While Faith is
-Active, you can push yourself to the absolute limit to gain a massive boost. For 2 Turns, they
-will gain the following:
+You have one chance to push through and turn around this impossible situation. While Faith is Active, you can push yourself to the absolute limit to gain a massive boost. For 2 Turns, they will gain the following:
 
 - +50 To All Offensive Rolls.
 - +50 To All Reactionary Rolls except Sensitivity.
 - -50 To All Sensitivity Rolls.
 - All Damage is Quadrupled.
 
-If there is still at least One Remaining Opponent after the 2 Turns have concluded, they will
-fall unconscious and be considered Defeated. Even if their Defeat Condition is Removed or
-somehow prevented, they will have the following Penalties for the Remainder of the Battle:
+If there is still at least One Remaining Opponent after the 2 Turns have concluded, they will fall unconscious and be considered Defeated. Even if their Defeat Condition is Removed or somehow prevented, they will have the following Penalties for the Remainder of the Battle:
 
 - -50 To All Offensive Rolls.
 - -50 To All Reactionary Rolls except Sensitivity.
@@ -1170,137 +677,141 @@ Can only be used Once per Battle.
 
 ~~~~
 Preserved Form
+
 Passive | Figuration
-Their Body shall become static, its form more of a representation of an ideal than something
-real. While Figuration is Active, they will have Immunity against anything that could change
-their Body Characteristics. This includes even making changes themselves.
+
+Their Body shall become static, its form more of a representation of an ideal than something real. While Figuration is Active, they will have Immunity against anything that could change their Body Characteristics. This includes even making changes themselves.
+
 Any changes made before the Activation of Preserved Form will remain.
 
 ~~~~
 The Power of Friendship
+
 Passive | Galvanize
-There is nothing you can’t accomplish when you have your friends by your side! All Bonuses
-from Harmonized and Outnumber will be Doubled for both Yourself and All Allies.
+
+There is nothing you can’t accomplish when you have your friends by your side! All Bonuses from Harmonized and Outnumber will be Doubled for both Yourself and All Allies.
 
 ~~~~
 Glitter Glue
+
 Passive | Gleam
-Everywhere they step and touch, they leave behind a shimmering light. The Effect of Gleam will
-stick to All Characters and Items, continuously affecting them even when they are no longer
-Near. This will Last 3 Turns before disappearing. The Effect will be renewed upon becoming
-Near again.
+
+Everywhere they step and touch, they leave behind a shimmering light. The Effect of Gleam will stick to All Characters and Items, continuously affecting them even when they are no longer Near. This will Last 3 Turns before disappearing. The Effect will be renewed upon becoming Near again.
 
 ~~~~
 Impeccable Timing
+
 Passive | Imperious
-You are at the top of your game! While Imperious is Active, the Dice Size and Roll Result
-Cap of Mana Barrier, Chastity Barrier, and Shield Rolls are Increased to 200.
+
+You are at the top of your game! While Imperious is Active, the Dice Size and Roll Result Cap of Mana Barrier, Chastity Barrier, and Shield Rolls are Increased to 200.
+
 ~~~~
 All-Mother
+
 Passive | Lajja
-Their Milk contains the nurturing comfort of a Goddess. Any ingestion of their Milk, whether it
-be Directly or via a Concoction that uses it as an ingredient, will cleanse them of Miasma. All
-Curses and Any Traits associated with them will be Disabled for a Set Amount of Turns
-based on the Blessing Strength of Lajja.
+
+Their Milk contains the nurturing comfort of a Goddess. Any ingestion of their Milk, whether it be Directly or via a Concoction that uses it as an ingredient, will cleanse them of Miasma. All Curses and Any Traits associated with them will be Disabled for a Set Amount of Turns based on the Blessing Strength of Lajja.
 
 Lajja Blessing Strength ÷ 10 = Turns Disabled (Rounded Up)
 
 ~~~~
 Adaptive Immunity
+
 Passive | Lofty
-Sorry, using the same attack over and over again won’t cut it. Any Direct Damage inflicted on
-any of their Body Parts will make it become Immune to further Direct Damage afterwards.
-Only One Body Part can be Immune at a time.
+
+Sorry, using the same attack over and over again won’t cut it. Any Direct Damage inflicted on any of their Body Parts will make it become Immune to further Direct Damage afterwards. Only One Body Part can be Immune at a time.
 
 ~~~~
 Weaved Fate
+
 Passive | Loom
-A single strand spun tightly around you. Max SP is Increased depending on the Blessing
-Strength of Loom.
+
+A single strand spun tightly around you. Max SP is Increased depending on the Blessing Strength of Loom.
 
 Loom Blessing Strength ÷ 2 = Added Max SP (Rounded Down)
 
 ~~~~
 Handholding
+
 Active | Love | Neutral Action | Cost: 1 AP
-Don’t worry, it’s consensual. Holding Hands with an Ally will prevent both of them from making
-Actions with the Occupied Hand in exchange for allowing them to use the Roll Modifiers of
-the Character instead of theirs if they wish.
+
+Don’t worry, it’s consensual. Holding Hands with an Ally will prevent both of them from making Actions with the Occupied Hand in exchange for allowing them to use the Roll Modifiers of the Character instead of theirs if they wish.
 
 ~~~~
 Clairvoyance
+
 Passive | Memorandum
-I see! A Succussful Short Rest will grant them a Vision showing them a snippet of what might
-happen during their Next Battle. On a Specific Turn during the Next Battle, they will be able
-use this knowledge to Automatically Evade or Defend against All Predicted Actions against
-them and All Actions for their Current Turn will be Unavoidable.
-The Specific Turn their Vision shows is Random and decided with a Six Sided Dice. If the
-Battle ends before the Vision comes true, that simply means their Actions have clearly
-diverted the future enough to render the Vision completely useless.
+
+I see! A Succussful Short Rest will grant them a Vision showing them a snippet of what might happen during their Next Battle. On a Specific Turn during the Next Battle, they will be able use this knowledge to Automatically Evade or Defend against All Predicted Actions against them and All Actions for their Current Turn will be Unavoidable.
+
+The Specific Turn their Vision shows is Random and decided with a Six Sided Dice. If the Battle ends before the Vision comes true, that simply means their Actions have clearly diverted the future enough to render the Vision completely useless.
 
 ~~~~
 Mother of Learning
+
 Active | Memorize | Neutral Action | Cost: 0 AP
-Again, just like that. Can reuse the Roll Result of Any Previous Rolls of the Same Type. Can
-only use Roll Results from their Current Turn.
+
+Again, just like that. Can reuse the Roll Result of Any Previous Rolls of the Same Type. Can only use Roll Results from their Current Turn.
 
 ~~~~
 Social Faux Pas
+
 Passive | Poise
 
-Do you not have any SHAME!? All Opponents who reduce their SP will be deducted the Same
-Amount of SP in return.
+Do you not have any SHAME!? All Opponents who reduce their SP will be deducted the Same Amount of SP in return.
 
 ~~~~
 Saintly Aura
 
 Passive | Reverence
 
-They have become the perfect Vessel capable of channeling the miraculous power of
-Blessings. The Blessing Strength for All Chaste Blessing both given and received can be
-raised above 100 to a Max of 200.
+They have become the perfect Vessel capable of channeling the miraculous power of Blessings. The Blessing Strength for All Chaste Blessing both given and received can be raised above 100 to a Max of 200.
 
 ~~~~
 Ritual Channeling
 
 Active | Rite | Attack Roll | Cost: 1 AP
 
-When Activating Rite, they can Sacrifice their HP or Mana in exchange to Channel an Special
-Attack that Targets All Body Parts and Equipped Items of All Opponents. Every 80 HP or
-400 Mana will allow them to Store One Special Attack that can be used later. A Max of Three
-Special Attacks can be Stored at Once.
+When Activating Rite, they can Sacrifice their HP or Mana in exchange to Channel an Special Attack that Targets All Body Parts and Equipped Items of All Opponents. Every 80 HP or 400 Mana will allow them to Store One Special Attack that can be used later. A Max of Three Special Attacks can be Stored at Once.
 
-What is Sacrificed will Determine whether the Special Attack inflicts Physical or Spell Direct
-Damage. The Blessing Strength of Rite will Determine its Damage Output.
+What is Sacrificed will Determine whether the Special Attack inflicts Physical or Spell Direct Damage. The Blessing Strength of Rite will Determine its Damage Output.
 
-HP | Direct Damage
-Mana
-Physical
-Spell
+| Direct Damage
+
+HP | Physical
+
+Mana | Spell
 
 Rite Blessing Strength x 2 = Damage Output
 
 ~~~~
 Chi Block
+
 Active | Seal | Attack Roll | Cost: 1 AP
+
 Target a precise point on an Exposed Body Part to Disable a Specific Action.
 
-Head | Action
-Shoulders
-Resistance Roll
-Chest | SP Recovery
-Stomach | Struggle Roll
-Genitalia | HP Recovery
+| Action
 
-Ass | Mana Recovery
-Hips | Lewd Roll
-Leg | Violate Roll
-Wings
-Evasion Roll
-Airborne (Wings Only)
+Head | Resistance Roll
 
-Using Seal on Any of the following Body Parts will prevent that Particular Body Part from
-making Any Actions:
+Shoulders | SP Recovery
+
+Chest | Struggle Roll
+
+Stomach | HP Recovery
+
+Genitalia | Mana Recovery
+
+Ass | Lewd Roll
+
+Hips | Violate Roll
+
+Leg | Evasion Roll
+
+Wings | Airborne (Wings Only)
+
+Using Seal on Any of the following Body Parts will prevent that Particular Body Part from making Any Actions:
 
 - Arm
 - Tail
@@ -1313,12 +824,12 @@ Seal Blessing Strength ÷ 20 = Turn Limit (Rounded Up)
 
 ~~~~
 One-Man Army
-Passive | Self-Sufficiency
-Allies? They only hold you back. You alone are enough. Gain an Additional Roll Bonus to All
-Offensive, Evasion, Escape, Struggle, and Resistance Rolls if Self-Sufficiency is Active
-and they are facing an Enemy Horde. The Bigger the Unit Size, the Bigger the Bonus.
 
-Roll Bouns
+Passive | Self-Sufficiency
+
+Allies? They only hold you back. You alone are enough. Gain an Additional Roll Bonus to All Offensive, Evasion, Escape, Struggle, and Resistance Rolls if Self-Sufficiency is Active and they are facing an Enemy Horde. The Bigger the Unit Size, the Bigger the Bonus.
+
+| Roll Bouns
 
 Team | 5
 
@@ -1342,42 +853,42 @@ Field Army | 50
 
 Army Group | 55
 
-Army Region  60
+Army Region | 60
 
 ~~~~
 Lesser Key
+
 Active | Solomon | Neutral Action | Cost: All AP
-Make good use of the Damned. They can become a Vessel to hold the Authority of an Ars
-Goetia Demon and freely wield it for the Reminder of Battle. Which Authority they are
-bestowed will be decided with a 72 Sided Dice. Each number corresponds to a Demon.
+
+Make good use of the Damned. They can become a Vessel to hold the Authority of an Ars Goetia Demon and freely wield it for the Reminder of Battle. Which Authority they are bestowed will be decided with a 72 Sided Dice. Each number corresponds to a Demon.
 
 The 72 Ars Goetia Demons
-1. Bael | 13. Beleth 25. Glasya-Labolas 37. Phenex 49. Crocell | 61. Zagan
 
-2. Agares | 14. Leraje | 26. Bune | 38. Halphas 50. Furcas | 62. Volac
+1. Bael | 13. Beleth | 25. Glasya-Labolas | 37. Phenex | 49. Crocell | 61. Zagan
 
-3. Vassago 15. Eligos | 27. Ronove | 39. Malphas 51. Balam | 63. Andras
+2. Agares | 14. Leraje | 26. Bune | 38. Halphas | 50. Furcas | 62. Volac
 
-4. Samigina 16. Zepar | 28. Berith | 40. Raum | 52. Alloces  64. Haures
+3. Vassago | 15. Eligos | 27. Ronove | 39. Malphas | 51. Balam | 63. Andras
 
-5. Marbas | 17. Botis | 29. Astaroth | 41. Focalor  53. Caim 65. Andrealphus
+4. Samigina | 16. Zepar | 28. Berith | 40. Raum | 52. Alloces | 64. Haures
 
-6. Valefor 18. Bathin | 30. Forneus | 42. Vepar 54. Murmur 66. Cimeies
+5. Marbas | 17. Botis | 29. Astaroth | 41. Focalor | 53. Caim | 65. Andrealphus
 
-7. Amon | 19. Sallos | 31. Foras | 43. Sabnock 55. Orobas 67. Amdusias
+6. Valefor | 18. Bathin | 30. Forneus | 42. Vepar | 54. Murmur | 66. Cimeies
 
-8. Barbatos 20. Purson | 32. Asmoday | 44. Shan 56. Gremory | 68. Belial
+7. Amon | 19. Sallos | 31. Foras | 43. Sabnock | 55. Orobas | 67. Amdusias
 
-9. Paimon 21. Marax | 33. Gaap | 45. Vine | 57. Ose | 69. Decarabia
+8. Barbatos | 20. Purson | 32. Asmoday | 44. Shan | 56. Gremory | 68. Belial
 
-10. Buer | 22. Ipos | 34. Furfur | 46. Bifrons  58. Amy | 70. Seere
+9. Paimon | 21. Marax | 33. Gaap | 45. Vine | 57. Ose | 69. Decarabia
 
-11. Gusion  23. Aim | 35. Marchosias  47. Vual | 59. Orias | 71. Dantalion
+10. Buer | 22. Ipos | 34. Furfur | 46. Bifrons | 58. Amy | 70. Seere
 
-12. Sitri 24. Naberius | 36. Stolas | 48. Haagenti 60. Vapula 72. Andromalius
+11. Gusion | 23. Aim | 35. Marchosias | 47. Vual | 59. Orias | 71. Dantalion
 
-The details of the Authority each Demon possesses can be found in the Seals of Ars Goetia
-Item Section under Utility: Supernatural.
+12. Sitri | 24. Naberius | 36. Stolas | 48. Haagenti | 60. Vapula | 72. Andromalius
+
+The details of the Authority each Demon possesses can be found in the Seals of Ars Goetia Item Section under Utility: Supernatural.
 
 This can only be done Once per Battle.
 
@@ -1386,56 +897,55 @@ Empyreal Plane
 
 Active | Soteriology | Neutral Action | Cost: 0 AP | Lasts 1 Turn
 
-Heaven on Earth. Reality itself twists around the Character to create an enclosed area that
-resembles their idea of eternal paradise for those they deem worthy. Allies within this
-Dimensional Space will be empowered to the heights of a divine being. They can be granted
-Multiple Effects and Each Effect has an EP Cost.
+Heaven on Earth. Reality itself twists around the Character to create an enclosed area that resembles their idea of eternal paradise for those they deem worthy. Allies within this Dimensional Space will be empowered to the heights of a divine being. They can be granted Multiple Effects and Each Effect has an EP Cost.
 
 The Character cannot drop below 0 EP or low enough to drop a Level.
 
-Sublime One | Effect | EP Cost
-Full SP Restore | 10
+| Effect | EP Cost
+
+Sublime One | Full SP Restore | 10
+
 Rich Soul | Full MM Restore | 20
 
 Full Belly | Full HP Restore | 30
 
-Sin Purgued  PP Dropped To Zero | 40
+Sin Purgued | PP Dropped To Zero | 40
 
-Everlasting  All Spells Cost Zero Mana | 50
+Everlasting | All Spells Cost Zero Mana | 50
 
 Eternal | Invulnerable to All Damage | 60
 
 Absolute | All Rolls Automatically Succeed | 70
 
-Omniscience  Access To All Traits | 80
+Omniscience | Access To All Traits | 80
 
-Omnilock | Immunity to All Non-Damage Actions  90
+Omnilock | Immunity to All Non-Damage Actions | 90
 
 All-Mighty | Infinite Damage | 100
 
-The Default Size of this Dimensional Space is Near, but this can be expanded to Far or
-Distant for Increased EP Cost.
+The Default Size of this Dimensional Space is Near, but this can be expanded to Far or Distant for Increased EP Cost.
 
-Far | EP Cost Multiplier
-Distant | 2
-4
+| EP Cost Multiplier
+
+Far | 2
+
+Distant | 4
 
 ~~~~
 Blaze of Glory
+
 Active | Steadfast | Neutral Action | Cost: 0 AP
-Use your own Soul as fuel to keep going. Instead of Rolling, they can Guarantee that their
-Defeat is Nullified for 1 Turn by Disabling One Soul Characteristic of choice for the
-Reminder of Battle.
+
+Use your own Soul as fuel to keep going. Instead of Rolling, they can Guarantee that their Defeat is Nullified for 1 Turn by Disabling One Soul Characteristic of choice for the Reminder of Battle.
 
 ~~~~
 Composure
-Passive | Stringent
-Huh? Did you do anything? Sorry, I didn’t notice. Their PP has the potential to drop Below Zero
-and into the Negatives. Sensitivity Roll will no longer be made when at Negative PP. Anything
-that can potentially trigger a Sensitivity Roll will instead automatically give the 1 Result.
 
-The Max Negative PP they can gain is -1000. If Composure is Disabled, their Negative PP
-will be immediately converted into Positive PP.
+Passive | Stringent
+
+Huh? Did you do anything? Sorry, I didn’t notice. Their PP has the potential to drop Below Zero and into the Negatives. Sensitivity Roll will no longer be made when at Negative PP. Anything that can potentially trigger a Sensitivity Roll will instead automatically give the 1 Result.
+
+The Max Negative PP they can gain is -1000. If Composure is Disabled, their Negative PP will be immediately converted into Positive PP.
 
 Negative PP can trigger anything that requires 0 PP.
 
@@ -1444,15 +954,9 @@ Sacred Ground
 
 Active | Tithe | Neutral Action | Cost: 2 AP
 
-Those with Corrupted Souls are unwelcome here. The Character can instill their holiness into
-their surrounding area, making it hostile to All Damned Characters. This Sacred Ground is
-given its own Position and will remain where it is until its power has been exhausted. For Every
-Turn that Damned Characters stay in the Same Position as the Sacred Ground, they will
-take 5 True Damage to All Body Parts at the Beginning of their Turn and Curse Rolls will be
-Halved (Rounded Down).
+Those with Corrupted Souls are unwelcome here. The Character can instill their holiness into their surrounding area, making it hostile to All Damned Characters. This Sacred Ground is given its own Position and will remain where it is until its power has been exhausted. For Every Turn that Damned Characters stay in the Same Position as the Sacred Ground, they will take 5 True Damage to All Body Parts at the Beginning of their Turn and Curse Rolls will be Halved (Rounded Down).
 
-The Number of Turns that Sacred Ground can last is Determined by the Blessing Strength of
-Tithe.
+The Number of Turns that Sacred Ground can last is Determined by the Blessing Strength of Tithe.
 
 Tithe Blessing Strength ÷ 10 = Turn Limit (Rounded Up)
 
@@ -1461,37 +965,41 @@ Life Advice
 
 Active | Tribute | Neutral Action
 
-The most invaluable gift you can give someone is the experiences and lessons you learned
-throughout your life. Whenever the Character takes a Long Rest, they can Increase the Level
-of an Ally by +1 in exchange for Decreasing theirs by -1. They will permanently lose whatever
-Bonuses they gained from their Previous Level Up as a result of this exchange.
+The most invaluable gift you can give someone is the experiences and lessons you learned throughout your life. Whenever the Character takes a Long Rest, they can Increase the Level of an Ally by +1 in exchange for Decreasing theirs by -1. They will permanently lose whatever Bonuses they gained from their Previous Level Up as a result of this exchange.
+
 Only One Level Up per Ally per Long Rest. Cannot go below Level 1.
 
 ~~~~
 Virgin Hope
+
 Passive | Vestal | Requires Oral Innocence, Unstretched, Untouched Flower, Or Herbivore
-Your purity empowers you, filling you with hope. It is Impossible to have their CM Increased as
-long as All Virginities they possess remain intact.
+
+Your purity empowers you, filling you with hope. It is Impossible to have their CM Increased as long as All Virginities they possess remain intact.
+
 Additional Effects are available with Untouched Flower or Herbivore.
+
 Neutral Action | Cost: 2 AP | Requires Untouched Flower
 
-Creation born from a Miracle. The Character can become Pregnant without needing to
-be inseminated.
+Creation born from a Miracle. The Character can become Pregnant without needing to be inseminated.
+
 Passive | Requires Herbivore
+
 Strong-willed. Only Violate Rolls can make them have a Forced Ejaculation.
 
 ~~~~
 Justice Enforcer
+
 Passive | Violence
-Give evil no quarter! True Damage that Targets a Single Body Part can be inflicted on All
-Body Parts if the Target is Damned.
+
+Give evil no quarter! True Damage that Targets a Single Body Part can be inflicted on All Body Parts if the Target is Damned.
 
 ~~~~
 Yoni Worship
+
 Active | Womanhood | Neutral Action | Cost: 2 AP Or With The Use Of Meditate
-Breathe gently into the lower belly and pelvis, restoring the flow of Mana within your Womb.
-Using this spiritual technique on the Turn their MR has been Depleted with Womanhood will
-Completely Restore their MR back to its Max.
+
+Breathe gently into the lower belly and pelvis, restoring the flow of Mana within your Womb. Using this spiritual technique on the Turn their MR has been Depleted with Womanhood will Completely Restore their MR back to its Max.
+
 - Chaste Blessings
 - Curse List
 - Curse Traits (General)
@@ -1501,84 +1009,64 @@ Lewd Curses
 
 Curse Manifestation
 
-Characters can utilize Lewd Curses to wear Opponents down. In order for a Character to place
-a Lewd Curse onto an Opponent, the following conditions must be met.
+Characters can utilize Lewd Curses to wear Opponents down. In order for a Character to place a Lewd Curse onto an Opponent, the following conditions must be met.
 
 - An Exposed Body Part to Target.
-- Roll within the Top Twenty Percent of their Dice on either an Attack, Lewd, or Violate
+- Roll within the Top Twenty Percent of their Dice on either an Attack, Lewd, or Violate Roll.
 
-Roll.
+When these conditions are met, an Attack, Lewd, or Violate Roll can be followed up with a Curse Roll. This Roll will Determine the Curse Strength. If the Roll that Triggered the Curse Roll is Successful, the Opponent must make a Resistance Roll to prevent the Curse from taking root inside them. A Successful Resistance Roll will prevent them from being marked with a Lewd Curse. A Failed Roll will result in the Opponent becoming Cursed. Once a Character Succeeds in Cursing their Opponent, they cannot place Another Curse on them. All future Successful Curse Rolls from the Character will instead cause a Forced Activation Effect for the Curse that they placed on their Opponent.
 
-When these conditions are met, an Attack, Lewd, or Violate Roll can be followed up with a
-Curse Roll. This Roll will Determine the Curse Strength. If the Roll that Triggered the Curse
-Roll is Successful, the Opponent must make a Resistance Roll to prevent the Curse from
-taking root inside them. A Successful Resistance Roll will prevent them from being marked
-with a Lewd Curse. A Failed Roll will result in the Opponent becoming Cursed. Once a
-Character Succeeds in Cursing their Opponent, they cannot place Another Curse on them.
-All future Successful Curse Rolls from the Character will instead cause a Forced Activation
-Effect for the Curse that they placed on their Opponent.
+Curses can be prevented from taking Effect with a Resistance Roll. For Every Turn the Curse Activation Condition applies or a Forced Activation Effect has been Triggered, the Character will need to make a Resistance Roll Equal or Higher than the Original Strength of The Curse to resist its Effects.
 
-Curses can be prevented from taking Effect with a Resistance Roll. For Every Turn the Curse
-Activation Condition applies or a Forced Activation Effect has been Triggered, the
-Character will need to make a Resistance Roll Equal or Higher than the Original Strength of
-The Curse to resist its Effects. 
+If Multiple Curses have their conditions met at once, the Character is free to either make a Single Resistance Roll to collectively challenge Every Activated Curse or make a Resistance Roll for Each Individual Curse.
 
-If Multiple Curses have their conditions met at once, the Character is free to either make a
-Single Resistance Roll to collectively challenge Every Activated Curse or make a
-Resistance Roll for Each Individual Curse.
 Curse Placement
 
-Lewd Curses manifest as sinister Tattoos on the Body. Their placement is Determined by the
-Character inflicting the Curse and Resistance Rolls against them will receive a Modifier based
-on where the Curse is placed. Curses can be Hidden by Clothing as long as the Body Part is
-Covered.
+Lewd Curses manifest as sinister Tattoos on the Body. Their placement is Determined by the Character inflicting the Curse and Resistance Rolls against them will receive a Modifier based on where the Curse is placed. Curses can be Hidden by Clothing as long as the Body Part is Covered.
 
-A Lewd Curse cannot be placed if the Character has its Blessing Counterpart. The Blessing
-has to be Corrupted into the Lewd Curse.
+A Lewd Curse cannot be placed if the Character has its Blessing Counterpart. The Blessing has to be Corrupted into the Lewd Curse.
 
-Head | Resistance Modifier
-Shoulders | +20
-Upper Arm
-Lower Arm | +5
-+10
-Chest | +10
-Breast | -5
-Stomach | -10
-Pussy | -5
+| Resistance Modifier
+
+Head | +20
+
+Shoulders | +5
+
+Upper Arm | +10
+
+Lower Arm | +10
+
+Chest | -5
+
+Breast | -10
+
+Stomach | -5
+
+Pussy | -20
+
 Cock | -20
+
 Balls | -20
--20
+
 Ass | -10
+
 Hips | -5
+
 Upper Leg | -5
+
 Lower Leg | +5
 
-Unless they placed the Curse themself, Opponents will not be aware of what Curses the
-Character has unless the appropriate place on the Character is Exposed, they accidently
-trigger one, or they possess Curse Sight.
+Unless they placed the Curse themself, Opponents will not be aware of what Curses the Character has unless the appropriate place on the Character is Exposed, they accidently trigger one, or they possess Curse Sight.
 
 Curse Removal & Purification
 
-To Remove a Lewd Curse, the Character must make a Resistance Roll during a Succussful
-Short Rest or Long Rest. The Roll must be Equal or Greater than the Curse Strength. This
-can be done Once per Curse every time they Rest. Once Removed, All Penalties associated
-with that Particular Curse will disappear.
+To Remove a Lewd Curse, the Character must make a Resistance Roll during a Succussful Short Rest or Long Rest. The Roll must be Equal or Greater than the Curse Strength. This can be done Once per Curse every time they Rest. Once Removed, All Penalties associated with that Particular Curse will disappear.
 
-If the Lewd Curse was previously a Chaste Blessing, it is possible to revert it back to its
-uncorrupted form. It is similar to the process of Removing a Lewd Curse, but they must also
-Spend EP Equivalent to the Curse Strength. This will Transform it into its Blessing
-Counterpart. The Blessing Strength will be Equivalent to its previous Curse Strength.
+If the Lewd Curse was previously a Chaste Blessing, it is possible to revert it back to its uncorrupted form. It is similar to the process of Removing a Lewd Curse, but they must also Spend EP Equivalent to the Curse Strength. This will Transform it into its Blessing Counterpart. The Blessing Strength will be Equivalent to its previous Curse Strength.
 
 How Curses Are Chosen
 
-Curses will be chosen by the Character from the below list and modified to fit their needs.
-These Curses will be compiled into a personal list for each Character and Numbered. When
-applying a Potential Curse to a Character, they will be chosen at random from the Character’s
-personal list with a Dice Roll. The Dice Size will be Equivalent to the Number of Curses on
-their list and the Curse chosen will be Determined by the Number Rolled that corresponds with
-whatever Curse has that number on their list. It is possible for a Character to Roll for a Curse
-that they already have. If the Number Rolled for the Curse is Higher than its previous iteration,
-the bigger number replaces it. Otherwise, a Different Curse will be Rolled for.
+Curses will be chosen by the Character from the below list and modified to fit their needs. These Curses will be compiled into a personal list for each Character and Numbered. When applying a Potential Curse to a Character, they will be chosen at random from the Character’s personal list with a Dice Roll. The Dice Size will be Equivalent to the Number of Curses on their list and the Curse chosen will be Determined by the Number Rolled that corresponds with whatever Curse has that number on their list. It is possible for a Character to Roll for a Curse that they already have. If the Number Rolled for the Curse is Higher than its previous iteration, the bigger number replaces it. Otherwise, a Different Curse will be Rolled for.
 
 Curse List
 
@@ -1617,65 +1105,51 @@ Curse List
 ~~~~
 Animalistic
 
-Description
-The more they drown in desire, the more primal they become in both Body and Soul.
-
-Activation
-
-Reaching Certain Pleasure Thresholds. Even after a Successful Resistance Roll, the
-Character will have to make an Additional Resistance Roll to prevent the Effect from
-Triggering for Every +200 PP above the Minimum Pleasure Threshold of the Effect.
-
-Effects
-
-Strange Sensitivity (≥0 PP)
-The following Non-Erotic Body Parts gain Alternate Pleasure Results if Successfully
-Targeted and forced to make a Sensitivity Roll.
-
-Cover Condition
+Description The more they drown in desire, the more primal they become in both Body and Soul. Activation Reaching Certain Pleasure Thresholds. Even after a Successful Resistance Roll, the Character will have to make an Additional Resistance Roll to prevent the Effect from Triggering for Every +200 PP above the Minimum Pleasure Threshold of the Effect. Effects Strange Sensitivity (≥0 PP) The following Non-Erotic Body Parts gain Alternate Pleasure Results if Successfully Targeted and forced to make a Sensitivity Roll. | Cover Condition
 
 Belly | Stomach.
 
 Along The Back | Chest & Stomach.
 
-Under The Chin Head. Enclosed Helmet Only.
+Under The Chin | Head. Enclosed Helmet Only.
 
-Belly | Along The Back Under The Chin
+| Belly | Along The Back | Under The Chin
 
 1 - 10 Result | +5 PP | +10 PP | +15 PP
-11 - 25 Result | +10 PP
-26 - 50 Result | +15 PP  +15 PP | +20 PP
-51 - 75 Result | +20 PP
-76 - +100 Result  +25 PP  +20 PP | +25 PP
 
-+25 PP | +30 PP
+11 - 25 Result | +10 PP | +15 PP | +20 PP
 
-+30 PP | +35 PP
+26 - 50 Result | +15 PP | +20 PP | +25 PP
+
+51 - 75 Result | +20 PP | +25 PP | +30 PP
+
+76 - +100 Result | +25 PP | +30 PP | +35 PP
 
 Animal Babble (≥50 PP)
 
-The Character will start making sounds similar to what animal they identify with the
-most. The Higher their PP, the Less human their speech becomes.
+The Character will start making sounds similar to what animal they identify with the most. The Higher their PP, the Less human their speech becomes.
 
-50 ~ 99 PP | Effect
+| Effect
 
-Occasional animal noise when speaking.
-100 ~ 299 PP Animal noises are consistently mixed in their speech.
+50 ~ 99 PP | Occasional animal noise when speaking.
+
+100 ~ 299 PP | Animal noises are consistently mixed in their speech.
 
 300 ~ 599 PP | Forming words becomes incredibly difficult.
 
 600 ~ +1000 PP | Incapable of speaking words.
 
-This has a massive negative effect on anything that requires their Voice to be
-understandable. Below is a list of what is affected and at what PP Threshold.
+This has a massive negative effect on anything that requires their Voice to be understandable. Below is a list of what is affected and at what PP Threshold.
 
-50 ~ 99 PP | Penalty
-100 ~ 299 PP
-300 ~ 599 PP | N/A
-600 ~ +1000 PP  +1 AP Cost
-+2 AP Cost
+| Penalty
 
-Disabled
+50 ~ 99 PP | N/A
+
+100 ~ 299 PP | +1 AP Cost
+
+300 ~ 599 PP | +2 AP Cost
+
+600 ~ +1000 PP | Disabled
 
 - Sticks & Stones
 - Come Get Some
@@ -1693,1126 +1167,484 @@ Disabled
 
 Beast Transformation (≥100 PP)
 
-The Character will start transforming into something more beastly. They will gain One
-Bestial Characterstic. After their first Bestial Characteristic, it can be Triggered again
-if transforming into a Beast is something the Character deeply wants. Every Additional
-+200 PP above 100 PP can cause the Effect to Trigger. This can continue to Trigger for
-as long as the Player wants it to or they run out of Bestial Characterstics to gain.
+The Character will start transforming into something more beastly. They will gain One Bestial Characterstic. After their first Bestial Characteristic, it can be Triggered again if transforming into a Beast is something the Character deeply wants. Every Additional +200 PP above 100 PP can cause the Effect to Trigger. This can continue to Trigger for as long as the Player wants it to or they run out of Bestial Characterstics to gain.
 
-Upon gaining a Bestial Characteristic, they will be forced to make a Non-Sexual
-Sensitivity Roll with a 100 Sided Dice. Once the transformation has happened, it is
-Permanent.
+Upon gaining a Bestial Characteristic, they will be forced to make a Non-Sexual Sensitivity Roll with a 100 Sided Dice. Once the transformation has happened, it is Permanent.
+
 Mating Season (≥300 PP)
 
-The Character enters a state of permanent heat. PP can no longer fall below the 300
-Threshold.
+The Character enters a state of permanent heat. PP can no longer fall below the 300 Threshold.
 
 Instinctive Need (≥600 PP)
 
-Their desire to breed becomes nearly overwhelming. They will receive the following
-Penalties to their Rolls.
+Their desire to breed becomes nearly overwhelming. They will receive the following Penalties to their Rolls.
 
 - -50 Escape Roll
 - -50 Struggle Roll Against Violate
 - -50 Resistance Roll
 
-
 Breeder (≥1000 PP)
 
-They will readily submit to anyone who attempts to breed them. Reaching Stage 1
-Penetration for either Pussy or Cock will Automatically apply a Guaranteed
-MindBreak.
+They will readily submit to anyone who attempts to breed them. Reaching Stage 1 Penetration for either Pussy or Cock will Automatically apply a Guaranteed MindBreak.
 
 Forced Activation Effect
+
 Different Effect depending on which Pleasure Threshold they are on.
 
-Forced Activation Effect
+| Forced Activation Effect
 
 0 ~ 49 PP | Pleasure is Doubled for Non-Erotic Body Parts for 1 Turn.
 
 50 ~ 99 PP | Waste 1 AP making an animal noise.
 
-100 ~ 299 PP For 1 Turn, All Lewd Rolls that Target them will Automatically Succeed.
+100 ~ 299 PP | For 1 Turn, All Lewd Rolls that Target them will Automatically Succeed.
 
-300 ~ 599 PP Waste 1 AP to Masturbate. Make One Pussy or Cock Sensitivity Roll.
+300 ~ 599 PP | Waste 1 AP to Masturbate. Make One Pussy or Cock Sensitivity Roll.
 
-600 ~ 999 PP Apply -50 to Evasion / Barrier (Mana & Chastity) / Shield for 1 Turn.
+600 ~ 999 PP | Apply -50 to Evasion / Barrier (Mana & Chastity) / Shield for 1 Turn.
 
 1000+ PP | Apply Mindbreak.
 
 Curse Trait
+
 A Little Beastly
 
 Blessing Counterpart
+
 Ascension
 
 ~~~~
 Attraction
 
-Description
-
-A persistent feeling of unease creeps into the edge of their mind whenever they are alone.
-
-Activation
-
-No Near Characters.
-
-Effects
-
-They will experience discomfort for as long as they remain Far or Distant from Any
-Character. Upon becoming Near a Character, they will make a Non Erotic Sensitivity Roll
-with a - 10 Modifier for Every Turn they have made since its Previous Activation.
-The Max Amount of Rolls is 5.
-Forced Activation Effect
-If they are capable of Changing Position and are Near Any Characters, they will be forced
-to make themselves Far or Distant from them.
-
-Curse Trait
-Mutual Feelings
-
-Blessing Counterpart
-Ataraxia
+Description A persistent feeling of unease creeps into the edge of their mind whenever they are alone. Activation No Near Characters. Effects They will experience discomfort for as long as they remain Far or Distant from Any Character. Upon becoming Near a Character, they will make a Non Erotic Sensitivity Roll with a - 10 Modifier for Every Turn they have made since its Previous Activation. The Max Amount of Rolls is 5. Forced Activation Effect If they are capable of Changing Position and are Near Any Characters, they will be forced to make themselves Far or Distant from them. Curse Trait Mutual Feelings Blessing Counterpart Ataraxia
 
 ~~~~
 Breedgasm
-Description
 
-A crystallization of dominance over their Body. They will become ‘Pseudo-Pregnant’, giving
-Birth to a Curse Egg. Crushing the Curse Egg will turn them docile and compliant for a short
-period of time.
-
-Activation
-
-Impregnation or Ejaculation inside their Ass at Stage 5 Penetration.
-
-Effects
-
-Upon having their Womb or Ass filled with Semen, they will make a Resistance Roll against
-the Curse instead of Impregnation. A Successful Roll will avoid both the Effects of the
-Curse and Impregnation. A Failed Roll will result in the Character becoming
-‘Pseudo-Pregnant’ with a Curse Egg. They cannot be Impregnated again until they have
-given Birth. Instead, it will grow over the period of 10 Turns. Each Turn will add a -2 to all
-Offensive, Evasion, Escape & Struggle Rolls. The effect is Cumulative.
-
-At the 10th Turn, they will attempt to give Birth. The Character, if they wish, can make a
-Struggle Roll against the Curse Strength of Breedgasm to delay the Birth. After
-Succeeding the Initial Struggle Roll, the Roll Penalties will Increase from -2 to a
-Cumulative - 5 Modifier until the Character can no longer hold back. All Penalties will be
-Removed upon giving Birth, but they will be inflicted with Ahegao.
-
-The act of Birthing a Curse Egg will take up their Entire Turn if done during Battle. Their
-Pussy or Ass must be Exposed for them to give Birth. Anything Covering their Pussy or
-Ass will be Unequipped and Dropped by them. If they are unable to Expose themselves to
-ensure the Birth of the Curse Egg, they will become obsessed with giving Birth and
-prioritize it above anything else.
-
-Curse Egg
-
-Unique | Active | Weight: Feathery | OD: 1/1
-
-Upon giving Birth to this Curse Egg, it will be Dropped Near them. If their Curse Egg is
-crushed by anyone other than themselves, they will become docile and obedient to them
-for 5 Turns.
-
-Forced Activation Effect
-
-Pre-Impregnation
-They will be compelled to waste their Turn Unequipping anything Covering their Pussy
-or Ass and spreading themselves. Pussy or Ass Struggle Rolls and Resistance Rolls
-against Breedgasm are Disabled for 1 Turn.
-Post-Impregnation
-Will Immediately give Birth if their Pussy or Ass is Exposed.
-Curse Trait
-Egg Nuke
-Blessing Counterpart
-Bountiful
+Description A crystallization of dominance over their Body. They will become ‘Pseudo-Pregnant’, giving Birth to a Curse Egg. Crushing the Curse Egg will turn them docile and compliant for a short period of time. Activation Impregnation or Ejaculation inside their Ass at Stage 5 Penetration. Effects Upon having their Womb or Ass filled with Semen, they will make a Resistance Roll against the Curse instead of Impregnation. A Successful Roll will avoid both the Effects of the Curse and Impregnation. A Failed Roll will result in the Character becoming ‘Pseudo-Pregnant’ with a Curse Egg. They cannot be Impregnated again until they have given Birth. Instead, it will grow over the period of 10 Turns. Each Turn will add a -2 to all Offensive, Evasion, Escape & Struggle Rolls. The effect is Cumulative. At the 10th Turn, they will attempt to give Birth. The Character, if they wish, can make a Struggle Roll against the Curse Strength of Breedgasm to delay the Birth. After Succeeding the Initial Struggle Roll, the Roll Penalties will Increase from -2 to a Cumulative - 5 Modifier until the Character can no longer hold back. All Penalties will be Removed upon giving Birth, but they will be inflicted with Ahegao. The act of Birthing a Curse Egg will take up their Entire Turn if done during Battle. Their Pussy or Ass must be Exposed for them to give Birth. Anything Covering their Pussy or Ass will be Unequipped and Dropped by them. If they are unable to Expose themselves to ensure the Birth of the Curse Egg, they will become obsessed with giving Birth and prioritize it above anything else. Curse Egg Unique | Active | Weight: Feathery | OD: 1/1 Upon giving Birth to this Curse Egg, it will be Dropped Near them. If their Curse Egg is crushed by anyone other than themselves, they will become docile and obedient to them for 5 Turns. Forced Activation Effect Pre-Impregnation They will be compelled to waste their Turn Unequipping anything Covering their Pussy or Ass and spreading themselves. Pussy or Ass Struggle Rolls and Resistance Rolls against Breedgasm are Disabled for 1 Turn. Post-Impregnation Will Immediately give Birth if their Pussy or Ass is Exposed. Curse Trait Egg Nuke Blessing Counterpart Bountiful
 
 ~~~~
 Chained
-Description
 
-If anyone kisses them, regardless of consent, they will have intrusive sexual fantasies about
-them until the one who kissed them makes them Orgasm or Cum.
-
-Activation
-
-Kissed upon the Lips with the use of a Lewd Roll. Once Activated, it cannot be Triggered
-again until it has been Canceled.
-
-Effects
-
-They will feel compelled to remain Near the Character who kissed them and will prioritize
-Spending AP to stay Near. If they cannot become Near and are able to Change Position,
-they will try to stay as close to them as possible. This means at least staying Far from them.
-
-The Effects of Chained will be Canceled if Any of the following happens:
-
-- The Character who Triggered Chained is Defeated.
-- They are forced to Orgasm (56 Sensitivity Roll or Higher) or spurt out their Semen
-with an Ejaculation (51 Sensitivity Roll or Higher) by the Character who Triggered
-Chained.
-
-Forced Activation Effect
-Their ability to defend themselves from Lewd Rolls against their Mouth is Disabled for 1
-Turn.
-
-Curse Trait
-Fatal Obsession
-
-Blessing Counterpart
-Camraderie
+Description If anyone kisses them, regardless of consent, they will have intrusive sexual fantasies about them until the one who kissed them makes them Orgasm or Cum. Activation Kissed upon the Lips with the use of a Lewd Roll. Once Activated, it cannot be Triggered again until it has been Canceled. Effects They will feel compelled to remain Near the Character who kissed them and will prioritize Spending AP to stay Near. If they cannot become Near and are able to Change Position, they will try to stay as close to them as possible. This means at least staying Far from them. The Effects of Chained will be Canceled if Any of the following happens: The Character who Triggered Chained is Defeated. They are forced to Orgasm (56 Sensitivity Roll or Higher) or spurt out their Semen with an Ejaculation (51 Sensitivity Roll or Higher) by the Character who Triggered Chained. Forced Activation Effect Their ability to defend themselves from Lewd Rolls against their Mouth is Disabled for 1 Turn. Curse Trait Fatal Obsession Blessing Counterpart Camraderie
 
 ~~~~
 Command
-Description
 
-When someone speaks, you obey. It’s that simple.
-
-Activation
-
-Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP | Once Per Turn
-
-Given an Order by a Character aware of the Curse. Orders Cost 0 AP, but can only be done
-Once per Turn. The Character giving the Order must be Near. Orders cannot be given if their
-Mouth is being Penetrated.
-
-Effects
-The Character will be compelled to do as told. For Every Turn that Command is Active,
-they must make a Successful Resistance Roll in order to prevent themselves from
-mindlessly following the Order given to them. Failing the Roll will result in the Character
-losing control of themselves and following the Order.
-The Effects of Command will be Canceled if Any of the following happens:
-
-- The Character who Ordered them is Defeated or willingly Cancels it.
-- They make Three Successful Resistance Rolls in Succession against the Order.
-
-Making a Failed Roll will Restart the process.
-Once Canceled, Command cannot be Activated again for 5 Turns.
-Only One Order can be given at Any Given Time. A Different Order can be given to
-Replace a Previous Order. This will not Reset the Number of Resistance Rolls needed to
-Cancel Command.
-Forced Activation Effect
-Command Inactive
-
-The Character will loudly inform everyone of their Command Curse and can be given
-an Order even if it had been recently Cancelled.
-Command Active
-The Number of Resistance Rolls needed to Cancel Command will be Reset.
-Curse Trait
-Autosuggestion
-Blessing Counterpart
-Conduct
+Description When someone speaks, you obey. It’s that simple. Activation Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP | Once Per Turn Given an Order by a Character aware of the Curse. Orders Cost 0 AP, but can only be done Once per Turn. The Character giving the Order must be Near. Orders cannot be given if their Mouth is being Penetrated. Effects The Character will be compelled to do as told. For Every Turn that Command is Active, they must make a Successful Resistance Roll in order to prevent themselves from mindlessly following the Order given to them. Failing the Roll will result in the Character losing control of themselves and following the Order. The Effects of Command will be Canceled if Any of the following happens: The Character who Ordered them is Defeated or willingly Cancels it. They make Three Successful Resistance Rolls in Succession against the Order. Making a Failed Roll will Restart the process. Once Canceled, Command cannot be Activated again for 5 Turns. Only One Order can be given at Any Given Time. A Different Order can be given to Replace a Previous Order. This will not Reset the Number of Resistance Rolls needed to Cancel Command. Forced Activation Effect Command Inactive The Character will loudly inform everyone of their Command Curse and can be given an Order even if it had been recently Cancelled. Command Active The Number of Resistance Rolls needed to Cancel Command will be Reset. Curse Trait Autosuggestion Blessing Counterpart Conduct
 
 ~~~~
 Cumdiction
-Description
 
-Some become Addicted to the taste of Semen, its bitterness becoming the finest of meals.
-Others find themselves Addicted to the pleasure brought about when Ejaculating.
-
-Activation
-
-Semen entering Any Orifice (Mouth / Pussy / Ass) or an Ejaculation.
-
-Effects
-
-Cumdition can manifest in Two Ways; Semen Addiction and Ejaculation Addiction. After
-Succeeding the Initial Resistance Roll, Every Subsequent Activation of Cumdiction will
-add a - 10 Modifier to their Resistance Roll. The Modifier is Cumulative and Lasts until
-they Fail their Roll.
-A Failed Roll will cause either or both of the following Effects:
-Semen Addiction
-
-Only Actions that would allow them a taste of Semen can be performed. This can
-range from willingly submitting to actively using Lewd or Violate Rolls against Any
-Character that has a Cock.
-Additionally, All Lewd and Violate Rolls will force the Character to make Oral
-Sensitivity Rolls for the remainder of the Battle.
-Ejaculation Addiction
-Only Actions that would allow them to Ejaculate can be performed. This can range
-from furiously Masturbating to begging people to give them an Ejaculation to actively
-trying to Penetrate Any Character with their Cock.
-Succumbing to their Addiction by either taking in Semen or Ejaculating will Trigger
-Cumdition once again, starting the cycle over.
-Forced Activation Effect
-Struggle Rolls for Orifice (Mouth / Pussy / Ass) and Cock are Disabled for 1 Turn.
-Curse Trait
-Glutton
-Blessing Counterpart
-Continence
+Description Some become Addicted to the taste of Semen, its bitterness becoming the finest of meals. Others find themselves Addicted to the pleasure brought about when Ejaculating. Activation Semen entering Any Orifice (Mouth / Pussy / Ass) or an Ejaculation. Effects Cumdition can manifest in Two Ways; Semen Addiction and Ejaculation Addiction. After Succeeding the Initial Resistance Roll, Every Subsequent Activation of Cumdiction will add a - 10 Modifier to their Resistance Roll. The Modifier is Cumulative and Lasts until they Fail their Roll. A Failed Roll will cause either or both of the following Effects: Semen Addiction Only Actions that would allow them a taste of Semen can be performed. This can range from willingly submitting to actively using Lewd or Violate Rolls against Any Character that has a Cock. Additionally, All Lewd and Violate Rolls will force the Character to make Oral Sensitivity Rolls for the remainder of the Battle. Ejaculation Addiction Only Actions that would allow them to Ejaculate can be performed. This can range from furiously Masturbating to begging people to give them an Ejaculation to actively trying to Penetrate Any Character with their Cock. Succumbing to their Addiction by either taking in Semen or Ejaculating will Trigger Cumdition once again, starting the cycle over. Forced Activation Effect Struggle Rolls for Orifice (Mouth / Pussy / Ass) and Cock are Disabled for 1 Turn. Curse Trait Glutton Blessing Counterpart Continence
 
 ~~~~
 Deep Focus
-Description
-In their most intimate and vulnerable moment, nothing else exists in their mind but that
-connection.
 
-Activation
-Right before being Impregnated or Ejaculating inside a Pussy.
-
-Effects
-Before Impregnation
-Make a Pussy Sensitivity Roll with a - 10 Modifier before making an Resistance Roll
-against Impregnation. If Impregnated, they are inflicted with Mindbreak.
-Creampie
-Make a Cock or Tentacle Sensitivity Roll with a - 10 Modifier after Ejaculation. If they
-Impregnate the person they Ejaculated inside, they are inflicted with Mindbreak.
-Forced Activation Effect
-Resistance Roll against Impregnation for both the Cursed Character and Any Character
-they Ejaculate into is Disabled for 1 Turn.
-Curse Trait
-Mating Bond
-Blessing Counterpart
-Deliberation
+Description In their most intimate and vulnerable moment, nothing else exists in their mind but that connection. Activation Right before being Impregnated or Ejaculating inside a Pussy. Effects Before Impregnation Make a Pussy Sensitivity Roll with a - 10 Modifier before making a Resistance Roll against Impregnation. If Impregnated, they are inflicted with Mindbreak. Creampie Make a Cock or Tentacle Sensitivity Roll with a - 10 Modifier after Ejaculation. If they Impregnate the person they Ejaculated inside, they are inflicted with Mindbreak. Forced Activation Effect Resistance Roll against Impregnation for both the Cursed Character and Any Character they Ejaculate into is Disabled for 1 Turn. Curse Trait Mating Bond Blessing Counterpart Deliberation
 
 ~~~~
 Forlorn
-Description
-Feeling lost, afraid, or horrified becomes the strongest aphrodisiac imaginable.
 
-Activation
-All Arms and Legs Bound.
-
-Effects
-Their fear of having their freedom taken and their body violated strengthens their arousal,
-Doubling All Penalty Results earned from Sensitivity Rolls while Fully Bound.
-Forced Activation Effect
-All Escape Rolls are Disabled for 1 Turn.
-
-Curse Trait
-Desperate Strength
-
-Blessing Counterpart
-Faith
+Description Feeling lost, afraid, or horrified becomes the strongest aphrodisiac imaginable. Activation All Arms and Legs Bound. Effects Their fear of having their freedom taken and their body violated strengthens their arousal, Doubling All Penalty Results earned from Sensitivity Rolls while Fully Bound. Forced Activation Effect All Escape Rolls are Disabled for 1 Turn. Curse Trait Desperate Strength Blessing Counterpart Faith
 
 ~~~~
 Futafication
-Description
 
-Embody the duology of Masculinity and Femininity.
-
-Activation
-
-Every 100 PP Earned.
-
-Effects
-
-The Character will have All Clit and Balls Characteristics Temporarily Removed in
-exchange for gaining a Main Pussy and Cock Characteristic. The Effects of Futafication
-cannot be Removed or Changed with the following:
-
-- Amorphous Blob
-- True Shapeshifter
-- Consumable
-- False Shapeshifter
-- Baleful Transformation
-The Effects are Reverted upon reaching 0 PP.
-Forced Activation Effect
-+100 PP.
-Curse Trait
-Cocky Bitch
-Blessing Counterpart
-Figuration
+Description Embody the duology of Masculinity and Femininity. Activation Every 100 PP Earned. Effects The Character will have All Clit and Balls Characteristics Temporarily Removed in exchange for gaining a Main Pussy and Cock Characteristic. The Effects of Futafication cannot be Removed or Changed with the following: Amorphous Blob True Shapeshifter Consumable False Shapeshifter Baleful Transformation The Effects are Reverted upon reaching 0 PP. Forced Activation Effect +100 PP. Curse Trait Cocky Bitch Blessing Counterpart Figuration
 
 ~~~~
 Gaze
-Description
-Whenever someone looks at their body lustfully, their Pussy or Cock will react as if a vibrator
-is stimulating it from within.
 
-Activation
-Outside Battle
-Anytime a Character they are interacting with thinks about them in a perverse manner.
-Inside Battle
-Any Character who tries the following Actions:
-- Target them with Lewd or Violate.
-- Tries to Destroy or Remove their Clothing (Armor Pieces Excluded).
-- Attempts to Curse them or Activate an already existing Curse.
-If Triggered by Multiple Characters at the Same Time, they will only need to make a
-Single Resistance Roll. A Failed Roll will, however, Increase the Effect based on the
-Number of Characters.
-Can only be Activated Once per Character during Battle.
-Effects
-The Character will make a Pussy or Cock Sensitivity Roll with a - 10 Modifier for 5 Turns.
-The Number of Pussy or Cock Sensitivity Rolls made Each Turn is Determined by the
-Number of Characters who Triggered the Effect.
-The Max Amount of Rolls is 5.
-Forced Activation Effect
-One Pussy or Cock Sensitivity Roll with a - 10 Modifier.
-Curse Trait
-Overflowing Confidence
-Blessing Counterpart
-Galvanize
+Description Whenever someone looks at their body lustfully, their Pussy or Cock will react as if a vibrator is stimulating it from within. Activation Outside Battle Anytime a Character they are interacting with thinks about them in a perverse manner. Inside Battle Any Character who tries the following Actions: Target them with Lewd or Violate. Tries to Destroy or Remove their Clothing (Armor Pieces Excluded). Attempts to Curse them or Activate an already existing Curse. If Triggered by Multiple Characters at the Same Time, they will only need to make a Single Resistance Roll. A Failed Roll will, however, Increase the Effect based on the Number of Characters. Can only be Activated Once per Character during Battle. Effects The Character will make a Pussy or Cock Sensitivity Roll with a - 10 Modifier for 5 Turns. The Number of Pussy or Cock Sensitivity Rolls made Each Turn is Determined by the Number of Characters who Triggered the Effect. The Max Amount of Rolls is 5. Forced Activation Effect One Pussy or Cock Sensitivity Roll with a - 10 Modifier. Curse Trait Overflowing Confidence Blessing Counterpart Galvanize
 
 ~~~~
 Glow
-Description
 
-Their Curses will become illuminated, projecting themselves through their Clothing and
-making it impossible to hide them.
-
-Activation
-
-The Start of Every Battle.
-
-Effects
-
-Allows All Characters to see what Curses they have through their Clothes and prevents the
-use of the following:
-
-- False Doll
-- Invisibility
-- Stealth
-- Afterimage
-
-Forced Activation Effect
-
-Same Effect as a Normal Activation.
-
-Curse Trait
-
-Flasher
-Blessing Counterpart
-Gleam
+Description Their Curses will become illuminated, projecting themselves through their Clothing and making it impossible to hide them. Activation The Start of Every Battle. Effects Allows All Characters to see what Curses they have through their Clothes and prevents the use of the following: False Doll Invisibility Stealth Afterimage Forced Activation Effect Same Effect as a Normal Activation. Curse Trait Flasher Blessing Counterpart Gleam
 
 ~~~~
 Inferiority
 
-Description
-When someone has their way with them, they will perceive themselves as inferior to them
-and may even begin worshiping them.
+Description When someone has their way with them, they will perceive themselves as inferior to them and may even begin worshiping them. Activation Forced Orgasm (56 Sensitivity Roll or Higher) or Ejaculation (51 Sensitivity Roll or Higher). Effects The sense of failure and helplessness from failing to resist Orgasm or Ejaculation at the hands of an Opponent is amplified, gnawing at the Character’s fighting spirit at a supernatural rate. Their Dice Size for Offensive / Evasion / Escape / Struggle Rolls is Decreased by a Single Tier when Rolling against the Specific Opponent who forced them to Orgasm or Ejaculate. Can only be Activated Once per Opponent. Lasts until the Opponent is Defeated. | Dice Size
 
-Activation
+0 ~ 49 PP | 75
 
-Forced Orgasm (56 Sensitivity Roll or Higher) or Ejaculation (51 Sensitivity Roll or Higher).
+50 ~ 99 PP | 50
 
-Effects
+100 ~ 299 PP | 25
 
-The sense of failure and helplessness from failing to resist Orgasm or Ejaculation at the
-hands of an Opponent is amplified, gnawing at the Character’s fighting spirit at a
-supernatural rate.
+300 ~ 599 PP | 10
 
-Their Dice Size for Offensive / Evasion / Escape / Struggle Rolls is Decreased by a
-Single Tier when Rolling against the Specific Opponent who forced them to Orgasm or
-Ejaculate.
-
-Can only be Activated Once per Opponent. Lasts until the Opponent is Defeated.
-
-0 ~ 49 PP | Dice Size
-50 ~ 99 PP
-100 ~ 299 PP | 75
-300 ~ 599 PP | 50
-600 ~ 1000 PP | 25
-10
-Disabled
+600 ~ 1000 PP | Disabled
 
 Forced Activation Effect
-Dice Size is Decreased by a Single Tier against the Specific Opponent who Triggered the
-Forced Activation.
+
+Dice Size is Decreased by a Single Tier against the Specific Opponent who Triggered the Forced Activation.
 
 Curse Trait
+
 Pitiable
 
 Blessing Counterpart
+
 Imperious
+
 ~~~~
 Lactation
 
-Description
-Her Breasts swell and start producing Milk. The more she is Milked, the more Pleasure she
-feels.
-
-Activation
-Automatic. Effect cannot be Rolled against.
-
-Effects
-Her Breasts will continuously Lactate for as long as this Curse is branded on them.
-Forced Activation Effect
-One Breast Sensitivity Roll.
-
-Curse Trait
-Milk Drink
-
-Blessing Counterpart
-Lajja
+Description Her Breasts swell and start producing Milk. The more she is Milked, the more Pleasure she feels. Activation Automatic. Effect cannot be Rolled against. Effects Her Breasts will continuously Lactate for as long as this Curse is branded on them. Forced Activation Effect One Breast Sensitivity Roll. Curse Trait Milk Drink Blessing Counterpart Lajja
 
 ~~~~
 Lesser
 
-Description
-If anyone says something, they will believe it. The more drastically their views have been
-changed by this, the more submissive they become. It is a slow process, but has the
-potential to be permanent.
-Activation
-Any attempt to vocalize an objection to dialogue from a Character they disagree with.
-Effects
-The Character is magically compelled to agree with the dialogue they were attempting to
-object to, rationalizing any conflicts with their existing beliefs. This Effect can occur an
-Unlimited Number of Times.
-Every Turn that this Activates, they will receive a Permanent -1 Penalty to All Resistance
-Rolls. This Penalty can only be applied Once per Turn, but can Stack an Unlimited
-Number of Times.
-Forced Activation Effect
-Temporary -2 Resistance Penalty. The Penalty is Removed at the End of Battle.
-Curse Trait
-Rebellious Brat
-Blessing Counterpart
-Lofty
+Description If anyone says something, they will believe it. The more drastically their views have been changed by this, the more submissive they become. It is a slow process, but has the potential to be permanent. Activation Any attempt to vocalize an objection to dialogue from a Character they disagree with. Effects The Character is magically compelled to agree with the dialogue they were attempting to object to, rationalizing any conflicts with their existing beliefs. This Effect can occur an Unlimited Number of Times. Every Turn that this Activates, they will receive a Permanent -1 Penalty to All Resistance Rolls. This Penalty can only be applied Once per Turn, but can Stack an Unlimited Number of Times. Forced Activation Effect Temporary -2 Resistance Penalty. The Penalty is Removed at the End of Battle. Curse Trait Rebellious Brat Blessing Counterpart Lofty
 
 ~~~~
 Liberated
-Description
 
-They will find it impossible to Cover themselves completely when in public, either remaining
-oblivious to their state of dress or justifying it.
-
-Activation
-
-Any attempt to Repair their Clothes to prevent their Breast, Ass, Pussy, or Cock from being
-Exposed.
-
-Effects
-
-If the Character Fails their Resistance Roll, Any Repairs they attempt will either Add or
-Change the Style of the Clothing to Slutty. This change can be reverted if they can make a
-Successful Resistance Roll during Attempt to Repair their Affected Clothing or have
-Liberated Removed.
-
-Forced Activation Effect
-The Character will waste AP to Unequip and Drop One Clothing Item.
-Curse Trait
-
-Freedom
-Blessing Counterpart
-
-Loom
+Description They will find it impossible to Cover themselves completely when in public, either remaining oblivious to their state of dress or justifying it. Activation Any attempt to Repair their Clothes to prevent their Breast, Ass, Pussy, or Cock from being Exposed. Effects If the Character Fails their Resistance Roll, Any Repairs they attempt will either Add or Change the Style of the Clothing to Slutty. This change can be reverted if they can make a Successful Resistance Roll during Attempt to Repair their Affected Clothing or have Liberated Removed. Forced Activation Effect The Character will waste AP to Unequip and Drop One Clothing Item. Curse Trait Freedom Blessing Counterpart Loom
 
 ~~~~
 Libido
 
-Description
-Their desire will be increased to such a high level that they won’t be able to keep their hands
-off themselves.
-
-Activation
-After making Any kind of Sensitivity Roll. Once per Turn.
-Effects
-As long as they are able to Masturbate, they will spend AP to do so. The Character is free to
-choose what Body Part to simulate. If they have Armor Equipped in such a way it prevents
-Masturbation, they will spend Additional AP to Unequip.
-
-Forced Activation Effect
-The Character who Triggered the Forced Activation can choose how their Target
-Masturbates.
-
-Curse Trait
-Spank Material
-
-Blessing Counterpart
-Love
+Description Their desire will be increased to such a high level that they won’t be able to keep their hands off themselves. Activation After making Any kind of Sensitivity Roll. Once per Turn. Effects As long as they are able to Masturbate, they will spend AP to do so. The Character is free to choose what Body Part to simulate. If they have Armor Equipped in such a way it prevents Masturbation, they will spend Additional AP to Unequip. Forced Activation Effect The Character who Triggered the Forced Activation can choose how their Target Masturbates. Curse Trait Spank Material Blessing Counterpart Love
 
 ~~~~
 Messaging
-Description
 
-Lewd thoughts will be projected onto their very skin, turning their Body into a billboard
-advertising their sins.
-
-Activation
-
-Breast, Ass, Pussy, or Cock Exposed. Alternatively, Glow has been Activated. Once per
-Battle.
-
-Effects
-
-Opponents become encouraged by the Lewd Writing projected on their skin, giving them a
-boost in confidence. +1 AP for Any Near Opponent who Targets them.
-
-The Effects will be Canceled by Covering the Body Parts Required to Activate
-Messaging or with the use of the following:
-
-- Kunoichi Smoke Bomb
-- Bael: True Invisibility
-- Invisibility
-- Stealth
-
-Forced Activation Effect
-
-Messaging is Triggered as long as Any Body Part, with the exception of the Head, is
-Exposed. The Character who Triggered the Forced Activation can choose which Exposed
-Body Part the Lewd Writing appears.
-
-Curse Trait
-
-Positive Reinforcement
-
-Blessing Counterpart
-
-Memorandum
+Description Lewd thoughts will be projected onto their very skin, turning their Body into a billboard advertising their sins. Activation Breast, Ass, Pussy, or Cock Exposed. Alternatively, Glow has been Activated. Once per Battle. Effects Opponents become encouraged by the Lewd Writing projected on their skin, giving them a boost in confidence. +1 AP for Any Near Opponent who Targets them. The Effects will be Canceled by Covering the Body Parts Required to Activate Messaging or with the use of the following: Kunoichi Smoke Bomb Bael: True Invisibility Invisibility Stealth Forced Activation Effect Messaging is Triggered as long as Any Body Part, with the exception of the Head, is Exposed. The Character who Triggered the Forced Activation can choose which Exposed Body Part the Lewd Writing appears. Curse Trait Positive Reinforcement Blessing Counterpart Memorandum
 
 ~~~~
 Mindmelt
-Description
 
-Every time they Orgasm or Ejaculate, one memory will be erased. For Every Orgasm or
-Ejaculation, they will experience stronger arousal.
-
-Activation
-
-Forced Orgasm or Ejaculation.
-
-Effects
-
-All Sexual Damage, Mana Loss, and PP from an Orgasm (Any Roll 56 or Higher) or
-Ejaculation (Any Roll 51 or Higher) will be Doubled and One Trait will be Randomly
-Disabled.
-Traits must be Organized into their own Numbered List. The Amount of Traits will
-Determine the Size of the Dice that the Character will Roll. The Effect will be Canceled if
-the Opponent is Defeated or Mindmelt is Removed.
-Forced Activation Effect
-One Non-Erotic Sensitivity Roll.
-Curse Trait
-Spaced Out
-Blessing Counterpart
-Memorize
+Description Every time they Orgasm or Ejaculate, one memory will be erased. For Every Orgasm or Ejaculation, they will experience stronger arousal. Activation Forced Orgasm or Ejaculation. Effects All Sexual Damage, Mana Loss, and PP from an Orgasm (Any Roll 56 or Higher) or Ejaculation (Any Roll 51 or Higher) will be Doubled and One Trait will be Randomly Disabled. Traits must be Organized into their own Numbered List. The Amount of Traits will Determine the Size of the Dice that the Character will Roll. The Effect will be Canceled if the Opponent is Defeated or Mindmelt is Removed. Forced Activation Effect One Non-Erotic Sensitivity Roll. Curse Trait Spaced Out Blessing Counterpart Memorize
 
 ~~~~
 Pheromone
-Description
-Those within their presence will find himself inexplicably attracted to them.
 
-Activation
-The Start of Every Battle.
-
-Effects
-All Near Opponents will exclusively Target them. Sensitivity Rolls caused by Near
-Opponents using Lewd or Violate Rolls will be Doubled for the Reminder of Battle.
-
-Forced Activation Effect
-All Near Allies will exclusively Target them with Lewd or Violate Actions for 1 Turn.
-
-Curse Trait
-Charm
-
-Blessing Counterpart
-Poise
+Description Those within their presence will find himself inexplicably attracted to them. Activation The Start of Every Battle. Effects All Near Opponents will exclusively Target them. Sensitivity Rolls caused by Near Opponents using Lewd or Violate Rolls will be Doubled for the Reminder of Battle. Forced Activation Effect All Near Allies will exclusively Target them with Lewd or Violate Actions for 1 Turn. Curse Trait Charm Blessing Counterpart Poise
 
 ~~~~
 Receptacle
 
-Description
-Slowly weaken unless they indulge in either Semen or Milk.
+Description Slowly weaken unless they indulge in either Semen or Milk. Activation Every 10 Turns until the Character has Failed their Resistance Roll. Resets upon intaking Semen or Milk. Effects The Character will be inflicted Penlites that will steadily debilitate them Every Turn. All Penlites are Cumulative. They will only be Removed upon intaking Semen or Milk. Removing Receptacle will also Cancel the Effects. | Penalty
 
-Activation
-Every 10 Turns until the Character has Failed their Resistance Roll. Resets upon intaking
-Semen or Milk.
+Offensive & Reactionary Rolls (Sensitivity & Squirt Excluded) | 1
 
-Effects
-The Character will be inflicted Penlites that will steadily debilitate them Every Turn. All
-Penlites are Cumulative. They will only be Removed upon intaking Semen or Milk.
-Removing Receptacle will also Cancel the Effects.
+HP | 1 Per Body Part
 
-Offensive & | Penalty
-Reactionary Rolls
-(Sensitivity & Squirt Excluded) | 1
-1 Per Body Part
-HP
-10
-Mana
+Mana | 10
 
 Forced Activation Effect
+
 Receptacle Inactive
+
 Halve (Rounded Down) the Amount of Turns until Receptacle Actives.
+
 Receptacle Active
+
 Double All Penalties.
 
 Curse Trait
+
 White Vampire
 
 Blessing Counterpart
+
 Reverance
 
 ~~~~
 Reprogram
 
-Description
-Like a butterfly emerging from a cocoon, a new Personality will appear in place of the old.
-
-Activation
-Being instructed to Change their Personality by a Character aware of Reprogram.
-
-Effects
-After a Successful Short Rest or Long Rest, the Character will have their Mind and
-Personality altered. Both Mind and Personality Characteristics will be chosen to Replace
-whatever Previous Characteristics they had. This is chosen by the GM or Player of the
-Character who originally instructed the Change.
-The Character will have a chance to revert back to their Original Mind and Personality by
-making a Resistance Roll against Reprogram. This can be done Every 10 Turns.
-
-Forced Activation Effect
-Mind and Personality are Changed Immediately.
-
-Curse Trait
-Alt-Ego
-Blessing Counterpart
-
-Rite
+Description Like a butterfly emerging from a cocoon, a new Personality will appear in place of the old. Activation Being instructed to Change their Personality by a Character aware of Reprogram. Effects After a Successful Short Rest or Long Rest, the Character will have their Mind and Personality altered. Both Mind and Personality Characteristics will be chosen to Replace whatever Previous Characteristics they had. This is chosen by the GM or Player of the Character who originally instructed the Change. The Character will have a chance to revert back to their Original Mind and Personality by making a Resistance Roll against Reprogram. This can be done Every 10 Turns. Forced Activation Effect Mind and Personality are Changed Immediately. Curse Trait Alt-Ego Blessing Counterpart Rite
 
 ~~~~
 Sensitivity
-Description
-Their whole Body shivers as every inch of them becomes flush from the slightest touch.
 
-Activation
-The Start of Every Battle.
-
-Effects
-Increased Sensitivity. This has Several Consequences:
-- All Sensitivity Roll will be done with a 100 Sided Dice regardless of PP.
-- Lewd and Violate Rolls will be capable of forcing the Character to make Oral
-Sensitivity Rolls.
-- All Sexual Damage, Mana Loss, and PP will be Doubled.
-
-Forced Activation Effect
-The Character who Triggered the Forced Activation can pick One Sensitivity Roll of Any
-Type for them to Roll.
-
-Curse Trait
-Mana Overflow
-
-Blessing Counterpart
-Seal
+Description Their whole Body shivers as every inch of them becomes flush from the slightest touch. Activation The Start of Every Battle. Effects Increased Sensitivity. This has Several Consequences: All Sensitivity Roll will be done with a 100 Sided Dice regardless of PP. Lewd and Violate Rolls will be capable of forcing the Character to make Oral Sensitivity Rolls. All Sexual Damage, Mana Loss, and PP will be Doubled. Forced Activation Effect The Character who Triggered the Forced Activation can pick One Sensitivity Roll of Any Type for them to Roll. Curse Trait Mana Overflow Blessing Counterpart Seal
 
 ~~~~
 Siphoning
-Description
 
-Anytime they come in Contact with Semen or Forced to Ejaculate, they will be drained of
-their Energy.
+Description Anytime they come in Contact with Semen or Forced to Ejaculate, they will be drained of their Energy. Activation Any Contact with Semen or a Forced Ejaculation. Effects The Character gains a Penalty and the Opponent a Bonus depending on where either of them deposit their Semen. The Effect is Cumulative and will remain active until the Defeat of the Opponent or the End of Battle. | Character | Opponent
 
-Activation
+Outside | -5 Evasion | +5 Lewd
 
-Any Contact with Semen or a Forced Ejaculation.
+Oral | -5 Escape | +5 Grapple
 
-Effects
+Ass | -5 Resistance | +5 Curse
 
-The Character gains a Penalty and the Opponent a Bonus depending on where either of
-them deposit their Semen. The Effect is Cumulative and will remain active until the Defeat
-of the Opponent or the End of Battle.
-
-Outside  Character | Opponent
-Oral
--5 Evasion | +5 Lewd
--5 Escape | +5 Grapple
-Ass | -5 Resistance  +5 Curse
 Pussy | -5 Struggle | +5 Violate
 
 Forced Activation Effect
-The Character who Triggered the Forced Activation can pick One Penalty to give the
-Character and One Bonus to Themselves.
+
+The Character who Triggered the Forced Activation can pick One Penalty to give the Character and One Bonus to Themselves.
 
 Curse Trait
+
 Reverse Flow
 
 Blessing Counterpart
+
 Self-Sufficiency
 
 ~~~~
 Slave
-Description
 
-Discomfort and pain when disobeying those who stand above you.
-
-Activation
-
-Disobedience.
-
-Effects
-
-The Character will be inflicted with True Damage against their Head and Main Body every
-time they rebel and make a Successful Resistance Roll against the following:
-
-- Trance Goggles
-- Brainwashing Headphones
-- Obedience Collar
-- Any Enthrallment Trait
-- Reprogram
-- Command
-- Task
-The Amount of True Damage inflicted is Determined by the Curse Strength of Slave.
-Forced Activation Effect
-The Character who Triggered the Forced Activation can pick One Sensitivity Roll of Any
-Type for them to Roll.
-Curse Trait
-Obedience Reward
-Blessing Counterpart
-Solomon
+Description Discomfort and pain when disobeying those who stand above you. Activation Disobedience. Effects The Character will be inflicted with True Damage against their Head and Main Body every time they rebel and make a Successful Resistance Roll against the following: Trance Goggles Brainwashing Headphones Obedience Collar Any Enthrallment Trait Reprogram Command Task The Amount of True Damage inflicted is Determined by the Curse Strength of Slave. Forced Activation Effect The Character who Triggered the Forced Activation can pick One Sensitivity Roll of Any Type for them to Roll. Curse Trait Obedience Reward Blessing Counterpart Solomon
 
 ~~~~
 Statistics
-Description
 
-Written on their Body are the details of their sex life.
-
-Activation
-
-Automatic. Effect cannot be Rolled against.
-
-Effects
-
-Their Main Body will have Several Lewd Stats written upon them. They can be seen if their
-Main Body is Exposed or Glow is Active.
-
-- Oral Virginity
-- Ass Virginity
-- Pussy Virginity
-- Cock Virginity
-- Kisses
-- Oral Sex
-- Ass Sex
-- Pussy Sex
-- Number of Orgasms
-- Creampies
-- Pregnancies
-
-Forced Activation Effect
-Information about other aspects of their life will briefly appear on their Main Body.
-
-Curse Trait
-Info Seducer
-
-Blessing Counterpart
-Soteriology
+Description Written on their Body are the details of their sex life. Activation Automatic. Effect cannot be Rolled against. Effects Their Main Body will have Several Lewd Stats written upon them. They can be seen if their Main Body is Exposed or Glow is Active. Oral Virginity Ass Virginity Pussy Virginity Cock Virginity Kisses Oral Sex Ass Sex Pussy Sex Number of Orgasms Creampies Pregnancies Forced Activation Effect Information about other aspects of their life will briefly appear on their Main Body. Curse Trait Info Seducer Blessing Counterpart Soteriology
 
 ~~~~
 Suffer
 
-Description
-Pain becomes Pleasure, tenderness and kindness becomes disgusting.
-
-Activation
-Take Direct or True Damage.
-
-Effects
-Make a Non Erotic Sensitivity Roll with a +10 Modifier.
-
-Forced Activation Effect
-Evasion Rolls are Disabled for 1 Turn.
-
-Curse Trait
-Hardcore Masochism
-Blessing Counterpart
-Steadfast
+Description Pain becomes Pleasure, tenderness and kindness becomes disgusting. Activation Take Direct or True Damage. Effects Make a Non Erotic Sensitivity Roll with a +10 Modifier. Forced Activation Effect Evasion Rolls are Disabled for 1 Turn. Curse Trait Hardcore Masochism Blessing Counterpart Steadfast
 
 ~~~~
 Sway
 
-Description
-
-The degenerate fantasies of those who wish to use their Body fill their thoughts, poisoning
-their will with the urge to fulfil them.
-
-Activation
-
-The Start of Every Battle.
-
-Effects
-
-The Character becomes influenced by the lewd thoughts of their Opponents and
-subconsciously desires to fulfill them, lowering their performance in Battle against them. All
-Offensive and Reactionary Rolls, with the exception of Sensitivity and Squirt, are given a
--10 Penalty until the End of Battle.
-Forced Activation Effect
--10 Penalty to Offensive and Reactionary Rolls, with the exception of Sensitivity and
-Squirt. This Penalty is Cumulative and Lasts to the End of Battle.
-Curse Trait
-Premonition Of Perversion
-Blessing Counterpart
-Stringent
+Description The degenerate fantasies of those who wish to use their Body fill their thoughts, poisoning their will with the urge to fulfil them. Activation The Start of Every Battle. Effects The Character becomes influenced by the lewd thoughts of their Opponents and subconsciously desires to fulfill them, lowering their performance in Battle against them. All Offensive and Reactionary Rolls, with the exception of Sensitivity and Squirt, are given a -10 Penalty until the End of Battle. Forced Activation Effect -10 Penalty to Offensive and Reactionary Rolls, with the exception of Sensitivity and Squirt. This Penalty is Cumulative and Lasts to the End of Battle. Curse Trait Premonition Of Perversion Blessing Counterpart Stringent
 
 ~~~~
 Task
-Description
 
-They have to finish their Assigned Objective. No Rest until it is done.
-
-Activation
-
-Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP | Once Per Turn
-
-Be given an Assigned Objective by a Character aware of Task. The Assigned Objective must
-be something they can reasonably complete. Only One Assigned Objective can be given to
-them at a time.
-
-Effects
-
-Once the Character has been given an Assigned Objective, they will be unable to receive
-Any Benefits from Resting. This includes renewing resources from Characteristics or
-Activating Traits that require Resting.
-
-The Effect can be Canceled if the Assigned Objective becomes impossible to complete,
-the Character who gives the Assigned Objective willingly Cancels it, or Task is Removed.
-Forced Activation Effect
-Compels them to ask anyone for an objective to complete.
-
-Curse Trait
-Compensation
-
-Blessing Counterpart
-Tithe
+Description They have to finish their Assigned Objective. No Rest until it is done. Activation Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP | Once Per Turn Be given an Assigned Objective by a Character aware of Task. The Assigned Objective must be something they can reasonably complete. Only One Assigned Objective can be given to them at a time. Effects Once the Character has been given an Assigned Objective, they will be unable to receive Any Benefits from Resting. This includes renewing resources from Characteristics or Activating Traits that require Resting. The Effect can be Canceled if the Assigned Objective becomes impossible to complete, the Character who gives the Assigned Objective willingly Cancels it, or Task is Removed. Forced Activation Effect Compels them to ask anyone for an objective to complete. Curse Trait Compensation Blessing Counterpart Tithe
 
 ~~~~
 Triggered
 
-Description
-Certain Phrases are given sinister meaning. Every single utterance of them makes them feel
-like they are sinking further and further in a deep abyss.
+Description Certain Phrases are given sinister meaning. Every single utterance of them makes them feel like they are sinking further and further in a deep abyss. Activation Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP | Once Per Turn Two Specific Phrases are chosen by the Original Character who Cursed them. In the event the Opponent does not have the intelligence or ability to select Two Phrases or are Defeated before choosing, Triggered will remain in an Incomplete State. Triggered can be completed by someone other than the Original Character if they are aware of the Curse by choosing Phrases for it. A Phrase is only effective Once per Turn. Effects The Character will become slightly Hornier or Submissive every time a Phrase is said within their presence. The effect is Cumulative and will continuously pile on with each use of the Phrases. | Effect
 
-Activation
+Horny Trigger Phrase | Permanent +1 to Every Sensitivity Roll
 
-Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP | Once Per Turn
-
-Two Specific Phrases are chosen by the Original Character who Cursed them. In the event
-the Opponent does not have the intelligence or ability to select Two Phrases or are Defeated
-before choosing, Triggered will remain in an Incomplete State.
-
-Triggered can be completed by someone other than the Original Character if they are aware
-of the Curse by choosing Phrases for it.
-
-A Phrase is only effective Once per Turn.
-
-Effects
-
-The Character will become slightly Hornier or Submissive every time a Phrase is said
-within their presence. The effect is Cumulative and will continuously pile on with each use of
-the Phrases.
-
-Horny Trigger Phrase | Effect
-Submissive Trigger Phrase
-Permanent +1 to Every Sensitivity Roll
-Permanent -1 to Every Escape Roll
+Submissive Trigger Phrase | Permanent -1 to Every Escape Roll
 
 Forced Activation Effect
-Temporary +2 Sensitivity and -2 Escape Penalty. The Penalty is Removed at the End of
-Battle.
+
+Temporary +2 Sensitivity and -2 Escape Penalty. The Penalty is Removed at the End of Battle.
 
 Curse Trait
+
 Power Word
 
 Blessing Counterpart
+
 Tribute
+
 ~~~~
 Vibrancy
 
-Description
-What was once natural has now been perverted beyond recognition.
-
-Activation
-Every 100 PP Earned.
-
-Effects
-The Character will have their Body Permanently transformed little by little into a more
-perverted form. What is changed and Associated Penalties for that Body Part will be
-randomly chosen with a Dice. The Player of the Cursed Character must make a List of
-Acceptable Body Parts that can be Changed and assign them a Number. A Dice Size
-based on this Number will be Rolled to Determine what will be Changed.
-A Max Limit for how much a Body Part can be Changed can be placed.
-
-Body Part | Description | Effect
+Description What was once natural has now been perverted beyond recognition. Activation Every 100 PP Earned. Effects The Character will have their Body Permanently transformed little by little into a more perverted form. What is changed and Associated Penalties for that Body Part will be randomly chosen with a Dice. The Player of the Cursed Character must make a List of Acceptable Body Parts that can be Changed and assign them a Number. A Dice Size based on this Number will be Rolled to Determine what will be Changed. A Max Limit for how much a Body Part can be Changed can be placed. Body Part | Description | Effect
 
 Arms | Softer | Permanent -2 to Escape Rolls for Arms.
+
 Lips | Fuller | Permanent + 2 Oral Sensitivity Roll.
-Breast | Larger
-Nipples | Harder | Permanent + 2 Breast Sensitivity Roll.
-Pussy | Wetter | Permanent +2 Nipple Sensitivity Roll.
-Clit | Hotter | Permanent -2 to Struggle Rolls for Pussy.
-Ass | Thicker
-Hips (Womb) | Wider | Permanent +2 Clit Sensitivity Roll.
-Cock | Girthier | Permanent +2 Ass Sensitivity Roll.
-Balls | Heavier
-Permanent -2 to Evasion Rolls.
-Permanent +2 Cock Sensitivity Roll.
 
-Permanent -2 to Evasion Rolls.
+Breast | Larger | Permanent + 2 Breast Sensitivity Roll.
 
-Depending on what Penalty is chosen, they can Permanently Lose or Change Certain
-Body Characteristics. Every Two Activations of the Same Body Part will change the
-Character to the Next Tier Down in the Chart.
+Nipples | Harder | Permanent +2 Nipple Sensitivity Roll.
 
-Any Secondary Characters that require a Specific Main Characteristic will be Lost. They
-are free to replace the Lost Secondary Characteristic with a Different Characteristic .
+Pussy | Wetter | Permanent -2 to Struggle Rolls for Pussy.
+
+Clit | Hotter | Permanent +2 Clit Sensitivity Roll.
+
+Ass | Thicker | Permanent +2 Ass Sensitivity Roll.
+
+Hips (Womb) | Wider | Permanent -2 to Evasion Rolls.
+
+Cock | Girthier | Permanent +2 Cock Sensitivity Roll.
+
+Balls | Heavier | Permanent -2 to Evasion Rolls.
+
+Depending on what Penalty is chosen, they can Permanently Lose or Change Certain Body Characteristics. Every Two Activations of the Same Body Part will change the Character to the Next Tier Down in the Chart.
+
+Any Secondary Characters that require a Specific Main Characteristic will be Lost. They are free to replace the Lost Secondary Characteristic with a Different Characteristic .
 
 Arms (Form)
 
-Greek Statue
+| Greek Statue
+
 Swole
+
 Athletic
+
 Healthy
+
 Dainty
+
 Delicate
 
 Porcelain Doll
+
 Lips
 
-Thin
+| Thin
+
 Downturned
 
 Bow
+
 Round
 
 Full
+
 Bee-Stung
 
 Bimbo
 
 Breast
 
-Ironing Board
+| Ironing Board
+
 Super Itty Bitty Tits
 
 Itty Bitty Tits
+
 Perfect Pear
+
 Mana Jugs
+
 Massive Mana Jugs
+
 Gargantuan Mana Jugs
 
 Nipples
-Inverted
+
+| Inverted
+
 Pancake
+
 Teensy Nub
+
 Lovely Teat
+
 Suckable Gumballs
+
 Protruding Gumballs
+
 Massive Gumballs
 
 Pussy
 
-Vice Grip
+| Vice Grip
+
 Extra Tight Pussy
 
 Simply Tight
+
 Nicely Lubricated
+
 Slippery Entrance
+
 Dripping Wet Pussy
 
 Drooling Hole
 
 Clit
-Hidden Button
+
+| Hidden Button
+
 Delicate Button
 
 Cute Button
+
 Love Button
+
 Needy Bud
 
 Swollen
+
 Clitoromegaly
 
 Ass
 
-Firm Glutes
+| Firm Glutes
+
 No Cake
 
 Tiny Tushie
+
 Cushioned Butt
 
 Plump Rump
+
 Dumptruck
+
 Cake Factory
 
 Hips (Womb)
-Desert
+
+| Desert
+
 Nearly Barren
 
 Unfruitful
+
 Fertile
 
 Breedable
+
 Nursery
 
 Baby Factory
 
 Cock
-Baby Carrot
+
+| Baby Carrot
+
 Shy Snake
 
 Lil’ Guy
+
 Just Right
+
 Packing Heat
 
 Stallion
+
 Behemoth
 
 Balls
-Pebbles
+
+| Pebbles
+
 Dingleberries
 
 Peanuts
+
 Family Jewels
+
 Sizeable Package
+
 Massive Gonads
+
 Colossal Stones
 
 Forced Activation Effect
-The Character who Triggered the Forced Activation can freely choose an Acceptable
-Body Parts to Change.
+
+The Character who Triggered the Forced Activation can freely choose an Acceptable Body Parts to Change.
 
 Curse Trait
+
 Slutty Upgrade
 
 Blessing Counterpart
+
 Vestal
 
 ~~~~
 Violove
 
-Description
-Being abused turns them on and forces them to develop a strong crush on their abuser. This
-does not negate the pain.
-
-Activation
-Bound with a Successful Grapple Roll. Once a Body Part is Bound, All Future Grapple Rolls
-will not Trigger Violove unless All Bound Body Parts are Freed.
-
-Effects
-Make a Non Erotic Sensitivity Roll with a +10 Modifier.
-Additionally, All Lewd and Violate Rolls against Oral will be capable of forcing the Character
-to make Oral Sensitivity Rolls while Bound.
-Forced Activation Effect
-All Reactionary Rolls that can be used against Grapple are Disabled for 1 Turn.
-Curse Trait
-Feel The Love
-Blessing Counterpart
-Violence
+Description Being abused turns them on and forces them to develop a strong crush on their abuser. This does not negate the pain. Activation Bound with a Successful Grapple Roll. Once a Body Part is Bound, All Future Grapple Rolls will not Trigger Violove unless All Bound Body Parts are Freed. Effects Make a Non Erotic Sensitivity Roll with a +10 Modifier. Additionally, All Lewd and Violate Rolls against Oral will be capable of forcing the Character to make Oral Sensitivity Rolls while Bound. Forced Activation Effect All Reactionary Rolls that can be used against Grapple are Disabled for 1 Turn. Curse Trait Feel The Love Blessing Counterpart Violence
 
 ~~~~
 Wombgasm
-Description
 
-Will only be able to Orgasm when Semen passes through her cervix. Arousal will
-continuously build until the condition is met.
-
-Activation
-
-Once per Pussy Penetration.
-
-Effects
-
-The Penalties of All Sensitivity Rolls between 61 ~ 90 will be Stockpiled and not be
-Activated until she has her Womb filled with Semen.
-
-If the Character Fails to Ejaculate, is Defeated, or is forced out her Pussy, the Penalties
-will remain Stockpiled until Another Character Cums inside her. A Successful Short Rest
-or Long Rest will Remove All Stockpiled Penalties.
-
-Forced Activation Effect
-
-All Reactionary Rolls that can be used against Violate are Disabled for 1 Turn.
-Curse Trait
-Blue Balled
-
-Blessing Counterpart
-Womanhood
+Description Will only be able to Orgasm when Semen passes through her cervix. Arousal will continuously build until the condition is met. Activation Once per Pussy Penetration. Effects The Penalties of All Sensitivity Rolls between 61 ~ 90 will be Stockpiled and not be Activated until she has her Womb filled with Semen. If the Character Fails to Ejaculate, is Defeated, or is forced out her Pussy, the Penalties will remain Stockpiled until Another Character Cums inside her. A Successful Short Rest or Long Rest will Remove All Stockpiled Penalties. Forced Activation Effect All Reactionary Rolls that can be used against Violate are Disabled for 1 Turn. Curse Trait Blue Balled Blessing Counterpart Womanhood
 
 Curse General
 
@@ -2822,9 +1654,7 @@ Corruption Stage: Blemished Or Higher
 
 Passive
 
-Allows the Character to identify Any Curses the Opponent has been afflicted with even when
-they are hidden by Clothing. Gives Immunity to Smoke Bomb, Bael: True Invisibility, and the
-following Traits if the Opponent utilizing them are afflicted with Any Curses.
+Allows the Character to identify Any Curses the Opponent has been afflicted with even when they are hidden by Clothing. Gives Immunity to Smoke Bomb, Bael: True Invisibility, and the following Traits if the Opponent utilizing them are afflicted with Any Curses.
 
 - Stealth
 - False Doll
@@ -2833,21 +1663,22 @@ following Traits if the Opponent utilizing them are afflicted with Any Curses.
 
 ~~~~
 Malicious Gift
+
 Active | Cost: 1 AP
 
 Corruption Stage: Sinful Or Higher
-Embed an Item within their Inventory with One Curse Trait of their choosing, transforming it into
-a Malice Infused Item. The Character can only choose to embed Curse Traits they already
-possess or give a matching Curse Trait to a Tsukumogami Item that already has a Curse
-placed on it.
+
+Embed an Item within their Inventory with One Curse Trait of their choosing, transforming it into a Malice Infused Item. The Character can only choose to embed Curse Traits they already possess or give a matching Curse Trait to a Tsukumogami Item that already has a Curse placed on it.
 
 Malignus can allow them to Target Items without needing them to be in their possession
 
 ~~~~
 Twice Blight
+
 Corruption Stage: Sinful Or Higher
 
 Active
+
 Can afflict a Second Curse to an Opponent.
 
 ~~~~
@@ -2857,39 +1688,38 @@ Corruption Stage: Perverse Or Higher
 
 Passive
 
-Curses manifested by the Character can deeply stain the Soul. Opponents will need to make
-Two Simultaneous Successful Resistances Rolls to prevent Curses enhanced with this Trait
-from Activating.
+Curses manifested by the Character can deeply stain the Soul. Opponents will need to make Two Simultaneous Successful Resistances Rolls to prevent Curses enhanced with this Trait from Activating.
 
 ~~~~
-Infection  Corruption Stage: Perverse Or Higher
+Infection
+
+Corruption Stage: Perverse Or Higher
+
 Passive
-An Opponent who has been Successfully Cursed will unintentionally spread that Same Curse
-to Any Unfortunate Allies within the Same Group who have selected that Particular Curse.
-Each Opponent will be forced to make a Resistance Roll against the Original Strength of the
-Curse that the first Opponent was afflicted with. A Failed Roll will inflict the Opponent with the
-Same Curse.
+
+An Opponent who has been Successfully Cursed will unintentionally spread that Same Curse to Any Unfortunate Allies within the Same Group who have selected that Particular Curse. Each Opponent will be forced to make a Resistance Roll against the Original Strength of the Curse that the first Opponent was afflicted with. A Failed Roll will inflict the Opponent with the Same Curse.
+
 Will Only Activate Once per New Curse.
 
 ~~~~
 Delayed Disaster
+
 Corruption Stage: Damned
 
 Active | Cost: 1 AP per Curse
-Whenever a Character Triggers the Forced Activation Effect of a Curse, they can choose to
-have it Active on Any Future Turn of their Opponent.
+
+Whenever a Character Triggers the Forced Activation Effect of a Curse, they can choose to have it Active on Any Future Turn of their Opponent.
 
 ~~~~
 Pestilence
+
 Corruption Stage: Damned
 
 Active | Cost: 0 AP
-A concentrated fog of Miasma continuously emanates from their body. All Near Characters
-afflicted with a Curse will be forced to make One Resistance Roll at the Beginning of Every
-Turn. If the Character has Multiple Curses, only Curses with a Strength Higher than their
-Resistance Roll will have its Forced Activation Effect Triggered.
-Their Miasma is powerful enough to completely suppress both Miracle Infused and Blessed
-Items, Negating their Effects when they are Near them.
+
+A concentrated fog of Miasma continuously emanates from their body. All Near Characters afflicted with a Curse will be forced to make One Resistance Roll at the Beginning of Every Turn. If the Character has Multiple Curses, only Curses with a Strength Higher than their Resistance Roll will have its Forced Activation Effect Triggered.
+
+Their Miasma is powerful enough to completely suppress both Miracle Infused and Blessed Items, Negating their Effects when they are Near them.
 
 ~~~~
 Profane Article
@@ -2898,16 +1728,13 @@ Active | Neutral Action | Cost: 1 AP
 
 Corruption Stage: Damned
 
-Pour your essence into a Wearable Item to transform it into a Profane Item. This will lower their
-CM by -10.
+Pour your essence into a Wearable Item to transform it into a Profane Item. This will lower their CM by -10.
 
 Tainted
 
-If the Character does not possess the Corresponding Curse connected to the Trait, they will
-be automatically given the Curse at 50 Strength.
+If the Character does not possess the Corresponding Curse connected to the Trait, they will be automatically given the Curse at 50 Strength.
 
-Character must be at least Corruption Stage: Blemished to choose any of the below Curse
-Traits.
+Character must be at least Corruption Stage: Blemished to choose any of the below Curse Traits.
 
 Curse & Corresponding Trait List
 
@@ -2949,20 +1776,15 @@ A Little Beastly
 
 Passive | Animalistic
 
-The Character can use their more beastly form to their advantage. Their better control over the
-transformation has given them Additional Effects for Each Pleasure Threshold.
+The Character can use their more beastly form to their advantage. Their better control over the transformation has given them Additional Effects for Each Pleasure Threshold.
 
 Petting Addiction (≥0 PP)
 
-People become enamored whenever they touch them. All Lewd Actions against them
-Cost an Additional +1 AP.
+People become enamored whenever they touch them. All Lewd Actions against them Cost an Additional +1 AP.
 
 Animal Whisper (≥50 PP)
 
-They can freely switch between the language of humans and animals. Not only do the
-Penalties from Animal Speak no longer apply, but Opponents with Bestial
-Characteristics will suffer a Resistance Roll Penalty whenever the Character uses
-the following against them.
+They can freely switch between the language of humans and animals. Not only do the Penalties from Animal Speak no longer apply, but Opponents with Bestial Characteristics will suffer a Resistance Roll Penalty whenever the Character uses the following against them.
 
 - Sticks & Stones
 - Come Get Some
@@ -2972,48 +1794,44 @@ the following against them.
 - Command
 - Task
 - Triggered
-The Resistance Roll Penalty is Determained by the Amount of Bestial
-Characteristics the Opponent possess.
+
+The Resistance Roll Penalty is Determained by the Amount of Bestial Characteristics the Opponent possess.
 
 Amount of Bestial Characteristics x 10 = Resistance Roll Penalty
+
 Beast Empowerment (≥100 PP)
 
-Their Cursed Transformation has increased their power. +10 BDP and +10 SP per
-Bestial Characteristic gained from Animalistic.
+Their Cursed Transformation has increased their power. +10 BDP and +10 SP per Bestial Characteristic gained from Animalistic.
+
 Heat Valve (≥300 PP)
-They can dictate when they go into heat. The Effects of Mating Season can be
-Toggled On and Off for 0 AP. Additionally, PP can be spiked to their Max for 0 AP
-Once per Battle.
+
+They can dictate when they go into heat. The Effects of Mating Season can be Toggled On and Off for 0 AP. Additionally, PP can be spiked to their Max for 0 AP Once per Battle.
+
 Needy Mate (≥600 PP)
-Too horny to stop. Failed Escape, Struggle, and Resistance Rolls can be made
-Successful in exchange for making a Non-Erotic Sensitivity Roll.
+
+Too horny to stop. Failed Escape, Struggle, and Resistance Rolls can be made Successful in exchange for making a Non-Erotic Sensitivity Roll.
+
 Wild Side (≥1000 PP)
-Those indulging in their Body often lose themselves in the act. All Violate Actions
-against them Cost an Additional +1 AP.
+
+Those indulging in their Body often lose themselves in the act. All Violate Actions against them Cost an Additional +1 AP.
 
 ~~~~
 Mutual Feelings
+
 Passive | Attraction
-Whenever their Attraction Curse Activates, all Far and Distant Opponents will experience a
-similar feeling of discomfort at the edge of their subconscious. All Rolls for Far and Distant
-Opponents will suffer a -5 Modifier as long as they are not Near Any Opponents.
+
+Whenever their Attraction Curse Activates, all Far and Distant Opponents will experience a similar feeling of discomfort at the edge of their subconscious. All Rolls for Far and Distant Opponents will suffer a -5 Modifier as long as they are not Near Any Opponents.
 
 ~~~~
 Egg Nuke
 
 Passive | Breedgasm
 
-The Curse Egg they Birth houses a compressed, unstable mass of Mana that explodes upon
-anything impacting it. This adds the Explosive Categorization to the Curse Egg.
+The Curse Egg they Birth houses a compressed, unstable mass of Mana that explodes upon anything impacting it. This adds the Explosive Categorization to the Curse Egg.
 
-If it is Destroyed or Impacts against anything, this will cause it to release all the compressed
-Mana inside, creating an AOE Magical Explosion that inflicts Direct Damage to All Body
-Parts and Items Near the Curse Egg. This Magical Explosion will not harm the Character who
-Birthed the Curse Egg nor Any Items they have.
+If it is Destroyed or Impacts against anything, this will cause it to release all the compressed Mana inside, creating an AOE Magical Explosion that inflicts Direct Damage to All Body Parts and Items Near the Curse Egg. This Magical Explosion will not harm the Character who Birthed the Curse Egg nor Any Items they have.
 
-The Direct Damage it can inflict is Determined by how many Successful Struggle Rolls they
-made to Delay giving Birth. If they manage to Delay the Birth of the Curse Egg beyond 4
-Turns, its range will increase from AOE to Omni.
+The Direct Damage it can inflict is Determined by how many Successful Struggle Rolls they made to Delay giving Birth. If they manage to Delay the Birth of the Curse Egg beyond 4 Turns, its range will increase from AOE to Omni.
 
 40 x Successful Struggle Rolls = Spell Damage
 
@@ -3022,53 +1840,33 @@ Autosuggestion
 
 Active | Command | Neutral Action | Cost: 0 AP
 
-The Character issues a Command to themself, forcing their body to move like a puppet and
-perform miraculous feats beyond their limits. This powerful application of their Curse can turn
-the tide of any Battle for a steep cost.
+The Character issues a Command to themself, forcing their body to move like a puppet and perform miraculous feats beyond their limits. This powerful application of their Curse can turn the tide of any Battle for a steep cost.
 
-Effects | Consequences
+| Effects | Consequences
 
-Attack  All Attacks are made Unavoidable for their | Attack is Disabled Next Turn.
-Lewd | Current Turn.
-Grapple
-Curse | All Lewd Rolls force the Opponent to Gain | Lewd Rolls are Disabled Next
-Violate | Double Pleasure. | Turn.
+Attack | All Attacks are made Unavoidable for their Current Turn. | Attack is Disabled Next Turn.
 
-All Grapple Rolls can ignore Escape Rolls. | Grapple Rolls are Disabled Next
-Turn.
+Lewd | All Lewd Rolls force the Opponent to Gain Double Pleasure. | Lewd Rolls are Disabled Next Turn.
 
-All Curse Rolls can ignore Resistance Rolls.  Curse Rolls are Disabled Next
-Turn.
+Grapple | All Grapple Rolls can ignore Escape Rolls. | Grapple Rolls are Disabled Next Turn.
 
-All Violate Rolls can ignore Struggle Rolls.  Violate Rolls are Disabled Next
-Turn.
-Evasion | Allows them to Evade everything for their | Evasion is Disabled Next Turn.
-Escape | Current Turn. This includes Traits that are
-Struggle
-Resistance | labeled Unavoidable.
-Mana Barrier
-Allows them to Automatically free themselves Escape is Disabled Next Turn.
-Spell | from All Grapples for their Current Turn.
-Physical
-Automatically prevents Penetration from | Struggle is Disabled Next Turn.
+Curse | All Curse Rolls can ignore Resistance Rolls. | Curse Rolls are Disabled Next Turn.
 
-advancing any Stages for their Current Turn.
+Violate | All Violate Rolls can ignore Struggle Rolls. | Violate Rolls are Disabled Next Turn.
 
-Prevents anything that requires a Resistance | Resistance is Disabled Next
-Roll from working on them for their Current | Turn.
-Turn.
+Evasion | Allows them to Evade everything for their Current Turn. This includes Traits that are labeled Unavoidable. | Evasion is Disabled Next Turn.
 
-Mana Barrier blocks all Attacks regardless of | Mana Barrier is Disabled Next
-what they Roll for their Current Turn. | Turn.
+Escape | Allows them to Automatically free themselves from All Grapples for their Current Turn. | Escape is Disabled Next Turn.
 
-All Combat Spells deal Triple Damage for their  All Combat Spells deal Quarter
-Current Turn. | Damage (Rounded Down) on
+Struggle | Automatically prevents Penetration from advancing any Stages for their Current Turn. | Struggle is Disabled Next Turn.
 
-their Next Turn.
+Resistance | Prevents anything that requires a Resistance Roll from working on them for their Current Turn. | Resistance is Disabled Next Turn.
 
-All Physical Attacks deal Triple Damage for | All Physical Attacks deal Quarter
-their Current Turn. | Damage (Rounded Down) on
-their Next Turn.
+Mana Barrier | Mana Barrier blocks all Attacks regardless of what they Roll for their Current Turn. | Mana Barrier is Disabled Next Turn.
+
+Spell | All Combat Spells deal Triple Damage for their Current Turn. | All Combat Spells deal Quarter Damage (Rounded Down) on their Next Turn.
+
+Physical | All Physical Attacks deal Triple Damage for their Current Turn. | All Physical Attacks deal Quarter Damage (Rounded Down) on their Next Turn.
 
 Cannot be used if their Mouth is being Penetrated. Only One Autosuggestion per Turn.
 
@@ -3077,59 +1875,57 @@ Glutton
 
 Active | Cumdiction | Neutral Action | Cost: 0 AP
 
-The Character fully embraces their Curse, allowing them to instantly force Any Cock or
-Tentacle Penetrating them to Ejaculate an ungodly amount of Semen. They can even force
-their own Cock or Tentacle as well. While this does Double All Cum Penalties, the ecstasy of
-being drained so thoroughly will prevent those wringed dry from making Any Actions for 1
-Turn.
+The Character fully embraces their Curse, allowing them to instantly force Any Cock or Tentacle Penetrating them to Ejaculate an ungodly amount of Semen. They can even force their own Cock or Tentacle as well. While this does Double All Cum Penalties, the ecstasy of being drained so thoroughly will prevent those wringed dry from making Any Actions for 1 Turn.
 
 Ejaculation will be Disabled for 3 Turns afterwards.
 
 ~~~~
 Mating Bond
+
 Passive | Deep Focus
-Any Opponent who Successfully Impregnates them or is Impregnated by them will become
-supernaturally attached to them and aggressively protective. For the remainder of the
-Pregnancy, they will stay by their side and Attack Any Opponents who get Near them.
+
+Any Opponent who Successfully Impregnates them or is Impregnated by them will become supernaturally attached to them and aggressively protective. For the remainder of the Pregnancy, they will stay by their side and Attack Any Opponents who get Near them.
+
 Only One Opponent can be Affected at a time.
 
 ~~~~
 Desperate Strength
+
 Passive | Forlorn
-By overcoming their fear with the pleasure given to them by the Curse, the Character will be
-filled with untapped strength. All Escape Rolls are Doubled and Roll Results are capable of
-going beyond the Roll Cap while Forlorn is Active.
+
+By overcoming their fear with the pleasure given to them by the Curse, the Character will be filled with untapped strength. All Escape Rolls are Doubled and Roll Results are capable of going beyond the Roll Cap while Forlorn is Active.
 
 ~~~~
 Cocky Bitch
+
 Passive | Futafication
-Not only can they choose what Main and Secondary Cock Characteristics they want when
-their Clit transforms into a Cock, but they gain access to Balls Secondary Characteristics as
-well without the need for Dual Set.
+
+Not only can they choose what Main and Secondary Cock Characteristics they want when their Clit transforms into a Cock, but they gain access to Balls Secondary Characteristics as well without the need for Dual Set.
 
 Overflowing Confidence
+
 Passive | Gaze
-The Character feels exhilarated when watched by the lustful eyes of their Opponents. A
-Successful Resistance Roll against Gaze will temporarily boost MR for 5 Turns. The Amount
-is Determined by the Number of Characters who Triggered Gaze.
-One | MR Bonus
-Two
-Three | x2
-Four | x3
-Five Or More | x4
-x5
-x6
+
+The Character feels exhilarated when watched by the lustful eyes of their Opponents. A Successful Resistance Roll against Gaze will temporarily boost MR for 5 Turns. The Amount is Determined by the Number of Characters who Triggered Gaze.
+
+| MR Bonus
+
+One | x2
+
+Two | x3
+
+Three | x4
+
+Four | x5
+
+Five Or More | x6
 
 ~~~~
 Flasher
 
 Active | Glow | Neutral Action | Cost: 0 AP
 
-The Character can temporarily manipulate the brightness of Glow, blinding All Near Characters
-by increasing the illumination of their Curse Tattoos to absurd levels of brightness. This will
-force the Affected Characters to Roll Two 4 Sided Dice to Determine which Offensive and
-Reactionary Rolls they will use. If the Roll cannot be used in the current situation, the
-Character will waste their AP.
+The Character can temporarily manipulate the brightness of Glow, blinding All Near Characters by increasing the illumination of their Curse Tattoos to absurd levels of brightness. This will force the Affected Characters to Roll Two 4 Sided Dice to Determine which Offensive and Reactionary Rolls they will use. If the Roll cannot be used in the current situation, the Character will waste their AP.
 
 Offensive Rolls
 
@@ -3145,10 +1941,10 @@ Reactionary Rolls
 3. Struggle
 4. Resistance
 
-Can only be used Once per Battle, but the Amount of Turns the Effects last is Determined by
-the Number of Curses they have.
+Can only be used Once per Battle, but the Amount of Turns the Effects last is Determined by the Number of Curses they have.
 
-Number Of Turns
+| Number Of Turns
+
 One Curse | 1
 
 Two Curses | 2
@@ -3157,61 +1953,53 @@ Three Curses | 3
 
 Four Curses | 4
 
-Five Or More Curses  5
+Five Or More Curses | 5
 
 ~~~~
 Pitiable
 
 Passive | Inferiority | Neutral Action | Cost: No Attack Or Evasion Rolls During Turn
 
-The Character can induce a sense of high superiority in an Opponent towards them, making
-them come to the conclusion that they are not worth going after and focus their attention on their
-Allies instead. This Effect lasts for 1 Turn, but can be renewed indefinitely.
+The Character can induce a sense of high superiority in an Opponent towards them, making them come to the conclusion that they are not worth going after and focus their attention on their Allies instead. This Effect lasts for 1 Turn, but can be renewed indefinitely.
 
-When alone, using Pitiable can force One Opponent to hesitate when making Offensive Rolls
-against them. The Chances of this happening is Determined by a 2 Sided Dice. If the Opponent
-Rolls a 1, they will have their ability to make Offensive Rolls Disabled. A Roll of 2, however, will
-allow them to act normally.
+When alone, using Pitiable can force One Opponent to hesitate when making Offensive Rolls against them. The Chances of this happening is Determined by a 2 Sided Dice. If the Opponent Rolls a 1, they will have their ability to make Offensive Rolls Disabled. A Roll of 2, however, will allow them to act normally.
 
 ~~~~
 Milk Drink
 
 Passive | Lactation | Neutral Action | Cost: 1 AP For Character Or Ally To Nurse
 
-The Character can use their overflowing Milk to aid Allies. Near Allies can choose to Nurse
-from them, supplying them with HP, Mana, and a +10 For All Offensive / Reactionary Rolls.
-The Character must make a Nipple Sensitivity Roll with a -10 Modifier when Nursed from.
-The Roll Bonus cannot be Stacked, but will remain Active for 3 Turns.
+The Character can use their overflowing Milk to aid Allies. Near Allies can choose to Nurse from them, supplying them with HP, Mana, and a +10 For All Offensive / Reactionary Rolls. The Character must make a Nipple Sensitivity Roll with a -10 Modifier when Nursed from. The Roll Bonus cannot be Stacked, but will remain Active for 3 Turns.
 
-The Amount of HP and Mana Gained is Determined by their MJ from Lactation Multiplied by
-the Amount of Sexual Damage they Received from their Nipple Sensitivity Roll.
+The Amount of HP and Mana Gained is Determined by their MJ from Lactation Multiplied by the Amount of Sexual Damage they Received from their Nipple Sensitivity Roll.
 
 MJ x Sexual Damage = HP and Mana Gained
-Beware; Opponents can Nurse from them by Successfully Targeting their Nipples with an
-Oral Lewd Roll.
+
+Beware; Opponents can Nurse from them by Successfully Targeting their Nipples with an Oral Lewd Roll.
 
 ~~~~
 Rebellious Brat
+
 Passive | Lesser
-Even when supernaturally compelled to believe those superior to them, they will push back. The
-effects of Lesser are reversed whenever they make a Successful Resistance Roll against the
-Curse, gaining a Permanent +1 to All Resistance Rolls.
-Failed Rolls, however, will have an increased Penalty. They will receive a Permanent -2 to All
-Resistance Rolls.
+
+Even when supernaturally compelled to believe those superior to them, they will push back. The effects of Lesser are reversed whenever they make a Successful Resistance Roll against the Curse, gaining a Permanent +1 to All Resistance Rolls.
+
+Failed Rolls, however, will have an increased Penalty. They will receive a Permanent -2 to All Resistance Rolls.
 
 ~~~~
 Freedom
+
 Passive | Liberated
-The wind on your bare skin feels so good! Every Equipped Clothing Item with the Slutty Style
-will gain them +2 Lewd / Violate / Evasion.
+
+The wind on your bare skin feels so good! Every Equipped Clothing Item with the Slutty Style will gain them +2 Lewd / Violate / Evasion.
 
 ~~~~
 Spank Material
+
 Active | Libido | Neutral Action | Cost: 0 AP
-The Character can compel All Near Opponents to start Masturbating to them, forcing them to
-waste 1 AP for 1 Turn. Although it Costs 0 AP to Activate, they must make a Successful
-Resistance Roll against the Curse Strength of Libido or else they will start Masturbating as
-well.
+
+The Character can compel All Near Opponents to start Masturbating to them, forcing them to waste 1 AP for 1 Turn. Although it Costs 0 AP to Activate, they must make a Successful Resistance Roll against the Curse Strength of Libido or else they will start Masturbating as well.
+
 Can only be Activated Once per Turn.
 
 ~~~~
@@ -3219,47 +2007,44 @@ Positive Reinforcement
 
 Passive | Messaging
 
-The Lewd Writing projected on their nude form doesn’t only make their Opponents happy.
-While Messaging is Active, Any Allies Near them are also encouraged, giving them All +1 AP.
+The Lewd Writing projected on their nude form doesn’t only make their Opponents happy. While Messaging is Active, Any Allies Near them are also encouraged, giving them All +1 AP.
 
 ~~~~
 Spaced Out
 
 Passive | Mindmelt
 
-The Character can guide Mindmelt to erase the memory of the Orgasm or Ejaculation that
-Triggered Mindmelt from both their mind and body. All Sensitivity Roll Results from an
-Orgasm (Any Roll 56 Or Higher) or Ejaculation (Any Roll 51 Or Higher) will be completely
-ignored whenever they make a Successful Resistance Roll against Mindmelt.
+The Character can guide Mindmelt to erase the memory of the Orgasm or Ejaculation that Triggered Mindmelt from both their mind and body. All Sensitivity Roll Results from an Orgasm (Any Roll 56 Or Higher) or Ejaculation (Any Roll 51 Or Higher) will be completely ignored whenever they make a Successful Resistance Roll against Mindmelt.
 
 ~~~~
 Charm
 
 Active | Pheromone | Neutral Action | Cost: 0 AP
 
-The Character can direct the Effects of Pheromone at Far or Distant Opponents, forcing them
-to exclusively Target them. This Effect lasts for 1 Turn, but can be renewed Indefinitely.
+The Character can direct the Effects of Pheromone at Far or Distant Opponents, forcing them to exclusively Target them. This Effect lasts for 1 Turn, but can be renewed Indefinitely.
 
 ~~~~
 White Vampire
+
 Passive | Receptacle
-Thanks to Receptacle, they can Recover HP and Mana from Absorbing Semen and Milk as
-long as they are Physical Touching the Character. Whatever HP and Mana they Recover will
-be taken from the Character. The Amount Recovered is Determined by what they are
-Absorbing, their Character Role, and whether Receptacle is Active.
+
+Thanks to Receptacle, they can Recover HP and Mana from Absorbing Semen and Milk as long as they are Physical Touching the Character. Whatever HP and Mana they Recover will be taken from the Character. The Amount Recovered is Determined by what they are Absorbing, their Character Role, and whether Receptacle is Active.
 
 General Formula
-(Semen Or MJ ÷ 5 If Receptacle Is Inactive) x Character Level Or Enemy Number = HP &
 
-Mana Restored
+(Semen Or MJ ÷ 5 If Receptacle Is Inactive) x Character Level Or Enemy Number = HP & Mana Restored
 
-Lowly | Enemy Number
-Monstrous
-2
-Devil | 5
-Fiend | 10
-Lord | 15
-20
+| Enemy Number
+
+Lowly | 2
+
+Monstrous | 5
+
+Devil | 10
+
+Fiend | 15
+
+Lord | 20
 
 Semen
 
@@ -3273,45 +2058,43 @@ Pussy | 100
 
 ~~~~
 Alt-Ego
+
 Active | Reprogram | Neutral Action | Cost: 0 AP
-Taking advantage of the Curse, the Character can fabricate a Persona that they can switch to
-when needed. Upon switching to their Persona, All Modifiers for Rolls will be flipped.
-Positive Modifiers become Negative and vice versa.
+
+Taking advantage of the Curse, the Character can fabricate a Persona that they can switch to when needed. Upon switching to their Persona, All Modifiers for Rolls will be flipped. Positive Modifiers become Negative and vice versa.
+
 ~~~~
 Mana Overflow
 
 Passive | Sensitivity
 
-The Character has come to understand that their increased Sensitivity was not a direct cause
-of their Curse, but a consequence of it causing the Mana flowing within them to erratically spike
-out of control. By making a Successful Resistance Roll against the Curse, they can calm their
-Body and take advantage of the Mana wildly surging inside them, Doubling their MR for the
-duration of the Battle.
+The Character has come to understand that their increased Sensitivity was not a direct cause of their Curse, but a consequence of it causing the Mana flowing within them to erratically spike out of control. By making a Successful Resistance Roll against the Curse, they can calm their Body and take advantage of the Mana wildly surging inside them, Doubling their MR for the duration of the Battle.
 
 ~~~~
 Reverse Flow
 
 Passive | Siphoning
 
-The Character has discovered a way to twist Siphoning to Drain their Opponent of their
-strength instead of theirs. The Draining Effects of Siphoning are Reversed whenever they
-make a Successful Resistance Roll against the Curse.
+The Character has discovered a way to twist Siphoning to Drain their Opponent of their strength instead of theirs. The Draining Effects of Siphoning are Reversed whenever they make a Successful Resistance Roll against the Curse.
 
 Lasts to the End of Battle.
 
-Outside | Character | Opponent
-Oral
-Ass | +5 Evasion | -5 Lewd
-Pussy | +5 Escape | -5 Grapple
-+5 Resistance | -5 Curse
-+5 Struggle | -5 Violate
+| Character | Opponent
+
+Outside | +5 Evasion | -5 Lewd
+
+Oral | +5 Escape | -5 Grapple
+
+Ass | +5 Resistance | -5 Curse
+
+Pussy | +5 Struggle | -5 Violate
 
 ~~~~
 Obedience Reward
+
 Passive | Slave
 
-The Character will receive a +5 to Most Rolls (Attack / Lewd / Violate / Evasion / Escape /
-Struggle) for being Good and not making Any Resistance Rolls against the following:
+The Character will receive a +5 to Most Rolls (Attack / Lewd / Violate / Evasion / Escape / Struggle) for being Good and not making Any Resistance Rolls against the following:
 
 - Trance Goggles
 - Brainwashing Headphones
@@ -3321,81 +2104,75 @@ Struggle) for being Good and not making Any Resistance Rolls against the followi
 - Command
 - Task
 
-Beware; they will also receive a -5 to All Resistance Rolls and be forced to make a
-Non-Erotic Sensitivity Roll with a -10 Modifier for their compliance. Both Bonuses and
-Penalties will last until the End of the Battle.
+Beware; they will also receive a -5 to All Resistance Rolls and be forced to make a Non-Erotic Sensitivity Roll with a -10 Modifier for their compliance. Both Bonuses and Penalties will last until the End of the Battle.
 
 ~~~~
 Fatal Obsession
 
 Passive | Chained
 
-The Character will devote the entirety of their attention to the Opponent who Activated Chained.
-They will completely ignore All Allies and Other Opponents until the effects of Chained have
-been Canceled.
+The Character will devote the entirety of their attention to the Opponent who Activated Chained. They will completely ignore All Allies and Other Opponents until the effects of Chained have been Canceled.
 
-All Lewd Rolls, Violate Rolls, or the Effects of Curses will be ignored and unable to force them
-to make Sensitivity Rolls unless done by the Opponent who Activated Chained.
+All Lewd Rolls, Violate Rolls, or the Effects of Curses will be ignored and unable to force them to make Sensitivity Rolls unless done by the Opponent who Activated Chained.
 
 ~~~~
 Info Seducer
 
 Passive | Statistics
 
-By coming in contact with an Opponent’s Semen or Milk, they will gain important information
-about them and any weakness they might possess. This information can be displayed on their
-body for Allies to take advantage of, giving them Double Damage.
+By coming in contact with an Opponent’s Semen or Milk, they will gain important information about them and any weakness they might possess. This information can be displayed on their body for Allies to take advantage of, giving them Double Damage.
+
 ~~~~
 Hardcore Masochism
+
 Passive | Suffer
-While under the effects of Suffer, Every Sensitivity Roll not Triggered by Suffer will be given a
--50 Modifier. This does have the unfortunate side effect of strengthening Suffer, forcing them to
-make a Non Erotic Sensitivity Roll with a +30 Modifier.
+
+While under the effects of Suffer, Every Sensitivity Roll not Triggered by Suffer will be given a -50 Modifier. This does have the unfortunate side effect of strengthening Suffer, forcing them to make a Non Erotic Sensitivity Roll with a +30 Modifier.
 
 ~~~~
 Premonition Of Perversion
+
 Active | Sway | Neutral Action | Cost: 0 AP
-By focusing on the lewd thoughts of an Opponent, they can perfectly predict their Next Action.
-All Actions that have the potential to force them to make a Sensitivity Roll can be
-Automatically Dodged during their Current Turn as long as their Evasion hasn’t been
-Disabled. Using this dangerous technique will, however, Trigger the Forced Activation Effect
-for Sway.
+
+By focusing on the lewd thoughts of an Opponent, they can perfectly predict their Next Action. All Actions that have the potential to force them to make a Sensitivity Roll can be Automatically Dodged during their Current Turn as long as their Evasion hasn’t been Disabled. Using this dangerous technique will, however, Trigger the Forced Activation Effect for Sway.
 
 ~~~~
 Compensation
+
 Passive | Task
-Every Task given to the Character will Cost the Opponent a bit of their lifeforce, forcing them to
-take 5 True Damage to their Main Body.
+
+Every Task given to the Character will Cost the Opponent a bit of their lifeforce, forcing them to take 5 True Damage to their Main Body.
 
 ~~~~
 Power Word
+
 Passive | Triggered
 
-The Phrases stimulate their Body, slowly increasing their ability to hold and channel Mana the
-Hornier and more Submissive they become.
+The Phrases stimulate their Body, slowly increasing their ability to hold and channel Mana the Hornier and more Submissive they become.
 
-Horny Trigger Phrase | Effect
-Submissive Trigger Phrase
-Permanent +10 to MR
-Permanent +100 to MM
+| Effect
+
+Horny Trigger Phrase | Permanent +10 to MR
+
+Submissive Trigger Phrase | Permanent +100 to MM
 
 ~~~~
 Slutty Upgrade
+
 Passive | Vibrancy
-The Character can take advantage of the transformations given to them by Vibrancy to gain
-more powerful versions of their Main Body Characteristics. Roll Penalties, except those from
-Sensitivity, from Any Main Body Characteristic affected by Vibrancy are Removed. Roll
-Bonuses and Mana, likewise, from Any Main Body Characteristics are Doubled.
+
+The Character can take advantage of the transformations given to them by Vibrancy to gain more powerful versions of their Main Body Characteristics. Roll Penalties, except those from Sensitivity, from Any Main Body Characteristic affected by Vibrancy are Removed. Roll Bonuses and Mana, likewise, from Any Main Body Characteristics are Doubled.
 
 ~~~~
 Feel The Love
+
 Passive | Violove
-The rough treatment really gets their Mana flowing. Every Successful Resistance Roll made
-against Violove will temporarily boost MR by +25 for the Remainder of the Battle.
+
+The rough treatment really gets their Mana flowing. Every Successful Resistance Roll made against Violove will temporarily boost MR by +25 for the Remainder of the Battle.
 
 ~~~~
 Blue Balled
+
 Active | Wombgasm | Neutral Action | Cost: 0 AP
-The Character can use the Miasma of their Curse to prevent a Near Opponent from Ejaculating
-anywhere but inside their Pussy. This does have the unfortunate consequence of heightening
-their desire to breed, Doubling all their Violate Rolls until they are able to Ejaculate.
+
+The Character can use the Miasma of their Curse to prevent a Near Opponent from Ejaculating anywhere but inside their Pussy. This does have the unfortunate consequence of heightening their desire to breed, Doubling all their Violate Rolls until they are able to Ejaculate.

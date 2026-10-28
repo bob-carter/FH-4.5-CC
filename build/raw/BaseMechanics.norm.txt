@@ -1,0 +1,4916 @@
+Table of Contents
+
+Change Log (10/13/2026)
+
+- Game Premise
+- Stats, Rolls, & Level Up
+- Sensitivity Chart & Impregnation
+- Grappling and Penetration
+- Status Effects
+- Positions, Group Dynamics, & Hordes
+- Terrain
+- Dice Size Percentage Chance
+- General Character Sheet (Manual Version. Still Very Outdated)
+- Automatic Character Sheet (Coming Eventually)
+- Enemy Build Guide (Very Outdated)
+- Body Characteristics
+- Soul Characteristics
+- Items
+- Magic Traits
+- Physical Traits
+- Curses & Associated Traits
+- Character Art & Concepts
+- Master Link Doc
+
+Note: I have reorganized everything into tabs to make viewing far smoother and less laggy. This has broken many of the links throughout the doc. It’ll take me some time to fix this. Sorry for the inconvenience.
+
+Game Premise
+
+Art Created by SantyStuff | https://www.patreon.com/santystuff
+
+This is a Erotic Game System designed to accommodate a Play By Post style. Within the Game, Players will take on the role of a Heroine and participate in lewd situations. Non-Consensual eroticism is a core part of the Game and as such combat is centered around Heroines being forced to sexually submit to the variety of Enemies or Villains controlled by the DM on their journey.
+
+The journey is what matters most. The Player will start as a powerful Heroine, but through repeated lewd situations and battles, are weakened enough to be captured and suffer a pleasurable fate. The harshness of failure is dependent on what each individual Player desires, but victory should always be possible. Just sometimes improbable.
+
+While Heroine is the default role, for Players who desire to take a more dominant position, they have the option to craft a Heroine who defeats opponents through depravity. Alternatively, they can take on the role of a Villain or a more morally gray Distinguished Character.
+
+There are no set classes, jobs, or races to select when creating a Character. All Heroines, Villains, and Distinguished Characters start with almost the same default Stats. Their differences lay in their Dice Size for Rolling and Corruption. What truly differentiates one Character from another are two important categories; Characteristics and Traits.
+
+Characteristics are what defines a Character. Each Characteristic will offer a Bonus in exchange for a Penalty or will change the way certain mechanics work.
+
+Traits are the skills and powers a Character has. Each Character is given Two Traits by default. Additional Traits can be earned Characteristics, Level Ups, or through Sacrifice Exchange.
+
+The fourth Character Role, Enemies, are created from the same set of Characteristics and Traits accessible to other Characters and are used primarily by the GM. Their core mechanics do differ from Player Characters to allow Enemies the flexibility to be created with a wide range of strengths to properly challenge or overwhelm Players.
+
+Art Created by Kev | https://x.com/SpecialKev800
+
+Game Setting
+
+The Game System was designed with a Science Fantasy backdrop in mind, filled with wondrous magic alongside technology on par with or more advanced than what is present in modern times. This, however, does not mean this System cannot be used for a different setting.
+
+Any Fantasy setting can work with a couple of adjustments depending on the technological level of the world. Pacification Equipment would have to be mostly cut or changed to a Fantasy equivalent due to most Equipment being directly based on real world modern items.
+
+Science-Fiction settings could work, but would require relabeling all Magic related aspects into something less fantastical.
+
+Low Fantasy or Realistic settings are entirely unsuited for this System.
+
+Fundamental Mechanics
+
+- Back To Table Of Contents
+- Game Premise
+- Character Stats
+- Turns & Game Flow
+- Style Points (SP) & Clothing Durability (CD)
+- Body Part Interactions
+- Health Points (HP)
+- Mana, Spells, Physical, & Items
+- Resting & Recovery
+- Experience Points & Level Up
+- Sacrifice Exchange
+
+Important Terminology
+
+Main Stats
+
+There are Twelve Main Stats. Below is a brief description for each Stat and how they impact the game. Only Corruption can fall below Zero.
+
+Health Points (HP) A measurement of vitality. Depletion from Damage will make the Character suffer a number of different consequences depending on which Body Part has had their HP depleted.
+
+Mana Meter (MM) A measurement of magical potential. Mana is used to power many different Spells, Characteristics, & Traits.
+
+Mana Recovery (MR) Determines how much Mana is Gained at the end of Every Post.
+
+Style Points (SP) A measurement of awesomeness. Protects Clothes from Damage.
+
+Pleasure Points (PP) A measurement of desire. Determines the Dice used when making a Sensitivity Roll. 1000 PP is the Max.
+
+Action Points (AP) A measurement of the ability to achieve. Determines how many Actions can be performed per Turn.
+
+Trait Points (TP) A measurement of talent. Keeps track of the Maximum Amount of Traits a Character can have.
+
+Physical Damage (PD) Base Physical Damage (BPD) and Extra Physical Damage (EPD) A measurement of bodily strength and worldly presence. PD is split into Base Physical Damage (BPD) and Extra Physical Damage (EPD). PD is used to refer to anything that affects both BPD and EPD.
+
+Spell Damage (SD) A measurement of supernatural forces and delusions.
+
+Weight Capacity (WC) Determines how many Items one can carry on their person without being Encumbered. Influenced by BPD.
+
+Corruption Meter (CM) A measurement of depravity. Allows the use of Certain Traits and can be temporarily spent during Battle to potentially turn it into their favor.
+
+Heroines, Villains, and Distinguished Exclusive Stat
+
+Experience Points (EP) Gained from Defeating Opponents. Earning enough will Level Up the Character.
+
+Item Stats
+
+An Item can have up to Four Stats. Two are Standard to All Items while the remaining are Exclusive to Certain Items.
+
+Standard
+
+Item Durability (ID) Object Durability (OD) & Clothing Durability (CD) A measurement of sturdiness. Depletion from Damage will Destroy the Item and render it unusable. Most Items use OD while CD is exclusive to Clothing. ID is used to refer to anything that affects both OD and CD.
+
+Weight (W) A measurement of heaviness. In general, the more Weight an Item has, the more powerful it is.
+
+Exclusive
+
+Mana Meter (MM) Items can have MM if they are Modified with a Gemstone.
+
+Extra Physical Damage (EPD) All Weapons can inflict EPD, adding to the BPD of the Character wielding it.
+
+~~~~
+Roll Types
+
+Rolls are split into Two Main Categories: Offensive and Reactionary.
+
+Offensive Rolls are done after a Post.
+
+| Description
+
+Attack | Reduce HP and ID.
+
+Lewd | Triggers Sensitivity Roll
+
+Curse | Inflict Perverse Status Effects.
+
+Grapple | Binds Limbs.
+
+Violate | Penetrate Holes.
+
+Reactionary Rolls are done before a Post in response to Offensive Rolls Targeted at a Character. The Amount of Reactionary Rolls that can be performed is Equivalent to the Amount of Offensive Rolls being Rolled at a Character.
+
+Universal
+
+| Description
+
+Evasion | Determines dodge chance against Offensive Rolls.
+
+Escape | Used to free Bound Limbs and remove Pacification Equipment.
+
+Struggle | Delays Penetration. Removes Physical and Special Status Effects.
+
+Resistance | Prevents Curses. Removes Elemental, Special, and Various other Negative Effects.
+
+Sensitivity | Determines reaction to sexual pleasure.
+
+Optional
+
+(Requires Certain Characteristics or Traits)
+
+| Description
+
+Mana Barrier | Blocks Offensive Rolls. Costs Mana.
+
+Chastity Barrier | Blocks Violate Rolls against Pussy or Cock.
+
+Shield | Blocks Offensive Rolls. Has limited OD.
+
+Damage Negation | Reduces Damage to HP or ID.
+
+Squirt | Determines Mana Loss from Squirting.
+
+These are not the only Rolls within the Game. Certain Characteristics, Traits, or Items may require making Rolls unique to only them.
+
+Anything that does not require a Character to Roll against or in response to someone are called Neutral Actions. These include the following:
+
+- Changing Position.
+- Activation of Certain Characteristics, Traits, or Items.
+
+~~~~
+Key Terms
+
+| Definition
+
+Active | Requires manual use.
+
+Passive | Will automatically take effect. May require certain conditions to be met first.
+
+Ally | Any Character aligned with another Character.
+
+Opponent | Any Character antagonistic with another Character.
+
+Airborne | Take to the air. Unless they approach, it is not possible for Any Character to get Near them under normal means.
+
+Grounded | Feet firmly planted. All Characters are Grounded by Default and can be approached.
+
+Bound | Body Part has been restricted, limiting their Evasion Roll and potentially their AP.
+
+Direct Damage | Any Damage from Attacks.
+
+True Damage | Damage unaffected by Shields, Armor, Barriers, and Damage Negation.
+
+Sexual Damage | Any Damage from Sensitivity Rolls.
+
+Defeated | Character can no longer make Any Action.
+
+Disabled | Character can no longer make a Specific Action.
+
+Hidden | Character or Item cannot be Targeted by Opponents or Allies.
+
+Inventory | Any Item in the Character’s possession.
+
+Equipped | Any Item being Held or Worn.
+
+Single-Target | One Character, Body Part, or Item can be affected.
+
+AOE | All Characters or Items in a Group can be affected.
+
+Omni | All Characters or Items can be affected.
+
+Heroines, Villains, & Distinguished Default Stats
+
+There are Four Character Types within the Game. Heroines who fight for the side of justice, Villains who lust after them, insidious Enemies who desire nothing more than to make those Heroines fall, and the Distinguished whose morals can range from good to evil. The Four Character Types have a number of noteworthy differences in how they play.
+
+Default Stats
+
+| Default Level 1 Stats
+
+Health Points (HP) | 200
+
+Mana Meter (MM) | 1000
+
+Mana Recovery (MR) | 20
+
+Style Points (SP) | 20
+
+Action Points (AP) | 2
+
+Pleasure Points (PP) | 0
+
+Trait Points (TP) | 2
+
+Base Physical Damage (BPD) | 2
+
+Extra Physical Damage (EPD) | 0
+
+Spell Damage (SD) | 0
+
+Weight Capacity (WC) | 1
+
+Heroines, Villains, and Distinguished have an Additional Eighth Exclusive Stat unavailable to Enemies.
+
+| Description
+
+Corruption Points | Determines degeneracy.
+
+The Default Stat depends on the Character Type.
+
+| Default Level 1 Stats
+
+Heroine | -20
+
+Villain | 40
+
+Distinguished | 0
+
+~~~~
+Heroine Dice Size
+
+The Default Dice for Attack, Grapple, Evasion, Escape, and Struggle is Determined by PP. The more PP the Heroine has, the Smaller the Dice.
+
+| Dice Size
+
+0 ~ 199 Pleasure Points | 100
+
+200 ~ 399 Pleasure Points | 75
+
+400 ~ 599 Pleasure Points | 50
+
+600 ~ 799 Pleasure Points | 25
+
+800 ~ +1000 Pleasure Points | 10
+
+Resistance is always Rolled with a 100 Sided Dice.
+
+The Dice for Lewd, Curse, and Violate is Determined by Corruption. The more Corruption the Heroine has, the Bigger the Dice.
+
+| Dice Size
+
+0 ~ 19 Corruption Points | 10
+
+20 ~ 39 Corruption Points | 25
+
+40~ 59 Corruption Points | 50
+
+60 ~ 79 Corruption Points | 75
+
+80 ~ 100 Corruption Points | 100
+
+~~~~
+Villain Dice Size
+
+The Default Dice for All Offensive, Evasion, Escape, Struggle, and Resistance is 100.
+
+Can use the Default Dice Rules for Heroines if the Player or GM wishes.
+
+~~~~
+Distinguished Dice Size
+
+The Dice for Attack, Grapple, Evasion, Escape, and Struggle is 100.
+
+The Dice for Lewd, Curse, and Violate is Determined by Corruption. The more Corruption the Distinguished has, the Bigger the Dice.
+
+| Dice Size
+
+0 ~ 19 Corruption Points | 10
+
+20 ~ 39 Corruption Points | 25
+
+40~ 59 Corruption Points | 50
+
+60 ~ 79 Corruption Points | 75
+
+80 ~ 100 Corruption Points | 100
+
+Can use the Default Dice Rules for Heroines if the Player or GM wishes.
+
+~~~~
+Corruption Meter (CM)
+
+Corruption serves as a measurement of their degeneracy and moral compass. This can be raised both at Character Creation and throughout the game. There are Six Ways Corruption can be gained.
+
+Only Player Characters can Increase or Decrease their CM and it is Optional. Characters are free to choose Any or None of the Corruption Options for their Game.
+
+Positivity Corruption
+
+| CM Increase
+
+Characteristics | Determined by Characteristic
+
+Curses Inflicted Upon Them Or Others | +2
+
+Forced PP Gain From Opponent | +1 Per 200 PP
+
+Forced To Orgasm Or Ejaculate | +1
+
+Force Opponent To Orgasm Or Ejaculate | +1
+
+Defeat Opponent Via Rape | +4
+
+Negative Corruption
+
+| CM Decrease
+
+Characteristics | Determined by Characteristic
+
+Bless A Character | -4
+
+Be Blessed | -2
+
+Win Battle Without Taking Sexual Damage | -2
+
+Win Battle Without Reaching 1000 PP | -1
+
+Don’t Orgasm or Ejaculate In Battle | -1
+
+There are Five Stages of Corruption. There are a number of Traits that require them to be at a Certain Stage to use or have Different Effects depending on what Stage a Character is at. Traits will be Disabled if the Character can no longer fulfill the Stage Requirement.
+
+Although Enemies do not have Corruption, they are able to choose Traits regardless of their Corruption Requirement.
+
+| Stage Name | Stage Rank
+
+0 ~ 19 Corruption | Blessed |
+
+20 ~ 39 Corruption | Blemished
+
+40~ 59 Corruption | Sinful
+
+60 ~ 79 Corruption | Perverse
+
+80 ~ +100 Corruption | Damned
+
+Corruption can go below 0 to a Max of -200 and above 100 to a Max of 200.
+
+During Battle, Characters can utilize their Corruption Points to Modify Any Roll made. They can use them all at once on a Single Roll or spread them out on Multiple Rolls. Using Corruption Points will not change their Corruption Stage or Dice Size. Characters must take a Long Rest to Restore their Corruption Points.
+
+Ex:
+
+- Character has -20 Corruption. They use -10 on the 50 Sensitivity Roll they make, bringing it down to 40 and leaving them with a spare -10 Corruption to use for the remainder of the Battle.
+
+- Character has +20 Corruption. They use +10 on their 50 Attack Roll, bringing it up to 60 and leaving them with a spare +10 Corruption to use for the remainder of the Battle.
+
+Enemy Categories
+
+Enemies are divided into Five Categories. These Categories are a general measure of their ability to threaten a Character and overall power. Keep in mind this is only a general assessment and does not take account of any Characteristics or Traits.
+
+| General Threat Level | Default Number of Traits
+
+Lowly | Very Weak | 5
+
+Monstrous | Weak | 6
+
+Devil | Average | 7
+
+Fiend | Strong | 8
+
+Lord | Very Strong | 9
+
+Picking a Trait that requires Additional Traits to use will Automatically grant the Enemy those Additional Traits without cost to their Trait Limit.
+
+~~~~
+Enemy Default Stats
+
+| HP | SP | MM (Optional) | MR (Optional) | AP
+
+Lowly | Decided by GM | 20 | 1000 | 20 | 1
+
+Monstrous | 30 | 1500 | 40 | 2
+
+Devil | 40 | 2000 | 60 | 3
+
+Fiend | 50 | 2500 | 80 | 4
+
+Lord | 60 | 3000 | 100 | 5
+
+Unlike the three other Character Roles, Enemies do not need Mana to Cast Spells or perform Actions that need it. The GM is free to give any Enemy created Infinite Mana if they do not wish to have to manage MM usage when controlling Multiple Enemies. Doing so will, however, limit what Spell Tier they are capable of Casting depending on their Category.
+
+| Spell Tier
+
+Lowly | Minor
+
+Monstrous | Moderate or Lower
+
+Devil | Major or Lower
+
+Fiend | Monumental or Lower
+
+Lord | Magnificent or Lower
+
+~~~~
+Enemy Dice Size
+
+| Dice Size
+
+Lowly | 10
+
+Monstrous | 25
+
+Devil | 50
+
+Fiend | 75
+
+Lord | 100
+
+Turns & Game Flow
+
+Combat within the game is Turn Based. A Turn for Any Character starts after their Post and ends before their Next Post.
+
+Reactionary Rolls ➡ Post / Neutral Actions ➡ Offensive Rolls ➡ Reactionary Rolls
+
+~~~~
+~~~~
+
+Action Order
+
+There is a defined sequence in which each Action is Rolled or allowed to take effect.
+
+Offensive Rolls can be done in Any Order.
+
+For Reactionary Rolls, each Failed Roll against a Successful Offensive Roll will lead to the Next Roll in the sequence that can be made.
+
+Key: Offensive Roll | Reactionary Roll → Next Reactionary Roll if Previous Roll Failed
+
+| Roll Order
+
+Attack | Evasion → Barrier
+
+Lewd | Evasion → Barrier
+
+Curse | Evasion → Barrier → Resistance
+
+Grapple (No Limbs Bound) | Evasion → Barrier
+
+Grapple (Some Limbs Bound) | Escape → Evasion (Disabled If Legs Bound) → Barrier
+
+Grapple (All Limbs Bound) | Escape
+
+Violate (Before Penetration) | Evasion → Barrier
+
+Violate (During Penetration) | Struggle → Barrier
+
+For Bound Limbs and Penetration, there are more in depth options that can be utilized to turn a situation around. This information can be found in the Defense While Bound Or Penetrated Section.
+
+Determining if a Roll has been Successful or a Failure is quite simple.
+
+- For Player Characters (Heroine / Distinguished / Villain), the Roll must be Equal or Greater Than the Opposing Enemy Roll.
+- For the Enemy, the Roll must be Greater Than the Opposing Player Character Roll.
+
+Neutral Actions can be performed and written within the Post itself.
+
+Actions that Target Multiple Body Parts or Characters which Require a Roll can be either done with a Single Roll or up to a Max of Six Rolls.
+
+Likewise, Reactionary Rolls against Actions that Target Multiple Body Parts at Once can be done as either a Single Roll or for Each Body Part that is Targeted.
+
+~~~~
+Roll Modifiers
+
+All Roll Multipliers or Dividers (Double / Triple / Quadruple) are applied to the Roll itself. Additive and Subtractive Roll Modifiers are applied afterwards.
+
+Ex:
+
+- Character A has One Characteristic that Doubles Attack Rolls. They make an Attack and Roll a 20. Because of their Roll Multiplier, their Attack Roll is increased to 40.
+
+- Character A has One Characteristic that Doubles Attack Rolls and One Characteristic that gives them +10 Attack. They make an Attack and Roll a 20. Because of their Roll Multiplier, their Attack Roll is increased to 40. The +10 is then added, increasing the number to 50.
+
+Roll Multipliers and Dividers are added together before they are applied.
+
+Ex:
+
+- Character A has Three Characteristics that Double Attack Rolls, giving them x6. They make an Attack and Roll a 10. Because of their Roll Multiplier, their Attack Roll is increased to 60.
+
+- Character A has Three Characteristics that Halve Attack Rolls, giving them ÷6. They make an Attack and Roll a 60. Because of their Roll Divider, their Attack Roll is decreased to 10.
+
+When Roll Multipliers and Dividers are applied together, they instead subtract from each other.
+
+Ex:
+
+- Character A has Three Characteristics. Two that Double Attack Rolls (x4) and One that Halves Attack Rolls (÷2), giving them x2. They make an Attack and Roll a 10. Because of their Roll Multiplier, their Attack Roll is increased to 20.
+
+- Character A has Three Characteristics. Two that Halve Attack Rolls (÷4) and One that Doubles Attack Rolls (x2), giving them ÷2. They make an Attack and Roll a 10. Because of their Roll Multiplier, their Attack Roll is decreased to 5.
+
+Modifiers to Rolls cannot make them go below 1 or exceed 100.
+
+Ex:
+
+- The Character has a +10 on their Attack and Rolls a 95. This will be treated as a 100 instead of a 105.
+
+- The Character has a -10 on their Evasion and Rolls a 5. This will be treated as a 1 instead of a -5.
+
+~~~~
+Defeat Condition & Aftermath
+
+When Defeated, the Character can no longer make any Actions for the remainder of Battle. The conditions for their Defeat depends on their Character Role. Heroines are Defeated once their Main Body HP has reached Zero and One of the following Two Conditions are met:
+
+- Has at 1000 PP or More.
+- Ejaculation.
+
+Villains, Distinguished, and Enemies are Defeated upon their Main Body HP reaching Zero.
+
+Once the Battle has ended, Characters will be left with at least 1 HP for their Main Body.
+
+Action Points (AP)
+
+Every Turn, Characters can perform a Limited Number of Actions based on their Action Points (AP). The AP Cost for Any Particular Action can vary depending both on the Action being performed and the Character Build.
+
+Below is the Default AP Cost for the Most Common Actions that can be performed.
+
+| Default AP Cost
+
+Offensive: Physical | 1
+
+Reactionary | 0
+
+Spell: Single-Target | 1
+
+Spell: AOE | 2
+
+Spell: Omni | 4
+
+~~~~
+Body Part Actions
+
+Certain Universal Rolls and Actions can only be performed by Specific Body Parts.
+
+All Body Parts
+
+Any Evasion Struggle Resistance Sensitivity
+
+Humanoid
+
+Arms Default Attack Grapple Lewd Violate Curse Escape Spells
+
+Mouth (Oral) Default Lewd Curse Optional Physical Attack (Sharp Fangs) Grapple (Multi-Legged / Sharp Fangs)
+
+Legs Default Evasion Escape Position Change Optional (Battle Dancer) Attack Lewd Curse Spells
+
+Main Body Default Escape Optional (Amorphous Blob) Grapple
+
+Hair Default None Optional (Tangled) Attack Grapple
+
+Sexual
+
+Breast Default Lewd Curse Optional Grapple (Sweet Suffocation)
+
+Nipples Default Lewd Curse Optional Physical Attack (Cybernetics: Double Barrel)
+
+Ass Default Lewd Violate Curse Optional Physical Attack (Weapon Of Ass Destruction)
+
+Pussy Default Lewd Violate Curse
+
+Clit Default None Optional Spells (Cybernetics: Magic Button)
+
+Cock Default Lewd Violate Curse
+
+Non-Human
+
+Tentacle Default Attack Grapple Lewd Violate Curse Escape Spells
+
+Tongue Default Lewd Spells Optional (Beast Tongue: Extremely Long) Attack Grapple Lewd Violate Curse Escape
+
+Tail Default Attack Grapple Lewd Violate Curse Optional Position Change (Prehensile Tail: Bouncy)
+
+Horns Default Physical Attack Optional Spells (Horny: Unihorn)
+
+Snake Body Default Grapple Position Change
+
+Wings Default Position Change
+
+~~~~
+Metaphysical Actions
+
+Certain Actions are not connected to a Body Part, but instead something less defined. These Metaphysical Actions have a 0 AP Cost and can be performed only Once per Turn.
+
+There are Three Categories: Mind, Voice, or Soul. Each has their own Unique Limitations associated with them.
+
+Mind Description I think therefore I am. Unique Limitation Requires concentration. Cannot be used if PP is 600 or Greater.
+
+Voice Description Bridge connections. Unique Limitation Must be heard. Disabled during Oral Penetration or with the following: Shan: No Evil Gags Silence Multiple Voice Actions cannot be used within the Same Turn.
+
+Soul Description Their purest form. Unique Limitation Unburdened. Disabled if afflicted with a Special Status Effect.
+
+~~~~
+Body Part Interaction
+
+Characters can Target specific Body Parts with Certain Rolls.
+
+| Eligible Rolls
+
+Head | Attack | Curse
+
+Arms | Attack | Grapple | Curse
+
+Legs | Attack | Grapple | Curse
+
+Main Body | Attack | Curse
+
+Non-Erotic Zones | Lewd | Curse
+
+Oral | Lewd | Violate | Curse
+
+Breast | Lewd | Curse
+
+Nipples | Targetable with Lewd and Curse at 150 PP.
+
+Ass | Lewd | Violate | Curse
+
+Pussy | Lewd | Violate | Curse
+
+Clit | Targetable with Lewd and Curse at 150 PP.
+
+Cock | Targetable at 0 PP with Lewd and Curse and at 150 PP with Violate.
+
+Tentacle | Attack | Grapple | Lewd | Violate | Curse
+
+Hair | Grapple
+
+Horns | Attack | Grapple
+
+Tongue | Attack (Beast Tongue: Extremely Long)
+
+Tail | Attack | Grapple | Lewd | Curse
+
+Wings | Attack | Grapple | Restraint Pacification Equipment
+
+Ears | Lewd | Curse
+
+Snake Body | Lewd | Curse. Can only Bound by Grapple Roll Traits, Characteristics, or Pacification Equipment.
+
+~~~~
+Condensing AP For Roleplay
+
+It can be difficult to write a satisfying narrative with a Character who possesses an excess of AP to use while getting the most out of their Turn. For such Characters, condensing their AP into a few or single written Actions within the roleplay can help maintain the flow of the roleplay without having to sacrifice the mechanical advantage they have. Instead of writing out a multitude of numerous Actions, a Character can narratively perform a single or few Actions, but will still receive the benefits of using their surplus of AP.
+
+Ex:
+
+Character A has 6 AP. They are written within the roleplay to perform One Attack on Character B. Although they wrote for only One Attack, gameplay-wise, they can make Six Attack Rolls for Character A.
+
+Style Points (SP) & Clothing Durability (CD)
+
+All Clothing measures their capability to withstand Damage as Clothing Durability (CD). This type of Item Durability (ID) is exclusive to Clothing as all other Items use Object Durability (OD).
+
+While Equipped on a Character, Any Damage to Clothing will instead first deplete the Style Points (SP) of the Wearer. Damage to the Character Themselves or Items other than Clothing will not affect SP. How much SP is depleted is Directly Equivalent to how much Damage the Targeted Item would have taken. Damage that exceeds their SP will still prevent the Targeted Item from receiving Any Damage.
+
+Ex:
+
+1. Character A has 20 SP and is wearing a Shirt with a Total of 100 CD. Their Shirt is Successfully Targeted with a 30 Damage Attack. They are reduced to 0 SP and their Shirt remains undamaged.
+
+2. Character A has 20 SP and is wearing a Shirt with a Total of 100 CD. Character A is Successfully Targeted with a 30 Damage Attack. They take Damage and their SP remains at 20.
+
+SP can be Recovered by Successfully during the following below. Each Action will Recover +2 SP.
+
+- Inflicting Damage on a Character.
+- Dodging.
+- Making a Successful Offensive or Resistance Roll. Dice Roll must be within the Top Twenty Percent.
+
+Characters are Nude by default and in order to be appropriately dressed, they must have Clothing Equipped to them.
+
+Covered & Exposed
+
+Clothing serves as the first line of defense against indecency, providing protection from Lewd, Curse, and Violate Rolls. Depending on the Clothing, these are the following potential Protected Body Parts and Offensive Roll Penalties Characters will receive when Targeting them:
+
+| Offensive Roll Penalty
+
+Head | -40
+
+Shoulders | -5
+
+Upper Arm | -5
+
+Lower Arm | -5
+
+Chest | 0
+
+Stomach | 0
+
+Genitalia | 0
+
+Ass | 0
+
+Hips | -10
+
+Upper Leg | -10
+
+Lower Leg | -10
+
+Protected Body Parts are considered Covered as long as they have at least 1 CD. A Covered Chest protects both Breasts and Nipples. The Main Body is not considered Covered unless Both Chest and Stomach are Covered. Likewise, Arms and Legs are not considered Covered unless Both Upper and Lower parts are Covered. Clothing of the Same Wearable Type cannot overlap each other in what Body Parts they can Cover.
+
+Both Curse and Violate cannot Target a Body Part that is Covered. Lewd can be used in most circumstances, but its effectiveness is Determined by the Type of Clothing Covering the Body Part.
+
+| Sensitivity Roll Modifier
+
+Underclothes | -4
+
+Outerwear | -6
+
+Overwear | -10
+
+Overwear: Armor | Immune to Lewd
+
+Attacks against an Equipped Clothing cannot Target the Item as a whole. Single-Target Attacks can only Target a Single Body Part of an Outfit. AOEs and Omni Attacks can Target All Body Parts of a Single Clothing per Character.
+
+Characters can attempt to slip inside Clothing to more directly simulate their Target, but this will increase the AP for Lewd Rolls. Each will require an Additional +1 AP to bypass. Armor Pieces cannot be bypassed in this matter.
+
+Any Body Part without Clothing Equipped to or Covering it is considered Exposed. A Character can be forcibly Exposed if the Body Part being Covered by the Clothing is Destroyed or Unequipped.
+
+If the Character wishes to purposely Expose their own Breast, Ass, or Genitalia without Unequipping their Clothing, they can for 1 AP. The Exposed Body Part can be Covered again for 1 AP as long as the Clothing is still Equipped and has at least 1 CD. Asses, Cocks, and Pussies must be Exposed in order to use Lewd or Violate Rolls with them. Tentacles are always considered Exposed and can use Lewd or Violate Rolls.
+
+Health Points (HP)
+
+HP is a measurement of Vitality. Each Body Part has its own set of HP and Consequences for having it Depleted to Zero. Any Damage caused by Attacks or Sensitivity Rolls Targeting Breast, Nipples, Ass, Pussy, Clit, or Cock will Deplete HP from their Main Body.
+
+A Humanoid Body is the Default for All Characters.
+
+- Head
+- Main Body
+- Left Arm
+- Right Arm
+- Left Leg
+- Right Leg
+
+Head Opponent Offensive Roll Penalty -40 Zero HP Consequence All Offensive, Evasion, Escape, Struggle, and Resistance Rolls suffer a -20 Penalty.
+
+Main Body Opponent Offensive Roll Penalty N/A Zero HP Consequence Heroine Only All PP Gained is Doubled. Heroine is Defeated at 1000 PP or alternatively when they Ejaculate if they have a Cock. Villain / Distinguished / Enemy Only Defeat.
+
+Arm Opponent Offensive Roll Penalty -5 Zero HP Consequence All Offensive Rolls for that Particular Arm are Halved (Rounded Down).
+
+Leg Opponent Offensive Roll Penalty -10 Zero HP Consequence Evasion is Halved for the Legs/Main Body (Rounded Down).
+
+~~~~
+Changing Body Parts
+
+Characters can be created with Missing, Non-Human, and Extra Body Parts.
+
+Missing Parts
+
+Making a Character missing their Head, Arms, Legs, and even their Main Body can only be given if the following Characteristics are chosen:
+
+- Handicapped
+- Armless
+- Legless
+- Headless
+- Off With Their Head
+
+A Missing Body Part will not make a Character suffer Any Zero HP Consequences. Any HP that would have gone to the Missing Body Part can be redistributed into the Remaining Body Parts the Character has.
+
+Non-Human Parts
+
+Depending on what Characteristics are chosen, Additional Body Parts can be Targeted.
+
+- Horns
+- Tongue
+- Tail
+- Wings
+- Snake Body
+- Tentacle
+
+Horns: Horny Opponent Offensive Roll Penalty -40 Zero HP Consequence Characteristic Disabled.
+
+Tongue: Beast Tongue (Extremely Long) Opponent Offensive Roll Penalty -20 Zero HP Consequence Characteristic Disabled.
+
+Tail: Prehensile Tail Opponent Offensive Roll Penalty -20 Zero HP Consequence All Offensive Rolls Are Disabled for that Particular Tail.
+
+Wings: Wondrous Wings Opponent Offensive Roll Penalty -10 Zero HP Consequence Characteristic Disabled.
+
+Snake Body: Serpentine Creature Opponent Offensive Roll Penalty N/A Zero HP Consequence Evasion is Halved for the Snake Body and Main Body (Rounded Down).
+
+Tentacle: Tentacle Opponent Offensive Roll Penalty -20 Zero HP Consequence All Offensive Rolls Are Disabled for that Particular Tentacle.
+
+Extra Parts
+
+Extra Body Parts can only be given if the following Characteristics are chosen:
+
+- Multi-Armed
+- Multi-Legged
+- Multi-Headed
+- Multi-Breasted
+- Multi-Tentacled
+
+~~~~
+Default HP
+
+All Heroines, Villains, and Distinguished start with a Default set of 200 Health Points (HP). The distribution of HP between each Body Part can be changed when creating any Level 1 Character. The Maximum Limit for HP can be increased with Level Up Bonuses. All HP earned from Level Up Bonuses can be freely distributed to any of their Body Parts.
+
+| Default HP
+
+Head | 20
+
+Main Body | 100
+
+Arm | 20
+
+Leg | 20
+
+Horns | 20
+
+Tongue | 20
+
+Tail | 20
+
+Wings | 1
+
+Snake Body | 40
+
+Tentacle | 20
+
+All Enemies are assigned a set amount of HP based on the discretion of the GM.
+
+Mana, Spells, Physical, & Items
+
+- Mana
+- Spell Types
+- Spell Tiers
+- Physical
+- Items & Weight Capacity (WC)
+- Damage Modifiers
+
+Mana
+
+Mana is what fuels Spells and a Select Number of Traits / Characteristics. There are Two Main Ways Characters can gain Mana.
+
+- Passively with MR.
+- Resting. This will recover Mana to Full.
+
+Alternate ways to gain Additional Mana can be done either with Certain Traits / Characteristics or through Level Up Bonuses.
+
+~~~~
+Spell Types
+
+Each Spell has a Target Range and Turn Duration. Some Spells can have Multiple Target Ranges that can be chosen. All Spells are capable of Targeting Near, Far, & Distant Characters and Items.
+
+Target Range
+
+Single-Target
+
+A Single-Target Spell Costs 1 AP. Only One Character or Item can be selected.
+
+Area-of-Effect (AOE)
+
+An Area-of-Effect (AOE) Spell will Target All Characters or Items within a Group at the Cost of 2 AP.
+
+Omni
+
+An Omni Spell will Target All Characters or Items at the Cost of 4 AP. The Caster can exclude themselves if they wish.
+
+Turn Duration
+
+Immediate Spells
+
+Immediate Spells only last the Turn they were Cast, but can be Cast multiple times within the Same Turn.
+
+Sustained Spells
+
+Sustained Spells can be maintained indefinitely after the Turn they were Cast as long as the Character spends the Cost of the Spell Tier they had originally Cast the Spell at the Beginning of Every Turn. Maintaining a Sustained Spell beyond the Turn it was Cast does not Cost any Additional AP. Multiple instances of the same Sustained Spell cannot be Cast. If the Sustained Spell is Canceled, all benefits of that Spell are lost and they must wait 2 Turns before that particular Spell can be Cast again. There are Several Ways a Sustained Spell can be Canceled:
+
+- Character chooses to Cancel Spell. This does not Cost AP.
+- Mana is insufficient and cannot afford the Cost.
+- HP for a Body Part is Reduced to Zero.
+- Character has an Orgasm or Forced Ejaculation.
+- Successfully afflicted with a Status Effect.
+- Trait itself is Disabled.
+- Character is Defeated.
+
+~~~~
+Spell Tiers
+
+Below serves as a general guide for how much any given Spell will Cost. The more powerful the Spell, the more Mana will be needed to spend.There are Five Tiers of Spells; Minor, Moderate, Major, Monumental, and Magnificent.
+
+| Cost: Single | Cost: AOE | Cost: Omni
+
+Minor | 40 | 120 | 200
+
+Moderate | 80 | 240 | 400
+
+Major | 120 | 360 | 600
+
+Monumental | 160 | 480 | 800
+
+Magnificent | 200 | 600 | 1000
+
+Combat Spells can be wielded to inflict Spell Damage (SD). Characters do not initially begin with the capability to Cast Combat Spells, but can obtain them with Polemokinesis.
+
+~~~~
+Physical
+
+Characters can use Non-Magical Physical Actions for the cost of 1 AP. All Offensive Rolls are Physical by Default. Unlike Spells, Physical Actions do not Cost Mana. This does come with some drawbacks.
+
+- Can only Target Near Characters.
+- Limited to Single-Target.
+
+All Characters by Default can inflict Physical Damage with an Attack Roll. There are Two Types of Physical Damage; Base and Extra.
+
+Base is tied to the Character themself and is used to calculate their Weight Capacity. Once all Damage Modifiers for Base are done, Extra is added to it. Unlike Base, Extra does not contribute to Weight Capacity.
+
+The Default Base Damage for All Characters is 2 and Extra Damage is 0. Physical Damage can be improved with Certain Traits and Characteristics.
+
+~~~~
+Items & Weight Capacity (WC)
+
+Characters can have a variety of different things on their person that grant Additional Benefits. These Items can be acquired through a number of means, each one with their own use. There are Seven Main Categories for Items; Warfare, Expendable, Apparel, Utility, Pacification Equipment, Narrative, and Unique.
+
+Warfare Items purely used for the purpose of combat. Weapons Inflict Extra Physical Damage with an Attack Roll. Shields Protects Character from Offensive Rolls. Does not Drop when Attacked.
+
+Expendable Once used up, this Item is permanently removed from the Inventory. Consumable Gives a variety of useful Effects upon consumption. Explosive Indiscriminate Damage to any within range. Medical Improve survival and patch up injuries. Ammo Inflict Additional Extra Physical Damage by Equipping it to a Weapon.
+
+Apparel Items with defensive properties. Clothing Gives protection and looks nice. Accessories Decorative Items with useful Passive Effects..
+
+Utility Has a large variety of helpful but specific Effects. Ordinary Common Items that can be found in a local supermarket. Supernatural Strange Items with properties that defy logic. High Tech Technology that surpasses what is possible in the modern era.
+
+Pacification Equipment Enables perverse Actions. Headwear Placed on the Head to ensure submission. Collars Wrapped tight on their Neck. Gags Jammed in their Mouth. Vibrators Good vibes make them into putty. Dildos Hard and long. Onaholes Soft and deep. Anal Toys Feels better than it should. Ointments Relaxing. Restraints Secure their Body. Impact Hurt them good.
+
+Narrative No advantages gameplay wise. Purely for roleplay. Something Can be anything and nothing. Challenge Badges For those who wish to make their game experience more difficult.
+
+Unique Any Item gained from a Characteristic or Trait. Each has their own set of additional rules.
+
+Items need to be Equipped in order for them to be used. Equipping and Unequipping can be done for 1 AP and an Available Limb to use. Additionally, Characters can Give, Swap, Place, or Take One Item for 1 AP.
+
+Give
+
+An Equipped Item is either Equipped or put into the Inventory of an Ally.
+
+Swap
+
+Two Allies switch One Equipped Item to each other. Requires Both Characters to spend AP.
+
+Place
+
+An Equipped Item can be either Equipped if the Item is Wearable or put into the Inventory of an Opponent with a Grapple Roll. The Opponent must have their Evasion Disabled before this can be done.
+
+Take
+
+Characters who have either had their Evasion Disabled or been Defeated can be relieved of Any Item they have on their person. Hidden Items will Cost Double AP to Take.
+
+There are Two Secondary Categories Items can fall into for how they are Equipped; Held and Wearable.
+
+Held
+
+Held Items can only be Equipped to an Arm, Tail, Long Tongue, or Tentacle. A Limb can only have One Held Item Equipped to it and must have at least 1 HP. Successfully Bounding or Damaging a Limb Equipped with a Held Item or Damaging the Item Directly will cause the Character to Drop it on the ground. Having an Orgasm (Any Roll 56 Or Higher) or Ejaculation will force the Character to Drop all Equipped Held Items. All Dropped Items are Removed from their Inventory.
+
+Characters can pick up any Near Dropped Items for 1 AP. All Dropped Items will be given their own Position to keep track of them.
+
+Wearable
+
+Wearable Items can be Equipped to a number of Different Body Parts depending on the Item. They can be Equipped to Body Parts that already have Items Equipped to it.
+
+If a Wearable Item has 0 ID, it can be taken from them by Opponents with a Grapple Roll.
+
+All Wearable Items can be Held, but their effects cannot be used unless Equipped as a Wearable.
+
+Wearable Types
+
+There are Five Types of Wearable Items; Body Adornments, Underclothes, Outerwear, Overwear, and Over Adornments.
+
+The Same Body Part can be Equipped by All Five Wearable Types. Actions can only Target Wearable Items Equipped to or Covering the Same Body Parts in a Specific Order. This includes Actions made by the Wearer themselves, such as Equipping, Unequipping, and Restoring ID.
+
+| Over Adornments
+
+Overwear
+
+Outerwear
+
+Underclothes
+
+Body Adornments
+
+Ex:
+
+1. Character A has Outerwear Equipped that Covers their Chest. They have Underclothes that Covers their Chest they wish to Equip. They must Unequip their Outerwear first before they can Equip the Underclothes.
+
+2. Character A has Outerwear Equipped that Covers their Chest. They have Overwear that Covers their Chest they wish to Equip. They can Equip the Overwear on top of their Outerwear without any issues.
+
+3. Character A has Outerwear Equipped that Covers their Chest. They have Underclothes that Covers their Hips they wish to Equip. They can Equip the Underclothes without any issues.
+
+As long as the CD of the Wearable Item that is Equipped to or Covering the Targeted Body Part has been Reduced to Zero, the Action can Target the Next Wearable Type in the succession.
+
+Ex:
+
+1. Character A has Two Wearable Items Equipped; One is Underclothes that Covers both their Chest and Shoulders while the other is Outerwear that only Covers their Chest. Opponents can Target the Underclothes, but only if they aim for the Shoulder. Targeting the Chest will only give them the option to Target the Outerwear.
+
+2. Character A has Two Wearable Items Equipped; One is Underclothes that Covers both their Chest and Shoulders while the other is Outerwear that only Covers their Chest. The Outerwear CD for the Chest has been previously Reduced to Zero. This allows Opponents to Target the Underclothes for both Shoulders and Chest.
+
+Items can be Targeted directly with Attacks and can be outright Destroyed by reducing their ID to Zero. An Item can no longer be used upon being Destroyed. While in possession of a Character, regardless if it’s Equipped or not, they can be Targeted at the Cost of a -20 Attack Roll Penalty. The Evasion Dice used for it will be the same as the Character who has it in their possession. All Dropped Items can be Targeted without the need to make a Roll.
+
+If Destroyed or Damaged, Items can be repaired by spending Mana Equivalent to the Amount of ID Lost or with the following Traits:
+
+- Blacksmith
+- Handyman
+- Tinker
+
+This can only be done during a Successful Short Rest or Long Rest.
+
+Items can be freely taken from Defeated Characters for 1 AP per Item.
+
+All Items have Weight to them. There are Six Different Weight Tiers:
+
+| Weight
+
+Feathery | 0
+
+Light | 1
+
+Medium | 2
+
+Heavy | 4
+
+Cumbersome | 8
+
+Leaden | 16
+
+The WC of Any Character is calculated by this Formula:
+
+Base Physical Damage ÷ 2 = WC
+
+Characters can exceed their WC at a Cost. Every 1 Point in Weight over their WC will give -2 to All Offensive and Reactionary Rolls except Resistance, Barrier, and Sensitivity.
+
+The number of Items any given Character has on their person must be recorded in the Inventory Section of their Character Sheet and their individual ID tracked.
+
+Player Character Creation Item Limit
+
+Players are given 100 Points that can be used to purchase Items. The Cost of any given Item is Determined by their Main Category. Leftover Points can be converted directly into EP.
+
+| Point Cost
+
+Warfare | 10
+
+Expendable | 2
+
+Apparel | 2
+
+Utility | 20
+
+Pacification Equipment | 10
+
+Narrative | 1
+
+~~~~
+Damage Modifiers
+
+All Damage Modifiers for Multipliers (Double / Triple / Quadruple) and Dividers (Halved / Quartered) are Cumulative. The Result of Dividers are always Rounded Down.
+
+Ex:
+
+- Character A has One Characteristic and One Trait that Doubles Spell Damage (x4). They Cast a Moderate Spell with a Base 5 Damage. Because of their Damage Multiplies, their Spell does 20 Damage.
+
+- Character A has One Characteristic that Doubles Spell Damage (x2) and One Trait that Triples Spell Damage (x3). They Cast a Moderate Spell with a Base 5 Damage. Because of their Damage Multiplies, their Spell does 25 Damage (5 Damage x 5).
+
+- Character A has Two Characteristics that Halve Spell Damage (÷4). They Cast a Moderate Spell with a Base 5 Damage. Because of their Damage Dividers, their Spell does 1 Damage.
+
+Damage Dividers are always done after Any Multipliers.
+
+Ex:
+
+- Character A has One Characteristic that Halves Spell Damage (÷2) and Two Traits that Double Spell Damage (x4). They Cast a Moderate Spell with a Base 5 Damage. Because of their Damage Modifiers, their Spell does 10 Damage (5 x 4 ÷ 2).
+
+Damage Additives are always applied first.
+
+Ex:
+
+- Character A has One Characteristic that gives +10 Physical Damage and One Trait that Doubles Physical Damage. They add the +10 Physical Damage first to their Attack, giving them 12 Damage. Because of their Damage Multiplier, their Physical Attack now does 24 Damage.
+
+- Character A has One Characteristic that gives Additional Spell Damage depending on the Tier and One Trait that Doubles Spell Damage. They Cast a Moderate Spell with a Base 5 Damage. They add the +3 Spell Damage first to their Attack, giving them 8 Damage. Because of their Damage Multiplier, their Spell now does 16 Damage.
+
+HP Damage Negation Dice are combined before Rolling.
+
+- Character A has a Shield that gives a 10 Sided OD Damage Negation Dice, a Characteristic that gives a 10 Sided HP Damage Negation Dice, and a Trait that gives a 5 Sided HP Damage Negation Dice. Only the Dice for HP Damage Negation are combined, resulting in a 15 Sided HP Damage Negation Dice.
+
+Resting & Recovery
+
+The journeys Characters take can last from a single session to a long winding adventure. Regardless of length, downtime in between Battles is a good opportunity for Characters to Rest and Recover their strength for the challenges ahead. There are Two Types of Rest; Long and Short.
+
+Long
+
+This Type of Rest is decided by the GM. All HP, Mana, CD, and Corruption is Restored. PP is lowered to Zero. It’s best used at the end of a Story Arc or Event once the Characters are out of danger.
+
+Short
+
+This Type of Rest is decided by the Players. After Any Battle, the Characters can choose to take a Short Rest to Recover a Portion of their HP and Mana. How effective the Rest is Determined by their Current Danger Level. Keep in mind, while the decision to take a Short Rest is entirely up to the Players, the GM is the one who defines their Current Danger Level.
+
+There are a handful of Characteristics or Traits that require a Successful Short Rest to be used. This is defined by Any Short Rest that allows a Character to Recover HP or Mana.
+
+One-Off Threat
+
+All Danger has been Successfully Neutralized. Danger of this nature is from isolated events that are both immediate and random. How powerful the threat was does not play a factor. What matters is whether there are other potential threats lurking about or aware of the Characters’ presence.
+
+HP and Mana are Restored by Half (Rounded Down) based on their Max.
+
+Hostile Surroundings
+
+The Current Danger has been Successfully Neutralized, but there are still threats within the area. Although these potential threats are not aware of the Characters, it does make taking a Rest a bit risky. There are a number of potential Consequences that can happen. The nature of these Consequences is Determined by a Dice Roll made by the GM.
+
+| Description | Consequence
+
+1 | A peaceful Rest. | HP and Mana are Restored by Half (Rounded Down) based on their Max.
+
+2 | Too risky to stay put for too long. | HP and Mana are Restored by a Quarter (Rounded Down) based on their Max.
+
+3 | No time to Rest. Must move on. | HP and Mana are not Restored.
+
+4 | Enemy stumbles upon them. | Characters are forced into a Battle.
+
+Enemy Territory
+
+The Current Danger has been Successfully Neutralized, but not only are there still threats within the vicinity, they are aware of the Characters and are actively hunting them down. Resting has a chance of inviting a number of potential unfortunate Consequences. The nature of these Consequences is Determined by a Dice Roll made by the GM.
+
+| Description | Consequence
+
+1 | Managed to find a relatively safe place to Rest. | HP and Mana are Restored by Half (Rounded Down) based on their Max.
+
+2 | A quick breather. | HP and Mana are Restored by a Quarter (Rounded Down) based on their Max.
+
+3 | No opportunity to stop. | HP and Mana are not Restored.
+
+4 | Immediately discovered. | Characters are forced into a Battle.
+
+5 | Opportunist Enemies restrain Characters. | Characters start Battle with Two Limbs Bound.
+
+6 | Sneaky Enemies blindside Characters. | Enemies start Battle with Stealth.
+
+7 | Aggressive Enemies jump Characters before they can properly react. | AP for Characters is Halved (Rounded Down) on their First Turn in Battle.
+
+8 | Prepared Enemies use their knowledge on the Characters to get the upper hand. | Enemy Offensive, Evasion, Escape, Struggle, and Resistance are boosted by +20 for the Remainder of the Battle.
+
+Experience Points & Level Up
+
+Defeating a Character will reward Heroines, Villains, and Distinguished with Experience Points (EP). Starting at Level 1, a Character will gain a Level Up upon earning 100 EP. Every Level afterwards will increase the Amount of EP required to Level Up by +20. Any Extra EP that exceeds the Level Up Requirement will be carried over.
+
+Every Level Up will grant them the option to choose one of Four Permanent Upgrades; Health Points (HP), Mana Recovery (MR), Mana Meter (MM), & Style Points (SP).
+
+| Upgrade
+
+HP | +20 Max Health
+
+MM | +50 Max Mana Meter
+
+MR | +5 Mana Every Turn
+
+SP | +2 Max Style
+
+Along with these Upgrades, Characters may be granted One Extra Trait. They will start off earning Traits Every 2 Levels. Every 5 Traits Earned by Level Up afterwards will increase the number of Levels needed by Double.
+
+These Upgrades can only be selected when the Character has a Short Successful Rest or Long Rest.
+
+The Amount of EP earned from an Enemy depends on their Category.
+
+| EP Earned
+
+Lowly | 10
+
+Monstrous | 25
+
+Devil | 50
+
+Fiend | 75
+
+Lord | 100
+
+Defeating Heroines, Villains, or Distinguished will also yield EP. The amount of EP earned from them depends on the Level Difference between the Victor and Loser. No Level Differences will earn the Victor 100 EP. Defeating a Higher Leveled Opponent will give a Bonus of +20 EP per Level above them. The Max Bonus EP that can be earned is +100 EP, capping at 5 Levels above the Victor. Inversely, Defeating a Lower Leveled Opponent will give a Penalty of -20 EP per Level below them. This bottoms out to 0 EP at 5 Levels or more.
+
+| EP Earned
+
++5 Or Above | 200 EP
+
++4 | 180 EP
+
++3 | 160 EP
+
++2 | 140 EP
+
++1 | 120 EP
+
+No Level Difference | 100 EP
+
+-1 | 80 EP
+
+-2 | 60 EP
+
+-3 | 40 EP
+
+-4 | 20 EP
+
+-5 Or Below | 0 EP
+
+For Parties with Multiple Characters, EP is split among them all. The Amount delegated to Each Character is Determined by either the GM or group themselves.
+
+Sacrifice Exchange
+
+Every time a Character receives a Level Up, they can choose to Sacrifice Health Points (HP), Mana Recovery (MR), Mana Meter (MM), or Style Points (SP) in exchange for Extra Traits. This can be done in reverse as well. The rates are the following:
+
+| Trait Exchange Rate
+
+40 HP | 1
+
+100 MM | 1
+
+10 MR | 1
+
+4 SP | 1
+
+Only One Exchange can be done per Level Gained.
+
+Sensitivity, Pleasure, & Mana Drain
+
+With each Lewd or Violate Roll the Character suffers, they will be forced to make a Sensitivity Roll. They can be avoided with an Evasion Dice or Defended against. The Sensitivity Chart is divided into Six Parts. The more Pleasure Points (PP) they gain, the larger the Dice and the more of the Sensitivity Chart is used.
+
+- Pleasure Mechanics
+
+- Sensitivity Dice Size
+- Body Part Pleasure Table
+- Sensitivity Roll Damage
+- Pleasure Progression
+
+- Sensitivity Chart
+
+- General Chart (1 ~ 51)
+- Pussy Chart (51 ~ +100)
+- Cock / Tentacle Chart (51 ~ +100)
+- Ejaculation
+- Masturbation
+- Lactation
+- Surrender
+
+Pleasure Mechanics
+
+Sensitivity Dice Size
+
+The more Pleasure Points a Character gains, the larger the Dice and the more of the Sensitivity Chart is used.
+
+| Dice Size
+
+0 ~ 49 PP | 10
+
+50 ~ 99 PP | 25
+
+100 ~ 299 PP | 50
+
+300 ~ 599 PP | 75
+
+600 ~ +1000 PP | 100
+
+~~~~
+Body Part Pleasure Table
+
+What Body Part is Targeted or used Determines how many PP are earned for that Result Total.
+
+| 1 - 10 Result | 11 - 25 Result | 26 - 50 Result | 51 - 75 Result | 76 - +100 Result
+
+Non Erotic Zone | No Penalty | No Penalty | +5 PP | +10 PP | +15 PP
+
+Oral | No Penalty | +5 PP | +10 PP | +15 PP | +20 PP
+
+Ass | +5 PP | +10 PP | +15 PP | +20 PP | +25 PP
+
+Breast | +10 PP | +15 PP | +20 PP | +25 PP | +30 PP
+
+Nipples | +15 PP | +20 PP | +25 PP | +30 PP | +35 PP
+
+Pussy | +20 PP | +25 PP | +30 PP | +35 PP | +40 PP
+
+Clit | +25 PP | +30 PP | +35 PP | +40 PP | +45 PP
+
+Cock | +30 PP | +35 PP | +40 PP | +45 PP | +50 PP
+
+| Characteristic | 1 - 10 Result | 11 - 25 Result | 26 - 50 Result | 51 - 75 Result | 76 - +100 Result
+
+Tail | Prehensile Tail / Multi-Tailed | +30 PP | +35 PP | +40 PP | +45 PP | +50 PP
+
+Ears | Animal Ears | +20 PP | +25 PP | +30 PP | +35 PP | +40 PP
+
+Snake Body | Serpentine Creature | +10 PP | +15 PP | +20 PP | +25 PP | +30 PP
+
+Tentacle | Tentacle | +35 PP | +40 PP | +45 PP | +50 PP | +55 PP
+
+Clit and Cock can only be Targeted once they become Erect at 150 PP.
+
+~~~~
+Sensitivity Roll Sexual Damage
+
+Lewd and Violate Rolls can inflict Sexual Damage to the Main Body. The Amount depends on what Sensitivity Roll Result the Character receives.
+
+| Damage
+
+Sensitivity Roll | 1~10 | 2
+
+Sensitivity Roll | 11~25 | 4
+
+Sensitivity Roll | 26~50 | 6
+
+Sensitivity Roll | 51~75 | 8
+
+Sensitivity Roll | 76~100 | 10
+
+~~~~
+Pleasure Progression
+
+The 6 Stages of Penetration
+
+There are 6 Stages of Penetration. Every Successful Violate Roll against Oral, Pussy, Ass, or Cock will Advance the Penetration Stage and Increase the Penalties for Sensitivity Roll for the Body Part being Violated. The Higher the Stage, the Deeper a Character is when Violating their Opponent. See Stages of Penetration & Struggling for more detail.
+
+| Penetration Bonus
+
+Stage 1 | N/A
+
+Stage 2 | Double Pleasure, Mana Loss & Sensitivity Roll Damage
+
+Stage 3
+
+Stage 4 | Triple Pleasure, Mana Loss & Sensitivity Roll Damage
+
+Stage 5
+
+Stage 6: Special (Optional) | Quadruple Pleasure, Mana Loss & Sensitivity Roll Damage
+
+Ex:
+
+- Character A has accumulated 45 Pleasure Points. Their Ass is being Penetrated with One Violate Roll, forcing them to make an Ass Sensitivity Roll. The Roll is done with a 10 Sided Dice. They get an 8, causing them to react with ‘Light Breathing’. Because their Ass had been Targeted and is at Stage 4 Penetration, they have gained +15 Pleasure Points and -15 Mana Loss.
+
+Beware; it is possible for Size of the Sensitivity Dice to increase Roll to Roll.
+
+Ex:
+
+- Character A has accumulated 45 Pleasure Points. They have their Ass fondled with Two Lewd Rolls, forcing them to make Two Ass Sensitivity Rolls. The First Roll is done with a 10 Sided Dice. They get an 8, causing them to react with ‘Light Breathing’. Because their Ass had been Targeted, she has gained +5 Pleasure Points and -5 Mana Loss.
+
+The +5 Pleasure Points puts them at 50 Pleasure Points. This forces the Character to switch to a Bigger Dice, making their Second Roll use a 25 Sided Dice.
+
+Sensitivity Roll Modifiers can allow for results beyond the parts of the chart the Dice is limited to.
+
+Ex:
+
+- Character A has accumulated 45 Pleasure Points. They have their Ass fondled with One Lewd Roll, forcing them to make an Ass Sensitivity Roll. The Roll is done with a 10 Sided Dice. They get an 8, however, they have a +10 Ass Sensitivity Roll Modifier, giving them a Result of 18. This causes them to react with ‘Heavy Breathing’ instead of ‘Light Breathing’ and gain +10 Pleasure Points instead of +5.
+
+Oral Pleasure
+
+Lewd or Violate Rolls that Target Oral will not increase Pleasure or force the Character to make a Sensitivity Roll under normal circumstances. An Oral Sensitivity Roll can only be Triggered by Certain Characteristics, Traits, or Curses.
+
+- Aphrodisiac Cum
+- Aphrodisiac Breath
+- Aphrodisiac Fluid
+- Cumdiction
+- Sensitivity
+- Violove
+
+Pleasure Reduction
+
+Pleasure will Decrease by 10 Points Every Post made outside of Battle and can be reduced to Zero with a Long Rest.
+
+Sensitivity Chart
+
+General Chart (1 ~ 50)
+
+The Result Total of the Dice Rolled and Modifiers Determines how much of the Sensitivity Chart is used and the Result given to the Character.
+
+| Description | Mana Loss | Penalty Effects
+
+1 - 4 Result | Nothing | N/A | N/A
+
+5 - 10 Result | Light Breathing | -5 | N/A
+
+| Description | Mana Loss | Penalty Effects
+
+11 - 20 Result | Heavy Breathing | -10 | N/A
+
+21 - 25 Result | Moaning | -15 | N/A
+
+| Description | Mana Loss | Penalty Effects
+
+26 - 30 Result | Loud Moaning | -20 | N/A
+
+31 - 35 Result | Screaming | -25 | N/A
+
+36 - 40 Result | Orgasmic Convulsion | -30 | +5 To Next Sensitivity Roll
+
+41 - 45 Result | Intense Orgasmic Convulsions | -35 | +10 To Next Sensitivity Roll
+
+46 - 50 Result | Full Body Convulsions | -40 | +15 To Next Sensitivity Roll
+
+All Sensitivity Rolls 51 And Above are separated into Two Different Charts by Genital. The Character will use either One or Both Charts depending on their Genitals.
+
+~~~~
+Pussy Chart (51 ~ +100)
+
+| Description | Mana Loss | Penalty Effects
+
+51 - 55 Result | Deep Vaginal Convulsions | -45 | Threshold For Ejaculation For Cocks or Tentacles Penetrating Her Pussy Is Lowed By 20% Next Turn
+
+56 - 60 Result | Orgasm | -50 | Roll Another Sensitivity Dice
+
+61 - 65 Result | Intense Orgasm | -55 | -5 Penalty To All Attack, Evasion, Resistance, Escape & Struggle Rolls Next Turn
+
+66 - 70 Result | Anal Contraction Climax | -60 | Threshold For Ejaculation For Cocks or Tentacles Penetrating Her Ass Is Lowed By 40% Next Turn
+
+71 - 75 Result | Vaginal Contraction Climax | -65 | Threshold For Ejaculation For Cocks or Tentacles Penetrating Her Pussy Is Lowed By 40% Next Turn
+
+76 - 80 Result | Multiple Orgasms | -70 | Roll Three Sensitivity Dice with a -10 Modifier
+
+81 - 85 Result | Squirting Orgasm | -75 | Roll A 50 Sided Dice. Number Determines How much Extra Mana Is Lost
+
+86 - 90 Result | Full Body Orgasm | -80 | -15 Penalty To All Attack, Evasion, Resistance, Escape & Struggle Rolls Next Turn
+
+91 - 96 Result | Ahegao | -85 | Prevents a Character from making Resistance Rolls. Lasts 1 Turn.
+
+97 - +100 Result | Mindbreak | -90 | Lose All Will To Fight. Must Make A Resistance Roll Of 50 Or Higher At The Start Of Every Turn To Regain Senses. Must Be Rolled First. Threshold Is Lowered By 10 After Each Failed Roll. A Successful Roll Will Allow Character To Immediately Act Again. Cannot Be Applied Again Until 2 Turns Have Passed.
+
+Orgasm Pleasure Reduction
+
+Once they reach 1000 PP, it will be reduced by 800 if any of the following conditions are meet:
+
+- They make a Successful Lewd or Violate Roll with their Pussy or Ass, allowing them to have an Orgasm without any negative effects.
+- They make a Sensitivity Roll of 61 or Higher.
+
+~~~~
+Cock / Tentacle Chart (51 ~ +100)
+
+Upon reaching 400 PP, Any Character with a Cock or Tentacle will have a chance to Ejaculate. There are Three Ways Ejaculation can potentially happen; Forced Indirect, Forced Direct, & Willingly.
+
+Forced Indirect
+
+Any Sensitivity Roll Result of 51 Or Above that doesn’t Target their Cock has a Chance to force an Ejaculation. If the Roll that Triggered the Sensitivity is within the Top 20 %, they will Ejaculate. This will result in a Penalty of -100 Mana and -15 To All Attack, Evasion, Resistance, Escape & Struggle Rolls on their Next Turn.
+
+Forced Direct
+
+Any Sensitivity Roll Result of 51 Or Above that Targets their Cock or Tentacle with a Lewd or Violate Roll. If they Fail to Ejaculate, their Ejaculation Chance is Increased on the next attempt for both Forced Direct and Willing. No Mana Loss if Character does not Ejaculate or has a Willing Ejaculation.
+
+| Chance of Ejaculation | Mana | Ejaculation Chance Increase
+
+51 - 60 Result | Top 20 % Of Opponent Roll | -100 | +20%
+
+61 - 70 Result | Top 40 % Of Opponent Roll | -150 | +40%
+
+71 - 80 Result | Top 60 % Of Opponent Roll | -200 | +60%
+
+81 - 90 Result | Top 80 % Of Opponent Roll | -250 | +80%
+
+91 - 100 Result | 100 % | -300 | N/A
+
+Only Use If Character Has a Forced Direct Ejaculation
+
+| Description | Penalty Effects
+
+51 - 60 Result | Ejaclation | -15 Penalty To All Attack, Evasion, Resistance, Escape & Struggle Rolls Next Turn
+
+61 - 70 Result | Exhausting Ejaclation | -30 Penalty To All Attack, Evasion, Resistance, Escape & Struggle Rolls Next Turn
+
+71 - 80 Result | Multiple Ejaclations | Roll Three Sensitivity Dice with a -10 Modifier
+
+81 - 90 Result | Ahegao | Prevents a Character from making Resistance Rolls. Lasts 1 Turn.
+
+91 - 100 Result | Mindbreak | Lose All Will To Fight. Must Make A Resistance Roll Of 50 Or Higher At The Start Of Every Turn To Regain Senses. Must Be Rolled First. Threshold Is Lowered By 10 After Each Failed Roll. A Successful Roll Will Allow Character To Immediately Act Again. Cannot Be Applied Again Until 2 Turns Have Passed.
+
+Willing
+
+Rolling high on the Sensitivity Chart is not the only way to Ejaculate. Characters who make Successful Lewd or Violate Rolls involving a Cock or Tentacle will have a Chance to Ejaculate. The Chance for Ejaculation changes depending on their Dice Size and the Number of Consecutive Lewd or Violate Rolls made with a Specific Cock or Tentacle.
+
+| 10 Dice | 25 Dice | 50 Dice | 75 Dice | 100 Dice
+
+1~2 Rolls | Top 20 % | 9 - 10 Roll | 21 - 25 Roll | 41 - 50 Roll | 61 - 75 Roll | 81 - 100 Roll
+
+3~4 Rolls | Top 40 % | 7 - 10 Roll | 16 - 25 Roll | 31 - 50 Roll | 46 - 75 Roll | 61-100 Roll
+
+5~6 Rolls | Top 60 % | 5 - 10 Roll | 11 - 25 Roll | 21 - 50 Roll | 31 - 75 Roll | 41 - 100 Roll
+
+7~8 Rolls | Top 80 % | 3 - 10 Roll | 6 - 25 Roll | 11 - 50 Roll | 16 - 75 Roll | 21 - 100 Roll
+
+9 Rolls | 100 % | All | All | All | All | All
+
+Ejaculation
+
+Once Ejaculation has been achieved, PP will be Reduced by 800.
+
+The Character can choose to Delay their Ejaculation for 0 AP and prevent it from happening. Once Delay is used, anything that can cause Ejaculation will Automatically Trigger it. They can Delay their Ejaculaction for a Total of 3 Times before they inevitably blow their load. The limit for Delay and chance for a Willing Ejaculation can be Reset if they manage to avoid anything that can Trigger Ejaculation for 2 Turns.
+
+The Opponent will receive a Penalty depending on if the Ejaculation was Willing and where the Semen is deposited. An Evasion Roll can be used to avoid becoming dirtied with Semen if Ejeculation is done Outside.
+
+Willing Ejaculation
+
+| Mana Loss
+
+Outside | -25
+
+Oral | -50
+
+Ass | -100
+
+Pussy | -200
+
+Whether the Ejactulation was Forced or Willing, Characters cannot Ejaculate back to back and will experience a Refractory Period. Ejactulation is Disabled for 1 Turn Every time they Ejaculate for that individual Cock or Tentacle.
+
+~~~~
+Surrender (Natural 100)
+
+Regardless of Genital, All Characters Rolling a Natural 100 will suffer these Effects.
+
+| Description | Mana Loss | Penalty Effects
+
+Natural 100 Roll | Surrender | -9999 | Become An Obedient Slave. Must Make A Resistance Roll Of 90 Or Higher To Regain Their Senses.
+
+~~~~
+Action Negation
+
+Both Neutral and Offensive Actions can be Disabled for 1 Turn depending on the Sensitivity Roll Result and Number of Sensitivity Rolls made within a Single Turn.
+
+| Sensitivity Roll Result | Number of Sensitivity Rolls
+
+Neutral | 26 Or Higher | 2
+
+Offensive | 51 Or Higher | 4
+
+~~~~
+Sensitivity Roll Exceptions
+
+Not all sexual interactions will require the need for a Sensitivity Roll to Gain PP. Instead of Rolling to Determine Amount of PP Gained, the Dice Size of the Sensitivity Roll itself will be used to Determine the PP Gain from the Body Part Pleasure Table.
+
+Masturbation
+
+Characters can choose what Body Part to Target and simulate themselves for 1 AP. They would only make a Sensitivity Roll if they were forced to Masturbate.
+
+Masturbation cannot be done if the Body Part they wish to Target is Covered with an Armor Piece.
+
+Orgasms and Ejaculation can also be achieved by Masturbation. The Character must make a Lewd Roll, but are not required to make a Sensitivity Roll unless the Masturbation was forced.
+
+Consensual
+
+Allies can make Lewd and Violate Actions towards each other without the need to Roll if all parties involved are willing.
+
+Forced Service
+
+Opponents who force a Character to perform Lewd and Violate Actions towards them.
+
+Mutual Pleasure
+
+Making Lewd or Violate Actions will Gain them PP if it is done with a Sensitive Body Part.
+
+Lactation
+
+Only a Select Number of Circumstances will make them start Lactating. These are the following:
+
+- Impregnation
+- Lactation Curse
+- White Fountain
+- Cybernetics: Breast Mod
+- Dribble
+- D.R.A.I.N
+
+While under the Effects of Lactation, the Character will be forced to spray out their Milk and Mana whenever they make a Breasts or Nipples Sensitivity Roll. This can also be achieved by stimulating their Breasts or Nipples during Masturbation. Opponents can make Oral Lewd Rolls to directly drink their Milk.
+
+Milk is measured as Milk Jugs (MJ) and Mana Lost is Determined by the following Formula:
+
+Total Max MM ÷ 25 = MJ & Mana Lost (Rounded Down) x Number of Lactating Causing Effects
+
+For Characters who have 0 Mana, they will instead use a Different Formula:
+
+Total Max HP ÷ 5 = MJ x Number of Lactating Causing Effects
+
+Milk has applications with the following:
+
+- Apothecary
+- S.P.L.U.R
+- Lactokinesis Spells
+
+These require Milk to be Gathered. This can be done with the following:
+
+- Thermos
+- S.P.L.U.R
+- Dribble
+
+Impregnation
+
+Every time a Womb is filled with Semen, there is a chance her belly will become swollen with children. In order to avoid Impregnation, she will need to make a Resistance Roll. Success is Determined by this Formula:
+
+Resistance Roll > or = Opponent Lewd or Violate Dice + (10 x Number of Consecutive Creampies During Battle)
+
+As a desperate measure, a Mana Barrier can be used to protect her womb from insemination. However, if an Opponent has reached Stage 6: Special - Cervix Penetration, a Mana Barrier cannot be used to prevent their seed from flooding her Womb.
+
+Depending on preference, Pregnancy can play out in two different ways; Slow or Fast.
+
+- Slow Pregnancy | Lasts 100 Turns.
+- Fast Pregnancy | Lasts 10 Turns.
+
+Regardless of which type of Pregnancy is chosen, both will begin Five Turns after the Character has become Impregnated. The process is split into Five Stages. Each Stage is reached automatically upon reaching the required amount of Turns.
+
+Stage 1 (Slow: Turns 1-20 | Fast: Turns 1-2)
+
+| Effects
+
+Tiredness | -4 to Attack, Grapple, Evasion, Escape, Struggle, and Resistance Rolls.
+
+Hormone Flood | +2 All Sensitivity Rolls.
+
+Mana Redirected to Womb | 20% of MR Temporarily Lost (Rounded Down).
+
+Baby on Board | +2 Weight to Character.
+
+Stage 2 (Slow: Turns 21-40 | Fast: Turns 2-4)
+
+| Effects
+
+Tiredness | -8 to Attack, Grapple, Evasion, Escape, Struggle, and Resistance Rolls.
+
+Hormone Flood | +4 All Sensitivity Rolls.
+
+Mana Redirected to Womb | 40% of MR Temporarily Lost (Rounded Down).
+
+Baby on Board | +4 Weight to Character.
+
+Increased Flow | -2 Pussy Struggle Roll.
+
+Stage 3 (Slow: Turns 41-60 | Fast: Turns 4-6)
+
+| Effects
+
+Tiredness | -12 to Attack, Grapple, Evasion, Escape, Struggle, and Resistance Rolls.
+
+Hormone Flood | +6 All Sensitivity Rolls.
+
+Mana Redirected to Womb | 60% of MR Temporarily Lost (Rounded Down).
+
+Baby on Board | +6 Weight to Character.
+
+Increased Flow | -4 Pussy Struggle Roll.
+
+Swelling Breasts | Breast Sensitivity Roll PP Gain is Doubled.
+
+Stage 4 (Slow: Turns 61-80 | Fast: Turns 6-8)
+
+| Effects
+
+Tiredness | -16 to Attack, Grapple, Evasion, Escape, Struggle, and Resistance Rolls.
+
+Hormone Flood | +8 All Sensitivity Rolls.
+
+Mana Redirected to Womb | 80% of MR Temporarily Lost (Rounded Down).
+
+Baby on Board | +8 Weight to Character.
+
+Increased Flow | -6 Pussy Struggle Roll.
+
+Swelling Breasts | Breast Sensitivity Roll PP Gain is Tripled.
+
+Leaky Teats | Breast Lactate.
+
+Baby Bump | Her enlarged belly makes performing Actions difficult. The Character must make a Successful Dice Roll at the start of Every Turn or else suffer -1 Action for that Turn. This chance is determined by a 2 Sided Dice. Must Roll a 1 to Succeed.
+
+Stage 5 (Slow: Turns 81-100+ | Fast: Turns 8-10+)
+
+| Effects
+
+Tiredness | -20 to Attack, Grapple, Evasion, Escape, Struggle, and Resistance Rolls.
+
+Hormone Flood | +10 All Sensitivity Rolls.
+
+Mana Redirected to Womb | 100% of MR Temporarily Lost.
+
+Baby on Board | +10 Weight to Character.
+
+Increased Flow | -8 Pussy Struggle Roll.
+
+Swelling Breasts | Breast Sensitivity Roll PP Gain is Quadrupled.
+
+Leaky Teats | Breast Lactate. MJ and Mana Loss are Doubled.
+
+Baby Bump | Her enlarged belly makes performing Actions difficult. The Character must make a Successful Dice Roll at the start of Every Turn or else suffer -2 Action for that Turn. This chance is determined by a 2 Sided Dice. Must Roll a 1 to Succeed.
+
+Pregnancy Glow | Her debilitating state is now obvious to Opponents, encouraging them. +1 AP to All Opponents who Target her.
+
+Squeezing Contractions | Threshold for Ejaculation for Cocks or Tentacles Penetrating her Pussy is lowered by 20%
+
+Birthing
+
+Once 100 (Slow) or 10 (Fast) Turns have passed, she will give Birth. If the Turn Limit has been reached during Battle, Birthing can be delayed until the Battle has concluded and they take a Long or Short Rest. Giving Birth during a Short Rest will prevent the Character from Recovering or using Any Survival Traits. The conditions for Birthing during a Short Rest depends on the Type of Short Rest.
+
+One-Off Threat
+
+Automatically Give Birth.
+
+Hostile Surroundings & Enemy Territory
+
+Give Birth if a 1 or 2 is Rolled.
+
+Upon giving Birth, most of her Pregnancy Effects will disappear with a few lingering exceptions.
+
+| Effects
+
+Tiredness | -24 to Attack, Grapple, Evasion, Escape, Struggle, and Resistance Rolls.
+
+Increased Flow | -10 Pussy Struggle Roll.
+
+Swelling Breasts | Breast Sensitivity Roll PP Gain is Quintuple.
+
+Leaky Teats | Breast Lactate. MJ and Mana Loss are Tripled.
+
+These Effects will last for Five Turns before disappearing. If Birthing is done outside Battle, these will take effect at the beginning of her Next Battle.
+
+Bound Limbs
+
+Characters might attempt a Grapple Roll in order to limit the Actions of an Opponent. The Maximum Number of Grapple Rolls any Character can make on their Turn is limited by both their AP and Available Body Parts capable of making Grapple Rolls.
+
+Ex:
+
+- A Character with 2 Available Appendages and 1 AP can only perform 1 Grapple.
+- A Character with 1 Available Appendage and 2 AP can only perform 1 Grapple.
+
+Freeing A Bound Limb
+
+Options Before Being Bound
+
+Grapple can be prevented with defensive options such as Evasion Roll, Shield, Mana Barrier, or Certain Traits, but Failure can end with One or Multiple Limbs Bound.
+
+If the Character has been Successfully Grappled and the Body Part being Targeted is Covered, a Character can choose to rip apart their Clothing and Sacrifice the CD of that Body Part to prevent themselves from being Bound. How much CD they lose is Determined by the BPD of the Opponent who tried to Bind them.
+
+This cannot be done with Protective Gear or Armor Pieces.
+
+Options After Being Bound
+
+Freeing a Bound Limb requires either a Successful Escape Roll or reduce the HP of the Appendage Binding them to 0.
+
+In order for an Escape Roll to be Successful, it must be Equal or Greater than the Bound Roll Strength of the Character Grappling them. The Bound Roll Strength is Determined by 50 plus the difference between the BPD of the Grappling Character and Bound Opponent.
+
+50 + (Grappling Character BPD - Bound Opponent BPD) = Bound Roll Strength
+
+Each Escape Roll is tied to a Specific Limb. Making a Successful Escape Roll against the Bound Roll Strength will allow them to free the Specific Limb they are rolling for. An Escape Roll can be made for Each Bound Limb Once per Turn.
+
+Any Offensive Rolls made by an Opponent while they are Bound cannot be evaded by the Character if they had Grappled them using their Arms unless they choose to Release them. For Tentacles and Hair Tendrils, Evasion is Disabled only for the Tentacle or Hair Tendril currently performing the Grappling.
+
+If Two Arms, Legs, or Tentacles have been Successfully Bound by the Same Character, they can choose to Bind them together with a Single Appendage on their Next Turn. This will allow them to use the unoccupied Appendage for Other Actions. This does not alter the number of Escape Rolls the Opponent is allowed to perform. They can make Two Escape Rolls against their One Grapple Roll and only One Successful Roll is required to free Both Arms, Legs, or Tentacles.
+
+Bound Limb Consequences
+
+Actions a Character can take will be limited depending on how many of their Limbs are Bound and what was Bound. Additionally, Evasion while Bound uses Different Dice based on what Limb is Bound, how many are Bound, and their Current Dice Size. Use the Chart below to Determine which Evasion Dice Size the Character will use in a given scenario.
+
+Humanoid Body Parts
+
+Evasion Dice Size Change
+
+| % Change | 100 Dice | 75 Dice | 50 Dice | 25 Dice | 10 Dice
+
+One Arm | 20% | 80 | 60 | 40 | 20 | 8
+
+One Leg | 60% | 40 | 30 | 20 | 10 | 4
+
+Both Arms | 40% | 60 | 45 | 30 | 15 | 6
+
+Both Legs | 100% | Disabled
+
+One Arm & Leg | 80% | 20 | 15 | 10 | 5 | 2
+
+One Arm & Both Legs | 100% | Disabled
+
+Both Arms & One Leg | 80% | 20 | 15 | 10 | 5 | 2
+
+All Arms & Legs | 100% | Disabled
+
+Head | 100% | Disabled
+
+Hair | 100% | Disabled
+
+Hair: Tangled | 0% | Only the Bound Hair Tendril is Disabled.
+
+AP
+
+| Bound Consequence
+
+One Arm | Halved (Rounded Down).
+
+One Leg | Battle Dancer Disabled.
+
+Both Arms | Halved (Rounded Down). All Actions Using Arms Disabled.
+
+Both Legs | Battle Dancer Disabled.
+
+One Arm & Leg | Halved (Rounded Down). Battle Dancer Disabled.
+
+One Arm & Both Legs
+
+Both Arms & One Leg | Halved (Rounded Down). All Actions Using Arms and Battle Dancer Disabled.
+
+Both Arms & Legs
+
+Head | Horny, Ponytail, & Twintail Disabled.
+
+Hair | Ponytail & Twintail Disabled.
+
+Hair: Tangled | -1 For Each Hair Tendril.
+
+Non-Human Body Parts
+
+Multi-Armed
+
+AP
+
+-10 for Each Arm Bound.
+
+Evasion
+
+If Any Leg is Bound and the Character does not have Multi-Legged, Dice Size will be reduced in accordance with the Single Leg and All Legs Chart.
+
+Escape Roll
+
+Yes.
+
+~~~~
+Multi-Legged | Multi-Headed | Horny
+
+AP
+
+Battle Dancer Disabled. | Horny, Ponytail, & Twintail Disabled. | Actions made with Horns are Disabled.
+
+Evasion
+
+Disabled if Any Leg is Bound. | Disabled if Any Head is Bound. | Halved (Rounded Down).
+
+Escape Roll
+
+Yes.
+
+~~~~
+Prehensile Tail | Multi-Tailed | Beast Tongue: Extremely Long
+
+AP
+
+Actions made with Tail are Disabled. | Actions made with All Tails are Disabled if Any Tail is Bound. | Actions made with Tongue are Disabled.
+
+Evasion
+
+Disabled. | Disabled if Any Tail is Bound. | Disabled.
+
+Escape Roll
+
+No. | No. | Yes.
+
+~~~~
+Wondrous Wings | Serpentine Creature | Tentacle & Multi-Tentacle
+
+AP
+
+Actions made with Wings are Disabled. | Actions Made with Snake Body is Disabled. | -1 for Each Tentacle. Actions made with Bound Tentacle are Disabled.
+
+Evasion
+
+Disabled only if Bound by a Character. | Disabled. | Disabled only for Bound Tentacle.
+
+Escape Roll
+
+No. | Yes. | Yes.
+
+Special Note For Airborne Characters
+
+In the event an Airborne Character has Any of their Body Parts Successfully Grappled by a Character who managed to become Airborne but is incapable of remaining Airborne themselves, both parties will have their Evasion Disable. The Grappling Character will remain Airborne as long as they can keep their grip on the Airborne Character.
+
+Stages of Penetration & Struggling
+
+Characters can attempt to use a Violate Roll on one of their Opponent's inviting holes (Oral / Ass / Pussy) or Cock whenever the opportunity presents itself. Violate Rolls can be initiated with Arms, Cocks, Pussies, and Tentacles. Arms are limited to Stage 3 Penetration.
+
+A Violate Roll can be dodged with an Evasion Roll, Barrier Roll, or with Certain Traits before Penetration occurs. Once Penetration is at the First Stage, Evasion for the Opponent is Disabled, but a Mana Barrier can still be used to prevent Penetration from Advancing a Stage.
+
+Evasion is Disabled for the Character who initiated Violate if Penetration is done with a Cock. For Tentacles, Evasion is Disabled only for the Tentacle currently performing the Penetration.
+
+Interrupting Penetration
+
+Penetration can be interrupted and ended at Any Stage with a Successful Combat Spell of at least Moderate Strength or a Physical Attack that inflicts Direct Damage Equal to Half (Rounded Down) or Greater than the Base Physical Damage of the Opponent Penetrating them.
+
+Delaying Penetration
+
+If Attacking isn’t an option, they can instead make a Struggle Roll. A Successful Roll will prevent Penetration from Advancing. A Failure will make it advance One Stage. If no Struggle Roll is made, the Penetration advances Two Stages. Once Penetration has reached Stage 5, the Opponent can no longer make Struggle Rolls. The Character can continue to Violate them unchallenged unless they make a Successful Attack. Keep in mind, regardless of whether the Opponent makes a Successful Struggle or Barrier Roll, they will still need to make a Sensitivity Roll. Only a Successful Attack can prevent them from having to make a Sensitivity Roll.
+
+All Stages of Penetration
+
+General Stages of Penetration
+
+All Penetration Bonus Multipliers are Calculated Last.
+
+| Penetration Bonus
+
+Stage 1 | N/A
+
+Stage 2 | Double Pleasure, Mana Loss & Sensitivity Roll Damage
+
+Stage 3 | Double Pleasure, Mana Loss & Sensitivity Roll Damage
+
+Stage 4 | Triple Pleasure, Mana Loss & Sensitivity Roll Damage
+
+Stage 5 | Triple Pleasure, Mana Loss & Sensitivity Roll Damage
+
+Stage 6: Special (Optional) | Quadruple Pleasure, Mana Loss & Sensitivity Roll Damage
+
+Stage 6: Special is optional. This Stage can only be reached if the Opponent desires it and the Character makes a Violate Roll within the Top Twenty Percent of their Current Dice.
+
+Oral
+
+| Description
+
+Stage 1 | Cock Pressing Against Lips
+
+Stage 2 | Tongue Tasting Glans
+
+Stage 3 | Nearly Choking
+
+Stage 4 | Battering The Throat Barrier
+
+Stage 5 | Deepthroat / Oral Virginity Lost
+
+Stage 6: Special | Tentacle & Tail Only | All The Way Through
+
+Ass
+
+| Description
+
+Stage 1 | Unwilling Rosebud
+
+Stage 2 | Tight Squeeze
+
+Stage 3 | Struggling To Hold
+
+Stage 4 | Sphincter Surrendering
+
+Stage 5 | Fully Stuffed / Ass Virginity Lost
+
+Stage 6: Special | Tentacle & Tail Only | All The Way Through
+
+Pussy
+
+| Description
+
+Stage 1 | Labia Shut Tight
+
+Stage 2 | Cunt Spreading Apart
+
+Stage 3 | Stretching Wider
+
+Stage 4 | Hymen Tearing (Virgin) / Digging Deeper (Non-Virgin)
+
+Stage 5 | Uterus Pounded / Pussy Virginity Lost
+
+Stage 6: Special | Cervix Penetration Only Tentacles, Tails, & Certain Cock Characteristics (Packing Heat / Stallion / Behemoth) can reach this Stage. Impregnation Unavoidable.
+
+Cock
+
+| Description
+
+Stage 1 | Head Teased
+
+Stage 2 | Just The Tip
+
+Stage 3 | Halfway In
+
+Stage 4 | Nearly Devoured
+
+Stage 5 | Fully Enveloped / Cock Virginity Lost
+
+Stage 6: Special | Pussy Only | Cervix Penetration Only Certain Cock Characteristics (Packing Heat / Stallion / Behemoth) can reach this Stage. Impregnation Unavoidable.
+
+Tentacle / Tail
+
+| Description
+
+Stage 1 | Head Teased
+
+Stage 2 | Slipping In
+
+Stage 3 | Pushing Forward
+
+Stage 4 | Burrowing Deeper
+
+Stage 5 | Buried Deep
+
+Stage 6: Special | Pussy Only | Cervix Penetration
+
+Stage 6: Special | Ass & Oral Only | All The Way Through
+
+Making a Violate Roll for a Hole that is already Occupied is possible. Each Cock or Tentacle after the first will cause All Cocks / Tentacles to suffer a Violate Roll Penalty. This is the Formula:
+
+Number of Cocks / Tentacles x 20 = Violate Roll Penalty
+
+Defense While Bound Or Penetrated
+
+Although Attacking is the most effective way for a Character to free themselves from an Opponent who has Successfully Bound or Penetrated them, the option might not always be available or viable. Thankfully, there are Four Options that can be chosen from even while completely Bound and Fully Penetrated. Each Option is done in place of a regular Reactionary Roll.
+
+Only One Option can be chosen per Turn.
+
+Conserve
+
+The Character forgoes making any Attack, Escape, or Struggle Rolls on their Turn, saving their strength for later. +5 Bonus is earned for each Bound Limb and Penetrated Hole (Oral / Ass / Pussy). All Bonuses earned can be freely distributed to either Attack, Escape, or Struggle in Future Turns. All Bonuses earned can only be used Once.
+
+Wiggle
+
+Lewd Rolls can be challenged with Struggle instead of Evasion. A Successful Roll will not prevent the Lewd Roll from landing. It will, however, earn them a +10 Bonus that can be freely distributed to either Attack, Escape, or Struggle in Future Turns.
+
+Beware; A Failed Roll will instead have their defiance be rewarded with a +10 to their Sensitivity Roll.
+
+Rampage
+
+Giving it their all, the Character wildly twists and bucks in a desperate attempt to free themselves. All Escape / Struggle Rolls are Doubled on their Current Turn. Choosing this Option will quickly exhaust their strength, Halving (Rounded Down) All Escape / Struggle Rolls Next Turn and Disabling Rampage for 3 Turns.
+
+Challenge
+
+Instead of trying to Escape or Struggle, the Character can Counter a Violate Roll with one of their own. A Successful Roll will not only force their Opponent to make a Sensitivity Roll, but also prevent themselves from having to Roll. A Failed Roll will, however, force them to make Two Sensitivity Rolls instead.
+
+Regardless if they Succeed or Fail, both parties will immediately be placed at Stage 5 Penetration.
+
+Defense While Grabbing & Penetrating An Opponent
+
+Characters have Four Options when faced against Actions Targeting them while Binding Limbs or during Penetration. Each Option is done in place of a regular Reactionary Roll.
+
+Release
+
+The Character voluntarily ends their Grapple or Penetration, regaining their ability to make Evasion Rolls in exchange for resetting their progress. They will receive a Bonus to Evasion depending on how many Limbs they Bound and which Penetration Stage they had reached before Releasing the Opponent.
+
+| Evasion Bonus
+
+1 Limb | +5
+
+2 Limbs | +10
+
+3 Limbs | +15
+
+4 Limbs | +20
+
++5 Limbs | +25
+
+| Evasion Bonus
+
+Stage 1 | +25
+
+Stage 2 | +20
+
+Stage 3 | +15
+
+Stage 4 | +10
+
+Stage 5 | +5
+
+Interrupt
+
+If the Action is from the Opponent they are currently Binding or Penetrating, the Character can disrupt them by Interrupting the Action with an Offensive Roll in place of a Challenging Reactionary Roll. The AP Cost for the Offensive Roll will still apply. A Successful Roll will stop their Action.
+
+A Successful Grapple Roll will Bind the Limb the Opponent used for their Action. A Successful Lewd or Violate Roll will force them to make an Additional Sensitivity Roll.
+
+If the Character Fails the Roll, they can still Endure or Defend against the Action.
+
+Endure
+
+The following can allow the Character to Endure Attacks, preventing Penetration from ending unless hit with either Two Moderate Spells, a Single Major Or Greater Combat Spell, or a Physical Attack that inflicts Direct Damage Equal or Greater than the Base Physical Damage of the Character.
+
+- Indomitable
+- Amorphous Blob (Semi-Solid Only)
+- Draconic Spirit
+- Undead
+- Super Mode Transformation (Super Mode Only)
+- Lead Weight
+- Armor Piece
+- Metallic Frame
+- Hardened Body
+- Regeneration
+- Determined
+- Brace Yourself
+- Block
+
+Defend
+
+Certain Traits can allow the Character to Defend against Attacks, preventing Penetration from ending.
+
+- Mana Barrier
+- Mana Cocoon
+- Shift Phase
+- Magic Devour
+- Wall
+- Reverse
+- Stop
+- Portal Creation
+
+Status Effects
+
+Certain Traits and Characteristics are capable of inflicting debilitating ailments. There are Three Types of Status Effects; Elemental, Physical, and Special. Using Status Effects is Optional.
+
+Elemental and Physical Status Effects are Triggered when a Character Rolls in the Top Twenty Percent of their Current Dice Size.
+
+- Pure Elemental
+- Corrupted Elemental
+- Physical
+- Special
+
+~~~~
+Elemental Status Effects
+
+Triggered only by Elemental Imbued Rolls. There are Two Sets of Elemental Status Effects. Which Set is used is Determined by whether the Pure or Corrupted Elemental is being used. Elemental Status Effects can be prevented before they can take Effect or be prematurely ended with a Successful Resistance Roll against the Original Offensive Roll Once Every Turn.
+
+Physical Status Effects cannot be Activated for Attacks that have been Imbued.
+
+Pure
+
+Mana Burn
+
+A fiery blast to Any Body Part from Incendium will leave their very Soul set ablaze. Mana Recovery Bonuses are Flipped into a Mana Loss.
+
+Lasts 3 Turns.
+
+Paralyzed
+
+An arc of lightning to the Head from Fulgur can leave an Opponent a twitching mess on the ground. This prevents their numbed body from making Any Evasion Rolls, Escape Rolls, Struggle Rolls, Offensive Rolls, or Changing Positions Without Magic.
+
+Lasts 1 Turn.
+
+Frigid
+
+A freezing touch to Any Body Part from Glacialis can coat them in a thick layer of frost. The Character can Halve (Rounded Down) One Offensive Roll of Choice. Only One Offensive Roll can be chosen per Affected Body Part.
+
+Lasts 3 Turns.
+
+Brittle
+
+A decaying blow to Any Body Part from Terra can temporarily increase the frailty of the Body. All Attacks against the Brittle Body Part will inflict the appropriate Physical Status Effect.
+
+Lasts 1 Turn.
+
+Lightheaded
+
+A suffocating wind to the Head from Ventus that takes their breath away. Dice Size for Offensive, Evasion, Escape, Struggle, and Resistance is dropped down One Dice Tier. Dice is Disabled if Opponent has a 10 Sided Dice.
+
+Lasts 2 Turns.
+
+Wet
+
+A drenched wave to the Main Body from Nympha that makes the Opponent soaked. Allows Paralyzed to be Triggered with a Successful Attack against a Wet Main Body and Frigid to choose Two Offensive Rolls at Once.
+
+Lasts 3 Turns.
+
+Dazzled
+
+A blinding ray to the Head from Sacratus that bewilders those who are struck. This will force the Opponent to Roll Two 5 Sided Dice to Determine which Offensive and Reactionary Rolls they will use. If an Offensive Roll cannot be used in the current situation, the Opponent will waste their AP. Likewise, if a Reactionary Roll is not possible, they will Automatically Fail against the opposing Offensive Roll.
+
+Offensive Rolls
+
+1. Attack
+2. Lewd
+3. Curse
+4. Grapple
+5. Violate
+
+Reactionary Rolls
+
+1. Evasion
+2. Barrier
+3. Escape
+4. Struggle
+5. Resistance
+
+Lasts 2 Turns.
+
+~~~~
+Corrupted
+
+Flushed
+
+A surprisingly comforting flame to the Main Body from Incendium that heats an Opponent up in all the right ways. All Pleasure is Doubled.
+
+Lasts 1 Turn.
+
+Ahegao
+
+An electric shock to the Head from Fulgur that makes their mind go blank. Prevents a Character from making Resistance Rolls.
+
+Lasts 1 Turn.
+
+Chilled
+
+A soothing coolness to Any Body Part from Glacialis that relaxes the body and mind. The Character can Halve (Rounded Down) One Reactionary Roll of Choice. Only One Reactionary Roll can be chosen per Affected Body Part.
+
+Lasts 3 Turns.
+
+Petrified
+
+An unfeeling smoothness to Any Body Part from Terra that transforms the body into an unmoving stone. Petrified Body Parts will behave as if they were Bound and are Immune to All Offensive Rolls. Being stone, Petrified Body Parts are incapable of performing Reactionary Rolls.
+
+Which Body Part is Petrified can be chosen by the Character. The Head cannot be Petrified until All Other Body Parts are. Petrifying the Head of an Opponent will instantly Defeat them.
+
+Automatically Removed at the End of Battle.
+
+Airhead
+
+A dizzying breeze to the Head from Ventus that leaves Opponents silly and dumb. All Traits are Disabled.
+
+Lasts 2 Turns.
+
+Thirsty
+
+A bizarre liquid forced into their Mouth from Nympha can leave Opponents wanting more. Opponents will be forced to accept any abuse to their body, Disabling All Struggle Rolls.
+
+Lasts 2 Turns.
+
+Mindbreak
+
+A corrupting influence to the Head from Malignus that overwhelms an Opponent with pure bliss. All will to fight back is lost. Must make a Resistance Roll Of 80 Or Higher at the Start Of Their Every Turn to regain their senses. Must be Rolled First. Every Failed Resistance Roll against Mindbreak will Lower the threshold by 10.
+
+Automatically Removed at the End of Battle.
+
+~~~~
+Physical Status Effects
+
+Triggered by Attacks with Silk Hiding Steel, Weapons, Surgical Precision, True Shapeshifter, Harm (Holy Version), or Other Specific Characteristics. These Other Characteristics will be listed alongside the Physical Status Effect.
+
+All Physical Status Effects can be prevented with a Successful Struggle Roll against the Attack Roll that Triggered it. If the Character Fails the Struggle Roll, it can be Removed during Battle with the following:
+
+- True Shapeshifter
+- Apothecary
+- Magic Devour
+- Heal
+- Revive
+- Auto-Revive
+- Slow Heal
+- Soothing Aura
+- Lewd Healing
+- Refresh
+- Life Drain
+- Regeneration
+- Shake It Off
+- Milk Drink
+
+Bleed
+
+Characters can inflict a lasting wound on Opponents that can slowly weaken them over the course of the Battle. At the end of their First Turn, the Opponent will lose -2 HP on the Body Part Bleed was inflicted on. Bleed will progressively worsen over time, Doubling in Damage each Turn. Inflicting Bleed on the Same Body Part will add an Additional -2 HP.
+
+Automatically Removed at the End of Battle.
+
+Given by the following Characteristics:
+
+- Horny: Straight
+- Sharp Fangs
+- Dangerous Claws
+
+Concussed
+
+A wicked blow to the Head can leave an Opponent dazed, rattling their brain and reducing their Max AP by Half (Rounded Down).
+
+Automatically Removed at the End of Battle.
+
+Given by the following Characteristics:
+
+- Horny: Curved
+- Augmented Reality Visor
+
+Broken
+
+Cripple Opponents by shattering the bones in their Arms and Legs. A Broken Arm will prevent them from performing at their fullest. All Attacks made by their Broken Arm will have its Damage Halved (Rounded Down). A Broken Leg will force them to spend +1 AP to make an Evasion Roll.
+
+Permanent unless Removed with Traits or True Shapeshifter.
+
+Given by the following Characteristics:
+
+- Horny: Curved
+- Augmented Reality Visor
+
+Severed
+
+With a single stroke, a Character can cleanly bisect Tentacles, Tails, and Tongues. This will Reduce their HP to Zero regardless of how much HP they have.
+
+Alternatively, it can be used to Disable without removing the Body Part, resulting in the same Effect as if it was sliced off.
+
+Permanent unless Removed with Traits or True Shapeshifter.
+
+Given by the following Characteristics:
+
+- Dangerous Claws
+- Cybernetics
+
+Knock Down
+
+Opponents can be toppled over and forced onto the ground with the right amount of force against their Main Body. This prevents an Opponent from making Evasion Rolls, Offensive Rolls, and Physically Changing Positions.
+
+Lasts 1 Turn.
+
+Given by the following Characteristics:
+
+- Multi-Legged
+- Draconic Spirit
+
+~~~~
+Special Status Effects
+
+Special Status Effects are Triggered when the Opponent Fails their Reactionary Roll against Any Trait associated with them and is within the Bottom Twenty Percent of their Dice. They can be prematurely ended with a Successful Resistance or Struggle Roll above 50 Once Every Turn.
+
+If Multiple Traits Active with the Same Special Status Effect, the Opponent must Roll for each Activation. All Special Status Effects last a Max of Lasts 3 Turns.
+
+Heartache
+
+Disrupts the process of converting Mana into a usable form. Prevents the Opponent from Using Mana.
+
+- Level Drain
+- Honeyed Words
+
+Stunted
+
+Disrupts the flow of Mana. Prevents the Opponent from Recovering Mana.
+
+- Level Drain
+- Fatigue
+- Breath Play
+
+Vulnerable
+
+Makes the Body more susceptible to perversion. Prevents the Opponent from defending against Lewd or Violate Rolls. Does not affect Chastity Barrier.
+
+- Level Drain
+- Heartthrob
+- Pheromone Attraction
+
+Weakness
+
+Saps strength. Prevents the Opponent from using Physical Traits and reducing their Base Physical Damage to Zero.
+
+- Level Drain
+- Aphrodisiac Breath
+- Aphrodisiac Fluid
+
+D.R.A.I.N is also capable of inflicting Special Status Effects.
+
+Relative Character Position
+
+The Position of Characters is an important factor in battle. There are Three Distinct Positions Characters can take: Near, Far, & Distant. The Position of Any Character and Any Groups that are formed will be tracked on its own dedicated space.
+
+Near
+
+No Spell or Physical Offensive Penalty.
+
+Far
+
+No Spell Offensive Penalty | Physical Disabled.
+
+Distant
+
+-10 Spell Offensive Penalty | Physical Disabled.
+
+Below is the general format for how Position is displayed:
+
+- Character / Group
+
+- Members (Group Only)
+
+- Character A
+- Character B
+
+- Distant
+
+- Character / Group
+
+- Far
+
+- Character / Group
+
+All Characters, regardless of their Role, are considered part of a Group if they are Near each other. Characters who are Far or Distant cannot be part of a Group.
+
+Ex:
+
+1. There are One Heroine and Two Enemies. Heroine A is Alone and Far from Enemy A. Enemy A and B are Near each other.
+
+- Group 1
+
+- Members
+
+- Enemy A
+- Enemy B
+
+- Far
+
+- Heroine A
+
+- Heroine A
+
+- Far
+
+- Group 1
+
+2. There are Two Heroines, One Enemy, and One Villain. Heroine A is Near Heroine B and Far from Enemy A. Enemy A and Villain A are Near each other. Heroine A and B are Near each other.
+
+- Group 1
+
+- Members
+
+- Enemy A
+- Villain A
+
+- Far
+
+- Group 2
+
+- Group 2
+
+- Members
+
+- Heroine A
+- Heroine B
+
+- Far
+
+- Group 1
+
+~~~~
+Changing Positions during battle is possible. This can be initiated by the Character for 1 AP, allowing them to move closer or farther from a select Group or Character. Characters who have been Bound or Penetrated cannot change their Position. Likewise, Characters who are Binding or Penetrating a Character cannot change their Position.
+
+After the change takes place, the Positions of All Characters involved in the change are updated by the GM. Only the Position of the Character who moved and the Group or Character they are moving away or towards will be updated. The following describes how these changes are made:
+
+Near to Far / Distant to Far | 1 AP
+
+All Near Characters become Far.
+
+Near to Distant | 2 AP Within The Same Turn
+
+- All Near Characters become Distant.
+
+Any Position to Near
+
+- Characters become part of a Group and inherit the Same Positions as the Character or Group they are Near.
+
+Ex:
+
+1. There are One Heroine, One Enemy, and One Villain. Heroine A is Alone and Distant from Villain A. Enemy A is Alone and Far from Heroine A. Villain A is Alone and Far from Enemy A.
+
+- Heroine A
+
+- Far
+
+- Enemy A
+
+- Distant
+
+- Villain A
+
+- Enemy A
+
+- Far
+
+- Heroine A
+- Villain A
+
+- Villain A
+
+- Far
+
+- Enemy A
+
+- Distant
+
+- Heroine A
+
+2. Heroine A wants to be Near Villain A. However, due to Villain A being Distant from Heroine A, she would have to spend 2 AP on this Turn or spread it out to 2 Turns. Heroine A doesn't want to spend 2 AP at once and decides to select Enemy A as a Target to move closer to, switching her Position relative of Villain A from Distant to Far for 1 AP.
+
+- Group 1
+
+- Members
+
+- Enemy A
+- Heroine A
+
+- Far
+
+- Villain A
+
+- Villain A
+
+- Far
+
+- Group 1
+
+3. Alternatively, Heroine A can select Villain A as a Target to move closer to and form a Group with them, spending 2 AP at once.
+
+- Group 1
+
+- Members
+
+- Villain A
+- Heroine A
+
+- Far
+
+- Enemy A
+
+- Enemy A
+
+- Far
+
+- Group 1
+
+Position Changing & Group Dynamics
+
+There are a number of key differences involved for Changing Positions and Group Dynamics depending on who the Character is Near. There are Five Different Group Dynamics; Solo, Harmonized, Threatened, Outnumber, and Surrounded.
+
+Solo
+
+Movement
+
+Characters can freely Change Positions unless hindered by Certain Traits.
+
+Harmonized | Groups Composed of Only Allies
+
+Movement
+
+Characters can freely Change Positions unless hindered by Certain Traits.
+
+If Multiple Characters in a Group Change to the Same Position, each Character is given +2 Bonus Per Ally within their Group to be used on their Next Attack
+
+Group Modifiers
+
+Characters gain +1 for All Offensive Rolls Per Ally.
+
+Threatened | Equal Number of Allies and Opponents Within Group
+
+Movement
+
+Characters cannot freely Change Positions. Any attempt to Change Positions will End Their Turn and be Challenged by their Opponent.
+
+Moving Characters will be forced to make an Escape Roll before they Post. This Roll can be Challenged by Any Near Opponent with Any Offensive Roll of their choosing. A Successful Roll will Change their Position. A Failed Roll will force the Character to remain where they are and be Successfully Targeted by the Offensive Roll.
+
+Group Modifiers
+
+No Bonuses or Penalties for Characters.
+
+Outnumber / Surrounded | Unequal Number of Allies and Opponents Within Group
+
+Movement
+
+Characters can freely Change Positions depending on whether they Outnumber their Opponents or are Surrounded.
+
+If the Characters and their Allies attempting to Change Positions Outnumber their Opponents, they can freely Change Position.
+
+If the Characters and their Allies attempting to Change Positions are Surrounded, any attempt to Change Positions will End Their Turn and be Challenged by their Opponent.
+
+Moving Characters will be forced to make an Escape Roll. This Roll can be Challenged by Multiple Near Opponents with Any Offensive Roll of their choosing. The Number of Challenging Offensive Rolls is Equivalent to the Number Difference between Characters and Opponents up to a Max of Six Rolls. A Successful Roll against all of them will Change their Position. A Failed Roll against any of them will force the Character to remain where they are and be Successfully Targeted by their Rolls.
+
+Group Modifiers
+
+Characters gain +1 for All Offensive Rolls Per Ally when they Outnumber their Opponents and -1 for All Evasion and Barrier Rolls Per Opponent when Surrounded.
+
+Enemy Horde Management
+
+An Enemy Hoard is a collective Group of Identical Enemies that can be treated as a Single Entity. This is ideal for creating battles involving large numbers of Enemies without needing to individually track each Enemy.
+
+Although an Enemy Horde is considered its own Entity, there are a number of noteworthy differences in how they are played and interacted with.
+
+Unit Size
+
+There are Three Main Unit Sizes; Small, Medium, and Large. They can be broken down further into Twelve Sub Unit Sizes. Which Unit Size an Enemy Hoard belongs to is Determined by the Amount of Enemies within it.
+
+Small
+
+| Range
+
+Team | 4
+
+Squad | 5 ~ 12
+
+Section | 13 ~ 25
+
+Platoon | 26 ~ 50
+
+Medium
+
+| Range
+
+Company | 51 ~ 300
+
+Battalion | 301 ~ 3,000
+
+Brigade | 3001 ~ 6,000
+
+Division | 6001 ~ 20000
+
+Large
+
+| Range
+
+Corps | 20,001 ~ 50,000
+
+Field Army | 50,001 ~ 200,000
+
+Army Group | 50,001 ~ 200,000
+
+Army Region | 50,001 ~ 1,000,000
+
+General Stats
+
+The Enemy that makes up the members of an Enemy Hoard will serve as the basis for its Stats. Most Stats will remain identical to the Enemy it is based on. This includes:
+
+- AP
+- MM
+- MR
+- SP
+- PP
+- WC
+
+Bonuses are given to HP and Direct Damage depending on the Unit Size of an Enemy Hoard.
+
+HP
+
+An Enemy Horde will have the Same Body Parts as the Enemy they are based on. The Amount of HP for Each Body Part will have is Determined by the following Formula:
+
+Original Enemy Body Part HP x Number of Members = Enemy Hoard
+
+Direct Damage
+
+Direct Damage will be given a multiplier based on the Size Unit.
+
+| Damage
+
+Team | x1
+
+Squad | x2
+
+Section | x3
+
+Platoon | x4
+
+Company | x5
+
+Battalion | x6
+
+Brigade | x7
+
+Division | x8
+
+Corps | x9
+
+Field Army | x10
+
+Army Group | x11
+
+Army Region | x12
+
+Roll Modifiers
+
+All Roll Modifiers from Characteristics, Passives, and Self-Targeting are applied to the Enemy Horde as a whole.
+
+Ex:
+
+- The Members of the Horde have Silvery as their Main Voice. The Horde is given +8 Curse and -8 MR regardless of how many Members are in the Horde.
+
+Group Dynamics
+
+Group Dynamics only come into effect for the Enemy Hoard itself and Player Characters.
+
+Enemy Hoards will gain Bonus Roll Modifiers to Offensive Rolls for Harmonized and Outnumber based on their Unit Size rather than the exact number of members they have. Likewise, the Penalty Roll Modifiers given to Surrounded Player Characters for Evasion, Mana Barrier, and Shield will be also based on the Unit Size.
+
+Whether Outnumber or Surrounded is used is Determined by the Member Number of the Enemy Hoard compared to the Player Characters. In the unlikely scenario that Player Characters exceed the Number of Members of an Enemy Hoard, they will follow the normal rules for Surrounded based on their Member Number.
+
+Harmonized
+
+| Movement | Group
+
+Team | +2 | +1
+
+Squad | +4 | +2
+
+Section | +6 | +3
+
+Platoon | +8 | +4
+
+Company | +10 | +5
+
+Battalion | +12 | +6
+
+Brigade | +14 | +7
+
+Division | +16 | +8
+
+Corps | +18 | +9
+
+Field Army | +20 | +10
+
+Army Group | +22 | +11
+
+Army Region | +24 | +12
+
+Outnumber
+
+(Only Applies To Enemy Hoard)
+
+| Group
+
+Team | +1
+
+Squad | +2
+
+Section | +3
+
+Platoon | +4
+
+Company | +5
+
+Battalion | +6
+
+Brigade | +7
+
+Division | +8
+
+Corps | +9
+
+Field Army | +10
+
+Army Group | +11
+
+Army Region | +12
+
+Surrounded
+
+(Only Applies To Player Characters)
+
+| Group
+
+Team | -1
+
+Squad | -2
+
+Section | -3
+
+Platoon | -4
+
+Company | -5
+
+Battalion | -6
+
+Brigade | -7
+
+Division | -8
+
+Corps | -9
+
+Field Army | -10
+
+Army Group | -11
+
+Army Region | -12
+
+Player Characters attempting to Change Position while Near an Enemy Hoard will have to make an Escape Roll against Multiple Offensive Rolls of their choice. The Number of Challenging Offensive Rolls is Determined by the Unit Size.
+
+A Successful Roll against all of them will Change their Position. A Failed Roll against any of them will force the Character to remain where they are and be Successfully Targeted by the Roll. Only the Roll the Player Character Failed against will be used.
+
+| Rolls
+
+Small | 2
+
+Medium | 4
+
+Large | 6
+
+Items
+
+Similar to how Enemy Hoard HP is handled, Item ID and HP is multiplied by the Number of Members within an Enemy Hoard. Item Mana will remain as is.
+
+Due to the potential mass number of Items an Enemy Hoard could possess and the difficulties involved in tracking them, Items Equipped to an Enemy Hoard can only be Unequipped by the Enemy Hoard itself. They will still have their Items Equipped even when the conditions for them being Dropped or Taken occur. How many of said Item the Enemy Hoard has will not be tracked, but if an Item is Destroyed by a Player Character, they will be rendered unusable.
+
+Items Dropped by an Enemy Hoard can still be picked up by Characters. Likewise, Characters will still receive an Item if it is Taken from an Enemy Hoard.
+
+Any Items gained by an Enemy Hoard from other Characters will not increase their Weight nor can be Equipped.
+
+Enemy Hoard Targeting Mechanics
+
+Unit Size changes how Single-Target and AOE perform when used by an Enemy Hoard on other Characters. Omni will behave as normal.
+
+Single-Target
+
+Single-Target Actions can affect Multiple Characters within a Group.
+
+| #
+
+Team | 1
+
+Squad | 2
+
+Section | 3
+
+Platoon | 4
+
+Company | 5
+
+Battalion | 6
+
+Brigade | 7
+
+Division | 8
+
+Corps | 9
+
+Field Army | 10
+
+Army Group | 11
+
+Army Region | 12
+
+AOE
+
+AOE Actions can affect Multiple Groups at Once as long as they are Far from them.
+
+| #
+
+Small | 2
+
+Medium | 3
+
+Large | 4
+
+Enemy Category & Offensive Dice Size
+
+The Category of an Enemy Horde is Determined by the Category of the Enemy that makes up its numbers. Its Dice Size for Offensive Rolls, however, differs from what is typically used for its individual members. Below is the Offensive Roll Dice Size and Dice Result Cap for each Enemy Horde Category.
+
+| Offensive Dice Size
+
+Lowly | 100
+
+Monstrous | 125
+
+Devil | 150
+
+Fiend | 175
+
+Lord | 200
+
+Offensive Roll Differences
+
+Unit Size changes how Lewd, Grapple, Violate, and Curse perform when used by an Enemy Hoard.
+
+Lewd
+
+The Number of Different Body Parts that can be Targeted at Once per Character is Increased.
+
+| #
+
+Small | 2
+
+Medium | 4
+
+Large | 8
+
+Grapple & Violate
+
+The Number of Additional Body Parts that can be Bound or Penetrated at Once is Increased. For Characteristics, Traits, or Items that allow Multiple Body Parts to be Bound, this Bonus will not apply.
+
+An Enemy Hoard can continue to make other Actions unhindered while Bounding and Penetrating, but there is a limit to how many Characters can be Bound or Penetrated by them at a time.
+
+| + Body Parts | Character Limit
+
+Team | +2 | 1
+
+Squad | +4 | 2
+
+Section | +6 | 3
+
+Platoon | +8 | 4
+
+Company | +10 | 5
+
+Battalion | +12 | 6
+
+Brigade | +14 | 7
+
+Division | +16 | 8
+
+Corps | +18 | 9
+
+Field Army | +20 | 10
+
+Army Group | +22 | 11
+
+Army Region | +24 | 12
+
+Curse
+
+The Number of Additional Curses that can be Targeted at Once is Increased.
+
+| #
+
+Small | +1
+
+Medium | +2
+
+Large | +3
+
+Reaction Against Damage, Recovery, Status Effects, & Non-Damaging Effects
+
+Unit Size changes how Certain Actions affect an Enemy Hoard.
+
+Damage
+
+Single-Target
+
+Single-Target Attacks against any Enemy Horde Body Part will have its Damage capped to the Max Total HP of the corresponding Enemy Body Part that make up the Enemy Horde.
+
+Ex:
+
+- There are Ten Lowly Enemies within the Horde. Each has 10 Main Body HP, giving the Horde a total of 100 Main Body HP. They are Successfully hit with a Single-Target Attack against their Main Body that does 20 Damage. Because the Horde consists of Enemies with 10 Main Body Hp, the Horde will only receive 10 Damage.
+
+Dense Single-Target Actions will not have their Damage capped.
+
+This applies to Items as well.
+
+AOE & Omni
+
+AOE and Omni Attacks can Target Any Body Part and will have their Damage multiplied based on the Unit Size of the Enemy Hoard.
+
+| AOE | Omni
+
+Team | x1 | x2
+
+Squad | x2 | x4
+
+Section | x3 | x6
+
+Platoon | x4 | x8
+
+Company | x5 | x10
+
+Battalion | x6 | x12
+
+Brigade | x7 | x14
+
+Division | x8 | x16
+
+Corps | x9 | x18
+
+Field Army | x10 | x20
+
+Army Group | x11 | x22
+
+Army Region | x12 | x24
+
+Recovery
+
+Percentage Based HP & ID Recovery
+
+Single-Target Actions and Consumables will base Recovery on the Original Stats of the Enemy or Item.
+
+Self-Targeting, AOE, and Omni Actions will base Recovery on the Stats of the Enemy Hoard.
+
+Flat HP & ID Recovery
+
+Will function as normal.
+
+Status Effects
+
+Single-Target
+
+Small Unit Sizes can be inflicted with Status Effects from Dense Single-Target Actions. Anything larger will be Immune.
+
+AOE
+
+Small and Medium Unit Sizes can be inflicted with Status Effects from AOE Actions. Large Unit Sizes are Immune.
+
+Omni
+
+All Unit Sizes can be inflicted with Status Effects from Omni Actions.
+
+Non-Damaging Effects
+
+Single-Target
+
+Enemy Hoards are completely Immune.
+
+AOE
+
+Small and Medium Unit Sizes can be affected. Large Unit Sizes are Immune.
+
+Omni
+
+All Unit Sizes can be affected.
+
+Downsizing
+
+The Unit Size of an Enemy Hoard will grow smaller as their HP Total is reduced. Every 20% Lost (Rounded Down) will drop the Sub Unit Size by a Set Number of Tiers depending on their Unit Size.
+
+The Damage Multiplier for AOE and Omni Attacks will not downsize along with the Unit Size and will retain the Damage Multiplier they originally started with.
+
+| Tiers Lowered
+
+Team | 0
+
+Squad | 1
+
+Section | 1
+
+Platoon | 1
+
+Company | 2
+
+Battalion | 2
+
+Brigade | 2
+
+Division | 2
+
+Corps | 3
+
+Field Army | 3
+
+Army Group | 3
+
+Army Region | 3
+
+Terrain
+
+For an additional layer of strategic gameplay, the GM can make use of Terrain within the roleplay. Using Terrains is optional and can be omitted from the roleplay. There are Four Different Categories of Terrain; Bodies of Water, Land, Vegetation, and Artificial.
+
+- Bodies of Water
+- Land
+- Vegetation
+- Artificial
+
+~~~~
+Each Terrain will have their own associated Effects. Terrain Effects are Triggered depending on the Size of said Terrain. Terrain comes in Five Different Sizes; Tiny, Small, Medium, Massive, and All-Encompassing. The Size of a Terrain Determines a number of important factors. All Terrain, with the exception of All-Encompassing, will be assigned a Position.
+
+Tiny Terrain will bestow their Effect on Any Character Near it.
+
+Most Small, Medium, and Massive Terrain will only bestow their Effect on a Character if they Occupy it. In order to Occupy a Terrain, the Character must be Near it. It does not Cost AP to Occupy a Terrain and can be done at any time during their Turn. This will place the Character inside the Terrain and Trigger its Effects on them.
+
+Characters Near a Medium or Massive Terrain will not be automatically placed together in a Group. They can be Far or Distant from each other while remaining Near a Terrain. The Size of the Terrain Determines how much Distance Characters can place between each other when Near a Terrain.
+
+| Potential Max Position
+
+Small | Near
+
+Medium | Far
+
+Massive | Distant
+
+Characters who Occupy a Terrain will only have their Position change compared to Characters or Items Near or Occupying the Terrain they are currently inside. Their Position for Characters or Items not inside or Near a Terrain will be the same as the Terrain they are Occupying. Any Characters not inside or Near a Terrain Targeting and being Targeted by Characters Occupying a Terrain will receive Added Penalties to their Offensive Roll. These Penalties are Determined by how Deep a Character is within a Terrain.
+
+How Deep a Character can travel inside a Terrain is Determined by its Size. The Bigger the Terrain, the Deeper they can travel and the farther they are from the Edge of the Terrain. This also influences the Max Position of All Characters or Items can be from each other inside a Terrain. Characters or Items Near the Edge of a Medium or Massive Terrain will not be automatically placed together in a Group. All Characters or Items Near a Terrain are considered Near the Edge.
+
+| Max Position From Edge & Other Characters / Items | Offensive Roll Penalty For & Against Characters Outside Terrain
+
+Small | Near | N/A
+
+Medium | Far | -50
+
+Massive | Distant | -90
+
+To Leave a Terrain, Characters must be Near its Edge. This will not Cost AP and can be done at any time during their Turn. This will place the Character outside the Terrain and Near it. Most Terrain Effects will be removed upon Leaving.
+
+All-Encompassing Terrain encapsulates the entire area with its Effects. All Characters are subject to its Effects unless they are within a different Terrain. Only the Effects of One can be used at any given time.
+
+Any Terrain can be placed inside another Terrain as long as they are a smaller Size relative to what Terrain they are meant to be placed in. Terrain placed inside a Medium or Massive Terrain will follow the same Position rules as Characters and Items.
+
+Characters can be forced to Occupy a Terrain by Another Character with the use of the following:
+
+- Push & Pull
+- Fling
+- Polarity Charge
+- Teleportation
+- Exchange
+- Border Crossing
+- Gravity Well
+- Carry!
+- Shove!
+- Toss!
+- Slam!
+- Drag!
+
+~~~~
+Certain Traits / Characteristics have special interactions with Terrains that are universal.
+
+Traits
+
+| Effect
+
+Levitation | Ignore All Negative and Positive Roll Modifier Terrain Effects while Active.
+
+Flight | Ignore All Negative and Positive Roll Modifier Terrain Effects while Active.
+
+Accelerate | Ignore All Terrain Effects while Active.
+
+Haste | Ignore All Terrain Effects while Active.
+
+Deccelerate | Double All Negative Roll Modifier Terrain Effects.
+
+Slow | Double All Negative Roll Modifier Terrain Effects.
+
+Vacuum Jump | Ignore All Negative and Positive Roll Modifier Terrain Effects while Active.
+
+Zoom | Ignore All Terrain Effects while Active.
+
+Characteristics
+
+| Effect
+
+Wondrous Wings | Ignore All Negative and Positive Roll Modifier Terrain Effects unless Disabled.
+
+Amorphous Blob | All Negative Roll Modifier Terrain Effects are Switched to Positive.
+
+Lead Weight | Double All Negative Roll Modifier Terrain Effects.
+
+Feather Weight | Ignore all Negative Roll Modifier Terrain Effects.
+
+Dedicated Warrior | Double All Positive Roll Modifier Terrain Effects.
+
+Kunoichi / Ninja | Ignore all Negative and Double All Positive Roll Modifier Terrain Effects.
+
+Undead | Double all Negative Roll Modifier Terrain Effects.
+
+~~~~
+Water
+
+Depth (Choose One)
+
+| Terrain Effect
+
+Shallow | -2 Offensive / Evasion.
+
+Somewhat Shallow | -5 Offensive / Evasion.
+
+Somewhat Deep | -10 Offensive / Evasion. Rune Trap / Gooey Trap / Devious Trap / Caltrops cannot be used.
+
+Deep | -20 Offensive / Evasion. Rune Trap / Gooey Trap / Devious Trap / Caltrops cannot be used.
+
+Ice | Use Special Properties for Ice.
+
+Special Properties
+
+| Depth Requirement | Terrain Effect
+
+Splash | N/A | Every Offensive or Evasion Roll made by the Character has a chance to force them to Occupy a Water Terrain if they are Near it. This is Triggered if they Roll within the Bottom Twenty Percent of their Dice.
+
+Dive | Somewhat Shallow / Somewhat Deep / Deep | Allows All Characters to use Stealth by hiding in the Water. Lasts a Max of 2 Turns. Once used, they will have to wait 3 Turns before they can Activate it again.
+
+Sink Below | Somewhat Deep / Deep | Anything Dropped will take an Additional 1 AP to retrieve.
+
+Special Properties (Ice Only)
+
+| Terrain Effect
+
+Slippery | -10 Offensive / Evasion.
+
+Trip | Every Evasion or Attack Roll made by the Character has a chance to make them fall over, Disabling their Offensive, Evasion, and Ability to Change Position Without Magic on their Next Turn. This is Triggered if they Roll within the Bottom Twenty Percent of their Dice.
+
+Special Elemental Interactions
+
+Fulgur
+
+Can electrify Water. Allows Single-Target Spells to indiscriminately Target All Heroines and Enemies inside a Water Terrain. The Bigger the Size, the Higher the Spell Tier is needed to electrify it.
+
+| Size
+
+Minor | Tiny
+
+Moderate | Small
+
+Major | Medium
+
+Monumental | Massive
+
+Magnificent | All Encompassing
+
+| Effect
+
+Pure | Double Damage to All Body Parts.
+
+Corrupted | Effects for All Body Parts are Activated.
+
+Incendium / Glacialis
+
+Incendium can melt Ice into Water while Glacialis can freeze Water into Ice.The Bigger the Size, the Higher the Spell Tier is needed to change it.
+
+| Size
+
+Minor | Tiny
+
+Moderate | Small
+
+Major | Medium
+
+Monumental | Massive
+
+Magnificent | All Encompassing
+
+Any Character Occupying a Body of Water when it is frozen will be stuck and receive further Penalties depending on the Depth of the Water before it was frozen.
+
+| Effect
+
+Shallow | Evasion Roll Halved (Rounded Down) and Ability To Change Positions Without Magic Disabled.
+
+Somewhat Shallow | Evasion and Ability To Change Positions Without Magic Disabled.
+
+Somewhat Deep | Offensive Rolls are Halved (Rounded Down). Evasion and Ability To Change Positions Without Magic Disabled.
+
+Deep | Offensive, Evasion, and Ability To Change Positions Without Magic Disabled.
+
+Characters can free themselves by making an Escape Roll against the Original Roll Strength of Glacialis.
+
+Nympha
+
+The Cost for Nympha Spells is Reduced when Near or Occupying a Water Terrain depending on its Depth.
+
+| Cost
+
+Shallow | N/A
+
+Somewhat Shallow | Halved (Rounded Down)
+
+Somewhat Deep | Quartered (Rounded Down)
+
+Deep | Zero
+
+Likewise, their Damage is Increased when Near or Occupying a Water Terrain depending on its Size. No Bonuses are given with Ice.
+
+| Damage Increase
+
+Tiny | N/A
+
+Small | Double
+
+Medium | Triple
+
+Massive | Quadruple
+
+All-Encompassing | Quintuple
+
+Special Characteristic Interactions
+
+| Splash | Dive | Trip
+
+Amorphous Blob | Can Ignore. | No Turn Limit on Stealth. | Can Ignore.
+
+Lead Weight | Can Ignore. | N/A | Can Ignore.
+
+Feather Weight | N/A | Will be Affected by the Negative Roll Modifiers. Reset upon Leaving Terrain. | N/A
+
+Dedicated Warrior | Can Ignore. | N/A | Can Ignore.
+
+Kunoichi / Ninja | Can Ignore. | Will be Affected by the Negative Roll Modifiers. Reset upon Dive ending. | Can Ignore.
+
+Undead | N/A | No Turn Limit on Stealth | N/A
+
+~~~~
+Land
+
+Type (Choose One)
+
+| Terrain Effect
+
+Flat | +2 Offensive / Evasion.
+
+Loose | -2 Offensive / Evasion.
+
+Squishy | -5 Offensive / Evasion.
+
+Unstable | Every Evasion Roll has a chance to Disable Evasion on their Next Evasion Roll if they Roll within the Bottom Twenty Percent of their Dice.
+
+Pit (Small / Medium / Massive Only) | Any Character who Occupies this Terrain will take Physical Damage to All Body Parts. The Amount of Damage is Determined by the Size of the Pit. Small | 5 Damage Medium | 20 Damage Massive | 60 Damage
+
+Special Properties (Choose Any)
+
+| Terrain Effect
+
+Buried Surprise | Double Rolls for Rune Trap / Gooey Trap / Devious Trap / Caltrops. Anything Dropped will take an Additional 1 AP to retrieve.
+
+Hard Climb | If made to Occupy, the Character is Required to spend 1 Turn to Leave.
+
+Rock Formation (Tiny Only) | All Attacks from Far or Distant Opponents against the Character will Target it instead as long as they are Near it. Can be Destroyed with Attacks. HP is decided by GM.
+
+Concentrated Miasma | Sacratus is made less potent. Both Damage and Rolls are Halved (Rounded Down).
+
+Concentrated Holiness | Malignus is made less potent. Both Damage and Rolls are Halved (Rounded Down).
+
+Tentacle Maw | Double Action Points for Tentacles.
+
+~~~~
+Vegetation
+
+Type (Choose One)
+
+| Terrain Effect
+
+Grassland | +2 Offensive / Evasion.
+
+Overgrown | Allows All Characters to use Stealth by hiding in the Vegetation. Can only be Activated Once per Battle.
+
+Dense | All Offensive and Evasion Rolls are Halved (Rounded Down).
+
+Tall Canopy | Characters can spend 1 AP to climb the Vegetation around them. Makes them Far from Everyone and Doubles their Attack.
+
+Special Properties (Choose Any)
+
+| Terrain Effect
+
+Edible | Characters can spend 2 AP to eat the Vegetation around them to gain either Half (Rounded Down) of their Max Mana or Max HP. Can only be done Once per Battle.
+
+Magical | All Spells and Mana Barrier Rolls are Doubled.
+
+Lost | All attempts to Change their Position to Near has a Chance to Fail. This chance is Determined by a 2 Sided Dice. They must Roll a 1 to Succeed.
+
+Tree (Tiny Only) | All Attacks from Far or Distant Opponents against the Character will Target it instead as long as they are Near it. Can be Destroyed with Attacks. HP is decided by GM.
+
+~~~~
+Artificial
+
+Flooring (Choose One)
+
+| Terrain Effect
+
+Fine Wood | +1 AP if they have any Sanitization or Vitakinesis Traits.
+
+Polished Stone | +1 AP if they have any Manakinesis or Gyrokinesis Traits.
+
+Hard Concrete | +1 AP if they have any Telekinesis or Acoustikinesis Traits.
+
+Cold Metal | +1 AP if they have any Magnokinesis or Transmutation Traits.
+
+Entrances (Choose One | Medium or Massive Terrain Only)
+
+| Description
+
+Open Floor Plan | Max of 4 Characters can be Near Terrain without being Near each other.
+
+Three Way | Max of 3 Characters can be Near Terrain without being Near each other.
+
+Back Entrance | Max of 2 Characters can be Near Terrain without being Near each other.
+
+One Exit | All Characters Near Terrain are Near each other.
+
+Special Properties (Choose Any)
+
+| Terrain Effect
+
+Smog | -2 to All Rolls for Every Bestial Characteristic they have.
+
+Noise Pollution | Animal Ears are Disabled.
+
+Destructible | The Terrain itself can be Attacked and Destroyed. HP is decided by GM.
+
+Cramped (Small Only) | All Offensive Rolls are Doubled and Evasion Rolls Halved (Rounded Down).
+
+Urban Obstruction (Tiny Only) | All Attacks from Far or Distant Opponents against the Character will Target it instead as long as they are Near it. Can be Destroyed with Attacks. HP is decided by GM.
+
+Dice Size Percentage Chance
+
+There are a number of Characteristics and Traits that Active Effects upon Rolling within a Certain Percentage of the Dice regardless of Any Roll Modifiers. This Section lists all possible Dice Roll Percentages.
+
+Within the Top Percentage
+
+Top Twenty Percent
+
+| Critical Success
+
+10 Sided Dice | 9 ~ 10 Roll
+
+25 Sided Dice | 21 ~ 25 Roll
+
+50 Sided Dice | 41 ~ 50 Roll
+
+75 Sided Dice | 61 ~ 75 Roll
+
+100 Sided Dice | 81 ~ 100 Roll
+
+Top Forty Percent
+
+| Critical Success
+
+10 Sided Dice | 7 ~ 10 Roll
+
+25 Sided Dice | 16 ~ 25 Roll
+
+50 Sided Dice | 31 ~ 50 Roll
+
+75 Sided Dice | 46 ~ 75 Roll
+
+100 Sided Dice | 61 ~ 100 Roll
+
+Top Sixty Percent
+
+| Critical Success
+
+10 Sided Dice | 5 ~ 10 Roll
+
+25 Sided Dice | 11 ~ 25 Roll
+
+50 Sided Dice | 21 ~ 50 Roll
+
+75 Sided Dice | 31 ~ 75 Roll
+
+100 Sided Dice | 41 ~ 100 Roll
+
+Top Eighty Percent
+
+| Critical Success
+
+10 Sided Dice | 3 ~ 10 Roll
+
+25 Sided Dice | 6 ~ 25 Roll
+
+50 Sided Dice | 11 ~ 50 Roll
+
+75 Sided Dice | 16 ~ 75 Roll
+
+100 Sided Dice | 21 ~ 100 Roll
+
+~~~~
+Within the Bottom Percentage
+
+Bottom Twenty Percent
+
+| Critical Failure
+
+10 Sided Dice | 1 ~ 2 Roll
+
+25 Sided Dice | 1 ~ 5 Roll
+
+50 Sided Dice | 1 ~ 10 Roll
+
+75 Sided Dice | 1 ~ 15 Roll
+
+100 Sided Dice | 1 ~ 20 Roll
+
+Bottom Forty Percent
+
+| Critical Failure
+
+10 Sided Dice | 1 ~ 4 Roll
+
+25 Sided Dice | 1 ~ 10 Roll
+
+50 Sided Dice | 1 ~ 20 Roll
+
+75 Sided Dice | 1 ~ 30 Roll
+
+100 Sided Dice | 1 ~ 40 Roll
+
+Bottom Sixty Percent
+
+| Critical Failure
+
+10 Sided Dice | 1 ~ 6 Roll
+
+25 Sided Dice | 1 ~ 15 Roll
+
+50 Sided Dice | 1 ~ 30 Roll
+
+75 Sided Dice | 1 ~ 45 Roll
+
+100 Sided Dice | 1 ~ 60 Roll
+
+Bottom Eighty Percent
+
+| Critical Failure
+
+10 Sided Dice | 1 ~ 8 Roll
+
+25 Sided Dice | 1 ~ 20 Roll
+
+50 Sided Dice | 1 ~ 40 Roll
+
+75 Sided Dice | 1 ~ 60 Roll
+
+100 Sided Dice | 1 ~ 80 Roll
+
+General Character Sheet (Manual Version)
+
+====================
+
+==[ COMBAT ]==
+
+====================
+
+Lv: X (Heroine / Villain / Distinguished Only)
+
+EP: X (Heroine / Villain / Distinguished Only)
+
+Category: (Enemy Only)
+
+Health Points [HP]
+
+- Main Body: X/X
+- Body Part: X/X
+
+Mana Meter [MM] : X/X
+
+Mana Recover [MR]: +X per Post
+
+Style Points [SP]: X/X
+
+Weight Capacity [WC]: X/X
+
+Action Points [AP]: X
+
+Corruption: X/X
+
+Offensive Roll Modifiers
+
+- Attack [ATT] : +0
+- Grapple [GRA] : +0
+- Lewd [LEW] : +0
+- Curse [CUR] : +0
+- Violate [VIO] : +0
+
+Reactionary Roll Modifiers
+
+- Evasion [EVA] : +0
+- Escape [ESC] : +0
+- Struggle [STR] : +0
+- Resistance [RES] : +0
+
+General Damage Formula: (Additive + Additive) x (Multiplier + Multiplier) / (Divider + Divider)
+
+Physical Damage [PD]
+
+- Base Physical [BPD] : (2) x (1) / (1)
+- Extra Physical [EPD]: (0) x (1) / (1)
+
+Spell Damage [SP]
+
+- Minor : (0) x (1) / (1)
+- Moderate : (0) x (1) / (1)
+- Major : (0) x (1) / (1)
+- Monumental : (0) x (1) / (1)
+- Magnificent : (0) x (1) / (1)
+
+Damage Modifiers
+
+List All Passive Damage Modifiers And What Circumstances They Would Be Applied. If They Do Not Require Specific Circumstances To Use, State 'Always On”.
+
+- Base Physical :
+- Extra Physical :
+- Spell :
+
+====================
+
+==[ CLOTHING ]==
+
+====================
+
+| Underclothes | Outerwear | Overwear | Covered
+
+Head | | | |
+
+Shoulders | | | |
+
+Right Upper Arm | | | |
+
+Right Lower Arm | | | |
+
+Left Upper Arm | | | |
+
+Left Lower Arm | | | |
+
+Chest | X/X | | |
+
+Stomach | X/X | | |
+
+Hips | | X/X | |
+
+Ass | | X/X | |
+
+Genitalia | | X/X | |
+
+Right Upper Leg | | X/X | |
+
+Right Lower Leg | | | |
+
+Left Upper Leg | | X/X | |
+
+Left Lower Leg | | | |
+
+Total | | | |
+
+Max Total CD: X
+
+Total Max CD of All Equipped Clothing ÷ 30 = Lewd & Violate Penalty (Rounded Down)
+
+Clothing Name | Wearable Type: Total Clothing Durability [CD]: X/X
+
+- Body Part A
+- Body Part B
+
+Clothing Name | Wearable Type: Total Clothing Durability [CD]: X/X
+
+- Body Part A
+- Body Part B
+- Body Part C
+- Body Part D
+- Body Part E
+
+====================
+
+==[ PLEASURE ]==
+
+====================
+
+Pleasure Points [PP] : 0 (D10)
+
+Roll Modifiers
+
+ALL [SEN] : +0
+
+—---------
+
+Non-Erotic [SEN-NE] : +0
+
+Oral [SEN-O] : +0
+
+Breasts [SEN-B] : +0
+
+Ass [SEN-A] : +0
+
+Nipples [SEN-N] : +0
+
+Pussy [SEN-P] : +0
+
+Clit [SEN-CT] : +0
+
+Cock [SEN-CK] : +0
+
+====================
+
+==[ PENETRATION ]==
+
+====================
+
+Oral : Stage 0
+
+Ass : Stage 0
+
+Pussy : Stage 0
+
+Cock : Stage 0
+
+====================
+
+==[ PASSIVE BONUSES/PENALTIES ]==
+
+====================
+
+List all Bonuses / Penalties gained from Characteristics and Traits.
+
+====================
+
+==[ TEMPORARY BONUSES/PENALTIES ]==
+
+====================
+
+List all Bonuses / Penalties gained during Battle.
+
+====================
+
+==[ CHARACTERISTICS ]==
+
+====================
+
+List and number each Characteristic.
+
+====================
+
+==[ TRAITS ]==
+
+====================
+
+Trait Points [TP] : X/X
+
+List and number each Trait.
+
+====================
+
+==[ ITEMS ]==
+
+====================
+
+List all Items along with their Weight.
+
+====================
+
+==[ KINKS & LIMITS ]==
+
+====================
+
+====================
+
+==[ ACTIVE BLESSINGS & CURSES ]==
+
+====================
+
+List and number each Curse gained.
+
+====================
+
+==[ BLESSING & CURSE EFFECTS ]==
+
+====================
+
+List the Effects of all Active Curses.
+
+====================
+
+==[ FAVORED CURSES ]==
+
+====================
+
+List and number each Curse you wish to have your character afflicted with.
+
+====================
+
+==[ OTHER ]==
+
+====================
+
+Enemy Build Guide (Very Outdated)
+
+As the GM, you are responsible for crafting suitable Enemy encounters for your Heroines to combat against and be conquered by. This can be a daunting task as there are a number of factors that go into creating an Enemy that can satisfy the needs of your Heroine. Each Heroine has different desires and character builds, requiring equally different Enemies to match them. This guide will help you create the perfect Enemy for the right Heroine and situation.
+
+- Understand What The Heroine Desires
+- Choosing The Right Amount Of HP
+- Tiers Matter Less Than You Think
+- How Traits & Characteristics Help Craft The Right Enemy
+- Sample Enemy Character Sheets
+
+Understand What The Heroine Desires
+
+Before you can begin the process of fabricating an Enemy, it is important you communicate with your Heroines about what they want out of an Enemy encounter. Enemies are not simply challenges to be overcome, they are vehicles for the Heroine’s fetishes and kinks. Knowing what turns your Heroines on and what fetishes to avoid will not only help with the creation process when selecting Characteristics and Traits, but allows everyone to understand where everyone’s boundaries lie.
+
+This includes the GM. If you are not comfortable with any fetishes or kinks a Heroine wants you to introduce in the game, you are free to decline. Communicate with each other and if a compromise cannot be reached, politely suggest to them to find another game. The GM is not obliged to play out a fetish or kink they find uncomfortable.
+
+Always remember good communication between the GM and Heroines will lead to a fun game for everyone.
+
+Choosing The Right Amount Of HP
+
+Here are a variety of tips to help you determine the HP of any given Enemy you create. Remember, these are not hard-clad rules, but simply suggestions. How much HP you assign any given Enemy is up to your own judgment.
+
+- Using the default Damage of each Spell Tier can make for a good general baseline for how much HP the Main Body of any Enemy encounter can be.
+
+| HP | Difficulty
+
+Minor | 2 ~ 4 | Very Easy
+
+Moderate | 5 ~ 10 | Easy
+
+Major | 20 ~ 40 | Somewhat Hard
+
+Monumental | 60 ~ 120 | Hard
+
+- Against Solo Heroines, a fairly balanced Enemy should be able to be defeated with One to Two Spells of the Same Tier. For Heroines using purely Physical Builds, Enemy HP should follow the same principle and be defeatable within One to Two Physical Attacks.
+
+- Against Groups of Heroines with different Damage outputs, make sure to have a mix of Enemies with different HP values to give each Heroine a fair challenge.
+
+- HP does not need to coordinate with the Tier of the Enemy. A Lord can have low HP. Likewise, a Lowly can have high HP.
+
+- Heroines with a MM of above 1000 are more likely to use Major and Monumental Spells.
+
+- HP for all other Body Parts should be roughly equal or less than 20% of the Main Body.
+
+Ex:
+
+- Enemy A
+
+- Main Body | 10/10 HP
+- Head | 2/2 HP
+- Right Arm | 2/2 HP
+- Left Arm | 2/2 HP
+- Right Leg | 2/2 HP
+- Left Leg | 2/2 HP
+
+- Always take account of what Damage boosting Characteristics and Traits the Heroine has. The more Damage a Heroine can inflict, the less Mana and Actions they have to waste taking down Enemies. Raise the amount of HP if needed.
+
+- Not all Enemies need to be fair. Creating Enemies that can take multiple hits is an easy way to challenge Heroines. Be careful to not make Enemies ‘Damage Sponges’. If an Enemy can withstand more than Three Hits from a Heroine’s strongest Attack, a Battle has the potential to drag out.
+
+- Likewise, not all Enemies need to be challenging. Throwing out low HP Enemies is a nice way to reward Heroines with easy EP and a sense of feeling powerful.
+
+- Having a Group of Enemies with various HP variables can encourage Heroines to strategize.
+
+Tiers Matter Less Than You Think
+
+The Tier of an Enemy is a rough estimate of how powerful or difficult any particular Enemy will be. A Lowly Enemy will typically be far easier to deal with than a Lord Enemy. This is thanks to the massive difference in Dice Size and number of Traits they can use. However, depending on their HP and what Traits / Characteristics they have in their possession, a Lowly Enemy can present Heroines a challenging fight.
+
+Don’t become stuck thinking an Enemy has to be a Lord to give powerful Heroines a decent challenge. A clever combination of Traits / Characteristics on a weak Enemy and good strategies can make for a very fulfilling fight. Don’t be afraid to experiment!
+
+How Traits & Characteristics Help Craft The Right Enemy
+
+What separates one Enemy from another is the Traits / Characteristics they possess. It is important that the Traits and Characteristics they are given are both narratively and mechanically appropriate.
+
+Narratively, you want Traits / Characteristics that would fit who and what the Enemy is within the roleplay. For example, if you wish to craft a ‘Tentacle Monster’, there are a number of options from the Tentacle Characteristic Section that can accomplish this.
+
+Of course, you are free to combine any Tentacle Characteristic with other Characteristics, but these are the ones that will help narratively convey the idea of ‘Tentacle Monster’ through the game mechanics.
+
+For Traits, you can choose whatever best fits what the ‘Tentacle Monster’ is capable of. Are they a mindless perverse creature? Give them Traits like Beastly Desire or Molester. Do they behave aggressively and are quick to restrain their prey? Try Restrain Traits. Maybe they are intelligent and are capable of using Magic to weaken those who oppose them? Equip them with an Enthrallment Trait. There are many ways to customize Enemies to reflect their place in the narrative.
+
+Mechanically, you want Traits that can give your Heroines an appropriate challenge. Not all Traits / Characteristics are created equal and not all Heroines can handle fighting an Enemy with certain Traits / Characteristics. Also keep in mind you don’t need to use the Max number of Traits for an Enemy. Don’t fill every slot if you don’t need to.
+
+Against Solo Heroines, please use Traits / Characteristics that their Heroine cannot easily fight against sparingly. Giving every Enemy the ability to effortlessly counter the Heroine can quickly lead to Heroine frustration.
+
+Against Groups, having Enemies that counter a Heroine is more acceptable if they are introduced together with Enemies that they excel at fighting against. This can be a good way to make each Heroine in the Group feel like an important and needed asset to the team.
+
+Sample Enemy Character Sheets
+
+Slime
+
+====================
+
+==[ COMBAT ]==
+
+====================
+
+Category: Lowly (10D)
+
+Health Points
+
+Main Body: 10/10
+
+Mana [MP] : 1000/1000
+
+Mana Recover : +20 per Post
+
+WC: 0/1
+
+Actions: 2
+
+Offensive Roll Modifiers
+
+Attack [ATT] : +8
+
+Grapple [GRA] : +0
+
+Lewd [LEW] : +0
+
+Curse [CUR] : +0
+
+Violate [VIO] : +0)
+
+Reactionary Roll Modifiers
+
+Evasion [EVA] : +8
+
+Escape [ESC] : +0
+
+Struggle [STR] : +0
+
+Resistance [RES] : +0
+
+Damage Modifiers
+
+Spell :
+
+Physical :
+
+====================
+
+==[ CLOTHING ]==
+
+====================
+
+N/A
+
+Non-Erotic : EXPOSED
+
+Cock: EXPOSED
+
+====================
+
+==[ PLEASURE ]==
+
+====================
+
+Meter : 0 (D10)
+
+Roll Modifiers
+
+ALL [SEN] : +0
+
+—---------
+
+Non-Erotic [SEN-NE] : +0
+
+Cock [SEN-CK] : +0
+
+====================
+
+==[ PENETRATION ]==
+
+====================
+
+Cock : Stage 0
+
+====================
+
+==[ PASSIVE BONUSES/PENALTIES ]==
+
+====================
+
+- +8 HP to Main Body Per Turn.
+- +4 HP to Other Body Parts Per Turn.
+
+====================
+
+==[ TEMPORARY BONUSES/PENALTIES ]==
+
+====================
+
+List all Bonuses / Penalties gained during Battle.
+
+====================
+
+==[ CHARACTERISTICS ]==
+
+====================
+
+Fantastical
+
+Amorphous Blob
+
+Their whole being consists of gelatinous substances. This makes their form very malleable and easy to manipulate, granting them advantages over those with a more fixed state of being. They can shift into Three Different States, each with their own benefits and downsides. The Character can Switch between the Three States for 1 AP. Cannot Transform to Solid during Penetration. Can be done as a Reactionary Action for 1 AP.
+
+Solid
+
+Their Default State. Although their body behaves very similarly to a normal organic body, they are Immune to All Physical Status Effects.
+
+Semi-Solid
+
+Their body becomes quite malleable and squishy. In this State, they will gain the following:
+
+- All Grapple and Curse Rolls against them are Halved (Rounded Up).
+- All Lewd and Violate Rolls against them are Doubled.
+- All Damage from Physical Attacks are Halved (Rounded Up).
+- All Damage from Spells are Doubled.
+- Can Endure Attacks during Penetration.
+- Immune to all Status Effects.
+- Can initiate a Grapple Roll with its Main Body by pulling the Opponent into itself. The Main Body is capable of Binding Multiple Body Parts.
+- Can freely change One Set of their Body Attributes (General / Upper / Lower / Tentacle) for 1 AP.
+- Violate Attacks can be used to Penetrate any Body Part of theirs.
+
+Non-Erotic / Breast / Nipples
+
+| Penetration Bonus | Description
+
+Stage 1 | N/A | What Are You Doing?!
+
+Stage 2 | Double Pleasure & Damage | Cocks Don’t Go In There!
+
+Stage 3 | Double Pleasure & Damage | Stop Pushing!
+
+Stage 4 | Double Pleasure & Damage | Isn’t That Deep Enough!?
+
+Stage 5 | Triple Pleasure & Damage | Too Much!
+
+Liquid
+
+Their body loses all semblance of a humanoid appearance and they transform into a formless puddle. They are completely Immune to All Offensive Rolls in this State and can Automatically Escape anything Binding or Penetrating them. All Clothing will fall off them, dropping their CD to Zero. CD restored once the Battle has Ended.
+
+Costs 0 AP. Cannot be used while wearing Power Armor or in Full Mech Mode.
+
+This can only be used a Limited Amount of times in Battle.
+
+Enemy Only
+
+| Max Amount of Uses
+
+Lowly | 1
+
+Incompatible with Metallic Frame, Cybernetics, and R.A.P.E.
+
+Divide & Conquer
+
+The Character can split themself into Multiple Duplicates for 1 AP. The Max Number of Duplicates that can be created in Equivalent to their Max AP.
+
+These Copies have Exact Replicas of the following from the Original Character:
+
+- Characteristics
+- Traits
+- Roll Modifiers & Multipliers
+- Damage Modifiers & Multipliers
+- PP
+- Corruption
+- WC
+- Active Curses
+- Level (Heroine Only)
+- Category (Enemy Only)
+
+Other Stats need to be shared among the Original and Duplicates.
+
+- HP
+- CD
+- MM
+- MR
+- AP
+
+Duplicates can Merge back together as long as they are Near and all who are Merging Spends 1 AP.
+
+Duplicated Enemies will not reward any EP.
+
+Style
+
+Nudist
+
+Everything is showing. Clothing Durability will be permanently set to Zero and they will have Zero Layers due to their disdain for wearing anything sensible. This does, however, liberate their body and give them +8 Evasion / Attack.
+
+Permanently locked out of all Clothing Traits
+
+====================
+
+==[ TRAITS ]==
+
+====================
+
+Quick Strike
+
+Launch an Undodgeable Physical Offensive Roll. Can bypass the following:
+
+- Shield Bearer
+- Block
+- Mana Barrier
+- Parry
+
+Can only be Activated Once per Turn. Cannot be used to Activate anything that requires the Character to Roll within a Certain Percentage.
+
+Regeneration
+
+Allows a Character to Passively Restore HP. This Trait can be taken up to Four Times, improving the healing factor each time.
+
+| Main Body | Other Body Parts | Removal Of Physical Status Effects
+
+Fast | +8 HP | +4 HP | Within 1 Turn
+
+Determined
+
+The Main Body can survive a lethal blow and live on 1 HP. Only Once per Battle.
+
+Allows Character to Endure Attacks during Penetration.
+
+Sticky Goop
+
+A Grapple that takes advantage of the natural adhesive produced by their body. This can be utilized in a couple different ways.
+
+- Sticky Rope (10 HP) | Allows Character to Target Far or Distant Opponents. If Successful, the Character can pull them closer to them. The Character can still perform Evasion Rolls, but the Sticky Rope attached to them can be Targeted.
+
+- Distant to Far: 1 Action
+- Far to Near: 2 Actions
+
+Only One Sticky Rope can be used at a time. Cannot use Clingy Glob or make any Gooey Traps while Sticky Rope is being used.
+
+- Clingy Glob (5 HP) | A ball of adhesive that can be launched at Near, Far, and Distant Opponents to restrain Limbs. Once attached, they will need Two Successful Escape Rolls against the Original Grapple Roll to remove it. Alternatively, they can destroy it with an Attack.
+
+- Gooey Trap (20 HP) | A Character can create a layer of stickiness that stalls any unfortunate Opponent who steps on or into it. This Trap is placed at their Position and will be Triggered Every Turn the Opponent is on the same Position as the Trap.
+
+Any Trap placed will be given its own Position to keep track of it. Only One Trap per Group. The Strength of the Trap is determined by their Grapple Roll. While the Opponent is inside the Trap, they will need to make an Escape Roll against the Strength of the Trap at the Beginning of Every Turn. Failing this Roll will Disable their ability to change Positions without Spells or make Evasion Rolls.
+
+Can be Targeted and Destroyed with an Attack.
+
+Proficiency
+
+Repetition is the mother of learning. Through training and experience, the Character has refined their prowess in combat. +1 Action.
+
+There is no limit to how many times Proficiency can be taken.
+
++1 AP
+
+====================
+
+==[ ITEMS ]==
+
+====================
+
+N/A
+
+====================
+
+==[ OTHER ]==
+
+====================
+
+Mercenary
+
+====================
+
+==[ COMBAT ]==
+
+====================
+
+Category : Monstrous (D25)
+
+Health Points
+
+Main Body: 10/10
+
+Head: 2/2
+
+Right Arm: 2/2
+
+Left Arm: 2/2
+
+Right Leg: 2/2
+
+Left Leg: 2/2
+
+Mana [MP] : 0/0
+
+Mana Recover : 0
+
+WC: 22/22
+
+Actions: 2
+
+Offensive Roll Modifiers
+
+Attack [ATT] : -6 (Helmet | -2)
+
+Grapple [GRA] : +0
+
+Lewd [LEW] : +20
+
+Curse [CUR] : +0
+
+Violate [VIO] : +34
+
+Reactionary Roll Modifiers
+
+Evasion [EVA] : +0 (Armored 100/100 | -10) (Helmet | -2)
+
+Escape [ESC] : -10
+
+Struggle [STR] : -12
+
+Resistance [RES] : +0
+
+Damage Modifiers
+
+Spell : N/A
+
+Physical : 22 (+8 x 2 Gun)
+
+Homme Fatale: 4/4
+
+====================
+
+==[ CLOTHING ]==
+
+====================
+
+Upper Outfit
+
+(Armored Layer)
+
+Right Arm [CD] : 5/5
+
+Left Arm [CD] : 5/5
+
+Main [CD] : 40/40
+
+Head [CD] : 20/20
+
+(Top Layer)
+
+Right Arm [CD] : 5/5
+
+Left Arm [CD] : 5/5
+
+Main [CD] : 40/40
+
+(Bottom Layer)
+
+Undershirt [CD] : 50/50
+
+Lower Outfit
+
+(Armored Layer)
+
+Right Leg [CD] : 5/5
+
+Left Leg [CD] : 5/5
+
+Main [CD] : 40/40
+
+(Top Layer)
+
+Right Leg [CD] : 5/5
+
+Left Leg [CD] : 5/5
+
+Main [CD] : 40/40
+
+(Bottom Layer)
+
+Underwear [CD] : 50/50
+
+Non-Erotic : COVERED
+
+Oral : EXPOSED
+
+Ass : COVERED
+
+Cock : COVERED
+
+====================
+
+==[ PLEASURE ]==
+
+====================
+
+Meter : 0 (D10)
+
+Roll Modifiers
+
+ALL [SEN] : +2
+
+—---------
+
+Non-Erotic [SEN-NE] : +0
+
+Oral [SEN-O] : +0
+
+Ass [SEN-A] : +0
+
+Cock [SEN-CK] : +0
+
+====================
+
+==[ PENETRATION ]==
+
+====================
+
+Oral : Stage 0
+
+Ass : Stage 0
+
+Cock : Stage 0
+
+====================
+
+==[ PASSIVE BONUSES/PENALTIES ]==
+
+====================
+
+- Damage for Weapons is Doubled.
+- All Pacification Equipment initiated by Lewd or Violate can be Rolled with Attack instead.
+- Physical Damage is Halved (Rounded Down) if Weapon is not Equipped.
+- Double WC.
+- Physical Offensive Rolls will always use a 100 Sided Dice.
+
+====================
+
+==[ TEMPORARY BONUSES/PENALTIES ]==
+
+====================
+
+List all Bonuses / Penalties gained during Battle.
+
+====================
+
+==[ CHARACTERISTICS ]==
+
+====================
+
+General Body
+
+Form
+
+- Athletic | +10 Base Physical Damage. -125 Max Mana Meter.
+
+Height
+
+- Standard | N/A
+
+Mind
+
+- Passed | N/A
+
+Voice
+
+- Gruff | +8 Lewd. -4 MR.
+
+Personality
+
+- Assertive | +2 Attack / Violate. -2 Struggle.
+- Rough Master | All Pacification Equipment initiated by Lewd or Violate can be Rolled with Attack instead.
+
+Upper Body
+
+Hair
+
+- Close Cut Length
+- Blank Slate: Hair
+
+Eyes
+
+- Brown | +2 Lewd. +2 Sensitivity.
+
+Lower Body
+
+Cock
+
+- Packing Heat | +20 Mana Recovery. -15 Cock Violate Roll. +5 Cock Sensitivity Roll.
+- Blank Slate: Cock
+- It’s Not The Size That Matters | -20 Mana Recovery. +15 Cock Violate Roll.
+
+Balls
+
+- Family Jewels | N/A
+
+Style
+
+Armored
+
+An Armored Layer of protection is granted to the Character, increasing their Portions to Six. All CD Damage against Armored Portions can Negate Damage. The amount Negated is Determined by a 5 Sided Dice. Additionally, they grant Protection from All Status Effects and Immunity to Malignus. Default Max Clothing Durability is upped from 200 to 300.
+
+Armored Layer
+
+- Upper Armored
+
+- Main [CD] : 40/40
+- Right Arm [CD] : 5/5
+- Left Arm [CD] : 5/5
+
+- Lower Armored
+
+- Main [CD] : 40/40
+- Right Leg [CD] : 5/5
+- Left Leg [CD] : 5/5
+
+Every 20 CD added to the Armored Layer will give the Character -2 Evasion. Likewise, every 20 CD lost will reduce the Evasion Penalty by 2. If combined with Unburdened, the Penalty is removed in its entirety regardless of CD.
+
+Accessories
+
+Helmet
+
+Obscures their Head completely. Oral will remain Covered regardless of their Clothing Durability and it will provide protection to their Head, granting them an Extra 20 CD. Their Helmet is Armored. This means it can Negate Damage against it. The Amount Negated is Determined by a 5 Sided Dice and gives Immunity to Status Effects and Malignus when Targeted.
+
+- Upper Outfit
+
+- Head [CD] : 20/20
+
+Their Helmet is a bit heavy and makes it harder for them to see, lowering their Evasion and Attack by -2. Additionally, Beast Tongue cannot be used while Helmet is on.
+
+Koinos Kosmos
+
+Sharpshooter
+
+Instead of slinging Spells at Far or Distant Opponents, the Character can utilize Ranged Physical Attacks. All Physical Attacks can reach Far or Distant Opponents in exchange for limiting all Spells to Near Range.
+
+Damage for Weapons is Doubled when paired with Weapon User, but if Weapon is not Equipped or Dropped, Sharpshooter is Disabled and Physical Damage is Halved (Rounded Down).
+
+Incompatible with Vacuum Blast.
+
+Mundane
+
+The Character was born without any supernatural potential. Their MM and MR will always be at Zero. Neither Body Characteristics or Level Up Bonuses will grant or lose them any MM or MR. All Other Bonuses from Body Characteristics and Level Up, however, will be Doubled.
+
+Femme Fatale / Homme Fatale
+
+The Character has a fondness for using toxins on their opponents. They can enhance any of their Physical Offensive Rolls with a special poison capable of doing either of the following:
+
+| Effect
+
+Toxic Trip | Causes 2 Damage every Turn to the Main Body regardless of which Body Part was hit. Can be Stacked.
+
+Numbed Nerves | Prevents an Opponent from making Evasion Rolls, Changing Positions Without Magic or Outside Help, and Attacking. Lasts 1 Turn.
+
+Unfortunately, their focus on indirect means of incapacitating Opponents has made their direct combat skills suffer, giving them -10 in Attack, Escape, and Struggle.
+
+This can only be used a limited amount of times in Battle. Beware; Failed Rolls will subtract from the Number of Uses.
+
+The effects can be prematurely ended by the Opponent making a Successful Struggle Roll. Each Roll is done before their Turn and must be higher than the Original Attack.
+
+Enemy Only
+
+| Max Amount of Uses
+
+Monstrous | 4
+
+Weapon User
+
+The Character has extensively trained themselves to wield Weapons in Battle. There are Two Weapon Types they can choose from; One-Handed and Two-Handed.
+
+One-Handed Weapons must be Assigned to a particular Arm / Tail.
+
+Two-Handed Weapons must be Assigned to Both Arms. Only a Single Two-Handed Weapon can be Assigned.
+
+Every Weapon has a Weight. The Higher the Weight, the Bigger the Damage.
+
+| Weight | One-Handed Damage | Two-Handed Damage
+
+Feathery | 0 | +1 | +2
+
+Light | 1 | +2 | +4
+
+Medium | 2 | +4 | +8
+
+Heavy | 4 | +8 | +16
+
+Cumbersome | 8 | +16 | +32
+
+Leaden | 16 | +32 | +64
+
+The Damage from a Weapon is only added to Physical Attacks Rolled with the Assigned Arm / Tail.
+
+Weapons can be assigned One Physical Status Effect of choice. One-Handed Weapons, however, cannot be assigned Knock Down.
+
+Both Weapon Types can interrupt Penetration.
+
+Any Arm / Tail Bound with an Assigned Weapon will Drop it on the ground. Once Dropped, the Character will lose the Bonus Physical Damage for that Weapon. Dropped Weapons can be Reequipped by the Character For 1 Action. All Dropped Weapons will be given their own Position to keep track of them.
+
+All Weapons Assigned to Tails will be Dropped if One Tail is Bound.
+
+Making a Sensitivity Roll Result of 61 or Higher will force the Character to Drop all Weapons.
+
+Other Characters can pick up any Dropped Weapons for 1 Action. Additionally, Characters can give or swap Weapons between each other for 1 Action.
+
+====================
+
+==[ TRAITS ]==
+
+====================
+
+Stealth
+
+The Character can hide themselves from Opponents at the beginning of Any Battle. While hidden, All Opponents will be forced to Roll with a 10 Sided Dice for All Offensive Rolls and Evasion against them. This lasts until they are hit or they make an Attack.
+
+While Stealth is Active, Characters cannot be Targeted by the following Traits:
+
+- Depower
+- Empower
+- Teleportation
+- Exchange
+- Push & Pull
+- Polarity Charge
+- Space Lock
+
+Can freely Change Position while Threatened or Surrounded.
+
+No Need for Spells
+
+Physical Attacks will always use a 100 Sided Dice regardless of Enemy Category, how much PP, Mana, or HP the Character has.
+
+Hostage
+
+Corruption Stage: Sinful Or Higher
+
+There is no such thing as honor to this Character. If they manage to Disable the Offensive Rolls of an Opponent, they can use them as a means to protect themselves. All Offensive Rolls against their Main Body are Quartered (Rounded Down) and All Missed Offensive Rolls will instead Target the Main Body of the Hostage.
+
+The captured Opponent will remain a Hostage until they have regained their ability to use Offensive Rolls again.
+
+Quick Draw
+
+Equipping does not waste an Action.
+
+Hoarder
+
+The Character has somehow managed to figure out how to carry around an entire store’s worth of gear. Their Weight Capacity for Items is Doubled.
+
+Dress Malfunction
+
+Cost: 1 Action per Portion
+
+====================
+
+==[ ITEMS ]==
+
+====================
+
+D.R.A.I.N (Detain Remove Analyze Isolate Negate)
+
+Initiated By Lewd | Weight: Leaden | HP 5/5
+
+This device is capable of inducing Lactation and greatly weakening an Opponent with a strange Ray. It uses a specific electrometric wavelength to trick the body into redirecting their Mana into their Breast, converting it into Milk. This completely disrupts the flow of Mana circulating within her body, consequently making it incredibly difficult for the affected Opponent to Attack.
+
+A Successful Roll will put them under the effects of the D.R.A.I.N Ray, Guaranteeing a Chance to inflict Any Special Status Effect and force their Breasts to leak Milk for the Reminder of the Battle. There are Four Conditions that will force the Opponent to spray Milk:
+
+| Description | Mana Loss Dice Size
+
+Lewd Attack | Any Successful Lewd Attack on Breast. | 25
+
+Make A Physical Attack | Roll a Breast Sensitivity Roll with a -10 Modifier and a Mana Loss Dice at the End of their Current Turn. | Determined by Physical Damage.
+
+Use Magic | Roll a Breast Sensitivity Roll with a -10 Modifier and a Mana Loss Dice at the End of their Current Turn. | Determined by Mana Cost.
+
+Orgasm | Any Sensitivity Roll, both Natural and Modified, 61 or Higher. | 50
+
+Every Attack made by the Opponent has a Chance to inflict a Random Special Status Effect on themselves. This can occur if they Roll within the Bottom Sixty Percent of their Dice. Which Special Status Effect is inflicted is determined by a 4 Sided Dice.
+
+1. Heartache
+2. Stunted
+3. Vulnerable
+4. Weakness
+
+Rolling a Special Status Effect she already has will reset its 3 Turn duration. Can target Near, Far, & Distant Opponents.
+
+Steel Chains
+
+Initiated By Grapple | Weight: Heavy | Dice Size: 100 | HP 10/10
+
+Reliable solid metal bindings. Can be used to restrain Two Limbs with 1 Action. Has the Tight Hold Trait.
+
+Assault Rifle | Medium | Two-Handed | +8
+
+====================
+
+==[ OTHER ]==
+
+====================
+
+Tentacle Beast
+
+====================
+
+==[ COMBAT ]==
+
+====================
+
+Category: Devil (50D)
+
+Health Points
+
+Main Body: 80/80
+
+Head: 5/5
+
+Right Front Leg: 5/5
+
+Left Front Leg: 5/5
+
+Right Back Leg: 5/5
+
+Left Back Leg: 5/5
+
+Tentacle A: 5/5
+
+Tentacle B: 5/5
+
+Tentacle C: 5/5
+
+Tentacle D: 5/5
+
+Tentacle E: 5/5
+
+Mana [MP] : 2000/2000
+
+Mana Recover : +60 per Post
+
+WC: 0/11
+
+Actions: 3 (+5 Tentacle)
+
+Offensive Roll Modifiers
+
+Attack [ATT] : +24
+
+Grapple [GRA] : +8
+
+Lewd [LEW] : +0
+
+Curse [CUR] : +0
+
+Violate [VIO] : +18 (+5 Cock)
+
+Reactionary Roll Modifiers
+
+Evasion [EVA] : -8 (Four Legs | +8)
+
+Escape [ESC] : +0
+
+Struggle [STR] : -18
+
+Resistance [RES] : +0
+
+Damage Modifiers
+
+Spell :
+
+Physical : +20
+
+====================
+
+==[ CLOTHING ]==
+
+====================
+
+N/A
+
+Non-Erotic : EXPOSED
+
+Cock: EXPOSED
+
+====================
+
+==[ PLEASURE ]==
+
+====================
+
+Meter : 1000
+
+Roll Modifiers
+
+ALL [SEN] : +0
+
+—---------
+
+Non-Erotic [SEN-NE] : +0
+
+Cock [SEN-CK] : +15
+
+====================
+
+==[ PENETRATION ]==
+
+====================
+
+Cock : Stage 0
+
+====================
+
+==[ PASSIVE BONUSES/PENALTIES ]==
+
+====================
+
+- All Physical Grapple Rolls are Doubled.
+- All Physical Attack Rolls are Halved (Rounded Down).
+- Double Mana Loss Upon Forced Ejaculation.
+- Refractory Period increased by 1 Turn.
+
+====================
+
+==[ TEMPORARY BONUSES/PENALTIES ]==
+
+====================
+
+List all Bonuses / Penalties gained during Battle.
+
+====================
+
+==[ CHARACTERISTICS ]==
+
+====================
+
+General Body
+
+Form
+
+- Swole | +20 Base Physical Damage. -250 Max Mana Meter.
+- Professional Wrestler | All Physical Grapple Rolls are Doubled. All Physical Attack Rolls are Halved (Rounded Down).
+
+Height
+
+- Giant | +8 Attack / Grapple. -8 Evasion.
+- Intimidation | For Every One Tier Smaller than the Character, the Opponent will gain a -2 to All Offensive, Evasion, and Resistance Rolls during Battle. The Intimidation is lost upon being Successfully Targeted with Any Offensive Roll, flipping the Penalties from Intimidation to Bonuses. Opponents will lose these Bonuses if they are Successfully Targeted with Any Offensive Roll.
+
+Mind
+
+- Passed | N/A
+
+Voice
+
+- Modulated | N/A
+
+Personality
+
+- Alpha | +8 Attack / Violate. -8 Struggle.
+- Assuming Control | +8 Attack / Violate. -8 Struggle.
+
+Upper Body
+
+Eyes
+
+- Black | +2 Violate. +2 Struggle.
+
+Lower Body
+
+Cock
+
+- Behemoth | +30 Mana Recovery. -25 Cock Violate Roll. +15 Cock Sensitivity Roll.
+- Primal Desire: Rock Hard | PP Automatically starts at 1000 at the beginning of Battle.
+- Mindless Fulfillment: Forceful Entry | The Bigger their Base Physical Damage is, the Bigger the Bonus they receive for their Cock Violate Rolls.
+
+22 ÷ 4 = +5 Cock Violate Roll
+
+Balls
+
+- Sizeable Package | +250 Max Mana Meter. Double Mana Loss Upon Forced Ejaculation.
+- White Projectile | Ejaculate and spray Semen from a distance without the need of any stimulation with a Lewd Roll. Need 100 PP to use and will spend PP to use. Strength of CD Damage and Mana Loss against Opponents are Determined by PP Spent.
+
+PP x 2 = CD Damage
+
+PP = Mana Loss Against Exposed
+
+Can be used to Target Wings. Disables the Additional Evasion Roll from Wings and allows Anyone to become Near. Lasts 3 Turns. Can be Removed with Cleanse or Purify. Alternatively, it can be prevented outright with Stillness.
+
+- Aphrodisiac Cum | Semen can increase Pleasure and add to the Next Sensitivity Roll. How much depends on where the Semen is deposited. Can be Stacked.
+
+| Pleasure | Sensitivity Roll
+
+Outside | +5 | +2
+
+Oral | +10 | +4
+
+Ass | +15 | +6
+
+Pussy | +20 | +8
+
+Additionally, Oral intake of Aphrodisiac Cum will allow all Lewd and Violate Attacks to force the Heroine to make Oral Sensitivity Rolls for the remainder of the Battle.
+
+Increases Refractory Period by 1 Turn.
+
+Fantastical
+
+Multi-Legged
+
+Each Additional Leg they have will equate to an Additional +4 Evasion. A Character can have a Max of Six Extra Legs for a total of +24 Evasion. Legs that have had their HP reduced to Zero will be subtracted from the Total Evasion Bonus.
+
+Zero HP Leg Penalties will be applied once they are reduced to One or Zero Legs. Additionally, if Any Leg is Bound, their Evasion will be Disabled.
+
+If the Character has been created without Any Arms, Tails, or Tentacles, they are granted a couple perks.
+
+- Their Head can be used to make Grapple Rolls if the Character has been created with Zero Arms/Tentacles/Tails. This will Disable Evasion for both themselves and the Opponent.
+- Knock Down can be inflicted.
+
+AOEs can Target their Legs and all Damage done to them will also inflict Damage on the Main Body.
+
+Tentacle
+
+Multi-Tentacled
+
+Each Additional Tentacle they have will Equate to an Additional One Offensive Roll Action. The Character can have as many Tentacles as they want, but Every Tentacle after the Fifth will add -10 Evasion to the Character.
+
+These Extra AP can only be used by Tentacles. Tentacles that have had their HP reduced to Zero will be subtracted from the Total Amount of Actions. If the HP of All Tentacles are Zero, their AP are set to 1.
+
+AOE Attacks can Target All Tentacles and All Damage inflicted on them will also inflict Damage on the Main Body. Inversely, all HP Restored to Tentacles will Restore HP to the Main Body.
+
+Inability to use the following:
+
+- Tentacle Abomination
+- Early Sacrifice Exchange
+- Long Tongue
+- Horny
+- Multi-Armed
+- Battle Dancer
+- Any Attack Potential Traits.
+
+Tentacle A / B
+
+Flexible
+
+- +10 Tentacle Grapple Roll.
+- -10 Tentacle Lewd & Violate Roll.
+
+Roper Tentacle
+
+This Tentacle is quite skilled, allowing it to Target Two Limbs at Once with a Single Grapple Roll. Its other skills, however, are much more lackluster. -10 Lewd / Violate.
+
+Tentacle C / D / E
+
+Aggressive
+
+- +10 Tentacle Violate Roll.
+- -10 Tentacle Lewd & Grapple Roll.
+
+Girthy Tentacle
+
+Its massive size makes Penetration difficult, giving the Tentacle -20 Violate Roll, but if the Character does manage to get a Successful Violate Roll during Stage 2 Penetration or Higher, the Opponent must add +20 to their Sensitivity Roll.
+
+Slippery Tentacle
+
+Its slickness makes it easier for the Character to Penetrate. +10 Violate Roll for Tentacle. That same slickness, however, makes it easier for the Opponent to Escape their hold when Grappling them and vice versa. -10 Grapple and Escape Roll for Tentacle.
+
+Style
+
+Nudist
+
+Everything is showing. Clothing Durability will be permanently set to Zero and they will have Zero Layers due to their disdain for wearing anything sensible. This does, however, liberate their body and give them +8 Evasion / Attack.
+
+Permanently locked out of all Clothing Traits
+
+====================
+
+==[ TRAITS ]==
+
+====================
+
+Glacialis: Pure (Free)
+
+Mastery of Ice. With this power, Characters can Imbue mythical crystals to encase Opponents.
+
+Imbuement Effect
+
+The Effect differs depending on whether an Attack or Grapple Roll is used.
+
+Attack Rolls will give them the opportunity to apply a -5 Penalty to One Roll of Choice. Penalties are removed from the Modified Roll after 1 Turn. Can be Stacked.
+
+Grapple Rolls can be performed to envelope Limbs inside Ice. Unlike regular Grapple Rolls, Characters can still make Evasion Rolls. To free a Bound Limb, the Opponent must either make a Successful Escape Roll against the Strength of Ice or Destroy the Ice with an Attack.
+
+Ice Grapple Strength is Determined by the Original Grapple Roll. Ice HP is Determined by either their Spell or Physical Damage Potential. AOEs can Target All Limbs at Once.
+
+Can inflict Frigid on Opponents and Grants Character Immunity to it.
+
+Glacialis: Corrupted
+
+Mastery of Ice. With this power, Characters can Imbue biting cold to stimulate Opponents. Only one Elemental per Roll.
+
+Imbuement Effect
+
+Corruption Stage: Sinful or Higher
+
+Every Successful Lewd Roll will give them the opportunity to add a Positive Sensitivity Roll Modifier to the Body Part they are Targeting. All added Positive Sensitivity Roll Modifiers are limited to 1 Turn. Cannot be Stacked.
+
+Only One Positive Sensitivity Modifier per Roll. How powerful the Modifier is is Determined by either their Spell or Physical Damage Potential.
+
+Potential Damage ÷ 4 = Positive Sensitivity Modifier (Rounded Down)
+
+Can inflict Chilled on Opponents and Grants Character Immunity to it.
+
+Decelerate
+
+Neutral Action | Sustained Spell | Single-Target / AOE | Tier: Major
+
+Decreases movement. With their speed slowed down, all Offensive and Evasion Rolls are Halved (Rounded Down).
+
+Can allow All Allies to freely Change Position while Threatened or Surrounded if All Opponents in Group are affected by Decelerate.
+
+Heartthrob
+
+Corruption Stage: Perverse Or Higher
+
+A strange pressure emanates from them, causing all Near Opponents to feel entranced by their presence. Before Every Action Targeted at them, the Opponent must make a Resistance Roll of 50 Or Greater. A Failed Roll will force the Opponent to waste her Action without doing anything.
+
+Has a Chance to inflict Vulnerable Once Per Turn.
+
+Life Drain
+
+By skillfully manipulating the Life Force of their opponent, a Character can replenish their HP with every Successful Physical Offensive Roll. The Amount gained is directly Equivalent to the Damage inflicted on the Opponent.
+
+Beastly Desire
+
+Corruption Stage: Perverse Or Higher
+
+The Character intimately knows how to move their body. Every Successful Violate Roll will allow them to perform an Additional Violate Roll for Zero Action on their Next Turn.
+
+All Additional Violate Rolls earned from Beastly Desire cannot be used to Active the Trait again.
+
+Carry!
+
+Cost: 1 Action | Neutral Action
+
+Corruption Stage: Any
+
+Allows a Character to transport an Ally and bring them along with them whenever they change to a different Position. Up to Three Allies can be Carried at a time. Characters Targeted by Attacks while Riding will use the Evasion Roll of the one being ridden upon.
+
+Riding Character cannot Attack Opponents with Physical Attacks unless they possess one of the following:
+
+- Prehensile Tail / Multi-Tailed
+- Ponytail
+- Weapon User
+- Sharpshooter
+- Vacuum Blast
+
+Getting off or on a Character with ‘Carry!’ will Cost 1 Action. Alternatively, the Character with ‘Carry!’ can spend 1 Action to place an Ally on them or remove them. Beware; Any Successful Attack against the Character will force them to drop the Ally they were Carrying.
+
+Corruption Stage: Sinful Or Higher
+
+Opponents can be forcibly placed on the Character, Disabling their Evasion and allowing any Allies riding with them to make Actions against them without the restrictions of ‘Carry!’. This can be done with the use of the following Traits:
+
+- Lift
+- Teleportation
+- Exchange
+- Hypnotic Suggestion
+- Honeyed Words
+
+Opponents who have been forced to ride can remove themselves at the cost of 1 Action. However, if they are Bound, they will be unable to get off.
+
+Tight Hold
+
+The Opponent must make One Additional Successful Escape Roll to free a Body Part.
+
+Tight Hold Doubles the Mana Cost for Grapple Rolls when using Barrier Burst.
+
+====================
+
+==[ ITEMS ]==
+
+====================
+
+N/A
+
+====================
+
+==[ OTHER ]==
+
+====================

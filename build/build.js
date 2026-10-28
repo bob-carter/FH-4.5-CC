@@ -10,6 +10,11 @@ const rawCache={};
 function raw(file){ if(!rawCache[file]) rawCache[file]=fs.readFileSync(path.join(RAW,file+".norm.txt"),"utf8").replace(/\r/g,"").split("\n"); return rawCache[file]; }
 const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g," ").trim();
 const LABELS=new Set(["blessing trait","curse trait","curse counterpart","blessing counterpart","- ","effects","description"]);
+// Items text landmarks, found by their text (the line numbers differ between rulebook versions): the clothing preset chapter and its
+// three layers, the end of the presets (Armor Piece), the modifications list, the Ars Goetia section
+function itemsAt(){ const L=raw("Items").map(l=>l.trim()), nx=i=>{ for(let j=i+1;j<L.length;j++) if(L[j]) return L[j]; return ""; }, f=(t,from)=>{ const i=L.findIndex((l,k)=>k>(from||0)&&t(l,k)); if(i<0) throw new Error("Items text: landmark not found after line "+from); return i; };
+  const cloth=f((l,i)=>l==="Underclothes"&&nx(i)==="- Underpants"), outer=f((l,i)=>l==="Outerwear"&&nx(i).startsWith("- "),cloth), over=f((l,i)=>l==="Overwear"&&nx(i).startsWith("- "),outer), armor=f((l,i)=>l==="Armor Piece"&&/^Passive | Equipped To: Varies/.test(nx(i)),over);
+  return {cloth,outer,over,armor,mods:f(l=>l==="- Material Means",armor),goetia:f(l=>/^Skip to High Tech$/i.test(l),armor)}; }
 function headOf(line){ return norm(line.split(/ \| |\s{2,}/)[0]); }
 
 // ---------- DSL ----------
@@ -29,12 +34,17 @@ for(const f of ["body1","body2","body3","soul","physical","magic","items","curse
 
 // ---------- slice text ----------
 const cursor={};
+// entries whose name was cut where the PDF wrapped it: the name (and so the saved key) stays, the rulebook heading is longer
+const HEAD_ALIAS={"C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular":"C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular Shield)"};
 function findStart(e){
-  const L=raw(e.file), key=norm(e.n), ck=e.b+"|"+e.file;
+  const L=raw(e.file), key=norm(HEAD_ALIAS[e.n]||e.n), ck=e.b+"|"+e.file;
   const tryFrom=(from)=>{
     for(let i=from;i<L.length;i++){
       const s=L[i].trim(); if(!s) continue;
       if(headOf(s)!==key && norm(s)!==key) continue;
+      // a table row ("Name | value") is a heading only when what follows the bar is a meta line (Toxicology's row naming Shinobi No Jutsu);
+      // entries with their own description (d: the Form, Lips, Breast … tables) are table rows in the rulebook, so theirs count
+      if(!e.d && norm(s)!==key && / \| /.test(s) && !isMetaLine(s.split(/ \| /).slice(1).join(" | ").trim())) continue;
       // previous non-empty line must not be a link label
       let j=i-1; while(j>=0&&!L[j].trim()) j--;
       const prev=j>=0?norm(L[j]):"";
@@ -71,7 +81,7 @@ for(const e of entries){
   let end=L.length;
   for(const s of starts) if(s>e._start){end=s;break;}
   for(let i=e._start+1;i<end;i++) if(L[i].trim()==="~~~~"){end=i;break;}
-  if(end-e._start>400) end=e._start+400;
+  if(end-e._start>1000) end=e._start+1000;   // a safety cap (the rulebook's longest tables, Scavenger's roll table, run past 400 lines)
   if(e.b==="Item"){ const H=new Set(["Apparel","Clothing","Accessories","Utility","Ordinary","Supernatural","High Tech","Pacification Equipment","Narrative","Modification","The 72 Ars Goetia Demons","Headwear","Collars","Gags","Vibrators","Dildos","Onaholes","Anal Toys","Ointments","Restraints","Impact","Expendable"]); for(let i=e._start+1;i<end;i++) if(H.has(L[i].trim())){end=i;break;} }
   const first=L[e._start];
   let lines=L.slice(e._start+1,end);
@@ -96,7 +106,7 @@ for(const e of entries){
 }
 // ---------- Goetia demons ----------
 {
-  const L=raw("Items"); let s=L.findIndex((l,i)=>i>5000&&l.trim()==="Skip to High Tech"); const end=L.findIndex((l,i)=>i>s&&l.trim()==="High Tech");
+  const L=raw("Items"); let s=itemsAt().goetia; const end=L.findIndex((l,i)=>i>s&&l.trim()==="High Tech");
   const idx=[]; for(let i=s;i<end;i++) if(L[i].trim()==="Most Common Appearance"){ let j=i-1; while(!L[j].trim()) j--; idx.push(j); }
   idx.forEach((st,n)=>{ const en=n+1<idx.length?idx[n+1]:end; const block=L.slice(st+1,en).join("\n").trim(); const auth=(block.match(/Authority: (.+)/)||[])[1]||"";
     goetia.push({b:"Item",file:"Items",g:"Utility",s:"Ars Goetia Demons",n:"Seal: "+L[st].trim()+(auth?" ("+auth.trim()+")":""),m:{},_txt:block,meta:"Passive | Weight: Light | Held | OD: 10/10 | Requires Otherworldly Entity"}); });
@@ -113,11 +123,11 @@ for(const e of entries){
 // ---------- Clothing presets ----------
 const clothing=[];
 {
-  const L=raw("Items");
-  const layerAt=i=> i<1524?"Underwear":i<2779?"Outerwear":"Overwear";
+  const L=raw("Items"), A=itemsAt();
+  const layerAt=i=> i<A.outer?"Underwear":i<A.over?"Outerwear":"Overwear";
   let groupW="Feathery", group="";
   const PARTMAP={"Head":["Head"],"Shoulders":["Shoulders"],"Upper Arm":["R Upper Arm","L Upper Arm"],"Lower Arm":["R Lower Arm","L Lower Arm"],"Chest":["Chest"],"Stomach":["Stomach"],"Hips":["Hips"],"Ass":["Ass"],"Genitalia":["Genitalia"],"Upper Leg":["R Upper Leg","L Upper Leg"],"Lower Leg":["R Lower Leg","L Lower Leg"]};
-  for(let i=1060;i<3648;i++){
+  for(let i=A.cloth+1;i<A.armor;i++){
     const s=L[i].trim();
     const gm=s.match(/^Passive \| Equipped To: .*\| Weight: (\w+)/); if(gm){ groupW=gm[1]; let j=i-1; while(!L[j].trim()) j--; group=L[j].trim(); }
     const wm=s.match(/^Equipped To: .*\| Weight: (\w+)/);
@@ -137,13 +147,12 @@ const MODCOST={"Material Means":10,"Stunning Style":2,"Size Matters":2,"Gemstone
 const itemMods=[];
 {
   const L=raw("Items"); const names=Object.keys(MODCOST); const starts=[];
-  for(const n of names){ for(let i=8010;i<L.length;i++){ if(L[i].trim()===n){starts.push([n,i]);break;} } }
+  for(const n of names){ for(let i=itemsAt().mods+1;i<L.length;i++){ if(L[i].trim()===n){starts.push([n,i]);break;} } }
   starts.sort((a,b)=>a[1]-b[1]);
   starts.forEach(([n,s],q)=>{ const e=q+1<starts.length?starts[q+1][1]:L.length; let t=L.slice(s+1,e).join("\n").replace(/~~~~/g,"").replace(/\n{3,}/g,"\n\n").trim(); itemMods.push({n,cost:MODCOST[n],t:t.slice(0,6000)}); });
 }
 
 // ---------- Rules reference text ----------
-const BM=fs.readFileSync(path.join(RAW,"BaseMechanics-combined.clean.txt"),"utf8");
 
 // ---------- assemble ----------
 const out=[];
