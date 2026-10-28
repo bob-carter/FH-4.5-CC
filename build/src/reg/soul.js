@@ -360,7 +360,7 @@ REG("Immortal",{
   // whatever HP was lost comes back and counts toward the Max-Total-HP damage condition; 1000 PP and Concussed are conditions too
   sync(st,o){ const sC=computeFor(st); if(infiniteParts(st)) sC.parts.forEach(p=>{ if(!isInf(st,p.n)) return; const mx=sC.maxOf(p.n), cur=sC.hpOf(p.n); if(cur<mx){ if(st.cur.inBattle) immDamage(st,p.n,mx-cur); st.hp[p.n]=mx; } });
     if(st.cur.inBattle){ if((st.cur.pp|0)>=1000) immMark(st,"pp"); if(st.status.some(s=>s.name==="Concussed")) immMark(st,"conc"); } },
-  always:{ battleStart(st){ st.cur.immK={c:{}}; delete st.cur.immMax; if(infiniteParts(st)&&!entityOf(st)){ const c=computeFor(st), M={}; c.parts.forEach(p=>{ if(isInf(st,p.n)) M[p.n]=c.maxOf(p.n); }); st.cur.immMax=M; } }, battleEnd(st){ delete st.cur.immMax; st.cur.immK={c:{}}; } }
+  always:{ battleStart(st){ st.cur.immK={c:{}}; delete st.cur.immMax; if(infiniteParts(st)&&!entityOf(st)){ const c=computeFor(st), M={}; c.parts.forEach(p=>{ if(isInf(st,p.n)) M[p.n]=c.maxOf(p.n); }); if(Object.keys(M).length) st.cur.immMax=M; } }, battleEnd(st){ delete st.cur.immMax; st.cur.immK={c:{}}; } }
 });
 REG("Inked",{
   advanced: {
