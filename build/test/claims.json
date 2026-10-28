@@ -1720,8 +1720,9 @@
    "where": "engine.js ITEM_COST"
   },
   "Base|Player Character Creation Item Limit|Narrative | 1": {
-   "s": "gap",
-   "why": "CONFLICT: Base Mechanics says Narrative items cost 1 point, the Items book says 0, the sheet charges 2 (engine.js ITEM_COST): needs a ruling"
+   "s": "ruling",
+   "r": "Narrative items cost 1 point at character creation (Base Mechanics), not 0 as the Items book says.",
+   "d": "2026-10-28"
   },
   "Base|Damage Modifiers|All Damage Modifiers for Multipliers (Double / Triple / Quadruple) and Dividers (Halved / Quartered)": {
    "s": "built",

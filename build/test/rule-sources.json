@@ -579,5 +579,15 @@
    "b": "Base",
    "q": "Held Items can only be Equipped to an Arm, Tail, Long Tongue, or Tentacle. A Limb can only have One Held Item Equipped to it and must have at least 1 HP. Successfully Bounding or Damaging a Limb Equipped with a Held Item or Damaging the Item Directly will cause the Character to Drop it on the ground. Having an Orgasm (Any Roll 56 Or Higher) or Ejaculation will force the Character to Drop all Equipped Held Items. All Dropped Items are Removed from their Inventory."
   }
+ ],
+ "item.cost": [
+  {
+   "b": "Base",
+   "q": "Players are given 100 Points that can be used to purchase Items. The Cost of any given Item is Determined by their Main Category. Leftover Points can be converted directly into EP. … Warfare | 10 … Expendable | 2 … Apparel | 2 … Utility | 20 … Pacification Equipment | 10 … Narrative | 1"
+  },
+  {
+   "r": "Narrative items cost 1 point at character creation (Base Mechanics), not 0 as the Items book says.",
+   "d": "2026-10-28"
+  }
  ]
 }

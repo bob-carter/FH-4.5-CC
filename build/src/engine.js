@@ -39,7 +39,7 @@ const LAYERS=["Underwear","Outerwear","Overwear"];
 const LAYER_SEN={Underwear:-4,Outerwear:-6,Overwear:-10};
 const ARMOR_CD={Light:16,Medium:24,Heavy:32,Cumbersome:40,Leaden:48};
 const WEIGHTS={Feathery:0,Light:1,Medium:2,Heavy:4,Cumbersome:8,Leaden:16,Varies:0,Various:0};
-const ITEM_COST={Warfare:10,Expendable:2,Apparel:2,Utility:20,"Pacification Equipment":10,Narrative:2,Unique:0};
+const ITEM_COST={Warfare:10,Expendable:2,Apparel:2,Utility:20,"Pacification Equipment":10,Narrative:1,Unique:0};   // Narrative 1 (Base Mechanics; user ruling 2026-10-28 over the Items book's 0)
 const STYLES={};   // clothing styles: filled from the STYLE records (reg/styles.js)
 const STATUS={
  "Mana Burn":{t:"Pure Elemental",turns:3,d:"MR bonuses become Mana loss."},

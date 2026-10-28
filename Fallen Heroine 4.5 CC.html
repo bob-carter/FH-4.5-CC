@@ -454,7 +454,7 @@ const LAYERS=["Underwear","Outerwear","Overwear"];
 const LAYER_SEN={Underwear:-4,Outerwear:-6,Overwear:-10};
 const ARMOR_CD={Light:16,Medium:24,Heavy:32,Cumbersome:40,Leaden:48};
 const WEIGHTS={Feathery:0,Light:1,Medium:2,Heavy:4,Cumbersome:8,Leaden:16,Varies:0,Various:0};
-const ITEM_COST={Warfare:10,Expendable:2,Apparel:2,Utility:20,"Pacification Equipment":10,Narrative:2,Unique:0};
+const ITEM_COST={Warfare:10,Expendable:2,Apparel:2,Utility:20,"Pacification Equipment":10,Narrative:1,Unique:0};   // Narrative 1 (Base Mechanics; user ruling 2026-10-28 over the Items book's 0)
 const STYLES={};   // clothing styles: filled from the STYLE records (reg/styles.js)
 const STATUS={
  "Mana Burn":{t:"Pure Elemental",turns:3,d:"MR bonuses become Mana loss."},
@@ -1694,7 +1694,7 @@ function renderS7(){
    <div class="card"><h4>Weight</h4><div class="stat"><span class="v">${C.weight}</span><span class="muted">/ ${C.stats.WC} WC</span></div>${C.over?`<div class="badline">Encumbered (−${2*C.over})</div>`:""}</div>
    <div class="card"><h4>Item Mana</h4><div class="stat"><span class="v">${gemItems(ST).reduce((a,o)=>a+(o.gemMM|0),0)}</span><span class="muted">/ ${C.stats.ACCMM}</span></div><div class="tiny muted">Stored in Gemstones, jewelry, piercings, Power Armor batteries (each on its item)${ST.cur.draw?" · Drawing from "+esc(ST.cur.draw==="host"?(gemState(ST)||{}).form||"gem":itemName(ST.items.find(o=>o.id===ST.cur.draw)||{})):""}</div></div>
    <div class="card"><h4>Equipped</h4><div class="stat"><span class="v">${ST.items.filter(o=>o.eq&&!o.dropped).length+ST.clothes.filter(c=>c.eq!==false).length}</span><span class="muted">of ${ST.items.length+ST.clothes.length}</span></div></div></div>
-  <div class="card" style="margin-top:12px"><div class="tabs"><button class="${tab==="item"?"on":""}" data-a="addTab" data-k="item">Add Item</button><button class="${tab==="cloth"?"on":""}" data-a="addTab" data-k="cloth">Add Clothing</button><span class="small muted" style="margin-left:auto">Costs: Warfare 10 · Expendable 2 · Apparel/Clothing 2 · Utility 20 · Pacification 10 · Narrative 2 · plus modifications</span></div>`;
+  <div class="card" style="margin-top:12px"><div class="tabs"><button class="${tab==="item"?"on":""}" data-a="addTab" data-k="item">Add Item</button><button class="${tab==="cloth"?"on":""}" data-a="addTab" data-k="cloth">Add Clothing</button><span class="small muted" style="margin-left:auto">Costs: Warfare 10 · Expendable 2 · Apparel/Clothing 2 · Utility 20 · Pacification 10 · Narrative 1 · plus modifications</span></div>`;
   if(tab==="item") h+=renderPicker("items",["Item"]);
   else { const pi=ST.ui.clothPick; const pc=pi!==undefined&&pi!==""?CLOTHES[+pi]:null;
     h+=`<div class="row"><div style="flex:3"><label>Clothing (${CLOTHES.length} pieces from the rules)</label>${clothPresetSelect()}</div><div class="shrink"><label>&nbsp;</label><button class="primary" data-a="addClothPreset" ${pc?"":"disabled"}>Add clothing</button></div></div>
