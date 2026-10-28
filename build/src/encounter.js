@@ -85,7 +85,7 @@ function vsControls(){
     if(!parts.some(x=>x[0]===R.vsPart)) R.vsPart=parts.some(x=>x[0]==="Main Body")?"Main Body":(parts[0]||[""])[0];
     parts.forEach(x=>{ if(armorCovers(t,x[0])) x[1]+=" · armored"; });
     h+=clothAimControls(t); if(R.type!=="VIO"&&!(R.vsAim==="cloth"&&canAimCloth())&&!(R.vsAim==="item"&&canAimItem(t))){ h+=`<div><label>Their body part</label>${sel("roll.vsPart",parts,R.vsPart)}</div>`;
-      const ap=R.type==="ATT"&&armorTarget(t,R.vsPart,R.vsArmor); if(ap){ R.vsArmor=ap; h+=`<div><label>Armor piece hit</label>${sel("roll.vsArmor",ARMOR_COVER[R.vsPart].map(cp=>[cp,cp+" ("+armorAt(t,cp).name+", "+effCd(armorAt(t,cp),cp)+" CD)"]),ap)}</div>`; } } }
+      const ap=armorRollNow()&&armorTarget(t,R.vsPart,R.vsArmor); if(ap){ R.vsArmor=ap; h+=`<div><label>Armor piece hit</label>${sel("roll.vsArmor",ARMOR_COVER[R.vsPart].map(cp=>[cp,cp+" ("+armorAt(t,cp).name+", "+effCd(armorAt(t,cp),cp)+" CD)"]),ap)}</div>`; } } }
   if(T.length&&(R.type==="LEW"||R.type==="VIO")) h+=`<div><label>Their zone</label>${sel("roll.vsZone",[["O","Oral"],["P","Pussy"],["A","Ass"],["CK","Cock"],["B","Breasts"],["N","Nipples"],["CT","Clit"],["NE","Non-Erotic"]],R.vsZone||"P")}</div>`;
   h+=`</div>`; if(t) h+=clothAimNote(t);
   { const tsN=curTraitSpell(); if(T.length&&tsN&&!tsN.key){ h+=`<div class="small" style="margin-top:4px">${esc(tsN.name)} lands on <b>${esc(T.map(t=>t===ST?"yourself":tabName(t)).join(", "))}</b> (no roll needed).</div>`; return h; } }
@@ -133,7 +133,7 @@ function elemStatus(p){ const sx=["LEW","VIO"].includes(p.type), head=sx?p.zone=
 // the clothing part an Armor Piercing Blow hits with a body part (Main Body: Chest / Stomach; a limb: Upper / Lower)
 function apbClothPart(part,pick){ if(part==="Main Body") return pick==="Stomach"?"Stomach":"Chest"; if(part==="Head") return "Head"; const m=/^(Left|Right) (Arm|Leg)$/.exec(part); return m?(m[1]==="Left"?"L":"R")+" "+(pick==="Lower"?"Lower":"Upper")+" "+m[2]:null; }
 // Armor Pieces (Items book): each covers one clothing part and has its own CD. A body part all of whose parts are covered (Main Body:
-// Chest and Stomach; a limb: Upper and Lower; ARMOR_COVER) can't be Attacked directly: a Physical Attack on it lands on one of its pieces
+// Chest and Stomach; a limb: Upper and Lower; ARMOR_COVER) can't be Attacked directly: an Attack or Combat Spell on it lands on one of its pieces
 // (the attacker picks: roll.vsArmor → p.armorPart). An Attack on armor (that way, or aimed at the clothing): the shared Damage Negation die
 // (Max Total CD of the intact pieces ÷ 4; armorDN calls change it) comes off, the rest wears the piece's CD down (past it the piece breaks
 // but still protects) and the body part under it takes a quarter. Attacks on exposed parts get no armor Damage Negation.
@@ -144,6 +144,8 @@ const armorCovers=(st,part)=>(ARMOR_COVER[part]||[]).length>0&&ARMOR_COVER[part]
 const armorAt=(st,cp)=>armorPieces(st).find(c=>c.parts[cp]&&effCd(c,cp)>0)||null;
 function armorDie(st,cp,p){ if(!armorAt(st,cp)) return 0; let d=fl(armorTotal(st)/4); if(REG_N) d=regReduce("armorDN",st,d,cp,p); return Math.max(0,d|0); }
 // the clothing part an Attack on a fully armored body part lands on (pick: one of its parts), or null
+// the roll being set up is one armor stops: an Attack, a Combat Spell (any form), an Attack special (Energy Blast)
+function armorRollNow(){ const t=ST.roll.type||""; if(t==="ATT"||t.startsWith("SPELL:")) return true; const sr=t.startsWith("SR:")?curSR():null; return !!(sr&&!sr.spell&&srKey(sr)==="ATT"); }
 function armorTarget(st,part,pick){ if(!armorCovers(st,part)) return null; const L=ARMOR_COVER[part]; return L.includes(pick)?pick:L[0]; }
 // the body part a clothing part sits on
 function clothBody(st,cp){ const c=computeFor(st), m=/^([LR]) (Upper|Lower) (Arm|Leg)$/.exec(cp), b=m?(m[1]==="L"?"Left ":"Right ")+m[3]:cp==="Head"?"Head":"Main Body"; return c.parts.some(x=>x.n===b)?b:"Main Body"; }
@@ -234,7 +236,7 @@ const ENC_ACT={
       if(p.apb){ ST.cur._apb=1; if(p.apbCloth>0&&d>0){ const cp=apbClothPart(part,p.apbPart), c=Math.min(p.apbCloth,d); if(cp){ msg+=clothAccept(Object.assign({},p,{cloth:{part:cp,whole:false,simple:!!ST.simpleCloth,dress:false,name:"clothing"},dmg:c}))+" · "; d-=c; } } } if(p.imbue&&p.imbue.includes("Fulgur: Pure")&&charged(ST)&&A0&&regRule(A0,"staticCharge")) d*=3;
       if(regRule(ST,"adaptive")&&ST.cur.adaptPart===part&&d>0){ d=0; msg="Adaptive Immunity: "+part+" is immune · "; }
       // armor Damage Negation and the Damage Negation stat (Natural Armor, Scaly Defense): Physical Attacks only; not Armor Piercing / Fulgur
-      let armored=false; if(p.type==="ATT"&&!p.textSpell&&!p.apb&&d>0){ const cp=armorTarget(ST,part,p.armorPart), h=cp&&armorHit(p,cp,d); if(h){ armored=true; msg+=h.txt+" · "+part+" takes ¼ through the armor · "; d=h.body; } }
+      let armored=false; if((p.type==="ATT"||p.type==="SPELL")&&!p.textSpell&&!p.apb&&d>0){ const cp=armorTarget(ST,part,p.armorPart), h=cp&&armorHit(p,cp,d); if(h){ armored=true; msg+=h.txt+" · "+part+" takes ¼ through the armor · "; d=h.body; } }
       if(p.type==="ATT"&&!p.textSpell&&!p.apb&&!p.ignoreDN&&!(p.imbue||[]).some(n=>/^Fulgur/.test(n))&&auto("recvMods")&&d>0){ const sd=C.stats.DNEG|0; const n=sd?rnd(sd):0; if(sd){ const was=d; d=Math.max(0,d-n); msg+="Damage Negation (d"+sd+"): "+Math.min(n,was)+" negated · "; } }
       const rd=p.ignoreDN?{d:d+((p.type==="SPELL"?C.stats.SDR:C.stats.PDR)|0),txt:" (Fulgur: Damage Negation ignored)"}:recvAdj(p.type,d,p); d=rd.d; const fh=fxOnHit(part,d); d=fh[0]; rd.txt+=fh[1]; const half=auto("recvMods")&&!p.ignoreDN&&!p.apb&&C.cyber.parts.has(part)&&CY_HALVE.test(part); if(half) d=fl(d/2); { const md=moreDamage(p,part,d); d=md.d; msg+=md.txt; } const AC=A0&&A0!==ST&&isAlly(A0,ST)&&regRule(A0,"aggressiveCare")&&p.pct!=null&&p.pct>0.2?(p.pct>0.8?4:p.pct>0.6?3:p.pct>0.4?2:1):0;
       if(AC){ const hl=d*AC; ST.hp[part]=Math.min(C.maxOf(part),C.hpOf(part)+hl); msg+=part+" +"+hl+" HP (Aggressive Care: "+d+" × "+AC+")"; d=0; } else { ST.hp[part]=Math.max(0,C.hpOf(part)-d); if(d||!p.trueDmg) msg+=part+" −"+d+" HP"+rd.txt+(half?" (cybernetic: halved)":""); } p._dealt=d; if(d>0) msg+=heldHitDrop(ST,part,p.blockItem,armored); msg+=heldTargetDrop(ST,part); if(d>0&&regRule(ST,"adaptive")) ST.cur.adaptPart=part;

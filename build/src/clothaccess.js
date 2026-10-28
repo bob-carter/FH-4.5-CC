@@ -52,7 +52,7 @@ function clothAccept(p){ const k=p.cloth;
   const c=outerPieceAt(ST,k.part); if(!c) return "Nothing covers "+k.part+" any more";
   if(k.dress){ if(c.layer==="Armor") return "Armor can't be displaced"; const P=k.whole?accessibleParts(ST,c):[k.part]; P.forEach(pp=>c.parts[pp].disp=true); return c.name+" displaced ("+P.join(", ")+")"; }
   HIT_FROM=p; try{
-    if(c.layer==="Armor"&&p.type==="ATT"&&!p.apb){ const h=armorHit(p,k.part,p.dmg|0); if(h){ let t=h.txt; if(h.body>0){ const bp=clothBody(ST,k.part), cc=computeFor(ST); ST.hp[bp]=Math.max(0,cc.hpOf(bp)-h.body); t+=" · "+bp+" −"+h.body+" HP (¼ through the armor)"+heldHitDrop(ST,bp,null,true); } return t; } }
+    if(c.layer==="Armor"&&(p.type==="ATT"||p.type==="SPELL")&&!p.apb){ const h=armorHit(p,k.part,p.dmg|0); if(h){ let t=h.txt; if(h.body>0){ const bp=clothBody(ST,k.part), cc=computeFor(ST); ST.hp[bp]=Math.max(0,cc.hpOf(bp)-h.body); t+=" · "+bp+" −"+h.body+" HP (¼ through the armor)"+heldHitDrop(ST,bp,null,true); } return t; } }
     return hitClothParts(c,k.whole?accessibleParts(ST,c):[k.part],p.dmg|0).join(" · "); } finally{ HIT_FROM=null; }
 }
 let HIT_FROM=null; // the incoming roll currently hitting clothing (set by clothAccept)
