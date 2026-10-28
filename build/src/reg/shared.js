@@ -14,7 +14,7 @@ function regActs(R){ return !!R&&Object.keys(R).some(k=>!["name","order","orders
 // an Item's own events and Use (only its own record; "by hand" skips them)
 // o.vanish (materialized: Armory Creation): dropped, unequipped or destroyed, it is gone for good
 function itemEvent(st,o,ev,...a){ if(!o||o.manual) return; if(o.vanish&&["unequip","dropped","destroyed"].includes(ev)){ const i=st.items.indexOf(o); if(i>=0) st.items.splice(i,1); return itemName(o)+" vanishes (materialized)"; } const e=BYKEY[o.key]||{}, R=REGS[e.n]; if(!R) return; if(typeof R[ev]==="function") return regSafe(R,ev,()=>R[ev](st,o,...a));
-  const pe=R.applied&&e.g==="Pacification Equipment"&&peWorn(e)&&R.applied[ev==="equip"?"placed":"removed"]; if(pe&&["equip","unequip","dropped"].includes(ev)) return regSafe(R,ev,()=>pe.call(R,st,o,null)); }
+}
 const recsOf=(st,n)=>st.chars.concat(st.traits).filter(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].n===n);
 const condLabel=(o,start)=>{ const e=BYKEY[o.key]; const c=entryConds(e,o,false).find(c=>c[0].startsWith(start)); return c?c[0]:null; };
 const setCond=(o,start,v)=>{ const l=condLabel(o,start); if(!l) return; o.c=o.c||{}; o.c[l]=!!v; };

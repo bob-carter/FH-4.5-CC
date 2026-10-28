@@ -46,13 +46,38 @@ function peMeta(e){ const m=e.meta||""; const rs=m.match(/Roll Strength: (\d+)/)
 function peWorn(e){ const M=peMeta(e); return !!(M.wear||M.hole); }
 // after a landed roll: offer to place each equipped Pacification Equipment the roll can initiate (user decision, 2026-10-23)
 const PE_HOLE_OF={P:"Pussy",A:"Ass",O:"Oral",CK:"Cock",N:"Nipples"};
-function peOffer(A,T,p){ if(!A||!T||A===T) return ""; const L=(A.items||[]).filter(o=>itemActive(o)&&BYKEY[o.key].g==="Pacification Equipment"&&peRolls(BYKEY[o.key]).includes(p.type)); if(!L.length) return "";
+// the old prompt after a landed roll (AUTO peOffer, off by default): the Use picker replaces it
+function peOffer(A,T,p){ if(!auto("peOffer")||!A||!T||A===T||p.pe) return ""; const L=(A.items||[]).filter(o=>itemActive(o)&&BYKEY[o.key].g==="Pacification Equipment"&&peRolls(BYKEY[o.key]).includes(p.type)); if(!L.length) return "";
   A.prompts=A.prompts||[]; A.prompts.push({id:uid(),title:"Place equipment",text:"Your "+p.label+" landed on "+tabName(T)+". Place one of your Pacification Equipment on them?",btns:L.map(o=>({label:"Place "+itemName(o),fn:"pePlace",arg:{t:TAB_ID(T),id:o.id,type:p.type,zone:p.zone||"",part:p.part||""},cls:"primary"})).concat([{label:"Not now",fn:"none"}])}); return " · Place equipment? (prompt)"; }
 // a.at: a set part (the Rope / Steel Chains lasso)
 function pePlaceOn(A,T,o,a){ const e=BYKEY[o.key], M=peMeta(e); const part=a.at?a.at:a.type==="VIO"&&M.hole?(PE_HOLE_OF[a.zone]||peDefaultPart(e,M)):a.type==="LEW"&&!peWorn(e)?(PE_HOLE_OF[a.zone]||a.part||peDefaultPart(e,M)):peDefaultPart(e,M);
   if((o.qty||1)>1) o.qty--; else A.items.splice(A.items.indexOf(o),1);
   T.peApplied=T.peApplied||[]; const r={id:uid(),key:e.key,part,str:M.str,od:M.od,odMax:M.od,stage:0,dis:false,by:TAB_ID(A)}; T.peApplied.push(r); const x=peEvent(T,r,"placed"); peAddHook(r,A,M.init||"");
   (T.log=T.log||[]).unshift({title:"Pacification Equipment applied",body:e.n+" → "+part+" by "+tabName(A)+(M.str?" (Roll Strength "+M.str+")":"")+(x?" · "+x:""),turn:T.cur.turn,t:Date.now()}); return e.n+" placed on "+tabName(T)+" ("+part+")"; }
+// ---- applying Pacification Equipment with a roll (user rulings 2026-10-28): the roll panel's Use picks one held piece the roll can
+// initiate (one per roll; Devious Trap builds its traps from several items itself). Grapple: the piece is placed (a Restraint on the
+// targeted limb, other pieces where they go) instead of a hand binding it. Violate: the piece penetrates (p.using "Item: …"), then stays
+// in at the stage reached. Lewd: the piece is only used for that roll. Tape (item.tape) sticks another held piece onto the targeted body
+// part (taped). Targeting yourself puts it on yourself.
+function peUsable(st,k){ return (st.items||[]).filter(o=>itemActive(o)&&heldReady(o)&&BYKEY[o.key].g==="Pacification Equipment"&&!itemRec(BYKEY[o.key]).tape&&peRolls(BYKEY[o.key]).includes(k)); }
+function peTape(st){ return (st.items||[]).find(o=>itemActive(o)&&heldReady(o)&&itemRec(BYKEY[o.key]).tape)||null; }
+function peUseCtl(){ const R=ST.roll, k=R.type; if(!["GRA","LEW","VIO"].includes(k)) return "";
+  const tape=k==="GRA"?peTape(ST):null, L=peUsable(ST,k).map(o=>[o.id,itemName(o)]).concat(tape?(ST.items||[]).filter(o=>o!==tape&&itemActive(o)&&heldReady(o)&&BYKEY[o.key].g==="Pacification Equipment").map(o=>["tape:"+o.id,"Tape on: "+itemName(o)]):[]).concat(tape?[[tape.id,itemName(tape)+" (restrain)"]]:[]);
+  if(!L.length) return ""; if(R.peUse&&!L.some(x=>x[0]===R.peUse)) R.peUse="";
+  return `<div><label>Use</label>${sel("roll.peUse",[["","Own body"]].concat(L),R.peUse||"")}</div>`; }
+const peUsing=()=>{ const R=ST.roll; return ["GRA","LEW","VIO"].includes(R.type)&&!!R.peUse; };
+// the sent roll carries the piece: {id, name, key, tape}
+function pePayload(P,type){ const R=ST.roll; if(!R.peUse||!["GRA","LEW","VIO"].includes(type)) return; const tape=/^tape:/.test(R.peUse), id=R.peUse.replace(/^tape:/,""), o=ST.items.find(x=>x.id===id&&itemActive(x)&&heldReady(x)); if(!o||tape&&!peTape(ST)) return;
+  P.pe={id,name:itemName(o),key:o.key,tape:tape?1:0}; P.label+=" ("+(tape?"Tape on: ":"with ")+itemName(o)+")"; if(type==="VIO") P.using="Item: "+itemName(o); }
+// Accept (ST = target): the piece leaves the roller's hands and goes on (taped, at the Violate's stage)
+function peLand(p){ const A=tabOf(p.fromId); if(!A||!p.pe) return ""; let o=(A.items||[]).find(x=>x.id===p.pe.id)||(A.imported?(A.items||[]).find(x=>x.key===p.pe.key):null);
+  if(!o&&A.imported&&BYKEY[p.pe.key]){ o={id:uid(),key:p.pe.key,qty:1,eq:true}; (A.items=A.items||[]).push(o); }   // an imported roll: its stand-in has no inventory
+  if(!o) return p.pe.name+" is no longer with "+p.from; const e=BYKEY[o.key];
+  if(p.pe.tape){ const t=peTape(A); if(t){ if((t.qty||1)>1) t.qty--; else A.items.splice(A.items.indexOf(t),1); } const txt=pePlaceOn(A,ST,o,{type:"GRA",at:p.part}); const r=ST.peApplied[ST.peApplied.length-1]; if(r) r.taped=1; return txt+" (taped)"; }
+  if(p.type==="GRA"){ const txt=pePlaceOn(A,ST,o,{type:"GRA",at:e.s==="Restraints"?p.part:""}); const r=ST.peApplied[ST.peApplied.length-1];
+    if(r&&e.s==="Restraints"&&C.parts.some(x=>x.n===r.part)){ ST.bound[r.part]=true; (ST.boundBy=ST.boundBy||{})[r.part]={by:"",name:e.n+" ("+p.from+")",pe:r.id}; return txt+" · "+r.part+" Bound by it"+heldBoundDrop(ST,r.part); } return txt; }
+  if(p.type==="VIO"){ const txt=pePlaceOn(A,ST,o,{type:"VIO",zone:p.zone,at:PE_HOLE_OF[p.zone]||""}); const r=ST.peApplied[ST.peApplied.length-1], h=holeFor(p.zone); if(r&&h&&h in ST.pen) r.stage=ST.pen[h]|0; return txt+(r&&r.stage?" at Stage "+r.stage:""); }
+  return ""; }
 function peDefaultPart(e,M){ if(M.hole) return M.hole==="Mouth"?"Oral":M.hole; if(e.s==="Gags") return "Oral"; if(e.s==="Headwear"||e.s==="Collars") return "Head"; return "Main Body"; }
 function boundSum(){ return Object.keys(ST.bound).filter(p=>ST.bound[p]).reduce((a,p)=>a+((ST.boundStr||{})[p]|0),0); }
 function peActive(){ return (ST.peApplied||[]).filter(r=>!r.dis&&BYKEY[r.key]&&(r.odMax?r.od>0:true)); }

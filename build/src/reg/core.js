@@ -286,16 +286,16 @@ function noSacrifice(st){ return !!regFirst("noSacrifice",st); }
 function elemDmgX(st,imb){ let x=1; const t=[]; regFire("damageX",st,imb).forEach(v=>{ if(v&&v.x!=null){ x*=v.x; if(v.txt) t.push(v.txt); } }); return {x,txt:t.join(" · ")}; }
 function posChanged(st,voluntary){ regFire("moved",st,voluntary); }
 function peAddHook(r,by,init){ if(by) regFire("peApplied",by,r,init); }
-// Worn Pacification Equipment on st: [piece, record, placer] for each placed piece that still works, then each one st wears
-// themselves (an equipped Wearable / Insertable piece; placer null). "By hand" skips a piece.
+// Worn Pacification Equipment on st: [piece, record, placer] for each placed piece that still works (a piece in st's own inventory is
+// held, not worn: putting one on yourself is a Grapple / Violate with it at yourself). "By hand" skips a piece.
 function wornList(st){ const out=[];
   for(const r of st.peApplied||[]){ if(r.dis||r.manual||(r.odMax&&!(r.od>0))) continue; const e=BYKEY[r.key], R=e&&REGS[e.n]; if(R) out.push([r,R,(r.by&&tabOf(r.by))||null]); }
-  for(const o of st.items||[]){ if(!itemActive(o)||o.manual) continue; const e=BYKEY[o.key]; if(e.g!=="Pacification Equipment"||!peWorn(e)) continue; const R=REGS[e.n]; if(R) out.push([o,R,null]); }
   return out; }
 // a worn rule (record `worn: {noOral: 1}` or worn(piece) → {…}): the first worn piece that sets it
 function wornRule(st,k){ for(const [r,R] of wornList(st)){ const w=typeof R.worn==="function"?R.worn(r):R.worn; if(w&&w[k]) return R.name; } return ""; }
 // a placed piece's own event (placed / removed / escapeFail), and its Roll Strength (doubled while locked with a Special Key)
-function peEvent(st,r,ev){ if(!r||r.manual) return ""; const e=BYKEY[r.key], R=e&&REGS[e.n]; const f=R&&R.applied&&R.applied[ev]; return typeof f==="function"?regSafe(R,ev,()=>f.call(R,st,r,(r.by&&tabOf(r.by))||null))||"":""; }
+function peEvent(st,r,ev){ if(!r) return ""; if(ev==="removed"){ const b=(st.boundBy||{})[r.part]; if(b&&b.pe===r.id){ delete st.bound[r.part]; delete st.boundBy[r.part]; } }   // a limb its Restraint bound is free again
+  if(r.manual) return ""; const e=BYKEY[r.key], R=e&&REGS[e.n]; const f=R&&R.applied&&R.applied[ev]; return typeof f==="function"?regSafe(R,ev,()=>f.call(R,st,r,(r.by&&tabOf(r.by))||null))||"":""; }
 function peStr(r){ const e=BYKEY[r.key], R=e&&REGS[e.n]; return (R&&typeof R.peStr==="function"?R.peStr(r):(r.str|0))*(r.locked?2:1); }
 // Semen entering t (hole) from A (actions.js, trackers.js): semenGuard on t, then t's semen and A's cum calls, the Blessing & Curse
 // layer first; ejaculating (forced or willing): ejac

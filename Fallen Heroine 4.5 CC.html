@@ -574,7 +574,8 @@ function itemProps(e,o){ // weight, od, slot from meta or tier
   if(w===null&&itemRec(e).w!=null) w=itemRec(e).w;
   if(w===null){ const m=meta.match(/Weight: (\w+)/); w=m?(WEIGHTS[m[1]]??0):0; }
   if(od===null){ const m=meta.match(/OD:? (\d+)\/(\d+)/); od=m?+m[2]:0; }
-  let held=/\bHeld\b/.test(meta)||e.g==="Warfare", ins=/Insertable/.test(meta);
+  // Pacification Equipment is held until it is applied (a Grapple / Violate with it, or Tape): then it is on the target (peApplied)
+  const isPE=e.g==="Pacification Equipment"; let held=/\bHeld\b/.test(meta)||e.g==="Warfare"||isPE, ins=/Insertable/.test(meta)&&!isPE;
   if(itemRec(e).mode){ const m=(o&&o.mode)||"Held"; held=m==="Held"; ins=m==="Insertable"; }
   const wear=!held&&!ins;
   w=modWeight(o,w,false); od=modOD(o,od);
@@ -711,7 +712,7 @@ function compute(st){
     if(kind==="item"&&o.charityX){ const prev=scale; scale=(k,v)=>{ const r=prev?prev(k,v):v, p=parseKey(k); return p.k==="MM"&&p.op==="+"?r*o.charityX:r; }; }
     const gated=e.gate&&!entryConds(e,o,false).some((c,i)=>i===0&&(o.c||{})[c[0]]);
     let base=(hasDW&&e.dw&&e.dw.m)?e.dw.m:e.m||{};
-    const heldPE=kind==="item"&&e.g==="Pacification Equipment"&&!peWorn(e);
+    const heldPE=kind==="item"&&e.g==="Pacification Equipment";   // its effects are for whoever it is applied to
     if(!gated){
       if(!heldPE) addMods(base,src,{scale});
       const t1=tierOf(e,o,1), t2=tierOf(e,o,2);
@@ -1185,7 +1186,7 @@ function renderS2(){
   let h=renderIncoming()+(ST.prompts.length?`<div class="card prompts" style="margin-bottom:12px">${renderPrompts()}</div>`:"")+abilitiesHTML()+`<div class="grid g2">`;
   // Combat Roll card: compact, rarely used fields under "More"
   const tgtZone=`${R.vs&&tabOf(R.vs)?"":`<div><label>Target</label>${sel("roll.target",TARGETS,R.target)}</div>`}<div><label>Zone</label>${sel("roll.zone2",ZONES,R.zone2||"")}</div>`;
-  const spellBits=`${rtype.startsWith("SPELL:")?`<div><label>Spell type</label>${sel("roll.spType",[["Single","Single-Target"],["AOE","AOE"],["Omni","Omni"]],R.spType||"Single")}</div><div><label>Casting mode</label>${sel("roll.spMode",Object.keys(PK_MODES).map(k=>[k,k+" ("+PK_MODES[k][0]+")"]),R.spMode||"Normal")}</div>${spellForms(ST).length?`<div><label>Cast as</label>${sel("roll.spForm",[["","Combat Spell"]].concat(spellForms(ST).map(n=>[n,n])),spellFormOn(ST)?R.spForm:"")}</div>`:""}`:""}${ts?tsControls(ts):""}${(rtype==="ATT")?`<div><label>Weapon</label>${sel("roll.weapon",[["","Unarmed / all EPD"]].concat(weapons),R.weapon)}</div>`:""}${(()=>{ const w=swiftWhyNot(); if(w==="n/a") return ""; return w?`<div class="shrink"><label>&nbsp;</label><label class="inline muted" title="${esc(w)}"><input type="checkbox" disabled>Swift Form: use Evasion (${esc(w)})</label></div>`:`<div class="shrink"><label>&nbsp;</label>${chk("roll.swift",R.swift!==false,"Swift Form: use Evasion")}</div>`; })()}${(()=>{ const sr=curSR(); const k=sr&&!sr.spell?srKey(sr):ROLLS.includes(rtype)?rtype:rtype.startsWith("SPELL")?"ATT":ts?ts.key:null; let x=sr?srControls(sr):""; if(k) x+=imbueControls(k)+physStatusUI(k);
+  const spellBits=`${rtype.startsWith("SPELL:")?`<div><label>Spell type</label>${sel("roll.spType",[["Single","Single-Target"],["AOE","AOE"],["Omni","Omni"]],R.spType||"Single")}</div><div><label>Casting mode</label>${sel("roll.spMode",Object.keys(PK_MODES).map(k=>[k,k+" ("+PK_MODES[k][0]+")"]),R.spMode||"Normal")}</div>${spellForms(ST).length?`<div><label>Cast as</label>${sel("roll.spForm",[["","Combat Spell"]].concat(spellForms(ST).map(n=>[n,n])),spellFormOn(ST)?R.spForm:"")}</div>`:""}`:""}${ts?tsControls(ts):""}${peUseCtl()}${(rtype==="ATT")?`<div><label>Weapon</label>${sel("roll.weapon",[["","Unarmed / all EPD"]].concat(weapons),R.weapon)}</div>`:""}${(()=>{ const w=swiftWhyNot(); if(w==="n/a") return ""; return w?`<div class="shrink"><label>&nbsp;</label><label class="inline muted" title="${esc(w)}"><input type="checkbox" disabled>Swift Form: use Evasion (${esc(w)})</label></div>`:`<div class="shrink"><label>&nbsp;</label>${chk("roll.swift",R.swift!==false,"Swift Form: use Evasion")}</div>`; })()}${(()=>{ const sr=curSR(); const k=sr&&!sr.spell?srKey(sr):ROLLS.includes(rtype)?rtype:rtype.startsWith("SPELL")?"ATT":ts?ts.key:null; let x=sr?srControls(sr):""; if(k) x+=imbueControls(k)+physStatusUI(k);
       const phys=["ATT","GRA","LEW","VIO"].includes(k); const tg=(l,b,v)=>`<div class="shrink"><label>&nbsp;</label>${chk(b,v,l)}</div>`;
       if(phys&&regRule(ST,"feint")) x+=tg("Feint (roll twice, keep higher)","roll.feint",R.feint); if(k&&OFFR.includes(k)&&regRule(ST,"charge")) x+=tg("Charge! (move Near first)","roll.charge",R.charge);
       if(k==="ATT"&&regRule(ST,"trickShot")) x+=tg("Trick Shot (they must roll under)","roll.trick",R.trick); if(rtype.startsWith("SPELL:")&&R.spMode==="Rapid"&&regRule(ST,"rapidFire")) x+=tg("Rapid Fire (cast twice, 1 AP)","roll.rapidFire",R.rapidFire); return x; })()}${regRule(ST,"assassin")&&(rtype==="ATT"||rtype.startsWith("SPELL:"))?`<div class="shrink"><label>&nbsp;</label>${chk("roll.assassin",R.assassin,"Assassin ×2 (after stealth / teleport)")}</div>`:""}${(rtype.startsWith("SPELL")||rtype.startsWith("TSPELL")||rtype==="BAR")&&Object.values(PAY_SRC).some(n=>hasName(ST,n))?`<div><label>Pay Mana with</label>${sel("ui.payWith",[["MM","Mana"]].concat(Object.entries(PAY_SRC).filter(([,n])=>hasName(ST,n)).map(([k,n])=>[k,k+" ("+n+")"])),payWith())}</div>`:""}${(()=>{ const ts2=rtype.startsWith("TSPELL")?curTraitSpell():null, nm=ts2&&ts2.name; let x=""; if(nm==="Polarity Charge") x+=`<div><label>Charge</label>${sel("roll.polSign",[["+","Positive (+)"],["-","Negative (−)"]],R.polSign||"+")}</div>`; if(nm==="Inter-Dimensional Storage") x+=`<div><label>Item</label>${sel("roll.srItem",[["","— choose —"]].concat(ST.items.map(o=>[o.id,(o.label||BYKEY[o.key].n)+(o.stored?" (stored)":"")])),R.srItem||"")}</div>`; x+=moreRollUI(rtype,ts2,R); if((rtype.startsWith("SPELL")||rtype.startsWith("TSPELL"))&&womanhoodOK()) x+=`<div class="shrink"><label>&nbsp;</label>${chk("roll.womb",R.womb,"Cast with the Womb (Womanhood)")}</div>`; if((rtype==="LEW"||rtype==="VIO")&&regRule(ST,"gentle")) x+=`<div class="shrink"><label>&nbsp;</label>${chk("roll.gentle",R.gentle,"Gentle (PP only, no roll)")}</div>`; return x; })()}`;
@@ -2070,13 +2071,38 @@ function peMeta(e){ const m=e.meta||""; const rs=m.match(/Roll Strength: (\d+)/)
 function peWorn(e){ const M=peMeta(e); return !!(M.wear||M.hole); }
 // after a landed roll: offer to place each equipped Pacification Equipment the roll can initiate (user decision, 2026-10-23)
 const PE_HOLE_OF={P:"Pussy",A:"Ass",O:"Oral",CK:"Cock",N:"Nipples"};
-function peOffer(A,T,p){ if(!A||!T||A===T) return ""; const L=(A.items||[]).filter(o=>itemActive(o)&&BYKEY[o.key].g==="Pacification Equipment"&&peRolls(BYKEY[o.key]).includes(p.type)); if(!L.length) return "";
+// the old prompt after a landed roll (AUTO peOffer, off by default): the Use picker replaces it
+function peOffer(A,T,p){ if(!auto("peOffer")||!A||!T||A===T||p.pe) return ""; const L=(A.items||[]).filter(o=>itemActive(o)&&BYKEY[o.key].g==="Pacification Equipment"&&peRolls(BYKEY[o.key]).includes(p.type)); if(!L.length) return "";
   A.prompts=A.prompts||[]; A.prompts.push({id:uid(),title:"Place equipment",text:"Your "+p.label+" landed on "+tabName(T)+". Place one of your Pacification Equipment on them?",btns:L.map(o=>({label:"Place "+itemName(o),fn:"pePlace",arg:{t:TAB_ID(T),id:o.id,type:p.type,zone:p.zone||"",part:p.part||""},cls:"primary"})).concat([{label:"Not now",fn:"none"}])}); return " · Place equipment? (prompt)"; }
 // a.at: a set part (the Rope / Steel Chains lasso)
 function pePlaceOn(A,T,o,a){ const e=BYKEY[o.key], M=peMeta(e); const part=a.at?a.at:a.type==="VIO"&&M.hole?(PE_HOLE_OF[a.zone]||peDefaultPart(e,M)):a.type==="LEW"&&!peWorn(e)?(PE_HOLE_OF[a.zone]||a.part||peDefaultPart(e,M)):peDefaultPart(e,M);
   if((o.qty||1)>1) o.qty--; else A.items.splice(A.items.indexOf(o),1);
   T.peApplied=T.peApplied||[]; const r={id:uid(),key:e.key,part,str:M.str,od:M.od,odMax:M.od,stage:0,dis:false,by:TAB_ID(A)}; T.peApplied.push(r); const x=peEvent(T,r,"placed"); peAddHook(r,A,M.init||"");
   (T.log=T.log||[]).unshift({title:"Pacification Equipment applied",body:e.n+" → "+part+" by "+tabName(A)+(M.str?" (Roll Strength "+M.str+")":"")+(x?" · "+x:""),turn:T.cur.turn,t:Date.now()}); return e.n+" placed on "+tabName(T)+" ("+part+")"; }
+// ---- applying Pacification Equipment with a roll (user rulings 2026-10-28): the roll panel's Use picks one held piece the roll can
+// initiate (one per roll; Devious Trap builds its traps from several items itself). Grapple: the piece is placed (a Restraint on the
+// targeted limb, other pieces where they go) instead of a hand binding it. Violate: the piece penetrates (p.using "Item: …"), then stays
+// in at the stage reached. Lewd: the piece is only used for that roll. Tape (item.tape) sticks another held piece onto the targeted body
+// part (taped). Targeting yourself puts it on yourself.
+function peUsable(st,k){ return (st.items||[]).filter(o=>itemActive(o)&&heldReady(o)&&BYKEY[o.key].g==="Pacification Equipment"&&!itemRec(BYKEY[o.key]).tape&&peRolls(BYKEY[o.key]).includes(k)); }
+function peTape(st){ return (st.items||[]).find(o=>itemActive(o)&&heldReady(o)&&itemRec(BYKEY[o.key]).tape)||null; }
+function peUseCtl(){ const R=ST.roll, k=R.type; if(!["GRA","LEW","VIO"].includes(k)) return "";
+  const tape=k==="GRA"?peTape(ST):null, L=peUsable(ST,k).map(o=>[o.id,itemName(o)]).concat(tape?(ST.items||[]).filter(o=>o!==tape&&itemActive(o)&&heldReady(o)&&BYKEY[o.key].g==="Pacification Equipment").map(o=>["tape:"+o.id,"Tape on: "+itemName(o)]):[]).concat(tape?[[tape.id,itemName(tape)+" (restrain)"]]:[]);
+  if(!L.length) return ""; if(R.peUse&&!L.some(x=>x[0]===R.peUse)) R.peUse="";
+  return `<div><label>Use</label>${sel("roll.peUse",[["","Own body"]].concat(L),R.peUse||"")}</div>`; }
+const peUsing=()=>{ const R=ST.roll; return ["GRA","LEW","VIO"].includes(R.type)&&!!R.peUse; };
+// the sent roll carries the piece: {id, name, key, tape}
+function pePayload(P,type){ const R=ST.roll; if(!R.peUse||!["GRA","LEW","VIO"].includes(type)) return; const tape=/^tape:/.test(R.peUse), id=R.peUse.replace(/^tape:/,""), o=ST.items.find(x=>x.id===id&&itemActive(x)&&heldReady(x)); if(!o||tape&&!peTape(ST)) return;
+  P.pe={id,name:itemName(o),key:o.key,tape:tape?1:0}; P.label+=" ("+(tape?"Tape on: ":"with ")+itemName(o)+")"; if(type==="VIO") P.using="Item: "+itemName(o); }
+// Accept (ST = target): the piece leaves the roller's hands and goes on (taped, at the Violate's stage)
+function peLand(p){ const A=tabOf(p.fromId); if(!A||!p.pe) return ""; let o=(A.items||[]).find(x=>x.id===p.pe.id)||(A.imported?(A.items||[]).find(x=>x.key===p.pe.key):null);
+  if(!o&&A.imported&&BYKEY[p.pe.key]){ o={id:uid(),key:p.pe.key,qty:1,eq:true}; (A.items=A.items||[]).push(o); }   // an imported roll: its stand-in has no inventory
+  if(!o) return p.pe.name+" is no longer with "+p.from; const e=BYKEY[o.key];
+  if(p.pe.tape){ const t=peTape(A); if(t){ if((t.qty||1)>1) t.qty--; else A.items.splice(A.items.indexOf(t),1); } const txt=pePlaceOn(A,ST,o,{type:"GRA",at:p.part}); const r=ST.peApplied[ST.peApplied.length-1]; if(r) r.taped=1; return txt+" (taped)"; }
+  if(p.type==="GRA"){ const txt=pePlaceOn(A,ST,o,{type:"GRA",at:e.s==="Restraints"?p.part:""}); const r=ST.peApplied[ST.peApplied.length-1];
+    if(r&&e.s==="Restraints"&&C.parts.some(x=>x.n===r.part)){ ST.bound[r.part]=true; (ST.boundBy=ST.boundBy||{})[r.part]={by:"",name:e.n+" ("+p.from+")",pe:r.id}; return txt+" · "+r.part+" Bound by it"+heldBoundDrop(ST,r.part); } return txt; }
+  if(p.type==="VIO"){ const txt=pePlaceOn(A,ST,o,{type:"VIO",zone:p.zone,at:PE_HOLE_OF[p.zone]||""}); const r=ST.peApplied[ST.peApplied.length-1], h=holeFor(p.zone); if(r&&h&&h in ST.pen) r.stage=ST.pen[h]|0; return txt+(r&&r.stage?" at Stage "+r.stage:""); }
+  return ""; }
 function peDefaultPart(e,M){ if(M.hole) return M.hole==="Mouth"?"Oral":M.hole; if(e.s==="Gags") return "Oral"; if(e.s==="Headwear"||e.s==="Collars") return "Head"; return "Main Body"; }
 function boundSum(){ return Object.keys(ST.bound).filter(p=>ST.bound[p]).reduce((a,p)=>a+((ST.boundStr||{})[p]|0),0); }
 function peActive(){ return (ST.peApplied||[]).filter(r=>!r.dis&&BYKEY[r.key]&&(r.odMax?r.od>0:true)); }
@@ -2184,7 +2210,7 @@ function renderIncoming(){
   const L=ST.incoming||[]; if(!L.length) return "";
   return `<div class="card incoming" data-j="inc"><h4>⚔ Rolls against ${esc(tabName(ST))} <span class="r small muted">${L.length} pending</span></h4>${L.map(p=>{ const chain=defenseChain(p,C,ST); const next=chain[0]||[];
     return `<div class="prompt"><b>${esc(p.from)}</b> rolled <b>${esc(p.label)}</b> = <b>${p.total}</b>${p.top?" (top 20%)":""} at your <b>${p.cloth?esc(p.cloth.part+" clothing ("+p.cloth.name+(p.cloth.whole?", whole piece":"")+")"):esc(p.type==="VIO"?(holeFor(p.zone)||ZONENAME[p.zone]||p.zone):p.type==="LEW"?(p.part||"—")+" ("+(ZONENAME[p.zone]||p.zone)+")":(p.part||"—"))}</b>.<div class="small">If it lands: ${esc(p.cloth?clothOutText(p):p.textSpell&&p.type==="ATT"?p.textSpell+" takes effect (see its rule text)":OUT_TEXT[p.type]?OUT_TEXT[p.type](p):p.label)}.${p.tried&&p.tried.length?` <span class="muted">Already failed: ${p.tried.map(t=>esc(t)).join(", ")}.</span>`:""}</div>
-      <div class="flex" style="margin-top:6px"><button class="sm primary" data-a="incAccept" data-id="${p.id}">Accept outcome</button><button class="sm" data-a="incNegate" data-id="${p.id}">Negate</button>${contestKeys(p,next).map(([k,r])=>`<button class="sm alt" data-a="incDefend" data-id="${p.id}" data-k="${k}" title="Roll ${RNAME[r]} with this character's modifiers; ${ST.id.type==="Enemy"?"must beat":"must equal or beat"} ${p.total}${r!==k?" (Indomitable: Resistance in place of "+RNAME[k]+")":""}">Contest: ${RNAME[r]}${r!==k?" (Indomitable)":""} (d${C.dice[r]} ${sgn(C.rolls[r]?C.rolls[r].add:0)})</button>`).join("")}${reactButtons(p,next)}${rxButtons(p)}${!next.length?'<span class="small muted">No reactionary roll left to contest with.</span>':""}</div>${holdOptions(p)?`<div class="flex" style="margin-top:4px">${holdOptions(p)}</div>`:""}</div>`; }).join("")}</div>`;
+      <div class="flex" style="margin-top:6px"><button class="sm primary" data-a="incAccept" data-id="${p.id}">Accept outcome</button><button class="sm" data-a="incNegate" data-id="${p.id}">Negate</button>${contestKeys(p,next).map(([k,r])=>`<button class="sm alt" data-a="incDefend" data-id="${p.id}" data-k="${k}" title="Roll ${RNAME[r]} with this character's modifiers; ${ST.id.type==="Enemy"?"must beat":"must equal or beat"} ${p.total}${r!==k?" (Indomitable: Resistance in place of "+RNAME[k]+")":""}">Contest: ${RNAME[r]}${r!==k?" (Indomitable)":""} (d${C.dice[r]} ${sgn(C.rolls[r]?C.rolls[r].add:0)})</button>`).join("")}${reactButtons(p,next)}${rxButtons(p)}${dnButton(p)}${!next.length?'<span class="small muted">No reactionary roll left to contest with.</span>':""}</div>${holdOptions(p)?`<div class="flex" style="margin-top:4px">${holdOptions(p)}</div>`:""}</div>`; }).join("")}</div>`;
 }
 
 // ---- attacker side: who a roll is aimed at (single character, a whole Group for AOE / Whirlwind Dance, everyone for Omni)
@@ -2214,7 +2240,7 @@ function rangePenalty(spell,off,key){ const T=rollTargets(), at=r=>T.some(t=>ran
 function graNoMain(type,sr,tC,part){ if(type!=="GRA"||sr&&sr.part||part!=="Main Body") return part; const L=tC.parts.filter(x=>x.n!=="Main Body"); return (L.find(x=>/Arm/.test(x.n))||L[0]||{n:part}).n; }
 function graRollNow(){ const R=ST.roll; if(R.type==="GRA") return true; const sr=R.type.startsWith("SR:")?curSR():null; return !!(sr&&!sr.part&&srKey(sr)==="GRA"); }
 function vsControls(){
-  const R=ST.roll; const others=TABS.filter(s=>s!==ST); const selfOK=isSpellRoll();
+  const R=ST.roll; const others=TABS.filter(s=>s!==ST); const selfOK=isSpellRoll()||peUsing()&&ST.roll.type!=="LEW";
   if(R.vs===TAB_ID(ST)&&!selfOK) R.vs="";
   if(!others.length&&!selfOK) return `<div class="small muted" style="margin-top:8px">Open more characters with <b>+ New</b> or <b>Duplicate</b> in the tab bar to roll against them.</div>`;
   encNormalize(); const mode=rollMode(); const spell=R.type.startsWith("SPELL:"); const offensive=OFFR.includes(R.type)||spell||R.type.startsWith("TSPELL:");
@@ -2297,27 +2323,27 @@ function armorTarget(st,part,pick){ if(!armorCovers(st,part)) return null; const
 // the body part a clothing part sits on
 function clothBody(st,cp){ const c=computeFor(st), m=/^([LR]) (Upper|Lower) (Arm|Leg)$/.exec(cp), b=m?(m[1]==="L"?"Left ":"Right ")+m[3]:cp==="Head"?"Head":"Main Body"; return c.parts.some(x=>x.n===b)?b:"Main Body"; }
 // an Attack lands on the armor piece on cp (ST = wearer): {txt, body: the damage the body part under it takes} or null (no piece there)
-// ---- Damage Negation dice typed in by the player (AUTO dnAuto off): DN_VALS {armor, nat, shield} for the action being resolved;
-// a die without a value is rolled. dnPlan lists the dice a hit will need, with the same conditions as the damage step
-let DN_VALS=null;
-function dnRoll(k,n){ const v=DN_VALS&&DN_VALS[k]; if(v!=null&&v!==""&&+v>=1){ DN_VALS[k+"Used"]=1; return Math.min(n,Math.max(1,+v|0)); } return rnd(n); }
-const dnTag=k=>DN_VALS&&DN_VALS[k+"Used"]?" (rolled by hand)":"";
+// ---- Damage Negation on Accept (armor, the Damage Negation stat, a Shield taking it by Block). AUTO dnAuto on: rolled by themselves.
+// Off: only when the defender pressed "Damage Negation" on the incoming roll first (incDN: each die once, kept in p.dnRolled); otherwise
+// none applies. DN_MODE is set around Accept ("auto" / "rolled" / "off"); outside Accept (a won Shield Roll) the die rolls as usual.
+// dnPlan lists the dice a hit will need, with the same conditions as the damage step; DN_SUM collects what was negated for the notice
+let DN_MODE=null, DN_VALS=null, DN_SUM=[];
+const dnOn=()=>DN_MODE!=="off";
+function dnRoll(k,n){ if(DN_MODE==="rolled"){ const v=DN_VALS&&DN_VALS[k]; return v!=null?Math.min(n,Math.max(1,+v|0)):0; } return rnd(n); }
+const dnTag=k=>DN_MODE==="rolled"&&DN_VALS&&DN_VALS[k]!=null?" (rolled before Accept)":"";
+const dnNote=(label,n)=>{ if(n>0) DN_SUM.push([label,n]); };
 function dnPlan(p){ const L=[]; if(!p||p.item||!auto("recvMods")||!["ATT","SPELL"].includes(p.type)||p.textSpell||p.apb||p.ignoreDN||(p.imbue||[]).some(n=>/^Fulgur/.test(n))||!((p.dmg|0)>0)) return L;
   let cp=p.armorAt||null; if(p.cloth){ if(p.cloth.simple||p.cloth.dress) return L; const c=outerPieceAt(ST,p.cloth.part); if(!c||c.layer!=="Armor") return L; cp=p.cloth.part; }
   const part=C.parts.some(x=>x.n===p.part)?p.part:"Main Body"; cp=cp||armorTarget(ST,part,p.armorPart);
-  if(cp){ const n=armorDie(ST,cp,p); if(n) L.push({k:"armor",n,label:"Armor Damage Negation ("+cp+")"}); }
-  const sd=C.stats.DNEG|0; if(sd) L.push({k:"nat",n:sd,label:"Damage Negation stat (Natural Armor …)"});
-  const it=p.blockItem&&ST.items.find(o=>o.id===p.blockItem), bd=it&&itemRec(BYKEY[it.key]).blockDie; if(bd){ const n=bd(it,p); if(n) L.push({k:"shield",n,label:"Shield Damage Negation ("+itemName(it)+")"}); }
+  if(cp){ const n=armorDie(ST,cp,p); if(n) L.push({k:"armor",n,label:"armor"}); }
+  const sd=C.stats.DNEG|0; if(sd) L.push({k:"nat",n:sd,label:"Damage Negation stat"});
+  const it=p.blockItem&&ST.items.find(o=>o.id===p.blockItem), bd=it&&itemRec(BYKEY[it.key]).blockDie; if(bd){ const n=bd(it,p); if(n) L.push({k:"shield",n,label:itemName(it)}); }
   return L; }
-// the card: one field per die (blank = roll it for me); resolves to {k: value} or null (cancelled)
-function dnAskDice(plan,title){ return new Promise(res=>{ const m=$("#modal");
-  m.innerHTML=`<div class="box" role="dialog" aria-modal="true" style="max-width:440px"><b>${esc(title)}</b><div class="small muted" style="margin:4px 0 10px">Roll these dice and type the results; a blank field is rolled for you.</div>${plan.map((x,i)=>`<div class="flex" style="margin-top:6px"><label style="flex:1">${esc(x.label)} <b>d${x.n}</b></label><input id="dnIn${i}" class="n s" type="number" min="1" max="${x.n}" placeholder="roll"></div>`).join("")}<div class="flex" style="margin-top:14px;justify-content:flex-end"><button id="dnNo">Cancel</button><button id="dnRollAll">Roll for me</button><button class="primary" id="dnOk">Apply</button></div></div>`;
-  m.hidden=false; const done=v=>{ m.hidden=true; m.innerHTML=""; res(v); };
-  const read=()=>{ const o={}; plan.forEach((x,i)=>{ const v=$("#dnIn"+i).value; o[x.k]=v===""?null:Math.min(x.n,Math.max(1,+v|0)); }); return o; };
-  $("#dnOk").onclick=ev=>{ ev.stopPropagation(); done(read()); }; $("#dnRollAll").onclick=ev=>{ ev.stopPropagation(); done({}); }; $("#dnNo").onclick=ev=>{ ev.stopPropagation(); done(null); };
-  const f=$("#dnIn0"); if(f) f.focus(); }); }
+// the incoming card: the button (setting off), or what was rolled
+function dnButton(p){ if(auto("dnAuto")) return ""; if(p.dnRolled) return `<span class="small muted" title="Applied when you Accept">Damage Negation rolled: ${esc(p.dnRolled.txt||"")}</span>`;
+  const L=dnPlan(p); if(!L.length) return ""; return `<button class="sm" data-a="incDN" data-id="${p.id}" title="Roll these Damage Negation dice once; Accept applies them. Without this, Accept applies no Damage Negation.">Damage Negation (${esc(L.map(x=>x.label+" d"+x.n).join(" + "))})</button>`; }
 function armorHit(p,cp,d){ const c=armorAt(ST,cp); if(!c) return null; let n=0, txt="";
-  if(!p.ignoreDN&&!(p.imbue||[]).some(x=>/^Fulgur/.test(x))&&auto("recvMods")&&d>0){ const ad=armorDie(ST,cp,p); if(ad){ n=Math.min(d,dnRoll("armor",ad)); txt="Armor Damage Negation (d"+ad+dnTag("armor")+"): "+n+" negated · "; } }
+  if(!p.ignoreDN&&!(p.imbue||[]).some(x=>/^Fulgur/.test(x))&&auto("recvMods")&&d>0){ const ad=armorDie(ST,cp,p); if(ad&&dnOn()){ n=Math.min(d,dnRoll("armor",ad)); dnNote("armor",n); txt="Armor Damage Negation (d"+ad+dnTag("armor")+"): "+n+" negated · "; } }
   const a=d-n, was=effCd(c,cp); hitCloth(c,cp,a); txt+=ST.ui.lastHit; const absorbed=a>0&&effCd(c,cp)===was&&was>0;   // SP took the hit: nothing reaches the body
   return {txt,body:absorbed?0:fl(a/4)}; }
 function recvAdj(type,d,p){ if(!auto("recvMods")) return {d,txt:""}; if(regRule(ST,"directImmuneZeroPP")&&ST.cur.pp===0) return {d:0,txt:" (Godly: immune to Direct Damage at 0 PP)"};
@@ -2325,7 +2351,7 @@ function recvAdj(type,d,p){ if(!auto("recvMods")) return {d,txt:""}; if(regRule(
   const out=Math.max(0,d+r-n); return {d:out,txt:" ("+d+(r?" "+sgn(r)+" "+(sp?"Spell":"Physical")+" Damage Received":"")+(n?" −"+n+" "+(sp?"Spell":"Physical")+" Damage Negation":"")+")"}; }
 // the incoming roll as it is sent at t (also built for a stand-in target when nothing is targeted, for the roll's import code)
 function buildPayload(info,type,t,multi,tC){ const R=ST.roll;
-    const P=({id:uid(),fromId:TAB_ID(ST),from:tabName(ST),type,label:info.label+(multi?" ("+(rollMode()==="omni"?"Omni":"AOE")+")":""),total:info.total,top:info.top,bot:!!info.bot,dmg:info.dmg|0,using:R.part||"",part:graNoMain(type,info.sr,tC,info.sr&&info.sr.part?info.sr.part:multi?"Main Body":(R.vsPart||"Main Body")),multi,cloth:multi?null:clothPayload(t),item:multi?null:itemPayload(t),zone:R.vsZone||"P",bstr:50+((C.stats.BPD|0)-(tC.stats.BPD|0)),fromEnemy:ST.id.type==="Enemy",done:[],tried:[],t:Date.now(),textSpell:info.ts||null,undodge:!!(info.counter||info.unavoid),parry:!!info.parry}); itemAimDef(P); if(R.vsArmor&&!multi) P.armorPart=R.vsArmor;
+    const P=({id:uid(),fromId:TAB_ID(ST),from:tabName(ST),type,label:info.label+(multi?" ("+(rollMode()==="omni"?"Omni":"AOE")+")":""),total:info.total,top:info.top,bot:!!info.bot,dmg:info.dmg|0,using:R.part||"",part:graNoMain(type,info.sr,tC,info.sr&&info.sr.part?info.sr.part:multi?"Main Body":(R.vsPart||"Main Body")),multi,cloth:multi?null:clothPayload(t),item:multi?null:itemPayload(t),zone:R.vsZone||"P",bstr:50+((C.stats.BPD|0)-(tC.stats.BPD|0)),fromEnemy:ST.id.type==="Enemy",done:[],tried:[],t:Date.now(),textSpell:info.ts||null,undodge:!!(info.counter||info.unavoid),parry:!!info.parry}); itemAimDef(P); if(!info.sr) pePayload(P,type); if(R.vsArmor&&!multi) P.armorPart=R.vsArmor;
     if(info.pierce&&info.pierce.length){ P.pierce=info.pierce.slice(); P.noBar=1; P.bypass=[...new Set(info.bypass)]; }
     if(info.spellForm){ P.spellForm=info.spellForm.name; if(info.spellForm.info) Object.assign(P,info.spellForm.info()); }
     if(info.sr){ const S=info.sr; P.sr=S.name; if(S.def) P.def=S.def.slice(); if(S.defDice) P.defDice=S.defDice; if(S.zone) P.zone=S.zone; if(S.info) Object.assign(P,S.info()); }
@@ -2407,7 +2433,7 @@ const ENC_ACT={
       // armor Damage Negation and the Damage Negation stat (Natural Armor, Scaly Defense): Physical Attacks only; not Armor Piercing / Fulgur
       let armored=false; if((p.type==="ATT"||p.type==="SPELL")&&!p.textSpell&&!p.apb&&d>0){ const cp=p.armorAt||armorTarget(ST,part,p.armorPart); HIT_FROM=p; let h; try{ h=cp&&armorHit(p,cp,d); } finally{ HIT_FROM=null; } if(h){ armored=true; msg+=h.txt+" · "+part+" takes ¼ through the armor · "; d=h.body; } }
       // the Damage Negation stat (Natural Armor …): Attacks and Combat Spells
-      if((p.type==="ATT"||p.type==="SPELL")&&!p.textSpell&&!p.apb&&!p.ignoreDN&&!(p.imbue||[]).some(n=>/^Fulgur/.test(n))&&auto("recvMods")&&d>0){ const sd=C.stats.DNEG|0; const n=sd?dnRoll("nat",sd):0; if(sd){ const was=d; d=Math.max(0,d-n); msg+="Damage Negation (d"+sd+dnTag("nat")+"): "+Math.min(n,was)+" negated · "; } }
+      if((p.type==="ATT"||p.type==="SPELL")&&!p.textSpell&&!p.apb&&!p.ignoreDN&&!(p.imbue||[]).some(n=>/^Fulgur/.test(n))&&auto("recvMods")&&d>0&&dnOn()){ const sd=C.stats.DNEG|0; const n=sd?dnRoll("nat",sd):0; if(sd){ dnNote("Damage Negation stat",Math.min(n,d)); const was=d; d=Math.max(0,d-n); msg+="Damage Negation (d"+sd+dnTag("nat")+"): "+Math.min(n,was)+" negated · "; } }
       const rd=p.ignoreDN?{d:d+((p.type==="SPELL"?C.stats.SDR:C.stats.PDR)|0),txt:" (Fulgur: Damage Negation ignored)"}:recvAdj(p.type,d,p); d=rd.d; const fh=fxOnHit(part,d); d=fh[0]; rd.txt+=fh[1]; const half=auto("recvMods")&&!p.ignoreDN&&!p.apb&&C.cyber.parts.has(part)&&CY_HALVE.test(part); if(half) d=fl(d/2); { const md=moreDamage(p,part,d); d=md.d; msg+=md.txt; } const AC=A0&&A0!==ST&&isAlly(A0,ST)&&regRule(A0,"aggressiveCare")&&p.pct!=null&&p.pct>0.2?(p.pct>0.8?4:p.pct>0.6?3:p.pct>0.4?2:1):0;
       if(AC){ const hl=d*AC; ST.hp[part]=Math.min(C.maxOf(part),C.hpOf(part)+hl); msg+=part+" +"+hl+" HP (Aggressive Care: "+d+" × "+AC+")"; d=0; } else { ST.hp[part]=Math.max(0,C.hpOf(part)-d); if(d||!p.trueDmg) msg+=part+" −"+d+" HP"+rd.txt+(half?" (cybernetic: halved)":""); } p._dealt=d; if(d>0) msg+=heldHitDrop(ST,part,p.blockItem,armored); msg+=heldTargetDrop(ST,part); if(d>0&&regRule(ST,"adaptive")) ST.cur.adaptPart=part;
       (p.multiParts||[]).filter(x=>x!==part&&C.parts.some(q=>q.n===x)).forEach(x=>{ ST.hp[x]=Math.max(0,C.hpOf(x)-d); msg+=" · "+x+" −"+d+" HP"; });
@@ -2416,10 +2442,12 @@ const ENC_ACT={
       if(d>0&&charged(ST)&&A0&&regRule(A0,"staticBurst")){ const g=groupOf(ST); (g?g.members.map(tabOf):[]).filter(x=>x&&x!==ST&&isAlly(x,ST)).forEach(x=>addEffect(x,{name:"Static Burst",src:tabName(A0),mods:{OFF:-10,REACT:-10,RES:-10},turns:1})); msg+=" · Static Burst on "+tabName(ST)+"'s group"; }
       if(p.type==="ATT"&&charged(ST)) msg+=" · "+chargeDrop(TAB_ID(ST))+" (Successful Attack)";
       if(d>0&&regRule(ST,"masochist")&&!(ST.ejac.refractory>0)) prompt_("Masochist","The hit lets you make a Lewd or Violate Roll for a Willing Ejaculation regardless of PP.",[{label:"OK",fn:"none"}]); if(ST.hp[part]<=0){ const sb=sustainBreak(ST,part+" at 0 HP"); if(sb) msg+=" · "+sb; } const A=tabOf(p.fromId); if(A) msg+=penInterruptCheck(ST,A,p,d); C=compute(ST); if(ST.id.type==="Enemy"&&C.hpOf("Main Body")<=0&&regRule(ST,"avatar")) msg+=" · Avatar: not Defeated, its Traits are disabled"; else if(ST.id.type==="Enemy"&&C.hpOf("Main Body")<=0&&releaseAll(ST)) msg+=" · defeated: lets go of everyone"; }
+    else if(p.type==="GRA"&&p.pe){ msg=peLand(p)+heldTargetDrop(ST,p.part); }
     else if(p.type==="GRA"){ ST.bound[p.part]=true; ST.boundStr=ST.boundStr||{}; ST.boundStr[p.part]=p.bstr; ST.boundBy=ST.boundBy||{}; ST.boundBy[p.part]={by:p.fromId,name:p.from}; ST.boundBy[p.part].with=p.using||""; msg=p.part+" Bound (strength "+p.bstr+")"+bcBound(p)+heldBoundDrop(ST,p.part)+heldTargetDrop(ST,p.part); }
     else if(p.type==="LEW"||p.type==="VIO"){ const R=ST.roll; R.zone=p.zone; R.src=p.type==="LEW"?"Lewd":"Violate"; const h=holeFor(p.zone); if(p.type==="VIO"&&h&&h in ST.pen&&!p.noPen){ const lim=Math.min(ST.penMax??6,/^Item:/.test(p.using||"")?5:9), was=ST.pen[h]|0; ST.pen[h]=Math.min(lim,was+1); ST.penBy=ST.penBy||{}; ST.penBy[h]={by:p.fromId,name:p.from,with:p.using||"Cock"}; msg=h+" penetration Stage "+ST.pen[h]+(was>=lim?" (held at the character's limit)":"")+" · "; { const AF=tabOf(p.fromId); if(AF&&/Arm/.test(p.using||"")&&(h==="Pussy"||h==="Ass")&&ST.pen[h]>=5&&regRule(AF,"fistDeep")&&!(ENC.fistDeep||[]).some(f=>f.t===TAB_ID(ST)&&f.hole===h)){ (ENC.fistDeep=ENC.fistDeep||[]).push({t:TAB_ID(ST),hole:h,side:sideOf(AF),by:p.fromId}); msg+="Fist Deep: +30 Violate (Cock / Tentacle) on this "+h+" for "+tabName(AF)+"'s team · "; } } } C=compute(ST); msg+=bcLewd(p); const A1=tabOf(p.fromId); if(A1&&p.type==="VIO"&&regRule(A1,"gSpot")&&(ST.pen.Pussy|0)>=4&&holeFor(p.zone)==="Pussy") ST.cur.sensMul=4; if(A1&&regRule(A1,"lewdHealing")) ST.cur.lewdHeal=1;
       if(p.gentle){ const n=C.dice.SEN; if(auto("sensPP")) ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+n); msg+="Gentle Lover: +"+n+" PP without a Sensitivity Roll"; } else if(p.noSens) msg+="Sensitivity Roll held back"; else { const kc=R.cloth; if(p.bareSkin) R.cloth="0"; if(p.noNegSens) ST.cur.noNegSens=1; const ex=(p.sensBonus|0); ST.cur.lastHit=p.total|0; if(p.ppX) ST.cur.ppX=p.ppX; if(p.sexDmgX){ ST.cur.sexDmgX=p.sexDmgX; ST.cur.manaX=(ST.cur.manaX??1)*p.sexDmgX; } if(p.sensCut) ST.cur.sensCut=p.sensCut; if(p.bloom) ST.cur.bloomX=1; if(p.barPen) ST.cur.barPenX=1; if(p.milker){ const lac=ST.status.some(s=>s.name==="Lactating"); const lj=lac&&!!regFirst("lactManaFree",ST); if(lac&&!lj) ST.cur.lactX=(ST.cur.lactX??1)*3; if(lj) msg+="Lajja: no Mana lost from Lactation · "; else if(regBoost(tabOf(p.fromId),"milkerLactates")){ if(!lac&&lactForce(ST)) lactCause(ST,"Milker Tentacle"); const r=rnd(25); ST.cur.mm=Math.max(0,ST.cur.mm-r); msg+="Milker Tentacle: Lactating, d25 = "+r+" Mana lost · "; } else if(lac) msg+="Milker Tentacle: Lactation Mana loss ×3 · "; } doSensRoll(ex,"from "+p.from); const s1=R.lastS?R.lastS.total:""; if((p.zone==="B"||p.zone==="N")&&ST.status.some(s=>s.name==="Lactating")){ const A=tabOf(p.fromId), mc=A?milkContact(A,ST,false):""; if(mc) msg+=mc.slice(3)+" · "; }   /* the sprayed Milk touches whoever stimulated them */ if(p.doubleSens){ if(p.ppX) ST.cur.ppX=p.ppX; doSensRoll(ex,"from "+p.from+" (second roll)"); } R.cloth=kc; msg+="Sensitivity Roll "+s1+(p.doubleSens?" and "+(R.lastS?R.lastS.total:""):"")+(ex?" (+"+ex+")":""); } openSec(ST,"s2"); }
     else if(p.type==="CUR"){ msg=curseLanded(p); openSec(ST,"s8"); }
+    if(p.type==="VIO"&&p.pe) msg+=" · "+peLand(p);
     if(S&&S.land){ const t=S.land(p); if(t) msg+=" · "+t; }
     if((p.type==="LEW"||p.type==="VIO")&&ST.roll.lastS&&ST.roll.lastS.total>=56){ const A2=tabOf(p.fromId); if(A2&&regRule(A2,"levelDrain")&&!p.gentle&&!p.noSens&&!resCheck(ST,ST.roll.lastS.total,"Level Drain")){ ST.lvl.level=Math.max(1,ST.lvl.level-1); ST.cur.drained=(ST.cur.drained|0)+1; msg+=" · Level Drain: −1 Level (restored after battle)"; } }
     msg+=onLanded(p,p._dealt|0);
@@ -3056,7 +3084,7 @@ const AUTO_INFO=[
     ["sensDmg","Main Body damage","Sensitivity results damage the Main Body."],["sensTemp","Temporary penalties","Sensitivity results add their temporary roll penalties."]]],
   ["End Turn",[["turnAP","AP resets","AP refills to the maximum."],["turnMR","Mana Recovery","MR is added (or drained by Mana Burn)."],
     ["turnTimers","Effect timers count down","Status and temporary effect durations go down by 1 and expire."],["turnOther","Other counters","Refractory period, pregnancy and Mana Aura upkeep advance."]]],
-  ["Incoming rolls",[["dnAuto","Damage Negation dice roll themselves","Armor, Natural Armor and Shield Damage Negation dice are rolled without asking. Off by default: accepting a hit asks for them first (Roll for me rolls any you leave blank)."],["recvMods","Damage adjustments","Damage Received, Damage Negation, Godly and cybernetic halving are applied when a hit is accepted."],
+  ["Incoming rolls",[["peOffer","Offer to place equipment after a landed roll","The old way: after a Grapple / Lewd / Violate lands, ask whether to place a held piece of Pacification Equipment. Off by default: pick the piece in the roll panel's Use instead."],["dnAuto","Damage Negation applies itself","On: Accept rolls and applies the armor, Damage Negation stat and Block-Shield dice by itself. Off (default): an incoming hit shows a Damage Negation button that rolls them once; Accept applies them only if it was pressed."],["recvMods","Damage adjustments","Damage Received, Damage Negation, Godly and cybernetic halving are applied when a hit is accepted."],
     ["counterAuto","Counter Dodge hits automatically","Undodgeable Counter Dodge rolls are applied to the target without a prompt."],
     ["autoReact","Automatic reactions","Reactions the rules make automatic take an incoming roll as it arrives (Wall)."],
     ["openOnIncoming","Open the Actions and Reactions","The Actions and Reactions opens when a roll arrives."]]],
@@ -3071,7 +3099,7 @@ const AUTO_INFO=[
     ["regPrompts","Trait pop-up questions","Questions entries raise on their own (Cleave, Cracked, Reroute …). Off: the question is written to the log instead."]]],
   ["Sheet",[["notifyAuto","Notify automatic changes","After an action, a card lists what the sheet did on its own: new Status Effects and effects, Bound or penetrated parts, items gained or placed, questions and forced rolls, automatic Sensitivity Rolls."],["lockSweep","Clean up locked Characteristics","After Genitals or a Main change, offer to remove Characteristics that no longer qualify."]]]
 ];
-const AUTO={}; AUTO_INFO.forEach(([,L])=>L.forEach(([k])=>AUTO[k]=true)); AUTO.orgasmAuto=false; AUTO.dnAuto=false;   // opt-in
+const AUTO={}; AUTO_INFO.forEach(([,L])=>L.forEach(([k])=>AUTO[k]=true)); AUTO.orgasmAuto=false; AUTO.dnAuto=false; AUTO.peOffer=false;   // opt-in
 const auto=k=>AUTO[k]!==false;
 function openAutoSettings(){ $("#modal").innerHTML=`<div class="box autoset" style="max-width:640px"><h3 style="margin-top:0">Automation settings</h3><p class="small muted">Turn off anything you'd rather track by hand. These apply to every character in this browser.</p>
   ${AUTO_INFO.map(([g,L])=>`<h4 style="margin:12px 0 4px">${esc(g)}</h4>${L.map(([k,l,d])=>`<label class="autorow"><input type="checkbox" data-a="autoSet" data-ev="change" data-k="${k}" ${auto(k)?"checked":""}><span><b>${esc(l)}</b><br><span class="small muted">${esc(d)}</span></span></label>`).join("")}`).join("")}
@@ -4111,16 +4139,16 @@ function noSacrifice(st){ return !!regFirst("noSacrifice",st); }
 function elemDmgX(st,imb){ let x=1; const t=[]; regFire("damageX",st,imb).forEach(v=>{ if(v&&v.x!=null){ x*=v.x; if(v.txt) t.push(v.txt); } }); return {x,txt:t.join(" · ")}; }
 function posChanged(st,voluntary){ regFire("moved",st,voluntary); }
 function peAddHook(r,by,init){ if(by) regFire("peApplied",by,r,init); }
-// Worn Pacification Equipment on st: [piece, record, placer] for each placed piece that still works, then each one st wears
-// themselves (an equipped Wearable / Insertable piece; placer null). "By hand" skips a piece.
+// Worn Pacification Equipment on st: [piece, record, placer] for each placed piece that still works (a piece in st's own inventory is
+// held, not worn: putting one on yourself is a Grapple / Violate with it at yourself). "By hand" skips a piece.
 function wornList(st){ const out=[];
   for(const r of st.peApplied||[]){ if(r.dis||r.manual||(r.odMax&&!(r.od>0))) continue; const e=BYKEY[r.key], R=e&&REGS[e.n]; if(R) out.push([r,R,(r.by&&tabOf(r.by))||null]); }
-  for(const o of st.items||[]){ if(!itemActive(o)||o.manual) continue; const e=BYKEY[o.key]; if(e.g!=="Pacification Equipment"||!peWorn(e)) continue; const R=REGS[e.n]; if(R) out.push([o,R,null]); }
   return out; }
 // a worn rule (record `worn: {noOral: 1}` or worn(piece) → {…}): the first worn piece that sets it
 function wornRule(st,k){ for(const [r,R] of wornList(st)){ const w=typeof R.worn==="function"?R.worn(r):R.worn; if(w&&w[k]) return R.name; } return ""; }
 // a placed piece's own event (placed / removed / escapeFail), and its Roll Strength (doubled while locked with a Special Key)
-function peEvent(st,r,ev){ if(!r||r.manual) return ""; const e=BYKEY[r.key], R=e&&REGS[e.n]; const f=R&&R.applied&&R.applied[ev]; return typeof f==="function"?regSafe(R,ev,()=>f.call(R,st,r,(r.by&&tabOf(r.by))||null))||"":""; }
+function peEvent(st,r,ev){ if(!r) return ""; if(ev==="removed"){ const b=(st.boundBy||{})[r.part]; if(b&&b.pe===r.id){ delete st.bound[r.part]; delete st.boundBy[r.part]; } }   // a limb its Restraint bound is free again
+  if(r.manual) return ""; const e=BYKEY[r.key], R=e&&REGS[e.n]; const f=R&&R.applied&&R.applied[ev]; return typeof f==="function"?regSafe(R,ev,()=>f.call(R,st,r,(r.by&&tabOf(r.by))||null))||"":""; }
 function peStr(r){ const e=BYKEY[r.key], R=e&&REGS[e.n]; return (R&&typeof R.peStr==="function"?R.peStr(r):(r.str|0))*(r.locked?2:1); }
 // Semen entering t (hole) from A (actions.js, trackers.js): semenGuard on t, then t's semen and A's cum calls, the Blessing & Curse
 // layer first; ejaculating (forced or willing): ejac
@@ -4212,7 +4240,7 @@ function regActs(R){ return !!R&&Object.keys(R).some(k=>!["name","order","orders
 // an Item's own events and Use (only its own record; "by hand" skips them)
 // o.vanish (materialized: Armory Creation): dropped, unequipped or destroyed, it is gone for good
 function itemEvent(st,o,ev,...a){ if(!o||o.manual) return; if(o.vanish&&["unequip","dropped","destroyed"].includes(ev)){ const i=st.items.indexOf(o); if(i>=0) st.items.splice(i,1); return itemName(o)+" vanishes (materialized)"; } const e=BYKEY[o.key]||{}, R=REGS[e.n]; if(!R) return; if(typeof R[ev]==="function") return regSafe(R,ev,()=>R[ev](st,o,...a));
-  const pe=R.applied&&e.g==="Pacification Equipment"&&peWorn(e)&&R.applied[ev==="equip"?"placed":"removed"]; if(pe&&["equip","unequip","dropped"].includes(ev)) return regSafe(R,ev,()=>pe.call(R,st,o,null)); }
+}
 const recsOf=(st,n)=>st.chars.concat(st.traits).filter(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].n===n);
 const condLabel=(o,start)=>{ const e=BYKEY[o.key]; const c=entryConds(e,o,false).find(c=>c[0].startsWith(start)); return c?c[0]:null; };
 const setCond=(o,start,v)=>{ const l=condLabel(o,start); if(!l) return; o.c=o.c||{}; o.c[l]=!!v; };
@@ -4825,7 +4853,8 @@ REG("Incantation",{
 });
 REG("Indomitable",{
   rules: {indomitable:1},   // Resistance rolled wherever Evasion / Escape / Struggle would be (incDefend, escapeRoll)
-  reaction: {when:p=>["ATT","SPELL"].includes(p.type)&&(p.dmg|0)>0&&!computeFor(ST).dice.disabled.has("EVA"),label:"Indomitable (Resistance negates damage)",run:p=>{ const r=rollTotal(ST,"RES"); const was=p.dmg|0; p.dmg=Math.max(0,was-r.total); return {txt:"Resistance "+r.total+": damage "+was+" → "+p.dmg+(p.dmg?"":" (Physical / Pure Elemental Status Effects negated)")+" · now Accept the hit"}; }}
+  // once per attack (p.indoDone)
+  reaction: {when:p=>["ATT","SPELL"].includes(p.type)&&(p.dmg|0)>0&&!p.indoDone&&!computeFor(ST).dice.disabled.has("EVA"),label:"Indomitable (Resistance negates damage)",run:p=>{ p.indoDone=1; const r=rollTotal(ST,"RES"); const was=p.dmg|0; p.dmg=Math.max(0,was-r.total); return {txt:"Resistance "+r.total+": damage "+was+" → "+p.dmg+(p.dmg?"":" (Physical / Pure Elemental Status Effects negated)")+" · now Accept the hit"}; }}
 });
 REG("Intimidation",{
   order:5,
@@ -9104,7 +9133,7 @@ function shieldDie(o){ const ip=itemProps(BYKEY[o.key],o), pf=ipState(ST); let d
 function shieldTake(o,p){ const ip=itemProps(BYKEY[o.key],o); const dnD=shieldDie(o);
   // Shield Mastery: an attacker's roll in the bottom 20% does no damage to the Shield
   if(hasName(ST,"Shield Mastery")&&(p.bot||pctOf(p)<=0.2)) return "blocked with "+itemName(o)+" (Shield Mastery: their bottom-20% roll does no damage)";
-  const fulgur=(p.imbue||[]).some(n=>/^Fulgur/.test(n)); const dn=dnD&&!fulgur?dnRoll("shield",dnD):0, d=Math.max(0,(p.dmg|0)-dn), out=[];
+  const fulgur=(p.imbue||[]).some(n=>/^Fulgur/.test(n)); const dn=dnD&&!fulgur&&dnOn()?dnRoll("shield",dnD):0, d=Math.max(0,(p.dmg|0)-dn), out=[]; dnNote(itemName(o),Math.min(dn,p.dmg|0));
   if(dn) out.push("Damage Negation d"+dnD+" = "+dn+dnTag("shield")); if(fulgur&&dnD) out.push("Fulgur bypasses its Damage Negation");
   if(d>0&&(p.type==="ATT"||p.type==="SPELL")){ const mx=ip.od||0, cur=o.od??mx; o.od=Math.max(0,cur-d); out.push("Shield OD "+cur+" → "+o.od); if(mx&&o.od<=0){ ST.items.splice(ST.items.indexOf(o),1); out.push("the Shield breaks (it still protects this time)"); } }
   // the limb takes a quarter (Fulgur: the full damage); on an Arm, Lower Arm Armor absorbs it instead (and the Shield stays held)
@@ -9121,8 +9150,9 @@ REG("Shield Bearer",{
   item: {shield:1,blockTake:(o,p)=>shieldTake(o,p),blockDie:(o,p)=>(p.imbue||[]).some(n=>/^Fulgur/.test(n))||hasName(ST,"Shield Mastery")&&(p.bot||pctOf(p)<=0.2)?0:shieldDie(o)},
   proficiency: ["Shield Damage Negation is doubled.","Shield Damage Negation is halved (rounded down)."],
   // against any Offensive Roll (not Rune Trap / Devious Trap): a Shield Roll (d100). Won, the Shield takes the hit (shieldTake)
-  reaction: {dnPlan:p=>{ const o=shieldFor(p), n=o&&!(p.imbue||[]).some(x=>/^Fulgur/.test(x))&&!(hasName(ST,"Shield Mastery")&&(p.bot||pctOf(p)<=0.2))?shieldDie(o):0; return n?[{k:"shield",n,label:"Shield Damage Negation ("+itemName(o)+", if the Shield Roll wins)"}]:[]; },
-    has:()=>ST.items.some(o=>o.eq&&!o.dropped&&itemIs(o,"shield")&&heldReady(o)),when:p=>(OFFR.includes(p.type)||p.type==="SPELL")&&!["Rune Trap","Devious Trap"].includes(p.sr)&&!(p.pierce&&p.pierce.length),roll:"SHD",label:"Shield (d100)",
+  // once per attack (p.tried)
+  reaction: {
+    has:()=>ST.items.some(o=>o.eq&&!o.dropped&&itemIs(o,"shield")&&heldReady(o)),when:p=>(OFFR.includes(p.type)||p.type==="SPELL")&&!["Rune Trap","Devious Trap"].includes(p.sr)&&!(p.pierce&&p.pierce.length)&&!(p.tried||[]).some(x=>/^Shield/.test(x)),roll:"SHD",label:"Shield (d100)",
     win:p=>{ const o=shieldFor(p); return o?shieldTake(o,p):""; }}
 });
 REG("Something of Note",{
@@ -9251,7 +9281,7 @@ const VIBE={"Wand Vibrator":{best:1},"Rabbit Vibrator":{best:1,clitAt:4},"Clitor
 function vibeGo(w,r,name){ const V=VIBE[name], z=V.zone||peZone(r); let t=V.best?sensBest(w,z,V.mod||0,name):sensAs(w,z,V.mod||0,name); if(V.clitAt&&(r.stage|0)>=V.clitAt) t+=" · "+sensAs(w,"CT",0,name+" (clit)"); return t; }
 const vibeUI=(st,r,j)=>chk(`peApplied.${j}.off`,!!r.off,"switched off");
 const vibeAuto=name=>({turnStart(w,r,by,notes){ if(!r.off) notes.push(name+": "+vibeGo(w,r,name)); }});
-const vibeHeld=(name,rolls)=>function(A,o,T,p){ if(T&&rolls.includes(p.type)) return name+": "+vibeGo(T,{part:{P:"Pussy",A:"Ass",O:"Oral",CK:"Cock",N:"Nipples",B:"Breasts",CT:"Clit"}[p.zone]||"",stage:0},name); };
+const vibeHeld=(name,rolls)=>function(A,o,T,p){ if(T&&rolls.includes(p.type)&&p.pe&&p.pe.id===o.id) return name+": "+vibeGo(T,{part:{P:"Pussy",A:"Ass",O:"Oral",CK:"Cock",N:"Nipples",B:"Breasts",CT:"Clit"}[p.zone]||"",stage:0},name); };
 REG("Bullet Vibrator",{ order:5, peUI:vibeUI, mods(st,o){ return [["VIO",20,"Bullet Vibrator"]]; } });
 REG("Clit Ring Vibrator",{ order:5, peUI:vibeUI, applied:vibeAuto("Clit Ring Vibrator") });
 REG("Clitoral Vibrator",{ order:5, landed:vibeHeld("Clitoral Vibrator",["LEW"]) });
@@ -9288,6 +9318,10 @@ REG("Special Key",{
   use: {cost:{AP:1},run(st,o){ const L=keyTargets(st); const x=L.find(([T,r])=>r.id===o.keyFor)||L[0]; if(!x) return false; const [T,r,e]=x; r.locked=!r.locked; return e.n+" on "+tabName(T)+(r.locked?" locked (Roll Strength ×2)":" unlocked"); }}
 });
 REG("Tape",{
+  item: {tape:1},
+  order:5,
+  // a taped Vibrator that is switched on goes off once a turn by itself
+  always: {turnStart(st,notes){ (st.peApplied||[]).forEach(r=>{ const e=BYKEY[r.key]; if(r.taped&&!r.off&&!r.dis&&e&&VIBE[e.n]&&!VIBE[e.n].auto) notes.push(e.n+" (taped): "+vibeGo(st,r,e.n)); }); }},
   // up to four applications on one body part: +25 Roll Strength each
   stack: 4,
   peStr: r=>25*Math.max(1,r.stk|0)
@@ -10977,7 +11011,7 @@ const yes=v=>/^(yes|y|true|1)$/i.test(String(v||"").trim());
 const asc=v=>String(v).replace(/[–—−]/g,"-").replace(/[×]/g,"x").replace(/[÷]/g,"/").replace(/[→]/g,"->").replace(/\s*·\s*/g,"; ").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[^\x20-\x7e]/g,"");
 const txtVal=v=>v===true?"yes":v===false?"no":Array.isArray(v)?v.map(asc).join(", "):typeof v==="object"&&v?asc(JSON.stringify(v)):asc(v);
 // payload fields that have their own line (the rest go on Other:)
-const TXT_DONE=new Set(["type","label","total","top","bot","dmg","using","part","zone","multi","bstr","fromEnemy","textSpell","undodge","parry","pct","imbue","pstat","pstatG","sr","def","tier","dmgPot","dmgPotBase","sensBonus","under","cloth","item","multiParts","pierce","noBar","bypass","apb","statusSure","str50","ignoreDN","dnPierce","bareSkin","noNegSens","apbCloth","apbPart"]);
+const TXT_DONE=new Set(["type","label","total","top","bot","dmg","using","part","zone","multi","bstr","fromEnemy","textSpell","undodge","parry","pct","imbue","pstat","pstatG","sr","def","tier","dmgPot","dmgPotBase","sensBonus","under","cloth","item","multiParts","pierce","noBar","bypass","apb","statusSure","str50","ignoreDN","dnPierce","bareSkin","noNegSens","apbCloth","apbPart","pe"]);
 function rollText(r,d){ const p=r.p, L=["FH ROLL","From: "+txtVal(d.from)+" ("+(d.type||"Heroine")+")","Roll: "+(p.type==="SPELL"?"Spell":RNAME[p.type]||p.type)];
   if(p.label&&p.label!==defLabel(p.type)) L.push("Name: "+txtVal(p.label));
   L.push("Target: "+(r.target?txtVal(r.target):"none"));
@@ -10987,7 +11021,7 @@ function rollText(r,d){ const p=r.p, L=["FH ROLL","From: "+txtVal(d.from)+" ("+(
   if(p.imbue&&p.imbue.length) L.push("Imbue: "+txtVal(p.imbue)); if(p.pstat) L.push("Status: "+txtVal(p.pstat)+(p.pstatG?" (guaranteed)":"")); if(p.statusSure) L.push("Status Effects guaranteed: yes"); if(p.str50) L.push("Status at Strength 50: yes");
   if(p.def) L.push("Defend with: "+(p.def.length?p.def.map(k=>RNAME[k]||k).join(", "):"none")); if(p.undodge) L.push("Unavoidable: yes"); if(p.parry) L.push("Parry counter: yes"); if(p.apb) L.push("Armor Piercing: yes");
   // Damage Negation and clothing / armor
-  if(p.ignoreDN) L.push("Ignores Damage Negation: yes"); if(p.dnPierce) L.push("Damage Negation pierced: "+p.dnPierce); if(p.apbCloth) L.push("Clothing share: "+p.apbCloth+(p.apbPart?" ("+p.apbPart+")":"")); if(p.bareSkin) L.push("Ignores clothing: yes"); if(p.noNegSens) L.push("Ignores negative Sensitivity modifiers: yes");
+  if(p.pe) L.push("Equipment: "+p.pe.name+(p.pe.tape?" (taped)":"")); if(p.ignoreDN) L.push("Ignores Damage Negation: yes"); if(p.dnPierce) L.push("Damage Negation pierced: "+p.dnPierce); if(p.apbCloth) L.push("Clothing share: "+p.apbCloth+(p.apbPart?" ("+p.apbPart+")":"")); if(p.bareSkin) L.push("Ignores clothing: yes"); if(p.noNegSens) L.push("Ignores negative Sensitivity modifiers: yes");
   if(p.pierce&&p.pierce.length) L.push("Pierces: "+txtVal(p.pierce)); if(p.noBar) L.push("Past Mana Barrier: yes"); if(p.bypass&&p.bypass.length) L.push("Bypasses: "+txtVal(p.bypass));
   if(p.bstr!=null&&p.bstr!==50) L.push("Bound Strength: "+p.bstr); if(p.multi) L.push("Area: yes"); if(p.multiParts) L.push("All parts: "+txtVal(p.multiParts));
   if(p.dmgPot!=null) L.push("Damage Potential: "+p.dmgPot+(p.dmgPotBase!=null&&p.dmgPotBase!==p.dmgPot?" (base "+p.dmgPotBase+")":"")); if(p.sensBonus) L.push("Sensitivity bonus: "+p.sensBonus); if(p.under) L.push("Roll under: yes");
@@ -11018,6 +11052,7 @@ function parseText(txt){ const blocks=String(txt||"").split(/^\s*(?=FH (?:ROLL|E
     p.dmg=parseInt(g("damage")||"0",10)||0; p.zone=ZN_INV[(g("zone")||"").toLowerCase()]||"P"; p.part=g("part")||"Main Body"; if(g("using")) p.using=g("using"); if(g("special")) p.sr=g("special"); if(g("spell")) p.textSpell=g("spell"); if(g("tier")) p.tier=g("tier");
     if(g("imbue")) p.imbue=list(g("imbue")); if(g("status")){ p.pstat=g("status").replace(/\s*\(guaranteed\)/i,""); p.pstatG=/guaranteed/i.test(g("status"))?1:0; } if(yes(g("status effects guaranteed"))) p.statusSure=1; if(yes(g("status at strength 50"))) p.str50=1;
     if(g("defend with")) p.def=/^none$/i.test(g("defend with"))?[]:list(g("defend with")).map(x=>RN_INV[x.toLowerCase()]||x); if(yes(g("unavoidable"))) p.undodge=true; if(yes(g("parry counter"))) p.parry=true; if(yes(g("armor piercing"))){ p.apb=1; p.noBar=1; }
+    if(g("equipment")){ const nm=g("equipment").replace(/ \(taped\)$/,""), e=E.find(x=>x.b==="Item"&&x.n===nm); if(e) p.pe={id:"",name:nm,key:e.key,tape:/\(taped\)$/.test(g("equipment"))?1:0}; }
     if(yes(g("ignores damage negation"))) p.ignoreDN=1; if(g("damage negation pierced")) p.dnPierce=parseInt(g("damage negation pierced"),10)||0; if(g("clothing share")){ const q=/^(\d+)(?:\s*\(([^)]*)\))?/.exec(g("clothing share")); if(q){ p.apbCloth=+q[1]; if(q[2]) p.apbPart=q[2]; } } if(yes(g("ignores clothing"))) p.bareSkin=1; if(yes(g("ignores negative sensitivity modifiers"))) p.noNegSens=1;
     if(g("pierces")) p.pierce=list(g("pierces")); if(yes(g("past mana barrier"))) p.noBar=1; if(g("bypasses")) p.bypass=list(g("bypasses")); if(g("bound strength")) p.bstr=parseInt(g("bound strength"),10)||50; if(yes(g("area"))) p.multi=true; if(g("all parts")) p.multiParts=list(g("all parts"));
     if(g("damage potential")){ const q=/^(\d+)(?:.*base (\d+))?/.exec(g("damage potential")); if(q){ p.dmgPot=+q[1]; p.dmgPotBase=q[2]!=null?+q[2]:+q[1]; } } if(g("sensitivity bonus")) p.sensBonus=parseInt(g("sensitivity bonus"),10)||0; if(yes(g("roll under"))) p.under=1;
@@ -11078,12 +11113,13 @@ function fxWrap(name){ const f=ACT[name]; if(typeof f!=="function") return; ACT[
     if(ch){ const code=encCode({kind:"fx",from:tabName(me),target:tabName(A),changes:ch}); me.log.unshift({title:"Reactionary effects on "+tabName(A),body:fxText(ch)+" (click to copy the code for "+tabName(A)+"'s sheet)",turn:me.cur.turn,t:Date.now(),code}); if(ST===me) render(); }
     return r; }; }
 ["incAccept","incDefend","incNegate","incParry","incDodgedOther","incDTF","incRx"].forEach(fxWrap);
-// Damage Negation dice asked before Accept (and before a reaction that rolls one, rx.dnPlan) unless they roll themselves (AUTO dnAuto)
-function dnWrap(name,planOf){ const f=ACT[name]; if(typeof f!=="function") return; ACT[name]=function(el){ const run=v=>{ DN_VALS=v; try{ return f.apply(this,[el]); } finally{ DN_VALS=null; } };
-  if(auto("dnAuto")||!el||!el.dataset) return run(null); const p=(ST.incoming||[]).find(x=>x.id===el.dataset.id); const plan=p?planOf(p,el):[]; if(!plan.length) return run(null);
-  return dnAskDice(plan,(p.from||"")+"'s "+(p.label||"roll")+": Damage Negation dice").then(v=>{ if(v===null) return; run(v); }); }; }
-dnWrap("incAccept",p=>dnPlan(p));
-dnWrap("incRx",(p,el)=>{ const r=RX[el.dataset.n]; return r&&typeof r.dnPlan==="function"?r.dnPlan(p):[]; });
+// Damage Negation on Accept: rolled by themselves (AUTO dnAuto), the values rolled with the incoming card's button, or none; a notice with the total
+{ const f=ACT.incAccept; ACT.incAccept=function(el){ const p=(ST.incoming||[]).find(x=>x.id===(el&&el.dataset&&el.dataset.id)), who=ST;
+  DN_MODE=auto("dnAuto")?"auto":p&&p.dnRolled?"rolled":"off"; DN_VALS=p&&p.dnRolled||null; DN_SUM=[];
+  try{ return f.apply(this,arguments); } finally{ const S=DN_SUM, tot=S.reduce((a,x)=>a+x[1],0); DN_MODE=null; DN_VALS=null; DN_SUM=[]; if(tot>0) showToast(tabName(who)+": Damage Negation −"+tot+" ("+S.map(x=>x[0]+" "+x[1]).join(", ")+")"); } }; }
+// the incoming card's "Damage Negation": each die rolled once, kept on the roll for Accept
+ACT.incDN=function(el){ const p=(ST.incoming||[]).find(x=>x.id===el.dataset.id); if(!p||p.dnRolled) return; const L=dnPlan(p); if(!L.length) return;
+  const v={}; L.forEach(x=>{ v[x.k]=rnd(x.n); }); v.txt=L.map(x=>x.label+" d"+x.n+" = "+v[x.k]).join(", "); p.dnRolled=v; log("Damage Negation rolled",p.from+"'s "+p.label+": "+v.txt+" (applied when you Accept)"); commit(); };
 
 // ---- the clipboard: Roll Summaries, log lines, the import box
 Object.assign(ACT,{

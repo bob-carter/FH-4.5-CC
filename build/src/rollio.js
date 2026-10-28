@@ -39,7 +39,7 @@ const yes=v=>/^(yes|y|true|1)$/i.test(String(v||"").trim());
 const asc=v=>String(v).replace(/[–—−]/g,"-").replace(/[×]/g,"x").replace(/[÷]/g,"/").replace(/[→]/g,"->").replace(/\s*·\s*/g,"; ").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[^\x20-\x7e]/g,"");
 const txtVal=v=>v===true?"yes":v===false?"no":Array.isArray(v)?v.map(asc).join(", "):typeof v==="object"&&v?asc(JSON.stringify(v)):asc(v);
 // payload fields that have their own line (the rest go on Other:)
-const TXT_DONE=new Set(["type","label","total","top","bot","dmg","using","part","zone","multi","bstr","fromEnemy","textSpell","undodge","parry","pct","imbue","pstat","pstatG","sr","def","tier","dmgPot","dmgPotBase","sensBonus","under","cloth","item","multiParts","pierce","noBar","bypass","apb","statusSure","str50","ignoreDN","dnPierce","bareSkin","noNegSens","apbCloth","apbPart"]);
+const TXT_DONE=new Set(["type","label","total","top","bot","dmg","using","part","zone","multi","bstr","fromEnemy","textSpell","undodge","parry","pct","imbue","pstat","pstatG","sr","def","tier","dmgPot","dmgPotBase","sensBonus","under","cloth","item","multiParts","pierce","noBar","bypass","apb","statusSure","str50","ignoreDN","dnPierce","bareSkin","noNegSens","apbCloth","apbPart","pe"]);
 function rollText(r,d){ const p=r.p, L=["FH ROLL","From: "+txtVal(d.from)+" ("+(d.type||"Heroine")+")","Roll: "+(p.type==="SPELL"?"Spell":RNAME[p.type]||p.type)];
   if(p.label&&p.label!==defLabel(p.type)) L.push("Name: "+txtVal(p.label));
   L.push("Target: "+(r.target?txtVal(r.target):"none"));
@@ -49,7 +49,7 @@ function rollText(r,d){ const p=r.p, L=["FH ROLL","From: "+txtVal(d.from)+" ("+(
   if(p.imbue&&p.imbue.length) L.push("Imbue: "+txtVal(p.imbue)); if(p.pstat) L.push("Status: "+txtVal(p.pstat)+(p.pstatG?" (guaranteed)":"")); if(p.statusSure) L.push("Status Effects guaranteed: yes"); if(p.str50) L.push("Status at Strength 50: yes");
   if(p.def) L.push("Defend with: "+(p.def.length?p.def.map(k=>RNAME[k]||k).join(", "):"none")); if(p.undodge) L.push("Unavoidable: yes"); if(p.parry) L.push("Parry counter: yes"); if(p.apb) L.push("Armor Piercing: yes");
   // Damage Negation and clothing / armor
-  if(p.ignoreDN) L.push("Ignores Damage Negation: yes"); if(p.dnPierce) L.push("Damage Negation pierced: "+p.dnPierce); if(p.apbCloth) L.push("Clothing share: "+p.apbCloth+(p.apbPart?" ("+p.apbPart+")":"")); if(p.bareSkin) L.push("Ignores clothing: yes"); if(p.noNegSens) L.push("Ignores negative Sensitivity modifiers: yes");
+  if(p.pe) L.push("Equipment: "+p.pe.name+(p.pe.tape?" (taped)":"")); if(p.ignoreDN) L.push("Ignores Damage Negation: yes"); if(p.dnPierce) L.push("Damage Negation pierced: "+p.dnPierce); if(p.apbCloth) L.push("Clothing share: "+p.apbCloth+(p.apbPart?" ("+p.apbPart+")":"")); if(p.bareSkin) L.push("Ignores clothing: yes"); if(p.noNegSens) L.push("Ignores negative Sensitivity modifiers: yes");
   if(p.pierce&&p.pierce.length) L.push("Pierces: "+txtVal(p.pierce)); if(p.noBar) L.push("Past Mana Barrier: yes"); if(p.bypass&&p.bypass.length) L.push("Bypasses: "+txtVal(p.bypass));
   if(p.bstr!=null&&p.bstr!==50) L.push("Bound Strength: "+p.bstr); if(p.multi) L.push("Area: yes"); if(p.multiParts) L.push("All parts: "+txtVal(p.multiParts));
   if(p.dmgPot!=null) L.push("Damage Potential: "+p.dmgPot+(p.dmgPotBase!=null&&p.dmgPotBase!==p.dmgPot?" (base "+p.dmgPotBase+")":"")); if(p.sensBonus) L.push("Sensitivity bonus: "+p.sensBonus); if(p.under) L.push("Roll under: yes");
@@ -80,6 +80,7 @@ function parseText(txt){ const blocks=String(txt||"").split(/^\s*(?=FH (?:ROLL|E
     p.dmg=parseInt(g("damage")||"0",10)||0; p.zone=ZN_INV[(g("zone")||"").toLowerCase()]||"P"; p.part=g("part")||"Main Body"; if(g("using")) p.using=g("using"); if(g("special")) p.sr=g("special"); if(g("spell")) p.textSpell=g("spell"); if(g("tier")) p.tier=g("tier");
     if(g("imbue")) p.imbue=list(g("imbue")); if(g("status")){ p.pstat=g("status").replace(/\s*\(guaranteed\)/i,""); p.pstatG=/guaranteed/i.test(g("status"))?1:0; } if(yes(g("status effects guaranteed"))) p.statusSure=1; if(yes(g("status at strength 50"))) p.str50=1;
     if(g("defend with")) p.def=/^none$/i.test(g("defend with"))?[]:list(g("defend with")).map(x=>RN_INV[x.toLowerCase()]||x); if(yes(g("unavoidable"))) p.undodge=true; if(yes(g("parry counter"))) p.parry=true; if(yes(g("armor piercing"))){ p.apb=1; p.noBar=1; }
+    if(g("equipment")){ const nm=g("equipment").replace(/ \(taped\)$/,""), e=E.find(x=>x.b==="Item"&&x.n===nm); if(e) p.pe={id:"",name:nm,key:e.key,tape:/\(taped\)$/.test(g("equipment"))?1:0}; }
     if(yes(g("ignores damage negation"))) p.ignoreDN=1; if(g("damage negation pierced")) p.dnPierce=parseInt(g("damage negation pierced"),10)||0; if(g("clothing share")){ const q=/^(\d+)(?:\s*\(([^)]*)\))?/.exec(g("clothing share")); if(q){ p.apbCloth=+q[1]; if(q[2]) p.apbPart=q[2]; } } if(yes(g("ignores clothing"))) p.bareSkin=1; if(yes(g("ignores negative sensitivity modifiers"))) p.noNegSens=1;
     if(g("pierces")) p.pierce=list(g("pierces")); if(yes(g("past mana barrier"))) p.noBar=1; if(g("bypasses")) p.bypass=list(g("bypasses")); if(g("bound strength")) p.bstr=parseInt(g("bound strength"),10)||50; if(yes(g("area"))) p.multi=true; if(g("all parts")) p.multiParts=list(g("all parts"));
     if(g("damage potential")){ const q=/^(\d+)(?:.*base (\d+))?/.exec(g("damage potential")); if(q){ p.dmgPot=+q[1]; p.dmgPotBase=q[2]!=null?+q[2]:+q[1]; } } if(g("sensitivity bonus")) p.sensBonus=parseInt(g("sensitivity bonus"),10)||0; if(yes(g("roll under"))) p.under=1;
@@ -140,12 +141,13 @@ function fxWrap(name){ const f=ACT[name]; if(typeof f!=="function") return; ACT[
     if(ch){ const code=encCode({kind:"fx",from:tabName(me),target:tabName(A),changes:ch}); me.log.unshift({title:"Reactionary effects on "+tabName(A),body:fxText(ch)+" (click to copy the code for "+tabName(A)+"'s sheet)",turn:me.cur.turn,t:Date.now(),code}); if(ST===me) render(); }
     return r; }; }
 ["incAccept","incDefend","incNegate","incParry","incDodgedOther","incDTF","incRx"].forEach(fxWrap);
-// Damage Negation dice asked before Accept (and before a reaction that rolls one, rx.dnPlan) unless they roll themselves (AUTO dnAuto)
-function dnWrap(name,planOf){ const f=ACT[name]; if(typeof f!=="function") return; ACT[name]=function(el){ const run=v=>{ DN_VALS=v; try{ return f.apply(this,[el]); } finally{ DN_VALS=null; } };
-  if(auto("dnAuto")||!el||!el.dataset) return run(null); const p=(ST.incoming||[]).find(x=>x.id===el.dataset.id); const plan=p?planOf(p,el):[]; if(!plan.length) return run(null);
-  return dnAskDice(plan,(p.from||"")+"'s "+(p.label||"roll")+": Damage Negation dice").then(v=>{ if(v===null) return; run(v); }); }; }
-dnWrap("incAccept",p=>dnPlan(p));
-dnWrap("incRx",(p,el)=>{ const r=RX[el.dataset.n]; return r&&typeof r.dnPlan==="function"?r.dnPlan(p):[]; });
+// Damage Negation on Accept: rolled by themselves (AUTO dnAuto), the values rolled with the incoming card's button, or none; a notice with the total
+{ const f=ACT.incAccept; ACT.incAccept=function(el){ const p=(ST.incoming||[]).find(x=>x.id===(el&&el.dataset&&el.dataset.id)), who=ST;
+  DN_MODE=auto("dnAuto")?"auto":p&&p.dnRolled?"rolled":"off"; DN_VALS=p&&p.dnRolled||null; DN_SUM=[];
+  try{ return f.apply(this,arguments); } finally{ const S=DN_SUM, tot=S.reduce((a,x)=>a+x[1],0); DN_MODE=null; DN_VALS=null; DN_SUM=[]; if(tot>0) showToast(tabName(who)+": Damage Negation −"+tot+" ("+S.map(x=>x[0]+" "+x[1]).join(", ")+")"); } }; }
+// the incoming card's "Damage Negation": each die rolled once, kept on the roll for Accept
+ACT.incDN=function(el){ const p=(ST.incoming||[]).find(x=>x.id===el.dataset.id); if(!p||p.dnRolled) return; const L=dnPlan(p); if(!L.length) return;
+  const v={}; L.forEach(x=>{ v[x.k]=rnd(x.n); }); v.txt=L.map(x=>x.label+" d"+x.n+" = "+v[x.k]).join(", "); p.dnRolled=v; log("Damage Negation rolled",p.from+"'s "+p.label+": "+v.txt+" (applied when you Accept)"); commit(); };
 
 // ---- the clipboard: Roll Summaries, log lines, the import box
 Object.assign(ACT,{

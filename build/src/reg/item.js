@@ -21,7 +21,7 @@ function shieldDie(o){ const ip=itemProps(BYKEY[o.key],o), pf=ipState(ST); let d
 function shieldTake(o,p){ const ip=itemProps(BYKEY[o.key],o); const dnD=shieldDie(o);
   // Shield Mastery: an attacker's roll in the bottom 20% does no damage to the Shield
   if(hasName(ST,"Shield Mastery")&&(p.bot||pctOf(p)<=0.2)) return "blocked with "+itemName(o)+" (Shield Mastery: their bottom-20% roll does no damage)";
-  const fulgur=(p.imbue||[]).some(n=>/^Fulgur/.test(n)); const dn=dnD&&!fulgur?dnRoll("shield",dnD):0, d=Math.max(0,(p.dmg|0)-dn), out=[];
+  const fulgur=(p.imbue||[]).some(n=>/^Fulgur/.test(n)); const dn=dnD&&!fulgur&&dnOn()?dnRoll("shield",dnD):0, d=Math.max(0,(p.dmg|0)-dn), out=[]; dnNote(itemName(o),Math.min(dn,p.dmg|0));
   if(dn) out.push("Damage Negation d"+dnD+" = "+dn+dnTag("shield")); if(fulgur&&dnD) out.push("Fulgur bypasses its Damage Negation");
   if(d>0&&(p.type==="ATT"||p.type==="SPELL")){ const mx=ip.od||0, cur=o.od??mx; o.od=Math.max(0,cur-d); out.push("Shield OD "+cur+" → "+o.od); if(mx&&o.od<=0){ ST.items.splice(ST.items.indexOf(o),1); out.push("the Shield breaks (it still protects this time)"); } }
   // the limb takes a quarter (Fulgur: the full damage); on an Arm, Lower Arm Armor absorbs it instead (and the Shield stays held)
@@ -38,8 +38,9 @@ REG("Shield Bearer",{
   item: {shield:1,blockTake:(o,p)=>shieldTake(o,p),blockDie:(o,p)=>(p.imbue||[]).some(n=>/^Fulgur/.test(n))||hasName(ST,"Shield Mastery")&&(p.bot||pctOf(p)<=0.2)?0:shieldDie(o)},
   proficiency: ["Shield Damage Negation is doubled.","Shield Damage Negation is halved (rounded down)."],
   // against any Offensive Roll (not Rune Trap / Devious Trap): a Shield Roll (d100). Won, the Shield takes the hit (shieldTake)
-  reaction: {dnPlan:p=>{ const o=shieldFor(p), n=o&&!(p.imbue||[]).some(x=>/^Fulgur/.test(x))&&!(hasName(ST,"Shield Mastery")&&(p.bot||pctOf(p)<=0.2))?shieldDie(o):0; return n?[{k:"shield",n,label:"Shield Damage Negation ("+itemName(o)+", if the Shield Roll wins)"}]:[]; },
-    has:()=>ST.items.some(o=>o.eq&&!o.dropped&&itemIs(o,"shield")&&heldReady(o)),when:p=>(OFFR.includes(p.type)||p.type==="SPELL")&&!["Rune Trap","Devious Trap"].includes(p.sr)&&!(p.pierce&&p.pierce.length),roll:"SHD",label:"Shield (d100)",
+  // once per attack (p.tried)
+  reaction: {
+    has:()=>ST.items.some(o=>o.eq&&!o.dropped&&itemIs(o,"shield")&&heldReady(o)),when:p=>(OFFR.includes(p.type)||p.type==="SPELL")&&!["Rune Trap","Devious Trap"].includes(p.sr)&&!(p.pierce&&p.pierce.length)&&!(p.tried||[]).some(x=>/^Shield/.test(x)),roll:"SHD",label:"Shield (d100)",
     win:p=>{ const o=shieldFor(p); return o?shieldTake(o,p):""; }}
 });
 REG("Something of Note",{
@@ -168,7 +169,7 @@ const VIBE={"Wand Vibrator":{best:1},"Rabbit Vibrator":{best:1,clitAt:4},"Clitor
 function vibeGo(w,r,name){ const V=VIBE[name], z=V.zone||peZone(r); let t=V.best?sensBest(w,z,V.mod||0,name):sensAs(w,z,V.mod||0,name); if(V.clitAt&&(r.stage|0)>=V.clitAt) t+=" · "+sensAs(w,"CT",0,name+" (clit)"); return t; }
 const vibeUI=(st,r,j)=>chk(`peApplied.${j}.off`,!!r.off,"switched off");
 const vibeAuto=name=>({turnStart(w,r,by,notes){ if(!r.off) notes.push(name+": "+vibeGo(w,r,name)); }});
-const vibeHeld=(name,rolls)=>function(A,o,T,p){ if(T&&rolls.includes(p.type)) return name+": "+vibeGo(T,{part:{P:"Pussy",A:"Ass",O:"Oral",CK:"Cock",N:"Nipples",B:"Breasts",CT:"Clit"}[p.zone]||"",stage:0},name); };
+const vibeHeld=(name,rolls)=>function(A,o,T,p){ if(T&&rolls.includes(p.type)&&p.pe&&p.pe.id===o.id) return name+": "+vibeGo(T,{part:{P:"Pussy",A:"Ass",O:"Oral",CK:"Cock",N:"Nipples",B:"Breasts",CT:"Clit"}[p.zone]||"",stage:0},name); };
 REG("Bullet Vibrator",{ order:5, peUI:vibeUI, mods(st,o){ return [["VIO",20,"Bullet Vibrator"]]; } });
 REG("Clit Ring Vibrator",{ order:5, peUI:vibeUI, applied:vibeAuto("Clit Ring Vibrator") });
 REG("Clitoral Vibrator",{ order:5, landed:vibeHeld("Clitoral Vibrator",["LEW"]) });
@@ -205,6 +206,10 @@ REG("Special Key",{
   use: {cost:{AP:1},run(st,o){ const L=keyTargets(st); const x=L.find(([T,r])=>r.id===o.keyFor)||L[0]; if(!x) return false; const [T,r,e]=x; r.locked=!r.locked; return e.n+" on "+tabName(T)+(r.locked?" locked (Roll Strength ×2)":" unlocked"); }}
 });
 REG("Tape",{
+  item: {tape:1},
+  order:5,
+  // a taped Vibrator that is switched on goes off once a turn by itself
+  always: {turnStart(st,notes){ (st.peApplied||[]).forEach(r=>{ const e=BYKEY[r.key]; if(r.taped&&!r.off&&!r.dis&&e&&VIBE[e.n]&&!VIBE[e.n].auto) notes.push(e.n+" (taped): "+vibeGo(st,r,e.n)); }); }},
   // up to four applications on one body part: +25 Roll Strength each
   stack: 4,
   peStr: r=>25*Math.max(1,r.stk|0)

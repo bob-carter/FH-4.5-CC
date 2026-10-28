@@ -12,7 +12,7 @@ const AUTO_INFO=[
     ["sensDmg","Main Body damage","Sensitivity results damage the Main Body."],["sensTemp","Temporary penalties","Sensitivity results add their temporary roll penalties."]]],
   ["End Turn",[["turnAP","AP resets","AP refills to the maximum."],["turnMR","Mana Recovery","MR is added (or drained by Mana Burn)."],
     ["turnTimers","Effect timers count down","Status and temporary effect durations go down by 1 and expire."],["turnOther","Other counters","Refractory period, pregnancy and Mana Aura upkeep advance."]]],
-  ["Incoming rolls",[["dnAuto","Damage Negation dice roll themselves","Armor, Natural Armor and Shield Damage Negation dice are rolled without asking. Off by default: accepting a hit asks for them first (Roll for me rolls any you leave blank)."],["recvMods","Damage adjustments","Damage Received, Damage Negation, Godly and cybernetic halving are applied when a hit is accepted."],
+  ["Incoming rolls",[["peOffer","Offer to place equipment after a landed roll","The old way: after a Grapple / Lewd / Violate lands, ask whether to place a held piece of Pacification Equipment. Off by default: pick the piece in the roll panel's Use instead."],["dnAuto","Damage Negation applies itself","On: Accept rolls and applies the armor, Damage Negation stat and Block-Shield dice by itself. Off (default): an incoming hit shows a Damage Negation button that rolls them once; Accept applies them only if it was pressed."],["recvMods","Damage adjustments","Damage Received, Damage Negation, Godly and cybernetic halving are applied when a hit is accepted."],
     ["counterAuto","Counter Dodge hits automatically","Undodgeable Counter Dodge rolls are applied to the target without a prompt."],
     ["autoReact","Automatic reactions","Reactions the rules make automatic take an incoming roll as it arrives (Wall)."],
     ["openOnIncoming","Open the Actions and Reactions","The Actions and Reactions opens when a roll arrives."]]],
@@ -27,7 +27,7 @@ const AUTO_INFO=[
     ["regPrompts","Trait pop-up questions","Questions entries raise on their own (Cleave, Cracked, Reroute …). Off: the question is written to the log instead."]]],
   ["Sheet",[["notifyAuto","Notify automatic changes","After an action, a card lists what the sheet did on its own: new Status Effects and effects, Bound or penetrated parts, items gained or placed, questions and forced rolls, automatic Sensitivity Rolls."],["lockSweep","Clean up locked Characteristics","After Genitals or a Main change, offer to remove Characteristics that no longer qualify."]]]
 ];
-const AUTO={}; AUTO_INFO.forEach(([,L])=>L.forEach(([k])=>AUTO[k]=true)); AUTO.orgasmAuto=false; AUTO.dnAuto=false;   // opt-in
+const AUTO={}; AUTO_INFO.forEach(([,L])=>L.forEach(([k])=>AUTO[k]=true)); AUTO.orgasmAuto=false; AUTO.dnAuto=false; AUTO.peOffer=false;   // opt-in
 const auto=k=>AUTO[k]!==false;
 function openAutoSettings(){ $("#modal").innerHTML=`<div class="box autoset" style="max-width:640px"><h3 style="margin-top:0">Automation settings</h3><p class="small muted">Turn off anything you'd rather track by hand. These apply to every character in this browser.</p>
   ${AUTO_INFO.map(([g,L])=>`<h4 style="margin:12px 0 4px">${esc(g)}</h4>${L.map(([k,l,d])=>`<label class="autorow"><input type="checkbox" data-a="autoSet" data-ev="change" data-k="${k}" ${auto(k)?"checked":""}><span><b>${esc(l)}</b><br><span class="small muted">${esc(d)}</span></span></label>`).join("")}`).join("")}

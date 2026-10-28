@@ -163,7 +163,8 @@ function itemProps(e,o){ // weight, od, slot from meta or tier
   if(w===null&&itemRec(e).w!=null) w=itemRec(e).w;
   if(w===null){ const m=meta.match(/Weight: (\w+)/); w=m?(WEIGHTS[m[1]]??0):0; }
   if(od===null){ const m=meta.match(/OD:? (\d+)\/(\d+)/); od=m?+m[2]:0; }
-  let held=/\bHeld\b/.test(meta)||e.g==="Warfare", ins=/Insertable/.test(meta);
+  // Pacification Equipment is held until it is applied (a Grapple / Violate with it, or Tape): then it is on the target (peApplied)
+  const isPE=e.g==="Pacification Equipment"; let held=/\bHeld\b/.test(meta)||e.g==="Warfare"||isPE, ins=/Insertable/.test(meta)&&!isPE;
   if(itemRec(e).mode){ const m=(o&&o.mode)||"Held"; held=m==="Held"; ins=m==="Insertable"; }
   const wear=!held&&!ins;
   w=modWeight(o,w,false); od=modOD(o,od);
@@ -300,7 +301,7 @@ function compute(st){
     if(kind==="item"&&o.charityX){ const prev=scale; scale=(k,v)=>{ const r=prev?prev(k,v):v, p=parseKey(k); return p.k==="MM"&&p.op==="+"?r*o.charityX:r; }; }
     const gated=e.gate&&!entryConds(e,o,false).some((c,i)=>i===0&&(o.c||{})[c[0]]);
     let base=(hasDW&&e.dw&&e.dw.m)?e.dw.m:e.m||{};
-    const heldPE=kind==="item"&&e.g==="Pacification Equipment"&&!peWorn(e);
+    const heldPE=kind==="item"&&e.g==="Pacification Equipment";   // its effects are for whoever it is applied to
     if(!gated){
       if(!heldPE) addMods(base,src,{scale});
       const t1=tierOf(e,o,1), t2=tierOf(e,o,2);

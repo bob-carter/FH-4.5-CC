@@ -563,7 +563,8 @@ REG("Incantation",{
 });
 REG("Indomitable",{
   rules: {indomitable:1},   // Resistance rolled wherever Evasion / Escape / Struggle would be (incDefend, escapeRoll)
-  reaction: {when:p=>["ATT","SPELL"].includes(p.type)&&(p.dmg|0)>0&&!computeFor(ST).dice.disabled.has("EVA"),label:"Indomitable (Resistance negates damage)",run:p=>{ const r=rollTotal(ST,"RES"); const was=p.dmg|0; p.dmg=Math.max(0,was-r.total); return {txt:"Resistance "+r.total+": damage "+was+" → "+p.dmg+(p.dmg?"":" (Physical / Pure Elemental Status Effects negated)")+" · now Accept the hit"}; }}
+  // once per attack (p.indoDone)
+  reaction: {when:p=>["ATT","SPELL"].includes(p.type)&&(p.dmg|0)>0&&!p.indoDone&&!computeFor(ST).dice.disabled.has("EVA"),label:"Indomitable (Resistance negates damage)",run:p=>{ p.indoDone=1; const r=rollTotal(ST,"RES"); const was=p.dmg|0; p.dmg=Math.max(0,was-r.total); return {txt:"Resistance "+r.total+": damage "+was+" → "+p.dmg+(p.dmg?"":" (Physical / Pure Elemental Status Effects negated)")+" · now Accept the hit"}; }}
 });
 REG("Intimidation",{
   order:5,
