@@ -247,6 +247,10 @@ const SRCA=(()=>{ const files={}; ["BodyCharacteristics","SoulCharacteristics","
 const RSRC=(()=>{ const R=require("./test/rule-sources.js").check();
   if(R.bad.length||R.unknown.length||R.rose){ console.error("✕ Build stopped: rule sources (build/test/rule-sources.json):"+(R.bad.length?"\n  quotes not in the rulebook (re-read the rule, then fix the check and its quote):\n    "+R.bad.join("\n    "):"")+(R.unknown.length?"\n  sources for checks that don't exist: "+R.unknown.join(", "):"")+(R.rose?"\n  "+R.none.length+" checks without a source (baseline "+R.base+"): give the new check its source":"")); process.exit(1); }
   return R; })();
+// ---------- claims ledger: every rule the rulebook states has a status (build/test/claims.js; Base Mechanics so far) ----------
+const CLM=(()=>{ const R=require("./test/claims.js").check();
+  if(R.bad.length||R.rose||R.builtRose){ console.error("✕ Build stopped: claims ledger (build/test/claims.json):"+(R.bad.length?"\n  "+R.bad.join("\n  "):"")+(R.rose?"\n  "+R.open.length+" claims with no status (baseline "+R.base+"): node build/test/claims.js --todo":"")+(R.builtRose?"\n  "+R.built+" claims built with no check (baseline "+R.builtBase+"): a newly built rule needs a check that quotes it":"")); process.exit(1); }
+  return R; })();
 // ---------- Rules reference text ----------
 
 // ---------- assemble ----------
@@ -275,6 +279,7 @@ console.log("entries",out.length,counts,"clothing",clothing.length,"mods",itemMo
 if(warn.length) console.log("WARN\n"+warn.join("\n"));
 console.log("source audit: "+SRCA.all.length+" rulebook findings reviewed, "+SRCA.gaps.length+" gaps the sheet doesn't have yet (node build/test/source-audit.js)"+(SRCA.stale.length?"; "+SRCA.stale.length+" reviewed keys no longer in the rulebook: "+SRCA.stale.join(" · "):""));
 console.log("rule sources: "+RSRC.quoted+" of "+RSRC.total+" rules checks name their source ("+RSRC.rulings.length+" rulings, "+RSRC.assumed.length+" assumptions waiting for a ruling; node build/test/rule-sources.js)");
+console.log("claims ledger: "+CLM.all.length+" Base Mechanics claims: "+Object.entries(CLM.count).map(([k,v])=>v+" "+k).join(", ")+(CLM.open.length?", "+CLM.open.length+" with no status":"")+" (node build/test/claims.js)");
 // the unimplemented-entries report, from the registry and the data just built
 { const r=require("./test/report.js").write(); console.log("report: "+r.D.built+" / "+r.D.total+" entries have behaviour, "+r.D.rows.length+" left");
   // the sheet's advisories for entries that aren't fully implemented: open entries (not the "no effect" ones), narrative ones, and

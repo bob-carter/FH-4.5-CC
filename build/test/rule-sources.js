@@ -16,10 +16,12 @@ const BOOKS={Base:"BaseMechanics",Body:"BodyCharacteristics",Soul:"SoulCharacter
 const flat=s=>s.replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,"-").replace(/\s+/g," ").trim();
 const text={}; const book=b=>text[b]??=flat(fs.readFileSync(path.join(RAW,BOOKS[b]+".norm.txt"),"utf8"));
 // where a quote is in its book: the index of its first part, or -1
-function find(b,q){ if(!BOOKS[b]) return -1; const t=book(b), parts=flat(q).split(/\s*…\s*/).filter(Boolean); let from=0;
-  for(;;){ const i=t.indexOf(parts[0],from); if(i<0) return -1; let at=i+parts[0].length, ok=true;
-    for(const p of parts.slice(1)){ const j=t.indexOf(p,at); if(j<0||j-at>800){ ok=false; break; } at=j+p.length; }
-    if(ok) return i; from=i+1; } }
+// each part's [start, end] in the flattened text, at the first place they all match ([] when they don't): claims.js links by it
+function spans(b,q){ if(!BOOKS[b]) return []; const t=book(b), parts=flat(q).split(/\s*…\s*/).filter(Boolean); let from=0;
+  for(;;){ const i=t.indexOf(parts[0],from); if(i<0) return []; const S=[[i,i+parts[0].length]]; let at=i+parts[0].length, ok=true;
+    for(const p of parts.slice(1)){ const j=t.indexOf(p,at); if(j<0||j-at>800){ ok=false; break; } S.push([j,j+p.length]); at=j+p.length; }
+    if(ok) return S; from=i+1; } }
+function find(b,q){ const S=spans(b,q); return S.length?S[0][0]:-1; }
 function ids(){ const s=fs.readFileSync(path.join(T,"rules.js"),"utf8"); return [...new Set([...s.matchAll(/\b(?:eq|rule|try_)\("([^"]+)"/g)].map(m=>m[1]))]; }
 function load(){ try{ return JSON.parse(fs.readFileSync(SRC,"utf8")); }catch(e){ return {}; } }
 function check(){ const S=load(), I=ids(), known=new Set(I), bad=[], unknown=[];
@@ -29,7 +31,7 @@ function check(){ const S=load(), I=ids(), known=new Set(I), bad=[], unknown=[];
   const none=I.filter(id=>!(S[id]&&S[id].length)); let B={}; try{ B=JSON.parse(fs.readFileSync(BASE,"utf8")); }catch(e){}
   const base=B.none??null, rose=base!=null&&none.length>base; if(base==null||none.length<base) fs.writeFileSync(BASE,JSON.stringify({none:none.length,updated:new Date().toISOString().slice(0,10)},null,1)+"\n");
   return {total:I.length,quoted:I.length-none.length,none,base:base??none.length,rose,bad,unknown,rulings,assumed}; }
-module.exports={check,find,flat,BOOKS};
+module.exports={check,find,spans,flat,BOOKS,bookText:book};
 if(require.main===module){ const id=process.argv[2];
   if(id){ for(const x of (load()[id]||[])){ if(x.q==null){ console.log(x.r?"[ruling "+(x.d||"")+"] "+x.r:"[assumption] "+x.a); continue; } const i=find(x.b,x.q), t=book(x.b); console.log("["+x.b+"] "+(i<0?"NOT FOUND: "+x.q:"…"+t.slice(Math.max(0,i-150),i+flat(x.q).length+150)+"…")); } }
   else { const r=check(); console.log(r.quoted+" of "+r.total+" checks name their source ("+r.none.length+" don't; baseline "+r.base+")");

@@ -339,5 +339,245 @@
    "r": "Storing an item in Pants or Shorts, or taking it out, costs 1 AP in battle and is free outside it.",
    "d": "2026-10-28"
   }
+ ],
+ "stats.heroine": [
+  {
+   "b": "Base",
+   "q": "Health Points (HP) | 200 … Mana Meter (MM) | 1000 … Mana Recovery (MR) | 20 … Style Points (SP) | 20 … Action Points (AP) | 2 … Pleasure Points (PP) | 0 … Trait Points (TP) | 2 … Base Physical Damage (BPD) | 2 … Extra Physical Damage (EPD) | 0 … Spell Damage (SD) | 0 … Weight Capacity (WC) | 1"
+  }
+ ],
+ "corruption.default": [
+  {
+   "b": "Base",
+   "q": "Corruption Points | Determines degeneracy. … The Default Stat depends on the Character Type. … | Default Level 1 Stats … Heroine | -20 … Villain | 40 … Distinguished | 0"
+  }
+ ],
+ "dice.heroine.pp": [
+  {
+   "b": "Base",
+   "q": "The Default Dice for Attack, Grapple, Evasion, Escape, and Struggle is Determined by PP. The more PP the Heroine has, the Smaller the Dice. … | Dice Size … 0 ~ 199 Pleasure Points | 100 … 200 ~ 399 Pleasure Points | 75 … 400 ~ 599 Pleasure Points | 50 … 600 ~ 799 Pleasure Points | 25 … 800 ~ +1000 Pleasure Points | 10"
+  }
+ ],
+ "dice.heroine.res": [
+  {
+   "b": "Base",
+   "q": "Resistance is always Rolled with a 100 Sided Dice."
+  }
+ ],
+ "dice.heroine.corr": [
+  {
+   "b": "Base",
+   "q": "The Dice for Lewd, Curse, and Violate is Determined by Corruption. The more Corruption the Heroine has, the Bigger the Dice. … | Dice Size … 0 ~ 19 Corruption Points | 10 … 20 ~ 39 Corruption Points | 25 … 40~ 59 Corruption Points | 50 … 60 ~ 79 Corruption Points | 75 … 80 ~ 100 Corruption Points | 100"
+  }
+ ],
+ "dice.villain": [
+  {
+   "b": "Base",
+   "q": "The Default Dice for All Offensive, Evasion, Escape, Struggle, and Resistance is 100."
+  }
+ ],
+ "dice.distinguished": [
+  {
+   "b": "Base",
+   "q": "The Dice for Attack, Grapple, Evasion, Escape, and Struggle is 100. … The Dice for Lewd, Curse, and Violate is Determined by Corruption. The more Corruption the Distinguished has, the Bigger the Dice. … | Dice Size … 0 ~ 19 Corruption Points | 10 … 20 ~ 39 Corruption Points | 25 … 40~ 59 Corruption Points | 50 … 60 ~ 79 Corruption Points | 75 … 80 ~ 100 Corruption Points | 100"
+  }
+ ],
+ "corr.spent": [
+  {
+   "b": "Base",
+   "q": "During Battle, Characters can utilize their Corruption Points to Modify Any Roll made. They can use them all at once on a Single Roll or spread them out on Multiple Rolls. Using Corruption Points will not change their Corruption Stage or Dice Size. Characters must take a Long Rest to Restore their Corruption Points."
+  }
+ ],
+ "corr.stages": [
+  {
+   "b": "Base",
+   "q": "There are Five Stages of Corruption. There are a number of Traits that require them to be at a Certain Stage to use or have Different Effects depending on what Stage a Character is at. Traits will be Disabled if the Character can no longer fulfill the Stage Requirement. … Although Enemies do not have Corruption, they are able to choose Traits regardless of their Corruption Requirement. … | Stage Name | Stage Rank … 0 ~ 19 Corruption | Blessed | … 20 ~ 39 Corruption | Blemished … 40~ 59 Corruption | Sinful … 60 ~ 79 Corruption | Perverse … 80 ~ +100 Corruption | Damned"
+  }
+ ],
+ "enemy.dice": [
+  {
+   "b": "Base",
+   "q": "Enemy Dice Size … | Dice Size … Lowly | 10 … Monstrous | 25 … Devil | 50 … Fiend | 75 … Lord | 100"
+  }
+ ],
+ "enemy.stats": [
+  {
+   "b": "Base",
+   "q": "Lowly | Decided by GM | 20 | 1000 | 20 | 1 … Monstrous | 30 | 1500 | 40 | 2 … Devil | 40 | 2000 | 60 | 3 … Fiend | 50 | 2500 | 80 | 4 … Lord | 60 | 3000 | 100 | 5"
+  }
+ ],
+ "enemy.traits": [
+  {
+   "b": "Base",
+   "q": "Lowly | Very Weak | 5 … Monstrous | Weak | 6 … Devil | Average | 7 … Fiend | Strong | 8 … Lord | Very Strong | 9"
+  }
+ ],
+ "roll.order": [
+  {
+   "b": "Base",
+   "q": "All Roll Multipliers or Dividers (Double / Triple / Quadruple) are applied to the Roll itself. Additive and Subtractive Roll Modifiers are applied afterwards. … - Character A has One Characteristic that Doubles Attack Rolls. They make an Attack and Roll a 20. Because of their Roll Multiplier, their Attack Roll is increased to 40. … - Character A has One Characteristic that Doubles Attack Rolls and One Characteristic that gives them +10 Attack. They make an Attack and Roll a 20. Because of their Roll Multiplier, their Attack Roll is increased to 40. The +10 is then added, increasing the number to 50."
+  }
+ ],
+ "roll.ties": [
+  {
+   "b": "Base",
+   "q": "Determining if a Roll has been Successful or a Failure is quite simple. … - For Player Characters (Heroine / Distinguished / Villain), the Roll must be Equal or Greater Than the Opposing Enemy Roll. … - For the Enemy, the Roll must be Greater Than the Opposing Player Character Roll."
+  }
+ ],
+ "roll.stack": [
+  {
+   "b": "Base",
+   "q": "Roll Multipliers and Dividers are added together before they are applied. … - Character A has Three Characteristics that Double Attack Rolls, giving them x6. They make an Attack and Roll a 10. Because of their Roll Multiplier, their Attack Roll is increased to 60. … - Character A has Three Characteristics that Halve Attack Rolls, giving them ÷6. They make an Attack and Roll a 60. Because of their Roll Divider, their Attack Roll is decreased to 10. … When Roll Multipliers and Dividers are applied together, they instead subtract from each other. … - Character A has Three Characteristics. Two that Double Attack Rolls (x4) and One that Halves Attack Rolls (÷2), giving them x2. They make an Attack and Roll a 10. Because of their Roll Multiplier, their Attack Roll is increased to 20. … - Character A has Three Characteristics. Two that Halve Attack Rolls (÷4) and One that Doubles Attack Rolls (x2), giving them ÷2. They make an Attack and Roll a 10. Because of their Roll Multiplier, their Attack Roll is decreased to 5."
+  }
+ ],
+ "roll.clamp": [
+  {
+   "b": "Base",
+   "q": "Modifiers to Rolls cannot make them go below 1 or exceed 100. … - The Character has a +10 on their Attack and Rolls a 95. This will be treated as a 100 instead of a 105. … - The Character has a -10 on their Evasion and Rolls a 5. This will be treated as a 1 instead of a -5."
+  }
+ ],
+ "defeat.conditions": [
+  {
+   "b": "Base",
+   "q": "When Defeated, the Character can no longer make any Actions for the remainder of Battle. The conditions for their Defeat depends on their Character Role. Heroines are Defeated once their Main Body HP has reached Zero and One of the following Two Conditions are met: … - Has at 1000 PP or More. … - Ejaculation. … Villains, Distinguished, and Enemies are Defeated upon their Main Body HP reaching Zero."
+  }
+ ],
+ "battle.endHP": [
+  {
+   "b": "Base",
+   "q": "Once the Battle has ended, Characters will be left with at least 1 HP for their Main Body."
+  }
+ ],
+ "sens.dice": [
+  {
+   "b": "Base",
+   "q": "The more Pleasure Points a Character gains, the larger the Dice and the more of the Sensitivity Chart is used. … | Dice Size … 0 ~ 49 PP | 10 … 50 ~ 99 PP | 25 … 100 ~ 299 PP | 50 … 300 ~ 599 PP | 75 … 600 ~ +1000 PP | 100"
+  }
+ ],
+ "sens.table": [
+  {
+   "b": "Base",
+   "q": "What Body Part is Targeted or used Determines how many PP are earned for that Result Total. … | 1 - 10 Result | 11 - 25 Result | 26 - 50 Result | 51 - 75 Result | 76 - +100 Result … Non Erotic Zone | No Penalty | No Penalty | +5 PP | +10 PP | +15 PP … Oral | No Penalty | +5 PP | +10 PP | +15 PP | +20 PP … Ass | +5 PP | +10 PP | +15 PP | +20 PP | +25 PP … Breast | +10 PP | +15 PP | +20 PP | +25 PP | +30 PP … Nipples | +15 PP | +20 PP | +25 PP | +30 PP | +35 PP … Pussy | +20 PP | +25 PP | +30 PP | +35 PP | +40 PP … Clit | +25 PP | +30 PP | +35 PP | +40 PP | +45 PP … Cock | +30 PP | +35 PP | +40 PP | +45 PP | +50 PP"
+  }
+ ],
+ "sens.tableChars": [
+  {
+   "b": "Base",
+   "q": "| Characteristic | 1 - 10 Result | 11 - 25 Result | 26 - 50 Result | 51 - 75 Result | 76 - +100 Result … Tail | Prehensile Tail / Multi-Tailed | +30 PP | +35 PP | +40 PP | +45 PP | +50 PP … Ears | Animal Ears | +20 PP | +25 PP | +30 PP | +35 PP | +40 PP … Snake Body | Serpentine Creature | +10 PP | +15 PP | +20 PP | +25 PP | +30 PP … Tentacle | Tentacle | +35 PP | +40 PP | +45 PP | +50 PP | +55 PP"
+  }
+ ],
+ "sens.damage": [
+  {
+   "b": "Base",
+   "q": "Lewd and Violate Rolls can inflict Sexual Damage to the Main Body. The Amount depends on what Sensitivity Roll Result the Character receives. … | Damage … Sensitivity Roll | 1~10 | 2 … Sensitivity Roll | 11~25 | 4 … Sensitivity Roll | 26~50 | 6 … Sensitivity Roll | 51~75 | 8 … Sensitivity Roll | 76~100 | 10"
+  }
+ ],
+ "sens.stages": [
+  {
+   "b": "Base",
+   "q": "There are 6 Stages of Penetration. Every Successful Violate Roll against Oral, Pussy, Ass, or Cock will Advance the Penetration Stage and Increase the Penalties for Sensitivity Roll for the Body Part being Violated. The Higher the Stage, the Deeper a Character is when Violating their Opponent. See Stages of Penetration & Struggling for more detail. … | Penetration Bonus … Stage 1 | N/A … Stage 2 | Double Pleasure, Mana Loss & Sensitivity Roll Damage … Stage 3 … Stage 4 | Triple Pleasure, Mana Loss & Sensitivity Roll Damage … Stage 5 … Stage 6: Special (Optional) | Quadruple Pleasure, Mana Loss & Sensitivity Roll Damage"
+  }
+ ],
+ "sens.example1": [
+  {
+   "b": "Base",
+   "q": "- Character A has accumulated 45 Pleasure Points. Their Ass is being Penetrated with One Violate Roll, forcing them to make an Ass Sensitivity Roll. The Roll is done with a 10 Sided Dice. They get an 8, causing them to react with ‘Light Breathing’. Because their Ass had been Targeted and is at Stage 4 Penetration, they have gained +15 Pleasure Points and -15 Mana Loss."
+  }
+ ],
+ "sens.example2": [
+  {
+   "b": "Base",
+   "q": "- Character A has accumulated 45 Pleasure Points. They have their Ass fondled with Two Lewd Rolls, forcing them to make Two Ass Sensitivity Rolls. The First Roll is done with a 10 Sided Dice. They get an 8, causing them to react with ‘Light Breathing’. Because their Ass had been Targeted, she has gained +5 Pleasure Points and -5 Mana Loss. … The +5 Pleasure Points puts them at 50 Pleasure Points. This forces the Character to switch to a Bigger Dice, making their Second Roll use a 25 Sided Dice."
+  }
+ ],
+ "sens.example3": [
+  {
+   "b": "Base",
+   "q": "Sensitivity Roll Modifiers can allow for results beyond the parts of the chart the Dice is limited to. … - Character A has accumulated 45 Pleasure Points. They have their Ass fondled with One Lewd Roll, forcing them to make an Ass Sensitivity Roll. The Roll is done with a 10 Sided Dice. They get an 8, however, they have a +10 Ass Sensitivity Roll Modifier, giving them a Result of 18. This causes them to react with ‘Heavy Breathing’ instead of ‘Light Breathing’ and gain +10 Pleasure Points instead of +5."
+  }
+ ],
+ "bound.strength": [
+  {
+   "b": "Base",
+   "q": "In order for an Escape Roll to be Successful, it must be Equal or Greater than the Bound Roll Strength of the Character Grappling them. The Bound Roll Strength is Determined by 50 plus the difference between the BPD of the Grappling Character and Bound Opponent. … 50 + (Grappling Character BPD - Bound Opponent BPD) = Bound Roll Strength"
+  }
+ ],
+ "bound.escape": [
+  {
+   "b": "Base",
+   "q": "Freeing a Bound Limb requires either a Successful Escape Roll or reduce the HP of the Appendage Binding them to 0. … Each Escape Roll is tied to a Specific Limb. Making a Successful Escape Roll against the Bound Roll Strength will allow them to free the Specific Limb they are rolling for. An Escape Roll can be made for Each Bound Limb Once per Turn."
+  }
+ ],
+ "bound.eva": [
+  {
+   "b": "Base",
+   "q": "Actions a Character can take will be limited depending on how many of their Limbs are Bound and what was Bound. Additionally, Evasion while Bound uses Different Dice based on what Limb is Bound, how many are Bound, and their Current Dice Size. Use the Chart below to Determine which Evasion Dice Size the Character will use in a given scenario. … One Arm | 20% | 80 | 60 | 40 | 20 | 8 … One Leg | 60% | 40 | 30 | 20 | 10 | 4 … Both Arms | 40% | 60 | 45 | 30 | 15 | 6 … Both Legs | 100% | Disabled … One Arm & Leg | 80% | 20 | 15 | 10 | 5 | 2 … One Arm & Both Legs | 100% | Disabled … Both Arms & One Leg | 80% | 20 | 15 | 10 | 5 | 2 … All Arms & Legs | 100% | Disabled"
+  }
+ ],
+ "bound.eva75": [
+  {
+   "b": "Base",
+   "q": "| % Change | 100 Dice | 75 Dice | 50 Dice | 25 Dice | 10 Dice … One Arm | 20% | 80 | 60 | 40 | 20 | 8 … One Leg | 60% | 40 | 30 | 20 | 10 | 4 … Both Arms | 40% | 60 | 45 | 30 | 15 | 6 … One Arm & Leg | 80% | 20 | 15 | 10 | 5 | 2"
+  }
+ ],
+ "v553.boundEva": [
+  {
+   "b": "Base",
+   "q": "Actions a Character can take will be limited depending on how many of their Limbs are Bound and what was Bound. Additionally, Evasion while Bound uses Different Dice based on what Limb is Bound, how many are Bound, and their Current Dice Size. Use the Chart below to Determine which Evasion Dice Size the Character will use in a given scenario. … | % Change | 100 Dice | 75 Dice | 50 Dice | 25 Dice | 10 Dice … One Arm | 20% | 80 | 60 | 40 | 20 | 8 … One Leg | 60% | 40 | 30 | 20 | 10 | 4 … Both Arms | 40% | 60 | 45 | 30 | 15 | 6 … One Arm & Leg | 80% | 20 | 15 | 10 | 5 | 2"
+  }
+ ],
+ "bound.hair": [
+  {
+   "b": "Base",
+   "q": "Hair | 100% | Disabled … Hair: Tangled | 0% | Only the Bound Hair Tendril is Disabled."
+  }
+ ],
+ "bound.horn": [
+  {
+   "b": "Base",
+   "q": "Multi-Legged | Multi-Headed | Horny … Disabled if Any Leg is Bound. | Disabled if Any Head is Bound. | Halved (Rounded Down)."
+  }
+ ],
+ "bound.ap": [
+  {
+   "b": "Base",
+   "q": "One Arm | Halved (Rounded Down)."
+  }
+ ],
+ "pos.moves": [
+  {
+   "b": "Base",
+   "q": "Changing Positions during battle is possible. This can be initiated by the Character for 1 AP, allowing them to move closer or farther from a select Group or Character. Characters who have been Bound or Penetrated cannot change their Position. Likewise, Characters who are Binding or Penetrating a Character cannot change their Position. … After the change takes place, the Positions of All Characters involved in the change are updated by the GM. Only the Position of the Character who moved and the Group or Character they are moving away or towards will be updated. The following describes how these changes are made: … Near to Far / Distant to Far | 1 AP … All Near Characters become Far. … Near to Distant | 2 AP Within The Same Turn … - All Near Characters become Distant."
+  }
+ ],
+ "pos.physical": [
+  {
+   "b": "Base",
+   "q": "No Spell Offensive Penalty | Physical Disabled. … -10 Spell Offensive Penalty | Physical Disabled."
+  }
+ ],
+ "pos.distantSpell": [
+  {
+   "b": "Base",
+   "q": "-10 Spell Offensive Penalty | Physical Disabled."
+  }
+ ],
+ "pos.boundMove": [
+  {
+   "b": "Base",
+   "q": "Changing Positions during battle is possible. This can be initiated by the Character for 1 AP, allowing them to move closer or farther from a select Group or Character. Characters who have been Bound or Penetrated cannot change their Position. Likewise, Characters who are Binding or Penetrating a Character cannot change their Position."
+  }
+ ],
+ "pos.holderMove": [
+  {
+   "b": "Base",
+   "q": "Changing Positions during battle is possible. This can be initiated by the Character for 1 AP, allowing them to move closer or farther from a select Group or Character. Characters who have been Bound or Penetrated cannot change their Position. Likewise, Characters who are Binding or Penetrating a Character cannot change their Position."
+  }
+ ],
+ "held.limb": [
+  {
+   "b": "Base",
+   "q": "Held Items can only be Equipped to an Arm, Tail, Long Tongue, or Tentacle. A Limb can only have One Held Item Equipped to it and must have at least 1 HP. Successfully Bounding or Damaging a Limb Equipped with a Held Item or Damaging the Item Directly will cause the Character to Drop it on the ground. Having an Orgasm (Any Roll 56 Or Higher) or Ejaculation will force the Character to Drop all Equipped Held Items. All Dropped Items are Removed from their Inventory."
+  }
  ]
 }

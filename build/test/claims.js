@@ -1,0 +1,62 @@
+// Claims ledger (the rulebook as the single source of truth, step 3): every rule the rulebook states, and what the sheet does with it.
+// A claim is one paragraph, table row or bullet of a book's text (build/raw/<book>.norm.txt), under its section heading. claims.json
+// gives each one a status, directly ("claims", by key) or for a whole section / chapter ("areas"; a claim's own status wins):
+//   checked  computed, never written: a rules check quotes it (rule-sources.json), so it is implemented and tested
+//   built    implemented, no check yet (where: the file or record)
+//   text     shown as text only, on purpose (why)
+//   ruling   settled by the user (r, d)
+//   flavour  not a rule (setting, examples of play, art credits …)
+//   skip     out of scope (contents lists, change log, the manual sheet template, outdated guides)
+//   gap      not in the sheet (why)
+// A claim key is "<book>|<section>|<its first 100 characters>" (#2, #3 … for repeats in the same section).
+// build.js calls check(): it stops when claims with no status, or "built" claims with no check, rise above the baseline (claims-baseline.json),
+// on a written status for a claim no longer in the rulebook (its text changed: re-read it), and on "checked" written by hand.
+//   node build/test/claims.js               → coverage by status, per chapter
+//   node build/test/claims.js --todo [n]    → the first n claims with no status (default 40), with their keys
+//   node build/test/claims.js --gaps        → every gap
+//   node build/test/claims.js --section <s> → every claim of sections whose name contains s, with its status
+const fs=require("fs"), path=require("path");
+const RS=require("./rule-sources.js");
+const T=__dirname, RAW=path.join(T,"..","raw"), LEDGER=path.join(T,"claims.json"), BASE=path.join(T,"claims-baseline.json");
+const BOOKS_IN=["Base"];   // the books the ledger covers so far (the pilot: Base Mechanics)
+// each book's chapter headings (the books don't mark them the same way)
+const CHAPTERS={Base:["Table of Contents","Change Log (10/13/2026)","Game Premise","Fundamental Mechanics","Sensitivity, Pleasure, & Mana Drain","Bound Limbs","Status Effects","Relative Character Position","Terrain","Dice Size Percentage Chance","General Character Sheet (Manual Version)","Enemy Build Guide (Very Outdated)"]};
+const STATUS=new Set(["built","text","ruling","flavour","skip","gap"]);
+// a heading: a short line, no sentence end, not a bullet or table row; a chapter heading is followed by "- Back To Table Of Contents"
+const isHead=s=>s.length<45&&!/[.:|]$/.test(s)&&!/^- /.test(s)&&!s.includes("|")&&s!=="~~~~"&&!/^=+$/.test(s);
+function extract(b){ const L=fs.readFileSync(path.join(RAW,RS.BOOKS[b]+".norm.txt"),"utf8").split(/\r?\n/).map(l=>l.trim()); const out=[], seen={};
+  let ch="", sec="", ci=-1; const CH=CHAPTERS[b]||[];   // chapters come in order (a later section may share a chapter's name)
+  for(let i=0;i<L.length;i++){ const s=L[i]; if(!s||s==="~~~~"||/^=+$/.test(s)) continue;
+    const nx=L.slice(i+1).find(Boolean)||""; { const j=CH.indexOf(s,ci+1); if(j>ci&&j>=0){ ci=j; ch=s; sec=s; continue; } } if(isHead(s)){ if(nx==="- Back To Table Of Contents") ch=s; sec=s; continue; }
+    if(/^\|[^|]*$/.test(s)||/^\| [^|]+(\| [^|]+)*$/.test(s)&&!/\d/.test(s)) continue;   // a table's header row
+    const k0=b+"|"+sec+"|"+RS.flat(s).slice(0,100); const n=(seen[k0]=(seen[k0]||0)+1); out.push({key:n>1?k0+" #"+n:k0,book:b,ch,sec,line:i+1,text:s}); }
+  return out; }
+function load(){ try{ return JSON.parse(fs.readFileSync(LEDGER,"utf8")); }catch(e){ return {areas:{},claims:{}}; } }
+// which claims a rules check quotes: where each part of the quote matched in the book (rule-sources.js spans), and the claims there
+// (a short row like "Lowly | 10" is in several tables: only the one the quote matched counts)
+function quoted(claims){ const S=JSON.parse(fs.readFileSync(path.join(T,"rule-sources.json"),"utf8")), by={}, at={};
+  for(const b of BOOKS_IN){ const t=RS.bookText(b); let from=0; at[b]=claims.filter(c=>c.book===b).map(c=>{ const f=RS.flat(c.text), i=t.indexOf(f,from); if(i>=0) from=i+f.length; return [i,i+f.length,c]; }); }
+  for(const [id,qs] of Object.entries(S)){ if(id.startsWith("//")) continue; for(const x of qs){ if(x.q==null||!BOOKS_IN.includes(x.b)) continue;
+    for(const [a,z] of RS.spans(x.b,x.q)) for(const [i,j,c] of at[x.b]) if(i>=0&&i<z&&j>a) (by[c.key]=by[c.key]||new Set()).add(id); } }
+  return by; }
+function statusOf(c,D){ const own=D.claims[c.key]; if(own) return own; return D.areas[c.book+"|"+c.sec]||D.areas[c.book+"|"+c.ch]||null; }
+function check(){ const D=load(); D.areas=D.areas||{}; D.claims=D.claims||{}; const all=BOOKS_IN.flatMap(extract), Q=quoted(all), keys=new Set(all.map(c=>c.key));
+  const secs=new Set(all.flatMap(c=>[c.book+"|"+c.sec,c.book+"|"+c.ch])); const count={checked:0}, open=[], bad=[];
+  for(const c of all){ c.checks=Q[c.key]?[...Q[c.key]]:[]; const s=statusOf(c,D); c.s=c.checks.length&&(!s||!["skip","flavour"].includes(s.s))?"checked":s?s.s:null; c.st=s;
+    if(!c.s) open.push(c); else count[c.s]=(count[c.s]||0)+1; }
+  for(const [k,v] of Object.entries(D.claims)){ if(k.startsWith("//")) continue; if(!keys.has(k)) bad.push("no longer in the rulebook: "+k); if(v.s==="checked") bad.push("\"checked\" is computed from rule-sources.json: "+k); else if(!STATUS.has(v.s)) bad.push("unknown status "+v.s+": "+k); }
+  for(const k of Object.keys(D.areas)){ if(!k.startsWith("//")&&!secs.has(k)) bad.push("no such section or chapter: "+k); }
+  // the baseline: claims with no status, and "built" claims (implemented, no check): neither may go up
+  let B={}; try{ B=JSON.parse(fs.readFileSync(BASE,"utf8")); }catch(e){} const built=count.built||0, base=B.open??null, bbase=B.built??null;
+  const rose=base!=null&&open.length>base, builtRose=bbase!=null&&built>bbase;
+  if(base==null||bbase==null||open.length<base||built<bbase) fs.writeFileSync(BASE,JSON.stringify({open:Math.min(open.length,base??Infinity),built:Math.min(built,bbase??Infinity),updated:new Date().toISOString().slice(0,10)},null,1)+"\n");
+  return {all,count,open,bad,base:base??open.length,rose,built,builtBase:bbase??built,builtRose}; }
+module.exports={check,extract};
+if(require.main===module){ const r=check(), a=process.argv.slice(2);
+  if(a[0]==="--todo"){ r.open.slice(0,+(a[1]||40)).forEach(c=>console.log(c.line+"\t"+c.key)); console.log(r.open.length+" with no status"); }
+  else if(a[0]==="--gaps"){ r.all.filter(c=>c.s==="gap").forEach(c=>console.log(c.line+"\t["+c.sec+"] "+c.text.slice(0,140)+"\n\t→ "+((c.st||{}).why||""))); }
+  else if(a[0]==="--section"){ r.all.filter(c=>c.sec.includes(a[1])||c.ch.includes(a[1])).forEach(c=>console.log(c.line+"\t"+(c.s||"—").padEnd(8)+"["+c.sec+"] "+c.text.slice(0,150)+(c.checks.length?"  ⟵ "+c.checks.join(", "):""))); }
+  else { const by={}; r.all.forEach(c=>{ const k=c.book+" · "+(c.ch||"(front)"); (by[k]=by[k]||{})[c.s||"none"]=((by[k]||{})[c.s||"none"]||0)+1; });
+    console.log(r.all.length+" claims: "+Object.entries(r.count).map(([k,v])=>v+" "+k).join(", ")+", "+r.open.length+" with no status (baseline "+r.base+")");
+    for(const [k,v] of Object.entries(by)) console.log("  "+k.padEnd(48)+Object.entries(v).map(([s,n])=>s+" "+n).join(" · "));
+    if(r.bad.length) console.log("problems:\n  "+r.bad.join("\n  ")); } }
