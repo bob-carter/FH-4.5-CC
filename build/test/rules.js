@@ -245,6 +245,21 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
   rule("bless.self","A Blessing given to oneself adds its Strength to the EP needed (Reverence halves it); a Blessing Trait taken without its Blessing gives it with that increase doubled",()=>{ const [A]=pair(); h.go(A); const need0=compute(A).epNeed; const b=h.give(A,h.entry("Ascension","Blessing")); b.str=40; b.by="self"; const n1=compute(A).epNeed-need0;
     A.bc=[]; const tr=E.find(e=>e.b==="BCTrait"&&E.some(x=>x.b==="Blessing"&&x.trait===e.n)); const msg=blessFromTrait(A,tr); const n2=compute(A).epNeed-need0; return [[40,true,100],[n1,!!msg,n2]]; });
   rule("bless.other","A Blessing received from another character adds no EP; EP spent blessing others is tallied by hand (section 1)",()=>{ const [A]=pair(); h.go(A); const need0=compute(A).epNeed; const b=h.give(A,h.entry("Ascension","Blessing")); b.str=60; b.by=""; const n1=compute(A).epNeed-need0; A.lvl.surcharge=40; const n2=compute(A).epNeed-need0; return [[0,40],[n1,n2]]; });
+  // ---- rulebook numbers vs the sheet's data (the rulebook as the single source of truth, 2026-10-28)
+  // every Item (and each of its types): the OD and Weight its rulebook text states, against what the sheet gives it (itemProps).
+  // A type's numbers: its own heading's meta line ("Earmuffs" / "Passive | Outerwear | Weight: Feathery | OD: 5/5") or its row in
+  // the entry's table ("Boots | 40 | …" under "| OD | Effect"); an item without types: its meta line
+  rule("data.itemNumbers","Every Item's OD and Weight are the rulebook's (its meta line; each type's own heading or table row)",()=>{ const bad=[];
+    const stated=(e,nm)=>{ const L=(e.x||"").split("\n").map(l=>l.trim()); let od=null,w=null;
+      if(nm==null){ const m=(e.meta||"").match(/OD:? (\d+)\/(\d+)/); if(m) od=+m[2]; const k=(e.meta||"").match(/Weight: (\w+)/); if(k&&WEIGHTS[k[1]]!=null&&!/Var/.test(k[1])) w=WEIGHTS[k[1]]; return {od,w}; }
+      const i=L.findIndex(l=>l===nm); if(i>=0){ const meta=L.slice(i+1,i+4).find(l=>/OD:? \d|Weight:/.test(l))||""; const m=meta.match(/OD:? (\d+)\/(\d+)/); if(m) od=+m[2]; const k=meta.match(/Weight: (\w+)/); if(k&&WEIGHTS[k[1]]!=null&&!/Var/.test(k[1])) w=WEIGHTS[k[1]]; }
+      const r=L.findIndex(l=>l.startsWith(nm+" | ")); if(od==null&&r>=0){ let hd=-1; for(let j=r-1;j>=0;j--) if(L[j].startsWith("|")){ hd=j; break; } if(hd>=0){ const cols=L[hd].split("|").map(c=>c.trim()), c=cols.indexOf("OD"); const v=L[r].split("|").map(x=>x.trim())[c]; if(c>0&&/^\d+$/.test(v||"")) od=+v; } }
+      return {od,w}; };
+    for(const e of E.filter(e=>e.b==="Item")){ const T=e.t&&e.t.length?e.t:null;
+      (T?T.map((t,k)=>[String(t[0]).replace(/\s*\(.*\)$/,""),k]):[[null,0]]).forEach(([nm,k])=>{ const want=stated(e,nm), got=itemProps(e,{tier:k,mods:[]});
+        if(want.od!=null&&want.od!==got.od) bad.push(e.n+(nm?" / "+nm:"")+": OD "+want.od+" in the rulebook, "+got.od+" on the sheet");
+        if(want.w!=null&&want.w!==got.w) bad.push(e.n+(nm?" / "+nm:"")+": Weight "+want.w+" in the rulebook, "+got.w+" on the sheet"); }); }
+    return [[],bad]; });
   // ---- phase 7b
   rule("item.aim","Items in their possession can be Targeted with Attacks at −20 (the holder's Evasion); damage lowers the item's OD and at 0 it is Destroyed (p.41)",()=>{ const [A,X]=pair(); const w=h.give(X,I("Weapon User")); X.manual={EVA:-500}; h.go(A); A.manual={BPD:30}; A.roll.vsAim="item"; A.roll.vsItem=w.id; A.roll.vs=TAB_ID(X); const pen=vsPenalty(); h.hit(A,X,"ATT",{vsAim:"item",vsItem:w.id}); return [[-20,0,true,false],[pen,w.od,!!w.broken,!!w.eq]]; });
   rule("item.aim.dropped","All Dropped Items can be Targeted without the need to make a Roll (p.41)",()=>{ const [A,X]=pair(); const w=h.give(X,I("Weapon User")); w.dropped=true; w.eq=false; h.go(A); const L=h.roll(A,X,"ATT",{vsAim:"item",vsItem:w.id}); return [[0,0],[L[0].def.length,(A.roll.vsItem===w.id?vsPenalty():null)]]; });

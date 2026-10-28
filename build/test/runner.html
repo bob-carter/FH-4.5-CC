@@ -125,7 +125,10 @@ $("#inter").onclick=interactions;
 // ruleset checks (rules.js) on the current build: rulebook statements as assertions
 async function rulesCheck(){ busy(true); try{ const src=await (await fetch("/build/test/rules.js",{cache:"no-store"})).text(); const W={}; new Function("window",src)(W);
     const B=await load("#appB",current()); const r=await B.rules(W.RULES.toString(),W.RULES_ASYNC.toString()); const bad=r.filter(x=>!x.pass);
-    $("#detail").innerHTML="<b class='"+(bad.length?"bad":"ok")+"'>Rules: "+(r.length-bad.length)+" of "+r.length+" checks pass</b> <span class='muted'>(current v"+esc(B.version)+")</span><table>"+r.map(x=>"<tr><td class='"+(x.pass?"ok":"bad")+"'>"+(x.pass?"✓":"✕")+"</td><td><code>"+esc(x.id)+"</code></td><td class='small'>"+esc(x.rule)+(x.pass?"":"<div>expected "+esc(x.expect)+"<br>got "+esc(x.got)+"</div>")+"</td></tr>").join("")+"</table>";
+    // each check's sources (rule-sources.json): rulebook quotes, the user's rulings, assumptions waiting for a ruling
+    let SRC={}; try{ SRC=await (await fetch("/build/test/rule-sources.json",{cache:"no-store"})).json(); }catch(e){}
+    const srcOf=id=>(SRC[id]||[]).map(s=>"<div class='muted'>"+(s.q!=null?"“"+esc(s.q)+"” <i>("+esc(s.b)+")</i>":s.r?"<b>Ruling</b> "+esc(s.d||"")+": "+esc(s.r):"<b class='bad'>Assumption</b>: "+esc(s.a))+"</div>").join("")||"<div class='muted'><i>no source yet</i></div>";
+    $("#detail").innerHTML="<b class='"+(bad.length?"bad":"ok")+"'>Rules: "+(r.length-bad.length)+" of "+r.length+" checks pass</b> <span class='muted'>(current v"+esc(B.version)+"; "+r.filter(x=>SRC[x.id]).length+" name their source)</span><table>"+r.map(x=>"<tr><td class='"+(x.pass?"ok":"bad")+"'>"+(x.pass?"✓":"✕")+"</td><td><code>"+esc(x.id)+"</code></td><td class='small'>"+esc(x.rule)+srcOf(x.id)+(x.pass?"":"<div>expected "+esc(x.expect)+"<br>got "+esc(x.got)+"</div>")+"</td></tr>").join("")+"</table>";
     window.__rules=r; await save("last-rules.json",r);
   }catch(e){ $("#detail").innerHTML="<span class='bad'>"+esc(e.stack||e)+"</span>"; } busy(false); }
 $("#rules").onclick=rulesCheck;

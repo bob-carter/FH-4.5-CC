@@ -8,6 +8,8 @@ const warn=[];
 // ---------- raw text ----------
 const rawCache={};
 function raw(file){ if(!rawCache[file]) rawCache[file]=fs.readFileSync(path.join(RAW,file+".norm.txt"),"utf8").replace(/\r/g,"").split("\n"); return rawCache[file]; }
+// the source audit (build/test/source-audit.js): which rulebook lines the importer read, and which lines start something it read
+const READ={}, HEADS={}; const readMark=(f,a,b)=>{ const R=READ[f]||(READ[f]=new Uint8Array(raw(f).length)); for(let i=Math.max(0,a);i<=b&&i<R.length;i++) R[i]=1; }, headMark=(f,i,n)=>(HEADS[f]||(HEADS[f]=new Map())).set(i,n||raw(f)[i].trim());
 const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g," ").trim();
 const LABELS=new Set(["blessing trait","curse trait","curse counterpart","blessing counterpart","- ","effects","description"]);
 // Items text landmarks, found by their text (the line numbers differ between rulebook versions): the clothing preset chapter and its
@@ -83,6 +85,7 @@ for(const e of entries){
   for(let i=e._start+1;i<end;i++) if(L[i].trim()==="~~~~"){end=i;break;}
   if(end-e._start>1000) end=e._start+1000;   // a safety cap (the rulebook's longest tables, Scavenger's roll table, run past 400 lines)
   if(e.b==="Item"){ const H=new Set(["Apparel","Clothing","Accessories","Utility","Ordinary","Supernatural","High Tech","Pacification Equipment","Narrative","Modification","The 72 Ars Goetia Demons","Headwear","Collars","Gags","Vibrators","Dildos","Onaholes","Anal Toys","Ointments","Restraints","Impact","Expendable"]); for(let i=e._start+1;i<end;i++) if(H.has(L[i].trim())){end=i;break;} }
+  readMark(e.file,e._start,end-1); headMark(e.file,e._start,e.n);
   const first=L[e._start];
   let lines=L.slice(e._start+1,end);
   // inline meta on the heading line (e.g. "Professional Dom  Corruption Stage: ...")
@@ -108,10 +111,20 @@ for(const e of entries){
 {
   const L=raw("Items"); let s=itemsAt().goetia; const end=L.findIndex((l,i)=>i>s&&l.trim()==="High Tech");
   const idx=[]; for(let i=s;i<end;i++) if(L[i].trim()==="Most Common Appearance"){ let j=i-1; while(!L[j].trim()) j--; idx.push(j); }
-  idx.forEach((st,n)=>{ const en=n+1<idx.length?idx[n+1]:end; const block=L.slice(st+1,en).join("\n").trim(); const auth=(block.match(/Authority: (.+)/)||[])[1]||"";
+  readMark("Items",s,end-1); idx.forEach((st,n)=>{ const en=n+1<idx.length?idx[n+1]:end; headMark("Items",st); const block=L.slice(st+1,en).join("\n").trim(); const auth=(block.match(/Authority: (.+)/)||[])[1]||"";
     goetia.push({b:"Item",file:"Items",g:"Utility",s:"Ars Goetia Demons",n:"Seal: "+L[st].trim()+(auth?" ("+auth.trim()+")":""),m:{},_txt:block,meta:"Passive | Weight: Light | Held | OD: 10/10 | Requires Otherworldly Entity"}); });
   if(goetia.length!==72) warn.push("goetia count "+goetia.length);
 }
+// ---------- an Item type's own OD and Weight, from its rulebook text ----------
+// e.tn[k] = {od, w} for type k: the meta line under its heading ("Earmuffs" / "Passive | Outerwear | Weight: Feathery | OD: 5/5")
+// or its row in the entry's table ("Boots | 40 | …" under "| OD | Effect"); itemProps uses it where the type's data has none
+{ const WT={Feathery:0,Light:1,Medium:2,Heavy:4,Cumbersome:8,Leaden:16};
+  for(const e of entries){ if(e.b!=="Item"||!e.t||!e.t.length||!e._txt) continue; const L=e._txt.split("\n").map(l=>l.trim()); let any=false;
+    e.tn=e.t.map(t=>{ const nm=String(t[0]).replace(/\s*\(.*\)$/,""), o={}; const i=L.findIndex(l=>l===nm);
+      if(i>=0){ const meta=L.slice(i+1,i+4).find(l=>/OD:? \d|Weight:/.test(l))||""; const m=meta.match(/OD:? (\d+)\/(\d+)/); if(m) o.od=+m[2]; const k=meta.match(/Weight: (\w+)/); if(k&&WT[k[1]]!=null) o.w=WT[k[1]]; }
+      const r=L.findIndex(l=>l.startsWith(nm+" | ")); if(o.od==null&&r>=0){ let hd=-1; for(let j=r-1;j>=0;j--) if(L[j].startsWith("|")){ hd=j; break; } if(hd>=0){ const c=L[hd].split("|").map(x=>x.trim()).indexOf("OD"), v=(L[r].split("|").map(x=>x.trim())[c])||""; if(c>0&&/^\d+$/.test(v)) o.od=+v; } }
+      if(Object.keys(o).length) any=true; return o; });
+    if(!any) delete e.tn; } }
 // ---------- Blessing/Curse links ----------
 for(const e of entries){
   if(!e._txt) continue;
@@ -139,11 +152,11 @@ const clothing=[], customCloth=[], seenAt=new Set();
     let k=i+1; while(k<L.length && !/^Protects:/.test(L[k].trim()) && k<i+4) k++;
     k++;
     // a Custom template (user, 2026-10-28): not a preset; its cap and parts go to the Custom Clothing picker
-    if(/^Custom /.test(name)){ const req=[], opt=[]; for(;k<L.length;k++){ const m=L[k].trim().match(/^- (.+?) \| (Required|Optional)/); if(!m){ if(!L[k].trim()&&!req.length&&!opt.length) continue; break; } (m[2]==="Required"?req:opt).push(m[1]); }
-      customCloth.push({n:name,layer:layerAt(i),group,w,max:+((s.match(/Total Max CD: (\d+)/)||[])[1]||0),req,opt}); seenAt.add(j); continue; }
+    if(/^Custom /.test(name)){ const req=[], opt=[]; for(;k<L.length;k++){ const m=L[k].trim().match(/^- (.+?) \| (?:CD: )?(Required|Optional)/); if(!m){ if(!L[k].trim()&&!req.length&&!opt.length) continue; break; } (m[2]==="Required"?req:opt).push(m[1]); }
+      headMark("Items",j); readMark("Items",j,k-1); customCloth.push({n:name,layer:layerAt(i),group,w,max:+((s.match(/Total Max CD: (\d+)/)||[])[1]||0),req,opt}); seenAt.add(j); continue; }
     for(;k<L.length;k++){ let m=L[k].trim().match(/^- (.+?) \| CD: (\d+)\/(\d+)/); if(!m){const q=L[k].trim().match(/^- (.+?) \| CD: (\d+)$/); if(q){const d=q[2],h=d.length/2; m=[0,q[1],0,(d.length%2===0&&d.slice(0,h)===d.slice(h))?d.slice(0,h):d];}} if(!m){ if(L[k].trim()==="") { if(Object.keys(parts).length) break; else continue;} break;} (PARTMAP[m[1]]||[m[1]]).forEach(p=>parts[p]=+m[3]); }
-    let d=[]; for(let q=k;q<L.length&&q<k+8;q++){ const t=L[q].trim(); if(!t){ if(d.length) break; continue;} if(/^Total Max CD:/.test((L[q+1]||"").trim())) break; d.push(t);}
-    clothing.push({n:name,layer:layerAt(i),group,w,parts,d:d.join(" ").slice(0,400)}); seenAt.add(j);
+    let d=[], de=k-1; for(let q=k;q<L.length&&q<k+8;q++){ const t=L[q].trim(); if(!t){ if(d.length) break; continue;} if(/^Total Max CD:/.test((L[q+1]||"").trim())) break; d.push(t); de=q; }
+    clothing.push({n:name,layer:layerAt(i),group,w,parts,d:d.join(" ").slice(0,400)}); seenAt.add(j); headMark("Items",j); readMark("Items",j,de);
   }
   // pieces written "Name / Equipped To: … / [ variant ] | Total Max CD" (Corset, Detachable Sleeve) or with no Total line (Gas Mask,
   // Fire Proximity Helmet): optional parts make variants (required parts alone, each optional part, everything)
@@ -154,10 +167,10 @@ const clothing=[], customCloth=[], seenAt=new Set();
     if(seenAt.has(j)) continue; const name=L[j].trim(); if(/^Custom /.test(name)) continue;
     let w=groupW; for(let q=j;q<i;q++){ const m=L[q].match(/Weight: (\w+)/); if(m) w=m[1]; }
     const req={}, opt=[]; let k=i+1; for(;k<L.length;k++){ const m=L[k].trim().match(/^- (.+?) \| CD: (\d+)\/(\d+)( \(Optional\))?/); if(!m){ if(!L[k].trim()&&!Object.keys(req).length&&!opt.length) continue; break; } if(m[4]) opt.push([m[1],+m[3]]); else req[m[1]]=+m[3]; }
-    let d=[]; for(let q=k;q<L.length&&q<k+8;q++){ const t=L[q].trim(); if(!t){ if(d.length) break; continue; } if(/^(Equipped To:|Total Max CD:)/.test((L[q+1]||"").trim())||t==="~~~~") break; d.push(t); }
+    let d=[], de=k-1; for(let q=k;q<L.length&&q<k+8;q++){ const t=L[q].trim(); if(!t){ if(d.length) break; continue; } if(/^(Equipped To:|Total Max CD:)/.test((L[q+1]||"").trim())||t==="~~~~") break; d.push(t); de=q; } readMark("Items",j,de);
     const mk=(sets,label)=>{ const parts={}; for(const [p,v] of sets) (PARTMAP[p]||[p]).forEach(x=>parts[x]=v); clothing.push({n:name+(label?" ("+label+")":""),layer:layerAt(i),group,w,parts,d:d.join(" ").slice(0,400)}); };
     const R=Object.entries(req); if(!opt.length) mk(R,""); else { if(R.length) mk(R,""); else opt.forEach(o=>mk([o],o[0])); mk(R.concat(opt),R.length?"With "+opt.map(o=>o[0]).join(", "):opt.map(o=>o[0]).join(" And ")); }
-    seenAt.add(j); }
+    seenAt.add(j); headMark("Items",j); }
   // every "Protects:" in the chapter belongs to a preset or a Custom template
   const missed=[]; for(let i=A.cloth+1;i<A.armor;i++) if(L[i].trim()==="Protects:"){ let j=i-1; while(j>0&&(!L[j].trim()||/^(Equipped To:|Total Max CD:|\[.*\] \| Total Max CD:)/.test(L[j].trim()))) j--; if(!seenAt.has(j)) missed.push(L[j].trim()); }
   if(missed.length) warn.push("clothing presets not read: "+missed.join(", "));
@@ -169,9 +182,18 @@ const itemMods=[];
   const L=raw("Items"); const names=Object.keys(MODCOST); const starts=[];
   for(const n of names){ for(let i=itemsAt().mods+1;i<L.length;i++){ if(L[i].trim()===n){starts.push([n,i]);break;} } }
   starts.sort((a,b)=>a[1]-b[1]);
-  starts.forEach(([n,s],q)=>{ const e=q+1<starts.length?starts[q+1][1]:L.length; let t=L.slice(s+1,e).join("\n").replace(/~~~~/g,"").replace(/\n{3,}/g,"\n\n").trim(); itemMods.push({n,cost:MODCOST[n],t:t.slice(0,6000)}); });
+  starts.forEach(([n,s],q)=>{ const e=q+1<starts.length?starts[q+1][1]:L.length; readMark("Items",s,Math.min(e,(byFile.Items||[]).find(x=>x>s)??L.length)-1); headMark("Items",s); let t=L.slice(s+1,e).join("\n").replace(/~~~~/g,"").replace(/\n{3,}/g,"\n\n").trim(); itemMods.push({n,cost:MODCOST[n],t:t.slice(0,6000)}); });
 }
 
+// ---------- source audit: every rulebook line read, or reviewed in build/test/source-skips.json ----------
+const SRCA=(()=>{ const files={}; ["BodyCharacteristics","SoulCharacteristics","PhysicalTraits","MagicTraits","Items","CursesandBlessings"].forEach(f=>files[f]=raw(f));
+  const A=require("./test/source-audit.js").check(files,READ,HEADS);
+  if(A.open.length){ console.error("✕ Build stopped: "+A.open.length+" rulebook findings aren't reviewed (lines the importer didn't read, or headings nothing starts at):\n"+A.open.map(x=>"  "+x.file+" line "+x.line+" ("+x.kind+"): "+x.text.slice(0,80)).join("\n")+"\nRead them in, or add them to build/test/source-skips.json with a reason (node build/test/source-audit.js --todo)."); process.exit(1); }
+  return A; })();
+// rule sources: every rules check names the rulebook text (or the user's ruling) its expected values come from
+const RSRC=(()=>{ const R=require("./test/rule-sources.js").check();
+  if(R.bad.length||R.unknown.length||R.rose){ console.error("✕ Build stopped: rule sources (build/test/rule-sources.json):"+(R.bad.length?"\n  quotes not in the rulebook (re-read the rule, then fix the check and its quote):\n    "+R.bad.join("\n    "):"")+(R.unknown.length?"\n  sources for checks that don't exist: "+R.unknown.join(", "):"")+(R.rose?"\n  "+R.none.length+" checks without a source (baseline "+R.base+"): give the new check its source":"")); process.exit(1); }
+  return R; })();
 // ---------- Rules reference text ----------
 
 // ---------- assemble ----------
@@ -179,7 +201,7 @@ const out=[];
 for(const e of entries.concat(goetia)){
   if(e.n==="__GOETIA__") continue;
   const o={b:e.b,g:e.g,s:e.s,n:e.n};
-  for(const k of ["m","t2","t","c","f","fl","v","k","kAll","req","inc","cp","d","note","parts","dw","max","meta","trait","counter","act","enemy","gate","multi","holes","cat"]) if(e[k]!==undefined && !(k==="m"&&!Object.keys(e.m).length) && !(k==="max"&&!e.max)) o[k]=e[k];
+  for(const k of ["m","t2","t","tn","c","f","fl","v","k","kAll","req","inc","cp","d","note","parts","dw","max","meta","trait","counter","act","enemy","gate","multi","holes","cat"]) if(e[k]!==undefined && !(k==="m"&&!Object.keys(e.m).length) && !(k==="max"&&!e.max)) o[k]=e[k];
   if(e._txt) o.x=e._txt;
   out.push(o);
 }
@@ -198,6 +220,8 @@ fs.writeFileSync(path.join(OLD,VER.name+" v"+VER.version+".html"),html);
 const counts={}; out.forEach(e=>counts[e.b]=(counts[e.b]||0)+1);
 console.log("entries",out.length,counts,"clothing",clothing.length,"mods",itemMods.length,"size",(html.length/1024|0)+"KB");
 if(warn.length) console.log("WARN\n"+warn.join("\n"));
+console.log("source audit: "+SRCA.all.length+" rulebook findings reviewed, "+SRCA.gaps.length+" gaps the sheet doesn't have yet (node build/test/source-audit.js)"+(SRCA.stale.length?"; "+SRCA.stale.length+" reviewed keys no longer in the rulebook: "+SRCA.stale.join(" · "):""));
+console.log("rule sources: "+RSRC.quoted+" of "+RSRC.total+" rules checks name their source ("+RSRC.rulings.length+" rulings, "+RSRC.assumed.length+" assumptions waiting for a ruling; node build/test/rule-sources.js)");
 // the unimplemented-entries report, from the registry and the data just built
 { const r=require("./test/report.js").write(); console.log("report: "+r.D.built+" / "+r.D.total+" entries have behaviour, "+r.D.rows.length+" left");
   // the sheet's advisories for entries that aren't fully implemented: open entries (not the "no effect" ones), narrative ones, and

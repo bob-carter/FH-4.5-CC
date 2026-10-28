@@ -1,0 +1,406 @@
+{
+ "BodyCharacteristics|unread|Body": {
+  "s": "skip",
+  "why": "the book's contents list"
+ },
+ "BodyCharacteristics|unread|The Look": {
+  "s": "gap",
+  "why": "an Eyes ability the sheet's data doesn't have (no option to pick it)"
+ },
+ "BodyCharacteristics|unread|Unnerving Stare": {
+  "s": "gap",
+  "why": "an Eyes ability the sheet's data doesn't have (no option to pick it)"
+ },
+ "BodyCharacteristics|heading|Corruption": {
+  "s": "skip",
+  "why": "an option inside Corrupting Cum's rule text (read with it): its Corruption Points table"
+ },
+ "BodyCharacteristics|heading|Devil's Blessing": {
+  "s": "skip",
+  "why": "an option inside Gemstone Host's rule text (read with it)"
+ },
+ "BodyCharacteristics|heading|Power Core": {
+  "s": "skip",
+  "why": "an option inside Gemstone Host's rule text (read with it)"
+ },
+ "BodyCharacteristics|heading|Singular Type": {
+  "s": "skip",
+  "why": "an option inside Tentacle Abomination's rule text (read with it)"
+ },
+ "BodyCharacteristics|heading|Hydra Type": {
+  "s": "skip",
+  "why": "an option inside Tentacle Abomination's rule text (read with it)"
+ },
+ "SoulCharacteristics|unread|Soul": {
+  "s": "skip",
+  "why": "the book's contents list"
+ },
+ "SoulCharacteristics|unread|Mana Barrier": {
+  "s": "rules",
+  "why": "Mana Barrier basics: Barrier Rolls, failing one, Mana cost (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "SoulCharacteristics|heading|What Makes Up A Concoction": {
+  "s": "skip",
+  "why": "an option inside Apothecary's rule text (read with it)"
+ },
+ "SoulCharacteristics|heading|Concoction Level Up Upgrades": {
+  "s": "skip",
+  "why": "an option inside Apothecary's rule text (read with it)"
+ },
+ "SoulCharacteristics|heading|Talisman Limit": {
+  "s": "skip",
+  "why": "an option inside Talisman User's rule text (read with it)"
+ },
+ "SoulCharacteristics|heading|Single": {
+  "s": "skip",
+  "why": "an option inside Talisman User's rule text (read with it)"
+ },
+ "SoulCharacteristics|heading|Heat": {
+  "s": "skip",
+  "why": "an option inside Tool Conversion's rule text (read with it)"
+ },
+ "SoulCharacteristics|heading|Medication": {
+  "s": "skip",
+  "why": "an option inside Tool Conversion's rule text (read with it)"
+ },
+ "SoulCharacteristics|heading|Sanitize": {
+  "s": "skip",
+  "why": "an option inside Tool Conversion's rule text (read with it)"
+ },
+ "SoulCharacteristics|heading|Light": {
+  "s": "skip",
+  "why": "an option inside Tool Conversion's rule text (read with it)"
+ },
+ "SoulCharacteristics|heading|Exonerate": {
+  "s": "skip",
+  "why": "an option inside Tool Conversion's rule text (read with it)"
+ },
+ "SoulCharacteristics|heading|Form Transfer": {
+  "s": "skip",
+  "why": "an option inside Tool Conversion's rule text (read with it)"
+ },
+ "SoulCharacteristics|heading|Electricity": {
+  "s": "skip",
+  "why": "an option inside Tool Conversion's rule text (read with it)"
+ },
+ "SoulCharacteristics|heading|Degaussing": {
+  "s": "skip",
+  "why": "an option inside Tool Conversion's rule text (read with it)"
+ },
+ "SoulCharacteristics|heading|Hacking": {
+  "s": "skip",
+  "why": "an option inside Tool Conversion's rule text (read with it)"
+ },
+ "SoulCharacteristics|heading|Side": {
+  "s": "skip",
+  "why": "an option inside Tool Conversion's rule text (read with it)"
+ },
+ "SoulCharacteristics|heading|Back": {
+  "s": "skip",
+  "why": "an option inside Tool Conversion's rule text (read with it)"
+ },
+ "PhysicalTraits|unread|Physical": {
+  "s": "skip",
+  "why": "the book's contents list"
+ },
+ "MagicTraits|unread|Magic": {
+  "s": "skip",
+  "why": "the book's contents list"
+ },
+ "MagicTraits|unread|Elemental": {
+  "s": "rules",
+  "why": "what Elementals are; the Elemental contents list (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "MagicTraits|unread|Corrupted": {
+  "s": "skip",
+  "why": "group heading"
+ },
+ "MagicTraits|unread|Combination": {
+  "s": "rules",
+  "why": "Combination Traits can bypass Immunity or Absorption (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "MagicTraits|unread|Defense": {
+  "s": "skip",
+  "why": "group heading"
+ },
+ "MagicTraits|unread|Power & Control": {
+  "s": "skip",
+  "why": "group heading"
+ },
+ "MagicTraits|unread|Mana Manipulation": {
+  "s": "skip",
+  "why": "group heading"
+ },
+ "MagicTraits|unread|Life Devour": {
+  "s": "gap",
+  "why": "a Magic Trait the sheet's data doesn't have (HP and Mana from defeated opponents)"
+ },
+ "MagicTraits|unread|Idealized Form": {
+  "s": "gap",
+  "why": "a Magic Trait the sheet's data doesn't have (reset to Level 1, keep listed parts)"
+ },
+ "MagicTraits|heading|Imbuement Effect": {
+  "s": "skip",
+  "why": "options inside the Elemental Traits' rule text (one per Elemental)"
+ },
+ "MagicTraits|heading|Item Manipulation": {
+  "s": "skip",
+  "why": "an option inside Unseen Hand's rule text (read with it)"
+ },
+ "MagicTraits|heading|Gremlin": {
+  "s": "skip",
+  "why": "an option inside Technokinesis's rule text (read with it)"
+ },
+ "MagicTraits|heading|Virtual Illness": {
+  "s": "skip",
+  "why": "an option inside Technokinesis's rule text (read with it)"
+ },
+ "MagicTraits|heading|Nitro Charge & Energy Conserver": {
+  "s": "skip",
+  "why": "an option inside Technokinesis's rule text (read with it)"
+ },
+ "MagicTraits|heading|Code Swap": {
+  "s": "skip",
+  "why": "an option inside Technokinesis's rule text (read with it)"
+ },
+ "MagicTraits|heading|Movement": {
+  "s": "skip",
+  "why": "an option inside Border Crossing's rule text (read with it)"
+ },
+ "MagicTraits|heading|Soul Fragment": {
+  "s": "skip",
+  "why": "an option inside Soul Rend's rule text (read with it)"
+ },
+ "Items|unread|Item Rules & Weight Capacity (WC)": {
+  "s": "rules",
+  "why": "item categories (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|unread|General Item Mechanics": {
+  "s": "rules",
+  "why": "General Item Mechanics: Equip, Give, Take, Drop … (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|unread|Item Durability (ID) & Repair": {
+  "s": "rules",
+  "why": "Item Durability and repair (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|unread|Item Weight & WC": {
+  "s": "rules",
+  "why": "Item Weight and Weight Capacity (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|unread|Player Character Creation Item Limit": {
+  "s": "rules",
+  "why": "character creation item points (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|unread|Warfare": {
+  "s": "skip",
+  "why": "the book's contents list"
+ },
+ "Items|unread|Expendable": {
+  "s": "skip",
+  "why": "the book's contents list"
+ },
+ "Items|unread|Apparel": {
+  "s": "rules",
+  "why": "Clothing basics: one of each layer, 2 AP to equip, Total Max CD ÷ 30 penalty, extra limbs, Custom totals (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|unread|Masculine": {
+  "s": "skip",
+  "why": "clothing sub-heading"
+ },
+ "Items|unread|Bras": {
+  "s": "rules",
+  "why": "Bras group rules (Multi-Breasted, Shoulders CD) (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|unread|Undershirt": {
+  "s": "skip",
+  "why": "clothing group heading and description"
+ },
+ "Items|unread|Shapewear": {
+  "s": "skip",
+  "why": "clothing group heading and description"
+ },
+ "Items|unread|Outerwear": {
+  "s": "skip",
+  "why": "the book's contents list"
+ },
+ "Items|unread|Pants": {
+  "s": "rules",
+  "why": "Pants group rules (items stored inside; Taking them) (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|unread|Shorts": {
+  "s": "rules",
+  "why": "Shorts group rules (items stored inside; Taking them) (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|unread|Skirts": {
+  "s": "gap",
+  "why": "Skirts group rules: can't be Taken in battle; targeting the Genitalia under it (not found in the sheet's code)"
+ },
+ "Items|unread|Dresses": {
+  "s": "gap",
+  "why": "Dresses group rules: can't be Taken in battle; targeting the Genitalia under it (not found in the sheet's code)"
+ },
+ "Items|unread|A very well known version of a Cocktail Dress is the Little Black Dress or LBD as it is of": {
+  "s": "skip",
+  "why": "flavor text after a preset's description"
+ },
+ "Items|unread|One-Piece": {
+  "s": "rules",
+  "why": "One-Piece group rules (Taking it in battle) (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|unread|Overwear": {
+  "s": "gap",
+  "why": "Coat group rules: covered parts immune to Frigid, Brittle, Wet, Chilled, Petrified, Toxicology; can't be Taken until CD is halved (not found in the sheet's code)"
+ },
+ "Items|unread|Jacket": {
+  "s": "rules",
+  "why": "Jacket group rules (Taking it in battle) (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|unread|Robe": {
+  "s": "rules",
+  "why": "Robe group rules (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|unread|Protective Gear": {
+  "s": "rules",
+  "why": "Protective Gear group rules (Taking it in battle) (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|unread|Both the Apron and All Body Parts Covered by it will Half (Rounded Down) Any Pure Damage a": {
+  "s": "gap",
+  "why": "Apron: halves Pure Damage and Corrupted Effects from Incendium; immunity list (preset descriptions keep only their first paragraph)"
+ },
+ "Items|unread|Both the Pinafore and All Body Parts Covered by it will Half (Rounded Down)Any Pure Damage": {
+  "s": "gap",
+  "why": "Pinafore: halves Pure Damage and Corrupted Effects (preset descriptions keep only their first paragraph)"
+ },
+ "Items|unread|Traditional Pouchos are made from wool and are degraded with bold, vibrant colors. All Cov": {
+  "s": "gap",
+  "why": "Poncho variants: Traditional immune to Frigid and Chilled, Rain immune to Wet (no variant presets)"
+ },
+ "Items|unread|- Shinobi No Jutsu: Glitter Bomb": {
+  "s": "gap",
+  "why": "Gas Mask / Environmental Suit: immunity list; Helmets block Oral Lewd and Violate (preset descriptions keep only their first paragraph)"
+ },
+ "Items|unread|Both grant Immunity to All Covered Body Parts are Immune for the following:": {
+  "s": "gap",
+  "why": "Atmospheric Diver Suit and Helmet: immunity list; covered parts can't be targeted (preset descriptions keep only their first paragraph)"
+ },
+ "Items|unread|Armor Piece": {
+  "s": "rules",
+  "why": "Armor Piece rules: one body part each, CD by weight (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|unread|Utility": {
+  "s": "skip",
+  "why": "the book's contents list"
+ },
+ "Items|unread|Cheer Gear": {
+  "s": "gap",
+  "why": "Cheer Gear group rule: Sustained Spells cost 1 AP per turn instead of Mana (not found in the sheet's code)"
+ },
+ "Items|unread|Rad Wheels": {
+  "s": "rules",
+  "why": "Rad Wheels group rule: +1 AP for Movement (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|unread|Handyman's Friend": {
+  "s": "skip",
+  "why": "group heading and description"
+ },
+ "Items|unread|Supernatural": {
+  "s": "skip",
+  "why": "the book's contents list"
+ },
+ "Items|unread|The 72 Ars Goetia Demons": {
+  "s": "skip",
+  "why": "Ars Goetia index (each seal is read)"
+ },
+ "Items|unread|High Tech": {
+  "s": "skip",
+  "why": "the book's contents list"
+ },
+ "Items|unread|Artificial Lift": {
+  "s": "rules",
+  "why": "Artificial Lift group rules: 1 AP to become Airborne or Grounded, immunities while Airborne, falling when the item is destroyed (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|unread|Restraints": {
+  "s": "rules",
+  "why": "Restraints note: Position changes while restrained (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|unread|Pacification Equipment": {
+  "s": "rules",
+  "why": "Pacification Equipment basics (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|unread|Headwear": {
+  "s": "rules",
+  "why": "Headwear: must target the Head (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|unread|Collars": {
+  "s": "rules",
+  "why": "Collars: target the Head, one Collar (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|unread|Gags": {
+  "s": "rules",
+  "why": "Gags: target the Head, one Gag, what a Gag blocks (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|unread|Vibrators": {
+  "s": "rules",
+  "why": "Vibrators: Max Penetration special, toggling for 1 AP (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|unread|Dildos": {
+  "s": "skip",
+  "why": "group heading"
+ },
+ "Items|unread|Onaholes": {
+  "s": "skip",
+  "why": "group heading"
+ },
+ "Items|unread|Anal Toys": {
+  "s": "skip",
+  "why": "group heading"
+ },
+ "Items|unread|Ointments": {
+  "s": "rules",
+  "why": "Ointments: removal condition (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|unread|Impact": {
+  "s": "rules",
+  "why": "Impact: removal condition (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|unread|Narrative": {
+  "s": "skip",
+  "why": "group heading"
+ },
+ "Items|unread|Modification": {
+  "s": "skip",
+  "why": "Modification contents list (each modification is read)"
+ },
+ "Items|heading|Underpants": {
+  "s": "rules",
+  "why": "Underpants group rules (Serpentine and other bodies) (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|heading|Shirts": {
+  "s": "rules",
+  "why": "Shirts group rules (Taking it in battle) (rule text outside any entry: step 3 checks it claim by claim)"
+ },
+ "Items|heading|Coat": {
+  "s": "skip",
+  "why": "Coat heading (its rules: the Overwear finding)"
+ },
+ "Items|heading|Earplugs": {
+  "s": "skip",
+  "why": "an option inside Earwear's rule text (read with it)"
+ },
+ "Items|heading|Earmuffs": {
+  "s": "skip",
+  "why": "an option inside Earwear's rule text (read with it)"
+ },
+ "Items|heading|Headphones": {
+  "s": "skip",
+  "why": "an option inside Earwear's rule text (read with it)"
+ },
+ "Items|heading|Atomization Beam": {
+  "s": "skip",
+  "why": "an option inside C.A.P.T.U.R.E's rule text (read with it)"
+ },
+ "CursesandBlessings|unread|- Blessing List": {
+  "s": "skip",
+  "why": "the book's contents list"
+ }
+}

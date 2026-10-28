@@ -159,6 +159,8 @@ function entryParts(e,o){ let p=(e.parts||[]).slice(); const t1=tierOf(e,o,1); i
 function itemProps(e,o){ // weight, od, slot from meta or tier
   const t1=tierOf(e,o,1); let w=null,od=null,dn=null;
   if(t1&&t1[5]){ if(t1[5].w!==undefined) w=t1[5].w; if(t1[5].od!==undefined) od=t1[5].od; if(t1[5].dn!==undefined) dn=t1[5].dn; }
+  // the type's own OD and Weight from its rulebook text (build.js: e.tn)
+  const tn=t1&&e.tn&&!(o&&o.tierSet)&&e.tn[e.t.indexOf(t1)]; if(tn){ if(w===null&&tn.w!=null) w=tn.w; if(od===null&&tn.od!=null) od=tn.od; }
   const meta=e.meta||"";
   if(w===null&&itemRec(e).w!=null) w=itemRec(e).w;
   if(w===null){ const m=meta.match(/Weight: (\w+)/); w=m?(WEIGHTS[m[1]]??0):0; }

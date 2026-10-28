@@ -1,0 +1,1477 @@
+{
+ "findings": [
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 1,
+   "text": "Body",
+   "n": 27,
+   "next": [
+    "- General Attributes",
+    "- Form",
+    "- Height"
+   ],
+   "key": "BodyCharacteristics|unread|Body"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 1274,
+   "text": "The Look",
+   "n": 4,
+   "next": [
+    "Active | Neutral Action | Metaphysical: Soul | Cost: 0 AP | Cannot Perform Any Actions That Inflict ",
+    "Make their hearts race under your smoldering gaze. Force One Near Character to Roll a 10 Sided Sensi",
+    "Both Characters must be able to see each other. Those who are Headless or have Blind Savant are outr"
+   ],
+   "key": "BodyCharacteristics|unread|The Look"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 1283,
+   "text": "Unnerving Stare",
+   "n": 4,
+   "next": [
+    "Active | Neutral Action | Metaphysical: Soul | Cost: 0 AP | Cannot Perform Any Actions That Inflict ",
+    "Stop looking at me so menacingly! Disturb One Near Character, inflicting -2 to All Offensive and Rea",
+    "Both Characters must be able to see each other. Those who are Headless or have Blind Savant are outr"
+   ],
+   "key": "BodyCharacteristics|unread|Unnerving Stare"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "heading",
+   "line": 2764,
+   "text": "Corruption",
+   "n": 1,
+   "in": "Purifying Cum",
+   "next": [
+    "Heroine / Villain / Distinguished Only",
+    "| Corruption Points",
+    "Outside | -2"
+   ],
+   "key": "BodyCharacteristics|heading|Corruption"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "heading",
+   "line": 2810,
+   "text": "Corruption",
+   "n": 1,
+   "in": "Corrupting Cum",
+   "next": [
+    "Heroine / Villain / Distinguished Only",
+    "| Corruption Points",
+    "Outside | +2"
+   ],
+   "key": "BodyCharacteristics|heading|Corruption"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "heading",
+   "line": 4110,
+   "text": "Devil’s Blessing",
+   "n": 1,
+   "in": "Gemstone Host",
+   "next": [
+    "Requires a Main Womb Characteristic or Main Balls Characteristic.",
+    "They are raw and uncut, brimming with potential. The Higher their PP, the Greater the Bonus to Direc",
+    "| PP Range | Damage Bonus"
+   ],
+   "key": "BodyCharacteristics|heading|Devil's Blessing"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "heading",
+   "line": 4154,
+   "text": "Power Core",
+   "n": 1,
+   "in": "Gemstone Host",
+   "next": [
+    "Requires a Main Womb Characteristic.",
+    "A fusion of the supernatural and advanced technology, these miraculous machines can only be safely i",
+    "| PP Range | Damage Bonus"
+   ],
+   "key": "BodyCharacteristics|heading|Power Core"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "heading",
+   "line": 5245,
+   "text": "Singular Type",
+   "n": 1,
+   "in": "Tentacle Abomination",
+   "next": [
+    "Requires Armless, Legless, and Headless.",
+    "This Enemy is the Tentacle. They do not have a Main Body or any other Body Parts. Instead, their bod",
+    "Certain Tentacle Characteristics are given Additional Benefits when chosen together with Singular Ty"
+   ],
+   "key": "BodyCharacteristics|heading|Singular Type"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "heading",
+   "line": 5279,
+   "text": "Hydra Type",
+   "n": 1,
+   "in": "Tentacle Abomination",
+   "next": [
+    "Requires Armless, Legless, and Headless.",
+    "A strange Enemy whose being consists of multiple interconnected Tentacles. They do not have a Main B",
+    "The Number of Actions a Hydra Type is capable of is equivalent to the Number of Tentacles above Zero"
+   ],
+   "key": "BodyCharacteristics|heading|Hydra Type"
+  },
+  {
+   "file": "SoulCharacteristics",
+   "kind": "unread",
+   "line": 1,
+   "text": "Soul",
+   "n": 40,
+   "next": [
+    "Idios Kosmos",
+    "- Utility Mage",
+    "- One Spell Pony"
+   ],
+   "key": "SoulCharacteristics|unread|Soul"
+  },
+  {
+   "file": "SoulCharacteristics",
+   "kind": "unread",
+   "line": 75,
+   "text": "Mana Barrier",
+   "n": 55,
+   "next": [
+    "The Character can create a protective shell of Mana to block Offensive Rolls. This grants them the a",
+    "A Barrier Roll cannot be made if the Character is made incapable of Casting Spells.",
+    "A Failed Roll will cause the Mana Barrier to shatter, allowing the Offensive Roll to continue unhind"
+   ],
+   "key": "SoulCharacteristics|unread|Mana Barrier"
+  },
+  {
+   "file": "SoulCharacteristics",
+   "kind": "heading",
+   "line": 2030,
+   "text": "What Makes Up A Concoction",
+   "n": 1,
+   "in": "Apothecary",
+   "next": [
+    "Heroines, Villains, & Distinguished",
+    "Heroines, Villains, and Distinguished start with Three Vials.",
+    "Enemy Only"
+   ],
+   "key": "SoulCharacteristics|heading|What Makes Up A Concoction"
+  },
+  {
+   "file": "SoulCharacteristics",
+   "kind": "heading",
+   "line": 2136,
+   "text": "Concoction Level Up Upgrades",
+   "n": 1,
+   "in": "Apothecary",
+   "next": [
+    "Heroines, Villains, and Distinguished Only",
+    "Every Level will grant them the option to choose one of Five Permanent Upgrades; Number of Vials, Ef",
+    "+1 Per Upgrade."
+   ],
+   "key": "SoulCharacteristics|heading|Concoction Level Up Upgrades"
+  },
+  {
+   "file": "SoulCharacteristics",
+   "kind": "heading",
+   "line": 2420,
+   "text": "Talisman Limit",
+   "n": 1,
+   "in": "Talisman User",
+   "next": [
+    "Heroines, Villains, and Distinguished Talisman Limit",
+    "| Starting Number of Talismans",
+    "Minor | 25"
+   ],
+   "key": "SoulCharacteristics|heading|Talisman Limit"
+  },
+  {
+   "file": "SoulCharacteristics",
+   "kind": "heading",
+   "line": 2470,
+   "text": "Single",
+   "n": 1,
+   "in": "Talisman User",
+   "next": [
+    "Requires only One Talisman.",
+    "AOE",
+    "Require the use of Two Talismans of the Same Spell Tier."
+   ],
+   "key": "SoulCharacteristics|heading|Single"
+  },
+  {
+   "file": "SoulCharacteristics",
+   "kind": "heading",
+   "line": 3142,
+   "text": "Heat",
+   "n": 1,
+   "in": "Tool Conversion",
+   "next": [
+    "Cost: 2 AP | Requires Incendium to Perform.",
+    "By increasing the temperature within the Body, it is possible to create an environment hostile enoug",
+    "Roll too low and the Parasites will survive. Rolling too high will kill the Parasites but will infli"
+   ],
+   "key": "SoulCharacteristics|heading|Heat"
+  },
+  {
+   "file": "SoulCharacteristics",
+   "kind": "heading",
+   "line": 3158,
+   "text": "Medication",
+   "n": 1,
+   "in": "Tool Conversion",
+   "next": [
+    "Requires Apothecary to Create.",
+    "A dose of Ivermectin can be used to help rid themselves of Parasites.",
+    "Alternatively, those skilled in the art of Concoctions can formulate a potent solution to purge the "
+   ],
+   "key": "SoulCharacteristics|heading|Medication"
+  },
+  {
+   "file": "SoulCharacteristics",
+   "kind": "heading",
+   "line": 3172,
+   "text": "Sanitize",
+   "n": 1,
+   "in": "Tool Conversion",
+   "next": [
+    "Cost: 1 AP | Requires Any Sanitization Trait to Perform.",
+    "Use Blessed Magic to properly flush out all Parasites from the Host. It’s best to apply this treatme",
+    "Characters vulnerable to Damage from Sanitization Traits will always be hit with a wave of dizziness"
+   ],
+   "key": "SoulCharacteristics|heading|Sanitize"
+  },
+  {
+   "file": "SoulCharacteristics",
+   "kind": "heading",
+   "line": 3202,
+   "text": "Light",
+   "n": 1,
+   "in": "Tool Conversion",
+   "next": [
+    "Cost: 2 AP | Requires Sacratus to Perform.",
+    "By bathing themselves in purifying light, it is possible to wash away the Miasma that has transforme",
+    "Exonerate"
+   ],
+   "key": "SoulCharacteristics|heading|Light"
+  },
+  {
+   "file": "SoulCharacteristics",
+   "kind": "heading",
+   "line": 3208,
+   "text": "Exonerate",
+   "n": 1,
+   "in": "Tool Conversion",
+   "next": [
+    "Requires Exonerate to Perform.",
+    "Just simply Cast Exonerate to remove the Miasma clinging onto their Body and Soul.",
+    "Form Transfer"
+   ],
+   "key": "SoulCharacteristics|heading|Exonerate"
+  },
+  {
+   "file": "SoulCharacteristics",
+   "kind": "heading",
+   "line": 3214,
+   "text": "Form Transfer",
+   "n": 1,
+   "in": "Tool Conversion",
+   "next": [
+    "Cost: 1 AP | Requires Malignus to Perform.",
+    "Make it someone else’s problem. Pick a Target and begin the transfer process, Removing their status ",
+    "Robotification"
+   ],
+   "key": "SoulCharacteristics|heading|Form Transfer"
+  },
+  {
+   "file": "SoulCharacteristics",
+   "kind": "heading",
+   "line": 3236,
+   "text": "Electricity",
+   "n": 1,
+   "in": "Tool Conversion",
+   "next": [
+    "Cost: 2 AP | Requires Fulgur to Perform.",
+    "Zap! Overload the Nanomachines with electrons. There is a chance the Tool cannot withstand the shock",
+    "No Rolls are needed if they have either Immunity or Absorption against Fulgur."
+   ],
+   "key": "SoulCharacteristics|heading|Electricity"
+  },
+  {
+   "file": "SoulCharacteristics",
+   "kind": "heading",
+   "line": 3244,
+   "text": "Degaussing",
+   "n": 1,
+   "in": "Tool Conversion",
+   "next": [
+    "Requires Polarity Charge to Perform.",
+    "Disrupt the systems upkeeping the functions of the Nanomachines. A Charge must be placed onto the To",
+    "Hacking"
+   ],
+   "key": "SoulCharacteristics|heading|Degaussing"
+  },
+  {
+   "file": "SoulCharacteristics",
+   "kind": "heading",
+   "line": 3250,
+   "text": "Hacking",
+   "n": 1,
+   "in": "Tool Conversion",
+   "next": [
+    "Cost: 1 AP | Requires Any Tech Savvy Trait to Perform",
+    "Permanently shut down the Nanomachines. This will cause the Tool to Temporarily Shut Down as well, p",
+    "Tool Forms"
+   ],
+   "key": "SoulCharacteristics|heading|Hacking"
+  },
+  {
+   "file": "SoulCharacteristics",
+   "kind": "heading",
+   "line": 3339,
+   "text": "Side",
+   "n": 1,
+   "in": "Tool Conversion",
+   "next": [
+    "Requires less maneuvering then aiming for their Back, but has a good chance of accidentally hitting ",
+    "Back",
+    "Requires more effort to execute than aiming for their Side, but has a much greater chance to Succeed"
+   ],
+   "key": "SoulCharacteristics|heading|Side"
+  },
+  {
+   "file": "SoulCharacteristics",
+   "kind": "heading",
+   "line": 3343,
+   "text": "Back",
+   "n": 1,
+   "in": "Tool Conversion",
+   "next": [
+    "Requires more effort to execute than aiming for their Side, but has a much greater chance to Succeed",
+    "Seedbed",
+    "Obtainable with Parasitization"
+   ],
+   "key": "SoulCharacteristics|heading|Back"
+  },
+  {
+   "file": "PhysicalTraits",
+   "kind": "unread",
+   "line": 1,
+   "text": "Physical",
+   "n": 16,
+   "next": [
+    "- Damage",
+    "- Brutality",
+    "- Technique"
+   ],
+   "key": "PhysicalTraits|unread|Physical"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 1,
+   "text": "Magic",
+   "n": 23,
+   "next": [
+    "- Elemental",
+    "- Manakinesis",
+    "- Telepathy"
+   ],
+   "key": "MagicTraits|unread|Magic"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 27,
+   "text": "Elemental",
+   "n": 20,
+   "next": [
+    "Elementals are not Spells. They are the essences of the natural world that help form reality itself.",
+    "- Tri Elemental Mastery",
+    "- Arc-en-Ciel"
+   ],
+   "key": "MagicTraits|unread|Elemental"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 172,
+   "text": "Corrupted",
+   "n": 1,
+   "next": [
+    "Incendium: Corrupted",
+    "Mastery of Fire. With this power, Characters can Imbue magical flames to inflame desire. Only one El",
+    "Imbuement Effect"
+   ],
+   "key": "MagicTraits|unread|Corrupted"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 291,
+   "text": "Combination",
+   "n": 2,
+   "next": [
+    "Important Note: Using a Combination Trait can bypass Immunity or Absorption if the Target does not p",
+    "Tri Elemental Mastery",
+    "Requires Three of the following Elementals; Incendium, Glacialis, Fulgur, Terra, Ventus, or Nympha."
+   ],
+   "key": "MagicTraits|unread|Combination"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 333,
+   "text": "Defense",
+   "n": 1,
+   "next": [
+    "Elemental Resistance",
+    "Passive | Can be Chosen Multiple Times. One per Elemental.",
+    "Their Body has started to become attuned to a given Elemental, strengthening their protection agains"
+   ],
+   "key": "MagicTraits|unread|Defense"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 395,
+   "text": "Power & Control",
+   "n": 1,
+   "next": [
+    "Elemental Boost",
+    "Passive | Can be Chosen Multiple Times. One per Elemental.",
+    "By strengthening their connection to a given Elemental, they can increase its potency. The Chosen El"
+   ],
+   "key": "MagicTraits|unread|Power & Control"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 626,
+   "text": "Mana Manipulation",
+   "n": 1,
+   "next": [
+    "Mana Drip",
+    "Passive",
+    "Every Successful Offensive Roll will reward the Character with +¼ (Rounded Down) of their MR."
+   ],
+   "key": "MagicTraits|unread|Mana Manipulation"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 3231,
+   "text": "Life Devour",
+   "n": 24,
+   "next": [
+    "Heroine, Villain, & Distinguished Only | Passive",
+    "Defeated Opponents will reward the Character with a Percentage (Rounded Down) of HP and Mana during ",
+    "Enemy"
+   ],
+   "key": "MagicTraits|unread|Life Devour"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 4467,
+   "text": "Idealized Form",
+   "n": 9,
+   "next": [
+    "Heroine, Villain, & Distinguished Only | Requires Level 9",
+    "Become something greater. The Character is reset to Level 1 and free to Add, Change, or Remove Any B",
+    "Although their Level is reset, they will be able to retain certain parts of their old self."
+   ],
+   "key": "MagicTraits|unread|Idealized Form"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "heading",
+   "line": 157,
+   "text": "Imbuement Effect",
+   "n": 1,
+   "in": "Sacratus",
+   "next": [
+    "Corruption Stage: Blemished or Lower",
+    "All Evasion Bonuses and Barriers are Ignored.",
+    "Damage is Doubled on Opponents with Certain Characteristics."
+   ],
+   "key": "MagicTraits|heading|Imbuement Effect"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "heading",
+   "line": 178,
+   "text": "Imbuement Effect",
+   "n": 1,
+   "in": "Incendium: Corrupted",
+   "next": [
+    "Corruption Stage: Sinful or Higher",
+    "Every Successful Lewd Roll will fill the body and mind of the Opponent with lust, increasing their P",
+    "Damage Potential ÷ 2 = PP (Rounded Down)"
+   ],
+   "key": "MagicTraits|heading|Imbuement Effect"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "heading",
+   "line": 193,
+   "text": "Imbuement Effect",
+   "n": 1,
+   "in": "Fulgur: Corrupted",
+   "next": [
+    "Corruption Stage: Sinful or Higher",
+    "Lewd Rolls can be performed without Any Negative Modifiers to Sensitivity. There are Additional Effe",
+    "Breast Milk Spray Lose Mana and release Milk. Damage Potential = Mana Lost & MJ"
+   ],
+   "key": "MagicTraits|heading|Imbuement Effect"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "heading",
+   "line": 214,
+   "text": "Imbuement Effect",
+   "n": 1,
+   "in": "Glacialis: Corrupted",
+   "next": [
+    "Corruption Stage: Sinful or Higher",
+    "Every Successful Lewd Roll will give them the opportunity to add a Positive Sensitivity Roll Modifie",
+    "Only One Positive Sensitivity Modifier per Roll. How powerful the Modifier is is Determined by eithe"
+   ],
+   "key": "MagicTraits|heading|Imbuement Effect"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "heading",
+   "line": 231,
+   "text": "Imbuement Effect",
+   "n": 1,
+   "in": "Terra: Corrupted",
+   "next": [
+    "Corruption Stage: Sinful or Higher",
+    "Lewd Rolls can force Opponents to experience One Additional Sensitivity Penalty Effect without the n",
+    "Potential Damage ÷ 2 = Number to Determine Sensitivity Penalty (Rounded Down)"
+   ],
+   "key": "MagicTraits|heading|Imbuement Effect"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "heading",
+   "line": 246,
+   "text": "Imbuement Effect",
+   "n": 1,
+   "in": "Ventus: Corrupted",
+   "next": [
+    "Corruption Stage: Sinful or Higher",
+    "Lewd Rolls can relentlessly tease by forcing the Opponent to make Multiple Sensitivity Rolls without",
+    "Potential Damage ÷ 10 = Number to Determine Sensitivity Rolls (Rounded Down)"
+   ],
+   "key": "MagicTraits|heading|Imbuement Effect"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "heading",
+   "line": 261,
+   "text": "Imbuement Effect",
+   "n": 1,
+   "in": "Nympha: Corrupted",
+   "next": [
+    "Corruption Stage: Sinful or Higher",
+    "Violate Rolls can manifest slippery liquid that allows Characters to squeeze through the tightest of",
+    "Potential Damage = Strength of Violate Roll (Rounded Down)"
+   ],
+   "key": "MagicTraits|heading|Imbuement Effect"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "heading",
+   "line": 278,
+   "text": "Imbuement Effect",
+   "n": 1,
+   "in": "Malignus",
+   "next": [
+    "Corruption Stage: Blemished or Higher",
+    "Curse Rolls will Inflict a Curse or cause a Forced Activation Effect for a Curse the Opponent had be",
+    "This is repeatable and includes Curses that are limited to one Activation per Opponent."
+   ],
+   "key": "MagicTraits|heading|Imbuement Effect"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "heading",
+   "line": 996,
+   "text": "Item Manipulation",
+   "n": 1,
+   "in": "Unseen Hand",
+   "next": [
+    "Passive",
+    "Items can be manipulated and carried with Unseen Hand for Zero Mana Cost. The Weight of Items carrie",
+    "Motionless Casting will allow the Character to remotely control an Unlimited Number of Items without"
+   ],
+   "key": "MagicTraits|heading|Item Manipulation"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "heading",
+   "line": 1341,
+   "text": "Gremlin",
+   "n": 1,
+   "in": "Technokinesis",
+   "next": [
+    "Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any",
+    "Rolling is no longer necessary. What Instructions are available is instead Determined by Spell Tier.",
+    "| Threshold Range"
+   ],
+   "key": "MagicTraits|heading|Gremlin"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "heading",
+   "line": 1359,
+   "text": "Virtual Illness",
+   "n": 1,
+   "in": "Technokinesis",
+   "next": [
+    "Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any",
+    "Virus HP is Determined by Spell Tier.",
+    "| Virus HP"
+   ],
+   "key": "MagicTraits|heading|Virtual Illness"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "heading",
+   "line": 1377,
+   "text": "Nitro Charge & Energy Conserver",
+   "n": 1,
+   "in": "Technokinesis",
+   "next": [
+    "Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Moderate",
+    "Both Spells can be Cast without needing to draw from a Mana Battery.",
+    "Code Swap"
+   ],
+   "key": "MagicTraits|heading|Nitro Charge & Energy Conserver"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "heading",
+   "line": 1383,
+   "text": "Code Swap",
+   "n": 1,
+   "in": "Technokinesis",
+   "next": [
+    "Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Monumental",
+    "Needing to Rest is no longer necessary. This Spell Version can be Cast at Any Time.",
+    "Chronokinesis"
+   ],
+   "key": "MagicTraits|heading|Code Swap"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "heading",
+   "line": 1591,
+   "text": "Movement",
+   "n": 1,
+   "in": "Border Crossing",
+   "next": [
+    "Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP | Once Per Turn",
+    "By making Two Rolls with a 100 Sided Dice, Two large Portals can be created at Any Two Positions, al",
+    "Can freely Change Position while Threatened or Surrounded. Character must be able to Change Position"
+   ],
+   "key": "MagicTraits|heading|Movement"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "heading",
+   "line": 3762,
+   "text": "Soul Fragment",
+   "n": 1,
+   "in": "Soul Rend",
+   "next": [
+    "Unique | Active | Weight: Feathery | OD: 1/1",
+    "If Soul Rend is Successful, the Caster will gain a Soul Fragment. Soul Fragments can be created from",
+    "Alternatively, they can be used for the following Animakinesis Spells:"
+   ],
+   "key": "MagicTraits|heading|Soul Fragment"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 1,
+   "text": "Item Rules & Weight Capacity (WC)",
+   "n": 10,
+   "next": [
+    "Characters can have a variety of different things on their person that grant Additional Benefits. Th",
+    "Item Categories",
+    "Warfare Items purely used for the purpose of combat. Weapons Inflict Extra Physical Damage with an A"
+   ],
+   "key": "Items|unread|Item Rules & Weight Capacity (WC)"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 22,
+   "text": "General Item Mechanics",
+   "n": 42,
+   "next": [
+    "Items need to be Equipped in order for them to be used. Equipping and Unequipping can be done for 1 ",
+    "Give",
+    "An Item is either Equipped onto or put into the Inventory of an Ally."
+   ],
+   "key": "Items|unread|General Item Mechanics"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 107,
+   "text": "Item Durability (ID) & Repair",
+   "n": 14,
+   "next": [
+    "Items can be Targeted directly with Attacks and can be outright Destroyed by reducing their ID to Ze",
+    "| Offensive Penalty",
+    "Equipped | Same Penalty As The Body Part It Is Equipped To."
+   ],
+   "key": "Items|unread|Item Durability (ID) & Repair"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 132,
+   "text": "Item Weight & WC",
+   "n": 13,
+   "next": [
+    "All Items have Weight to them. There are Six Different Weight Tiers:",
+    "| Weight",
+    "Feathery | 0"
+   ],
+   "key": "Items|unread|Item Weight & WC"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 159,
+   "text": "Player Character Creation Item Limit",
+   "n": 38,
+   "next": [
+    "Players are given 100 Points that can be used to purchase Items and Modifications. The Cost of any g",
+    "Item Category",
+    "| Point Cost"
+   ],
+   "key": "Items|unread|Player Character Creation Item Limit"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 228,
+   "text": "Warfare",
+   "n": 4,
+   "next": [
+    "- Weapon User",
+    "- Shield Bearer",
+    "- Expendable"
+   ],
+   "key": "Items|unread|Warfare"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 341,
+   "text": "Expendable",
+   "n": 7,
+   "next": [
+    "- Warfare",
+    "- Consumable Connoisseur",
+    "- Explosive Crash"
+   ],
+   "key": "Items|unread|Expendable"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 660,
+   "text": "Apparel",
+   "n": 77,
+   "next": [
+    "All Items in this section are Wearable.",
+    "Clothing",
+    "- Expendable"
+   ],
+   "key": "Items|unread|Apparel"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 943,
+   "text": "Masculine",
+   "n": 1,
+   "next": [
+    "Briefs",
+    "Total Max CD: 20/20",
+    "Protects:"
+   ],
+   "key": "Items|unread|Masculine"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 1034,
+   "text": "Bras",
+   "n": 4,
+   "next": [
+    "Passive | Equipped To: Chest | Weight: Feathery",
+    "Otherwise known as Brassiere, their purpose is to give support to Breasts. Characters with Multi-Bre",
+    "Reducing Shoulders CD to Zero will allow it to be Taken during Battle even if their Evasion hasn’t b"
+   ],
+   "key": "Items|unread|Bras"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 1156,
+   "text": "Undershirt",
+   "n": 3,
+   "next": [
+    "Passive | Equipped To: Chest | Weight: Feathery",
+    "The sweat rags of fashion. These unsung heroes soak up sweat, providing a defensive layer between th",
+    "Athletic"
+   ],
+   "key": "Items|unread|Undershirt"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 1243,
+   "text": "Shapewear",
+   "n": 3,
+   "next": [
+    "Passive | Equipped To: Varies | Weight: Feathery",
+    "A type of Underclothes meant to impermanently alter the body shape of the wearer and achieve a more ",
+    "Bodystocking"
+   ],
+   "key": "Items|unread|Shapewear"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 1349,
+   "text": "Outerwear",
+   "n": 12,
+   "next": [
+    "- Underclothes",
+    "- Shirts",
+    "- Pants"
+   ],
+   "key": "Items|unread|Outerwear"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 1549,
+   "text": "Pants",
+   "n": 6,
+   "next": [
+    "Passive | Equipped To: Hips | Weight: Feathery",
+    "A piece of clothing worn on the lower part of the Body that goes from the Hips to the ankles of the ",
+    "Items can be stored inside the Pants, preventing them from being Targeted and reducing their Weight "
+   ],
+   "key": "Items|unread|Pants"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 1853,
+   "text": "Shorts",
+   "n": 6,
+   "next": [
+    "Passive | Equipped To: Hips | Weight: Feathery",
+    "A piece of clothing worn on the lower part of the Body that goes from the Hips to above the knee of ",
+    "Items can be stored inside the Shorts, preventing them from being Targeted and reducing their Weight"
+   ],
+   "key": "Items|unread|Shorts"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 2004,
+   "text": "Skirts",
+   "n": 4,
+   "next": [
+    "Passive | Equipped To: Hips | Weight: Feathery",
+    "A piece of free-hanging Clothing worn that descends down from the Hips. Cannot be Taken during Battl",
+    "Characters attempting to Target the Genitalia of the wearer with a Lewd or Violate Roll will be give"
+   ],
+   "key": "Items|unread|Skirts"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 2252,
+   "text": "Dresses",
+   "n": 4,
+   "next": [
+    "Passive | Equipped To: Chest | Weight: Feathery",
+    "A one-piece Outfit that consists of a bodice attached to a Skirt. Cannot be Taken during Battle unle",
+    "Characters attempting to Target the Genitalia of the wearer with a Lewd or Violate Roll will be give"
+   ],
+   "key": "Items|unread|Dresses"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 2382,
+   "text": "A very well known version of a Cocktail Dress is the Little Black Dress or LBD as it is often referred to. It is a simple yet elegant Dress that is cut shorter than a typical Cocktail Dress that has become so ubiquitous within fashion that it is considered an essential part of any wardrobe.",
+   "n": 1,
+   "next": [
+    "Column Dress",
+    "Total Max CD: 80/80",
+    "Protects:"
+   ],
+   "key": "Items|unread|A very well known version of a Cocktail Dress is the Little Black Dress or LBD as it is of"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 2688,
+   "text": "One-Piece",
+   "n": 3,
+   "next": [
+    "Passive | Equipped To: Shoulders | Weight: Feathery",
+    "An Outfit that combines both top and bottom for ease of wear and style. Cannot be Taken during Battl",
+    "Leotard"
+   ],
+   "key": "Items|unread|One-Piece"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 2793,
+   "text": "Overwear",
+   "n": 17,
+   "next": [
+    "- Outerwear",
+    "- Coat",
+    "- Jacket"
+   ],
+   "key": "Items|unread|Overwear"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 3052,
+   "text": "Jacket",
+   "n": 4,
+   "next": [
+    "Passive | Equipped To: Shoulders | Weight: Feathery",
+    "Jackets offer less protection than their Coat siblings in exchange for being lighter.",
+    "Cannot be Taken during Battle even when Evasion is Disabled unless the Shoulders and All Arm CD have"
+   ],
+   "key": "Items|unread|Jacket"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 3345,
+   "text": "Robe",
+   "n": 4,
+   "next": [
+    "Passive | Equipped To: Shoulders | Weight: Light",
+    "A long, loose-fitting garment with sleeves that flows down the whole body. Cannot be Taken during Ba",
+    "Each Robe is deeply intertwined with cultural and religious ties to the society that created them. M"
+   ],
+   "key": "Items|unread|Robe"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 3485,
+   "text": "Protective Gear",
+   "n": 4,
+   "next": [
+    "Passive | Equipped To: Varies | Weight: Varies",
+    "These Clothing provide protection from specific hazards. Each one will state what hazard they reduce",
+    "Cannot be Taken during Battle unless CD has been reduced by Half (Rounded Down)."
+   ],
+   "key": "Items|unread|Protective Gear"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 3511,
+   "text": "Both the Apron and All Body Parts Covered by it will Half (Rounded Down) Any Pure Damage and Corrupted Effects from Actions Imbued with Incendium and Terra. Additionally, All Covered Body Parts are Immune to the following:",
+   "n": 5,
+   "next": [
+    "- Brittle",
+    "- Wet",
+    "- Petrified"
+   ],
+   "key": "Items|unread|Both the Apron and All Body Parts Covered by it will Half (Rounded Down) Any Pure Damage a"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 3536,
+   "text": "Both the Pinafore and All Body Parts Covered by it will Half (Rounded Down)Any Pure Damage and Corrupted Effects from Actions Imbued with Terra.",
+   "n": 1,
+   "next": [
+    "Poncho",
+    "Equipped To: Shoulders | Weight: Feathery",
+    "Total Max CD: 60/60"
+   ],
+   "key": "Items|unread|Both the Pinafore and All Body Parts Covered by it will Half (Rounded Down)Any Pure Damage"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 3555,
+   "text": "Traditional Pouchos are made from wool and are degraded with bold, vibrant colors. All Covered Body Parts are Immune to Frigid and Chilled.",
+   "n": 2,
+   "next": [
+    "Rain Pouchos are made from wool waterproof materials like vinyl or nylon. All Covered Body Parts are",
+    "Gas Mask",
+    "Equipped To: Head | Weight: Feathery"
+   ],
+   "key": "Items|unread|Traditional Pouchos are made from wool and are degraded with bold, vibrant colors. All Cov"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 3569,
+   "text": "- Shinobi No Jutsu: Glitter Bomb",
+   "n": 8,
+   "next": [
+    "- On Your Knees For Your Queen",
+    "- On Your Knees for Your King",
+    "- Aphrodisiac Breath"
+   ],
+   "key": "Items|unread|- Shinobi No Jutsu: Glitter Bomb"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 3670,
+   "text": "Both grant Immunity to All Covered Body Parts are Immune for the following:",
+   "n": 14,
+   "next": [
+    "- Mana Burn",
+    "- Frigid",
+    "- Brittle"
+   ],
+   "key": "Items|unread|Both grant Immunity to All Covered Body Parts are Immune for the following:"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 3688,
+   "text": "Armor Piece",
+   "n": 65,
+   "next": [
+    "Passive | Equipped To: Varies | Weight: Varies",
+    "Clothes designed to protect the wearer from bodily harm. Ranging from rigid metal crafted by blacksm",
+    "An Armor Piece can only Cover One Body Part."
+   ],
+   "key": "Items|unread|Armor Piece"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 4200,
+   "text": "Utility",
+   "n": 23,
+   "next": [
+    "Ordinary",
+    "- Hairdressing",
+    "- Thermos"
+   ],
+   "key": "Items|unread|Utility"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 4317,
+   "text": "Cheer Gear",
+   "n": 3,
+   "next": [
+    "Active",
+    "Go! Go! Go! You can do it! All Sustained Spells will not Cost Mana after the initial Cost with use o",
+    "Banner"
+   ],
+   "key": "Items|unread|Cheer Gear"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 4348,
+   "text": "Rad Wheels",
+   "n": 2,
+   "next": [
+    "A need for speed. These Wheels can improve Evasion and Movement. While All Rad Wheels give a +1 AP f",
+    "Roller Skates",
+    "Passive | Weight: Light | Wearable: Overwear | OD: 20/20"
+   ],
+   "key": "Items|unread|Rad Wheels"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 4581,
+   "text": "Handyman’s Friend",
+   "n": 2,
+   "next": [
+    "Tools of the trade. These tools are essential for anybody who has a knack for fixing. Different tool",
+    "Heavy Duty Duct Tape",
+    "Active | Weight: Light | Held | OD: 15/15 | Cost: 2 AP"
+   ],
+   "key": "Items|unread|Handyman's Friend"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 4643,
+   "text": "Supernatural",
+   "n": 12,
+   "next": [
+    "- Ordinary",
+    "- Unrefined Gemstone",
+    "- Cross"
+   ],
+   "key": "Items|unread|Supernatural"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 5048,
+   "text": "The 72 Ars Goetia Demons",
+   "n": 13,
+   "next": [
+    "1. Bael | 13. Beleth | 25. Glasya-Labolas | 37. Phenex | 49. Crocell | 61. Zagan",
+    "2. Agares | 14. Leraje | 26. Bune | 38. Halphas | 50. Furcas | 62. Volac",
+    "3. Vassago | 15. Eligos | 27. Ronove | 39. Malphas | 51. Balam | 63. Andras"
+   ],
+   "key": "Items|unread|The 72 Ars Goetia Demons"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 6205,
+   "text": "High Tech",
+   "n": 18,
+   "next": [
+    "- Supernatural",
+    "- Photoacoustic Microphone",
+    "- Hyperspace Cube"
+   ],
+   "key": "Items|unread|High Tech"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 6284,
+   "text": "Artificial Lift",
+   "n": 14,
+   "next": [
+    "Cost: 1 AP",
+    "The power of Flight, now made portable. 1 AP to become Airborne or Grounded.",
+    "Immunity to the following while Airborne:"
+   ],
+   "key": "Items|unread|Artificial Lift"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 6486,
+   "text": "Restraints",
+   "n": 18,
+   "next": [
+    "Certain Restraint Pacification Equipment can be used to pacify Targets from afar.",
+    "| Targetable Body Parts",
+    "Rope | Two Legs / All Arms / Fantastical Wings / Cybernetics: Wings"
+   ],
+   "key": "Items|unread|Restraints"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 6732,
+   "text": "Pacification Equipment",
+   "n": 24,
+   "next": [
+    "- Headwear",
+    "- Collars",
+    "- Gags"
+   ],
+   "key": "Items|unread|Pacification Equipment"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 6771,
+   "text": "Headwear",
+   "n": 2,
+   "next": [
+    "Must Target the Head to Place.",
+    "Blindfold",
+    "Passive | Initiated By Grapple | Weight: Feathery | Wearable: Underclothes | Roll Strength: 10 | OD "
+   ],
+   "key": "Items|unread|Headwear"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 6825,
+   "text": "Collars",
+   "n": 2,
+   "next": [
+    "Must Target the Head to Place. Only One Collar can be Placed on or Equipped to the Head at one time.",
+    "Obedience Collar",
+    "Passive | Initiated By Grapple | Weight: Medium | Wearable: Outerwear | Roll Strength: 70 | OD 30/30"
+   ],
+   "key": "Items|unread|Collars"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 6977,
+   "text": "Gags",
+   "n": 19,
+   "next": [
+    "Must Target the Head to Place. Only One Gag can be Placed on or Equipped to the Head at one time. Al",
+    "- Bite Down",
+    "- Sticks & Stones"
+   ],
+   "key": "Items|unread|Gags"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 7071,
+   "text": "Vibrators",
+   "n": 3,
+   "next": [
+    "Max Penetration Special: Will force Opponent to make One Sensitivity Roll Every Turn without the nee",
+    "All Vibrators can be Toggled On or Off for 1 AP. They must be Toggled On to use their Effect.",
+    "Wand Vibrator"
+   ],
+   "key": "Items|unread|Vibrators"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 7151,
+   "text": "Dildos",
+   "n": 1,
+   "next": [
+    "Strap-On Dildo",
+    "Active | Initiated By Violate | Weight: Medium | Wearable: Body Adornment | OD 20/20",
+    "A Wearable Dildo that Covers the User’s Pussy and is Equipped to the Main Body Itself. Can have the "
+   ],
+   "key": "Items|unread|Dildos"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 7194,
+   "text": "Onaholes",
+   "n": 1,
+   "next": [
+    "Pussy Onahole",
+    "Active | Initiated By Violate | Weight: Light | Held | OD 5/5",
+    "An Artificial Pussy designed to pleasure Cocks and Tentacles made of thermoplastic elastomers that g"
+   ],
+   "key": "Items|unread|Onaholes"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 7280,
+   "text": "Anal Toys",
+   "n": 1,
+   "next": [
+    "Anal Beads",
+    "Active | Initiated By Violate | Weight: Light | Insertable: Ass | Max Penetration Stage: 5 | OD 6/6",
+    "A silicone toy composed of multiple balls. It will be considered Equipped even at Stage 1 Penetratio"
+   ],
+   "key": "Items|unread|Anal Toys"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 7323,
+   "text": "Ointments",
+   "n": 2,
+   "next": [
+    "Special Removal Condition: Cleanse / Purify / 10 Turns Has Passed Since Applied",
+    "Lube",
+    "Active | Initiated For 1 AP | Weight: Light | Held | OD 1/1"
+   ],
+   "key": "Items|unread|Ointments"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 7354,
+   "text": "Restraints",
+   "n": 2,
+   "next": [
+    "Important Note: Characters will still be capable of Physically Changing Position if the Restraint is",
+    "Tape",
+    "Active | Initiated By Grapple | Weight: Feathery | Wearable: Over Adornment | Roll Strength: 25 | OD"
+   ],
+   "key": "Items|unread|Restraints"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 7513,
+   "text": "Impact",
+   "n": 2,
+   "next": [
+    "Removal Condition: N/A",
+    "Paddle",
+    "Active | Initiated By Lewd | Weight: Medium | Held | OD 3/3"
+   ],
+   "key": "Items|unread|Impact"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 7574,
+   "text": "Narrative",
+   "n": 1,
+   "next": [
+    "Something of Note",
+    "Passive | Weight: Varies | Held, Wearable, or Insertable | OD: Varies",
+    "It's Something of potential significance. This Item can be anything, ranging from mundane objects to"
+   ],
+   "key": "Items|unread|Narrative"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 7641,
+   "text": "Modification",
+   "n": 16,
+   "next": [
+    "- Material Means",
+    "- Stunning Style",
+    "- Size Matters"
+   ],
+   "key": "Items|unread|Modification"
+  },
+  {
+   "file": "Items",
+   "kind": "heading",
+   "line": 789,
+   "text": "Underpants",
+   "n": 1,
+   "in": "",
+   "next": [
+    "Passive | Equipped To: Genitalia or Head | Weight: Feathery",
+    "Clothes designed to keep all private bits private. Some strange individuals do choose to wear them o",
+    "Characters with Serpentine Creature cannot wear Any Underwear on their Genitalia with the exception "
+   ],
+   "key": "Items|heading|Underpants"
+  },
+  {
+   "file": "Items",
+   "kind": "heading",
+   "line": 1360,
+   "text": "Shirts",
+   "n": 1,
+   "in": "",
+   "next": [
+    "Passive | Equipped To: Chest | Weight: Feathery",
+    "A piece of clothing worn on the upper part of the Body. Cannot be Taken during Battle even when Evas",
+    "Blouse"
+   ],
+   "key": "Items|heading|Shirts"
+  },
+  {
+   "file": "Items",
+   "kind": "heading",
+   "line": 2802,
+   "text": "Coat",
+   "n": 1,
+   "in": "",
+   "next": [
+    "Passive | Equipped To: Chest | Weight: Medium",
+    "An outer garment worn over Clothes to provide extra protection from the environment. All Covered Bod",
+    "- Frigid"
+   ],
+   "key": "Items|heading|Coat"
+  },
+  {
+   "file": "Items",
+   "kind": "heading",
+   "line": 3838,
+   "text": "Earplugs",
+   "n": 1,
+   "in": "Earwear",
+   "next": [
+    "Passive | Body Adornment | Weight: Feathery | OD: 1/1",
+    "What!? Huh!? Stuffing in these wax plugs will Negate the following Effects on the Character!",
+    "- Sticks & Stones"
+   ],
+   "key": "Items|heading|Earplugs"
+  },
+  {
+   "file": "Items",
+   "kind": "heading",
+   "line": 3864,
+   "text": "Earmuffs",
+   "n": 1,
+   "in": "Earwear",
+   "next": [
+    "Passive | Outerwear | Weight: Feathery | OD: 5/5",
+    "So warm! Prevents Frigid and Chilled on Head.",
+    "Headphones"
+   ],
+   "key": "Items|heading|Earmuffs"
+  },
+  {
+   "file": "Items",
+   "kind": "heading",
+   "line": 3870,
+   "text": "Headphones",
+   "n": 1,
+   "in": "Earwear",
+   "next": [
+    "Passive | Outerwear | Weight: Light | OD: 2/2",
+    "Feel the rhythm! Listening to beats can help the Character groove their way to victory by improving ",
+    "Sensational Dancer"
+   ],
+   "key": "Items|heading|Headphones"
+  },
+  {
+   "file": "Items",
+   "kind": "heading",
+   "line": 6556,
+   "text": "Atomization Beam",
+   "n": 1,
+   "in": "C.A.P.T.U.R.E (Capsulize Atomic Portable Titanium Utilitarian Restrain Ellipsoid)",
+   "next": [
+    "Cost: 2 AP",
+    "An Undodgeable red laser is projected from its center, absorbing the Target and trapping them inside",
+    "20 + Chance Number = Atomization Roll Strength"
+   ],
+   "key": "Items|heading|Atomization Beam"
+  },
+  {
+   "file": "CursesandBlessings",
+   "kind": "unread",
+   "line": 1,
+   "text": "- Blessing List",
+   "n": 73,
+   "next": [
+    "- Blessing Traits (General)",
+    "- Blessing Traits (Righteous)",
+    "- Lewd Curses"
+   ],
+   "key": "CursesandBlessings|unread|- Blessing List"
+  }
+ ]
+}

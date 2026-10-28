@@ -1,0 +1,180 @@
+{
+ "// ": "Where each rules check's expected values come from (rule-sources.js explains the format). Every new check gets an entry.",
+ "gem.fill": [
+  {
+   "b": "Items",
+   "q": "The Max Amount of Mana a Gemstone can store is Determined by its Weight."
+  },
+  {
+   "b": "Items",
+   "q": "Light | 1 | 200"
+  },
+  {
+   "b": "Items",
+   "q": "Active | The Character can choose to fill an Gemstone Accessory with Mana for 0 AP."
+  },
+  {
+   "b": "Items",
+   "q": "they can utilize the stored Mana by either drawing from it directly or absorbing it to replenish their MM for 0 AP as long as the Gemstone Item is Equipped."
+  }
+ ],
+ "gem.draw": [
+  {
+   "b": "Items",
+   "q": "they can utilize the stored Mana by either drawing from it directly"
+  },
+  {
+   "r": "Draw is a toggle: while it is on, all Mana use is taken from the Gemstone (the rest from the character). Anyone with a Gemstone can use it.",
+   "d": "2026-10-28"
+  }
+ ],
+ "gem.lost": [
+  {
+   "b": "Items",
+   "q": "Passive | When at Max Mana, all excess Mana earned either through Mana Recovery or Traits will automatically transfer to any Gemstone Accessories they have."
+  },
+  {
+   "b": "Items",
+   "q": "Any Mana stored inside the Gemstone will be lost upon the destruction of the Item it was embedded into."
+  }
+ ],
+ "footwear.od": [
+  {
+   "b": "Items",
+   "q": "Footwear must be Equipped to All Legs to gain their Effects. Only One Shoe per Leg."
+  },
+  {
+   "b": "Items",
+   "q": "Boots | 40 | +1 Attack & -1 Evasion Per Shoe."
+  }
+ ],
+ "cloth.presets": [
+  {
+   "b": "Items",
+   "q": "Corset … Equipped To: Stomach"
+  },
+  {
+   "b": "Items",
+   "q": "Fire Proximity Helmet"
+  },
+  {
+   "b": "Items",
+   "q": "Gas Mask … Equipped To: Head"
+  },
+  {
+   "b": "Items",
+   "q": "For Custom Clothing, you can freely pick the Amount of Total CD it can have up to its stated Total Max."
+  },
+  {
+   "r": "The Custom templates are not presets; they are picked in the Custom Clothing form, with their limits enforced.",
+   "d": "2026-10-28"
+  }
+ ],
+ "cloth.custom": [
+  {
+   "b": "Items",
+   "q": "For Custom Clothing, you can freely pick the Amount of Total CD it can have up to its stated Total Max."
+  },
+  {
+   "b": "Items",
+   "q": "Custom Panties … Total Max CD: 30/30 … - Genitalia | Required"
+  }
+ ],
+ "bless.self": [
+  {
+   "b": "Curses",
+   "q": "The Amount of EP required to Level Up will be Permanently Increased per Blessing."
+  },
+  {
+   "b": "Curses",
+   "q": "The Blessing Strength is Equivalent to the Increase of EP."
+  },
+  {
+   "b": "Curses",
+   "q": "If the Character does not possess the Corresponding Blessing connected to the Trait, they will be automatically given the Blessing. This will, however, Double the Increased EP Level Up Cost for the Character in order to Bless themselves."
+  },
+  {
+   "a": "The Blessing a Blessing Trait gives is Strength 50 (the rulebook doesn't state its Strength)."
+  }
+ ],
+ "bless.other": [
+  {
+   "b": "Curses",
+   "q": "The Amount of EP required to Level Up will be Permanently Increased per Blessing."
+  },
+  {
+   "r": "Receiving a Blessing from someone else adds no EP; blessing someone else or yourself does. EP spent blessing other characters is tallied by hand in section 1.",
+   "d": "2026-10-28"
+  }
+ ],
+ "held.drop": [
+  {
+   "b": "Items",
+   "q": "Successfully Bounding or Damaging a Limb Equipped with a Held Item or Damaging the Item Directly will cause the Character to Drop it on the ground."
+  }
+ ],
+ "item.aim.dropped": [
+  {
+   "b": "Base",
+   "q": "All Dropped Items can be Targeted without the need to make a Roll."
+  }
+ ],
+ "pile.drop": [
+  {
+   "b": "Items",
+   "q": "they can lay it on the ground Near them. All Dropped Items will be given their own Position to keep track of them."
+  },
+  {
+   "r": "Dropped items lie in a pile at the positional group where they were dropped.",
+   "d": "2026-10-28"
+  }
+ ],
+ "pile.take": [
+  {
+   "b": "Items",
+   "q": "Characters can Give, Swap, Place, Take, Drop, or Pick Up One Item for 1 AP."
+  },
+  {
+   "b": "Items",
+   "q": "Near Dropped Items can be either Equipped or placed into their Inventory."
+  },
+  {
+   "r": "Quick Retrieval / Quick Draw waive only the base cost; Take is free outside battle.",
+   "d": "2026-10-28"
+  }
+ ],
+ "pile.spot": [
+  {
+   "r": "Track item positions: a group with only items in it goes to the back of the order; moving Near an items-only group is allowed.",
+   "d": "2026-10-28"
+  }
+ ],
+ "pile.regroup": [
+  {
+   "r": "Regroup is a free GM tidy-up: it sends every item of an items-only group to the pile where its original owner is; if the owner is gone, the item is deleted.",
+   "d": "2026-10-28"
+  }
+ ],
+ "pile.battleEnd": [
+  {
+   "r": "At the end of the battle, items on the ground go back to their owners' inventories.",
+   "d": "2026-10-28"
+  }
+ ],
+ "pile.pe": [
+  {
+   "r": "Removed Pacification Equipment goes into the pile.",
+   "d": "2026-10-28"
+  }
+ ],
+ "data.itemNumbers": [
+  {
+   "b": "Items",
+   "q": "All Items have Weight to them. There are Six Different Weight Tiers:"
+  },
+  {
+   "b": "Items",
+   "q": "Items can be Targeted directly with Attacks and can be outright Destroyed by reducing their ID to Zero."
+  }
+ ]
+}
