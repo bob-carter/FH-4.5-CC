@@ -336,6 +336,7 @@ function evaHalfOf(p,k,t){ return p&&p.evaHalf&&k==="EVA"?fl(t/2):t; }
   const b=regFirst("block",ST); if(b){ const [t,why]=Array.isArray(b)?b:["Blocked",b]; log("✕ "+t,why); commit(); return; }
   regFire("preRoll",ST); const r=dc.apply(this,arguments);
   if(R.lastC!==prev&&graRollNow()) ST.cur.graN=(ST.cur.graN|0)+1;
+  if(R.lastC!==prev) fxList(ST).filter(e=>e.flags&&e.flags.nextRoll===R.type).forEach(e=>removeEffect(ST,e.id));   // a banked bonus (holds.js) is used up
   if(R.lastC!==prev&&(R.lastC.key==="ATT"||R.type==="ATT")) fxList(ST).filter(e=>e.flags&&e.flags.nextAttack).forEach(e=>removeEffect(ST,e.id));   // a bonus for the next Attack is used up   // Grapple Rolls this turn (encounter.js graSlots)
   if(R.lastC!==prev){ const sent=[]; T.forEach(t=>{ const L=t.incoming||[]; for(let i=before.get(t)||0;i<L.length;i++) if(L[i].fromId===TAB_ID(ST)) sent.push([t,L[i]]); }); regFire("afterRoll",ST,R.lastC,sent); }
   else regFire("rollAborted",ST);

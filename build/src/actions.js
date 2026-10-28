@@ -67,6 +67,7 @@ function doCombatRoll(){ HID_E=null; SENT_LAST=[];
   // spiral (Spiral Pupils): no roll that inflicts Direct or True Damage this turn: Attacks, damaging specials and Trait Spells, Combat Spells
   if(fxFlag(ST,"spiral")&&(key==="ATT"||spell)){ log("✕ "+fxFlag(ST,"spiral").name,"No actions that inflict Direct or True Damage this turn"); commit(); return; }
   { const xq=OFFR.includes(key)&&rollTargets().find(t=>t!==ST&&quietOn(t)&&(fxFlag(t,"stealth")||fxFlag(t,"invisible")||fxFlag(t,"smoke"))); if(xq){ log("✕ Extra Quiet",tabName(xq)+" is hidden: Offensive Rolls against them are disabled"); commit(); return; } }
+  if(ST.cur.conserveTurn===ST.cur.turn&&["ATT","ESC","STR"].includes(key)&&!spell){ log("✕ Conserve","No Attack, Escape or Struggle Rolls this turn (Conserve)"); commit(); return; }
   if(graRollNow()){ const n=graSlots(ST); if(n&&(ST.cur.graN|0)>=n){ log("✕ Grapple","No more Grapple Rolls this turn: "+n+" free body part"+(n>1?"s":"")+" that can Grapple"); commit(); return; } }
   { const T=rollTargets().filter(t=>t!==ST); if(!spell&&!ts&&T.length&&T.every(t=>coveredTarget(t,key))){ log("✕ "+RNAME[key],"Curse and Violate can't target a Covered body part ("+T.map(t=>tabName(t)+": "+coveredTarget(t,key)).join(", ")+")"); commit(); return; } }
   const swift=swiftOn(), sk=swift?"EVA":key, counter=!!(R.counter&&R.vs&&R.vs===R.counter.vs);
@@ -364,6 +365,7 @@ function endTurn(){
   gemTurn(notes); formTurn(ST,notes);
   const tick=a=>a.filter(x=>{ if(x.next||x.turns==null) return true; x.turns--; if(x.turns<=0){ notes.push(x.name+" ended"); return false; } return true; });
   if(auto("turnTimers")) tickEffects(ST,notes);
+  if(ST.cur.rampage===ST.cur.turn-1) addEffect(ST,{name:"Rampage: exhausted",src:"Rampage",turns:1,mods:{"ESC/":2,"STR/":2},note:"Escape and Struggle halved this turn"});   // Rampage's next turn
   fxTurnStart(ST,notes); auraTurnStart(ST,notes); bcTurnStart(ST,notes); moreTurnStart(ST,notes); techTurnStart(ST,notes); boostTurnStart(ST,notes); rewindSnap(ST);
   ST.items.forEach(o=>{ if(o.hidden==="cleavage"&&isExposed(ST,"Chest")){ delete o.hidden; o.dropped=true; o.eq=false; itemEvent(ST,o,"dropped"); notes.push(itemName(o)+" falls out of her cleavage"); } });
   if(auto("turnOther")&&ST.ejac.refractory>0) ST.ejac.refractory--;

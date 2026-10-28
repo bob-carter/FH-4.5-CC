@@ -2251,7 +2251,7 @@ function renderIncoming(){
   const L=ST.incoming||[]; if(!L.length) return "";
   return `<div class="card incoming" data-j="inc"><h4>⚔ Rolls against ${esc(tabName(ST))} <span class="r small muted">${L.length} pending</span></h4>${L.map(p=>{ const chain=defenseChain(p,C,ST); const next=chain[0]||[];
     return `<div class="prompt"><b>${esc(p.from)}</b> rolled <b>${esc(p.label)}</b> = <b>${p.total}</b>${p.top?" (top 20%)":""} at your <b>${p.cloth?esc(p.cloth.part+" clothing ("+p.cloth.name+(p.cloth.whole?", whole piece":"")+")"):esc(p.type==="VIO"?(holeFor(p.zone)||ZONENAME[p.zone]||p.zone):p.type==="LEW"?(p.part||"—")+" ("+(ZONENAME[p.zone]||p.zone)+")":(p.part||"—"))}</b>.<div class="small">If it lands: ${esc(p.cloth?clothOutText(p):p.textSpell&&p.type==="ATT"?p.textSpell+" takes effect (see its rule text)":OUT_TEXT[p.type]?OUT_TEXT[p.type](p):p.label)}.${p.tried&&p.tried.length?` <span class="muted">Already failed: ${p.tried.map(t=>esc(t)).join(", ")}.</span>`:""}</div>
-      <div class="flex" style="margin-top:6px"><button class="sm primary" data-a="incAccept" data-id="${p.id}">Accept outcome</button><button class="sm" data-a="incNegate" data-id="${p.id}">Negate</button>${contestKeys(p,next).map(([k,r])=>`<button class="sm alt" data-a="incDefend" data-id="${p.id}" data-k="${k}" title="Roll ${RNAME[r]} with this character's modifiers; ${ST.id.type==="Enemy"?"must beat":"must equal or beat"} ${p.total}${r!==k?" (Indomitable: Resistance in place of "+RNAME[k]+")":""}">Contest: ${RNAME[r]}${r!==k?" (Indomitable)":""} (d${C.dice[r]} ${sgn(C.rolls[r]?C.rolls[r].add:0)})</button>`).join("")}${reactButtons(p,next)}${rxButtons(p)}${dnButton(p)}${!next.length?'<span class="small muted">No reactionary roll left to contest with.</span>':""}</div>${holdOptions(p)?`<div class="flex" style="margin-top:4px">${holdOptions(p)}</div>`:""}</div>`; }).join("")}</div>`;
+      <div class="flex" style="margin-top:6px"><button class="sm primary" data-a="incAccept" data-id="${p.id}">Accept outcome</button><button class="sm" data-a="incNegate" data-id="${p.id}">Negate</button>${contestKeys(p,next).map(([k,r])=>`<button class="sm alt" data-a="incDefend" data-id="${p.id}" data-k="${k}" title="Roll ${RNAME[r]} with this character's modifiers; ${ST.id.type==="Enemy"?"must beat":"must equal or beat"} ${p.total}${r!==k?" (Indomitable: Resistance in place of "+RNAME[k]+")":""}">Contest: ${RNAME[r]}${r!==k?" (Indomitable)":""} (d${C.dice[r]} ${sgn(C.rolls[r]?C.rolls[r].add:0)})</button>`).join("")}${reactButtons(p,next)}${rxButtons(p)}${dnButton(p)}${!next.length?'<span class="small muted">No reactionary roll left to contest with.</span>':""}</div>${holdOptions(p)?`<div class="flex" style="margin-top:4px">${holdOptions(p)}${boundOptions(p)}</div>`:""}</div>`; }).join("")}</div>`;
 }
 
 // ---- attacker side: who a roll is aimed at (single character, a whole Group for AOE / Whirlwind Dance, everyone for Omni)
@@ -2695,7 +2695,7 @@ function ejacHoleNote(st){ const L=holdsOf(st).pen.flatMap(x=>{ const r=regRule(
 const holdsAny=st=>{ const h=holdsOf(st); return h.pen.length+h.bind.length>0; };
 function cockPenetrating(st){ return holdsOf(st).pen.filter(x=>!/Tentacle|Arm|Hand|Tongue|Tail/i.test(x.with||"Cock")); }
 function endPen(t,h,why){ if(!t||!(h in t.pen)) return; t.pen[h]=0; if(t.penBy) delete t.penBy[h]; t.log.unshift({title:"Penetration ended",body:h+(why?": "+why:""),turn:t.cur.turn,t:Date.now()}); }
-function freeLimb(t,l){ t.bound[l]=false; if(t.boundStr) delete t.boundStr[l]; if(t.boundBy) delete t.boundBy[l]; }
+function freeLimb(t,l){ t.bound[l]=false; if(t.boundStr) delete t.boundStr[l]; if(t.boundBy) delete t.boundBy[l]; const pr=t.boundPair&&t.boundPair[l]; if(pr){ delete t.boundPair[l]; delete t.boundPair[pr]; if(t.bound[pr]) freeLimb(t,pr); } }   // bound together: both go
 function releaseAll(st,onlyTarget){ const h=holdsOf(st); let n=0;
   h.pen.forEach(x=>{ if(!onlyTarget||x.t===onlyTarget){ endPen(x.t,x.hole,"released by "+tabName(st)); n++; } });
   h.bind.forEach(x=>{ if(!onlyTarget||x.t===onlyTarget){ freeLimb(x.t,x.limb); n++; } }); return n; }
@@ -2724,11 +2724,53 @@ function holdOptions(p){ if(!holdsAny(ST)) return "";
   if((p.type==="ATT"||p.type==="SPELL")&&end.length) b+=`<span class="tiny muted" title="Endure: penetration only ends to two Moderate Spells, one Major+ Spell, or Physical damage ≥ your BPD">Endure (${esc(end[0])}) applies automatically</span>`;
   return b+`</span>`; }
 function holdsHTML(){ const h=holdsOf(ST); const by=Object.keys(ST.penBy||{}).filter(k=>ST.penBy[k]&&(ST.pen[k]|0)>0), bb=Object.keys(ST.boundBy||{}).filter(k=>ST.boundBy[k]&&ST.bound[k]);
-  if(!h.pen.length&&!h.bind.length&&!by.length&&!bb.length) return "";
+  if(!h.pen.length&&!h.bind.length&&!by.length&&!bb.length&&!(ST.cur.bank|0)) return "";
   return `<div class="small" style="margin-top:6px">${by.map(k=>`<div>🔻 <b>${esc(k)}</b> penetrated by <b>${esc(ST.penBy[k].name)}</b> (${esc(ST.penBy[k].with||"Cock")}), Stage ${ST.pen[k]}</div>`).join("")}${bb.map(k=>`<div>🔻 <b>${esc(k)}</b> bound by <b>${esc(ST.boundBy[k].name)}</b></div>`).join("")}
     ${h.pen.map(x=>`<div>▶ Penetrating <b>${esc(tabName(x.t))}</b>'s ${esc(x.hole)} with ${esc(x.with||"Cock")} (Stage ${x.stage}) <button class="sm" data-a="releaseHold" data-id="${TAB_ID(x.t)}" data-k="pen:${esc(x.hole)}">Release</button></div>`).join("")}${h.bind.map(x=>`<div>▶ Binding <b>${esc(tabName(x.t))}</b>'s ${esc(x.limb)} <button class="sm" data-a="releaseHold" data-id="${TAB_ID(x.t)}" data-k="bind:${esc(x.limb)}">Release</button></div>`).join("")}
-    ${cockPenetrating(ST).length?'<div class="warnline">Evasion disabled while penetrating with a Cock.</div>':""}</div>`; }
+    ${bindPairs(ST).map(([t,a,b])=>`<div><button class="sm" data-a="bindTogether" data-id="${TAB_ID(t)}" data-k="${esc(a)}|${esc(b)}" title="Hold both with one appendage: one successful Escape frees both">Bind ${esc(tabName(t))}'s ${esc(a)} and ${esc(b)} together</button></div>`).join("")}
+    ${cockPenetrating(ST).length?'<div class="warnline">Evasion disabled while penetrating with a Cock.</div>':""}${boundPanel()}</div>`; }
+// "Defense While Bound Or Penetrated" (Base Mechanics): one option a turn, in place of a Reactionary Roll. Conserve and Wiggle
+// bank a bonus (cur.bank) spent later on one Attack, Escape or Struggle Roll (an effect flagged nextRoll, gone after that roll)
+const boundCount=st=>Object.keys(st.bound||{}).filter(k=>st.bound[k]).length+["Oral","Ass","Pussy"].filter(h=>(st.pen[h]|0)>0).length;
+const boundOptUsed=st=>st.cur.boundOpt===st.cur.turn;
+const penetratedNow=st=>Object.keys(st.pen||{}).some(h=>(st.pen[h]|0)>0);
+// a Grapple at a Covered body part (not under Armor or Protective Gear): the clothing pieces that would take the CD
+function ripPieces(st,part){ const cps=ARMOR_COVER[part]||[part], cov=computeFor(st).cov.parts; if(!cps.every(cp=>cov[cp]&&cov[cp].covered)) return null;
+  const L=cps.map(cp=>{ const top=cov[cp].top; const c=top&&st.clothes.find(x=>x.name===top.name&&x.eq!==false&&x.parts&&x.parts[cp]); return c&&[c,cp]; });
+  return L.every(x=>x&&x[0].layer!=="Armor"&&((CLOTHES.find(y=>y.n===x[0].name)||{}).group)!=="Protective Gear")?L:null; }
+function boundOptions(p){ let b="";
+  if(p.type==="GRA"&&!p.pe&&ripPieces(ST,p.part)) b+=`<button class="sm" data-a="incRip" data-id="${p.id}" title="Rip the clothing apart: it loses CD equal to the opponent's BPD, and the limb isn't Bound">Rip clothing to slip it</button>`;
+  if(boundCount(ST)&&!boundOptUsed(ST)){
+    if(p.type==="LEW"&&!p.wiggled) b+=`<button class="sm" data-a="incWiggle" data-id="${p.id}" title="Struggle against it: it still lands; a success banks +10, a failure adds +10 to the Sensitivity Roll">Wiggle (Struggle)</button>`;
+    if(p.type==="VIO"&&penetratedNow(ST)&&!p.challenged) b+=`<button class="sm" data-a="incChallenge" data-id="${p.id}" title="Counter with your own Violate Roll: success makes them roll Sensitivity instead of you, failure means two Sensitivity Rolls; both go to Stage 5">Challenge (Violate)</button>`; }
+  return b?`<span class="hopt"><b class="tiny">While bound:</b> ${b}</span>`:""; }
+// Conserve / Rampage and the banked bonus, beside who holds them
+function boundPanel(){ const n=boundCount(ST), bank=ST.cur.bank|0; if(!n&&!bank) return ""; let h="";
+  if(n&&!boundOptUsed(ST)){ h+=`<button class="sm" data-a="boundConserve" title="Make no Attack, Escape or Struggle Roll this turn: bank +5 for each Bound limb and Penetrated hole">Conserve (+${5*n})</button>`;
+    h+=(ST.cur.rampageCD|0)>ST.cur.turn?`<span class="tiny muted">Rampage disabled until turn ${ST.cur.rampageCD}</span>`:`<button class="sm" data-a="boundRampage" title="Escape and Struggle doubled this turn; halved next turn; disabled for 3 turns">Rampage</button>`; }
+  else if(n) h+=`<span class="tiny muted">Defence option used this turn</span>`;
+  if(bank) h+=` <span class="tiny">Banked +${bank}:</span> <input type="number" class="n s" id="bankAmt" min="1" max="${bank}" value="${bank}"> ${sel("",[["ATT","Attack"],["ESC","Escape"],["STR","Struggle"]],"ESC",'id="bankK" style="width:auto"')}<button class="sm" data-a="bankUse" title="Add it to the next roll of that kind (used once)">Use</button>`;
+  return `<div class="flex small" style="margin-top:4px;gap:6px">${h}</div>`; }
+// a holder with two Arms, Legs or Tentacles of one character bound can bind them with a single appendage (one Escape frees both)
+function bindPairs(st){ const out=[]; const byT=new Map(); holdsOf(st).bind.forEach(x=>{ const k=(x.limb.match(/Arm|Leg|Tentacle/)||[])[0]; if(!k||(x.t.boundPair||{})[x.limb]) return; const key=TAB_ID(x.t)+"|"+k; (byT.get(key)||byT.set(key,[]).get(key)).push(x); });
+  byT.forEach(L=>{ if(L.length>=2) out.push([L[0].t,L[0].limb,L[1].limb]); }); return out; }
 const HOLD_ACT={
+  boundConserve(){ if(boundOptUsed(ST)) return; const n=5*boundCount(ST); ST.cur.bank=(ST.cur.bank|0)+n; ST.cur.boundOpt=ST.cur.turn; ST.cur.conserveTurn=ST.cur.turn; log("Conserve","+"+n+" banked (no Attack, Escape or Struggle Rolls this turn; banked "+ST.cur.bank+")"); commit(); },
+  boundRampage(){ if(boundOptUsed(ST)||(ST.cur.rampageCD|0)>ST.cur.turn) return; addEffect(ST,{name:"Rampage",src:"Rampage",turns:1,mods:{"ESC*":2,"STR*":2},note:"Escape and Struggle doubled this turn"}); ST.cur.rampage=ST.cur.turn; ST.cur.rampageCD=ST.cur.turn+3; ST.cur.boundOpt=ST.cur.turn; log("Rampage","Escape and Struggle doubled this turn; halved next turn; disabled for 3 turns"); commit(); },
+  bankUse(){ const amt=Math.min(ST.cur.bank|0,Math.max(0,+($("#bankAmt")||{}).value||0)), k=($("#bankK")||{}).value||"ESC"; if(!amt) return; ST.cur.bank-=amt; addEffect(ST,{name:"Banked bonus ("+RNAME[k]+")",src:"Conserve / Wiggle",mods:{[k]:amt},flags:{nextRoll:k},note:"+"+amt+" to the next "+RNAME[k]+" Roll"}); log("Banked bonus","+"+amt+" on the next "+RNAME[k]+" Roll ("+ST.cur.bank+" left)"); commit(); },
+  bindTogether(el){ const t=tabOf(el.dataset.id), [a,b]=(el.dataset.k||"").split("|"); if(!t||!t.bound[a]||!t.bound[b]) return; t.boundPair=t.boundPair||{}; t.boundPair[a]=b; t.boundPair[b]=a; log("Bound together",tabName(t)+"'s "+a+" and "+b+" are held with one appendage (one successful Escape frees both)"); commit(); },
+  incWiggle(el){ const p=(ST.incoming||[]).find(x=>x.id===el.dataset.id); if(!p||boundOptUsed(ST)) return; const R=ST.roll, keep={type:R.type,vs:R.vs}, prev=R.lastC; R.type="STR"; R.vs=""; doCombatRoll(); Object.assign(R,keep);
+    if(R.lastC===prev){ commit(); return; } const t=R.lastC.total, win=ST.id.type==="Enemy"?t>p.total:t>=p.total; p.wiggled=1; ST.cur.boundOpt=ST.cur.turn;
+    if(win){ ST.cur.bank=(ST.cur.bank|0)+10; log("Wiggle","Struggle "+t+" vs "+p.total+": the Lewd Roll still lands; +10 banked ("+ST.cur.bank+")"); } else { p.sensBonus=(p.sensBonus|0)+10; log("Wiggle failed","Struggle "+t+" vs "+p.total+": +10 to the Sensitivity Roll"); } commit(); },
+  incChallenge(el){ const p=(ST.incoming||[]).find(x=>x.id===el.dataset.id); if(!p||boundOptUsed(ST)) return; const R=ST.roll, keep={type:R.type,vs:R.vs}, prev=R.lastC; R.type="VIO"; R.vs=""; doCombatRoll(); Object.assign(R,keep);
+    if(R.lastC===prev){ commit(); return; } const t=R.lastC.total, win=ST.id.type==="Enemy"?t>p.total:t>=p.total, h=holeFor(p.zone), A=tabOf(p.fromId); p.challenged=1; ST.cur.boundOpt=ST.cur.turn;
+    if(win){ takeIncoming(p.id); if(h&&h in ST.pen){ ST.pen[h]=Math.max(ST.pen[h]|0,5); ST.penBy=ST.penBy||{}; ST.penBy[h]={by:p.fromId,name:p.from,with:p.using||"Cock"}; }
+      const s=A?sensAs(A,/Tentacle/.test(p.using||"")?"TENT":"CK",0,"Challenged by "+tabName(ST)):""; log("Challenge","Violate "+t+" vs "+p.total+": you don't roll; "+(s||"they make a Sensitivity Roll")+"; Stage 5"); tellAttacker(p,"Challenged by "+tabName(ST)+" (Violate "+t+"): make a Sensitivity Roll; Stage 5"); }
+    else { p.doubleSens=1; if(h&&h in ST.pen) ST.pen[h]=Math.max(ST.pen[h]|0,4); log("Challenge failed","Violate "+t+" vs "+p.total+": accept it for two Sensitivity Rolls and Stage 5"); }
+    commit(); },
+  incRip(el){ const p=(ST.incoming||[]).find(x=>x.id===el.dataset.id); if(!p) return; const L=ripPieces(ST,p.part), A=tabOf(p.fromId); if(!L) return; let left=A?(computeFor(A).stats.BPD|0):0; const lost=left;
+    for(const [c,cp] of L){ if(left<=0) break; const v=effCd(c,cp), d=Math.min(v,left); c.parts[cp].cd=v-d; left-=d; }
+    takeIncoming(p.id); log("Clothing ripped",p.part+": "+L.map(x=>x[0].name).filter((n,i,a)=>a.indexOf(n)===i).join(", ")+" lose "+lost+" CD (the opponent's BPD); not Bound"); tellAttacker(p,tabName(ST)+" ripped their clothing to slip the Grapple"); commit(); },
   releaseHold(el){ const t=tabOf(el.dataset.id); if(!t) return; const [kind,k]=el.dataset.k.split(":"); if(kind==="pen"){ const rb=releaseBlocked(t,k,TAB_ID(ST)); if(rb){ note(rb); return; } } if(kind==="pen") endPen(t,k,"released by "+tabName(ST)); else freeLimb(t,k); log("Released",tabName(t)+"'s "+k); commit(); },
   incRelease(el){ const p=(ST.incoming||[]).find(x=>x.id===el.dataset.id); if(!p) return; const bonus=releaseBonus(ST); const n=releaseAll(ST); log("Released "+n+" hold"+(n>1?"s":""),"Evasion regained · +"+bonus+" to this Evasion Roll"); C=compute(ST);
     const R=ST.roll, keepSit=R.sit; R.sit=(+R.sit||0)+bonus; ENC_ACT.incDefend({dataset:{id:p.id,k:"EVA"}}); R.sit=keepSit; },
@@ -4354,6 +4396,7 @@ function evaHalfOf(p,k,t){ return p&&p.evaHalf&&k==="EVA"?fl(t/2):t; }
   const b=regFirst("block",ST); if(b){ const [t,why]=Array.isArray(b)?b:["Blocked",b]; log("✕ "+t,why); commit(); return; }
   regFire("preRoll",ST); const r=dc.apply(this,arguments);
   if(R.lastC!==prev&&graRollNow()) ST.cur.graN=(ST.cur.graN|0)+1;
+  if(R.lastC!==prev) fxList(ST).filter(e=>e.flags&&e.flags.nextRoll===R.type).forEach(e=>removeEffect(ST,e.id));   // a banked bonus (holds.js) is used up
   if(R.lastC!==prev&&(R.lastC.key==="ATT"||R.type==="ATT")) fxList(ST).filter(e=>e.flags&&e.flags.nextAttack).forEach(e=>removeEffect(ST,e.id));   // a bonus for the next Attack is used up   // Grapple Rolls this turn (encounter.js graSlots)
   if(R.lastC!==prev){ const sent=[]; T.forEach(t=>{ const L=t.incoming||[]; for(let i=before.get(t)||0;i<L.length;i++) if(L[i].fromId===TAB_ID(ST)) sent.push([t,L[i]]); }); regFire("afterRoll",ST,R.lastC,sent); }
   else regFire("rollAborted",ST);
@@ -10705,6 +10748,7 @@ function doCombatRoll(){ HID_E=null; SENT_LAST=[];
   // spiral (Spiral Pupils): no roll that inflicts Direct or True Damage this turn: Attacks, damaging specials and Trait Spells, Combat Spells
   if(fxFlag(ST,"spiral")&&(key==="ATT"||spell)){ log("✕ "+fxFlag(ST,"spiral").name,"No actions that inflict Direct or True Damage this turn"); commit(); return; }
   { const xq=OFFR.includes(key)&&rollTargets().find(t=>t!==ST&&quietOn(t)&&(fxFlag(t,"stealth")||fxFlag(t,"invisible")||fxFlag(t,"smoke"))); if(xq){ log("✕ Extra Quiet",tabName(xq)+" is hidden: Offensive Rolls against them are disabled"); commit(); return; } }
+  if(ST.cur.conserveTurn===ST.cur.turn&&["ATT","ESC","STR"].includes(key)&&!spell){ log("✕ Conserve","No Attack, Escape or Struggle Rolls this turn (Conserve)"); commit(); return; }
   if(graRollNow()){ const n=graSlots(ST); if(n&&(ST.cur.graN|0)>=n){ log("✕ Grapple","No more Grapple Rolls this turn: "+n+" free body part"+(n>1?"s":"")+" that can Grapple"); commit(); return; } }
   { const T=rollTargets().filter(t=>t!==ST); if(!spell&&!ts&&T.length&&T.every(t=>coveredTarget(t,key))){ log("✕ "+RNAME[key],"Curse and Violate can't target a Covered body part ("+T.map(t=>tabName(t)+": "+coveredTarget(t,key)).join(", ")+")"); commit(); return; } }
   const swift=swiftOn(), sk=swift?"EVA":key, counter=!!(R.counter&&R.vs&&R.vs===R.counter.vs);
@@ -11002,6 +11046,7 @@ function endTurn(){
   gemTurn(notes); formTurn(ST,notes);
   const tick=a=>a.filter(x=>{ if(x.next||x.turns==null) return true; x.turns--; if(x.turns<=0){ notes.push(x.name+" ended"); return false; } return true; });
   if(auto("turnTimers")) tickEffects(ST,notes);
+  if(ST.cur.rampage===ST.cur.turn-1) addEffect(ST,{name:"Rampage: exhausted",src:"Rampage",turns:1,mods:{"ESC/":2,"STR/":2},note:"Escape and Struggle halved this turn"});   // Rampage's next turn
   fxTurnStart(ST,notes); auraTurnStart(ST,notes); bcTurnStart(ST,notes); moreTurnStart(ST,notes); techTurnStart(ST,notes); boostTurnStart(ST,notes); rewindSnap(ST);
   ST.items.forEach(o=>{ if(o.hidden==="cleavage"&&isExposed(ST,"Chest")){ delete o.hidden; o.dropped=true; o.eq=false; itemEvent(ST,o,"dropped"); notes.push(itemName(o)+" falls out of her cleavage"); } });
   if(auto("turnOther")&&ST.ejac.refractory>0) ST.ejac.refractory--;

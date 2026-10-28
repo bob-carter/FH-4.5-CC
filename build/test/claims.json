@@ -2825,12 +2825,12 @@
    "where": "Grapple defences: Evasion, Shield, Mana Barrier (encounter.js defenseChain)"
   },
   "Base|Options Before Being Bound|If the Character has been Successfully Grappled and the Body Part being Targeted is Covered, a Chara": {
-   "s": "gap",
-   "why": "ripping one's own clothing apart to slip a Grapple on a Covered part (not Protective Gear or Armor) isn't an option"
+   "s": "built",
+   "where": "holds.js incRip"
   },
   "Base|Options Before Being Bound|This cannot be done with Protective Gear or Armor Pieces.": {
-   "s": "gap",
-   "why": "ripping one's own clothing apart to slip a Grapple on a Covered part (not Protective Gear or Armor) isn't an option"
+   "s": "built",
+   "where": "holds.js ripPieces"
   },
   "Base|Options After Being Bound|Freeing a Bound Limb requires either a Successful Escape Roll or reduce the HP of the Appendage Bind": {
    "s": "built",
@@ -2853,8 +2853,8 @@
    "where": "rolls from an opponent bound by the character's Arms can't be evaded (holds.js)"
   },
   "Base|Options After Being Bound|If Two Arms, Legs, or Tentacles have been Successfully Bound by the Same Character, they can choose ": {
-   "s": "gap",
-   "why": "binding two bound Arms, Legs or Tentacles together with one appendage isn't an option"
+   "s": "built",
+   "where": "holds.js bindTogether, freeLimb"
   },
   "Base|Bound Limb Consequences|Actions a Character can take will be limited depending on how many of their Limbs are Bound and what": {
    "s": "built",
@@ -3193,36 +3193,36 @@
    "where": "see the claim above"
   },
   "Base|Defense While Bound Or Penetrated|Although Attacking is the most effective way for a Character to free themselves from an Opponent who": {
-   "s": "text",
-   "why": "defence while Bound or Penetrated: one option per turn"
+   "s": "built",
+   "where": "holds.js boundOptions"
   },
   "Base|Defense While Bound Or Penetrated|Only One Option can be chosen per Turn.": {
-   "s": "text",
-   "why": "defence while Bound or Penetrated: one option per turn"
+   "s": "built",
+   "where": "holds.js boundOptUsed"
   },
   "Base|Conserve|The Character forgoes making any Attack, Escape, or Struggle Rolls on their Turn, saving their stren": {
-   "s": "gap",
-   "why": "Conserve (+5 per bound limb / stage instead of rolling) isn't an action"
+   "s": "built",
+   "where": "holds.js boundConserve"
   },
   "Base|Wiggle|Lewd Rolls can be challenged with Struggle instead of Evasion. A Successful Roll will not prevent th": {
-   "s": "gap",
-   "why": "Wiggle (challenge Lewd with Struggle) isn't an action"
+   "s": "built",
+   "where": "holds.js incWiggle"
   },
   "Base|Wiggle|Beware; A Failed Roll will instead have their defiance be rewarded with a +10 to their Sensitivity R": {
-   "s": "gap",
-   "why": "Wiggle (challenge Lewd with Struggle) isn't an action"
+   "s": "built",
+   "where": "holds.js incWiggle"
   },
   "Base|Rampage|Giving it their all, the Character wildly twists and bucks in a desperate attempt to free themselves": {
-   "s": "gap",
-   "why": "Rampage (Escape / Struggle doubled) isn't an action"
+   "s": "built",
+   "where": "holds.js boundRampage"
   },
   "Base|Challenge|Instead of trying to Escape or Struggle, the Character can Counter a Violate Roll with one of their ": {
-   "s": "gap",
-   "why": "Challenge (counter a Violate Roll with one's own; both to Stage 5) isn't an action"
+   "s": "built",
+   "where": "holds.js incChallenge"
   },
   "Base|Challenge|Regardless if they Succeed or Fail, both parties will immediately be placed at Stage 5 Penetration.": {
-   "s": "gap",
-   "why": "Challenge (counter a Violate Roll with one's own; both to Stage 5) isn't an action"
+   "s": "built",
+   "where": "holds.js incChallenge"
   },
   "Base|Challenge|Defense While Grabbing & Penetrating An Opponent": {
    "s": "built",

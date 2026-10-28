@@ -869,5 +869,50 @@
    "b": "Items",
    "q": "Kaboom! Be cautious when handling Explosives. They are powerful, but can bring about your own downfall. Using an Explosive requires an Attack Roll and the Default Range is Near. Be wary while carrying them. Any Damage inflicted on them will set them off and trigger a premature Explosion, Damaging the Character carrying it and Anyone around them depending on its Blast Radius. The Attack Roll Strength of a prematurely detonated Explosive is 50. … Medium | 20"
   }
+ ],
+ "base.conserve": [
+  {
+   "b": "Base",
+   "q": "Although Attacking is the most effective way for a Character to free themselves from an Opponent who has Successfully Bound or Penetrated them, the option might not always be available or viable. Thankfully, there are Four Options that can be chosen from even while completely Bound and Fully Penetrated. Each Option is done in place of a regular Reactionary Roll. … Only One Option can be chosen per Turn. … The Character forgoes making any Attack, Escape, or Struggle Rolls on their Turn, saving their strength for later. +5 Bonus is earned for each Bound Limb and Penetrated Hole (Oral / Ass / Pussy). All Bonuses earned can be freely distributed to either Attack, Escape, or Struggle in Future Turns. All Bonuses earned can only be used Once."
+  },
+  {
+   "a": "Conserve blocks the character's Attack, Escape and Struggle Rolls until their End Turn (reactions included)."
+  }
+ ],
+ "base.wiggle": [
+  {
+   "b": "Base",
+   "q": "Lewd Rolls can be challenged with Struggle instead of Evasion. A Successful Roll will not prevent the Lewd Roll from landing. It will, however, earn them a +10 Bonus that can be freely distributed to either Attack, Escape, or Struggle in Future Turns. … Beware; A Failed Roll will instead have their defiance be rewarded with a +10 to their Sensitivity Roll."
+  }
+ ],
+ "base.rampage": [
+  {
+   "b": "Base",
+   "q": "Giving it their all, the Character wildly twists and bucks in a desperate attempt to free themselves. All Escape / Struggle Rolls are Doubled on their Current Turn. Choosing this Option will quickly exhaust their strength, Halving (Rounded Down) All Escape / Struggle Rolls Next Turn and Disabling Rampage for 3 Turns."
+  }
+ ],
+ "base.challenge": [
+  {
+   "b": "Base",
+   "q": "Instead of trying to Escape or Struggle, the Character can Counter a Violate Roll with one of their own. A Successful Roll will not only force their Opponent to make a Sensitivity Roll, but also prevent themselves from having to Roll. A Failed Roll will, however, force them to make Two Sensitivity Rolls instead. … Regardless if they Succeed or Fail, both parties will immediately be placed at Stage 5 Penetration."
+  }
+ ],
+ "base.ripCloth": [
+  {
+   "b": "Base",
+   "q": "If the Character has been Successfully Grappled and the Body Part being Targeted is Covered, a Character can choose to rip apart their Clothing and Sacrifice the CD of that Body Part to prevent themselves from being Bound. How much CD they lose is Determined by the BPD of the Opponent who tried to Bind them. … This cannot be done with Protective Gear or Armor Pieces."
+  },
+  {
+   "a": "The CD lost (the opponent's BPD) comes off the outermost piece on the body part's clothing parts in order (upper before lower; Chest before Stomach)."
+  }
+ ],
+ "base.bindTogether": [
+  {
+   "b": "Base",
+   "q": "If Two Arms, Legs, or Tentacles have been Successfully Bound by the Same Character, they can choose to Bind them together with a Single Appendage on their Next Turn. This will allow them to use the unoccupied Appendage for Other Actions. This does not alter the number of Escape Rolls the Opponent is allowed to perform. They can make Two Escape Rolls against their One Grapple Roll and only One Successful Roll is required to free Both Arms, Legs, or Tentacles."
+  },
+  {
+   "a": "Binding two limbs together is offered as soon as both are bound (not only on the holder's next turn); the freed appendage isn't tracked."
+  }
  ]
 }
