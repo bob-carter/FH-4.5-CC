@@ -16,6 +16,8 @@ A single self-contained HTML **character sheet + character creator + encounter t
 - `python` has no openpyxl. The spreadsheet converters read `.xlsx` with the standard library only.
 - Preview: this folder's `.claude/launch.json` has "sheet" (port 8765, this folder) and "tests" (8766). If the session's working directory is the old folder, its launch.json has "sheet v0.5.4" (port 8767, serves this folder).
 
+**Encyclopedia (2026-10-28, after v0.5.6.0).** `node build/encyclopedia.js` builds `Encyclopedia.html`, a personal reference for the user: every entry with its full rule text, related entries, sheet notes behind a toggle, Base Mechanics and section topic pages. Rebuild it only when the user asks (not with sheet updates); not linked from the sheet, not in the itch.io upload or the zips. Details in ENCYCLOPEDIA-PROPOSAL.md "As built".
+
 **v0.5.6.0 (2026-10-28, checked in full).** Damage Negation by choice (a button rolls the dice once; Accept without it applies none; AUTO `dnAuto` applies them on Accept), Indomitable as one of the Damage Negation dice, Pacification Equipment held by its owner and applied with a roll (Use in the roll panel; `pePayload`, `peLand`, `pePlaceOn`, AUTO `peOffer` for the old prompt), others' Violate pushing an inserted piece deeper (`peInserted`, `p.peIn`), and items on the ground at Positions (`ENC.piles`, `pileDrop` / `itemDrop`, `pileTake`, items-only Positions with Near / Regroup, `peOff`, `pileBattleEnd`; positions.js and more.js). Pile rows show only the owner. ENC.piles is left out when empty. itch.io zip rebuilt.
 
 **v0.5.5.3 (2026-10-28, checked in full).** PATCH-PROPOSAL.md items 1–8 (quick fixes and "version A"); item 9 (Pacification Equipment held, applied by Grapple / Violate / Tape) is the next version, with the user's answers at the end of PATCH-PROPOSAL.md. New pieces: `BOUND_EVA` (engine.js), `vOf` (counts), record slots `spellCast`, `vAuto` / `vAutoWhy`, `apFollow` / `AP_SEEN` (actions.js, memory only), `contestKeys` (encounter.js), `swiftKind` / `swiftWhyNot` (reactions.js), `dnPlan` / `dnRoll` / `dnAskDice` / `DN_VALS` (encounter.js) with the wrappers `dnWrap` at the end of rollio.js, AUTO `dnAuto` (off: asks; the harness turns it on), `heldReady` (more.js), `SETTINGS.copyFormatChosen`. itch.io zip rebuilt (v0.5.5.3).
@@ -78,6 +80,7 @@ The rules author's Google Doc (https://docs.google.com/document/d/1rzu_bKwJCISiI
 ```
 Fallen Heroine 4.5 CC.html   ← build output (never edit directly)
 unimplemented-entries.html   ← rebuilt by every build (build/test/report.js)
+Encyclopedia.html            ← the user's personal reference, built only when asked: node build/encyclopedia.js (template build/encyclopedia-template.html; git-ignored, not in zips). ENCYCLOPEDIA-PROPOSAL.md "As built"
 RULES-FOR-CLARIFICATION.md   ← rule texts with more than one reading, how the sheet reads them (for the rules author)
 REMAINING-GAPS.md            ← what is still rule text, by book (node build/test/tools/gaps.js)
 RULESET-CHECK-PLAN.md        ← the ruleset check: phases, Phase 7 buckets (7b next)

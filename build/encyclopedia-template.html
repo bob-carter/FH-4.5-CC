@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1f1d1a;--mut:#6b675f;--line:#ddd8cc;--acc:#8a3b5c;--accbg:#f6e7ee;--chip:#efece4;--warn:#8a5a00;--mark:#fff1a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1a19;--card:#252422;--ink:#ece9e2;--mut:#a7a299;--line:#3b3935;--acc:#e59ab9;--accbg:#3a2530;--chip:#312f2c;--warn:#e0b45c;--mark:#5a4b10}}
+:root[data-theme="dark"]{--bg:#1b1a19;--card:#252422;--ink:#ece9e2;--mut:#a7a299;--line:#3b3935;--acc:#e59ab9;--accbg:#3a2530;--chip:#312f2c;--warn:#e0b45c;--mark:#5a4b10}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{font-size:16px;margin-right:6px}
+header nav a{margin-right:10px}
+#q{flex:1;min-width:180px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+label.tg{font-size:13px;color:var(--mut);display:flex;gap:5px;align-items:center;white-space:nowrap}
+main{max-width:980px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:14px}
+h1{font-size:24px;margin:2px 0 6px;font-weight:600}h2{font-size:17px;margin:0 0 8px;font-weight:600}h3{font-size:15px;margin:14px 0 6px}
+h4.th{font-size:14px;margin:12px 0 4px}
+.crumb{font-size:13px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{background:var(--chip);border-radius:999px;padding:2px 10px;font-size:12.5px}
+.chip.l{background:var(--accbg)}
+.rt p{margin:0 0 10px}.rt ul,.rt ol{margin:0 0 10px;padding-left:22px}.rt li{margin:2px 0}
+.rt table,.tbl{border-collapse:collapse;margin:4px 0 12px;font-size:13.5px;width:100%;display:block;overflow-x:auto}
+.rt td,.rt th,.tbl td,.tbl th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.rt th,.tbl th{background:var(--chip)}
+.rt hr{border:0;border-top:1px dashed var(--line);margin:12px 0}
+dl.g{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0}dl.g dt{color:var(--mut);font-size:13px}dl.g dd{margin:0}
+dl.g ul{margin:0;padding-left:18px}
+.rel h3{font-size:13px;color:var(--mut);margin:10px 0 4px;font-weight:600;text-transform:none}
+.q{color:var(--mut);font-size:13px;margin-left:4px}
+.notes{border-color:var(--warn)}.notes h2{color:var(--warn)}
+body:not(.sn) .notes,body:not(.sn) .snonly{display:none}
+details>summary{cursor:pointer;font-weight:600}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.filters select{padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:13px}
+table.ix{width:100%;border-collapse:collapse;font-size:14px}table.ix td{padding:6px 6px;border-top:1px solid var(--line);vertical-align:top}
+table.ix .m{color:var(--mut);font-size:12.5px}
+.snip{color:var(--mut);font-size:12.5px}mark{background:var(--mark);color:inherit}
+.tl{columns:2 260px;column-gap:24px}.tl a{display:block;padding:2px 0}
+.sub{font-size:13px}
+@media (max-width:600px){main{padding:10px}.card{padding:12px}dl.g{grid-template-columns:1fr}dl.g dt{margin-top:6px}}
+</style></head>
+<body>
+<header><b>FH 4.5 Encyclopedia</b><nav><a href="#/">Index</a><a href="#topics">Topics</a><a href="#t/rulings">Rulings</a></nav>
+<input id="q" type="search" placeholder="Search names (Enter: rule text too)" autocomplete="off">
+<label class="tg"><input type="checkbox" id="sn"> Sheet notes</label></header>
+<main id="app"></main>
+<script>
+const D={{DATA}};
+const $=s=>document.querySelector(s), app=$("#app");
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const EN=new Map(D.entries.map(e=>[e.id,e])), TP=new Map(D.topics.map(t=>[t.id,t])), BN=Object.fromEntries(D.books);
+const SKIP=new Set(D.skip);
+// a table row's cells; "| a | b" has an empty first cell (a header row over "Name | a | b")
+// (only when the rows under it have one cell more: "| Tier | Description" sits over "Name | text" rows as their own headings)
+const cells=(l,next)=>{ if(!/^\| /.test(l)) return l.split(/ \| /).map(c=>c.trim()); const c=l.slice(2).split(/ \| /).map(x=>x.trim()); return next&&next.split(/ \| /).length>c.length?[""].concat(c):c; };
+const NAMEID=new Map(); D.entries.forEach(e=>{ if(!NAMEID.has(e.n)) NAMEID.set(e.n,e.id); });
+const NRE=new RegExp("(?<![A-Za-z])("+[...NAMEID.keys()].filter(n=>n.length>=4&&!SKIP.has(n)).sort((a,b)=>b.length-a.length).map(n=>esc(n).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")(?![A-Za-z])","g");
+let SELF="";
+const link=t=>t.replace(/https?:\/\/[^\s<|]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`).replace(NRE,(m,n)=>{ const id=NAMEID.get(n.replace(/&amp;/g,"&")); return id&&id!==SELF?`<a href="#e/${id}">${n}</a>`:n; });
+const elink=id=>{ if(id.startsWith("?")) return `<span class="chip">${esc(id.slice(1))}</span>`; const e=EN.get(id); return e?`<a class="chip l" href="#e/${id}">${esc(e.n)}</a>`:`<span class="chip">${esc(id)}</span>`; };
+// rule text → HTML: paragraphs, "- " lists, numbered lists, "a | b" table rows, "~~~~" separators, short title lines as headings
+function rt(text,subs){ const L=String(text||"").split("\n"), out=[]; const S=new Set(subs||[]); let i=0;
+  while(i<L.length){ const l=L[i];
+    if(!l.trim()){ i++; continue; }
+    if(l==="~~~~"){ out.push("<hr>"); i++; continue; }
+    if(S.has(l)){ out.push(`<h3 id="s-${l.toLowerCase().replace(/[^a-z0-9]+/g,"-")}">${esc(l)}</h3>`); i++; continue; }
+    if(/^- /.test(l)){ const it=[]; while(i<L.length&&/^- /.test(L[i])){ it.push("<li>"+link(esc(L[i].slice(2)))+"</li>"); i++; while(i<L.length&&!L[i].trim()&&/^- /.test(L[i+1]||"")) i++; } out.push("<ul>"+it.join("")+"</ul>"); continue; }
+    if(/^\d+\. /.test(l)){ const it=[]; const st=+l.match(/^(\d+)/)[1]; while(i<L.length&&/^\d+\. /.test(L[i])){ it.push("<li>"+link(esc(L[i].replace(/^\d+\. /,"")))+"</li>"); i++; while(i<L.length&&!L[i].trim()&&/^\d+\. /.test(L[i+1]||"")) i++; } out.push(`<ol start="${st}">`+it.join("")+"</ol>"); continue; }
+    if(/ \| |^\| /.test(l)){ const rows=[]; while(i<L.length&&(/ \| |^\| /.test(L[i]))){ rows.push(L[i]); i++; while(i<L.length&&!L[i].trim()&&/ \| |^\| /.test(L[i+1]||"")) i++; }
+      out.push("<table>"+rows.map((r,k)=>{ const c=cells(r,rows[k+1]), th=r.startsWith("| "); return "<tr>"+c.map(x=>th?`<th>${esc(x)}</th>`:`<td>${link(esc(x))}</td>`).join("")+"</tr>"; }).join("")+"</table>"); continue; }
+    const head=l.length<64&&!/[.!?:;,)]$/.test(l)&&/^[A-Z(]/.test(l)&&l.split(" ").length<=8&&!/ \| /.test(l)&&(!L[i+1]||!L[i+1].trim());
+    out.push(head?`<h4 class="th">${link(esc(l))}</h4>`:"<p>"+link(esc(l))+"</p>"); i++; }
+  return out.join(""); }
+const chips=meta=>meta?`<div class="chips">${meta.split(/\s*\|\s*/).filter(Boolean).map(m=>`<span class="chip">${link(esc(m))}</span>`).join("")}</div>`:"";
+function relBlock(e){ const R=e.rel, part=(t,L,q)=>L&&L.length?`<h3>${t}</h3><div class="chips">${L.map(x=>Array.isArray(x)?elink(x[0])+`<span class="q">“${esc(x[1])}”</span>`:elink(x)).join(q?"</div><div class='chips'>":"")}</div>`:"";
+  const fam=D.entries.filter(o=>o.b===e.b&&o.g===e.g&&o.s===e.s&&o.id!==e.id).map(o=>o.id);
+  const h=part("Requires (any of)",R.req)+part("Required by",R.reqBy)+part("Incompatible with",R.inc)+part("Mentions",R.men)+part("Mentioned by",R.menBy)+part("Boosted by",R.boost,1)+part("Boosts",R.boosts,1)+part("Same section ("+esc(e.g+(e.s&&e.s!==e.g?" · "+e.s:""))+")",fam);
+  return h?`<div class="card rel"><h2>Related entries</h2>${h}</div>`:""; }
+function entryPage(e){ SELF=e.id; let h=`<div class="card"><div class="crumb">${esc(BN[e.b])} › ${esc(e.g)}${e.s&&e.s!==e.g?" › "+esc(e.s):""}</div><h1>${esc(e.n)}</h1>${e.u?'<div class="chips"><span class="chip" style="background:var(--accbg)">In the rulebook, not in the sheet</span></div>':""}${chips(e.meta)}`;
+  if(e.glance.length) h+=`<dl class="g">${e.glance.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${Array.isArray(v)?"<ul>"+v.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>":esc(v)}</dd>`).join("")}</dl>`;
+  h+="</div>";
+  h+=`<div class="card"><h2>Rule text</h2><div class="rt">${e.x?rt(e.x):""}${e.row?`<table>${e.rowHead?"<tr>"+cells(e.rowHead,e.row).map(c=>"<th>"+esc(c)+"</th>").join("")+"</tr>":""}<tr>${e.row.split(/ \| /).map(c=>"<td>"+link(esc(c))+"</td>").join("")}</tr></table>`:""}${!e.x&&!e.row?"<p class='q'>No text of its own in the rulebook: its rules are in the section text below.</p>":""}</div></div>`;
+  for(const s of e.secs){ const t=TP.get(s); if(!t) continue; if(t.text.length>8000){ h+=`<div class="card"><b>Section text: ${esc(t.title)}</b> <span class="q">(applies to the whole section; ${Math.round(t.text.length/1000)}k characters)</span> · <a href="#t/${s}">Open it</a></div>`; continue; } const long=t.text.length>2500&&(e.x||e.row); h+=`<div class="card"><details ${long?"":"open"}><summary>Section text: ${esc(t.title)} <span class="q">(applies to the whole section${long?"; "+Math.round(t.text.length/100)/10+"k characters":""})</span></summary><div class="rt" style="margin-top:8px">${rt(t.text)}</div><div class="sub"><a href="#t/${s}">Open as its own page</a></div></details></div>`; }
+  h+=relBlock(e);
+  const R=e.rel; const cn=(t,L)=>L.length?`<dt>${t}</dt><dd><div class="chips">${L.map(elink).join("")}</div></dd>`:"";
+  h+=`<div class="card notes"><h2>Sheet notes</h2><dl class="g">${e.notes.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}${cn("Its sheet code names",R.code)}${cn("Named in the sheet code of",R.codeBy)}</dl>${e.rul.length?"<h3>Rulings</h3>"+e.rul.map(i=>ruling(D.rulings[i])).join(""):""}</div>`;
+  app.innerHTML=h; document.title=e.n+" · FH 4.5 Encyclopedia"; }
+function ruling(r){ return `<div class="card" style="margin:6px 0;padding:8px 12px"><span class="chip">${esc(r.sec)}</span> <b>${link(esc(r.cells[0]))}</b>${r.cells.slice(1).map(c=>`<div class="sub" style="margin-top:4px">${link(esc(c))}</div>`).join("")}</div>`; }
+function topicPage(t){ SELF=""; let h=`<div class="card"><div class="crumb">${esc(t.group)}</div><h1>${esc(t.title)}</h1>`;
+  if(t.subs&&t.subs.length) h+=`<div class="chips">${t.subs.map(s=>`<a class="chip l" href="#t/${t.id}/${s.toLowerCase().replace(/[^a-z0-9]+/g,"-")}">${esc(s)}</a>`).join("")}</div>`;
+  const ents=D.entries.filter(e=>e.secs.includes(t.id)); if(ents.length) h+=`<div class="sub">Entries this applies to:</div><div class="chips">${ents.map(e=>elink(e.id)).join("")}</div>`;
+  h+="</div>";
+  if(t.text) h+=`<div class="card rt">${rt(t.text,t.subs)}</div>`;
+  if(t.table) h+=`<div class="card"><table class="tbl"><tr>${t.table.head.map(x=>"<th>"+esc(x)+"</th>").join("")}</tr>${t.table.rows.map(r=>"<tr>"+r.map(x=>"<td>"+esc(x)+"</td>").join("")+"</tr>").join("")}</table></div>`;
+  if(t.mods) h+=t.mods.map(m=>`<div class="card"><h2>${esc(m.n)} <span class="q">${m.cost!=null?"cost "+esc(m.cost):""}</span></h2><div class="rt">${rt(m.t)}</div></div>`).join("");
+  if(t.rulings) h+=["Settled","Open"].map(s=>`<div class="card"><h2>${s==="Settled"?"Settled (user rulings)":"Open questions"}</h2>${D.rulings.filter(r=>r.sec===s).map(ruling).join("")||"<p class='q'>None.</p>"}</div>`).join("");
+  app.innerHTML=h; document.title=t.title+" · FH 4.5 Encyclopedia"; }
+function topicsPage(){ SELF=""; const G={}; D.topics.forEach(t=>(G[t.group]=G[t.group]||[]).push(t));
+  app.innerHTML=`<div class="card"><h1>Topics</h1><p class="sub q">Base Mechanics chapters, the text of each book between its entries (section rules), clothing presets, item modifications and rulings.</p></div>`+Object.entries(G).map(([g,L])=>`<div class="card"><h2>${esc(g)}</h2><div class="tl">${L.map(t=>`<a href="#t/${t.id}">${esc(t.title)}</a>`).join("")}</div></div>`).join(""); document.title="Topics · FH 4.5 Encyclopedia"; }
+const F={b:"",g:"",k:"",r:"",sp:"",full:false};
+function indexPage(){ SELF=""; const q=$("#q").value.trim(), ql=q.toLowerCase();
+  const groups=[...new Set(D.entries.filter(e=>!F.b||e.b===F.b).map(e=>e.g))].sort();
+  const ROLLS=["Attack Roll","Grapple Roll","Lewd Roll","Curse Roll","Violate Roll","Initiated By Grapple","Initiated By Violate","Initiated By Lewd"];
+  const sel=(k,opts,label)=>`<select data-f="${k}"><option value="">${label}</option>${opts.map(([v,t])=>`<option value="${esc(v)}" ${F[k]===v?"selected":""}>${esc(t)}</option>`).join("")}</select>`;
+  let L=D.entries.filter(e=>(!F.b||e.b===F.b)&&(!F.g||e.g===F.g)&&(!F.k||new RegExp("^"+F.k).test(e.meta))&&(!F.r||e.meta.includes(F.r))&&(!F.sp||(F.sp==="y")===/Spell/.test(e.meta)));
+  let snip=null; if(q){ const byName=L.filter(e=>e.n.toLowerCase().includes(ql)); if(F.full){ snip=new Map(); L=L.filter(e=>{ const t=(e.x+" "+e.row); const i=t.toLowerCase().indexOf(ql); if(i>=0||e.n.toLowerCase().includes(ql)){ if(i>=0) snip.set(e.id,t.slice(Math.max(0,i-60),i+q.length+80)); return true; } return false; }); } else L=byName; }
+  const hl=s=>esc(s).replace(new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),m=>"<mark>"+m+"</mark>");
+  const max=F.all?L.length:300;
+  app.innerHTML=`<div class="card"><h1>Index</h1><div class="filters">${sel("b",D.books,"All books")}${sel("g",groups.map(g=>[g,g]),"All sections")}${sel("k",[["Active","Active"],["Passive","Passive"]],"Active or passive")}${sel("r",ROLLS.map(r=>[r,r]),"Any roll")}${sel("sp",[["y","Spells"],["n","Not Spells"]],"Spells or not")}</div>
+    <div class="sub q">${L.length} entries${q?` matching “${esc(q)}”${F.full?" in names and rule text":" in names (press Enter to search rule text too)"}`:""}.</div>
+    <table class="ix">${L.slice(0,max).map(e=>`<tr><td><a href="#e/${e.id}">${q?hl(e.n):esc(e.n)}</a>${e.u?' <span class="q">(not in the sheet)</span>':""}${snip&&snip.get(e.id)?`<div class="snip">…${hl(snip.get(e.id))}…</div>`:""}</td><td class="m">${esc(BN[e.b])}<br>${esc(e.g)}${e.s&&e.s!==e.g?" · "+esc(e.s):""}</td><td class="m">${esc(e.meta.slice(0,90))}</td></tr>`).join("")}</table>
+    ${L.length>max?`<p><a href="#" id="all">Show all ${L.length}</a></p>`:""}</div>`;
+  document.querySelectorAll("[data-f]").forEach(s=>s.onchange=()=>{ F[s.dataset.f]=s.value; if(s.dataset.f==="b") F.g=""; indexPage(); });
+  const a=$("#all"); if(a) a.onclick=ev=>{ ev.preventDefault(); F.all=true; indexPage(); };
+  document.title="FH 4.5 Encyclopedia"; }
+function route(){ const h=decodeURIComponent(location.hash.slice(1)); window.scrollTo(0,0);
+  if(h.startsWith("e/")){ const e=EN.get(h.slice(2)); if(e) return entryPage(e); }
+  if(h.startsWith("t/")){ const [id,sub]=h.slice(2).split("/"); const t=TP.get(id); if(t){ topicPage(t); if(sub){ const el=document.getElementById("s-"+sub); if(el) el.scrollIntoView(); } return; } }
+  if(h==="topics") return topicsPage();
+  indexPage(); }
+$("#q").addEventListener("input",()=>{ F.full=false; F.all=false; if(location.hash&&location.hash!=="#/") location.hash="#/"; else indexPage(); });
+$("#q").addEventListener("keydown",ev=>{ if(ev.key==="Enter"){ F.full=true; if(location.hash&&location.hash!=="#/") location.hash="#/"; else indexPage(); } });
+const SN="fh-ency-sheetnotes"; try{ $("#sn").checked=localStorage.getItem(SN)==="1"; }catch(e){}
+const snApply=()=>document.body.classList.toggle("sn",$("#sn").checked); snApply();
+$("#sn").onchange=()=>{ snApply(); try{ localStorage.setItem(SN,$("#sn").checked?"1":"0"); }catch(e){} };
+window.addEventListener("hashchange",route); route();
+</script></body></html>

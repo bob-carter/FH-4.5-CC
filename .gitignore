@@ -5,3 +5,5 @@ Fallen Heroine 4.5 CC v0.3.2.html
 Fallen Heroine 4.5 CC v0.4.2.html
 # itch.io upload zip (rebuilt from the sheet)
 itch/
+# personal reference built by hand (node build/encyclopedia.js), not part of the releases
+Encyclopedia.html

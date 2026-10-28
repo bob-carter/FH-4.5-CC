@@ -1,6 +1,6 @@
 # Proposal: Encyclopedia.html
 
-*Draft, 2026-10-28. Nothing is built yet; the questions at the end decide the details.*
+*Built 2026-10-28 (see "As built" at the end). The text below is the original proposal.*
 
 ## What it is
 A second offline page, `Encyclopedia.html`, next to `Fallen Heroine 4.5 CC.html`. It has one page for every rulebook entry: what the entry does, which entries it works with, and how the sheet handles it. It is generated from the same data as the sheet on every build, so it never drifts from it.
@@ -79,3 +79,20 @@ There are three ways to fill the Summary line:
 2. **"How the sheet plays it":** show it to everyone, or put it behind a "Sheet notes" toggle so players see only the rules?
 3. **Base Mechanics:** include topic pages in phase 2, or keep the encyclopedia to entries, items and Status Effects?
 4. **Links from the sheet:** add the ⓘ buttons, and should the itch.io upload carry the encyclopedia as a second page?
+
+## Answers (user, 2026-10-28)
+1. **Summaries:** only A and C. Then, since every page shows the FULL rule text, A (the first paragraph) only repeated it and was dropped: pages have the generated facts (C) and the full text.
+2. **"How the sheet plays it":** behind a "Sheet notes" toggle.
+3. **Base Mechanics:** include topic pages.
+4. **Links from the sheet:** none. A personal reference only: not in the sheet, not in the itch.io upload, not in the release zips.
+- Not rebuilt with the sheet: only when the user asks.
+- Entries have the FULL rule text, so an entry and everything it relates to can be checked without opening the rulebook.
+
+## As built
+- `node build/encyclopedia.js` writes `Encyclopedia.html` (about 1.9 MB) from the built sheet's data, `build/raw/*.norm.txt`, `src/reg/*.js` and RULES-FOR-CLARIFICATION.md; the page is `build/encyclopedia-template.html`. `build.js` does not run it. `Encyclopedia.html` is in `.gitignore`, so the release zips leave it out.
+- **Entry pages:** meta line as chips (names linked), At a glance (modifiers, options, choices, counts from the data), the full rule text (tables, lists; entry names linked), the section text its section starts with ("Choose No More than One", a family's shared rule such as Cheer Gear), related entries (requires / required by, incompatible, mentions / mentioned by, boosted by / boosts with the boost text, same section), and Sheet notes behind the toggle (how the sheet handles it, its record, the entries its code names, rulings).
+- **Full text:** where the sheet's copy of an entry's text stops early (at a table or sub-heading), the rest is taken from the rulebook (Rapunzel, Malicious, Seals of Ars Goetia, R.O.C.K.E.T); Weapon User and Shield Bearer get their rulebook text; rulebook entries the sheet doesn't have get their own pages, marked "In the rulebook, not in the sheet" (The Look, Unnerving Stare).
+- **Topic pages:** 15 Base Mechanics chapters (headings chosen by hand: the doc's own contents list names chapters differently than its text), each book's introduction and section texts, clothing presets, item modifications, rulings.
+- **Index:** search names (Enter: rule text too, with snippets), filters for book, section, active / passive, roll, Spells.
+- **Checks printed by the generator:** entries without text, links that don't resolve, rulebook lines on no page (all 0 when built), plus notes: requires / incompatible names that aren't entries, text appended past the sheet's copy, rulebook-only entries.
+- Rule terms that are also entry names (Sensitivity, Determined, Special, Triggered, Task, Command, Full, the roll names …) aren't linked or counted as mentions (`SKIP`).
