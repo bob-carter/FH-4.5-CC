@@ -649,5 +649,225 @@
    "b": "Base",
    "q": "If Multiple Characters in a Group Change to the Same Position, each Character is given +2 Bonus Per Ally within their Group to be used on their Next Attack"
   }
+ ],
+ "item.pe.offer": [
+  {
+   "b": "Items",
+   "q": "Wearable Pacification Equipment that can be Initiated with a Grapple Roll can be Placed without needing the Opponent to have their Evasion Disabled. Once Placed, it cannot be Unequipped unless Destroyed or a Successful Escape Roll has been made. Making a Successful Escape Roll against the Roll Strength of The Equipment will Disable the Equipment and allow the Character to Unequip it. An Escape Roll can be made for Each Equipment Placed on them Once per Turn as long as the Character can reasonably make an attempt to Remove them."
+  }
+ ],
+ "item.ballGag": [
+  {
+   "b": "Items",
+   "q": "A classic. It's a solid silicone ball with straps to keep it in place and inside the Wearer's Mouth. Prevents Oral Penetration and using Consumables."
+  }
+ ],
+ "item.blindfold": [
+  {
+   "b": "Items",
+   "q": "A simple strip of cloth. Until the blindfold is removed, the Opponent will gain the following Penalties: … - All Attack and Evasion Rolls must be made with a 10 Sided Dice."
+  }
+ ],
+ "item.blindfold.immune": [
+  {
+   "b": "Items",
+   "q": "Because their Eyes are covered, they are Immune to the following: … - Dazzled"
+  }
+ ],
+ "item.sedativeOil": [
+  {
+   "b": "Items",
+   "q": "A flowery-smelling substance. -10 to Escape and Struggle Rolls. Can be stacked up to Three Times."
+  }
+ ],
+ "item.ringGag": [
+  {
+   "b": "Items",
+   "q": "A cruel device that prevents the Opponent from closing their Mouth. Disables Struggle Rolls until Oral Penetration Stage 3 (Nearly Choking) is reached."
+  }
+ ],
+ "item.tape": [
+  {
+   "b": "Items",
+   "q": "A flexible adhesive. Can be used to restrain Two Limbs at Once. Up to Four Applications of Tape can be used on a Single Body Part. Each Application will add +25 to the Roll Strength and +5 to the Total OD."
+  }
+ ],
+ "item.specialKey": [
+  {
+   "b": "Items",
+   "q": "A Special Key that is Paired with One Specific Pacification Equipment. Anything Paired with a Special Key will have its Roll Strength Doubled while Locked and can be easily Unequipped without the need to make an Escape Roll while Unlocked."
+  }
+ ],
+ "item.consumable": [
+  {
+   "b": "Items",
+   "q": "Lasts longer, but requires 2 AP to Eat or Feed a Character. … Single-Turn Effects HP, Mana, and PP Effects can be Stacked. HP Restore or Reduce (Rounded Down) 20% of Max Total HP of Character. Mana Restore or Reduce (Rounded Down) 20% of Max Total Mana of Character. PP Increase or Decrease by 50. Status Effect Removes or Inflicts 1 Specific Status Effect on Character. The behavior of some Status Effects do differ when inflicted due to being Consumed. Frigid Halve (Rounded Down) All Offensive Rolls. Brittle Will affect All Body Parts. Chilled Halve (Rounded Down) All Reactionary Rolls. Petrified Will affect All Body Parts except the Head. Bleed Will affect All Body Parts. Broken Will affect All Arms and Legs. Severed Will affect All Tentacles, Tails, and Tongues. Toxin Removes or Inflicts 1 Specific Toxin on Character. Toxicology is required to apply this Effect. Only Toxins possessed by the Character or their Allies can be used."
+  }
+ ],
+ "item.pills.overdose": [
+  {
+   "b": "Items",
+   "q": "Max Total HP ÷ 40 = Limit (Rounded Down)"
+  }
+ ],
+ "item.pills.caffeine": [
+  {
+   "b": "Items",
+   "q": "Caffeine | +50 Resistance & Struggle. | All Actions Cost an Extra +1 AP."
+  }
+ ],
+ "item.medicalWeight": [
+  {
+   "b": "Items",
+   "q": "Each Individual Medical Supply has a Feathery Weight. This Weight will increase depending on how many the Character has on their person at once. Every 10 Medical Supplies will Equal 1 Weight."
+  }
+ ],
+ "item.mask": [
+  {
+   "b": "Items",
+   "q": "Keeps their Mouth from being easily accessible. Oral will remain Covered regardless of their Clothing Durability. Only One Mask can be Equipped to the Head at one time."
+  }
+ ],
+ "item.scarf": [
+  {
+   "b": "Items",
+   "q": "So warm! Prevents Frigid and Chilled on Head."
+  }
+ ],
+ "item.fakeNails": [
+  {
+   "b": "Items",
+   "q": "A manicured look without the need to go to a nail salon. All Successful Lewd Rolls with their Hands will Add +5 to the Sensitivity Roll of their Opponent."
+  }
+ ],
+ "item.pasties": [
+  {
+   "b": "Items",
+   "q": "Extra protection for their most sensitive spots. The Character can choose to Cover their Nipples and Pussy / Clit, keeping them Covered regardless of their Clothing Durability. Wearing them will give -10 for both Nipple and Clit Sensitivity Rolls. Each one can be Destroyed or Removed with a Grapple Roll or voluntarily removed by the Character."
+  }
+ ],
+ "item.wristwatch": [
+  {
+   "b": "Items",
+   "q": "Tick. Tock. More of a fashion statement than a necessity in the age of Cellphones, it is a symbol for how time is always marching forward. Gives Immunity to Stop."
+  }
+ ],
+ "item.spiritStick": [
+  {
+   "b": "Items",
+   "q": "Keep the spirits of your Allies high! +20 Resistance for them and their Allies. Just be sure to never Drop it. If Dropped, it will make the spirits of the whole team drop with it, burdening them with -20 Resistance for 2 Turns. Does not Stack."
+  }
+ ],
+ "item.mirror": [
+  {
+   "b": "Items",
+   "q": "This tool for vanity has the curious property of Reflecting Spells. 1 AP can be Spent from either their Current Turn or Future Next Turn to both protect themselves from Almost Any Incoming Spell and send it right back at the Original Caster. This only protects the Character Equipped with the Mirror and does not work against Unseen Hand. Any AOE or Omni Spells will still affect the other Targets as normal. Likewise, Reflected AOE or Omni Spells will only Target the Original Caster."
+  }
+ ],
+ "item.spiritualObject": [
+  {
+   "b": "Items",
+   "q": "The magical significance of these Items allow even the most supernaturally inept to Cast Spells. Minor and Moderate Spells can be Cast for Zero Mana. Anything higher Tiered than Moderate cannot be Cast with a Spiritual Object."
+  }
+ ],
+ "item.seal.buer": [
+  {
+   "b": "Items",
+   "q": "All Resistance Rolls made by the Summoner will be done with a 200 Sided Dice and can exceed the 100 Roll Strength Limit."
+  }
+ ],
+ "item.seal.focalor": [
+  {
+   "b": "Items",
+   "q": "The surrounding air becomes thick and viscous, making it difficult to breathe and move for All Characters. The Dice Size for Offensive, Evasion, Escape, and Struggle are Reduced to a mere 10. Moving in general is an arduous task, Doubling the AP needed to Physically Change Positions."
+  }
+ ],
+ "item.seal.bael": [
+  {
+   "b": "Items",
+   "q": "Summoners cannot be Targeted by Any Actions. Opponents Targeted by Summoner will have their Evasion, Shield, and Barrier Rolls limited to a 10 Sided Dice."
+  }
+ ],
+ "item.seal.beleth": [
+  {
+   "b": "Items",
+   "q": "All Characters will be unable to use Any Offensive Roll except Lewd and Violate. Any Character who has an Orgasm (Any Roll 56 Or Higher) or Ejaculation will be Defeated."
+  }
+ ],
+ "item.seal.orobas": [
+  {
+   "b": "Items",
+   "q": "Orobas can remain Summoned for Double the Turn Limit."
+  }
+ ],
+ "item.footwear.block": [
+  {
+   "b": "Items",
+   "q": "Footwear cannot be Equipped if Character has Clawed Feet or Padded Paws. Having Roller Skates or Jet Boots will also prevent them from Equipping Footwear."
+  }
+ ],
+ "item.net": [
+  {
+   "b": "Items",
+   "q": "Built for extreme conditions and abuse. Can be used to restrain All Limbs at Once by Targeting the Main Body. This includes All Non-Human Body Parts. Requires Four Simultaneous Successful Escape Rolls within the Same Turn."
+  }
+ ],
+ "item.catONine": [
+  {
+   "b": "Items",
+   "q": "A Flogger characterized by its nine knotted strings. Only experts can properly wield this punishment tool. -50 Lewd when used, but if it connects, the Opponent will be forced to make Nine Sensitivity Rolls with a -10 Modifier and suffer a -30 Penalty to All Rolls for 1 Turn. Can be Stacked."
+  }
+ ],
+ "held.twoHanded": [
+  {
+   "b": "Items",
+   "q": "Must be Equipped to Two Arms. Characters with Multi-Armed cannot Equip Two-Handed Weapons. Only a Single Two-Handed Weapon can be Equipped at a time."
+  },
+  {
+   "r": "Multi-Armed characters can Equip one Two-Handed Weapon per pair of Arms (overrides the Items book's \"cannot\").",
+   "d": "2026-10-27"
+  }
+ ],
+ "shield.limb": [
+  {
+   "b": "Items",
+   "q": "The Limb the Shield is Equipped to will receive a Quarter (Rounded Down) of the Damage that had been inflicted on the Shield. For Arms, If they have Any Lower Arm Armor Pieces Equipped, the Damage will be absorbed by them. This Damage will not force the Character to Drop their Shield. They will only Drop their Shield if the HP of their Limb is Reduced to Zero."
+  }
+ ],
+ "armor.die": [
+  {
+   "b": "Items",
+   "q": "Armor Pieces can Negate Damage. The Amount Negated is Determined by a Dice and its Size depends on the Max Total Amount of Armor CD Equipped. This is the formula: … Max Total Armor CD ÷ 4 = Damage Negation Dice Size (Rounded Down)"
+  }
+ ],
+ "armor.covered": [
+  {
+   "b": "Items",
+   "q": "Against Attacks, Body Parts protected by Armor Pieces will receive only a Quarter (Rounded Down) of the Damage that had been inflicted on their Armor. This Damage will not force the Character to Drop Held Items. They will only Drop an Item if the HP of their Limb is Reduced to Zero."
+  }
+ ],
+ "armor.exposed": [
+  {
+   "b": "Items",
+   "q": "Armor Pieces can Negate Damage. The Amount Negated is Determined by a Dice and its Size depends on the Max Total Amount of Armor CD Equipped. This is the formula:"
+  }
+ ],
+ "armor.spells": [
+  {
+   "b": "Items",
+   "q": "Against Attacks, Body Parts protected by Armor Pieces will receive only a Quarter (Rounded Down) of the Damage that had been inflicted on their Armor. This Damage will not force the Character to Drop Held Items. They will only Drop an Item if the HP of their Limb is Reduced to Zero."
+  }
+ ],
+ "armor.paths": [
+  {
+   "b": "Items",
+   "q": "Both Upper and Lower Limbs (Arms / Legs) must be Covered to prevent the Limb they are Equipped to from taking Damage. Likewise, both the Chest and Stomach must be Covered to protect their Main Body."
+  }
+ ],
+ "item.explosive": [
+  {
+   "b": "Items",
+   "q": "Kaboom! Be cautious when handling Explosives. They are powerful, but can bring about your own downfall. Using an Explosive requires an Attack Roll and the Default Range is Near. Be wary while carrying them. Any Damage inflicted on them will set them off and trigger a premature Explosion, Damaging the Character carrying it and Anyone around them depending on its Blast Radius. The Attack Roll Strength of a prematurely detonated Explosive is 50. … Medium | 20"
+  }
  ]
 }

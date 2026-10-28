@@ -8,6 +8,7 @@
 //   flavour  not a rule (setting, examples of play, art credits …)
 //   skip     out of scope (contents lists, change log, the manual sheet template, outdated guides)
 //   gap      not in the sheet (why)
+// review: "entry" marks a status set for a whole entry (its record or report status), not yet read claim by claim
 // A claim key is "<book>|<section>|<its first 100 characters>" (#2, #3 … for repeats in the same section).
 // build.js calls check(): it stops when claims with no status, or "built" claims with no check, rise above the baseline (claims-baseline.json),
 // on a written status for a claim no longer in the rulebook (its text changed: re-read it), and on "checked" written by hand.
@@ -18,9 +19,9 @@
 const fs=require("fs"), path=require("path");
 const RS=require("./rule-sources.js");
 const T=__dirname, RAW=path.join(T,"..","raw"), LEDGER=path.join(T,"claims.json"), BASE=path.join(T,"claims-baseline.json");
-const BOOKS_IN=["Base"];   // the books the ledger covers so far (the pilot: Base Mechanics)
+const BOOKS_IN=["Base","Items"];   // the books the ledger covers so far
 // each book's chapter headings (the books don't mark them the same way)
-const CHAPTERS={Base:["Table of Contents","Change Log (10/13/2026)","Game Premise","Fundamental Mechanics","Sensitivity, Pleasure, & Mana Drain","Bound Limbs","Status Effects","Relative Character Position","Terrain","Dice Size Percentage Chance","General Character Sheet (Manual Version)","Enemy Build Guide (Very Outdated)"]};
+const CHAPTERS={Items:["Item Rules & Weight Capacity (WC)","General Item Mechanics","Warfare","Expendable","Apparel","Accessories","Utility","Supernatural","The 72 Ars Goetia Demons","High Tech","Pacification Equipment","Narrative","Modification"],Base:["Table of Contents","Change Log (10/13/2026)","Game Premise","Fundamental Mechanics","Sensitivity, Pleasure, & Mana Drain","Bound Limbs","Status Effects","Relative Character Position","Terrain","Dice Size Percentage Chance","General Character Sheet (Manual Version)","Enemy Build Guide (Very Outdated)"]};
 const STATUS=new Set(["built","text","ruling","flavour","skip","gap"]);
 // a heading: a short line, no sentence end, not a bullet or table row; a chapter heading is followed by "- Back To Table Of Contents"
 const isHead=s=>s.length<45&&!/[.:|]$/.test(s)&&!/^- /.test(s)&&!s.includes("|")&&s!=="~~~~"&&!/^=+$/.test(s);
@@ -50,7 +51,8 @@ function check(){ const D=load(); D.areas=D.areas||{}; D.claims=D.claims||{}; co
   let B={}; try{ B=JSON.parse(fs.readFileSync(BASE,"utf8")); }catch(e){} const built=count.built||0, base=B.open??null, bbase=B.built??null;
   const rose=base!=null&&open.length>base, builtRose=bbase!=null&&built>bbase;
   if(base==null||bbase==null||open.length<base||built<bbase) fs.writeFileSync(BASE,JSON.stringify({open:Math.min(open.length,base??Infinity),built:Math.min(built,bbase??Infinity),updated:new Date().toISOString().slice(0,10)},null,1)+"\n");
-  return {all,count,open,bad,base:base??open.length,rose,built,builtBase:bbase??built,builtRose}; }
+  const entryReviewed=all.filter(c=>c.st&&c.st.review==="entry"&&c.s!=="checked").length;   // statuses set by entry (review: "entry"), not read one by one yet
+  return {all,count,open,bad,base:base??open.length,rose,built,builtBase:bbase??built,builtRose,books:BOOKS_IN,entryReviewed}; }
 module.exports={check,extract};
 if(require.main===module){ const r=check(), a=process.argv.slice(2);
   if(a[0]==="--todo"){ r.open.slice(0,+(a[1]||40)).forEach(c=>console.log(c.line+"\t"+c.key)); console.log(r.open.length+" with no status"); }
