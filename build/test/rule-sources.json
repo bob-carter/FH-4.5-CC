@@ -264,7 +264,12 @@
    "q": "MR is Doubled while Equipped."
   },
   {
-   "a": "Immunities of covered body parts apply to the whole character while the piece still has CD (the sheet tracks most Status Effects per character, not per body part)."
+   "b": "Items",
+   "q": "Prevents All Lewd and Violate Actions against Oral and gives Immunity to the following:"
+  },
+  {
+   "r": "Clothing immunities apply only to the body parts the piece covers.",
+   "d": "2026-10-28"
   }
  ],
  "cloth.skirt": [

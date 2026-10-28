@@ -133,7 +133,7 @@ function elemStatus(p){ const sx=["LEW","VIO"].includes(p.type), head=sx?p.zone=
   // top 20% of the roll, or guaranteed: at Strength 50 (str50: Quick Strike, Lock On), or with no Resistance (elemSure: Extreme Stretchiness)
   (p.imbue||[]).forEach(n=>{ const s=IMBUE[n]&&IMBUE[n].status; if(!s||ST.status.some(x=>x.name===s.n)) return; const sure=!!p.statusSure||REG_N&&!!regFirst("elemSure",ST,n.split(":")[0].trim()); if(!p.top&&!p.str50&&!sure) return; const str=p.str50?50:p.total|0;
     if(!(s.at==="any"||s.at==="Head"&&(head||s.wet&&wet&&body)||s.at==="Main Body"&&body||s.at==="Mouth"&&(sx?p.zone==="O":p.part==="Head"))) return;
-    const im=immuneTo(ST,s.n); if(im){ out+=" · "+s.n+": immune ("+im+")"; return; }
+    const im=immuneAt(ST,s.n,sx?ZONE_PART[p.zone]:p.part); if(im){ out+=" · "+s.n+": immune ("+im+")"; return; }
     const r=!sure&&!computeFor(ST).dice.disabled.has("RES")&&computeFor(ST).dice.RES?rollTotal(ST,"RES"):null; if(r&&(ST.id.type==="Enemy"?r.total>str:r.total>=str)){ out+=" · "+s.n+" resisted (Resistance "+r.total+" vs "+str+")"; return; }
     addStatus(s.n); { const st1=ST.status.find(x=>x.name===s.n); if(st1) st1.str=str; } out+=" · "+s.n+" inflicted ("+(sure?"guaranteed":p.str50?"guaranteed, Strength 50":"top 20%")+(r?"; Resistance "+r.total+" < "+str:"")+")"; }); return out; }
 // the clothing part an Armor Piercing Blow hits with a body part (Main Body: Chest / Stomach; a limb: Upper / Lower)

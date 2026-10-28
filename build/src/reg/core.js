@@ -313,6 +313,10 @@ function immuneTo(st,n){ if(!st||!n||!REG_N) return ""; const b=String(n).replac
   for(const e of fxList(st)) if(Array.isArray(e.immune)&&(e.immune.includes(n)||e.immune.includes(b))) return e.name;
   const e=E.find(x=>x.n===b&&x.b!=="Item"); for(const [o,,R] of regOwned(st)) if(typeof R.immuneTest==="function"&&regSafe(R,"immuneTest",()=>R.immuneTest(st,o,n,b,e))) return R.name;
   return ""; }
+// immuneAt: the same, for a Status Effect landing on one body part (a hit there): clothing that protects only the parts it
+// covers (imCov) reads STATUS_AT; with no part known, only a piece covering every body part protects
+let STATUS_AT=null;
+function immuneAt(st,n,part){ STATUS_AT=part||null; try{ return immuneTo(st,n); } finally{ STATUS_AT=null; } }
 const immuneTxt=(st,n,src)=>tabName(st)+" is immune to "+n+" ("+src+")";
 function peBlock(e){ const src=immuneTo(ST,e.n); if(src){ log("Immune",immuneTxt(ST,e.n,src)); return true; } return false; }
 // effects other characters put on them (their own Stealth / Invisibility etc. are never blocked)

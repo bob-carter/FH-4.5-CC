@@ -162,7 +162,7 @@ function physStatusUI(k){ const L=physOptions(ROLLS.includes(k)?k:"ATT"); if(!L.
 // str50: guaranteed at Strength 50 (Quick Strike)
 function physStatusLand(p){ const n=p.pstat; if(!n||(!p.pstatG&&!p.top&&!p.str50&&!p.statusSure)) return ""; const str=p.str50?50:p.total|0; const part=p.part||"Main Body", tC=computeFor(ST);
   if(!physPartOk(n,part)) return " · "+n+": needs "+PHYS_PART_TXT[n]+" as the target";
-  const im=immuneTo(ST,n)||(tC.cyber&&tC.cyber.parts.has(part)?"cybernetic part":"")||(fxFlag(ST,"noPhysStatus")?fxFlag(ST,"noPhysStatus").name:""); if(im) return " · "+n+": immune ("+im+")";
+  const im=immuneAt(ST,n,part)||(tC.cyber&&tC.cyber.parts.has(part)?"cybernetic part":"")||(fxFlag(ST,"noPhysStatus")?fxFlag(ST,"noPhysStatus").name:""); if(im) return " · "+n+": immune ("+im+")";
   if(!p.statusSure&&!tC.dice.disabled.has("STR")&&tC.dice.STR){ const r=rollTotal(ST,"STR"), won=ST.id.type==="Enemy"?r.total>str:r.total>=str; if(won) return " · "+n+" prevented (Struggle "+r.total+" vs "+str+")"; }
   if(n==="Bleed"){ const b=ST.status.find(x=>x.name==="Bleed"&&x.part===part); if(b){ b.dmg=(b.dmg|0)+2; return " · Bleed on "+part+" worsens (+2: "+b.dmg+" next)"; } ST.status.push({name:"Bleed",turns:null,part,dmg:2}); statusHook(ST,"Bleed"); return " · Bleed on "+part+" (−2 HP at the end of their turn, doubling)"; }
   if(n==="Severed"){ ST.hp[part]=0; if(!ST.status.some(x=>x.name==="Severed"&&x.part===part)){ ST.status.push({name:"Severed",turns:null,part}); statusHook(ST,"Severed"); } return " · "+part+" Severed (0 HP)"; }

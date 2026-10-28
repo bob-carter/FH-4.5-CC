@@ -477,7 +477,10 @@ const CLOTH_R=new Map((typeof CLOTHES!=="undefined"?CLOTHES:[]).filter(c=>c.r).m
 const clothHolds=(c,parts)=>(parts||Object.keys(c.parts||{})).some(p=>c.parts&&c.parts[p]&&effCd(c,p)>0);
 const clothCovers=(c,part)=>clothHolds(c,ARMOR_COVER[part]||[part]);
 const CLOTH_BASE={order:30,orders:{targeted:15},
-  immuneTest(st,c,n,b){ const r=clothR(c), lc=x=>String(x).toLowerCase(); return !!(r.im&&clothHolds(c)&&r.im.some(x=>lc(x)===lc(n)||lc(x)===lc(b))); },
+  // im: the wearer is immune (Gas Mask); imCov: only the covered body parts are (user, 2026-10-28): a Status Effect from a hit on a
+  // part it covers, or any, when it covers every body part they have
+  immuneTest(st,c,n,b){ const r=clothR(c), lc=x=>String(x).toLowerCase(), has=L=>!!L&&L.some(x=>lc(x)===lc(n)||lc(x)===lc(b)); if(!clothHolds(c)) return false; if(has(r.im)) return true;
+    return has(r.imCov)&&(STATUS_AT?clothCovers(c,STATUS_AT):computeFor(st).parts.every(p=>clothCovers(c,p.n))); },
   // Pure Damage and Corrupted Effects of an imbued Elemental: ignored (Fire Proximity, Hazmat, Atmospheric Diver) or halved (Apron, Pinafore)
   elemTaken(st,c,el){ const r=clothR(c); if(!clothHolds(c)) return; if((r.elImm||[]).includes(el)) return {x:0,txt:c.name+": immune to "+el}; if((r.elHalf||[]).includes(el)) return {x:.5,txt:c.name+": "+el+" halved"}; },
   // Robe: MR doubled while worn (one Robe counts)

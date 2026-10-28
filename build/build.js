@@ -139,13 +139,14 @@ for(const e of entries){
 // ---------- Clothing presets ----------
 const clothing=[], customCloth=[], seenAt=new Set();
 // rules a clothing piece's text states (its own description and its group's rule text) → r:
-// im: immune to (covered parts) · elHalf / elImm: Pure Damage and Corrupted Effects of these Elementals halved / ignored ·
+// im: the wearer is immune to · imCov: the covered body parts are immune to · elHalf / elImm: Pure Damage and Corrupted Effects of these Elementals halved / ignored ·
 // mrX: MR multiplied while worn · noOral: no Lewd or Violate against Oral · noAim: covered parts can't be targeted with Offensive Rolls · genPen: Lewd / Violate
 // at the Genitalia under it · noTake: when it can't be Taken in battle
 function clothRules(t){ const r={}, one=t.replace(/\n(?!- )/g," ");
-  const im=[]; for(const m of t.matchAll(/Immun\w* (?:to|for) the following:?((?:\n- .+)+)/g)) m[1].split("\n").filter(Boolean).forEach(x=>im.push(x.replace(/^- /,"").trim()));
-  for(const m of one.matchAll(/Immune to (?!Any |the following)([A-Z][\w ]*?(?:(?:, | and )[A-Z][\w ]*?)*)\./g)) m[1].split(/, | and /).forEach(x=>im.push(x.trim()));
-  if(im.length) r.im=[...new Set(im)];
+  const im=[], cov=[], cv=(src,m)=>/Covered Body Parts/.test(src.slice(Math.max(0,m.index-60),m.index+m[0].length))?cov:im;   // "All Covered Body Parts are Immune …"
+  for(const m of t.matchAll(/Immun\w* (?:to|for) the following:?((?:\n- .+)+)/g)){ const L=cv(t,m); m[1].split("\n").filter(Boolean).forEach(x=>L.push(x.replace(/^- /,"").trim())); }
+  for(const m of one.matchAll(/Immune to (?!Any |the following)([A-Z][\w ]*?(?:(?:, | and )[A-Z][\w ]*?)*)\./g)){ const L=cv(one,m); m[1].split(/, | and /).forEach(x=>L.push(x.trim())); }
+  if(im.length) r.im=[...new Set(im)]; if(cov.length) r.imCov=[...new Set(cov)];
   const h=one.match(/Half \(Rounded Down\) ?Any Pure Damage and Corrupted Effects from Actions Imbued with ([\w ,]+?)\./); if(h) r.elHalf=h[1].split(/, | and /);
   const z=one.match(/Immune to Any Pure Damage and Corrupted Effects from Actions Imbued with ([\w ,]+?)\./); if(z) r.elImm=z[1].split(/, | and /);
   if(/Lewd and Violate Actions against Oral/.test(one)) r.noOral=1;
