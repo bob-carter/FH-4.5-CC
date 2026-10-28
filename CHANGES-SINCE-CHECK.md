@@ -33,8 +33,8 @@ Small changes and bugfixes made without a full check (goldens, interaction scrip
   - *Corruption* held between −200 and 200; gains in play stop at the limit (`corrGain`) (base.corrLimits).
   - *Infinite Mana* (Enemy checkbox) works: no Mana spent, and Spells are capped at the Category's Tier (Lowly Minor … Lord Magnificent) (`more.js infMana / infTierOver`) (base.infMana).
   - *Pleasure −10 per Post outside battle* at End Turn (Automation: Other counters) (base.ppDecay).
-  - *SP regained* +2 for dealing damage, dodging, or a successful top-20 % Offensive or Resistance Roll, once a roll (Automation: SP regained; `spRegain`) (base.spRegain; assumption: once per roll).
-  - *Occupied hole:* a Violate Roll at a hole another character occupies is −40 (two × 20; one occupant is tracked per hole) (`occupiedPen`) (base.occupied; assumption).
+  - *SP regained* +2 for dealing damage, dodging, or a successful top-20 % Offensive or Resistance Roll, once a roll (Automation: SP regained; `spRegain`) (base.spRegain; once per roll: user ruling 2026-10-28).
+  - *Occupied hole:* a Violate Roll at a hole another character occupies is −40 (two × 20; one occupant is tracked per hole) (`occupiedPen`) (base.occupied; user ruling 2026-10-28).
   - *Grapple limit:* Grapple Rolls a turn ≤ free Arms, Legs, Tentacles, Tails and Tongue (`graSlots`, `cur.graN`) (base.grappleLimit; Legs: user ruling 2026-10-28).
   - *Moving together:* allies of one group who make the same move in a turn each get +2 per ally on their next Attack (effect "Moved together", flag `nextAttack`, used up by the next Attack) (`positions.js movedTogether`) (base.moveTogether).
   - Rules 174 / 174 (8 new). Goldens not run: SP values (regain), Covered Curse / Violate, Corruption above 200 and Grapple counts will differ.

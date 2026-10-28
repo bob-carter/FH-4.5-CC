@@ -620,7 +620,8 @@
    "q": "SP can be Recovered by Successfully during the following below. Each Action will Recover +2 SP. … - Inflicting Damage on a Character. … - Dodging. … - Making a Successful Offensive or Resistance Roll. Dice Roll must be within the Top Twenty Percent."
   },
   {
-   "a": "Each roll regains +2 SP once, even when it qualifies twice (a top-20 % Attack that deals damage)."
+   "r": "SP regain is +2 once per roll, even when a roll qualifies twice (a top-20 % Attack that deals damage).",
+   "d": "2026-10-28"
   }
  ],
  "base.occupied": [
@@ -629,7 +630,8 @@
    "q": "Making a Violate Roll for a Hole that is already Occupied is possible. Each Cock or Tentacle after the first will cause All Cocks / Tentacles to suffer a Violate Roll Penalty. This is the Formula: … Number of Cocks / Tentacles x 20 = Violate Roll Penalty"
   },
   {
-   "a": "Only one occupant per hole is tracked, so the penalty is −40 (two Cocks / Tentacles) for a Violate Roll at a hole someone else occupies; the occupant's own rolls and a third occupant aren't counted."
+   "r": "A Violate Roll at a hole someone else occupies is −40, with one occupant tracked per hole.",
+   "d": "2026-10-28"
   }
  ],
  "base.grappleLimit": [
