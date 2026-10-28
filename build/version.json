@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.5.5.3",
+  "version": "0.5.6.0",
   "changelog": [
+    {
+      "v": "0.5.6.0",
+      "date": "2026-10-28",
+      "notes": [
+        "Damage Negation by choice: an incoming hit with Damage Negation dice (armor, Natural Armor, Shield, Indomitable's Resistance roll) shows a Damage Negation button that rolls them once; Accept without it applies none; the Automation setting applies them on Accept instead",
+        "Indomitable and the Shield Roll work once per attack; Indomitable's damage negation is rolled with the other Damage Negation dice",
+        "Pacification Equipment is held by its owner and applied with a roll: the roll panel's Use picks a piece for a Grapple (placed; a Restraint binds the limb), Violate (left inside at the stage reached) or Lewd Roll (only used), and Tape sticks a piece on; the old placement prompt is an Automation setting",
+        "Another character's Violate can push an inserted piece deeper: its stage goes up and the target makes a Sensitivity Roll",
+        "Dropped items lie at their Position: group cards show what is on the ground with Pick up / Take (1 AP in battle), a Position everyone left keeps its items (Near, Regroup), Pacification Equipment that comes off lands there too, and everything goes back to its owner when the battle ends"
+      ]
+    },
     {
       "v": "0.5.5.3",
       "date": "2026-10-28",
