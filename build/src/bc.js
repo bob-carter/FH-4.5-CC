@@ -140,9 +140,10 @@ function bcRowHTML(i,o,e){ const S=o.s||{}; const n=e.n; let h=""; const M=BC_MA
   const st=[]; { const x=own("rowStatus"); if(x) st.push(x); } if(S.on) st.push("active");
   if(o.radiance) st.push("from Radiance ("+tabName(tabOf(o.radiance)||{id:{name:"?"}})+")"); if(o.by&&tabOf(o.by)) st.push("placed by "+tabName(tabOf(o.by)));
   if(st.length) h+=`<div class="tiny muted" style="margin-top:3px">${esc(st.join(" · "))}</div>`;
-  if(e.b==="Blessing") h+=`<div class="tiny" style="margin-top:3px">Given by ${sel(`bc.${i}.by`,[["","another character"],["self","themselves (adds its Strength to the EP needed)"]],o.by||"")}${(o.epX|0)>1?` <span class="chip">EP ×${o.epX}: given by its Blessing Trait</span>`:""}</div>`;
+  if(e.b==="Blessing") h+=`<div class="tiny" style="margin-top:3px">Given by ${sel(`bc.${i}.by`,[["","another character (no EP for them)"],["self","themselves (adds its Strength to the EP needed)"]],o.by||"")}${(o.epX|0)>1?` <span class="chip">EP ×${o.epX}: given by its Blessing Trait</span>`:""}</div>`;
   return h+regFire("bcRowUI",ST,i,o,e).filter(v=>typeof v==="string").join(""); }
-// the EP a Blessing given to oneself adds to every future level: its Strength (halved with rule blessEPHalf; o.epX 2 when a Blessing
+// the EP a Blessing given to oneself adds to every future level (one received from another character adds none: that character pays;
+// EP spent blessing others is tallied by hand in section 1, lvl.surcharge): its Strength (halved with rule blessEPHalf; o.epX 2 when a Blessing
 // Trait gave it to a character without it: "Double the Increased EP Level Up Cost")
 function blessEP(st){ return (st.bc||[]).filter(o=>o.by==="self"&&BYKEY[o.key]&&BYKEY[o.key].b==="Blessing").reduce((a,o)=>a+fl((o.str|0)*(regRule(st,"blessEPHalf")?0.5:1))*(o.epX||1),0); }
 // a Blessing Trait taken (or worn: Sanctified Article) without its Blessing gives that Blessing, self-given, its EP increase doubled
