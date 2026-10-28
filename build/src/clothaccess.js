@@ -70,7 +70,7 @@ const ITEM_AIM_PEN=-20;
 const itemNoAim=(st,o)=>{ const n=itemRec(BYKEY[o.key]).noAim; return typeof n==="function"?!!n(st,o):!!n; };
 // an equipped Unique Item (given by an entry; the Gemstone): Item Proficiency moves the penalty by half Max SP (the holder's when
 // proficient, the attacker's on a skill issue)
-function itemAimList(t){ const L=(t.items||[]).filter(o=>BYKEY[o.key]&&!o.hidden&&!o.stored&&!itemNoAim(t,o)).map(o=>{ const ip=itemProps(BYKEY[o.key],o), od=o.od??ip.od; return {id:o.id,label:itemName(o)+(od!=null?" ("+od+"/"+ip.od+" OD)":"")+(o.dropped?" · dropped":"")+(o.broken?" · destroyed":""),pen:o.dropped?0:ITEM_AIM_PEN,dropped:!!o.dropped,unique:!!o.unique&&!!o.eq}; });
+function itemAimList(t){ const G=pileOwn(t); const L=(t.items||[]).concat(G).filter(o=>BYKEY[o.key]&&!o.hidden&&!o.stored&&!itemNoAim(t,o)).map(o=>{ const ip=itemProps(BYKEY[o.key],o), od=o.od??ip.od, dr=!!o.dropped||G.includes(o); return {id:o.id,label:itemName(o)+(od!=null?" ("+od+"/"+ip.od+" OD)":"")+(dr?" · dropped":"")+(o.broken?" · destroyed":""),pen:dr?0:ITEM_AIM_PEN,dropped:dr,unique:!!o.unique&&!!o.eq}; });
   const all=REG_N?L.concat(...regFire("itemTargets",t).filter(Array.isArray)):L, s=ipState(t);
   if(s.pro.has("Unique")||s.bad.has("Unique")) all.forEach(x=>{ if(!x.unique||x.dropped) return; if(s.pro.has("Unique")) x.pen-=fl((computeFor(t).stats.SP|0)/2); if(s.bad.has("Unique")) x.pen+=fl((computeFor(ST).stats.SP|0)/2); });
   return all; }
@@ -84,7 +84,7 @@ const itemAimDef=P=>{ if(P.item&&P.item.dropped){ P.def=[]; P.label+=" (Dropped 
 // the defender accepts a roll aimed at one of their items
 function itemAccept(p){ const k=p.item, A=tabOf(p.fromId);
   { const t=REG_N&&regFirst("itemTargetHit",ST,p,A); if(t) return t; }
-  const o=ST.items.find(x=>x.id===k.id); if(!o) return k.name+" is no longer there"; const e=BYKEY[o.key], R=REGS[e.n], ip=itemProps(e,o);
+  const o=ST.items.find(x=>x.id===k.id)||pileFind(ST,k.id); if(!o) return k.name+" is no longer there"; const e=BYKEY[o.key], R=REGS[e.n], ip=itemProps(e,o);
   const own=R&&typeof R.itemHit==="function"?regSafe(R,"itemHit",()=>R.itemHit(ST,o,A,p)):""; if(own&&own.done) return own.txt;
   if(p.type==="GRA") return (own&&own.txt)||"Grapple on "+itemName(o)+": no effect";
   const x=(p.imbue||[]).reduce((m,n)=>m*((IMBUE[n]&&IMBUE[n].itemX)||1),1), d=fl((p.dmg|0)*x); if(ip.od==null) return itemName(o)+" has no OD"+(own&&own.txt?" · "+own.txt:"");

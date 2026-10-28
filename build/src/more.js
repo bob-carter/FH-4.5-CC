@@ -38,7 +38,7 @@ function devour(p,kind){ const n="Devoured ("+kind+")"; const o=fxNamed(ST,n); c
 function sizeShift(t,tier,dir){ const i=tierN(tier), x=dir>0?[2,3,4,5,5][i]:[2,3,4,5,6][i]; const opp=dir>0?"Miniaturize":"Embiggen"; const o=fxNamed(t,opp); if(o&&tierN(o.tier)<=i){ removeEffect(t,o.id); return opp+" neutralised"; }
   t.temps=t.temps.filter(e=>e.name!==(dir>0?"Embiggen":"Miniaturize")); const mods=dir>0?{"HP*":x,"MM*":x,"MR/":x}:{"HP/":x,"MM/":x,"MR*":x}; let extra="";
   addEffect(t,{name:dir>0?"Embiggen":"Miniaturize",src:tabName(ST),tier,mods,flags:Object.assign({heightShift:dir*(i+1)},i===4?(dir>0?{bigMax:1}:{miniMax:1}):{}),note:(dir>0?"Bigger":"Smaller")+" ("+tier+"): Height Characteristic bonuses ×"+x+"; listed Heights disabled"+(i===4?(dir>0?"; Super Giant":"; Super Mini"):"")});
-  if(!regFirst("resizeKeep",t,"all")){ if(i>=2){ if(dir>0){ t.clothes.forEach(c=>{ for(const p in c.parts) c.parts[p].cd=0; }); extra=" · clothing torn apart"; } else { t.items.forEach(o=>{ if(!/Enchanted/.test(BYKEY[o.key]&&BYKEY[o.key].n||"")) { o.eq=false; o.dropped=true; } }); extra=" · items dropped"; } }
+  if(!regFirst("resizeKeep",t,"all")){ if(i>=2){ if(dir>0){ t.clothes.forEach(c=>{ for(const p in c.parts) c.parts[p].cd=0; }); extra=" · clothing torn apart"; } else { t.items.slice().forEach(o=>{ if(!/Enchanted/.test(BYKEY[o.key]&&BYKEY[o.key].n||"")) itemDrop(t,o,"shrank"); }); extra=" · items dropped"; } }
     else if(i===1){ t.clothes.forEach(c=>{ if(c.layer==="Armor"&&!regFirst("resizeKeep",t,"armor")){ if(dir>0) for(const p in c.parts) c.parts[p].cd=0; else c.eq=false; } }); extra=" · Armor "+(dir>0?"broken":"dropped"); } }
   return tabName(t)+(dir>0?" grows":" shrinks")+" ("+tier+")"+extra; }
 
@@ -115,7 +115,9 @@ function heldPicker(st,o,c){ c=c||computeFor(st); const L=heldChoices(st,o,c).ma
   return L; }
 // o was moved onto a limb another item holds: that item takes the limb o left
 function heldSwap(st,o){ if(extraOf(st,o.slot)) return; const x=heldNow(st).find(y=>y!==o&&y.slot===o.slot); if(x){ delete x.slot; heldAssign(st,x); } }
-function heldDropOne(st,o,why){ o.eq=false; o.dropped=true; itemEvent(st,o,"dropped"); return itemName(o)+" dropped ("+why+")"; }
+// a dropped item lies on the ground at its holder's Position (pileDrop; a materialized one vanishes instead)
+function itemDrop(st,o,why){ o.eq=false; o.dropped=true; itemEvent(st,o,"dropped"); const g=st.items.includes(o)&&pileDrop(st,o,why); return g?" in "+groupLabel(g):""; }
+function heldDropOne(st,o,why){ return itemName(o)+" dropped ("+why+")"+itemDrop(st,o,why); }
 // the limb took damage: what it holds is dropped (a Shield, or any item when the hit came through armor, only at 0 HP; Block keeps its item)
 function heldHitDrop(st,part,keep,zeroOnly){ const c=computeFor(st); return heldOn(st,part).filter(o=>o.id!==keep&&(!itemIs(o,"shield")&&!zeroOnly||c.hpOf(part)<=0)).map(o=>" · "+heldDropOne(st,o,part+" hit")).join(""); }
 function heldBoundDrop(st,part){ return heldOn(st,part).map(o=>" · "+heldDropOne(st,o,part+" bound")).join(""); }
@@ -218,7 +220,7 @@ function heldByOpp(t){ return Object.entries(t.boundBy||{}).some(([l,b])=>b&&t.b
 function hiddenFromAction(){ const ts=curTraitSpell(), sr=curSR(); const n=ts?ts.name:sr?sr.name:""; const e=n&&E.find(x=>x.n===n&&x.b!=="Item"); return !!e&&(ts&&/Neutral Action/.test(e.meta||"")||!!sr&&e.b==="Physical"); }
 { const rt=rollTargets; rollTargets=function(){ let L=rt(); if(L.length&&hiddenFromAction()) L=L.filter(t=>t===ST||isAlly(t,ST)||!(fxFlag(t,"stealth")||fxFlag(t,"invisible"))); return REG_N?regReduce("targets",ST,L):L; }; }
 
-function moreBattleEnd(st){ st.temps=st.temps.filter(e=>!["Anima cost","Divided","Fetish Fuel","Gravity Shift: Lead","Gravity Shift: Feather","Shadowless"].includes(e.name)); if(st.cur.animaLoss){ for(const p in st.cur.animaLoss){ if(st.hpMax&&st.hpMax[p]!=null) st.hpMax[p]+=st.cur.animaLoss[p]; } delete st.cur.animaLoss; }
+function moreBattleEnd(st){ pileBattleEnd(st); st.temps=st.temps.filter(e=>!["Anima cost","Divided","Fetish Fuel","Gravity Shift: Lead","Gravity Shift: Feather","Shadowless"].includes(e.name)); if(st.cur.animaLoss){ for(const p in st.cur.animaLoss){ if(st.hpMax&&st.hpMax[p]!=null) st.hpMax[p]+=st.cur.animaLoss[p]; } delete st.cur.animaLoss; }
   st.items.forEach(o=>{ o.mods=(o.mods||[]).filter(m=>!(m&&m.spell)); (o.mods||[]).forEach(m=>{ if(m) delete m.disabled; }); delete o.shift; delete o.csUsed; }); st.clothes.forEach(c=>{ if(c.styleWas!=null){ c.style=c.styleWas; delete c.styleWas; } });
   st.chars=st.chars.filter(o=>!o.shaped); delete st.cur.fsLeft; delete st.cur.rewound; delete st.cur.phaseInv; delete st.cur.teats; delete st.cur.anima; ENC.bonds=(ENC.bonds||[]).filter(b=>!b.members.includes(TAB_ID(st)));
   // effects flagged battleOnly end for everyone, then the records' battleEnd (the Blessing & Curse band ran in bcBattleEnd)

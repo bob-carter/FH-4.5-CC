@@ -198,6 +198,10 @@ label.boost b{color:var(--accent)}
 .card.formbar{border-color:var(--accent);margin-bottom:12px}
 .card.formbar .flex>button{min-width:110px}
 .pgroup.mine{border-color:var(--accent)}
+.ppile{margin-top:6px;padding-top:4px;border-top:1px dashed var(--line)}
+.pspot{padding:4px 0;border-top:1px solid var(--line)}
+.pspot:first-of-type{border-top:none}
+.psub{margin:2px 0 4px 18px;padding-left:10px;border-left:1px solid var(--line)}
 .prow{padding:4px 0;border-bottom:1px dashed var(--line);gap:6px}
 .prow:last-of-type{border-bottom:none}
 .accent{color:var(--accent)}
@@ -1718,17 +1722,21 @@ function renderS7(){
      <details class="more"><summary>Full rule text ▾</summary><div class="entry-text">${esc(((e.d?e.d+"\n\n":"")+(e.x||"")).trim())}</div>${e.note?`<div class="note">${esc(e.note)}</div>`:""}</details>
      ${modPanel("items",i,o,false)}</div>`; }).join("")}</div>`:`<div class="muted small">No items.</div>`;
   h+=`</div>`;
+  h+=pileReachHTML();
   return sec("s7","4 · Items & Clothing",`${ST.items.length} items · ${ST.clothes.length} clothing · budget ${spent}/100 · weight ${C.weight}/${C.stats.WC}`,h);
 }
 // Combat Dashboard: compact Items widget, one line per item (equip / pick up and OD use the same bindings and costs as section 4)
-function itemsDashHTML(){ if(!ST.items.length) return "";
+// items on the ground where the active character is (Pick up / Take, as in Encounter & Positions)
+const pileHere=()=>{ const g=TABS.includes(ST)&&groupOf(ST); return g?pileCardHTML(g):""; };
+function pileReachHTML(){ const h=pileHere(); return h?`<div class="card" style="margin-top:8px"><h4>Within reach</h4>${h}</div>`:""; }
+function itemsDashHTML(){ if(!ST.items.length) return pileReachHTML();
   const rank=o=>o.dropped?2:o.eq?0:1;
   const rows=ST.items.map((o,i)=>[o,i]).filter(([o])=>BYKEY[o.key]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(([o,i])=>{ const e=BYKEY[o.key], ip=itemProps(e,o), od=o.od??ip.od;
     const where=o.dropped?"":o.eq?(ip.held?"held"+(o.slot?" · "+o.slot:""):ip.ins?"inserted"+(o.slot?" · "+o.slot:""):"worn"):"carried";
     const t=tip(`<h5>${esc(itemName(o))}</h5><div class="tiny muted">${esc(e.n)} · ${esc(e.g)} · weight ${ip.w*(o.qty||1)}${ip.dn?" · DN d"+ip.dn:""}</div><div style="max-width:340px;margin-top:4px">${esc(entrySummary(e))}</div>${implOf(e)?`<div class="tiny warnline" style="max-width:340px;margin-top:4px">⚠ ${esc(implText(e))}</div>`:""}`);
     return `<div class="itrow flex small ${o.dropped?"muted":""}"><b class="abil-n" data-tip="${t}">${esc(itemName(o))}</b>${implChip(e,1)}${(o.qty||1)>1?`<span class="chip">×${o.qty}</span>`:""}${o.eq&&!o.dropped&&ip.held?(()=>{ const L=heldPicker(ST,o,C); return L.length?`<span class="tiny muted">held in</span>${sel(`items.${i}.slot`,L,o.slot||L[0][0],'class="xs" style="width:auto"')}`:'<span class="warnline tiny">no free limb</span>'; })():where?`<span class="tiny muted">${esc(where)}</span>`:""}<span class="itctl">${itemUseBtn(o,i)}${ip.od?`<label class="inline tiny" title="Object Durability">OD ${num(`items.${i}.od`,od,"xs")}<span class="muted">/${ip.od}</span></label>`:""}${o.dropped?`<span class="warnline tiny">dropped</span><button class="sm" data-a="pickUp" data-i="${i}">Pick up</button>`:chk(`items.${i}.eq`,o.eq,"Equip")}</span>${itemUIHTML(o,i)}</div>`; });
   const over=C.weight>C.stats.WC;
-  return `<div class="card itemsdash" data-j="items"><h4>Items <span class="r tiny ${over?"warnline":"muted"}">weight ${C.weight} / ${C.stats.WC}${over?" · over capacity":""}</span></h4>${rows.join("")}</div>`; }
+  return `<div class="card itemsdash" data-j="items"><h4>Items <span class="r tiny ${over?"warnline":"muted"}">weight ${C.weight} / ${C.stats.WC}${over?" · over capacity":""}</span></h4>${rows.join("")}${pileHere()}</div>`; }
 // Item records (Item registry plan): an Active Item's Use button and its own controls, from its record
 const itemUseCost=(U,o)=>(typeof U.cost==="function"?U.cost(o):U.cost)||{};
 function itemUseBtn(o,i){ const R=REGS[(BYKEY[o.key]||{}).n]; if(!R||!R.use||o.dropped||o.eq&&!heldReady(o)) return ""; const c=Object.entries(itemUseCost(R.use,o)).map(([k,v])=>v+" "+k).join(" + ");
@@ -1825,7 +1833,7 @@ const ITEM_AIM_PEN=-20;
 const itemNoAim=(st,o)=>{ const n=itemRec(BYKEY[o.key]).noAim; return typeof n==="function"?!!n(st,o):!!n; };
 // an equipped Unique Item (given by an entry; the Gemstone): Item Proficiency moves the penalty by half Max SP (the holder's when
 // proficient, the attacker's on a skill issue)
-function itemAimList(t){ const L=(t.items||[]).filter(o=>BYKEY[o.key]&&!o.hidden&&!o.stored&&!itemNoAim(t,o)).map(o=>{ const ip=itemProps(BYKEY[o.key],o), od=o.od??ip.od; return {id:o.id,label:itemName(o)+(od!=null?" ("+od+"/"+ip.od+" OD)":"")+(o.dropped?" · dropped":"")+(o.broken?" · destroyed":""),pen:o.dropped?0:ITEM_AIM_PEN,dropped:!!o.dropped,unique:!!o.unique&&!!o.eq}; });
+function itemAimList(t){ const G=pileOwn(t); const L=(t.items||[]).concat(G).filter(o=>BYKEY[o.key]&&!o.hidden&&!o.stored&&!itemNoAim(t,o)).map(o=>{ const ip=itemProps(BYKEY[o.key],o), od=o.od??ip.od, dr=!!o.dropped||G.includes(o); return {id:o.id,label:itemName(o)+(od!=null?" ("+od+"/"+ip.od+" OD)":"")+(dr?" · dropped":"")+(o.broken?" · destroyed":""),pen:dr?0:ITEM_AIM_PEN,dropped:dr,unique:!!o.unique&&!!o.eq}; });
   const all=REG_N?L.concat(...regFire("itemTargets",t).filter(Array.isArray)):L, s=ipState(t);
   if(s.pro.has("Unique")||s.bad.has("Unique")) all.forEach(x=>{ if(!x.unique||x.dropped) return; if(s.pro.has("Unique")) x.pen-=fl((computeFor(t).stats.SP|0)/2); if(s.bad.has("Unique")) x.pen+=fl((computeFor(ST).stats.SP|0)/2); });
   return all; }
@@ -1839,7 +1847,7 @@ const itemAimDef=P=>{ if(P.item&&P.item.dropped){ P.def=[]; P.label+=" (Dropped 
 // the defender accepts a roll aimed at one of their items
 function itemAccept(p){ const k=p.item, A=tabOf(p.fromId);
   { const t=REG_N&&regFirst("itemTargetHit",ST,p,A); if(t) return t; }
-  const o=ST.items.find(x=>x.id===k.id); if(!o) return k.name+" is no longer there"; const e=BYKEY[o.key], R=REGS[e.n], ip=itemProps(e,o);
+  const o=ST.items.find(x=>x.id===k.id)||pileFind(ST,k.id); if(!o) return k.name+" is no longer there"; const e=BYKEY[o.key], R=REGS[e.n], ip=itemProps(e,o);
   const own=R&&typeof R.itemHit==="function"?regSafe(R,"itemHit",()=>R.itemHit(ST,o,A,p)):""; if(own&&own.done) return own.txt;
   if(p.type==="GRA") return (own&&own.txt)||"Grapple on "+itemName(o)+": no effect";
   const x=(p.imbue||[]).reduce((m,n)=>m*((IMBUE[n]&&IMBUE[n].itemX)||1),1), d=fl((p.dmg|0)*x); if(ip.od==null) return itemName(o)+" has no OD"+(own&&own.txt?" · "+own.txt:"");
@@ -2075,9 +2083,13 @@ const PE_HOLE_OF={P:"Pussy",A:"Ass",O:"Oral",CK:"Cock",N:"Nipples"};
 function peOffer(A,T,p){ if(!auto("peOffer")||!A||!T||A===T||p.pe) return ""; const L=(A.items||[]).filter(o=>itemActive(o)&&BYKEY[o.key].g==="Pacification Equipment"&&peRolls(BYKEY[o.key]).includes(p.type)); if(!L.length) return "";
   A.prompts=A.prompts||[]; A.prompts.push({id:uid(),title:"Place equipment",text:"Your "+p.label+" landed on "+tabName(T)+". Place one of your Pacification Equipment on them?",btns:L.map(o=>({label:"Place "+itemName(o),fn:"pePlace",arg:{t:TAB_ID(T),id:o.id,type:p.type,zone:p.zone||"",part:p.part||""},cls:"primary"})).concat([{label:"Not now",fn:"none"}])}); return " · Place equipment? (prompt)"; }
 // a.at: a set part (the Rope / Steel Chains lasso)
+// a piece that comes off (Remove, Escape, Barrier Burst) lies on the ground at the wearer's Position, its placer's (r.src: the item as placed)
+function peOff(st,r){ const e=BYKEY[r.key], g=e&&TABS.includes(st)&&groupOf(st); if(!g) return "";
+  const o=Object.assign(r.src?JSON.parse(JSON.stringify(r.src)):{key:r.key,tier:0,tier2:0,v:0,k:{},c:{},on:true,mods:[]},{id:uid(),qty:1,eq:false}); delete o.slot; delete o.dropped;
+  if(r.odMax&&r.od<r.odMax){ o.od=r.od; if(r.od<=0) o.broken=1; } pileOf(g.id).push({o,owner:tabOf(r.by)?r.by:"",why:"came off "+tabName(st)}); return " · on the ground in "+groupLabel(g); }
 function pePlaceOn(A,T,o,a){ const e=BYKEY[o.key], M=peMeta(e); const part=a.at?a.at:a.type==="VIO"&&M.hole?(PE_HOLE_OF[a.zone]||peDefaultPart(e,M)):a.type==="LEW"&&!peWorn(e)?(PE_HOLE_OF[a.zone]||a.part||peDefaultPart(e,M)):peDefaultPart(e,M);
   if((o.qty||1)>1) o.qty--; else A.items.splice(A.items.indexOf(o),1);
-  T.peApplied=T.peApplied||[]; const r={id:uid(),key:e.key,part,str:M.str,od:M.od,odMax:M.od,stage:0,dis:false,by:TAB_ID(A)}; T.peApplied.push(r); const x=peEvent(T,r,"placed"); peAddHook(r,A,M.init||"");
+  T.peApplied=T.peApplied||[]; const r={id:uid(),key:e.key,part,str:M.str,od:M.od,odMax:M.od,stage:0,dis:false,by:TAB_ID(A),src:Object.assign(JSON.parse(JSON.stringify(o)),{qty:1})}; T.peApplied.push(r); const x=peEvent(T,r,"placed"); peAddHook(r,A,M.init||"");
   (T.log=T.log||[]).unshift({title:"Pacification Equipment applied",body:e.n+" → "+part+" by "+tabName(A)+(M.str?" (Roll Strength "+M.str+")":"")+(x?" · "+x:""),turn:T.cur.turn,t:Date.now()}); return e.n+" placed on "+tabName(T)+" ("+part+")"; }
 // ---- applying Pacification Equipment with a roll (user rulings 2026-10-28): the roll panel's Use picks one held piece the roll can
 // initiate (one per roll; Devious Trap builds its traps from several items itself). Grapple: the piece is placed (a Restraint on the
@@ -2492,19 +2504,40 @@ const ENC_ACT={
 // ======================= POSITIONS & GROUPS (Base Mechanics: Relative Character Position) =======================
 // Characters Near each other form a Group; groups are Far (default) or Distant from each other. Stored for the whole
 // encounter (not per character) in ENC = {groups:[{id,members:[tab uid]}], rel:{"gA|gB":"Far"|"Distant"}}.
+// Dropped items lie at a Position: ENC.piles = {group id: [{o: the item, owner: tab uid, why}]}. A Position everyone left that still has
+// items stays (an items-only Position, its ranges kept) until someone moves Near to it or Regroup sends each item to its owner's Position.
 let ENC={groups:[],rel:{}};
 const relKey=(a,b)=>a<b?a+"|"+b:b+"|"+a;
 function encNormalize(){
   ENC.groups=ENC.groups||[]; ENC.rel=ENC.rel||{};
   const ids=new Set(TABS.map(TAB_ID)), seen=new Set();
   ENC.groups.forEach(g=>{ g.members=(g.members||[]).filter(m=>ids.has(m)&&!seen.has(m)&&seen.add(m)); });
-  ENC.groups=ENC.groups.filter(g=>g.members.length);
+  ENC.groups=ENC.groups.filter(g=>g.members.length||g.keep);
   TABS.forEach(s=>{ if(!seen.has(TAB_ID(s))) ENC.groups.push({id:uid(),members:[TAB_ID(s)]}); });
-  const gids=new Set(ENC.groups.map(g=>g.id)); for(const k in ENC.rel){ const [a,b]=k.split("|"); if(!gids.has(a)||!gids.has(b)) delete ENC.rel[k]; }
+  ENC.piles=ENC.piles||{}; for(const k in ENC.piles) if(!(ENC.piles[k]||[]).length) delete ENC.piles[k];
+  TABS.forEach(s=>(s.items||[]).filter(o=>o.dropped).forEach(o=>pileDrop(s,o,"dropped")));   // marked dropped before piles (an older save, or one sheet)
+  const gids=new Set(ENC.groups.map(g=>g.id).concat(pileSpots())); for(const k in ENC.rel){ const [a,b]=k.split("|"); if(!gids.has(a)||!gids.has(b)) delete ENC.rel[k]; }
 }
 function groupOf(st){ return ENC.groups.find(g=>g.members.includes(TAB_ID(st))); }
-function groupLabel(g){ return g?"Group "+(ENC.groups.indexOf(g)+1):"—"; }
-function relOf(ga,gb){ return !ga||!gb?"Far":ga===gb?"Near":(ENC.rel[relKey(ga.id,gb.id)]||"Far"); }
+// items-only Positions are numbered after the occupied groups
+function groupLabel(g){ if(!g) return "—"; const i=ENC.groups.indexOf(g); if(i>=0) return "Group "+(i+1); const j=pileSpots().indexOf(g.id); return "Group "+(j>=0?ENC.groups.length+j+1:0); }
+function relOf(ga,gb){ return !ga||!gb?"Far":ga===gb||ga.id===gb.id?"Near":(ENC.rel[relKey(ga.id,gb.id)]||"Far"); }
+// ---- item piles
+const pileOf=id=>id?(ENC.piles=ENC.piles||{})[id]||(ENC.piles[id]=[]):null;
+// Positions only items are in (no member left)
+const pileSpots=()=>Object.keys(ENC.piles||{}).filter(id=>(ENC.piles[id]||[]).length&&!ENC.groups.some(g=>g.id===id));
+// o leaves st's inventory for the ground at st's Position (the group, or null when st has none: one sheet keeps o marked dropped)
+function pileDrop(st,o,why){ const g=TABS.includes(st)&&groupOf(st), i=g?st.items.indexOf(o):-1; if(i<0) return null; st.items.splice(i,1); o.eq=false; delete o.dropped; delete o.slot; pileOf(g.id).push({o,owner:TAB_ID(st),why:why||""}); return g; }
+// st's own items lying at st's Position (they can still be aimed at: hit without a roll)
+function pileOwn(st){ const g=TABS.includes(st)&&groupOf(st); return g?((ENC.piles||{})[g.id]||[]).filter(x=>x.owner===TAB_ID(st)).map(x=>x.o):[]; }
+function pileFind(st,id){ return pileOwn(st).find(o=>o.id===id)||null; }
+// Pick up / Take: 1 AP in battle (none with Quick Retrieval or Quick Draw); free outside battle
+const pileCost=st=>st.cur.inBattle&&auto("equipAP")&&!regRule(st,"quickRetrieval")&&!regRule(st,"quickDraw")?1:0;
+// a battle ends for st: their items on the ground come back (unequipped); items whose owner left the encounter are gone
+function pileBattleEnd(st){ const back=[]; for(const k in (ENC.piles||{})){ ENC.piles[k]=ENC.piles[k].filter(x=>{ if(x.owner===TAB_ID(st)){ st.items.push(x.o); back.push(itemName(x.o)); return false; } return !!tabOf(x.owner); }); }
+  encNormalize(); if(back.length) st.log.unshift({title:"Items back from the ground",body:back.join(", "),turn:st.cur.turn,t:Date.now()}); }
+const pileWho=x=>{ const t=tabOf(x.owner); return t?tabName(t)+"'s":"no owner"; };
+const pileChip=o=>BYKEY[o.key]&&BYKEY[o.key].g==="Pacification Equipment"?'<span class="chip">PE</span>':"";
 function rangeBetween(a,b){ return a===b?"Self":relOf(groupOf(a),groupOf(b)); }
 function sideOf(st){ const s=st.side||(st.id.type==="Enemy"?"Enemies":"Heroes"); return teamList().includes(s)?s:(st.id.type==="Enemy"?"Enemies":"Heroes"); }
 // Teams: Heroes / Enemies / Neutral plus any added in Encounter & Positions (ENC.teams). Neutral is everybody's opponent, other Neutrals included.
@@ -2534,7 +2567,7 @@ const DYN_NOTE={Solo:"Moves freely.",Harmonized:"Allies only: moves freely; +1 O
 
 // leave the current group (if shared) into a new solo group that keeps the old group's ranges
 function splitOff(st){ const g=groupOf(st); if(!g||g.members.length===1) return g; g.members=g.members.filter(m=>m!==TAB_ID(st)); const n={id:uid(),members:[TAB_ID(st)]}; ENC.groups.push(n);
-  ENC.groups.forEach(o=>{ if(o!==n&&o!==g) ENC.rel[relKey(n.id,o.id)]=relOf(g,o); }); return n; }
+  ENC.groups.forEach(o=>{ if(o!==n&&o!==g) ENC.rel[relKey(n.id,o.id)]=relOf(g,o); }); pileSpots().forEach(id=>{ ENC.rel[relKey(n.id,id)]=relOf(g,{id}); }); return n; }
 function placeIn(st,gid){ const from=(groupOf(st)||{}).id; placeIn0(st,gid); const to=(groupOf(st)||{}).id; if(from!==to&&ENC.traps&&ENC.traps.length){ const L=trapCheck(st,from,to); if(L.length) st.log.unshift({title:"Trap!",body:L.join(" · "),turn:st.cur.turn,t:Date.now()}); } }
 function placeIn0(st,gid){ const g=groupOf(st); if(gid==="new"){ splitOff(st); return; } const t=ENC.groups.find(x=>x.id===gid); if(!t||t===g) return; { const rp=repelPartner(st,t); if(envRepels(st,t)){ (st.log=st.log||[]).unshift({title:"Polarity Charge",body:"Repelled: "+tabName(st)+" can't join the Environment Charge's Position (same Charge)",turn:st.cur.turn,t:Date.now()}); return; } if(rp){ (st.log=st.log||[]).unshift({title:"Polarity Charge",body:"Repelled: "+tabName(st)+" can't join "+tabName(rp)+"'s group (same Charge)",turn:st.cur.turn,t:Date.now()}); return; } } if(g) g.members=g.members.filter(m=>m!==TAB_ID(st)); t.members.push(TAB_ID(st)); encNormalize(); }
 // a costed move by st relative to target group tg
@@ -2554,6 +2587,16 @@ async function moveTo(st,tg,to){ { const nm=fxFlag(st,"noMove"); if(nm&&!(nm.fla
   st.log.unshift({title:"Moved "+to,body:"relative to "+(tg===g?"its old group":groupLabel(tg))+" · −"+cost+" AP"+(challenged?" · "+d.dyn+": challenged":""),turn:st.cur.turn,t:Date.now()});
   commit();
 }
+// a group's pile: the active character's group lists each item with Pick up / Take; other groups one line
+function pileCardHTML(g){ const L=(ENC.piles||{})[g.id]||[]; if(!L.length) return ""; const c=pileCost(ST);
+  if(groupOf(ST)!==g) return `<div class="tiny muted" style="margin-top:6px">On the ground: ${L.map(x=>esc(itemName(x.o))).join(", ")}</div>`;
+  return `<div class="ppile"><div class="tiny muted">On the ground (${L.length})</div>${L.map(x=>{ const own=x.owner===TAB_ID(ST); return `<div class="flex small prow"><span>${esc(itemName(x.o))}</span>${pileChip(x.o)}<span class="tiny muted">${own?"yours":esc(pileWho(x))}${x.why?" · "+esc(x.why):""}</span><button class="sm" data-a="pileTake" data-id="${x.o.id}" style="margin-left:auto">${own?"Pick up":"Take"}${c?" · "+c+" AP":""}</button></div>`; }).join("")}</div>`; }
+// Positions only items are in: one line each (opened: the items, where Regroup sends them, the ranges), Near and Regroup on the line
+function pileSpotsHTML(){ const S=pileSpots(); if(!S.length) return ""; const mine=groupOf(ST), open=ST.ui.pileOpen||{}, n=S.reduce((a,id)=>a+ENC.piles[id].length,0);
+  return `<div class="card ponly" style="margin-top:10px"><h4>Items only <span class="r small muted">${S.length} position${S.length>1?"s":""} · ${n} item${n>1?"s":""}</span></h4>${S.map(id=>{ const L=ENC.piles[id], r=relOf(mine,{id}), on=!!open[id];
+    const rows=on?L.map(x=>{ const t=tabOf(x.owner), tg=t&&groupOf(t); return `<div class="flex small prow"><span>${esc(itemName(x.o))}</span>${pileChip(x.o)}<span class="tiny muted">${esc(pileWho(x))}${x.why?" · "+esc(x.why):""} → ${tg?groupLabel(tg):"deleted"}</span></div>`; }).join("")
+      +`<div class="tiny" style="margin-top:4px">Ranges: ${ENC.groups.concat(S.filter(o=>o!==id).map(o=>({id:o}))).map(o=>`<label class="inline">${groupLabel(o)} <select data-a="setRel" data-ev="change" data-k="${relKey(id,o.id)}" style="width:auto">${["Far","Distant"].map(v=>`<option ${relOf({id},o)===v?"selected":""}>${v}</option>`).join("")}</select></label>`).join(" ")}</div>`:"";
+    return `<div class="pspot"><div class="flex small"><button class="sm ghost" data-a="pileOpen" data-g="${id}" title="${on?"Hide":"Show"} the items">${on?"▾":"▸"}</button><b>${groupLabel({id})}</b><span class="muted">${L.length} item${L.length>1?"s":""} · ${r} from you</span><span style="margin-left:auto" class="flex"><button class="sm alt" data-a="pileGo" data-g="${id}">Near (${MOVE_COST[r+">Near"]||1} AP)</button><button class="sm" data-a="pileRegroup" data-g="${id}" title="Free (GM tidy-up): each item goes to the Position its owner is at now; items whose owner left the encounter are deleted">Regroup</button></span></div>${on?`<div class="psub">${rows}</div>`:""}</div>`; }).join("")}</div>`; }
 function posLine(g){ return ENC.groups.filter(o=>o!==g).map(o=>`${relOf(g,o)} · ${groupLabel(o)}`).join(" | "); }
 function renderPositions(){
   if(TABS.length<2) return "";
@@ -2564,13 +2607,14 @@ function renderPositions(){
   ENC.groups.forEach(g=>{ const mem=g.members.map(tabOf).filter(Boolean);
     h+=`<div class="card pgroup ${groupOf(ST)===g?"mine":""}"><h4>${groupLabel(g)} <span class="r small muted">${mem.length} member${mem.length>1?"s":""}</span></h4>
      ${mem.map(s=>`<div class="flex small prow"><b class="${s===ST?"accent":""}">● ${esc(tabName(s))}</b>${dynChip(s)}<select data-a="setSide" data-ev="change" data-id="${TAB_ID(s)}" style="width:auto">${teamList().map(x=>`<option ${sideOf(s)===x?"selected":""}>${esc(x)}</option>`).join("")}</select><select data-a="placeIn" data-ev="change" data-id="${TAB_ID(s)}" style="width:auto;margin-left:auto">${gOpts.map(([v,l])=>`<option value="${v}" ${v===g.id?"selected":""}>${esc(l)}</option>`).join("")}</select></div>`).join("")}
+     ${pileCardHTML(g)}
      ${ENC.groups.length>1?`<div class="small" style="margin-top:6px">${ENC.groups.filter(o=>o!==g).map(o=>`<label class="inline">${groupLabel(o)}: <select data-a="setRel" data-ev="change" data-k="${relKey(g.id,o.id)}" style="width:auto">${["Far","Distant"].map(x=>`<option ${relOf(g,o)===x?"selected":""}>${x}</option>`).join("")}</select></label>`).join(" ")}</div>`:""}</div>`; });
-  h+=`</div><div class="flex small" style="margin-top:8px"><span class="muted">Teams:</span>${teamList().map(t=>`<span class="chip">${esc(t)}${BASE_TEAMS.includes(t)?"":` <button class="sm danger" data-a="teamDel" data-k="${esc(t)}" title="Remove this team (its members go back to Heroes / Enemies)">✕</button>`}</span>`).join("")}<button class="sm" data-a="teamAdd">+ Team</button><span class="tiny muted">Same team = allies; Neutral counts as everyone's opponent.</span></div>`;
+  h+=`</div>${pileSpotsHTML()}<div class="flex small" style="margin-top:8px"><span class="muted">Teams:</span>${teamList().map(t=>`<span class="chip">${esc(t)}${BASE_TEAMS.includes(t)?"":` <button class="sm danger" data-a="teamDel" data-k="${esc(t)}" title="Remove this team (its members go back to Heroes / Enemies)">✕</button>`}</span>`).join("")}<button class="sm" data-a="teamAdd">+ Team</button><span class="tiny muted">Same team = allies; Neutral counts as everyone's opponent.</span></div>`;
   const mine=groupOf(ST);
   h+=`<div class="card" style="margin-top:10px"><h4>Move ${esc(tabName(ST))} <span class="r small muted">${ST.cur.ap} AP · ${groupDyn(ST).dyn}</span></h4><div class="flex small">${ENC.groups.filter(o=>o!==mine).map(o=>{ const r=relOf(mine,o); return `<span class="pmove">${groupLabel(o)} <span class="muted">(${r})</span>: ${r!=="Near"?`<button class="sm alt" data-a="moveTo" data-g="${o.id}" data-to="Near">Near (${MOVE_COST[r+">Near"]} AP)</button>`:""}${r!=="Far"?`<button class="sm" data-a="moveTo" data-g="${o.id}" data-to="Far">Far (${MOVE_COST[r+">Far"]} AP)</button>`:""}${r!=="Distant"?`<button class="sm" data-a="moveTo" data-g="${o.id}" data-to="Distant">Distant (${MOVE_COST[r+">Distant"]} AP)</button>`:""}</span>`; }).join("")}
    ${mine&&mine.members.length>1?`<span class="pmove">Leave ${groupLabel(mine)}: <button class="sm" data-a="moveTo" data-g="${mine.id}" data-to="Far">Far (1 AP)</button><button class="sm" data-a="moveTo" data-g="${mine.id}" data-to="Distant">Distant (2 AP)</button></span>`:""}</div>
    <div class="tiny muted" style="margin-top:4px">${esc(DYN_NOTE[groupDyn(ST).dyn])} Bound or Penetrated characters (and those Binding or Penetrating) can't move.</div></div>`;
-  return sec("s0","Encounter & Positions",(TABS.length>1?tabName(ST)+": "+groupDyn(ST).dyn+" · ":"")+ENC.groups.map(g=>groupLabel(g)+": "+g.members.map(m=>tabName(tabOf(m)||{id:{name:"?"}})).join(", ")).join(" · "),h);
+  return sec("s0","Encounter & Positions",(TABS.length>1?tabName(ST)+": "+groupDyn(ST).dyn+" · ":"")+ENC.groups.map(g=>groupLabel(g)+": "+g.members.map(m=>tabName(tabOf(m)||{id:{name:"?"}})).join(", ")).join(" · ")+(pileSpots().length?" · +"+pileSpots().length+" item pile"+(pileSpots().length>1?"s":""):""),h);
 }
 const POS_ACT={
   setSide(el){ const s=tabOf(el.dataset.id); if(s){ s.side=el.value; commit(); } },
@@ -2578,7 +2622,16 @@ const POS_ACT={
   async teamDel(el){ const n=el.dataset.k; if(!(await ask("Remove the team "+n+"? Its members go back to Heroes / Enemies.","Remove"))) return; ENC.teams=(ENC.teams||[]).filter(t=>t!==n); TABS.forEach(s=>{ if(s.side===n) delete s.side; }); commit(); },
   placeIn(el){ const s=tabOf(el.dataset.id); if(s){ placeIn(s,el.value); commit(); } },
   setRel(el){ ENC.rel[el.dataset.k]=el.value; commit(); },
-  moveTo(el){ const g=ENC.groups.find(x=>x.id===el.dataset.g); if(g) moveTo(ST,g,el.dataset.to); }
+  moveTo(el){ const g=ENC.groups.find(x=>x.id===el.dataset.g); if(g) moveTo(ST,g,el.dataset.to); },
+  pileOpen(el){ const o=ST.ui.pileOpen=ST.ui.pileOpen||{}; if(o[el.dataset.g]) delete o[el.dataset.g]; else o[el.dataset.g]=1; commit(); },
+  // moving Near to an items-only Position makes it a group again (same id, ranges kept); a cancelled move leaves it as it was
+  async pileGo(el){ const id=el.dataset.g; let g=ENC.groups.find(x=>x.id===id); if(!g){ g={id,members:[],keep:1}; ENC.groups.push(g); } try{ await moveTo(ST,g,"Near"); } finally{ delete g.keep; encNormalize(); commit(); } },
+  pileTake(el){ const g=groupOf(ST), L=g&&(ENC.piles||{})[g.id], i=L?L.findIndex(x=>x.o.id===el.dataset.id):-1; if(i<0) return; const c=pileCost(ST); if(c&&ST.cur.ap<c){ note("Needs "+c+" AP."); return; }
+    const x=L.splice(i,1)[0], o=x.o, own=x.owner===TAB_ID(ST); ST.items.push(o); o.eq=true; const why=heldAssign(ST,o); if(why){ o.eq=false; delete o.slot; } else itemEvent(ST,o,"equip"); ST.cur.ap-=c;
+    log((own?"Picked up ":"Took ")+itemName(o)+(own?"":" ("+pileWho(x)+")"),[c?"−"+c+" AP":"",why?"carried: "+why:""].filter(Boolean).join(" · ")||"no AP"); commit(); },
+  pileRegroup(el){ const id=el.dataset.g, L=(ENC.piles||{})[id]; if(!L||ENC.groups.some(g=>g.id===id)) return; const lbl=groupLabel({id}), moved=[], gone=[];
+    L.forEach(x=>{ const t=tabOf(x.owner), g=t&&groupOf(t); if(g){ pileOf(g.id).push(x); moved.push(itemName(x.o)+" → "+groupLabel(g)); } else gone.push(itemName(x.o)); });
+    delete ENC.piles[id]; encNormalize(); log("Regrouped "+lbl,moved.concat(gone.length?["deleted (owner left): "+gone.join(", ")]:[]).join(" · ")); commit(); }
 };
 
 // ======================= WHO HOLDS WHOM (penetration & binding) =======================
@@ -3639,7 +3692,7 @@ function devour(p,kind){ const n="Devoured ("+kind+")"; const o=fxNamed(ST,n); c
 function sizeShift(t,tier,dir){ const i=tierN(tier), x=dir>0?[2,3,4,5,5][i]:[2,3,4,5,6][i]; const opp=dir>0?"Miniaturize":"Embiggen"; const o=fxNamed(t,opp); if(o&&tierN(o.tier)<=i){ removeEffect(t,o.id); return opp+" neutralised"; }
   t.temps=t.temps.filter(e=>e.name!==(dir>0?"Embiggen":"Miniaturize")); const mods=dir>0?{"HP*":x,"MM*":x,"MR/":x}:{"HP/":x,"MM/":x,"MR*":x}; let extra="";
   addEffect(t,{name:dir>0?"Embiggen":"Miniaturize",src:tabName(ST),tier,mods,flags:Object.assign({heightShift:dir*(i+1)},i===4?(dir>0?{bigMax:1}:{miniMax:1}):{}),note:(dir>0?"Bigger":"Smaller")+" ("+tier+"): Height Characteristic bonuses ×"+x+"; listed Heights disabled"+(i===4?(dir>0?"; Super Giant":"; Super Mini"):"")});
-  if(!regFirst("resizeKeep",t,"all")){ if(i>=2){ if(dir>0){ t.clothes.forEach(c=>{ for(const p in c.parts) c.parts[p].cd=0; }); extra=" · clothing torn apart"; } else { t.items.forEach(o=>{ if(!/Enchanted/.test(BYKEY[o.key]&&BYKEY[o.key].n||"")) { o.eq=false; o.dropped=true; } }); extra=" · items dropped"; } }
+  if(!regFirst("resizeKeep",t,"all")){ if(i>=2){ if(dir>0){ t.clothes.forEach(c=>{ for(const p in c.parts) c.parts[p].cd=0; }); extra=" · clothing torn apart"; } else { t.items.slice().forEach(o=>{ if(!/Enchanted/.test(BYKEY[o.key]&&BYKEY[o.key].n||"")) itemDrop(t,o,"shrank"); }); extra=" · items dropped"; } }
     else if(i===1){ t.clothes.forEach(c=>{ if(c.layer==="Armor"&&!regFirst("resizeKeep",t,"armor")){ if(dir>0) for(const p in c.parts) c.parts[p].cd=0; else c.eq=false; } }); extra=" · Armor "+(dir>0?"broken":"dropped"); } }
   return tabName(t)+(dir>0?" grows":" shrinks")+" ("+tier+")"+extra; }
 
@@ -3716,7 +3769,9 @@ function heldPicker(st,o,c){ c=c||computeFor(st); const L=heldChoices(st,o,c).ma
   return L; }
 // o was moved onto a limb another item holds: that item takes the limb o left
 function heldSwap(st,o){ if(extraOf(st,o.slot)) return; const x=heldNow(st).find(y=>y!==o&&y.slot===o.slot); if(x){ delete x.slot; heldAssign(st,x); } }
-function heldDropOne(st,o,why){ o.eq=false; o.dropped=true; itemEvent(st,o,"dropped"); return itemName(o)+" dropped ("+why+")"; }
+// a dropped item lies on the ground at its holder's Position (pileDrop; a materialized one vanishes instead)
+function itemDrop(st,o,why){ o.eq=false; o.dropped=true; itemEvent(st,o,"dropped"); const g=st.items.includes(o)&&pileDrop(st,o,why); return g?" in "+groupLabel(g):""; }
+function heldDropOne(st,o,why){ return itemName(o)+" dropped ("+why+")"+itemDrop(st,o,why); }
 // the limb took damage: what it holds is dropped (a Shield, or any item when the hit came through armor, only at 0 HP; Block keeps its item)
 function heldHitDrop(st,part,keep,zeroOnly){ const c=computeFor(st); return heldOn(st,part).filter(o=>o.id!==keep&&(!itemIs(o,"shield")&&!zeroOnly||c.hpOf(part)<=0)).map(o=>" · "+heldDropOne(st,o,part+" hit")).join(""); }
 function heldBoundDrop(st,part){ return heldOn(st,part).map(o=>" · "+heldDropOne(st,o,part+" bound")).join(""); }
@@ -3819,7 +3874,7 @@ function heldByOpp(t){ return Object.entries(t.boundBy||{}).some(([l,b])=>b&&t.b
 function hiddenFromAction(){ const ts=curTraitSpell(), sr=curSR(); const n=ts?ts.name:sr?sr.name:""; const e=n&&E.find(x=>x.n===n&&x.b!=="Item"); return !!e&&(ts&&/Neutral Action/.test(e.meta||"")||!!sr&&e.b==="Physical"); }
 { const rt=rollTargets; rollTargets=function(){ let L=rt(); if(L.length&&hiddenFromAction()) L=L.filter(t=>t===ST||isAlly(t,ST)||!(fxFlag(t,"stealth")||fxFlag(t,"invisible"))); return REG_N?regReduce("targets",ST,L):L; }; }
 
-function moreBattleEnd(st){ st.temps=st.temps.filter(e=>!["Anima cost","Divided","Fetish Fuel","Gravity Shift: Lead","Gravity Shift: Feather","Shadowless"].includes(e.name)); if(st.cur.animaLoss){ for(const p in st.cur.animaLoss){ if(st.hpMax&&st.hpMax[p]!=null) st.hpMax[p]+=st.cur.animaLoss[p]; } delete st.cur.animaLoss; }
+function moreBattleEnd(st){ pileBattleEnd(st); st.temps=st.temps.filter(e=>!["Anima cost","Divided","Fetish Fuel","Gravity Shift: Lead","Gravity Shift: Feather","Shadowless"].includes(e.name)); if(st.cur.animaLoss){ for(const p in st.cur.animaLoss){ if(st.hpMax&&st.hpMax[p]!=null) st.hpMax[p]+=st.cur.animaLoss[p]; } delete st.cur.animaLoss; }
   st.items.forEach(o=>{ o.mods=(o.mods||[]).filter(m=>!(m&&m.spell)); (o.mods||[]).forEach(m=>{ if(m) delete m.disabled; }); delete o.shift; delete o.csUsed; }); st.clothes.forEach(c=>{ if(c.styleWas!=null){ c.style=c.styleWas; delete c.styleWas; } });
   st.chars=st.chars.filter(o=>!o.shaped); delete st.cur.fsLeft; delete st.cur.rewound; delete st.cur.phaseInv; delete st.cur.teats; delete st.cur.anima; ENC.bonds=(ENC.bonds||[]).filter(b=>!b.members.includes(TAB_ID(st)));
   // effects flagged battleOnly end for everyone, then the records' battleEnd (the Blessing & Curse band ran in bcBattleEnd)
@@ -5067,7 +5122,7 @@ REG("Perverse Sacrifice",{
     preRoll(st){ const key=OFFR.includes(st.roll.type||"")?st.roll.type:null; if(key&&st.cur.psac&&st.cur.psac.on&&!st.cur.psac.strike){ st.cur.psac.strike=st.cur.turn; const o=recOf(st,"Perverse Sacrifice"); if(o) setCond(o,"Attack turn",true); C=compute(st); } },
     battleStart(st){ delete st.cur.psac; }, battleEnd(st){ delete st.cur.psac; }
   },
-  ability: {once:"battle",ok:()=>inBattle()?"":"Start the battle first",use:()=>{ const w=ST.items.filter(o=>o.eq&&!o.dropped&&BYKEY[o.key]&&itemProps(BYKEY[o.key],o).held); w.forEach(o=>{ o.eq=false; o.dropped=true; }); ST.cur.psac={on:1,turn:ST.cur.turn}; return "Offers herself"+(w.length?" (dropped "+w.map(itemName).join(", ")+")":"")+": opponents' rolls against her are halved until she strikes; that turn her damage and Grapple are doubled and their Evasion halved"; }}
+  ability: {once:"battle",ok:()=>inBattle()?"":"Start the battle first",use:()=>{ const w=ST.items.filter(o=>o.eq&&!o.dropped&&BYKEY[o.key]&&itemProps(BYKEY[o.key],o).held); w.forEach(o=>itemDrop(ST,o,"offered")); ST.cur.psac={on:1,turn:ST.cur.turn}; return "Offers herself"+(w.length?" (dropped "+w.map(itemName).join(", ")+")":"")+": opponents' rolls against her are halved until she strikes; that turn her damage and Grapple are doubled and their Evasion halved"; }}
 });
 // Slurp disables Oral Struggle, Slick Walls Pussy Struggle, Please Be Gentle Struggle against Violate at Stage 2+
 const noStrChain=L=>L.map(g=>g.filter(k=>k!=="STR")).filter(g=>g.length);
@@ -10813,7 +10868,7 @@ const ACT={
   castSpell(el){ ST.roll.type="SPELL:"+el.dataset.t; openSec(ST,"s2"); doCombatRoll(); commit(); },
   ffiAdd(el){ const o=ST.chars[+el.dataset.i]; const A=advOf(o,BYKEY[o.key]); (A.rows=A.rows||[]).push({b:"PR",p:"PR",n:0}); commit(); },
   ffiRm(el){ const o=ST.chars[+el.dataset.i]; const A=advOf(o,BYKEY[o.key]); (A.rows||[]).splice(+el.dataset.j,1); commit(); },
-  mbBurst(el){ const c=+el.dataset.c; if(!c) return; const bp=REG_N?regFirst("burstPay",ST,c,false):null; if(bp&&bp.err){ note(bp.err); return; } if(!bp){ if(ST.cur.mm<c) return; ST.cur.mm-=c; } ST.bound={}; ST.boundStr={}; ST.penBy={}; ST.boundBy={}; for(const k in ST.pen) ST.pen[k]=0; ST.peApplied=(ST.peApplied||[]).filter(r=>{ const e=BYKEY[r.key]; return !(e&&(e.s==="Restraints"||peMeta(e).hole)); }); log("Barrier Burst","Everything Binding or Penetrating is forced off · "+(bp?bp.txt:"−"+c+" Mana")); commit(); },
+  mbBurst(el){ const c=+el.dataset.c; if(!c) return; const bp=REG_N?regFirst("burstPay",ST,c,false):null; if(bp&&bp.err){ note(bp.err); return; } if(!bp){ if(ST.cur.mm<c) return; ST.cur.mm-=c; } ST.bound={}; ST.boundStr={}; ST.penBy={}; ST.boundBy={}; for(const k in ST.pen) ST.pen[k]=0; let off=""; ST.peApplied=(ST.peApplied||[]).filter(r=>{ const e=BYKEY[r.key]; if(e&&(e.s==="Restraints"||peMeta(e).hole)){ off=peOff(ST,r)||off; return false; } return true; }); log("Barrier Burst","Everything Binding or Penetrating is forced off · "+(bp?bp.txt:"−"+c+" Mana")+off); commit(); },
   goto(el){ const id=el.dataset.sec; openSec(ST,id); commit(); const d=$('[data-sec="'+id+'"]'); if(d) d.scrollIntoView({behavior:"smooth",block:"start"}); },
   addTab(el){ ST.ui.addTab=el.dataset.k; commit(); },
   addMod(el){ const o=ST[el.dataset.list][+el.dataset.i]; const n=($("#addMod-"+el.dataset.list+"-"+el.dataset.i)||{}).value; if(!o||!n) return; normMods(o); if(o.mods.some(m=>m.n===n)) return; const m=Object.assign({n},(MODS[n]||{}).defaults||{}); o.mods.push(m); commit(); },
@@ -10943,11 +10998,11 @@ Object.assign(ACT,{
   peAdd(){ const P=ST.ui.pePick||{}; const e=BYKEY[P.key]; if(!e) return; if(peBlock(e)){ commit(); return; } const M=peMeta(e); const part=P.part||peDefaultPart(e,M); ST.peApplied=ST.peApplied||[]; ST.peApplied.push({id:uid(),key:e.key,part,str:M.str,od:M.od,odMax:M.od,stage:0,dis:false,by:P.by||""}); const px=peEvent(ST,ST.peApplied[ST.peApplied.length-1],"placed"); implAdvise(e);
     { const by=P.by&&tabOf(P.by), r=ST.peApplied[ST.peApplied.length-1]; if(by){ const init=M.init||""; peAddHook(r,by,init); } }
     log("Pacification Equipment applied",e.n+" → "+part+(M.str?" (Roll Strength "+M.str+")":"")+(px?" · "+px:"")); commit(); },
-  peRm(el){ const r=ST.peApplied[+el.dataset.j]; if(!r) return; if(r.locked){ note("Locked with a Special Key: unlock it first (or Escape)."); return; } ST.peApplied.splice(+el.dataset.j,1); peEvent(ST,r,"removed"); const e=BYKEY[r.key]; const h=r.part==="Mouth"?"Oral":r.part; if(e&&peMeta(e).hole&&h in ST.pen) ST.pen[h]=0; log("Pacification Equipment removed",(e?e.n:"?")+" from "+r.part); commit(); },
+  peRm(el){ const r=ST.peApplied[+el.dataset.j]; if(!r) return; if(r.locked){ note("Locked with a Special Key: unlock it first (or Escape)."); return; } ST.peApplied.splice(+el.dataset.j,1); peEvent(ST,r,"removed"); const e=BYKEY[r.key]; const h=r.part==="Mouth"?"Oral":r.part; if(e&&peMeta(e).hole&&h in ST.pen) ST.pen[h]=0; log("Pacification Equipment removed",(e?e.n:"?")+" from "+r.part+peOff(ST,r)); commit(); },
   peEscape(el){ const r=ST.peApplied[+el.dataset.j]; if(!r) return; const e=BYKEY[r.key]; const t=escapeRoll(r.part); if(t==null){ commit(); return; } const str=peStr(r);
     // applied.escNeed: how many successful Escapes it needs within one turn (Bodysack, Titanium Carbon Fiber Net)
     { const RA=(REGS[e.n]||{}).applied, need=RA&&typeof RA.escNeed==="function"?RA.escNeed(ST,r)|0:1; if(t>=str&&need>1){ if(r.escTurn!==ST.cur.turn){ r.escTurn=ST.cur.turn; r.escHits=0; } r.escHits++; if(r.escHits<need){ log("Escape "+r.escHits+" of "+need+": "+e.n,t+" ≥ "+str+": "+(need-r.escHits)+" more this turn"); commit(); return; } } }
-    if(t>=str){ r.locked=false; if(e.s==="Restraints"){ ST.peApplied.splice(+el.dataset.j,1); peEvent(ST,r,"removed"); log("Escaped "+e.n,t+" ≥ "+str+": removed (no AP needed)"+(ST.bound[r.part]?". Untick Bound on "+r.part+" if nothing else holds it":"")); } else { r.dis=true; log("Escaped "+e.n,t+" ≥ "+str+": disabled; spend AP to unequip it"); } }
+    if(t>=str){ r.locked=false; if(e.s==="Restraints"){ ST.peApplied.splice(+el.dataset.j,1); peEvent(ST,r,"removed"); log("Escaped "+e.n,t+" ≥ "+str+": removed (no AP needed)"+peOff(ST,r)+(ST.bound[r.part]?". Untick Bound on "+r.part+" if nothing else holds it":"")); } else { r.dis=true; log("Escaped "+e.n,t+" ≥ "+str+": disabled; spend AP to unequip it"); } }
     else { const x=peEvent(ST,r,"escapeFail"); log("Failed to escape "+e.n,t+" < "+str+(x?" · "+x:"")); } commit(); },
   gemXfer(el){ const o=ST.chars[+el.dataset.i]; const g=gemState(ST); if(!g) return; const amt=+(($("#gemAmt-"+el.dataset.i)||{}).value||0); if(g.A.od<=0){ note("The gemstone's OD is 0: it holds no Mana."); return; }
     if(el.dataset.d==="out"){ const n=Math.min(amt||g.A.mm|0,g.A.mm|0); g.A.mm-=n; ST.cur.mm+=n; log("Gemstone Mana absorbed","+"+n+" Mana (0 AP)"); }

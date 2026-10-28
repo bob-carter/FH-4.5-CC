@@ -117,17 +117,21 @@ function renderS7(){
      <details class="more"><summary>Full rule text ▾</summary><div class="entry-text">${esc(((e.d?e.d+"\n\n":"")+(e.x||"")).trim())}</div>${e.note?`<div class="note">${esc(e.note)}</div>`:""}</details>
      ${modPanel("items",i,o,false)}</div>`; }).join("")}</div>`:`<div class="muted small">No items.</div>`;
   h+=`</div>`;
+  h+=pileReachHTML();
   return sec("s7","4 · Items & Clothing",`${ST.items.length} items · ${ST.clothes.length} clothing · budget ${spent}/100 · weight ${C.weight}/${C.stats.WC}`,h);
 }
 // Combat Dashboard: compact Items widget, one line per item (equip / pick up and OD use the same bindings and costs as section 4)
-function itemsDashHTML(){ if(!ST.items.length) return "";
+// items on the ground where the active character is (Pick up / Take, as in Encounter & Positions)
+const pileHere=()=>{ const g=TABS.includes(ST)&&groupOf(ST); return g?pileCardHTML(g):""; };
+function pileReachHTML(){ const h=pileHere(); return h?`<div class="card" style="margin-top:8px"><h4>Within reach</h4>${h}</div>`:""; }
+function itemsDashHTML(){ if(!ST.items.length) return pileReachHTML();
   const rank=o=>o.dropped?2:o.eq?0:1;
   const rows=ST.items.map((o,i)=>[o,i]).filter(([o])=>BYKEY[o.key]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(([o,i])=>{ const e=BYKEY[o.key], ip=itemProps(e,o), od=o.od??ip.od;
     const where=o.dropped?"":o.eq?(ip.held?"held"+(o.slot?" · "+o.slot:""):ip.ins?"inserted"+(o.slot?" · "+o.slot:""):"worn"):"carried";
     const t=tip(`<h5>${esc(itemName(o))}</h5><div class="tiny muted">${esc(e.n)} · ${esc(e.g)} · weight ${ip.w*(o.qty||1)}${ip.dn?" · DN d"+ip.dn:""}</div><div style="max-width:340px;margin-top:4px">${esc(entrySummary(e))}</div>${implOf(e)?`<div class="tiny warnline" style="max-width:340px;margin-top:4px">⚠ ${esc(implText(e))}</div>`:""}`);
     return `<div class="itrow flex small ${o.dropped?"muted":""}"><b class="abil-n" data-tip="${t}">${esc(itemName(o))}</b>${implChip(e,1)}${(o.qty||1)>1?`<span class="chip">×${o.qty}</span>`:""}${o.eq&&!o.dropped&&ip.held?(()=>{ const L=heldPicker(ST,o,C); return L.length?`<span class="tiny muted">held in</span>${sel(`items.${i}.slot`,L,o.slot||L[0][0],'class="xs" style="width:auto"')}`:'<span class="warnline tiny">no free limb</span>'; })():where?`<span class="tiny muted">${esc(where)}</span>`:""}<span class="itctl">${itemUseBtn(o,i)}${ip.od?`<label class="inline tiny" title="Object Durability">OD ${num(`items.${i}.od`,od,"xs")}<span class="muted">/${ip.od}</span></label>`:""}${o.dropped?`<span class="warnline tiny">dropped</span><button class="sm" data-a="pickUp" data-i="${i}">Pick up</button>`:chk(`items.${i}.eq`,o.eq,"Equip")}</span>${itemUIHTML(o,i)}</div>`; });
   const over=C.weight>C.stats.WC;
-  return `<div class="card itemsdash" data-j="items"><h4>Items <span class="r tiny ${over?"warnline":"muted"}">weight ${C.weight} / ${C.stats.WC}${over?" · over capacity":""}</span></h4>${rows.join("")}</div>`; }
+  return `<div class="card itemsdash" data-j="items"><h4>Items <span class="r tiny ${over?"warnline":"muted"}">weight ${C.weight} / ${C.stats.WC}${over?" · over capacity":""}</span></h4>${rows.join("")}${pileHere()}</div>`; }
 // Item records (Item registry plan): an Active Item's Use button and its own controls, from its record
 const itemUseCost=(U,o)=>(typeof U.cost==="function"?U.cost(o):U.cost)||{};
 function itemUseBtn(o,i){ const R=REGS[(BYKEY[o.key]||{}).n]; if(!R||!R.use||o.dropped||o.eq&&!heldReady(o)) return ""; const c=Object.entries(itemUseCost(R.use,o)).map(([k,v])=>v+" "+k).join(" + ");

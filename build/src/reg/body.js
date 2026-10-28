@@ -768,7 +768,7 @@ REG("Perverse Sacrifice",{
     preRoll(st){ const key=OFFR.includes(st.roll.type||"")?st.roll.type:null; if(key&&st.cur.psac&&st.cur.psac.on&&!st.cur.psac.strike){ st.cur.psac.strike=st.cur.turn; const o=recOf(st,"Perverse Sacrifice"); if(o) setCond(o,"Attack turn",true); C=compute(st); } },
     battleStart(st){ delete st.cur.psac; }, battleEnd(st){ delete st.cur.psac; }
   },
-  ability: {once:"battle",ok:()=>inBattle()?"":"Start the battle first",use:()=>{ const w=ST.items.filter(o=>o.eq&&!o.dropped&&BYKEY[o.key]&&itemProps(BYKEY[o.key],o).held); w.forEach(o=>{ o.eq=false; o.dropped=true; }); ST.cur.psac={on:1,turn:ST.cur.turn}; return "Offers herself"+(w.length?" (dropped "+w.map(itemName).join(", ")+")":"")+": opponents' rolls against her are halved until she strikes; that turn her damage and Grapple are doubled and their Evasion halved"; }}
+  ability: {once:"battle",ok:()=>inBattle()?"":"Start the battle first",use:()=>{ const w=ST.items.filter(o=>o.eq&&!o.dropped&&BYKEY[o.key]&&itemProps(BYKEY[o.key],o).held); w.forEach(o=>itemDrop(ST,o,"offered")); ST.cur.psac={on:1,turn:ST.cur.turn}; return "Offers herself"+(w.length?" (dropped "+w.map(itemName).join(", ")+")":"")+": opponents' rolls against her are halved until she strikes; that turn her damage and Grapple are doubled and their Evasion halved"; }}
 });
 // Slurp disables Oral Struggle, Slick Walls Pussy Struggle, Please Be Gentle Struggle against Violate at Stage 2+
 const noStrChain=L=>L.map(g=>g.filter(k=>k!=="STR")).filter(g=>g.length);

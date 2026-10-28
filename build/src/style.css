@@ -192,6 +192,10 @@ label.boost b{color:var(--accent)}
 .card.formbar{border-color:var(--accent);margin-bottom:12px}
 .card.formbar .flex>button{min-width:110px}
 .pgroup.mine{border-color:var(--accent)}
+.ppile{margin-top:6px;padding-top:4px;border-top:1px dashed var(--line)}
+.pspot{padding:4px 0;border-top:1px solid var(--line)}
+.pspot:first-of-type{border-top:none}
+.psub{margin:2px 0 4px 18px;padding-left:10px;border-left:1px solid var(--line)}
 .prow{padding:4px 0;border-bottom:1px dashed var(--line);gap:6px}
 .prow:last-of-type{border-bottom:none}
 .accent{color:var(--accent)}

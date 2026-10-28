@@ -50,9 +50,13 @@ const PE_HOLE_OF={P:"Pussy",A:"Ass",O:"Oral",CK:"Cock",N:"Nipples"};
 function peOffer(A,T,p){ if(!auto("peOffer")||!A||!T||A===T||p.pe) return ""; const L=(A.items||[]).filter(o=>itemActive(o)&&BYKEY[o.key].g==="Pacification Equipment"&&peRolls(BYKEY[o.key]).includes(p.type)); if(!L.length) return "";
   A.prompts=A.prompts||[]; A.prompts.push({id:uid(),title:"Place equipment",text:"Your "+p.label+" landed on "+tabName(T)+". Place one of your Pacification Equipment on them?",btns:L.map(o=>({label:"Place "+itemName(o),fn:"pePlace",arg:{t:TAB_ID(T),id:o.id,type:p.type,zone:p.zone||"",part:p.part||""},cls:"primary"})).concat([{label:"Not now",fn:"none"}])}); return " · Place equipment? (prompt)"; }
 // a.at: a set part (the Rope / Steel Chains lasso)
+// a piece that comes off (Remove, Escape, Barrier Burst) lies on the ground at the wearer's Position, its placer's (r.src: the item as placed)
+function peOff(st,r){ const e=BYKEY[r.key], g=e&&TABS.includes(st)&&groupOf(st); if(!g) return "";
+  const o=Object.assign(r.src?JSON.parse(JSON.stringify(r.src)):{key:r.key,tier:0,tier2:0,v:0,k:{},c:{},on:true,mods:[]},{id:uid(),qty:1,eq:false}); delete o.slot; delete o.dropped;
+  if(r.odMax&&r.od<r.odMax){ o.od=r.od; if(r.od<=0) o.broken=1; } pileOf(g.id).push({o,owner:tabOf(r.by)?r.by:"",why:"came off "+tabName(st)}); return " · on the ground in "+groupLabel(g); }
 function pePlaceOn(A,T,o,a){ const e=BYKEY[o.key], M=peMeta(e); const part=a.at?a.at:a.type==="VIO"&&M.hole?(PE_HOLE_OF[a.zone]||peDefaultPart(e,M)):a.type==="LEW"&&!peWorn(e)?(PE_HOLE_OF[a.zone]||a.part||peDefaultPart(e,M)):peDefaultPart(e,M);
   if((o.qty||1)>1) o.qty--; else A.items.splice(A.items.indexOf(o),1);
-  T.peApplied=T.peApplied||[]; const r={id:uid(),key:e.key,part,str:M.str,od:M.od,odMax:M.od,stage:0,dis:false,by:TAB_ID(A)}; T.peApplied.push(r); const x=peEvent(T,r,"placed"); peAddHook(r,A,M.init||"");
+  T.peApplied=T.peApplied||[]; const r={id:uid(),key:e.key,part,str:M.str,od:M.od,odMax:M.od,stage:0,dis:false,by:TAB_ID(A),src:Object.assign(JSON.parse(JSON.stringify(o)),{qty:1})}; T.peApplied.push(r); const x=peEvent(T,r,"placed"); peAddHook(r,A,M.init||"");
   (T.log=T.log||[]).unshift({title:"Pacification Equipment applied",body:e.n+" → "+part+" by "+tabName(A)+(M.str?" (Roll Strength "+M.str+")":"")+(x?" · "+x:""),turn:T.cur.turn,t:Date.now()}); return e.n+" placed on "+tabName(T)+" ("+part+")"; }
 // ---- applying Pacification Equipment with a roll (user rulings 2026-10-28): the roll panel's Use picks one held piece the roll can
 // initiate (one per roll; Devious Trap builds its traps from several items itself). Grapple: the piece is placed (a Restraint on the
