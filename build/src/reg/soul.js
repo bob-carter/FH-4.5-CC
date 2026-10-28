@@ -616,6 +616,8 @@ REG("Righteous",{
   bcRowUI(st,o,i,row,e){ if(e.b==="Blessing") return `<div class="tiny" style="margin-top:3px">${chk("bc."+i+".branded",!!row.branded,"Branded (Righteous)")}</div>`; }
 });
 const SIN=["Pride","Lust","Gluttony","Greed","Sloth","Wrath","Envy"];
+// Sloth: after an action (a roll or a Neutral Action Spell), repeat it once for 0 AP (Mana is still paid)
+const slothOffer=()=>prompt_("Sloth","Repeat the same action once more (no AP; Mana is still paid)?",[{label:"Repeat",fn:"slothRepeat",cls:"alt"},{label:"No",fn:"none"}]);
 const sinOf=st=>{ const o=recOf(st,"Sin Embodiment"); return o?(o.tier|0):-1; };
 REG("Sharpshooter",{
   rules: {anyRange:1,spellsNear:1}
@@ -701,13 +703,14 @@ REG("Sin Embodiment",{
   apCost(st,o,w){ if((o.tier|0)===4&&!st.roll._sloth) return w*2; },
   // Wrath: Spell Damage doubles too (the data doubles Physical Damage)
   mods(st,o){ if((o.tier|0)===5) return [["SD*",2,"Sin Embodiment (Wrath)"]]; },
-  afterRoll(st,o,res){ const R=st.roll, type=R.type||""; if(!OFFR.includes(type)||R._sloth) return;
-    if((o.tier|0)===4) prompt_("Sloth","Repeat the same action once more (no AP)?",[{label:"Repeat",fn:"slothRepeat",cls:"alt"},{label:"No",fn:"none"}]);
+  afterRoll(st,o,res){ const R=st.roll, type=R.type||""; const act=OFFR.includes(type)||/^(SPELL|TSPELL|SR):/.test(type); if(!act||R._sloth) return;
+    if((o.tier|0)===4) slothOffer();
     if((o.tier|0)===5&&(res.dmg|0)>0) prompt_("Wrath",res.dmg+" damage to one of their own body parts:",C.parts.filter(p=>C.hpOf(p.n)>0).map(p=>({label:p.n,fn:"wrathSelf",arg:{part:p.n,d:res.dmg}}))); },
   prompts:{
     slothRepeat(){ const R=ST.roll; R._sloth=1; const keep=R.autoAP; R.autoAP=false; try{ doCombatRoll(); } finally{ R.autoAP=keep; delete R._sloth; } log("Sloth","Same action repeated (no AP)"); },
     wrathSelf(a){ if(!a) return; const b=C.hpOf(a.part); ST.hp[a.part]=Math.max(0,b-a.d); log("Wrath",a.part+" −"+a.d+" HP (self-inflicted)"); }
   },
+  spellCast(st,o){ if((o.tier|0)===4&&!st.roll._sloth) slothOffer(); },
   // Lust: +40 PP each turn
   turnStart(st,o,notes){ if((o.tier|0)===1){ const sC=computeFor(st); st.cur.pp=Math.min(sC.ppMax,st.cur.pp+40); notes.push("Lust: +40 PP"); } },
   // Envy: SP from damaging items, stealing and inflicting Curses; full SP for taking a Virginity or Defeating someone

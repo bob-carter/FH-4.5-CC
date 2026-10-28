@@ -16,11 +16,13 @@ REG("Roller Skates",{
 });
 // a Shield takes a hit (a won Shield Roll, or Block redirecting to it): its Damage Negation dice (Weight × 12; Fulgur bypasses it) come off,
 // the rest wears its OD down (Attacks and Spells only), its limb takes a quarter, and past its OD it breaks but still protects
-function shieldTake(o,p){ const ip=itemProps(BYKEY[o.key],o), pf=ipState(ST); let dnD=ip.dn|0; if(pf.pro.has("Shield Bearer")) dnD*=2; if(pf.bad.has("Shield Bearer")) dnD=fl(dnD/2);
+// its Damage Negation die (Weight × 12; Item Proficiency doubles or halves it)
+function shieldDie(o){ const ip=itemProps(BYKEY[o.key],o), pf=ipState(ST); let dnD=ip.dn|0; if(pf.pro.has("Shield Bearer")) dnD*=2; if(pf.bad.has("Shield Bearer")) dnD=fl(dnD/2); return dnD; }
+function shieldTake(o,p){ const ip=itemProps(BYKEY[o.key],o); const dnD=shieldDie(o);
   // Shield Mastery: an attacker's roll in the bottom 20% does no damage to the Shield
   if(hasName(ST,"Shield Mastery")&&(p.bot||pctOf(p)<=0.2)) return "blocked with "+itemName(o)+" (Shield Mastery: their bottom-20% roll does no damage)";
-  const fulgur=(p.imbue||[]).some(n=>/^Fulgur/.test(n)); const dn=dnD&&!fulgur?rnd(dnD):0, d=Math.max(0,(p.dmg|0)-dn), out=[];
-  if(dn) out.push("Damage Negation d"+dnD+" = "+dn); if(fulgur&&dnD) out.push("Fulgur bypasses its Damage Negation");
+  const fulgur=(p.imbue||[]).some(n=>/^Fulgur/.test(n)); const dn=dnD&&!fulgur?dnRoll("shield",dnD):0, d=Math.max(0,(p.dmg|0)-dn), out=[];
+  if(dn) out.push("Damage Negation d"+dnD+" = "+dn+dnTag("shield")); if(fulgur&&dnD) out.push("Fulgur bypasses its Damage Negation");
   if(d>0&&(p.type==="ATT"||p.type==="SPELL")){ const mx=ip.od||0, cur=o.od??mx; o.od=Math.max(0,cur-d); out.push("Shield OD "+cur+" → "+o.od); if(mx&&o.od<=0){ ST.items.splice(ST.items.indexOf(o),1); out.push("the Shield breaks (it still protects this time)"); } }
   // the limb takes a quarter (Fulgur: the full damage); on an Arm, Lower Arm Armor absorbs it instead (and the Shield stays held)
   const c=computeFor(ST); if(!o.slot) heldAssign(ST,o,c); const limb=slotParts(o.slot).find(x=>c.parts.some(q=>q.n===x))||(c.parts.find(x=>/Arm/.test(x.n))||{}).n, q=fulgur?d:fl(d/4);
@@ -29,14 +31,15 @@ function shieldTake(o,p){ const ip=itemProps(BYKEY[o.key],o), pf=ipState(ST); le
   else if(limb&&q>0){ ST.hp[limb]=Math.max(0,c.hpOf(limb)-q); out.push(limb+" −"+q+(fulgur?" (Fulgur: full damage)":" (¼)")); if(c.hpOf(limb)-q<=0&&ST.items.includes(o)){ o.dropped=true; o.eq=false; itemEvent(ST,o,"dropped"); out.push("the Shield is dropped"); } }
   return "blocked with "+itemName(o)+(out.length?": "+out.join(", "):""); }
 // the Shield that meets a roll: the one held on the body part it aims at, else the first
-const shieldFor=p=>{ const L=ST.items.filter(x=>itemActive(x)&&itemIs(x,"shield")); return L.find(x=>slotParts(x.slot).includes(p&&p.part))||L[0]; };
+const shieldFor=p=>{ const L=ST.items.filter(x=>itemActive(x)&&itemIs(x,"shield")&&heldReady(x)); return L.find(x=>slotParts(x.slot).includes(p&&p.part))||L[0]; };
 REG("Shield Bearer",{
   order:5,
   // equipped, it adds the Shield roll (d100) to the roll types; Block can send a hit to it (blockTake)
-  item: {shield:1,blockTake:(o,p)=>shieldTake(o,p)},
+  item: {shield:1,blockTake:(o,p)=>shieldTake(o,p),blockDie:(o,p)=>(p.imbue||[]).some(n=>/^Fulgur/.test(n))||hasName(ST,"Shield Mastery")&&(p.bot||pctOf(p)<=0.2)?0:shieldDie(o)},
   proficiency: ["Shield Damage Negation is doubled.","Shield Damage Negation is halved (rounded down)."],
   // against any Offensive Roll (not Rune Trap / Devious Trap): a Shield Roll (d100). Won, the Shield takes the hit (shieldTake)
-  reaction: {has:()=>ST.items.some(o=>o.eq&&!o.dropped&&itemIs(o,"shield")),when:p=>(OFFR.includes(p.type)||p.type==="SPELL")&&!["Rune Trap","Devious Trap"].includes(p.sr)&&!(p.pierce&&p.pierce.length),roll:"SHD",label:"Shield (d100)",
+  reaction: {dnPlan:p=>{ const o=shieldFor(p), n=o&&!(p.imbue||[]).some(x=>/^Fulgur/.test(x))&&!(hasName(ST,"Shield Mastery")&&(p.bot||pctOf(p)<=0.2))?shieldDie(o):0; return n?[{k:"shield",n,label:"Shield Damage Negation ("+itemName(o)+", if the Shield Roll wins)"}]:[]; },
+    has:()=>ST.items.some(o=>o.eq&&!o.dropped&&itemIs(o,"shield")&&heldReady(o)),when:p=>(OFFR.includes(p.type)||p.type==="SPELL")&&!["Rune Trap","Devious Trap"].includes(p.sr)&&!(p.pierce&&p.pierce.length),roll:"SHD",label:"Shield (d100)",
     win:p=>{ const o=shieldFor(p); return o?shieldTake(o,p):""; }}
 });
 REG("Something of Note",{

@@ -3,7 +3,13 @@
 // after any dodge), Parry (Attack / Grapple instead of Evasion; a win hits back), and Magic Trait Spells in the Combat Roll list.
 const DTF="Don’t Think, Feel";
 const DTF_PIERCE=["Lock On","Autosuggestion","Quick Strike"];   // Lock On / Quick Strike only on the roll that used them (p.pierce)
-const swiftOn=()=>ST.roll.type==="ATT"&&!!ST.roll.swift&&regRule(ST,"swiftForm");
+// Swift Form (rule swiftForm): a roll on the Attack dice (Attacks, Attack specials and Trait Spells, Combat Spells) against Near opponents
+// is rolled with Evasion's dice and modifiers. On unless unticked (roll.swift false); not while Evasion is disabled or a target isn't Near
+function swiftKind(){ const R=ST.roll, t=R.type||""; if(t==="ATT"||t.startsWith("SPELL:")) return true; const ts=curTraitSpell(); if(ts) return ts.key==="ATT";
+  const sr=t.startsWith("SR:")?curSR():null; return !!(sr&&!sr.spell&&srKey(sr)==="ATT"); }
+function swiftWhyNot(){ if(!regRule(ST,"swiftForm")||!swiftKind()) return "n/a"; if(C.dice.disabled.has("EVA")||!(C.dice.EVA|0)) return "Evasion is disabled";
+  if(rollTargets().some(t=>t!==ST&&rangeBetween(ST,t)!=="Near")) return "only against Near opponents"; return ""; }
+const swiftOn=()=>ST.roll.swift!==false&&swiftWhyNot()==="";
 
 // ---- Magic Trait Spells: roll type, tiers and targeting read from the trait header ("Active | Attack Roll | Immediate Spell | Single-Target / AOE | Tier: Any")
 const TS_ROLL={"Attack Roll":"ATT","Grapple Roll":"GRA","Lewd Roll":"LEW","Curse Roll":"CUR","Violate Roll":"VIO"};

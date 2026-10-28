@@ -6,6 +6,10 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Rule text | Question | The sheet now |
 |---|---|---|---|
+| Evasion while Bound | The chart's percentages, every die size rounded down; only the bound-limb chart works by percentage (Blindfold, Legless, Rooted, Smoke stay fixed d10). 2026-10-28. |
+| Multi-Tailed (Gradual) | Prehensile Tail is the first tail; one more every three levels, up to nine. 2026-10-28. |
+| Swift Form | Ticked by default; covers every roll on the Attack dice (Attack specials, Trait Spells, Combat Spells) against Near opponents. 2026-10-28. |
+| Pacification Equipment | On oneself: target yourself with the Grapple / Violate roll. "Violate Roll landed" triggers fire for an equipment Violate. One piece per roll (Devious Trap: several). Lewd only uses a piece for that roll; Violate or Tape attaches it. The old placement prompt stays as an Automation setting. 2026-10-28. |
 | Damage Negation stat (Natural Armor, Scaly Defense, Extreme Endurance, Hardened Body) | Applies to Combat Spells as well as Attacks. An Attack aimed at an armor piece through the clothing resolves like one on the body part under it (the piece takes it, the body part a quarter, then the usual steps). 2026-10-28. |
 | Multi-Armed / Two-Handed Weapon | Multi-Armed characters can equip Two-Handed Weapons, one per pair of Arms (against the rulebook text). 2026-10-27/28. |
 | Armor Piece | Armor stops Attacks, Combat Spells (any form, Sonic Boom) and Energy Blast: a fully covered body part can't be hit directly, the hit lands on a piece, the shared Damage Negation die comes off and the body part takes a quarter; exposed parts get no armor Damage Negation. A hit on one piece of a partly armored body part also puts a quarter on that body part. 2026-10-28. |

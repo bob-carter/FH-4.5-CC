@@ -122,10 +122,13 @@ function heldBoundDrop(st,part){ return heldOn(st,part).map(o=>" · "+heldDropOn
 // a successful Attack or Grapple on a body part: record slots that drop then (dropOn)
 function heldTargetDrop(st,part){ const X=heldExtra(st).filter(x=>x.dropOn===part).map(x=>x.slot); return X.length?heldNow(st).filter(o=>X.includes(o.slot)).map(o=>" · "+heldDropOne(st,o,part+" hit")).join(""):""; }
 // after each change: held items get a limb; a bound limb drops what it holds (damage drops at the hit: heldHitDrop)
-function heldSweep(st){ if(!st||!st.items||!st.items.length) return; const c=computeFor(st), out=[];
+function heldSweep(st){ if(!st||!st.items||!st.items.length) return; const c=computeFor(st), out=[], put=[];
   heldNow(st).forEach(o=>{ if(extraOf(st,o.slot)) return; const P=slotParts(o.slot); if(o.slot&&P.every(p=>c.parts.some(x=>x.n===p))){ const b=P.find(p=>o.slot!=="Head (Mouthful)"&&(st.bound||{})[p]); if(b) out.push(heldDropOne(st,o,b+" bound")); return; }
-    const was=o.slot; delete o.slot; if(heldAssign(st,o,c)&&was) o.slot=was; });
-  if(out.length) st.log.unshift({title:"Dropped held items",body:out.join(" · "),turn:st.cur.turn,t:Date.now()}); }
+    const was=o.slot; delete o.slot; const why=heldAssign(st,o,c); if(why){ o.eq=false; delete o.slot; itemEvent(st,o,"unequip"); put.push(itemName(o)+(was?" (was in "+was+")":"")); } });
+  if(out.length) st.log.unshift({title:"Dropped held items",body:out.join(" · "),turn:st.cur.turn,t:Date.now()});
+  if(put.length) st.log.unshift({title:"Held items put away",body:put.join(", ")+": no free limb to hold "+(put.length>1?"them":"it")+" (a held item has to be on a limb to be used)",turn:st.cur.turn,t:Date.now()}); }
+// a held item is usable only from its limb (o.slot); other items always
+const heldReady=o=>!isHeldItem(o)||!!o.slot;
 const ITEM_SPELLS=["Item Flux","Material Alteration","Perfect Fit","Item Shift","Replicate","Enhancement","Disenchant","Fashionista","Living Item","Item Charge"];
 const pickItem=()=>{ const v=ST.roll.srItem2||""; const [tid,iid]=v.split("|"); const t=tabOf(tid)||ST; const o=t.items.find(x=>x.id===iid)||t.clothes.find(x=>x.id===iid); return {t,o}; };
 const itemName=o=>o?(o.label||o.name||(BYKEY[o.key]||{}).n||"item"):"item";

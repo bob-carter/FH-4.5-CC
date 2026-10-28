@@ -1,6 +1,6 @@
 # Patch proposal (after v0.5.5.2)
 
-*Draft, 2026-10-28. Nothing is built yet. Each item says what the sheet does today (checked in the code or on the sheet), what would change, and where. Questions are at the end.*
+*2026-10-28. **Status:** items 1–8 built in v0.5.5.3 (the answers below applied); item 9 waits for its own version. Each item says what the sheet does today (checked in the code or on the sheet), what would change, and where. Questions are at the end.*
 
 ## 1. Evasion dice when limbs are Bound: a percentage table instead of hard-coded cases
 **Today.** `computeDice` (engine.js) walks a chain of if / else cases ("both legs", "one arm & one leg", "both arms" …) and multiplies the Evasion die by a fixed factor (0.8, 0.6, 0.4, 0.2 or 0), rounding to the nearest whole number. For the rulebook's humanoid rows the results match the chart (d75 with one arm → d60). But:
@@ -126,3 +126,14 @@ This is the largest item: about one version of work on its own.
 6. **(9) Triggers:** do "a Violate Roll landed" triggers (Beastly Desire, Excitement …) fire for an equipment Violate? (Same as PE-ROLL-PROPOSAL question 3.)
 7. **(9) Old prompt:** remove "Place equipment?" after a landed roll entirely, or keep it as an opt-in Automation setting?
 8. **(9) Several pieces at once:** one roll with two pieces of the same category (two Restraints), or one piece per roll (Devious Trap excepted)? (PE-ROLL-PROPOSAL question 1.)
+
+## Answers (user, 2026-10-28)
+1. Round every die size down.
+2. Only the bound-limb chart; the other Evasion dice are fixed sizes.
+3. Prehensile Tail counts as the first tail (Gradual: one extra tail every three levels).
+4. Swift Form ticked by default; it covers special rolls and anything else on the Attack dice, Spell rolls included.
+5. Characters put their own Pacification Equipment on by targeting themselves with the Grapple / Violate roll (accepting it); no extra system.
+6. Yes: "a Violate Roll landed" triggers fire for an equipment Violate.
+7. Keep the old "Place equipment?" prompt as an Automation setting.
+8. One piece per roll, except Devious Trap, which can apply several.
+9. (PE-ROLL-PROPOSAL question 2) Lewd Pacification Equipment is only used for that roll; Violate or Tape is needed to attach it.

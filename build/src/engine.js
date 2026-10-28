@@ -127,7 +127,7 @@ const SAVEKEY="tabletop-sheet.v2";
 function loadAll(){ try{ return JSON.parse(localStorage.getItem(SAVEKEY)||"{}"); }catch(e){ return {}; } }
 function saveAll(o){ try{ localStorage.setItem(SAVEKEY,JSON.stringify(o)); }catch(e){} }
 function persist(){ const all=loadAll(); if(TABS.length){ all.tabs=TABS; all.active=Math.max(0,TABS.indexOf(ST)); all.enc=ENC; all.layout=LAYOUT; } all.current=ST; all.auto=AUTO; saveAll(all); }
-function migrate(s){ (s.items||[]).forEach(o=>normMods(o)); (s.clothes||[]).forEach(c=>normMods(c)); const d=newState(); for(const k in d){ if(s[k]===undefined) s[k]=d[k]; else if(d[k]&&typeof d[k]==="object"&&!Array.isArray(d[k])){ for(const kk in d[k]) if(s[k][kk]===undefined) s[k][kk]=d[k][kk]; } } if(!s.uid) s.uid=uid(); if(!Array.isArray(s.incoming)) s.incoming=[]; return s; }
+function migrate(s){ (s.items||[]).forEach(o=>normMods(o)); ["chars","traits"].forEach(k=>(s[k]||[]).forEach(o=>{ const e=BYKEY[o.key]; if(e&&e.v&&o.v==null) o.v=e.v[1]; })); (s.clothes||[]).forEach(c=>normMods(c)); const d=newState(); for(const k in d){ if(s[k]===undefined) s[k]=d[k]; else if(d[k]&&typeof d[k]==="object"&&!Array.isArray(d[k])){ for(const kk in d[k]) if(s[k][kk]===undefined) s[k][kk]=d[k][kk]; } } if(!s.uid) s.uid=uid(); if(!Array.isArray(s.incoming)) s.incoming=[]; return s; }
 
 // a part held only by Restraint Pacification Equipment (no Grapple on it) doesn't count as Bound for Evasion or movement while
 // restraintFree is on (an effect flag: Flight, Levitation; or a rule, possibly a function of st: Wondrous Wings)
@@ -216,11 +216,11 @@ function compute(st){
   for(const [o,e] of owned){
     if(o.on===false||!e) continue;
     for(const p of entryParts(e,o)) addPart(p[0],p[1],p[2],p[3],e.n);
-    if(e.n==="Multi-Armed"){ for(let i=1;i<=(o.v|0);i++) addPart("Extra Arm "+i,20,-5,null,e.n); }
-    if(e.n==="Multi-Legged"){ for(let i=1;i<=(o.v|0);i++) addPart("Extra Leg "+i,20,-10,null,e.n); }
-    if(e.n==="Multi-Headed"){ for(let i=1;i<=(o.v|0);i++) addPart("Extra Head "+i,20,-40,null,e.n); }
-    if(e.n==="Multi-Tailed"){ for(let i=1;i<=(o.v|0);i++) addPart("Tail "+(i+1),20,-20,"SEN_TAIL",e.n); }
-    if(e.n==="Multi-Tentacled"){ for(let i=1;i<=(o.v|0);i++) addPart("Tentacle "+(i+1),20,-20,"SEN_TENT",e.n); }
+    if(e.n==="Multi-Armed"){ for(let i=1;i<=vOf(o);i++) addPart("Extra Arm "+i,20,-5,null,e.n); }
+    if(e.n==="Multi-Legged"){ for(let i=1;i<=vOf(o);i++) addPart("Extra Leg "+i,20,-10,null,e.n); }
+    if(e.n==="Multi-Headed"){ for(let i=1;i<=vOf(o);i++) addPart("Extra Head "+i,20,-40,null,e.n); }
+    if(e.n==="Multi-Tailed"){ for(let i=1;i<=vOf(o);i++) addPart("Tail "+(i+1),20,-20,"SEN_TAIL",e.n); }
+    if(e.n==="Multi-Tentacled"){ for(let i=1;i<=vOf(o);i++) addPart("Tentacle "+(i+1),20,-20,"SEN_TENT",e.n); }
   }
   C.parts=parts;
   // an Enemy Horde: every body part's HP × the number of members (Base Mechanics p.91)
@@ -398,7 +398,7 @@ function compute(st){
   const exposedInfo=coverage(st);
   const soulCount=st.chars.filter(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].b==="Soul").length;
   const bstr=name=>{ const o=st.bc.find(x=>BYKEY[x.key]&&BYKEY[x.key].n===name); return o?(o.temp??o.str)|0:0; };
-  const mkEnv=(SS,o)=>({V:+((o&&o.v)||0),BPD:SS.BPD,HPMAX:totalHPmax,HPMAIN:maxOf("Main Body"),MMMAX:SS.MM,APMAX:SS.AP,WCMAX:SS.WC,WEIGHT:weight,PP:PP,PPT:pptier(PP),HAIRCUR:st.cur.hair|0,CDLOST:Math.max(0,cdMaxTotal-cdCurTotal),EXPOSED:exposedInfo.idolExposed,COVERED:exposedInfo.idolCovered,SOULS:soulCount,LEGSBOUND:legs.filter(p=>st.bound[p.n]||hpOf(p.n)<=0).length,BSTR:bstr,floor:Math.floor,ceil:Math.ceil,max:Math.max,min:Math.min,abs:Math.abs});
+  const mkEnv=(SS,o)=>({V:vOf(o),BPD:SS.BPD,HPMAX:totalHPmax,HPMAIN:maxOf("Main Body"),MMMAX:SS.MM,APMAX:SS.AP,WCMAX:SS.WC,WEIGHT:weight,PP:PP,PPT:pptier(PP),HAIRCUR:st.cur.hair|0,CDLOST:Math.max(0,cdMaxTotal-cdCurTotal),EXPOSED:exposedInfo.idolExposed,COVERED:exposedInfo.idolCovered,SOULS:soulCount,LEGSBOUND:legs.filter(p=>st.bound[p.n]||hpOf(p.n)<=0).length,BSTR:bstr,floor:Math.floor,ceil:Math.ceil,max:Math.max,min:Math.min,abs:Math.abs});
   for(const [k,expr,src,o,scale] of fpend){ let v=evalExpr(expr,mkEnv(S0,o)); if(scale) v=scale(k,v); const p=parseKey(k); if(p.op!=="+"&&v<=1&&k.includes("*")&&v===1) continue; add(k,v,src+" [= "+expr+"]",{formula:1}); }
   // encumbrance (needs WC)
   let T1=totals(C.contrib); let S1=statsFrom(T1);
@@ -466,6 +466,11 @@ function zoneUseParts(st,C){ const g=st.id.genitals; return [["Mouth","Mouth (Or
   .map(([v,l])=>{ const p=v!=="Mouth"&&C.cov.parts[ZONE_PART[USE_ZONE[v]]]; return [v,l+(p&&p.covered?" (covered)":"")]; }); }
 function clothPenaltyFor(C,zone){ const part=ZONE_PART[zone]; if(!part) return {v:0,txt:"no clothing"}; const c=C.cov.parts[part]; if(!c||!c.covered||!c.top) return {v:0,txt:"Exposed"}; if(c.top.armor) return {v:0,txt:"Armor ("+c.top.name+"): immune to Lewd",armor:true}; const lay=c.top.layer; return {v:LAYER_SEN[lay]||0,txt:lay+" ("+c.top.name+")"}; }
 
+// Evasion while Bound (Base Mechanics, Bound Limb Consequences, humanoid chart): [row, arms bound (0 / 1 / 2 = both or more), legs bound
+// (0 / 1 / 2 = both or all), % reduction]. "All Arms & Legs", "One Arm & Both Legs" fall in the both-legs row
+const BOUND_EVA=[["One Arm",1,0,20],["Both Arms",2,0,40],["One Leg",0,1,60],["One Arm & One Leg",1,1,80],["Both Arms & One Leg",2,1,80],["Both Legs",null,2,100]];
+// an entry's count (o.v); unset counts as its minimum, as its field shows
+const vOf=o=>+((o&&(o.v??((BYKEY[o.key]||{}).v||[])[1]))||0);
 function computeDice(st,C,F,S){
   const t=st.id.type, D={}, why={};
   const pp=st.cur.pp;
@@ -504,21 +509,18 @@ function computeDice(st,C,F,S){
   // binding → evasion dice
   const iceB=re=>C.parts.filter(p=>re.test(p.n)&&st.bound[p.n]&&(((st.boundBy||{})[p.n]||{}).ice||boundFree(st,p.n))).length;   // Glacialis Ice keeps Evasion; so do Restraints for boundFree
   const aB=C.armsBound-iceB(/Arm/), lB=C.legsBound-iceB(/Leg/), legsN=C.parts.filter(p=>/Leg/.test(p.n)).length, armsN=C.parts.filter(p=>/Arm/.test(p.n)).length;
-  let bf=1, blab="";
-  if(st.bound["Head"]&&!boundFree(st,"Head")||st.bound["Snake Body"]&&!boundFree(st,"Snake Body")) { bf=0; blab=st.bound["Head"]?"Head bound":"Snake Body bound"; }
-  else if(regRule(st,"multiLegged")&&lB>0){ bf=0; blab="Multi-Legged: a leg is bound"; }
-  else if(aB||lB){
-    const bothL=legsN>0&&lB>=2, oneL=lB===1, bothA=armsN>0&&aB>=2, oneA=aB===1;
-    if(bothL) { bf=0; blab="Both legs bound"; }
-    else if(oneA&&oneL||bothA&&oneL){ bf=0.2; blab=(bothA?"Both arms":"One arm")+" & one leg bound"; }
-    else if(bothA&&!regRule(st,"multiArmed")){ bf=0.6; blab="Both arms bound"; }
-    else if(oneA&&!regRule(st,"multiArmed")){ bf=0.8; blab="One arm bound"; }
-    else if(oneL){ bf=0.4; blab="One leg bound"; }
-  }
-  for(const p of C.parts){ if(/Tail/.test(p.n)&&st.bound[p.n]&&!/Snake/.test(p.n)){ bf=0; blab="Tail bound"; } if(/Tongue/.test(p.n)&&st.bound[p.n]){ bf=0; blab="Tongue bound"; } }
-  if(st.bound.Hair&&!regRule(st,"tangledHair")){ bf=0; blab="Hair bound"; }
-  if(bf!==1&&!regRule(st,"boundEvaFree")){ D.EVAraw=D.EVA; D.EVA=Math.round(D.EVA*bf); why.bound=blab+(bf?" (×"+bf+")":" (Evasion disabled)"); }
-  if(D.EVA&&C.parts.some(p=>/Horn/.test(p.n)&&st.bound[p.n])&&!regRule(st,"boundEvaFree")){ D.EVAraw=D.EVAraw||D.EVA; D.EVA=fl(D.EVA/2); why.horn="Horn bound (Evasion halved)"; }
+  // the chart's reduction in percent (BOUND_EVA): the Evasion die × (100 − %) ÷ 100, rounded down; 100% is Disabled. Multi-Armed: arms don't count
+  // (−10 Evasion each instead, in its data), legs follow the leg rows; Multi-Legged: any bound leg disables it
+  let pct=0, blab="";
+  if(st.bound["Head"]&&!boundFree(st,"Head")||st.bound["Snake Body"]&&!boundFree(st,"Snake Body")){ pct=100; blab=st.bound["Head"]?"Head bound":"Snake Body bound"; }
+  else if(regRule(st,"multiLegged")&&lB>0){ pct=100; blab="Multi-Legged: a leg is bound"; }
+  else if(aB||lB){ const arms=regRule(st,"multiArmed")?0:Math.min(2,aB), legs=lB<=0?0:lB>=2||lB>=legsN?2:1;
+    const row=BOUND_EVA.find(r=>r[1]===arms&&r[2]===legs)||BOUND_EVA.find(r=>r[1]===null&&r[2]===legs); if(row){ pct=row[3]; blab=row[0]+" bound"; } }
+  for(const p of C.parts){ if(/Tail/.test(p.n)&&st.bound[p.n]&&!/Snake/.test(p.n)){ pct=100; blab="Tail bound"; } if(/Tongue/.test(p.n)&&st.bound[p.n]){ pct=100; blab="Tongue bound"; } }
+  if(st.bound.Hair&&!regRule(st,"tangledHair")){ pct=100; blab="Hair bound"; }
+  if(pct&&!regRule(st,"boundEvaFree")){ const was=D.EVA; D.EVAraw=was; D.EVA=fl(was*(100-pct)/100); why.bound=blab+" −"+pct+"%"+(D.EVA?" (d"+was+" → d"+D.EVA+")":" (Evasion disabled)"); }
+  // Horny: a bound Horn halves it (−50%, rounded down)
+  if(D.EVA&&C.parts.some(p=>/Horn/.test(p.n)&&st.bound[p.n])&&!regRule(st,"boundEvaFree")){ D.EVAraw=D.EVAraw||D.EVA; const was=D.EVA; D.EVA=fl(was*50/100); why.horn="Horn bound −50% (d"+was+" → d"+D.EVA+")"; }
   D.BAR=regReduce("barrierDice",st,0);
   if(st.status.some(s=>s.name==="Heartache")&&D.BAR){ D.BAR=0; why.heart="Heartache: can't use Mana (no Barrier Rolls or Spells)"; }
   // a Barrier Roll needs a limb that isn't bound (rule motionless: casting without limbs); Barrier Burst is paid in Mana, not rolled

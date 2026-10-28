@@ -5,8 +5,10 @@
 // (the last 10), restored from its own screen.
 
 // settings saved with the browser data (all.settings): what a copied Roll Summary holds, and whether a code may be imported twice
-const SETTINGS={copyFormat:"qc",importDupBlock:true};
+const SETTINGS={copyFormat:"i",importDupBlock:true};
 try{ Object.assign(SETTINGS,loadAll().settings||{}); }catch(e){}
+// v0.5.5.3: the default is the importable summary only; a format kept from before counts only if someone picked it (copyFormatChosen)
+if(!SETTINGS.copyFormatChosen) SETTINGS.copyFormat="i";
 { const old={both:"qc",text:"q",code:"c"}; if(old[SETTINGS.copyFormat]) SETTINGS.copyFormat=old[SETTINGS.copyFormat]; }   // v0.5.0 / v0.5.1 values
 const COPY_FMT=[["qc","Quick summary + code"],["q","Quick summary only"],["c","Code only"],["ic","Importable summary + code"],["i","Importable summary only"]];
 { const ps=persist; persist=function(){ ps.apply(this,arguments); const all=loadAll(); all.settings=SETTINGS; saveAll(all); }; }
@@ -138,6 +140,12 @@ function fxWrap(name){ const f=ACT[name]; if(typeof f!=="function") return; ACT[
     if(ch){ const code=encCode({kind:"fx",from:tabName(me),target:tabName(A),changes:ch}); me.log.unshift({title:"Reactionary effects on "+tabName(A),body:fxText(ch)+" (click to copy the code for "+tabName(A)+"'s sheet)",turn:me.cur.turn,t:Date.now(),code}); if(ST===me) render(); }
     return r; }; }
 ["incAccept","incDefend","incNegate","incParry","incDodgedOther","incDTF","incRx"].forEach(fxWrap);
+// Damage Negation dice asked before Accept (and before a reaction that rolls one, rx.dnPlan) unless they roll themselves (AUTO dnAuto)
+function dnWrap(name,planOf){ const f=ACT[name]; if(typeof f!=="function") return; ACT[name]=function(el){ const run=v=>{ DN_VALS=v; try{ return f.apply(this,[el]); } finally{ DN_VALS=null; } };
+  if(auto("dnAuto")||!el||!el.dataset) return run(null); const p=(ST.incoming||[]).find(x=>x.id===el.dataset.id); const plan=p?planOf(p,el):[]; if(!plan.length) return run(null);
+  return dnAskDice(plan,(p.from||"")+"'s "+(p.label||"roll")+": Damage Negation dice").then(v=>{ if(v===null) return; run(v); }); }; }
+dnWrap("incAccept",p=>dnPlan(p));
+dnWrap("incRx",(p,el)=>{ const r=RX[el.dataset.n]; return r&&typeof r.dnPlan==="function"?r.dnPlan(p):[]; });
 
 // ---- the clipboard: Roll Summaries, log lines, the import box
 Object.assign(ACT,{
@@ -146,7 +154,7 @@ Object.assign(ACT,{
   importOpen(){ $("#modal").innerHTML=`<div class="box" style="max-width:560px"><h3 style="margin-top:0">Import a roll</h3><p class="small muted">Paste a Roll Summary, a combat-log line or a code copied from another copy of the sheet. The roll goes to the open character whose name matches its target, otherwise to the active one (${esc(tabName(ST))}). Reactionary-effect codes apply to the active character.</p><textarea id="importBox" rows="6" style="width:100%"></textarea><div class="flex" style="margin-top:10px"><button class="sm" data-a="importClip">Paste from clipboard</button><button class="primary" data-a="importGo" style="margin-left:auto">Import</button><button data-a="closeModal">Cancel</button></div></div>`; $("#modal").hidden=false; },
   async importClip(){ try{ const t=await navigator.clipboard.readText(); $("#importBox").value=t; }catch(e){ note("The browser didn't allow reading the clipboard: paste with Ctrl+V instead."); } },
   importGo(){ const t=($("#importBox")||{}).value||""; if(importText(t)) $("#modal").hidden=true; },
-  copyFmtSet(el){ SETTINGS.copyFormat=el.value; persist(); },
+  copyFmtSet(el){ SETTINGS.copyFormat=el.value; SETTINGS.copyFormatChosen=true; persist(); },
   importDupSet(el){ SETTINGS.importDupBlock=el.checked; persist(); }
 });
 // Ctrl+V anywhere outside a text field with a code on the clipboard imports it

@@ -34,6 +34,7 @@
 //                  raw          fxRaw               raw, dice, type          [raw, note] or a new raw
 //                  damageX      elemDmgX            imbues                   {x, txt} damage multiplier
 //                  afterRoll    doCombatRoll        result, sent [[t, P]]    —
+//                  spellCast    doCombatRoll (a Trait Spell cast as a Neutral Action, no roll)   Spell name   —
 //                  rollAborted  doCombatRoll        —                        —      (the roll didn't happen)
 //                  apCost       apCostOf            AP, Spell, trait Spell   AP
 //                  manaCost     manaAdj             cost, spell?             cost
@@ -152,6 +153,7 @@
 //                  trackerUI    trackersHTML        —                        HTML (buttons on the Trackers card)
 //                  rxButtons    rxButtons           p                        HTML (buttons beside Accept)
 //   UI             rollUI       moreRollUI          roll type, trait Spell, roll   HTML
+//                  vAuto        entry rows / sync   st, o                    the entry's count (o.v) when an option sets it (field locked); vAutoWhy: its note
 //                  spellForm    doCombatRoll (a Combat Spell cast in this form: roll.spForm = the record's name)   {dice, noMods, noImbue, dmgX(), info()}
 //                  entryUI      entryControls (own Characteristic / Trait row)  list, row index   HTML under the row's tier selects
 //                  rowUI        bcRowHTML (own row) row index                HTML under the row's buttons
@@ -195,13 +197,13 @@
 // imbue → IMBUE (an Elemental imbue: rolls, send, flipPen, corrupt, spellOnly (its ATT means Combat Spells only), land).
 const REGS={}; let REG_N=0; const REG_ALWAYS={}, REG_AURA={}, REG_APPLIED={};
 const REG_BEFORE=new Set(["block","preRoll","sensPre","sync","clothHitBefore","effectIn"]);
-const REG_HOOKS=["heldSlots","mods","dice","caps","tierGate","tempMods","itemWeightX","noSacrifice","sync","block","preRoll","raw","damageX","afterRoll","rollAborted","apCost","manaCost","send","targeted","chain","targetPen","diceVs","diceAgainst","landed","struck","damaged","defended","missed","accepted","curseInflicted","effectIn","statusAdded","sensPre","sensPost","sensResult","ejac","semen","cum","clothHitBefore","clothHit","clothHitBy","itemEPD","peApplied","turnStart","battleStart","battleEnd","rest","moved","rollUI","rowUI","bcRowUI","immuneTest",
+const REG_HOOKS=["spellCast","heldSlots","mods","dice","caps","tierGate","tempMods","itemWeightX","noSacrifice","sync","block","preRoll","raw","damageX","afterRoll","rollAborted","apCost","manaCost","send","targeted","chain","targetPen","diceVs","diceAgainst","landed","struck","damaged","defended","missed","accepted","curseInflicted","effectIn","statusAdded","sensPre","sensPost","sensResult","ejac","semen","cum","clothHitBefore","clothHit","clothHitBy","itemEPD","peApplied","turnStart","battleStart","battleEnd","rest","moved","rollUI","rowUI","bcRowUI","immuneTest",
   "hurt","defeat","bound","lewdHit","sensSkip","sensMid","sensPenalty","ejacMana","corrGainX","imbueAllow","rxBlock","elemSure","itemTargets","itemTargetHit","equipDeny","staysAirborne","milkStore","milkGuard","milk","autoReact","upkeep","burstPay","abilityUsed","inflicted","spGain","curseOn","armorDN","semenGuard","restBlock","ppChange","pp100","moveBlock","curseLimit","cursePlaced","resistCurse","curseControls",
   "afterHit","animaHit","trueOut","trueImmune","trueParts","trueTaken","trueDealt","sensSkipPost","orgasm","ejacRow","ejacGift","cumInto","lactResist","releaseBlock","releaseBlockBy",
   "resizeKeep","moveStop","companions","trapImmune","corrWatch","groupMods","actGate","targets","grantOut","grantIn","imbueMax","imbueCap","imbueCombo","physStatus","imbueCost","castCost","castBlock","castPaid",
   "coverMana","voiced","chargeCushion","chargeAttract","shadowFree","feedMilk","copyKeep","carryAP","techPart","trackerUI","rxButtons","moveCost",
   "extraWeight","barrierDice","senDice","animaPay","chargeSpell","clothRepaired","offensiveRoll","lactManaFree","defeatGuard","blessingDrop","rangeOK","rangeMod","elemTaken","epGain","barrierResult","defendResult"];
-const REG_SLOTS=new Set(REG_HOOKS.concat(["name","book","order","orders","note","spellForm","commit","immune","aura","always","onSpecial","onSpecialUsed","onSpell","onSpellCast","onAbility","boostScale","rules","boostRules","boosts","boostKey","boostTier","prompts","trackers","actions","manualUI","rowStatus","entryUI",
+const REG_SLOTS=new Set(REG_HOOKS.concat(["name","book","order","orders","note","spellForm","vAuto","vAutoWhy","commit","immune","aura","always","onSpecial","onSpecialUsed","onSpell","onSpellCast","onAbility","boostScale","rules","boostRules","boosts","boostKey","boostTier","prompts","trackers","actions","manualUI","rowStatus","entryUI",
   "ability","special","spell","spellFx","spellLand","spellMulti","reaction","curse","manual","apOnly","advanced","imbue","blessing","boosts",
   "item","proficiency","use","equip","unequip","dropped","itemUI","applied","worn","peUI","peActions","stack","peStr","itemOpts","equipBlock","wornImmune","itemHit","destroyed"]));   // the last line: Item slots (reg/item.js)
 const REG_BOOKS=["Body","Soul","Physical","Magic","BCTrait","Blessing","Curse","Item"];

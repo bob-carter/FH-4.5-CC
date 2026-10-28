@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.5.5.2",
+  "version": "0.5.5.3",
   "changelog": [
+    {
+      "v": "0.5.5.3",
+      "date": "2026-10-28",
+      "notes": [
+        "Bugfixes: Sloth offers its repeat after Spells too; entry counts left at their minimum count (Multi-Armed, Multi-Tailed …); Multi-Tailed Immediate has all nine tails, Gradual one more every three levels; current AP follows Max AP; Indomitable shows a Resistance contest instead of Evasion (none against Attacks)",
+        "Swift Form: on by default, for every roll on the Attack dice against Near opponents (Attack specials and Spells too), not while Evasion is disabled; copied rolls default to the importable summary",
+        "Evasion while Bound: the rulebook chart as percentages, rounded down (Multi-Armed arms no longer count)",
+        "Damage Negation dice are asked for when a hit is accepted (armor, Natural Armor, Shield; Roll for me), with an Automation setting to let them roll themselves",
+        "Held items have to be on a limb: those without one are put away; the Combat Dashboard has the limb picker; picking a weapon picks its limb and the reverse"
+      ]
+    },
     {
       "v": "0.5.5.2",
       "date": "2026-10-28",

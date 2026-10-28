@@ -33,11 +33,16 @@ function defenseChain(p,tC,tst){
 }
 const OUT_TEXT={ATT:p=>p.dmg+" damage to "+p.part, SPELL:p=>p.dmg+" Spell Damage to "+p.part, GRA:p=>p.part+" Bound (Bound Roll Strength "+p.bstr+")", LEW:p=>"Lewd: Sensitivity Roll on "+(ZONENAME[p.zone]||p.zone), VIO:p=>"Violate: "+(holeFor(p.zone)||ZONENAME[p.zone]||p.zone)+" penetration +1 stage and a Sensitivity Roll", CUR:p=>"Curse lands"};
 
+// the contest buttons as [defence sent, roll shown]: with rule indomitable, Evasion / Escape / Struggle are rolled as Resistance (incDefend),
+// so they show as one Resistance button; against Attacks and Spells there is none (its reaction negates damage instead); none if that roll is Disabled
+function contestKeys(p,next){ if(!regRule(ST,"indomitable")) return next.map(k=>[k,k]); const out=[]; let res=false;
+  for(const k of next){ if(!["EVA","ESC","STR"].includes(k)){ out.push([k,k]); continue; } if(k==="EVA"&&["ATT","SPELL"].includes(p.type)) continue; if(res||C.dice.disabled.has(k)) continue; res=true; out.push([k,"RES"]); }
+  return out; }
 function renderIncoming(){
   const L=ST.incoming||[]; if(!L.length) return "";
   return `<div class="card incoming" data-j="inc"><h4>⚔ Rolls against ${esc(tabName(ST))} <span class="r small muted">${L.length} pending</span></h4>${L.map(p=>{ const chain=defenseChain(p,C,ST); const next=chain[0]||[];
     return `<div class="prompt"><b>${esc(p.from)}</b> rolled <b>${esc(p.label)}</b> = <b>${p.total}</b>${p.top?" (top 20%)":""} at your <b>${p.cloth?esc(p.cloth.part+" clothing ("+p.cloth.name+(p.cloth.whole?", whole piece":"")+")"):esc(p.type==="VIO"?(holeFor(p.zone)||ZONENAME[p.zone]||p.zone):p.type==="LEW"?(p.part||"—")+" ("+(ZONENAME[p.zone]||p.zone)+")":(p.part||"—"))}</b>.<div class="small">If it lands: ${esc(p.cloth?clothOutText(p):p.textSpell&&p.type==="ATT"?p.textSpell+" takes effect (see its rule text)":OUT_TEXT[p.type]?OUT_TEXT[p.type](p):p.label)}.${p.tried&&p.tried.length?` <span class="muted">Already failed: ${p.tried.map(t=>esc(t)).join(", ")}.</span>`:""}</div>
-      <div class="flex" style="margin-top:6px"><button class="sm primary" data-a="incAccept" data-id="${p.id}">Accept outcome</button><button class="sm" data-a="incNegate" data-id="${p.id}">Negate</button>${next.map(k=>`<button class="sm alt" data-a="incDefend" data-id="${p.id}" data-k="${k}" title="Roll ${RNAME[k]} with this character's modifiers; ${ST.id.type==="Enemy"?"must beat":"must equal or beat"} ${p.total}">Contest: ${RNAME[k]} (d${C.dice[k]} ${sgn(C.rolls[k]?C.rolls[k].add:0)})</button>`).join("")}${reactButtons(p,next)}${rxButtons(p)}${!next.length?'<span class="small muted">No reactionary roll left to contest with.</span>':""}</div>${holdOptions(p)?`<div class="flex" style="margin-top:4px">${holdOptions(p)}</div>`:""}</div>`; }).join("")}</div>`;
+      <div class="flex" style="margin-top:6px"><button class="sm primary" data-a="incAccept" data-id="${p.id}">Accept outcome</button><button class="sm" data-a="incNegate" data-id="${p.id}">Negate</button>${contestKeys(p,next).map(([k,r])=>`<button class="sm alt" data-a="incDefend" data-id="${p.id}" data-k="${k}" title="Roll ${RNAME[r]} with this character's modifiers; ${ST.id.type==="Enemy"?"must beat":"must equal or beat"} ${p.total}${r!==k?" (Indomitable: Resistance in place of "+RNAME[k]+")":""}">Contest: ${RNAME[r]}${r!==k?" (Indomitable)":""} (d${C.dice[r]} ${sgn(C.rolls[r]?C.rolls[r].add:0)})</button>`).join("")}${reactButtons(p,next)}${rxButtons(p)}${!next.length?'<span class="small muted">No reactionary roll left to contest with.</span>':""}</div>${holdOptions(p)?`<div class="flex" style="margin-top:4px">${holdOptions(p)}</div>`:""}</div>`; }).join("")}</div>`;
 }
 
 // ---- attacker side: who a roll is aimed at (single character, a whole Group for AOE / Whirlwind Dance, everyone for Omni)
@@ -150,8 +155,27 @@ function armorTarget(st,part,pick){ if(!armorCovers(st,part)) return null; const
 // the body part a clothing part sits on
 function clothBody(st,cp){ const c=computeFor(st), m=/^([LR]) (Upper|Lower) (Arm|Leg)$/.exec(cp), b=m?(m[1]==="L"?"Left ":"Right ")+m[3]:cp==="Head"?"Head":"Main Body"; return c.parts.some(x=>x.n===b)?b:"Main Body"; }
 // an Attack lands on the armor piece on cp (ST = wearer): {txt, body: the damage the body part under it takes} or null (no piece there)
+// ---- Damage Negation dice typed in by the player (AUTO dnAuto off): DN_VALS {armor, nat, shield} for the action being resolved;
+// a die without a value is rolled. dnPlan lists the dice a hit will need, with the same conditions as the damage step
+let DN_VALS=null;
+function dnRoll(k,n){ const v=DN_VALS&&DN_VALS[k]; if(v!=null&&v!==""&&+v>=1){ DN_VALS[k+"Used"]=1; return Math.min(n,Math.max(1,+v|0)); } return rnd(n); }
+const dnTag=k=>DN_VALS&&DN_VALS[k+"Used"]?" (rolled by hand)":"";
+function dnPlan(p){ const L=[]; if(!p||p.item||!auto("recvMods")||!["ATT","SPELL"].includes(p.type)||p.textSpell||p.apb||p.ignoreDN||(p.imbue||[]).some(n=>/^Fulgur/.test(n))||!((p.dmg|0)>0)) return L;
+  let cp=p.armorAt||null; if(p.cloth){ if(p.cloth.simple||p.cloth.dress) return L; const c=outerPieceAt(ST,p.cloth.part); if(!c||c.layer!=="Armor") return L; cp=p.cloth.part; }
+  const part=C.parts.some(x=>x.n===p.part)?p.part:"Main Body"; cp=cp||armorTarget(ST,part,p.armorPart);
+  if(cp){ const n=armorDie(ST,cp,p); if(n) L.push({k:"armor",n,label:"Armor Damage Negation ("+cp+")"}); }
+  const sd=C.stats.DNEG|0; if(sd) L.push({k:"nat",n:sd,label:"Damage Negation stat (Natural Armor …)"});
+  const it=p.blockItem&&ST.items.find(o=>o.id===p.blockItem), bd=it&&itemRec(BYKEY[it.key]).blockDie; if(bd){ const n=bd(it,p); if(n) L.push({k:"shield",n,label:"Shield Damage Negation ("+itemName(it)+")"}); }
+  return L; }
+// the card: one field per die (blank = roll it for me); resolves to {k: value} or null (cancelled)
+function dnAskDice(plan,title){ return new Promise(res=>{ const m=$("#modal");
+  m.innerHTML=`<div class="box" role="dialog" aria-modal="true" style="max-width:440px"><b>${esc(title)}</b><div class="small muted" style="margin:4px 0 10px">Roll these dice and type the results; a blank field is rolled for you.</div>${plan.map((x,i)=>`<div class="flex" style="margin-top:6px"><label style="flex:1">${esc(x.label)} <b>d${x.n}</b></label><input id="dnIn${i}" class="n s" type="number" min="1" max="${x.n}" placeholder="roll"></div>`).join("")}<div class="flex" style="margin-top:14px;justify-content:flex-end"><button id="dnNo">Cancel</button><button id="dnRollAll">Roll for me</button><button class="primary" id="dnOk">Apply</button></div></div>`;
+  m.hidden=false; const done=v=>{ m.hidden=true; m.innerHTML=""; res(v); };
+  const read=()=>{ const o={}; plan.forEach((x,i)=>{ const v=$("#dnIn"+i).value; o[x.k]=v===""?null:Math.min(x.n,Math.max(1,+v|0)); }); return o; };
+  $("#dnOk").onclick=ev=>{ ev.stopPropagation(); done(read()); }; $("#dnRollAll").onclick=ev=>{ ev.stopPropagation(); done({}); }; $("#dnNo").onclick=ev=>{ ev.stopPropagation(); done(null); };
+  const f=$("#dnIn0"); if(f) f.focus(); }); }
 function armorHit(p,cp,d){ const c=armorAt(ST,cp); if(!c) return null; let n=0, txt="";
-  if(!p.ignoreDN&&!(p.imbue||[]).some(x=>/^Fulgur/.test(x))&&auto("recvMods")&&d>0){ const ad=armorDie(ST,cp,p); if(ad){ n=Math.min(d,rnd(ad)); txt="Armor Damage Negation (d"+ad+"): "+n+" negated · "; } }
+  if(!p.ignoreDN&&!(p.imbue||[]).some(x=>/^Fulgur/.test(x))&&auto("recvMods")&&d>0){ const ad=armorDie(ST,cp,p); if(ad){ n=Math.min(d,dnRoll("armor",ad)); txt="Armor Damage Negation (d"+ad+dnTag("armor")+"): "+n+" negated · "; } }
   const a=d-n, was=effCd(c,cp); hitCloth(c,cp,a); txt+=ST.ui.lastHit; const absorbed=a>0&&effCd(c,cp)===was&&was>0;   // SP took the hit: nothing reaches the body
   return {txt,body:absorbed?0:fl(a/4)}; }
 function recvAdj(type,d,p){ if(!auto("recvMods")) return {d,txt:""}; if(regRule(ST,"directImmuneZeroPP")&&ST.cur.pp===0) return {d:0,txt:" (Godly: immune to Direct Damage at 0 PP)"};
@@ -241,7 +265,7 @@ const ENC_ACT={
       // armor Damage Negation and the Damage Negation stat (Natural Armor, Scaly Defense): Physical Attacks only; not Armor Piercing / Fulgur
       let armored=false; if((p.type==="ATT"||p.type==="SPELL")&&!p.textSpell&&!p.apb&&d>0){ const cp=p.armorAt||armorTarget(ST,part,p.armorPart); HIT_FROM=p; let h; try{ h=cp&&armorHit(p,cp,d); } finally{ HIT_FROM=null; } if(h){ armored=true; msg+=h.txt+" · "+part+" takes ¼ through the armor · "; d=h.body; } }
       // the Damage Negation stat (Natural Armor …): Attacks and Combat Spells
-      if((p.type==="ATT"||p.type==="SPELL")&&!p.textSpell&&!p.apb&&!p.ignoreDN&&!(p.imbue||[]).some(n=>/^Fulgur/.test(n))&&auto("recvMods")&&d>0){ const sd=C.stats.DNEG|0; const n=sd?rnd(sd):0; if(sd){ const was=d; d=Math.max(0,d-n); msg+="Damage Negation (d"+sd+"): "+Math.min(n,was)+" negated · "; } }
+      if((p.type==="ATT"||p.type==="SPELL")&&!p.textSpell&&!p.apb&&!p.ignoreDN&&!(p.imbue||[]).some(n=>/^Fulgur/.test(n))&&auto("recvMods")&&d>0){ const sd=C.stats.DNEG|0; const n=sd?dnRoll("nat",sd):0; if(sd){ const was=d; d=Math.max(0,d-n); msg+="Damage Negation (d"+sd+dnTag("nat")+"): "+Math.min(n,was)+" negated · "; } }
       const rd=p.ignoreDN?{d:d+((p.type==="SPELL"?C.stats.SDR:C.stats.PDR)|0),txt:" (Fulgur: Damage Negation ignored)"}:recvAdj(p.type,d,p); d=rd.d; const fh=fxOnHit(part,d); d=fh[0]; rd.txt+=fh[1]; const half=auto("recvMods")&&!p.ignoreDN&&!p.apb&&C.cyber.parts.has(part)&&CY_HALVE.test(part); if(half) d=fl(d/2); { const md=moreDamage(p,part,d); d=md.d; msg+=md.txt; } const AC=A0&&A0!==ST&&isAlly(A0,ST)&&regRule(A0,"aggressiveCare")&&p.pct!=null&&p.pct>0.2?(p.pct>0.8?4:p.pct>0.6?3:p.pct>0.4?2:1):0;
       if(AC){ const hl=d*AC; ST.hp[part]=Math.min(C.maxOf(part),C.hpOf(part)+hl); msg+=part+" +"+hl+" HP (Aggressive Care: "+d+" × "+AC+")"; d=0; } else { ST.hp[part]=Math.max(0,C.hpOf(part)-d); if(d||!p.trueDmg) msg+=part+" −"+d+" HP"+rd.txt+(half?" (cybernetic: halved)":""); } p._dealt=d; if(d>0) msg+=heldHitDrop(ST,part,p.blockItem,armored); msg+=heldTargetDrop(ST,part); if(d>0&&regRule(ST,"adaptive")) ST.cur.adaptPart=part;
       (p.multiParts||[]).filter(x=>x!==part&&C.parts.some(q=>q.n===x)).forEach(x=>{ ST.hp[x]=Math.max(0,C.hpOf(x)-d); msg+=" · "+x+" −"+d+" HP"; });

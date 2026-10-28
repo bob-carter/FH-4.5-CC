@@ -1,6 +1,13 @@
 // ======================= ACTIONS =======================
 const rnd=n=>1+Math.floor((window.__testRand?window.__testRand():Math.random())*Math.max(1,n));
-function commit(){ advHooks(); sonSync(ST); TABS.forEach(armorSplit); TABS.forEach(heldSweep); TABS.forEach(bcWatch); TABS.forEach(virginWatch); persist(); render(); }
+const AP_SEEN=new WeakMap();
+// only a change of the character's entries (added, removed, switched, a count or option changed) moves current AP; Max AP changes from
+// binding, effects or statuses don't
+const apSig=st=>[st.chars,st.traits,st.bc].map(L=>(L||[]).map(o=>o.key+":"+(o.v??"")+":"+(o.tier|0)+":"+(o.tier2|0)+":"+(o.on===false?0:1)).join(",")).join("|");
+function apFollow(st){ const mx=compute(st).stats.AP|0, sig=apSig(st), was=AP_SEEN.get(st); AP_SEEN.set(st,{mx,sig}); if(!was||was.sig===sig||was.mx===mx) return; st.cur.ap=mx>was.mx?(st.cur.ap|0)+(mx-was.mx):Math.min(st.cur.ap|0,mx); }
+// the first drawing of a character records its Max AP, so the next change can be followed
+{ const rd=render; render=function(){ TABS.forEach(t=>{ if(!AP_SEEN.has(t)) AP_SEEN.set(t,{mx:compute(t).stats.AP|0,sig:apSig(t)}); }); return rd.apply(this,arguments); }; }
+function commit(){ advHooks(); sonSync(ST); TABS.forEach(armorSplit); TABS.forEach(heldSweep); TABS.forEach(apFollow); TABS.forEach(bcWatch); TABS.forEach(virginWatch); persist(); render(); }
 function log(title,body,mods,cls){ ST.log.unshift({title,body,mods,cls,turn:ST.cur.turn,t:Date.now()}); if(ST.log.length>500) ST.log.length=500; }
 function prompt_(title,text,btns){ ST.prompts=ST.prompts.filter(p=>p.title!==title); ST.prompts.push({id:uid(),title,text,btns}); if(ST.prompts.length>8) ST.prompts.shift(); }
 function setPath(path,val){
@@ -24,6 +31,8 @@ function afterBind(path,val){
   if(path.startsWith("hpMax.")){ const p=path.slice(6); if(ST.hp[p]!==undefined&&ST.hp[p]>val) ST.hp[p]=val; }
   if(path==="lvl.level"&&val<1) ST.lvl.level=1;
   if(path==="roll.vs"&&ST.roll.counter&&val!==ST.roll.counter.vs) ST.roll.counter=null;
+  if(path==="roll.weapon"&&val){ const w=ST.items.find(o=>o.id===val), lp=w&&slotParts(w.slot).find(x=>C.parts.some(q=>q.n===x)); if(lp) ST.roll.part=lp; }
+  if(path==="roll.part"&&val){ const w=heldNow(ST).find(o=>itemIs(o,"weapon")&&slotParts(o.slot).includes(val)); if(w) ST.roll.weapon=w.id; }
   { const m=path.match(/^items\.(\d+)\.eq$/); if(m&&val){ const o=ST.items[+m[1]], R=o&&REGS[(BYKEY[o.key]||{}).n]; const why=(R&&typeof R.equipBlock==="function"?regSafe(R,"equipBlock",()=>R.equipBlock(ST,o)):"")||(REG_N&&o?regFirst("equipDeny",ST,o):""); if(why){ o.eq=false; note(why); return; } if(o){ const h=heldAssign(ST,o); if(h){ o.eq=false; note(h+"."); return; } } } }   // equipDeny: the character can't equip it (Handicapped); twoArms: held in both Arms
   { const m=path.match(/^items\.(\d+)\.slot$/); if(m) heldSwap(ST,ST.items[+m[1]]); }
   { const m=path.match(/^items\.(\d+)\.eq$/); if(m) itemEvent(ST,ST.items[+m[1]],val?"equip":"unequip"); }
@@ -67,9 +76,9 @@ function doCombatRoll(){ HID_E=null; SENT_LAST=[];
   if((spell||ts)&&R.womb&&womanhoodOK()){ ST.cur.freeMana=1; ST.cur.wombCast=1; const tier=spell?spell.tier:tsTier(ts), tp=ts?tsType(ts):(R.spType||"Single"); const v=(WOMB_COST[tier]||[0,0,0])[["Single","AOE","Omni"].indexOf(tp)]|0; ST.cur.mrDebtNext=(ST.cur.mrDebtNext|0)+v; log("Womanhood","Cast with the Womb: 0 AP, 0 Mana · MR −"+v+" next turn"); }
   { const g=actGate(key,spell,ts); if(g==="fatigue"){ ST.cur.fatigue=1; log("Fatigue","Failed Resistance: this Spell costs double Mana"); } else if(g){ log("✕ Action lost",g); if(OFFR.includes(key)&&auto("actAP")&&ST.cur.ap>0) ST.cur.ap--; commit(); return; } }
   if(ts&&!key){ const c=manaAdj(tsMana(ts),true); if(auto("spellMana")&&!canPay(c)){ log("✕ Not enough "+(payWith()==="MM"?"Mana":payWith()),ts.name+" costs "+c); commit(); return; } if(ST.status.some(s=>s.name==="Heartache")){ log("✕ Heartache","Can't use Mana: Spells are unavailable"); commit(); return; }
-    if(auto("spellMana")) payMana(c); const w=ST.cur.wombCast?0:apCostOf(null,ts); delete ST.cur.wombCast; let apT=""; if(auto("actAP")&&w&&ST.cur.ap>0){ ST.cur.ap=Math.max(0,ST.cur.ap-w); apT=" · −"+w+" AP"; ST.cur.discount=0; }
+    if(auto("spellMana")) payMana(c); const w=ST.cur.wombCast?0:apCostOf(null,ts); delete ST.cur.wombCast; let apT=""; if(ST.roll.autoAP!==false&&auto("actAP")&&w&&ST.cur.ap>0){ ST.cur.ap=Math.max(0,ST.cur.ap-w); apT=" · −"+w+" AP"; ST.cur.discount=0; }
     const fx=spellFx(ts)+castFx(ts,c); talismanUse(tsTier(ts)); clearSpellFlags(); ST.cur.actedTurn=ST.cur.turn;
-    log("Spell: "+ts.name,tsTier(ts)+" "+tsType(ts)+" (Neutral Action) · −"+c+" "+(payWith()==="MM"?"Mana":payWith())+apT+(fx||" · apply its effect from the rule text")); commit(); return; }
+    log("Spell: "+ts.name,tsTier(ts)+" "+tsType(ts)+" (Neutral Action) · −"+c+" "+(payWith()==="MM"?"Mana":payWith())+apT+(fx||" · apply its effect from the rule text")); if(REG_N) regFire("spellCast",ST,ts.name); commit(); return; }
   let dice=R.override?(+R.ovr||1):type==="SHD"?100:type==="CHA"?chaDice():type==="CUSTOM"?100:(sk?d[sk]:0);
   if(type==="BAR") dice=R.override?(+R.ovr||1):d.BAR;
   if(ST.cur.anima&&OFFR.includes(key)&&!R.override) dice=d.RES||dice;
@@ -106,7 +115,7 @@ function doCombatRoll(){ HID_E=null; SENT_LAST=[];
     if(OFFR.includes(key)&&/Arm/.test(R.part)&&C.hpOf(R.part)<=0&&!(key==="GRA"&&regRule(ST,"deathGrip"))){ div+=2; lines.push("÷2 "+R.part+" at 0 HP"); mulL.push({src:R.part+" at 0 HP",op:"/",v:2}); }
   }
   const mo=ST.chars.find(o=>BYKEY[o.key]&&BYKEY[o.key].n==="Master of One"&&o.on!==false);
-  if(swift) lines.push("Swift Form: Attack rolled with Evasion dice & modifiers");
+  if(swift) lines.push("Swift Form: rolled with Evasion dice & modifiers");
   let factor=factorOf(mul,div); if(sk&&C.g(sk).zero) factor=0;
   if(mo&&key){ const r=(tierOf(BYKEY[mo.key],mo,1)[5]||{}).static100; if(r&&r!==key){ factor=factorOf(mul,div+2); lines.push("÷2 Master of One (not chosen roll)"); mulL.push({src:"Master of One (not chosen roll)",op:"/",v:2}); } }
   if(sr&&sr.noMods||sf&&sf.noMods){ add=0; factor=1; lines.push((sf||sr).name+": dice modifiers don't apply"); }

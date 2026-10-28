@@ -695,6 +695,12 @@ REG("Motionless Casting",{
   rules: {motionless:1},
   ability: {once:"turn",use:()=>{ ST.cur.motionless=1; delete ST.cur.incant; return "Next Spell this turn: 0 AP, ×3 Mana"; }}
 });
+REG("Multi-Tailed",{
+  order:5,
+  vAuto(st,o){ return (o.tier|0)===0?8:(o.tier|0)===1?Math.min(8,fl((st.lvl.level|0)/3)):null; },
+  vAutoWhy(st,o){ return (o.tier|0)===0?"Immediate: all nine tails":"Gradual: one more tail every three levels (level "+(st.lvl.level|0)+")"; },
+  sync(st,o){ const v=REGS["Multi-Tailed"].vAuto(st,o); if(v!=null&&o.v!==v) o.v=v; }
+});
 REG("Multi-Armed",{ order:5,
   rules: {multiArmed:1},
   // easier to hit: +5 Offensive per extra arm for whoever targets them (max +30)
