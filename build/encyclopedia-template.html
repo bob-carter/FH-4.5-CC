@@ -62,18 +62,35 @@ let SELF="";
 const link=t=>t.replace(/https?:\/\/[^\s<|]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`).replace(NRE,(m,n)=>{ const id=NAMEID.get(n.replace(/&amp;/g,"&")); return id&&id!==SELF?`<a href="#e/${id}">${n}</a>`:n; });
 const elink=id=>{ if(id.startsWith("?")) return `<span class="chip">${esc(id.slice(1))}</span>`; const e=EN.get(id); return e?`<a class="chip l" href="#e/${id}">${esc(e.n)}</a>`:`<span class="chip">${esc(id)}</span>`; };
 // rule text → HTML: paragraphs, "- " lists, numbered lists, "a | b" table rows, "~~~~" separators, short title lines as headings
-function rt(text,subs){ const L=String(text||"").split("\n"), out=[]; const S=new Set(subs||[]); let i=0;
-  while(i<L.length){ const l=L[i];
+// parse into blocks; headings (a topic's chosen sub-headings: level 2; short title lines: level 3) get ids, so each can be a page
+function parse(text,subs){ const L=String(text||"").split("\n"), B=[], S=new Set(subs||[]), used={}; let i=0;
+  const hid=t=>{ const b=t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"part"; let id=b, n=2; while(used[id]) id=b+"-"+(n++); used[id]=1; return id; };
+  while(i<L.length){ const l=L[i], at=i;
     if(!l.trim()){ i++; continue; }
-    if(l==="~~~~"){ out.push("<hr>"); i++; continue; }
-    if(S.has(l)){ out.push(`<h3 id="s-${l.toLowerCase().replace(/[^a-z0-9]+/g,"-")}">${esc(l)}</h3>`); i++; continue; }
-    if(/^- /.test(l)){ const it=[]; while(i<L.length&&/^- /.test(L[i])){ it.push("<li>"+link(esc(L[i].slice(2)))+"</li>"); i++; while(i<L.length&&!L[i].trim()&&/^- /.test(L[i+1]||"")) i++; } out.push("<ul>"+it.join("")+"</ul>"); continue; }
-    if(/^\d+\. /.test(l)){ const it=[]; const st=+l.match(/^(\d+)/)[1]; while(i<L.length&&/^\d+\. /.test(L[i])){ it.push("<li>"+link(esc(L[i].replace(/^\d+\. /,"")))+"</li>"); i++; while(i<L.length&&!L[i].trim()&&/^\d+\. /.test(L[i+1]||"")) i++; } out.push(`<ol start="${st}">`+it.join("")+"</ol>"); continue; }
-    if(/ \| |^\| /.test(l)){ const rows=[]; while(i<L.length&&(/ \| |^\| /.test(L[i]))){ rows.push(L[i]); i++; while(i<L.length&&!L[i].trim()&&/ \| |^\| /.test(L[i+1]||"")) i++; }
-      out.push("<table>"+rows.map((r,k)=>{ const c=cells(r,rows[k+1]), th=r.startsWith("| "); return "<tr>"+c.map(x=>th?`<th>${esc(x)}</th>`:`<td>${link(esc(x))}</td>`).join("")+"</tr>"; }).join("")+"</table>"); continue; }
-    const head=l.length<64&&!/[.!?:;,)]$/.test(l)&&/^[A-Z(]/.test(l)&&l.split(" ").length<=8&&!/ \| /.test(l)&&(!L[i+1]||!L[i+1].trim());
-    out.push(head?`<h4 class="th">${link(esc(l))}</h4>`:"<p>"+link(esc(l))+"</p>"); i++; }
-  return out.join(""); }
+    if(l==="~~~~"){ B.push({k:"hr",at}); i++; continue; }
+    if(S.has(l)){ B.push({k:"h",lvl:2,t:l,id:hid(l),at}); i++; continue; }
+    if(/^- /.test(l)){ const it=[]; while(i<L.length&&/^- /.test(L[i])){ it.push(L[i].slice(2)); i++; while(i<L.length&&!L[i].trim()&&/^- /.test(L[i+1]||"")) i++; } B.push({k:"ul",it,at}); continue; }
+    if(/^\d+\. /.test(l)){ const it=[]; const st=+l.match(/^(\d+)/)[1]; while(i<L.length&&/^\d+\. /.test(L[i])){ it.push(L[i].replace(/^\d+\. /,"")); i++; while(i<L.length&&!L[i].trim()&&/^\d+\. /.test(L[i+1]||"")) i++; } B.push({k:"ol",it,st,at}); continue; }
+    if(/ \| |^\| /.test(l)){ const rows=[]; while(i<L.length&&(/ \| |^\| /.test(L[i]))){ rows.push(L[i]); i++; while(i<L.length&&!L[i].trim()&&/ \| |^\| /.test(L[i+1]||"")) i++; } B.push({k:"tb",rows,at}); continue; }
+    const head=l.length<64&&!/[.!?:;,)]$/.test(l)&&/^[A-Z(]/.test(l)&&l.split(" ").length<=8&&(!L[i+1]||!L[i+1].trim());
+    B.push(head?{k:"h",lvl:3,t:l,id:hid(l),at}:{k:"p",t:l,at}); i++; }
+  return {L,B}; }
+// blocks → HTML; with a topic id each heading links to its own page
+function render(B,tid){ return B.map(b=>{
+  if(b.k==="hr") return "<hr>";
+  if(b.k==="h") return tid?`<h${b.lvl+1} class="th" id="s-${b.id}">${link(esc(b.t))} <a class="q" href="#t/${tid}/${b.id}" title="Open this part as its own page">↗</a></h${b.lvl+1}>`:`<h4 class="th">${link(esc(b.t))}</h4>`;
+  if(b.k==="ul") return "<ul>"+b.it.map(x=>"<li>"+link(esc(x))+"</li>").join("")+"</ul>";
+  if(b.k==="ol") return `<ol start="${b.st}">`+b.it.map(x=>"<li>"+link(esc(x))+"</li>").join("")+"</ol>";
+  if(b.k==="tb") return "<table>"+b.rows.map((r,k)=>{ const c=cells(r,b.rows[k+1]), th=r.startsWith("| "); return "<tr>"+c.map(x=>th?`<th>${esc(x)}</th>`:`<td>${link(esc(x))}</td>`).join("")+"</tr>"; }).join("")+"</table>";
+  return "<p>"+link(esc(b.t))+"</p>"; }).join(""); }
+const rt=(text,subs,tid)=>render(parse(text,subs).B,tid);
+// entries a piece of rule text names, and entries whose own rule text mentions a title ("Mana Burn", "Corruption Meter")
+const reE=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+function named(text){ return [...new Set([...esc(text).matchAll(NRE)].map(m=>NAMEID.get(m[1].replace(/&amp;/g,"&"))).filter(Boolean))]; }
+function mentioning(title){ const t=title.replace(/\s*\([^)]*\)\s*$/,"").trim(); if(t.length<4||SKIP.has(t)||NAMEID.has(t)) return NAMEID.has(t)?D.entries.filter(e=>e.rel.men.includes(NAMEID.get(t))).map(e=>e.id):[];
+  const re=new RegExp("(?<![A-Za-z])"+reE(t)+"(?![A-Za-z])"); return D.entries.filter(e=>re.test(e.x)||re.test(e.row)).map(e=>e.id); }
+function relTopic(text,title,extra){ const N=named(text), M=mentioning(title).filter(id=>!N.includes(id)), part=(h,L)=>L.length?`<h3>${h} <span class="q">(${L.length})</span></h3><div class="chips">${L.map(elink).join("")}</div>`:"";
+  const h=(extra||"")+part("Entries named in this text",N)+part("Entries whose rule text mentions “"+esc(title.replace(/\s*\([^)]*\)\s*$/,""))+"”",M); return h?`<div class="card rel"><h2>Related entries</h2>${h}</div>`:""; }
 const chips=meta=>meta?`<div class="chips">${meta.split(/\s*\|\s*/).filter(Boolean).map(m=>`<span class="chip">${link(esc(m))}</span>`).join("")}</div>`:"";
 function relBlock(e){ const R=e.rel, part=(t,L,q)=>L&&L.length?`<h3>${t}</h3><div class="chips">${L.map(x=>Array.isArray(x)?elink(x[0])+`<span class="q">“${esc(x[1])}”</span>`:elink(x)).join(q?"</div><div class='chips'>":"")}</div>`:"";
   const fam=D.entries.filter(o=>o.b===e.b&&o.g===e.g&&o.s===e.s&&o.id!==e.id).map(o=>o.id);
@@ -86,18 +103,26 @@ function entryPage(e){ SELF=e.id; let h=`<div class="card"><div class="crumb">${
   for(const s of e.secs){ const t=TP.get(s); if(!t) continue; if(t.text.length>8000){ h+=`<div class="card"><b>Section text: ${esc(t.title)}</b> <span class="q">(applies to the whole section; ${Math.round(t.text.length/1000)}k characters)</span> · <a href="#t/${s}">Open it</a></div>`; continue; } const long=t.text.length>2500&&(e.x||e.row); h+=`<div class="card"><details ${long?"":"open"}><summary>Section text: ${esc(t.title)} <span class="q">(applies to the whole section${long?"; "+Math.round(t.text.length/100)/10+"k characters":""})</span></summary><div class="rt" style="margin-top:8px">${rt(t.text)}</div><div class="sub"><a href="#t/${s}">Open as its own page</a></div></details></div>`; }
   h+=relBlock(e);
   const R=e.rel; const cn=(t,L)=>L.length?`<dt>${t}</dt><dd><div class="chips">${L.map(elink).join("")}</div></dd>`:"";
-  h+=`<div class="card notes"><h2>Sheet notes</h2><dl class="g">${e.notes.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}${cn("Its sheet code names",R.code)}${cn("Named in the sheet code of",R.codeBy)}</dl>${e.rul.length?"<h3>Rulings</h3>"+e.rul.map(i=>ruling(D.rulings[i])).join(""):""}</div>`;
+  h+=`<div class="card notes"><h2>Sheet notes</h2><dl class="g">${e.notes.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}${e.tags.length?`<dt>Tags</dt><dd><div class="chips">${e.tags.map(([l,k])=>`<span class="chip" title="${esc(k)}">${esc(l)}</span>`).join("")}</div></dd>`:""}${cn("Immune to (sheet)",e.imm)}${cn("Its sheet code names",R.code)}${cn("Named in the sheet code of",R.codeBy)}</dl>${e.rul.length?"<h3>Rulings</h3>"+e.rul.map(i=>ruling(D.rulings[i])).join(""):""}</div>`;
   app.innerHTML=h; document.title=e.n+" · FH 4.5 Encyclopedia"; }
 function ruling(r){ return `<div class="card" style="margin:6px 0;padding:8px 12px"><span class="chip">${esc(r.sec)}</span> <b>${link(esc(r.cells[0]))}</b>${r.cells.slice(1).map(c=>`<div class="sub" style="margin-top:4px">${link(esc(c))}</div>`).join("")}</div>`; }
-function topicPage(t){ SELF=""; let h=`<div class="card"><div class="crumb">${esc(t.group)}</div><h1>${esc(t.title)}</h1>`;
-  if(t.subs&&t.subs.length) h+=`<div class="chips">${t.subs.map(s=>`<a class="chip l" href="#t/${t.id}/${s.toLowerCase().replace(/[^a-z0-9]+/g,"-")}">${esc(s)}</a>`).join("")}</div>`;
-  const ents=D.entries.filter(e=>e.secs.includes(t.id)); if(ents.length) h+=`<div class="sub">Entries this applies to:</div><div class="chips">${ents.map(e=>elink(e.id)).join("")}</div>`;
-  h+="</div>";
-  if(t.text) h+=`<div class="card rt">${rt(t.text,t.subs)}</div>`;
-  if(t.table) h+=`<div class="card"><table class="tbl"><tr>${t.table.head.map(x=>"<th>"+esc(x)+"</th>").join("")}</tr>${t.table.rows.map(r=>"<tr>"+r.map(x=>"<td>"+esc(x)+"</td>").join("")+"</tr>").join("")}</table></div>`;
+// a contents list of a topic's (or a part's) headings, each a link to its own page
+const contents=(B,tid,lvl)=>{ const H=B.filter(b=>b.k==="h"&&b.lvl>(lvl||1)); if(!H.length) return "";
+  return `<details ${H.length<=40?"open":""}><summary class="sub">Contents (${H.length} parts)</summary><div class="chips">${H.map(b=>`<a class="chip ${b.lvl===2?"l":""}" href="#t/${tid}/${b.id}">${esc(b.t)}</a>`).join("")}</div></details>`; };
+function topicPage(t){ SELF=""; const P=t.text?parse(t.text,t.subs):{B:[]}; let h=`<div class="card"><div class="crumb">${esc(t.group)}</div><h1>${esc(t.title)}</h1>${contents(P.B,t.id)}</div>`;
+  const ents=D.entries.filter(e=>e.secs.includes(t.id)); const applies=ents.length?`<h3>Entries this section applies to <span class="q">(${ents.length})</span></h3><div class="chips">${ents.map(e=>elink(e.id)).join("")}</div>`:"";
+  if(t.text) h+=`<div class="card rt">${render(P.B,t.id)}</div>`;
+  if(t.table) h+=`<div class="card"><table class="tbl"><tr>${t.table.head.map(x=>"<th>"+esc(x)+"</th>").join("")}</tr>${t.table.rows.map(r=>"<tr>"+r.map(x=>"<td>"+link(esc(x))+"</td>").join("")+"</tr>").join("")}</table></div>`;
   if(t.mods) h+=t.mods.map(m=>`<div class="card"><h2>${esc(m.n)} <span class="q">${m.cost!=null?"cost "+esc(m.cost):""}</span></h2><div class="rt">${rt(m.t)}</div></div>`).join("");
+  if(!t.rulings) h+=relTopic([t.text||"",(t.table?t.table.rows.map(r=>r.join(" | ")).join("\n"):""),(t.mods||[]).map(m=>m.t).join("\n")].join("\n"),t.title,applies+(t.links||[]).map(([k,L])=>`<h3>${esc(k)}</h3><div class="chips">${L.map(elink).join("")}</div>`).join(""));
   if(t.rulings) h+=["Settled","Open"].map(s=>`<div class="card"><h2>${s==="Settled"?"Settled (user rulings)":"Open questions"}</h2>${D.rulings.filter(r=>r.sec===s).map(ruling).join("")||"<p class='q'>None.</p>"}</div>`).join("");
   app.innerHTML=h; document.title=t.title+" · FH 4.5 Encyclopedia"; }
+// a part of a topic: from its heading to the next heading at its level or above, the full text, its own parts, related entries
+function subPage(t,sid){ SELF=""; const P=parse(t.text,t.subs), k=P.B.findIndex(b=>b.k==="h"&&b.id===sid); if(k<0) return topicPage(t); const b=P.B[k];
+  let e=P.B.findIndex((x,i)=>i>k&&x.k==="h"&&x.lvl<=b.lvl); if(e<0) e=P.B.length; const S=P.B.slice(k,e), raw=P.L.slice(b.at,e<P.B.length?P.B[e].at:P.L.length).join("\n");
+  const up=P.B.slice(0,k).reverse().find(x=>x.k==="h"&&x.lvl<b.lvl);
+  app.innerHTML=`<div class="card"><div class="crumb">${esc(t.group)} › <a href="#t/${t.id}">${esc(t.title)}</a>${up?` › <a href="#t/${t.id}/${up.id}">${esc(up.t)}</a>`:""}</div><h1>${esc(b.t)}</h1>${contents(S,t.id,b.lvl)}</div><div class="card rt">${render(S.slice(1),t.id)}</div>${relTopic(raw,b.t)}`;
+  document.title=b.t+" · FH 4.5 Encyclopedia"; }
 function topicsPage(){ SELF=""; const G={}; D.topics.forEach(t=>(G[t.group]=G[t.group]||[]).push(t));
   app.innerHTML=`<div class="card"><h1>Topics</h1><p class="sub q">Base Mechanics chapters, the text of each book between its entries (section rules), clothing presets, item modifications and rulings.</p></div>`+Object.entries(G).map(([g,L])=>`<div class="card"><h2>${esc(g)}</h2><div class="tl">${L.map(t=>`<a href="#t/${t.id}">${esc(t.title)}</a>`).join("")}</div></div>`).join(""); document.title="Topics · FH 4.5 Encyclopedia"; }
 const F={b:"",g:"",k:"",r:"",sp:"",full:false};
@@ -118,7 +143,7 @@ function indexPage(){ SELF=""; const q=$("#q").value.trim(), ql=q.toLowerCase();
   document.title="FH 4.5 Encyclopedia"; }
 function route(){ const h=decodeURIComponent(location.hash.slice(1)); window.scrollTo(0,0);
   if(h.startsWith("e/")){ const e=EN.get(h.slice(2)); if(e) return entryPage(e); }
-  if(h.startsWith("t/")){ const [id,sub]=h.slice(2).split("/"); const t=TP.get(id); if(t){ topicPage(t); if(sub){ const el=document.getElementById("s-"+sub); if(el) el.scrollIntoView(); } return; } }
+  if(h.startsWith("t/")){ const [id,sub]=h.slice(2).split("/"); const t=TP.get(id); if(t) return sub&&t.text?subPage(t,sub):topicPage(t); }
   if(h==="topics") return topicsPage();
   indexPage(); }
 $("#q").addEventListener("input",()=>{ F.full=false; F.all=false; if(location.hash&&location.hash!=="#/") location.hash="#/"; else indexPage(); });

@@ -119,7 +119,7 @@ for(const f of fs.readdirSync(RD)){ const s=fs.readFileSync(path.join(RD,f),"utf
 const boosts={};   // trait name → [{by, text}]
 for(const [n,r] of Object.entries(recs)){ const i=r.body.indexOf("traits:{"); if(i<0) continue; let d=0, j=i+7; for(;j<r.body.length;j++){ const ch=r.body[j]; if(ch==="{") d++; else if(ch==="}"){ d--; if(!d) break; } }
   const blk=r.body.slice(i+8,j); for(const m of blk.matchAll(/"([^"]+)"\s*:\s*(?:"((?:[^"\\]|\\.)*)"|\{\s*t\s*:\s*"((?:[^"\\]|\\.)*)")/g)){ (boosts[m[1]]=boosts[m[1]]||[]).push({by:n,text:JSON.parse('"'+(m[2]??m[3])+'"')}); } }
-for(const e of E){ const r=recs[e.n]; e.codeNames=r?[...new Set([...r.body.matchAll(/"([^"]{4,})"/g)].map(m=>m[1]).filter(n=>n!==e.n&&byName.has(n)))].map(idOf):[]; }
+for(const e of E){ const r=recs[e.n]; e.codeNames=r?[...new Set([...r.body.matchAll(/"([^"]*)"/g)].map(m=>m[1]).filter(n=>n.length>=4&&n!==e.n&&byName.has(n)))].map(idOf):[]; }
 for(const e of E){ e.codeBy=E.filter(o=>o.codeNames.includes(e.id)).map(o=>o.id); }
 let report=null; try{ report=require(path.join(B,"test","report.js")).build().D; }catch(err){ warn.push("report.js: "+err.message); }
 const notDone=new Map(((report&&report.rows)||[]).map(r=>[r.n,r]));
@@ -146,10 +146,54 @@ function glance(e){ const G=[]; const mods=fmtMods(e.m); if(mods) G.push(["Modif
   if(e.k) G.push(["Choices",e.k.map(t=>t[0]+(fmtMods(t[1])?" — "+fmtMods(t[1]):""))]);
   if(e.c) G.push(["Situational",e.c.map(t=>t[0]+(fmtMods(t[1])?" — "+fmtMods(t[1]):""))]);
   return G; }
+// ---------- tags: what the sheet marks an entry with (data flags, its record's rules, special-roll and item properties) ----------
+function objAt(s,i){ let d=0,j=i; for(;j<s.length;j++){ const c=s[j]; if(c==="{"||c==="["||c==="(") d++; else if(c==="}"||c==="]"||c===")"){ d--; if(!d) break; } } return s.slice(i+1,j); }
+// the first-level keys of an object literal's body, each with the start of its value
+function topKeys(s){ const out=[]; let d=0; for(let i=0;i<s.length;i++){ const c=s[i]; if(c==='"'||c==="'"||c==="`"){ const q=c; i++; while(i<s.length&&s[i]!==q){ if(s[i]==="\\") i++; i++; } continue; }
+  if("{[(".includes(c)){ d++; continue; } if("}])".includes(c)){ d--; continue; }
+  if(d===0&&/[A-Za-z_$]/.test(c)&&(i===0||/[,{\s]/.test(s[i-1]))){ const m=s.slice(i,i+200).match(/^([A-Za-z_$][\w$]*)\s*:\s*/); if(m){ const v=s.slice(i+m[0].length); let val=v[0]==="["?"["+objAt(v,0)+"]":v.match(/^[^,}]*/)[0]; out.push([m[1],val.trim()]); i+=m[1].length; } } } return out; }
+const RN={ATT:"Attack",GRA:"Grapple",LEW:"Lewd",CUR:"Curse",VIO:"Violate",EVA:"Evasion",ESC:"Escape",STR:"Struggle",RES:"Resistance",BAR:"Barrier",SHD:"Shield"};
+const human=k=>k.replace(/([a-z])([A-Z0-9])/g,"$1 $2").replace(/^./,c=>c.toUpperCase()).toLowerCase().replace(/^./,c=>c.toUpperCase());
+const strs=v=>[...String(v).matchAll(/"([^"]+)"/g)].map(m=>m[1]);
+// the tags people ask about, in words; the rest are shown by their name in the sheet (Armor Piercing: armorPiercing …)
+const TAGW={"rules.armorPiercing":"Armor Piercing Blow: bypasses armor and Damage Negation (top 20%: double damage)","special.unavoid":"Undodgeable: bypasses Mana Barrier, Shields, Block and Parry",
+  "special.noAP":"Costs no AP","special.noDmg":"Deals no damage","special.halfDmg":"Half damage","special.noMods":"No roll modifiers","special.anyRange":"Any range","special.trap":"A trap","special.spell":"Counts as a Spell",
+  "special.replace":"Replaces the normal roll of its type","special.zoneSel":"Picks the erotic zone","special.noPartPen":"No body-part penalty","item.weapon":"Weapon","item.shield":"Shield","item.tape":"Sticks a piece on (Tape)","item.twoArms":"Held in two Arms",
+  "item.empProof":"Unaffected by EMP","worn.noOral":"Wearer can't use the mouth","worn.noSight":"Wearer can't see","worn.noSolid":"Wearer can't eat solid food","worn.noConsumables":"Wearer can't use consumables"};
+// lists in the shared code that name entries (a rule the shared code applies to each of them), in words where the list's use is clear
+const LISTW={DTF_PIERCE:"Still hits a perfect dodge (Dodge Them Fools) on a 1",ENDURE_SRC:"Can Endure while Bound or Penetrated",DEFEND_SRC:"Can Defend while Bound or Penetrated",LANDED_TRAITS:"Fires when its roll lands",
+  ITEM_SPELLS:"Item Spell",VIRGIN:"Virgin trait (lost on penetration)",HEIGHTS:"Height (size)",PAY_SRC:"Another way to pay a Spell's cost",UNHOLY:"Unholy",IMB_ELEM:"Imbue element",ELEMENTS:"Imbue element",FORM_SHARED:"Shared transformation form",
+  CY_LEGACY:"Cybernetics option",CY_GROUPS:"Cybernetics option",ADV_ORDER:"Has an Advanced panel",BOND_KINDS:"Forms a bond",VIRUS:"Virus host",TRK_DEF:"Tracks a counter",WHISPER:"Works when whispered"};
+const shared={lists:{},files:{}}; { const SD=path.join(B,"src"); for(const f of fs.readdirSync(SD).filter(f=>f.endsWith(".js")&&f!=="examples.js")){ const s=fs.readFileSync(path.join(SD,f),"utf8");
+  for(const m of s.matchAll(/(?:const|let)\s+([A-Z_][A-Z0-9_]*)\s*=\s*([\[{][^;]{0,3000})/g)) for(const x of m[2].matchAll(/"([^"]+)"/g)) if(byName.has(x[1])) (shared.lists[x[1]]=shared.lists[x[1]]||new Set()).add(m[1]);
+  for(const x of s.matchAll(/"([^"]*)"/g)) if(byName.has(x[1])) (shared.files[x[1]]=shared.files[x[1]]||new Set()).add(f); } }
+// the hit's properties the sheet uses for bypasses: set by an entry's record, or on a shared-code line that names the entry
+const HITW={noBar:"Bypasses Mana Barrier",apb:"Bypasses armor and Damage Negation",ignoreDN:"Ignores Damage Negation",dnPierce:"Ignores some Damage Negation",unavoid:"Undodgeable",undodge:"Undodgeable",
+  pierce:"Pierces defenses: no Mana Barrier, Shields, Block or Parry",unavoidNext:"Makes the next attack undodgeable",noSP:"Bypasses SP"};
+const HITRE=new RegExp("\\b(?:[pP]|P0|info|ST\\.cur)\\.("+Object.keys(HITW).join("|")+")\\s*=|\\b("+Object.keys(HITW).join("|")+")\\s*:\\s*(?:1|true|!)|\\b(pierce)\\s*=\\s*\\[","g");   // the last: the list of what makes a roll pierce (actions.js: Lock On …)
+const hitTags={}; { const add=(n,k)=>{ (hitTags[n]=hitTags[n]||new Set()).add(k); };
+  for(const [n,r] of Object.entries(recs)) for(const m of r.body.matchAll(HITRE)) add(n,m[1]||m[2]||m[3]);
+  const SD=path.join(B,"src"); for(const f of fs.readdirSync(SD).filter(f=>f.endsWith(".js")&&f!=="examples.js")) for(const line of fs.readFileSync(path.join(SD,f),"utf8").split("\n")){ const ks=[...line.matchAll(HITRE)].map(m=>m[1]||m[2]||m[3]); if(!ks.length) continue;
+    for(const x of line.matchAll(/"([^"]*)"/g)) if(byName.has(x[1])) ks.forEach(k=>add(x[1],k)); } }
+function tagsOf(e){ const T=[], r=recs[e.n];
+  [...(hitTags[e.n]||[])].forEach(k=>T.push([HITW[k],"hit property "+k]));
+  [...(shared.lists[e.n]||[])].forEach(k=>T.push([LISTW[k]||"In the shared list "+k,"shared list "+k]));
+  Object.keys(e.fl||{}).forEach(k=>T.push([human(k),"data flag "+k]));
+  if(r) for(const slot of ["rules","boostRules","special","item","worn"]){ const re=new RegExp("\\b"+slot+"\\s*:\\s*\\{","g"); let m; while((m=re.exec(r.body))){ topKeys(objAt(r.body,m.index+m[0].length-1)).forEach(([k,v])=>{ const q=slot+"."+k;
+      if(["ok","ui","use","land","after","info","gate","label","note","cost","dmg","defDice","once","part","zone","aoe","boostAoe","fixedPen","mode","found","blockDie","blockTake","noAim"].includes(k)&&slot!=="rules"&&slot!=="boostRules"){
+        if(k==="once") T.push(["Once per "+strs(v).join("/"),q]); else if(k==="aoe"||k==="boostAoe") T.push(["Area: "+(strs(v)[0]||v),q]); else if(k==="part"||k==="zone") T.push(["Targets "+(strs(v)[0]||v),q]); else if(k==="fixedPen") T.push(["Fixed penalty "+v,q]); return; }
+      if(k==="def"){ const L=strs(v); T.push([L.length?"Defended with "+L.map(x=>RN[x]||x).join(" / "):"No defending roll",q]); return; }
+      if(k==="roll"){ const L=strs(v); T.push(["Rolls "+L.map(x=>RN[x]||x).join(" / "),q]); return; }
+      if(k==="rolls"){ T.push(["Rolls "+strs(v).map(x=>RN[x]||x).join(" / "),q]); return; }
+      if(k==="bypass"){ T.push(["Also bypasses "+strs(v).join(", "),q]); return; }
+      T.push([TAGW[q]||(slot==="boostRules"?"Boost: ":"")+human(k),q]); }); } }
+  // one tag per meaning: drop repeats and a short form when a longer one says it ("Undodgeable" beside "Undodgeable: bypasses …")
+  return T.filter((t,i)=>T.findIndex(u=>u[0]===t[0])===i&&!T.some(u=>u!==t&&u[0].startsWith(t[0]+":"))); }
+function immuneOf(e){ const r=recs[e.n]; if(!r) return []; const m=r.body.match(/\bimmune\s*:\s*\[/); return m?[...new Set(strs(objAt(r.body,m.index+m[0].length-1)).map(n=>idOf(n)||"?"+n))]:[]; }
 function sheetNotes(e){ if(e.unlisted) return [["In the sheet","Not in the sheet's data: there is no option to pick it"]]; const N=[]; const r=recs[e.n], data=FX.filter(k=>e[k]!==undefined), nd=notDone.get(e.n);
   N.push(["How the sheet handles it",nd?"By hand: "+(nd.p||"no effects in the data and no record")+(nd.kind?" ("+nd.kind+")":""):[data.length?"data ("+data.join(", ")+")":"",r&&r.slots.length?"its record ("+r.slots.join(", ")+")":"",!data.length&&!(r&&r.slots.length)&&e.codeBy.length?"other entries' records":""].filter(Boolean).join(" · ")||"listed only"]);
   if(e.note) N.push(["Sheet note",e.note]); if(e.d&&(e.x||e.row)) N.push(["Sheet description",e.d]); if(e.more) N.push(["Sheet's copy of the text","Stops earlier, at a table or sub-heading: the rest is only here"]); if(e.max) N.push(["Sheet limit in its section",String(e.max)]);
-  if(r) N.push(["Record file","src/reg/"+r.file]);
+  if(r) N.push(["Record file","src/reg/"+r.file]); if(shared.files[e.n]) N.push(["Also named in shared code",[...shared.files[e.n]].map(f=>"src/"+f).join(", ")]);
   return N; }
 
 // ---------- Base Mechanics chapters: chosen by hand (the doc's own contents list names chapters the text heads differently) ----------
@@ -175,7 +219,7 @@ const topics=[]; { const L=lines("BaseMechanics"); const at=[];
   if(at.length) topics.push({id:"bm-contents",title:"Change log and contents",group:"Base Mechanics",text:trimBlock(L.slice(0,at[0][1])).join("\n"),subs:[]});
   at.forEach(([t,i,subs],k)=>{ const end=k+1<at.length?at[k+1][1]:L.length; topics.push({id:"bm-"+slug(t),title:t,group:"Base Mechanics",text:trimBlock(L.slice(i,end)).join("\n"),subs:[...new Set(subs)]}); }); }
 sections.forEach(s=>topics.push({id:s.id,title:s.title,group:FILE_TITLE[s.file],text:s.text,subs:[],before:s.before}));
-topics.push({id:"clothing",title:"Clothing presets",group:"Items (sheet data)",table:{head:["Name","Layer","Group","Weight","Parts (CD)","Description"],rows:DB.clothing.map(c=>[c.n,c.layer,c.group||"",c.w||"",Object.entries(c.parts||{}).map(([p,v])=>p+" "+v).join(", "),c.d||""])}});
+topics.push({id:"clothing",title:"Clothing presets",group:"Items (sheet data)",links:[["Apparel entries",E.filter(e=>e.b==="Item"&&e.g==="Apparel").map(e=>e.id)]],table:{head:["Name","Layer","Group","Weight","Parts (CD)","Description"],rows:DB.clothing.map(c=>[c.n,c.layer,c.group||"",c.w||"",Object.entries(c.parts||{}).map(([p,v])=>p+" "+v).join(", "),c.d||""])}});
 topics.push({id:"item-mods",title:"Item modifications",group:"Items (sheet data)",mods:DB.itemMods.map(m=>({n:m.n,cost:m.cost,t:m.t||""}))});
 topics.push({id:"rulings",title:"Rulings and open questions",group:"Sheet notes",rulings:true});
 
@@ -188,7 +232,7 @@ const unknownReq=E.flatMap(e=>[...e.reqIds,...e.incIds].filter(i=>i.startsWith("
 
 // ---------- page ----------
 const pack={skip:[...SKIP],v:V.version,built:new Date().toISOString().slice(0,10),books:BOOK_ORDER.map(b=>[b,BOOK[b][0]]),
-  entries:E.map(e=>({id:e.id,n:e.n,u:e.unlisted?1:0,b:e.b,g:e.g,s:e.s,meta:e.meta||"",x:(e.x||"")+(e.more?"\n\n"+e.more:""),row:e.row||"",rowHead:e.rowHead||"",glance:glance(e),notes:sheetNotes(e),secs:e.secs,
+  entries:E.map(e=>({id:e.id,n:e.n,u:e.unlisted?1:0,b:e.b,g:e.g,s:e.s,meta:e.meta||"",x:(e.x||"")+(e.more?"\n\n"+e.more:""),row:e.row||"",rowHead:e.rowHead||"",glance:glance(e),notes:sheetNotes(e),tags:e.unlisted?[]:tagsOf(e),imm:e.unlisted?[]:immuneOf(e),secs:e.secs,
     rel:{req:e.reqIds,reqBy:e.requiredBy,inc:[...new Set(e.incIds.concat(e.incBy))],men:e.mentions,menBy:e.mentionedBy,code:e.codeNames,codeBy:e.codeBy,boost:(boosts[e.n]||[]).map(x=>[idOf(x.by)||x.by,x.text]),boosts:Object.entries(boosts).flatMap(([t,L])=>L.filter(x=>x.by===e.n).map(x=>[idOf(t)||"?"+t,x.text]))},rul:e.rul})),
   topics,rulings};
 const tpl=fs.readFileSync(path.join(B,"encyclopedia-template.html"),"utf8");
