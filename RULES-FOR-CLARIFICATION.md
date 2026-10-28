@@ -6,6 +6,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Rule text | Question | The sheet now |
 |---|---|---|---|
+| Damage Negation stat (Natural Armor, Scaly Defense, Extreme Endurance, Hardened Body) | Applies to Combat Spells as well as Attacks. An Attack aimed at an armor piece through the clothing resolves like one on the body part under it (the piece takes it, the body part a quarter, then the usual steps). 2026-10-28. |
 | Multi-Armed / Two-Handed Weapon | Multi-Armed characters can equip Two-Handed Weapons, one per pair of Arms (against the rulebook text). 2026-10-27/28. |
 | Armor Piece | Armor stops Attacks, Combat Spells (any form, Sonic Boom) and Energy Blast: a fully covered body part can't be hit directly, the hit lands on a piece, the shared Damage Negation die comes off and the body part takes a quarter; exposed parts get no armor Damage Negation. A hit on one piece of a partly armored body part also puts a quarter on that body part. 2026-10-28. |
 | Barrier Rolls | Need an unbound limb (Arms, Legs, Tails, Tentacles, Long Tongue, Snake Body) unless the character has Motionless Casting; Barrier Burst works regardless. 2026-10-28. |
