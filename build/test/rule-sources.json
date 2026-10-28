@@ -637,7 +637,7 @@
  "base.grappleLimit": [
   {
    "b": "Base",
-   "q": "Characters might attempt a Grapple Roll in order to limit the Actions of an Opponent. The Maximum Number of Grapple Rolls any Character can make on their Turn is limited by both their AP and Available Body Parts capable of making Grapple Rolls. … - A Character with 2 Available Appendages and 1 AP can only perform 1 Grapple. … - A Character with 1 Available Appendage and 2 AP can only perform 1 Grapple."
+   "q": "Characters might attempt a Grapple Roll in order to limit the Actions of an Opponent. The Maximum Number of Grapple Rolls any Character can make on their Turn is limited by both their AP and Available Body Parts capable of making Grapple Rolls. … Ex: … - A Character with 2 Available Appendages and 1 AP can only perform 1 Grapple. … - A Character with 1 Available Appendage and 2 AP can only perform 1 Grapple."
   },
   {
    "r": "Legs can Grapple: the body parts counted are free (not Bound) Arms, Legs, Tentacles, Tails and the Tongue.",

@@ -2809,8 +2809,8 @@
    "where": "encounter.js graSlots"
   },
   "Base|Bound Limbs|Ex:": {
-   "s": "gap",
-   "why": "the most Grapple Rolls in a turn (no more than free appendages, or AP) isn't enforced"
+   "s": "built",
+   "where": "encounter.js graSlots"
   },
   "Base|Bound Limbs|- A Character with 2 Available Appendages and 1 AP can only perform 1 Grapple.": {
    "s": "built",
