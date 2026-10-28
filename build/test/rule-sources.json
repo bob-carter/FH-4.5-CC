@@ -589,5 +589,62 @@
    "r": "Narrative items cost 1 point at character creation (Base Mechanics), not 0 as the Items book says.",
    "d": "2026-10-28"
   }
+ ],
+ "base.covered": [
+  {
+   "b": "Base",
+   "q": "Protected Body Parts are considered Covered as long as they have at least 1 CD. A Covered Chest protects both Breasts and Nipples. The Main Body is not considered Covered unless Both Chest and Stomach are Covered. Likewise, Arms and Legs are not considered Covered unless Both Upper and Lower parts are Covered. Clothing of the Same Wearable Type cannot overlap each other in what Body Parts they can Cover. … Both Curse and Violate cannot Target a Body Part that is Covered. Lewd can be used in most circumstances, but its effectiveness is Determined by the Type of Clothing Covering the Body Part."
+  }
+ ],
+ "base.corrLimits": [
+  {
+   "b": "Base",
+   "q": "Corruption can go below 0 to a Max of -200 and above 100 to a Max of 200."
+  }
+ ],
+ "base.infMana": [
+  {
+   "b": "Base",
+   "q": "Unlike the three other Character Roles, Enemies do not need Mana to Cast Spells or perform Actions that need it. The GM is free to give any Enemy created Infinite Mana if they do not wish to have to manage MM usage when controlling Multiple Enemies. Doing so will, however, limit what Spell Tier they are capable of Casting depending on their Category. … Lowly | Minor … Monstrous | Moderate or Lower … Devil | Major or Lower … Fiend | Monumental or Lower … Lord | Magnificent or Lower"
+  }
+ ],
+ "base.ppDecay": [
+  {
+   "b": "Base",
+   "q": "Pleasure will Decrease by 10 Points Every Post made outside of Battle and can be reduced to Zero with a Long Rest."
+  }
+ ],
+ "base.spRegain": [
+  {
+   "b": "Base",
+   "q": "SP can be Recovered by Successfully during the following below. Each Action will Recover +2 SP. … - Inflicting Damage on a Character. … - Dodging. … - Making a Successful Offensive or Resistance Roll. Dice Roll must be within the Top Twenty Percent."
+  },
+  {
+   "a": "Each roll regains +2 SP once, even when it qualifies twice (a top-20 % Attack that deals damage)."
+  }
+ ],
+ "base.occupied": [
+  {
+   "b": "Base",
+   "q": "Making a Violate Roll for a Hole that is already Occupied is possible. Each Cock or Tentacle after the first will cause All Cocks / Tentacles to suffer a Violate Roll Penalty. This is the Formula: … Number of Cocks / Tentacles x 20 = Violate Roll Penalty"
+  },
+  {
+   "a": "Only one occupant per hole is tracked, so the penalty is −40 (two Cocks / Tentacles) for a Violate Roll at a hole someone else occupies; the occupant's own rolls and a third occupant aren't counted."
+  }
+ ],
+ "base.grappleLimit": [
+  {
+   "b": "Base",
+   "q": "Characters might attempt a Grapple Roll in order to limit the Actions of an Opponent. The Maximum Number of Grapple Rolls any Character can make on their Turn is limited by both their AP and Available Body Parts capable of making Grapple Rolls. … - A Character with 2 Available Appendages and 1 AP can only perform 1 Grapple. … - A Character with 1 Available Appendage and 2 AP can only perform 1 Grapple."
+  },
+  {
+   "a": "Body parts that can Grapple are counted as Arms, Tentacles, Tails and a Tongue that aren't Bound (other Grapples come from entries and aren't limited yet)."
+  }
+ ],
+ "base.moveTogether": [
+  {
+   "b": "Base",
+   "q": "If Multiple Characters in a Group Change to the Same Position, each Character is given +2 Bonus Per Ally within their Group to be used on their Next Attack"
+  }
  ]
 }

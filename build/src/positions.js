@@ -67,6 +67,13 @@ function splitOff(st){ const g=groupOf(st); if(!g||g.members.length===1) return 
   ENC.groups.forEach(o=>{ if(o!==n&&o!==g) ENC.rel[relKey(n.id,o.id)]=relOf(g,o); }); pileSpots().forEach(id=>{ ENC.rel[relKey(n.id,id)]=relOf(g,{id}); }); return n; }
 function placeIn(st,gid){ const from=(groupOf(st)||{}).id; placeIn0(st,gid); const to=(groupOf(st)||{}).id; if(from!==to&&ENC.traps&&ENC.traps.length){ const L=trapCheck(st,from,to); if(L.length) st.log.unshift({title:"Trap!",body:L.join(" · "),turn:st.cur.turn,t:Date.now()}); } }
 function placeIn0(st,gid){ const g=groupOf(st); if(gid==="new"){ splitOff(st); return; } const t=ENC.groups.find(x=>x.id===gid); if(!t||t===g) return; { const rp=repelPartner(st,t); if(envRepels(st,t)){ (st.log=st.log||[]).unshift({title:"Polarity Charge",body:"Repelled: "+tabName(st)+" can't join the Environment Charge's Position (same Charge)",turn:st.cur.turn,t:Date.now()}); return; } if(rp){ (st.log=st.log||[]).unshift({title:"Polarity Charge",body:"Repelled: "+tabName(st)+" can't join "+tabName(rp)+"'s group (same Charge)",turn:st.cur.turn,t:Date.now()}); return; } } if(g) g.members=g.members.filter(m=>m!==TAB_ID(st)); t.members.push(TAB_ID(st)); encNormalize(); }
+// allies of one group who move to the same Position (Base Mechanics, Harmonized): each gets +2 per ally who moved with them on their
+// next Attack (an effect flagged nextAttack, gone after it). Moves are remembered for the turn (ENC.moveLog)
+function movedTogether(st,g,tg,to){ const dest=to+":"+tg.id, from=g&&g.id, me=TAB_ID(st); ENC.moveLog=(ENC.moveLog||[]).filter(m=>m.who!==me&&tabOf(m.who)&&tabOf(m.who).cur.turn===st.cur.turn);
+  const mates=ENC.moveLog.filter(m=>m.from===from&&m.dest===dest).map(m=>tabOf(m.who)).filter(t=>isAlly(t,st)&&(to==="Near"?groupOf(t)===groupOf(st):relOf(groupOf(t),tg)===to));
+  ENC.moveLog.push({who:me,from,dest}); if(!mates.length) return ""; const k=mates.length;
+  [st].concat(mates).forEach(t=>{ const e=fxNamed(t,"Moved together"); if(e) removeEffect(t,e.id); addEffect(t,{name:"Moved together",src:"Group movement",mods:{ATT:2*k},flags:{nextAttack:1},note:"+"+2*k+" to the next Attack (moved together with "+k+(k>1?" allies":" ally")+")"}); });
+  return " · moved together with "+mates.map(tabName).join(", ")+": +"+2*k+" to each one's next Attack"; }
 // a costed move by st relative to target group tg
 async function moveTo(st,tg,to){ { const nm=fxFlag(st,"noMove"); if(nm&&!(nm.flags.moveBpd&&(computeFor(st).stats.BPD|0)>=nm.flags.moveBpd)){ note(tabName(st)+" can't move ("+nm.name+")."); return; } }
   { const ph=TABS.find(t=>t!==st&&!isAlly(t,st)&&rangeBetween(st,t)==="Near"&&regRule(t,"pheromoneAttraction")); if(ph&&!resCheck(st,50,"Pheromone Attraction")){ specialChance(st,"Vulnerable","Pheromone Attraction"); note(tabName(st)+" can't bring themselves to leave "+tabName(ph)+" (Pheromone Attraction: Resistance below 50)."); commit(); return; } }
@@ -81,7 +88,8 @@ async function moveTo(st,tg,to){ { const nm=fxFlag(st,"noMove"); if(nm&&!(nm.fla
   if(to==="Near"){ if(g) g.members=g.members.filter(m=>m!==TAB_ID(st)); tg.members.push(TAB_ID(st)); }
   else { const n=splitOff(st); if(tg!==g) ENC.rel[relKey(n.id,tg.id)]=to; else ENC.rel[relKey(n.id,g.id)]=to; }
   st.cur.ap=Math.max(0,st.cur.ap-cost); encNormalize();
-  st.log.unshift({title:"Moved "+to,body:"relative to "+(tg===g?"its old group":groupLabel(tg))+" · −"+cost+" AP"+(challenged?" · "+d.dyn+": challenged":""),turn:st.cur.turn,t:Date.now()});
+  const mt=movedTogether(st,g,tg,to);
+  st.log.unshift({title:"Moved "+to,body:"relative to "+(tg===g?"its old group":groupLabel(tg))+" · −"+cost+" AP"+(challenged?" · "+d.dyn+": challenged":"")+mt,turn:st.cur.turn,t:Date.now()});
   commit();
 }
 // a group's pile: the active character's group lists each item with Pick up / Take; other groups one line

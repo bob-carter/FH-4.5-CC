@@ -199,7 +199,9 @@ function moreAfterHit(p){ return regText(regFire("afterHit",ST,p,tabOf(p.fromId)
 function moreDefended(p,k){ const A=tabOf(p.fromId); let t=regText(regFire("defended@20-30",ST,p,k,A)); if(A) t+=regText(regFire("missed@20-30",A,p,k,ST));
   t+=regText(regFire("defended@30-",ST,p,k,A)); if(A) t+=regText(regFire("missed@30-",A,p,k,ST)); return t; }
 // Corruption gained or lost in play; a gain is multiplied by corrGainX (Holy). Returns the change
-function corrGain(st,n){ if(n>0&&REG_N) n=fl(n*regReduce("corrGainX",st,1)); st.cur.corrAdj=(st.cur.corrAdj|0)+n; return n; }
+// SP regained (Base Mechanics, SP & CD): +2 for dealing damage, dodging, or a successful top-20 % Offensive or Resistance Roll; once a roll
+function spRegain(st,why){ if(!st||!why||!auto("spRegain")) return ""; const b=st.cur.sp|0; addSP(st,2,why); return st.cur.sp>b?" · "+tabName(st)+" +"+(st.cur.sp-b)+" SP ("+why+")":""; }
+function corrGain(st,n){ if(n>0&&REG_N) n=fl(n*regReduce("corrGainX",st,1)); const c=computeFor(st).corr; n=Math.max(-200-c,Math.min(200-c,n)); st.cur.corrAdj=(st.cur.corrAdj|0)+n; return n; }   // no further than −200 / 200
 // forced Lactation happens unless a record resists it (lactResist: Stubborn Teats)
 function lactForce(st){ return !regFirst("lactResist",st); }
 // a cause of Lactation: they stack, each one adds to the Milk and Mana sprayed
@@ -275,8 +277,11 @@ function drawSrc(st){ const d=st.cur&&st.cur.draw; if(!d) return null;
   const o=(st.items||[]).find(x=>x.id===d); return o&&itemActive(o)&&gemCap(st,o)>0?{kind:"item",o}:null; }
 const srcMM=s=>Math.max(0,(s.kind==="host"?s.g.A.mm:s.o.gemMM)|0);
 // the Mana a cost can use: the Draw source's, then the character's
-function manaHave(st){ const s=drawSrc(st); return (s?srcMM(s):0)+Math.max(0,st.cur.mm|0); }
-function manaSpend(st,n){ n=Math.max(0,n|0); if(!n) return; const s=drawSrc(st); let left=n; if(s){ const t=Math.min(srcMM(s),n); if(s.kind==="host") s.g.A.mm=srcMM(s)-t; else s.o.gemMM=srcMM(s)-t; left-=t; } st.cur.mm=Math.max(0,st.cur.mm-left); }
+// an Enemy the GM gave Infinite Mana (Base Mechanics, Enemy Default Stats) never runs out and pays nothing
+const infMana=st=>!!(st&&st.id&&st.id.type==="Enemy"&&st.enemy&&st.enemy.infMana);
+const infTierOver=(st,tier)=>infMana(st)&&TIERS5.indexOf(tier)>TIERS5.indexOf((ENEMY[st.enemy.cat]||{}).tier);   // above its Category's Spell Tier
+function manaHave(st){ if(infMana(st)) return 1e9; const s=drawSrc(st); return (s?srcMM(s):0)+Math.max(0,st.cur.mm|0); }
+function manaSpend(st,n){ n=Math.max(0,n|0); if(!n) return; if(infMana(st)) return; const s=drawSrc(st); let left=n; if(s){ const t=Math.min(srcMM(s),n); if(s.kind==="host") s.g.A.mm=srcMM(s)-t; else s.o.gemMM=srcMM(s)-t; left-=t; } st.cur.mm=Math.max(0,st.cur.mm-left); }
 // Mana Recovery past Max Mana: into the items with room, in their order
 function gemOverflow(st,n,notes){ let left=n; for(const o of gemItems(st)){ if(left<=0) break; const room=gemCap(st,o)-(o.gemMM|0); if(room<=0) continue; const t=Math.min(room,left); o.gemMM=(o.gemMM|0)+t; left-=t; notes.push(itemName(o)+": +"+t+" Mana (past Max Mana)"); } }
 // after each change: destroyed items lose their Mana; stored Mana within its cap; the old single pool (cur.acc) shared out once

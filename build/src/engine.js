@@ -442,7 +442,7 @@ function compute(st){
   // PP multipliers
   C.pp={}; const ppAll=g("PP"); for(const z of ["NE","O","B","N","A","P","CT","CK","TAIL","EARS","SNAKE","TENT"]){ const zt=g("PP_"+z); const mul=ppAll.mul+zt.mul; C.pp[z]={f:mul>1?mul:1,list:ppAll.list.concat(zt.list)}; }
   // corruption
-  C.corr=isEnemy?0:SS.CORR; C.stage=CORR_STAGE(C.corr);
+  C.corr=isEnemy?0:Math.max(-200,Math.min(200,SS.CORR)); C.stage=CORR_STAGE(C.corr);   // held between −200 and 200 (Base Mechanics)
   // dice
   C.dice=computeDice(st,C,F,S);
   // trait points used

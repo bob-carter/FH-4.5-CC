@@ -70,6 +70,9 @@ function rangePenalty(spell,off,key){ const T=rollTargets(), at=r=>T.some(t=>ran
   return off&&!spell&&T.length&&REG_N?regReduce("rangeMod",ST,v,key,T):v; }
 // a Grapple Roll aims at a limb: the Main Body needs a special that targets it (sr.part, Waist Grab)
 function graNoMain(type,sr,tC,part){ if(type!=="GRA"||sr&&sr.part||part!=="Main Body") return part; const L=tC.parts.filter(x=>x.n!=="Main Body"); return (L.find(x=>/Arm/.test(x.n))||L[0]||{n:part}).n; }
+// Grapple Rolls in a turn: no more than the free body parts that can Grapple (Arms, Tentacles, Tails, a Tongue; Base Mechanics, Bound Limbs).
+// AP limits them already. 0 when none is found (other Grapples come from entries)
+const graSlots=st=>computeFor(st).parts.filter(p=>/Arm|Tentacle|Tail|Tongue/.test(p.n)&&!/Snake/.test(p.n)&&!st.bound[p.n]).length;
 function graRollNow(){ const R=ST.roll; if(R.type==="GRA") return true; const sr=R.type.startsWith("SR:")?curSR():null; return !!(sr&&!sr.part&&srKey(sr)==="GRA"); }
 function vsControls(){
   const R=ST.roll; const others=TABS.filter(s=>s!==ST); const selfOK=isSpellRoll()||peUsing()&&ST.roll.type!=="LEW";
@@ -122,8 +125,11 @@ function elemTakenApply(p){ if(!p.imbue||!p.imbue.length||!REG_N) return; const 
   if(p.dmg!=null&&(p.type==="ATT"||p.type==="SPELL")) p.dmg=fl((p.dmg|0)*dx); if(p.dmgPot!=null) p.dmgPot=fl((p.dmgPot|0)*px);
   if(absorbed){ ST.cur.elemAbsorb=Math.min(100,(ST.cur.elemAbsorb|0)+absorbed); txt.push("absorbed +"+absorbed+" (stockpile +"+ST.cur.elemAbsorb+")"); }
   p.label=(p.label||"")+" ("+txt.join(", ")+")"; }
+// a hole another character already occupies (Base Mechanics): Number of Cocks / Tentacles × 20 off the Violate Roll. One occupant is
+// tracked per hole (penBy), so it counts two: this one and theirs
+function occupiedPen(t,z){ const h=holeFor(z||"P"), o=h&&t&&(t.penBy||{})[h]; return o&&o.by!==TAB_ID(ST)&&(t.pen[h]|0)>0?-40:0; }
 function vsPenalty(){ const R=ST.roll; const T=rollTargets(); if(!T.length) return null; const sr=curSR(); if(sr&&sr.noPartPen) return 0; if(sr&&sr.fixedPen!=null) return sr.fixedPen;
-  const cp=clothAimPenalty(); if(cp!==null&&!multiTarget()) return cp; { const ip=itemAimPenalty(); if(ip!==null) return ip; } if(multiTarget()||R.type==="VIO") return 0; const tC=computeFor(T[0]); const part=sr&&sr.part||R.vsPart; const p=tC.parts.find(x=>x.n===part); let v=p?+(p.pen||0):0;
+  const cp=clothAimPenalty(); if(cp!==null&&!multiTarget()) return cp; { const ip=itemAimPenalty(); if(ip!==null) return ip; } if(multiTarget()) return 0; if(R.type==="VIO") return occupiedPen(T[0],R.vsZone); const tC=computeFor(T[0]); const part=sr&&sr.part||R.vsPart; const p=tC.parts.find(x=>x.n===part); let v=p?+(p.pen||0):0;
   if(regRule(ST,"smallTarget")){   // rule smallTarget (Ankle Biter): their own rolls ignore the Leg penalty, Arms −5 / Head −10 more
     if(/Leg/.test(part)) v=0; else if(/Arm/.test(part)) v-=5; else if(part==="Head") v-=10; } return v; }
 // Damage Received (PDR/SDR, added) and flat Damage Negation (PDN/SDN, subtracted) on HP hits; additives go before any halving.
@@ -211,6 +217,7 @@ function sendIncoming(info){
     try{ const g=newState(); g.id.name=""; const P=buildPayload(info,type,g,false,computeFor(g)); P.cloth=null; P.item=null; if(REG_N) regSendFire(ST,g,P,info,"@out"); SENT_LAST.push(["",P]); }catch(e){} return ""; }
   const multi=multiTarget();
   let autoN=0, immune=[]; T.forEach(t=>{ const tC=computeFor(t); if(type==="CUR"&&regRule(t,"curseImmune")){ immune.push(tabName(t)); return; } if(type==="SPELL"&&(fxFlag(t,"immuneMagic")||regRule(t,"magicNull")||info.spellForm&&immuneTo(t,info.spellForm.name))){ immune.push(tabName(t)); return; } if(["ATT","GRA","LEW","VIO"].includes(type)&&!info.ts&&!(info.imb&&info.imb.length)&&fxFlag(t,"immunePhys")){ immune.push(tabName(t)); return; }
+    { const cv=!info.spell&&!info.ts&&coveredTarget(t,type); if(cv){ immune.push(tabName(t)+" ("+cv+" Covered)"); return; } }
     const P=buildPayload(info,type,t,multi,tC);
     bcSend(P,t); if(P.immuneLofty||P.blockedBy){ immune.push(tabName(t)+(P.blockedBy?" ("+P.blockedBy+")":"")); return; }
     (t.incoming=t.incoming||[]).push(P); if(info.counter&&P.undodge&&autoHit(t,P)) autoN++; else autoReact(t,P); });
@@ -314,7 +321,7 @@ const ENC_ACT={
     if(k==="EVA"&&!win&&R.lastC.top&&regRule(ST,"swagger")){ win=true; log("Swagger","Top 20% Evasion: automatic success"); }
     if(k==="EVA"&&p.type==="GRA"&&/Arm|Leg/.test(p.part)&&R.lastC.bot&&regRule(ST,"squeezingHug")){ const A=tabOf(p.fromId); if(A){ const lim=/Arm/.test(p.part)?/Arm/:/Leg/; computeFor(A).parts.filter(x=>lim.test(x.n)).forEach(x=>{ A.bound[x.n]=true; (A.boundBy=A.boundBy||{})[x.n]={by:TAB_ID(ST),name:tabName(ST)}; (A.boundStr=A.boundStr||{})[x.n]=50; }); log("Squeezing Hug",tabName(A)+"'s "+(/Arm/.test(p.part)?"Arms":"Legs")+" are Bound"); } }
     { const need=p.clingy===2?3:2; if(win&&k==="RES"&&p.clingy&&(p.res1|0)<need-1){ p.res1=(p.res1|0)+1; p.tried.push("Resistance "+t+" ("+p.res1+" of "+need+")"); log("Clingy Miasma",(need-p.res1)+" more successful Resistance Roll"+(need-p.res1>1?"s are":" is")+" needed"); commit(); return; } }
-    if(win){ takeIncoming(p.id); log("Defended against "+p.from+"'s "+p.label,RNAME[k]+" "+t+" vs "+p.total+": negated"+bcDefended(p,k)+moreDefended(p,k)); tellAttacker(p,"Contested with "+RNAME[k]+" "+t+": negated"); if(k==="EVA") offerCounter(p); }
+    if(win){ takeIncoming(p.id); log("Defended against "+p.from+"'s "+p.label,RNAME[k]+" "+t+" vs "+p.total+": negated"+bcDefended(p,k)+moreDefended(p,k)+spRegain(ST,k==="EVA"?"dodged":k==="RES"&&R.lastC.top?"top-20 % Resistance Roll":"")); tellAttacker(p,"Contested with "+RNAME[k]+" "+t+": negated"); if(k==="EVA") offerCounter(p); }
     else { p.tried.push(RNAME[k]+" "+t); (p.done=p.done||[]).push(k); log("Failed to contest "+p.from+"'s "+p.label,RNAME[k]+" "+t+" vs "+p.total); }
     commit(); }
 };

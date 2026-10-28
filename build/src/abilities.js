@@ -19,6 +19,7 @@ const AUTO_INFO=[
   ["Abilities & items",[["abilityCost","Abilities spend their cost","Using an ability in the Abilities panel deducts its AP / SP / PP / Mana / HP and tracks once-per-turn use."],
     ["equipAP","Equipping costs AP in battle","Equipping or unequipping an item costs 1 AP and clothing 2 AP during a battle (Quick Draw and Swift Withdraw reduce items, Quick Change reduces clothing, Quick Retrieval makes picking up free)."]]],
   ["Spells & effects",[["sustainUpkeep","Sustained Spell upkeep","Each Sustained Spell's Mana cost is paid at the start of every turn; it is cancelled when the caster can't pay."],
+    ["spRegain","SP regained","+2 SP for dealing damage, dodging, or a successful top-20 % Offensive or Resistance Roll (once per roll)."],
     ["sustainBreak","Sustained Spells break","A caster's Sustained Spells end on an Orgasm, Forced Ejaculation, a new Status Effect or a body part at 0 HP."],
     ["fxTicks","Per-turn effects","Slow Heal, Soothing Aura and Auto-Revive act at the start of every turn."]]],
   ["Trait automation",[["regTurnStart","Start-of-turn Trait effects","What Traits, Characteristics, Blessings and Curses do at the start of a turn (Regeneration, Ataraxia, Radiance, Chained …). A single entry can be set to “by hand” on its row instead."],

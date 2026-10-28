@@ -67,10 +67,14 @@ function doCombatRoll(){ HID_E=null; SENT_LAST=[];
   // spiral (Spiral Pupils): no roll that inflicts Direct or True Damage this turn: Attacks, damaging specials and Trait Spells, Combat Spells
   if(fxFlag(ST,"spiral")&&(key==="ATT"||spell)){ log("✕ "+fxFlag(ST,"spiral").name,"No actions that inflict Direct or True Damage this turn"); commit(); return; }
   { const xq=OFFR.includes(key)&&rollTargets().find(t=>t!==ST&&quietOn(t)&&(fxFlag(t,"stealth")||fxFlag(t,"invisible")||fxFlag(t,"smoke"))); if(xq){ log("✕ Extra Quiet",tabName(xq)+" is hidden: Offensive Rolls against them are disabled"); commit(); return; } }
+  if(graRollNow()){ const n=graSlots(ST); if(n&&(ST.cur.graN|0)>=n){ log("✕ Grapple","No more Grapple Rolls this turn: "+n+" free body part"+(n>1?"s":"")+" that can Grapple"); commit(); return; } }
+  { const T=rollTargets().filter(t=>t!==ST); if(!spell&&!ts&&T.length&&T.every(t=>coveredTarget(t,key))){ log("✕ "+RNAME[key],"Curse and Violate can't target a Covered body part ("+T.map(t=>tabName(t)+": "+coveredTarget(t,key)).join(", ")+")"); commit(); return; } }
   const swift=swiftOn(), sk=swift?"EVA":key, counter=!!(R.counter&&R.vs&&R.vs===R.counter.vs);
   if((spell||ts)&&fxFlag(ST,"noSpells")&&!(ts&&ts.name==="Anti-Magic")){ log("✕ Anti-Magic","Spells can't be cast or maintained under Anti-Magic"); commit(); return; }
   if(ts){ const blk=fxCastBlock(ts); if(blk){ log("✕ "+ts.name,blk); commit(); return; } }
   if(spell||ts){ const tb=talismanBlock(spell?spell.tier:tsTier(ts)); if(tb){ log("✕ Talisman User",tb); commit(); return; } }
+  // Infinite Mana limits an Enemy to its Category's Spell Tier (Lowly Minor … Lord Magnificent)
+  if((spell||ts)&&infTierOver(ST,spell?spell.tier:tsTier(ts))){ const cap=(ENEMY[ST.enemy.cat]||{}).tier; { log("✕ Infinite Mana",ST.enemy.cat+" Enemies with Infinite Mana cast up to "+cap+" Spells"); commit(); return; } }
   if(ST.cur.anima&&(spell||ts||OFFR.includes(key))){ const mc=spell||ts?Math.max(0,fl((spell?pkCost(spell.tier,R.spType||"Single","Normal",spell.pens):tsMana(ts))/(regRule(ST,"animaHalf")?2:1))):10; if(spell||ts) ST.cur.freeMana=1;
     if(regFirst("animaPay",ST,mc)){} else { const e=fxNamed(ST,"Anima cost"); if(e) e.mods.HP=(e.mods.HP|0)-mc; else addEffect(ST,{name:"Anima cost",src:"Anima",mods:{HP:-mc},note:"Max HP spent on Anima (restored when the battle ends)"}); log("Anima","Max HP −"+mc); } }
   if((spell||ts)&&R.womb&&womanhoodOK()){ ST.cur.freeMana=1; ST.cur.wombCast=1; const tier=spell?spell.tier:tsTier(ts), tp=ts?tsType(ts):(R.spType||"Single"); const v=(WOMB_COST[tier]||[0,0,0])[["Single","AOE","Omni"].indexOf(tp)]|0; ST.cur.mrDebtNext=(ST.cur.mrDebtNext|0)+v; log("Womanhood","Cast with the Womb: 0 AP, 0 Mana · MR −"+v+" next turn"); }
@@ -345,7 +349,9 @@ function rest(f,label){ { const b=bcRestBlocked(ST); if(b){ log(label,b); return
 function endTurn(){
   const s=C.stats; const notes=[];
   { const k=ST.cur.inBattle?imbueRollKey():null; if(k){ const d=imbueDue(k); if(d.L.length){ if(ST.cur.ap>=d.ap) notes.push("End of turn: "+imbuePay(d)); else notes.push("Not enough AP left to Imbue "+d.L.join(", ")+" ("+d.ap+" AP)"); } } }
-  ST.cur.turn++; ST.cur.sensThisTurn=0; ST.cur.discount=0;
+  ST.cur.turn++; ST.cur.sensThisTurn=0; ST.cur.discount=0; ST.cur.graN=0;
+  // outside battle, Pleasure goes down 10 every Post (Base Mechanics, Pleasure Reduction)
+  if(!ST.cur.inBattle&&auto("turnOther")&&(ST.cur.pp|0)>0){ const b=ST.cur.pp; ST.cur.pp=Math.max(0,b-10); notes.push("Outside battle: PP "+b+" → "+ST.cur.pp); }
   { const cr=carryAP(ST); if(cr&&auto("turnAP")) notes.push("Patience Is A Virtue: +"+cr+" AP carried"); ST.cur.carry=cr; }
   { const ft=freeTurn(ST); if(ft) notes.push(ft); }
   if(auto("turnAP")){ ST.cur.ap=Math.max(0,s.AP+(ST.cur.carry|0)-(ST.cur.apDebt|0)); if(ST.cur.apDebt){ notes.push("−"+ST.cur.apDebt+" AP spent in advance ("+DTF+")"); ST.cur.apDebt=0; } }

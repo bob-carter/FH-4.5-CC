@@ -37,6 +37,12 @@ function clothAimControls(t){
 function clothAimNote(t){ const R=ST.roll; if(R.vsAim!=="cloth"||!canAimCloth()) return "";
   const c=!t.simpleCloth&&R.vsClothPart?outerPieceAt(t,R.vsClothPart):null;
   return `<div class="tiny muted" style="margin-top:2px">The attack lands on the outermost clothing on that body part${c?" (now: "+esc(c.name)+")":""}; what's underneath can only be hit once it's destroyed or displaced. ${R.vsWhole?"Total CD: every exposed part of that piece takes the hit (the rules reserve this for AOE and Omni attacks); no body-part penalty.":"Single-target: the body part's penalty applies."} ${R.type==="LEW"?"Dress Malfunction displaces it instead of damaging it (Armor can't be displaced).":"SP absorbs the hit first unless the target bypasses SP."}</div>`; }
+// Curse and Violate can't target a Covered body part (Base Mechanics, Covered & Exposed): the part it names when it is, else "".
+// Violate aims at a zone (its clothing part); Curse at a body part, Covered when all its clothing parts are (Main Body: Chest and
+// Stomach; an Arm or Leg: upper and lower); aimed at the clothing or an item, it isn't aiming at the body
+function coveredTarget(t,type){ const R=ST.roll; if(!t||t===ST||(type!=="CUR"&&type!=="VIO")) return ""; const cov=computeFor(t).cov.parts, on=p=>!!(cov[p]&&cov[p].covered);
+  if(type==="VIO"){ const z=R.vsZone||"P", p=ZONE_PART[z]; return z!=="NE"&&p&&on(p)?ZONENAME[z]:""; }
+  if(R.vsAim==="cloth"||R.vsAim==="item") return ""; const L=ARMOR_COVER[R.vsPart||"Main Body"]; return L&&L.every(on)?(R.vsPart||"Main Body"):""; }
 function clothAimPenalty(){ const R=ST.roll; if(R.vsAim!=="cloth"||!canAimCloth()) return null; return R.vsWhole?0:(CLOTH_PEN[R.vsClothPart]||0); }
 function clothPayload(t){ const R=ST.roll; if(R.vsAim!=="cloth"||!canAimCloth()||!R.vsClothPart) return null;
   const c=t.simpleCloth?null:outerPieceAt(t,R.vsClothPart);

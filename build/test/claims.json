@@ -560,8 +560,8 @@
    "where": "engine.js CORR_STAGE"
   },
   "Base|Negative Corruption|Corruption can go below 0 to a Max of -200 and above 100 to a Max of 200.": {
-   "s": "gap",
-   "why": "Corruption isn't held between −200 and 200"
+   "s": "built",
+   "where": "engine.js / more.js corrGain"
   },
   "Base|Negative Corruption|During Battle, Characters can utilize their Corruption Points to Modify Any Roll made. They can use ": {
    "s": "built",
@@ -628,28 +628,28 @@
    "where": "engine.js ENEMY: SP, MM, MR, AP by Category (HP by the GM)"
   },
   "Base|Enemy Default Stats|Unlike the three other Character Roles, Enemies do not need Mana to Cast Spells or perform Actions t": {
-   "s": "gap",
-   "why": "Enemies needing no Mana: the \"Infinite Mana\" checkbox (ui.js) exists but nothing reads it"
+   "s": "built",
+   "where": "more.js infMana, infTierOver"
   },
   "Base|Enemy Default Stats|Lowly | Minor": {
-   "s": "gap",
-   "why": "the Spell Tier cap by Enemy Category isn't enforced (ENEMY tier is data only)"
+   "s": "built",
+   "where": "more.js infTierOver"
   },
   "Base|Enemy Default Stats|Monstrous | Moderate or Lower": {
-   "s": "gap",
-   "why": "the Spell Tier cap by Enemy Category isn't enforced (ENEMY tier is data only)"
+   "s": "built",
+   "where": "see the claim above"
   },
   "Base|Enemy Default Stats|Devil | Major or Lower": {
-   "s": "gap",
-   "why": "the Spell Tier cap by Enemy Category isn't enforced (ENEMY tier is data only)"
+   "s": "built",
+   "where": "see the claim above"
   },
   "Base|Enemy Default Stats|Fiend | Monumental or Lower": {
-   "s": "gap",
-   "why": "the Spell Tier cap by Enemy Category isn't enforced (ENEMY tier is data only)"
+   "s": "built",
+   "where": "see the claim above"
   },
   "Base|Enemy Default Stats|Lord | Magnificent or Lower": {
-   "s": "gap",
-   "why": "the Spell Tier cap by Enemy Category isn't enforced (ENEMY tier is data only)"
+   "s": "built",
+   "where": "see the claim above"
   },
   "Base|Enemy Dice Size|Lowly | 10": {
    "s": "built",
@@ -1060,20 +1060,20 @@
    "where": "clothaccess.js: SP absorbs damage to clothing first"
   },
   "Base|Style Points (SP) & Clothing Durability (CD)|SP can be Recovered by Successfully during the following below. Each Action will Recover +2 SP.": {
-   "s": "gap",
-   "why": "SP isn't regained automatically (+2 for dealing damage, dodging, or a successful top-20% Offensive or Resistance Roll); only some entries do it"
+   "s": "built",
+   "where": "more.js spRegain"
   },
   "Base|Style Points (SP) & Clothing Durability (CD)|- Inflicting Damage on a Character.": {
-   "s": "gap",
-   "why": "SP isn't regained automatically (+2 for dealing damage, dodging, or a successful top-20% Offensive or Resistance Roll); only some entries do it"
+   "s": "built",
+   "where": "see the claim above"
   },
   "Base|Style Points (SP) & Clothing Durability (CD)|- Dodging.": {
-   "s": "gap",
-   "why": "SP isn't regained automatically (+2 for dealing damage, dodging, or a successful top-20% Offensive or Resistance Roll); only some entries do it"
+   "s": "built",
+   "where": "see the claim above"
   },
   "Base|Style Points (SP) & Clothing Durability (CD)|- Making a Successful Offensive or Resistance Roll. Dice Roll must be within the Top Twenty Percent.": {
-   "s": "gap",
-   "why": "SP isn't regained automatically (+2 for dealing damage, dodging, or a successful top-20% Offensive or Resistance Roll); only some entries do it"
+   "s": "built",
+   "where": "see the claim above"
   },
   "Base|Style Points (SP) & Clothing Durability (CD)|Characters are Nude by default and in order to be appropriately dressed, they must have Clothing Equ": {
    "s": "built",
@@ -1132,8 +1132,8 @@
    "where": "clothaccess.js CLOTH_PEN (body-part penalties); Covered while CD ≥ 1; a Covered Chest covers Breasts and Nipples"
   },
   "Base|Covered & Exposed|Both Curse and Violate cannot Target a Body Part that is Covered. Lewd can be used in most circumsta": {
-   "s": "gap",
-   "why": "Curse and Violate aren't stopped from targeting a Covered body part (only Lewd's penalty by layer is applied)"
+   "s": "built",
+   "where": "clothaccess.js coveredTarget"
   },
   "Base|Covered & Exposed|Underclothes | -4": {
    "s": "built",
@@ -2245,8 +2245,8 @@
    "why": "Oral Lewd / Violate not giving Pleasure or a Sensitivity Roll (unless one of the listed entries applies) isn't enforced (not found in the code)"
   },
   "Base|Pleasure Reduction|Pleasure will Decrease by 10 Points Every Post made outside of Battle and can be reduced to Zero wit": {
-   "s": "gap",
-   "why": "Pleasure going down 10 every Post outside battle isn't automatic (Long Rest to 0 is)"
+   "s": "built",
+   "where": "actions.js endTurn"
   },
   "Base|General Chart (1 ~ 50)|The Result Total of the Dice Rolled and Modifiers Determines how much of the Sensitivity Chart is us": {
    "s": "built",
@@ -2805,20 +2805,20 @@
    "where": "Birthing by rest type and its lingering effects (actions.js)"
   },
   "Base|Bound Limbs|Characters might attempt a Grapple Roll in order to limit the Actions of an Opponent. The Maximum Nu": {
-   "s": "gap",
-   "why": "the most Grapple Rolls in a turn (no more than free appendages, or AP) isn't enforced"
+   "s": "built",
+   "where": "encounter.js graSlots"
   },
   "Base|Bound Limbs|Ex:": {
    "s": "gap",
    "why": "the most Grapple Rolls in a turn (no more than free appendages, or AP) isn't enforced"
   },
   "Base|Bound Limbs|- A Character with 2 Available Appendages and 1 AP can only perform 1 Grapple.": {
-   "s": "gap",
-   "why": "the most Grapple Rolls in a turn (no more than free appendages, or AP) isn't enforced"
+   "s": "built",
+   "where": "see the claim above"
   },
   "Base|Bound Limbs|- A Character with 1 Available Appendage and 2 AP can only perform 1 Grapple.": {
-   "s": "gap",
-   "why": "the most Grapple Rolls in a turn (no more than free appendages, or AP) isn't enforced"
+   "s": "built",
+   "where": "see the claim above"
   },
   "Base|Options Before Being Bound|Grapple can be prevented with defensive options such as Evasion Roll, Shield, Mana Barrier, or Certa": {
    "s": "built",
@@ -3185,12 +3185,12 @@
    "why": "the names of each Penetration Stage (Stage 6 limits: Tentacles, Tails, Packing Heat / Stallion / Behemoth)"
   },
   "Base|Tentacle / Tail|Making a Violate Roll for a Hole that is already Occupied is possible. Each Cock or Tentacle after t": {
-   "s": "gap",
-   "why": "a hole already occupied: −20 per Cock / Tentacle to every Violate Roll on it isn't applied"
+   "s": "built",
+   "where": "encounter.js occupiedPen"
   },
   "Base|Tentacle / Tail|Number of Cocks / Tentacles x 20 = Violate Roll Penalty": {
-   "s": "gap",
-   "why": "a hole already occupied: −20 per Cock / Tentacle to every Violate Roll on it isn't applied"
+   "s": "built",
+   "where": "see the claim above"
   },
   "Base|Defense While Bound Or Penetrated|Although Attacking is the most effective way for a Character to free themselves from an Opponent who": {
    "s": "text",
@@ -4113,8 +4113,8 @@
    "where": "Solo and Harmonized movement (positions.js groupDyn)"
   },
   "Base|Movement|If Multiple Characters in a Group Change to the Same Position, each Character is given +2 Bonus Per ": {
-   "s": "gap",
-   "why": "the +2 per ally for moving together to the same Position isn't given"
+   "s": "built",
+   "where": "positions.js movedTogether"
   },
   "Base|Group Modifiers|Characters gain +1 for All Offensive Rolls Per Ally.": {
    "s": "built",

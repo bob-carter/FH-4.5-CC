@@ -73,7 +73,7 @@ function renderS1(){
     h+=`<div class="card"><h4>Enemy Category</h4>
      <div class="row"><div><label>Category</label>${sel("enemy.cat",CAT,ST.enemy.cat)}</div><div><label>Main Body HP (GM set)</label>${num("enemy.hp",ST.enemy.hp)}</div><div><label>Trait limit</label><input class="n" value="${C.traitLimit}" disabled></div><div><label>EP reward</label><input class="n" value="${ec.ep*(regRule(ST,"doubleEP")?2:1)}" disabled></div></div>
      <div class="tw"><table style="margin-top:8px"><tr><th>SP</th><th>MM</th><th>MR</th><th>AP</th><th>Dice</th><th>Spell tier cap</th></tr><tr><td>${ec.SP}</td><td>${ec.MM}</td><td>${ec.MR}</td><td>${ec.AP}</td><td>d${ec.dice}</td><td>${ec.tier}</td></tr></table></div>
-     <div style="margin-top:6px">${chk("enemy.infMana",ST.enemy.infMana,"Infinite Mana (spell tier capped by category)")}</div>
+     <div style="margin-top:6px">${chk("enemy.infMana",ST.enemy.infMana,"Infinite Mana (no Mana spent; Spells up to the Category's tier)")}</div>
      <div class="small muted">Enemies have no Corruption, EP or Trait Points; they may ignore Corruption requirements, and prerequisite traits are granted free (tick “free” on a trait).</div></div>`;
     const u=hordeUnit(ST.enemy.members||1);
     h+=`<div class="card"><h4>Enemy Horde <span class="r">${chk("enemy.horde",ST.enemy.horde,"This is a Horde")}</span></h4>
