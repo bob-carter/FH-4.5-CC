@@ -313,7 +313,8 @@
    "q": "Characters with Multi-Breasted can wear Multiple Bras for each pair of Breast they have."
   },
   {
-   "a": "'Multiple Bras for each pair of Breast they have' is read as one Bra per pair of Breasts, worn at once."
+   "r": "Multi-Breasted: one Bra per pair of Breasts, all worn at once.",
+   "d": "2026-10-28"
   }
  ],
  "cloth.store": [
@@ -330,7 +331,8 @@
    "q": "Characters can Give, Swap, Place, Take, Drop, or Pick Up One Item for 1 AP."
   },
   {
-   "a": "Storing an item in Pants or Shorts, or taking it out, is Placing / Taking an Item: 1 AP in battle, free outside it."
+   "r": "Storing an item in Pants or Shorts, or taking it out, costs 1 AP in battle and is free outside it.",
+   "d": "2026-10-28"
   }
  ]
 }
