@@ -70,9 +70,10 @@ function rangePenalty(spell,off,key){ const T=rollTargets(), at=r=>T.some(t=>ran
   return off&&!spell&&T.length&&REG_N?regReduce("rangeMod",ST,v,key,T):v; }
 // a Grapple Roll aims at a limb: the Main Body needs a special that targets it (sr.part, Waist Grab)
 function graNoMain(type,sr,tC,part){ if(type!=="GRA"||sr&&sr.part||part!=="Main Body") return part; const L=tC.parts.filter(x=>x.n!=="Main Body"); return (L.find(x=>/Arm/.test(x.n))||L[0]||{n:part}).n; }
-// Grapple Rolls in a turn: no more than the free body parts that can Grapple (Arms, Tentacles, Tails, a Tongue; Base Mechanics, Bound Limbs).
+// Grapple Rolls in a turn: no more than the free body parts that can Grapple (Arms, Legs, Tentacles, Tails, a Tongue; Base Mechanics, Bound
+// Limbs; Legs: user ruling 2026-10-28).
 // AP limits them already. 0 when none is found (other Grapples come from entries)
-const graSlots=st=>computeFor(st).parts.filter(p=>/Arm|Tentacle|Tail|Tongue/.test(p.n)&&!/Snake/.test(p.n)&&!st.bound[p.n]).length;
+const graSlots=st=>computeFor(st).parts.filter(p=>/Arm|Leg|Tentacle|Tail|Tongue/.test(p.n)&&!/Snake/.test(p.n)&&!st.bound[p.n]).length;
 function graRollNow(){ const R=ST.roll; if(R.type==="GRA") return true; const sr=R.type.startsWith("SR:")?curSR():null; return !!(sr&&!sr.part&&srKey(sr)==="GRA"); }
 function vsControls(){
   const R=ST.roll; const others=TABS.filter(s=>s!==ST); const selfOK=isSpellRoll()||peUsing()&&ST.roll.type!=="LEW";
