@@ -477,20 +477,47 @@ const CLOTH_R=new Map((typeof CLOTHES!=="undefined"?CLOTHES:[]).filter(c=>c.r).m
 const clothHolds=(c,parts)=>(parts||Object.keys(c.parts||{})).some(p=>c.parts&&c.parts[p]&&effCd(c,p)>0);
 const clothCovers=(c,part)=>clothHolds(c,ARMOR_COVER[part]||[part]);
 const CLOTH_BASE={order:30,orders:{targeted:15},
-  immuneTest(st,c,n,b){ const r=CLOTH_R.get(c.name), lc=x=>String(x).toLowerCase(); return !!(r.im&&clothHolds(c)&&r.im.some(x=>lc(x)===lc(n)||lc(x)===lc(b))); },
+  immuneTest(st,c,n,b){ const r=clothR(c), lc=x=>String(x).toLowerCase(); return !!(r.im&&clothHolds(c)&&r.im.some(x=>lc(x)===lc(n)||lc(x)===lc(b))); },
   // Pure Damage and Corrupted Effects of an imbued Elemental: ignored (Fire Proximity, Hazmat, Atmospheric Diver) or halved (Apron, Pinafore)
-  elemTaken(st,c,el){ const r=CLOTH_R.get(c.name); if(!clothHolds(c)) return; if((r.elImm||[]).includes(el)) return {x:0,txt:c.name+": immune to "+el}; if((r.elHalf||[]).includes(el)) return {x:.5,txt:c.name+": "+el+" halved"}; },
+  elemTaken(st,c,el){ const r=clothR(c); if(!clothHolds(c)) return; if((r.elImm||[]).includes(el)) return {x:0,txt:c.name+": immune to "+el}; if((r.elHalf||[]).includes(el)) return {x:.5,txt:c.name+": "+el+" halved"}; },
   // Robe: MR doubled while worn (one Robe counts)
-  caps(st,c,C){ const r=CLOTH_R.get(c.name); if(r.mrX&&clothRecs(st).find(x=>CLOTH_R.get(x[0].name).mrX)[0]===c) C.stats.MR*=r.mrX; },
+  caps(st,c,C){ const r=clothR(c); if(r.mrX&&clothRecs(st).find(x=>clothR(x[0]).mrX)[0]===c) C.stats.MR*=r.mrX; },
   // Skirts and Dresses: −10 to Lewd / Violate at the Genitalia they protect, until its CD is gone
-  targetPen(st,c,v,Rl){ const r=CLOTH_R.get(c.name); if(r.genPen&&(Rl.type==="LEW"||Rl.type==="VIO")&&ZONE_PART[Rl.vsZone||Rl.zone]==="Genitalia"&&clothHolds(c,["Genitalia"])) return v-r.genPen; },
+  targetPen(st,c,v,Rl){ const r=clothR(c); if(r.genPen&&(Rl.type==="LEW"||Rl.type==="VIO")&&ZONE_PART[Rl.vsZone||Rl.zone]==="Genitalia"&&clothHolds(c,["Genitalia"])) return v-r.genPen; },
   // Gas Mask and Helmets: no Lewd or Violate against Oral; Atmospheric Diver: covered body parts can't be targeted with Offensive Rolls
-  targeted(st,c,P){ const r=CLOTH_R.get(c.name); if(r.noOral&&(P.type==="LEW"||P.type==="VIO")&&P.zone==="O"&&clothHolds(c)) P.blockedBy=c.name;
+  targeted(st,c,P){ const r=clothR(c); if(r.noOral&&(P.type==="LEW"||P.type==="VIO")&&P.zone==="O"&&clothHolds(c)) P.blockedBy=c.name;
     if(r.noAim&&["ATT","GRA","LEW","VIO"].includes(P.type)&&clothCovers(c,P.type==="LEW"||P.type==="VIO"?ZONE_PART[P.zone]:P.part)) P.blockedBy=c.name; }
 };
 const CLOTH_RECS=new Map();
-function clothRecs(st){ const L=[]; if(st.simpleCloth) return L; for(const c of st.clothes||[]){ if(c.eq===false||!CLOTH_R.has(c.name)) continue;
+function clothRecs(st){ const L=[]; if(st.simpleCloth) return L; for(const c of st.clothes||[]){ if(c.eq===false||!clothR(c)) continue;
   if(!CLOTH_RECS.has(c.name)) CLOTH_RECS.set(c.name,Object.assign({},CLOTH_BASE,{name:c.name})); L.push([c,{n:c.name,b:"Clothing"},CLOTH_RECS.get(c.name)]); } return L; }
+// a piece's rules: its preset's, or (a Custom Clothing piece) its template's group rules
+const CUSTOM_R=new Map(((typeof DB!=="undefined"&&DB.customCloth)||[]).filter(t=>t.r).map(t=>[t.n,t.r]));
+function clothR(c){ return CLOTH_R.get(c.name)||(c.custom&&CUSTOM_R.get(c.custom))||null; }
+const clothOwner=c=>TABS.find(t=>(t.clothes||[]).includes(c))||ST;
+// Serpentine Creature can't wear Pants or Shorts, nor Underwear on the Genitalia (but Strapless or Custom Panties): the reason, or ""
+const SERP_UNDER=[...CLOTH_R.values()].map(r=>r.serpUnder).find(Boolean)||[];
+function clothDeny(st,c){ if(!c||st.simpleCloth||!hasName(st,"Serpentine Creature")) return ""; const r=clothR(c)||{};
+  if(r.serpNo) return "Serpentine Creature can't wear "+(c.name||"it");
+  if(c.layer==="Underwear"&&c.parts&&c.parts.Genitalia&&!SERP_UNDER.some(x=>(c.name+" | "+(c.custom||"")).includes(x))) return "Serpentine Creature can't wear Underwear on the Genitalia (except "+SERP_UNDER.join(" or ")+")";
+  return ""; }
+// Multi-Breasted: one Bra per pair of Breasts may be worn at once (Bras don't clash with each other up to that number)
+function clothShare(c,d){ const a=clothR(c), b=clothR(d); if(!(a&&a.perPair&&b&&b.perPair)) return false; const st=clothOwner(c);
+  return (st.clothes||[]).filter(x=>x.eq!==false&&(clothR(x)||{}).perPair).length<=cyBreastPairs(st); }
+// Pants and Shorts: items stored inside aren't Targeted and weigh nothing (stored = the piece's id), up to Total Max CD ÷ 30 Weight;
+// putting one in or taking it out is 1 AP in battle (Place / Take an Item)
+const clothStoreCap=c=>fl(Object.keys(c.parts||{}).reduce((a,p)=>a+effMax(c,p),0)/((clothR(c)||{}).storeDiv||1));
+const clothStoreW=(st,c)=>st.items.filter(y=>y.stored===c.id).reduce((a,y)=>a+(itemProps(BYKEY[y.key],y).w||0)*(y.qty||1),0);
+function clothStoreUI(st,c,i){ const r=clothR(c); if(!r||!r.storeDiv) return ""; const inside=st.items.filter(y=>y.stored===c.id&&BYKEY[y.key]), L=st.items.filter(y=>!y.stored&&!y.dropped&&BYKEY[y.key]);
+  return `<div class="flex small" style="margin-top:6px"><span>Inside: ${inside.length?inside.map(y=>`${esc(itemName(y))} <button class="sm" data-a="clothUnstore" data-i="${i}" data-id="${y.id}" title="Take it out (1 AP in battle)">out</button>`).join(" "):'<span class="muted">nothing</span>'} · ${clothStoreW(st,c)}/${clothStoreCap(c)} W</span>`
+    +(L.length?`${sel("",[["","— put in —"]].concat(L.map(y=>[y.id,itemName(y)])),"",`id="cst-${i}" style="width:auto"`)}<button class="sm" data-a="clothStore" data-i="${i}" title="Store it (1 AP in battle): not Targeted, no Weight">Store</button>`:"")+`</div>`; }
+const clothStoreAP=()=>{ if(!inBattleOf(ST)) return true; if(ST.cur.ap<1){ note("Needs 1 AP."); return false; } ST.cur.ap--; return true; };
+const CLOTH_STORE_ACT={
+  clothStore(el){ const c=ST.clothes[+el.dataset.i], s=$("#cst-"+el.dataset.i), o=c&&s&&ST.items.find(y=>y.id===s.value); if(!o){ note("Pick the item to store."); return; }
+    const w=clothStoreW(ST,c)+(itemProps(BYKEY[o.key],o).w||0)*(o.qty||1); if(w>clothStoreCap(c)){ note("Too heavy: "+w+" > "+clothStoreCap(c)+" W."); return; } if(!clothStoreAP()) return;
+    o.stored=c.id; o.eq=false; log("Stored",itemName(o)+" inside "+c.name+" ("+w+"/"+clothStoreCap(c)+" W)"); commit(); },
+  clothUnstore(el){ const c=ST.clothes[+el.dataset.i], o=ST.items.find(y=>y.id===el.dataset.id); if(!c||!o||o.stored!==c.id||!clothStoreAP()) return; delete o.stored; log("Taken out",itemName(o)+" from "+c.name); commit(); }
+};
 REG("Hat",{ immuneTest: tierImmune({"Tin Foil":/Pathokinesis|Telepathy/}) });
 REG("Scarf",{ immune: ["Frigid","Chilled"] });
 REG("Tie",{ equipBlock(st,o){ return itemsNamed(st,"Tie").some(x=>x!==o)?"Only one Tie can be equipped to the Main Body at a time":""; } });

@@ -1653,13 +1653,26 @@
    "kind": "unread",
    "line": 660,
    "text": "Apparel",
-   "n": 77,
+   "n": 71,
    "next": [
     "All Items in this section are Wearable.",
     "Clothing",
     "- Expendable"
    ],
    "key": "Items|unread|Apparel"
+  },
+  {
+   "file": "Items",
+   "kind": "unread",
+   "line": 799,
+   "text": "Feminine",
+   "n": 1,
+   "next": [
+    "Bikini Panties",
+    "Total Max CD: 12/12",
+    "Protects:"
+   ],
+   "key": "Items|unread|Feminine"
   },
   {
    "file": "Items",
@@ -1677,19 +1690,6 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 1034,
-   "text": "Bras",
-   "n": 4,
-   "next": [
-    "Passive | Equipped To: Chest | Weight: Feathery",
-    "Otherwise known as Brassiere, their purpose is to give support to Breasts. Characters with Multi-Bre",
-    "Reducing Shoulders CD to Zero will allow it to be Taken during Battle even if their Evasion hasn’t b"
-   ],
-   "key": "Items|unread|Bras"
-  },
-  {
-   "file": "Items",
-   "kind": "unread",
    "line": 1349,
    "text": "Outerwear",
    "n": 9,
@@ -1699,32 +1699,6 @@
     "- Pants"
    ],
    "key": "Items|unread|Outerwear"
-  },
-  {
-   "file": "Items",
-   "kind": "unread",
-   "line": 1549,
-   "text": "Pants",
-   "n": 6,
-   "next": [
-    "Passive | Equipped To: Hips | Weight: Feathery",
-    "A piece of clothing worn on the lower part of the Body that goes from the Hips to the ankles of the ",
-    "Items can be stored inside the Pants, preventing them from being Targeted and reducing their Weight "
-   ],
-   "key": "Items|unread|Pants"
-  },
-  {
-   "file": "Items",
-   "kind": "unread",
-   "line": 1853,
-   "text": "Shorts",
-   "n": 6,
-   "next": [
-    "Passive | Equipped To: Hips | Weight: Feathery",
-    "A piece of clothing worn on the lower part of the Body that goes from the Hips to above the knee of ",
-    "Items can be stored inside the Shorts, preventing them from being Targeted and reducing their Weight"
-   ],
-   "key": "Items|unread|Shorts"
   },
   {
    "file": "Items",
@@ -2037,20 +2011,6 @@
     "- Size Matters"
    ],
    "key": "Items|unread|Modification"
-  },
-  {
-   "file": "Items",
-   "kind": "heading",
-   "line": 789,
-   "text": "Underpants",
-   "n": 1,
-   "in": "",
-   "next": [
-    "Passive | Equipped To: Genitalia or Head | Weight: Feathery",
-    "Clothes designed to keep all private bits private. Some strange individuals do choose to wear them o",
-    "Characters with Serpentine Creature cannot wear Any Underwear on their Genitalia with the exception "
-   ],
-   "key": "Items|heading|Underpants"
   },
   {
    "file": "Items",

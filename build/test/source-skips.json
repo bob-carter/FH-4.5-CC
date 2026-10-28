@@ -191,21 +191,9 @@
   "s": "skip",
   "why": "clothing sub-heading"
  },
- "Items|unread|Bras": {
-  "s": "gap",
-  "why": "Bras group rule missing: Multi-Breasted can wear one Bra per pair of Breasts"
- },
  "Items|unread|Outerwear": {
   "s": "skip",
   "why": "the book's contents list"
- },
- "Items|unread|Pants": {
-  "s": "gap",
-  "why": "Pants group rules missing: Items stored inside (not Targeted, Weight 0, up to Total Max CD ÷ 30 Weight); Serpentine Creature can't wear Pants"
- },
- "Items|unread|Shorts": {
-  "s": "gap",
-  "why": "Shorts group rules missing: Items stored inside (not Targeted, Weight 0, up to Total Max CD ÷ 30 Weight); Serpentine Creature can't wear Shorts"
  },
  "Items|unread|Overwear": {
   "s": "skip",
@@ -298,10 +286,6 @@
  "Items|unread|Modification": {
   "s": "skip",
   "why": "Modification contents list (each modification is read)"
- },
- "Items|heading|Underpants": {
-  "s": "gap",
-  "why": "Underpants group rules missing: Serpentine Creature can't wear Underwear on the Genitalia (except Strapless or Custom Panties)"
  },
  "Items|heading|Earplugs": {
   "s": "skip",
@@ -538,5 +522,9 @@
  "MagicTraits|unread|Lactokinesis": {
   "s": "skip",
   "why": "Lactokinesis group heading and its flavour intro"
+ },
+ "Items|unread|Feminine": {
+  "s": "skip",
+  "why": "a sub-heading inside Underpants (Feminine presets follow)"
  }
 }

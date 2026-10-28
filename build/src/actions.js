@@ -412,7 +412,7 @@ const ACT={
   addClothCustom(){ const parts={}; document.querySelectorAll("[data-cupart]").forEach(el=>{ const v=+el.value; if(v>0) parts[el.dataset.cupart]={cd:v,max:v}; }); if(!Object.keys(parts).length){ note("Enter CD for at least one body part."); return; }
     const t=cuTpl(); if(t){ const miss=cuParts(t.req).filter(p=>!parts[p]), tot=Object.values(parts).reduce((a,x)=>a+x.max,0); if(miss.length){ note(t.n+" needs CD on "+miss.join(", ")+" (required)."); return; } if(tot>t.max){ note(t.n+": "+tot+" CD is over its Total Max of "+t.max+"."); return; } }
     ST.ui.cuOpen=1; ST.clothes.push({id:uid(),name:$("#cuName").value||(t?t.n:"Custom piece"),layer:t?t.layer:$("#cuLayer").value,style:"",w:t?(WEIGHTS[t.w]||0):+($("#cuW").value||0),parts,eq:true,mods:[],custom:t?t.n:undefined}); clothEnforce(ST.clothes.length-1,"add"); commit(); },
-  rmCloth(el){ ST.clothes.splice(+el.dataset.i,1); commit(); },
+  rmCloth(el){ const c=ST.clothes.splice(+el.dataset.i,1)[0]; if(c) ST.items.forEach(o=>{ if(o.stored===c.id) delete o.stored; }); commit(); },   // what was stored inside comes back to the inventory
   clothRepair(el){ const c=ST.clothes[+el.dataset.i]; if(!c) return; regFire("clothRepaired",ST,c); for(const p in c.parts) c.parts[p].cd=effMax(c,p); log("Clothing repaired",c.name+" restored to full CD"); commit(); },
   clothDmg(el){ const i=+el.dataset.i, c=ST.clothes[i]; const pre=el.dataset.p||""; const part=($("#"+pre+"cdPart-"+i)||{}).value, amt=+(($("#"+pre+"cdAmt-"+i)||{}).value||0); if(!amt) return; if(ST.ui.hitWhole){ const P=accessibleParts(ST,c); if(!P.length) return; hitClothParts(c,P,amt); } else { if(!part||!c.parts[part]) return; hitCloth(c,part,amt); } commit(); },
   dashHit(){ const part=($("#dashHitSel")||{}).value; const amt=+(($("#dashHitAmt")||{}).value||0); if(!part||!amt) return; ST.ui.dashHit=part; const c=outerPieceAt(ST,part); if(!c){ log("Nothing to hit","No clothing covers "+part); commit(); return; } hitClothParts(c,ST.ui.hitWhole?accessibleParts(ST,c):[part],amt); commit(); },
@@ -575,7 +575,7 @@ Object.assign(ACT,{
   rapeHit(el){ const n=+el.dataset.n; ST.temps.push({id:uid(),name:n===2?"Flight disrupted":"Levitation disrupted",src:"R.A.P.E movement",mods:{},dis:["EVA"],turns:n}); log("Propulsion disrupted",(n===2?"Flight":"Levitation")+" and Evasion disabled for "+n+" turn"+(n>1?"s":"")); commit(); }
 });
 
-function clothEnforce(i,why){ const c=ST.clothes[i]; if(!c) return; const k=clothConflict(c,ST.clothes); if(!k) return; c.eq=false;
+function clothEnforce(i,why){ const c=ST.clothes[i]; if(!c) return; { const no=c.eq!==false&&clothDeny(ST,c); if(no){ c.eq=false; note(c.name+(why==="add"?" was added but isn't worn: ":" can't be worn: ")+no+"."); return; } } const k=clothConflict(c,ST.clothes); if(!k) return; c.eq=false;
   const slot=clothSlotName(c,k.parts);
   note((why==="add"?c.name+" was added but isn't worn: ":why==="change"?c.name+" was taken off: ":"Can't wear "+c.name+": ")+k.other.name+" already occupies "+slot+". Take it off first."); }
 
@@ -589,6 +589,6 @@ Object.assign(ACT,LAYOUT_ACT);
 
 Object.assign(ACT,CLOTHAIM_ACT,{ dispAll(el){ const c=ST.clothes[+el.dataset.i]; if(!c) return; for(const p in c.parts){ if(el.checked) c.parts[p].disp=true; else delete c.parts[p].disp; } c.displaced=false; log(el.checked?"Clothing displaced":"Clothing put back",c.name); commit(); } });
 
-Object.assign(ACT,HOLD_ACT,GEM_ACT);
+Object.assign(ACT,HOLD_ACT,GEM_ACT,CLOTH_STORE_ACT);
 
 Object.assign(ACT,{ clearDmgMan(){ DMG_MAN.forEach(k=>delete ST.manual[k]); commit(); } });

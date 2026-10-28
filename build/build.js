@@ -154,6 +154,12 @@ function clothRules(t){ const r={}, one=t.replace(/\n(?!- )/g," ");
   const tk=one.match(/Cannot be Taken during Battle[^.]*\./); if(tk) r.noTake=tk[0];
   if(/Movement and Actions even under the influence of/.test(one)) r.moveFree=1;
   if(/MR is Doubled while Equipped/.test(one)) r.mrX=2;
+  // Serpentine Creature: none of these at all (Pants, Shorts), or no Underwear on the Genitalia but the stated exceptions (Underpants)
+  if(/Characters with Serpentine Creature cannot wear Any (?!Underwear)\w+\./.test(one)) r.serpNo=1;
+  const su=one.match(/Serpentine Creature cannot wear Any Underwear on their Genitalia with the exception of ([^.]+)\./); if(su) r.serpUnder=su[1].split(/, | or /);
+  if(/Multi-Breasted can wear Multiple \w+ for each pair of Breast/.test(one)) r.perPair=1;
+  // items stored inside: not Targeted, Weight 0, up to Total Max CD ÷ n Weight
+  const st=one.match(/Total Max CD ÷ (\d+) = Weight/); if(st&&/Items can be stored inside/.test(one)) r.storeDiv=+st[1];
   return r; }
 function clothRulesPass(L,A,clothing,groupText){
   clothing.sort((a,b)=>a._at-b._at||0);
@@ -170,13 +176,15 @@ function clothRulesPass(L,A,clothing,groupText){
   clothing.forEach(c=>{ const gt=groupText[c.group]||""; const r=clothRules(gt+"\n"+c.d);
     if(envText&&envAt>0&&c._at>envAt&&c._at<A.armor&&/Helmet/.test(c.n)) Object.assign(r,clothRules(envText));
     if(Object.keys(r).length) c.r=r; if(gt) c.gt=gt; delete c._at; });
+  // a Custom template's piece follows its group's rules (Custom Pants store items, Custom Panties are a Serpentine exception)
+  customCloth.forEach(t=>{ const r=clothRules(groupText[t.group]||""); if(Object.keys(r).length) t.r=r; });
 }
 {
   const L=raw("Items"), A=itemsAt();
   const layerAt=i=> i<A.outer?"Underwear":i<A.over?"Outerwear":"Overwear";
   let groupW="Feathery", group="";
   const groupText={};   // a clothing group's own rule text (Skirts, Dresses, Coat …), read once
-  const GROUP_UNPARSED=new Set(["Underpants","Bras","Pants","Shorts"]);   // Serpentine Creature, Multi-Breasted, storage inside Pants / Shorts, Taken once Hips / Shoulders CD is gone
+  const GROUP_UNPARSED=new Set();   // group text with rules clothRules doesn't read (none left)
   const presetAt=q=>{ const n=(L[q+1]||"").trim()?L[q+1].trim():(L[q+2]||"").trim(); return /^(Equipped To:|Total Max CD:|Protects:|\[.*\] \| Total Max CD:)/.test(n); };
   // a preset's description: its paragraphs up to the next preset name, "~~~~", a group heading or a "Name & Helmet" heading
   const descAt=k=>{ const d=[]; let de=k-1; for(let q=k;q<L.length&&q<k+40;q++){ if(q===A.outer||q===A.over||q>=A.armor) break; const t=L[q].trim(); if(!t) continue; if(t==="~~~~"||presetAt(q)||/^Passive \| Equipped To:/.test((L[q+1]||"").trim()+(L[q+2]||"").trim())||/ & Helmet$/.test(t)) break; d.push(t); de=q; } return [d.join("\n"),de]; };

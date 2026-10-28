@@ -292,5 +292,45 @@
    "b": "Items",
    "q": "If the Item is Dropped or Destroyed, All Sustained Spells are Canceled."
   }
+ ],
+ "cloth.serpent": [
+  {
+   "b": "Items",
+   "q": "Characters with Serpentine Creature cannot wear Any Underwear on their Genitalia with the exception of Strapless or Custom Panties."
+  },
+  {
+   "b": "Items",
+   "q": "Characters with Serpentine Creature cannot wear Any Pants."
+  },
+  {
+   "b": "Items",
+   "q": "Characters with Serpentine Creature cannot wear Any Shorts."
+  }
+ ],
+ "cloth.bras": [
+  {
+   "b": "Items",
+   "q": "Characters with Multi-Breasted can wear Multiple Bras for each pair of Breast they have."
+  },
+  {
+   "a": "'Multiple Bras for each pair of Breast they have' is read as one Bra per pair of Breasts, worn at once."
+  }
+ ],
+ "cloth.store": [
+  {
+   "b": "Items",
+   "q": "Items can be stored inside the Pants, preventing them from being Targeted and reducing their Weight to Zero while inside."
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD ÷ 30 = Weight (Rounded Down)"
+  },
+  {
+   "b": "Items",
+   "q": "Characters can Give, Swap, Place, Take, Drop, or Pick Up One Item for 1 AP."
+  },
+  {
+   "a": "Storing an item in Pants or Shorts, or taking it out, is Placing / Taking an Item: 1 AP in battle, free outside it."
+  }
  ]
 }
