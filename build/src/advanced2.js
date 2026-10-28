@@ -65,6 +65,8 @@ function peUseCtl(){ const R=ST.roll, k=R.type; if(!["GRA","LEW","VIO"].includes
   const tape=k==="GRA"?peTape(ST):null, L=peUsable(ST,k).map(o=>[o.id,itemName(o)]).concat(tape?(ST.items||[]).filter(o=>o!==tape&&itemActive(o)&&heldReady(o)&&BYKEY[o.key].g==="Pacification Equipment").map(o=>["tape:"+o.id,"Tape on: "+itemName(o)]):[]).concat(tape?[[tape.id,itemName(tape)+" (restrain)"]]:[]);
   if(!L.length) return ""; if(R.peUse&&!L.some(x=>x[0]===R.peUse)) R.peUse="";
   return `<div><label>Use</label>${sel("roll.peUse",[["","Own body"]].concat(L),R.peUse||"")}</div>`; }
+// pieces inserted in the hole a Violate aims at (zone), not yet at their Max Penetration Stage: another character can push them deeper
+function peInserted(t,zone){ const h=PE_HOLE_OF[zone]; if(!t||!h) return []; return (t.peApplied||[]).filter(r=>!r.dis&&r.part===h&&BYKEY[r.key]&&peMeta(BYKEY[r.key]).hole!==undefined&&peRolls(BYKEY[r.key]).includes("VIO")&&(r.stage|0)<(peMeta(BYKEY[r.key]).maxStage||6)); }
 const peUsing=()=>{ const R=ST.roll; return ["GRA","LEW","VIO"].includes(R.type)&&!!R.peUse; };
 // the sent roll carries the piece: {id, name, key, tape}
 function pePayload(P,type){ const R=ST.roll; if(!R.peUse||!["GRA","LEW","VIO"].includes(type)) return; const tape=/^tape:/.test(R.peUse), id=R.peUse.replace(/^tape:/,""), o=ST.items.find(x=>x.id===id&&itemActive(x)&&heldReady(x)); if(!o||tape&&!peTape(ST)) return;

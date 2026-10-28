@@ -563,8 +563,7 @@ REG("Incantation",{
 });
 REG("Indomitable",{
   rules: {indomitable:1},   // Resistance rolled wherever Evasion / Escape / Struggle would be (incDefend, escapeRoll)
-  // once per attack (p.indoDone)
-  reaction: {when:p=>["ATT","SPELL"].includes(p.type)&&(p.dmg|0)>0&&!p.indoDone&&!computeFor(ST).dice.disabled.has("EVA"),label:"Indomitable (Resistance negates damage)",run:p=>{ p.indoDone=1; const r=rollTotal(ST,"RES"); const was=p.dmg|0; p.dmg=Math.max(0,was-r.total); return {txt:"Resistance "+r.total+": damage "+was+" → "+p.dmg+(p.dmg?"":" (Physical / Pure Elemental Status Effects negated)")+" · now Accept the hit"}; }}
+  // its damage negation (a Resistance roll) is one of the Damage Negation dice on an incoming hit (dnPlan, indoOn in encounter.js)
 });
 REG("Intimidation",{
   order:5,

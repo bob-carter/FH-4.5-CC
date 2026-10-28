@@ -39,7 +39,7 @@ const yes=v=>/^(yes|y|true|1)$/i.test(String(v||"").trim());
 const asc=v=>String(v).replace(/[–—−]/g,"-").replace(/[×]/g,"x").replace(/[÷]/g,"/").replace(/[→]/g,"->").replace(/\s*·\s*/g,"; ").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[^\x20-\x7e]/g,"");
 const txtVal=v=>v===true?"yes":v===false?"no":Array.isArray(v)?v.map(asc).join(", "):typeof v==="object"&&v?asc(JSON.stringify(v)):asc(v);
 // payload fields that have their own line (the rest go on Other:)
-const TXT_DONE=new Set(["type","label","total","top","bot","dmg","using","part","zone","multi","bstr","fromEnemy","textSpell","undodge","parry","pct","imbue","pstat","pstatG","sr","def","tier","dmgPot","dmgPotBase","sensBonus","under","cloth","item","multiParts","pierce","noBar","bypass","apb","statusSure","str50","ignoreDN","dnPierce","bareSkin","noNegSens","apbCloth","apbPart","pe"]);
+const TXT_DONE=new Set(["type","label","total","top","bot","dmg","using","part","zone","multi","bstr","fromEnemy","textSpell","undodge","parry","pct","imbue","pstat","pstatG","sr","def","tier","dmgPot","dmgPotBase","sensBonus","under","cloth","item","multiParts","pierce","noBar","bypass","apb","statusSure","str50","ignoreDN","dnPierce","bareSkin","noNegSens","apbCloth","apbPart","pe","peIn"]);
 function rollText(r,d){ const p=r.p, L=["FH ROLL","From: "+txtVal(d.from)+" ("+(d.type||"Heroine")+")","Roll: "+(p.type==="SPELL"?"Spell":RNAME[p.type]||p.type)];
   if(p.label&&p.label!==defLabel(p.type)) L.push("Name: "+txtVal(p.label));
   L.push("Target: "+(r.target?txtVal(r.target):"none"));
@@ -147,7 +147,7 @@ function fxWrap(name){ const f=ACT[name]; if(typeof f!=="function") return; ACT[
   try{ return f.apply(this,arguments); } finally{ const S=DN_SUM, tot=S.reduce((a,x)=>a+x[1],0); DN_MODE=null; DN_VALS=null; DN_SUM=[]; if(tot>0) showToast(tabName(who)+": Damage Negation −"+tot+" ("+S.map(x=>x[0]+" "+x[1]).join(", ")+")"); } }; }
 // the incoming card's "Damage Negation": each die rolled once, kept on the roll for Accept
 ACT.incDN=function(el){ const p=(ST.incoming||[]).find(x=>x.id===el.dataset.id); if(!p||p.dnRolled) return; const L=dnPlan(p); if(!L.length) return;
-  const v={}; L.forEach(x=>{ v[x.k]=rnd(x.n); }); v.txt=L.map(x=>x.label+" d"+x.n+" = "+v[x.k]).join(", "); p.dnRolled=v; log("Damage Negation rolled",p.from+"'s "+p.label+": "+v.txt+" (applied when you Accept)"); commit(); };
+  const v={}; L.forEach(x=>{ v[x.k]=x.roll?rollTotal(ST,x.roll).total:rnd(x.n); }); v.txt=L.map(x=>x.label+(x.roll?"":" d"+x.n)+" = "+v[x.k]).join(", "); p.dnRolled=v; log("Damage Negation rolled",p.from+"'s "+p.label+": "+v.txt+" (applied when you Accept)"); commit(); };
 
 // ---- the clipboard: Roll Summaries, log lines, the import box
 Object.assign(ACT,{
