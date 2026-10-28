@@ -3,14 +3,6 @@
   "s": "skip",
   "why": "the book's contents list"
  },
- "BodyCharacteristics|unread|The Look": {
-  "s": "gap",
-  "why": "an Eyes ability the sheet's data doesn't have (no option to pick it)"
- },
- "BodyCharacteristics|unread|Unnerving Stare": {
-  "s": "gap",
-  "why": "an Eyes ability the sheet's data doesn't have (no option to pick it)"
- },
  "BodyCharacteristics|heading|Corruption": {
   "s": "skip",
   "why": "an option inside Corrupting Cum's rule text (read with it): its Corruption Points table"
@@ -131,14 +123,6 @@
   "s": "skip",
   "why": "group heading"
  },
- "MagicTraits|unread|Life Devour": {
-  "s": "gap",
-  "why": "a Magic Trait the sheet's data doesn't have (HP and Mana from defeated opponents)"
- },
- "MagicTraits|unread|Idealized Form": {
-  "s": "gap",
-  "why": "a Magic Trait the sheet's data doesn't have (reset to Level 1, keep listed parts)"
- },
  "MagicTraits|heading|Imbuement Effect": {
   "s": "skip",
   "why": "options inside the Elemental Traits' rule text (one per Elemental)"
@@ -208,80 +192,24 @@
   "why": "clothing sub-heading"
  },
  "Items|unread|Bras": {
-  "s": "rules",
-  "why": "Bras group rules (Multi-Breasted, Shoulders CD) (rule text outside any entry: step 3 checks it claim by claim)"
- },
- "Items|unread|Undershirt": {
-  "s": "skip",
-  "why": "clothing group heading and description"
- },
- "Items|unread|Shapewear": {
-  "s": "skip",
-  "why": "clothing group heading and description"
+  "s": "gap",
+  "why": "Bras group rule missing: Multi-Breasted can wear one Bra per pair of Breasts"
  },
  "Items|unread|Outerwear": {
   "s": "skip",
   "why": "the book's contents list"
  },
  "Items|unread|Pants": {
-  "s": "rules",
-  "why": "Pants group rules (items stored inside; Taking them) (rule text outside any entry: step 3 checks it claim by claim)"
+  "s": "gap",
+  "why": "Pants group rules missing: Items stored inside (not Targeted, Weight 0, up to Total Max CD ÷ 30 Weight); Serpentine Creature can't wear Pants"
  },
  "Items|unread|Shorts": {
-  "s": "rules",
-  "why": "Shorts group rules (items stored inside; Taking them) (rule text outside any entry: step 3 checks it claim by claim)"
- },
- "Items|unread|Skirts": {
   "s": "gap",
-  "why": "Skirts group rules: can't be Taken in battle; targeting the Genitalia under it (not found in the sheet's code)"
- },
- "Items|unread|Dresses": {
-  "s": "gap",
-  "why": "Dresses group rules: can't be Taken in battle; targeting the Genitalia under it (not found in the sheet's code)"
- },
- "Items|unread|A very well known version of a Cocktail Dress is the Little Black Dress or LBD as it is of": {
-  "s": "skip",
-  "why": "flavor text after a preset's description"
- },
- "Items|unread|One-Piece": {
-  "s": "rules",
-  "why": "One-Piece group rules (Taking it in battle) (rule text outside any entry: step 3 checks it claim by claim)"
+  "why": "Shorts group rules missing: Items stored inside (not Targeted, Weight 0, up to Total Max CD ÷ 30 Weight); Serpentine Creature can't wear Shorts"
  },
  "Items|unread|Overwear": {
-  "s": "gap",
-  "why": "Coat group rules: covered parts immune to Frigid, Brittle, Wet, Chilled, Petrified, Toxicology; can't be Taken until CD is halved (not found in the sheet's code)"
- },
- "Items|unread|Jacket": {
-  "s": "rules",
-  "why": "Jacket group rules (Taking it in battle) (rule text outside any entry: step 3 checks it claim by claim)"
- },
- "Items|unread|Robe": {
-  "s": "rules",
-  "why": "Robe group rules (rule text outside any entry: step 3 checks it claim by claim)"
- },
- "Items|unread|Protective Gear": {
-  "s": "rules",
-  "why": "Protective Gear group rules (Taking it in battle) (rule text outside any entry: step 3 checks it claim by claim)"
- },
- "Items|unread|Both the Apron and All Body Parts Covered by it will Half (Rounded Down) Any Pure Damage a": {
-  "s": "gap",
-  "why": "Apron: halves Pure Damage and Corrupted Effects from Incendium; immunity list (preset descriptions keep only their first paragraph)"
- },
- "Items|unread|Both the Pinafore and All Body Parts Covered by it will Half (Rounded Down)Any Pure Damage": {
-  "s": "gap",
-  "why": "Pinafore: halves Pure Damage and Corrupted Effects (preset descriptions keep only their first paragraph)"
- },
- "Items|unread|Traditional Pouchos are made from wool and are degraded with bold, vibrant colors. All Cov": {
-  "s": "gap",
-  "why": "Poncho variants: Traditional immune to Frigid and Chilled, Rain immune to Wet (no variant presets)"
- },
- "Items|unread|- Shinobi No Jutsu: Glitter Bomb": {
-  "s": "gap",
-  "why": "Gas Mask / Environmental Suit: immunity list; Helmets block Oral Lewd and Violate (preset descriptions keep only their first paragraph)"
- },
- "Items|unread|Both grant Immunity to All Covered Body Parts are Immune for the following:": {
-  "s": "gap",
-  "why": "Atmospheric Diver Suit and Helmet: immunity list; covered parts can't be targeted (preset descriptions keep only their first paragraph)"
+  "s": "skip",
+  "why": "the Overwear contents list (the Coat group rule text after it is read with the Coat presets, build.js groupText)"
  },
  "Items|unread|Armor Piece": {
   "s": "rules",
@@ -292,8 +220,8 @@
   "why": "the book's contents list"
  },
  "Items|unread|Cheer Gear": {
-  "s": "gap",
-  "why": "Cheer Gear group rule: Sustained Spells cost 1 AP per turn instead of Mana (not found in the sheet's code)"
+  "s": "rules",
+  "why": "Cheer Gear group rule: Sustained Spells cost 1 AP per turn instead of Mana; Dropped or Destroyed, all Sustained Spells end (reg/item.js CHEER on Megaphone, Banner, Pom Pom, Spirit Stick, Foam Finger)"
  },
  "Items|unread|Rad Wheels": {
   "s": "rules",
@@ -372,16 +300,8 @@
   "why": "Modification contents list (each modification is read)"
  },
  "Items|heading|Underpants": {
-  "s": "rules",
-  "why": "Underpants group rules (Serpentine and other bodies) (rule text outside any entry: step 3 checks it claim by claim)"
- },
- "Items|heading|Shirts": {
-  "s": "rules",
-  "why": "Shirts group rules (Taking it in battle) (rule text outside any entry: step 3 checks it claim by claim)"
- },
- "Items|heading|Coat": {
-  "s": "skip",
-  "why": "Coat heading (its rules: the Overwear finding)"
+  "s": "gap",
+  "why": "Underpants group rules missing: Serpentine Creature can't wear Underwear on the Genitalia (except Strapless or Custom Panties)"
  },
  "Items|heading|Earplugs": {
   "s": "skip",
@@ -402,5 +322,221 @@
  "CursesandBlessings|unread|- Blessing List": {
   "s": "skip",
   "why": "the book's contents list"
+ },
+ "BodyCharacteristics|unread|Secondary": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "BodyCharacteristics|unread|Height": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "BodyCharacteristics|unread|Mind": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "BodyCharacteristics|unread|Voice": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "BodyCharacteristics|unread|Personality": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "BodyCharacteristics|unread|Hair": {
+  "s": "rules",
+  "why": "Hair group intro: Hair stores Mana by length (in the sheet as Hair Mana, HAIRMM)"
+ },
+ "BodyCharacteristics|unread|Eyes": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "BodyCharacteristics|unread|Lips": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "BodyCharacteristics|unread|Breast": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "BodyCharacteristics|unread|Nipples": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "BodyCharacteristics|unread|Pussy": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "BodyCharacteristics|unread|Clit": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "BodyCharacteristics|unread|Ass": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "BodyCharacteristics|unread|Womb": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "BodyCharacteristics|unread|Cock": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "BodyCharacteristics|unread|Balls": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "BodyCharacteristics|unread|Bestial": {
+  "s": "skip",
+  "why": "contents list of a group's entries"
+ },
+ "BodyCharacteristics|unread|Fantastical": {
+  "s": "skip",
+  "why": "contents list of a group's entries"
+ },
+ "BodyCharacteristics|unread|Tentacle": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "SoulCharacteristics|unread|Koinos Kosmos": {
+  "s": "skip",
+  "why": "contents list of a group's entries"
+ },
+ "PhysicalTraits|unread|Brutality": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "PhysicalTraits|unread|Technique": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "PhysicalTraits|unread|Movement": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "PhysicalTraits|unread|Deception": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "PhysicalTraits|unread|Defense": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "PhysicalTraits|unread|Style": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "PhysicalTraits|unread|Restrain": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "PhysicalTraits|unread|Sensitivity": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "PhysicalTraits|unread|Perversion": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "PhysicalTraits|unread|Item Mastery": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "PhysicalTraits|unread|Tech Savvy": {
+  "s": "rules",
+  "why": "Tech Savvy group rule: every Trait in it requires Studious, Intellectualist or Belletristic (each Trait's req), and needs a Tech body or item to use (its note)"
+ },
+ "PhysicalTraits|unread|Survival": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "PhysicalTraits|unread|Roll Bonuses": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "MagicTraits|unread|Manakinesis": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "MagicTraits|unread|Telepathy": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "MagicTraits|unread|Telekinesis": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "MagicTraits|unread|Magnokinesis": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "MagicTraits|unread|Chronokinesis": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "MagicTraits|unread|Spatiokinesis": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "MagicTraits|unread|Tychokinesis": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "MagicTraits|unread|Gyrokinesis": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "MagicTraits|unread|Motokinesis": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "MagicTraits|unread|Umbrakinesis": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "MagicTraits|unread|Hallucikinesis": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "MagicTraits|unread|Enthrallment": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "MagicTraits|unread|Erokinesis": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "MagicTraits|unread|Acoustikinesis": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "MagicTraits|unread|Hemokinesis": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "MagicTraits|unread|Vitakinesis": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "MagicTraits|unread|Sanitization": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "MagicTraits|unread|Animakinesis": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "MagicTraits|unread|Transmutation": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "MagicTraits|unread|Polymorphism": {
+  "s": "skip",
+  "why": "group heading (and its Main / Secondary line or \"Choose …\" count); the importer used to fold it into the previous entry's text"
+ },
+ "MagicTraits|unread|Lactokinesis": {
+  "s": "skip",
+  "why": "Lactokinesis group heading and its flavour intro"
  }
 }

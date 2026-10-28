@@ -77,6 +77,7 @@ for(const e of entries){
 const byFile={};
 for(const e of entries) if(e._start>=0){(byFile[e.file]=byFile[e.file]||[]).push(e._start);}
 for(const f in byFile) byFile[f].sort((a,b)=>a-b);
+const STARTAT={}; for(const e of entries) if(e._start>=0&&e.n!=="__GOETIA__") STARTAT[e.file+"|"+e._start]=STARTAT[e.file+"|"+e._start]||e;
 for(const e of entries){
   if(e.n==="__GOETIA__"||e._start<0) continue;
   const L=raw(e.file), starts=byFile[e.file];
@@ -85,6 +86,7 @@ for(const e of entries){
   for(let i=e._start+1;i<end;i++) if(L[i].trim()==="~~~~"){end=i;break;}
   if(end-e._start>1000) end=e._start+1000;   // a safety cap (the rulebook's longest tables, Scavenger's roll table, run past 400 lines)
   if(e.b==="Item"){ const H=new Set(["Apparel","Clothing","Accessories","Utility","Ordinary","Supernatural","High Tech","Pacification Equipment","Narrative","Modification","The 72 Ars Goetia Demons","Headwear","Collars","Gags","Vibrators","Dildos","Onaholes","Anal Toys","Ointments","Restraints","Impact","Expendable"]); for(let i=e._start+1;i<end;i++) if(H.has(L[i].trim())){end=i;break;} }
+  else { const nx=STARTAT[e.file+"|"+end], H=new Set(nx?[nx.g,nx.s].filter(x=>x&&x!==nx.n):[]); for(let i=e._start+1;i<end;i++) if(H.has(L[i].trim())&&!L[i+1]?.trim()){end=i;break;} }   // the next entry's group heading and intro (Idealized Form ran into Lactokinesis)
   readMark(e.file,e._start,end-1); headMark(e.file,e._start,e.n);
   const first=L[e._start];
   let lines=L.slice(e._start+1,end);
@@ -136,14 +138,55 @@ for(const e of entries){
 }
 // ---------- Clothing presets ----------
 const clothing=[], customCloth=[], seenAt=new Set();
+// rules a clothing piece's text states (its own description and its group's rule text) → r:
+// im: immune to (covered parts) · elHalf / elImm: Pure Damage and Corrupted Effects of these Elementals halved / ignored ·
+// mrX: MR multiplied while worn · noOral: no Lewd or Violate against Oral · noAim: covered parts can't be targeted with Offensive Rolls · genPen: Lewd / Violate
+// at the Genitalia under it · noTake: when it can't be Taken in battle
+function clothRules(t){ const r={}, one=t.replace(/\n(?!- )/g," ");
+  const im=[]; for(const m of t.matchAll(/Immun\w* (?:to|for) the following:?((?:\n- .+)+)/g)) m[1].split("\n").filter(Boolean).forEach(x=>im.push(x.replace(/^- /,"").trim()));
+  for(const m of one.matchAll(/Immune to (?!Any |the following)([A-Z][\w ]*?(?:(?:, | and )[A-Z][\w ]*?)*)\./g)) m[1].split(/, | and /).forEach(x=>im.push(x.trim()));
+  if(im.length) r.im=[...new Set(im)];
+  const h=one.match(/Half \(Rounded Down\) ?Any Pure Damage and Corrupted Effects from Actions Imbued with ([\w ,]+?)\./); if(h) r.elHalf=h[1].split(/, | and /);
+  const z=one.match(/Immune to Any Pure Damage and Corrupted Effects from Actions Imbued with ([\w ,]+?)\./); if(z) r.elImm=z[1].split(/, | and /);
+  if(/Lewd and Violate Actions against Oral/.test(one)) r.noOral=1;
+  if(/cannot be directly Targeted with Offensive Rolls/.test(one)) r.noAim=1;
+  const g=one.match(/Target the Genitalia of the wearer with a Lewd or Violate Roll will be given a -(\d+) Penalty/); if(g) r.genPen=+g[1];
+  const tk=one.match(/Cannot be Taken during Battle[^.]*\./); if(tk) r.noTake=tk[0];
+  if(/Movement and Actions even under the influence of/.test(one)) r.moveFree=1;
+  if(/MR is Doubled while Equipped/.test(one)) r.mrX=2;
+  return r; }
+function clothRulesPass(L,A,clothing,groupText){
+  clothing.sort((a,b)=>a._at-b._at||0);
+  // a Suit with no text of its own shares the next piece's (its Helmet), when their names start alike
+  const first=n=>n.split(" ").slice(0,-1).join(" ");
+  clothing.forEach((c,i)=>{ const nx=clothing[i+1]; if(!c.d&&nx&&nx.d&&first(c.n.replace(/ \(.*\)$/,""))===first(nx.n.replace(/ \(.*\)$/,""))) c.d=nx.d; });
+  // "All Helmets …" under a "Name & Helmet" heading
+  const envAt=L.findIndex((l,i)=>i>A.cloth&&/ & Helmet$/.test(l.trim())); let envText="";
+  if(envAt>0){ const g=[]; let q=envAt+1; for(;q<L.length;q++){ const t=L[q].trim(); if(!t) continue; if((L[q+1]||"").trim()===""&&/^(Equipped To:)/.test((L[q+2]||"").trim())) break; if(/^Equipped To:/.test((L[q+1]||"").trim())) break; g.push(t); } envText=g.join("\n"); readMark("Items",envAt,q-1); headMark("Items",envAt); }
+  // variant paragraphs ("Traditional Pouchos are …", "Rain Pouchos are …"): one preset per variant
+  for(let i=clothing.length-1;i>=0;i--){ const c=clothing[i]; const ps=c.d.split("\n"), V=ps.filter(p=>{ const m=p.match(/^([A-Z]\w+) (\w+)s are /); return m&&m[2][0]===c.n[0]; });
+    if(V.length<2) continue; const base=ps.filter(p=>!V.includes(p)).join("\n");
+    clothing.splice(i,1,...V.map(v=>Object.assign({},c,{n:c.n+" ("+v.split(" ")[0]+")",d:base+"\n"+v}))); }
+  clothing.forEach(c=>{ const gt=groupText[c.group]||""; const r=clothRules(gt+"\n"+c.d);
+    if(envText&&envAt>0&&c._at>envAt&&c._at<A.armor&&/Helmet/.test(c.n)) Object.assign(r,clothRules(envText));
+    if(Object.keys(r).length) c.r=r; if(gt) c.gt=gt; delete c._at; });
+}
 {
   const L=raw("Items"), A=itemsAt();
   const layerAt=i=> i<A.outer?"Underwear":i<A.over?"Outerwear":"Overwear";
   let groupW="Feathery", group="";
+  const groupText={};   // a clothing group's own rule text (Skirts, Dresses, Coat …), read once
+  const GROUP_UNPARSED=new Set(["Underpants","Bras","Pants","Shorts"]);   // Serpentine Creature, Multi-Breasted, storage inside Pants / Shorts, Taken once Hips / Shoulders CD is gone
+  const presetAt=q=>{ const n=(L[q+1]||"").trim()?L[q+1].trim():(L[q+2]||"").trim(); return /^(Equipped To:|Total Max CD:|Protects:|\[.*\] \| Total Max CD:)/.test(n); };
+  // a preset's description: its paragraphs up to the next preset name, "~~~~", a group heading or a "Name & Helmet" heading
+  const descAt=k=>{ const d=[]; let de=k-1; for(let q=k;q<L.length&&q<k+40;q++){ if(q===A.outer||q===A.over||q>=A.armor) break; const t=L[q].trim(); if(!t) continue; if(t==="~~~~"||presetAt(q)||/^Passive \| Equipped To:/.test((L[q+1]||"").trim()+(L[q+2]||"").trim())||/ & Helmet$/.test(t)) break; d.push(t); de=q; } return [d.join("\n"),de]; };
   const PARTMAP={"Head":["Head"],"Shoulders":["Shoulders"],"Upper Arm":["R Upper Arm","L Upper Arm"],"Lower Arm":["R Lower Arm","L Lower Arm"],"Chest":["Chest"],"Stomach":["Stomach"],"Hips":["Hips"],"Ass":["Ass"],"Genitalia":["Genitalia"],"Upper Leg":["R Upper Leg","L Upper Leg"],"Lower Leg":["R Lower Leg","L Lower Leg"]};
   for(let i=A.cloth+1;i<A.armor;i++){
     const s=L[i].trim();
-    const gm=s.match(/^Passive \| Equipped To: .*\| Weight: (\w+)/); if(gm){ groupW=gm[1]; let j=i-1; while(!L[j].trim()) j--; group=L[j].trim(); }
+    const gm=s.match(/^Passive \| Equipped To: .*\| Weight: (\w+)/); if(gm){ groupW=gm[1]; let j=i-1; while(!L[j].trim()) j--; group=L[j].trim();
+      const g=[]; let q=i+1; for(;q<L.length;q++){ const t=L[q].trim(); if(t&&presetAt(q)) break; if(t&&!/[.:]$/.test(t)&&!/^- /.test(t)){ let n=q+1; while(n<L.length&&!L[n].trim()) n++; if(presetAt(n)) break; } if(t) g.push(t); }   // stops before a sub-heading (Feminine)
+      // group text with rules clothRules doesn't read stays unread, so the source audit keeps listing it
+      if(g.length){ groupText[group]=g.join("\n"); if(!GROUP_UNPARSED.has(group)){ readMark("Items",j,q-1); headMark("Items",j); } } }
     const wm=s.match(/^Equipped To: .*\| Weight: (\w+)/);
     if(!/^Total Max CD:/.test(s)) continue;
     let j=i-1; while(j>0&&(!L[j].trim()||/^Equipped To:/.test(L[j].trim()))) j--;
@@ -155,8 +198,8 @@ const clothing=[], customCloth=[], seenAt=new Set();
     if(/^Custom /.test(name)){ const req=[], opt=[]; for(;k<L.length;k++){ const m=L[k].trim().match(/^- (.+?) \| (?:CD: )?(Required|Optional)/); if(!m){ if(!L[k].trim()&&!req.length&&!opt.length) continue; break; } (m[2]==="Required"?req:opt).push(m[1]); }
       headMark("Items",j); readMark("Items",j,k-1); customCloth.push({n:name,layer:layerAt(i),group,w,max:+((s.match(/Total Max CD: (\d+)/)||[])[1]||0),req,opt}); seenAt.add(j); continue; }
     for(;k<L.length;k++){ let m=L[k].trim().match(/^- (.+?) \| CD: (\d+)\/(\d+)/); if(!m){const q=L[k].trim().match(/^- (.+?) \| CD: (\d+)$/); if(q){const d=q[2],h=d.length/2; m=[0,q[1],0,(d.length%2===0&&d.slice(0,h)===d.slice(h))?d.slice(0,h):d];}} if(!m){ if(L[k].trim()==="") { if(Object.keys(parts).length) break; else continue;} break;} (PARTMAP[m[1]]||[m[1]]).forEach(p=>parts[p]=+m[3]); }
-    let d=[], de=k-1; for(let q=k;q<L.length&&q<k+8;q++){ const t=L[q].trim(); if(!t){ if(d.length) break; continue;} if(/^Total Max CD:/.test((L[q+1]||"").trim())) break; d.push(t); de=q; }
-    clothing.push({n:name,layer:layerAt(i),group,w,parts,d:d.join(" ").slice(0,400)}); seenAt.add(j); headMark("Items",j); readMark("Items",j,de);
+    const [d,de]=descAt(k);
+    clothing.push({n:name,layer:layerAt(i),group,w,parts,d,_at:j}); seenAt.add(j); headMark("Items",j); readMark("Items",j,de);
   }
   // pieces written "Name / Equipped To: … / [ variant ] | Total Max CD" (Corset, Detachable Sleeve) or with no Total line (Gas Mask,
   // Fire Proximity Helmet): optional parts make variants (required parts alone, each optional part, everything)
@@ -167,10 +210,11 @@ const clothing=[], customCloth=[], seenAt=new Set();
     if(seenAt.has(j)) continue; const name=L[j].trim(); if(/^Custom /.test(name)) continue;
     let w=groupW; for(let q=j;q<i;q++){ const m=L[q].match(/Weight: (\w+)/); if(m) w=m[1]; }
     const req={}, opt=[]; let k=i+1; for(;k<L.length;k++){ const m=L[k].trim().match(/^- (.+?) \| CD: (\d+)\/(\d+)( \(Optional\))?/); if(!m){ if(!L[k].trim()&&!Object.keys(req).length&&!opt.length) continue; break; } if(m[4]) opt.push([m[1],+m[3]]); else req[m[1]]=+m[3]; }
-    let d=[], de=k-1; for(let q=k;q<L.length&&q<k+8;q++){ const t=L[q].trim(); if(!t){ if(d.length) break; continue; } if(/^(Equipped To:|Total Max CD:)/.test((L[q+1]||"").trim())||t==="~~~~") break; d.push(t); de=q; } readMark("Items",j,de);
-    const mk=(sets,label)=>{ const parts={}; for(const [p,v] of sets) (PARTMAP[p]||[p]).forEach(x=>parts[x]=v); clothing.push({n:name+(label?" ("+label+")":""),layer:layerAt(i),group,w,parts,d:d.join(" ").slice(0,400)}); };
+    const [d,de]=descAt(k); readMark("Items",j,de);
+    const mk=(sets,label)=>{ const parts={}; for(const [p,v] of sets) (PARTMAP[p]||[p]).forEach(x=>parts[x]=v); clothing.push({n:name+(label?" ("+label+")":""),layer:layerAt(i),group,w,parts,d,_at:j}); };
     const R=Object.entries(req); if(!opt.length) mk(R,""); else { if(R.length) mk(R,""); else opt.forEach(o=>mk([o],o[0])); mk(R.concat(opt),R.length?"With "+opt.map(o=>o[0]).join(", "):opt.map(o=>o[0]).join(" And ")); }
     seenAt.add(j); headMark("Items",j); }
+  clothRulesPass(L,A,clothing,groupText);
   // every "Protects:" in the chapter belongs to a preset or a Custom template
   const missed=[]; for(let i=A.cloth+1;i<A.armor;i++) if(L[i].trim()==="Protects:"){ let j=i-1; while(j>0&&(!L[j].trim()||/^(Equipped To:|Total Max CD:|\[.*\] \| Total Max CD:)/.test(L[j].trim()))) j--; if(!seenAt.has(j)) missed.push(L[j].trim()); }
   if(missed.length) warn.push("clothing presets not read: "+missed.join(", "));

@@ -58,7 +58,8 @@ X("Lighten Load",{},{f:{ATT:"floor(max(0,WCMAX-WEIGHT)/2)"},dw:{f:{ATT:"max(0,WC
 X("Burdened Blow",{},{f:{EPD:"2*max(0,WEIGHT-WCMAX)"},dw:{f:{EPD:"4*max(0,WEIGHT-WCMAX)"}}});
 X("Breathless Succession",{}); X("Massage Therapist",{}); X("Professional Dom",{}); X("Natural Lube",{},{v:["Stacks",0,3]});
 G("Tech Savvy","",0);
-X("Gremlin",{}); X("Virtual Illness",{}); X("Polymorphic",{}); X("Multipartite",{}); X("Companion",{}); X("Nitro Charge",{}); X("Energy Conserver",{}); X("Code Swap",{});
+const TECHREQ="Studious|Intellectualist|Belletristic";   // the group rule: every Tech Savvy Trait requires one of these
+X("Gremlin",{},{req:TECHREQ}); X("Virtual Illness",{},{req:TECHREQ}); X("Polymorphic",{},{req:TECHREQ+"&Virtual Illness"}); X("Multipartite",{},{req:TECHREQ+"&Virtual Illness"}); X("Companion",{},{req:TECHREQ+"&Virtual Illness"}); X("Nitro Charge",{},{req:TECHREQ}); X("Energy Conserver",{},{req:TECHREQ}); X("Code Swap",{},{req:TECHREQ});
 G("Survival","",0);
 X("Power Rest",{}); X("Brown Bagger",{}); X("Gourmet Chef",{}); X("Explosive Cook",{}); X("Demolition Delight",{}); X("Prepared Aid",{}); X("Mobile Pharmacy",{});
 X("Ammo Run",{}); X("Trick Shot",{}); X("Proper Cleaning",{}); X("Alert",{}); X("Cool Down",{});

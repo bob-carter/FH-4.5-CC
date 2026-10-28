@@ -471,6 +471,26 @@ REG("Earwear",{
   // Earplugs negate voice and sound effects; Earmuffs prevent Frigid / Chilled (Headphones' Trait boosts are rule text)
   immuneTest: tierImmune({Earplugs:/^(Sticks & Stones|Come Get Some|High-Pitched Shriek|Ventriloquist|Attack Order|Animal Ears|Debilitating Roar|Draconic Spirit: Debilitating Roar|Hypnotic Suggestion|Honeyed Words|Hypnagogic Tone|Help Me|Autosuggestion|Command|Task|Triggered|Brainwashing Headphones)$/,Earmuffs:COLD})
 });
+// ---- Clothing rules: what a preset's rulebook text (its own and its group's) states, read at build time into its r
+// (build.js clothRules). A worn piece with rules joins its wearer's records (regOwned), as long as the CD it covers holds.
+const CLOTH_R=new Map((typeof CLOTHES!=="undefined"?CLOTHES:[]).filter(c=>c.r).map(c=>[c.n,c.r]));
+const clothHolds=(c,parts)=>(parts||Object.keys(c.parts||{})).some(p=>c.parts&&c.parts[p]&&effCd(c,p)>0);
+const clothCovers=(c,part)=>clothHolds(c,ARMOR_COVER[part]||[part]);
+const CLOTH_BASE={order:30,orders:{targeted:15},
+  immuneTest(st,c,n,b){ const r=CLOTH_R.get(c.name), lc=x=>String(x).toLowerCase(); return !!(r.im&&clothHolds(c)&&r.im.some(x=>lc(x)===lc(n)||lc(x)===lc(b))); },
+  // Pure Damage and Corrupted Effects of an imbued Elemental: ignored (Fire Proximity, Hazmat, Atmospheric Diver) or halved (Apron, Pinafore)
+  elemTaken(st,c,el){ const r=CLOTH_R.get(c.name); if(!clothHolds(c)) return; if((r.elImm||[]).includes(el)) return {x:0,txt:c.name+": immune to "+el}; if((r.elHalf||[]).includes(el)) return {x:.5,txt:c.name+": "+el+" halved"}; },
+  // Robe: MR doubled while worn (one Robe counts)
+  caps(st,c,C){ const r=CLOTH_R.get(c.name); if(r.mrX&&clothRecs(st).find(x=>CLOTH_R.get(x[0].name).mrX)[0]===c) C.stats.MR*=r.mrX; },
+  // Skirts and Dresses: −10 to Lewd / Violate at the Genitalia they protect, until its CD is gone
+  targetPen(st,c,v,Rl){ const r=CLOTH_R.get(c.name); if(r.genPen&&(Rl.type==="LEW"||Rl.type==="VIO")&&ZONE_PART[Rl.vsZone||Rl.zone]==="Genitalia"&&clothHolds(c,["Genitalia"])) return v-r.genPen; },
+  // Gas Mask and Helmets: no Lewd or Violate against Oral; Atmospheric Diver: covered body parts can't be targeted with Offensive Rolls
+  targeted(st,c,P){ const r=CLOTH_R.get(c.name); if(r.noOral&&(P.type==="LEW"||P.type==="VIO")&&P.zone==="O"&&clothHolds(c)) P.blockedBy=c.name;
+    if(r.noAim&&["ATT","GRA","LEW","VIO"].includes(P.type)&&clothCovers(c,P.type==="LEW"||P.type==="VIO"?ZONE_PART[P.zone]:P.part)) P.blockedBy=c.name; }
+};
+const CLOTH_RECS=new Map();
+function clothRecs(st){ const L=[]; if(st.simpleCloth) return L; for(const c of st.clothes||[]){ if(c.eq===false||!CLOTH_R.has(c.name)) continue;
+  if(!CLOTH_RECS.has(c.name)) CLOTH_RECS.set(c.name,Object.assign({},CLOTH_BASE,{name:c.name})); L.push([c,{n:c.name,b:"Clothing"},CLOTH_RECS.get(c.name)]); } return L; }
 REG("Hat",{ immuneTest: tierImmune({"Tin Foil":/Pathokinesis|Telepathy/}) });
 REG("Scarf",{ immune: ["Frigid","Chilled"] });
 REG("Tie",{ equipBlock(st,o){ return itemsNamed(st,"Tie").some(x=>x!==o)?"Only one Tie can be equipped to the Main Body at a time":""; } });
@@ -531,17 +551,23 @@ const allyOf=(a,b)=>a!==b&&isAlly(a,b);
 const trueAll=(t,d)=>{ const c=computeFor(t); c.parts.forEach(p=>{ t.hp[p.n]=Math.max(0,c.hpOf(p.n)-d); }); };
 
 // ---- Sustained Spell helpers and team items
+// Cheer Gear (the group rule): Sustained Spells cost 1 AP each turn instead of Mana; Dropped or Destroyed, All Sustained Spells end
+const cheerUpkeep=function(st,o,s){ if(st.cur.ap<1) return sustainCancel(st,s.link,"no AP for "+itemName(o)); st.cur.ap--; return s.name+" sustained by "+itemName(o)+" (−1 AP)"; };
+const cheerLost=function(st,o){ return sustainCancel(st,null,itemName(o)+" lost")||undefined; };
+const CHEER={upkeep:cheerUpkeep,dropped:cheerLost,destroyed:cheerLost};
+REG("Megaphone",Object.assign({order:5},CHEER));
+REG("Foam Finger",Object.assign({order:5},CHEER));
 REG("Banner",{
-  order:5,
+  order:5, ...CHEER,
   // +1 AP for allies under any Sustained Spell its holder cast (one Banner counts)
   aura: {mods(owner,o,st){ if(!firstCopy(owner,o)||!allyOf(st,owner)) return; if(fxList(st).some(x=>x.sus&&x.sus.by===TAB_ID(owner))) return [["AP",1,"Banner ("+tabName(owner)+")"]]; }}
 });
 REG("Spirit Stick",{
-  order:5,
+  order:5, ...CHEER,
   // +20 Resistance for its holder and their allies; dropped, −20 Resistance for all of them for 2 turns
   mods(st,o){ if(firstCopy(st,o)) return [["RES",20,"Spirit Stick"]]; },
   aura: {mods(owner,o,st){ if(firstCopy(owner,o)&&allyOf(st,owner)) return [["RES",20,"Spirit Stick ("+tabName(owner)+")"]]; }},
-  dropped(st,o){ [st].concat(TABS.filter(t=>allyOf(t,st))).forEach(t=>rollFx(t,"Spirit Stick dropped",{RES:-20},2)); return "the team's spirits drop: −20 Resistance for 2 turns"; }
+  dropped(st,o){ [st].concat(TABS.filter(t=>allyOf(t,st))).forEach(t=>rollFx(t,"Spirit Stick dropped",{RES:-20},2)); return ["the team's spirits drop: −20 Resistance for 2 turns",cheerLost(st,o)].filter(Boolean).join(" · "); }
 });
 REG("Iron Bell",{
   // ends every Sustained Spell maintained by its user and all Near characters; their Spell cooldowns are cleared
@@ -857,6 +883,7 @@ REG("D.R.A.I.N (Detain Remove Analyze Isolate Negate)",{
 });
 
 REG("Pom Pom",{
+  order:5, ...CHEER,
   // with a Pom Pom on every Arm and Tentacle, the same Sustained Spell can be cast twice (effects.js fxCastBlock)
   rules: {sustainTwice:1}
 });

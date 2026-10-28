@@ -355,7 +355,7 @@ function symbolBacklash(st,turns){ const had=fxList(st).filter(e=>e.flags&&e.fla
 // actions reach Far characters
 REG("Extreme Stretchiness",{ order:30,
   // pulling a Far character Near for 1 AP (not Lead Weight; one with BPD at least theirs may pull them instead)
-  ability: {name:"Stretch & pull",cost:{AP:1},ui:()=>pickTab(TABS.filter(t=>t!==ST&&rangeBetween(ST,t)==="Far"),"Far character"),use:i=>{ const t=tabOf(i.t); if(!t) return false; if(hasName(t,"Lead Weight")) return tabName(t)+" (Lead Weight) can't be pulled"; const bp=(computeFor(t).stats.BPD|0)>=(C.stats.BPD|0)?" · "+tabName(t)+"'s BPD is at least theirs: they may pull them instead (1 AP)":""; pullStep(ST,t); return tabName(t)+" pulled Near"+bp; }},
+  ability: {name:"Stretch & pull",cost:{AP:1},ui:()=>pickTab(TABS.filter(t=>t!==ST&&rangeBetween(ST,t)==="Far"),"Far character"),use:i=>{ const t=tabOf(i.t); if(!t) return false; if(!gazeOk(t)){ note(tabName(t)+" is immune (Headless or Blind Savant)."); return false; } if(hasName(t,"Lead Weight")) return tabName(t)+" (Lead Weight) can't be pulled"; const bp=(computeFor(t).stats.BPD|0)>=(C.stats.BPD|0)?" · "+tabName(t)+"'s BPD is at least theirs: they may pull them instead (1 AP)":""; pullStep(ST,t); return tabName(t)+" pulled Near"+bp; }},
   rules: {boundEvaFree:1},
   immune: ["Bleed","Broken","Concussed","Severed","Knock Down"],
   elemTaken(st,o,el){ if(el==="Incendium"||el==="Glacialis") return {x:2,txt:"Extreme Stretchiness: "+el+" ×2"}; },
@@ -945,6 +945,22 @@ REG("Sneak Peek Distraction",{
 });
 REG("Spindly Tentacle",{
   ability: {ok:()=>"",ui:()=>pickTab(TABS.filter(t=>!isAlly(t,ST)&&rangeBetween(ST,t)==="Far"&&(boosted(ST,"Spindly Tentacle")&&t.id.type!=="Enemy"||Object.values(t.boundBy||{}).some(b=>b&&b.by===TAB_ID(ST)))),"Far opponent"),use:i=>{ const t=tabOf(i.t); if(!t) return false; const free=boosted(ST,"Spindly Tentacle")&&t.id.type!=="Enemy"; if(!free&&auto("abilityCost")){ if(ST.cur.ap<1){ note("Needs 1 AP."); return false; } ST.cur.ap--; } placeIn(t,(groupOf(ST)||{}).id); return tabName(t)+" pulled Near"+(free?" (0 actions)":" (1 AP)"); }}
+});
+// The Look / Unnerving Stare: a Near character who can see them (Headless and Blind Savant are immune); no damaging actions this turn
+const gazeOk=t=>!hasName(t,"Headless")&&!hasName(t,"Blind Savant");
+const gazeNoDmg=(n,txt)=>{ if(!fxNamed(ST,n)) addEffect(ST,{name:n,src:n,turns:1,note:txt}); };
+REG("The Look",{
+  ability: {once:"turn",ui:()=>pickTab(nearOf(ST).filter(gazeOk),"Near character who can see them")+" "+sel("",["NE","O","B","N","A","P","CT","CK"].map(z=>[z,ZONENAME[z]]),"NE",'class="abil-in" data-in="z" style="width:auto"'),
+    use:i=>{ const t=tabOf(i.t), z=i.z||"NE"; if(!t) return false; if(!gazeOk(t)){ note(tabName(t)+" is immune (Headless or Blind Savant)."); return false; } if(z!=="NE"&&zoneCovered(t,z)){ note(ZONENAME[z]+" isn't Exposed."); return false; }
+      t.prompts.push({id:uid(),title:"The Look",text:"Make a "+ZONENAME[z]+" Sensitivity Roll with a 10-sided dice ("+tabName(ST)+"'s gaze).",btns:[{label:"OK",fn:"none"}]});
+      gazeNoDmg("The Look","No actions that inflict Direct or True Damage this turn"); return tabName(t)+": "+ZONENAME[z]+" Sensitivity Roll (d10) prompted"; }}
+});
+REG("Unnerving Stare",{
+  // −2 to all Offensive and Reactionary Rolls for 1 turn, doubled for every consecutive turn on the same character
+  ability: {once:"turn",ui:()=>pickTab(nearOf(ST).filter(gazeOk),"Near character who can see them"),
+    use:i=>{ const t=tabOf(i.t); if(!t) return false; const s=ST.cur.stare, pen=s&&s.t===i.t&&s.turn===ST.cur.turn-1?s.pen*2:2; ST.cur.stare={t:i.t,turn:ST.cur.turn,pen};
+      addEffect(t,{name:"Unnerved",src:tabName(ST),unique:1,turns:1,mods:{OFF:-pen,REACT:-pen},note:"Unnerving Stare: −"+pen+" to All Offensive and Reactionary Rolls"});
+      gazeNoDmg("Unnerving Stare","No actions that inflict Damage this turn"); return tabName(t)+" unnerved: −"+pen+" Offensive and Reactionary Rolls for 1 turn"; }}
 });
 REG("Spiral Pupils",{
   ability: {toggle:()=>!!fxNamed(ST,"Spiral Pupils"),use:()=>{ const o=fxNamed(ST,"Spiral Pupils"); if(o){ removeEffect(ST,o.id); return "Spiral Pupils off"; } addEffect(ST,{name:"Spiral Pupils",src:"Spiral Pupils",flags:{spiral:1},note:"No actions that inflict Direct or True Damage this turn. Works while both characters can see each other (not Blindfolded or hidden; Headless and Blind Savant are immune). Improves Hypnotic Suggestion (+1 AP to resist), Honeyed Words (stay Near 3 turns), Hypnagogic Tone (−10, applied), Help Me (two Spells), Hibernate (+1 stage below 50, applied), Command (Resistance halved), Task, Triggered. Ends if the target defends with Evasion, Shield or Barrier."}); return "Spiral Pupils on"; }}

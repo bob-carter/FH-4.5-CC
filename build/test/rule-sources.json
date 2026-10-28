@@ -94,7 +94,8 @@
    "q": "If the Character does not possess the Corresponding Blessing connected to the Trait, they will be automatically given the Blessing. This will, however, Double the Increased EP Level Up Cost for the Character in order to Bless themselves."
   },
   {
-   "a": "The Blessing a Blessing Trait gives is Strength 50 (the rulebook doesn't state its Strength)."
+   "r": "The Blessing a Blessing Trait gives is Strength 50.",
+   "d": "2026-10-28"
   }
  ],
  "bless.other": [
@@ -175,6 +176,121 @@
   {
    "b": "Items",
    "q": "Items can be Targeted directly with Attacks and can be outright Destroyed by reducing their ID to Zero."
+  }
+ ],
+ "eyes.look": [
+  {
+   "b": "Body",
+   "q": "Make their hearts race under your smoldering gaze. Force One Near Character to Roll a 10 Sided Sensitivity Dice. The default is Non-Erotic, but a Different Body Part can be chosen if it is Exposed."
+  },
+  {
+   "b": "Body",
+   "q": "Both Characters must be able to see each other. Those who are Headless or have Blind Savant are outright Immune."
+  }
+ ],
+ "eyes.stare": [
+  {
+   "b": "Body",
+   "q": "Disturb One Near Character, inflicting -2 to All Offensive and Reactionary Rolls for 1 Turn. For Every Consecutive Turn it is used on the Same Character, the Penalties are Doubled."
+  }
+ ],
+ "magic.lifeDevour": [
+  {
+   "b": "Magic",
+   "q": "Defeated Opponents will reward the Character with a Percentage (Rounded Down) of HP and Mana during Battle based on the Max HP and Max MM of the Opponent."
+  },
+  {
+   "b": "Magic",
+   "q": "Devil | 60 % | 60 %"
+  },
+  {
+   "b": "Magic",
+   "q": "+2 | 140 % | 140 %"
+  },
+  {
+   "b": "Magic",
+   "q": "-5 Or Below | 0 % | 0 %"
+  }
+ ],
+ "magic.idealized": [
+  {
+   "b": "Magic",
+   "q": "Heroine, Villain, & Distinguished Only | Requires Level 9"
+  },
+  {
+   "b": "Magic",
+   "q": "The Character is reset to Level 1 … Idealized Form must be kept."
+  }
+ ],
+ "tech.req": [
+  {
+   "b": "Physical",
+   "q": "All Traits within this Category Require Studious, Intellectualist, or Belletristic."
+  }
+ ],
+ "cloth.rules": [
+  {
+   "b": "Items",
+   "q": "Both the Apron and All Body Parts Covered by it will Half (Rounded Down) Any Pure Damage and Corrupted Effects from Actions Imbued with Incendium and Terra."
+  },
+  {
+   "b": "Items",
+   "q": "Traditional Pouchos are made from wool … All Covered Body Parts are Immune to Frigid and Chilled."
+  },
+  {
+   "b": "Items",
+   "q": "Rain Pouchos are made from wool waterproof materials like vinyl or nylon. All Covered Body Parts are Immune to Wet."
+  },
+  {
+   "b": "Items",
+   "q": "All Helmets protect against All Lewd and Violate Actions against Oral."
+  },
+  {
+   "b": "Items",
+   "q": "Any Body Part Covered by the Atmospheric Diver Suit and Helmet cannot be directly Targeted with Offensive Rolls. Additionally, both the Outfit and All Body Parts Covered by it are Immune to Any Pure Damage and Corrupted Effects from Actions Imbued with Nympha."
+  },
+  {
+   "b": "Items",
+   "q": "MR is Doubled while Equipped."
+  }
+ ],
+ "cloth.worn": [
+  {
+   "b": "Items",
+   "q": "An outer garment worn over Clothes to provide extra protection from the environment. All Covered Body Parts are Immune to the following:"
+  },
+  {
+   "b": "Items",
+   "q": "MR is Doubled while Equipped."
+  },
+  {
+   "a": "Immunities of covered body parts apply to the whole character while the piece still has CD (the sheet tracks most Status Effects per character, not per body part)."
+  }
+ ],
+ "cloth.skirt": [
+  {
+   "b": "Items",
+   "q": "Characters attempting to Target the Genitalia of the wearer with a Lewd or Violate Roll will be given a -10 Penalty to their Roll. This will not be applied if Genitalia CD has been reduced to Zero or the Skirt does not give protection to Genitalia."
+  }
+ ],
+ "cloth.oral": [
+  {
+   "b": "Items",
+   "q": "Prevents All Lewd and Violate Actions against Oral"
+  },
+  {
+   "b": "Items",
+   "q": "Similar to Armor Pieces, Any Body Part Covered by the Atmospheric Diver Suit and Helmet cannot be directly Targeted with Offensive Rolls."
+  }
+ ],
+ "cheer.upkeep": [
+  {
+   "b": "Items",
+   "q": "All Sustained Spells will not Cost Mana after the initial Cost with use of these motivational Items. Instead, they spend 1 AP per Sustained Spell Every Turn."
+  },
+  {
+   "b": "Items",
+   "q": "If the Item is Dropped or Destroyed, All Sustained Spells are Canceled."
   }
  ]
 }

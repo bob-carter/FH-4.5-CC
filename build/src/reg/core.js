@@ -216,12 +216,14 @@ function REG(name,rec){ if(REGS[name]) throw new Error("REG: "+name+" registered
   for(const s in R.always||{}) (REG_ALWAYS[s]=REG_ALWAYS[s]||[]).push(R); for(const s in R.aura||{}) REG_AURA[s]=1; for(const s in R.applied||{}) REG_APPLIED[s]=1; return R; }
 // the records a character has: [o, entry, record]; cached until their entries change
 let regCache=new WeakMap();
-const regSig=st=>[st.chars,st.traits,st.bc,st.items,st.simpleCloth?[]:st.clothes].map(L=>(L||[]).map(o=>o.key+":"+(o.on===false?0:1)+":"+(o.dis?1:0)+":"+((o.temp??o.str)|0)+":"+(o.eq===false?0:o.eq?1:2)+":"+(o.dropped?1:0)+":"+(o.mods?JSON.stringify(o.mods).length:0)+(o.manual?":m":"")+(o.stored?":s":"")).join(",")).join("|")+(st.bc&&earthBound(st)?"|eb":"");
+const regSig=st=>[st.chars,st.traits,st.bc,st.items,st.simpleCloth?[]:st.clothes].map(L=>(L||[]).map(o=>o.key+":"+(o.on===false?0:1)+":"+(o.dis?1:0)+":"+((o.temp??o.str)|0)+":"+(o.eq===false?0:o.eq?1:2)+":"+(o.dropped?1:0)+":"+(o.mods?JSON.stringify(o.mods).length:0)+(o.manual?":m":"")+(o.key?"":":"+o.name)+(o.stored?":s":"")).join(",")).join("|")+(st.bc&&earthBound(st)?"|eb":"");
 function regOwned(st){ if(!REG_N||!st||!st.chars) return []; const sig=regSig(st), c=regCache.get(st); if(c&&c.sig===sig) return c.list; const seen=new Set(), list=[];
   for(const [o,e,kind] of ownedEntries(st)){ if(!e||kind==="item"||!REG_BOOKS.includes(e.b)||o.on===false||o.manual||seen.has(e.n)) continue; const R=REGS[e.n]; if(!R) continue;
     if(kind==="bc"&&(o.dis||(e.b==="Curse"?(o.str|0)<=0:((o.temp??o.str)|0)<=0))) continue; if(e.b==="Blessing"&&e.n!=="Ascension"&&earthBound(st)) continue; seen.add(e.n); list.push([o,e,R]); }
   // Items (Item registry plan): one row per equipped copy, no de-duplication by name
   for(const o of st.items||[]){ if(!itemActive(o)||o.manual) continue; const e=BYKEY[o.key], R=REGS[e.n]; if(R) list.push([o,e,R]); }
+  // worn clothing whose rulebook text states rules (reg/item.js clothRecs)
+  if(typeof clothRecs==="function") list.push(...clothRecs(st));
   regCache.set(st,{sig,list}); return list; }
 // an Item copy whose record runs: equipped, not dropped, not stored away
 function itemActive(o){ return !!(o&&o.eq&&!o.dropped&&!o.stored&&!(o.broken&&!(o.od>0))&&BYKEY[o.key]); }

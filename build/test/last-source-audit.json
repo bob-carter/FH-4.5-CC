@@ -16,28 +16,457 @@
   {
    "file": "BodyCharacteristics",
    "kind": "unread",
-   "line": 1274,
-   "text": "The Look",
-   "n": 4,
+   "line": 56,
+   "text": "Secondary",
+   "n": 2,
    "next": [
-    "Active | Neutral Action | Metaphysical: Soul | Cost: 0 AP | Cannot Perform Any Actions That Inflict ",
-    "Make their hearts race under your smoldering gaze. Force One Near Character to Roll a 10 Sided Sensi",
-    "Both Characters must be able to see each other. Those who are Headless or have Blind Savant are outr"
+    "(Choose Up To Three)",
+    "Hidden Strength",
+    "Within them radiates a strength that goes beyond their bodily limitations. Their magical potential i"
    ],
-   "key": "BodyCharacteristics|unread|The Look"
+   "key": "BodyCharacteristics|unread|Secondary"
   },
   {
    "file": "BodyCharacteristics",
    "kind": "unread",
-   "line": 1283,
-   "text": "Unnerving Stare",
+   "line": 273,
+   "text": "Height",
    "n": 4,
    "next": [
-    "Active | Neutral Action | Metaphysical: Soul | Cost: 0 AP | Cannot Perform Any Actions That Inflict ",
-    "Stop looking at me so menacingly! Disturb One Near Character, inflicting -2 to All Offensive and Rea",
-    "Both Characters must be able to see each other. Those who are Headless or have Blind Savant are outr"
+    "Main",
+    "(Choose No More than One)",
+    "| Tier | Description | Passive Bonus / Penalties"
    ],
-   "key": "BodyCharacteristics|unread|Unnerving Stare"
+   "key": "BodyCharacteristics|unread|Height"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 295,
+   "text": "Secondary",
+   "n": 2,
+   "next": [
+    "(Choose Up To Two)",
+    "Unneeded Aggression",
+    "They sacrifice defense to make their Opponents think twice about underestimating them."
+   ],
+   "key": "BodyCharacteristics|unread|Secondary"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 538,
+   "text": "Mind",
+   "n": 4,
+   "next": [
+    "Main",
+    "(Choose No More than One)",
+    "| Tier | Description | Passive Bonus / Penalties"
+   ],
+   "key": "BodyCharacteristics|unread|Mind"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 560,
+   "text": "Secondary",
+   "n": 2,
+   "next": [
+    "(Choose Up To Three)",
+    "Stoic Resolve",
+    "A soft heart protected by a steely wall. The Character keeps their emotions in check to Resist anyth"
+   ],
+   "key": "BodyCharacteristics|unread|Secondary"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 671,
+   "text": "Voice",
+   "n": 4,
+   "next": [
+    "Main",
+    "(Choose No More than One)",
+    "| Tier | Description | Passive Bonus / Penalties"
+   ],
+   "key": "BodyCharacteristics|unread|Voice"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 693,
+   "text": "Secondary",
+   "n": 2,
+   "next": [
+    "(Choose Up To Three)",
+    "Vocalist",
+    "The way your Character can go from high-pitched to a surly low Voice is quite impressive. How low th"
+   ],
+   "key": "BodyCharacteristics|unread|Secondary"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 852,
+   "text": "Personality",
+   "n": 4,
+   "next": [
+    "Main",
+    "(Choose No More than One)",
+    "| Tier | Description | Passive Bonus / Penalties"
+   ],
+   "key": "BodyCharacteristics|unread|Personality"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 874,
+   "text": "Secondary",
+   "n": 2,
+   "next": [
+    "(Choose Up To Three)",
+    "Assuming Control",
+    "The expressions people make when they hold the reins makes them want for more."
+   ],
+   "key": "BodyCharacteristics|unread|Secondary"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 1036,
+   "text": "Hair",
+   "n": 5,
+   "next": [
+    "Main",
+    "(Choose No More than One)",
+    "Their flowing, luscious Hair can be used as a medium to store Mana, acting as an extra reserve of Ma"
+   ],
+   "key": "BodyCharacteristics|unread|Hair"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 1096,
+   "text": "Secondary",
+   "n": 2,
+   "next": [
+    "(Choose Up To Two)",
+    "Blank Slate: Hair",
+    "Their body doesn’t define who they are. Both Bonuses and Penalties gained from Any Main Hair will no"
+   ],
+   "key": "BodyCharacteristics|unread|Secondary"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 1193,
+   "text": "Eyes",
+   "n": 4,
+   "next": [
+    "Main",
+    "(Choose No More than One)",
+    "| Color Symbolism | Roll Bonus & Penalty"
+   ],
+   "key": "BodyCharacteristics|unread|Eyes"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 1221,
+   "text": "Secondary",
+   "n": 2,
+   "next": [
+    "(Choose Up To Three)",
+    "Eye Of A Different Color",
+    "Symbolism of any kind can be quite subjective. The Character is free to pair Any Eye Color with Any "
+   ],
+   "key": "BodyCharacteristics|unread|Secondary"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 1378,
+   "text": "Lips",
+   "n": 4,
+   "next": [
+    "Main",
+    "(Choose No More than One)",
+    "| Size Tier | Description | Passive Bonus / Penalties"
+   ],
+   "key": "BodyCharacteristics|unread|Lips"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 1400,
+   "text": "Secondary",
+   "n": 2,
+   "next": [
+    "(Choose Up To Three)",
+    "Head Skills",
+    "Their technique can leave anyone begging for more."
+   ],
+   "key": "BodyCharacteristics|unread|Secondary"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 1511,
+   "text": "Breast",
+   "n": 4,
+   "next": [
+    "Main",
+    "(Choose No More than One)",
+    "| Size Tier | Description | Passive Bonus / Penalties"
+   ],
+   "key": "BodyCharacteristics|unread|Breast"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 1533,
+   "text": "Secondary",
+   "n": 2,
+   "next": [
+    "(Choose Up To Two)",
+    "Concentrated Mana Milk",
+    "Her Breasts have the capability to store far more Mana than Breasts typical of its size. The more fu"
+   ],
+   "key": "BodyCharacteristics|unread|Secondary"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 1640,
+   "text": "Nipples",
+   "n": 4,
+   "next": [
+    "Main",
+    "(Choose No More than One)",
+    "| Tier | Description | Passive Bonus / Penalties"
+   ],
+   "key": "BodyCharacteristics|unread|Nipples"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 1662,
+   "text": "Secondary",
+   "n": 2,
+   "next": [
+    "(Choose Up To Two)",
+    "Eager",
+    "All the Mana flowing through her Nipples have made them quite easy to please."
+   ],
+   "key": "BodyCharacteristics|unread|Secondary"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 1792,
+   "text": "Pussy",
+   "n": 4,
+   "next": [
+    "Main",
+    "(Choose No More than One)",
+    "| Tier | Description | Passive Bonus / Penalties"
+   ],
+   "key": "BodyCharacteristics|unread|Pussy"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 1814,
+   "text": "Secondary",
+   "n": 2,
+   "next": [
+    "(Choose Only Four)",
+    "Tiny Entrance",
+    "Anything trying to push its way in will have a bit of trouble."
+   ],
+   "key": "BodyCharacteristics|unread|Secondary"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 1953,
+   "text": "Clit",
+   "n": 4,
+   "next": [
+    "Main",
+    "(Choose No More than One)",
+    "| Tier | Description | Passive Bonus / Penalties"
+   ],
+   "key": "BodyCharacteristics|unread|Clit"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 1975,
+   "text": "Secondary",
+   "n": 2,
+   "next": [
+    "(Choose Up To Two)",
+    "Begging For Attention",
+    "Her special spot constantly aches and compels her to touch it."
+   ],
+   "key": "BodyCharacteristics|unread|Secondary"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 2062,
+   "text": "Ass",
+   "n": 4,
+   "next": [
+    "Main",
+    "(Choose No More than One)",
+    "| Tier | Description | Passive Bonus / Penalties"
+   ],
+   "key": "BodyCharacteristics|unread|Ass"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 2084,
+   "text": "Secondary",
+   "n": 2,
+   "next": [
+    "(Choose Up To Three)",
+    "Squat Workout",
+    "Regular exercise is good for the Ass."
+   ],
+   "key": "BodyCharacteristics|unread|Secondary"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 2213,
+   "text": "Womb",
+   "n": 4,
+   "next": [
+    "Main",
+    "(Choose No More than One)",
+    "| Tier | Description | Passive Bonus / Penalties"
+   ],
+   "key": "BodyCharacteristics|unread|Womb"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 2235,
+   "text": "Secondary",
+   "n": 2,
+   "next": [
+    "(Choose Up To Two)",
+    "Symbol Of Fertility",
+    "Her Womb craves to fulfill its purpose."
+   ],
+   "key": "BodyCharacteristics|unread|Secondary"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 2396,
+   "text": "Cock",
+   "n": 4,
+   "next": [
+    "Main",
+    "(Choose No More than One)",
+    "| Tier | Description | Passive Bonus / Penalties"
+   ],
+   "key": "BodyCharacteristics|unread|Cock"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 2418,
+   "text": "Secondary",
+   "n": 2,
+   "next": [
+    "(Choose Only Four)",
+    "It’s Not The Size That Matters",
+    "It’s the way you use it."
+   ],
+   "key": "BodyCharacteristics|unread|Secondary"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 2551,
+   "text": "Balls",
+   "n": 4,
+   "next": [
+    "Main",
+    "(Choose No More than One)",
+    "| Tier | Description | Passive Bonus / Penalties"
+   ],
+   "key": "BodyCharacteristics|unread|Balls"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 2573,
+   "text": "Secondary",
+   "n": 2,
+   "next": [
+    "(Choose Only Four)",
+    "Hyperspermia",
+    "Virile and very capable of Impregnating."
+   ],
+   "key": "BodyCharacteristics|unread|Secondary"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 2891,
+   "text": "Bestial",
+   "n": 19,
+   "next": [
+    "- Wondrous Wings",
+    "- Prehensile Tail",
+    "- Multi-Tailed"
+   ],
+   "key": "BodyCharacteristics|unread|Bestial"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 3376,
+   "text": "Fantastical",
+   "n": 26,
+   "next": [
+    "- Multi-Armed",
+    "- Armless",
+    "- Multi-Legged"
+   ],
+   "key": "BodyCharacteristics|unread|Fantastical"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 5154,
+   "text": "Tentacle",
+   "n": 4,
+   "next": [
+    "Main",
+    "(Choice One Main Tentacle. Multiple can be chosen if the Character has Multi-Tentacled.)",
+    "| Passive Bonus / Penalties"
+   ],
+   "key": "BodyCharacteristics|unread|Tentacle"
+  },
+  {
+   "file": "BodyCharacteristics",
+   "kind": "unread",
+   "line": 5178,
+   "text": "Secondary",
+   "n": 23,
+   "next": [
+    "(Choose Up To Two)",
+    "- Unique",
+    "- Multi-Tentacled"
+   ],
+   "key": "BodyCharacteristics|unread|Secondary"
   },
   {
    "file": "BodyCharacteristics",
@@ -148,6 +577,19 @@
     "A Failed Roll will cause the Mana Barrier to shatter, allowing the Offensive Roll to continue unhind"
    ],
    "key": "SoulCharacteristics|unread|Mana Barrier"
+  },
+  {
+   "file": "SoulCharacteristics",
+   "kind": "unread",
+   "line": 1394,
+   "text": "Koinos Kosmos",
+   "n": 31,
+   "next": [
+    "- Polemokinesis",
+    "- Dedicated Warrior",
+    "- Vitality Powered"
+   ],
+   "key": "SoulCharacteristics|unread|Koinos Kosmos"
   },
   {
    "file": "SoulCharacteristics",
@@ -373,6 +815,175 @@
    "key": "PhysicalTraits|unread|Physical"
   },
   {
+   "file": "PhysicalTraits",
+   "kind": "unread",
+   "line": 84,
+   "text": "Brutality",
+   "n": 1,
+   "next": [
+    "Blue Blood",
+    "Passive | Requires Bleed.",
+    "Cut through both the lifeblood that fuels the Body and Magic. -2 Mana and HP with Bleed."
+   ],
+   "key": "PhysicalTraits|unread|Brutality"
+  },
+  {
+   "file": "PhysicalTraits",
+   "kind": "unread",
+   "line": 122,
+   "text": "Technique",
+   "n": 1,
+   "next": [
+    "Proficiency",
+    "Passive",
+    "Repetition is the mother of learning. Through training and experience, the Character has refined the"
+   ],
+   "key": "PhysicalTraits|unread|Technique"
+  },
+  {
+   "file": "PhysicalTraits",
+   "kind": "unread",
+   "line": 299,
+   "text": "Movement",
+   "n": 1,
+   "next": [
+    "Charge!",
+    "Active",
+    "Allows a Character to simultaneously make an Offensive Roll while moving towards any Far Opponent."
+   ],
+   "key": "PhysicalTraits|unread|Movement"
+  },
+  {
+   "file": "PhysicalTraits",
+   "kind": "unread",
+   "line": 459,
+   "text": "Deception",
+   "n": 1,
+   "next": [
+    "Devious Trap",
+    "Active",
+    "With some ingenuity and a resourceful mind, a Character can create fun surprises for any unfortunate"
+   ],
+   "key": "PhysicalTraits|unread|Deception"
+  },
+  {
+   "file": "PhysicalTraits",
+   "kind": "unread",
+   "line": 619,
+   "text": "Defense",
+   "n": 1,
+   "next": [
+    "Protector",
+    "Active",
+    "Can step in to receive Any Single-Target Offensive Rolls in place of an Near Ally. Any Damage receiv"
+   ],
+   "key": "PhysicalTraits|unread|Defense"
+  },
+  {
+   "file": "PhysicalTraits",
+   "kind": "unread",
+   "line": 788,
+   "text": "Style",
+   "n": 1,
+   "next": [
+    "Striking Pose",
+    "Active | Cost: 1 AP | Neutral Action",
+    "What an impressive display! Each Pose made will Gain them +2 SP as long there is someone around to l"
+   ],
+   "key": "PhysicalTraits|unread|Style"
+  },
+  {
+   "file": "PhysicalTraits",
+   "kind": "unread",
+   "line": 934,
+   "text": "Restrain",
+   "n": 1,
+   "next": [
+    "Death Grip",
+    "Passive",
+    "Reducing the HP of an Appendage to Zero will not Disable its ability to perform Grapple Rolls."
+   ],
+   "key": "PhysicalTraits|unread|Restrain"
+  },
+  {
+   "file": "PhysicalTraits",
+   "kind": "unread",
+   "line": 1057,
+   "text": "Sensitivity",
+   "n": 1,
+   "next": [
+    "Hold Back The Moan",
+    "Active",
+    "The Character can avoid making a Sensitivity Roll with a Successful Struggle Roll. In order for it t"
+   ],
+   "key": "PhysicalTraits|unread|Sensitivity"
+  },
+  {
+   "file": "PhysicalTraits",
+   "kind": "unread",
+   "line": 1106,
+   "text": "Perversion",
+   "n": 1,
+   "next": [
+    "Slap",
+    "Corruption Stage: Blemished Or Higher",
+    "Active | Attack Roll"
+   ],
+   "key": "PhysicalTraits|unread|Perversion"
+  },
+  {
+   "file": "PhysicalTraits",
+   "kind": "unread",
+   "line": 1251,
+   "text": "Item Mastery",
+   "n": 1,
+   "next": [
+    "Quick Draw",
+    "Passive",
+    "Equipping Items or Toggling Integrated Items On requires One Less AP."
+   ],
+   "key": "PhysicalTraits|unread|Item Mastery"
+  },
+  {
+   "file": "PhysicalTraits",
+   "kind": "unread",
+   "line": 1952,
+   "text": "Tech Savvy",
+   "n": 15,
+   "next": [
+    "All Traits within this Category Require Studious, Intellectualist, or Belletristic. Must have at lea",
+    "- Cybernetics",
+    "- Metallic Frame"
+   ],
+   "key": "PhysicalTraits|unread|Tech Savvy"
+  },
+  {
+   "file": "PhysicalTraits",
+   "kind": "unread",
+   "line": 2172,
+   "text": "Survival",
+   "n": 1,
+   "next": [
+    "Power Rest",
+    "Passive",
+    "Just a minute to Rest is all they need. HP and Mana Restored by Short Rests will always Restore them"
+   ],
+   "key": "PhysicalTraits|unread|Survival"
+  },
+  {
+   "file": "PhysicalTraits",
+   "kind": "unread",
+   "line": 2261,
+   "text": "Roll Bonuses",
+   "n": 1,
+   "next": [
+    "Fiery",
+    "Passive",
+    "Fight with a heart full of passion. +5 Attack."
+   ],
+   "key": "PhysicalTraits|unread|Roll Bonuses"
+  },
+  {
    "file": "MagicTraits",
    "kind": "unread",
    "line": 1,
@@ -453,6 +1064,19 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
+   "line": 441,
+   "text": "Manakinesis",
+   "n": 2,
+   "next": [
+    "Spell Manipulation",
+    "Overcharged",
+    "Passive"
+   ],
+   "key": "MagicTraits|unread|Manakinesis"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
    "line": 626,
    "text": "Mana Manipulation",
    "n": 1,
@@ -466,28 +1090,262 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 3231,
-   "text": "Life Devour",
-   "n": 24,
+   "line": 896,
+   "text": "Telepathy",
+   "n": 1,
    "next": [
-    "Heroine, Villain, & Distinguished Only | Passive",
-    "Defeated Opponents will reward the Character with a Percentage (Rounded Down) of HP and Mana during ",
-    "Enemy"
+    "Empathy Protection",
+    "Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor",
+    "The Caster can create a Magical Bond between Themselves and an Ally with a Single-Target Cast, Multi"
    ],
-   "key": "MagicTraits|unread|Life Devour"
+   "key": "MagicTraits|unread|Telepathy"
   },
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 4467,
-   "text": "Idealized Form",
-   "n": 9,
+   "line": 975,
+   "text": "Telekinesis",
+   "n": 1,
    "next": [
-    "Heroine, Villain, & Distinguished Only | Requires Level 9",
-    "Become something greater. The Character is reset to Level 1 and free to Add, Change, or Remove Any B",
-    "Although their Level is reset, they will be able to retain certain parts of their old self."
+    "Unseen Hand",
+    "Active | Attack Roll | Combat Spell | Immediate Spell | Single-Target | Tier: Any",
+    "Corruption Stage: Any"
    ],
-   "key": "MagicTraits|unread|Idealized Form"
+   "key": "MagicTraits|unread|Telekinesis"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 1229,
+   "text": "Magnokinesis",
+   "n": 1,
+   "next": [
+    "Polarity Charge",
+    "Active | Neutral Action | Immediate Spell | Single-Target / AOE | Tier: Moderate | Undodgeable",
+    "Using the mysterious power of magnetism, a Character can apply Positive or Negative magnetic forces "
+   ],
+   "key": "MagicTraits|unread|Magnokinesis"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 1389,
+   "text": "Chronokinesis",
+   "n": 1,
+   "next": [
+    "Reverse",
+    "Active | Neutral Action | Immediate Spell | Single-Target | Tier: Conditional",
+    "A Character can subvert Time in order to undo the current actions of Any Opponent. What Effect this "
+   ],
+   "key": "MagicTraits|unread|Chronokinesis"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 1520,
+   "text": "Spatiokinesis",
+   "n": 1,
+   "next": [
+    "Teleportation",
+    "Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Magnificent | Undodge",
+    "Freedom Of Movement"
+   ],
+   "key": "MagicTraits|unread|Spatiokinesis"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 1671,
+   "text": "Tychokinesis",
+   "n": 1,
+   "next": [
+    "Leave Luck To The Heavens",
+    "Active | Offensive Roll | Immediate Spell | Omni | Tier: Minor",
+    "Randomness at its finest. The Character will make Two Dice Rolls; a 8 Sided Dice To Determine who wi"
+   ],
+   "key": "MagicTraits|unread|Tychokinesis"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 2051,
+   "text": "Gyrokinesis",
+   "n": 1,
+   "next": [
+    "Gravity Shift",
+    "Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Major",
+    "Temporarily grants Any Character the properties of either Lead or Feather Weight. Can also be used t"
+   ],
+   "key": "MagicTraits|unread|Gyrokinesis"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 2214,
+   "text": "Motokinesis",
+   "n": 1,
+   "next": [
+    "Levitation",
+    "Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Moderate",
+    "This Spell can suspend someone a couple inches off the ground. While under the influence of Levitati"
+   ],
+   "key": "MagicTraits|unread|Motokinesis"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 2299,
+   "text": "Umbrakinesis",
+   "n": 1,
+   "next": [
+    "Shadow Puppetry",
+    "Active | Neutral Action | Sustained Spell | Single-Target | Tier: Any",
+    "Breathe life into emptiness. The Character can magically command their Shadow to assist them. While "
+   ],
+   "key": "MagicTraits|unread|Umbrakinesis"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 2419,
+   "text": "Hallucikinesis",
+   "n": 1,
+   "next": [
+    "False Doll",
+    "Active | Neutral Action | Immediate Spell | Single-Target | Tier: Any",
+    "Allows a Caster to create multiple false copies of themselves to confuse Opponents. These false copi"
+   ],
+   "key": "MagicTraits|unread|Hallucikinesis"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 2572,
+   "text": "Enthrallment",
+   "n": 1,
+   "next": [
+    "Hypnotic Suggestion",
+    "Corruption Stage: Perverse Or Higher",
+    "Active | Curse Roll | Metaphysical: Voice | Cost: 0 AP | Once Per Turn"
+   ],
+   "key": "MagicTraits|unread|Enthrallment"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 2790,
+   "text": "Erokinesis",
+   "n": 1,
+   "next": [
+    "Fetish Fuel",
+    "Corruption Stage: Sinful Or Higher",
+    "Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Moderate"
+   ],
+   "key": "MagicTraits|unread|Erokinesis"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 2968,
+   "text": "Acoustikinesis",
+   "n": 1,
+   "next": [
+    "Sonic Boom",
+    "Active | Attack Roll | Immediate Spell | Combat Spell | Single-Target / AOE / Omni | Tier: Any | Req",
+    "Crash. Bang. Boom. The Character can harness the power of sound to devastating results. The Damage i"
+   ],
+   "key": "MagicTraits|unread|Acoustikinesis"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 3098,
+   "text": "Hemokinesis",
+   "n": 1,
+   "next": [
+    "Detox",
+    "Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Minor",
+    "Remove toxins and renew the body. The Effects of the following can be Negated:"
+   ],
+   "key": "MagicTraits|unread|Hemokinesis"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 3277,
+   "text": "Vitakinesis",
+   "n": 1,
+   "next": [
+    "Heal",
+    "Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any",
+    "A Character can restore the HP of either themself or an Ally as long as their Main Body has at least"
+   ],
+   "key": "MagicTraits|unread|Vitakinesis"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 3469,
+   "text": "Sanitization",
+   "n": 1,
+   "next": [
+    "Cleanse",
+    "Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Minor",
+    "Corruption Stage: Blessed"
+   ],
+   "key": "MagicTraits|unread|Sanitization"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 3653,
+   "text": "Animakinesis",
+   "n": 1,
+   "next": [
+    "Anima",
+    "Active",
+    "Mastery of Soul. With this power, they can Imbue spiritual power into Spells and Physical Actions fo"
+   ],
+   "key": "MagicTraits|unread|Animakinesis"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 3977,
+   "text": "Transmutation",
+   "n": 1,
+   "next": [
+    "Fashionista",
+    "Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Major",
+    "Eww! That Style is so last season! Change the Style of Any Clothing to your liking. Clothing may be "
+   ],
+   "key": "MagicTraits|unread|Transmutation"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 4195,
+   "text": "Polymorphism",
+   "n": 1,
+   "next": [
+    "Embiggen",
+    "Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any",
+    "Height Interaction"
+   ],
+   "key": "MagicTraits|unread|Polymorphism"
+  },
+  {
+   "file": "MagicTraits",
+   "kind": "unread",
+   "line": 4481,
+   "text": "Lactokinesis",
+   "n": 2,
+   "next": [
+    "An unorthodox Magic that grants the power to manipulate Milk. Very few master this Magic due to it r",
+    "Dribble",
+    "Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Minor"
+   ],
+   "key": "MagicTraits|unread|Lactokinesis"
   },
   {
    "file": "MagicTraits",
@@ -832,35 +1690,9 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 1156,
-   "text": "Undershirt",
-   "n": 3,
-   "next": [
-    "Passive | Equipped To: Chest | Weight: Feathery",
-    "The sweat rags of fashion. These unsung heroes soak up sweat, providing a defensive layer between th",
-    "Athletic"
-   ],
-   "key": "Items|unread|Undershirt"
-  },
-  {
-   "file": "Items",
-   "kind": "unread",
-   "line": 1243,
-   "text": "Shapewear",
-   "n": 3,
-   "next": [
-    "Passive | Equipped To: Varies | Weight: Feathery",
-    "A type of Underclothes meant to impermanently alter the body shape of the wearer and achieve a more ",
-    "Bodystocking"
-   ],
-   "key": "Items|unread|Shapewear"
-  },
-  {
-   "file": "Items",
-   "kind": "unread",
    "line": 1349,
    "text": "Outerwear",
-   "n": 12,
+   "n": 9,
    "next": [
     "- Underclothes",
     "- Shirts",
@@ -897,171 +1729,15 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 2004,
-   "text": "Skirts",
-   "n": 4,
-   "next": [
-    "Passive | Equipped To: Hips | Weight: Feathery",
-    "A piece of free-hanging Clothing worn that descends down from the Hips. Cannot be Taken during Battl",
-    "Characters attempting to Target the Genitalia of the wearer with a Lewd or Violate Roll will be give"
-   ],
-   "key": "Items|unread|Skirts"
-  },
-  {
-   "file": "Items",
-   "kind": "unread",
-   "line": 2252,
-   "text": "Dresses",
-   "n": 4,
-   "next": [
-    "Passive | Equipped To: Chest | Weight: Feathery",
-    "A one-piece Outfit that consists of a bodice attached to a Skirt. Cannot be Taken during Battle unle",
-    "Characters attempting to Target the Genitalia of the wearer with a Lewd or Violate Roll will be give"
-   ],
-   "key": "Items|unread|Dresses"
-  },
-  {
-   "file": "Items",
-   "kind": "unread",
-   "line": 2382,
-   "text": "A very well known version of a Cocktail Dress is the Little Black Dress or LBD as it is often referred to. It is a simple yet elegant Dress that is cut shorter than a typical Cocktail Dress that has become so ubiquitous within fashion that it is considered an essential part of any wardrobe.",
-   "n": 1,
-   "next": [
-    "Column Dress",
-    "Total Max CD: 80/80",
-    "Protects:"
-   ],
-   "key": "Items|unread|A very well known version of a Cocktail Dress is the Little Black Dress or LBD as it is of"
-  },
-  {
-   "file": "Items",
-   "kind": "unread",
-   "line": 2688,
-   "text": "One-Piece",
-   "n": 3,
-   "next": [
-    "Passive | Equipped To: Shoulders | Weight: Feathery",
-    "An Outfit that combines both top and bottom for ease of wear and style. Cannot be Taken during Battl",
-    "Leotard"
-   ],
-   "key": "Items|unread|One-Piece"
-  },
-  {
-   "file": "Items",
-   "kind": "unread",
    "line": 2793,
    "text": "Overwear",
-   "n": 17,
+   "n": 7,
    "next": [
     "- Outerwear",
     "- Coat",
     "- Jacket"
    ],
    "key": "Items|unread|Overwear"
-  },
-  {
-   "file": "Items",
-   "kind": "unread",
-   "line": 3052,
-   "text": "Jacket",
-   "n": 4,
-   "next": [
-    "Passive | Equipped To: Shoulders | Weight: Feathery",
-    "Jackets offer less protection than their Coat siblings in exchange for being lighter.",
-    "Cannot be Taken during Battle even when Evasion is Disabled unless the Shoulders and All Arm CD have"
-   ],
-   "key": "Items|unread|Jacket"
-  },
-  {
-   "file": "Items",
-   "kind": "unread",
-   "line": 3345,
-   "text": "Robe",
-   "n": 4,
-   "next": [
-    "Passive | Equipped To: Shoulders | Weight: Light",
-    "A long, loose-fitting garment with sleeves that flows down the whole body. Cannot be Taken during Ba",
-    "Each Robe is deeply intertwined with cultural and religious ties to the society that created them. M"
-   ],
-   "key": "Items|unread|Robe"
-  },
-  {
-   "file": "Items",
-   "kind": "unread",
-   "line": 3485,
-   "text": "Protective Gear",
-   "n": 4,
-   "next": [
-    "Passive | Equipped To: Varies | Weight: Varies",
-    "These Clothing provide protection from specific hazards. Each one will state what hazard they reduce",
-    "Cannot be Taken during Battle unless CD has been reduced by Half (Rounded Down)."
-   ],
-   "key": "Items|unread|Protective Gear"
-  },
-  {
-   "file": "Items",
-   "kind": "unread",
-   "line": 3511,
-   "text": "Both the Apron and All Body Parts Covered by it will Half (Rounded Down) Any Pure Damage and Corrupted Effects from Actions Imbued with Incendium and Terra. Additionally, All Covered Body Parts are Immune to the following:",
-   "n": 5,
-   "next": [
-    "- Brittle",
-    "- Wet",
-    "- Petrified"
-   ],
-   "key": "Items|unread|Both the Apron and All Body Parts Covered by it will Half (Rounded Down) Any Pure Damage a"
-  },
-  {
-   "file": "Items",
-   "kind": "unread",
-   "line": 3536,
-   "text": "Both the Pinafore and All Body Parts Covered by it will Half (Rounded Down)Any Pure Damage and Corrupted Effects from Actions Imbued with Terra.",
-   "n": 1,
-   "next": [
-    "Poncho",
-    "Equipped To: Shoulders | Weight: Feathery",
-    "Total Max CD: 60/60"
-   ],
-   "key": "Items|unread|Both the Pinafore and All Body Parts Covered by it will Half (Rounded Down)Any Pure Damage"
-  },
-  {
-   "file": "Items",
-   "kind": "unread",
-   "line": 3555,
-   "text": "Traditional Pouchos are made from wool and are degraded with bold, vibrant colors. All Covered Body Parts are Immune to Frigid and Chilled.",
-   "n": 2,
-   "next": [
-    "Rain Pouchos are made from wool waterproof materials like vinyl or nylon. All Covered Body Parts are",
-    "Gas Mask",
-    "Equipped To: Head | Weight: Feathery"
-   ],
-   "key": "Items|unread|Traditional Pouchos are made from wool and are degraded with bold, vibrant colors. All Cov"
-  },
-  {
-   "file": "Items",
-   "kind": "unread",
-   "line": 3569,
-   "text": "- Shinobi No Jutsu: Glitter Bomb",
-   "n": 8,
-   "next": [
-    "- On Your Knees For Your Queen",
-    "- On Your Knees for Your King",
-    "- Aphrodisiac Breath"
-   ],
-   "key": "Items|unread|- Shinobi No Jutsu: Glitter Bomb"
-  },
-  {
-   "file": "Items",
-   "kind": "unread",
-   "line": 3670,
-   "text": "Both grant Immunity to All Covered Body Parts are Immune for the following:",
-   "n": 14,
-   "next": [
-    "- Mana Burn",
-    "- Frigid",
-    "- Brittle"
-   ],
-   "key": "Items|unread|Both grant Immunity to All Covered Body Parts are Immune for the following:"
   },
   {
    "file": "Items",
@@ -1375,34 +2051,6 @@
     "Characters with Serpentine Creature cannot wear Any Underwear on their Genitalia with the exception "
    ],
    "key": "Items|heading|Underpants"
-  },
-  {
-   "file": "Items",
-   "kind": "heading",
-   "line": 1360,
-   "text": "Shirts",
-   "n": 1,
-   "in": "",
-   "next": [
-    "Passive | Equipped To: Chest | Weight: Feathery",
-    "A piece of clothing worn on the upper part of the Body. Cannot be Taken during Battle even when Evas",
-    "Blouse"
-   ],
-   "key": "Items|heading|Shirts"
-  },
-  {
-   "file": "Items",
-   "kind": "heading",
-   "line": 2802,
-   "text": "Coat",
-   "n": 1,
-   "in": "",
-   "next": [
-    "Passive | Equipped To: Chest | Weight: Medium",
-    "An outer garment worn over Clothes to provide extra protection from the environment. All Covered Bod",
-    "- Frigid"
-   ],
-   "key": "Items|heading|Coat"
   },
   {
    "file": "Items",

@@ -585,6 +585,19 @@ REG("Life Drain",{
   // a Physical Offensive Roll that deals damage heals their Main Body by that much and removes one of their Physical Status Effects
   landed(A,o,T,p,dealt){ if(hitIsPhys(p)&&dealt>0){ const aC=computeFor(A); A.hp["Main Body"]=Math.min(aC.maxOf("Main Body"),aC.hpOf("Main Body")+dealt); const i=A.status.findIndex(x=>(STATUS[x.name]||{}).t==="Physical"), gone=i>=0?A.status.splice(i,1)[0].name:""; return "Life Drain: "+tabName(A)+" +"+dealt+" HP"+(gone?", "+gone+" removed":""); } }
 });
+REG("Idealized Form",{
+  rules: {idealizedForm:1}   // its Level 9 requirement stays met after the reset to Level 1
+});
+// Life Devour: a defeated opponent gives a share of their Max HP and Max MM, by Enemy Category or (other characters) the Level difference
+const DEVOUR_CAT={Lowly:20,Monstrous:40,Devil:60,Fiend:80,Lord:100};
+const devourPct=(st,t)=>t.id.type==="Enemy"?DEVOUR_CAT[(t.enemy||{}).cat]|0:Math.max(0,Math.min(200,100+20*((t.lvl.level|0)-(st.lvl.level|0))));
+REG("Life Devour",{
+  ability: {ui:()=>pickTab(TABS.filter(t=>t!==ST&&!isAlly(t,ST)&&defeatedNow(t)&&!(ST.cur.devoured||[]).includes(TAB_ID(t))),"defeated opponent"),
+    use:i=>{ const t=tabOf(i.t); if(!t) return false; if(!defeatedNow(t)||(ST.cur.devoured||[]).includes(TAB_ID(t))){ note(tabName(t)+" isn't a defeated opponent who hasn't rewarded them yet."); return false; } const pc=devourPct(ST,t), tC=computeFor(t), hp=fl(tC.parts.reduce((a,p)=>a+tC.maxOf(p.n),0)*pc/100), mm=fl(tC.stats.MM*pc/100);
+      ST.cur.devoured=(ST.cur.devoured||[]).concat(TAB_ID(t)); const mp=C.parts.find(p=>p.n==="Main Body")?"Main Body":"Head"; ST.hp[mp]=Math.min(C.maxOf(mp),C.hpOf(mp)+hp); ST.cur.mm=Math.min(C.stats.MM,ST.cur.mm+mm);
+      return "Life Devour: "+tabName(t)+" ("+pc+"%) → +"+hp+" HP, +"+mm+" Mana"; }},
+  battleEnd(st){ delete st.cur.devoured; }   // each opponent rewards once per battle
+});
 REG("Living Item",{
   spell: ()=>{ const {t,o}=pickItem(); if(!o) return "choose the item"; const frag=ST.items.findIndex(x=>/Soul Fragment/.test(itemName(x))); if(frag<0) return "needs an equipped Soul Fragment"; ST.items.splice(frag,1); addMod(o,{n:"Tsukumogami",mode:"",soul:""}); return itemName(o)+" becomes a Tsukumogami (choose its Soul on the item)"; }
 });

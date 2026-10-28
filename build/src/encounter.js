@@ -212,7 +212,7 @@ function sendIncoming(info){
   const multi=multiTarget();
   let autoN=0, immune=[]; T.forEach(t=>{ const tC=computeFor(t); if(type==="CUR"&&regRule(t,"curseImmune")){ immune.push(tabName(t)); return; } if(type==="SPELL"&&(fxFlag(t,"immuneMagic")||regRule(t,"magicNull")||info.spellForm&&immuneTo(t,info.spellForm.name))){ immune.push(tabName(t)); return; } if(["ATT","GRA","LEW","VIO"].includes(type)&&!info.ts&&!(info.imb&&info.imb.length)&&fxFlag(t,"immunePhys")){ immune.push(tabName(t)); return; }
     const P=buildPayload(info,type,t,multi,tC);
-    bcSend(P,t); if(P.immuneLofty){ immune.push(tabName(t)); return; }
+    bcSend(P,t); if(P.immuneLofty||P.blockedBy){ immune.push(tabName(t)+(P.blockedBy?" ("+P.blockedBy+")":"")); return; }
     (t.incoming=t.incoming||[]).push(P); if(info.counter&&P.undodge&&autoHit(t,P)) autoN++; else autoReact(t,P); });
   if(R.trick) R.trick=false; delete R._free;
   layoutFollow(T);

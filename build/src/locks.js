@@ -11,7 +11,8 @@ function genLock(st,e){ if(e.b!=="Body"||!GEN_GATE[e.g]) return "";
   return ""; }
 const REQ_SPECIAL={cock:st=>st.id.genitals==="Cock"||st.id.genitals==="Both",
   breast:st=>st.chars.some(o=>BYKEY[o.key]&&BYKEY[o.key].g==="Breast"&&BYKEY[o.key].s==="Main"),
-  personality:st=>st.chars.some(o=>BYKEY[o.key]&&BYKEY[o.key].g==="Personality"&&BYKEY[o.key].s==="Main")};
+  personality:st=>st.chars.some(o=>BYKEY[o.key]&&BYKEY[o.key].g==="Personality"&&BYKEY[o.key].s==="Main"),
+  "Level 9":st=>(st.lvl.level|0)>=9||regRule(st,"idealizedForm")};   // Idealized Form resets the Level to 1 and must be kept
 const isMainOf=(n,g)=>E.some(x=>x.n===n&&x.g===g&&x.s==="Main"&&(x.b==="Body"||x.b==="Soul"));
 // true when e.req is set and not met (a group unlock counts as having any Main of that group). req: "A|B" = A or B;
 // "P&A|B" = P and (A or B)

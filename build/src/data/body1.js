@@ -154,6 +154,8 @@ X("Starry",{},{cp:-10,inc:"Jaded",fl:{formFixed:1}});
 X("Jaded",{},{cp:10,inc:"Starry",fl:{formFixed:1}});
 X("Heterochromia",{},{t:EYESETS,note:"Pick the second eye colour's set."});
 X("Beaming Gaze",{});
+X("The Look",{});
+X("Unnerving Stare",{});
 X("Spiral Pupils",{});
 X("Through The Veil",{},{c:[["Active (−5 RES; −5 HP Head/Main Body per turn)",{RES:-5}]]});
 X("Eagle Eyed",{},{inc:"Blind Savant"});
