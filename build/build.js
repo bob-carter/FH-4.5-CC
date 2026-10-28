@@ -115,13 +115,14 @@ for(const e of entries){
 // ---------- Blessing/Curse links ----------
 for(const e of entries){
   if(!e._txt) continue;
-  const lk=(lab)=>{const m=e._txt.match(new RegExp(lab+"\\s*\\n+\\s*([^\\n]+)"));return m?m[1].trim():undefined;};
+  // "Blessing Trait\n\nX" (the PDF) or "… Blessing Trait X Curse Counterpart Y" on one line (the Google Doc): up to the next label
+  const lk=(lab)=>{ const m=e._txt.match(new RegExp(lab+"\\s+(.+?)(?=\\s+(?:Blessing Trait|Curse Trait|Curse Counterpart|Blessing Counterpart|Description|Activation|Effects)\\b|\\s*\\n|$)")); return m?m[1].trim():undefined; };
   if(e.b==="Blessing"){e.trait=lk("Blessing Trait");e.counter=lk("Curse Counterpart");}
   if(e.b==="Curse"){e.trait=lk("Curse Trait");e.counter=lk("Blessing Counterpart");}
   if(e.b==="Blessing"||e.b==="Curse"){ const a=e._txt.match(/Activation\s*\n+([\s\S]*?)\n\s*\n/); if(a) e.act=a[1].replace(/\s+/g," ").trim(); }
 }
 // ---------- Clothing presets ----------
-const clothing=[];
+const clothing=[], customCloth=[], seenAt=new Set();
 {
   const L=raw("Items"), A=itemsAt();
   const layerAt=i=> i<A.outer?"Underwear":i<A.over?"Outerwear":"Overwear";
@@ -137,10 +138,29 @@ const clothing=[];
     const name=L[j].trim(); const parts={};
     let k=i+1; while(k<L.length && !/^Protects:/.test(L[k].trim()) && k<i+4) k++;
     k++;
+    // a Custom template (user, 2026-10-28): not a preset; its cap and parts go to the Custom Clothing picker
+    if(/^Custom /.test(name)){ const req=[], opt=[]; for(;k<L.length;k++){ const m=L[k].trim().match(/^- (.+?) \| (Required|Optional)/); if(!m){ if(!L[k].trim()&&!req.length&&!opt.length) continue; break; } (m[2]==="Required"?req:opt).push(m[1]); }
+      customCloth.push({n:name,layer:layerAt(i),group,w,max:+((s.match(/Total Max CD: (\d+)/)||[])[1]||0),req,opt}); seenAt.add(j); continue; }
     for(;k<L.length;k++){ let m=L[k].trim().match(/^- (.+?) \| CD: (\d+)\/(\d+)/); if(!m){const q=L[k].trim().match(/^- (.+?) \| CD: (\d+)$/); if(q){const d=q[2],h=d.length/2; m=[0,q[1],0,(d.length%2===0&&d.slice(0,h)===d.slice(h))?d.slice(0,h):d];}} if(!m){ if(L[k].trim()==="") { if(Object.keys(parts).length) break; else continue;} break;} (PARTMAP[m[1]]||[m[1]]).forEach(p=>parts[p]=+m[3]); }
     let d=[]; for(let q=k;q<L.length&&q<k+8;q++){ const t=L[q].trim(); if(!t){ if(d.length) break; continue;} if(/^Total Max CD:/.test((L[q+1]||"").trim())) break; d.push(t);}
-    clothing.push({n:name,layer:layerAt(i),group,w,parts,d:d.join(" ").slice(0,400)});
+    clothing.push({n:name,layer:layerAt(i),group,w,parts,d:d.join(" ").slice(0,400)}); seenAt.add(j);
   }
+  // pieces written "Name / Equipped To: … / [ variant ] | Total Max CD" (Corset, Detachable Sleeve) or with no Total line (Gas Mask,
+  // Fire Proximity Helmet): optional parts make variants (required parts alone, each optional part, everything)
+  groupW="Feathery"; group="";
+  for(let i=A.cloth+1;i<A.armor;i++){ const s=L[i].trim();
+    const gm=s.match(/^Passive \| Equipped To: .*\| Weight: (\w+)/); if(gm){ groupW=gm[1]; let j=i-1; while(!L[j].trim()) j--; group=L[j].trim(); }
+    if(s!=="Protects:") continue; let j=i-1; while(j>0&&(!L[j].trim()||/^Equipped To:/.test(L[j].trim())||/^\[.*\] \| Total Max CD:/.test(L[j].trim())||/^Total Max CD:/.test(L[j].trim()))) j--;
+    if(seenAt.has(j)) continue; const name=L[j].trim(); if(/^Custom /.test(name)) continue;
+    let w=groupW; for(let q=j;q<i;q++){ const m=L[q].match(/Weight: (\w+)/); if(m) w=m[1]; }
+    const req={}, opt=[]; let k=i+1; for(;k<L.length;k++){ const m=L[k].trim().match(/^- (.+?) \| CD: (\d+)\/(\d+)( \(Optional\))?/); if(!m){ if(!L[k].trim()&&!Object.keys(req).length&&!opt.length) continue; break; } if(m[4]) opt.push([m[1],+m[3]]); else req[m[1]]=+m[3]; }
+    let d=[]; for(let q=k;q<L.length&&q<k+8;q++){ const t=L[q].trim(); if(!t){ if(d.length) break; continue; } if(/^(Equipped To:|Total Max CD:)/.test((L[q+1]||"").trim())||t==="~~~~") break; d.push(t); }
+    const mk=(sets,label)=>{ const parts={}; for(const [p,v] of sets) (PARTMAP[p]||[p]).forEach(x=>parts[x]=v); clothing.push({n:name+(label?" ("+label+")":""),layer:layerAt(i),group,w,parts,d:d.join(" ").slice(0,400)}); };
+    const R=Object.entries(req); if(!opt.length) mk(R,""); else { if(R.length) mk(R,""); else opt.forEach(o=>mk([o],o[0])); mk(R.concat(opt),R.length?"With "+opt.map(o=>o[0]).join(", "):opt.map(o=>o[0]).join(" And ")); }
+    seenAt.add(j); }
+  // every "Protects:" in the chapter belongs to a preset or a Custom template
+  const missed=[]; for(let i=A.cloth+1;i<A.armor;i++) if(L[i].trim()==="Protects:"){ let j=i-1; while(j>0&&(!L[j].trim()||/^(Equipped To:|Total Max CD:|\[.*\] \| Total Max CD:)/.test(L[j].trim()))) j--; if(!seenAt.has(j)) missed.push(L[j].trim()); }
+  if(missed.length) warn.push("clothing presets not read: "+missed.join(", "));
 }
 // ---------- Item modifications (text only) ----------
 const MODCOST={"Material Means":10,"Stunning Style":2,"Size Matters":2,"Gemstone Accessory":20,"Enhanced Armory":40,"Malice Infused":2,"Profane":2,"Miracle Infused":40,"Sanctified":40,"Tsukumogami":10,"Reload":10,"Sentimental Memento":2,"Magick Foci":20,"Power Armor Upgrade":2,"Artifact of Power":20};
@@ -163,7 +183,7 @@ for(const e of entries.concat(goetia)){
   if(e._txt) o.x=e._txt;
   out.push(o);
 }
-const DATA={entries:out,clothing,itemMods};
+const DATA={entries:out,clothing,itemMods,customCloth};
 const json=JSON.stringify(DATA);
 const css=fs.readFileSync(path.join(SRC,"style.css"),"utf8");
 const app=["engine.js","itemmods.js","ui.js","ui_items.js","clothaccess.js","advanced.js","advanced2.js","boosts.js","encounter.js","positions.js","holds.js","forms.js","locks.js","reactions.js","effects.js","specials.js","abilities.js","trackers.js","hooks.js","extras.js","bc.js","more.js","reg/core.js","reg/shared.js","reg/body.js","reg/soul.js","reg/physical.js","reg/magic.js","reg/bctrait.js","reg/blessing.js","reg/curse.js","reg/item.js","reg/styles.js","reg/mods.js","reg/views.js","layout.js","compact.js","examples.js","actions.js","rollio.js"].map(f=>fs.readFileSync(path.join(SRC,f),"utf8")).join("\n");

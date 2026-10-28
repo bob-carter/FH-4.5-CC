@@ -81,7 +81,7 @@ function renderS7(){
   const tab=ST.ui.addTab||"item";
   let h=`<div class="grid g4"><div class="card"><h4>Creation budget</h4><div class="stat"><span class="v">${spent}</span><span class="muted">/ 100 pts</span></div>${spent<100?`<div class="small muted">${100-spent} left (convertible to EP)</div>`:spent>100?'<div class="badline">Over budget</div>':""}</div>
    <div class="card"><h4>Weight</h4><div class="stat"><span class="v">${C.weight}</span><span class="muted">/ ${C.stats.WC} WC</span></div>${C.over?`<div class="badline">Encumbered (−${2*C.over})</div>`:""}</div>
-   <div class="card"><h4>Item Mana pool</h4><div class="stat"><span class="v">${ST.cur.acc|0}</span><span class="muted">/ ${C.stats.ACCMM}</span></div><div class="tiny muted">Gemstones, jewelry, piercings, Power Armor batteries</div></div>
+   <div class="card"><h4>Item Mana</h4><div class="stat"><span class="v">${gemItems(ST).reduce((a,o)=>a+(o.gemMM|0),0)}</span><span class="muted">/ ${C.stats.ACCMM}</span></div><div class="tiny muted">Stored in Gemstones, jewelry, piercings, Power Armor batteries (each on its item)${ST.cur.draw?" · Drawing from "+esc(ST.cur.draw==="host"?(gemState(ST)||{}).form||"gem":itemName(ST.items.find(o=>o.id===ST.cur.draw)||{})):""}</div></div>
    <div class="card"><h4>Equipped</h4><div class="stat"><span class="v">${ST.items.filter(o=>o.eq&&!o.dropped).length+ST.clothes.filter(c=>c.eq!==false).length}</span><span class="muted">of ${ST.items.length+ST.clothes.length}</span></div></div></div>
   <div class="card" style="margin-top:12px"><div class="tabs"><button class="${tab==="item"?"on":""}" data-a="addTab" data-k="item">Add Item</button><button class="${tab==="cloth"?"on":""}" data-a="addTab" data-k="cloth">Add Clothing</button><span class="small muted" style="margin-left:auto">Costs: Warfare 10 · Expendable 2 · Apparel/Clothing 2 · Utility 20 · Pacification 10 · Narrative 2 · plus modifications</span></div>`;
   if(tab==="item") h+=renderPicker("items",["Item"]);
@@ -89,8 +89,7 @@ function renderS7(){
     h+=`<div class="row"><div style="flex:3"><label>Clothing (${CLOTHES.length} pieces from the rules)</label>${clothPresetSelect()}</div><div class="shrink"><label>&nbsp;</label><button class="primary" data-a="addClothPreset" ${pc?"":"disabled"}>Add clothing</button></div></div>
      ${pc?`<div class="card" style="margin-top:8px"><b>${esc(pc.n)}</b> <span class="muted small">${esc(pc.layer)} · ${esc(pc.group)} · Weight ${esc(pc.w)}</span><div style="margin-top:4px">${Object.entries(pc.parts).map(([p,v])=>`<span class="chip">${p} ${v} CD</span>`).join("")}</div>${pc.d?`<div class="small" style="margin-top:4px">${esc(pc.d)}</div>`:""}</div>`:""}
      <div class="row" style="margin-top:10px"><div><label>Armor Piece weight</label>${sel("",Object.keys(ARMOR_CD).map(k=>[k,k+" ("+ARMOR_CD[k]+" CD, W"+WEIGHTS[k]+")"]),"Medium",'id="armorW"')}</div><div><label>Covers one part</label>${sel("",CLOTH_PARTS,"Chest",'id="armorPart"')}</div><div class="shrink"><label>&nbsp;</label><button data-a="addArmor">Add Armor Piece</button></div></div>
-     <details class="more" style="margin-top:8px"><summary>Custom clothing piece ▾</summary><div class="row" style="margin-top:6px"><div><label>Name</label><input id="cuName" placeholder="Custom piece"></div><div><label>Layer</label>${sel("",["Underwear","Outerwear","Overwear","Armor"],"Outerwear",'id="cuLayer"')}</div><div><label>Weight</label><input type="number" class="n" id="cuW" value="0"></div></div>
-     <div class="kgrid" style="margin-top:6px">${CLOTH_PARTS.map(p=>`<label>${p}<input type="number" class="n s" data-cupart="${p}" placeholder="CD"></label>`).join("")}</div><div class="flex" style="margin-top:6px"><button data-a="addClothCustom">Add custom piece</button><span class="small muted">Leave CD blank for parts it doesn't cover.</span></div></details>`; }
+     <details class="more" style="margin-top:8px" ${ST.ui.cuOpen?"open":""}><summary>Custom clothing piece ▾</summary>${customClothForm()}</details>`; }
   h+=`</div>`;
   // clothing list
   const clash=[]; ST.clothes.forEach((c,j)=>{ const k=clothConflict(c,ST.clothes.slice(j+1)); if(k) clash.push(c.name+" and "+k.other.name+" both occupy "+clothSlotName(c,k.parts)); });
@@ -107,11 +106,13 @@ function renderS7(){
   h+=`<div class="card" style="margin-top:12px"><h4>Items <span class="r small muted">${ST.items.length} item(s)</span></h4>`;
   // a held item's limb: the free limbs plus its own (Both Arms: Kick Scooter, Two-Handed weapons)
   const heldPartsFor=o=>heldPicker(ST,o,C);
+  h+=hostGemRow()?`<div class="card" style="margin-bottom:8px">${hostGemRow()}</div>`:"";
   h+=ST.items.length?`<div class="grid g2">${ST.items.map((o,i)=>{ const e=BYKEY[o.key]; if(!e) return ""; normMods(o); const ip=itemProps(e,o);
     return `<div class="card ${o.dropped?"muted":""}"><div class="flex"><b>${esc(e.n)}</b>${implChip(e)}<span class="tiny muted">${esc(e.g)}${e.s?" · "+esc(e.s):""}</span><button class="sm danger" data-a="rmEntry" data-k="items" data-i="${i}" style="margin-left:auto">Remove</button></div>
      ${e.meta?`<div class="tiny muted">${esc(e.meta)}</div>`:""}
      <div class="row" style="margin-top:6px"><div style="flex:2"><label>Label / notes</label>${txt(`items.${i}.label`,o.label,'placeholder="e.g. Longsword"')}</div><div><label>Qty</label>${num(`items.${i}.qty`,o.qty||1,"s","min=1")}</div><div><label>Weight</label><input class="n s" value="${ip.w*(o.qty||1)}" disabled></div>${ip.od?`<div><label>OD</label>${num(`items.${i}.od`,o.od??ip.od,"s")} / ${ip.od}</div>`:""}</div>
      <div class="flex small" style="margin-top:6px">${o.dropped?`<span class="warnline">Dropped</span><button class="sm" data-a="pickUp" data-i="${i}">Pick up</button>`:chk(`items.${i}.eq`,o.eq,"Equipped")+(hasHenshin(ST)?chk(`items.${i}.formOnly`,o.formOnly,"only in this state"):"")+(o.eq&&ip.held?(heldPartsFor(o).length?sel(`items.${i}.slot`,heldPartsFor(o),o.slot||heldPartsFor(o)[0][0],'style="width:auto"'):'<span class="warnline tiny">no free limb</span>'):o.eq&&ip.ins?sel(`items.${i}.slot`,["Pussy","Ass","Oral"],o.slot||"Pussy",'style="width:auto"'):"")}${itemRec(e).mode?sonControls(i,o):""}<span class="tiny muted">${ip.held?"Held":ip.ins?"Insertable":"Wearable"}${ip.dn?" · DN d"+ip.dn:""}</span>${chk(`items.${i}.noCost`,o.noCost,"no point cost")}${itemUseBtn(o,i)}${handChk("items",i,o,e)}</div>${itemUIHTML(o,i)}
+     ${gemCtl(o)?`<div style="margin-top:6px">${gemCtl(o)}</div>`:""}
      ${entryControls("items",i,o,e)}
      <div style="margin-top:6px">${entryModChips(e,o)}</div><div class="small" style="margin-top:4px">${esc(entrySummary(e))}</div>
      <details class="more"><summary>Full rule text ▾</summary><div class="entry-text">${esc(((e.d?e.d+"\n\n":"")+(e.x||"")).trim())}</div>${e.note?`<div class="note">${esc(e.note)}</div>`:""}</details>
@@ -120,18 +121,31 @@ function renderS7(){
   h+=pileReachHTML();
   return sec("s7","4 · Items & Clothing",`${ST.items.length} items · ${ST.clothes.length} clothing · budget ${spent}/100 · weight ${C.weight}/${C.stats.WC}`,h);
 }
+// Custom Clothing (user, 2026-10-28): pick one of the rulebook's Custom templates; its layer and weight are fixed, its required parts
+// must have CD, only its optional parts may be added, and the total CD can't pass its Total Max ("Other": free-form, for the GM)
+const CU_PART={"Upper Arm":["R Upper Arm","L Upper Arm"],"Lower Arm":["R Lower Arm","L Lower Arm"],"Upper Leg":["R Upper Leg","L Upper Leg"],"Lower Leg":["R Lower Leg","L Lower Leg"]};
+const cuParts=L=>[].concat(...(L||[]).map(p=>CU_PART[p]||[p]));
+const cuTpl=()=>(DB.customCloth||[]).find(t=>t.n===ST.ui.cuType)||null;
+function customClothForm(){ const T=DB.customCloth||[], t=cuTpl(); if(ST.ui.cuType==null&&T.length) ST.ui.cuType=T[0].n;
+  const typeSel=`<div><label>Custom type</label>${sel("ui.cuType",T.map(x=>[x.n,x.n+" ("+x.layer+", max "+x.max+" CD)"]).concat([["","Other (free-form, GM)"]]),ST.ui.cuType||"")}</div>`;
+  if(!t) return `<div class="row" style="margin-top:6px">${typeSel}<div><label>Name</label><input id="cuName" placeholder="Custom piece"></div><div><label>Layer</label>${sel("",["Underwear","Outerwear","Overwear","Armor"],"Outerwear",'id="cuLayer"')}</div><div><label>Weight</label><input type="number" class="n" id="cuW" value="0"></div></div>
+     <div class="kgrid" style="margin-top:6px">${CLOTH_PARTS.map(p=>`<label>${p}<input type="number" class="n s" data-cupart="${p}" placeholder="CD"></label>`).join("")}</div><div class="flex" style="margin-top:6px"><button data-a="addClothCustom">Add custom piece</button><span class="small muted">Free-form: no limits. Leave CD blank for parts it doesn't cover.</span></div>`;
+  const req=cuParts(t.req), opt=cuParts(t.opt);
+  return `<div class="row" style="margin-top:6px">${typeSel}<div><label>Name</label><input id="cuName" value="${esc(t.n)}"></div><div><label>Layer · weight</label><div class="small" style="padding-top:6px">${esc(t.layer)} · ${esc(t.w)}</div></div></div>
+     <div class="kgrid" style="margin-top:6px">${req.map(p=>`<label><b>${p}</b> <span class="tiny muted">required</span><input type="number" class="n s" data-cupart="${p}" min="1" placeholder="CD"></label>`).join("")}${opt.map(p=>`<label>${p} <span class="tiny muted">optional</span><input type="number" class="n s" data-cupart="${p}" min="0" placeholder="CD"></label>`).join("")}</div>
+     <div class="flex" style="margin-top:6px"><button data-a="addClothCustom">Add custom piece</button><span class="small muted">Total CD up to ${t.max} (the rulebook's Total Max; pick any amount up to it). Required parts need CD; leave optional ones blank to leave them uncovered.</span></div>`; }
 // Combat Dashboard: compact Items widget, one line per item (equip / pick up and OD use the same bindings and costs as section 4)
 // items on the ground where the active character is (Pick up / Take, as in Encounter & Positions)
 const pileHere=()=>{ const g=TABS.includes(ST)&&groupOf(ST); return g?pileCardHTML(g):""; };
 function pileReachHTML(){ const h=pileHere(); return h?`<div class="card" style="margin-top:8px"><h4>Within reach</h4>${h}</div>`:""; }
-function itemsDashHTML(){ if(!ST.items.length) return pileReachHTML();
+function itemsDashHTML(){ if(!ST.items.length&&!hostGemRow()) return pileReachHTML();
   const rank=o=>o.dropped?2:o.eq?0:1;
   const rows=ST.items.map((o,i)=>[o,i]).filter(([o])=>BYKEY[o.key]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(([o,i])=>{ const e=BYKEY[o.key], ip=itemProps(e,o), od=o.od??ip.od;
     const where=o.dropped?"":o.eq?(ip.held?"held"+(o.slot?" · "+o.slot:""):ip.ins?"inserted"+(o.slot?" · "+o.slot:""):"worn"):"carried";
     const t=tip(`<h5>${esc(itemName(o))}</h5><div class="tiny muted">${esc(e.n)} · ${esc(e.g)} · weight ${ip.w*(o.qty||1)}${ip.dn?" · DN d"+ip.dn:""}</div><div style="max-width:340px;margin-top:4px">${esc(entrySummary(e))}</div>${implOf(e)?`<div class="tiny warnline" style="max-width:340px;margin-top:4px">⚠ ${esc(implText(e))}</div>`:""}`);
-    return `<div class="itrow flex small ${o.dropped?"muted":""}"><b class="abil-n" data-tip="${t}">${esc(itemName(o))}</b>${implChip(e,1)}${(o.qty||1)>1?`<span class="chip">×${o.qty}</span>`:""}${o.eq&&!o.dropped&&ip.held?(()=>{ const L=heldPicker(ST,o,C); return L.length?`<span class="tiny muted">held in</span>${sel(`items.${i}.slot`,L,o.slot||L[0][0],'class="xs" style="width:auto"')}`:'<span class="warnline tiny">no free limb</span>'; })():where?`<span class="tiny muted">${esc(where)}</span>`:""}<span class="itctl">${itemUseBtn(o,i)}${ip.od?`<label class="inline tiny" title="Object Durability">OD ${num(`items.${i}.od`,od,"xs")}<span class="muted">/${ip.od}</span></label>`:""}${o.dropped?`<span class="warnline tiny">dropped</span><button class="sm" data-a="pickUp" data-i="${i}">Pick up</button>`:chk(`items.${i}.eq`,o.eq,"Equip")}</span>${itemUIHTML(o,i)}</div>`; });
+    return `<div class="itrow flex small ${o.dropped?"muted":""}"><b class="abil-n" data-tip="${t}">${esc(itemName(o))}</b>${implChip(e,1)}${(o.qty||1)>1?`<span class="chip">×${o.qty}</span>`:""}${o.eq&&!o.dropped&&ip.held?(()=>{ const L=heldPicker(ST,o,C); return L.length?`<span class="tiny muted">held in</span>${sel(`items.${i}.slot`,L,o.slot||L[0][0],'class="xs" style="width:auto"')}`:'<span class="warnline tiny">no free limb</span>'; })():where?`<span class="tiny muted">${esc(where)}</span>`:""}<span class="itctl">${itemUseBtn(o,i)}${gemCtl(o)}${ip.od?`<label class="inline tiny" title="Object Durability">OD ${num(`items.${i}.od`,od,"xs")}<span class="muted">/${ip.od}</span></label>`:""}${o.dropped?`<span class="warnline tiny">dropped</span><button class="sm" data-a="pickUp" data-i="${i}">Pick up</button>`:chk(`items.${i}.eq`,o.eq,"Equip")}</span>${itemUIHTML(o,i)}</div>`; });
   const over=C.weight>C.stats.WC;
-  return `<div class="card itemsdash" data-j="items"><h4>Items <span class="r tiny ${over?"warnline":"muted"}">weight ${C.weight} / ${C.stats.WC}${over?" · over capacity":""}</span></h4>${rows.join("")}${pileHere()}</div>`; }
+  return `<div class="card itemsdash" data-j="items"><h4>Items <span class="r tiny ${over?"warnline":"muted"}">weight ${C.weight} / ${C.stats.WC}${over?" · over capacity":""}</span></h4>${hostGemRow()}${rows.join("")}${pileHere()}</div>`; }
 // Item records (Item registry plan): an Active Item's Use button and its own controls, from its record
 const itemUseCost=(U,o)=>(typeof U.cost==="function"?U.cost(o):U.cost)||{};
 function itemUseBtn(o,i){ const R=REGS[(BYKEY[o.key]||{}).n]; if(!R||!R.use||o.dropped||o.eq&&!heldReady(o)) return ""; const c=Object.entries(itemUseCost(R.use,o)).map(([k,v])=>v+" "+k).join(" + ");
@@ -142,11 +156,11 @@ function itemUIHTML(o,i){ const R=REGS[(BYKEY[o.key]||{}).n]; if(!R||typeof R.it
 // skill issue: a d2, on a 2 it fails and its ID drops to 0)
 function useItem(i){ const o=ST.items[i], e=o&&BYKEY[o.key], R=e&&REGS[e.n]; if(!R||!R.use||!o.eq||o.dropped) return; const U=R.use, c=Object.assign({},itemUseCost(U,o)), ip=ipState(ST);
   if(e.s==="Something"&&c.AP){ if(ip.bad.has("Something")) c.AP*=2; else if(ip.pro.has("Something")&&o.usedTurn===ST.cur.turn&&ST.cur.inBattle) c.AP=0; }
-  if(auto("abilityCost")){ if((c.AP|0)>ST.cur.ap){ note(e.n+" needs "+c.AP+" AP."); return; } if((c.MM|0)>ST.cur.mm){ note(e.n+" needs "+c.MM+" Mana."); return; } }
+  if(auto("abilityCost")){ if((c.AP|0)>ST.cur.ap){ note(e.n+" needs "+c.AP+" AP."); return; } if((c.MM|0)>manaHave(ST)){ note(e.n+" needs "+c.MM+" Mana."); return; } }
   if(e.s==="Ordinary"&&ip.bad.has("Ordinary")&&!o.manual){ const r=rnd(2); if(r===2){ if(auto("abilityCost")&&c.AP) ST.cur.ap-=c.AP; const mx=itemProps(e,o).od; if(mx!=null){ o.od=0; o.broken=1; } o.eq=false; log(itemName(o),"Skill issue: d2 = 2, a spectacular failure"+(mx!=null?" (ID 0)":"")); commit(); return; } }
   const res=o.manual?"used (by hand: apply its effect from the rule text)":regSafe(R,"use",()=>U.run?U.run(ST,o,i):"used"); if(res===false) return;
   if(e.s==="Something") o.usedTurn=ST.cur.turn; let ipx=""; if(e.s==="Ordinary"&&ip.pro.has("Ordinary")){ ST.cur.sp=Math.min(C.stats.SP,(ST.cur.sp|0)+2); ipx=" · Ordinary proficiency: +2 SP"; }
-  if(auto("abilityCost")){ if(c.AP) ST.cur.ap-=c.AP; if(c.MM) ST.cur.mm-=c.MM; if(c.SP) ST.cur.sp=Math.max(0,ST.cur.sp-c.SP); }
+  if(auto("abilityCost")){ if(c.AP) ST.cur.ap-=c.AP; if(c.MM) manaSpend(ST,c.MM); if(c.SP) ST.cur.sp=Math.max(0,ST.cur.sp-c.SP); }
   let gone=""; if(typeof U.consume==="function"?U.consume(o):U.consume){ if((o.qty||1)>1) o.qty=(o.qty||1)-1; else { ST.items.splice(i,1); gone=" · used up"; } }
   log(itemName(o),(res||"used")+ipx+(auto("abilityCost")&&Object.keys(c).filter(k=>c[k]).length?" · −"+Object.entries(c).filter(([,v])=>v).map(([k,v])=>v+" "+k).join(", "):"")+gone); commit(); }
 const ITEM_ACT={ useItem(el){ useItem(+el.dataset.i); } };

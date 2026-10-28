@@ -32,7 +32,8 @@ G("Apparel","Accessories: Arms",0);
 X("Gloves",{},{t:[["Fingerless",{}],["Latex",{},{},[["Lewd/Violate with gloved hand (+2)",{LEW:2,VIO:2}]]],["Leather",{},{},[["Lewd vs Cocks/Tentacles with gloved hand (+5)",{LEW:5}]]],["Wool",{}]]});
 X("Fake Nails",{}); X("Cufflink",{}); X("Wristwatch",{});
 G("Apparel","Accessories: Legs",0);
-X("Footwear",{},{t:[["Athletic (pair)",{EVA:2,ATT:2,LEW:-2}],["Boots (pair)",{ATT:2,EVA:-2}],["Heels (pair)",{EVA:-2,ATT:-2,LEW:2}],["Flats (pair)",{EVA:2,ATT:-2,GRA:-2,LEW:-2}]],note:"Modifiers are per shoe; values shown assume a pair on two legs."});
+// one shoe per leg, on every leg: ±1 per shoe (LEGS: the character's legs); OD by type
+X("Footwear",{},{t:[["Athletic (OD 20)",{},{EVA:"LEGS",ATT:"LEGS",LEW:"-LEGS"},[],[],{od:20}],["Boots (OD 40)",{},{ATT:"LEGS",EVA:"-LEGS"},[],[],{od:40}],["Heels (OD 10)",{},{EVA:"-LEGS",ATT:"-LEGS",LEW:"LEGS"},[],[],{od:10}],["Flats (OD 5)",{},{EVA:"LEGS",ATT:"-LEGS",GRA:"-LEGS",LEW:"-LEGS"},[],[],{od:5}]],note:"Modifiers are per shoe, one shoe on every leg (counted from the character's legs)."});
 X("Socks",{},{t:[["Cotton (pair)",{ATT:2}],["Wool (pair)",{}],["Silk (pair)",{LEW:2}]]});
 G("Apparel","Accessories: Multiple",0);
 X("Belt",{});

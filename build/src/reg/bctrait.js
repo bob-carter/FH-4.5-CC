@@ -291,7 +291,7 @@ REG("Preserved Form",{
 function articleUI(kind){ const L=ST.clothes.filter(c=>c.eq!==false); const T=bcTraitOf(kind); return (L.length?sel("",L.map(c=>[c.id,c.name]),"",'class="abil-in" data-in="k" style="width:auto"'):'<span class="tiny muted">no worn clothing</span>')+sel("",T.map(([n,t])=>[t.key,n+" | "+t.n]),"",'class="abil-in" data-in="t" style="width:auto"'); }
 function articleUse(i,mod){ const c=ST.clothes.find(x=>x.id===i.k); const tk=i.t; if(!c||!tk) return false; const tr=BYKEY[tk]; const bc=E.find(e=>e.trait===tr.n&&(e.b==="Blessing"||e.b==="Curse")); addMod(c,{n:mod,e1:"",e2:"",trait:tk});
   const dC=corrGain(ST,mod==="Sanctified"?(boosted(ST,"Sanctified Article")?5:10):-(boosted(ST,"Profane Article")?5:10)); let x="";
-  if(bc&&!ST.bc.some(o=>o.key===bc.key)){ ST.bc.push({id:uid(),key:bc.key,str:50,temp:50,loc:"Stomach",tier:0,c:{},k:{},v:bc.v?bc.v[1]:0}); x=" · "+bc.n+" given"+(mod==="Sanctified"?" (EP surcharge for blessing yourself doubled)":" (Strength 50)"); }
+  if(bc&&!ST.bc.some(o=>o.key===bc.key)){ if(mod==="Sanctified") x=" · "+blessFromTrait(ST,tr); else { ST.bc.push({id:uid(),key:bc.key,str:50,temp:50,loc:"Stomach",tier:0,c:{},k:{},v:bc.v?bc.v[1]:0}); x=" · "+bc.n+" given (Strength 50)"; } }
   return c.name+" becomes a "+mod+" Item ("+tr.n+")"+x; }
 REG("Profane Article",{
   ability: {cost:{AP:1},ui:()=>articleUI("Curse"),use:i=>articleUse(i,"Profane")}
@@ -331,7 +331,7 @@ REG("Ritual Channeling",{
   send(st,o,P,t,info){ if(info.sr&&info.sr.name==="Ritual Channeling") P.multiParts=computeFor(t).parts.map(x=>x.n); },
   orders: {trackerUI:5.03},
   trackerUI(){ return `<button class="sm" data-a="riteStore" data-k="HP">Store attack (80 HP)</button><button class="sm" data-a="riteStore" data-k="MM">Store attack (400 Mana)</button>`; },
-  actions: {riteStore(el){ { const mx=boosted(ST,"Ritual Channeling")?6:3; if(trkGet(ST,"rite")>=mx){ note("At most "+mx+" Special Attacks can be stored."); return; } } if(el.dataset.k==="HP"){ ST.hp["Main Body"]=Math.max(0,C.hpOf("Main Body")-80); } else { if(ST.cur.mm<400){ note("Needs 400 Mana."); return; } ST.cur.mm-=400; } trkAdd(ST,"rite",1); log("Ritual Channeling","Stored a Special Attack ("+trkGet(ST,"rite")+" stored)"); commit(); }}
+  actions: {riteStore(el){ { const mx=boosted(ST,"Ritual Channeling")?6:3; if(trkGet(ST,"rite")>=mx){ note("At most "+mx+" Special Attacks can be stored."); return; } } if(el.dataset.k==="HP"){ ST.hp["Main Body"]=Math.max(0,C.hpOf("Main Body")-80); } else { if(manaHave(ST)<400){ note("Needs 400 Mana."); return; } manaSpend(ST,400); } trkAdd(ST,"rite",1); log("Ritual Channeling","Stored a Special Attack ("+trkGet(ST,"rite")+" stored)"); commit(); }}
 });
 REG("Sacred Ground",{
   order:10,

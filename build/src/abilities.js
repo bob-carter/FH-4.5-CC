@@ -38,10 +38,10 @@ function openAutoSettings(){ $("#modal").innerHTML=`<div class="box autoset" sty
 const PAY_SRC={SP:"Cast By Style",PP:"Cast From Lewd",HP:"Cast From Body",EROS:"Erotic Casting",ID:"Cast By Material"};
 const payWith=()=>{ const p=ST.ui.payWith; return p&&PAY_SRC[p]&&hasName(ST,PAY_SRC[p])?p:"MM"; };
 const altPay=()=>payWith()!=="MM";
-function canPay(c){ const p=payWith(); if(p==="EROS") return ST.cur.pp+c<=C.ppMax; if(p==="ID") return ST.items.filter(o=>o.eq).reduce((a,o)=>a+(o.od|0),0)>=c; return p==="MM"?(ST.cur.mm>=c||loanCover(c)):p==="SP"?ST.cur.sp>=c:p==="PP"?true:C.hpOf("Main Body")>c; }
+function canPay(c){ const p=payWith(); if(p==="EROS") return ST.cur.pp+c<=C.ppMax; if(p==="ID") return ST.items.filter(o=>o.eq).reduce((a,o)=>a+(o.od|0),0)>=c; return p==="MM"?(manaHave(ST)>=c||loanCover(c)):p==="SP"?ST.cur.sp>=c:p==="PP"?true:C.hpOf("Main Body")>c; }
 function payMana(c){ const p=payWith(); if(p==="EROS"){ ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+c); const t=ST.roll.type.startsWith("SPELL:")?ST.roll.type.slice(6):curTraitSpell()?tsTier(curTraitSpell()):"Minor"; const R=ST.roll, keep={sovr:R.sovr,sovrD:R.sovrD}; R.sovr=true; R.sovrD=[10,25,50,75,100][Math.max(0,TIERS5.indexOf(t))]; log("Erotic Casting","+"+c+" PP instead of Mana · "+sensAs(ST,"NE",0,"Erotic Casting")); Object.assign(R,keep); return; }
   if(p==="ID"){ let left=c; ST.items.filter(o=>o.eq&&(o.od|0)>0).forEach(o=>{ const n=Math.min(left,o.od); o.od-=n; left-=n; }); log("Cast By Material",(c-left)+" ID spent from equipped items"); return; }
-  if(p==="MM") ST.cur.mm=Math.max(0,ST.cur.mm-c); else if(p==="SP") ST.cur.sp=Math.max(0,ST.cur.sp-c); else if(p==="PP") ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+c); else ST.hp["Main Body"]=Math.max(0,C.hpOf("Main Body")-c); }
+  if(p==="MM") manaSpend(ST,c); else if(p==="SP") ST.cur.sp=Math.max(0,ST.cur.sp-c); else if(p==="PP") ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+c); else ST.hp["Main Body"]=Math.max(0,C.hpOf("Main Body")-c); }
 // Utility Mage halves Spells and Mana Barrier; Motionless Casting triples and Incantation halves the next Spell
 function manaAdj(c,spell){ if(spell&&ST.cur.freeMana) return 0; if(regRule(ST,"halfMana")) c=fl(c/2); if(spell&&ST.cur.motionless) c*=3; if(spell&&ST.cur.incant) c=fl(c/2); if(spell&&ST.cur.fatigue) c*=2; return c; }
 // AP for an action: Spells 1 / AOE 2 / Omni 4 (Boom Expert 1, Omni-Directional 3), Whirlwind Dance 2; Motionless Casting / Incantation 0; Showboasting −1
@@ -100,9 +100,9 @@ function abilitiesHTML(){ const L=abilEntries(), T=activeToggleRows(); if(!L.len
   return `<div class="card abilities abilwide" data-j="abil" style="margin-bottom:12px">${ab}${tg}</div>`; }
 function useAbility(n,inputs){ const row=abilEntries().find(([e])=>e.n===n); if(!row) return; const [e,A]=row; if(abilUsed(e,A)) return;
   const why=A&&A.ok?A.ok():""; if(why){ note(why); return; }
-  const c=abilCost(e,A); if(auto("abilityCost")){ if((c.AP|0)>ST.cur.ap){ note(e.n+" needs "+c.AP+" AP."); return; } if((c.SP|0)>ST.cur.sp){ note(e.n+" needs "+c.SP+" SP."); return; } if((c.MM|0)>ST.cur.mm){ note(e.n+" needs "+c.MM+" Mana."); return; } }
+  const c=abilCost(e,A); if(auto("abilityCost")){ if((c.AP|0)>ST.cur.ap){ note(e.n+" needs "+c.AP+" AP."); return; } if((c.SP|0)>ST.cur.sp){ note(e.n+" needs "+c.SP+" SP."); return; } if((c.MM|0)>manaHave(ST)){ note(e.n+" needs "+c.MM+" Mana."); return; } }
   const res=A&&A.use?A.use(inputs||{}):"used (apply the effect from its rule text)"; if(res===false) return; { const at=actionTriggers(e.n); if(at) log("Triggered",at); }
-  if(auto("abilityCost")){ if(c.AP) ST.cur.ap-=c.AP; if(c.SP) ST.cur.sp-=c.SP; if(c.MM) ST.cur.mm-=c.MM; if(c.PP) ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+c.PP); }
+  if(auto("abilityCost")){ if(c.AP) ST.cur.ap-=c.AP; if(c.SP) ST.cur.sp-=c.SP; if(c.MM) manaSpend(ST,c.MM); if(c.PP) ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+c.PP); }
   if(abilOnce(e,A)) (ST.cur.abilUsed=ST.cur.abilUsed||{})[e.n]=ST.cur.turn;
   { const au=regText(regFire("abilityUsed",ST,e,res)); if(au) log("Triggered",au.replace(/^ · /,"")); }
   log(A&&A.name||e.n,res+(auto("abilityCost")&&Object.keys(c).length?" · −"+Object.entries(c).map(([k,v])=>v+" "+k).join(", "):""));

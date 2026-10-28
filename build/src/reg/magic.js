@@ -83,7 +83,7 @@ REG("Boom Expert",{
   rules: {boomExpert:1}
 });
 REG("Border Crossing",{
-  ability: {once:"turn",ok:()=>hasName(ST,"Portal Creation")?"":"Needs Portal Creation",ui:()=>sel("",ENC.groups.filter(g=>g!==groupOf(ST)).map(g=>[g.id,groupLabel(g)]).concat([["new","A new position"]]),"",'class="abil-in" data-in="k" style="width:auto"'),use:i=>{ const r=rnd(100)+rnd(100); if(auto("spellMana")){ if(ST.cur.mm<r){ note("The portals need "+r+" Mana."); return false; } ST.cur.mm-=r; } BC_VOLUNTARY++; try{ placeIn(ST,i.k||"new"); } finally{ BC_VOLUNTARY--; } return "Stepped through the portals (−"+r+" Mana, 0 AP)"; }}
+  ability: {once:"turn",ok:()=>hasName(ST,"Portal Creation")?"":"Needs Portal Creation",ui:()=>sel("",ENC.groups.filter(g=>g!==groupOf(ST)).map(g=>[g.id,groupLabel(g)]).concat([["new","A new position"]]),"",'class="abil-in" data-in="k" style="width:auto"'),use:i=>{ const r=rnd(100)+rnd(100); if(auto("spellMana")){ if(manaHave(ST)<r){ note("The portals need "+r+" Mana."); return false; } manaSpend(ST,r); } BC_VOLUNTARY++; try{ placeIn(ST,i.k||"new"); } finally{ BC_VOLUNTARY--; } return "Stepped through the portals (−"+r+" Mana, 0 AP)"; }}
 });
 REG("Careful Casting",{
   order:20,
@@ -229,7 +229,7 @@ REG("Embiggen",{
 });
 REG("Emergency Fix",{
   ability: {cost:{AP:1},ok:()=>Object.values(ST.pen||{}).some(v=>v>0)?"Not while penetrated":"",ui:()=>{ const L=ST.items.filter(o=>o.eq&&!o.dropped&&BYKEY[o.key]).map(o=>[o,itemProps(BYKEY[o.key],o).od]).filter(([o,mx])=>mx&&(o.od??mx)>0&&(o.od??mx)<mx); return L.length?sel("",L.map(([o,mx])=>[o.id,(o.label||BYKEY[o.key].n)+" "+(o.od??mx)+"/"+mx]),"",'class="abil-in" data-in="w" style="width:auto"')+numIn("OD"):'<span class="tiny muted">nothing damaged</span>'; },
-    use:i=>{ const o=ST.items.find(x=>x.id===i.w); if(!o) return false; const mx=itemProps(BYKEY[o.key],o).od, cur=o.od??mx; const n=Math.min(+i.n||0,mx-cur,fl(ST.cur.mm/2)); if(n<=0) return false; ST.cur.mm-=2*n; o.od=cur+n; return (o.label||BYKEY[o.key].n)+" +"+n+" OD (−"+2*n+" Mana)"; }}
+    use:i=>{ const o=ST.items.find(x=>x.id===i.w); if(!o) return false; const mx=itemProps(BYKEY[o.key],o).od, cur=o.od??mx; const n=Math.min(+i.n||0,mx-cur,fl(manaHave(ST)/2)); if(n<=0) return false; manaSpend(ST,2*n); o.od=cur+n; return (o.label||BYKEY[o.key].n)+" +"+n+" OD (−"+2*n+" Mana)"; }}
 });
 REG("Empathy Protection",{
   spell: bondSpell("Empathy Protection")
@@ -648,7 +648,7 @@ REG("Mana Cocoon",{
   order:20,
   orders: {"always.damaged":20.06},
   // damage drains Mana instead (×10, Holy ×5) until it runs out
-  always: {damaged(st,r){ if(fxFlag(st,"cocoon")&&r.d>0){ const x=boosted(st,"Mana Cocoon")?5:10; const need=r.d*x; if(st.cur.mm>=need){ st.cur.mm-=need; r.txt+="Mana Cocoon: −"+need+" Mana instead · "; r.d=0; } else { const cov=fl(st.cur.mm/x); st.cur.mm=0; r.d-=cov; r.txt+="Mana Cocoon: Mana ran out · "; } } return r; }},
+  always: {damaged(st,r){ if(fxFlag(st,"cocoon")&&r.d>0){ const x=boosted(st,"Mana Cocoon")?5:10; const need=r.d*x; if(manaHave(st)>=need){ manaSpend(st,need); r.txt+="Mana Cocoon: −"+need+" Mana instead · "; r.d=0; } else { const cov=fl(st.cur.mm/x); st.cur.mm=0; r.d-=cov; r.txt+="Mana Cocoon: Mana ran out · "; } } return r; }},
   ability: {once:"turn",toggle:()=>!!fxNamed(ST,"Mana Cocoon"),use:()=>{ const o=fxNamed(ST,"Mana Cocoon"); if(o){ removeEffect(ST,o.id); return "Mana Cocoon off"; } addEffect(ST,{name:"Mana Cocoon",src:"Mana Cocoon",flags:{cocoon:1,noPhysStatus:1},note:"Damage to them and their items drains Mana instead (Damage × "+(boosted(ST,"Mana Cocoon")?5:10)+")"}); return "Mana Cocoon on"; }}
 });
 REG("Mana Drip",{
@@ -919,7 +919,7 @@ REG("Share",{
   spell: bondSpell("Share")
 });
 REG("Sharing Is Caring",{
-  ability: {cost:{AP:1},ui:()=>(boosted(ST,"Sharing Is Caring")?pickTab(allies().filter(t=>rangeBetween(ST,t)!=="Distant"),"Near or Far ally"):pickTab(nearAllies(),"Near ally"))+numIn("Mana"),use:i=>{ const t=tabOf(i.t), n=Math.min(+i.n||0,ST.cur.mm); if(!t||n<=0) return false; ST.cur.mm-=n; const g=n*grantX(ST,t); t.cur.mm+=g; return g+" Mana to "+tabName(t)+(g>n?" (doubled)":""); }}
+  ability: {cost:{AP:1},ui:()=>(boosted(ST,"Sharing Is Caring")?pickTab(allies().filter(t=>rangeBetween(ST,t)!=="Distant"),"Near or Far ally"):pickTab(nearAllies(),"Near ally"))+numIn("Mana"),use:i=>{ const t=tabOf(i.t), n=Math.min(+i.n||0,manaHave(ST)); if(!t||n<=0) return false; manaSpend(ST,n); const g=n*grantX(ST,t); t.cur.mm+=g; return g+" Mana to "+tabName(t)+(g>n?" (doubled)":""); }}
 });
 REG("Shift Phase",{
   ability: {cost:{AP:1},ok:()=>ST.cur.phaseTurn===ST.cur.turn?"Already switched this turn":"",ui:()=>sel("",[["blue","Blue: immune to Spells"],["red","Red: immune to Physical"],["off","Off"]].concat(boosted(ST,"Shift Phase")&&!ST.cur.phaseInv?[["inv","Invincible for 1 turn (once per battle)"]]:[]),"blue",'class="abil-in" data-in="k" style="width:auto"'),
@@ -1091,7 +1091,7 @@ REG("Wall",{
     return {negate:1,txt:t+x.map(s=>" · "+s).join("")}; }},
   ability: {cost:{AP:1},
     ok:()=>{ if(ST.cur.wall) return wallSpec(ST,"Barrier Burst")?"":"Wall is already up"; if((ST.cur.wallCD|0)>=ST.cur.turn) return "Cooldown: castable again on turn "+((ST.cur.wallCD|0)+1); if(!C.dice.BAR) return "Can't make Barrier Rolls";
-      const th=wallSpec(ST,"Energy Efficient Barrier")?50:100; return ST.cur.mm<th?"Needs "+th+" Mana to start a Barrier Roll":""; },
+      const th=wallSpec(ST,"Energy Efficient Barrier")?50:100; return manaHave(ST)<th?"Needs "+th+" Mana to start a Barrier Roll":""; },
     ui:()=>ST.cur.wall?'<span class="tiny muted">Barrier Burst at</span>'+sel("",ENC.groups.map(g=>[g.id,groupLabel(g)]),(groupOf(ST)||{}).id||"",'class="abil-in" data-in="k" style="width:auto"')+(wallSpec(ST,"Counter Barrier")?'<span class="tiny muted">Counter Barrier aims at</span>'+sel("cur.counterPart",["Main Body","Head","Left Arm","Right Arm","Left Leg","Right Leg"],ST.cur.counterPart||"Main Body"):"")
       :wallSpec(ST,"Energy Efficient Barrier")?sel("",[["50","d50"],["100","d100"]],"50",'class="abil-in" data-in="k" style="width:auto"'):"",
     use:i=>{ const W=ST.cur.wall;

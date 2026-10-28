@@ -15,7 +15,7 @@ function resStrip(){ const s=C.stats;
   const dIn=(id,k)=>`<input type="number" class="n xs" id="${id}" placeholder="±"><button class="sm" data-a="delta" data-k="${k}" data-src="${id}" title="Apply">✓</button>`;
   return `<div class="card resstrip"><div class="res">
    ${it("MM",ST.cur.mm,statSpan("MM",s.MM),dIn("mmDelta","mm")+`<button class="sm" data-a="addMR" title="Add Mana Recovery">+MR</button>`)}
-   ${s.HAIRMM?it("Hair MM",num("cur.hair",ST.cur.hair,"s"),s.HAIRMM):""}${s.ACCMM?it("Acc. MM",num("cur.acc",ST.cur.acc,"s"),s.ACCMM):""}
+   ${s.HAIRMM?it("Hair MM",num("cur.hair",ST.cur.hair,"s"),s.HAIRMM):""}${s.ACCMM?it("Item MM",gemItems(ST).reduce((a,o)=>a+(o.gemMM|0),0),s.ACCMM):""}
    ${it("MR",statSpan("MR",sgn(s.MR)))}
    ${it("SP",ST.cur.sp,statSpan("SP",s.SP),dIn("spDelta","sp"))}
    ${it("AP",ST.cur.ap,statSpan("AP",s.AP),apSpecInline()+`<button class="sm" data-a="apSpend">−1</button><button class="sm" data-a="apReset" title="Reset AP">↺</button>`)}

@@ -56,8 +56,8 @@ function renderS1(){
   if(!isE){
     const need=C.epNeed;
     h+=`<div class="card"><h4>Level & Experience</h4>
-     <div class="row"><div><label>Level</label>${num("lvl.level",ST.lvl.level,"","min=1")}</div><div><label>EP</label>${num("lvl.ep",ST.lvl.ep)}</div><div><label>Next level at</label><input class="n" value="${need}" disabled></div><div><label>Blessing EP surcharge</label>${num("lvl.surcharge",ST.lvl.surcharge)}</div>${gemLvlHTML()}</div>
-     ${bar(ST.lvl.ep,need)}<div class="small muted" style="margin-top:4px">${ST.lvl.ep} / ${need} EP · requirement = 100 + 20 × (Level − 1) + Blessing surcharge${regRule(ST,"doubleEPNeed")?" · ×2 (Immortal)":""}</div>
+     <div class="row"><div><label>Level</label>${num("lvl.level",ST.lvl.level,"","min=1")}</div><div><label>EP</label>${num("lvl.ep",ST.lvl.ep)}</div><div><label>Next level at</label><input class="n" value="${need}" disabled></div><div><label>Self-given Blessings</label><input class="n" value="${blessEP(ST)}" disabled title="Each Blessing given to themselves adds its Strength (Given by on its row)"></div><div><label>Extra EP surcharge</label>${num("lvl.surcharge",ST.lvl.surcharge)}</div>${gemLvlHTML()}</div>
+     ${bar(ST.lvl.ep,need)}<div class="small muted" style="margin-top:4px">${ST.lvl.ep} / ${need} EP · requirement = 100 + 20 × (Level − 1) + self-given Blessings + extra surcharge${regRule(ST,"doubleEPNeed")?" · ×2 (Immortal)":""}</div>
      <div class="row" style="margin-top:8px"><div><label>EP from defeating…</label>${sel("",[["10","Lowly (10)"],["25","Monstrous (25)"],["50","Devil (50)"],["75","Fiend (75)"],["100","Lord (100)"],["200","PC +5 levels (200)"],["180","PC +4 (180)"],["160","PC +3 (160)"],["140","PC +2 (140)"],["120","PC +1 (120)"],["100","PC same level (100)"],["80","PC −1 (80)"],["60","PC −2 (60)"],["40","PC −3 (40)"],["20","PC −4 (20)"]],"",'id="epPick"')}</div><div class="shrink"><button data-a="awardEP">Award</button></div><div class="shrink"><button class="primary" data-a="levelUp" ${ST.lvl.ep>=need?"":"disabled"}>Level Up</button></div></div>
      <div class="small muted" style="margin-top:6px">Traits earned from levels: <b>${C.levelTraits||0}</b> (every ${(2/(C.flags.tpRate||1))} levels; the interval doubles after every 5 traits).</div></div>`;
     // level up table
@@ -311,7 +311,7 @@ function entryModChips(e,o){
   if(e.parts) h+=e.parts.map(p=>`<span class="chip">+${esc(p[0])}${p[1]?" ("+p[1]+" HP)":""}</span>`).join("");
   return h||'<span class="muted small">No fixed modifiers (effect text only).</span>';
 }
-function uiEnv(o){ const s=C.stats; return {V:+((o&&o.v)||0),BPD:s.BPD,HPMAX:C.totalHPmax,HPMAIN:C.maxOf("Main Body"),MMMAX:s.MM,APMAX:s.AP,WCMAX:s.WC,WEIGHT:C.weight,PP:ST.cur.pp,PPT:pptier(ST.cur.pp),HAIRCUR:ST.cur.hair|0,CDLOST:Math.max(0,C.cd.max-C.cd.cur),EXPOSED:C.cov.idolExposed,COVERED:C.cov.idolCovered,SOULS:ST.chars.filter(x=>x.on!==false&&BYKEY[x.key]&&BYKEY[x.key].b==="Soul").length,LEGSBOUND:C.legsBound,BSTR:n=>{const b=ST.bc.find(x=>BYKEY[x.key]&&BYKEY[x.key].n===n);return b?(b.temp??b.str)|0:0;},floor:Math.floor,ceil:Math.ceil,max:Math.max,min:Math.min,abs:Math.abs}; }
+function uiEnv(o){ const s=C.stats; return {V:+((o&&o.v)||0),BPD:s.BPD,HPMAX:C.totalHPmax,HPMAIN:C.maxOf("Main Body"),MMMAX:s.MM,APMAX:s.AP,WCMAX:s.WC,WEIGHT:C.weight,PP:ST.cur.pp,PPT:pptier(ST.cur.pp),HAIRCUR:ST.cur.hair|0,CDLOST:Math.max(0,C.cd.max-C.cd.cur),EXPOSED:C.cov.idolExposed,COVERED:C.cov.idolCovered,SOULS:ST.chars.filter(x=>x.on!==false&&BYKEY[x.key]&&BYKEY[x.key].b==="Soul").length,LEGS:C.parts.filter(p=>/Leg/.test(p.n)).length,LEGSBOUND:C.legsBound,BSTR:n=>{const b=ST.bc.find(x=>BYKEY[x.key]&&BYKEY[x.key].n===n);return b?(b.temp??b.str)|0:0;},floor:Math.floor,ceil:Math.ceil,max:Math.max,min:Math.min,abs:Math.abs}; }
 function entrySummary(e){ const x=(e.d?e.d+"\n":"")+(e.x||""); const first=x.split(/\n\s*\n/)[0].replace(/\s+/g," ").trim(); return first.length>320?first.slice(0,320)+"…":first; }
 function reqCheck(e){
   const w=[];
@@ -425,7 +425,7 @@ function rawSheet(){
   H("COMBAT");
   if(!isE){ L.push("Lv: "+ST.lvl.level); L.push("EP: "+ST.lvl.ep+"/"+C.epNeed); } else L.push("Category: "+ST.enemy.cat+(ST.enemy.horde?" · Horde of "+ST.enemy.members+" ("+hordeUnit(ST.enemy.members).name+")":""));
   L.push("Health Points [HP]"); C.parts.forEach(p=>L.push("➢ "+p.n+": "+C.hpOf(p.n)+"/"+C.maxOf(p.n)+(ST.bound[p.n]?" (Bound)":"")));
-  L.push("Mana Meter [MM] : "+ST.cur.mm+"/"+s.MM); if(s.HAIRMM) L.push("Hair [MP] : "+ST.cur.hair+"/"+s.HAIRMM); if(s.ACCMM) L.push("Accessory [MP] : "+ST.cur.acc+"/"+s.ACCMM);
+  L.push("Mana Meter [MM] : "+ST.cur.mm+"/"+s.MM); if(s.HAIRMM) L.push("Hair [MP] : "+ST.cur.hair+"/"+s.HAIRMM); if(s.ACCMM) L.push("Accessory [MP] : "+gemItems(ST).reduce((a,o)=>a+(o.gemMM|0),0)+"/"+s.ACCMM);
   L.push("Mana Recover [MR]: "+sgn(s.MR)+" per Post");
   L.push("Style Points [SP]: "+ST.cur.sp+"/"+s.SP);
   L.push("Weight Capacity [WC]: "+C.weight+"/"+s.WC);

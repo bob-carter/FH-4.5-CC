@@ -7,7 +7,7 @@ const apSig=st=>[st.chars,st.traits,st.bc].map(L=>(L||[]).map(o=>o.key+":"+(o.v?
 function apFollow(st){ const mx=compute(st).stats.AP|0, sig=apSig(st), was=AP_SEEN.get(st); AP_SEEN.set(st,{mx,sig}); if(!was||was.sig===sig||was.mx===mx) return; st.cur.ap=mx>was.mx?(st.cur.ap|0)+(mx-was.mx):Math.min(st.cur.ap|0,mx); }
 // the first drawing of a character records its Max AP, so the next change can be followed
 { const rd=render; render=function(){ TABS.forEach(t=>{ if(!AP_SEEN.has(t)) AP_SEEN.set(t,{mx:compute(t).stats.AP|0,sig:apSig(t)}); }); return rd.apply(this,arguments); }; }
-function commit(){ advHooks(); sonSync(ST); TABS.forEach(armorSplit); TABS.forEach(heldSweep); TABS.forEach(apFollow); TABS.forEach(bcWatch); TABS.forEach(virginWatch); persist(); render(); }
+function commit(){ advHooks(); sonSync(ST); TABS.forEach(armorSplit); TABS.forEach(heldSweep); TABS.forEach(gemSweep); TABS.forEach(apFollow); TABS.forEach(bcWatch); TABS.forEach(virginWatch); persist(); render(); }
 function log(title,body,mods,cls){ ST.log.unshift({title,body,mods,cls,turn:ST.cur.turn,t:Date.now()}); if(ST.log.length>500) ST.log.length=500; }
 function prompt_(title,text,btns){ ST.prompts=ST.prompts.filter(p=>p.title!==title); ST.prompts.push({id:uid(),title,text,btns}); if(ST.prompts.length>8) ST.prompts.shift(); }
 function setPath(path,val){
@@ -349,11 +349,11 @@ function endTurn(){
   { const cr=carryAP(ST); if(cr&&auto("turnAP")) notes.push("Patience Is A Virtue: +"+cr+" AP carried"); ST.cur.carry=cr; }
   { const ft=freeTurn(ST); if(ft) notes.push(ft); }
   if(auto("turnAP")){ ST.cur.ap=Math.max(0,s.AP+(ST.cur.carry|0)-(ST.cur.apDebt|0)); if(ST.cur.apDebt){ notes.push("−"+ST.cur.apDebt+" AP spent in advance ("+DTF+")"); ST.cur.apDebt=0; } }
-  if(ST.cur.manaAura&&auto("turnOther")){ const L=TABS.filter(t=>t!==ST&&(rangeBetween(ST,t)==="Near"||regBoost(ST,"manaAuraFar")&&rangeBetween(ST,t)==="Far")&&isAlly(t,ST)); const each=ST.cur.manaAura; let given=0; L.forEach(t=>{ const n=Math.min(each,ST.cur.mm); if(n>0){ ST.cur.mm-=n; t.cur.mm+=n*grantX(ST,t); given+=n; } }); if(L.length&&ST.cur.ap>0) ST.cur.ap--; notes.push("Mana Aura: "+given+" Mana to "+L.length+" ally/allies"+(L.length?", −1 AP":"")); }
+  if(ST.cur.manaAura&&auto("turnOther")){ const L=TABS.filter(t=>t!==ST&&(rangeBetween(ST,t)==="Near"||regBoost(ST,"manaAuraFar")&&rangeBetween(ST,t)==="Far")&&isAlly(t,ST)); const each=ST.cur.manaAura; let given=0; L.forEach(t=>{ const n=Math.min(each,manaHave(ST)); if(n>0){ manaSpend(ST,n); t.cur.mm+=n*grantX(ST,t); given+=n; } }); if(L.length&&ST.cur.ap>0) ST.cur.ap--; notes.push("Mana Aura: "+given+" Mana to "+L.length+" ally/allies"+(L.length?", −1 AP":"")); }
   const stunted=ST.status.some(x=>x.name==="Stunted"||x.name==="Heartache"), burn=ST.status.some(x=>x.name==="Mana Burn");
   if(!auto("turnMR")){}
   else if(fxFlag(ST,"noMR")) notes.push("No Mana Recovery ("+fxFlag(ST,"noMR").name+")");
-  else if(!stunted){ const before=ST.cur.mm; if(burn) ST.cur.mm=Math.max(0,ST.cur.mm-Math.max(0,s.MR)); else ST.cur.mm=clamp(ST.cur.mm+Math.max(0,s.MR-(ST.cur.mrDebtNext|0)),0,Math.max(s.MM,ST.cur.mm)); notes.push("Mana "+before+"→"+ST.cur.mm+(burn?" (Mana Burn)":"")); if(s.HAIRMR&&s.HAIRMM) ST.cur.hair=Math.min(s.HAIRMM,(ST.cur.hair|0)+s.HAIRMR); }
+  else if(!stunted){ const before=ST.cur.mm; if(burn) ST.cur.mm=Math.max(0,ST.cur.mm-Math.max(0,s.MR)); else { const g=Math.max(0,s.MR-(ST.cur.mrDebtNext|0)), cap=Math.max(s.MM,ST.cur.mm), over=Math.max(0,ST.cur.mm+g-cap); ST.cur.mm=clamp(ST.cur.mm+g,0,cap); if(over) gemOverflow(ST,over,notes); } notes.push("Mana "+before+"→"+ST.cur.mm+(burn?" (Mana Burn)":"")); if(s.HAIRMR&&s.HAIRMM) ST.cur.hair=Math.min(s.HAIRMM,(ST.cur.hair|0)+s.HAIRMR); }
   else notes.push("No Mana recovery (Stunted/Heartache)");
   gemTurn(notes); formTurn(ST,notes);
   const tick=a=>a.filter(x=>{ if(x.next||x.turns==null) return true; x.turns--; if(x.turns<=0){ notes.push(x.name+" ended"); return false; } return true; });
@@ -409,7 +409,9 @@ const ACT={
   addClothPreset(){ const i=ST.ui.clothPick; if(i===undefined||i==="") return; const c=CLOTHES[+i]; const parts={}; for(const p in c.parts) parts[p]={cd:c.parts[p],max:c.parts[p]}; ST.clothes.push({id:uid(),name:c.n,layer:c.layer,w:WEIGHTS[c.w]||0,parts,eq:true,desc:c.d,mods:[]}); log("Clothing added",c.n+" ("+c.layer+")"); clothEnforce(ST.clothes.length-1,"add"); commit(); },
   gotoCloth(){ openSec(ST,"s7"); ST.ui.addTab="cloth"; ST.ui.cc=ST.ui.cc||{}; for(const k in ST.ui.cc) if(/^s7:Clothing/.test(k)) ST.ui.cc[k]=false; commit(); const el=$("#clothList")||$('[data-sec="s7"]'); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); },
   addArmor(){ const w=$("#armorW").value, p=$("#armorPart").value; ST.clothes.push({id:uid(),name:w+" Armor ("+p+")",layer:"Armor",style:"",w:WEIGHTS[w],parts:{[p]:{cd:ARMOR_CD[w],max:ARMOR_CD[w]}},eq:true,mods:[]}); clothEnforce(ST.clothes.length-1,"add"); commit(); },
-  addClothCustom(){ const parts={}; document.querySelectorAll("[data-cupart]").forEach(el=>{ const v=+el.value; if(v>0) parts[el.dataset.cupart]={cd:v,max:v}; }); if(!Object.keys(parts).length){ note("Enter CD for at least one body part."); return; } ST.clothes.push({id:uid(),name:$("#cuName").value||"Custom piece",layer:$("#cuLayer").value,style:"",w:+($("#cuW").value||0),parts,eq:true,mods:[]}); clothEnforce(ST.clothes.length-1,"add"); commit(); },
+  addClothCustom(){ const parts={}; document.querySelectorAll("[data-cupart]").forEach(el=>{ const v=+el.value; if(v>0) parts[el.dataset.cupart]={cd:v,max:v}; }); if(!Object.keys(parts).length){ note("Enter CD for at least one body part."); return; }
+    const t=cuTpl(); if(t){ const miss=cuParts(t.req).filter(p=>!parts[p]), tot=Object.values(parts).reduce((a,x)=>a+x.max,0); if(miss.length){ note(t.n+" needs CD on "+miss.join(", ")+" (required)."); return; } if(tot>t.max){ note(t.n+": "+tot+" CD is over its Total Max of "+t.max+"."); return; } }
+    ST.ui.cuOpen=1; ST.clothes.push({id:uid(),name:$("#cuName").value||(t?t.n:"Custom piece"),layer:t?t.layer:$("#cuLayer").value,style:"",w:t?(WEIGHTS[t.w]||0):+($("#cuW").value||0),parts,eq:true,mods:[],custom:t?t.n:undefined}); clothEnforce(ST.clothes.length-1,"add"); commit(); },
   rmCloth(el){ ST.clothes.splice(+el.dataset.i,1); commit(); },
   clothRepair(el){ const c=ST.clothes[+el.dataset.i]; if(!c) return; regFire("clothRepaired",ST,c); for(const p in c.parts) c.parts[p].cd=effMax(c,p); log("Clothing repaired",c.name+" restored to full CD"); commit(); },
   clothDmg(el){ const i=+el.dataset.i, c=ST.clothes[i]; const pre=el.dataset.p||""; const part=($("#"+pre+"cdPart-"+i)||{}).value, amt=+(($("#"+pre+"cdAmt-"+i)||{}).value||0); if(!amt) return; if(ST.ui.hitWhole){ const P=accessibleParts(ST,c); if(!P.length) return; hitClothParts(c,P,amt); } else { if(!part||!c.parts[part]) return; hitCloth(c,part,amt); } commit(); },
@@ -422,11 +424,11 @@ const ACT={
   cards(el){ const fold=el.dataset.v==="1"; ST.ui.cardsFolded=fold; ST.ui.cc=ST.ui.cc||{}; (paneRoot()||document.querySelector("#app")).querySelectorAll(".card[data-ckey]").forEach(c=>{ ST.ui.cc[c.dataset.ckey]=fold; c.classList.toggle("collapsed",fold); }); persist(); render(); },
   gotoAdv(el){ openSec(ST,"s5a"); commit(); const d=$("#adv-"+el.dataset.i); if(d) d.scrollIntoView({behavior:"smooth",block:"start"}); },
   addAdv(el){ const n=el.dataset.n; const e=E.find(x=>x.n===n&&(x.b==="Body"||x.b==="Soul")); if(!e) return; const o={id:uid(),key:e.key,tier:0,tier2:0,v:e.v?e.v[1]:0,k:{},c:{},on:true}; ST.chars.push(o); advOf(o,e); log("Characteristic added",e.n); commit(); },
-  cyRepair(){ const lost=[...C.cyber.parts].map(p=>[p,Math.max(0,C.maxOf(p)-C.hpOf(p))]).filter(x=>x[1]>0); const need=lost.reduce((a,x)=>a+x[1],0); if(!need) return; if(ST.cur.mm<need){ note("Repairing every cybernetic part needs "+need+" Mana; you have "+ST.cur.mm+". Edit HP directly to repair some of them, or use Tinker."); return; } ST.cur.mm-=need; lost.forEach(([p])=>ST.hp[p]=C.maxOf(p)); log("Cybernetics repaired",lost.map(x=>x[0]+" +"+x[1]).join(", ")+" · −"+need+" Mana"); commit(); },
+  cyRepair(){ const lost=[...C.cyber.parts].map(p=>[p,Math.max(0,C.maxOf(p)-C.hpOf(p))]).filter(x=>x[1]>0); const need=lost.reduce((a,x)=>a+x[1],0); if(!need) return; if(manaHave(ST)<need){ note("Repairing every cybernetic part needs "+need+" Mana; you have "+manaHave(ST)+". Edit HP directly to repair some of them, or use Tinker."); return; } manaSpend(ST,need); lost.forEach(([p])=>ST.hp[p]=C.maxOf(p)); log("Cybernetics repaired",lost.map(x=>x[0]+" +"+x[1]).join(", ")+" · −"+need+" Mana"); commit(); },
   castSpell(el){ ST.roll.type="SPELL:"+el.dataset.t; openSec(ST,"s2"); doCombatRoll(); commit(); },
   ffiAdd(el){ const o=ST.chars[+el.dataset.i]; const A=advOf(o,BYKEY[o.key]); (A.rows=A.rows||[]).push({b:"PR",p:"PR",n:0}); commit(); },
   ffiRm(el){ const o=ST.chars[+el.dataset.i]; const A=advOf(o,BYKEY[o.key]); (A.rows||[]).splice(+el.dataset.j,1); commit(); },
-  mbBurst(el){ const c=+el.dataset.c; if(!c) return; const bp=REG_N?regFirst("burstPay",ST,c,false):null; if(bp&&bp.err){ note(bp.err); return; } if(!bp){ if(ST.cur.mm<c) return; ST.cur.mm-=c; } ST.bound={}; ST.boundStr={}; ST.penBy={}; ST.boundBy={}; for(const k in ST.pen) ST.pen[k]=0; let off=""; ST.peApplied=(ST.peApplied||[]).filter(r=>{ const e=BYKEY[r.key]; if(e&&(e.s==="Restraints"||peMeta(e).hole)){ off=peOff(ST,r)||off; return false; } return true; }); log("Barrier Burst","Everything Binding or Penetrating is forced off · "+(bp?bp.txt:"−"+c+" Mana")+off); commit(); },
+  mbBurst(el){ const c=+el.dataset.c; if(!c) return; const bp=REG_N?regFirst("burstPay",ST,c,false):null; if(bp&&bp.err){ note(bp.err); return; } if(!bp){ if(manaHave(ST)<c) return; manaSpend(ST,c); } ST.bound={}; ST.boundStr={}; ST.penBy={}; ST.boundBy={}; for(const k in ST.pen) ST.pen[k]=0; let off=""; ST.peApplied=(ST.peApplied||[]).filter(r=>{ const e=BYKEY[r.key]; if(e&&(e.s==="Restraints"||peMeta(e).hole)){ off=peOff(ST,r)||off; return false; } return true; }); log("Barrier Burst","Everything Binding or Penetrating is forced off · "+(bp?bp.txt:"−"+c+" Mana")+off); commit(); },
   goto(el){ const id=el.dataset.sec; openSec(ST,id); commit(); const d=$('[data-sec="'+id+'"]'); if(d) d.scrollIntoView({behavior:"smooth",block:"start"}); },
   addTab(el){ ST.ui.addTab=el.dataset.k; commit(); },
   addMod(el){ const o=ST[el.dataset.list][+el.dataset.i]; const n=($("#addMod-"+el.dataset.list+"-"+el.dataset.i)||{}).value; if(!o||!n) return; normMods(o); if(o.mods.some(m=>m.n===n)) return; const m=Object.assign({n},(MODS[n]||{}).defaults||{}); o.mods.push(m); commit(); },
@@ -434,7 +436,7 @@ const ACT={
   async addEntry(el){ const kind=el.dataset.k; const P=ST.ui["pick_"+kind]; const e=BYKEY[P&&P.sel]; if(!e) return; const o={id:uid(),key:e.key,tier:0,tier2:0,v:e.v?e.v[1]:0,k:{},c:{},on:true};
     const w=reqCheck(e); if(kind==="chars"&&e.max){ const lim=ST.chars.filter(x=>BYKEY[x.key]&&BYKEY[x.key].g===e.g&&BYKEY[x.key].s===e.s&&BYKEY[x.key].b===e.b).length; if(lim>=e.max) w.push("group limit "+e.max+" reached"); }
     if(w.length&&!(await ask("Add "+e.n+" anyway?\n\n• "+w.join("\n• "),"Add anyway"))) return;
-    if(kind==="chars") ST.chars.push(o); else if(kind==="items"){ o.eq=true; o.qty=1; o.mods=[]; ST.items.push(o); } else ST.traits.push(o);
+    if(kind==="chars") ST.chars.push(o); else if(kind==="items"){ o.eq=true; o.qty=1; o.mods=[]; ST.items.push(o); } else { ST.traits.push(o); if(e.b==="BCTrait"){ const g=blessFromTrait(ST,e); if(g) log("Blessing Trait: "+e.n,g); } }
     implAdvise(e);
     if(e.b==="Body"&&e.n==="Ascension") {}
     commit(); },
@@ -587,6 +589,6 @@ Object.assign(ACT,LAYOUT_ACT);
 
 Object.assign(ACT,CLOTHAIM_ACT,{ dispAll(el){ const c=ST.clothes[+el.dataset.i]; if(!c) return; for(const p in c.parts){ if(el.checked) c.parts[p].disp=true; else delete c.parts[p].disp; } c.displaced=false; log(el.checked?"Clothing displaced":"Clothing put back",c.name); commit(); } });
 
-Object.assign(ACT,HOLD_ACT);
+Object.assign(ACT,HOLD_ACT,GEM_ACT);
 
 Object.assign(ACT,{ clearDmgMan(){ DMG_MAN.forEach(k=>delete ST.manual[k]); commit(); } });

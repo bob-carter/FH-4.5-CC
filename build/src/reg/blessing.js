@@ -119,6 +119,7 @@ REG("Poise",{
   sensSkip(st){ if(st.cur.sp<1) return; st.cur.sp=Math.max(0,st.cur.sp-4); return "Sensitivity Roll nullified for 4 SP (SP "+st.cur.sp+")"; }
 });
 REG("Reverence",{
+  rules: {blessEPHalf:1},   // the EP increase for blessing themselves is halved (Strength 20 → 10 … 100 → 50)
   rowUI(){ return `<div class="tiny muted" style="margin-top:3px">EP surcharge to Bless them or for them to Bless: Strength 20 → 10, 40 → 20, 60 → 30, 80 → 40, 100 → 50</div>`; }
 });
 REG("Rite",{

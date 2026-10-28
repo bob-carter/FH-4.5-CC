@@ -238,7 +238,9 @@ function compute(st){
   const S={pp:PP,transformed:isTransformed(st),anyBound:Object.values(st.bound).some(Boolean),anyLimbBound,armsBound,legsBound,legBound:legsBound>0,legDown,limbDown,holding:hold.pen.length+hold.bind.length>0,curses:(st.bc||[]).filter(o=>!o.dis&&(o.str|0)>0&&BYKEY[o.key]&&BYKEY[o.key].b==="Curse").map(o=>BYKEY[o.key].n),airborne:typeof fxFlag==='function'&&!!fxFlag(st,'airborne'),allLimbsBound:arms.length+legs.length>0&&armsBound===arms.length&&legsBound===legs.length,anyPen,mainPct:100*hpOf(parts.find(p=>p.n==="Main Body")?"Main Body":"Head")/mainMax,fullHP:totalHP>=totalHPmax,turn:st.cur.turn};
   C.S=S;
   // ---- contribution helpers ----
-  const add=(key,v,src,extra)=>{ if(!v&&v!==0) return; const p=parseKey(key); C.contrib.push(Object.assign({k:p.k,z:p.z,op:p.op,v:+v,src},extra||{})); };
+  // curIt: the item copy whose data is being added (its contributions carry it, so one item's share of a stat can be read: gemCap)
+  let curIt=null;
+  const add=(key,v,src,extra)=>{ if(!v&&v!==0) return; const p=parseKey(key); C.contrib.push(Object.assign({k:p.k,z:p.z,op:p.op,v:+v,src},curIt?{it:curIt}:{},extra||{})); };
   const fpend=[]; // pending formulas
   const addMods=(mods,src,opts)=>{ for(const key in mods){ let v=mods[key]; if(opts&&opts.scale) v=opts.scale(key,v); add(key,v,src,opts&&opts.extra); } };
   // ---- base stats & type ----
@@ -270,6 +272,7 @@ function compute(st){
   // ---- entries ----
   const CHARBOOK=b=>b==="Body"||b==="Soul";
   for(const [o,e,kind] of owned){
+    curIt=kind==="item"?o.id:null;
     if(o.on===false) continue;
     if(kind==="item"&&!o.eq) continue;
     if(kind==="trait"&&traitsOff) continue;
@@ -325,6 +328,7 @@ function compute(st){
     });
     if(kind==="item"&&o.mods) modEffects(o,src,false,add,addMods,{});
   }
+  curIt=null;
   // Pacification Equipment placed on this character: its data modifiers, once per application (Item registry plan, phase 2)
   for(const r of st.peApplied||[]){ if(r.dis||(r.odMax&&!(r.od>0))) continue; const e=BYKEY[r.key]; if(!e||!e.m) continue; const k=Math.max(1,r.stk|0); addMods(k>1?Object.fromEntries(Object.entries(e.m).map(([a,v])=>[a,v*k])):e.m,e.n+" (placed"+(k>1?", ×"+k:"")+")",{}); }
   // clothing
@@ -399,8 +403,8 @@ function compute(st){
   const exposedInfo=coverage(st);
   const soulCount=st.chars.filter(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].b==="Soul").length;
   const bstr=name=>{ const o=st.bc.find(x=>BYKEY[x.key]&&BYKEY[x.key].n===name); return o?(o.temp??o.str)|0:0; };
-  const mkEnv=(SS,o)=>({V:vOf(o),BPD:SS.BPD,HPMAX:totalHPmax,HPMAIN:maxOf("Main Body"),MMMAX:SS.MM,APMAX:SS.AP,WCMAX:SS.WC,WEIGHT:weight,PP:PP,PPT:pptier(PP),HAIRCUR:st.cur.hair|0,CDLOST:Math.max(0,cdMaxTotal-cdCurTotal),EXPOSED:exposedInfo.idolExposed,COVERED:exposedInfo.idolCovered,SOULS:soulCount,LEGSBOUND:legs.filter(p=>st.bound[p.n]||hpOf(p.n)<=0).length,BSTR:bstr,floor:Math.floor,ceil:Math.ceil,max:Math.max,min:Math.min,abs:Math.abs});
-  for(const [k,expr,src,o,scale] of fpend){ let v=evalExpr(expr,mkEnv(S0,o)); if(scale) v=scale(k,v); const p=parseKey(k); if(p.op!=="+"&&v<=1&&k.includes("*")&&v===1) continue; add(k,v,src+" [= "+expr+"]",{formula:1}); }
+  const mkEnv=(SS,o)=>({V:vOf(o),BPD:SS.BPD,HPMAX:totalHPmax,HPMAIN:maxOf("Main Body"),MMMAX:SS.MM,APMAX:SS.AP,WCMAX:SS.WC,WEIGHT:weight,PP:PP,PPT:pptier(PP),HAIRCUR:st.cur.hair|0,CDLOST:Math.max(0,cdMaxTotal-cdCurTotal),EXPOSED:exposedInfo.idolExposed,COVERED:exposedInfo.idolCovered,SOULS:soulCount,LEGS:legs.length,LEGSBOUND:legs.filter(p=>st.bound[p.n]||hpOf(p.n)<=0).length,BSTR:bstr,floor:Math.floor,ceil:Math.ceil,max:Math.max,min:Math.min,abs:Math.abs});
+  for(const [k,expr,src,o,scale] of fpend){ curIt=o&&o.id&&(st.items||[]).includes(o)?o.id:null; let v=evalExpr(expr,mkEnv(S0,o)); if(scale) v=scale(k,v); const p=parseKey(k); if(p.op!=="+"&&v<=1&&k.includes("*")&&v===1) continue; add(k,v,src+" [= "+expr+"]",{formula:1}); } curIt=null;
   // encumbrance (needs WC)
   let T1=totals(C.contrib); let S1=statsFrom(T1);
   const over=Math.max(0,weight-S1.WC);
@@ -442,7 +446,7 @@ function compute(st){
   // trait points used
   if(!isEnemy){ C.tpUsed=st.traits.filter(o=>!o.free).length; }
   else { const ec=ENEMY[st.enemy.cat]||ENEMY.Devil; let lim=ec.traits; if(regRule(st,"doubleTraits")) lim*=2; if(regRule(st,"halfTraits")) lim=fl(lim/2); C.traitLimit=lim; C.tpUsed=st.traits.filter(o=>!o.free).length; }
-  C.epNeed=(100+20*(st.lvl.level-1)+(st.lvl.surcharge|0))*(regRule(st,"doubleEPNeed")?2:1);
+  C.epNeed=(100+20*(st.lvl.level-1)+(st.lvl.surcharge|0)+(typeof blessEP==="function"?blessEP(st):0))*(regRule(st,"doubleEPNeed")?2:1);
   C.ppMax=F.ppMax||1000;
   return C;
 }

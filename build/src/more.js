@@ -260,3 +260,47 @@ Object.assign(RX,{
 { const mv3=moveTo; moveTo=async function(st,tg,to){ const b=REG_N&&regFirst("moveStop",st,tg,to); if(b){ note(b); return; } return mv3.apply(this,arguments); }; }
 // nothing triggers on this Orgasm (sensSkipPost: Spaced Out)
 { const sp=bcSensPost; bcSensPost=function(total,chart,label){ const x=REG_N&&regFirst("sensSkipPost",ST,total,chart,label); if(x){ delete ST.cur.lajja; delete ST.cur.sensIgnore; return x; } return sp(total,chart,label); }; }
+
+// ======================= GEM MANA (user rulings 2026-10-28) =======================
+// Each item that stores Mana (its share of Accessory Mana: a Gemstone Accessory, a Power Armor battery, Enchanted Jewelry and
+// Piercings) keeps its own Mana in o.gemMM, up to gemCap. While equipped: Fill (0 AP) moves the character's Mana in, Absorb (0 AP)
+// takes it back up to Max Mana. A destroyed item loses its Mana. Mana Recovery past Max Mana flows into the items (gemOverflow).
+// Draw (st.cur.draw: one source at a time, an item id or "host"): every Mana cost is paid from that source first (manaHave /
+// manaSpend), the rest from the character. The Gemstone Host's gem (Power Core / Devil's Blessing) is a source with its own rules:
+// filling it and casting from it need Energy Blast or Dedicated Warrior (rule gemTransfer; filling costs 1 AP), absorbing is 0 AP.
+function gemCap(st,o){ const c=computeFor(st); return (c.contrib||[]).filter(x=>x.it===o.id&&x.k==="ACCMM"&&x.op==="+"&&!x.z).reduce((a,x)=>a+x.v,0); }
+const gemItems=st=>(st.items||[]).filter(o=>itemActive(o)&&gemCap(st,o)>0);
+function drawSrc(st){ const d=st.cur&&st.cur.draw; if(!d) return null;
+  if(d==="host"){ const g=gemState(st); return g&&g.o.on!==false&&g.A.od>0&&regRule(st,"gemTransfer")?{kind:"host",g}:null; }
+  const o=(st.items||[]).find(x=>x.id===d); return o&&itemActive(o)&&gemCap(st,o)>0?{kind:"item",o}:null; }
+const srcMM=s=>Math.max(0,(s.kind==="host"?s.g.A.mm:s.o.gemMM)|0);
+// the Mana a cost can use: the Draw source's, then the character's
+function manaHave(st){ const s=drawSrc(st); return (s?srcMM(s):0)+Math.max(0,st.cur.mm|0); }
+function manaSpend(st,n){ n=Math.max(0,n|0); if(!n) return; const s=drawSrc(st); let left=n; if(s){ const t=Math.min(srcMM(s),n); if(s.kind==="host") s.g.A.mm=srcMM(s)-t; else s.o.gemMM=srcMM(s)-t; left-=t; } st.cur.mm=Math.max(0,st.cur.mm-left); }
+// Mana Recovery past Max Mana: into the items with room, in their order
+function gemOverflow(st,n,notes){ let left=n; for(const o of gemItems(st)){ if(left<=0) break; const room=gemCap(st,o)-(o.gemMM|0); if(room<=0) continue; const t=Math.min(room,left); o.gemMM=(o.gemMM|0)+t; left-=t; notes.push(itemName(o)+": +"+t+" Mana (past Max Mana)"); } }
+// after each change: destroyed items lose their Mana; stored Mana within its cap; the old single pool (cur.acc) shared out once
+function gemSweep(st){ if(!st||!st.items) return;
+  if((st.cur.acc|0)>0){ let left=st.cur.acc|0; gemItems(st).forEach(o=>{ const t=Math.min(left,gemCap(st,o)-(o.gemMM|0)); if(t>0){ o.gemMM=(o.gemMM|0)+t; left-=t; } }); delete st.cur.acc; }
+  st.items.forEach(o=>{ if(o.gemMM==null) return; if(o.broken&&!(o.od>0)) o.gemMM=0; else if(itemActive(o)){ const c=gemCap(st,o); if(c>0&&o.gemMM>c) o.gemMM=c; } });
+  if(st.cur.draw&&!drawSrc(st)) delete st.cur.draw; }
+// the controls on an item's row (Items & Clothing and the Combat Dashboard): stored / cap, Fill, Absorb, Draw
+function gemCtl(o){ if(!itemActive(o)) return o.gemMM>0?`<span class="tiny muted">${o.gemMM|0} Mana stored (equip it to use)</span>`:""; const cap=gemCap(ST,o); if(!cap) return "";
+  return gemCtlHTML(o.id,o.gemMM|0,cap,"",""); }
+function gemCtlHTML(id,mm,cap,fillWhy,drawWhy){ const on=ST.cur.draw===id;
+  return `<span class="gemctl flex tiny"><span title="Stored Mana / what it can hold">Mana <b>${mm}</b>/${cap}</span><input type="number" class="n xs" id="gm-${id}" placeholder="all" min="0" style="width:56px" title="How much to move (blank: as much as fits)">`
+   +`<button class="sm" data-a="gemFill" data-id="${id}" ${fillWhy?`disabled title="${esc(fillWhy)}"`:'title="Move your Mana in (0 AP)"'}>Fill</button><button class="sm" data-a="gemAbsorb" data-id="${id}" title="Take its Mana back, up to Max Mana (0 AP)">Absorb</button>`
+   +`<label class="inline" title="${esc(drawWhy||"While on, every Mana cost is paid from this first")}"><input type="checkbox" data-a="gemDraw" data-ev="change" data-id="${id}" ${on?"checked":""} ${drawWhy?"disabled":""}> Draw</label></span>`; }
+// the Gemstone Host's gem as an item row
+function hostGemRow(){ const g=gemState(ST); if(!g||g.o.on===false) return ""; const why=regRule(ST,"gemTransfer")?"":"Only characters with Energy Blast or Dedicated Warrior can fill it or cast from it";
+  return `<div class="itrow flex small"><b>${esc(g.form)}</b><span class="tiny muted">Gemstone Host · Unique · OD ${g.A.od}/${g.S.od}${g.A.od<=0?" · broken":""}</span><span class="itctl">${g.A.od>0?gemCtlHTML("host",g.A.mm|0,g.S.mm,why?why:"",why):'<span class="tiny warnline">OD 0: no Mana</span>'}</span></div>`; }
+const amtOf=id=>{ const el=$("#gm-"+id); const v=el&&el.value!==""?+el.value:null; return v!=null&&v>=0?v:null; };
+const GEM_ACT={
+  gemFill(el){ const id=el.dataset.id, a=amtOf(id);
+    if(id==="host"){ const g=gemState(ST); if(!g) return; if(!regRule(ST,"gemTransfer")){ note("Only characters with Energy Blast or Dedicated Warrior can transfer Mana into their gemstone."); return; } const n=Math.min(a??Infinity,ST.cur.mm,g.S.mm-(g.A.mm|0)); if(n<=0) return; ST.cur.mm-=n; g.A.mm=(g.A.mm|0)+n; if(ST.cur.ap>0) ST.cur.ap--; log("Mana transferred to "+g.form,n+" Mana · −1 AP"); commit(); return; }
+    const o=ST.items.find(x=>x.id===id); if(!o||!itemActive(o)) return; const n=Math.min(a??Infinity,ST.cur.mm,gemCap(ST,o)-(o.gemMM|0)); if(n<=0) return; ST.cur.mm-=n; o.gemMM=(o.gemMM|0)+n; log("Mana stored in "+itemName(o),n+" Mana (0 AP)"); commit(); },
+  gemAbsorb(el){ const id=el.dataset.id, a=amtOf(id), room=Math.max(0,C.stats.MM-ST.cur.mm);
+    if(id==="host"){ const g=gemState(ST); if(!g||g.A.od<=0) return; const n=Math.min(a??Infinity,g.A.mm|0,room); if(n<=0) return; g.A.mm-=n; ST.cur.mm+=n; log("Mana absorbed from "+g.form,"+"+n+" Mana (0 AP)"); commit(); return; }
+    const o=ST.items.find(x=>x.id===id); if(!o||!itemActive(o)) return; const n=Math.min(a??Infinity,o.gemMM|0,room); if(n<=0) return; o.gemMM-=n; ST.cur.mm+=n; log("Mana absorbed from "+itemName(o),"+"+n+" Mana (0 AP)"); commit(); },
+  gemDraw(el){ const id=el.dataset.id; if(el.checked){ ST.cur.draw=id; if(!drawSrc(ST)){ delete ST.cur.draw; note("That can't be drawn from now."); } } else if(ST.cur.draw===id) delete ST.cur.draw; commit(); }
+};

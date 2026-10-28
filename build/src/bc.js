@@ -140,7 +140,13 @@ function bcRowHTML(i,o,e){ const S=o.s||{}; const n=e.n; let h=""; const M=BC_MA
   const st=[]; { const x=own("rowStatus"); if(x) st.push(x); } if(S.on) st.push("active");
   if(o.radiance) st.push("from Radiance ("+tabName(tabOf(o.radiance)||{id:{name:"?"}})+")"); if(o.by&&tabOf(o.by)) st.push("placed by "+tabName(tabOf(o.by)));
   if(st.length) h+=`<div class="tiny muted" style="margin-top:3px">${esc(st.join(" · "))}</div>`;
+  if(e.b==="Blessing") h+=`<div class="tiny" style="margin-top:3px">Given by ${sel(`bc.${i}.by`,[["","another character"],["self","themselves (adds its Strength to the EP needed)"]],o.by||"")}${(o.epX|0)>1?` <span class="chip">EP ×${o.epX}: given by its Blessing Trait</span>`:""}</div>`;
   return h+regFire("bcRowUI",ST,i,o,e).filter(v=>typeof v==="string").join(""); }
+// the EP a Blessing given to oneself adds to every future level: its Strength (halved with rule blessEPHalf; o.epX 2 when a Blessing
+// Trait gave it to a character without it: "Double the Increased EP Level Up Cost")
+function blessEP(st){ return (st.bc||[]).filter(o=>o.by==="self"&&BYKEY[o.key]&&BYKEY[o.key].b==="Blessing").reduce((a,o)=>a+fl((o.str|0)*(regRule(st,"blessEPHalf")?0.5:1))*(o.epX||1),0); }
+// a Blessing Trait taken (or worn: Sanctified Article) without its Blessing gives that Blessing, self-given, its EP increase doubled
+function blessFromTrait(st,tr){ const bc=E.find(e=>e.b==="Blessing"&&e.trait===tr.n); if(!bc||st.bc.some(o=>o.key===bc.key)) return ""; st.bc.push({id:uid(),key:bc.key,str:50,temp:50,loc:"Stomach",tier:0,c:{},k:{},v:bc.v?bc.v[1]:0,by:"self",epX:2}); return bc.n+" given (Strength 50, self-given: its EP increase is doubled)"; }
 const BC_ACT={
   bcTrigger(el){ const i=+el.dataset.i, o=ST.bc[i]; if(!o) return; const e=BYKEY[o.key], n=e.n; const by=($("#bcWho-"+i)||{}).value, what=($("#bcTxt-"+i)||{}).value||"";
     if(e.b==="Curse"){ const ctx={by,order:what,n:1,near:1,band:ppBand(ST.cur.pp),hole:"Outside"}; const r=CURSE[n].can&&!CURSE[n].can(ST,o,ctx)?n+": not possible right now":curseAct(ST,n,ctx)||n+": nothing happens"; if(r) log("Curse: "+n,r); commit(); return; }

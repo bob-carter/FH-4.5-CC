@@ -106,8 +106,8 @@ REG("Chastity Barrier",{
   reaction: {when:p=>["VIO","CUR"].includes(p.type)&&chaDice()>0,label:"Chastity Barrier",run:p=>{ const o=recOf(ST,"Chastity Barrier"), d=chaDice(), r=rnd(d); if(!o) return {txt:""};
     if(ST.id.type==="Enemy"?r>(p.total|0):r>=(p.total|0)){ const A=tabOf(p.fromId); let x=""; if(A&&p.type==="VIO"){ trueHit(A,/Cock|Arm|Leg|Head|Tail|Tentacle/.test(p.using||"")?p.using:"Main Body",5,"Chastity Barrier"); x=" · 5 True Damage to "+tabName(A)+"'s "+(p.using||"Main Body"); } return {negate:1,txt:"d"+d+" = "+r+" ≥ "+p.total+": repelled"+x}; }
     o.fails=(o.fails|0)+1; return {negate:1,txt:"d"+d+" = "+r+" < "+p.total+": repelled, but it degrades ("+(o.fails>=5?"destroyed":"now d"+[100,75,50,25,10][o.fails])+")"}; }},
-  ability: {name:"Repair Chastity Barrier",ok:()=>{ const o=recOf(ST,"Chastity Barrier"), f=o?(o.fails|0):0; if(ST.cur.inBattle) return "Only outside battle"; if(!f) return "Not degraded"; if(f>=5) return "Destroyed: it can't be repaired"; return ST.cur.mm<f*100?"Needs "+f*100+" Mana":""; },
-    use:()=>{ const o=recOf(ST,"Chastity Barrier"), f=o.fails|0; ST.cur.mm-=f*100; o.fails=0; return "Repaired for "+f*100+" Mana (back to d100)"; }}
+  ability: {name:"Repair Chastity Barrier",ok:()=>{ const o=recOf(ST,"Chastity Barrier"), f=o?(o.fails|0):0; if(ST.cur.inBattle) return "Only outside battle"; if(!f) return "Not degraded"; if(f>=5) return "Destroyed: it can't be repaired"; return manaHave(ST)<f*100?"Needs "+f*100+" Mana":""; },
+    use:()=>{ const o=recOf(ST,"Chastity Barrier"), f=o.fails|0; manaSpend(ST,f*100); o.fails=0; return "Repaired for "+f*100+" Mana (back to d100)"; }}
 });
 REG("Chosen Discipline",{
   order:30,
@@ -262,8 +262,8 @@ function ebDamage(x){ const own=EB_COMPAT.filter(n=>hasName(ST,n)), txt=[]; let 
   ST.cur.ebTxt=(own.length?own.length+" compatible (+"+2*own.length+")":"no compatible entries")+(txt.length?" · "+txt.join(" · "):""); return d; }
 REG("Energy Blast",{
   order:20,
-  special: {roll:"ATT",anyRange:1,ok:()=>ST.cur.mm<ebCost()?"Needs "+ebCost()+" Mana":"",dmg:ebDamage,
-   after:()=>{ const c=ebCost(); ST.cur.mm=Math.max(0,ST.cur.mm-c); log("Energy Blast",ebMode()+" · "+(ST.cur.ebTxt||"")+" · −"+c+" Mana"); delete ST.cur.ebTxt; },label:"Energy Blast",note:"20 Mana · 2 damage +2 per compatible Trait / Characteristic, with their effects"},
+  special: {roll:"ATT",anyRange:1,ok:()=>manaHave(ST)<ebCost()?"Needs "+ebCost()+" Mana":"",dmg:ebDamage,
+   after:()=>{ const c=ebCost(); manaSpend(ST,c); log("Energy Blast",ebMode()+" · "+(ST.cur.ebTxt||"")+" · −"+c+" Mana"); delete ST.cur.ebTxt; },label:"Energy Blast",note:"20 Mana · 2 damage +2 per compatible Trait / Characteristic, with their effects"},
   rules: {gemTransfer:1},
   rollUI(st,o,rtype,ts,R){ if(rtype==="SR:Energy Blast") return `<div><label>Casting mode</label>${sel("roll.ebMode",Object.keys(EB_MODES).map(m=>[m,m+" ("+ebCost(m)+" Mana)"]),ebMode())}</div>`; },
   // Rapid: roll ×2; Power: roll ÷2
@@ -271,8 +271,8 @@ REG("Energy Blast",{
   // Dense: every body part with one roll against the Main Body (equipped Items' damage is by hand)
   send(st,o,P,t,info){ if(info.sr&&info.sr.name==="Energy Blast"&&ebMode()==="Dense"&&t){ P.multiParts=computeFor(t).parts.map(x=>x.n); P.label+=" (Dense: every body part)"; } },
   // Charge: 1 AP and a quarter of the Mana, the Blast's damage goes to the next Attack of them or an ally
-  ability: {cost:{AP:1},ok:()=>ST.cur.mm<ebCost("Charge")?"Needs "+ebCost("Charge")+" Mana":"",ui:()=>pickTab([ST].concat(allies()),"who gets the Charge"),
-    use:i=>{ const t=tabOf(i.t)||ST, d=ebDamage({top:false,raw:0,dice:100,mode:"Normal"}), c=ebCost("Charge"); delete ST.cur.ebTxt; const r=chargeAdd(t,d,"Energy Blast Charge ("+tabName(ST)+")"); if(!r) return false; ST.cur.mm=Math.max(0,ST.cur.mm-c); return r+" · −"+c+" Mana"; }}
+  ability: {cost:{AP:1},ok:()=>manaHave(ST)<ebCost("Charge")?"Needs "+ebCost("Charge")+" Mana":"",ui:()=>pickTab([ST].concat(allies()),"who gets the Charge"),
+    use:i=>{ const t=tabOf(i.t)||ST, d=ebDamage({top:false,raw:0,dice:100,mode:"Normal"}), c=ebCost("Charge"); delete ST.cur.ebTxt; const r=chargeAdd(t,d,"Energy Blast Charge ("+tabName(ST)+")"); if(!r) return false; manaSpend(ST,c); return r+" · −"+c+" Mana"; }}
 });
 REG("Fundamental Force Imbalance",{
   advanced: {
@@ -436,7 +436,7 @@ REG("Mana Barrier",{
   // after their Barrier Roll: the Specialties (the Wall versions are in magic.js)
   barrierResult(st,o,res,p,t){ const has=n=>wallSpec(st,n), A=tabOf(p.fromId), out=[], rolled=res.win;
     if(has("Elemental Absorption")){ const el=(p.imbue||[]).map(n=>n.split(":")[0]).find(e=>mbElems(st).includes(e)); if(el){ const g=p.tier?pkCost(p.tier,"Single","Normal",0):(p.dmgPotBase|0); st.cur.mm+=g; out.push("Elemental Absorption: "+el+" absorbed (+"+g+" Mana)"); res.win=true; } }
-    if(!res.win&&has("Barrier Refund")&&LAST_BAR_COST){ const r=rollTotal(st,"BAR"); if(r.total>=t){ st.cur.mm+=LAST_BAR_COST; out.push("Barrier Refund: "+r.total+" ≥ "+t+", "+LAST_BAR_COST+" Mana back"); } else { st.cur.mm=Math.max(0,st.cur.mm-LAST_BAR_COST); out.push("Barrier Refund: "+r.total+" < "+t+", the cost doubles (−"+LAST_BAR_COST+" Mana)"); } }
+    if(!res.win&&has("Barrier Refund")&&LAST_BAR_COST){ const r=rollTotal(st,"BAR"); if(r.total>=t){ st.cur.mm+=LAST_BAR_COST; out.push("Barrier Refund: "+r.total+" ≥ "+t+", "+LAST_BAR_COST+" Mana back"); } else { manaSpend(st,LAST_BAR_COST); out.push("Barrier Refund: "+r.total+" < "+t+", the cost doubles (−"+LAST_BAR_COST+" Mana)"); } }
     if(!res.win&&has("Shatter Resistant")&&st.cur.shatterTurn!==st.cur.turn){ st.cur.shatterTurn=st.cur.turn; res.win=true; out.push("Shatter Resistant: the broken Barrier still protects (once per turn)"); }
     if(rolled&&A&&A!==st){   // a successful Barrier Roll (not a Shatter Resistant save)
       // Counter Barrier: a Mana Blast back, Spell Damage = the Barrier Roll (Main Body; other parts by hand)
@@ -448,7 +448,7 @@ REG("Mana Barrier",{
   // Heart Protection: a Barrier Roll after a failed Resistance Roll (not against Impregnation)
   chain(st,o,L,p){ if(wallSpec(st,"Heart Protection")&&L.length&&L[L.length-1]==="RES") return L.concat(["BAR"]); },
   // Barrier Guardian: a Near ally with it can make the Barrier Roll for them
-  reaction: {has:()=>!!mbGuard(ST),when:p=>(OFFR.includes(p.type)||p.type==="SPELL")&&!p.noBar,label:"Barrier Guardian (an ally's Barrier)",run:p=>{ const G=mbGuard(ST), r=rollTotal(G,"BAR"); const c=manaAdj(r.raw,false); G.cur.mm=Math.max(0,G.cur.mm-c); if(r.total>=(p.total|0)) return {negate:1,txt:tabName(G)+"'s Barrier "+r.total+" vs "+p.total+": blocked (−"+c+" Mana)"}; return {txt:tabName(G)+"'s Barrier "+r.total+" vs "+p.total+": shattered (−"+c+" Mana)"}; }},
+  reaction: {has:()=>!!mbGuard(ST),when:p=>(OFFR.includes(p.type)||p.type==="SPELL")&&!p.noBar,label:"Barrier Guardian (an ally's Barrier)",run:p=>{ const G=mbGuard(ST), r=rollTotal(G,"BAR"); const c=manaAdj(r.raw,false); manaSpend(G,c); if(r.total>=(p.total|0)) return {negate:1,txt:tabName(G)+"'s Barrier "+r.total+" vs "+p.total+": blocked (−"+c+" Mana)"}; return {txt:tabName(G)+"'s Barrier "+r.total+" vs "+p.total+": shattered (−"+c+" Mana)"}; }},
   // Barrier dice d100 (d50 with the Energy Efficient Barrier specialisation)
   barrierDice(st){ return advHas(st,"Mana Barrier",A=>(A.spec||[]).includes("Energy Efficient Barrier"))?50:100; },
   advanced: {
@@ -461,8 +461,8 @@ REG("Mana Barrier",{
     return `<div class="small muted" style="margin-bottom:6px">Barrier Rolls can follow a failed Evasion Roll or be made while Bound / Penetrated. They cost Mana equal to the number rolled, success or failure. A failed Barrier shatters: Physical / Spell damage ×2, Grapple roll ×2, Lewd Pleasure ×2, Violate Sensitivity penalties ×2, Curse Strength ×2.</div>
      <div class="row">${[0,1].map(j=>`<div><label>Specialty ${j+1}</label>${sel(`chars.${i}.adv.spec.${j}`,opts,S[j]||"")}${S[j]?`<div class="tiny">${esc(MB_SPECS[S[j]])}</div>`:""}</div>`).join("")}</div>
      ${S[0]&&S[0]===S[1]?'<div class="warnline">⚠ Choose two different Specialties</div>':""}
-     <div class="small" style="margin-top:6px">Barrier dice <b>d${ee?50:100}</b> · needs at least <b>${ee?50:100}</b> Mana to roll (current ${ST.cur.mm}${ST.cur.mm<(ee?50:100)?' <span class="warnline">⚠ not enough</span>':""}).</div>
-     ${S.includes("Barrier Burst")?`<div class="calcgrid"><div><label>Bound Roll Strength</label><input class="n" value="${bs}" disabled></div><div><label>Equipment Roll Strength</label><input class="n" value="${es}" disabled></div><div><label>Holes penetrated × 5</label><input class="n" value="${vc} × 5" disabled></div><div><label>Adjustment</label>${num(`chars.${i}.adv.burst.extra`,B.extra|0)}</div><div><label>Barrier Burst cost</label><div class="flex" style="gap:6px;flex-wrap:nowrap"><input class="n" value="${burst}" disabled><button class="alt" data-a="mbBurst" data-c="${burst}" ${burst&&(bp?!bp.err:ST.cur.mm>=burst)?"":"disabled"} title="${esc(bp?bp.err||bp.txt:"Costs "+burst+" Mana")}">Burst</button></div></div></div><div class="tiny muted" style="margin-top:2px">Bound limbs and applied equipment come from the Combat Dashboard.</div>`:""}`; }
+     <div class="small" style="margin-top:6px">Barrier dice <b>d${ee?50:100}</b> · needs at least <b>${ee?50:100}</b> Mana to roll (current ${manaHave(ST)}${manaHave(ST)<(ee?50:100)?' <span class="warnline">⚠ not enough</span>':""}).</div>
+     ${S.includes("Barrier Burst")?`<div class="calcgrid"><div><label>Bound Roll Strength</label><input class="n" value="${bs}" disabled></div><div><label>Equipment Roll Strength</label><input class="n" value="${es}" disabled></div><div><label>Holes penetrated × 5</label><input class="n" value="${vc} × 5" disabled></div><div><label>Adjustment</label>${num(`chars.${i}.adv.burst.extra`,B.extra|0)}</div><div><label>Barrier Burst cost</label><div class="flex" style="gap:6px;flex-wrap:nowrap"><input class="n" value="${burst}" disabled><button class="alt" data-a="mbBurst" data-c="${burst}" ${burst&&(bp?!bp.err:manaHave(ST)>=burst)?"":"disabled"} title="${esc(bp?bp.err||bp.txt:"Costs "+burst+" Mana")}">Burst</button></div></div></div><div class="tiny muted" style="margin-top:2px">Bound limbs and applied equipment come from the Combat Dashboard.</div>`:""}`; }
 }
 });
 REG("Miasma Immunity",{
@@ -471,8 +471,8 @@ REG("Miasma Immunity",{
 REG("Minion Recruitment",{
   // the boost: HP spent ÷ 20 or Mana spent ÷ 100 multiplies the Minion's Max HP or MM (one of them)
   ability: {ui:()=>sel("",MINION_CAT.map((c,j)=>[j,c[0]+" ("+(j+1)+" AP, "+c[1]+" HP, "+c[2]+" MM)"]),"0",'class="abil-in" data-in="k" style="width:auto"')+numIn("HP or Mana spent to boost (optional)",0)+sel("",[["HP","spend HP"],["MM","spend Mana"]],"HP",'class="abil-in" data-in="s" style="width:auto"')+sel("",[["HP","boost HP"],["MM","boost MM"]],"HP",'class="abil-in" data-in="t" style="width:auto"'),
-    use:i=>{ const c=MINION_CAT[+i.k||0]; const ap=(+i.k||0)+1, src=i.s==="MM"?"MM":"HP"; const spent=Math.max(0,+i.n||0); if(spent&&(src==="HP"?C.hpOf("Main Body")-spent<1:ST.cur.mm<spent)){ note("Not enough "+(src==="HP"?"HP":"Mana")+"."); return false; }
-      if(auto("abilityCost")){ if(ST.cur.ap<ap){ note("Needs "+ap+" AP."); return false; } ST.cur.ap-=ap; } let mult=1; if(spent>0){ if(src==="HP") ST.hp["Main Body"]=C.hpOf("Main Body")-spent; else ST.cur.mm-=spent; mult=1+(src==="HP"?fl(spent/20):fl(spent/100)); }
+    use:i=>{ const c=MINION_CAT[+i.k||0]; const ap=(+i.k||0)+1, src=i.s==="MM"?"MM":"HP"; const spent=Math.max(0,+i.n||0); if(spent&&(src==="HP"?C.hpOf("Main Body")-spent<1:manaHave(ST)<spent)){ note("Not enough "+(src==="HP"?"HP":"Mana")+"."); return false; }
+      if(auto("abilityCost")){ if(ST.cur.ap<ap){ note("Needs "+ap+" AP."); return false; } ST.cur.ap-=ap; } let mult=1; if(spent>0){ if(src==="HP") ST.hp["Main Body"]=C.hpOf("Main Body")-spent; else manaSpend(ST,spent); mult=1+(src==="HP"?fl(spent/20):fl(spent/100)); }
       const m=newState(); m.id.name=c[0]+" Minion of "+tabName(ST); m.id.type="Enemy"; m.enemy.cat=c[0]; const hp=c[1]*(i.t==="HP"?mult:1), mm=c[2]*(i.t==="MM"?mult:1); m.hpMax={"Main Body":hp}; m.hp={"Main Body":hp}; m.cur.mm=mm; m.cur.minionOf=TAB_ID(ST); spawnTab(m,ST,sideOf(ST)); return c[0]+" Minion summoned ("+hp+" HP, "+mm+" MM, "+c[3]+" Traits to pick)"; }}
 });
 // One Spell Pony: one Spell (Combat Spells, Mana Barrier or one Magic Trait Spell) for 0 Mana, no other Spells
@@ -841,11 +841,11 @@ REG("Talisman User",{
     if(!computeFor(st).parts.some(p=>/Arm|Leg|Tentacle|Tail|Wing/.test(p.n)&&!st.bound[p.n])) return {err:"Barrier Burst needs a limb unbound"};
     if(trkGet(st,"tal_"+t)<n) return {err:"needs "+n+" "+t+" Barrier Talisman"+(n>1?"s":"")};
     if(str<cost) return {err:n+" "+t+" Barrier Talisman"+(n>1?"s":"")+": Strength "+str+" < "+cost};
-    if(mm&&auto("spellMana")&&st.cur.mm<mm) return {err:"needs "+mm+" Mana to double"};
-    if(!dry){ trkAdd(st,"tal_"+t,-n); if(mm&&auto("spellMana")) st.cur.mm-=mm; } return {txt:n+" "+t+" Barrier Talisman"+(n>1?"s":"")+" (Strength "+str+" ≥ "+cost+")"}; },
+    if(mm&&auto("spellMana")&&manaHave(st)<mm) return {err:"needs "+mm+" Mana to double"};
+    if(!dry){ trkAdd(st,"tal_"+t,-n); if(mm&&auto("spellMana")) manaSpend(st,mm); } return {txt:n+" "+t+" Barrier Talisman"+(n>1?"s":"")+" (Strength "+str+" ≥ "+cost+")"}; },
   reaction: {has:()=>hasName(ST,"Mana Barrier"),when:p=>OFFR.includes(p.type)||p.type==="SPELL",label:"Barrier Talismans",run:p=>{ const B=ST.cur.talBar||{}, t=B.tier||"Minor", n=Math.max(1,B.n|0||1);
     if(trkGet(ST,"tal_"+t)<n) return {txt:"needs "+n+" "+t+" Talisman"+(n>1?"s":"")};
-    const mm=B.dbl?n*talMana(t):0; if(mm&&auto("spellMana")&&ST.cur.mm<mm) return {txt:"needs "+mm+" Mana to double"}; trkAdd(ST,"tal_"+t,-n); if(mm&&auto("spellMana")) ST.cur.mm-=mm;
+    const mm=B.dbl?n*talMana(t):0; if(mm&&auto("spellMana")&&manaHave(ST)<mm) return {txt:"needs "+mm+" Mana to double"}; trkAdd(ST,"tal_"+t,-n); if(mm&&auto("spellMana")) manaSpend(ST,mm);
     const str=n*TAL_STR[TAL_T.indexOf(t)]*(B.dbl?2:1); return str>=(p.total|0)?{negate:1,txt:n+" "+t+" Barrier Talisman"+(n>1?"s":"")+": Strength "+str+" ≥ "+p.total+", blocked"}:{txt:n+" "+t+" Barrier Talisman"+(n>1?"s":"")+": Strength "+str+" < "+p.total+", not enough"}; }}
 });
 
