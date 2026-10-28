@@ -201,6 +201,11 @@ function moreDefended(p,k){ const A=tabOf(p.fromId); let t=regText(regFire("defe
 // Corruption gained or lost in play; a gain is multiplied by corrGainX (Holy). Returns the change
 // SP regained (Base Mechanics, SP & CD): +2 for dealing damage, dodging, or a successful top-20 % Offensive or Resistance Roll; once a roll
 function spRegain(st,why){ if(!st||!why||!auto("spRegain")) return ""; const b=st.cur.sp|0; addSP(st,2,why); return st.cur.sp>b?" · "+tabName(st)+" +"+(st.cur.sp-b)+" SP ("+why+")":""; }
+// Corruption in play (Base Mechanics, Corruption Meter): an event's change, for Player Characters with the Automation on; its text
+function corrEvent(st,n,why){ if(!n||!st||!auto("corrTrack")||st.id.type==="Enemy") return ""; const d=corrGain(st,n); if(!d) return ""; const t=tabName(st)+" Corruption "+sgn(d)+" ("+why+")";
+  if(st!==ST) st.log.unshift({title:"Corruption",body:t,turn:st.cur.turn,t:Date.now()}); return " · "+t; }
+function corrBattleEnd(st){ if(!auto("corrTrack")||st.id.type==="Enemy"||defeatedNow(st)) return ""; let t="";   // a won battle: not Defeated at its end
+  if(!st.cur.sexHit) t+=corrEvent(st,-2,"won without Sexual Damage"); if(!st.cur.hit1000) t+=corrEvent(st,-1,"won without reaching 1000 PP"); if(!st.cur.orgBattle) t+=corrEvent(st,-1,"no Orgasm or Ejaculation"); return t; }
 function corrGain(st,n){ if(n>0&&REG_N) n=fl(n*regReduce("corrGainX",st,1)); const c=computeFor(st).corr; n=Math.max(-200-c,Math.min(200-c,n)); st.cur.corrAdj=(st.cur.corrAdj|0)+n; return n; }   // no further than −200 / 200
 // forced Lactation happens unless a record resists it (lactResist: Stubborn Teats)
 function lactForce(st){ return !regFirst("lactResist",st); }

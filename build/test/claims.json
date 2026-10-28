@@ -488,48 +488,48 @@
    "where": "Characteristics' Corruption Points (cp)"
   },
   "Base|Positivity Corruption|Curses Inflicted Upon Them Or Others | +2": {
-   "s": "gap",
-   "why": "Corruption gained in play (Curses +2, PP +1 per 200, Orgasm +1, forcing one +1, Defeat via Rape +4) isn't tracked: entered by hand as \"Gained/lost in play\""
+   "s": "built",
+   "where": "more.js corrEvent (Automation: Corruption in play, off by default)"
   },
   "Base|Positivity Corruption|Forced PP Gain From Opponent | +1 Per 200 PP": {
-   "s": "gap",
-   "why": "Corruption gained in play (Curses +2, PP +1 per 200, Orgasm +1, forcing one +1, Defeat via Rape +4) isn't tracked: entered by hand as \"Gained/lost in play\""
+   "s": "built",
+   "where": "more.js corrEvent (Automation: Corruption in play, off by default)"
   },
   "Base|Positivity Corruption|Forced To Orgasm Or Ejaculate | +1": {
-   "s": "gap",
-   "why": "Corruption gained in play (Curses +2, PP +1 per 200, Orgasm +1, forcing one +1, Defeat via Rape +4) isn't tracked: entered by hand as \"Gained/lost in play\""
+   "s": "built",
+   "where": "more.js corrEvent (Automation: Corruption in play, off by default)"
   },
   "Base|Positivity Corruption|Force Opponent To Orgasm Or Ejaculate | +1": {
-   "s": "gap",
-   "why": "Corruption gained in play (Curses +2, PP +1 per 200, Orgasm +1, forcing one +1, Defeat via Rape +4) isn't tracked: entered by hand as \"Gained/lost in play\""
+   "s": "built",
+   "where": "more.js corrEvent (Automation: Corruption in play, off by default)"
   },
   "Base|Positivity Corruption|Defeat Opponent Via Rape | +4": {
-   "s": "gap",
-   "why": "Corruption gained in play (Curses +2, PP +1 per 200, Orgasm +1, forcing one +1, Defeat via Rape +4) isn't tracked: entered by hand as \"Gained/lost in play\""
+   "s": "built",
+   "where": "more.js corrEvent (Automation: Corruption in play, off by default)"
   },
   "Base|Negative Corruption|Characteristics | Determined by Characteristic": {
    "s": "built",
    "where": "Characteristics' Corruption Points (cp)"
   },
   "Base|Negative Corruption|Bless A Character | -4": {
-   "s": "gap",
-   "why": "Corruption lost in play (Bless −4, Be Blessed −2, won without Sexual Damage −2, without 1000 PP −1, no Orgasm −1) isn't tracked: entered by hand"
+   "s": "built",
+   "where": "more.js corrEvent (Automation: Corruption in play, off by default)"
   },
   "Base|Negative Corruption|Be Blessed | -2": {
-   "s": "gap",
-   "why": "Corruption lost in play (Bless −4, Be Blessed −2, won without Sexual Damage −2, without 1000 PP −1, no Orgasm −1) isn't tracked: entered by hand"
+   "s": "built",
+   "where": "more.js corrEvent (Automation: Corruption in play, off by default)"
   },
   "Base|Negative Corruption|Win Battle Without Taking Sexual Damage | -2": {
-   "s": "gap",
-   "why": "Corruption lost in play (Bless −4, Be Blessed −2, won without Sexual Damage −2, without 1000 PP −1, no Orgasm −1) isn't tracked: entered by hand"
+   "s": "built",
+   "where": "more.js corrEvent (Automation: Corruption in play, off by default)"
   },
   "Base|Negative Corruption|Win Battle Without Reaching 1000 PP | -1": {
-   "s": "gap",
-   "why": "Corruption lost in play (Bless −4, Be Blessed −2, won without Sexual Damage −2, without 1000 PP −1, no Orgasm −1) isn't tracked: entered by hand"
+   "s": "built",
+   "where": "more.js corrEvent (Automation: Corruption in play, off by default)"
   },
   "Base|Negative Corruption|Don't Orgasm or Ejaculate In Battle | -1": {
-   "s": "gap",
-   "why": "Corruption lost in play (Bless −4, Be Blessed −2, won without Sexual Damage −2, without 1000 PP −1, no Orgasm −1) isn't tracked: entered by hand"
+   "s": "built",
+   "where": "more.js corrEvent (Automation: Corruption in play, off by default)"
   },
   "Base|Negative Corruption|There are Five Stages of Corruption. There are a number of Traits that require them to be at a Certa": {
    "s": "built",

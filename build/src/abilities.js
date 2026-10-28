@@ -19,6 +19,7 @@ const AUTO_INFO=[
   ["Abilities & items",[["abilityCost","Abilities spend their cost","Using an ability in the Abilities panel deducts its AP / SP / PP / Mana / HP and tracks once-per-turn use."],
     ["equipAP","Equipping costs AP in battle","Equipping or unequipping an item costs 1 AP and clothing 2 AP during a battle (Quick Draw and Swift Withdraw reduce items, Quick Change reduces clothing, Quick Retrieval makes picking up free)."]]],
   ["Spells & effects",[["sustainUpkeep","Sustained Spell upkeep","Each Sustained Spell's Mana cost is paid at the start of every turn; it is cancelled when the caster can't pay."],
+    ["corrTrack","Corruption in play","Player Characters' Corruption changes on its own: Curses +2 (theirs or inflicted), +1 per 200 PP forced by opponents, +1 for being forced to Orgasm or Ejaculate and for forcing one, +4 for defeating an opponent via Lewd / Violate; −4 for blessing a character, −2 for being blessed, and after a won battle −2 with no Sexual Damage, −1 under 1000 PP, −1 without Orgasm or Ejaculation. Off by default."],
     ["spRegain","SP regained","+2 SP for dealing damage, dodging, or a successful top-20 % Offensive or Resistance Roll (once per roll)."],
     ["sustainBreak","Sustained Spells break","A caster's Sustained Spells end on an Orgasm, Forced Ejaculation, a new Status Effect or a body part at 0 HP."],
     ["fxTicks","Per-turn effects","Slow Heal, Soothing Aura and Auto-Revive act at the start of every turn."]]],
@@ -28,7 +29,7 @@ const AUTO_INFO=[
     ["regPrompts","Trait pop-up questions","Questions entries raise on their own (Cleave, Cracked, Reroute …). Off: the question is written to the log instead."]]],
   ["Sheet",[["notifyAuto","Notify automatic changes","After an action, a card lists what the sheet did on its own: new Status Effects and effects, Bound or penetrated parts, items gained or placed, questions and forced rolls, automatic Sensitivity Rolls."],["lockSweep","Clean up locked Characteristics","After Genitals or a Main change, offer to remove Characteristics that no longer qualify."]]]
 ];
-const AUTO={}; AUTO_INFO.forEach(([,L])=>L.forEach(([k])=>AUTO[k]=true)); AUTO.orgasmAuto=false; AUTO.dnAuto=false; AUTO.peOffer=false;   // opt-in
+const AUTO={}; AUTO_INFO.forEach(([,L])=>L.forEach(([k])=>AUTO[k]=true)); AUTO.orgasmAuto=false; AUTO.dnAuto=false; AUTO.peOffer=false; AUTO.corrTrack=false;   // opt-in
 const auto=k=>AUTO[k]!==false;
 function openAutoSettings(){ $("#modal").innerHTML=`<div class="box autoset" style="max-width:640px"><h3 style="margin-top:0">Automation settings</h3><p class="small muted">Turn off anything you'd rather track by hand. These apply to every character in this browser.</p>
   ${AUTO_INFO.map(([g,L])=>`<h4 style="margin:12px 0 4px">${esc(g)}</h4>${L.map(([k,l,d])=>`<label class="autorow"><input type="checkbox" data-a="autoSet" data-ev="change" data-k="${k}" ${auto(k)?"checked":""}><span><b>${esc(l)}</b><br><span class="small muted">${esc(d)}</span></span></label>`).join("")}`).join("")}

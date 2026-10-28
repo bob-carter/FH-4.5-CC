@@ -914,5 +914,39 @@
   {
    "a": "Binding two limbs together is offered as soon as both are bound (not only on the holder's next turn); the freed appendage isn't tracked."
   }
+ ],
+ "base.corrOff": [
+  {
+   "b": "Base",
+   "q": "Only Player Characters can Increase or Decrease their CM and it is Optional. Characters are free to choose Any or None of the Corruption Options for their Game."
+  },
+  {
+   "r": "Corruption in play is an Automation setting, off by default.",
+   "d": "2026-10-28"
+  }
+ ],
+ "base.corrForced": [
+  {
+   "b": "Base",
+   "q": "Only Player Characters can Increase or Decrease their CM and it is Optional. Characters are free to choose Any or None of the Corruption Options for their Game. … Curses Inflicted Upon Them Or Others | +2 … Forced PP Gain From Opponent | +1 Per 200 PP … Forced To Orgasm Or Ejaculate | +1 … Force Opponent To Orgasm Or Ejaculate | +1 … Defeat Opponent Via Rape | +4"
+  }
+ ],
+ "base.corrBless": [
+  {
+   "b": "Base",
+   "q": "Bless A Character | -4 … Be Blessed | -2"
+  },
+  {
+   "a": "Blessing oneself counts as both blessing a character (−4) and being blessed (−2); blessing another character is counted each time the EP-from-blessing-others tally goes up (the sheet doesn't know who was blessed)."
+  }
+ ],
+ "base.corrBattle": [
+  {
+   "b": "Base",
+   "q": "Win Battle Without Taking Sexual Damage | -2 … Win Battle Without Reaching 1000 PP | -1 … Don’t Orgasm or Ejaculate In Battle | -1"
+  },
+  {
+   "a": "A battle is won when the character isn't Defeated as it ends."
+  }
  ]
 }
