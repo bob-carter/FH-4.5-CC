@@ -99,7 +99,8 @@ REG("Bite Down",{
 });
 REG("Blind Savant",{
   order:30,
-  immune:["Sneak Peek Distraction","Stalker Tentacle","Smoke Bomb","Flashbang","Fake Threat","Bael","Void","Invisibility","Unseen Danger","Stealth","Flasher","Positive Reinforcement","Blindfold","Trance Goggles","Dazzled"],
+  rules: {noSight:1},
+  immune:["Spiral Pupils","Sneak Peek Distraction","Stalker Tentacle","Smoke Bomb","Flashbang","Fake Threat","Bael","Void","Invisibility","Unseen Danger","Stealth","Flasher","Positive Reinforcement","Blindfold","Trance Goggles","Dazzled"],
   // defending: Stalker Tentacle's d10 Evasion doesn't apply; Evasion two / three dice tiers lower against Far / Distant attackers
   targeted(st,o,P,A){ const tC=computeFor(st); if(P.sr==="Stalker Tentacle") delete P.defDice; const rg=hasName(st,"Animal Ears")?"":rangeBetween(A,st); if(rg==="Far"||rg==="Distant"){ const d=diceDown(tC.dice.EVA||100,rg==="Far"?2:3); P.defDice=Object.assign({},P.defDice||{},{EVA:d||1}); if(!d) P.undodge=true; } },
   // attacking: unseen / Marked targets don't change their dice; two / three tiers lower against Far / Distant
@@ -317,7 +318,8 @@ REG("Egg Laying Tentacle",{
 REG("Ethereal Beauty",{
   order:30,
   // permanent low Main Body HP (not with Healthy, Athletic, Swole or Greek Statue)
-  caps(st,o,C0){ const cap=ETHEREAL_HP[o.tier|0]; if(cap&&!["Healthy","Athletic","Swole","Greek Statue"].some(n=>charNamed(st,n))&&C0.parts.some(p=>p.n==="Main Body")){ const mo=C0.maxOf, ho=C0.hpOf; C0.maxOf=n=>n==="Main Body"?Math.min(mo(n),cap):mo(n); C0.hpOf=n=>n==="Main Body"?Math.min(ho(n),C0.maxOf(n)):ho(n); C0.notes.push("Ethereal Beauty: Main Body HP "+cap); } }
+  // Living Plushie doubles it
+  caps(st,o,C0){ const cap=ETHEREAL_HP[o.tier|0]*(hasName(st,"Living Plushie")?2:1); if(cap&&!["Healthy","Athletic","Swole","Greek Statue"].some(n=>charNamed(st,n))&&C0.parts.some(p=>p.n==="Main Body")){ const mo=C0.maxOf, ho=C0.hpOf; C0.maxOf=n=>n==="Main Body"?Math.min(mo(n),cap):mo(n); C0.hpOf=n=>n==="Main Body"?Math.min(ho(n),C0.maxOf(n)):ho(n); C0.notes.push("Ethereal Beauty: Main Body HP "+cap); } }
 });
 // Exotic Meat's Bumpy Ride is chosen (its chosen effect, or a second chosen effect)
 const exoticBumpy=(st,o)=>{ const e=BYKEY[o.key]; return [tierOf(e,o,1),secondTier(st,e,o)].some(t=>t&&/^Bumpy Ride/.test(t[0])); };
@@ -530,7 +532,7 @@ REG("Slippery Slime",{ order:30, elemTaken:coatTaken("Slippery Slime"),
   damaged(st,o,r){ if(!coatHas(st,o,4)||!(r.d>0)||!(st.cur.sp>0)) return r; const a=Math.min(st.cur.sp|0,r.d); st.cur.sp-=a; r.d-=a; r.txt=(r.txt||"")+"Thick Coating: "+a+" absorbed by SP · "; return r; } });
 REG("Headless",{
   order:30,
-  immune:["High-Pitched Shriek","Debilitating Roar","Hypnotic Suggestion","Honeyed Words","Hypnagogic Tone","Help Me","Autosuggestion","Command","Task","Triggered"]
+  immune:["Spiral Pupils","High-Pitched Shriek","Debilitating Roar","Hypnotic Suggestion","Honeyed Words","Hypnagogic Tone","Help Me","Autosuggestion","Command","Task","Triggered"]
 });
 // Herbivore: once their Cock is taken completely (Stage 5+ in a Pussy or Ass; user ruling) it becomes Stud
 REG("Herbivore",{ order:30,
@@ -939,7 +941,7 @@ REG("Spindly Tentacle",{
   ability: {ok:()=>"",ui:()=>pickTab(TABS.filter(t=>!isAlly(t,ST)&&rangeBetween(ST,t)==="Far"&&(boosted(ST,"Spindly Tentacle")&&t.id.type!=="Enemy"||Object.values(t.boundBy||{}).some(b=>b&&b.by===TAB_ID(ST)))),"Far opponent"),use:i=>{ const t=tabOf(i.t); if(!t) return false; const free=boosted(ST,"Spindly Tentacle")&&t.id.type!=="Enemy"; if(!free&&auto("abilityCost")){ if(ST.cur.ap<1){ note("Needs 1 AP."); return false; } ST.cur.ap--; } placeIn(t,(groupOf(ST)||{}).id); return tabName(t)+" pulled Near"+(free?" (0 actions)":" (1 AP)"); }}
 });
 REG("Spiral Pupils",{
-  ability: {toggle:()=>!!fxNamed(ST,"Spiral Pupils"),use:()=>{ const o=fxNamed(ST,"Spiral Pupils"); if(o){ removeEffect(ST,o.id); return "Spiral Pupils off"; } addEffect(ST,{name:"Spiral Pupils",src:"Spiral Pupils",flags:{spiral:1},note:"No Attacks this turn. Improves Hypnotic Suggestion (+1 AP to resist), Honeyed Words (stay Near 3 turns), Hypnagogic Tone (−10, applied), Help Me (two Spells), Hibernate (+1 stage below 50, applied), Command (Resistance halved), Task, Triggered. Ends if the target defends with Evasion, Shield or Barrier."}); return "Spiral Pupils on"; }}
+  ability: {toggle:()=>!!fxNamed(ST,"Spiral Pupils"),use:()=>{ const o=fxNamed(ST,"Spiral Pupils"); if(o){ removeEffect(ST,o.id); return "Spiral Pupils off"; } addEffect(ST,{name:"Spiral Pupils",src:"Spiral Pupils",flags:{spiral:1},note:"No actions that inflict Direct or True Damage this turn. Works while both characters can see each other (not Blindfolded or hidden; Headless and Blind Savant are immune). Improves Hypnotic Suggestion (+1 AP to resist), Honeyed Words (stay Near 3 turns), Hypnagogic Tone (−10, applied), Help Me (two Spells), Hibernate (+1 stage below 50, applied), Command (Resistance halved), Task, Triggered. Ends if the target defends with Evasion, Shield or Barrier."}); return "Spiral Pupils on"; }}
 });
 REG("Squeeze",{
   order:30,
@@ -1072,7 +1074,7 @@ REG("Twitchy",{
 });
 // Twitchy Antennae: 1 AP (this turn's, or next turn's) to perfectly evade a Spell while Evasion works
 REG("Twitchy Antennae",{
-  reaction: {has:()=>hasName(ST,"Twitchy Antennae")&&!C.dice.disabled.has("EVA"),when:p=>p.type==="SPELL",label:"Twitchy Antennae (1 AP)",run:()=>({negate:1,txt:"sensed and evaded ("+spendDTF()+")"})}
+  reaction: {dodge:1,has:()=>hasName(ST,"Twitchy Antennae")&&!C.dice.disabled.has("EVA"),when:p=>p.type==="SPELL",label:"Twitchy Antennae (1 AP)",run:()=>({negate:1,txt:"sensed and evaded ("+spendDTF()+")"})}
 });
 REG("Unbirth Reincarnation",{
   special: {roll:"VIO",ok:()=>{ const t=ST.roll.vs&&tabOf(ST.roll.vs); return t&&!computeFor(t).dice.disabled.has("EVA")?"Their Evasion must be Disabled":""; },label:"Unbirth (Pussy)",replace:1,land:p=>devour(p,"Unbirth")}
@@ -1137,6 +1139,6 @@ REG("Wondrous Wings",{ order:30,
   boostRules: {secondEvasion:1},
   immuneTest(st,o,n,b){ return wingsUp(st)&&["Knock Down","Shinobi No Jutsu","Rune Trap","Sticky Goop","Devious Trap","Earthquake"].includes(b); },
   trapImmune(st){ return wingsUp(st); },
-  reaction: {has:()=>wingsUp(ST),when:p=>(p.tried||[]).some(x=>/^Evasion/.test(x))&&!(p.tried||[]).some(x=>/^Wondrous Wings/.test(x))&&(ST.cur.wingEva||{})[p.fromId]!==ST.cur.turn,
+  reaction: {dodge:1,has:()=>wingsUp(ST),when:p=>(p.tried||[]).some(x=>/^Evasion/.test(x))&&!(p.tried||[]).some(x=>/^Wondrous Wings/.test(x))&&(ST.cur.wingEva||{})[p.fromId]!==ST.cur.turn,
    roll:"EVA",label:"Second Evasion (Wondrous Wings)",win:p=>{ wingEva(p); return "evaded on the second try"; },loseFx:wingEva}
 });

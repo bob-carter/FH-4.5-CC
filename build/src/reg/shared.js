@@ -59,5 +59,5 @@ const defeatedNow=st=>{ const sC=computeFor(st); if(!sC.parts.some(p=>p.n==="Mai
 const swapChar=(st,from,to,why)=>{ const o=st.chars.find(x=>BYKEY[x.key]&&BYKEY[x.key].n===from); const e=E.find(x=>x.n===to&&x.b==="Body"); if(!o||!e) return; o.key=e.key; delete o.c; (st.log=st.log||[]).unshift({title:from+" → "+to,body:why,turn:st.cur.turn,t:Date.now()}); };
 // infinite HP: Immortal (the Main Body; every part with Undead) and an Otherworldly Entity (every part)
 const entityOf=st=>st&&st.cur&&st.cur.entity;
-function infiniteParts(st){ if(entityOf(st)) return "all"; if(!hasName(st,"Immortal")||st.cur.immRent) return null; return hasName(st,"Undead")?"all":"main"; }
+function infiniteParts(st){ if(entityOf(st)) return "all"; if(!hasName(st,"Immortal")) return null; return hasName(st,"Undead")?"all":"main"; }
 const isInf=(st,part)=>{ const k=infiniteParts(st); return k==="all"||(k==="main"&&part==="Main Body"); };

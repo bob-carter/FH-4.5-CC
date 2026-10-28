@@ -590,8 +590,8 @@ REG("Vacuum Jump!",{
 REG("Virtual Illness",{
   ability: {ui:()=>pickTab(TABS.filter(t=>t!==ST&&!isAlly(t,ST)&&techOf(t)),"opponent with Tech")+numIn("AP to spend",1)+sel("",[["","Plain virus"]].concat(["Polymorphic","Multipartite","Companion"].filter(n=>hasName(ST,n)).map(n=>[n,n])),"",'class="abil-in" data-in="k" style="width:auto"'),
     use:i=>{ const t=tabOf(i.t); if(!t) return false; const ap=Math.max(1,+i.n||1); if(auto("abilityCost")){ if(ST.cur.ap<ap){ note("Not enough AP."); return false; } ST.cur.ap-=ap; } t.temps=t.temps.filter(e=>!e.name.startsWith("Virus")); const tech=techOf(t);
-      addEffect(t,{name:"Virus"+(i.k?": "+i.k:""),src:tabName(ST),hp:ap*10,flags:Object.assign({virus:1},i.k==="Multipartite"?{multipartite:1}:{},i.k==="Polymorphic"?{hidden:1}:{}),age:0,note:(VIRUS[tech]||"")+" · Virus HP "+ap*10+" (Anti-Virus attacks for half their base damage)"+(i.k==="Polymorphic"?" · hidden until Resistance 50+":"")+(i.k==="Multipartite"?" · 5 True Damage per turn":"")+(i.k==="Companion"?" · +5 to Gremlin per turn":"")});
-      return tabName(t)+" infected ("+tech+", "+ap*10+" HP)"; }}
+      addEffect(t,{name:"Virus"+(i.k?": "+i.k:""),src:tabName(ST),hp:ap*20,flags:Object.assign({virus:1},i.k==="Multipartite"?{multipartite:1}:{},i.k==="Polymorphic"?{hidden:1}:{}),age:0,note:(VIRUS[tech]||"")+" · Virus HP "+ap*20+" (Anti-Virus attacks: no roll; AP, Mana and damage as the infected character's own)"+(i.k==="Polymorphic"?" · hidden until Resistance 50+":"")+(i.k==="Multipartite"?" · 5 True Damage per turn":"")+(i.k==="Companion"?" · +5 to Gremlin per turn":"")});
+      return tabName(t)+" infected ("+tech+", "+ap*20+" HP)"; }}
 });
 REG("Waist Grab",{
   special: {roll:"GRA",part:"Main Body",land:p=>{ addEffect(ST,{name:"Waist Grab",src:p.from,dis:["EVA"],note:"Grabbed around the waist by "+p.from}); return "Evasion disabled"; }}

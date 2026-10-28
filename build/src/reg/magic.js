@@ -139,7 +139,7 @@ REG("Darkness Dive",{
   // a top-20% Offensive Roll that lands: no more dives until their next turn
   accepted(st,o,p){ if(p.top&&OFFR.includes(p.type)) st.cur.diveFail=1; },
   turnStart(st){ delete st.cur.diveFail; },
-  reaction: {has:()=>hasName(ST,"Darkness Dive")&&!ST.cur.diveFail,when:p=>OFFR.includes(p.type)&&!p.top&&TABS.some(t=>t!==ST&&!fxFlag(t,"shadowless")),label:"Darkness Dive",run:()=>{ const c=manaAdj(pkCost("Major","Single","Normal",0),true); if(auto("spellMana")){ if(!canPay(c)) return {txt:"needs "+c+" Mana"}; payMana(c); } return {negate:1,txt:"sinks into a shadow (−"+c+" Mana)"}; }},
+  reaction: {dodge:1,has:()=>hasName(ST,"Darkness Dive")&&!ST.cur.diveFail,when:p=>OFFR.includes(p.type)&&!p.top&&TABS.some(t=>t!==ST&&!fxFlag(t,"shadowless")),label:"Darkness Dive",run:()=>{ const c=manaAdj(pkCost("Major","Single","Normal",0),true); if(auto("spellMana")){ if(!canPay(c)) return {txt:"needs "+c+" Mana"}; payMana(c); } return {negate:1,txt:"sinks into a shadow (−"+c+" Mana)"}; }},
   spell: t=>{ if(fxFlag(t,"shadowless")) return tabName(t)+" has no Shadow"; placeIn(ST,(groupOf(t)||{}).id); return "emerged from "+tabName(t)+"'s Shadow"; }
 });
 REG("Decelerate",{
@@ -480,7 +480,7 @@ REG("Hope",{
 REG("Hypnagogic Tone",{
   order:5,
   ability: {once:"turn",ok:()=>(ST.pen.Oral|0)>0?"The Mouth is being penetrated":"",ui:()=>pickTab(TABS.filter(t=>t!==ST&&!isAlly(t,ST)&&rangeBetween(ST,t)==="Near"),boosted(ST,"Hypnagogic Tone")?"opponent (whole group)":"opponent"),use:i=>{ const t0=tabOf(i.t); if(!t0) return false; const g=groupOf(t0);
-    const hv=fxFlag(ST,"spiral")?10:5; const L=boosted(ST,"Hypnagogic Tone")&&g?g.members.map(tabOf).filter(x=>x&&x!==ST&&!isAlly(x,ST)):[t0];
+    const hv=spiralOn(ST,t0)?10:5; const L=boosted(ST,"Hypnagogic Tone")&&g?g.members.map(tabOf).filter(x=>x&&x!==ST&&!isAlly(x,ST)):[t0];
     return L.map(t=>{ const o=fxNamed(t,"Hypnagogic Tone"); if(o){ o.mods.RES=(o.mods.RES|0)-hv; } else addEffect(t,{name:"Hypnagogic Tone",src:tabName(ST),by:TAB_ID(ST),mods:{RES:-hv},note:"Cumulative −"+hv+" Resistance until the caster is Defeated, the battle ends or they take an Attack / Violate"}); return tabName(t)+" Resistance "+(o?o.mods.RES:-hv); }).join(", "); }},
   // the penalty ends when they take an Attack / Violate, the caster is Defeated, or the battle ends
   always: {accepted(st,p){ if(p.type!=="ATT"&&p.type!=="VIO") return; const e=fxNamed(st,"Hypnagogic Tone"); if(e) removeEffect(st,e.id); },
@@ -993,7 +993,7 @@ REG("Suckle",{
   spell: t=>{ if(!t.status.some(s=>s.name==="Lactating")) return tabName(t)+" isn't Lactating"; const lost=sensManaLost(t,"N","Suckle"), cov=zoneCovered(t,"B"); if(cov) return tabName(t)+" makes a Nipple Sensitivity Roll (−"+lost+" Mana), but the Breasts are covered: no Milk collected"; const n=lost*(boosted(ST,"Suckle")?2:1); if(n) mjGain(ST,n,TAB_ID(t)); const mc=milkContact(ST,t,true); return tabName(t)+"'s Nipple Sensitivity Roll cost "+lost+" Mana: +"+n+" MJ"+mc; }
 });
 REG("Teleportation",{
-  reaction: {has:()=>hasName(ST,"Teleportation"),when:p=>OFFR.includes(p.type)&&!p.top,label:"Teleport away",run:()=>{ const c=manaAdj(pkCost("Magnificent","Single","Normal",0),true); if(auto("spellMana")){ if(!canPay(c)) return {txt:"needs "+c+" Mana"}; payMana(c); } return {negate:1,txt:"teleported out of the way (−"+c+" Mana)"}; }},
+  reaction: {dodge:1,has:()=>hasName(ST,"Teleportation"),when:p=>OFFR.includes(p.type)&&!p.top,label:"Teleport away",run:()=>{ const c=manaAdj(pkCost("Magnificent","Single","Normal",0),true); if(auto("spellMana")){ if(!canPay(c)) return {txt:"needs "+c+" Mana"}; payMana(c); } return {negate:1,txt:"teleported out of the way (−"+c+" Mana)"}; }},
   spell: t=>{ const same=groupOf(t)===groupOf(ST); if(t===ST){ return "teleported (choose the new position with Move)"; } placeIn(t,same?"new":(groupOf(ST)||{}).id); return tabName(t)+" teleported "+(same?"away":"to "+tabName(ST)); }
 });
 REG("Terra: Corrupted",{

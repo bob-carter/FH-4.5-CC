@@ -55,7 +55,8 @@ function doCombatRoll(){ HID_E=null; SENT_LAST=[];
   const ts=curTraitSpell(); if(type.startsWith("TSPELL:")&&!ts){ log("✕ Spell not found","Pick the Spell again"); commit(); return; } if(ts) key=ts.key; if(ts&&!key&&SR[ts.name]&&SR[ts.name].spell&&SR[ts.name].roll) key=SR[ts.name].roll;
   const sr=curSR(); if(type.startsWith("SR:")&&!sr){ log("✕ Not available",type.slice(3)); commit(); return; } if(sr&&!sr.spell) key=srKey(sr);
   { const b=srBlock(sr); if(b){ log("✕ "+sr.name,b); commit(); return; } }
-  if(key==="ATT"&&!spell&&!ts&&fxFlag(ST,"spiral")){ log("✕ Spiral Pupils","No Attacks while Spiral Pupils is active"); commit(); return; }
+  // spiral (Spiral Pupils): no roll that inflicts Direct or True Damage this turn: Attacks, damaging specials and Trait Spells, Combat Spells
+  if(fxFlag(ST,"spiral")&&(key==="ATT"||spell)){ log("✕ "+fxFlag(ST,"spiral").name,"No actions that inflict Direct or True Damage this turn"); commit(); return; }
   { const xq=OFFR.includes(key)&&rollTargets().find(t=>t!==ST&&quietOn(t)&&(fxFlag(t,"stealth")||fxFlag(t,"invisible")||fxFlag(t,"smoke"))); if(xq){ log("✕ Extra Quiet",tabName(xq)+" is hidden: Offensive Rolls against them are disabled"); commit(); return; } }
   const swift=swiftOn(), sk=swift?"EVA":key, counter=!!(R.counter&&R.vs&&R.vs===R.counter.vs);
   if((spell||ts)&&fxFlag(ST,"noSpells")&&!(ts&&ts.name==="Anti-Magic")){ log("✕ Anti-Magic","Spells can't be cast or maintained under Anti-Magic"); commit(); return; }

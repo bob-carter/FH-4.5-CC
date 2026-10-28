@@ -89,6 +89,7 @@ const PE_ACT={ peAct(el){ const r=(ST.peApplied||[])[+el.dataset.j], e=r&&BYKEY[
 // ---- Headwear
 REG("Blindfold",{
   order:5,
+  worn: {noSight:1},
   // Attack and Evasion on a d10 (its +5 Sensitivity is data); with their eyes covered they are immune to sight-based effects
   wornImmune: ["Sneak Peek Distraction","Smoke Bomb","Flashbang","Fake Threat","Flasher","Positive Reinforcement","Dazzled","Trance Goggles"],
   applied: {dice(w,r,by,D){ let n=0; for(const k of ["ATT","EVA"]) if(D[k]>10){ D[k]=10; n++; } if(n) D.why.blind="Blindfold: Attack and Evasion on a d10"; }}

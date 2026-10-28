@@ -64,10 +64,11 @@ const SPEC_ACT={
     else { const act=imbueActionKey(imbueRollKey()||"ATT"), I=ST.cur.imbued||{}; if((I[act]||[]).includes(n)){ I[act]=I[act].filter(x=>x!==n); log("Imbuement removed",n+" removed from this action (free; imbuing it again costs AP)"); } }
     commit(); },
   incRx(el){ const L=ST.incoming||[]; const p=L.find(x=>x.id===el.dataset.id); const r=RX[el.dataset.n]; if(!p||!r) return;
-    if(r.run){ const o=r.run(p); if(o.negate){ takeIncoming(p.id); tellAttacker(p,el.dataset.n+": negated"); } log(el.dataset.n,p.from+"'s "+p.label+": "+o.txt); commit(); return; }
+    // a reaction that dodges (r.dodge: Twitchy Antennae, Teleportation, Darkness Dive, a second Evasion) offers Counter Dodge like a won Evasion
+    if(r.run){ const o=r.run(p); if(o.negate){ takeIncoming(p.id); tellAttacker(p,el.dataset.n+": negated"); } log(el.dataset.n,p.from+"'s "+p.label+": "+o.txt); if(o.negate&&r.dodge) offerCounter(p); commit(); return; }
     const res=rxContest(p,r.roll); if(!res){ commit(); return; } const win=res.total>=p.total-(r.roll==="STR"?0:0)-(0);
     const pen=el.dataset.n==="Hold Back The Moan"?(ST.cur.moanPen|0):0; const ok=res.total-pen>=p.total;
-    if(ok){ takeIncoming(p.id); const t=r.win(p); log(el.dataset.n,RNAME[r.roll]+" "+res.total+(pen?" −"+pen:"")+" vs "+p.total+": "+(r.keep?"held back":"negated")+(t?" · "+t:"")); tellAttacker(p,el.dataset.n+": "+(r.keep?"held back":"negated")+(t?" · "+t:"")); }
+    if(ok){ takeIncoming(p.id); const t=r.win(p); log(el.dataset.n,RNAME[r.roll]+" "+res.total+(pen?" −"+pen:"")+" vs "+p.total+": "+(r.keep?"held back":"negated")+(t?" · "+t:"")); tellAttacker(p,el.dataset.n+": "+(r.keep?"held back":"negated")+(t?" · "+t:"")); if(r.dodge) offerCounter(p); }
     else { if(r.loseFx) r.loseFx(p); p.tried.push(el.dataset.n+" "+res.total); log(el.dataset.n+" failed",RNAME[r.roll]+" "+res.total+(pen?" −"+pen:"")+" vs "+p.total+(r.lose?" · "+r.lose:"")); }
     commit(); },
   incMove(el){ const p=takeIncoming(el.dataset.id); const t=tabOf(el.dataset.to); if(!p||!t) return;

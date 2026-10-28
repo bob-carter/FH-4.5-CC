@@ -88,7 +88,7 @@ function hibernateApply(e){ const s=e.stage|0, p=-2*s; e.mods={OFF:p,EVA:p,ESC:p
 function hibernateCheck(total){ const e=fxFlag(ST,"hibernate"); if(!e||e.checked===ST.cur.turn) return ""; e.checked=ST.cur.turn; const s0=e.stage|0; const up=e.sus&&regBoost(tabOf(e.sus.by),"hibernateHarder")?10:0;
   if(total>=80+up){ if(s0<=1){ const by=e.sus&&tabOf(e.sus.by); if(by) sustainCancel(by,e.sus.link,"broke free"); else removeEffect(ST,e.id); return " · Hibernate broken"; } e.stage=s0-1; }
   else if(total>=50+up){} else if(total>=21+up) e.stage=Math.min(6,s0+1); else e.stage=Math.min(6,s0+2);
-  { const cs=e.sus&&tabOf(e.sus.by); if(total<50+up&&cs&&fxFlag(cs,"spiral")) e.stage=Math.min(6,e.stage+1); }
+  { const cs=e.sus&&tabOf(e.sus.by); if(total<50+up&&spiralOn(cs,ST)) e.stage=Math.min(6,e.stage+1); }
   hibernateApply(e); return " · Hibernate stage "+s0+" → "+e.stage; }
 // Overflowing Vitality: the caster's heals may go up to double Max HP
 function ovX(e,st){ const by=(e.sus&&tabOf(e.sus.by))||TABS.find(t=>tabName(t)===e.src)||st; return regRule(by,"vitalityX2")?2:1; }
@@ -97,6 +97,10 @@ function ovX(e,st){ const by=(e.sus&&tabOf(e.sus.by))||TABS.find(t=>tabName(t)==
 // before rolling: Marked / Invisibility on the target change the attacker's dice
 // t is hidden (flag names: invisible / stealth) from the viewer v
 const seesThrough=(t,v)=>!!(fxFlag(t,"gleamed")||fxFlag(t,"glow")||regRule(v,"seesHidden")&&(!regRule(t,"scentless")||regBoost(v,"noseAll"))||regRule(v,"seesCursed")&&t.bc.some(o=>BYKEY[o.key]&&BYKEY[o.key].b==="Curse"&&!o.dis));
+// a spiral (Spiral Pupils) from caster c works on t only while both can see each other: no worn rule noSight (Blindfold) or rule noSight
+// on either, neither hidden from the other, and t not immune to the effect (Headless, Blind Savant)
+const sightless=st=>!!(wornRule(st,"noSight")||regRule(st,"noSight"));
+function spiralOn(c,t){ const e=c&&fxFlag(c,"spiral"); return !!e&&!!t&&!sightless(c)&&!sightless(t)&&!hiddenFrom(t,c)&&!hiddenFrom(c,t)&&!immuneTo(t,e.name); }
 function hiddenFrom(t,v,flags){ return (flags||["invisible","stealth"]).some(f=>fxFlag(t,f))&&!seesThrough(t,v); }
 function fxDiceVs(key,dice){ if(!OFFR.includes(key)) return [dice,""]; const T=rollTargets(); if(T.length!==1) return [dice,""]; const t=T[0];
   if(fxFlag(t,"marked")) return [100,"Marked target: d100"]; if(fxFlag(t,"smoke")) return [10,"In the smoke: d10"]; if(hiddenFrom(t,ST)) return [10,tabName(t)+" is unseen: d10"];

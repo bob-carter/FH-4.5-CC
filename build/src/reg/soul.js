@@ -290,12 +290,12 @@ REG("Fundamental Force Imbalance",{
 }
 });
 // Main Body HP is infinite (every part with Undead): damage is counted, not taken. Two of the six conditions knock them out.
-const IMM_COND={ap:"AP reduced to 0",pp:"1000 PP",org:"three Orgasms in one turn",head:"a successful Attack on the Head",conc:"Concussed",dmg:"200 damage to the Main Body / Head in one turn"};
+const IMM_COND={ap:"AP reduced to 0",pp:"1000 PP",org:"three Orgasms in one turn",head:"a successful Attack on the Head",conc:"Concussed",dmg:"damage of at least their Max Total HP to the Main Body / Head in one turn"};
 function immTurn(st){ const K=st.cur.immK=st.cur.immK||{c:{}}; if(K.turn!==st.cur.turn){ K.turn=st.cur.turn; K.dmg=0; K.org=0; } return K; }
 function immMark(st,c){ if(!hasName(st,"Immortal")||hasName(st,"Avatar")||!st.cur.inBattle) return ""; const K=immTurn(st); if(K.c[c]) return ""; K.c[c]=1; const n=Object.keys(K.c);
   if(n.length>=2&&!K.out){ K.out=1; addEffect(st,{name:"Knocked Unconscious",src:"Immortal",dis:ALL_ROLLS.slice(),flags:{battleOnly:1,unconscious:1},note:"Immortal knocked out: "+n.map(k=>IMM_COND[k]).join(" + ")}); (st.log=st.log||[]).unshift({title:"Knocked Unconscious",body:n.map(k=>IMM_COND[k]).join(" + "),turn:st.cur.turn,t:Date.now()}); return " · "+tabName(st)+" is Knocked Unconscious"; }
   (st.log=st.log||[]).unshift({title:"Immortal",body:"Knock-out condition: "+IMM_COND[c]+" ("+n.length+" of 2)",turn:st.cur.turn,t:Date.now()}); return ""; }
-function immDamage(st,part,d){ if(!(part==="Main Body"||part==="Head")||d<=0) return ""; const K=immTurn(st); K.dmg+=d; return K.dmg>=200?immMark(st,"dmg"):""; }
+function immDamage(st,part,d){ if(!(part==="Main Body"||part==="Head")||d<=0) return ""; const K=immTurn(st); K.dmg+=d; const c=computeFor(st), tot=c.parts.reduce((t,p)=>t+(c.maxOf(p.n)|0),0); return K.dmg>=Math.max(1,tot)?immMark(st,"dmg"):""; }   // Max Total HP with the Immutable parts at their battle-start Max
 REG("Habitual Defense",{
   order:20,
   rules: {armorLight:1},
@@ -353,14 +353,14 @@ REG("Immortal",{
   struck(st,o,A,p){ if(p.type==="ATT"&&p.part==="Head") return immMark(st,"head"); },
   turnStart(st,o,notes){ if(st.cur.ap<=0){ const x=immMark(st,"ap").slice(3); if(x) notes.push(x); } },
   statusAdded(st,o,n){ if(n==="Severed"){ st.prompts=st.prompts.filter(p=>p.title!=="Cleave"); (st.log=st.log||[]).unshift({title:"Immortal",body:"Cleave can't Defeat an Immortal",turn:st.cur.turn,t:Date.now()}); } },
-  onSpecial:{ "Soul Rend"(st,o,p,r){ if(!st.cur.immRent){ st.cur.immRent=1; return r+" · Immortal disabled: infinite HP drops to 1 until the battle ends"; } return r; } },
-  caps(st,o,C0){ const k=infiniteParts(st); if(k&&!entityOf(st)) C0.notes.push("Immortal: "+(k==="all"?"every body part has":"the Main Body has")+" infinite HP (damage is counted, not taken)");
-    if(st.cur.immRent&&C0.parts.some(p=>p.n==="Main Body")){ const mo=C0.maxOf, ho=C0.hpOf; C0.maxOf=n=>n==="Main Body"?1:mo(n); C0.hpOf=n=>n==="Main Body"?Math.min(1,ho(n)):ho(n); C0.notes.push("Immortal disabled (Soul Rend): Main Body HP 1"); } },
+  // Immutable HP: damage is counted, not taken; in battle the Max HP of the immutable parts stays what it was when the battle started
+  caps(st,o,C0){ const k=infiniteParts(st); if(!k||entityOf(st)) return; C0.notes.push("Immortal: "+(k==="all"?"every body part has":"the Main Body has")+" Immutable HP (damage is counted, not taken; Max HP changes only with Level Ups)");
+    const M=st.cur.inBattle&&st.cur.immMax; if(M){ const mo=C0.maxOf, ho=C0.hpOf; C0.maxOf=n=>M[n]!=null&&isInf(st,n)?M[n]:mo(n); C0.hpOf=n=>M[n]!=null&&isInf(st,n)?Math.min(st.hp[n]??M[n],M[n]):ho(n); } },
   noSacrifice(){ return true; },
-  // whatever HP was lost comes back and counts toward the 200-damage condition; 1000 PP and Concussed are conditions too
+  // whatever HP was lost comes back and counts toward the Max-Total-HP damage condition; 1000 PP and Concussed are conditions too
   sync(st,o){ const sC=computeFor(st); if(infiniteParts(st)) sC.parts.forEach(p=>{ if(!isInf(st,p.n)) return; const mx=sC.maxOf(p.n), cur=sC.hpOf(p.n); if(cur<mx){ if(st.cur.inBattle) immDamage(st,p.n,mx-cur); st.hp[p.n]=mx; } });
     if(st.cur.inBattle){ if((st.cur.pp|0)>=1000) immMark(st,"pp"); if(st.status.some(s=>s.name==="Concussed")) immMark(st,"conc"); } },
-  always:{ battleStart(st){ st.cur.immK={c:{}}; delete st.cur.immRent; }, battleEnd(st){ delete st.cur.immRent; st.cur.immK={c:{}}; } }
+  always:{ battleStart(st){ st.cur.immK={c:{}}; delete st.cur.immMax; if(infiniteParts(st)&&!entityOf(st)){ const c=computeFor(st), M={}; c.parts.forEach(p=>{ if(isInf(st,p.n)) M[p.n]=c.maxOf(p.n); }); st.cur.immMax=M; } }, battleEnd(st){ delete st.cur.immMax; st.cur.immK={c:{}}; } }
 });
 REG("Inked",{
   advanced: {
