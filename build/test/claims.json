@@ -11393,8 +11393,8 @@
    "where": "entry Hat (its data / registry record)"
   },
   "Items|Tin Foil|DON'T LET THEM INTO YOUR MIND! Immunity to Dantalion: Pathokinesis and Telepathy.": {
-   "s": "built",
-   "where": "entry Hat (its data / registry record)"
+   "s": "gap",
+   "why": "Tin Foil Hat: immune to Dantalion's Pathokinesis, but not to Telepathy Traits (the match is on the name, and no Telepathy Trait is named Telepathy) (random sample of built claims, 2026-10-29)"
   },
   "Items|Novelty|Just plain silly. Can be given Any One Item Effect from Any Held Ordinary Item. Effects that Cost AP": {
    "s": "gap",
@@ -19458,8 +19458,8 @@
    "where": "Pacification Equipment: placed with a Grapple without Evasion Disabled; restraints come off on a successful Escape (actions.js peEscape; item.pe.offer, pile.pe)"
   },
   "Items|Placement & Removal|Once Unequipped, the Character can choose to Keep, Equip, Drop, or Destroy it for No Additional AP C": {
-   "s": "built",
-   "where": "Pacification Equipment: placed with a Grapple without Evasion Disabled; restraints come off on a successful Escape (actions.js peEscape; item.pe.offer, pile.pe)"
+   "s": "gap",
+   "why": "Pacification Equipment that comes off always drops to the ground: the Keep / Equip / Drop / Destroy choice isn't offered (random sample of built claims, 2026-10-29)"
   },
   "Items|Layering|For Restraint Pacification Equipment, they can be layered onto the Same Limb. All Escape Rolls for e": {
    "s": "gap",
@@ -28354,8 +28354,8 @@
    "where": "entry Magic Resistant (its data / registry record)"
   },
   "Soul|Magic Null|No Magic can touch them. All Spells harmlessly disperse into nothingness upon contact. Mana Barrier,": {
-   "s": "built",
-   "where": "entry Magic Null (its data / registry record)"
+   "s": "gap",
+   "why": "Magic Null: Magic Trait spells still land on them (Time Shift tested); only Combat Spells are stopped (random sample of built claims, 2026-10-29)"
   },
   "Soul|Magic Null|Their nullification of the supernatural even affects their own ability to use Magic of any kind, inc": {
    "s": "built",
@@ -34850,8 +34850,8 @@
    "why": "contents list"
   },
   "Soul|Mana Barrier|The Character can create a protective shell of Mana to block Offensive Rolls. This grants them the a": {
-   "s": "built",
-   "where": "Mana Barrier: Barrier Rolls after a failed Evasion, Mana cost, shattering doubles what follows, the nine Specialties (advanced.js ADV Mana Barrier, encounter.js barrierResult)"
+   "s": "gap",
+   "why": "Mana Barrier: a Barrier Roll is allowed below the 100 Mana minimum (tested at 50 Mana) (random sample of built claims, 2026-10-29)"
   },
   "Soul|Mana Barrier|A Barrier Roll cannot be made if the Character is made incapable of Casting Spells.": {
    "s": "built",
@@ -37366,8 +37366,8 @@
    "where": "entry Time Shift (its data / registry record)"
   },
   "Magic|Time Shift|- Artifact of Power": {
-   "s": "built",
-   "where": "entry Time Shift (its data / registry record)"
+   "s": "gap",
+   "why": "Time Shift: aging Items (restoring or destroying them) isn't built, so the immune Items list does nothing (random sample of built claims, 2026-10-29)"
   },
   "Magic|Teleportation|Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Magnificent | Undodge": {
    "s": "built",
@@ -38394,8 +38394,8 @@
    "where": "entry Overwhelming Force (its data / registry record)"
   },
   "Magic|Overwhelming Force|- Struggle / Escape / Violate Bonuses from Lead Weight are Doubled.": {
-   "s": "built",
-   "where": "entry Overwhelming Force (its data / registry record)"
+   "s": "gap",
+   "why": "Overwhelming Force: Lead Weight's Violate bonus isn't doubled (only Escape / Struggle); also Lead Weight's own halving stacks with the quarter (5 taken from 40, not 10) (random sample of built claims, 2026-10-29)"
   },
   "Magic|Overwhelming Force|Characters with a Base Physical Damage of 120 or Greater will be able to move thanks to their impres": {
    "s": "built",
@@ -45170,8 +45170,8 @@
    "where": "entry Combo Craft (its data / registry record)"
   },
   "Physical|Craft|Medical | No | No | Yes | Yes | Yes | No | No | No | No | No | No | No | Yes | No": {
-   "s": "built",
-   "where": "entry Combo Craft (its data / registry record)"
+   "s": "gap",
+   "why": "Combo Craft: the category chart isn't enforced; any two items can be combined (random sample of built claims, 2026-10-29)"
   },
   "Physical|Craft|Ammo | No | No | No | Yes | No | Yes | No | No | No | No | No | No | Yes | Yes": {
    "s": "built",
@@ -47574,8 +47574,8 @@
    "where": "entry Animalistic (its data / registry record)"
   },
   "Curses|Animal Babble (≥50 PP)|- Triggered": {
-   "s": "built",
-   "where": "entry Animalistic (its data / registry record)"
+   "s": "gap",
+   "why": "Animalistic: the +1 / +2 AP on voice actions at 100 / 300 PP isn't applied, and Triggered isn't affected at all (random sample of built claims, 2026-10-29)"
   },
   "Curses|Animal Babble (≥50 PP)|- Incantation": {
    "s": "built",

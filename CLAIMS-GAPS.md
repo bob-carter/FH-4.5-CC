@@ -6,7 +6,7 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 
 - 129 · Terrain (optional GM rules: water, land, vegetation, artificial flooring and their Elemental and Characteristic interactions) isn't in the sheet (lines 3041, 3043, 3044, 3045 …)
 
-## Items (472 claims)
+## Items (474 claims)
 
 - 98 · Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29) (lines 8233, 8237, 8239, 8241 …)
 - 35 · Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0) (lines 8545, 8549, 8561, 8583 …)
@@ -61,6 +61,7 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · Adhesive Surgical Tape: protecting dressings from being removed or targeted (the partial table) (lines 538)
 - 1 · Rolled Gauze: HP recovered doubled on its body part (the partial table) (lines 550)
 - 1 · Povidone-Iodine Wipe: setting the Bleed damage to 2 (Bleed is tracked by hand) (the partial table) (lines 558)
+- 1 · Tin Foil Hat: immune to Dantalion's Pathokinesis, but not to Telepathy Traits (the match is on the name, and no Telepathy Trait is named Telepathy) (random sample of built claims, 2026-10-29) (lines 3946)
 - 1 · Cape: the Cape's own -20 Evasion when targeted (the partial table) (lines 4003)
 - 1 · Belt: no behaviour (lines 4130)
 - 1 · Foam Finger: one Sustained Spell maintained for 0 AP isn't applied (the Cheer Gear upkeep always takes 1 AP) (Items read claim by claim, 2026-10-29) (lines 4345)
@@ -71,6 +72,7 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · Augmented Reality Visor: Thermal mode not detecting Undead characters isn't applied (Items read claim by claim, 2026-10-29) (lines 6364)
 - 1 · Suction Cups: a Grapple detaching them (the partial table) (lines 6646)
 - 1 · D.R.A.I.N (Detain Remove Analyze Isolate Negate): only Mundane is immune: Opponents without Breasts aren't (Items read claim by claim, 2026-10-29) (lines 6728)
+- 1 · Pacification Equipment that comes off always drops to the ground: the Keep / Equip / Drop / Destroy choice isn't offered (random sample of built claims, 2026-10-29) (lines 6758)
 - 1 · Obedience Collar: one suggestion per turn is kept; the Opponent being Near isn't checked (voice system, v0.5.9.0) (lines 6873)
 - 1 · Strap-On Gag: Violate Rolls against it and with the wearer's Head; Exotic / Cursed Dildo properties (the partial table) (lines 7028)
 - 1 · Funnel Gag: forced feeding of liquids, Semen and Milk through the funnel (the partial table) (lines 7037)
@@ -133,7 +135,7 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · one Main Tentacle (more with Multi-Tentacled) isn't enforced (lines 5158)
 - 1 · Egg Laying Tentacle: what the laid Eggs become (the copies) is applied by hand (the partial table) (lines 5576)
 
-## Soul (427 claims)
+## Soul (429 claims)
 
 - 134 · Tool Conversion: main effect missing (lines 3105, 3107, 3109, 3111 …)
 - 103 · Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29) (lines 3784, 3788, 3792, 3796 …)
@@ -150,8 +152,10 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 2 · Style Is Substance: Flavor of the Moment (SP gains doubled / none) is only reported (the partial table) (lines 2826, 2830)
 - 1 · One Spell Pony: doubled Polemokinesis penalties and the guaranteed-status option (the partial table) (lines 60)
 - 1 · One Spell Pony: Magic Trait Spell: only Single-Target casting isn't enforced (Soul read claim by claim, 2026-10-29) (lines 68)
+- 1 · Mana Barrier: a Barrier Roll is allowed below the 100 Mana minimum (tested at 50 Mana) (random sample of built claims, 2026-10-29) (lines 77)
 - 1 · Chastity Barrier: losing Pussy / Cock Virginity doesn't remove its −10 Corruption or double the Corruption for it (Soul read claim by claim, 2026-10-29) (lines 203)
 - 1 · Prodigious Spellslinger: the Combo Spell boost isn't built (the report's boost list) (Soul read claim by claim, 2026-10-29) (lines 328)
+- 1 · Magic Null: Magic Trait spells still land on them (Time Shift tested); only Combat Spells are stopped (random sample of built claims, 2026-10-29) (lines 403)
 - 1 · Super Mode Transformation: the Extra Trait(s) while active are rule text (Soul read claim by claim, 2026-10-29) (lines 629)
 - 1 · Immortal: "AP reduced to 0" counts only when their turn starts with 0 AP (the partial table) (lines 827)
 - 1 · Silver Heart: Yin Yang Mastery isn't given automatically (only Sacratus is) (Soul read claim by claim, 2026-10-29) (lines 1153)
@@ -161,7 +165,7 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · Popularity Contest: top / bottom 20 % triggers following success / failure aren't applied (the partial table) (lines 2751)
 - 1 · Otherworldly Entity: "any Spell Tier" isn't enforced (the partial table) (lines 3528)
 
-## Magic (142 claims)
+## Magic (144 claims)
 
 - 42 · Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 3700, 3704, 3706, 3708 …)
 - 18 · Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 573, 575, 577, 579 …)
@@ -180,6 +184,8 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · Corrupted Elementals given automatically with the Pure one and the right Corruption Stage aren't (taken by hand) (lines 50)
 - 1 · a Combination Trait getting past an immunity or absorption to only some of its Elementals isn't applied (lines 293)
 - 1 · Mana Loan: after 40 turns, HP and Mana gained going to the debt is only noted (by hand) (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 691)
+- 1 · Time Shift: aging Items (restoring or destroying them) isn't built, so the immune Items list does nothing (random sample of built claims, 2026-10-29) (lines 1518)
+- 1 · Overwhelming Force: Lead Weight's Violate bonus isn't doubled (only Escape / Struggle); also Lead Weight's own halving stacks with the quarter (5 taken from 40, not 10) (random sample of built claims, 2026-10-29) (lines 2078)
 - 1 · Phantom Pain: the body part's 0-HP penalties are only noted (the partial table) (lines 2503)
 - 1 · Cleanse: negating an equipped Profane Item for 1 turn isn't applied (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 3483)
 - 1 · Purify: negating equipped Profane Items for 3 turns isn't applied (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 3510)
@@ -188,16 +194,17 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · Suckle: the Milk collected is a 50 MJ placeholder, not the Mana lost from the target's Nipple Sensitivity Roll (the partial table) (lines 4502)
 - 1 · Pasteurization: whose Milk each Jug is isn't tracked (the partial table) (lines 4522)
 
-## Physical (25 claims)
+## Physical (26 claims)
 
 - 9 · Gremlin: built: Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard. Not yet: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble, and Restart / the challenges (by hand) (Tech system, v0.5.10.0) (lines 1977, 1979, 1981, 2001 …)
 - 5 · Fashion Coordinator: Practical, Comfy, Classy, Plain and Cool are text (the partial table) (lines 872, 876, 880, 882 …)
 - 5 · Virtual Illness: built for Cybernetics, Metallic Frame, the Mech and Power Armor. Not yet: R.A.P.E's halved Sensitivity, the Tool Forms (War Trophy, Perverse Palladium, Battery Bitch) and the Anti-Virus attacks (Tech system, v0.5.10.0) (lines 2061, 2067, 2069, 2071 …)
 - 3 · Devious Trap: the landing effect (weapon damage, Pacification Equipment, Launcher) is rule text (the partial table) (lines 484, 498, 504)
 - 2 · Multipartite: built for Cybernetics, Metallic Frame and the Mech. Not yet: R.A.P.E's Integrated-Item parts and Perverse Palladium (a Tool Form) (Tech system, v0.5.10.0) (lines 2103, 2109)
+- 1 · Combo Craft: the category chart isn't enforced; any two items can be combined (random sample of built claims, 2026-10-29) (lines 1819)
 - 1 · Massage Therapist / Rough Master: only logged when they apply Pacification Equipment; no roll flow for the option (the partial table) (lines 1932)
 
-## Curses (18 claims)
+## Curses (19 claims)
 
 - 4 · Ritual Channeling: hits Near opponents only (the rule says All Opponents), not their Equipped Items; Physical vs Spell by what was sacrificed isn't applied (the partial table) (lines 775, 777, 781, 783)
 - 3 · the conditions for blessing (see above) (lines 12, 13, 14)
@@ -207,6 +214,7 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · Handholding: the held hand still acts and the partner's Roll Modifiers aren't offered (note only) (note-only scan, 2026-10-29) (lines 738)
 - 1 · Empyreal Plane: Omniscience (access to all Traits for the turn) is a note only, nothing is applied (note-only scan, 2026-10-29) (lines 920)
 - 1 · Empyreal Plane: Omnilock (immune to all non-damage actions) is a note only, nothing is applied (note-only scan, 2026-10-29) (lines 922)
+- 1 · Animalistic: the +1 / +2 AP on voice actions at 100 / 300 PP isn't applied, and Triggered isn't affected at all (random sample of built claims, 2026-10-29) (lines 1163)
 - 1 · Animalistic: the d100 Non-Sexual Sensitivity Roll on gaining a Bestial Characteristic isn't rolled; the choice of Characteristic is the player's (note-only scan, 2026-10-29) (lines 1172)
 - 1 · Deep Focus: the Forced Activation's disabled Impregnation Resistance is a note (note-only scan, 2026-10-29) (lines 1244)
 - 1 · Statistics: the row counts kisses, Orgasms, creampies and sex by hole: the Virginities and Pregnancies aren't shown (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 1400)
