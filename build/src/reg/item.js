@@ -455,7 +455,7 @@ const tierName=o=>(tierOf(BYKEY[o.key],o,1)||[""])[0];
 const tierImmune=map=>function(st,o,n){ const re=map[tierName(o).replace(/ \(pair\)$/,"")]; return !!(re&&re.test(n)); };
 const COLD=/^(Frigid|Chilled)$/;
 // cover clothing parts while worn (Mask: the Mouth; Pasties: Nipples and Pussy / Clit)
-function coverParts(C,parts,name){ parts.forEach(p=>{ if(C.cov.parts[p]) C.cov.parts[p].covered=true; else C.cov.parts[p]={covered:true,top:{layer:"Body Adornment",name,armor:false}}; }); }
+function coverParts(C,parts,name){ parts.forEach(p=>{ if(C.cov.parts[p]){ if(!C.cov.parts[p].covered) C.cov.parts[p].onlyBy=name; C.cov.parts[p].covered=true; } else C.cov.parts[p]={covered:true,onlyBy:name,top:{layer:"Body Adornment",name,armor:false}}; }); }   // onlyBy: nothing else covers it
 REG("Mask",{
   order:5,
   // Oral stays Covered whatever the clothing's CD; Mouthful can't hold items in the Mouth (flag mouthShut; Beast Tongue: maskOn in body.js)

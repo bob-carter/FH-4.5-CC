@@ -18,7 +18,7 @@ function itemEvent(st,o,ev,...a){ if(!o||o.manual) return; if(o.vanish&&["unequi
 const recsOf=(st,n)=>st.chars.concat(st.traits).filter(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].n===n);
 const condLabel=(o,start)=>{ const e=BYKEY[o.key]; const c=entryConds(e,o,false).find(c=>c[0].startsWith(start)); return c?c[0]:null; };
 const setCond=(o,start,v)=>{ const l=condLabel(o,start); if(!l) return; o.c=o.c||{}; o.c[l]=!!v; };
-const zoneCovered=(st,z)=>{ const c=computeFor(st).cov.parts[ZONE_PART[z]]; return !!(c&&c.covered); };
+const zoneCovered=(st,z)=>{ const c=computeFor(st).cov.parts[ZONE_PART[z]]; return !!(c&&c.covered)&&!(z==="CK"&&c.onlyBy==="Pasties"); };   // Pasties cover the Pussy / Clit, not the Cock
 const elemOf=n=>String(n).split(":")[0].trim();
 const DICE_STEPS=[200,100,75,50,25,10];
 const diceDown=(d,n)=>{ let i=DICE_STEPS.indexOf(d); if(i<0) i=DICE_STEPS.findIndex(x=>x<=d); i+=n; return i>=DICE_STEPS.length?0:DICE_STEPS[i]; };

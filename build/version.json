@@ -1,7 +1,20 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.5.7.0",
+  "version": "0.5.8.0",
   "changelog": [
+    {
+      "v": "0.5.8.0",
+      "date": "2026-10-29",
+      "notes": [
+        "Corruption tracking in play (off by default): forced Corruption, self-blessing, battle results",
+        "Defence while Bound or Penetrated: Conserve, Wiggle, Rampage, Challenge, ripping clothing, binding limbs together",
+        "Pleasure and self actions: Oral needs a listed entry, Willing Ejaculation, Masturbation, Expose / Cover, a Cock / Pussy / Ass must be Exposed, slipping inside clothing",
+        "Body Part Actions warning; Metaphysical Mind / Voice / Soul limits",
+        "Enemy Hordes: Downsizing, Single-Target damage cap, reach immunities, moving away, items, recovery",
+        "Claims ledgers for all seven books; CLAIMS-GAPS.md",
+        "Fix: Pasties no longer count as covering the Cock"
+      ]
+    },
     {
       "v": "0.5.7.0",
       "date": "2026-10-29",

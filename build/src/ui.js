@@ -125,7 +125,7 @@ const rtChip=l=>{ const t=logType(l); return t?`<span class="rtchip rt-${t.grp}"
 function logActor(st,l){ const m=/^(?:Accepted|Negated|Failed to contest|Dodged|Contested) (.+?)'s /.exec(l.title||"")||/^Reactionary effects on (.+)$/.exec(l.title||""); const t=m&&TABS.find(x=>tabName(x)===m[1]); return t||st; }
 function renderS2(){
   const R=ST.roll; const d=C.dice;
-  const hasCock=ST.id.genitals==="Cock"||ST.id.genitals==="Both"; const cockCovered=hasCock&&C.cov.parts.Genitalia&&C.cov.parts.Genitalia.covered;
+  const hasCock=ST.id.genitals==="Cock"||ST.id.genitals==="Both"; const cockCovered=hasCock&&zoneCovered(ST,"CK");
   // Lewd / Violate / Curse can also use an erogenous zone (Mouth, Breasts, Pussy, Ass; Cock is always listed)
   const ek=(()=>{ const sr=curSR(), t=curTraitSpell(); return sr&&!sr.spell?srKey(sr):ROLLS.includes(R.type)?R.type:t?t.key:null; })(), zoneUse=ZONE_ROLLS.includes(ek);
   if(!zoneUse&&R.part&&R.part!=="Cock"&&USE_ZONE[R.part]) R.part="";
