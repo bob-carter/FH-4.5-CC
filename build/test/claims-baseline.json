@@ -1,5 +1,21 @@
 {
- "open": 0,
- "built": 3424,
- "updated": "2026-10-28"
+ "books": {
+  "Base": {
+   "open": 0,
+   "built": 842
+  },
+  "Items": {
+   "open": 0,
+   "built": 2582
+  },
+  "Body": {
+   "open": 0,
+   "built": 1866
+  },
+  "Soul": {
+   "open": 0,
+   "built": 1400
+  }
+ },
+ "updated": "2026-10-29"
 }

@@ -948,5 +948,65 @@
   {
    "a": "A battle is won when the character isn't Defeated as it ends."
   }
+ ],
+ "entry.longReach": [
+  {
+   "b": "Body",
+   "q": "They could practically slap somebody from halfway across the country. All Physical Offensive Rolls made with Arms are Doubled against Near Opponents. Their longer Arms do make it easier for them to be Targeted, changing the -5 Offensive Roll Penalty for Arms into +20."
+  }
+ ],
+ "entry.bumpyRide": [
+  {
+   "b": "Body",
+   "q": "The strange barbs all over their Cock give a mixture of both pain and pleasure. +5 Sensitivity Roll for Opponent and a Fixed 2 Damage on Every Cock Violate Roll. The barbs also make it a bit harder to Penetrate, giving them -5 Cock Violate Roll."
+  }
+ ],
+ "twitchy.own": [
+  {
+   "b": "Body",
+   "q": "These delicate Appendages are quite sensitive to the flow of Mana within the air. They can sense when a Spell is about to manifest and allow them to Perfectly Evade it for 1 AP regardless of what kind of Spell it is as long as their Evasion isn’t Disabled. This AP is taken from either their Current Turn or Future Next Turn."
+  }
+ ],
+ "nympho.dice": [
+  {
+   "b": "Body",
+   "q": "They love to make love. The Dice Size for Lewd and Violate will follow the Same Dice Size Mechanics as their Attack Roll."
+  }
+ ],
+ "gdoc.spiral": [
+  {
+   "b": "Body",
+   "q": "Spiral Pupils … Active | Neutral Action | Metaphysical: Soul | Cost: 0 AP | Cannot Perform Any Actions That Inflict Direct or True Damage During Turn | Once Per Turn"
+  }
+ ],
+ "gdoc.spiral.sight": [
+  {
+   "b": "Body",
+   "q": "Both Characters must be able to see each other. Those who are Headless or have Blind Savant are outright Immune."
+  }
+ ],
+ "gdoc.ethereal": [
+  {
+   "b": "Body",
+   "q": "Living Plushie will Double the Permanent Low HP."
+  }
+ ],
+ "gdoc.immortal": [
+  {
+   "b": "Soul",
+   "q": "Death is a foreign concept to a being who is eternal. Main Body HP is Immutable. Their HP cannot be Depleted by Damage nor can the Max Total be Changed by anything except Level Up Bonuses."
+  }
+ ],
+ "v553.multiTailed": [
+  {
+   "b": "Body",
+   "q": "They will start off with all Nine Tails, granting them Nine Extra Actions from the start at a cost. … They will start off with only One Tail, gaining a Tail Every Three Levels up to a Max of Nine Tails in Total. If gained during the Roleplay, they will be given the Appropriate Amount of Tails for their Level as if they had it since Level 1."
+  }
+ ],
+ "corr.holy": [
+  {
+   "b": "Soul",
+   "q": "Additionally, they are quite susceptible to Miasma and Corruption. All Positive Corruption Points gained and Curse Rolls against them will be Doubled. They are, however, resistant against magic matching their nature. Sacratus Damage will be Halved (Rounded Down)."
+  }
  ]
 }

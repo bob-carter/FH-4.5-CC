@@ -19,9 +19,9 @@
 const fs=require("fs"), path=require("path");
 const RS=require("./rule-sources.js");
 const T=__dirname, RAW=path.join(T,"..","raw"), LEDGER=path.join(T,"claims.json"), BASE=path.join(T,"claims-baseline.json");
-const BOOKS_IN=["Base","Items"];   // the books the ledger covers so far
+const BOOKS_IN=["Base","Items","Body","Soul"];   // the books the ledger covers so far
 // each book's chapter headings (the books don't mark them the same way)
-const CHAPTERS={Items:["Item Rules & Weight Capacity (WC)","General Item Mechanics","Warfare","Expendable","Apparel","Accessories","Utility","Supernatural","The 72 Ars Goetia Demons","High Tech","Pacification Equipment","Narrative","Modification"],Base:["Table of Contents","Change Log (10/13/2026)","Game Premise","Fundamental Mechanics","Sensitivity, Pleasure, & Mana Drain","Bound Limbs","Status Effects","Relative Character Position","Terrain","Dice Size Percentage Chance","General Character Sheet (Manual Version)","Enemy Build Guide (Very Outdated)"]};
+const CHAPTERS={Body:["Humanoid Attributes","General Attributes","Upper Body Attributes","Lower Body Attributes","Non-Human Attributes","Fantastical","Enemy Only"],Soul:["Idios Kosmos","Koinos Kosmos"],Items:["Item Rules & Weight Capacity (WC)","General Item Mechanics","Warfare","Expendable","Apparel","Accessories","Utility","Supernatural","The 72 Ars Goetia Demons","High Tech","Pacification Equipment","Narrative","Modification"],Base:["Table of Contents","Change Log (10/13/2026)","Game Premise","Fundamental Mechanics","Sensitivity, Pleasure, & Mana Drain","Bound Limbs","Status Effects","Relative Character Position","Terrain","Dice Size Percentage Chance","General Character Sheet (Manual Version)","Enemy Build Guide (Very Outdated)"]};
 const STATUS=new Set(["built","text","ruling","flavour","skip","gap"]);
 // a heading: a short line, no sentence end, not a bullet or table row; a chapter heading is followed by "- Back To Table Of Contents"
 const isHead=s=>s.length<45&&!/[.:|]$/.test(s)&&!/^- /.test(s)&&!s.includes("|")&&s!=="~~~~"&&!/^=+$/.test(s);
@@ -47,12 +47,16 @@ function check(){ const D=load(); D.areas=D.areas||{}; D.claims=D.claims||{}; co
     if(!c.s) open.push(c); else count[c.s]=(count[c.s]||0)+1; }
   for(const [k,v] of Object.entries(D.claims)){ if(k.startsWith("//")) continue; if(!keys.has(k)) bad.push("no longer in the rulebook: "+k); if(v.s==="checked") bad.push("\"checked\" is computed from rule-sources.json: "+k); else if(!STATUS.has(v.s)) bad.push("unknown status "+v.s+": "+k); }
   for(const k of Object.keys(D.areas)){ if(!k.startsWith("//")&&!secs.has(k)) bad.push("no such section or chapter: "+k); }
-  // the baseline: claims with no status, and "built" claims (implemented, no check): neither may go up
-  let B={}; try{ B=JSON.parse(fs.readFileSync(BASE,"utf8")); }catch(e){} const built=count.built||0, base=B.open??null, bbase=B.built??null;
-  const rose=base!=null&&open.length>base, builtRose=bbase!=null&&built>bbase;
-  if(base==null||bbase==null||open.length<base||built<bbase) fs.writeFileSync(BASE,JSON.stringify({open:Math.min(open.length,base??Infinity),built:Math.min(built,bbase??Infinity),updated:new Date().toISOString().slice(0,10)},null,1)+"\n");
+  // the baseline, per book: claims with no status, and "built" claims (implemented, no check): neither may go up. A book added
+  // to BOOKS_IN starts its own baseline at its first check
+  let B={}; try{ B=JSON.parse(fs.readFileSync(BASE,"utf8")); }catch(e){} if(B.open!=null&&!B.books) B={books:{Base:{open:B.open,built:B.built}}};   // the one-book format
+  B.books=B.books||{}; const built=count.built||0; let rose=false, builtRose=false, base=0, bbase=0, changed=false;
+  for(const b of BOOKS_IN){ const o=open.filter(c=>c.book===b).length, u=all.filter(c=>c.book===b&&c.s==="built").length, x=B.books[b];
+    if(!x){ B.books[b]={open:o,built:u}; changed=true; } else { if(o>x.open) rose=true; if(u>x.built) builtRose=true; if(o<x.open||u<x.built){ x.open=Math.min(o,x.open); x.built=Math.min(u,x.built); changed=true; } }
+    base+=B.books[b].open; bbase+=B.books[b].built; }
+  if(changed){ B.updated=new Date().toISOString().slice(0,10); fs.writeFileSync(BASE,JSON.stringify(B,null,1)+"\n"); }
   const entryReviewed=all.filter(c=>c.st&&c.st.review==="entry"&&c.s!=="checked").length;   // statuses set by entry (review: "entry"), not read one by one yet
-  return {all,count,open,bad,base:base??open.length,rose,built,builtBase:bbase??built,builtRose,books:BOOKS_IN,entryReviewed}; }
+  return {all,count,open,bad,base,rose,built,builtBase:bbase,builtRose,books:BOOKS_IN,entryReviewed}; }
 module.exports={check,extract};
 if(require.main===module){ const r=check(), a=process.argv.slice(2);
   if(a[0]==="--todo"){ r.open.slice(0,+(a[1]||40)).forEach(c=>console.log(c.line+"\t"+c.key)); console.log(r.open.length+" with no status"); }
