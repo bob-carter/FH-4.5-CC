@@ -5084,9 +5084,8 @@
    "review": "entry"
   },
   "Items|Consumable Connoisseur|Opponents can be force fed with a Violate Roll. A Successful Violate Roll can be Challenged with an ": {
-   "s": "built",
-   "where": "entry Consumable Connoisseur (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Consumable Connoisseur: force-feeding an Opponent with Violate; Lasting (Characteristic) effects (the partial table)"
   },
   "Items|Solid|Lasts longer, but requires 2 AP to Eat or Feed a Character.": {
    "s": "built",
@@ -5159,9 +5158,8 @@
    "review": "entry"
   },
   "Items|Only One Effect Per Consumable|Lasting Effects The Turn Duration of the last Consumable will only replace the previous one if they ": {
-   "s": "built",
-   "where": "entry Consumable Connoisseur (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Consumable Connoisseur: force-feeding an Opponent with Violate; Lasting (Characteristic) effects (the partial table)"
   },
   "Items|Explosive Crash|Active | Weight: Varies | OD: 1/1 | Held": {
    "s": "built",
@@ -5183,9 +5181,8 @@
    "review": "entry"
   },
   "Items|Damage|The destructive power of the Explosive. An Explosive can either cause Physical or Magical Damage. No": {
-   "s": "built",
-   "where": "entry Explosive Crash (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Explosive Crash: Magical damage and its Elemental (the partial table)"
   },
   "Items|Damage|The Heavier the Explosive, the Higher the Damage.": {
    "s": "built",
@@ -5263,9 +5260,8 @@
    "review": "entry"
   },
   "Items|Magical|Each individual Explosive can be Imbued with One Pure or Corrupted Elemental.": {
-   "s": "built",
-   "where": "entry Explosive Crash (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Explosive Crash: Magical damage and its Elemental (the partial table)"
   },
   "Items|Weight: Various|Learning how to best use those humble Medical Supplies can do wonders for your longevity. There are ": {
    "s": "built",
@@ -5292,9 +5288,8 @@
    "review": "entry"
   },
   "Items|Pills|Opponents can be force fed with a Violate Roll. A Successful Violate Roll can be Challenged with an ": {
-   "s": "built",
-   "where": "entry Pills & Injectables (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Pills & Injectables: force-feeding / injecting an Opponent; effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
   },
   "Items|Injectables|Great for emergencies and when you need that hit right now. As long as they have a Limb not Covered ": {
    "s": "built",
@@ -5302,9 +5297,8 @@
    "review": "entry"
   },
   "Items|Injectables|An Opponent can be forcibly injected with an Attack Roll.": {
-   "s": "built",
-   "where": "entry Pills & Injectables (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Pills & Injectables: force-feeding / injecting an Opponent; effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
   },
   "Items|Limitations & Overdosed|Taking more of the Same Pill or Injectable while it is in effect will restart its Turn Duration. Mul": {
    "s": "built",
@@ -5322,14 +5316,12 @@
    "review": "entry"
   },
   "Items|Effect Chart|Ashwagandha | Double MR. | Casting Spells will inflict 5 True Damage to the Main Body.": {
-   "s": "built",
-   "where": "entry Pills & Injectables (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Pills & Injectables: force-feeding / injecting an Opponent; effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
   },
   "Items|Effect Chart|Aspirin | Gives Immunity to Hemokinesis. | -10 Offensive & Reactionary Rolls.": {
-   "s": "built",
-   "where": "entry Pills & Injectables (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Pills & Injectables: force-feeding / injecting an Opponent; effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
   },
   "Items|Effect Chart|Caffeine | +50 Resistance & Struggle. | All Actions Cost an Extra +1 AP.": {
    "s": "built",
@@ -5337,14 +5329,12 @@
    "review": "entry"
   },
   "Items|Effect Chart|Epimedium | Double All PP Gained. | Making Lewd or Violate Rolls will inflict 5 True Damage to the M": {
-   "s": "built",
-   "where": "entry Pills & Injectables (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Pills & Injectables: force-feeding / injecting an Opponent; effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
   },
   "Items|Effect Chart|Ferrous Sulfate | Double All HP Recovered. | Changing Position will inflict 5 True Damage to the Mai": {
-   "s": "built",
-   "where": "entry Pills & Injectables (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Pills & Injectables: force-feeding / injecting an Opponent; effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
   },
   "Items|Effect Chart|Gabapentin | Prevents and Removes Paralyzed. | Cannot Roll against Ahegao.": {
    "s": "built",
@@ -5352,9 +5342,8 @@
    "review": "entry"
   },
   "Items|Effect Chart|Haloperidol | Gives Immunity to Hallucikinesis. | Double Damage from Actions Imbued with Elementals.": {
-   "s": "built",
-   "where": "entry Pills & Injectables (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Pills & Injectables: force-feeding / injecting an Opponent; effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
   },
   "Items|Effect Chart|Ivermectin | Prevents and Removes Parasitization. | Inflicted with Weakness. Cannot be Removed until": {
    "s": "built",
@@ -5381,18 +5370,16 @@
    "where": "Adhesive Bandages: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Adhesive Bandages|Perfect for types of small boo-boos. Temporarily Negates Bleed on a Body Part as long as the Damage ": {
-   "s": "built",
-   "where": "entry Adhesive Bandages (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Adhesive Bandages: the 10-or-less Bleed damage condition; one body part only (the partial table)"
   },
   "Items|Adhesive Surgical Tape|Passive | Body Adornment | OD: 1/1 | Wearable | Cost: 1 AP": {
    "s": "built",
    "where": "Adhesive Surgical Tape: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Adhesive Surgical Tape|Provides extra protection to Dressings and prevents them from being Removed or Targeted by Opponents": {
-   "s": "built",
-   "where": "entry Adhesive Surgical Tape (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Adhesive Surgical Tape: protecting dressings from being removed or targeted (the partial table)"
   },
   "Items|Compression Wrap|Passive | Body Adornment | OD: 10/10 | Wearable | Cost: 2 AP": {
    "s": "built",
@@ -5408,18 +5395,16 @@
    "where": "Rolled Gauze: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Rolled Gauze|Best used for really bad injuries. Temporarily Negates Bleed on a Body Part and Doubles All HP Recov": {
-   "s": "built",
-   "where": "entry Rolled Gauze (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Rolled Gauze: HP recovered doubled on its body part (the partial table)"
   },
   "Items|Povidone-Iodine Wipe|Active | OD: 1/1 | Held | Cost: 1 AP | Number of Uses: 1": {
    "s": "built",
    "where": "Povidone-Iodine Wipe: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Povidone-Iodine Wipe|Comes in individual, conveniently wrapped packaging. Reduces Bleed Damage to a Body Part down to 2.": {
-   "s": "built",
-   "where": "entry Povidone-Iodine Wipe (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Povidone-Iodine Wipe: setting the Bleed damage to 2 (Bleed is tracked by hand) (the partial table)"
   },
   "Items|Saline Solution Spray|Active | OD: 1/1 | Held | Cost: 1 AP | Number of Uses: 5": {
    "s": "built",
@@ -5513,64 +5498,52 @@
    "review": "entry"
   },
   "Items|Era|What Era they are Determines how it is Equipped and what Weapon they can be Equipped to. The Era of ": {
-   "s": "built",
-   "where": "entry Special Ammo (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table)"
   },
   "Items|Antiquated|Ammo such as Arrows, Stones, and Lead Balls belong in this category. 1 AP to Equip Ammo. Only One Am": {
-   "s": "built",
-   "where": "entry Special Ammo (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table)"
   },
   "Items|Modern|Ammo such as Bullets and Rockets belong in this category. 2 AP to Equip up to 20 Ammo to a Weapon.": {
-   "s": "built",
-   "where": "entry Special Ammo (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table)"
   },
   "Items|Energy|Ammo such as Flamer Fuel and Energy Cells belong in this category. 1 AP to Equip up to Any Amount of": {
-   "s": "built",
-   "where": "entry Special Ammo (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table)"
   },
   "Items|Trait|Each individual piece of Ammo can be given a Physical Trait or Imbued with a Pure Elemental.": {
-   "s": "built",
-   "where": "entry Special Ammo (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table)"
   },
   "Items|Trait|Below are the Physical Traits that can be given to Ammo:": {
-   "s": "built",
-   "where": "entry Special Ammo (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table)"
   },
   "Items|Trait|- Full Force": {
-   "s": "built",
-   "where": "entry Special Ammo (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table)"
   },
   "Items|Trait|- Up Close & Personal": {
-   "s": "built",
-   "where": "entry Special Ammo (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table)"
   },
   "Items|Trait|- Armor Piercing Blow": {
-   "s": "built",
-   "where": "entry Special Ammo (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table)"
   },
   "Items|Trait|- No Need For Spells": {
-   "s": "built",
-   "where": "entry Special Ammo (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table)"
   },
   "Items|Trait|- Quick Strike": {
-   "s": "built",
-   "where": "entry Special Ammo (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table)"
   },
   "Items|Trait|- Whirlwind Dance": {
-   "s": "built",
-   "where": "entry Special Ammo (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table)"
   },
   "Items|Total Max CD: 12/12|Protects:": {
    "s": "built",
@@ -11455,9 +11428,8 @@
    "review": "entry"
   },
   "Items|Earplugs|Opponents can Remove their Earplugs by Targeting them with a Grapple Roll.": {
-   "s": "built",
-   "where": "entry Earwear (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Earwear: opponents removing Earplugs with a Grapple; Headphones' Trait boosts (the partial table)"
   },
   "Items|Earmuffs|Passive | Outerwear | Weight: Feathery | OD: 5/5": {
    "s": "built",
@@ -11473,29 +11445,24 @@
    "where": "Earwear: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Headphones|Feel the rhythm! Listening to beats can help the Character groove their way to victory by improving ": {
-   "s": "built",
-   "where": "entry Earwear (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Earwear: opponents removing Earplugs with a Grapple; Headphones' Trait boosts (the partial table)"
   },
   "Items|Sensational Dancer|Her sexual rhythm cannot be stopped! No Penalty will be received when Targeted with a Successful Att": {
-   "s": "built",
-   "where": "entry Earwear (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Earwear: opponents removing Earplugs with a Grapple; Headphones' Trait boosts (the partial table)"
   },
   "Items|Battle Dancer|Their footwork is the hottest around! AP for Legs increased to +3.": {
-   "s": "built",
-   "where": "entry Earwear (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Earwear: opponents removing Earplugs with a Grapple; Headphones' Trait boosts (the partial table)"
   },
   "Items|The Art of War|The line between their dancing and combat skills has become indistinguishable. Any Custom Traits lab": {
-   "s": "built",
-   "where": "entry Earwear (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Earwear: opponents removing Earplugs with a Grapple; Headphones' Trait boosts (the partial table)"
   },
   "Items|Whirlwind Dance|Their movements are like a blur! They can Target Multiple Opponents within a Group and All Body Part": {
-   "s": "built",
-   "where": "entry Earwear (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Earwear: opponents removing Earplugs with a Grapple; Headphones' Trait boosts (the partial table)"
   },
   "Items|Hat|Passive | Over Adornment | Weight: Light | OD: 5/5": {
    "s": "built",
@@ -11517,9 +11484,8 @@
    "review": "entry"
   },
   "Items|Ranger|Riding experts. When riding on an Ally with Carry, they can make Evasion Rolls against Offensive Rol": {
-   "s": "built",
-   "where": "entry Hat (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Hat: Ranger, Sun, Cap, Chef, Clergy and Novelty effects; Ceremonial's conditions (its toggle is by hand) (the partial table)"
   },
   "Items|Military|Disciplined in waging war. +4 Attack and +4 Extra Physical Damage.": {
    "s": "built",
@@ -11527,59 +11493,48 @@
    "review": "entry"
   },
   "Items|Sun|Helps keep the Sun out of your eye. Sacratus Rolls against Head is Halved (Rounded Down).": {
-   "s": "built",
-   "where": "entry Hat (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Hat: Ranger, Sun, Cap, Chef, Clergy and Novelty effects; Ceremonial's conditions (its toggle is by hand) (the partial table)"
   },
   "Items|Cap|Wear it backwards to look extra cool. Doubles the Evasion Bonus from Rad Wheels.": {
-   "s": "built",
-   "where": "entry Hat (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Hat: Ranger, Sun, Cap, Chef, Clergy and Novelty effects; Ceremonial's conditions (its toggle is by hand) (the partial table)"
   },
   "Items|Chef|Skilled in the art of food. Turn Duration for Consumables made during a Rest with Brown Bagger are D": {
-   "s": "built",
-   "where": "entry Hat (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Hat: Ranger, Sun, Cap, Chef, Clergy and Novelty effects; Ceremonial's conditions (its toggle is by hand) (the partial table)"
   },
   "Items|Clergy|Heal those you met with the good word. All Vitakinesis Spells are Zero Mana when used with Incantati": {
-   "s": "built",
-   "where": "entry Hat (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Hat: Ranger, Sun, Cap, Chef, Clergy and Novelty effects; Ceremonial's conditions (its toggle is by hand) (the partial table)"
   },
   "Items|Ceremonial|Tears and smiles. +10 to Offensive and Reactionary Rolls. Will only come into Effect during Battle w": {
-   "s": "built",
-   "where": "entry Hat (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Hat: Ranger, Sun, Cap, Chef, Clergy and Novelty effects; Ceremonial's conditions (its toggle is by hand) (the partial table)"
   },
   "Items|Ceremonial|- One Opponent is Defeated.": {
-   "s": "built",
-   "where": "entry Hat (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Hat: Ranger, Sun, Cap, Chef, Clergy and Novelty effects; Ceremonial's conditions (its toggle is by hand) (the partial table)"
   },
   "Items|Ceremonial|- One Ally is Defeated.": {
-   "s": "built",
-   "where": "entry Hat (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Hat: Ranger, Sun, Cap, Chef, Clergy and Novelty effects; Ceremonial's conditions (its toggle is by hand) (the partial table)"
   },
   "Items|Ceremonial|- PP is Maxed.": {
-   "s": "built",
-   "where": "entry Hat (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Hat: Ranger, Sun, Cap, Chef, Clergy and Novelty effects; Ceremonial's conditions (its toggle is by hand) (the partial table)"
   },
   "Items|Ceremonial|- Last 3 Turns without taking Damage.": {
-   "s": "built",
-   "where": "entry Hat (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Hat: Ranger, Sun, Cap, Chef, Clergy and Novelty effects; Ceremonial's conditions (its toggle is by hand) (the partial table)"
   },
   "Items|Ceremonial|- Damage Opponent with Legs 3 Times without having them Bound.": {
-   "s": "built",
-   "where": "entry Hat (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Hat: Ranger, Sun, Cap, Chef, Clergy and Novelty effects; Ceremonial's conditions (its toggle is by hand) (the partial table)"
   },
   "Items|Ceremonial|- Have 3 Sustained Spells Active.": {
-   "s": "built",
-   "where": "entry Hat (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Hat: Ranger, Sun, Cap, Chef, Clergy and Novelty effects; Ceremonial's conditions (its toggle is by hand) (the partial table)"
   },
   "Items|Formal|A display of respect. +4 Resistance.": {
    "s": "built",
@@ -11592,9 +11547,8 @@
    "review": "entry"
   },
   "Items|Novelty|Just plain silly. Can be given Any One Item Effect from Any Held Ordinary Item. Effects that Cost AP": {
-   "s": "built",
-   "where": "entry Hat (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Hat: Ranger, Sun, Cap, Chef, Clergy and Novelty effects; Ceremonial's conditions (its toggle is by hand) (the partial table)"
   },
   "Items|Extra Storage|Passive | Over Adornment": {
    "s": "built",
@@ -11602,14 +11556,12 @@
    "review": "entry"
   },
   "Items|Extra Storage|It can be a hassle to lug around so many Items. Ease the Weight of your collection by stuffing them ": {
-   "s": "built",
-   "where": "entry Extra Storage (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Extra Storage: stored Items' weight halved, their protection, the size's Attack modifier when targeted (the partial table)"
   },
   "Items|Extra Storage|Placing an Item inside a Storage Item Cost 1 AP. Items cannot be Targeted once placed inside. If the": {
-   "s": "built",
-   "where": "entry Extra Storage (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Extra Storage: stored Items' weight halved, their protection, the size's Attack modifier when targeted (the partial table)"
   },
   "Items|Extra Storage|Only One can be chosen.": {
    "s": "built",
@@ -11617,24 +11569,20 @@
    "review": "entry"
   },
   "Items|Pouch|OD: 5/5 | Max Weight Limit: 4 | -10 Attack When Targeted": {
-   "s": "built",
-   "where": "entry Extra Storage (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Extra Storage: stored Items' weight halved, their protection, the size's Attack modifier when targeted (the partial table)"
   },
   "Items|Satchel|OD: 10/10 | Max Weight Limit: 8 | No Attack Penalty When Targeted": {
-   "s": "built",
-   "where": "entry Extra Storage (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Extra Storage: stored Items' weight halved, their protection, the size's Attack modifier when targeted (the partial table)"
   },
   "Items|Purse|OD: 20/20 | Max Weight Limit: 16 | +10 Attack When Targeted": {
-   "s": "built",
-   "where": "entry Extra Storage (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Extra Storage: stored Items' weight halved, their protection, the size's Attack modifier when targeted (the partial table)"
   },
   "Items|Backpack|OD: 40/40 | Max Weight Limit: 32 | +20 Attack When Targeted": {
-   "s": "built",
-   "where": "entry Extra Storage (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Extra Storage: stored Items' weight halved, their protection, the size's Attack modifier when targeted (the partial table)"
   },
   "Items|Tie|Passive | Overwear | Weight: Feathery | OD: 5/5": {
    "s": "built",
@@ -11669,9 +11617,8 @@
    "where": "Cape: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Cape|A symbol of freedom. When worn, Levitation and Flight will Cost 0 Mana when Cast on themself. While ": {
-   "s": "built",
-   "where": "entry Cape (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Cape: the Cape's own -20 Evasion when targeted (the partial table)"
   },
   "Items|Cape|Only One Cape can be Equipped to the Main Body at a time.": {
    "s": "built",
@@ -11722,39 +11669,32 @@
    "review": "entry"
   },
   "Items|OD: 4/4|Stylish and practical. Allows one to better grip Items without sacrificing mobility. Attacks from Op": {
-   "s": "built",
-   "where": "entry Gloves (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Gloves: Fingerless (no forced drop), Latex (blocking Balls effects) (the partial table)"
   },
   "Items|OD: 2/2|For medical use. Great for protecting oneself from bodily fluids during examination of genitals. +2 ": {
-   "s": "built",
-   "where": "entry Gloves (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Gloves: Fingerless (no forced drop), Latex (blocking Balls effects) (the partial table)"
   },
   "Items|OD: 2/2|- Aphrodisiac Cum": {
-   "s": "built",
-   "where": "entry Gloves (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Gloves: Fingerless (no forced drop), Latex (blocking Balls effects) (the partial table)"
   },
   "Items|OD: 2/2|- Brainwashing Cum": {
-   "s": "built",
-   "where": "entry Gloves (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Gloves: Fingerless (no forced drop), Latex (blocking Balls effects) (the partial table)"
   },
   "Items|OD: 2/2|- Invigorating Cum": {
-   "s": "built",
-   "where": "entry Gloves (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Gloves: Fingerless (no forced drop), Latex (blocking Balls effects) (the partial table)"
   },
   "Items|OD: 2/2|- Purifying Cum": {
-   "s": "built",
-   "where": "entry Gloves (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Gloves: Fingerless (no forced drop), Latex (blocking Balls effects) (the partial table)"
   },
   "Items|OD: 2/2|- Corrupting Cum": {
-   "s": "built",
-   "where": "entry Gloves (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Gloves: Fingerless (no forced drop), Latex (blocking Balls effects) (the partial table)"
   },
   "Items|OD: 8/8|Professionals love them. +5 Lewd against Cocks and Tentacles with Gloved Hand.": {
    "s": "built",
@@ -11785,14 +11725,12 @@
    "where": "Cufflink: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Cufflink|An elegant and practical piece of jewelry worn to keep shirt cuffs together. Double the Max Lower Ar": {
-   "s": "built",
-   "where": "entry Cufflink (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Cufflink: only Coats / Jackets; one per piece (the partial table)"
   },
   "Items|Cufflink|Only One Cufflink can be Equipped per Clothing. Cannot Target it with Attacks, but can be Taken.": {
-   "s": "built",
-   "where": "entry Cufflink (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Cufflink: only Coats / Jackets; one per piece (the partial table)"
   },
   "Items|Wristwatch|Passive | Overwear | Weight: Light | OD: 3/3": {
    "s": "built",
@@ -12454,9 +12392,8 @@
    "review": "entry"
   },
   "Items|Flashlight|A less obvious use is its ability to temporarily allow Apparition Characters to be affected by Physi": {
-   "s": "built",
-   "where": "entry Flashlight (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Flashlight: Apparitions affected by Physical Actions for 2 turns (the partial table)"
   },
   "Items|Cellphone|Active | Weight: Light | Held | OD: 1/1": {
    "s": "built",
@@ -12710,29 +12647,24 @@
    "review": "entry"
   },
   "Items|Mirror|Light | Minor": {
-   "s": "built",
-   "where": "entry Mirror (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Mirror: the Max Tier read from the weight (picked on the item) (the partial table)"
   },
   "Items|Mirror|Medium | Moderate": {
-   "s": "built",
-   "where": "entry Mirror (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Mirror: the Max Tier read from the weight (picked on the item) (the partial table)"
   },
   "Items|Mirror|Heavy | Major": {
-   "s": "built",
-   "where": "entry Mirror (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Mirror: the Max Tier read from the weight (picked on the item) (the partial table)"
   },
   "Items|Mirror|Cumbersome | Monumental": {
-   "s": "built",
-   "where": "entry Mirror (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Mirror: the Max Tier read from the weight (picked on the item) (the partial table)"
   },
   "Items|Mirror|Leaden | Magnificent": {
-   "s": "built",
-   "where": "entry Mirror (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Mirror: the Max Tier read from the weight (picked on the item) (the partial table)"
   },
   "Items|Mirror|Something to keep in mind; Spells that directly Target the Mirror will automatically Reflect back as": {
    "s": "built",
@@ -12749,14 +12681,12 @@
    "review": "entry"
   },
   "Items|Unrefined Gemstone|They can release the Elemental within the Gemstone for 1 AP at a Target, mimicking the same Elementa": {
-   "s": "built",
-   "where": "entry Unrefined Gemstone (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Unrefined Gemstone: releasing the absorbed action; the Corrupted damage-potential halving (the partial table)"
   },
   "Items|Unrefined Gemstone|Alternatively, they can keep the Gemstone charged with the Elemental. As long as it remains on their": {
-   "s": "built",
-   "where": "entry Unrefined Gemstone (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Unrefined Gemstone: releasing the absorbed action; the Corrupted damage-potential halving (the partial table)"
   },
   "Items|Unrefined Gemstone|The Type of Gemstone is what Determines what Elemental they can Absorb.": {
    "s": "built",
@@ -12808,9 +12738,8 @@
    "where": "Cross: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Cross|Stay back! This symbol of the Christian faith has buried itself deep within the Collective Unconscio": {
-   "s": "built",
-   "where": "entry Cross (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Cross: driving them Far (and double damage when they can't move) (the partial table)"
   },
   "Items|Cross|The Cross can forcibly Cancel Sustained Spells and is effective against those with the following Cha": {
    "s": "built",
@@ -13430,39 +13359,32 @@
    "review": "entry"
   },
   "Items|Spiritual Object|Each Spiritual Object is attuned to One Elemental. Combat Spells with them will always use the Eleme": {
-   "s": "built",
-   "where": "entry Spiritual Object (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Spiritual Object: its Elemental attunement and combinations (the partial table)"
   },
   "Items|Spiritual Object|Wand | Incendium": {
-   "s": "built",
-   "where": "entry Spiritual Object (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Spiritual Object: its Elemental attunement and combinations (the partial table)"
   },
   "Items|Spiritual Object|Cup | Nympha": {
-   "s": "built",
-   "where": "entry Spiritual Object (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Spiritual Object: its Elemental attunement and combinations (the partial table)"
   },
   "Items|Spiritual Object|Dagger | Ventus": {
-   "s": "built",
-   "where": "entry Spiritual Object (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Spiritual Object: its Elemental attunement and combinations (the partial table)"
   },
   "Items|Spiritual Object|Coin | Terra": {
-   "s": "built",
-   "where": "entry Spiritual Object (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Spiritual Object: its Elemental attunement and combinations (the partial table)"
   },
   "Items|Spiritual Object|Using Certain Spiritual Objects will create Additional Elementals to be used. Requires them to be Eq": {
-   "s": "built",
-   "where": "entry Spiritual Object (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Spiritual Object: its Elemental attunement and combinations (the partial table)"
   },
   "Items|Cup + Coin = Glacialis|All Four Spiritual Objects = Sacratus or Malignus": {
-   "s": "built",
-   "where": "entry Spiritual Object (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Spiritual Object: its Elemental attunement and combinations (the partial table)"
   },
   "Items|Iron Bell|Active | Weight: Light | Held | OD: 3/3 | Cost: 1 AP": {
    "s": "built",
@@ -15648,9 +15570,8 @@
    "review": "entry"
   },
   "Items|EMP Ray|Cybernetics | Disables Humanoid Mods and Prevents Non-Human Cybernetics from being used. Lasts 1 Tur": {
-   "s": "built",
-   "where": "entry EMP Ray (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "EMP Ray: Cybernetics, R.A.P.E, Mech Suit, Power Armor, Audio Recorder and Camera effects (the partial table)"
   },
   "Items|EMP Ray|Metallic Frame | Disables Traits. Lasts 1 Turn.": {
    "s": "built",
@@ -15658,19 +15579,16 @@
    "review": "entry"
   },
   "Items|EMP Ray|R.A.P.E | Disables One Roll chosen by Character. Lasts 1 Turn.": {
-   "s": "built",
-   "where": "entry EMP Ray (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "EMP Ray: Cybernetics, R.A.P.E, Mech Suit, Power Armor, Audio Recorder and Camera effects (the partial table)"
   },
   "Items|EMP Ray|Transformative Mech Suit Compact Mode | Prevents transformation to Mech Mode. Lasts 1 Turn.": {
-   "s": "built",
-   "where": "entry EMP Ray (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "EMP Ray: Cybernetics, R.A.P.E, Mech Suit, Power Armor, Audio Recorder and Camera effects (the partial table)"
   },
   "Items|EMP Ray|Transformative Mech Suit Mech Mode | Disables Roll Bonuses, Damage Bonuses, and switches C.O.C.B.L.O": {
-   "s": "built",
-   "where": "entry EMP Ray (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "EMP Ray: Cybernetics, R.A.P.E, Mech Suit, Power Armor, Audio Recorder and Camera effects (the partial table)"
   },
   "Items|EMP Ray|Tool Conversion: (Robotification Only) | Inflict 5 True Damage to All Body Parts.": {
    "s": "built",
@@ -15678,19 +15596,16 @@
    "review": "entry"
   },
   "Items|EMP Ray|Power Armor | Deactivated. Lasts 1 Turn.": {
-   "s": "built",
-   "where": "entry EMP Ray (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "EMP Ray: Cybernetics, R.A.P.E, Mech Suit, Power Armor, Audio Recorder and Camera effects (the partial table)"
   },
   "Items|EMP Ray|Audio Recorder | All Recordings are wiped.": {
-   "s": "built",
-   "where": "entry EMP Ray (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "EMP Ray: Cybernetics, R.A.P.E, Mech Suit, Power Armor, Audio Recorder and Camera effects (the partial table)"
   },
   "Items|EMP Ray|Professional Camera | Disables Item. Lasts 1 Turn.": {
-   "s": "built",
-   "where": "entry EMP Ray (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "EMP Ray: Cybernetics, R.A.P.E, Mech Suit, Power Armor, Audio Recorder and Camera effects (the partial table)"
   },
   "Items|EMP Ray|Cellphone | HP reduced to Zero.": {
    "s": "built",
@@ -15726,9 +15641,8 @@
    "where": "Gravity Drive: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Gravity Drive|Manipulates the direction of gravity on the wearer. Grants Feather Weight and Immunity to All Gyroki": {
-   "s": "built",
-   "where": "entry Gravity Drive (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Gravity Drive: Feather Weight while Airborne (the partial table)"
   },
   "Items|Magnetic Rise|Active | Weight: Medium | Wearable: Outerwear | OD: 10/10": {
    "s": "built",
@@ -15763,14 +15677,12 @@
    "review": "entry"
   },
   "Items|Scanner|Analyzes an Opponent and displays helpful information about Any Body Characteristics they have. Usin": {
-   "s": "built",
-   "where": "entry Augmented Reality Visor (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Augmented Reality Visor: Scanner and X-Ray; Thermal's blinding by fire / flash (the partial table)"
   },
   "Items|Scanner|The Player or GM of a Scanned Opponent, if they wish, can provide extra information about their Char": {
-   "s": "built",
-   "where": "entry Augmented Reality Visor (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Augmented Reality Visor: Scanner and X-Ray; Thermal's blinding by fire / flash (the partial table)"
   },
   "Items|Aim Assist|An advanced program capable of judging distance, potential discrepancies caused by wind drift, and m": {
    "s": "built",
@@ -15818,44 +15730,36 @@
    "review": "entry"
   },
   "Items|Thermal|Any use of the following either by them or Targeting them, regardless of Success, will overwhelm the": {
-   "s": "built",
-   "where": "entry Augmented Reality Visor (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Augmented Reality Visor: Scanner and X-Ray; Thermal's blinding by fire / flash (the partial table)"
   },
   "Items|Thermal|- Incendium: Pure": {
-   "s": "built",
-   "where": "entry Augmented Reality Visor (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Augmented Reality Visor: Scanner and X-Ray; Thermal's blinding by fire / flash (the partial table)"
   },
   "Items|Thermal|- Incendium: Corrupted": {
-   "s": "built",
-   "where": "entry Augmented Reality Visor (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Augmented Reality Visor: Scanner and X-Ray; Thermal's blinding by fire / flash (the partial table)"
   },
   "Items|Thermal|- Sacratus": {
-   "s": "built",
-   "where": "entry Augmented Reality Visor (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Augmented Reality Visor: Scanner and X-Ray; Thermal's blinding by fire / flash (the partial table)"
   },
   "Items|Thermal|- Shinobi No Jutsu: Flashbang": {
-   "s": "built",
-   "where": "entry Augmented Reality Visor (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Augmented Reality Visor: Scanner and X-Ray; Thermal's blinding by fire / flash (the partial table)"
   },
   "Items|Thermal|- Flasher": {
-   "s": "built",
-   "where": "entry Augmented Reality Visor (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Augmented Reality Visor: Scanner and X-Ray; Thermal's blinding by fire / flash (the partial table)"
   },
   "Items|X-Ray|Using high-energy electromagnetic radiation, the Visor can see through Characters and weak points in": {
-   "s": "built",
-   "where": "entry Augmented Reality Visor (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Augmented Reality Visor: Scanner and X-Ray; Thermal's blinding by fire / flash (the partial table)"
   },
   "Items|X-Ray|Can allow Character to inflict Broken and Concussed.": {
-   "s": "built",
-   "where": "entry Augmented Reality Visor (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Augmented Reality Visor: Scanner and X-Ray; Thermal's blinding by fire / flash (the partial table)"
   },
   "Items|X-Ray|C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular Shield)": {
    "s": "gap",
@@ -16073,9 +15977,8 @@
    "review": "entry"
   },
   "Items|Miscellaneous|The Beam itself is Invulnerable to Damage and those who have been caught can be pulled closer to the": {
-   "s": "built",
-   "where": "entry T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle) (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle): pulling the target closer, binding Apparitions / Incorporeal (the partial table)"
   },
   "Items|Miscellaneous|If the Character wishes to Target a Different Limb, they must first Disengage the Beam and Fire agai": {
    "s": "built",
@@ -16083,9 +15986,8 @@
    "review": "entry"
   },
   "Items|Miscellaneous|The Beam is capable of even Binding Apparitions and Characters under the effects of Incorporeal.": {
-   "s": "built",
-   "where": "entry T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle) (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle): pulling the target closer, binding Apparitions / Incorporeal (the partial table)"
   },
   "Items|Miscellaneous|C.A.P.T.U.R.E (Capsulize Atomic Portable Titanium Utilitarian Restrain Ellipsoid)": {
    "s": "gap",
@@ -16304,9 +16206,8 @@
    "review": "entry"
   },
   "Items|Suction Cups|Be careful! Opponents can Detach their Suction Cups with a Grapple Roll. If they Succeed, the User w": {
-   "s": "built",
-   "where": "entry Suction Cups (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Suction Cups: a Grapple detaching them (the partial table)"
   },
   "Items|Suction Cups|Milk cannot be collected if the Suction Cups are Detached or Destroyed.": {
    "s": "built",
@@ -16333,9 +16234,8 @@
    "review": "entry"
   },
   "Items|Pressure Tank|Pressure Tanks come in a variety of Sizes. The Heavier the Tank, the Higher the Amount of Milk can b": {
-   "s": "built",
-   "where": "entry Pressure Tank (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Pressure Tank: its own MJ store separate from the tracker; OD 0 losing the Milk (the partial table)"
   },
   "Items|Pressure Tank|Light | 100 | 20": {
    "s": "built",
@@ -16363,9 +16263,8 @@
    "review": "entry"
   },
   "Items|Pressure Tank|All Milk stored in a Tank will be Permanently Lost if its OD is Reduced to Zero.": {
-   "s": "built",
-   "where": "entry Pressure Tank (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Pressure Tank: its own MJ store separate from the tracker; OD 0 losing the Milk (the partial table)"
   },
   "Items|Milk Rifle|Active | Weight: Varies | Held | OD: Varies": {
    "s": "built",
@@ -16446,9 +16345,8 @@
    "review": "entry"
   },
   "Items|Milk Rifle|Orgasm | Any Sensitivity Roll, both Natural and Modified, 51 or Higher.": {
-   "s": "built",
-   "where": "entry D.R.A.I.N (Detain Remove Analyze Isolate Negate) (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "D.R.A.I.N (Detain Remove Analyze Isolate Negate): sprays on Orgasm; the random Special Status Effects on low rolls (the partial table)"
   },
   "Items|Milk Rifle|Additional Hits From DRAIN | Roll a Breast Sensitivity Roll with a -10 Modifier.": {
    "s": "built",
@@ -16456,9 +16354,8 @@
    "review": "entry"
   },
   "Items|Milk Rifle|Every Offensive, Evasion, Struggle, Barrier, and Shield Roll made by the Opponent has a Chance to in": {
-   "s": "built",
-   "where": "entry D.R.A.I.N (Detain Remove Analyze Isolate Negate) (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "D.R.A.I.N (Detain Remove Analyze Isolate Negate): sprays on Orgasm; the random Special Status Effects on low rolls (the partial table)"
   },
   "Items|4. Weakness|Rolling a Special Status Effect she already has will reset its 3 Turn Duration.": {
    "s": "built",
@@ -16560,8 +16457,8 @@
    "where": "Headwear and Collars target the Head; one Collar at a time (advanced2.js)"
   },
   "Items|Brainwashing Headphones|If the Opponent is afflicted with the Triggered Curse, the Headphones will instead directly speak th": {
-   "s": "built",
-   "where": "Headwear and Collars target the Head; one Collar at a time (advanced2.js)"
+   "s": "gap",
+   "why": "Brainwashing Headphones: the Triggered Curse amplification (the partial table)"
   },
   "Items|Brainwashing Headphones|Only One Brainwashing Headphones can be Placed on or Equipped to the Head at one time. Cannot be Pla": {
    "s": "built",
@@ -16776,24 +16673,20 @@
    "review": "entry"
   },
   "Items|Shock Collar|5. Ass | Twitching Rosebud | Threshold for Ejaculation for Cocks or Tentacles lowered Next Turn / Ca": {
-   "s": "built",
-   "where": "entry Shock Collar (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Shock Collar: Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption aren't applied (the partial table)"
   },
   "Items|Shock Collar|- 1 | Low Power | 20%": {
-   "s": "built",
-   "where": "entry Shock Collar (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Shock Collar: Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption aren't applied (the partial table)"
   },
   "Items|Shock Collar|- 2 | Mid Power | 40%": {
-   "s": "built",
-   "where": "entry Shock Collar (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Shock Collar: Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption aren't applied (the partial table)"
   },
   "Items|Shock Collar|- 3 | High Power | 60%": {
-   "s": "built",
-   "where": "entry Shock Collar (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Shock Collar: Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption aren't applied (the partial table)"
   },
   "Items|Shock Collar|6. Pussy | Forced To Squirt | Lose Mana. Roll to determine the amount lost.": {
    "s": "built",
@@ -16856,44 +16749,36 @@
    "review": "entry"
   },
   "Items|Shock Collar|Characters who possess the following will only be affected by High Power charges:": {
-   "s": "built",
-   "where": "entry Shock Collar (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Shock Collar: Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption aren't applied (the partial table)"
   },
   "Items|Shock Collar|- Fuzzy Fluff: Wooly": {
-   "s": "built",
-   "where": "entry Shock Collar (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Shock Collar: Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption aren't applied (the partial table)"
   },
   "Items|Shock Collar|- Elemental Imbalance: Fulgur Resistance": {
-   "s": "built",
-   "where": "entry Shock Collar (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Shock Collar: Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption aren't applied (the partial table)"
   },
   "Items|Shock Collar|- Elemental Resistance: Fulgur": {
-   "s": "built",
-   "where": "entry Shock Collar (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Shock Collar: Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption aren't applied (the partial table)"
   },
   "Items|Shock Collar|Characters who possess Immunity to Fulgur will be unaffected while those with Elemental Absorption: ": {
-   "s": "built",
-   "where": "entry Shock Collar (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Shock Collar: Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption aren't applied (the partial table)"
   },
   "Items|Shock Collar|- Low Power | +2": {
-   "s": "built",
-   "where": "entry Shock Collar (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Shock Collar: Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption aren't applied (the partial table)"
   },
   "Items|Shock Collar|- Mid Power | +4": {
-   "s": "built",
-   "where": "entry Shock Collar (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Shock Collar: Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption aren't applied (the partial table)"
   },
   "Items|Shock Collar|- High Power | +8": {
-   "s": "built",
-   "where": "entry Shock Collar (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Shock Collar: Ass (Ejaculation threshold) is a note; the Fulgur resistances, immunity and absorption aren't applied (the partial table)"
   },
   "Items|Shock Collar Remote|Active | Weight: Light | Held | OD 1/1": {
    "s": "built",
@@ -16999,9 +16884,8 @@
    "where": "Strap-On Gag: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Strap-On Gag|Make any useless mouth into something more worthwhile. Allows Characters to make Violate Rolls again": {
-   "s": "built",
-   "where": "entry Strap-On Gag (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Strap-On Gag: Violate Rolls against it and with the wearer's Head; Exotic / Cursed Dildo properties (the partial table)"
   },
   "Items|Strap-On Gag|Max Penetration: Stage 5. Prevents Oral Penetration and using Consumables.": {
    "s": "built",
@@ -17013,9 +16897,8 @@
    "where": "Funnel Gag: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Funnel Gag|Gulp it down. This interesting Gag has a Funnel attached to the mouthpiece to make the Wearer swallo": {
-   "s": "built",
-   "where": "entry Funnel Gag (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Funnel Gag: forced feeding of liquids, Semen and Milk through the funnel (the partial table)"
   },
   "Items|Funnel Gag|Prevents Oral Penetration and using Solid Consumables.": {
    "s": "built",
@@ -17056,34 +16939,28 @@
    "where": "Tentacle Gag: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Tentacle Gag|A living obstruction. Can perform One Violate Rolls and Ejaculate Once per Turn when Placed or Equip": {
-   "s": "built",
-   "where": "entry Tentacle Gag (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Tentacle Gag: its Violate's Ejaculation, PP and Balls Characteristic (the partial table)"
   },
   "Items|Tentacle Gag|- Aphrodisiac Cum": {
-   "s": "built",
-   "where": "entry Tentacle Gag (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Tentacle Gag: its Violate's Ejaculation, PP and Balls Characteristic (the partial table)"
   },
   "Items|Tentacle Gag|- Brainwashing Cum": {
-   "s": "built",
-   "where": "entry Tentacle Gag (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Tentacle Gag: its Violate's Ejaculation, PP and Balls Characteristic (the partial table)"
   },
   "Items|Tentacle Gag|- Invigorating Cum (Willing Only)": {
-   "s": "built",
-   "where": "entry Tentacle Gag (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Tentacle Gag: its Violate's Ejaculation, PP and Balls Characteristic (the partial table)"
   },
   "Items|Tentacle Gag|- Purifying Cum": {
-   "s": "built",
-   "where": "entry Tentacle Gag (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Tentacle Gag: its Violate's Ejaculation, PP and Balls Characteristic (the partial table)"
   },
   "Items|Tentacle Gag|- Corrupting Cum": {
-   "s": "built",
-   "where": "entry Tentacle Gag (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Tentacle Gag: its Violate's Ejaculation, PP and Balls Characteristic (the partial table)"
   },
   "Items|Tentacle Gag|Prevents Oral Penetration and using Consumables.": {
    "s": "built",
@@ -17140,34 +17017,28 @@
    "where": "Payload Vibrator: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Payload Vibrator|A Vibrator with a hollow inside filled with Semen. Injects a combination of Semen from One of the fo": {
-   "s": "built",
-   "where": "entry Payload Vibrator (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Payload Vibrator: the injected Semen's Balls Characteristic is applied by hand (the partial table)"
   },
   "Items|Payload Vibrator|- Aphrodisiac Cum": {
-   "s": "built",
-   "where": "entry Payload Vibrator (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Payload Vibrator: the injected Semen's Balls Characteristic is applied by hand (the partial table)"
   },
   "Items|Payload Vibrator|- Brainwashing Cum": {
-   "s": "built",
-   "where": "entry Payload Vibrator (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Payload Vibrator: the injected Semen's Balls Characteristic is applied by hand (the partial table)"
   },
   "Items|Payload Vibrator|- Invigorating Cum (Willing Only)": {
-   "s": "built",
-   "where": "entry Payload Vibrator (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Payload Vibrator: the injected Semen's Balls Characteristic is applied by hand (the partial table)"
   },
   "Items|Payload Vibrator|- Purifying Cum": {
-   "s": "built",
-   "where": "entry Payload Vibrator (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Payload Vibrator: the injected Semen's Balls Characteristic is applied by hand (the partial table)"
   },
   "Items|Payload Vibrator|- Corrupting Cum": {
-   "s": "built",
-   "where": "entry Payload Vibrator (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Payload Vibrator: the injected Semen's Balls Characteristic is applied by hand (the partial table)"
   },
   "Items|Payload Vibrator|This occurs upon the Character Orgasming (56 Sensitivity Roll or Higher) or Ejaculating. Only has en": {
    "s": "built",
@@ -17386,34 +17257,28 @@
    "review": "entry"
   },
   "Items|Silicone Butt Plug|Feathery | +1 | 0 | 5": {
-   "s": "built",
-   "where": "entry Silicone Butt Plug (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Silicone Butt Plug: the Violate penalty by size (the partial table)"
   },
   "Items|Silicone Butt Plug|Light | +2 | 4 | 10": {
-   "s": "built",
-   "where": "entry Silicone Butt Plug (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Silicone Butt Plug: the Violate penalty by size (the partial table)"
   },
   "Items|Silicone Butt Plug|Medium | +4 | 8 | 15": {
-   "s": "built",
-   "where": "entry Silicone Butt Plug (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Silicone Butt Plug: the Violate penalty by size (the partial table)"
   },
   "Items|Silicone Butt Plug|Heavy | +8 | 12 | 20": {
-   "s": "built",
-   "where": "entry Silicone Butt Plug (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Silicone Butt Plug: the Violate penalty by size (the partial table)"
   },
   "Items|Silicone Butt Plug|Cumbersome | +16 | 16 | 25": {
-   "s": "built",
-   "where": "entry Silicone Butt Plug (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Silicone Butt Plug: the Violate penalty by size (the partial table)"
   },
   "Items|Silicone Butt Plug|Leaden | +32 | 20 | 30": {
-   "s": "built",
-   "where": "entry Silicone Butt Plug (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Silicone Butt Plug: the Violate penalty by size (the partial table)"
   },
   "Items|Crystal Butt Plug|Active | Initiated By Violate | Weight: Medium | Insertable: Ass | Max Penetration Stage: 5 | OD 20/": {
    "s": "built",
@@ -17507,9 +17372,8 @@
    "where": "Handcuffs: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Handcuffs|Prevents idle hands from acting out. Can be used to shackle One Arm or Leg to something in the Envir": {
-   "s": "built",
-   "where": "entry Handcuffs (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Handcuffs: shackling a limb to the environment (no position change) (the partial table)"
   },
   "Items|Handcuffs|Equipped Protective Gear or Armor on Upper Limbs will prevent Handcuffs from being Placed or Worn.": {
    "s": "built",
@@ -17564,9 +17428,8 @@
    "review": "entry"
   },
   "Items|Special Key|Paired Pacification Equipment must be Unlocked before they can be Placed or Equipped. Below is a lis": {
-   "s": "built",
-   "where": "entry Special Key (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Special Key: pieces must be unlocked before they can be placed (the partial table)"
   },
   "Items|Rope|Active & Passive | Initiated By Grapple | Weight: Heavy | Wearable: Over Adornment | Roll Strength: ": {
    "s": "built",
@@ -17588,23 +17451,20 @@
    "review": "entry"
   },
   "Items|Rope|Those who are more skilled can lasso Near and Far Characters. Can be used to Bind One Limb of a Near": {
-   "s": "built",
-   "where": "entry Rope (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Rope: the lasso (bind a Near limb, pull a Far character, Knock Down) (the partial table)"
   },
   "Items|Rope|Pulling will inflict Knock Down unless the Character is Immune. Cannot pull Lead Weight Characters. ": {
-   "s": "built",
-   "where": "entry Rope (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Rope: the lasso (bind a Near limb, pull a Far character, Knock Down) (the partial table)"
   },
   "Items|Hardening Glue|Active | Initiated By Grapple | Weight: Light | Held | Roll Strength: 70 | OD 1/1 (When used: OD 30/": {
    "s": "built",
    "where": "Hardening Glue: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Hardening Glue|A small pouch filled with a powdery substance. Can be used to restrain One Limb. Becomes an incredib": {
-   "s": "built",
-   "where": "entry Hardening Glue (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Hardening Glue: destroyed when the Grapple placing it fails; its OD rising to 30 (the partial table)"
   },
   "Items|Hardening Glue|Any Successful Attack against it while a Character is carrying it will cause it to preemptively expl": {
    "s": "built",
@@ -17621,38 +17481,32 @@
    "where": "Steel Chains: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Steel Chains|Reliable solid metal bindings. They are stronger than Rope, but more unwieldy to use. -20 Grapple wh": {
-   "s": "built",
-   "where": "entry Steel Chains (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Steel Chains: binding several limbs, the lasso and pulling (the partial table)"
   },
   "Items|Steel Chains|Any Arms Or Legs Bound | Restrain the Bound Arm or Leg along with the remainder.": {
-   "s": "built",
-   "where": "entry Steel Chains (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Steel Chains: binding several limbs, the lasso and pulling (the partial table)"
   },
   "Items|Steel Chains|Evasion Disabled | Restrain All Limbs.": {
-   "s": "built",
-   "where": "entry Steel Chains (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Steel Chains: binding several limbs, the lasso and pulling (the partial table)"
   },
   "Items|Steel Chains|Those who are more skilled can lasso Near and Far Characters. Can be used to Bind One Limb of a Near": {
-   "s": "built",
-   "where": "entry Steel Chains (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Steel Chains: binding several limbs, the lasso and pulling (the partial table)"
   },
   "Items|Steel Chains|Pulling will inflict Knock Down unless the Character is Immune. Cannot pull Lead Weight Characters. ": {
-   "s": "built",
-   "where": "entry Steel Chains (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Steel Chains: binding several limbs, the lasso and pulling (the partial table)"
   },
   "Items|Bodysack|Active & Passive | Initiated By Grapple | Weight: Heavy | Wearable: Over Adornment | Roll Strength: ": {
    "s": "built",
    "where": "Bodysack: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Bodysack|Stuff a Character inside and carry them away. It can be either thrown over their Top Half or slipped": {
-   "s": "built",
-   "where": "entry Bodysack (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Bodysack: stuffing them in fully (2 AP), simultaneous Escape Rolls (the partial table)"
   },
   "Items|Bodysack|Certain Body Parts will be Bound Depending on whether they start with the Top or Bottom Half.": {
    "s": "built",
@@ -17705,9 +17559,8 @@
    "review": "entry"
   },
   "Items|Bodysack|Regardless of which is picked, the Character being sacked needs to make Simultaneous Successful Esca": {
-   "s": "built",
-   "where": "entry Bodysack (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Bodysack: stuffing them in fully (2 AP), simultaneous Escape Rolls (the partial table)"
   },
   "Items|Bodysack|The Mana Cost with Barrier Burst would be 100 at Half and 200 when Equipped.": {
    "s": "built",
@@ -17729,9 +17582,8 @@
    "review": "entry"
   },
   "Items|Titanium Carbon Fiber Net|The Mana Cost with Barrier Burst would be 200.": {
-   "s": "built",
-   "where": "entry Titanium Carbon Fiber Net (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Titanium Carbon Fiber Net: the Barrier Burst cost (and the four simultaneous Escape Rolls) (the partial table)"
   },
   "Items|Paddle|Active | Initiated By Lewd | Weight: Medium | Held | OD 3/3": {
    "s": "built",
@@ -17793,9 +17645,8 @@
    "review": "entry"
   },
   "Items|Attack|Can Damage Clothing and force the Opponent to make a Sensitivity Roll with a -20 Modifier. Sensitivi": {
-   "s": "built",
-   "where": "entry Leather Bullwhip (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Leather Bullwhip: Grapple: bind and pull; the Armor Piece exception (the partial table)"
   },
   "Items|Lewd|-50 Lewd when used, but if it connects, the Opponent will be forced to make Three Sensitivity Rolls ": {
    "s": "built",
@@ -17803,14 +17654,12 @@
    "review": "entry"
   },
   "Items|Grapple|Can be used to Bind One Limb of a Near Character or Target Far Character and pull them Near for 1 AP": {
-   "s": "built",
-   "where": "entry Leather Bullwhip (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Leather Bullwhip: Grapple: bind and pull; the Armor Piece exception (the partial table)"
   },
   "Items|Grapple|Pulling will inflict Knock Down unless the Character is Immune. Cannot pull Lead Weight Characters.": {
-   "s": "built",
-   "where": "entry Leather Bullwhip (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Leather Bullwhip: Grapple: bind and pull; the Armor Piece exception (the partial table)"
   },
   "Items|Something of Note|Passive | Weight: Varies | Held, Wearable, or Insertable | OD: Varies": {
    "s": "built",
@@ -22722,19 +22571,16 @@
    "review": "entry"
   },
   "Body|Requires Agreeable, Subservient, or Beta|Sticks & Stones | 10 Damage.": {
-   "s": "built",
-   "where": "entry Codependency (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Codependency: the increased potency of voice effects on them isn't applied (the partial table)"
   },
   "Body|Requires Agreeable, Subservient, or Beta|Come Get Some | Affects Character if Ally is Targeted.": {
-   "s": "built",
-   "where": "entry Codependency (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Codependency: the increased potency of voice effects on them isn't applied (the partial table)"
   },
   "Body|Requires Agreeable, Subservient, or Beta|Seductive Whisper | Two Sensitivity Rolls.": {
-   "s": "built",
-   "where": "entry Codependency (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Codependency: the increased potency of voice effects on them isn't applied (the partial table)"
   },
   "Body|Requires Agreeable, Subservient, or Beta|Attack Order | Double Bonuses.": {
    "s": "built",
@@ -22742,39 +22588,32 @@
    "review": "entry"
   },
   "Body|Requires Agreeable, Subservient, or Beta|Hypnotic Suggestion | Must make Two Successful Resistance Rolls.": {
-   "s": "built",
-   "where": "entry Codependency (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Codependency: the increased potency of voice effects on them isn't applied (the partial table)"
   },
   "Body|Requires Agreeable, Subservient, or Beta|Honeyed Words | Resistance Roll is Halved (Rounded Down).": {
-   "s": "built",
-   "where": "entry Codependency (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Codependency: the increased potency of voice effects on them isn't applied (the partial table)"
   },
   "Body|Requires Agreeable, Subservient, or Beta|Hypnagogic Tone | Resistance Penalty is Doubled.": {
-   "s": "built",
-   "where": "entry Codependency (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Codependency: the increased potency of voice effects on them isn't applied (the partial table)"
   },
   "Body|Requires Agreeable, Subservient, or Beta|Help Me | Waste Extra 1 AP using helpful Spells on Opponents.": {
-   "s": "built",
-   "where": "entry Codependency (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Codependency: the increased potency of voice effects on them isn't applied (the partial table)"
   },
   "Body|Requires Agreeable, Subservient, or Beta|Command | Each Success will give -10 Resistance against future Commands. Penalties are Cumulative an": {
-   "s": "built",
-   "where": "entry Codependency (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Codependency: the increased potency of voice effects on them isn't applied (the partial table)"
   },
   "Body|Requires Agreeable, Subservient, or Beta|Task | -10 Resistance while Active.": {
-   "s": "built",
-   "where": "entry Codependency (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Codependency: the increased potency of voice effects on them isn't applied (the partial table)"
   },
   "Body|Requires Agreeable, Subservient, or Beta|Triggered | Effects are Doubled.": {
-   "s": "built",
-   "where": "entry Codependency (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Codependency: the increased potency of voice effects on them isn't applied (the partial table)"
   },
   "Body|Requires Agreeable, Subservient, or Beta|They love servicing their Allies. The Character is free to become a Tool for their Allies. This will": {
    "s": "text",
@@ -22817,19 +22656,16 @@
    "review": "entry"
   },
   "Body|Requires Assertive, Commanding, or Alpha|- Trance Goggles": {
-   "s": "built",
-   "where": "entry Possessive (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Possessive: protection against Curse effects / equipment and the claimed-ally protection aren't applied (the partial table)"
   },
   "Body|Requires Assertive, Commanding, or Alpha|- Brainwashing Headphones": {
-   "s": "built",
-   "where": "entry Possessive (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Possessive: protection against Curse effects / equipment and the claimed-ally protection aren't applied (the partial table)"
   },
   "Body|Requires Assertive, Commanding, or Alpha|- Obedience Collar": {
-   "s": "built",
-   "where": "entry Possessive (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Possessive: protection against Curse effects / equipment and the claimed-ally protection aren't applied (the partial table)"
   },
   "Body|Requires Assertive, Commanding, or Alpha|Failing will still allow their Ally to make a Resistance Roll of their own, but will weaken their ow": {
    "s": "built",
@@ -22837,59 +22673,48 @@
    "review": "entry"
   },
   "Body|Requires Assertive, Commanding, or Alpha|This protection can be strengthened by fully taking their Ally for themselves. This can be done thro": {
-   "s": "built",
-   "where": "entry Possessive (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Possessive: protection against Curse effects / equipment and the claimed-ally protection aren't applied (the partial table)"
   },
   "Body|Requires Assertive, Commanding, or Alpha|- Challenging an Ally to a fight and Defeating them.": {
-   "s": "built",
-   "where": "entry Possessive (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Possessive: protection against Curse effects / equipment and the claimed-ally protection aren't applied (the partial table)"
   },
   "Body|Requires Assertive, Commanding, or Alpha|- Use of Heroine Fallen or Heroic Brainwashing.": {
-   "s": "built",
-   "where": "entry Possessive (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Possessive: protection against Curse effects / equipment and the claimed-ally protection aren't applied (the partial table)"
   },
   "Body|Requires Assertive, Commanding, or Alpha|- Transforming them into a Tool.": {
-   "s": "built",
-   "where": "entry Possessive (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Possessive: protection against Curse effects / equipment and the claimed-ally protection aren't applied (the partial table)"
   },
   "Body|Requires Assertive, Commanding, or Alpha|Once the deed is done, Opponents will no longer be able affect Near Allies with the following:": {
-   "s": "built",
-   "where": "entry Possessive (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Possessive: protection against Curse effects / equipment and the claimed-ally protection aren't applied (the partial table)"
   },
   "Body|Requires Assertive, Commanding, or Alpha|- All Enthrallment Traits": {
-   "s": "built",
-   "where": "entry Possessive (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Possessive: protection against Curse effects / equipment and the claimed-ally protection aren't applied (the partial table)"
   },
   "Body|Requires Assertive, Commanding, or Alpha|- Command": {
-   "s": "built",
-   "where": "entry Possessive (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Possessive: protection against Curse effects / equipment and the claimed-ally protection aren't applied (the partial table)"
   },
   "Body|Requires Assertive, Commanding, or Alpha|- Task": {
-   "s": "built",
-   "where": "entry Possessive (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Possessive: protection against Curse effects / equipment and the claimed-ally protection aren't applied (the partial table)"
   },
   "Body|Requires Assertive, Commanding, or Alpha|- Trance Goggles #2": {
-   "s": "built",
-   "where": "entry Possessive (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Possessive: protection against Curse effects / equipment and the claimed-ally protection aren't applied (the partial table)"
   },
   "Body|Requires Assertive, Commanding, or Alpha|- Brainwashing Headphones #2": {
-   "s": "built",
-   "where": "entry Possessive (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Possessive: protection against Curse effects / equipment and the claimed-ally protection aren't applied (the partial table)"
   },
   "Body|Requires Assertive, Commanding, or Alpha|- Obedience Collar #2": {
-   "s": "built",
-   "where": "entry Possessive (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Possessive: protection against Curse effects / equipment and the claimed-ally protection aren't applied (the partial table)"
   },
   "Body|Requires Assertive, Commanding, or Alpha|Through sheer force of will, they are capable of powering through anything. Only the weak try to dod": {
    "s": "built",
@@ -22912,9 +22737,8 @@
    "review": "entry"
   },
   "Body|Requires Assertive, Commanding, or Alpha|Don't relent. They asked for it after all. All Pacification Equipment initiated by Lewd or Violate c": {
-   "s": "built",
-   "where": "entry Rough Master (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Massage Therapist / Rough Master: only logged when they apply Pacification Equipment; no roll flow for the option (the partial table)"
   },
   "Body|(Choose No More than One)|Bald | 0 Mana": {
    "s": "built",
@@ -23350,19 +23174,16 @@
    "where": "Spiral Pupils: meta line (requirements and costs read from it)"
   },
   "Body|Spiral Pupils|Look into my Eyes. The following are Improved when used alongside Spiral Pupils. They must remain Ne": {
-   "s": "built",
-   "where": "entry Spiral Pupils (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Spiral Pupils: the listed improvements (besides Hypnagogic Tone and Hibernate) and cancelling on Evasion / Shield / Barrier aren't applied (the partial table)"
   },
   "Body|Spiral Pupils|Hypnotic Suggestion | Resistance Rolls from Opponents Cost an Additional +1 AP.": {
-   "s": "built",
-   "where": "entry Spiral Pupils (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Spiral Pupils: the listed improvements (besides Hypnagogic Tone and Hibernate) and cancelling on Evasion / Shield / Barrier aren't applied (the partial table)"
   },
   "Body|Spiral Pupils|Honeyed Words | Opponents feel compelled to remain Near them for 3 Turns.": {
-   "s": "built",
-   "where": "entry Spiral Pupils (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Spiral Pupils: the listed improvements (besides Hypnagogic Tone and Hibernate) and cancelling on Evasion / Shield / Barrier aren't applied (the partial table)"
   },
   "Body|Spiral Pupils|Hypnagogic Tone | Resistance Penalty Increased to -10.": {
    "s": "built",
@@ -23370,9 +23191,8 @@
    "review": "entry"
   },
   "Body|Spiral Pupils|Help Me | Opponents can be forced to Cast Two Spells.": {
-   "s": "built",
-   "where": "entry Spiral Pupils (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Spiral Pupils: the listed improvements (besides Hypnagogic Tone and Hibernate) and cancelling on Evasion / Shield / Barrier aren't applied (the partial table)"
   },
   "Body|Spiral Pupils|Hibernate | Additional +1 Stage Advancement if the Opponent Rolls below 50.": {
    "s": "built",
@@ -23380,34 +23200,28 @@
    "review": "entry"
   },
   "Body|Spiral Pupils|Heart Knight | Can be Cast as an Immendate Spell that lasts until the Battle has Ended or they Remov": {
-   "s": "built",
-   "where": "entry Spiral Pupils (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Spiral Pupils: the listed improvements (besides Hypnagogic Tone and Hibernate) and cancelling on Evasion / Shield / Barrier aren't applied (the partial table)"
   },
   "Body|Spiral Pupils|Brainwashing Headphones | Penalties are Doubled.": {
-   "s": "built",
-   "where": "entry Spiral Pupils (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Spiral Pupils: the listed improvements (besides Hypnagogic Tone and Hibernate) and cancelling on Evasion / Shield / Barrier aren't applied (the partial table)"
   },
   "Body|Spiral Pupils|Obedience Collar | Orders given to a Collared Opponent will be Rolled with a 200 Sided Dice.": {
-   "s": "built",
-   "where": "entry Spiral Pupils (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Spiral Pupils: the listed improvements (besides Hypnagogic Tone and Hibernate) and cancelling on Evasion / Shield / Barrier aren't applied (the partial table)"
   },
   "Body|Spiral Pupils|Command | Resistance Rolls from Opponents are Halved (Rounded Down).": {
-   "s": "built",
-   "where": "entry Spiral Pupils (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Spiral Pupils: the listed improvements (besides Hypnagogic Tone and Hibernate) and cancelling on Evasion / Shield / Barrier aren't applied (the partial table)"
   },
   "Body|Spiral Pupils|Task | HP, Mana, and SP cannot be Recovered by Any Means until the Task is Completed or Canceled.": {
-   "s": "built",
-   "where": "entry Spiral Pupils (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Spiral Pupils: the listed improvements (besides Hypnagogic Tone and Hibernate) and cancelling on Evasion / Shield / Barrier aren't applied (the partial table)"
   },
   "Body|Spiral Pupils|Triggered | Every Successful Activation will lower Resistance by -1. This is Permanent until Trigger": {
-   "s": "built",
-   "where": "entry Spiral Pupils (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Spiral Pupils: the listed improvements (besides Hypnagogic Tone and Hibernate) and cancelling on Evasion / Shield / Barrier aren't applied (the partial table)"
   },
   "Body|Spiral Pupils|Both Characters must be able to see each other. Those who are Headless or have Blind Savant are outr": {
    "s": "built",
@@ -23488,14 +23302,12 @@
    "review": "entry"
   },
   "Body|Blind Savant|- Shinobi No Jutsu: Smoke bomb | Flashbang | Fake Threat": {
-   "s": "built",
-   "where": "entry Blind Savant (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Blind Savant: Smoke Bomb / Flashbang and Bael have no code path for the immunity (the partial table)"
   },
   "Body|Blind Savant|- Bael: True Invisibility": {
-   "s": "built",
-   "where": "entry Blind Savant (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Blind Savant: Smoke Bomb / Flashbang and Bael have no code path for the immunity (the partial table)"
   },
   "Body|Blind Savant|- Void": {
    "s": "built",
@@ -24393,9 +24205,8 @@
    "review": "entry"
   },
   "Body|Sensational Dancer|While she is on top, All Attack, Lewd, Struggle, Escape, and Violate Rolls for the Opponent she is d": {
-   "s": "built",
-   "where": "entry Sensational Dancer (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Sensational Dancer: it doesn't end when she stops riding (removed by hand) (the partial table)"
   },
   "Body|Reckless Desire|Requires Slippery Entrance, Dripping Wet Pussy, or Drooling Hole": {
    "s": "built",
@@ -25542,34 +25353,28 @@
    "review": "entry"
   },
   "Body|Willing|| 10 Dice | 25 Dice | 50 Dice | 75 Dice | 100 Dice": {
-   "s": "built",
-   "where": "entry Quick Shot (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Quick Shot: the Willing Ejaculation table (one row better) isn't applied (the partial table)"
   },
   "Body|Willing|1 Roll | Top 20 % | 9 - 10 Roll | 21 - 25 Roll | 41 - 50 Roll | 61 - 75 Roll | 81 - 100 Roll": {
-   "s": "built",
-   "where": "entry Quick Shot (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Quick Shot: the Willing Ejaculation table (one row better) isn't applied (the partial table)"
   },
   "Body|Willing|2 Rolls | Top 40 % | 7 - 10 Roll | 16 - 25 Roll | 31 - 50 Roll | 46 - 75 Roll | 61-100 Roll": {
-   "s": "built",
-   "where": "entry Quick Shot (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Quick Shot: the Willing Ejaculation table (one row better) isn't applied (the partial table)"
   },
   "Body|Willing|3 Rolls | Top 60 % | 5 - 10 Roll | 11 - 25 Roll | 21 - 50 Roll | 31 - 75 Roll | 41 - 100 Roll": {
-   "s": "built",
-   "where": "entry Quick Shot (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Quick Shot: the Willing Ejaculation table (one row better) isn't applied (the partial table)"
   },
   "Body|Willing|4 Rolls | Top 80 % | 3 - 10 Roll | 6 - 25 Roll | 11 - 50 Roll | 16 - 75 Roll | 21 - 100 Roll": {
-   "s": "built",
-   "where": "entry Quick Shot (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Quick Shot: the Willing Ejaculation table (one row better) isn't applied (the partial table)"
   },
   "Body|Willing|5 Rolls | 100 % | All | All | All | All | All": {
-   "s": "built",
-   "where": "entry Quick Shot (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Quick Shot: the Willing Ejaculation table (one row better) isn't applied (the partial table)"
   },
   "Body|Cost: 1 AP & PP|This questionable technique will allow them to Ejaculate and spray Semen from a distance without the": {
    "s": "built",
@@ -25822,9 +25627,8 @@
    "review": "entry"
   },
   "Body|Heroine / Villain / Distinguished Only|Outside | +2": {
-   "s": "built",
-   "where": "entry Corrupting Cum (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Purifying / Corrupting Cum: Semen landing Outside, and the Draconic Spirit origins (no origin choice on the sheet) (the partial table)"
   },
   "Body|Heroine / Villain / Distinguished Only|Oral | +4": {
    "s": "built",
@@ -25861,9 +25665,8 @@
    "review": "entry"
   },
   "Body|Damage|- Draconic Spirit: Eastern Origins": {
-   "s": "built",
-   "where": "entry Corrupting Cum (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Purifying / Corrupting Cum: Semen landing Outside, and the Draconic Spirit origins (no origin choice on the sheet) (the partial table)"
   },
   "Body|Damage|Damage inflicted is Determined by where the Semen was deposited. #2": {
    "s": "built",
@@ -25871,9 +25674,8 @@
    "review": "entry"
   },
   "Body|Damage|Outside | 2 #2": {
-   "s": "built",
-   "where": "entry Corrupting Cum (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Purifying / Corrupting Cum: Semen landing Outside, and the Draconic Spirit origins (no origin choice on the sheet) (the partial table)"
   },
   "Body|Damage|Oral | 5 #2": {
    "s": "built",
@@ -31194,9 +30996,8 @@
    "review": "entry"
   },
   "Body|Egg Laying Tentacle|All Copies will have 1 HP for All Body Parts and No Traits / Koinos Kosmos Characteristics.": {
-   "s": "built",
-   "where": "entry Egg Laying Tentacle (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Egg Laying Tentacle: what the laid Eggs become (the copies) is applied by hand (the partial table)"
   },
   "Body|Egg Laying Tentacle|Once the Opponent has given birth to 5 Eggs, any remaining inside them that are still growing or are": {
    "s": "built",
@@ -31565,9 +31366,8 @@
    "review": "entry"
   },
   "Soul|Combat Spells|The Penalties for gaining Combat Spells from Polemokinesis are Doubled. Choosing All Three Penalties": {
-   "s": "built",
-   "where": "entry One Spell Pony (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "One Spell Pony: doubled Polemokinesis penalties and the guaranteed-status option (the partial table)"
   },
   "Soul|Mana Barrier|Only One Specialization can be chosen.": {
    "s": "built",
@@ -32958,9 +32758,8 @@
    "review": "entry"
   },
   "Soul|Immortal|- Have their AP Reduced to Zero.": {
-   "s": "built",
-   "where": "entry Immortal (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Immortal: \"AP reduced to 0\" counts only when their turn starts with 0 AP (the partial table)"
   },
   "Soul|Immortal|- Reach 1000 PP.": {
    "s": "built",
@@ -33820,9 +33619,8 @@
    "review": "entry"
   },
   "Soul|Corruption Points Earned: -10|Charity Better to give than receive. Items given to Allies will have their Damage, ID, and MM Double": {
-   "s": "built",
-   "where": "entry Virtue Embodiment (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Virtue Embodiment (Charity): the given item's MM isn't doubled (the partial table)"
   },
   "Soul|Corruption Points Earned: -10|Diligence Encourage effort. Allies gain +1 AP for their Turn Every Time the Character makes a Roll w": {
    "s": "built",
@@ -33880,9 +33678,8 @@
    "review": "entry"
   },
   "Soul|Corruption Points Earned: +10|Envy Always wanting what others have. The Default methods for gaining SP do not apply. Instead, +4 S": {
-   "s": "built",
-   "where": "entry Sin Embodiment (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Sin Embodiment (Envy): triggering Curses on others, and switching off the default ways of gaining SP (the partial table)"
   },
   "Soul|Corruption Points Earned: +10|Incompatible with Virtue Embodiment.": {
    "s": "built",
@@ -36845,9 +36642,8 @@
    "review": "entry"
   },
   "Soul|Condition For A Successful Roll|Anything that is triggered by Rolling in the Top Twenty Percentage of their Dice Size will instead A": {
-   "s": "built",
-   "where": "entry Popularity Contest (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Popularity Contest: top / bottom 20 % triggers following success / failure aren't applied (the partial table)"
   },
   "Soul|Style Is Substance|The Character is in tune with the fashion world, to the point their sense of Style ebbs and flows wi": {
    "s": "built",
@@ -36975,14 +36771,12 @@
    "review": "entry"
   },
   "Soul|Bonus|All SP gained during Battle and Level Up is Doubled.": {
-   "s": "built",
-   "where": "entry Style Is Substance (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Style Is Substance: Flavor of the Moment (SP gains doubled / none) is only reported (the partial table)"
   },
   "Soul|Penalty|SP cannot be gained during Battle and Level Up.": {
-   "s": "built",
-   "where": "entry Style Is Substance (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Style Is Substance: Flavor of the Moment (SP gains doubled / none) is only reported (the partial table)"
   },
   "Soul|Aesthetic Weight|The thickness and shape of Clothing can make quite the difference in its Aesthetic Weight. They will": {
    "s": "built",
@@ -38424,9 +38218,8 @@
    "review": "entry"
   },
   "Soul|Otherworldly Entity|- Any Spell Tier can be Cast.": {
-   "s": "built",
-   "where": "entry Otherworldly Entity (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Otherworldly Entity: \"any Spell Tier\" isn't enforced (the partial table)"
   },
   "Soul|Otherworldly Entity|- Can freely pick whether to inflict Physical or Spell Damage. Both inflict True Damage.": {
    "s": "built",
@@ -45286,9 +45079,8 @@
    "review": "entry"
   },
   "Magic|Phantom Pain|If the Caster is Successful, the Targeted Body Part will gain the Same Penalties as if it had been r": {
-   "s": "built",
-   "where": "entry Phantom Pain (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Phantom Pain: the body part's 0-HP penalties are only noted (the partial table)"
   },
   "Magic|Phantom Pain|Opponents afflicted with Phantom Pain can make a Resistance Roll Once per Turn against the Original ": {
    "s": "built",
@@ -49279,9 +49071,8 @@
    "review": "entry"
   },
   "Magic|Suckle|When used, Suckle will force the Lactating Target to make a Nipple Sensitivity Roll regardless if th": {
-   "s": "built",
-   "where": "entry Suckle (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Suckle: the Milk collected is a 50 MJ placeholder, not the Mana lost from the target's Nipple Sensitivity Roll (the partial table)"
   },
   "Magic|Suckle|Using Suckle on a Target in possession of Any Elemental will allow the Character to use Milk Imbued ": {
    "s": "built",
@@ -49312,9 +49103,8 @@
    "where": "Pasteurization: meta line (requirements and costs read from it)"
   },
   "Magic|Pasteurization|This unlocks the potential within the Milk they have gathered, granting anyone who consumes it the T": {
-   "s": "built",
-   "where": "entry Pasteurization (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Pasteurization: whose Milk each Jug is isn't tracked (the partial table)"
   },
   "Magic|Moovement|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Monumental | Requires": {
    "s": "built",
@@ -50331,9 +50121,8 @@
    "review": "entry"
   },
   "Physical|Weapons|Effect: Inflict Physical Damage Equivalent to the Weapon used. Multiple Weapons can be used, adding ": {
-   "s": "built",
-   "where": "entry Devious Trap (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Devious Trap: the landing effect (weapon damage, Pacification Equipment, Launcher) is rule text (the partial table)"
   },
   "Physical|Shields|Roll Used: None.": {
    "s": "built",
@@ -50356,14 +50145,12 @@
    "review": "entry"
   },
   "Physical|Pacification Equipment|Effect: Activates the Effect of the Pacification Equipment used. Each Pacification Equipment used mu": {
-   "s": "built",
-   "where": "entry Devious Trap (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Devious Trap: the landing effect (weapon damage, Pacification Equipment, Launcher) is rule text (the partial table)"
   },
   "Physical|Roll Used: Grapple|Effect: Allows Trap to Trigger against Any Opponent who changes their Position and becomes Far from ": {
-   "s": "built",
-   "where": "entry Devious Trap (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Devious Trap: the landing effect (weapon damage, Pacification Equipment, Launcher) is rule text (the partial table)"
   },
   "Physical|Roll Used: Grapple|Trap will Deactivate and will not Trigger again unless given more Restraint Pacification Equipment. ": {
    "s": "built",
@@ -50966,9 +50753,8 @@
    "review": "entry"
   },
   "Physical|Passive|Practical | All Body Part CD has to be Zero for it to be Taken in Battle.": {
-   "s": "built",
-   "where": "entry Fashion Coordinator (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Fashion Coordinator: Practical, Comfy, Classy, Plain and Cool are text (the partial table)"
   },
   "Physical|Passive|Skimpy | Additional +1 Evasion.": {
    "s": "built",
@@ -50976,9 +50762,8 @@
    "review": "entry"
   },
   "Physical|Passive|Comfy | Can Cast each Enhanced or Integrated Spell for Zero Mana Once per battle.": {
-   "s": "built",
-   "where": "entry Fashion Coordinator (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Fashion Coordinator: Practical, Comfy, Classy, Plain and Cool are text (the partial table)"
   },
   "Physical|Passive|Form Fitting | Additional +1 Attack.": {
    "s": "built",
@@ -50986,14 +50771,12 @@
    "review": "entry"
   },
   "Physical|Passive|Classy | SP x 20 = CD Restored": {
-   "s": "built",
-   "where": "entry Fashion Coordinator (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Fashion Coordinator: Practical, Comfy, Classy, Plain and Cool are text (the partial table)"
   },
   "Physical|Passive|Plain | All CD restored to Clothing is Quadrupled.": {
-   "s": "built",
-   "where": "entry Fashion Coordinator (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Fashion Coordinator: Practical, Comfy, Classy, Plain and Cool are text (the partial table)"
   },
   "Physical|Passive|Cute | Max SP is increased by +8.": {
    "s": "built",
@@ -51026,9 +50809,8 @@
    "review": "entry"
   },
   "Physical|Passive|Cool | Bonus SP gained from Offensive and RES Rolls increased to +4.": {
-   "s": "built",
-   "where": "entry Fashion Coordinator (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Fashion Coordinator: Practical, Comfy, Classy, Plain and Cool are text (the partial table)"
   },
   "Physical|Passive|Passé | Both Yourself and All Near / Far Characters receive -4 SP per Turn.": {
    "s": "built",
@@ -52871,9 +52653,8 @@
    "review": "entry"
   },
   "Physical|Active|The Character knows how to skillfully use their tools to render Opponents into a quivering mess. All": {
-   "s": "built",
-   "where": "entry Massage Therapist (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Massage Therapist / Rough Master: only logged when they apply Pacification Equipment; no roll flow for the option (the partial table)"
   },
   "Physical|Active|The Character is quite adept at filling holes. All Pacification Equipment initiated by Violate Rolls": {
    "s": "built",
@@ -54696,24 +54477,20 @@
    "where": "Ritual Channeling: meta line (requirements and costs read from it)"
   },
   "Curses|Ritual Channeling|When Activating Rite, they can Sacrifice their HP or Mana in exchange to Channel an Special Attack t": {
-   "s": "built",
-   "where": "entry Ritual Channeling (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Ritual Channeling: hits Near opponents only (the rule says All Opponents), not their Equipped Items; Physical vs Spell by what was sacrificed isn't applied (the partial table)"
   },
   "Curses|Ritual Channeling|What is Sacrificed will Determine whether the Special Attack inflicts Physical or Spell Direct Damag": {
-   "s": "built",
-   "where": "entry Ritual Channeling (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Ritual Channeling: hits Near opponents only (the rule says All Opponents), not their Equipped Items; Physical vs Spell by what was sacrificed isn't applied (the partial table)"
   },
   "Curses|Ritual Channeling|HP | Physical": {
-   "s": "built",
-   "where": "entry Ritual Channeling (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Ritual Channeling: hits Near opponents only (the rule says All Opponents), not their Equipped Items; Physical vs Spell by what was sacrificed isn't applied (the partial table)"
   },
   "Curses|Ritual Channeling|Mana | Spell": {
-   "s": "built",
-   "where": "entry Ritual Channeling (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Ritual Channeling: hits Near opponents only (the rule says All Opponents), not their Equipped Items; Physical vs Spell by what was sacrificed isn't applied (the partial table)"
   },
   "Curses|Chi Block|Active | Seal | Attack Roll | Cost: 1 AP": {
    "s": "built",
@@ -56460,9 +56237,8 @@
    "where": "Glutton: meta line (requirements and costs read from it)"
   },
   "Curses|Glutton|The Character fully embraces their Curse, allowing them to instantly force Any Cock or Tentacle Pene": {
-   "s": "built",
-   "where": "entry Glutton (its data / registry record)",
-   "review": "entry"
+   "s": "gap",
+   "why": "Glutton: the doubled Cum penalties are text (the multiplier isn't applied, halved with Demonic) (the partial table)"
   },
   "Curses|Glutton|Ejaculation will be Disabled for 3 Turns afterwards.": {
    "s": "built",

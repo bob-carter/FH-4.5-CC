@@ -1446,11 +1446,6 @@
    "Apply the multiplier in the ejaculation result (halved with Demonic)."
   ],
   [
-   "Sadist / Masochist",
-   "Prompt for the extra Willing Ejaculation roll.",
-   "Open the roll directly from the prompt."
-  ],
-  [
    "Egg Laying Tentacle",
    "Eggs laid at Stage 4 / 5, +10 Sensitivity each, the growing penalty each turn (−1 per Egg, max −5 a turn, −50 in all) and the laying at 10 turns.",
    "What the laid Eggs become."
@@ -1463,7 +1458,7 @@
   [
    "Quick Shot",
    "Forced Direct uses the next row of chance and Mana.",
-   "The Willing Ejaculation table."
+   "The Willing Ejaculation table (one row better than the base table)."
   ],
   [
    "Codependency",
@@ -1544,11 +1539,6 @@
    "Virtue Embodiment (Charity)",
    "Giving an item doubles its damage and ID; the giver can't equip it again.",
    "The item's MM isn't doubled."
-  ],
-  [
-   "Toxicology",
-   "Uses, the nine toxins, Struggle purging, bottom-20% self-poisoning.",
-   "On a single sheet (no target tab) the toxin is only logged; apply it on the target by hand."
   ],
   [
    "Shock Collar",
@@ -1641,11 +1631,6 @@
    "Era (equip AP, how many fit), its Trait or Elemental, emptied on a rest."
   ],
   [
-   "Mask",
-   "Oral stays Covered while worn.",
-   "Beast Tongue and Mouthful unusable while worn."
-  ],
-  [
    "Earwear",
    "Earplugs negate the listed voice and sound effects; Earmuffs prevent Frigid / Chilled.",
    "Headphones' Trait boosts; opponents removing Earplugs with a Grapple."
@@ -1664,11 +1649,6 @@
    "Cape",
    "Evasion disabled while grabbed; Levitation and Flight cost no Mana on themself.",
    "The Cape's own −20 Evasion when targeted."
-  ],
-  [
-   "Pasties",
-   "Nipples and Pussy / Clit Covered; taken off in battle: +10 to their Sensitivity Rolls until removed.",
-   "Destroying single pasties with a Grapple; immediate targeting of exposed Nipples / Clit."
   ],
   [
    "Extra Storage",
@@ -1722,18 +1702,13 @@
   ],
   [
    "Suction Cups",
-   "Counted by the Pressure Tank; can only be attached with the Nipples Exposed.",
-   "The 2 AP to attach / detach, a Grapple detaching them."
+   "Counted by the Pressure Tank; attached only with the Nipples Exposed; 2 AP to attach / detach.",
+   "A Grapple detaching them."
   ],
   [
    "Adhesive Surgical Tape",
    "Compression Wrap and Rolled Gauze last through Short Rests while it is worn.",
    "Protecting dressings from being removed or targeted."
-  ],
-  [
-   "Jetpack",
-   "Changing position while Airborne costs 2 AP less; not for Winged characters.",
-   "—"
   ],
   [
    "T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle)",
@@ -1744,11 +1719,6 @@
    "D.R.A.I.N (Detain Remove Analyze Isolate Negate)",
    "The ray (2 AP, Resistance 70 resists; Mundane immune): Lactating and Milk sprays after Attacks and Spells until the battle ends.",
    "The random Special Status Effects on low rolls; sprays on Orgasm and high Sensitivity Rolls."
-  ],
-  [
-   "Cursed Dildo",
-   "A random Curse from the wearer's Favored Curses at d100 Strength (or its Forced Activation), +5 to their other Curses; the Curse leaves with the dildo unless they climaxed.",
-   "—"
   ],
   [
    "Titanium Carbon Fiber Net",
@@ -1769,11 +1739,6 @@
    "Cufflink",
    "Doubles the Max Lower Arm CD of the clothing piece it is attached to.",
    "Only Coats / Jackets; one per piece."
-  ],
-  [
-   "Pom Pom",
-   "With a Pom Pom on every Arm and Tentacle, the same Sustained Spell can be cast twice.",
-   "—"
   ],
   [
    "Rope",

@@ -49,6 +49,12 @@ function check(){ const D=load(); D.areas=D.areas||{}; D.claims=D.claims||{}; co
     if(!c.s) open.push(c); else count[c.s]=(count[c.s]||0)+1; }
   for(const [k,v] of Object.entries(D.claims)){ if(k.startsWith("//")) continue; if(!keys.has(k)) bad.push("no longer in the rulebook: "+k); if(v.s==="checked") bad.push("\"checked\" is computed from rule-sources.json: "+k); else if(!STATUS.has(v.s)) bad.push("unknown status "+v.s+": "+k); }
   for(const k of Object.keys(D.areas)){ if(!k.startsWith("//")&&!secs.has(k)) bad.push("no such section or chapter: "+k); }
+  // an entry in the report's partial table (report-notes.json) works only in part: its missing piece is a gap claim, so at least
+  // one claim in the lines it owns (last-owners.json) must be a gap. "Sin Embodiment (Envy)" owns the lines of Sin Embodiment
+  try{ const own=JSON.parse(fs.readFileSync(path.join(T,"last-owners.json"),"utf8")), part=JSON.parse(fs.readFileSync(path.join(T,"report-notes.json"),"utf8")).partial||[];
+    const bookOf=Object.fromEntries(BOOKS_IN.map(b=>[RS.BOOKS[b],b]));
+    for(const [n] of part){ const names=n.replace(/ \([^)]*\)$/,"").split(" / "), O=own.filter(o=>names.includes(o.n)&&bookOf[o.f]);
+      if(O.length&&!all.some(c=>c.s==="gap"&&O.some(o=>bookOf[o.f]===c.book&&c.line>=o.a&&c.line<=o.b))) bad.push("partial entry with no gap claim (mark its missing piece, or take it off the partial table): "+n); } }catch(e){}
   // the baseline, per book: claims with no status, and "built" claims (implemented, no check): neither may go up. A book added
   // to BOOKS_IN starts its own baseline at its first check
   let B={}; try{ B=JSON.parse(fs.readFileSync(BASE,"utf8")); }catch(e){} if(B.open!=null&&!B.books) B={books:{Base:{open:B.open,built:B.built}}};   // the one-book format
