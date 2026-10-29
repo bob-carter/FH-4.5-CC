@@ -547,8 +547,8 @@
   "key": "Body|Corruption Points Earned: +20|Slow Heal | Causes Damage to a chosen Body Part and Gains Pleasure equivalent to their Slow Heal Rol",
   "text": "Slow Heal | Causes Damage to a chosen Body Part and Gains Pleasure equivalent to their Slow Heal Roll for the remainder of the Battle.",
   "where": "entry Undead (its data / registry record)",
-  "result": "ruling",
-  "why": "Undead hit by Slow Heal: the sheet takes a % of Max Total HP and that much PP every turn; the rulebook says damage to a chosen Body Part and Pleasure equal to the Slow Heal Roll"
+  "result": "fail",
+  "why": "Undead hit by Slow Heal (ruling 2026-10-29: the rulebook is right): damage should go to one chosen body part with Pleasure equal to the Slow Heal Roll; the sheet takes a % of Max Total HP and that much PP"
  },
  {
   "n": 44,
@@ -612,8 +612,8 @@
   "key": "Body|Egg Laying Tentacle|This devious Tentacle will start trying to pump Eggs inside the Opponent upon reaching Stage 5 Penet",
   "text": "This devious Tentacle will start trying to pump Eggs inside the Opponent upon reaching Stage 5 Penetration for Oral / Ass or Stage 4 Penetration for Pussy. Each Successfully Violate Roll from that point onward will fill them with an Egg, causing them to add +10 to their Sensitivity Roll.",
   "where": "entry Egg Laying Tentacle (its data / registry record)",
-  "result": "ruling",
-  "why": "Egg Laying Tentacle: the sheet keeps +10 Sensitivity per Egg inside (cumulative); the rulebook may mean +10 on that Violate's Sensitivity Roll"
+  "result": "fail",
+  "why": "Egg Laying Tentacle (ruling 2026-10-29: +10 on that roll only): the sheet keeps +10 per Egg on every Sensitivity Roll"
  },
  {
   "n": 49,
@@ -931,8 +931,8 @@
   "key": "Soul|~Perversion~|Panty Thief | Grapple Roll not needed. Can Automatically steal One Panty / Sock for 1 AP as long as ",
   "text": "Panty Thief | Grapple Roll not needed. Can Automatically steal One Panty / Sock for 1 AP as long as the Requirement is met.",
   "where": "entry Dedicated Warrior (its data / registry record)",
-  "result": "ruling",
-  "why": "Dedicated Warrior + Panty Thief: there is no Panty Thief Trait in the Physical book"
+  "result": "text",
+  "why": "Panty Thief upgrade: ignored for now (user, 2026-10-29)"
  },
  {
   "n": 74,

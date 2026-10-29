@@ -6,9 +6,6 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Rule text | Question | The sheet now |
 |---|---|---|---|
-| Undead + Slow Heal | "Slow Heal: Causes Damage to a chosen Body Part and Gains Pleasure equivalent to their Slow Heal Roll for the remainder of the Battle." | Damage to one chosen body part, and Pleasure equal to what roll? | Every turn: Slow Heal's % of their Max Total HP as damage, and that much PP (hand sample 2026-10-29). |
-| Egg Laying Tentacle | "Each Successfully Violate Roll from that point onward will fill them with an Egg, causing them to add +10 to their Sensitivity Roll." | +10 on that Violate's Sensitivity Roll only, or +10 per Egg inside them for as long as they carry it? | +10 Sensitivity per Egg, kept while the Eggs are inside (hand sample 2026-10-29). |
-| Dedicated Warrior: Panty Thief | "Panty Thief: Grapple Roll not needed. Can Automatically steal One Panty / Sock for 1 AP as long as the Requirement is met." | The Physical book has no Panty Thief Trait: which Trait does this upgrade? | Nothing (hand sample 2026-10-29). |
 | Surgical Precision (Body · Mind) | "capable of inflicting Any Physical Status Effect at the Cost of Halving (Rounded Down) Spell Damage" | Is Spell Damage always halved, or only on a Spell where they choose to inflict a Physical Status Effect? | Only when they choose: a toggle (off by default) halves Spell Damage. Inflicting the Physical Status Effect is by hand. (User ruling, 2026-10-23, pending the author.) |
 | Reckless Desire (Body · Pussy) | "All Sexual Damage and Mana Loss, both Dealt and Received, from Sensitivity Rolls with her Pussy are Doubled" | Which Sensitivity Rolls count as "dealt with her Pussy"? | Received: her Pussy Sensitivity Rolls. Dealt: Lewd / Violate Rolls she makes with "Using body part: Pussy". |
 | Eagle Eyed (Body · Eyes) | "+30 To All Offensive Rolls" against Distant, "-30 To All Offensive Rolls" against Near | Do Combat Spells count as Offensive Rolls here? Does a multi-target roll with both Near and Distant targets get +30 or −30? | Spells count. Any Distant target gives +30 (in place of the Spell's −10), otherwise any Near target gives −30. |
@@ -82,6 +79,9 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Ruling |
 |---|---|
+| Undead + Slow Heal | As written: damage to one chosen body part and Pleasure equal to the Slow Heal Roll (not built yet). 2026-10-29. |
+| Egg Laying Tentacle | Each Egg adds +10 only to that Violate's Sensitivity Roll (the sheet's cumulative +10 per Egg is wrong; not fixed yet). 2026-10-29. |
+| Dedicated Warrior: Panty Thief | No such Trait in the Physical book: ignored for now. 2026-10-29. |
 | Damage taken (all multipliers and dividers) | Damage-taken multipliers and dividers combine like Roll Multipliers: ×2 and ×2 = ×4, ÷2 and ÷2 = ÷4, ×2 and ÷2 = ×1. Spells that strengthen Lead / Feather Weight (Overwhelming Force ¼, Weightless ×4) replace that entry's own modifier (the sheet's reading of "Strengthens the Effects of"). 2026-10-29. |
 | Enemy Hordes: Unit Size (Army Group, Army Region) | The rulebook gives Army Group 50,001 ~ 200,000 (the same as Field Army) and Army Region 50,001 ~ 1,000,000. Keep the sheet's ranges: Army Group 200,001 ~ 500,000, Army Region 500,001 and up. 2026-10-29. |
 | Evasion while Bound | The chart's percentages, every die size rounded down; only the bound-limb chart works by percentage (Blindfold, Legless, Rooted, Smoke stay fixed d10). 2026-10-28. |

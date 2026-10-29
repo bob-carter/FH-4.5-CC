@@ -25440,8 +25440,8 @@
    "where": "entry Undead (its data / registry record)"
   },
   "Body|Corruption Points Earned: +20|Slow Heal | Causes Damage to a chosen Body Part and Gains Pleasure equivalent to their Slow Heal Rol": {
-   "s": "built",
-   "where": "entry Undead (its data / registry record)"
+   "s": "gap",
+   "why": "hand sample 2026-10-29 (ruling: as written): Undead + Slow Heal should damage one chosen body part and give Pleasure equal to the Slow Heal Roll; the sheet takes a % of Max Total HP and that much PP each turn"
   },
   "Body|Corruption Points Earned: +20|Revive | Instant Defeat.": {
    "s": "built",
@@ -27576,8 +27576,8 @@
    "where": "entry Slippery Tentacle (its data / registry record)"
   },
   "Body|Egg Laying Tentacle|This devious Tentacle will start trying to pump Eggs inside the Opponent upon reaching Stage 5 Penet": {
-   "s": "built",
-   "where": "entry Egg Laying Tentacle (its data / registry record)"
+   "s": "gap",
+   "why": "hand sample 2026-10-29 (ruling: +10 on that Violate's Sensitivity Roll only): the sheet keeps +10 Sensitivity per Egg inside them"
   },
   "Body|Egg Laying Tentacle|Once inserted, Each Egg will start to grow over the period of 10 Turns. Each Turn will add a Negativ": {
    "s": "built",
@@ -30708,8 +30708,8 @@
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
   "Soul|~Perversion~|Panty Thief | Grapple Roll not needed. Can Automatically steal One Panty / Sock for 1 AP as long as ": {
-   "s": "built",
-   "where": "entry Dedicated Warrior (its data / registry record)"
+   "s": "text",
+   "why": "Dedicated Warrior's Panty Thief upgrade names a Trait the Physical book doesn't have; ignored for now (user, 2026-10-29)"
   },
   "Soul|~Perversion~|Dress Malfunction | A Compromised Portion will require the Opponent to spend 2 AP to fix.": {
    "s": "built",

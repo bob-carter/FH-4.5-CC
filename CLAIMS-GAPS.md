@@ -92,7 +92,7 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · hand sample 2026-10-29: Size Matters (Shrunken on a character it doesn't suit): Consumables once only and Pacification Equipment only on Super Mini characters aren't built (lines 7781)
 - 1 · Sentimental Memento: only its owner using the item isn't enforced (description only) (Items read claim by claim, 2026-10-29) (lines 8499)
 
-## Body (365 claims)
+## Body (367 claims)
 
 - 94 · Cryptoid Symbiont: main effect missing (lines 4898, 4900, 4902, 4909 …)
 - 34 · Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29) (lines 4331, 4333, 4335, 4345 …)
@@ -141,7 +141,9 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · White Projectile: on Wings, the extra Wing Evasion Roll and the Near limit aren't removed (note only) (note-only scan, 2026-10-29) (lines 2667)
 - 1 · hand sample 2026-10-29: Armless: incompatible with every Handicapped option, not only Missing Arm; Cybernetics: Arm Mod isn't checked (lines 3446)
 - 1 · Extreme Stretchiness: Tying Up their Bound Limbs (1 AP, to the environment or another limb) isn't built (Body read claim by claim, 2026-10-29) (lines 3714)
+- 1 · hand sample 2026-10-29 (ruling: as written): Undead + Slow Heal should damage one chosen body part and give Pleasure equal to the Slow Heal Roll; the sheet takes a % of Max Total HP and that much PP each turn (lines 4066)
 - 1 · one Main Tentacle (more with Multi-Tentacled) isn't enforced (lines 5158)
+- 1 · hand sample 2026-10-29 (ruling: +10 on that Violate's Sensitivity Roll only): the sheet keeps +10 Sensitivity per Egg inside them (lines 5564)
 - 1 · Egg Laying Tentacle: what the laid Eggs become (the copies) is applied by hand (the partial table) (lines 5576)
 
 ## Soul (436 claims)
