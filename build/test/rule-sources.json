@@ -8225,5 +8225,131 @@
    "b": "Curses",
    "q": "Full Belly | Full HP Restore | 30"
   }
+ ],
+ "sample.short": [
+  {
+   "b": "Base",
+   "q": "Horns | 20"
+  },
+  {
+   "b": "Base",
+   "q": "Minor | 40 | 120 | 200"
+  },
+  {
+   "b": "Base",
+   "q": "1 Limb | +5"
+  },
+  {
+   "b": "Base",
+   "q": "Short … Fiend | 75"
+  },
+  {
+   "b": "Base",
+   "q": "Knock Down … Lasts 1 Turn."
+  },
+  {
+   "b": "Base",
+   "q": "Light | 1"
+  },
+  {
+   "b": "Items",
+   "q": "- Sticks & Stones"
+  },
+  {
+   "b": "Items",
+   "q": "Leaden | 160"
+  },
+  {
+   "b": "Items",
+   "q": "- Tarnished Heart"
+  },
+  {
+   "b": "Items",
+   "q": "Miracle Infused | 40"
+  },
+  {
+   "b": "Body",
+   "q": "Unstretched … - True Shapshifter"
+  },
+  {
+   "b": "Body",
+   "q": "Rapunzel | -32"
+  },
+  {
+   "b": "Body",
+   "q": "Lowly | 2"
+  },
+  {
+   "b": "Body",
+   "q": "- Positive Reinforcement"
+  },
+  {
+   "b": "Soul",
+   "q": "+200 ~ 160 CD | 100"
+  },
+  {
+   "b": "Soul",
+   "q": "- Fulgur: Pure Only"
+  },
+  {
+   "b": "Soul",
+   "q": "1 | Practical"
+  },
+  {
+   "b": "Soul",
+   "q": "Popularity Contest … - Evasion"
+  },
+  {
+   "b": "Soul",
+   "q": "- Rapid Fire"
+  },
+  {
+   "b": "Magic",
+   "q": "13 | Inflict Vulnerable"
+  },
+  {
+   "b": "Magic",
+   "q": "Rigged … - Attack"
+  },
+  {
+   "b": "Magic",
+   "q": "Fixed … - Resistance"
+  },
+  {
+   "b": "Magic",
+   "q": "False Doll … Magnificent | 9"
+  },
+  {
+   "b": "Magic",
+   "q": "Major | Top 60% of Roll"
+  },
+  {
+   "b": "Magic",
+   "q": "- At the End of Battle."
+  },
+  {
+   "b": "Magic",
+   "q": "- Using Stealth."
+  },
+  {
+   "b": "Physical",
+   "q": "- Hypnagogic Tone"
+  },
+  {
+   "b": "Curses",
+   "q": "- Tribute | Life Advice"
+  },
+  {
+   "b": "Curses",
+   "q": "- Lactation | Milk Drink"
+  },
+  {
+   "b": "Items",
+   "q": "Leaden | 48"
+  },
+  {
+   "b": "Items",
+   "q": "Warfare | 10"
+  }
  ]
 }

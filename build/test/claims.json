@@ -3557,8 +3557,8 @@
    "where": "the Physical Status Effects, prevented by Struggle, removed by the listed entries (engine.js STATUS, effects.js physStatusLand)"
   },
   "Base|Physical Status Effects|- Auto-Revive": {
-   "s": "built",
-   "where": "the Physical Status Effects, prevented by Struggle, removed by the listed entries (engine.js STATUS, effects.js physStatusLand)"
+   "s": "gap",
+   "why": "short-line sample 2026-10-29: Auto-Revive doesn't remove Physical Status Effects (it only restores HP)"
   },
   "Base|Physical Status Effects|- Slow Heal": {
    "s": "built",
@@ -3897,8 +3897,8 @@
    "where": "positions shown by group (positions.js layout); worked examples"
   },
   "Base|Distant|- Group 2": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
+   "s": "flavour",
+   "why": "worked example of how Positions are shown"
   },
   "Base|Distant|- Group 2 #2": {
    "s": "built",
@@ -5447,8 +5447,8 @@
    "why": "Special Ammo: Era (equip AP, how many fit, emptied on a rest) and its Trait or Elemental (the partial table)"
   },
   "Items|Total Max CD: 12/12|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Bikini Panties"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 12/12|- Hips | CD: 4/4": {
    "s": "built",
@@ -5467,8 +5467,8 @@
    "why": "Bikini Panties: description"
   },
   "Items|Total Max CD: 20/20|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Boyshorts Panties"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 20/20|- Hips | CD: 4/4": {
    "s": "built",
@@ -5491,8 +5491,8 @@
    "why": "Boyshorts Panties: description"
   },
   "Items|Total Max CD: 14/14|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Brazilian Panties"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 14/14|- Hips | CD: 4/4": {
    "s": "built",
@@ -5511,8 +5511,8 @@
    "why": "Brazilian Panties: description"
   },
   "Items|Total Max CD: 10/10|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Cheeky Panties"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 10/10|- Hips | CD: 4/4": {
    "s": "built",
@@ -5531,8 +5531,8 @@
    "why": "Cheeky Panties: description"
   },
   "Items|Total Max CD: 8/8|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): G-String"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 8/8|- Hips | CD: 2/2": {
    "s": "built",
@@ -5551,8 +5551,8 @@
    "why": "G-String: description"
   },
   "Items|Total Max CD: 20/20|Protects: #2": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): High-Waisted Panties"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 20/20|- Stomach | CD: 6/6": {
    "s": "built",
@@ -5575,8 +5575,8 @@
    "why": "High-Waisted Panties: description"
   },
   "Items|Total Max CD: 10/10|Protects: #2": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Hipster Panties"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 10/10|- Hips | CD: 4/4 #2": {
    "s": "built",
@@ -5595,8 +5595,8 @@
    "why": "Hipster Panties: description"
   },
   "Items|Total Max CD: 10/10|Protects: #3": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Tangas Panties"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 10/10|- Hips | CD: 2/2": {
    "s": "built",
@@ -5615,8 +5615,8 @@
    "why": "Tangas Panties: description"
   },
   "Items|Total Max CD: 8/8|Protects: #2": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Thong"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 8/8|- Hips | CD: 4/4": {
    "s": "built",
@@ -5635,8 +5635,8 @@
    "why": "Thong: description"
   },
   "Items|Total Max CD: 6/6|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): T-String"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 6/6|- Hips | CD: 2/2": {
    "s": "built",
@@ -5655,8 +5655,8 @@
    "why": "T-String: description"
   },
   "Items|Strapless Panties|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Strapless Panties"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Strapless Panties|- Genitalia | CD: 6/6": {
    "s": "built",
@@ -5667,8 +5667,8 @@
    "why": "Strapless Panties: description"
   },
   "Items|Total Max CD: 30/30|Protects:": {
-   "s": "built",
-   "where": "clothing template data, imported (build.js): Custom Panties"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 30/30|- Stomach | Optional": {
    "s": "built",
@@ -5691,8 +5691,8 @@
    "where": "clothing template data, imported (build.js): Custom Panties"
   },
   "Items|Total Max CD: 20/20|Protects: #3": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Briefs"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 20/20|- Hips | CD: 4/4 #2": {
    "s": "built",
@@ -5711,8 +5711,8 @@
    "why": "Briefs: description"
   },
   "Items|Total Max CD: 20/20|Protects: #4": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Boxers"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 20/20|- Hips | CD: 6/6 #2": {
    "s": "built",
@@ -5735,8 +5735,8 @@
    "why": "Boxers: description"
   },
   "Items|Total Max CD: 30/30|Protects: #2": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Boxer Briefs"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 30/30|- Hips | CD: 6/6": {
    "s": "built",
@@ -5759,8 +5759,8 @@
    "why": "Boxer Briefs: description"
   },
   "Items|Total Max CD: 20/20|Protects: #5": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Trunks"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 20/20|- Hips | CD: 6/6 #3": {
    "s": "built",
@@ -5783,8 +5783,8 @@
    "why": "Trunks: description"
   },
   "Items|Total Max CD: 50/50|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Long Johns"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 50/50|- Hips | CD: 6/6": {
    "s": "built",
@@ -5811,8 +5811,8 @@
    "why": "Long Johns: description"
   },
   "Items|Total Max CD: 10/10|Protects: #4": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Jockstrap"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 10/10|- Hips | CD: 2/2 #2": {
    "s": "built",
@@ -5827,8 +5827,8 @@
    "why": "Jockstrap: description"
   },
   "Items|Total Max CD: 60/60|Protects:": {
-   "s": "built",
-   "where": "clothing template data, imported (build.js): Custom Underwear"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 60/60|- Hips | Optional": {
    "s": "built",
@@ -5851,8 +5851,8 @@
    "where": "clothing template data, imported (build.js): Custom Underwear"
   },
   "Items|Bandeau|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Bandeau"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Bandeau|- Chest | CD: 4/4": {
    "s": "built",
@@ -5863,8 +5863,8 @@
    "why": "Bandeau: description"
   },
   "Items|Total Max CD: 8/8|Protects: #3": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Bikini Top"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 8/8|- Shoulders | CD: 4/4": {
    "s": "built",
@@ -5879,8 +5879,8 @@
    "why": "Bikini Top: description"
   },
   "Items|Total Max CD: 10/10|Protects: #5": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Bralette"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 10/10|- Shoulders | CD: 4/4": {
    "s": "built",
@@ -5895,8 +5895,8 @@
    "why": "Bralette: description"
   },
   "Items|Total Max CD: 12/12|Protects: #2": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Padded Bra"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 12/12|- Shoulders | CD: 2/2": {
    "s": "built",
@@ -5911,8 +5911,8 @@
    "why": "Padded Bra: description"
   },
   "Items|Total Max CD: 8/8|Protects: #4": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Plunge Bra"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 8/8|- Shoulders | CD: 4/4 #2": {
    "s": "built",
@@ -5927,8 +5927,8 @@
    "why": "Plunge Bra: description"
   },
   "Items|Total Max CD: 12/12|Protects: #3": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Push Up Bra"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 12/12|- Shoulders | CD: 4/4": {
    "s": "built",
@@ -5943,8 +5943,8 @@
    "why": "Push Up Bra: description"
   },
   "Items|Total Max CD: 10/10|Protects: #6": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Sports Bra"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 10/10|- Shoulders | CD: 6/6": {
    "s": "built",
@@ -5959,8 +5959,8 @@
    "where": "clothing rules parsed from the text (build.js clothRules → reg/item.js clothRecs): Sports Bra"
   },
   "Items|Strapless Bra|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Strapless Bra"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Strapless Bra|- Chest | CD: 8/8": {
    "s": "built",
@@ -5971,8 +5971,8 @@
    "why": "Strapless Bra: description"
   },
   "Items|Total Max CD: 12/12|Protects: #4": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): T-Shirt Bra"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 12/12|- Shoulders | CD: 6/6": {
    "s": "built",
@@ -5987,8 +5987,8 @@
    "why": "T-Shirt Bra: description"
   },
   "Items|Total Max CD: 10/10|Protects: #7": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Wireless"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 10/10|- Shoulders | CD: 2/2": {
    "s": "built",
@@ -6003,8 +6003,8 @@
    "why": "Wireless: description"
   },
   "Items|Total Max CD: 20/20|Protects: #6": {
-   "s": "built",
-   "where": "clothing template data, imported (build.js): Custom Bra"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 20/20|- Shoulders | Optional": {
    "s": "built",
@@ -6023,8 +6023,8 @@
    "where": "clothing preset data, imported (build.js): Athletic"
   },
   "Items|Athletic|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Athletic"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Athletic|- Shoulders | CD: 8/8": {
    "s": "built",
@@ -6051,8 +6051,8 @@
    "why": "Athletic: description"
   },
   "Items|Total Max CD: 20/20|Protects: #7": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Crew Neck"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 20/20|- Shoulders | CD: 4/4": {
    "s": "built",
@@ -6075,8 +6075,8 @@
    "why": "Crew Neck: description"
   },
   "Items|Total Max CD: 40/40|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Long-Sleeved"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 40/40|- Shoulders | CD: 4/4": {
    "s": "built",
@@ -6103,8 +6103,8 @@
    "why": "Long-Sleeved: description"
   },
   "Items|Total Max CD: 20/20|Protects: #8": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): V-Neck"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 20/20|- Shoulders | CD: 2/2": {
    "s": "built",
@@ -6127,8 +6127,8 @@
    "why": "V-Neck: description"
   },
   "Items|Total Max CD: 10/10|Protects: #8": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): White Cotton Tank Top"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 10/10|- Shoulders | CD: 2/2 #2": {
    "s": "built",
@@ -6147,8 +6147,8 @@
    "why": "White Cotton Tank Top: description"
   },
   "Items|Total Max CD: 60/60|Protects: #2": {
-   "s": "built",
-   "where": "clothing template data, imported (build.js): Custom Undershirt"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 60/60|- Shoulders | Optional": {
    "s": "built",
@@ -6171,8 +6171,8 @@
    "where": "clothing template data, imported (build.js): Custom Undershirt"
   },
   "Items|Total Max CD: 30/30|Protects: #3": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Bodystocking"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 30/30|- Shoulders | CD: 4/4": {
    "s": "built",
@@ -6219,8 +6219,8 @@
    "why": "Bodystocking: description"
   },
   "Items|Total Max CD: 10/10|Protects: #9": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Bustier"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 10/10|- Chest | CD: 8/8 #2": {
    "s": "built",
@@ -6243,8 +6243,8 @@
    "where": "clothing preset data, imported (build.js): Corset"
   },
   "Items|Equipped To: Stomach|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Corset"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Equipped To: Stomach|- Chest | CD: 2/2 (Optional)": {
    "s": "built",
@@ -6259,8 +6259,8 @@
    "why": "Corset: description"
   },
   "Items|Total Max CD: 30/30|Protects: #4": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Girdle"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 30/30|- Stomach | CD: 8/8": {
    "s": "built",
@@ -6287,8 +6287,8 @@
    "why": "Girdle: description"
   },
   "Items|Total Max CD: 20/20|Protects: #9": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Pantyhose"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 20/20|- Hips | CD: 4/4 #3": {
    "s": "built",
@@ -6315,8 +6315,8 @@
    "why": "Pantyhose: description"
   },
   "Items|Total Max CD: 50/50|Protects: #2": {
-   "s": "built",
-   "where": "clothing template data, imported (build.js): Custom Shapewear"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 50/50|- Shoulders | Optional": {
    "s": "built",
@@ -6359,8 +6359,8 @@
    "where": "clothing template data, imported (build.js): Custom Shapewear"
   },
   "Items|Total Max CD: 50/50|Protects: #3": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Blouse"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 50/50|- Shoulders | CD: 4/4": {
    "s": "built",
@@ -6387,8 +6387,8 @@
    "why": "Blouse: description"
   },
   "Items|Total Max CD: 20/20|Protects: #10": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Bustier Top"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 20/20|- Chest | CD: 16/16": {
    "s": "built",
@@ -6411,8 +6411,8 @@
    "where": "clothing preset data, imported (build.js): Detachable Sleeve"
   },
   "Items|Equipped To: Upper or Lower Arm|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Detachable Sleeve"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Equipped To: Upper or Lower Arm|- Upper Arm | CD: 10/10 (Optional)": {
    "s": "built",
@@ -6427,8 +6427,8 @@
    "why": "hand sample 2026-10-29: Detachable Sleeve: equipping or unequipping it costs the clothing 2 AP, not 1"
   },
   "Items|Total Max CD: 30/30|Protects: #5": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Draped Top"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 30/30|- Shoulders | CD: 6/6": {
    "s": "built",
@@ -6447,8 +6447,8 @@
    "why": "Draped Top: description"
   },
   "Items|Total Max CD: 50/50|Protects: #4": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Dress Shirt"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 50/50|- Shoulders | CD: 6/6": {
    "s": "built",
@@ -6475,8 +6475,8 @@
    "why": "Dress Shirt: description"
   },
   "Items|Total Max CD: 40/40|Protects: #2": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Long Sleeved Crop Top"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 40/40|- Shoulders | CD: 10/10": {
    "s": "built",
@@ -6507,8 +6507,8 @@
    "where": "clothing preset data, imported (build.js): Off-Shoulder Crop Top"
   },
   "Items|Off-Shoulder Crop Top|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Off-Shoulder Crop Top"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Off-Shoulder Crop Top|- Upper Arm | CD: 4/4": {
    "s": "built",
@@ -6535,8 +6535,8 @@
    "where": "clothing preset data, imported (build.js): Polo Shirt"
   },
   "Items|Polo Shirt|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Polo Shirt"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Polo Shirt|- Shoulders | CD: 12/12": {
    "s": "built",
@@ -6563,8 +6563,8 @@
    "why": "Polo Shirt: description"
   },
   "Items|Total Max CD: 100/100|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Sweater"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 100/100|- Shoulders | CD: 16/16": {
    "s": "built",
@@ -6591,8 +6591,8 @@
    "why": "Sweater: description"
   },
   "Items|Total Max CD: 30/30|Protects: #6": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Tank Top"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 30/30|- Shoulders | CD: 10/10": {
    "s": "built",
@@ -6611,8 +6611,8 @@
    "why": "Tank Top: description"
   },
   "Items|Total Max CD: 20/20|Protects: #11": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Tank Crop Top"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 20/20|- Shoulders | CD: 6/6": {
    "s": "built",
@@ -6635,8 +6635,8 @@
    "where": "clothing preset data, imported (build.js): T-Shirt"
   },
   "Items|T-Shirt|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): T-Shirt"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|T-Shirt|- Shoulders | CD: 8/8": {
    "s": "built",
@@ -6663,8 +6663,8 @@
    "why": "T-Shirt: description"
   },
   "Items|Tube Top|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Tube Top"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Tube Top|- Chest | CD: 10/10": {
    "s": "built",
@@ -6675,8 +6675,8 @@
    "why": "Tube Top: description"
   },
   "Items|Total Max CD: 120/120|Protects:": {
-   "s": "built",
-   "where": "clothing template data, imported (build.js): Custom Shirt"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 120/120|- Shoulders | Optional": {
    "s": "built",
@@ -6699,8 +6699,8 @@
    "where": "clothing template data, imported (build.js): Custom Shirt"
   },
   "Items|Total Max CD: 100/100|Protects: #2": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Bell Bottoms Pants"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 100/100|- Hips | CD: 14/14": {
    "s": "built",
@@ -6727,8 +6727,8 @@
    "why": "Bell Bottoms Pants: description"
   },
   "Items|Total Max CD: 110/110|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Bootcut Pants"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 110/110|- Hips | CD: 18/18": {
    "s": "built",
@@ -6755,8 +6755,8 @@
    "why": "Bootcut Pants: description"
   },
   "Items|Total Max CD: 80/80|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Capri Pants"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 80/80|- Hips | CD: 14/14": {
    "s": "built",
@@ -6783,8 +6783,8 @@
    "why": "Capri Pants: description"
   },
   "Items|Total Max CD: 160/160|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Cargo Pants"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 160/160|- Hips | CD: 20/20": {
    "s": "built",
@@ -6811,8 +6811,8 @@
    "why": "Cargo Pants: description"
   },
   "Items|Total Max CD: 90/90|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Culottes"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 90/90|- Hips | CD: 14/14": {
    "s": "built",
@@ -6847,8 +6847,8 @@
    "where": "clothing preset data, imported (build.js): Detachable Legging"
   },
   "Items|Detachable Legging|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Detachable Legging"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Detachable Legging|- Upper Leg | CD: 10/10 (Optional)": {
    "s": "built",
@@ -6863,8 +6863,8 @@
    "where": "clothing rules parsed from the text (build.js clothRules → reg/item.js clothRecs): Detachable Legging"
   },
   "Items|Total Max CD: 90/90|Protects: #2": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Dress Pants"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 90/90|- Hips | CD: 10/10": {
    "s": "built",
@@ -6891,8 +6891,8 @@
    "why": "Dress Pants: description"
   },
   "Items|Total Max CD: 100/100|Protects: #3": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Harem Pants"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 100/100|- Hips | CD: 4/4": {
    "s": "built",
@@ -6919,8 +6919,8 @@
    "why": "Harem Pants: description"
   },
   "Items|Total Max CD: 120/120|Protects: #2": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Jeans"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 120/120|- Hips | CD: 20/20": {
    "s": "built",
@@ -6947,8 +6947,8 @@
    "why": "Jeans: description"
   },
   "Items|Total Max CD: 70/70|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Leather Pants"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 70/70|- Hips | CD: 10/10": {
    "s": "built",
@@ -6975,8 +6975,8 @@
    "why": "Leather Pants: description"
   },
   "Items|Total Max CD: 30/30|Protects: #7": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Leggings"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 30/30|- Hips | CD: 8/8": {
    "s": "built",
@@ -7003,8 +7003,8 @@
    "why": "Leggings: description"
   },
   "Items|Total Max CD: 90/90|Protects: #3": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Palazzo Pants"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 90/90|- Hips | CD: 8/8": {
    "s": "built",
@@ -7031,8 +7031,8 @@
    "why": "Palazzo Pants: description"
   },
   "Items|Total Max CD: 120/120|Protects: #3": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Relaxed-Fit Pants"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 120/120|- Hips | CD: 18/18": {
    "s": "built",
@@ -7059,8 +7059,8 @@
    "why": "Relaxed-Fit Pants: description"
   },
   "Items|Total Max CD: 60/60|Protects: #3": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Skinny Pants"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 60/60|- Hips | CD: 12/12": {
    "s": "built",
@@ -7087,8 +7087,8 @@
    "why": "Skinny Pants: description"
   },
   "Items|Total Max CD: 90/90|Protects: #4": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Slim-Fit Pants"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 90/90|- Hips | CD: 12/12": {
    "s": "built",
@@ -7115,8 +7115,8 @@
    "why": "Slim-Fit Pants: description"
   },
   "Items|Total Max CD: 130/130|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Straight-Leg Pants"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 130/130|- Hips | CD: 18/18": {
    "s": "built",
@@ -7143,8 +7143,8 @@
    "why": "Straight-Leg Pants: description"
   },
   "Items|Total Max CD: 40/40|Protects: #3": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Stirrup Pants"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 40/40|- Hips | CD: 8/8": {
    "s": "built",
@@ -7171,8 +7171,8 @@
    "why": "Stirrup Pants: description"
   },
   "Items|Total Max CD: 100/100|Protects: #4": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Sweatpants"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 100/100|- Hips | CD: 1212": {
    "s": "built",
@@ -7199,8 +7199,8 @@
    "why": "Sweatpants: description"
   },
   "Items|Total Max CD: 110/110|Protects: #2": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Tapered Pants"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 110/110|- Hips | CD: 16/16": {
    "s": "built",
@@ -7227,8 +7227,8 @@
    "why": "Tapered Pants: description"
   },
   "Items|Total Max CD: 50/50|Protects: #5": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Yoga Pants"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 50/50|- Hips | CD: 10/10": {
    "s": "built",
@@ -7255,8 +7255,8 @@
    "why": "Yoga Pants: description"
   },
   "Items|Total Max CD: 180/180|Protects:": {
-   "s": "built",
-   "where": "clothing template data, imported (build.js): Custom Pants"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 180/180|- Hips | Required": {
    "s": "built",
@@ -7279,8 +7279,8 @@
    "where": "clothing template data, imported (build.js): Custom Pants"
   },
   "Items|Total Max CD: 60/60|Protects: #4": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Bermuda Shorts"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 60/60|- Hips | CD: 12/12 #2": {
    "s": "built",
@@ -7303,8 +7303,8 @@
    "why": "Bermuda Shorts: description"
   },
   "Items|Total Max CD: 20/20|Protects: #12": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Booty Shorts"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 20/20|- Hips | CD: 10/10": {
    "s": "built",
@@ -7323,8 +7323,8 @@
    "why": "Booty Shorts: description"
   },
   "Items|Total Max CD: 100/100|Protects: #5": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Boyfriend Shorts"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 100/100|- Hips | CD: 22/22": {
    "s": "built",
@@ -7347,8 +7347,8 @@
    "why": "Boyfriend Shorts: description"
   },
   "Items|Total Max CD: 120/120|Protects: #4": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Cargo Shorts"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 120/120|- Hips | CD: 24/24": {
    "s": "built",
@@ -7371,8 +7371,8 @@
    "why": "Cargo Shorts: description"
   },
   "Items|Total Max CD: 90/90|Protects: #5": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Cut Off Shorts"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 90/90|- Hips | CD: 20/20": {
    "s": "built",
@@ -7395,8 +7395,8 @@
    "why": "Cut Off Shorts: description"
   },
   "Items|Total Max CD: 50/50|Protects: #6": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Daisy Dukes Shorts"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 50/50|- Hips | CD: 20/20": {
    "s": "built",
@@ -7415,8 +7415,8 @@
    "why": "Daisy Dukes Shorts: description"
   },
   "Items|Total Max CD: 30/30|Protects: #8": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Dolphin Shorts"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 30/30|- Hips | CD: 10/10": {
    "s": "built",
@@ -7435,8 +7435,8 @@
    "why": "Dolphin Shorts: description"
   },
   "Items|Total Max CD: 120/120|Protects: #5": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Hiking Shorts"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 120/120|- Hips | CD: 26/26": {
    "s": "built",
@@ -7459,8 +7459,8 @@
    "why": "Hiking Shorts: description"
   },
   "Items|Total Max CD: 60/60|Protects: #5": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Paperbag Shorts"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 60/60|- Hips | CD: 16/16": {
    "s": "built",
@@ -7483,8 +7483,8 @@
    "why": "Paperbag Shorts: description"
   },
   "Items|Total Max CD: 50/50|Protects: #7": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Skorts"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 50/50|- Hips | CD: 14/14": {
    "s": "built",
@@ -7507,8 +7507,8 @@
    "why": "Skorts: description"
   },
   "Items|Total Max CD: 140/140|Protects:": {
-   "s": "built",
-   "where": "clothing template data, imported (build.js): Custom Shorts"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 140/140|- Hips | Required": {
    "s": "built",
@@ -7527,8 +7527,8 @@
    "where": "clothing template data, imported (build.js): Custom Shorts"
   },
   "Items|Total Max CD: 90/90|Protects: #6": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): A-Line Skirt"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 90/90|- Hips | CD: 20/20 #2": {
    "s": "built",
@@ -7551,8 +7551,8 @@
    "why": "A-Line Skirt: description"
   },
   "Items|Total Max CD: 50/50|Protects: #8": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Asymmetrical Skirt"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 50/50|- Hips | CD: 18/18": {
    "s": "built",
@@ -7575,8 +7575,8 @@
    "why": "Asymmetrical Skirt: description"
   },
   "Items|Total Max CD: 150/150|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Bell Skirt"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 150/150|- Hips | CD: 12/12": {
    "s": "built",
@@ -7603,8 +7603,8 @@
    "why": "Bell Skirt: description"
   },
   "Items|Total Max CD: 80/80|Protects: #2": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Bubble Skirt"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 80/80|- Hips | CD: 14/14 #2": {
    "s": "built",
@@ -7627,8 +7627,8 @@
    "why": "Bubble Skirt: description"
   },
   "Items|Total Max CD: 80/80|Protects: #3": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Circle Skirt"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 80/80|- Hips | CD: 16/16": {
    "s": "built",
@@ -7651,8 +7651,8 @@
    "why": "Circle Skirt: description"
   },
   "Items|Total Max CD: 60/60|Protects: #6": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Cowl Skirt"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 60/60|- Hips | CD: 18/18": {
    "s": "built",
@@ -7675,8 +7675,8 @@
    "why": "Cowl Skirt: description"
   },
   "Items|Total Max CD: 70/70|Protects: #2": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Handkerchief Skirt"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 70/70|- Hips | CD: 16/16": {
    "s": "built",
@@ -7699,8 +7699,8 @@
    "why": "Handkerchief Skirt: description"
   },
   "Items|Total Max CD: 80/80|Protects: #4": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): High Waist Skirt"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 80/80|- Stomach | CD: 10/10": {
    "s": "built",
@@ -7727,8 +7727,8 @@
    "why": "High Waist Skirt: description"
   },
   "Items|Total Max CD: 70/70|Protects: #3": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Kilt"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 70/70|- Hips | CD: 14/14": {
    "s": "built",
@@ -7751,8 +7751,8 @@
    "why": "Kilt: description"
   },
   "Items|Total Max CD: 90/90|Protects: #7": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Mermaid Skirt"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 90/90|- Hips | CD: 10/10 #2": {
    "s": "built",
@@ -7779,8 +7779,8 @@
    "why": "Mermaid Skirt: description"
   },
   "Items|Total Max CD: 30/30|Protects: #9": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Mini Skirt"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 30/30|- Hips | CD: 14/14": {
    "s": "built",
@@ -7799,8 +7799,8 @@
    "why": "Mini Skirt: description"
   },
   "Items|Micro-Mini Skirt|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Micro-Mini Skirt"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Micro-Mini Skirt|- Hips | CD: 10/10": {
    "s": "built",
@@ -7811,8 +7811,8 @@
    "why": "Micro-Mini Skirt: description"
   },
   "Items|Total Max CD: 70/70|Protects: #4": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Mullet Skirt"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 70/70|- Hips | CD: 12/12": {
    "s": "built",
@@ -7835,8 +7835,8 @@
    "why": "Mullet Skirt: description"
   },
   "Items|Total Max CD: 50/50|Protects: #9": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Pencil Skirt"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 50/50|- Hips | CD: 12/12": {
    "s": "built",
@@ -7859,8 +7859,8 @@
    "why": "Pencil Skirt: description"
   },
   "Items|Total Max CD: 50/50|Protects: #10": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Peplum Skirt"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 50/50|- Hips | CD: 16/16": {
    "s": "built",
@@ -7883,8 +7883,8 @@
    "why": "Peplum Skirt: description"
   },
   "Items|Total Max CD: 50/50|Protects: #11": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Sarong"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 50/50|- Hips | CD: 18/18 #2": {
    "s": "built",
@@ -7907,8 +7907,8 @@
    "why": "Sarong: description"
   },
   "Items|Total Max CD: 50/50|Protects: #12": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Tulip Skirt"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 50/50|- Hips | CD: 14/14 #2": {
    "s": "built",
@@ -7931,8 +7931,8 @@
    "why": "Tulip Skirt: description"
   },
   "Items|Tutu Skirt|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Tutu Skirt"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Tutu Skirt|- Hips | CD: 20/20": {
    "s": "built",
@@ -7943,8 +7943,8 @@
    "why": "Tutu Skirt: description"
   },
   "Items|Total Max CD: 160/160|Protects: #2": {
-   "s": "built",
-   "where": "clothing template data, imported (build.js): Custom Skirt"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 160/160|- Stomach | Optional": {
    "s": "built",
@@ -7971,8 +7971,8 @@
    "where": "clothing template data, imported (build.js): Custom Skirt"
   },
   "Items|Total Max CD: 40/40|Protects: #4": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Babydoll Dress"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 40/40|- Shoulders | CD: 2/2": {
    "s": "built",
@@ -8007,8 +8007,8 @@
    "why": "Babydoll Dress: description"
   },
   "Items|Total Max CD: 100/100|Protects: #6": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Ballroom Gown"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 100/100|- Chest | CD: 8/8": {
    "s": "built",
@@ -8043,8 +8043,8 @@
    "why": "Ballroom Gown: description"
   },
   "Items|Total Max CD: 80/80|Protects: #5": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Bardot Dress"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 80/80|- Upper Arm | CD: 2/2": {
    "s": "built",
@@ -8083,8 +8083,8 @@
    "why": "Bardot Dress: description"
   },
   "Items|Total Max CD: 130/130|Protects: #2": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Blazer Dress"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 130/130|- Shoulders | CD: 12/12": {
    "s": "built",
@@ -8127,8 +8127,8 @@
    "why": "Blazer Dress: description"
   },
   "Items|Total Max CD: 40/40|Protects: #5": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Bodycon Dress"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 40/40|- Shoulders | CD: 2/2 #2": {
    "s": "built",
@@ -8167,8 +8167,8 @@
    "why": "Bodycon Dress: description"
   },
   "Items|Total Max CD: 210/210|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Coat Dress"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 210/210|- Shoulders | CD: 18/18": {
    "s": "built",
@@ -8223,8 +8223,8 @@
    "where": "clothing preset data, imported (build.js): Cocktail Dress"
   },
   "Items|Cocktail Dress|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Cocktail Dress"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Cocktail Dress|- Shoulders | CD: 4/4": {
    "s": "built",
@@ -8267,8 +8267,8 @@
    "why": "Cocktail Dress: description"
   },
   "Items|Total Max CD: 80/80|Protects: #6": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Column Dress"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 80/80|- Shoulders | CD: 8/8": {
    "s": "built",
@@ -8307,8 +8307,8 @@
    "why": "Column Dress: description"
   },
   "Items|Total Max CD: 90/90|Protects: #8": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Empire Dress"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 90/90|- Shoulders | CD: 4/4": {
    "s": "built",
@@ -8347,8 +8347,8 @@
    "why": "Empire Dress: description"
   },
   "Items|Total Max CD: 130/130|Protects: #3": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Traje De Flamenca"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 130/130|- Shoulders | CD: 4/4": {
    "s": "built",
@@ -8395,8 +8395,8 @@
    "why": "Traje De Flamenca: description"
   },
   "Items|Total Max CD: 70/70|Protects: #5": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Halter Dress"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 70/70|- Chest | CD: 4/4": {
    "s": "built",
@@ -8431,8 +8431,8 @@
    "why": "Halter Dress: description"
   },
   "Items|Total Max CD: 160/160|Protects: #3": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Peasant Dress"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 160/160|- Shoulders | CD: 10/10": {
    "s": "built",
@@ -8479,8 +8479,8 @@
    "why": "Peasant Dress: description"
   },
   "Items|Total Max CD: 48/48|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Qipao"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 48/48|- Shoulders | CD: 6/6": {
    "s": "built",
@@ -8519,8 +8519,8 @@
    "why": "Qipao: description"
   },
   "Items|Total Max CD: 40/40|Protects: #6": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Skater Dress"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 40/40|- Shoulders | CD: 2/2 #3": {
    "s": "built",
@@ -8555,8 +8555,8 @@
    "why": "Skater Dress: description"
   },
   "Items|Total Max CD: 30/30|Protects: #10": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Sheath Dress"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 30/30|- Shoulders | CD: 2/2": {
    "s": "built",
@@ -8591,8 +8591,8 @@
    "why": "Sheath Dress: description"
   },
   "Items|Total Max CD: 40/40|Protects: #7": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Shift Dress"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 40/40|- Shoulders | CD: 2/2 #4": {
    "s": "built",
@@ -8627,8 +8627,8 @@
    "why": "Shift Dress: description"
   },
   "Items|Total Max CD: 20/20|Protects: #13": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Slip Dress"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 20/20|- Shoulders | CD: 2/2 #2": {
    "s": "built",
@@ -8663,8 +8663,8 @@
    "why": "Slip Dress: description"
   },
   "Items|Total Max CD: 60/60|Protects: #7": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Smock Dress"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 60/60|- Shoulders | CD: 4/4": {
    "s": "built",
@@ -8699,8 +8699,8 @@
    "why": "Smock Dress: description"
   },
   "Items|Total Max CD: 90/90|Protects: #9": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Sundress"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 90/90|- Shoulders | CD: 2/2": {
    "s": "built",
@@ -8739,8 +8739,8 @@
    "why": "Sundress: description"
   },
   "Items|Total Max CD: 180/180|Protects: #2": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Sweater Dress"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 180/180|- Shoulders | CD: 14/14": {
    "s": "built",
@@ -8783,8 +8783,8 @@
    "why": "Sweater Dress: description"
   },
   "Items|Total Max CD: 50/50|Protects: #13": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Swing Dress"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 50/50|- Shoulders | CD: 2/2": {
    "s": "built",
@@ -8819,8 +8819,8 @@
    "why": "Swing Dress: description"
   },
   "Items|Total Max CD: 90/90|Protects: #10": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Tiered Dress"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 90/90|- Shoulders | CD: 2/2 #2": {
    "s": "built",
@@ -8859,8 +8859,8 @@
    "why": "Tiered Dress: description"
   },
   "Items|Total Max CD: 50/50|Protects: #14": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Trapeze Dress"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 50/50|- Shoulders | CD: 2/2 #2": {
    "s": "built",
@@ -8899,8 +8899,8 @@
    "why": "Trapeze Dress: description"
   },
   "Items|Total Max CD: 50/50|Protects: #15": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Wrap Dress"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 50/50|- Shoulders | CD: 4/4 #2": {
    "s": "built",
@@ -8935,8 +8935,8 @@
    "why": "Wrap Dress: description"
   },
   "Items|Total Max CD: 200/200|Protects:": {
-   "s": "built",
-   "where": "clothing template data, imported (build.js): Custom Dress"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 200/200|- Shoulders | Optional": {
    "s": "built",
@@ -8979,8 +8979,8 @@
    "where": "clothing template data, imported (build.js): Custom Dress"
   },
   "Items|Total Max CD: 20/20|Protects: #14": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Leotard"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 20/20|- Shoulders | CD: 2/2 #3": {
    "s": "built",
@@ -9011,8 +9011,8 @@
    "why": "Leotard: description"
   },
   "Items|Total Max CD: 40/40|Protects: #8": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Unitard"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 40/40|- Shoulders | CD: 4/4 #2": {
    "s": "built",
@@ -9051,8 +9051,8 @@
    "why": "Unitard: description"
   },
   "Items|Total Max CD: 20/20|Protects: #15": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): One-Piece Swimsuit"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 20/20|- Shoulders | CD: 2/2 #4": {
    "s": "built",
@@ -9083,8 +9083,8 @@
    "why": "One-Piece Swimsuit: description"
   },
   "Items|Total Max CD: 60/60|Protects: #8": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Jumpsuit"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 60/60|- Shoulders | CD: 6/6": {
    "s": "built",
@@ -9123,8 +9123,8 @@
    "why": "Jumpsuit: description"
   },
   "Items|Total Max CD: 90/90|Protects: #11": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Tunic"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 90/90|- Shoulders | CD: 6/6": {
    "s": "built",
@@ -9167,8 +9167,8 @@
    "why": "Tunic: description"
   },
   "Items|Total Max CD: 120/120|Protects: #6": {
-   "s": "built",
-   "where": "clothing template data, imported (build.js): Custom One-Piece"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 120/120|- Shoulders | Required": {
    "s": "built",
@@ -9211,8 +9211,8 @@
    "where": "clothing template data, imported (build.js): Custom One-Piece"
   },
   "Items|Total Max CD: 240/240|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Car Coat"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 240/240|- Shoulders | CD: 22/22": {
    "s": "built",
@@ -9255,8 +9255,8 @@
    "why": "Car Coat: description"
   },
   "Items|Total Max CD: 190/190|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Chesterfield Coat"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 190/190|- Shoulders | CD: 16/16": {
    "s": "built",
@@ -9299,8 +9299,8 @@
    "why": "Chesterfield Coat: description"
   },
   "Items|Total Max CD: 220/220|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Cocoon Coat"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 220/220|- Shoulders | CD: 20/20": {
    "s": "built",
@@ -9343,8 +9343,8 @@
    "why": "Cocoon Coat: description"
   },
   "Items|Total Max CD: 100/100|Protects: #7": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Duster Coat"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 100/100|- Shoulders | CD: 12/12": {
    "s": "built",
@@ -9391,8 +9391,8 @@
    "why": "Duster Coat: description"
   },
   "Items|Total Max CD: 80/80|Protects: #7": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Lab Coat"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 80/80|- Shoulders | CD: 6/6": {
    "s": "built",
@@ -9439,8 +9439,8 @@
    "why": "Lab Coat: description"
   },
   "Items|Total Max CD: 300/300|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Parka"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 300/300|- Shoulders | CD: 24/24": {
    "s": "built",
@@ -9483,8 +9483,8 @@
    "why": "Parka: description"
   },
   "Items|Total Max CD: 190/190|Protects: #2": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Peacoat"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 190/190|- Shoulders | CD: 22/22": {
    "s": "built",
@@ -9523,8 +9523,8 @@
    "why": "Peacoat: description"
   },
   "Items|Total Max CD: 90/90|Protects: #12": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Raincoat"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 90/90|- Shoulders | CD: 8/8": {
    "s": "built",
@@ -9567,8 +9567,8 @@
    "why": "Raincoat: description"
   },
   "Items|Total Max CD: 150/150|Protects: #2": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Swing Coat"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 150/150|- Shoulders | CD: 12/12": {
    "s": "built",
@@ -9611,8 +9611,8 @@
    "why": "Swing Coat: description"
   },
   "Items|Total Max CD: 170/170|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Teddy Coat"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 170/170|- Shoulders | CD: 16/16": {
    "s": "built",
@@ -9655,8 +9655,8 @@
    "why": "Teddy Coat: description"
   },
   "Items|Total Max CD: 240/240|Protects: #2": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Trench Coat"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 240/240|- Shoulders | CD: 26/26": {
    "s": "built",
@@ -9699,8 +9699,8 @@
    "why": "Trench Coat: description"
   },
   "Items|Total Max CD: 80/80|Protects: #8": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Wrap Coat"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 80/80|- Shoulders | CD: 8/8 #2": {
    "s": "built",
@@ -9743,8 +9743,8 @@
    "why": "Wrap Coat: description"
   },
   "Items|Total Max CD: 330/330|Protects:": {
-   "s": "built",
-   "where": "clothing template data, imported (build.js): Custom Coat"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 330/330|- Shoulders | CD: Required": {
    "s": "built",
@@ -9787,8 +9787,8 @@
    "where": "clothing template data, imported (build.js): Custom Coat"
   },
   "Items|Total Max CD: 100/100|Protects: #8": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Anorak"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 100/100|- Shoulders | CD: 12/12 #2": {
    "s": "built",
@@ -9819,8 +9819,8 @@
    "why": "Anorak: description"
   },
   "Items|Total Max CD: 100/100|Protects: #9": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Aviator Jacket"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 100/100|- Shoulders | CD: 14/14": {
    "s": "built",
@@ -9851,8 +9851,8 @@
    "why": "Aviator Jacket: description"
   },
   "Items|Total Max CD: 110/110|Protects: #3": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Biker Jacket"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 110/110|- Shoulders | CD: 16/16": {
    "s": "built",
@@ -9883,8 +9883,8 @@
    "why": "Biker Jacket: description"
   },
   "Items|Total Max CD: 40/40|Protects: #9": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Blazer"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 40/40|- Shoulders | CD: 4/4 #3": {
    "s": "built",
@@ -9915,8 +9915,8 @@
    "why": "Blazer: description"
   },
   "Items|Total Max CD: 80/80|Protects: #9": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Bomber Jacket"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 80/80|- Shoulders | CD: 12/12": {
    "s": "built",
@@ -9947,8 +9947,8 @@
    "why": "Bomber Jacket: description"
   },
   "Items|Total Max CD: 50/50|Protects: #16": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Cropped Jacket"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 50/50|- Shoulders | CD: 10/10": {
    "s": "built",
@@ -9971,8 +9971,8 @@
    "why": "Cropped Jacket: description"
   },
   "Items|Total Max CD: 120/120|Protects: #7": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Field Jacket"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 120/120|- Shoulders | CD: 14/14": {
    "s": "built",
@@ -10003,8 +10003,8 @@
    "why": "Field Jacket: description"
   },
   "Items|Total Max CD: 30/30|Protects: #11": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Mess Jacket"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 30/30|- Shoulders | CD: 4/4 #2": {
    "s": "built",
@@ -10035,8 +10035,8 @@
    "why": "Mess Jacket: description"
   },
   "Items|Total Max CD: 60/60|Protects: #9": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Norfolk Jacket"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 60/60|- Shoulders | CD: 2/2": {
    "s": "built",
@@ -10067,8 +10067,8 @@
    "why": "Norfolk Jacket: description"
   },
   "Items|Total Max CD: 60/60|Protects: #10": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Shacket"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 60/60|- Shoulders | CD: 6/6 #2": {
    "s": "built",
@@ -10099,8 +10099,8 @@
    "why": "Shacket: description"
   },
   "Items|Total Max CD: 40/40|Protects: #10": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Softshell Jacket"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 40/40|- Shoulders | CD: 6/6": {
    "s": "built",
@@ -10131,8 +10131,8 @@
    "why": "Softshell Jacket: description"
   },
   "Items|Total Max CD: 60/60|Protects: #11": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Sport Jacket"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 60/60|- Shoulders | CD: 8/8": {
    "s": "built",
@@ -10163,8 +10163,8 @@
    "why": "Sport Jacket: description"
   },
   "Items|Total Max CD: 50/50|Protects: #17": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Suit Jacket"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 50/50|- Shoulders | CD: 4/4 #3": {
    "s": "built",
@@ -10195,8 +10195,8 @@
    "why": "Suit Jacket: description"
   },
   "Items|Total Max CD: 50/50|Protects: #18": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Swallowtail Jacket"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 50/50|- Shoulders | CD: 12/12": {
    "s": "built",
@@ -10231,8 +10231,8 @@
    "why": "Swallowtail Jacket: description"
   },
   "Items|Total Max CD: 90/90|Protects: #13": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Trucker Jacket"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 90/90|- Shoulders | CD: 12/12": {
    "s": "built",
@@ -10263,8 +10263,8 @@
    "why": "Trucker Jacket: description"
   },
   "Items|Total Max CD: 50/50|Protects: #19": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Tuxedo"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 50/50|- Shoulders | CD: 10/10 #2": {
    "s": "built",
@@ -10295,8 +10295,8 @@
    "why": "Tuxedo: description"
   },
   "Items|Total Max CD: 80/80|Protects: #10": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Varsity Jacket"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 80/80|- Shoulders | CD: 8/8 #3": {
    "s": "built",
@@ -10327,8 +10327,8 @@
    "why": "Varsity Jacket: description"
   },
   "Items|Total Max CD: 20/20|Protects: #16": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Windbreaker"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 20/20|- Shoulders | CD: 2/2 #5": {
    "s": "built",
@@ -10359,8 +10359,8 @@
    "why": "Windbreaker: description"
   },
   "Items|Total Max CD: 150/150|Protects: #3": {
-   "s": "built",
-   "where": "clothing template data, imported (build.js): Custom Jacket"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 150/150|- Shoulders | CD: Required": {
    "s": "built",
@@ -10395,8 +10395,8 @@
    "where": "clothing template data, imported (build.js): Custom Jacket"
   },
   "Items|Total Max CD: 60/60|Protects: #12": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Angarkha"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 60/60|- Shoulders | CD: 2/2 #2": {
    "s": "built",
@@ -10443,8 +10443,8 @@
    "why": "Angarkha: description"
   },
   "Items|Total Max CD: 168/168|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Buffalo Robe"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 168/168|- Shoulders | CD: 12/12": {
    "s": "built",
@@ -10491,8 +10491,8 @@
    "why": "Buffalo Robe: description"
   },
   "Items|Total Max CD: 40/40|Protects: #11": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Clergy Robes"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 40/40|- Shoulders | CD: 4/4 #4": {
    "s": "built",
@@ -10539,8 +10539,8 @@
    "why": "Clergy Robes: description"
   },
   "Items|Total Max CD: 108/108|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Kāṣāya"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 108/108|- Shoulders | CD: 8/8": {
    "s": "built",
@@ -10587,8 +10587,8 @@
    "why": "Kāṣāya: description"
   },
   "Items|Total Max CD: 40/40|Protects: #12": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Kaftan"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 40/40|- Shoulders | CD: 2/2 #5": {
    "s": "built",
@@ -10635,8 +10635,8 @@
    "why": "Kaftan: description"
   },
   "Items|Total Max CD: 112/112|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Kimono"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 112/112|- Shoulders | CD: 8/8": {
    "s": "built",
@@ -10683,8 +10683,8 @@
    "why": "Kimono: description"
   },
   "Items|Total Max CD: 120/120|Protects: #8": {
-   "s": "built",
-   "where": "clothing template data, imported (build.js): Custom Robe"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 120/120|- Shoulders | Required #2": {
    "s": "built",
@@ -10731,8 +10731,8 @@
    "where": "clothing preset data, imported (build.js): Apron"
   },
   "Items|Total Max CD: 120/120|Protects: #9": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Apron"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 120/120|- Shoulders | CD: 8/8": {
    "s": "built",
@@ -10791,8 +10791,8 @@
    "where": "clothing preset data, imported (build.js): Pinafore"
   },
   "Items|Total Max CD: 50/50|Protects: #20": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Pinafore"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 50/50|- Shoulders | CD: 2/2 #3": {
    "s": "built",
@@ -10835,8 +10835,8 @@
    "where": "clothing preset data, imported (build.js): Poncho"
   },
   "Items|Total Max CD: 60/60|Protects: #13": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Poncho"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 60/60|- Shoulders | CD: 6/6 #3": {
    "s": "built",
@@ -10879,8 +10879,8 @@
    "where": "clothing preset data, imported (build.js): Gas Mask"
   },
   "Items|Gas Mask|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Gas Mask"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Gas Mask|- Head | CD: 2/2": {
    "s": "built",
@@ -10915,8 +10915,8 @@
    "where": "clothing preset data, imported (build.js): Fire Proximity Suit"
   },
   "Items|Total Max CD: 280/280|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Fire Proximity Suit"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 280/280|- Shoulders | CD: 20/20": {
    "s": "built",
@@ -10963,8 +10963,8 @@
    "where": "clothing preset data, imported (build.js): Fire Proximity Helmet"
   },
   "Items|Fire Proximity Helmet|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Fire Proximity Helmet"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Fire Proximity Helmet|- Head | CD: 20/20": {
    "s": "built",
@@ -10979,8 +10979,8 @@
    "where": "clothing preset data, imported (build.js): Hazmat Suit"
   },
   "Items|Total Max CD: 420/420|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Hazmat Suit"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 420/420|- Shoulders | CD: 30/30": {
    "s": "built",
@@ -11027,8 +11027,8 @@
    "where": "clothing preset data, imported (build.js): Hazmat Helmet"
   },
   "Items|Hazmat Helmet|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Hazmat Helmet"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Hazmat Helmet|- Head | CD: 30/30": {
    "s": "built",
@@ -11043,8 +11043,8 @@
    "where": "clothing preset data, imported (build.js): Atmospheric Diver Suit"
   },
   "Items|Total Max CD: 560/560|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Atmospheric Diver Suit"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Total Max CD: 560/560|- Shoulders | CD: 40/40": {
    "s": "built",
@@ -11091,8 +11091,8 @@
    "where": "clothing preset data, imported (build.js): Atmospheric Diver Helmet"
   },
   "Items|Atmospheric Diver Helmet|Protects:": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Atmospheric Diver Helmet"
+   "s": "skip",
+   "why": "a clothing preset's \"Protects:\" lead-in; the protected parts are the lines after it"
   },
   "Items|Atmospheric Diver Helmet|- Head | CD: 40/40": {
    "s": "built",
@@ -19552,8 +19552,8 @@
    "where": "Gags prevent the listed voice actions (reg/item.js)"
   },
   "Items|Gags|- Triggered": {
-   "s": "built",
-   "where": "Gags prevent the listed voice actions (reg/item.js)"
+   "s": "gap",
+   "why": "short-line sample 2026-10-29: Gags don't prevent Triggered (only Metaphysical: Voice actions are blocked while gagged; Triggered is a Curse)"
   },
   "Items|Vibrators|Max Penetration Special: Will force Opponent to make One Sensitivity Roll Every Turn without the nee": {
    "s": "built",
@@ -24572,8 +24572,8 @@
    "where": "entry Headless (its data / registry record)"
   },
   "Body|Headless|- Eyes": {
-   "s": "built",
-   "where": "entry Headless (its data / registry record)"
+   "s": "gap",
+   "why": "short-line sample 2026-10-29: Headless doesn't block Eyes Characteristics"
   },
   "Body|Headless|- Lips": {
    "s": "built",
@@ -26680,8 +26680,8 @@
    "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
   },
   "Body|Form|- Consumables": {
-   "s": "built",
-   "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
+   "s": "gap",
+   "why": "short-line sample 2026-10-29: R.A.P.E isn't immune to Consumables"
   },
   "Body|Form|- All Vitakinesis Traits": {
    "s": "built",
@@ -26716,8 +26716,8 @@
    "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
   },
   "Body|Form|- Lewd Healing": {
-   "s": "built",
-   "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
+   "s": "gap",
+   "why": "short-line sample 2026-10-29: R.A.P.E isn't immune to Lewd Healing"
   },
   "Body|Form|- Breath Play": {
    "s": "built",
@@ -26776,8 +26776,8 @@
    "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
   },
   "Body|Form|- Hardened Body": {
-   "s": "built",
-   "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
+   "s": "gap",
+   "why": "short-line sample 2026-10-29: R.A.P.E doesn't warn against Hardened Body"
   },
   "Body|Form|- Regeneration": {
    "s": "built",
@@ -37100,8 +37100,8 @@
    "where": "entry Technokinesis (its data / registry record)"
   },
   "Magic|Virtual Illness|Monumental | 80": {
-   "s": "built",
-   "where": "entry Technokinesis (its data / registry record)"
+   "s": "gap",
+   "why": "short-line sample 2026-10-29: Technokinesis: Virtual Illness's Virus HP by Spell Tier isn't in the sheet (the Physical Trait's Virus HP is 20 per AP)"
   },
   "Magic|Virtual Illness|Magnificent | 160": {
    "s": "built",
@@ -38172,8 +38172,8 @@
    "where": "Rigged: meta line (requirements and costs read from it)"
   },
   "Magic|Rigged|Any Roll that is not any of the following will always result in a 1.": {
-   "s": "built",
-   "where": "entry Rigged (its data / registry record)"
+   "s": "gap",
+   "why": "found with the short-line sample 2026-10-29: Rigged leaves Barrier, Shield and every Spell roll alone (effects.js fxRaw exempts all core rolls and Spells); the rulebook exempts only the listed rolls"
   },
   "Magic|Rigged|- Attack": {
    "s": "built",
@@ -38220,8 +38220,8 @@
    "where": "Fixed: meta line (requirements and costs read from it)"
   },
   "Magic|Fixed|Any Roll that is not any of the following will always result in the Maximum number possible.": {
-   "s": "built",
-   "where": "entry Fixed (its data / registry record)"
+   "s": "gap",
+   "why": "found with the short-line sample 2026-10-29: Fixed leaves Barrier, Shield and every Spell roll alone (effects.js fxRaw exempts all core rolls and Spells); the rulebook exempts only the listed rolls"
   },
   "Magic|Fixed|- Attack": {
    "s": "built",
@@ -44540,8 +44540,8 @@
    "where": "entry Scavenger (its data / registry record)"
   },
   "Physical|Roll Table|10 | Attack": {
-   "s": "built",
-   "where": "entry Scavenger (its data / registry record)"
+   "s": "gap",
+   "why": "short-line sample 2026-10-29: Scavenger: the Consumable effect roll is shown as a number; the table's effect (10: Attack) isn't looked up"
   },
   "Physical|Roll Table|11 | Lewd": {
    "s": "built",
@@ -44612,8 +44612,8 @@
    "where": "entry Scavenger (its data / registry record)"
   },
   "Physical|Roll Table|28 | Pure Ventus": {
-   "s": "built",
-   "where": "entry Scavenger (its data / registry record)"
+   "s": "gap",
+   "why": "short-line sample 2026-10-29: Scavenger: the Consumable effect roll is shown as a number; the table's effect (28: Pure Ventus) isn't looked up"
   },
   "Physical|Roll Table|29 | Pure Nympha": {
    "s": "built",
@@ -44740,8 +44740,8 @@
    "where": "entry Scavenger (its data / registry record)"
   },
   "Physical|Roll Table|60 | Weakness": {
-   "s": "built",
-   "where": "entry Scavenger (its data / registry record)"
+   "s": "gap",
+   "why": "short-line sample 2026-10-29: Scavenger: the Consumable effect roll is shown as a number; the table's effect (60: Weakness) isn't looked up"
   },
   "Physical|Something Questionable|A Dubious Pacification Equipment that makes you question why it's there. Roll a 72 Sided Dice to Det": {
    "s": "built",
@@ -45032,8 +45032,8 @@
    "where": "entry Scavenger (its data / registry record)"
   },
   "Physical|Something Questionable|72 | Leather Bullwhip": {
-   "s": "built",
-   "where": "entry Scavenger (its data / registry record)"
+   "s": "gap",
+   "why": "short-line sample 2026-10-29: Scavenger: the Pacification Equipment roll is shown as a number (d72); the table's item (72: Leather Bullwhip) isn't looked up"
   },
   "Physical|Junk|This Item is Unique in the worst way possible. All Junk has 1 OD and is considered a Held Item. Thei": {
    "s": "built",
@@ -47708,8 +47708,8 @@
    "where": "entry Inferiority (its data / registry record)"
   },
   "Curses|Inferiority|300 ~ 599 PP | 10": {
-   "s": "built",
-   "where": "entry Inferiority (its data / registry record)"
+   "s": "gap",
+   "why": "short-line sample 2026-10-29: Inferiority: the sheet lowers the dice one tier; the rulebook's table sets the die by PP (0–49 d75, 50–99 d50, 100–299 d25, 300–599 d10)"
   },
   "Curses|Inferiority|600 ~ 1000 PP | Disabled": {
    "s": "built",

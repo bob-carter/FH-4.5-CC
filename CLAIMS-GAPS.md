@@ -2,12 +2,13 @@
 
 Built by `node build/test/claims.js --summary` from the claims ledger (build/test/claims.json), 2026-10-29. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
 
-## Base (130 claims)
+## Base (131 claims)
 
 - 129 · Terrain (optional GM rules: water, land, vegetation, artificial flooring and their Elemental and Characteristic interactions) isn't in the sheet (lines 3041, 3043, 3044, 3045 …)
+- 1 · short-line sample 2026-10-29: Auto-Revive doesn't remove Physical Status Effects (it only restores HP) (lines 2252)
 - 1 · hand sample 2026-10-29: Moving while Threatened / Surrounded only warns: the Escape Roll, the challenging rolls (the number difference, max 6), staying in place and being hit on a failure are by hand (lines 2570)
 
-## Items (479 claims)
+## Items (480 claims)
 
 - 98 · Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29) (lines 8233, 8237, 8239, 8241 …)
 - 35 · Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0) (lines 8545, 8549, 8561, 8583 …)
@@ -78,6 +79,7 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · D.R.A.I.N (Detain Remove Analyze Isolate Negate): only Mundane is immune: Opponents without Breasts aren't (Items read claim by claim, 2026-10-29) (lines 6728)
 - 1 · Pacification Equipment that comes off always drops to the ground: the Keep / Equip / Drop / Destroy choice isn't offered (random sample of built claims, 2026-10-29) (lines 6758)
 - 1 · Obedience Collar: one suggestion per turn is kept; the Opponent being Near isn't checked (voice system, v0.5.9.0) (lines 6873)
+- 1 · short-line sample 2026-10-29: Gags don't prevent Triggered (only Metaphysical: Voice actions are blocked while gagged; Triggered is a Curse) (lines 6997)
 - 1 · Strap-On Gag: Violate Rolls against it and with the wearer's Head; Exotic / Cursed Dildo properties (the partial table) (lines 7028)
 - 1 · Funnel Gag: forced feeding of liquids, Semen and Milk through the funnel (the partial table) (lines 7037)
 - 1 · Double-Sided Dildo: no behaviour (lines 7168)
@@ -92,7 +94,7 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · hand sample 2026-10-29: Size Matters (Shrunken on a character it doesn't suit): Consumables once only and Pacification Equipment only on Super Mini characters aren't built (lines 7781)
 - 1 · Sentimental Memento: only its owner using the item isn't enforced (description only) (Items read claim by claim, 2026-10-29) (lines 8499)
 
-## Body (367 claims)
+## Body (371 claims)
 
 - 94 · Cryptoid Symbiont: main effect missing (lines 4898, 4900, 4902, 4909 …)
 - 34 · Cybernetics: the Mods with special effects are description only (no stat change, nothing reads them): Antivirus / Firewall / Encryption blocks, LCD Color Shift, Light Filter, Heart / Spine immunities, Absorber, Milk Tap, Dispenser, Double Barrel, Lightning Rod, Auto-Stimulate, Mini Barrier, Magic Button, Mana Circuit, Incubator, Item Factory, Control, Cannon Blast, Steel Flight, Sound Damper, Devil Horns, the Dials, Metal Aliment, Hydra, Razor Edge, Synthetic Step, Living Chain, Double Pounder, Back Support, Unnerved (Body read claim by claim, 2026-10-29) (lines 4331, 4333, 4335, 4345 …)
@@ -140,8 +142,12 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · Gut Smasher: a failed challenge doesn't make them Ejaculate (only the doubled Pleasure) (Body read claim by claim, 2026-10-29) (lines 2542)
 - 1 · White Projectile: on Wings, the extra Wing Evasion Roll and the Near limit aren't removed (note only) (note-only scan, 2026-10-29) (lines 2667)
 - 1 · hand sample 2026-10-29: Armless: incompatible with every Handicapped option, not only Missing Arm; Cybernetics: Arm Mod isn't checked (lines 3446)
+- 1 · short-line sample 2026-10-29: Headless doesn't block Eyes Characteristics (lines 3547)
 - 1 · Extreme Stretchiness: Tying Up their Bound Limbs (1 AP, to the environment or another limb) isn't built (Body read claim by claim, 2026-10-29) (lines 3714)
 - 1 · hand sample 2026-10-29 (ruling: as written): Undead + Slow Heal should damage one chosen body part and give Pleasure equal to the Slow Heal Roll; the sheet takes a % of Max Total HP and that much PP each turn (lines 4066)
+- 1 · short-line sample 2026-10-29: R.A.P.E isn't immune to Consumables (lines 4809)
+- 1 · short-line sample 2026-10-29: R.A.P.E isn't immune to Lewd Healing (lines 4818)
+- 1 · short-line sample 2026-10-29: R.A.P.E doesn't warn against Hardened Body (lines 4835)
 - 1 · one Main Tentacle (more with Multi-Tentacled) isn't enforced (lines 5158)
 - 1 · hand sample 2026-10-29 (ruling: +10 on that Violate's Sensitivity Roll only): the sheet keeps +10 Sensitivity per Egg inside them (lines 5564)
 - 1 · Egg Laying Tentacle: what the laid Eggs become (the copies) is applied by hand (the partial table) (lines 5576)
@@ -183,7 +189,7 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · Popularity Contest: top / bottom 20 % triggers following success / failure aren't applied (the partial table) (lines 2751)
 - 1 · Otherworldly Entity: "any Spell Tier" isn't enforced (the partial table) (lines 3528)
 
-## Magic (169 claims)
+## Magic (172 claims)
 
 - 42 · Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 3700, 3704, 3706, 3708 …)
 - 18 · Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 573, 575, 577, 579 …)
@@ -206,10 +212,13 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · hand sample 2026-10-29: Elemental Absorption doesn't upgrade Plushy Plumage: Eye of the Storm (and the other listed coats) from negating the Elemental to absorbing it (lines 381)
 - 1 · Mana Loan: after 40 turns, HP and Mana gained going to the debt is only noted (by hand) (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 691)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): One Tech Savvy Trait (lines 1337)
+- 1 · short-line sample 2026-10-29: Technokinesis: Virtual Illness's Virus HP by Spell Tier isn't in the sheet (the Physical Trait's Virus HP is 20 per AP) (lines 1373)
 - 1 · hand sample 2026-10-29: Stop: a Chronokinesis Trait (and Holy, Demonic, Active Haste) doesn't make them immune; only Apparition and a Wristwatch do (lines 1455)
 - 1 · Time Shift: aging Items (restoring or destroying them) isn't built, so the immune Items list does nothing (random sample of built claims, 2026-10-29) (lines 1518)
 - 1 · hand sample 2026-10-29: Teleportation can't keep someone Airborne or ground them safely: the Spell only moves them (lines 1546)
 - 1 · hand sample 2026-10-29: Leave Luck To The Heavens 50 (Sensitivity Rolls doubled for 1 turn) isn't applied: the sheet says apply by hand (lines 1801)
+- 1 · found with the short-line sample 2026-10-29: Rigged leaves Barrier, Shield and every Spell roll alone (effects.js fxRaw exempts all core rolls and Spells); the rulebook exempts only the listed rolls (lines 1971)
+- 1 · found with the short-line sample 2026-10-29: Fixed leaves Barrier, Shield and every Spell roll alone (effects.js fxRaw exempts all core rolls and Spells); the rulebook exempts only the listed rolls (lines 1989)
 - 1 · hand sample 2026-10-29: Immoveable cancels Overwhelming Force; the rulebook says it overrides its effects without cancelling the Spell (lines 2082)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Overwhelming Force / Target Must Have Lead Weight (lines 2102)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Weightless / Target Must Have Feather Weight (lines 2127)
@@ -230,7 +239,7 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · Pasteurization: whose Milk each Jug is isn't tracked (the partial table) (lines 4522)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Opponent to Consume 200 MJ (lines 4527)
 
-## Physical (34 claims)
+## Physical (38 claims)
 
 - 9 · Gremlin: built: Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard. Not yet: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble, and Restart / the challenges (by hand) (Tech system, v0.5.10.0) (lines 1977, 1979, 1981, 2001 …)
 - 5 · Fashion Coordinator: Practical, Comfy, Classy, Plain and Cool are text (the partial table) (lines 872, 876, 880, 882 …)
@@ -244,11 +253,15 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Knock Down (lines 118)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Jump! & Legs (lines 323)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): a Weapon (lines 1313)
+- 1 · short-line sample 2026-10-29: Scavenger: the Consumable effect roll is shown as a number; the table's effect (10: Attack) isn't looked up (lines 1463)
+- 1 · short-line sample 2026-10-29: Scavenger: the Consumable effect roll is shown as a number; the table's effect (28: Pure Ventus) isn't looked up (lines 1499)
+- 1 · short-line sample 2026-10-29: Scavenger: the Consumable effect roll is shown as a number; the table's effect (60: Weakness) isn't looked up (lines 1563)
+- 1 · short-line sample 2026-10-29: Scavenger: the Pacification Equipment roll is shown as a number (d72); the table's item (72: Leather Bullwhip) isn't looked up (lines 1713)
 - 1 · Combo Craft: the category chart isn't enforced; any two items can be combined (random sample of built claims, 2026-10-29) (lines 1819)
 - 1 · Massage Therapist / Rough Master: only logged when they apply Pacification Equipment; no roll flow for the option (the partial table) (lines 1932)
 - 1 · hand sample 2026-10-29: Proper Cleaning: repairs stop at Max ID; raising it up to double with Handyman's Friend items isn't built (lines 2245)
 
-## Curses (23 claims)
+## Curses (24 claims)
 
 - 4 · Ritual Channeling: hits Near opponents only (the rule says All Opponents), not their Equipped Items; Physical vs Spell by what was sacrificed isn't applied (the partial table) (lines 775, 777, 781, 783)
 - 3 · the conditions for blessing (see above) (lines 12, 13, 14)
@@ -265,6 +278,7 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · Animalistic: the +1 / +2 AP on voice actions at 100 / 300 PP isn't applied, and Triggered isn't affected at all (random sample of built claims, 2026-10-29) (lines 1163)
 - 1 · Animalistic: the d100 Non-Sexual Sensitivity Roll on gaining a Bestial Characteristic isn't rolled; the choice of Characteristic is the player's (note-only scan, 2026-10-29) (lines 1172)
 - 1 · Deep Focus: the Forced Activation's disabled Impregnation Resistance is a note (note-only scan, 2026-10-29) (lines 1244)
+- 1 · short-line sample 2026-10-29: Inferiority: the sheet lowers the dice one tier; the rulebook's table sets the die by PP (0–49 d75, 50–99 d50, 100–299 d25, 300–599 d10) (lines 1277)
 - 1 · Statistics: the row counts kisses, Orgasms, creampies and sex by hole: the Virginities and Pregnancies aren't shown (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 1400)
 - 1 · Glutton: the doubled Cum penalties are text (the multiplier isn't applied, halved with Demonic) (the partial table) (lines 1878)
 - 1 · Pitiable: its cost (no Attack or Evasion Rolls that turn) isn't enforced; being ignored is the opponents' choice (note-only scan, 2026-10-29) (lines 1961)

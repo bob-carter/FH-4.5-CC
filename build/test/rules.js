@@ -506,6 +506,11 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     const SB=await (await fetch("/build/test/sample-built.json",{cache:"no-store"})).json(); const ok=new Set(SB.filter(c=>c.result==="pass").map(c=>"s"+c.n));
     let R=[]; try{ R=await W.SAMPLE(h); }catch(e){ R=[{id:"crash",pass:false,got:String(e)}]; }
     rule("sample.hand","Every claim of the hand sample that passed on the sheet (2026-10-29) still passes",()=>[[],R.filter(r=>ok.has(r.id)&&!r.pass).map(r=>r.id+": expected "+r.expect+", got "+r.got)]); }
+  // ---- the short-line sample (sample-short.json, sample-short-checks.js): the same for list bullets and short table rows
+  { const src=await (await fetch("/build/test/sample-short-checks.js",{cache:"no-store"})).text(); const W={}; new Function("window",src)(W);
+    const SB=await (await fetch("/build/test/sample-short.json",{cache:"no-store"})).json(); const ok=new Set(SB.filter(c=>c.result==="pass").map(c=>"q"+c.n));
+    let R=[]; try{ R=await W.SAMPLE2(h); }catch(e){ R=[{id:"crash",pass:false,got:String(e)}]; }
+    rule("sample.short","Every short-line sample claim that passed on the sheet (2026-10-29) still passes",()=>[[],R.filter(r=>ok.has(r.id)&&!r.pass).map(r=>r.id+": expected "+r.expect+", got "+r.got)]); }
   // ---- table rows (rows.js): every rulebook row the row checker read and found in the data still matches it (clothing presets and
   // Custom templates, modifier rows, meta lines with the sheet's own cost / once / tier / target reading, Horde Unit Sizes)
   { const src=await (await fetch("/build/test/rowcheck-core.js",{cache:"no-store"})).text(); const W={}; new Function("window","module",src)(W,undefined);
