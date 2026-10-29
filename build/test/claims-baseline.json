@@ -10,11 +10,23 @@
   },
   "Body": {
    "open": 0,
-   "built": 1866
+   "built": 1865
   },
   "Soul": {
    "open": 0,
-   "built": 1400
+   "built": 1399
+  },
+  "Magic": {
+   "open": 0,
+   "built": 1802
+  },
+  "Physical": {
+   "open": 0,
+   "built": 807
+  },
+  "Curses": {
+   "open": 0,
+   "built": 687
   }
  },
  "updated": "2026-10-29"

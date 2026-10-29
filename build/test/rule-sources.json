@@ -1008,5 +1008,77 @@
    "b": "Soul",
    "q": "Additionally, they are quite susceptible to Miasma and Corruption. All Positive Corruption Points gained and Curse Rolls against them will be Doubled. They are, however, resistant against magic matching their nature. Sacratus Damage will be Halved (Rounded Down)."
   }
+ ],
+ "sonic.d200": [
+  {
+   "b": "Magic",
+   "q": "Crash. Bang. Boom. The Character can harness the power of sound to devastating results. The Damage is Equivalent to the Particular Combat Spell Tier it was Cast, but Attack Rolls are done with a 200 Sided Dice and unaffected by All Dice Modifiers. It can still have its Dice Size changed by the following:"
+  }
+ ],
+ "unseen.motionless": [
+  {
+   "b": "Magic",
+   "q": "Motionless Casting will allow the Character to remotely control an Unlimited Number of Items without the need to Equip them to a Limb. Making Rolls will still Cost AP. The Items will be Dropped if their Head is Targeted with a Successful Attack or Grapple."
+  }
+ ],
+ "gdoc.virus": [
+  {
+   "b": "Physical",
+   "q": "AP Spent x 20 = Virus HP"
+  }
+ ],
+ "v553.sloth": [
+  {
+   "b": "Soul",
+   "q": "Sloth Inherently wasteful. AP Cost is Doubled in exchange for allowing the Character to repeat the Same Action twice in a row."
+  }
+ ],
+ "trait.eggs": [
+  {
+   "b": "Body",
+   "q": "Once inserted, Each Egg will start to grow over the period of 10 Turns. Each Turn will add a Negative Modifier to All Offensive, Evasion, Escape, Struggle, & Mana Recovery. This Modifier is Determined by the number of Eggs inside them."
+  }
+ ],
+ "gdoc.counterDodge": [
+  {
+   "b": "Physical",
+   "q": "Any Action that allows them to Successful Dodge can be followed up with either an Undodgeable Physical Offensive Roll or Single-Target Minor Spell on the Opponent who attacked them. An Attack made with Counter Dodge does not subtract from their overall amount of AP for their Current Turn."
+  }
+ ],
+ "entry.lockOn": [
+  {
+   "b": "Magic",
+   "q": "Lock On … For Triple the Mana, Characters can make any Single-Target Spell a guaranteed hit. Can bypass the following: … - Shield Bearer … - Block … - Mana Barrier … - Parry … Can only be Activated Once per Turn."
+  }
+ ],
+ "entry.quickStrike.rolls": [
+  {
+   "b": "Physical",
+   "q": "Launch an Undodgeable Physical Offensive Roll. Can bypass the following:"
+  }
+ ],
+ "entry.quickStrike.bypass": [
+  {
+   "b": "Physical",
+   "q": "Launch an Undodgeable Physical Offensive Roll. Can bypass the following: … - Shields … - Block … - Mana Barrier … - Parry … - Portal Creation"
+  }
+ ],
+ "entry.quickStrike.perTurn": [
+  {
+   "b": "Physical",
+   "q": "Can only be Activated Once per Turn."
+  }
+ ],
+ "entry.quickStrike.once": [
+  {
+   "b": "Physical",
+   "q": "Launch an Undodgeable Physical Offensive Roll. Can bypass the following:"
+  }
+ ],
+ "grapple.mainBody": [
+  {
+   "b": "Physical",
+   "q": "Instead of aiming to lock down a Limb, this move Targets an Opponent's Main Body with a Grapple Roll. This will Disable Evasion for the Opponent."
+  }
  ]
 }
