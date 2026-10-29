@@ -6,20 +6,9 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Rule text | Question | The sheet now |
 |---|---|---|---|
-| Damage taken (all multipliers and dividers) | Damage-taken multipliers and dividers combine like Roll Multipliers: ×2 and ×2 = ×4, ÷2 and ÷2 = ÷4, ×2 and ÷2 = ×1. Spells that strengthen Lead / Feather Weight (Overwhelming Force ¼, Weightless ×4) replace that entry's own modifier (the sheet's reading of "Strengthens the Effects of"). 2026-10-29. |
-| Enemy Hordes: Unit Size (Army Group, Army Region) | The rulebook gives Army Group 50,001 ~ 200,000 (the same as Field Army) and Army Region 50,001 ~ 1,000,000. Keep the sheet's ranges: Army Group 200,001 ~ 500,000, Army Region 500,001 and up. 2026-10-29. |
-| Evasion while Bound | The chart's percentages, every die size rounded down; only the bound-limb chart works by percentage (Blindfold, Legless, Rooted, Smoke stay fixed d10). 2026-10-28. |
-| Multi-Tailed (Gradual) | Prehensile Tail is the first tail; one more every three levels, up to nine. 2026-10-28. |
-| Swift Form | Ticked by default; covers every roll on the Attack dice (Attack specials, Trait Spells, Combat Spells) against Near opponents. 2026-10-28. |
-| Pacification Equipment | On oneself: target yourself with the Grapple / Violate roll. "Violate Roll landed" triggers fire for an equipment Violate. One piece per roll (Devious Trap: several). Lewd only uses a piece for that roll; Violate or Tape attaches it. The old placement prompt stays as an Automation setting. 2026-10-28. |
-| Damage Negation stat (Natural Armor, Scaly Defense, Extreme Endurance, Hardened Body) | Applies to Combat Spells as well as Attacks. An Attack aimed at an armor piece through the clothing resolves like one on the body part under it (the piece takes it, the body part a quarter, then the usual steps). 2026-10-28. |
-| Multi-Armed / Two-Handed Weapon | Multi-Armed characters can equip Two-Handed Weapons, one per pair of Arms (against the rulebook text). 2026-10-27/28. |
-| Armor Piece | Armor stops Attacks, Combat Spells (any form, Sonic Boom) and Energy Blast: a fully covered body part can't be hit directly, the hit lands on a piece, the shared Damage Negation die comes off and the body part takes a quarter; exposed parts get no armor Damage Negation. A hit on one piece of a partly armored body part also puts a quarter on that body part. 2026-10-28. |
-| Barrier Rolls | Need an unbound limb (Arms, Legs, Tails, Tentacles, Long Tongue, Snake Body) unless the character has Motionless Casting; Barrier Burst works regardless. 2026-10-28. |
-| Unseen Hand + Motionless Casting | Any number of items; any landed Attack or Grapple on the Head (even for 0 damage) drops them. 2026-10-28. |
-| Block | Combat Spells count as Attack Rolls for Block's item redirect; Block to a Shield works as a won Shield Roll with no Shield Roll of its own. 2026-10-28. |
-| Nymphomaniac | Lewd and Violate take the final Attack dice, overriding entries that set them (Carnal Mode). 2026-10-28. |
-| Held items | Only a bind or a hit drops a held item (a Shield only when bound or brought to 0 HP); a limb at 0 HP doesn't drop it by itself. 2026-10-28. |
+| Undead + Slow Heal | "Slow Heal: Causes Damage to a chosen Body Part and Gains Pleasure equivalent to their Slow Heal Roll for the remainder of the Battle." | Damage to one chosen body part, and Pleasure equal to what roll? | Every turn: Slow Heal's % of their Max Total HP as damage, and that much PP (hand sample 2026-10-29). |
+| Egg Laying Tentacle | "Each Successfully Violate Roll from that point onward will fill them with an Egg, causing them to add +10 to their Sensitivity Roll." | +10 on that Violate's Sensitivity Roll only, or +10 per Egg inside them for as long as they carry it? | +10 Sensitivity per Egg, kept while the Eggs are inside (hand sample 2026-10-29). |
+| Dedicated Warrior: Panty Thief | "Panty Thief: Grapple Roll not needed. Can Automatically steal One Panty / Sock for 1 AP as long as the Requirement is met." | The Physical book has no Panty Thief Trait: which Trait does this upgrade? | Nothing (hand sample 2026-10-29). |
 | Surgical Precision (Body · Mind) | "capable of inflicting Any Physical Status Effect at the Cost of Halving (Rounded Down) Spell Damage" | Is Spell Damage always halved, or only on a Spell where they choose to inflict a Physical Status Effect? | Only when they choose: a toggle (off by default) halves Spell Damage. Inflicting the Physical Status Effect is by hand. (User ruling, 2026-10-23, pending the author.) |
 | Reckless Desire (Body · Pussy) | "All Sexual Damage and Mana Loss, both Dealt and Received, from Sensitivity Rolls with her Pussy are Doubled" | Which Sensitivity Rolls count as "dealt with her Pussy"? | Received: her Pussy Sensitivity Rolls. Dealt: Lewd / Violate Rolls she makes with "Using body part: Pussy". |
 | Eagle Eyed (Body · Eyes) | "+30 To All Offensive Rolls" against Distant, "-30 To All Offensive Rolls" against Near | Do Combat Spells count as Offensive Rolls here? Does a multi-target roll with both Near and Distant targets get +30 or −30? | Spells count. Any Distant target gives +30 (in place of the Spell's −10), otherwise any Near target gives −30. |
@@ -93,5 +82,19 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Ruling |
 |---|---|
+| Damage taken (all multipliers and dividers) | Damage-taken multipliers and dividers combine like Roll Multipliers: ×2 and ×2 = ×4, ÷2 and ÷2 = ÷4, ×2 and ÷2 = ×1. Spells that strengthen Lead / Feather Weight (Overwhelming Force ¼, Weightless ×4) replace that entry's own modifier (the sheet's reading of "Strengthens the Effects of"). 2026-10-29. |
+| Enemy Hordes: Unit Size (Army Group, Army Region) | The rulebook gives Army Group 50,001 ~ 200,000 (the same as Field Army) and Army Region 50,001 ~ 1,000,000. Keep the sheet's ranges: Army Group 200,001 ~ 500,000, Army Region 500,001 and up. 2026-10-29. |
+| Evasion while Bound | The chart's percentages, every die size rounded down; only the bound-limb chart works by percentage (Blindfold, Legless, Rooted, Smoke stay fixed d10). 2026-10-28. |
+| Multi-Tailed (Gradual) | Prehensile Tail is the first tail; one more every three levels, up to nine. 2026-10-28. |
+| Swift Form | Ticked by default; covers every roll on the Attack dice (Attack specials, Trait Spells, Combat Spells) against Near opponents. 2026-10-28. |
+| Pacification Equipment | On oneself: target yourself with the Grapple / Violate roll. "Violate Roll landed" triggers fire for an equipment Violate. One piece per roll (Devious Trap: several). Lewd only uses a piece for that roll; Violate or Tape attaches it. The old placement prompt stays as an Automation setting. 2026-10-28. |
+| Damage Negation stat (Natural Armor, Scaly Defense, Extreme Endurance, Hardened Body) | Applies to Combat Spells as well as Attacks. An Attack aimed at an armor piece through the clothing resolves like one on the body part under it (the piece takes it, the body part a quarter, then the usual steps). 2026-10-28. |
+| Multi-Armed / Two-Handed Weapon | Multi-Armed characters can equip Two-Handed Weapons, one per pair of Arms (against the rulebook text). 2026-10-27/28. |
+| Armor Piece | Armor stops Attacks, Combat Spells (any form, Sonic Boom) and Energy Blast: a fully covered body part can't be hit directly, the hit lands on a piece, the shared Damage Negation die comes off and the body part takes a quarter; exposed parts get no armor Damage Negation. A hit on one piece of a partly armored body part also puts a quarter on that body part. 2026-10-28. |
+| Barrier Rolls | Need an unbound limb (Arms, Legs, Tails, Tentacles, Long Tongue, Snake Body) unless the character has Motionless Casting; Barrier Burst works regardless. 2026-10-28. |
+| Unseen Hand + Motionless Casting | Any number of items; any landed Attack or Grapple on the Head (even for 0 damage) drops them. 2026-10-28. |
+| Block | Combat Spells count as Attack Rolls for Block's item redirect; Block to a Shield works as a won Shield Roll with no Shield Roll of its own. 2026-10-28. |
+| Nymphomaniac | Lewd and Violate take the final Attack dice, overriding entries that set them (Carnal Mode). 2026-10-28. |
+| Held items | Only a bind or a hit drops a held item (a Shield only when bound or brought to 0 HP); a limb at 0 HP doesn't drop it by itself. 2026-10-28. |
 | Hyperspermia + Sizeable Package / Massive Gonads / Colossal Stones | The Forced Ejaculation multipliers add like the sheet's other multipliers (×2 + ×3 = ×5). 2026-10-23. |
 | Herbivore | "Taken completely" = Stage 5+ Penetration of a Pussy or Ass with their Cock; the Characteristic then becomes Stud. 2026-10-23. |

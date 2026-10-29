@@ -8015,5 +8015,215 @@
    "b": "Magic",
    "q": "Strengthens the Effects of Feather Weight. … - All Damage taken is Quadrupled."
   }
+ ],
+ "sample.hand": [
+  {
+   "b": "Base",
+   "q": "Attack | Evasion → Barrier"
+  },
+  {
+   "b": "Base",
+   "q": "Baby on Board | +2 Weight to Character."
+  },
+  {
+   "b": "Base",
+   "q": "25 Sided Dice | 1 ~ 5 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "100 Sided Dice | 61 ~ 100 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "Once Ejaculation has been achieved, PP will be Reduced by 800."
+  },
+  {
+   "b": "Base",
+   "q": "Damage Additives are always applied first."
+  },
+  {
+   "b": "Base",
+   "q": "Clothing serves as the first line of defense against indecency, providing protection from Lewd, Curse, and Violate Rolls. Depending on the Clothing, these are the following potential Protected Body Parts and Offensive Roll Penalties Characters will receive when Targeting them:"
+  },
+  {
+   "b": "Base",
+   "q": "Style Points (SP) A measurement of awesomeness. Protects Clothes from Damage."
+  },
+  {
+   "b": "Base",
+   "q": "There are Three Main Unit Sizes; Small, Medium, and Large. They can be broken down further into Twelve Sub Unit Sizes. Which Unit Size an Enemy Hoard belongs to is Determined by the Amount of Enemies within it."
+  },
+  {
+   "b": "Base",
+   "q": "61 - 70 Result | Exhausting Ejaclation | -30 Penalty To All Attack, Evasion, Resistance, Escape & Struggle Rolls Next Turn"
+  },
+  {
+   "b": "Items",
+   "q": "Body Shame | All Body Characteristics are Disabled."
+  },
+  {
+   "b": "Items",
+   "q": "[ Without Lower Leg ] | Total Max CD: 60/60"
+  },
+  {
+   "b": "Items",
+   "q": "There are Three Factors that make up an Explosive; Damage, Blast Radius, and Effect."
+  },
+  {
+   "b": "Items",
+   "q": "Apron … Equipped To: Shoulders | Weight: Light"
+  },
+  {
+   "b": "Items",
+   "q": "3. Breast | Milk Spray | Lose Mana. Roll to determine the amount"
+  },
+  {
+   "b": "Items",
+   "q": "Give it your all! The Same Sustained Spell can be Cast Twice. All Arms and Tentacles must be Equipped with a Pom Pom to gain this Effect."
+  },
+  {
+   "b": "Items",
+   "q": "A formal wear Accessory that symbolizes respect and professionalism. Increases the confidence of the Wearer, granting +4 Resistance."
+  },
+  {
+   "b": "Items",
+   "q": "Weapons such as Swords, Spears, and Bows belong in this category. Extra +2 SP for Every Successful Attack that deals Damage."
+  },
+  {
+   "b": "Items",
+   "q": "These Suits are a specialized form of personal protective equipment designed to minimize danger to the Wearer when working in highly dangerous environments. Each Suit has an optional Helmet that is considered separate from the Suit itself that can be Equipped for maximum protection."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Multi-Legged."
+  },
+  {
+   "b": "Body",
+   "q": "Their Hair behaves as if it was sentient, slithering through the air with frightening speed and grace. The Character can utilize their Hair to ensnare Opponents with Physical Grapple Rolls or punish them with Physical Attack Rolls. Depending on the Amount of Mana contained within their Hair, it can be split into Multiple Tendrils that will grant them One Additional AP per Hail Tendril. Every 250 Mana will give them One Hair Tendril."
+  },
+  {
+   "b": "Body",
+   "q": "-20 Lewd or Violate Impregnation Roll | -1000 | +12"
+  },
+  {
+   "b": "Body",
+   "q": "- Evasion. Permanently Reduced to a 10 Sided Dice."
+  },
+  {
+   "b": "Body",
+   "q": "Number of Participants Targeting the Same Character | 3 | +6"
+  },
+  {
+   "b": "Body",
+   "q": "The strange bumps all over their Tentacle does a good job stimulating Opponents. +5 Sensitivity Roll on Every Tentacle Violate Roll. The bumps also make it a bit harder to Penetrate, giving them -5 Tentacle Violate Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Cannot be used if Breast are Exposed."
+  },
+  {
+   "b": "Body",
+   "q": "Clean their Soul. Any contact with their Semen will chip away at the Corruption within their Opponent or Ally and possibly deal Damage."
+  },
+  {
+   "b": "Body",
+   "q": "Their flowing, luscious Hair can be used as a medium to store Mana, acting as an extra reserve of Mana separate from themselves. The Max Amount of Mana that can be stored is Determined by the length of their Hair."
+  },
+  {
+   "b": "Body",
+   "q": "Their body doesn't define who they are. Both Bonuses and Penalties gained from Any Main Form will not be applied to them."
+  },
+  {
+   "b": "Body",
+   "q": "The stronger the Character is, the more effective they are at making Escape and Grapple Rolls. A Positive Modifier based on their Base Physical Damage will be added to all their Escape and Grapple Rolls. This is the Formula:"
+  },
+  {
+   "b": "Body",
+   "q": "A thick growth of Hair covers their Body. This natural Fluff acts as insulation, Halving (Rounded Down) both the Damage of Pure and Positive Sensitivity Roll Modifier of Corrupted from Actions Imbued with Glacialis."
+  },
+  {
+   "b": "Body",
+   "q": "The Intimidation factor is lost upon taking Any HP Damage. This will boost the previously frightened Opponent's confidence, flipping the Penalties from Intimidation to Bonuses."
+  },
+  {
+   "b": "Body",
+   "q": "Their Voice is the very definition of sex. Both the Bonuses and Penalties for their Main Voice are Tripled."
+  },
+  {
+   "b": "Soul",
+   "q": "The thickness and shape of Clothing can make quite the difference in its Aesthetic Weight. They will Roll a 10 Sided Dice to Determine the Max Amount of Total CD they must be careful not to cross."
+  },
+  {
+   "b": "Soul",
+   "q": "- All Enthrallment Traits"
+  },
+  {
+   "b": "Soul",
+   "q": "Characters can make a Barrier Roll to protect an Ally."
+  },
+  {
+   "b": "Soul",
+   "q": "Full Force | Triple Damage."
+  },
+  {
+   "b": "Soul",
+   "q": "Armor is more than something you wear to protect yourself, it is a part of your very identity. The combined Weight of All Equipped Armor Pieces are Quartered (Rounded Down) and Damage Negation for Armor is Increased depending on how risky they are dressed."
+  },
+  {
+   "b": "Soul",
+   "q": "Mana Drip | Increased to +1/2 (Rounded Down) of MR for Every Successful Offensive Roll."
+  },
+  {
+   "b": "Soul",
+   "q": "Incompatible with Mana Powered and Vitality Powered."
+  },
+  {
+   "b": "Magic",
+   "q": "- Long-Term | Effect ends upon their Defeat."
+  },
+  {
+   "b": "Magic",
+   "q": "Can inflict Mindbreak on Opponents. Spell Modes cannot be used with Malignus."
+  },
+  {
+   "b": "Magic",
+   "q": "A Character can reanimate any Enemies who have been Killed or Characters with the permission of the Player. Anything brought back with Necromancy will be left with 1 HP for All Body Parts that have been reduced to Zero and will become their Ally."
+  },
+  {
+   "b": "Magic",
+   "q": "Monumental | Bottom 80% of Roll"
+  },
+  {
+   "b": "Magic",
+   "q": "Minor | Bottom 20% of Roll"
+  },
+  {
+   "b": "Physical",
+   "q": "Number of Medical Supplies ÷ 20 = Total Weight (Rounded Down)"
+  },
+  {
+   "b": "Physical",
+   "q": "Equipping Items or Toggling Integrated Items On requires One Less AP."
+  },
+  {
+   "b": "Physical",
+   "q": "-1 To All Offensive Rolls = +1 To Any Chosen Reactionary Or Damage Negating Roll"
+  },
+  {
+   "b": "Physical",
+   "q": "A Failed Roll will still move the Opponent and inflict 1 Physical Direct Damage to their Main Body."
+  },
+  {
+   "b": "Curses",
+   "q": "The Character can use the Miasma of their Curse to prevent a Near Opponent from Ejaculating anywhere but inside their Pussy. This does have the unfortunate consequence of heightening their desire to breed, Doubling all their Violate Rolls until they are able to Ejaculate."
+  },
+  {
+   "b": "Curses",
+   "q": "Description Stay strong in the face of debauchery. Activation Character prevents themselves from making a Sensitivity Roll. Effects Every time an Opponent Targets the Character with an Action that would trigger a Sensitivity Roll and Fails, the Character will have their PP lowered by -10. Blessing Trait Composure Curse Counterpart Sway"
+  },
+  {
+   "b": "Curses",
+   "q": "Full Belly | Full HP Restore | 30"
+  }
  ]
 }

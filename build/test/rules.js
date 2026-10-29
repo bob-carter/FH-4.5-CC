@@ -501,6 +501,11 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
   rule("req.traits","A Trait or Item whose meta line says \"Requires X\" warns in the picker until X is taken (Wall: Unseen Hand and Mana Barrier; Reinforced Protection: Wall; a Seal: Otherworldly Entity)",()=>{ fresh(); const A=h.mk("Picker","Heroine","Pussy"); h.go(A); const w=n=>reqCheck(E.find(e=>e.n===n)).filter(s=>/^Requires/.test(s)).join(";");
     const before=[w("Wall"),w("Reinforced Protection"),w("Seal: Bael (True Invisibility)")]; ["Unseen Hand","Mana Barrier","Wall"].forEach(n=>h.give(A,n)); h.give(A,h.entry("Otherworldly Entity","Soul")); h.go(A);
     return [["Requires Unseen Hand and Mana Barrier","Requires Wall","Requires Otherworldly Entity","","",""],before.concat([w("Wall"),w("Reinforced Protection"),w("Seal: Bael (True Invisibility)")])]; });
+  // ---- the hand sample of built claims (sample-built.json, sample-checks.js): every claim that passed on the sheet still passes
+  { const src=await (await fetch("/build/test/sample-checks.js",{cache:"no-store"})).text(); const W={}; new Function("window",src)(W);
+    const SB=await (await fetch("/build/test/sample-built.json",{cache:"no-store"})).json(); const ok=new Set(SB.filter(c=>c.result==="pass").map(c=>"s"+c.n));
+    let R=[]; try{ R=await W.SAMPLE(h); }catch(e){ R=[{id:"crash",pass:false,got:String(e)}]; }
+    rule("sample.hand","Every claim of the hand sample that passed on the sheet (2026-10-29) still passes",()=>[[],R.filter(r=>ok.has(r.id)&&!r.pass).map(r=>r.id+": expected "+r.expect+", got "+r.got)]); }
   // ---- table rows (rows.js): every rulebook row the row checker read and found in the data still matches it (clothing presets and
   // Custom templates, modifier rows, meta lines with the sheet's own cost / once / tier / target reading, Horde Unit Sizes)
   { const src=await (await fetch("/build/test/rowcheck-core.js",{cache:"no-store"})).text(); const W={}; new Function("window","module",src)(W,undefined);
