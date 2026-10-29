@@ -1,1 +1,1 @@
-{"total":2425,"match":2425,"bad":[],"fresh":[],"gone":[]}
+{"total":2425,"match":2423,"bad":[{"id":"Magic:Overwhelming Force|H","step":"entry action","i":14,"what":["state"],"err":"","was":""},{"id":"Magic:Overwhelming Force|E","step":"entry action","i":14,"what":["state"],"err":"","was":""}],"fresh":[],"gone":[]}
