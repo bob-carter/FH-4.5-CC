@@ -95,8 +95,10 @@ function itemAccept(p){ const k=p.item, A=tabOf(p.fromId);
   const o=ST.items.find(x=>x.id===k.id)||pileFind(ST,k.id); if(!o) return k.name+" is no longer there"; const e=BYKEY[o.key], R=REGS[e.n], ip=itemProps(e,o);
   const own=R&&typeof R.itemHit==="function"?regSafe(R,"itemHit",()=>R.itemHit(ST,o,A,p)):""; if(own&&own.done) return own.txt;
   if(p.type==="GRA") return (own&&own.txt)||"Grapple on "+itemName(o)+": no effect";
-  const x=(p.imbue||[]).reduce((m,n)=>m*((IMBUE[n]&&IMBUE[n].itemX)||1),1), d=fl((p.dmg|0)*x); if(ip.od==null) return itemName(o)+" has no OD"+(own&&own.txt?" · "+own.txt:"");
-  const was=o.od??ip.od; o.od=Math.max(0,was-d); let t=itemName(o)+" −"+d+" OD"+(x!==1?" (×"+x+")":"")+" ("+o.od+"/"+ip.od+")";
+  const x=(p.imbue||[]).reduce((m,n)=>m*((IMBUE[n]&&IMBUE[n].itemX)||1),1); let d=fl((p.dmg|0)*x); if(ip.od==null) return itemName(o)+" has no OD"+(own&&own.txt?" · "+own.txt:"");
+  const hm=ST.id.type==="Enemy"&&ST.enemy&&ST.enemy.horde?Math.max(1,ST.enemy.members|0):1, mx=ip.od*hm;   // a Horde's item OD × members
+  if(hm>1&&!p.multi&&!p.multiParts&&d>ip.od) d=ip.od;   // a Single-Target hit takes one copy's OD at most
+  const was=o.od??mx; o.od=Math.max(0,was-d); let t=itemName(o)+" −"+d+" OD"+(x!==1?" (×"+x+")":"")+" ("+o.od+"/"+mx+")";
   if(o.od<=0&&!o.broken){ o.broken=1; const dx=itemEvent(ST,o,"destroyed"); if(o.eq){ o.eq=false; itemEvent(ST,o,"unequip"); } t+=" · Destroyed (unusable until repaired)"+(dx?" · "+dx:""); }
   if(d>0&&o.eq&&!o.dropped&&isHeldItem(o)&&!itemIs(o,"shield")) t+=" · "+heldDropOne(ST,o,"hit");
   return t+(own&&own.txt?" · "+own.txt:""); }

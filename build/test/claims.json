@@ -4481,40 +4481,40 @@
    "where": "Outnumber (Horde) and Surrounded (Player Characters) by Unit Size (positions.js)"
   },
   "Base|(Only Applies To Player Characters)|Player Characters attempting to Change Position while Near an Enemy Hoard will have to make an Escap": {
-   "s": "gap",
-   "why": "moving away from a Horde: an Escape Roll against 2 / 4 / 6 challengers by Unit Size isn't applied"
+   "s": "built",
+   "where": "positions.js hordeEscapes"
   },
   "Base|(Only Applies To Player Characters)|A Successful Roll against all of them will Change their Position. A Failed Roll against any of them ": {
-   "s": "gap",
-   "why": "moving away from a Horde: an Escape Roll against 2 / 4 / 6 challengers by Unit Size isn't applied"
+   "s": "built",
+   "where": "positions.js hordeEscapes"
   },
   "Base|(Only Applies To Player Characters)|Small | 2": {
-   "s": "gap",
-   "why": "moving away from a Horde: an Escape Roll against 2 / 4 / 6 challengers by Unit Size isn't applied"
+   "s": "built",
+   "where": "positions.js hordeEscapes"
   },
   "Base|(Only Applies To Player Characters)|Medium | 4": {
-   "s": "gap",
-   "why": "moving away from a Horde: an Escape Roll against 2 / 4 / 6 challengers by Unit Size isn't applied"
+   "s": "built",
+   "where": "positions.js hordeEscapes"
   },
   "Base|(Only Applies To Player Characters)|Large | 6": {
-   "s": "gap",
-   "why": "moving away from a Horde: an Escape Roll against 2 / 4 / 6 challengers by Unit Size isn't applied"
+   "s": "built",
+   "where": "positions.js hordeEscapes"
   },
   "Base|Items|Similar to how Enemy Hoard HP is handled, Item ID and HP is multiplied by the Number of Members with": {
-   "s": "gap",
-   "why": "a Horde's items (ID × members, not tracked individually, gained items weigh nothing) aren't handled"
+   "s": "built",
+   "where": "clothaccess.js item OD × members, more.js heldDropOne"
   },
   "Base|Items|Due to the potential mass number of Items an Enemy Hoard could possess and the difficulties involved": {
-   "s": "gap",
-   "why": "a Horde's items (ID × members, not tracked individually, gained items weigh nothing) aren't handled"
+   "s": "built",
+   "where": "clothaccess.js item OD × members, more.js heldDropOne"
   },
   "Base|Items|Items Dropped by an Enemy Hoard can still be picked up by Characters. Likewise, Characters will stil": {
-   "s": "gap",
-   "why": "a Horde's items (ID × members, not tracked individually, gained items weigh nothing) aren't handled"
+   "s": "built",
+   "where": "clothaccess.js item OD × members, more.js heldDropOne"
   },
   "Base|Items|Any Items gained by an Enemy Hoard from other Characters will not increase their Weight nor can be E": {
-   "s": "gap",
-   "why": "a Horde's items (ID × members, not tracked individually, gained items weigh nothing) aren't handled"
+   "s": "built",
+   "where": "positions.js hordeGained"
   },
   "Base|Enemy Hoard Targeting Mechanics|Unit Size changes how Single-Target and AOE perform when used by an Enemy Hoard on other Characters.": {
    "s": "text",
@@ -4705,32 +4705,32 @@
    "why": "a Horde's extra Lewd parts, Grapple / Violate parts and characters, extra Curses: shown in the Enemy Horde card, applied by hand"
   },
   "Base|Curse|Reaction Against Damage, Recovery, Status Effects, & Non-Damaging Effects": {
-   "s": "gap",
-   "why": "Single-Target damage to a Horde capped at one member's body part HP (not for Dense actions) isn't applied"
+   "s": "built",
+   "where": "encounter.js the Single-Target cap"
   },
   "Base|Curse|Unit Size changes how Certain Actions affect an Enemy Hoard.": {
-   "s": "gap",
-   "why": "Single-Target damage to a Horde capped at one member's body part HP (not for Dense actions) isn't applied"
+   "s": "built",
+   "where": "encounter.js the Single-Target cap"
   },
   "Base|Single-Target|Single-Target Attacks against any Enemy Horde Body Part will have its Damage capped to the Max Total": {
-   "s": "gap",
-   "why": "Single-Target damage to a Horde capped at one member's body part HP (not for Dense actions) isn't applied"
+   "s": "built",
+   "where": "encounter.js the Single-Target cap"
   },
   "Base|Single-Target|Ex:": {
-   "s": "gap",
-   "why": "Single-Target damage to a Horde capped at one member's body part HP (not for Dense actions) isn't applied"
+   "s": "built",
+   "where": "encounter.js the Single-Target cap"
   },
   "Base|Single-Target|- There are Ten Lowly Enemies within the Horde. Each has 10 Main Body HP, giving the Horde a total o": {
-   "s": "gap",
-   "why": "Single-Target damage to a Horde capped at one member's body part HP (not for Dense actions) isn't applied"
+   "s": "built",
+   "where": "encounter.js the Single-Target cap"
   },
   "Base|Single-Target|Dense Single-Target Actions will not have their Damage capped.": {
-   "s": "gap",
-   "why": "Single-Target damage to a Horde capped at one member's body part HP (not for Dense actions) isn't applied"
+   "s": "built",
+   "where": "encounter.js the Single-Target cap"
   },
   "Base|Single-Target|This applies to Items as well.": {
-   "s": "gap",
-   "why": "Single-Target damage to a Horde capped at one member's body part HP (not for Dense actions) isn't applied"
+   "s": "built",
+   "where": "clothaccess.js item cap"
   },
   "Base|AOE & Omni|AOE and Omni Attacks can Target Any Body Part and will have their Damage multiplied based on the Uni": {
    "s": "text",
@@ -4785,96 +4785,96 @@
    "why": "AOE / Omni damage taken by a Horde × Unit Size: shown in the Enemy Horde card, applied by hand"
   },
   "Base|Percentage Based HP & ID Recovery|Single-Target Actions and Consumables will base Recovery on the Original Stats of the Enemy or Item.": {
-   "s": "gap",
-   "why": "a Horde's recovery (Single-Target and Consumables on one member's stats; AOE / Omni / self on the Horde's) isn't applied"
+   "s": "built",
+   "where": "reg/item.js consApply (a Horde: one member)"
   },
   "Base|Percentage Based HP & ID Recovery|Self-Targeting, AOE, and Omni Actions will base Recovery on the Stats of the Enemy Hoard.": {
-   "s": "gap",
-   "why": "a Horde's recovery (Single-Target and Consumables on one member's stats; AOE / Omni / self on the Horde's) isn't applied"
+   "s": "built",
+   "where": "reg/item.js consApply (a Horde: one member)"
   },
   "Base|Flat HP & ID Recovery|Will function as normal.": {
-   "s": "gap",
-   "why": "a Horde's recovery (Single-Target and Consumables on one member's stats; AOE / Omni / self on the Horde's) isn't applied"
+   "s": "built",
+   "where": "reg/item.js consApply (a Horde: one member)"
   },
   "Base|Single-Target|Small Unit Sizes can be inflicted with Status Effects from Dense Single-Target Actions. Anything lar": {
-   "s": "gap",
-   "why": "Hordes immune to Status Effects and effects by Unit Size and target range isn't applied"
+   "s": "built",
+   "where": "encounter.js hordeReach"
   },
   "Base|AOE|Small and Medium Unit Sizes can be inflicted with Status Effects from AOE Actions. Large Unit Sizes ": {
-   "s": "gap",
-   "why": "Hordes immune to Status Effects and effects by Unit Size and target range isn't applied"
+   "s": "built",
+   "where": "encounter.js hordeReach"
   },
   "Base|Omni|All Unit Sizes can be inflicted with Status Effects from Omni Actions.": {
-   "s": "gap",
-   "why": "Hordes immune to Status Effects and effects by Unit Size and target range isn't applied"
+   "s": "built",
+   "where": "encounter.js hordeReach"
   },
   "Base|Single-Target|Enemy Hoards are completely Immune.": {
-   "s": "gap",
-   "why": "Hordes immune to Status Effects and effects by Unit Size and target range isn't applied"
+   "s": "built",
+   "where": "encounter.js hordeReach"
   },
   "Base|AOE|Small and Medium Unit Sizes can be affected. Large Unit Sizes are Immune.": {
-   "s": "gap",
-   "why": "Hordes immune to Status Effects and effects by Unit Size and target range isn't applied"
+   "s": "built",
+   "where": "encounter.js hordeReach"
   },
   "Base|Omni|All Unit Sizes can be affected.": {
-   "s": "gap",
-   "why": "Hordes immune to Status Effects and effects by Unit Size and target range isn't applied"
+   "s": "built",
+   "where": "encounter.js hordeReach"
   },
   "Base|Downsizing|The Unit Size of an Enemy Hoard will grow smaller as their HP Total is reduced. Every 20% Lost (Roun": {
-   "s": "gap",
-   "why": "Downsizing (Unit Size shrinking every 20 % HP lost) isn't applied"
+   "s": "built",
+   "where": "engine.js hordeDown"
   },
   "Base|Downsizing|The Damage Multiplier for AOE and Omni Attacks will not downsize along with the Unit Size and will r": {
-   "s": "gap",
-   "why": "Downsizing (Unit Size shrinking every 20 % HP lost) isn't applied"
+   "s": "built",
+   "where": "engine.js hordeDown"
   },
   "Base|Downsizing|Team | 0": {
-   "s": "gap",
-   "why": "Downsizing (Unit Size shrinking every 20 % HP lost) isn't applied"
+   "s": "built",
+   "where": "engine.js hordeDown"
   },
   "Base|Downsizing|Squad | 1": {
-   "s": "gap",
-   "why": "Downsizing (Unit Size shrinking every 20 % HP lost) isn't applied"
+   "s": "built",
+   "where": "engine.js hordeDown"
   },
   "Base|Downsizing|Section | 1": {
-   "s": "gap",
-   "why": "Downsizing (Unit Size shrinking every 20 % HP lost) isn't applied"
+   "s": "built",
+   "where": "engine.js hordeDown"
   },
   "Base|Downsizing|Platoon | 1": {
-   "s": "gap",
-   "why": "Downsizing (Unit Size shrinking every 20 % HP lost) isn't applied"
+   "s": "built",
+   "where": "engine.js hordeDown"
   },
   "Base|Downsizing|Company | 2": {
-   "s": "gap",
-   "why": "Downsizing (Unit Size shrinking every 20 % HP lost) isn't applied"
+   "s": "built",
+   "where": "engine.js hordeDown"
   },
   "Base|Downsizing|Battalion | 2": {
-   "s": "gap",
-   "why": "Downsizing (Unit Size shrinking every 20 % HP lost) isn't applied"
+   "s": "built",
+   "where": "engine.js hordeDown"
   },
   "Base|Downsizing|Brigade | 2": {
-   "s": "gap",
-   "why": "Downsizing (Unit Size shrinking every 20 % HP lost) isn't applied"
+   "s": "built",
+   "where": "engine.js hordeDown"
   },
   "Base|Downsizing|Division | 2": {
-   "s": "gap",
-   "why": "Downsizing (Unit Size shrinking every 20 % HP lost) isn't applied"
+   "s": "built",
+   "where": "engine.js hordeDown"
   },
   "Base|Downsizing|Corps | 3": {
-   "s": "gap",
-   "why": "Downsizing (Unit Size shrinking every 20 % HP lost) isn't applied"
+   "s": "built",
+   "where": "engine.js hordeDown"
   },
   "Base|Downsizing|Field Army | 3": {
-   "s": "gap",
-   "why": "Downsizing (Unit Size shrinking every 20 % HP lost) isn't applied"
+   "s": "built",
+   "where": "engine.js hordeDown"
   },
   "Base|Downsizing|Army Group | 3": {
-   "s": "gap",
-   "why": "Downsizing (Unit Size shrinking every 20 % HP lost) isn't applied"
+   "s": "built",
+   "where": "engine.js hordeDown"
   },
   "Base|Downsizing|Army Region | 3": {
-   "s": "gap",
-   "why": "Downsizing (Unit Size shrinking every 20 % HP lost) isn't applied"
+   "s": "built",
+   "where": "engine.js hordeDown"
   },
   "Items|Weapon User|Active | Weight: Varies | OD: Varies | Held": {
    "s": "built",

@@ -287,7 +287,7 @@ function apoStatus(t,n){ const c=computeFor(t), turns=(STATUS[n]||{}).turns??nul
   if(!P) return null; P.forEach(p=>{ if(t.status.some(x=>x.name===n&&x.part===p.n)) return; t.status.push(Object.assign({name:n,turns,part:p.n},n==="Bleed"?{dmg:2}:{})); if(n==="Severed") t.hp[p.n]=0; }); statusHook(t,n); return n+" on "+(P.length?P.map(p=>p.n).join(", "):"no body part"); }
 function consApply(st,o,t,lt){ const fx=o.fx||"HP", up=(o.sign||"+")==="+", c=computeFor(t), s=(up?1:-1)*(o.x||1);
   if(fxFlag(t,"noConsume")) return "it does nothing ("+fxFlag(t,"noConsume").name+")";
-  if(fx==="HP"){ const a=fl((c.totalHPmax||c.stats.HP)*0.2); return healPart(t,"Main Body",s*a); }
+  if(fx==="HP"){ const a=fl((c.totalHPmax||c.stats.HP)/(isHordeT(t)?Math.max(1,t.enemy.members|0):1)*0.2); return healPart(t,"Main Body",s*a); }   // a Horde recovers by one member's stats from a Consumable
   if(fx==="MM"){ const a=fl((c.stats.MM|0)*0.2); t.cur.mm=Math.max(0,Math.min(c.stats.MM,t.cur.mm+s*a)); return (up?"+":"−")+Math.abs(s*a)+" Mana"; }
   if(fx==="PP"){ t.cur.pp=Math.max(0,Math.min(c.ppMax,t.cur.pp+s*50)); return (up?"+":"−")+Math.abs(s*50)+" PP"; }
   if(fx==="status"){ const n=o.fxArg||"Bleed"; if(up&&o.apo&&!immuneTo(t,n)){ const r=apoStatus(t,n); if(r) return r; } if(up){ if(!t.status.some(x=>x.name===n)) t.status.push({name:n,turns:(STATUS[n]||{}).turns??null}); return n+" inflicted"; } return dropStatus(t,[n]).length?n+" removed":"no "+n+" to remove"; }

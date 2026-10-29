@@ -143,6 +143,7 @@ function elemStatus(p){ const sx=["LEW","VIO"].includes(p.type), head=sx?p.zone=
   // top 20% of the roll, or guaranteed: at Strength 50 (str50: Quick Strike, Lock On), or with no Resistance (elemSure: Extreme Stretchiness)
   (p.imbue||[]).forEach(n=>{ const s=IMBUE[n]&&IMBUE[n].status; if(!s||ST.status.some(x=>x.name===s.n)) return; const sure=!!p.statusSure||REG_N&&!!regFirst("elemSure",ST,n.split(":")[0].trim()); if(!p.top&&!p.str50&&!sure) return; const str=p.str50?50:p.total|0;
     if(!(s.at==="any"||s.at==="Head"&&(head||s.wet&&wet&&body)||s.at==="Main Body"&&body||s.at==="Mouth"&&(sx?p.zone==="O":p.part==="Head"))) return;
+    if(!hordeReach(ST,p,"status")){ out+=" · "+s.n+": the Horde is immune (its Unit Size and the roll\x27s reach)"; return; }
     const im=immuneAt(ST,s.n,sx?ZONE_PART[p.zone]:p.part); if(im){ out+=" · "+s.n+": immune ("+im+")"; return; }
     const r=!sure&&!computeFor(ST).dice.disabled.has("RES")&&computeFor(ST).dice.RES?rollTotal(ST,"RES"):null; if(r&&(ST.id.type==="Enemy"?r.total>str:r.total>=str)){ out+=" · "+s.n+" resisted (Resistance "+r.total+" vs "+str+")"; return; }
     addStatus(s.n); { const st1=ST.status.find(x=>x.name===s.n); if(st1) st1.str=str; } out+=" · "+s.n+" inflicted ("+(sure?"guaranteed":p.str50?"guaranteed, Strength 50":"top 20%")+(r?"; Resistance "+r.total+" < "+str:"")+")"; }); return out; }
@@ -202,10 +203,15 @@ function willingChance(A,p){ if(!A||!p.rawDice||A.ejac&&A.ejac.refractory>0) ret
   const pct=WILLING_PCT[Math.min(8,r.n-1)], hit=pct>=100||p.rawRoll>p.rawDice*(1-pct/100); if(!hit) return "";
   A.prompts=A.prompts||[]; A.prompts.push({id:uid(),title:"Willing Ejaculation",text:"Your "+p.using+"'s roll "+p.rawRoll+" (d"+p.rawDice+") is in the top "+pct+" % for roll "+r.n+" in a row with it: you can Ejaculate (Willing), or Delay it for 0 AP.",btns:[{label:"Ejaculate",fn:"willingEjac"},{label:"Delay (0 AP)",fn:"willingDelay"}]});
   return " · "+tabName(A)+": Willing Ejaculation chance (top "+pct+" %)"; }
+// a Horde and a roll's reach (Base Mechanics, Reaction Against …): Status Effects from Dense Single-Target (Small only), AOE (Small / Medium),
+// Omni (all); non-damaging effects: never Single-Target, AOE Small / Medium, Omni all
+const isHordeT=t=>!!(t&&t.id&&t.id.type==="Enemy"&&t.enemy&&t.enemy.horde);
+function hordeReach(t,p,kind){ if(!isHordeT(t)) return true; const size=(computeFor(t).horde||{}).size||"Small"; if(p.omni) return true; if(p.multi) return size!=="Large"; return kind==="status"&&!!p.multiParts&&size==="Small"; }
 function buildPayload(info,type,t,multi,tC){ const R=ST.roll;
     const P=({id:uid(),fromId:TAB_ID(ST),from:tabName(ST),type,label:info.label+(multi?" ("+(rollMode()==="omni"?"Omni":"AOE")+")":""),total:info.total,top:info.top,bot:!!info.bot,dmg:info.dmg|0,using:R.part||"",part:graNoMain(type,info.sr,tC,info.sr&&info.sr.part?info.sr.part:multi?"Main Body":(R.vsPart||"Main Body")),multi,cloth:multi?null:clothPayload(t),item:multi?null:itemPayload(t),zone:R.vsZone||"P",bstr:50+((C.stats.BPD|0)-(tC.stats.BPD|0)),fromEnemy:ST.id.type==="Enemy",done:[],tried:[],t:Date.now(),textSpell:info.ts||null,undodge:!!(info.counter||info.unavoid),parry:!!info.parry}); itemAimDef(P); if(!info.sr) pePayload(P,type);
     if(type==="VIO"&&R.vsPeIn&&!P.pe){ const r=peInserted(t,R.vsZone).find(q=>q.id===R.vsPeIn); if(r){ P.peIn=r.id; P.using="Item: "+BYKEY[r.key].n; P.label=P.label.replace(/ with [^(]*/," ").trim()+" (pushing their "+BYKEY[r.key].n+" deeper)"; } } if(R.vsArmor&&!multi) P.armorPart=R.vsArmor;
     if((type==="LEW"||type==="VIO")&&/Cock|Tentacle/.test(R.part||"")&&info.rawRoll){ P.rawRoll=info.rawRoll; P.rawDice=info.rawDice; }
+    if(multi&&rollMode()==="omni") P.omni=1;
     if(R._slipN!=null) P.bareSkin=1;   // slipped inside the clothing: no layer penalty
     if(info.pierce&&info.pierce.length){ P.pierce=info.pierce.slice(); P.noBar=1; P.bypass=[...new Set(info.bypass)]; }
     if(info.spellForm){ P.spellForm=info.spellForm.name; if(info.spellForm.info) Object.assign(P,info.spellForm.info()); }
@@ -230,6 +236,7 @@ function sendIncoming(info){
   const multi=multiTarget();
   let autoN=0, immune=[]; T.forEach(t=>{ const tC=computeFor(t); if(type==="CUR"&&regRule(t,"curseImmune")){ immune.push(tabName(t)); return; } if(type==="SPELL"&&(fxFlag(t,"immuneMagic")||regRule(t,"magicNull")||info.spellForm&&immuneTo(t,info.spellForm.name))){ immune.push(tabName(t)); return; } if(["ATT","GRA","LEW","VIO"].includes(type)&&!info.ts&&!(info.imb&&info.imb.length)&&fxFlag(t,"immunePhys")){ immune.push(tabName(t)); return; }
     { const cv=!info.spell&&!info.ts&&coveredTarget(t,type); if(cv){ immune.push(tabName(t)+" ("+cv+" Covered)"); return; } }
+    if(type==="SPELL"&&!(info.dmg>0)&&isHordeT(t)&&!hordeReach(t,{multi,omni:multi&&rollMode()==="omni"},"effect")){ immune.push(tabName(t)+" (a Horde: non-damaging effects need AOE or Omni)"); return; }
     const P=buildPayload(info,type,t,multi,tC);
     bcSend(P,t); if(P.immuneLofty||P.blockedBy){ immune.push(tabName(t)+(P.blockedBy?" ("+P.blockedBy+")":"")); return; }
     (t.incoming=t.incoming||[]).push(P); if(info.counter&&P.undodge&&autoHit(t,P)) autoN++; else autoReact(t,P); });
@@ -291,7 +298,7 @@ const ENC_ACT={
       let armored=false; if((p.type==="ATT"||p.type==="SPELL")&&!p.textSpell&&!p.apb&&d>0){ const cp=p.armorAt||armorTarget(ST,part,p.armorPart); HIT_FROM=p; let h; try{ h=cp&&armorHit(p,cp,d); } finally{ HIT_FROM=null; } if(h){ armored=true; msg+=h.txt+" · "+part+" takes ¼ through the armor · "; d=h.body; } }
       // the Damage Negation stat (Natural Armor …): Attacks and Combat Spells
       if((p.type==="ATT"||p.type==="SPELL")&&!p.textSpell&&!p.apb&&!p.ignoreDN&&!(p.imbue||[]).some(n=>/^Fulgur/.test(n))&&auto("recvMods")&&d>0&&dnOn()){ const sd=C.stats.DNEG|0; const n=sd?dnRoll("nat",sd):0; if(sd){ dnNote("Damage Negation stat",Math.min(n,d)); const was=d; d=Math.max(0,d-n); msg+="Damage Negation (d"+sd+dnTag("nat")+"): "+Math.min(n,was)+" negated · "; } }
-      const rd=p.ignoreDN?{d:d+((p.type==="SPELL"?C.stats.SDR:C.stats.PDR)|0),txt:" (Fulgur: Damage Negation ignored)"}:recvAdj(p.type,d,p); d=rd.d; const fh=fxOnHit(part,d); d=fh[0]; rd.txt+=fh[1]; const half=auto("recvMods")&&!p.ignoreDN&&!p.apb&&C.cyber.parts.has(part)&&CY_HALVE.test(part); if(half) d=fl(d/2); { const md=moreDamage(p,part,d); d=md.d; msg+=md.txt; } const AC=A0&&A0!==ST&&isAlly(A0,ST)&&regRule(A0,"aggressiveCare")&&p.pct!=null&&p.pct>0.2?(p.pct>0.8?4:p.pct>0.6?3:p.pct>0.4?2:1):0;
+      const rd=p.ignoreDN?{d:d+((p.type==="SPELL"?C.stats.SDR:C.stats.PDR)|0),txt:" (Fulgur: Damage Negation ignored)"}:recvAdj(p.type,d,p); d=rd.d; const fh=fxOnHit(part,d); d=fh[0]; rd.txt+=fh[1]; const half=auto("recvMods")&&!p.ignoreDN&&!p.apb&&C.cyber.parts.has(part)&&CY_HALVE.test(part); if(half) d=fl(d/2); { const md=moreDamage(p,part,d); d=md.d; msg+=md.txt; } if(isHordeT(ST)&&!p.multi&&!p.multiParts){ const one=fl(C.maxOf(part)/Math.max(1,ST.enemy.members|0)); if(d>one){ msg+="(capped at one member\x27s "+part+" HP, "+one+") "; d=one; } } const AC=A0&&A0!==ST&&isAlly(A0,ST)&&regRule(A0,"aggressiveCare")&&p.pct!=null&&p.pct>0.2?(p.pct>0.8?4:p.pct>0.6?3:p.pct>0.4?2:1):0;
       if(AC){ const hl=d*AC; ST.hp[part]=Math.min(C.maxOf(part),C.hpOf(part)+hl); msg+=part+" +"+hl+" HP (Aggressive Care: "+d+" × "+AC+")"; d=0; } else { ST.hp[part]=Math.max(0,C.hpOf(part)-d); if(d||!p.trueDmg) msg+=part+" −"+d+" HP"+rd.txt+(half?" (cybernetic: halved)":""); } p._dealt=d; if(d>0) msg+=heldHitDrop(ST,part,p.blockItem,armored); msg+=heldTargetDrop(ST,part); if(d>0&&regRule(ST,"adaptive")) ST.cur.adaptPart=part;
       (p.multiParts||[]).filter(x=>x!==part&&C.parts.some(q=>q.n===x)).forEach(x=>{ ST.hp[x]=Math.max(0,C.hpOf(x)-d); msg+=" · "+x+" −"+d+" HP"; });
       if(p.trueDmg){ C=compute(ST); const tt=trueApply(p,part); msg+=msg?tt:tt.slice(3); }

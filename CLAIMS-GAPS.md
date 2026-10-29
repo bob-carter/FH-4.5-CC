@@ -2,22 +2,9 @@
 
 Built by `node build/test/claims.js --summary` from the claims ledger (build/test/claims.json), 2026-10-29. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
 
-## Base (206 claims)
+## Base (129 claims)
 
 - 129 · Terrain (optional GM rules: water, land, vegetation, artificial flooring and their Elemental and Characteristic interactions) isn't in the sheet (lines 3041, 3043, 3044, 3045 …)
-- 14 · which body part can make which roll (Arms, Mouth, Legs, Main Body, Hair, Breast, Nipples, Ass, Pussy, Clit, Cock, Tentacle, Tongue, Tail, Horns) isn't enforced: any roll can be made with any part (lines 570, 578, 580, 582 …)
-- 14 · Downsizing (Unit Size shrinking every 20 % HP lost) isn't applied (lines 3009, 3011, 3015, 3017 …)
-- 7 · Oral Lewd / Violate not giving Pleasure or a Sensitivity Roll (unless one of the listed entries applies) isn't enforced (not found in the code) (lines 1379, 1381, 1382, 1383 …)
-- 7 · Willing Ejaculation's chance by roll count and dice (Top 20 % … 100 %) isn't rolled: Ejaculation is a button (lines 1497, 1499, 1501, 1503 …)
-- 7 · Single-Target damage to a Horde capped at one member's body part HP (not for Dense actions) isn't applied (lines 2919, 2921, 2927, 2929 …)
-- 6 · Hordes immune to Status Effects and effects by Unit Size and target range isn't applied (lines 2983, 2987, 2991, 2997 …)
-- 5 · Metaphysical Actions' limits (Mind: not at 600+ PP; Voice: not during Oral Penetration or gagged; Soul: not with a Special Status Effect) aren't enforced; 0 AP is the entries' own cost (lines 619, 621, 623, 625 …)
-- 5 · moving away from a Horde: an Escape Roll against 2 / 4 / 6 challengers by Unit Size isn't applied (lines 2775, 2777, 2781, 2783 …)
-- 4 · a Horde's items (ID × members, not tracked individually, gained items weigh nothing) aren't handled (lines 2789, 2791, 2793, 2795)
-- 3 · Masturbation (1 AP, a chosen part, not under Armor; Orgasm / Ejaculation through a Lewd Roll) isn't an action (lines 1560, 1562, 1564)
-- 3 · a Horde's recovery (Single-Target and Consumables on one member's stats; AOE / Omni / self on the Horde's) isn't applied (lines 2971, 2973, 2977)
-- 1 · slipping inside clothing (more AP for a Lewd Roll, layer penalty bypassed) isn't an option (lines 749)
-- 1 · exposing one's own Breast, Ass or Genitalia for 1 AP without unequipping isn't an action (Dress Malfunction / displaced parts are manual) (lines 753)
 
 ## Items (669 claims)
 

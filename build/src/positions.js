@@ -54,9 +54,9 @@ function groupDyn(st){
 // Group Modifiers: Harmonized / Outnumber +1 Offensive per ally; Surrounded −1 Evasion & Barrier per opponent
 function encMods(st){ return encModsBase(st).concat(TABS.includes(st)&&TABS.length>1?auraMods(st):[]); }
 function encModsBase(st){ if(!TABS.includes(st)||TABS.length<2) return []; const d=groupDyn(st);
-  if(isHorde(st)&&(d.dyn==="Harmonized"||d.dyn==="Outnumber")&&(d.allies||d.opps)){ const u=hordeUnit(st.enemy.members); return [["OFF",u.idx,"Horde "+d.dyn+" ("+u.name+")"]]; }
+  if(isHorde(st)&&(d.dyn==="Harmonized"||d.dyn==="Outnumber")&&(d.allies||d.opps)){ const u=computeFor(st).horde||hordeUnit(st.enemy.members); return [["OFF",u.idx,"Horde "+d.dyn+" ("+u.name+")"]]; }
   if((d.dyn==="Harmonized"||d.dyn==="Outnumber")&&d.allies) return [["OFF",d.allies,d.dyn+" group (+1 per ally)"]];
-  if(d.dyn==="Surrounded"&&d.hordeOpp.length&&st.id.type!=="Enemy"){ const u=Math.max(...d.hordeOpp.map(h=>hordeUnit(h.enemy.members).idx)); return [["EVA",-u,"Surrounded by a Horde (Unit Size)"],["BAR",-u,"Surrounded by a Horde (Unit Size)"]]; }
+  if(d.dyn==="Surrounded"&&d.hordeOpp.length&&st.id.type!=="Enemy"){ const u=Math.max(...d.hordeOpp.map(h=>(computeFor(h).horde||hordeUnit(h.enemy.members)).idx)); return [["EVA",-u,"Surrounded by a Horde (Unit Size)"],["BAR",-u,"Surrounded by a Horde (Unit Size)"]]; }
   if(d.dyn==="Surrounded") return [["EVA",-d.opps,"Surrounded (−1 per opponent)"],["BAR",-d.opps,"Surrounded (−1 per opponent)"]];
   return []; }
 const MOVE_COST={"Near>Far":1,"Distant>Far":1,"Near>Distant":2,"Far>Distant":1,"Far>Near":1,"Distant>Near":2};
@@ -75,6 +75,8 @@ function movedTogether(st,g,tg,to){ const dest=to+":"+tg.id, from=g&&g.id, me=TA
   MOVE_LOG.push({who:me,from,dest}); if(!mates.length) return ""; const k=mates.length;
   [st].concat(mates).forEach(t=>{ const e=fxNamed(t,"Moved together"); if(e) removeEffect(t,e.id); addEffect(t,{name:"Moved together",src:"Group movement",mods:{ATT:2*k},flags:{nextAttack:1},note:"+"+2*k+" to the next Attack (moved together with "+k+(k>1?" allies":" ally")+")"}); });
   return " · moved together with "+mates.map(tabName).join(", ")+": +"+2*k+" to each one's next Attack"; }
+// moving away while Near an Enemy Horde (Base Mechanics): an Escape Roll against 2 / 4 / 6 Offensive Rolls by its Unit Size; 0 when none
+function hordeEscapes(st){ if(st.id.type==="Enemy") return 0; const d=groupDyn(st); return d.hordeOpp.length?Math.max(...d.hordeOpp.map(h=>({Small:2,Medium:4,Large:6})[(computeFor(h).horde||{}).size]||2)):0; }
 // a costed move by st relative to target group tg
 async function moveTo(st,tg,to){ { const nm=fxFlag(st,"noMove"); if(nm&&!(nm.flags.moveBpd&&(computeFor(st).stats.BPD|0)>=nm.flags.moveBpd)){ note(tabName(st)+" can't move ("+nm.name+")."); return; } }
   { const ph=TABS.find(t=>t!==st&&!isAlly(t,st)&&rangeBetween(st,t)==="Near"&&regRule(t,"pheromoneAttraction")); if(ph&&!resCheck(st,50,"Pheromone Attraction")){ specialChance(st,"Vulnerable","Pheromone Attraction"); note(tabName(st)+" can't bring themselves to leave "+tabName(ph)+" (Pheromone Attraction: Resistance below 50)."); commit(); return; } }
@@ -84,7 +86,8 @@ async function moveTo(st,tg,to){ { const nm=fxFlag(st,"noMove"); if(nm&&!(nm.fla
   const challenged=!free&&(d.dyn==="Threatened"||d.dyn==="Surrounded")&&(from==="Near"||g.members.length>1);
   if(to==="Near"){ const rp=repelPartner(st,tg); if(rp){ note(tabName(st)+" and "+tabName(rp)+" have the same Polarity Charge: they repel and can't be in the same group."); return; } if(envRepels(st,tg)){ note(tabName(st)+" has the same Charge as the Environment Charge there: repelled."); return; } }
   const cost=REG_N?regReduce("moveCost",st,MOVE_COST[from+">"+to]||1,from,to):(MOVE_COST[from+">"+to]||1);
-  const msg=[why.length?"Can't normally move: "+why.join(" and ")+".":"",challenged?DYN_NOTE[d.dyn]:"",st.cur.ap<cost?"Needs "+cost+" AP (has "+st.cur.ap+").":""].filter(Boolean);
+  const hz=from==="Near"?hordeEscapes(st):0;
+  const msg=[why.length?"Can't normally move: "+why.join(" and ")+".":"",challenged?DYN_NOTE[d.dyn]:"",hz?"Near a Horde: an Escape Roll against "+hz+" Offensive Rolls of their choice; failing any keeps them here and that roll lands.":"",st.cur.ap<cost?"Needs "+cost+" AP (has "+st.cur.ap+").":""].filter(Boolean);
   if(msg.length&&!(await ask(tabName(st)+": "+from+" → "+to+" relative to "+groupLabel(tg)+" ("+cost+" AP).\n\n"+msg.join("\n")+"\n\nMove anyway?","Move"))) return;
   if(to==="Near"){ if(g) g.members=g.members.filter(m=>m!==TAB_ID(st)); tg.members.push(TAB_ID(st)); }
   else { const n=splitOff(st); if(tg!==g) ENC.rel[relKey(n.id,tg.id)]=to; else ENC.rel[relKey(n.id,g.id)]=to; }
@@ -133,7 +136,8 @@ const POS_ACT={
   // moving Near to an items-only Position makes it a group again (same id, ranges kept); a cancelled move leaves it as it was
   async pileGo(el){ const id=el.dataset.g; let g=ENC.groups.find(x=>x.id===id); if(!g){ g={id,members:[],keep:1}; ENC.groups.push(g); } try{ await moveTo(ST,g,"Near"); } finally{ delete g.keep; encNormalize(); commit(); } },
   pileTake(el){ const g=groupOf(ST), L=g&&(ENC.piles||{})[g.id], i=L?L.findIndex(x=>x.o.id===el.dataset.id):-1; if(i<0) return; const c=pileCost(ST); if(c&&ST.cur.ap<c){ note("Needs "+c+" AP."); return; }
-    const x=L.splice(i,1)[0], o=x.o, own=x.owner===TAB_ID(ST); ST.items.push(o); o.eq=true; const why=heldAssign(ST,o); if(why){ o.eq=false; delete o.slot; } else itemEvent(ST,o,"equip"); ST.cur.ap-=c;
+    const x=L.splice(i,1)[0], o=x.o, own=x.owner===TAB_ID(ST); ST.items.push(o); if(!own&&ST.id.type==="Enemy"&&ST.enemy&&ST.enemy.horde) o.hordeGained=1;   // a Horde's gained items weigh nothing and can't be Equipped
+    o.eq=!o.hordeGained; const why=o.hordeGained?"":heldAssign(ST,o); if(why){ o.eq=false; delete o.slot; } else itemEvent(ST,o,"equip"); ST.cur.ap-=c;
     log((own?"Picked up ":"Took ")+itemName(o)+(own?"":" ("+pileWho(x)+")"),[c?"−"+c+" AP":"",why?"carried: "+why:""].filter(Boolean).join(" · ")||"no AP"); commit(); },
   pileRegroup(el){ const id=el.dataset.g, L=(ENC.piles||{})[id]; if(!L||ENC.groups.some(g=>g.id===id)) return; const lbl=groupLabel({id}), moved=[], gone=[];
     L.forEach(x=>{ const t=tabOf(x.owner), g=t&&groupOf(t); if(g){ pileOf(g.id).push(x); moved.push(itemName(x.o)+" → "+groupLabel(g)); } else gone.push(itemName(x.o)); });

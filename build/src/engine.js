@@ -355,7 +355,7 @@ function compute(st){
   for(const k in st.manual){ const v=+st.manual[k]; if(v) add(k,v,"Manual"); }
   for(const [k,v,s] of encMods(st)) add(k,v,s);
   // horde
-  if(isEnemy&&st.enemy.horde){ const u=hordeUnit(st.enemy.members); C.horde=u; }
+  if(isEnemy&&st.enemy.horde){ const u=hordeUnit(st.enemy.members); C.horde=hordeDown(u,parts.reduce((a,p)=>a+maxOf(p.n),0),parts.reduce((a,p)=>a+Math.max(0,hpOf(p.n)),0)); }
 
   // ======== stat totals (two passes for formulas) ========
   const env0=()=>({});
@@ -395,7 +395,7 @@ function compute(st){
   let T0=totals(C.contrib); let S0=statsFrom(T0);
   // weight
   const noW=new Set(typeof heldExtra==="function"?heldExtra(st).filter(x=>x.noWeight).map(x=>x.slot):[]);
-  let weight=0, armorW=0; for(const o of st.items){ if(o.dropped||o.stored||o.eq&&noW.has(o.slot)) continue; const e=BYKEY[o.key]; if(!e) continue; weight+=(itemProps(e,o).w||0)*(o.qty||1)*(typeof greedX==="function"?greedX(st,o):1); }
+  let weight=0, armorW=0; for(const o of st.items){ if(o.dropped||o.stored||o.hordeGained||o.eq&&noW.has(o.slot)) continue; const e=BYKEY[o.key]; if(!e) continue; weight+=(itemProps(e,o).w||0)*(o.qty||1)*(typeof greedX==="function"?greedX(st,o):1); }
   for(const c of (st.simpleCloth?[]:st.clothes)){ if(c.eq===false) continue; { const w=modWeight(c,c.w||0,true); if(c.layer==="Armor"&&regRule(st,"armorLight")) armorW+=w; else weight+=w; } }
   if(F.weightX&&F.weightX!==1) weight=fl(weight*F.weightX);
   if(st.preg.stage&&PREG[st.preg.stage]&&PREG[st.preg.stage].w) weight+=PREG[st.preg.stage].w;
@@ -452,6 +452,9 @@ function compute(st){
   C.ppMax=F.ppMax||1000;
   return C;
 }
+// Downsizing (Base Mechanics, Enemy Horde Management): tiers dropped per 20 % HP lost, by the starting Unit Size
+const HORDE_DROP={Team:0,Squad:1,Section:1,Platoon:1,Company:2,Battalion:2,Brigade:2,Division:2,Corps:3,"Field Army":3,"Army Group":3,"Army Region":3};
+function hordeDown(u,max,cur){ const steps=max>0?Math.min(4,fl((1-cur/max)*5+1e-9)):0, idx=Math.max(1,u.idx-steps*(HORDE_DROP[u.name]||0)); if(idx===u.idx) return u; const v=UNITS[idx-1]; return {name:v[0],idx,size:v[4],from:u.name}; }
 function hordeUnit(n){ const u=UNITS.find(u=>n>=u[1]&&n<=u[2])||UNITS[0]; return {name:u[0],idx:u[3],size:u[4]}; }
 function coverage(st){
   if(st.simpleCloth) return simpleCoverage(st);

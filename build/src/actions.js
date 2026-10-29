@@ -38,6 +38,7 @@ function afterBind(path,val){
   { const m=path.match(/^items\.(\d+)\.eq$/); if(m&&val){ const o=ST.items[+m[1]], R=o&&REGS[(BYKEY[o.key]||{}).n]; const why=(R&&typeof R.equipBlock==="function"?regSafe(R,"equipBlock",()=>R.equipBlock(ST,o)):"")||(REG_N&&o?regFirst("equipDeny",ST,o):""); if(why){ o.eq=false; note(why); return; } if(o){ const h=heldAssign(ST,o); if(h){ o.eq=false; note(h+"."); return; } } } }   // equipDeny: the character can't equip it (Handicapped); twoArms: held in both Arms
   { const m=path.match(/^items\.(\d+)\.slot$/); if(m) heldSwap(ST,ST.items[+m[1]]); }
   { const m=path.match(/^items\.(\d+)\.eq$/); if(m) itemEvent(ST,ST.items[+m[1]],val?"equip":"unequip"); }
+  { const m=path.match(/^items\.(\d+)\.eq$/); if(m&&val&&ST.items[+m[1]]&&ST.items[+m[1]].hordeGained){ ST.items[+m[1]].eq=false; note("An Enemy Horde can't Equip items it gained from other characters."); } }
   { const m=path.match(/^(items|clothes)\.(\d+)\.eq$/); if(m&&auto("equipAP")&&ST.cur.inBattle){ const cl=m[1]==="clothes"; let c=cl?2:1;
       if(!cl&&val){ const it=ST.items[+m[2]]; it.eqTurn=ST.cur.turn; if(regRule(ST,"hiddenStash")&&BYKEY[it.key]&&itemProps(BYKEY[it.key],it).w<=1) it.wasHidden=1; }
       if(!cl&&val&&regRule(ST,"blindingDraw")&&!(ST.cur.bdraw&&ST.cur.bdraw.turn===ST.cur.turn)) ST.cur.bdraw={id:ST.items[+m[2]].id,turn:ST.cur.turn};

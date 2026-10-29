@@ -1155,5 +1155,50 @@
    "b": "Base",
    "q": "Soul Description Their purest form. Unique Limitation Unburdened. Disabled if afflicted with a Special Status Effect."
   }
+ ],
+ "base.hordeDown": [
+  {
+   "b": "Base",
+   "q": "The Unit Size of an Enemy Hoard will grow smaller as their HP Total is reduced. Every 20% Lost (Rounded Down) will drop the Sub Unit Size by a Set Number of Tiers depending on their Unit Size. … The Damage Multiplier for AOE and Omni Attacks will not downsize along with the Unit Size and will retain the Damage Multiplier they originally started with. … | Tiers Lowered … Team | 0 … Squad | 1 … Section | 1 … Platoon | 1 … Company | 2 … Battalion | 2 … Brigade | 2 … Division | 2 … Corps | 3 … Field Army | 3 … Army Group | 3 … Army Region | 3"
+  }
+ ],
+ "base.hordeCap": [
+  {
+   "b": "Base",
+   "q": "Reaction Against Damage, Recovery, Status Effects, & Non-Damaging Effects … Unit Size changes how Certain Actions affect an Enemy Hoard. … Single-Target Attacks against any Enemy Horde Body Part will have its Damage capped to the Max Total HP of the corresponding Enemy Body Part that make up the Enemy Horde. … Ex: … - There are Ten Lowly Enemies within the Horde. Each has 10 Main Body HP, giving the Horde a total of 100 Main Body HP. They are Successfully hit with a Single-Target Attack against their Main Body that does 20 Damage. Because the Horde consists of Enemies with 10 Main Body Hp, the Horde will only receive 10 Damage. … Dense Single-Target Actions will not have their Damage capped. … This applies to Items as well."
+  }
+ ],
+ "base.hordeReach": [
+  {
+   "b": "Base",
+   "q": "Status Effects … Single-Target … Small Unit Sizes can be inflicted with Status Effects from Dense Single-Target Actions. Anything larger will be Immune. … AOE … Small and Medium Unit Sizes can be inflicted with Status Effects from AOE Actions. Large Unit Sizes are Immune. … Omni … All Unit Sizes can be inflicted with Status Effects from Omni Actions. … Non-Damaging Effects … Single-Target … Enemy Hoards are completely Immune. … AOE … Small and Medium Unit Sizes can be affected. Large Unit Sizes are Immune. … Omni … All Unit Sizes can be affected."
+  }
+ ],
+ "base.hordeMove": [
+  {
+   "b": "Base",
+   "q": "Player Characters attempting to Change Position while Near an Enemy Hoard will have to make an Escape Roll against Multiple Offensive Rolls of their choice. The Number of Challenging Offensive Rolls is Determined by the Unit Size. … A Successful Roll against all of them will Change their Position. A Failed Roll against any of them will force the Character to remain where they are and be Successfully Targeted by the Roll. Only the Roll the Player Character Failed against will be used. … | Rolls … Small | 2 … Medium | 4 … Large | 6"
+  }
+ ],
+ "base.hordeItems": [
+  {
+   "b": "Base",
+   "q": "Similar to how Enemy Hoard HP is handled, Item ID and HP is multiplied by the Number of Members within an Enemy Hoard. Item Mana will remain as is. … Due to the potential mass number of Items an Enemy Hoard could possess and the difficulties involved in tracking them, Items Equipped to an Enemy Hoard can only be Unequipped by the Enemy Hoard itself. They will still have their Items Equipped even when the conditions for them being Dropped or Taken occur. How many of said Item the Enemy Hoard has will not be tracked, but if an Item is Destroyed by a Player Character, they will be rendered unusable. … Items Dropped by an Enemy Hoard can still be picked up by Characters. Likewise, Characters will still receive an Item if it is Taken from an Enemy Hoard."
+  }
+ ],
+ "base.hordeRecovery": [
+  {
+   "b": "Base",
+   "q": "Recovery … Percentage Based HP & ID Recovery … Single-Target Actions and Consumables will base Recovery on the Original Stats of the Enemy or Item. … Self-Targeting, AOE, and Omni Actions will base Recovery on the Stats of the Enemy Hoard. … Flat HP & ID Recovery … Will function as normal."
+  },
+  {
+   "a": "Single-Target recovery is applied to Consumables; the Heal spell has no behaviour yet, and other recovery (per-turn effects, AOE / Omni / self) uses the Horde's own stats."
+  }
+ ],
+ "base.hordeGained": [
+  {
+   "b": "Base",
+   "q": "Any Items gained by an Enemy Hoard from other Characters will not increase their Weight nor can be Equipped."
+  }
  ]
 }

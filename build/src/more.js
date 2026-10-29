@@ -117,7 +117,7 @@ function heldPicker(st,o,c){ c=c||computeFor(st); const L=heldChoices(st,o,c).ma
 function heldSwap(st,o){ if(extraOf(st,o.slot)) return; const x=heldNow(st).find(y=>y!==o&&y.slot===o.slot); if(x){ delete x.slot; heldAssign(st,x); } }
 // a dropped item lies on the ground at its holder's Position (pileDrop; a materialized one vanishes instead)
 function itemDrop(st,o,why){ o.eq=false; o.dropped=true; itemEvent(st,o,"dropped"); const g=st.items.includes(o)&&pileDrop(st,o,why); return g?" in "+groupLabel(g):""; }
-function heldDropOne(st,o,why){ return itemName(o)+" dropped ("+why+")"+itemDrop(st,o,why); }
+function heldDropOne(st,o,why){ if(st.id.type==="Enemy"&&st.enemy&&st.enemy.horde) return itemName(o)+" stays Equipped (an Enemy Horde only unequips its own items)"; return itemName(o)+" dropped ("+why+")"+itemDrop(st,o,why); }
 // the limb took damage: what it holds is dropped (a Shield, or any item when the hit came through armor, only at 0 HP; Block keeps its item)
 function heldHitDrop(st,part,keep,zeroOnly){ const c=computeFor(st); return heldOn(st,part).filter(o=>o.id!==keep&&(!itemIs(o,"shield")&&!zeroOnly||c.hpOf(part)<=0)).map(o=>" · "+heldDropOne(st,o,part+" hit")).join(""); }
 function heldBoundDrop(st,part){ return heldOn(st,part).map(o=>" · "+heldDropOne(st,o,part+" bound")).join(""); }
