@@ -8001,5 +8001,19 @@
    "b": "Magic",
    "q": "However, in exchange, the following has been improved: - Base Physical Damage is Quadrupled. - All Direct Damage received is Quartered (Rounded Down). - Struggle / Escape / Violate Bonuses from Lead Weight are Doubled."
   }
+ ],
+ "dmg.takenStack": [
+  {
+   "r": "Damage-taken multipliers and dividers combine like Roll Multipliers: multipliers add (×2 and ×2 = ×4), dividers add (÷2 and ÷2 = ÷4), together they subtract.",
+   "d": "2026-10-29"
+  },
+  {
+   "b": "Base",
+   "q": "Roll Multipliers and Dividers are added together before they are applied."
+  },
+  {
+   "b": "Magic",
+   "q": "Strengthens the Effects of Feather Weight. … - All Damage taken is Quadrupled."
+  }
  ]
 }

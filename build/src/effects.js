@@ -128,10 +128,16 @@ function fxResult(raw,dice,total,cap){ let out=total, note="", jinxed=false; con
 function fxEnd(st,e,why){ const by=e.sus&&tabOf(e.sus.by); if(by) sustainCancel(by,e.sus.link,why); else removeEffect(st,e.id); }
 function fxOnAttack(){ if(fxFlag(ST,"unseen")) return ""; const L=fxList(ST).filter(e=>e.flags&&e.flags.endOnAttack); if(L.length&&regRule(ST,"lnw")) ST.cur.lnw={turn:ST.cur.turn,e:JSON.parse(JSON.stringify(Object.assign({},L[0],{id:undefined})))}; L.forEach(e=>fxEnd(ST,e,"attacked")); return L.length?" · "+L.map(e=>e.name).join(", ")+" ended":""; }
 // incoming hit on the active character: damage multipliers and HP floors
-function fxOnHit(part,d){ const msgs=[]; const x=fxFlag(ST,"dmgTakenX"); if(x&&d){ d=fl(d*x.flags.dmgTakenX); msgs.push(x.name+" ×"+x.flags.dmgTakenX); }
-  else if(C.flags.dmgTakenX&&d){ d*=C.flags.dmgTakenX; msgs.push("Direct Damage taken ×"+C.flags.dmgTakenX); }   // an entry's flag (Sexual Damage: doSensRoll)
-  // an effect whose reduction replaces the halving (flag dmgTakenOnly: Overwhelming Force turns Lead Weight's ½ into ¼, not ⅛)
-  { const h=fxFlag(ST,"dmgTakenHalf"); if((C.flags.dmgTakenHalf||h)&&d&&!(x&&x.flags.dmgTakenOnly)){ d=fl(d/2); msgs.push(h&&!C.flags.dmgTakenHalf?h.name+": damage halved":"Direct Damage taken halved"); } }
+// Damage-taken multipliers and dividers combine like Roll Multipliers (user ruling 2026-10-29): multipliers add (×2 and ×2 = ×4),
+// dividers add (÷2 and ÷2 = ÷4), and together they subtract (factorOf). Sources: every effect's dmgTakenX (below 1 a divider) and
+// dmgTakenHalf, and the entry flags; an effect with dmgTakenOnly strengthens the entry's own one and replaces it (Overwhelming
+// Force's ¼ for Lead Weight's ½, Weightless's ×4 for Feather Weight's ×2). A ×0 (Immoveable) takes nothing
+function fxOnHit(part,d){ const msgs=[];
+  if(d){ const L=[]; const fx=fxList(ST).filter(e=>e.flags), repl=fx.some(e=>e.flags.dmgTakenOnly);
+    fx.forEach(e=>{ if(e.flags.dmgTakenX!=null) L.push([e.flags.dmgTakenX,e.name]); if(e.flags.dmgTakenHalf) L.push([0.5,e.name]); });
+    if(!repl){ if(C.flags.dmgTakenX) L.push([C.flags.dmgTakenX,"Direct Damage taken"]); if(C.flags.dmgTakenHalf) L.push([0.5,"Direct Damage taken"]); }
+    if(L.some(([v])=>v===0)){ d=0; msgs.push(L.find(([v])=>v===0)[1]+" ×0"); }
+    else if(L.length){ let mul=0, div=0; L.forEach(([v])=>{ if(v>1) mul+=v; else if(v<1) div+=1/v; }); const f=factorOf(mul,div); if(f!==1){ d=fl(d*f); msgs.push(L.map(x=>x[1]).filter((n,i,A)=>A.indexOf(n)===i).join(", ")+" "+factorTxt(f)); } } }
   { const az=fxFlag(ST,"anyDmgZero"); if(az&&d>0){ d=C.hpOf(part); msgs.push(az.name+": "+part+" to 0"); } }
   const cur=C.hpOf(part); let floor=0; if(part!=="Main Body"&&fxFlag(ST,"clot")) floor=1; if(part==="Main Body"&&fxFlag(ST,"noDefeat")) floor=1;
   if(floor&&cur-d<floor){ d=Math.max(0,cur-floor); msgs.push((part==="Main Body"?"Fate Defiance":"Clot")+": stays at "+floor+" HP"); }

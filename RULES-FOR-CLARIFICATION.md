@@ -6,6 +6,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Rule text | Question | The sheet now |
 |---|---|---|---|
+| Damage taken (all multipliers and dividers) | Damage-taken multipliers and dividers combine like Roll Multipliers: ×2 and ×2 = ×4, ÷2 and ÷2 = ÷4, ×2 and ÷2 = ×1. Spells that strengthen Lead / Feather Weight (Overwhelming Force ¼, Weightless ×4) replace that entry's own modifier (the sheet's reading of "Strengthens the Effects of"). 2026-10-29. |
 | Enemy Hordes: Unit Size (Army Group, Army Region) | The rulebook gives Army Group 50,001 ~ 200,000 (the same as Field Army) and Army Region 50,001 ~ 1,000,000. Keep the sheet's ranges: Army Group 200,001 ~ 500,000, Army Region 500,001 and up. 2026-10-29. |
 | Evasion while Bound | The chart's percentages, every die size rounded down; only the bound-limb chart works by percentage (Blindfold, Legless, Rooted, Smoke stay fixed d10). 2026-10-28. |
 | Multi-Tailed (Gradual) | Prehensile Tail is the first tail; one more every three levels, up to nine. 2026-10-28. |

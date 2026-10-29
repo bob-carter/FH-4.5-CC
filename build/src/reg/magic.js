@@ -1161,7 +1161,7 @@ REG("Wall",{
 });
 REG("Weightless",{
   // Feather Weight's ±25 doubled (+25 / −25 on top)
-  spellFx: ()=>({mods:{EVA:25,ATT:25,LEW:25,ESC:-25,STR:-25,"WC/":4},flags:{dmgTakenX:4},note:"Feather Weight bonuses ×2 (Evasion / Attack / Lewd +50), Escape / Struggle penalties ×2 (−50), damage taken ×4, WC ÷4"})
+  spellFx: ()=>({mods:{EVA:25,ATT:25,LEW:25,ESC:-25,STR:-25,"WC/":4},flags:{dmgTakenX:4,dmgTakenOnly:1},note:"Feather Weight bonuses ×2 (Evasion / Attack / Lewd +50), Escape / Struggle penalties ×2 (−50), damage taken ×4, WC ÷4"})
 });
 REG("White Armoury",{
   ability: {cost:{AP:1},ui:()=>numIn("MJ"),use:i=>{ const n=Math.min(+i.n||0,trkGet(ST,"mj")); const v=boosted(ST,"White Armoury")?n:fl(n/2); if(v<1){ note("Needs enough Milk Jugs for OD 1 (MJ ÷ 2)."); return false; } trkAdd(ST,"mj",-n); giveItem(ST,"Weapon User","Milk weapon ("+n+" MJ: damage & OD "+v+")",{od:v}); return "Milk weapon from "+n+" MJ (damage & OD "+v+")"; }}
