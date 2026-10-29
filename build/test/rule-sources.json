@@ -876,7 +876,8 @@
    "q": "Although Attacking is the most effective way for a Character to free themselves from an Opponent who has Successfully Bound or Penetrated them, the option might not always be available or viable. Thankfully, there are Four Options that can be chosen from even while completely Bound and Fully Penetrated. Each Option is done in place of a regular Reactionary Roll. … Only One Option can be chosen per Turn. … The Character forgoes making any Attack, Escape, or Struggle Rolls on their Turn, saving their strength for later. +5 Bonus is earned for each Bound Limb and Penetrated Hole (Oral / Ass / Pussy). All Bonuses earned can be freely distributed to either Attack, Escape, or Struggle in Future Turns. All Bonuses earned can only be used Once."
   },
   {
-   "a": "Conserve blocks the character's Attack, Escape and Struggle Rolls until their End Turn (reactions included)."
+   "r": "Conserve blocks the character's Attack, Escape and Struggle Rolls until their End Turn (reactions included).",
+   "d": "2026-10-29"
   }
  ],
  "base.wiggle": [
@@ -903,7 +904,8 @@
    "q": "If the Character has been Successfully Grappled and the Body Part being Targeted is Covered, a Character can choose to rip apart their Clothing and Sacrifice the CD of that Body Part to prevent themselves from being Bound. How much CD they lose is Determined by the BPD of the Opponent who tried to Bind them. … This cannot be done with Protective Gear or Armor Pieces."
   },
   {
-   "a": "The CD lost (the opponent's BPD) comes off the outermost piece on the body part's clothing parts in order (upper before lower; Chest before Stomach)."
+   "r": "The CD lost (the opponent's BPD) comes off the outermost piece on the body part's clothing parts in order (upper before lower; Chest before Stomach).",
+   "d": "2026-10-29"
   }
  ],
  "base.bindTogether": [
@@ -912,7 +914,8 @@
    "q": "If Two Arms, Legs, or Tentacles have been Successfully Bound by the Same Character, they can choose to Bind them together with a Single Appendage on their Next Turn. This will allow them to use the unoccupied Appendage for Other Actions. This does not alter the number of Escape Rolls the Opponent is allowed to perform. They can make Two Escape Rolls against their One Grapple Roll and only One Successful Roll is required to free Both Arms, Legs, or Tentacles."
   },
   {
-   "a": "Binding two limbs together is offered as soon as both are bound (not only on the holder's next turn); the freed appendage isn't tracked."
+   "r": "Binding two limbs together is offered as soon as both are bound (not only on the holder's next turn); the freed appendage isn't tracked.",
+   "d": "2026-10-29"
   }
  ],
  "base.corrOff": [
@@ -946,7 +949,8 @@
    "q": "Win Battle Without Taking Sexual Damage | -2 … Win Battle Without Reaching 1000 PP | -1 … Don’t Orgasm or Ejaculate In Battle | -1"
   },
   {
-   "a": "A battle is won when the character isn't Defeated as it ends."
+   "r": "A battle is won when the character isn't Defeated as it ends.",
+   "d": "2026-10-29"
   }
  ],
  "entry.longReach": [
@@ -1087,7 +1091,8 @@
    "q": "Lewd or Violate Rolls that Target Oral will not increase Pleasure or force the Character to make a Sensitivity Roll under normal circumstances. An Oral Sensitivity Roll can only be Triggered by Certain Characteristics, Traits, or Curses. … - Aphrodisiac Cum … - Aphrodisiac Breath … - Aphrodisiac Fluid … - Cumdiction … - Sensitivity … - Violove"
   },
   {
-   "a": "Special rolls aimed at Oral (Lip Lock, Kiss Addiction …) keep their own Sensitivity Roll; the listed entries count on either character."
+   "r": "Special rolls aimed at Oral (Lip Lock, Kiss Addiction …) keep their own Sensitivity Roll; the listed entries count on either character.",
+   "d": "2026-10-29"
   }
  ],
  "base.willing": [
@@ -1096,7 +1101,8 @@
    "q": "Rolling high on the Sensitivity Chart is not the only way to Ejaculate. Characters who make Successful Lewd or Violate Rolls involving a Cock or Tentacle will have a Chance to Ejaculate. The Chance for Ejaculation changes depending on their Dice Size and the Number of Consecutive Lewd or Violate Rolls made with a Specific Cock or Tentacle. … | 10 Dice | 25 Dice | 50 Dice | 75 Dice | 100 Dice … 1~2 Rolls | Top 20 % | 9 - 10 Roll | 21 - 25 Roll | 41 - 50 Roll | 61 - 75 Roll | 81 - 100 Roll … 3~4 Rolls | Top 40 % | 7 - 10 Roll | 16 - 25 Roll | 31 - 50 Roll | 46 - 75 Roll | 61-100 Roll … 5~6 Rolls | Top 60 % | 5 - 10 Roll | 11 - 25 Roll | 21 - 50 Roll | 31 - 75 Roll | 41 - 100 Roll … 7~8 Rolls | Top 80 % | 3 - 10 Roll | 6 - 25 Roll | 11 - 50 Roll | 16 - 75 Roll | 21 - 100 Roll … 9 Rolls | 100 % | All | All | All | All | All"
   },
   {
-   "a": "The chance reads the roller's own die (top 20 % … 100 % of its dice size); consecutive rolls count per Cock or Tentacle and reset with another one."
+   "r": "The chance reads the roller's own die (top 20 % … 100 % of its dice size); consecutive rolls count per Cock or Tentacle and reset with another one.",
+   "d": "2026-10-29"
   }
  ],
  "base.masturbate": [
@@ -1105,7 +1111,8 @@
    "q": "Characters can choose what Body Part to Target and simulate themselves for 1 AP. They would only make a Sensitivity Roll if they were forced to Masturbate. … Masturbation cannot be done if the Body Part they wish to Target is Covered with an Armor Piece. … Orgasms and Ejaculation can also be achieved by Masturbation. The Character must make a Lewd Roll, but are not required to make a Sensitivity Roll unless the Masturbation was forced."
   },
   {
-   "a": "At 1000 PP a Pussy / Ass Masturbation is the Orgasm without negative effects; a Cock rolls the top-20 % Willing chance."
+   "r": "At 1000 PP a Pussy / Ass Masturbation is the Orgasm without negative effects; a Cock rolls the top-20 % Willing chance.",
+   "d": "2026-10-29"
   }
  ],
  "base.exposeSelf": [
@@ -1132,7 +1139,8 @@
    "q": "Certain Universal Rolls and Actions can only be performed by Specific Body Parts. … All Body Parts … Any Evasion Struggle Resistance Sensitivity … Humanoid … Arms Default Attack Grapple Lewd Violate Curse Escape Spells … Mouth (Oral) Default Lewd Curse Optional Physical Attack (Sharp Fangs) Grapple (Multi-Legged / Sharp Fangs) … Legs Default Evasion Escape Position Change Optional (Battle Dancer) Attack Lewd Curse Spells … Main Body Default Escape Optional (Amorphous Blob) Grapple … Hair Default None Optional (Tangled) Attack Grapple … Sexual … Breast Default Lewd Curse Optional Grapple (Sweet Suffocation) … Nipples Default Lewd Curse Optional Physical Attack (Cybernetics: Double Barrel) … Ass Default Lewd Violate Curse Optional Physical Attack (Weapon Of Ass Destruction) … Pussy Default Lewd Violate Curse … Clit Default None Optional Spells (Cybernetics: Magic Button) … Cock Default Lewd Violate Curse … Non-Human … Tentacle Default Attack Grapple Lewd Violate Curse Escape Spells … Tongue Default Lewd Spells Optional (Beast Tongue: Extremely Long) Attack Grapple Lewd Violate Curse Escape … Tail Default Attack Grapple Lewd Violate Curse Optional Position Change (Prehensile Tail: Bouncy) … Horns Default Physical Attack Optional Spells (Horny: Unihorn) … Snake Body Default Grapple Position Change … Wings Default Position Change"
   },
   {
-   "a": "Body Part Actions are a warning on the roll panel, not a block: other entries may add actions the table doesn't list."
+   "r": "Body Part Actions are a warning on the roll panel, not a block: other entries may add actions the table doesn't list.",
+   "d": "2026-10-29"
   }
  ],
  "base.metaMind": [
@@ -1147,7 +1155,8 @@
    "q": "Voice Description Bridge connections. Unique Limitation Must be heard. Disabled during Oral Penetration or with the following: Shan: No Evil Gags Silence Multiple Voice Actions cannot be used within the Same Turn."
   },
   {
-   "a": "Shan: No Evil isn't checked (the Seal has no behaviour yet)."
+   "r": "Shan: No Evil isn't checked (the Seal has no behaviour yet).",
+   "d": "2026-10-29"
   }
  ],
  "base.metaSoul": [
