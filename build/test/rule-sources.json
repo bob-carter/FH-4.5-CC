@@ -940,7 +940,8 @@
    "q": "Bless A Character | -4 … Be Blessed | -2"
   },
   {
-   "a": "Blessing oneself counts as both blessing a character (−4) and being blessed (−2); blessing another character is counted each time the EP-from-blessing-others tally goes up (the sheet doesn't know who was blessed)."
+   "r": "Blessing oneself counts both: Bless A Character (−4) and Be Blessed (−2), −6 in all; blessing another character is counted each time the EP-from-blessing-others tally goes up (the sheet doesn’t know who was blessed).",
+   "d": "2026-10-29"
   }
  ],
  "base.corrBattle": [
@@ -1201,7 +1202,8 @@
    "q": "Recovery … Percentage Based HP & ID Recovery … Single-Target Actions and Consumables will base Recovery on the Original Stats of the Enemy or Item. … Self-Targeting, AOE, and Omni Actions will base Recovery on the Stats of the Enemy Hoard. … Flat HP & ID Recovery … Will function as normal."
   },
   {
-   "a": "Single-Target recovery is applied to Consumables; the Heal spell has no behaviour yet, and other recovery (per-turn effects, AOE / Omni / self) uses the Horde's own stats."
+   "r": "Percentage recovery from Single-Target Actions and Consumables uses one member’s (or one item copy’s) stats; Self, AOE and Omni use the Horde’s. Built for Consumables; Heal and Horde item ID recovery have no behaviour yet.",
+   "d": "2026-10-29"
   }
  ],
  "base.hordeGained": [
