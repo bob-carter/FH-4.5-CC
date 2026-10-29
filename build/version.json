@@ -1,7 +1,19 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.5.6.0",
+  "version": "0.5.7.0",
   "changelog": [
+    {
+      "v": "0.5.7.0",
+      "date": "2026-10-29",
+      "notes": [
+        "Item fixes: every item that stores Mana keeps its own (Fill, Absorb, Draw); Footwear OD by type; 28 missing clothing presets; Custom templates in the Custom Clothing form; self-given Blessings add their Strength to the EP needed, a Blessing Trait's Blessing doubled; Blessings received from others add no EP",
+        "New entries: The Look, Unnerving Stare, Life Devour, Idealized Form; Tech Savvy Traits need Studious, Intellectualist or Belletristic",
+        "Clothing rules from the rulebook text: covered-part immunities, Elemental halving and immunity, Oral protection, untargetable Diver parts, the Skirt / Dress −10, Robe MR ×2, Poncho variants, Cheer Gear's AP upkeep; Serpentine Creature limits, one Bra per pair of Breasts, items stored in Pants and Shorts",
+        "Base Mechanics: Curse and Violate can't target Covered parts, Corruption held to −200…200, Enemy Infinite Mana with its Spell Tier cap, Pleasure −10 a post outside battle, SP +2 for damage, dodges and top-20 % rolls, the occupied-hole and Grapple limits, moving together",
+        "Bound or Penetrated: Conserve, Wiggle, Rampage, Challenge, ripping clothing to slip a Grapple, binding two limbs together; Corruption in play (Automation, off by default)",
+        "Narrative items cost 1 creation point; the rulebook claims ledger (Base Mechanics, Items) and quoted rules checks"
+      ]
+    },
     {
       "v": "0.5.6.0",
       "date": "2026-10-28",

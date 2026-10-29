@@ -68,10 +68,11 @@ function splitOff(st){ const g=groupOf(st); if(!g||g.members.length===1) return 
 function placeIn(st,gid){ const from=(groupOf(st)||{}).id; placeIn0(st,gid); const to=(groupOf(st)||{}).id; if(from!==to&&ENC.traps&&ENC.traps.length){ const L=trapCheck(st,from,to); if(L.length) st.log.unshift({title:"Trap!",body:L.join(" · "),turn:st.cur.turn,t:Date.now()}); } }
 function placeIn0(st,gid){ const g=groupOf(st); if(gid==="new"){ splitOff(st); return; } const t=ENC.groups.find(x=>x.id===gid); if(!t||t===g) return; { const rp=repelPartner(st,t); if(envRepels(st,t)){ (st.log=st.log||[]).unshift({title:"Polarity Charge",body:"Repelled: "+tabName(st)+" can't join the Environment Charge's Position (same Charge)",turn:st.cur.turn,t:Date.now()}); return; } if(rp){ (st.log=st.log||[]).unshift({title:"Polarity Charge",body:"Repelled: "+tabName(st)+" can't join "+tabName(rp)+"'s group (same Charge)",turn:st.cur.turn,t:Date.now()}); return; } } if(g) g.members=g.members.filter(m=>m!==TAB_ID(st)); t.members.push(TAB_ID(st)); encNormalize(); }
 // allies of one group who move to the same Position (Base Mechanics, Harmonized): each gets +2 per ally who moved with them on their
-// next Attack (an effect flagged nextAttack, gone after it). Moves are remembered for the turn (ENC.moveLog)
-function movedTogether(st,g,tg,to){ const dest=to+":"+tg.id, from=g&&g.id, me=TAB_ID(st); ENC.moveLog=(ENC.moveLog||[]).filter(m=>m.who!==me&&tabOf(m.who)&&tabOf(m.who).cur.turn===st.cur.turn);
-  const mates=ENC.moveLog.filter(m=>m.from===from&&m.dest===dest).map(m=>tabOf(m.who)).filter(t=>isAlly(t,st)&&(to==="Near"?groupOf(t)===groupOf(st):relOf(groupOf(t),tg)===to));
-  ENC.moveLog.push({who:me,from,dest}); if(!mates.length) return ""; const k=mates.length;
+// next Attack (an effect flagged nextAttack, gone after it). Moves are remembered for the turn (MOVE_LOG, not saved)
+let MOVE_LOG=[];
+function movedTogether(st,g,tg,to){ const dest=to+":"+tg.id, from=g&&g.id, me=TAB_ID(st); MOVE_LOG=MOVE_LOG.filter(m=>m.who!==me&&tabOf(m.who)&&tabOf(m.who).cur.turn===st.cur.turn);
+  const mates=MOVE_LOG.filter(m=>m.from===from&&m.dest===dest).map(m=>tabOf(m.who)).filter(t=>isAlly(t,st)&&(to==="Near"?groupOf(t)===groupOf(st):relOf(groupOf(t),tg)===to));
+  MOVE_LOG.push({who:me,from,dest}); if(!mates.length) return ""; const k=mates.length;
   [st].concat(mates).forEach(t=>{ const e=fxNamed(t,"Moved together"); if(e) removeEffect(t,e.id); addEffect(t,{name:"Moved together",src:"Group movement",mods:{ATT:2*k},flags:{nextAttack:1},note:"+"+2*k+" to the next Attack (moved together with "+k+(k>1?" allies":" ally")+")"}); });
   return " · moved together with "+mates.map(tabName).join(", ")+": +"+2*k+" to each one's next Attack"; }
 // a costed move by st relative to target group tg

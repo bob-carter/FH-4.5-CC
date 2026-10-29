@@ -34,7 +34,8 @@ function pullStep(st,t){ const rg=rangeBetween(st,t), g=groupOf(st); if(rg==="Ne
 // the extraQuiet rule may be a condition (Padded Paws: Grounded, Paws exposed)
 const quietOn=t=>{ let q=regRule(t,"extraQuiet"); if(typeof q==="function") q=q(t); return !!q; };
 // SP gains go through the spGain calls (Style Is Substance: Flavor of the Moment)
-const addSP=(st,n,why)=>{ if(typeof n==="number"&&REG_N){ n=regReduce("spGain",st,n,why); if(!n) return; } const mx=spMaxOf(st); const b=st.cur.sp|0; st.cur.sp=n==="max"?mx:Math.min(mx,b+n); if(st.cur.sp!==b) (st.log=st.log||[]).unshift({title:why,body:"SP "+b+" → "+st.cur.sp,turn:st.cur.turn,t:Date.now()}); };
+// addSP: a gain never lowers SP that is already above its max
+const addSP=(st,n,why)=>{ if(typeof n==="number"&&REG_N){ n=regReduce("spGain",st,n,why); if(!n) return; } const mx=spMaxOf(st); const b=st.cur.sp|0; st.cur.sp=Math.max(b,n==="max"?mx:Math.min(mx,b+n)); if(st.cur.sp!==b) (st.log=st.log||[]).unshift({title:why,body:"SP "+b+" → "+st.cur.sp,turn:st.cur.turn,t:Date.now()}); };
 const rollInfoType=info=>info.spell?"SPELL":info.key;
 // a hit that landed: an Attack / a Spell / a Physical roll
 const hitIsAtt=p=>p.type==="ATT"&&!p.textSpell, hitIsSpell=p=>p.type==="SPELL"||!!p.textSpell, hitIsPhys=p=>["ATT","GRA","LEW","VIO"].includes(p.type)&&!p.textSpell;
