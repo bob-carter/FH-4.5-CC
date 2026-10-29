@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.5.10.1",
+  "version": "0.5.11.0",
   "changelog": [
+    {
+      "v": "0.5.11.0",
+      "date": "2026-10-29",
+      "notes": [
+        "Table-row checker (rows.js): 1,500+ rulebook rows compared with the sheet's data and kept checked (rules check data.rows)",
+        "Requirements: a meta line's Requires X becomes the entry's req when it names entries; incompatibilities warn both ways and read Entry: Option",
+        "One Magic-immunity check for every Spell path (Magic Null, Anti-Magic stop Magic Trait spells and effects; Energy Blast, Anima, Unseen Hand attacks pierce)",
+        "Immunities by group and option (Tin Foil Hat vs Telepathy, Focalor's lists); damage-taken multipliers stack like Roll Multipliers (ruling)",
+        "Hand samples of 100 and 50 built claims checked on the sheet (rules checks sample.hand, sample.short); 20 of their failures fixed (Dedicated Warrior upgrades, R.A.P.E immunities, Rigged / Fixed, Egg Laying Tentacle, EMP Ray, Detachable Sleeve, Auto-Revive, Absolute, Super Mini / Giant, Armless, Headless)"
+      ]
+    },
     {
       "v": "0.5.10.1",
       "date": "2026-10-29",
