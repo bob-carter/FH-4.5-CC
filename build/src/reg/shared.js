@@ -89,7 +89,9 @@ function metaBlock(st,e){ const k=metaKind(e); if(!k) return "";
   if(k==="Soul"&&(st.status||[]).some(s=>(STATUS[s.name]||{}).t==="Special")) return e.n+" (Metaphysical: Soul) is disabled by a Special Status Effect";
   return ""; }
 const metaUsed=(st,e)=>{ if(metaKind(e)==="Voice") META_USED.set(TAB_ID(st),{turn:st.cur.turn,n:e.n}); };
-const defeatedNow=st=>{ const sC=computeFor(st); if(!sC.parts.some(p=>p.n==="Main Body")||sC.hpOf("Main Body")>0) return false; return st.id.type!=="Heroine"||(st.cur.pp|0)>=1000||(st.ejac&&st.ejac.refractory>0); };
+// Defeated: the Main Body at 0 HP (a Heroine only at 1000 PP or on Ejaculation), unless an entry sets its own condition (defeatAt: "yes" / "no")
+const defeatVerdict=(st,sC)=>regFirst("defeatAt",st,sC||computeFor(st));
+const defeatedNow=st=>{ const sC=computeFor(st); const v=defeatVerdict(st,sC); if(v) return v==="yes"; if(!sC.parts.some(p=>p.n==="Main Body")||sC.hpOf("Main Body")>0) return false; return st.id.type!=="Heroine"||(st.cur.pp|0)>=1000||(st.ejac&&st.ejac.refractory>0); };
 const swapChar=(st,from,to,why)=>{ const o=st.chars.find(x=>BYKEY[x.key]&&BYKEY[x.key].n===from); const e=E.find(x=>x.n===to&&x.b==="Body"); if(!o||!e) return; o.key=e.key; delete o.c; (st.log=st.log||[]).unshift({title:from+" → "+to,body:why,turn:st.cur.turn,t:Date.now()}); };
 // infinite HP: Immortal (the Main Body; every part with Undead) and an Otherworldly Entity (every part)
 const entityOf=st=>st&&st.cur&&st.cur.entity;

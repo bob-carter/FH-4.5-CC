@@ -189,7 +189,8 @@ function compute(st){
   const statusOn=n=>st.status.some(s=>s.name===n);
   const owned=ownedEntries(st);
   const hasDW=regRule(st,"dwUpgrades");
-  const traitsOff=(st.temps||[]).some(t=>t.flags&&t.flags.traitsOff)||statusOn("Airhead")||(regRule(st,"henshin")&&!isTransformed(st)&&(!st.forms||st.forms.disableTraits!==false));
+  const traitsOff=(st.temps||[]).some(t=>t.flags&&t.flags.traitsOff)||statusOn("Airhead")||(regRule(st,"henshin")&&!isTransformed(st)&&(!st.forms||st.forms.disableTraits!==false))
+    ||(regRule(st,"downTraitsOff")&&st.hp&&st.hp["Main Body"]!=null&&st.hp["Main Body"]<=0);   // Undead / Avatar: the Main Body at 0 HP disables their Traits
   // ---- flags first ----
   const F=C.flags; F.blank={}; F.mainX={};
   const noop=()=>{};

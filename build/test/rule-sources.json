@@ -1289,5 +1289,33 @@
    "b": "Body",
    "q": "Both AP Cost is Doubled for Physically Changing Position while Grounded. … - Serpentine Creature - Cybernetics: Leg Mod"
   }
+ ],
+ "defeat.undead": [
+  {
+   "b": "Body",
+   "q": "Reducing the HP of their Main Body will not Defeat an Undead Villain / Distinguished / Enemy or allow an Undead Heroine to be Defeated at 1000 PP. This will only Disable their Traits. HP for All Body Parts except the Main Body must be reduced to Zero in order for an Undead Character to be Defeated. If Defeated, All Body Parts except the Main Body will be left with 1 HP after the Battle has ended."
+  }
+ ],
+ "defeat.avatar": [
+  {
+   "b": "Body",
+   "q": "An Avatar, regardless of their Character Role, cannot be Defeated with conventional means. Reducing the HP of their Main Body will not Defeat an Avatar Villain / Distinguished / Enemy or allow an Avatar Heroine to be Defeated at 1000 PP. This will only Disable their Traits."
+  }
+ ],
+ "defeat.offWithHead": [
+  {
+   "b": "Body",
+   "q": "The nonexistence of their Main Body also affects their Defeat Condition. All that is required is to Reduce their Head HP to Zero."
+  }
+ ],
+ "defeat.tentacle": [
+  {
+   "b": "Body",
+   "q": "Unlike a regular Tentacle Body Part, reaching Zero HP will Defeat / Kill them"
+  },
+  {
+   "b": "Body",
+   "q": "In order to Defeat / Kill a Hydra Type, the Opponent must lower Every Tentacle to Zero HP."
+  }
  ]
 }

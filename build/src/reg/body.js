@@ -52,7 +52,9 @@ function awakenStart(st,z){ const n=z==="N"?"Awakened Power: Nipples":"Awakened 
   if((st.cur.pp|0)<(z==="N"?NIP_ERECT(st):CLIT_ERECT(st))) return; st.cur.awaken[z]=st.cur.turn; awakenSync(st); log(n,"Awakened for 3 turns, then Backlash for 3"); }
 function awakenSync(st){ [["N","Awakened Power: Nipples"],["CT","Awakened Power: Clit"]].forEach(([z,n])=>{ const o=recOf(st,n); if(!o) return; const t0=(st.cur.awaken||{})[z]; const age=t0==null?-1:st.cur.turn-t0; setCond(o,"Awakened",age>=0&&age<3); setCond(o,"Backlash",age>=3&&age<6); }); }
 REG("Avatar",{ order:30,
-  rules: {avatar:1,scentless:1},
+  // no conventional Defeat: the Main Body at 0 HP only disables their Traits (the Controller isn't built, so nothing Defeats them yet)
+  defeatAt(){ return "no"; },
+  rules: {avatar:1,scentless:1,downTraitsOff:1},
   immune: ["Bleed","Concussed","Broken","Severed","Knock Down","Mana Void","Hibernate","Lewd Healing","Breath Play","Aphrodisiac Breath","Aphrodisiac Fluid","Aphrodisiac Cum","Invigorating Cum"],
   // and every Hemokinesis Trait, Consumable, Ointment, Apothecary Concoction and effect from Milk
   immuneTest(st,o,n,b,e){ const it=E.find(x=>x.b==="Item"&&x.n===b); return !!(e&&e.g==="Hemokinesis")||!!(it&&(it.s==="Consumable"||it.s==="Ointments"))||/Concoction|Milk/.test(b); }
@@ -732,7 +734,9 @@ REG("Nymphomaniac",{
 REG("Off With Their Head",{
   order:5,
   // Sensitivity dice never above d50
-  senDice(st,o,sd){ return Math.min(sd,50); }
+  senDice(st,o,sd){ return Math.min(sd,50); },
+  // no Main Body: the Head at 0 HP Defeats them
+  defeatAt(st,o,sC){ return sC.hpOf("Head")<=0?"yes":"no"; }
 });
 REG("On Your Knees for Your King",{
   order:5,
@@ -1053,6 +1057,8 @@ REG("Tangled",{
   rules: {tangledHair:1}
 });
 REG("Tentacle Abomination",{
+  // Singular: its one Tentacle at 0 HP Defeats them; Hydra: every Tentacle at 0 HP (Internal Organ: the usual rule)
+  defeatAt(st,o,sC){ const t=o.tier|0; if(t>1) return; const T=sC.parts.filter(p=>/Tentacle/.test(p.n)); if(!T.length) return; return (t===0?T.some(p=>sC.hpOf(p.n)<=0):T.every(p=>sC.hpOf(p.n)<=0))?"yes":"no"; },
   boostKey: "Singular Type",
   // Trait boosts while it's active (boosts.js reads TRAIT_BOOSTS, filled from here)
   boosts: {label:"Singular Type (Tentacle Abomination)",on:st=>st.chars.some(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].n==="Tentacle Abomination"&&(o.tier|0)===0),traits:{
@@ -1105,6 +1111,11 @@ REG("Unbirth Reincarnation",{
 // and the Trait interactions live in holds.js / more.js and those Traits' records
 const UNDEAD_HOLY=["Heal","Slow Heal","Revive","Harm","Soothing Aura","Cleanse","Purify","Exonerate"];
 REG("Undead",{ order:30,
+  // Defeated only when every body part but the Main Body is at 0 HP; the Main Body at 0 HP only disables their Traits
+  defeatAt(st,o,sC){ const L=sC.parts.filter(p=>p.n!=="Main Body"); if(!L.length) return; return L.every(p=>sC.hpOf(p.n)<=0)?"yes":"no"; },
+  rules: {downTraitsOff:1},
+  // Defeated: every body part but the Main Body is left with 1 HP after the battle
+  battleEnd(st){ if(!defeatedNow(st)) return; const sC=computeFor(st); sC.parts.forEach(p=>{ if(p.n!=="Main Body"&&sC.hpOf(p.n)<=0) st.hp[p.n]=1; }); },
   immune: ["Bleed","Concussed","Broken","Mana Void","Toxicology","Hibernate"],
   immuneTest(st,o,n,b,e){ const holy=hasName(st,"Holy"); return (b==="Malignus"&&!holy)||(holy&&UNDEAD_HOLY.includes(b))||!!(e&&e.g==="Hemokinesis"&&e.b==="Magic"); },
   elemTaken(st,o,el){ if(el==="Malignus"&&!hasName(st,"Holy")) return {x:0,txt:"Undead: Malignus immune"}; }

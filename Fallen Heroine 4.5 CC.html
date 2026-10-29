@@ -604,7 +604,8 @@ function compute(st){
   const statusOn=n=>st.status.some(s=>s.name===n);
   const owned=ownedEntries(st);
   const hasDW=regRule(st,"dwUpgrades");
-  const traitsOff=(st.temps||[]).some(t=>t.flags&&t.flags.traitsOff)||statusOn("Airhead")||(regRule(st,"henshin")&&!isTransformed(st)&&(!st.forms||st.forms.disableTraits!==false));
+  const traitsOff=(st.temps||[]).some(t=>t.flags&&t.flags.traitsOff)||statusOn("Airhead")||(regRule(st,"henshin")&&!isTransformed(st)&&(!st.forms||st.forms.disableTraits!==false))
+    ||(regRule(st,"downTraitsOff")&&st.hp&&st.hp["Main Body"]!=null&&st.hp["Main Body"]<=0);   // Undead / Avatar: the Main Body at 0 HP disables their Traits
   // ---- flags first ----
   const F=C.flags; F.blank={}; F.mainX={};
   const noop=()=>{};
@@ -3684,7 +3685,7 @@ function bcSend(P,t){
 // accepting an Offensive hit (ST = the target): after the damage, then the defeat check
 function bcDamaged(p,part,d){ return regText(regFire("hurt",ST,p,part,d,tabOf(p.fromId)))+bcDefeatCheck(ST); }
 // the Main Body at 0 HP (not while Steadfast holds): a record can keep them standing
-function bcDefeatCheck(st){ const sC=computeFor(st); if(sC.hpOf("Main Body")>0||regFirst("defeatGuard",st)) return ""; return regFirst("defeat",st)||""; }
+function bcDefeatCheck(st){ const sC=computeFor(st), v=defeatVerdict(st,sC); if((v?v!=="yes":sC.hpOf("Main Body")>0)||regFirst("defeatGuard",st)) return ""; return regFirst("defeat",st)||""; }
 // a Grapple accepted / a Lewd or Violate accepted (Semen Addiction and Aphrodisiac Fluid's oralSens turn it into an Oral roll)
 function bcBound(p){ return regText(regFire("bound",ST,p)); }
 function bcLewd(p){ let t=regText(regFire("lewdHit",ST,p,tabOf(p.fromId)));
@@ -4280,7 +4281,7 @@ const GEM_ACT={
 // More slots (phase 6): extraWeight (compute: weight → weight), barrierDice (compute: Mana Barrier dice), senDice (compute:
 //   Sensitivity dice), animaPay (doCombatRoll: Mana → true = paid another way), chargeSpell (Charge: Spell → text),
 //   clothRepaired (a repair: piece), offensiveRoll (an Offensive roll sent: key, special → text), lactManaFree (Milker:
-//   true = no Mana lost), defeatGuard (bcDefeatCheck: true = no check), blessingDrop (a Curse Roll hits a Blessing:
+//   true = no Mana lost), defeatGuard (bcDefeatCheck: true = no check), defeatAt (defeatedNow / bcDefeatCheck: computed sheet → "yes" / "no": an entry's own Defeat condition, in place of the Main Body at 0 HP and the Heroine rule), blessingDrop (a Curse Roll hits a Blessing:
 //   Strength lost, row → Strength lost).
 // Range (v0.4.20): rangeOK (rangeBlock: roll key → true = a Physical roll reaches Far / Distant targets), rangeMod
 //   (rangePenalty, own Offensive rolls: value, roll key, targets → value; a Ranged weapon's −10 / +10). elemTaken (incAccept,
@@ -4303,7 +4304,7 @@ const REG_HOOKS=["spellCast","heldSlots","mods","dice","caps","tierGate","tempMo
   "afterHit","animaHit","trueOut","trueImmune","trueParts","trueTaken","trueDealt","sensSkipPost","orgasm","ejacRow","ejacGift","cumInto","lactResist","releaseBlock","releaseBlockBy",
   "resizeKeep","moveStop","companions","trapImmune","corrWatch","groupMods","actGate","targets","grantOut","grantIn","imbueMax","imbueCap","imbueCombo","physStatus","imbueCost","castCost","castBlock","castPaid",
   "coverMana","voiced","chargeCushion","chargeAttract","shadowFree","feedMilk","copyKeep","carryAP","techPart","trackerUI","rxButtons","moveCost",
-  "extraWeight","barrierDice","senDice","animaPay","chargeSpell","clothRepaired","offensiveRoll","lactManaFree","defeatGuard","blessingDrop","rangeOK","rangeMod","elemTaken","epGain","barrierResult","defendResult"];
+  "extraWeight","barrierDice","senDice","animaPay","chargeSpell","clothRepaired","offensiveRoll","lactManaFree","defeatGuard","defeatAt","blessingDrop","rangeOK","rangeMod","elemTaken","epGain","barrierResult","defendResult"];
 const REG_SLOTS=new Set(REG_HOOKS.concat(["name","book","order","orders","note","spellForm","vAuto","vAutoWhy","commit","immune","aura","always","onSpecial","onSpecialUsed","onSpell","onSpellCast","onAbility","boostScale","rules","boostRules","boosts","boostKey","boostTier","prompts","trackers","actions","manualUI","rowStatus","entryUI",
   "ability","special","spell","spellFx","spellLand","spellMulti","reaction","curse","manual","apOnly","advanced","imbue","blessing","boosts",
   "item","proficiency","use","equip","unequip","dropped","itemUI","applied","worn","peUI","peActions","stack","peStr","itemOpts","equipBlock","wornImmune","itemHit","destroyed"]));   // the last line: Item slots (reg/item.js)
@@ -4572,7 +4573,9 @@ function metaBlock(st,e){ const k=metaKind(e); if(!k) return "";
   if(k==="Soul"&&(st.status||[]).some(s=>(STATUS[s.name]||{}).t==="Special")) return e.n+" (Metaphysical: Soul) is disabled by a Special Status Effect";
   return ""; }
 const metaUsed=(st,e)=>{ if(metaKind(e)==="Voice") META_USED.set(TAB_ID(st),{turn:st.cur.turn,n:e.n}); };
-const defeatedNow=st=>{ const sC=computeFor(st); if(!sC.parts.some(p=>p.n==="Main Body")||sC.hpOf("Main Body")>0) return false; return st.id.type!=="Heroine"||(st.cur.pp|0)>=1000||(st.ejac&&st.ejac.refractory>0); };
+// Defeated: the Main Body at 0 HP (a Heroine only at 1000 PP or on Ejaculation), unless an entry sets its own condition (defeatAt: "yes" / "no")
+const defeatVerdict=(st,sC)=>regFirst("defeatAt",st,sC||computeFor(st));
+const defeatedNow=st=>{ const sC=computeFor(st); const v=defeatVerdict(st,sC); if(v) return v==="yes"; if(!sC.parts.some(p=>p.n==="Main Body")||sC.hpOf("Main Body")>0) return false; return st.id.type!=="Heroine"||(st.cur.pp|0)>=1000||(st.ejac&&st.ejac.refractory>0); };
 const swapChar=(st,from,to,why)=>{ const o=st.chars.find(x=>BYKEY[x.key]&&BYKEY[x.key].n===from); const e=E.find(x=>x.n===to&&x.b==="Body"); if(!o||!e) return; o.key=e.key; delete o.c; (st.log=st.log||[]).unshift({title:from+" → "+to,body:why,turn:st.cur.turn,t:Date.now()}); };
 // infinite HP: Immortal (the Main Body; every part with Undead) and an Otherworldly Entity (every part)
 const entityOf=st=>st&&st.cur&&st.cur.entity;
@@ -4633,7 +4636,9 @@ function awakenStart(st,z){ const n=z==="N"?"Awakened Power: Nipples":"Awakened 
   if((st.cur.pp|0)<(z==="N"?NIP_ERECT(st):CLIT_ERECT(st))) return; st.cur.awaken[z]=st.cur.turn; awakenSync(st); log(n,"Awakened for 3 turns, then Backlash for 3"); }
 function awakenSync(st){ [["N","Awakened Power: Nipples"],["CT","Awakened Power: Clit"]].forEach(([z,n])=>{ const o=recOf(st,n); if(!o) return; const t0=(st.cur.awaken||{})[z]; const age=t0==null?-1:st.cur.turn-t0; setCond(o,"Awakened",age>=0&&age<3); setCond(o,"Backlash",age>=3&&age<6); }); }
 REG("Avatar",{ order:30,
-  rules: {avatar:1,scentless:1},
+  // no conventional Defeat: the Main Body at 0 HP only disables their Traits (the Controller isn't built, so nothing Defeats them yet)
+  defeatAt(){ return "no"; },
+  rules: {avatar:1,scentless:1,downTraitsOff:1},
   immune: ["Bleed","Concussed","Broken","Severed","Knock Down","Mana Void","Hibernate","Lewd Healing","Breath Play","Aphrodisiac Breath","Aphrodisiac Fluid","Aphrodisiac Cum","Invigorating Cum"],
   // and every Hemokinesis Trait, Consumable, Ointment, Apothecary Concoction and effect from Milk
   immuneTest(st,o,n,b,e){ const it=E.find(x=>x.b==="Item"&&x.n===b); return !!(e&&e.g==="Hemokinesis")||!!(it&&(it.s==="Consumable"||it.s==="Ointments"))||/Concoction|Milk/.test(b); }
@@ -5313,7 +5318,9 @@ REG("Nymphomaniac",{
 REG("Off With Their Head",{
   order:5,
   // Sensitivity dice never above d50
-  senDice(st,o,sd){ return Math.min(sd,50); }
+  senDice(st,o,sd){ return Math.min(sd,50); },
+  // no Main Body: the Head at 0 HP Defeats them
+  defeatAt(st,o,sC){ return sC.hpOf("Head")<=0?"yes":"no"; }
 });
 REG("On Your Knees for Your King",{
   order:5,
@@ -5634,6 +5641,8 @@ REG("Tangled",{
   rules: {tangledHair:1}
 });
 REG("Tentacle Abomination",{
+  // Singular: its one Tentacle at 0 HP Defeats them; Hydra: every Tentacle at 0 HP (Internal Organ: the usual rule)
+  defeatAt(st,o,sC){ const t=o.tier|0; if(t>1) return; const T=sC.parts.filter(p=>/Tentacle/.test(p.n)); if(!T.length) return; return (t===0?T.some(p=>sC.hpOf(p.n)<=0):T.every(p=>sC.hpOf(p.n)<=0))?"yes":"no"; },
   boostKey: "Singular Type",
   // Trait boosts while it's active (boosts.js reads TRAIT_BOOSTS, filled from here)
   boosts: {label:"Singular Type (Tentacle Abomination)",on:st=>st.chars.some(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].n==="Tentacle Abomination"&&(o.tier|0)===0),traits:{
@@ -5686,6 +5695,11 @@ REG("Unbirth Reincarnation",{
 // and the Trait interactions live in holds.js / more.js and those Traits' records
 const UNDEAD_HOLY=["Heal","Slow Heal","Revive","Harm","Soothing Aura","Cleanse","Purify","Exonerate"];
 REG("Undead",{ order:30,
+  // Defeated only when every body part but the Main Body is at 0 HP; the Main Body at 0 HP only disables their Traits
+  defeatAt(st,o,sC){ const L=sC.parts.filter(p=>p.n!=="Main Body"); if(!L.length) return; return L.every(p=>sC.hpOf(p.n)<=0)?"yes":"no"; },
+  rules: {downTraitsOff:1},
+  // Defeated: every body part but the Main Body is left with 1 HP after the battle
+  battleEnd(st){ if(!defeatedNow(st)) return; const sC=computeFor(st); sC.parts.forEach(p=>{ if(p.n!=="Main Body"&&sC.hpOf(p.n)<=0) st.hp[p.n]=1; }); },
   immune: ["Bleed","Concussed","Broken","Mana Void","Toxicology","Hibernate"],
   immuneTest(st,o,n,b,e){ const holy=hasName(st,"Holy"); return (b==="Malignus"&&!holy)||(holy&&UNDEAD_HOLY.includes(b))||!!(e&&e.g==="Hemokinesis"&&e.b==="Magic"); },
   elemTaken(st,o,el){ if(el==="Malignus"&&!hasName(st,"Holy")) return {x:0,txt:"Undead: Malignus immune"}; }

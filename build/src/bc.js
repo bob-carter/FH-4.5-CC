@@ -63,7 +63,7 @@ function bcSend(P,t){
 // accepting an Offensive hit (ST = the target): after the damage, then the defeat check
 function bcDamaged(p,part,d){ return regText(regFire("hurt",ST,p,part,d,tabOf(p.fromId)))+bcDefeatCheck(ST); }
 // the Main Body at 0 HP (not while Steadfast holds): a record can keep them standing
-function bcDefeatCheck(st){ const sC=computeFor(st); if(sC.hpOf("Main Body")>0||regFirst("defeatGuard",st)) return ""; return regFirst("defeat",st)||""; }
+function bcDefeatCheck(st){ const sC=computeFor(st), v=defeatVerdict(st,sC); if((v?v!=="yes":sC.hpOf("Main Body")>0)||regFirst("defeatGuard",st)) return ""; return regFirst("defeat",st)||""; }
 // a Grapple accepted / a Lewd or Violate accepted (Semen Addiction and Aphrodisiac Fluid's oralSens turn it into an Oral roll)
 function bcBound(p){ return regText(regFire("bound",ST,p)); }
 function bcLewd(p){ let t=regText(regFire("lewdHit",ST,p,tabOf(p.fromId)));
