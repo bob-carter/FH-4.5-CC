@@ -199,11 +199,13 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · one Main Tentacle (more with Multi-Tentacled) isn't enforced (lines 5158)
 - 1 · Egg Laying Tentacle: what the laid Eggs become (the copies) is applied by hand (the partial table) (lines 5576)
 
-## Soul (349 claims)
+## Soul (473 claims)
 
 - 134 · Tool Conversion: main effect missing (lines 3105, 3107, 3109, 3111 …)
 - 103 · Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29) (lines 3784, 3788, 3792, 3796 …)
+- 83 · The Art of War: there is no custom Physical Trait builder on the sheet (points, AP cost, Roll Types, Effects) (user ruling 2026-10-29: custom-creation entries count as gaps) (lines 4071, 4075, 4079, 4083 …)
 - 66 · Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29) (lines 2895, 2897, 2908, 2910 …)
+- 41 · Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps) (lines 4326, 4330, 4368, 4370 …)
 - 8 · Magical Girl Transformation: the Relic isn't on the sheet; becoming Fallen at Damned is a tier picked by hand; Fallen vs Pure (rolls ×2, damage taken ×2) isn't applied; and Sacratus / Cleanse / Purify / Exonerate never treat her as Fallen: the code looks for an entry named "Fallen Magical Girl", which doesn't exist (Fallen is this entry's tier) (Soul read claim by claim, 2026-10-29) (lines 562, 564, 576, 587 …)
 - 8 · Minion Recruitment: Minions are built from a category (AP by category, fixed HP / MM): buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size), the limit by the creator's TP and the 1 AP Summon / Store aren't applied (Soul read claim by claim, 2026-10-29) (lines 3448, 3450, 3454, 3456 …)
 - 6 · Shinobi No Jutsu: left as rule text (its code comment): aiming at a sprung Trap, Caltrops' Toxin below 50, restarting after a Pulse Grenade, the Sonic Grenade against Incendium Spells, changing Position while Threatened / Surrounded, Smoke Bomb's block on Neutral Spells / Physical Traits (Soul read claim by claim, 2026-10-29) (lines 2239, 2247, 2323, 2339 …)
