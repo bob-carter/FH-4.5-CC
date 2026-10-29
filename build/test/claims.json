@@ -11395,8 +11395,8 @@
    "where": "entry Hat (its data / registry record)"
   },
   "Items|Tin Foil|DON'T LET THEM INTO YOUR MIND! Immunity to Dantalion: Pathokinesis and Telepathy.": {
-   "s": "gap",
-   "why": "Tin Foil Hat: immune to Dantalion's Pathokinesis, but not to Telepathy Traits (the match is on the name, and no Telepathy Trait is named Telepathy) (random sample of built claims, 2026-10-29)"
+   "s": "built",
+   "where": "reg/item.js Hat: tierImmune with the Telepathy group (fixed 2026-10-29)"
   },
   "Items|Novelty|Just plain silly. Can be given Any One Item Effect from Any Held Ordinary Item. Effects that Cost AP": {
    "s": "gap",

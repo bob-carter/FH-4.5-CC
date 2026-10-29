@@ -38,7 +38,7 @@ function castFx(ts,cost){ const tier=tsTier(ts), def=FX_DEFS[ts.name], sus=isSus
   // cast at triple cost (Motionless Casting): the upkeep from the next turn is the original cost
   if(ST.cur.motionless||ST.cur.motionlessLast===ST.cur.turn){ cost=fl(cost/3); delete ST.cur.motionlessLast; }
   const T=fxTargets(ts), link=uid(), out=[]; let anySus=false;
-  T.forEach(t=>{ { const mi=magicImmune(t,ts.name,false); if(mi){ out.push(tabName(t)+" ("+mi+": no effect)"); return; } }
+  T.forEach(t=>{ { const mi=magicImmune(t,ts.name,false)||t!==ST&&immuneTo(t,ts.name); if(mi){ out.push(tabName(t)+" (immune: "+mi+")"); return; } }
     const x={caster:ST,target:t,ts,apply:1,inputs:{roll:ST.roll.fxRoll,roll2:ST.roll.fxRoll2}};
     const f=def?def(tier,x):{note:entrySummary(ts.e)};
     if(f&&f.skip){ out.push(tabName(t)+" ("+f.skip+")"); return; }   // the record sent it another way (a roll against Undead)

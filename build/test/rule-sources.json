@@ -7977,5 +7977,23 @@
    "b": "Magic",
    "q": "Does not bestow Immunity to the following Magic: … - Energy Blast"
   }
+ ],
+ "immune.groups": [
+  {
+   "b": "Items",
+   "q": "Tin Foil … DON'T LET THEM INTO YOUR MIND! Immunity to Dantalion: Pathokinesis and Telepathy."
+  },
+  {
+   "b": "Items",
+   "q": "Characters with the following are Immune to the Reduced Dice Size and Movement Effect of Submerged: - Fuzzy Fluff: Slick"
+  },
+  {
+   "b": "Items",
+   "q": "Movement Effect of Submerged: … - Nympha: Pure … - Any Gyrokinesis Trait"
+  },
+  {
+   "b": "Items",
+   "q": "Characters with the following are Immune to the Drowning Effect of Submerged: - Fuzzy Fluff: Slick … - Undead … - R.A.P.E … - Nympha: Pure"
+  }
  ]
 }

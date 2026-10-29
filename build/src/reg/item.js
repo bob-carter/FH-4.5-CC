@@ -453,7 +453,8 @@ REG("Special Ammo",{
 // immunities (equipped Items take part in immuneTo like any owner), and a few roll effects.
 const tierName=o=>(tierOf(BYKEY[o.key],o,1)||[""])[0];
 // immunity by tier: {tier name: pattern of names it is immune to}
-const tierImmune=map=>function(st,o,n){ const re=map[tierName(o).replace(/ \(pair\)$/,"")]; return !!(re&&re.test(n)); };
+// map: tier → a name pattern, or [pattern, groups] (a whole entry group: "Telepathy" covers every Telepathy Trait)
+const tierImmune=map=>function(st,o,n,b,e){ const v=map[tierName(o).replace(/ \(pair\)$/,"")]; if(!v) return false; const [re,G]=Array.isArray(v)?v:[v,[]]; return re.test(n)||!!(e&&G.includes(e.g)); };
 const COLD=/^(Frigid|Chilled)$/;
 // cover clothing parts while worn (Mask: the Mouth; Pasties: Nipples and Pussy / Clit)
 function coverParts(C,parts,name){ parts.forEach(p=>{ if(C.cov.parts[p]){ if(!C.cov.parts[p].covered) C.cov.parts[p].onlyBy=name; C.cov.parts[p].covered=true; } else C.cov.parts[p]={covered:true,onlyBy:name,top:{layer:"Body Adornment",name,armor:false}}; }); }   // onlyBy: nothing else covers it
@@ -524,7 +525,7 @@ const CLOTH_STORE_ACT={
     o.stored=c.id; o.eq=false; log("Stored",itemName(o)+" inside "+c.name+" ("+w+"/"+clothStoreCap(c)+" W)"); commit(); },
   clothUnstore(el){ const c=ST.clothes[+el.dataset.i], o=ST.items.find(y=>y.id===el.dataset.id); if(!c||!o||o.stored!==c.id||!clothStoreAP()) return; delete o.stored; log("Taken out",itemName(o)+" from "+c.name); commit(); }
 };
-REG("Hat",{ immuneTest: tierImmune({"Tin Foil":/Pathokinesis|Telepathy/}) });
+REG("Hat",{ immuneTest: tierImmune({"Tin Foil":[/Pathokinesis/,["Telepathy"]]}) });
 REG("Scarf",{ immune: ["Frigid","Chilled"] });
 REG("Tie",{ equipBlock(st,o){ return itemsNamed(st,"Tie").some(x=>x!==o)?"Only one Tie can be equipped to the Main Body at a time":""; } });
 // Skateboard: riding (its toggle) ends on a successful Offensive Roll against the rider; damage while riding knocks them down
@@ -815,11 +816,14 @@ REG("Seal: Furfur (Tempest)",{
   // Tempest: Far or Distant characters have their Evasion halved (Lead Weight, Apparition, Ventus are immune); the Lightning Bolt is rule text
   aura: {mods(owner,o,st){ if(sealOn(owner,o)&&rangeBetween(owner,st)!=="Near"&&sealHits(st,o)&&!["Lead Weight","Apparition","Ventus: Pure","Ventus: Corrupted"].some(n=>hasName(st,n))&&!(st.items||[]).some(x=>x.charged==="Ventus")) return [["EVA/",2,"Furfur: Tempest"]]; }}
 });
-const FOCALOR_DICE=["Fuzzy Fluff","Shiny Scales","Plushy Plumage","Slippery Slime","Apparition"], FOCALOR_AIR=FOCALOR_DICE.concat(["Undead","Avatar","Metallic Frame"]);
-// immune to the dice and movement effects: the listed entries, Nympha, a Nympha-charged item, any Gyrokinesis Trait
-const focalorFree=st=>FOCALOR_DICE.concat(["Nympha: Pure","Nympha: Corrupted"]).some(n=>hasName(st,n))||(st.items||[]).some(x=>x.charged==="Nympha")||(st.traits||[]).some(x=>x.on!==false&&BYKEY[x.key]&&BYKEY[x.key].g==="Gyrokinesis");
+// Submerged's two immunity lists, as the rulebook gives them (an option of an entry counts only with that option); a Nympha-charged
+// item stands for a Charged Aquamarine. Not read: Power Armor with an Enclosed Helmet (drowning)
+const FOCALOR_BASE=["Fuzzy Fluff: Slick","Shiny Scales: Aquatic","Plushy Plumage: Waterproof","Slippery Slime","Apparition","Nympha: Pure","Nympha: Corrupted"];
+const FOCALOR_DICE=FOCALOR_BASE.concat(["group:Gyrokinesis"]), FOCALOR_AIR=FOCALOR_BASE.concat(["Undead","Avatar","Metallic Frame","Refined Automatonic Pacification Equipment (R.A.P.E)"]);
+const focalorAqua=st=>(st.items||[]).some(x=>x.charged==="Nympha");
+const focalorFree=st=>ownsAny(st,FOCALOR_DICE)||focalorAqua(st);
 const focalorDice=(st,D)=>{ if(focalorFree(st)) return; ["ATT","GRA","LEW","CUR","VIO","EVA","ESC","STR"].forEach(k=>{ if(D[k]>10) D[k]=10; }); D.why.focalor="Focalor: Offensive / Evasion / Escape / Struggle on a d10"; };
-const focalorDrown=(st,notes)=>{ if(FOCALOR_AIR.some(n=>hasName(st,n))) return; const c=computeFor(st), d=fl((c.totalHPmax||c.stats.HP)*0.2); st.hp["Main Body"]=Math.max(0,c.hpOf("Main Body")-d); notes.push("Focalor: drowning, Main Body −"+d+" HP"); };
+const focalorDrown=(st,notes)=>{ if(ownsAny(st,FOCALOR_AIR)||focalorAqua(st)) return; const c=computeFor(st), d=fl((c.totalHPmax||c.stats.HP)*0.2); st.hp["Main Body"]=Math.max(0,c.hpOf("Main Body")-d); notes.push("Focalor: drowning, Main Body −"+d+" HP"); };
 REG("Seal: Focalor (Submerged)",{
   order:5,
   // Submerged: everyone's Offensive / Evasion / Escape / Struggle on a d10 and 20% of Max Total HP lost each turn start (with the listed immunities)

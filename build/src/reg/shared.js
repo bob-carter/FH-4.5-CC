@@ -81,6 +81,11 @@ function partActWarn(st,part,type){ if(!part||!type||["EVA","STR","RES","SEN"].i
 // Metaphysical Actions (Base Mechanics): Mind not at 600+ PP; Voice not during Oral Penetration, gagged or silenced, one a turn; Soul not
 // with a Special Status Effect. The Voice once-a-turn mark is a module variable (not saved state)
 const META_USED=new Map();
+// a rulebook list of what someone has ("Fuzzy Fluff: Slick", "Slippery Slime", "group:Gyrokinesis"): an entry named exactly that, an
+// entry with that option (its first or second tier's label starts with it), or any Characteristic / Trait of that group
+function ownsAny(st,L){ return L.some(x=>{ if(x.startsWith("group:")){ const g=x.slice(6); return st.chars.concat(st.traits).some(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].g===g); }
+  if(hasName(st,x)) return true; const i=x.indexOf(": "); if(i<0||E.some(e=>e.n===x)) return false; const n=x.slice(0,i), opt=x.slice(i+2);
+  return st.chars.concat(st.traits).some(o=>{ const e=o.on!==false&&BYKEY[o.key]; if(!e||e.n!==n) return false; return [tierOf(e,o,1),tierOf(e,o,2)].some(t=>t&&String(t[0]).startsWith(opt)); }); }); }
 const metaKind=e=>((e&&e.meta||"").match(/Metaphysical: (Mind|Voice|Soul)/)||[])[1]||"";
 function metaBlock(st,e){ const k=metaKind(e); if(!k) return "";
   if(k==="Mind"&&(st.cur.pp|0)>=600) return e.n+" (Metaphysical: Mind) can't be used at 600 PP or more";
