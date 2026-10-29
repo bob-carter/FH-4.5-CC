@@ -17,8 +17,11 @@ const isMainOf=(n,g)=>E.some(x=>x.n===n&&x.g===g&&x.s==="Main"&&(x.b==="Body"||x
 // true when e.req is set and not met (a group unlock counts as having any Main of that group). req: "A|B" = A or B;
 // "P&A|B" = P and (A or B)
 function reqUnmet(st,e,unlock){ if(!e.req) return false; const un=(unlock||anySecOf(st)).has(e.g);
-  return e.req.split("&").some(part=>!part.split("|").some(a=>REQ_SPECIAL[a]?REQ_SPECIAL[a](st):hasName(st,a)||(un&&isMainOf(a,e.g)))); }
-const reqText=e=>"Requires "+e.req.split("&").map(p=>p.split("|").join(" or ")).join(" and ");
+  return e.req.split("&").some(part=>!part.split("|").some(a=>REQ_SPECIAL[a]?REQ_SPECIAL[a](st):reqFx(st,a)||hasName(st,a)||(un&&isMainOf(a,e.g)))); }
+// "fx:Name@Tier": under that Spell's effect at that tier (Super Mini: Magnificent Miniaturize)
+const reqFx=(st,a)=>{ const m=/^fx:(.+?)(?:@(\w+))?$/.exec(a); if(!m) return false; const o=fxNamed(st,m[1]); return !!o&&(!m[2]||o.tier===m[2]); };
+const reqName=a=>{ const m=/^fx:(.+?)(?:@(\w+))?$/.exec(a); return m?"under "+(m[2]?m[2]+" ":"")+m[1]:a; };
+const reqText=e=>"Requires "+e.req.split("&").map(p=>p.split("|").map(reqName).join(" or ")).join(" and ");
 // why a Characteristic is locked for st ("" = available)
 function lockReason(st,e,unlock){ if(e.b!=="Body"&&e.b!=="Soul") return "";
   const g=genLock(st,e); if(g) return g;

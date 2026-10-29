@@ -498,6 +498,11 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     const hit=(body,fx)=>{ fresh(); const A=h.mk("A","Heroine","Pussy"), X=h.mk("X","Enemy","Cock"); h.near(A,X); [A,X].forEach(t=>{ h.go(t); ACT.startBattle(); }); if(body) h.give(X,h.entry(body,"Body")); (fx||[]).forEach(f=>addEffect(X,{name:f[0],src:"t",flags:f[1]})); h.go(X);
       const hp0=compute(X).hpOf("Main Body"); X.hp["Main Body"]=hp0+500; const h0=compute(X).hpOf("Main Body"); const L=h.roll(A,X,"ATT"); L.forEach(p=>{ p.dmg=40; p.part="Main Body"; }); h.accept(X,L); return h0-compute(X).hpOf("Main Body"); };
     return [[160,10,40,160],[hit("Feather Weight",[["Morphine",{dmgTakenX:2}]]),hit("Lead Weight",[["Super Mode",{dmgTakenHalf:1}]]),hit("Feather Weight",[["Super Mode",{dmgTakenHalf:1}]]),hit("Feather Weight",[["Weightless",{dmgTakenX:4,dmgTakenOnly:1}]])]]; });
+  rule("spell.riggedFixed","Rigged / Fixed: every roll not on their list (a Barrier Roll, a Shield Roll, a Spell) results in a 1 / the maximum; the listed rolls (Attack) are left alone",()=>{
+    const go1=fl=>{ fresh(); const A=h.mk("A","Heroine","Pussy"); h.go(A); addEffect(A,{name:"x",src:"t",flags:{[fl]:1}}); return A; };
+    const raw=(A,k,d)=>{ h.go(A); Object.assign(A.roll,{type:k,vs:"",override:true,ovr:d,part:""}); A.manual={}; doCombatRoll(); return A.roll.lastC.raw; };
+    const R=go1("rigged"), F=go1("fixed"); let att=0; for(let i=0;i<20;i++) att=Math.max(att,raw(R,"ATT",100));
+    return [[1,100,true],[raw(R,"BAR",100),raw(F,"BAR",100),att>1]]; });
   rule("req.traits","A Trait or Item whose meta line says \"Requires X\" warns in the picker until X is taken (Wall: Unseen Hand and Mana Barrier; Reinforced Protection: Wall; a Seal: Otherworldly Entity)",()=>{ fresh(); const A=h.mk("Picker","Heroine","Pussy"); h.go(A); const w=n=>reqCheck(E.find(e=>e.n===n)).filter(s=>/^Requires/.test(s)).join(";");
     const before=[w("Wall"),w("Reinforced Protection"),w("Seal: Bael (True Invisibility)")]; ["Unseen Hand","Mana Barrier","Wall"].forEach(n=>h.give(A,n)); h.give(A,h.entry("Otherworldly Entity","Soul")); h.go(A);
     return [["Requires Unseen Hand and Mana Barrier","Requires Wall","Requires Otherworldly Entity","","",""],before.concat([w("Wall"),w("Reinforced Protection"),w("Seal: Bael (True Invisibility)")])]; });

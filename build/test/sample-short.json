@@ -48,8 +48,8 @@
   "text": "- Auto-Revive",
   "ctx": "All Physical Status Effects can be prevented with a Successful Struggle Roll against the Attack Roll that Triggered it. If the Character Fails the Struggle Roll, it can be Removed during Battle with the following:",
   "where": "the Physical Status Effects, prevented by Struggle, removed by the listed entries (engine.js STATUS, effects.js physStatusLand)",
-  "result": "fail",
-  "why": "Auto-Revive doesn't remove Physical Status Effects (it only restores HP)"
+  "result": "pass",
+  "why": "fixed 2026-10-29 (tested): Auto-Revive doesn't remove Physical Status Effects (it only restores HP)"
  },
  {
   "n": 205,
@@ -306,8 +306,8 @@
   "text": "- Lewd Healing",
   "ctx": "",
   "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)",
-  "result": "fail",
-  "why": "R.A.P.E isn't immune to Lewd Healing"
+  "result": "pass",
+  "why": "fixed 2026-10-29 (tested): R.A.P.E isn't immune to Lewd Healing"
  },
  {
   "n": 225,
@@ -319,8 +319,8 @@
   "text": "- Consumables",
   "ctx": "Due to their inorganic body, they are Immune to the following:",
   "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)",
-  "result": "fail",
-  "why": "R.A.P.E isn't immune to Consumables"
+  "result": "pass",
+  "why": "fixed 2026-10-29 (tested): R.A.P.E isn't immune to Consumables"
  },
  {
   "n": 226,
@@ -371,8 +371,8 @@
   "text": "- Eyes",
   "ctx": "This does, however, make them Incompatible and unable to use the following:",
   "where": "entry Headless (its data / registry record)",
-  "result": "fail",
-  "why": "Headless doesn't block Eyes Characteristics"
+  "result": "pass",
+  "why": "fixed 2026-10-29 (tested): Headless doesn't block Eyes Characteristics"
  },
  {
   "n": 230,
@@ -397,8 +397,8 @@
   "text": "- Hardened Body",
   "ctx": "Incompatible with the following:",
   "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)",
-  "result": "fail",
-  "why": "R.A.P.E doesn't warn against Hardened Body"
+  "result": "pass",
+  "why": "fixed 2026-10-29 (tested): R.A.P.E doesn't warn against Hardened Body"
  },
  {
   "n": 232,

@@ -45,10 +45,10 @@ X("Blank Slate: Height",{},{fl:{blank:"Height"}});
 X("Contortionist",{},{c:[["Escape vs holders / Restraints halved",{"ESC/":2}]]});
 X("Lost In The Crowd",{},{req:"Petite|Shorty|Mini"});
 X("Ankle Biter",{},{req:"Petite|Shorty|Mini"});
-X("Super Mini",{"HPbase/":5,"MMbase/":5,"MR*":5},{req:"Mini",fl:{mainX:{g:"Height",k:5}}});
+X("Super Mini",{"HPbase/":5,"MMbase/":5,"MR*":5},{req:"Mini|fx:Miniaturize@Magnificent",fl:{mainX:{g:"Height",k:5}}});
 X("Intimidation",{},{req:"Lanky|Statuesque|Giant"});
 X("Long Reach",{},{req:"Lanky|Statuesque|Giant",c:[["Physical offensive with Arms vs Near (×2)",{"ATT*":2,"GRA*":2}]]});
-X("Super Giant",{"HPbase*":5,"MMbase*":5,"MR/":5},{req:"Giant",fl:{mainX:{g:"Height",k:5}}});
+X("Super Giant",{"HPbase*":5,"MMbase*":5,"MR/":5},{req:"Giant|fx:Embiggen@Magnificent",fl:{mainX:{g:"Height",k:5}}});
 
 G("Mind","Main",1);
 X("Empath",{RES:-8,SEN:-8},{d:"Vulnerable."});

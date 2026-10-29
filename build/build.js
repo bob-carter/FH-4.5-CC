@@ -144,6 +144,7 @@ const clothing=[], customCloth=[], seenAt=new Set();
 // mrX: MR multiplied while worn · noOral: no Lewd or Violate against Oral · noAim: covered parts can't be targeted with Offensive Rolls · genPen: Lewd / Violate
 // at the Genitalia under it · noTake: when it can't be Taken in battle
 function clothRules(t){ const r={}, one=t.replace(/\n(?!- )/g," ");
+  { const m=one.match(/Cost for Equipping and Unequipping is reduced to (\d) AP/i); if(m) r.eqAP=+m[1]; }
   const im=[], cov=[], cv=(src,m)=>/Covered Body Parts/.test(src.slice(Math.max(0,m.index-60),m.index+m[0].length))?cov:im;   // "All Covered Body Parts are Immune …"
   for(const m of t.matchAll(/Immun\w* (?:to|for) the following:?((?:\n- .+)+)/g)){ const L=cv(t,m); m[1].split("\n").filter(Boolean).forEach(x=>L.push(x.replace(/^- /,"").trim())); }
   for(const m of one.matchAll(/Immune to (?!Any |the following)([A-Z][\w ]*?(?:(?:, | and )[A-Z][\w ]*?)*)\./g)){ const L=cv(one,m); m[1].split(/, | and /).forEach(x=>L.push(x.trim())); }

@@ -39,7 +39,7 @@ function afterBind(path,val){
   { const m=path.match(/^items\.(\d+)\.slot$/); if(m) heldSwap(ST,ST.items[+m[1]]); }
   { const m=path.match(/^items\.(\d+)\.eq$/); if(m) itemEvent(ST,ST.items[+m[1]],val?"equip":"unequip"); }
   { const m=path.match(/^items\.(\d+)\.eq$/); if(m&&val&&ST.items[+m[1]]&&ST.items[+m[1]].hordeGained){ ST.items[+m[1]].eq=false; note("An Enemy Horde can't Equip items it gained from other characters."); } }
-  { const m=path.match(/^(items|clothes)\.(\d+)\.eq$/); if(m&&auto("equipAP")&&ST.cur.inBattle){ const cl=m[1]==="clothes"; let c=cl?2:1;
+  { const m=path.match(/^(items|clothes)\.(\d+)\.eq$/); if(m&&auto("equipAP")&&ST.cur.inBattle){ const cl=m[1]==="clothes"; let c=cl?((clothR(ST.clothes[+m[2]])||{}).eqAP??2):1;
       if(!cl&&val){ const it=ST.items[+m[2]]; it.eqTurn=ST.cur.turn; if(regRule(ST,"hiddenStash")&&BYKEY[it.key]&&itemProps(BYKEY[it.key],it).w<=1) it.wasHidden=1; }
       if(!cl&&val&&regRule(ST,"blindingDraw")&&!(ST.cur.bdraw&&ST.cur.bdraw.turn===ST.cur.turn)) ST.cur.bdraw={id:ST.items[+m[2]].id,turn:ST.cur.turn};
       if(!cl&&val&&regRule(ST,"quickDraw")) c--; if(!cl&&!val&&regRule(ST,"swiftWithdraw")) c--; if(cl&&regRule(ST,"quickChange")) c--; c=Math.max(0,c);
@@ -142,7 +142,7 @@ function doCombatRoll(){ HID_E=null; SENT_LAST=[];
   const cap=imperious?200:Math.max(d.cap||100,sf&&sf.dice||0); let staticNote="";
   if(C.flags.static50&&key&&(OFFR.includes(key)||["EVA","BAR","RES","SHD","CHA"].includes(key))){ total=50; staticNote="Master of None: static 50"; }
   if(mo&&key&&(tierOf(BYKEY[mo.key],mo,1)[5]||{}).static100===key){ total=d.cap===200?200:100; staticNote="Master of One: static "+total; }
-  { const w0=R.weapon&&ST.items.find(o=>o.id===R.weapon), vs0=R.vs||""; if(w0&&regRule(ST,"concealedSurprise")&&w0.wasHidden&&w0.eqTurn===ST.cur.turn&&!(w0.csUsed||{})[vs0]){ total*=2; (w0.csUsed=w0.csUsed||{})[vs0]=1; staticNote=(staticNote?staticNote+"; ":"")+"Concealed Surprise ×2"; } }
+  { const w0=R.weapon&&ST.items.find(o=>o.id===R.weapon), vs0=R.vs||""; if(w0&&regRule(ST,"concealedSurprise")&&w0.wasHidden&&w0.eqTurn===ST.cur.turn&&((w0.csUsed||{})[vs0]|0)<(regRule(ST,"dwUpgrades")?2:1)){ total*=2; (w0.csUsed=w0.csUsed||{})[vs0]=((w0.csUsed[vs0])|0)+1; staticNote=(staticNote?staticNote+"; ":"")+"Concealed Surprise ×2"; } }
   if(imb&&imb.includes("Malignus")&&regBoost(ST,"malignusAgain")){ total*=2; staticNote=(staticNote?staticNote+"; ":"")+"Malignus taken again ×2"; }
   if(!fxFlag(ST,"noClamp")) total=clamp(total,1,d.noCap&&d.noCap.has(key)?Infinity:cap);   // dice noCap: those rolls can pass the cap
   { const T0=rollTargets()[0], sn=t=>{ staticNote=(staticNote?staticNote+"; ":"")+t; };
@@ -209,7 +209,7 @@ function doCombatRoll(){ HID_E=null; SENT_LAST=[];
   if(spell||ts) talismanUse(spell?spell.tier:tsTier(ts));
   if(sr&&sr.name==="Stalker Tentacle"&&regBoost(ST,"stalkerUnavoid")) ST.cur.unavoidNext=1;
   if(OFFR.includes(key)){ dmgTxt+=regText(regFire("offensiveRoll",ST,key,sr));
-    if(autoSugNow(key)||fxFlag(ST,"clairvoyant")) ST.cur.unavoidNext=1; if(ST.cur.autoWin){ ST.cur.unavoidNext=1; delete ST.cur.autoWin; }
+    if(autoSugNow(key)||fxFlag(ST,"clairvoyant")) ST.cur.unavoidNext=1; if(ST.cur.autoWin){ ST.cur.unavoidNext=1; delete ST.cur.autoWin; } if(fxFlag(ST,"autoWin")) ST.cur.unavoidNext=1;   /* an effect (Empyreal Plane: Absolute): every roll while it lasts */
     if(quietOn(ST)&&(fxFlag(ST,"stealth")||fxFlag(ST,"invisible")||fxFlag(ST,"smoke"))){ ST.cur.unavoidNext=1; dmgTxt+=" · Extra Quiet: their Evasion is disabled"; } }
   let gateTxt=""; if(sr&&sr.gate){ gateTxt=sr.gate(raw,dice,ts?tsTier(ts):""); if(gateTxt) dmgTxt+=" · "+gateTxt; }
   // Quick Strike / Lock On: Unavoidable, past Mana Barrier and Shields, and the reactions they name (only this roll)

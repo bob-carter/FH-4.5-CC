@@ -3,5 +3,8 @@
  "more.js|War Trophy": "WAITS ON TOOL FORMS: a Tool Form; Virtual Illness can't detect it until Tool Forms exist",
  "more.js|Perverse Palladium": "WAITS ON TOOL FORMS: a Tool Form; Virtual Illness can't detect it until Tool Forms exist",
  "more.js|Battery Bitch": "WAITS ON TOOL FORMS: a Tool Form; Virtual Illness can't detect it until Tool Forms exist",
- "more.js|Power Armor": "fine: techOf finds Power Armor through the character's items (a Power Armor item), not hasName; the key names the virus effect"
+ "more.js|Power Armor": "fine: techOf finds Power Armor through the character's items (a Power Armor item), not hasName; the key names the virus effect",
+ "data|fx:Miniaturize@Magnificent": "fine: a req that is met by being under a Spell effect at a tier (locks.js reqFx), not an entry",
+ "data|fx:Embiggen@Magnificent": "fine: a req that is met by being under a Spell effect at a tier (locks.js reqFx), not an entry",
+ "data|Handicapped: Missing Arm": "fine: an entry with that option (incHas → ownsAny)"
 }

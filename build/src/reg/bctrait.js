@@ -125,7 +125,7 @@ REG("Delayed Disaster",{
 // Empyreal Plane rewards: [label, EP, apply(target, its computed sheet)]
 const EMPYREAL=[["Sublime: full SP",10,(t,c)=>{ t.cur.sp=c.stats.SP; }],["Rich Soul: full Mana",20,(t,c)=>{ t.cur.mm=c.stats.MM; }],["Full Belly: full HP",30,(t,c)=>{ c.parts.forEach(p=>t.hp[p.n]=c.maxOf(p.n)); }],["Sin Purged: PP 0",40,t=>{ t.cur.pp=0; }],
   ["Everlasting: Spells cost 0 Mana",50,t=>{ t.cur.freeMana=1; }],["Eternal: invulnerable",60,t=>addEffect(t,{name:"Eternal",src:"Empyreal Plane",unique:1,turns:boosted(ST,"Empyreal Plane")?2:1,flags:{immunePhys:1,immuneMagic:1},note:"Invulnerable to all damage"})],
-  ["Absolute: rolls succeed",70,t=>{ t.cur.unavoidNext=1; t.cur.autoWin=1; }],["Omniscience: all Traits",80,t=>addEffect(t,{name:"Omniscience",src:"Empyreal Plane",unique:1,turns:1,note:"Access to all Traits this turn"})],
+  ["Absolute: rolls succeed",70,t=>addEffect(t,{name:"Absolute",src:"Empyreal Plane",unique:1,turns:boosted(ST,"Empyreal Plane")?2:1,flags:{autoWin:1},note:"All rolls automatically succeed while the Plane lasts"})],["Omniscience: all Traits",80,t=>addEffect(t,{name:"Omniscience",src:"Empyreal Plane",unique:1,turns:1,note:"Access to all Traits this turn"})],
   ["Omnilock: immune to non-damage",90,t=>addEffect(t,{name:"Omnilock",src:"Empyreal Plane",unique:1,turns:1,note:"Immune to all non-damage actions"})],["All-Mighty: infinite damage",100,t=>addEffect(t,{name:"All-Mighty",src:"Empyreal Plane",unique:1,turns:1,mods:{"PD*":999,"SD*":999},note:"Infinite damage"})]];
 REG("Desperate Strength",{
   order:50,

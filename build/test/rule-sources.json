@@ -8071,6 +8071,10 @@
   },
   {
    "b": "Items",
+   "q": "A versatile piece worn on the Arm that can be easily changed out to compliment other Clothing. Cost for Equipping and Unequipping is reduced to 1 AP."
+  },
+  {
+   "b": "Items",
    "q": "Apron … Equipped To: Shoulders | Weight: Light"
   },
   {
@@ -8084,6 +8088,10 @@
   {
    "b": "Items",
    "q": "A formal wear Accessory that symbolizes respect and professionalism. Increases the confidence of the Wearer, granting +4 Resistance."
+  },
+  {
+   "b": "Items",
+   "q": "Tool Conversion: (Robotification Only) | Inflict 5 True Damage to All Body Parts."
   },
   {
    "b": "Items",
@@ -8131,11 +8139,23 @@
   },
   {
    "b": "Body",
+   "q": "They are Incompatible with the following:"
+  },
+  {
+   "b": "Body",
    "q": "Their body doesn't define who they are. Both Bonuses and Penalties gained from Any Main Form will not be applied to them."
   },
   {
    "b": "Body",
+   "q": "Requires Mini Or Be Under The Influence Of Magnificent Miniaturize."
+  },
+  {
+   "b": "Body",
    "q": "The stronger the Character is, the more effective they are at making Escape and Grapple Rolls. A Positive Modifier based on their Base Physical Damage will be added to all their Escape and Grapple Rolls. This is the Formula:"
+  },
+  {
+   "b": "Body",
+   "q": "This devious Tentacle will start trying to pump Eggs inside the Opponent upon reaching Stage 5 Penetration for Oral / Ass or Stage 4 Penetration for Pussy. Each Successfully Violate Roll from that point onward will fill them with an Egg, causing them to add +10 to their Sensitivity Roll."
   },
   {
    "b": "Body",
@@ -8159,6 +8179,14 @@
   },
   {
    "b": "Soul",
+   "q": "Swagger | Evasion Roll will Automatically Succeed if within the Top Forty Percent of their Dice."
+  },
+  {
+   "b": "Soul",
+   "q": "Concealed Surprise | Can Activate on the Same Opponent Twice."
+  },
+  {
+   "b": "Soul",
    "q": "Characters can make a Barrier Roll to protect an Ally."
   },
   {
@@ -8172,6 +8200,22 @@
   {
    "b": "Soul",
    "q": "Mana Drip | Increased to +1/2 (Rounded Down) of MR for Every Successful Offensive Roll."
+  },
+  {
+   "b": "Soul",
+   "q": "Relaxing Massage | Completely Reduce PP to Zero."
+  },
+  {
+   "b": "Soul",
+   "q": "- Tool Conversion: Perverse Palladium (Robotification Only)"
+  },
+  {
+   "b": "Soul",
+   "q": "Flourish | SP Gain increased to +6."
+  },
+  {
+   "b": "Soul",
+   "q": "Stance Change | Cost lowered to 1 AP."
   },
   {
    "b": "Soul",
@@ -8198,6 +8242,10 @@
    "q": "Minor | Bottom 20% of Roll"
   },
   {
+   "b": "Magic",
+   "q": "50 | Sensitivity Rolls Are Doubled For 1 Turn"
+  },
+  {
    "b": "Physical",
    "q": "Number of Medical Supplies ÷ 20 = Total Weight (Rounded Down)"
   },
@@ -8216,6 +8264,10 @@
   {
    "b": "Curses",
    "q": "The Character can use the Miasma of their Curse to prevent a Near Opponent from Ejaculating anywhere but inside their Pussy. This does have the unfortunate consequence of heightening their desire to breed, Doubling all their Violate Rolls until they are able to Ejaculate."
+  },
+  {
+   "b": "Curses",
+   "q": "Absolute | All Rolls Automatically Succeed | 70"
   },
   {
    "b": "Curses",
@@ -8238,6 +8290,10 @@
   {
    "b": "Base",
    "q": "1 Limb | +5"
+  },
+  {
+   "b": "Base",
+   "q": "- Auto-Revive"
   },
   {
    "b": "Base",
@@ -8273,6 +8329,14 @@
   },
   {
    "b": "Body",
+   "q": "Integrated Pacification Equipment … - Lewd Healing"
+  },
+  {
+   "b": "Body",
+   "q": "Integrated Pacification Equipment … - Consumables"
+  },
+  {
+   "b": "Body",
    "q": "Rapunzel | -32"
   },
   {
@@ -8281,7 +8345,15 @@
   },
   {
    "b": "Body",
+   "q": "Headless … - Eyes"
+  },
+  {
+   "b": "Body",
    "q": "- Positive Reinforcement"
+  },
+  {
+   "b": "Body",
+   "q": "Integrated Pacification Equipment … - Hardened Body"
   },
   {
    "b": "Soul",
@@ -8350,6 +8422,16 @@
   {
    "b": "Items",
    "q": "Warfare | 10"
+  }
+ ],
+ "spell.riggedFixed": [
+  {
+   "b": "Magic",
+   "q": "Rigged … Any Roll that is not any of the following will always result in a 1."
+  },
+  {
+   "b": "Magic",
+   "q": "Fixed … Any Roll that is not any of the following will always result in the Maximum"
   }
  ]
 }

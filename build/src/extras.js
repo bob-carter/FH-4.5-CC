@@ -67,8 +67,9 @@ function luckApply(c,W){ const st=["Heartache","Stunted","Vulnerable","Weakness"
   if(c===62||c===63||c===64) each(t=>addEffect(t,{name:"Luck: damage received",src:"Leave Luck To The Heavens",turns:1,flags:c===64?{anyDmgZero:1}:{dmgTakenX:c===62?2:4},note:LUCK_TXT[c]}));
   if(c===36) each((t,tC)=>t.cur.pp=tC.ppMax); if(c===37) each(t=>t.cur.pp=0);
   const R100={68:"ATT",69:"GRA",70:"LEW",71:"VIO",72:"CUR",73:"EVA",74:"ESC",75:"STR",76:"RES"}; if(R100[c]||R100[c-9]){ const k=R100[c]||R100[c-9], v=R100[c]?100:-100; each(t=>addEffect(t,{name:"Luck: "+sgn(v)+" "+RNAME[k],src:"Leave Luck To The Heavens",turns:1,mods:{[k]:v}})); return sgn(v)+" "+RNAME[k]+" for 1 turn"; }
+  if(c===50) each(t=>addEffect(t,{name:"Luck: Sensitivity doubled",src:"Leave Luck To The Heavens",turns:1,mods:{"SEN*":2},note:LUCK_TXT[c]}));
   if(c===53||c===54) each((t,tC)=>addEffect(t,{name:"Luck: AP",src:"Leave Luck To The Heavens",turns:1,mods:{AP:c===53?tC.stats.AP:-Math.ceil(tC.stats.AP/2)}}));
-  const auto=[2,3,4,5,6,7,8,9,10,34,35,36,37,53,54,62,63,64].includes(c)||R100[c]||R100[c-9];
+  const auto=[2,3,4,5,6,7,8,9,10,34,35,36,37,50,53,54,62,63,64].includes(c)||R100[c]||R100[c-9];
   return (LUCK_TXT[c]||"consequence "+c)+(auto?"":" (apply by hand)"); }
 
 // prompt buttons (merged into PROMPT_FN in actions.js; records add theirs through their prompts slot)

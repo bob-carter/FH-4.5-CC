@@ -239,8 +239,8 @@
   "key": "Items|Equipped To: Upper or Lower Arm|A versatile piece worn on the Arm that can be easily changed out to compliment other Clothing. Cost ",
   "text": "A versatile piece worn on the Arm that can be easily changed out to compliment other Clothing. Cost for Equipping and Unequipping is reduced to 1 AP.",
   "where": "clothing rules parsed from the text (build.js clothRules → reg/item.js clothRecs): Detachable Sleeve",
-  "result": "fail",
-  "why": "Detachable Sleeve: equipping or unequipping it costs the clothing 2 AP, not 1"
+  "result": "pass",
+  "why": "fixed 2026-10-29 (tested): Detachable Sleeve: equipping or unequipping it costs the clothing 2 AP, not 1"
  },
  {
   "n": 20,
@@ -330,8 +330,8 @@
   "key": "Items|EMP Ray|Tool Conversion: (Robotification Only) | Inflict 5 True Damage to All Body Parts.",
   "text": "Tool Conversion: (Robotification Only) | Inflict 5 True Damage to All Body Parts.",
   "where": "entry EMP Ray (its data / registry record)",
-  "result": "fail",
-  "why": "EMP Ray: 5 True Damage to every body part for any Tool Conversion (Parasitization, Objectification too), not only Robotification"
+  "result": "pass",
+  "why": "fixed 2026-10-29 (tested): EMP Ray: 5 True Damage to every body part for any Tool Conversion (Parasitization, Objectification too), not only Robotification"
  },
  {
   "n": 27,
@@ -560,8 +560,8 @@
   "key": "Body|Armless|They are Incompatible with the following:",
   "text": "They are Incompatible with the following:",
   "where": "entry Armless (its data / registry record)",
-  "result": "fail",
-  "why": "Armless: incompatible with every Handicapped option, not only Missing Arm; Cybernetics: Arm Mod isn't checked"
+  "result": "pass",
+  "why": "fixed 2026-10-29 (tested): Armless: incompatible with every Handicapped option, not only Missing Arm; Cybernetics: Arm Mod isn't checked"
  },
  {
   "n": 45,
@@ -586,8 +586,8 @@
   "key": "Body|Super Mini|Requires Mini Or Be Under The Influence Of Magnificent Miniaturize.",
   "text": "Requires Mini Or Be Under The Influence Of Magnificent Miniaturize.",
   "where": "Super Mini: meta line (requirements and costs read from it)",
-  "result": "fail",
-  "why": "Super Mini: only Mini unlocks it; Magnificent Miniaturize doesn't"
+  "result": "pass",
+  "why": "fixed 2026-10-29 (tested): Super Mini: only Mini unlocks it; Magnificent Miniaturize doesn't"
  },
  {
   "n": 47,
@@ -612,8 +612,8 @@
   "key": "Body|Egg Laying Tentacle|This devious Tentacle will start trying to pump Eggs inside the Opponent upon reaching Stage 5 Penet",
   "text": "This devious Tentacle will start trying to pump Eggs inside the Opponent upon reaching Stage 5 Penetration for Oral / Ass or Stage 4 Penetration for Pussy. Each Successfully Violate Roll from that point onward will fill them with an Egg, causing them to add +10 to their Sensitivity Roll.",
   "where": "entry Egg Laying Tentacle (its data / registry record)",
-  "result": "fail",
-  "why": "Egg Laying Tentacle (ruling 2026-10-29: +10 on that roll only): the sheet keeps +10 per Egg on every Sensitivity Roll"
+  "result": "pass",
+  "why": "fixed 2026-10-29 (tested): Egg Laying Tentacle (ruling 2026-10-29: +10 on that roll only): the sheet keeps +10 per Egg on every Sensitivity Roll"
  },
  {
   "n": 49,
@@ -775,8 +775,8 @@
   "key": "Soul|~Defense~|Swagger | Evasion Roll will Automatically Succeed if within the Top Forty Percent of their Dice.",
   "text": "Swagger | Evasion Roll will Automatically Succeed if within the Top Forty Percent of their Dice.",
   "where": "entry Dedicated Warrior (its data / registry record)",
-  "result": "fail",
-  "why": "Dedicated Warrior + Swagger: still only the top 20% (not 40%)"
+  "result": "pass",
+  "why": "fixed 2026-10-29 (tested): Dedicated Warrior + Swagger: still only the top 20% (not 40%)"
  },
  {
   "n": 62,
@@ -788,8 +788,8 @@
   "key": "Soul|~Deception~|Concealed Surprise | Can Activate on the Same Opponent Twice.",
   "text": "Concealed Surprise | Can Activate on the Same Opponent Twice.",
   "where": "entry Dedicated Warrior (its data / registry record)",
-  "result": "fail",
-  "why": "Dedicated Warrior + Concealed Surprise: still once per opponent"
+  "result": "pass",
+  "why": "fixed 2026-10-29 (tested): Dedicated Warrior + Concealed Surprise: still once per opponent"
  },
  {
   "n": 63,
@@ -879,8 +879,8 @@
   "key": "Soul|~Sensitivity~|Relaxing Massage | Completely Reduce PP to Zero.",
   "text": "Relaxing Massage | Completely Reduce PP to Zero.",
   "where": "entry Dedicated Warrior (its data / registry record)",
-  "result": "fail",
-  "why": "Dedicated Warrior + Relaxing Massage: still halves PP instead of zero"
+  "result": "pass",
+  "why": "fixed 2026-10-29 (tested): Dedicated Warrior + Relaxing Massage: still halves PP instead of zero"
  },
  {
   "n": 70,
@@ -892,8 +892,8 @@
   "key": "Soul|Pulse Grenade|- Tool Conversion: Perverse Palladium (Robotification Only)",
   "text": "- Tool Conversion: Perverse Palladium (Robotification Only)",
   "where": "entry Shinobi No Jutsu (its data / registry record)",
-  "result": "fail",
-  "why": "Pulse Grenade doesn't affect Tool Conversion: Robotification (SHIN_TECH lists only Metallic Frame, R.A.P.E, the Mech Suit)"
+  "result": "pass",
+  "why": "fixed 2026-10-29 (tested): Pulse Grenade doesn't affect Tool Conversion: Robotification (SHIN_TECH lists only Metallic Frame, R.A.P.E, the Mech Suit)"
  },
  {
   "n": 71,
@@ -905,8 +905,8 @@
   "key": "Soul|~Style~|Flourish | SP Gain increased to +6.",
   "text": "Flourish | SP Gain increased to +6.",
   "where": "entry Dedicated Warrior (its data / registry record)",
-  "result": "fail",
-  "why": "Dedicated Warrior + Flourish: SP gain stays +4, not +6"
+  "result": "pass",
+  "why": "fixed 2026-10-29 (tested): Dedicated Warrior + Flourish: SP gain stays +4, not +6"
  },
  {
   "n": 72,
@@ -918,8 +918,8 @@
   "key": "Soul|~Technique~|Stance Change | Cost lowered to 1 AP.",
   "text": "Stance Change | Cost lowered to 1 AP.",
   "where": "entry Dedicated Warrior (its data / registry record)",
-  "result": "fail",
-  "why": "Dedicated Warrior + Stance Change: still 2 AP, not 1"
+  "result": "pass",
+  "why": "fixed 2026-10-29 (tested): Dedicated Warrior + Stance Change: still 2 AP, not 1"
  },
  {
   "n": 73,
@@ -1276,8 +1276,8 @@
   "key": "Magic|Skip To Next Trait|50 | Sensitivity Rolls Are Doubled For 1 Turn",
   "text": "50 | Sensitivity Rolls Are Doubled For 1 Turn",
   "where": "entry Leave Luck To The Heavens (its data / registry record)",
-  "result": "fail",
-  "why": "Leave Luck To The Heavens 50 (Sensitivity Rolls doubled for 1 turn) isn't applied: the sheet says apply by hand"
+  "result": "pass",
+  "why": "fixed 2026-10-29 (tested): Leave Luck To The Heavens 50 (Sensitivity Rolls doubled for 1 turn) isn't applied: the sheet says apply by hand"
  },
  {
   "n": 101,
@@ -1578,8 +1578,8 @@
   "key": "Curses|Empyreal Plane|Absolute | All Rolls Automatically Succeed | 70",
   "text": "Absolute | All Rolls Automatically Succeed | 70",
   "where": "entry Empyreal Plane (its data / registry record)",
-  "result": "fail",
-  "why": "Empyreal Plane Absolute: only the next roll succeeds, not all rolls while the Plane lasts"
+  "result": "pass",
+  "why": "fixed 2026-10-29 (tested): Empyreal Plane Absolute: only the next roll succeeds, not all rolls while the Plane lasts"
  },
  {
   "n": 125,

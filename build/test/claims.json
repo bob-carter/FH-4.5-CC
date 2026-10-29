@@ -3557,8 +3557,8 @@
    "where": "the Physical Status Effects, prevented by Struggle, removed by the listed entries (engine.js STATUS, effects.js physStatusLand)"
   },
   "Base|Physical Status Effects|- Auto-Revive": {
-   "s": "gap",
-   "why": "short-line sample 2026-10-29: Auto-Revive doesn't remove Physical Status Effects (it only restores HP)"
+   "s": "built",
+   "where": "fixed 2026-10-29"
   },
   "Base|Physical Status Effects|- Slow Heal": {
    "s": "built",
@@ -6423,8 +6423,8 @@
    "where": "clothing preset data, imported (build.js): Detachable Sleeve"
   },
   "Items|Equipped To: Upper or Lower Arm|A versatile piece worn on the Arm that can be easily changed out to compliment other Clothing. Cost ": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: Detachable Sleeve: equipping or unequipping it costs the clothing 2 AP, not 1"
+   "s": "built",
+   "where": "fixed 2026-10-29"
   },
   "Items|Total Max CD: 30/30|Protects: #5": {
    "s": "skip",
@@ -14707,8 +14707,8 @@
    "why": "EMP Ray: Cybernetics, R.A.P.E, Mech Suit, Power Armor, Audio Recorder and Camera effects (the partial table)"
   },
   "Items|EMP Ray|Tool Conversion: (Robotification Only) | Inflict 5 True Damage to All Body Parts.": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: EMP Ray: 5 True Damage to every body part for any Tool Conversion (Parasitization, Objectification too), not only Robotification"
+   "s": "built",
+   "where": "fixed 2026-10-29"
   },
   "Items|EMP Ray|Power Armor | Deactivated. Lasts 1 Turn.": {
    "s": "gap",
@@ -20028,8 +20028,8 @@
    "where": "entry Ankle Biter (its data / registry record)"
   },
   "Body|Super Mini|Requires Mini Or Be Under The Influence Of Magnificent Miniaturize.": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: Super Mini: only Mini unlocks it; Magnificent Miniaturize doesn't"
+   "s": "built",
+   "where": "fixed 2026-10-29"
   },
   "Body|Super Mini|The Character is tiny enough to sit in someone's palm. Their extremely small size greatly changes ho": {
    "s": "built",
@@ -24344,8 +24344,8 @@
    "where": "entry Armless (its data / registry record)"
   },
   "Body|Armless|They are Incompatible with the following:": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: Armless: incompatible with every Handicapped option, not only Missing Arm; Cybernetics: Arm Mod isn't checked"
+   "s": "built",
+   "where": "fixed 2026-10-29"
   },
   "Body|Armless|- Handicapped: Missing Arm": {
    "s": "built",
@@ -24572,8 +24572,8 @@
    "where": "entry Headless (its data / registry record)"
   },
   "Body|Headless|- Eyes": {
-   "s": "gap",
-   "why": "short-line sample 2026-10-29: Headless doesn't block Eyes Characteristics"
+   "s": "built",
+   "where": "fixed 2026-10-29"
   },
   "Body|Headless|- Lips": {
    "s": "built",
@@ -25441,7 +25441,7 @@
   },
   "Body|Corruption Points Earned: +20|Slow Heal | Causes Damage to a chosen Body Part and Gains Pleasure equivalent to their Slow Heal Rol": {
    "s": "gap",
-   "why": "hand sample 2026-10-29 (ruling: as written): Undead + Slow Heal should damage one chosen body part and give Pleasure equal to the Slow Heal Roll; the sheet takes a % of Max Total HP and that much PP each turn"
+   "why": "hand sample 2026-10-29: Undead hit by Slow Heal (ruling 2026-10-29: the rulebook is right): damage should go to one chosen body part with Pleasure equal to the Slow Heal Roll; the sheet takes a % of Max Total HP and that much PP"
   },
   "Body|Corruption Points Earned: +20|Revive | Instant Defeat.": {
    "s": "built",
@@ -26680,8 +26680,8 @@
    "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
   },
   "Body|Form|- Consumables": {
-   "s": "gap",
-   "why": "short-line sample 2026-10-29: R.A.P.E isn't immune to Consumables"
+   "s": "built",
+   "where": "fixed 2026-10-29"
   },
   "Body|Form|- All Vitakinesis Traits": {
    "s": "built",
@@ -26716,8 +26716,8 @@
    "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
   },
   "Body|Form|- Lewd Healing": {
-   "s": "gap",
-   "why": "short-line sample 2026-10-29: R.A.P.E isn't immune to Lewd Healing"
+   "s": "built",
+   "where": "fixed 2026-10-29"
   },
   "Body|Form|- Breath Play": {
    "s": "built",
@@ -26776,8 +26776,8 @@
    "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
   },
   "Body|Form|- Hardened Body": {
-   "s": "gap",
-   "why": "short-line sample 2026-10-29: R.A.P.E doesn't warn against Hardened Body"
+   "s": "built",
+   "where": "fixed 2026-10-29"
   },
   "Body|Form|- Regeneration": {
    "s": "built",
@@ -27576,8 +27576,8 @@
    "where": "entry Slippery Tentacle (its data / registry record)"
   },
   "Body|Egg Laying Tentacle|This devious Tentacle will start trying to pump Eggs inside the Opponent upon reaching Stage 5 Penet": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29 (ruling: +10 on that Violate's Sensitivity Roll only): the sheet keeps +10 Sensitivity per Egg inside them"
+   "s": "built",
+   "where": "fixed 2026-10-29"
   },
   "Body|Egg Laying Tentacle|Once inserted, Each Egg will start to grow over the period of 10 Turns. Each Turn will add a Negativ": {
    "s": "built",
@@ -30428,8 +30428,8 @@
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
   "Soul|~Technique~|Stance Change | Cost lowered to 1 AP.": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: Dedicated Warrior + Stance Change: still 2 AP, not 1"
+   "s": "built",
+   "where": "fixed 2026-10-29"
   },
   "Soul|~Technique~|Adoptive Muscle Memory | Can mimic and keep Two Physical Traits.": {
    "s": "built",
@@ -30516,8 +30516,8 @@
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
   "Soul|~Deception~|Concealed Surprise | Can Activate on the Same Opponent Twice.": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: Dedicated Warrior + Concealed Surprise: still once per opponent"
+   "s": "built",
+   "where": "fixed 2026-10-29"
   },
   "Soul|~Deception~|Afterimage | 1 AP per 2 Copies.": {
    "s": "built",
@@ -30576,8 +30576,8 @@
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
   "Soul|~Defense~|Swagger | Evasion Roll will Automatically Succeed if within the Top Forty Percent of their Dice.": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: Dedicated Warrior + Swagger: still only the top 20% (not 40%)"
+   "s": "built",
+   "where": "fixed 2026-10-29"
   },
   "Soul|~Style~|Striking Pose | SP Gain increased to +4.": {
    "s": "built",
@@ -30596,8 +30596,8 @@
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
   "Soul|~Style~|Flourish | SP Gain increased to +6.": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: Dedicated Warrior + Flourish: SP gain stays +4, not +6"
+   "s": "built",
+   "where": "fixed 2026-10-29"
   },
   "Soul|~Style~|Showboasting | AP Cost of the Next Offensive or Neutral Action is lowered by -2.": {
    "s": "built",
@@ -30680,8 +30680,8 @@
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
   "Soul|~Sensitivity~|Relaxing Massage | Completely Reduce PP to Zero.": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: Dedicated Warrior + Relaxing Massage: still halves PP instead of zero"
+   "s": "built",
+   "where": "fixed 2026-10-29"
   },
   "Soul|~Sensitivity~|Tension Relief | Reduce PP by 10.": {
    "s": "built",
@@ -31512,8 +31512,8 @@
    "where": "entry Shinobi No Jutsu (its data / registry record)"
   },
   "Soul|Pulse Grenade|- Tool Conversion: Perverse Palladium (Robotification Only)": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: Pulse Grenade doesn't affect Tool Conversion: Robotification (SHIN_TECH lists only Metallic Frame, R.A.P.E, the Mech Suit)"
+   "s": "built",
+   "where": "fixed 2026-10-29"
   },
   "Soul|Pulse Grenade|- Tool Conversion: Battery Bitch": {
    "s": "built",
@@ -37868,8 +37868,8 @@
    "where": "entry Leave Luck To The Heavens (its data / registry record)"
   },
   "Magic|Skip To Next Trait|50 | Sensitivity Rolls Are Doubled For 1 Turn": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: Leave Luck To The Heavens 50 (Sensitivity Rolls doubled for 1 turn) isn't applied: the sheet says apply by hand"
+   "s": "built",
+   "where": "fixed 2026-10-29"
   },
   "Magic|Skip To Next Trait|51 | Sensitivity Rolls Are Halved (Rounded Down) For 1 Turn": {
    "s": "built",
@@ -38172,8 +38172,8 @@
    "where": "Rigged: meta line (requirements and costs read from it)"
   },
   "Magic|Rigged|Any Roll that is not any of the following will always result in a 1.": {
-   "s": "gap",
-   "why": "found with the short-line sample 2026-10-29: Rigged leaves Barrier, Shield and every Spell roll alone (effects.js fxRaw exempts all core rolls and Spells); the rulebook exempts only the listed rolls"
+   "s": "built",
+   "where": "effects.js fxRaw (FX_RAW_CORE), fixed 2026-10-29"
   },
   "Magic|Rigged|- Attack": {
    "s": "built",
@@ -38220,8 +38220,8 @@
    "where": "Fixed: meta line (requirements and costs read from it)"
   },
   "Magic|Fixed|Any Roll that is not any of the following will always result in the Maximum number possible.": {
-   "s": "gap",
-   "why": "found with the short-line sample 2026-10-29: Fixed leaves Barrier, Shield and every Spell roll alone (effects.js fxRaw exempts all core rolls and Spells); the rulebook exempts only the listed rolls"
+   "s": "built",
+   "where": "effects.js fxRaw (FX_RAW_CORE), fixed 2026-10-29"
   },
   "Magic|Fixed|- Attack": {
    "s": "built",
@@ -47096,8 +47096,8 @@
    "where": "entry Empyreal Plane (its data / registry record)"
   },
   "Curses|Empyreal Plane|Absolute | All Rolls Automatically Succeed | 70": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: Empyreal Plane Absolute: only the next roll succeeds, not all rolls while the Plane lasts"
+   "s": "built",
+   "where": "fixed 2026-10-29"
   },
   "Curses|Empyreal Plane|Omniscience | Access To All Traits | 80": {
    "s": "gap",

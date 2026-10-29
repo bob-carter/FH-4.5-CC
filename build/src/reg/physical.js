@@ -438,7 +438,7 @@ REG("Regeneration",{
     notes.push("Regeneration: +"+got+" HP"+(gone.length?" · "+gone.join(", ")+" healed":"")); }
 });
 REG("Relaxing Massage",{
-  ability: {once:"battle",ui:()=>pickTab(allies(),"ally"),use:i=>{ const t=tabOf(i.t); if(!t) return false; const b=t.cur.pp; t.cur.pp=fl(b/2); return tabName(t)+" PP "+b+" → "+t.cur.pp; }}
+  ability: {once:"battle",ui:()=>pickTab(allies(),"ally"),use:i=>{ const t=tabOf(i.t); if(!t) return false; const b=t.cur.pp; t.cur.pp=regRule(ST,"dwUpgrades")?0:fl(b/2); return tabName(t)+" PP "+b+" → "+t.cur.pp; }}
 });
 function relentKey(){ const R=ST.roll, T=rollTargets(); if(T.length!==1) return null; const z=R.type==="LEW"||R.type==="VIO"?({N:"B",CT:"P"}[R.vsZone]||R.vsZone||"P"):(R.vsPart||"Main Body"); return TAB_ID(T[0])+"|"+z; }
 REG("Relentless",{
@@ -501,7 +501,8 @@ REG("Stance Change",{
   // the chosen bonus for Technical / Defense; back to Balanced when Bound or Evasion is disabled
   mods(st,o){ const v=clamp(o.v|0,0,40); if(v&&((o.tier|0)===2||(o.tier|0)===3)) return [[o.stanceKey||"ATT",v,"Stance Change ("+(o.tier===2?"Technical":"Defense")+")"]]; },
   sync(st,o){ if((o.tier|0)!==0&&(Object.values(st.bound||{}).some(Boolean)||computeFor(st).dice.disabled.has("EVA"))){ o.tier=0; (st.log=st.log||[]).unshift({title:"Stance Change",body:"Back to Balanced (Bound or Evasion disabled)",turn:st.cur.turn,t:Date.now()}); } },
-  ability: {cost:{AP:2},ui:()=>{ const o=recOf(ST,"Stance Change"); const k=o&&o.stanceKey||"ATT";
+  // Dedicated Warrior: 1 AP
+  ability: {cost:()=>({AP:regRule(ST,"dwUpgrades")?1:2}),ui:()=>{ const o=recOf(ST,"Stance Change"); const k=o&&o.stanceKey||"ATT";
       return sel("",[["0","Balanced"],["1","Power"],["2","Technical"],["3","Defense"]].filter(([v])=>+v!==((o&&o.tier)|0)),"",'class="abil-in" data-in="k" style="width:auto"')+numIn("≤40",(o&&o.v)||10)+sel("",["ATT","GRA","LEW","CUR","VIO","EVA","ESC","STR","RES","BAR","SHD","DNEG"].map(r=>[r,"+X to "+(RNAME[r]||"Damage Negation")]),k,'class="abil-in" data-in="r" style="width:auto"'); },
     use:i=>{ const o=recOf(ST,"Stance Change"); if(!o) return false; const s=+i.k; if(s===(o.tier|0)){ note("Choose a different Stance."); return false; } const v=clamp(+i.n||0,0,40); const r=i.r||"ATT";
       if(s===2&&!["ATT","GRA","LEW","CUR","VIO"].includes(r)){ note("Technical: pick an Offensive Roll."); return false; } if(s===3&&["ATT","GRA","LEW","CUR","VIO"].includes(r)){ note("Defense: pick a Reactionary or Damage Negation roll."); return false; }
@@ -518,7 +519,7 @@ REG("Sticky Goop",{
   ability: {use:()=>{ ["Sticky Rope","Clingy Glob","Gooey Trap"].forEach(n=>giveItem(ST,"Something of Note",n+" (Sticky Goop, Grapple only)",{eq:false})); return "Sticky Rope, Clingy Glob and Gooey Trap created"; }}
 });
 REG("Striking Pose",{
-  ability: {cost:{AP:1},ok:()=>TABS.length>1?"":"Nobody is watching",use:()=>{ const n=hasName(ST,"Flourish")&&ST.cur.actedTurn===ST.cur.turn?4:2; ST.cur.sp=Math.min(C.stats.SP,ST.cur.sp+n); ST.cur.spGain=ST.cur.turn; const t=["SP +"+n];
+  ability: {cost:{AP:1},ok:()=>TABS.length>1?"":"Nobody is watching",use:()=>{ const n=hasName(ST,"Flourish")&&ST.cur.actedTurn===ST.cur.turn?(regRule(ST,"dwUpgrades")?6:4):2; ST.cur.sp=Math.min(C.stats.SP,ST.cur.sp+n); ST.cur.spGain=ST.cur.turn; const t=["SP +"+n];
     if(hasName(ST,"Showboasting")){ ST.cur.discount=1; t.push("next action −1 AP"); }
     if(hasName(ST,"Centerpiece")) nearAllies().forEach(a=>{ a.cur.sp=Math.min(computeFor(a).stats.SP,a.cur.sp+4); t.push(tabName(a)+" +4 SP"); });
     if(hasName(ST,"Outshine")) nearOpps().forEach(a=>{ a.cur.sp=Math.max(0,a.cur.sp-4); t.push(tabName(a)+" −4 SP"); });

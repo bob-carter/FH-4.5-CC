@@ -649,7 +649,7 @@ REG("EMP Ray",{
   // their High Tech Items lose 5 OD (a Cellphone is wrecked); the other targets in its table are rule text
   use: {cost:{AP:1},run(st){ const L=nearTabs(st).filter(t=>!allyOf(t,st)); if(!L.length) return "no Near Opponent"; return L.map(t=>{ const x=[];
       if(hasName(t,"Metallic Frame")){ addEffect(t,{name:"EMP: Traits disabled",src:"EMP Ray",turns:1,flags:{traitsOff:1}}); x.push("Traits disabled for 1 turn"); }
-      if(hasName(t,"Tool Conversion")){ trueAll(t,5); x.push("5 True Damage to every body part"); }
+      if(ownsAny(t,["Tool Conversion: Robotification"])){ trueAll(t,5); x.push("5 True Damage to every body part"); }
       t.items.filter(o=>BYKEY[o.key]&&EMP_TECH.test(BYKEY[o.key].s||"")&&!(REGS[BYKEY[o.key].n]&&REGS[BYKEY[o.key].n].item&&REGS[BYKEY[o.key].n].item.empProof)).forEach(o=>{ const mx=itemProps(BYKEY[o.key],o).od; if(/Cellphone/.test(BYKEY[o.key].n)) o.od=0; else if(mx) o.od=Math.max(0,(o.od??mx)-5); x.push(itemName(o)+" OD "+(o.od??"—")); });
       return tabName(t)+": "+(x.join(", ")||"nothing electronic"); }).join(" · "); }}
 });

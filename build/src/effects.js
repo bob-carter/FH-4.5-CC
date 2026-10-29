@@ -81,7 +81,7 @@ function fxTurnStart(st,notes){ const sC=st===ST?C:computeFor(st);
     if(e.tick&&e.tick.harm){ const h=e.tick.all?null:Math.ceil(sC.totalHPmax*e.tick.harm/100); let pp=0; if(e.tick.all) sC.parts.forEach(p=>{ const d=Math.ceil(sC.maxOf(p.n)*e.tick.harm/100); st.hp[p.n]=Math.max(0,sC.hpOf(p.n)-d); pp+=d; }); else { st.hp["Main Body"]=Math.max(0,sC.hpOf("Main Body")-h); pp=h; } st.cur.pp=Math.min(sC.ppMax,(st.cur.pp|0)+pp); notes.push(e.name+": −"+(e.tick.all?e.tick.harm+"% HP to every body part":h+" HP")+", +"+pp+" PP"); }
     if(e.tick&&e.tick.heal&&!fxFlag(st,"noHeal")&&sC.hpOf("Main Body")>0){ if(e.tick.all){ sC.parts.forEach(p=>{ const mx=sC.maxOf(p.n); st.hp[p.n]=Math.min(mx*ovX(e,st),sC.hpOf(p.n)+Math.ceil(mx*e.tick.heal/100)); }); notes.push(e.name+": +"+e.tick.heal+"% HP to every body part"); }
       else { const h=Math.ceil(sC.totalHPmax*e.tick.heal/100); st.hp["Main Body"]=Math.min(sC.maxOf("Main Body")*ovX(e,st),sC.hpOf("Main Body")+h); notes.push(e.name+": +"+h+" HP"); } }
-    if(e.flags&&e.flags.autoRevive&&sC.hpOf("Main Body")<=0){ const full=regRule(tabOf(e.sus&&e.sus.by)||st,"fullRevive"); sC.parts.forEach(p=>{ if(sC.hpOf(p.n)<=0) st.hp[p.n]=full?sC.maxOf(p.n):1; }); removeEffect(st,e.id); notes.push("Auto-Revive: revived"); } } }
+    if(e.flags&&e.flags.autoRevive&&sC.hpOf("Main Body")<=0){ const full=regRule(tabOf(e.sus&&e.sus.by)||st,"fullRevive"); sC.parts.forEach(p=>{ if(sC.hpOf(p.n)<=0) st.hp[p.n]=full?sC.maxOf(p.n):1; }); st.status=st.status.filter(s=>!(STATUS[s.name]&&STATUS[s.name].t==="Physical")); removeEffect(st,e.id); notes.push("Auto-Revive: revived, Physical Status Effects removed"); } } }
 
 // ---- Hibernate stages: penalties grow with the stage; a Resistance Roll once per turn moves it
 function hibernateApply(e){ const s=e.stage|0, p=-2*s; e.mods={OFF:p,EVA:p,ESC:p,STR:p,RES:p}; if(s>=3) e.mods["SD/"]=2; if(s>=4) e.mods["PD/"]=2;
@@ -114,7 +114,10 @@ function fxHiddenDef(P,t,phys,spell,off){ const inv=HID_E&&HID_E.flags&&HID_E.fl
   const e=phys&&inv?inv:spell&&fxFlag(ST,"unseen")?fxFlag(ST,"unseen"):off&&stl?stl:null; if(!e||(e!==fxFlag(ST,"unseen")&&seesThrough(ST,t))||immuneTo(t,e.name)) return;
   P.defDice=Object.assign({},P.defDice,e===stl&&e!==inv?{EVA:10}:{EVA:10,SHD:10,BAR:10}); P.label+=" (unseen: d10 "+(e===stl&&e!==inv?"Evasion":"defences")+")"; }
 // after rolling: Jinx / Lucky / Rigged / Fixed / Hibernate (roll twice) on the roller
-function fxRaw(type,raw,dice){ const notes=[]; const core=ROLLS.includes(type)||type.startsWith("SPELL")||type.startsWith("TSPELL");
+// Rigged / Fixed leave only the rolls they list alone: Attack, Lewd, Grapple, Violate, Curse, Evasion, Escape, Struggle, Resistance,
+// Sensitivity (a Barrier, a Shield or a Spell roll is affected)
+const FX_RAW_CORE=["ATT","LEW","GRA","VIO","CUR","EVA","ESC","STR","RES"];
+function fxRaw(type,raw,dice){ const notes=[]; const core=FX_RAW_CORE.includes(type)||/^SEN/.test(type);
   if(!core&&fxFlag(ST,"rigged")){ raw=1; notes.push("Rigged: 1"); } if(!core&&fxFlag(ST,"fixed")){ raw=dice; notes.push("Fixed: max"); }
   const h=fxFlag(ST,"twice"); if(h&&core){ const r2=rnd(dice); if(r2<raw){ notes.push("Hibernate: rolled twice ("+raw+", "+r2+"), lower kept"); raw=r2; } else notes.push("Hibernate: rolled twice ("+raw+", "+r2+"), lower kept"); }
   return [raw,notes]; }

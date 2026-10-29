@@ -315,7 +315,9 @@ REG("Egg Laying Tentacle",{
     if(e.age>=10){ removeEffect(st,e.id); notes.push("Eggs: "+e.count+" Egg"+(e.count>1?"s are":" is")+" laid (apply the result by hand)"); } else notes.push("Eggs growing: −"+e.pen+" ("+e.age+" / 10 turns)"); }},
   orders: {landed:10.5},
   // a Violate reaching Stage 4 (Pussy) or 5 (Mouth / Ass) lays an Egg (after Violence)
-  landed(A,o,T,p){ if(!T||p.type!=="VIO") return; const h=holeFor(p.zone); const s=h?(T.pen[h]|0):0; if((h==="Pussy"&&s>=4)||((h==="Oral"||h==="Ass")&&s>=5)){ const e=fxNamed(T,"Eggs"); if(e){ e.count++; e.mods.SEN=10*e.count; e.note=e.count+" Eggs ("+h+"), growing over 10 turns"; } else addEffect(T,{name:"Eggs",src:p.from,count:1,mods:{SEN:10},note:"1 Egg ("+h+"), growing over 10 turns"}); return "an Egg is laid"; } }
+  landed(A,o,T,p){ if(!T||p.type!=="VIO") return; const h=holeFor(p.zone); const s=h?(T.pen[h]|0):0; if((h==="Pussy"&&s>=4)||((h==="Oral"||h==="Ass")&&s>=5)){ const e=fxNamed(T,"Eggs"); if(e){ e.count++; e.note=e.count+" Eggs ("+h+"), growing over 10 turns"; } else addEffect(T,{name:"Eggs",src:p.from,count:1,mods:{},note:"1 Egg ("+h+"), growing over 10 turns"}); return "an Egg is laid"; } },
+  // each Egg pumped in: +10 on that Violate's Sensitivity Roll (ruling 2026-10-29: not kept per Egg)
+  send(st,o,P,t){ if(!t||P.type!=="VIO") return; const h=holeFor(P.zone), s=h?(t.pen[h]|0):0; if((h==="Pussy"&&s>=4)||((h==="Oral"||h==="Ass")&&s>=5)) P.sensBonus=(P.sensBonus|0)+10; }
 });
 REG("Ethereal Beauty",{
   order:30,
@@ -835,8 +837,12 @@ REG("Quick Shot",{
 REG("Reckless Desire",{ order:30,
   send(st,o,P){ if((P.type==="LEW"||P.type==="VIO")&&P.using==="Pussy") P.sexDmgX=(P.sexDmgX||1)*2; }
 });
+const RAPE_IMM_L=["Mana Void","Toxicology","Consumables","Phantom Pain","Hibernate","Dribble","Lewd Healing","Breath Play","Aphrodisiac Breath","Aphrodisiac Fluid","Aphrodisiac Cum","Invigorating Cum","Ointment"], RAPE_IMM_G=["Vitakinesis","Animakinesis","Hemokinesis","Polymorphism","Sanitization"];
 REG("Refined Automatonic Pacification Equipment (R.A.P.E)",{
   rules: {scentless:1},   // Nosey Snout can't smell them
+  // inorganic body: immune to every Status Effect, the listed entries, Consumables / Concoctions / Ointments, and five Magic groups
+  immune: RAPE_IMM_L,
+  immuneTest(st,o,n,b,e){ const it=E.find(x=>x.b==="Item"&&x.n===b); return !!STATUS[b]||!!(e&&e.b==="Magic"&&RAPE_IMM_G.includes(e.g))||!!(it&&/Consumable|Concoction|Ointment/.test(it.s||""))||/Concoction|Milk/.test(b); },
   advanced: {
   init(o,e){ o.adv.power=""; o.adv.move="Legs"; o.adv.form="Creature"; o.adv.integ=[]; },
   flags(o,e,f){ const A=advOf(o,e); if((RAPE_MOVE[A.move]||[])[2]) f.noLegs=1;

@@ -320,6 +320,8 @@ function reqCheck(e){
   if(reqUnmet(ST,e)) w.push(reqText(e));
   { const g=genLock(ST,e); if(g) w.push(g); }
   if(e.inc){ const bad=e.inc.split(",").filter(n=>incHas(ST,n.trim())); if(bad.length) w.push("Incompatible with "+bad.join(", ")); }
+  // and the other way: something they have lists this entry (or its group) as incompatible
+  { const mine=ST.chars.concat(ST.traits).filter(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].inc&&BYKEY[o.key]!==e).map(o=>BYKEY[o.key]).filter(x=>x.inc.split(",").map(s=>s.trim()).some(n=>n===e.n||n===e.g)&&!(e.inc||"").split(",").some(n=>n.trim().startsWith(x.n+": ")));   /* a list naming one option of theirs ("Handicapped: Missing Arm") is the more exact one */ if(mine.length&&!w.some(s=>/^Incompatible/.test(s))) w.push("Incompatible with "+mine.map(x=>x.n).join(", ")); }
   if(e.enemy&&ST.id.type!=="Enemy") w.push("Enemy only");
   w.push(...banReasons(ST,e));
   const m=(e.meta||"").match(/Corruption Stage: (\w+)(?: Or (Higher|Lower))?/i); if(m&&ST.id.type!=="Enemy"){ const need=STAGE_ORDER.indexOf(m[1]); const have=STAGE_ORDER.indexOf(C.stage); if(need>=0){ if(m[2]==="Higher"&&have<need) w.push("Needs Corruption Stage "+m[1]+" or higher (now "+C.stage+")"); else if(m[2]==="Lower"&&have>need) w.push("Needs Corruption Stage "+m[1]+" or lower"); else if(!m[2]&&m[1]!=="Any"&&have!==need) w.push("Needs Corruption Stage "+m[1]); } }
