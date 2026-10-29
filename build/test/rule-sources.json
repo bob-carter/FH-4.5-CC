@@ -1629,5 +1629,19 @@
    "b": "Physical",
    "q": "The Resistance Roll can only be done Once per Turn. Once found, the Polymorphic Virus cannot hide itself again."
   }
+ ],
+ "tech.mg": [
+  {
+   "r": "A character with Magical Girl Transformation and the Mech Suit: the Mech Suit is fixed across all Henshin states.",
+   "d": "2026-10-29"
+  },
+  {
+   "r": "In Full Mech the Magical Girl State's upkeep comes from her own Mana by default; drawing from the Mech's Internal Battery (a Draw tick, like a Gemstone Accessory's) makes all her Mana use come from the battery.",
+   "d": "2026-10-29"
+  },
+  {
+   "b": "Soul",
+   "q": "Full Mech does not draw Mana from the Character, but from its own Internal Battery."
+  }
  ]
 }

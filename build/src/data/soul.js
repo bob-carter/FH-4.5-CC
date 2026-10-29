@@ -57,7 +57,7 @@ X("Sharpshooter",{},{inc:"Vacuum Blast"});
 X("Popularity Contest",{},{fl:{dice:"SP"}});
 X("Style Is Substance",{},{c:[["Aesthetic Weight bonus (Max SP ×2)",{"SP*":2}],["Aesthetic Weight penalty (Max SP ½)",{"SP/":2}]]});
 X("Habitual Defense",{});
-X("Transformative Mech Suit",{},{req:"Cybernetics",inc:"Power Armor Upgrade",t:[["Compact Mode",{OFF:10,EVA:10,ESC:10,STR:10,BPD:10,"WC*":2,"SD*":1.5}],["Full Mech Mode",{OFF:20,ESC:20,STR:20,EVA:-10,BPD:20,"SD*":2,"WC*":3,"HP*":2}]]});
+X("Transformative Mech Suit",{},{req:"Cybernetics",inc:"Power Armor Upgrade",fl:{formFixed:1},t:[["Compact Mode",{OFF:10,EVA:10,ESC:10,STR:10,BPD:10,"WC*":2,"SD*":1.5}],["Full Mech Mode",{OFF:20,ESC:20,STR:20,EVA:-10,BPD:20,"SD*":2,"WC*":3,"HP*":2}]]});
 X("Inked",{},{k:["Attack","Grapple","Lewd","Curse","Violate","Evasion","Escape","Struggle","Resistance"].map(r=>["Tattoo: +2 "+r,{[{"Attack":"ATT","Grapple":"GRA","Lewd":"LEW","Curse":"CUR","Violate":"VIO","Evasion":"EVA","Escape":"ESC","Struggle":"STR","Resistance":"RES"}[r]]:2,SEN:2,CORR:2},14]),note:"One tattoo per body part (14 locations). Each tattoo: +2 to its roll, +2 to all Sensitivity Rolls, +2 Corruption."});
 X("Righteous",{},{inc:"Perfect Miasma Control",v:["Branded Blessings",0,14],f:{OFF:"-2*V",REACT:"-2*V"}});
 X("Tainted",{},{inc:"Miasma Immunity",v:["Branded Curses",0,14],f:{CUR:"2*V"}});

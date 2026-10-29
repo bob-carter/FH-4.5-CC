@@ -286,7 +286,7 @@ function pregText(){ const P=PREG[ST.preg.stage]; if(!P) return ""; const a=[]; 
 // ======================= ENTRY CONTROLS =======================
 function entryControls(list,i,o,e){
   let h="";
-  if(e.t&&e.t.length) h+=`<div style="margin-top:4px">${sel(`${list}.${i}.tier`,e.t.map((t,j)=>[j,t[0]]),o.tier|0)}</div>`;
+  if(e.t&&e.t.length&&!(REGS[e.n]&&REGS[e.n].noTierPick)) h+=`<div style="margin-top:4px">${sel(`${list}.${i}.tier`,e.t.map((t,j)=>[j,t[0]]),o.tier|0)}</div>`;
   if(e.t2&&e.t2.length) h+=`<div style="margin-top:4px">${sel(`${list}.${i}.tier2`,e.t2.map((t,j)=>[j,t[0]]),o.tier2|0)}</div>`;
   if(e.v){ const R=REGS[e.n], va=R&&typeof R.vAuto==="function"?R.vAuto(ST,o):null;
     h+=`<div class="small" style="margin-top:4px">${esc(e.v[0])}: ${va!=null?`<input class="n s" value="${va}" disabled> <span class="tiny muted">${esc(R.vAutoWhy?R.vAutoWhy(ST,o):"set by its option")}</span>`:num(`${list}.${i}.v`,o.v??e.v[1],"s",`min="${e.v[1]}" max="${e.v[2]}"`)}</div>`; }
@@ -475,7 +475,7 @@ function rawSheet(){
 }
 
 // ======================= RENDER =======================
-function sheetBody(noPos){ if(paneView(ST)==="combat") return renderForms()+(noPos?"":renderPositions())+renderS2()+renderS3()+combatHiddenNote(); return renderForms()+(noPos?"":renderPositions())+renderS1()+renderS2()+renderS3()+renderS7()+renderS4()+renderS5()+renderS5a()+renderS6()+renderS8()+renderS9(); }
+function sheetBody(noPos){ if(paneView(ST)==="combat") return renderForms()+renderMech()+(noPos?"":renderPositions())+renderS2()+renderS3()+combatHiddenNote(); return renderForms()+renderMech()+(noPos?"":renderPositions())+renderS1()+renderS2()+renderS3()+renderS7()+renderS4()+renderS5()+renderS5a()+renderS6()+renderS8()+renderS9(); }
 function render(){
   for(const k in TIPS) delete TIPS[k]; tipN=0;
   C=compute(ST);

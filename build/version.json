@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.5.10.0",
+  "version": "0.5.10.1",
   "changelog": [
+    {
+      "v": "0.5.10.1",
+      "date": "2026-10-29",
+      "notes": [
+        "Mech Mode card beside Henshin's Transformation card: Compact / Full Mech buttons, the Internal Battery with a Draw tick, Power Source and C.O.C.B.L.O.C; unmet rules are listed with \"Switch anyway?\" (the Switch ability and the row's Mode picker are gone)",
+        "Mech Modes use Henshin's model: clothing and items carry over unless ticked \"only this one\" under Mech Mode; Height per Mode; v0.5.10.0 saves migrated",
+        "Magical Girl Transformation with the Mech Suit: the Mech Suit stays in every Henshin state; the Magical Girl upkeep comes from her own Mana unless she draws from the battery",
+        "Fix: Full Mech Mode doubles every body part's Max HP"
+      ]
+    },
     {
       "v": "0.5.10.0",
       "date": "2026-10-29",

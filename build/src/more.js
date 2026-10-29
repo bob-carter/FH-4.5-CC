@@ -283,14 +283,15 @@ function gemCap(st,o){ const c=computeFor(st); return (c.contrib||[]).filter(x=>
 const gemItems=st=>(st.items||[]).filter(o=>itemActive(o)&&gemCap(st,o)>0);
 function drawSrc(st){ const d=st.cur&&st.cur.draw; if(!d) return null;
   if(d==="host"){ const g=gemState(st); return g&&g.o.on!==false&&g.A.od>0&&regRule(st,"gemTransfer")?{kind:"host",g}:null; }
+  if(d==="mech"){ const m=mechRec(st); return m&&(m.bat|0)>0?{kind:"mech",o:m}:null; }   // Transformative Mech Suit's Internal Battery (reg/tech.js)
   const o=(st.items||[]).find(x=>x.id===d); return o&&itemActive(o)&&gemCap(st,o)>0?{kind:"item",o}:null; }
-const srcMM=s=>Math.max(0,(s.kind==="host"?s.g.A.mm:s.o.gemMM)|0);
+const srcMM=s=>Math.max(0,(s.kind==="host"?s.g.A.mm:s.kind==="mech"?s.o.bat:s.o.gemMM)|0);
 // the Mana a cost can use: the Draw source's, then the character's
 // an Enemy the GM gave Infinite Mana (Base Mechanics, Enemy Default Stats) never runs out and pays nothing
 const infMana=st=>!!(st&&st.id&&st.id.type==="Enemy"&&st.enemy&&st.enemy.infMana);
 const infTierOver=(st,tier)=>infMana(st)&&TIERS5.indexOf(tier)>TIERS5.indexOf((ENEMY[st.enemy.cat]||{}).tier);   // above its Category's Spell Tier
 function manaHave(st){ if(infMana(st)) return 1e9; const s=drawSrc(st); return (s?srcMM(s):0)+Math.max(0,st.cur.mm|0); }
-function manaSpend(st,n){ n=Math.max(0,n|0); if(!n) return; if(infMana(st)) return; const s=drawSrc(st); let left=n; if(s){ const t=Math.min(srcMM(s),n); if(s.kind==="host") s.g.A.mm=srcMM(s)-t; else s.o.gemMM=srcMM(s)-t; left-=t; } st.cur.mm=Math.max(0,st.cur.mm-left); }
+function manaSpend(st,n){ n=Math.max(0,n|0); if(!n) return; if(infMana(st)) return; const s=drawSrc(st); let left=n; if(s){ const t=Math.min(srcMM(s),n); if(s.kind==="host") s.g.A.mm=srcMM(s)-t; else if(s.kind==="mech") s.o.bat=srcMM(s)-t; else s.o.gemMM=srcMM(s)-t; left-=t; } st.cur.mm=Math.max(0,st.cur.mm-left); }
 // Mana Recovery past Max Mana: into the items with room, in their order
 function gemOverflow(st,n,notes){ let left=n; for(const o of gemItems(st)){ if(left<=0) break; const room=gemCap(st,o)-(o.gemMM|0); if(room<=0) continue; const t=Math.min(room,left); o.gemMM=(o.gemMM|0)+t; left-=t; notes.push(itemName(o)+": +"+t+" Mana (past Max Mana)"); } }
 // after each change: destroyed items lose their Mana; stored Mana within its cap; the old single pool (cur.acc) shared out once

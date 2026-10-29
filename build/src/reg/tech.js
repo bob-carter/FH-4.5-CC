@@ -61,3 +61,21 @@ function mechSync(st,o){ if(o.mechStore||o.snap&&!o.mechV2||st.items.some(x=>x.m
 // Full Mech Mode pays every Mana cost from its Internal Battery, never the character
 { const mh=manaHave; manaHave=function(st){ return mechFull(st)?Math.max(0,mechRec(st).bat|0):mh.apply(this,arguments); }; }
 { const ms=manaSpend; manaSpend=function(st,n){ if(!mechFull(st)) return ms.apply(this,arguments); const o=mechRec(st); o.bat=Math.max(0,(o.bat|0)-Math.max(0,n|0)); }; }
+
+// ---- the Mech Mode card (beside Henshin's Transformation card, same layout): the two Modes, the battery and its Draw tick,
+// the Power Source and C.O.C.B.L.O.C. Switching lists any rule that isn't met and asks, like Henshin's formGo.
+function mechWarn(st,o,to){ const W=[];
+  if(Object.values(st.bound||{}).some(Boolean)||Object.values(st.pen||{}).some(v=>(v|0)>0)) W.push("Can't transform while Bound or during Penetration.");
+  if(to===1&&!(o.bat>0)) W.push("The Internal Battery is empty: Full Mech Mode shuts down on its first roll.");
+  if(to===1&&fxFlag(st,"mechLock")) W.push("A virus locks them in Compact Mode.");
+  if(st.cur.inBattle&&(st.cur.ap|0)<1) W.push("Switching costs 1 AP (has "+(st.cur.ap|0)+").");
+  return W; }
+function renderMech(){ const o=mechRec(ST); if(!o) return ""; const i=ST.chars.indexOf(o), t=o.tier|0, cap=mechCap(o), drawn=ST.cur.draw==="mech";
+  const btn=(m,lab)=>`<button class="${t===m?"primary":""}" data-a="mechGo" data-id="${m}">${esc(lab)}</button>`;
+  return `<div class="card formbar"><h4>Mech Mode <span class="r small muted">Active: <b>${t?"Full Mech Mode":"Compact Mode"}</b></span></h4>
+   <div class="flex">${btn(0,"Compact")}${btn(1,"Full Mech")}</div>
+   <div class="row" style="margin-top:8px"><div class="shrink"><label>Internal Battery</label><div><b>${o.bat|0}</b> / ${cap}</div></div>
+    <div class="shrink"><label>&nbsp;</label><label class="inline" title="Draw: all Mana use comes from the battery (Spells, and the Magical Girl State's upkeep in Full Mech). Off: Full Mech still pays Mana costs from the battery; the upkeep comes from her own Mana."><input type="checkbox" data-a="gemDraw" data-ev="change" data-id="mech" ${drawn?"checked":""} ${(o.bat|0)>0?"":"disabled"}>Draw from the battery</label></div>
+    <div><label>Power Source</label>${sel(`chars.${i}.src`,[["","—"]].concat(Object.keys(TECH_SRC).map(k=>[k,k+": "+TECH_SRC[k].join(" & ")+" ½"])),o.src||"")}</div>
+    <div><label>C.O.C.B.L.O.C</label>${sel("coc",COC_MODES,ST.coc||"")}</div></div>
+   <div class="tiny muted" style="margin-top:6px">Switching costs 1 AP in battle and can't be done while Bound or Penetrated. Compact: Traits disabled. Full Mech: runs on the Internal Battery (10 Mana a roll or change of Position; Mana costs come from it; empty, it shuts down; a Rest recharges it), HP doubled, only Tentacles, Steel Chains, Glacialis: Corrupted or Sticky Goop can Bind them. Clothing and items carry over unless ticked “only this one” under Mech Mode. Battery size: on the Characteristic's row.</div></div>`; }
