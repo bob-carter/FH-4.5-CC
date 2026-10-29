@@ -17678,11 +17678,11 @@
   },
   "Items|Power Armor Upgrade|C.O.C.B.L.O.C (Calculating Onboard Computer Barrier Logic Operator Chip)": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Requires Mana Barrier|Power Armor worn by Characters who possess Mana Barrier comes installed with an advanced AI that can": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Manual|Users will take full control of employing their Mana Barrier. No changes to how Mana Barrier is used": {
    "s": "gap",
@@ -17694,7 +17694,7 @@
   },
   "Items|Auto|AI will employ Mana Barrier on its own accord. Evasion is Disabled in exchange for Automatically blo": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Mana Battery|Power Armor does not draw Mana from the Character themselves, but instead draws from its own Mana Ba": {
    "s": "built",
@@ -17730,39 +17730,39 @@
   },
   "Items|Mana Battery|Adding a Mana Battery doesn't just increase the overall Mana within the Power Armor, but also its de": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Mana Battery|Feathery | +5": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Mana Battery|Light | +10": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Mana Battery|Medium | +15": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Mana Battery|Heavy | +20": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Mana Battery|Cumbersome | +25": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Mana Battery|Leaden | +30": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Mana Battery|If the Power Armor Piece housing the Mana Battery is Destroyed, this will drop its Mana to Zero and ": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Mana Battery|Mana Battery Damage Negation x Number of Mana Batteries Equipped = True Damage": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Mana Usage|Every Roll made wearing Any Power Armor Pieces will Cost 5 Mana and will be taken from its Mana Batt": {
    "s": "gap",
@@ -17770,7 +17770,7 @@
   },
   "Items|Mana Usage|A Character with Gemstone Host or Battery Bitch can be used as an alternative to a Mana Battery. If ": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Mana Usage|The Mana Battery can be Recharged by Integrating Magic Traits and with a Successful Short Rest or Lo": {
    "s": "gap",
@@ -17778,39 +17778,39 @@
   },
   "Items|Mana Usage|- Incendium: Pure": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Mana Usage|- Mana Drip": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Mana Usage|- Magic Devour": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Mana Usage|- Life Devour": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Mana Usage|Enables Characters with the following to use Spells, Barriers (Mana and Chastity), remove Curses and": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Mana Usage|- Mundane": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Mana Usage|- One Spell Pony": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Mana Usage|- Chosen Discipline": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Mana Usage|- Dedicated Warrior": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Power Source|Select One Elemental for the Mana Battery. Each Elemental has its own Benefits when Casting from the": {
    "s": "gap",
@@ -17850,7 +17850,7 @@
   },
   "Items|Power Source|Selecting an Elemental to serve as a Power Source will not reduce the Total Amount of Traits the Cha": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Integrated Trait|Traits earned during Character Creation and Level Up can be made a part of the Armor itself. It will": {
    "s": "built",
@@ -17866,7 +17866,7 @@
   },
   "Items|Magic|Likewise, for those with Gemstone Host, it can be added to their Special Gemstone instead without th": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Physical|Base Physical Damage is Increased. +4 per Integrated Trait.": {
    "s": "built",
@@ -17878,47 +17878,47 @@
   },
   "Items|Curse|Keep in mind, if the Power Armor Piece is Reduced to 0 CD and the Assigned Integrated Traits are Dis": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Curse|Weapon, Shield, High Tech, & Something Integration": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Curse|Weapons, Shields, High Tech, and Something Items earned during Character Creation or during roleplay": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Curse|Shoulders | Arm": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Lower Arm|Chest | Main Body": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Ass|Hips | Leg": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Lower Leg|This has the benefit of preventing it from being Dropped or Taken. Multiple Items can be Assigned th": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Lower Leg|Instead of Equipping, Items can be Toggled On and Off. Toggling Cost 1 AP. Only One Item can be Togg": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Lower Leg|While Toggled On, there is a chance it can be Damaged whenever the Power Armor Piece it is Integrate": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Lower Leg|Traits from Enhanced or Malice Infused Items can be used regardless if the Item itself is Toggled On": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Lower Leg|MM from Gemstone Items will be added to the overall Mana Battery Pool.": {
    "s": "gap",
-   "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
+   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
   },
   "Items|Artifact of Power|Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item.": {
    "s": "built",
@@ -32403,7 +32403,7 @@
   },
   "Soul|Transformative Mech Suit|Requires Cybernetics. Prevents Armor Pieces from being Equipped.": {
    "s": "gap",
-   "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
+   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Transformative Mech Suit|The Character has had their whole body completely modified, enhancing their capabilities and allowin": {
    "s": "gap",
@@ -32487,7 +32487,7 @@
   },
   "Soul|Requires Mana Barrier|While in Full Mech Mode, the Character will have access to an advanced AI that can assist with regul": {
    "s": "gap",
-   "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
+   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Manual|Users will take full control of employing their Mana Barrier. No changes to how Mana Barrier is used": {
    "s": "gap",
@@ -32543,31 +32543,31 @@
   },
   "Soul|Mana Battery Limit|- Mana Barrier: Elemental Absorption": {
    "s": "gap",
-   "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
+   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Mana Battery Limit|- Incendium: Pure": {
    "s": "gap",
-   "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
+   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Mana Battery Limit|- Mana Drip": {
    "s": "gap",
-   "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
+   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Mana Battery Limit|- Magic Devour": {
    "s": "gap",
-   "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
+   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Mana Battery Limit|- Life Devour": {
    "s": "gap",
-   "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
+   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Mana Battery Limit|A Character with Gemstone Host or Battery Bitch can be used to power Full Mech Mode. If the Characte": {
    "s": "gap",
-   "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
+   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Mana Battery Limit|MM Bonuses from Level Up can be used to increase their Mana Battery Limit.": {
    "s": "gap",
-   "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
+   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Power Source|Select One Elemental to be used to power the Mana Battery for Full Mech Mode. Each Elemental has its": {
    "s": "gap",
@@ -32607,27 +32607,27 @@
   },
   "Soul|Power Source|Selecting an Elemental to serve as a Power Source will not reduce the Total Amount of Traits the Cha": {
    "s": "gap",
-   "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
+   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Power Source|Enables Characters with the following to use Spells, Barriers (Mana and Chastity), remove Curses and": {
    "s": "gap",
-   "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
+   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Power Source|- Mundane": {
    "s": "gap",
-   "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
+   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Power Source|- One Spell Pony": {
    "s": "gap",
-   "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
+   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Power Source|- Chosen Discipline": {
    "s": "gap",
-   "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
+   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Power Source|- Dedicated Warrior": {
    "s": "gap",
-   "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
+   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Reactive Armor Plating|Full Mech Mode not only increases their Offensive output, but their Defenses as well. Damage inflict": {
    "s": "gap",
@@ -32639,11 +32639,11 @@
   },
   "Soul|Reactive Armor Plating|This defense can be increased further by Integrating Armor Pieces into themselves. Their protection ": {
    "s": "gap",
-   "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
+   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Reactive Armor Plating|Weight of Armor Pieces will only affect them in Full Mech Mode. Power Armor Pieces cannot be Integra": {
    "s": "gap",
-   "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
+   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Increased Size|Entering Full Mech Mode will increase their size. The following Height Characteristics are Disabled:": {
    "s": "gap",
@@ -32679,27 +32679,27 @@
   },
   "Soul|Increased Size|The following Height Characteristics will have their Roll Bonuses and Penalties increased.": {
    "s": "gap",
-   "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
+   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Increased Size|- Lanky": {
    "s": "gap",
-   "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
+   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Increased Size|- Statuesque": {
    "s": "gap",
-   "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
+   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Increased Size|- Giant": {
    "s": "gap",
-   "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
+   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Increased Size|- Unneeded Aggression": {
    "s": "gap",
-   "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
+   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Increased Size|- Intimidation": {
    "s": "gap",
-   "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
+   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Increased Size|HP Increase | HP Decrease Upon Full Mech Ending (Rounded Up) | Height Characteristic Bonus & Penalty": {
    "s": "gap",
@@ -32707,7 +32707,7 @@
   },
   "Soul|Increased Size|x2 | ÷2 | x2": {
    "s": "gap",
-   "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
+   "why": "Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0)"
   },
   "Soul|Increased Size|Incompatible with Power Armor.": {
    "s": "built",
@@ -45363,15 +45363,15 @@
   },
   "Physical|Gremlin|All Instructions can be stopped by the always reliable technique of Restarting whatever had been hac": {
    "s": "gap",
-   "why": "Gremlin: only Power Off, BSOD and Drained Batteries do anything: Loop, Crossed Wires, Resource Mismanagement, Trash Bin, Malfunction, Memory Leak, Hazard, GIGO and Toggle Trouble are notes, and Restart / the Resistance and Struggle challenges are removed by hand (one hack at a time replaces the last) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Gremlin: built: Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard. Not yet: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble, and Restart / the challenges (by hand) (Tech system, v0.5.10.0)"
   },
   "Physical|Gremlin|Those with Cybernetics, Metallic Frame, or R.A.P.E who find themselves affected have a safer way to ": {
    "s": "gap",
-   "why": "Gremlin: only Power Off, BSOD and Drained Batteries do anything: Loop, Crossed Wires, Resource Mismanagement, Trash Bin, Malfunction, Memory Leak, Hazard, GIGO and Toggle Trouble are notes, and Restart / the Resistance and Struggle challenges are removed by hand (one hack at a time replaces the last) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Gremlin: built: Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard. Not yet: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble, and Restart / the challenges (by hand) (Tech system, v0.5.10.0)"
   },
   "Physical|Gremlin|If the Hacked Character has Any Tech Savvy Traits, they can Challenge the Instructions with a Strugg": {
    "s": "gap",
-   "why": "Gremlin: only Power Off, BSOD and Drained Batteries do anything: Loop, Crossed Wires, Resource Mismanagement, Trash Bin, Malfunction, Memory Leak, Hazard, GIGO and Toggle Trouble are notes, and Restart / the Resistance and Struggle challenges are removed by hand (one hack at a time replaces the last) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Gremlin: built: Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard. Not yet: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble, and Restart / the challenges (by hand) (Tech system, v0.5.10.0)"
   },
   "Physical|Gremlin|Below is a set of Instructions mischievous Hackers can issue. They are categorized by what Tech they": {
    "s": "built",
@@ -45427,11 +45427,11 @@
   },
   "Physical|General|Loop | Roll Threshold: 20 Tech repeats its Last Action. This Action must be something capable of Tar": {
    "s": "gap",
-   "why": "Gremlin: only Power Off, BSOD and Drained Batteries do anything: Loop, Crossed Wires, Resource Mismanagement, Trash Bin, Malfunction, Memory Leak, Hazard, GIGO and Toggle Trouble are notes, and Restart / the Resistance and Struggle challenges are removed by hand (one hack at a time replaces the last) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Gremlin: built: Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard. Not yet: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble, and Restart / the challenges (by hand) (Tech system, v0.5.10.0)"
   },
   "Physical|General|Crossed Wires | Roll Threshold: 40 The Hacker can choose to lock the Affected Tech into being only u": {
    "s": "gap",
-   "why": "Gremlin: only Power Off, BSOD and Drained Batteries do anything: Loop, Crossed Wires, Resource Mismanagement, Trash Bin, Malfunction, Memory Leak, Hazard, GIGO and Toggle Trouble are notes, and Restart / the Resistance and Struggle challenges are removed by hand (one hack at a time replaces the last) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Gremlin: built: Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard. Not yet: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble, and Restart / the challenges (by hand) (Tech system, v0.5.10.0)"
   },
   "Physical|General|Resource Mismanagement | Roll Threshold: 60 Making Any Action with the Affected Tech will Cost Doubl": {
    "s": "gap",
@@ -45467,11 +45467,11 @@
   },
   "Physical|Devices|Trash Bin | Roll Threshold: 10 Disables Any Traits the Affected Tech has. If the Affected Tech is a ": {
    "s": "gap",
-   "why": "Gremlin: only Power Off, BSOD and Drained Batteries do anything: Loop, Crossed Wires, Resource Mismanagement, Trash Bin, Malfunction, Memory Leak, Hazard, GIGO and Toggle Trouble are notes, and Restart / the Resistance and Struggle challenges are removed by hand (one hack at a time replaces the last) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Gremlin: built: Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard. Not yet: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble, and Restart / the challenges (by hand) (Tech system, v0.5.10.0)"
   },
   "Physical|Devices|Malfunction | Roll Threshold: 30 All Failed Actions with the Affected Tech will cause it to incur a ": {
    "s": "gap",
-   "why": "Gremlin: only Power Off, BSOD and Drained Batteries do anything: Loop, Crossed Wires, Resource Mismanagement, Trash Bin, Malfunction, Memory Leak, Hazard, GIGO and Toggle Trouble are notes, and Restart / the Resistance and Struggle challenges are removed by hand (one hack at a time replaces the last) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Gremlin: built: Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard. Not yet: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble, and Restart / the challenges (by hand) (Tech system, v0.5.10.0)"
   },
   "Physical|Devices|Memory Leak | Roll Threshold: 50 Every Action made with the Affected Tech will incur a Cumulative -5": {
    "s": "gap",
@@ -45519,11 +45519,11 @@
   },
   "Physical|Character|GIGO | Roll Threshold: 30 The Hacker can make a Special Roll with a 100 Sided Dice. Whatever Result ": {
    "s": "gap",
-   "why": "Gremlin: only Power Off, BSOD and Drained Batteries do anything: Loop, Crossed Wires, Resource Mismanagement, Trash Bin, Malfunction, Memory Leak, Hazard, GIGO and Toggle Trouble are notes, and Restart / the Resistance and Struggle challenges are removed by hand (one hack at a time replaces the last) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Gremlin: built: Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard. Not yet: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble, and Restart / the challenges (by hand) (Tech system, v0.5.10.0)"
   },
   "Physical|Character|Toggle Trouble | Roll Threshold: 50 Anything that can be Toggled On or Off can be done so by the Hac": {
    "s": "gap",
-   "why": "Gremlin: only Power Off, BSOD and Drained Batteries do anything: Loop, Crossed Wires, Resource Mismanagement, Trash Bin, Malfunction, Memory Leak, Hazard, GIGO and Toggle Trouble are notes, and Restart / the Resistance and Struggle challenges are removed by hand (one hack at a time replaces the last) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Gremlin: built: Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard. Not yet: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble, and Restart / the challenges (by hand) (Tech system, v0.5.10.0)"
   },
   "Physical|Character|Drained Batteries | Roll Threshold: 70 Their Mana Battery will lose 20 Percent of its Max Total Mana": {
    "s": "built",
@@ -45551,7 +45551,7 @@
   },
   "Physical|Virus Effects|R.A.P.E Their ability to administer Pleasure has been made clumsy and uncoordinated. All Sensitivity": {
    "s": "gap",
-   "why": "Virtual Illness: the virus is tracked with its HP, but each Tech's effect (doubled Mod penalties, doubled or halved Sensitivity, Compact Mode lock, quadrupled battery cost, d10 Sensitivity, no Tool Damage Negation, reversed MR) and the Anti-Virus attacks are notes only (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Virtual Illness: built for Cybernetics, Metallic Frame, the Mech and Power Armor. Not yet: R.A.P.E's halved Sensitivity, the Tool Forms (War Trophy, Perverse Palladium, Battery Bitch) and the Anti-Virus attacks (Tech system, v0.5.10.0)"
   },
   "Physical|Virus Effects|Transformative Mech Suit They are locked into Compact Mode, preventing them from switching into Full": {
    "s": "gap",
@@ -45563,19 +45563,19 @@
   },
   "Physical|Virus Effects|War Trophy Makes their body feel really numb. Sensitivity Rolls are locked to a 10 Sided Dice regard": {
    "s": "gap",
-   "why": "Virtual Illness: the virus is tracked with its HP, but each Tech's effect (doubled Mod penalties, doubled or halved Sensitivity, Compact Mode lock, quadrupled battery cost, d10 Sensitivity, no Tool Damage Negation, reversed MR) and the Anti-Virus attacks are notes only (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Virtual Illness: built for Cybernetics, Metallic Frame, the Mech and Power Armor. Not yet: R.A.P.E's halved Sensitivity, the Tool Forms (War Trophy, Perverse Palladium, Battery Bitch) and the Anti-Virus attacks (Tech system, v0.5.10.0)"
   },
   "Physical|Virus Effects|Perverse Palladium The Nanomachines within them are failing to harden, reducing their defenses. The ": {
    "s": "gap",
-   "why": "Virtual Illness: the virus is tracked with its HP, but each Tech's effect (doubled Mod penalties, doubled or halved Sensitivity, Compact Mode lock, quadrupled battery cost, d10 Sensitivity, no Tool Damage Negation, reversed MR) and the Anti-Virus attacks are notes only (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Virtual Illness: built for Cybernetics, Metallic Frame, the Mech and Power Armor. Not yet: R.A.P.E's halved Sensitivity, the Tool Forms (War Trophy, Perverse Palladium, Battery Bitch) and the Anti-Virus attacks (Tech system, v0.5.10.0)"
   },
   "Physical|Virus Effects|Battery Bitch Battery drain. Their Positive MR is reversed, causing them to instead take a Mana Loss": {
    "s": "gap",
-   "why": "Virtual Illness: the virus is tracked with its HP, but each Tech's effect (doubled Mod penalties, doubled or halved Sensitivity, Compact Mode lock, quadrupled battery cost, d10 Sensitivity, no Tool Damage Negation, reversed MR) and the Anti-Virus attacks are notes only (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Virtual Illness: built for Cybernetics, Metallic Frame, the Mech and Power Armor. Not yet: R.A.P.E's halved Sensitivity, the Tool Forms (War Trophy, Perverse Palladium, Battery Bitch) and the Anti-Virus attacks (Tech system, v0.5.10.0)"
   },
   "Physical|Virus Effects|Of course, those inflicted with your cleverly designed Virus all have a robust Anti-Virus Software t": {
    "s": "gap",
-   "why": "Virtual Illness: the virus is tracked with its HP, but each Tech's effect (doubled Mod penalties, doubled or halved Sensitivity, Compact Mode lock, quadrupled battery cost, d10 Sensitivity, no Tool Damage Negation, reversed MR) and the Anti-Virus attacks are notes only (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Virtual Illness: built for Cybernetics, Metallic Frame, the Mech and Power Armor. Not yet: R.A.P.E's halved Sensitivity, the Tool Forms (War Trophy, Perverse Palladium, Battery Bitch) and the Anti-Virus attacks (Tech system, v0.5.10.0)"
   },
   "Physical|Virus Effects|Due to these factors, All Viruses need HP in order to survive. How much HP they have is Determined b": {
    "s": "built",
@@ -45615,7 +45615,7 @@
   },
   "Physical|Multipartite|R.A.P.E | Body Parts with Integrated Items.": {
    "s": "gap",
-   "why": "Multipartite: the 5 True Damage goes to one part (Cybernetic part or Main Body): Main Body and Head, the Integrated-Item parts, the Head and all parts aren't used (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Multipartite: built for Cybernetics, Metallic Frame and the Mech. Not yet: R.A.P.E's Integrated-Item parts and Perverse Palladium (a Tool Form) (Tech system, v0.5.10.0)"
   },
   "Physical|Multipartite|Transformative Mech Suit | Head.": {
    "s": "gap",
@@ -45627,7 +45627,7 @@
   },
   "Physical|Multipartite|Perverse Palladium | All Body Parts.": {
    "s": "gap",
-   "why": "Multipartite: the 5 True Damage goes to one part (Cybernetic part or Main Body): Main Body and Head, the Integrated-Item parts, the Head and all parts aren't used (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Multipartite: built for Cybernetics, Metallic Frame and the Mech. Not yet: R.A.P.E's Integrated-Item parts and Perverse Palladium (a Tool Form) (Tech system, v0.5.10.0)"
   },
   "Physical|Multipartite|Battery Bitch | Main Body.": {
    "s": "built",

@@ -76,6 +76,7 @@ function bcSensSkip(label){ const from=fromLabel(label); if(!from||from===ST) re
 // after the total is known, before PP / Mana / damage; Animalistic's Non-Erotic ×2 effect (neX)
 function bcSensMid(total,zone,chart,label){ const out=regFire("sensMid",ST,total,zone,chart,label,isOrgasm(total,chart)).filter(x=>typeof x==="string");
   if(zone==="NE"&&fxFlag(ST,"neX")) ST.cur.sensMul=(ST.cur.sensMul??1)*2;
+  if(fxFlag(ST,"sensX2")) ST.cur.sensMul=(ST.cur.sensMul??1)*2;   /* every Sensitivity Roll doubled (a virus in a Metallic Frame) */
   return out.join(" · "); }
 // temporary penalties from a Sensitivity Roll (none when this Orgasm is ignored or Lajja nullifies them)
 function bcPenalty(mods,total){ if(ST.cur.sensIgnore) return null; if(ST.cur.lajja) return null; const m=regReduce("sensPenalty",ST,mods,total); return m&&ST.cur.barPenX?Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v*2])):m; }   // barPenX: a shattered Mana Barrier against a Violate

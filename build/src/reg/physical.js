@@ -238,9 +238,12 @@ REG("Full Nelson / Mating Press",{
     const tech=fn?"Full Nelson":"Mating Press"; t.cur.simEsc={by:TAB_ID(ST),need:mine.length,label:tech}; addEffect(t,{name:tech,src:tabName(ST),by:TAB_ID(ST),made:t.cur.turn,flags:{simHold:1},mods:fn?{"AP*":0,STR:-10}:{"AP*":0,STR:-20},dis:fn?["EVA"]:[],note:"AP 0 while "+tabName(ST)+" lands a Violate each turn; Escape needs every bound limb to succeed in the same turn"+(fn?"; Evasion disabled, −10 Struggle":"; −20 Struggle, −10 against Impregnation")}); return tabName(t)+": "+tech+" (AP 0)"; }}
 });
 REG("Gremlin",{
+  // every roll made with the hacked Tech: Memory Leak −5 more (cumulative), Hazard 10 Physical Damage to the Main Body
+  always: {afterRoll(st,res,sent){ if(!(sent&&sent.length)) return; const m=fxFlag(st,"memLeak"); if(m){ m.mods=m.mods||{}; m.mods.OFF=(m.mods.OFF|0)-5; m.mods.REACT=(m.mods.REACT|0)-5; }
+    if(fxFlag(st,"hazard")){ const c=computeFor(st); st.hp["Main Body"]=Math.max(0,c.hpOf("Main Body")-10); (st.log=st.log||[]).unshift({title:"Hazard",body:"10 Physical Damage to the Main Body (hacked Tech)",turn:st.cur.turn,t:Date.now()}); } }},
   ability: {once:"turn",ui:()=>pickTab(TABS.filter(t=>t!==ST&&!isAlly(t,ST)),"hacked opponent")+sel("",GREMLIN.map((g,j)=>[j,g[0]+" ("+g[1]+")"]),"",'class="abil-in" data-in="k" style="width:auto"'),
     use:i=>{ const t=tabOf(i.t), g=GREMLIN[+i.k]; if(!t||!g) return false; const comp=fxNamed(t,"Virus: Companion"); const bonus=comp?5*(comp.age|0):0; const r=rollTotal(ST,"ATT").total+bonus; if(r<g[1]) return "Attack "+r+(bonus?" (+"+bonus+" Companion)":"")+" vs "+g[1]+": the hack fails";
-      t.temps=t.temps.filter(e=>!e.name.startsWith("Hacked:")); const flags={hackStr:g[1]}; const mods={}; if(g[0]==="Power Off"||g[0]==="BSOD") flags.techOff=1; if(g[0]==="BSOD"){ const c=computeFor(t); const half=fl(curTotalHP(t)/2); let left=half; c.parts.slice().sort((a,b)=>c.hpOf(b.n)-c.hpOf(a.n)).forEach(p=>{ const d=Math.min(left,c.hpOf(p.n)); t.hp[p.n]=c.hpOf(p.n)-d; left-=d; }); }
+      t.temps=t.temps.filter(e=>!e.name.startsWith("Hacked:")); const flags={hackStr:g[1]}; const mods={}; if(g[0]==="Power Off"||g[0]==="BSOD") flags.techOff=1; if(g[0]==="Resource Mismanagement") flags.batteryX=2; if(g[0]==="Memory Leak") flags.memLeak=1; if(g[0]==="Hazard") flags.hazard=1; if(g[0]==="BSOD"){ const c=computeFor(t); const half=fl(curTotalHP(t)/2); let left=half; c.parts.slice().sort((a,b)=>c.hpOf(b.n)-c.hpOf(a.n)).forEach(p=>{ const d=Math.min(left,c.hpOf(p.n)); t.hp[p.n]=c.hpOf(p.n)-d; left-=d; }); }
       addEffect(t,{name:"Hacked: "+g[0],src:tabName(ST),flags,mods,note:g[2]+". Remove: Restart (1 AP, 1-turn cooldown), Resistance / Struggle "+g[1]+"+, or 2 AP with Tech Savvy."}); return "Attack "+r+": "+tabName(t)+" hacked ("+g[0]+")"; }}
 });
 REG("Handyman",{
@@ -588,9 +591,12 @@ REG("Vacuum Jump!",{
     addEffect(ST,{name:"Airborne (Vacuum Jump!)",src:"Vacuum Jump!",upkeepAP:1,flags:{airborne:1},immune:["Knock Down","Rune Trap","Gooey Trap","Devious Trap","Earthquake"],note:"Immune to Knock Down, traps, Rune Trap, Gooey Trap and Earthquake; 1 AP per turn; ends if a Leg is Bound or at 0 HP"}); return "Airborne"; }}
 });
 REG("Virtual Illness",{
+  always: {turnStart(st,notes){ const v=st.temps.find(e=>e.flags&&e.flags.virus&&e.flags.hidden); if(!v) return; const r=rollTotal(st,"RES").total; if(r>=50){ delete v.flags.hidden; notes.push("Polymorphic virus found (Resistance "+r+")"); } else notes.push("Polymorphic virus still hidden (Resistance "+r+")"); }},
   ability: {ui:()=>pickTab(TABS.filter(t=>t!==ST&&!isAlly(t,ST)&&techOf(t)),"opponent with Tech")+numIn("AP to spend",1)+sel("",[["","Plain virus"]].concat(["Polymorphic","Multipartite","Companion"].filter(n=>hasName(ST,n)).map(n=>[n,n])),"",'class="abil-in" data-in="k" style="width:auto"'),
     use:i=>{ const t=tabOf(i.t); if(!t) return false; const ap=Math.max(1,+i.n||1); if(auto("abilityCost")){ if(ST.cur.ap<ap){ note("Not enough AP."); return false; } ST.cur.ap-=ap; } t.temps=t.temps.filter(e=>!e.name.startsWith("Virus")); const tech=techOf(t);
-      addEffect(t,{name:"Virus"+(i.k?": "+i.k:""),src:tabName(ST),hp:ap*20,flags:Object.assign({virus:1},i.k==="Multipartite"?{multipartite:1}:{},i.k==="Polymorphic"?{hidden:1}:{}),age:0,note:(VIRUS[tech]||"")+" · Virus HP "+ap*20+" (Anti-Virus attacks: no roll; AP, Mana and damage as the infected character's own)"+(i.k==="Polymorphic"?" · hidden until Resistance 50+":"")+(i.k==="Multipartite"?" · 5 True Damage per turn":"")+(i.k==="Companion"?" · +5 to Gremlin per turn":"")});
+      const vf=tech==="Transformative Mech Suit"?{mechLock:1}:tech==="Power Armor"?{batteryX:4}:tech==="Metallic Frame"?{sensX2:1}:{}, vm={}; if(tech==="Cybernetics"){ const n=mechCyb(t); if(n){ vm.RES=-n; vm.MR=-2*n; } }
+      if(vf.mechLock&&mechFull(t)){ const mo=mechRec(t); mo.tier=0; mechSync(t,mo); }
+      addEffect(t,{name:"Virus"+(i.k?": "+i.k:""),src:tabName(ST),hp:ap*20,mods:vm,flags:Object.assign({virus:1},vf,i.k==="Multipartite"?{multipartite:1}:{},i.k==="Polymorphic"?{hidden:1}:{}),age:0,note:(VIRUS[tech]||"")+" · Virus HP "+ap*20+" (Anti-Virus attacks: no roll; AP, Mana and damage as the infected character's own)"+(i.k==="Polymorphic"?" · hidden until Resistance 50+":"")+(i.k==="Multipartite"?" · 5 True Damage per turn":"")+(i.k==="Companion"?" · +5 to Gremlin per turn":"")});
       return tabName(t)+" infected ("+tech+", "+ap*20+" HP)"; }}
 });
 REG("Waist Grab",{

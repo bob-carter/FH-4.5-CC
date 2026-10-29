@@ -892,10 +892,46 @@ REG("Toxicology",{
       if(fxFlag(st,"noAPtox")){ st.cur.ap=0; N("Numbed Nerves: no AP"); } }
   }
 });
+// Transformative Mech Suit: Compact Mode (tier 0, Traits disabled) and Full Mech Mode (tier 1, on its Internal Battery);
+// the Mode track, battery and shared Tech rules are in reg/tech.js
+const mechCyb=st=>{ const o=recOf(st,"Cybernetics"); const cy=o?(advOf(o,BYKEY[o.key]).cy||{}):{}; return Object.values(cy).reduce((a,v)=>a+Math.max(0,v|0),0); };
+const MECH_BIND=p=>/Tentacle/.test(p.using||"")||(p.imbue||[]).includes("Glacialis: Corrupted")||/Sticky|Clingy Glob|Steel Chains/.test((p.pe&&p.pe.name)||p.using||"");
 REG("Transformative Mech Suit",{
   order:20,
   // their Armor resizes with them
-  resizeKeep(st,o,what){ return what==="armor"; }
+  resizeKeep(st,o,what){ return what==="armor"; },
+  rules: {mechSuit:1},
+  sync(st,o){ mechSync(st,o); },
+  // Full Mech: Damage Negation dice = installed Cybernetics × 5; battery Mana for every roll and change of Position; a Rest recharges it
+  mods(st,o){ if((o.tier|0)===1){ const n=mechCyb(st); if(n) return [["DNEG",5*n,"Full Mech Mode (Cybernetics ×"+n+" × 5)"]]; } },
+  afterRoll(st,o,res,sent){ if((o.tier|0)!==1||!(sent&&sent.length)) return; const t=techCharge(st,"roll"); if(t) (st.log=st.log||[]).unshift({title:"Mana Battery",body:t.replace(/^ · /,""),turn:st.cur.turn,t:Date.now()}); },
+  moved(st,o){ if((o.tier|0)!==1) return; const t=techCharge(st,"change of Position"); if(t) (st.log=st.log||[]).unshift({title:"Mana Battery",body:t.replace(/^ · /,""),turn:st.cur.turn,t:Date.now()}); },
+  rest(st,o){ o.bat=mechCap(o); return "Mech Internal Battery recharged ("+o.bat+")"; },
+  // Full Mech: only Tentacles, Steel Chains, Glacialis: Corrupted or Sticky Goop can Bind them
+  bindBlock(st,o,p){ if((o.tier|0)===1&&!MECH_BIND(p)) return "Full Mech Mode: only Tentacles, Steel Chains, Glacialis: Corrupted or Sticky Goop can Bind them"; },
+  ability: {name:"Switch Mech Mode",cost:{AP:1},ok:()=>{ const o=mechRec(ST); if(Object.values(ST.bound||{}).some(Boolean)||Object.values(ST.pen||{}).some(v=>(v|0)>0)) return "Can't switch while Bound or Penetrated";
+      if(o&&(o.tier|0)===0&&!(o.bat>0)) return "The Internal Battery is empty"; if(o&&(o.tier|0)===0&&fxFlag(ST,"mechLock")) return "A virus locks them in Compact Mode"; return ""; },
+    use:()=>{ const o=mechRec(ST); if(!o) return false; o.tier=1-(o.tier|0); mechSync(ST,o); return (o.tier?"Full Mech Mode":"Compact Mode")+(o.tier?" (Internal Battery "+(o.bat|0)+")":""); }},
+  entryUI(st,o,list,i){ const its=st.items.concat(o.mechStore||[]);
+    return `<div class="row" style="margin-top:4px"><div><label>Mana Battery</label>${sel(`${list}.${i}.batW`,MECH_BAT.map((b,j)=>[String(j),b[0]+" (+"+b[1]+" W, "+b[2]+" Mana)"]),String(o.batW|0))}</div>
+      <div class="shrink"><label>Battery Mana</label>${num(`${list}.${i}.bat`,o.bat|0,"s",'min="0" max="'+mechCap(o)+'"')}</div>
+      <div><label>Power Source</label>${sel(`${list}.${i}.src`,[["","—"]].concat(Object.keys(TECH_SRC).map(k=>[k,k+": "+TECH_SRC[k].join(" & ")+" ½"])),o.src||"")}</div>
+      <div><label>C.O.C.B.L.O.C</label>${sel("coc",COC_MODES,st.coc||"")}</div></div>
+      ${its.length?`<div class="tiny muted" style="margin-top:4px">Integrated (Full Mech only): ${st.items.map((x,j)=>chk(`items.${j}.mechInt`,!!x.mechInt,itemName(x))).join(" ")}${(o.mechStore||[]).length?" · stored: "+o.mechStore.map(itemName).join(", "):""}</div>`:""}`; },
+  // C.O.C.B.L.O.C Automatic: a reaction that blocks the roll for its total + 25 battery Mana
+  reaction: {has:()=>techOn(ST)&&ST.coc==="auto",when:p=>OFFR.includes(p.type)||/SPELL/.test(p.type||""),label:"C.O.C.B.L.O.C (block)",run:p=>{ const n=(p.total|0)+25; if(!techSpend(ST,n,"C.O.C.B.L.O.C")) return {txt:"C.O.C.B.L.O.C: not enough battery Mana ("+n+")"}; return {negate:1,txt:"C.O.C.B.L.O.C blocked it (−"+Math.ceil(n*techX(ST))+" battery Mana)"}; }},
+  always: {
+    // Power Armor: 5 battery Mana a roll; recharged on a Rest; battery Mana Recovery +5 per Integrated Magic Trait × batteries
+    afterRoll(st,res,sent){ if(mechFull(st)||!paOn(st)||!(sent&&sent.length)) return; const t=techCharge(st,"roll"); if(t) (st.log=st.log||[]).unshift({title:"Mana Battery",body:t.replace(/^ · /,""),turn:st.cur.turn,t:Date.now()}); },
+    rest(st){ const B=paBatteries(st); if(!B.length) return; B.forEach(c=>c.gemMM=paCap(c)); delete st.cur.paOff; return "Power Armor batteries recharged"; },
+    turnStart(st,notes){ const B=paBatteries(st); if(!B.length||st.cur.paOff) return; const m=B.reduce((a,o)=>a+(paOf(o).intM|0),0)*5*B.length; if(!m) return; B.forEach(c=>c.gemMM=Math.min(paCap(c),paMM(c)+fl(m/B.length))); notes.push("Power Armor batteries +"+m+" Mana"); },
+    // C.O.C.B.L.O.C Assisted: a failed Barrier Roll still protects, for 100 battery Mana
+    barrierResult(st,res,p){ if(res.win||!techOn(st)||st.coc!=="assist") return; if(!techSpend(st,100,"C.O.C.B.L.O.C")) return; return {win:true,txt:(res.txt||"")+" · C.O.C.B.L.O.C: the failed Barrier Roll still protects (−"+Math.ceil(100*techX(st))+" battery Mana)"}; },
+    // C.O.C.B.L.O.C Automatic: Evasion disabled while the Tech runs
+    sync(st){ const on=techOn(st)&&st.coc==="auto", e=fxNamed(st,"C.O.C.B.L.O.C (Automatic)"); if(on&&!e) addEffect(st,{name:"C.O.C.B.L.O.C (Automatic)",src:"C.O.C.B.L.O.C",dis:["EVA"],note:"Evasion disabled; the AI blocks Offensive Rolls (reaction)"}); else if(!on&&e) removeEffect(st,e.id); },
+    // the Elemental power source halves the Mana cost of its two Kinesis groups
+    manaCost(st,v){ const s=techSrc(st), ts=curTraitSpell(); if(!s||!ts||!ts.e||!(TECH_SRC[s]||[]).includes(ts.e.g)) return; return fl(v/2); }
+  }
 });
 REG("Utility Mage",{
   rules: {halfMana:1,noCombatSpells:1}

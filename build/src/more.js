@@ -151,10 +151,14 @@ const GREMLIN=[["Loop",20,"Tech repeats its last action; Struggle Roll to avoid 
   ["Trash Bin",10,"Traits of the Tech disabled; recordings wiped"],["Malfunction",30,"Failed actions with the Tech deal 5 damage to it"],["Memory Leak",50,"Every action with the Tech: cumulative −5"],["Hazard",70,"Every action with the Tech: 10 Physical Damage to the part it's equipped to"],
   ["GIGO",30,"The Hacker's d100 is the Roll Strength of every Tech roll"],["Toggle Trouble",50,"The Hacker toggles anything on or off"],["Drained Batteries",70,"Mana Battery loses 20% of its max once per turn"],["BSOD",90,"Tech crashes: disabled, and they lose half their current Total HP"]];
 const VIRUS={Cybernetics:"Resistance and MR penalties from Mods doubled","Metallic Frame":"All Sensitivity Rolls doubled","Refined Automatonic Pacification Equipment (R.A.P.E)":"Sensitivity Rolls they cause are halved","Transformative Mech Suit":"Locked in Compact Mode","Power Armor":"Mana Battery costs quadrupled","War Trophy":"Sensitivity locked to d10","Perverse Palladium":"Tool Damage Negation disabled","Battery Bitch":"Positive MR becomes a Mana loss"};
-const techOf=t=>Object.keys(VIRUS).find(n=>hasName(t,n))||(t.items.some(o=>/Power Armor/.test(itemName(o)))?"Power Armor":"");
+// a Mech or a Metallic Frame needs Cybernetics, so Cybernetics is the Tech only when nothing more specific is there
+const techOf=t=>Object.keys(VIRUS).filter(n=>hasName(t,n)).sort((a,b)=>(a==="Cybernetics")-(b==="Cybernetics"))[0]||(t.items.some(o=>/Power Armor/.test(itemName(o)))||paPieces(t).length?"Power Armor":"");
+// where Multipartite's 5 True Damage lands, by the Tech it infected
+function virusParts(st,c){ const t=techOf(st), has=n=>c.parts.some(p=>p.n===n), cy=c.parts.filter(p=>c.cyber.parts.has(p.n)).map(p=>p.n);
+  const L=t==="Metallic Frame"?["Main Body","Head"]:t==="Transformative Mech Suit"?["Head"]:t==="Cybernetics"&&cy.length?cy:["Main Body"]; return L.filter(has); }
 
 // viruses tick: Multipartite True Damage, Companion bonus grows
-function techTurnStart(st,notes){ st.temps.filter(e=>e.flags&&e.flags.virus).forEach(e=>{ e.age=(e.age|0)+1; if(e.flags.multipartite){ const c=computeFor(st); const part=regFirst("techPart",st)||(c.parts.find(p=>c.cyber.parts.has(p.n))?c.parts.find(p=>c.cyber.parts.has(p.n)).n:"Main Body"); st.hp[part]=Math.max(0,c.hpOf(part)-5); notes.push("Multipartite: 5 True Damage to "+part); } });
+function techTurnStart(st,notes){ st.temps.filter(e=>e.flags&&e.flags.virus).forEach(e=>{ e.age=(e.age|0)+1; if(e.flags.multipartite){ const c=computeFor(st); const tp=regFirst("techPart",st), P=tp?[tp]:virusParts(st,c); P.forEach(part=>st.hp[part]=Math.max(0,c.hpOf(part)-5)); notes.push("Multipartite: 5 True Damage to "+P.join(", ")); } });
   const d=fxNamed(st,"Hacked: Drained Batteries"); if(d){ const c=computeFor(st); const n=fl(c.stats.MM*0.2); st.cur.mm=Math.max(0,st.cur.mm-n); notes.push("Drained Batteries: −"+n+" Mana"); } }
 
 // ======================= FORMS =======================

@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.5.9.0",
+  "version": "0.5.10.0",
   "changelog": [
+    {
+      "v": "0.5.10.0",
+      "date": "2026-10-29",
+      "notes": [
+        "Tech and Mana Batteries: Full Mech's Internal Battery (10 a roll or move, shutdown at 0, Rest recharge, all Mana paid from it) and Power Armor batteries (5 a roll, deactivation, Rest and battery MR recharge); Nitro Charge / Energy Conserver battery costs; C.O.C.B.L.O.C Assisted and Automatic; the Elemental power source",
+        "Mech Mode as a second transformation track: Switch Mech Mode (1 AP, not Bound / Penetrated), Traits off in Compact, each Mode with its own clothing and Height, Integrated items in Full Mech only, HP doubled / halved, small Heights off, Bind limits, Damage Negation from Cybernetics",
+        "Hacking: Resource Mismanagement, Memory Leak, Hazard; Virtual Illness effects on a Mech, Power Armor, Metallic Frame and Cybernetics; Multipartite's parts; Polymorphic found with Resistance 50"
+      ]
+    },
     {
       "v": "0.5.9.0",
       "date": "2026-10-29",

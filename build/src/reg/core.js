@@ -179,7 +179,7 @@
 // More slots (phase 6): extraWeight (compute: weight → weight), barrierDice (compute: Mana Barrier dice), senDice (compute:
 //   Sensitivity dice), animaPay (doCombatRoll: Mana → true = paid another way), chargeSpell (Charge: Spell → text),
 //   clothRepaired (a repair: piece), offensiveRoll (an Offensive roll sent: key, special → text), lactManaFree (Milker:
-//   true = no Mana lost), defeatGuard (bcDefeatCheck: true = no check), defeatAt (defeatedNow / bcDefeatCheck: computed sheet → "yes" / "no": an entry's own Defeat condition, in place of the Main Body at 0 HP and the Heroine rule), blessingDrop (a Curse Roll hits a Blessing:
+//   true = no Mana lost), defeatGuard (bcDefeatCheck: true = no check), bindBlock (incAccept, the target of a landed Grapple: p → text: it doesn't Bind them), defeatAt (defeatedNow / bcDefeatCheck: computed sheet → "yes" / "no": an entry's own Defeat condition, in place of the Main Body at 0 HP and the Heroine rule), blessingDrop (a Curse Roll hits a Blessing:
 //   Strength lost, row → Strength lost).
 // Range (v0.4.20): rangeOK (rangeBlock: roll key → true = a Physical roll reaches Far / Distant targets), rangeMod
 //   (rangePenalty, own Offensive rolls: value, roll key, targets → value; a Ranged weapon's −10 / +10). elemTaken (incAccept,
@@ -202,7 +202,7 @@ const REG_HOOKS=["spellCast","heldSlots","mods","dice","caps","tierGate","tempMo
   "afterHit","animaHit","trueOut","trueImmune","trueParts","trueTaken","trueDealt","sensSkipPost","orgasm","ejacRow","ejacGift","cumInto","lactResist","releaseBlock","releaseBlockBy",
   "resizeKeep","moveStop","companions","trapImmune","corrWatch","groupMods","actGate","targets","grantOut","grantIn","imbueMax","imbueCap","imbueCombo","physStatus","imbueCost","castCost","castBlock","castPaid",
   "coverMana","voiced","chargeCushion","chargeAttract","shadowFree","feedMilk","copyKeep","carryAP","techPart","trackerUI","rxButtons","moveCost",
-  "extraWeight","barrierDice","senDice","animaPay","chargeSpell","clothRepaired","offensiveRoll","lactManaFree","defeatGuard","defeatAt","blessingDrop","rangeOK","rangeMod","elemTaken","epGain","barrierResult","defendResult"];
+  "extraWeight","barrierDice","senDice","animaPay","chargeSpell","clothRepaired","offensiveRoll","lactManaFree","defeatGuard","defeatAt","bindBlock","blessingDrop","rangeOK","rangeMod","elemTaken","epGain","barrierResult","defendResult"];
 const REG_SLOTS=new Set(REG_HOOKS.concat(["name","book","order","orders","note","spellForm","vAuto","vAutoWhy","commit","immune","aura","always","onSpecial","onSpecialUsed","onSpell","onSpellCast","onAbility","boostScale","rules","boostRules","boosts","boostKey","boostTier","prompts","trackers","actions","manualUI","rowStatus","entryUI",
   "ability","special","spell","spellFx","spellLand","spellMulti","reaction","curse","manual","apOnly","advanced","imbue","blessing","boosts",
   "item","proficiency","use","equip","unequip","dropped","itemUI","applied","worn","peUI","peActions","stack","peStr","itemOpts","equipBlock","wornImmune","itemHit","destroyed"]));   // the last line: Item slots (reg/item.js)

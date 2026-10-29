@@ -6,10 +6,10 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 
 - 129 · Terrain (optional GM rules: water, land, vegetation, artificial flooring and their Elemental and Characteristic interactions) isn't in the sheet (lines 3041, 3043, 3044, 3045 …)
 
-## Items (486 claims)
+## Items (472 claims)
 
 - 98 · Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29) (lines 8233, 8237, 8239, 8241 …)
-- 49 · Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29) (lines 8545, 8549, 8553, 8557 …)
+- 35 · Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0) (lines 8545, 8549, 8561, 8583 …)
 - 28 · Seal Shan: no behaviour (lines 5734, 5738, 5742, 5744 …)
 - 17 · Armor Pieces' protection list (Mana Burn, Frigid … Toxicology, Zip Ties, Handcuffs, Bridle, Animal Gear) for covered parts isn't applied (lines 3736, 3738, 3739, 3740 …)
 - 15 · Sanctified: only its roll / Sensitivity ±10 options, Controlled Feeling, Uplifting Burden and Divine Knowledge do anything: Indelible, Noble Sacrifice, Sealed Miasma, Truly Blessed, Twin Soul, Shared Ego, Image Preservation, Loved Existence, Overflowing Fountain, Protected Dignity, the AP / reroll options, Cleansing Influence and the Status Effect protection are description only (Items read claim by claim, 2026-10-29) (lines 8062, 8064, 8066, 8068 …)
@@ -133,13 +133,13 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · one Main Tentacle (more with Multi-Tentacled) isn't enforced (lines 5158)
 - 1 · Egg Laying Tentacle: what the laid Eggs become (the copies) is applied by hand (the partial table) (lines 5576)
 
-## Soul (469 claims)
+## Soul (427 claims)
 
 - 134 · Tool Conversion: main effect missing (lines 3105, 3107, 3109, 3111 …)
 - 103 · Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29) (lines 3784, 3788, 3792, 3796 …)
 - 83 · The Art of War: there is no custom Physical Trait builder on the sheet (points, AP cost, Roll Types, Effects) (user ruling 2026-10-29: custom-creation entries count as gaps) (lines 4071, 4075, 4079, 4083 …)
-- 66 · Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29) (lines 2895, 2897, 2908, 2910 …)
 - 41 · Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps) (lines 4326, 4330, 4368, 4370 …)
+- 24 · Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0) (lines 2895, 2932, 2969, 2970 …)
 - 8 · Minion Recruitment: Minions are built from a category (AP by category, fixed HP / MM): buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size), the limit by the creator's TP and the 1 AP Summon / Store aren't applied (Soul read claim by claim, 2026-10-29) (lines 3448, 3450, 3454, 3456 …)
 - 6 · Shinobi No Jutsu: left as rule text (its code comment): aiming at a sprung Trap, Caltrops' Toxin below 50, restarting after a Pulse Grenade, the Sonic Grenade against Incendium Spells, changing Position while Threatened / Surrounded, Smoke Bomb's block on Neutral Spells / Physical Traits (Soul read claim by claim, 2026-10-29) (lines 2239, 2247, 2323, 2339 …)
 - 4 · Apparition: left as rule text (its code comment): shared HP across body parts, no healing / reset after battle, the Items limit and Anima-only Spells (Soul read claim by claim, 2026-10-29) (lines 856, 859, 861, 862)
@@ -188,14 +188,13 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · Suckle: the Milk collected is a 50 MJ placeholder, not the Mana lost from the target's Nipple Sensitivity Roll (the partial table) (lines 4502)
 - 1 · Pasteurization: whose Milk each Jug is isn't tracked (the partial table) (lines 4522)
 
-## Physical (36 claims)
+## Physical (25 claims)
 
-- 12 · Gremlin: only Power Off, BSOD and Drained Batteries do anything: Loop, Crossed Wires, Resource Mismanagement, Trash Bin, Malfunction, Memory Leak, Hazard, GIGO and Toggle Trouble are notes, and Restart / the Resistance and Struggle challenges are removed by hand (one hack at a time replaces the last) (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 1977, 1979, 1981, 2001 …)
-- 9 · Virtual Illness: the virus is tracked with its HP, but each Tech's effect (doubled Mod penalties, doubled or halved Sensitivity, Compact Mode lock, quadrupled battery cost, d10 Sensitivity, no Tool Damage Negation, reversed MR) and the Anti-Virus attacks are notes only (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 2057, 2059, 2061, 2063 …)
+- 9 · Gremlin: built: Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard. Not yet: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble, and Restart / the challenges (by hand) (Tech system, v0.5.10.0) (lines 1977, 1979, 1981, 2001 …)
 - 5 · Fashion Coordinator: Practical, Comfy, Classy, Plain and Cool are text (the partial table) (lines 872, 876, 880, 882 …)
-- 4 · Multipartite: the 5 True Damage goes to one part (Cybernetic part or Main Body): Main Body and Head, the Integrated-Item parts, the Head and all parts aren't used (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 2101, 2103, 2105, 2109)
+- 5 · Virtual Illness: built for Cybernetics, Metallic Frame, the Mech and Power Armor. Not yet: R.A.P.E's halved Sensitivity, the Tool Forms (War Trophy, Perverse Palladium, Battery Bitch) and the Anti-Virus attacks (Tech system, v0.5.10.0) (lines 2061, 2067, 2069, 2071 …)
 - 3 · Devious Trap: the landing effect (weapon damage, Pacification Equipment, Launcher) is rule text (the partial table) (lines 484, 498, 504)
-- 2 · Polymorphic: the hidden virus is a note: the Resistance 50 check to find it isn't rolled (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 2084, 2086)
+- 2 · Multipartite: built for Cybernetics, Metallic Frame and the Mech. Not yet: R.A.P.E's Integrated-Item parts and Perverse Palladium (a Tool Form) (Tech system, v0.5.10.0) (lines 2103, 2109)
 - 1 · Massage Therapist / Rough Master: only logged when they apply Pacification Equipment; no roll flow for the option (the partial table) (lines 1932)
 
 ## Curses (18 claims)

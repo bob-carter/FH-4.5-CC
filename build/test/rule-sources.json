@@ -1450,5 +1450,181 @@
    "b": "Items",
    "q": "If the Opponent is afflicted with the Triggered Curse, the Headphones will instead directly speak the phrases needed to activate the Curse and amplify its effect. The Same Penalties from above will apply except the effects are made permanent."
   }
+ ],
+ "tech.mech": [
+  {
+   "b": "Soul",
+   "q": "Characters can have a different Clothing for each Mode. The Character can Switch between the Two Modes for 1 AP. Cannot Transform while being Bound or during Penetration."
+  },
+  {
+   "b": "Soul",
+   "q": "Although they are enhanced substantially in this Mode, All Traits they possess are Disabled. Traits from Enhanced Items can still be used."
+  },
+  {
+   "b": "Soul",
+   "q": "They will be capable of Integrating Items to Non-Cybernetic Body Parts, but these Integrated Items can only be used in Full Mech Mode."
+  },
+  {
+   "b": "Soul",
+   "q": "HP Increase | HP Decrease Upon Full Mech Ending (Rounded Up) | Height Characteristic Bonus & Penalty Increase"
+  },
+  {
+   "b": "Soul",
+   "q": "Entering Full Mech Mode will increase their size. The following Height Characteristics are Disabled: - Mini - Shorty - Petite - Side Step - Lost In The Crowd - Ankle Bitter"
+  },
+  {
+   "b": "Soul",
+   "q": "If desired, a new Height can be chosen for whenever they enter Full Mech Mode."
+  },
+  {
+   "a": "Each Mode starts with a copy of the other's clothing and Height the first time it is entered; the copies are then kept apart."
+  }
+ ],
+ "tech.battery": [
+  {
+   "b": "Soul",
+   "q": "Full Mech does not draw Mana from the Character, but from its own Internal Battery."
+  },
+  {
+   "b": "Soul",
+   "q": "Traits they possess are Enabled in this Mode. Every Roll and Change in Position made while in this Mode will Cost 10 Mana."
+  },
+  {
+   "b": "Soul",
+   "q": "Once its Mana has been reduced to Zero, Full Mech Mode will shutdown and be Disabled. The Internal Battery can be Recharged with the following: - Resting"
+  },
+  {
+   "b": "Soul",
+   "q": "Feathery | 0 | 500 … Light | 1 | 1000 … Medium | 2 | 2000 … Heavy | 4 | 3000 … Cumbersome | 8 | 4000 … Leaden | 16 | 5000"
+  },
+  {
+   "b": "Physical",
+   "q": "This will Double the Mana Cost of Rolls and Spells that draw from their Mana Battery"
+  },
+  {
+   "b": "Soul",
+   "q": "Full Mech Mode not only increases their Offensive output, but their Defenses as well. Damage inflicted on them can be Negated with a Dice Roll. The Size of the Dice is Determined by the Amount of Cybernetics they possess."
+  },
+  {
+   "b": "Soul",
+   "q": "Number of Cybernetics x 5 = Damage Negation Dice"
+  },
+  {
+   "a": "\"Number of Cybernetics\" is the number of Cybernetics Mods installed."
+  }
+ ],
+ "tech.bind": [
+  {
+   "b": "Soul",
+   "q": "- Only Grapple Rolls from the following can Bind them: - Tentacles - Steel Chains - Glacialis: Corrupted - Sticky Goop"
+  }
+ ],
+ "tech.coc": [
+  {
+   "b": "Soul",
+   "q": "AI will intervene to strengthen Mana Barrier against Any Offensive Roll that manages to break through. All Failed Barrier Rolls will protect the Character in exchange for Additional 100 Mana."
+  },
+  {
+   "b": "Soul",
+   "q": "AI will employ Mana Barrier on its own accord. Evasion is Disabled in exchange for Automatically blocking All Offensive Rolls. Cost for Mana Barrier will Equate to the Opponent Roll Number plus an Additional 25 Mana."
+  },
+  {
+   "b": "Soul",
+   "q": "C.O.C.B.L.O.C (Calculating Onboard Computer Barrier Logic Operator Chip)"
+  },
+  {
+   "b": "Soul",
+   "q": "Users will take full control of employing their Mana Barrier. No changes to how Mana Barrier is used."
+  },
+  {
+   "b": "Items",
+   "q": "AI will intervene to strengthen Mana Barrier against Any Offensive Roll that manages to break through. All Failed Barrier Rolls will protect the Character in exchange for Additional 100 Mana."
+  },
+  {
+   "b": "Items",
+   "q": "Users will take full control of employing their Mana Barrier. No changes to how Mana Barrier is used."
+  }
+ ],
+ "tech.source": [
+  {
+   "b": "Soul",
+   "q": "Select One Elemental to be used to power the Mana Battery for Full Mech Mode."
+  },
+  {
+   "b": "Soul",
+   "q": "Fulgur | Costs for Magnokinesis & Telepathy are Halved (Rounded Down). … Incendium | … Glacialis | … Terra | … Ventus | … Nympha | … Sacratus | … Malignus | Costs for Umbrakinesis & Hallucikinesis are Halved (Rounded Down)."
+  },
+  {
+   "b": "Items",
+   "q": "Select One Elemental for the Mana Battery. Each Elemental has its own Benefits when Casting from the Mana Battery."
+  },
+  {
+   "b": "Items",
+   "q": "Fulgur | Costs for Magnokinesis & Telepathy are Halved (Rounded Down). … Incendium | … Glacialis | … Terra | … Ventus | … Nympha | … Sacratus | … Malignus | Costs for Umbrakinesis & Hallucikinesis are Halved (Rounded Down)."
+  }
+ ],
+ "tech.pa": [
+  {
+   "b": "Items",
+   "q": "Every Roll made wearing Any Power Armor Pieces will Cost 5 Mana and will be taken from its Mana Battery."
+  },
+  {
+   "b": "Items",
+   "q": "The Mana Battery can be Recharged by Integrating Magic Traits and with a Successful Short Rest or Long Rest."
+  },
+  {
+   "b": "Items",
+   "q": "Mana Recovery for Mana Batteries is added. +5 per Integrated Trait. This is Multiplied by the Number of Equipped Mana Batteries."
+  }
+ ],
+ "tech.hack": [
+  {
+   "b": "Physical",
+   "q": "Resource Mismanagement | Roll Threshold: 60 Making Any Action with the Affected Tech will Cost Double AP and Mana."
+  },
+  {
+   "b": "Physical",
+   "q": "Memory Leak | Roll Threshold: 50 Every Action made with the Affected Tech will incur a Cumulative -5 Roll Penalty."
+  },
+  {
+   "b": "Physical",
+   "q": "Hazard | Roll Threshold: 70 Every Action made with the Affected Tech will incur 10 Physical Damage on the Body Part it is Equipped to."
+  },
+  {
+   "b": "Physical",
+   "q": "Transformative Mech Suit They are locked into Compact Mode, preventing them from switching into Full Mech Mode."
+  },
+  {
+   "b": "Physical",
+   "q": "Power Armor The Virus makes everything terribly ineffective, Quadrupling the Mana Cost of anything drawing on the Mana Battery."
+  },
+  {
+   "b": "Physical",
+   "q": "Metallic Frame Their sensors are pushed into overdrive, forcing All Sensitivity Rolls to be Doubled."
+  },
+  {
+   "b": "Physical",
+   "q": "Cybernetics The Resistance and MR Penalty from installing Mods is Doubled."
+  },
+  {
+   "b": "Physical",
+   "q": "Metallic Frame | Main Body and Head."
+  },
+  {
+   "b": "Physical",
+   "q": "Transformative Mech Suit | Head."
+  },
+  {
+   "b": "Physical",
+   "q": "Cybernetics | Only Cybernetic Body Parts."
+  },
+  {
+   "b": "Physical",
+   "q": "In order for this sneaky bug to be found, the Infected Character must make a Resistance Roll of 50 o"
+  },
+  {
+   "b": "Physical",
+   "q": "The Resistance Roll can only be done Once per Turn. Once found, the Polymorphic Virus cannot hide itself again."
+  }
  ]
 }

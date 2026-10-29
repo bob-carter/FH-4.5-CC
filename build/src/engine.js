@@ -190,7 +190,8 @@ function compute(st){
   const owned=ownedEntries(st);
   const hasDW=regRule(st,"dwUpgrades");
   const traitsOff=(st.temps||[]).some(t=>t.flags&&t.flags.traitsOff)||statusOn("Airhead")||(regRule(st,"henshin")&&!isTransformed(st)&&(!st.forms||st.forms.disableTraits!==false))
-    ||(regRule(st,"downTraitsOff")&&st.hp&&st.hp["Main Body"]!=null&&st.hp["Main Body"]<=0);   // Undead / Avatar: the Main Body at 0 HP disables their Traits
+    ||(regRule(st,"downTraitsOff")&&st.hp&&st.hp["Main Body"]!=null&&st.hp["Main Body"]<=0)
+    ||(regRule(st,"mechSuit")&&!mechFull(st));   // Transformative Mech Suit: Traits are disabled in Compact Mode   // Undead / Avatar: the Main Body at 0 HP disables their Traits
   // ---- flags first ----
   const F=C.flags; F.blank={}; F.mainX={};
   const noop=()=>{};
