@@ -35,9 +35,9 @@ X("Sin Embodiment",{},{cp:10,inc:"Virtue Embodiment",t:[["Pride",{}],["Lust (+40
 X("Energy Blast",{},{inc:"Polemokinesis"});
 X("Inner Confidence",{},{v:["Net successes − failures",-20,20],f:{RES:"5*V"}});
 X("Idol Love",{},{f:{RES:"4*EXPOSED-2*COVERED"},note:"Counts the 11 eligible body parts automatically from the clothing grid."});
-X("Reserved Spirit",{"BAR*":2,"CHA*":2,"SHD*":2,"ESC*":2,"STR*":2,"RES*":2,"OFF/":2,"PD/":2,"SD/":2},{inc:"Reckless Drive,Master of None,Master of One"});
-X("Reckless Drive",{"OFF*":2,"PD*":2,"SD*":2,"BAR/":2,"CHA/":2,"SHD/":2,"ESC/":2,"STR/":2,"RES/":2},{inc:"Reserved Spirit,Master of None,Master of One"});
-X("Special",{TP:2,"OFF/":2,"EVA/":2,"BAR/":2,"CHA/":2,"SHD/":2,"RES/":2},{inc:"Master of None,Master of One,Hard Worker",fl:{tpRate:2}});
+X("Reserved Spirit",{"BAR*":2,"CHA*":2,"SHD*":2,"ESC*":2,"STR*":2,"RES*":2,"OFF/":2,"PD/":2,"SD/":2},{inc:"Reckless Drive,Master Of None,Master of One"});
+X("Reckless Drive",{"OFF*":2,"PD*":2,"SD*":2,"BAR/":2,"CHA/":2,"SHD/":2,"ESC/":2,"STR/":2,"RES/":2},{inc:"Reserved Spirit,Master Of None,Master of One"});
+X("Special",{TP:2,"OFF/":2,"EVA/":2,"BAR/":2,"CHA/":2,"SHD/":2,"RES/":2},{inc:"Master Of None,Master of One,Hard Worker",fl:{tpRate:2}});
 X("Master Of None",{},{inc:"Master of One,Reserved Spirit,Reckless Drive,Special,Hard Worker",fl:{static50:1}});
 
 G("Koinos Kosmos","",0);
@@ -57,7 +57,7 @@ X("Sharpshooter",{},{inc:"Vacuum Blast"});
 X("Popularity Contest",{},{fl:{dice:"SP"}});
 X("Style Is Substance",{},{c:[["Aesthetic Weight bonus (Max SP ×2)",{"SP*":2}],["Aesthetic Weight penalty (Max SP ½)",{"SP/":2}]]});
 X("Habitual Defense",{});
-X("Transformative Mech Suit",{},{req:"Cybernetics",inc:"Power Armor",t:[["Compact Mode",{OFF:10,EVA:10,ESC:10,STR:10,BPD:10,"WC*":2,"SD*":1.5}],["Full Mech Mode",{OFF:20,ESC:20,STR:20,EVA:-10,BPD:20,"SD*":2,"WC*":3}]]});
+X("Transformative Mech Suit",{},{req:"Cybernetics",inc:"Power Armor Upgrade",t:[["Compact Mode",{OFF:10,EVA:10,ESC:10,STR:10,BPD:10,"WC*":2,"SD*":1.5}],["Full Mech Mode",{OFF:20,ESC:20,STR:20,EVA:-10,BPD:20,"SD*":2,"WC*":3}]]});
 X("Inked",{},{k:["Attack","Grapple","Lewd","Curse","Violate","Evasion","Escape","Struggle","Resistance"].map(r=>["Tattoo: +2 "+r,{[{"Attack":"ATT","Grapple":"GRA","Lewd":"LEW","Curse":"CUR","Violate":"VIO","Evasion":"EVA","Escape":"ESC","Struggle":"STR","Resistance":"RES"}[r]]:2,SEN:2,CORR:2},14]),note:"One tattoo per body part (14 locations). Each tattoo: +2 to its roll, +2 to all Sensitivity Rolls, +2 Corruption."});
 X("Righteous",{},{inc:"Perfect Miasma Control",v:["Branded Blessings",0,14],f:{OFF:"-2*V",REACT:"-2*V"}});
 X("Tainted",{},{inc:"Miasma Immunity",v:["Branded Curses",0,14],f:{CUR:"2*V"}});
@@ -65,8 +65,8 @@ X("Tool Conversion",{},{cp:60,t:[["Parasitization",{}],["Objectification",{}],["
 X("Minion Recruitment",{});
 X("Otherworldly Entity",{},{c:[["Entity summoned (rolls & damage ½, AP ½)",{"OFF/":2,"REACT/":2,"PD/":2,"SD/":2,"AP/":2}]]});
 X("Faithful Companion",{});
-X("Hard Worker",{TP:-1,"OFF*":2,"EVA*":2,"BAR*":2,"CHA*":2,"SHD*":2,"RES*":2},{inc:"Master of None,Master of One,Special",fl:{tpRate:0.5}});
-X("Master of One",{},{inc:"Master of None,Reserved Spirit,Reckless Drive,Special,Hard Worker",t:["ATT","GRA","LEW","CUR","VIO","EVA","BAR","RES","SHD","CHA"].map(r=>[r+" static 100",{},{},[],[],{static100:r}])});
+X("Hard Worker",{TP:-1,"OFF*":2,"EVA*":2,"BAR*":2,"CHA*":2,"SHD*":2,"RES*":2},{inc:"Master Of None,Master of One,Special",fl:{tpRate:0.5}});
+X("Master of One",{},{inc:"Master Of None,Reserved Spirit,Reckless Drive,Special,Hard Worker",t:["ATT","GRA","LEW","CUR","VIO","EVA","BAR","RES","SHD","CHA"].map(r=>[r+" static 100",{},{},[],[],{static100:r}])});
 X("Early Sacrifice Exchange",{},{inc:"Multi-Tailed,Multi-Armed"});
 X("Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation",{},{inc:"Magic Null"});
 X("The Art of War",{});

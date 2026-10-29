@@ -319,7 +319,7 @@ function reqCheck(e){
   const w=[];
   if(reqUnmet(ST,e)) w.push(reqText(e));
   { const g=genLock(ST,e); if(g) w.push(g); }
-  if(e.inc){ const bad=e.inc.split(",").filter(n=>hasName(ST,n.trim())); if(bad.length) w.push("Incompatible with "+bad.join(", ")); }
+  if(e.inc){ const bad=e.inc.split(",").filter(n=>incHas(ST,n.trim())); if(bad.length) w.push("Incompatible with "+bad.join(", ")); }
   if(e.enemy&&ST.id.type!=="Enemy") w.push("Enemy only");
   w.push(...banReasons(ST,e));
   const m=(e.meta||"").match(/Corruption Stage: (\w+)(?: Or (Higher|Lower))?/i); if(m&&ST.id.type!=="Enemy"){ const need=STAGE_ORDER.indexOf(m[1]); const have=STAGE_ORDER.indexOf(C.stage); if(need>=0){ if(m[2]==="Higher"&&have<need) w.push("Needs Corruption Stage "+m[1]+" or higher (now "+C.stage+")"); else if(m[2]==="Lower"&&have>need) w.push("Needs Corruption Stage "+m[1]+" or lower"); else if(!m[2]&&m[1]!=="Any"&&have!==need) w.push("Needs Corruption Stage "+m[1]); } }

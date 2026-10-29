@@ -1211,5 +1211,83 @@
    "b": "Base",
    "q": "Any Items gained by an Enemy Hoard from other Characters will not increase their Weight nor can be Equipped."
   }
+ ],
+ "names.fallenMG": [
+  {
+   "b": "Soul",
+   "q": "Sacratus | Inflicts Double Damage."
+  },
+  {
+   "b": "Soul",
+   "q": "Cleanse | Can be used as an Attack."
+  },
+  {
+   "b": "Soul",
+   "q": "She will become Fallen upon reaching Damned."
+  },
+  {
+   "b": "Soul",
+   "q": "Purify | Can be used as an Attack."
+  },
+  {
+   "b": "Soul",
+   "q": "Exonerate | Instantly reduces HP for the Main Body to 1."
+  },
+  {
+   "b": "Body",
+   "q": "Purifying Cum … - Fallen Magical Girl"
+  }
+ ],
+ "names.clawedFeet": [
+  {
+   "b": "Magic",
+   "q": "Characters with Lead Weight or Clawed Feet will require the following Additional Cost"
+  },
+  {
+   "b": "Magic",
+   "q": "Clawed Feet | +1 Additional AP Per Turn."
+  }
+ ],
+ "names.inc": [
+  {
+   "b": "Soul",
+   "q": "Incompatible with Reckless Drive, Master of None, and Master of One."
+  },
+  {
+   "b": "Soul",
+   "q": "Incompatible with Power Armor."
+  },
+  {
+   "b": "Body",
+   "q": "- Cybernetics: Arm Mod"
+  },
+  {
+   "b": "Soul",
+   "q": "Incompatible with Reserved Spirit, Master of None, Master of One."
+  },
+  {
+   "b": "Soul",
+   "q": "Incompatible with Master of None, Master of One, and Hard Worker."
+  },
+  {
+   "b": "Soul",
+   "q": "Incompatible with Master of None, Master of One, and Special."
+  },
+  {
+   "b": "Soul",
+   "q": "Master of One … Incompatible with the following: … - Master of None"
+  },
+  {
+   "b": "Soul",
+   "q": "Perfect Miasma Control … - Sanitization"
+  },
+  {
+   "b": "Body",
+   "q": "Serpentine Creature - Cybernetics: Leg Mod Both"
+  },
+  {
+   "b": "Body",
+   "q": "Both AP Cost is Doubled for Physically Changing Position while Grounded. … - Serpentine Creature - Cybernetics: Leg Mod"
+  }
  ]
 }

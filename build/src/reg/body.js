@@ -816,7 +816,7 @@ REG("Purifying Cum",{
   rules: {refractoryPlus:1},
   cum(A,o,hole,t){ const out=[]; const i=CUM_LOC[hole]??0;
     if(["Heroine","Villain","Distinguished"].includes(t.id.type)){ t.cur.corrAdj=(t.cur.corrAdj|0)-CUM_CORR[i]; out.push("Purifying Cum: −"+CUM_CORR[i]+" Corruption"); }
-    if(["Demonic","Fallen Magical Girl","Undead"].some(n=>hasName(t,n))||dragonOrigin(t)===1){ const tC=computeFor(t); t.hp["Main Body"]=Math.max(0,tC.hpOf("Main Body")-CUM_DMG[i]); out.push("Purifying Cum burns: −"+CUM_DMG[i]+" HP"); }
+    if(fallenMG(t)||["Demonic","Undead"].some(n=>hasName(t,n))||dragonOrigin(t)===1){ const tC=computeFor(t); t.hp["Main Body"]=Math.max(0,tC.hpOf("Main Body")-CUM_DMG[i]); out.push("Purifying Cum burns: −"+CUM_DMG[i]+" HP"); }
     return out.join(" · ")||undefined; }
 });
 REG("Quick Shot",{

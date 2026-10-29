@@ -19738,8 +19738,8 @@
    "where": "entry Handicapped (its data / registry record)"
   },
   "Body|Missing Arm|- Cybernetics: Arm Mod": {
-   "s": "gap",
-   "why": "Handicapped: the incompatibility names a Cybernetics Mod, which the inc check (hasName) can't see (name guard, 2026-10-29; a bug, not fixed)"
+   "s": "built",
+   "where": "ui.js reqCheck reads inc with incHas (reg/shared.js: entries, groups, modifications, Cybernetics Mods); rules names.inc (fixed 2026-10-29: name guard bugs)"
   },
   "Body|Single|-1 AP.": {
    "s": "built",
@@ -19822,8 +19822,8 @@
    "where": "entry Handicapped (its data / registry record)"
   },
   "Body|Single|- Cybernetics: Leg Mod": {
-   "s": "gap",
-   "why": "Handicapped: Missing Leg(s) being incompatible with Cybernetics: Leg Mod isn't in its inc list (found with the name guard, 2026-10-29)"
+   "s": "built",
+   "where": "ui.js reqCheck reads inc with incHas (reg/shared.js: entries, groups, modifications, Cybernetics Mods); rules names.inc (fixed 2026-10-29: name guard bugs)"
   },
   "Body|Both|AP Cost is Doubled for Physically Changing Position while Grounded. Additionally, All Rolls associat": {
    "s": "built",
@@ -19846,8 +19846,8 @@
    "where": "entry Handicapped (its data / registry record)"
   },
   "Body|Both|- Cybernetics: Leg Mod": {
-   "s": "gap",
-   "why": "Handicapped: Missing Leg(s) being incompatible with Cybernetics: Leg Mod isn't in its inc list (found with the name guard, 2026-10-29)"
+   "s": "built",
+   "where": "ui.js reqCheck reads inc with incHas (reg/shared.js: entries, groups, modifications, Cybernetics Mods); rules names.inc (fixed 2026-10-29: name guard bugs)"
   },
   "Body|Both|- Battle Dancer": {
    "s": "built",
@@ -23250,8 +23250,8 @@
    "where": "entry Purifying Cum (its data / registry record)"
   },
   "Body|Damage|- Fallen Magical Girl": {
-   "s": "gap",
-   "why": "Purifying Cum: never damages a Fallen Magical Girl: the code looks for an entry named \"Fallen Magical Girl\", which doesn't exist (it is a tier of Magical Girl Transformation) (Body read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/body.js Purifying Cum with fallenMG (reg/shared.js); rules names.fallenMG (fixed 2026-10-29: name guard bugs)"
   },
   "Body|Damage|- Undead": {
    "s": "built",
@@ -28482,8 +28482,8 @@
    "where": "entry Perfect Miasma Control (its data / registry record)"
   },
   "Soul|Perfect Miasma Control|- Sanitization": {
-   "s": "gap",
-   "why": "Perfect Miasma Control: Sanitization is a group, which the inc check (hasName) can't match (name guard, 2026-10-29; a bug, not fixed)"
+   "s": "built",
+   "where": "ui.js reqCheck reads inc with incHas (reg/shared.js: entries, groups, modifications, Cybernetics Mods); rules names.inc (fixed 2026-10-29: name guard bugs)"
   },
   "Soul|Fundamental Force Imbalance|Their interactions with Physical, Magic, and Vehement within the world is a bit distorted. A Resilie": {
    "s": "built",
@@ -28666,20 +28666,20 @@
    "where": "entry Magical Girl Transformation (its data / registry record)"
   },
   "Soul|Corruption Points Earned: +10|Sacratus | Inflicts Double Damage. Quadruple Damage if combined with Demonic or Undead. Instant Defe": {
-   "s": "gap",
-   "why": "Magical Girl Transformation: the Relic isn't on the sheet; becoming Fallen at Damned is a tier picked by hand; Fallen vs Pure (rolls ×2, damage taken ×2) isn't applied; and Sacratus / Cleanse / Purify / Exonerate never treat her as Fallen: the code looks for an entry named \"Fallen Magical Girl\", which doesn't exist (Fallen is this entry's tier) (Soul read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "more.js unholy() with fallenMG (reg/shared.js), read by Sacratus and reg/magic.js Cleanse / Purify / Exonerate; rules names.fallenMG, sample gap.fallenMG (fixed 2026-10-29: name guard bugs)"
   },
   "Soul|Corruption Points Earned: +10|Cleanse | Can be used as an Attack. Instantly reduces HP to Half (Rounded Down).": {
-   "s": "gap",
-   "why": "Magical Girl Transformation: the Relic isn't on the sheet; becoming Fallen at Damned is a tier picked by hand; Fallen vs Pure (rolls ×2, damage taken ×2) isn't applied; and Sacratus / Cleanse / Purify / Exonerate never treat her as Fallen: the code looks for an entry named \"Fallen Magical Girl\", which doesn't exist (Fallen is this entry's tier) (Soul read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "more.js unholy() with fallenMG (reg/shared.js), read by Sacratus and reg/magic.js Cleanse / Purify / Exonerate; rules names.fallenMG, sample gap.fallenMG (fixed 2026-10-29: name guard bugs)"
   },
   "Soul|Corruption Points Earned: +10|Purify | Can be used as an Attack. Instantly reduces HP to Half (Rounded Down) and inflicts Permanen": {
-   "s": "gap",
-   "why": "Magical Girl Transformation: the Relic isn't on the sheet; becoming Fallen at Damned is a tier picked by hand; Fallen vs Pure (rolls ×2, damage taken ×2) isn't applied; and Sacratus / Cleanse / Purify / Exonerate never treat her as Fallen: the code looks for an entry named \"Fallen Magical Girl\", which doesn't exist (Fallen is this entry's tier) (Soul read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "more.js unholy() with fallenMG (reg/shared.js), read by Sacratus and reg/magic.js Cleanse / Purify / Exonerate; rules names.fallenMG, sample gap.fallenMG (fixed 2026-10-29: name guard bugs)"
   },
   "Soul|Corruption Points Earned: +10|Exonerate | Instantly reduces HP for the Main Body to 1. All Other Body Parts are reduced to Zero.": {
-   "s": "gap",
-   "why": "Magical Girl Transformation: the Relic isn't on the sheet; becoming Fallen at Damned is a tier picked by hand; Fallen vs Pure (rolls ×2, damage taken ×2) isn't applied; and Sacratus / Cleanse / Purify / Exonerate never treat her as Fallen: the code looks for an entry named \"Fallen Magical Girl\", which doesn't exist (Fallen is this entry's tier) (Soul read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "more.js unholy() with fallenMG (reg/shared.js), read by Sacratus and reg/magic.js Cleanse / Purify / Exonerate; rules names.fallenMG, sample gap.fallenMG (fixed 2026-10-29: name guard bugs)"
   },
   "Soul|Super Mode Transformation|The Character can temporarily exceed their limits by tapping into the wealth of power sleeping insid": {
    "s": "built",
@@ -30002,8 +30002,8 @@
    "where": "entry Reserved Spirit (its data / registry record)"
   },
   "Soul|Reserved Spirit|Incompatible with Reckless Drive, Master of None, and Master of One.": {
-   "s": "gap",
-   "why": "Reserved Spirit: the data spells it Master of None but the entry is Master Of None, so the inc check never matches (name guard, 2026-10-29; a bug, not fixed)"
+   "s": "built",
+   "where": "ui.js reqCheck reads inc with incHas (reg/shared.js: entries, groups, modifications, Cybernetics Mods); rules names.inc (fixed 2026-10-29: name guard bugs)"
   },
   "Soul|Reckless Drive|Their more aggressive nature has them greatly prioritize Offense over Defense. All Offensive Rolls a": {
    "s": "built",
@@ -30014,8 +30014,8 @@
    "where": "entry Reckless Drive (its data / registry record)"
   },
   "Soul|Reckless Drive|Incompatible with Reserved Spirit, Master of None, Master of One.": {
-   "s": "gap",
-   "why": "Reckless Drive: the data spells it Master of None but the entry is Master Of None, so the inc check never matches (name guard, 2026-10-29; a bug, not fixed)"
+   "s": "built",
+   "where": "ui.js reqCheck reads inc with incHas (reg/shared.js: entries, groups, modifications, Cybernetics Mods); rules names.inc (fixed 2026-10-29: name guard bugs)"
   },
   "Soul|Special|The Character is naturally talented, rising above their peers with little effort.": {
    "s": "built",
@@ -30038,8 +30038,8 @@
    "where": "entry Special (its data / registry record)"
   },
   "Soul|Enemy|Incompatible with Master of None, Master of One, and Hard Worker.": {
-   "s": "gap",
-   "why": "Special: the data spells it Master of None but the entry is Master Of None, so the inc check never matches (name guard, 2026-10-29; a bug, not fixed)"
+   "s": "built",
+   "where": "ui.js reqCheck reads inc with incHas (reg/shared.js: entries, groups, modifications, Cybernetics Mods); rules names.inc (fixed 2026-10-29: name guard bugs)"
   },
   "Soul|Master of None|The Character is the definition of 'good enough'. All Offensive, Evasion, Barrier (Mana & Chastity),": {
    "s": "built",
@@ -32710,8 +32710,8 @@
    "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
   },
   "Soul|Increased Size|Incompatible with Power Armor.": {
-   "s": "gap",
-   "why": "Transformative Mech Suit: Power Armor is an item modification (Power Armor Upgrade), which the inc check can't match (name guard, 2026-10-29; a bug, not fixed)"
+   "s": "built",
+   "where": "ui.js reqCheck reads inc with incHas (reg/shared.js: entries, groups, modifications, Cybernetics Mods); rules names.inc (fixed 2026-10-29: name guard bugs)"
   },
   "Soul|Corruption Points Earned: +2 Per Tattoo|Special Tattoos can be etched into their Body, boosting Any One Offensive or Reactionary Roll at the": {
    "s": "built",
@@ -33742,8 +33742,8 @@
    "where": "entry Hard Worker (its data / registry record)"
   },
   "Soul|Enemy|Incompatible with Master of None, Master of One, and Special.": {
-   "s": "gap",
-   "why": "Hard Worker: the data spells it Master of None but the entry is Master Of None, so the inc check never matches (name guard, 2026-10-29; a bug, not fixed)"
+   "s": "built",
+   "where": "ui.js reqCheck reads inc with incHas (reg/shared.js: entries, groups, modifications, Cybernetics Mods); rules names.inc (fixed 2026-10-29: name guard bugs)"
   },
   "Soul|Master of One|This Character has extensively trained themselves to use a perfected form of One Offensive, Evasion,": {
    "s": "built",
@@ -33754,8 +33754,8 @@
    "where": "entry Master of One (its data / registry record)"
   },
   "Soul|Master of One|- Master of None": {
-   "s": "gap",
-   "why": "Master of One: the data spells it Master of None but the entry is Master Of None, so the inc check never matches (name guard, 2026-10-29; a bug, not fixed)"
+   "s": "built",
+   "where": "ui.js reqCheck reads inc with incHas (reg/shared.js: entries, groups, modifications, Cybernetics Mods); rules names.inc (fixed 2026-10-29: name guard bugs)"
   },
   "Soul|Master of One|- Reserved Spirit": {
    "s": "built",
@@ -38558,16 +38558,16 @@
    "where": "entry Event Horizon (its data / registry record)"
   },
   "Magic|Event Horizon|Due to the increased pull, Characters with Lead Weight or Clawed Feet will require the following Add": {
-   "s": "gap",
-   "why": "Event Horizon: the code looks for an entry named Clawed Feet (a type of Dangerous Claws), so the +1 AP never applies (name guard, 2026-10-29; a bug, not fixed)"
+   "s": "built",
+   "where": "reg/magic.js Event Horizon turnStart with clawedFeet (reg/shared.js); rules names.clawedFeet (fixed 2026-10-29: name guard bugs)"
   },
   "Magic|Event Horizon|Lead Weight | 1 AP Per Turn or Immovable Effect.": {
    "s": "built",
    "where": "entry Event Horizon (its data / registry record)"
   },
   "Magic|Event Horizon|Clawed Feet | +1 Additional AP Per Turn.": {
-   "s": "gap",
-   "why": "Event Horizon: the code looks for an entry named Clawed Feet (a type of Dangerous Claws), so the +1 AP never applies (name guard, 2026-10-29; a bug, not fixed)"
+   "s": "built",
+   "where": "reg/magic.js Event Horizon turnStart with clawedFeet (reg/shared.js); rules names.clawedFeet (fixed 2026-10-29: name guard bugs)"
   },
   "Magic|Singularity|Active | Neutral Action | AP Cost: 1 | Requires Gravity Well | Increases Spell Tier Of Gravity Well ": {
    "s": "built",

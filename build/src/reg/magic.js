@@ -257,7 +257,7 @@ REG("Ethereal",{
 REG("Event Horizon",{
   order:20,
   // Near an Event Horizon at the start of their turn: Lead Weight costs 1 AP (unless Immovable), Clawed Feet 1 AP more, or they are pulled in
-  always: {turnStart(st,notes){ const H=TABS.find(t=>t!==st&&fxNamed(t,"Event Horizon")&&rangeBetween(st,t)==="Near"); if(!H||fxNamed(st,"Immoveable")) return; const n=(hasName(st,"Lead Weight")?1:0)+(hasName(st,"Clawed Feet")?1:0); if(!n) return;
+  always: {turnStart(st,notes){ const H=TABS.find(t=>t!==st&&fxNamed(t,"Event Horizon")&&rangeBetween(st,t)==="Near"); if(!H||fxNamed(st,"Immoveable")) return; const n=(hasName(st,"Lead Weight")?1:0)+(clawedFeet(st)?1:0); if(!n) return;
     if((st.cur.ap|0)>=n){ st.cur.ap-=n; notes.push("Event Horizon: −"+n+" AP to resist the pull"); } else notes.push("Event Horizon: not enough AP to resist, pulled into the Gravity Well"); }},
   ability: {cost:{AP:1},toggle:()=>!!fxNamed(ST,"Event Horizon"),use:()=>{ const o=fxNamed(ST,"Event Horizon"); if(o){ removeEffect(ST,o.id); return "Event Horizon off"; } addEffect(ST,{name:"Event Horizon",src:"Gravity Well",flags:{horizon:1},note:"Spells, thrown items and ranged attacks made Near the Gravity Well can only target the one who made them. Lead Weight / Clawed Feet need extra AP to resist the pull."}); return "Event Horizon: nothing can leave"; }}
 });

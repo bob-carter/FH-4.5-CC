@@ -77,7 +77,7 @@ function bondSensSpread(total,mana){ const out=[]; bondsOf(ST,"Forced Bond").for
 
 // ======================= CASTING OPTIONS =======================
 // characters Sacratus hits harder (the Sacratus record's imbue and damage)
-const UNHOLY=["Fallen Magical Girl","Undead","Demonic"], unholy=st=>UNHOLY.some(n=>hasName(st,n));
+const UNHOLY=["Undead","Demonic"], unholy=st=>fallenMG(st)||UNHOLY.some(n=>hasName(st,n));   // and a Fallen Magical Girl
 
 // ======================= ITEMS =======================
 // Held items sit on a limb (o.slot): an Arm, Tail, Long Tongue or Tentacle (Legs with rule legWeapons, the mouth with mouthWeapon), one item
@@ -150,7 +150,7 @@ function scavenge(){ let cat=rnd(6); while(cat===6) cat=rnd(6); const wt=rnd(6);
 const GREMLIN=[["Loop",20,"Tech repeats its last action; Struggle Roll to avoid hitting themselves or an ally"],["Crossed Wires",40,"Tech only usable with an Offensive Roll the Hacker picks"],["Resource Mismanagement",60,"Actions with the Tech cost double AP and Mana"],["Power Off",80,"Tech disabled (Frame / R.A.P.E / Mech / Tool characters can't act except Resistance and Restart)"],
   ["Trash Bin",10,"Traits of the Tech disabled; recordings wiped"],["Malfunction",30,"Failed actions with the Tech deal 5 damage to it"],["Memory Leak",50,"Every action with the Tech: cumulative −5"],["Hazard",70,"Every action with the Tech: 10 Physical Damage to the part it's equipped to"],
   ["GIGO",30,"The Hacker's d100 is the Roll Strength of every Tech roll"],["Toggle Trouble",50,"The Hacker toggles anything on or off"],["Drained Batteries",70,"Mana Battery loses 20% of its max once per turn"],["BSOD",90,"Tech crashes: disabled, and they lose half their current Total HP"]];
-const VIRUS={Cybernetics:"Resistance and MR penalties from Mods doubled","Metallic Frame":"All Sensitivity Rolls doubled","R.A.P.E":"Sensitivity Rolls they cause are halved","Transformative Mech Suit":"Locked in Compact Mode","Power Armor":"Mana Battery costs quadrupled","War Trophy":"Sensitivity locked to d10","Perverse Palladium":"Tool Damage Negation disabled","Battery Bitch":"Positive MR becomes a Mana loss"};
+const VIRUS={Cybernetics:"Resistance and MR penalties from Mods doubled","Metallic Frame":"All Sensitivity Rolls doubled","Refined Automatonic Pacification Equipment (R.A.P.E)":"Sensitivity Rolls they cause are halved","Transformative Mech Suit":"Locked in Compact Mode","Power Armor":"Mana Battery costs quadrupled","War Trophy":"Sensitivity locked to d10","Perverse Palladium":"Tool Damage Negation disabled","Battery Bitch":"Positive MR becomes a Mana loss"};
 const techOf=t=>Object.keys(VIRUS).find(n=>hasName(t,n))||(t.items.some(o=>/Power Armor/.test(itemName(o)))?"Power Armor":"");
 
 // viruses tick: Multipartite True Damage, Companion bonus grows

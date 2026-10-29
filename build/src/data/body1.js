@@ -19,7 +19,7 @@ X("Magically Trained",{},{t:[["I",{TPM:1,RES:5,ESC:-5,STR:-5,GRA:-5}],["II",{TPM
 X("Blank Slate: Form",{},{fl:{blank:"Form"}});
 X("Hyper Sensitive Body",{},{v:["Modifier",0,20],t:[["MM bonus",{},{SEN_NE:"V",MM:"V*10"}],["MR bonus",{},{SEN_NE:"V",MR:"V*2"}]]});
 X("Living Plushie",{"HPbase*":2,"MMbase*":2,"EVA/":2});
-X("Handicapped",{},{t:[["Missing Arm (single)",{AP:-1}],["Missing Arms (both)",{AP:-1}],["Missing Leg (single)",{}],["Missing Legs (both)",{}]],inc:"Multi-Armed,Armless,Cybernetics: Arm Mod"});
+X("Handicapped",{},{t:[["Missing Arm (single)",{AP:-1}],["Missing Arms (both)",{AP:-1}],["Missing Leg (single)",{}],["Missing Legs (both)",{}]],inc:"Multi-Armed,Armless,Cybernetics: Arm Mod,Cybernetics: Leg Mod"});
 X("Beauty & Brawns",{},{fl:{anySec:"Form"}});
 X("Please Be Gentle",{},{req:"Dainty|Delicate|Porcelain Doll",fl:{sensDmgHalf:1}});
 X("Attractive Privilege",{},{req:"Dainty|Delicate|Porcelain Doll"});

@@ -1,6 +1,17 @@
 // ======================= REGISTRY: SHARED HELPERS =======================
 // Small helpers several records use. Entry-specific helpers sit above their record in the book files.
 const recOf=(st,n)=>st.chars.concat(st.traits).find(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].n===n);
+// a Fallen Magical Girl: Magical Girl Transformation at its Fallen tier (there is no entry of that name)
+const fallenMG=st=>{ const o=recOf(st,"Magical Girl Transformation"); return !!o&&(o.tier|0)===1; };
+// Clawed Feet: Dangerous Claws of the Feet (or Both) type (there is no entry of that name)
+const clawedFeet=st=>{ const o=recOf(st,"Dangerous Claws"); return !!o&&/^(Feet|Both)/.test((tierOf(BYKEY[o.key],o,1)||[""])[0]); };
+// an entry's inc list: an entry name, a group of entries (Sanitization), a modification on one of their items
+// (Power Armor Upgrade) or "Cybernetics: <group> Mod" (any Mod of that group installed)
+function incHas(st,n){ if(hasName(st,n)) return true;
+  if(st.chars.concat(st.traits).some(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].g===n)) return true;
+  if(st.items.concat(st.clothes||[]).some(o=>(o.mods||[]).some(m=>m&&m.n===n))) return true;
+  const m=n.match(/^Cybernetics: (\w+) Mod$/); if(m){ const o=recOf(st,"Cybernetics"); const cy=o?(advOf(o,BYKEY[o.key]).cy||{}):{}; return Object.entries(cy).some(([k,v])=>(v|0)>0&&k.split("|")[1]===m[1]); }
+  return false; }
 // Items (Item registry plan): the record's static `item` properties, and lookups by name over the equipped copies
 function itemRec(e){ const R=e&&REGS[e.n]; return (R&&R.item)||{}; }
 function itemIs(o,flag){ return !!itemRec(o&&BYKEY[o.key])[flag]; }
