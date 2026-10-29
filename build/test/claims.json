@@ -11302,7 +11302,7 @@
   },
   "Items|Headphones|Feel the rhythm! Listening to beats can help the Character groove their way to victory by improving ": {
    "s": "gap",
-   "why": "Earwear: opponents removing Earplugs with a Grapple; Headphones' Trait boosts (the partial table)"
+   "why": "Earwear: Headphones keep Sensational Dancer's rhythm; Battle Dancer's +3 Leg AP, The Art of War's Dance Traits and Whirlwind Dance's all body parts aren't applied (voice system, v0.5.9.0)"
   },
   "Items|Sensational Dancer|Her sexual rhythm cannot be stopped! No Penalty will be received when Targeted with a Successful Att": {
    "s": "gap",
@@ -11310,15 +11310,15 @@
   },
   "Items|Battle Dancer|Their footwork is the hottest around! AP for Legs increased to +3.": {
    "s": "gap",
-   "why": "Earwear: opponents removing Earplugs with a Grapple; Headphones' Trait boosts (the partial table)"
+   "why": "Earwear: Headphones keep Sensational Dancer's rhythm; Battle Dancer's +3 Leg AP, The Art of War's Dance Traits and Whirlwind Dance's all body parts aren't applied (voice system, v0.5.9.0)"
   },
   "Items|The Art of War|The line between their dancing and combat skills has become indistinguishable. Any Custom Traits lab": {
    "s": "gap",
-   "why": "Earwear: opponents removing Earplugs with a Grapple; Headphones' Trait boosts (the partial table)"
+   "why": "Earwear: Headphones keep Sensational Dancer's rhythm; Battle Dancer's +3 Leg AP, The Art of War's Dance Traits and Whirlwind Dance's all body parts aren't applied (voice system, v0.5.9.0)"
   },
   "Items|Whirlwind Dance|Their movements are like a blur! They can Target Multiple Opponents within a Group and All Body Part": {
    "s": "gap",
-   "why": "Earwear: opponents removing Earplugs with a Grapple; Headphones' Trait boosts (the partial table)"
+   "why": "Earwear: Headphones keep Sensational Dancer's rhythm; Battle Dancer's +3 Leg AP, The Art of War's Dance Traits and Whirlwind Dance's all body parts aren't applied (voice system, v0.5.9.0)"
   },
   "Items|Hat|Passive | Over Adornment | Weight: Light | OD: 5/5": {
    "s": "built",
@@ -11854,19 +11854,19 @@
   },
   "Items|Megaphone|- Ronove: Dictate": {
    "s": "gap",
-   "why": "Megaphone: its voice-range effect isn't built; instead its record is wired as Cheer Gear (Sustained Spells paid with AP), which the rulebook doesn't give it (Items read claim by claim, 2026-10-29)"
+   "why": "Megaphone: Sticks & Stones, High-Pitched Shriek and Debilitating Roar reach everyone; Command, Task, Triggered and Ronove: Dictate aren't rolls on the sheet, so their range isn't changed (voice system, v0.5.9.0)"
   },
   "Items|Megaphone|- Command": {
    "s": "gap",
-   "why": "Megaphone: its voice-range effect isn't built; instead its record is wired as Cheer Gear (Sustained Spells paid with AP), which the rulebook doesn't give it (Items read claim by claim, 2026-10-29)"
+   "why": "Megaphone: Sticks & Stones, High-Pitched Shriek and Debilitating Roar reach everyone; Command, Task, Triggered and Ronove: Dictate aren't rolls on the sheet, so their range isn't changed (voice system, v0.5.9.0)"
   },
   "Items|Megaphone|- Task": {
    "s": "gap",
-   "why": "Megaphone: its voice-range effect isn't built; instead its record is wired as Cheer Gear (Sustained Spells paid with AP), which the rulebook doesn't give it (Items read claim by claim, 2026-10-29)"
+   "why": "Megaphone: Sticks & Stones, High-Pitched Shriek and Debilitating Roar reach everyone; Command, Task, Triggered and Ronove: Dictate aren't rolls on the sheet, so their range isn't changed (voice system, v0.5.9.0)"
   },
   "Items|Megaphone|- Triggered": {
    "s": "gap",
-   "why": "Megaphone: its voice-range effect isn't built; instead its record is wired as Cheer Gear (Sustained Spells paid with AP), which the rulebook doesn't give it (Items read claim by claim, 2026-10-29)"
+   "why": "Megaphone: Sticks & Stones, High-Pitched Shriek and Debilitating Roar reach everyone; Command, Task, Triggered and Ronove: Dictate aren't rolls on the sheet, so their range isn't changed (voice system, v0.5.9.0)"
   },
   "Items|Banner|Passive | Weight: Medium | Held | OD: 1/1": {
    "s": "built",
@@ -15534,7 +15534,7 @@
   },
   "Items|Obedience Collar|Only One Suggestion per Turn. Opponent must be Near.": {
    "s": "gap",
-   "why": "Obedience Collar: no behaviour (Placement, Roll Strength and Special Key pairing work; its commands (d100, the Hypnotic Suggestion table) are not automated (its name only appears in the Special Key's list).)"
+   "why": "Obedience Collar: one suggestion per turn is kept; the Opponent being Near isn't checked (voice system, v0.5.9.0)"
   },
   "Items|Obedience Collar|Cannot be used on if the Character's Mouth is being Penetrated. Can only be used Once per Turn.": {
    "s": "gap",
@@ -20787,11 +20787,11 @@
   },
   "Body|Requires Agreeable, Subservient, or Beta|Come Get Some | Affects Character if Ally is Targeted.": {
    "s": "gap",
-   "why": "Codependency: the increased potency of voice effects on them isn't applied (the partial table)"
+   "why": "Codependency: Come Get Some (taunts the whole group already), Seductive Whisper's second Sensitivity Roll and Help Me's extra AP aren't applied (voice system, v0.5.9.0)"
   },
   "Body|Requires Agreeable, Subservient, or Beta|Seductive Whisper | Two Sensitivity Rolls.": {
    "s": "gap",
-   "why": "Codependency: the increased potency of voice effects on them isn't applied (the partial table)"
+   "why": "Codependency: Come Get Some (taunts the whole group already), Seductive Whisper's second Sensitivity Roll and Help Me's extra AP aren't applied (voice system, v0.5.9.0)"
   },
   "Body|Requires Agreeable, Subservient, or Beta|Attack Order | Double Bonuses.": {
    "s": "built",
@@ -20811,7 +20811,7 @@
   },
   "Body|Requires Agreeable, Subservient, or Beta|Help Me | Waste Extra 1 AP using helpful Spells on Opponents.": {
    "s": "gap",
-   "why": "Codependency: the increased potency of voice effects on them isn't applied (the partial table)"
+   "why": "Codependency: Come Get Some (taunts the whole group already), Seductive Whisper's second Sensitivity Roll and Help Me's extra AP aren't applied (voice system, v0.5.9.0)"
   },
   "Body|Requires Agreeable, Subservient, or Beta|Command | Each Success will give -10 Resistance against future Commands. Penalties are Cumulative an": {
    "s": "gap",
@@ -21307,7 +21307,7 @@
   },
   "Body|Spiral Pupils|Help Me | Opponents can be forced to Cast Two Spells.": {
    "s": "gap",
-   "why": "Spiral Pupils: the listed improvements (besides Hypnagogic Tone and Hibernate) and cancelling on Evasion / Shield / Barrier aren't applied (the partial table)"
+   "why": "Spiral Pupils: Help Me's two Spells, Heart Knight as an Immediate Spell, Task's no-recovery and Triggered's permanent −1 Resistance aren't applied (voice system, v0.5.9.0)"
   },
   "Body|Spiral Pupils|Hibernate | Additional +1 Stage Advancement if the Opponent Rolls below 50.": {
    "s": "built",
@@ -21315,7 +21315,7 @@
   },
   "Body|Spiral Pupils|Heart Knight | Can be Cast as an Immendate Spell that lasts until the Battle has Ended or they Remov": {
    "s": "gap",
-   "why": "Spiral Pupils: the listed improvements (besides Hypnagogic Tone and Hibernate) and cancelling on Evasion / Shield / Barrier aren't applied (the partial table)"
+   "why": "Spiral Pupils: Help Me's two Spells, Heart Knight as an Immediate Spell, Task's no-recovery and Triggered's permanent −1 Resistance aren't applied (voice system, v0.5.9.0)"
   },
   "Body|Spiral Pupils|Brainwashing Headphones | Penalties are Doubled.": {
    "s": "gap",
@@ -21331,11 +21331,11 @@
   },
   "Body|Spiral Pupils|Task | HP, Mana, and SP cannot be Recovered by Any Means until the Task is Completed or Canceled.": {
    "s": "gap",
-   "why": "Spiral Pupils: the listed improvements (besides Hypnagogic Tone and Hibernate) and cancelling on Evasion / Shield / Barrier aren't applied (the partial table)"
+   "why": "Spiral Pupils: Help Me's two Spells, Heart Knight as an Immediate Spell, Task's no-recovery and Triggered's permanent −1 Resistance aren't applied (voice system, v0.5.9.0)"
   },
   "Body|Spiral Pupils|Triggered | Every Successful Activation will lower Resistance by -1. This is Permanent until Trigger": {
    "s": "gap",
-   "why": "Spiral Pupils: the listed improvements (besides Hypnagogic Tone and Hibernate) and cancelling on Evasion / Shield / Barrier aren't applied (the partial table)"
+   "why": "Spiral Pupils: Help Me's two Spells, Heart Knight as an Immediate Spell, Task's no-recovery and Triggered's permanent −1 Resistance aren't applied (voice system, v0.5.9.0)"
   },
   "Body|Spiral Pupils|Both Characters must be able to see each other. Those who are Headless or have Blind Savant are outr": {
    "s": "built",

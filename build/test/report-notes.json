@@ -1462,13 +1462,13 @@
   ],
   [
    "Codependency",
-   "Ally gifts (Mana, Attack Order, Positive Reinforcement) are doubled.",
-   "The increased potency of voice effects on her."
+   "Ally gifts doubled; Hypnotic Suggestion needs two Resistance Rolls; Sticks & Stones 10; Honeyed Words halved; Hypnagogic Tone doubled; Command −10 per success; Task −10; Triggered doubled.",
+   "Come Get Some, Seductive Whisper and Help Me."
   ],
   [
    "Spiral Pupils",
-   "Blocks Attacks; Hypnagogic Tone −10 and Hibernate +1 stage applied.",
-   "The other listed improvements and cancelling on Evasion / Shield / Barrier."
+   "Blocks Attacks; ends on a roll they must Evade; Hypnotic Suggestion +1 AP to resist; Honeyed Words 3 turns; Hypnagogic Tone −10; Hibernate +1 stage; Brainwashing Headphones doubled; Collar d200; Command halved.",
+   "Help Me, Heart Knight, Task and Triggered."
   ],
   [
    "Pasteurization",
@@ -1586,11 +1586,6 @@
    "Pieces must be unlocked before they can be placed."
   ],
   [
-   "Brainwashing Headphones",
-   "Each turn: Resistance against its Roll Strength or +1 Sensitivity / −2 Escape more (gone when removed).",
-   "The Triggered Curse amplification."
-  ],
-  [
    "Consumable Connoisseur",
    "Uses and AP by type and weight; HP / Mana / PP, a Status Effect, and the Lingering stat / roll effects (the last one sets the duration of all); gags block it; fed to a willing ally.",
    "Lasting (Characteristic) effects, force-feeding an Opponent with Violate, Toxin and Elemental effects, Item Proficiency's AP change."
@@ -1627,8 +1622,8 @@
   ],
   [
    "Earwear",
-   "Earplugs negate the listed voice and sound effects; Earmuffs prevent Frigid / Chilled.",
-   "Headphones' Trait boosts; opponents removing Earplugs with a Grapple."
+   "Earplugs negate voice effects and come out on a Grapple; Earmuffs prevent Frigid / Chilled; Headphones keep Sensational Dancer's rhythm.",
+   "Headphones' Battle Dancer, The Art of War and Whirlwind Dance boosts."
   ],
   [
    "Hat",

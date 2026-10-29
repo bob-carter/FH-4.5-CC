@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.5.8.0",
+  "version": "0.5.9.0",
   "changelog": [
+    {
+      "v": "0.5.9.0",
+      "date": "2026-10-29",
+      "notes": [
+        "Voice and suggestion: Hypnotic Suggestion's suggestion table (each suggestion's margin and effect), Obedience Collar orders for anyone (d100; Hypnotic Suggestion owners use the strengthened table)",
+        "Codependency, Spiral Pupils, Megaphone (reaches everyone; no longer Cheer Gear), Earplugs pulled out by a Grapple, Headphones keep Sensational Dancer's rhythm, Brainwashing Headphones permanent on a Triggered character",
+        "Defeat conditions: Undead, Avatar, Off With Their Head and Tentacle Abomination",
+        "Fixes: Fallen Magical Girl now counts as unholy; Event Horizon reads Clawed Feet; incompatibility lists match groups, modifications and Cybernetics Mods; Master Of None spelling; Virtual Illness finds R.A.P.E"
+      ]
+    },
     {
       "v": "0.5.8.0",
       "date": "2026-10-29",

@@ -1,1 +1,1 @@
-{"total":2425,"match":2425,"bad":[],"fresh":[],"gone":[]}
+{"total":2425,"match":2423,"bad":[{"id":"Item:Obedience Collar|H","step":"entry action","i":13,"what":["state","log"],"err":"","was":""},{"id":"Item:Obedience Collar|E","step":"entry action","i":13,"what":["state","log"],"err":"","was":""}],"fresh":[],"gone":[]}

@@ -1317,5 +1317,138 @@
    "b": "Body",
    "q": "In order to Defeat / Kill a Hydra Type, the Opponent must lower Every Tentacle to Zero HP."
   }
+ ],
+ "voice.hypno": [
+  {
+   "b": "Magic",
+   "q": "Failing the Roll will result in the Opponent losing their Next Turn and following their instructions."
+  },
+  {
+   "b": "Magic",
+   "q": "Present | -5 To All Future Struggle Rolls Against Character. Can Stack. | Opponent Roll +4 => Character Roll"
+  },
+  {
+   "b": "Magic",
+   "q": "No Barrier | Chastity Barrier Disabled. Restored After Battle. | Opponent Roll +22 => Character Roll"
+  },
+  {
+   "b": "Magic",
+   "q": "Damn Ally | Forces Opponent to waste a Turn making Curse Rolls against their Allies. | Opponent Roll +34 => Character Roll"
+  },
+  {
+   "a": "\"All Future\" Struggle / Evasion penalties from Present and Allow Touching last until the battle ends (the sheet clears them at battle end)."
+  },
+  {
+   "b": "Magic",
+   "q": "A Character can attempt to compel an Opponent to do their bidding. … Anything Non-Sexual | N/A | Opponent Roll => Character Roll … Remove Clothing | Remove One Clothing Item. … Present | -5 … Masturbate | Make A Pussy or Cock Sensitivity Roll With -10 Modifier. … Allow Touching | -5 … Handjob | Allows Character … Boobjob | … Blowjob | … Hotdogging | … Cock Teasing | … Ass Pounding | … No Barrier | … Raw Sex | … Attack Ally | … Restrain Ally | … Pleasure Ally | … Fuck Ally | … Damn Ally |"
+  }
+ ],
+ "voice.collar": [
+  {
+   "b": "Items",
+   "q": "Allows Any Character without Hypnotic Suggestion to make commands to Any Opponent wearing the Collar. Any command given to a Collared Opponent will always be Rolled with a 100 Sided Dice regardless of their Dice Size."
+  },
+  {
+   "b": "Items",
+   "q": "Damn Ally | Forces Opponent to waste a Turn making Curse Rolls against their Allies. | Opponent Roll => Character Roll"
+  },
+  {
+   "b": "Items",
+   "q": "A metal collar with a derogatory word engraved on it. … Remove Clothing | Remove One Clothing Item. … Present | -5 … Masturbate | Make A Pussy or Cock Sensitivity Roll With -10 Modifier. … Allow Touching | -5 … Handjob | Allows Character … Boobjob | … Blowjob | … Hotdogging | … Cock Teasing | … Ass Pounding | … No Barrier | … Raw Sex | … Attack Ally | … Restrain Ally | … Pleasure Ally | … Fuck Ally | … Damn Ally |"
+  },
+  {
+   "b": "Items",
+   "q": "Anything Non-Sexual | N/A | Opponent Roll - 34 => Character Roll"
+  },
+  {
+   "b": "Body",
+   "q": "Obedience Collar | Orders given to a Collared Opponent will be Rolled with a 200 Sided Dice."
+  },
+  {
+   "b": "Items",
+   "q": "Cannot be used on if the Character’s Mouth is being Penetrated. Can only be used Once per Turn."
+  }
+ ],
+ "voice.codependency": [
+  {
+   "b": "Body",
+   "q": "Hypnotic Suggestion | Must make Two Successful Resistance Rolls."
+  },
+  {
+   "b": "Body",
+   "q": "Sticks & Stones | 10 Damage."
+  },
+  {
+   "b": "Body",
+   "q": "Honeyed Words | Resistance Roll is Halved (Rounded Down)."
+  },
+  {
+   "b": "Body",
+   "q": "Hypnagogic Tone | Resistance Penalty is Doubled."
+  },
+  {
+   "b": "Body",
+   "q": "Task | -10 Resistance while Active."
+  },
+  {
+   "b": "Body",
+   "q": "Command | Each Success will give -10 Resistance against future Commands. Penalties are Cumulative and Remain until Failing."
+  },
+  {
+   "b": "Body",
+   "q": "Triggered | Effects are Doubled."
+  }
+ ],
+ "voice.spiral": [
+  {
+   "b": "Body",
+   "q": "Any situation that would require the Opponent to defend themselves with an Evasion, Shield, or Barrier Roll will Cancel the Effects of Spiral Pupils."
+  },
+  {
+   "b": "Body",
+   "q": "Hypnotic Suggestion | Resistance Rolls from Opponents Cost an Additional +1 AP."
+  },
+  {
+   "b": "Body",
+   "q": "Honeyed Words | Opponents feel compelled to remain Near them for 3 Turns."
+  },
+  {
+   "b": "Body",
+   "q": "Brainwashing Headphones | Penalties are Doubled."
+  },
+  {
+   "b": "Body",
+   "q": "Look into my Eyes. The following are Improved when used alongside Spiral Pupils."
+  },
+  {
+   "b": "Body",
+   "q": "Command | Resistance Rolls from Opponents are Halved (Rounded Down)."
+  }
+ ],
+ "voice.megaphone": [
+  {
+   "b": "Items",
+   "q": "This will amplify their Voice immensely, increasing the range of the following to indiscriminately effect All Allies and Opponents:"
+  },
+  {
+   "b": "Items",
+   "q": "- Sticks & Stones - High-Pitched Shriek - Draconic Spirit: Debilitating Roar"
+  }
+ ],
+ "voice.earwear": [
+  {
+   "b": "Items",
+   "q": "Opponents can Remove their Earplugs by Targeting them with a Grapple Roll."
+  },
+  {
+   "b": "Items",
+   "q": "Her sexual rhythm cannot be stopped! No Penalty will be received when Targeted with a Successful Attack, Lewd, Struggle, Escape, or Violate Roll from her Opponent."
+  }
+ ],
+ "voice.brainwash": [
+  {
+   "b": "Items",
+   "q": "If the Opponent is afflicted with the Triggered Curse, the Headphones will instead directly speak the phrases needed to activate the Curse and amplify its effect. The Same Penalties from above will apply except the effects are made permanent."
+  }
  ]
 }

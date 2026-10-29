@@ -200,7 +200,8 @@ function recvAdj(type,d,p){ if(!auto("recvMods")) return {d,txt:""}; if(regRule(
 // the roller's own die (Willing Ejaculation reads it when a Cock / Tentacle Lewd or Violate lands)
 const WILLING_PCT=[20,20,40,40,60,60,80,80,100];
 function willingChance(A,p){ if(!A||!p.rawDice||A.ejac&&A.ejac.refractory>0) return ""; const r=A.cur.ejacRun&&A.cur.ejacRun.part===p.using?A.cur.ejacRun:{part:p.using,n:0}; r.n++; A.cur.ejacRun=r;
-  const pct=WILLING_PCT[Math.min(8,r.n-1)], hit=pct>=100||p.rawRoll>p.rawDice*(1-pct/100); if(!hit) return "";
+  const pct=Math.min(100,WILLING_PCT[Math.min(8,r.n-1)]+(A.cur.ejacBoost|0)), hit=pct>=100||p.rawRoll>p.rawDice*(1-pct/100); if(!hit) return "";
+  delete A.cur.ejacBoost;   /* Handjob (Hypnotic Suggestion): one roll's chance 20 % higher */
   A.prompts=A.prompts||[]; A.prompts.push({id:uid(),title:"Willing Ejaculation",text:"Your "+p.using+"'s roll "+p.rawRoll+" (d"+p.rawDice+") is in the top "+pct+" % for roll "+r.n+" in a row with it: you can Ejaculate (Willing), or Delay it for 0 AP.",btns:[{label:"Ejaculate",fn:"willingEjac"},{label:"Delay (0 AP)",fn:"willingDelay"}]});
   return " · "+tabName(A)+": Willing Ejaculation chance (top "+pct+" %)"; }
 // a Horde and a roll's reach (Base Mechanics, Reaction Against …): Status Effects from Dense Single-Target (Small only), AOE (Small / Medium),
@@ -332,6 +333,8 @@ const ENC_ACT={
     if(k==="EVA"&&ST.status.some(s=>s.name==="Broken"&&/Leg/.test(s.part||""))&&auto("abilityCost")){ if((ST.cur.ap|0)<1){ note("A Broken Leg: Evading costs 1 AP."); return; } ST.cur.ap--; log("Broken Leg","Evading costs 1 AP"); }
     if(p.defDice&&p.defDice[k]===0){ log("✕ "+RNAME[k]+" disabled","its dice size went below d10 against "+p.from); commit(); return; }   // Inferiority
     // Indomitable: Resistance stands in for Evasion / Escape / Struggle (not when those are disabled); Attacks are met with its reaction instead
+    // a Resistance Roll that costs AP (Spiral Pupils on Hypnotic Suggestion: p.resAP)
+    if(k==="RES"&&p.resAP&&auto("abilityCost")){ if((ST.cur.ap|0)<p.resAP){ note("Resisting this costs "+p.resAP+" AP."); return; } ST.cur.ap-=p.resAP; log("Resistance costs AP",p.resAP+" AP (Spiral Pupils)"); }
     const indo=["EVA","ESC","STR"].includes(k)&&regRule(ST,"indomitable"); if(indo&&C.dice.disabled.has(k)){ log("✕ "+RNAME[k]+" disabled","Indomitable: Resistance can't stand in for it"); commit(); return; } if(indo&&k==="EVA"&&["ATT","SPELL"].includes(p.type)){ note("Indomitable doesn't dodge: use its reaction (Resistance negates the damage)."); return; }
     const keep={type:R.type,part:R.part,vs:R.vs,override:R.override,ovr:R.ovr}; R.type=indo?"RES":k; R.vs=""; if(C.parts.some(x=>x.n===p.part)&&k==="ESC") R.part=p.part; if(p.defDice&&p.defDice[k]){ R.override=true; R.ovr=p.defDice[k]; } const prev=R.lastC; R.noBonus=k==="EVA"&&!!p.noEvaBonus; R.vsKind=defKinds(p); doCombatRoll(); delete R.noBonus; delete R.vsKind; Object.assign(R,keep);
     if(R.lastC===prev){ commit(); return; } const t=evaHalfOf(p,k,R.lastC.total); let win=p.under?t<p.total:ST.id.type==="Enemy"?t>p.total:t>=p.total;
@@ -341,7 +344,7 @@ const ENC_ACT={
     { const A0=tabOf(p.fromId), rv=[ST,A0].filter(x=>x&&fxFlag(x,"reverse")); if(rv.length%2){ win=!win; log(fxFlag(rv[0],"reverse").name,rv.map(tabName).join(", ")+": the contest's result is reversed"); } }   // a reverse effect on either side flips the contest
     if(k==="EVA"&&!win&&R.lastC.top&&regRule(ST,"swagger")){ win=true; log("Swagger","Top 20% Evasion: automatic success"); }
     if(k==="EVA"&&p.type==="GRA"&&/Arm|Leg/.test(p.part)&&R.lastC.bot&&regRule(ST,"squeezingHug")){ const A=tabOf(p.fromId); if(A){ const lim=/Arm/.test(p.part)?/Arm/:/Leg/; computeFor(A).parts.filter(x=>lim.test(x.n)).forEach(x=>{ A.bound[x.n]=true; (A.boundBy=A.boundBy||{})[x.n]={by:TAB_ID(ST),name:tabName(ST)}; (A.boundStr=A.boundStr||{})[x.n]=50; }); log("Squeezing Hug",tabName(A)+"'s "+(/Arm/.test(p.part)?"Arms":"Legs")+" are Bound"); } }
-    { const need=p.clingy===2?3:2; if(win&&k==="RES"&&p.clingy&&(p.res1|0)<need-1){ p.res1=(p.res1|0)+1; p.tried.push("Resistance "+t+" ("+p.res1+" of "+need+")"); log("Clingy Miasma",(need-p.res1)+" more successful Resistance Roll"+(need-p.res1>1?"s are":" is")+" needed"); commit(); return; } }
+    { const need=p.resNeed||(p.clingy===2?3:2); if(win&&k==="RES"&&(p.clingy||p.resNeed)&&(p.res1|0)<need-1){ p.res1=(p.res1|0)+1; p.tried.push("Resistance "+t+" ("+p.res1+" of "+need+")"); log(p.resWhy||"Clingy Miasma",(need-p.res1)+" more successful Resistance Roll"+(need-p.res1>1?"s are":" is")+" needed"); commit(); return; } }
     if(win){ takeIncoming(p.id); log("Defended against "+p.from+"'s "+p.label,RNAME[k]+" "+t+" vs "+p.total+": negated"+bcDefended(p,k)+moreDefended(p,k)+spRegain(ST,k==="EVA"?"dodged":k==="RES"&&R.lastC.top?"top-20 % Resistance Roll":"")); tellAttacker(p,"Contested with "+RNAME[k]+" "+t+": negated"); if(k==="EVA") offerCounter(p); }
     else { p.tried.push(RNAME[k]+" "+t); (p.done=p.done||[]).push(k); log("Failed to contest "+p.from+"'s "+p.label,RNAME[k]+" "+t+" vs "+p.total); }
     commit(); }

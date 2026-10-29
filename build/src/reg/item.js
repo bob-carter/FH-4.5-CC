@@ -101,8 +101,9 @@ REG("Blindfold",{
 REG("Brainwashing Headphones",{
   order:5,
   // each turn start: a Resistance Roll against its Roll Strength, or one more step of +1 Sensitivity / −2 Escape (gone with it)
-  applied: {turnStart(w,r,by,notes){ const t=rollTotal(w,"RES"); if(t.total>=peStr(r)){ notes.push("Brainwashing Headphones: resisted (Resistance "+t.total+")"); return; } r.cum=(r.cum|0)+1; notes.push("Brainwashing Headphones: hornier and more submissive (×"+r.cum+")"); },
-    mods(w,r){ const k=r.cum|0; if(k) return [["SEN",k,"Brainwashing Headphones (×"+k+")"],["ESC",-2*k,"Brainwashing Headphones (×"+k+")"]]; }}
+  // on a character with the Triggered Curse the steps are permanent (kept on the Curse, not the piece); Spiral Pupils on the placer: doubled
+  applied: {turnStart(w,r,by,notes){ const t=rollTotal(w,"RES"); if(t.total>=peStr(r)){ notes.push("Brainwashing Headphones: resisted (Resistance "+t.total+")"); return; } r.cum=(r.cum|0)+1; { const tg=cOn(w,"Triggered"); if(tg){ bcS(tg).bwPerm=(bcS(tg).bwPerm|0)+1; r.cum--; notes.push("Brainwashing Headphones: the Triggered phrases (permanent ×"+bcS(tg).bwPerm+")"); return; } } notes.push("Brainwashing Headphones: hornier and more submissive (×"+r.cum+")"); },
+    mods(w,r){ const k=r.cum|0; const x=r.by&&spiralOn(tabOf(r.by),w)?2:1; if(k) return [["SEN",k*x,"Brainwashing Headphones (×"+k+(x>1?", Spiral Pupils ×2":"")+")"],["ESC",-2*k*x,"Brainwashing Headphones (×"+k+(x>1?", Spiral Pupils ×2":"")+")"]]; }}
 });
 REG("Trance Goggles",{
   order:5,
@@ -468,7 +469,9 @@ REG("Eyewear",{ order:5,
   // Prescription: −8 Evasion / Attack / Lewd for its owner while it isn't worn
   always: {mods(st){ const o=(st.items||[]).find(x=>BYKEY[x.key]&&BYKEY[x.key].n==="Eyewear"&&/Prescription/.test(tierName(x))); if(o&&!itemActive(o)) return [["EVA",-8,"Prescription Eyewear not worn"],["ATT",-8,"Prescription Eyewear not worn"],["LEW",-8,"Prescription Eyewear not worn"]]; }} });
 REG("Earwear",{
-  // Earplugs negate voice and sound effects; Earmuffs prevent Frigid / Chilled (Headphones' Trait boosts are rule text)
+  // Earplugs negate voice and sound effects (an opponent's Grapple on them pulls them out); Earmuffs prevent Frigid / Chilled;
+  // Headphones boost Sensational Dancer, Battle Dancer and Whirlwind Dance (headphonesOn, read by those records)
+  itemHit(st,o,A,p){ if(p.type==="GRA"&&(o.tier|0)===0&&o.eq){ o.eq=false; return {done:1,txt:"Earplugs pulled out"}; } },
   immuneTest: tierImmune({Earplugs:/^(Sticks & Stones|Come Get Some|High-Pitched Shriek|Ventriloquist|Attack Order|Animal Ears|Debilitating Roar|Draconic Spirit: Debilitating Roar|Hypnotic Suggestion|Honeyed Words|Hypnagogic Tone|Help Me|Autosuggestion|Command|Task|Triggered|Brainwashing Headphones)$/,Earmuffs:COLD})
 });
 // ---- Clothing rules: what a preset's rulebook text (its own and its group's) states, read at build time into its r
@@ -585,7 +588,22 @@ const trueAll=(t,d)=>{ const c=computeFor(t); c.parts.forEach(p=>{ t.hp[p.n]=Mat
 const cheerUpkeep=function(st,o,s){ if(st.cur.ap<1) return sustainCancel(st,s.link,"no AP for "+itemName(o)); st.cur.ap--; return s.name+" sustained by "+itemName(o)+" (−1 AP)"; };
 const cheerLost=function(st,o){ return sustainCancel(st,null,itemName(o)+" lost")||undefined; };
 const CHEER={upkeep:cheerUpkeep,dropped:cheerLost,destroyed:cheerLost};
-REG("Megaphone",Object.assign({order:5},CHEER));
+// Headphones (Earwear) on: boosts Sensational Dancer, Battle Dancer and Whirlwind Dance (read by those records)
+const headphonesOn=st=>!!st&&st.items.some(o=>o.eq&&!o.dropped&&BYKEY[o.key]&&BYKEY[o.key].n==="Earwear"&&(o.tier|0)===2);
+// Megaphone: the listed voice special rolls reach everyone, allies and opponents alike (Command, Task, Triggered and Ronove: Dictate aren't rolls)
+const MEGAPHONE=["Sticks & Stones","High-Pitched Shriek"];
+const megaphoneOn=st=>!!st&&st.items.some(o=>o.eq&&!o.dropped&&BYKEY[o.key]&&BYKEY[o.key].n==="Megaphone");   /* Debilitating Roar (an ability) reads it */
+REG("Megaphone",{ order:20, orders:{targets:20.05},
+  targets(st,o,L){ const sr=curSR(); if(sr&&MEGAPHONE.includes(sr.name)) return TABS.filter(t=>t!==st); }
+});
+// Obedience Collar: anyone without Hypnotic Suggestion may order a Collared opponent (a d100, the suggestion table);
+// a Hypnotic Suggestion owner uses the strengthened table through Hypnotic Suggestion itself; Spiral Pupils: a d200
+REG("Obedience Collar",{ order:5,
+  worn: {obedience:1},
+  special: {roll:"CUR",noAP:1,once:"turn",def:["RES"],replace:1,avail:()=>TABS.some(t=>t!==ST&&!isAlly(t,ST)&&collared(t)),
+    ok:()=>{ const v=voiceBlock(); if(v) return v; if(hasName(ST,"Hypnotic Suggestion")) return "Use Hypnotic Suggestion: the Collar strengthens it"; const t=tabOf(ST.roll.vs); return t&&collared(t)?"":"Order a Collared opponent"; },
+    dice:()=>{ const t=tabOf(ST.roll.vs); return t&&spiralOn(ST,t)?200:100; },ui:()=>hypnoUI(),info:()=>({hypno:ST.roll.hypno|0,hypnoCloth:ST.roll.hypnoCloth||""}),land:p=>hypnoLand(p,"Obedience Collar")}
+});
 REG("Foam Finger",Object.assign({order:5},CHEER));
 REG("Banner",{
   order:5, ...CHEER,

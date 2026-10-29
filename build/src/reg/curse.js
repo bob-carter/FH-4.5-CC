@@ -70,7 +70,10 @@ REG("Command",{
   orders: {turnStart:10.15},
   // every turn under an Order: a Resistance Roll; three successes in a row cancel it (5-turn cooldown)
   turnStart(st,o,notes){ const S=bcS(o); if(!S.cmd) return; const by=tabOf(S.cmd.by); if(!by||defeatedNow(by)){ delete S.cmd; S.cd=st.cur.turn+5; notes.push("Command cancelled (the orderer is gone)"); return; }
-    const r=curseResist(st,o,0); if(r.ok){ S.cmd.succ++; if(S.cmd.succ>=3){ delete S.cmd; S.cd=st.cur.turn+5; notes.push("Command: "+r.txt+" · third success, cancelled (5-turn cooldown)"); } else notes.push("Command: "+r.txt+" ("+S.cmd.succ+"/3)"); } else { S.cmd.succ=0; notes.push("Command: "+r.txt+" · follows the Order"+(S.cmd.order?": "+S.cmd.order:"")); } },
+    // Codependency: −10 per success against future Commands, until one fails; Spiral Pupils on the orderer: the Resistance Roll halved
+    const cd=hasName(st,"Codependency")?S.codep|0:0; let r=curseResist(st,o,-cd); if(spiralOn(by,st)){ const h=fl(r.total/2); r={ok:h>=o.str,total:h,txt:"Resistance "+r.total+" halved to "+h+" (Spiral Pupils) vs "+o.str+(h>=o.str?": resisted":": failed")}; }
+    if(hasName(st,"Codependency")){ if(r.ok) S.codep=cd+10; else delete S.codep; }
+    if(r.ok){ S.cmd.succ++; if(S.cmd.succ>=3){ delete S.cmd; S.cd=st.cur.turn+5; notes.push("Command: "+r.txt+" · third success, cancelled (5-turn cooldown)"); } else notes.push("Command: "+r.txt+" ("+S.cmd.succ+"/3)"); } else { S.cmd.succ=0; notes.push("Command: "+r.txt+" · follows the Order"+(S.cmd.order?": "+S.cmd.order:"")); } },
   rowStatus(st,o){ const S=o.s||{}; if(S.cmd) return "Order"+(S.cmd.order?": "+S.cmd.order:"")+" · "+S.cmd.succ+"/3 Resistances"; },
   curse: {can:(st,o)=>!(bcS(o).cd>st.cur.turn),on:(st,o,c)=>{ bcS(o).cmd={by:c.by,succ:(bcS(o).cmd||{}).succ|0,order:c.order||""}; return "must follow the Order"+(c.order?": "+c.order:""); },
    forced:(st,o)=>{ const S=bcS(o); if(S.cmd){ S.cmd.succ=0; return "successful Resistances needed reset to 3"; } S.cd=0; return "announces the Command Curse: can be given an Order now"; }},
@@ -300,12 +303,17 @@ REG("Sway",{
 REG("Task",{
   order:10,
   restBlock(st,o){ if(bcS(o).task) return "Task: an Assigned Objective is unfinished, so Resting gives no benefits"; },
+  mods(st,o){ if((o.s||{}).task&&hasName(st,"Codependency")) return [["RES",-10,"Task (Codependency)"]]; },
   rowStatus(st,o){ const S=o.s||{}; if(S.task) return "Objective"+(S.task.what?": "+S.task.what:""); },
   curse: {on:(st,o,c)=>{ bcS(o).task={by:c.by,what:c.order||""}; return "has an Assigned Objective: no benefits from Resting until it is done"; },forced:()=>"asks anyone for an objective to complete"},
   manual: ["Assigned an Objective",1,1]
 });
 REG("Triggered",{
   order:10,
+  // Brainwashing Headphones on a Triggered character: their steps are permanent (bwPerm); Codependency: the phrases and the Forced Activation doubled
+  mods(st,o){ const L=[], n=(o.s||{}).bwPerm|0; if(n) L.push(["SEN",n,"Brainwashing Headphones (Triggered, permanent ×"+n+")"],["ESC",-2*n,"Brainwashing Headphones (Triggered, permanent ×"+n+")"]);
+    if(hasName(st,"Codependency")){ const k=o.k||{}, f=(o.c||{})["Forced Activation (+2 SEN, −2 ESC this battle)"]?1:0; const sen=(k[0]|0)+2*f, esc=(k[1]|0)+2*f; if(sen) L.push(["SEN",sen,"Triggered ×2 (Codependency)"]); if(esc) L.push(["ESC",-esc,"Triggered ×2 (Codependency)"]); }
+    return L.length?L:undefined; },
   always: {battleEnd(st){ st.bc.forEach(o=>{ if(BYKEY[o.key].n==="Triggered") delete (o.c||{})["Forced Activation (+2 SEN, −2 ESC this battle)"]; }); }},
   curse: {forced:(st,o)=>{ (o.c=o.c||{})["Forced Activation (+2 SEN, −2 ESC this battle)"]=true; return "+2 Sensitivity, −2 Escape until the battle ends"; }}
 });

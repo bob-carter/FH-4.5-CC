@@ -3,7 +3,8 @@
 // Trait Spell resolves (spell:1). Fields: roll (or rolls to choose from), cost {AP,SP}, noAP, once, ok() → reason,
 // part / zone (forced target), noPartPen, aoe ("near" = everyone Near, "nearOpp" = Near opponents), anyRange,
 // def (the target's defence chain, [] = can't be defended), dmg(ctx {tier, sdF, top, raw, dice}) → damage, noDmg, trueDmg, land(p) → text
-// (runs on Accept with ST = the target), replace (skip the normal Accept effect), ui() → extra inputs, info() → data sent along.
+// (runs on Accept with ST = the target), replace (skip the normal Accept effect), ui() → extra inputs, info() → data sent along,
+// avail() → true when anyone may make the roll without owning the entry.
 const PK_BASE=n=>(PK_TIERS.find(t=>t[0]===n)||PK_TIERS[0])[1];
 // an item held in the Mouth (Mouthful: slot "Head (Mouthful)") also blocks voice actions
 const mouthItem=st=>(st.items||[]).some(o=>o.eq&&!o.dropped&&o.slot==="Head (Mouthful)");
@@ -11,8 +12,10 @@ const voiceBlock=()=>fxFlag(ST,"telepathy")?"":fxFlag(ST,"silenced")?"Silenced":
 const SR={};
 // Chi Block pressure points (Seal): body part → disabled action
 const CHI={Head:{txt:"Resistance Rolls",dis:["RES"]},Shoulders:{txt:"SP Recovery",flags:{noSPRec:1}},Chest:{txt:"Struggle Rolls",dis:["STR"]},Stomach:{txt:"HP Recovery",flags:{noHeal:1}},Genitalia:{txt:"Mana Recovery",flags:{noMR:1}},Ass:{txt:"Lewd Rolls",dis:["LEW"]},Hips:{txt:"Violate Rolls",dis:["VIO"]},Leg:{txt:"Evasion Rolls",dis:["EVA"]},Wings:{txt:"Airborne (Wings only)",flags:{noFly:1}}};
-function ownedSR(){ return Object.keys(SR).filter(n=>!SR[n].spell&&(hasName(ST,n)||hasItem(ST,n))); }
-const curSR=()=>{ const t=ST.roll.type; if(t.startsWith("SR:")){ const n=t.slice(3); return SR[n]&&(hasName(ST,n)||hasItem(ST,n))?Object.assign({name:n},SR[n],SR[n].boostAoe&&boosted(ST,n)?{aoe:SR[n].boostAoe}:{}):null; } const ts=curTraitSpell(); return ts&&SR[ts.name]&&SR[ts.name].spell?Object.assign({name:ts.name},SR[ts.name]):null; };
+// they own the entry or hold the item, or the roll's avail() says anyone may make it (ordering a Collared opponent)
+const srHas=n=>hasName(ST,n)||hasItem(ST,n)||!!(SR[n]&&SR[n].avail&&SR[n].avail());
+function ownedSR(){ return Object.keys(SR).filter(n=>!SR[n].spell&&srHas(n)); }
+const curSR=()=>{ const t=ST.roll.type; if(t.startsWith("SR:")){ const n=t.slice(3); return SR[n]&&srHas(n)?Object.assign({name:n},SR[n],SR[n].boostAoe&&boosted(ST,n)?{aoe:SR[n].boostAoe}:{}):null; } const ts=curTraitSpell(); return ts&&SR[ts.name]&&SR[ts.name].spell?Object.assign({name:ts.name},SR[ts.name]):null; };
 const srKey=sr=>sr.rolls?(sr.rolls.includes(ST.roll.srRoll)?ST.roll.srRoll:sr.rolls[0]):sr.roll;
 // once: "battle", "turn", or "target" (once per opponent per turn)
 const srUseKey=sr=>sr.once==="target"?sr.name+"@"+(ST.roll.vs||""):sr.name;

@@ -904,7 +904,7 @@ REG("Sensational Dancer",{
   send(st,o,P,t,info){ const type=rollInfoType(info); if((type==="VIO"||type==="LEW")&&computeFor(t).dice.disabled.has("EVA")) P.dancer=1; },
   always:{
     landed(A,T,p){ let x=""; if(A&&T&&p.dancer){ addEffect(T,{name:"Sensational Dancer",src:tabName(A),unique:1,mods:{"ATT/":2,"LEW/":2,"STR/":2,"ESC/":2,"VIO/":2},flags:{dancer:TAB_ID(A),battleOnly:1},note:tabName(A)+" is on top: Attack, Lewd, Struggle, Escape and Violate halved"}); x=" · "+tabName(T)+" is ridden (rolls halved)"; }
-      if(A&&T&&["ATT","LEW","STR","ESC","VIO"].includes(p.type)){ const d=fxNamed(A,"Sensational Dancer"); if(d&&d.flags.dancer===TAB_ID(T)) x+=dancerBroken(T,A); } return x; },
+      if(A&&T&&["ATT","LEW","STR","ESC","VIO"].includes(p.type)){ const d=fxNamed(A,"Sensational Dancer"); if(d&&d.flags.dancer===TAB_ID(T)&&!headphonesOn(T)) x+=dancerBroken(T,A); } return x; },
     defended(st,p,k,A){ if(A&&["STR","ESC"].includes(k)){ const d=fxNamed(st,"Sensational Dancer"); if(d&&d.flags.dancer===TAB_ID(A)) return dancerBroken(A,st); } },
     battleEnd(st){ st.temps=fxList(st).filter(e=>e.name!=="Rhythm broken"); TABS.forEach(t=>{ t.temps=fxList(t).filter(e=>!(e.flags&&e.flags.dancer===TAB_ID(st))); }); }
   }
@@ -967,6 +967,9 @@ REG("Unnerving Stare",{
       gazeNoDmg("Unnerving Stare","No actions that inflict Damage this turn"); return tabName(t)+" unnerved: −"+pen+" Offensive and Reactionary Rolls for 1 turn"; }}
 });
 REG("Spiral Pupils",{
+  order:30,
+  // anything that makes the opponent defend with Evasion, a Shield or a Barrier ends it
+  send(st,o,P){ const e=fxNamed(st,"Spiral Pupils"); if(!e) return; const sr=P.sr&&SR[P.sr]; const def=sr?(sr.def||[]):P.type==="CUR"?["RES"]:["EVA"]; if(def.some(k=>["EVA","SHD","BAR"].includes(k))){ removeEffect(st,e.id); P.label+=" (Spiral Pupils ends)"; } },
   ability: {toggle:()=>!!fxNamed(ST,"Spiral Pupils"),use:()=>{ const o=fxNamed(ST,"Spiral Pupils"); if(o){ removeEffect(ST,o.id); return "Spiral Pupils off"; } addEffect(ST,{name:"Spiral Pupils",src:"Spiral Pupils",flags:{spiral:1},note:"No actions that inflict Direct or True Damage this turn. Works while both characters can see each other (not Blindfolded or hidden; Headless and Blind Savant are immune). Improves Hypnotic Suggestion (+1 AP to resist), Honeyed Words (stay Near 3 turns), Hypnagogic Tone (−10, applied), Help Me (two Spells), Hibernate (+1 stage below 50, applied), Command (Resistance halved), Task, Triggered. Ends if the target defends with Evasion, Shield or Barrier."}); return "Spiral Pupils on"; }}
 });
 REG("Squeeze",{
@@ -993,7 +996,7 @@ REG("Sticks & Stones",{
   // resisted: the target picks +5 Attack, Lewd or Curse for the rest of the battle
   missed(A,o,p,k,T){ if(p.sr!=="Sticks & Stones") return; T.prompts.push({id:uid(),title:"Sticks & Stones",text:"You shrugged off "+tabName(A)+"'s insults. Take +5 to which roll for the rest of the battle?",btns:["ATT","LEW","CUR"].map(r=>({label:"+5 "+RNAME[r],fn:"sticksBonus",arg:r}))}); return " · Sticks & Stones: emboldened (+5, their choice)"; },
   prompts: {sticksBonus(r){ addEffect(ST,{name:"Emboldened ("+RNAME[r]+")",src:"Sticks & Stones",mods:{[r]:5},flags:{battleOnly:1},note:"+5 "+RNAME[r]+" for the rest of the battle"}); log("Sticks & Stones","+5 "+RNAME[r]+" for the battle"); }},
-  special: {rolls:["ATT","LEW","CUR"],noAP:1,once:"target",ok:voiceBlock,def:["RES"],noDmg:1,replace:1,land:p=>{ const b=C.hpOf("Main Body"), d=5*(p.amp?2:1); ST.hp["Main Body"]=Math.max(0,b-d); return d+" True Damage to the Main Body (ignores Damage Negation)"; }}
+  special: {rolls:["ATT","LEW","CUR"],noAP:1,once:"target",ok:voiceBlock,def:["RES"],noDmg:1,replace:1,land:p=>{ const b=C.hpOf("Main Body"), d=(hasName(ST,"Codependency")?10:5)*(p.amp?2:1); ST.hp["Main Body"]=Math.max(0,b-d); return d+" True Damage to the Main Body (ignores Damage Negation)"; }}
 });
 // Supercharged: a Physical Attack or a position change while the Nipples (Clit) are covered
 function superchargedRoll(st,z){ const n=z==="N"?"Supercharged: Nipples":"Supercharged: Clit"; if(!hasName(st,n)||!zoneCovered(st,z)) return ""; const t=sensAs(st,z,0,n); if(st===ST) log(n,"Covered while moving: "+t); return t; }

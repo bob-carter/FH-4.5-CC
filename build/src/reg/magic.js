@@ -472,7 +472,10 @@ REG("Hold",{
   spellFx: t=>({dis:["EVA"],flags:{noMove:1,holdStr:HOLD[tierIx(t)]},note:"Held by an invisible force: no Evasion or physical position changes. Escape Roll ≥ "+HOLD[tierIx(t)]+" once per turn ends it (Actions and Reactions → Escape)"})
 });
 REG("Honeyed Words",{
-  special: {roll:"CUR",boostAoe:"group",noAP:1,once:"turn",ok:voiceBlock,def:["RES"],replace:1,land:p=>{ addEffect(ST,{name:"Honeyed Words",src:p.from,turns:1,note:"Must move Near "+p.from+" on their next turn (Airborne are grounded)"}); return "Compelled to move Near "+p.from; }}
+  // Spiral Pupils: they must stay Near the caster for 3 turns
+  special: {roll:"CUR",boostAoe:"group",noAP:1,once:"turn",ok:voiceBlock,def:["RES"],replace:1,info:()=>({hwSpiral:spiralOn(ST,tabOf(ST.roll.vs))?1:0}),land:p=>{ const n=p.hwSpiral?3:1; addEffect(ST,{name:"Honeyed Words",src:p.from,turns:n,note:"Must move Near "+p.from+(n>1?" and stay Near for "+n+" turns":" on their next turn")+" (Airborne are grounded)"}); return "Compelled to move Near "+p.from+(n>1?" (3 turns, Spiral Pupils)":""); }},
+  // Codependency: their Resistance Roll against it is halved
+  always: {defendResult(st,win,p,k,c){ if(k!=="RES"||p.sr!=="Honeyed Words"||!c||!hasName(st,"Codependency")) return; const t=fl(c.total/2); return st.id.type==="Enemy"?t>p.total:t>=p.total; }}
 });
 REG("Hope",{
   spellFx: ()=>({dice:{CORE:100},note:"Offensive, Evasion, Escape and Struggle use d100"})
@@ -480,15 +483,49 @@ REG("Hope",{
 REG("Hypnagogic Tone",{
   order:5,
   ability: {once:"turn",ok:()=>(ST.pen.Oral|0)>0?"The Mouth is being penetrated":"",ui:()=>pickTab(TABS.filter(t=>t!==ST&&!isAlly(t,ST)&&rangeBetween(ST,t)==="Near"),boosted(ST,"Hypnagogic Tone")?"opponent (whole group)":"opponent"),use:i=>{ const t0=tabOf(i.t); if(!t0) return false; const g=groupOf(t0);
-    const hv=spiralOn(ST,t0)?10:5; const L=boosted(ST,"Hypnagogic Tone")&&g?g.members.map(tabOf).filter(x=>x&&x!==ST&&!isAlly(x,ST)):[t0];
-    return L.map(t=>{ const o=fxNamed(t,"Hypnagogic Tone"); if(o){ o.mods.RES=(o.mods.RES|0)-hv; } else addEffect(t,{name:"Hypnagogic Tone",src:tabName(ST),by:TAB_ID(ST),mods:{RES:-hv},note:"Cumulative −"+hv+" Resistance until the caster is Defeated, the battle ends or they take an Attack / Violate"}); return tabName(t)+" Resistance "+(o?o.mods.RES:-hv); }).join(", "); }},
+    const hv0=spiralOn(ST,t0)?10:5; const L=boosted(ST,"Hypnagogic Tone")&&g?g.members.map(tabOf).filter(x=>x&&x!==ST&&!isAlly(x,ST)):[t0];
+    return L.map(t=>{ const hv=hv0*(hasName(t,"Codependency")?2:1); const o=fxNamed(t,"Hypnagogic Tone"); if(o){ o.mods.RES=(o.mods.RES|0)-hv; } else addEffect(t,{name:"Hypnagogic Tone",src:tabName(ST),by:TAB_ID(ST),mods:{RES:-hv},note:"Cumulative −"+hv+" Resistance until the caster is Defeated, the battle ends or they take an Attack / Violate"}); return tabName(t)+" Resistance "+(o?o.mods.RES:-hv); }).join(", "); }},
   // the penalty ends when they take an Attack / Violate, the caster is Defeated, or the battle ends
   always: {accepted(st,p){ if(p.type!=="ATT"&&p.type!=="VIO") return; const e=fxNamed(st,"Hypnagogic Tone"); if(e) removeEffect(st,e.id); },
     turnStart(st){ const e=fxNamed(st,"Hypnagogic Tone"), by=e&&tabOf(e.by); if(e&&by&&defeatedNow(by)) removeEffect(st,e.id); },
     battleEnd(st){ const e=fxNamed(st,"Hypnagogic Tone"); if(e) removeEffect(st,e.id); }}
 });
+// ---- the suggestion table (Hypnotic Suggestion; the Obedience Collar's commands): [name, effect, margin, roll they waste a turn on]
+// A suggestion works when the Curse Roll beats their Resistance Roll by its margin ("Opponent Roll + margin => Character Roll").
+// A Hypnotic Suggestion owner ordering a Collared opponent uses the strengthened table: every margin 34 lower.
+const HYPNO=[["Anything Non-Sexual","",0],["Remove Clothing","removes one clothing item",2],["Present","−5 to Struggle Rolls against the caster (stacks)",4],
+ ["Masturbate","a Pussy or Cock Sensitivity Roll at −10",6],["Allow Touching","−5 to Evasion Rolls against the caster's Lewd Rolls (stacks)",8],
+ ["Handjob","the caster may make a Lewd Roll for Ejaculation, its Willing Ejaculation chance 20 % higher",10],["Boobjob","one extra Lewd Roll against the Breasts",12],
+ ["Blowjob","one extra Violate Roll against Oral",14],["Hotdogging","one extra Lewd Roll against the Ass",16],["Cock Teasing","one extra Lewd Roll against the Pussy, Clit or Cock",18],
+ ["Ass Pounding","one extra Violate Roll against the Ass",20],["No Barrier","Chastity Barrier disabled until the battle ends",22],["Raw Sex","one extra Violate Roll against the Pussy or Cock",24],
+ ["Attack Ally","wastes a turn making Attack Rolls against their allies",26,"ATT"],["Restrain Ally","wastes a turn making Grapple Rolls against their allies",28,"GRA"],
+ ["Pleasure Ally","wastes a turn making Lewd Rolls against their allies",30,"LEW"],["Fuck Ally","wastes a turn making Violate Rolls against their allies",32,"VIO"],["Damn Ally","wastes a turn making Curse Rolls against their allies",34,"CUR"]];
+const HYPNO_FREE={Handjob:"LEW",Boobjob:"LEW",Blowjob:"VIO",Hotdogging:"LEW","Cock Teasing":"LEW","Ass Pounding":"VIO","Raw Sex":"VIO"};
+const collared=t=>!!t&&!!wornRule(t,"obedience");
+// their Resistance Roll against this roll (the last one they made; 0 when they accepted without rolling)
+const hypnoRes=p=>{ const m=(p.tried||[]).map(x=>/^Resistance (-?\d+)/.exec(x)).filter(Boolean).pop(); return m?+m[1]:0; };
+const hypnoUI=()=>`<div><label>Suggestion</label>${sel("roll.hypno",HYPNO.map((h,i)=>[String(i),h[0]+" (+"+h[2]+")"]),String(ST.roll.hypno||0))}</div>`+(()=>{ const t=tabOf(ST.roll.vs); const L=t?t.clothes.filter(c=>c.eq!==false&&c.layer!=="Armor"):[]; return L.length?`<div><label>Clothing to remove</label>${sel("roll.hypnoCloth",[["","(outermost)"]].concat(L.map(c=>[c.id,c.name])),ST.roll.hypnoCloth||"")}</div>`:""; })();
+// what a suggestion does to ST (the target, on Accept); by = the one who gave it; margin shift −34 for the strengthened table
+function hypnoLand(p,label){ const A=tabOf(p.fromId), i=clamp(p.hypno|0,0,HYPNO.length-1), h=HYPNO[i], need=hypnoRes(p)+h[2]-(p.hypnoStrong?34:0);
+  const ok=i===0||p.total>=need; const H=ok?h:HYPNO[0]; const turn={name:label,src:p.from,turns:1,dis:H[3]?["ATT","GRA","LEW","CUR","VIO"].filter(k=>k!==H[3]):["ATT","GRA","LEW","CUR","VIO"],note:H[3]?"Must spend their next turn making "+RNAME[H[3]]+" Rolls against their allies":"Loses their next turn following "+p.from+"'s instructions"};
+  addEffect(ST,turn); let x="";
+  if(H[0]==="Remove Clothing"){ const L=ST.clothes.filter(c=>c.eq!==false&&c.layer!=="Armor"); const c=L.find(y=>y.id===p.hypnoCloth)||L.find(y=>y.layer==="Outerwear")||L[0]; if(c){ c.eq=false; x=c.name+" removed"; } else x="no clothing to remove"; }
+  if(H[0]==="Present"||H[0]==="Allow Touching"){ const P=(ST.cur.hypnoPen=ST.cur.hypnoPen||{}), q=P[p.fromId]=P[p.fromId]||{}; const k=H[0]==="Present"?"STR":"EVA"; q[k]=(q[k]|0)+5; x="−"+q[k]+" "+(k==="STR"?"Struggle against "+p.from:"Evasion against "+p.from+"'s Lewd Rolls")+" until the battle ends"; }
+  if(H[0]==="Masturbate") x=sensAs(ST,genZone(ST),-10,label+" (Masturbate)");
+  if(H[0]==="No Barrier"){ addEffect(ST,{name:"No Barrier",src:p.from,dis:["CHA"],flags:{battleOnly:1},note:"Chastity Barrier disabled until the battle ends"}); x="Chastity Barrier disabled until the battle ends"; }
+  if(HYPNO_FREE[H[0]]&&A){ x=freeNext(A,HYPNO_FREE[H[0]],label+" ("+H[0]+")"); if(H[0]==="Handjob") A.cur.ejacBoost=20; }
+  const why=i===0?"":ok?h[0]+" ("+p.total+" vs "+need+")":h[0]+" needs "+need+", the roll was "+p.total+": only Anything Non-Sexual";
+  return "Hypnotized for 1 turn"+(why?" · "+why:"")+(x?" · "+x:""); }
 REG("Hypnotic Suggestion",{
-  special: {roll:"CUR",boostAoe:"group",noAP:1,once:"turn",ok:voiceBlock,def:["RES"],replace:1,land:p=>{ addEffect(ST,{name:"Hypnotic Suggestion",src:p.from,turns:1,dis:["ATT","GRA","LEW","CUR","VIO"],note:"Loses their next turn following "+p.from+"'s instructions"}); return "Hypnotized for 1 turn"; }}
+  order:20,
+  // Codependency: two successful Resistance Rolls are needed; Spiral Pupils: each Resistance Roll costs them 1 AP more;
+  // a Collared target: the strengthened table (and, with Spiral Pupils, a d200)
+  send(st,o,P,t){ if(P.sr!=="Hypnotic Suggestion"||!t) return; if(hasName(t,"Codependency")){ P.resNeed=2; P.resWhy="Codependency"; } if(spiralOn(st,t)) P.resAP=1; if(collared(t)) P.hypnoStrong=1; },
+  special: {roll:"CUR",boostAoe:"group",noAP:1,once:"turn",ok:voiceBlock,def:["RES"],replace:1,ui:hypnoUI,dice:()=>{ const t=tabOf(ST.roll.vs); return t&&collared(t)&&spiralOn(ST,t)?200:0; },
+    info:()=>({hypno:ST.roll.hypno|0,hypnoCloth:ST.roll.hypnoCloth||""}),land:p=>hypnoLand(p,"Hypnotic Suggestion")},
+  // Present / Allow Touching: their Struggle against the caster, or their Evasion against the caster's Lewd Rolls, at −5 each (until the battle ends)
+  always: {defendResult(st,win,p,k,c){ const q=((st.cur.hypnoPen||{})[p.fromId])||{}; const v=k==="STR"?q.STR|0:k==="EVA"&&p.type==="LEW"?q.EVA|0:0; if(!v||!c) return; const t=c.total-v; return p.under?t<p.total:st.id.type==="Enemy"?t>p.total:t>=p.total; },
+    battleEnd(st){ delete st.cur.hypnoPen; }}
 });
 REG("Ideal Self",{
   spell: t=>{ const c=computeFor(t); const m={}; const names=new Set(t.chars.filter(o=>o.on!==false&&BYKEY[o.key]).map(o=>BYKEY[o.key].n)); ["ATT","GRA","LEW","CUR","VIO","EVA","ESC","STR","RES","BAR","SHD"].forEach(k=>{ const g=c.g(k); (g.list||[]).forEach(x=>{ const v=+(x.v??x.add??0); const src=String(x.src||""); if(v<0&&[...names].some(n=>src.startsWith(n))) m[k]=(m[k]|0)-v; }); }); addEffect(t,{name:"Ideal Self",src:tabName(ST),unique:1,mods:m,note:"Additive and subtractive roll penalties from Characteristics removed"}); return tabName(t)+" becomes their Ideal Self"+(Object.keys(m).length?" ("+Object.entries(m).map(([k,v])=>"+"+v+" "+k).join(", ")+")":""); }

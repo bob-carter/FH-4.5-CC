@@ -29,7 +29,6 @@
  "reg/item.js|Leather Bullwhip|comment|rule text": "covered: Leather Bullwhip has gap claims for this (read claim by claim, 2026-10-29)",
  "reg/item.js||comment|by hand": "covered: a Left as rule text comment the claim-by-claim read went through (2026-10-29)",
  "reg/item.js|Rolled Gauze|comment|rule text": "covered: Rolled Gauze has gap claims for this (read claim by claim, 2026-10-29)",
- "reg/item.js|Earwear|comment|rule text": "covered: Earwear has gap claims for this (read claim by claim, 2026-10-29)",
  "reg/item.js|Cape|comment|rule text": "covered: Cape has gap claims for this (read claim by claim, 2026-10-29)",
  "reg/item.js|Spiritual Object|comment|rule text": "covered: Spiritual Object has gap claims for this (read claim by claim, 2026-10-29)",
  "reg/item.js|Flashlight|comment|rule text": "covered: Flashlight has gap claims for this (read claim by claim, 2026-10-29)",
@@ -64,5 +63,6 @@
  "reg/soul.js||comment|by hand": "covered: a Left as rule text comment the claim-by-claim read went through (2026-10-29)",
  "rollio.js||comment|by hand": "not a rule: about the sheet's own code or its By hand switch",
  "ui.js||comment|by hand": "not a rule: about the sheet's own code or its By hand switch",
- "ui_items.js||comment|by hand": "not a rule: about the sheet's own code or its By hand switch"
+ "ui_items.js||comment|by hand": "not a rule: about the sheet's own code or its By hand switch",
+ "reg/body.js|Avatar|comment|isn't built": "covered: Avatar has gap claims for the Soul Item and the Controller (2026-10-29)"
 }

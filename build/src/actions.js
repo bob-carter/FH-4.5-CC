@@ -101,7 +101,7 @@ function doCombatRoll(){ HID_E=null; SENT_LAST=[];
   if(sk&&d.disabled.has(sk)&&!R.override){ log("✕ "+RNAME[sk]+" disabled by a status effect",""); return; }
   if(fxFlag(ST,"noTarget")&&R.vs&&tabOf(R.vs)){ log("✕ Can't target anyone","Void / Black Box: targeting is disabled"); return; }
   if(key){ const [dv,dn]=fxDiceVs(key,dice); if(dn&&!R.override){ dice=dv; if(!dice){ log("✕ "+(RNAME[key]||key)+" disabled",dn); return; } } }   // a dice size taken below d10 (Inferiority): Disabled
-  if(sr&&sr.dice&&!R.override) dice=sr.dice;
+  if(sr&&sr.dice&&!R.override){ const d=typeof sr.dice==="function"?sr.dice():sr.dice; if(d) dice=d; }
   if(R.charge&&regRule(ST,"charge")&&OFFR.includes(key)){ const T=rollTargets(); if(T.length===1&&rangeBetween(ST,T[0])!=="Near"&&groupOf(T[0])){ placeIn(ST,groupOf(T[0]).id); R.charge=false; log("Charge!","Moved Near "+tabName(T[0])); } }
   { const blk=sr&&sr.anyRange?"":rangeBlock(key,spell||ts); if(blk){ log("✕ "+blk,"Move Near first (Encounter & Positions), or use Sharpshooter / a Spell."); return; } }
   if((spell||ts)&&ST.status.some(s=>s.name==="Heartache")){ log("✕ Heartache","Can't use Mana: Combat Spells are unavailable until it ends (Resistance or Struggle above 50, once per turn)"); return; }
