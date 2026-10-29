@@ -478,4 +478,10 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     const [B,Y]=pair(); h.give(B,h.entry("Virtual Illness","Physical")); h.give(B,h.entry("Multipartite","Physical")); h.give(Y,B_("Metallic Frame")); h.go(B); B.cur.ap=9; ABIL["Virtual Illness"].use({t:TAB_ID(Y),n:1,k:"Multipartite"}); const sx=!!fxFlag(Y,"sensX2"); const parts=virusParts(Y,compute(Y)).join(",");
     return [[2,-10,true,true,"Main Body,Head"],[rm,ml,lock,sx,parts]]; });
   rule("semen.mana","Willing Ejaculation: the receiver loses Mana by where it is deposited: Oral 50, Ass 100, Pussy 200; Forced costs them none (p.57–58)",()=>{ const [A,X]=pair(); const L=[]; for(const hole of ["Oral","Ass","Pussy"]){ X.cur.mm=1000; X.pen={Oral:0,Ass:0,Pussy:0,Cock:0,Nipples:0}; X.penBy={}; X.pen[hole]=1; X.penBy[hole]={by:TAB_ID(A)}; h.go(A); A.ejac.refractory=0; ACT.ejaculate({dataset:{k:"Willing"}}); L.push(1000-X.cur.mm); } X.cur.mm=1000; h.go(A); A.cur.pp=900; PROMPT_FN.ejacForced(-1); L.push(1000-X.cur.mm); return [[50,100,200,0],L]; });
+  // ---- table rows (rows.js): every rulebook row the row checker read and found in the data still matches it (clothing presets and
+  // Custom templates, modifier rows, meta lines with the sheet's own cost / once / tier / target reading, Horde Unit Sizes)
+  { const src=await (await fetch("/build/test/rowcheck-core.js",{cache:"no-store"})).text(); const W={}; new Function("window","module",src)(W,undefined);
+    const X=await (await fetch("/build/test/rows-expect.json",{cache:"no-store"})).json(); const app={abilCost,abilOnce,ABIL,traitSpell,UNITS};
+    rule("data.rows","Every table row the row checker reads (rows.js) and found matching still matches the sheet's data",()=>{ const bad=X.filter(e=>e.r==="match").map(e=>[e.key,W.ROWCMP(e.x,DB,app)]).filter(([,r])=>r.r!=="match").map(([k,r])=>k.slice(0,80)+": "+r.why);
+      return [[],bad]; }); }
   return out; };

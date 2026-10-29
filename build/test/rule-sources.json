@@ -1643,5 +1643,6087 @@
    "b": "Soul",
    "q": "Full Mech does not draw Mana from the Character, but from its own Internal Battery."
   }
+ ],
+ "data.rows": [
+  {
+   "b": "Base",
+   "q": "Squad | 5 ~ 12"
+  },
+  {
+   "b": "Base",
+   "q": "Section | 13 ~ 25"
+  },
+  {
+   "b": "Base",
+   "q": "Platoon | 26 ~ 50"
+  },
+  {
+   "b": "Base",
+   "q": "Company | 51 ~ 300"
+  },
+  {
+   "b": "Base",
+   "q": "Battalion | 301 ~ 3,000"
+  },
+  {
+   "b": "Base",
+   "q": "Brigade | 3001 ~ 6,000"
+  },
+  {
+   "b": "Base",
+   "q": "Division | 6001 ~ 20000"
+  },
+  {
+   "b": "Base",
+   "q": "Corps | 20,001 ~ 50,000"
+  },
+  {
+   "b": "Base",
+   "q": "Field Army | 50,001 ~ 200,000"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Varies | OD: Varies | Held"
+  },
+  {
+   "b": "Items",
+   "q": "Status Effect … Active | Weight: Varies | OD: Varies | Held"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Varies | OD: 1/1 | Held"
+  },
+  {
+   "b": "Items",
+   "q": "Active | OD: 1/1 | Held | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Body Adornment | OD: 1/1 | Wearable | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Adhesive Surgical Tape … Passive | Body Adornment | OD: 1/1 | Wearable | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Body Adornment | OD: 10/10 | Wearable | Cost: 2 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Active | OD: 1/1 | Held | Cost: 1 AP | Number of Uses: 1"
+  },
+  {
+   "b": "Items",
+   "q": "Active | OD: 1/1 | Held | Cost: 1 AP | Number of Uses: 5"
+  },
+  {
+   "b": "Items",
+   "q": "Active | OD: 1/1 | Held | Cost: 1 AP | Number of Uses: 3"
+  },
+  {
+   "b": "Items",
+   "q": "Quick Treatments … Active | OD: 1/1 | Held | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "- Hips | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "- Genitalia | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "- Ass | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 20/20 … - Hips | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 20/20 … - Genitalia | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 20/20 … - Ass | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Leg | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 14/14 … - Hips | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "- Genitalia | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 14/14 … - Ass | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 10/10 … - Hips | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 10/10 … - Genitalia | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "- Ass | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "- Hips | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 8/8 … - Genitalia | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 8/8 … - Ass | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "- Stomach | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "- Hips | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "High-Waisted Panties … - Genitalia | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "High-Waisted Panties … - Ass | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Hipster Panties … - Hips | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Hipster Panties … - Genitalia | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Hipster Panties … - Ass | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Tangas Panties … - Hips | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Tangas Panties … - Genitalia | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Tangas Panties … - Ass | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Tangas Panties … - Hips | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "- Genitalia | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Tangas Panties … - Ass | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 6/6 … - Hips | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 6/6 … - Genitalia | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 6/6 … - Ass | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Strapless Panties … - Genitalia | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "- Stomach | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "- Hips | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "- Ass | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Leg | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Masculine … - Hips | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "- Genitalia | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "- Ass | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Boxers … - Hips | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Boxers … - Genitalia | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "- Ass | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Leg | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Boxer Briefs … - Genitalia | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Boxer Briefs … - Ass | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 30/30 … - Upper Leg | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Trunks … - Hips | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Trunks … - Genitalia | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Trunks … - Ass | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Trunks … - Upper Leg | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Hips | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Genitalia | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Ass | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Leg | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Leg | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Jockstrap … - Hips | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 10/10 … - Genitalia | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 60/60 … - Hips | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 60/60 … - Genitalia | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 60/60 … - Ass | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 60/60 … - Upper Leg | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Leg | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "- Chest | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "- Shoulders | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 8/8 … - Chest | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 10/10 … - Shoulders | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "- Chest | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "- Shoulders | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "- Chest | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Plunge Bra … - Shoulders | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "- Chest | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Push Up Bra … - Shoulders | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "- Chest | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "- Shoulders | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Sports Bra … - Chest | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Strapless Bra … - Chest | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "T-Shirt Bra … - Shoulders | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 12/12 … - Chest | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Wireless … - Shoulders | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Wireless … - Chest | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "- Shoulders | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "- Chest | Required"
+  },
+  {
+   "b": "Items",
+   "q": "- Shoulders | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Arm | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Arm | CD: 6/6 (Optional)"
+  },
+  {
+   "b": "Items",
+   "q": "Athletic … - Chest | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "- Stomach | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 20/20 … - Shoulders | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Arm | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 20/20 … - Chest | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Crew Neck … - Stomach | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Long-Sleeved … - Shoulders | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Arm | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Arm | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Long-Sleeved … - Chest | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Long-Sleeved … - Stomach | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 20/20 … - Shoulders | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "V-Neck … - Upper Arm | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "V-Neck … - Chest | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "- Stomach | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "White Cotton Tank Top … - Shoulders | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "White Cotton Tank Top … - Chest | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "- Stomach | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 60/60 … - Shoulders | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Arm | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Arm | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 60/60 … - Chest | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 60/60 … - Stomach | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 30/30 … - Shoulders | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 30/30 … - Upper Arm | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Arm | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 30/30 … - Chest | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 30/30 … - Stomach | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Equipped To: Chest … - Hips | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 30/30 … - Genitalia | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 30/30 … - Ass | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Equipped To: Chest … - Upper Leg | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Leg | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Equipped To: Chest … - Chest | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Bustier … - Stomach | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "- Chest | CD: 2/2 (Optional)"
+  },
+  {
+   "b": "Items",
+   "q": "Equipped To: Stomach … - Stomach | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Girdle … - Stomach | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Equipped To: Stomach … - Hips | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Equipped To: Stomach … - Genitalia | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Equipped To: Stomach … - Ass | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Equipped To: Stomach … - Upper Leg | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Equipped To: Hips … - Hips | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Equipped To: Hips … - Genitalia | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Equipped To: Hips … - Ass | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Equipped To: Hips … - Upper Leg | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 20/20 … - Lower Leg | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Shoulders | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Upper Arm | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Lower Arm | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "- Chest | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "- Stomach | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Equipped To: Stomach … - Hips | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "- Genitalia | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Equipped To: Stomach … - Ass | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Equipped To: Stomach … - Upper Leg | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Equipped To: Stomach … - Lower Leg | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Shoulders | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Arm | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Lower Arm | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Chest | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "- Stomach | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "- Chest | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "- Stomach | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Arm | CD: 10/10 (Optional)"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Arm | CD: 10/10 (Optional)"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 30/30 … - Shoulders | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "- Chest | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 30/30 … - Stomach | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Dress Shirt … - Shoulders | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Upper Arm | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Dress Shirt … - Lower Arm | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "- Chest | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "- Stomach | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "- Shoulders | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Long Sleeved Crop Top … - Upper Arm | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Long Sleeved Crop Top … - Lower Arm | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 40/40 … - Chest | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Off-Shoulder Crop Top … - Upper Arm | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Arm | CD: 4/4 (Optional)"
+  },
+  {
+   "b": "Items",
+   "q": "Off-Shoulder Crop Top … - Chest | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "- Shoulders | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Polo Shirt … - Upper Arm | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Polo Shirt … - Lower Arm | CD: 6/6 (Optional)"
+  },
+  {
+   "b": "Items",
+   "q": "Polo Shirt … - Chest | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Polo Shirt … - Stomach | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "- Shoulders | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Arm | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Arm | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "- Chest | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "- Stomach | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Tank Top … - Shoulders | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 30/30 … - Chest | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 30/30 … - Stomach | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Tank Crop Top … - Shoulders | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Tank Crop Top … - Chest | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Tube Top … - Chest | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 120/120 … - Shoulders | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 120/120 … - Upper Arm | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 120/120 … - Lower Arm | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 120/120 … - Chest | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 120/120 … - Stomach | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "- Hips | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "- Genitalia | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "- Ass | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Leg | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Leg | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "- Hips | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "- Genitalia | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "- Ass | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Leg | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Leg | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Hips | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "- Genitalia | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "- Ass | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Leg | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Lower Leg | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "- Hips | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 160/160 … - Genitalia | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 160/160 … - Ass | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Leg | CD: 28/28"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Leg | CD: 26/26"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 90/90 … - Hips | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 90/90 … - Genitalia | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "- Ass | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 90/90 … - Upper Leg | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Leg | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Leg | CD: 10/10 (Optional)"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Leg | CD: 10/10 (Optional)"
+  },
+  {
+   "b": "Items",
+   "q": "- Hips | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Dress Pants … - Genitalia | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Dress Pants … - Ass | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Leg | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Dress Pants … - Lower Leg | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 100/100 … - Hips | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "- Genitalia | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 100/100 … - Ass | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Leg | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Leg | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 120/120 … - Hips | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "- Genitalia | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "- Ass | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 120/120 … - Upper Leg | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 120/120 … - Lower Leg | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 70/70 … - Hips | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 70/70 … - Genitalia | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 70/70 … - Ass | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 70/70 … - Upper Leg | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 70/70 … - Lower Leg | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "- Hips | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Leggings … - Genitalia | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Leggings … - Ass | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Leggings … - Upper Leg | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Leggings … - Lower Leg | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 90/90 … - Hips | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Palazzo Pants … - Genitalia | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "- Ass | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Palazzo Pants … - Upper Leg | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 90/90 … - Lower Leg | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 120/120 … - Hips | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Relaxed-Fit Pants … - Genitalia | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 120/120 … - Ass | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Leg | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Relaxed-Fit Pants … - Lower Leg | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "- Hips | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 60/60 … - Genitalia | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 60/60 … - Ass | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 60/60 … - Upper Leg | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Leg | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Slim-Fit Pants … - Hips | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Slim-Fit Pants … - Genitalia | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Slim-Fit Pants … - Ass | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Slim-Fit Pants … - Upper Leg | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 90/90 … - Lower Leg | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 130/130 … - Hips | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 130/130 … - Genitalia | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 130/130 … - Ass | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 130/130 … - Upper Leg | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Leg | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 40/40 … - Hips | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 40/40 … - Genitalia | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 40/40 … - Ass | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 40/40 … - Upper Leg | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 40/40 … - Lower Leg | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Sweatpants … - Genitalia | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Sweatpants … - Ass | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Sweatpants … - Upper Leg | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Sweatpants … - Lower Leg | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "- Hips | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Tapered Pants … - Genitalia | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 110/110 … - Ass | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 110/110 … - Upper Leg | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 110/110 … - Lower Leg | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Hips | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Genitalia | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Ass | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Leg | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Leg | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "- Hips | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 180/180 … - Genitalia | Required"
+  },
+  {
+   "b": "Items",
+   "q": "- Ass | Required"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Leg | Required"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Leg | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Bermuda Shorts … - Hips | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "- Genitalia | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Bermuda Shorts … - Ass | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 60/60 … - Upper Leg | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Booty Shorts … - Hips | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Booty Shorts … - Genitalia | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Booty Shorts … - Ass | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "- Hips | CD: 22/22"
+  },
+  {
+   "b": "Items",
+   "q": "Boyfriend Shorts … - Genitalia | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "- Ass | CD: 22/22"
+  },
+  {
+   "b": "Items",
+   "q": "Boyfriend Shorts … - Upper Leg | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "- Hips | CD: 24/24"
+  },
+  {
+   "b": "Items",
+   "q": "- Genitalia | CD: 22/22"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 120/120 … - Ass | CD: 22/22"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Leg | CD: 26/26"
+  },
+  {
+   "b": "Items",
+   "q": "Cut Off Shorts … - Hips | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Cut Off Shorts … - Genitalia | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Cut Off Shorts … - Ass | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Cut Off Shorts … - Upper Leg | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Hips | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Genitalia | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Ass | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 30/30 … - Hips | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Dolphin Shorts … - Genitalia | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 30/30 … - Ass | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "- Hips | CD: 26/26"
+  },
+  {
+   "b": "Items",
+   "q": "- Genitalia | CD: 28/28"
+  },
+  {
+   "b": "Items",
+   "q": "- Ass | CD: 26/26"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 120/120 … - Upper Leg | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 60/60 … - Hips | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Paperbag Shorts … - Genitalia | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Paperbag Shorts … - Ass | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 60/60 … - Upper Leg | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Hips | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Genitalia | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Ass | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Upper Leg | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 140/140 … - Hips | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 140/140 … - Genitalia | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 140/140 … - Ass | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 140/140 … - Upper Leg | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "A-Line Skirt … - Hips | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "A-Line Skirt … - Genitalia | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 90/90 … - Ass | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 90/90 … - Upper Leg | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Hips | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Genitalia | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Asymmetrical Skirt … - Ass | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Upper Leg | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 150/150 … - Hips | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 150/150 … - Genitalia | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 150/150 … - Ass | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 150/150 … - Upper Leg | CD: 26/26"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Leg | CD: 30/30"
+  },
+  {
+   "b": "Items",
+   "q": "Bubble Skirt … - Hips | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Bubble Skirt … - Genitalia | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Bubble Skirt … - Ass | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Upper Leg | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Hips | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Circle Skirt … - Genitalia | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Circle Skirt … - Ass | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Upper Leg | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Cowl Skirt … - Hips | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 60/60 … - Genitalia | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 60/60 … - Ass | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Cowl Skirt … - Upper Leg | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 70/70 … - Hips | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 70/70 … - Genitalia | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 70/70 … - Ass | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 70/70 … - Upper Leg | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Stomach | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "High Waist Skirt … - Hips | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "High Waist Skirt … - Genitalia | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "High Waist Skirt … - Ass | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "High Waist Skirt … - Upper Leg | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 70/70 … - Hips | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 70/70 … - Genitalia | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Kilt … - Ass | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Kilt … - Upper Leg | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Mermaid Skirt … - Hips | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Mermaid Skirt … - Genitalia | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Mermaid Skirt … - Ass | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Mermaid Skirt … - Upper Leg | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Mermaid Skirt … - Lower Leg | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Mini Skirt … - Hips | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Mini Skirt … - Genitalia | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Mini Skirt … - Ass | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Micro-Mini Skirt … - Hips | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 70/70 … - Hips | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Mullet Skirt … - Genitalia | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "- Ass | CD: 24/24"
+  },
+  {
+   "b": "Items",
+   "q": "Mullet Skirt … - Upper Leg | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Pencil Skirt … - Hips | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Pencil Skirt … - Genitalia | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Pencil Skirt … - Ass | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Pencil Skirt … - Upper Leg | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Hips | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Peplum Skirt … - Genitalia | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Ass | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Peplum Skirt … - Upper Leg | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Sarong … - Hips | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Sarong … - Genitalia | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Sarong … - Ass | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Sarong … - Upper Leg | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Tulip Skirt … - Hips | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Tulip Skirt … - Genitalia | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Tulip Skirt … - Ass | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Tulip Skirt … - Upper Leg | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Tutu Skirt … - Hips | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 160/160 … - Stomach | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 160/160 … - Hips | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 160/160 … - Genitalia | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 160/160 … - Ass | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 160/160 … - Upper Leg | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 160/160 … - Lower Leg | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Babydoll Dress … - Shoulders | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Babydoll Dress … - Chest | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 40/40 … - Stomach | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 40/40 … - Hips | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 40/40 … - Genitalia | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 40/40 … - Ass | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 40/40 … - Upper Leg | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 100/100 … - Chest | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 100/100 … - Stomach | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 100/100 … - Hips | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 100/100 … - Genitalia | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 100/100 … - Ass | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Ballroom Gown … - Upper Leg | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Ballroom Gown … - Lower Leg | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Upper Arm | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Chest | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Stomach | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Hips | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Genitalia | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Ass | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Bardot Dress … - Upper Leg | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Lower Leg | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 130/130 … - Shoulders | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 130/130 … - Upper Arm | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 130/130 … - Lower Arm | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 130/130 … - Chest | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 130/130 … - Stomach | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 130/130 … - Hips | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 130/130 … - Genitalia | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 130/130 … - Ass | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 130/130 … - Upper Leg | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Bodycon Dress … - Shoulders | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Bodycon Dress … - Chest | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Bodycon Dress … - Stomach | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Bodycon Dress … - Hips | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Bodycon Dress … - Genitalia | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Bodycon Dress … - Ass | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Bodycon Dress … - Upper Leg | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 40/40 … - Lower Leg | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "- Shoulders | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 210/210 … - Upper Arm | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 210/210 … - Lower Arm | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "- Chest | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 210/210 … - Stomach | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 210/210 … - Hips | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 210/210 … - Genitalia | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 210/210 … - Ass | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 210/210 … - Upper Leg | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 210/210 … - Lower Leg | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Cocktail Dress … - Shoulders | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Cocktail Dress … - Chest | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Cocktail Dress … - Stomach | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Cocktail Dress … - Hips | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Cocktail Dress … - Genitalia | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Cocktail Dress … - Ass | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Cocktail Dress … - Upper Leg | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Cocktail Dress … - Lower Leg | CD: 10/10 (Optional)"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Shoulders | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Chest | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Stomach | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Hips | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Genitalia | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Ass | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Column Dress … - Upper Leg | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Column Dress … - Lower Leg | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 90/90 … - Shoulders | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 90/90 … - Chest | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 90/90 … - Stomach | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Empire Dress … - Hips | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Empire Dress … - Genitalia | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Empire Dress … - Ass | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Empire Dress … - Upper Leg | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Empire Dress … - Lower Leg | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 130/130 … - Shoulders | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 130/130 … - Upper Arm | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Arm | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Traje De Flamenca … - Chest | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 130/130 … - Stomach | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 130/130 … - Hips | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Traje De Flamenca … - Genitalia | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Traje De Flamenca … - Ass | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Traje De Flamenca … - Upper Leg | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 130/130 … - Lower Leg | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 70/70 … - Chest | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Halter Dress … - Stomach | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Halter Dress … - Hips | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Halter Dress … - Genitalia | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Halter Dress … - Ass | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Halter Dress … - Upper Leg | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Halter Dress … - Lower Leg | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 160/160 … - Shoulders | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 160/160 … - Upper Arm | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 160/160 … - Lower Arm | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 160/160 … - Chest | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 160/160 … - Stomach | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Peasant Dress … - Hips | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Peasant Dress … - Genitalia | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 160/160 … - Ass | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 160/160 … - Upper Leg | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 160/160 … - Lower Leg | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Qipao … - Shoulders | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 48/48 … - Chest | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 48/48 … - Stomach | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 48/48 … - Hips | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 48/48 … - Genitalia | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 48/48 … - Ass | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 48/48 … - Upper Leg | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 48/48 … - Lower Leg | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Skater Dress … - Shoulders | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Skater Dress … - Chest | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Skater Dress … - Stomach | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Skater Dress … - Hips | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Skater Dress … - Genitalia | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Skater Dress … - Ass | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 40/40 … - Upper Leg | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 30/30 … - Shoulders | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 30/30 … - Chest | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 30/30 … - Stomach | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Sheath Dress … - Hips | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Sheath Dress … - Genitalia | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Sheath Dress … - Ass | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Sheath Dress … - Upper Leg | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 40/40 … - Hips | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Slip Dress … - Shoulders | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 20/20 … - Chest | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Slip Dress … - Stomach | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Slip Dress … - Hips | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Slip Dress … - Genitalia | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Slip Dress … - Ass | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Slip Dress … - Upper Leg | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Smock Dress … - Shoulders | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 60/60 … - Chest | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Smock Dress … - Stomach | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Smock Dress … - Hips | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Smock Dress … - Genitalia | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 60/60 … - Ass | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Smock Dress … - Upper Leg | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 90/90 … - Shoulders | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 90/90 … - Chest | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 90/90 … - Stomach | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Sundress … - Hips | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Sundress … - Genitalia | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Sundress … - Ass | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Sundress … - Upper Leg | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 90/90 … - Lower Leg | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "- Shoulders | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Arm | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Arm | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 180/180 … - Chest | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "- Stomach | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 180/180 … - Hips | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 180/180 … - Genitalia | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 180/180 … - Ass | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 180/180 … - Upper Leg | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Shoulders | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Chest | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Stomach | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Swing Dress … - Hips | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Swing Dress … - Genitalia | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Swing Dress … - Ass | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Swing Dress … - Upper Leg | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Tiered Dress … - Shoulders | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Tiered Dress … - Chest | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Tiered Dress … - Stomach | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Tiered Dress … - Hips | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Tiered Dress … - Genitalia | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Tiered Dress … - Ass | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Tiered Dress … - Upper Leg | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Tiered Dress … - Lower Leg | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Trapeze Dress … - Shoulders | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Chest | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Trapeze Dress … - Stomach | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Hips | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Trapeze Dress … - Genitalia | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Trapeze Dress … - Ass | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Trapeze Dress … - Upper Leg | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Lower Leg | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Wrap Dress … - Shoulders | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Chest | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Stomach | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Hips | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Wrap Dress … - Genitalia | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Wrap Dress … - Ass | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Wrap Dress … - Upper Leg | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 200/200 … - Shoulders | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 200/200 … - Upper Arm | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 200/200 … - Lower Arm | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 200/200 … - Chest | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 200/200 … - Stomach | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 200/200 … - Hips | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 200/200 … - Genitalia | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 200/200 … - Ass | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 200/200 … - Upper Leg | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 200/200 … - Lower Leg | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Leotard … - Shoulders | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 20/20 … - Chest | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Leotard … - Stomach | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Leotard … - Hips | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Leotard … - Genitalia | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Leotard … - Ass | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Unitard … - Shoulders | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Unitard … - Chest | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Unitard … - Stomach | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Unitard … - Hips | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Unitard … - Genitalia | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Unitard … - Ass | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Unitard … - Upper Leg | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 40/40 … - Lower Leg | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "One-Piece Swimsuit … - Shoulders | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "One-Piece Swimsuit … - Chest | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "One-Piece Swimsuit … - Stomach | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "One-Piece Swimsuit … - Hips | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "One-Piece Swimsuit … - Genitalia | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "One-Piece Swimsuit … - Ass | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Jumpsuit … - Shoulders | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Jumpsuit … - Chest | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Jumpsuit … - Stomach | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Jumpsuit … - Hips | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Jumpsuit … - Genitalia | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 60/60 … - Ass | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Jumpsuit … - Upper Leg | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Jumpsuit … - Lower Leg | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 90/90 … - Shoulders | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 90/90 … - Upper Arm | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 90/90 … - Lower Arm | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 90/90 … - Chest | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Tunic … - Stomach | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Tunic … - Hips | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Tunic … - Genitalia | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Tunic … - Ass | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Tunic … - Upper Leg | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "- Shoulders | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Custom One-Piece … - Upper Arm | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Custom One-Piece … - Lower Arm | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Custom One-Piece … - Chest | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 120/120 … - Stomach | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Custom One-Piece … - Hips | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Custom One-Piece … - Genitalia | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Custom One-Piece … - Ass | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Custom One-Piece … - Upper Leg | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 120/120 … - Lower Leg | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "- Shoulders | CD: 22/22"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Arm | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Arm | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "- Chest | CD: 26/26"
+  },
+  {
+   "b": "Items",
+   "q": "- Stomach | CD: 22/22"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 240/240 … - Hips | CD: 22/22"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 240/240 … - Genitalia | CD: 22/22"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 240/240 … - Ass | CD: 22/22"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 240/240 … - Upper Leg | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 190/190 … - Shoulders | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Arm | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Arm | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 190/190 … - Chest | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 190/190 … - Stomach | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 190/190 … - Hips | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 190/190 … - Genitalia | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 190/190 … - Ass | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 190/190 … - Upper Leg | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "- Shoulders | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 220/220 … - Upper Arm | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 220/220 … - Lower Arm | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 220/220 … - Chest | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "- Stomach | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 220/220 … - Hips | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 220/220 … - Genitalia | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 220/220 … - Ass | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 220/220 … - Upper Leg | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 100/100 … - Shoulders | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 100/100 … - Upper Arm | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Arm | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Duster Coat … - Chest | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Duster Coat … - Stomach | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Duster Coat … - Hips | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Duster Coat … - Genitalia | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Duster Coat … - Ass | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 100/100 … - Upper Leg | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Duster Coat … - Lower Leg | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Shoulders | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Upper Arm | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Lower Arm | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Lab Coat … - Chest | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Lab Coat … - Stomach | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Lab Coat … - Hips | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Lab Coat … - Genitalia | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Lab Coat … - Ass | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Upper Leg | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Lower Leg | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "- Shoulders | CD: 24/24"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Arm | CD: 22/22"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Arm | CD: 22/22"
+  },
+  {
+   "b": "Items",
+   "q": "- Chest | CD: 28/28"
+  },
+  {
+   "b": "Items",
+   "q": "- Stomach | CD: 28/28"
+  },
+  {
+   "b": "Items",
+   "q": "- Hips | CD: 28/28"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 300/300 … - Genitalia | CD: 28/28"
+  },
+  {
+   "b": "Items",
+   "q": "- Ass | CD: 28/28"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Leg | CD: 24/24"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 190/190 … - Shoulders | CD: 22/22"
+  },
+  {
+   "b": "Items",
+   "q": "Peacoat … - Upper Arm | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Peacoat … - Lower Arm | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "- Chest | CD: 24/24"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 190/190 … - Stomach | CD: 22/22"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 190/190 … - Hips | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Peacoat … - Genitalia | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Peacoat … - Ass | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 90/90 … - Shoulders | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Raincoat … - Upper Arm | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Raincoat … - Lower Arm | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Raincoat … - Chest | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Raincoat … - Stomach | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Raincoat … - Hips | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Raincoat … - Genitalia | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Raincoat … - Ass | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Raincoat … - Upper Leg | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 150/150 … - Shoulders | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 150/150 … - Upper Arm | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 150/150 … - Lower Arm | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 150/150 … - Chest | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 150/150 … - Stomach | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Swing Coat … - Hips | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Swing Coat … - Genitalia | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 150/150 … - Ass | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 150/150 … - Upper Leg | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 170/170 … - Shoulders | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 170/170 … - Upper Arm | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 170/170 … - Lower Arm | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 170/170 … - Chest | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 170/170 … - Stomach | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 170/170 … - Hips | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 170/170 … - Genitalia | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 170/170 … - Ass | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 170/170 … - Upper Leg | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "- Shoulders | CD: 26/26"
+  },
+  {
+   "b": "Items",
+   "q": "Trench Coat … - Upper Arm | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Trench Coat … - Lower Arm | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Trench Coat … - Chest | CD: 26/26"
+  },
+  {
+   "b": "Items",
+   "q": "- Stomach | CD: 26/26"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 240/240 … - Hips | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "- Genitalia | CD: 24/24"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 240/240 … - Ass | CD: 24/24"
+  },
+  {
+   "b": "Items",
+   "q": "Trench Coat … - Upper Leg | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Wrap Coat … - Shoulders | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Wrap Coat … - Upper Arm | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Wrap Coat … - Lower Arm | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Wrap Coat … - Chest | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Wrap Coat … - Stomach | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Wrap Coat … - Hips | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Wrap Coat … - Genitalia | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Wrap Coat … - Ass | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Upper Leg | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Anorak … - Shoulders | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Anorak … - Upper Arm | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Anorak … - Lower Arm | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Anorak … - Chest | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Anorak … - Stomach | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 100/100 … - Hips | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 100/100 … - Shoulders | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 100/100 … - Upper Arm | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 100/100 … - Lower Arm | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Aviator Jacket … - Chest | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Aviator Jacket … - Stomach | CD: 18/18"
+  },
+  {
+   "b": "Items",
+   "q": "Aviator Jacket … - Hips | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 110/110 … - Shoulders | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Arm | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 110/110 … - Lower Arm | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 110/110 … - Chest | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 110/110 … - Stomach | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 110/110 … - Hips | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Blazer … - Shoulders | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Blazer … - Upper Arm | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Blazer … - Lower Arm | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Blazer … - Chest | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Blazer … - Stomach | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 110/110 … - Hips | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Bomber Jacket … - Shoulders | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Bomber Jacket … - Upper Arm | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Lower Arm | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Bomber Jacket … - Chest | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Stomach | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Bomber Jacket … - Hips | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Cropped Jacket … - Shoulders | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Cropped Jacket … - Upper Arm | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Lower Arm | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Cropped Jacket … - Chest | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 120/120 … - Shoulders | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 120/120 … - Upper Arm | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 120/120 … - Lower Arm | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 120/120 … - Chest | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 120/120 … - Stomach | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Field Jacket … - Hips | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Mess Jacket … - Shoulders | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Mess Jacket … - Upper Arm | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Mess Jacket … - Lower Arm | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Mess Jacket … - Chest | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Mess Jacket … - Stomach | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Mess Jacket … - Hips | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Norfolk Jacket … - Shoulders | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 60/60 … - Upper Arm | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 60/60 … - Lower Arm | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Norfolk Jacket … - Chest | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Norfolk Jacket … - Stomach | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Norfolk Jacket … - Hips | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Shacket … - Shoulders | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Shacket … - Upper Arm | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Shacket … - Lower Arm | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Shacket … - Chest | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Shacket … - Stomach | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Shacket … - Hips | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 40/40 … - Shoulders | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Softshell Jacket … - Upper Arm | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Softshell Jacket … - Lower Arm | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Softshell Jacket … - Chest | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Softshell Jacket … - Stomach | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Softshell Jacket … - Hips | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Sport Jacket … - Shoulders | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Sport Jacket … - Upper Arm | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Sport Jacket … - Lower Arm | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Sport Jacket … - Chest | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Sport Jacket … - Stomach | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 60/60 … - Hips | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Upper Arm | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Lower Arm | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Shoulders | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Swallowtail Jacket … - Upper Arm | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Swallowtail Jacket … - Lower Arm | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Swallowtail Jacket … - Chest | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Stomach | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Swallowtail Jacket … - Hips | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Swallowtail Jacket … - Ass | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Trucker Jacket … - Shoulders | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Trucker Jacket … - Upper Arm | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Trucker Jacket … - Lower Arm | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 90/90 … - Chest | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Trucker Jacket … - Stomach | CD: 16/16"
+  },
+  {
+   "b": "Items",
+   "q": "Trucker Jacket … - Hips | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Tuxedo … - Shoulders | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Tuxedo … - Upper Arm | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Tuxedo … - Lower Arm | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Tuxedo … - Chest | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Tuxedo … - Stomach | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Tuxedo … - Hips | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Varsity Jacket … - Shoulders | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Varsity Jacket … - Upper Arm | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Varsity Jacket … - Lower Arm | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Varsity Jacket … - Chest | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Varsity Jacket … - Stomach | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 80/80 … - Hips | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Windbreaker … - Shoulders | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Windbreaker … - Upper Arm | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 20/20 … - Lower Arm | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Windbreaker … - Chest | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Windbreaker … - Stomach | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Windbreaker … - Hips | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Angarkha … - Shoulders | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Angarkha … - Upper Arm | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Angarkha … - Lower Arm | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Angarkha … - Chest | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Angarkha … - Stomach | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Angarkha … - Hips | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Angarkha … - Genitalia | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Angarkha … - Ass | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Angarkha … - Upper Leg | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Angarkha … - Lower Leg | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 168/168 … - Shoulders | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 168/168 … - Upper Arm | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 168/168 … - Lower Arm | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 168/168 … - Chest | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 168/168 … - Stomach | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 168/168 … - Hips | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 168/168 … - Genitalia | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 168/168 … - Ass | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 168/168 … - Upper Leg | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 168/168 … - Lower Leg | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Clergy Robes … - Shoulders | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Clergy Robes … - Upper Arm | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 40/40 … - Lower Arm | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Clergy Robes … - Chest | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Clergy Robes … - Stomach | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Clergy Robes … - Hips | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Clergy Robes … - Genitalia | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Clergy Robes … - Ass | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Clergy Robes … - Upper Leg | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Clergy Robes … - Lower Leg | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 108/108 … - Shoulders | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 108/108 … - Chest | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 108/108 … - Stomach | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 108/108 … - Hips | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 108/108 … - Genitalia | CD: 12/12"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 108/108 … - Ass | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 108/108 … - Upper Leg | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 108/108 … - Lower Leg | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Kaftan … - Shoulders | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Kaftan … - Upper Arm | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Kaftan … - Lower Arm | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Kaftan … - Chest | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Kaftan … - Stomach | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Kaftan … - Hips | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Kaftan … - Genitalia | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Kaftan … - Ass | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Kaftan … - Upper Leg | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Kaftan … - Lower Leg | CD: 4/4"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 112/112 … - Shoulders | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 112/112 … - Upper Arm | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 112/112 … - Lower Arm | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 112/112 … - Chest | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 112/112 … - Stomach | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 112/112 … - Hips | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 112/112 … - Genitalia | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 112/112 … - Ass | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 112/112 … - Upper Leg | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 112/112 … - Lower Leg | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Custom Robe … - Shoulders | Required"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Arm | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Custom Robe … - Lower Arm | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Custom Robe … - Chest | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Custom Robe … - Stomach | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Custom Robe … - Hips | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Custom Robe … - Genitalia | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Custom Robe … - Ass | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 120/120 … - Upper Leg | Required"
+  },
+  {
+   "b": "Items",
+   "q": "Custom Robe … - Lower Leg | Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 120/120 … - Shoulders | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 120/120 … - Chest | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 120/120 … - Stomach | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Apron … - Hips | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Apron … - Genitalia | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Apron … - Upper Leg | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Apron … - Lower Leg | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Pinafore … - Shoulders | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Pinafore … - Chest | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Pinafore … - Stomach | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Pinafore … - Hips | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Pinafore … - Genitalia | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Pinafore … - Upper Leg | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 50/50 … - Lower Leg | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Poncho … - Shoulders | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Poncho … - Chest | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Poncho … - Upper Arm | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Poncho … - Lower Arm | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Poncho … - Stomach | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Poncho … - Hips | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "- Head | CD: 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 280/280 … - Shoulders | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 280/280 … - Upper Arm | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 280/280 … - Lower Arm | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 280/280 … - Chest | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 280/280 … - Stomach | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 280/280 … - Hips | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 280/280 … - Genitalia | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 280/280 … - Ass | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 280/280 … - Upper Leg | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 280/280 … - Lower Leg | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "- Head | CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "- Shoulders | CD: 30/30"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Arm | CD: 30/30"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Arm | CD: 30/30"
+  },
+  {
+   "b": "Items",
+   "q": "- Chest | CD: 30/30"
+  },
+  {
+   "b": "Items",
+   "q": "- Stomach | CD: 30/30"
+  },
+  {
+   "b": "Items",
+   "q": "- Hips | CD: 30/30"
+  },
+  {
+   "b": "Items",
+   "q": "- Genitalia | CD: 30/30"
+  },
+  {
+   "b": "Items",
+   "q": "- Ass | CD: 30/30"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Leg | CD: 30/30"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 420/420 … - Lower Leg | CD: 30/30"
+  },
+  {
+   "b": "Items",
+   "q": "- Head | CD: 30/30"
+  },
+  {
+   "b": "Items",
+   "q": "- Shoulders | CD: 40/40"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Arm | CD: 40/40"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Arm | CD: 40/40"
+  },
+  {
+   "b": "Items",
+   "q": "- Chest | CD: 40/40"
+  },
+  {
+   "b": "Items",
+   "q": "- Stomach | CD: 40/40"
+  },
+  {
+   "b": "Items",
+   "q": "- Hips | CD: 40/40"
+  },
+  {
+   "b": "Items",
+   "q": "- Genitalia | CD: 40/40"
+  },
+  {
+   "b": "Items",
+   "q": "- Ass | CD: 40/40"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Leg | CD: 40/40"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Leg | CD: 40/40"
+  },
+  {
+   "b": "Items",
+   "q": "- Head | CD: 40/40"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Outerwear | Weight: Feathery | OD: 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "Eyewear … Passive | Outerwear | Weight: Feathery | OD: 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Over Adornment | Weight: Light | OD: 5/5"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Overwear | Weight: Feathery | OD: 5/5"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Overwear | Weight: Feathery | OD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Over Adornment | Weight: Feathery | OD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Pasties … Passive | Body Adornment | Weight: Feathery | OD: 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Overwear | Equipped To: Lower Arm | Weight: Feathery | OD: Variable"
+  },
+  {
+   "b": "Items",
+   "q": "Fake Nails … Passive | Body Adornment | Weight: Feathery | OD: 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Over Adornment | Weight: Feathery | OD: 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Overwear | Weight: Light | OD: 3/3"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Outerwear | Weight: Feathery | OD: Variable"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Underclothes | Weight: Feathery | OD: 5/5"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Outerwear | Weight: Light | OD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Active & Passive | Outerwear (Unless Attached) | Weight: Feathery | OD: 100/100"
+  },
+  {
+   "b": "Items",
+   "q": "Active & Passive | Body Adornment | Weight: Feathery | Cannot be Targeted"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Weight: Light | Wearable: Outerwear | OD: 2/2 | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Light | Held | OD: 4/4 | Cost: 2 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Comb … Active | Weight: Light | Held | OD: 4/4 | Cost: 2 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Medium | Held | OD: 10/10 | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Light | Held | OD: 5/5"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Feathery | Held | OD: 1/1 | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Light | Held | OD: 1/1 | Cost: 2 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Medium | Held | OD: 5/5 | Cost: 0 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Weight: Medium | Held | OD: 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Weight: Light | Held | OD: 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "Spirit Stick … Passive | Weight: Light | Held | OD: 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "Foam Finger … Passive | Weight: Light | Held | OD: 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Weight: Light | Wearable: Overwear | OD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Medium | Held | OD: 10/10 | Cost: 1 AP To Ride Or Step Off"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Weight: Medium | Held | OD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Light | Held | OD: 1/1 | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Varies | Held | OD: Varies | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Light | Held | OD: 5/5 | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Heavy | Held | OD: 5/5 | Cost: 2 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Flashlight … Active | Weight: Medium | Held | OD: 10/10 | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Cellphone … Active | Weight: Light | Held | OD: 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Weight: Light | Held | OD: 5/5"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Light | Held | OD: 10/10 | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Light | Held | OD: 15/15 | Cost: 2 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Universal Screwdriver … Active | Weight: Light | Held | OD: 10/10 | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Crazy Glue … Active | Weight: Light | Held | OD: 5/5 | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Medium | Held | OD: 20/20 | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Magic Marker … Active | Weight: Light | Held | OD: 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Varies | Held | OD: 1/1 | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Heavy | Held | OD: 20/20 | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Tria Prima … Active | Weight: Varies | Held | OD: 1/1 | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Thoth Tarot … Active | Weight: Light | Held | OD: 1/1 | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Spiritual Object … Active | Weight: Light | Held | OD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Light | Held | OD: 3/3 | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Weight: Feathery | Insertable: Pussy | Max Penetration Stage: 5 | OD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Varies | Held | OD: Varies | Cost: 1 AP To Cast Spell"
+  },
+  {
+   "b": "Items",
+   "q": "Hyperspace Cube … Active | Weight: Light | Held | OD: 10/10 | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Heavy | Held | OD: 1/1 | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Cumbersome | Wearable: Over Adornment | OD: 30/30"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Medium | Wearable: Outerwear | OD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Magnetic Rise … Active | Weight: Medium | Wearable: Outerwear | OD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Light | Wearable: Outerwear | OD: 5/5"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Light | Wearable: Outerwear | OD: 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Varies | Wearable: Over Adornment | OD: 1/1 | Cost: 1 AP To Toggle On or Off"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Weight: Feathery | Wearable: Body Adornment | OD: 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Light | Held | OD: 1/1 | Cost: 2 AP To Pair / 1 AP To Use"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Cumbersome | Held | OD: 50/50 | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Leaden | Held | OD: 30/30 | Cost: 1 AP To Fire & Disengage"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Weight: Varies | Held | OD: Varies"
+  },
+  {
+   "b": "Items",
+   "q": "Cybernetic & Power Armor Integration … Active | Weight: Light | Held | OD: 1/1 | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Varies | Wearable: Over Adornment | OD: Varies"
+  },
+  {
+   "b": "Items",
+   "q": "Milk Rifle … Active | Weight: Varies | Held | OD: Varies"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Leaden | Held | OD: 10/10 | Cost: 2 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Initiated By Grapple | Weight: Medium | Wearable: Outerwear | Roll Strength: 70 | OD 30/30"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Initiated By Grapple | Weight: Medium | Wearable: Outerwear | Roll Strength: 70 | OD 40/40"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Light | Held | OD 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Initiated By Grapple | Weight: Medium | Wearable: Outerwear | Roll Strength: 70 | OD 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Initiated By Grapple | Weight: Light | Wearable: Outerwear | Roll Strength: 70 | OD 30/30"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Initiated By Grapple | Weight: Feathery | Wearable: Body Adornment | Roll Strength: 50 | OD 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Initiated By Grapple | Weight: Feathery | Wearable: Body Adornment | Roll Strength: 70 | OD 15/15"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Initiated By Grapple | Weight: Medium | Wearable: Over Adornment | Roll Strength: 50 | OD 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Initiated By Grapple | Weight: Medium | Wearable: Body Adornment | Roll Strength: 50 | OD 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Initiated By Grapple | Weight: Feathery | Wearable: Overwear | Roll Strength: 30 | OD 30/30"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Initiated By Grapple | Weight: Heavy | Wearable: Body Adornment | Roll Strength: 80 | HP 30/30"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Initiated By Lewd or Violate | Weight: Medium | Insertable: Pussy | Max Penetration Stage: 4 | OD 3/3"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Initiated By Lewd | Weight: Medium | Held | OD 3/3"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Initiated By Violate | Weight: Medium | Insertable: Pussy | Max Penetration Stage: 4 | OD 3/3"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Initiated By Lewd or Violate | Weight: Light | Insertable: Pussy Or Ass | Max Penetration Stage: 4"
+  },
+  {
+   "b": "Items",
+   "q": "Egg Vibrator … Active | Initiated By Lewd or Violate | Weight: Light | Insertable: Pussy Or Ass | Max Penetration Stage: 4"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Initiated By Violate | Weight: Medium | Insertable: Pussy Or Ass | Max Penetration Stage: 4 | OD 5/5"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Initiated By Grapple | Weight: Feathery | Wearable: Body Adornment | Roll Strength: 25 | OD 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Clit Ring Vibrator … Passive | Initiated By Grapple | Weight: Feathery | Wearable: Body Adornment | Roll Strength: 25 | OD 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Feathery | Held | OD 1/1 | AP Cost: 2 To Pair & Unpair / 1 AP To Use"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Initiated By Violate | Weight: Medium | Wearable: Body Adornment | OD 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Initiated By Violate | Weight: Medium | Held | OD 25/25"
+  },
+  {
+   "b": "Items",
+   "q": "Exotic Dildo … Active | Initiated By Violate | Weight: Medium | Held | OD 25/25"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Initiated By Violate | Weight: Heavy | Held | OD 40/40"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Initiated By Violate | Weight: Light | Held | OD 5/5"
+  },
+  {
+   "b": "Items",
+   "q": "Mouth Onahole … Active | Initiated By Violate | Weight: Light | Held | OD 5/5"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Initiated By Violate | Weight: Medium | Held | OD 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Voodoo Onahole … Active | Initiated By Violate | Weight: Medium | Held | OD 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Mimic Onahole … Active | Initiated By Violate | Weight: Light | Held | OD 5/5"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Initiated By Violate | Weight: Light | Insertable: Ass | Max Penetration Stage: 5 | OD 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Initiated By Violate | Weight: Various | Insertable: Ass | Max Penetration Stage: 5 | OD: Various"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Initiated By Violate | Weight: Medium | Insertable: Ass | Max Penetration Stage: 5 | OD 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Initiated By Violate | Weight: Medium | Insertable: Ass | Max Penetration Stage: 5 | OD 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Initiated For 1 AP | Weight: Light | Held | OD 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Initiated By Lewd | Weight: Light | Held | OD 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "Sedative Oil … Active | Initiated By Lewd | Weight: Light | Held | OD 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "Brainwash Oil … Active | Initiated By Lewd | Weight: Light | Held | OD 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Initiated By Grapple | Weight: Feathery | Wearable: Over Adornment | Roll Strength: 25 | OD 5/5"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Initiated By Grapple | Weight: Feathery | Wearable: Overwear | Roll Strength: 50 | OD 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Initiated By Grapple | Weight: Light | Wearable: Overwear | Roll Strength: 50 | OD 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Initiated By Grapple | Weight: Feathery | Wearable: Overwear | Roll Strength: 10 | OD 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Initiated By Grapple | Weight: Medium | Wearable: Underclothes | Roll Strength: 90 | OD 100/100"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Weight: Feathery | Held | OD 10/10 | Cost: 1 AP To Lock or Unlock"
+  },
+  {
+   "b": "Items",
+   "q": "Active & Passive | Initiated By Grapple | Weight: Heavy | Wearable: Over Adornment | Roll Strength: 70 | OD 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Initiated By Grapple | Weight: Light | Held | Roll Strength: 70 | OD 1/1 (When used: OD 30/30)"
+  },
+  {
+   "b": "Items",
+   "q": "Active & Passive | Initiated By Grapple | Weight: Heavy | Wearable: Over Adornment | Roll Strength: 90 | OD 40/40"
+  },
+  {
+   "b": "Items",
+   "q": "Active & Passive | Initiated By Grapple | Weight: Heavy | Wearable: Over Adornment | Roll Strength: 50 | OD 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Initiated By Grapple | Weight: Cumbersome | Wearable: Over Adornment"
+  },
+  {
+   "b": "Items",
+   "q": "Paddle … Active | Initiated By Lewd | Weight: Medium | Held | OD 3/3"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Initiated By Lewd | Weight: Medium | Held | OD 5/5"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Initiated By Lewd | Weight: Light | Held | OD 3/3"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Initiated By Lewd | Weight: Medium | Held | OD 2/2"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Initiated By Lewd | Weight: Medium | Held | OD 9/9"
+  },
+  {
+   "b": "Items",
+   "q": "Active | Initiated By Attack, Lewd, or Grapple | Weight: Heavy | Held | OD 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Weight: Varies | Held, Wearable, or Insertable | OD: Varies"
+  },
+  {
+   "b": "Items",
+   "q": "Challenge Badge … Passive | Weight: Feathery | Wearable"
+  },
+  {
+   "b": "Body",
+   "q": "Athletic | Diligently forged. | +10 Base Physical Damage. +5 Struggle. -125 Max Mana Meter."
+  },
+  {
+   "b": "Body",
+   "q": "Swole | Meat grinding abs. | +20 Base Physical Damage. +10 Struggle. -250 Max Mana Meter."
+  },
+  {
+   "b": "Body",
+   "q": "Greek Statue | Muscle is beauty. | +30 Base Physical Damage. +15 Struggle. -500 Max Mana Meter."
+  },
+  {
+   "b": "Body",
+   "q": "+10 Base Physical Damage | +5 | -10"
+  },
+  {
+   "b": "Body",
+   "q": "+20 Base Physical Damage | +10 | -15"
+  },
+  {
+   "b": "Body",
+   "q": "+30 Base Physical Damage | +15 | -20"
+  },
+  {
+   "b": "Body",
+   "q": "Mini | Pocket sized. | -8 Attack / Grapple. +8 Evasion."
+  },
+  {
+   "b": "Body",
+   "q": "Shorty | Average sized people hang out with you to look taller. | -4 Attack / Grapple. +4 Evasion."
+  },
+  {
+   "b": "Body",
+   "q": "Petite | Craning your neck up gets tiring after a while. | -2 Attack / Grapple. +2 Evasion."
+  },
+  {
+   "b": "Body",
+   "q": "Lanky | Nice reach. | +2 Attack / Grapple. -2 Evasion."
+  },
+  {
+   "b": "Body",
+   "q": "Statuesque | Easily towers over others. | +4 Attack / Grapple. -4 Evasion."
+  },
+  {
+   "b": "Body",
+   "q": "Giant | The weather is great up here. | +8 Attack / Grapple. -8 Evasion."
+  },
+  {
+   "b": "Body",
+   "q": "+2 Attack / Grapple | -2"
+  },
+  {
+   "b": "Body",
+   "q": "+4 Attack / Grapple | -4"
+  },
+  {
+   "b": "Body",
+   "q": "+8 Attack / Grapple | -8"
+  },
+  {
+   "b": "Body",
+   "q": "Empath | Vulnerable. | -8 Resistance. -8 to All Sensitivity Rolls."
+  },
+  {
+   "b": "Body",
+   "q": "Bleeding Heart | Always there to help. | -4 Resistance. -4 to All Sensitivity Rolls."
+  },
+  {
+   "b": "Body",
+   "q": "Sympathetic | Tears up at emotional scenes. | -2 Resistance. -2 to All Sensitivity Rolls."
+  },
+  {
+   "b": "Body",
+   "q": "Studious | Master at trivia night. | +2 Resistance. +2 to All Sensitivity Rolls."
+  },
+  {
+   "b": "Body",
+   "q": "Intellectualist | Nerd! | +4 Resistance. +4 to All Sensitivity Rolls."
+  },
+  {
+   "b": "Body",
+   "q": "Belletristic | Living encyclopedia. | +8 Resistance. +8 to All Sensitivity Rolls."
+  },
+  {
+   "b": "Body",
+   "q": "+2 Resistance | +2"
+  },
+  {
+   "b": "Body",
+   "q": "+4 Resistance | +4"
+  },
+  {
+   "b": "Body",
+   "q": "+8 Resistance | +8"
+  },
+  {
+   "b": "Body",
+   "q": "-2 Sensitivity Roll | -2"
+  },
+  {
+   "b": "Body",
+   "q": "-4 Sensitivity Roll | -4"
+  },
+  {
+   "b": "Body",
+   "q": "-8 Sensitivity Roll | -8"
+  },
+  {
+   "b": "Body",
+   "q": "Active | Metaphysical: Mind | Requires Studious, Intellectualist, or Belletristic"
+  },
+  {
+   "b": "Body",
+   "q": "Silvery | ASMR. | +8 Curse. -8 MR."
+  },
+  {
+   "b": "Body",
+   "q": "Singsong | Words dance in the breeze. | +4 Curse. -4 MR."
+  },
+  {
+   "b": "Body",
+   "q": "Honeyed | Sugary sweet. | +2 Curse. -2 MR."
+  },
+  {
+   "b": "Body",
+   "q": "Breathy | Deeper than you would think. | +2 Lewd. -2 MR."
+  },
+  {
+   "b": "Body",
+   "q": "Husky | Hot and heavy. | +4 Lewd. -4 MR."
+  },
+  {
+   "b": "Body",
+   "q": "Gruff | Rough, yet soothing. | +8 Lewd. -8 MR."
+  },
+  {
+   "b": "Body",
+   "q": "+2 Lewd | -2"
+  },
+  {
+   "b": "Body",
+   "q": "+4 Lewd | -4"
+  },
+  {
+   "b": "Body",
+   "q": "+8 Lewd | -8"
+  },
+  {
+   "b": "Body",
+   "q": "+2 Curse | -2"
+  },
+  {
+   "b": "Body",
+   "q": "+4 Curse | -4"
+  },
+  {
+   "b": "Body",
+   "q": "+8 Curse | -8"
+  },
+  {
+   "b": "Body",
+   "q": "Active | Offensive Roll | Metaphysical: Voice | Cost: 0 AP | Once Per Turn"
+  },
+  {
+   "b": "Body",
+   "q": "Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP | Once Per Turn"
+  },
+  {
+   "b": "Body",
+   "q": "Active | Attack Roll | Metaphysical: Voice | Cost: 0 AP | Once Per Turn | Requires Honeyed, Singsong, or Silvery"
+  },
+  {
+   "b": "Body",
+   "q": "Active | Metaphysical: Voice | Cost: 0 AP | Once Per Turn | Requires Honeyed, Singsong, or Silvery"
+  },
+  {
+   "b": "Body",
+   "q": "Passive | Requires Honeyed, Singsong, or Silvery"
+  },
+  {
+   "b": "Body",
+   "q": "Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP | Once Per Turn | Requires Breathy, Husky, or Gruff"
+  },
+  {
+   "b": "Body",
+   "q": "Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP for Character to Direct / 1 AP for Character to Participate | Requires Breathy, Husky, or Gruff"
+  },
+  {
+   "b": "Body",
+   "q": "Beta | Natural born follower. | +8 Struggle / Escape. -8 Resistance."
+  },
+  {
+   "b": "Body",
+   "q": "Subservient | It feels nice to obey. | +4 Struggle / Escape. -4 Resistance."
+  },
+  {
+   "b": "Body",
+   "q": "Agreeable | Yes. | +2 Struggle / Escape. -2 Resistance."
+  },
+  {
+   "b": "Body",
+   "q": "Assertive | A real go-getter. | +2 Attack / Violate. -2 Struggle."
+  },
+  {
+   "b": "Body",
+   "q": "Commanding | People move when you speak. | +4 Attack / Violate. -4 Struggle."
+  },
+  {
+   "b": "Body",
+   "q": "Alpha | Natural born leader. | +8 Attack / Violate. -8 Struggle."
+  },
+  {
+   "b": "Body",
+   "q": "+2 Attack / Violate | -2"
+  },
+  {
+   "b": "Body",
+   "q": "+4 Attack / Violate | -4"
+  },
+  {
+   "b": "Body",
+   "q": "+8 Attack / Violate | -8"
+  },
+  {
+   "b": "Body",
+   "q": "+2 Struggle / Escape | -2"
+  },
+  {
+   "b": "Body",
+   "q": "+4 Struggle / Escape | -4"
+  },
+  {
+   "b": "Body",
+   "q": "+8 Struggle / Escape | -8"
+  },
+  {
+   "b": "Body",
+   "q": "Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP | Once Per Turn"
+  },
+  {
+   "b": "Body",
+   "q": "Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP & All Hair Mana | Once Per Turn"
+  },
+  {
+   "b": "Body",
+   "q": "Active | Neutral Action | Metaphysical: Soul | Cost: 0 AP | Cannot Perform Any Actions That Inflict Direct or True Damage During Turn | Once Per Turn"
+  },
+  {
+   "b": "Body",
+   "q": "Active | Neutral Action | Metaphysical: Soul | Cost: 0 AP | Cannot Perform Any Actions That Inflict Damage During Turn | Once Per Turn"
+  },
+  {
+   "b": "Body",
+   "q": "Active | Attack Roll | Metaphysical: Soul | Cost: 0 AP | Once Per Turn"
+  },
+  {
+   "b": "Body",
+   "q": "Active | Neutral Action | Metaphysical: Soul | Cost: 0 AP To Active & Deactive | Once Per Turn | -5 Resistance & HP (Head / Main Body) Per Turn It Is Active. Resistance Penalty Removed After Battle."
+  },
+  {
+   "b": "Body",
+   "q": "Thin | Makes pouting harder. | +12 Oral Evasion / Struggle -12 Oral Lewd"
+  },
+  {
+   "b": "Body",
+   "q": "Downturned | Slight frown. | +8 Oral Evasion / Struggle -8 Oral Lewd"
+  },
+  {
+   "b": "Body",
+   "q": "Bow | Like the one Cupid has. | +4 Oral Evasion / Struggle -4 Oral Lewd"
+  },
+  {
+   "b": "Body",
+   "q": "Full | Gives soft kisses. | +4 Oral Lewd / Violate -4 Oral Struggle"
+  },
+  {
+   "b": "Body",
+   "q": "Bee-Stung | Pouty lips are in. | +8 Oral Lewd / Violate -8 Oral Struggle"
+  },
+  {
+   "b": "Body",
+   "q": "Bimbo | Made for one purpose. | +12 Oral Lewd / Violate -12 Oral Struggle"
+  },
+  {
+   "b": "Body",
+   "q": "+4 Oral Lewd / Violate | -4"
+  },
+  {
+   "b": "Body",
+   "q": "+8 Oral Lewd / Violate | -8"
+  },
+  {
+   "b": "Body",
+   "q": "+12 Oral Lewd / Violate | -12"
+  },
+  {
+   "b": "Body",
+   "q": "+4 Oral Evasion / Struggle | -4"
+  },
+  {
+   "b": "Body",
+   "q": "+8 Oral Evasion / Struggle | -8"
+  },
+  {
+   "b": "Body",
+   "q": "+12 Oral Evasion / Struggle | -12"
+  },
+  {
+   "b": "Body",
+   "q": "Ironing Board | Practically nonexistent. | +8 to Evasion -250 Max Mana Meter."
+  },
+  {
+   "b": "Body",
+   "q": "Super Itty Bitty Tits | Their diminutiveness makes them quite cute. | +4 to Evasion. +2 Breast Sensitivity Roll. -125 Max Mana Meter."
+  },
+  {
+   "b": "Body",
+   "q": "Itty Bitty Tits | Small, but perky. | +2 to Evasion. +4 Breast Sensitivity Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Mana Jugs | Big enough to hold cups. | +125 Max Mana Meter. +6 Breast Sensitivity Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Massive Mana Jugs | Could probably suffocate someone with their size. | +250 Max Mana Meter. +8 Breast Sensitivity Roll. -2 Evasion."
+  },
+  {
+   "b": "Body",
+   "q": "Gargantuan Mana Jugs | The size of her Breasts is so grand that it is a miracle her spine hasn't snapped in half from the weight. | +500 Max Mana Meter. +10 Breast Sensitivity Roll. -4 Evasion."
+  },
+  {
+   "b": "Body",
+   "q": "+2 Evasion | +2 | 125"
+  },
+  {
+   "b": "Body",
+   "q": "+4 Evasion | +4 | 250"
+  },
+  {
+   "b": "Body",
+   "q": "+8 Evasion | +6 | 500"
+  },
+  {
+   "b": "Body",
+   "q": "Ironing Board | +8 | -8"
+  },
+  {
+   "b": "Body",
+   "q": "Super Itty Bitty Tits | +4 | -4"
+  },
+  {
+   "b": "Body",
+   "q": "Itty Bitty Tits | +2 | -2"
+  },
+  {
+   "b": "Body",
+   "q": "+5 MR | +2"
+  },
+  {
+   "b": "Body",
+   "q": "+10 MR | +4"
+  },
+  {
+   "b": "Body",
+   "q": "+15 MR | +6"
+  },
+  {
+   "b": "Body",
+   "q": "-5 MR | -2"
+  },
+  {
+   "b": "Body",
+   "q": "-10 MR | -4"
+  },
+  {
+   "b": "Body",
+   "q": "-15 MR | -6"
+  },
+  {
+   "b": "Body",
+   "q": "Drooling Hole | Miniature flood. | +20 Mana Recovery. -16 Pussy Struggle Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Dripping Wet Pussy | Drools at the slightest hint of arousal. | +15 Mana Recovery. -8 Pussy Struggle Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Slippery Entrance | It doesn't take much to get her lower mouth ready for Penetration. | +10 Mana Recovery. -4 Pussy Struggle Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Simply Tight | Not so tight that it has trouble accepting big sizes. | +2 Pussy Struggle Roll. +2 Pussy Sensitivity Roll."
+  },
+  {
+   "b": "Body",
+   "q": "+10 MR | -4"
+  },
+  {
+   "b": "Body",
+   "q": "+15 MR | -8"
+  },
+  {
+   "b": "Body",
+   "q": "+20 MR | -16"
+  },
+  {
+   "b": "Body",
+   "q": "Needy Bud | Big and greedy. | +5 Mana Recovery. +2 Clit Sensitivity Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Begging For Attention … +5 MR | +2"
+  },
+  {
+   "b": "Body",
+   "q": "Begging For Attention … +10 MR | +4"
+  },
+  {
+   "b": "Body",
+   "q": "Begging For Attention … +15 MR | +6"
+  },
+  {
+   "b": "Body",
+   "q": "Numbed Nub … -5 MR | -2"
+  },
+  {
+   "b": "Body",
+   "q": "Numbed Nub … -10 MR | -4"
+  },
+  {
+   "b": "Body",
+   "q": "Numbed Nub … -15 MR | -6"
+  },
+  {
+   "b": "Body",
+   "q": "Cake Factory | All you can eat. | +500 Max Mana Meter. +10 Ass Sensitivity Roll. -4 Evasion."
+  },
+  {
+   "b": "Body",
+   "q": "Dumptruck | Dummy thick. | +250 Max Mana Meter. +8 Ass Sensitivity Roll. -2 Evasion."
+  },
+  {
+   "b": "Body",
+   "q": "Plump Rump | Begging to be smacked. | +125 Max Mana Meter. +6 Ass Sensitivity Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Tiny Tushie | Not much to smack. | +2 to Evasion. +4 Ass Sensitivity Roll."
+  },
+  {
+   "b": "Body",
+   "q": "No Cake | Flatbread. | +4 to Evasion. +2 Ass Sensitivity Roll. -125 Max Mana Meter."
+  },
+  {
+   "b": "Body",
+   "q": "Firm Glutes | Nicely toned. | +8 to Evasion -250 Max Mana Meter."
+  },
+  {
+   "b": "Body",
+   "q": "+2 Evasion | +2 | -125"
+  },
+  {
+   "b": "Body",
+   "q": "+4 Evasion | +4 | -250"
+  },
+  {
+   "b": "Body",
+   "q": "+8 Evasion | +6 | -500"
+  },
+  {
+   "b": "Body",
+   "q": "Baby Carrot | Some people find it adorable. | -15 Mana Recovery. +8 Cock Violate Roll. +6 Cock Sensitivity Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Shy Snake | It's not that small, it just likes to hide. | -10 Mana Recovery. +4 Cock Violate Roll. +4 Cock Sensitivity Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Lil' Guy | Needs a bit of encouragement. | -5 Mana Recovery. +2 Cock Violate Roll. +2 Cock Sensitivity Roll."
+  },
+  {
+   "b": "Body",
+   "q": "-5 MR | +2 | +2"
+  },
+  {
+   "b": "Body",
+   "q": "-10 MR | +4 | +4"
+  },
+  {
+   "b": "Body",
+   "q": "-15 MR | +8 | +6"
+  },
+  {
+   "b": "Body",
+   "q": "Requires Main Pussy Characteristic | Automatically given if Character has Cock Metamorphose"
+  },
+  {
+   "b": "Body",
+   "q": "Fluffy | +10 MR"
+  },
+  {
+   "b": "Body",
+   "q": "Silky | +100 MM"
+  },
+  {
+   "b": "Body",
+   "q": "Healthy | +20 HP."
+  },
+  {
+   "b": "Body",
+   "q": "Balance | +10 Offensive Rolls (Tail Only)."
+  },
+  {
+   "b": "Body",
+   "q": "Swift | +10 Evasion (Tail Only)."
+  },
+  {
+   "b": "Body",
+   "q": "Calibration | +2 Attack. | 2 Per Head"
+  },
+  {
+   "b": "Body",
+   "q": "Softness | +4 Oral Lewd. | 5 Per Head"
+  },
+  {
+   "b": "Body",
+   "q": "Suction | +4 Oral Violate. | 5 Per Head"
+  },
+  {
+   "b": "Body",
+   "q": "Hold | +4 Oral Struggle. | 5 Per Head"
+  },
+  {
+   "b": "Body",
+   "q": "Boost | +4 Extra Physical Damage. | 15 Per Arm"
+  },
+  {
+   "b": "Body",
+   "q": "Precision | +2 Attack / Lewd. | 2 Per Arm"
+  },
+  {
+   "b": "Body",
+   "q": "Tension | +2 Grapple / Escape. | 2 Per Arm"
+  },
+  {
+   "b": "Body",
+   "q": "Coiled | +2 Escape / Attack. | 2 Per Leg"
+  },
+  {
+   "b": "Body",
+   "q": "Strength | +2 Base Physical Damage. | 30"
+  },
+  {
+   "b": "Body",
+   "q": "Reinforced | +4 WC. | 15"
+  },
+  {
+   "b": "Body",
+   "q": "Balance | +2 Attack. | 5"
+  },
+  {
+   "b": "Body",
+   "q": "Resilient | +2 Struggle | 5"
+  },
+  {
+   "b": "Body",
+   "q": "Mana Tank | +100 MM. | 10"
+  },
+  {
+   "b": "Body",
+   "q": "Stretchable | +4 Ass Violate. | 5"
+  },
+  {
+   "b": "Body",
+   "q": "Squeeze | +4 Ass Struggle. | 5"
+  },
+  {
+   "b": "Body",
+   "q": "Slick | +4 Pussy Lewd. | 5"
+  },
+  {
+   "b": "Body",
+   "q": "Velvet | +4 Pussy Violate. | 5"
+  },
+  {
+   "b": "Body",
+   "q": "Tight | +4 Pussy Struggle. | 5"
+  },
+  {
+   "b": "Body",
+   "q": "Solid | +4 Cock Violate. | 5"
+  },
+  {
+   "b": "Body",
+   "q": "Width | +4 Cock Struggle. | 5"
+  },
+  {
+   "b": "Body",
+   "q": "Semen Tank | +200 MM | 10"
+  },
+  {
+   "b": "Body",
+   "q": "Sharpen | +2 Extra Physical Damage. | 30"
+  },
+  {
+   "b": "Magic",
+   "q": "Passive | Can be Chosen Multiple Times. One per Elemental."
+  },
+  {
+   "b": "Magic",
+   "q": "Elemental Immunity … Passive | Can be Chosen Multiple Times. One per Elemental."
+  },
+  {
+   "b": "Magic",
+   "q": "Elemental Absorption … Passive | Can be Chosen Multiple Times. One per Elemental."
+  },
+  {
+   "b": "Magic",
+   "q": "Elemental Boost … Passive | Can be Chosen Multiple Times. One per Elemental."
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Cost: 1 AP | Neutral Action"
+  },
+  {
+   "b": "Magic",
+   "q": "Copycat … Active | Cost: 1 AP | Neutral Action"
+  },
+  {
+   "b": "Magic",
+   "q": "Passive | Requires Energy Blast or Polemokinesis"
+  },
+  {
+   "b": "Magic",
+   "q": "Careful Casting … Passive | Requires Energy Blast or Polemokinesis"
+  },
+  {
+   "b": "Magic",
+   "q": "Rapid Fire … Passive | Requires Energy Blast or Polemokinesis"
+  },
+  {
+   "b": "Magic",
+   "q": "Power Bomb … Passive | Requires Energy Blast or Polemokinesis"
+  },
+  {
+   "b": "Magic",
+   "q": "Dense Mix … Passive | Requires Energy Blast or Polemokinesis"
+  },
+  {
+   "b": "Magic",
+   "q": "Sharing Is Caring … Active | Cost: 1 AP | Neutral Action"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP To Toggle On or Off | Once Per Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Incorporeal … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Cost: 1 AP | Neutral Action | Requires Anti-Magic and Incorporeal."
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "Phantom Armor … Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
+  },
+  {
+   "b": "Magic",
+   "q": "Share … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
+  },
+  {
+   "b": "Magic",
+   "q": "Voodoo Protection … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
+  },
+  {
+   "b": "Magic",
+   "q": "Wordless Connection … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
+  },
+  {
+   "b": "Magic",
+   "q": "Pain To Pleasure … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
+  },
+  {
+   "b": "Magic",
+   "q": "Forced Bond … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Attack Roll | Combat Spell | Immediate Spell | Single-Target | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action (For Opponent Being Moved) | Attack Roll (For Second Opponent) | Immediate Spell | Single-Target | Tier: Major | Requires Push & Pull and Polemokinesis (Major Combat Spell)"
+  },
+  {
+   "b": "Magic",
+   "q": "Polarity Charge … Active | Neutral Action | Immediate Spell | Single-Target / AOE | Tier: Moderate | Undodgeable"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target | Tier: Conditional"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Omni | Tier: Magnificent"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Magnificent"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Offensive Roll | Immediate Spell | Single-Target / AOE / Omni | Tier: Magnificent"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Magnificent | Undodgeable"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target | Tier: Monumental | Undodgeable"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Grapple Roll | Immediate Spell | Single-Target | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target | Tier: Moderate"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Offensive Roll | Immediate Spell | Omni | Tier: Minor"
+  },
+  {
+   "b": "Magic",
+   "q": "Jinx … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Omni | Tier: Moderate"
+  },
+  {
+   "b": "Magic",
+   "q": "Rigged … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Fixed … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Monumental"
+  },
+  {
+   "b": "Magic",
+   "q": "Despair … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Monumental"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Magnificent"
+  },
+  {
+   "b": "Magic",
+   "q": "Reversed Fortune … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Magnificent"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major | Target Must Have Lead Weight."
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major | Target Must Have Feather Weight"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Omni | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Moderate"
+  },
+  {
+   "b": "Magic",
+   "q": "Accelerate … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Monumental"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Single-Target | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Single-Target / AOE | Tier: Moderate"
+  },
+  {
+   "b": "Magic",
+   "q": "Shadowless … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Moderate"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "False Doll … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Attack Roll | Immediate Spell | Single-Target / AOE / Omni | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "Black Box … Active | Neutral Action | Sustained Spell | Omni | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Highlight … Active | Neutral Action | Sustained Spell | Omni | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Offensive Roll | Immediate Spell | Single-Target / AOE / Omni | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Marked … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Invisibility … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Unseen Danger … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Doppelganger … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Curse Roll | Metaphysical: Voice | Cost: 0 AP | Once Per Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "Honeyed Words … Active | Curse Roll | Metaphysical: Voice | Cost: 0 AP | Once Per Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP | Once Per Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "Corruption Stage: Blemished Or Higher … Active | Curse Roll | Metaphysical: Voice | Cost: 0 AP | Once Per Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "Corruption Stage: Blemished Or Higher … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Single-Target / AOE | Tier: Monumental"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP To Toggle On Or Off | Once Per Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "Villain & Enemy Only | Active"
+  },
+  {
+   "b": "Magic",
+   "q": "Heroine Only | Active"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Moderate"
+  },
+  {
+   "b": "Magic",
+   "q": "Heated … Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Lewd Roll | Immediate Spell | Single-Target / AOE / Omni | Tier: Moderate"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Attack Roll | Immediate Spell | Combat Spell | Single-Target / AOE / Omni | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Monumental"
+  },
+  {
+   "b": "Magic",
+   "q": "Eyes On Me … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any | Undodgeable"
+  },
+  {
+   "b": "Magic",
+   "q": "Don't Feel A Thing … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Metaphysical: Soul | Cost: 0 AP To Toggle On Or Off | Once Per Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Omni | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "Silence … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Moderate"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Minor"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Attack Roll | Immediate Spell | Single-Target / AOE / Omni | Tier: Moderate"
+  },
+  {
+   "b": "Magic",
+   "q": "Clot … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Moderate"
+  },
+  {
+   "b": "Magic",
+   "q": "Chronic Wound … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Empower … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "Depower … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "Passive | Requires Empower or Depower."
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Once Per Battle"
+  },
+  {
+   "b": "Magic",
+   "q": "Heroine, Villain, & Distinguished Only | Passive"
+  },
+  {
+   "b": "Magic",
+   "q": "Revive … Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Monumental"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Attack Roll | Immediate Spell | Single-Target / AOE / Omni | Tier: Any | Requires Heal or Necromancy"
+  },
+  {
+   "b": "Magic",
+   "q": "Necromancy … Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Monumental"
+  },
+  {
+   "b": "Magic",
+   "q": "Slow Heal … Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "Passive | Requires Heal or Harm"
+  },
+  {
+   "b": "Magic",
+   "q": "Cleanse … Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Minor"
+  },
+  {
+   "b": "Magic",
+   "q": "Stillness … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Contraceptive Magic … Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Monumental"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Magnificent | Requires 6 Combined Magic Traits From Vitakinesis or Sanitization"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Attack Roll | Immediate Spell | Single-Target / AOE / Omni | Tier: Major | Can only be Cast with Anima."
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Single-Target / AOE | Tier: Major | Can only be Cast with Anima."
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Cost: 2 AP"
+  },
+  {
+   "b": "Magic",
+   "q": "Passive | Requires Anima and A Second Animakinesis Trait."
+  },
+  {
+   "b": "Magic",
+   "q": "Fashionista … Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Item Shift … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Material Alteration … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Perfect Fit … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Forge … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Replicate … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Enhancement … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Disenchant … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Gemstone Encrustment … Active | Cost: 2 AP"
+  },
+  {
+   "b": "Magic",
+   "q": "Emergency Fix … Active | Cost: 1 AP"
+  },
+  {
+   "b": "Magic",
+   "q": "Magnificent Spell Effect … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "Invigorate … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "Enfeeble … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "True Doll … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target / AOE | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Offensive Roll | Immediate Spell | Single-Target / AOE / Omni | Tier: Monumental"
+  },
+  {
+   "b": "Magic",
+   "q": "Dribble … Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Minor"
+  },
+  {
+   "b": "Magic",
+   "q": "Suckle … Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Moderate"
+  },
+  {
+   "b": "Physical",
+   "q": "Active | Cost: 1 AP"
+  },
+  {
+   "b": "Physical",
+   "q": "Active | Cost: 2 AP"
+  },
+  {
+   "b": "Physical",
+   "q": "Stance Change … Active | Cost: 2 AP"
+  },
+  {
+   "b": "Physical",
+   "q": "Active | Cost: 1 AP | Neutral Action"
+  },
+  {
+   "b": "Physical",
+   "q": "Active | Cost: All AP | Requires 3 Combined Physical Traits from Damage, Brutality, or Technique."
+  },
+  {
+   "b": "Physical",
+   "q": "Jump! … Active | Cost: 1 AP | Neutral Action"
+  },
+  {
+   "b": "Physical",
+   "q": "Carry! … Active | Cost: 1 AP | Neutral Action"
+  },
+  {
+   "b": "Physical",
+   "q": "Shove! … Active | Cost: 1 AP | Neutral Action"
+  },
+  {
+   "b": "Physical",
+   "q": "Passive | Requires 6 Combined Physical Traits from either Technique or Movement."
+  },
+  {
+   "b": "Physical",
+   "q": "Passive | Requires Invisibility or Stealth"
+  },
+  {
+   "b": "Physical",
+   "q": "Active | Grapple Roll"
+  },
+  {
+   "b": "Physical",
+   "q": "Active | Requires Hidden Compartment or Hidden Stash."
+  },
+  {
+   "b": "Physical",
+   "q": "Active | Cost: 1 AP per Copy | Neutral Action | Requires Legs Or Snake Body"
+  },
+  {
+   "b": "Physical",
+   "q": "Active | Cost: 2 AP | Neutral Action"
+  },
+  {
+   "b": "Physical",
+   "q": "Active | Struggle Roll"
+  },
+  {
+   "b": "Physical",
+   "q": "Active | Cost: 2 AP Per Status Effect | Neutral Action"
+  },
+  {
+   "b": "Physical",
+   "q": "Passive | Requires Shield or Wall"
+  },
+  {
+   "b": "Physical",
+   "q": "Swagger … Passive | Requires 6 Combined Physical Traits from either Technique or Movement."
+  },
+  {
+   "b": "Physical",
+   "q": "Striking Pose … Active | Cost: 1 AP | Neutral Action"
+  },
+  {
+   "b": "Physical",
+   "q": "Active | Cost: 0 AP | Neutral Action"
+  },
+  {
+   "b": "Physical",
+   "q": "Active | Attack Roll"
+  },
+  {
+   "b": "Physical",
+   "q": "Super | +6 Base Physical Damage."
+  },
+  {
+   "b": "Physical",
+   "q": "Pin Down … Active | Cost: 2 AP | Neutral Action"
+  },
+  {
+   "b": "Physical",
+   "q": "Waist Grab … Active | Grapple Roll"
+  },
+  {
+   "b": "Physical",
+   "q": "Takedown Flip … Active | Cost: 2 AP | Neutral Action"
+  },
+  {
+   "b": "Physical",
+   "q": "Slow Breathing … Active | Cost: 2 AP"
+  },
+  {
+   "b": "Physical",
+   "q": "Work Up … Active | Cost: 1 AP"
+  },
+  {
+   "b": "Physical",
+   "q": "Corruption Stage: Blemished Or Higher … Active | Attack Roll"
+  },
+  {
+   "b": "Physical",
+   "q": "Active | Violate Roll"
+  },
+  {
+   "b": "Physical",
+   "q": "Dress Malfunction … Active | Cost: 1 AP"
+  },
+  {
+   "b": "Physical",
+   "q": "Corruption Stage: Perverse Or Higher … Active | Grapple Roll"
+  },
+  {
+   "b": "Physical",
+   "q": "Corruption Stage: Perverse Or Higher … Active | Violate Roll"
+  },
+  {
+   "b": "Physical",
+   "q": "Active | Lewd Roll"
+  },
+  {
+   "b": "Physical",
+   "q": "Aphrodisiac Breath … Active | Lewd Roll"
+  },
+  {
+   "b": "Physical",
+   "q": "Think Fast … Active | Attack Roll"
+  },
+  {
+   "b": "Physical",
+   "q": "Scavenger … Active | Cost: 1 AP | Neutral Action"
+  },
+  {
+   "b": "Physical",
+   "q": "Combat Pragmatist … Active | Attack Roll"
+  },
+  {
+   "b": "Physical",
+   "q": "Passive | Requires Battle Dancer."
+  },
+  {
+   "b": "Physical",
+   "q": "Active | Requires 6 Combined Physical Traits from either Technique or Item Mastery."
+  },
+  {
+   "b": "Physical",
+   "q": "Natural Lube … Active | Cost: 1 AP | Neutral Action"
+  },
+  {
+   "b": "Physical",
+   "q": "Active | Cost: Varies"
+  },
+  {
+   "b": "Physical",
+   "q": "Virtual Illness … Active | Cost: Varies"
+  },
+  {
+   "b": "Physical",
+   "q": "Passive | Requires Virtual Illness."
+  },
+  {
+   "b": "Physical",
+   "q": "Nitro Charge … Active | Cost: 1 AP"
+  },
+  {
+   "b": "Physical",
+   "q": "Passive | Requires Blacksmith, Handyman, or Tinker."
+  },
+  {
+   "b": "Physical",
+   "q": "Alert … Active | Struggle Roll"
+  },
+  {
+   "b": "Curses",
+   "q": "Active | Cost: 1 AP | Will Not Increase EP Needed For Level Ups"
+  },
+  {
+   "b": "Curses",
+   "q": "Active | Neutral Action | Cost: 1 AP"
+  },
+  {
+   "b": "Curses",
+   "q": "Active | Ataraxia | Neutral Action | Cost: No Actions During Turn"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Bountiful"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Camaraderie"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Conduct"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Continence"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Deliberation"
+  },
+  {
+   "b": "Curses",
+   "q": "Active | Faith | Neutral Action | Cost: 0 AP"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Figuration"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Galvanize"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Gleam"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Imperious"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Lajja"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Lofty"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Loom"
+  },
+  {
+   "b": "Curses",
+   "q": "Active | Love | Neutral Action | Cost: 1 AP"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Memorandum"
+  },
+  {
+   "b": "Curses",
+   "q": "Active | Memorize | Neutral Action | Cost: 0 AP"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Poise"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Reverence"
+  },
+  {
+   "b": "Curses",
+   "q": "Active | Rite | Attack Roll | Cost: 1 AP"
+  },
+  {
+   "b": "Curses",
+   "q": "Active | Seal | Attack Roll | Cost: 1 AP"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Self-Sufficiency"
+  },
+  {
+   "b": "Curses",
+   "q": "Active | Solomon | Neutral Action | Cost: All AP"
+  },
+  {
+   "b": "Curses",
+   "q": "Active | Soteriology | Neutral Action | Cost: 0 AP | Lasts 1 Turn"
+  },
+  {
+   "b": "Curses",
+   "q": "Active | Steadfast | Neutral Action | Cost: 0 AP"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Stringent"
+  },
+  {
+   "b": "Curses",
+   "q": "Active | Tithe | Neutral Action | Cost: 2 AP"
+  },
+  {
+   "b": "Curses",
+   "q": "Active | Tribute | Neutral Action"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Vestal | Requires Oral Innocence, Unstretched, Untouched Flower, Or Herbivore"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Violence"
+  },
+  {
+   "b": "Curses",
+   "q": "Active | Womanhood | Neutral Action | Cost: 2 AP Or With The Use Of Meditate"
+  },
+  {
+   "b": "Curses",
+   "q": "Arms | Softer | Permanent -2 to Escape Rolls for Arms."
+  },
+  {
+   "b": "Curses",
+   "q": "Nipples | Harder | Permanent +2 Nipple Sensitivity Roll."
+  },
+  {
+   "b": "Curses",
+   "q": "Pussy | Wetter | Permanent -2 to Struggle Rolls for Pussy."
+  },
+  {
+   "b": "Curses",
+   "q": "Clit | Hotter | Permanent +2 Clit Sensitivity Roll."
+  },
+  {
+   "b": "Curses",
+   "q": "Ass | Thicker | Permanent +2 Ass Sensitivity Roll."
+  },
+  {
+   "b": "Curses",
+   "q": "Cock | Girthier | Permanent +2 Cock Sensitivity Roll."
+  },
+  {
+   "b": "Curses",
+   "q": "Balls | Heavier | Permanent -2 to Evasion Rolls."
+  },
+  {
+   "b": "Curses",
+   "q": "Malicious Gift … Active | Cost: 1 AP"
+  },
+  {
+   "b": "Curses",
+   "q": "Active | Cost: 1 AP per Curse"
+  },
+  {
+   "b": "Curses",
+   "q": "Active | Cost: 0 AP"
+  },
+  {
+   "b": "Curses",
+   "q": "Profane Article … Active | Neutral Action | Cost: 1 AP"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Animalistic"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Attraction"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Breedgasm"
+  },
+  {
+   "b": "Curses",
+   "q": "Active | Command | Neutral Action | Cost: 0 AP"
+  },
+  {
+   "b": "Curses",
+   "q": "Active | Cumdiction | Neutral Action | Cost: 0 AP"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Deep Focus"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Forlorn"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Futafication"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Gaze"
+  },
+  {
+   "b": "Curses",
+   "q": "Active | Glow | Neutral Action | Cost: 0 AP"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Lactation | Neutral Action | Cost: 1 AP For Character Or Ally To Nurse"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Lesser"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Liberated"
+  },
+  {
+   "b": "Curses",
+   "q": "Active | Libido | Neutral Action | Cost: 0 AP"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Messaging"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Mindmelt"
+  },
+  {
+   "b": "Curses",
+   "q": "Active | Pheromone | Neutral Action | Cost: 0 AP"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Receptacle"
+  },
+  {
+   "b": "Curses",
+   "q": "Active | Reprogram | Neutral Action | Cost: 0 AP"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Sensitivity"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Siphoning"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Slave"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Chained"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Statistics"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Suffer"
+  },
+  {
+   "b": "Curses",
+   "q": "Active | Sway | Neutral Action | Cost: 0 AP"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Task"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Triggered"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Vibrancy"
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Violove"
+  },
+  {
+   "b": "Curses",
+   "q": "Active | Wombgasm | Neutral Action | Cost: 0 AP"
+  }
  ]
 }

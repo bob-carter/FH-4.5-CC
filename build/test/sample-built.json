@@ -1,0 +1,1002 @@
+[
+ {
+  "n": 1,
+  "kind": "prose",
+  "book": "Base",
+  "sec": "Enemy Categories",
+  "line": 406,
+  "key": "Base|Enemy Categories|Picking a Trait that requires Additional Traits to use will Automatically grant the Enemy those Addi",
+  "text": "Picking a Trait that requires Additional Traits to use will Automatically grant the Enemy those Additional Traits without cost to their Trait Limit.",
+  "where": "prerequisite Traits are free for Enemies: a \"free\" tick on the Trait (ui.js)"
+ },
+ {
+  "n": 2,
+  "kind": "prose",
+  "book": "Base",
+  "sec": "Impregnation",
+  "line": 1613,
+  "key": "Base|Impregnation|Every time a Womb is filled with Semen, there is a chance her belly will become swollen with childre",
+  "text": "Every time a Womb is filled with Semen, there is a chance her belly will become swollen with children. In order to avoid Impregnation, she will need to make a Resistance Roll. Success is Determined by this Formula:",
+  "where": "Impregnation Resistance (10 per consecutive Creampie) and the Mana Barrier option (actions.js)"
+ },
+ {
+  "n": 3,
+  "kind": "prose",
+  "book": "Base",
+  "sec": "Lactation",
+  "line": 1580,
+  "key": "Base|Lactation|Only a Select Number of Circumstances will make them start Lactating. These are the following:",
+  "text": "Only a Select Number of Circumstances will make them start Lactating. These are the following:",
+  "where": "Lactation: its causes, Milk Jugs and Mana lost (MM ÷ 25, or HP ÷ 5 at 0 Mana), Milk uses (reg/ Lactation, items)"
+ },
+ {
+  "n": 4,
+  "kind": "prose",
+  "book": "Base",
+  "sec": "Unit Size",
+  "line": 2584,
+  "key": "Base|Unit Size|There are Three Main Unit Sizes; Small, Medium, and Large. They can be broken down further into Twel",
+  "text": "There are Three Main Unit Sizes; Small, Medium, and Large. They can be broken down further into Twelve Sub Unit Sizes. Which Unit Size an Enemy Hoard belongs to is Determined by the Amount of Enemies within it.",
+  "where": "Enemy Hordes and their Unit Sizes (engine.js UNITS)"
+ },
+ {
+  "n": 5,
+  "kind": "prose",
+  "book": "Base",
+  "sec": "Interrupt",
+  "line": 2078,
+  "key": "Base|Interrupt|If the Action is from the Opponent they are currently Binding or Penetrating, the Character can disr",
+  "text": "If the Action is from the Opponent they are currently Binding or Penetrating, the Character can disrupt them by Interrupting the Action with an Offensive Roll in place of a Challenging Reactionary Roll. The AP Cost for the Offensive Roll will still apply. A Successful Roll will stop their Action.",
+  "where": "defence while holding: Release (bonus by limbs and Stage), Interrupt (holds.js)"
+ },
+ {
+  "n": 6,
+  "kind": "prose",
+  "book": "Base",
+  "sec": "Standard",
+  "line": 111,
+  "key": "Base|Standard|Weight (W) A measurement of heaviness. In general, the more Weight an Item has, the more powerful it",
+  "text": "Weight (W) A measurement of heaviness. In general, the more Weight an Item has, the more powerful it is.",
+  "where": "engine.js itemProps (ID / OD / CD, Weight), Gem Mana (more.js), weapon EPD"
+ },
+ {
+  "n": 7,
+  "kind": "prose",
+  "book": "Items",
+  "sec": "Negative Roll Modifiers",
+  "line": 8182,
+  "key": "Items|Negative Roll Modifiers|(Each Effect Can Be Stacked Up To A Max Of Two Times) #2",
+  "text": "(Each Effect Can Be Stacked Up To A Max Of Two Times)",
+  "where": "modification record (reg/mods.js): Sanctified"
+ },
+ {
+  "n": 8,
+  "kind": "prose",
+  "book": "Items",
+  "sec": "Shield Bearer",
+  "line": 329,
+  "key": "Items|Shield Bearer|Damage that exceeds its OD will break it, but it will still protect the Character from the Attack.",
+  "text": "Damage that exceeds its OD will break it, but it will still protect the Character from the Attack.",
+  "where": "entry Shield Bearer (its data / registry record)"
+ },
+ {
+  "n": 9,
+  "kind": "prose",
+  "book": "Items",
+  "sec": "(Only One Can Be Chosen)",
+  "line": 7740,
+  "key": "Items|(Only One Can Be Chosen)|Ugly Eww. What the heck are you wearing?! It's such an assault on the eyes that both Yourself and Al",
+  "text": "Ugly Eww. What the heck are you wearing?! It’s such an assault on the eyes that both Yourself and All Near Characters receive -4 Lewd and Violate.",
+  "where": "modification record (reg/mods.js): Stunning Style"
+ },
+ {
+  "n": 10,
+  "kind": "prose",
+  "book": "Items",
+  "sec": "Enchanted Piercings",
+  "line": 4194,
+  "key": "Items|Enchanted Piercings|When creating their Character Sheet, place the additional Mana in its own section below their Main M",
+  "text": "When creating their Character Sheet, place the additional Mana in its own section below their Main Mana Meter. It should look like this:",
+  "where": "entry Enchanted Piercings (its data / registry record)"
+ },
+ {
+  "n": 11,
+  "kind": "prose",
+  "book": "Items",
+  "sec": "Modern",
+  "line": 288,
+  "key": "Items|Modern|Weapons such as Guns and Batons belong in this category. Can Ignore 5 Damage Negation.",
+  "text": "Weapons such as Guns and Batons belong in this category. Can Ignore 5 Damage Negation.",
+  "where": "entry Weapon User (its data / registry record)"
+ },
+ {
+  "n": 12,
+  "kind": "prose",
+  "book": "Items",
+  "sec": "Gemstone Accessory",
+  "line": 7822,
+  "key": "Items|Gemstone Accessory|When creating their Character Sheet, place the Additional Mana in its own section below their Main M",
+  "text": "When creating their Character Sheet, place the Additional Mana in its own section below their Main Mana Meter. It should look like this:",
+  "where": "modification record (reg/mods.js): Gemstone Accessory"
+ },
+ {
+  "n": 13,
+  "kind": "prose",
+  "book": "Items",
+  "sec": "Insertable",
+  "line": 104,
+  "key": "Items|Insertable|All Insertable Items can be Held and used with a Violate Roll to forcibly Insert it into a Character",
+  "text": "All Insertable Items can be Held and used with a Violate Roll to forcibly Insert it into a Character. They will be Equipped to the Orifice if they manage to reach its Max Penetration Stage.",
+  "where": "Insertable items: equipped to an orifice, Max Penetration Stage, blocking Violate, forced in with a Violate Roll (advanced2.js peMeta, encounter.js)"
+ },
+ {
+  "n": 14,
+  "kind": "prose",
+  "book": "Items",
+  "sec": "Magnetic Rise",
+  "line": 6325,
+  "key": "Items|Magnetic Rise|Fly by taking advantage of Earth's magnetic field. Grants +1 AP for Position Change and Immunity to ",
+  "text": "Fly by taking advantage of Earth’s magnetic field. Grants +1 AP for Position Change and Immunity to All Magnokinesis Traits while Airborne. Unaffected by EMP Ray.",
+  "where": "entry Magnetic Rise (its data / registry record)"
+ },
+ {
+  "n": 15,
+  "kind": "prose",
+  "book": "Items",
+  "sec": "Most Common Appearance",
+  "line": 5864,
+  "key": "Items|Most Common Appearance|A nude figure with flaming eyes carrying a Hawk and riding a furious Bear. Possesses three heads; th",
+  "text": "A nude figure with flaming eyes carrying a Hawk and riding a furious Bear. Possesses three heads; that of a Bull, Man, and Ram.",
+  "where": "Seal record: Seal: Balam (Kingly Aura)"
+ },
+ {
+  "n": 16,
+  "kind": "prose",
+  "book": "Items",
+  "sec": "Most Common Appearance",
+  "line": 5503,
+  "key": "Items|Most Common Appearance|A Wounded Angel riding a Dragon.",
+  "text": "A Wounded Angel riding a Dragon.",
+  "where": "Seal record: Seal: Astaroth (Lethargy)"
+ },
+ {
+  "n": 17,
+  "kind": "prose",
+  "book": "Body",
+  "sec": "Possessive Hold",
+  "line": 1935,
+  "key": "Body|Possessive Hold|No pulling out. Any Cock, Tentacle, or Tail that reaches Stage 4 Penetration against her Pussy can b",
+  "text": "No pulling out. Any Cock, Tentacle, or Tail that reaches Stage 4 Penetration against her Pussy can be prevented from being Released for 0 AP.",
+  "where": "entry Possessive Hold (its data / registry record)"
+ },
+ {
+  "n": 18,
+  "kind": "prose",
+  "book": "Body",
+  "sec": "Empty Cradle",
+  "line": 2370,
+  "key": "Body|Empty Cradle|Impregnation is outright impossible. No amount of Semen will ever make her belly swell.",
+  "text": "Impregnation is outright impossible. No amount of Semen will ever make her belly swell.",
+  "where": "entry Empty Cradle (its data / registry record)"
+ },
+ {
+  "n": 19,
+  "kind": "prose",
+  "book": "Body",
+  "sec": "Form",
+  "line": 4834,
+  "key": "Body|Form|- All Animakinesis Traits #2",
+  "text": "- All Animakinesis Traits",
+  "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
+ },
+ {
+  "n": 20,
+  "kind": "prose",
+  "book": "Body",
+  "sec": "Hold It In",
+  "line": 2860,
+  "key": "Body|Hold It In|Try not to cum. They can Delay their Ejaculation for an impressive 6 Times in succession. Mana Loss ",
+  "text": "Try not to cum. They can Delay their Ejaculation for an impressive 6 Times in succession. Mana Loss and Damage for a Forced Ejaculation will be Doubled after the 3th Delay. This Penalty is Removed if they manage to Reset their Delay Limit or have a Willing Ejaculation.",
+  "where": "entry Hold It In (its data / registry record)"
+ },
+ {
+  "n": 21,
+  "kind": "prose",
+  "book": "Body",
+  "sec": "Primal Desire: Wet",
+  "line": 1886,
+  "key": "Body|Primal Desire: Wet|They're already wet and ready to go. Automatically gain +1000 PP at the beginning of Battle.",
+  "text": "They're already wet and ready to go. Automatically gain +1000 PP at the beginning of Battle.",
+  "where": "entry Primal Desire: Wet (its data / registry record)"
+ },
+ {
+  "n": 22,
+  "kind": "prose",
+  "book": "Body",
+  "sec": "Requires Breedable, Nursery, or Baby Factory",
+  "line": 2284,
+  "key": "Body|Requires Breedable, Nursery, or Baby Factory|When Impregnated, the Character will Roll a 100 Sided Dice to Determine how many Babies she will Bir",
+  "text": "When Impregnated, the Character will Roll a 100 Sided Dice to Determine how many Babies she will Birth. The Amount depends on what Number they Roll.",
+  "where": "entry Mother Of A Thousand Young (its data / registry record)"
+ },
+ {
+  "n": 23,
+  "kind": "prose",
+  "book": "Body",
+  "sec": "Requires Teensy Nub, Pancake, or Inverted",
+  "line": 1731,
+  "key": "Body|Requires Teensy Nub, Pancake, or Inverted|A surge of Mana courses through them once their Nipples have become fully erect and have been played",
+  "text": "A surge of Mana courses through them once their Nipples have become fully erect and have been played with using a Lewd Roll or Masturbation, temporarily increasing their power for 3 Turns. This power increase will boost All Offensive Rolls, Evasion, Escape, Struggle, Base Physical Damage, and Spell Damage. It is best to quickly capitalize on this extra power as once it fades all Bonuses are Flipped into Penalties for 3 Turns. The power of the boost and following consequences is Determined by Nipple Size.",
+  "where": "entry Awakened Power: Nipples (its data / registry record)"
+ },
+ {
+  "n": 24,
+  "kind": "prose",
+  "book": "Body",
+  "sec": "Comakinetic Generation",
+  "line": 1120,
+  "key": "Body|Comakinetic Generation|They have complete control of their Hair Length, allowing them to shorten and lengthen it as much as",
+  "text": "They have complete control of their Hair Length, allowing them to shorten and lengthen it as much as they please. Main Hair can be freely changed at any time. If the Mana within their Hair is more than the Max it can hold when shortened, it will either be returned to their MM or lost in the event their MM is full.",
+  "where": "entry Comakinetic Generation (its data / registry record)"
+ },
+ {
+  "n": 25,
+  "kind": "prose",
+  "book": "Body",
+  "sec": "Vore-ior",
+  "line": 4851,
+  "key": "Body|Vore-ior|- Character has Super Giant or is under the Effects of Monumental / Magnificent Embiggen.",
+  "text": "- Character has Super Giant or is under the Effects of Monumental / Magnificent Embiggen.",
+  "where": "entry Vore-ior (its data / registry record)"
+ },
+ {
+  "n": 26,
+  "kind": "prose",
+  "book": "Body",
+  "sec": "Mana Void",
+  "line": 2394,
+  "key": "Body|Mana Void|Total MR Of All Near Characters ÷ 2 = Mana Gained Per Turn",
+  "text": "Total MR Of All Near Characters ÷ 2 = Mana Gained Per Turn",
+  "where": "entry Mana Void (its data / registry record)"
+ },
+ {
+  "n": 27,
+  "kind": "prose",
+  "book": "Body",
+  "sec": "20 PP = +1 Roll or Damage Bonus",
+  "line": 2018,
+  "key": "Body|20 PP = +1 Roll or Damage Bonus|Her Dice Size is reverted back to normal after 1 Turn. However, if she Orgasms before 1 Turn has Pas",
+  "text": "Her Dice Size is reverted back to normal after 1 Turn. However, if she Orgasms before 1 Turn has Passed, the Turn Penalty is Reset.",
+  "where": "entry Femininity Symbol (its data / registry record)"
+ },
+ {
+  "n": 28,
+  "kind": "prose",
+  "book": "Body",
+  "sec": "Bite Down",
+  "line": 1474,
+  "key": "Body|Bite Down|A Failed Roll will accidentally cause Any Cock or Tentacle to Ejaculate. Additionally, if they are a",
+  "text": "A Failed Roll will accidentally cause Any Cock or Tentacle to Ejaculate. Additionally, if they are able to make Oral Sensitivity Rolls then they will receive Double the Pleasure gained from the Two Sensitivity Rolls earned by Failing the Challenge.",
+  "where": "entry Bite Down (its data / registry record)"
+ },
+ {
+  "n": 29,
+  "kind": "prose",
+  "book": "Body",
+  "sec": "Divide & Conquer",
+  "line": 3852,
+  "key": "Body|Divide & Conquer|The AP spent to create the Duplicate will be subtracted from the Max AP of the creator and given to ",
+  "text": "The AP spent to create the Duplicate will be subtracted from the Max AP of the creator and given to the Duplicate to use. Extra AP can be spent to give the Duplicate more AP. Likewise, the HP spent is subtracted from their Total Max HP and Additional HP can be spent. This can be taken from Any Body Part.",
+  "where": "entry Divide & Conquer (its data / registry record)"
+ },
+ {
+  "n": 30,
+  "kind": "prose",
+  "book": "Body",
+  "sec": "Slippery Slime",
+  "line": 3309,
+  "key": "Body|Slippery Slime|A generous layer of Slime sticks to their skin. This Slime provides protection while also keeping th",
+  "text": "A generous layer of Slime sticks to their skin. This Slime provides protection while also keeping their skin hydrated, Halving (Rounded Down) both the Damage of Pure and Effects of Corrupted from Actions Imbued with Nympha.",
+  "where": "entry Slippery Slime (its data / registry record)"
+ },
+ {
+  "n": 31,
+  "kind": "prose",
+  "book": "Body",
+  "sec": "Motionless Casting",
+  "line": 662,
+  "key": "Body|Motionless Casting|Thanks to their mental training, they can Cast Spells without the need of their Limbs. Using their M",
+  "text": "Thanks to their mental training, they can Cast Spells without the need of their Limbs. Using their Mind, the Character can Cast a Spell Once per Turn for Triple the Cost for 0 AP. Sustained Spells Cast with this method will revert to their Original Cost on their Next Turn.",
+  "where": "entry Motionless Casting (its data / registry record)"
+ },
+ {
+  "n": 32,
+  "kind": "prose",
+  "book": "Soul",
+  "sec": "Reserved Spirit",
+  "line": 1349,
+  "key": "Soul|Reserved Spirit|Mana Barrier Costs are Doubled while the Costs for Combat Spells are Halved (Rounded Down).",
+  "text": "Mana Barrier Costs are Doubled while the Costs for Combat Spells are Halved (Rounded Down).",
+  "where": "entry Reserved Spirit (its data / registry record)"
+ },
+ {
+  "n": 33,
+  "kind": "prose",
+  "book": "Soul",
+  "sec": "Draconic Spirit",
+  "line": 728,
+  "key": "Soul|Draconic Spirit|Their Soul possesses the qualities of a Dragon. While Dragons come in many different shapes and size",
+  "text": "Their Soul possesses the qualities of a Dragon. While Dragons come in many different shapes and sizes, all possess the ability of Breath. This Special Attack has a number of unique properties that distinguish it from typical Spell and Physical Attacks.",
+  "where": "entry Draconic Spirit (its data / registry record)"
+ },
+ {
+  "n": 34,
+  "kind": "prose",
+  "book": "Soul",
+  "sec": "Magical Girl Transformation",
+  "line": 556,
+  "key": "Soul|Magical Girl Transformation|The Magical Girl State can be maintained for however long they have Mana.",
+  "text": "The Magical Girl State can be maintained for however long they have Mana.",
+  "where": "entry Magical Girl Transformation (its data / registry record)"
+ },
+ {
+  "n": 35,
+  "kind": "prose",
+  "book": "Soul",
+  "sec": "Disruption",
+  "line": 2273,
+  "key": "Soul|Disruption|These are designed to create confusion and incapacitate. Using them requires an Attack Roll and the ",
+  "text": "These are designed to create confusion and incapacitate. Using them requires an Attack Roll and the Default Range is Near. Be careful when deploying these Items. All are considered AOEs and Target All Characters in a Group, including the one who deployed the Item.",
+  "where": "entry Shinobi No Jutsu (its data / registry record)"
+ },
+ {
+  "n": 36,
+  "kind": "prose",
+  "book": "Soul",
+  "sec": "Clothing Powered",
+  "line": 1970,
+  "key": "Soul|Clothing Powered|Their drip gives them strength. The Dice for Attack, Grapple, Evasion, Escape, and Struggle is Deter",
+  "text": "Their drip gives them strength. The Dice for Attack, Grapple, Evasion, Escape, and Struggle is Determined by CD.",
+  "where": "entry Clothing Powered (its data / registry record)"
+ },
+ {
+  "n": 37,
+  "kind": "prose",
+  "book": "Soul",
+  "sec": "Otherworldly Entity",
+  "line": 3529,
+  "key": "Soul|Otherworldly Entity|- Can freely pick whether to inflict Physical or Spell Damage. Both inflict True Damage.",
+  "text": "- Can freely pick whether to inflict Physical or Spell Damage. Both inflict True Damage.",
+  "where": "entry Otherworldly Entity (its data / registry record)"
+ },
+ {
+  "n": 38,
+  "kind": "prose",
+  "book": "Soul",
+  "sec": "Extra Extraordinary",
+  "line": 440,
+  "key": "Soul|Extra Extraordinary|HP change can be overwritten by Immortal.",
+  "text": "HP change can be overwritten by Immortal.",
+  "where": "entry Extra Extraordinary (its data / registry record)"
+ },
+ {
+  "n": 39,
+  "kind": "prose",
+  "book": "Soul",
+  "sec": "Maintenance",
+  "line": 2678,
+  "key": "Soul|Maintenance|If the Chastity Talisman has been peeled Halfway off, this can be fixed by spending 2 AP to carefull",
+  "text": "If the Chastity Talisman has been peeled Halfway off, this can be fixed by spending 2 AP to carefully reapply it.",
+  "where": "entry Talisman User (its data / registry record)"
+ },
+ {
+  "n": 40,
+  "kind": "prose",
+  "book": "Soul",
+  "sec": "Noise Maker",
+  "line": 2263,
+  "key": "Soul|Noise Maker|These Items come in a variety of different forms, ranging from loose gravel to bubblewrap. Their pur",
+  "text": "These Items come in a variety of different forms, ranging from loose gravel to bubblewrap. Their purpose is simple; make noise. This will Temporarily Negate the protection of Stealth and Invisibility against Near Characters for 1 Turn.",
+  "where": "entry Shinobi No Jutsu (its data / registry record)"
+ },
+ {
+  "n": 41,
+  "kind": "prose",
+  "book": "Soul",
+  "sec": "Immortal",
+  "line": 829,
+  "key": "Soul|Immortal|- Orgasm (Sensitivity Roll of 56 or Higher) Three Times within One Turn.",
+  "text": "- Orgasm (Sensitivity Roll of 56 or Higher) Three Times within One Turn.",
+  "where": "entry Immortal (its data / registry record)"
+ },
+ {
+  "n": 42,
+  "kind": "prose",
+  "book": "Magic",
+  "sec": "Moovement",
+  "line": 4529,
+  "key": "Magic|Moovement|Anyone who has recently drank Milk can have their body freely controlled like a puppet. The Caster c",
+  "text": "Anyone who has recently drank Milk can have their body freely controlled like a puppet. The Caster can make them perform Any Action they desire while preventing the Opponent from making Any Physical Offensive Rolls, Evasion, Spells with their Limbs, or Physical Change Position themselves unless willed by the Caster.",
+  "where": "entry Moovement (its data / registry record)"
+ },
+ {
+  "n": 43,
+  "kind": "prose",
+  "book": "Magic",
+  "sec": "Baleful Transformation",
+  "line": 4458,
+  "key": "Magic|Baleful Transformation|Each Failed Roll will earn them +5 Resistance for future Resistance Rolls against Baleful Transforma",
+  "text": "Each Failed Roll will earn them +5 Resistance for future Resistance Rolls against Baleful Transformation. This Bonus is Cumulative and lasts until Effects of Baleful Transformation has been Removed.",
+  "where": "entry Baleful Transformation (its data / registry record)"
+ },
+ {
+  "n": 44,
+  "kind": "prose",
+  "book": "Magic",
+  "sec": "Chronic Wound",
+  "line": 3136,
+  "key": "Magic|Chronic Wound|There is nothing more frustrating than an Opponent who keeps undoing your hard work by consistently ",
+  "text": "There is nothing more frustrating than an Opponent who keeps undoing your hard work by consistently Restoring their HP. Ensure they can no longer escape their inevitable Defeat by making their whole body reject all means of HP Recovery and ability to rid themselves of Bleed.",
+  "where": "entry Chronic Wound (its data / registry record)"
+ },
+ {
+  "n": 45,
+  "kind": "prose",
+  "book": "Magic",
+  "sec": "True Doll",
+  "line": 4345,
+  "key": "Magic|True Doll|The Character can create One Doll of themselves or an Ally. Multiple Dolls can be created, but requi",
+  "text": "The Character can create One Doll of themselves or an Ally. Multiple Dolls can be created, but requires multiple Casting of True Doll. All Dolls are spawned Near the Character they are a copy of and are considered separate entities.",
+  "where": "entry True Doll (its data / registry record)"
+ },
+ {
+  "n": 46,
+  "kind": "prose",
+  "book": "Magic",
+  "sec": "Fling",
+  "line": 1140,
+  "key": "Magic|Fling|Like Unseen Hand, Elemental Magic cannot be applied to this Spell.",
+  "text": "Like Unseen Hand, Elemental Magic cannot be applied to this Spell.",
+  "where": "entry Fling (its data / registry record)"
+ },
+ {
+  "n": 47,
+  "kind": "prose",
+  "book": "Magic",
+  "sec": "Corruption Stage: Blemished Or Higher",
+  "line": 2915,
+  "key": "Magic|Corruption Stage: Blemished Or Higher|Sexual Damage & Mana Loss x 10 (Increased To 20 With Healslut) = HP & Mana Restored",
+  "text": "Sexual Damage & Mana Loss x 10 (Increased To 20 With Healslut) = HP & Mana Restored",
+  "where": "entry Lewd Healing (its data / registry record)"
+ },
+ {
+  "n": 48,
+  "kind": "prose",
+  "book": "Magic",
+  "sec": "Leave Luck To The Heavens",
+  "line": 1679,
+  "key": "Magic|Leave Luck To The Heavens|Status Effects have a Roll Strength of 70 and cannot be applied if the Target is Immune.",
+  "text": "Status Effects have a Roll Strength of 70 and cannot be applied if the Target is Immune.",
+  "where": "entry Leave Luck To The Heavens (its data / registry record)"
+ },
+ {
+  "n": 49,
+  "kind": "prose",
+  "book": "Magic",
+  "sec": "Item Recycling",
+  "line": 4049,
+  "key": "Magic|Item Recycling|Beware; this will Permanently Destroy the Item chosen. The following cannot be used to Forge a new I",
+  "text": "Beware; this will Permanently Destroy the Item chosen. The following cannot be used to Forge a new Item.",
+  "where": "entry Forge (its data / registry record)"
+ },
+ {
+  "n": 50,
+  "kind": "prose",
+  "book": "Magic",
+  "sec": "Exchange",
+  "line": 1563,
+  "key": "Magic|Exchange|Physical Actions that require the Target to be Near will continue unhindered to either Any Character",
+  "text": "Physical Actions that require the Target to be Near will continue unhindered to either Any Character of their choice Near them if they are the ones who have been Switched or the Character who Switched with the one they were Targeting.",
+  "where": "entry Exchange (its data / registry record)"
+ },
+ {
+  "n": 51,
+  "kind": "prose",
+  "book": "Magic",
+  "sec": "Shatter Resistant",
+  "line": 1182,
+  "key": "Magic|Shatter Resistant|Only Once per Casting of Wall.",
+  "text": "Only Once per Casting of Wall.",
+  "where": "entry Wall (its data / registry record)"
+ },
+ {
+  "n": 52,
+  "kind": "prose",
+  "book": "Magic",
+  "sec": "Weapon",
+  "line": 779,
+  "key": "Magic|Weapon|The Extra Physical Damage Bonuses they give are Determined by the Spell Tier. All Weapons have 1 OD.",
+  "text": "The Extra Physical Damage Bonuses they give are Determined by the Spell Tier. All Weapons have 1 OD. This Damage is Doubled if the Character has Prodigious Spellslinger.",
+  "where": "entry Armory Creation (its data / registry record)"
+ },
+ {
+  "n": 53,
+  "kind": "prose",
+  "book": "Magic",
+  "sec": "Baleful Transformation",
+  "line": 4408,
+  "key": "Magic|Baleful Transformation|If they Fail, the Caster can force the Character to use a completely different set of Body Character",
+  "text": "If they Fail, the Caster can force the Character to use a completely different set of Body Characteristics, along with Two Special Effects for the Remainder of the Battle. The Caster will make Two Dice Rolls; a 2 Sided Dice To Determine if the mind of the Transformed Character has been compromised and a 10 Sided Dice to Determine the Second Special Effect.",
+  "where": "entry Baleful Transformation (its data / registry record)"
+ },
+ {
+  "n": 54,
+  "kind": "prose",
+  "book": "Magic",
+  "sec": "Item Shift",
+  "line": 3992,
+  "key": "Magic|Item Shift|Items revert back to their Original Form at the End of Battle. Does not affect Tool Conversion: Sent",
+  "text": "Items revert back to their Original Form at the End of Battle. Does not affect Tool Conversion: Sentient Sex Doll, Consumables, or Items being worn by a Character.",
+  "where": "entry Item Shift (its data / registry record)"
+ },
+ {
+  "n": 55,
+  "kind": "prose",
+  "book": "Magic",
+  "sec": "Corruption Stage: Blemished Or Higher",
+  "line": 2667,
+  "key": "Magic|Corruption Stage: Blemished Or Higher|The Opponent will need to make a Resistance Roll against their Curse Roll. A Failed Roll will force ",
+  "text": "The Opponent will need to make a Resistance Roll against their Curse Roll. A Failed Roll will force them to Help them on their Next Turn, wasting an Action. The Enemy can choose what beneficial Spell they want.",
+  "where": "entry Help Me (its data / registry record)"
+ },
+ {
+  "n": 56,
+  "kind": "prose",
+  "book": "Magic",
+  "sec": "Clothing",
+  "line": 4058,
+  "key": "Magic|Clothing|Their own Clothes can be sacrificed in the creation of the Forged Item. The Amount of CD needed is D",
+  "text": "Their own Clothes can be sacrificed in the creation of the Forged Item. The Amount of CD needed is Determined by the Weight of what is being Duplicated.",
+  "where": "entry Forge (its data / registry record)"
+ },
+ {
+  "n": 57,
+  "kind": "prose",
+  "book": "Magic",
+  "sec": "Passive",
+  "line": 2044,
+  "key": "Magic|Passive|Cannot be used if there are Any Characters with the following are Active in Battle:",
+  "text": "Cannot be used if there are Any Characters with the following are Active in Battle:",
+  "where": "entry Schrödinger (its data / registry record)"
+ },
+ {
+  "n": 58,
+  "kind": "prose",
+  "book": "Physical",
+  "sec": "General",
+  "line": 1992,
+  "key": "Physical|General|- Transformative Mech Suit",
+  "text": "- Transformative Mech Suit",
+  "where": "entry Gremlin (its data / registry record)"
+ },
+ {
+  "n": 59,
+  "kind": "prose",
+  "book": "Physical",
+  "sec": "Gooey Trap",
+  "line": 1055,
+  "key": "Physical|Gooey Trap|The Strength of the Trap is Determined by their Grapple Roll when Dropping it. While the Opponent is",
+  "text": "The Strength of the Trap is Determined by their Grapple Roll when Dropping it. While the Opponent is inside the Trap, they will need to make an Escape Roll against the Strength of the Trap at the Beginning of Every Turn. Failing this Roll will Disable their ability to change Positions without Spells or make Evasion Rolls.",
+  "where": "entry Sticky Goop (its data / registry record)"
+ },
+ {
+  "n": 60,
+  "kind": "prose",
+  "book": "Physical",
+  "sec": "Passive",
+  "line": 1864,
+  "key": "Physical|Passive|Items cannot be Held if they are already holding an Item with their Tongue.",
+  "text": "Items cannot be Held if they are already holding an Item with their Tongue.",
+  "where": "entry Mouthful (its data / registry record)"
+ },
+ {
+  "n": 61,
+  "kind": "prose",
+  "book": "Physical",
+  "sec": "Something Sturdy",
+  "line": 1419,
+  "key": "Physical|Something Sturdy|Rune Trap, and Devious Trap can Bypass Dubious Shields. Fulgur can do Full Damage to both the Dubiou",
+  "text": "Rune Trap, and Devious Trap can Bypass Dubious Shields. Fulgur can do Full Damage to both the Dubious Shield and Limb its Equipped to. Imbuing Fulgur to a Dubious Shield will prevent it from being Bypassed by Fulgur.",
+  "where": "entry Scavenger (its data / registry record)"
+ },
+ {
+  "n": 62,
+  "kind": "prose",
+  "book": "Physical",
+  "sec": "Toss!",
+  "line": 424,
+  "key": "Physical|Toss!|Cannot be used on any Character being Bound / Penetrated or Binding / Penetrating Another Character.",
+  "text": "Cannot be used on any Character being Bound / Penetrated or Binding / Penetrating Another Character.",
+  "where": "entry Toss! (its data / registry record)"
+ },
+ {
+  "n": 63,
+  "kind": "prose",
+  "book": "Physical",
+  "sec": "Nitro Bonuses",
+  "line": 2139,
+  "key": "Physical|Nitro Bonuses|Power Armor The following benefits are granted as long as at least One Active Power Armor Piece is E",
+  "text": "Power Armor The following benefits are granted as long as at least One Active Power Armor Piece is Equipped: +20 to All Offensive and Certain Reactionary Rolls (Evasion / Escape / Struggle) +20 Base Physical Damage Triple Weight Capacity. Multiply Spell Damage by Double.",
+  "where": "entry Nitro Charge (its data / registry record)"
+ },
+ {
+  "n": 64,
+  "kind": "prose",
+  "book": "Physical",
+  "sec": "Think Fast",
+  "line": 1287,
+  "key": "Physical|Think Fast|Equipped Weapons, Shinobi No Jutsu: Disruption Items, and Explosives can be thrown directly at Far C",
+  "text": "Equipped Weapons, Shinobi No Jutsu: Disruption Items, and Explosives can be thrown directly at Far Characters with an Attack Roll to inflict Physical Damage. Alternatively, All Items can be harmlessly tossed at Far Allies or any Far Position away from the Character. Targeted Characters can either defend against the incoming Item or Intercept it with a Grapple Roll. Intercepting will not only allow them to avoid taking Damage but also Equip the Item if they so choose. Choosing to Intercept does come with a risk. They will be unable to Barrier or Shield themselves if they Fail to Intercept the Item and will take Double Damage.",
+  "where": "entry Think Fast (its data / registry record)"
+ },
+ {
+  "n": 65,
+  "kind": "prose",
+  "book": "Physical",
+  "sec": "Passive",
+  "line": 1154,
+  "key": "Physical|Passive|The Character loves to focus their attention on sensitive buds. Lewd Rolls can immediately Target Cl",
+  "text": "The Character loves to focus their attention on sensitive buds. Lewd Rolls can immediately Target Clits and force their Opponent to make a Clit Sensitivity Roll with a +10 Modifier.",
+  "where": "entry Clit Play (its data / registry record)"
+ },
+ {
+  "n": 66,
+  "kind": "prose",
+  "book": "Curses",
+  "sec": "Adrenaline Rush",
+  "line": 672,
+  "key": "Curses|Adrenaline Rush|- -50 To All Reactionary Rolls except Sensitivity.",
+  "text": "- -50 To All Reactionary Rolls except Sensitivity.",
+  "where": "entry Adrenaline Rush (its data / registry record)"
+ },
+ {
+  "n": 67,
+  "kind": "prose",
+  "book": "Curses",
+  "sec": "Attraction",
+  "line": 1219,
+  "key": "Curses|Attraction|Description A persistent feeling of unease creeps into the edge of their mind whenever they are alon",
+  "text": "Description A persistent feeling of unease creeps into the edge of their mind whenever they are alone. Activation No Near Characters. Effects They will experience discomfort for as long as they remain Far or Distant from Any Character. Upon becoming Near a Character, they will make a Non Erotic Sensitivity Roll with a - 10 Modifier for Every Turn they have made since its Previous Activation. The Max Amount of Rolls is 5. Forced Activation Effect If they are capable of Changing Position and are Near Any Characters, they will be forced to make themselves Far or Distant from them. Curse Trait Mutual Feelings Blessing Counterpart Ataraxia",
+  "where": "entry Attraction (its data / registry record)"
+ },
+ {
+  "n": 68,
+  "kind": "prose",
+  "book": "Curses",
+  "sec": "Adrenaline Rush",
+  "line": 666,
+  "key": "Curses|Adrenaline Rush|- -50 To All Sensitivity Rolls.",
+  "text": "- -50 To All Sensitivity Rolls.",
+  "where": "entry Adrenaline Rush (its data / registry record)"
+ },
+ {
+  "n": 69,
+  "kind": "prose",
+  "book": "Curses",
+  "sec": "Virgin Hope",
+  "line": 983,
+  "key": "Curses|Virgin Hope|Creation born from a Miracle. The Character can become Pregnant without needing to be inseminated.",
+  "text": "Creation born from a Miracle. The Character can become Pregnant without needing to be inseminated.",
+  "where": "entry Virgin Hope (its data / registry record)"
+ },
+ {
+  "n": 70,
+  "kind": "prose",
+  "book": "Curses",
+  "sec": "Beast Transformation (≥100 PP)",
+  "line": 1170,
+  "key": "Curses|Beast Transformation (≥100 PP)|The Character will start transforming into something more beastly. They will gain One Bestial Charac",
+  "text": "The Character will start transforming into something more beastly. They will gain One Bestial Characterstic. After their first Bestial Characteristic, it can be Triggered again if transforming into a Beast is something the Character deeply wants. Every Additional +200 PP above 100 PP can cause the Effect to Trigger. This can continue to Trigger for as long as the Player wants it to or they run out of Bestial Characterstics to gain.",
+  "where": "entry Animalistic (its data / registry record)"
+ },
+ {
+  "n": 71,
+  "kind": "row",
+  "book": "Base",
+  "sec": "Large",
+  "line": 2616,
+  "key": "Base|Large|Field Army | 50,001 ~ 200,000",
+  "text": "Field Army | 50,001 ~ 200,000",
+  "where": "Enemy Hordes and their Unit Sizes (engine.js UNITS)"
+ },
+ {
+  "n": 72,
+  "kind": "row",
+  "book": "Base",
+  "sec": "Body Part Interaction",
+  "line": 666,
+  "key": "Base|Body Part Interaction|Tongue | Attack (Beast Tongue: Extremely Long)",
+  "text": "Tongue | Attack (Beast Tongue: Extremely Long)",
+  "where": "non-human body parts as targets (engine.js parts from Characteristics)"
+ },
+ {
+  "n": 73,
+  "kind": "row",
+  "book": "Base",
+  "sec": "Body Part Interaction",
+  "line": 658,
+  "key": "Base|Body Part Interaction|Cock | Targetable at 0 PP with Lewd and Curse and at 150 PP with Violate.",
+  "text": "Cock | Targetable at 0 PP with Lewd and Curse and at 150 PP with Violate.",
+  "where": "ui.js: Cock with Violate from 150 PP (Lewd and Curse at any PP)"
+ },
+ {
+  "n": 74,
+  "kind": "row",
+  "book": "Items",
+  "sec": "Milk Rifle",
+  "line": 6711,
+  "key": "Items|Milk Rifle|Make A Physical Attack | Roll a Breast Sensitivity Roll with a -10 Modifier after each Attack.",
+  "text": "Make A Physical Attack | Roll a Breast Sensitivity Roll with a -10 Modifier after each Attack.",
+  "where": "entry D.R.A.I.N (Detain Remove Analyze Isolate Negate) (its data / registry record)"
+ },
+ {
+  "n": 75,
+  "kind": "row",
+  "book": "Items",
+  "sec": "(The Same Effect Cannot Be Chosen Twice)",
+  "line": 7892,
+  "key": "Items|(The Same Effect Cannot Be Chosen Twice)|Soul Suppression | All Soul Characteristics are Disabled.",
+  "text": "Soul Suppression | All Soul Characteristics are Disabled.",
+  "where": "modification record (reg/mods.js): Profane"
+ },
+ {
+  "n": 76,
+  "kind": "row",
+  "book": "Items",
+  "sec": "Enchanted Piercings",
+  "line": 4186,
+  "key": "Items|Enchanted Piercings|Passive | When at Max Mana, all excess Mana earned either through Mana Recovery or Traits will autom",
+  "text": "Passive | When at Max Mana, all excess Mana earned either through Mana Recovery or Traits will automatically transfer to any Enchanted Piercings she has.",
+  "where": "entry Enchanted Piercings (its data / registry record)"
+ },
+ {
+  "n": 77,
+  "kind": "row",
+  "book": "Items",
+  "sec": "Ass Onahole",
+  "line": 7240,
+  "key": "Items|Ass Onahole|Active | Initiated By Violate | Weight: Medium | Held | OD 10/10",
+  "text": "Active | Initiated By Violate | Weight: Medium | Held | OD 10/10",
+  "where": "Ass Onahole: meta line imported (OD and Weight against the text: data.itemNumbers)"
+ },
+ {
+  "n": 78,
+  "kind": "row",
+  "book": "Items",
+  "sec": "Tria Prima",
+  "line": 4730,
+  "key": "Items|Tria Prima|Active | Weight: Varies | Held | OD: 1/1 | Cost: 1 AP",
+  "text": "Active | Weight: Varies | Held | OD: 1/1 | Cost: 1 AP",
+  "where": "Tria Prima: meta line imported (OD and Weight against the text: data.itemNumbers)"
+ },
+ {
+  "n": 79,
+  "kind": "row",
+  "book": "Body",
+  "sec": "(Choose No More than One)",
+  "line": 862,
+  "key": "Body|(Choose No More than One)|Subservient | It feels nice to obey. | +4 Struggle / Escape. -4 Resistance.",
+  "text": "Subservient | It feels nice to obey. | +4 Struggle / Escape. -4 Resistance.",
+  "where": "entry Subservient (its data / registry record)"
+ },
+ {
+  "n": 80,
+  "kind": "row",
+  "book": "Body",
+  "sec": "(Choose No More than One)",
+  "line": 289,
+  "key": "Body|(Choose No More than One)|Lanky | Nice reach. | +2 Attack / Grapple. -2 Evasion.",
+  "text": "Lanky | Nice reach. | +2 Attack / Grapple. -2 Evasion.",
+  "where": "entry Lanky (its data / registry record)"
+ },
+ {
+  "n": 81,
+  "kind": "row",
+  "book": "Body",
+  "sec": "Any",
+  "line": 2976,
+  "key": "Body|Any|Swift | +10 Evasion (Tail Only).",
+  "text": "Swift | +10 Evasion (Tail Only).",
+  "where": "entry Prehensile Tail (its data / registry record)"
+ },
+ {
+  "n": 82,
+  "kind": "row",
+  "book": "Body",
+  "sec": "Balls Mods",
+  "line": 4493,
+  "key": "Body|Balls Mods|Semen Tank | +200 MM | 10",
+  "text": "Semen Tank | +200 MM | 10",
+  "where": "entry Cybernetics (its data / registry record)"
+ },
+ {
+  "n": 83,
+  "kind": "row",
+  "book": "Body",
+  "sec": "Come Get Some",
+  "line": 746,
+  "key": "Body|Come Get Some|Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP | Once Per Turn",
+  "text": "Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP | Once Per Turn",
+  "where": "Come Get Some: meta line (requirements and costs read from it)"
+ },
+ {
+  "n": 84,
+  "kind": "row",
+  "book": "Soul",
+  "sec": "Blessing (Righteous)",
+  "line": 967,
+  "key": "Soul|Blessing (Righteous)|Adaptive Immunity | Effects both Direct and True Damage.",
+  "text": "Adaptive Immunity | Effects both Direct and True Damage.",
+  "where": "entry Holy (its data / registry record)"
+ },
+ {
+  "n": 85,
+  "kind": "row",
+  "book": "Soul",
+  "sec": "Blessing (Righteous)",
+  "line": 945,
+  "key": "Soul|Blessing (Righteous)|Panacea | Miracle Egg can Remove One Curse. Character must be willing.",
+  "text": "Panacea | Miracle Egg can Remove One Curse. Character must be willing.",
+  "where": "entry Holy (its data / registry record)"
+ },
+ {
+  "n": 86,
+  "kind": "row",
+  "book": "Soul",
+  "sec": "Curse (General)",
+  "line": 1058,
+  "key": "Soul|Curse (General)|Infection | Affects All Near and Far Opponents.",
+  "text": "Infection | Affects All Near and Far Opponents.",
+  "where": "entry Demonic (its data / registry record)"
+ },
+ {
+  "n": 87,
+  "kind": "row",
+  "book": "Soul",
+  "sec": "~Perversion~",
+  "line": 1822,
+  "key": "Soul|~Perversion~|Molester | Every Successful Lewd Roll will allow them to perform Two Additional Lewd Roll for Zero A",
+  "text": "Molester | Every Successful Lewd Roll will allow them to perform Two Additional Lewd Roll for Zero Action on their Next Turn.",
+  "where": "entry Dedicated Warrior (its data / registry record)"
+ },
+ {
+  "n": 88,
+  "kind": "row",
+  "book": "Soul",
+  "sec": "Blessing (Righteous)",
+  "line": 989,
+  "key": "Soul|Blessing (Righteous)|Empyreal Plane | Lasts 2 Turns.",
+  "text": "Empyreal Plane | Lasts 2 Turns.",
+  "where": "entry Holy (its data / registry record)"
+ },
+ {
+  "n": 89,
+  "kind": "row",
+  "book": "Magic",
+  "sec": "Levitation",
+  "line": 2218,
+  "key": "Magic|Levitation|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Moderate",
+  "text": "Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Moderate",
+  "where": "Levitation: meta line (requirements and costs read from it)"
+ },
+ {
+  "n": 90,
+  "kind": "row",
+  "book": "Magic",
+  "sec": "Suckle",
+  "line": 4498,
+  "key": "Magic|Suckle|Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Moderate",
+  "text": "Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Moderate",
+  "where": "Suckle: meta line (requirements and costs read from it)"
+ },
+ {
+  "n": 91,
+  "kind": "row",
+  "book": "Magic",
+  "sec": "Astral Projection",
+  "line": 3877,
+  "key": "Magic|Astral Projection|Active | Neutral Action | Metaphysical: Soul | Cost: 0 AP | Once Per Turn | Requires Anima. Cannot b",
+  "text": "Active | Neutral Action | Metaphysical: Soul | Cost: 0 AP | Once Per Turn | Requires Anima. Cannot be taken by a Character who already has Apparition.",
+  "where": "Astral Projection: meta line (requirements and costs read from it)"
+ },
+ {
+  "n": 92,
+  "kind": "row",
+  "book": "Magic",
+  "sec": "Corruption Stage: Damned",
+  "line": 2763,
+  "key": "Magic|Corruption Stage: Damned|- Long-Term | Effect ends upon Defeat of the Fallen Heroine.",
+  "text": "- Long-Term | Effect ends upon Defeat of the Fallen Heroine.",
+  "where": "entry Heroine Fallen (its data / registry record)"
+ },
+ {
+  "n": 93,
+  "kind": "row",
+  "book": "Magic",
+  "sec": "Skip To Next Trait",
+  "line": 1713,
+  "key": "Magic|Skip To Next Trait|6 | HP Equivalent To Halve (Round Down) Its Max Is Restored",
+  "text": "6 | HP Equivalent To Halve (Round Down) Its Max Is Restored",
+  "where": "entry Leave Luck To The Heavens (its data / registry record)"
+ },
+ {
+  "n": 94,
+  "kind": "row",
+  "book": "Magic",
+  "sec": "Skip To Next Trait",
+  "line": 1869,
+  "key": "Magic|Skip To Next Trait|83 | -100 Escape For 1 Turn",
+  "text": "83 | -100 Escape For 1 Turn",
+  "where": "entry Leave Luck To The Heavens (its data / registry record)"
+ },
+ {
+  "n": 95,
+  "kind": "row",
+  "book": "Physical",
+  "sec": "Blue Blood",
+  "line": 88,
+  "key": "Physical|Blue Blood|Passive | Requires Bleed.",
+  "text": "Passive | Requires Bleed.",
+  "where": "Blue Blood: meta line (requirements and costs read from it)"
+ },
+ {
+  "n": 96,
+  "kind": "row",
+  "book": "Physical",
+  "sec": "Right To Bear Legs",
+  "line": 1869,
+  "key": "Physical|Right To Bear Legs|Passive | Requires Battle Dancer.",
+  "text": "Passive | Requires Battle Dancer.",
+  "where": "Right To Bear Legs: meta line (requirements and costs read from it)"
+ },
+ {
+  "n": 97,
+  "kind": "row",
+  "book": "Curses",
+  "sec": "Empyreal Plane",
+  "line": 916,
+  "key": "Curses|Empyreal Plane|Eternal | Invulnerable to All Damage | 60",
+  "text": "Eternal | Invulnerable to All Damage | 60",
+  "where": "entry Empyreal Plane (its data / registry record)"
+ },
+ {
+  "n": 98,
+  "kind": "row",
+  "book": "Curses",
+  "sec": "Idios Kosmos",
+  "line": 551,
+  "key": "Curses|Idios Kosmos|Fundamental Force Imbalance | Can shift Points for Resistances and Vulnerabilities during a Long Res",
+  "text": "Fundamental Force Imbalance | Can shift Points for Resistances and Vulnerabilities during a Long Rest.",
+  "where": "entry Refined Gold (its data / registry record)"
+ },
+ {
+  "n": 99,
+  "kind": "row",
+  "book": "Curses",
+  "sec": "Empyreal Plane",
+  "line": 914,
+  "key": "Curses|Empyreal Plane|Everlasting | All Spells Cost Zero Mana | 50",
+  "text": "Everlasting | All Spells Cost Zero Mana | 50",
+  "where": "entry Empyreal Plane (its data / registry record)"
+ },
+ {
+  "n": 100,
+  "kind": "row",
+  "book": "Curses",
+  "sec": "Miraculous Gift",
+  "line": 363,
+  "key": "Curses|Miraculous Gift|Active | Cost: 1 AP | Will Not Increase EP Needed For Level Ups",
+  "text": "Active | Cost: 1 AP | Will Not Increase EP Needed For Level Ups",
+  "where": "Miraculous Gift: meta line (requirements and costs read from it)"
+ }
+]
