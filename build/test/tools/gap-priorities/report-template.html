@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gap Priorities</title>
+<style>
+:root{--bg:#f7f6f3;--panel:#fff;--ink:#1d1d1b;--muted:#6b6a65;--line:#e3e1db;--accent:#3d5a80;--accent-soft:#e7edf5;--warn:#9a3b1c;--warn-soft:#fbeee8;--ok:#2f6b3a;--ok-soft:#e8f3ea;--chip:#efede8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--panel:#1f1f1d;--ink:#ecebe6;--muted:#a19f97;--line:#34332f;--accent:#8fb0d8;--accent-soft:#25303d;--warn:#f0a07f;--warn-soft:#3a2620;--ok:#8fcf9a;--ok-soft:#203225;--chip:#2a2a27}}
+:root[data-theme="dark"]{--bg:#161615;--panel:#1f1f1d;--ink:#ecebe6;--muted:#a19f97;--line:#34332f;--accent:#8fb0d8;--accent-soft:#25303d;--warn:#f0a07f;--warn-soft:#3a2620;--ok:#8fcf9a;--ok-soft:#203225;--chip:#2a2a27}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1120px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:19px;margin:40px 0 12px}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}
+.sub{color:var(--muted);margin-bottom:24px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:13px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.box.fixed{background:var(--ok-soft);border-color:transparent}
+.box ul{margin:6px 0 0;padding-left:20px}
+.prio{display:grid;gap:10px;counter-reset:p}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px 14px 56px;position:relative}
+.card::before{counter-increment:p;content:counter(p);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center}
+.card .meta{font-size:13px;color:var(--muted);margin-bottom:6px}
+.card p:last-child{margin:0}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--chip);color:var(--ink);margin-right:4px;white-space:nowrap}
+.tag.bug{background:var(--warn-soft);color:var(--warn)}
+.e-S{background:var(--ok-soft);color:var(--ok)}.e-M{background:var(--accent-soft);color:var(--accent)}.e-L{background:var(--warn-soft);color:var(--warn)}.e-XL{background:var(--warn);color:var(--panel)}
+.tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--panel);position:sticky;top:0;cursor:pointer;user-select:none;white-space:nowrap}
+th[data-k]:hover{color:var(--ink)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+td .why{color:var(--muted);font-size:13px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.filters input,.filters select{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.filters input{flex:1;min-width:180px}
+.count{color:var(--muted);font-size:13px;margin:6px 2px}
+.deps{font-size:13px;color:var(--muted);margin-top:4px}
+@media (max-width:640px){.card{padding-left:16px;padding-top:50px}.card::before{top:14px}th,td{padding:7px 8px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Gap priorities</h1>
+<p class="sub">Fallen Heroine 4.5 CC sheet, v0.5.8.0 · claims ledger as of __DATE__ · every gap grouped by its entry, the effort to close it, and the shared systems that would close many at once.</p>
+
+<div class="stats" id="stats"></div>
+
+<div class="box fixed">
+<h3>Fixed in this pass</h3>
+<p>The name guard's bad names. Each was a lookup that could never match, so its rule silently never applied.</p>
+<ul>
+<li><b>Fallen Magical Girl</b>: the Fallen tier of Magical Girl Transformation now counts as unholy, for Sacratus, Cleanse, Purify and Exonerate, and Purifying Cum now burns her.</li>
+<li><b>Clawed Feet</b>: Event Horizon now reads Dangerous Claws of a Feet type.</li>
+<li><b>Incompatibilities</b>: they can now name an entry, a group, an item modification or a Cybernetics Mod. Master of None was misspelled in five entries; Power Armor is now Power Armor Upgrade; Handicapped gained Cybernetics: Leg Mod.</li>
+<li><b>R.A.P.E</b> in Virtual Illness used a short name, so the virus never found it. It now uses the entry's full name.</li>
+</ul>
+<p class="muted" style="margin-top:8px">Three new rules checks. The ledger has 18 fewer gaps. Still open: Seedbed, and the War Trophy, Perverse Palladium and Battery Bitch rows of Virtual Illness, which wait on Tool Forms.</p>
+</div>
+
+<div class="box fixed">
+<h3>Done since the first version of this report</h3>
+<ul>
+<li><b>Defeat conditions</b>: a <code>defeatAt</code> hook lets an entry set its own Defeat condition.
+  <ul>
+  <li>Undead: Defeated only when every part but the Main Body is at 0 HP; the Main Body at 0 HP disables their Traits; afterwards those parts are left at 1 HP.</li>
+  <li>Avatar: Main Body HP no longer Defeats them, and at 0 it disables their Traits.</li>
+  <li>Off With Their Head: Defeated at 0 Head HP.</li>
+  <li>Tentacle Abomination: Singular is Defeated when its Tentacle is at 0 HP; Hydra only when every Tentacle is.</li>
+  </ul>
+  Four new rules checks; all 208 pass; all 2,425 golden tests match. What's left on those entries (Avatar's Soul Item and Controller, Hydra actions, Severed on a Singular) is under Standalone entries.</li>
+<li><b>Narrative by your decision</b>: 526 claims moved from gap to text: the Narrative-tool Items and the Seal Authorities with no behaviour. Shan is the exception and stays a gap: its Authority (stealing Sight, Hearing or Understanding for 1 AP) is combat-relevant, and an earlier ruling says it has no behaviour <i>yet</i>.</li>
+</ul>
+</div>
+
+<h2>Suggested order</h2>
+<p class="muted">Ranked by how many gaps a piece of work closes for its effort, with bugs first, and by what other work depends on it. Effort: S about an hour per item, M a day, L several days, XL a week or more.</p>
+<div class="prio" id="prio"></div>
+
+<h2>Shared systems</h2>
+<p class="muted">Gaps that need the same piece of machinery. Building the system once closes every gap in the row. Score = gaps closed per unit of effort (S 1, M 3, L 8, XL 20).</p>
+<div class="tablewrap"><table id="sys"><thead><tr><th>System</th><th>Effort</th><th class="num">Entries</th><th class="num">Gaps</th><th class="num">Score</th><th>What it closes</th></tr></thead><tbody></tbody></table></div>
+
+<h2>Every entry with gaps</h2>
+<div class="filters">
+<input id="q" type="search" placeholder="Search entries and reasons">
+<select id="fb"><option value="">All books</option></select>
+<select id="fs"><option value="">All systems</option></select>
+<select id="fe"><option value="">Any effort</option><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+</div>
+<div class="count" id="cnt"></div>
+<div class="tablewrap"><table id="ent"><thead><tr><th data-k="n">Entry</th><th data-k="book">Book</th><th data-k="sys">System</th><th data-k="effort">Effort</th><th data-k="gap" class="num">Gaps</th><th data-k="built" class="num">Built</th></tr></thead><tbody></tbody></table></div>
+</main>
+<script>
+const D=__DATA__;
+const SYSN=Object.fromEntries(D.sys.map(s=>[s.id,s.name]));
+const tot=D.rows.reduce((a,r)=>a+r.gap,0), narr=D.rows.filter(r=>r.sys==="narrative").reduce((a,r)=>a+r.gap,0), bugs=D.rows.filter(r=>r.bug).length;
+document.getElementById("stats").innerHTML=[[tot.toLocaleString(),"gaps in the ledger"],[D.rows.length,"entries and sections with gaps"],[772,"claims marked text (526 moved from gap this pass)"],[bugs,"entries with a known bug"]].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+const S=id=>D.sys.find(s=>s.id===id);
+const P=[
+ ["voice","The best value per day. One suggestion table serves both Hypnotic Suggestion and Obedience Collar. A voice range / potency modifier fixes Megaphone, which is wired as Cheer Gear by mistake, and covers Codependency and the Headphones."],
+ ["tech","The largest cluster that one system closes (191 gaps in 9 entries). Mech Suit, Power Armor, Cybernetics Mods and the hacking traits all need the same pieces: a Mana Battery, Tech toggles, and disabled or hacked states. Its Tool Form rows wait on Tool Forms."],
+ ["devour","Small, and it fixes a bug: Unbirth and Vore-ior share one stage model. Attack should be disabled at Stage 3, not 5."],
+ ["semen","One set of hooks (Ejaculation, Semen landing, Impregnation, a protection flag) closes a dozen small entries. Do it before the toy models, which read Ejaculation thresholds."],
+ ["mods","152 gaps, most in Tsukumogami. Profane and Sanctified options are each small once the pattern exists. Cleanse and Purify negating Profane Items only matter once Profane does something."],
+ ["quick","A backlog of 74 one-entry fixes (116 gaps; Off With Their Head joined it), each a note turned into a flag or modifier. Good to work through between systems; each needs its own test."],
+ ["toys","The Pacification toy models that Item plan phase 2 left out. Easier after the Ejaculation hooks."],
+ ["size","Super Giant and Super Mini: one size model that weights, targeting and attacks read."],
+ ["terrain","Optional GM rules (129 gaps across the Base Mechanics Terrain sections). Worth a ruling first: build it, or mark it text like the narrative Items."],
+ ["tool","Tool Conversion as a whole (134 gaps). Large, but it also unblocks Seedbed, and the Tool Form rows of Virtual Illness and Multipartite."],
+ ["builder","The largest single items: one point-buy framework, then builders for S.P.E.L.L, The Art of War, Dramatic Call and Combo Spell. Leave for last; the sheet works without them."]
+];
+document.getElementById("prio").innerHTML=P.map(([id,t])=>{ const s=S(id); const ef=s.effort==="-"?'<span class="tag">no code</span>':`<span class="tag e-${s.effort}">${s.effort}</span>`;
+  return `<div class="card"><h3>${s.name}</h3><div class="meta">${ef}<span class="tag">${s.gaps} gaps</span><span class="tag">${s.entries} ${s.entries===1?"entry":"entries"}</span>${s.bugs?`<span class="tag bug">${s.bugs} with a bug</span>`:""}</div><p>${t}</p>${s.deps?`<div class="deps">Depends on: ${s.deps}</div>`:""}</div>`; }).join("");
+const so=D.sys.filter(s=>s.entries).sort((a,b)=>(a.id==="narrative")-(b.id==="narrative")||(a.id==="standalone")-(b.id==="standalone")||b.score-a.score);
+document.querySelector("#sys tbody").innerHTML=so.map(s=>`<tr><td><b>${s.name}</b><div class="why">${s.desc}</div>${s.deps?`<div class="deps">Depends on: ${s.deps}</div>`:""}</td><td>${s.effort in {S:1,M:1,L:1,XL:1}?`<span class="tag e-${s.effort}">${s.effort}</span>`:`<span class="tag">${s.effort==="-"?"no code":s.effort}</span>`}</td><td class="num">${s.entries}</td><td class="num">${s.gaps}</td><td class="num">${s.id==="narrative"?"–":s.score}</td><td class="why">${s.unblocks}</td></tr>`).join("");
+const fb=document.getElementById("fb"), fs=document.getElementById("fs"), fe=document.getElementById("fe"), q=document.getElementById("q");
+[...new Set(D.rows.map(r=>r.book))].sort().forEach(b=>fb.add(new Option(b,b)));
+so.forEach(s=>fs.add(new Option(s.name,s.id)));
+const ER={S:1,M:2,L:3,XL:4,"-":5}; let sk="gap", sd=-1;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function draw(){ const t=q.value.trim().toLowerCase();
+  let R=D.rows.filter(r=>(!fb.value||r.book===fb.value)&&(!fs.value||r.sys===fs.value)&&(!fe.value||r.effort===fe.value)&&(!t||(r.n+" "+r.why).toLowerCase().includes(t)));
+  R.sort((a,b)=>{ const va=sk==="effort"?ER[a.effort]||9:sk==="sys"?SYSN[a.sys]:a[sk], vb=sk==="effort"?ER[b.effort]||9:sk==="sys"?SYSN[b.sys]:b[sk]; return (va>vb?1:va<vb?-1:0)*sd||b.gap-a.gap; });
+  document.getElementById("cnt").textContent=R.length+" of "+D.rows.length+" · "+R.reduce((a,r)=>a+r.gap,0)+" gaps";
+  document.querySelector("#ent tbody").innerHTML=R.map(r=>`<tr><td><b>${esc(r.n)}</b> ${r.bug?'<span class="tag bug">bug</span>':""}<div class="why">${esc(r.why)}</div></td><td>${esc(r.book)}<div class="why">${esc(r.kind)}</div></td><td>${esc(SYSN[r.sys])}</td><td>${r.effort==="-"?'<span class="tag">narrative</span>':`<span class="tag e-${r.effort}">${r.effort}</span>`}</td><td class="num">${r.gap}</td><td class="num">${r.built}</td></tr>`).join(""); }
+document.querySelectorAll("#ent th[data-k]").forEach(th=>th.onclick=()=>{ const k=th.dataset.k; sd=sk===k?-sd:(k==="n"||k==="book"||k==="sys"||k==="effort"?1:-1); sk=k; draw(); });
+[q,fb,fs,fe].forEach(x=>x.oninput=draw); draw();
+</script>
+</body>
+</html>
