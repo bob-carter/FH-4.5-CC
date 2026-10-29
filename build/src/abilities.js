@@ -101,9 +101,9 @@ function abilitiesHTML(){ const L=abilEntries(), T=activeToggleRows(); if(!L.len
   const tg=T.length?`<h4${L.length?' style="margin-top:12px"':""}>Situational toggles <span class="r tiny muted">same as on the entry cards</span></h4>${T.join("")}`:"";
   return `<div class="card abilities abilwide" data-j="abil" style="margin-bottom:12px">${ab}${tg}</div>`; }
 function useAbility(n,inputs){ const row=abilEntries().find(([e])=>e.n===n); if(!row) return; const [e,A]=row; if(abilUsed(e,A)) return;
-  const why=A&&A.ok?A.ok():""; if(why){ note(why); return; }
+  const why=(A&&A.ok?A.ok():"")||metaBlock(ST,e); if(why){ note(why); return; }
   const c=abilCost(e,A); if(auto("abilityCost")){ if((c.AP|0)>ST.cur.ap){ note(e.n+" needs "+c.AP+" AP."); return; } if((c.SP|0)>ST.cur.sp){ note(e.n+" needs "+c.SP+" SP."); return; } if((c.MM|0)>manaHave(ST)){ note(e.n+" needs "+c.MM+" Mana."); return; } }
-  const res=A&&A.use?A.use(inputs||{}):"used (apply the effect from its rule text)"; if(res===false) return; { const at=actionTriggers(e.n); if(at) log("Triggered",at); }
+  const res=A&&A.use?A.use(inputs||{}):"used (apply the effect from its rule text)"; if(res===false) return; metaUsed(ST,e); { const at=actionTriggers(e.n); if(at) log("Triggered",at); }
   if(auto("abilityCost")){ if(c.AP) ST.cur.ap-=c.AP; if(c.SP) ST.cur.sp-=c.SP; if(c.MM) manaSpend(ST,c.MM); if(c.PP) ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+c.PP); }
   if(abilOnce(e,A)) (ST.cur.abilUsed=ST.cur.abilUsed||{})[e.n]=ST.cur.turn;
   { const au=regText(regFire("abilityUsed",ST,e,res)); if(au) log("Triggered",au.replace(/^ · /,"")); }

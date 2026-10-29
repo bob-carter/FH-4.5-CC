@@ -1125,5 +1125,35 @@
    "b": "Base",
    "q": "Characters can attempt to slip inside Clothing to more directly simulate their Target, but this will increase the AP for Lewd Rolls. Each will require an Additional +1 AP to bypass. Armor Pieces cannot be bypassed in this matter."
   }
+ ],
+ "base.partActs": [
+  {
+   "b": "Base",
+   "q": "Certain Universal Rolls and Actions can only be performed by Specific Body Parts. … All Body Parts … Any Evasion Struggle Resistance Sensitivity … Humanoid … Arms Default Attack Grapple Lewd Violate Curse Escape Spells … Mouth (Oral) Default Lewd Curse Optional Physical Attack (Sharp Fangs) Grapple (Multi-Legged / Sharp Fangs) … Legs Default Evasion Escape Position Change Optional (Battle Dancer) Attack Lewd Curse Spells … Main Body Default Escape Optional (Amorphous Blob) Grapple … Hair Default None Optional (Tangled) Attack Grapple … Sexual … Breast Default Lewd Curse Optional Grapple (Sweet Suffocation) … Nipples Default Lewd Curse Optional Physical Attack (Cybernetics: Double Barrel) … Ass Default Lewd Violate Curse Optional Physical Attack (Weapon Of Ass Destruction) … Pussy Default Lewd Violate Curse … Clit Default None Optional Spells (Cybernetics: Magic Button) … Cock Default Lewd Violate Curse … Non-Human … Tentacle Default Attack Grapple Lewd Violate Curse Escape Spells … Tongue Default Lewd Spells Optional (Beast Tongue: Extremely Long) Attack Grapple Lewd Violate Curse Escape … Tail Default Attack Grapple Lewd Violate Curse Optional Position Change (Prehensile Tail: Bouncy) … Horns Default Physical Attack Optional Spells (Horny: Unihorn) … Snake Body Default Grapple Position Change … Wings Default Position Change"
+  },
+  {
+   "a": "Body Part Actions are a warning on the roll panel, not a block: other entries may add actions the table doesn't list."
+  }
+ ],
+ "base.metaMind": [
+  {
+   "b": "Base",
+   "q": "Certain Actions are not connected to a Body Part, but instead something less defined. These Metaphysical Actions have a 0 AP Cost and can be performed only Once per Turn. … There are Three Categories: Mind, Voice, or Soul. Each has their own Unique Limitations associated with them. … Mind Description I think therefore I am. Unique Limitation Requires concentration. Cannot be used if PP is 600 or Greater."
+  }
+ ],
+ "base.metaVoice": [
+  {
+   "b": "Base",
+   "q": "Voice Description Bridge connections. Unique Limitation Must be heard. Disabled during Oral Penetration or with the following: Shan: No Evil Gags Silence Multiple Voice Actions cannot be used within the Same Turn."
+  },
+  {
+   "a": "Shan: No Evil isn't checked (the Seal has no behaviour yet)."
+  }
+ ],
+ "base.metaSoul": [
+  {
+   "b": "Base",
+   "q": "Soul Description Their purest form. Unique Limitation Unburdened. Disabled if afflicted with a Special Status Effect."
+  }
  ]
 }

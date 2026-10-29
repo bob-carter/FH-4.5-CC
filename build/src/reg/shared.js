@@ -59,6 +59,25 @@ const convSel=k=>sel("",CONV_MODES.map(m=>[m,m]),"Short-Term",'class="abil-in" d
 // Oral Lewd / Violate gives no Pleasure or Sensitivity Roll unless one of these is on either character (Base Mechanics, Oral Pleasure)
 const ORAL_SENS=["Aphrodisiac Cum","Aphrodisiac Breath","Aphrodisiac Fluid","Cumdiction","Sensitivity","Violove"];
 const oralSensOk=(...T)=>T.some(t=>t&&regOwned(t).some(([,e])=>e&&ORAL_SENS.includes(e.n)));
+// Body Part Actions (Base Mechanics): the rolls each body part makes by default, and those entries add. Shown as a warning on the
+// roll panel, not a block (other entries can add actions too). Evasion, Struggle, Resistance and Sensitivity: any part
+const PART_ACTS=[[/Arm$/,"ATT GRA LEW VIO CUR ESC SPELL",{}],[/^Mouth/,"LEW CUR",{ATT:["Sharp Fangs"],GRA:["Multi-Legged","Sharp Fangs"]}],[/Leg$/,"EVA ESC",{ATT:["Battle Dancer"],LEW:["Battle Dancer"],CUR:["Battle Dancer"],SPELL:["Battle Dancer"]}],
+  [/^Main Body$/,"ESC",{GRA:["Amorphous Blob"]}],[/^Hair/,"",{ATT:["Tangled"],GRA:["Tangled"]}],[/^Breast/,"LEW CUR",{GRA:["Sweet Suffocation"]}],[/^Nipple/,"LEW CUR",{ATT:["Cybernetics"]}],[/^Ass$/,"LEW VIO CUR",{ATT:["Weapon Of Ass Destruction"]}],
+  [/^Pussy$/,"LEW VIO CUR",{}],[/^Clit$/,"",{SPELL:["Cybernetics"]}],[/^Cock$/,"LEW VIO CUR",{}],[/Tentacle/,"ATT GRA LEW VIO CUR ESC SPELL",{}],[/Tongue/,"LEW SPELL",{ATT:["Beast Tongue"],GRA:["Beast Tongue"],VIO:["Beast Tongue"],CUR:["Beast Tongue"],ESC:["Beast Tongue"]}],
+  [/Tail/,"ATT GRA LEW VIO CUR",{}],[/Horn/,"ATT",{SPELL:["Horny"]}],[/^Snake Body/,"GRA",{}],[/Wing/,"",{}]];
+function partActWarn(st,part,type){ if(!part||!type||["EVA","STR","RES","SEN"].includes(type)||/^Item:/.test(part)) return ""; const k=type.startsWith("SPELL")||type.startsWith("TSPELL")?"SPELL":type; const row=PART_ACTS.find(([re])=>re.test(part)); if(!row) return "";
+  const [,d,opt]=row; if(d.split(" ").includes(k)) return ""; const by=opt[k]||[]; if(by.some(n=>hasName(st,n))) return ""; return part+" doesn't make "+(RNAME[k]||"Spells")+" Rolls by default"+(by.length?" (needs "+by.join(" or ")+")":""); }
+// Metaphysical Actions (Base Mechanics): Mind not at 600+ PP; Voice not during Oral Penetration, gagged or silenced, one a turn; Soul not
+// with a Special Status Effect. The Voice once-a-turn mark is a module variable (not saved state)
+const META_USED=new Map();
+const metaKind=e=>((e&&e.meta||"").match(/Metaphysical: (Mind|Voice|Soul)/)||[])[1]||"";
+function metaBlock(st,e){ const k=metaKind(e); if(!k) return "";
+  if(k==="Mind"&&(st.cur.pp|0)>=600) return e.n+" (Metaphysical: Mind) can't be used at 600 PP or more";
+  if(k==="Voice"){ if((st.pen.Oral|0)>0) return e.n+" (Metaphysical: Voice) is disabled during Oral Penetration"; if(wornRule(st,"noOral")) return e.n+" (Metaphysical: Voice) is disabled while gagged"; if(fxFlag(st,"silenced")) return e.n+" (Metaphysical: Voice) is disabled by Silence";
+    const u=META_USED.get(TAB_ID(st)); if(u&&u.turn===st.cur.turn&&u.n!==e.n) return "Only one Voice action a turn ("+u.n+" was used)"; }
+  if(k==="Soul"&&(st.status||[]).some(s=>(STATUS[s.name]||{}).t==="Special")) return e.n+" (Metaphysical: Soul) is disabled by a Special Status Effect";
+  return ""; }
+const metaUsed=(st,e)=>{ if(metaKind(e)==="Voice") META_USED.set(TAB_ID(st),{turn:st.cur.turn,n:e.n}); };
 const defeatedNow=st=>{ const sC=computeFor(st); if(!sC.parts.some(p=>p.n==="Main Body")||sC.hpOf("Main Body")>0) return false; return st.id.type!=="Heroine"||(st.cur.pp|0)>=1000||(st.ejac&&st.ejac.refractory>0); };
 const swapChar=(st,from,to,why)=>{ const o=st.chars.find(x=>BYKEY[x.key]&&BYKEY[x.key].n===from); const e=E.find(x=>x.n===to&&x.b==="Body"); if(!o||!e) return; o.key=e.key; delete o.c; (st.log=st.log||[]).unshift({title:from+" → "+to,body:why,turn:st.cur.turn,t:Date.now()}); };
 // infinite HP: Immortal (the Main Body; every part with Undead) and an Otherworldly Entity (every part)

@@ -868,80 +868,80 @@
    "where": "AP costs: Physical 1, Reactionary 0, Spells 1 / 2 / 4 (apCostOf)"
   },
   "Base|Body Part Actions|Certain Universal Rolls and Actions can only be performed by Specific Body Parts.": {
-   "s": "gap",
-   "why": "which body part can make which roll (Arms, Mouth, Legs, Main Body, Hair, Breast, Nipples, Ass, Pussy, Clit, Cock, Tentacle, Tongue, Tail, Horns) isn't enforced: any roll can be made with any part"
+   "s": "built",
+   "where": "reg/shared.js PART_ACTS (a warning on the roll panel)"
   },
   "Base|Humanoid|Arms Default Attack Grapple Lewd Violate Curse Escape Spells": {
-   "s": "gap",
-   "why": "which body part can make which roll (Arms, Mouth, Legs, Main Body, Hair, Breast, Nipples, Ass, Pussy, Clit, Cock, Tentacle, Tongue, Tail, Horns) isn't enforced: any roll can be made with any part"
+   "s": "built",
+   "where": "reg/shared.js PART_ACTS (a warning on the roll panel)"
   },
   "Base|Humanoid|Mouth (Oral) Default Lewd Curse Optional Physical Attack (Sharp Fangs) Grapple (Multi-Legged / Sharp": {
-   "s": "gap",
-   "why": "which body part can make which roll (Arms, Mouth, Legs, Main Body, Hair, Breast, Nipples, Ass, Pussy, Clit, Cock, Tentacle, Tongue, Tail, Horns) isn't enforced: any roll can be made with any part"
+   "s": "built",
+   "where": "reg/shared.js PART_ACTS (a warning on the roll panel)"
   },
   "Base|Humanoid|Legs Default Evasion Escape Position Change Optional (Battle Dancer) Attack Lewd Curse Spells": {
-   "s": "gap",
-   "why": "which body part can make which roll (Arms, Mouth, Legs, Main Body, Hair, Breast, Nipples, Ass, Pussy, Clit, Cock, Tentacle, Tongue, Tail, Horns) isn't enforced: any roll can be made with any part"
+   "s": "built",
+   "where": "reg/shared.js PART_ACTS (a warning on the roll panel)"
   },
   "Base|Humanoid|Main Body Default Escape Optional (Amorphous Blob) Grapple": {
-   "s": "gap",
-   "why": "which body part can make which roll (Arms, Mouth, Legs, Main Body, Hair, Breast, Nipples, Ass, Pussy, Clit, Cock, Tentacle, Tongue, Tail, Horns) isn't enforced: any roll can be made with any part"
+   "s": "built",
+   "where": "reg/shared.js PART_ACTS (a warning on the roll panel)"
   },
   "Base|Humanoid|Hair Default None Optional (Tangled) Attack Grapple": {
-   "s": "gap",
-   "why": "which body part can make which roll (Arms, Mouth, Legs, Main Body, Hair, Breast, Nipples, Ass, Pussy, Clit, Cock, Tentacle, Tongue, Tail, Horns) isn't enforced: any roll can be made with any part"
+   "s": "built",
+   "where": "reg/shared.js PART_ACTS (a warning on the roll panel)"
   },
   "Base|Sexual|Breast Default Lewd Curse Optional Grapple (Sweet Suffocation)": {
-   "s": "gap",
-   "why": "which body part can make which roll (Arms, Mouth, Legs, Main Body, Hair, Breast, Nipples, Ass, Pussy, Clit, Cock, Tentacle, Tongue, Tail, Horns) isn't enforced: any roll can be made with any part"
+   "s": "built",
+   "where": "reg/shared.js PART_ACTS (a warning on the roll panel)"
   },
   "Base|Sexual|Nipples Default Lewd Curse Optional Physical Attack (Cybernetics: Double Barrel)": {
-   "s": "gap",
-   "why": "which body part can make which roll (Arms, Mouth, Legs, Main Body, Hair, Breast, Nipples, Ass, Pussy, Clit, Cock, Tentacle, Tongue, Tail, Horns) isn't enforced: any roll can be made with any part"
+   "s": "built",
+   "where": "reg/shared.js PART_ACTS (a warning on the roll panel)"
   },
   "Base|Sexual|Ass Default Lewd Violate Curse Optional Physical Attack (Weapon Of Ass Destruction)": {
-   "s": "gap",
-   "why": "which body part can make which roll (Arms, Mouth, Legs, Main Body, Hair, Breast, Nipples, Ass, Pussy, Clit, Cock, Tentacle, Tongue, Tail, Horns) isn't enforced: any roll can be made with any part"
+   "s": "built",
+   "where": "reg/shared.js PART_ACTS (a warning on the roll panel)"
   },
   "Base|Pussy Default Lewd Violate Curse|Clit Default None Optional Spells (Cybernetics: Magic Button)": {
-   "s": "gap",
-   "why": "which body part can make which roll (Arms, Mouth, Legs, Main Body, Hair, Breast, Nipples, Ass, Pussy, Clit, Cock, Tentacle, Tongue, Tail, Horns) isn't enforced: any roll can be made with any part"
+   "s": "built",
+   "where": "reg/shared.js PART_ACTS (a warning on the roll panel)"
   },
   "Base|Non-Human|Tentacle Default Attack Grapple Lewd Violate Curse Escape Spells": {
-   "s": "gap",
-   "why": "which body part can make which roll (Arms, Mouth, Legs, Main Body, Hair, Breast, Nipples, Ass, Pussy, Clit, Cock, Tentacle, Tongue, Tail, Horns) isn't enforced: any roll can be made with any part"
+   "s": "built",
+   "where": "reg/shared.js PART_ACTS (a warning on the roll panel)"
   },
   "Base|Non-Human|Tongue Default Lewd Spells Optional (Beast Tongue: Extremely Long) Attack Grapple Lewd Violate Curse": {
-   "s": "gap",
-   "why": "which body part can make which roll (Arms, Mouth, Legs, Main Body, Hair, Breast, Nipples, Ass, Pussy, Clit, Cock, Tentacle, Tongue, Tail, Horns) isn't enforced: any roll can be made with any part"
+   "s": "built",
+   "where": "reg/shared.js PART_ACTS (a warning on the roll panel)"
   },
   "Base|Non-Human|Tail Default Attack Grapple Lewd Violate Curse Optional Position Change (Prehensile Tail: Bouncy)": {
-   "s": "gap",
-   "why": "which body part can make which roll (Arms, Mouth, Legs, Main Body, Hair, Breast, Nipples, Ass, Pussy, Clit, Cock, Tentacle, Tongue, Tail, Horns) isn't enforced: any roll can be made with any part"
+   "s": "built",
+   "where": "reg/shared.js PART_ACTS (a warning on the roll panel)"
   },
   "Base|Non-Human|Horns Default Physical Attack Optional Spells (Horny: Unihorn)": {
-   "s": "gap",
-   "why": "which body part can make which roll (Arms, Mouth, Legs, Main Body, Hair, Breast, Nipples, Ass, Pussy, Clit, Cock, Tentacle, Tongue, Tail, Horns) isn't enforced: any roll can be made with any part"
+   "s": "built",
+   "where": "reg/shared.js PART_ACTS (a warning on the roll panel)"
   },
   "Base|Metaphysical Actions|Certain Actions are not connected to a Body Part, but instead something less defined. These Metaphys": {
-   "s": "gap",
-   "why": "Metaphysical Actions' limits (Mind: not at 600+ PP; Voice: not during Oral Penetration or gagged; Soul: not with a Special Status Effect) aren't enforced; 0 AP is the entries' own cost"
+   "s": "built",
+   "where": "reg/shared.js metaBlock"
   },
   "Base|Metaphysical Actions|There are Three Categories: Mind, Voice, or Soul. Each has their own Unique Limitations associated w": {
-   "s": "gap",
-   "why": "Metaphysical Actions' limits (Mind: not at 600+ PP; Voice: not during Oral Penetration or gagged; Soul: not with a Special Status Effect) aren't enforced; 0 AP is the entries' own cost"
+   "s": "built",
+   "where": "reg/shared.js metaBlock"
   },
   "Base|Metaphysical Actions|Mind Description I think therefore I am. Unique Limitation Requires concentration. Cannot be used if": {
-   "s": "gap",
-   "why": "Metaphysical Actions' limits (Mind: not at 600+ PP; Voice: not during Oral Penetration or gagged; Soul: not with a Special Status Effect) aren't enforced; 0 AP is the entries' own cost"
+   "s": "built",
+   "where": "reg/shared.js metaBlock"
   },
   "Base|Metaphysical Actions|Voice Description Bridge connections. Unique Limitation Must be heard. Disabled during Oral Penetrat": {
-   "s": "gap",
-   "why": "Metaphysical Actions' limits (Mind: not at 600+ PP; Voice: not during Oral Penetration or gagged; Soul: not with a Special Status Effect) aren't enforced; 0 AP is the entries' own cost"
+   "s": "built",
+   "where": "reg/shared.js metaBlock"
   },
   "Base|Metaphysical Actions|Soul Description Their purest form. Unique Limitation Unburdened. Disabled if afflicted with a Speci": {
-   "s": "gap",
-   "why": "Metaphysical Actions' limits (Mind: not at 600+ PP; Voice: not during Oral Penetration or gagged; Soul: not with a Special Status Effect) aren't enforced; 0 AP is the entries' own cost"
+   "s": "built",
+   "where": "reg/shared.js metaBlock"
   },
   "Base|Body Part Interaction|Characters can Target specific Body Parts with Certain Rolls.": {
    "s": "built",
