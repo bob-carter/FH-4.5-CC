@@ -1,0 +1,10 @@
+{
+ "more.js|Fallen Magical Girl": "BUG (not fixed): Fallen is a tier of Magical Girl Transformation, not an entry, so UNHOLY never counts her (Sacratus, Cleanse, Purify, Exonerate)",
+ "reg/body.js|Fallen Magical Girl": "BUG (not fixed): same as more.js; Purifying Cum never burns a Fallen Magical Girl",
+ "reg/magic.js|Clawed Feet": "BUG (not fixed): Clawed Feet is a type of Dangerous Claws, not an entry, so Event Horizon's +1 AP for Clawed Feet never applies",
+ "data|Cybernetics: Arm Mod": "BUG (not fixed): Handicapped's inc names a Cybernetics Mod, which hasName can't see, so it's never reported incompatible",
+ "data|Seedbed": "BUG (not fixed): Mother Of A Thousand Young's inc names Seedbed, which isn't an entry on the sheet; the incompatibility never shows",
+ "data|Sanitization": "BUG (not fixed): Perfect Miasma Control's inc names the Sanitization group, which hasName can't match; the incompatibility never shows",
+ "data|Master of None": "BUG (not fixed): the entry is Master Of None (capital O), so the inc of Reserved Spirit, Reckless Drive, Special, Hard Worker and Master of One never matches it",
+ "data|Power Armor": "BUG (not fixed): Transformative Mech Suit's inc names Power Armor, an item modification (Power Armor Upgrade), which hasName can't match; the incompatibility never shows"
+}

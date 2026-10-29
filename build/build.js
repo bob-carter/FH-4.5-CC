@@ -274,6 +274,8 @@ const html=shell.replace("/*CSS*/",()=>css).replace("<title>Character Sheet</tit
 try{ new (require("vm").Script)(app,{filename:"sheet app"}); }catch(err){ console.error("✕ Build stopped: the sheet's code doesn't parse: "+err.message); process.exit(1); }
 // registry plan, phase 0: the number of entry-name checks outside build/src/reg/ may only go down
 { const A=require("./test/audit.js").check(new Set(out.filter(e=>e.b!=="Item").map(e=>e.n)),new Set(out.filter(e=>e.b==="Item").map(e=>e.n))); if(A.rose){ console.error("✕ Build stopped: "+A.count+" entry-name checks (baseline "+A.baseline+") and "+A.items+" Item-name lines (baseline "+A.itemBaseline+") and "+A.mods+" modification / style lines (baseline "+A.modBaseline+") outside build/src/reg/. Move the new behaviour into a registry record, or run node build/test/audit.js --list to find it."); process.exit(1); } console.log("name checks "+A.count+" (baseline "+A.baseline+") · Item names "+A.items+" (baseline "+A.itemBaseline+") · modification / style names "+A.mods+" (baseline "+A.modBaseline+")"); }
+// name guard: every entry name the code or data looks up must be a real entry (build/test/names.js)
+const NAMES=(()=>{ const N=require("./test/names.js").check(DATA); if(N.open.length){ console.error("✕ Build stopped: "+N.open.length+" lookups name something that isn't an entry (they never match). Fix the name, or review it in build/test/names-skips.json:\n"+N.open.map(h=>"  "+h.file+(h.line?":"+h.line:"")+"  "+JSON.stringify(h.name)+"  ("+h.how+")").join("\n")); process.exit(1); } return N; })();
 fs.writeFileSync(OUT,html);
 // numbered backup of every version: "old versions/<name> v<version>.html" (a rebuild of the same version replaces its copy)
 const OLD=path.join(ROOT,"..","old versions"); fs.mkdirSync(OLD,{recursive:true});
@@ -283,6 +285,8 @@ console.log("entries",out.length,counts,"clothing",clothing.length,"mods",itemMo
 if(warn.length) console.log("WARN\n"+warn.join("\n"));
 console.log("source audit: "+SRCA.all.length+" rulebook findings reviewed, "+SRCA.gaps.length+" gaps the sheet doesn't have yet (node build/test/source-audit.js)"+(SRCA.stale.length?"; "+SRCA.stale.length+" reviewed keys no longer in the rulebook: "+SRCA.stale.join(" · "):""));
 console.log("rule sources: "+RSRC.quoted+" of "+RSRC.total+" rules checks name their source ("+RSRC.rulings.length+" rulings, "+RSRC.assumed.length+" assumptions waiting for a ruling; node build/test/rule-sources.js)");
+{ const N=require("./test/notes.js").check(); console.log("note-only scan: "+N.all.length+" places that describe a rule instead of applying it, "+N.reviewed+" reviewed"+(N.fresh.length?", "+N.fresh.length+" NEW to review (node build/test/notes.js)":"")+(N.stale.length?"; "+N.stale.length+" stale reviews":"")); }
+console.log("name guard: "+NAMES.hits+" entry-name lookups, "+NAMES.reviewed+" reviewed bad names (known bugs in build/test/names-skips.json)"+(NAMES.stale.length?"; stale reviews: "+NAMES.stale.join(" · "):"")+" (node build/test/names.js)");
 console.log("claims ledger: "+CLM.all.length+" claims ("+CLM.books.join(", ")+"): "+Object.entries(CLM.count).map(([k,v])=>v+" "+k).join(", ")+(CLM.open.length?", "+CLM.open.length+" with no status":"")+"; "+CLM.entryReviewed+" reviewed by entry, not one by one (node build/test/claims.js)");
 // the unimplemented-entries report, from the registry and the data just built
 { const r=require("./test/report.js").write(); console.log("report: "+r.D.built+" / "+r.D.total+" entries have behaviour, "+r.D.rows.length+" left");

@@ -19738,8 +19738,8 @@
    "where": "entry Handicapped (its data / registry record)"
   },
   "Body|Missing Arm|- Cybernetics: Arm Mod": {
-   "s": "built",
-   "where": "entry Handicapped (its data / registry record)"
+   "s": "gap",
+   "why": "Handicapped: the incompatibility names a Cybernetics Mod, which the inc check (hasName) can't see (name guard, 2026-10-29; a bug, not fixed)"
   },
   "Body|Single|-1 AP.": {
    "s": "built",
@@ -19822,8 +19822,8 @@
    "where": "entry Handicapped (its data / registry record)"
   },
   "Body|Single|- Cybernetics: Leg Mod": {
-   "s": "built",
-   "where": "entry Handicapped (its data / registry record)"
+   "s": "gap",
+   "why": "Handicapped: Missing Leg(s) being incompatible with Cybernetics: Leg Mod isn't in its inc list (found with the name guard, 2026-10-29)"
   },
   "Body|Both|AP Cost is Doubled for Physically Changing Position while Grounded. Additionally, All Rolls associat": {
    "s": "built",
@@ -19846,8 +19846,8 @@
    "where": "entry Handicapped (its data / registry record)"
   },
   "Body|Both|- Cybernetics: Leg Mod": {
-   "s": "built",
-   "where": "entry Handicapped (its data / registry record)"
+   "s": "gap",
+   "why": "Handicapped: Missing Leg(s) being incompatible with Cybernetics: Leg Mod isn't in its inc list (found with the name guard, 2026-10-29)"
   },
   "Body|Both|- Battle Dancer": {
    "s": "built",
@@ -22634,8 +22634,8 @@
    "where": "entry Mother Of A Thousand Young (its data / registry record)"
   },
   "Body|Requires Breedable, Nursery, or Baby Factory|Incompatible with Seedbed.": {
-   "s": "built",
-   "where": "entry Mother Of A Thousand Young (its data / registry record)"
+   "s": "gap",
+   "why": "Mother Of A Thousand Young: Seedbed isn't an entry on the sheet, so the incompatibility never shows (name guard, 2026-10-29; a bug, not fixed)"
   },
   "Body|Unbirth Reincarnation|Requires Breedable, Nursery, or Baby Factory | Requires Super Giant.": {
    "s": "built",
@@ -23098,8 +23098,8 @@
    "where": "entry White Projectile (its data / registry record)"
   },
   "Body|PP = Mana Loss Against Exposed|Can be used to Target Wings. Disables the Additional Evasion Roll from Wings and allows Anyone to be": {
-   "s": "built",
-   "where": "entry White Projectile (its data / registry record)"
+   "s": "gap",
+   "why": "White Projectile: on Wings, the extra Wing Evasion Roll and the Near limit aren't removed (note only) (note-only scan, 2026-10-29)"
   },
   "Body|PP = Mana Loss Against Exposed|Can Target Near, Far, & Distant Opponents. Cannot be used during Penetration. Is not affected by Ref": {
    "s": "built",
@@ -28482,8 +28482,8 @@
    "where": "entry Perfect Miasma Control (its data / registry record)"
   },
   "Soul|Perfect Miasma Control|- Sanitization": {
-   "s": "built",
-   "where": "entry Perfect Miasma Control (its data / registry record)"
+   "s": "gap",
+   "why": "Perfect Miasma Control: Sanitization is a group, which the inc check (hasName) can't match (name guard, 2026-10-29; a bug, not fixed)"
   },
   "Soul|Fundamental Force Imbalance|Their interactions with Physical, Magic, and Vehement within the world is a bit distorted. A Resilie": {
    "s": "built",
@@ -29966,8 +29966,8 @@
    "where": "entry Energy Blast (its data / registry record)"
   },
   "Soul|Casting Modes|Normal Mana Cost: No Change The gold standard. No alterations. Charge Mana Cost: Quartered (Rounded ": {
-   "s": "built",
-   "where": "entry Energy Blast (its data / registry record)"
+   "s": "gap",
+   "why": "Energy Blast: Dense doesn't damage Equipped Items (note-only scan, 2026-10-29)"
   },
   "Soul|Casting Modes|Incompatible with Polemokinesis.": {
    "s": "built",
@@ -30002,8 +30002,8 @@
    "where": "entry Reserved Spirit (its data / registry record)"
   },
   "Soul|Reserved Spirit|Incompatible with Reckless Drive, Master of None, and Master of One.": {
-   "s": "built",
-   "where": "entry Reserved Spirit (its data / registry record)"
+   "s": "gap",
+   "why": "Reserved Spirit: the data spells it Master of None but the entry is Master Of None, so the inc check never matches (name guard, 2026-10-29; a bug, not fixed)"
   },
   "Soul|Reckless Drive|Their more aggressive nature has them greatly prioritize Offense over Defense. All Offensive Rolls a": {
    "s": "built",
@@ -30014,8 +30014,8 @@
    "where": "entry Reckless Drive (its data / registry record)"
   },
   "Soul|Reckless Drive|Incompatible with Reserved Spirit, Master of None, Master of One.": {
-   "s": "built",
-   "where": "entry Reckless Drive (its data / registry record)"
+   "s": "gap",
+   "why": "Reckless Drive: the data spells it Master of None but the entry is Master Of None, so the inc check never matches (name guard, 2026-10-29; a bug, not fixed)"
   },
   "Soul|Special|The Character is naturally talented, rising above their peers with little effort.": {
    "s": "built",
@@ -30038,8 +30038,8 @@
    "where": "entry Special (its data / registry record)"
   },
   "Soul|Enemy|Incompatible with Master of None, Master of One, and Hard Worker.": {
-   "s": "built",
-   "where": "entry Special (its data / registry record)"
+   "s": "gap",
+   "why": "Special: the data spells it Master of None but the entry is Master Of None, so the inc check never matches (name guard, 2026-10-29; a bug, not fixed)"
   },
   "Soul|Master of None|The Character is the definition of 'good enough'. All Offensive, Evasion, Barrier (Mana & Chastity),": {
    "s": "built",
@@ -32710,8 +32710,8 @@
    "why": "Transformative Mech Suit: only the two Modes' stat changes are data: switching rules, Compact Mode disabling Traits, integrating Items, the Bind limits, C.O.C.B.L.O.C, the Full Mech battery and its Elemental power source, enabling Mana for Mundane / Dedicated Warrior and others, Reactive Armor Plating, the Armor block and the Height changes aren't built (Soul read claim by claim, 2026-10-29)"
   },
   "Soul|Increased Size|Incompatible with Power Armor.": {
-   "s": "built",
-   "where": "entry Transformative Mech Suit (its data / registry record)"
+   "s": "gap",
+   "why": "Transformative Mech Suit: Power Armor is an item modification (Power Armor Upgrade), which the inc check can't match (name guard, 2026-10-29; a bug, not fixed)"
   },
   "Soul|Corruption Points Earned: +2 Per Tattoo|Special Tattoos can be etched into their Body, boosting Any One Offensive or Reactionary Roll at the": {
    "s": "built",
@@ -33742,8 +33742,8 @@
    "where": "entry Hard Worker (its data / registry record)"
   },
   "Soul|Enemy|Incompatible with Master of None, Master of One, and Special.": {
-   "s": "built",
-   "where": "entry Hard Worker (its data / registry record)"
+   "s": "gap",
+   "why": "Hard Worker: the data spells it Master of None but the entry is Master Of None, so the inc check never matches (name guard, 2026-10-29; a bug, not fixed)"
   },
   "Soul|Master of One|This Character has extensively trained themselves to use a perfected form of One Offensive, Evasion,": {
    "s": "built",
@@ -33754,8 +33754,8 @@
    "where": "entry Master of One (its data / registry record)"
   },
   "Soul|Master of One|- Master of None": {
-   "s": "built",
-   "where": "entry Master of One (its data / registry record)"
+   "s": "gap",
+   "why": "Master of One: the data spells it Master of None but the entry is Master Of None, so the inc check never matches (name guard, 2026-10-29; a bug, not fixed)"
   },
   "Soul|Master of One|- Reserved Spirit": {
    "s": "built",
@@ -38558,16 +38558,16 @@
    "where": "entry Event Horizon (its data / registry record)"
   },
   "Magic|Event Horizon|Due to the increased pull, Characters with Lead Weight or Clawed Feet will require the following Add": {
-   "s": "built",
-   "where": "entry Event Horizon (its data / registry record)"
+   "s": "gap",
+   "why": "Event Horizon: the code looks for an entry named Clawed Feet (a type of Dangerous Claws), so the +1 AP never applies (name guard, 2026-10-29; a bug, not fixed)"
   },
   "Magic|Event Horizon|Lead Weight | 1 AP Per Turn or Immovable Effect.": {
    "s": "built",
    "where": "entry Event Horizon (its data / registry record)"
   },
   "Magic|Event Horizon|Clawed Feet | +1 Additional AP Per Turn.": {
-   "s": "built",
-   "where": "entry Event Horizon (its data / registry record)"
+   "s": "gap",
+   "why": "Event Horizon: the code looks for an entry named Clawed Feet (a type of Dangerous Claws), so the +1 AP never applies (name guard, 2026-10-29; a bug, not fixed)"
   },
   "Magic|Singularity|Active | Neutral Action | AP Cost: 1 | Requires Gravity Well | Increases Spell Tier Of Gravity Well ": {
    "s": "built",
@@ -46106,8 +46106,8 @@
    "where": "entry Self-Sufficiency (its data / registry record)"
   },
   "Curses|Solomon|Description The ancient wisdom and power of a long lost king. Activation Binding Any Character With ": {
-   "s": "built",
-   "where": "entry Solomon (its data / registry record)"
+   "s": "gap",
+   "why": "Solomon: Pacification Equipment Hold Strength + Blessing Strength is by hand (note-only scan, 2026-10-29)"
   },
   "Curses|Soteriology|Description Show your version of salvation through your good deeds. Activation Saving a Character. T": {
    "s": "gap",
@@ -46806,8 +46806,8 @@
    "where": "Handholding: meta line (requirements and costs read from it)"
   },
   "Curses|Handholding|Don't worry, it's consensual. Holding Hands with an Ally will prevent both of them from making Actio": {
-   "s": "built",
-   "where": "entry Handholding (its data / registry record)"
+   "s": "gap",
+   "why": "Handholding: the held hand still acts and the partner's Roll Modifiers aren't offered (note only) (note-only scan, 2026-10-29)"
   },
   "Curses|Clairvoyance|Passive | Memorandum": {
    "s": "built",
@@ -47098,12 +47098,12 @@
    "where": "entry Empyreal Plane (its data / registry record)"
   },
   "Curses|Empyreal Plane|Omniscience | Access To All Traits | 80": {
-   "s": "built",
-   "where": "entry Empyreal Plane (its data / registry record)"
+   "s": "gap",
+   "why": "Empyreal Plane: Omniscience (access to all Traits for the turn) is a note only, nothing is applied (note-only scan, 2026-10-29)"
   },
   "Curses|Empyreal Plane|Omnilock | Immunity to All Non-Damage Actions | 90": {
-   "s": "built",
-   "where": "entry Empyreal Plane (its data / registry record)"
+   "s": "gap",
+   "why": "Empyreal Plane: Omnilock (immune to all non-damage actions) is a note only, nothing is applied (note-only scan, 2026-10-29)"
   },
   "Curses|Empyreal Plane|All-Mighty | Infinite Damage | 100": {
    "s": "built",
@@ -47594,8 +47594,8 @@
    "where": "entry Animalistic (its data / registry record)"
   },
   "Curses|Beast Transformation (≥100 PP)|Upon gaining a Bestial Characteristic, they will be forced to make a Non-Sexual Sensitivity Roll wit": {
-   "s": "built",
-   "where": "entry Animalistic (its data / registry record)"
+   "s": "gap",
+   "why": "Animalistic: the d100 Non-Sexual Sensitivity Roll on gaining a Bestial Characteristic isn't rolled; the choice of Characteristic is the player's (note-only scan, 2026-10-29)"
   },
   "Curses|Mating Season (≥300 PP)|The Character enters a state of permanent heat. PP can no longer fall below the 300 Threshold.": {
    "s": "built",
@@ -47670,8 +47670,8 @@
    "where": "entry Cumdiction (its data / registry record)"
   },
   "Curses|Deep Focus|Description In their most intimate and vulnerable moment, nothing else exists in their mind but that": {
-   "s": "built",
-   "where": "entry Deep Focus (its data / registry record)"
+   "s": "gap",
+   "why": "Deep Focus: the Forced Activation's disabled Impregnation Resistance is a note (note-only scan, 2026-10-29)"
   },
   "Curses|Forlorn|Description Feeling lost, afraid, or horrified becomes the strongest aphrodisiac imaginable. Activat": {
    "s": "built",
@@ -48374,8 +48374,8 @@
    "where": "entry Flasher (its data / registry record)"
   },
   "Curses|Pitiable|Passive | Inferiority | Neutral Action | Cost: No Attack Or Evasion Rolls During Turn": {
-   "s": "built",
-   "where": "Pitiable: meta line (requirements and costs read from it)"
+   "s": "gap",
+   "why": "Pitiable: its cost (no Attack or Evasion Rolls that turn) isn't enforced; being ignored is the opponents' choice (note-only scan, 2026-10-29)"
   },
   "Curses|Pitiable|The Character can induce a sense of high superiority in an Opponent towards them, making them come t": {
    "s": "built",
