@@ -116,8 +116,9 @@ const NEG_TEMP=t=>t.mods&&Object.values(t.mods).some(v=>+v<0);
 const SPELL_FX={};
 // spellMulti on the record (Pain To Pleasure): an AOE / Omni cast applies the spell slot to every target, not only the one picked
 function spellFx(ts){ const f=SPELL_FX[ts.name]; if(!f) return ""; const R=REGS[ts.name];
-  if(R&&R.spellMulti&&tsType(ts)!=="Single"){ const T=fxTargets(ts).filter(t=>t!==ST); return T.length?" · "+T.map(t=>f(t,tsTier(ts))).join(" · "):" · no one to target"; }
-  const t=(ST.roll.vs&&tabOf(ST.roll.vs))||ST; return " · "+f(t,tsTier(ts)); }
+  const fx1=t=>{ const mi=magicImmune(t,ts.name,false); return mi?tabName(t)+": no effect ("+mi+")":f(t,tsTier(ts)); };
+  if(R&&R.spellMulti&&tsType(ts)!=="Single"){ const T=fxTargets(ts).filter(t=>t!==ST); return T.length?" · "+T.map(fx1).join(" · "):" · no one to target"; }
+  const t=(ST.roll.vs&&tabOf(ST.roll.vs))||ST; return " · "+fx1(t); }
 
 const ABIL_ACT={
   useAbil(el){ const row=el.closest(".abil"); const inp={}; row.querySelectorAll(".abil-in").forEach(x=>inp[x.dataset.in]=x.value); useAbility(el.dataset.n,inp); },

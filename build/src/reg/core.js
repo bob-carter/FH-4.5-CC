@@ -154,6 +154,7 @@
 //                  rxButtons    rxButtons           p                        HTML (buttons beside Accept)
 //   UI             rollUI       moreRollUI          roll type, trait Spell, roll   HTML
 //                  vAuto        entry rows / sync   st, o                    the entry's count (o.v) when an option sets it (field locked); vAutoWhy: its note
+//                  magicPierce  magicImmune: this Spell still reaches characters immune to Magic (Magic Null, Anti-Magic): true, or "attack" (only its Attacks)
 //                  spellForm    doCombatRoll (a Combat Spell cast in this form: roll.spForm = the record's name)   {dice, noMods, noImbue, dmgX(), info()}
 //                  entryUI      entryControls (own Characteristic / Trait row)  list, row index   HTML under the row's tier selects
 //                  rowUI        bcRowHTML (own row) row index                HTML under the row's buttons
@@ -203,7 +204,7 @@ const REG_HOOKS=["spellCast","heldSlots","mods","dice","caps","tierGate","tempMo
   "resizeKeep","moveStop","companions","trapImmune","corrWatch","groupMods","actGate","targets","grantOut","grantIn","imbueMax","imbueCap","imbueCombo","physStatus","imbueCost","castCost","castBlock","castPaid",
   "coverMana","voiced","chargeCushion","chargeAttract","shadowFree","feedMilk","copyKeep","carryAP","techPart","trackerUI","rxButtons","moveCost",
   "extraWeight","barrierDice","senDice","animaPay","chargeSpell","clothRepaired","offensiveRoll","lactManaFree","defeatGuard","defeatAt","bindBlock","blessingDrop","rangeOK","rangeMod","elemTaken","epGain","barrierResult","defendResult"];
-const REG_SLOTS=new Set(REG_HOOKS.concat(["name","book","order","orders","note","spellForm","vAuto","vAutoWhy","commit","immune","aura","always","onSpecial","onSpecialUsed","onSpell","onSpellCast","onAbility","boostScale","rules","boostRules","boosts","boostKey","boostTier","prompts","trackers","actions","manualUI","rowStatus","entryUI",
+const REG_SLOTS=new Set(REG_HOOKS.concat(["name","book","order","orders","note","spellForm","magicPierce","vAuto","vAutoWhy","commit","immune","aura","always","onSpecial","onSpecialUsed","onSpell","onSpellCast","onAbility","boostScale","rules","boostRules","boosts","boostKey","boostTier","prompts","trackers","actions","manualUI","rowStatus","entryUI",
   "ability","special","spell","spellFx","spellLand","spellMulti","reaction","curse","manual","apOnly","advanced","imbue","blessing","boosts",
   "item","proficiency","use","equip","unequip","dropped","itemUI","applied","worn","peUI","peActions","stack","peStr","itemOpts","equipBlock","wornImmune","itemHit","destroyed"]));   // the last line: Item slots (reg/item.js)
 const REG_BOOKS=["Body","Soul","Physical","Magic","BCTrait","Blessing","Curse","Item"];
@@ -305,6 +306,13 @@ function bcSemen(t,hole,A){ if(!REG_N) return ""; const guard=!!regFirst("semenG
   ["@in","@out"].forEach(lv=>{ out.push(...regFire("semen"+lv,t,hole,A,guard)); if(A) out.push(...regFire("cum"+lv,A,hole,t)); }); return regJoin("",out); }
 function bcEjac(st,forced){ return REG_N?regJoin("",regFire("ejac",st,forced)):""; }
 // immunities: a record's immune list, then its immuneTest
+// one "is this Magic, and are they immune to it?" check for every Spell path (a Combat Spell sent, a Magic Trait Spell sent,
+// a Spell's effect placed on someone): immune to all Magic, friend or foe (an effect flag immuneMagic, or the rule magicNull),
+// except a Spell whose record has magicPierce (Energy Blast, Anima; Unseen Hand's Attacks). spell: the Spell's name ("" for a
+// Combat Spell), attack: it is an Attack. Returns why they are immune, or ""
+function magicImmune(st,spell,attack){ if(!st) return ""; const nm=regRule(st,"magicNull"), fx=fxFlag(st,"immuneMagic"); if(!nm&&!fx) return "";
+  const R=spell&&REGS[spell]; if(R&&(R.magicPierce===true||R.magicPierce==="attack"&&attack)) return "";
+  return nm?"Magic Null":"immune to Magic"; }
 function immuneTo(st,n){ if(!st||!n||!REG_N) return ""; const b=String(n).replace(/\s*\(.*\)$/,"").split(":")[0].trim();
   for(const [,,R] of regOwned(st)) if(Array.isArray(R.immune)&&(R.immune.includes(n)||R.immune.includes(b))) return R.name;
   // worn Pacification Equipment (Blindfold): wornImmune lists

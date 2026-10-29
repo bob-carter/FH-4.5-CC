@@ -7971,5 +7971,11 @@
    "b": "Magic",
    "q": "Reinforced Protection … Passive | Requires Wall"
   }
+ ],
+ "magic.immune": [
+  {
+   "b": "Magic",
+   "q": "Does not bestow Immunity to the following Magic: … - Energy Blast"
+  }
  ]
 }

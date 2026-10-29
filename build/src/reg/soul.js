@@ -260,7 +260,7 @@ function ebDamage(x){ const own=EB_COMPAT.filter(n=>hasName(ST,n)), txt=[]; let 
   const sac=ST.cur.sacrifice|0; if(sac&&own.includes("Body Sacrifice")){ d+=sac; txt.push("+"+sac+" Body Sacrifice"); delete ST.cur.sacrifice; }
   { const m=x.mode||ebMode(), f=(EB_MODES[m]||EB_MODES.Normal)[2]; if(f!==1){ d=fl(d*f); txt.push(m+" ×"+(f<1?"¼":f)); } }
   ST.cur.ebTxt=(own.length?own.length+" compatible (+"+2*own.length+")":"no compatible entries")+(txt.length?" · "+txt.join(" · "):""); return d; }
-REG("Energy Blast",{
+REG("Energy Blast",{ magicPierce:true,
   order:20,
   special: {roll:"ATT",anyRange:1,ok:()=>manaHave(ST)<ebCost()?"Needs "+ebCost()+" Mana":"",dmg:ebDamage,
    after:()=>{ const c=ebCost(); manaSpend(ST,c); log("Energy Blast",ebMode()+" · "+(ST.cur.ebTxt||"")+" · −"+c+" Mana"); delete ST.cur.ebTxt; },label:"Energy Blast",note:"20 Mana · 2 damage +2 per compatible Trait / Characteristic, with their effects"},

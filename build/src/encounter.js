@@ -235,7 +235,7 @@ function sendIncoming(info){
   const T=rollTargets(); if(!T.length){ // no target: build the roll against a blank stand-in so the Roll Summary still carries a code
     try{ const g=newState(); g.id.name=""; const P=buildPayload(info,type,g,false,computeFor(g)); P.cloth=null; P.item=null; if(REG_N) regSendFire(ST,g,P,info,"@out"); SENT_LAST.push(["",P]); }catch(e){} return ""; }
   const multi=multiTarget();
-  let autoN=0, immune=[]; T.forEach(t=>{ const tC=computeFor(t); if(type==="CUR"&&regRule(t,"curseImmune")){ immune.push(tabName(t)); return; } if(type==="SPELL"&&(fxFlag(t,"immuneMagic")||regRule(t,"magicNull")||info.spellForm&&immuneTo(t,info.spellForm.name))){ immune.push(tabName(t)); return; } if(["ATT","GRA","LEW","VIO"].includes(type)&&!info.ts&&!(info.imb&&info.imb.length)&&fxFlag(t,"immunePhys")){ immune.push(tabName(t)); return; }
+  let autoN=0, immune=[]; T.forEach(t=>{ const tC=computeFor(t); if(type==="CUR"&&regRule(t,"curseImmune")){ immune.push(tabName(t)); return; } if((type==="SPELL"||info.magic)&&(magicImmune(t,info.magic||"",type==="ATT")||info.spellForm&&immuneTo(t,info.spellForm.name))){ immune.push(tabName(t)); return; } if(["ATT","GRA","LEW","VIO"].includes(type)&&!info.ts&&!(info.imb&&info.imb.length)&&fxFlag(t,"immunePhys")){ immune.push(tabName(t)); return; }
     { const cv=!info.spell&&!info.ts&&coveredTarget(t,type); if(cv){ immune.push(tabName(t)+" ("+cv+" Covered)"); return; } }
     if(type==="SPELL"&&!(info.dmg>0)&&isHordeT(t)&&!hordeReach(t,{multi,omni:multi&&rollMode()==="omni"},"effect")){ immune.push(tabName(t)+" (a Horde: non-damaging effects need AOE or Omni)"); return; }
     const P=buildPayload(info,type,t,multi,tC);

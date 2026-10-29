@@ -14,7 +14,7 @@ REG("Amplify",{
   orders: {send:5.08},
   send(st,o,P,t,info){ if(info&&info.sr&&info.sr.name==="Sticks & Stones") P.amp=1; }
 });
-REG("Anima",{
+REG("Anima",{ magicPierce:true,
   ability: {ok:()=>ST.cur.ap<(hasName(ST,"Inner Flow")?1:2)&&auto("abilityCost")?"Needs "+(hasName(ST,"Inner Flow")?1:2)+" AP":"",ui:()=>sel("",[["on","Imbue (rolls become Resistance Rolls)"],["off","Remove the Imbuement"]],"on",'class="abil-in" data-in="k" style="width:auto"'),use:i=>{ if(auto("abilityCost")) ST.cur.ap-=hasName(ST,"Inner Flow")?1:2; if(i.k==="off"){ delete ST.cur.anima; return "Anima removed"; } ST.cur.anima=1; return "Anima imbued: Spells cost Max HP instead of Mana, Physical Actions 10 Max HP, damage lowers the target's Max HP"+(hasName(ST,"Inner Flow")?" (Inner Flow: 1 AP)":""); }}
 });
 REG("Animate Object",{
@@ -1085,7 +1085,7 @@ REG("Unseen Danger",{
   spellFx: ()=>({flags:{unseen:1},note:"Opponents defend against their Combat Spells with d10; attacking doesn't end Invisibility / Stealth"})
 });
 // Magic Trait Spells that resolve differently
-REG("Unseen Hand",{
+REG("Unseen Hand",{ magicPierce:"attack",
   order:20,
   // Item Manipulation with Motionless Casting: any number of items, not on a limb, weightless; dropped by a successful Attack or Grapple on the Head
   heldSlots(st){ return hasName(st,"Motionless Casting")?[{slot:"Unseen Hand",multi:1,dropOn:"Head",noWeight:1}]:[]; },

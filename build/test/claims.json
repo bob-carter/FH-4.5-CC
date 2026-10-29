@@ -28357,7 +28357,7 @@
   },
   "Soul|Magic Null|No Magic can touch them. All Spells harmlessly disperse into nothingness upon contact. Mana Barrier,": {
    "s": "gap",
-   "why": "Magic Null: Magic Trait spells still land on them (Time Shift tested); only Combat Spells are stopped (random sample of built claims, 2026-10-29)"
+   "why": "Magic Null: Chastity Barrier, Armory Creation / White Armory items and Phantom Armor aren't ignored (Spells of every kind are stopped since magicImmune, 2026-10-29)"
   },
   "Soul|Magic Null|Their nullification of the supernatural even affects their own ability to use Magic of any kind, inc": {
    "s": "built",
