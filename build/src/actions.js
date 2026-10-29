@@ -70,6 +70,9 @@ function doCombatRoll(){ HID_E=null; SENT_LAST=[];
   if(fxFlag(ST,"spiral")&&(key==="ATT"||spell)){ log("✕ "+fxFlag(ST,"spiral").name,"No actions that inflict Direct or True Damage this turn"); commit(); return; }
   { const xq=OFFR.includes(key)&&rollTargets().find(t=>t!==ST&&quietOn(t)&&(fxFlag(t,"stealth")||fxFlag(t,"invisible")||fxFlag(t,"smoke"))); if(xq){ log("✕ Extra Quiet",tabName(xq)+" is hidden: Offensive Rolls against them are disabled"); commit(); return; } }
   if(ST.cur.conserveTurn===ST.cur.turn&&["ATT","ESC","STR"].includes(key)&&!spell){ log("✕ Conserve","No Attack, Escape or Struggle Rolls this turn (Conserve)"); commit(); return; }
+  if((key==="LEW"||key==="VIO")&&!spell&&/^(Cock|Pussy|Ass)$/.test(R.part||"")){ const z={Cock:"CK",Pussy:"P",Ass:"A"}[R.part]; if(zoneCovered(ST,z)){ log("✕ "+RNAME[key],"Their "+R.part+" must be Exposed to Lewd or Violate with it"); commit(); return; } }
+  delete R._slipN; if(key==="LEW"&&R.slip&&!spell){ const t=rollTargets().find(x=>x!==ST); const cp=t&&ZONE_PART[R.vsZone||"P"], L=cp?slipLayers(t,cp):0;
+    if(L<0){ log("✕ Lewd","Armor can't be slipped inside"); commit(); return; } if(L&&ST.cur.ap<L+1){ log("✕ Lewd","Slipping inside "+L+" layer"+(L>1?"s":"")+" needs "+(L+1)+" AP"); commit(); return; } if(L){ ST.cur.ap-=L; R._slipN=L; } }
   if(graRollNow()){ const n=graSlots(ST); if(n&&graCount(ST)>=n){ log("✕ Grapple","No more Grapple Rolls this turn: "+n+" free body part"+(n>1?"s":"")+" that can Grapple"); commit(); return; } }
   { const T=rollTargets().filter(t=>t!==ST); if(!spell&&!ts&&T.length&&T.every(t=>coveredTarget(t,key))){ log("✕ "+RNAME[key],"Curse and Violate can't target a Covered body part ("+T.map(t=>tabName(t)+": "+coveredTarget(t,key)).join(", ")+")"); commit(); return; } }
   const swift=swiftOn(), sk=swift?"EVA":key, counter=!!(R.counter&&R.vs&&R.vs===R.counter.vs);
@@ -211,7 +214,7 @@ function doCombatRoll(){ HID_E=null; SENT_LAST=[];
   // Quick Strike / Lock On: Unavoidable, past Mana Barrier and Shields, and the reactions they name (only this roll)
   const pierce=[sr&&sr.unavoid?sr.name:"",(spell||ts)&&lockOnNow(ST,spell?(R.spType||"Single"):tsType(ts))?"Lock On":""].filter(Boolean);
   const bypass=pierce.length?["Block"].concat(sr&&sr.bypass||[]):[];
-  const vsT=R.vs&&tabOf(R.vs); const sent=key&&type!=="BAR"&&!(sr&&sr.trap)&&!gateTxt?sendIncoming({key,spell,label:rTitle,total,top,bot,dmg:outDmg,foc,ts:ts&&!(sr&&(sr.dmg||sr.land||sr.def))?ts.name:null,counter:counter&&R.counter.kind!=="parry",parry:counter&&R.counter.kind==="parry",sr,imb,spellForm:sf,pct:raw/dice,anima:!!ST.cur.anima,dense:spell&&/Dense/.test(R.spMode||""),unavoid:!!ST.cur.unavoidNext||pierce.length>0,pierce,bypass}):""; if(sent){ dmgTxt+=sent; delete ST.cur.unavoidNext; } if(counter) R.counter=null;
+  const vsT=R.vs&&tabOf(R.vs); const sent=key&&type!=="BAR"&&!(sr&&sr.trap)&&!gateTxt?sendIncoming({key,spell,label:rTitle,total,top,bot,rawRoll:raw,rawDice:dice,dmg:outDmg,foc,ts:ts&&!(sr&&(sr.dmg||sr.land||sr.def))?ts.name:null,counter:counter&&R.counter.kind!=="parry",parry:counter&&R.counter.kind==="parry",sr,imb,spellForm:sf,pct:raw/dice,anima:!!ST.cur.anima,dense:spell&&/Dense/.test(R.spMode||""),unavoid:!!ST.cur.unavoidNext||pierce.length>0,pierce,bypass}):""; if(sent){ dmgTxt+=sent; delete ST.cur.unavoidNext; } if(counter) R.counter=null;
   HID_E=null; if(sr&&sr.after&&!gateTxt) sr.after();
   if(sent&&(spell||ts)){ ENC.lastSpell={by:TAB_ID(ST),type:spell?"SPELL":key,label:rTitle,total,dmg:outDmg,textSpell:ts&&!spell?ts.name:null,part:R.vsPart,turn:ST.cur.turn}; (ENC.spellHist=ENC.spellHist||[]).push(ENC.lastSpell); if(ENC.spellHist.length>20) ENC.spellHist.shift(); }
   { const at=actionTriggers(sr?sr.name:ts?ts.name:null); if(at) dmgTxt+=" · "+at; }
@@ -465,6 +468,16 @@ const ACT={
   awardEP(){ const n=+$("#epPick").value||0, g=n>0?regReduce("epGain",ST,n):n; ST.lvl.ep=(ST.lvl.ep|0)+g; if(g!==n) log("EP","+"+g+" (of "+n+")"); commit(); },
   levelUp(){ if(ST.lvl.ep<C.epNeed) return; ST.lvl.ep-=C.epNeed; ST.lvl.level++; log("Level up!","Now level "+ST.lvl.level+". Choose the upgrade in section 1."); commit(); },
   ejaculate(el){ if(auto("corrTrack")) ST.cur.orgBattle=1; if(el.dataset.k==="Forced") PROMPT_FN.ejacForced(-1); else { { const ch=cumHook(ST,true); if(ch) log("Semen",ch.slice(3)); } { const iv=invigCum(ST,false,0); if(iv) log("Invigorating Cum",iv); } { const be=bcEjac(ST,false); if(be) log("Curses",be); } const b=ST.cur.pp; ST.cur.pp=Math.max(0,ST.cur.pp-800); ST.ejac.refractory=refractoryTurns(ST); ST.ejac.consec=0; ST.ejac.delays=0; ST.orgasms++; log("Willing Ejaculation","PP "+b+" → "+ST.cur.pp,"","orgasm"); PROMPT_FN.askDrop(); } commit(); },
+  // Masturbation (Base Mechanics): 1 AP, a Lewd Roll on a chosen part not under Armor; no Sensitivity Roll unless forced; at 1000 PP
+  // it brings an Orgasm (Pussy / Ass) without the negative effects, and a Cock rolls the Willing Ejaculation chance
+  masturbate(){ const z=ST.roll.zone||"P", cp=ZONE_PART[z]; if(cp&&(ST.clothes||[]).some(c=>c.eq!==false&&c.layer==="Armor"&&c.parts&&c.parts[cp]&&effCd(c,cp)>0)){ note("That body part is covered by an Armor Piece."); return; }
+    if(inBattle()&&ST.cur.ap<1){ note("Needs 1 AP."); return; } if(inBattle()) ST.cur.ap--; const d=C.dice.LEW||10, raw=rnd(d); let t="Lewd Roll "+raw+" (d"+d+") on their "+(ZONENAME[z]||z);
+    if((z==="P"||z==="A")&&ST.cur.pp>=1000){ climax(); t+=" · Orgasm (PP −800, no negative effects)"; } else if(z==="CK"&&!(ST.ejac.refractory>0)){ const hit=raw>d*0.8; if(hit) prompt_("Willing Ejaculation","Masturbating: roll "+raw+" is in the top 20 %. Ejaculate, or Delay it for 0 AP.",[{label:"Ejaculate",fn:"willingEjac",cls:"primary"},{label:"Delay (0 AP)",fn:"willingDelay"}]); t+=hit?" · Willing Ejaculation chance":""; }
+    log("Masturbation",t+(inBattle()?" (1 AP)":"")); commit(); },
+  // expose one's own Breasts, Ass or Genitalia without unequipping (1 AP in battle), or cover them again (1 AP; the clothing needs 1+ CD)
+  exposeSelf(el){ const cp=el.dataset.p, on=el.dataset.v==="1"; if(inBattle()&&ST.cur.ap<1){ note("Needs 1 AP."); return; } const L=(ST.clothes||[]).filter(c=>c.eq!==false&&c.parts&&c.parts[cp]&&c.layer!=="Armor");
+    if(!on&&!L.some(c=>effCd(c,cp)>0)){ note("Nothing with CD left to cover it."); return; } L.forEach(c=>{ if(on) c.parts[cp].disp=true; else delete c.parts[cp].disp; }); if(inBattle()) ST.cur.ap--;
+    log(on?"Exposed":"Covered again",cp+(inBattle()?" (1 AP)":"")); commit(); },
   delayEjac(){ const mx=regRule(ST,"longEjacDelay")?6:3; if(regRule(ST,"noEjacDelay")){ note("Firehose: Ejaculation cannot be delayed."); return; } if(ST.ejac.delays>=mx){ note("No delays left."); return; } ST.ejac.delays++; log("Ejaculation delayed",ST.ejac.delays+"/"+mx); commit(); },
   saves(){ openSaves(); },
   dupOnce(){ ACT.tabDup(); $("#modal").hidden=true; showConfirm("Copy added",tabName(ST)+" opened in a new tab"); },
@@ -590,7 +603,8 @@ function clothEnforce(i,why){ const c=ST.clothes[i]; if(!c) return; { const no=c
   const slot=clothSlotName(c,k.parts);
   note((why==="add"?c.name+" was added but isn't worn: ":why==="change"?c.name+" was taken off: ":"Can't wear "+c.name+": ")+k.other.name+" already occupies "+slot+". Take it off first."); }
 
-Object.assign(ACT,ENC_ACT,REACT_ACT,COMPACT_ACT,ABIL_ACT,ITEM_ACT,PE_ACT,FX_ACT,SPEC_ACT,TRK_ACT,HOOK_ACT,BC_ACT); Object.assign(PROMPT_FN,EXTRA_PROMPT,{pePlace(a){ const T=tabOf(a.t), o=ST.items.find(x=>x.id===a.id); if(!T||!o){ log("Place equipment","no longer possible"); return; } log("Place equipment",pePlaceOn(ST,T,o,a)); }}); Object.assign(PROMPT_FN,REACT_FN,{escAgain(){ ST.cur.escArtist=ST.cur.turn; ST.roll.type="ESC"; doCombatRoll(); }});
+Object.assign(ACT,ENC_ACT,REACT_ACT,COMPACT_ACT,ABIL_ACT,ITEM_ACT,PE_ACT,FX_ACT,SPEC_ACT,TRK_ACT,HOOK_ACT,BC_ACT); Object.assign(PROMPT_FN,EXTRA_PROMPT,{pePlace(a){ const T=tabOf(a.t), o=ST.items.find(x=>x.id===a.id); if(!T||!o){ log("Place equipment","no longer possible"); return; } log("Place equipment",pePlaceOn(ST,T,o,a)); }}); Object.assign(PROMPT_FN,{ willingEjac(){ ACT.ejaculate({dataset:{k:"Willing"}}); }, willingDelay(){ ACT.delayEjac(); } });
+Object.assign(PROMPT_FN,REACT_FN,{escAgain(){ ST.cur.escArtist=ST.cur.turn; ST.roll.type="ESC"; doCombatRoll(); }});
 
 Object.assign(ACT,EX_ACT);
 

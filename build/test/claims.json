@@ -1156,16 +1156,16 @@
    "where": "clothaccess.js: attacks on clothing aim at one body part of it"
   },
   "Base|Covered & Exposed|Characters can attempt to slip inside Clothing to more directly simulate their Target, but this will": {
-   "s": "gap",
-   "why": "slipping inside clothing (more AP for a Lewd Roll, layer penalty bypassed) isn't an option"
+   "s": "built",
+   "where": "actions.js slip (clothaccess.js slipLayers)"
   },
   "Base|Covered & Exposed|Any Body Part without Clothing Equipped to or Covering it is considered Exposed. A Character can be ": {
    "s": "built",
    "where": "Exposed when not covered; forcibly Exposed at 0 CD"
   },
   "Base|Covered & Exposed|If the Character wishes to purposely Expose their own Breast, Ass, or Genitalia without Unequipping ": {
-   "s": "gap",
-   "why": "exposing one's own Breast, Ass or Genitalia for 1 AP without unequipping isn't an action (Dress Malfunction / displaced parts are manual)"
+   "s": "built",
+   "where": "actions.js exposeSelf, the Exposed check"
   },
   "Base|Health Points (HP)|HP is a measurement of Vitality. Each Body Part has its own set of HP and Consequences for having it": {
    "s": "built",
@@ -2217,32 +2217,32 @@
    "where": "worked examples: Stage multiplier, dice growing between rolls, modifiers past the dice's part of the chart (actions.js)"
   },
   "Base|Oral Pleasure|Lewd or Violate Rolls that Target Oral will not increase Pleasure or force the Character to make a S": {
-   "s": "gap",
-   "why": "Oral Lewd / Violate not giving Pleasure or a Sensitivity Roll (unless one of the listed entries applies) isn't enforced (not found in the code)"
+   "s": "built",
+   "where": "encounter.js incAccept (reg/shared.js ORAL_SENS)"
   },
   "Base|Oral Pleasure|- Aphrodisiac Cum": {
-   "s": "gap",
-   "why": "Oral Lewd / Violate not giving Pleasure or a Sensitivity Roll (unless one of the listed entries applies) isn't enforced (not found in the code)"
+   "s": "built",
+   "where": "reg/shared.js ORAL_SENS"
   },
   "Base|Oral Pleasure|- Aphrodisiac Breath": {
-   "s": "gap",
-   "why": "Oral Lewd / Violate not giving Pleasure or a Sensitivity Roll (unless one of the listed entries applies) isn't enforced (not found in the code)"
+   "s": "built",
+   "where": "reg/shared.js ORAL_SENS"
   },
   "Base|Oral Pleasure|- Aphrodisiac Fluid": {
-   "s": "gap",
-   "why": "Oral Lewd / Violate not giving Pleasure or a Sensitivity Roll (unless one of the listed entries applies) isn't enforced (not found in the code)"
+   "s": "built",
+   "where": "reg/shared.js ORAL_SENS"
   },
   "Base|Oral Pleasure|- Cumdiction": {
-   "s": "gap",
-   "why": "Oral Lewd / Violate not giving Pleasure or a Sensitivity Roll (unless one of the listed entries applies) isn't enforced (not found in the code)"
+   "s": "built",
+   "where": "reg/shared.js ORAL_SENS"
   },
   "Base|Oral Pleasure|- Sensitivity": {
-   "s": "gap",
-   "why": "Oral Lewd / Violate not giving Pleasure or a Sensitivity Roll (unless one of the listed entries applies) isn't enforced (not found in the code)"
+   "s": "built",
+   "where": "reg/shared.js ORAL_SENS"
   },
   "Base|Oral Pleasure|- Violove": {
-   "s": "gap",
-   "why": "Oral Lewd / Violate not giving Pleasure or a Sensitivity Roll (unless one of the listed entries applies) isn't enforced (not found in the code)"
+   "s": "built",
+   "where": "reg/shared.js ORAL_SENS"
   },
   "Base|Pleasure Reduction|Pleasure will Decrease by 10 Points Every Post made outside of Battle and can be reduced to Zero wit": {
    "s": "built",
@@ -2401,32 +2401,32 @@
    "where": "Ejaculation: Forced Indirect / Direct thresholds and the Cock / Tentacle chart (actions.js)"
   },
   "Base|Willing|Rolling high on the Sensitivity Chart is not the only way to Ejaculate. Characters who make Successf": {
-   "s": "gap",
-   "why": "Willing Ejaculation's chance by roll count and dice (Top 20 % … 100 %) isn't rolled: Ejaculation is a button"
+   "s": "built",
+   "where": "encounter.js willingChance"
   },
   "Base|Willing|| 10 Dice | 25 Dice | 50 Dice | 75 Dice | 100 Dice": {
-   "s": "gap",
-   "why": "Willing Ejaculation's chance by roll count and dice (Top 20 % … 100 %) isn't rolled: Ejaculation is a button"
+   "s": "built",
+   "where": "encounter.js WILLING_PCT"
   },
   "Base|Willing|1~2 Rolls | Top 20 % | 9 - 10 Roll | 21 - 25 Roll | 41 - 50 Roll | 61 - 75 Roll | 81 - 100 Roll": {
-   "s": "gap",
-   "why": "Willing Ejaculation's chance by roll count and dice (Top 20 % … 100 %) isn't rolled: Ejaculation is a button"
+   "s": "built",
+   "where": "encounter.js WILLING_PCT"
   },
   "Base|Willing|3~4 Rolls | Top 40 % | 7 - 10 Roll | 16 - 25 Roll | 31 - 50 Roll | 46 - 75 Roll | 61-100 Roll": {
-   "s": "gap",
-   "why": "Willing Ejaculation's chance by roll count and dice (Top 20 % … 100 %) isn't rolled: Ejaculation is a button"
+   "s": "built",
+   "where": "encounter.js WILLING_PCT"
   },
   "Base|Willing|5~6 Rolls | Top 60 % | 5 - 10 Roll | 11 - 25 Roll | 21 - 50 Roll | 31 - 75 Roll | 41 - 100 Roll": {
-   "s": "gap",
-   "why": "Willing Ejaculation's chance by roll count and dice (Top 20 % … 100 %) isn't rolled: Ejaculation is a button"
+   "s": "built",
+   "where": "encounter.js WILLING_PCT"
   },
   "Base|Willing|7~8 Rolls | Top 80 % | 3 - 10 Roll | 6 - 25 Roll | 11 - 50 Roll | 16 - 75 Roll | 21 - 100 Roll": {
-   "s": "gap",
-   "why": "Willing Ejaculation's chance by roll count and dice (Top 20 % … 100 %) isn't rolled: Ejaculation is a button"
+   "s": "built",
+   "where": "encounter.js WILLING_PCT"
   },
   "Base|Willing|9 Rolls | 100 % | All | All | All | All | All": {
-   "s": "gap",
-   "why": "Willing Ejaculation's chance by roll count and dice (Top 20 % … 100 %) isn't rolled: Ejaculation is a button"
+   "s": "built",
+   "where": "encounter.js WILLING_PCT"
   },
   "Base|Ejaculation|Once Ejaculation has been achieved, PP will be Reduced by 800.": {
    "s": "built",
@@ -2485,16 +2485,16 @@
    "why": "Sensitivity Roll exceptions: PP from the dice size, settled at the table"
   },
   "Base|Masturbation|Characters can choose what Body Part to Target and simulate themselves for 1 AP. They would only mak": {
-   "s": "gap",
-   "why": "Masturbation (1 AP, a chosen part, not under Armor; Orgasm / Ejaculation through a Lewd Roll) isn't an action"
+   "s": "built",
+   "where": "actions.js masturbate"
   },
   "Base|Masturbation|Masturbation cannot be done if the Body Part they wish to Target is Covered with an Armor Piece.": {
-   "s": "gap",
-   "why": "Masturbation (1 AP, a chosen part, not under Armor; Orgasm / Ejaculation through a Lewd Roll) isn't an action"
+   "s": "built",
+   "where": "actions.js masturbate"
   },
   "Base|Masturbation|Orgasms and Ejaculation can also be achieved by Masturbation. The Character must make a Lewd Roll, b": {
-   "s": "gap",
-   "why": "Masturbation (1 AP, a chosen part, not under Armor; Orgasm / Ejaculation through a Lewd Roll) isn't an action"
+   "s": "built",
+   "where": "actions.js masturbate"
   },
   "Base|Consensual|Allies can make Lewd and Violate Actions towards each other without the need to Roll if all parties ": {
    "s": "text",

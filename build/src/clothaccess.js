@@ -40,6 +40,8 @@ function clothAimNote(t){ const R=ST.roll; if(R.vsAim!=="cloth"||!canAimCloth())
 // Curse and Violate can't target a Covered body part (Base Mechanics, Covered & Exposed): the part it names when it is, else "".
 // Violate aims at a zone (its clothing part); Curse at a body part, Covered when all its clothing parts are (Main Body: Chest and
 // Stomach; an Arm or Leg: upper and lower); aimed at the clothing or an item, it isn't aiming at the body
+// slipping inside clothing (Base Mechanics, Covered & Exposed): the layers over a clothing part, −1 when Armor covers it
+function slipLayers(t,cp){ if(t.simpleCloth) return 0; const L=(t.clothes||[]).filter(c=>c.eq!==false&&c.parts&&c.parts[cp]&&effCd(c,cp)>0&&!clothDisp(c,cp)); return L.some(c=>c.layer==="Armor")?-1:L.length; }
 function coveredTarget(t,type){ const R=ST.roll; if(!t||t===ST||(type!=="CUR"&&type!=="VIO")) return ""; const cov=computeFor(t).cov.parts, on=p=>!!(cov[p]&&cov[p].covered);
   if(type==="VIO"){ const z=R.vsZone||"P", p=ZONE_PART[z]; return z!=="NE"&&p&&on(p)?ZONENAME[z]:""; }
   if(R.vsAim==="cloth"||R.vsAim==="item") return ""; const L=ARMOR_COVER[R.vsPart||"Main Body"]; return L&&L.every(on)?(R.vsPart||"Main Body"):""; }

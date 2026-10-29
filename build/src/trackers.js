@@ -24,7 +24,7 @@ function milkKeep(st,n,src){ if(!(n>0)) return ""; const s=REG_N?regFirst("milkS
 function milkContact(st,src,ingested){ if(!REG_N||!st||!src||st===src) return ""; if(regFirst("milkGuard",st,src,!!ingested)) return ""; const t=regJoin("",regFire("milk",st,src,!!ingested)); return t?" · "+t:""; }   // " · …" or ""
 
 // ---- when a roll lands (called from Accept with ST = the target): attacker-side gains and follow-ups
-function onLanded(p,dealt){ const A=tabOf(p.fromId); if(!A||A===ST) return ""; return landedHooks(A,ST,p,dealt)+spRegain(A,dealt>0?"dealt damage":p.top?"top-20 % Offensive Roll":""); }
+function onLanded(p,dealt){ const A=tabOf(p.fromId); if(!A||A===ST) return ""; return landedHooks(A,ST,p,dealt)+((p.type==="LEW"||p.type==="VIO")?willingChance(A,p):"")+spRegain(A,dealt>0?"dealt damage":p.top?"top-20 % Offensive Roll":""); }
 // A = attacker, T = target (null when the target has no sheet: the single-sheet "Did it land?" prompt)
 const LANDED_TRAITS=["Tension Relief","Excitement","Mana Drip","Life Drain","Soul Absorption","Weapon Mastery","Beastly Desire","Molester","Double Cast","Stylish Finisher","Sadist"];
 // the attacker's landed and the target's struck calls
