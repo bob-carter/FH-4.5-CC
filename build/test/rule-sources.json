@@ -1336,7 +1336,8 @@
    "q": "Damn Ally | Forces Opponent to waste a Turn making Curse Rolls against their Allies. | Opponent Roll +34 => Character Roll"
   },
   {
-   "a": "\"All Future\" Struggle / Evasion penalties from Present and Allow Touching last until the battle ends (the sheet clears them at battle end)."
+   "r": "Present and Allow Touching: the −5 penalties (\"All Future\") last until the battle ends.",
+   "d": "2026-10-29"
   },
   {
    "b": "Magic",
@@ -1510,7 +1511,8 @@
    "q": "Number of Cybernetics x 5 = Damage Negation Dice"
   },
   {
-   "a": "\"Number of Cybernetics\" is the number of Cybernetics Mods installed."
+   "r": "Full Mech's Damage Negation dice: \"Number of Cybernetics\" counts installed Cybernetics Mods.",
+   "d": "2026-10-29"
   }
  ],
  "tech.bind": [
