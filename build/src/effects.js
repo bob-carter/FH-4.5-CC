@@ -130,7 +130,8 @@ function fxOnAttack(){ if(fxFlag(ST,"unseen")) return ""; const L=fxList(ST).fil
 // incoming hit on the active character: damage multipliers and HP floors
 function fxOnHit(part,d){ const msgs=[]; const x=fxFlag(ST,"dmgTakenX"); if(x&&d){ d=fl(d*x.flags.dmgTakenX); msgs.push(x.name+" ×"+x.flags.dmgTakenX); }
   else if(C.flags.dmgTakenX&&d){ d*=C.flags.dmgTakenX; msgs.push("Direct Damage taken ×"+C.flags.dmgTakenX); }   // an entry's flag (Sexual Damage: doSensRoll)
-  { const h=fxFlag(ST,"dmgTakenHalf"); if((C.flags.dmgTakenHalf||h)&&d){ d=fl(d/2); msgs.push(h&&!C.flags.dmgTakenHalf?h.name+": damage halved":"Direct Damage taken halved"); } }
+  // an effect whose reduction replaces the halving (flag dmgTakenOnly: Overwhelming Force turns Lead Weight's ½ into ¼, not ⅛)
+  { const h=fxFlag(ST,"dmgTakenHalf"); if((C.flags.dmgTakenHalf||h)&&d&&!(x&&x.flags.dmgTakenOnly)){ d=fl(d/2); msgs.push(h&&!C.flags.dmgTakenHalf?h.name+": damage halved":"Direct Damage taken halved"); } }
   { const az=fxFlag(ST,"anyDmgZero"); if(az&&d>0){ d=C.hpOf(part); msgs.push(az.name+": "+part+" to 0"); } }
   const cur=C.hpOf(part); let floor=0; if(part!=="Main Body"&&fxFlag(ST,"clot")) floor=1; if(part==="Main Body"&&fxFlag(ST,"noDefeat")) floor=1;
   if(floor&&cur-d<floor){ d=Math.max(0,cur-floor); msgs.push((part==="Main Body"?"Fate Defiance":"Clot")+": stays at "+floor+" HP"); }

@@ -606,7 +606,9 @@ REG("Lead Weight",{
   order:30,
   immune:["Push & Pull","Fling","Separate","Gravity Well","Lift","Lifted","Knock Down","Carry!","Drag!","Exchange"],
   // and every Movement Trait
-  immuneTest(st,o,n,b,e){ return !!(e&&e.g==="Movement"); }
+  immuneTest(st,o,n,b,e){ return !!(e&&e.g==="Movement"); },
+  // a Spell doubling its bonuses (Overwhelming Force: leadX2) doubles the Violate bonus during Penetration too
+  mods(st,o){ const l=condLabel(o,"During Penetration"); if(l&&(o.c||{})[l]&&fxFlag(st,"leadX2")) return [["VIO",25,fxFlag(st,"leadX2").name]]; }
 });
 REG("Lean",{
   apOnly: {label:"Tentacle",re:/^Tentacle$/,lost:apPartLost}

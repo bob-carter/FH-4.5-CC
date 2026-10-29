@@ -781,7 +781,8 @@ REG("Overflowing Vitality",{
 });
 REG("Overwhelming Force",{
   // Lead Weight doubled: Evasion −25 more, Escape / Struggle +25 more; BPD ×4 (Lead Weight's ×2 included), Direct Damage taken ¼
-  spellFx: ()=>({flags:{noMove:1,moveBpd:120,dmgTakenX:0.25},mods:{EVA:-25,ESC:25,STR:25,"BPD*":2},note:"Lead Weight Evasion penalty and Escape / Struggle bonuses ×2, BPD ×4, Direct Damage taken ¼; can't move except by Teleportation / Exchange (unless BPD 120+)"})
+  // the ¼ replaces Lead Weight's ½ (dmgTakenOnly); the Violate bonus doubles through Lead Weight's record (leadX2)
+  spellFx: ()=>({flags:{noMove:1,moveBpd:120,dmgTakenX:0.25,dmgTakenOnly:1,leadX2:1},mods:{EVA:-25,ESC:25,STR:25,"BPD*":2},note:"Lead Weight Evasion penalty and Escape / Struggle / Violate bonuses ×2, BPD ×4, Direct Damage taken ¼; can't move except by Teleportation / Exchange (unless BPD 120+)"})
 });
 REG("Pain To Pleasure",{
   // AOE / Omni casts bond every target

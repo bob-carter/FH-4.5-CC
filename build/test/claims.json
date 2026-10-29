@@ -38396,8 +38396,8 @@
    "where": "entry Overwhelming Force (its data / registry record)"
   },
   "Magic|Overwhelming Force|- Struggle / Escape / Violate Bonuses from Lead Weight are Doubled.": {
-   "s": "gap",
-   "why": "Overwhelming Force: Lead Weight's Violate bonus isn't doubled (only Escape / Struggle); also Lead Weight's own halving stacks with the quarter (5 taken from 40, not 10) (random sample of built claims, 2026-10-29)"
+   "s": "built",
+   "where": "reg/magic.js Overwhelming Force (dmgTakenOnly, leadX2), fixed 2026-10-29"
   },
   "Magic|Overwhelming Force|Characters with a Base Physical Damage of 120 or Greater will be able to move thanks to their impres": {
    "s": "built",
