@@ -4213,12 +4213,14 @@
    "where": "Enemy Hordes and their Unit Sizes (engine.js UNITS)"
   },
   "Base|Large|Army Group | 50,001 ~ 200,000": {
-   "s": "built",
-   "where": "Enemy Hordes and their Unit Sizes (engine.js UNITS)"
+   "s": "ruling",
+   "r": "Unit Sizes: Army Group is 200,001 ~ 500,000 and Army Region 500,001 and up (the sheet's ranges); the rulebook's rows repeat Field Army's start.",
+   "d": "2026-10-29"
   },
   "Base|Large|Army Region | 50,001 ~ 1,000,000": {
-   "s": "built",
-   "where": "Enemy Hordes and their Unit Sizes (engine.js UNITS)"
+   "s": "ruling",
+   "r": "Unit Sizes: Army Group is 200,001 ~ 500,000 and Army Region 500,001 and up (the sheet's ranges); the rulebook's rows repeat Field Army's start.",
+   "d": "2026-10-29"
   },
   "Base|General Stats|The Enemy that makes up the members of an Enemy Hoard will serve as the basis for its Stats. Most St": {
    "s": "built",

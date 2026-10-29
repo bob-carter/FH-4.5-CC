@@ -6,6 +6,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Rule text | Question | The sheet now |
 |---|---|---|---|
+| Enemy Hordes: Unit Size (Army Group, Army Region) | The rulebook gives Army Group 50,001 ~ 200,000 (the same as Field Army) and Army Region 50,001 ~ 1,000,000. Keep the sheet's ranges: Army Group 200,001 ~ 500,000, Army Region 500,001 and up. 2026-10-29. |
 | Evasion while Bound | The chart's percentages, every die size rounded down; only the bound-limb chart works by percentage (Blindfold, Legless, Rooted, Smoke stay fixed d10). 2026-10-28. |
 | Multi-Tailed (Gradual) | Prehensile Tail is the first tail; one more every three levels, up to nine. 2026-10-28. |
 | Swift Form | Ticked by default; covers every roll on the Attack dice (Attack specials, Trait Spells, Combat Spells) against Near opponents. 2026-10-28. |
