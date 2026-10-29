@@ -1478,7 +1478,8 @@
    "q": "If desired, a new Height can be chosen for whenever they enter Full Mech Mode."
   },
   {
-   "a": "Each Mode starts with a copy of the other's clothing and Height the first time it is entered; the copies are then kept apart."
+   "r": "Mech Modes use Henshin's model: clothing and items carry over between the Modes unless a piece is ticked \"only in this Mode\" (Integrated items are ticked in Full Mech); Height is per Mode.",
+   "d": "2026-10-29"
   }
  ],
  "tech.battery": [

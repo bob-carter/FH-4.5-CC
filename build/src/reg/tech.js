@@ -37,23 +37,26 @@ function techCharge(st,what){ if(!techOn(st)) return ""; const n=mechFull(st)?10
 const techSrc=st=>mechFull(st)?(mechRec(st).src||""):paOn(st)?((paBatteries(st).map(paOf).find(m=>m.source)||{}).source||""):"";
 
 // ---- Mech Mode as a second transformation track (forms.js keeps Henshin's states; this one keeps Compact / Full Mech)
-// Each Mode keeps its own clothing, Height Characteristics and Integrated items (o.mechInt, usable in Full Mech only);
-// everything else carries over. Entering Full Mech doubles current HP (Max HP ×2 is in the Mode's data); leaving halves it
-// (rounded up); the small Heights are switched off while in Full Mech.
+// Henshin's model: clothing and items carry over between the Modes unless ticked "only in this Mode" (x.mechOnly, its own flag so
+// a Henshin tick doesn't swap here); a ticked piece stays with the Mode it was ticked in (Integrated items: tick them in Full Mech).
+// Height Characteristics are always per Mode (the first visit copies the other Mode's). Entering Full Mech doubles current HP (Max
+// HP ×2 is in the Mode's data); leaving halves it (rounded up); the small Heights are switched off while in Full Mech.
 const MECH_SMALL=["Mini","Shorty","Petite","Side Step","Lost In The Crowd","Ankle Biter"];
-const MECH_F=["chars","clothes"], mechOwn=(f,x)=>f==="clothes"||(BYKEY[x.key]||{}).g==="Height";
+const MECH_F=["chars","clothes","items"], mechOwn=(f,x)=>f==="chars"?(BYKEY[x.key]||{}).g==="Height":!!x.mechOnly;
 function mechSwap(st,o,to){ const S=o.snap||{}, out={};
   MECH_F.forEach(f=>{ out[f]=(st[f]||[]).filter(x=>mechOwn(f,x)); st[f]=(st[f]||[]).filter(x=>!mechOwn(f,x)); });
-  // the other Mode's own clothing and Height; the first time in a Mode, a copy of this one's (so each Mode has its own)
-  MECH_F.forEach(f=>{ st[f]=st[f].concat(S[to]?S[to][f]||[]:JSON.parse(JSON.stringify(out[f])).map(x=>Object.assign(x,{id:uid()}))); });
-  o.snap=Object.assign({},S,{[1-to]:out}); delete o.snap[to];
-  // Integrated items are only there in Full Mech
-  if(to===0){ o.mechStore=(o.mechStore||[]).concat(st.items.filter(x=>x.mechInt)); st.items=st.items.filter(x=>!x.mechInt); } else { st.items=st.items.concat(o.mechStore||[]); delete o.mechStore; }
+  // the other Mode's own pieces; the first time in a Mode, a copy of this one's Height (so each Mode has its own)
+  MECH_F.forEach(f=>{ st[f]=st[f].concat(S[to]?S[to][f]||[]:f==="chars"?JSON.parse(JSON.stringify(out[f])).map(x=>Object.assign(x,{id:uid()})):[]); });
+  o.snap=Object.assign({},S,{[1-to]:out}); delete o.snap[to]; o.mechV2=1;
   st.chars.forEach(x=>{ const e=BYKEY[x.key]; if(e&&MECH_SMALL.includes(e.n)){ if(to===1&&x.on!==false){ x.on=false; x.mechOff=1; } else if(to===0&&x.mechOff){ x.on=true; delete x.mechOff; } } });
   // current HP doubles entering Full Mech and halves (rounded up) leaving it; a part at full stays full
   Object.keys(st.hp||{}).forEach(p=>{ const v=st.hp[p]; if(typeof v==="number") st.hp[p]=to===1?v*2:Math.ceil(v/2); }); }
+// saves from v0.5.10.0: each Mode's clothing was kept whole, and Integrated items (mechInt) were stored apart in Compact
+function mechMigrate(st,o){ if(o.mechStore){ (o.snap=o.snap||{})[1]=o.snap[1]||{}; o.snap[1].items=(o.snap[1].items||[]).concat(o.mechStore.map(x=>Object.assign(x,{mechOnly:true}))); delete o.mechStore; }
+  st.items.forEach(x=>{ if(x.mechInt){ x.mechOnly=true; delete x.mechInt; } });
+  if(!o.mechV2&&o.snap&&Object.keys(o.snap).length){ Object.values(o.snap).forEach(s=>(s.clothes||[]).forEach(c=>c.mechOnly=true)); st.clothes.forEach(c=>c.mechOnly=true); o.mechV2=1; } }
 // the Mode on the row changed (the switch ability, the tier picker, or a shutdown): swap once
-function mechSync(st,o){ const t=o.tier|0; if(o.mode==null){ o.mode=t; return; } if(o.mode===t) return; o.mode=t; mechSwap(st,o,t); }
+function mechSync(st,o){ if(o.mechStore||o.snap&&!o.mechV2||st.items.some(x=>x.mechInt)) mechMigrate(st,o); const t=o.tier|0; if(o.mode==null){ o.mode=t; return; } if(o.mode===t) return; o.mode=t; mechSwap(st,o,t); }
 
 // Full Mech Mode pays every Mana cost from its Internal Battery, never the character
 { const mh=manaHave; manaHave=function(st){ return mechFull(st)?Math.max(0,mechRec(st).bat|0):mh.apply(this,arguments); }; }

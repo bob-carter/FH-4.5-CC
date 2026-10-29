@@ -912,12 +912,12 @@ REG("Transformative Mech Suit",{
   ability: {name:"Switch Mech Mode",cost:{AP:1},ok:()=>{ const o=mechRec(ST); if(Object.values(ST.bound||{}).some(Boolean)||Object.values(ST.pen||{}).some(v=>(v|0)>0)) return "Can't switch while Bound or Penetrated";
       if(o&&(o.tier|0)===0&&!(o.bat>0)) return "The Internal Battery is empty"; if(o&&(o.tier|0)===0&&fxFlag(ST,"mechLock")) return "A virus locks them in Compact Mode"; return ""; },
     use:()=>{ const o=mechRec(ST); if(!o) return false; o.tier=1-(o.tier|0); mechSync(ST,o); return (o.tier?"Full Mech Mode":"Compact Mode")+(o.tier?" (Internal Battery "+(o.bat|0)+")":""); }},
-  entryUI(st,o,list,i){ const its=st.items.concat(o.mechStore||[]);
+  entryUI(st,o,list,i){
     return `<div class="row" style="margin-top:4px"><div><label>Mana Battery</label>${sel(`${list}.${i}.batW`,MECH_BAT.map((b,j)=>[String(j),b[0]+" (+"+b[1]+" W, "+b[2]+" Mana)"]),String(o.batW|0))}</div>
       <div class="shrink"><label>Battery Mana</label>${num(`${list}.${i}.bat`,o.bat|0,"s",'min="0" max="'+mechCap(o)+'"')}</div>
       <div><label>Power Source</label>${sel(`${list}.${i}.src`,[["","—"]].concat(Object.keys(TECH_SRC).map(k=>[k,k+": "+TECH_SRC[k].join(" & ")+" ½"])),o.src||"")}</div>
       <div><label>C.O.C.B.L.O.C</label>${sel("coc",COC_MODES,st.coc||"")}</div></div>
-      ${its.length?`<div class="tiny muted" style="margin-top:4px">Integrated (Full Mech only): ${st.items.map((x,j)=>chk(`items.${j}.mechInt`,!!x.mechInt,itemName(x))).join(" ")}${(o.mechStore||[]).length?" · stored: "+o.mechStore.map(itemName).join(", "):""}</div>`:""}`; },
+      <div class="tiny muted" style="margin-top:4px">Clothing and items carry over between the Modes; tick “only in this Mode” on a piece to keep it in the Mode it's in (Integrated items: tick them in Full Mech).</div>`; },
   // C.O.C.B.L.O.C Automatic: a reaction that blocks the roll for its total + 25 battery Mana
   reaction: {has:()=>techOn(ST)&&ST.coc==="auto",when:p=>OFFR.includes(p.type)||/SPELL/.test(p.type||""),label:"C.O.C.B.L.O.C (block)",run:p=>{ const n=(p.total|0)+25; if(!techSpend(ST,n,"C.O.C.B.L.O.C")) return {txt:"C.O.C.B.L.O.C: not enough battery Mana ("+n+")"}; return {negate:1,txt:"C.O.C.B.L.O.C blocked it (−"+Math.ceil(n*techX(ST))+" battery Mana)"}; }},
   always: {

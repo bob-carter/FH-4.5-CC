@@ -450,12 +450,12 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
   // ---- Tech and Mana Batteries, Mech Mode (v0.5.10.0)
   const S_=n=>h.entry(n,"Soul");
   const mech=t=>{ h.give(t,B_("Cybernetics")); const o=h.give(t,S_("Transformative Mech Suit")); h.go(t); commit(); return o; };
-  rule("tech.mech","Transformative Mech Suit: Traits disabled in Compact Mode; switching (1 AP) needs battery Mana and not Bound / Penetrated; Full Mech doubles HP (current halved, rounded up, on leaving); each Mode keeps its own clothing; Integrated items only in Full Mech",()=>{ const [A]=pair(); const o=mech(A); h.give(A,h.entry("Proficiency","Physical")); h.go(A); const ap0=compute(A).stats.AP;
-    wear(A,"Jeans"); const it=h.give(A,h.entry("Comb","Item")); it.mechInt=true; h.go(A); A.cur.ap=9; const empty=ABIL["Transformative Mech Suit"].ok(); o.bat=500; h.go(A); const hp0=compute(A).stats.HP; A.hp["Main Body"]=31;
-    ABIL["Transformative Mech Suit"].use({}); h.go(A); commit(); const c1=compute(A); const full=[c1.stats.AP-ap0,c1.stats.HP/hp0,A.hp["Main Body"],A.clothes.length,A.items.includes(it)];
-    A.clothes=[]; ABIL["Transformative Mech Suit"].use({}); h.go(A); commit(); const back=[A.hp["Main Body"],A.clothes.map(c=>c.name).join(),A.items.includes(it)];
-    A.bound.Head=true; const bnd=ABIL["Transformative Mech Suit"].ok();
-    return [["The Internal Battery is empty",[1,2,62,1,true],[31,"Jeans",false],"Can't switch while Bound or Penetrated"],[empty,full,back,bnd]]; });
+  rule("tech.mech","Transformative Mech Suit: Traits disabled in Compact Mode; switching (1 AP) needs battery Mana and not Bound / Penetrated; Full Mech doubles HP (current halved, rounded up, on leaving); clothing and items carry over unless ticked for one Mode (Integrated items: ticked in Full Mech)",()=>{ const [A]=pair(); const o=mech(A); h.give(A,h.entry("Proficiency","Physical")); h.go(A); const ap0=compute(A).stats.AP;
+    wear(A,"Jeans"); const bra=wear(A,"Bralette"); bra.mechOnly=true; const it=h.give(A,h.entry("Comb","Item")); h.go(A); A.cur.ap=9; const empty=ABIL["Transformative Mech Suit"].ok(); o.bat=500; h.go(A); const hp0=compute(A).stats.HP; A.hp["Main Body"]=31;
+    ABIL["Transformative Mech Suit"].use({}); h.go(A); commit(); const c1=compute(A); it.mechOnly=true; const full=[c1.stats.AP-ap0,c1.stats.HP/hp0,A.hp["Main Body"],A.clothes.map(c=>c.name).join(),A.items.includes(it)];
+    ABIL["Transformative Mech Suit"].use({}); h.go(A); commit(); const back=[A.hp["Main Body"],A.clothes.map(c=>c.name).sort().join(),A.items.includes(it)];
+    ABIL["Transformative Mech Suit"].use({}); h.go(A); commit(); const again=[A.clothes.map(c=>c.name).join(),A.items.includes(it)]; A.bound.Head=true; const bnd=ABIL["Transformative Mech Suit"].ok();
+    return [["The Internal Battery is empty",[1,2,62,"Jeans",true],[31,"Bralette,Jeans",false],["Jeans",true],"Can't switch while Bound or Penetrated"],[empty,full,back,again,bnd]]; });
   rule("tech.battery","Full Mech: every roll and change of Position costs 10 battery Mana (Nitro Charge ×2), Mana is paid from the battery, a Rest recharges it, and an empty battery shuts Full Mech down",()=>{ const [A,X]=pair(); const o=mech(A); o.batW=0; o.bat=500; o.tier=1; h.go(A); commit(); A.cur.mm=900;
     h.roll(A,X,"GRA"); const b1=o.bat; regFire("moved",A,true); const b2=o.bat; addEffect(A,{name:"Nitro Charge",src:"Nitro Charge",flags:{batteryX:2}}); h.roll(A,X,"GRA"); const b3=o.bat; const have=manaHave(A); manaSpend(A,50); const b4=o.bat, mm=A.cur.mm;
     const cy=recOf(A,"Cybernetics"); advOf(cy,BYKEY[cy.key]).cy={"Left Arm|Arm":2}; h.go(A); const dn=compute(A).stats.DNEG;

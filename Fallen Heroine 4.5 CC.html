@@ -1713,7 +1713,7 @@ function renderS7(){
   const clash=[]; ST.clothes.forEach((c,j)=>{ const k=clothConflict(c,ST.clothes.slice(j+1)); const no=c.eq!==false&&clothDeny(ST,c); if(no) clash.push(c.name+": "+no); if(k) clash.push(c.name+" and "+k.other.name+" both occupy "+clothSlotName(c,k.parts)); });
   h+=`<div class="card" id="clothList" style="margin-top:12px"><h4>Clothing <span class="r small muted">${ST.clothes.length} piece(s)</span></h4>${clash.map(t=>`<div class="warnline">⚠ ${esc(t)}${/ both occupy /.test(t)?". Only one piece can be worn per slot.":""}</div>`).join("")}<div class="tiny muted" style="margin-bottom:6px">One piece per slot: two worn pieces of the same layer can't cover the same body part.</div>${ST.simpleCloth?`<div class="note" style="margin-bottom:8px">Simplified Clothing rules are on: these pieces stay in the inventory, but CD, styles, modifications, weight and the Lewd/Violate penalty are ignored. Track coverage in the Combat Dashboard table.</div>`:""}`;
   h+=ST.clothes.length?`<div class="grid g2">${ST.clothes.map((c,i)=>{ normMods(c); let mx=0,cu=0; for(const p in c.parts){ mx+=effMax(c,p); cu+=effCd(c,p); } const w=modWeight(c,c.w||0,true);
-    return `<div class="card"><div class="row"><div style="flex:2"><label>Name</label>${txt(`clothes.${i}.name`,c.name)}</div><div><label>Layer</label>${sel(`clothes.${i}.layer`,["Underwear","Outerwear","Overwear","Armor"],c.layer)}</div><div class="shrink"><label>Worn</label>${chk(`clothes.${i}.eq`,c.eq!==false,"")}</div>${hasHenshin(ST)?`<div class="shrink"><label>State</label>${chk(`clothes.${i}.formOnly`,c.formOnly,"only this one")}</div>`:""}</div>
+    return `<div class="card"><div class="row"><div style="flex:2"><label>Name</label>${txt(`clothes.${i}.name`,c.name)}</div><div><label>Layer</label>${sel(`clothes.${i}.layer`,["Underwear","Outerwear","Overwear","Armor"],c.layer)}</div><div class="shrink"><label>Worn</label>${chk(`clothes.${i}.eq`,c.eq!==false,"")}</div>${hasHenshin(ST)?`<div class="shrink"><label>State</label>${chk(`clothes.${i}.formOnly`,c.formOnly,"only this one")}</div>`:""}${regRule(ST,"mechSuit")?`<div class="shrink"><label>Mech Mode</label>${chk(`clothes.${i}.mechOnly`,c.mechOnly,"only in this Mode")}</div>`:""}</div>
      <div class="flex small" style="margin-top:6px"><span>CD <b>${cu}/${mx}</b></span><span>Base weight ${num(`clothes.${i}.w`,c.w||0,"s")}${w!==(c.w||0)?" → <b>"+w+"</b> with mods":""}</span>${chk(`clothes.${i}.noCost`,c.noCost,"no point cost")}${c.layer!=="Armor"?`<label class="inline" title="Dress Malfunction: pulled aside. Keeps its CD but stops covering, exposing what is under it."><input type="checkbox" data-a="dispAll" data-ev="change" data-i="${i}" ${Object.values(c.parts).length&&Object.values(c.parts).every(x=>x.disp)?"checked":""}>Displaced</label>${Object.values(c.parts).some(x=>x.disp)||c.displaced?`<button class="sm" data-a="fixDisplaced" data-i="${i}">Fix (1 AP)</button>`:""}`:""}</div>${bar(cu,mx,"cd")}
      <div class="tw" style="margin-top:6px"><table><tr><th>Part</th><th class="num">CD</th><th>Reach</th>${c.layer!=="Armor"?"<th>Displaced</th>":""}</tr>${Object.keys(c.parts).map(p=>{ const s=partStatus(ST,c,p); return `<tr><td>${p}</td><td class="num">${num(`clothes.${i}.parts.${p}.cd`,effCd(c,p),"s",`min="0" max="${effMax(c,p)}"`)} / ${effMax(c,p)}</td><td class="small ${s==="outermost"?"pos":s==="displaced"?"warnline":"muted"}">${esc(s)}</td>${c.layer!=="Armor"?`<td>${chk(`clothes.${i}.parts.${p}.disp`,!!c.parts[p].disp,"")}</td>`:""}</tr>`; }).join("")}</table></div>
      <div class="flex small" style="margin-top:6px">Hit: ${accessibleParts(ST,c).length?sel("",accessibleParts(ST,c),accessibleParts(ST,c)[0],`id="cdPart-${i}" style="width:auto"`):`<span class="muted">nothing reachable</span>`}<input type="number" class="n s" id="cdAmt-${i}" placeholder="dmg"><button class="sm" data-a="clothDmg" data-i="${i}">Apply</button><button class="sm" data-a="clothRepair" data-i="${i}">Repair</button><button class="sm danger" data-a="rmCloth" data-i="${i}" style="margin-left:auto">Remove</button></div>
@@ -1730,7 +1730,7 @@ function renderS7(){
     return `<div class="card ${o.dropped?"muted":""}"><div class="flex"><b>${esc(e.n)}</b>${implChip(e)}<span class="tiny muted">${esc(e.g)}${e.s?" · "+esc(e.s):""}</span><button class="sm danger" data-a="rmEntry" data-k="items" data-i="${i}" style="margin-left:auto">Remove</button></div>
      ${e.meta?`<div class="tiny muted">${esc(e.meta)}</div>`:""}
      <div class="row" style="margin-top:6px"><div style="flex:2"><label>Label / notes</label>${txt(`items.${i}.label`,o.label,'placeholder="e.g. Longsword"')}</div><div><label>Qty</label>${num(`items.${i}.qty`,o.qty||1,"s","min=1")}</div><div><label>Weight</label><input class="n s" value="${ip.w*(o.qty||1)}" disabled></div>${ip.od?`<div><label>OD</label>${num(`items.${i}.od`,o.od??ip.od,"s")} / ${ip.od}</div>`:""}</div>
-     <div class="flex small" style="margin-top:6px">${o.dropped?`<span class="warnline">Dropped</span><button class="sm" data-a="pickUp" data-i="${i}">Pick up</button>`:chk(`items.${i}.eq`,o.eq,"Equipped")+(hasHenshin(ST)?chk(`items.${i}.formOnly`,o.formOnly,"only in this state"):"")+(o.eq&&ip.held?(heldPartsFor(o).length?sel(`items.${i}.slot`,heldPartsFor(o),o.slot||heldPartsFor(o)[0][0],'style="width:auto"'):'<span class="warnline tiny">no free limb</span>'):o.eq&&ip.ins?sel(`items.${i}.slot`,["Pussy","Ass","Oral"],o.slot||"Pussy",'style="width:auto"'):"")}${itemRec(e).mode?sonControls(i,o):""}<span class="tiny muted">${ip.held?"Held":ip.ins?"Insertable":"Wearable"}${ip.dn?" · DN d"+ip.dn:""}</span>${chk(`items.${i}.noCost`,o.noCost,"no point cost")}${itemUseBtn(o,i)}${handChk("items",i,o,e)}</div>${itemUIHTML(o,i)}
+     <div class="flex small" style="margin-top:6px">${o.dropped?`<span class="warnline">Dropped</span><button class="sm" data-a="pickUp" data-i="${i}">Pick up</button>`:chk(`items.${i}.eq`,o.eq,"Equipped")+(hasHenshin(ST)?chk(`items.${i}.formOnly`,o.formOnly,"only in this state"):"")+(regRule(ST,"mechSuit")?chk(`items.${i}.mechOnly`,o.mechOnly,"only in this Mech Mode"):"")+(o.eq&&ip.held?(heldPartsFor(o).length?sel(`items.${i}.slot`,heldPartsFor(o),o.slot||heldPartsFor(o)[0][0],'style="width:auto"'):'<span class="warnline tiny">no free limb</span>'):o.eq&&ip.ins?sel(`items.${i}.slot`,["Pussy","Ass","Oral"],o.slot||"Pussy",'style="width:auto"'):"")}${itemRec(e).mode?sonControls(i,o):""}<span class="tiny muted">${ip.held?"Held":ip.ins?"Insertable":"Wearable"}${ip.dn?" · DN d"+ip.dn:""}</span>${chk(`items.${i}.noCost`,o.noCost,"no point cost")}${itemUseBtn(o,i)}${handChk("items",i,o,e)}</div>${itemUIHTML(o,i)}
      ${gemCtl(o)?`<div style="margin-top:6px">${gemCtl(o)}</div>`:""}
      ${entryControls("items",i,o,e)}
      <div style="margin-top:6px">${entryModChips(e,o)}</div><div class="small" style="margin-top:4px">${esc(entrySummary(e))}</div>
@@ -4634,23 +4634,26 @@ function techCharge(st,what){ if(!techOn(st)) return ""; const n=mechFull(st)?10
 const techSrc=st=>mechFull(st)?(mechRec(st).src||""):paOn(st)?((paBatteries(st).map(paOf).find(m=>m.source)||{}).source||""):"";
 
 // ---- Mech Mode as a second transformation track (forms.js keeps Henshin's states; this one keeps Compact / Full Mech)
-// Each Mode keeps its own clothing, Height Characteristics and Integrated items (o.mechInt, usable in Full Mech only);
-// everything else carries over. Entering Full Mech doubles current HP (Max HP ×2 is in the Mode's data); leaving halves it
-// (rounded up); the small Heights are switched off while in Full Mech.
+// Henshin's model: clothing and items carry over between the Modes unless ticked "only in this Mode" (x.mechOnly, its own flag so
+// a Henshin tick doesn't swap here); a ticked piece stays with the Mode it was ticked in (Integrated items: tick them in Full Mech).
+// Height Characteristics are always per Mode (the first visit copies the other Mode's). Entering Full Mech doubles current HP (Max
+// HP ×2 is in the Mode's data); leaving halves it (rounded up); the small Heights are switched off while in Full Mech.
 const MECH_SMALL=["Mini","Shorty","Petite","Side Step","Lost In The Crowd","Ankle Biter"];
-const MECH_F=["chars","clothes"], mechOwn=(f,x)=>f==="clothes"||(BYKEY[x.key]||{}).g==="Height";
+const MECH_F=["chars","clothes","items"], mechOwn=(f,x)=>f==="chars"?(BYKEY[x.key]||{}).g==="Height":!!x.mechOnly;
 function mechSwap(st,o,to){ const S=o.snap||{}, out={};
   MECH_F.forEach(f=>{ out[f]=(st[f]||[]).filter(x=>mechOwn(f,x)); st[f]=(st[f]||[]).filter(x=>!mechOwn(f,x)); });
-  // the other Mode's own clothing and Height; the first time in a Mode, a copy of this one's (so each Mode has its own)
-  MECH_F.forEach(f=>{ st[f]=st[f].concat(S[to]?S[to][f]||[]:JSON.parse(JSON.stringify(out[f])).map(x=>Object.assign(x,{id:uid()}))); });
-  o.snap=Object.assign({},S,{[1-to]:out}); delete o.snap[to];
-  // Integrated items are only there in Full Mech
-  if(to===0){ o.mechStore=(o.mechStore||[]).concat(st.items.filter(x=>x.mechInt)); st.items=st.items.filter(x=>!x.mechInt); } else { st.items=st.items.concat(o.mechStore||[]); delete o.mechStore; }
+  // the other Mode's own pieces; the first time in a Mode, a copy of this one's Height (so each Mode has its own)
+  MECH_F.forEach(f=>{ st[f]=st[f].concat(S[to]?S[to][f]||[]:f==="chars"?JSON.parse(JSON.stringify(out[f])).map(x=>Object.assign(x,{id:uid()})):[]); });
+  o.snap=Object.assign({},S,{[1-to]:out}); delete o.snap[to]; o.mechV2=1;
   st.chars.forEach(x=>{ const e=BYKEY[x.key]; if(e&&MECH_SMALL.includes(e.n)){ if(to===1&&x.on!==false){ x.on=false; x.mechOff=1; } else if(to===0&&x.mechOff){ x.on=true; delete x.mechOff; } } });
   // current HP doubles entering Full Mech and halves (rounded up) leaving it; a part at full stays full
   Object.keys(st.hp||{}).forEach(p=>{ const v=st.hp[p]; if(typeof v==="number") st.hp[p]=to===1?v*2:Math.ceil(v/2); }); }
+// saves from v0.5.10.0: each Mode's clothing was kept whole, and Integrated items (mechInt) were stored apart in Compact
+function mechMigrate(st,o){ if(o.mechStore){ (o.snap=o.snap||{})[1]=o.snap[1]||{}; o.snap[1].items=(o.snap[1].items||[]).concat(o.mechStore.map(x=>Object.assign(x,{mechOnly:true}))); delete o.mechStore; }
+  st.items.forEach(x=>{ if(x.mechInt){ x.mechOnly=true; delete x.mechInt; } });
+  if(!o.mechV2&&o.snap&&Object.keys(o.snap).length){ Object.values(o.snap).forEach(s=>(s.clothes||[]).forEach(c=>c.mechOnly=true)); st.clothes.forEach(c=>c.mechOnly=true); o.mechV2=1; } }
 // the Mode on the row changed (the switch ability, the tier picker, or a shutdown): swap once
-function mechSync(st,o){ const t=o.tier|0; if(o.mode==null){ o.mode=t; return; } if(o.mode===t) return; o.mode=t; mechSwap(st,o,t); }
+function mechSync(st,o){ if(o.mechStore||o.snap&&!o.mechV2||st.items.some(x=>x.mechInt)) mechMigrate(st,o); const t=o.tier|0; if(o.mode==null){ o.mode=t; return; } if(o.mode===t) return; o.mode=t; mechSwap(st,o,t); }
 
 // Full Mech Mode pays every Mana cost from its Internal Battery, never the character
 { const mh=manaHave; manaHave=function(st){ return mechFull(st)?Math.max(0,mechRec(st).bat|0):mh.apply(this,arguments); }; }
@@ -6751,12 +6754,12 @@ REG("Transformative Mech Suit",{
   ability: {name:"Switch Mech Mode",cost:{AP:1},ok:()=>{ const o=mechRec(ST); if(Object.values(ST.bound||{}).some(Boolean)||Object.values(ST.pen||{}).some(v=>(v|0)>0)) return "Can't switch while Bound or Penetrated";
       if(o&&(o.tier|0)===0&&!(o.bat>0)) return "The Internal Battery is empty"; if(o&&(o.tier|0)===0&&fxFlag(ST,"mechLock")) return "A virus locks them in Compact Mode"; return ""; },
     use:()=>{ const o=mechRec(ST); if(!o) return false; o.tier=1-(o.tier|0); mechSync(ST,o); return (o.tier?"Full Mech Mode":"Compact Mode")+(o.tier?" (Internal Battery "+(o.bat|0)+")":""); }},
-  entryUI(st,o,list,i){ const its=st.items.concat(o.mechStore||[]);
+  entryUI(st,o,list,i){
     return `<div class="row" style="margin-top:4px"><div><label>Mana Battery</label>${sel(`${list}.${i}.batW`,MECH_BAT.map((b,j)=>[String(j),b[0]+" (+"+b[1]+" W, "+b[2]+" Mana)"]),String(o.batW|0))}</div>
       <div class="shrink"><label>Battery Mana</label>${num(`${list}.${i}.bat`,o.bat|0,"s",'min="0" max="'+mechCap(o)+'"')}</div>
       <div><label>Power Source</label>${sel(`${list}.${i}.src`,[["","—"]].concat(Object.keys(TECH_SRC).map(k=>[k,k+": "+TECH_SRC[k].join(" & ")+" ½"])),o.src||"")}</div>
       <div><label>C.O.C.B.L.O.C</label>${sel("coc",COC_MODES,st.coc||"")}</div></div>
-      ${its.length?`<div class="tiny muted" style="margin-top:4px">Integrated (Full Mech only): ${st.items.map((x,j)=>chk(`items.${j}.mechInt`,!!x.mechInt,itemName(x))).join(" ")}${(o.mechStore||[]).length?" · stored: "+o.mechStore.map(itemName).join(", "):""}</div>`:""}`; },
+      <div class="tiny muted" style="margin-top:4px">Clothing and items carry over between the Modes; tick “only in this Mode” on a piece to keep it in the Mode it's in (Integrated items: tick them in Full Mech).</div>`; },
   // C.O.C.B.L.O.C Automatic: a reaction that blocks the roll for its total + 25 battery Mana
   reaction: {has:()=>techOn(ST)&&ST.coc==="auto",when:p=>OFFR.includes(p.type)||/SPELL/.test(p.type||""),label:"C.O.C.B.L.O.C (block)",run:p=>{ const n=(p.total|0)+25; if(!techSpend(ST,n,"C.O.C.B.L.O.C")) return {txt:"C.O.C.B.L.O.C: not enough battery Mana ("+n+")"}; return {negate:1,txt:"C.O.C.B.L.O.C blocked it (−"+Math.ceil(n*techX(ST))+" battery Mana)"}; }},
   always: {
