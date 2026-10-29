@@ -40,7 +40,9 @@ function tpl(x,DB){ const t=(DB.customCloth||[]).find(t=>t.n===x.preset); if(!t)
 function meta(x,DB,app){ const C=[x.entry,x.alt].filter(Boolean).map(n=>entryOf(Object.assign({},x,{entry:n}),DB)).filter(Boolean); if(!C.length) return {r:"absent",why:"no entry "+x.entry};
   const e=C.find(e=>flat(e.meta).includes(flat(x.text))); if(!e) return {r:"absent",got:C[0].meta,why:"not this entry's meta line (the ledger's where is off)"};
   const bad=[];
-  if(x.req&&x.req.length){ const have=String(e.req||"").split(/[&|]/).map(low); x.req.forEach(r=>{ if(!have.includes(low(r))) bad.push("Requires "+r+" (data req: "+(e.req||"none")+")"); }); }
+  // every name the Requires line lists ("A & B", "the X Trait") must be in the entry's req
+  if(x.req&&x.req.length){ const have=String(e.req||"").split(/[&|]/).map(low); x.req.forEach(r=>{ const L=r.split(/ & | and /).map(s=>low(s.replace(/^(the|a|an) /i,"").replace(/ Trait$/,"")));
+    if(!L.every(n=>have.includes(n))) bad.push("Requires "+r+" (data req: "+(e.req||"none")+")"); }); }
   if(app){ const A=app.ABIL[e.n];
     if(x.ap!=null&&A&&!A.cost){ const c=app.abilCost(e,A); if((c.AP|0)!==x.ap) bad.push("Cost "+x.ap+" AP (sheet "+S(c)+")"); }
     if(x.once&&A){ const o=app.abilOnce(e,A); if(o!==x.once) bad.push("Once per "+x.once+" (sheet "+(o||"none")+")"); }

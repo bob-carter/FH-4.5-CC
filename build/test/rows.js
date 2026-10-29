@@ -81,8 +81,10 @@ function read(c){ const w=(c.st||{}).where||"", L=linesOf(c.book), cells=c.text.
     const e=effects(slashFix(cells[i]),col); if(!e) return {why:"cell not read: "+cells[i]}; for(const k in e){ if(k in x.want) return {why:"stat twice"}; x.want[k]=e[k]; } }
   if(!Object.keys(x.want).length&&x.lim==null) return {why:"no numbers"};
   return x; }
-function run(){ const DB=loadDB(), all=C.check().all, rows=all.filter(c=>c.s==="built"&&c.text.includes("|")), out=[];
-  for(const c of rows){ const x=read(c); const base={key:c.key,book:c.book,line:c.line,text:c.text};
+// the rows to read: built ones, and every row an earlier run read (its claim may be checked or a row-check gap by now)
+function run(){ const DB=loadDB(), all=C.check().all, out=[]; let prev=new Map(); try{ prev=new Map(JSON.parse(fs.readFileSync(path.join(T,"rows-expect.json"),"utf8")).map(e=>[e.key,e.x])); }catch(e){}
+  const rows=all.filter(c=>c.text.includes("|")&&(c.s==="built"||prev.has(c.key)));
+  for(const c of rows){ let x=read(c); if(!x.kind&&prev.get(c.key)) x=Object.assign({},prev.get(c.key));   /* a row read before whose claim lost its "where" */ const base={key:c.key,book:c.book,line:c.line,text:c.text};
     if(!x.kind){ out.push(Object.assign(base,{r:"unread",why:x.why})); continue; } Object.assign(x,{book:x.book||c.book,text:x.kind==="meta"?c.text:undefined});
     const res=x.kind==="meta"||x.kind==="units"?Object.assign(ROWCMP(x,DB,null),x.kind==="units"?{r:"page"}:{}):ROWCMP(x,DB,null);
     out.push(Object.assign(base,{x},res)); }
@@ -104,9 +106,10 @@ function apply(){ const P=JSON.parse(fs.readFileSync(path.join(T,"last-rows.json
   for(const e of X){ const p=P[e.key]; if(!p) continue; e.r=RULING[e.key]?"ruling":p.r; const c=byKey[e.key]; if(!c) continue;
     // a quote that also covers another claim (a prose line written inside the row's text) would mark that one checked too: skip it
     const clash=q=>RS.spans(c.book,q).some(([a,z])=>all.some(d=>d!==c&&d.book===c.book&&pos[d.key]!=null&&pos[d.key]<z&&pos[d.key]+flat(d.text).length>a&&!MATCH.has(d.key)));
+    const own=led.claims[e.key]; if(e.r==="match"&&own&&own.s==="gap"&&/^(Requires line not enforced|row check)/.test(own.why||"")) led.claims[e.key]={s:"built",where:"row check (rows.js): fixed"};
     if(e.r==="match"){ let q=quote(c); if(q&&clash(q)) q=null; if(q) quotes.push({b:c.book,q}); else { noQuote.push(c.book+" "+c.line); e.r="unquoted"; } }
     if(e.r==="mismatch"){ const rq=(p.why||"").match(/^Requires (.+?) \(data req: [^)]*\)$/);
-      const why=rq?"Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): "+rq[1]:"row check: "+p.why;
+      const why=rq?"Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): "+rq[1]:"row check: "+p.why;
       led.claims[e.key]=Object.assign({},led.claims[e.key]||{},{s:"gap",why}); delete led.claims[e.key].where; gaps.push(c.book+" "+c.line); } n++; }
   src["data.rows"]=quotes; fs.writeFileSync(path.join(T,"rule-sources.json"),JSON.stringify(src,null,1)+"\n"); fs.writeFileSync(path.join(T,"claims.json"),JSON.stringify(led,null,1)+"\n");
   fs.writeFileSync(path.join(T,"rows-expect.json"),JSON.stringify(X,null,0)+"\n");

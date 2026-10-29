@@ -264,6 +264,13 @@ for(const e of entries.concat(goetia)){
   if(e._txt) o.x=e._txt;
   out.push(o);
 }
+// "Requires X" on the meta line becomes the entry's req when every name in it is an entry ("A, B, or C" → A|B|C, "A & B" /
+// "A and B" → A&B); the picker warns on Traits and Items and locks Characteristics by it (locks.js). A req written in the data wins
+{ const N=new Set(out.map(o=>o.n)), cut=s=>s.replace(/^(the|a|an) /i,"").replace(/ Trait$/,"").trim();
+  for(const o of out){ if(o.req) continue; const m=(o.meta||"").match(/Requires ([^|]+)/); if(!m) continue;
+    const t=m[1].replace(/\.\s.*$|\.$/,"").replace(/ (Corruption Stage|Incompatible|Cannot be|Can only|Prevents|Corruption Points)\b.*$/,"").trim();
+    const parts=t.split(/ & | and /).map(p=>p.split(/, or |, | or /i).map(cut));
+    if(parts.every(p=>p.every(s=>N.has(s)))) o.req=parts.map(p=>p.join("|")).join("&"); } }
 const DATA={entries:out,clothing,itemMods,customCloth};
 const json=JSON.stringify(DATA);
 const css=fs.readFileSync(path.join(SRC,"style.css"),"utf8");

@@ -5851,6 +5851,10 @@
   },
   {
    "b": "Items",
+   "q": "Passive | Weight: Light | Held | OD: 10/10 | Requires Otherworldly Entity"
+  },
+  {
+   "b": "Items",
    "q": "Hyperspace Cube … Active | Weight: Light | Held | OD: 10/10 | Cost: 1 AP"
   },
   {
@@ -6767,6 +6771,10 @@
   },
   {
    "b": "Magic",
+   "q": "Active | Attack Roll | Immediate Spell | Single-Target / AOE | Tier: Any | Requires Polemokinesis"
+  },
+  {
+   "b": "Magic",
    "q": "Active | Cost: 1 AP | Neutral Action"
   },
   {
@@ -6796,6 +6804,10 @@
   {
    "b": "Magic",
    "q": "Sharing Is Caring … Active | Cost: 1 AP | Neutral Action"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Cost: 1 AP Per Turn | Neutral Action | Requires the Sharing Is Caring Trait."
   },
   {
    "b": "Magic",
@@ -6851,11 +6863,59 @@
   },
   {
    "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any | Undodgeable | Requires Unseen Hand"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target / AOE | Tier: Moderate | Undodgeable | Requires Unseen Hand"
+  },
+  {
+   "b": "Magic",
    "q": "Active | Neutral Action (For Opponent Being Moved) | Attack Roll (For Second Opponent) | Immediate Spell | Single-Target | Tier: Major | Requires Push & Pull and Polemokinesis (Major Combat Spell)"
   },
   {
    "b": "Magic",
+   "q": "Passive | Requires Fling"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Cost: 1 AP / Reactionary Roll | Requires Unseen Hand & Mana Barrier"
+  },
+  {
+   "b": "Magic",
+   "q": "Passive | Requires Wall"
+  },
+  {
+   "b": "Magic",
    "q": "Polarity Charge … Active | Neutral Action | Immediate Spell | Single-Target / AOE | Tier: Moderate | Undodgeable"
+  },
+  {
+   "b": "Magic",
+   "q": "Passive | Requires Polarity Charge"
+  },
+  {
+   "b": "Magic",
+   "q": "Polarity Cushion … Passive | Requires Polarity Charge"
+  },
+  {
+   "b": "Magic",
+   "q": "Passive | Requires Polarity Crash & Polarity Cushion"
+  },
+  {
+   "b": "Magic",
+   "q": "Static Charge … Passive | Requires Polarity Charge"
+  },
+  {
+   "b": "Magic",
+   "q": "Static Burst … Passive | Requires Polarity Charge"
+  },
+  {
+   "b": "Magic",
+   "q": "Item Charge … Passive | Requires Polarity Charge"
+  },
+  {
+   "b": "Magic",
+   "q": "Environment Charge … Passive | Requires Polarity Charge"
   },
   {
    "b": "Magic",
@@ -6880,6 +6940,22 @@
   {
    "b": "Magic",
    "q": "Active | Neutral Action | Immediate Spell | Single-Target | Tier: Monumental | Undodgeable"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Barrier Roll | Requires Mana Barrier"
+  },
+  {
+   "b": "Magic",
+   "q": "Passive | Requires Portal Creation"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Barrier Roll | Cost: 0 AP | Requires Portal Creation"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP | Once Per Turn | Requires Portal Creation"
   },
   {
    "b": "Magic",
@@ -6943,6 +7019,18 @@
   },
   {
    "b": "Magic",
+   "q": "Active | Neutral Action | AP Cost: 1 | Requires Gravity Well | Increases Spell Tier Of Gravity Well By 1"
+  },
+  {
+   "b": "Magic",
+   "q": "Singularity … Active | Neutral Action | AP Cost: 1 | Requires Gravity Well | Increases Spell Tier Of Gravity Well By 1"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | AP Cost: 1 | Requires Event Horizon & Singularity"
+  },
+  {
+   "b": "Magic",
    "q": "Active | Neutral Action | Immediate Spell | Single-Target | Tier: Any"
   },
   {
@@ -6951,11 +7039,43 @@
   },
   {
    "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major | Requires Levitation"
+  },
+  {
+   "b": "Magic",
    "q": "Accelerate … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Monumental"
   },
   {
    "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Magnificent | Requires Accelerate"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Magnificent | Requires Decelerate"
+  },
+  {
+   "b": "Magic",
    "q": "Active | Neutral Action | Sustained Spell | Single-Target | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "Passive | Requires Shadow Puppetry."
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP | Once Per Turn | Requires Shadow Puppetry."
+  },
+  {
+   "b": "Magic",
+   "q": "Twilight … Passive | Requires Shadow Puppetry."
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Requires Shadow Puppetry."
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Requires Reverse Shadow Puppetry."
   },
   {
    "b": "Magic",
@@ -7075,6 +7195,22 @@
   },
   {
    "b": "Magic",
+   "q": "Active | Attack Roll | Immediate Spell | Combat Spell | Single-Target / AOE / Omni | Tier: Any | Requires Polemokinesis"
+  },
+  {
+   "b": "Magic",
+   "q": "Passive | Requires Sonic Boom"
+  },
+  {
+   "b": "Magic",
+   "q": "Defense Shatter … Passive | Requires Sonic Boom"
+  },
+  {
+   "b": "Magic",
+   "q": "Shockwave … Passive | Requires Sonic Boom"
+  },
+  {
+   "b": "Magic",
    "q": "Active | Neutral Action | Immediate Spell | Omni | Tier: Any"
   },
   {
@@ -7123,6 +7259,10 @@
   },
   {
    "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Magnificent | Requires Revive"
+  },
+  {
+   "b": "Magic",
    "q": "Active | Attack Roll | Immediate Spell | Single-Target / AOE / Omni | Tier: Any | Requires Heal or Necromancy"
   },
   {
@@ -7135,6 +7275,10 @@
   },
   {
    "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | AOE | Tier: Any | Requires Heal & Slow Heal"
+  },
+  {
+   "b": "Magic",
    "q": "Passive | Requires Heal or Harm"
   },
   {
@@ -7143,7 +7287,19 @@
   },
   {
    "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Moderate | Requires Cleanse"
+  },
+  {
+   "b": "Magic",
    "q": "Stillness … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any | Requires Cleanse & Stillness"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target | Tier: Monumental | Requires Purify & Stillness"
   },
   {
    "b": "Magic",
@@ -7163,7 +7319,27 @@
   },
   {
    "b": "Magic",
+   "q": "Active | Neutral Action | Metaphysical: Soul | Cost: 0 AP | Once Per Turn | Requires Anima. Cannot be taken by a Character who already has Apparition."
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Violate Roll | Requires Apparition."
+  },
+  {
+   "b": "Magic",
    "q": "Active | Cost: 2 AP"
+  },
+  {
+   "b": "Magic",
+   "q": "Passive | Requires Anima."
+  },
+  {
+   "b": "Magic",
+   "q": "Shining Spirit … Passive | Requires Anima."
+  },
+  {
+   "b": "Magic",
+   "q": "Soul Absorption … Passive | Requires Anima."
   },
   {
    "b": "Magic",
@@ -7275,6 +7451,14 @@
   },
   {
    "b": "Physical",
+   "q": "Active | Cost: 1 AP | Neutral Action | Requires Shove!"
+  },
+  {
+   "b": "Physical",
+   "q": "Active | Requires Shove!"
+  },
+  {
+   "b": "Physical",
    "q": "Passive | Requires 6 Combined Physical Traits from either Technique or Movement."
   },
   {
@@ -7284,6 +7468,10 @@
   {
    "b": "Physical",
    "q": "Active | Grapple Roll"
+  },
+  {
+   "b": "Physical",
+   "q": "Active | Cost: 1 AP | Neutral Action | Requires Sticky Fingers"
   },
   {
    "b": "Physical",
@@ -7303,6 +7491,10 @@
   },
   {
    "b": "Physical",
+   "q": "Active | Requires Parry"
+  },
+  {
+   "b": "Physical",
    "q": "Active | Cost: 2 AP Per Status Effect | Neutral Action"
   },
   {
@@ -7316,6 +7508,30 @@
   {
    "b": "Physical",
    "q": "Striking Pose … Active | Cost: 1 AP | Neutral Action"
+  },
+  {
+   "b": "Physical",
+   "q": "Passive | Requires Striking Pose"
+  },
+  {
+   "b": "Physical",
+   "q": "Too Cool For You … Passive | Requires Striking Pose"
+  },
+  {
+   "b": "Physical",
+   "q": "Outshine … Passive | Requires Striking Pose"
+  },
+  {
+   "b": "Physical",
+   "q": "Flourish … Passive | Requires Striking Pose"
+  },
+  {
+   "b": "Physical",
+   "q": "Showboasting … Passive | Requires Striking Pose"
+  },
+  {
+   "b": "Physical",
+   "q": "My Turn Loser … Passive | Requires Striking Pose"
   },
   {
    "b": "Physical",
@@ -7383,6 +7599,10 @@
   },
   {
    "b": "Physical",
+   "q": "Active | Requires Think Fast"
+  },
+  {
+   "b": "Physical",
    "q": "Scavenger … Active | Cost: 1 AP | Neutral Action"
   },
   {
@@ -7416,6 +7636,22 @@
   {
    "b": "Physical",
    "q": "Nitro Charge … Active | Cost: 1 AP"
+  },
+  {
+   "b": "Physical",
+   "q": "Passive | Requires Brown Bagger."
+  },
+  {
+   "b": "Physical",
+   "q": "Passive | Requires Explosive Cook."
+  },
+  {
+   "b": "Physical",
+   "q": "Passive | Requires Prepared Aid."
+  },
+  {
+   "b": "Physical",
+   "q": "Active | Requires Ammo Run."
   },
   {
    "b": "Physical",
@@ -7724,6 +7960,16 @@
   {
    "b": "Curses",
    "q": "Active | Wombgasm | Neutral Action | Cost: 0 AP"
+  }
+ ],
+ "req.traits": [
+  {
+   "b": "Magic",
+   "q": "Wall … Active | Cost: 1 AP / Reactionary Roll | Requires Unseen Hand & Mana Barrier"
+  },
+  {
+   "b": "Magic",
+   "q": "Reinforced Protection … Passive | Requires Wall"
   }
  ]
 }

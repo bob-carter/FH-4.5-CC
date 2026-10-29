@@ -5364,7 +5364,7 @@
   },
   "Items|Special Ammo|Passive | Weight: Varies | Held | OD: 1/1 | Requires A Ranged Weapon To Use": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): A Ranged Weapon To Use"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): A Ranged Weapon To Use"
   },
   "Items|Special Ammo|Sometimes normal projectiles are not enough for the job. Thankfully, your Character has a supply of ": {
    "s": "built",
@@ -12404,7 +12404,7 @@
   },
   "Items|Cross|Active | Weight: Light | Held | OD: 1/1 | Cost: 1 AP | Requires Character to be Blessed To Use": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Character to be Blessed To Use"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Character to be Blessed To Use"
   },
   "Items|Cross|Stay back! This symbol of the Christian faith has buried itself deep within the Collective Unconscio": {
    "s": "gap",
@@ -13003,8 +13003,8 @@
    "why": "Grimoire: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
   "Items|Seals of Ars Goetia|Passive | Weight: Light | Held | OD: 10/10 | Requires Otherworldly Entity": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Otherworldly Entity"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Items|Seals of Ars Goetia|Engraved on a metal disk is a Seal, each design associated with a Demon. Holding a Seal while Summon": {
    "s": "text",
@@ -22641,7 +22641,7 @@
   },
   "Body|Unbirth Reincarnation|Requires Breedable, Nursery, or Baby Factory | Requires Super Giant.": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Super Giant"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Super Giant"
   },
   "Body|Unbirth Reincarnation|Return Opponents back to where they once belonged. The Character can devour an Opponent whole with h": {
    "s": "built",
@@ -35772,8 +35772,8 @@
    "where": "entry Omni-Directional (its data / registry record)"
   },
   "Magic|Rune Trap|Active | Attack Roll | Immediate Spell | Single-Target / AOE | Tier: Any | Requires Polemokinesis": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Polemokinesis"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Corruption Stage: Any|A Caster can create a magical explosion underneath the feet of any unfortunate Opponent who steps on": {
    "s": "built",
@@ -35948,8 +35948,8 @@
    "where": "entry Sharing Is Caring (its data / registry record)"
   },
   "Magic|Mana Aura|Active | Cost: 1 AP Per Turn | Neutral Action | Requires the Sharing Is Caring Trait.": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): the Sharing Is Caring Trait"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Mana Aura|The Character can continuously transfer their Mana to All Near Allies. Each Near Ally will receive a": {
    "s": "built",
@@ -36540,8 +36540,8 @@
    "where": "entry Unseen Hand (its data / registry record)"
   },
   "Magic|Hold|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any | Undodgeable | R": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Unseen Hand"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Hold|Using an invisible force, a Character can prevent an Opponent from moving, Disabling Evasion and the": {
    "s": "built",
@@ -36576,8 +36576,8 @@
    "where": "entry Hold (its data / registry record)"
   },
   "Magic|Push & Pull|Active | Neutral Action | Immediate Spell | Single-Target / AOE | Tier: Moderate | Undodgeable | Req": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Unseen Hand"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Push & Pull|Using an invisible force, a Character can remotely change the Position of either a Single Character ": {
    "s": "built",
@@ -36780,16 +36780,16 @@
    "where": "entry Fling (its data / registry record)"
   },
   "Magic|Separate|Passive | Requires Fling": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Fling"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Separate|Allows a Character to free themselves or another Bound/Penetrated Character from an Opponent with Fl": {
    "s": "built",
    "where": "entry Separate (its data / registry record)"
   },
   "Magic|Wall|Active | Cost: 1 AP / Reactionary Roll | Requires Unseen Hand & Mana Barrier": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Unseen Hand & Mana Barrier"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Wall|A special Barrier Spell that grants a Character the ability to Shield themselves from Offensive Roll": {
    "s": "built",
@@ -36896,8 +36896,8 @@
    "where": "entry Wall (its data / registry record)"
   },
   "Magic|Reinforced Protection|Passive | Requires Wall": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Wall"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Reinforced Protection|Wall HP when Rolled is Doubled.": {
    "s": "built",
@@ -36948,8 +36948,8 @@
    "where": "entry Polarity Charge (its data / registry record)"
   },
   "Magic|Polarity Crash|Passive | Requires Polarity Charge": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Polarity Charge"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Polarity Crash|Attracted Opponents will smash into each other, dealing Physical Direct Damage to the Main Body of b": {
    "s": "built",
@@ -36968,32 +36968,32 @@
    "where": "entry Polarity Crash (its data / registry record)"
   },
   "Magic|Polarity Cushion|Passive | Requires Polarity Charge": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Polarity Charge"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Polarity Cushion|Attracted Allies will no longer stick to each other, allowing them to make Evasion Rolls.": {
    "s": "built",
    "where": "entry Polarity Cushion (its data / registry record)"
   },
   "Magic|Polarity Scatter|Passive | Requires Polarity Crash & Polarity Cushion": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Polarity Crash & Polarity Cushion"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Polarity Scatter|Can Unbind a Character by Repelling them from the Opponent who captured them. If Multiple Opponents ": {
    "s": "built",
    "where": "entry Polarity Scatter (its data / registry record)"
   },
   "Magic|Static Charge|Passive | Requires Polarity Charge": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Polarity Charge"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Static Charge|All Opponents with a Charge will receive Triple Damage from Fulgur: Pure and Double the Effects (Sen": {
    "s": "built",
    "where": "entry Static Charge (its data / registry record)"
   },
   "Magic|Static Burst|Passive | Requires Polarity Charge": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Polarity Charge"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Static Burst|All Opponents with a Charge will violently disperse a discharge of harmful magnetic waves upon being": {
    "s": "built",
@@ -37004,8 +37004,8 @@
    "where": "entry Static Burst (its data / registry record)"
   },
   "Magic|Item Charge|Passive | Requires Polarity Charge": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Polarity Charge"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Item Charge|Using the mysterious power of magnetism, a Character can apply Positive or Negative magnetic forces ": {
    "s": "built",
@@ -37036,8 +37036,8 @@
    "where": "entry Item Charge (its data / registry record)"
   },
   "Magic|Environment Charge|Passive | Requires Polarity Charge": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Polarity Charge"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Environment Charge|Using the mysterious power of magnetism, a Character can apply Positive or Negative magnetic forces ": {
    "s": "built",
@@ -37045,7 +37045,7 @@
   },
   "Magic|Technokinesis|Active | Requires One Tech Savvy Trait.": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): One Tech Savvy Trait"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): One Tech Savvy Trait"
   },
   "Magic|Technokinesis|Cast Certain Tech Savvy Traits as Spells to manipulate technology with the power of Magic! Due to co": {
    "s": "built",
@@ -37456,8 +37456,8 @@
    "where": "entry Exchange (its data / registry record)"
   },
   "Magic|Portal Creation|Active | Barrier Roll | Requires Mana Barrier": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Mana Barrier"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Portal Creation|A Special Barrier Spell that grants the Caster the power to rip holes in the space-time continuum. A": {
    "s": "built",
@@ -37476,8 +37476,8 @@
    "where": "entry Portal Creation (its data / registry record)"
   },
   "Magic|Border Crossing|Passive | Requires Portal Creation": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Portal Creation"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Border Crossing|The convenience of Portal Creation can allow for quick travel and Offensive tactics. All Rolls made ": {
    "s": "built",
@@ -37564,8 +37564,8 @@
    "where": "entry Border Crossing (its data / registry record)"
   },
   "Magic|Reroute|Active | Barrier Roll | Cost: 0 AP | Requires Portal Creation": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Portal Creation"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Reroute|Any Offensive Spell, Attack from a Ranged Weapon, or Physical Attack Modified with Sharpshooter Evad": {
    "s": "built",
@@ -37576,8 +37576,8 @@
    "where": "entry Reroute (its data / registry record)"
   },
   "Magic|Portal Slice|Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP | Once Per Turn | Requires Portal Creation": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Portal Creation"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Portal Slice|Anytime a Physical Action is made without a Ranged Weapon or Sharpshooter from an Opponent that is r": {
    "s": "built",
@@ -38437,7 +38437,7 @@
   },
   "Magic|Immoveable|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Monumental | Requires": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Overwhelming Force / Target Must Have Lead Weight"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Overwhelming Force / Target Must Have Lead Weight"
   },
   "Magic|Immoveable|Immensely strengthens the Effects of Lead Weight.": {
    "s": "built",
@@ -38493,7 +38493,7 @@
   },
   "Magic|Ethereal|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Monumental | Requires": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Weightless / Target Must Have Feather Weight"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Weightless / Target Must Have Feather Weight"
   },
   "Magic|Ethereal|Immensely strengthens the Effects of Feather Weight.": {
    "s": "built",
@@ -38552,8 +38552,8 @@
    "where": "entry Gravity Well (its data / registry record)"
   },
   "Magic|Event Horizon|Active | Neutral Action | AP Cost: 1 | Requires Gravity Well | Increases Spell Tier Of Gravity Well ": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Gravity Well"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Event Horizon|Nothing can leave. All Spells, Thrown Items, and Ranged Attacks attempted while Near Gravity Well ar": {
    "s": "built",
@@ -38572,8 +38572,8 @@
    "where": "reg/magic.js Event Horizon turnStart with clawedFeet (reg/shared.js); rules names.clawedFeet (fixed 2026-10-29: name guard bugs)"
   },
   "Magic|Singularity|Active | Neutral Action | AP Cost: 1 | Requires Gravity Well | Increases Spell Tier Of Gravity Well ": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Gravity Well"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Singularity|Chronokinesis and Spatiokinesis Spells will behave strangely while Gravity Well is Active. All Spell": {
    "s": "built",
@@ -38592,8 +38592,8 @@
    "where": "entry Singularity (its data / registry record)"
   },
   "Magic|Spaghettification|Active | Neutral Action | AP Cost: 1 | Requires Event Horizon & Singularity": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Event Horizon & Singularity"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Spaghettification|The ultimate crushing force. Inflict Direct Physical Damage on All Body Parts based on the Combined ": {
    "s": "built",
@@ -38680,8 +38680,8 @@
    "where": "entry Levitation (its data / registry record)"
   },
   "Magic|Flight|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major | Requires Levi": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Levitation"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Flight|This Spell allows anyone to freely soar through the sky, becoming Airborne and allowing them to beco": {
    "s": "built",
@@ -38740,8 +38740,8 @@
    "where": "entry Accelerate (its data / registry record)"
   },
   "Magic|Haste|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Magnificent | Require": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Accelerate"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Haste|Immensely increases movement to ridiculous speeds. With their superhuman speed, all Offensive and Ev": {
    "s": "built",
@@ -38772,8 +38772,8 @@
    "where": "entry Decelerate (its data / registry record)"
   },
   "Magic|Slow|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Magnificent | Require": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Decelerate"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Slow|Immensely decreases the movement of an Opponent to a crawl. With their lethargic movements, all Offe": {
    "s": "built",
@@ -38852,16 +38852,16 @@
    "where": "entry Shadow Puppetry (its data / registry record)"
   },
   "Magic|Independence|Passive | Requires Shadow Puppetry.": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Shadow Puppetry"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Independence|Shadow can detach itself from its Caster. Is capable of changing its Position independent of the Cas": {
    "s": "built",
    "where": "entry Independence (its data / registry record)"
   },
   "Magic|Advanced Puppetry|Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP | Once Per Turn | Requires Shadow Puppetry": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Shadow Puppetry"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Advanced Puppetry|Shadow is no longer limited to the same form as their Caster. Can morph themselves in any way to pro": {
    "s": "built",
@@ -38872,16 +38872,16 @@
    "where": "entry Advanced Puppetry (its data / registry record)"
   },
   "Magic|Twilight|Passive | Requires Shadow Puppetry.": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Shadow Puppetry"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Twilight|Shadow can Cast any Spell available to the Caster except Umbrakinesis. Mana is taken from Caster.": {
    "s": "built",
    "where": "entry Twilight (its data / registry record)"
   },
   "Magic|Reverse Shadow Puppetry|Active | Requires Shadow Puppetry.": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Shadow Puppetry"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Reverse Shadow Puppetry|The Caster can forcibly be made to mimic the Actions of their Shadow regardless of how impossible sa": {
    "s": "built",
@@ -38896,8 +38896,8 @@
    "where": "entry Reverse Shadow Puppetry (its data / registry record)"
   },
   "Magic|Meld|Active | Requires Reverse Shadow Puppetry.": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Reverse Shadow Puppetry"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Meld|Their Shadow can join the Shadow of Another Character in an attempt to take it over. This will allow": {
    "s": "built",
@@ -39816,8 +39816,8 @@
    "where": "entry Erotic Casting (its data / registry record)"
   },
   "Magic|Sonic Boom|Active | Attack Roll | Immediate Spell | Combat Spell | Single-Target / AOE / Omni | Tier: Any | Req": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Polemokinesis"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Sonic Boom|Crash. Bang. Boom. The Character can harness the power of sound to devastating results. The Damage i": {
    "s": "built",
@@ -39844,8 +39844,8 @@
    "where": "entry Sonic Boom (its data / registry record)"
   },
   "Magic|Disorientation|Passive | Requires Sonic Boom": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Sonic Boom"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Disorientation|Successful Attacks with Sonic Boom that Target the Head will mess with the equilibrium of the Oppone": {
    "s": "gap",
@@ -39860,16 +39860,16 @@
    "where": "entry Disorientation (its data / registry record)"
   },
   "Magic|Defense Shatter|Passive | Requires Sonic Boom": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Sonic Boom"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Defense Shatter|High frequency sounds with Sonic Boom can break through Mana Barriers, causing them to Fail, and red": {
    "s": "built",
    "where": "entry Defense Shatter (its data / registry record)"
   },
   "Magic|Shockwave|Passive | Requires Sonic Boom": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Sonic Boom"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Shockwave|It's not enough to just dodge. If the Opponent manages to Successfully Evade an Attack against Sonic": {
    "s": "built",
@@ -40157,7 +40157,7 @@
   },
   "Magic|Red Strings|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Monumental | Requires": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Opponent to Have Bleed Inflicted On All Their Limbs"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Opponent to Have Bleed Inflicted On All Their Limbs"
   },
   "Magic|Red Strings|A forbidden Spell that makes Opponents dance to the Caster's tune and forces them to move against th": {
    "s": "built",
@@ -40392,8 +40392,8 @@
    "where": "entry Revive (its data / registry record)"
   },
   "Magic|Auto-Revive|Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Magnificent | Require": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Revive"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Auto-Revive|A Miraculous Spell that can be placed on a Character and Triggered to Revive them on their Next Turn": {
    "s": "built",
@@ -40596,8 +40596,8 @@
    "where": "entry Slow Heal (its data / registry record)"
   },
   "Magic|Soothing Aura|Active | Neutral Action | Sustained Spell | AOE | Tier: Any | Requires Heal & Slow Heal": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Heal & Slow Heal"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Soothing Aura|A comforting wave of rejuvenating magic spills from their presence, Healing the Target and All Allie": {
    "s": "built",
@@ -40736,8 +40736,8 @@
    "where": "entry Cleanse (its data / registry record)"
   },
   "Magic|Purify|Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Moderate | Requires C": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Cleanse"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Corruption Stage: Blessed|A Blessed Spell that rids a Character of the following: #2": {
    "s": "built",
@@ -40832,8 +40832,8 @@
    "where": "entry Stillness (its data / registry record)"
   },
   "Magic|Purge|Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any | Requires Cleans": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Cleanse & Stillness"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Corruption Stage: Blessed|A Blessed Spell that can soothe a Character of their lustful, burning body and reduce Pleasure. The ": {
    "s": "built",
@@ -40860,8 +40860,8 @@
    "where": "entry Purge (its data / registry record)"
   },
   "Magic|Exonerate|Active | Neutral Action | Immediate Spell | Single-Target | Tier: Monumental | Requires Purify & Sti": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Purify & Stillness"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Corruption Stage: Blessed|A Blessed Spell that Removes One Curse or can perform Purification to transform a Lewd Curse back in": {
    "s": "built",
@@ -40949,7 +40949,7 @@
   },
   "Magic|Divine Healer|Passive | Requires Any Vitakinesis": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Any Vitakinesis"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Any Vitakinesis"
   },
   "Magic|Corruption Stage: Blessed|Healing so amazing it almost feels like divine intervention. All Vitakinesis Traits have been Improv": {
    "s": "built",
@@ -41221,7 +41221,7 @@
   },
   "Magic|Intertwined Stars|Active | Neutral Action | Sustained Spell | Single- Target | Tier: Minor | Requires an Equipped Soul": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): an Equipped Soul Fragment"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): an Equipped Soul Fragment"
   },
   "Magic|Intertwined Stars|Using the connection a Soul Fragment has to its original host, the Character can weave together the ": {
    "s": "built",
@@ -41229,7 +41229,7 @@
   },
   "Magic|Ego Swap|Active | Neutral Action | Sustained Spell | Single-Target | Tier: Minor | Requires an Equipped Soul ": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): an Equipped Soul Fragment"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): an Equipped Soul Fragment"
   },
   "Magic|Ego Swap|Using the connection a Soul Fragment has to its original host, the Character can switch bodies with ": {
    "s": "built",
@@ -41241,7 +41241,7 @@
   },
   "Magic|Locked Potential|Active | Neutral Action | Sustained Spell | Single-Target | Tier: Moderate | Requires an Equipped So": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): an Equipped Soul Fragment"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): an Equipped Soul Fragment"
   },
   "Magic|Locked Potential|Using the connection a Soul Fragment has to its original host, the Character can forcibly suppress t": {
    "s": "built",
@@ -41249,7 +41249,7 @@
   },
   "Magic|Living Item|Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major | Requires an Equipped Soul ": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): an Equipped Soul Fragment"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): an Equipped Soul Fragment"
   },
   "Magic|Living Item|The Character can gift Any Weapon, Shield, Accessory, Utility, Pacification Equipment, or Something ": {
    "s": "built",
@@ -41261,7 +41261,7 @@
   },
   "Magic|Animate Object|Active | Neutral Action | Sustained Spell | Single-Target | Tier: Any | Requires a Tsukumogami Item ": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): a Tsukumogami Item Can only be Cast with Anima"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): a Tsukumogami Item Can only be Cast with Anima"
   },
   "Magic|Animate Object|Bring Any Tsukumogami Item in your possession to life! Multiple Tsukumogami Items can be given life ": {
    "s": "built",
@@ -41344,8 +41344,8 @@
    "where": "entry Ideal Self (its data / registry record)"
   },
   "Magic|Astral Projection|Active | Neutral Action | Metaphysical: Soul | Cost: 0 AP | Once Per Turn | Requires Anima. Cannot b": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Anima"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Astral Projection|The Character can leave the confines of their mortal body, becoming an Apparition. Their Body stays ": {
    "s": "built",
@@ -41356,8 +41356,8 @@
    "where": "entry Astral Projection (its data / registry record)"
   },
   "Magic|Possession|Active | Violate Roll | Requires Apparition.": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Apparition"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Possession|The disembodied Soul of the Character can enter the body of an Opponent with a Violate Roll and wret": {
    "s": "built",
@@ -41380,24 +41380,24 @@
    "where": "entry Meditation (its data / registry record)"
   },
   "Magic|Inner Flow|Passive | Requires Anima.": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Anima"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Inner Flow|They have gained awareness of every inch of their being, elevating their ability to Imbue Anima with": {
    "s": "built",
    "where": "entry Inner Flow (its data / registry record)"
   },
   "Magic|Shining Spirit|Passive | Requires Anima.": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Anima"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Shining Spirit|Protect yourself from anything that could cause abnormalities in your Soul. Immunity to All Special ": {
    "s": "built",
    "where": "entry Shining Spirit (its data / registry record)"
   },
   "Magic|Soul Absorption|Passive | Requires Anima.": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Anima"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Magic|Soul Absorption|Temporarily increase Max HP with Every Successful Offensive Roll by consuming bits of the Opponent's": {
    "s": "built",
@@ -42397,7 +42397,7 @@
   },
   "Magic|Creampuff|Active | Attack Roll | Immediate Spell | Single-Target / AOE / Omni | Tier: Moderate | Requires Milk": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Milk"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Milk"
   },
   "Magic|Creampuff|Inflicts SD on Opponents with high speed milky blasts by spending MJ. The SD is Equivalent to the Am": {
    "s": "built",
@@ -42409,7 +42409,7 @@
   },
   "Magic|Pasteurization|Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major | Requires 100 MJ per Trait": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): 100 MJ per Trait"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): 100 MJ per Trait"
   },
   "Magic|Pasteurization|This unlocks the potential within the Milk they have gathered, granting anyone who consumes it the T": {
    "s": "gap",
@@ -42417,7 +42417,7 @@
   },
   "Magic|Moovement|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Monumental | Requires": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Opponent to Consume 200 MJ"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Opponent to Consume 200 MJ"
   },
   "Magic|Moovement|Anyone who has recently drank Milk can have their body freely controlled like a puppet. The Caster c": {
    "s": "built",
@@ -42429,7 +42429,7 @@
   },
   "Magic|Nurse|Active | Cost: 1 AP | Requires Milk": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Milk"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Milk"
   },
   "Magic|Nurse|The Character can feed Any Near, Far, or Distant Character with Milk. When used against Opponents, t": {
    "s": "built",
@@ -42441,7 +42441,7 @@
   },
   "Magic|Refresh|Passive | Requires Milk": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Milk"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Milk"
   },
   "Magic|Refresh|Any Milk they drank themselves or Nurse to an Ally will Restore Mana and HP Equivalent to the MJ Spe": {
    "s": "built",
@@ -42453,7 +42453,7 @@
   },
   "Magic|Cold Storage|Passive | Requires Milk": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Milk"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Milk"
   },
   "Magic|Cold Storage|Any MJ gathered in Battle will be retained after it has Ended.": {
    "s": "built",
@@ -42461,7 +42461,7 @@
   },
   "Magic|White Armoury|Active | Cost: 1 AP | Requires Milk": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Milk"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Milk"
   },
   "Magic|White Armoury|Utilize Milk to materialize a Weapon or Shield. They can create as many Items as they want as long a": {
    "s": "gap",
@@ -42733,7 +42733,7 @@
   },
   "Physical|Blue Blood|Passive | Requires Bleed.": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Bleed"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Bleed"
   },
   "Physical|Blue Blood|Cut through both the lifeblood that fuels the Body and Magic. -2 Mana and HP with Bleed.": {
    "s": "built",
@@ -42741,7 +42741,7 @@
   },
   "Physical|Confused|Passive | Requires Concussed.": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Concussed"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Concussed"
   },
   "Physical|Confused|Seeing stars. Concussed Characters will no longer be able to tell friends from foes. They must Roll ": {
    "s": "built",
@@ -42749,7 +42749,7 @@
   },
   "Physical|Cracked|Passive | Requires Broken.": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Broken"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Broken"
   },
   "Physical|Cracked|Definitely will feel it in the morning. Can apply Broken on the Main Body, Doubling the Cost of AP n": {
    "s": "built",
@@ -42757,7 +42757,7 @@
   },
   "Physical|Cleave|Passive | Requires Severed.": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Severed"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Severed"
   },
   "Physical|Cleave|No Mercy. Can apply Severed on Arms, Legs, and Head. Will Instantly Defeat Opponents if Successfully": {
    "s": "built",
@@ -42769,7 +42769,7 @@
   },
   "Physical|Bulldozed|Passive | Requires Knock Down.": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Knock Down"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Knock Down"
   },
   "Physical|Bulldozed|Send them rolling. Knock Down will Halve AP (Rounded Down) for 2 Turns.": {
    "s": "built",
@@ -43017,7 +43017,7 @@
   },
   "Physical|Vacuum Jump!|Active | Cost: 1 AP per Turn | Neutral Action | Requires Jump! & Legs": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Jump! & Legs"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Jump! & Legs"
   },
   "Physical|Vacuum Jump!|Their tenaciousness has allowed them to remain Airborne by repeatedly Jumping in midair. Gives Immun": {
    "s": "built",
@@ -43176,8 +43176,8 @@
    "where": "entry Shove! (its data / registry record)"
   },
   "Physical|Toss!|Active | Cost: 1 AP | Neutral Action | Requires Shove!": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Shove!"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Physical|Toss!|Allows a Character to move Any Character Near them by throwing them to a Different Position.": {
    "s": "built",
@@ -43196,8 +43196,8 @@
    "where": "entry Toss! (its data / registry record)"
   },
   "Physical|Slam!|Active | Requires Shove!": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Shove!"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Physical|Slam!|Allows a Character to violently change the Position of Any Opponent Near them to Far with Any Physic": {
    "s": "built",
@@ -43436,8 +43436,8 @@
    "where": "entry Sticky Fingers (its data / registry record)"
   },
   "Physical|Reverse Pickpocketing|Active | Cost: 1 AP | Neutral Action | Requires Sticky Fingers": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Sticky Fingers"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Physical|Reverse Pickpocketing|Generous, aren't we? Give a Near Opponent One Item.": {
    "s": "built",
@@ -43592,8 +43592,8 @@
    "where": "entry Brace Yourself (its data / registry record)"
   },
   "Physical|Deflect|Active | Requires Parry": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Parry"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Physical|Deflect|Physical Attacks can send Spell, Ranged Weapon, and Sharpshooter Attacks back at the Opponent.": {
    "s": "built",
@@ -43724,16 +43724,16 @@
    "where": "entry Striking Pose (its data / registry record)"
   },
   "Physical|Centerpiece|Passive | Requires Striking Pose": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Striking Pose"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Physical|Centerpiece|Be the shining presence that inspires awe in those around you! All Near Allies will gain +4 SP whene": {
    "s": "built",
    "where": "entry Centerpiece (its data / registry record)"
   },
   "Physical|Too Cool For You|Passive | Requires Striking Pose": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Striking Pose"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Physical|Too Cool For You|Did you see that!? Making a Striking Pose immediately after Any Action that can inflict Direct Damag": {
    "s": "built",
@@ -43744,32 +43744,32 @@
    "where": "entry Too Cool For You (its data / registry record)"
   },
   "Physical|Outshine|Passive | Requires Striking Pose": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Striking Pose"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Physical|Outshine|Your foes are nothing compared to your brilliance! All Near Opponents will lose -4 SP whenever they ": {
    "s": "built",
    "where": "entry Outshine (its data / registry record)"
   },
   "Physical|Flourish|Passive | Requires Striking Pose": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Striking Pose"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Physical|Flourish|Add a little more oomph to make your movements more captivating. Making a Striking Pose immediately ": {
    "s": "built",
    "where": "entry Flourish (its data / registry record)"
   },
   "Physical|Showboasting|Passive | Requires Striking Pose": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Striking Pose"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Physical|Showboasting|Now you're just showing off. Making a Striking Pose will reduce the AP Cost of the Next Offensive or": {
    "s": "built",
    "where": "entry Showboasting (its data / registry record)"
   },
   "Physical|My Turn Loser|Passive | Requires Striking Pose": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Striking Pose"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Physical|My Turn Loser|Show up your Opponents and teach them how it's really done. If the Character manages to avoid being ": {
    "s": "built",
@@ -44268,8 +44268,8 @@
    "where": "entry Think Fast (its data / registry record)"
   },
   "Physical|Right Back At Ya|Active | Requires Think Fast": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Think Fast"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Physical|Right Back At Ya|Items thrown with Think Fast using an Attack Roll can boomerang back to the Character as long as it ": {
    "s": "built",
@@ -44293,7 +44293,7 @@
   },
   "Physical|Disposable Weapon|Active | Cost: 0 AP | Requires a Weapon": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): a Weapon"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): a Weapon"
   },
   "Physical|Disposable Weapon|By abusing and pushing their Weapon past its limit, they can greatly increase its Extra Damage by Tr": {
    "s": "built",
@@ -45744,8 +45744,8 @@
    "where": "entry Brown Bagger (its data / registry record)"
   },
   "Physical|Gourmet Chef|Passive | Requires Brown Bagger.": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Brown Bagger"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Physical|Gourmet Chef|Everything the Character makes is a delight to the taste buds. All Consumables created by them will ": {
    "s": "built",
@@ -45756,8 +45756,8 @@
    "where": "entry Explosive Cook (its data / registry record)"
   },
   "Physical|Demolition Delight|Passive | Requires Explosive Cook.": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Explosive Cook"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Physical|Demolition Delight|The Character knows how to get the most bang out of their questionably assembled bomb. All Explosive": {
    "s": "built",
@@ -45768,8 +45768,8 @@
    "where": "entry Prepared Aid (its data / registry record)"
   },
   "Physical|Mobile Pharmacy|Passive | Requires Prepared Aid.": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Prepared Aid"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Physical|Mobile Pharmacy|Good prep saves lives. Every 20 Medical Supplies will Equal 1 Weight.": {
    "s": "built",
@@ -45784,8 +45784,8 @@
    "where": "entry Ammo Run (its data / registry record)"
   },
   "Physical|Trick Shot|Active | Requires Ammo Run.": {
-   "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Ammo Run"
+   "s": "built",
+   "where": "row check (rows.js): fixed"
   },
   "Physical|Trick Shot|Hold on, did you miss on purpose? The Character can choose to make Any Attack that spends Ammo a Tri": {
    "s": "built",
@@ -46361,7 +46361,7 @@
   },
   "Curses|Godly|Passive | Ascension | Requires Character To Be At 0 PP": {
    "s": "gap",
-   "why": "Requires line not enforced: Trait and Item requirements aren't checked (locks.js covers Characteristics only): Character To Be At 0 PP"
+   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Character To Be At 0 PP"
   },
   "Curses|Godly|They exist simultaneously within the Material World and somewhere beyond mortal comprehension. It ha": {
    "s": "built",
