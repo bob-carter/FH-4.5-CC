@@ -1576,14 +1576,9 @@
    "Destroyed when the Grapple placing it fails; its OD rising to 30."
   ],
   [
-   "Steel Chains",
-   "−20 Grapple while held.",
-   "Binding several limbs, the lasso and pulling."
-  ],
-  [
    "Leather Bullwhip",
-   "Lewd: three Sensitivity Rolls and −10 Offensive / Reactionary; Attack: a −20 Sensitivity Roll.",
-   "Grapple: bind and pull; the Armor Piece exception."
+   "Lewd: three Sensitivity Rolls and −10 Offensive / Reactionary; Attack: a −20 Sensitivity Roll; Grapple: bind a Near limb or pull a Far character (the lasso).",
+   "The Armor Piece exception (no Sensitivity Roll against Armor)."
   ],
   [
    "Special Key",
@@ -1692,8 +1687,8 @@
   ],
   [
    "Augmented Reality Visor",
-   "Use (1 AP) switches mode; Aim Assist (higher of two Offensive rolls vs Far / Distant, lower vs Near); Thermal (unaffected by stealth / invisibility).",
-   "Scanner and X-Ray; Thermal's blinding by fire / flash."
+   "Use (1 AP) switches mode; Aim Assist; Thermal (unaffected by stealth / invisibility); X-Ray (Broken and Concussed).",
+   "Scanner; X-Ray's double damage to Armor, Shields and Wall; Thermal's blinding by fire / flash and not seeing Undead."
   ],
   [
    "Pressure Tank",
@@ -1726,11 +1721,6 @@
    "Four simultaneous Escape Rolls; Barrier Burst cost."
   ],
   [
-   "Bodysack",
-   "Top or bottom half bound when placed; freed when removed.",
-   "Stuffing them in fully (2 AP), simultaneous Escape Rolls."
-  ],
-  [
    "Silicone Butt Plug",
    "An Ass Sensitivity Roll with its size's modifier on inserting and pulling out.",
    "The Violate penalty by size."
@@ -1739,11 +1729,6 @@
    "Cufflink",
    "Doubles the Max Lower Arm CD of the clothing piece it is attached to.",
    "Only Coats / Jackets; one per piece."
-  ],
-  [
-   "Rope",
-   "With any Arm or Leg already Bound it restrains all of them and disables Evasion; otherwise it binds the limb it is placed on.",
-   "The lasso (bind a Near limb, pull a Far character, Knock Down)."
   ]
  ],
  "boosts": [
