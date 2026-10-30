@@ -1,0 +1,69 @@
+// node build/test/tools/check-all.js [commit]   → the full check in one command (headless Playwright)
+// Builds <commit> (default HEAD, the last committed version) in a temporary git worktree and uses it as build/test/baseline.html,
+// then runs goldens (runAll), interactions, tables and the rules check on the current build in one browser, prints one summary,
+// and puts baseline.html back. Results are saved by the runner as usual (last-run / last-interactions / last-tables / last-rules.json).
+// Exit code 0 only when every golden matches, every interaction script matches, the tables are identical and every rule passes.
+// env: KEEP_BASELINE=1 leaves the built baseline in place (for inspect: node pw.js runner inspect), PORT (default 8769)
+const { spawn, execFileSync } = require("child_process"), fs = require("fs"), os = require("os"), path = require("path");
+const { chromium } = require("playwright");
+
+const ROOT = path.join(__dirname, "..", "..", ".."), TEST = path.join(ROOT, "build", "test"), BASE = path.join(TEST, "baseline.html");
+const PORT = +process.env.PORT || 8769, commit = process.argv[2] || "HEAD";
+const git = (...a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" }).trim();
+
+(async () => {
+  const t0 = Date.now(), lines = [];
+  const say = s => { lines.push(s); console.log(s); };
+  // the previous version, built in a worktree
+  const sha = git("rev-parse", "--short", commit), wt = path.join(os.tmpdir(), "fh-baseline-" + sha);
+  if (fs.existsSync(wt)) { try { git("worktree", "remove", "--force", wt); } catch (e) { fs.rmSync(wt, { recursive: true, force: true }); git("worktree", "prune"); } }
+  git("worktree", "add", "-f", "--detach", wt, sha);
+  let bad = 0;
+  const srv = spawn("node", [path.join(TEST, "serve.js"), String(PORT)], { stdio: "ignore" });
+  let browser;
+  try {
+    execFileSync("node", [path.join(wt, "build", "build.js")], { cwd: wt, stdio: "ignore" });
+    const name = JSON.parse(fs.readFileSync(path.join(wt, "build", "version.json"), "utf8")).name;
+    fs.copyFileSync(path.join(wt, name + ".html"), BASE);
+    await new Promise(r => setTimeout(r, 600));
+    browser = await chromium.launch();
+    const page = await browser.newPage(), errs = [];
+    page.on("pageerror", e => errs.push(String(e)));
+    await page.goto(`http://localhost:${PORT}/`); await page.waitForTimeout(1500);
+    await page.evaluate(() => { document.querySelector("#inspectId").value = ""; });
+    const run = async (fn, key) => {
+      await page.evaluate(k => { delete window[k]; }, key);
+      await page.evaluate(f => { window[f](); }, fn);
+      await page.waitForFunction(k => window[k] !== undefined, key, { timeout: 3600000, polling: 2000 });
+      return page.evaluate(k => window[k], key);
+    };
+    const ver = await page.evaluate(() => fetch("/build/version.json", { cache: "no-store" }).then(r => r.json()).then(v => v.version));
+    say(`Full check: current v${ver} against ${commit} (${sha})`);
+
+    const g = await run("runAll", "__last");
+    const gOk = !g.bad.length && !g.fresh.length && !(g.gone || []).length; if (!gOk) bad++;
+    say(`Goldens: ${g.match} / ${g.total} match` + (g.bad.length ? `; ${g.bad.length} differ: ${g.bad.slice(0, 20).join(", ")}${g.bad.length > 20 ? " …" : ""}` : "") +
+      (g.fresh.length ? `; ${g.fresh.length} new` : "") + ((g.gone || []).length ? `; ${g.gone.length} gone` : ""));
+
+    const it = await run("interactions", "__inter");
+    const iBad = Object.entries(it).filter(([, r]) => r.diff.length || r.errs.length); if (iBad.length) bad++;
+    say(`Interactions: ${Object.keys(it).length - iBad.length} / ${Object.keys(it).length} match` +
+      iBad.map(([id, r]) => `\n  ${id}: ${r.diff.join(", ")}${r.errs.length ? " errors: " + r.errs.join("; ") : ""}`).join(""));
+
+    const tb = await run("tables", "__tables"); if (tb.rows.length) bad++;
+    say(`Tables: ${tb.rows.length ? tb.rows.length + " differences" : "identical"} (${tb.n} entries)` +
+      tb.rows.slice(0, 40).map(r => `\n  ${r[0]} ${r[1]}: ${r[2]}`).join(""));
+
+    const rl = await run("rulesCheck", "__rules"), rBad = rl.filter(x => !x.pass); if (rBad.length) bad++;
+    say(`Rules: ${rl.length - rBad.length} / ${rl.length} pass` + rBad.map(x => `\n  ${x.id}: expected ${x.expect}, got ${x.got}`).join(""));
+
+    if (errs.length) { bad++; say("Page errors:\n  " + errs.slice(0, 20).join("\n  ")); }
+  } catch (e) { bad++; say("CHECK ERROR " + (e.stack || e)); }
+  if (browser) await browser.close();
+  srv.kill();
+  if (!process.env.KEEP_BASELINE) { try { git("checkout", "--", "build/test/baseline.html"); } catch (e) {} }
+  try { git("worktree", "remove", "--force", wt); } catch (e) {}
+  say(`${bad ? "FAILED" : "PASSED"} in ${Math.round((Date.now() - t0) / 1000)} s`);
+  fs.writeFileSync(path.join(TEST, "last-check-all.txt"), lines.join("\n") + "\n");
+  process.exit(bad ? 1 : 0);
+})();

@@ -1,0 +1,16 @@
+{
+  "name": "fallen-heroine-4.5-cc",
+  "private": true,
+  "description": "Fallen Heroine 4.5 Character Creator: build and test tools (node build/build.js)",
+  "scripts": {
+    "build": "node build/build.js",
+    "check": "node build/test/tools/check-all.js",
+    "format": "prettier --write \"build/src/**/*.js\" \"!build/src/data/**\""
+  },
+  "devDependencies": {
+    "acorn": "^8.19.0",
+    "acorn-walk": "^8.3.5",
+    "playwright": "^1.64.1",
+    "prettier": "^3.9.10"
+  }
+}
