@@ -2,39 +2,128 @@
 // Pussy / Clit / Womb / Cock / Balls characteristics need the matching Genitals; Characteristics with a requirement (usually a Main)
 // only show in the picker once it is met. "Choose any Secondary" characteristics (fl.anySec) lift the Main requirement of their group.
 // When Genitals change or a Characteristic is removed / switched off, entries that stop qualifying are offered for removal.
-const GEN_GATE={Pussy:["Pussy","Both"],Clit:["Pussy","Both"],Womb:["Pussy","Both"],Cock:["Cock","Both"],Balls:["Cock","Both"]};
-function anySecOf(st){ const s=new Set(); st.chars.forEach(o=>{ const e=BYKEY[o.key]; if(o.on!==false&&e&&e.fl&&e.fl.anySec) s.add(e.fl.anySec); }); return s; }
-function genLock(st,e){ if(e.b!=="Body"||!GEN_GATE[e.g]) return "";
-  const g=st.id.genitals; if(!GEN_GATE[e.g].includes(g)) return "Needs "+(GEN_GATE[e.g][0]==="Pussy"?"a Pussy":"a Cock")+" (Genitals: "+g+")";
-  if(e.g==="Balls"&&e.s==="Main"&&regRule(st,"dualSet")) return "Dual Set has no Balls (Balls Secondaries only)";
-  if(e.g==="Balls"&&e.s!=="Main"&&regRule(st,"dualSet")&&st.chars.filter(o=>o.key!==e.key&&BYKEY[o.key]&&BYKEY[o.key].g==="Balls"&&BYKEY[o.key].s!=="Main").length>=2) return "Dual Set: at most two Balls Secondaries";
-  return ""; }
-const REQ_SPECIAL={cock:st=>st.id.genitals==="Cock"||st.id.genitals==="Both",
-  breast:st=>st.chars.some(o=>BYKEY[o.key]&&BYKEY[o.key].g==="Breast"&&BYKEY[o.key].s==="Main"),
-  personality:st=>st.chars.some(o=>BYKEY[o.key]&&BYKEY[o.key].g==="Personality"&&BYKEY[o.key].s==="Main"),
-  "Level 9":st=>(st.lvl.level|0)>=9||regRule(st,"idealizedForm")};   // Idealized Form resets the Level to 1 and must be kept
-const isMainOf=(n,g)=>E.some(x=>x.n===n&&x.g===g&&x.s==="Main"&&(x.b==="Body"||x.b==="Soul"));
+const GEN_GATE = {
+  Pussy: ["Pussy", "Both"],
+  Clit: ["Pussy", "Both"],
+  Womb: ["Pussy", "Both"],
+  Cock: ["Cock", "Both"],
+  Balls: ["Cock", "Both"]
+};
+function anySecOf(st) {
+  const s = new Set();
+  st.chars.forEach(o => {
+    const e = BYKEY[o.key];
+    if (o.on !== false && e && e.fl && e.fl.anySec) s.add(e.fl.anySec);
+  });
+  return s;
+}
+function genLock(st, e) {
+  if (e.b !== "Body" || !GEN_GATE[e.g]) return "";
+  const g = st.id.genitals;
+  if (!GEN_GATE[e.g].includes(g))
+    return "Needs " + (GEN_GATE[e.g][0] === "Pussy" ? "a Pussy" : "a Cock") + " (Genitals: " + g + ")";
+  if (e.g === "Balls" && e.s === "Main" && regRule(st, "dualSet"))
+    return "Dual Set has no Balls (Balls Secondaries only)";
+  if (
+    e.g === "Balls" &&
+    e.s !== "Main" &&
+    regRule(st, "dualSet") &&
+    st.chars.filter(o => o.key !== e.key && BYKEY[o.key] && BYKEY[o.key].g === "Balls" && BYKEY[o.key].s !== "Main")
+      .length >= 2
+  )
+    return "Dual Set: at most two Balls Secondaries";
+  return "";
+}
+const REQ_SPECIAL = {
+  cock: st => st.id.genitals === "Cock" || st.id.genitals === "Both",
+  breast: st => st.chars.some(o => BYKEY[o.key] && BYKEY[o.key].g === "Breast" && BYKEY[o.key].s === "Main"),
+  personality: st => st.chars.some(o => BYKEY[o.key] && BYKEY[o.key].g === "Personality" && BYKEY[o.key].s === "Main"),
+  "Level 9": st => (st.lvl.level | 0) >= 9 || regRule(st, "idealizedForm")
+}; // Idealized Form resets the Level to 1 and must be kept
+const isMainOf = (n, g) => E.some(x => x.n === n && x.g === g && x.s === "Main" && (x.b === "Body" || x.b === "Soul"));
 // true when e.req is set and not met (a group unlock counts as having any Main of that group). req: "A|B" = A or B;
 // "P&A|B" = P and (A or B)
-function reqUnmet(st,e,unlock){ if(!e.req) return false; const un=(unlock||anySecOf(st)).has(e.g);
-  return e.req.split("&").some(part=>!part.split("|").some(a=>REQ_SPECIAL[a]?REQ_SPECIAL[a](st):reqFx(st,a)||hasName(st,a)||(un&&isMainOf(a,e.g)))); }
+function reqUnmet(st, e, unlock) {
+  if (!e.req) return false;
+  const un = (unlock || anySecOf(st)).has(e.g);
+  return e.req
+    .split("&")
+    .some(
+      part =>
+        !part
+          .split("|")
+          .some(a => (REQ_SPECIAL[a] ? REQ_SPECIAL[a](st) : reqFx(st, a) || hasName(st, a) || (un && isMainOf(a, e.g))))
+    );
+}
 // "fx:Name@Tier": under that Spell's effect at that tier (Super Mini: Magnificent Miniaturize)
-const reqFx=(st,a)=>{ const m=/^fx:(.+?)(?:@(\w+))?$/.exec(a); if(!m) return false; const o=fxNamed(st,m[1]); return !!o&&(!m[2]||o.tier===m[2]); };
-const reqName=a=>{ const m=/^fx:(.+?)(?:@(\w+))?$/.exec(a); return m?"under "+(m[2]?m[2]+" ":"")+m[1]:a; };
-const reqText=e=>"Requires "+e.req.split("&").map(p=>p.split("|").map(reqName).join(" or ")).join(" and ");
+const reqFx = (st, a) => {
+  const m = /^fx:(.+?)(?:@(\w+))?$/.exec(a);
+  if (!m) return false;
+  const o = fxNamed(st, m[1]);
+  return !!o && (!m[2] || o.tier === m[2]);
+};
+const reqName = a => {
+  const m = /^fx:(.+?)(?:@(\w+))?$/.exec(a);
+  return m ? "under " + (m[2] ? m[2] + " " : "") + m[1] : a;
+};
+const reqText = e =>
+  "Requires " +
+  e.req
+    .split("&")
+    .map(p => p.split("|").map(reqName).join(" or "))
+    .join(" and ");
 // why a Characteristic is locked for st ("" = available)
-function lockReason(st,e,unlock){ if(e.b!=="Body"&&e.b!=="Soul") return "";
-  const g=genLock(st,e); if(g) return g;
-  if(e.s!=="Main"&&reqUnmet(st,e,unlock)) return reqText(e);
-  return ""; }
+function lockReason(st, e, unlock) {
+  if (e.b !== "Body" && e.b !== "Soul") return "";
+  const g = genLock(st, e);
+  if (g) return g;
+  if (e.s !== "Main" && reqUnmet(st, e, unlock)) return reqText(e);
+  return "";
+}
 // owned Characteristics that no longer qualify; removing one can lock others, so resolve in a dry run
-function lockedOwned(st){ const keep=st.chars.slice(), out=[];
-  for(let pass=0;pass<6;pass++){ const tmp=Object.assign({},st,{chars:keep.filter(o=>!out.includes(o))}); const un=anySecOf(tmp);
-    const bad=tmp.chars.filter(o=>{ const e=BYKEY[o.key]; return e&&o.on!==false&&!FORM_SHARED.includes(e.n)&&lockReason(tmp,e,un); });
-    if(!bad.length) break; out.push(...bad); }
-  return out; }
-let LOCK_BUSY=false;
-async function lockSweep(why){ if(LOCK_BUSY||!auto("lockSweep")) return; const bad=lockedOwned(ST); if(!bad.length) return; LOCK_BUSY=true;
-  try{ const names=bad.map(o=>BYKEY[o.key].n+" ("+lockReason(Object.assign({},ST,{chars:ST.chars.filter(x=>!bad.includes(x))}),BYKEY[o.key])+")");
-    if(await ask((why?why+"\n\n":"")+"These Characteristics no longer qualify:\n• "+names.join("\n• ")+"\n\nRemove them?","Remove")){ ST.chars=ST.chars.filter(o=>!bad.includes(o)); log("Removed Characteristics that no longer qualify",bad.map(o=>BYKEY[o.key].n).join(", ")); }
-    commit(); } finally{ LOCK_BUSY=false; } }
+function lockedOwned(st) {
+  const keep = st.chars.slice(),
+    out = [];
+  for (let pass = 0; pass < 6; pass++) {
+    const tmp = Object.assign({}, st, { chars: keep.filter(o => !out.includes(o)) });
+    const un = anySecOf(tmp);
+    const bad = tmp.chars.filter(o => {
+      const e = BYKEY[o.key];
+      return e && o.on !== false && !FORM_SHARED.includes(e.n) && lockReason(tmp, e, un);
+    });
+    if (!bad.length) break;
+    out.push(...bad);
+  }
+  return out;
+}
+let LOCK_BUSY = false;
+async function lockSweep(why) {
+  if (LOCK_BUSY || !auto("lockSweep")) return;
+  const bad = lockedOwned(ST);
+  if (!bad.length) return;
+  LOCK_BUSY = true;
+  try {
+    const names = bad.map(
+      o =>
+        BYKEY[o.key].n +
+        " (" +
+        lockReason(Object.assign({}, ST, { chars: ST.chars.filter(x => !bad.includes(x)) }), BYKEY[o.key]) +
+        ")"
+    );
+    if (
+      await ask(
+        (why ? why + "\n\n" : "") +
+          "These Characteristics no longer qualify:\n• " +
+          names.join("\n• ") +
+          "\n\nRemove them?",
+        "Remove"
+      )
+    ) {
+      ST.chars = ST.chars.filter(o => !bad.includes(o));
+      log("Removed Characteristics that no longer qualify", bad.map(o => BYKEY[o.key].n).join(", "));
+    }
+    commit();
+  } finally {
+    LOCK_BUSY = false;
+  }
+}

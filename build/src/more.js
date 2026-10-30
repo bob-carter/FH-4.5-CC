@@ -1,83 +1,444 @@
 // ======================= SHARED MECHANICS (formerly "remaining entries") =======================
 // Bonds, movement with companions, item / tech / form helpers, effects that resist once per turn, and the hook points
 // whose records came from here (turn start, damage, defence, targets, casting). The entries themselves are registry records.
-const TIERS5=["Minor","Moderate","Major","Monumental","Magnificent"];
-const tierN=t=>Math.max(0,TIERS5.indexOf(t));
-const isRanged=p=>/Ranged|Sharpshooter|Vacuum Blast|Think Fast/i.test((p.label||"")+" "+(p.using||""));
-const curTotalHP=st=>{ const c=computeFor(st); return c.parts.reduce((a,p)=>a+c.hpOf(p.n),0); };
-const pctOf=p=>p.pct!=null?p.pct:0.5;
-const pctMult=(p,arr)=>p>0.8?arr[0]:p>0.6?arr[1]:p>0.4?arr[2]:p>0.2?arr[3]:arr[4];
-function rollTotal(st,k){ const sC=computeFor(st); const d=sC.dice[k]||100, r=rnd(d); return {raw:r,dice:d,total:fl(r*((sC.rolls[k]||{}).factor||1))+((sC.rolls[k]||{}).add|0)}; }
+const TIERS5 = ["Minor", "Moderate", "Major", "Monumental", "Magnificent"];
+const tierN = t => Math.max(0, TIERS5.indexOf(t));
+const isRanged = p => /Ranged|Sharpshooter|Vacuum Blast|Think Fast/i.test((p.label || "") + " " + (p.using || ""));
+const curTotalHP = st => {
+  const c = computeFor(st);
+  return c.parts.reduce((a, p) => a + c.hpOf(p.n), 0);
+};
+const pctOf = p => (p.pct != null ? p.pct : 0.5);
+const pctMult = (p, arr) => (p > 0.8 ? arr[0] : p > 0.6 ? arr[1] : p > 0.4 ? arr[2] : p > 0.2 ? arr[3] : arr[4]);
+function rollTotal(st, k) {
+  const sC = computeFor(st);
+  const d = sC.dice[k] || 100,
+    r = rnd(d);
+  return { raw: r, dice: d, total: fl(r * ((sC.rolls[k] || {}).factor || 1)) + ((sC.rolls[k] || {}).add | 0) };
+}
 // a new character tab beside `near` (minions, duplicates, bodies)
-function spawnTab(st,near,side){ st.uid=uid(); st.incoming=[]; st.log=[]; st.prompts=[]; if(side) st.side=side; const s=migrate(st)||st; TABS.push(s); const g=groupOf(near); if(g) g.members.push(TAB_ID(s)); return s; }
-const removeTab=t=>{ const i=TABS.indexOf(t); if(i>=0) TABS.splice(i,1); ENC.groups.forEach(g=>g.members=g.members.filter(m=>m!==TAB_ID(t))); encNormalize(); };
+function spawnTab(st, near, side) {
+  st.uid = uid();
+  st.incoming = [];
+  st.log = [];
+  st.prompts = [];
+  if (side) st.side = side;
+  const s = migrate(st) || st;
+  TABS.push(s);
+  const g = groupOf(near);
+  if (g) g.members.push(TAB_ID(s));
+  return s;
+}
+const removeTab = t => {
+  const i = TABS.indexOf(t);
+  if (i >= 0) TABS.splice(i, 1);
+  ENC.groups.forEach(g => (g.members = g.members.filter(m => m !== TAB_ID(t))));
+  encNormalize();
+};
 // direct incoming roll built by hand (reflections, redirections, Magic Mimicry)
-function pushIncoming(to,from,o){ (to.incoming=to.incoming||[]).push(Object.assign({id:uid(),fromId:TAB_ID(from),from:tabName(from),done:[],tried:[],part:"Main Body",zone:"P",bstr:50},o)); }
+function pushIncoming(to, from, o) {
+  (to.incoming = to.incoming || []).push(
+    Object.assign(
+      {
+        id: uid(),
+        fromId: TAB_ID(from),
+        from: tabName(from),
+        done: [],
+        tried: [],
+        part: "Main Body",
+        zone: "P",
+        bstr: 50
+      },
+      o
+    )
+  );
+}
 
 // ======================= DEFENSIVE REACTIONS =======================
 
 // ======================= STATUS UPGRADES & NEW EFFECTS =======================
 // start of a turn (turnStart orders 20–21, in four bands around the shared steps): effects resisted once per turn
 // (Phantom Pain, Time Shift, Baleful Transformation, Possession, Meld, Aphrodisiac Fluid), Pain To Pleasure, Forced Bond, Voodoo Protection
-function moreTurnStart(st,notes){ const N=x=>{ if(x) notes.push(x); }; const sC=computeFor(st);
-  regFire("turnStart@20-20.1",st,notes);
+function moreTurnStart(st, notes) {
+  const N = x => {
+    if (x) notes.push(x);
+  };
+  const sC = computeFor(st);
+  regFire("turnStart@20-20.1", st, notes);
   // resist-once-per-turn effects: [effect name prefix, flag key holding the original roll]
-  [["Phantom Pain","phantomStr"],["Time Shift","resistStr"],["Baleful Transformation","resistStr"],["Possessed","resistStr"],["Meld","resistStr"],["Aphrodisiac Fluid","aphroFluid"]].forEach(([n,k])=>{ st.temps.filter(e=>e.name.startsWith(n)&&e.flags&&e.flags[k]).forEach(e=>{ const bonus=(e.bonus|0); const r=rollTotal(st,"RES").total+bonus; const need=n==="Meld"?50:e.flags[k];
-    if(r>=need){ if(n==="Baleful Transformation"&&!e.stage2){ e.stage2=1; e.mods={}; e.note="Special Effects removed; one more successful Resistance ends the Transformation"; N(n+": Resistance "+r+" vs "+need+": Special Effects removed"); return; } if(n==="Meld"&&r<90){ N("Meld: Resistance "+r+": not influenced this turn"); return; } removeEffect(st,e.id); N(n+": Resistance "+r+" vs "+need+": undone"); }
-    else { e.bonus=bonus+5; N(n+": Resistance "+r+" vs "+need+": failed (+5 next time)"); } }); });
-  regFire("turnStart@20.1-20.2",st,notes);
-  if(st.cur.ptp&&st.cur.ptp.length){ st.cur.ptp.forEach(d=>{ if(st===ST){ const R=ST.roll, keep={sovr:R.sovr,sovrD:R.sovrD}; R.sovr=true; R.sovrD=Math.max(1,d); N("Pain To Pleasure: "+sensAs(st,"NE",0,"Pain To Pleasure")); Object.assign(R,keep); } }); st.cur.ptp=[]; }
-  if(st.cur.fbond&&st.cur.fbond.length){ st.cur.fbond.forEach(f=>{ st.cur.mm=Math.max(0,st.cur.mm-(f.mana|0)); (f.temps||[]).forEach(t=>st.temps.push(Object.assign({},t,{id:uid(),src:"Forced Bond"}))); }); N("Forced Bond: shared Sensitivity results applied"); st.cur.fbond=[]; }
-  regFire("turnStart@20.2-20.25",st,notes);
-  { const vp=fxNamed(st,"Voodoo Protection (Protector)"); if(vp&&sC.parts.every(p=>sC.hpOf(p.n)<=0)){ endBond(st,"Voodoo Protection"); N("Voodoo Protection ended (Protector at 0 HP)"); } }
-  regFire("turnStart@20.25-21",st,notes); regFire("turnStart@21-45",st,notes); }
+  [
+    ["Phantom Pain", "phantomStr"],
+    ["Time Shift", "resistStr"],
+    ["Baleful Transformation", "resistStr"],
+    ["Possessed", "resistStr"],
+    ["Meld", "resistStr"],
+    ["Aphrodisiac Fluid", "aphroFluid"]
+  ].forEach(([n, k]) => {
+    st.temps
+      .filter(e => e.name.startsWith(n) && e.flags && e.flags[k])
+      .forEach(e => {
+        const bonus = e.bonus | 0;
+        const r = rollTotal(st, "RES").total + bonus;
+        const need = n === "Meld" ? 50 : e.flags[k];
+        if (r >= need) {
+          if (n === "Baleful Transformation" && !e.stage2) {
+            e.stage2 = 1;
+            e.mods = {};
+            e.note = "Special Effects removed; one more successful Resistance ends the Transformation";
+            N(n + ": Resistance " + r + " vs " + need + ": Special Effects removed");
+            return;
+          }
+          if (n === "Meld" && r < 90) {
+            N("Meld: Resistance " + r + ": not influenced this turn");
+            return;
+          }
+          removeEffect(st, e.id);
+          N(n + ": Resistance " + r + " vs " + need + ": undone");
+        } else {
+          e.bonus = bonus + 5;
+          N(n + ": Resistance " + r + " vs " + need + ": failed (+5 next time)");
+        }
+      });
+  });
+  regFire("turnStart@20.1-20.2", st, notes);
+  if (st.cur.ptp && st.cur.ptp.length) {
+    st.cur.ptp.forEach(d => {
+      if (st === ST) {
+        const R = ST.roll,
+          keep = { sovr: R.sovr, sovrD: R.sovrD };
+        R.sovr = true;
+        R.sovrD = Math.max(1, d);
+        N("Pain To Pleasure: " + sensAs(st, "NE", 0, "Pain To Pleasure"));
+        Object.assign(R, keep);
+      }
+    });
+    st.cur.ptp = [];
+  }
+  if (st.cur.fbond && st.cur.fbond.length) {
+    st.cur.fbond.forEach(f => {
+      st.cur.mm = Math.max(0, st.cur.mm - (f.mana | 0));
+      (f.temps || []).forEach(t => st.temps.push(Object.assign({}, t, { id: uid(), src: "Forced Bond" })));
+    });
+    N("Forced Bond: shared Sensitivity results applied");
+    st.cur.fbond = [];
+  }
+  regFire("turnStart@20.2-20.25", st, notes);
+  {
+    const vp = fxNamed(st, "Voodoo Protection (Protector)");
+    if (vp && sC.parts.every(p => sC.hpOf(p.n) <= 0)) {
+      endBond(st, "Voodoo Protection");
+      N("Voodoo Protection ended (Protector at 0 HP)");
+    }
+  }
+  regFire("turnStart@20.25-21", st, notes);
+  regFire("turnStart@21-45", st, notes);
+}
 
-const DEVOUR=["","Licking Lips / Labia Shut Tight","Partly Inside (Pleasure ×2)","Halfway Devoured (Pleasure ×2)","Pleasure ×3","Pleasure ×3 · their Attacks disabled","Full (Pleasure ×4)"];
-function devour(p,kind){ const n="Devoured ("+kind+")"; const o=fxNamed(ST,n); const s=Math.min(6,(o?o.stage|0:0)+1); if(o) removeEffect(ST,o.id); addEffect(ST,{name:n,src:p.from,stage:s,dis:s>=5?["ATT"]:[],flags:s>=6?{noMove:1,devoured:p.fromId}:{},note:"Stage "+s+": "+DEVOUR[s]}); return kind+" Stage "+s+": "+DEVOUR[s]; }
+const DEVOUR = [
+  "",
+  "Licking Lips / Labia Shut Tight",
+  "Partly Inside (Pleasure ×2)",
+  "Halfway Devoured (Pleasure ×2)",
+  "Pleasure ×3",
+  "Pleasure ×3 · their Attacks disabled",
+  "Full (Pleasure ×4)"
+];
+function devour(p, kind) {
+  const n = "Devoured (" + kind + ")";
+  const o = fxNamed(ST, n);
+  const s = Math.min(6, (o ? o.stage | 0 : 0) + 1);
+  if (o) removeEffect(ST, o.id);
+  addEffect(ST, {
+    name: n,
+    src: p.from,
+    stage: s,
+    dis: s >= 5 ? ["ATT"] : [],
+    flags: s >= 6 ? { noMove: 1, devoured: p.fromId } : {},
+    note: "Stage " + s + ": " + DEVOUR[s]
+  });
+  return kind + " Stage " + s + ": " + DEVOUR[s];
+}
 
-function sizeShift(t,tier,dir){ const i=tierN(tier), x=dir>0?[2,3,4,5,5][i]:[2,3,4,5,6][i]; const opp=dir>0?"Miniaturize":"Embiggen"; const o=fxNamed(t,opp); if(o&&tierN(o.tier)<=i){ removeEffect(t,o.id); return opp+" neutralised"; }
-  t.temps=t.temps.filter(e=>e.name!==(dir>0?"Embiggen":"Miniaturize")); const mods=dir>0?{"HP*":x,"MM*":x,"MR/":x}:{"HP/":x,"MM/":x,"MR*":x}; let extra="";
-  addEffect(t,{name:dir>0?"Embiggen":"Miniaturize",src:tabName(ST),tier,mods,flags:Object.assign({heightShift:dir*(i+1)},i===4?(dir>0?{bigMax:1}:{miniMax:1}):{}),note:(dir>0?"Bigger":"Smaller")+" ("+tier+"): Height Characteristic bonuses ×"+x+"; listed Heights disabled"+(i===4?(dir>0?"; Super Giant":"; Super Mini"):"")});
-  if(!regFirst("resizeKeep",t,"all")){ if(i>=2){ if(dir>0){ t.clothes.forEach(c=>{ for(const p in c.parts) c.parts[p].cd=0; }); extra=" · clothing torn apart"; } else { t.items.slice().forEach(o=>{ if(!/Enchanted/.test(BYKEY[o.key]&&BYKEY[o.key].n||"")) itemDrop(t,o,"shrank"); }); extra=" · items dropped"; } }
-    else if(i===1){ t.clothes.forEach(c=>{ if(c.layer==="Armor"&&!regFirst("resizeKeep",t,"armor")){ if(dir>0) for(const p in c.parts) c.parts[p].cd=0; else c.eq=false; } }); extra=" · Armor "+(dir>0?"broken":"dropped"); } }
-  return tabName(t)+(dir>0?" grows":" shrinks")+" ("+tier+")"+extra; }
+function sizeShift(t, tier, dir) {
+  const i = tierN(tier),
+    x = dir > 0 ? [2, 3, 4, 5, 5][i] : [2, 3, 4, 5, 6][i];
+  const opp = dir > 0 ? "Miniaturize" : "Embiggen";
+  const o = fxNamed(t, opp);
+  if (o && tierN(o.tier) <= i) {
+    removeEffect(t, o.id);
+    return opp + " neutralised";
+  }
+  t.temps = t.temps.filter(e => e.name !== (dir > 0 ? "Embiggen" : "Miniaturize"));
+  const mods = dir > 0 ? { "HP*": x, "MM*": x, "MR/": x } : { "HP/": x, "MM/": x, "MR*": x };
+  let extra = "";
+  addEffect(t, {
+    name: dir > 0 ? "Embiggen" : "Miniaturize",
+    src: tabName(ST),
+    tier,
+    mods,
+    flags: Object.assign({ heightShift: dir * (i + 1) }, i === 4 ? (dir > 0 ? { bigMax: 1 } : { miniMax: 1 }) : {}),
+    note:
+      (dir > 0 ? "Bigger" : "Smaller") +
+      " (" +
+      tier +
+      "): Height Characteristic bonuses ×" +
+      x +
+      "; listed Heights disabled" +
+      (i === 4 ? (dir > 0 ? "; Super Giant" : "; Super Mini") : "")
+  });
+  if (!regFirst("resizeKeep", t, "all")) {
+    if (i >= 2) {
+      if (dir > 0) {
+        t.clothes.forEach(c => {
+          for (const p in c.parts) c.parts[p].cd = 0;
+        });
+        extra = " · clothing torn apart";
+      } else {
+        t.items.slice().forEach(o => {
+          if (!/Enchanted/.test((BYKEY[o.key] && BYKEY[o.key].n) || "")) itemDrop(t, o, "shrank");
+        });
+        extra = " · items dropped";
+      }
+    } else if (i === 1) {
+      t.clothes.forEach(c => {
+        if (c.layer === "Armor" && !regFirst("resizeKeep", t, "armor")) {
+          if (dir > 0) for (const p in c.parts) c.parts[p].cd = 0;
+          else c.eq = false;
+        }
+      });
+      extra = " · Armor " + (dir > 0 ? "broken" : "dropped");
+    }
+  }
+  return tabName(t) + (dir > 0 ? " grows" : " shrinks") + " (" + tier + ")" + extra;
+}
 
 // ======================= MOVEMENT =======================
 // voluntary moves drag Followers, Carried allies and Dragged opponents along
-function moveCompanions(st,gid){ const out=[]; const g=ENC.groups.find(x=>x.id===gid)||groupOf(st);
-  TABS.forEach(t=>{ if(t===st) return; const f=fxNamed(t,"Following"); if(f&&f.flags.follow===TAB_ID(st)){ BC_VOLUNTARY++; try{ placeInRaw(t,(groupOf(st)||{}).id); } finally{ BC_VOLUNTARY--; } out.push(tabName(t)+" follows"); }
-    const c=fxNamed(t,"Carried"); if(c&&c.flags.carriedBy===TAB_ID(st)){ BC_VOLUNTARY++; try{ placeInRaw(t,(groupOf(st)||{}).id); } finally{ BC_VOLUNTARY--; } out.push(tabName(t)+" is carried along"); } });
-  out.push(...regFire("companions",st,g).flat().filter(x=>typeof x==="string"));
-  if(out.length) st.log.unshift({title:"Moved together",body:out.join(" · "),turn:st.cur.turn,t:Date.now()}); }
-let placeInRaw=null;
-{ const pi=placeIn; placeInRaw=pi; placeIn=function(st,gid){ const r=pi(st,gid); if(BC_VOLUNTARY===1&&!st._moving){ st._moving=1; try{ moveCompanions(st,gid); } finally{ delete st._moving; } } return r; }; }
+function moveCompanions(st, gid) {
+  const out = [];
+  const g = ENC.groups.find(x => x.id === gid) || groupOf(st);
+  TABS.forEach(t => {
+    if (t === st) return;
+    const f = fxNamed(t, "Following");
+    if (f && f.flags.follow === TAB_ID(st)) {
+      BC_VOLUNTARY++;
+      try {
+        placeInRaw(t, (groupOf(st) || {}).id);
+      } finally {
+        BC_VOLUNTARY--;
+      }
+      out.push(tabName(t) + " follows");
+    }
+    const c = fxNamed(t, "Carried");
+    if (c && c.flags.carriedBy === TAB_ID(st)) {
+      BC_VOLUNTARY++;
+      try {
+        placeInRaw(t, (groupOf(st) || {}).id);
+      } finally {
+        BC_VOLUNTARY--;
+      }
+      out.push(tabName(t) + " is carried along");
+    }
+  });
+  out.push(
+    ...regFire("companions", st, g)
+      .flat()
+      .filter(x => typeof x === "string")
+  );
+  if (out.length) st.log.unshift({ title: "Moved together", body: out.join(" · "), turn: st.cur.turn, t: Date.now() });
+}
+let placeInRaw = null;
+{
+  const pi = placeIn;
+  placeInRaw = pi;
+  placeIn = function (st, gid) {
+    const r = pi(st, gid);
+    if (BC_VOLUNTARY === 1 && !st._moving) {
+      st._moving = 1;
+      try {
+        moveCompanions(st, gid);
+      } finally {
+        delete st._moving;
+      }
+    }
+    return r;
+  };
+}
 
 // ======================= LINKED CHARACTERS (bonds) =======================
-const BOND_KINDS={"Empathy Protection":"Protector","Share":"","Voodoo Protection":"Protector","Voodoo Karma":"Victim","Wordless Connection":"","Pain To Pleasure":"Victim","Forced Bond":"","Intertwined Stars":""};
-function bondsOf(st,kind){ return (ENC.bonds||[]).filter(b=>(!kind||b.kind===kind)&&b.members.includes(TAB_ID(st))); }
-function endBond(st,kind){ ENC.bonds=(ENC.bonds||[]).filter(b=>!(b.kind===kind&&b.members.includes(TAB_ID(st)))); TABS.forEach(t=>{ t.temps=t.temps.filter(e=>!e.name.startsWith(kind)); if(kind==="Intertwined Stars") t.traits=t.traits.filter(o=>o.copied!=="Intertwined Stars"); }); }
+const BOND_KINDS = {
+  "Empathy Protection": "Protector",
+  "Share": "",
+  "Voodoo Protection": "Protector",
+  "Voodoo Karma": "Victim",
+  "Wordless Connection": "",
+  "Pain To Pleasure": "Victim",
+  "Forced Bond": "",
+  "Intertwined Stars": ""
+};
+function bondsOf(st, kind) {
+  return (ENC.bonds || []).filter(b => (!kind || b.kind === kind) && b.members.includes(TAB_ID(st)));
+}
+function endBond(st, kind) {
+  ENC.bonds = (ENC.bonds || []).filter(b => !(b.kind === kind && b.members.includes(TAB_ID(st))));
+  TABS.forEach(t => {
+    t.temps = t.temps.filter(e => !e.name.startsWith(kind));
+    if (kind === "Intertwined Stars") t.traits = t.traits.filter(o => o.copied !== "Intertwined Stars");
+  });
+}
 // the bond Spells share one effect
-const bondSpell=k=>t=>{ if(t===ST) return "choose another character"; ENC.bonds=(ENC.bonds||[]).filter(b=>!(b.kind===k&&b.members.includes(TAB_ID(t)))); const role=BOND_KINDS[k];
-  ENC.bonds.push({kind:k,members:[TAB_ID(ST),TAB_ID(t)],special:role?TAB_ID(role==="Protector"?ST:t):null,by:TAB_ID(ST)}); if(k==="Voodoo Protection") ENC.bonds=ENC.bonds.filter(b=>!(b.kind==="Voodoo Karma"&&b.members.includes(TAB_ID(t))));
-  [ST,t].forEach(x=>addEffect(x,{name:k+(role?" ("+(TAB_ID(x)===ENC.bonds[ENC.bonds.length-1].special?role:"bonded")+")":""),src:tabName(ST),note:"Bonded with "+tabName(x===ST?t:ST)}));
-  if(k==="Intertwined Stars"){ const cp=(a,b)=>a.traits.forEach(o=>{ if(!o.copied&&!b.traits.some(x=>x.key===o.key)) b.traits.push({id:uid(),key:o.key,tier:o.tier|0,tier2:0,v:0,k:{},c:{},on:true,copied:"Intertwined Stars",free:true}); }); cp(ST,t); cp(t,ST); }
-  if(k==="Wordless Connection") [ST,t].forEach(x=>{ const e=fxNamed(x,k); if(e) e.flags={telepathy:1}; });
-  return k+": "+tabName(ST)+" and "+tabName(t)+(role?" ("+(role==="Protector"?tabName(ST):tabName(t))+" is the "+role+")":""); };
+const bondSpell = k => t => {
+  if (t === ST) return "choose another character";
+  ENC.bonds = (ENC.bonds || []).filter(b => !(b.kind === k && b.members.includes(TAB_ID(t))));
+  const role = BOND_KINDS[k];
+  ENC.bonds.push({
+    kind: k,
+    members: [TAB_ID(ST), TAB_ID(t)],
+    special: role ? TAB_ID(role === "Protector" ? ST : t) : null,
+    by: TAB_ID(ST)
+  });
+  if (k === "Voodoo Protection")
+    ENC.bonds = ENC.bonds.filter(b => !(b.kind === "Voodoo Karma" && b.members.includes(TAB_ID(t))));
+  [ST, t].forEach(x =>
+    addEffect(x, {
+      name: k + (role ? " (" + (TAB_ID(x) === ENC.bonds[ENC.bonds.length - 1].special ? role : "bonded") + ")" : ""),
+      src: tabName(ST),
+      note: "Bonded with " + tabName(x === ST ? t : ST)
+    })
+  );
+  if (k === "Intertwined Stars") {
+    const cp = (a, b) =>
+      a.traits.forEach(o => {
+        if (!o.copied && !b.traits.some(x => x.key === o.key))
+          b.traits.push({
+            id: uid(),
+            key: o.key,
+            tier: o.tier | 0,
+            tier2: 0,
+            v: 0,
+            k: {},
+            c: {},
+            on: true,
+            copied: "Intertwined Stars",
+            free: true
+          });
+      });
+    cp(ST, t);
+    cp(t, ST);
+  }
+  if (k === "Wordless Connection")
+    [ST, t].forEach(x => {
+      const e = fxNamed(x, k);
+      if (e) e.flags = { telepathy: 1 };
+    });
+  return (
+    k +
+    ": " +
+    tabName(ST) +
+    " and " +
+    tabName(t) +
+    (role ? " (" + (role === "Protector" ? tabName(ST) : tabName(t)) + " is the " + role + ")" : "")
+  );
+};
 // damage on an accepted hit (ST = target): Voodoo Protection moves it, Voodoo Karma mirrors it, Pain To Pleasure queues a roll
-function bondDamage(p,part,d){ if(!(d>0)) return {d,txt:""}; let txt="";
-  for(const b of bondsOf(ST,"Voodoo Protection")){ const P=tabOf(b.special); if(P&&P!==ST){ const pC=computeFor(P); const pp=pC.parts.some(x=>x.n===part)&&pC.hpOf(part)>0?part:"Main Body"; P.hp[pp]=Math.max(0,pC.hpOf(pp)-d); txt+=" · Voodoo Protection: "+tabName(P)+" takes it ("+pp+" −"+d+")"; d=0; break; } }
-  if(d>0) for(const b of bondsOf(ST,"Voodoo Karma")){ const V=tabOf(b.special); if(V&&V!==ST){ const vC=computeFor(V); const vp=vC.parts.some(x=>x.n===part)&&vC.hpOf(part)>0?part:"Main Body"; V.hp[vp]=Math.max(0,vC.hpOf(vp)-d); txt+=" · Voodoo Karma: "+tabName(V)+" "+vp+" −"+d; } }
-  for(const b of bondsOf(ST,"Pain To Pleasure")){ if(b.special!==TAB_ID(ST)) continue; b.members.filter(m=>m!==TAB_ID(ST)).map(tabOf).filter(Boolean).forEach(r=>{ (r.cur.ptp=r.cur.ptp||[]).push(Math.max(1,p.dmg|0)); txt+=" · Pain To Pleasure: "+tabName(r)+" rolls next turn"; }); }
-  return {d,txt}; }
+function bondDamage(p, part, d) {
+  if (!(d > 0)) return { d, txt: "" };
+  let txt = "";
+  for (const b of bondsOf(ST, "Voodoo Protection")) {
+    const P = tabOf(b.special);
+    if (P && P !== ST) {
+      const pC = computeFor(P);
+      const pp = pC.parts.some(x => x.n === part) && pC.hpOf(part) > 0 ? part : "Main Body";
+      P.hp[pp] = Math.max(0, pC.hpOf(pp) - d);
+      txt += " · Voodoo Protection: " + tabName(P) + " takes it (" + pp + " −" + d + ")";
+      d = 0;
+      break;
+    }
+  }
+  if (d > 0)
+    for (const b of bondsOf(ST, "Voodoo Karma")) {
+      const V = tabOf(b.special);
+      if (V && V !== ST) {
+        const vC = computeFor(V);
+        const vp = vC.parts.some(x => x.n === part) && vC.hpOf(part) > 0 ? part : "Main Body";
+        V.hp[vp] = Math.max(0, vC.hpOf(vp) - d);
+        txt += " · Voodoo Karma: " + tabName(V) + " " + vp + " −" + d;
+      }
+    }
+  for (const b of bondsOf(ST, "Pain To Pleasure")) {
+    if (b.special !== TAB_ID(ST)) continue;
+    b.members
+      .filter(m => m !== TAB_ID(ST))
+      .map(tabOf)
+      .filter(Boolean)
+      .forEach(r => {
+        (r.cur.ptp = r.cur.ptp || []).push(Math.max(1, p.dmg | 0));
+        txt += " · Pain To Pleasure: " + tabName(r) + " rolls next turn";
+      });
+  }
+  return { d, txt };
+}
 // Sensitivity Rolls: Empathy Protection redirects; Forced Bond spreads
-function bondSensRedirect(label,zone,extra){ for(const b of bondsOf(ST,"Empathy Protection")){ const P=tabOf(b.special); if(P&&P!==ST){ const r=sensAs(P,zone,extra,"Empathy Protection ("+tabName(ST)+")"); log("Empathy Protection",tabName(P)+" takes the Sensitivity Roll: "+r); return true; } } return false; }
-function bondSensSpread(total,mana){ const out=[]; bondsOf(ST,"Forced Bond").forEach(b=>b.members.filter(m=>m!==TAB_ID(ST)).map(tabOf).filter(Boolean).forEach(t=>{ const r=rollTotal(t,"RES").total; if(r<total){ (t.cur.fbond=t.cur.fbond||[]).push({mana,temps:ST.temps.filter(x=>x.fromSens&&x.src==="Sensitivity "+total).map(x=>({name:x.name,mods:x.mods,turns:x.turns,next:x.next}))}); out.push(tabName(t)+" fails ("+r+")"); } else out.push(tabName(t)+" resists ("+r+")"); })); return out.length?"Forced Bond: "+out.join(", "):""; }
+function bondSensRedirect(label, zone, extra) {
+  for (const b of bondsOf(ST, "Empathy Protection")) {
+    const P = tabOf(b.special);
+    if (P && P !== ST) {
+      const r = sensAs(P, zone, extra, "Empathy Protection (" + tabName(ST) + ")");
+      log("Empathy Protection", tabName(P) + " takes the Sensitivity Roll: " + r);
+      return true;
+    }
+  }
+  return false;
+}
+function bondSensSpread(total, mana) {
+  const out = [];
+  bondsOf(ST, "Forced Bond").forEach(b =>
+    b.members
+      .filter(m => m !== TAB_ID(ST))
+      .map(tabOf)
+      .filter(Boolean)
+      .forEach(t => {
+        const r = rollTotal(t, "RES").total;
+        if (r < total) {
+          (t.cur.fbond = t.cur.fbond || []).push({
+            mana,
+            temps: ST.temps
+              .filter(x => x.fromSens && x.src === "Sensitivity " + total)
+              .map(x => ({ name: x.name, mods: x.mods, turns: x.turns, next: x.next }))
+          });
+          out.push(tabName(t) + " fails (" + r + ")");
+        } else out.push(tabName(t) + " resists (" + r + ")");
+      })
+  );
+  return out.length ? "Forced Bond: " + out.join(", ") : "";
+}
 // Share: effects and Status Effects spread to everyone bonded
-{ const ae=addEffect; addEffect=function(st,e){ const r=ae(st,e); if(e&&!e._shared&&st&&st.temps&&!/^(Share|Empathy|Voodoo|Wordless|Pain To|Forced Bond|Intertwined)/.test(e.name||"")) bondsOf(st,"Share").forEach(b=>b.members.filter(m=>m!==TAB_ID(st)).map(tabOf).filter(Boolean).forEach(t=>ae(t,Object.assign({},e,{_shared:1,id:undefined,src:(e.src||"")+" (Share)"})))); return r; }; }
+{
+  const ae = addEffect;
+  addEffect = function (st, e) {
+    const r = ae(st, e);
+    if (
+      e &&
+      !e._shared &&
+      st &&
+      st.temps &&
+      !/^(Share|Empathy|Voodoo|Wordless|Pain To|Forced Bond|Intertwined)/.test(e.name || "")
+    )
+      bondsOf(st, "Share").forEach(b =>
+        b.members
+          .filter(m => m !== TAB_ID(st))
+          .map(tabOf)
+          .filter(Boolean)
+          .forEach(t => ae(t, Object.assign({}, e, { _shared: 1, id: undefined, src: (e.src || "") + " (Share)" })))
+      );
+    return r;
+  };
+}
 
 // ======================= CASTING OPTIONS =======================
 // characters Sacratus hits harder (the Sacratus record's imbue and damage)
-const UNHOLY=["Undead","Demonic"], unholy=st=>fallenMG(st)||UNHOLY.some(n=>hasName(st,n));   // and a Fallen Magical Girl
+const UNHOLY = ["Undead", "Demonic"],
+  unholy = st => fallenMG(st) || UNHOLY.some(n => hasName(st, n)); // and a Fallen Magical Girl
 
 // ======================= ITEMS =======================
 // Held items sit on a limb (o.slot): an Arm, Tail, Long Tongue or Tentacle (Legs with rule legWeapons, the mouth with mouthWeapon), one item
@@ -86,191 +447,791 @@ const UNHOLY=["Undead","Demonic"], unholy=st=>fallenMG(st)||UNHOLY.some(n=>hasNa
 // Records add slots of their own (heldSlots → [{slot, multi: any number of items, dropOn: body part, noWeight}]).
 // Binding the limb or damaging it drops the item (a Shield only when bound or brought to 0 HP; Block never drops its item; a hit through
 // armor only at 0 HP); so does damaging a held item. A record slot's items drop when its dropOn part takes a successful Attack or Grapple.
-function heldExtra(st){ return REG_N&&st?[].concat(...regFire("heldSlots",st).filter(Array.isArray)):[]; }
-const extraOf=(st,s)=>!!s&&heldExtra(st).find(x=>x.slot===s)||null;
-function heldLimbs(st,c){ c=c||computeFor(st); return c.parts.filter(p=>/Arm|Tail|Tentacle|Tongue/.test(p.n)).map(p=>p.n).sort((a,b)=>(/Right Arm/.test(b)?1:0)-(/Right Arm/.test(a)?1:0))
-  .concat(regRule(st,"legWeapons")?c.parts.filter(p=>/Leg/.test(p.n)).map(p=>p.n):[]).concat(regRule(st,"mouthWeapon")&&!c.flags.mouthShut&&c.parts.some(p=>p.n==="Head")?["Head (Mouthful)"]:[]).concat(heldExtra(st).map(x=>x.slot)); }
+function heldExtra(st) {
+  return REG_N && st ? [].concat(...regFire("heldSlots", st).filter(Array.isArray)) : [];
+}
+const extraOf = (st, s) => (!!s && heldExtra(st).find(x => x.slot === s)) || null;
+function heldLimbs(st, c) {
+  c = c || computeFor(st);
+  return c.parts
+    .filter(p => /Arm|Tail|Tentacle|Tongue/.test(p.n))
+    .map(p => p.n)
+    .sort((a, b) => (/Right Arm/.test(b) ? 1 : 0) - (/Right Arm/.test(a) ? 1 : 0))
+    .concat(regRule(st, "legWeapons") ? c.parts.filter(p => /Leg/.test(p.n)).map(p => p.n) : [])
+    .concat(
+      regRule(st, "mouthWeapon") && !c.flags.mouthShut && c.parts.some(p => p.n === "Head") ? ["Head (Mouthful)"] : []
+    )
+    .concat(heldExtra(st).map(x => x.slot));
+}
 // the pairs of arms an item held in two Arms can take
-function armPairs(c){ const A=c.parts.filter(p=>/Arm/.test(p.n)).map(p=>p.n), L=[]; if(A.includes("Left Arm")&&A.includes("Right Arm")) L.push("Both Arms");
-  const X=A.filter(n=>!/^(Left|Right) Arm$/.test(n)); for(let i=0;i+1<X.length;i+=2) L.push(X[i]+" + "+X[i+1]); return L; }
-const isHeldItem=o=>{ const e=o&&BYKEY[o.key]; return !!(e&&itemProps(e,o).held); };
-const twoHanded=o=>{ const e=BYKEY[o.key], t=e&&tierOf(e,o,1); return !!(t&&t[5]&&t[5].hands===2); };
-const bothArmsItem=o=>!!(BYKEY[o.key]&&(itemRec(BYKEY[o.key]).twoArms||twoHanded(o)));
+function armPairs(c) {
+  const A = c.parts.filter(p => /Arm/.test(p.n)).map(p => p.n),
+    L = [];
+  if (A.includes("Left Arm") && A.includes("Right Arm")) L.push("Both Arms");
+  const X = A.filter(n => !/^(Left|Right) Arm$/.test(n));
+  for (let i = 0; i + 1 < X.length; i += 2) L.push(X[i] + " + " + X[i + 1]);
+  return L;
+}
+const isHeldItem = o => {
+  const e = o && BYKEY[o.key];
+  return !!(e && itemProps(e, o).held);
+};
+const twoHanded = o => {
+  const e = BYKEY[o.key],
+    t = e && tierOf(e, o, 1);
+  return !!(t && t[5] && t[5].hands === 2);
+};
+const bothArmsItem = o => !!(BYKEY[o.key] && (itemRec(BYKEY[o.key]).twoArms || twoHanded(o)));
 // the body parts a held item's slot stands for (the mouth counts as the Head)
-const slotParts=s=>!s?[]:s==="Both Arms"?["Left Arm","Right Arm"]:s==="Head (Mouthful)"?["Head"]:/ \+ /.test(s)?s.split(" + "):[s];
-const heldNow=st=>(st.items||[]).filter(o=>itemActive(o)&&isHeldItem(o));
-function heldOn(st,part){ return heldNow(st).filter(o=>slotParts(o.slot).includes(part)||o.slot===part); }
+const slotParts = s =>
+  !s
+    ? []
+    : s === "Both Arms"
+      ? ["Left Arm", "Right Arm"]
+      : s === "Head (Mouthful)"
+        ? ["Head"]
+        : / \+ /.test(s)
+          ? s.split(" + ")
+          : [s];
+const heldNow = st => (st.items || []).filter(o => itemActive(o) && isHeldItem(o));
+function heldOn(st, part) {
+  return heldNow(st).filter(o => slotParts(o.slot).includes(part) || o.slot === part);
+}
 // the slots o can take now: limbs that exist, aren't bound and hold nothing else (a multi record slot takes any number)
-function heldChoices(st,o,c){ c=c||computeFor(st); const X=heldExtra(st), xs=s=>X.find(y=>y.slot===s);
-  const ok=s=>!!xs(s)||slotParts(s).every(p=>c.parts.some(x=>x.n===p)&&(s==="Head (Mouthful)"||!(st.bound||{})[p]));
-  const used=new Set(); heldNow(st).filter(x=>x!==o&&!(xs(x.slot)||{}).multi).forEach(x=>{ used.add(x.slot); slotParts(x.slot).forEach(p=>used.add(p)); });
-  const L=bothArmsItem(o)?armPairs(c).concat(X.map(x=>x.slot)):heldLimbs(st,c); return L.filter(s=>ok(s)&&((xs(s)||{}).multi||!used.has(s)&&!slotParts(s).some(p=>used.has(p)))); }
+function heldChoices(st, o, c) {
+  c = c || computeFor(st);
+  const X = heldExtra(st),
+    xs = s => X.find(y => y.slot === s);
+  const ok = s =>
+    !!xs(s) ||
+    slotParts(s).every(p => c.parts.some(x => x.n === p) && (s === "Head (Mouthful)" || !(st.bound || {})[p]));
+  const used = new Set();
+  heldNow(st)
+    .filter(x => x !== o && !(xs(x.slot) || {}).multi)
+    .forEach(x => {
+      used.add(x.slot);
+      slotParts(x.slot).forEach(p => used.add(p));
+    });
+  const L = bothArmsItem(o) ? armPairs(c).concat(X.map(x => x.slot)) : heldLimbs(st, c);
+  return L.filter(s => ok(s) && ((xs(s) || {}).multi || (!used.has(s) && !slotParts(s).some(p => used.has(p)))));
+}
 // give a held item a limb (keeps a valid one); "" or why it can't be held
-function heldAssign(st,o,c){ if(!isHeldItem(o)) return ""; c=c||computeFor(st);
-  if(twoHanded(o)){ const n=heldNow(st).filter(x=>x!==o&&twoHanded(x)&&x.slot&&!extraOf(st,x.slot)).length, mx=regRule(st,"multiArmed")?Math.max(1,armPairs(c).length):1; if(n>=mx) return mx>1?"Every pair of Arms already holds a Two-Handed Weapon":"Only one Two-Handed Weapon can be equipped at a time"; }
-  const ch=heldChoices(st,o,c); if(o.slot&&ch.includes(o.slot)) return ""; if(!ch.length) return bothArmsItem(o)?itemName(o)+" needs two free Arms":"No free Arm, Tail, Long Tongue or Tentacle to hold "+itemName(o); o.slot=ch[0]; return ""; }
+function heldAssign(st, o, c) {
+  if (!isHeldItem(o)) return "";
+  c = c || computeFor(st);
+  if (twoHanded(o)) {
+    const n = heldNow(st).filter(x => x !== o && twoHanded(x) && x.slot && !extraOf(st, x.slot)).length,
+      mx = regRule(st, "multiArmed") ? Math.max(1, armPairs(c).length) : 1;
+    if (n >= mx)
+      return mx > 1
+        ? "Every pair of Arms already holds a Two-Handed Weapon"
+        : "Only one Two-Handed Weapon can be equipped at a time";
+  }
+  const ch = heldChoices(st, o, c);
+  if (o.slot && ch.includes(o.slot)) return "";
+  if (!ch.length)
+    return bothArmsItem(o)
+      ? itemName(o) + " needs two free Arms"
+      : "No free Arm, Tail, Long Tongue or Tentacle to hold " + itemName(o);
+  o.slot = ch[0];
+  return "";
+}
 // the picker: free slots, plus limbs another one-limb item holds (picking one swaps the two)
-function heldPicker(st,o,c){ c=c||computeFor(st); const L=heldChoices(st,o,c).map(s=>[s,s]); if(o.slot&&!L.some(x=>x[0]===o.slot)) L.unshift([o.slot,o.slot]);
-  if(!bothArmsItem(o)&&o.slot&&!extraOf(st,o.slot)) heldNow(st).filter(x=>x!==o&&x.slot&&!bothArmsItem(x)&&!extraOf(st,x.slot)&&!L.some(y=>y[0]===x.slot)&&!(st.bound||{})[x.slot]).forEach(x=>L.push([x.slot,x.slot+" (swap with "+itemName(x)+")"]));
-  return L; }
+function heldPicker(st, o, c) {
+  c = c || computeFor(st);
+  const L = heldChoices(st, o, c).map(s => [s, s]);
+  if (o.slot && !L.some(x => x[0] === o.slot)) L.unshift([o.slot, o.slot]);
+  if (!bothArmsItem(o) && o.slot && !extraOf(st, o.slot))
+    heldNow(st)
+      .filter(
+        x =>
+          x !== o &&
+          x.slot &&
+          !bothArmsItem(x) &&
+          !extraOf(st, x.slot) &&
+          !L.some(y => y[0] === x.slot) &&
+          !(st.bound || {})[x.slot]
+      )
+      .forEach(x => L.push([x.slot, x.slot + " (swap with " + itemName(x) + ")"]));
+  return L;
+}
 // o was moved onto a limb another item holds: that item takes the limb o left
-function heldSwap(st,o){ if(extraOf(st,o.slot)) return; const x=heldNow(st).find(y=>y!==o&&y.slot===o.slot); if(x){ delete x.slot; heldAssign(st,x); } }
+function heldSwap(st, o) {
+  if (extraOf(st, o.slot)) return;
+  const x = heldNow(st).find(y => y !== o && y.slot === o.slot);
+  if (x) {
+    delete x.slot;
+    heldAssign(st, x);
+  }
+}
 // a dropped item lies on the ground at its holder's Position (pileDrop; a materialized one vanishes instead)
-function itemDrop(st,o,why){ o.eq=false; o.dropped=true; itemEvent(st,o,"dropped"); const g=st.items.includes(o)&&pileDrop(st,o,why); return g?" in "+groupLabel(g):""; }
-function heldDropOne(st,o,why){ if(st.id.type==="Enemy"&&st.enemy&&st.enemy.horde) return itemName(o)+" stays Equipped (an Enemy Horde only unequips its own items)"; return itemName(o)+" dropped ("+why+")"+itemDrop(st,o,why); }
+function itemDrop(st, o, why) {
+  o.eq = false;
+  o.dropped = true;
+  itemEvent(st, o, "dropped");
+  const g = st.items.includes(o) && pileDrop(st, o, why);
+  return g ? " in " + groupLabel(g) : "";
+}
+function heldDropOne(st, o, why) {
+  if (st.id.type === "Enemy" && st.enemy && st.enemy.horde)
+    return itemName(o) + " stays Equipped (an Enemy Horde only unequips its own items)";
+  return itemName(o) + " dropped (" + why + ")" + itemDrop(st, o, why);
+}
 // the limb took damage: what it holds is dropped (a Shield, or any item when the hit came through armor, only at 0 HP; Block keeps its item)
-function heldHitDrop(st,part,keep,zeroOnly){ const c=computeFor(st); return heldOn(st,part).filter(o=>o.id!==keep&&(!itemIs(o,"shield")&&!zeroOnly||c.hpOf(part)<=0)).map(o=>" · "+heldDropOne(st,o,part+" hit")).join(""); }
-function heldBoundDrop(st,part){ return heldOn(st,part).map(o=>" · "+heldDropOne(st,o,part+" bound")).join(""); }
+function heldHitDrop(st, part, keep, zeroOnly) {
+  const c = computeFor(st);
+  return heldOn(st, part)
+    .filter(o => o.id !== keep && ((!itemIs(o, "shield") && !zeroOnly) || c.hpOf(part) <= 0))
+    .map(o => " · " + heldDropOne(st, o, part + " hit"))
+    .join("");
+}
+function heldBoundDrop(st, part) {
+  return heldOn(st, part)
+    .map(o => " · " + heldDropOne(st, o, part + " bound"))
+    .join("");
+}
 // a successful Attack or Grapple on a body part: record slots that drop then (dropOn)
-function heldTargetDrop(st,part){ const X=heldExtra(st).filter(x=>x.dropOn===part).map(x=>x.slot); return X.length?heldNow(st).filter(o=>X.includes(o.slot)).map(o=>" · "+heldDropOne(st,o,part+" hit")).join(""):""; }
+function heldTargetDrop(st, part) {
+  const X = heldExtra(st)
+    .filter(x => x.dropOn === part)
+    .map(x => x.slot);
+  return X.length
+    ? heldNow(st)
+        .filter(o => X.includes(o.slot))
+        .map(o => " · " + heldDropOne(st, o, part + " hit"))
+        .join("")
+    : "";
+}
 // after each change: held items get a limb; a bound limb drops what it holds (damage drops at the hit: heldHitDrop)
-function heldSweep(st){ if(!st||!st.items||!st.items.length) return; const c=computeFor(st), out=[], put=[];
-  heldNow(st).forEach(o=>{ if(extraOf(st,o.slot)) return; const P=slotParts(o.slot); if(o.slot&&P.every(p=>c.parts.some(x=>x.n===p))){ const b=P.find(p=>o.slot!=="Head (Mouthful)"&&(st.bound||{})[p]); if(b) out.push(heldDropOne(st,o,b+" bound")); return; }
-    const was=o.slot; delete o.slot; const why=heldAssign(st,o,c); if(why){ o.eq=false; delete o.slot; itemEvent(st,o,"unequip"); put.push(itemName(o)+(was?" (was in "+was+")":"")); } });
-  if(out.length) st.log.unshift({title:"Dropped held items",body:out.join(" · "),turn:st.cur.turn,t:Date.now()});
-  if(put.length) st.log.unshift({title:"Held items put away",body:put.join(", ")+": no free limb to hold "+(put.length>1?"them":"it")+" (a held item has to be on a limb to be used)",turn:st.cur.turn,t:Date.now()}); }
+function heldSweep(st) {
+  if (!st || !st.items || !st.items.length) return;
+  const c = computeFor(st),
+    out = [],
+    put = [];
+  heldNow(st).forEach(o => {
+    if (extraOf(st, o.slot)) return;
+    const P = slotParts(o.slot);
+    if (o.slot && P.every(p => c.parts.some(x => x.n === p))) {
+      const b = P.find(p => o.slot !== "Head (Mouthful)" && (st.bound || {})[p]);
+      if (b) out.push(heldDropOne(st, o, b + " bound"));
+      return;
+    }
+    const was = o.slot;
+    delete o.slot;
+    const why = heldAssign(st, o, c);
+    if (why) {
+      o.eq = false;
+      delete o.slot;
+      itemEvent(st, o, "unequip");
+      put.push(itemName(o) + (was ? " (was in " + was + ")" : ""));
+    }
+  });
+  if (out.length)
+    st.log.unshift({ title: "Dropped held items", body: out.join(" · "), turn: st.cur.turn, t: Date.now() });
+  if (put.length)
+    st.log.unshift({
+      title: "Held items put away",
+      body:
+        put.join(", ") +
+        ": no free limb to hold " +
+        (put.length > 1 ? "them" : "it") +
+        " (a held item has to be on a limb to be used)",
+      turn: st.cur.turn,
+      t: Date.now()
+    });
+}
 // a held item is usable only from its limb (o.slot); other items always
-const heldReady=o=>!isHeldItem(o)||!!o.slot;
-const ITEM_SPELLS=["Item Flux","Material Alteration","Perfect Fit","Item Shift","Replicate","Enhancement","Disenchant","Fashionista","Living Item","Item Charge"];
-const pickItem=()=>{ const v=ST.roll.srItem2||""; const [tid,iid]=v.split("|"); const t=tabOf(tid)||ST; const o=t.items.find(x=>x.id===iid)||t.clothes.find(x=>x.id===iid); return {t,o}; };
-const itemName=o=>o?(o.label||o.name||(BYKEY[o.key]||{}).n||"item"):"item";
-const addMod=(o,m)=>{ o.mods=(o.mods||[]).filter(x=>!(x&&x.n===m.n&&m.replace)); delete m.replace; o.mods.push(m); };
+const heldReady = o => !isHeldItem(o) || !!o.slot;
+const ITEM_SPELLS = [
+  "Item Flux",
+  "Material Alteration",
+  "Perfect Fit",
+  "Item Shift",
+  "Replicate",
+  "Enhancement",
+  "Disenchant",
+  "Fashionista",
+  "Living Item",
+  "Item Charge"
+];
+const pickItem = () => {
+  const v = ST.roll.srItem2 || "";
+  const [tid, iid] = v.split("|");
+  const t = tabOf(tid) || ST;
+  const o = t.items.find(x => x.id === iid) || t.clothes.find(x => x.id === iid);
+  return { t, o };
+};
+const itemName = o => (o ? o.label || o.name || (BYKEY[o.key] || {}).n || "item" : "item");
+const addMod = (o, m) => {
+  o.mods = (o.mods || []).filter(x => !(x && x.n === m.n && m.replace));
+  delete m.replace;
+  o.mods.push(m);
+};
 
-
-function scavenge(){ let cat=rnd(6); while(cat===6) cat=rnd(6); const wt=rnd(6); const W=["Feathery","Light","Medium","Heavy","Cumbersome","Leaden"][wt-1]; const OD=[5,10,20,40,80,160,320], EP=[1,2,4,8,16,32,64];
-  let label, extra={eq:false};
-  if(cat===1){ const h=rnd(2), od=OD[rnd(7)-1], ep=EP[rnd(7)-1]; label="Dubious Weapon ("+(h===1?"one-handed":"two-handed")+", OD "+od+", +"+ep+" EPD, "+W+")"; extra.od=od; extra.odMax=od; extra.epd=ep; return giveItem(ST,itemFor("weapon"),label,extra)?"Found: "+label:"Found something, but there's no item to hold it"; }
-  if(cat===2){ const od=[10,25,50,100,200,400][rnd(6)-1]; label="Dubious Shield (OD "+od+", "+W+")"; extra.od=od; extra.odMax=od; }
-  if(cat===3){ const e=rnd(60), pos=rnd(2)===1, m=e<=23?rnd(5):1, d=rnd(5); label="Dubious Consumable (effect "+e+(e<=23?" ×"+m:"")+", "+(pos?"positive":"negative")+", "+d+" turns)"; }
-  if(cat===4){ label="Dubious Pacification Equipment (d72 = "+rnd(72)+")"; }
-  if(cat===5){ label="Junk ("+W+")"; }
-  giveItem(ST,itemFor("other"),label,extra); return "Found: "+label; }
+function scavenge() {
+  let cat = rnd(6);
+  while (cat === 6) cat = rnd(6);
+  const wt = rnd(6);
+  const W = ["Feathery", "Light", "Medium", "Heavy", "Cumbersome", "Leaden"][wt - 1];
+  const OD = [5, 10, 20, 40, 80, 160, 320],
+    EP = [1, 2, 4, 8, 16, 32, 64];
+  let label,
+    extra = { eq: false };
+  if (cat === 1) {
+    const h = rnd(2),
+      od = OD[rnd(7) - 1],
+      ep = EP[rnd(7) - 1];
+    label =
+      "Dubious Weapon (" + (h === 1 ? "one-handed" : "two-handed") + ", OD " + od + ", +" + ep + " EPD, " + W + ")";
+    extra.od = od;
+    extra.odMax = od;
+    extra.epd = ep;
+    return giveItem(ST, itemFor("weapon"), label, extra)
+      ? "Found: " + label
+      : "Found something, but there's no item to hold it";
+  }
+  if (cat === 2) {
+    const od = [10, 25, 50, 100, 200, 400][rnd(6) - 1];
+    label = "Dubious Shield (OD " + od + ", " + W + ")";
+    extra.od = od;
+    extra.odMax = od;
+  }
+  if (cat === 3) {
+    const e = rnd(60),
+      pos = rnd(2) === 1,
+      m = e <= 23 ? rnd(5) : 1,
+      d = rnd(5);
+    label =
+      "Dubious Consumable (effect " +
+      e +
+      (e <= 23 ? " ×" + m : "") +
+      ", " +
+      (pos ? "positive" : "negative") +
+      ", " +
+      d +
+      " turns)";
+  }
+  if (cat === 4) {
+    label = "Dubious Pacification Equipment (d72 = " + rnd(72) + ")";
+  }
+  if (cat === 5) {
+    label = "Junk (" + W + ")";
+  }
+  giveItem(ST, itemFor("other"), label, extra);
+  return "Found: " + label;
+}
 
 // ======================= TECH =======================
-const GREMLIN=[["Loop",20,"Tech repeats its last action; Struggle Roll to avoid hitting themselves or an ally"],["Crossed Wires",40,"Tech only usable with an Offensive Roll the Hacker picks"],["Resource Mismanagement",60,"Actions with the Tech cost double AP and Mana"],["Power Off",80,"Tech disabled (Frame / R.A.P.E / Mech / Tool characters can't act except Resistance and Restart)"],
-  ["Trash Bin",10,"Traits of the Tech disabled; recordings wiped"],["Malfunction",30,"Failed actions with the Tech deal 5 damage to it"],["Memory Leak",50,"Every action with the Tech: cumulative −5"],["Hazard",70,"Every action with the Tech: 10 Physical Damage to the part it's equipped to"],
-  ["GIGO",30,"The Hacker's d100 is the Roll Strength of every Tech roll"],["Toggle Trouble",50,"The Hacker toggles anything on or off"],["Drained Batteries",70,"Mana Battery loses 20% of its max once per turn"],["BSOD",90,"Tech crashes: disabled, and they lose half their current Total HP"]];
-const VIRUS={Cybernetics:"Resistance and MR penalties from Mods doubled","Metallic Frame":"All Sensitivity Rolls doubled","Refined Automatonic Pacification Equipment (R.A.P.E)":"Sensitivity Rolls they cause are halved","Transformative Mech Suit":"Locked in Compact Mode","Power Armor":"Mana Battery costs quadrupled","War Trophy":"Sensitivity locked to d10","Perverse Palladium":"Tool Damage Negation disabled","Battery Bitch":"Positive MR becomes a Mana loss"};
+const GREMLIN = [
+  ["Loop", 20, "Tech repeats its last action; Struggle Roll to avoid hitting themselves or an ally"],
+  ["Crossed Wires", 40, "Tech only usable with an Offensive Roll the Hacker picks"],
+  ["Resource Mismanagement", 60, "Actions with the Tech cost double AP and Mana"],
+  ["Power Off", 80, "Tech disabled (Frame / R.A.P.E / Mech / Tool characters can't act except Resistance and Restart)"],
+  ["Trash Bin", 10, "Traits of the Tech disabled; recordings wiped"],
+  ["Malfunction", 30, "Failed actions with the Tech deal 5 damage to it"],
+  ["Memory Leak", 50, "Every action with the Tech: cumulative −5"],
+  ["Hazard", 70, "Every action with the Tech: 10 Physical Damage to the part it's equipped to"],
+  ["GIGO", 30, "The Hacker's d100 is the Roll Strength of every Tech roll"],
+  ["Toggle Trouble", 50, "The Hacker toggles anything on or off"],
+  ["Drained Batteries", 70, "Mana Battery loses 20% of its max once per turn"],
+  ["BSOD", 90, "Tech crashes: disabled, and they lose half their current Total HP"]
+];
+const VIRUS = {
+  Cybernetics: "Resistance and MR penalties from Mods doubled",
+  "Metallic Frame": "All Sensitivity Rolls doubled",
+  "Refined Automatonic Pacification Equipment (R.A.P.E)": "Sensitivity Rolls they cause are halved",
+  "Transformative Mech Suit": "Locked in Compact Mode",
+  "Power Armor": "Mana Battery costs quadrupled",
+  "War Trophy": "Sensitivity locked to d10",
+  "Perverse Palladium": "Tool Damage Negation disabled",
+  "Battery Bitch": "Positive MR becomes a Mana loss"
+};
 // a Mech or a Metallic Frame needs Cybernetics, so Cybernetics is the Tech only when nothing more specific is there
-const techOf=t=>Object.keys(VIRUS).filter(n=>hasName(t,n)).sort((a,b)=>(a==="Cybernetics")-(b==="Cybernetics"))[0]||(t.items.some(o=>/Power Armor/.test(itemName(o)))||paPieces(t).length?"Power Armor":"");
+const techOf = t =>
+  Object.keys(VIRUS)
+    .filter(n => hasName(t, n))
+    .sort((a, b) => (a === "Cybernetics") - (b === "Cybernetics"))[0] ||
+  (t.items.some(o => /Power Armor/.test(itemName(o))) || paPieces(t).length ? "Power Armor" : "");
 // where Multipartite's 5 True Damage lands, by the Tech it infected
-function virusParts(st,c){ const t=techOf(st), has=n=>c.parts.some(p=>p.n===n), cy=c.parts.filter(p=>c.cyber.parts.has(p.n)).map(p=>p.n);
-  const L=t==="Metallic Frame"?["Main Body","Head"]:t==="Transformative Mech Suit"?["Head"]:t==="Cybernetics"&&cy.length?cy:["Main Body"]; return L.filter(has); }
+function virusParts(st, c) {
+  const t = techOf(st),
+    has = n => c.parts.some(p => p.n === n),
+    cy = c.parts.filter(p => c.cyber.parts.has(p.n)).map(p => p.n);
+  const L =
+    t === "Metallic Frame"
+      ? ["Main Body", "Head"]
+      : t === "Transformative Mech Suit"
+        ? ["Head"]
+        : t === "Cybernetics" && cy.length
+          ? cy
+          : ["Main Body"];
+  return L.filter(has);
+}
 
 // viruses tick: Multipartite True Damage, Companion bonus grows
-function techTurnStart(st,notes){ st.temps.filter(e=>e.flags&&e.flags.virus).forEach(e=>{ e.age=(e.age|0)+1; if(e.flags.multipartite){ const c=computeFor(st); const tp=regFirst("techPart",st), P=tp?[tp]:virusParts(st,c); P.forEach(part=>st.hp[part]=Math.max(0,c.hpOf(part)-5)); notes.push("Multipartite: 5 True Damage to "+P.join(", ")); } });
-  const d=fxNamed(st,"Hacked: Drained Batteries"); if(d){ const c=computeFor(st); const n=fl(c.stats.MM*0.2); st.cur.mm=Math.max(0,st.cur.mm-n); notes.push("Drained Batteries: −"+n+" Mana"); } }
+function techTurnStart(st, notes) {
+  st.temps
+    .filter(e => e.flags && e.flags.virus)
+    .forEach(e => {
+      e.age = (e.age | 0) + 1;
+      if (e.flags.multipartite) {
+        const c = computeFor(st);
+        const tp = regFirst("techPart", st),
+          P = tp ? [tp] : virusParts(st, c);
+        P.forEach(part => (st.hp[part] = Math.max(0, c.hpOf(part) - 5)));
+        notes.push("Multipartite: 5 True Damage to " + P.join(", "));
+      }
+    });
+  const d = fxNamed(st, "Hacked: Drained Batteries");
+  if (d) {
+    const c = computeFor(st);
+    const n = fl(c.stats.MM * 0.2);
+    st.cur.mm = Math.max(0, st.cur.mm - n);
+    notes.push("Drained Batteries: −" + n + " Mana");
+  }
+}
 
 // ======================= FORMS =======================
-const SHAPE_GROUPS=["Form","Non-Human","Tentacle","Breast"];
-function shapeOptions(st){ const own=st.chars.filter(o=>BYKEY[o.key]&&SHAPE_GROUPS.includes(BYKEY[o.key].g)).map(o=>["rm:"+o.id,"Remove "+BYKEY[o.key].n]); const add=E.filter(e=>e.b==="Body"&&SHAPE_GROUPS.includes(e.g)&&!st.chars.some(o=>o.key===e.key)).slice(0,300).map(e=>["add:"+e.key,"Add "+e.n+" ("+e.g+(e.s?" · "+e.s:"")+")"]); return own.concat(add); }
-function shapeApply(st,v){ const [k,x]=(v||"").split(/:(.*)/); if(k==="rm"){ const o=st.chars.find(c=>c.id===x); if(!o) return ""; st.chars=st.chars.filter(c=>c!==o); return "removed "+BYKEY[o.key].n; } if(k==="add"&&BYKEY[x]){ const e=BYKEY[x]; if(e.s==="Main") st.chars=st.chars.filter(c=>!(BYKEY[c.key]&&BYKEY[c.key].g===e.g&&BYKEY[c.key].s==="Main")); st.chars.push({id:uid(),key:x,tier:0,tier2:0,v:0,k:{},c:{},on:true,shaped:1}); return "added "+e.n; } return ""; }
+const SHAPE_GROUPS = ["Form", "Non-Human", "Tentacle", "Breast"];
+function shapeOptions(st) {
+  const own = st.chars
+    .filter(o => BYKEY[o.key] && SHAPE_GROUPS.includes(BYKEY[o.key].g))
+    .map(o => ["rm:" + o.id, "Remove " + BYKEY[o.key].n]);
+  const add = E.filter(e => e.b === "Body" && SHAPE_GROUPS.includes(e.g) && !st.chars.some(o => o.key === e.key))
+    .slice(0, 300)
+    .map(e => ["add:" + e.key, "Add " + e.n + " (" + e.g + (e.s ? " · " + e.s : "") + ")"]);
+  return own.concat(add);
+}
+function shapeApply(st, v) {
+  const [k, x] = (v || "").split(/:(.*)/);
+  if (k === "rm") {
+    const o = st.chars.find(c => c.id === x);
+    if (!o) return "";
+    st.chars = st.chars.filter(c => c !== o);
+    return "removed " + BYKEY[o.key].n;
+  }
+  if (k === "add" && BYKEY[x]) {
+    const e = BYKEY[x];
+    if (e.s === "Main")
+      st.chars = st.chars.filter(c => !(BYKEY[c.key] && BYKEY[c.key].g === e.g && BYKEY[c.key].s === "Main"));
+    st.chars.push({ id: uid(), key: x, tier: 0, tier2: 0, v: 0, k: {}, c: {}, on: true, shaped: 1 });
+    return "added " + e.n;
+  }
+  return "";
+}
 
 // ======================= EXTRA SHEETS =======================
-const MINION_CAT=[["Lowly",10,50,1],["Monstrous",20,100,2],["Devil",30,150,3],["Fiend",40,200,4],["Lord",50,250,5]];
+const MINION_CAT = [
+  ["Lowly", 10, 50, 1],
+  ["Monstrous", 20, 100, 2],
+  ["Devil", 30, 150, 3],
+  ["Fiend", 40, 200, 4],
+  ["Lord", 50, 250, 5]
+];
 
 // ======================= ONE-OFFS =======================
 // Detachable: detach / reattach parts (penalties applied); strong blows knock a part off
-const DETACH={"Head":{EVA:-20,OFF:-20},"Arm":{OFF:-20},"Lower Body":{EVA:-100},"Hips":{EVA:-10,OFF:-10},"Tail":{EVA:-5},"Ass":{EVA:-5},"Genitalia":{EVA:-10},"Leg":{},"Tentacle":{EVA:-20},"Snake Body":{EVA:-20,OFF:-20}};
-function detachSync(st){ st.temps=st.temps.filter(e=>e.name!=="Detached parts"); const L=Object.keys(st.cur.detached||{}).filter(k=>st.cur.detached[k]); if(!L.length) return; const m={}; L.forEach(p=>{ const d=DETACH[Object.keys(DETACH).find(k=>p.includes(k))]||{}; for(const k in d) m[k]=(m[k]|0)+d[k]; }); addEffect(st,{name:"Detached parts",src:"Detachable",mods:m,note:"Detached: "+L.join(", ")}); }
+const DETACH = {
+  "Head": { EVA: -20, OFF: -20 },
+  "Arm": { OFF: -20 },
+  "Lower Body": { EVA: -100 },
+  "Hips": { EVA: -10, OFF: -10 },
+  "Tail": { EVA: -5 },
+  "Ass": { EVA: -5 },
+  "Genitalia": { EVA: -10 },
+  "Leg": {},
+  "Tentacle": { EVA: -20 },
+  "Snake Body": { EVA: -20, OFF: -20 }
+};
+function detachSync(st) {
+  st.temps = st.temps.filter(e => e.name !== "Detached parts");
+  const L = Object.keys(st.cur.detached || {}).filter(k => st.cur.detached[k]);
+  if (!L.length) return;
+  const m = {};
+  L.forEach(p => {
+    const d = DETACH[Object.keys(DETACH).find(k => p.includes(k))] || {};
+    for (const k in d) m[k] = (m[k] | 0) + d[k];
+  });
+  addEffect(st, { name: "Detached parts", src: "Detachable", mods: m, note: "Detached: " + L.join(", ") });
+}
 
 // Rewind: snapshots of every sheet at the start of each of the caster's turns
-const REWIND={};
-function rewindSnap(st){ regFire("turnStart@60-70",st,[]); }   // the last step of End Turn (Rewind's snapshot)
+const REWIND = {};
+function rewindSnap(st) {
+  regFire("turnStart@60-70", st, []);
+} // the last step of End Turn (Rewind's snapshot)
 
 // ======================= BLESSING / CURSE leftovers =======================
 // CM adjustment watched on every commit (corrWatch: Virgin Hope)
-const VIRGIN=["Oral Innocence","Unstretched","Untouched Flower","Herbivore"], LOST=["Popped Throat Barrier","Forbidden Pleasure","Deflowered","Stud"];
-function virginWatch(st){ regFire("corrWatch",st,st.cur._corrAdj); st.cur._corrAdj=st.cur.corrAdj|0; }
+const VIRGIN = ["Oral Innocence", "Unstretched", "Untouched Flower", "Herbivore"],
+  LOST = ["Popped Throat Barrier", "Forbidden Pleasure", "Deflowered", "Stud"];
+function virginWatch(st) {
+  regFire("corrWatch", st, st.cur._corrAdj);
+  st.cur._corrAdj = st.cur.corrAdj | 0;
+}
 
 // ---- damage on an accepted hit (ST = target), in order: Shadowless, damaged 20–20.04, Block, bonds, damaged 20.04–20.07,
 // Anima (animaHit pays it another way), damaged 20.07–30 (the core runs 30 and up afterwards)
-function moreDamage(p,part,d0){ let r={d:d0,txt:""}; const band=lv=>{ if(REG_N) r=regReduce("damaged@"+lv,ST,r,p,part,d0); };
-  if(fxFlag(ST,"shadowless")&&(p.imbue||[]).some(n=>/Incendium|Sacratus/.test(n))){ r.d*=2; r.txt+="Shadowless ×2 · "; }
-  band("20-20.04"); let d=r.d, txt=r.txt;
+function moreDamage(p, part, d0) {
+  let r = { d: d0, txt: "" };
+  const band = lv => {
+    if (REG_N) r = regReduce("damaged@" + lv, ST, r, p, part, d0);
+  };
+  if (fxFlag(ST, "shadowless") && (p.imbue || []).some(n => /Incendium|Sacratus/.test(n))) {
+    r.d *= 2;
+    r.txt += "Shadowless ×2 · ";
+  }
+  band("20-20.04");
+  let d = r.d,
+    txt = r.txt;
   // Block with an Item: a Shield takes it as on a won Shield Roll (item.blockTake: its own limb damage, so none here); another Item's OD takes it,
   // its limb (p.part, set by Block) a quarter, or all of it past the OD; Block never drops the Item
-  if(p.blockItem){ const it=ST.items.find(o=>o.id===p.blockItem), bt=it&&itemRec(BYKEY[it.key]).blockTake;
-    if(it&&bt){ txt+="Block: "+bt(it,Object.assign({},p,{dmg:d}))+" · "; d=0; }
-    else if(it&&!p.ignoreDN){ const ip=itemProps(BYKEY[it.key],it), od=it.od??ip.od|0; it.od=Math.max(0,od-d); if(d<=od){ txt+="Block: "+itemName(it)+" takes "+d+" (OD "+it.od+") · "; d=fl(d/4); } else txt+="Block: "+itemName(it)+" broke through (OD "+od+") · "; } }
-  { const b=bondDamage(p,part,d); d=b.d; txt+=b.txt?b.txt.slice(3)+" · ":""; }
-  r={d,txt}; band("20.04-20.07"); d=r.d; txt=r.txt;
-  if(p.anima&&d>0){ const a=REG_N&&regFirst("animaHit",ST,d,part); if(a) txt+=a; else { const mx=C.maxOf(part); (ST.hpMax=ST.hpMax||{})[part]=Math.max(1,mx-d); (ST.cur.animaLoss=ST.cur.animaLoss||{})[part]=((ST.cur.animaLoss||{})[part]|0)+d; txt+="Anima: Max HP of "+part+" −"+d+" · "; } }
-  r={d,txt}; band("20.07-30"); band("30-"); return r; }
+  if (p.blockItem) {
+    const it = ST.items.find(o => o.id === p.blockItem),
+      bt = it && itemRec(BYKEY[it.key]).blockTake;
+    if (it && bt) {
+      txt += "Block: " + bt(it, Object.assign({}, p, { dmg: d })) + " · ";
+      d = 0;
+    } else if (it && !p.ignoreDN) {
+      const ip = itemProps(BYKEY[it.key], it),
+        od = it.od ?? ip.od | 0;
+      it.od = Math.max(0, od - d);
+      if (d <= od) {
+        txt += "Block: " + itemName(it) + " takes " + d + " (OD " + it.od + ") · ";
+        d = fl(d / 4);
+      } else txt += "Block: " + itemName(it) + " broke through (OD " + od + ") · ";
+    }
+  }
+  {
+    const b = bondDamage(p, part, d);
+    d = b.d;
+    txt += b.txt ? b.txt.slice(3) + " · " : "";
+  }
+  r = { d, txt };
+  band("20.04-20.07");
+  d = r.d;
+  txt = r.txt;
+  if (p.anima && d > 0) {
+    const a = REG_N && regFirst("animaHit", ST, d, part);
+    if (a) txt += a;
+    else {
+      const mx = C.maxOf(part);
+      (ST.hpMax = ST.hpMax || {})[part] = Math.max(1, mx - d);
+      (ST.cur.animaLoss = ST.cur.animaLoss || {})[part] = ((ST.cur.animaLoss || {})[part] | 0) + d;
+      txt += "Anima: Max HP of " + part + " −" + d + " · ";
+    }
+  }
+  r = { d, txt };
+  band("20.07-30");
+  band("30-");
+  return r;
+}
 // after the hit and the defeat check (afterHit: Leave No Witnesses)
-function moreAfterHit(p){ return regText(regFire("afterHit",ST,p,tabOf(p.fromId))); }
+function moreAfterHit(p) {
+  return regText(regFire("afterHit", ST, p, tabOf(p.fromId)));
+}
 // a defence succeeded: the defender's defended and the attacker's missed calls, orders 20–30 (the core runs 30 and up)
-function moreDefended(p,k){ const A=tabOf(p.fromId); let t=regText(regFire("defended@20-30",ST,p,k,A)); if(A) t+=regText(regFire("missed@20-30",A,p,k,ST));
-  t+=regText(regFire("defended@30-",ST,p,k,A)); if(A) t+=regText(regFire("missed@30-",A,p,k,ST)); return t; }
+function moreDefended(p, k) {
+  const A = tabOf(p.fromId);
+  let t = regText(regFire("defended@20-30", ST, p, k, A));
+  if (A) t += regText(regFire("missed@20-30", A, p, k, ST));
+  t += regText(regFire("defended@30-", ST, p, k, A));
+  if (A) t += regText(regFire("missed@30-", A, p, k, ST));
+  return t;
+}
 // Corruption gained or lost in play; a gain is multiplied by corrGainX (Holy). Returns the change
 // SP regained (Base Mechanics, SP & CD): +2 for dealing damage, dodging, or a successful top-20 % Offensive or Resistance Roll; once a roll
-function spRegain(st,why){ if(!st||!why||!auto("spRegain")) return ""; const b=st.cur.sp|0; addSP(st,2,why); return st.cur.sp>b?" · "+tabName(st)+" +"+(st.cur.sp-b)+" SP ("+why+")":""; }
+function spRegain(st, why) {
+  if (!st || !why || !auto("spRegain")) return "";
+  const b = st.cur.sp | 0;
+  addSP(st, 2, why);
+  return st.cur.sp > b ? " · " + tabName(st) + " +" + (st.cur.sp - b) + " SP (" + why + ")" : "";
+}
 // Corruption in play (Base Mechanics, Corruption Meter): an event's change, for Player Characters with the Automation on; its text
-function corrEvent(st,n,why){ if(!n||!st||!auto("corrTrack")||st.id.type==="Enemy") return ""; const d=corrGain(st,n); if(!d) return ""; const t=tabName(st)+" Corruption "+sgn(d)+" ("+why+")";
-  if(st!==ST) st.log.unshift({title:"Corruption",body:t,turn:st.cur.turn,t:Date.now()}); return " · "+t; }
-function corrBattleEnd(st){ if(!auto("corrTrack")||st.id.type==="Enemy"||defeatedNow(st)) return ""; let t="";   // a won battle: not Defeated at its end
-  if(!st.cur.sexHit) t+=corrEvent(st,-2,"won without Sexual Damage"); if(!st.cur.hit1000) t+=corrEvent(st,-1,"won without reaching 1000 PP"); if(!st.cur.orgBattle) t+=corrEvent(st,-1,"no Orgasm or Ejaculation"); return t; }
-function corrGain(st,n){ if(n>0&&REG_N) n=fl(n*regReduce("corrGainX",st,1)); const c=computeFor(st).corr; n=Math.max(-200-c,Math.min(200-c,n)); st.cur.corrAdj=(st.cur.corrAdj|0)+n; return n; }   // no further than −200 / 200
+function corrEvent(st, n, why) {
+  if (!n || !st || !auto("corrTrack") || st.id.type === "Enemy") return "";
+  const d = corrGain(st, n);
+  if (!d) return "";
+  const t = tabName(st) + " Corruption " + sgn(d) + " (" + why + ")";
+  if (st !== ST) st.log.unshift({ title: "Corruption", body: t, turn: st.cur.turn, t: Date.now() });
+  return " · " + t;
+}
+function corrBattleEnd(st) {
+  if (!auto("corrTrack") || st.id.type === "Enemy" || defeatedNow(st)) return "";
+  let t = ""; // a won battle: not Defeated at its end
+  if (!st.cur.sexHit) t += corrEvent(st, -2, "won without Sexual Damage");
+  if (!st.cur.hit1000) t += corrEvent(st, -1, "won without reaching 1000 PP");
+  if (!st.cur.orgBattle) t += corrEvent(st, -1, "no Orgasm or Ejaculation");
+  return t;
+}
+function corrGain(st, n) {
+  if (n > 0 && REG_N) n = fl(n * regReduce("corrGainX", st, 1));
+  const c = computeFor(st).corr;
+  n = Math.max(-200 - c, Math.min(200 - c, n));
+  st.cur.corrAdj = (st.cur.corrAdj | 0) + n;
+  return n;
+} // no further than −200 / 200
 // forced Lactation happens unless a record resists it (lactResist: Stubborn Teats)
-function lactForce(st){ return !regFirst("lactResist",st); }
+function lactForce(st) {
+  return !regFirst("lactResist", st);
+}
 // a cause of Lactation: they stack, each one adds to the Milk and Mana sprayed
-function lactCause(st,src){ let s=st.status.find(x=>x.name==="Lactating"); if(!s){ s={name:"Lactating",turns:null}; st.status.push(s); } const L=s.causes=s.causes||[]; if(src&&!L.includes(src)) L.push(src); return s; }
+function lactCause(st, src) {
+  let s = st.status.find(x => x.name === "Lactating");
+  if (!s) {
+    s = { name: "Lactating", turns: null };
+    st.status.push(s);
+  }
+  const L = (s.causes = s.causes || []);
+  if (src && !L.includes(src)) L.push(src);
+  return s;
+}
 // a Breast / Nipple Sensitivity Roll while Lactating sprays Max MM ÷ 25 Milk Jugs (×mjX) and Mana (×lactX) per cause; at 0 Mana, Max HP ÷ 5 Milk Jugs.
 // Lactation Mana loss is skipped by lactManaFree (Lajja); the Milk is kept by a store or a gatherer (milkKeep)
-function lactSpray(st,c){ const s=st.status.find(x=>x.name==="Lactating"), x=st.cur.lactX??1, mx=st.cur.mjX??1; delete st.cur.lactX; delete st.cur.mjX; if(!s) return ""; const n=Math.max(1,(s.causes||[]).length);
-  const dry=(st.cur.mm|0)<=0; let mj, mana=0; if(!dry){ const b=fl(c.stats.MM/25)*n; mj=b*mx; if(!regFirst("lactManaFree",st)) mana=Math.min(st.cur.mm,fl(b*x)); } else mj=fl(c.totalHPmax/5)*n*mx;
-  if(auto("sensMana")) st.cur.mm-=mana; const kept=milkKeep(st,mj,TAB_ID(st));
-  return "Lactation: "+mj+" MJ sprayed"+(n>1?" ("+n+" causes)":"")+(mana?", Mana −"+mana:dry?" (no Mana: Max HP ÷ 5)":"")+(kept?" ("+kept+")":""); }
+function lactSpray(st, c) {
+  const s = st.status.find(x => x.name === "Lactating"),
+    x = st.cur.lactX ?? 1,
+    mx = st.cur.mjX ?? 1;
+  delete st.cur.lactX;
+  delete st.cur.mjX;
+  if (!s) return "";
+  const n = Math.max(1, (s.causes || []).length);
+  const dry = (st.cur.mm | 0) <= 0;
+  let mj,
+    mana = 0;
+  if (!dry) {
+    const b = fl(c.stats.MM / 25) * n;
+    mj = b * mx;
+    if (!regFirst("lactManaFree", st)) mana = Math.min(st.cur.mm, fl(b * x));
+  } else mj = fl(c.totalHPmax / 5) * n * mx;
+  if (auto("sensMana")) st.cur.mm -= mana;
+  const kept = milkKeep(st, mj, TAB_ID(st));
+  return (
+    "Lactation: " +
+    mj +
+    " MJ sprayed" +
+    (n > 1 ? " (" + n + " causes)" : "") +
+    (mana ? ", Mana −" + mana : dry ? " (no Mana: Max HP ÷ 5)" : "") +
+    (kept ? " (" + kept + ")" : "")
+  );
+}
 // actions that trigger a Non-Erotic Sensitivity Roll for the roller (Aphrodisiac Fluid, Fetish Fuel)
-function actionTriggers(name){ const out=[]; if(fxFlag(ST,"aphroFluid")) out.push("Aphrodisiac Fluid: "+sensAs(ST,"NE",-10,"Aphrodisiac Fluid")); const f=fxFlag(ST,"fetish"); if(f&&name&&f.flags.fetish===name) out.push("Fetish Fuel: "+sensAs(ST,"NE",0,"Fetish Fuel")); return out.join(" · "); }
+function actionTriggers(name) {
+  const out = [];
+  if (fxFlag(ST, "aphroFluid")) out.push("Aphrodisiac Fluid: " + sensAs(ST, "NE", -10, "Aphrodisiac Fluid"));
+  const f = fxFlag(ST, "fetish");
+  if (f && name && f.flags.fetish === name) out.push("Fetish Fuel: " + sensAs(ST, "NE", 0, "Fetish Fuel"));
+  return out.join(" · ");
+}
 // target selection: the records' targets calls
 // the roller with this id is binding or penetrating them
-function heldBy(t,id){ return id!=null&&(Object.entries(t.boundBy||{}).some(([l,b])=>b&&t.bound[l]&&b.by===id)||Object.entries(t.penBy||{}).some(([h,b])=>b&&(t.pen[h]|0)>0&&b.by===id)); }
-function heldByOpp(t){ return Object.entries(t.boundBy||{}).some(([l,b])=>b&&t.bound[l]&&tabOf(b.by)&&!isAlly(tabOf(b.by),t))||Object.entries(t.penBy||{}).some(([h,b])=>b&&(t.pen[h]|0)>0&&tabOf(b.by)&&!isAlly(tabOf(b.by),t)); }
+function heldBy(t, id) {
+  return (
+    id != null &&
+    (Object.entries(t.boundBy || {}).some(([l, b]) => b && t.bound[l] && b.by === id) ||
+      Object.entries(t.penBy || {}).some(([h, b]) => b && (t.pen[h] | 0) > 0 && b.by === id))
+  );
+}
+function heldByOpp(t) {
+  return (
+    Object.entries(t.boundBy || {}).some(([l, b]) => b && t.bound[l] && tabOf(b.by) && !isAlly(tabOf(b.by), t)) ||
+    Object.entries(t.penBy || {}).some(([h, b]) => b && (t.pen[h] | 0) > 0 && tabOf(b.by) && !isAlly(tabOf(b.by), t))
+  );
+}
 // hidden (flags stealth / invisible): opponents can't target them with a Neutral Action Spell or a Physical Trait
-function hiddenFromAction(){ const ts=curTraitSpell(), sr=curSR(); const n=ts?ts.name:sr?sr.name:""; const e=n&&E.find(x=>x.n===n&&x.b!=="Item"); return !!e&&(ts&&/Neutral Action/.test(e.meta||"")||!!sr&&e.b==="Physical"); }
-{ const rt=rollTargets; rollTargets=function(){ let L=rt(); if(L.length&&hiddenFromAction()) L=L.filter(t=>t===ST||isAlly(t,ST)||!(fxFlag(t,"stealth")||fxFlag(t,"invisible"))); return REG_N?regReduce("targets",ST,L):L; }; }
+function hiddenFromAction() {
+  const ts = curTraitSpell(),
+    sr = curSR();
+  const n = ts ? ts.name : sr ? sr.name : "";
+  const e = n && E.find(x => x.n === n && x.b !== "Item");
+  return !!e && ((ts && /Neutral Action/.test(e.meta || "")) || (!!sr && e.b === "Physical"));
+}
+{
+  const rt = rollTargets;
+  rollTargets = function () {
+    let L = rt();
+    if (L.length && hiddenFromAction())
+      L = L.filter(t => t === ST || isAlly(t, ST) || !(fxFlag(t, "stealth") || fxFlag(t, "invisible")));
+    return REG_N ? regReduce("targets", ST, L) : L;
+  };
+}
 
-function moreBattleEnd(st){ pileBattleEnd(st); st.temps=st.temps.filter(e=>!["Anima cost","Divided","Fetish Fuel","Gravity Shift: Lead","Gravity Shift: Feather","Shadowless"].includes(e.name)); if(st.cur.animaLoss){ for(const p in st.cur.animaLoss){ if(st.hpMax&&st.hpMax[p]!=null) st.hpMax[p]+=st.cur.animaLoss[p]; } delete st.cur.animaLoss; }
-  st.items.forEach(o=>{ o.mods=(o.mods||[]).filter(m=>!(m&&m.spell)); (o.mods||[]).forEach(m=>{ if(m) delete m.disabled; }); delete o.shift; delete o.csUsed; }); st.clothes.forEach(c=>{ if(c.styleWas!=null){ c.style=c.styleWas; delete c.styleWas; } });
-  st.chars=st.chars.filter(o=>!o.shaped); delete st.cur.fsLeft; delete st.cur.rewound; delete st.cur.phaseInv; delete st.cur.teats; delete st.cur.anima; ENC.bonds=(ENC.bonds||[]).filter(b=>!b.members.includes(TAB_ID(st)));
+function moreBattleEnd(st) {
+  pileBattleEnd(st);
+  st.temps = st.temps.filter(
+    e =>
+      !["Anima cost", "Divided", "Fetish Fuel", "Gravity Shift: Lead", "Gravity Shift: Feather", "Shadowless"].includes(
+        e.name
+      )
+  );
+  if (st.cur.animaLoss) {
+    for (const p in st.cur.animaLoss) {
+      if (st.hpMax && st.hpMax[p] != null) st.hpMax[p] += st.cur.animaLoss[p];
+    }
+    delete st.cur.animaLoss;
+  }
+  st.items.forEach(o => {
+    o.mods = (o.mods || []).filter(m => !(m && m.spell));
+    (o.mods || []).forEach(m => {
+      if (m) delete m.disabled;
+    });
+    delete o.shift;
+    delete o.csUsed;
+  });
+  st.clothes.forEach(c => {
+    if (c.styleWas != null) {
+      c.style = c.styleWas;
+      delete c.styleWas;
+    }
+  });
+  st.chars = st.chars.filter(o => !o.shaped);
+  delete st.cur.fsLeft;
+  delete st.cur.rewound;
+  delete st.cur.phaseInv;
+  delete st.cur.teats;
+  delete st.cur.anima;
+  ENC.bonds = (ENC.bonds || []).filter(b => !b.members.includes(TAB_ID(st)));
   // effects flagged battleOnly end for everyone, then the records' battleEnd (the Blessing & Curse band ran in bcBattleEnd)
-  st.temps=fxList(st).filter(e=>!(e.flags&&e.flags.battleOnly)); regFire("battleEnd@out",st); }
+  st.temps = fxList(st).filter(e => !(e.flags && e.flags.battleOnly));
+  regFire("battleEnd@out", st);
+}
 // a Spell's Mana after the casting options (castCost: Lock On, Malignus)
-function castExtras(c,tp){ return regReduce("castCost",ST,c,tp); }
+function castExtras(c, tp) {
+  return regReduce("castCost", ST, c, tp);
+}
 
-
-function moreRollUI(rtype,ts,R){ let x=""; const nm=ts&&ts.name;
-  if(nm&&(ITEM_SPELLS.includes(nm)||nm==="Forge")){ const T=[ST].concat(R.vs&&tabOf(R.vs)&&tabOf(R.vs)!==ST?[tabOf(R.vs)]:[]); const L=[]; T.forEach(t=>t.items.concat(nm==="Fashionista"?t.clothes:[]).forEach(o=>L.push([TAB_ID(t)+"|"+o.id,(t===ST?"":tabName(t)+": ")+itemName(o)]))); x+=`<div><label>Item</label>${sel("roll.srItem2",[["","— choose —"]].concat(L),R.srItem2||"")}</div>`;
-    const OPT={"Item Flux":[["+","Heavier"],["-","Lighter"]],"Material Alteration":Object.keys(MATERIALS).map(k=>[k,k]),"Perfect Fit":[["Enlarged","Enlarged"],["Shrunken","Shrunken"],["Normal","Normal size"]],"Item Shift":["Weapon","Shield","Ammo","Explosive","Apparel","Utility","Pacification Equipment","Something"].map(k=>[k,k]),"Fashionista":((REGS.Fashionista||{}).itemOpts||[]).map(k=>[k,k]),"Enhancement":ST.traits.filter(o=>o.on!==false&&!o.copied&&BYKEY[o.key]&&BYKEY[o.key].b!=="BCTrait").map(o=>[BYKEY[o.key].n,BYKEY[o.key].n]),"Forge":E.filter(e=>e.b==="Item").map(e=>[e.key,e.n])}[nm];
-    if(OPT) x+=`<div><label>${nm==="Forge"?"Forge":"Option"}</label>${sel("roll.itemOpt",OPT,R.itemOpt||(OPT[0]||[])[0])}</div>`; }
-  return x+regFire("rollUI",ST,rtype,ts,R).filter(v=>typeof v==="string").join(""); }
+function moreRollUI(rtype, ts, R) {
+  let x = "";
+  const nm = ts && ts.name;
+  if (nm && (ITEM_SPELLS.includes(nm) || nm === "Forge")) {
+    const T = [ST].concat(R.vs && tabOf(R.vs) && tabOf(R.vs) !== ST ? [tabOf(R.vs)] : []);
+    const L = [];
+    T.forEach(t =>
+      t.items
+        .concat(nm === "Fashionista" ? t.clothes : [])
+        .forEach(o => L.push([TAB_ID(t) + "|" + o.id, (t === ST ? "" : tabName(t) + ": ") + itemName(o)]))
+    );
+    x += `<div><label>Item</label>${sel("roll.srItem2", [["", "— choose —"]].concat(L), R.srItem2 || "")}</div>`;
+    const OPT = {
+      "Item Flux": [
+        ["+", "Heavier"],
+        ["-", "Lighter"]
+      ],
+      "Material Alteration": Object.keys(MATERIALS).map(k => [k, k]),
+      "Perfect Fit": [
+        ["Enlarged", "Enlarged"],
+        ["Shrunken", "Shrunken"],
+        ["Normal", "Normal size"]
+      ],
+      "Item Shift": [
+        "Weapon",
+        "Shield",
+        "Ammo",
+        "Explosive",
+        "Apparel",
+        "Utility",
+        "Pacification Equipment",
+        "Something"
+      ].map(k => [k, k]),
+      "Fashionista": ((REGS.Fashionista || {}).itemOpts || []).map(k => [k, k]),
+      "Enhancement": ST.traits
+        .filter(o => o.on !== false && !o.copied && BYKEY[o.key] && BYKEY[o.key].b !== "BCTrait")
+        .map(o => [BYKEY[o.key].n, BYKEY[o.key].n]),
+      "Forge": E.filter(e => e.b === "Item").map(e => [e.key, e.n])
+    }[nm];
+    if (OPT)
+      x += `<div><label>${nm === "Forge" ? "Forge" : "Option"}</label>${sel("roll.itemOpt", OPT, R.itemOpt || (OPT[0] || [])[0])}</div>`;
+  }
+  return (
+    x +
+    regFire("rollUI", ST, rtype, ts, R)
+      .filter(v => typeof v === "string")
+      .join("")
+  );
+}
 
 // voluntary moves (moveTo) don't pass through placeIn: run traps and companions after them too
-{ const mv2=moveTo; moveTo=async function(st,tg,to){ const g0=(groupOf(st)||{}).id; const r=await mv2.apply(this,arguments); const g1=(groupOf(st)||{}).id;
-  if(g0!==g1){ if(ENC.traps&&ENC.traps.length){ const L=trapCheck(st,g0,g1); if(L.length) st.log.unshift({title:"Trap!",body:L.join(" · "),turn:st.cur.turn,t:Date.now()}); } moveCompanions(st,g1); commit(); } return r; }; }
+{
+  const mv2 = moveTo;
+  moveTo = async function (st, tg, to) {
+    const g0 = (groupOf(st) || {}).id;
+    const r = await mv2.apply(this, arguments);
+    const g1 = (groupOf(st) || {}).id;
+    if (g0 !== g1) {
+      if (ENC.traps && ENC.traps.length) {
+        const L = trapCheck(st, g0, g1);
+        if (L.length) st.log.unshift({ title: "Trap!", body: L.join(" · "), turn: st.cur.turn, t: Date.now() });
+      }
+      moveCompanions(st, g1);
+      commit();
+    }
+    return r;
+  };
+}
 
 // ======================= LAST ENTRIES =======================
 
 // Event Horizon: Spells and ranged attacks made Near it can only target the one making them
-{ const rt=rollTargets; rollTargets=function(){ const L=rt(); const R=ST.roll; const sp=R.type.startsWith("SPELL:")||!!curTraitSpell(); const w=R.weapon&&ST.items.find(o=>o.id===R.weapon); const ranged=w&&/Ranged/.test(JSON.stringify(tierOf(BYKEY[w.key],w,2)||""));
-  if((sp||ranged)&&TABS.some(t=>fxFlag(t,"horizon")&&(t===ST||rangeBetween(ST,t)==="Near"))) return [ST]; return L; }; }
+{
+  const rt = rollTargets;
+  rollTargets = function () {
+    const L = rt();
+    const R = ST.roll;
+    const sp = R.type.startsWith("SPELL:") || !!curTraitSpell();
+    const w = R.weapon && ST.items.find(o => o.id === R.weapon);
+    const ranged = w && /Ranged/.test(JSON.stringify(tierOf(BYKEY[w.key], w, 2) || ""));
+    if ((sp || ranged) && TABS.some(t => fxFlag(t, "horizon") && (t === ST || rangeBetween(ST, t) === "Near")))
+      return [ST];
+    return L;
+  };
+}
 
 // ======================= BOOSTS THAT CHANGE NUMBERS =======================
 // scale an entry's modifiers when a boost doubles or caps them (applied in compute): the entry's own boostScale
-function boostScale(st,e){ const R=REG_N&&REGS[e.n]; return R&&typeof R.boostScale==="function"?regSafe(R,"boostScale",()=>R.boostScale(st))||null:null; }
+function boostScale(st, e) {
+  const R = REG_N && REGS[e.n];
+  return R && typeof R.boostScale === "function" ? regSafe(R, "boostScale", () => R.boostScale(st)) || null : null;
+}
 // boosts that need a per-turn effect, Mana Loan debt, the end of an Adrenaline Rush: turnStart orders 50–60
-function boostTurnStart(st,notes){ regFire("turnStart@50-60",st,notes); }
+function boostTurnStart(st, notes) {
+  regFire("turnStart@50-60", st, notes);
+}
 
-
-Object.assign(RX,{
-  "Second Evasion (Draconic)":{has:()=>!!(regBoost(ST,"secondEvasion")),when:p=>(p.tried||[]).some(x=>/^Evasion/.test(x))&&!(p.tried||[]).some(x=>/Second Evasion/.test(x)),roll:"EVA",label:"Second Evasion (Draconic Spirit)",win:()=>"evaded on the second try"}
+Object.assign(RX, {
+  "Second Evasion (Draconic)": {
+    has: () => !!regBoost(ST, "secondEvasion"),
+    when: p => (p.tried || []).some(x => /^Evasion/.test(x)) && !(p.tried || []).some(x => /Second Evasion/.test(x)),
+    roll: "EVA",
+    label: "Second Evasion (Draconic Spirit)",
+    win: () => "evaded on the second try"
+  }
 });
 
 // a move away can be stopped (moveStop: Fatal Obsession)
-{ const mv3=moveTo; moveTo=async function(st,tg,to){ const b=REG_N&&regFirst("moveStop",st,tg,to); if(b){ note(b); return; } return mv3.apply(this,arguments); }; }
+{
+  const mv3 = moveTo;
+  moveTo = async function (st, tg, to) {
+    const b = REG_N && regFirst("moveStop", st, tg, to);
+    if (b) {
+      note(b);
+      return;
+    }
+    return mv3.apply(this, arguments);
+  };
+}
 // nothing triggers on this Orgasm (sensSkipPost: Spaced Out)
-{ const sp=bcSensPost; bcSensPost=function(total,chart,label){ const x=REG_N&&regFirst("sensSkipPost",ST,total,chart,label); if(x){ delete ST.cur.lajja; delete ST.cur.sensIgnore; return x; } return sp(total,chart,label); }; }
+{
+  const sp = bcSensPost;
+  bcSensPost = function (total, chart, label) {
+    const x = REG_N && regFirst("sensSkipPost", ST, total, chart, label);
+    if (x) {
+      delete ST.cur.lajja;
+      delete ST.cur.sensIgnore;
+      return x;
+    }
+    return sp(total, chart, label);
+  };
+}
 
 // ======================= GEM MANA (user rulings 2026-10-28) =======================
 // Each item that stores Mana (its share of Accessory Mana: a Gemstone Accessory, a Power Armor battery, Enchanted Jewelry and
@@ -279,53 +1240,211 @@ Object.assign(RX,{
 // Draw (st.cur.draw: one source at a time, an item id or "host"): every Mana cost is paid from that source first (manaHave /
 // manaSpend), the rest from the character. The Gemstone Host's gem (Power Core / Devil's Blessing) is a source with its own rules:
 // filling it and casting from it need Energy Blast or Dedicated Warrior (rule gemTransfer; filling costs 1 AP), absorbing is 0 AP.
-function gemCap(st,o){ const c=computeFor(st); return (c.contrib||[]).filter(x=>x.it===o.id&&x.k==="ACCMM"&&x.op==="+"&&!x.z).reduce((a,x)=>a+x.v,0); }
-const gemItems=st=>(st.items||[]).filter(o=>itemActive(o)&&gemCap(st,o)>0);
-function drawSrc(st){ const d=st.cur&&st.cur.draw; if(!d) return null;
-  if(d==="host"){ const g=gemState(st); return g&&g.o.on!==false&&g.A.od>0&&regRule(st,"gemTransfer")?{kind:"host",g,st}:null; }
-  if(d==="mech"){ const m=mechRec(st); return m&&mechBat(st)>0?{kind:"mech",o:m,st}:null; }   // Transformative Mech Suit's Internal Battery (reg/tech.js)
-  const o=(st.items||[]).find(x=>x.id===d); return o&&itemActive(o)&&gemCap(st,o)>0?{kind:"item",o,st}:null; }
-const srcMM=s=>s.kind==="mech"?mechBat(s.st):Math.max(0,(s.kind==="host"?s.g.A.mm:s.o.gemMM)|0);
+function gemCap(st, o) {
+  const c = computeFor(st);
+  return (c.contrib || [])
+    .filter(x => x.it === o.id && x.k === "ACCMM" && x.op === "+" && !x.z)
+    .reduce((a, x) => a + x.v, 0);
+}
+const gemItems = st => (st.items || []).filter(o => itemActive(o) && gemCap(st, o) > 0);
+function drawSrc(st) {
+  const d = st.cur && st.cur.draw;
+  if (!d) return null;
+  if (d === "host") {
+    const g = gemState(st);
+    return g && g.o.on !== false && g.A.od > 0 && regRule(st, "gemTransfer") ? { kind: "host", g, st } : null;
+  }
+  if (d === "mech") {
+    const m = mechRec(st);
+    return m && mechBat(st) > 0 ? { kind: "mech", o: m, st } : null;
+  } // Transformative Mech Suit's Internal Battery (reg/tech.js)
+  const o = (st.items || []).find(x => x.id === d);
+  return o && itemActive(o) && gemCap(st, o) > 0 ? { kind: "item", o, st } : null;
+}
+const srcMM = s => (s.kind === "mech" ? mechBat(s.st) : Math.max(0, (s.kind === "host" ? s.g.A.mm : s.o.gemMM) | 0));
 // a Draw source's limit, and setting its Mana
-const srcCap=s=>s.kind==="mech"?mechCapNow(s.st):s.kind==="host"?(s.g.S.mm|0):gemCap(s.st,s.o);
-function srcSet(s,v){ v=Math.max(0,v|0); if(s.kind==="mech") mechBatSet(s.st,v); else if(s.kind==="host") s.g.A.mm=v; else s.o.gemMM=v; }
-const srcLabel=s=>s.kind==="mech"?mechPwrName(s.st):s.kind==="host"?"the Special Gemstone":itemName(s.o);
+const srcCap = s => (s.kind === "mech" ? mechCapNow(s.st) : s.kind === "host" ? s.g.S.mm | 0 : gemCap(s.st, s.o));
+function srcSet(s, v) {
+  v = Math.max(0, v | 0);
+  if (s.kind === "mech") mechBatSet(s.st, v);
+  else if (s.kind === "host") s.g.A.mm = v;
+  else s.o.gemMM = v;
+}
+const srcLabel = s =>
+  s.kind === "mech" ? mechPwrName(s.st) : s.kind === "host" ? "the Special Gemstone" : itemName(s.o);
 // Mana restored to st (Elemental Absorption, Incendium: Pure, Mana Drip, Magic Devour, Life Devour): into the active Mana source,
 // up to its limit (Full Mech's power, else the Draw source), else the Mana Meter (up to cap; no limit when cap is left out).
 // manaRoom: how much fits; manaGain → {n: Mana restored, to: " (into …)" when it went to a source}
-function manaRoom(st,cap){ const s=drawSrc(st); return s?Math.max(0,srcCap(s)-srcMM(s)):cap==null?Infinity:Math.max(0,cap-(st.cur.mm|0)); }
-function manaGain(st,n,cap){ n=Math.max(0,n|0); const s=drawSrc(st); if(s){ const t=Math.min(n,Math.max(0,srcCap(s)-srcMM(s))); srcSet(s,srcMM(s)+t); return {n:t,to:" (into "+srcLabel(s)+")"}; }
-  const b=st.cur.mm|0; st.cur.mm=cap==null?b+n:Math.max(b,Math.min(cap,b+n)); return {n:st.cur.mm-b,to:""}; }
+function manaRoom(st, cap) {
+  const s = drawSrc(st);
+  return s ? Math.max(0, srcCap(s) - srcMM(s)) : cap == null ? Infinity : Math.max(0, cap - (st.cur.mm | 0));
+}
+function manaGain(st, n, cap) {
+  n = Math.max(0, n | 0);
+  const s = drawSrc(st);
+  if (s) {
+    const t = Math.min(n, Math.max(0, srcCap(s) - srcMM(s)));
+    srcSet(s, srcMM(s) + t);
+    return { n: t, to: " (into " + srcLabel(s) + ")" };
+  }
+  const b = st.cur.mm | 0;
+  st.cur.mm = cap == null ? b + n : Math.max(b, Math.min(cap, b + n));
+  return { n: st.cur.mm - b, to: "" };
+}
 // the Mana a cost can use: the Draw source's, then the character's
 // an Enemy the GM gave Infinite Mana (Base Mechanics, Enemy Default Stats) never runs out and pays nothing
-const infMana=st=>!!(st&&st.id&&st.id.type==="Enemy"&&st.enemy&&st.enemy.infMana);
-const infTierOver=(st,tier)=>infMana(st)&&TIERS5.indexOf(tier)>TIERS5.indexOf((ENEMY[st.enemy.cat]||{}).tier);   // above its Category's Spell Tier
-function manaHave(st){ if(infMana(st)) return 1e9; const s=drawSrc(st); return (s?srcMM(s):0)+Math.max(0,st.cur.mm|0); }
-function manaSpend(st,n){ n=Math.max(0,n|0); if(!n) return; if(infMana(st)) return; const s=drawSrc(st); let left=n; if(s){ const t=Math.min(srcMM(s),n); if(s.kind==="host") s.g.A.mm=srcMM(s)-t; else if(s.kind==="mech") mechBatSet(s.st,srcMM(s)-t); else s.o.gemMM=srcMM(s)-t; left-=t; } st.cur.mm=Math.max(0,st.cur.mm-left); }
+const infMana = st => !!(st && st.id && st.id.type === "Enemy" && st.enemy && st.enemy.infMana);
+const infTierOver = (st, tier) =>
+  infMana(st) && TIERS5.indexOf(tier) > TIERS5.indexOf((ENEMY[st.enemy.cat] || {}).tier); // above its Category's Spell Tier
+function manaHave(st) {
+  if (infMana(st)) return 1e9;
+  const s = drawSrc(st);
+  return (s ? srcMM(s) : 0) + Math.max(0, st.cur.mm | 0);
+}
+function manaSpend(st, n) {
+  n = Math.max(0, n | 0);
+  if (!n) return;
+  if (infMana(st)) return;
+  const s = drawSrc(st);
+  let left = n;
+  if (s) {
+    const t = Math.min(srcMM(s), n);
+    if (s.kind === "host") s.g.A.mm = srcMM(s) - t;
+    else if (s.kind === "mech") mechBatSet(s.st, srcMM(s) - t);
+    else s.o.gemMM = srcMM(s) - t;
+    left -= t;
+  }
+  st.cur.mm = Math.max(0, st.cur.mm - left);
+}
 // Mana Recovery past Max Mana: into the items with room, in their order
-function gemOverflow(st,n,notes){ let left=n; for(const o of gemItems(st)){ if(left<=0) break; const room=gemCap(st,o)-(o.gemMM|0); if(room<=0) continue; const t=Math.min(room,left); o.gemMM=(o.gemMM|0)+t; left-=t; notes.push(itemName(o)+": +"+t+" Mana (past Max Mana)"); } }
+function gemOverflow(st, n, notes) {
+  let left = n;
+  for (const o of gemItems(st)) {
+    if (left <= 0) break;
+    const room = gemCap(st, o) - (o.gemMM | 0);
+    if (room <= 0) continue;
+    const t = Math.min(room, left);
+    o.gemMM = (o.gemMM | 0) + t;
+    left -= t;
+    notes.push(itemName(o) + ": +" + t + " Mana (past Max Mana)");
+  }
+}
 // after each change: destroyed items lose their Mana; stored Mana within its cap; the old single pool (cur.acc) shared out once
-function gemSweep(st){ if(!st||!st.items) return;
-  if((st.cur.acc|0)>0){ let left=st.cur.acc|0; gemItems(st).forEach(o=>{ const t=Math.min(left,gemCap(st,o)-(o.gemMM|0)); if(t>0){ o.gemMM=(o.gemMM|0)+t; left-=t; } }); delete st.cur.acc; }
-  st.items.forEach(o=>{ if(o.gemMM==null) return; if(o.broken&&!(o.od>0)) o.gemMM=0; else if(itemActive(o)){ const c=gemCap(st,o); if(c>0&&o.gemMM>c) o.gemMM=c; } });
-  if(st.cur.draw&&!drawSrc(st)) delete st.cur.draw; }
+function gemSweep(st) {
+  if (!st || !st.items) return;
+  if ((st.cur.acc | 0) > 0) {
+    let left = st.cur.acc | 0;
+    gemItems(st).forEach(o => {
+      const t = Math.min(left, gemCap(st, o) - (o.gemMM | 0));
+      if (t > 0) {
+        o.gemMM = (o.gemMM | 0) + t;
+        left -= t;
+      }
+    });
+    delete st.cur.acc;
+  }
+  st.items.forEach(o => {
+    if (o.gemMM == null) return;
+    if (o.broken && !(o.od > 0)) o.gemMM = 0;
+    else if (itemActive(o)) {
+      const c = gemCap(st, o);
+      if (c > 0 && o.gemMM > c) o.gemMM = c;
+    }
+  });
+  if (st.cur.draw && !drawSrc(st)) delete st.cur.draw;
+}
 // the controls on an item's row (Items & Clothing and the Combat Dashboard): stored / cap, Fill, Absorb, Draw
-function gemCtl(o){ if(!itemActive(o)) return o.gemMM>0?`<span class="tiny muted">${o.gemMM|0} Mana stored (equip it to use)</span>`:""; const cap=gemCap(ST,o); if(!cap) return "";
-  return gemCtlHTML(o.id,o.gemMM|0,cap,"",""); }
-function gemCtlHTML(id,mm,cap,fillWhy,drawWhy){ const on=ST.cur.draw===id;
-  return `<span class="gemctl flex tiny"><span title="Stored Mana / what it can hold">Mana <b>${mm}</b>/${cap}</span><input type="number" class="n xs" id="gm-${id}" placeholder="all" min="0" style="width:56px" title="How much to move (blank: as much as fits)">`
-   +`<button class="sm" data-a="gemFill" data-id="${id}" ${fillWhy?`disabled title="${esc(fillWhy)}"`:'title="Move your Mana in (0 AP)"'}>Fill</button><button class="sm" data-a="gemAbsorb" data-id="${id}" title="Take its Mana back, up to Max Mana (0 AP)">Absorb</button>`
-   +`<label class="inline" title="${esc(drawWhy||"While on, every Mana cost is paid from this first")}"><input type="checkbox" data-a="gemDraw" data-ev="change" data-id="${id}" ${on?"checked":""} ${drawWhy?"disabled":""}> Draw</label></span>`; }
+function gemCtl(o) {
+  if (!itemActive(o))
+    return o.gemMM > 0 ? `<span class="tiny muted">${o.gemMM | 0} Mana stored (equip it to use)</span>` : "";
+  const cap = gemCap(ST, o);
+  if (!cap) return "";
+  return gemCtlHTML(o.id, o.gemMM | 0, cap, "", "");
+}
+function gemCtlHTML(id, mm, cap, fillWhy, drawWhy) {
+  const on = ST.cur.draw === id;
+  return (
+    `<span class="gemctl flex tiny"><span title="Stored Mana / what it can hold">Mana <b>${mm}</b>/${cap}</span><input type="number" class="n xs" id="gm-${id}" placeholder="all" min="0" style="width:56px" title="How much to move (blank: as much as fits)">` +
+    `<button class="sm" data-a="gemFill" data-id="${id}" ${fillWhy ? `disabled title="${esc(fillWhy)}"` : 'title="Move your Mana in (0 AP)"'}>Fill</button><button class="sm" data-a="gemAbsorb" data-id="${id}" title="Take its Mana back, up to Max Mana (0 AP)">Absorb</button>` +
+    `<label class="inline" title="${esc(drawWhy || "While on, every Mana cost is paid from this first")}"><input type="checkbox" data-a="gemDraw" data-ev="change" data-id="${id}" ${on ? "checked" : ""} ${drawWhy ? "disabled" : ""}> Draw</label></span>`
+  );
+}
 // the Gemstone Host's gem as an item row
-function hostGemRow(){ const g=gemState(ST); if(!g||g.o.on===false) return ""; const why=regRule(ST,"gemTransfer")?"":"Only characters with Energy Blast or Dedicated Warrior can fill it or cast from it";
-  return `<div class="itrow flex small"><b>${esc(g.form)}</b><span class="tiny muted">Gemstone Host · Unique · OD ${g.A.od}/${g.S.od}${g.A.od<=0?" · broken":""}</span><span class="itctl">${g.A.od>0?gemCtlHTML("host",g.A.mm|0,g.S.mm,why?why:"",why):'<span class="tiny warnline">OD 0: no Mana</span>'}</span></div>`; }
-const amtOf=id=>{ const el=$("#gm-"+id); const v=el&&el.value!==""?+el.value:null; return v!=null&&v>=0?v:null; };
-const GEM_ACT={
-  gemFill(el){ const id=el.dataset.id, a=amtOf(id);
-    if(id==="host"){ const g=gemState(ST); if(!g) return; if(!regRule(ST,"gemTransfer")){ note("Only characters with Energy Blast or Dedicated Warrior can transfer Mana into their gemstone."); return; } const n=Math.min(a??Infinity,ST.cur.mm,g.S.mm-(g.A.mm|0)); if(n<=0) return; ST.cur.mm-=n; g.A.mm=(g.A.mm|0)+n; if(ST.cur.ap>0) ST.cur.ap--; log("Mana transferred to "+g.form,n+" Mana · −1 AP"); commit(); return; }
-    const o=ST.items.find(x=>x.id===id); if(!o||!itemActive(o)) return; const n=Math.min(a??Infinity,ST.cur.mm,gemCap(ST,o)-(o.gemMM|0)); if(n<=0) return; ST.cur.mm-=n; o.gemMM=(o.gemMM|0)+n; log("Mana stored in "+itemName(o),n+" Mana (0 AP)"); commit(); },
-  gemAbsorb(el){ const id=el.dataset.id, a=amtOf(id), room=Math.max(0,C.stats.MM-ST.cur.mm);
-    if(id==="host"){ const g=gemState(ST); if(!g||g.A.od<=0) return; const n=Math.min(a??Infinity,g.A.mm|0,room); if(n<=0) return; g.A.mm-=n; ST.cur.mm+=n; log("Mana absorbed from "+g.form,"+"+n+" Mana (0 AP)"); commit(); return; }
-    const o=ST.items.find(x=>x.id===id); if(!o||!itemActive(o)) return; const n=Math.min(a??Infinity,o.gemMM|0,room); if(n<=0) return; o.gemMM-=n; ST.cur.mm+=n; log("Mana absorbed from "+itemName(o),"+"+n+" Mana (0 AP)"); commit(); },
-  gemDraw(el){ const id=el.dataset.id; if(el.checked){ ST.cur.draw=id; if(!drawSrc(ST)){ delete ST.cur.draw; note("That can't be drawn from now."); } } else if(ST.cur.draw===id) delete ST.cur.draw; commit(); }
+function hostGemRow() {
+  const g = gemState(ST);
+  if (!g || g.o.on === false) return "";
+  const why = regRule(ST, "gemTransfer")
+    ? ""
+    : "Only characters with Energy Blast or Dedicated Warrior can fill it or cast from it";
+  return `<div class="itrow flex small"><b>${esc(g.form)}</b><span class="tiny muted">Gemstone Host · Unique · OD ${g.A.od}/${g.S.od}${g.A.od <= 0 ? " · broken" : ""}</span><span class="itctl">${g.A.od > 0 ? gemCtlHTML("host", g.A.mm | 0, g.S.mm, why ? why : "", why) : '<span class="tiny warnline">OD 0: no Mana</span>'}</span></div>`;
+}
+const amtOf = id => {
+  const el = $("#gm-" + id);
+  const v = el && el.value !== "" ? +el.value : null;
+  return v != null && v >= 0 ? v : null;
+};
+const GEM_ACT = {
+  gemFill(el) {
+    const id = el.dataset.id,
+      a = amtOf(id);
+    if (id === "host") {
+      const g = gemState(ST);
+      if (!g) return;
+      if (!regRule(ST, "gemTransfer")) {
+        note("Only characters with Energy Blast or Dedicated Warrior can transfer Mana into their gemstone.");
+        return;
+      }
+      const n = Math.min(a ?? Infinity, ST.cur.mm, g.S.mm - (g.A.mm | 0));
+      if (n <= 0) return;
+      ST.cur.mm -= n;
+      g.A.mm = (g.A.mm | 0) + n;
+      if (ST.cur.ap > 0) ST.cur.ap--;
+      log("Mana transferred to " + g.form, n + " Mana · −1 AP");
+      commit();
+      return;
+    }
+    const o = ST.items.find(x => x.id === id);
+    if (!o || !itemActive(o)) return;
+    const n = Math.min(a ?? Infinity, ST.cur.mm, gemCap(ST, o) - (o.gemMM | 0));
+    if (n <= 0) return;
+    ST.cur.mm -= n;
+    o.gemMM = (o.gemMM | 0) + n;
+    log("Mana stored in " + itemName(o), n + " Mana (0 AP)");
+    commit();
+  },
+  gemAbsorb(el) {
+    const id = el.dataset.id,
+      a = amtOf(id),
+      room = Math.max(0, C.stats.MM - ST.cur.mm);
+    if (id === "host") {
+      const g = gemState(ST);
+      if (!g || g.A.od <= 0) return;
+      const n = Math.min(a ?? Infinity, g.A.mm | 0, room);
+      if (n <= 0) return;
+      g.A.mm -= n;
+      ST.cur.mm += n;
+      log("Mana absorbed from " + g.form, "+" + n + " Mana (0 AP)");
+      commit();
+      return;
+    }
+    const o = ST.items.find(x => x.id === id);
+    if (!o || !itemActive(o)) return;
+    const n = Math.min(a ?? Infinity, o.gemMM | 0, room);
+    if (n <= 0) return;
+    o.gemMM -= n;
+    ST.cur.mm += n;
+    log("Mana absorbed from " + itemName(o), "+" + n + " Mana (0 AP)");
+    commit();
+  },
+  gemDraw(el) {
+    const id = el.dataset.id;
+    if (el.checked) {
+      ST.cur.draw = id;
+      if (!drawSrc(ST)) {
+        delete ST.cur.draw;
+        note("That can't be drawn from now.");
+      }
+    } else if (ST.cur.draw === id) delete ST.cur.draw;
+    commit();
+  }
 };

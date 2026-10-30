@@ -112,13 +112,13 @@ for(const e of E){ e.mentions.forEach(i=>byId.get(i).mentionedBy.push(e.id)); e.
 // ---------- the sheet: records (slots, entries their code names), boost texts, the report, rulings ----------
 const recs={}; const RD=path.join(B,"src","reg");
 for(const f of fs.readdirSync(RD)){ const s=fs.readFileSync(path.join(RD,f),"utf8"), L=s.split("\n");
-  for(let i=0;i<L.length;i++){ const m=L[i].match(/^REG\("([^"]+)",\{(.*)$/); if(!m) continue; let body, slots;
+  for(let i=0;i<L.length;i++){ const m=L[i].match(/^REG\("([^"]+)",\s*\{(.*)$/); if(!m) continue; let body, slots;
     if(/\}\);$/.test(m[2])){ body=L[i]; slots=[...m[2].replace(/\}\);$/,"").matchAll(/(?:^|,)\s*(\w+)\s*[:(]/g)].map(x=>x[1]); }
     else { const Bk=[L[i]]; while(i+1<L.length&&L[i]!=="});"){ i++; Bk.push(L[i]); } body=Bk.join("\n"); slots=[...Bk.slice(1,-1).join("\n").matchAll(/^  (\w+)\s*[:(]/gm)].map(x=>x[1]); }
     recs[m[1]]={file:f,body,slots:slots.filter(x=>x!=="order"&&x!=="orders")}; } }
 const boosts={};   // trait name → [{by, text}]
-for(const [n,r] of Object.entries(recs)){ const i=r.body.indexOf("traits:{"); if(i<0) continue; let d=0, j=i+7; for(;j<r.body.length;j++){ const ch=r.body[j]; if(ch==="{") d++; else if(ch==="}"){ d--; if(!d) break; } }
-  const blk=r.body.slice(i+8,j); for(const m of blk.matchAll(/"([^"]+)"\s*:\s*(?:"((?:[^"\\]|\\.)*)"|\{\s*t\s*:\s*"((?:[^"\\]|\\.)*)")/g)){ (boosts[m[1]]=boosts[m[1]]||[]).push({by:n,text:JSON.parse('"'+(m[2]??m[3])+'"')}); } }
+for(const [n,r] of Object.entries(recs)){ const tm=r.body.match(/traits:\s*\{/); if(!tm) continue; const i=tm.index, o=i+tm[0].length-1; let d=0, j=o; for(;j<r.body.length;j++){ const ch=r.body[j]; if(ch==="{") d++; else if(ch==="}"){ d--; if(!d) break; } }
+  const blk=r.body.slice(o+1,j); for(const m of blk.matchAll(/"([^"]+)"\s*:\s*(?:"((?:[^"\\]|\\.)*)"|\{\s*t\s*:\s*"((?:[^"\\]|\\.)*)")/g)){ (boosts[m[1]]=boosts[m[1]]||[]).push({by:n,text:JSON.parse('"'+(m[2]??m[3])+'"')}); } }
 for(const e of E){ const r=recs[e.n]; e.codeNames=r?[...new Set([...r.body.matchAll(/"([^"]*)"/g)].map(m=>m[1]).filter(n=>n.length>=4&&n!==e.n&&byName.has(n)))].map(idOf):[]; }
 for(const e of E){ e.codeBy=E.filter(o=>o.codeNames.includes(e.id)).map(o=>o.id); }
 let report=null; try{ report=require(path.join(B,"test","report.js")).build().D; }catch(err){ warn.push("report.js: "+err.message); }
@@ -165,7 +165,9 @@ const LISTW={DTF_PIERCE:"Still hits a perfect dodge (Dodge Them Fools) on a 1",E
   ITEM_SPELLS:"Item Spell",VIRGIN:"Virgin trait (lost on penetration)",HEIGHTS:"Height (size)",PAY_SRC:"Another way to pay a Spell's cost",UNHOLY:"Unholy",IMB_ELEM:"Imbue element",ELEMENTS:"Imbue element",FORM_SHARED:"Shared transformation form",
   CY_LEGACY:"Cybernetics option",CY_GROUPS:"Cybernetics option",ADV_ORDER:"Has an Advanced panel",BOND_KINDS:"Forms a bond",VIRUS:"Virus host",TRK_DEF:"Tracks a counter",WHISPER:"Works when whispered"};
 const shared={lists:{},files:{}}; { const SD=path.join(B,"src"); for(const f of fs.readdirSync(SD).filter(f=>f.endsWith(".js")&&f!=="examples.js")){ const s=fs.readFileSync(path.join(SD,f),"utf8");
-  for(const m of s.matchAll(/(?:const|let)\s+([A-Z_][A-Z0-9_]*)\s*=\s*([\[{][^;]{0,3000})/g)) for(const x of m[2].matchAll(/"([^"]+)"/g)) if(byName.has(x[1])) (shared.lists[x[1]]=shared.lists[x[1]]||new Set()).add(m[1]);
+  // the list's text up to the first ";" or 3000 characters not counting whitespace (so the formatting doesn't change what is read)
+  const upTo=(s,i)=>{ let j=i, n=0; while(j<s.length&&s[j]!==";"&&n<3001){ if(!/\s/.test(s[j])) n++; j++; } return s.slice(i,j); };
+  for(const m of [...s.matchAll(/(?:const|let)\s+([A-Z_][A-Z0-9_]*)\s*=\s*(?=[\[{])/g)].map(m=>[m[0],m[1],upTo(s,m.index+m[0].length)])) for(const x of m[2].matchAll(/"([^"]+)"/g)) if(byName.has(x[1])) (shared.lists[x[1]]=shared.lists[x[1]]||new Set()).add(m[1]);
   for(const x of s.matchAll(/"([^"]*)"/g)) if(byName.has(x[1])) (shared.files[x[1]]=shared.files[x[1]]||new Set()).add(f); } }
 // the hit's properties the sheet uses for bypasses: set by an entry's record, or on a shared-code line that names the entry
 const HITW={noBar:"Bypasses Mana Barrier",apb:"Bypasses armor and Damage Negation",ignoreDN:"Ignores Damage Negation",dnPierce:"Ignores some Damage Negation",unavoid:"Undodgeable",undodge:"Undodgeable",

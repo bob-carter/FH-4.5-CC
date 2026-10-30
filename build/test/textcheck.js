@@ -6,7 +6,7 @@ const fs=require("fs"), path=require("path"); const B=path.join(__dirname,"..");
 const V=JSON.parse(fs.readFileSync(path.join(B,"version.json"),"utf8")); const html=fs.readFileSync(path.join(B,"..",V.name+".html"),"utf8");
 const i0=html.indexOf("window.DB=")+10, i1=html.indexOf("</script>",i0); let raw=html.slice(i0,i1).trim(); if(raw.endsWith(";")) raw=raw.slice(0,-1);
 const DB=JSON.parse(raw.split("<\\/script").join("</script"));
-const recs=new Set(); for(const f of fs.readdirSync(path.join(B,"src","reg"))) for(const m of fs.readFileSync(path.join(B,"src","reg",f),"utf8").matchAll(/^REG\("([^"]+)",\{$/gm)) recs.add(m[1]);
+const recs=new Set(); for(const f of fs.readdirSync(path.join(B,"src","reg"))) for(const m of fs.readFileSync(path.join(B,"src","reg",f),"utf8").matchAll(/^REG\("([^"]+)",\s*\{$/gm)) recs.add(m[1]);
 const KEY={Attack:"ATT",Grapple:"GRA",Lewd:"LEW",Curse:"CUR",Violate:"VIO",Evasion:"EVA",Escape:"ESC",Struggle:"STR",Resistance:"RES",Barrier:"BAR",Sensitivity:"SEN",Offensive:"OFF",Reactionary:"REACT"};
 const RE=/([+\-−])\s?(\d+)\s+(?:to\s+)?(?:All\s+|their\s+|the\s+)?(?:Physical\s+)?(Attack|Grapple|Lewd|Curse|Violate|Evasion|Escape|Struggle|Resistance|Barrier|Sensitivity|Offensive|Reactionary)\b/g;
 // every modifier value in the entry's data, by key root (ATT, SEN …), from mods, tiers, conditionals, counters

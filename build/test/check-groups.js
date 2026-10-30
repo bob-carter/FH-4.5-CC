@@ -20,7 +20,7 @@ const FX=["m","t","t2","fl","v","f","c","cp","parts","holes","k","kAll","enemy",
 // records and their slots (same parsing as report.js)
 const recs={}; const RD=path.join(B,"src","reg");
 for(const f of fs.readdirSync(RD)){ const s=fs.readFileSync(path.join(RD,f),"utf8"); const Ls=s.split("\n");
-  for(let i=0;i<Ls.length;i++){ const m=Ls[i].match(/^REG\("([^"]+)",\{(.*)$/); if(!m) continue; let slots, body;
+  for(let i=0;i<Ls.length;i++){ const m=Ls[i].match(/^REG\("([^"]+)",\s*\{(.*)$/); if(!m) continue; let slots, body;
     if(/\}\);$/.test(m[2])){ body=Ls[i]; slots=[...m[2].replace(/\}\);$/,"").matchAll(/(?:^|,)\s*(\w+)\s*[:(]/g)].map(x=>x[1]); }
     else { const Bk=[Ls[i]]; while(i+1<Ls.length&&Ls[i]!=="});"){ i++; Bk.push(Ls[i]); } body=Bk.join("\n"); slots=[...Bk.slice(1,-1).join("\n").matchAll(/^  (\w+)\s*[:(]/gm)].map(x=>x[1]); }
     recs[m[1]]={file:f,slots:slots.filter(x=>!["order","orders","boosts","note","item","proficiency"].includes(x)),lines:body.split("\n").length,hooks:[...new Set([...body.matchAll(/^    (\w+)\s*\(/gm)].map(x=>x[1]))]}; } }

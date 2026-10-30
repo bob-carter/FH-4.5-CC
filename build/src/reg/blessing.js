@@ -1,199 +1,540 @@
-REG("Ascension",{
-  order:10,
-  orders: {turnStart:10.01,blessingDrop:10},
+REG("Ascension", {
+  order: 10,
+  orders: { turnStart: 10.01, blessingDrop: 10 },
   // Downward (1000+ PP): a Curse Roll that hits a Blessing takes 20 Strength
-  blessingDrop(st,o,v){ return st.cur.pp>=1000?20:v; },
+  blessingDrop(st, o, v) {
+    return st.cur.pp >= 1000 ? 20 : v;
+  },
   // Overflowing Soul (0–99 PP): Mana over the cap burns every body part
-  turnStart(st,o,notes){ if(st.cur.pp>99) return; const sC=computeFor(st); const over=fl((st.cur.mm+sC.stats.MR-sC.stats.MM)/10); if(over>0){ sC.parts.forEach(p=>st.hp[p.n]=Math.max(0,sC.hpOf(p.n)-over)); notes.push("Ascension (Overflowing Soul): "+over+" True Damage to every body part"); } }
+  turnStart(st, o, notes) {
+    if (st.cur.pp > 99) return;
+    const sC = computeFor(st);
+    const over = fl((st.cur.mm + sC.stats.MR - sC.stats.MM) / 10);
+    if (over > 0) {
+      sC.parts.forEach(p => (st.hp[p.n] = Math.max(0, sC.hpOf(p.n) - over)));
+      notes.push("Ascension (Overflowing Soul): " + over + " True Damage to every body part");
+    }
+  }
 });
-REG("Ataraxia",{
-  order:10,
-  orders: {turnStart:10.02},
-  turnStart(st,o,notes){ if(!nearOf(st).length&&st.cur.corrSpent>0){ st.cur.corrSpent=Math.max(0,st.cur.corrSpent-2); notes.push("Ataraxia: −2 Corruption recovered"); } }
+REG("Ataraxia", {
+  order: 10,
+  orders: { turnStart: 10.02 },
+  turnStart(st, o, notes) {
+    if (!nearOf(st).length && st.cur.corrSpent > 0) {
+      st.cur.corrSpent = Math.max(0, st.cur.corrSpent - 2);
+      notes.push("Ataraxia: −2 Corruption recovered");
+    }
+  }
 });
 // ======================= REGISTRY: Blessings =======================
 // One REG("Name", { … }) per entry, in alphabetical order. Slots and their arguments: see reg/core.js.
-REG("Bountiful",{
-  blessing: {on(st){ giveItem(st,"Something of Note","Miracle Egg",{eq:false}); log("Bountiful","A Miracle Egg is created"); }},
-  rowUI(st){ if(st.items.some(x=>x.label==="Miracle Egg")) return `<button class="sm" data-a="bcEgg" style="margin-top:4px">Eat a Miracle Egg</button>`; },
-  actions: {
-    bcEgg(){ const j=ST.items.findIndex(x=>x.label==="Miracle Egg"); if(j<0) return; ST.items.splice(j,1); const n=ST.status.length; ST.status=ST.status.filter(s=>["Pregnant","Lactating"].includes(s.name)); ST.temps=ST.temps.filter(t=>!NEG_TEMP(t)); let x=""; if(hasName(ST,"Panacea")){ C.parts.forEach(p=>ST.hp[p.n]=C.maxOf(p.n)); ST.cur.mm=C.stats.MM; x=" · Panacea: HP and Mana fully restored"; } log("Miracle Egg",(n-ST.status.length)+" Status Effects and temporary penalties removed"+x+(boosted(ST,"Panacea")?" · may also remove one Curse (if willing)":"")); commit(); }
+REG("Bountiful", {
+  blessing: {
+    on(st) {
+      giveItem(st, "Something of Note", "Miracle Egg", { eq: false });
+      log("Bountiful", "A Miracle Egg is created");
+    }
   },
-  manual: ["Consensual sex with an ally",0,0]
+  rowUI(st) {
+    if (st.items.some(x => x.label === "Miracle Egg"))
+      return `<button class="sm" data-a="bcEgg" style="margin-top:4px">Eat a Miracle Egg</button>`;
+  },
+  actions: {
+    bcEgg() {
+      const j = ST.items.findIndex(x => x.label === "Miracle Egg");
+      if (j < 0) return;
+      ST.items.splice(j, 1);
+      const n = ST.status.length;
+      ST.status = ST.status.filter(s => ["Pregnant", "Lactating"].includes(s.name));
+      ST.temps = ST.temps.filter(t => !NEG_TEMP(t));
+      let x = "";
+      if (hasName(ST, "Panacea")) {
+        C.parts.forEach(p => (ST.hp[p.n] = C.maxOf(p.n)));
+        ST.cur.mm = C.stats.MM;
+        x = " · Panacea: HP and Mana fully restored";
+      }
+      log(
+        "Miracle Egg",
+        n -
+          ST.status.length +
+          " Status Effects and temporary penalties removed" +
+          x +
+          (boosted(ST, "Panacea") ? " · may also remove one Curse (if willing)" : "")
+      );
+      commit();
+    }
+  },
+  manual: ["Consensual sex with an ally", 0, 0]
 });
-REG("Camaraderie",{
-  order:10,
+REG("Camaraderie", {
+  order: 10,
   // Partners who are Near can't be forced apart (voluntary moves still work)
-  always: {moveBlock(st,gid){ const g=groupOf(st); if(!g||g.id===gid) return; const pairs=[]; TABS.forEach(t=>{ const o=bOn(t,"Camaraderie"); if(o&&bcS(o).partner) pairs.push([t,tabOf(bcS(o).partner)]); });
-    const hit=pairs.find(([a,b])=>b&&(a===st||b===st)&&groupOf(a)===groupOf(b)); if(hit) return "Camaraderie: "+tabName(hit[0])+" and "+tabName(hit[1])+" can't be separated"; }},
-  rowUI(st,o,i){ return `<div class="tiny" style="margin-top:4px">Partner ${sel(`bc.${i}.s.partner`,[["","—"]].concat(allies().map(t=>[TAB_ID(t),tabName(t)])),(o.s||{}).partner||"")}</div>`; }
-});
-REG("Conduct",{
-  order:10,
-  orders: {"always.rest":10.03},
-  blessing: {on(st,o){ bcS(o).broke=1; o.dis=true; const dC=corrGain(st,10); log("Conduct","Oath broken: +"+dC+" CM, Conduct disabled until a Long Rest"); }},
-  // while the Oath holds: +20% of the EP they receive
-  epGain(st,o,n){ if(!bcS(o).broke) return n+fl(n*0.2); },
-  manualUI(st,o,i){ return `<input class="s" data-bind="bc.${i}.s.oath" value="${esc((o.s||{}).oath||"")}" placeholder="Righteous Oath" style="width:160px">`; },
-  rowStatus(st,o){ if((o.s||{}).broke) return "Oath broken: disabled until a Long Rest"; },
-  // a Long Rest turns a broken Conduct back on (its row is disabled until then)
-  always: {rest(st,kind){ if(kind!=="long") return; const cd=st.bc.find(o=>BYKEY[o.key]&&BYKEY[o.key].n==="Conduct"&&bcS(o).broke); if(cd){ cd.dis=false; delete bcS(cd).broke; return "Conduct enabled again"; } }},
-  manual: ["Oath broken",0,0]
-});
-REG("Continence",{
-  order:10,
-  orders: {semen:10.01},
-  // Semen into an orifice (on the outside only with Unsullied Body, which nullifies its contact): −5 Strength
-  semen(st,o,hole){ const out=hole==="Outside"; if(out&&!hasName(st,"Unsullied Body")) return; const lost=5; o.temp=Math.max(0,bStr(o)-lost); return out?"Unsullied Body: Semen contact nullified (Continence −"+lost+" Strength)":"Continence: Mana loss and Impregnation nullified (−"+lost+" Strength)"; },
-  // their own Forced Ejaculation: no Mana lost, for a fifth of it in Strength
-  ejacMana(st,o,mana){ const drop=fl(mana/5); o.temp=Math.max(0,bStr(o)-drop); bcLog(st,"Continence","Ejaculation Mana loss "+mana+" nullified (−"+drop+" Strength)"); return 0; }
-});
-// Faith: nullify one action per opponent per turn (at 20% Main Body HP, or 1000+ PP for a Heroine)
-const faithActive=()=>{ if(!bOn(ST,"Faith")) return false; const m=C.maxOf("Main Body"); return (m&&C.hpOf("Main Body")<=fl(m*0.2))||(ST.cur.pp>=1000&&ST.id.type!=="Enemy"); };
-REG("Deliberation",{
-  order:20,
-  orders: {animaPay:20},
-  // Anima costs Corruption instead (a Spell's Mana ÷ 10)
-  animaPay(st,o,mc){ st.cur.corrSpent=(st.cur.corrSpent|0)+fl(mc/10); log("Deliberation","Anima paid with "+fl(mc/10)+" Corruption"); return true; },
-  // Anima costs Corruption instead of Max HP
-  animaHit(st,o,d){ const c=fl(d/10); st.cur.corrSpent=(st.cur.corrSpent|0)+c; return "Deliberation: "+c+" Corruption spent instead of Max HP · "; }
-});
-REG("Faith",{
-  reaction: {has:faithActive,when:p=>!(ST.cur.faith||{})[p.fromId+"@"+ST.cur.turn],label:"Faith (nullify, 0 AP)",run:p=>{ (ST.cur.faith=ST.cur.faith||{})[p.fromId+"@"+ST.cur.turn]=1; return {negate:1,txt:"Faith: nullified"}; }}
-});
-REG("Galvanize",{
-  order:10,
-  orders: {turnStart:10.03},
-  turnStart(st,o){ const v=nearOf(st).filter(t=>isAlly(t,st)).reduce((a,t)=>a+(computeFor(t).stats.BPD|0),0); o.v=v; (o.c=o.c||{})["Near Allies"]=v>0; }
-});
-REG("Gleam",{
-  order:10,
-  orders: {turnStart:10.06},
-  // no one Near can hide (Glitter Glue: for 3 turns)
-  turnStart(st){ if(st.cur.glitterOff) return; nearOf(st).concat([st]).forEach(t=>{ unhide(t); if(hasName(st,"Glitter Glue")) addEffect(t,{name:"Glitter Glue",src:tabName(st),unique:1,turns:3,flags:{gleamed:1},note:"Can't hide (Gleam)"}); }); }
-});
-REG("Lajja",{
-  order:10,
-  orders: {sensMid:10.02,lactManaFree:10},
-  // no Mana lost from Lactation (Milker Tentacle)
-  lactManaFree(){ return true; },
-  // Breast / Nipple Sensitivity while Lactating: no penalties (bcPenalty) and no Lactation Mana loss
-  sensMid(st,o,total,zone){ if((zone==="B"||zone==="N")&&st.status.some(s=>s.name==="Lactating")) st.cur.lajja=1; }
-});
-REG("Lofty",{
-  order:10,
-  orders: {defended:10.01,"always.targeted":10.04,"always.battleStart":10.01},
-  // a special roll or Spell they resisted can't target them again this battle
-  defended(st,o,p,k){ if(k!=="RES") return; const nm=p.sr||p.textSpell; if(nm){ (st.cur.lofty=st.cur.lofty||[]).push(nm); return " · Lofty: immune to "+nm+" this battle"; } },
   always: {
-    targeted(st,P){ const lf=st.cur.lofty||[]; const nm=P.sr||P.textSpell; if(nm&&lf.includes(nm)) P.immuneLofty=1; },
-    battleStart(st){ st.cur.lofty=[]; }
+    moveBlock(st, gid) {
+      const g = groupOf(st);
+      if (!g || g.id === gid) return;
+      const pairs = [];
+      TABS.forEach(t => {
+        const o = bOn(t, "Camaraderie");
+        if (o && bcS(o).partner) pairs.push([t, tabOf(bcS(o).partner)]);
+      });
+      const hit = pairs.find(([a, b]) => b && (a === st || b === st) && groupOf(a) === groupOf(b));
+      if (hit) return "Camaraderie: " + tabName(hit[0]) + " and " + tabName(hit[1]) + " can't be separated";
+    }
+  },
+  rowUI(st, o, i) {
+    return `<div class="tiny" style="margin-top:4px">Partner ${sel(`bc.${i}.s.partner`, [["", "—"]].concat(allies().map(t => [TAB_ID(t), tabName(t)])), (o.s || {}).partner || "")}</div>`;
   }
 });
-REG("Loom",{
-  order:10,
-  orders: {rest:10.01,"always.turnStart":50.04},
+REG("Conduct", {
+  order: 10,
+  orders: { "always.rest": 10.03 },
+  blessing: {
+    on(st, o) {
+      bcS(o).broke = 1;
+      o.dis = true;
+      const dC = corrGain(st, 10);
+      log("Conduct", "Oath broken: +" + dC + " CM, Conduct disabled until a Long Rest");
+    }
+  },
+  // while the Oath holds: +20% of the EP they receive
+  epGain(st, o, n) {
+    if (!bcS(o).broke) return n + fl(n * 0.2);
+  },
+  manualUI(st, o, i) {
+    return `<input class="s" data-bind="bc.${i}.s.oath" value="${esc((o.s || {}).oath || "")}" placeholder="Righteous Oath" style="width:160px">`;
+  },
+  rowStatus(st, o) {
+    if ((o.s || {}).broke) return "Oath broken: disabled until a Long Rest";
+  },
+  // a Long Rest turns a broken Conduct back on (its row is disabled until then)
+  always: {
+    rest(st, kind) {
+      if (kind !== "long") return;
+      const cd = st.bc.find(o => BYKEY[o.key] && BYKEY[o.key].n === "Conduct" && bcS(o).broke);
+      if (cd) {
+        cd.dis = false;
+        delete bcS(cd).broke;
+        return "Conduct enabled again";
+      }
+    }
+  },
+  manual: ["Oath broken", 0, 0]
+});
+REG("Continence", {
+  order: 10,
+  orders: { semen: 10.01 },
+  // Semen into an orifice (on the outside only with Unsullied Body, which nullifies its contact): −5 Strength
+  semen(st, o, hole) {
+    const out = hole === "Outside";
+    if (out && !hasName(st, "Unsullied Body")) return;
+    const lost = 5;
+    o.temp = Math.max(0, bStr(o) - lost);
+    return out
+      ? "Unsullied Body: Semen contact nullified (Continence −" + lost + " Strength)"
+      : "Continence: Mana loss and Impregnation nullified (−" + lost + " Strength)";
+  },
+  // their own Forced Ejaculation: no Mana lost, for a fifth of it in Strength
+  ejacMana(st, o, mana) {
+    const drop = fl(mana / 5);
+    o.temp = Math.max(0, bStr(o) - drop);
+    bcLog(st, "Continence", "Ejaculation Mana loss " + mana + " nullified (−" + drop + " Strength)");
+    return 0;
+  }
+});
+// Faith: nullify one action per opponent per turn (at 20% Main Body HP, or 1000+ PP for a Heroine)
+const faithActive = () => {
+  if (!bOn(ST, "Faith")) return false;
+  const m = C.maxOf("Main Body");
+  return (m && C.hpOf("Main Body") <= fl(m * 0.2)) || (ST.cur.pp >= 1000 && ST.id.type !== "Enemy");
+};
+REG("Deliberation", {
+  order: 20,
+  orders: { animaPay: 20 },
+  // Anima costs Corruption instead (a Spell's Mana ÷ 10)
+  animaPay(st, o, mc) {
+    st.cur.corrSpent = (st.cur.corrSpent | 0) + fl(mc / 10);
+    log("Deliberation", "Anima paid with " + fl(mc / 10) + " Corruption");
+    return true;
+  },
+  // Anima costs Corruption instead of Max HP
+  animaHit(st, o, d) {
+    const c = fl(d / 10);
+    st.cur.corrSpent = (st.cur.corrSpent | 0) + c;
+    return "Deliberation: " + c + " Corruption spent instead of Max HP · ";
+  }
+});
+REG("Faith", {
+  reaction: {
+    has: faithActive,
+    when: p => !(ST.cur.faith || {})[p.fromId + "@" + ST.cur.turn],
+    label: "Faith (nullify, 0 AP)",
+    run: p => {
+      (ST.cur.faith = ST.cur.faith || {})[p.fromId + "@" + ST.cur.turn] = 1;
+      return { negate: 1, txt: "Faith: nullified" };
+    }
+  }
+});
+REG("Galvanize", {
+  order: 10,
+  orders: { turnStart: 10.03 },
+  turnStart(st, o) {
+    const v = nearOf(st)
+      .filter(t => isAlly(t, st))
+      .reduce((a, t) => a + (computeFor(t).stats.BPD | 0), 0);
+    o.v = v;
+    (o.c = o.c || {})["Near Allies"] = v > 0;
+  }
+});
+REG("Gleam", {
+  order: 10,
+  orders: { turnStart: 10.06 },
+  // no one Near can hide (Glitter Glue: for 3 turns)
+  turnStart(st) {
+    if (st.cur.glitterOff) return;
+    nearOf(st)
+      .concat([st])
+      .forEach(t => {
+        unhide(t);
+        if (hasName(st, "Glitter Glue"))
+          addEffect(t, {
+            name: "Glitter Glue",
+            src: tabName(st),
+            unique: 1,
+            turns: 3,
+            flags: { gleamed: 1 },
+            note: "Can't hide (Gleam)"
+          });
+      });
+  }
+});
+REG("Lajja", {
+  order: 10,
+  orders: { sensMid: 10.02, lactManaFree: 10 },
+  // no Mana lost from Lactation (Milker Tentacle)
+  lactManaFree() {
+    return true;
+  },
+  // Breast / Nipple Sensitivity while Lactating: no penalties (bcPenalty) and no Lactation Mana loss
+  sensMid(st, o, total, zone) {
+    if ((zone === "B" || zone === "N") && st.status.some(s => s.name === "Lactating")) st.cur.lajja = 1;
+  }
+});
+REG("Lofty", {
+  order: 10,
+  orders: { defended: 10.01, "always.targeted": 10.04, "always.battleStart": 10.01 },
+  // a special roll or Spell they resisted can't target them again this battle
+  defended(st, o, p, k) {
+    if (k !== "RES") return;
+    const nm = p.sr || p.textSpell;
+    if (nm) {
+      (st.cur.lofty = st.cur.lofty || []).push(nm);
+      return " · Lofty: immune to " + nm + " this battle";
+    }
+  },
+  always: {
+    targeted(st, P) {
+      const lf = st.cur.lofty || [];
+      const nm = P.sr || P.textSpell;
+      if (nm && lf.includes(nm)) P.immuneLofty = 1;
+    },
+    battleStart(st) {
+      st.cur.lofty = [];
+    }
+  }
+});
+REG("Loom", {
+  order: 10,
+  orders: { rest: 10.01, "always.turnStart": 50.04 },
   // Weaved Fate (Holy): +SP equal to half its Strength
-  always: {turnStart(st){ const lo=bOn(st,"Loom"); st.temps=st.temps.filter(e=>e.name!=="Weaved Fate (Holy)"); if(lo&&boosted(st,"Weaved Fate")) addEffect(st,{name:"Weaved Fate (Holy)",src:"Holy",mods:{SP:Math.ceil(bStr(lo)/2)}}); }},
-  rest(st){ st.clothes.forEach(c=>{ for(const p in c.parts) c.parts[p].cd=effMax(c,p); }); return "Loom: CD fully restored"; }
+  always: {
+    turnStart(st) {
+      const lo = bOn(st, "Loom");
+      st.temps = st.temps.filter(e => e.name !== "Weaved Fate (Holy)");
+      if (lo && boosted(st, "Weaved Fate"))
+        addEffect(st, { name: "Weaved Fate (Holy)", src: "Holy", mods: { SP: Math.ceil(bStr(lo) / 2) } });
+    }
+  },
+  rest(st) {
+    st.clothes.forEach(c => {
+      for (const p in c.parts) c.parts[p].cd = effMax(c, p);
+    });
+    return "Loom: CD fully restored";
+  }
 });
-REG("Love",{
-  order:10,
-  battleEnd(st,o){ delete bcS(o).used; },   // once per completed battle
-  blessing: {on(st,o){ if(bcS(o).used){ note("Love can activate once per battle."); return false; } bcS(o).used=1; st.cur.corrAdj=(st.cur.corrAdj|0)-10; log("Love","CM −10"); }},
-  manual: ["Consensual sex with an ally",0,0]
+REG("Love", {
+  order: 10,
+  battleEnd(st, o) {
+    delete bcS(o).used;
+  }, // once per completed battle
+  blessing: {
+    on(st, o) {
+      if (bcS(o).used) {
+        note("Love can activate once per battle.");
+        return false;
+      }
+      bcS(o).used = 1;
+      st.cur.corrAdj = (st.cur.corrAdj | 0) - 10;
+      log("Love", "CM −10");
+    }
+  },
+  manual: ["Consensual sex with an ally", 0, 0]
 });
-REG("Memorandum",{
-  order:10,
-  orders: {rest:10.06},
-  rest(st,o,kind){ if(kind==="long") return "Memorandum: the GM shares a hint about what's to come"; }
+REG("Memorandum", {
+  order: 10,
+  orders: { rest: 10.06 },
+  rest(st, o, kind) {
+    if (kind === "long") return "Memorandum: the GM shares a hint about what's to come";
+  }
 });
-REG("Memorize",{
-  order:10,
-  orders: {ppChange:10.01},
+REG("Memorize", {
+  order: 10,
+  orders: { ppChange: 10.01 },
   // losing PP: Traits opponents disabled (Mindmelt) come back
-  ppChange(st,o,was,p){ if(p>=was) return; const L=st.traits.filter(x=>x.mindmelt); L.forEach(x=>{ x.on=true; delete x.mindmelt; }); if(L.length) bcLog(st,"Memorize",L.length+" Trait(s) disabled by opponents re-enabled"); }
+  ppChange(st, o, was, p) {
+    if (p >= was) return;
+    const L = st.traits.filter(x => x.mindmelt);
+    L.forEach(x => {
+      x.on = true;
+      delete x.mindmelt;
+    });
+    if (L.length) bcLog(st, "Memorize", L.length + " Trait(s) disabled by opponents re-enabled");
+  }
 });
-REG("Poise",{
-  order:10,
-  sensSkip(st){ if(st.cur.sp<1) return; st.cur.sp=Math.max(0,st.cur.sp-4); return "Sensitivity Roll nullified for 4 SP (SP "+st.cur.sp+")"; }
+REG("Poise", {
+  order: 10,
+  sensSkip(st) {
+    if (st.cur.sp < 1) return;
+    st.cur.sp = Math.max(0, st.cur.sp - 4);
+    return "Sensitivity Roll nullified for 4 SP (SP " + st.cur.sp + ")";
+  }
 });
-REG("Reverence",{
-  rules: {blessEPHalf:1},   // the EP increase for blessing themselves is halved (Strength 20 → 10 … 100 → 50)
-  rowUI(){ return `<div class="tiny muted" style="margin-top:3px">EP surcharge to Bless them or for them to Bless: Strength 20 → 10, 40 → 20, 60 → 30, 80 → 40, 100 → 50</div>`; }
+REG("Reverence", {
+  rules: { blessEPHalf: 1 }, // the EP increase for blessing themselves is halved (Strength 20 → 10 … 100 → 50)
+  rowUI() {
+    return `<div class="tiny muted" style="margin-top:3px">EP surcharge to Bless them or for them to Bless: Strength 20 → 10, 40 → 20, 60 → 30, 80 → 40, 100 → 50</div>`;
+  }
 });
-REG("Rite",{
-  order:10,
+REG("Rite", {
+  order: 10,
   // when it ends, HP and Mana above the normal maximum are lost
-  turnStart(st,o,notes){ if(!st.cur.riteOn||fxNamed(st,"Rite")) return; delete st.cur.riteOn; const c=computeFor(st); let lost=0; c.parts.forEach(p=>{ const mx=c.maxOf(p.n), h=c.hpOf(p.n); if(h>mx){ lost+=h-mx; st.hp[p.n]=mx; } }); const mm=Math.max(0,st.cur.mm-c.stats.MM); st.cur.mm-=mm; notes.push("Rite ended: excess lost ("+lost+" HP, "+mm+" Mana)"); },
-  blessing: {on(st){ st.cur.riteOn=1; addEffect(st,{name:"Rite",src:"Rite",unique:1,turns:10,mods:{"HP*":2,"MM*":2},note:"Max HP and MM doubled for 10 turns (no HP / Mana recovered from this Rest)"}); log("Rite","Max HP and MM doubled for 10 turns"); }},
-  manual: ["Perform Rite (instead of resting)",0,0]
+  turnStart(st, o, notes) {
+    if (!st.cur.riteOn || fxNamed(st, "Rite")) return;
+    delete st.cur.riteOn;
+    const c = computeFor(st);
+    let lost = 0;
+    c.parts.forEach(p => {
+      const mx = c.maxOf(p.n),
+        h = c.hpOf(p.n);
+      if (h > mx) {
+        lost += h - mx;
+        st.hp[p.n] = mx;
+      }
+    });
+    const mm = Math.max(0, st.cur.mm - c.stats.MM);
+    st.cur.mm -= mm;
+    notes.push("Rite ended: excess lost (" + lost + " HP, " + mm + " Mana)");
+  },
+  blessing: {
+    on(st) {
+      st.cur.riteOn = 1;
+      addEffect(st, {
+        name: "Rite",
+        src: "Rite",
+        unique: 1,
+        turns: 10,
+        mods: { "HP*": 2, "MM*": 2 },
+        note: "Max HP and MM doubled for 10 turns (no HP / Mana recovered from this Rest)"
+      });
+      log("Rite", "Max HP and MM doubled for 10 turns");
+    }
+  },
+  manual: ["Perform Rite (instead of resting)", 0, 0]
 });
-REG("Self-Sufficiency",{
-  order:10,
-  orders: {turnStart:10.04},
-  turnStart(st,o){ const d=groupDyn(st); const on=!nearOf(st).some(t=>isAlly(t,st))&&d.dyn==="Surrounded"; o.v=on?d.opps:0; (o.c=o.c||{})[entryConds(BYKEY[o.key],o,false)[0][0]]=on; },
+REG("Self-Sufficiency", {
+  order: 10,
+  orders: { turnStart: 10.04 },
+  turnStart(st, o) {
+    const d = groupDyn(st);
+    const on = !nearOf(st).some(t => isAlly(t, st)) && d.dyn === "Surrounded";
+    o.v = on ? d.opps : 0;
+    (o.c = o.c || {})[entryConds(BYKEY[o.key], o, false)[0][0]] = on;
+  },
   // active: Offensive / Evasion / Escape / Struggle / Resistance dice +5 per surrounding opponent (up to d200), results past 100
-  dice(st,o,D){ const n=o.v|0; if(!n||!(o.c||{})[entryConds(BYKEY[o.key],o,false)[0][0]]) return; ["ATT","GRA","LEW","CUR","VIO","EVA","ESC","STR","RES"].forEach(k=>{ if(D[k]) D[k]=Math.min(200,D[k]+5*n); }); D.cap=Math.max(D.cap||100,200); D.why.selfSuff="Self-Sufficiency: +"+5*n+" dice"; }
+  dice(st, o, D) {
+    const n = o.v | 0;
+    if (!n || !(o.c || {})[entryConds(BYKEY[o.key], o, false)[0][0]]) return;
+    ["ATT", "GRA", "LEW", "CUR", "VIO", "EVA", "ESC", "STR", "RES"].forEach(k => {
+      if (D[k]) D[k] = Math.min(200, D[k] + 5 * n);
+    });
+    D.cap = Math.max(D.cap || 100, 200);
+    D.why.selfSuff = "Self-Sufficiency: +" + 5 * n + " dice";
+  }
 });
-REG("Solomon",{
-  order:10,
-  orders: {send:10.01},
+REG("Solomon", {
+  order: 10,
+  orders: { send: 10.01 },
   // Grapples on a Demonic character or a summoned Demon (Pacification Equipment hold strength by hand)
-  send(st,o,P,t){ if(P.type==="GRA"&&t&&(hasName(t,"Demonic")||entityOf(t))){ P.bstr+=bStr(o); P.label+=" (+"+bStr(o)+" Solomon)"; } }
+  send(st, o, P, t) {
+    if (P.type === "GRA" && t && (hasName(t, "Demonic") || entityOf(t))) {
+      P.bstr += bStr(o);
+      P.label += " (+" + bStr(o) + " Solomon)";
+    }
+  }
 });
 // Soteriology: +1 EP for helping an ally (helpful Spells here; other records call soter too)
-function soter(st,why){ const o=bOn(st,"Soteriology"); if(!o) return ""; st.lvl.ep=(st.lvl.ep|0)+1; bcLog(st,"Soteriology",why+": +1 EP"); return " · Soteriology +1 EP"; }
-REG("Soteriology",{
-  order:10,
-  onSpellCast: Object.fromEntries(HELP_SPELLS.map(n=>[n,(st,o,t,r)=>t!==st&&isAlly(t,st)?r+soter(st,n+" on "+tabName(t)):r]))
+function soter(st, why) {
+  const o = bOn(st, "Soteriology");
+  if (!o) return "";
+  st.lvl.ep = (st.lvl.ep | 0) + 1;
+  bcLog(st, "Soteriology", why + ": +1 EP");
+  return " · Soteriology +1 EP";
+}
+REG("Soteriology", {
+  order: 10,
+  onSpellCast: Object.fromEntries(
+    HELP_SPELLS.map(n => [n, (st, o, t, r) => (t !== st && isAlly(t, st) ? r + soter(st, n + " on " + tabName(t)) : r)])
+  )
 });
-REG("Steadfast",{
-  order:10,
-  orders: {defeat:10.3,turnStart:10.09,"always.defeatGuard":10},
+REG("Steadfast", {
+  order: 10,
+  orders: { defeat: 10.3, turnStart: 10.09, "always.defeatGuard": 10 },
   // while it holds, no defeat check
-  always: {defeatGuard(st){ return !!fxNamed(st,"Steadfast"); }},
+  always: {
+    defeatGuard(st) {
+      return !!fxNamed(st, "Steadfast");
+    }
+  },
   // Defeat: d(Strength) against 10 (+10 each time) nullifies it for 1 turn
-  defeat(st,o){ const S=bcS(o); const need=S.need||10; const r=rnd(Math.max(1,bStr(o))); S.need=need+10;
-    if(r>=need){ addEffect(st,{name:"Steadfast",src:"Steadfast",unique:1,turns:1,note:"Defeat nullified this turn"}); return " · Steadfast: d"+bStr(o)+" = "+r+" vs "+need+": Defeat nullified for 1 turn"; }
-    return " · Steadfast: d"+bStr(o)+" = "+r+" vs "+need+": Defeated"; },
-  turnStart(st,o,notes){ if(!fxNamed(st,"Steadfast")&&computeFor(st).hpOf("Main Body")<=0&&bcS(o).need){ const t=bcDefeatCheck(st).replace(/^ · /,""); if(t) notes.push(t); } }
+  defeat(st, o) {
+    const S = bcS(o);
+    const need = S.need || 10;
+    const r = rnd(Math.max(1, bStr(o)));
+    S.need = need + 10;
+    if (r >= need) {
+      addEffect(st, { name: "Steadfast", src: "Steadfast", unique: 1, turns: 1, note: "Defeat nullified this turn" });
+      return " · Steadfast: d" + bStr(o) + " = " + r + " vs " + need + ": Defeat nullified for 1 turn";
+    }
+    return " · Steadfast: d" + bStr(o) + " = " + r + " vs " + need + ": Defeated";
+  },
+  turnStart(st, o, notes) {
+    if (!fxNamed(st, "Steadfast") && computeFor(st).hpOf("Main Body") <= 0 && bcS(o).need) {
+      const t = bcDefeatCheck(st).replace(/^ · /, "");
+      if (t) notes.push(t);
+    }
+  }
 });
-REG("Stringent",{
-  order:10,
-  orders: {defended:10.02},
-  defended(st,o,p){ if(p.type!=="LEW"&&p.type!=="VIO") return; const b=st.cur.pp; st.cur.pp=Math.max(hasName(st,"Composure")?(boosted(st,"Composure")?-2000:-1000):0,st.cur.pp-10); return " · Stringent: PP "+b+" → "+st.cur.pp; }
+REG("Stringent", {
+  order: 10,
+  orders: { defended: 10.02 },
+  defended(st, o, p) {
+    if (p.type !== "LEW" && p.type !== "VIO") return;
+    const b = st.cur.pp;
+    st.cur.pp = Math.max(hasName(st, "Composure") ? (boosted(st, "Composure") ? -2000 : -1000) : 0, st.cur.pp - 10);
+    return " · Stringent: PP " + b + " → " + st.cur.pp;
+  }
 });
-REG("Tithe",{
-  order:10,
-  orders: {"always.hurt":10.5},
+REG("Tithe", {
+  order: 10,
+  orders: { "always.hurt": 10.5 },
   // an opponent who damages them or an ally with Tithe takes 1 True Damage (once per hit)
-  always: {hurt(st,p,part,d,A){ if(!(d>0&&A&&!isAlly(A,st))) return; const ti=[st].concat(TABS.filter(x=>x!==st&&isAlly(x,st))).find(x=>bOn(x,"Tithe")); if(ti){ trueHit(A,"Main Body",1,"Tithe ("+tabName(ti)+")"); return " · Tithe: "+tabName(A)+" 1 True Damage"; } }}
+  always: {
+    hurt(st, p, part, d, A) {
+      if (!(d > 0 && A && !isAlly(A, st))) return;
+      const ti = [st].concat(TABS.filter(x => x !== st && isAlly(x, st))).find(x => bOn(x, "Tithe"));
+      if (ti) {
+        trueHit(A, "Main Body", 1, "Tithe (" + tabName(ti) + ")");
+        return " · Tithe: " + tabName(A) + " 1 True Damage";
+      }
+    }
+  }
 });
 // Tribute: +10 per help from an ally until their next turn (helpful Spells here; other records call tribute too)
-function tribute(t,by){ const o=bOn(t,"Tribute"); if(!o||!by||by===t||!isAlly(by,t)) return ""; o.v=(o.v|0)+1; (o.c=o.c||{})["Active"]=true; bcS(o).until=t.cur.turn+1; return " · Tribute: "+tabName(t)+" +"+10*o.v; }
-REG("Tribute",{
-  order:10,
-  orders: {turnStart:10.05},
-  onSpell: Object.fromEntries(HELP_SPELLS.map(n=>[n,(t,o,by,r)=>t!==by&&isAlly(t,by)?r+tribute(t,by):r])),
-  turnStart(st,o){ if(bcS(o).until<st.cur.turn){ o.v=0; (o.c=o.c||{}).Active=false; } }
+function tribute(t, by) {
+  const o = bOn(t, "Tribute");
+  if (!o || !by || by === t || !isAlly(by, t)) return "";
+  o.v = (o.v | 0) + 1;
+  (o.c = o.c || {})["Active"] = true;
+  bcS(o).until = t.cur.turn + 1;
+  return " · Tribute: " + tabName(t) + " +" + 10 * o.v;
+}
+REG("Tribute", {
+  order: 10,
+  orders: { turnStart: 10.05 },
+  onSpell: Object.fromEntries(
+    HELP_SPELLS.map(n => [n, (t, o, by, r) => (t !== by && isAlly(t, by) ? r + tribute(t, by) : r)])
+  ),
+  turnStart(st, o) {
+    if (bcS(o).until < st.cur.turn) {
+      o.v = 0;
+      (o.c = o.c || {}).Active = false;
+    }
+  }
 });
-REG("Vestal",{
-  order:10,
-  orders: {rest:10.02},
-  rest(st,o,kind){ if(kind!=="long") return; const sw={"Popped Throat Barrier":"Oral Innocence","Deflowered":"Untouched Flower","Forbidden Pleasure":"Unstretched","Stud":"Herbivore"}; let n=0; st.chars.forEach(c=>{ const e=BYKEY[c.key]; if(e&&sw[e.n]){ const k=Object.keys(BYKEY).find(x=>BYKEY[x].n===sw[e.n]); if(k){ c.key=k; n++; } } }); return "Vestal: "+(n?n+" Virginities restored":"Virginities intact"); }
+REG("Vestal", {
+  order: 10,
+  orders: { rest: 10.02 },
+  rest(st, o, kind) {
+    if (kind !== "long") return;
+    const sw = {
+      "Popped Throat Barrier": "Oral Innocence",
+      "Deflowered": "Untouched Flower",
+      "Forbidden Pleasure": "Unstretched",
+      "Stud": "Herbivore"
+    };
+    let n = 0;
+    st.chars.forEach(c => {
+      const e = BYKEY[c.key];
+      if (e && sw[e.n]) {
+        const k = Object.keys(BYKEY).find(x => BYKEY[x].n === sw[e.n]);
+        if (k) {
+          c.key = k;
+          n++;
+        }
+      }
+    });
+    return "Vestal: " + (n ? n + " Virginities restored" : "Virginities intact");
+  }
 });
-REG("Violence",{
-  order:10,
+REG("Violence", {
+  order: 10,
   // their hits on an opponent also deal Strength / 5 True Damage
-  landed(st,o,T,p){ if(!T||isAlly(st,T)) return; const n=fl(bStr(o)/5); if(n<1) return; trueHit(T,p.part&&computeFor(T).parts.some(x=>x.n===p.part)?p.part:"Main Body",n,"Violence ("+tabName(st)+")"); return "Violence: "+n+" True Damage"; }
+  landed(st, o, T, p) {
+    if (!T || isAlly(st, T)) return;
+    const n = fl(bStr(o) / 5);
+    if (n < 1) return;
+    trueHit(
+      T,
+      p.part && computeFor(T).parts.some(x => x.n === p.part) ? p.part : "Main Body",
+      n,
+      "Violence (" + tabName(st) + ")"
+    );
+    return "Violence: " + n + " True Damage";
+  }
 });
 // Womanhood: Spells cast with the Womb cost 0 AP and 0 Mana; MR drops next turn instead (actions.js, ui.js)
-const WOMB_COST={Minor:[10,30,50],Moderate:[20,60,100],Major:[30,90,150],Monumental:[40,120,200],Magnificent:[50,150,250]};
-const womanhoodOK=()=>!!bOn(ST,"Womanhood")&&(ST.pen.Pussy|0)<=1&&ST.chars.some(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].g==="Womb");
-REG("Womanhood",{
-  order:10,
-  orders: {"always.turnStart":10.25},
+const WOMB_COST = {
+  Minor: [10, 30, 50],
+  Moderate: [20, 60, 100],
+  Major: [30, 90, 150],
+  Monumental: [40, 120, 200],
+  Magnificent: [50, 150, 250]
+};
+const womanhoodOK = () =>
+  !!bOn(ST, "Womanhood") &&
+  (ST.pen.Pussy | 0) <= 1 &&
+  ST.chars.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].g === "Womb");
+REG("Womanhood", {
+  order: 10,
+  orders: { "always.turnStart": 10.25 },
   // the MR debt comes due at the start of the next turn
-  always: {turnStart(st,notes){ if(st.cur.mrDebtNext){ st.cur.mrDebt=st.cur.mrDebtNext; delete st.cur.mrDebtNext; notes.push("Womanhood: MR −"+st.cur.mrDebt+" this turn"); } else delete st.cur.mrDebt; }}
+  always: {
+    turnStart(st, notes) {
+      if (st.cur.mrDebtNext) {
+        st.cur.mrDebt = st.cur.mrDebtNext;
+        delete st.cur.mrDebtNext;
+        notes.push("Womanhood: MR −" + st.cur.mrDebt + " this turn");
+      } else delete st.cur.mrDebt;
+    }
+  }
 });

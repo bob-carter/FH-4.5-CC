@@ -1,128 +1,489 @@
 // ======================= TRACKERS =======================
 // Per-character counters and resources (st.trk), hooks that run when a roll lands, marks / stacks on targets,
 // free follow-up actions, traps on positions, Polarity Charges, minions and created items.
-const TRK_DEF=[ // [key, label, shown when the character has any of these, max]
-  ["mj","Milk Jugs (MJ)",["Suckle","Pasteurization","Refresh","Cold Storage","White Armoury","Creampuff","Nurse"]],
-  ["loan","Mana Loan owed",["Mana Loan"],10000],
-  ["ammo","Ammo",["Ammo Run","Trick Shot"]],
-  ["med","Medical Supplies",["Prepared Aid","Mobile Pharmacy"]],
-  ["food","Consumables",["Brown Bagger","Gourmet Chef"]],
-  ["boom","Explosives",["Explosive Cook","Demolition Delight"]],
-  ["rite","Stored Ritual Attacks",["Ritual Channeling"]],
-  ["tal_Minor","Talismans · Minor",["Talisman User"]],["tal_Moderate","Talismans · Moderate",["Talisman User"]],["tal_Major","Talismans · Major",["Talisman User"]],["tal_Monumental","Talismans · Monumental",["Talisman User"]],["tal_Magnificent","Talismans · Magnificent",["Talisman User"]]
+const TRK_DEF = [
+  // [key, label, shown when the character has any of these, max]
+  [
+    "mj",
+    "Milk Jugs (MJ)",
+    ["Suckle", "Pasteurization", "Refresh", "Cold Storage", "White Armoury", "Creampuff", "Nurse"]
+  ],
+  ["loan", "Mana Loan owed", ["Mana Loan"], 10000],
+  ["ammo", "Ammo", ["Ammo Run", "Trick Shot"]],
+  ["med", "Medical Supplies", ["Prepared Aid", "Mobile Pharmacy"]],
+  ["food", "Consumables", ["Brown Bagger", "Gourmet Chef"]],
+  ["boom", "Explosives", ["Explosive Cook", "Demolition Delight"]],
+  ["rite", "Stored Ritual Attacks", ["Ritual Channeling"]],
+  ["tal_Minor", "Talismans · Minor", ["Talisman User"]],
+  ["tal_Moderate", "Talismans · Moderate", ["Talisman User"]],
+  ["tal_Major", "Talismans · Major", ["Talisman User"]],
+  ["tal_Monumental", "Talismans · Monumental", ["Talisman User"]],
+  ["tal_Magnificent", "Talismans · Magnificent", ["Talisman User"]]
 ];
-const trk=st=>st.trk||(st.trk={});
-const trkGet=(st,k)=>trk(st)[k]|0;
-function trkAdd(st,k,n){ const T=trk(st); T[k]=Math.max(0,(T[k]|0)+n); return T[k]; }
+const trk = st => st.trk || (st.trk = {});
+const trkGet = (st, k) => trk(st)[k] | 0;
+function trkAdd(st, k, n) {
+  const T = trk(st);
+  T[k] = Math.max(0, (T[k] | 0) + n);
+  return T[k];
+}
 // ---- Milk: the Milk Jugs a character holds (trk mj) and whose Milk it is (trk mjBy: source id → MJ; shrinks with the pool when Milk
 // is spent). milkStore records (Pressure Tank) take sprayed Milk first; otherwise only a gatherer (rule milkGather) keeps it.
 // milkContact: Milk from src touches st (ingested: drunk) — the milk calls (Info Seducer; Unsullied Body guards the outside)
-function mjGain(st,n,src){ if(!(n>0)) return 0; trkAdd(st,"mj",n); if(src){ const B=trk(st).mjBy=trk(st).mjBy||{}; B[src]=(B[src]|0)+n; } return n; }
-function mjBy(st){ const T=trk(st), B=T.mjBy||{}; const tot=Object.values(B).reduce((a,b)=>a+b,0), mj=T.mj|0; if(tot>mj){ for(const k in B){ B[k]=fl(B[k]*mj/tot); if(!B[k]) delete B[k]; } } return B; }
-function mjSpend(st,n,src){ const B=mjBy(st); trkAdd(st,"mj",-n); if(src&&B[src]){ B[src]=Math.max(0,B[src]-n); if(!B[src]) delete B[src]; } mjBy(st); }
-function milkKeep(st,n,src){ if(!(n>0)) return ""; const s=REG_N?regFirst("milkStore",st,n,src):""; if(s) return s; if(regRule(st,"milkGather")){ mjGain(st,n,src); return "gathered"; } return ""; }
-function milkContact(st,src,ingested){ if(!REG_N||!st||!src||st===src) return ""; if(regFirst("milkGuard",st,src,!!ingested)) return ""; const t=regJoin("",regFire("milk",st,src,!!ingested)); return t?" · "+t:""; }   // " · …" or ""
+function mjGain(st, n, src) {
+  if (!(n > 0)) return 0;
+  trkAdd(st, "mj", n);
+  if (src) {
+    const B = (trk(st).mjBy = trk(st).mjBy || {});
+    B[src] = (B[src] | 0) + n;
+  }
+  return n;
+}
+function mjBy(st) {
+  const T = trk(st),
+    B = T.mjBy || {};
+  const tot = Object.values(B).reduce((a, b) => a + b, 0),
+    mj = T.mj | 0;
+  if (tot > mj) {
+    for (const k in B) {
+      B[k] = fl((B[k] * mj) / tot);
+      if (!B[k]) delete B[k];
+    }
+  }
+  return B;
+}
+function mjSpend(st, n, src) {
+  const B = mjBy(st);
+  trkAdd(st, "mj", -n);
+  if (src && B[src]) {
+    B[src] = Math.max(0, B[src] - n);
+    if (!B[src]) delete B[src];
+  }
+  mjBy(st);
+}
+function milkKeep(st, n, src) {
+  if (!(n > 0)) return "";
+  const s = REG_N ? regFirst("milkStore", st, n, src) : "";
+  if (s) return s;
+  if (regRule(st, "milkGather")) {
+    mjGain(st, n, src);
+    return "gathered";
+  }
+  return "";
+}
+function milkContact(st, src, ingested) {
+  if (!REG_N || !st || !src || st === src) return "";
+  if (regFirst("milkGuard", st, src, !!ingested)) return "";
+  const t = regJoin("", regFire("milk", st, src, !!ingested));
+  return t ? " · " + t : "";
+} // " · …" or ""
 
 // ---- when a roll lands (called from Accept with ST = the target): attacker-side gains and follow-ups
-function onLanded(p,dealt){ const A=tabOf(p.fromId); if(!A||A===ST) return ""; return landedHooks(A,ST,p,dealt)+((p.type==="LEW"||p.type==="VIO")?willingChance(A,p):"")+spRegain(A,dealt>0?"dealt damage":p.top?"top-20 % Offensive Roll":""); }
+function onLanded(p, dealt) {
+  const A = tabOf(p.fromId);
+  if (!A || A === ST) return "";
+  return (
+    landedHooks(A, ST, p, dealt) +
+    (p.type === "LEW" || p.type === "VIO" ? willingChance(A, p) : "") +
+    spRegain(A, dealt > 0 ? "dealt damage" : p.top ? "top-20 % Offensive Roll" : "")
+  );
+}
 // A = attacker, T = target (null when the target has no sheet: the single-sheet "Did it land?" prompt)
-const LANDED_TRAITS=["Tension Relief","Excitement","Mana Drip","Life Drain","Soul Absorption","Weapon Mastery","Beastly Desire","Molester","Double Cast","Stylish Finisher","Sadist"];
+const LANDED_TRAITS = [
+  "Tension Relief",
+  "Excitement",
+  "Mana Drip",
+  "Life Drain",
+  "Soul Absorption",
+  "Weapon Mastery",
+  "Beastly Desire",
+  "Molester",
+  "Double Cast",
+  "Stylish Finisher",
+  "Sadist"
+];
 // the attacker's landed and the target's struck calls
-function landedHooks(A,T,p,dealt){ if(!REG_N) return ""; return regText(regFire("landed",A,T,p,dealt))+(T?regText(regFire("struck",T,A,p,dealt)):"")+peOffer(A,T,p); }
+function landedHooks(A, T, p, dealt) {
+  if (!REG_N) return "";
+  return (
+    regText(regFire("landed", A, T, p, dealt)) +
+    (T ? regText(regFire("struck", T, A, p, dealt)) : "") +
+    peOffer(A, T, p)
+  );
+}
 
 // free follow-ups: End Turn turns "next" into "this turn"; a matching roll costs 0 AP and can't chain
-function freeTurn(st){ st.cur.free=st.cur.freeNext||{}; st.cur.freeNext={}; const L=Object.entries(st.cur.free).filter(([,n])=>n>0); return L.length?"Free actions: "+L.map(([k,n])=>n+" × "+(RNAME[k]||"Spell")).join(", "):""; }
-function freeUse(key,spell){ const k=spell?"SPELL":key; const F=ST.cur.free||{}; if((F[k]|0)>0){ F[k]--; return true; } return false; }
+function freeTurn(st) {
+  st.cur.free = st.cur.freeNext || {};
+  st.cur.freeNext = {};
+  const L = Object.entries(st.cur.free).filter(([, n]) => n > 0);
+  return L.length ? "Free actions: " + L.map(([k, n]) => n + " × " + (RNAME[k] || "Spell")).join(", ") : "";
+}
+function freeUse(key, spell) {
+  const k = spell ? "SPELL" : key;
+  const F = ST.cur.free || {};
+  if ((F[k] | 0) > 0) {
+    F[k]--;
+    return true;
+  }
+  return false;
+}
 
 // ---- AP carried into the next turn (carryAP); Mana that runs short (coverMana); casting needs / uses up (castBlock / castPaid)
-const carryAP=st=>regReduce("carryAP",st,0);
-function loanCover(c){ return !!regFirst("coverMana",ST,c); }
-function talismanBlock(tier){ return regFirst("castBlock",ST,tier)||""; }
-function talismanUse(tier){ regFire("castPaid",ST,tier); }
+const carryAP = st => regReduce("carryAP", st, 0);
+function loanCover(c) {
+  return !!regFirst("coverMana", ST, c);
+}
+function talismanBlock(tier) {
+  return regFirst("castBlock", ST, tier) || "";
+}
+function talismanUse(tier) {
+  regFire("castPaid", ST, tier);
+}
 
 // ---- marks and stacks that other characters leave on this one
-function stackFx(st,name,src,key,v,note){ const o=fxNamed(st,name); if(o){ o.mods[key]=(o.mods[key]|0)+v; o.count=(o.count|0)+1; if(note) o.note=note(o); return o; } const e=addEffect(st,{name,src,mods:{[key]:v},count:1}); if(e&&note) e.note=note(e); return e; }
+function stackFx(st, name, src, key, v, note) {
+  const o = fxNamed(st, name);
+  if (o) {
+    o.mods[key] = (o.mods[key] | 0) + v;
+    o.count = (o.count | 0) + 1;
+    if (note) o.note = note(o);
+    return o;
+  }
+  const e = addEffect(st, { name, src, mods: { [key]: v }, count: 1 });
+  if (e && note) e.note = note(e);
+  return e;
+}
 // semen they leave in whoever they penetrate (called when they ejaculate): their cumInto calls, then the receiver's semen.
 // A Willing Ejaculation also costs the receiver Mana: Outside 25 (avoided with an Evasion Roll), Oral 50, Ass 100, Pussy 200 (semenGuard blocks it)
-const CUM_AT={Outside:0,Oral:1,Ass:2,Pussy:3}, CUM_MANA=[25,50,100,200];
-function cumHook(st,willing){ const out=[]; let inside=0;
-  TABS.forEach(t=>{ if(t===st) return; Object.entries(t.penBy||{}).forEach(([hole,b])=>{ if(!b||b.by!==TAB_ID(st)) return;
-    out.push(...regFire("cumInto",st,t,hole).filter(x=>typeof x==="string"));
-    if(willing&&hole in CUM_AT&&(t.pen[hole]|0)>0){ inside=1; if(!regFirst("semenGuard",t,hole,st)&&auto("sensMana")){ const m=Math.min(t.cur.mm|0,CUM_MANA[CUM_AT[hole]]); t.cur.mm=(t.cur.mm|0)-m; out.push(tabName(t)+" Mana −"+m+" ("+hole+")"); } }
-    { const b=bcSemen(t,hole,st); if(b) out.push(tabName(t)+": "+b); } }); });
-  if(willing&&!inside) out.push("Outside: whoever it lands on loses "+CUM_MANA[0]+" Mana unless they Evade");
-  return out.length?" · "+out.join(" · "):""; }
+const CUM_AT = { Outside: 0, Oral: 1, Ass: 2, Pussy: 3 },
+  CUM_MANA = [25, 50, 100, 200];
+function cumHook(st, willing) {
+  const out = [];
+  let inside = 0;
+  TABS.forEach(t => {
+    if (t === st) return;
+    Object.entries(t.penBy || {}).forEach(([hole, b]) => {
+      if (!b || b.by !== TAB_ID(st)) return;
+      out.push(...regFire("cumInto", st, t, hole).filter(x => typeof x === "string"));
+      if (willing && hole in CUM_AT && (t.pen[hole] | 0) > 0) {
+        inside = 1;
+        if (!regFirst("semenGuard", t, hole, st) && auto("sensMana")) {
+          const m = Math.min(t.cur.mm | 0, CUM_MANA[CUM_AT[hole]]);
+          t.cur.mm = (t.cur.mm | 0) - m;
+          out.push(tabName(t) + " Mana −" + m + " (" + hole + ")");
+        }
+      }
+      {
+        const b = bcSemen(t, hole, st);
+        if (b) out.push(tabName(t) + ": " + b);
+      }
+    });
+  });
+  if (willing && !inside) out.push("Outside: whoever it lands on loses " + CUM_MANA[0] + " Mana unless they Evade");
+  return out.length ? " · " + out.join(" · ") : "";
+}
 
 // ---- traps on a position (Devious Trap, Rune Trap): triggered when an opponent enters or leaves that group
-function placeTrap(kind,info){ (ENC.traps=ENC.traps||[]).push(Object.assign({id:uid(),kind,owner:TAB_ID(ST),ownerName:tabName(ST),group:(groupOf(ST)||{}).id},info)); }
-function trapCheck(st,fromG,toG){ const out=[]; (ENC.traps=ENC.traps||[]).slice().forEach(tr=>{ const O=tabOf(tr.owner); if(!O||O===st||isAlly(O,st)&&!tr.allies) return; if(tr.group!==fromG&&tr.group!==toG) return;
-    if(regFirst("trapImmune",st,tr)||fxFlag(st,"airborne")&&tr.kind==="Rune Trap") return;
-    if(tr.keep) tr.sprung=1; else ENC.traps=ENC.traps.filter(x=>x!==tr);   // tr.keep: it stays on its Position
-    if(tr.shin){ (st.incoming=st.incoming||[]).push({id:uid(),fromId:tr.owner,from:tr.ownerName,type:"ATT",label:tr.kind,total:st.id.type==="Enemy"?tr.ev-1:tr.ev,dmg:0,part:"Main Body",def:["EVA"],done:[],tried:[],landBy:"Shinobi No Jutsu",shin:tr.shin}); out.push(tr.kind+" sprung by "+tabName(st)); return; }
-    const P={id:uid(),fromId:tr.owner,from:tr.ownerName,type:"ATT",label:tr.kind+(tr.tier?" ("+tr.tier+")":""),total:tr.total||50,dmg:tr.dmg|0,part:"Main Body",multiParts:tr.kind==="Rune Trap"?(tr.allParts?computeFor(st).parts.map(x=>x.n):["Main Body","Left Leg","Right Leg"]):null,done:[],tried:[],textSpell:tr.kind==="Devious Trap"?"Devious Trap":null};
-    (st.incoming=st.incoming||[]).push(P); out.push(tr.kind+" triggered on "+tabName(st)); });
-  return out; }
+function placeTrap(kind, info) {
+  (ENC.traps = ENC.traps || []).push(
+    Object.assign({ id: uid(), kind, owner: TAB_ID(ST), ownerName: tabName(ST), group: (groupOf(ST) || {}).id }, info)
+  );
+}
+function trapCheck(st, fromG, toG) {
+  const out = [];
+  (ENC.traps = ENC.traps || []).slice().forEach(tr => {
+    const O = tabOf(tr.owner);
+    if (!O || O === st || (isAlly(O, st) && !tr.allies)) return;
+    if (tr.group !== fromG && tr.group !== toG) return;
+    if (regFirst("trapImmune", st, tr) || (fxFlag(st, "airborne") && tr.kind === "Rune Trap")) return;
+    if (tr.keep) tr.sprung = 1;
+    else ENC.traps = ENC.traps.filter(x => x !== tr); // tr.keep: it stays on its Position
+    if (tr.shin) {
+      (st.incoming = st.incoming || []).push({
+        id: uid(),
+        fromId: tr.owner,
+        from: tr.ownerName,
+        type: "ATT",
+        label: tr.kind,
+        total: st.id.type === "Enemy" ? tr.ev - 1 : tr.ev,
+        dmg: 0,
+        part: "Main Body",
+        def: ["EVA"],
+        done: [],
+        tried: [],
+        landBy: "Shinobi No Jutsu",
+        shin: tr.shin
+      });
+      out.push(tr.kind + " sprung by " + tabName(st));
+      return;
+    }
+    const P = {
+      id: uid(),
+      fromId: tr.owner,
+      from: tr.ownerName,
+      type: "ATT",
+      label: tr.kind + (tr.tier ? " (" + tr.tier + ")" : ""),
+      total: tr.total || 50,
+      dmg: tr.dmg | 0,
+      part: "Main Body",
+      multiParts:
+        tr.kind === "Rune Trap"
+          ? tr.allParts
+            ? computeFor(st).parts.map(x => x.n)
+            : ["Main Body", "Left Leg", "Right Leg"]
+          : null,
+      done: [],
+      tried: [],
+      textSpell: tr.kind === "Devious Trap" ? "Devious Trap" : null
+    };
+    (st.incoming = st.incoming || []).push(P);
+    out.push(tr.kind + " triggered on " + tabName(st));
+  });
+  return out;
+}
 
 // ---- Polarity Charge: at most two Charges at once; results applied on the spot
-function charged(st){ return (ENC.charges||[]).find(c=>c.t===TAB_ID(st)); }
+function charged(st) {
+  return (ENC.charges || []).find(c => c.t === TAB_ID(st));
+}
 // Lead Weight (rule chargeFixed) can't be Repelled or Attracted, but still Repels / Attracts others
-const chargeFixed=x=>regRule(x,"chargeFixed");
+const chargeFixed = x => regRule(x, "chargeFixed");
 // two of the same Charge on two characters: they can't be in the same group. The other one, if it is in group g
-function repelPartner(st,g){ const ch=ENC.charges||[]; if(ch.length!==2||ch[0].sign!==ch[1].sign||!g) return null; const me=ch.find(c=>c.t===TAB_ID(st)); if(!me) return null; const o=ch.find(c=>c!==me); return o&&g.members.includes(o.t)?tabOf(o.t):null; }
+function repelPartner(st, g) {
+  const ch = ENC.charges || [];
+  if (ch.length !== 2 || ch[0].sign !== ch[1].sign || !g) return null;
+  const me = ch.find(c => c.t === TAB_ID(st));
+  if (!me) return null;
+  const o = ch.find(c => c !== me);
+  return o && g.members.includes(o.t) ? tabOf(o.t) : null;
+}
 // an Environment Charge of the same sign keeps its Position clear of them
-const envRepels=(st,g)=>{ const ev=ENC.envCharge, c=charged(st); return !!(ev&&g&&ev.group===g.id&&c&&c.sign===ev.sign); };
+const envRepels = (st, g) => {
+  const ev = ENC.envCharge,
+    c = charged(st);
+  return !!(ev && g && ev.group === g.id && c && c.sign === ev.sign);
+};
 // a character's Charge ends (a hit, the same Charge again, a third target): the attraction ends and items stuck to them drop
-function chargeDrop(id){ const c=(ENC.charges||[]).find(x=>x.t===id); if(!c) return ""; ENC.charges=ENC.charges.filter(x=>x!==c); const st=tabOf(id); if(!st) return "";
-  [st].concat(ENC.charges.map(x=>tabOf(x.t))).forEach(x=>{ const o=x&&fxNamed(x,"Attracted"); if(o) removeEffect(x,o.id); });
-  const it=st.items.filter(o=>o.stuck); it.forEach(o=>{ delete o.stuck; o.dropped=true; });
-  return tabName(st)+"'s Charge dispelled"+(it.length?" ("+it.map(itemName).join(", ")+" drop"+(it.length>1?"":"s")+")":""); }
+function chargeDrop(id) {
+  const c = (ENC.charges || []).find(x => x.t === id);
+  if (!c) return "";
+  ENC.charges = ENC.charges.filter(x => x !== c);
+  const st = tabOf(id);
+  if (!st) return "";
+  [st].concat(ENC.charges.map(x => tabOf(x.t))).forEach(x => {
+    const o = x && fxNamed(x, "Attracted");
+    if (o) removeEffect(x, o.id);
+  });
+  const it = st.items.filter(o => o.stuck);
+  it.forEach(o => {
+    delete o.stuck;
+    o.dropped = true;
+  });
+  return (
+    tabName(st) +
+    "'s Charge dispelled" +
+    (it.length ? " (" + it.map(itemName).join(", ") + " drop" + (it.length > 1 ? "" : "s") + ")" : "")
+  );
+}
 // the Environment Charge's pull or push on a charged character
-function envReact(t){ const ev=ENC.envCharge, c=charged(t), g=ev&&ENC.groups.find(x=>x.id===ev.group); if(!c||!g||chargeFixed(t)) return "";
-  if(c.sign===ev.sign){ if(groupOf(t)===g){ placeIn(t,"new"); return tabName(t)+" repelled from "+groupLabel(g); } return ""; }
-  if(groupOf(t)!==g){ placeIn(t,g.id); return tabName(t)+" pulled to "+groupLabel(g); } return ""; }
-function chargeApply(t,sign,group){ ENC.charges=ENC.charges||[]; const out=[];
-  if(group){ const g=groupOf(t); const mem=g?g.members.map(tabOf).filter(Boolean):[t]; mem.forEach(m=>{ const d=chargeDrop(TAB_ID(m)); if(d) out.push(d); });
-    mem.filter(m=>!chargeFixed(m)).forEach(m=>{ if(groupOf(m)&&groupOf(m).members.length>1) placeIn(m,"new"); });
-    return ["Group charged "+sign+": everyone repels and scatters Far (Charge dispelled)"].concat(mem.some(chargeFixed)?["Lead Weight stays put"]:[],out).join(" · "); }
-  const had=charged(t);
-  if(had&&had.sign===sign) return chargeDrop(TAB_ID(t))+" (same Charge applied again)";
-  if(had) chargeDrop(TAB_ID(t));
-  else if(ENC.charges.length>=2){ const d=chargeDrop(ENC.charges[0].t); if(!d) ENC.charges.shift(); else out.push("previous: "+d); }
-  ENC.charges.push({t:TAB_ID(t),sign,by:TAB_ID(ST)}); out.unshift(tabName(t)+" Charge "+sign);
-  if(ENC.charges.length===2){ const [a,b]=ENC.charges.map(c=>tabOf(c.t)); if(a&&b){
-    if(ENC.charges[0].sign===ENC.charges[1].sign){
-      // in the same group: both are placed Far from everyone and the Charges are dispelled; apart: they can't come together
-      if(groupOf(a)&&groupOf(a)===groupOf(b)){ [a,b].filter(x=>!chargeFixed(x)).forEach(x=>placeIn(x,"new")); out.push("same Charges repel: "+tabName(a)+" and "+tabName(b)+" placed Far from everyone"+([a,b].some(chargeFixed)?" (Lead Weight stays put)":""), chargeDrop(TAB_ID(a)), chargeDrop(TAB_ID(b))); }
-      else out.push("same Charges: they repel and can't share a group"); }
-    else { const dist=rangeBetween(a,b);
-      // the one Charged last is pulled to the other; Lead Weight isn't moved, but pulls the other one to them
-      const mover=!chargeFixed(b)?b:!chargeFixed(a)?a:null, anchor=mover===b?a:b;
-      if(mover&&groupOf(anchor)&&groupOf(mover)!==groupOf(anchor)) placeIn(mover,groupOf(anchor).id);
-      const stuck=[a,b].filter(x=>!(isAlly(x,ST)&&regFirst("chargeCushion",ST,x)));
-      [a,b].forEach(x=>{ const st1=stuck.includes(x); addEffect(x,{name:"Attracted",src:tabName(ST),unique:1,dis:st1?["EVA"]:[],flags:st1?{noMove:1,attracted:1}:{attracted:1},note:(st1?"Stuck to ":"Attracted to ")+tabName(x===a?b:a)+(st1?"":" (Polarity Cushion: not stuck, keeps Evasion)")}); });
-      out.push(mover?"opposite Charges attract: "+tabName(mover)+" pulled to "+tabName(anchor):"opposite Charges attract, but both are Lead Weight: neither moves");
-      // stuck to a Grounded character, an Airborne one is Grounded
-      if(stuck.length===2){ const air=x=>x.status.some(s=>s.name==="Airborne")||!!fxFlag(x,"airborne"); [a,b].forEach(x=>{ const y=x===a?b:a; if(air(x)&&!air(y)){ x.status=x.status.filter(s=>s.name!=="Airborne"); fxList(x).filter(e=>e.flags&&e.flags.airborne).forEach(e=>removeEffect(x,e.id)); out.push(tabName(x)+" Grounded while stuck to "+tabName(y)); } }); }
-      out.push(...regFire("chargeAttract",ST,a,b,dist).filter(x=>typeof x==="string")); } } }
-  const ev=envReact(t); if(ev) out.push("Environment Charge: "+ev);
-  return out.filter(Boolean).join(" · "); }
-function chargeClear(){ (ENC.charges||[]).slice().forEach(c=>chargeDrop(c.t)); ENC.charges=[]; }
+function envReact(t) {
+  const ev = ENC.envCharge,
+    c = charged(t),
+    g = ev && ENC.groups.find(x => x.id === ev.group);
+  if (!c || !g || chargeFixed(t)) return "";
+  if (c.sign === ev.sign) {
+    if (groupOf(t) === g) {
+      placeIn(t, "new");
+      return tabName(t) + " repelled from " + groupLabel(g);
+    }
+    return "";
+  }
+  if (groupOf(t) !== g) {
+    placeIn(t, g.id);
+    return tabName(t) + " pulled to " + groupLabel(g);
+  }
+  return "";
+}
+function chargeApply(t, sign, group) {
+  ENC.charges = ENC.charges || [];
+  const out = [];
+  if (group) {
+    const g = groupOf(t);
+    const mem = g ? g.members.map(tabOf).filter(Boolean) : [t];
+    mem.forEach(m => {
+      const d = chargeDrop(TAB_ID(m));
+      if (d) out.push(d);
+    });
+    mem
+      .filter(m => !chargeFixed(m))
+      .forEach(m => {
+        if (groupOf(m) && groupOf(m).members.length > 1) placeIn(m, "new");
+      });
+    return ["Group charged " + sign + ": everyone repels and scatters Far (Charge dispelled)"]
+      .concat(mem.some(chargeFixed) ? ["Lead Weight stays put"] : [], out)
+      .join(" · ");
+  }
+  const had = charged(t);
+  if (had && had.sign === sign) return chargeDrop(TAB_ID(t)) + " (same Charge applied again)";
+  if (had) chargeDrop(TAB_ID(t));
+  else if (ENC.charges.length >= 2) {
+    const d = chargeDrop(ENC.charges[0].t);
+    if (!d) ENC.charges.shift();
+    else out.push("previous: " + d);
+  }
+  ENC.charges.push({ t: TAB_ID(t), sign, by: TAB_ID(ST) });
+  out.unshift(tabName(t) + " Charge " + sign);
+  if (ENC.charges.length === 2) {
+    const [a, b] = ENC.charges.map(c => tabOf(c.t));
+    if (a && b) {
+      if (ENC.charges[0].sign === ENC.charges[1].sign) {
+        // in the same group: both are placed Far from everyone and the Charges are dispelled; apart: they can't come together
+        if (groupOf(a) && groupOf(a) === groupOf(b)) {
+          [a, b].filter(x => !chargeFixed(x)).forEach(x => placeIn(x, "new"));
+          out.push(
+            "same Charges repel: " +
+              tabName(a) +
+              " and " +
+              tabName(b) +
+              " placed Far from everyone" +
+              ([a, b].some(chargeFixed) ? " (Lead Weight stays put)" : ""),
+            chargeDrop(TAB_ID(a)),
+            chargeDrop(TAB_ID(b))
+          );
+        } else out.push("same Charges: they repel and can't share a group");
+      } else {
+        const dist = rangeBetween(a, b);
+        // the one Charged last is pulled to the other; Lead Weight isn't moved, but pulls the other one to them
+        const mover = !chargeFixed(b) ? b : !chargeFixed(a) ? a : null,
+          anchor = mover === b ? a : b;
+        if (mover && groupOf(anchor) && groupOf(mover) !== groupOf(anchor)) placeIn(mover, groupOf(anchor).id);
+        const stuck = [a, b].filter(x => !(isAlly(x, ST) && regFirst("chargeCushion", ST, x)));
+        [a, b].forEach(x => {
+          const st1 = stuck.includes(x);
+          addEffect(x, {
+            name: "Attracted",
+            src: tabName(ST),
+            unique: 1,
+            dis: st1 ? ["EVA"] : [],
+            flags: st1 ? { noMove: 1, attracted: 1 } : { attracted: 1 },
+            note:
+              (st1 ? "Stuck to " : "Attracted to ") +
+              tabName(x === a ? b : a) +
+              (st1 ? "" : " (Polarity Cushion: not stuck, keeps Evasion)")
+          });
+        });
+        out.push(
+          mover
+            ? "opposite Charges attract: " + tabName(mover) + " pulled to " + tabName(anchor)
+            : "opposite Charges attract, but both are Lead Weight: neither moves"
+        );
+        // stuck to a Grounded character, an Airborne one is Grounded
+        if (stuck.length === 2) {
+          const air = x => x.status.some(s => s.name === "Airborne") || !!fxFlag(x, "airborne");
+          [a, b].forEach(x => {
+            const y = x === a ? b : a;
+            if (air(x) && !air(y)) {
+              x.status = x.status.filter(s => s.name !== "Airborne");
+              fxList(x)
+                .filter(e => e.flags && e.flags.airborne)
+                .forEach(e => removeEffect(x, e.id));
+              out.push(tabName(x) + " Grounded while stuck to " + tabName(y));
+            }
+          });
+        }
+        out.push(...regFire("chargeAttract", ST, a, b, dist).filter(x => typeof x === "string"));
+      }
+    }
+  }
+  const ev = envReact(t);
+  if (ev) out.push("Environment Charge: " + ev);
+  return out.filter(Boolean).join(" · ");
+}
+function chargeClear() {
+  (ENC.charges || []).slice().forEach(c => chargeDrop(c.t));
+  ENC.charges = [];
+}
 
 // ---- created items and copies
-const ITEM_KEY=n=>(E.find(e=>e.n===n)||{}).key;
+const ITEM_KEY = n => (E.find(e => e.n === n) || {}).key;
 // an Item given by a Characteristic or Trait is a Unique Item (o.unique: Item Proficiency's Unique category)
-function giveItem(st,name,label,extra){ const k=ITEM_KEY(name); if(!k) return ""; st.items.push(Object.assign({id:uid(),key:k,tier:0,tier2:0,v:0,k:{},c:{},on:true,eq:true,qty:1,mods:[],label,unique:1},extra||{})); return label; }
-function copyTraitOptions(book){ const seen=new Map(); TABS.filter(t=>t!==ST).forEach(t=>t.traits.forEach(o=>{ const e=BYKEY[o.key]; if(e&&e.b===book&&!hasName(ST,e.n)) seen.set(e.key,e.n); })); return [...seen].map(([k,n])=>[k,n]); }
-function copyTrait(key,src){ { const keep=regReduce("copyKeep",ST,0,src), old=ST.traits.filter(o=>o.copied===src), drop=old.slice(0,Math.max(0,old.length-keep)); ST.traits=ST.traits.filter(o=>!drop.includes(o)); } ST.traits.push({id:uid(),key,tier:0,tier2:0,v:0,k:{},c:{},on:true,copied:src,free:true}); return BYKEY[key].n+" copied ("+src+")"; }
+function giveItem(st, name, label, extra) {
+  const k = ITEM_KEY(name);
+  if (!k) return "";
+  st.items.push(
+    Object.assign(
+      {
+        id: uid(),
+        key: k,
+        tier: 0,
+        tier2: 0,
+        v: 0,
+        k: {},
+        c: {},
+        on: true,
+        eq: true,
+        qty: 1,
+        mods: [],
+        label,
+        unique: 1
+      },
+      extra || {}
+    )
+  );
+  return label;
+}
+function copyTraitOptions(book) {
+  const seen = new Map();
+  TABS.filter(t => t !== ST).forEach(t =>
+    t.traits.forEach(o => {
+      const e = BYKEY[o.key];
+      if (e && e.b === book && !hasName(ST, e.n)) seen.set(e.key, e.n);
+    })
+  );
+  return [...seen].map(([k, n]) => [k, n]);
+}
+function copyTrait(key, src) {
+  {
+    const keep = regReduce("copyKeep", ST, 0, src),
+      old = ST.traits.filter(o => o.copied === src),
+      drop = old.slice(0, Math.max(0, old.length - keep));
+    ST.traits = ST.traits.filter(o => !drop.includes(o));
+  }
+  ST.traits.push({ id: uid(), key, tier: 0, tier2: 0, v: 0, k: {}, c: {}, on: true, copied: src, free: true });
+  return BYKEY[key].n + " copied (" + src + ")";
+}
 
 // ---- Trackers card (Combat Dashboard)
-function trackersHTML(){ const rows=TRK_DEF.filter(([k,,need])=>need.some(n=>hasName(ST,n))||trkGet(ST,k)).map(([k,l,,mx])=>`<label class="inline small trk">${esc(l)} ${num("trk."+k,trkGet(ST,k),"s",'min="0"'+(mx?' max="'+mx+'"':""))}</label>`);
-  const acts=regFire("trackerUI",ST).filter(x=>typeof x==="string");
-  const F=ST.cur.free||{}, N=ST.cur.freeNext||{}; const fr=Object.entries(F).filter(([,n])=>n>0).map(([k,n])=>n+" free "+(RNAME[k]||"Spell")+" this turn").concat(Object.entries(N).filter(([,n])=>n>0).map(([k,n])=>n+" free "+(RNAME[k]||"Spell")+" next turn"));
-  const traps=(ENC.traps||[]).filter(t=>t.owner===TAB_ID(ST)).map(t=>t.kind+" on "+groupLabel(ENC.groups.find(g=>g.id===t.group)||{id:"?"}));
-  const ch=charged(ST); const any=rows.length||acts.length||fr.length||traps.length||ch; if(!any) return "";
-  return `<div class="card" style="margin-top:12px"><h4>Trackers</h4><div class="flex">${rows.join("")}</div>${acts.length?`<div class="flex" style="margin-top:5px">${acts.join("")}</div>`:""}${fr.length?`<div class="small" style="margin-top:4px">${esc(fr.join(" · "))}</div>`:""}${traps.length?`<div class="small">Traps: ${esc(traps.join(", "))}</div>`:""}${ch?`<div class="small">Polarity Charge <b>${esc(ch.sign)}</b> <button class="sm" data-a="chargeClear">Clear all Charges</button></div>`:""}</div>`; }
+function trackersHTML() {
+  const rows = TRK_DEF.filter(([k, , need]) => need.some(n => hasName(ST, n)) || trkGet(ST, k)).map(
+    ([k, l, , mx]) =>
+      `<label class="inline small trk">${esc(l)} ${num("trk." + k, trkGet(ST, k), "s", 'min="0"' + (mx ? ' max="' + mx + '"' : ""))}</label>`
+  );
+  const acts = regFire("trackerUI", ST).filter(x => typeof x === "string");
+  const F = ST.cur.free || {},
+    N = ST.cur.freeNext || {};
+  const fr = Object.entries(F)
+    .filter(([, n]) => n > 0)
+    .map(([k, n]) => n + " free " + (RNAME[k] || "Spell") + " this turn")
+    .concat(
+      Object.entries(N)
+        .filter(([, n]) => n > 0)
+        .map(([k, n]) => n + " free " + (RNAME[k] || "Spell") + " next turn")
+    );
+  const traps = (ENC.traps || [])
+    .filter(t => t.owner === TAB_ID(ST))
+    .map(t => t.kind + " on " + groupLabel(ENC.groups.find(g => g.id === t.group) || { id: "?" }));
+  const ch = charged(ST);
+  const any = rows.length || acts.length || fr.length || traps.length || ch;
+  if (!any) return "";
+  return `<div class="card" style="margin-top:12px"><h4>Trackers</h4><div class="flex">${rows.join("")}</div>${acts.length ? `<div class="flex" style="margin-top:5px">${acts.join("")}</div>` : ""}${fr.length ? `<div class="small" style="margin-top:4px">${esc(fr.join(" · "))}</div>` : ""}${traps.length ? `<div class="small">Traps: ${esc(traps.join(", "))}</div>` : ""}${ch ? `<div class="small">Polarity Charge <b>${esc(ch.sign)}</b> <button class="sm" data-a="chargeClear">Clear all Charges</button></div>` : ""}</div>`;
+}
 
-const TRK_ACT={
-  chargeClear(){ chargeClear(); log("Polarity Charge","All Charges cleared"); commit(); }
+const TRK_ACT = {
+  chargeClear() {
+    chargeClear();
+    log("Polarity Charge", "All Charges cleared");
+    commit();
+  }
 };

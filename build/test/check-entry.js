@@ -22,7 +22,7 @@ for(const n of process.argv.slice(2)){
   console.log("── rule text\n"+((e.d?e.d+"\n":"")+(e.x||"")).trim());
   const data=Object.fromEntries(FX.filter(k=>e[k]!==undefined).map(k=>[k,e[k]])); console.log("── data "+(Object.keys(data).length?JSON.stringify(data):"(none)"));
   const R=record(n); console.log("── record "+(R?"("+R.f+")\n"+R.text:"(none)"));
-  const by=regFiles.flatMap(([f,s])=>[...s.matchAll(/^REG\("([^"]+)",\{/gm)].filter(m=>m[1]!==n&&(()=>{ const a=m.index, b=s.indexOf("\n});",a); return s.slice(a,b<0?a+400:b).includes(q); })()).map(m=>m[1]+" ("+f+")"));
+  const by=regFiles.flatMap(([f,s])=>[...s.matchAll(/^REG\("([^"]+)",\s*\{/gm)].filter(m=>m[1]!==n&&(()=>{ const a=m.index, b=s.indexOf("\n});",a); return s.slice(a,b<0?a+400:b).includes(q); })()).map(m=>m[1]+" ("+f+")"));
   if(by.length) console.log("── named in other records: "+by.join(", "));
   const sh=core.filter(([,s])=>s.includes(q)).map(([f])=>f); if(sh.length) console.log("── named in shared code: "+sh.join(", "));
   if(g.partial) console.log("── partial table (by hand): "+g.partial);

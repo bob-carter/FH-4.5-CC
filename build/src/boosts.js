@@ -3,37 +3,113 @@
 // the characteristic is active; stored per trait in o.boost[source] = false when switched off).
 // grant: Traits given automatically by the characteristic · ban: Traits the characteristic forbids.
 // filled from the boosts slot of each source entry's record (reg/views.js), in this order: Prodigious Spellslinger, Holy, Demonic, Silver Heart, Draconic Spirit, Singular Type, Maternal Symbol
-const TRAIT_BOOSTS={};
-const TB_KEY=n=>{ const e=E.find(x=>(x.b==="Magic"||x.b==="Physical"||x.b==="BCTrait")&&x.n.toLowerCase()===n.toLowerCase()); return e?e.key:null; };
-const charOn=(st,n)=>st.chars.some(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].n===n);
-function boostSources(st){ return Object.keys(TRAIT_BOOSTS).filter(n=>TRAIT_BOOSTS[n].on?TRAIT_BOOSTS[n].on(st):charOn(st,n)); }
-const bspec=v=>typeof v==="string"?{t:v}:v;
-const boostLabel=s=>TRAIT_BOOSTS[s].label||s;
-const boostOn=(o,s)=>(o.boost||{})[s]!==false;
-function boostsFor(st,e){ const out=[]; if(!e) return out; for(const s of boostSources(st)){ const v=TRAIT_BOOSTS[s].traits[e.n]; if(v){ const b=bspec(v); out.push([s,b.t,b]); } } return out; }
+const TRAIT_BOOSTS = {};
+const TB_KEY = n => {
+  const e = E.find(
+    x => (x.b === "Magic" || x.b === "Physical" || x.b === "BCTrait") && x.n.toLowerCase() === n.toLowerCase()
+  );
+  return e ? e.key : null;
+};
+const charOn = (st, n) => st.chars.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n);
+function boostSources(st) {
+  return Object.keys(TRAIT_BOOSTS).filter(n => (TRAIT_BOOSTS[n].on ? TRAIT_BOOSTS[n].on(st) : charOn(st, n)));
+}
+const bspec = v => (typeof v === "string" ? { t: v } : v);
+const boostLabel = s => TRAIT_BOOSTS[s].label || s;
+const boostOn = (o, s) => (o.boost || {})[s] !== false;
+function boostsFor(st, e) {
+  const out = [];
+  if (!e) return out;
+  for (const s of boostSources(st)) {
+    const v = TRAIT_BOOSTS[s].traits[e.n];
+    if (v) {
+      const b = bspec(v);
+      out.push([s, b.t, b]);
+    }
+  }
+  return out;
+}
 // Draconic Spirit "Can choose two effects": an extra tier chosen in o.tierB
-function secondTier(st,e,o){ if(!e||!e.t||o.tierB===undefined||o.tierB===""||o.tierB===null) return null; if(!boostsFor(st,e).some(([s,,b])=>b.second&&boostOn(o,s))) return null; const i=+o.tierB; return i!==(o.tier|0)&&e.t[i]?e.t[i]:null; }
-function secondTierSel(list,i,o,e){ if(!e.t||!boostsFor(ST,e).some(([s,,b])=>b.second&&boostOn(o,s))) return ""; return `<div style="margin-top:4px"><label class="tiny muted">Second effect</label>${sel(`${list}.${i}.tierB`,[["","— none —"]].concat(e.t.map((t,j)=>[j,t[0]]).filter(x=>x[0]!==(o.tier|0))),o.tierB??"")}</div>`; }
+function secondTier(st, e, o) {
+  if (!e || !e.t || o.tierB === undefined || o.tierB === "" || o.tierB === null) return null;
+  if (!boostsFor(st, e).some(([s, , b]) => b.second && boostOn(o, s))) return null;
+  const i = +o.tierB;
+  return i !== (o.tier | 0) && e.t[i] ? e.t[i] : null;
+}
+function secondTierSel(list, i, o, e) {
+  if (!e.t || !boostsFor(ST, e).some(([s, , b]) => b.second && boostOn(o, s))) return "";
+  return `<div style="margin-top:4px"><label class="tiny muted">Second effect</label>${sel(`${list}.${i}.tierB`, [["", "— none —"]].concat(e.t.map((t, j) => [j, t[0]]).filter(x => x[0] !== (o.tier | 0))), o.tierB ?? "")}</div>`;
+}
 // traits given for free by an active characteristic, unless already taken
-function grantedTraits(st){ const out=[]; for(const s of boostSources(st)) for(const n of (TRAIT_BOOSTS[s].grant||[])){ const k=TB_KEY(n); if(k&&!out.some(x=>x[0]===k)) out.push([k,s]); } return out; }
-function banReasons(st,e){ const w=[]; for(const s of boostSources(st)){ const B=TRAIT_BOOSTS[s]; if(!B.ban||(B.banUnless&&charOn(st,B.banUnless))) continue; for(const [lab,f] of B.ban) if(f(e)) w.push(s+" can't use "+lab); } return w; }
-function boostControls(list,i,o,e){ const L=boostsFor(ST,e); if(!L.length) return "";
-  return `<div class="boosts">${L.map(([s,t])=>`<label class="ctog boost" title="${esc(t)}"><input type="checkbox" data-bind="${list}.${i}.boost.${s}" ${(o.boost||{})[s]!==false?"checked":""}><b>${esc(boostLabel(s))}:</b> ${esc(t)}</label>`).join("")}${secondTierSel(list,i,o,e)}</div>`; }
-function grantedHTML(){ const G=grantedTraits(ST); if(!G.length) return "";
-  return `<div class="card" style="margin-top:12px"><h4>Granted by Characteristics</h4>${G.map(([k,s])=>{ const e=BYKEY[k]; const own=ST.traits.some(o=>o.key===k); const extra=(TRAIT_BOOSTS[s].traits[e.n]||"");
-    return `<div class="small" style="margin:4px 0"><b>${esc(e.n)}</b> <span class="chip">from ${esc(boostLabel(s))}</span>${own?' <span class="chip pos">also taken: “taken again” bonus applies</span>':' <span class="chip">free · no TP</span>'} <span class="muted">${esc(extra)}</span></div>`; }).join("")}
-    <div class="tiny muted">Granted Traits apply automatically. Taking one again as a normal Trait unlocks its “taken again” bonus.</div></div>`; }
-function boostRaw(o,e){ const L=boostsFor(ST,e).filter(([s])=>boostOn(o,s)).map(([s,t])=>"   + "+boostLabel(s)+": "+t); const tB=secondTier(ST,e,o); if(tB) L.push("   + Second effect: "+tB[0]); return L; }
+function grantedTraits(st) {
+  const out = [];
+  for (const s of boostSources(st))
+    for (const n of TRAIT_BOOSTS[s].grant || []) {
+      const k = TB_KEY(n);
+      if (k && !out.some(x => x[0] === k)) out.push([k, s]);
+    }
+  return out;
+}
+function banReasons(st, e) {
+  const w = [];
+  for (const s of boostSources(st)) {
+    const B = TRAIT_BOOSTS[s];
+    if (!B.ban || (B.banUnless && charOn(st, B.banUnless))) continue;
+    for (const [lab, f] of B.ban) if (f(e)) w.push(s + " can't use " + lab);
+  }
+  return w;
+}
+function boostControls(list, i, o, e) {
+  const L = boostsFor(ST, e);
+  if (!L.length) return "";
+  return `<div class="boosts">${L.map(([s, t]) => `<label class="ctog boost" title="${esc(t)}"><input type="checkbox" data-bind="${list}.${i}.boost.${s}" ${(o.boost || {})[s] !== false ? "checked" : ""}><b>${esc(boostLabel(s))}:</b> ${esc(t)}</label>`).join("")}${secondTierSel(list, i, o, e)}</div>`;
+}
+function grantedHTML() {
+  const G = grantedTraits(ST);
+  if (!G.length) return "";
+  return `<div class="card" style="margin-top:12px"><h4>Granted by Characteristics</h4>${G.map(([k, s]) => {
+    const e = BYKEY[k];
+    const own = ST.traits.some(o => o.key === k);
+    const extra = TRAIT_BOOSTS[s].traits[e.n] || "";
+    return `<div class="small" style="margin:4px 0"><b>${esc(e.n)}</b> <span class="chip">from ${esc(boostLabel(s))}</span>${own ? ' <span class="chip pos">also taken: “taken again” bonus applies</span>' : ' <span class="chip">free · no TP</span>'} <span class="muted">${esc(extra)}</span></div>`;
+  }).join("")}
+    <div class="tiny muted">Granted Traits apply automatically. Taking one again as a normal Trait unlocks its “taken again” bonus.</div></div>`;
+}
+function boostRaw(o, e) {
+  const L = boostsFor(ST, e)
+    .filter(([s]) => boostOn(o, s))
+    .map(([s, t]) => "   + " + boostLabel(s) + ": " + t);
+  const tB = secondTier(ST, e, o);
+  if (tB) L.push("   + Second effect: " + tB[0]);
+  return L;
+}
 
 // ---- mechanical side of the boosts: the source name when the boost on Trait n is active for st (its toggle on the Trait is on), else ""
-function boosted(st,n,src){ if(!st||!hasName(st,n)) return ""; const o=[].concat(st.traits||[],st.chars||[],st.bc||[]).find(x=>BYKEY[x.key]&&BYKEY[x.key].n===n); const e=o?BYKEY[o.key]:BYKEY[TB_KEY(n)]; if(!e) return "";
-  const f=boostsFor(st,e).find(([s])=>(!src||s===src)&&boostOn(o||{},s)); return f?f[0]:""; }
+function boosted(st, n, src) {
+  if (!st || !hasName(st, n)) return "";
+  const o = [].concat(st.traits || [], st.chars || [], st.bc || []).find(x => BYKEY[x.key] && BYKEY[x.key].n === n);
+  const e = o ? BYKEY[o.key] : BYKEY[TB_KEY(n)];
+  if (!e) return "";
+  const f = boostsFor(st, e).find(([s]) => (!src || s === src) && boostOn(o || {}, s));
+  return f ? f[0] : "";
+}
 // Spell tiers lowered for the Mana cost (Prodigious Spellslinger, Holy, Demonic)
-const BOOST_TIER={};   // the boostTier slot of the boosted Spells' records (reg/views.js)
-const boostAOE=(c,tp)=>tp==="AOE"&&regBoost(ST,"aoeHalf")?fl(c/2):c;
-function tsMana(ts){ const n=ts.name; let i=PK_NAMES.indexOf(tsTier(ts)), free=n==="Cleanse"&&!!regBoost(ST,"freeCleanse");
-  if(BOOST_TIER[n]&&boosted(ST,n)) i=Math.min(i,PK_NAMES.indexOf(BOOST_TIER[n]));
-  if((ts.e.g==="Vitakinesis"&&regBoost(ST,"vitaTierDown"))||(ts.e.g==="Motokinesis"&&regBoost(ST,"motoTierDown"))){ if(i===0) free=true; else i--; }
-  if(free) return 0; let c=pkCost(PK_NAMES[i],tsType(ts),"Normal",0);
-  if((n==="Armory Creation"||n==="Phantom Armor")&&boosted(ST,n)) c=fl(c/2);
-  return boostAOE(c,tsType(ts)); }
+const BOOST_TIER = {}; // the boostTier slot of the boosted Spells' records (reg/views.js)
+const boostAOE = (c, tp) => (tp === "AOE" && regBoost(ST, "aoeHalf") ? fl(c / 2) : c);
+function tsMana(ts) {
+  const n = ts.name;
+  let i = PK_NAMES.indexOf(tsTier(ts)),
+    free = n === "Cleanse" && !!regBoost(ST, "freeCleanse");
+  if (BOOST_TIER[n] && boosted(ST, n)) i = Math.min(i, PK_NAMES.indexOf(BOOST_TIER[n]));
+  if (
+    (ts.e.g === "Vitakinesis" && regBoost(ST, "vitaTierDown")) ||
+    (ts.e.g === "Motokinesis" && regBoost(ST, "motoTierDown"))
+  ) {
+    if (i === 0) free = true;
+    else i--;
+  }
+  if (free) return 0;
+  let c = pkCost(PK_NAMES[i], tsType(ts), "Normal", 0);
+  if ((n === "Armory Creation" || n === "Phantom Armor") && boosted(ST, n)) c = fl(c / 2);
+  return boostAOE(c, tsType(ts));
+}

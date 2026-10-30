@@ -3,143 +3,614 @@
 // encounter (not per character) in ENC = {groups:[{id,members:[tab uid]}], rel:{"gA|gB":"Far"|"Distant"}}.
 // Dropped items lie at a Position: ENC.piles = {group id: [{o: the item, owner: tab uid, why}]}. A Position everyone left that still has
 // items stays (an items-only Position, its ranges kept) until someone moves Near to it or Regroup sends each item to its owner's Position.
-let ENC={groups:[],rel:{}};
-const relKey=(a,b)=>a<b?a+"|"+b:b+"|"+a;
-function encNormalize(){
-  ENC.groups=ENC.groups||[]; ENC.rel=ENC.rel||{};
-  const ids=new Set(TABS.map(TAB_ID)), seen=new Set();
-  ENC.groups.forEach(g=>{ g.members=(g.members||[]).filter(m=>ids.has(m)&&!seen.has(m)&&seen.add(m)); });
-  ENC.groups=ENC.groups.filter(g=>g.members.length||g.keep);
-  TABS.forEach(s=>{ if(!seen.has(TAB_ID(s))) ENC.groups.push({id:uid(),members:[TAB_ID(s)]}); });
-  ENC.piles=ENC.piles||{}; for(const k in ENC.piles) if(!(ENC.piles[k]||[]).length) delete ENC.piles[k];
-  TABS.forEach(s=>(s.items||[]).filter(o=>o.dropped).forEach(o=>pileDrop(s,o,"dropped"))); if(!Object.keys(ENC.piles).length) delete ENC.piles;   // marked dropped before piles (an older save, or one sheet)
-  const gids=new Set(ENC.groups.map(g=>g.id).concat(pileSpots())); for(const k in ENC.rel){ const [a,b]=k.split("|"); if(!gids.has(a)||!gids.has(b)) delete ENC.rel[k]; }
+let ENC = { groups: [], rel: {} };
+const relKey = (a, b) => (a < b ? a + "|" + b : b + "|" + a);
+function encNormalize() {
+  ENC.groups = ENC.groups || [];
+  ENC.rel = ENC.rel || {};
+  const ids = new Set(TABS.map(TAB_ID)),
+    seen = new Set();
+  ENC.groups.forEach(g => {
+    g.members = (g.members || []).filter(m => ids.has(m) && !seen.has(m) && seen.add(m));
+  });
+  ENC.groups = ENC.groups.filter(g => g.members.length || g.keep);
+  TABS.forEach(s => {
+    if (!seen.has(TAB_ID(s))) ENC.groups.push({ id: uid(), members: [TAB_ID(s)] });
+  });
+  ENC.piles = ENC.piles || {};
+  for (const k in ENC.piles) if (!(ENC.piles[k] || []).length) delete ENC.piles[k];
+  TABS.forEach(s => (s.items || []).filter(o => o.dropped).forEach(o => pileDrop(s, o, "dropped")));
+  if (!Object.keys(ENC.piles).length) delete ENC.piles; // marked dropped before piles (an older save, or one sheet)
+  const gids = new Set(ENC.groups.map(g => g.id).concat(pileSpots()));
+  for (const k in ENC.rel) {
+    const [a, b] = k.split("|");
+    if (!gids.has(a) || !gids.has(b)) delete ENC.rel[k];
+  }
 }
-function groupOf(st){ return ENC.groups.find(g=>g.members.includes(TAB_ID(st))); }
+function groupOf(st) {
+  return ENC.groups.find(g => g.members.includes(TAB_ID(st)));
+}
 // items-only Positions are numbered after the occupied groups
-function groupLabel(g){ if(!g) return "—"; const i=ENC.groups.indexOf(g); if(i>=0) return "Group "+(i+1); const j=pileSpots().indexOf(g.id); return "Group "+(j>=0?ENC.groups.length+j+1:0); }
-function relOf(ga,gb){ return !ga||!gb?"Far":ga===gb||ga.id===gb.id?"Near":(ENC.rel[relKey(ga.id,gb.id)]||"Far"); }
+function groupLabel(g) {
+  if (!g) return "—";
+  const i = ENC.groups.indexOf(g);
+  if (i >= 0) return "Group " + (i + 1);
+  const j = pileSpots().indexOf(g.id);
+  return "Group " + (j >= 0 ? ENC.groups.length + j + 1 : 0);
+}
+function relOf(ga, gb) {
+  return !ga || !gb ? "Far" : ga === gb || ga.id === gb.id ? "Near" : ENC.rel[relKey(ga.id, gb.id)] || "Far";
+}
 // ---- item piles
-const pileOf=id=>id?(ENC.piles=ENC.piles||{})[id]||(ENC.piles[id]=[]):null;
+const pileOf = id => (id ? (ENC.piles = ENC.piles || {})[id] || (ENC.piles[id] = []) : null);
 // Positions only items are in (no member left)
-const pileSpots=()=>Object.keys(ENC.piles||{}).filter(id=>(ENC.piles[id]||[]).length&&!ENC.groups.some(g=>g.id===id));
+const pileSpots = () =>
+  Object.keys(ENC.piles || {}).filter(id => (ENC.piles[id] || []).length && !ENC.groups.some(g => g.id === id));
 // o leaves st's inventory for the ground at st's Position (the group, or null when st has none: one sheet keeps o marked dropped)
-function pileDrop(st,o,why){ const g=TABS.includes(st)&&groupOf(st), i=g?st.items.indexOf(o):-1; if(i<0) return null; st.items.splice(i,1); o.eq=false; delete o.dropped; delete o.slot; pileOf(g.id).push({o,owner:TAB_ID(st),why:why||""}); return g; }
+function pileDrop(st, o, why) {
+  const g = TABS.includes(st) && groupOf(st),
+    i = g ? st.items.indexOf(o) : -1;
+  if (i < 0) return null;
+  st.items.splice(i, 1);
+  o.eq = false;
+  delete o.dropped;
+  delete o.slot;
+  pileOf(g.id).push({ o, owner: TAB_ID(st), why: why || "" });
+  return g;
+}
 // st's own items lying at st's Position (they can still be aimed at: hit without a roll)
-function pileOwn(st){ const g=TABS.includes(st)&&groupOf(st); return g?((ENC.piles||{})[g.id]||[]).filter(x=>x.owner===TAB_ID(st)).map(x=>x.o):[]; }
-function pileFind(st,id){ return pileOwn(st).find(o=>o.id===id)||null; }
+function pileOwn(st) {
+  const g = TABS.includes(st) && groupOf(st);
+  return g ? ((ENC.piles || {})[g.id] || []).filter(x => x.owner === TAB_ID(st)).map(x => x.o) : [];
+}
+function pileFind(st, id) {
+  return pileOwn(st).find(o => o.id === id) || null;
+}
 // Pick up / Take: 1 AP in battle (none with Quick Retrieval or Quick Draw); free outside battle
-const pileCost=st=>st.cur.inBattle&&auto("equipAP")&&!regRule(st,"quickRetrieval")&&!regRule(st,"quickDraw")?1:0;
+const pileCost = st =>
+  st.cur.inBattle && auto("equipAP") && !regRule(st, "quickRetrieval") && !regRule(st, "quickDraw") ? 1 : 0;
 // a battle ends for st: their items on the ground come back (unequipped); items whose owner left the encounter are gone
-function pileBattleEnd(st){ const back=[]; for(const k in (ENC.piles||{})){ ENC.piles[k]=ENC.piles[k].filter(x=>{ if(x.owner===TAB_ID(st)){ st.items.push(x.o); back.push(itemName(x.o)); return false; } return !!tabOf(x.owner); }); }
-  encNormalize(); if(back.length) st.log.unshift({title:"Items back from the ground",body:back.join(", "),turn:st.cur.turn,t:Date.now()}); }
-const pileWho=x=>{ const t=tabOf(x.owner); return t?tabName(t)+"'s":"no owner"; };
-const pileChip=o=>BYKEY[o.key]&&BYKEY[o.key].g==="Pacification Equipment"?'<span class="chip">PE</span>':"";
-function rangeBetween(a,b){ return a===b?"Self":relOf(groupOf(a),groupOf(b)); }
-function sideOf(st){ const s=st.side||(st.id.type==="Enemy"?"Enemies":"Heroes"); return teamList().includes(s)?s:(st.id.type==="Enemy"?"Enemies":"Heroes"); }
+function pileBattleEnd(st) {
+  const back = [];
+  for (const k in ENC.piles || {}) {
+    ENC.piles[k] = ENC.piles[k].filter(x => {
+      if (x.owner === TAB_ID(st)) {
+        st.items.push(x.o);
+        back.push(itemName(x.o));
+        return false;
+      }
+      return !!tabOf(x.owner);
+    });
+  }
+  encNormalize();
+  if (back.length)
+    st.log.unshift({ title: "Items back from the ground", body: back.join(", "), turn: st.cur.turn, t: Date.now() });
+}
+const pileWho = x => {
+  const t = tabOf(x.owner);
+  return t ? tabName(t) + "'s" : "no owner";
+};
+const pileChip = o =>
+  BYKEY[o.key] && BYKEY[o.key].g === "Pacification Equipment" ? '<span class="chip">PE</span>' : "";
+function rangeBetween(a, b) {
+  return a === b ? "Self" : relOf(groupOf(a), groupOf(b));
+}
+function sideOf(st) {
+  const s = st.side || (st.id.type === "Enemy" ? "Enemies" : "Heroes");
+  return teamList().includes(s) ? s : st.id.type === "Enemy" ? "Enemies" : "Heroes";
+}
 // Teams: Heroes / Enemies / Neutral plus any added in Encounter & Positions (ENC.teams). Neutral is everybody's opponent, other Neutrals included.
-const BASE_TEAMS=["Heroes","Enemies","Neutral"];
-function teamList(){ return BASE_TEAMS.concat((ENC.teams||[]).filter(t=>!BASE_TEAMS.includes(t))); }
-function isAlly(a,b){ const s=sideOf(a); return s!=="Neutral"&&s===sideOf(b); }
+const BASE_TEAMS = ["Heroes", "Enemies", "Neutral"];
+function teamList() {
+  return BASE_TEAMS.concat((ENC.teams || []).filter(t => !BASE_TEAMS.includes(t)));
+}
+function isAlly(a, b) {
+  const s = sideOf(a);
+  return s !== "Neutral" && s === sideOf(b);
+}
 // an Enemy Horde counts as its members for who outnumbers whom; its Unit Size sets the group modifiers (Base Mechanics p.92–94)
-const isHorde=s=>!!s&&s.id.type==="Enemy"&&!!(s.enemy&&s.enemy.horde);
-const hordeW=s=>isHorde(s)?Math.max(1,s.enemy.members|0):1;
-function groupDyn(st){
-  const g=groupOf(st); if(!g) return {dyn:"Solo",allies:0,opps:0};
-  const mem=g.members.map(tabOf).filter(s=>s&&s!==st); const allies=mem.filter(s=>isAlly(s,st)).length, opps=mem.length-allies;
-  const aw=mem.filter(s=>isAlly(s,st)).reduce((a,s)=>a+hordeW(s),0)+hordeW(st), ow=mem.filter(s=>!isAlly(s,st)).reduce((a,s)=>a+hordeW(s),0);
-  const dyn=!mem.length?"Solo":!opps?"Harmonized":aw===ow?"Threatened":aw>ow?"Outnumber":"Surrounded";
-  return {dyn,allies,opps,g,hordeOpp:mem.filter(s=>!isAlly(s,st)&&isHorde(s))};
+const isHorde = s => !!s && s.id.type === "Enemy" && !!(s.enemy && s.enemy.horde);
+const hordeW = s => (isHorde(s) ? Math.max(1, s.enemy.members | 0) : 1);
+function groupDyn(st) {
+  const g = groupOf(st);
+  if (!g) return { dyn: "Solo", allies: 0, opps: 0 };
+  const mem = g.members.map(tabOf).filter(s => s && s !== st);
+  const allies = mem.filter(s => isAlly(s, st)).length,
+    opps = mem.length - allies;
+  const aw = mem.filter(s => isAlly(s, st)).reduce((a, s) => a + hordeW(s), 0) + hordeW(st),
+    ow = mem.filter(s => !isAlly(s, st)).reduce((a, s) => a + hordeW(s), 0);
+  const dyn = !mem.length
+    ? "Solo"
+    : !opps
+      ? "Harmonized"
+      : aw === ow
+        ? "Threatened"
+        : aw > ow
+          ? "Outnumber"
+          : "Surrounded";
+  return { dyn, allies, opps, g, hordeOpp: mem.filter(s => !isAlly(s, st) && isHorde(s)) };
 }
 // Group Modifiers: Harmonized / Outnumber +1 Offensive per ally; Surrounded −1 Evasion & Barrier per opponent
-function encMods(st){ return encModsBase(st).concat(TABS.includes(st)&&TABS.length>1?auraMods(st):[]); }
-function encModsBase(st){ if(!TABS.includes(st)||TABS.length<2) return []; const d=groupDyn(st);
-  if(isHorde(st)&&(d.dyn==="Harmonized"||d.dyn==="Outnumber")&&(d.allies||d.opps)){ const u=computeFor(st).horde||hordeUnit(st.enemy.members); return [["OFF",u.idx,"Horde "+d.dyn+" ("+u.name+")"]]; }
-  if((d.dyn==="Harmonized"||d.dyn==="Outnumber")&&d.allies) return [["OFF",d.allies,d.dyn+" group (+1 per ally)"]];
-  if(d.dyn==="Surrounded"&&d.hordeOpp.length&&st.id.type!=="Enemy"){ const u=Math.max(...d.hordeOpp.map(h=>(computeFor(h).horde||hordeUnit(h.enemy.members)).idx)); return [["EVA",-u,"Surrounded by a Horde (Unit Size)"],["BAR",-u,"Surrounded by a Horde (Unit Size)"]]; }
-  if(d.dyn==="Surrounded") return [["EVA",-d.opps,"Surrounded (−1 per opponent)"],["BAR",-d.opps,"Surrounded (−1 per opponent)"]];
-  return []; }
-const MOVE_COST={"Near>Far":1,"Distant>Far":1,"Near>Distant":2,"Far>Distant":1,"Far>Near":1,"Distant>Near":2};
-const DYN_NOTE={Solo:"Moves freely.",Harmonized:"Allies only: moves freely; +1 Offensive per ally.",Threatened:"Equal sides: moving ends the turn and must win an Escape Roll against a Near opponent's Offensive Roll.",Outnumber:"Outnumbering: moves freely; +1 Offensive per ally.",Surrounded:"Outnumbered: moving ends the turn and must win an Escape Roll against one Offensive Roll per extra opponent (max 6); −1 Evasion & Barrier per opponent."};
+function encMods(st) {
+  return encModsBase(st).concat(TABS.includes(st) && TABS.length > 1 ? auraMods(st) : []);
+}
+function encModsBase(st) {
+  if (!TABS.includes(st) || TABS.length < 2) return [];
+  const d = groupDyn(st);
+  if (isHorde(st) && (d.dyn === "Harmonized" || d.dyn === "Outnumber") && (d.allies || d.opps)) {
+    const u = computeFor(st).horde || hordeUnit(st.enemy.members);
+    return [["OFF", u.idx, "Horde " + d.dyn + " (" + u.name + ")"]];
+  }
+  if ((d.dyn === "Harmonized" || d.dyn === "Outnumber") && d.allies)
+    return [["OFF", d.allies, d.dyn + " group (+1 per ally)"]];
+  if (d.dyn === "Surrounded" && d.hordeOpp.length && st.id.type !== "Enemy") {
+    const u = Math.max(...d.hordeOpp.map(h => (computeFor(h).horde || hordeUnit(h.enemy.members)).idx));
+    return [
+      ["EVA", -u, "Surrounded by a Horde (Unit Size)"],
+      ["BAR", -u, "Surrounded by a Horde (Unit Size)"]
+    ];
+  }
+  if (d.dyn === "Surrounded")
+    return [
+      ["EVA", -d.opps, "Surrounded (−1 per opponent)"],
+      ["BAR", -d.opps, "Surrounded (−1 per opponent)"]
+    ];
+  return [];
+}
+const MOVE_COST = {
+  "Near>Far": 1,
+  "Distant>Far": 1,
+  "Near>Distant": 2,
+  "Far>Distant": 1,
+  "Far>Near": 1,
+  "Distant>Near": 2
+};
+const DYN_NOTE = {
+  Solo: "Moves freely.",
+  Harmonized: "Allies only: moves freely; +1 Offensive per ally.",
+  Threatened: "Equal sides: moving ends the turn and must win an Escape Roll against a Near opponent's Offensive Roll.",
+  Outnumber: "Outnumbering: moves freely; +1 Offensive per ally.",
+  Surrounded:
+    "Outnumbered: moving ends the turn and must win an Escape Roll against one Offensive Roll per extra opponent (max 6); −1 Evasion & Barrier per opponent."
+};
 
 // leave the current group (if shared) into a new solo group that keeps the old group's ranges
-function splitOff(st){ const g=groupOf(st); if(!g||g.members.length===1) return g; g.members=g.members.filter(m=>m!==TAB_ID(st)); const n={id:uid(),members:[TAB_ID(st)]}; ENC.groups.push(n);
-  ENC.groups.forEach(o=>{ if(o!==n&&o!==g) ENC.rel[relKey(n.id,o.id)]=relOf(g,o); }); pileSpots().forEach(id=>{ ENC.rel[relKey(n.id,id)]=relOf(g,{id}); }); return n; }
-function placeIn(st,gid){ const from=(groupOf(st)||{}).id; placeIn0(st,gid); const to=(groupOf(st)||{}).id; if(from!==to&&ENC.traps&&ENC.traps.length){ const L=trapCheck(st,from,to); if(L.length) st.log.unshift({title:"Trap!",body:L.join(" · "),turn:st.cur.turn,t:Date.now()}); } }
-function placeIn0(st,gid){ const g=groupOf(st); if(gid==="new"){ splitOff(st); return; } const t=ENC.groups.find(x=>x.id===gid); if(!t||t===g) return; { const rp=repelPartner(st,t); if(envRepels(st,t)){ (st.log=st.log||[]).unshift({title:"Polarity Charge",body:"Repelled: "+tabName(st)+" can't join the Environment Charge's Position (same Charge)",turn:st.cur.turn,t:Date.now()}); return; } if(rp){ (st.log=st.log||[]).unshift({title:"Polarity Charge",body:"Repelled: "+tabName(st)+" can't join "+tabName(rp)+"'s group (same Charge)",turn:st.cur.turn,t:Date.now()}); return; } } if(g) g.members=g.members.filter(m=>m!==TAB_ID(st)); t.members.push(TAB_ID(st)); encNormalize(); }
+function splitOff(st) {
+  const g = groupOf(st);
+  if (!g || g.members.length === 1) return g;
+  g.members = g.members.filter(m => m !== TAB_ID(st));
+  const n = { id: uid(), members: [TAB_ID(st)] };
+  ENC.groups.push(n);
+  ENC.groups.forEach(o => {
+    if (o !== n && o !== g) ENC.rel[relKey(n.id, o.id)] = relOf(g, o);
+  });
+  pileSpots().forEach(id => {
+    ENC.rel[relKey(n.id, id)] = relOf(g, { id });
+  });
+  return n;
+}
+function placeIn(st, gid) {
+  const from = (groupOf(st) || {}).id;
+  placeIn0(st, gid);
+  const to = (groupOf(st) || {}).id;
+  if (from !== to && ENC.traps && ENC.traps.length) {
+    const L = trapCheck(st, from, to);
+    if (L.length) st.log.unshift({ title: "Trap!", body: L.join(" · "), turn: st.cur.turn, t: Date.now() });
+  }
+}
+function placeIn0(st, gid) {
+  const g = groupOf(st);
+  if (gid === "new") {
+    splitOff(st);
+    return;
+  }
+  const t = ENC.groups.find(x => x.id === gid);
+  if (!t || t === g) return;
+  {
+    const rp = repelPartner(st, t);
+    if (envRepels(st, t)) {
+      (st.log = st.log || []).unshift({
+        title: "Polarity Charge",
+        body: "Repelled: " + tabName(st) + " can't join the Environment Charge's Position (same Charge)",
+        turn: st.cur.turn,
+        t: Date.now()
+      });
+      return;
+    }
+    if (rp) {
+      (st.log = st.log || []).unshift({
+        title: "Polarity Charge",
+        body: "Repelled: " + tabName(st) + " can't join " + tabName(rp) + "'s group (same Charge)",
+        turn: st.cur.turn,
+        t: Date.now()
+      });
+      return;
+    }
+  }
+  if (g) g.members = g.members.filter(m => m !== TAB_ID(st));
+  t.members.push(TAB_ID(st));
+  encNormalize();
+}
 // allies of one group who move to the same Position (Base Mechanics, Harmonized): each gets +2 per ally who moved with them on their
 // next Attack (an effect flagged nextAttack, gone after it). Moves are remembered for the turn (MOVE_LOG, not saved)
-let MOVE_LOG=[];
-function movedTogether(st,g,tg,to){ const dest=to+":"+tg.id, from=g&&g.id, me=TAB_ID(st); MOVE_LOG=MOVE_LOG.filter(m=>m.who!==me&&tabOf(m.who)&&tabOf(m.who).cur.turn===st.cur.turn);
-  const mates=MOVE_LOG.filter(m=>m.from===from&&m.dest===dest).map(m=>tabOf(m.who)).filter(t=>isAlly(t,st)&&(to==="Near"?groupOf(t)===groupOf(st):relOf(groupOf(t),tg)===to));
-  MOVE_LOG.push({who:me,from,dest}); if(!mates.length) return ""; const k=mates.length;
-  [st].concat(mates).forEach(t=>{ const e=fxNamed(t,"Moved together"); if(e) removeEffect(t,e.id); addEffect(t,{name:"Moved together",src:"Group movement",mods:{ATT:2*k},flags:{nextAttack:1},note:"+"+2*k+" to the next Attack (moved together with "+k+(k>1?" allies":" ally")+")"}); });
-  return " · moved together with "+mates.map(tabName).join(", ")+": +"+2*k+" to each one's next Attack"; }
+let MOVE_LOG = [];
+function movedTogether(st, g, tg, to) {
+  const dest = to + ":" + tg.id,
+    from = g && g.id,
+    me = TAB_ID(st);
+  MOVE_LOG = MOVE_LOG.filter(m => m.who !== me && tabOf(m.who) && tabOf(m.who).cur.turn === st.cur.turn);
+  const mates = MOVE_LOG.filter(m => m.from === from && m.dest === dest)
+    .map(m => tabOf(m.who))
+    .filter(t => isAlly(t, st) && (to === "Near" ? groupOf(t) === groupOf(st) : relOf(groupOf(t), tg) === to));
+  MOVE_LOG.push({ who: me, from, dest });
+  if (!mates.length) return "";
+  const k = mates.length;
+  [st].concat(mates).forEach(t => {
+    const e = fxNamed(t, "Moved together");
+    if (e) removeEffect(t, e.id);
+    addEffect(t, {
+      name: "Moved together",
+      src: "Group movement",
+      mods: { ATT: 2 * k },
+      flags: { nextAttack: 1 },
+      note: "+" + 2 * k + " to the next Attack (moved together with " + k + (k > 1 ? " allies" : " ally") + ")"
+    });
+  });
+  return " · moved together with " + mates.map(tabName).join(", ") + ": +" + 2 * k + " to each one's next Attack";
+}
 // moving away while Near an Enemy Horde (Base Mechanics): an Escape Roll against 2 / 4 / 6 Offensive Rolls by its Unit Size; 0 when none
-function hordeEscapes(st){ if(st.id.type==="Enemy") return 0; const d=groupDyn(st); return d.hordeOpp.length?Math.max(...d.hordeOpp.map(h=>({Small:2,Medium:4,Large:6})[(computeFor(h).horde||{}).size]||2)):0; }
+function hordeEscapes(st) {
+  if (st.id.type === "Enemy") return 0;
+  const d = groupDyn(st);
+  return d.hordeOpp.length
+    ? Math.max(...d.hordeOpp.map(h => ({ Small: 2, Medium: 4, Large: 6 })[(computeFor(h).horde || {}).size] || 2))
+    : 0;
+}
 // a costed move by st relative to target group tg
-async function moveTo(st,tg,to){ { const nm=fxFlag(st,"noMove"); if(nm&&!(nm.flags.moveBpd&&(computeFor(st).stats.BPD|0)>=nm.flags.moveBpd)){ note(tabName(st)+" can't move ("+nm.name+")."); return; } }
-  { const ph=TABS.find(t=>t!==st&&!isAlly(t,st)&&rangeBetween(st,t)==="Near"&&regRule(t,"pheromoneAttraction")); if(ph&&!resCheck(st,50,"Pheromone Attraction")){ specialChance(st,"Vulnerable","Pheromone Attraction"); note(tabName(st)+" can't bring themselves to leave "+tabName(ph)+" (Pheromone Attraction: Resistance below 50)."); commit(); return; } }
-  const g=groupOf(st); const from=relOf(g,tg); if(from===to||(from==="Near"&&to==="Near")) return;
-  const why=[]; if(Object.entries(st.bound||{}).some(([p,b])=>b&&!boundFree(st,p))) why.push("it is Bound"); if(Object.values(st.pen||{}).some(v=>v>0)) why.push("it is being Penetrated"); if(holdsAny(st)) why.push("it is Binding or Penetrating someone");
-  const d=groupDyn(st); let fm=regRule(st,"freeMove"); if(typeof fm==="function") fm=fm(st); if(!fm&&fxFlag(st,"freeMove")) fm=1; const free=fm&&!(fm==="legs"&&(()=>{ const s=computeFor(st).S; return s.legBound||s.legDown; })())&&!(fm==="surrounded"&&d.dyn!=="Surrounded");   // rule freeMove (or an effect's freeMove flag): moves freely while Threatened / Surrounded ("legs": not with a leg Bound or at 0 HP; "surrounded": only while Surrounded)
-  const challenged=!free&&(d.dyn==="Threatened"||d.dyn==="Surrounded")&&(from==="Near"||g.members.length>1);
-  if(to==="Near"){ const rp=repelPartner(st,tg); if(rp){ note(tabName(st)+" and "+tabName(rp)+" have the same Polarity Charge: they repel and can't be in the same group."); return; } if(envRepels(st,tg)){ note(tabName(st)+" has the same Charge as the Environment Charge there: repelled."); return; } }
-  const cost=REG_N?regReduce("moveCost",st,MOVE_COST[from+">"+to]||1,from,to):(MOVE_COST[from+">"+to]||1);
-  const hz=from==="Near"?hordeEscapes(st):0;
-  const msg=[why.length?"Can't normally move: "+why.join(" and ")+".":"",challenged?DYN_NOTE[d.dyn]:"",hz?"Near a Horde: an Escape Roll against "+hz+" Offensive Rolls of their choice; failing any keeps them here and that roll lands.":"",st.cur.ap<cost?"Needs "+cost+" AP (has "+st.cur.ap+").":""].filter(Boolean);
-  if(msg.length&&!(await ask(tabName(st)+": "+from+" → "+to+" relative to "+groupLabel(tg)+" ("+cost+" AP).\n\n"+msg.join("\n")+"\n\nMove anyway?","Move"))) return;
-  if(to==="Near"){ if(g) g.members=g.members.filter(m=>m!==TAB_ID(st)); tg.members.push(TAB_ID(st)); }
-  else { const n=splitOff(st); if(tg!==g) ENC.rel[relKey(n.id,tg.id)]=to; else ENC.rel[relKey(n.id,g.id)]=to; }
-  st.cur.ap=Math.max(0,st.cur.ap-cost); encNormalize();
-  const mt=movedTogether(st,g,tg,to);
-  st.log.unshift({title:"Moved "+to,body:"relative to "+(tg===g?"its old group":groupLabel(tg))+" · −"+cost+" AP"+(challenged?" · "+d.dyn+": challenged":"")+mt,turn:st.cur.turn,t:Date.now()});
+async function moveTo(st, tg, to) {
+  {
+    const nm = fxFlag(st, "noMove");
+    if (nm && !(nm.flags.moveBpd && (computeFor(st).stats.BPD | 0) >= nm.flags.moveBpd)) {
+      note(tabName(st) + " can't move (" + nm.name + ").");
+      return;
+    }
+  }
+  {
+    const ph = TABS.find(
+      t => t !== st && !isAlly(t, st) && rangeBetween(st, t) === "Near" && regRule(t, "pheromoneAttraction")
+    );
+    if (ph && !resCheck(st, 50, "Pheromone Attraction")) {
+      specialChance(st, "Vulnerable", "Pheromone Attraction");
+      note(
+        tabName(st) +
+          " can't bring themselves to leave " +
+          tabName(ph) +
+          " (Pheromone Attraction: Resistance below 50)."
+      );
+      commit();
+      return;
+    }
+  }
+  const g = groupOf(st);
+  const from = relOf(g, tg);
+  if (from === to || (from === "Near" && to === "Near")) return;
+  const why = [];
+  if (Object.entries(st.bound || {}).some(([p, b]) => b && !boundFree(st, p))) why.push("it is Bound");
+  if (Object.values(st.pen || {}).some(v => v > 0)) why.push("it is being Penetrated");
+  if (holdsAny(st)) why.push("it is Binding or Penetrating someone");
+  const d = groupDyn(st);
+  let fm = regRule(st, "freeMove");
+  if (typeof fm === "function") fm = fm(st);
+  if (!fm && fxFlag(st, "freeMove")) fm = 1;
+  const free =
+    fm &&
+    !(
+      fm === "legs" &&
+      (() => {
+        const s = computeFor(st).S;
+        return s.legBound || s.legDown;
+      })()
+    ) &&
+    !(fm === "surrounded" && d.dyn !== "Surrounded"); // rule freeMove (or an effect's freeMove flag): moves freely while Threatened / Surrounded ("legs": not with a leg Bound or at 0 HP; "surrounded": only while Surrounded)
+  const challenged =
+    !free && (d.dyn === "Threatened" || d.dyn === "Surrounded") && (from === "Near" || g.members.length > 1);
+  if (to === "Near") {
+    const rp = repelPartner(st, tg);
+    if (rp) {
+      note(
+        tabName(st) +
+          " and " +
+          tabName(rp) +
+          " have the same Polarity Charge: they repel and can't be in the same group."
+      );
+      return;
+    }
+    if (envRepels(st, tg)) {
+      note(tabName(st) + " has the same Charge as the Environment Charge there: repelled.");
+      return;
+    }
+  }
+  const cost = REG_N
+    ? regReduce("moveCost", st, MOVE_COST[from + ">" + to] || 1, from, to)
+    : MOVE_COST[from + ">" + to] || 1;
+  const hz = from === "Near" ? hordeEscapes(st) : 0;
+  const msg = [
+    why.length ? "Can't normally move: " + why.join(" and ") + "." : "",
+    challenged ? DYN_NOTE[d.dyn] : "",
+    hz
+      ? "Near a Horde: an Escape Roll against " +
+        hz +
+        " Offensive Rolls of their choice; failing any keeps them here and that roll lands."
+      : "",
+    st.cur.ap < cost ? "Needs " + cost + " AP (has " + st.cur.ap + ")." : ""
+  ].filter(Boolean);
+  if (
+    msg.length &&
+    !(await ask(
+      tabName(st) +
+        ": " +
+        from +
+        " → " +
+        to +
+        " relative to " +
+        groupLabel(tg) +
+        " (" +
+        cost +
+        " AP).\n\n" +
+        msg.join("\n") +
+        "\n\nMove anyway?",
+      "Move"
+    ))
+  )
+    return;
+  if (to === "Near") {
+    if (g) g.members = g.members.filter(m => m !== TAB_ID(st));
+    tg.members.push(TAB_ID(st));
+  } else {
+    const n = splitOff(st);
+    if (tg !== g) ENC.rel[relKey(n.id, tg.id)] = to;
+    else ENC.rel[relKey(n.id, g.id)] = to;
+  }
+  st.cur.ap = Math.max(0, st.cur.ap - cost);
+  encNormalize();
+  const mt = movedTogether(st, g, tg, to);
+  st.log.unshift({
+    title: "Moved " + to,
+    body:
+      "relative to " +
+      (tg === g ? "its old group" : groupLabel(tg)) +
+      " · −" +
+      cost +
+      " AP" +
+      (challenged ? " · " + d.dyn + ": challenged" : "") +
+      mt,
+    turn: st.cur.turn,
+    t: Date.now()
+  });
   commit();
 }
 // a group's pile: the active character's group lists each item with Pick up / Take; other groups one line
-function pileCardHTML(g){ const L=(ENC.piles||{})[g.id]||[]; if(!L.length) return ""; const c=pileCost(ST);
-  if(groupOf(ST)!==g) return `<div class="tiny muted" style="margin-top:6px">On the ground: ${L.map(x=>esc(itemName(x.o))).join(", ")}</div>`;
-  return `<div class="ppile"><div class="tiny muted">On the ground (${L.length})</div>${L.map(x=>{ const own=x.owner===TAB_ID(ST); return `<div class="flex small prow"><span>${esc(itemName(x.o))}</span>${pileChip(x.o)}<span class="tiny muted">${own?"yours":esc(pileWho(x))}</span><button class="sm" data-a="pileTake" data-id="${x.o.id}" style="margin-left:auto">${own?"Pick up":"Take"}${c?" · "+c+" AP":""}</button></div>`; }).join("")}</div>`; }
-// Positions only items are in: one line each (opened: the items, where Regroup sends them, the ranges), Near and Regroup on the line
-function pileSpotsHTML(){ const S=pileSpots(); if(!S.length) return ""; const mine=groupOf(ST), open=ST.ui.pileOpen||{}, n=S.reduce((a,id)=>a+ENC.piles[id].length,0);
-  return `<div class="card ponly" style="margin-top:10px"><h4>Items only <span class="r small muted">${S.length} position${S.length>1?"s":""} · ${n} item${n>1?"s":""}</span></h4>${S.map(id=>{ const L=ENC.piles[id], r=relOf(mine,{id}), on=!!open[id];
-    const rows=on?L.map(x=>{ const t=tabOf(x.owner), tg=t&&groupOf(t); return `<div class="flex small prow"><span>${esc(itemName(x.o))}</span>${pileChip(x.o)}<span class="tiny muted">${esc(pileWho(x))} → ${tg?groupLabel(tg):"deleted"}</span></div>`; }).join("")
-      +`<div class="tiny" style="margin-top:4px">Ranges: ${ENC.groups.concat(S.filter(o=>o!==id).map(o=>({id:o}))).map(o=>`<label class="inline">${groupLabel(o)} <select data-a="setRel" data-ev="change" data-k="${relKey(id,o.id)}" style="width:auto">${["Far","Distant"].map(v=>`<option ${relOf({id},o)===v?"selected":""}>${v}</option>`).join("")}</select></label>`).join(" ")}</div>`:"";
-    return `<div class="pspot"><div class="flex small"><button class="sm ghost" data-a="pileOpen" data-g="${id}" title="${on?"Hide":"Show"} the items">${on?"▾":"▸"}</button><b>${groupLabel({id})}</b><span class="muted">${L.length} item${L.length>1?"s":""} · ${r} from you</span><span style="margin-left:auto" class="flex"><button class="sm alt" data-a="pileGo" data-g="${id}">Near (${MOVE_COST[r+">Near"]||1} AP)</button><button class="sm" data-a="pileRegroup" data-g="${id}" title="Free (GM tidy-up): each item goes to the Position its owner is at now; items whose owner left the encounter are deleted">Regroup</button></span></div>${on?`<div class="psub">${rows}</div>`:""}</div>`; }).join("")}</div>`; }
-function posLine(g){ return ENC.groups.filter(o=>o!==g).map(o=>`${relOf(g,o)} · ${groupLabel(o)}`).join(" | "); }
-function renderPositions(){
-  if(TABS.length<2) return "";
-  encNormalize();
-  const dynChip=s=>{ const d=groupDyn(s); return `<span class="chip ${d.dyn==="Surrounded"?"neg":d.dyn==="Harmonized"||d.dyn==="Outnumber"?"pos":""}" title="${esc(DYN_NOTE[d.dyn])}">${d.dyn}</span>`; };
-  const gOpts=[["new","New group (on its own)"]].concat(ENC.groups.map(g=>[g.id,groupLabel(g)]));
-  let h=`<div class="small muted" style="margin-bottom:8px">Characters in the same Group are Near each other. Groups are Far (no Physical attacks unless Sharpshooter) or Distant (also −10 to Spells). AOE Combat Spells hit a whole Group (allies too); Omni hits everyone but the caster. Placing characters here is free (GM setup); the Move buttons below charge AP and follow the movement rules.</div><div class="grid g2">`;
-  ENC.groups.forEach(g=>{ const mem=g.members.map(tabOf).filter(Boolean);
-    h+=`<div class="card pgroup ${groupOf(ST)===g?"mine":""}"><h4>${groupLabel(g)} <span class="r small muted">${mem.length} member${mem.length>1?"s":""}</span></h4>
-     ${mem.map(s=>`<div class="flex small prow"><b class="${s===ST?"accent":""}">● ${esc(tabName(s))}</b>${dynChip(s)}<select data-a="setSide" data-ev="change" data-id="${TAB_ID(s)}" style="width:auto">${teamList().map(x=>`<option ${sideOf(s)===x?"selected":""}>${esc(x)}</option>`).join("")}</select><select data-a="placeIn" data-ev="change" data-id="${TAB_ID(s)}" style="width:auto;margin-left:auto">${gOpts.map(([v,l])=>`<option value="${v}" ${v===g.id?"selected":""}>${esc(l)}</option>`).join("")}</select></div>`).join("")}
-     ${pileCardHTML(g)}
-     ${ENC.groups.length>1?`<div class="small" style="margin-top:6px">${ENC.groups.filter(o=>o!==g).map(o=>`<label class="inline">${groupLabel(o)}: <select data-a="setRel" data-ev="change" data-k="${relKey(g.id,o.id)}" style="width:auto">${["Far","Distant"].map(x=>`<option ${relOf(g,o)===x?"selected":""}>${x}</option>`).join("")}</select></label>`).join(" ")}</div>`:""}</div>`; });
-  h+=`</div>${pileSpotsHTML()}<div class="flex small" style="margin-top:8px"><span class="muted">Teams:</span>${teamList().map(t=>`<span class="chip">${esc(t)}${BASE_TEAMS.includes(t)?"":` <button class="sm danger" data-a="teamDel" data-k="${esc(t)}" title="Remove this team (its members go back to Heroes / Enemies)">✕</button>`}</span>`).join("")}<button class="sm" data-a="teamAdd">+ Team</button><span class="tiny muted">Same team = allies; Neutral counts as everyone's opponent.</span></div>`;
-  const mine=groupOf(ST);
-  h+=`<div class="card" style="margin-top:10px"><h4>Move ${esc(tabName(ST))} <span class="r small muted">${ST.cur.ap} AP · ${groupDyn(ST).dyn}</span></h4><div class="flex small">${ENC.groups.filter(o=>o!==mine).map(o=>{ const r=relOf(mine,o); return `<span class="pmove">${groupLabel(o)} <span class="muted">(${r})</span>: ${r!=="Near"?`<button class="sm alt" data-a="moveTo" data-g="${o.id}" data-to="Near">Near (${MOVE_COST[r+">Near"]} AP)</button>`:""}${r!=="Far"?`<button class="sm" data-a="moveTo" data-g="${o.id}" data-to="Far">Far (${MOVE_COST[r+">Far"]} AP)</button>`:""}${r!=="Distant"?`<button class="sm" data-a="moveTo" data-g="${o.id}" data-to="Distant">Distant (${MOVE_COST[r+">Distant"]} AP)</button>`:""}</span>`; }).join("")}
-   ${mine&&mine.members.length>1?`<span class="pmove">Leave ${groupLabel(mine)}: <button class="sm" data-a="moveTo" data-g="${mine.id}" data-to="Far">Far (1 AP)</button><button class="sm" data-a="moveTo" data-g="${mine.id}" data-to="Distant">Distant (2 AP)</button></span>`:""}</div>
-   <div class="tiny muted" style="margin-top:4px">${esc(DYN_NOTE[groupDyn(ST).dyn])} Bound or Penetrated characters (and those Binding or Penetrating) can't move.</div><div class="tiny warnline" style="margin-top:4px" data-tip="Water, land, vegetation and flooring, and their Elemental interactions (Base Mechanics, optional GM rules)">⚠ manual (GM): Terrain isn't applied by the sheet.</div></div>`;
-  return sec("s0","Encounter & Positions",(TABS.length>1?tabName(ST)+": "+groupDyn(ST).dyn+" · ":"")+ENC.groups.map(g=>groupLabel(g)+": "+g.members.map(m=>tabName(tabOf(m)||{id:{name:"?"}})).join(", ")).join(" · ")+(pileSpots().length?" · +"+pileSpots().length+" item pile"+(pileSpots().length>1?"s":""):""),h);
+function pileCardHTML(g) {
+  const L = (ENC.piles || {})[g.id] || [];
+  if (!L.length) return "";
+  const c = pileCost(ST);
+  if (groupOf(ST) !== g)
+    return `<div class="tiny muted" style="margin-top:6px">On the ground: ${L.map(x => esc(itemName(x.o))).join(", ")}</div>`;
+  return `<div class="ppile"><div class="tiny muted">On the ground (${L.length})</div>${L.map(x => {
+    const own = x.owner === TAB_ID(ST);
+    return `<div class="flex small prow"><span>${esc(itemName(x.o))}</span>${pileChip(x.o)}<span class="tiny muted">${own ? "yours" : esc(pileWho(x))}</span><button class="sm" data-a="pileTake" data-id="${x.o.id}" style="margin-left:auto">${own ? "Pick up" : "Take"}${c ? " · " + c + " AP" : ""}</button></div>`;
+  }).join("")}</div>`;
 }
-const POS_ACT={
-  setSide(el){ const s=tabOf(el.dataset.id); if(s){ s.side=el.value; commit(); } },
-  async teamAdd(){ const n=((await askText("Name of the new team:","Team "+(teamList().length+1)))||"").trim(); if(!n) return; if(teamList().includes(n)){ note("There is already a team called "+n+"."); return; } (ENC.teams=ENC.teams||[]).push(n); commit(); },
-  async teamDel(el){ const n=el.dataset.k; if(!(await ask("Remove the team "+n+"? Its members go back to Heroes / Enemies.","Remove"))) return; ENC.teams=(ENC.teams||[]).filter(t=>t!==n); TABS.forEach(s=>{ if(s.side===n) delete s.side; }); commit(); },
-  placeIn(el){ const s=tabOf(el.dataset.id); if(s){ placeIn(s,el.value); commit(); } },
-  setRel(el){ ENC.rel[el.dataset.k]=el.value; commit(); },
-  moveTo(el){ const g=ENC.groups.find(x=>x.id===el.dataset.g); if(g) moveTo(ST,g,el.dataset.to); },
-  pileOpen(el){ const o=ST.ui.pileOpen=ST.ui.pileOpen||{}; if(o[el.dataset.g]) delete o[el.dataset.g]; else o[el.dataset.g]=1; commit(); },
+// Positions only items are in: one line each (opened: the items, where Regroup sends them, the ranges), Near and Regroup on the line
+function pileSpotsHTML() {
+  const S = pileSpots();
+  if (!S.length) return "";
+  const mine = groupOf(ST),
+    open = ST.ui.pileOpen || {},
+    n = S.reduce((a, id) => a + ENC.piles[id].length, 0);
+  return `<div class="card ponly" style="margin-top:10px"><h4>Items only <span class="r small muted">${S.length} position${S.length > 1 ? "s" : ""} · ${n} item${n > 1 ? "s" : ""}</span></h4>${S.map(
+    id => {
+      const L = ENC.piles[id],
+        r = relOf(mine, { id }),
+        on = !!open[id];
+      const rows = on
+        ? L.map(x => {
+            const t = tabOf(x.owner),
+              tg = t && groupOf(t);
+            return `<div class="flex small prow"><span>${esc(itemName(x.o))}</span>${pileChip(x.o)}<span class="tiny muted">${esc(pileWho(x))} → ${tg ? groupLabel(tg) : "deleted"}</span></div>`;
+          }).join("") +
+          `<div class="tiny" style="margin-top:4px">Ranges: ${ENC.groups
+            .concat(S.filter(o => o !== id).map(o => ({ id: o })))
+            .map(
+              o =>
+                `<label class="inline">${groupLabel(o)} <select data-a="setRel" data-ev="change" data-k="${relKey(id, o.id)}" style="width:auto">${["Far", "Distant"].map(v => `<option ${relOf({ id }, o) === v ? "selected" : ""}>${v}</option>`).join("")}</select></label>`
+            )
+            .join(" ")}</div>`
+        : "";
+      return `<div class="pspot"><div class="flex small"><button class="sm ghost" data-a="pileOpen" data-g="${id}" title="${on ? "Hide" : "Show"} the items">${on ? "▾" : "▸"}</button><b>${groupLabel({ id })}</b><span class="muted">${L.length} item${L.length > 1 ? "s" : ""} · ${r} from you</span><span style="margin-left:auto" class="flex"><button class="sm alt" data-a="pileGo" data-g="${id}">Near (${MOVE_COST[r + ">Near"] || 1} AP)</button><button class="sm" data-a="pileRegroup" data-g="${id}" title="Free (GM tidy-up): each item goes to the Position its owner is at now; items whose owner left the encounter are deleted">Regroup</button></span></div>${on ? `<div class="psub">${rows}</div>` : ""}</div>`;
+    }
+  ).join("")}</div>`;
+}
+function posLine(g) {
+  return ENC.groups
+    .filter(o => o !== g)
+    .map(o => `${relOf(g, o)} · ${groupLabel(o)}`)
+    .join(" | ");
+}
+function renderPositions() {
+  if (TABS.length < 2) return "";
+  encNormalize();
+  const dynChip = s => {
+    const d = groupDyn(s);
+    return `<span class="chip ${d.dyn === "Surrounded" ? "neg" : d.dyn === "Harmonized" || d.dyn === "Outnumber" ? "pos" : ""}" title="${esc(DYN_NOTE[d.dyn])}">${d.dyn}</span>`;
+  };
+  const gOpts = [["new", "New group (on its own)"]].concat(ENC.groups.map(g => [g.id, groupLabel(g)]));
+  let h = `<div class="small muted" style="margin-bottom:8px">Characters in the same Group are Near each other. Groups are Far (no Physical attacks unless Sharpshooter) or Distant (also −10 to Spells). AOE Combat Spells hit a whole Group (allies too); Omni hits everyone but the caster. Placing characters here is free (GM setup); the Move buttons below charge AP and follow the movement rules.</div><div class="grid g2">`;
+  ENC.groups.forEach(g => {
+    const mem = g.members.map(tabOf).filter(Boolean);
+    h += `<div class="card pgroup ${groupOf(ST) === g ? "mine" : ""}"><h4>${groupLabel(g)} <span class="r small muted">${mem.length} member${mem.length > 1 ? "s" : ""}</span></h4>
+     ${mem
+       .map(
+         s =>
+           `<div class="flex small prow"><b class="${s === ST ? "accent" : ""}">● ${esc(tabName(s))}</b>${dynChip(s)}<select data-a="setSide" data-ev="change" data-id="${TAB_ID(s)}" style="width:auto">${teamList()
+             .map(x => `<option ${sideOf(s) === x ? "selected" : ""}>${esc(x)}</option>`)
+             .join(
+               ""
+             )}</select><select data-a="placeIn" data-ev="change" data-id="${TAB_ID(s)}" style="width:auto;margin-left:auto">${gOpts.map(([v, l]) => `<option value="${v}" ${v === g.id ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></div>`
+       )
+       .join("")}
+     ${pileCardHTML(g)}
+     ${
+       ENC.groups.length > 1
+         ? `<div class="small" style="margin-top:6px">${ENC.groups
+             .filter(o => o !== g)
+             .map(
+               o =>
+                 `<label class="inline">${groupLabel(o)}: <select data-a="setRel" data-ev="change" data-k="${relKey(g.id, o.id)}" style="width:auto">${["Far", "Distant"].map(x => `<option ${relOf(g, o) === x ? "selected" : ""}>${x}</option>`).join("")}</select></label>`
+             )
+             .join(" ")}</div>`
+         : ""
+     }</div>`;
+  });
+  h += `</div>${pileSpotsHTML()}<div class="flex small" style="margin-top:8px"><span class="muted">Teams:</span>${teamList()
+    .map(
+      t =>
+        `<span class="chip">${esc(t)}${BASE_TEAMS.includes(t) ? "" : ` <button class="sm danger" data-a="teamDel" data-k="${esc(t)}" title="Remove this team (its members go back to Heroes / Enemies)">✕</button>`}</span>`
+    )
+    .join(
+      ""
+    )}<button class="sm" data-a="teamAdd">+ Team</button><span class="tiny muted">Same team = allies; Neutral counts as everyone's opponent.</span></div>`;
+  const mine = groupOf(ST);
+  h += `<div class="card" style="margin-top:10px"><h4>Move ${esc(tabName(ST))} <span class="r small muted">${ST.cur.ap} AP · ${groupDyn(ST).dyn}</span></h4><div class="flex small">${ENC.groups
+    .filter(o => o !== mine)
+    .map(o => {
+      const r = relOf(mine, o);
+      return `<span class="pmove">${groupLabel(o)} <span class="muted">(${r})</span>: ${r !== "Near" ? `<button class="sm alt" data-a="moveTo" data-g="${o.id}" data-to="Near">Near (${MOVE_COST[r + ">Near"]} AP)</button>` : ""}${r !== "Far" ? `<button class="sm" data-a="moveTo" data-g="${o.id}" data-to="Far">Far (${MOVE_COST[r + ">Far"]} AP)</button>` : ""}${r !== "Distant" ? `<button class="sm" data-a="moveTo" data-g="${o.id}" data-to="Distant">Distant (${MOVE_COST[r + ">Distant"]} AP)</button>` : ""}</span>`;
+    })
+    .join("")}
+   ${mine && mine.members.length > 1 ? `<span class="pmove">Leave ${groupLabel(mine)}: <button class="sm" data-a="moveTo" data-g="${mine.id}" data-to="Far">Far (1 AP)</button><button class="sm" data-a="moveTo" data-g="${mine.id}" data-to="Distant">Distant (2 AP)</button></span>` : ""}</div>
+   <div class="tiny muted" style="margin-top:4px">${esc(DYN_NOTE[groupDyn(ST).dyn])} Bound or Penetrated characters (and those Binding or Penetrating) can't move.</div><div class="tiny warnline" style="margin-top:4px" data-tip="Water, land, vegetation and flooring, and their Elemental interactions (Base Mechanics, optional GM rules)">⚠ manual (GM): Terrain isn't applied by the sheet.</div></div>`;
+  return sec(
+    "s0",
+    "Encounter & Positions",
+    (TABS.length > 1 ? tabName(ST) + ": " + groupDyn(ST).dyn + " · " : "") +
+      ENC.groups
+        .map(g => groupLabel(g) + ": " + g.members.map(m => tabName(tabOf(m) || { id: { name: "?" } })).join(", "))
+        .join(" · ") +
+      (pileSpots().length ? " · +" + pileSpots().length + " item pile" + (pileSpots().length > 1 ? "s" : "") : ""),
+    h
+  );
+}
+const POS_ACT = {
+  setSide(el) {
+    const s = tabOf(el.dataset.id);
+    if (s) {
+      s.side = el.value;
+      commit();
+    }
+  },
+  async teamAdd() {
+    const n = ((await askText("Name of the new team:", "Team " + (teamList().length + 1))) || "").trim();
+    if (!n) return;
+    if (teamList().includes(n)) {
+      note("There is already a team called " + n + ".");
+      return;
+    }
+    (ENC.teams = ENC.teams || []).push(n);
+    commit();
+  },
+  async teamDel(el) {
+    const n = el.dataset.k;
+    if (!(await ask("Remove the team " + n + "? Its members go back to Heroes / Enemies.", "Remove"))) return;
+    ENC.teams = (ENC.teams || []).filter(t => t !== n);
+    TABS.forEach(s => {
+      if (s.side === n) delete s.side;
+    });
+    commit();
+  },
+  placeIn(el) {
+    const s = tabOf(el.dataset.id);
+    if (s) {
+      placeIn(s, el.value);
+      commit();
+    }
+  },
+  setRel(el) {
+    ENC.rel[el.dataset.k] = el.value;
+    commit();
+  },
+  moveTo(el) {
+    const g = ENC.groups.find(x => x.id === el.dataset.g);
+    if (g) moveTo(ST, g, el.dataset.to);
+  },
+  pileOpen(el) {
+    const o = (ST.ui.pileOpen = ST.ui.pileOpen || {});
+    if (o[el.dataset.g]) delete o[el.dataset.g];
+    else o[el.dataset.g] = 1;
+    commit();
+  },
   // moving Near to an items-only Position makes it a group again (same id, ranges kept); a cancelled move leaves it as it was
-  async pileGo(el){ const id=el.dataset.g; let g=ENC.groups.find(x=>x.id===id); if(!g){ g={id,members:[],keep:1}; ENC.groups.push(g); } try{ await moveTo(ST,g,"Near"); } finally{ delete g.keep; encNormalize(); commit(); } },
-  pileTake(el){ const g=groupOf(ST), L=g&&(ENC.piles||{})[g.id], i=L?L.findIndex(x=>x.o.id===el.dataset.id):-1; if(i<0) return; const c=pileCost(ST); if(c&&ST.cur.ap<c){ note("Needs "+c+" AP."); return; }
-    const x=L.splice(i,1)[0], o=x.o, own=x.owner===TAB_ID(ST); ST.items.push(o); if(!own&&ST.id.type==="Enemy"&&ST.enemy&&ST.enemy.horde) o.hordeGained=1;   // a Horde's gained items weigh nothing and can't be Equipped
-    o.eq=!o.hordeGained; const why=o.hordeGained?"":heldAssign(ST,o); if(why){ o.eq=false; delete o.slot; } else itemEvent(ST,o,"equip"); ST.cur.ap-=c;
-    log((own?"Picked up ":"Took ")+itemName(o)+(own?"":" ("+pileWho(x)+")"),[c?"−"+c+" AP":"",why?"carried: "+why:""].filter(Boolean).join(" · ")||"no AP"); commit(); },
-  pileRegroup(el){ const id=el.dataset.g, L=(ENC.piles||{})[id]; if(!L||ENC.groups.some(g=>g.id===id)) return; const lbl=groupLabel({id}), moved=[], gone=[];
-    L.forEach(x=>{ const t=tabOf(x.owner), g=t&&groupOf(t); if(g){ pileOf(g.id).push(x); moved.push(itemName(x.o)+" → "+groupLabel(g)); } else gone.push(itemName(x.o)); });
-    delete ENC.piles[id]; encNormalize(); log("Regrouped "+lbl,moved.concat(gone.length?["deleted (owner left): "+gone.join(", ")]:[]).join(" · ")); commit(); }
+  async pileGo(el) {
+    const id = el.dataset.g;
+    let g = ENC.groups.find(x => x.id === id);
+    if (!g) {
+      g = { id, members: [], keep: 1 };
+      ENC.groups.push(g);
+    }
+    try {
+      await moveTo(ST, g, "Near");
+    } finally {
+      delete g.keep;
+      encNormalize();
+      commit();
+    }
+  },
+  pileTake(el) {
+    const g = groupOf(ST),
+      L = g && (ENC.piles || {})[g.id],
+      i = L ? L.findIndex(x => x.o.id === el.dataset.id) : -1;
+    if (i < 0) return;
+    const c = pileCost(ST);
+    if (c && ST.cur.ap < c) {
+      note("Needs " + c + " AP.");
+      return;
+    }
+    const x = L.splice(i, 1)[0],
+      o = x.o,
+      own = x.owner === TAB_ID(ST);
+    ST.items.push(o);
+    if (!own && ST.id.type === "Enemy" && ST.enemy && ST.enemy.horde) o.hordeGained = 1; // a Horde's gained items weigh nothing and can't be Equipped
+    o.eq = !o.hordeGained;
+    const why = o.hordeGained ? "" : heldAssign(ST, o);
+    if (why) {
+      o.eq = false;
+      delete o.slot;
+    } else itemEvent(ST, o, "equip");
+    ST.cur.ap -= c;
+    log(
+      (own ? "Picked up " : "Took ") + itemName(o) + (own ? "" : " (" + pileWho(x) + ")"),
+      [c ? "−" + c + " AP" : "", why ? "carried: " + why : ""].filter(Boolean).join(" · ") || "no AP"
+    );
+    commit();
+  },
+  pileRegroup(el) {
+    const id = el.dataset.g,
+      L = (ENC.piles || {})[id];
+    if (!L || ENC.groups.some(g => g.id === id)) return;
+    const lbl = groupLabel({ id }),
+      moved = [],
+      gone = [];
+    L.forEach(x => {
+      const t = tabOf(x.owner),
+        g = t && groupOf(t);
+      if (g) {
+        pileOf(g.id).push(x);
+        moved.push(itemName(x.o) + " → " + groupLabel(g));
+      } else gone.push(itemName(x.o));
+    });
+    delete ENC.piles[id];
+    encNormalize();
+    log("Regrouped " + lbl, moved.concat(gone.length ? ["deleted (owner left): " + gone.join(", ")] : []).join(" · "));
+    commit();
+  }
 };

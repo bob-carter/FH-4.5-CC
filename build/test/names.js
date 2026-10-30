@@ -18,7 +18,7 @@ const SRC=path.join(__dirname,"..","src"), SKIP=path.join(__dirname,"names-skips
 const FN="hasName|boosted|bOn|cOn|charNamed|recOf|recsOf|blessingOn|condOn|bcRec|curseAct";
 const CALL=new RegExp("\\b("+FN+")\\((?:[^()\",]|\\([^()]*\\))*,\\s*\"([^\"]+)\"","g");   // the name is the second argument
 const STRS=s=>[...s.matchAll(/"([^"]+)"/g)].map(m=>m[1]);
-const LIST=new RegExp("\\[((?:\\s*\"[^\"]+\"\\s*,?)+)\\]\\.(?:some|every|find|filter|forEach)\\(\\s*\\(?(\\w+)\\)?\\s*=>\\s*!?\\(?(?:"+FN+")\\([^;]*?,\\s*\\2\\s*\\)","g");
+const LIST=new RegExp("\\[((?:\\s*\"[^\"]+\"\\s*,?)+)\\]\\s*\\.(?:some|every|find|filter|forEach)\\(\\s*\\(?(\\w+)\\)?\\s*=>\\s*!?\\(?(?:"+FN+")\\([^;]*?,\\s*\\2\\s*\\)","g");
 const CONST=/\bconst\s+(\w+)\s*=\s*\[((?:\s*"[^"]+"\s*,?)+)\]/g;
 const CMP=/BYKEY\[[^\]]+\]\.n\s*[!=]==\s*"([^"]+)"/g;   // (part.n is a body part name)
 const REGN=/^REG\("([^"]+)"/gm;
@@ -39,17 +39,17 @@ function scan(DB){ DB=DB||db(); const K=known(DB), hits=[];
   for(const f of files()){ const s=fs.readFileSync(f,"utf8"), rel=path.relative(SRC,f).split(path.sep).join("/"); const add=(name,i,how)=>hits.push({file:rel,line:lineOf(s,i),name,how});
     for(const m of s.matchAll(CALL)) add(m[2],m.index,m[1]);
     for(const m of s.matchAll(LIST)) STRS(m[1]).forEach(n=>add(n,m.index,"name list"));
-    for(const m of s.matchAll(CONST)){ const use=new RegExp("\\b"+m[1]+"\\.(?:some|every|find|filter|forEach)\\(\\s*\\(?(\\w+)\\)?\\s*=>\\s*!?\\(?(?:"+FN+")\\([^;]*?,\\s*\\1\\s*\\)"); if(use.test(s)) STRS(m[2]).forEach(n=>add(n,m.index,"name list "+m[1])); }
+    for(const m of s.matchAll(CONST)){ const use=new RegExp("\\b"+m[1]+"\\s*\\.(?:some|every|find|filter|forEach)\\(\\s*\\(?(\\w+)\\)?\\s*=>\\s*!?\\(?(?:"+FN+")\\([^;]*?,\\s*\\1\\s*\\)"); if(use.test(s)) STRS(m[2]).forEach(n=>add(n,m.index,"name list "+m[1])); }
     for(const m of s.matchAll(CMP)) add(m[1],m.index,".n ===");
-    for(const m of s.matchAll(OBJ)){ const use=new RegExp("Object\\.keys\\("+m[1]+"\\)\\.(?:some|every|find|filter|forEach)\\(\\s*\\(?(\\w+)\\)?\\s*=>\\s*!?\\(?(?:"+FN+")\\([^;]*?,\\s*\\1\\s*\\)");
+    for(const m of s.matchAll(OBJ)){ const use=new RegExp("Object\\.keys\\("+m[1]+"\\)\\s*\\.(?:some|every|find|filter|forEach)\\(\\s*\\(?(\\w+)\\)?\\s*=>\\s*!?\\(?(?:"+FN+")\\([^;]*?,\\s*\\1\\s*\\)");
       if(use.test(s)) topKeys(s,m.index+m[0].length-1).forEach(k=>add(k,m.index,"keys of "+m[1])); }
     for(const m of s.matchAll(REGN)) add(m[1],m.index,"REG"); }
   // data fields: req ("A|B&C", checked with hasName, plus the REQ_SPECIAL words in locks.js) and inc ("A,B", checked with hasName)
-  const SPECIAL=new Set([...fs.readFileSync(path.join(SRC,"locks.js"),"utf8").matchAll(/(?:\{|^\s+)"?([\w ]+)"?:st=>/gm)].map(m=>m[1]));
+  const SPECIAL=new Set([...fs.readFileSync(path.join(SRC,"locks.js"),"utf8").matchAll(/(?:\{|^\s+)"?([\w ]+)"?\s*:\s*st\s*=>/gm)].map(m=>m[1]));
   DB.entries.forEach(e=>{ if(e.req) e.req.split("&").flatMap(p=>p.split("|")).map(x=>x.trim()).filter(x=>x&&!SPECIAL.has(x)).forEach(n=>hits.push({file:"data",line:0,name:n,how:e.n+" req",entry:e.n}));
     if(e.inc) e.inc.split(",").map(x=>x.trim()).filter(Boolean).forEach(n=>hits.push({file:"data",line:0,name:n,how:e.n+" inc",entry:e.n,inc:1})); });
   // inc is read with incHas (reg/shared.js): an entry, a group of entries ("group:X" when X is also an entry's name), a modification, or "Cybernetics: <group> Mod"
-  const G=new Set(DB.entries.map(e=>e.g)), CY=new Set([...fs.readFileSync(path.join(SRC,"advanced.js"),"utf8").matchAll(/\{id:"(\w+)"/g)].map(m=>m[1]));
+  const G=new Set(DB.entries.map(e=>e.g)), CY=new Set([...fs.readFileSync(path.join(SRC,"advanced.js"),"utf8").matchAll(/\{\s*id:\s*"(\w+)"/g)].map(m=>m[1]));
   const ok=h=>K.has(h.name)||(h.inc&&(G.has(h.name)||/^group:/.test(h.name)&&G.has(h.name.slice(6))||(()=>{ const m=h.name.match(/^Cybernetics: (\w+) Mod$/); return !!m&&CY.has(m[1]); })()));
   return {K,hits,unknown:hits.filter(h=>!ok(h))}; }
 function check(DB){ DB=DB||db(); const {hits,unknown}=scan(DB); let S={}; try{ S=JSON.parse(fs.readFileSync(SKIP,"utf8")); }catch(e){}

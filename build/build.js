@@ -4,6 +4,9 @@ const ROOT=__dirname, RAW=path.join(ROOT,"raw"), SRC=path.join(ROOT,"src");
 const VER=JSON.parse(fs.readFileSync(path.join(ROOT,"version.json"),"utf8"));
 const OUT=path.join(ROOT,"..",VER.name+".html");
 const warn=[];
+// formatting (refactor plan A3): the sheet's code (build/src, not the data DSL in build/src/data) is kept in Prettier's layout
+// (.prettierrc.json at the project root); a build reformats any file that drifted. Skipped without node_modules (npm install).
+{ const P=path.join(ROOT,"..","node_modules","prettier","bin","prettier.cjs"); if(fs.existsSync(P)){ const r=require("child_process").spawnSync(process.execPath,[P,"--write","--log-level","warn","build/src/**/*.js"],{cwd:path.join(ROOT,".."),encoding:"utf8"}); if(r.status){ console.error("✕ Build stopped: Prettier couldn't format build/src:\n"+(r.stderr||r.stdout)); process.exit(1); } } else console.log("formatting: skipped (npm install for Prettier)"); }
 
 // ---------- raw text ----------
 const rawCache={};
@@ -298,7 +301,7 @@ console.log("rule sources: "+RSRC.quoted+" of "+RSRC.total+" rules checks name t
 { const N=require("./test/notes.js").check(); console.log("note-only scan: "+N.all.length+" places that describe a rule instead of applying it, "+N.reviewed+" reviewed"+(N.fresh.length?", "+N.fresh.length+" NEW to review (node build/test/notes.js)":"")+(N.stale.length?"; "+N.stale.length+" stale reviews":"")); }
 console.log("name guard: "+NAMES.hits+" entry-name lookups, "+NAMES.reviewed+" reviewed names that aren’t entries (build/test/names-skips.json)"+(NAMES.stale.length?"; stale reviews: "+NAMES.stale.join(" · "):"")+" (node build/test/names.js)");
 console.log("override guard: "+(OVR.skipped?"skipped (npm i -D acorn acorn-walk)":OVR.count+" overrides of top-level functions (baseline "+OVR.baseline+"; node build/test/overrides.js)"));
-console.log("claims ledger: "+CLM.all.length+" claims ("+CLM.books.join(", ")+"): "+Object.entries(CLM.count).map(([k,v])=>v+" "+k).join(", ")+(CLM.open.length?", "+CLM.open.length+" with no status":"")+"; "+CLM.entryReviewed+" reviewed by entry, not one by one (node build/test/claims.js)");
+console.log("claims ledger: "+CLM.all.length+" claims ("+CLM.books.join(", ")+"): "+Object.entries(CLM.count).map(([k,v])=>v+" "+require("./test/claims.js").LABEL(k)).join(", ")+(CLM.open.length?", "+CLM.open.length+" with no status":"")+"; "+CLM.entryReviewed+" reviewed by entry, not one by one (node build/test/claims.js)");
 // the unimplemented-entries report, from the registry and the data just built
 { const r=require("./test/report.js").write(); console.log("report: "+r.D.built+" / "+r.D.total+" entries have behaviour, "+r.D.rows.length+" left");
   // the sheet's advisories for entries that aren't fully implemented: open entries (not the "no effect" ones), narrative ones, and

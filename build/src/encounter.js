@@ -1,112 +1,360 @@
 // ======================= ENCOUNTER: CHARACTER TABS, ROLLS AGAINST OTHER CHARACTERS, ROLL SUMMARIES =======================
 // TABS holds every open character state; ST is always one of them. Rolls made "against" another tab queue an entry in that
 // character's ST.incoming, where the defender can accept it, negate it, or contest it with their own reactionary rolls.
-let TABS=[];
-const TAB_ID=st=>st.uid||(st.uid=uid());
-function tabOf(id){ return TABS.find(s=>TAB_ID(s)===id); }
+let TABS = [];
+const TAB_ID = st => st.uid || (st.uid = uid());
+function tabOf(id) {
+  return TABS.find(s => TAB_ID(s) === id);
+}
 // compute() for a character that isn't the active one (helpers read the global ST, so swap it briefly)
-function computeFor(st){ if(st===ST&&C) return C; const prev=ST; ST=st; try{ return compute(st); } finally{ ST=prev; } }
-function openTab(st,silent){ st=migrate(st); if(TABS.some(s=>s.uid===st.uid)) st.uid=uid(); st.incoming=st.incoming||[]; TABS.push(st); ST=st; if(!silent) window.scrollTo(0,0); }
-function tabName(st){ return st.id.name||"Unnamed"; }
+function computeFor(st) {
+  if (st === ST && C) return C;
+  const prev = ST;
+  ST = st;
+  try {
+    return compute(st);
+  } finally {
+    ST = prev;
+  }
+}
+function openTab(st, silent) {
+  st = migrate(st);
+  if (TABS.some(s => s.uid === st.uid)) st.uid = uid();
+  st.incoming = st.incoming || [];
+  TABS.push(st);
+  ST = st;
+  if (!silent) window.scrollTo(0, 0);
+}
+function tabName(st) {
+  return st.id.name || "Unnamed";
+}
 
-function renderTabs(){
-  return `<div class="tabbar">${TABS.map((s,i)=>{ const n=(s.incoming||[]).length; return `<span class="ctab ${s===ST?"on":""}" data-a="tabGo" data-i="${i}" title="${esc(tabName(s))} · ${esc(s.id.type)}"><b>${esc(tabName(s))}</b><span class="tiny muted"> ${esc(s.id.type==="Enemy"?s.enemy.cat:s.id.type)}</span>${hasHenshin(s)&&isTransformed(s)?` <span class="tiny accent">✦ ${esc(formName(s))}</span>`:""}${TABS.length>1&&groupOf(s)?` <span class="tiny muted" title="${esc(groupLabel(groupOf(s)))}">${groupLabel(groupOf(s)).replace("Group ","G")}</span>`:""}${n?`<span class="badge" title="${n} roll${n>1?"s":""} made against this character">${n}</span>`:""}<button class="x" data-a="tabClose" data-i="${i}" title="Close tab">✕</button></span>`; }).join("")}
+function renderTabs() {
+  return `<div class="tabbar">${TABS.map((s, i) => {
+    const n = (s.incoming || []).length;
+    return `<span class="ctab ${s === ST ? "on" : ""}" data-a="tabGo" data-i="${i}" title="${esc(tabName(s))} · ${esc(s.id.type)}"><b>${esc(tabName(s))}</b><span class="tiny muted"> ${esc(s.id.type === "Enemy" ? s.enemy.cat : s.id.type)}</span>${hasHenshin(s) && isTransformed(s) ? ` <span class="tiny accent">✦ ${esc(formName(s))}</span>` : ""}${TABS.length > 1 && groupOf(s) ? ` <span class="tiny muted" title="${esc(groupLabel(groupOf(s)))}">${groupLabel(groupOf(s)).replace("Group ", "G")}</span>` : ""}${n ? `<span class="badge" title="${n} roll${n > 1 ? "s" : ""} made against this character">${n}</span>` : ""}<button class="x" data-a="tabClose" data-i="${i}" title="Close tab">✕</button></span>`;
+  }).join("")}
    <button class="sm" data-a="tabNew" title="New blank character in a new tab">+ New</button><button class="sm" data-a="tabDup" title="Copy this character into a new tab (e.g. several identical enemies)">Duplicate</button>${layoutControls()}</div>`;
 }
 
 // ---- reactionary chains (Base Mechanics: Roll Order)
-function defenseChain(p,tC,tst){
-  const has=k=>(tC.dice[k]|0)>0&&!tC.dice.disabled.has(k);
+function defenseChain(p, tC, tst) {
+  const has = k => (tC.dice[k] | 0) > 0 && !tC.dice.disabled.has(k);
   let chain;
-  if(p.type==="ATT"||p.type==="SPELL") chain=["EVA","BAR"];
-  else if(p.type==="LEW") chain=["EVA|STR","BAR"];
-  else if(p.type==="CUR") chain=["EVA","BAR","RES"];
-  else if(p.type==="GRA"){ const limbs=tC.parts.filter(x=>/Arm|Leg/.test(x.n)); const b=limbs.filter(x=>tst.bound[x.n]&&!((tst.boundBy||{})[x.n]||{}).ice).length; chain=!b?["EVA","BAR"]:b<limbs.length?["ESC","EVA","BAR"]:["ESC"]; }
-  else if(p.type==="VIO"){ const h=holeFor(p.zone); const stg=h?(tst.pen[h]|0):0; chain=stg>=5?["BAR"]:stg>0?["STR","BAR"]:["EVA","BAR"]; }
-  else chain=[];
-  if(p.def) chain=p.def.slice();
-  if(p.noBar) chain=chain.map(g=>g.split("|").filter(k=>k!=="BAR").join("|")).filter(Boolean);
+  if (p.type === "ATT" || p.type === "SPELL") chain = ["EVA", "BAR"];
+  else if (p.type === "LEW") chain = ["EVA|STR", "BAR"];
+  else if (p.type === "CUR") chain = ["EVA", "BAR", "RES"];
+  else if (p.type === "GRA") {
+    const limbs = tC.parts.filter(x => /Arm|Leg/.test(x.n));
+    const b = limbs.filter(x => tst.bound[x.n] && !((tst.boundBy || {})[x.n] || {}).ice).length;
+    chain = !b ? ["EVA", "BAR"] : b < limbs.length ? ["ESC", "EVA", "BAR"] : ["ESC"];
+  } else if (p.type === "VIO") {
+    const h = holeFor(p.zone);
+    const stg = h ? tst.pen[h] | 0 : 0;
+    chain = stg >= 5 ? ["BAR"] : stg > 0 ? ["STR", "BAR"] : ["EVA", "BAR"];
+  } else chain = [];
+  if (p.def) chain = p.def.slice();
+  if (p.noBar)
+    chain = chain
+      .map(g =>
+        g
+          .split("|")
+          .filter(k => k !== "BAR")
+          .join("|")
+      )
+      .filter(Boolean);
   // no Mana Barrier while their Wall is up
-  if(tst.cur&&tst.cur.wall) chain=chain.map(g=>g.split("|").filter(k=>k!=="BAR").join("|")).filter(Boolean);
-  if(p.undodge) chain=chain.map(g=>g.split("|").filter(k=>k!=="EVA").join("|")).filter(Boolean);
-  const done=p.done||[]; return chain.map(s=>s.split("|")).filter(g=>!g.some(k=>done.includes(k))).map(g=>g.filter(has)).filter(a=>a.length);
+  if (tst.cur && tst.cur.wall)
+    chain = chain
+      .map(g =>
+        g
+          .split("|")
+          .filter(k => k !== "BAR")
+          .join("|")
+      )
+      .filter(Boolean);
+  if (p.undodge)
+    chain = chain
+      .map(g =>
+        g
+          .split("|")
+          .filter(k => k !== "EVA")
+          .join("|")
+      )
+      .filter(Boolean);
+  const done = p.done || [];
+  return chain
+    .map(s => s.split("|"))
+    .filter(g => !g.some(k => done.includes(k)))
+    .map(g => g.filter(has))
+    .filter(a => a.length);
 }
-const OUT_TEXT={ATT:p=>p.dmg+" damage to "+p.part, SPELL:p=>p.dmg+" Spell Damage to "+p.part, GRA:p=>p.part+" Bound (Bound Roll Strength "+p.bstr+")", LEW:p=>"Lewd: Sensitivity Roll on "+(ZONENAME[p.zone]||p.zone), VIO:p=>"Violate: "+(holeFor(p.zone)||ZONENAME[p.zone]||p.zone)+" penetration +1 stage and a Sensitivity Roll", CUR:p=>"Curse lands"};
+const OUT_TEXT = {
+  ATT: p => p.dmg + " damage to " + p.part,
+  SPELL: p => p.dmg + " Spell Damage to " + p.part,
+  GRA: p => p.part + " Bound (Bound Roll Strength " + p.bstr + ")",
+  LEW: p => "Lewd: Sensitivity Roll on " + (ZONENAME[p.zone] || p.zone),
+  VIO: p =>
+    "Violate: " + (holeFor(p.zone) || ZONENAME[p.zone] || p.zone) + " penetration +1 stage and a Sensitivity Roll",
+  CUR: p => "Curse lands"
+};
 
 // the contest buttons as [defence sent, roll shown]: with rule indomitable, Evasion / Escape / Struggle are rolled as Resistance (incDefend),
 // so they show as one Resistance button; against Attacks and Spells there is none (its reaction negates damage instead); none if that roll is Disabled
-function contestKeys(p,next){ if(!regRule(ST,"indomitable")) return next.map(k=>[k,k]); const out=[]; let res=false;
-  for(const k of next){ if(!["EVA","ESC","STR"].includes(k)){ out.push([k,k]); continue; } if(k==="EVA"&&["ATT","SPELL"].includes(p.type)) continue; if(res||C.dice.disabled.has(k)) continue; res=true; out.push([k,"RES"]); }
-  return out; }
-function renderIncoming(){
-  const L=ST.incoming||[]; if(!L.length) return "";
-  return `<div class="card incoming" data-j="inc"><h4>⚔ Rolls against ${esc(tabName(ST))} <span class="r small muted">${L.length} pending</span></h4>${L.map(p=>{ const chain=defenseChain(p,C,ST); const next=chain[0]||[];
-    return `<div class="prompt"><b>${esc(p.from)}</b> rolled <b>${esc(p.label)}</b> = <b>${p.total}</b>${p.top?" (top 20%)":""} at your <b>${p.cloth?esc(p.cloth.part+" clothing ("+p.cloth.name+(p.cloth.whole?", whole piece":"")+")"):esc(p.type==="VIO"?(holeFor(p.zone)||ZONENAME[p.zone]||p.zone):p.type==="LEW"?(p.part||"—")+" ("+(ZONENAME[p.zone]||p.zone)+")":(p.part||"—"))}</b>.<div class="small">If it lands: ${esc(p.cloth?clothOutText(p):p.textSpell&&p.type==="ATT"?p.textSpell+" takes effect (see its rule text)":OUT_TEXT[p.type]?OUT_TEXT[p.type](p):p.label)}.${p.tried&&p.tried.length?` <span class="muted">Already failed: ${p.tried.map(t=>esc(t)).join(", ")}.</span>`:""}</div>
-      <div class="flex" style="margin-top:6px"><button class="sm primary" data-a="incAccept" data-id="${p.id}">Accept outcome</button><button class="sm" data-a="incNegate" data-id="${p.id}">Negate</button>${contestKeys(p,next).map(([k,r])=>`<button class="sm alt" data-a="incDefend" data-id="${p.id}" data-k="${k}" title="Roll ${RNAME[r]} with this character's modifiers; ${ST.id.type==="Enemy"?"must beat":"must equal or beat"} ${p.total}${r!==k?" (Indomitable: Resistance in place of "+RNAME[k]+")":""}">Contest: ${RNAME[r]}${r!==k?" (Indomitable)":""} (d${C.dice[r]} ${sgn(C.rolls[r]?C.rolls[r].add:0)})</button>`).join("")}${reactButtons(p,next)}${rxButtons(p)}${dnButton(p)}${!next.length?'<span class="small muted">No reactionary roll left to contest with.</span>':""}</div>${holdOptions(p)?`<div class="flex" style="margin-top:4px">${holdOptions(p)}${boundOptions(p)}</div>`:""}</div>`; }).join("")}</div>`;
+function contestKeys(p, next) {
+  if (!regRule(ST, "indomitable")) return next.map(k => [k, k]);
+  const out = [];
+  let res = false;
+  for (const k of next) {
+    if (!["EVA", "ESC", "STR"].includes(k)) {
+      out.push([k, k]);
+      continue;
+    }
+    if (k === "EVA" && ["ATT", "SPELL"].includes(p.type)) continue;
+    if (res || C.dice.disabled.has(k)) continue;
+    res = true;
+    out.push([k, "RES"]);
+  }
+  return out;
+}
+function renderIncoming() {
+  const L = ST.incoming || [];
+  if (!L.length) return "";
+  return `<div class="card incoming" data-j="inc"><h4>⚔ Rolls against ${esc(tabName(ST))} <span class="r small muted">${L.length} pending</span></h4>${L.map(
+    p => {
+      const chain = defenseChain(p, C, ST);
+      const next = chain[0] || [];
+      return `<div class="prompt"><b>${esc(p.from)}</b> rolled <b>${esc(p.label)}</b> = <b>${p.total}</b>${p.top ? " (top 20%)" : ""} at your <b>${p.cloth ? esc(p.cloth.part + " clothing (" + p.cloth.name + (p.cloth.whole ? ", whole piece" : "") + ")") : esc(p.type === "VIO" ? holeFor(p.zone) || ZONENAME[p.zone] || p.zone : p.type === "LEW" ? (p.part || "—") + " (" + (ZONENAME[p.zone] || p.zone) + ")" : p.part || "—")}</b>.<div class="small">If it lands: ${esc(p.cloth ? clothOutText(p) : p.textSpell && p.type === "ATT" ? p.textSpell + " takes effect (see its rule text)" : OUT_TEXT[p.type] ? OUT_TEXT[p.type](p) : p.label)}.${p.tried && p.tried.length ? ` <span class="muted">Already failed: ${p.tried.map(t => esc(t)).join(", ")}.</span>` : ""}</div>
+      <div class="flex" style="margin-top:6px"><button class="sm primary" data-a="incAccept" data-id="${p.id}">Accept outcome</button><button class="sm" data-a="incNegate" data-id="${p.id}">Negate</button>${contestKeys(
+        p,
+        next
+      )
+        .map(
+          ([k, r]) =>
+            `<button class="sm alt" data-a="incDefend" data-id="${p.id}" data-k="${k}" title="Roll ${RNAME[r]} with this character's modifiers; ${ST.id.type === "Enemy" ? "must beat" : "must equal or beat"} ${p.total}${r !== k ? " (Indomitable: Resistance in place of " + RNAME[k] + ")" : ""}">Contest: ${RNAME[r]}${r !== k ? " (Indomitable)" : ""} (d${C.dice[r]} ${sgn(C.rolls[r] ? C.rolls[r].add : 0)})</button>`
+        )
+        .join(
+          ""
+        )}${reactButtons(p, next)}${rxButtons(p)}${dnButton(p)}${!next.length ? '<span class="small muted">No reactionary roll left to contest with.</span>' : ""}</div>${holdOptions(p) ? `<div class="flex" style="margin-top:4px">${holdOptions(p)}${boundOptions(p)}</div>` : ""}</div>`;
+    }
+  ).join("")}</div>`;
 }
 
 // ---- attacker side: who a roll is aimed at (single character, a whole Group for AOE / Whirlwind Dance, everyone for Omni)
-function rollMode(){ const R=ST.roll, ts=curTraitSpell(), spell=R.type.startsWith("SPELL:")||!!ts, tp=ts?tsType(ts):R.spType;
-  if(R.counter&&R.vs===R.counter.vs) return "single"; // Counter Dodge / Parry follow-ups are single-target
-  { const sr=curSR(); if(sr&&sr.aoe) return sr.aoe==="group"?"group":"near"; }
-  if(spell&&tp==="Omni") return "omni"; if(spell&&tp==="AOE") return "group";
-  if(R.type==="ATT"&&R.whirl&&regRule(ST,"whirlwind")) return "whirl"; return "single"; }
-function rollTargets(){ const R=ST.roll, mode=rollMode();
-  if(mode==="omni") return TABS.filter(s=>s!==ST);
-  if(mode==="near"){ const sr=curSR(); return TABS.filter(s=>s!==ST&&rangeBetween(ST,s)==="Near"&&(sr.aoe==="near"||!isAlly(s,ST))); }
-  if(mode==="group"||mode==="whirl"){ encNormalize(); const g=ENC.groups.find(x=>x.id===R.vsGroup); if(!g) return []; return g.members.map(tabOf).filter(s=>s&&s!==ST&&(mode==="group"&&!(curSR()||{}).boostAoe||!isAlly(s,ST))); }
-  const t=R.vs&&tabOf(R.vs); return t&&(t!==ST||isSpellRoll())?[t]:[]; }
+function rollMode() {
+  const R = ST.roll,
+    ts = curTraitSpell(),
+    spell = R.type.startsWith("SPELL:") || !!ts,
+    tp = ts ? tsType(ts) : R.spType;
+  if (R.counter && R.vs === R.counter.vs) return "single"; // Counter Dodge / Parry follow-ups are single-target
+  {
+    const sr = curSR();
+    if (sr && sr.aoe) return sr.aoe === "group" ? "group" : "near";
+  }
+  if (spell && tp === "Omni") return "omni";
+  if (spell && tp === "AOE") return "group";
+  if (R.type === "ATT" && R.whirl && regRule(ST, "whirlwind")) return "whirl";
+  return "single";
+}
+function rollTargets() {
+  const R = ST.roll,
+    mode = rollMode();
+  if (mode === "omni") return TABS.filter(s => s !== ST);
+  if (mode === "near") {
+    const sr = curSR();
+    return TABS.filter(s => s !== ST && rangeBetween(ST, s) === "Near" && (sr.aoe === "near" || !isAlly(s, ST)));
+  }
+  if (mode === "group" || mode === "whirl") {
+    encNormalize();
+    const g = ENC.groups.find(x => x.id === R.vsGroup);
+    if (!g) return [];
+    return g.members
+      .map(tabOf)
+      .filter(s => s && s !== ST && ((mode === "group" && !(curSR() || {}).boostAoe) || !isAlly(s, ST)));
+  }
+  const t = R.vs && tabOf(R.vs);
+  return t && (t !== ST || isSpellRoll()) ? [t] : [];
+}
 // Spells (Combat Spells and Magic Trait Spells) may target the caster, e.g. to buff themselves
-const isSpellRoll=()=>ST.roll.type.startsWith("SPELL:")||ST.roll.type.startsWith("TSPELL:");
-const multiTarget=()=>rollMode()!=="single";
+const isSpellRoll = () => ST.roll.type.startsWith("SPELL:") || ST.roll.type.startsWith("TSPELL:");
+const multiTarget = () => rollMode() !== "single";
 // Physical attacks need the target Near (Sharpshooter / Vacuum Blast reach further); Spells take −10 against Distant
 // rule spellsNear (Sharpshooter): their Spells only reach Near
-function rangeBlock(key,spell){ if(spell&&regRule(ST,"spellsNear")){ const far=rollTargets().filter(t=>t!==ST&&rangeBetween(ST,t)!=="Near"); return far.length?"Spells only reach Near characters (Sharpshooter): "+far.map(tabName).join(", ")+" is "+rangeBetween(ST,far[0]):""; }
-  if(!key||spell||!OFFR.includes(key)) return ""; if(regRule(ST,"anyRange")||regFirst("rangeOK",ST,key)) return "";
-  const far=rollTargets().filter(t=>rangeBetween(ST,t)!=="Near"); return far.length?"Physical "+RNAME[key]+" can't reach "+far.map(tabName).join(", ")+" ("+rangeBetween(ST,far[0])+")":""; }
+function rangeBlock(key, spell) {
+  if (spell && regRule(ST, "spellsNear")) {
+    const far = rollTargets().filter(t => t !== ST && rangeBetween(ST, t) !== "Near");
+    return far.length
+      ? "Spells only reach Near characters (Sharpshooter): " +
+          far.map(tabName).join(", ") +
+          " is " +
+          rangeBetween(ST, far[0])
+      : "";
+  }
+  if (!key || spell || !OFFR.includes(key)) return "";
+  if (regRule(ST, "anyRange") || regFirst("rangeOK", ST, key)) return "";
+  const far = rollTargets().filter(t => rangeBetween(ST, t) !== "Near");
+  return far.length
+    ? "Physical " + RNAME[key] + " can't reach " + far.map(tabName).join(", ") + " (" + rangeBetween(ST, far[0]) + ")"
+    : "";
+}
 // a record's rule rangeMod {Distant, Near} replaces this for its owner's Offensive Rolls (Eagle Eyed)
-function rangePenalty(spell,off,key){ const T=rollTargets(), at=r=>T.some(t=>rangeBetween(ST,t)===r); const rm=off&&regRule(ST,"rangeMod");
-  let v=spell&&T.some(t=>rangeBetween(ST,t)==="Distant"&&!regRule(t,"seenFar"))?-10:0;   /* rule seenFar: no Distant penalty against them */ if(rm&&T.length) v=at("Distant")?rm.Distant|0:at("Near")?rm.Near|0:v;
-  return off&&!spell&&T.length&&REG_N?regReduce("rangeMod",ST,v,key,T):v; }
+function rangePenalty(spell, off, key) {
+  const T = rollTargets(),
+    at = r => T.some(t => rangeBetween(ST, t) === r);
+  const rm = off && regRule(ST, "rangeMod");
+  let v = spell && T.some(t => rangeBetween(ST, t) === "Distant" && !regRule(t, "seenFar")) ? -10 : 0;
+  /* rule seenFar: no Distant penalty against them */ if (rm && T.length)
+    v = at("Distant") ? rm.Distant | 0 : at("Near") ? rm.Near | 0 : v;
+  return off && !spell && T.length && REG_N ? regReduce("rangeMod", ST, v, key, T) : v;
+}
 // a Grapple Roll aims at a limb: the Main Body needs a special that targets it (sr.part, Waist Grab)
-function graNoMain(type,sr,tC,part){ if(type!=="GRA"||sr&&sr.part||part!=="Main Body") return part; const L=tC.parts.filter(x=>x.n!=="Main Body"); return (L.find(x=>/Arm/.test(x.n))||L[0]||{n:part}).n; }
+function graNoMain(type, sr, tC, part) {
+  if (type !== "GRA" || (sr && sr.part) || part !== "Main Body") return part;
+  const L = tC.parts.filter(x => x.n !== "Main Body");
+  return (L.find(x => /Arm/.test(x.n)) || L[0] || { n: part }).n;
+}
 // Grapple Rolls in a turn: no more than the free body parts that can Grapple (Arms, Legs, Tentacles, Tails, a Tongue; Base Mechanics, Bound
 // Limbs; Legs: user ruling 2026-10-28).
 // AP limits them already. 0 when none is found (other Grapples come from entries)
 // Grapple Rolls made this turn, per character (not saved state: a module variable, like RES_LAST)
-const GRA_N=new Map(); const graCount=st=>{ const g=GRA_N.get(TAB_ID(st)); return g&&g.turn===st.cur.turn?g.n:0; };
-const graSlots=st=>computeFor(st).parts.filter(p=>/Arm|Leg|Tentacle|Tail|Tongue/.test(p.n)&&!/Snake/.test(p.n)&&!st.bound[p.n]).length;
-function graRollNow(){ const R=ST.roll; if(R.type==="GRA") return true; const sr=R.type.startsWith("SR:")?curSR():null; return !!(sr&&!sr.part&&srKey(sr)==="GRA"); }
-function vsControls(){
-  const R=ST.roll; const others=TABS.filter(s=>s!==ST); const selfOK=isSpellRoll()||peUsing()&&ST.roll.type!=="LEW";
-  if(R.vs===TAB_ID(ST)&&!selfOK) R.vs="";
-  if(!others.length&&!selfOK) return `<div class="small muted" style="margin-top:8px">Open more characters with <b>+ New</b> or <b>Duplicate</b> in the tab bar to roll against them.</div>`;
-  encNormalize(); const mode=rollMode(); const spell=R.type.startsWith("SPELL:"); const offensive=OFFR.includes(R.type)||spell||R.type.startsWith("TSPELL:");
-  let h=`<div class="row" style="margin-top:8px">`;
-  if(mode==="omni") h+=`<div><label>Targets</label><input value="Omni: everyone except ${esc(tabName(ST))} (Main Body)" disabled></div>`;
-  else if(mode==="near"){ const T=rollTargets(); h+=`<div><label>Targets</label><input value="${esc(T.length?T.map(tabName).join(", "):"nobody Near")}" disabled></div>`; }
-  else if(mode==="group"||mode==="whirl"){ if(!ENC.groups.some(g=>g.id===R.vsGroup)) R.vsGroup=(ENC.groups.find(g=>!g.members.includes(TAB_ID(ST)))||ENC.groups[0]||{}).id||"";
-    h+=`<div><label>${mode==="whirl"?"Whirlwind Dance: opponents in":"AOE target group"}</label>${sel("roll.vsGroup",ENC.groups.map(g=>[g.id,groupLabel(g)+" ("+relOf(groupOf(ST),g)+"): "+g.members.map(m=>tabName(tabOf(m))).join(", ")]),R.vsGroup)}</div>`; }
-  else h+=`<div><label>Against character</label>${sel("roll.vs",[["","— nobody (manual target) —"]].concat(selfOK?[[TAB_ID(ST),"Yourself ("+tabName(ST)+")"]]:[],others.map(s=>[TAB_ID(s),tabName(s)+" ("+rangeBetween(ST,s)+")"])),R.vs||"")}</div>`;
-  if(R.type==="ATT"&&regRule(ST,"whirlwind")) h+=`<div class="shrink"><label>&nbsp;</label>${chk("roll.whirl",R.whirl,"Whirlwind Dance (AOE, 2 AP)")}</div>`;
-  const T=rollTargets(); const t=mode==="single"?T[0]:null;
-  if(t){ const tC=computeFor(t); const parts=tC.parts.map(p=>[p.n,p.n+" ("+(p.pen||0)+")"+(t.bound[p.n]?" · bound":"")+(tC.hpOf(p.n)<=0?" · 0 HP":"")]);
-    if(R.type==="GRA"&&hasHair(t)) parts.push(["Hair","Hair (grapple)"+(t.bound.Hair?" · bound":"")]);
-    if(graRollNow()&&parts.length>1){ const i=parts.findIndex(x=>x[0]==="Main Body"); if(i>=0) parts.splice(i,1); if(R.vsPart==="Main Body"||!parts.some(x=>x[0]===R.vsPart)) R.vsPart=graNoMain("GRA",null,tC,"Main Body"); }
-    if(!parts.some(x=>x[0]===R.vsPart)) R.vsPart=parts.some(x=>x[0]==="Main Body")?"Main Body":(parts[0]||[""])[0];
-    parts.forEach(x=>{ if(armorCovers(t,x[0])) x[1]+=" · armored"; });
-    h+=clothAimControls(t); if(R.type!=="VIO"&&!(R.vsAim==="cloth"&&canAimCloth())&&!(R.vsAim==="item"&&canAimItem(t))){ h+=`<div><label>Their body part</label>${sel("roll.vsPart",parts,R.vsPart)}</div>`;
-      const ap=armorRollNow()&&armorTarget(t,R.vsPart,R.vsArmor); if(ap){ R.vsArmor=ap; h+=`<div><label>Armor piece hit</label>${sel("roll.vsArmor",ARMOR_COVER[R.vsPart].map(cp=>[cp,cp+" ("+armorAt(t,cp).name+", "+effCd(armorAt(t,cp),cp)+" CD)"]),ap)}</div>`; } } }
-  if(T.length&&R.type==="LEW"&&t){ const L=slipLayers(t,ZONE_PART[R.vsZone||"P"]||""); if(L) h+=`<div class="shrink"><label>&nbsp;</label>${L<0?'<span class="tiny muted">Armor: can\'t slip inside</span>':chk("roll.slip",R.slip,"Slip inside (+"+L+" AP, no layer penalty)")}</div>`; }
-  if(T.length&&(R.type==="LEW"||R.type==="VIO")) h+=`<div><label>Their zone</label>${sel("roll.vsZone",[["O","Oral"],["P","Pussy"],["A","Ass"],["CK","Cock"],["B","Breasts"],["N","Nipples"],["CT","Clit"],["NE","Non-Erotic"]],R.vsZone||"P")}</div>`;
-  if(t&&t!==ST&&R.type==="VIO"){ const L=peInserted(t,R.vsZone); if(!L.some(r=>r.id===R.vsPeIn)) R.vsPeIn=""; if(L.length) h+=`<div style="flex:2;min-width:260px"><label>Penetrate with</label>${sel("roll.vsPeIn",[["","Own body / own item"]].concat(L.map(r=>[r.id,"Their "+BYKEY[r.key].n+" (Stage "+(r.stage|0)+", push deeper)"])),R.vsPeIn||"")}</div>`; }
-  h+=`</div>`; if(t) h+=clothAimNote(t);
-  { const tsN=curTraitSpell(); if(T.length&&tsN&&!tsN.key){ h+=`<div class="small" style="margin-top:4px">${esc(tsN.name)} lands on <b>${esc(T.map(t=>t===ST?"yourself":tabName(t)).join(", "))}</b> (no roll needed).</div>`; return h; } }
-  if(T.length&&offensive){ const blk=rangeBlock(OFFR.includes(R.type)?R.type:"ATT",spell); const rp=rangePenalty(spell,true,OFFR.includes(R.type)?R.type:null);
-    const lines=T.map(x=>{ const xC=computeFor(x); const chain=defenseChain({type:spell?"SPELL":R.type,zone:R.vsZone||"P",done:[]},xC,x); return `<b>${esc(tabName(x))}</b> <span class="muted">(${rangeBetween(ST,x)})</span>: ${chain.map(a=>a.map(k=>`${RNAME[k]} d${xC.dice[k]} ${sgn(xC.rolls[k]?xC.rolls[k].add:0)}`).join(" or ")).join(" → ")||"no defence"}`; });
-    h+=`<div class="small" style="margin-top:4px">${blk?`<div class="badline">✕ ${esc(blk)}.</div>`:""}${rp?`<div class="warnline">${rp===-10?"Distant target: −10 to the Spell.":"Range: "+sgn(rp)+" to the roll."}</div>`:""}Their defence — ${lines.join(" · ")}. ${multiTarget()?"One roll against every target's <b>Main Body</b>.":R.type==="VIO"?"No body-part penalty for Violate.":"Body-part penalty applied automatically."} Each target gets a prompt to accept, negate or contest.</div>`; }
-  else if(T.length) h+=`<div class="small muted" style="margin-top:4px">Only offensive rolls (Attack, Grapple, Lewd, Curse, Violate, Combat Spells) are sent to other characters.</div>`;
-  else if(mode!=="single") h+=`<div class="small warnline" style="margin-top:4px">No characters to hit in that group.</div>`;
+const GRA_N = new Map();
+const graCount = st => {
+  const g = GRA_N.get(TAB_ID(st));
+  return g && g.turn === st.cur.turn ? g.n : 0;
+};
+const graSlots = st =>
+  computeFor(st).parts.filter(p => /Arm|Leg|Tentacle|Tail|Tongue/.test(p.n) && !/Snake/.test(p.n) && !st.bound[p.n])
+    .length;
+function graRollNow() {
+  const R = ST.roll;
+  if (R.type === "GRA") return true;
+  const sr = R.type.startsWith("SR:") ? curSR() : null;
+  return !!(sr && !sr.part && srKey(sr) === "GRA");
+}
+function vsControls() {
+  const R = ST.roll;
+  const others = TABS.filter(s => s !== ST);
+  const selfOK = isSpellRoll() || (peUsing() && ST.roll.type !== "LEW");
+  if (R.vs === TAB_ID(ST) && !selfOK) R.vs = "";
+  if (!others.length && !selfOK)
+    return `<div class="small muted" style="margin-top:8px">Open more characters with <b>+ New</b> or <b>Duplicate</b> in the tab bar to roll against them.</div>`;
+  encNormalize();
+  const mode = rollMode();
+  const spell = R.type.startsWith("SPELL:");
+  const offensive = OFFR.includes(R.type) || spell || R.type.startsWith("TSPELL:");
+  let h = `<div class="row" style="margin-top:8px">`;
+  if (mode === "omni")
+    h += `<div><label>Targets</label><input value="Omni: everyone except ${esc(tabName(ST))} (Main Body)" disabled></div>`;
+  else if (mode === "near") {
+    const T = rollTargets();
+    h += `<div><label>Targets</label><input value="${esc(T.length ? T.map(tabName).join(", ") : "nobody Near")}" disabled></div>`;
+  } else if (mode === "group" || mode === "whirl") {
+    if (!ENC.groups.some(g => g.id === R.vsGroup))
+      R.vsGroup = (ENC.groups.find(g => !g.members.includes(TAB_ID(ST))) || ENC.groups[0] || {}).id || "";
+    h += `<div><label>${mode === "whirl" ? "Whirlwind Dance: opponents in" : "AOE target group"}</label>${sel(
+      "roll.vsGroup",
+      ENC.groups.map(g => [
+        g.id,
+        groupLabel(g) + " (" + relOf(groupOf(ST), g) + "): " + g.members.map(m => tabName(tabOf(m))).join(", ")
+      ]),
+      R.vsGroup
+    )}</div>`;
+  } else
+    h += `<div><label>Against character</label>${sel(
+      "roll.vs",
+      [["", "— nobody (manual target) —"]].concat(
+        selfOK ? [[TAB_ID(ST), "Yourself (" + tabName(ST) + ")"]] : [],
+        others.map(s => [TAB_ID(s), tabName(s) + " (" + rangeBetween(ST, s) + ")"])
+      ),
+      R.vs || ""
+    )}</div>`;
+  if (R.type === "ATT" && regRule(ST, "whirlwind"))
+    h += `<div class="shrink"><label>&nbsp;</label>${chk("roll.whirl", R.whirl, "Whirlwind Dance (AOE, 2 AP)")}</div>`;
+  const T = rollTargets();
+  const t = mode === "single" ? T[0] : null;
+  if (t) {
+    const tC = computeFor(t);
+    const parts = tC.parts.map(p => [
+      p.n,
+      p.n + " (" + (p.pen || 0) + ")" + (t.bound[p.n] ? " · bound" : "") + (tC.hpOf(p.n) <= 0 ? " · 0 HP" : "")
+    ]);
+    if (R.type === "GRA" && hasHair(t)) parts.push(["Hair", "Hair (grapple)" + (t.bound.Hair ? " · bound" : "")]);
+    if (graRollNow() && parts.length > 1) {
+      const i = parts.findIndex(x => x[0] === "Main Body");
+      if (i >= 0) parts.splice(i, 1);
+      if (R.vsPart === "Main Body" || !parts.some(x => x[0] === R.vsPart))
+        R.vsPart = graNoMain("GRA", null, tC, "Main Body");
+    }
+    if (!parts.some(x => x[0] === R.vsPart))
+      R.vsPart = parts.some(x => x[0] === "Main Body") ? "Main Body" : (parts[0] || [""])[0];
+    parts.forEach(x => {
+      if (armorCovers(t, x[0])) x[1] += " · armored";
+    });
+    h += clothAimControls(t);
+    if (R.type !== "VIO" && !(R.vsAim === "cloth" && canAimCloth()) && !(R.vsAim === "item" && canAimItem(t))) {
+      h += `<div><label>Their body part</label>${sel("roll.vsPart", parts, R.vsPart)}</div>`;
+      const ap = armorRollNow() && armorTarget(t, R.vsPart, R.vsArmor);
+      if (ap) {
+        R.vsArmor = ap;
+        h += `<div><label>Armor piece hit</label>${sel(
+          "roll.vsArmor",
+          ARMOR_COVER[R.vsPart].map(cp => [
+            cp,
+            cp + " (" + armorAt(t, cp).name + ", " + effCd(armorAt(t, cp), cp) + " CD)"
+          ]),
+          ap
+        )}</div>`;
+      }
+    }
+  }
+  if (T.length && R.type === "LEW" && t) {
+    const L = slipLayers(t, ZONE_PART[R.vsZone || "P"] || "");
+    if (L)
+      h += `<div class="shrink"><label>&nbsp;</label>${L < 0 ? '<span class="tiny muted">Armor: can\'t slip inside</span>' : chk("roll.slip", R.slip, "Slip inside (+" + L + " AP, no layer penalty)")}</div>`;
+  }
+  if (T.length && (R.type === "LEW" || R.type === "VIO"))
+    h += `<div><label>Their zone</label>${sel(
+      "roll.vsZone",
+      [
+        ["O", "Oral"],
+        ["P", "Pussy"],
+        ["A", "Ass"],
+        ["CK", "Cock"],
+        ["B", "Breasts"],
+        ["N", "Nipples"],
+        ["CT", "Clit"],
+        ["NE", "Non-Erotic"]
+      ],
+      R.vsZone || "P"
+    )}</div>`;
+  if (t && t !== ST && R.type === "VIO") {
+    const L = peInserted(t, R.vsZone);
+    if (!L.some(r => r.id === R.vsPeIn)) R.vsPeIn = "";
+    if (L.length)
+      h += `<div style="flex:2;min-width:260px"><label>Penetrate with</label>${sel("roll.vsPeIn", [["", "Own body / own item"]].concat(L.map(r => [r.id, "Their " + BYKEY[r.key].n + " (Stage " + (r.stage | 0) + ", push deeper)"])), R.vsPeIn || "")}</div>`;
+  }
+  h += `</div>`;
+  if (t) h += clothAimNote(t);
+  {
+    const tsN = curTraitSpell();
+    if (T.length && tsN && !tsN.key) {
+      h += `<div class="small" style="margin-top:4px">${esc(tsN.name)} lands on <b>${esc(T.map(t => (t === ST ? "yourself" : tabName(t))).join(", "))}</b> (no roll needed).</div>`;
+      return h;
+    }
+  }
+  if (T.length && offensive) {
+    const blk = rangeBlock(OFFR.includes(R.type) ? R.type : "ATT", spell);
+    const rp = rangePenalty(spell, true, OFFR.includes(R.type) ? R.type : null);
+    const lines = T.map(x => {
+      const xC = computeFor(x);
+      const chain = defenseChain({ type: spell ? "SPELL" : R.type, zone: R.vsZone || "P", done: [] }, xC, x);
+      return `<b>${esc(tabName(x))}</b> <span class="muted">(${rangeBetween(ST, x)})</span>: ${chain.map(a => a.map(k => `${RNAME[k]} d${xC.dice[k]} ${sgn(xC.rolls[k] ? xC.rolls[k].add : 0)}`).join(" or ")).join(" → ") || "no defence"}`;
+    });
+    h += `<div class="small" style="margin-top:4px">${blk ? `<div class="badline">✕ ${esc(blk)}.</div>` : ""}${rp ? `<div class="warnline">${rp === -10 ? "Distant target: −10 to the Spell." : "Range: " + sgn(rp) + " to the roll."}</div>` : ""}Their defence — ${lines.join(" · ")}. ${multiTarget() ? "One roll against every target's <b>Main Body</b>." : R.type === "VIO" ? "No body-part penalty for Violate." : "Body-part penalty applied automatically."} Each target gets a prompt to accept, negate or contest.</div>`;
+  } else if (T.length)
+    h += `<div class="small muted" style="margin-top:4px">Only offensive rolls (Attack, Grapple, Lewd, Curse, Violate, Combat Spells) are sent to other characters.</div>`;
+  else if (mode !== "single")
+    h += `<div class="small warnline" style="margin-top:4px">No characters to hit in that group.</div>`;
   return h;
 }
 // the target's records scale what an Elemental imbue does to them (slot elemTaken: Element, p → {x, txt, dmgOnly} or
@@ -116,237 +364,1335 @@ function vsControls(){
 // turns a reduction into immunity, up "abs" (Elemental Absorption) turns immunity into absorbing: damage ÷ 2 goes into a
 // stockpile (st.cur.elemAbsorb, max +100). An attacker with Elemental Break (p.elemBreak) ignores reductions, gets ½
 // through immunity and ¼ through absorption (nothing absorbed).
-function elemCombine(L,brk){ let red=false, imm=false, inc=1; L.forEach(v=>{ if(v.x===0) imm=true; else if(v.x<1) red=true; else inc*=v.x; });
-  const up=k=>L.some(v=>v.up===k); if(red&&up("neg")) imm=true; const abs=imm&&up("abs");
-  if(brk) return imm?{f:abs?.25:.5}:{f:inc}; if(imm) return {f:0,abs}; return {f:(red?.5:1)*inc}; }
-function elemTakenApply(p){ if(!p.imbue||!p.imbue.length||!REG_N) return; const keep=[], txt=[]; let dx=1, px=1, absorbed=0;
-  for(const n of p.imbue){ const el=n.split(":")[0].trim(); const L=regFire("elemTaken",ST,el,p).filter(v=>v&&(v.x!=null||v.up)); if(!L.length){ keep.push(n); continue; }
-    L.forEach(v=>{ if(v.txt) txt.push(v.txt); }); const d=elemCombine(L,!!p.elemBreak), pt=elemCombine(L.filter(v=>!v.dmgOnly),!!p.elemBreak);
-    if(p.elemBreak) txt.push("Elemental Break: ×"+d.f);
-    if(d.f===0&&!L.some(v=>v.x===0)) txt.push(el+" reduction upgraded to immunity");
-    if(d.f===0){ if(d.abs) absorbed+=fl(((p.dmg|0)||(p.dmgPot|0))/2); continue; } keep.push(n); dx*=d.f; px*=pt.f; }
-  if(!txt.length) return; if(!keep.length) dx=0; p.imbue=keep;
-  if(p.dmg!=null&&(p.type==="ATT"||p.type==="SPELL")) p.dmg=fl((p.dmg|0)*dx); if(p.dmgPot!=null) p.dmgPot=fl((p.dmgPot|0)*px);
-  if(absorbed){ ST.cur.elemAbsorb=Math.min(100,(ST.cur.elemAbsorb|0)+absorbed); txt.push("absorbed +"+absorbed+" (stockpile +"+ST.cur.elemAbsorb+")"); }
-  p.label=(p.label||"")+" ("+txt.join(", ")+")"; }
+function elemCombine(L, brk) {
+  let red = false,
+    imm = false,
+    inc = 1;
+  L.forEach(v => {
+    if (v.x === 0) imm = true;
+    else if (v.x < 1) red = true;
+    else inc *= v.x;
+  });
+  const up = k => L.some(v => v.up === k);
+  if (red && up("neg")) imm = true;
+  const abs = imm && up("abs");
+  if (brk) return imm ? { f: abs ? 0.25 : 0.5 } : { f: inc };
+  if (imm) return { f: 0, abs };
+  return { f: (red ? 0.5 : 1) * inc };
+}
+function elemTakenApply(p) {
+  if (!p.imbue || !p.imbue.length || !REG_N) return;
+  const keep = [],
+    txt = [];
+  let dx = 1,
+    px = 1,
+    absorbed = 0;
+  for (const n of p.imbue) {
+    const el = n.split(":")[0].trim();
+    const L = regFire("elemTaken", ST, el, p).filter(v => v && (v.x != null || v.up));
+    if (!L.length) {
+      keep.push(n);
+      continue;
+    }
+    L.forEach(v => {
+      if (v.txt) txt.push(v.txt);
+    });
+    const d = elemCombine(L, !!p.elemBreak),
+      pt = elemCombine(
+        L.filter(v => !v.dmgOnly),
+        !!p.elemBreak
+      );
+    if (p.elemBreak) txt.push("Elemental Break: ×" + d.f);
+    if (d.f === 0 && !L.some(v => v.x === 0)) txt.push(el + " reduction upgraded to immunity");
+    if (d.f === 0) {
+      if (d.abs) absorbed += fl((p.dmg | 0 || p.dmgPot | 0) / 2);
+      continue;
+    }
+    keep.push(n);
+    dx *= d.f;
+    px *= pt.f;
+  }
+  if (!txt.length) return;
+  if (!keep.length) dx = 0;
+  p.imbue = keep;
+  if (p.dmg != null && (p.type === "ATT" || p.type === "SPELL")) p.dmg = fl((p.dmg | 0) * dx);
+  if (p.dmgPot != null) p.dmgPot = fl((p.dmgPot | 0) * px);
+  if (absorbed) {
+    ST.cur.elemAbsorb = Math.min(100, (ST.cur.elemAbsorb | 0) + absorbed);
+    txt.push("absorbed +" + absorbed + " (stockpile +" + ST.cur.elemAbsorb + ")");
+  }
+  p.label = (p.label || "") + " (" + txt.join(", ") + ")";
+}
 // a hole another character already occupies (Base Mechanics): Number of Cocks / Tentacles × 20 off the Violate Roll. One occupant is
 // tracked per hole (penBy), so it counts two: this one and theirs
-function occupiedPen(t,z){ const h=holeFor(z||"P"), o=h&&t&&(t.penBy||{})[h]; return o&&o.by!==TAB_ID(ST)&&(t.pen[h]|0)>0?-40:0; }
-function vsPenalty(){ const R=ST.roll; const T=rollTargets(); if(!T.length) return null; const sr=curSR(); if(sr&&sr.noPartPen) return 0; if(sr&&sr.fixedPen!=null) return sr.fixedPen;
-  const cp=clothAimPenalty(); if(cp!==null&&!multiTarget()) return cp; { const ip=itemAimPenalty(); if(ip!==null) return ip; } if(multiTarget()) return 0; if(R.type==="VIO") return occupiedPen(T[0],R.vsZone); const tC=computeFor(T[0]); const part=sr&&sr.part||R.vsPart; const p=tC.parts.find(x=>x.n===part); let v=p?+(p.pen||0):0;
-  if(regRule(ST,"smallTarget")){   // rule smallTarget (Ankle Biter): their own rolls ignore the Leg penalty, Arms −5 / Head −10 more
-    if(/Leg/.test(part)) v=0; else if(/Arm/.test(part)) v-=5; else if(part==="Head") v-=10; } return v; }
+function occupiedPen(t, z) {
+  const h = holeFor(z || "P"),
+    o = h && t && (t.penBy || {})[h];
+  return o && o.by !== TAB_ID(ST) && (t.pen[h] | 0) > 0 ? -40 : 0;
+}
+function vsPenalty() {
+  const R = ST.roll;
+  const T = rollTargets();
+  if (!T.length) return null;
+  const sr = curSR();
+  if (sr && sr.noPartPen) return 0;
+  if (sr && sr.fixedPen != null) return sr.fixedPen;
+  const cp = clothAimPenalty();
+  if (cp !== null && !multiTarget()) return cp;
+  {
+    const ip = itemAimPenalty();
+    if (ip !== null) return ip;
+  }
+  if (multiTarget()) return 0;
+  if (R.type === "VIO") return occupiedPen(T[0], R.vsZone);
+  const tC = computeFor(T[0]);
+  const part = (sr && sr.part) || R.vsPart;
+  const p = tC.parts.find(x => x.n === part);
+  let v = p ? +(p.pen || 0) : 0;
+  if (regRule(ST, "smallTarget")) {
+    // rule smallTarget (Ankle Biter): their own rolls ignore the Leg penalty, Arms −5 / Head −10 more
+    if (/Leg/.test(part)) v = 0;
+    else if (/Arm/.test(part)) v -= 5;
+    else if (part === "Head") v -= 10;
+  }
+  return v;
+}
 // Damage Received (PDR/SDR, added) and flat Damage Negation (PDN/SDN, subtracted) on HP hits; additives go before any halving.
 // a top-20% Elemental-imbued roll that lands on the right body part inflicts that Elemental's Status Effect; a Resistance Roll
 // against the original roll prevents it. Lewd / Violate: the Mouth counts as the Head, every other zone as the Main Body
-function elemStatus(p){ const sx=["LEW","VIO"].includes(p.type), head=sx?p.zone==="O":p.part==="Head", body=sx?p.zone!=="O":p.part==="Main Body", wet=ST.status.some(x=>x.name==="Wet"); let out="";
+function elemStatus(p) {
+  const sx = ["LEW", "VIO"].includes(p.type),
+    head = sx ? p.zone === "O" : p.part === "Head",
+    body = sx ? p.zone !== "O" : p.part === "Main Body",
+    wet = ST.status.some(x => x.name === "Wet");
+  let out = "";
   // top 20% of the roll, or guaranteed: at Strength 50 (str50: Quick Strike, Lock On), or with no Resistance (elemSure: Extreme Stretchiness)
-  (p.imbue||[]).forEach(n=>{ const s=IMBUE[n]&&IMBUE[n].status; if(!s||ST.status.some(x=>x.name===s.n)) return; const sure=!!p.statusSure||REG_N&&!!regFirst("elemSure",ST,n.split(":")[0].trim()); if(!p.top&&!p.str50&&!sure) return; const str=p.str50?50:p.total|0;
-    if(!(s.at==="any"||s.at==="Head"&&(head||s.wet&&wet&&body)||s.at==="Main Body"&&body||s.at==="Mouth"&&(sx?p.zone==="O":p.part==="Head"))) return;
-    if(!hordeReach(ST,p,"status")){ out+=" · "+s.n+": the Horde is immune (its Unit Size and the roll\x27s reach)"; return; }
-    const im=immuneAt(ST,s.n,sx?ZONE_PART[p.zone]:p.part); if(im){ out+=" · "+s.n+": immune ("+im+")"; return; }
-    const r=!sure&&!computeFor(ST).dice.disabled.has("RES")&&computeFor(ST).dice.RES?rollTotal(ST,"RES"):null; if(r&&(ST.id.type==="Enemy"?r.total>str:r.total>=str)){ out+=" · "+s.n+" resisted (Resistance "+r.total+" vs "+str+")"; return; }
-    addStatus(s.n); { const st1=ST.status.find(x=>x.name===s.n); if(st1) st1.str=str; } out+=" · "+s.n+" inflicted ("+(sure?"guaranteed":p.str50?"guaranteed, Strength 50":"top 20%")+(r?"; Resistance "+r.total+" < "+str:"")+")"; }); return out; }
+  (p.imbue || []).forEach(n => {
+    const s = IMBUE[n] && IMBUE[n].status;
+    if (!s || ST.status.some(x => x.name === s.n)) return;
+    const sure = !!p.statusSure || (REG_N && !!regFirst("elemSure", ST, n.split(":")[0].trim()));
+    if (!p.top && !p.str50 && !sure) return;
+    const str = p.str50 ? 50 : p.total | 0;
+    if (!(
+      s.at === "any" ||
+      (s.at === "Head" && (head || (s.wet && wet && body))) ||
+      (s.at === "Main Body" && body) ||
+      (s.at === "Mouth" && (sx ? p.zone === "O" : p.part === "Head"))
+    ))
+      return;
+    if (!hordeReach(ST, p, "status")) {
+      out += " · " + s.n + ": the Horde is immune (its Unit Size and the roll\x27s reach)";
+      return;
+    }
+    const im = immuneAt(ST, s.n, sx ? ZONE_PART[p.zone] : p.part);
+    if (im) {
+      out += " · " + s.n + ": immune (" + im + ")";
+      return;
+    }
+    const r =
+      !sure && !computeFor(ST).dice.disabled.has("RES") && computeFor(ST).dice.RES ? rollTotal(ST, "RES") : null;
+    if (r && (ST.id.type === "Enemy" ? r.total > str : r.total >= str)) {
+      out += " · " + s.n + " resisted (Resistance " + r.total + " vs " + str + ")";
+      return;
+    }
+    addStatus(s.n);
+    {
+      const st1 = ST.status.find(x => x.name === s.n);
+      if (st1) st1.str = str;
+    }
+    out +=
+      " · " +
+      s.n +
+      " inflicted (" +
+      (sure ? "guaranteed" : p.str50 ? "guaranteed, Strength 50" : "top 20%") +
+      (r ? "; Resistance " + r.total + " < " + str : "") +
+      ")";
+  });
+  return out;
+}
 // the clothing part an Armor Piercing Blow hits with a body part (Main Body: Chest / Stomach; a limb: Upper / Lower)
-function apbClothPart(part,pick){ if(part==="Main Body") return pick==="Stomach"?"Stomach":"Chest"; if(part==="Head") return "Head"; const m=/^(Left|Right) (Arm|Leg)$/.exec(part); return m?(m[1]==="Left"?"L":"R")+" "+(pick==="Lower"?"Lower":"Upper")+" "+m[2]:null; }
+function apbClothPart(part, pick) {
+  if (part === "Main Body") return pick === "Stomach" ? "Stomach" : "Chest";
+  if (part === "Head") return "Head";
+  const m = /^(Left|Right) (Arm|Leg)$/.exec(part);
+  return m ? (m[1] === "Left" ? "L" : "R") + " " + (pick === "Lower" ? "Lower" : "Upper") + " " + m[2] : null;
+}
 // Armor Pieces (Items book): each covers one clothing part and has its own CD. A body part all of whose parts are covered (Main Body:
 // Chest and Stomach; a limb: Upper and Lower; ARMOR_COVER) can't be Attacked directly: an Attack or Combat Spell on it lands on one of its pieces
 // (the attacker picks: roll.vsArmor → p.armorPart). An Attack on armor (that way, or aimed at the clothing): the shared Damage Negation die
 // (Max Total CD of the intact pieces ÷ 4; armorDN calls change it) comes off, the rest wears the piece's CD down (past it the piece breaks
 // but still protects) and the body part under it takes a quarter. Attacks on exposed parts get no armor Damage Negation.
-const ARMOR_COVER={"Main Body":["Chest","Stomach"],"Head":["Head"],"Left Arm":["L Upper Arm","L Lower Arm"],"Right Arm":["R Upper Arm","R Lower Arm"],"Left Leg":["L Upper Leg","L Lower Leg"],"Right Leg":["R Upper Leg","R Lower Leg"]};
-const armorPieces=st=>(st.simpleCloth?[]:st.clothes||[]).filter(c=>c.eq!==false&&c.layer==="Armor");
-function armorTotal(st){ return armorPieces(st).reduce((a,c)=>a+Object.keys(c.parts).reduce((b,p)=>b+(effCd(c,p)>0?effMax(c,p):0),0),0); }
-const armorCovers=(st,part)=>(ARMOR_COVER[part]||[]).length>0&&ARMOR_COVER[part].every(cp=>armorPieces(st).some(c=>c.parts[cp]&&effCd(c,cp)>0));
-const armorAt=(st,cp)=>armorPieces(st).find(c=>c.parts[cp]&&effCd(c,cp)>0)||null;
-function armorDie(st,cp,p){ if(!armorAt(st,cp)) return 0; let d=fl(armorTotal(st)/4); if(REG_N) d=regReduce("armorDN",st,d,cp,p); return Math.max(0,d|0); }
+const ARMOR_COVER = {
+  "Main Body": ["Chest", "Stomach"],
+  "Head": ["Head"],
+  "Left Arm": ["L Upper Arm", "L Lower Arm"],
+  "Right Arm": ["R Upper Arm", "R Lower Arm"],
+  "Left Leg": ["L Upper Leg", "L Lower Leg"],
+  "Right Leg": ["R Upper Leg", "R Lower Leg"]
+};
+const armorPieces = st => (st.simpleCloth ? [] : st.clothes || []).filter(c => c.eq !== false && c.layer === "Armor");
+function armorTotal(st) {
+  return armorPieces(st).reduce(
+    (a, c) => a + Object.keys(c.parts).reduce((b, p) => b + (effCd(c, p) > 0 ? effMax(c, p) : 0), 0),
+    0
+  );
+}
+const armorCovers = (st, part) =>
+  (ARMOR_COVER[part] || []).length > 0 &&
+  ARMOR_COVER[part].every(cp => armorPieces(st).some(c => c.parts[cp] && effCd(c, cp) > 0));
+const armorAt = (st, cp) => armorPieces(st).find(c => c.parts[cp] && effCd(c, cp) > 0) || null;
+function armorDie(st, cp, p) {
+  if (!armorAt(st, cp)) return 0;
+  let d = fl(armorTotal(st) / 4);
+  if (REG_N) d = regReduce("armorDN", st, d, cp, p);
+  return Math.max(0, d | 0);
+}
 // the clothing part an Attack on a fully armored body part lands on (pick: one of its parts), or null
 // the roll being set up is one armor stops: an Attack, a Combat Spell (any form), an Attack special (Energy Blast)
-function armorRollNow(){ const t=ST.roll.type||""; if(t==="ATT"||t.startsWith("SPELL:")) return true; const sr=t.startsWith("SR:")?curSR():null; return !!(sr&&!sr.spell&&srKey(sr)==="ATT"); }
-function armorTarget(st,part,pick){ if(!armorCovers(st,part)) return null; const L=ARMOR_COVER[part]; return L.includes(pick)?pick:L[0]; }
+function armorRollNow() {
+  const t = ST.roll.type || "";
+  if (t === "ATT" || t.startsWith("SPELL:")) return true;
+  const sr = t.startsWith("SR:") ? curSR() : null;
+  return !!(sr && !sr.spell && srKey(sr) === "ATT");
+}
+function armorTarget(st, part, pick) {
+  if (!armorCovers(st, part)) return null;
+  const L = ARMOR_COVER[part];
+  return L.includes(pick) ? pick : L[0];
+}
 // the body part a clothing part sits on
-function clothBody(st,cp){ const c=computeFor(st), m=/^([LR]) (Upper|Lower) (Arm|Leg)$/.exec(cp), b=m?(m[1]==="L"?"Left ":"Right ")+m[3]:cp==="Head"?"Head":"Main Body"; return c.parts.some(x=>x.n===b)?b:"Main Body"; }
+function clothBody(st, cp) {
+  const c = computeFor(st),
+    m = /^([LR]) (Upper|Lower) (Arm|Leg)$/.exec(cp),
+    b = m ? (m[1] === "L" ? "Left " : "Right ") + m[3] : cp === "Head" ? "Head" : "Main Body";
+  return c.parts.some(x => x.n === b) ? b : "Main Body";
+}
 // an Attack lands on the armor piece on cp (ST = wearer): {txt, body: the damage the body part under it takes} or null (no piece there)
 // ---- Damage Negation on Accept (armor, the Damage Negation stat, a Shield taking it by Block). AUTO dnAuto on: rolled by themselves.
 // Off: only when the defender pressed "Damage Negation" on the incoming roll first (incDN: each die once, kept in p.dnRolled); otherwise
 // none applies. DN_MODE is set around Accept ("auto" / "rolled" / "off"); outside Accept (a won Shield Roll) the die rolls as usual.
 // dnPlan lists the dice a hit will need, with the same conditions as the damage step; DN_SUM collects what was negated for the notice
-let DN_MODE=null, DN_VALS=null, DN_SUM=[];
-const dnOn=()=>DN_MODE!=="off";
-function dnRoll(k,n){ if(DN_MODE==="rolled"){ const v=DN_VALS&&DN_VALS[k]; return v!=null?Math.min(n,Math.max(1,+v|0)):0; } return rnd(n); }
-const dnTag=k=>DN_MODE==="rolled"&&DN_VALS&&DN_VALS[k]!=null?" (rolled before Accept)":"";
-const dnNote=(label,n)=>{ if(n>0) DN_SUM.push([label,n]); };
+let DN_MODE = null,
+  DN_VALS = null,
+  DN_SUM = [];
+const dnOn = () => DN_MODE !== "off";
+function dnRoll(k, n) {
+  if (DN_MODE === "rolled") {
+    const v = DN_VALS && DN_VALS[k];
+    return v != null ? Math.min(n, Math.max(1, +v | 0)) : 0;
+  }
+  return rnd(n);
+}
+const dnTag = k => (DN_MODE === "rolled" && DN_VALS && DN_VALS[k] != null ? " (rolled before Accept)" : "");
+const dnNote = (label, n) => {
+  if (n > 0) DN_SUM.push([label, n]);
+};
 // indomitable: a Resistance roll (its dice and modifiers) negates that much damage, before the rest; not while Evasion is Disabled
-const indoOn=p=>regRule(ST,"indomitable")&&["ATT","SPELL"].includes(p.type)&&!p.textSpell&&!p.item&&(p.dmg|0)>0&&!C.dice.disabled.has("EVA")&&(C.dice.RES|0)>0;
-function dnPlan(p){ const L=[]; if(p&&indoOn(p)) L.push({k:"indo",n:C.dice.RES,label:"Indomitable Resistance",roll:"RES"});
-  if(!p||p.item||!auto("recvMods")||!["ATT","SPELL"].includes(p.type)||p.textSpell||p.apb||p.ignoreDN||(p.imbue||[]).some(n=>/^Fulgur/.test(n))||!((p.dmg|0)>0)) return L;
-  let cp=p.armorAt||null; if(p.cloth){ if(p.cloth.simple||p.cloth.dress) return L; const c=outerPieceAt(ST,p.cloth.part); if(!c||c.layer!=="Armor") return L; cp=p.cloth.part; }
-  const part=C.parts.some(x=>x.n===p.part)?p.part:"Main Body"; cp=cp||armorTarget(ST,part,p.armorPart);
-  if(cp){ const n=armorDie(ST,cp,p); if(n) L.push({k:"armor",n,label:"armor"}); }
-  const sd=C.stats.DNEG|0; if(sd) L.push({k:"nat",n:sd,label:"Damage Negation stat"});
-  const it=p.blockItem&&ST.items.find(o=>o.id===p.blockItem), bd=it&&itemRec(BYKEY[it.key]).blockDie; if(bd){ const n=bd(it,p); if(n) L.push({k:"shield",n,label:itemName(it)}); }
-  return L; }
+const indoOn = p =>
+  regRule(ST, "indomitable") &&
+  ["ATT", "SPELL"].includes(p.type) &&
+  !p.textSpell &&
+  !p.item &&
+  (p.dmg | 0) > 0 &&
+  !C.dice.disabled.has("EVA") &&
+  (C.dice.RES | 0) > 0;
+function dnPlan(p) {
+  const L = [];
+  if (p && indoOn(p)) L.push({ k: "indo", n: C.dice.RES, label: "Indomitable Resistance", roll: "RES" });
+  if (
+    !p ||
+    p.item ||
+    !auto("recvMods") ||
+    !["ATT", "SPELL"].includes(p.type) ||
+    p.textSpell ||
+    p.apb ||
+    p.ignoreDN ||
+    (p.imbue || []).some(n => /^Fulgur/.test(n)) ||
+    !((p.dmg | 0) > 0)
+  )
+    return L;
+  let cp = p.armorAt || null;
+  if (p.cloth) {
+    if (p.cloth.simple || p.cloth.dress) return L;
+    const c = outerPieceAt(ST, p.cloth.part);
+    if (!c || c.layer !== "Armor") return L;
+    cp = p.cloth.part;
+  }
+  const part = C.parts.some(x => x.n === p.part) ? p.part : "Main Body";
+  cp = cp || armorTarget(ST, part, p.armorPart);
+  if (cp) {
+    const n = armorDie(ST, cp, p);
+    if (n) L.push({ k: "armor", n, label: "armor" });
+  }
+  const sd = C.stats.DNEG | 0;
+  if (sd) L.push({ k: "nat", n: sd, label: "Damage Negation stat" });
+  const it = p.blockItem && ST.items.find(o => o.id === p.blockItem),
+    bd = it && itemRec(BYKEY[it.key]).blockDie;
+  if (bd) {
+    const n = bd(it, p);
+    if (n) L.push({ k: "shield", n, label: itemName(it) });
+  }
+  return L;
+}
 // the incoming card: the button (setting off), or what was rolled
-function dnButton(p){ if(auto("dnAuto")) return ""; if(p.dnRolled) return `<span class="small muted" title="Applied when you Accept">Damage Negation rolled: ${esc(p.dnRolled.txt||"")}</span>`;
-  const L=dnPlan(p); if(!L.length) return ""; return `<button class="sm" data-a="incDN" data-id="${p.id}" title="Roll these once; Accept applies them. Without this, Accept applies no Damage Negation.">Damage Negation (${esc(L.map(x=>x.label+(x.roll?" (d"+x.n+" + modifiers)":" d"+x.n)).join(" + "))})</button>`; }
-function armorHit(p,cp,d){ const c=armorAt(ST,cp); if(!c) return null; let n=0, txt="";
-  if(!p.ignoreDN&&!(p.imbue||[]).some(x=>/^Fulgur/.test(x))&&auto("recvMods")&&d>0){ const ad=armorDie(ST,cp,p); if(ad&&dnOn()){ n=Math.min(d,dnRoll("armor",ad)); dnNote("armor",n); txt="Armor Damage Negation (d"+ad+dnTag("armor")+"): "+n+" negated · "; } }
-  const a=d-n, was=effCd(c,cp); hitCloth(c,cp,a); txt+=ST.ui.lastHit; const absorbed=a>0&&effCd(c,cp)===was&&was>0;   // SP took the hit: nothing reaches the body
-  return {txt,body:absorbed?0:fl(a/4)}; }
-function recvAdj(type,d,p){ if(!auto("recvMods")) return {d,txt:""}; if(regRule(ST,"directImmuneZeroPP")&&ST.cur.pp===0) return {d:0,txt:" (Godly: immune to Direct Damage at 0 PP)"};
-  const s=C.stats, sp=type==="SPELL", r=(sp?s.SDR:s.PDR)|0, n=p&&p.apb?0:Math.max(0,((sp?s.SDN:s.PDN)|0)-(!sp&&p&&p.dnPierce|0)); if(!r&&!n) return {d,txt:""};   // p.apb: Armor Piercing Blow ignores Damage Negation; p.dnPierce: a Modern weapon ignores 5
-  const out=Math.max(0,d+r-n); return {d:out,txt:" ("+d+(r?" "+sgn(r)+" "+(sp?"Spell":"Physical")+" Damage Received":"")+(n?" −"+n+" "+(sp?"Spell":"Physical")+" Damage Negation":"")+")"}; }
+function dnButton(p) {
+  if (auto("dnAuto")) return "";
+  if (p.dnRolled)
+    return `<span class="small muted" title="Applied when you Accept">Damage Negation rolled: ${esc(p.dnRolled.txt || "")}</span>`;
+  const L = dnPlan(p);
+  if (!L.length) return "";
+  return `<button class="sm" data-a="incDN" data-id="${p.id}" title="Roll these once; Accept applies them. Without this, Accept applies no Damage Negation.">Damage Negation (${esc(L.map(x => x.label + (x.roll ? " (d" + x.n + " + modifiers)" : " d" + x.n)).join(" + "))})</button>`;
+}
+function armorHit(p, cp, d) {
+  const c = armorAt(ST, cp);
+  if (!c) return null;
+  let n = 0,
+    txt = "";
+  if (!p.ignoreDN && !(p.imbue || []).some(x => /^Fulgur/.test(x)) && auto("recvMods") && d > 0) {
+    const ad = armorDie(ST, cp, p);
+    if (ad && dnOn()) {
+      n = Math.min(d, dnRoll("armor", ad));
+      dnNote("armor", n);
+      txt = "Armor Damage Negation (d" + ad + dnTag("armor") + "): " + n + " negated · ";
+    }
+  }
+  const a = d - n,
+    was = effCd(c, cp);
+  hitCloth(c, cp, a);
+  txt += ST.ui.lastHit;
+  const absorbed = a > 0 && effCd(c, cp) === was && was > 0; // SP took the hit: nothing reaches the body
+  return { txt, body: absorbed ? 0 : fl(a / 4) };
+}
+function recvAdj(type, d, p) {
+  if (!auto("recvMods")) return { d, txt: "" };
+  if (regRule(ST, "directImmuneZeroPP") && ST.cur.pp === 0)
+    return { d: 0, txt: " (Godly: immune to Direct Damage at 0 PP)" };
+  const s = C.stats,
+    sp = type === "SPELL",
+    r = (sp ? s.SDR : s.PDR) | 0,
+    n = p && p.apb ? 0 : Math.max(0, ((sp ? s.SDN : s.PDN) | 0) - (!sp && p && p.dnPierce | 0));
+  if (!r && !n) return { d, txt: "" }; // p.apb: Armor Piercing Blow ignores Damage Negation; p.dnPierce: a Modern weapon ignores 5
+  const out = Math.max(0, d + r - n);
+  return {
+    d: out,
+    txt:
+      " (" +
+      d +
+      (r ? " " + sgn(r) + " " + (sp ? "Spell" : "Physical") + " Damage Received" : "") +
+      (n ? " −" + n + " " + (sp ? "Spell" : "Physical") + " Damage Negation" : "") +
+      ")"
+  };
+}
 // the incoming roll as it is sent at t (also built for a stand-in target when nothing is targeted, for the roll's import code)
 // the roller's own die (Willing Ejaculation reads it when a Cock / Tentacle Lewd or Violate lands)
-const WILLING_PCT=[20,20,40,40,60,60,80,80,100];
-function willingChance(A,p){ if(!A||!p.rawDice||A.ejac&&A.ejac.refractory>0) return ""; const r=A.cur.ejacRun&&A.cur.ejacRun.part===p.using?A.cur.ejacRun:{part:p.using,n:0}; r.n++; A.cur.ejacRun=r;
-  const pct=Math.min(100,WILLING_PCT[Math.min(8,r.n-1)]+(A.cur.ejacBoost|0)), hit=pct>=100||p.rawRoll>p.rawDice*(1-pct/100); if(!hit) return "";
-  delete A.cur.ejacBoost;   /* Handjob (Hypnotic Suggestion): one roll's chance 20 % higher */
-  A.prompts=A.prompts||[]; A.prompts.push({id:uid(),title:"Willing Ejaculation",text:"Your "+p.using+"'s roll "+p.rawRoll+" (d"+p.rawDice+") is in the top "+pct+" % for roll "+r.n+" in a row with it: you can Ejaculate (Willing), or Delay it for 0 AP.",btns:[{label:"Ejaculate",fn:"willingEjac"},{label:"Delay (0 AP)",fn:"willingDelay"}]});
-  return " · "+tabName(A)+": Willing Ejaculation chance (top "+pct+" %)"; }
+const WILLING_PCT = [20, 20, 40, 40, 60, 60, 80, 80, 100];
+function willingChance(A, p) {
+  if (!A || !p.rawDice || (A.ejac && A.ejac.refractory > 0)) return "";
+  const r = A.cur.ejacRun && A.cur.ejacRun.part === p.using ? A.cur.ejacRun : { part: p.using, n: 0 };
+  r.n++;
+  A.cur.ejacRun = r;
+  const pct = Math.min(100, WILLING_PCT[Math.min(8, r.n - 1)] + (A.cur.ejacBoost | 0)),
+    hit = pct >= 100 || p.rawRoll > p.rawDice * (1 - pct / 100);
+  if (!hit) return "";
+  delete A.cur.ejacBoost; /* Handjob (Hypnotic Suggestion): one roll's chance 20 % higher */
+  A.prompts = A.prompts || [];
+  A.prompts.push({
+    id: uid(),
+    title: "Willing Ejaculation",
+    text:
+      "Your " +
+      p.using +
+      "'s roll " +
+      p.rawRoll +
+      " (d" +
+      p.rawDice +
+      ") is in the top " +
+      pct +
+      " % for roll " +
+      r.n +
+      " in a row with it: you can Ejaculate (Willing), or Delay it for 0 AP.",
+    btns: [
+      { label: "Ejaculate", fn: "willingEjac" },
+      { label: "Delay (0 AP)", fn: "willingDelay" }
+    ]
+  });
+  return " · " + tabName(A) + ": Willing Ejaculation chance (top " + pct + " %)";
+}
 // a Horde and a roll's reach (Base Mechanics, Reaction Against …): Status Effects from Dense Single-Target (Small only), AOE (Small / Medium),
 // Omni (all); non-damaging effects: never Single-Target, AOE Small / Medium, Omni all
-const isHordeT=t=>!!(t&&t.id&&t.id.type==="Enemy"&&t.enemy&&t.enemy.horde);
-function hordeReach(t,p,kind){ if(!isHordeT(t)) return true; const size=(computeFor(t).horde||{}).size||"Small"; if(p.omni) return true; if(p.multi) return size!=="Large"; return kind==="status"&&!!p.multiParts&&size==="Small"; }
-function buildPayload(info,type,t,multi,tC){ const R=ST.roll;
-    const P=({id:uid(),fromId:TAB_ID(ST),from:tabName(ST),type,label:info.label+(multi?" ("+(rollMode()==="omni"?"Omni":"AOE")+")":""),total:info.total,top:info.top,bot:!!info.bot,dmg:info.dmg|0,using:R.part||"",part:graNoMain(type,info.sr,tC,info.sr&&info.sr.part?info.sr.part:multi?"Main Body":(R.vsPart||"Main Body")),multi,cloth:multi?null:clothPayload(t),item:multi?null:itemPayload(t),zone:R.vsZone||"P",bstr:50+((C.stats.BPD|0)-(tC.stats.BPD|0)),fromEnemy:ST.id.type==="Enemy",done:[],tried:[],t:Date.now(),textSpell:info.ts||null,undodge:!!(info.counter||info.unavoid),parry:!!info.parry}); itemAimDef(P); if(!info.sr) pePayload(P,type);
-    if(type==="VIO"&&R.vsPeIn&&!P.pe){ const r=peInserted(t,R.vsZone).find(q=>q.id===R.vsPeIn); if(r){ P.peIn=r.id; P.using="Item: "+BYKEY[r.key].n; P.label=P.label.replace(/ with [^(]*/," ").trim()+" (pushing their "+BYKEY[r.key].n+" deeper)"; } } if(R.vsArmor&&!multi) P.armorPart=R.vsArmor;
-    if((type==="LEW"||type==="VIO")&&/Cock|Tentacle/.test(R.part||"")&&info.rawRoll){ P.rawRoll=info.rawRoll; P.rawDice=info.rawDice; }
-    if(multi&&rollMode()==="omni") P.omni=1;
-    if(R._slipN!=null) P.bareSkin=1;   // slipped inside the clothing: no layer penalty
-    if(info.pierce&&info.pierce.length){ P.pierce=info.pierce.slice(); P.noBar=1; P.bypass=[...new Set(info.bypass)]; }
-    if(info.spellForm){ P.spellForm=info.spellForm.name; if(info.spellForm.info) Object.assign(P,info.spellForm.info()); }
-    if(info.sr){ const S=info.sr; P.sr=S.name; if(S.def) P.def=S.def.slice(); if(S.defDice) P.defDice=S.defDice; if(S.zone) P.zone=S.zone; if(S.info) Object.assign(P,S.info()); }
-    if(info.imb&&info.imb.length){ P.imbue=info.imb.slice(); info.imb.forEach(n=>{ if(IMBUE[n].send) Object.assign(P,IMBUE[n].send); }); if(info.imb.includes("Glacialis: Pure")) P.iceRoll=R.iceRoll||"EVA"; { const sp=info.spell, md=R.spMode||"Normal"; let dp=sp?sp.dmg:fl(C.stats.BPD*C.pdFactor); P.dmgPotBase=dp; if(sp&&/Rapid/.test(md)) dp=fl(dp/4); if(sp&&/Power/.test(md)) dp*=3; P.dmgPot=dp; }
-      if(info.imb.includes("Nympha: Corrupted")&&type==="VIO"){ P.total=P.dmgPotBase; P.label+=" (Nympha: Strength "+P.total+")"; } }
-    fxHiddenDef(P,t,["ATT","GRA","LEW","VIO"].includes(type)&&!info.ts,type==="SPELL",OFFR.includes(type));
-    // a Physical Status Effect picked for this roll (never on an imbued one); a Broken Arm's attacks deal half damage
-    if(R.pstat&&!(info.imb&&info.imb.length)){ const ps=physOptions(type==="SPELL"?"SPELL":type).find(o=>o.n===R.pstat); if(ps){ P.pstat=ps.n; P.pstatG=ps.g?1:0; } }
-    if(type==="ATT"&&brokenPart(ST,R.part)){ P.dmg=fl((P.dmg|0)/2); P.label+=" (Broken Arm: half damage)"; }
-    if(info.foc&&(type==="LEW"||type==="VIO")){ P.sensBonus=(P.sensBonus|0)+5*info.foc; }   // Focused Release's roll bonus also goes to the Sensitivity Roll
-    if(R.trick&&regRule(ST,"trickShot")) P.under=1;
-    if(R._free) P.freeRoll=1; P.pct=info.pct; if(info.anima) P.anima=1; if(info.dense) P.multiParts=computeFor(t).parts.map(x=>x.n); if(info.spell) P.tier=info.spell.tier; if(regRule(ST,"elemBreak")&&info.imb&&info.imb.length) P.elemBreak=1;
-    regSendFire(ST,t,P,info,"@0-5.025");   // the sender's send / the target's targeted, orders below 10 (Fist Deep's bonus comes between)
-    if(type==="VIO"&&/Cock|Tentacle/.test(R.part||"Cock")){ const fb=fistDeepBonus(t,{P:"Pussy",A:"Ass"}[P.zone]); if(fb){ P.total+=fb; P.label+=" (+30 Fist Deep)"; } }
-    regSendFire(ST,t,P,info,"@5.025-10");
-    return P; }
-function sendIncoming(info){
-  const R=ST.roll; const type=info.spell?"SPELL":info.key; if(!(OFFR.includes(type)||type==="SPELL")) return "";
-  const T=rollTargets(); if(!T.length){ // no target: build the roll against a blank stand-in so the Roll Summary still carries a code
-    try{ const g=newState(); g.id.name=""; const P=buildPayload(info,type,g,false,computeFor(g)); P.cloth=null; P.item=null; if(REG_N) regSendFire(ST,g,P,info,"@out"); SENT_LAST.push(["",P]); }catch(e){} return ""; }
-  const multi=multiTarget();
-  let autoN=0, immune=[]; T.forEach(t=>{ const tC=computeFor(t); if(type==="CUR"&&regRule(t,"curseImmune")){ immune.push(tabName(t)); return; } if((type==="SPELL"||info.magic)&&(magicImmune(t,info.magic||"",type==="ATT")||info.magic&&immuneTo(t,info.magic)||info.spellForm&&immuneTo(t,info.spellForm.name))){ immune.push(tabName(t)); return; } if(["ATT","GRA","LEW","VIO"].includes(type)&&!info.ts&&!(info.imb&&info.imb.length)&&fxFlag(t,"immunePhys")){ immune.push(tabName(t)); return; }
-    { const cv=!info.spell&&!info.ts&&coveredTarget(t,type); if(cv){ immune.push(tabName(t)+" ("+cv+" Covered)"); return; } }
-    if(type==="SPELL"&&!(info.dmg>0)&&isHordeT(t)&&!hordeReach(t,{multi,omni:multi&&rollMode()==="omni"},"effect")){ immune.push(tabName(t)+" (a Horde: non-damaging effects need AOE or Omni)"); return; }
-    const P=buildPayload(info,type,t,multi,tC);
-    bcSend(P,t); if(P.immuneLofty||P.blockedBy){ immune.push(tabName(t)+(P.blockedBy?" ("+P.blockedBy+")":"")); return; }
-    (t.incoming=t.incoming||[]).push(P); if(info.counter&&P.undodge&&autoHit(t,P)) autoN++; else autoReact(t,P); });
-  if(R.trick) R.trick=false; delete R._free;
-  layoutFollow(T);
-  return " · sent to "+T.filter(t=>!immune.includes(tabName(t))).map(tabName).join(", ")+(autoN?" (Counter Dodge: hits automatically)":"")+(immune.length?" · immune: "+immune.join(", "):"");
+const isHordeT = t => !!(t && t.id && t.id.type === "Enemy" && t.enemy && t.enemy.horde);
+function hordeReach(t, p, kind) {
+  if (!isHordeT(t)) return true;
+  const size = (computeFor(t).horde || {}).size || "Small";
+  if (p.omni) return true;
+  if (p.multi) return size !== "Large";
+  return kind === "status" && !!p.multiParts && size === "Small";
 }
-function tellAttacker(p,msg){ const a=tabOf(p.fromId); if(a&&a!==ST){ a.log.unshift({title:"vs "+tabName(ST)+": "+p.label+" "+p.total,body:msg,turn:a.cur.turn,t:Date.now()}); } }
-function takeIncoming(id){ const L=ST.incoming||[]; const i=L.findIndex(p=>p.id===id); return i<0?null:L.splice(i,1)[0]; }
+function buildPayload(info, type, t, multi, tC) {
+  const R = ST.roll;
+  const P = {
+    id: uid(),
+    fromId: TAB_ID(ST),
+    from: tabName(ST),
+    type,
+    label: info.label + (multi ? " (" + (rollMode() === "omni" ? "Omni" : "AOE") + ")" : ""),
+    total: info.total,
+    top: info.top,
+    bot: !!info.bot,
+    dmg: info.dmg | 0,
+    using: R.part || "",
+    part: graNoMain(
+      type,
+      info.sr,
+      tC,
+      info.sr && info.sr.part ? info.sr.part : multi ? "Main Body" : R.vsPart || "Main Body"
+    ),
+    multi,
+    cloth: multi ? null : clothPayload(t),
+    item: multi ? null : itemPayload(t),
+    zone: R.vsZone || "P",
+    bstr: 50 + ((C.stats.BPD | 0) - (tC.stats.BPD | 0)),
+    fromEnemy: ST.id.type === "Enemy",
+    done: [],
+    tried: [],
+    t: Date.now(),
+    textSpell: info.ts || null,
+    undodge: !!(info.counter || info.unavoid),
+    parry: !!info.parry
+  };
+  itemAimDef(P);
+  if (!info.sr) pePayload(P, type);
+  if (type === "VIO" && R.vsPeIn && !P.pe) {
+    const r = peInserted(t, R.vsZone).find(q => q.id === R.vsPeIn);
+    if (r) {
+      P.peIn = r.id;
+      P.using = "Item: " + BYKEY[r.key].n;
+      P.label = P.label.replace(/ with [^(]*/, " ").trim() + " (pushing their " + BYKEY[r.key].n + " deeper)";
+    }
+  }
+  if (R.vsArmor && !multi) P.armorPart = R.vsArmor;
+  if ((type === "LEW" || type === "VIO") && /Cock|Tentacle/.test(R.part || "") && info.rawRoll) {
+    P.rawRoll = info.rawRoll;
+    P.rawDice = info.rawDice;
+  }
+  if (multi && rollMode() === "omni") P.omni = 1;
+  if (R._slipN != null) P.bareSkin = 1; // slipped inside the clothing: no layer penalty
+  if (info.pierce && info.pierce.length) {
+    P.pierce = info.pierce.slice();
+    P.noBar = 1;
+    P.bypass = [...new Set(info.bypass)];
+  }
+  if (info.spellForm) {
+    P.spellForm = info.spellForm.name;
+    if (info.spellForm.info) Object.assign(P, info.spellForm.info());
+  }
+  if (info.sr) {
+    const S = info.sr;
+    P.sr = S.name;
+    if (S.def) P.def = S.def.slice();
+    if (S.defDice) P.defDice = S.defDice;
+    if (S.zone) P.zone = S.zone;
+    if (S.info) Object.assign(P, S.info());
+  }
+  if (info.imb && info.imb.length) {
+    P.imbue = info.imb.slice();
+    info.imb.forEach(n => {
+      if (IMBUE[n].send) Object.assign(P, IMBUE[n].send);
+    });
+    if (info.imb.includes("Glacialis: Pure")) P.iceRoll = R.iceRoll || "EVA";
+    {
+      const sp = info.spell,
+        md = R.spMode || "Normal";
+      let dp = sp ? sp.dmg : fl(C.stats.BPD * C.pdFactor);
+      P.dmgPotBase = dp;
+      if (sp && /Rapid/.test(md)) dp = fl(dp / 4);
+      if (sp && /Power/.test(md)) dp *= 3;
+      P.dmgPot = dp;
+    }
+    if (info.imb.includes("Nympha: Corrupted") && type === "VIO") {
+      P.total = P.dmgPotBase;
+      P.label += " (Nympha: Strength " + P.total + ")";
+    }
+  }
+  fxHiddenDef(P, t, ["ATT", "GRA", "LEW", "VIO"].includes(type) && !info.ts, type === "SPELL", OFFR.includes(type));
+  // a Physical Status Effect picked for this roll (never on an imbued one); a Broken Arm's attacks deal half damage
+  if (R.pstat && !(info.imb && info.imb.length)) {
+    const ps = physOptions(type === "SPELL" ? "SPELL" : type).find(o => o.n === R.pstat);
+    if (ps) {
+      P.pstat = ps.n;
+      P.pstatG = ps.g ? 1 : 0;
+    }
+  }
+  if (type === "ATT" && brokenPart(ST, R.part)) {
+    P.dmg = fl((P.dmg | 0) / 2);
+    P.label += " (Broken Arm: half damage)";
+  }
+  if (info.foc && (type === "LEW" || type === "VIO")) {
+    P.sensBonus = (P.sensBonus | 0) + 5 * info.foc;
+  } // Focused Release's roll bonus also goes to the Sensitivity Roll
+  if (R.trick && regRule(ST, "trickShot")) P.under = 1;
+  if (R._free) P.freeRoll = 1;
+  P.pct = info.pct;
+  if (info.anima) P.anima = 1;
+  if (info.dense) P.multiParts = computeFor(t).parts.map(x => x.n);
+  if (info.spell) P.tier = info.spell.tier;
+  if (regRule(ST, "elemBreak") && info.imb && info.imb.length) P.elemBreak = 1;
+  regSendFire(ST, t, P, info, "@0-5.025"); // the sender's send / the target's targeted, orders below 10 (Fist Deep's bonus comes between)
+  if (type === "VIO" && /Cock|Tentacle/.test(R.part || "Cock")) {
+    const fb = fistDeepBonus(t, { P: "Pussy", A: "Ass" }[P.zone]);
+    if (fb) {
+      P.total += fb;
+      P.label += " (+30 Fist Deep)";
+    }
+  }
+  regSendFire(ST, t, P, info, "@5.025-10");
+  return P;
+}
+function sendIncoming(info) {
+  const R = ST.roll;
+  const type = info.spell ? "SPELL" : info.key;
+  if (!(OFFR.includes(type) || type === "SPELL")) return "";
+  const T = rollTargets();
+  if (!T.length) {
+    // no target: build the roll against a blank stand-in so the Roll Summary still carries a code
+    try {
+      const g = newState();
+      g.id.name = "";
+      const P = buildPayload(info, type, g, false, computeFor(g));
+      P.cloth = null;
+      P.item = null;
+      if (REG_N) regSendFire(ST, g, P, info, "@out");
+      SENT_LAST.push(["", P]);
+    } catch (e) {}
+    return "";
+  }
+  const multi = multiTarget();
+  let autoN = 0,
+    immune = [];
+  T.forEach(t => {
+    const tC = computeFor(t);
+    if (type === "CUR" && regRule(t, "curseImmune")) {
+      immune.push(tabName(t));
+      return;
+    }
+    if (
+      (type === "SPELL" || info.magic) &&
+      (magicImmune(t, info.magic || "", type === "ATT") ||
+        (info.magic && immuneTo(t, info.magic)) ||
+        (info.spellForm && immuneTo(t, info.spellForm.name)))
+    ) {
+      immune.push(tabName(t));
+      return;
+    }
+    if (
+      ["ATT", "GRA", "LEW", "VIO"].includes(type) &&
+      !info.ts &&
+      !(info.imb && info.imb.length) &&
+      fxFlag(t, "immunePhys")
+    ) {
+      immune.push(tabName(t));
+      return;
+    }
+    {
+      const cv = !info.spell && !info.ts && coveredTarget(t, type);
+      if (cv) {
+        immune.push(tabName(t) + " (" + cv + " Covered)");
+        return;
+      }
+    }
+    if (
+      type === "SPELL" &&
+      !(info.dmg > 0) &&
+      isHordeT(t) &&
+      !hordeReach(t, { multi, omni: multi && rollMode() === "omni" }, "effect")
+    ) {
+      immune.push(tabName(t) + " (a Horde: non-damaging effects need AOE or Omni)");
+      return;
+    }
+    const P = buildPayload(info, type, t, multi, tC);
+    bcSend(P, t);
+    if (P.immuneLofty || P.blockedBy) {
+      immune.push(tabName(t) + (P.blockedBy ? " (" + P.blockedBy + ")" : ""));
+      return;
+    }
+    (t.incoming = t.incoming || []).push(P);
+    if (info.counter && P.undodge && autoHit(t, P)) autoN++;
+    else autoReact(t, P);
+  });
+  if (R.trick) R.trick = false;
+  delete R._free;
+  layoutFollow(T);
+  return (
+    " · sent to " +
+    T.filter(t => !immune.includes(tabName(t)))
+      .map(tabName)
+      .join(", ") +
+    (autoN ? " (Counter Dodge: hits automatically)" : "") +
+    (immune.length ? " · immune: " + immune.join(", ") : "")
+  );
+}
+function tellAttacker(p, msg) {
+  const a = tabOf(p.fromId);
+  if (a && a !== ST) {
+    a.log.unshift({
+      title: "vs " + tabName(ST) + ": " + p.label + " " + p.total,
+      body: msg,
+      turn: a.cur.turn,
+      t: Date.now()
+    });
+  }
+}
+function takeIncoming(id) {
+  const L = ST.incoming || [];
+  const i = L.findIndex(p => p.id === id);
+  return i < 0 ? null : L.splice(i, 1)[0];
+}
 
 // ---- roll summaries for the clipboard
-function fmtFlat(list){ return list.map(c=>(c.src||"")+" "+sgn(c.v)).join("; "); }
-function fmtMul(list){ return list.map(c=>(c.src||"")+" "+(c.op==="*"?(c.v===0?"=0":"×"+c.v):"÷"+c.v)).join("; "); }
+function fmtFlat(list) {
+  return list.map(c => (c.src || "") + " " + sgn(c.v)).join("; ");
+}
+function fmtMul(list) {
+  return list.map(c => (c.src || "") + " " + (c.op === "*" ? (c.v === 0 ? "=0" : "×" + c.v) : "÷" + c.v)).join("; ");
+}
 // the incoming rolls the last Combat Roll sent ([target name, payload]); the Roll Summary carries them as an import code
-let SENT_LAST=[];
+let SENT_LAST = [];
 // "FH-ROLL v1 <base64 JSON>": the sheet that made the roll, and per target its name and the incoming payload (no ids or progress)
-function rollImportCode(){ if(!SENT_LAST.length) return ""; const strip=p=>{ const q=Object.assign({},p); ["id","done","tried","t","evaBot","barFail","_dealt"].forEach(k=>delete q[k]); return q; };
-  const d={v:1,from:tabName(ST),type:ST.id.type,rolls:SENT_LAST.map(([n,p])=>({target:n,p:strip(p)}))}; try{ return "FH-ROLL v1 "+btoa(unescape(encodeURIComponent(JSON.stringify(d)))); }catch(e){ return ""; } }
-function rollSummary(o){ const L=[tabName(ST)+" — "+o.title+(o.vs?" vs "+o.vs:""),"Dice: d"+o.dice+" → "+o.raw,
-  "Flat modifiers: "+(o.flatTotal?sgn(o.flatTotal):"0")+(o.flat.length?" ("+o.flat.join("; ")+")":""),
-  "Multipliers: "+(o.factor===1?"none":factorTxt(o.factor))+(o.mult.length?" ("+o.mult.join("; ")+")":""),
-  "Result: "+o.total+(o.extra?" · "+o.extra:"")]; return L.join("\n"); }
-function showToast(msg){ let t=$("#toast"); if(!t){ t=document.createElement("div"); t.id="toast"; document.body.appendChild(t); } t.textContent=msg; t.className="show"; clearTimeout(showToast._t); showToast._t=setTimeout(()=>t.className="",1600); }
+function rollImportCode() {
+  if (!SENT_LAST.length) return "";
+  const strip = p => {
+    const q = Object.assign({}, p);
+    ["id", "done", "tried", "t", "evaBot", "barFail", "_dealt"].forEach(k => delete q[k]);
+    return q;
+  };
+  const d = {
+    v: 1,
+    from: tabName(ST),
+    type: ST.id.type,
+    rolls: SENT_LAST.map(([n, p]) => ({ target: n, p: strip(p) }))
+  };
+  try {
+    return "FH-ROLL v1 " + btoa(unescape(encodeURIComponent(JSON.stringify(d))));
+  } catch (e) {
+    return "";
+  }
+}
+function rollSummary(o) {
+  const L = [
+    tabName(ST) + " — " + o.title + (o.vs ? " vs " + o.vs : ""),
+    "Dice: d" + o.dice + " → " + o.raw,
+    "Flat modifiers: " + (o.flatTotal ? sgn(o.flatTotal) : "0") + (o.flat.length ? " (" + o.flat.join("; ") + ")" : ""),
+    "Multipliers: " +
+      (o.factor === 1 ? "none" : factorTxt(o.factor)) +
+      (o.mult.length ? " (" + o.mult.join("; ") + ")" : ""),
+    "Result: " + o.total + (o.extra ? " · " + o.extra : "")
+  ];
+  return L.join("\n");
+}
+function showToast(msg) {
+  let t = $("#toast");
+  if (!t) {
+    t = document.createElement("div");
+    t.id = "toast";
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.className = "show";
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => (t.className = ""), 1600);
+}
 // a brief confirmation card after an ability or a Special roll: what was used and what it did (2.5 s; click to close)
-function showConfirm(title,body){ let t=$("#confirmpop"); if(!t){ t=document.createElement("div"); t.id="confirmpop"; t.onclick=()=>t.className=""; document.body.appendChild(t); }
-  t.innerHTML=`<b>✓ ${esc(title)}</b>${body?`<div class="small">${esc(String(body).slice(0,240))}</div>`:""}`; t.className="show"; clearTimeout(showConfirm._t); showConfirm._t=setTimeout(()=>t.className="",2500); }
-function copyText(txt){ const fb=()=>{ const ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); let ok=false; try{ ok=document.execCommand("copy"); }catch(e){} ta.remove(); return ok; };
-  return (navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(txt).then(()=>true,()=>fb()):Promise.resolve(fb())); }
+function showConfirm(title, body) {
+  let t = $("#confirmpop");
+  if (!t) {
+    t = document.createElement("div");
+    t.id = "confirmpop";
+    t.onclick = () => (t.className = "");
+    document.body.appendChild(t);
+  }
+  t.innerHTML = `<b>✓ ${esc(title)}</b>${body ? `<div class="small">${esc(String(body).slice(0, 240))}</div>` : ""}`;
+  t.className = "show";
+  clearTimeout(showConfirm._t);
+  showConfirm._t = setTimeout(() => (t.className = ""), 2500);
+}
+function copyText(txt) {
+  const fb = () => {
+    const ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (e) {}
+    ta.remove();
+    return ok;
+  };
+  return navigator.clipboard && window.isSecureContext
+    ? navigator.clipboard.writeText(txt).then(
+        () => true,
+        () => fb()
+      )
+    : Promise.resolve(fb());
+}
 
 // ---- actions & helpers wired in by actions.js
 // the "vs" zone mods a defence against p uses: vs Curse (a Curse Roll), vs Violate, vs Enthrallment (an Enthrallment Trait's Spell)
-function defKinds(p){ const L=[]; if(p.type==="CUR") L.push("CUR"); if(p.type==="VIO") L.push("VIO"); const e=E.find(x=>x.n===(p.textSpell||p.sr)&&x.b!=="Item"); if(e&&e.g==="Enthrallment") L.push("ENTH"); return L; }
-const ENC_ACT={
-  tabGo(el,ev){ if(ev&&ev.target.closest(".x")) return; const s=TABS[+el.dataset.i]; if(!s||s===ST) return; ST=s; commit(); },
-  async tabClose(el){ const i=+el.dataset.i, s=TABS[i]; if(!s) return; if(!(await ask("Close "+tabName(s)+"? Save it under Characters… first if you want to keep it.","Close tab"))) return;
-    TABS.splice(i,1); TABS.forEach(t=>{ (t.incoming=t.incoming||[]); t.incoming=t.incoming.filter(p=>p.fromId!==TAB_ID(s)); if(t.roll.vs===TAB_ID(s)) t.roll.vs=""; }); if(!TABS.length) openTab(newState(),true); if(s===ST) ST=TABS[Math.min(i,TABS.length-1)]; commit(); },
-  tabNew(){ openTab(newState()); commit(); },
-  tabDup(){ const c=JSON.parse(JSON.stringify(ST)); c.uid=uid(); c.incoming=[]; c.log=[]; c.prompts=[]; c.roll.vs=""; const base=(c.id.name||"Character").replace(/ \d+$/,""); let n=2; while(TABS.some(s=>tabName(s)===base+" "+n)) n++; c.id.name=base+" "+n; openTab(c); commit(); },
-  copyRoll(el){ const r=ST.roll[el.dataset.k==="S"?"lastS":"lastC"]; if(!r||!r.summary){ showToast("Roll first"); return; } copyText(r.summary).then(ok=>showToast(ok?"Roll summary copied":"Couldn't copy: your browser blocked clipboard access")); },
-  incAccept(el){ const p=takeIncoming(el.dataset.id); if(!p) return; let msg=""; const wasDef=defeatedNow(ST); elemTakenApply(p);
+function defKinds(p) {
+  const L = [];
+  if (p.type === "CUR") L.push("CUR");
+  if (p.type === "VIO") L.push("VIO");
+  const e = E.find(x => x.n === (p.textSpell || p.sr) && x.b !== "Item");
+  if (e && e.g === "Enthrallment") L.push("ENTH");
+  return L;
+}
+const ENC_ACT = {
+  tabGo(el, ev) {
+    if (ev && ev.target.closest(".x")) return;
+    const s = TABS[+el.dataset.i];
+    if (!s || s === ST) return;
+    ST = s;
+    commit();
+  },
+  async tabClose(el) {
+    const i = +el.dataset.i,
+      s = TABS[i];
+    if (!s) return;
+    if (!(await ask("Close " + tabName(s) + "? Save it under Characters… first if you want to keep it.", "Close tab")))
+      return;
+    TABS.splice(i, 1);
+    TABS.forEach(t => {
+      t.incoming = t.incoming || [];
+      t.incoming = t.incoming.filter(p => p.fromId !== TAB_ID(s));
+      if (t.roll.vs === TAB_ID(s)) t.roll.vs = "";
+    });
+    if (!TABS.length) openTab(newState(), true);
+    if (s === ST) ST = TABS[Math.min(i, TABS.length - 1)];
+    commit();
+  },
+  tabNew() {
+    openTab(newState());
+    commit();
+  },
+  tabDup() {
+    const c = JSON.parse(JSON.stringify(ST));
+    c.uid = uid();
+    c.incoming = [];
+    c.log = [];
+    c.prompts = [];
+    c.roll.vs = "";
+    const base = (c.id.name || "Character").replace(/ \d+$/, "");
+    let n = 2;
+    while (TABS.some(s => tabName(s) === base + " " + n)) n++;
+    c.id.name = base + " " + n;
+    openTab(c);
+    commit();
+  },
+  copyRoll(el) {
+    const r = ST.roll[el.dataset.k === "S" ? "lastS" : "lastC"];
+    if (!r || !r.summary) {
+      showToast("Roll first");
+      return;
+    }
+    copyText(r.summary).then(ok =>
+      showToast(ok ? "Roll summary copied" : "Couldn't copy: your browser blocked clipboard access")
+    );
+  },
+  incAccept(el) {
+    const p = takeIncoming(el.dataset.id);
+    if (!p) return;
+    let msg = "";
+    const wasDef = defeatedNow(ST);
+    elemTakenApply(p);
     // a shattered Mana Barrier: Physical / Spell damage ×2, Grapple roll ×2, Lewd Pleasure ×2, Violate Sensitivity penalties ×2, Curse Strength ×2
-    if(p.barFail){ delete p.barFail; if(p.type==="ATT"||p.type==="SPELL"){ p.dmg=(p.dmg|0)*2; } else if(p.type==="GRA"){ p.total=(p.total|0)*2; p.bstr=(p.bstr|0)*2; } else if(p.type==="LEW"){ p.ppX=(p.ppX||1)*2; } else if(p.type==="VIO"){ p.barPen=1; } else if(p.type==="CUR"){ p.total=(p.total|0)*2; } log("Mana Barrier shattered",{ATT:"damage ×2",SPELL:"damage ×2",GRA:"Grapple roll ×2",LEW:"Pleasure ×2",VIO:"Sensitivity penalties ×2",CUR:"Curse Strength ×2"}[p.type]||""); }
-    if((OFFR.includes(p.type)||p.type==="SPELL")&&(ST.cur.charged||[]).length){ delete ST.cur.charged; log("Charge","lost: "+p.from+"'s "+p.label+" landed"); }   // a landed Offensive Roll ends held Charges
-    const S=p.sr&&SR[p.sr]; if(S&&S.replace){ msg=S.land(p)||""; log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); return; }
-    if(p.item){ msg=itemAccept(p); log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); return; }
+    if (p.barFail) {
+      delete p.barFail;
+      if (p.type === "ATT" || p.type === "SPELL") {
+        p.dmg = (p.dmg | 0) * 2;
+      } else if (p.type === "GRA") {
+        p.total = (p.total | 0) * 2;
+        p.bstr = (p.bstr | 0) * 2;
+      } else if (p.type === "LEW") {
+        p.ppX = (p.ppX || 1) * 2;
+      } else if (p.type === "VIO") {
+        p.barPen = 1;
+      } else if (p.type === "CUR") {
+        p.total = (p.total | 0) * 2;
+      }
+      log(
+        "Mana Barrier shattered",
+        {
+          ATT: "damage ×2",
+          SPELL: "damage ×2",
+          GRA: "Grapple roll ×2",
+          LEW: "Pleasure ×2",
+          VIO: "Sensitivity penalties ×2",
+          CUR: "Curse Strength ×2"
+        }[p.type] || ""
+      );
+    }
+    if ((OFFR.includes(p.type) || p.type === "SPELL") && (ST.cur.charged || []).length) {
+      delete ST.cur.charged;
+      log("Charge", "lost: " + p.from + "'s " + p.label + " landed");
+    } // a landed Offensive Roll ends held Charges
+    const S = p.sr && SR[p.sr];
+    if (S && S.replace) {
+      msg = S.land(p) || "";
+      log("Accepted " + p.from + "'s " + p.label + " (" + p.total + ")", msg);
+      tellAttacker(p, "Accepted: " + msg);
+      commit();
+      return;
+    }
+    if (p.item) {
+      msg = itemAccept(p);
+      log("Accepted " + p.from + "'s " + p.label + " (" + p.total + ")", msg);
+      tellAttacker(p, "Accepted: " + msg);
+      commit();
+      return;
+    }
     // a roll aimed at an armor piece through the clothing lands as one on the body part under it, on that piece: the same armor hit,
     // quarter and later steps (Natural Armor, Damage Received / Negation, Block, Habitual Defense …) as an Attack on the armored body part
-    if(p.cloth&&!p.cloth.simple&&!p.cloth.dress&&(p.type==="ATT"||p.type==="SPELL")&&!p.apb&&!p.textSpell){ const c=outerPieceAt(ST,p.cloth.part); if(c&&c.layer==="Armor"){ p.armorAt=p.cloth.part; p.part=clothBody(ST,p.cloth.part); p.cloth=null; } }
-    if(p.cloth){ msg=clothAccept(p); if(p.ignoreDN&&!p.cloth.dress&&(p.dmg|0)>0){ const bp=C.parts.some(x=>x.n===p.cloth.part)?p.cloth.part:"Main Body"; ST.hp[bp]=Math.max(0,C.hpOf(bp)-(p.dmg|0)); msg+=" · Fulgur: "+bp+" −"+(p.dmg|0)+" HP as well"; } log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); return; }
+    if (
+      p.cloth &&
+      !p.cloth.simple &&
+      !p.cloth.dress &&
+      (p.type === "ATT" || p.type === "SPELL") &&
+      !p.apb &&
+      !p.textSpell
+    ) {
+      const c = outerPieceAt(ST, p.cloth.part);
+      if (c && c.layer === "Armor") {
+        p.armorAt = p.cloth.part;
+        p.part = clothBody(ST, p.cloth.part);
+        p.cloth = null;
+      }
+    }
+    if (p.cloth) {
+      msg = clothAccept(p);
+      if (p.ignoreDN && !p.cloth.dress && (p.dmg | 0) > 0) {
+        const bp = C.parts.some(x => x.n === p.cloth.part) ? p.cloth.part : "Main Body";
+        ST.hp[bp] = Math.max(0, C.hpOf(bp) - (p.dmg | 0));
+        msg += " · Fulgur: " + bp + " −" + (p.dmg | 0) + " HP as well";
+      }
+      log("Accepted " + p.from + "'s " + p.label + " (" + p.total + ")", msg);
+      tellAttacker(p, "Accepted: " + msg);
+      commit();
+      return;
+    }
     // a Trait Spell sent as a roll whose landing its record handles (p.landBy → spellLand: Revive / Slow Heal against Undead)
-    { const LR=p.landBy&&REGS[p.landBy]; if(LR&&typeof LR.spellLand==="function"){ msg=regSafe(LR,"spellLand",()=>LR.spellLand(p,tabOf(p.fromId)))||""; log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); return; } }
-    if(p.type==="ATT"&&p.textSpell){ msg=p.textSpell+" landed: apply its effect from the rule text"; }
-    else if(p.type==="ATT"||p.type==="SPELL"){ const part=C.parts.some(x=>x.n===p.part)?p.part:(C.parts.find(x=>x.n==="Main Body")||C.parts[0]).n; let d=p.dmg|0; const A0=tabOf(p.fromId);
-      if(dnOn()&&indoOn(p)&&d>0){ const t=DN_MODE==="rolled"?(DN_VALS&&DN_VALS.indo):rollTotal(ST,"RES").total; if(t!=null){ const n=Math.min(d,t); d-=n; dnNote("Indomitable",n); msg+="Indomitable (Resistance "+t+dnTag("indo")+"): "+n+" negated"+(d?"":", Physical / Pure Elemental Status Effects negated")+" · "; } }
+    {
+      const LR = p.landBy && REGS[p.landBy];
+      if (LR && typeof LR.spellLand === "function") {
+        msg = regSafe(LR, "spellLand", () => LR.spellLand(p, tabOf(p.fromId))) || "";
+        log("Accepted " + p.from + "'s " + p.label + " (" + p.total + ")", msg);
+        tellAttacker(p, "Accepted: " + msg);
+        commit();
+        return;
+      }
+    }
+    if (p.type === "ATT" && p.textSpell) {
+      msg = p.textSpell + " landed: apply its effect from the rule text";
+    } else if (p.type === "ATT" || p.type === "SPELL") {
+      const part = C.parts.some(x => x.n === p.part)
+        ? p.part
+        : (C.parts.find(x => x.n === "Main Body") || C.parts[0]).n;
+      let d = p.dmg | 0;
+      const A0 = tabOf(p.fromId);
+      if (dnOn() && indoOn(p) && d > 0) {
+        const t = DN_MODE === "rolled" ? DN_VALS && DN_VALS.indo : rollTotal(ST, "RES").total;
+        if (t != null) {
+          const n = Math.min(d, t);
+          d -= n;
+          dnNote("Indomitable", n);
+          msg +=
+            "Indomitable (Resistance " +
+            t +
+            dnTag("indo") +
+            "): " +
+            n +
+            " negated" +
+            (d ? "" : ", Physical / Pure Elemental Status Effects negated") +
+            " · ";
+        }
+      }
       // Armor Piercing Blow: the clothing over the part takes its share first; Determined can't save them (ST.cur._apb)
-      if(p.apb){ ST.cur._apb=1; if(p.apbCloth>0&&d>0){ const cp=apbClothPart(part,p.apbPart), c=Math.min(p.apbCloth,d); if(cp){ msg+=clothAccept(Object.assign({},p,{cloth:{part:cp,whole:false,simple:!!ST.simpleCloth,dress:false,name:"clothing"},dmg:c}))+" · "; d-=c; } } } if(p.imbue&&p.imbue.includes("Fulgur: Pure")&&charged(ST)&&A0&&regRule(A0,"staticCharge")) d*=3;
-      if(regRule(ST,"adaptive")&&ST.cur.adaptPart===part&&d>0){ d=0; msg="Adaptive Immunity: "+part+" is immune · "; }
+      if (p.apb) {
+        ST.cur._apb = 1;
+        if (p.apbCloth > 0 && d > 0) {
+          const cp = apbClothPart(part, p.apbPart),
+            c = Math.min(p.apbCloth, d);
+          if (cp) {
+            msg +=
+              clothAccept(
+                Object.assign({}, p, {
+                  cloth: { part: cp, whole: false, simple: !!ST.simpleCloth, dress: false, name: "clothing" },
+                  dmg: c
+                })
+              ) + " · ";
+            d -= c;
+          }
+        }
+      }
+      if (p.imbue && p.imbue.includes("Fulgur: Pure") && charged(ST) && A0 && regRule(A0, "staticCharge")) d *= 3;
+      if (regRule(ST, "adaptive") && ST.cur.adaptPart === part && d > 0) {
+        d = 0;
+        msg = "Adaptive Immunity: " + part + " is immune · ";
+      }
       // armor Damage Negation and the Damage Negation stat (Natural Armor, Scaly Defense): Physical Attacks only; not Armor Piercing / Fulgur
-      let armored=false; if((p.type==="ATT"||p.type==="SPELL")&&!p.textSpell&&!p.apb&&d>0){ const cp=p.armorAt||armorTarget(ST,part,p.armorPart); HIT_FROM=p; let h; try{ h=cp&&armorHit(p,cp,d); } finally{ HIT_FROM=null; } if(h){ armored=true; msg+=h.txt+" · "+part+" takes ¼ through the armor · "; d=h.body; } }
+      let armored = false;
+      if ((p.type === "ATT" || p.type === "SPELL") && !p.textSpell && !p.apb && d > 0) {
+        const cp = p.armorAt || armorTarget(ST, part, p.armorPart);
+        HIT_FROM = p;
+        let h;
+        try {
+          h = cp && armorHit(p, cp, d);
+        } finally {
+          HIT_FROM = null;
+        }
+        if (h) {
+          armored = true;
+          msg += h.txt + " · " + part + " takes ¼ through the armor · ";
+          d = h.body;
+        }
+      }
       // the Damage Negation stat (Natural Armor …): Attacks and Combat Spells
-      if((p.type==="ATT"||p.type==="SPELL")&&!p.textSpell&&!p.apb&&!p.ignoreDN&&!(p.imbue||[]).some(n=>/^Fulgur/.test(n))&&auto("recvMods")&&d>0&&dnOn()){ const sd=C.stats.DNEG|0; const n=sd?dnRoll("nat",sd):0; if(sd){ dnNote("Damage Negation stat",Math.min(n,d)); const was=d; d=Math.max(0,d-n); msg+="Damage Negation (d"+sd+dnTag("nat")+"): "+Math.min(n,was)+" negated · "; } }
-      const rd=p.ignoreDN?{d:d+((p.type==="SPELL"?C.stats.SDR:C.stats.PDR)|0),txt:" (Fulgur: Damage Negation ignored)"}:recvAdj(p.type,d,p); d=rd.d; const fh=fxOnHit(part,d); d=fh[0]; rd.txt+=fh[1]; const half=auto("recvMods")&&!p.ignoreDN&&!p.apb&&C.cyber.parts.has(part)&&CY_HALVE.test(part); if(half) d=fl(d/2); { const md=moreDamage(p,part,d); d=md.d; msg+=md.txt; } if(isHordeT(ST)&&!p.multi&&!p.multiParts){ const one=fl(C.maxOf(part)/Math.max(1,ST.enemy.members|0)); if(d>one){ msg+="(capped at one member\x27s "+part+" HP, "+one+") "; d=one; } } const AC=A0&&A0!==ST&&isAlly(A0,ST)&&regRule(A0,"aggressiveCare")&&p.pct!=null&&p.pct>0.2?(p.pct>0.8?4:p.pct>0.6?3:p.pct>0.4?2:1):0;
-      if(AC){ const hl=d*AC; ST.hp[part]=Math.min(C.maxOf(part),C.hpOf(part)+hl); msg+=part+" +"+hl+" HP (Aggressive Care: "+d+" × "+AC+")"; d=0; } else { ST.hp[part]=Math.max(0,C.hpOf(part)-d); if(d||!p.trueDmg) msg+=part+" −"+d+" HP"+rd.txt+(half?" (cybernetic: halved)":""); } p._dealt=d; if(d>0) msg+=heldHitDrop(ST,part,p.blockItem,armored); msg+=heldTargetDrop(ST,part); if(d>0&&regRule(ST,"adaptive")) ST.cur.adaptPart=part;
-      (p.multiParts||[]).filter(x=>x!==part&&C.parts.some(q=>q.n===x)).forEach(x=>{ ST.hp[x]=Math.max(0,C.hpOf(x)-d); msg+=" · "+x+" −"+d+" HP"; });
-      if(p.trueDmg){ C=compute(ST); const tt=trueApply(p,part); msg+=msg?tt:tt.slice(3); }
-      msg+=bcDamaged(p,part,p._dealt|0)+moreAfterHit(p);
-      if(d>0&&charged(ST)&&A0&&regRule(A0,"staticBurst")){ const g=groupOf(ST); (g?g.members.map(tabOf):[]).filter(x=>x&&x!==ST&&isAlly(x,ST)).forEach(x=>addEffect(x,{name:"Static Burst",src:tabName(A0),mods:{OFF:-10,REACT:-10,RES:-10},turns:1})); msg+=" · Static Burst on "+tabName(ST)+"'s group"; }
-      if(p.type==="ATT"&&charged(ST)) msg+=" · "+chargeDrop(TAB_ID(ST))+" (Successful Attack)";
-      if(d>0&&regRule(ST,"masochist")&&!(ST.ejac.refractory>0)) prompt_("Masochist","The hit lets you make a Lewd or Violate Roll for a Willing Ejaculation regardless of PP.",[{label:"OK",fn:"none"}]); if(ST.hp[part]<=0){ const sb=sustainBreak(ST,part+" at 0 HP"); if(sb) msg+=" · "+sb; } const A=tabOf(p.fromId); if(A) msg+=penInterruptCheck(ST,A,p,d); C=compute(ST); if(ST.id.type==="Enemy"&&C.hpOf("Main Body")<=0&&regRule(ST,"avatar")) msg+=" · Avatar: not Defeated, its Traits are disabled"; else if(ST.id.type==="Enemy"&&C.hpOf("Main Body")<=0&&releaseAll(ST)) msg+=" · defeated: lets go of everyone"; }
-    else if(p.type==="GRA"&&REG_N&&regFirst("bindBlock",ST,p)){ msg=regFirst("bindBlock",ST,p); }
-    else if(p.type==="GRA"&&p.pe){ msg=peLand(p)+heldTargetDrop(ST,p.part); }
-    else if(p.type==="GRA"){ ST.bound[p.part]=true; ST.boundStr=ST.boundStr||{}; ST.boundStr[p.part]=p.bstr; ST.boundBy=ST.boundBy||{}; ST.boundBy[p.part]={by:p.fromId,name:p.from}; ST.boundBy[p.part].with=p.using||""; msg=p.part+" Bound (strength "+p.bstr+")"+bcBound(p)+heldBoundDrop(ST,p.part)+heldTargetDrop(ST,p.part); }
-    else if(p.type==="LEW"||p.type==="VIO"){ const R=ST.roll; R.zone=p.zone; R.src=p.type==="LEW"?"Lewd":"Violate"; const h=holeFor(p.zone); if(p.type==="VIO"&&h&&h in ST.pen&&!p.noPen){ const lim=Math.min(ST.penMax??6,/^Item:/.test(p.using||"")?5:9), was=ST.pen[h]|0; ST.pen[h]=Math.min(lim,was+1); ST.penBy=ST.penBy||{}; ST.penBy[h]={by:p.fromId,name:p.from,with:p.using||"Cock"}; msg=h+" penetration Stage "+ST.pen[h]+(was>=lim?" (held at the character's limit)":"")+" · "; { const AF=tabOf(p.fromId); if(AF&&/Arm/.test(p.using||"")&&(h==="Pussy"||h==="Ass")&&ST.pen[h]>=5&&regRule(AF,"fistDeep")&&!(ENC.fistDeep||[]).some(f=>f.t===TAB_ID(ST)&&f.hole===h)){ (ENC.fistDeep=ENC.fistDeep||[]).push({t:TAB_ID(ST),hole:h,side:sideOf(AF),by:p.fromId}); msg+="Fist Deep: +30 Violate (Cock / Tentacle) on this "+h+" for "+tabName(AF)+"'s team · "; } } } C=compute(ST); msg+=bcLewd(p); const A1=tabOf(p.fromId); if(A1&&p.type==="VIO"&&regRule(A1,"gSpot")&&(ST.pen.Pussy|0)>=4&&holeFor(p.zone)==="Pussy") ST.cur.sensMul=4; if(A1&&regRule(A1,"lewdHealing")) ST.cur.lewdHeal=1;
-      if(p.zone==="O"&&!p.sr&&!p.noSens&&!oralSensOk(ST,tabOf(p.fromId))){ p.noSens=1; p.oralNo=1; }   // Oral: no Pleasure or Sensitivity Roll (Base Mechanics)
-      if(p.gentle){ const n=C.dice.SEN; if(auto("sensPP")) ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+n); msg+="Gentle Lover: +"+n+" PP without a Sensitivity Roll"; } else if(p.noSens) msg+=p.oralNo?"Oral: no Pleasure or Sensitivity Roll":"Sensitivity Roll held back"; else { const kc=R.cloth; if(p.bareSkin) R.cloth="0"; if(p.noNegSens) ST.cur.noNegSens=1; const ex=(p.sensBonus|0); ST.cur.lastHit=p.total|0; if(p.ppX) ST.cur.ppX=p.ppX; if(p.sexDmgX){ ST.cur.sexDmgX=p.sexDmgX; ST.cur.manaX=(ST.cur.manaX??1)*p.sexDmgX; } if(p.sensCut) ST.cur.sensCut=p.sensCut; if(p.bloom) ST.cur.bloomX=1; if(p.barPen) ST.cur.barPenX=1; if(p.milker){ const lac=ST.status.some(s=>s.name==="Lactating"); const lj=lac&&!!regFirst("lactManaFree",ST); if(lac&&!lj) ST.cur.lactX=(ST.cur.lactX??1)*3; if(lj) msg+="Lajja: no Mana lost from Lactation · "; else if(regBoost(tabOf(p.fromId),"milkerLactates")){ if(!lac&&lactForce(ST)) lactCause(ST,"Milker Tentacle"); const r=rnd(25); ST.cur.mm=Math.max(0,ST.cur.mm-r); msg+="Milker Tentacle: Lactating, d25 = "+r+" Mana lost · "; } else if(lac) msg+="Milker Tentacle: Lactation Mana loss ×3 · "; } if(auto("corrTrack")) ST.cur.sensFrom=p.fromId; doSensRoll(ex,"from "+p.from); const s1=R.lastS?R.lastS.total:""; if((p.zone==="B"||p.zone==="N")&&ST.status.some(s=>s.name==="Lactating")){ const A=tabOf(p.fromId), mc=A?milkContact(A,ST,false):""; if(mc) msg+=mc.slice(3)+" · "; }   /* the sprayed Milk touches whoever stimulated them */ if(p.doubleSens){ if(p.ppX) ST.cur.ppX=p.ppX; doSensRoll(ex,"from "+p.from+" (second roll)"); } R.cloth=kc; msg+="Sensitivity Roll "+s1+(p.doubleSens?" and "+(R.lastS?R.lastS.total:""):"")+(ex?" (+"+ex+")":""); } openSec(ST,"s2"); }
-    else if(p.type==="CUR"){ msg=curseLanded(p); openSec(ST,"s8"); }
-    if(p.type==="VIO"&&p.pe) msg+=" · "+peLand(p);
-    if(p.type==="VIO"&&p.peIn){ const r=(ST.peApplied||[]).find(q=>q.id===p.peIn), h=holeFor(p.zone); if(r&&h&&h in ST.pen){ const mx=peMeta(BYKEY[r.key]).maxStage||6; r.stage=Math.min(mx,Math.max((r.stage|0)+1,ST.pen[h]|0)); ST.pen[h]=r.stage; msg+=" · "+BYKEY[r.key].n+" pushed to Stage "+r.stage+(r.stage>=mx?" (its Max Penetration Stage)":""); } }
-    if(S&&S.land){ const t=S.land(p); if(t) msg+=" · "+t; }
-    if((p.type==="LEW"||p.type==="VIO")&&ST.roll.lastS&&ST.roll.lastS.total>=56){ const A2=tabOf(p.fromId); if(A2&&regRule(A2,"levelDrain")&&!p.gentle&&!p.noSens&&!resCheck(ST,ST.roll.lastS.total,"Level Drain")){ ST.lvl.level=Math.max(1,ST.lvl.level-1); ST.cur.drained=(ST.cur.drained|0)+1; msg+=" · Level Drain: −1 Level (restored after battle)"; } }
-    if((p.type==="LEW"||p.type==="VIO")&&!wasDef){ C=compute(ST); if(defeatedNow(ST)) msg+=corrEvent(tabOf(p.fromId),4,"defeated "+tabName(ST)+" via rape"); }   // Corruption in play
-    msg+=onLanded(p,p._dealt|0);
-    { const A3=tabOf(p.fromId); if(A3&&A3!==ST&&["ATT","CUR","VIO"].includes(p.type)&&regRule(A3,"sadist")&&!(A3.ejac.refractory>0)) A3.prompts.push({id:uid(),title:"Sadist",text:"Your "+p.label+" landed: you may make one extra Lewd or Violate Roll for a Willing Ejaculation regardless of PP.",btns:[{label:"OK",fn:"none"}]}); }
-    if(p.imbue) p.imbue.forEach(n=>{ const I=IMBUE[n]; if(I&&I.land){ const t=I.land(p,p.dmg|0); if(t) msg+=" · "+t; } });
-    { const had=new Set(ST.status.map(s=>s.name));
-      if(p.imbue&&auto("elemStatus")) msg+=elemStatus(p);
-      if(p.pstat&&auto("elemStatus")) msg+=physStatusLand(p);
+      if (
+        (p.type === "ATT" || p.type === "SPELL") &&
+        !p.textSpell &&
+        !p.apb &&
+        !p.ignoreDN &&
+        !(p.imbue || []).some(n => /^Fulgur/.test(n)) &&
+        auto("recvMods") &&
+        d > 0 &&
+        dnOn()
+      ) {
+        const sd = C.stats.DNEG | 0;
+        const n = sd ? dnRoll("nat", sd) : 0;
+        if (sd) {
+          dnNote("Damage Negation stat", Math.min(n, d));
+          const was = d;
+          d = Math.max(0, d - n);
+          msg += "Damage Negation (d" + sd + dnTag("nat") + "): " + Math.min(n, was) + " negated · ";
+        }
+      }
+      const rd = p.ignoreDN
+        ? { d: d + ((p.type === "SPELL" ? C.stats.SDR : C.stats.PDR) | 0), txt: " (Fulgur: Damage Negation ignored)" }
+        : recvAdj(p.type, d, p);
+      d = rd.d;
+      const fh = fxOnHit(part, d);
+      d = fh[0];
+      rd.txt += fh[1];
+      const half = auto("recvMods") && !p.ignoreDN && !p.apb && C.cyber.parts.has(part) && CY_HALVE.test(part);
+      if (half) d = fl(d / 2);
+      {
+        const md = moreDamage(p, part, d);
+        d = md.d;
+        msg += md.txt;
+      }
+      if (isHordeT(ST) && !p.multi && !p.multiParts) {
+        const one = fl(C.maxOf(part) / Math.max(1, ST.enemy.members | 0));
+        if (d > one) {
+          msg += "(capped at one member\x27s " + part + " HP, " + one + ") ";
+          d = one;
+        }
+      }
+      const AC =
+        A0 && A0 !== ST && isAlly(A0, ST) && regRule(A0, "aggressiveCare") && p.pct != null && p.pct > 0.2
+          ? p.pct > 0.8
+            ? 4
+            : p.pct > 0.6
+              ? 3
+              : p.pct > 0.4
+                ? 2
+                : 1
+          : 0;
+      if (AC) {
+        const hl = d * AC;
+        ST.hp[part] = Math.min(C.maxOf(part), C.hpOf(part) + hl);
+        msg += part + " +" + hl + " HP (Aggressive Care: " + d + " × " + AC + ")";
+        d = 0;
+      } else {
+        ST.hp[part] = Math.max(0, C.hpOf(part) - d);
+        if (d || !p.trueDmg) msg += part + " −" + d + " HP" + rd.txt + (half ? " (cybernetic: halved)" : "");
+      }
+      p._dealt = d;
+      if (d > 0) msg += heldHitDrop(ST, part, p.blockItem, armored);
+      msg += heldTargetDrop(ST, part);
+      if (d > 0 && regRule(ST, "adaptive")) ST.cur.adaptPart = part;
+      (p.multiParts || [])
+        .filter(x => x !== part && C.parts.some(q => q.n === x))
+        .forEach(x => {
+          ST.hp[x] = Math.max(0, C.hpOf(x) - d);
+          msg += " · " + x + " −" + d + " HP";
+        });
+      if (p.trueDmg) {
+        C = compute(ST);
+        const tt = trueApply(p, part);
+        msg += msg ? tt : tt.slice(3);
+      }
+      msg += bcDamaged(p, part, p._dealt | 0) + moreAfterHit(p);
+      if (d > 0 && charged(ST) && A0 && regRule(A0, "staticBurst")) {
+        const g = groupOf(ST);
+        (g ? g.members.map(tabOf) : [])
+          .filter(x => x && x !== ST && isAlly(x, ST))
+          .forEach(x =>
+            addEffect(x, { name: "Static Burst", src: tabName(A0), mods: { OFF: -10, REACT: -10, RES: -10 }, turns: 1 })
+          );
+        msg += " · Static Burst on " + tabName(ST) + "'s group";
+      }
+      if (p.type === "ATT" && charged(ST)) msg += " · " + chargeDrop(TAB_ID(ST)) + " (Successful Attack)";
+      if (d > 0 && regRule(ST, "masochist") && !(ST.ejac.refractory > 0))
+        prompt_(
+          "Masochist",
+          "The hit lets you make a Lewd or Violate Roll for a Willing Ejaculation regardless of PP.",
+          [{ label: "OK", fn: "none" }]
+        );
+      if (ST.hp[part] <= 0) {
+        const sb = sustainBreak(ST, part + " at 0 HP");
+        if (sb) msg += " · " + sb;
+      }
+      const A = tabOf(p.fromId);
+      if (A) msg += penInterruptCheck(ST, A, p, d);
+      C = compute(ST);
+      if (ST.id.type === "Enemy" && C.hpOf("Main Body") <= 0 && regRule(ST, "avatar"))
+        msg += " · Avatar: not Defeated, its Traits are disabled";
+      else if (ST.id.type === "Enemy" && C.hpOf("Main Body") <= 0 && releaseAll(ST))
+        msg += " · defeated: lets go of everyone";
+    } else if (p.type === "GRA" && REG_N && regFirst("bindBlock", ST, p)) {
+      msg = regFirst("bindBlock", ST, p);
+    } else if (p.type === "GRA" && p.pe) {
+      msg = peLand(p) + heldTargetDrop(ST, p.part);
+    } else if (p.type === "GRA") {
+      ST.bound[p.part] = true;
+      ST.boundStr = ST.boundStr || {};
+      ST.boundStr[p.part] = p.bstr;
+      ST.boundBy = ST.boundBy || {};
+      ST.boundBy[p.part] = { by: p.fromId, name: p.from };
+      ST.boundBy[p.part].with = p.using || "";
+      msg =
+        p.part +
+        " Bound (strength " +
+        p.bstr +
+        ")" +
+        bcBound(p) +
+        heldBoundDrop(ST, p.part) +
+        heldTargetDrop(ST, p.part);
+    } else if (p.type === "LEW" || p.type === "VIO") {
+      const R = ST.roll;
+      R.zone = p.zone;
+      R.src = p.type === "LEW" ? "Lewd" : "Violate";
+      const h = holeFor(p.zone);
+      if (p.type === "VIO" && h && h in ST.pen && !p.noPen) {
+        const lim = Math.min(ST.penMax ?? 6, /^Item:/.test(p.using || "") ? 5 : 9),
+          was = ST.pen[h] | 0;
+        ST.pen[h] = Math.min(lim, was + 1);
+        ST.penBy = ST.penBy || {};
+        ST.penBy[h] = { by: p.fromId, name: p.from, with: p.using || "Cock" };
+        msg = h + " penetration Stage " + ST.pen[h] + (was >= lim ? " (held at the character's limit)" : "") + " · ";
+        {
+          const AF = tabOf(p.fromId);
+          if (
+            AF &&
+            /Arm/.test(p.using || "") &&
+            (h === "Pussy" || h === "Ass") &&
+            ST.pen[h] >= 5 &&
+            regRule(AF, "fistDeep") &&
+            !(ENC.fistDeep || []).some(f => f.t === TAB_ID(ST) && f.hole === h)
+          ) {
+            (ENC.fistDeep = ENC.fistDeep || []).push({ t: TAB_ID(ST), hole: h, side: sideOf(AF), by: p.fromId });
+            msg += "Fist Deep: +30 Violate (Cock / Tentacle) on this " + h + " for " + tabName(AF) + "'s team · ";
+          }
+        }
+      }
+      C = compute(ST);
+      msg += bcLewd(p);
+      const A1 = tabOf(p.fromId);
+      if (A1 && p.type === "VIO" && regRule(A1, "gSpot") && (ST.pen.Pussy | 0) >= 4 && holeFor(p.zone) === "Pussy")
+        ST.cur.sensMul = 4;
+      if (A1 && regRule(A1, "lewdHealing")) ST.cur.lewdHeal = 1;
+      if (p.zone === "O" && !p.sr && !p.noSens && !oralSensOk(ST, tabOf(p.fromId))) {
+        p.noSens = 1;
+        p.oralNo = 1;
+      } // Oral: no Pleasure or Sensitivity Roll (Base Mechanics)
+      if (p.gentle) {
+        const n = C.dice.SEN;
+        if (auto("sensPP")) ST.cur.pp = Math.min(C.ppMax, ST.cur.pp + n);
+        msg += "Gentle Lover: +" + n + " PP without a Sensitivity Roll";
+      } else if (p.noSens) msg += p.oralNo ? "Oral: no Pleasure or Sensitivity Roll" : "Sensitivity Roll held back";
+      else {
+        const kc = R.cloth;
+        if (p.bareSkin) R.cloth = "0";
+        if (p.noNegSens) ST.cur.noNegSens = 1;
+        const ex = p.sensBonus | 0;
+        ST.cur.lastHit = p.total | 0;
+        if (p.ppX) ST.cur.ppX = p.ppX;
+        if (p.sexDmgX) {
+          ST.cur.sexDmgX = p.sexDmgX;
+          ST.cur.manaX = (ST.cur.manaX ?? 1) * p.sexDmgX;
+        }
+        if (p.sensCut) ST.cur.sensCut = p.sensCut;
+        if (p.bloom) ST.cur.bloomX = 1;
+        if (p.barPen) ST.cur.barPenX = 1;
+        if (p.milker) {
+          const lac = ST.status.some(s => s.name === "Lactating");
+          const lj = lac && !!regFirst("lactManaFree", ST);
+          if (lac && !lj) ST.cur.lactX = (ST.cur.lactX ?? 1) * 3;
+          if (lj) msg += "Lajja: no Mana lost from Lactation · ";
+          else if (regBoost(tabOf(p.fromId), "milkerLactates")) {
+            if (!lac && lactForce(ST)) lactCause(ST, "Milker Tentacle");
+            const r = rnd(25);
+            ST.cur.mm = Math.max(0, ST.cur.mm - r);
+            msg += "Milker Tentacle: Lactating, d25 = " + r + " Mana lost · ";
+          } else if (lac) msg += "Milker Tentacle: Lactation Mana loss ×3 · ";
+        }
+        if (auto("corrTrack")) ST.cur.sensFrom = p.fromId;
+        doSensRoll(ex, "from " + p.from);
+        const s1 = R.lastS ? R.lastS.total : "";
+        if ((p.zone === "B" || p.zone === "N") && ST.status.some(s => s.name === "Lactating")) {
+          const A = tabOf(p.fromId),
+            mc = A ? milkContact(A, ST, false) : "";
+          if (mc) msg += mc.slice(3) + " · ";
+        }
+        /* the sprayed Milk touches whoever stimulated them */ if (p.doubleSens) {
+          if (p.ppX) ST.cur.ppX = p.ppX;
+          doSensRoll(ex, "from " + p.from + " (second roll)");
+        }
+        R.cloth = kc;
+        msg +=
+          "Sensitivity Roll " +
+          s1 +
+          (p.doubleSens ? " and " + (R.lastS ? R.lastS.total : "") : "") +
+          (ex ? " (+" + ex + ")" : "");
+      }
+      openSec(ST, "s2");
+    } else if (p.type === "CUR") {
+      msg = curseLanded(p);
+      openSec(ST, "s8");
+    }
+    if (p.type === "VIO" && p.pe) msg += " · " + peLand(p);
+    if (p.type === "VIO" && p.peIn) {
+      const r = (ST.peApplied || []).find(q => q.id === p.peIn),
+        h = holeFor(p.zone);
+      if (r && h && h in ST.pen) {
+        const mx = peMeta(BYKEY[r.key]).maxStage || 6;
+        r.stage = Math.min(mx, Math.max((r.stage | 0) + 1, ST.pen[h] | 0));
+        ST.pen[h] = r.stage;
+        msg +=
+          " · " +
+          BYKEY[r.key].n +
+          " pushed to Stage " +
+          r.stage +
+          (r.stage >= mx ? " (its Max Penetration Stage)" : "");
+      }
+    }
+    if (S && S.land) {
+      const t = S.land(p);
+      if (t) msg += " · " + t;
+    }
+    if ((p.type === "LEW" || p.type === "VIO") && ST.roll.lastS && ST.roll.lastS.total >= 56) {
+      const A2 = tabOf(p.fromId);
+      if (
+        A2 &&
+        regRule(A2, "levelDrain") &&
+        !p.gentle &&
+        !p.noSens &&
+        !resCheck(ST, ST.roll.lastS.total, "Level Drain")
+      ) {
+        ST.lvl.level = Math.max(1, ST.lvl.level - 1);
+        ST.cur.drained = (ST.cur.drained | 0) + 1;
+        msg += " · Level Drain: −1 Level (restored after battle)";
+      }
+    }
+    if ((p.type === "LEW" || p.type === "VIO") && !wasDef) {
+      C = compute(ST);
+      if (defeatedNow(ST)) msg += corrEvent(tabOf(p.fromId), 4, "defeated " + tabName(ST) + " via rape");
+    } // Corruption in play
+    msg += onLanded(p, p._dealt | 0);
+    {
+      const A3 = tabOf(p.fromId);
+      if (
+        A3 &&
+        A3 !== ST &&
+        ["ATT", "CUR", "VIO"].includes(p.type) &&
+        regRule(A3, "sadist") &&
+        !(A3.ejac.refractory > 0)
+      )
+        A3.prompts.push({
+          id: uid(),
+          title: "Sadist",
+          text:
+            "Your " +
+            p.label +
+            " landed: you may make one extra Lewd or Violate Roll for a Willing Ejaculation regardless of PP.",
+          btns: [{ label: "OK", fn: "none" }]
+        });
+    }
+    if (p.imbue)
+      p.imbue.forEach(n => {
+        const I = IMBUE[n];
+        if (I && I.land) {
+          const t = I.land(p, p.dmg | 0);
+          if (t) msg += " · " + t;
+        }
+      });
+    {
+      const had = new Set(ST.status.map(s => s.name));
+      if (p.imbue && auto("elemStatus")) msg += elemStatus(p);
+      if (p.pstat && auto("elemStatus")) msg += physStatusLand(p);
       // the attacker's inflicted calls: Status Effects this roll added (Bulldozed)
-      const nu=ST.status.map(s=>s.name).filter(n=>!had.has(n)), A4=tabOf(p.fromId); if(nu.length&&A4&&A4!==ST&&REG_N) msg+=regText(regFire("inflicted",A4,ST,nu,p)); }
-    delete ST.cur._apb; log("Accepted "+p.from+"'s "+p.label+" ("+p.total+")",msg); tellAttacker(p,"Accepted: "+msg); commit(); },
-  incNegate(el){ const p=takeIncoming(el.dataset.id); if(!p) return; log("Negated "+p.from+"'s "+p.label+" ("+p.total+")",""); tellAttacker(p,"Negated"); commit(); },
-  incDefend(el){ const L=ST.incoming||[]; const p=L.find(x=>x.id===el.dataset.id); if(!p) return; const k=el.dataset.k; const R=ST.roll;
+      const nu = ST.status.map(s => s.name).filter(n => !had.has(n)),
+        A4 = tabOf(p.fromId);
+      if (nu.length && A4 && A4 !== ST && REG_N) msg += regText(regFire("inflicted", A4, ST, nu, p));
+    }
+    delete ST.cur._apb;
+    log("Accepted " + p.from + "'s " + p.label + " (" + p.total + ")", msg);
+    tellAttacker(p, "Accepted: " + msg);
+    commit();
+  },
+  incNegate(el) {
+    const p = takeIncoming(el.dataset.id);
+    if (!p) return;
+    log("Negated " + p.from + "'s " + p.label + " (" + p.total + ")", "");
+    tellAttacker(p, "Negated");
+    commit();
+  },
+  incDefend(el) {
+    const L = ST.incoming || [];
+    const p = L.find(x => x.id === el.dataset.id);
+    if (!p) return;
+    const k = el.dataset.k;
+    const R = ST.roll;
     // a Broken Leg: Evading costs 1 AP
-    if(k==="EVA"&&ST.status.some(s=>s.name==="Broken"&&/Leg/.test(s.part||""))&&auto("abilityCost")){ if((ST.cur.ap|0)<1){ note("A Broken Leg: Evading costs 1 AP."); return; } ST.cur.ap--; log("Broken Leg","Evading costs 1 AP"); }
-    if(p.defDice&&p.defDice[k]===0){ log("✕ "+RNAME[k]+" disabled","its dice size went below d10 against "+p.from); commit(); return; }   // Inferiority
+    if (k === "EVA" && ST.status.some(s => s.name === "Broken" && /Leg/.test(s.part || "")) && auto("abilityCost")) {
+      if ((ST.cur.ap | 0) < 1) {
+        note("A Broken Leg: Evading costs 1 AP.");
+        return;
+      }
+      ST.cur.ap--;
+      log("Broken Leg", "Evading costs 1 AP");
+    }
+    if (p.defDice && p.defDice[k] === 0) {
+      log("✕ " + RNAME[k] + " disabled", "its dice size went below d10 against " + p.from);
+      commit();
+      return;
+    } // Inferiority
     // Indomitable: Resistance stands in for Evasion / Escape / Struggle (not when those are disabled); Attacks are met with its reaction instead
     // a Resistance Roll that costs AP (Spiral Pupils on Hypnotic Suggestion: p.resAP)
-    if(k==="RES"&&p.resAP&&auto("abilityCost")){ if((ST.cur.ap|0)<p.resAP){ note("Resisting this costs "+p.resAP+" AP."); return; } ST.cur.ap-=p.resAP; log("Resistance costs AP",p.resAP+" AP (Spiral Pupils)"); }
-    const indo=["EVA","ESC","STR"].includes(k)&&regRule(ST,"indomitable"); if(indo&&C.dice.disabled.has(k)){ log("✕ "+RNAME[k]+" disabled","Indomitable: Resistance can't stand in for it"); commit(); return; } if(indo&&k==="EVA"&&["ATT","SPELL"].includes(p.type)){ note("Indomitable doesn't dodge: use its reaction (Resistance negates the damage)."); return; }
-    const keep={type:R.type,part:R.part,vs:R.vs,override:R.override,ovr:R.ovr}; R.type=indo?"RES":k; R.vs=""; if(C.parts.some(x=>x.n===p.part)&&k==="ESC") R.part=p.part; if(p.defDice&&p.defDice[k]){ R.override=true; R.ovr=p.defDice[k]; } const prev=R.lastC; R.noBonus=k==="EVA"&&!!p.noEvaBonus; R.vsKind=defKinds(p); doCombatRoll(); delete R.noBonus; delete R.vsKind; Object.assign(R,keep);
-    if(R.lastC===prev){ commit(); return; } const t=evaHalfOf(p,k,R.lastC.total); let win=p.under?t<p.total:ST.id.type==="Enemy"?t>p.total:t>=p.total;
-    win=regReduce("defendResult",ST,win,p,k,R.lastC);
-    if(k==="EVA"&&!win) p.evaBot=!!R.lastC.bot;   // a failed Evasion in the bottom 20% (Roller Skates)
-    if(k==="BAR"){ LAST_BAR_COST=LAST_BAR_COST|0; const br=regReduce("barrierResult",ST,{win,txt:""},p,t); win=br.win; if(br.txt) log("Mana Barrier",br.txt.replace(/^ · /,"")); if(!win) p.barFail=1; }   // a lost Barrier: what follows is doubled (incAccept)
-    { const A0=tabOf(p.fromId), rv=[ST,A0].filter(x=>x&&fxFlag(x,"reverse")); if(rv.length%2){ win=!win; log(fxFlag(rv[0],"reverse").name,rv.map(tabName).join(", ")+": the contest's result is reversed"); } }   // a reverse effect on either side flips the contest
-    if(k==="EVA"&&!win&&regRule(ST,"swagger")&&(R.lastC.top||regRule(ST,"dwUpgrades")&&R.lastC.raw>fl(computeFor(ST).dice.EVA*0.6))){ win=true; log("Swagger","Top 20% Evasion: automatic success"); }
-    if(k==="EVA"&&p.type==="GRA"&&/Arm|Leg/.test(p.part)&&R.lastC.bot&&regRule(ST,"squeezingHug")){ const A=tabOf(p.fromId); if(A){ const lim=/Arm/.test(p.part)?/Arm/:/Leg/; computeFor(A).parts.filter(x=>lim.test(x.n)).forEach(x=>{ A.bound[x.n]=true; (A.boundBy=A.boundBy||{})[x.n]={by:TAB_ID(ST),name:tabName(ST)}; (A.boundStr=A.boundStr||{})[x.n]=50; }); log("Squeezing Hug",tabName(A)+"'s "+(/Arm/.test(p.part)?"Arms":"Legs")+" are Bound"); } }
-    { const need=p.resNeed||(p.clingy===2?3:2); if(win&&k==="RES"&&(p.clingy||p.resNeed)&&(p.res1|0)<need-1){ p.res1=(p.res1|0)+1; p.tried.push("Resistance "+t+" ("+p.res1+" of "+need+")"); log(p.resWhy||"Clingy Miasma",(need-p.res1)+" more successful Resistance Roll"+(need-p.res1>1?"s are":" is")+" needed"); commit(); return; } }
-    if(win){ takeIncoming(p.id); log("Defended against "+p.from+"'s "+p.label,RNAME[k]+" "+t+" vs "+p.total+": negated"+bcDefended(p,k)+moreDefended(p,k)+spRegain(ST,k==="EVA"?"dodged":k==="RES"&&R.lastC.top?"top-20 % Resistance Roll":"")); tellAttacker(p,"Contested with "+RNAME[k]+" "+t+": negated"); if(k==="EVA") offerCounter(p); }
-    else { p.tried.push(RNAME[k]+" "+t); (p.done=p.done||[]).push(k); log("Failed to contest "+p.from+"'s "+p.label,RNAME[k]+" "+t+" vs "+p.total); }
-    commit(); }
+    if (k === "RES" && p.resAP && auto("abilityCost")) {
+      if ((ST.cur.ap | 0) < p.resAP) {
+        note("Resisting this costs " + p.resAP + " AP.");
+        return;
+      }
+      ST.cur.ap -= p.resAP;
+      log("Resistance costs AP", p.resAP + " AP (Spiral Pupils)");
+    }
+    const indo = ["EVA", "ESC", "STR"].includes(k) && regRule(ST, "indomitable");
+    if (indo && C.dice.disabled.has(k)) {
+      log("✕ " + RNAME[k] + " disabled", "Indomitable: Resistance can't stand in for it");
+      commit();
+      return;
+    }
+    if (indo && k === "EVA" && ["ATT", "SPELL"].includes(p.type)) {
+      note("Indomitable doesn't dodge: use its reaction (Resistance negates the damage).");
+      return;
+    }
+    const keep = { type: R.type, part: R.part, vs: R.vs, override: R.override, ovr: R.ovr };
+    R.type = indo ? "RES" : k;
+    R.vs = "";
+    if (C.parts.some(x => x.n === p.part) && k === "ESC") R.part = p.part;
+    if (p.defDice && p.defDice[k]) {
+      R.override = true;
+      R.ovr = p.defDice[k];
+    }
+    const prev = R.lastC;
+    R.noBonus = k === "EVA" && !!p.noEvaBonus;
+    R.vsKind = defKinds(p);
+    doCombatRoll();
+    delete R.noBonus;
+    delete R.vsKind;
+    Object.assign(R, keep);
+    if (R.lastC === prev) {
+      commit();
+      return;
+    }
+    const t = evaHalfOf(p, k, R.lastC.total);
+    let win = p.under ? t < p.total : ST.id.type === "Enemy" ? t > p.total : t >= p.total;
+    win = regReduce("defendResult", ST, win, p, k, R.lastC);
+    if (k === "EVA" && !win) p.evaBot = !!R.lastC.bot; // a failed Evasion in the bottom 20% (Roller Skates)
+    if (k === "BAR") {
+      LAST_BAR_COST = LAST_BAR_COST | 0;
+      const br = regReduce("barrierResult", ST, { win, txt: "" }, p, t);
+      win = br.win;
+      if (br.txt) log("Mana Barrier", br.txt.replace(/^ · /, ""));
+      if (!win) p.barFail = 1;
+    } // a lost Barrier: what follows is doubled (incAccept)
+    {
+      const A0 = tabOf(p.fromId),
+        rv = [ST, A0].filter(x => x && fxFlag(x, "reverse"));
+      if (rv.length % 2) {
+        win = !win;
+        log(fxFlag(rv[0], "reverse").name, rv.map(tabName).join(", ") + ": the contest's result is reversed");
+      }
+    } // a reverse effect on either side flips the contest
+    if (
+      k === "EVA" &&
+      !win &&
+      regRule(ST, "swagger") &&
+      (R.lastC.top || (regRule(ST, "dwUpgrades") && R.lastC.raw > fl(computeFor(ST).dice.EVA * 0.6)))
+    ) {
+      win = true;
+      log("Swagger", "Top 20% Evasion: automatic success");
+    }
+    if (k === "EVA" && p.type === "GRA" && /Arm|Leg/.test(p.part) && R.lastC.bot && regRule(ST, "squeezingHug")) {
+      const A = tabOf(p.fromId);
+      if (A) {
+        const lim = /Arm/.test(p.part) ? /Arm/ : /Leg/;
+        computeFor(A)
+          .parts.filter(x => lim.test(x.n))
+          .forEach(x => {
+            A.bound[x.n] = true;
+            (A.boundBy = A.boundBy || {})[x.n] = { by: TAB_ID(ST), name: tabName(ST) };
+            (A.boundStr = A.boundStr || {})[x.n] = 50;
+          });
+        log("Squeezing Hug", tabName(A) + "'s " + (/Arm/.test(p.part) ? "Arms" : "Legs") + " are Bound");
+      }
+    }
+    {
+      const need = p.resNeed || (p.clingy === 2 ? 3 : 2);
+      if (win && k === "RES" && (p.clingy || p.resNeed) && (p.res1 | 0) < need - 1) {
+        p.res1 = (p.res1 | 0) + 1;
+        p.tried.push("Resistance " + t + " (" + p.res1 + " of " + need + ")");
+        log(
+          p.resWhy || "Clingy Miasma",
+          need - p.res1 + " more successful Resistance Roll" + (need - p.res1 > 1 ? "s are" : " is") + " needed"
+        );
+        commit();
+        return;
+      }
+    }
+    if (win) {
+      takeIncoming(p.id);
+      log(
+        "Defended against " + p.from + "'s " + p.label,
+        RNAME[k] +
+          " " +
+          t +
+          " vs " +
+          p.total +
+          ": negated" +
+          bcDefended(p, k) +
+          moreDefended(p, k) +
+          spRegain(ST, k === "EVA" ? "dodged" : k === "RES" && R.lastC.top ? "top-20 % Resistance Roll" : "")
+      );
+      tellAttacker(p, "Contested with " + RNAME[k] + " " + t + ": negated");
+      if (k === "EVA") offerCounter(p);
+    } else {
+      p.tried.push(RNAME[k] + " " + t);
+      (p.done = p.done || []).push(k);
+      log("Failed to contest " + p.from + "'s " + p.label, RNAME[k] + " " + t + " vs " + p.total);
+    }
+    commit();
+  }
 };

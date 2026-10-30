@@ -24,7 +24,16 @@ const git = (...a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" }).tr
   try {
     execFileSync("node", [path.join(wt, "build", "build.js")], { cwd: wt, stdio: "ignore" });
     const name = JSON.parse(fs.readFileSync(path.join(wt, "build", "version.json"), "utf8")).name;
-    fs.copyFileSync(path.join(wt, name + ".html"), BASE);
+    // the baseline's code in the current Prettier layout, so the tables (which compare function source) see only real changes:
+    // its own build runs on its code as committed (its build-time tools read that layout), then the formatted code replaces it
+    const appOf = () => { const b = fs.readFileSync(path.join(wt, "build", "build.js"), "utf8"), m = b.match(/const app=\[([^\]]+)\]/);
+      return JSON.parse("[" + m[1] + "]").map(f => fs.readFileSync(path.join(wt, "build", "src", f), "utf8")).join("\n"); };
+    let html = fs.readFileSync(path.join(wt, name + ".html"), "utf8"); const app0 = appOf();
+    for (const f of [".prettierrc.json", ".prettierignore"]) if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(wt, f));
+    execFileSync(process.execPath, [path.join(ROOT, "node_modules", "prettier", "bin", "prettier.cjs"), "--write", "--log-level", "warn", "build/src/**/*.js"], { cwd: wt, stdio: "ignore" });
+    const app1 = appOf();
+    if (app1 !== app0) { if (!html.includes(app0)) throw new Error("the baseline's code wasn't found in its HTML"); html = html.replace(app0, () => app1); }
+    fs.writeFileSync(BASE, html);
     await new Promise(r => setTimeout(r, 600));
     browser = await chromium.launch();
     const page = await browser.newPage(), errs = [];

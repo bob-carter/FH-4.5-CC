@@ -2,103 +2,355 @@
 // A clothing part can only be attacked while no worn, intact, non-displaced piece of a higher layer covers that body part
 // (shorts shield the panties under them). Dress Malfunction displaces a part (or a whole piece): it keeps its CD but stops
 // covering, exposing what is under it. Armor can't be displaced.
-const LAYER_RANK={Underwear:0,Outerwear:1,Overwear:2,Armor:2};
-const CLOTH_PEN={Head:-40,Shoulders:-5,"R Upper Arm":-5,"R Lower Arm":-5,"L Upper Arm":-5,"L Lower Arm":-5,Chest:0,Stomach:0,Genitalia:0,Ass:0,Hips:-10,"R Upper Leg":-10,"R Lower Leg":-10,"L Upper Leg":-10,"L Lower Leg":-10};
-function clothDisp(c,p){ return c.layer!=="Armor"&&!!(c.displaced||(c.parts[p]&&c.parts[p].disp)); }
-function clothBlocks(c,p){ return c.eq!==false&&!!c.parts[p]&&!clothDisp(c,p)&&(effCd(c,p)>0||!!(STYLES[styleOf(c)]||{}).covered); }
-function coveredBy(st,c,p){ const r=LAYER_RANK[c.layer]|0; return (st.clothes||[]).find(o=>o!==c&&(LAYER_RANK[o.layer]|0)>r&&clothBlocks(o,p))||null; }
-function clothAccessible(st,c,p){ return c.eq!==false&&!!c.parts[p]&&!coveredBy(st,c,p); }
-function accessibleParts(st,c){ return Object.keys(c.parts).filter(p=>clothAccessible(st,c,p)&&effCd(c,p)>0); }
-function partStatus(st,c,p){ if(c.eq===false) return "not worn"; if(effCd(c,p)<=0) return "destroyed"; const o=coveredBy(st,c,p); if(o) return "under "+o.name; return clothDisp(c,p)?"displaced":"outermost"; }
+const LAYER_RANK = { Underwear: 0, Outerwear: 1, Overwear: 2, Armor: 2 };
+const CLOTH_PEN = {
+  Head: -40,
+  Shoulders: -5,
+  "R Upper Arm": -5,
+  "R Lower Arm": -5,
+  "L Upper Arm": -5,
+  "L Lower Arm": -5,
+  Chest: 0,
+  Stomach: 0,
+  Genitalia: 0,
+  Ass: 0,
+  Hips: -10,
+  "R Upper Leg": -10,
+  "R Lower Leg": -10,
+  "L Upper Leg": -10,
+  "L Lower Leg": -10
+};
+function clothDisp(c, p) {
+  return c.layer !== "Armor" && !!(c.displaced || (c.parts[p] && c.parts[p].disp));
+}
+function clothBlocks(c, p) {
+  return (
+    c.eq !== false && !!c.parts[p] && !clothDisp(c, p) && (effCd(c, p) > 0 || !!(STYLES[styleOf(c)] || {}).covered)
+  );
+}
+function coveredBy(st, c, p) {
+  const r = LAYER_RANK[c.layer] | 0;
+  return (st.clothes || []).find(o => o !== c && (LAYER_RANK[o.layer] | 0) > r && clothBlocks(o, p)) || null;
+}
+function clothAccessible(st, c, p) {
+  return c.eq !== false && !!c.parts[p] && !coveredBy(st, c, p);
+}
+function accessibleParts(st, c) {
+  return Object.keys(c.parts).filter(p => clothAccessible(st, c, p) && effCd(c, p) > 0);
+}
+function partStatus(st, c, p) {
+  if (c.eq === false) return "not worn";
+  if (effCd(c, p) <= 0) return "destroyed";
+  const o = coveredBy(st, c, p);
+  if (o) return "under " + o.name;
+  return clothDisp(c, p) ? "displaced" : "outermost";
+}
 // hit every exposed part of a piece (or one part); returns the result messages
-function hitClothParts(c,parts,amt){ const out=[]; parts.forEach(p=>{ hitCloth(c,p,amt); out.push(ST.ui.lastHit); }); ST.ui.lastHit=out.join(" · "); return out; }
+function hitClothParts(c, parts, amt) {
+  const out = [];
+  parts.forEach(p => {
+    hitCloth(c, p, amt);
+    out.push(ST.ui.lastHit);
+  });
+  ST.ui.lastHit = out.join(" · ");
+  return out;
+}
 
 // The clothing an attack on body part p actually hits: the outermost reachable piece with CD left there.
 // A displaced piece is pulled aside, so whatever is under it takes the hit if there is something.
-function outerPieceAt(st,p){ const L=(st.clothes||[]).filter(c=>c.eq!==false&&c.parts[p]&&effCd(c,p)>0&&clothAccessible(st,c,p));
-  L.sort((a,b)=>(clothDisp(a,p)-clothDisp(b,p))||((LAYER_RANK[b.layer]|0)-(LAYER_RANK[a.layer]|0))); return L[0]||null; }
-function clothTargetParts(st){ return CLOTH_PARTS.filter(p=>st.simpleCloth?!!simpleTop(st,p):!!outerPieceAt(st,p)); }
-function clothPartLabel(st,p){ if(st.simpleCloth) return p+" · "+simpleTop(st,p)+" ("+(CLOTH_PEN[p]||0)+")"; const c=outerPieceAt(st,p); return p+" — "+c.name+" ("+effCd(c,p)+"/"+effMax(c,p)+" CD"+(clothDisp(c,p)?", displaced":"")+") · "+(CLOTH_PEN[p]||0); }
+function outerPieceAt(st, p) {
+  const L = (st.clothes || []).filter(
+    c => c.eq !== false && c.parts[p] && effCd(c, p) > 0 && clothAccessible(st, c, p)
+  );
+  L.sort((a, b) => clothDisp(a, p) - clothDisp(b, p) || (LAYER_RANK[b.layer] | 0) - (LAYER_RANK[a.layer] | 0));
+  return L[0] || null;
+}
+function clothTargetParts(st) {
+  return CLOTH_PARTS.filter(p => (st.simpleCloth ? !!simpleTop(st, p) : !!outerPieceAt(st, p)));
+}
+function clothPartLabel(st, p) {
+  if (st.simpleCloth) return p + " · " + simpleTop(st, p) + " (" + (CLOTH_PEN[p] || 0) + ")";
+  const c = outerPieceAt(st, p);
+  return (
+    p +
+    " — " +
+    c.name +
+    " (" +
+    effCd(c, p) +
+    "/" +
+    effMax(c, p) +
+    " CD" +
+    (clothDisp(c, p) ? ", displaced" : "") +
+    ") · " +
+    (CLOTH_PEN[p] || 0)
+  );
+}
 
 // ---- attacker controls (single target): aim at the body or at the clothing on a body part
-function canAimCloth(){ const t=ST.roll.type; return t==="ATT"||t.startsWith("SPELL:")||(t==="LEW"&&regRule(ST,"lewdAimsCloth")); }
-function clothAimControls(t){
-  const R=ST.roll; const ci=canAimCloth(), ii=canAimItem(t); if(!ci&&!ii) return "";
-  const opts=[["body","Their body"]].concat(ci?[["cloth",R.type==="LEW"?"Their clothing (Dress Malfunction)":"Their clothing"]]:[],ii?[["item","An item they carry"]]:[]);
-  if(!opts.some(o=>o[0]===R.vsAim)) R.vsAim="body";
-  let h=`<div><label>Aim at</label>${sel("roll.vsAim",opts,R.vsAim||"body")}</div>`;
-  if(R.vsAim==="item") return h+itemAimControls(t);
-  if(R.vsAim!=="cloth") return h;
-  const parts=clothTargetParts(t); if(!parts.includes(R.vsClothPart)) R.vsClothPart=parts[0]||"";
-  h+=`<div style="flex:2"><label>Clothing on body part</label>${parts.length?sel("roll.vsClothPart",parts.map(p=>[p,clothPartLabel(t,p)]),R.vsClothPart):'<input disabled value="Nothing is covered">'}</div>`;
-  if(parts.length&&!t.simpleCloth) h+=`<div class="shrink"><label>&nbsp;</label>${chk("roll.vsWhole",R.vsWhole,R.type==="LEW"?"Whole piece":"Total CD (whole piece)")}</div>`;
+function canAimCloth() {
+  const t = ST.roll.type;
+  return t === "ATT" || t.startsWith("SPELL:") || (t === "LEW" && regRule(ST, "lewdAimsCloth"));
+}
+function clothAimControls(t) {
+  const R = ST.roll;
+  const ci = canAimCloth(),
+    ii = canAimItem(t);
+  if (!ci && !ii) return "";
+  const opts = [["body", "Their body"]].concat(
+    ci ? [["cloth", R.type === "LEW" ? "Their clothing (Dress Malfunction)" : "Their clothing"]] : [],
+    ii ? [["item", "An item they carry"]] : []
+  );
+  if (!opts.some(o => o[0] === R.vsAim)) R.vsAim = "body";
+  let h = `<div><label>Aim at</label>${sel("roll.vsAim", opts, R.vsAim || "body")}</div>`;
+  if (R.vsAim === "item") return h + itemAimControls(t);
+  if (R.vsAim !== "cloth") return h;
+  const parts = clothTargetParts(t);
+  if (!parts.includes(R.vsClothPart)) R.vsClothPart = parts[0] || "";
+  h += `<div style="flex:2"><label>Clothing on body part</label>${
+    parts.length
+      ? sel(
+          "roll.vsClothPart",
+          parts.map(p => [p, clothPartLabel(t, p)]),
+          R.vsClothPart
+        )
+      : '<input disabled value="Nothing is covered">'
+  }</div>`;
+  if (parts.length && !t.simpleCloth)
+    h += `<div class="shrink"><label>&nbsp;</label>${chk("roll.vsWhole", R.vsWhole, R.type === "LEW" ? "Whole piece" : "Total CD (whole piece)")}</div>`;
   return h;
 }
-function clothAimNote(t){ const R=ST.roll; if(R.vsAim!=="cloth"||!canAimCloth()) return "";
-  const c=!t.simpleCloth&&R.vsClothPart?outerPieceAt(t,R.vsClothPart):null;
-  return `<div class="tiny muted" style="margin-top:2px">The attack lands on the outermost clothing on that body part${c?" (now: "+esc(c.name)+")":""}; what's underneath can only be hit once it's destroyed or displaced. ${R.vsWhole?"Total CD: every exposed part of that piece takes the hit (the rules reserve this for AOE and Omni attacks); no body-part penalty.":"Single-target: the body part's penalty applies."} ${R.type==="LEW"?"Dress Malfunction displaces it instead of damaging it (Armor can't be displaced).":"SP absorbs the hit first unless the target bypasses SP."}</div>`; }
+function clothAimNote(t) {
+  const R = ST.roll;
+  if (R.vsAim !== "cloth" || !canAimCloth()) return "";
+  const c = !t.simpleCloth && R.vsClothPart ? outerPieceAt(t, R.vsClothPart) : null;
+  return `<div class="tiny muted" style="margin-top:2px">The attack lands on the outermost clothing on that body part${c ? " (now: " + esc(c.name) + ")" : ""}; what's underneath can only be hit once it's destroyed or displaced. ${R.vsWhole ? "Total CD: every exposed part of that piece takes the hit (the rules reserve this for AOE and Omni attacks); no body-part penalty." : "Single-target: the body part's penalty applies."} ${R.type === "LEW" ? "Dress Malfunction displaces it instead of damaging it (Armor can't be displaced)." : "SP absorbs the hit first unless the target bypasses SP."}</div>`;
+}
 // Curse and Violate can't target a Covered body part (Base Mechanics, Covered & Exposed): the part it names when it is, else "".
 // Violate aims at a zone (its clothing part); Curse at a body part, Covered when all its clothing parts are (Main Body: Chest and
 // Stomach; an Arm or Leg: upper and lower); aimed at the clothing or an item, it isn't aiming at the body
 // slipping inside clothing (Base Mechanics, Covered & Exposed): the layers over a clothing part, −1 when Armor covers it
-function slipLayers(t,cp){ if(t.simpleCloth) return 0; const L=(t.clothes||[]).filter(c=>c.eq!==false&&c.parts&&c.parts[cp]&&effCd(c,cp)>0&&!clothDisp(c,cp)); return L.some(c=>c.layer==="Armor")?-1:L.length; }
-function coveredTarget(t,type){ const R=ST.roll; if(!t||t===ST||(type!=="CUR"&&type!=="VIO")) return ""; const cov=computeFor(t).cov.parts, on=p=>!!(cov[p]&&cov[p].covered);
-  if(type==="VIO"){ const z=R.vsZone||"P", p=ZONE_PART[z]; return z!=="NE"&&p&&on(p)?ZONENAME[z]:""; }
-  if(R.vsAim==="cloth"||R.vsAim==="item") return ""; const L=ARMOR_COVER[R.vsPart||"Main Body"]; return L&&L.every(on)?(R.vsPart||"Main Body"):""; }
-function clothAimPenalty(){ const R=ST.roll; if(R.vsAim!=="cloth"||!canAimCloth()) return null; return R.vsWhole?0:(CLOTH_PEN[R.vsClothPart]||0); }
-function clothPayload(t){ const R=ST.roll; if(R.vsAim!=="cloth"||!canAimCloth()||!R.vsClothPart) return null;
-  const c=t.simpleCloth?null:outerPieceAt(t,R.vsClothPart);
-  return {simple:!!t.simpleCloth,part:R.vsClothPart,whole:!t.simpleCloth&&!!R.vsWhole,dress:R.type==="LEW",name:t.simpleCloth?(simpleTop(t,R.vsClothPart)||"clothing"):(c?c.name:"clothing")}; }
-function clothOutText(p){ const k=p.cloth; const where=k.whole?"every exposed part of the clothing on "+k.part+" ("+k.name+")":"the clothing on "+k.part+" ("+k.name+")";
-  return k.dress?"Dress Malfunction: "+where+" displaced":(p.dmg|0)+" damage to "+where+" (SP absorbs it first)"; }
-// defender accepts a roll aimed at the clothing on a body part (resolved against what covers it now)
-function clothAccept(p){ const k=p.cloth;
-  if(k.simple){ const L=simpleTop(ST,k.part); if(!L) return k.part+" is no longer covered"; ST.simple[L]=ST.simple[L]||{};
-    if(k.dress){ ST.simple[L][k.part]="Removed"; return L+" on "+k.part+" displaced (marked Removed)"; }
-    if(ST.cur.sp>0&&!ST.ui.hitDirect){ const b=ST.cur.sp; ST.cur.sp=Math.max(0,b-(p.dmg|0)); let x=""; const A=tabOf(p.fromId); if(A&&regRule(ST,"fauxPas")){ const n=b-ST.cur.sp; const n2=n*(regBoost(ST,"fauxPasDouble")?2:1); A.cur.sp=Math.max(0,A.cur.sp-n2); x=" · Social Faux Pas: "+p.from+" −"+n2+" SP"; } return "SP "+b+"→"+ST.cur.sp+" absorbed the hit"+x; }
-    ST.simple[L][k.part]="Destroyed"; return L+" on "+k.part+" Destroyed"; }
-  const c=outerPieceAt(ST,k.part); if(!c) return "Nothing covers "+k.part+" any more";
-  if(k.dress){ if(c.layer==="Armor") return "Armor can't be displaced"; const P=k.whole?accessibleParts(ST,c):[k.part]; P.forEach(pp=>c.parts[pp].disp=true); return c.name+" displaced ("+P.join(", ")+")"; }
-  HIT_FROM=p; try{
-    return hitClothParts(c,k.whole?accessibleParts(ST,c):[k.part],p.dmg|0).join(" · "); } finally{ HIT_FROM=null; }
+function slipLayers(t, cp) {
+  if (t.simpleCloth) return 0;
+  const L = (t.clothes || []).filter(
+    c => c.eq !== false && c.parts && c.parts[cp] && effCd(c, cp) > 0 && !clothDisp(c, cp)
+  );
+  return L.some(c => c.layer === "Armor") ? -1 : L.length;
 }
-let HIT_FROM=null; // the incoming roll currently hitting clothing (set by clothAccept)
+function coveredTarget(t, type) {
+  const R = ST.roll;
+  if (!t || t === ST || (type !== "CUR" && type !== "VIO")) return "";
+  const cov = computeFor(t).cov.parts,
+    on = p => !!(cov[p] && cov[p].covered);
+  if (type === "VIO") {
+    const z = R.vsZone || "P",
+      p = ZONE_PART[z];
+    return z !== "NE" && p && on(p) ? ZONENAME[z] : "";
+  }
+  if (R.vsAim === "cloth" || R.vsAim === "item") return "";
+  const L = ARMOR_COVER[R.vsPart || "Main Body"];
+  return L && L.every(on) ? R.vsPart || "Main Body" : "";
+}
+function clothAimPenalty() {
+  const R = ST.roll;
+  if (R.vsAim !== "cloth" || !canAimCloth()) return null;
+  return R.vsWhole ? 0 : CLOTH_PEN[R.vsClothPart] || 0;
+}
+function clothPayload(t) {
+  const R = ST.roll;
+  if (R.vsAim !== "cloth" || !canAimCloth() || !R.vsClothPart) return null;
+  const c = t.simpleCloth ? null : outerPieceAt(t, R.vsClothPart);
+  return {
+    simple: !!t.simpleCloth,
+    part: R.vsClothPart,
+    whole: !t.simpleCloth && !!R.vsWhole,
+    dress: R.type === "LEW",
+    name: t.simpleCloth ? simpleTop(t, R.vsClothPart) || "clothing" : c ? c.name : "clothing"
+  };
+}
+function clothOutText(p) {
+  const k = p.cloth;
+  const where = k.whole
+    ? "every exposed part of the clothing on " + k.part + " (" + k.name + ")"
+    : "the clothing on " + k.part + " (" + k.name + ")";
+  return k.dress
+    ? "Dress Malfunction: " + where + " displaced"
+    : (p.dmg | 0) + " damage to " + where + " (SP absorbs it first)";
+}
+// defender accepts a roll aimed at the clothing on a body part (resolved against what covers it now)
+function clothAccept(p) {
+  const k = p.cloth;
+  if (k.simple) {
+    const L = simpleTop(ST, k.part);
+    if (!L) return k.part + " is no longer covered";
+    ST.simple[L] = ST.simple[L] || {};
+    if (k.dress) {
+      ST.simple[L][k.part] = "Removed";
+      return L + " on " + k.part + " displaced (marked Removed)";
+    }
+    if (ST.cur.sp > 0 && !ST.ui.hitDirect) {
+      const b = ST.cur.sp;
+      ST.cur.sp = Math.max(0, b - (p.dmg | 0));
+      let x = "";
+      const A = tabOf(p.fromId);
+      if (A && regRule(ST, "fauxPas")) {
+        const n = b - ST.cur.sp;
+        const n2 = n * (regBoost(ST, "fauxPasDouble") ? 2 : 1);
+        A.cur.sp = Math.max(0, A.cur.sp - n2);
+        x = " · Social Faux Pas: " + p.from + " −" + n2 + " SP";
+      }
+      return "SP " + b + "→" + ST.cur.sp + " absorbed the hit" + x;
+    }
+    ST.simple[L][k.part] = "Destroyed";
+    return L + " on " + k.part + " Destroyed";
+  }
+  const c = outerPieceAt(ST, k.part);
+  if (!c) return "Nothing covers " + k.part + " any more";
+  if (k.dress) {
+    if (c.layer === "Armor") return "Armor can't be displaced";
+    const P = k.whole ? accessibleParts(ST, c) : [k.part];
+    P.forEach(pp => (c.parts[pp].disp = true));
+    return c.name + " displaced (" + P.join(", ") + ")";
+  }
+  HIT_FROM = p;
+  try {
+    return hitClothParts(c, k.whole ? accessibleParts(ST, c) : [k.part], p.dmg | 0).join(" · ");
+  } finally {
+    HIT_FROM = null;
+  }
+}
+let HIT_FROM = null; // the incoming roll currently hitting clothing (set by clothAccept)
 // Social Faux Pas: whoever drains their SP loses the same amount
-function fauxPas(n){ const A=HIT_FROM&&tabOf(HIT_FROM.fromId); if(!A||!n||!regRule(ST,"fauxPas")) return ""; const n2=n*(regBoost(ST,"fauxPasDouble")?2:1); A.cur.sp=Math.max(0,A.cur.sp-n2); return " · Social Faux Pas: "+HIT_FROM.from+" −"+n2+" SP"; }
-const CLOTHAIM_ACT={
-  fixDisplaced(el){ const c=ST.clothes[+el.dataset.i]; if(!c) return; c.displaced=false; for(const p in c.parts) delete c.parts[p].disp; if(ST.cur.ap>0) ST.cur.ap--; log("Clothing fixed",c.name+" put back in place · −1 AP"); commit(); }
+function fauxPas(n) {
+  const A = HIT_FROM && tabOf(HIT_FROM.fromId);
+  if (!A || !n || !regRule(ST, "fauxPas")) return "";
+  const n2 = n * (regBoost(ST, "fauxPasDouble") ? 2 : 1);
+  A.cur.sp = Math.max(0, A.cur.sp - n2);
+  return " · Social Faux Pas: " + HIT_FROM.from + " −" + n2 + " SP";
+}
+const CLOTHAIM_ACT = {
+  fixDisplaced(el) {
+    const c = ST.clothes[+el.dataset.i];
+    if (!c) return;
+    c.displaced = false;
+    for (const p in c.parts) delete c.parts[p].disp;
+    if (ST.cur.ap > 0) ST.cur.ap--;
+    log("Clothing fixed", c.name + " put back in place · −1 AP");
+    commit();
+  }
 };
 
 // ---- items as targets (Base Mechanics p.41): any item in their possession can be Attacked at −20 (records add other targets and penalties:
 // itemTargets, Gemstone Host −50); the holder defends with their usual Evasion; a Dropped item is hit without a roll. Damage lowers its OD
 // (an imbue's itemX multiplies it: Incendium ×2); at 0 OD it is Destroyed (unequipped, unusable until repaired). The item's own record
 // can react (itemHit: Hardening Glue bursts, a Grapple takes off one Pasty)
-const ITEM_AIM_PEN=-20;
+const ITEM_AIM_PEN = -20;
 // item.noAim (a value or a function (st, o)): it can't be aimed at (Cufflink; Eyewear under an Enclosed Helmet; loaded Special Ammo)
-const itemNoAim=(st,o)=>{ const n=itemRec(BYKEY[o.key]).noAim; return typeof n==="function"?!!n(st,o):!!n; };
+const itemNoAim = (st, o) => {
+  const n = itemRec(BYKEY[o.key]).noAim;
+  return typeof n === "function" ? !!n(st, o) : !!n;
+};
 // an equipped Unique Item (given by an entry; the Gemstone): Item Proficiency moves the penalty by half Max SP (the holder's when
 // proficient, the attacker's on a skill issue)
-function itemAimList(t){ const G=pileOwn(t); const L=(t.items||[]).concat(G).filter(o=>BYKEY[o.key]&&!o.hidden&&!o.stored&&!itemNoAim(t,o)).map(o=>{ const ip=itemProps(BYKEY[o.key],o), od=o.od??ip.od, dr=!!o.dropped||G.includes(o); return {id:o.id,label:itemName(o)+(od!=null?" ("+od+"/"+ip.od+" OD)":"")+(dr?" · dropped":"")+(o.broken?" · destroyed":""),pen:dr?0:ITEM_AIM_PEN,dropped:dr,unique:!!o.unique&&!!o.eq}; });
-  const all=REG_N?L.concat(...regFire("itemTargets",t).filter(Array.isArray)):L, s=ipState(t);
-  if(s.pro.has("Unique")||s.bad.has("Unique")) all.forEach(x=>{ if(!x.unique||x.dropped) return; if(s.pro.has("Unique")) x.pen-=fl((computeFor(t).stats.SP|0)/2); if(s.bad.has("Unique")) x.pen+=fl((computeFor(ST).stats.SP|0)/2); });
-  return all; }
-function canAimItem(t){ const k=ST.roll.type||""; return !!t&&(k==="ATT"||k==="GRA"||k.startsWith("SPELL:"))&&itemAimList(t).length>0; }
-function itemAimControls(t){ const R=ST.roll, L=itemAimList(t); if(!L.some(x=>x.id===R.vsItem)) R.vsItem=(L[0]||{}).id||"";
-  const x=L.find(y=>y.id===R.vsItem); return `<div style="flex:2"><label>Item</label>${sel("roll.vsItem",L.map(y=>[y.id,y.label+" · "+y.pen]),R.vsItem)}</div>${x&&x.dropped?'<div class="tiny muted" style="flex-basis:100%">Dropped: hit without a roll.</div>':""}`; }
-function itemAimPenalty(){ const R=ST.roll, T=rollTargets(); if(R.vsAim!=="item"||T.length!==1||!canAimItem(T[0])) return null; const x=itemAimList(T[0]).find(y=>y.id===R.vsItem); return x?x.pen:null; }
-function itemPayload(t){ const R=ST.roll; if(R.vsAim!=="item"||!canAimItem(t)) return null; const x=itemAimList(t).find(y=>y.id===R.vsItem); return x?{id:x.id,name:x.label.replace(/ \(.*$/,""),dropped:x.dropped}:null; }
+function itemAimList(t) {
+  const G = pileOwn(t);
+  const L = (t.items || [])
+    .concat(G)
+    .filter(o => BYKEY[o.key] && !o.hidden && !o.stored && !itemNoAim(t, o))
+    .map(o => {
+      const ip = itemProps(BYKEY[o.key], o),
+        od = o.od ?? ip.od,
+        dr = !!o.dropped || G.includes(o);
+      return {
+        id: o.id,
+        label:
+          itemName(o) +
+          (od != null ? " (" + od + "/" + ip.od + " OD)" : "") +
+          (dr ? " · dropped" : "") +
+          (o.broken ? " · destroyed" : ""),
+        pen: dr ? 0 : ITEM_AIM_PEN,
+        dropped: dr,
+        unique: !!o.unique && !!o.eq
+      };
+    });
+  const all = REG_N ? L.concat(...regFire("itemTargets", t).filter(Array.isArray)) : L,
+    s = ipState(t);
+  if (s.pro.has("Unique") || s.bad.has("Unique"))
+    all.forEach(x => {
+      if (!x.unique || x.dropped) return;
+      if (s.pro.has("Unique")) x.pen -= fl((computeFor(t).stats.SP | 0) / 2);
+      if (s.bad.has("Unique")) x.pen += fl((computeFor(ST).stats.SP | 0) / 2);
+    });
+  return all;
+}
+function canAimItem(t) {
+  const k = ST.roll.type || "";
+  return !!t && (k === "ATT" || k === "GRA" || k.startsWith("SPELL:")) && itemAimList(t).length > 0;
+}
+function itemAimControls(t) {
+  const R = ST.roll,
+    L = itemAimList(t);
+  if (!L.some(x => x.id === R.vsItem)) R.vsItem = (L[0] || {}).id || "";
+  const x = L.find(y => y.id === R.vsItem);
+  return `<div style="flex:2"><label>Item</label>${sel(
+    "roll.vsItem",
+    L.map(y => [y.id, y.label + " · " + y.pen]),
+    R.vsItem
+  )}</div>${x && x.dropped ? '<div class="tiny muted" style="flex-basis:100%">Dropped: hit without a roll.</div>' : ""}`;
+}
+function itemAimPenalty() {
+  const R = ST.roll,
+    T = rollTargets();
+  if (R.vsAim !== "item" || T.length !== 1 || !canAimItem(T[0])) return null;
+  const x = itemAimList(T[0]).find(y => y.id === R.vsItem);
+  return x ? x.pen : null;
+}
+function itemPayload(t) {
+  const R = ST.roll;
+  if (R.vsAim !== "item" || !canAimItem(t)) return null;
+  const x = itemAimList(t).find(y => y.id === R.vsItem);
+  return x ? { id: x.id, name: x.label.replace(/ \(.*$/, ""), dropped: x.dropped } : null;
+}
 // a Dropped item is hit without a roll: nothing defends it
-const itemAimDef=P=>{ if(P.item&&P.item.dropped){ P.def=[]; P.label+=" (Dropped item: no roll)"; } };
+const itemAimDef = P => {
+  if (P.item && P.item.dropped) {
+    P.def = [];
+    P.label += " (Dropped item: no roll)";
+  }
+};
 // the defender accepts a roll aimed at one of their items
-function itemAccept(p){ const k=p.item, A=tabOf(p.fromId);
-  { const t=REG_N&&regFirst("itemTargetHit",ST,p,A); if(t) return t; }
-  const o=ST.items.find(x=>x.id===k.id)||pileFind(ST,k.id); if(!o) return k.name+" is no longer there"; const e=BYKEY[o.key], R=REGS[e.n], ip=itemProps(e,o);
-  const own=R&&typeof R.itemHit==="function"?regSafe(R,"itemHit",()=>R.itemHit(ST,o,A,p)):""; if(own&&own.done) return own.txt;
-  if(p.type==="GRA") return (own&&own.txt)||"Grapple on "+itemName(o)+": no effect";
-  const x=(p.imbue||[]).reduce((m,n)=>m*((IMBUE[n]&&IMBUE[n].itemX)||1),1); let d=fl((p.dmg|0)*x); if(ip.od==null) return itemName(o)+" has no OD"+(own&&own.txt?" · "+own.txt:"");
-  const hm=ST.id.type==="Enemy"&&ST.enemy&&ST.enemy.horde?Math.max(1,ST.enemy.members|0):1, mx=ip.od*hm;   // a Horde's item OD × members
-  if(hm>1&&!p.multi&&!p.multiParts&&d>ip.od) d=ip.od;   // a Single-Target hit takes one copy's OD at most
-  const was=o.od??mx; o.od=Math.max(0,was-d); let t=itemName(o)+" −"+d+" OD"+(x!==1?" (×"+x+")":"")+" ("+o.od+"/"+mx+")";
-  if(o.od<=0&&!o.broken){ o.broken=1; const dx=itemEvent(ST,o,"destroyed"); if(o.eq){ o.eq=false; itemEvent(ST,o,"unequip"); } t+=" · Destroyed (unusable until repaired)"+(dx?" · "+dx:""); }
-  if(d>0&&o.eq&&!o.dropped&&isHeldItem(o)&&!itemIs(o,"shield")) t+=" · "+heldDropOne(ST,o,"hit");
-  return t+(own&&own.txt?" · "+own.txt:""); }
+function itemAccept(p) {
+  const k = p.item,
+    A = tabOf(p.fromId);
+  {
+    const t = REG_N && regFirst("itemTargetHit", ST, p, A);
+    if (t) return t;
+  }
+  const o = ST.items.find(x => x.id === k.id) || pileFind(ST, k.id);
+  if (!o) return k.name + " is no longer there";
+  const e = BYKEY[o.key],
+    R = REGS[e.n],
+    ip = itemProps(e, o);
+  const own = R && typeof R.itemHit === "function" ? regSafe(R, "itemHit", () => R.itemHit(ST, o, A, p)) : "";
+  if (own && own.done) return own.txt;
+  if (p.type === "GRA") return (own && own.txt) || "Grapple on " + itemName(o) + ": no effect";
+  const x = (p.imbue || []).reduce((m, n) => m * ((IMBUE[n] && IMBUE[n].itemX) || 1), 1);
+  let d = fl((p.dmg | 0) * x);
+  if (ip.od == null) return itemName(o) + " has no OD" + (own && own.txt ? " · " + own.txt : "");
+  const hm = ST.id.type === "Enemy" && ST.enemy && ST.enemy.horde ? Math.max(1, ST.enemy.members | 0) : 1,
+    mx = ip.od * hm; // a Horde's item OD × members
+  if (hm > 1 && !p.multi && !p.multiParts && d > ip.od) d = ip.od; // a Single-Target hit takes one copy's OD at most
+  const was = o.od ?? mx;
+  o.od = Math.max(0, was - d);
+  let t = itemName(o) + " −" + d + " OD" + (x !== 1 ? " (×" + x + ")" : "") + " (" + o.od + "/" + mx + ")";
+  if (o.od <= 0 && !o.broken) {
+    o.broken = 1;
+    const dx = itemEvent(ST, o, "destroyed");
+    if (o.eq) {
+      o.eq = false;
+      itemEvent(ST, o, "unequip");
+    }
+    t += " · Destroyed (unusable until repaired)" + (dx ? " · " + dx : "");
+  }
+  if (d > 0 && o.eq && !o.dropped && isHeldItem(o) && !itemIs(o, "shield")) t += " · " + heldDropOne(ST, o, "hit");
+  return t + (own && own.txt ? " · " + own.txt : "");
+}

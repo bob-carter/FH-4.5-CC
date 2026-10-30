@@ -1,104 +1,346 @@
 // ======================= REGISTRY: SHARED HELPERS =======================
 // Small helpers several records use. Entry-specific helpers sit above their record in the book files.
-const recOf=(st,n)=>st.chars.concat(st.traits).find(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].n===n);
+const recOf = (st, n) => st.chars.concat(st.traits).find(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n);
 // a Fallen Magical Girl: Magical Girl Transformation at its Fallen tier (there is no entry of that name)
-const fallenMG=st=>{ const o=recOf(st,"Magical Girl Transformation"); return !!o&&(o.tier|0)===1; };
+const fallenMG = st => {
+  const o = recOf(st, "Magical Girl Transformation");
+  return !!o && (o.tier | 0) === 1;
+};
 // Clawed Feet: Dangerous Claws of the Feet (or Both) type (there is no entry of that name)
-const clawedFeet=st=>{ const o=recOf(st,"Dangerous Claws"); return !!o&&/^(Feet|Both)/.test((tierOf(BYKEY[o.key],o,1)||[""])[0]); };
+const clawedFeet = st => {
+  const o = recOf(st, "Dangerous Claws");
+  return !!o && /^(Feet|Both)/.test((tierOf(BYKEY[o.key], o, 1) || [""])[0]);
+};
 // an entry's inc list: an entry name, a group of entries (Sanitization), a modification on one of their items
 // (Power Armor Upgrade) or "Cybernetics: <group> Mod" (any Mod of that group installed)
-function incHas(st,n){ if(hasName(st,n)) return true; if(st.bc.some(o=>BYKEY[o.key]&&BYKEY[o.key].n===n)) return true; if(n.startsWith("group:")) return ownsAny(st,[n]); if(n.includes(": ")&&typeof ownsAny==="function"&&ownsAny(st,[n])) return true;
-  if(st.chars.concat(st.traits).some(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].g===n)) return true;
-  if(st.items.concat(st.clothes||[]).some(o=>(o.mods||[]).some(m=>m&&m.n===n))) return true;
-  const m=n.match(/^Cybernetics: (\w+) Mod$/); if(m){ const o=recOf(st,"Cybernetics"); const cy=o?(advOf(o,BYKEY[o.key]).cy||{}):{}; return Object.entries(cy).some(([k,v])=>(v|0)>0&&k.split("|")[1]===m[1]); }
-  return false; }
+function incHas(st, n) {
+  if (hasName(st, n)) return true;
+  if (st.bc.some(o => BYKEY[o.key] && BYKEY[o.key].n === n)) return true;
+  if (n.startsWith("group:")) return ownsAny(st, [n]);
+  if (n.includes(": ") && typeof ownsAny === "function" && ownsAny(st, [n])) return true;
+  if (st.chars.concat(st.traits).some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].g === n)) return true;
+  if (st.items.concat(st.clothes || []).some(o => (o.mods || []).some(m => m && m.n === n))) return true;
+  const m = n.match(/^Cybernetics: (\w+) Mod$/);
+  if (m) {
+    const o = recOf(st, "Cybernetics");
+    const cy = o ? advOf(o, BYKEY[o.key]).cy || {} : {};
+    return Object.entries(cy).some(([k, v]) => (v | 0) > 0 && k.split("|")[1] === m[1]);
+  }
+  return false;
+}
 // Items (Item registry plan): the record's static `item` properties, and lookups by name over the equipped copies
-function itemRec(e){ const R=e&&REGS[e.n]; return (R&&R.item)||{}; }
-function itemIs(o,flag){ return !!itemRec(o&&BYKEY[o.key])[flag]; }
-function itemsNamed(st,n){ return (st.items||[]).filter(o=>itemActive(o)&&BYKEY[o.key].n===n); }
-function hasItem(st,n){ return itemsNamed(st,n).length>0; }
-function itemCount(st,n){ return itemsNamed(st,n).reduce((a,o)=>a+(o.qty||1),0); }
+function itemRec(e) {
+  const R = e && REGS[e.n];
+  return (R && R.item) || {};
+}
+function itemIs(o, flag) {
+  return !!itemRec(o && BYKEY[o.key])[flag];
+}
+function itemsNamed(st, n) {
+  return (st.items || []).filter(o => itemActive(o) && BYKEY[o.key].n === n);
+}
+function hasItem(st, n) {
+  return itemsNamed(st, n).length > 0;
+}
+function itemCount(st, n) {
+  return itemsNamed(st, n).reduce((a, o) => a + (o.qty || 1), 0);
+}
 // the Item that plays a role (found:"weapon" …) for code that hands one out
-function itemFor(role){ const n=Object.keys(REGS).find(k=>REGS[k].item&&REGS[k].item.found===role); return n||""; }
+function itemFor(role) {
+  const n = Object.keys(REGS).find(k => REGS[k].item && REGS[k].item.found === role);
+  return n || "";
+}
 // does a record do anything the sheet runs (not only static Item properties)? "By hand" is offered only then
-function regActs(R){ return !!R&&Object.keys(R).some(k=>!["name","order","orders","note","item","proficiency","boosts","boostKey"].includes(k)); }
+function regActs(R) {
+  return (
+    !!R &&
+    Object.keys(R).some(
+      k => !["name", "order", "orders", "note", "item", "proficiency", "boosts", "boostKey"].includes(k)
+    )
+  );
+}
 // an Item's own events and Use (only its own record; "by hand" skips them)
 // o.vanish (materialized: Armory Creation): dropped, unequipped or destroyed, it is gone for good
-function itemEvent(st,o,ev,...a){ if(!o||o.manual) return; if(o.vanish&&["unequip","dropped","destroyed"].includes(ev)){ const i=st.items.indexOf(o); if(i>=0) st.items.splice(i,1); return itemName(o)+" vanishes (materialized)"; } const e=BYKEY[o.key]||{}, R=REGS[e.n]; if(!R) return; if(typeof R[ev]==="function") return regSafe(R,ev,()=>R[ev](st,o,...a));
+function itemEvent(st, o, ev, ...a) {
+  if (!o || o.manual) return;
+  if (o.vanish && ["unequip", "dropped", "destroyed"].includes(ev)) {
+    const i = st.items.indexOf(o);
+    if (i >= 0) st.items.splice(i, 1);
+    return itemName(o) + " vanishes (materialized)";
+  }
+  const e = BYKEY[o.key] || {},
+    R = REGS[e.n];
+  if (!R) return;
+  if (typeof R[ev] === "function") return regSafe(R, ev, () => R[ev](st, o, ...a));
 }
-const recsOf=(st,n)=>st.chars.concat(st.traits).filter(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].n===n);
-const condLabel=(o,start)=>{ const e=BYKEY[o.key]; const c=entryConds(e,o,false).find(c=>c[0].startsWith(start)); return c?c[0]:null; };
-const setCond=(o,start,v)=>{ const l=condLabel(o,start); if(!l) return; o.c=o.c||{}; o.c[l]=!!v; };
-const zoneCovered=(st,z)=>{ const c=computeFor(st).cov.parts[ZONE_PART[z]]; return !!(c&&c.covered)&&!(z==="CK"&&c.onlyBy==="Pasties"); };   // Pasties cover the Pussy / Clit, not the Cock
-const elemOf=n=>String(n).split(":")[0].trim();
-const DICE_STEPS=[200,100,75,50,25,10];
-const diceDown=(d,n)=>{ let i=DICE_STEPS.indexOf(d); if(i<0) i=DICE_STEPS.findIndex(x=>x<=d); i+=n; return i>=DICE_STEPS.length?0:DICE_STEPS[i]; };
-const ALL_ROLLS=["ATT","GRA","LEW","CUR","VIO","EVA","ESC","STR","RES","BAR","SHD"];
-const ROLL_KEY=/^(ATT|GRA|LEW|CUR|VIO|EVA|ESC|STR|RES|BAR|SHD|OFF|REACT|C5|CORE)$/;
-const isRollMod=k=>{ const p=parseKey(k); return p.op==="+"&&ROLL_KEY.test(p.k); };
-const spMaxOf=st=>computeFor(st).stats.SP|0;
+const recsOf = (st, n) =>
+  st.chars.concat(st.traits).filter(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n);
+const condLabel = (o, start) => {
+  const e = BYKEY[o.key];
+  const c = entryConds(e, o, false).find(c => c[0].startsWith(start));
+  return c ? c[0] : null;
+};
+const setCond = (o, start, v) => {
+  const l = condLabel(o, start);
+  if (!l) return;
+  o.c = o.c || {};
+  o.c[l] = !!v;
+};
+const zoneCovered = (st, z) => {
+  const c = computeFor(st).cov.parts[ZONE_PART[z]];
+  return !!(c && c.covered) && !(z === "CK" && c.onlyBy === "Pasties");
+}; // Pasties cover the Pussy / Clit, not the Cock
+const elemOf = n => String(n).split(":")[0].trim();
+const DICE_STEPS = [200, 100, 75, 50, 25, 10];
+const diceDown = (d, n) => {
+  let i = DICE_STEPS.indexOf(d);
+  if (i < 0) i = DICE_STEPS.findIndex(x => x <= d);
+  i += n;
+  return i >= DICE_STEPS.length ? 0 : DICE_STEPS[i];
+};
+const ALL_ROLLS = ["ATT", "GRA", "LEW", "CUR", "VIO", "EVA", "ESC", "STR", "RES", "BAR", "SHD"];
+const ROLL_KEY = /^(ATT|GRA|LEW|CUR|VIO|EVA|ESC|STR|RES|BAR|SHD|OFF|REACT|C5|CORE)$/;
+const isRollMod = k => {
+  const p = parseKey(k);
+  return p.op === "+" && ROLL_KEY.test(p.k);
+};
+const spMaxOf = st => computeFor(st).stats.SP | 0;
 // t makes a Sensitivity Roll now (as the active character); returns the Mana it cost them (Suckle, Refresh)
-function sensManaLost(t,zone,label){ const pS=ST, pC=C; ST=t; C=compute(t); const b=t.cur.mm|0; try{ sensAs(t,zone,0,label); } finally{ const lost=Math.max(0,b-(t.cur.mm|0)); ST=pS; C=pC; return lost; } }
+function sensManaLost(t, zone, label) {
+  const pS = ST,
+    pC = C;
+  ST = t;
+  C = compute(t);
+  const b = t.cur.mm | 0;
+  try {
+    sensAs(t, zone, 0, label);
+  } finally {
+    const lost = Math.max(0, b - (t.cur.mm | 0));
+    ST = pS;
+    C = pC;
+    return lost;
+  }
+}
 // pull t one step closer to st: Far → Near (into their Group), Distant → Far (a Group of their own, Far from st's)
-function pullStep(st,t){ const rg=rangeBetween(st,t), g=groupOf(st); if(rg==="Near"||rg==="Self") return rg; if(rg==="Far"){ if(g) placeIn(t,g.id); return "Near"; }
-  placeIn(t,"new"); encNormalize(); const tg=groupOf(t); if(tg&&g) ENC.rel[relKey(tg.id,g.id)]="Far"; return "Far"; }
+function pullStep(st, t) {
+  const rg = rangeBetween(st, t),
+    g = groupOf(st);
+  if (rg === "Near" || rg === "Self") return rg;
+  if (rg === "Far") {
+    if (g) placeIn(t, g.id);
+    return "Near";
+  }
+  placeIn(t, "new");
+  encNormalize();
+  const tg = groupOf(t);
+  if (tg && g) ENC.rel[relKey(tg.id, g.id)] = "Far";
+  return "Far";
+}
 // the extraQuiet rule may be a condition (Padded Paws: Grounded, Paws exposed)
-const quietOn=t=>{ let q=regRule(t,"extraQuiet"); if(typeof q==="function") q=q(t); return !!q; };
+const quietOn = t => {
+  let q = regRule(t, "extraQuiet");
+  if (typeof q === "function") q = q(t);
+  return !!q;
+};
 // SP gains go through the spGain calls (Style Is Substance: Flavor of the Moment)
 // addSP: a gain never lowers SP that is already above its max
-const addSP=(st,n,why)=>{ if(typeof n==="number"&&REG_N){ n=regReduce("spGain",st,n,why); if(!n) return; } const mx=spMaxOf(st); const b=st.cur.sp|0; st.cur.sp=Math.max(b,n==="max"?mx:Math.min(mx,b+n)); if(st.cur.sp!==b) (st.log=st.log||[]).unshift({title:why,body:"SP "+b+" → "+st.cur.sp,turn:st.cur.turn,t:Date.now()}); };
-const rollInfoType=info=>info.spell?"SPELL":info.key;
+const addSP = (st, n, why) => {
+  if (typeof n === "number" && REG_N) {
+    n = regReduce("spGain", st, n, why);
+    if (!n) return;
+  }
+  const mx = spMaxOf(st);
+  const b = st.cur.sp | 0;
+  st.cur.sp = Math.max(b, n === "max" ? mx : Math.min(mx, b + n));
+  if (st.cur.sp !== b)
+    (st.log = st.log || []).unshift({
+      title: why,
+      body: "SP " + b + " → " + st.cur.sp,
+      turn: st.cur.turn,
+      t: Date.now()
+    });
+};
+const rollInfoType = info => (info.spell ? "SPELL" : info.key);
 // a hit that landed: an Attack / a Spell / a Physical roll
-const hitIsAtt=p=>p.type==="ATT"&&!p.textSpell, hitIsSpell=p=>p.type==="SPELL"||!!p.textSpell, hitIsPhys=p=>["ATT","GRA","LEW","VIO"].includes(p.type)&&!p.textSpell;
+const hitIsAtt = p => p.type === "ATT" && !p.textSpell,
+  hitIsSpell = p => p.type === "SPELL" || !!p.textSpell,
+  hitIsPhys = p => ["ATT", "GRA", "LEW", "VIO"].includes(p.type) && !p.textSpell;
 // a free follow-up action next turn (Weapon Mastery, Molester …)
-function freeNext(A,k,label){ const F=A.cur.freeNext=A.cur.freeNext||{}; F[k]=(F[k]|0)+1; return label+": a free "+(RNAME[k]||"Spell")+" next turn"; }
+function freeNext(A, k, label) {
+  const F = (A.cur.freeNext = A.cur.freeNext || {});
+  F[k] = (F[k] | 0) + 1;
+  return label + ": a free " + (RNAME[k] || "Spell") + " next turn";
+}
 // the Shadow made by Shadow Puppetry
-const shadowOf=st=>TABS.find(t=>t.id&&t.id.name==="Shadow of "+tabName(st));
+const shadowOf = st => TABS.find(t => t.id && t.id.name === "Shadow of " + tabName(st));
 // Spells that help an ally (Soteriology, Tribute)
-const HELP_SPELLS=["Cleanse","Purify","Purge","Revive","Detox"];
+const HELP_SPELLS = ["Cleanse", "Purify", "Purge", "Revive", "Detox"];
 // the roll being set up: a Spell (Combat Spell, Magic Trait Spell or Mana Barrier) / a Physical Attack
-const rollIsSpell=()=>{ const t=ST.roll.type||""; return t.startsWith("SPELL:")||t.startsWith("TSPELL:")||t==="BAR"; };
-const physAttack=()=>ST.roll.type==="ATT"&&!curTraitSpell();
+const rollIsSpell = () => {
+  const t = ST.roll.type || "";
+  return t.startsWith("SPELL:") || t.startsWith("TSPELL:") || t === "BAR";
+};
+const physAttack = () => ST.roll.type === "ATT" && !curTraitSpell();
 // a Characteristic that turns into another (Clean Conscience → Perverted Thoughts, Starry → Jaded)
 // Defeat Condition (Base Mechanics): Main Body at 0 HP; Heroines also need 1000+ PP or an Ejaculation (in Refractory)
 // a character converted to another side (Heroic Brainwashing, Heroine Fallen): Short-Term ends at the converter's Defeat,
 // Long-Term at their own, Permanent never (convEnd checks at each End Turn)
-const CONV_MODES=["Short-Term","Long-Term","Permanent"];
-function convertTo(t,by,mode,src){ if(!t.conv) t.conv={was:t.side||null}; Object.assign(t.conv,{by:TAB_ID(by),mode:mode||"Short-Term",src}); t.side=sideOf(by); return "now on "+tabName(by)+"'s side ("+t.conv.mode+")"; }
-function convEnd(st,notes){ const c=st.conv; if(!c||c.mode==="Permanent") return; const by=tabOf(c.by); if(c.mode==="Short-Term"?!by||defeatedNow(by):defeatedNow(st)){ if(c.was) st.side=c.was; else delete st.side; delete st.conv; notes.push(c.src+" ended ("+(c.mode==="Short-Term"?"the converter":"they")+" Defeated): back to their own side"); } }
-const convSel=k=>sel("",CONV_MODES.map(m=>[m,m]),"Short-Term",'class="abil-in" data-in="'+k+'" style="width:auto"');
+const CONV_MODES = ["Short-Term", "Long-Term", "Permanent"];
+function convertTo(t, by, mode, src) {
+  if (!t.conv) t.conv = { was: t.side || null };
+  Object.assign(t.conv, { by: TAB_ID(by), mode: mode || "Short-Term", src });
+  t.side = sideOf(by);
+  return "now on " + tabName(by) + "'s side (" + t.conv.mode + ")";
+}
+function convEnd(st, notes) {
+  const c = st.conv;
+  if (!c || c.mode === "Permanent") return;
+  const by = tabOf(c.by);
+  if (c.mode === "Short-Term" ? !by || defeatedNow(by) : defeatedNow(st)) {
+    if (c.was) st.side = c.was;
+    else delete st.side;
+    delete st.conv;
+    notes.push(
+      c.src + " ended (" + (c.mode === "Short-Term" ? "the converter" : "they") + " Defeated): back to their own side"
+    );
+  }
+}
+const convSel = k =>
+  sel(
+    "",
+    CONV_MODES.map(m => [m, m]),
+    "Short-Term",
+    'class="abil-in" data-in="' + k + '" style="width:auto"'
+  );
 // Oral Lewd / Violate gives no Pleasure or Sensitivity Roll unless one of these is on either character (Base Mechanics, Oral Pleasure)
-const ORAL_SENS=["Aphrodisiac Cum","Aphrodisiac Breath","Aphrodisiac Fluid","Cumdiction","Sensitivity","Violove"];
-const oralSensOk=(...T)=>T.some(t=>t&&regOwned(t).some(([,e])=>e&&ORAL_SENS.includes(e.n)));
+const ORAL_SENS = [
+  "Aphrodisiac Cum",
+  "Aphrodisiac Breath",
+  "Aphrodisiac Fluid",
+  "Cumdiction",
+  "Sensitivity",
+  "Violove"
+];
+const oralSensOk = (...T) => T.some(t => t && regOwned(t).some(([, e]) => e && ORAL_SENS.includes(e.n)));
 // Body Part Actions (Base Mechanics): the rolls each body part makes by default, and those entries add. Shown as a warning on the
 // roll panel, not a block (other entries can add actions too). Evasion, Struggle, Resistance and Sensitivity: any part
-const PART_ACTS=[[/Arm$/,"ATT GRA LEW VIO CUR ESC SPELL",{}],[/^Mouth/,"LEW CUR",{ATT:["Sharp Fangs"],GRA:["Multi-Legged","Sharp Fangs"]}],[/Leg$/,"EVA ESC",{ATT:["Battle Dancer"],LEW:["Battle Dancer"],CUR:["Battle Dancer"],SPELL:["Battle Dancer"]}],
-  [/^Main Body$/,"ESC",{GRA:["Amorphous Blob"]}],[/^Hair/,"",{ATT:["Tangled"],GRA:["Tangled"]}],[/^Breast/,"LEW CUR",{GRA:["Sweet Suffocation"]}],[/^Nipple/,"LEW CUR",{ATT:["Cybernetics"]}],[/^Ass$/,"LEW VIO CUR",{ATT:["Weapon Of Ass Destruction"]}],
-  [/^Pussy$/,"LEW VIO CUR",{}],[/^Clit$/,"",{SPELL:["Cybernetics"]}],[/^Cock$/,"LEW VIO CUR",{}],[/Tentacle/,"ATT GRA LEW VIO CUR ESC SPELL",{}],[/Tongue/,"LEW SPELL",{ATT:["Beast Tongue"],GRA:["Beast Tongue"],VIO:["Beast Tongue"],CUR:["Beast Tongue"],ESC:["Beast Tongue"]}],
-  [/Tail/,"ATT GRA LEW VIO CUR",{}],[/Horn/,"ATT",{SPELL:["Horny"]}],[/^Snake Body/,"GRA",{}],[/Wing/,"",{}]];
-function partActWarn(st,part,type){ if(!part||!type||["EVA","STR","RES","SEN"].includes(type)||/^Item:/.test(part)) return ""; const k=type.startsWith("SPELL")||type.startsWith("TSPELL")?"SPELL":type; const row=PART_ACTS.find(([re])=>re.test(part)); if(!row) return "";
-  const [,d,opt]=row; if(d.split(" ").includes(k)) return ""; const by=opt[k]||[]; if(by.some(n=>hasName(st,n))) return ""; return part+" doesn't make "+(RNAME[k]||"Spells")+" Rolls by default"+(by.length?" (needs "+by.join(" or ")+")":""); }
+const PART_ACTS = [
+  [/Arm$/, "ATT GRA LEW VIO CUR ESC SPELL", {}],
+  [/^Mouth/, "LEW CUR", { ATT: ["Sharp Fangs"], GRA: ["Multi-Legged", "Sharp Fangs"] }],
+  [
+    /Leg$/,
+    "EVA ESC",
+    { ATT: ["Battle Dancer"], LEW: ["Battle Dancer"], CUR: ["Battle Dancer"], SPELL: ["Battle Dancer"] }
+  ],
+  [/^Main Body$/, "ESC", { GRA: ["Amorphous Blob"] }],
+  [/^Hair/, "", { ATT: ["Tangled"], GRA: ["Tangled"] }],
+  [/^Breast/, "LEW CUR", { GRA: ["Sweet Suffocation"] }],
+  [/^Nipple/, "LEW CUR", { ATT: ["Cybernetics"] }],
+  [/^Ass$/, "LEW VIO CUR", { ATT: ["Weapon Of Ass Destruction"] }],
+  [/^Pussy$/, "LEW VIO CUR", {}],
+  [/^Clit$/, "", { SPELL: ["Cybernetics"] }],
+  [/^Cock$/, "LEW VIO CUR", {}],
+  [/Tentacle/, "ATT GRA LEW VIO CUR ESC SPELL", {}],
+  [
+    /Tongue/,
+    "LEW SPELL",
+    {
+      ATT: ["Beast Tongue"],
+      GRA: ["Beast Tongue"],
+      VIO: ["Beast Tongue"],
+      CUR: ["Beast Tongue"],
+      ESC: ["Beast Tongue"]
+    }
+  ],
+  [/Tail/, "ATT GRA LEW VIO CUR", {}],
+  [/Horn/, "ATT", { SPELL: ["Horny"] }],
+  [/^Snake Body/, "GRA", {}],
+  [/Wing/, "", {}]
+];
+function partActWarn(st, part, type) {
+  if (!part || !type || ["EVA", "STR", "RES", "SEN"].includes(type) || /^Item:/.test(part)) return "";
+  const k = type.startsWith("SPELL") || type.startsWith("TSPELL") ? "SPELL" : type;
+  const row = PART_ACTS.find(([re]) => re.test(part));
+  if (!row) return "";
+  const [, d, opt] = row;
+  if (d.split(" ").includes(k)) return "";
+  const by = opt[k] || [];
+  if (by.some(n => hasName(st, n))) return "";
+  return (
+    part +
+    " doesn't make " +
+    (RNAME[k] || "Spells") +
+    " Rolls by default" +
+    (by.length ? " (needs " + by.join(" or ") + ")" : "")
+  );
+}
 // Metaphysical Actions (Base Mechanics): Mind not at 600+ PP; Voice not during Oral Penetration, gagged or silenced, one a turn; Soul not
 // with a Special Status Effect. The Voice once-a-turn mark is a module variable (not saved state)
-const META_USED=new Map();
+const META_USED = new Map();
 // a rulebook list of what someone has ("Fuzzy Fluff: Slick", "Slippery Slime", "group:Gyrokinesis"): an entry named exactly that, an
 // entry with that option (its first or second tier's label starts with it), or any Characteristic / Trait of that group
-function ownsAny(st,L){ return L.some(x=>{ if(x.startsWith("group:")){ const g=x.slice(6); return st.chars.concat(st.traits).some(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].g===g); }
-  if(hasName(st,x)) return true; const i=x.indexOf(": "); if(i<0||E.some(e=>e.n===x)) return false; const n=x.slice(0,i), opt=x.slice(i+2);
-  return st.chars.concat(st.traits).some(o=>{ const e=o.on!==false&&BYKEY[o.key]; if(!e||e.n!==n) return false; return [tierOf(e,o,1),tierOf(e,o,2)].some(t=>t&&String(t[0]).startsWith(opt)); }); }); }
-const metaKind=e=>((e&&e.meta||"").match(/Metaphysical: (Mind|Voice|Soul)/)||[])[1]||"";
-function metaBlock(st,e){ const k=metaKind(e); if(!k) return "";
-  if(k==="Mind"&&(st.cur.pp|0)>=600) return e.n+" (Metaphysical: Mind) can't be used at 600 PP or more";
-  if(k==="Voice"){ if((st.pen.Oral|0)>0) return e.n+" (Metaphysical: Voice) is disabled during Oral Penetration"; if(wornRule(st,"noOral")) return e.n+" (Metaphysical: Voice) is disabled while gagged"; if(fxFlag(st,"silenced")) return e.n+" (Metaphysical: Voice) is disabled by Silence";
-    const u=META_USED.get(TAB_ID(st)); if(u&&u.turn===st.cur.turn&&u.n!==e.n) return "Only one Voice action a turn ("+u.n+" was used)"; }
-  if(k==="Soul"&&(st.status||[]).some(s=>(STATUS[s.name]||{}).t==="Special")) return e.n+" (Metaphysical: Soul) is disabled by a Special Status Effect";
-  return ""; }
-const metaUsed=(st,e)=>{ if(metaKind(e)==="Voice") META_USED.set(TAB_ID(st),{turn:st.cur.turn,n:e.n}); };
+function ownsAny(st, L) {
+  return L.some(x => {
+    if (x.startsWith("group:")) {
+      const g = x.slice(6);
+      return st.chars.concat(st.traits).some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].g === g);
+    }
+    if (hasName(st, x)) return true;
+    const i = x.indexOf(": ");
+    if (i < 0 || E.some(e => e.n === x)) return false;
+    const n = x.slice(0, i),
+      opt = x.slice(i + 2);
+    return st.chars.concat(st.traits).some(o => {
+      const e = o.on !== false && BYKEY[o.key];
+      if (!e || e.n !== n) return false;
+      return [tierOf(e, o, 1), tierOf(e, o, 2)].some(t => t && String(t[0]).startsWith(opt));
+    });
+  });
+}
+const metaKind = e => (((e && e.meta) || "").match(/Metaphysical: (Mind|Voice|Soul)/) || [])[1] || "";
+function metaBlock(st, e) {
+  const k = metaKind(e);
+  if (!k) return "";
+  if (k === "Mind" && (st.cur.pp | 0) >= 600) return e.n + " (Metaphysical: Mind) can't be used at 600 PP or more";
+  if (k === "Voice") {
+    if ((st.pen.Oral | 0) > 0) return e.n + " (Metaphysical: Voice) is disabled during Oral Penetration";
+    if (wornRule(st, "noOral")) return e.n + " (Metaphysical: Voice) is disabled while gagged";
+    if (fxFlag(st, "silenced")) return e.n + " (Metaphysical: Voice) is disabled by Silence";
+    const u = META_USED.get(TAB_ID(st));
+    if (u && u.turn === st.cur.turn && u.n !== e.n) return "Only one Voice action a turn (" + u.n + " was used)";
+  }
+  if (k === "Soul" && (st.status || []).some(s => (STATUS[s.name] || {}).t === "Special"))
+    return e.n + " (Metaphysical: Soul) is disabled by a Special Status Effect";
+  return "";
+}
+const metaUsed = (st, e) => {
+  if (metaKind(e) === "Voice") META_USED.set(TAB_ID(st), { turn: st.cur.turn, n: e.n });
+};
 // Defeated: the Main Body at 0 HP (a Heroine only at 1000 PP or on Ejaculation), unless an entry sets its own condition (defeatAt: "yes" / "no")
-const defeatVerdict=(st,sC)=>regFirst("defeatAt",st,sC||computeFor(st));
-const defeatedNow=st=>{ const sC=computeFor(st); const v=defeatVerdict(st,sC); if(v) return v==="yes"; if(!sC.parts.some(p=>p.n==="Main Body")||sC.hpOf("Main Body")>0) return false; return st.id.type!=="Heroine"||(st.cur.pp|0)>=1000||(st.ejac&&st.ejac.refractory>0); };
-const swapChar=(st,from,to,why)=>{ const o=st.chars.find(x=>BYKEY[x.key]&&BYKEY[x.key].n===from); const e=E.find(x=>x.n===to&&x.b==="Body"); if(!o||!e) return; o.key=e.key; delete o.c; (st.log=st.log||[]).unshift({title:from+" → "+to,body:why,turn:st.cur.turn,t:Date.now()}); };
+const defeatVerdict = (st, sC) => regFirst("defeatAt", st, sC || computeFor(st));
+const defeatedNow = st => {
+  const sC = computeFor(st);
+  const v = defeatVerdict(st, sC);
+  if (v) return v === "yes";
+  if (!sC.parts.some(p => p.n === "Main Body") || sC.hpOf("Main Body") > 0) return false;
+  return st.id.type !== "Heroine" || (st.cur.pp | 0) >= 1000 || (st.ejac && st.ejac.refractory > 0);
+};
+const swapChar = (st, from, to, why) => {
+  const o = st.chars.find(x => BYKEY[x.key] && BYKEY[x.key].n === from);
+  const e = E.find(x => x.n === to && x.b === "Body");
+  if (!o || !e) return;
+  o.key = e.key;
+  delete o.c;
+  (st.log = st.log || []).unshift({ title: from + " → " + to, body: why, turn: st.cur.turn, t: Date.now() });
+};
 // infinite HP: Immortal (the Main Body; every part with Undead) and an Otherworldly Entity (every part)
-const entityOf=st=>st&&st.cur&&st.cur.entity;
-function infiniteParts(st){ if(entityOf(st)) return "all"; if(!hasName(st,"Immortal")) return null; return hasName(st,"Undead")?"all":"main"; }
-const isInf=(st,part)=>{ const k=infiniteParts(st); return k==="all"||(k==="main"&&part==="Main Body"); };
+const entityOf = st => st && st.cur && st.cur.entity;
+function infiniteParts(st) {
+  if (entityOf(st)) return "all";
+  if (!hasName(st, "Immortal")) return null;
+  return hasName(st, "Undead") ? "all" : "main";
+}
+const isInf = (st, part) => {
+  const k = infiniteParts(st);
+  return k === "all" || (k === "main" && part === "Main Body");
+};

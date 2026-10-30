@@ -19,7 +19,7 @@ function build(){
   for(const f of fs.readdirSync(RD)){ const s=fs.readFileSync(path.join(RD,f),"utf8"); let prev=0;
     // multi-line records (REG("X",{ … \n});) and one-line records (REG("X",{ worn:{…} });), each with the text since the previous one
     const L=s.split("\n"); let buf=[];
-    for(let i=0;i<L.length;i++){ const m=L[i].match(/^REG\("([^"]+)",\{(.*)$/); if(!m){ buf.push(L[i]); continue; }
+    for(let i=0;i<L.length;i++){ const m=L[i].match(/^REG\("([^"]+)",\s*\{(.*)$/); if(!m){ buf.push(L[i]); continue; }
       let body, slots; if(/\}\);$/.test(m[2])){ body=L[i]; slots=[...m[2].replace(/\}\);$/,"").matchAll(/(?:^|,)\s*(\w+)\s*[:(]/g)].map(x=>x[1]); }
       else { const B=[L[i]]; while(i+1<L.length&&L[i]!=="});"){ i++; B.push(L[i]); } body=B.join("\n"); slots=[...B.slice(1,-1).join("\n").matchAll(/^  (\w+)\s*[:(]/gm)].map(x=>x[1]); }
       recs[m[1]]={file:f,text:buf.concat([body]).join("\n").replace(/\n  boosts: [\s\S]*?(?=\n  [A-Za-z]+\s*[:(]|\n\}\);)/,""),slots:slots.filter(x=>x!=="order"&&x!=="orders")}; buf=[]; } }
@@ -44,9 +44,9 @@ function build(){
   // modifications and clothing styles (Item registry plan, phase 7): not entries; listed beside them. A modification counts as
   // done with a record that has any slot (reg/mods.js); a style with modifiers, a CD rule or a rule slot (reg/styles.js).
   const MS=fs.readFileSync(path.join(RD,"mods.js"),"utf8"), SS=fs.readFileSync(path.join(RD,"styles.js"),"utf8");
-  const modRecs=new Map([...MS.matchAll(/^MOD\("([^"]+)",/gm)].map(m=>[m[1],1]));
+  const modRecs=new Map([...MS.matchAll(/^MOD\(\s*"([^"]+)",/gm)].map(m=>[m[1],1]));
   const mods=DB.itemMods.map(m=>({n:m.n,done:modRecs.has(m.n)}));
-  const styles=[...SS.matchAll(/^STYLE\("([^"]+)",\{(.*)\}\);$/gm)].map(m=>({n:m[1],done:/\bm:\{[^}]|cdx:|nocd:|covered:|exposed:|noSP:|spX:|\bw:/.test(m[2])}));
+  const styles=[...SS.matchAll(/^STYLE\("([^"]+)",\s*\{([\s\S]*?)\}\);$/gm)].map(m=>({n:m[1],done:/\bm:\s*\{\s*[^}\s]|cdx:|nocd:|covered:|exposed:|noSP:|spX:|\bw:/.test(m[2])}));
   const D={rows,boosts,blocks,partial:notes.partial,shared,total:L.length,built:L.length-rows.length,missed:inOthers,records:Object.keys(recs).length,mods,styles};
   const today=new Date().toISOString().slice(0,10);
   const HOW=`<p>Built by <code>build/test/report.js</code> from the registry and the data on every build. Every Body and Soul Characteristic, Physical and Magic Trait, Blessing / Curse Trait, Blessing and Curse counts as <b>done</b> if it has effects in the data (an automatic modifier, tier, toggle, counter, condition or flag), its own registry record (${D.records} records in <code>build/src/reg/</code>), or code in another entry's record that handles it (${inOthers} entries, e.g. Flourish inside Striking Pose).</p>
