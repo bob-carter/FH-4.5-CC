@@ -1,6 +1,7 @@
-Full check: current v0.5.14.0 against 3a12953 (3a12953)
+Full check: current v0.5.14.0 against HEAD (e9a5345)
 Goldens: 2425 / 2425 match
 Interactions: 26 / 26 match
-Tables: identical (453 entries)
-Rules: 242 / 242 pass
-PASSED in 109 s
+Tables: 1 differences (453 entries)
+  RX Magic Devour: differs
+Rules: 256 / 256 pass
+FAILED in 105 s

@@ -16919,28 +16919,28 @@
    "where": "modification record (reg/mods.js): Profane"
   },
   "Items|(The Same Effect Cannot Be Chosen Twice)|Stuck | Cannot be Unequipped by the Wearer.": {
-   "s": "gap",
-   "why": "Profane: only its roll / Sensitivity ±10 options, Unwanted Pleasure, Pressing Burden and Body Shame / Soul Suppression do anything: Stuck, Mutual Destruction, Cursed, Truly Damned, Leech, Mana Sink, Pained Existence, Cracked Basin, To Shreds, the three +1 AP costs, Corrupting Influence and the inflicted Status Effects are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|(The Same Effect Cannot Be Chosen Twice)|Mutual Destruction | All Damage inflicted on Item will also deal the Same Amount to the Body Part it": {
-   "s": "gap",
-   "why": "Profane: only its roll / Sensitivity ±10 options, Unwanted Pleasure, Pressing Burden and Body Shame / Soul Suppression do anything: Stuck, Mutual Destruction, Cursed, Truly Damned, Leech, Mana Sink, Pained Existence, Cracked Basin, To Shreds, the three +1 AP costs, Corrupting Influence and the inflicted Status Effects are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|(The Same Effect Cannot Be Chosen Twice)|Cursed | Wearer is inflicted with One Curse with a Strength of 100.": {
-   "s": "gap",
-   "why": "Profane: only its roll / Sensitivity ±10 options, Unwanted Pleasure, Pressing Burden and Body Shame / Soul Suppression do anything: Stuck, Mutual Destruction, Cursed, Truly Damned, Leech, Mana Sink, Pained Existence, Cracked Basin, To Shreds, the three +1 AP costs, Corrupting Influence and the inflicted Status Effects are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|(The Same Effect Cannot Be Chosen Twice)|Truly Damned | Wearer is considered Damned regardless of Corruption.": {
-   "s": "gap",
-   "why": "Profane: only its roll / Sensitivity ±10 options, Unwanted Pleasure, Pressing Burden and Body Shame / Soul Suppression do anything: Stuck, Mutual Destruction, Cursed, Truly Damned, Leech, Mana Sink, Pained Existence, Cracked Basin, To Shreds, the three +1 AP costs, Corrupting Influence and the inflicted Status Effects are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|(The Same Effect Cannot Be Chosen Twice)|Leech | The Body Part it is Equipped to will lose HP Equivalent to 20% of its Max Total HP per Turn.": {
-   "s": "gap",
-   "why": "Profane: only its roll / Sensitivity ±10 options, Unwanted Pleasure, Pressing Burden and Body Shame / Soul Suppression do anything: Stuck, Mutual Destruction, Cursed, Truly Damned, Leech, Mana Sink, Pained Existence, Cracked Basin, To Shreds, the three +1 AP costs, Corrupting Influence and the inflicted Status Effects are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|(The Same Effect Cannot Be Chosen Twice)|Mana Sink | Wearer will lose Mana Equivalent to 20% of their MM per Turn. Cannot be Stacked.": {
-   "s": "gap",
-   "why": "Profane: only its roll / Sensitivity ±10 options, Unwanted Pleasure, Pressing Burden and Body Shame / Soul Suppression do anything: Stuck, Mutual Destruction, Cursed, Truly Damned, Leech, Mana Sink, Pained Existence, Cracked Basin, To Shreds, the three +1 AP costs, Corrupting Influence and the inflicted Status Effects are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|(The Same Effect Cannot Be Chosen Twice)|Body Shame | All Body Characteristics are Disabled.": {
    "s": "built",
@@ -16955,44 +16955,44 @@
    "where": "modification record (reg/mods.js): Profane"
   },
   "Items|Main Stats|Pained Existence | All HP Damage is Doubled.": {
-   "s": "gap",
-   "why": "Profane: only its roll / Sensitivity ±10 options, Unwanted Pleasure, Pressing Burden and Body Shame / Soul Suppression do anything: Stuck, Mutual Destruction, Cursed, Truly Damned, Leech, Mana Sink, Pained Existence, Cracked Basin, To Shreds, the three +1 AP costs, Corrupting Influence and the inflicted Status Effects are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|Main Stats|Cracked Basin | All Mana Spent or Lost is Doubled.": {
-   "s": "gap",
-   "why": "Profane: only its roll / Sensitivity ±10 options, Unwanted Pleasure, Pressing Burden and Body Shame / Soul Suppression do anything: Stuck, Mutual Destruction, Cursed, Truly Damned, Leech, Mana Sink, Pained Existence, Cracked Basin, To Shreds, the three +1 AP costs, Corrupting Influence and the inflicted Status Effects are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|Main Stats|Unwanted Pleasure | All PP gained is Doubled.": {
    "s": "built",
    "where": "modification record (reg/mods.js): Profane"
   },
   "Items|Main Stats|To Shreds | All Clothing Damage is Doubled.": {
-   "s": "gap",
-   "why": "Profane: only its roll / Sensitivity ±10 options, Unwanted Pleasure, Pressing Burden and Body Shame / Soul Suppression do anything: Stuck, Mutual Destruction, Cursed, Truly Damned, Leech, Mana Sink, Pained Existence, Cracked Basin, To Shreds, the three +1 AP costs, Corrupting Influence and the inflicted Status Effects are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|Main Stats|Exhausting Offensive | +1 AP Cost to All Offensive Rolls.": {
-   "s": "gap",
-   "why": "Profane: only its roll / Sensitivity ±10 options, Unwanted Pleasure, Pressing Burden and Body Shame / Soul Suppression do anything: Stuck, Mutual Destruction, Cursed, Truly Damned, Leech, Mana Sink, Pained Existence, Cracked Basin, To Shreds, the three +1 AP costs, Corrupting Influence and the inflicted Status Effects are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|Main Stats|Tiring Defense | +1 AP Cost to All Reactionary Rolls.": {
-   "s": "gap",
-   "why": "Profane: only its roll / Sensitivity ±10 options, Unwanted Pleasure, Pressing Burden and Body Shame / Soul Suppression do anything: Stuck, Mutual Destruction, Cursed, Truly Damned, Leech, Mana Sink, Pained Existence, Cracked Basin, To Shreds, the three +1 AP costs, Corrupting Influence and the inflicted Status Effects are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|Main Stats|Strenuous Effort | +1 AP Cost to All Neutral Actions.": {
-   "s": "gap",
-   "why": "Profane: only its roll / Sensitivity ±10 options, Unwanted Pleasure, Pressing Burden and Body Shame / Soul Suppression do anything: Stuck, Mutual Destruction, Cursed, Truly Damned, Leech, Mana Sink, Pained Existence, Cracked Basin, To Shreds, the three +1 AP costs, Corrupting Influence and the inflicted Status Effects are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|Main Stats|Pressing Burden | The Weight of All Items is Doubled.": {
    "s": "built",
    "where": "modification record (reg/mods.js): Profane"
   },
   "Items|Main Stats|Corrupting Influence | All Positive Corruption gained during the game is Doubled.": {
-   "s": "gap",
-   "why": "Profane: only its roll / Sensitivity ±10 options, Unwanted Pleasure, Pressing Burden and Body Shame / Soul Suppression do anything: Stuck, Mutual Destruction, Cursed, Truly Damned, Leech, Mana Sink, Pained Existence, Cracked Basin, To Shreds, the three +1 AP costs, Corrupting Influence and the inflicted Status Effects are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|Status Effects|Will place the Chosen Status Effect on Wearer if the Profane Item is Equipped to a Body Part the Sta": {
-   "s": "gap",
-   "why": "Profane: only its roll / Sensitivity ±10 options, Unwanted Pleasure, Pressing Burden and Body Shame / Soul Suppression do anything: Stuck, Mutual Destruction, Cursed, Truly Damned, Leech, Mana Sink, Pained Existence, Cracked Basin, To Shreds, the three +1 AP costs, Corrupting Influence and the inflicted Status Effects are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|Negative Roll Modifiers|(Each Effect Can Be Stacked Up To A Max Of Two Times)": {
    "s": "built",
@@ -17035,24 +17035,24 @@
    "where": "modification record (reg/mods.js): Sanctified"
   },
   "Items|(Only One Can Be Chosen)|Indelible | Cannot be Taken from the Character its Equipped to without their permission.": {
-   "s": "gap",
-   "why": "Sanctified: only its roll / Sensitivity ±10 options, Controlled Feeling, Uplifting Burden and Divine Knowledge do anything: Indelible, Noble Sacrifice, Sealed Miasma, Truly Blessed, Twin Soul, Shared Ego, Image Preservation, Loved Existence, Overflowing Fountain, Protected Dignity, the AP / reroll options, Cleansing Influence and the Status Effect protection are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|(Only One Can Be Chosen)|Noble Sacrifice | All Direct and Sexual Damage inflicted on the Body Part it's Equipped to will inst": {
-   "s": "gap",
-   "why": "Sanctified: only its roll / Sensitivity ±10 options, Controlled Feeling, Uplifting Burden and Divine Knowledge do anything: Indelible, Noble Sacrifice, Sealed Miasma, Truly Blessed, Twin Soul, Shared Ego, Image Preservation, Loved Existence, Overflowing Fountain, Protected Dignity, the AP / reroll options, Cleansing Influence and the Status Effect protection are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|(Only One Can Be Chosen)|Sealed Miasma | Prevents Curses on the Body Part it is Equipped to or on itself from being Triggered": {
-   "s": "gap",
-   "why": "Sanctified: only its roll / Sensitivity ±10 options, Controlled Feeling, Uplifting Burden and Divine Knowledge do anything: Indelible, Noble Sacrifice, Sealed Miasma, Truly Blessed, Twin Soul, Shared Ego, Image Preservation, Loved Existence, Overflowing Fountain, Protected Dignity, the AP / reroll options, Cleansing Influence and the Status Effect protection are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|(Only One Can Be Chosen)|Truly Blessed | Character is considered Blessed regardless of Corruption.": {
-   "s": "gap",
-   "why": "Sanctified: only its roll / Sensitivity ±10 options, Controlled Feeling, Uplifting Burden and Divine Knowledge do anything: Indelible, Noble Sacrifice, Sealed Miasma, Truly Blessed, Twin Soul, Shared Ego, Image Preservation, Loved Existence, Overflowing Fountain, Protected Dignity, the AP / reroll options, Cleansing Influence and the Status Effect protection are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|(Only One Can Be Chosen)|Twin Soul | Tsukumogami Items can be given a Second Soul.": {
    "s": "gap",
-   "why": "Sanctified: only its roll / Sensitivity ±10 options, Controlled Feeling, Uplifting Burden and Divine Knowledge do anything: Indelible, Noble Sacrifice, Sealed Miasma, Truly Blessed, Twin Soul, Shared Ego, Image Preservation, Loved Existence, Overflowing Fountain, Protected Dignity, the AP / reroll options, Cleansing Influence and the Status Effect protection are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami phase 3 (ITEM-MODS-PROPOSAL.md): a second Soul / Ideal effects given to other items"
   },
   "Items|(Only One Can Be Chosen)|Divine Knowledge | Mastery Tsukumogami can be used even if the Character themselves do not possess t": {
    "s": "built",
@@ -17060,55 +17060,55 @@
   },
   "Items|(Only One Can Be Chosen)|Shared Ego | The effects of an Ideal Tsukumogami can be given to Any Equipped Item. The Wearer can f": {
    "s": "gap",
-   "why": "Sanctified: only its roll / Sensitivity ±10 options, Controlled Feeling, Uplifting Burden and Divine Knowledge do anything: Indelible, Noble Sacrifice, Sealed Miasma, Truly Blessed, Twin Soul, Shared Ego, Image Preservation, Loved Existence, Overflowing Fountain, Protected Dignity, the AP / reroll options, Cleansing Influence and the Status Effect protection are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami phase 3 (ITEM-MODS-PROPOSAL.md): a second Soul / Ideal effects given to other items"
   },
   "Items|(Only One Can Be Chosen)|Image Preservation | Prevents the Body Part it is Equipped to from being changed against the Wearer'": {
-   "s": "gap",
-   "why": "Sanctified: only its roll / Sensitivity ±10 options, Controlled Feeling, Uplifting Burden and Divine Knowledge do anything: Indelible, Noble Sacrifice, Sealed Miasma, Truly Blessed, Twin Soul, Shared Ego, Image Preservation, Loved Existence, Overflowing Fountain, Protected Dignity, the AP / reroll options, Cleansing Influence and the Status Effect protection are description only (Items read claim by claim, 2026-10-29)"
+   "s": "text",
+   "why": "user ruling 2026-10-30: left as rule text, by hand (the sheet doesn't track whether a change was against the wearer's will)"
   },
   "Items|Main Stats|(Each Effect Can Be Stacked Up To A Max Of Two Times) #2": {
    "s": "built",
    "where": "modification record (reg/mods.js): Sanctified"
   },
   "Items|Main Stats|Loved Existence | All HP Recovered is Doubled.": {
-   "s": "gap",
-   "why": "Sanctified: only its roll / Sensitivity ±10 options, Controlled Feeling, Uplifting Burden and Divine Knowledge do anything: Indelible, Noble Sacrifice, Sealed Miasma, Truly Blessed, Twin Soul, Shared Ego, Image Preservation, Loved Existence, Overflowing Fountain, Protected Dignity, the AP / reroll options, Cleansing Influence and the Status Effect protection are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|Main Stats|Overflowing Fountain | All Mana gained is Doubled.": {
-   "s": "gap",
-   "why": "Sanctified: only its roll / Sensitivity ±10 options, Controlled Feeling, Uplifting Burden and Divine Knowledge do anything: Indelible, Noble Sacrifice, Sealed Miasma, Truly Blessed, Twin Soul, Shared Ego, Image Preservation, Loved Existence, Overflowing Fountain, Protected Dignity, the AP / reroll options, Cleansing Influence and the Status Effect protection are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|Main Stats|Controlled Feeling | All PP gained is Halved (Rounded Down).": {
    "s": "built",
    "where": "modification record (reg/mods.js): Sanctified"
   },
   "Items|Main Stats|Protected Dignity | All Clothing Damage is Halved (Rounded Down).": {
-   "s": "gap",
-   "why": "Sanctified: only its roll / Sensitivity ±10 options, Controlled Feeling, Uplifting Burden and Divine Knowledge do anything: Indelible, Noble Sacrifice, Sealed Miasma, Truly Blessed, Twin Soul, Shared Ego, Image Preservation, Loved Existence, Overflowing Fountain, Protected Dignity, the AP / reroll options, Cleansing Influence and the Status Effect protection are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|Main Stats|Exhilarating Offensive | -1 AP Cost to Any Offensive Roll Once per Turn.": {
-   "s": "gap",
-   "why": "Sanctified: only its roll / Sensitivity ±10 options, Controlled Feeling, Uplifting Burden and Divine Knowledge do anything: Indelible, Noble Sacrifice, Sealed Miasma, Truly Blessed, Twin Soul, Shared Ego, Image Preservation, Loved Existence, Overflowing Fountain, Protected Dignity, the AP / reroll options, Cleansing Influence and the Status Effect protection are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|Main Stats|Vigilant Defense | Can reroll One Reactionary Roll Once per Turn.": {
-   "s": "gap",
-   "why": "Sanctified: only its roll / Sensitivity ±10 options, Controlled Feeling, Uplifting Burden and Divine Knowledge do anything: Indelible, Noble Sacrifice, Sealed Miasma, Truly Blessed, Twin Soul, Shared Ego, Image Preservation, Loved Existence, Overflowing Fountain, Protected Dignity, the AP / reroll options, Cleansing Influence and the Status Effect protection are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|Main Stats|Worthwhile Effort | -1 AP Cost to Any Neutral Action Once per Turn.": {
-   "s": "gap",
-   "why": "Sanctified: only its roll / Sensitivity ±10 options, Controlled Feeling, Uplifting Burden and Divine Knowledge do anything: Indelible, Noble Sacrifice, Sealed Miasma, Truly Blessed, Twin Soul, Shared Ego, Image Preservation, Loved Existence, Overflowing Fountain, Protected Dignity, the AP / reroll options, Cleansing Influence and the Status Effect protection are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|Main Stats|Uplifting Burden | The Weight of All Items is Halved (Rounded Down).": {
    "s": "built",
    "where": "modification record (reg/mods.js): Sanctified"
   },
   "Items|Main Stats|Cleansing Influence | All Negative Corruption gained during the game is Doubled.": {
-   "s": "gap",
-   "why": "Sanctified: only its roll / Sensitivity ±10 options, Controlled Feeling, Uplifting Burden and Divine Knowledge do anything: Indelible, Noble Sacrifice, Sealed Miasma, Truly Blessed, Twin Soul, Shared Ego, Image Preservation, Loved Existence, Overflowing Fountain, Protected Dignity, the AP / reroll options, Cleansing Influence and the Status Effect protection are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|Status Effects|Will protect the Wearer if the Sanctified Item is Equipped to a Body Part the Status Effect is able ": {
-   "s": "gap",
-   "why": "Sanctified: only its roll / Sensitivity ±10 options, Controlled Feeling, Uplifting Burden and Divine Knowledge do anything: Indelible, Noble Sacrifice, Sealed Miasma, Truly Blessed, Twin Soul, Shared Ego, Image Preservation, Loved Existence, Overflowing Fountain, Protected Dignity, the AP / reroll options, Cleansing Influence and the Status Effect protection are description only (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
   },
   "Items|Positive Roll Modifiers|(Each Effect Can Be Stacked Up To A Max Of Two Times) #2": {
    "s": "built",

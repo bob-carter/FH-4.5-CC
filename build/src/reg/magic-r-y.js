@@ -47,7 +47,10 @@ REG("Refresh", {
       }
       const lost = sensManaLost(ST, "N", "Refresh (nursing)"),
         tC = computeFor(t);
-      t.hp["Main Body"] = Math.min(tC.maxOf("Main Body"), tC.hpOf("Main Body") + lost);
+      t.hp["Main Body"] = Math.min(
+        tC.maxOf("Main Body"),
+        tC.hpOf("Main Body") + fl(lost * blessedF(t, "Loved Existence"))
+      );
       t.cur.mm += lost;
       return (
         tabName(t) +
@@ -64,7 +67,7 @@ REG("Refresh", {
   feedMilk(by, o, t, n) {
     const tC = computeFor(t);
     const g = n * grantX(by, t);
-    t.hp["Main Body"] = Math.min(tC.maxOf("Main Body"), tC.hpOf("Main Body") + g);
+    t.hp["Main Body"] = Math.min(tC.maxOf("Main Body"), tC.hpOf("Main Body") + fl(g * blessedF(t, "Loved Existence")));
     t.cur.mm += g;
     const k = fl(n / 25);
     const gone = t.status
@@ -83,7 +86,10 @@ REG("Refresh", {
       const n = trkGet(ST, "mj");
       if (!n) return;
       trk(ST).mj = 0;
-      ST.hp["Main Body"] = Math.min(C.maxOf("Main Body"), C.hpOf("Main Body") + n);
+      ST.hp["Main Body"] = Math.min(
+        C.maxOf("Main Body"),
+        C.hpOf("Main Body") + fl(n * blessedF(ST, "Loved Existence"))
+      );
       ST.cur.mm += n;
       if (boosted(ST, "Refresh")) ST.cur.pp = Math.max(0, ST.cur.pp - n);
       const k = fl(n / 25);

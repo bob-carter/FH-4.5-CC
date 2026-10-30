@@ -492,7 +492,7 @@ function useAbility(n, inputs) {
     if (at) log("Triggered", at);
   }
   if (auto("abilityCost")) {
-    if (c.AP) ST.cur.ap -= c.AP;
+    if (c.AP) ST.cur.ap -= neutralAP(ST, c.AP)[0];
     if (c.SP) ST.cur.sp -= c.SP;
     if (c.MM) manaSpend(ST, c.MM);
     if (c.PP) ST.cur.pp = Math.min(C.ppMax, ST.cur.pp + c.PP);

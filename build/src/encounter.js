@@ -1310,7 +1310,7 @@ const ENC_ACT = {
           : 0;
       if (AC) {
         const hl = d * AC;
-        ST.hp[part] = Math.min(C.maxOf(part), C.hpOf(part) + hl);
+        ST.hp[part] = Math.min(C.maxOf(part), C.hpOf(part) + fl(hl * blessedF(ST, "Loved Existence")));
         msg += part + " +" + hl + " HP (Aggressive Care: " + d + " × " + AC + ")";
         d = 0;
       } else {

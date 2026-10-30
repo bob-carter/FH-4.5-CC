@@ -54,7 +54,7 @@ const PROFANE = [].concat(
       "All Damage inflicted on the Item also deals the Same Amount to the Body Part it is Equipped to (cannot be reduced)."
     ],
     ["Cursed", "Wearer is inflicted with One Curse with a Strength of 100."],
-    ["Truly Damned", "Wearer is considered Damned regardless of Corruption."],
+    ["Truly Damned", "Wearer is considered Damned regardless of Corruption.", {}, { trulyDamned: 1 }],
     ["Leech", "The Body Part it is Equipped to loses 20% of its Max HP per Turn. Cannot be Stacked."],
     ["Mana Sink", "Wearer loses Mana equal to 20% of their MM per Turn. Cannot be Stacked."],
     ["Body Shame", "All Body Characteristics are Disabled.", {}, { bodyOff: 1 }],
@@ -103,12 +103,12 @@ const SANCT = [].concat(
     ["Indelible", "Cannot be Taken from the Character it's Equipped to without their permission."],
     ["Noble Sacrifice", "All Direct and Sexual Damage to the Body Part it's Equipped to is dealt to the Item instead."],
     ["Sealed Miasma", "Prevents Curses on the Body Part it's Equipped to (or on itself) from being Triggered."],
-    ["Truly Blessed", "Character is considered Blessed regardless of Corruption."],
+    ["Truly Blessed", "Character is considered Blessed regardless of Corruption.", {}, { trulyBlessed: 1 }],
     ["Twin Soul", "Tsukumogami Items can be given a Second Soul."],
     ["Divine Knowledge", "Mastery Tsukumogami can be used without the matching Soul."],
     ["Shared Ego", "The effects of an Ideal Tsukumogami can be given to Any Equipped Item."],
     ["Image Preservation", "Prevents the Body Part it's Equipped to from being changed against the Wearer's will."]
-  ].map(x => ({ g: "General (only one)", n: x[0], d: x[1], m: {} })),
+  ].map(x => ({ g: "General (only one)", n: x[0], d: x[1], m: x[2] || {}, fl: x[3] })),
   [
     ["Loved Existence", "All HP Recovered is Doubled."],
     ["Overflowing Fountain", "All Mana gained is Doubled."],

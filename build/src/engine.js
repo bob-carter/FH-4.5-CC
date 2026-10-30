@@ -1440,6 +1440,9 @@ function compute(st) {
   // corruption
   C.corr = isEnemy ? 0 : Math.max(-200, Math.min(200, SS.CORR));
   C.stage = CORR_STAGE(C.corr); // held between −200 and 200 (Base Mechanics)
+  // Sanctified: Truly Blessed / Profane: Truly Damned (an equipped item): that stage regardless of Corruption
+  if (F.trulyBlessed) C.stage = "Blessed";
+  else if (F.trulyDamned) C.stage = "Damned";
   // dice
   C.dice = computeDice(st, C, F, S);
   // trait points used

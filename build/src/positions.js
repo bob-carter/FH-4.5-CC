@@ -371,7 +371,7 @@ async function moveTo(st, tg, to) {
     if (tg !== g) ENC.rel[relKey(n.id, tg.id)] = to;
     else ENC.rel[relKey(n.id, g.id)] = to;
   }
-  st.cur.ap = Math.max(0, st.cur.ap - cost);
+  st.cur.ap = Math.max(0, st.cur.ap - neutralAP(st, cost)[0]); // Neutral Action: Strenuous / Worthwhile Effort
   encNormalize();
   const mt = movedTogether(st, g, tg, to);
   st.log.unshift({
@@ -586,7 +586,7 @@ const POS_ACT = {
       o.eq = false;
       delete o.slot;
     } else itemEvent(ST, o, "equip");
-    ST.cur.ap -= c;
+    ST.cur.ap -= c ? neutralAP(ST, c)[0] : 0;
     log(
       (own ? "Picked up " : "Took ") + itemName(o) + (own ? "" : " (" + pileWho(x) + ")"),
       [c ? "−" + c + " AP" : "", why ? "carried: " + why : ""].filter(Boolean).join(" · ") || "no AP"

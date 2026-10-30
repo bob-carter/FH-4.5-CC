@@ -507,7 +507,10 @@ REG("Sin Embodiment", {
         t1 = tierOf(e, o, 1),
         hp = o.od | 0,
         mm = (((t1 && t1[1]) || {}).MM | 0) + (o.mm | 0);
-      ST.hp["Main Body"] = Math.min(C.maxOf("Main Body"), C.hpOf("Main Body") + hp);
+      ST.hp["Main Body"] = Math.min(
+        C.maxOf("Main Body"),
+        C.hpOf("Main Body") + fl(hp * blessedF(ST, "Loved Existence"))
+      );
       ST.cur.mm = Math.min(C.stats.MM, ST.cur.mm + mm);
       const keys = (o.mods || [])
         .filter(m => m && typeof m === "object" && !m.disabled)

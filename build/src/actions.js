@@ -97,6 +97,16 @@ function afterBind(path, val) {
     for (const k in ST.pen) if (ST.pen[k] > L) ST.pen[k] = L;
   }
   {
+    // Profane: Stuck: the wearer can't take it off
+    const m = path.match(/^(items|clothes)\.(\d+)\.eq$/),
+      o = m && ST[m[1]][+m[2]];
+    if (m && !val && o && blessedHas(o, "Stuck")) {
+      o.eq = true;
+      note((m[1] === "items" ? itemName(o) : o.name) + " is Stuck (Profane): the wearer can't unequip it.");
+      return;
+    }
+  }
+  {
     const m = path.match(/^clothes\.(\d+)\.(eq|layer)$/);
     if (m) clothEnforce(+m[1], m[2] === "eq" ? "wear" : "change");
   }
@@ -190,7 +200,7 @@ function afterBind(path, val) {
       if (cl && regRule(ST, "quickChange")) c--;
       c = Math.max(0, c);
       if (c) {
-        ST.cur.ap = Math.max(0, ST.cur.ap - c);
+        ST.cur.ap = Math.max(0, ST.cur.ap - neutralAP(ST, c)[0]); // Neutral Action: Strenuous / Worthwhile Effort
         log(
           (val ? "Equipped " : "Unequipped ") +
             (cl ? ST.clothes[+m[2]].name : ST.items[+m[2]].label || BYKEY[ST.items[+m[2]].key].n),

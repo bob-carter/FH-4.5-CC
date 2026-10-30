@@ -914,7 +914,10 @@ REG("Receptacle", {
         (was ? 1 : 5);
       const n = fl(x);
       const sC = computeFor(st);
-      st.hp["Main Body"] = Math.min(sC.maxOf("Main Body"), sC.hpOf("Main Body") + n);
+      st.hp["Main Body"] = Math.min(
+        sC.maxOf("Main Body"),
+        sC.hpOf("Main Body") + fl(n * blessedF(st, "Loved Existence"))
+      );
       st.cur.mm += n;
       const aC = computeFor(A);
       A.hp["Main Body"] = Math.max(0, aC.hpOf("Main Body") - n);

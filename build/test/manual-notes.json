@@ -82,13 +82,13 @@
  },
  "Sanctified": {
   "s": "partial",
-  "w": "its roll / Sensitivity ±10 options, Controlled Feeling, Uplifting Burden, Divine Knowledge.",
-  "m": "Indelible, Noble Sacrifice, Sealed Miasma, Truly Blessed and the other options."
+  "w": "Indelible, Noble Sacrifice, Sealed Miasma, Truly Blessed, Divine Knowledge, the Main Stats (HP recovered, Mana gained, PP, Clothing damage, AP, Vigilant Defense reroll, Weight, Corruption), the Status Effects it prevents, the roll modifiers.",
+  "m": "Image Preservation (by hand, ruling); Twin Soul and Shared Ego (Tsukumogami phase 3); Loved Existence on the manual +HP box; Worthwhile Effort on Neutral Actions other than moving, abilities, equipping and picking up items."
  },
  "Profane": {
   "s": "partial",
-  "w": "its roll / Sensitivity ±10 options, Unwanted Pleasure, Pressing Burden, Body Shame / Soul Suppression.",
-  "m": "Stuck, Mutual Destruction, Cursed, Truly Damned and the other options."
+  "w": "all of its effects: Main Stats (HP damage, Mana spent or lost, PP, Clothing damage, AP, Weight, Corruption), Stuck, Mutual Destruction, Cursed (Strength 100), Truly Damned, Leech, Mana Sink, the Status Effects and their Challenging Roll, Body Shame, Soul Suppression, the roll modifiers.",
+  "m": "Cracked Basin on Mana lost other than costs, Sensitivity Rolls, Mana Burn and Mana Sink; Strenuous Effort on Neutral Actions other than moving, abilities, equipping and picking up items."
  },
  "Magick Foci": {
   "s": "open",

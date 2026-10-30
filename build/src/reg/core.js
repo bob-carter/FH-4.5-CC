@@ -435,7 +435,11 @@ function REG(name, rec) {
       )
     );
   if (bad.length) console.warn("REG " + name + ": unknown slot(s) " + bad.join(", "));
-  if (!E.some(e => e.n === name && REG_BOOKS.includes(e.b)))
+  // a modification (Profane, Sanctified) may have a record of its own for its always slots
+  if (
+    !E.some(e => e.n === name && REG_BOOKS.includes(e.b)) &&
+    !((window.DB || {}).itemMods || []).some(m => m.n === name)
+  )
     console.warn("REG " + name + ": no Characteristic, Trait, Blessing, Curse or Item has this name");
   if (
     !rec.order &&
@@ -806,6 +810,11 @@ function magicImmune(st, spell, attack) {
 }
 function immuneTo(st, n) {
   if (!st || !n || !REG_N) return "";
+  // a Sanctified item's Status Effect pick (reg/mods-blessed.js)
+  if (STATUS[n]) {
+    const s = blessedPrevents(st, n);
+    if (s) return s;
+  }
   const b = String(n)
     .replace(/\s*\(.*\)$/, "")
     .split(":")[0]

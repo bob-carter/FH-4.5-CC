@@ -6,6 +6,10 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Rule text | Question | The sheet now |
 |---|---|---|---|
+| Profane / Sanctified: Status Effects | "if the Profane Item is Equipped to a Body Part the Status Effect is able to influence" | Which body parts can each Status Effect influence? | Every listed Status Effect counts as able to influence any body part, so the item works wherever it is equipped. (Assumption, 2026-10-30, for the user.) |
+| Profane: Status Effects | "Challenging Rolls can be used to Temporarily Remove Status Effects … Must be a Roll of 50 Or Greater." | Which roll is the Challenging Roll? | A Resistance Roll of 50 or more (a Challenge button on the Status Effect, once per turn each). (Assumption, 2026-10-30, for the user.) |
+| Profane / Sanctified: equipped body part | "the Body Part it is Equipped to" (Leech, Mutual Destruction, Noble Sacrifice, Sealed Miasma) | An item that is neither held nor clothing (a worn Utility item): which body part is it on? | The Main Body. Held items: their limb; clothing: its parts by the General Body Part table. (Assumption, 2026-10-30, for the user.) |
+| Sanctified: Indelible | "Cannot be Taken from the Character its Equipped to without their permission." | The sheet has no action for taking an item off someone: what does Indelible stop? | Drops forced by an opponent (a hit or a bind on the limb holding it); the wearer can still drop it. (Assumption, 2026-10-30, for the user.) |
 | Transformative Mech Suit: Mana Battery Limit (Soul Characteristics) | "MM Bonuses from Level Up can be used to increase their Mana Battery Limit." | How much does one Level Up add to the battery? | Its MM bonus: a level's "Mech Battery +50" choice adds 50 to the battery limit instead of their Mana Meter (+100 with Extra Extraordinary). |
 | Surgical Precision (Body · Mind) | "capable of inflicting Any Physical Status Effect at the Cost of Halving (Rounded Down) Spell Damage" | Is Spell Damage always halved, or only on a Spell where they choose to inflict a Physical Status Effect? | Only when they choose: a toggle (off by default) halves Spell Damage. Inflicting the Physical Status Effect is by hand. (User ruling, 2026-10-23, pending the author.) |
 | Reckless Desire (Body · Pussy) | "All Sexual Damage and Mana Loss, both Dealt and Received, from Sensitivity Rolls with her Pussy are Doubled" | Which Sensitivity Rolls count as "dealt with her Pussy"? | Received: her Pussy Sensitivity Rolls. Dealt: Lewd / Violate Rolls she makes with "Using body part: Pussy". |
@@ -80,6 +84,16 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Ruling |
 |---|---|
+| Profane: Leech | "20% of its Max Total HP" is the Max HP of the body part the item is equipped to. 2026-10-30. |
+| Sanctified: Exhilarating Offensive / Worthwhile Effort taken twice | −1 AP on two rolls (or Neutral Actions) a turn, not −2 AP on one. 2026-10-30. |
+| Profane: Cursed | The player picks the Curse on the item; it is on the wearer at Strength 100 while the item is equipped. 2026-10-30. |
+| Sanctified: Sealed Miasma | Curses placed on the body part it is equipped to, or on the item itself, can't activate (Forced Activations and their triggers). 2026-10-30. |
+| Sanctified: Image Preservation | Left as rule text, marked by hand: the sheet doesn't track whether a change was against the wearer's will. 2026-10-30. |
+| Magick Foci | The lowered / raised tier changes only the Mana cost (the Spell works at its own tier); the raised tier applies to an owner with no Foci equipped. 2026-10-30. |
+| Tsukumogami Endow: "scale with Level or Category" | The character's Level, or the Enemy Category (Lowly … Lord) for Enemies. 2026-10-30. |
+| Tsukumogami Ideal: Henshin A Go Go Baby! | A second item stored on the item, switched for 0 AP, keeping the Tsukumogami; two forms in all. 2026-10-30. |
+| Power Armor Upgrade | Not part of the item-modification batch (ITEM-MODS-PROPOSAL.md); later, with the Tech system. 2026-10-30. |
+| Ranged weapons and Ammo | Ammo is optional: a ranged weapon fires without it, and Ammo adds its damage when used. (Reload's "Limited Attacks" is the limitation that makes Ammo required.) 2026-10-30. |
 | Undead + Slow Heal | As written: damage to one chosen body part and Pleasure equal to the Slow Heal Roll (not built yet). 2026-10-29. |
 | Egg Laying Tentacle | Each Egg adds +10 only to that Violate's Sensitivity Roll (the sheet's cumulative +10 per Egg is wrong; not fixed yet). 2026-10-29. |
 | Dedicated Warrior: Panty Thief | No such Trait in the Physical book: ignored for now. 2026-10-29. |

@@ -708,7 +708,10 @@ REG("Invigorating Cum", {
         if (!b || b.by !== TAB_ID(st)) return;
         const tC = computeFor(t);
         const [mm, hp] = forced ? [manaLost, manaLost] : (INVIG_HOLE[hole] || [10, 2]).map(v => v * x);
-        t.hp["Main Body"] = Math.min(tC.maxOf("Main Body"), tC.hpOf("Main Body") + hp);
+        t.hp["Main Body"] = Math.min(
+          tC.maxOf("Main Body"),
+          tC.hpOf("Main Body") + fl(hp * blessedF(t, "Loved Existence"))
+        );
         t.cur.mm = Math.min(tC.stats.MM, t.cur.mm + mm);
         out.push(tabName(t) + " +" + hp + " HP, +" + mm + " Mana");
       });

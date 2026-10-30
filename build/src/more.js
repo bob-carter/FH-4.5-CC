@@ -573,6 +573,8 @@ function itemDrop(st, o, why) {
   return g ? " in " + groupLabel(g) : "";
 }
 function heldDropOne(st, o, why) {
+  // Sanctified: Indelible: nobody else's action makes them lose it (they can still drop it themselves)
+  if (indelibleOn(o)) return itemName(o) + " stays Equipped (Indelible)";
   if (st.id.type === "Enemy" && st.enemy && st.enemy.horde)
     return itemName(o) + " stays Equipped (an Enemy Horde only unequips its own items)";
   return itemName(o) + " dropped (" + why + ")" + itemDrop(st, o, why);
@@ -896,6 +898,10 @@ function moreDamage(p, part, d0) {
       const ip = itemProps(BYKEY[it.key], it),
         od = it.od ?? ip.od | 0;
       it.od = Math.max(0, od - d);
+      {
+        const md = mutualDestruction(ST, it, d); // Profane: the same damage to the body part it is equipped to
+        if (md) txt += md + " · ";
+      }
       if (d <= od) {
         txt += "Block: " + itemName(it) + " takes " + d + " (OD " + it.od + ") · ";
         d = fl(d / 4);
@@ -966,6 +972,7 @@ function corrBattleEnd(st) {
 }
 function corrGain(st, n) {
   if (n > 0 && REG_N) n = fl(n * regReduce("corrGainX", st, 1));
+  if (n < 0) n = -fl(-n * blessedF(st, "Cleansing Influence")); // Sanctified: Negative Corruption gained ×2
   const c = computeFor(st).corr;
   n = Math.max(-200 - c, Math.min(200 - c, n));
   st.cur.corrAdj = (st.cur.corrAdj | 0) + n;
@@ -1281,6 +1288,7 @@ function manaRoom(st, cap) {
 }
 function manaGain(st, n, cap) {
   n = Math.max(0, n | 0);
+  n = fl(n * blessedF(st, "Overflowing Fountain")); // Sanctified: All Mana gained is Doubled
   const s = drawSrc(st);
   if (s) {
     const t = Math.min(n, Math.max(0, srcCap(s) - srcMM(s)));

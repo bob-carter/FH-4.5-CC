@@ -564,4 +564,41 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
           const d=A.traits.find(o=>BYKEY[o.key].n==="Mana Drip"); REGS["Mana Drip"].landed(A,d,X,{type:"ATT"}); return [m.bat,g.A.mm,A.cur.mm]; };
         eq("mech.recharge","The Internal Battery is recharged by Mana Drip (and the other listed restores): the Mana goes to the active source (battery, Special Gemstone, or the Mana Meter outside Full Mech)",[[405,20,0],[400,25,0],[400,20,5]],[drip(1,""),drip(1,"gem"),drip(0,"")]); }
       eq("mech.heightX2","Full Mech Mode: Lanky's Roll Bonuses and Penalties are ×2 (+2 Attack / −2 Evasion → +4 / −4)",[[2,-2],[4,-4]],[share(0),share(1)]); } }
+  // ---- Profane / Sanctified (Items, Modification; ITEM-MODS-PROPOSAL.md phase 1): a Heroine in battle with 5 AP holding one weapon that carries the picks
+  { const wear=(mod,e1,e2,extra)=>{ fresh(); const A=h.mk("Wearer","Heroine","Pussy"), X=h.mk("Foe","Enemy","Pussy"); h.near(A,X); [A,X].forEach(t=>{ h.go(t); ACT.startBattle(); t.cur.ap=5; });
+      const w=h.give(A,h.entry("Weapon User","Item"),{eq:true}); w.mods=[Object.assign({n:mod,e1,e2},extra||{})]; h.go(A); heldAssign(A,w); commit(); return [A,X,w]; };
+    { const [A]=wear("Profane","Pained Existence","Cracked Basin"); h.go(A); const d=fxOnHit("Main Body",10)[0], m=manaAdj(100,true);
+      eq("blessed.profane.mainStats","Profane: Pained Existence doubles All HP Damage; Cracked Basin doubles All Mana Spent",[20,200],[d,m]); }
+    { const cl=(mod,e1,e2)=>{ const [A]=wear(mod,e1,e2); A.cur.sp=0; const c={id:uid(),name:"Shirt",layer:"Outerwear",style:"",w:1,parts:{Chest:{cd:20,max:20}},eq:true,mods:[]}; A.clothes.push(c); h.go(A); hitCloth(c,"Chest",8); return 20-c.parts.Chest.cd; };
+      eq("blessed.clothing","Profane: To Shreds doubles All Clothing Damage; Sanctified: Protected Dignity halves it (Rounded Down)",[16,4],[cl("Profane","To Shreds",""),cl("Sanctified","Protected Dignity","")]); }
+    { const [A]=wear("Profane","Corrupting Influence",""); const up=corrGain(A,10); const [B]=wear("Sanctified","Cleansing Influence",""); const dn=corrGain(B,-10);
+      eq("blessed.corruption","Profane: Corrupting Influence doubles All Positive Corruption gained; Sanctified: Cleansing Influence doubles All Negative Corruption gained",[20,-20],[up,dn]); }
+    { const [A]=wear("Sanctified","Overflowing Fountain","Loved Existence"); A.cur.mm=0; h.go(A); const g=manaGain(A,50).n; A.hp["Main Body"]=1; const mx=compute(A).maxOf("Main Body"); h.go(A); rest(0.25,"Short Rest");
+      eq("blessed.recovery","Sanctified: Overflowing Fountain doubles All Mana gained; Loved Existence doubles All HP Recovered (a Short Rest's quarter becomes half)",[100,Math.min(mx,1+Math.floor(mx*0.5))],[g,compute(A).hpOf("Main Body")]); }
+    { const [A]=wear("Profane","Exhausting Offensive","Tiring Defense"); h.go(A); A.roll.type="ATT"; const off=apCostOf(null,null); A.roll.type="EVA"; const ap=A.cur.ap; doCombatRoll(); const re=ap-A.cur.ap;
+      const [B]=wear("Sanctified","Exhilarating Offensive","Exhilarating Offensive"); h.go(B); B.roll.type="ATT"; const ex=apCostOf(null,null);
+      eq("blessed.apRolls","Profane: +1 AP to All Offensive Rolls (Exhausting) and to All Reactionary Rolls (Tiring); Sanctified: −1 AP to an Offensive Roll once per turn (Exhilarating)",[2,1,0],[off,re,ex]); }
+    { const [A]=wear("Profane","Strenuous Effort",""); const s=neutralAP(A,1)[0]; const [B]=wear("Sanctified","Worthwhile Effort","Worthwhile Effort"); const L=[neutralAP(B,1)[0],neutralAP(B,1)[0],neutralAP(B,1)[0]];
+      eq("blessed.apNeutral","Profane: +1 AP to All Neutral Actions (Strenuous); Sanctified: −1 AP to a Neutral Action once per turn, taken twice on two actions a turn (Worthwhile; ruling)",[2,[0,0,1]],[s,L]); }
+    { const [A]=wear("Profane","Truly Damned",""); const [B]=wear("Sanctified","Truly Blessed",""); B.cur.corrAdj=120; h.go(B);
+      eq("blessed.stage","Profane: Truly Damned: considered Damned regardless of Corruption; Sanctified: Truly Blessed: considered Blessed",["Damned","Blessed"],[compute(A).stage,compute(B).stage]); }
+    { const [A,,w]=wear("Profane","Leech","Mana Sink"); const part=slotParts(w.slot)[0], c=compute(A), mx=c.maxOf(part), mm=c.stats.MM; A.cur.mm=mm; REGS.Profane.always.turnStart.call(REGS.Profane,A,[]);
+      eq("blessed.leech","Profane: Leech: the body part it is equipped to loses 20% of its Max HP per turn (ruling); Mana Sink: the wearer loses 20% of their MM per turn",[mx-Math.floor(mx*0.2),mm-Math.floor(mm*0.2)],[compute(A).hpOf(part),A.cur.mm]); }
+    { const [A,,w]=wear("Profane","Stuck",""); h.go(A); const i=A.items.indexOf(w); w.eq=false; afterBind("items."+i+".eq",false); const kept=w.eq; ACT.dropOwn({dataset:{i:String(i)}});
+      const [B,,v]=wear("Sanctified","Indelible",""); heldDropOne(B,v,"hit");
+      eq("blessed.stuck","Profane: Stuck: Cannot be Unequipped by the Wearer (nor dropped); Sanctified: Indelible: an opponent's hit doesn't make them lose it",[true,false,true],[kept,!!w.dropped,!!v.eq&&!v.dropped]); }
+    { const [A,,w]=wear("Profane","Mutual Destruction",""); const part=slotParts(w.slot)[0], hp0=compute(A).hpOf(part); mutualDestruction(A,w,7);
+      const [B,,v]=wear("Sanctified","Noble Sacrifice",""); v.od=20; const pb=slotParts(v.slot)[0], od0=v.od, r=nobleSacrifice(B,pb,5);
+      eq("blessed.itemDamage","Profane: Mutual Destruction: damage to the item deals the same to its body part; Sanctified: Noble Sacrifice: damage to the body part goes to the item",[7,0,5],[hp0-compute(A).hpOf(part),r[0],od0-v.od]); }
+    { const [A,,w]=wear("Profane","Inflicts Wet",""); const on=A.status.some(s=>s.name==="Wet"); w.eq=false; h.go(A); commit(); const off=!A.status.some(s=>s.name==="Wet");
+      const [B]=wear("Sanctified","Prevents Wet",""); const imm=!!immuneTo(B,"Wet");
+      eq("blessed.status","Profane places the chosen Status Effect on the Wearer while equipped (it goes with the item); Sanctified prevents it",[true,true,true],[on,off,imm]); }
+    { const [A]=wear("Profane","Inflicts Wet",""); A.manual={RES:500}; h.go(A); const i=A.status.findIndex(s=>s.name==="Wet"); profChallenge(A,i); commit(); const gone=!A.status.some(s=>s.name==="Wet"), back=A.cur.profLift.Wet-A.cur.turn;
+      A.cur.turn+=3; h.go(A); commit(); const again=A.status.some(s=>s.name==="Wet");
+      eq("blessed.challenge","Profane Status Effects: a Challenging Roll of 50 or greater removes it for Three Turns, once per turn",[true,3,true],[gone,back,again]); }
+    { const ce=E.find(e=>e.b==="Curse"&&CURSE[e.n]&&!CURSE[e.n].noRoll); const [A,,w]=wear("Profane","Cursed","",{curse:ce.key,curseLoc:"Stomach"}); const r=A.bc.find(x=>x.profane===w.id), s=r&&r.str; w.eq=false; h.go(A); commit();
+      const [B,,v]=wear("Sanctified","Sealed Miasma",""); B.bc.push({id:uid(),key:ce.key,str:60,temp:60,loc:"Lower Arm",tier:0,c:{},k:{},v:0}); h.go(B); const t=curseAct(B,ce.n);
+      eq("blessed.curse","Profane: Cursed: the Wearer has the chosen Curse at Strength 100 while it is equipped (ruling); Sanctified: Sealed Miasma: a Curse on its body part can't activate (ruling)",[100,false,true],[s,A.bc.some(x=>x.profane===w.id),/sealed/.test(t)]); }
+    { const [A]=wear("Sanctified","Vigilant Defense",""); h.go(A); A.roll.type="EVA"; doCombatRoll(); const b1=!!vigilButton(); vigilReroll(); const b2=!!vigilButton();
+      eq("blessed.vigilant","Sanctified: Vigilant Defense: one Reactionary Roll can be rerolled once per turn",[true,false],[b1,b2]); } }
   return out; };

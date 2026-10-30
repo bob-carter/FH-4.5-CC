@@ -1232,7 +1232,10 @@ REG("Milk Drink", {
       const dmg = (ST.roll.lastS && ST.roll.lastS.dmg) | 0;
       const g = Math.max(1, trkGet(ST, "mj")) * Math.max(1, dmg);
       const tC = computeFor(t);
-      t.hp["Main Body"] = Math.min(tC.maxOf("Main Body"), tC.hpOf("Main Body") + g);
+      t.hp["Main Body"] = Math.min(
+        tC.maxOf("Main Body"),
+        tC.hpOf("Main Body") + fl(g * blessedF(t, "Loved Existence"))
+      );
       t.cur.mm += g;
       addEffect(t, { name: "Milk Drink", src: tabName(ST), unique: 1, turns: 3, mods: { OFF: 10, REACT: 10 } });
       let x = "";
@@ -1772,7 +1775,10 @@ REG("Soul Searching", {
       const q = boosted(ST, "Soul Searching") ? 2 : 4,
         h = fl(C.totalHPmax / q),
         m = fl(C.stats.MM / q);
-      ST.hp["Main Body"] = Math.min(C.maxOf("Main Body"), C.hpOf("Main Body") + h);
+      ST.hp["Main Body"] = Math.min(
+        C.maxOf("Main Body"),
+        C.hpOf("Main Body") + fl(h * blessedF(ST, "Loved Existence"))
+      );
       ST.cur.mm = Math.min(C.stats.MM, ST.cur.mm + m);
       ST.cur.ap = 0;
       return (

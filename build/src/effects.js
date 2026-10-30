@@ -259,14 +259,15 @@ function fxTurnStart(st, notes) {
       );
     }
     if (e.tick && e.tick.heal && !fxFlag(st, "noHeal") && sC.hpOf("Main Body") > 0) {
+      const hf = blessedF(st, "Loved Existence"); // Sanctified: All HP Recovered is Doubled
       if (e.tick.all) {
         sC.parts.forEach(p => {
           const mx = sC.maxOf(p.n);
-          st.hp[p.n] = Math.min(mx * ovX(e, st), sC.hpOf(p.n) + Math.ceil((mx * e.tick.heal) / 100));
+          st.hp[p.n] = Math.min(mx * ovX(e, st), sC.hpOf(p.n) + Math.ceil((mx * e.tick.heal * hf) / 100));
         });
         notes.push(e.name + ": +" + e.tick.heal + "% HP to every body part");
       } else {
-        const h = Math.ceil((sC.totalHPmax * e.tick.heal) / 100);
+        const h = Math.ceil((sC.totalHPmax * e.tick.heal * hf) / 100);
         st.hp["Main Body"] = Math.min(sC.maxOf("Main Body") * ovX(e, st), sC.hpOf("Main Body") + h);
         notes.push(e.name + ": +" + h + " HP");
       }
@@ -455,6 +456,8 @@ function fxOnHit(part, d) {
       if (C.flags.dmgTakenX) L.push([C.flags.dmgTakenX, "Direct Damage taken"]);
       if (C.flags.dmgTakenHalf) L.push([0.5, "Direct Damage taken"]);
     }
+    // Profane: Pained Existence: All HP Damage is Doubled (each pick)
+    blessedOn(ST, "Pained Existence").forEach(p => L.push([2, p.mod + ": " + p.n]));
     if (L.some(([v]) => v === 0)) {
       d = 0;
       msgs.push(L.find(([v]) => v === 0)[1] + " ×0");

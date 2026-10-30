@@ -58,6 +58,14 @@ function curseAct(st, n, ctx, mode) {
   const o = cOn(st, n),
     D = CURSE[n];
   if (!o || !D) return "";
+  {
+    // Sanctified: Sealed Miasma: a Curse on the body part the item is equipped to can't activate
+    const sm = sealedMiasma(st, o);
+    if (sm) {
+      bcLog(st, "Curse: " + n, n + ": sealed (" + sm + ")");
+      return n + ": sealed (" + sm + ")";
+    }
+  }
   ctx = ctx || {};
   mode = mode || "on";
   if (mode === "on" && D.can && !D.can(st, o, ctx)) return "";

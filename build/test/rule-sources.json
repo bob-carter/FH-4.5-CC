@@ -10273,5 +10273,183 @@
    "r": "Every Mana restore (Elemental Absorption, Incendium: Pure, Mana Drip, Magic Devour, Life Devour) goes into the currently active Mana draw source.",
    "d": "2026-10-30"
   }
+ ],
+ "blessed.profane.mainStats": [
+  {
+   "b": "Items",
+   "q": "Miasma envelops this Item like a thick blanket. Can be given Two Detrimental Effects that will torment those Equipped."
+  },
+  {
+   "b": "Items",
+   "q": "Pained Existence | All HP Damage is Doubled."
+  },
+  {
+   "b": "Items",
+   "q": "Cracked Basin | All Mana Spent or Lost is Doubled."
+  }
+ ],
+ "blessed.clothing": [
+  {
+   "b": "Items",
+   "q": "To Shreds | All Clothing Damage is Doubled."
+  },
+  {
+   "b": "Items",
+   "q": "Protected Dignity | All Clothing Damage is Halved (Rounded Down)."
+  }
+ ],
+ "blessed.corruption": [
+  {
+   "b": "Items",
+   "q": "Corrupting Influence | All Positive Corruption gained during the game is Doubled."
+  },
+  {
+   "b": "Items",
+   "q": "Cleansing Influence | All Negative Corruption gained during the game is Doubled."
+  }
+ ],
+ "blessed.recovery": [
+  {
+   "b": "Items",
+   "q": "Love radiates from this Item. Can be given Two Beneficial Effects that will aid those Equipped."
+  },
+  {
+   "b": "Items",
+   "q": "Loved Existence | All HP Recovered is Doubled."
+  },
+  {
+   "b": "Items",
+   "q": "Overflowing Fountain | All Mana gained is Doubled."
+  }
+ ],
+ "blessed.apRolls": [
+  {
+   "b": "Items",
+   "q": "Exhausting Offensive | +1 AP Cost to All Offensive Rolls."
+  },
+  {
+   "b": "Items",
+   "q": "Tiring Defense | +1 AP Cost to All Reactionary Rolls."
+  },
+  {
+   "b": "Items",
+   "q": "Exhilarating Offensive | -1 AP Cost to Any Offensive Roll Once per Turn."
+  }
+ ],
+ "blessed.apNeutral": [
+  {
+   "b": "Items",
+   "q": "Strenuous Effort | +1 AP Cost to All Neutral Actions."
+  },
+  {
+   "b": "Items",
+   "q": "Worthwhile Effort | -1 AP Cost to Any Neutral Action Once per Turn."
+  },
+  {
+   "r": "Exhilarating Offensive / Worthwhile Effort taken twice: −1 AP on two rolls (or Neutral Actions) a turn, not −2 AP on one.",
+   "d": "2026-10-30"
+  }
+ ],
+ "blessed.stage": [
+  {
+   "b": "Items",
+   "q": "Truly Damned | Wearer is considered Damned regardless of Corruption."
+  },
+  {
+   "b": "Items",
+   "q": "Truly Blessed | Character is considered Blessed regardless of Corruption."
+  }
+ ],
+ "blessed.leech": [
+  {
+   "b": "Items",
+   "q": "Leech | The Body Part it is Equipped to will lose HP Equivalent to 20% of its Max Total HP per Turn. Cannot be Stacked."
+  },
+  {
+   "b": "Items",
+   "q": "Mana Sink | Wearer will lose Mana Equivalent to 20% of their MM per Turn. Cannot be Stacked."
+  },
+  {
+   "r": "Leech: \"20% of its Max Total HP\" is the Max HP of the body part the item is equipped to.",
+   "d": "2026-10-30"
+  },
+  {
+   "a": "The body parts an item is equipped to: a held item's limb(s); clothing by the General Body Part table (Power Armor Upgrade); any other equipped item: the Main Body."
+  }
+ ],
+ "blessed.stuck": [
+  {
+   "b": "Items",
+   "q": "Stuck | Cannot be Unequipped by the Wearer."
+  },
+  {
+   "b": "Items",
+   "q": "Indelible | Cannot be Taken from the Character its Equipped to without their permission."
+  },
+  {
+   "a": "Indelible: being made to lose it means a forced drop from an opponent's hit or bind; the wearer can still drop it."
+  }
+ ],
+ "blessed.itemDamage": [
+  {
+   "b": "Items",
+   "q": "Mutual Destruction | All Damage inflicted on Item will also deal the Same Amount to the Body Part it is Equipped to. This Damage cannot be Reduced."
+  },
+  {
+   "b": "Items",
+   "q": "Noble Sacrifice | All Direct and Sexual Damage inflicted on the Body Part it’s Equipped to will instead deal the Same Amount to the Item."
+  },
+  {
+   "a": "The body parts an item is equipped to: a held item's limb(s); clothing by the General Body Part table (Power Armor Upgrade); any other equipped item: the Main Body."
+  }
+ ],
+ "blessed.status": [
+  {
+   "b": "Items",
+   "q": "Will place the Chosen Status Effect on Wearer if the Profane Item is Equipped to a Body Part the Status Effect is able to influence and the Wearer isn’t Immune."
+  },
+  {
+   "b": "Items",
+   "q": "Will protect the Wearer if the Sanctified Item is Equipped to a Body Part the Status Effect is able to influence. It will only prevent them from being afflicted with the Status Effect, not Remove it."
+  },
+  {
+   "a": "Every listed Status Effect can influence any body part (the sheet doesn't record which parts each one influences)."
+  },
+  {
+   "a": "The Challenging Roll that lifts a Profane Status Effect for three turns is a Resistance Roll of 50 or more."
+  }
+ ],
+ "blessed.curse": [
+  {
+   "b": "Items",
+   "q": "Cursed | Wearer is inflicted with One Curse with a Strength of 100."
+  },
+  {
+   "b": "Items",
+   "q": "Sealed Miasma | Prevents Curses on the Body Part it is Equipped to or on itself from being Triggered."
+  },
+  {
+   "r": "Profane: Cursed: the player picks the Curse on the item; it is on the wearer at Strength 100 while the item is equipped.",
+   "d": "2026-10-30"
+  },
+  {
+   "r": "Sanctified: Sealed Miasma: Curses placed on the body part it is equipped to, or on the item itself, can't activate (Forced Activations and their triggers).",
+   "d": "2026-10-30"
+  }
+ ],
+ "blessed.vigilant": [
+  {
+   "b": "Items",
+   "q": "Vigilant Defense | Can reroll One Reactionary Roll Once per Turn."
+  }
+ ],
+ "blessed.challenge": [
+  {
+   "b": "Items",
+   "q": "Challenging Rolls can be used to Temporarily Remove Status Effects inflicted on the Wearer Once per Turn. The temporary removal will last Three Turns. The Number of Rolls that can be made is Equivalent to the Number of Status Effects they have. Must be a Roll of 50 Or Greater."
+  },
+  {
+   "a": "The Challenging Roll that lifts a Profane Status Effect for three turns is a Resistance Roll of 50 or more."
+  }
  ]
 }

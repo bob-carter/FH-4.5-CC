@@ -355,6 +355,11 @@
    "lifetime": "saved",
    "cleared": []
   },
+  "exhilUsed": {
+   "lifetime": "turn",
+   "cleared": [],
+   "note": "Sanctified: Exhilarating Offensive uses this turn: {turn, n}; stale when turn differs (no clearing needed). Set through a key variable (turnUse in reg/mods-blessed.js), so the scan does not see it"
+  },
   "faith": {
    "lifetime": "saved",
    "cleared": []
@@ -766,6 +771,18 @@
    "lifetime": "saved",
    "cleared": []
   },
+  "profLift": {
+   "lifetime": "saved",
+   "cleared": [
+    "profaneStatusSync"
+   ],
+   "note": "Profane Status Effects lifted by a Challenging Roll: {name: the turn it returns}; entries past their turn are removed at commit"
+  },
+  "profTry": {
+   "lifetime": "turn",
+   "cleared": [],
+   "note": "Profane Status Effects tried with a Challenging Roll: {name: turn tried}; one try per Status Effect per turn (turn-stamped, stale entries are harmless)"
+  },
   "psac": {
    "lifetime": "battle",
    "cleared": [
@@ -1052,6 +1069,11 @@
     "rest"
    ]
   },
+  "vigilUsed": {
+   "lifetime": "turn",
+   "cleared": [],
+   "note": "Sanctified: Vigilant Defense uses this turn: {turn, n}; stale when turn differs (no clearing needed). Set through a key variable (turnUse in reg/mods-blessed.js), so the scan does not see it"
+  },
   "vision": {
    "lifetime": "turn",
    "cleared": [
@@ -1084,6 +1106,11 @@
    "cleared": [
     "doCombatRoll"
    ]
+  },
+  "worthUsed": {
+   "lifetime": "turn",
+   "cleared": [],
+   "note": "Sanctified: Worthwhile Effort uses this turn: {turn, n}; stale when turn differs (no clearing needed). Set through a key variable (turnUse in reg/mods-blessed.js), so the scan does not see it"
   },
   "xDmg": {
    "lifetime": "scratch",

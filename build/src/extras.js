@@ -28,6 +28,7 @@ function trueApply(p, part) {
     const im = regFirst("trueImmune", ST, part, A, p);
     if (im) return im;
   }
+  n = fl(n * blessedF(ST, "Pained Existence")); // Profane: All HP Damage is Doubled (True Damage too)
   const jp = A && regFirst("trueParts", A, ST, part, p);
   const parts = jp ? jp[0] : [part];
   parts.forEach(x => {
@@ -41,6 +42,7 @@ function trueApply(p, part) {
 function trueHit(st, part, n, label) {
   const sC = computeFor(st);
   if (!sC.parts.some(x => x.n === part)) part = "Main Body";
+  n = fl(n * blessedF(st, "Pained Existence")); // Profane: All HP Damage is Doubled
   st.hp[part] = Math.max(0, sC.hpOf(part) - n);
   st.log.unshift({ title: label, body: n + " True Damage to the " + part, turn: st.cur.turn, t: Date.now() });
 }
@@ -262,7 +264,15 @@ function luckApply(c, W) {
   if (c === 4) each((t, tC) => tC.parts.forEach(p => (t.hp[p.n] = fl(tC.hpOf(p.n) / 2))));
   if (c === 5) each((t, tC) => tC.parts.forEach(p => (t.hp[p.n] = tC.maxOf(p.n))));
   if (c === 6)
-    each((t, tC) => tC.parts.forEach(p => (t.hp[p.n] = Math.min(tC.maxOf(p.n), tC.hpOf(p.n) + fl(tC.maxOf(p.n) / 2)))));
+    each((t, tC) =>
+      tC.parts.forEach(
+        p =>
+          (t.hp[p.n] = Math.min(
+            tC.maxOf(p.n),
+            tC.hpOf(p.n) + fl(fl(tC.maxOf(p.n) / 2) * blessedF(t, "Loved Existence"))
+          ))
+      )
+    );
   if (c === 7) each(t => (t.cur.mm = 0));
   if (c === 8) each(t => (t.cur.mm = fl(t.cur.mm / 2)));
   if (c === 9) each((t, tC) => (t.cur.mm = tC.stats.MM));

@@ -86,6 +86,9 @@ function doSensRoll(extra, label) {
   if (C.flags.dmgTakenX) dmg *= 2;
   if (zone === "P" && C.flags.pussyDmgX) dmg *= 2;
   dmg *= (ST.cur.sensMul ?? 1) * (ST.cur.sexDmgX ?? 1);
+  // Profane: Pained Existence (HP damage ×2) and Cracked Basin (Mana lost ×2), each pick
+  dmg = fl(dmg * blessedF(ST, "Pained Existence"));
+  manaLoss = fl(manaLoss * blessedF(ST, "Cracked Basin"));
   delete ST.cur.sensMul;
   delete ST.cur.sexDmgX;
   delete ST.cur.ppX;
@@ -96,8 +99,8 @@ function doSensRoll(extra, label) {
   if (ST.cur.lewdHeal) {
     delete ST.cur.lewdHeal;
     const mp = C.parts.find(p => p.n === "Main Body") ? "Main Body" : "Head",
-      hx = 10 * dmg,
-      mx = 10 * manaLoss;
+      hx = fl(10 * dmg * blessedF(ST, "Loved Existence")),
+      mx = fl(10 * manaLoss * blessedF(ST, "Overflowing Fountain"));
     ST.hp[mp] = Math.min(C.maxOf(mp), C.hpOf(mp) + hx);
     ST.cur.mm = Math.min(C.stats.MM, ST.cur.mm + mx);
     healTxt = "Lewd Healing: +" + hx + " HP, +" + mx + " Mana instead of damage (×10)";
@@ -149,6 +152,13 @@ function doSensRoll(extra, label) {
   if (gab) {
     applied.push(gab);
     dmg = 0;
+  }
+  if (auto("sensDmg") && dmg) {
+    const mp = C.parts.find(p => p.n === "Main Body") ? "Main Body" : "Head";
+    // Sanctified: Noble Sacrifice: Sexual Damage to the body part goes to the item
+    const ns = nobleSacrifice(ST, mp, dmg);
+    if (ns[1]) applied.push(ns[1]);
+    dmg = ns[0];
   }
   if (auto("sensDmg") && dmg) {
     const mp = C.parts.find(p => p.n === "Main Body") ? "Main Body" : "Head";
@@ -592,12 +602,15 @@ function rest(f, label) {
   }
   const pr = regRule(ST, "powerRest");
   const ff = pr ? 1 : f;
+  // Sanctified: Loved Existence (HP recovered ×2) and Overflowing Fountain (Mana gained ×2), each pick
+  const hf = blessedF(ST, "Loved Existence"),
+    mf = blessedF(ST, "Overflowing Fountain");
   C.parts.forEach(p => {
     if (C.cyber.parts.has(p.n)) return;
     const mx = C.maxOf(p.n);
-    ST.hp[p.n] = Math.min(mx, C.hpOf(p.n) + fl(mx * ff));
+    ST.hp[p.n] = Math.min(mx, C.hpOf(p.n) + fl(mx * ff * hf));
   });
-  ST.cur.mm = Math.min(C.stats.MM, ST.cur.mm + fl(C.stats.MM * ff));
+  ST.cur.mm = Math.min(C.stats.MM, ST.cur.mm + fl(C.stats.MM * ff * mf));
   if (regRule(ST, "coolDown")) ST.cur.pp = Math.max(0, ST.cur.pp - 250);
   if (pr) ST.cur.sp = C.stats.SP;
   log(
@@ -676,9 +689,10 @@ function endTurn() {
   } else if (fxFlag(ST, "noMR")) notes.push("No Mana Recovery (" + fxFlag(ST, "noMR").name + ")");
   else if (!stunted) {
     const before = ST.cur.mm;
-    if (burn) ST.cur.mm = Math.max(0, ST.cur.mm - Math.max(0, s.MR));
+    // Profane: Cracked Basin doubles Mana Burn's loss; Sanctified: Overflowing Fountain doubles the Mana recovered
+    if (burn) ST.cur.mm = Math.max(0, ST.cur.mm - fl(Math.max(0, s.MR) * blessedF(ST, "Cracked Basin")));
     else {
-      const g = Math.max(0, s.MR - (ST.cur.mrDebtNext | 0)),
+      const g = fl(Math.max(0, s.MR - (ST.cur.mrDebtNext | 0)) * blessedF(ST, "Overflowing Fountain")),
         cap = Math.max(s.MM, ST.cur.mm),
         over = Math.max(0, ST.cur.mm + g - cap);
       ST.cur.mm = clamp(ST.cur.mm + g, 0, cap);

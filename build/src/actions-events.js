@@ -1,5 +1,15 @@
 // ======================= EVENTS =======================
 const ACT = {
+  // Sanctified: Vigilant Defense (reg/mods-blessed.js)
+  vigilReroll() {
+    vigilReroll();
+    commit();
+  },
+  // Profane: the Challenging Roll against one of its Status Effects (reg/mods-blessed.js)
+  profChallenge(el) {
+    profChallenge(ST, +el.dataset.i);
+    commit();
+  },
   expand(el) {
     const v = el.dataset.v === "1",
       O = openOf(ST);
@@ -664,6 +674,10 @@ const ACT = {
       note("Take it off first: worn Apparel can't be dropped.");
       return;
     }
+    if (o.eq && blessedHas(o, "Stuck")) {
+      note(itemName(o) + " is Stuck (Profane): the wearer can't drop it.");
+      return;
+    }
     const n = itemName(o),
       where = itemDrop(ST, o, "dropped by " + tabName(ST));
     log("Dropped " + n, "0 AP" + (where ? " · on the ground" + where : " · marked dropped (no Position)"));
@@ -677,7 +691,7 @@ const ACT = {
     if (auto("equipAP") && ST.cur.inBattle && !regRule(ST, "quickRetrieval")) {
       const c = regRule(ST, "quickDraw") ? 0 : 1;
       if (c) {
-        ST.cur.ap = Math.max(0, ST.cur.ap - c);
+        ST.cur.ap = Math.max(0, ST.cur.ap - neutralAP(ST, c)[0]);
         log("Picked up " + (o.label || BYKEY[o.key].n), "−1 AP");
       }
     }
@@ -1214,6 +1228,7 @@ function hitCloth(c, part, amt) {
   const ip = ipState(ST);
   if (ip.pro.has("Clothing")) amt = fl(amt / 2);
   if (ip.bad.has("Clothing")) amt *= 2;
+  amt = fl(amt * blessedF(ST, "To Shreds", "Protected Dignity")); // Profane ×2 / Sanctified ÷2 (rounded down)
   const SR_ = styleRec(sty);
   if (ST.cur.sp > 0 && !SR_.noSP && !ST.ui.hitDirect) {
     const d = SR_.spX ? amt * SR_.spX : amt,

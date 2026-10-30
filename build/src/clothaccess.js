@@ -342,6 +342,10 @@ function itemAccept(p) {
   const was = o.od ?? mx;
   o.od = Math.max(0, was - d);
   let t = itemName(o) + " −" + d + " OD" + (x !== 1 ? " (×" + x + ")" : "") + " (" + o.od + "/" + mx + ")";
+  {
+    const md = mutualDestruction(ST, o, d); // Profane: the same damage to the body part it is equipped to
+    if (md) t += " · " + md;
+  }
   if (o.od <= 0 && !o.broken) {
     o.broken = 1;
     const dx = itemEvent(ST, o, "destroyed");

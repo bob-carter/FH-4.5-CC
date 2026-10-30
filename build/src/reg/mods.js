@@ -179,6 +179,13 @@ const blessed = (L, note) => ({
     });
     if (x.m.e1 && x.m.e2 && x.m.e1 === x.m.e2 && /General/.test((pickOf(Ls, x.m.e1) || {}).g || ""))
       h += `<div class="warnline">Only one General effect can be chosen.</div>`;
+    // Profane: Cursed: the Curse and where it sits (Strength 100 on the wearer while equipped; user ruling 2026-10-30)
+    if ([x.m.e1, x.m.e2].includes("Cursed"))
+      h += `<div class="row" style="margin-top:4px"><div style="flex:2"><label>Curse (Strength 100)</label>${entryGroupSelect(x.b + ".curse", e => e.b === "Curse", x.m.curse || "", "— choose a Curse —")}</div><div><label>Location</label>${sel(
+        x.b + ".curseLoc",
+        BC_LOCS.map(l => [l[0], l[0]]),
+        x.m.curseLoc || blessedLoc(x.o, x.isCloth)
+      )}</div></div>`;
     return h + x.desc(note);
   }
 });
