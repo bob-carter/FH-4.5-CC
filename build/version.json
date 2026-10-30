@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.5.17.1",
+  "version": "0.5.17.2",
   "changelog": [
+    {
+      "v": "0.5.17.2",
+      "date": "2026-10-30",
+      "notes": [
+        "Charge!: the roll moves you Near only from Far, as the rule says (from Distant you still have to move first), and not while you are Bound, Penetrated, Binding or Penetrating someone, or held in place by an effect. Threatened and Surrounded still don't stop it."
+      ]
+    },
     {
       "v": "0.5.17.1",
       "date": "2026-10-30",

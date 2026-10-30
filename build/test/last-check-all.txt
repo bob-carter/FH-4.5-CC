@@ -1,6 +1,6 @@
-Full check: current v0.5.17.1 against 4a21ecd (4a21ecd)
+Full check: current v0.5.17.2 against c1c2b9d (c1c2b9d)
 Goldens: 2425 / 2425 match
 Interactions: 26 / 26 match
 Tables: identical (456 entries)
-Rules: 298 / 298 pass
-PASSED in 133 s
+Rules: 299 / 299 pass
+PASSED in 135 s

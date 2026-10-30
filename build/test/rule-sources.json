@@ -11287,5 +11287,15 @@
    "b": "Physical",
    "q": "Temporarily Triple the Damage of One Physical Attack on their Current Turn."
   }
+ ],
+ "entry.charge": [
+  {
+   "b": "Physical",
+   "q": "Allows a Character to simultaneously make an Offensive Roll while moving towards any Far Opponent."
+  },
+  {
+   "b": "Base",
+   "q": "Characters who have been Bound or Penetrated cannot change their Position."
+  }
  ]
 }

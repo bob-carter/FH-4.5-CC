@@ -562,10 +562,16 @@ function doCombatRoll() {
   }
   if (R.charge && regRule(ST, "charge") && OFFR.includes(key)) {
     const T = rollTargets();
-    if (T.length === 1 && rangeBetween(ST, T[0]) !== "Near" && groupOf(T[0])) {
-      placeIn(ST, groupOf(T[0]).id);
-      R.charge = false;
-      log("Charge!", "Moved Near " + tabName(T[0]));
+    // only towards a Far Opponent, and not when they can't change Position at all; Threatened / Surrounded don't stop it
+    if (T.length === 1 && rangeBetween(ST, T[0]) === "Far" && groupOf(T[0])) {
+      const nm = noMoveFx(ST),
+        why = moveHeld(ST).concat(nm ? ["of " + nm.name] : []);
+      if (why.length) log("✕ Charge!", "Can't move: " + why.join(" and "));
+      else {
+        placeIn(ST, groupOf(T[0]).id);
+        R.charge = false;
+        log("Charge!", "Moved Near " + tabName(T[0]));
+      }
     }
   }
   {

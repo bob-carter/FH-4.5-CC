@@ -507,7 +507,8 @@ function renderS2() {
     const phys = ["ATT", "GRA", "LEW", "VIO"].includes(k);
     const tg = (l, b, v) => `<div class="shrink"><label>&nbsp;</label>${chk(b, v, l)}</div>`;
     if (phys && regRule(ST, "feint")) x += tg("Feint (roll twice, keep higher)", "roll.feint", R.feint);
-    if (k && OFFR.includes(k) && regRule(ST, "charge")) x += tg("Charge! (move Near first)", "roll.charge", R.charge);
+    if (k && OFFR.includes(k) && regRule(ST, "charge"))
+      x += tg("Charge! (move Near from Far first)", "roll.charge", R.charge);
     if (k === "ATT" && regRule(ST, "trickShot")) x += tg("Trick Shot (they must roll under)", "roll.trick", R.trick);
     if (rtype.startsWith("SPELL:") && R.spMode === "Rapid" && regRule(ST, "rapidFire"))
       x += tg("Rapid Fire (cast twice, 1 AP)", "roll.rapidFire", R.rapidFire);

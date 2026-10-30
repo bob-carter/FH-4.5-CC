@@ -267,11 +267,24 @@ function hordeEscapes(st) {
     ? Math.max(...d.hordeOpp.map(h => ({ Small: 2, Medium: 4, Large: 6 })[(computeFor(h).horde || {}).size] || 2))
     : 0;
 }
+// an effect that stops them moving (Immoveable / Overwhelming Force lets a big enough BPD move anyway)
+function noMoveFx(st) {
+  const nm = fxFlag(st, "noMove");
+  return nm && !(nm.flags.moveBpd && (computeFor(st).stats.BPD | 0) >= nm.flags.moveBpd) ? nm : null;
+}
+// Base Mechanics: Bound or Penetrated characters, and those Binding or Penetrating someone, can't change their Position
+function moveHeld(st) {
+  const why = [];
+  if (Object.entries(st.bound || {}).some(([p, b]) => b && !boundFree(st, p))) why.push("it is Bound");
+  if (Object.values(st.pen || {}).some(v => v > 0)) why.push("it is being Penetrated");
+  if (holdsAny(st)) why.push("it is Binding or Penetrating someone");
+  return why;
+}
 // a costed move by st relative to target group tg
 async function moveTo(st, tg, to) {
   {
-    const nm = fxFlag(st, "noMove");
-    if (nm && !(nm.flags.moveBpd && (computeFor(st).stats.BPD | 0) >= nm.flags.moveBpd)) {
+    const nm = noMoveFx(st);
+    if (nm) {
       note(tabName(st) + " can't move (" + nm.name + ").");
       return;
     }
@@ -295,10 +308,7 @@ async function moveTo(st, tg, to) {
   const g = groupOf(st);
   const from = relOf(g, tg);
   if (from === to || (from === "Near" && to === "Near")) return;
-  const why = [];
-  if (Object.entries(st.bound || {}).some(([p, b]) => b && !boundFree(st, p))) why.push("it is Bound");
-  if (Object.values(st.pen || {}).some(v => v > 0)) why.push("it is being Penetrated");
-  if (holdsAny(st)) why.push("it is Binding or Penetrating someone");
+  const why = moveHeld(st);
   const d = groupDyn(st);
   let fm = regRule(st, "freeMove");
   if (typeof fm === "function") fm = fm(st);
