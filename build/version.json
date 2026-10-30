@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.5.16.0",
+  "version": "0.5.17.0",
   "changelog": [
+    {
+      "v": "0.5.17.0",
+      "date": "2026-10-30",
+      "notes": [
+        "Tsukumogami, Resonate: with your own matching Soul, an equipped item heightens it: Utility Mage (Sustained Spell cooldown −1 turn), Mana Barrier (immune to Sacratus and Armor Piercing Blow), Chastity Barrier (unbreakable), Power Inverter (1 AP: reverse one HP / Mana / PP / CD change from this turn), Miasma Immunity and Perfect Miasma Control (1 AP actions on a Near character), Magical Girl (+1000 MM, +20 MR), Super Mode (+1 turn per Opponent Defeated), Carnal Mode (no −100 PP a turn), Sexual Learning (EP ×2), Draconic Spirit (+1 Talent), Holy / Demonic (immune to Enthrallment / Sanitization Spells), Silver / Tarnished Heart (no drawbacks), Inner Confidence and Idol Love (×2), Reserved Spirit and Reckless Drive (no doubled cost)",
+        "Tsukumogami, Ideal: effects on the item itself: One Spell Pony (its Enhanced Armory Spell for 0 Mana; those Spells can now be cast from the item), Mana Powered dice by the item's Mana, Prodigious Spellslinger, Elemental Affinity / Imbalance, Magic Resistant / Null, Fundamental Force Imbalance, Mundane, Extra Extraordinary, Henshin's second form (Transform, 0 AP), Immortal, Apparition, Virtue / Sin Embodiment, Energy Blast, Special (two Traits) and Master Of None",
+        "Sanctified: Twin Soul (a second Soul on the item) and Shared Ego (the item's Ideal effects on other equipped items you tick)",
+        "Refined Gold's Curse immunity now protects against Curse Rolls, and its disabled Curse Trait comes back after 2 turns"
+      ]
+    },
     {
       "v": "0.5.16.0",
       "date": "2026-10-30",

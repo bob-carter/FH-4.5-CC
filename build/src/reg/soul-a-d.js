@@ -323,7 +323,7 @@ REG("Carnal Mode Transformation", {
     } else if (carnalOn(o) && now <= 0) carnalOff(st, o, "0 PP");
   },
   turnStart(st, o, notes) {
-    if (!carnalOn(o)) return;
+    if (!carnalOn(o) || resOn(st, "Carnal Mode Transformation")) return; // Resonate: the −100 PP a turn is disabled
     st.cur.pp = Math.max(0, (st.cur.pp | 0) - 100);
     notes.push("Carnal Mode: −100 PP");
     if (st.cur.pp <= 0) carnalOff(st, o, "0 PP");
@@ -351,7 +351,8 @@ const SUPER = "Super Mode active (d100, ×2 rolls/BPD/SD/MR/AP)",
 const superOn = o => !!(o.c || {})[SUPER],
   superAft = o => !!(o.c || {})[SUPER_AFT];
 const superMax = st =>
-  st.id.type === "Enemy" ? Math.max(1, CAT.indexOf(st.enemy.cat) + 1) : 1 + fl((st.lvl.level | 0) / 4);
+  (st.id.type === "Enemy" ? Math.max(1, CAT.indexOf(st.enemy.cat) + 1) : 1 + fl((st.lvl.level | 0) / 4)) +
+  (st.cur.superBonus | 0); // Resonate: +1 per Opponent Defeated while it is active (reg/mods-tsuku.js)
 function superEnd(st, o, why) {
   const n = st.cur.superTurns | 0;
   o.c[SUPER] = false;
@@ -477,6 +478,11 @@ REG("Chastity Barrier", {
         }
         return { negate: 1, txt: "d" + d + " = " + r + " ≥ " + p.total + ": repelled" + x };
       }
+      if (resOn(ST, "Chastity Barrier"))
+        return {
+          negate: 1,
+          txt: "d" + d + " = " + r + " < " + p.total + ": repelled (Resonate: Unbreakable, it doesn't degrade)"
+        };
       o.fails = (o.fails | 0) + 1;
       return {
         negate: 1,

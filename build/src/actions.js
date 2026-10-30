@@ -237,7 +237,7 @@ function itemEPD(o) {
     const R = MODS[m.n];
     if (R && R.epd) ep += R.epd(o, m, base);
   }
-  return ep;
+  return ep + idealEPD(o, base); // Tsukumogami · Ideal (reg/mods-tsuku.js)
 }
 function rollBreakdown(list) {
   return list
@@ -528,6 +528,10 @@ function doCombatRoll() {
     (ST.bc.some(o => BYKEY[o.key] && BYKEY[o.key].n === "Imperious" && !o.dis && ((o.temp ?? o.str) | 0) > 0) ||
       !!fxNamed(ST, "Imperious (Impeccable Timing)"));
   if (imperious && !R.override) dice = 200;
+  {
+    const idl = !R.override && idealDice(ST, type); // Mana Powered · Ideal: the item's Mana sets its dice (reg/mods-tsuku.js)
+    if (idl) dice = idl[0];
+  }
   const sf = spell ? spellFormOn(ST) : null;
   if (sf && sf.dice && !R.override) dice = sf.dice; // a Combat Spell form's own dice (before the target's Smoke / unseen dice)
   if (!dice) {
@@ -816,6 +820,9 @@ function doCombatRoll() {
   if (C.flags.static50 && key && (OFFR.includes(key) || ["EVA", "BAR", "RES", "SHD", "CHA"].includes(key))) {
     total = 50;
     staticNote = "Master of None: static 50";
+  } else if (idealStatic50(ST, type)) {
+    total = 50;
+    staticNote = "Master Of None (Ideal item): static 50";
   }
   if (mo && key && (tierOf(BYKEY[mo.key], mo, 1)[5] || {}).static100 === key) {
     total = d.cap === 200 ? 200 : 100;

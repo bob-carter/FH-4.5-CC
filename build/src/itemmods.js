@@ -270,14 +270,14 @@ function modWeight(o, w, isCloth) {
     const R = MODS[m.n];
     if (R && R.weight) w = R.weight(o, m, w, isCloth);
   }
-  return w;
+  return isCloth ? w : idealWeight(o, w); // Tsukumogami · Ideal, after the other modifications (reg/mods-tsuku.js)
 }
 function modOD(o, od) {
   for (const m of o.mods || []) {
     const R = m && MODS[m.n];
     if (R && R.od) od = R.od(o, m, od);
   }
-  return od;
+  return idealODAll(o, od); // Tsukumogami · Ideal, after the other modifications (reg/mods-tsuku.js)
 }
 function modCost(o) {
   return (o.mods || []).reduce((a, m) => {

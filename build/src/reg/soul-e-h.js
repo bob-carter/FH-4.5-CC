@@ -214,7 +214,8 @@ REG("Energy Blast", {
   special: {
     roll: "ATT",
     anyRange: 1,
-    ok: () => (manaHave(ST) < ebCost() ? "Needs " + ebCost() + " Mana" : ""),
+    ok: () => ebIdealBlock(ST) || (manaHave(ST) < ebCost() ? "Needs " + ebCost() + " Mana" : ""),
+    avail: () => !!ebIdealItem(ST), // an Energy Blast · Ideal Tsukumogami item (reg/mods-tsuku.js)
     dmg: ebDamage,
     after: () => {
       const c = ebCost();

@@ -341,6 +341,9 @@ function itemAccept(p) {
   const x = (p.imbue || []).reduce((m, n) => m * ((IMBUE[n] && IMBUE[n].itemX) || 1), 1);
   let d = fl((p.dmg | 0) * x);
   if (ip.od == null) return itemName(o) + " has no OD" + (own && own.txt ? " · " + own.txt : "");
+  const idl = idealItemHit(o, d, p); // Tsukumogami · Ideal (reg/mods-tsuku.js)
+  if (idl.txt && !idl.d) return idl.txt;
+  d = idl.d;
   const hm = ST.id.type === "Enemy" && ST.enemy && ST.enemy.horde ? Math.max(1, ST.enemy.members | 0) : 1,
     mx = ip.od * hm; // a Horde's item OD × members
   if (hm > 1 && !p.multi && !p.multiParts && d > ip.od) d = ip.od; // a Single-Target hit takes one copy's OD at most

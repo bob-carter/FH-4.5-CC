@@ -10,6 +10,13 @@ const ACT = {
     takeAct(el.dataset.t, el.dataset.id);
     commit();
   },
+  // Henshin A Go Go Baby! · Ideal Tsukumogami: switch to the item's other form (reg/mods-tsuku.js)
+  henshinSwap(el) {
+    const o = ST.items.find(x => x.id === el.dataset.id),
+      t = o && henshinSwap(ST, o);
+    if (t) log("Henshin A Go Go Baby!", t);
+    commit();
+  },
   // Profane: the Challenging Roll against one of its Status Effects (reg/mods-blessed.js)
   profChallenge(el) {
     profChallenge(ST, +el.dataset.i);

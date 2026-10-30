@@ -190,7 +190,7 @@ function sustainCancel(st, link, why) {
           }
         });
     });
-    (st.cur.fxCD = st.cur.fxCD || {})[s.name] = st.cur.turn + 2;
+    (st.cur.fxCD = st.cur.fxCD || {})[s.name] = st.cur.turn + (resOn(st, "Utility Mage") ? 1 : 2); // Utility Mage · Resonate: −1 turn
   });
   st.cur.sustain = (st.cur.sustain || []).filter(s => !L.includes(s));
   const txt =

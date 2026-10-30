@@ -30,14 +30,18 @@ function boostsFor(st, e) {
   return out;
 }
 // Draconic Spirit "Can choose two effects": an extra tier chosen in o.tierB
+// Draconic Spirit with a Resonate Tsukumogami of it: +1 Talent, the same picker (reg/mods-tsuku.js)
+const secondOK = (st, e, o) =>
+  boostsFor(st, e).some(([s, , b]) => b.second && boostOn(o, s)) ||
+  (e.n === "Draconic Spirit" && resOn(st, "Draconic Spirit"));
 function secondTier(st, e, o) {
   if (!e || !e.t || o.tierB === undefined || o.tierB === "" || o.tierB === null) return null;
-  if (!boostsFor(st, e).some(([s, , b]) => b.second && boostOn(o, s))) return null;
+  if (!secondOK(st, e, o)) return null;
   const i = +o.tierB;
   return i !== (o.tier | 0) && e.t[i] ? e.t[i] : null;
 }
 function secondTierSel(list, i, o, e) {
-  if (!e.t || !boostsFor(ST, e).some(([s, , b]) => b.second && boostOn(o, s))) return "";
+  if (!e.t || !secondOK(ST, e, o)) return "";
   return `<div style="margin-top:4px"><label class="tiny muted">Second effect</label>${sel(`${list}.${i}.tierB`, [["", "— none —"]].concat(e.t.map((t, j) => [j, t[0]]).filter(x => x[0] !== (o.tier | 0))), o.tierB ?? "")}</div>`;
 }
 // traits given for free by an active characteristic, unless already taken
@@ -116,6 +120,7 @@ function tsMana(ts) {
       else i--;
     } else if (f > 0) i = Math.min(PK_NAMES.length - 1, i + 1);
   }
+  if (ts.o && ts.o.item && idealOn(ts.o.item, "One Spell Pony")) free = true; // One Spell Pony · Ideal (reg/mods-tsuku.js)
   if (free) return 0;
   let c = pkCost(PK_NAMES[i], tsType(ts), "Normal", 0);
   if ((n === "Armory Creation" || n === "Phantom Armor") && boosted(ST, n)) c = fl(c / 2);

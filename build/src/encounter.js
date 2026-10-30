@@ -871,7 +871,7 @@ function sendIncoming(info) {
     immune = [];
   T.forEach(t => {
     const tC = computeFor(t);
-    if (type === "CUR" && regRule(t, "curseImmune")) {
+    if (type === "CUR" && curseImmune(t)) {
       immune.push(tabName(t));
       return;
     }

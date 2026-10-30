@@ -323,7 +323,7 @@ const SH_SAN = {
 const shBless = st =>
   fl(Math.max(0, ...st.bc.filter(o => BYKEY[o.key] && BYKEY[o.key].b === "Blessing").map(o => o.str | 0)) / 5);
 function silverCost(st, n, why) {
-  if (!(n > 0)) return "";
+  if (!(n > 0) || resOn(st, "Silver Heart")) return ""; // Resonate: the negative consequences are removed
   trueHit(st, "Main Body", n, "Silver Heart");
   const d = rnd(6),
     k = SH_ROLL[d - 1];

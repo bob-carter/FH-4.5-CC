@@ -120,7 +120,7 @@ MOD("Gemstone Accessory", {
 MOD("Enhanced Armory", {
   grants(o, m, v, label) {
     v(m.trait, m.traitTier, label + " (Enhanced Armory)");
-    v(m.trait2, m.trait2Tier, label + " (Enhanced Armory)");
+    if (idealOn(o, "Special")) v(m.trait2, m.trait2Tier, label + " (Enhanced Armory · Special)");
   },
   grantKeys: traitGrant,
   ui: x => `<label>Granted trait</label>${entryGroupSelect(x.b + ".trait", e => e.b === "Physical" || e.b === "Magic", x.m.trait || "", "— choose a Magic or Physical Trait —")}${x.m.trait ? grantedEntryHTML(x.m.trait, x.m.traitTier, x.b + ".traitTier") : ""}
@@ -215,41 +215,96 @@ MOD(
 );
 MOD("Tsukumogami", {
   defaults: { mode: "" },
-  // a Soul in the item: Bestow / Endow (or Gift while On) grant it
+  // a Soul in the item (and a second one with Sanctified's Twin Soul): Bestow / Endow (or Gift while On) grant it
   grants(o, m, v, label) {
-    if (!m.soul) return;
-    const mode = m.mode || "";
-    if (mode === "Bestow" || mode === "Endow" || (mode === "Gift" && m.giftOn))
-      v(m.soul, m.soulTier, label + " (Tsukumogami · " + mode + ")");
+    const twin = blessedHas(o, "Twin Soul");
+    [
+      [m.soul, m.mode, m.soulTier],
+      [twin ? m.soul2 : "", m.mode2, m.soul2Tier]
+    ].forEach(([k, mode, t], j) => {
+      mode = mode || "";
+      if (k && (mode === "Bestow" || mode === "Endow" || (mode === "Gift" && (j ? m.giftOn2 : m.giftOn))))
+        v(k, t, label + " (Tsukumogami · " + mode + ")");
+    });
   },
   soulKey(m) {
     return m.soul && (m.mode === "Bestow" || m.mode === "Endow" || (m.mode === "Gift" && m.giftOn)) ? m.soul : "";
   },
+  // Ideal's ID / EPD / Weight (reg/mods-tsuku.js) apply after every modification: modOD, itemEPD, modWeight
   ui(x) {
     const m = x.m,
-      b = x.b,
-      soul = BYKEY[m.soul];
-    const koinos = soul && soul.g === "Koinos Kosmos";
-    const modes = koinos ? TSUKU_KOINOS : TSUKU_IDIOS;
-    let h = `<div class="row"><div style="flex:2"><label>Soul inhabiting the item</label>${entryGroupSelect(b + ".soul", e => e.b === "Soul", m.soul || "", "— choose a Soul Characteristic —")}</div><div><label>Type</label>${sel(b + ".mode", [["", "— type —"]].concat(modes.map(y => [y[0], y[0]])), m.mode || "")}</div></div>`;
-    const md = modes.find(y => y[0] === m.mode);
-    if (md) h += x.desc(md[1]);
-    if (m.mode === "Gift")
-      h += `<div style="margin-top:4px">${chk(b + ".giftOn", m.giftOn, "Gift toggled On (1 AP)")}</div>`;
-    const has = soul && ST.chars.some(y => y.on !== false && y.key === soul.key);
-    if (
-      soul &&
-      (m.mode === "Resonate" || m.mode === "Mastery") &&
-      !has &&
-      !(x.o.mods || []).some(y => modRec(y.n).knowledge && [y.e1, y.e2].includes("Divine Knowledge"))
-    )
-      h += `<div class="warnline">You don't have ${esc(soul.n)}, so ${esc(m.mode)} has no effect.</div>`;
-    if (soul && (m.mode === "Bestow" || m.mode === "Endow") && has)
-      h += `<div class="warnline">You already have ${esc(soul.n)}: ${m.mode === "Endow" ? "Endow can't be used with a matching Soul." : "properties are not stacked."}</div>`;
-    if (soul) h += grantedEntryHTML(m.soul, m.soulTier, b + ".soulTier");
+      b = x.b;
+    const one = (sk, mk, tk, gk, ik, lab) => {
+      const soul = BYKEY[m[sk]];
+      const koinos = soul && soul.g === "Koinos Kosmos";
+      const modes = koinos ? TSUKU_KOINOS : TSUKU_IDIOS;
+      let h = `<div class="row"><div style="flex:2"><label>${lab}</label>${entryGroupSelect(b + "." + sk, e => e.b === "Soul", m[sk] || "", "— choose a Soul Characteristic —")}</div><div><label>Type</label>${sel(b + "." + mk, [["", "— type —"]].concat(modes.map(y => [y[0], y[0]])), m[mk] || "")}</div></div>`;
+      const md = modes.find(y => y[0] === m[mk]);
+      if (md) h += x.desc(md[1]);
+      if (m[mk] === "Gift")
+        h += `<div style="margin-top:4px">${chk(b + "." + gk, m[gk], "Gift toggled On (1 AP)")}</div>`;
+      const has = soul && ST.chars.some(y => y.on !== false && y.key === soul.key);
+      // Divine Knowledge (Sanctified) lets Mastery work without the matching Soul; Resonate always needs it
+      const knows =
+        m[mk] === "Mastery" &&
+        (x.o.mods || []).some(y => modRec(y.n).knowledge && [y.e1, y.e2].includes("Divine Knowledge"));
+      if (soul && (m[mk] === "Resonate" || m[mk] === "Mastery") && !has && !knows)
+        h += `<div class="warnline">You don't have ${esc(soul.n)}, so ${esc(m[mk])} has no effect.</div>`;
+      if (soul && (m[mk] === "Bestow" || m[mk] === "Endow") && has)
+        h += `<div class="warnline">You already have ${esc(soul.n)}: ${m[mk] === "Endow" ? "Endow can't be used with a matching Soul." : "properties are not stacked."}</div>`;
+      if (soul && m[mk] === "Ideal") h += tsukuIdealUI(x, soul.n, b + "." + ik, m[ik] || {});
+      if (soul) h += grantedEntryHTML(m[sk], m[tk], b + "." + tk);
+      return h;
+    };
+    let h = one("soul", "mode", "soulTier", "giftOn", "i1", "Soul inhabiting the item");
+    if (blessedHas(x.o, "Twin Soul"))
+      h += `<div style="margin-top:8px">${one("soul2", "mode2", "soul2Tier", "giftOn2", "i2", "Second Soul (Twin Soul)")}</div>`;
+    // Shared Ego (Sanctified): the Ideal effects reach the equipped items the wearer picks
+    if (blessedHas(x.o, "Shared Ego") && tsukuSouls(x.o).some(s => s.mode === "Ideal")) {
+      const L = ST.items.filter(o => o !== x.o && itemActive(o));
+      h += `<div style="margin-top:6px"><label>Shared Ego: its Ideal effects also on</label>${L.length ? `<div class="kgrid" style="max-height:none">${L.map(o => `<label><span>${esc(itemName(o))}</span><input type="checkbox" data-bind="${b}.ego.${o.id}" ${(m.ego || {})[o.id] ? "checked" : ""}></label>`).join("")}</div>` : '<div class="tiny muted">no other equipped item</div>'}</div>`;
+    }
     return h;
   }
 });
+// an Ideal Soul's own settings on the item (reg/mods-tsuku.js): Elemental Affinity's Elemental, Elemental Imbalance's pairs,
+// Fundamental Force Imbalance's rows, Henshin A Go Go Baby!'s second form
+function tsukuIdealUI(x, n, b, I) {
+  if (n === "Elemental Affinity")
+    return `<div><label>Its Elemental (the only one it can be imbued with)</label>${sel(b + ".el", [["", "— Elemental —"]].concat(IMB_ELEM.map(e => [e, e])), I.el || "")}</div>`;
+  if (n === "Elemental Imbalance")
+    return `<div class="small muted" style="margin-top:4px">Resistance / Vulnerability pairs (up to four): damage dealt with it and to it is halved / doubled</div>${[
+      0, 1, 2, 3
+    ]
+      .map(
+        j =>
+          `<div class="row">${sel(b + ".pairs." + j + ".res", [["", "— Resistant —"]].concat(IMB_ELEM.map(e => [e, "Resist " + e])), ((I.pairs || [])[j] || {}).res || "")}${sel(b + ".pairs." + j + ".vul", [["", "— Vulnerable —"]].concat(IMB_ELEM.map(e => [e, "Vulnerable " + e])), ((I.pairs || [])[j] || {}).vul || "")}</div>`
+      )
+      .join("")}`;
+  if (n === "Fundamental Force Imbalance") {
+    const bO = [["", "— Bonus —"]].concat(Object.keys(FFI).map(k => [k, ffiName(k) + ": " + FFI[k][3]])),
+      pO = [["", "— Penalty —"]].concat(Object.keys(FFI).map(k => [k, ffiName(k) + ": " + FFI[k][5]]));
+    const rows = (I.rows || []).filter(Boolean),
+      c = ffiCheck(
+        ST,
+        rows.filter(r => r.b && r.p)
+      );
+    return `<div class="small muted" style="margin-top:4px">On the item: Damage Negation and extra damage received act on damage it takes, BPD is Extra Physical Damage for Attacks with it, Max Total HP is its ID and Max MM its Mana</div>${[
+      0, 1, 2
+    ]
+      .map(
+        j =>
+          `<div class="row">${sel(b + ".rows." + j + ".b", bO, ((I.rows || [])[j] || {}).b || "")}${sel(b + ".rows." + j + ".p", pO, ((I.rows || [])[j] || {}).p || "")}${num(b + ".rows." + j + ".n", ((I.rows || [])[j] || {}).n | 0, "s", "min=0")}</div>`
+      )
+      .join("")}${c.w.map(w => `<div class="warnline">⚠ ${esc(w)}</div>`).join("")}`;
+  }
+  if (n === "Henshin A Go Go Baby!") {
+    const m = x.m,
+      alt = m.alt || {};
+    return `<div class="row"><div style="flex:2"><label>Second form (not Expendable or Unique)</label>${entryGroupSelect(x.b + ".alt.key", henshinOK, alt.key || "", "— choose an item —")}</div><div class="shrink"><label>&nbsp;</label><button class="sm alt" data-a="henshinSwap" data-id="${x.o.id}" ${alt.key && henshinOK(BYKEY[alt.key]) ? "" : "disabled"}>Transform (0 AP)</button></div></div><div class="tiny muted">Every modification but Tsukumogami belongs to the form it was given in.</div>`;
+  }
+  return "";
+}
 MODS.Sanctified.knowledge = 1; // its "Divine Knowledge" effect lets Resonate / Mastery work without the Soul
 MOD("Reload", {
   eligible: it => it.ranged,

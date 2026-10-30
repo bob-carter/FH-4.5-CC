@@ -254,7 +254,7 @@ function renderS1() {
 // ======================= S2 ACTIONS AND REACTIONS (dice roller) =======================
 function rollTypeOptions() {
   const o = ROLLS.slice(0, 9)
-    .filter(r => !(r === "CUR" && regRule(ST, "curseImmune")))
+    .filter(r => !(r === "CUR" && curseImmune(ST)))
     .map(r => [r, RNAME[r]]);
   if (C.dice.BAR) o.push(["BAR", "Mana Barrier (d" + C.dice.BAR + ")"]);
   if (regRule(ST, "chastityBarrier")) o.push(["CHA", "Chastity Barrier"]);

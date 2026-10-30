@@ -66,5 +66,6 @@
  "rollio.js||comment|by hand": "not a rule: about the sheet's own code or its By hand switch",
  "ui-sheet.js||comment|by hand": "not a rule: about the sheet's own code or its By hand switch",
  "ui_items.js||comment|by hand": "not a rule: about the sheet's own code or its By hand switch",
- "reg/body-a-e.js|Avatar|comment|isn't built": "covered: Avatar has gap claims for the Soul Item and the Controller (2026-10-29)"
+ "reg/body-a-e.js|Avatar|comment|isn't built": "covered: Avatar has gap claims for the Soul Item and the Controller (2026-10-29)",
+ "actions.js||comment|by hand": "not a rule: about the sheet's own code or its By hand switch"
 }

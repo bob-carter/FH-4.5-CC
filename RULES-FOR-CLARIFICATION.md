@@ -6,6 +6,8 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Rule text | Question | The sheet now |
 |---|---|---|---|
+| Tsukumogami (Ideal): Fundamental Force Imbalance (Items · Modification) | "Item itself has the Effects of Fundamental Force Imbalance." | How do the Force rows act on an item? | Assumption: its Damage Negation and extra damage received act on damage the item takes; BPD is Extra Physical Damage for Attacks with it; Max Total HP is its ID and Max MM its Mana; SD, Corruption and Resistance have nothing to act on. |
+| Sanctified: Shared Ego (Items · Modification) | "The effects of an Ideal Tsukumogami can be given to Any Equipped Item. The Wearer can freely choose what Items this effect is given to and when it applies." | Which item has Shared Ego, and must the other items be equipped? | Assumption: the Sanctified item that has the Ideal Tsukumogami shares its Ideal effects with the other equipped items the wearer ticks on it (untick to stop). |
 | Transformative Mech Suit: Mana Battery Limit (Soul Characteristics) | "MM Bonuses from Level Up can be used to increase their Mana Battery Limit." | How much does one Level Up add to the battery? | Its MM bonus: a level's "Mech Battery +50" choice adds 50 to the battery limit instead of their Mana Meter (+100 with Extra Extraordinary). |
 | Surgical Precision (Body · Mind) | "capable of inflicting Any Physical Status Effect at the Cost of Halving (Rounded Down) Spell Damage" | Is Spell Damage always halved, or only on a Spell where they choose to inflict a Physical Status Effect? | Only when they choose: a toggle (off by default) halves Spell Damage. Inflicting the Physical Status Effect is by hand. (User ruling, 2026-10-23, pending the author.) |
 | Reckless Desire (Body · Pussy) | "All Sexual Damage and Mana Loss, both Dealt and Received, from Sensitivity Rolls with her Pussy are Doubled" | Which Sensitivity Rolls count as "dealt with her Pussy"? | Received: her Pussy Sensitivity Rolls. Dealt: Lewd / Violate Rolls she makes with "Using body part: Pussy". |
@@ -80,6 +82,11 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Ruling |
 |---|---|
+| Tsukumogami (Ideal): "Item itself has the Effects of" | Elemental Affinity, Elemental Imbalance, Magic Resistant, Magic Null, Fundamental Force Imbalance: rolls made with the item (an Attack with the weapon, a Shield Roll with it) get the Soul's roll effects, and Spells aimed at the item meet its protection; the holder doesn't gain the Soul. 2026-10-30. |
+| Tsukumogami (Ideal): Mana Powered | The Soul's Mana dice table, read with the item's own Mana (Gemstone Accessory, Enhanced Armory or battery Mana), for rolls made with the item. 2026-10-30. |
+| Tsukumogami (Resonate): Power Inverter | The sheet lists the target's HP / Mana / PP / CD changes from this turn; the picked one is reversed and applied the other way (a 20 HP loss becomes a 20 HP gain). 2026-10-30. |
+| Tsukumogami (Resonate): Super Mode | Every Opponent that becomes Defeated while the Transformation is active counts, whoever Defeated them. 2026-10-30. |
+| Tsukumogami (Ideal): Virtue / Sin Embodiment | Anyone who isn't Blessed / Damned can't equip it, and drops it if they hold it (as an unsuitable Enlarged item). 2026-10-30. |
 | Relentless and Curse Strength | Relentless's bonus also raises the Curse's Strength: the Curse Roll with the bonus sets it. 2026-10-30. |
 | Profane / Sanctified: Status Effects | Every listed Status Effect can influence any body part, so the item works wherever it is equipped. 2026-10-30. |
 | Profane: the Challenging Roll | A Resistance Roll of 50 or more lifts the Status Effect for three turns (once per turn each). 2026-10-30. |

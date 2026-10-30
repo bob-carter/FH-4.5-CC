@@ -10879,5 +10879,393 @@
    "r": "Relentless: its bonus also raises the Curse's Strength (the Curse Roll with the bonus sets it).",
    "d": "2026-10-30"
   }
+ ],
+ "tsuku.resonate": [
+  {
+   "b": "Items",
+   "q": "Resonate further heightens the properties of a Soul if the Character who Equips the Item has a Similar Soul inside them. Characters without a Matching Soul will not be able to make use of the Soul within the Item."
+  },
+  {
+   "b": "Items",
+   "q": "Soul Characteristics from Items cannot be used to fulfil the prerequisite of Traits or Characteristics earned from Character Creation or Level Ups."
+  }
+ ],
+ "tsuku.res.utilityMage": [
+  {
+   "b": "Items",
+   "q": "Resonate further heightens the properties of a Soul if the Character who Equips the Item has a Similar Soul inside them. Characters without a Matching Soul will not be able to make use of the Soul within the Item."
+  },
+  {
+   "b": "Items",
+   "q": "Utility Mage | Cooldown for Sustained Spells is reduced by 1 Turn."
+  }
+ ],
+ "tsuku.res.manaBarrier": [
+  {
+   "b": "Items",
+   "q": "Resonate further heightens the properties of a Soul if the Character who Equips the Item has a Similar Soul inside them. Characters without a Matching Soul will not be able to make use of the Soul within the Item."
+  },
+  {
+   "b": "Items",
+   "q": "Mana Barrier | Immunity to Sacratus and Armor Piercing Blow."
+  }
+ ],
+ "tsuku.res.chastity": [
+  {
+   "b": "Items",
+   "q": "Resonate further heightens the properties of a Soul if the Character who Equips the Item has a Similar Soul inside them. Characters without a Matching Soul will not be able to make use of the Soul within the Item."
+  },
+  {
+   "b": "Items",
+   "q": "Chastity Barrier | Unbreakable Chastity Barrier."
+  }
+ ],
+ "tsuku.res.powerInverter": [
+  {
+   "b": "Items",
+   "q": "Resonate further heightens the properties of a Soul if the Character who Equips the Item has a Similar Soul inside them. Characters without a Matching Soul will not be able to make use of the Soul within the Item."
+  },
+  {
+   "b": "Items",
+   "q": "Power Inverter | Spend 1 AP to invert the Loss or Gain of either HP, Mana, PP, or CD from a Single Instance on themselves or a Near Character. Only affects Instances within the Current Turn of the Target."
+  },
+  {
+   "r": "Power Inverter (Resonate): the sheet lists the target's HP / Mana / PP / CD changes from this turn; the picked one is reversed and applied the other way (a 20 HP loss becomes a 20 HP gain).",
+   "d": "2026-10-30"
+  }
+ ],
+ "tsuku.res.miasma": [
+  {
+   "b": "Items",
+   "q": "Resonate further heightens the properties of a Soul if the Character who Equips the Item has a Similar Soul inside them. Characters without a Matching Soul will not be able to make use of the Soul within the Item."
+  },
+  {
+   "b": "Items",
+   "q": "Miasma Immunity | Give One Near Character Immunity to Curses for 1 AP. Lasts 2 Turns."
+  },
+  {
+   "b": "Items",
+   "q": "Perfect Miasma Control | Disable One Curse Trait on a Near Character for 1 AP. Lasts 2 Turns."
+  }
+ ],
+ "tsuku.res.magicalGirl": [
+  {
+   "b": "Items",
+   "q": "Resonate further heightens the properties of a Soul if the Character who Equips the Item has a Similar Soul inside them. Characters without a Matching Soul will not be able to make use of the Soul within the Item."
+  },
+  {
+   "b": "Items",
+   "q": "Magical Girl Transformation | Max MM and MR from Transformation is improved, Adding an Extra +1000 MM and +20 MR."
+  }
+ ],
+ "tsuku.res.superMode": [
+  {
+   "b": "Items",
+   "q": "Resonate further heightens the properties of a Soul if the Character who Equips the Item has a Similar Soul inside them. Characters without a Matching Soul will not be able to make use of the Soul within the Item."
+  },
+  {
+   "b": "Items",
+   "q": "Super Mode Transformation | +1 Turn of Super Mode per Defeated Opponent while the Transformation is Active."
+  },
+  {
+   "r": "Super Mode (Resonate): every Opponent that becomes Defeated while the Transformation is active counts, whoever Defeated them.",
+   "d": "2026-10-30"
+  }
+ ],
+ "tsuku.res.carnal": [
+  {
+   "b": "Items",
+   "q": "Resonate further heightens the properties of a Soul if the Character who Equips the Item has a Similar Soul inside them. Characters without a Matching Soul will not be able to make use of the Soul within the Item."
+  },
+  {
+   "b": "Items",
+   "q": "Carnal Mode Transformation | -100 PP per Turn Penalty is Disabled."
+  }
+ ],
+ "tsuku.res.sexualLearning": [
+  {
+   "b": "Items",
+   "q": "Resonate further heightens the properties of a Soul if the Character who Equips the Item has a Similar Soul inside them. Characters without a Matching Soul will not be able to make use of the Soul within the Item."
+  },
+  {
+   "b": "Items",
+   "q": "Sexual Learning | EP earned is Doubled."
+  }
+ ],
+ "tsuku.res.draconic": [
+  {
+   "b": "Items",
+   "q": "Resonate further heightens the properties of a Soul if the Character who Equips the Item has a Similar Soul inside them. Characters without a Matching Soul will not be able to make use of the Soul within the Item."
+  },
+  {
+   "b": "Items",
+   "q": "Draconic Spirit | +1 Extra Talent."
+  }
+ ],
+ "tsuku.res.holyDemonic": [
+  {
+   "b": "Items",
+   "q": "Resonate further heightens the properties of a Soul if the Character who Equips the Item has a Similar Soul inside them. Characters without a Matching Soul will not be able to make use of the Soul within the Item."
+  },
+  {
+   "b": "Items",
+   "q": "Holy | Character gains Immunity to Enthrallment Spells."
+  },
+  {
+   "b": "Items",
+   "q": "Demonic | Character gains Immunity to Sanitization Spells."
+  }
+ ],
+ "tsuku.res.hearts": [
+  {
+   "b": "Items",
+   "q": "Resonate further heightens the properties of a Soul if the Character who Equips the Item has a Similar Soul inside them. Characters without a Matching Soul will not be able to make use of the Soul within the Item."
+  },
+  {
+   "b": "Items",
+   "q": "Silver Heart | Negative consequences for using Sacratus and Sanitization Spells are Removed."
+  },
+  {
+   "b": "Items",
+   "q": "Tarnished Heart | Negative consequences for using Malignus and Enthrallment Spells are Removed."
+  }
+ ],
+ "tsuku.res.doubled": [
+  {
+   "b": "Items",
+   "q": "Resonate further heightens the properties of a Soul if the Character who Equips the Item has a Similar Soul inside them. Characters without a Matching Soul will not be able to make use of the Soul within the Item."
+  },
+  {
+   "b": "Items",
+   "q": "Inner Confidence | Bonuses and Penalties are Doubled."
+  },
+  {
+   "b": "Items",
+   "q": "Idol Love | Bonuses and Penalties are Doubled."
+  }
+ ],
+ "tsuku.res.spirit": [
+  {
+   "b": "Items",
+   "q": "Resonate further heightens the properties of a Soul if the Character who Equips the Item has a Similar Soul inside them. Characters without a Matching Soul will not be able to make use of the Soul within the Item."
+  },
+  {
+   "b": "Items",
+   "q": "Reserved Spirit | Mana Barrier Penalty Cost is Disabled."
+  },
+  {
+   "b": "Items",
+   "q": "Reckless Drive | Combat Spell Penalty Cost is Disabled."
+  }
+ ],
+ "tsuku.ideal.onePony": [
+  {
+   "b": "Items",
+   "q": "Ideal only affects the Item Itself regardless if it is Equipped or not."
+  },
+  {
+   "b": "Items",
+   "q": "One Spell Pony | Allows an Enhanced Armory Item to use its Spell for Zero Mana."
+  },
+  {
+   "b": "Items",
+   "q": "The Item must be Equipped to use the Extra Trait."
+  }
+ ],
+ "tsuku.ideal.manaPowered": [
+  {
+   "b": "Items",
+   "q": "Ideal only affects the Item Itself regardless if it is Equipped or not."
+  },
+  {
+   "b": "Items",
+   "q": "Mana Powered | Dice Size for Rolls made with Item is Determined by its Current Mana."
+  },
+  {
+   "r": "Mana Powered (Ideal): the Soul's Mana dice table, read with the item's own Mana (Gemstone Accessory, Enhanced Armory or battery Mana), for rolls made with the item.",
+   "d": "2026-10-30"
+  }
+ ],
+ "tsuku.ideal.prodigious": [
+  {
+   "b": "Items",
+   "q": "Ideal only affects the Item Itself regardless if it is Equipped or not."
+  },
+  {
+   "b": "Items",
+   "q": "Prodigious Spellslinger | Using the Mana stored within an Item will Double the Damage of Combat Spells."
+  }
+ ],
+ "tsuku.ideal.affinity": [
+  {
+   "b": "Items",
+   "q": "Ideal only affects the Item Itself regardless if it is Equipped or not."
+  },
+  {
+   "b": "Items",
+   "q": "Elemental Affinity | Item itself has the Effects of Elemental Affinity. Item can only be Imbued with its Chosen Elemental."
+  },
+  {
+   "r": "Ideal \"Item itself has the Effects of\" (Elemental Affinity, Elemental Imbalance, Magic Resistant, Magic Null, Fundamental Force Imbalance): rolls made with the item get the Soul's roll effects, and Spells aimed at the item meet its protection; the holder doesn't gain the Soul.",
+   "d": "2026-10-30"
+  }
+ ],
+ "tsuku.ideal.imbalance": [
+  {
+   "b": "Items",
+   "q": "Ideal only affects the Item Itself regardless if it is Equipped or not."
+  },
+  {
+   "b": "Items",
+   "q": "Elemental Imbalance | Item itself has the Effects of Elemental Imbalance."
+  },
+  {
+   "r": "Ideal \"Item itself has the Effects of\" (Elemental Affinity, Elemental Imbalance, Magic Resistant, Magic Null, Fundamental Force Imbalance): rolls made with the item get the Soul's roll effects, and Spells aimed at the item meet its protection; the holder doesn't gain the Soul.",
+   "d": "2026-10-30"
+  }
+ ],
+ "tsuku.ideal.magic": [
+  {
+   "b": "Items",
+   "q": "Ideal only affects the Item Itself regardless if it is Equipped or not."
+  },
+  {
+   "b": "Items",
+   "q": "Magic Resistant | Item itself has the Effects of Magic Resistant."
+  },
+  {
+   "b": "Items",
+   "q": "Magic Null | Item itself has the Effects of Magic Null."
+  },
+  {
+   "r": "Ideal \"Item itself has the Effects of\" (Elemental Affinity, Elemental Imbalance, Magic Resistant, Magic Null, Fundamental Force Imbalance): rolls made with the item get the Soul's roll effects, and Spells aimed at the item meet its protection; the holder doesn't gain the Soul.",
+   "d": "2026-10-30"
+  }
+ ],
+ "tsuku.ideal.idMana": [
+  {
+   "b": "Items",
+   "q": "Ideal only affects the Item Itself regardless if it is Equipped or not."
+  },
+  {
+   "b": "Items",
+   "q": "Mundane | Item ID and Extra Physical Damage Doubled."
+  },
+  {
+   "b": "Items",
+   "q": "Extra Extraordinary | Item Mana Doubled and ID reduced to 1."
+  }
+ ],
+ "tsuku.ideal.force": [
+  {
+   "b": "Items",
+   "q": "Ideal only affects the Item Itself regardless if it is Equipped or not."
+  },
+  {
+   "b": "Items",
+   "q": "Fundamental Force Imbalance | Item itself has the Effects of Fundamental Force Imbalance."
+  },
+  {
+   "r": "Ideal \"Item itself has the Effects of\" (Elemental Affinity, Elemental Imbalance, Magic Resistant, Magic Null, Fundamental Force Imbalance): rolls made with the item get the Soul's roll effects, and Spells aimed at the item meet its protection; the holder doesn't gain the Soul.",
+   "d": "2026-10-30"
+  },
+  {
+   "a": "Fundamental Force Imbalance on an item: Damage Negation and extra damage received act on the damage the item takes, BPD is Extra Physical Damage for Attacks with it, Max Total HP is its ID and Max MM its Mana; SD, Corruption and Resistance have nothing to act on."
+  }
+ ],
+ "tsuku.ideal.henshin": [
+  {
+   "b": "Items",
+   "q": "Ideal only affects the Item Itself regardless if it is Equipped or not."
+  },
+  {
+   "b": "Items",
+   "q": "Henshin A Go Go Baby! | Can transform into a different Item for 0 AP. All Mods, except Tsukumogami, can be changed. Limited to Two Forms. Cannot transform into an Expendable or Unique Item."
+  },
+  {
+   "r": "Henshin A Go Go Baby! (Ideal): a second item stored on the item, switched for 0 AP, keeping the Tsukumogami; two forms in all.",
+   "d": "2026-10-30"
+  }
+ ],
+ "tsuku.ideal.immortal": [
+  {
+   "b": "Items",
+   "q": "Ideal only affects the Item Itself regardless if it is Equipped or not."
+  },
+  {
+   "b": "Items",
+   "q": "Immortal | Indestructible."
+  },
+  {
+   "b": "Items",
+   "q": "Apparition | Makes Weight of Item Zero and allows it to be carried by an Apparition."
+  }
+ ],
+ "tsuku.ideal.embody": [
+  {
+   "b": "Items",
+   "q": "Ideal only affects the Item Itself regardless if it is Equipped or not."
+  },
+  {
+   "b": "Items",
+   "q": "Virtue Embodiment | Can only be Equipped or Carried by Blessed Characters."
+  },
+  {
+   "b": "Items",
+   "q": "Sin Embodiment | Can only be Equipped or Carried by Damned Characters."
+  },
+  {
+   "r": "Virtue / Sin Embodiment (Ideal): anyone else can't equip it, and it is dropped if they hold it (as an unsuitable Enlarged item).",
+   "d": "2026-10-30"
+  }
+ ],
+ "tsuku.ideal.energyBlast": [
+  {
+   "b": "Items",
+   "q": "Ideal only affects the Item Itself regardless if it is Equipped or not."
+  },
+  {
+   "b": "Items",
+   "q": "Energy Blast | An Item with a Gemstone Accessory or Integrated will allow the use of Energy Blast without the Wielder losing access to Combat Spells. Must Cast with Item Mana or Mana Battery."
+  }
+ ],
+ "tsuku.ideal.special": [
+  {
+   "b": "Items",
+   "q": "Ideal only affects the Item Itself regardless if it is Equipped or not."
+  },
+  {
+   "b": "Items",
+   "q": "Special | An Enhanced Armory Item can be granted Two Traits."
+  },
+  {
+   "b": "Items",
+   "q": "An Enhanced Item can be made during Character Creation, granting the Item One Magic or Physical Trait of their choosing."
+  }
+ ],
+ "tsuku.ideal.masterOfNone": [
+  {
+   "b": "Items",
+   "q": "Ideal only affects the Item Itself regardless if it is Equipped or not."
+  },
+  {
+   "b": "Items",
+   "q": "Master Of None | All Actions made with Item will have a Fixed Roll Strength of 50."
+  }
+ ],
+ "tsuku.twinSoul": [
+  {
+   "b": "Items",
+   "q": "Twin Soul | Tsukumogami Items can be given a Second Soul."
+  }
+ ],
+ "tsuku.sharedEgo": [
+  {
+   "b": "Items",
+   "q": "Shared Ego | The effects of an Ideal Tsukumogami can be given to Any Equipped Item. The Wearer can freely choose what Items this effect is given to and when it applies."
+  },
+  {
+   "a": "Shared Ego: the Sanctified item that has the Ideal Tsukumogami shares its Ideal effects with the other equipped items the wearer ticks on it."
+  }
  ]
 }

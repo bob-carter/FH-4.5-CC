@@ -895,7 +895,9 @@ function moreDamage(p, part, d0) {
     } else if (it && !p.ignoreDN) {
       const ip = itemProps(BYKEY[it.key], it),
         od = it.od ?? ip.od | 0;
-      it.od = Math.max(0, od - d);
+      const idl = idealItemHit(it, d, p); // Tsukumogami · Ideal: what reaches the item (reg/mods-tsuku.js)
+      if (idl.txt) txt += idl.txt + " · ";
+      it.od = Math.max(0, od - idl.d);
       {
         const md = mutualDestruction(ST, it, d); // Profane: the same damage to the body part it is equipped to
         if (md) txt += md + " · ";
@@ -1247,9 +1249,11 @@ Object.assign(RX, {
 // filling it and casting from it need Energy Blast or Dedicated Warrior (rule gemTransfer; filling costs 1 AP), absorbing is 0 AP.
 function gemCap(st, o) {
   const c = computeFor(st);
-  return (c.contrib || [])
+  const v = (c.contrib || [])
     .filter(x => x.it === o.id && x.k === "ACCMM" && x.op === "+" && !x.z)
     .reduce((a, x) => a + x.v, 0);
+  // Tsukumogami · Ideal (reg/mods-tsuku.js): Extra Extraordinary doubles it, Fundamental Force Imbalance's Max MM lowers it
+  return v > 0 ? Math.max(0, v * (idealOn(o, "Extra Extraordinary") ? 2 : 1) + ffiItem(o).MM) : v;
 }
 const gemItems = st => (st.items || []).filter(o => itemActive(o) && gemCap(st, o) > 0);
 function drawSrc(st) {

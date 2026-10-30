@@ -53,8 +53,10 @@ function shieldTake(o, p) {
   if (fulgur && dnD) out.push("Fulgur bypasses its Damage Negation");
   if (d > 0 && (p.type === "ATT" || p.type === "SPELL")) {
     const mx = ip.od || 0,
-      cur = o.od ?? mx;
-    o.od = Math.max(0, cur - d);
+      cur = o.od ?? mx,
+      idl = idealItemHit(o, d, p); // Tsukumogami · Ideal (reg/mods-tsuku.js)
+    if (idl.txt) out.push(idl.txt);
+    o.od = Math.max(0, cur - idl.d);
     out.push("Shield OD " + cur + " → " + o.od);
     if (mx && o.od <= 0) {
       ST.items.splice(ST.items.indexOf(o), 1);

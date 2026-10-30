@@ -379,6 +379,7 @@ function abilEntries() {
       !/\bSpell\b|Roll\b/.test(m) &&
       !SR[e.n] &&
       (e.b === "Physical" || e.b === "Magic" || e.b === "BCTrait" || e.b === "Body" || e.b === "Soul");
+    if (known && ABIL[e.n].shown && !ABIL[e.n].shown()) continue;
     if (known || generic) {
       seen.add(e.n);
       out.push([e, known ? ABIL[e.n] : null, o]);

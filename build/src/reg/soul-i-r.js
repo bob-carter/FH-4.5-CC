@@ -984,14 +984,14 @@ REG("Prodigious Spellslinger", {
 REG("Reserved Spirit", {
   order: 30,
   manaCost(st, o, c, c0, spell) {
-    return spell ? (st.roll.type.startsWith("SPELL:") ? fl(c / 2) : c) : c * 2;
+    return spell ? (st.roll.type.startsWith("SPELL:") ? fl(c / 2) : c) : resOn(st, "Reserved Spirit") ? c : c * 2; // Resonate
   }
 });
 // Reckless Drive: Combat Spells cost double the Mana, Mana Barrier half
 REG("Reckless Drive", {
   order: 30,
   manaCost(st, o, c, c0, spell) {
-    return spell ? (st.roll.type.startsWith("SPELL:") ? c * 2 : c) : fl(c / 2);
+    return spell ? (st.roll.type.startsWith("SPELL:") && !resOn(st, "Reckless Drive") ? c * 2 : c) : fl(c / 2); // Resonate
   }
 });
 REG("Righteous", {

@@ -59,13 +59,15 @@ function spellFormOn(st) {
 function ownedTraitSpells(st) {
   return st.traits
     .filter(o => o.on !== false)
+    .concat(itemTraitRecs(st)) // an equipped Enhanced Armory item's Traits (reg/mods-tsuku.js)
     .map(traitSpell)
     .filter(Boolean);
 }
 const curTraitSpell = () => {
   const t = ST.roll.type;
   if (!t.startsWith("TSPELL:")) return null;
-  return traitSpell(ST.traits.find(o => o.id === t.slice(7)));
+  const id = t.slice(7);
+  return traitSpell(ST.traits.find(o => o.id === id) || itemTraitRecs(ST).find(o => o.id === id));
 };
 function tsTier(ts) {
   const R = ST.roll;

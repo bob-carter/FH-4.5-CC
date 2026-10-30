@@ -355,11 +355,6 @@
    "lifetime": "saved",
    "cleared": []
   },
-  "exhilUsed": {
-   "lifetime": "turn",
-   "cleared": [],
-   "note": "Sanctified: Exhilarating Offensive uses this turn: {turn, n}; stale when turn differs (no clearing needed). Set through a key variable (turnUse in reg/mods-blessed.js), so the scan does not see it"
-  },
   "faith": {
    "lifetime": "saved",
    "cleared": []
@@ -981,6 +976,20 @@
     "use"
    ]
   },
+  "superBonus": {
+   "lifetime": "battle",
+   "cleared": [
+    "(top level)"
+   ],
+   "note": "Super Mode (Resonate): +1 use per Opponent Defeated while active"
+  },
+  "superDef": {
+   "lifetime": "battle",
+   "cleared": [
+    "(top level)"
+   ],
+   "note": "Super Mode (Resonate): Opponents already Defeated (not counted again)"
+  },
   "superTurns": {
    "lifetime": "battle",
    "cleared": [
@@ -1069,11 +1078,6 @@
     "rest"
    ]
   },
-  "vigilUsed": {
-   "lifetime": "turn",
-   "cleared": [],
-   "note": "Sanctified: Vigilant Defense uses this turn: {turn, n}; stale when turn differs (no clearing needed). Set through a key variable (turnUse in reg/mods-blessed.js), so the scan does not see it"
-  },
   "vision": {
    "lifetime": "turn",
    "cleared": [
@@ -1106,11 +1110,6 @@
    "cleared": [
     "doCombatRoll"
    ]
-  },
-  "worthUsed": {
-   "lifetime": "turn",
-   "cleared": [],
-   "note": "Sanctified: Worthwhile Effort uses this turn: {turn, n}; stale when turn differs (no clearing needed). Set through a key variable (turnUse in reg/mods-blessed.js), so the scan does not see it"
   },
   "xDmg": {
    "lifetime": "scratch",

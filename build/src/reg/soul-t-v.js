@@ -446,14 +446,15 @@ REG("Tarnished Heart", {
   order: 20,
   rules: { keepBlessings: 1 },
   boosts: { grant: ["Malignus", "Yin Yang Mastery"], traits: {} },
+  // Resonate: these negative consequences are removed
   apCost(st, o, w, spell, ts) {
-    return ts && ts.e && ["Enthrallment", "Curse Traits"].includes(ts.e.g) ? w + 1 : w;
+    return ts && ts.e && ["Enthrallment", "Curse Traits"].includes(ts.e.g) && !resOn(st, "Tarnished Heart") ? w + 1 : w;
   },
   imbueCost(st, o, c, n) {
-    return n === "Malignus" ? c + 1 : c;
+    return n === "Malignus" && !resOn(st, "Tarnished Heart") ? c + 1 : c;
   },
   afterRoll(st, o, res, sent) {
-    if (!tarnishedUse(st)) return;
+    if (!tarnishedUse(st) || resOn(st, "Tarnished Heart")) return;
     log("Tarnished Heart", sensAs(st, "NE", 0, "Tarnished Heart"));
   }
 });
