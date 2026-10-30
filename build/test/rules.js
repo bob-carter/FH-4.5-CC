@@ -585,8 +585,7 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     { const [A,,w]=wear("Profane","Leech","Mana Sink"); const part=slotParts(w.slot)[0], c=compute(A), mx=c.maxOf(part), mm=c.stats.MM; A.cur.mm=mm; REGS.Profane.always.turnStart.call(REGS.Profane,A,[]);
       eq("blessed.leech","Profane: Leech: the body part it is equipped to loses 20% of its Max HP per turn (ruling); Mana Sink: the wearer loses 20% of their MM per turn",[mx-Math.floor(mx*0.2),mm-Math.floor(mm*0.2)],[compute(A).hpOf(part),A.cur.mm]); }
     { const [A,,w]=wear("Profane","Stuck",""); h.go(A); const i=A.items.indexOf(w); w.eq=false; afterBind("items."+i+".eq",false); const kept=w.eq; ACT.dropOwn({dataset:{i:String(i)}});
-      const [B,,v]=wear("Sanctified","Indelible",""); heldDropOne(B,v,"hit");
-      eq("blessed.stuck","Profane: Stuck: Cannot be Unequipped by the Wearer (nor dropped); Sanctified: Indelible: an opponent's hit doesn't make them lose it",[true,false,true],[kept,!!w.dropped,!!v.eq&&!v.dropped]); }
+      eq("blessed.stuck","Profane: Stuck: Cannot be Unequipped by the Wearer (nor dropped)",[true,false],[kept,!!w.dropped]); }
     { const [A,,w]=wear("Profane","Mutual Destruction",""); const part=slotParts(w.slot)[0], hp0=compute(A).hpOf(part); mutualDestruction(A,w,7);
       const [B,,v]=wear("Sanctified","Noble Sacrifice",""); v.od=20; const pb=slotParts(v.slot)[0], od0=v.od, r=nobleSacrifice(B,pb,5);
       eq("blessed.itemDamage","Profane: Mutual Destruction: damage to the item deals the same to its body part; Sanctified: Noble Sacrifice: damage to the body part goes to the item",[7,0,5],[hp0-compute(A).hpOf(part),r[0],od0-v.od]); }

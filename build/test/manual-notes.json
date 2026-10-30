@@ -82,8 +82,8 @@
  },
  "Sanctified": {
   "s": "partial",
-  "w": "Indelible, Noble Sacrifice, Sealed Miasma, Truly Blessed, Divine Knowledge, the Main Stats (HP recovered, Mana gained, PP, Clothing damage, AP, Vigilant Defense reroll, Weight, Corruption), the Status Effects it prevents, the roll modifiers.",
-  "m": "Image Preservation (by hand, ruling); Twin Soul and Shared Ego (Tsukumogami phase 3); Loved Existence on the manual +HP box; Worthwhile Effort on Neutral Actions other than moving, abilities, equipping and picking up items."
+  "w": "Noble Sacrifice, Sealed Miasma, Truly Blessed, Divine Knowledge, the Main Stats (HP recovered, Mana gained, PP, Clothing damage, AP, Vigilant Defense reroll, Weight, Corruption), the Status Effects it prevents, the roll modifiers.",
+  "m": "Indelible (with the Take action, phase 2); Image Preservation (by hand, ruling); Twin Soul and Shared Ego (Tsukumogami phase 3); Loved Existence on the manual +HP box; Worthwhile Effort on Neutral Actions other than moving, abilities, equipping and picking up items."
  },
  "Profane": {
   "s": "partial",

@@ -179,6 +179,13 @@ const blessed = (L, note) => ({
     });
     if (x.m.e1 && x.m.e2 && x.m.e1 === x.m.e2 && /General/.test((pickOf(Ls, x.m.e1) || {}).g || ""))
       h += `<div class="warnline">Only one General effect can be chosen.</div>`;
+    // an item that can go on different body parts (ITEM_SPOT "pick", reg/mods-blessed.js): which one it is on
+    if (!x.isCloth && x.o && !x.o.slot && itemSpot(x.o) === "pick")
+      h += `<div class="row" style="margin-top:4px"><div><label>Worn on</label>${sel(
+        x.list + "." + x.i + ".wornOn",
+        computeFor(ST).parts.map(p => [p.n, p.n]),
+        x.o.wornOn || "Main Body"
+      )}</div></div>`;
     // Profane: Cursed: the Curse and where it sits (Strength 100 on the wearer while equipped; user ruling 2026-10-30)
     if ([x.m.e1, x.m.e2].includes("Cursed"))
       h += `<div class="row" style="margin-top:4px"><div style="flex:2"><label>Curse (Strength 100)</label>${entryGroupSelect(x.b + ".curse", e => e.b === "Curse", x.m.curse || "", "— choose a Curse —")}</div><div><label>Location</label>${sel(

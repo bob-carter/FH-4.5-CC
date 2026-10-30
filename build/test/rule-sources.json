@@ -10374,20 +10374,14 @@
    "d": "2026-10-30"
   },
   {
-   "a": "The body parts an item is equipped to: a held item's limb(s); clothing by the General Body Part table (Power Armor Upgrade); any other equipped item: the Main Body."
+   "r": "Items that are neither held nor clothing are equipped where the user's table puts them (Head, Arms, Legs, Shoulders, Hips, Main Body, or picked on the item); held items on their limb, clothing on its parts by the General Body Part table.",
+   "d": "2026-10-30"
   }
  ],
  "blessed.stuck": [
   {
    "b": "Items",
    "q": "Stuck | Cannot be Unequipped by the Wearer."
-  },
-  {
-   "b": "Items",
-   "q": "Indelible | Cannot be Taken from the Character its Equipped to without their permission."
-  },
-  {
-   "a": "Indelible: being made to lose it means a forced drop from an opponent's hit or bind; the wearer can still drop it."
   }
  ],
  "blessed.itemDamage": [
@@ -10400,7 +10394,8 @@
    "q": "Noble Sacrifice | All Direct and Sexual Damage inflicted on the Body Part it’s Equipped to will instead deal the Same Amount to the Item."
   },
   {
-   "a": "The body parts an item is equipped to: a held item's limb(s); clothing by the General Body Part table (Power Armor Upgrade); any other equipped item: the Main Body."
+   "r": "Items that are neither held nor clothing are equipped where the user's table puts them (Head, Arms, Legs, Shoulders, Hips, Main Body, or picked on the item); held items on their limb, clothing on its parts by the General Body Part table.",
+   "d": "2026-10-30"
   }
  ],
  "blessed.status": [

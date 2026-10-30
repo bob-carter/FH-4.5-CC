@@ -573,8 +573,6 @@ function itemDrop(st, o, why) {
   return g ? " in " + groupLabel(g) : "";
 }
 function heldDropOne(st, o, why) {
-  // Sanctified: Indelible: nobody else's action makes them lose it (they can still drop it themselves)
-  if (indelibleOn(o)) return itemName(o) + " stays Equipped (Indelible)";
   if (st.id.type === "Enemy" && st.enemy && st.enemy.horde)
     return itemName(o) + " stays Equipped (an Enemy Horde only unequips its own items)";
   return itemName(o) + " dropped (" + why + ")" + itemDrop(st, o, why);

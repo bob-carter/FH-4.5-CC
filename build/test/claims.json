@@ -1584,8 +1584,8 @@
    "where": "Held and Wearable items (holds.js, ui_items.js); 0 ID Wearables taken with a Grapple"
   },
   "Base|Wearable|If a Wearable Item has 0 ID, it can be taken from them by Opponents with a Grapple Roll.": {
-   "s": "built",
-   "where": "Held and Wearable items (holds.js, ui_items.js); 0 ID Wearables taken with a Grapple"
+   "s": "gap",
+   "why": "Take action (ITEM-MODS-PROPOSAL.md phase 2, user ruling 2026-10-30): the sheet has no way to take an item from someone yet (the earlier 'built' was wrong: found 2026-10-30)"
   },
   "Base|Wearable|All Wearable Items can be Held, but their effects cannot be used unless Equipped as a Wearable.": {
    "s": "built",
@@ -1652,8 +1652,8 @@
    "where": "repairs at a rest for Mana or with Blacksmith / Handyman / Tinker (actions.js, reg)"
   },
   "Base|Body Adornments|Items can be freely taken from Defeated Characters for 1 AP per Item.": {
-   "s": "built",
-   "where": "taking items from a Defeated character, 1 AP each (positions.js)"
+   "s": "gap",
+   "why": "Take action (ITEM-MODS-PROPOSAL.md phase 2, user ruling 2026-10-30): the sheet has no way to take an item from someone yet (the earlier 'built' was wrong: found 2026-10-30)"
   },
   "Base|Body Adornments|All Items have Weight to them. There are Six Different Weight Tiers:": {
    "s": "built",
@@ -17035,8 +17035,8 @@
    "where": "modification record (reg/mods.js): Sanctified"
   },
   "Items|(Only One Can Be Chosen)|Indelible | Cannot be Taken from the Character its Equipped to without their permission.": {
-   "s": "built",
-   "where": "reg/mods-blessed.js (Profane / Sanctified, ITEM-MODS-PROPOSAL.md phase 1)"
+   "s": "gap",
+   "why": "Indelible refuses the Take action (ITEM-MODS-PROPOSAL.md phase 2, user ruling 2026-10-30)"
   },
   "Items|(Only One Can Be Chosen)|Noble Sacrifice | All Direct and Sexual Damage inflicted on the Body Part it's Equipped to will inst": {
    "s": "built",
@@ -18043,8 +18043,8 @@
    "where": "Held, Wearable: one Held Item per limb, dropped when the limb is bound or damaged, limited actions (holds.js, reg)"
   },
   "Items|Wearable|Wearable Items can be Equipped to a number of Different Body Parts depending on the Item. They can b": {
-   "s": "built",
-   "where": "Held, Wearable: one Held Item per limb, dropped when the limb is bound or damaged, limited actions (holds.js, reg)"
+   "s": "gap",
+   "why": "Take action (ITEM-MODS-PROPOSAL.md phase 2, user ruling 2026-10-30): the sheet has no way to take an item from someone yet (the earlier 'built' was wrong: found 2026-10-30)"
   },
   "Items|Wearable|All Wearable Items can be Held, but their effects cannot be used unless Equipped as a Wearable.": {
    "s": "built",

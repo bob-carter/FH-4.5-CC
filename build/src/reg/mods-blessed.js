@@ -4,7 +4,9 @@
 // items, counts twice; doublings combine like Roll Multipliers (×2 and ×2 = ×4, ×2 and ÷2 = ×1; user ruling 2026-10-29).
 // The body parts an item is equipped to: a held item's limb(s); a clothing piece's parts by the rulebook's General Body Part
 // table (Items, Power Armor Upgrade: Shoulders / Upper / Lower Arm → Arm, Chest / Stomach / Genitalia / Ass → Main Body,
-// Hips / Upper / Lower Leg → Leg); any other equipped item: the Main Body (assumption waiting for a ruling).
+// Hips / Upper / Lower Leg → Leg); any other equipped item: where ITEM_SPOT puts it (user ruling 2026-10-30), its own body part
+// (o.slot, as worn medical items keep it, or o.wornOn, picked on the item) for the ones that can go on different parts, else the
+// Main Body. Shoulders count as both Arms and Hips as both Legs for HP; a Curse's location must match the spot itself.
 // Hooks: the records "Profane" and "Sanctified" below (always slots), plus calls in the shared code where no slot exists:
 // fxOnHit and doSensRoll (HP damage), hitCloth (Clothing damage), corrGain (negative Corruption), manaGain and End Turn's
 // Mana Recovery (Mana gained), the heals (HP recovered), itemAccept / Block (item damage), curseAct (Sealed Miasma),
@@ -21,11 +23,66 @@ const GENERAL_PART = {
   "Upper Leg": "Leg",
   "Lower Leg": "Leg"
 };
-// the same table for a Curse's location (BC_LOCS): Breast, Pussy, Cock and Balls are on the Main Body
-const LOC_PART = Object.assign(
-  { Head: "Head", Breast: "Main Body", Pussy: "Main Body", Cock: "Main Body", Balls: "Main Body" },
-  GENERAL_PART
-);
+// where an item that is neither held nor clothing is equipped (user ruling 2026-10-30); "pick": chosen on the item
+const ITEM_SPOT = [
+  ["Head", ["Mask", "Eyewear", "Earwear", "Hat", "Augmented Reality Visor", "O.R.A.L."]],
+  ["Arms", ["Gloves", "Fake Nails", "Cufflink", "Wristwatch"]],
+  ["Legs", ["Footwear", "Socks", "Roller Skates", "Jet Boots"]],
+  ["Shoulders", ["Scarf", "Cape"]],
+  ["Hips", ["Belt"]],
+  [
+    "Main Body",
+    [
+      "Tie",
+      "Pasties",
+      "Jetpack",
+      "Gravity Drive",
+      "Magnetic Rise",
+      "Pressure Tank",
+      "S.P.L.U.R",
+      "C.O.N.D.O.M.S.",
+      "Yoni Egg",
+      "Challenge Badge"
+    ]
+  ],
+  [
+    "pick",
+    [
+      "Extra Storage",
+      "Enchanted Jewelry",
+      "Enchanted Piercings",
+      "Clasp",
+      "Suction Cups",
+      "Medical Mending",
+      "Adhesive Bandages",
+      "Adhesive Surgical Tape",
+      "Compression Wrap",
+      "Rolled Gauze"
+    ]
+  ]
+];
+const SPOT_PARTS = {
+  Head: ["Head"],
+  Arms: ["Left Arm", "Right Arm"],
+  Legs: ["Left Leg", "Right Leg"],
+  Shoulders: ["Left Arm", "Right Arm"],
+  Hips: ["Left Leg", "Right Leg"],
+  "Main Body": ["Main Body"]
+};
+// the Curse locations (BC_LOCS) on each spot or body part
+const SPOT_LOCS = {
+  Head: ["Head"],
+  Arm: ["Shoulders", "Upper Arm", "Lower Arm"],
+  Leg: ["Hips", "Upper Leg", "Lower Leg"],
+  "Main Body": ["Chest", "Breast", "Stomach", "Pussy", "Cock", "Balls", "Ass"],
+  Shoulders: ["Shoulders"],
+  Hips: ["Hips"]
+};
+const itemSpot = o => {
+  const n = (BYKEY[o.key] || {}).n || "";
+  const r = ITEM_SPOT.find(([, L]) => L.some(x => n === x || n.startsWith(x + " ")));
+  return r ? r[0] : "";
+};
 const BLESSED_MODS = ["Profane", "Sanctified"];
 // every pick on the character's equipped items and worn clothing: [{n, mod, m, o, isCloth, src}]
 function blessedPicks(st) {
@@ -69,7 +126,10 @@ function blessedParts(st, o, isCloth) {
       return g === "Main Body" ? [g] : side ? [side + g] : ["Left " + g, "Right " + g];
     });
   else if (o.slot) L = slotParts(o.slot);
-  else L = ["Main Body"];
+  else {
+    const sp = itemSpot(o);
+    L = sp === "pick" ? [o.wornOn || "Main Body"] : SPOT_PARTS[sp] || ["Main Body"];
+  }
   return [...new Set(L)].filter(n => have.includes(n));
 }
 // the Curse location a Cursed pick starts at: the piece's first part, an Arm's Lower Arm, else the Stomach
@@ -180,11 +240,21 @@ function profaneCurseSync(st) {
 }
 
 // ---- Sanctified: Sealed Miasma: a Curse placed on a body part a Sealed Miasma item is equipped to can't activate
+// the Curse locations an item covers: a clothing piece's own parts (Genitalia: Pussy / Cock / Balls; Chest: Chest / Breast), a
+// Shoulders / Hips item just that spot, anything else every location on its body parts
+function blessedLocs(st, o, isCloth) {
+  if (isCloth)
+    return Object.keys(o.parts || {}).flatMap(cp => {
+      const b = cp.replace(/^[RL] /, "");
+      return b === "Genitalia" ? ["Pussy", "Cock", "Balls"] : b === "Chest" ? ["Chest", "Breast"] : [b];
+    });
+  const sp = !o.slot && itemSpot(o);
+  if (sp === "Shoulders" || sp === "Hips") return SPOT_LOCS[sp];
+  return blessedParts(st, o, false).flatMap(b => SPOT_LOCS[b.replace(/^(Left|Right) /, "")] || []);
+}
 function sealedMiasma(st, row) {
   if (!row || !row.loc) return "";
-  const g = LOC_PART[row.loc];
-  for (const p of blessedOn(st, "Sealed Miasma"))
-    if (blessedParts(st, p.o, p.isCloth).some(b => b.replace(/^(Left|Right) /, "") === g)) return p.src;
+  for (const p of blessedOn(st, "Sealed Miasma")) if (blessedLocs(st, p.o, p.isCloth).includes(row.loc)) return p.src;
   return "";
 }
 
