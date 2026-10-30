@@ -6,3 +6,4 @@ Small changes and bugfixes made without a full check (goldens, interaction scrip
 
 ## Since then
 - 2026-10-30 (user rulings): Status Effects of Profane / Sanctified items count on any body part; the Challenging Roll is a Resistance Roll of 50+; an Enlarged Consumable on a character it does not suit takes 5 of its uses a use (was: five times the uses). No assumptions wait for a ruling now. Rules 266 / 266; goldens not re-run.
+- 2026-10-30: 32 rules checks that named no source now quote the rulebook (or the user’s earlier rulings where it is silent); item.aim’s wording now says what it tests (an Unequipped item at −20). 261 / 266 checks are sourced; the ledger’s checked claims rose 2,750 → 2,814. Rules 266 / 266.

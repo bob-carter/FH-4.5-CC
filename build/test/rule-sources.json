@@ -10605,5 +10605,265 @@
    "b": "Items",
    "q": "Will be given the Default MM / MR and ability to choose them for Level Up Bonuses. Will lose ability to Spend Mana if Artifact is Unequipped or Destroyed."
   }
+ ],
+ "entry.superMini": [
+  {
+   "b": "Body",
+   "q": "Characters Targeting them will suffer a -10 Offensive Penalty when Far and -50 Offensive Penalty when Distant."
+  }
+ ],
+ "entry.reverseFlow": [
+  {
+   "b": "Curses",
+   "q": "The Draining Effects of Siphoning are Reversed whenever they make a Successful Resistance Roll against the Curse. … | Character | Opponent … Outside | +5 Evasion | -5 Lewd … Oral | +5 Escape | -5 Grapple … Ass | +5 Resistance | -5 Curse … Pussy | +5 Struggle | -5 Violate"
+  }
+ ],
+ "item.victimCollar": [
+  {
+   "b": "Items",
+   "q": "A worn leather collar. When placed, the Opponent will gain Heartache, Stunted, Vulnerable, and Weakness. These Status Effects cannot be removed unless the Victim Collar is removed."
+  }
+ ],
+ "trait.talisman.refill": [
+  {
+   "b": "Soul",
+   "q": "Once they are used up, they will be unable to Cast anything. Refilled upon Resting."
+  },
+  {
+   "b": "Soul",
+   "q": "Heroines, Villains, and Distinguished Talisman Limit … | Starting Number of Talismans … Minor | 25"
+  }
+ ],
+ "block.item": [
+  {
+   "b": "Physical",
+   "q": "Any Offensive Roll Targeting them can be redirected to one of their Arms / Tails / Tentacles / Legs (Battle Dancer) or an Equipped Item if it's an Attack Roll."
+  },
+  {
+   "b": "Physical",
+   "q": "Using Block with an Item will not cause it to be Dropped. The Body Part the Item is Equipped to will receive a Quarter (Rounded Down) of the Damage that had been inflicted on it."
+  }
+ ],
+ "barrier.limb": [
+  {
+   "r": "Barrier Rolls need an unbound limb (Arms, Legs, Tails, Tentacles, Long Tongue, Snake Body) unless the character has Motionless Casting; Barrier Burst works regardless.",
+   "d": "2026-10-28"
+  }
+ ],
+ "armor.natural.spells": [
+  {
+   "b": "Body",
+   "q": "Natural Armor Negate Direct Damage against Character HP."
+  },
+  {
+   "r": "The Damage Negation stat (Natural Armor, Scaly Defense, Extreme Endurance, Hardened Body) applies to Combat Spells as well as Attacks.",
+   "d": "2026-10-28"
+  }
+ ],
+ "v553.indomitable": [
+  {
+   "b": "Body",
+   "q": "Resistance Rolls will be used in All Situations an Evasion, Escape, or Struggle Roll would be used. … Against Attacks, instead of dodging, Damage inflicted on them will be Negated."
+  }
+ ],
+ "v553.swift": [
+  {
+   "b": "Body",
+   "q": "All Attack Rolls against Near Opponents can be done with Evasion instead."
+  },
+  {
+   "r": "Swift Form: ticked by default; covers every roll on the Attack dice (Attack specials, Trait Spells, Combat Spells) against Near opponents.",
+   "d": "2026-10-28"
+  }
+ ],
+ "v553.heldLimb": [
+  {
+   "b": "Items",
+   "q": "Held Items can only be Equipped to an Arm, Tail, Long Tongue, or Tentacle. A Limb can only have One Held Item Equipped to it."
+  }
+ ],
+ "indomitable.dn": [
+  {
+   "b": "Body",
+   "q": "Against Attacks, instead of dodging, Damage inflicted on them will be Negated. The Amount of Damage Negated is directly Equivalent to the Result Rolled."
+  }
+ ],
+ "pe.deeper": [
+  {
+   "b": "Items",
+   "q": "Will be considered Equipped once Stage 2 has been reached but can be pushed deeper to Stage 4."
+  },
+  {
+   "b": "Items",
+   "q": "Every time an Insertable is Equipped, Unequipped, or Taken while Equipped, the Character will be forced to make a Sensitivity Roll based on the Orifice and Max Penetration Stage of the Insertable."
+  }
+ ],
+ "pe.held": [
+  {
+   "b": "Items",
+   "q": "All Insertable Items can be Held and used with a Violate Roll to forcibly Insert it into a Character."
+  },
+  {
+   "r": "Pacification Equipment: on oneself, target yourself with the Grapple / Violate roll. \"Violate Roll landed\" triggers fire for an equipment Violate. One piece per roll (Devious Trap: several). Lewd only uses a piece for that roll; Violate or Tape attaches it.",
+   "d": "2026-10-28"
+  }
+ ],
+ "pe.grapple": [
+  {
+   "b": "Items",
+   "q": "Wearable Pacification Equipment that can be Initiated with a Grapple Roll can be Placed without needing the Opponent to have their Evasion Disabled."
+  },
+  {
+   "r": "Pacification Equipment: on oneself, target yourself with the Grapple / Violate roll. \"Violate Roll landed\" triggers fire for an equipment Violate. One piece per roll (Devious Trap: several). Lewd only uses a piece for that roll; Violate or Tape attaches it.",
+   "d": "2026-10-28"
+  }
+ ],
+ "pe.violate": [
+  {
+   "b": "Items",
+   "q": "All Insertable Items can be Held and used with a Violate Roll to forcibly Insert it into a Character. They will be Equipped to the Orifice if they manage to reach its Max Penetration Stage."
+  },
+  {
+   "r": "Pacification Equipment: on oneself, target yourself with the Grapple / Violate roll. \"Violate Roll landed\" triggers fire for an equipment Violate. One piece per roll (Devious Trap: several). Lewd only uses a piece for that roll; Violate or Tape attaches it.",
+   "d": "2026-10-28"
+  }
+ ],
+ "pe.lewd": [
+  {
+   "r": "Pacification Equipment: on oneself, target yourself with the Grapple / Violate roll. \"Violate Roll landed\" triggers fire for an equipment Violate. One piece per roll (Devious Trap: several). Lewd only uses a piece for that roll; Violate or Tape attaches it.",
+   "d": "2026-10-28"
+  }
+ ],
+ "pe.tape": [
+  {
+   "r": "Pacification Equipment: on oneself, target yourself with the Grapple / Violate roll. \"Violate Roll landed\" triggers fire for an equipment Violate. One piece per roll (Devious Trap: several). Lewd only uses a piece for that roll; Violate or Tape attaches it.",
+   "d": "2026-10-28"
+  }
+ ],
+ "item.aim": [
+  {
+   "b": "Items",
+   "q": "Items can be Targeted directly with Attacks and can be outright Destroyed by reducing their ID to Zero. An Item can no longer be used upon being Destroyed."
+  },
+  {
+   "b": "Items",
+   "q": "| Offensive Penalty … Unequipped | -20"
+  }
+ ],
+ "fall.flight": [
+  {
+   "b": "Magic",
+   "q": "If Flight is forcibly undone by an Opponent while they are Airborne, the Character will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically inflict Knock Down"
+  }
+ ],
+ "restraint.levitation": [
+  {
+   "b": "Magic",
+   "q": "Prevents Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Change Position."
+  }
+ ],
+ "horde.hp": [
+  {
+   "b": "Base",
+   "q": "Original Enemy Body Part HP x Number of Members = Enemy Hoard"
+  },
+  {
+   "b": "Base",
+   "q": "Bonuses are given to HP and Direct Damage depending on the Unit Size of an Enemy Hoard. … Squad | x2"
+  }
+ ],
+ "sens.chart.effects": [
+  {
+   "b": "Base",
+   "q": "61 - 65 Result | Intense Orgasm | -55 | -5 Penalty To All Attack, Evasion, Resistance, Escape & Struggle Rolls Next Turn"
+  },
+  {
+   "b": "Base",
+   "q": "86 - 90 Result | Full Body Orgasm | -80 | -15 Penalty To All Attack, Evasion, Resistance, Escape & Struggle Rolls Next Turn"
+  },
+  {
+   "b": "Base",
+   "q": "36 - 40 Result | Orgasmic Convulsion | -30 | +5 To Next Sensitivity Roll"
+  }
+ ],
+ "rest.long": [
+  {
+   "b": "Base",
+   "q": "All HP, Mana, CD, and Corruption is Restored. PP is lowered to Zero."
+  }
+ ],
+ "rest.short": [
+  {
+   "b": "Base",
+   "q": "One-Off Threat … HP and Mana are Restored by Half (Rounded Down) based on their Max."
+  }
+ ],
+ "def.vsCurse": [
+  {
+   "b": "Body",
+   "q": "Resistance Rolls against Curse Rolls and Enthrallment Traits are Halved (Rounded Down)."
+  }
+ ],
+ "status.special.chance": [
+  {
+   "b": "Base",
+   "q": "Special Status Effects are Triggered when the Opponent Fails their Reactionary Roll against Any Trait associated with them and is within the Bottom Twenty Percent of their Dice."
+  }
+ ],
+ "phys.bleed": [
+  {
+   "b": "Base",
+   "q": "At the end of their First Turn, the Opponent will lose -2 HP on the Body Part Bleed was inflicted on. Bleed will progressively worsen over time, Doubling in Damage each Turn."
+  },
+  {
+   "b": "Base",
+   "q": "All Physical Status Effects can be prevented with a Successful Struggle Roll against the Attack Roll that Triggered it."
+  }
+ ],
+ "phys.struggle": [
+  {
+   "b": "Base",
+   "q": "All Physical Status Effects can be prevented with a Successful Struggle Roll against the Attack Roll that Triggered it."
+  }
+ ],
+ "phys.part": [
+  {
+   "b": "Base",
+   "q": "A wicked blow to the Head can leave an Opponent dazed"
+  },
+  {
+   "b": "Base",
+   "q": "Cripple Opponents by shattering the bones in their Arms and Legs."
+  }
+ ],
+ "status.shake": [
+  {
+   "b": "Base",
+   "q": "Elemental Status Effects can be prevented before they can take Effect or be prematurely ended with a Successful Resistance Roll against the Original Offensive Roll Once Every Turn."
+  }
+ ],
+ "lact.spray": [
+  {
+   "b": "Base",
+   "q": "the Character will be forced to spray out their Milk and Mana whenever they make a Breasts or Nipples Sensitivity Roll."
+  },
+  {
+   "b": "Base",
+   "q": "Total Max MM ÷ 25 = MJ & Mana Lost (Rounded Down) x Number of Lactating Causing Effects"
+  },
+  {
+   "b": "Base",
+   "q": "For Characters who have 0 Mana, they will instead use a Different Formula: … Total Max HP ÷ 5 = MJ x Number of Lactating Causing Effects"
+  }
+ ],
+ "semen.mana": [
+  {
+   "b": "Base",
+   "q": "The Opponent will receive a Penalty depending on if the Ejaculation was Willing and where the Semen is deposited. … Oral | -50 … Ass | -100 … Pussy | -200"
+  },
+  {
+   "r": "Willing Ejaculation: only a Willing Ejaculation costs the receiver Mana; penetrated receivers lose it automatically, Outside is a note (the receiver may Evade).",
+   "d": "2026-10-29"
+  }
  ]
 }
