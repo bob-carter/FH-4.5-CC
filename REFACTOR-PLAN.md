@@ -1,6 +1,12 @@
 # Refactor plan (proposal, 2026-10-30, after v0.5.12.0)
 
-Not started. Waiting on the user's approval and the two decisions at the end.
+Approved 2026-10-30 (Playwright: yes; phase A before more gap work). **Phase A done in v0.5.13.0.** As built:
+- A1: `node build/test/tools/check-all.js [commit]` (npm run check), about 2 minutes. The baseline's code is re-laid by Prettier and spliced into its HTML, because the tables compare function source.
+- A2: build/test/overrides.js, 41 overrides (baseline overrides-baseline.json).
+- A3: Prettier with `quoteProps: "preserve"` (the default unquotes keys like `"Dribble":`, which tools read as names); build.js formats on every build. Seven source-reading tools were made layout-tolerant and compared with their old output; the remaining differences are the old line parsers' mistakes (a record running on into the next one).
+- A4: smaller than planned: the ledger already computed "checked" and stopped the build when built-without-check rose, so only the wording changed ("built (untested)") plus a per-book table in CLAIMS-GAPS.md.
+
+Phases B and C below are still to do.
 
 ## Why now
 

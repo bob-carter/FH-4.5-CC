@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.5.12.0",
+  "version": "0.5.13.0",
   "changelog": [
+    {
+      "v": "0.5.13.0",
+      "date": "2026-10-30",
+      "notes": [
+        "Refactor phase A (no change to how the sheet plays): the full check runs headless in one command (Playwright, npm run check)",
+        "Override guard: the build stops if a new assignment replaces one of the sheet's functions (41 left to move into registry slots)",
+        "The code is formatted by Prettier on every build (long one-line functions split up); build tools read the new layout",
+        "Claims ledger: implemented claims with no rules check are reported as built (untested)"
+      ]
+    },
     {
       "v": "0.5.12.0",
       "date": "2026-10-30",
