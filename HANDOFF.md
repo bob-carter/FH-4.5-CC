@@ -7,9 +7,12 @@ A single self-contained HTML **character sheet + character creator + encounter t
 - **Current version:** v0.5.11.0 (2026-10-29; four parts at the user's request, set by hand in version.json: `bump.js` adds to the third number). Semantic versioning ("4.5" is the rules version; the app version is separate).
 - **Status:** the registry refactor (`REGISTRY-PLAN.md`, phases 0–8) is finished: every entry's behaviour is in its registry record or in its data, and the shared code names no entry (the name-check counter is 0). `unimplemented-entries.html` (rebuilt on every build) lists what is left: 25 entries (narrative / GM / no-effect ones, Tool Conversion, Cryptoid Symbiont) and 8 boost texts.
 
-## Next session: start here (v0.5.13.0, updated 2026-10-30)
+## Next session: start here (v0.5.14.0, updated 2026-10-30)
 **Where things stand.**
-- **Version v0.5.13.0** (2026-10-30): refactor phase A from REFACTOR-PLAN.md (the user approved the plan and the Playwright install, and wanted phase A before more gap work). No change to how the sheet plays: goldens, interactions, tables and rules identical to v0.5.12.0.
+- **Version v0.5.14.0** (2026-10-30): refactor B2 and B3 as their own version (the user's choice); no change to how the sheet plays (full check identical to v0.5.13.0).
+  - **State schema:** build/test/state-cur.json declares every field of a character's `cur` (190) with its lifetime (saved / battle / turn / rest / scratch), newState's default and where the code clears it; `node build/test/state.js [--list]`. The build stops on an undeclared field: **a new `st.cur.x` needs an entry** (`node build/test/state.js --init` adds new fields with a guessed lifetime and keeps the hand-written ones; check the guess). Clearing is still done where it was (battleEnd / turnStart / rest slots).
+  - **Split files:** reg/body.js, reg/soul.js, reg/magic.js, reg/item.js, ui.js and actions.js are now 26 files of at most 50 KB, same code in the same order (see Project layout). build/test/tools/toplevel.js lists a file's long top-level statements.
+- **v0.5.13.0** (2026-10-30): refactor phase A from REFACTOR-PLAN.md (the user approved the plan and the Playwright install, and wanted phase A before more gap work). No change to how the sheet plays: goldens, interactions, tables and rules identical to v0.5.12.0.
   - **Full check in one command:** `node build/test/tools/check-all.js [commit]` (`npm run check`; default HEAD = the last commit). It builds that commit in a temporary worktree as the baseline (its code re-laid by Prettier and spliced into its HTML so the tables compare like with like), runs goldens, interactions, tables and rules headless, prints one summary (build/test/last-check-all.txt) and restores baseline.html. About 2 minutes. `KEEP_BASELINE=1` keeps the baseline for `pw.js runner inspect`. The Browser-pane method below is only a fallback now.
   - **Override guard:** build/test/overrides.js (acorn) counts assignments that replace a top-level function (41: reg/core.js's registry wrappers, more.js, bc.js, rollio.js, reg/tech.js's Mana source); the build stops if it rises. New behaviour goes in a registry slot. Moving the 41 is phase B1.
   - **Formatting:** build.js runs Prettier on build/src (not build/src/data) on every build; .prettierrc.json keeps key quotes as written. Tools that read the source with patterns must allow Prettier's spacing and line breaks (`REG("X", {`, chains split before `.find(`, `MOD(` with the name on the next line). All of them were checked against the old layout's output.
@@ -150,7 +153,8 @@ build/
   src/*.js        shared code, concatenated in this order (no entry names in it, only rules and services):
     engine.js       constants, newState(), migrate(), compute() (all modifiers), computeDice(), coverage()
     itemmods.js     item / clothing modifications, effCd / effMax, clothing slot rule
-    ui.js           sections, render(), labels / chips, rawSheet(), keep-values across re-render
+    ui.js           sections S1–S2 (top bar, identity, dice roller), labels / chips; ui-sheet.js S3–S8 (dashboard, pleasure, entry
+                    controls, characteristics, traits, Blessings & Curses); ui-raw.js S9 raw sheet, render(), keep-values across re-render
     ui_items.js     Combat-Dashboard clothing cards, Items & Clothing section
     clothaccess.js  clothing reach (outermost only), displacement, aim at clothing by body part
     advanced.js     Characteristics – Advanced editors (Cybernetics, Polemokinesis, Inked, FFI, Item Proficiency, Mana Barrier)
@@ -173,10 +177,18 @@ build/
   src/reg/        the entry registry
     core.js         REG(), the dispatcher, services (immuneTo, elemDmgX, tierGate, regRule, regBoost …) and the hook points; the slot table at its top
     shared.js       helpers several records use
-    body.js soul.js physical.js magic.js bctrait.js blessing.js curse.js   one record per entry, alphabetical, its helpers right above it
+    body-a-e/f-l/m-r/s-w.js soul-a-d/e-h/i-r/s/t-v.js physical.js magic-a-e/f-i/j-p/r-y.js bctrait.js blessing.js curse.js
+                    one record per entry, alphabetical, its helpers right above it (split by letter in v0.5.14.0, in the same order:
+                    a few records sit outside their letter range because their place in the order matters, e.g. body-f-l.js's
+                    run from F to H at its end). item.js (core) + item-pacification / -expendables / -apparel / -combat / -seals /
+                    -followups.js, one per section of the old item.js.
+                    Old names (in claims.json "where" notes, check-log.json and older notes): reg/body.js, reg/soul.js, reg/magic.js,
+                    reg/item.js, ui.js, actions.js → the parts above (git log --follow won't track them; git blame -C does)
     views.js        fills the per-entry tables (ABIL, SR, SPELL_FX, FX_DEFS, RX, CURSE, BC_MANUAL, AP_ONLY, ADV, BOOST_TIER, IMBUE, TRAIT_BOOSTS)
                     from the records, applies immunity and the named hooks
-  src/layout.js compact.js examples.js actions.js   (after reg/) panes, compact view, example encounter, event delegation / rolls / rests / boot
+  src/layout.js compact.js examples.js actions.js actions-sens.js actions-events.js   (after reg/) panes, compact view, example
+                  encounter; actions.js commit / log / bindings and combat rolls (doCombatRoll), actions-sens.js Sensitivity rolls,
+                  statuses, climax, rest, endTurn, displacing; actions-events.js ACT (event delegation), saves / import, boot
   test/overrides.js  override guard: assignments that replace a top-level function may only go down (overrides-baseline.json)
   test/tools/check-all.js  the full check in one command (npm run check)
   test/           regression tests and the report (not part of the page): serve.js, harness.js, runner.html, golden.json, baseline.html,
@@ -222,6 +234,7 @@ REG("Hostage", { order: 20, always: {damaged(st, r, p, part){ … }} });  // alw
 - **When to run the full check (user's rule, 2026-10-23):** small changes and bugfixes are logged in `CHANGES-SINCE-CHECK.md` instead (no full goldens run, no HANDOFF update). Run all four checks when building a new version number or when asked; then move the log's entries into this file and clear it.
 
 ## Version history (condensed)
+- **v0.5.14.0 (2026-10-30):** refactor B2 (state schema, b217db9) and B3 (split files, b704e77); see "Next session". Full check against v0.5.13.0 (3a12953) with check-all.js: goldens 2,425 / 2,425, interactions 26 / 26, tables identical, rules 242 / 242.
 - **v0.5.13.0 (2026-10-30):** refactor phase A (REFACTOR-PLAN.md), no change to how the sheet plays; see "Next session". Commits 831b921 (A1 check-all.js), b26754c (A2 override guard), 1b538cb (A3 Prettier + layout-tolerant tools), 42a791c (A4 "built (untested)"). Full check against v0.5.12.0 with check-all.js.
 - **v0.5.10.1 (2026-10-29):** see "Next session". Logged since v0.5.10.0:
   - **User rulings (2026-10-29, no version change):** Present / Allow Touching penalties last until the battle ends; Full Mech's Damage Negation dice count installed Cybernetics Mods.
