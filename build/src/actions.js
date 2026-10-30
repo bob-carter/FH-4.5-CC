@@ -198,6 +198,7 @@ function afterBind(path, val) {
       if (!cl && val && regRule(ST, "quickDraw")) c--;
       if (!cl && !val && regRule(ST, "swiftWithdraw")) c--;
       if (cl && regRule(ST, "quickChange")) c--;
+      if (!cl && val && slowLoader(ST, ST.items[+m[2]])) c++; // Reload: Slow Loader
       c = Math.max(0, c);
       if (c) {
         ST.cur.ap = Math.max(0, ST.cur.ap - neutralAP(ST, c)[0]); // Neutral Action: Strenuous / Worthwhile Effort
@@ -425,7 +426,7 @@ function doCombatRoll() {
         ? Math.max(
             0,
             fl(
-              (spell ? pkCost(spell.tier, R.spType || "Single", "Normal", spell.pens) : tsMana(ts)) /
+              (spell ? fociCost(ST, spell.tier, R.spType || "Single", "Normal", spell.pens) : tsMana(ts)) /
                 (regRule(ST, "animaHalf") ? 2 : 1)
             )
           )
@@ -581,7 +582,7 @@ function doCombatRoll() {
   if (spell) {
     const md = R.spMode || "Normal",
       tp = R.spType || "Single";
-    spCost = manaAdj(boostAOE(pkCost(spell.tier, tp, md, spell.pens), tp), true);
+    spCost = manaAdj(boostAOE(fociCost(ST, spell.tier, tp, md, spell.pens), tp), true);
     if (/\+/.test(md) && (!regRule(ST, "denseMix") || (md === "Rapid+Power+Dense" && !regBoost(ST, "tripleMix")))) {
       log("✕ Dense Mix", "Combining modes needs Dense Mix");
       commit();

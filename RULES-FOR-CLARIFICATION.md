@@ -6,6 +6,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Rule text | Question | The sheet now |
 |---|---|---|---|
+| Size Matters: Enlarged on a character it doesn't suit | "Consumables and Pacification Equipment are further affected. Consumable Use is multiplied by 5." | Five times the uses, or each use takes five? | Five times the uses (the mirror of Shrunken's "Consumables can only be used Once"). (Assumption, 2026-10-30, for the user.) |
 | Profane / Sanctified: Status Effects | "if the Profane Item is Equipped to a Body Part the Status Effect is able to influence" | Which body parts can each Status Effect influence? | Every listed Status Effect counts as able to influence any body part, so the item works wherever it is equipped. (Assumption, 2026-10-30, for the user.) |
 | Profane: Status Effects | "Challenging Rolls can be used to Temporarily Remove Status Effects … Must be a Roll of 50 Or Greater." | Which roll is the Challenging Roll? | A Resistance Roll of 50 or more (a Challenge button on the Status Effect, once per turn each). (Assumption, 2026-10-30, for the user.) |
 | Transformative Mech Suit: Mana Battery Limit (Soul Characteristics) | "MM Bonuses from Level Up can be used to increase their Mana Battery Limit." | How much does one Level Up add to the battery? | Its MM bonus: a level's "Mech Battery +50" choice adds 50 to the battery limit instead of their Mana Meter (+100 with Extra Extraordinary). |

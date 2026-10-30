@@ -85,7 +85,7 @@ function formTurn(st, notes) {
   }
   st.cur.mm = Math.max(0, st.cur.mm - 100);
   notes.push("Magical Girl State: −100 Mana");
-  if (st.cur.mm <= 0) {
+  if (st.cur.mm <= 0 && !artifactHeld(st)) {
     formSwitch(st, "base", "Out of Mana");
     notes.push("Out of Mana: reverted to Civilian");
   }

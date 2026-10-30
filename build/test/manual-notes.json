@@ -90,16 +90,8 @@
   "w": "all of its effects: Main Stats (HP damage, Mana spent or lost, PP, Clothing damage, AP, Weight, Corruption), Stuck, Mutual Destruction, Cursed (Strength 100), Truly Damned, Leech, Mana Sink, the Status Effects and their Challenging Roll, Body Shame, Soul Suppression, the roll modifiers.",
   "m": "Cracked Basin on Mana lost other than costs, Sensitivity Rolls, Mana Burn and Mana Sink; Strenuous Effort on Neutral Actions other than moving, abilities, equipping and picking up items."
  },
- "Magick Foci": {
-  "s": "open",
-  "w": "",
-  "m": "the Spell Tier lowered by one while equipped (and raised when not)."
- },
- "Artifact of Power": {
-  "s": "partial",
-  "w": "the d100 dice while equipped.",
-  "m": "its limits when unequipped or destroyed, and its interactions (Magical Girl, Full Mech, Power Armor, Mana)."
- },
+ "Magick Foci": null,
+ "Artifact of Power": null,
  "Shock Collar": {
   "s": "partial",
   "w": "its shocks by setting and body part.",
@@ -245,5 +237,11 @@
   "s": "partial",
   "w": "each Virtue (Charity: a given item's damage and ID doubled, its giver can't equip it again).",
   "m": "Charity: the given item's MM isn't doubled."
+ },
+ "Sentimental Memento": null,
+ "Reload": {
+  "s": "partial",
+  "w": "each limitation doubles the Ammo Extra Damage; Slow Loader, Limited Ammo Capacity, Overheated, Limited Attacks, Restricted Range and One of a Kind apply.",
+  "m": "No Traits: the Ammo’s own Traits and imbued Elementals still count."
  }
 }

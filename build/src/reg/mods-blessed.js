@@ -261,7 +261,6 @@ function sealedMiasma(st, row) {
 // ---- Profane: Stuck (the wearer can't unequip it) / Sanctified: Indelible (nobody else can make them lose it)
 const blessedHas = (o, n) => (o.mods || []).some(m => m && BLESSED_MODS.includes(m.n) && [m.e1, m.e2].includes(n));
 const stuckOn = o => !!o && blessedHas(o, "Stuck") && (o.eq || o.eq === undefined);
-const indelibleOn = o => !!o && blessedHas(o, "Indelible");
 
 // ---- damage between the item and its body part: Mutual Destruction (damage to the item also hits the part, unreduced) and Noble
 // Sacrifice (Direct and Sexual Damage to the part goes to the item instead; several such items on the part share it in turn)

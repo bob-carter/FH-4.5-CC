@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.5.15.0",
+  "version": "0.5.16.0",
   "changelog": [
+    {
+      "v": "0.5.16.0",
+      "date": "2026-10-30",
+      "notes": [
+        "Item modifications: Magick Foci (Spells cost one Tier lower while equipped, one higher while not), Artifact of Power (losing it disables Spells, Traits, Idios Kosmos Souls and Level Up bonuses and drops rolls to d10; its Magical Girl, Mech, Power Armor and Mundane interactions), Reload's limitations, Sentimental Memento, and Size Matters on a character it doesn't suit",
+        "Take: a Defeated character's items can be taken for 1 AP each (Positions card); a Grapple aimed at a Wearable item at 0 ID takes it; Indelible refuses unless allowed",
+        "Items that are neither held nor clothing sit on the body part the user's table gives (a Worn on picker for the ones that can go on different parts)"
+      ]
+    },
     {
       "v": "0.5.15.0",
       "date": "2026-10-30",

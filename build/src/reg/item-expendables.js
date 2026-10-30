@@ -11,7 +11,7 @@ const targetPick = (st, o, i, label) => {
 };
 // uses left on this copy; the copy is used up when they run out
 const usesOf = (o, n) => {
-  if (o.left == null) o.left = n;
+  if (o.left == null) o.left = sizeUses(ST, o, n); // Size Matters on a character it doesn't suit
   return o.left;
 };
 const spendUse = o => {

@@ -326,7 +326,7 @@ function rollCostPreview() {
     if (spell) {
       const md = R.spMode || "Normal",
         tp = R.spType || "Single";
-      mana = castExtras(manaAdj(boostAOE(pkCost(spell.tier, tp, md, spell.pens), tp), true), tp);
+      mana = castExtras(manaAdj(boostAOE(fociCost(ST, spell.tier, tp, md, spell.pens), tp), true), tp);
     } else if (ts) mana = castExtras(manaAdj(tsMana(ts), true), tsType(ts));
     else if (t === "BAR") note = "Mana = the number rolled";
     if (sr && sr.cost)

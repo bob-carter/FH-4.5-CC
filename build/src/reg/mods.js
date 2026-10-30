@@ -186,6 +186,9 @@ const blessed = (L, note) => ({
         computeFor(ST).parts.map(p => [p.n, p.n]),
         x.o.wornOn || "Main Body"
       )}</div></div>`;
+    // Sanctified: Indelible: the wearer can allow it to be taken (take.js)
+    if (!x.isCloth && [x.m.e1, x.m.e2].includes("Indelible"))
+      h += `<div style="margin-top:4px">${chk(x.list + "." + x.i + ".allowTake", x.o.allowTake, "Allow it to be taken (Indelible)")}</div>`;
     // Profane: Cursed: the Curse and where it sits (Strength 100 on the wearer while equipped; user ruling 2026-10-30)
     if ([x.m.e1, x.m.e2].includes("Cursed"))
       h += `<div class="row" style="margin-top:4px"><div style="flex:2"><label>Curse (Strength 100)</label>${entryGroupSelect(x.b + ".curse", e => e.b === "Curse", x.m.curse || "", "— choose a Curse —")}</div><div><label>Location</label>${sel(

@@ -108,6 +108,14 @@ function tsMana(ts) {
     if (i === 0) free = true;
     else i--;
   }
+  {
+    // Magick Foci: one Tier lower while equipped (Minor: 0 Mana), one higher while not (reg/mods-items.js; the cost only)
+    const f = fociShift(ST);
+    if (f < 0) {
+      if (i === 0) free = true;
+      else i--;
+    } else if (f > 0) i = Math.min(PK_NAMES.length - 1, i + 1);
+  }
   if (free) return 0;
   let c = pkCost(PK_NAMES[i], tsType(ts), "Normal", 0);
   if ((n === "Armory Creation" || n === "Phantom Armor") && boosted(ST, n)) c = fl(c / 2);

@@ -10446,5 +10446,160 @@
   {
    "a": "The Challenging Roll that lifts a Profane Status Effect for three turns is a Resistance Roll of 50 or more."
   }
+ ],
+ "foci.tier": [
+  {
+   "b": "Items",
+   "q": "By Equipping this Item adapted at channeling Spells, the Tier of All Spells Cast will be Lowered by One. For Minor Spells, they can be Cast for 0 Mana."
+  },
+  {
+   "b": "Items",
+   "q": "When not Equipped, Spells will have their Tier Raised by One. For Magnificent Spells, they cannot be Cast."
+  },
+  {
+   "b": "Items",
+   "q": "Only One Item can be given Magick Foci during Character Creation. Only affects the Original Owner."
+  },
+  {
+   "r": "Magick Foci: the lowered / raised tier changes only the Mana cost (the Spell works at its own tier); the raised tier applies to an owner with no Foci equipped.",
+   "d": "2026-10-30"
+  }
+ ],
+ "memento.owner": [
+  {
+   "b": "Items",
+   "q": "This emotional weight has created a special bond that ties this Item to the Character, making it so it can only be used by the Character themselves."
+  }
+ ],
+ "artifact.lost": [
+  {
+   "b": "Items",
+   "q": "As long as it's Equipped to them, their Dice Size for Attack, Evasion, Grapple, Escape, and Struggle will always remain at 100."
+  },
+  {
+   "b": "Items",
+   "q": "- All Spells, Traits, Idios Kosmos Soul Characteristics and Level Up Bonuses are Disabled."
+  },
+  {
+   "b": "Items",
+   "q": "- All Offensive, Evasion, Escape, and Struggle Rolls are limited to a 10 Sided Dice."
+  },
+  {
+   "b": "Items",
+   "q": "If their Artifact is ever Unequipped or Destroyed, they will suffer the following limitations:"
+  }
+ ],
+ "reload.limits": [
+  {
+   "b": "Items",
+   "q": "Ammo Extra Damage can be increased by willingly placing any of the following Limitations. Each Limitation will Double the Extra Damage from Ammo."
+  },
+  {
+   "b": "Items",
+   "q": "All Physical Attacks from Weapon must expend Ammo."
+  },
+  {
+   "b": "Items",
+   "q": "Only Far or Distant Physical Attacks can be performed with Weapon."
+  },
+  {
+   "r": "Ammo is optional: a ranged weapon fires without it, and Ammo adds its damage when used.",
+   "d": "2026-10-30"
+  }
+ ],
+ "size.unsuitable": [
+  {
+   "b": "Items",
+   "q": "Weight of the Item will be multiplied by 5 while Equipped."
+  },
+  {
+   "b": "Items",
+   "q": "Consumable Use is multiplied by 5."
+  },
+  {
+   "b": "Items",
+   "q": "Super Mini Characters are incapable of Equipping Enlarged Items."
+  },
+  {
+   "b": "Items",
+   "q": "Weight of the Item will be considered Feathery while in their possession and Opponents will be unable to Target them with Attacks."
+  },
+  {
+   "b": "Items",
+   "q": "Consumables can only be used Once"
+  },
+  {
+   "a": "Size Matters: \"Consumable Use is multiplied by 5\" means five times the uses (the mirror of Shrunken's \"only be used Once\")."
+  }
+ ],
+ "take.defeated": [
+  {
+   "b": "Base",
+   "q": "Items can be freely taken from Defeated Characters for 1 AP per Item."
+  },
+  {
+   "b": "Items",
+   "q": "Indelible | Cannot be Taken from the Character its Equipped to without their permission."
+  },
+  {
+   "r": "A dedicated Take action (not a drop by the owner plus a pick-up); Indelible refuses Take unless the wearer allows it.",
+   "d": "2026-10-30"
+  }
+ ],
+ "take.grapple": [
+  {
+   "b": "Base",
+   "q": "If a Wearable Item has 0 ID, it can be taken from them by Opponents with a Grapple Roll."
+  }
+ ],
+ "foci.table": [
+  {
+   "b": "Items",
+   "q": "For Minor Spells, they can be Cast for 0 Mana. … Original | New Tier … Minor | 0 Mana Cast … Moderate | Minor … Major | Moderate … Monumental | Major … Magnificent | Monumental"
+  },
+  {
+   "b": "Items",
+   "q": "When not Equipped, Spells will have their Tier Raised by One. For Magnificent Spells, they cannot be Cast. … Original | New Tier … Minor | Moderate … Moderate | Major … Major | Monumental … Monumental | Magnificent … Magnificent | Cannot Cast"
+  }
+ ],
+ "reload.more": [
+  {
+   "b": "Items",
+   "q": "Equipping Ammo to an Antiquated Weapon will Cost an Extra +1 AP."
+  },
+  {
+   "b": "Items",
+   "q": "The Max Ammo Capacity of a Modern Weapon will be limited to One."
+  },
+  {
+   "b": "Items",
+   "q": "Energy Weapons will need a 1 Turn Cooldown after using 10 Ammo during a Battle."
+  },
+  {
+   "b": "Items",
+   "q": "Only Ammo earned from Character Creation or created by the Character in possession of this Weapon can be used."
+  }
+ ],
+ "artifact.interactions": [
+  {
+   "b": "Items",
+   "q": "There are a few Unique Interactions that can occur with Artifact of Power."
+  },
+  {
+   "b": "Items",
+   "q": "Dropping to 0 Mana will not revert her back to Civilian Mode. Her Transformation will, however, be Deactivated if Artifact is Unequipped or Destroyed."
+  },
+  {
+   "b": "Items",
+   "q": "Dropping to 0 Mana will not Deactivate Full Mech Mode and Rolls will not Cost Mana. Full Mech Mode will, however, be Deactivated if Artifact is Unequipped or Destroyed regardless of Mana."
+  },
+  {
+   "b": "Items",
+   "q": "Dropping to 0 Mana will not Deactivate their Power Armor and Rolls will not Cost Mana. Power Armor will, however, be Deactivated if Artifact is Unequipped or Destroyed regardless of Mana."
+  },
+  {
+   "b": "Items",
+   "q": "Will be given the Default MM / MR and ability to choose them for Level Up Bonuses. Will lose ability to Spend Mana if Artifact is Unequipped or Destroyed."
+  }
  ]
 }

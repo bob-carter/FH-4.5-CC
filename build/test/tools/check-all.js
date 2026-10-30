@@ -51,7 +51,7 @@ const git = (...a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" }).tr
 
     const g = await run("runAll", "__last");
     const gOk = !g.bad.length && !g.fresh.length && !(g.gone || []).length; if (!gOk) bad++;
-    say(`Goldens: ${g.match} / ${g.total} match` + (g.bad.length ? `; ${g.bad.length} differ: ${g.bad.slice(0, 20).join(", ")}${g.bad.length > 20 ? " …" : ""}` : "") +
+    say(`Goldens: ${g.match} / ${g.total} match` + (g.bad.length ? `; ${g.bad.length} differ: ${g.bad.slice(0, 20).map(x => (x && x.id ? x.id + " (" + x.step + ": " + (x.what || []).join("/") + ")" : x)).join(", ")}${g.bad.length > 20 ? " …" : ""}` : "") +
       (g.fresh.length ? `; ${g.fresh.length} new` : "") + ((g.gone || []).length ? `; ${g.gone.length} gone` : ""));
 
     const it = await run("interactions", "__inter");

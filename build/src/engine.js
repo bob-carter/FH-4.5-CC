@@ -756,7 +756,8 @@ function compute(st) {
     statusOn("Airhead") ||
     (regRule(st, "henshin") && !isTransformed(st) && (!st.forms || st.forms.disableTraits !== false)) ||
     (regRule(st, "downTraitsOff") && st.hp && st.hp["Main Body"] != null && st.hp["Main Body"] <= 0) ||
-    (regRule(st, "mechSuit") && !mechFull(st)); // Transformative Mech Suit: Traits are disabled in Compact Mode   // Undead / Avatar: the Main Body at 0 HP disables their Traits
+    (regRule(st, "mechSuit") && !mechFull(st)) ||
+    artifactLost(st); // Artifact of Power lost (reg/mods-items.js); Transformative Mech Suit: Traits are disabled in Compact Mode   // Undead / Avatar: the Main Body at 0 HP disables their Traits
   // ---- flags first ----
   const F = C.flags;
   F.blank = {};
@@ -926,7 +927,7 @@ function compute(st) {
       }
     }
     for (let L = 2; L <= st.lvl.level; L++) {
-      const u = isMG(st) && !isTransformed(st) ? null : st.lvl.ups[L];
+      const u = (isMG(st) && !isTransformed(st)) || artifactLost(st) ? null : st.lvl.ups[L]; // Artifact of Power lost: no Level Up bonuses
       if (u) {
         const map = { HP: ["HP", 20], MM: ["MM", 50], MR: ["MR", 5], SP: ["SP", 2], HAIRMR: ["HAIRMR", 5] };
         const [k, v] = map[u] || [];
@@ -934,7 +935,7 @@ function compute(st) {
           let vv = v;
           if (F.mundane && (k === "HP" || k === "SP")) vv *= 2;
           if (F.extraX && (k === "MM" || k === "MR")) vv *= 2;
-          if (F.mundane && (k === "MM" || k === "MR")) vv = 0;
+          if (F.mundane && !artifactOwned(st) && (k === "MM" || k === "MR")) vv = 0; // Mundane with an Artifact of Power: MM / MR Level Ups
           add(k, vv, "Level " + L + " upgrade", { lvl: 1 });
         }
       }
@@ -980,6 +981,10 @@ function compute(st) {
       continue;
     }
     if (kind === "virt" && traitsOff && (e.b === "Physical" || e.b === "Magic" || e.b === "BCTrait")) continue;
+    if ((kind === "char" || kind === "virt") && e.b === "Soul" && e.g === "Idios Kosmos" && artifactLost(st)) {
+      C.notes.push(e.n + " disabled (Artifact of Power lost)");
+      continue;
+    }
     if (kind === "bc") {
       if (o.dis) continue;
       if (e.b === "Blessing" && (o.temp ?? o.str) <= 0) continue;
@@ -1008,6 +1013,8 @@ function compute(st) {
       const mx = F.mainX[e.g];
       scale = (key, v) => {
         const p = parseKey(key);
+        // Mundane with an Artifact of Power keeps the default MM / MR (its own ×0 doesn't apply)
+        if (p.op === "*" && (p.k === "MM" || p.k === "MR") && (e.fl || {}).mundane && artifactOwned(st)) return 1;
         if (p.op !== "+") return v;
         let r = v;
         if (mx && e.s === "Main" && (!mx.only || mx.only.includes(p.k))) r *= mx.k;
@@ -1249,7 +1256,7 @@ function compute(st) {
     const mb = g("MMbase");
     R.MMbase = fl(mb.add * dmgF(mb));
     R.HP = sv("HP", R.HPbase);
-    R.MM = F.mundane || F.apparition ? 0 : sv("MM", R.MMbase);
+    R.MM = (F.mundane && !artifactOwned(st)) || F.apparition ? 0 : sv("MM", R.MMbase);
     if (C.mmFixed) R.MM = C.mmFixed.v;
     let mr = sv("MR", 0);
     const mrp = g("MR").mrPct;
@@ -1299,7 +1306,8 @@ function compute(st) {
     if (o.dropped || o.stored || o.hordeGained || (o.eq && noW.has(o.slot))) continue;
     const e = BYKEY[o.key];
     if (!e) continue;
-    weight += (itemProps(e, o).w || 0) * (o.qty || 1) * (typeof greedX === "function" ? greedX(st, o) : 1);
+    weight +=
+      (itemProps(e, o).w || 0) * (o.qty || 1) * (typeof greedX === "function" ? greedX(st, o) : 1) * sizeWeightX(st, o);
   }
   for (const c of st.simpleCloth ? [] : st.clothes) {
     if (c.eq === false) continue;
@@ -1653,6 +1661,10 @@ function computeDice(st, C, F, S) {
   if (F.artifact) {
     combat.forEach(r => (D[r] = 100));
     why.artifact = "Artifact of Power (" + F.artifact + "): ATT/GRA/EVA/ESC/STR d100";
+  }
+  if (artifactLost(st)) {
+    OFFR.concat(["EVA", "ESC", "STR"]).forEach(r => (D[r] = 10));
+    why.artifactLost = "Artifact of Power not equipped: Offensive, Evasion, Escape and Struggle d10";
   }
   if (F.attackD100) {
     D.ATT = 100;

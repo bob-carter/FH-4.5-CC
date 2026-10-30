@@ -1303,6 +1303,7 @@ const infMana = st => !!(st && st.id && st.id.type === "Enemy" && st.enemy && st
 const infTierOver = (st, tier) =>
   infMana(st) && TIERS5.indexOf(tier) > TIERS5.indexOf((ENEMY[st.enemy.cat] || {}).tier); // above its Category's Spell Tier
 function manaHave(st) {
+  if (artifactLost(st) && computeFor(st).flags.mundane) return 0; // Mundane: no Mana to spend once the Artifact of Power is lost
   if (infMana(st)) return 1e9;
   const s = drawSrc(st);
   return (s ? srcMM(s) : 0) + Math.max(0, st.cur.mm | 0);

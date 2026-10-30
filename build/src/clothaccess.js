@@ -247,6 +247,7 @@ const ITEM_AIM_PEN = -20;
 // item.noAim (a value or a function (st, o)): it can't be aimed at (Cufflink; Eyewear under an Enclosed Helmet; loaded Special Ammo)
 const itemNoAim = (st, o) => {
   const n = itemRec(BYKEY[o.key]).noAim;
+  if (sizeNoAim(st, o)) return true; // Size Matters: an unsuitable Shrunken item can't be targeted
   return typeof n === "function" ? !!n(st, o) : !!n;
 };
 // an equipped Unique Item (given by an entry; the Gemstone): Item Proficiency moves the penalty by half Max SP (the holder's when
@@ -332,7 +333,11 @@ function itemAccept(p) {
     ip = itemProps(e, o);
   const own = R && typeof R.itemHit === "function" ? regSafe(R, "itemHit", () => R.itemHit(ST, o, A, p)) : "";
   if (own && own.done) return own.txt;
-  if (p.type === "GRA") return (own && own.txt) || "Grapple on " + itemName(o) + ": no effect";
+  if (p.type === "GRA") {
+    const tk = takeByGrapple(ST, A, o); // a Wearable item at 0 ID is taken (take.js)
+    if (tk) return (own && own.txt ? own.txt + " · " : "") + tk;
+    return (own && own.txt) || "Grapple on " + itemName(o) + ": no effect";
+  }
   const x = (p.imbue || []).reduce((m, n) => m * ((IMBUE[n] && IMBUE[n].itemX) || 1), 1);
   let d = fl((p.dmg | 0) * x);
   if (ip.od == null) return itemName(o) + " has no OD" + (own && own.txt ? " · " + own.txt : "");

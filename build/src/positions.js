@@ -51,6 +51,7 @@ function pileDrop(st, o, why) {
   const g = TABS.includes(st) && groupOf(st),
     i = g ? st.items.indexOf(o) : -1;
   if (i < 0) return null;
+  artifactLeaves(st, o);
   st.items.splice(i, 1);
   o.eq = false;
   delete o.dropped;
@@ -459,7 +460,7 @@ function renderPositions() {
              )}</select><select data-a="placeIn" data-ev="change" data-id="${TAB_ID(s)}" style="width:auto;margin-left:auto">${gOpts.map(([v, l]) => `<option value="${v}" ${v === g.id ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></div>`
        )
        .join("")}
-     ${pileCardHTML(g)}
+     ${pileCardHTML(g)}${g === groupOf(ST) ? takeCardHTML() : ""}
      ${
        ENC.groups.length > 1
          ? `<div class="small" style="margin-top:6px">${ENC.groups
@@ -580,8 +581,9 @@ const POS_ACT = {
       own = x.owner === TAB_ID(ST);
     ST.items.push(o);
     if (!own && ST.id.type === "Enemy" && ST.enemy && ST.enemy.horde) o.hordeGained = 1; // a Horde's gained items weigh nothing and can't be Equipped
-    o.eq = !o.hordeGained;
-    const why = o.hordeGained ? "" : heldAssign(ST, o);
+    if (!own && !o.owner) o.owner = x.owner; // its original owner (reg/mods-items.js)
+    o.eq = !o.hordeGained && !(REG_N && regFirst("equipDeny", ST, o));
+    const why = o.hordeGained || !o.eq ? "" : heldAssign(ST, o);
     if (why) {
       o.eq = false;
       delete o.slot;

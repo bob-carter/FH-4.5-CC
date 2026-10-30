@@ -5,6 +5,11 @@ const ACT = {
     vigilReroll();
     commit();
   },
+  // taking an item from a Defeated character (take.js)
+  takeItem(el) {
+    takeAct(el.dataset.t, el.dataset.id);
+    commit();
+  },
   // Profane: the Challenging Roll against one of its Status Effects (reg/mods-blessed.js)
   profChallenge(el) {
     profChallenge(ST, +el.dataset.i);

@@ -1584,8 +1584,8 @@
    "where": "Held and Wearable items (holds.js, ui_items.js); 0 ID Wearables taken with a Grapple"
   },
   "Base|Wearable|If a Wearable Item has 0 ID, it can be taken from them by Opponents with a Grapple Roll.": {
-   "s": "gap",
-   "why": "Take action (ITEM-MODS-PROPOSAL.md phase 2, user ruling 2026-10-30): the sheet has no way to take an item from someone yet (the earlier 'built' was wrong: found 2026-10-30)"
+   "s": "built",
+   "where": "take.js (the Take action, ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Base|Wearable|All Wearable Items can be Held, but their effects cannot be used unless Equipped as a Wearable.": {
    "s": "built",
@@ -1652,8 +1652,8 @@
    "where": "repairs at a rest for Mana or with Blacksmith / Handyman / Tinker (actions.js, reg)"
   },
   "Base|Body Adornments|Items can be freely taken from Defeated Characters for 1 AP per Item.": {
-   "s": "gap",
-   "why": "Take action (ITEM-MODS-PROPOSAL.md phase 2, user ruling 2026-10-30): the sheet has no way to take an item from someone yet (the earlier 'built' was wrong: found 2026-10-30)"
+   "s": "built",
+   "where": "take.js (the Take action, ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Base|Body Adornments|All Items have Weight to them. There are Six Different Weight Tiers:": {
    "s": "built",
@@ -16755,8 +16755,8 @@
    "where": "modification record (reg/mods.js): Size Matters"
   },
   "Items|Unsuitable Character Effect|Consumables and Pacification Equipment are further affected. Consumable Use is multiplied by 5. Paci": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: Size Matters (Enlarged on a character it doesn't suit): Consumable use ×5 and Pacification Equipment only on Super Giant characters aren't built"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Unsuitable Character Effect|Super Mini Characters are incapable of Equipping Enlarged Items.": {
    "s": "built",
@@ -16771,8 +16771,8 @@
    "where": "modification record (reg/mods.js): Size Matters"
   },
   "Items|Unsuitable Character Effect|Consumables and Pacification Equipment are further negatively affected. Consumables can only be used": {
-   "s": "gap",
-   "why": "hand sample 2026-10-29: Size Matters (Shrunken on a character it doesn't suit): Consumables once only and Pacification Equipment only on Super Mini characters aren't built"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Unsuitable Character Effect|Super Giant Characters are incapable of Equipping Shrunken Items.": {
    "s": "built",
@@ -17035,8 +17035,8 @@
    "where": "modification record (reg/mods.js): Sanctified"
   },
   "Items|(Only One Can Be Chosen)|Indelible | Cannot be Taken from the Character its Equipped to without their permission.": {
-   "s": "gap",
-   "why": "Indelible refuses the Take action (ITEM-MODS-PROPOSAL.md phase 2, user ruling 2026-10-30)"
+   "s": "built",
+   "where": "take.js (the Take action, ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|(Only One Can Be Chosen)|Noble Sacrifice | All Direct and Sexual Damage inflicted on the Body Part it's Equipped to will inst": {
    "s": "built",
@@ -17563,44 +17563,44 @@
    "where": "modification record (reg/mods.js): Reload"
   },
   "Items|Reload|Ammo Extra Damage can be increased by willingly placing any of the following Limitations. Each Limit": {
-   "s": "gap",
-   "why": "Reload: the limitations are only ticked: their doubling of Ammo damage and the limits themselves aren't applied (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Slow Loader|Equipping Ammo to an Antiquated Weapon will Cost an Extra +1 AP.": {
-   "s": "gap",
-   "why": "Reload: the limitations are only ticked: their doubling of Ammo damage and the limits themselves aren't applied (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Limited Ammo Capacity|The Max Ammo Capacity of a Modern Weapon will be limited to One.": {
-   "s": "gap",
-   "why": "Reload: the limitations are only ticked: their doubling of Ammo damage and the limits themselves aren't applied (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Overheated|Energy Weapons will need a 1 Turn Cooldown after using 10 Ammo during a Battle.": {
-   "s": "gap",
-   "why": "Reload: the limitations are only ticked: their doubling of Ammo damage and the limits themselves aren't applied (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|No Traits|Traits or Imbued Elementals on Ammo will not be taken account of.": {
    "s": "gap",
-   "why": "Reload: the limitations are only ticked: their doubling of Ammo damage and the limits themselves aren't applied (Items read claim by claim, 2026-10-29)"
+   "why": "Reload: No Traits: the Ammo's own Traits / imbued Elementals still count (not built in phase 2)"
   },
   "Items|Limited Attacks|All Physical Attacks from Weapon must expend Ammo.": {
-   "s": "gap",
-   "why": "Reload: the limitations are only ticked: their doubling of Ammo damage and the limits themselves aren't applied (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Restricted Range|Only Far or Distant Physical Attacks can be performed with Weapon.": {
-   "s": "gap",
-   "why": "Reload: the limitations are only ticked: their doubling of Ammo damage and the limits themselves aren't applied (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|One of a Kind|Only Ammo earned from Character Creation or created by the Character in possession of this Weapon ca": {
-   "s": "gap",
-   "why": "Reload: the limitations are only ticked: their doubling of Ammo damage and the limits themselves aren't applied (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Sentimental Memento|Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item.": {
    "s": "built",
    "where": "modification record (reg/mods.js): Sentimental Memento"
   },
   "Items|Sentimental Memento|This Item has great emotional significance to the Character. This emotional weight has created a spe": {
-   "s": "gap",
-   "why": "Sentimental Memento: only its owner using the item isn't enforced (description only) (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Sentimental Memento|Only One Item can be a Sentimental Memento during Character Creation.": {
    "s": "built",
@@ -17611,60 +17611,60 @@
    "where": "modification record (reg/mods.js): Magick Foci"
   },
   "Items|Magick Foci|By Equipping this Item adapted at channeling Spells, the Tier of All Spells Cast will be Lowered by ": {
-   "s": "gap",
-   "why": "Magick Foci: description only: the Spell Tier lowered by one while equipped (and raised when not) isn't applied (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Magick Foci|Original | New Tier": {
-   "s": "gap",
-   "why": "Magick Foci: description only: the Spell Tier lowered by one while equipped (and raised when not) isn't applied (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Magick Foci|Minor | 0 Mana Cast": {
-   "s": "gap",
-   "why": "Magick Foci: description only: the Spell Tier lowered by one while equipped (and raised when not) isn't applied (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Magick Foci|Moderate | Minor": {
-   "s": "gap",
-   "why": "Magick Foci: description only: the Spell Tier lowered by one while equipped (and raised when not) isn't applied (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Magick Foci|Major | Moderate": {
-   "s": "gap",
-   "why": "Magick Foci: description only: the Spell Tier lowered by one while equipped (and raised when not) isn't applied (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Magick Foci|Monumental | Major": {
-   "s": "gap",
-   "why": "Magick Foci: description only: the Spell Tier lowered by one while equipped (and raised when not) isn't applied (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Magick Foci|Magnificent | Monumental": {
-   "s": "gap",
-   "why": "Magick Foci: description only: the Spell Tier lowered by one while equipped (and raised when not) isn't applied (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Magick Foci|When not Equipped, Spells will have their Tier Raised by One. For Magnificent Spells, they cannot be": {
-   "s": "gap",
-   "why": "Magick Foci: description only: the Spell Tier lowered by one while equipped (and raised when not) isn't applied (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Magick Foci|Original | New Tier #2": {
-   "s": "gap",
-   "why": "Magick Foci: description only: the Spell Tier lowered by one while equipped (and raised when not) isn't applied (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Magick Foci|Minor | Moderate": {
-   "s": "gap",
-   "why": "Magick Foci: description only: the Spell Tier lowered by one while equipped (and raised when not) isn't applied (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Magick Foci|Moderate | Major": {
-   "s": "gap",
-   "why": "Magick Foci: description only: the Spell Tier lowered by one while equipped (and raised when not) isn't applied (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Magick Foci|Major | Monumental": {
-   "s": "gap",
-   "why": "Magick Foci: description only: the Spell Tier lowered by one while equipped (and raised when not) isn't applied (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Magick Foci|Monumental | Magnificent": {
-   "s": "gap",
-   "why": "Magick Foci: description only: the Spell Tier lowered by one while equipped (and raised when not) isn't applied (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Magick Foci|Magnificent | Cannot Cast": {
-   "s": "gap",
-   "why": "Magick Foci: description only: the Spell Tier lowered by one while equipped (and raised when not) isn't applied (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Magick Foci|Only One Item can be given Magick Foci during Character Creation. Only affects the Original Owner.": {
    "s": "built",
@@ -17931,36 +17931,36 @@
    "where": "modification record (reg/mods.js): Artifact of Power"
   },
   "Items|Artifact of Power|If their Artifact is ever Unequipped or Destroyed, they will suffer the following limitations:": {
-   "s": "gap",
-   "why": "Artifact of Power: only the d100 dice while equipped apply: the limitations when unequipped or destroyed and its interactions (Magical Girl, Full Mech, Power Armor, Mana) aren't built (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Artifact of Power|- All Spells, Traits, Idios Kosmos Soul Characteristics and Level Up Bonuses are Disabled.": {
-   "s": "gap",
-   "why": "Artifact of Power: only the d100 dice while equipped apply: the limitations when unequipped or destroyed and its interactions (Magical Girl, Full Mech, Power Armor, Mana) aren't built (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Artifact of Power|- All Offensive, Evasion, Escape, and Struggle Rolls are limited to a 10 Sided Dice.": {
-   "s": "gap",
-   "why": "Artifact of Power: only the d100 dice while equipped apply: the limitations when unequipped or destroyed and its interactions (Magical Girl, Full Mech, Power Armor, Mana) aren't built (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Artifact of Power|There are a few Unique Interactions that can occur with Artifact of Power.": {
-   "s": "gap",
-   "why": "Artifact of Power: only the d100 dice while equipped apply: the limitations when unequipped or destroyed and its interactions (Magical Girl, Full Mech, Power Armor, Mana) aren't built (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Magical Girl Transformation|Dropping to 0 Mana will not revert her back to Civilian Mode. Her Transformation will, however, be D": {
-   "s": "gap",
-   "why": "Artifact of Power: only the d100 dice while equipped apply: the limitations when unequipped or destroyed and its interactions (Magical Girl, Full Mech, Power Armor, Mana) aren't built (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Transformative Mech Suit|Dropping to 0 Mana will not Deactivate Full Mech Mode and Rolls will not Cost Mana. Full Mech Mode w": {
-   "s": "gap",
-   "why": "Artifact of Power: only the d100 dice while equipped apply: the limitations when unequipped or destroyed and its interactions (Magical Girl, Full Mech, Power Armor, Mana) aren't built (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Power Armor Upgrade|Dropping to 0 Mana will not Deactivate their Power Armor and Rolls will not Cost Mana. Power Armor w": {
-   "s": "gap",
-   "why": "Artifact of Power: only the d100 dice while equipped apply: the limitations when unequipped or destroyed and its interactions (Magical Girl, Full Mech, Power Armor, Mana) aren't built (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Mundane|Will be given the Default MM / MR and ability to choose them for Level Up Bonuses. Will lose ability": {
-   "s": "gap",
-   "why": "Artifact of Power: only the d100 dice while equipped apply: the limitations when unequipped or destroyed and its interactions (Magical Girl, Full Mech, Power Armor, Mana) aren't built (Items read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Mundane|Only One Item can be given Artifact of Power during Character Creation. Only affects the Original Ow": {
    "s": "built",

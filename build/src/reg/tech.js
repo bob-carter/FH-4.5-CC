@@ -98,6 +98,7 @@ function techSpend(st, n, why) {
 }
 // a battery at 0: Full Mech drops to Compact Mode, Power Armor deactivates
 function techShutdown(st, notes) {
+  if (artifactHeld(st)) return; // Artifact of Power: 0 Mana doesn't shut them down
   if (mechFull(st) && !(mechBat(st) > 0)) {
     const w = mechPwrName(st);
     mechRec(st).tier = 0;
@@ -111,7 +112,7 @@ function techShutdown(st, notes) {
 }
 // a roll or a move with Tech running
 function techCharge(st, what) {
-  if (!techOn(st)) return "";
+  if (!techOn(st) || artifactHeld(st)) return ""; // Artifact of Power: rolls cost no battery Mana
   const n = mechFull(st) ? 10 : 5,
     N = [];
   const ok = techSpend(st, n, what);
