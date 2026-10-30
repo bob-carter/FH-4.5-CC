@@ -1,0 +1,856 @@
+function doSensRoll(extra, label) {
+  const R = ST.roll,
+    zone = R.zone || "P";
+  const forcedBy = ST.cur.sensFrom;
+  delete ST.cur.sensFrom;
+  const ct = auto("corrTrack");
+  if (forcedBy && ct) ST.cur.lastSensFrom = forcedBy; // an opponent's roll (encounter.js incAccept)
+  if (bondSensRedirect(label, zone, extra)) {
+    R.lastS = { total: 0, calc: "redirected", dmg: 0 };
+    return;
+  }
+  {
+    const sk = bcSensSkip(label);
+    if (sk) {
+      R.lastS = { total: 0, calc: sk, dmg: 0 };
+      log("Poise", sk);
+      return;
+    }
+  }
+  const dice = R.sovr ? +R.sovrD || 1 : C.dice.SEN;
+  const raw = R.best2 ? Math.max(rnd(dice), rnd(dice)) : rnd(dice),
+    nat = raw === 100 && dice >= 100;
+  delete R.best2;
+  const sa = C.sen.SEN,
+    sz = C.sen[SENKEY[zone]] || { add: 0, list: [] };
+  const factor = sa.factor;
+  const cp = R.cloth === "auto" ? clothPenaltyFor(C, zone) : { v: +R.cloth, txt: "manual" };
+  const sit = +R.sit2 || 0,
+    ex = extra || 0;
+  const nn = ST.cur.noNegSens;
+  delete ST.cur.noNegSens;
+  const pos = L => L.filter(c => c.op === "+" && +c.v > 0).reduce((a, c) => a + +c.v, 0);
+  let total = nn
+    ? Math.max(
+        1,
+        fl(raw * Math.max(1, factor)) + pos(sa.list) + pos(sz.list) + Math.max(0, cp.v) + Math.max(0, sit) + ex
+      )
+    : Math.max(1, fl(raw * factor) + sa.add + sz.add + cp.v + sit + ex);
+  if (ST.cur.sensFixed) total = ST.cur.sensFixed;
+  if (ST.cur.sensCut) {
+    total = Math.max(1, fl(total * (1 - ST.cur.sensCut)));
+    delete ST.cur.sensCut;
+  }
+  const b = band(total);
+  const hole = holeFor(zone),
+    stg = hole ? ST.pen[hole] : 0,
+    pm = hole === "Nipples" ? NIP_PEN_MULT[stg] : PEN_MULT[stg];
+  let ppF = C.pp[zone] ? C.pp[zone].f : 1;
+  const ppNotes = [];
+  const mainDead = C.parts.some(p => p.n === "Main Body") && C.hpOf("Main Body") <= 0 && ST.id.type === "Heroine";
+  if (mainDead) {
+    ppF = ppF > 1 ? ppF + 2 : 2;
+    ppNotes.push("Main Body 0 HP: PP gained ×2");
+  }
+  const sexX = C.flags.sexX || 1;
+  const ignore = superActive() || !!fxFlag(ST, "numb");
+  const genit = ST.id.genitals;
+  let row,
+    chart = "General",
+    mana = 0,
+    effect = "";
+  if (total <= 50) {
+    row = GEN_CHART.find(r => total <= r[0]);
+    mana = row[2];
+    effect = row[3];
+  } else if (zone === "CK" || genit === "Cock") {
+    row = COCK_CHART.find(r => total <= r[0]);
+    chart = "Cock";
+    mana = 0;
+    effect = row[3] + " · if ejaculating: Mana −" + row[2] + " · " + row[4];
+  } else {
+    row = PUSSY_CHART.find(r => total <= r[0]);
+    chart = "Pussy";
+    mana = row[2];
+    effect = row[3];
+  }
+  const bcMid = bcSensMid(total, zone, chart, label);
+  if (!(zone === "N" || zone === "CT")) delete ST.cur.bloomX;
+  let pp = ST.cur.sensNoPP
+    ? 0
+    : fl(PLEASURE[zone][b] * ppF * pm * (+R.ppMult || 1) * sexX * (ST.cur.sensMul ?? 1) * (ST.cur.ppX || 1));
+  let manaLoss = fl(mana * pm * sexX * (zone === "P" && C.flags.pussyDmgX ? 2 : 1));
+  let dmg = SEXDMG[b] * pm * sexX;
+  if (C.flags.sensDmgHalf) dmg = fl(dmg / 2);
+  if (C.flags.dmgTakenHalf) dmg = fl(dmg / 2);
+  if (C.flags.dmgTakenX) dmg *= 2;
+  if (zone === "P" && C.flags.pussyDmgX) dmg *= 2;
+  dmg *= (ST.cur.sensMul ?? 1) * (ST.cur.sexDmgX ?? 1);
+  delete ST.cur.sensMul;
+  delete ST.cur.sexDmgX;
+  delete ST.cur.ppX;
+  manaLoss *= ST.cur.manaX ?? 1;
+  delete ST.cur.manaX;
+  const lewdHeal = !!ST.cur.lewdHeal;
+  let healTxt = "";
+  if (ST.cur.lewdHeal) {
+    delete ST.cur.lewdHeal;
+    const mp = C.parts.find(p => p.n === "Main Body") ? "Main Body" : "Head",
+      hx = 10 * dmg,
+      mx = 10 * manaLoss;
+    ST.hp[mp] = Math.min(C.maxOf(mp), C.hpOf(mp) + hx);
+    ST.cur.mm = Math.min(C.stats.MM, ST.cur.mm + mx);
+    healTxt = "Lewd Healing: +" + hx + " HP, +" + mx + " Mana instead of damage (×10)";
+    dmg = 0;
+    manaLoss = 0;
+  }
+  let numbTxt = "";
+  if (fxFlag(ST, "numb")) {
+    numbTxt = fxNumb(manaLoss, dmg);
+  }
+  if (ignore) {
+    manaLoss = 0;
+    dmg = 0;
+  }
+  const applied = [];
+  if (numbTxt) applied.push(numbTxt);
+  if (healTxt) applied.push(healTxt);
+  {
+    const so = sensOrgasm(total);
+    if (so) applied.push(so);
+  }
+  if (auto("sensPP")) {
+    const before = ST.cur.pp;
+    ST.cur.pp = Math.min(C.ppMax, ST.cur.pp + pp);
+    applied.push("PP " + before + "→" + ST.cur.pp);
+    if (ct && ST.cur.pp >= 1000) ST.cur.hit1000 = 1;
+    if (ct && forcedBy && ST.cur.pp > before) {
+      ST.cur.forcedPP = (ST.cur.forcedPP | 0) + (ST.cur.pp - before);
+      while (ST.cur.forcedPP >= 200) {
+        ST.cur.forcedPP -= 200;
+        const c = corrEvent(ST, 1, "200 PP forced by an opponent");
+        if (c) applied.push(c.slice(3));
+      }
+    }
+  }
+  if (auto("sensMana") && manaLoss) {
+    const left = gemDrain(manaLoss);
+    ST.cur.mm = Math.max(0, ST.cur.mm - left);
+    applied.push("Mana −" + manaLoss + (left < manaLoss ? " (" + (manaLoss - left) + " from the Gemstone)" : ""));
+  }
+  if ((zone === "B" || zone === "N") && !ignore) {
+    const ls = lactSpray(ST, C);
+    if (ls) applied.push(ls);
+  } else {
+    delete ST.cur.lactX;
+    delete ST.cur.mjX;
+  }
+  const gab = auto("sensDmg") && dmg ? gemAbsorb(dmg, zone) : null;
+  if (gab) {
+    applied.push(gab);
+    dmg = 0;
+  }
+  if (auto("sensDmg") && dmg) {
+    const mp = C.parts.find(p => p.n === "Main Body") ? "Main Body" : "Head";
+    ST.hp[mp] = Math.max(0, C.hpOf(mp) - dmg);
+    applied.push(mp + " −" + dmg + " HP");
+    if (ct) ST.cur.sexHit = 1;
+  }
+  ST.cur.sensThisTurn++;
+  // temporary penalties & prompts
+  const T = (name, mods, o) => {
+    mods = bcPenalty(mods, total);
+    if (lewdHeal && mods)
+      mods = Object.fromEntries(Object.entries(mods).map(([k, v]) => [k, typeof v === "number" && v < 0 ? -v : v])); // Lewd Healing: subtractive modifiers become additive
+    if (mods && auto("sensTemp") && !ignore)
+      ST.temps.push(Object.assign({ id: uid(), name, src: "Sensitivity " + total, mods, fromSens: 1 }, o));
+  };
+  const name = row[1];
+  consumeNext(["SEN"].concat(Object.values(SENKEY)));
+  if (nat) {
+    addStatus("Surrender");
+    if (auto("sensMana")) ST.cur.mm = 0;
+    prompt_(
+      "Surrender",
+      "Natural 100! The character becomes an obedient slave (Mana −9999) until a Resistance Roll of 90+.",
+      [{ label: "Roll Resistance (90+)", fn: "resist90" }]
+    );
+  }
+  if (chart === "General") {
+    if (total >= 36 && total <= 40) T(name, { SEN: 5 }, { next: true });
+    if (total >= 41 && total <= 45) T(name, { SEN: 10 }, { next: true });
+    if (total >= 46) T(name, { SEN: 15 }, { next: true });
+  }
+  if (chart === "Pussy" && !ignore && !bcWombHold(name, total)) {
+    if (name === "Intense Orgasm") T(name, { C5: -5 }, { turns: 1 });
+    if (name === "Full Body Orgasm") T(name, { C5: -15 }, { turns: 1 });
+    if (name === "Ahegao") addStatus("Ahegao");
+    if (name === "Mindbreak") addStatus("Mindbreak");
+    if (name === "Orgasm")
+      prompt_("Orgasm", "Roll another Sensitivity dice.", [{ label: "Roll follow-up", fn: "sensAgain", cls: "alt" }]);
+    if (name === "Multiple Orgasms")
+      prompt_("Multiple Orgasms", "Roll three Sensitivity dice with a −10 modifier.", [
+        { label: "Roll 3 × (−10)", fn: "sensThree", cls: "alt" }
+      ]);
+    if (name === "Squirting Orgasm")
+      prompt_("Squirting Orgasm", "Roll a d50: the number is extra Mana lost.", [
+        { label: "Roll d50 Mana loss", fn: "squirt", cls: "alt" }
+      ]);
+    if (/Convulsions|Contraction/.test(name)) effect += " (note for the opponent)";
+  }
+  if (chart === "Cock" && !ignore) {
+    if (ST.cur.pp >= 400 || zone === "CK")
+      prompt_(
+        "Ejaculation check",
+        (zone === "CK"
+          ? "Forced Direct: ejaculates if the opponent's roll was in the " +
+            quickShotRow(COCK_CHART.indexOf(row))[3] +
+            (regRule(ST, "quickShot") ? " (Quick Shot)" : "") +
+            (ST.ejac.bonus ? " (+" + ST.ejac.bonus + "% from earlier failures)" : "") +
+            ejacHoleNote(ST)
+          : "Forced Indirect: ejaculates if the triggering roll was in the opponent's top 20%") +
+          ". Did they ejaculate?",
+        [
+          { label: "Ejaculated", fn: "ejacForced", arg: zone === "CK" ? COCK_CHART.indexOf(row) : -1, cls: "primary" },
+          { label: "No ejaculation", fn: "ejacNo", arg: zone === "CK" ? COCK_CHART.indexOf(row) : -1 }
+        ]
+      );
+  }
+  if (genit === "Both" && chart === "Pussy" && ST.cur.pp >= 400 && !ignore)
+    prompt_(
+      "Ejaculation check (Forced Indirect)",
+      "51+ result not targeting the Cock: ejaculates if the triggering roll was in the opponent's top 20%.",
+      [
+        { label: "Ejaculated", fn: "ejacForced", arg: -1, cls: "primary" },
+        { label: "No", fn: "ejacNo", arg: -1 }
+      ]
+    );
+  if (total >= 56 && chart !== "Cock") {
+    ST.orgasms++;
+    if (ct) ST.cur.orgBattle = 1;
+    {
+      const sb = sustainBreak(ST, "Orgasm");
+    }
+    if (ct && forcedBy) {
+      const c =
+        corrEvent(ST, 1, "forced to Orgasm") + corrEvent(tabOf(forcedBy), 1, "forced " + tabName(ST) + " to Orgasm");
+      if (c) applied.push(c.slice(3));
+    }
+    const held = heldItems(),
+      hn = held.map(o => o.label || BYKEY[o.key].n).join(", ");
+    // Orgasm: drop the Held items and −800 PP; automatic with Automation "Orgasms handle themselves", otherwise a prompt that always offers the PP reduction
+    if (auto("orgasmAuto")) {
+      if (held.length) PROMPT_FN.dropHeld();
+      PROMPT_FN.ppMinus800();
+      orgasmNotice(ST, "Orgasm (" + total + ")" + (held.length ? ": dropped " + hn : "") + ", PP −800");
+    } else {
+      prompt_(
+        "Orgasm (56+)",
+        "Drop all equipped Held items" +
+          (held.length ? " (" + hn + ")" : " (none equipped)") +
+          " and reduce PP by 800.",
+        held.length
+          ? [
+              { label: "Drop held items and reduce PP by 800", fn: "orgasmBoth", cls: "primary" },
+              { label: "Drop held items only", fn: "dropHeld" },
+              { label: "Reduce PP by 800 only", fn: "ppMinus800" }
+            ]
+          : [
+              { label: "Reduce PP by 800", fn: "ppMinus800", cls: "primary" },
+              { label: "Not now", fn: "none" }
+            ]
+      );
+      orgasmNotice(ST, "Orgasm (" + total + ")");
+    }
+  }
+  if (ST.cur.sensThisTurn >= 2 && total >= 26) effect += " · Neutral Actions disabled 1 turn";
+  if (ST.cur.sensThisTurn >= 4 && total >= 51) effect += " · Offensive Actions disabled 1 turn";
+  delete ST.cur.bloomX;
+  delete ST.cur.barPenX;
+  if (bcMid) effect += " · " + bcMid;
+  {
+    const fb = bondSensSpread(total, manaLoss);
+    if (fb) effect += " · " + fb;
+  }
+  {
+    const bp = bcSensPost(total, chart, label);
+    if (bp) effect += " · " + bp;
+  }
+  const calc = `d${dice} → ${raw}${factor !== 1 ? " " + factorTxt(factor) + " = " + fl(raw * factor) : ""}${sa.add ? "  " + sgn(sa.add) + " SEN" : ""}${sz.add ? "  " + sgn(sz.add) + " " + ZONENAME[zone] : ""}${cp.v ? "  " + sgn(cp.v) + " clothing" : ""}${sit ? "  " + sgn(sit) + " situational" : ""}${ex ? "  " + sgn(ex) + " " + (label || "extra") : ""} = ${total}${nat ? " (NATURAL 100)" : ""}
+${chart} chart ${total > 50 ? "(51+)" : ""}: ${name}${effect ? " — " + effect : ""}
+PP:   ${PLEASURE[zone][b]} (${ZONENAME[zone] || zone} band ${["1–10", "11–25", "26–50", "51–75", "76+"][b]})${ppF !== 1 ? " ×" + ppF + " PP mods" : ""}${pm !== 1 ? " ×" + pm + " " + hole + " stage " + stg : ""}${(+R.ppMult || 1) !== 1 ? " ×" + R.ppMult + " mult" : ""}${sexX !== 1 ? " ×" + sexX : ""} = +${pp}
+Mana: −${manaLoss}${pm !== 1 && mana ? " (×" + pm + " " + hole + " stage)" : ""}   Damage: ${dmg}${pm !== 1 && dmg ? " (×" + pm + " " + hole + " stage)" : ""}${ignore ? " (ignored: Super Mode / Heart Knight)" : ""}
+${applied.length ? "Applied: " + applied.join(" · ") : "(nothing auto-applied)"}`;
+  R.lastS = { total, calc, zone };
+  R.lastS.summary = rollSummary({
+    title: "Sensitivity Roll · " + (ZONENAME[zone] || zone) + (label ? " (" + label + ")" : ""),
+    dice,
+    raw,
+    flat: sa.list
+      .concat(sz.list)
+      .filter(c => c.op === "+" && c.v)
+      .map(c => c.src + " " + sgn(c.v))
+      .concat(
+        cp.v ? ["Clothing (" + cp.txt + ") " + sgn(cp.v)] : [],
+        sit ? ["Situational " + sgn(sit)] : [],
+        ex ? [(label || "Extra") + " " + sgn(ex)] : []
+      ),
+    flatTotal: sa.add + sz.add + cp.v + sit + ex,
+    mult: sa.list
+      .concat(sz.list)
+      .filter(c => c.op !== "+")
+      .map(c => c.src + " " + (c.op === "*" ? "×" + c.v : "÷" + c.v)),
+    factor,
+    total,
+    extra: [
+      chart + " chart: " + name,
+      "+" + pp + " PP",
+      "−" + manaLoss + " Mana",
+      dmg ? dmg + " damage" : "",
+      nat ? "NATURAL 100" : ""
+    ]
+      .filter(Boolean)
+      .join(" · ")
+  });
+  log(
+    "Sensitivity · " + (ZONENAME[zone] || zone) + (label ? " (" + label + ")" : ""),
+    `d${dice}=${raw} → ${total} ${name} · +${pp} PP${sensX(pp, PLEASURE[zone][b])}, −${manaLoss} MM${sensX(manaLoss, mana)}, −${dmg} HP${sensX(dmg, SEXDMG[b])}${nat ? " · NATURAL 100" : ""}`,
+    [
+      rollBreakdown(sa.list),
+      rollBreakdown(sz.list),
+      cp.v ? sgn(cp.v) + " " + cp.txt : "",
+      sit ? sgn(sit) + " situational" : "",
+      ex ? sgn(ex) + " " + (label || "") : "",
+      pm !== 1 ? hole + " Stage " + stg + ": PP, Mana loss and damage ×" + pm + "" : "",
+      ppNotes.join(", "),
+      (+R.ppMult || 1) !== 1 ? "PP multiplier: PP gained ×" + R.ppMult + "" : "",
+      sexX !== 1 ? "PP, Mana loss and damage ×" + sexX + "" : "",
+      R.sovr ? "dice override d" + dice : "dice " + C.dice.why.sen
+    ]
+      .filter(Boolean)
+      .join("\n"),
+    total >= 56 ? "orgasm" : ""
+  );
+  if (ST.log[0]) ST.log[0].rt = "SEN";
+}
+function superActive() {
+  const o = ST.chars.find(o => BYKEY[o.key] && BYKEY[o.key].n === "Super Mode Transformation" && o.on !== false);
+  if (o && (o.c || {})["Super Mode active (d100, ×2 rolls/BPD/SD/MR/AP)"]) return true;
+  return false;
+}
+function heldItems() {
+  return ST.items.filter(o => o.eq && !o.dropped && BYKEY[o.key] && itemProps(BYKEY[o.key], o).held);
+}
+function addStatus(n, turns) {
+  if (ST.status.some(s => s.name === n)) return;
+  const d = STATUS[n];
+  if (d && d.t === "Physical" && fxFlag(ST, "noPhysStatus")) {
+    log("Mana Cocoon", n + " prevented");
+    return;
+  }
+  statusHook(ST, n);
+  if (n === "Bleed" && fxFlag(ST, "clot")) {
+    log("Clot", "Bleed prevented");
+    return;
+  }
+  if (d && d.t === "Special" && fxFlag(ST, "stillness")) {
+    log("Stillness", n + " prevented");
+    return;
+  }
+  sustainBreak(ST, "afflicted with " + n);
+  if (d && d.t === "Special" && regRule(ST, "noSpecialStatus")) {
+    log("Shining Spirit", n + " blocked (immune to Special Status Effects)");
+    return;
+  }
+  ST.status.push({ name: n, turns: turns !== undefined ? turns : d && d.turns != null ? d.turns : null });
+}
+function climax() {
+  const before = ST.cur.pp;
+  ST.cur.pp = Math.max(0, ST.cur.pp - 800);
+  ST.orgasms++;
+  if (auto("corrTrack")) ST.cur.orgBattle = 1;
+  orgasmNotice(ST, "Climax: PP " + before + " → " + ST.cur.pp);
+  log(
+    "Climax",
+    "PP " + before + " → " + ST.cur.pp + " · Orgasm logged (#" + ST.orgasms + " this battle)",
+    "",
+    "orgasm"
+  );
+  const held = heldItems();
+  prompt_(
+    "Climax",
+    "Orgasm logged. Drop all equipped Held items" +
+      (held.length ? " (" + held.map(o => o.label || BYKEY[o.key].n).join(", ") + ")?" : "? (none equipped)"),
+    held.length
+      ? [
+          { label: "Drop held items", fn: "dropHeld", cls: "primary" },
+          { label: "Keep (GM ruling)", fn: "noop" }
+        ]
+      : []
+  );
+}
+// Refractory Period after an Ejaculation: 1 turn, +1 for each owned entry with the rule refractoryPlus (they stack); none
+// with noEjacDelay (Firehose)
+const refractoryTurns = st =>
+  regRule(st, "noEjacDelay") ? 0 : 1 + regOwned(st).filter(([, , R]) => R.rules && R.rules.refractoryPlus).length;
+const PROMPT_FN = {
+  noop() {},
+  statusShake(a) {
+    statusShake(a);
+  },
+  sensAgain() {
+    doSensRoll(0, "Orgasm follow-up");
+  },
+  sensThree() {
+    for (let i = 0; i < 3; i++) {
+      compute_();
+      doSensRoll(-10, "Multiple Orgasms " + (i + 1) + "/3");
+    }
+  },
+  squirt() {
+    const r = rnd(50);
+    if (auto("sensMana")) ST.cur.mm = Math.max(0, ST.cur.mm - r);
+    log("Squirting Orgasm", "d50 = " + r + " extra Mana lost" + (auto("sensMana") ? " (applied)" : ""));
+  },
+  dropHeld() {
+    const h = heldItems();
+    h.forEach(o => {
+      o.eq = false;
+      o.dropped = true;
+      itemEvent(ST, o, "dropped");
+    });
+    log("Dropped held items", h.map(o => o.label || BYKEY[o.key].n).join(", ") || "none");
+  },
+  ppMinus800() {
+    const b = ST.cur.pp;
+    ST.cur.pp = Math.max(0, ST.cur.pp - 800);
+    log("Orgasm Pleasure Reduction", "PP " + b + " → " + ST.cur.pp);
+  },
+  orgasmBoth() {
+    PROMPT_FN.dropHeld();
+    PROMPT_FN.ppMinus800();
+  },
+  ejacForced(i) {
+    sustainBreak(ST, "Forced Ejaculation");
+    if (auto("corrTrack")) ST.cur.orgBattle = 1;
+    {
+      const by = tabOf(ST.cur.lastSensFrom),
+        c =
+          corrEvent(ST, 1, "forced to Ejaculate") +
+          (by && by !== ST ? corrEvent(by, 1, "forced " + tabName(ST) + " to Ejaculate") : "");
+      if (c) log("Corruption", c.slice(3));
+    }
+    const heldX = regRule(ST, "longEjacDelay") && (ST.ejac.delays | 0) > 3 ? 2 : 1;
+    {
+      const ch = cumHook(ST);
+      if (ch) log("Semen", ch.slice(3));
+    }
+    const row = i >= 0 ? COCK_CHART[i] : null;
+    const mana = row ? quickShotRow(i)[2] : 100;
+    if (auto("sensMana")) ST.cur.mm = Math.max(0, ST.cur.mm - bcEjacMana(ST, mana * (C.flags.ejacX || 1) * heldX));
+    {
+      const be = bcEjac(ST, true);
+      if (be) log("Curses", be);
+    }
+    {
+      const iv = invigCum(ST, true, mana * (C.flags.ejacX || 1));
+      if (iv) log("Invigorating Cum", iv);
+    }
+    const b = ST.cur.pp;
+    ST.cur.pp = Math.max(0, ST.cur.pp - 800);
+    ST.ejac.refractory = refractoryTurns(ST);
+    ST.ejac.bonus = 0;
+    ST.ejac.delays = 0;
+    ST.orgasms++;
+    if (row) {
+      if (row[1] === "Ejaculation")
+        ST.temps.push({ id: uid(), name: "Ejaculation", src: "Cock chart", mods: { C5: -15 }, turns: 1, fromSens: 1 });
+      if (row[1] === "Exhausting Ejaculation")
+        ST.temps.push({
+          id: uid(),
+          name: "Exhausting Ejaculation",
+          src: "Cock chart",
+          mods: { C5: -30 },
+          turns: 1,
+          fromSens: 1
+        });
+      if (row[1] === "Multiple Ejaculations")
+        prompt_("Multiple Ejaculations", "Roll three Sensitivity dice with a −10 modifier.", [
+          { label: "Roll 3 × (−10)", fn: "sensThree", cls: "alt" }
+        ]);
+      if (row[1] === "Ahegao") addStatus("Ahegao");
+      if (row[1] === "Mindbreak") addStatus("Mindbreak");
+    } else
+      ST.temps.push({
+        id: uid(),
+        name: "Forced Indirect Ejaculation",
+        src: "Sensitivity",
+        mods: { C5: -15 },
+        turns: 1,
+        fromSens: 1
+      });
+    log(
+      "Forced Ejaculation",
+      "Mana −" +
+        mana * (C.flags.ejacX || 1) * heldX +
+        (heldX > 1 ? " (held past 3 Delays: ×2)" : "") +
+        " · PP " +
+        b +
+        " → " +
+        ST.cur.pp +
+        " · Refractory " +
+        ST.ejac.refractory +
+        " turn(s)",
+      "",
+      "orgasm"
+    );
+    PROMPT_FN.askDrop();
+  },
+  ejacNo(i) {
+    if (i >= 0 && i < 4) {
+      ST.ejac.bonus = [20, 40, 60, 80][i];
+      log("No ejaculation", "Ejaculation chance +" + ST.ejac.bonus + "% next attempt");
+    }
+  },
+  askDrop() {
+    const held = heldItems();
+    if (held.length)
+      prompt_("Ejaculation", "Drop all equipped Held items?", [
+        { label: "Drop held items", fn: "dropHeld", cls: "primary" }
+      ]);
+  },
+  resist90() {
+    const r = rnd(100),
+      tot = clamp(r + C.rolls.RES.add, 1, 100);
+    log(
+      "Resistance vs Surrender",
+      "d100=" + r + " → " + tot + (tot >= 90 ? " · regains senses ✓" : " · still obedient"),
+      rollBreakdown(C.rolls.RES.list)
+    );
+    if (tot >= 90) ST.status = ST.status.filter(s => s.name !== "Surrender");
+  },
+  chaOK() {
+    log("Chastity Barrier held", "5 True Damage to the attacking body part / equipment");
+  },
+  chaFail() {
+    const o = ST.chars.find(o => BYKEY[o.key] && BYKEY[o.key].n === "Chastity Barrier");
+    if (o) {
+      o.fails = (o.fails | 0) + 1;
+      log(
+        "Chastity Barrier degraded",
+        o.fails >= 5
+          ? "Destroyed after 5 failures"
+          : "Fails: " + o.fails + " → d" + [100, 75, 50, 25, 10][o.fails] + " · repair cost " + o.fails * 100 + " Mana"
+      );
+    }
+  },
+  restHalf() {
+    rest(0.5, "Short Rest (½)");
+  },
+  restQuarter() {
+    rest(0.25, "Short Rest (¼)");
+  },
+  restNone() {
+    log("Short Rest", "No recovery");
+  },
+  restRoll(n) {
+    const r = rnd(n);
+    if (n !== 4 && r > 4 && regRule(ST, "alert") && rollCheck(ST, "STR", 50, "Alert")) {
+      log("Alert", "Enemy Territory result " + r + " ignored (Struggle 50+)");
+      rest(0.25, "Short Rest (¼)");
+      commit();
+      return;
+    }
+    const T =
+      n === 4
+        ? ["A peaceful Rest: half", "Too risky: quarter", "No time to Rest", "Enemy stumbles upon them: Battle!"]
+        : [
+            "Safe place: half",
+            "Quick breather: quarter",
+            "No opportunity to stop",
+            "Immediately discovered: Battle!",
+            "Opportunist Enemies: start Battle with two limbs Bound",
+            "Sneaky Enemies start Battle with Stealth",
+            "Aggressive Enemies: AP halved on first turn",
+            "Prepared Enemies: +20 to their rolls this battle"
+          ];
+    log((n === 4 ? "Hostile Surroundings" : "Enemy Territory") + " rest roll", "d" + n + " = " + r + ": " + T[r - 1]);
+    if (r === 1) rest(0.5, "Short Rest (½)");
+    else if (r === 2) rest(0.25, "Short Rest (¼)");
+  }
+};
+let compute_ = () => {
+  C = compute(ST);
+};
+function rest(f, label) {
+  {
+    const b = bcRestBlocked(ST);
+    if (b) {
+      log(label, b);
+      return;
+    }
+  }
+  const pr = regRule(ST, "powerRest");
+  const ff = pr ? 1 : f;
+  C.parts.forEach(p => {
+    if (C.cyber.parts.has(p.n)) return;
+    const mx = C.maxOf(p.n);
+    ST.hp[p.n] = Math.min(mx, C.hpOf(p.n) + fl(mx * ff));
+  });
+  ST.cur.mm = Math.min(C.stats.MM, ST.cur.mm + fl(C.stats.MM * ff));
+  if (regRule(ST, "coolDown")) ST.cur.pp = Math.max(0, ST.cur.pp - 250);
+  if (pr) ST.cur.sp = C.stats.SP;
+  log(
+    label,
+    (pr ? "Power Rest: full" : "Recovered " + Math.round(ff * 100) + "%") +
+      " HP & Mana" +
+      (regRule(ST, "coolDown") ? " · Cool Down: PP −250" : "")
+  );
+  {
+    const L = bcRest(ST, "short");
+    if (L.length) log("Blessings & Curses", L.join(" · "));
+  }
+}
+
+function endTurn() {
+  const s = C.stats;
+  const notes = [];
+  {
+    const k = ST.cur.inBattle ? imbueRollKey() : null;
+    if (k) {
+      const d = imbueDue(k);
+      if (d.L.length) {
+        if (ST.cur.ap >= d.ap) notes.push("End of turn: " + imbuePay(d));
+        else notes.push("Not enough AP left to Imbue " + d.L.join(", ") + " (" + d.ap + " AP)");
+      }
+    }
+  }
+  ST.cur.turn++;
+  ST.cur.sensThisTurn = 0;
+  ST.cur.discount = 0;
+  // outside battle, Pleasure goes down 10 every Post (Base Mechanics, Pleasure Reduction)
+  if (!ST.cur.inBattle && auto("turnOther") && (ST.cur.pp | 0) > 0) {
+    const b = ST.cur.pp;
+    ST.cur.pp = Math.max(0, b - 10);
+    notes.push("Outside battle: PP " + b + " → " + ST.cur.pp);
+  }
+  {
+    const cr = carryAP(ST);
+    if (cr && auto("turnAP")) notes.push("Patience Is A Virtue: +" + cr + " AP carried");
+    ST.cur.carry = cr;
+  }
+  {
+    const ft = freeTurn(ST);
+    if (ft) notes.push(ft);
+  }
+  if (auto("turnAP")) {
+    ST.cur.ap = Math.max(0, s.AP + (ST.cur.carry | 0) - (ST.cur.apDebt | 0));
+    if (ST.cur.apDebt) {
+      notes.push("−" + ST.cur.apDebt + " AP spent in advance (" + DTF + ")");
+      ST.cur.apDebt = 0;
+    }
+  }
+  if (ST.cur.manaAura && auto("turnOther")) {
+    const L = TABS.filter(
+      t =>
+        t !== ST &&
+        (rangeBetween(ST, t) === "Near" || (regBoost(ST, "manaAuraFar") && rangeBetween(ST, t) === "Far")) &&
+        isAlly(t, ST)
+    );
+    const each = ST.cur.manaAura;
+    let given = 0;
+    L.forEach(t => {
+      const n = Math.min(each, manaHave(ST));
+      if (n > 0) {
+        manaSpend(ST, n);
+        t.cur.mm += n * grantX(ST, t);
+        given += n;
+      }
+    });
+    if (L.length && ST.cur.ap > 0) ST.cur.ap--;
+    notes.push("Mana Aura: " + given + " Mana to " + L.length + " ally/allies" + (L.length ? ", −1 AP" : ""));
+  }
+  const stunted = ST.status.some(x => x.name === "Stunted" || x.name === "Heartache"),
+    burn = ST.status.some(x => x.name === "Mana Burn");
+  if (!auto("turnMR")) {
+  } else if (fxFlag(ST, "noMR")) notes.push("No Mana Recovery (" + fxFlag(ST, "noMR").name + ")");
+  else if (!stunted) {
+    const before = ST.cur.mm;
+    if (burn) ST.cur.mm = Math.max(0, ST.cur.mm - Math.max(0, s.MR));
+    else {
+      const g = Math.max(0, s.MR - (ST.cur.mrDebtNext | 0)),
+        cap = Math.max(s.MM, ST.cur.mm),
+        over = Math.max(0, ST.cur.mm + g - cap);
+      ST.cur.mm = clamp(ST.cur.mm + g, 0, cap);
+      if (over) gemOverflow(ST, over, notes);
+    }
+    notes.push("Mana " + before + "→" + ST.cur.mm + (burn ? " (Mana Burn)" : ""));
+    if (s.HAIRMR && s.HAIRMM) ST.cur.hair = Math.min(s.HAIRMM, (ST.cur.hair | 0) + s.HAIRMR);
+  } else notes.push("No Mana recovery (Stunted/Heartache)");
+  gemTurn(notes);
+  formTurn(ST, notes);
+  const tick = a =>
+    a.filter(x => {
+      if (x.next || x.turns == null) return true;
+      x.turns--;
+      if (x.turns <= 0) {
+        notes.push(x.name + " ended");
+        return false;
+      }
+      return true;
+    });
+  if (auto("turnTimers")) tickEffects(ST, notes);
+  if (ST.cur.rampage === ST.cur.turn - 1)
+    addEffect(ST, {
+      name: "Rampage: exhausted",
+      src: "Rampage",
+      turns: 1,
+      mods: { "ESC/": 2, "STR/": 2 },
+      note: "Escape and Struggle halved this turn"
+    }); // Rampage's next turn
+  fxTurnStart(ST, notes);
+  auraTurnStart(ST, notes);
+  bcTurnStart(ST, notes);
+  moreTurnStart(ST, notes);
+  techTurnStart(ST, notes);
+  boostTurnStart(ST, notes);
+  rewindSnap(ST);
+  ST.items.forEach(o => {
+    if (o.hidden === "cleavage" && isExposed(ST, "Chest")) {
+      delete o.hidden;
+      o.dropped = true;
+      o.eq = false;
+      itemEvent(ST, o, "dropped");
+      notes.push(itemName(o) + " falls out of her cleavage");
+    }
+  });
+  if (auto("turnOther") && ST.ejac.refractory > 0) ST.ejac.refractory--;
+  if (auto("turnOther") && ST.preg.stage && ST.preg.stage !== "B") {
+    ST.preg.turn++;
+    const per = ST.preg.mode === "Slow" ? 20 : 2;
+    const ns = Math.min(5, 1 + fl(ST.preg.turn / per));
+    if (ns !== ST.preg.stage) {
+      ST.preg.stage = ns;
+      notes.push("Pregnancy stage " + ns);
+    }
+    const lim = ST.preg.mode === "Slow" ? 100 : 10;
+    if (ST.preg.turn >= lim)
+      prompt_("Birthing", "The pregnancy has reached its turn limit. Give birth now (or delay until after battle)?", [
+        { label: "Give birth", fn: "birth", cls: "primary" }
+      ]);
+  }
+  if (auto("turnOther")) bleedTick(ST, notes);
+  shakePrompts(ST);
+  if (ST.status.some(x => x.name === "Mindbreak"))
+    prompt_(
+      "Mindbreak",
+      "Make a Resistance Roll at the start of the turn (≥80 from the status, ≥50 from a Sensitivity result; −10 per failure).",
+      [{ label: "Roll Resistance", fn: "mindbreakRoll", cls: "alt" }]
+    );
+  log("End of turn → Turn " + ST.cur.turn, notes.join(" · "));
+}
+PROMPT_FN.birth = () => {
+  ST.preg.stage = "B";
+  ST.preg.turn = 0;
+  log("Birth", "Post-birth effects for 5 turns");
+  ST.temps.push({
+    id: uid(),
+    name: "After birth",
+    src: "Pregnancy",
+    mods: {},
+    turns: 5,
+    note: "Post-birth Tiredness −24, Pussy Struggle −10, Breast PP ×5, lactation (MJ ×3)."
+  });
+};
+PROMPT_FN.mindbreakRoll = () => {
+  const r = rnd(100),
+    tot = clamp(r + C.rolls.RES.add, 1, 100);
+  log("Resistance vs Mindbreak", "d100=" + r + " → " + tot, rollBreakdown(C.rolls.RES.list));
+};
+
+// ---- in-page dialogs (native confirm/prompt/alert are blocked in some viewers) ----
+function dlg(msg, opts) {
+  return new Promise(res => {
+    const m = $("#modal");
+    const inp = opts.input !== undefined;
+    m.innerHTML = `<div class="box" role="dialog" aria-modal="true" style="max-width:480px"><div style="white-space:pre-wrap">${esc(msg)}</div>${inp ? `<input id="dlgIn" style="margin-top:10px" value="${esc(opts.input)}">` : ""}<div class="flex" style="margin-top:14px;justify-content:flex-end">${opts.cancel ? `<button id="dlgNo">${esc(opts.cancel)}</button>` : ""}<button class="primary" id="dlgOk">${esc(opts.ok || "OK")}</button></div></div>`;
+    m.hidden = false;
+    let closed = false;
+    const done = v => {
+      if (closed) return;
+      closed = true;
+      m.hidden = true;
+      m.innerHTML = "";
+      m.removeEventListener("click", bg);
+      document.removeEventListener("keydown", kd, true);
+      res(v);
+    };
+    const bg = ev => {
+      if (ev.target === m) done(inp ? null : false);
+    };
+    m.addEventListener("click", bg);
+    const kd = ev => {
+      if (ev.key === "Escape") {
+        ev.preventDefault();
+        done(inp ? null : false);
+      } else if (ev.key === "Enter") {
+        ev.preventDefault();
+        done(inp ? $("#dlgIn").value : true);
+      }
+    };
+    document.addEventListener("keydown", kd, true);
+    $("#dlgOk").onclick = ev => {
+      ev.stopPropagation();
+      done(inp ? $("#dlgIn").value : true);
+    };
+    if (opts.cancel)
+      $("#dlgNo").onclick = ev => {
+        ev.stopPropagation();
+        done(inp ? null : false);
+      };
+    (inp ? $("#dlgIn") : $("#dlgOk")).focus();
+  });
+}
+const ask = (msg, ok) => dlg(msg, { ok: ok || "OK", cancel: "Cancel" });
+// a Lewd or Violate Roll with one's own Covered Cock, Pussy or Ass: offer to displace every piece covering it (Armor can't be
+// displaced) for 1 AP, then roll. false: they cancelled (no roll); true: roll (doCombatRoll still refuses a part left Covered)
+function displaceOwn(st, cp) {
+  const L = (st.clothes || []).filter(
+    c => c.eq !== false && c.parts && c.parts[cp] && c.layer !== "Armor" && !c.parts[cp].disp
+  );
+  L.forEach(c => (c.parts[cp].disp = true));
+  return L;
+}
+async function coveredOffer(sr) {
+  const R = ST.roll,
+    key = ROLLS.includes(R.type) ? R.type : sr && !sr.spell ? srKey(sr) : null;
+  const z = { Cock: "CK", Pussy: "P", Ass: "A" }[R.part || ""];
+  if (!(key === "LEW" || key === "VIO") || !z || !zoneCovered(ST, z)) return true;
+  const cp = ZONE_PART[z];
+  const L = (ST.clothes || []).filter(
+    c => c.eq !== false && c.parts && c.parts[cp] && c.layer !== "Armor" && !c.parts[cp].disp
+  );
+  if (!L.length) return true; // only Armor covers it: the roll explains
+  if (inBattle() && ST.cur.ap < 1) return true;
+  if (
+    !(await ask(
+      "Their " +
+        R.part +
+        " is Covered (" +
+        L.map(c => c.name).join(", ") +
+        "). Displace all clothing covering it for 1 AP, then make the " +
+        RNAME[key] +
+        " Roll?",
+      "Displace (1 AP) and roll"
+    ))
+  )
+    return false;
+  displaceOwn(ST, cp);
+  if (inBattle()) ST.cur.ap--;
+  log("Displaced", L.map(c => c.name).join(", ") + " off their " + cp + (inBattle() ? " (1 AP)" : ""));
+  C = compute(ST); /* computeFor(ST) would return the cached sheet */
+  if (zoneCovered(ST, z)) note("Their " + R.part + " is still Covered (Armor can't be displaced).");
+  return true;
+}
+const askText = (msg, def) => dlg(msg, { input: def ?? "", ok: "OK", cancel: "Cancel" });
+const note = msg => dlg(msg, { ok: "OK" });

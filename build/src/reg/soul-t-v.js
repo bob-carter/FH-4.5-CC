@@ -1,0 +1,1006 @@
+REG("Tainted", {
+  order: 30,
+  sync(st, o) {
+    brandSync(st, o, "Curse");
+  },
+  bcRowUI(st, o, i, row, e) {
+    if (e.b === "Curse")
+      return `<div class="tiny" style="margin-top:3px">${chk("bc." + i + ".branded", !!row.branded, "Branded (Tainted: Strength 50, permanent)")}</div>`;
+  }
+});
+const VIRTUE = ["Humility", "Chastity", "Temperance", "Charity", "Diligence", "Patience", "Kindness"];
+const virtueOf = st => {
+  const o = recOf(st, "Virtue Embodiment");
+  return o ? o.tier | 0 : -1;
+};
+const temperanceOn = () => TABS.some(t => virtueOf(t) === 2 && t.cur.inBattle);
+const CAT_RANK = Object.keys(ENEMY);
+function aboveOf(a, b) {
+  const ea = a.id.type === "Enemy",
+    eb = b.id.type === "Enemy";
+  if (ea && eb) return CAT_RANK.indexOf(a.enemy.cat) > CAT_RANK.indexOf(b.enemy.cat);
+  if (!ea && !eb) return (a.lvl.level | 0) > (b.lvl.level | 0);
+  return false;
+}
+const TOX = [
+  "Toxic Trip",
+  "Mana Madness",
+  "Primrose Path",
+  "Dulled Desire",
+  "Bone Brittle",
+  "Anticoagulant Agent",
+  "Simulated Slumber",
+  "Numbed Nerves",
+  "Heavenway High"
+];
+const TOX_MAX = [5, 5, 4, 4, 3, 3, 2, 2, 1],
+  TOX_ENEMY = { Lowly: 3, Monstrous: 4, Devil: 5, Fiend: 6, Lord: 7 },
+  TOX_LATER = [2, 3, 4, 5, 8];
+const toxOf = st => {
+  const o = recOf(st, "Toxicology");
+  return o ? o.tier | 0 : -1;
+};
+const toxMax = st =>
+  st.id.type === "Enemy" ? TOX_ENEMY[st.enemy.cat] || 3 : (TOX_MAX[toxOf(st)] || 1) + fl(((st.lvl.level | 0) - 1) / 2);
+function toxEligible() {
+  const R = ST.roll,
+    t = R.type;
+  if (!["ATT", "GRA", "LEW", "VIO"].includes(t) || curTraitSpell()) return false;
+  if (R.weapon && t === "ATT") return true;
+  const p = R.part || "";
+  if (hasName(ST, "Amorphous Blob")) return true;
+  if (hasName(ST, "Undead") && (t === "ATT" || t === "VIO")) return true;
+  return (
+    (/Tail/.test(p) && (hasName(ST, "Prehensile Tail") || hasName(ST, "Multi-Tailed"))) ||
+    (/Tongue/.test(p) && hasName(ST, "Beast Tongue")) ||
+    (/Head|Mouth|Fang/.test(p) && hasName(ST, "Sharp Fangs")) ||
+    (/Arm|Leg|Claw/.test(p) && hasName(ST, "Dangerous Claws")) ||
+    (/Head|Mouth|Pussy|Cock/.test(p) && hasName(ST, "Shinobi No Jutsu"))
+  );
+}
+function toxApply(t, by, n, total) {
+  const i = TOX.indexOf(n);
+  if (i < 0) return "";
+  const nm = "Toxin: " + n;
+  const old = fxNamed(t, nm);
+  if (old && (i === 0 || i === 1)) {
+    old.stack = (old.stack | 0) + 1;
+    old.note = n + " ×" + old.stack;
+    return tabName(t) + ": " + n + " stacks (×" + old.stack + ")";
+  }
+  if (old) return tabName(t) + " already has " + n;
+  const def = { name: nm, src: tabName(by), flags: { toxin: n, str: total | 0, battleOnly: 1 }, stack: 1, note: "" };
+  if (i === 0) def.note = "−10% Max HP to the Main Body each turn (stacks)";
+  if (i === 1) def.note = "−10% Max Mana each turn (stacks)";
+  if (TOX_LATER.includes(i)) {
+    def.flags.later = 1;
+    def.note = "Takes effect at the start of their next turn unless purged";
+  }
+  if (i === 6) {
+    def.dis = ["ATT", "GRA", "LEW", "CUR", "VIO", "EVA", "ESC", "RES", "BAR", "SHD"];
+    def.flags.sleep = 1;
+    def.note = "Asleep: only Struggle and Sensitivity Rolls; 5+ damage wakes them";
+  }
+  if (i === 7) {
+    def.dis = ["EVA"];
+    def.flags.noAPtox = 1;
+    def.note = "Can't Evade or spend AP";
+  }
+  const e = addEffect(t, def);
+  if (!e) return tabName(t) + " resists " + n;
+  t.prompts.push({
+    id: uid(),
+    title: "Toxin: " + n,
+    text: "Struggle Roll higher than " + (total | 0) + " (once per turn) to purge it.",
+    btns: [
+      { label: "Roll Struggle", fn: "toxStruggle", arg: e.id, cls: "alt" },
+      { label: "Not now", fn: "none" }
+    ]
+  });
+  return tabName(t) + ": " + n + " inflicted";
+}
+function toxStruggle(id) {
+  const e = fxList(ST).find(x => x.id === id);
+  if (!e) return;
+  if (e.tried === ST.cur.turn) {
+    note("Already tried this turn.");
+    return;
+  }
+  e.tried = ST.cur.turn;
+  const r = rollTotal(ST, "STR");
+  if (r.total > e.flags.str) {
+    removeEffect(ST, e.id);
+    log("Toxin purged", e.flags.toxin + ": Struggle " + r.total + " > " + e.flags.str);
+  } else log("Toxin holds", e.flags.toxin + ": Struggle " + r.total + " ≤ " + e.flags.str);
+}
+// Talisman User: per-tier stock (refilled on a Rest), no Mana; a Single Spell uses 1 Talisman, AOE 2, Omni 4
+const TAL_T = ["Minor", "Moderate", "Major", "Monumental", "Magnificent"],
+  TAL_BASE = [25, 20, 15, 10, 5],
+  TAL_UP = [5, 4, 3, 2, 1],
+  TAL_CAT = { Lowly: 1, Monstrous: 2, Devil: 3, Fiend: 4, Lord: 5 };
+const talMax = (st, t) => {
+  const j = TAL_T.indexOf(t);
+  return st.id.type === "Enemy"
+    ? TAL_BASE[j] * (TAL_CAT[st.enemy.cat] || 1)
+    : TAL_BASE[j] + TAL_UP[j] * Math.max(0, (st.lvl.level | 0) - 1);
+};
+const talNeed = st => {
+  const ts = curTraitSpell(),
+    tp = ts ? tsType(ts) : st.roll.spType || "Single";
+  return { Single: 1, AOE: 2, Omni: 4 }[tp] || 1;
+};
+// the Spell Tier the current cast uses (a Combat Spell, or a Trait Spell's tier)
+const talTier = st => {
+  const t = st.roll.type || "";
+  if (t.startsWith("SPELL:")) return t.slice(6);
+  const ts = curTraitSpell();
+  return ts ? tsTier(ts) : "Minor";
+};
+const TAL_STR = [20, 40, 60, 80, 100];
+// the Mana Cost of one Talisman of a tier (what doubling pays per Talisman)
+const talMana = tier => pkCost(tier, "Single", "Normal", 0);
+// Chastity Talisman (trk chast: {str, loc, half}): True Damage it deals by Strength band; degradation by the challenging roll
+const CTAL_DMG = s => 2 * Math.max(1, Math.min(10, Math.ceil(s / 20))),
+  CTAL_DEG = r => 4 * Math.max(1, Math.min(5, Math.ceil(r / 20)));
+const CTAL_ZONES = { Genitalia: ["P", "CT", "CK"], Nipples: ["N"] };
+const ctalOf = st => {
+  const c = trk(st).chast;
+  return c && c.str > 0 ? c : null;
+};
+function ctalTrue(A, part, d) {
+  if (!A) return "";
+  const c = computeFor(A),
+    p = c.parts.some(x => x.n === part) ? part : "Main Body";
+  A.hp[p] = Math.max(0, c.hpOf(p) - d);
+  return tabName(A) + "'s " + p + " −" + d + " True Damage";
+}
+REG("Talisman User", {
+  order: 5,
+  orders: { rest: 5 },
+  // Spells and Barriers need Talismans of that tier (2 for AOE, 4 for Omni; doubled for a longer Sustained Spell); they don't cost Mana
+  castBlock(st, o, tier) {
+    const n = talNeed(st) * (st.roll.talExtend ? 2 : 1);
+    return trkGet(st, "tal_" + tier) >= n
+      ? ""
+      : "Needs " +
+          n +
+          " " +
+          tier +
+          " Talisman" +
+          (n > 1 ? "s" : "") +
+          " (" +
+          (trkGet(st, "tal_" + tier) | 0) +
+          " left, refill on a Rest)";
+  },
+  // paid: the Talismans go; a Sustained Spell just cast lasts 3 turns per Talisman set (6 when the Talismans or their Mana are doubled)
+  castPaid(st, o, tier) {
+    const n = talNeed(st) * (st.roll.talExtend ? 2 : 1);
+    trkAdd(st, "tal_" + tier, -n);
+    const s = (st.cur.sustain || [])
+      .slice()
+      .reverse()
+      .find(x => x.tier === tier && x.talLeft == null);
+    if (s) {
+      s.talN = talNeed(st);
+      s.talLeft = 3 * (st.roll.talExtend ? 2 : 1) * (st.roll.talMana ? 2 : 1);
+      s.talTurns = s.talLeft;
+    }
+    st.roll.talExtend = false;
+    st.roll.talMana = false;
+  },
+  // paying every Talisman's Mana Cost (roll.talMana): Combat Spell damage ×2, Sustained duration ×2
+  castCost(st) {
+    return st.roll.talMana ? talNeed(st) * (st.roll.talExtend ? 2 : 1) * talMana(talTier(st)) : 0;
+  },
+  damageX(st) {
+    if ((st.roll.type || "").startsWith("SPELL:") && st.roll.talMana) return { x: 2, txt: "Talisman Mana paid: ×2" };
+  },
+  rollUI(st, o, rtype, ts) {
+    if (!(rtype.startsWith("SPELL:") || ts)) return "";
+    return (
+      `<div class="shrink"><label>&nbsp;</label>${chk("roll.talMana", st.roll.talMana, "Pay the Talismans' Mana (damage / duration ×2)")}</div>` +
+      (ts && isSustained(ts)
+        ? `<div class="shrink"><label>&nbsp;</label>${chk("roll.talExtend", st.roll.talExtend, "Double the Talismans (+3 turns)")}</div>`
+        : "")
+    );
+  },
+  // a Sustained Spell runs on Talismans, not Mana: another set every 3 (6) turns, or it ends
+  upkeep(st, o, s) {
+    if (s.talLeft == null) return;
+    s.talLeft--;
+    if (s.talLeft > 0)
+      return s.name + " sustained by Talisman (" + s.talLeft + " turn" + (s.talLeft > 1 ? "s" : "") + " left)";
+    const n = s.talN || 1;
+    if (trkGet(st, "tal_" + s.tier) < n) return sustainCancel(st, s.link, "no " + s.tier + " Talisman left");
+    trkAdd(st, "tal_" + s.tier, -n);
+    s.talLeft = s.talTurns || 3;
+    return s.name + ": " + n + " more " + s.tier + " Talisman" + (n > 1 ? "s" : "") + " used (" + s.talLeft + " turns)";
+  },
+  // Barriers only through Barrier Talismans
+  dice(st, o, D) {
+    if (D.BAR) {
+      D.BAR = 0;
+      D.disabled.add("BAR");
+      D.why.talisman = "Talisman User: Barriers only through Barrier Talismans";
+    }
+  },
+  sync(st) {
+    const T = trk(st);
+    TAL_T.forEach(t => {
+      if (T["tal_" + t] === undefined) T["tal_" + t] = talMax(st, t);
+    });
+    if (hasName(st, "Mana Barrier") && !st.cur.talBar) st.cur.talBar = { tier: "Minor", n: 1, dbl: false };
+  },
+  rest(st) {
+    let n = 0;
+    TAL_T.forEach(t => {
+      const d = talMax(st, t) - (trkGet(st, "tal_" + t) | 0);
+      if (d > 0) {
+        trkAdd(st, "tal_" + t, d);
+        n += d;
+      }
+    });
+    return n ? "Talisman User: " + n + " Talisman" + (n > 1 ? "s" : "") + " refilled" : "";
+  },
+  // Talismans can be aimed at (−50, 5 OD: a hit of 5 or more destroys one); the Chastity Talisman can be Grappled off
+  itemTargets(st) {
+    const L = TAL_T.filter(t => trkGet(st, "tal_" + t) > 0).map(t => ({
+      id: "tal:" + t,
+      label: t + " Talisman (" + trkGet(st, "tal_" + t) + ")",
+      pen: -50,
+      unique: true
+    }));
+    if (ctalOf(st)) L.push({ id: "ctal", label: "Chastity Talisman (" + ctalOf(st).str + ")", pen: 0 });
+    return L;
+  },
+  itemTargetHit(st, o, p, A) {
+    const id = (p.item || {}).id || "";
+    if (id.startsWith("tal:")) {
+      const t = id.slice(4);
+      if (p.type === "GRA") return "Grapple on a Talisman: no effect";
+      if ((p.dmg | 0) < 5) return t + " Talisman holds (" + (p.dmg | 0) + " < 5 OD)";
+      trkAdd(st, "tal_" + t, -1);
+      return "a " + t + " Talisman is destroyed";
+    }
+    if (id !== "ctal") return;
+    const c = ctalOf(st);
+    if (!c) return "no Chastity Talisman";
+    if (p.type !== "GRA") return "the Chastity Talisman ignores anything but Lewd, Violate and Grapple";
+    if ((p.total | 0) >= c.str) {
+      if (!c.half) {
+        c.half = 1;
+        return (
+          "Chastity Talisman peeled halfway" + (c.loc === "Genitalia" ? " (Clit / Cock exposed, the −40 gone)" : "")
+        );
+      }
+      trk(st).chast = null;
+      return "Chastity Talisman removed (destroyed)";
+    }
+    return "the Chastity Talisman holds: " + ctalTrue(A, p.using, 2 * CTAL_DMG(c.str));
+  },
+  // the Chastity Talisman: −40 Sensitivity where it covers (not once peeled halfway on the Genitalia)
+  mods(st) {
+    const c = ctalOf(st);
+    if (!c || (c.half && c.loc === "Genitalia")) return;
+    return (CTAL_ZONES[c.loc] || []).map(z => [SENKEY[z], -40, "Chastity Talisman"]);
+  },
+  // Lewd and Violate at what it covers degrade it; a Violate never gets through while it stands: at or above its Strength it takes 1,
+  // below it the body part that tried takes True Damage
+  autoReact(st, o, p) {
+    const c = ctalOf(st);
+    if (!c || !(p.type === "LEW" || p.type === "VIO") || !(CTAL_ZONES[c.loc] || []).includes(p.zone)) return;
+    const deg = CTAL_DEG(p.total | 0);
+    c.str = Math.max(0, c.str - deg);
+    let t = "Chastity Talisman −" + deg + " Strength (" + c.str + " left)";
+    if (p.type === "LEW") {
+      st.log.unshift({ title: "Chastity Talisman", body: t, turn: st.cur.turn, t: Date.now() });
+      return;
+    }
+    if ((p.total | 0) >= c.str + deg) {
+      c.str = Math.max(0, c.str - 1);
+      t += ", and 1 more from the Violate";
+    } else t += " · " + ctalTrue(tabOf(p.fromId), p.using, CTAL_DMG(c.str + deg));
+    return { negate: 1, name: "Chastity Talisman", txt: "Violate stopped: " + t };
+  },
+  // Barrier Talismans (with Mana Barrier): a set of the chosen tier and number blocks a roll if their Strength reaches it;
+  // making a Chastity Talisman (with Chastity Barrier, at a Rest) from Spell Talismans; reapplying a half-peeled one (2 AP)
+  ability: {
+    name: "Talismans",
+    ui: () => {
+      const B = ST.cur.talBar || {},
+        c = trk(ST).chast;
+      return (
+        `<span class="tiny muted">Barrier set</span>` +
+        sel("cur.talBar.tier", TAL_T, B.tier || "Minor") +
+        num("cur.talBar.n", B.n || 1, "s", 'min="1"') +
+        chk("cur.talBar.dbl", !!B.dbl, "Pay Mana (×2)") +
+        (hasName(ST, "Chastity Barrier")
+          ? `<span class="tiny muted">· Chastity Talisman${c ? " " + c.str + (c.half ? " (half off)" : "") : ""}</span>` +
+            sel(
+              "",
+              TAL_T.map(t => [t, t]),
+              "Minor",
+              'class="abil-in" data-in="k" style="width:auto"'
+            ) +
+            sel(
+              "",
+              [
+                ["Genitalia", "Genitalia"],
+                ["Nipples", "Nipples"]
+              ],
+              (c && c.loc) || "Genitalia",
+              'class="abil-in" data-in="r" style="width:auto"'
+            ) +
+            numIn("n", 1)
+          : "")
+      );
+    },
+    ok: () => "",
+    use: i => {
+      const c = trk(ST).chast;
+      if (c && c.half && ST.cur.inBattle) {
+        if (auto("abilityCost")) {
+          if (ST.cur.ap < 2) {
+            note("Reapplying needs 2 AP.");
+            return false;
+          }
+          ST.cur.ap -= 2;
+        }
+        c.half = 0;
+        return "Chastity Talisman carefully reapplied (2 AP)";
+      }
+      if (!hasName(ST, "Chastity Barrier"))
+        return (
+          "Barrier Talisman set: " + ((ST.cur.talBar || {}).n || 1) + " × " + ((ST.cur.talBar || {}).tier || "Minor")
+        );
+      if (ST.cur.inBattle) {
+        note("A Chastity Talisman is made (or strengthened) during a Short or Long Rest.");
+        return false;
+      }
+      const t = i.k || "Minor",
+        n = Math.max(1, +i.n || 1);
+      if (trkGet(ST, "tal_" + t) < n) {
+        note("Not enough " + t + " Talismans.");
+        return false;
+      }
+      trkAdd(ST, "tal_" + t, -n);
+      const per = [2, 4, 6, 8, 10][TAL_T.indexOf(t)];
+      const C2 = (trk(ST).chast = c || { str: 0, loc: i.r || "Genitalia", half: 0 });
+      C2.str = Math.min(200, C2.str + per * n);
+      return "Chastity Talisman (" + C2.loc + "): Strength " + C2.str + " (−" + n + " " + t + ")";
+    }
+  },
+  // Barrier Burst through the Barrier Talisman set: their combined Strength must reach the cost, with a limb unbound
+  burstPay(st, o, cost, dry) {
+    const B = st.cur.talBar || {},
+      t = B.tier || "Minor",
+      n = Math.max(1, B.n | 0 || 1),
+      str = n * TAL_STR[TAL_T.indexOf(t)] * (B.dbl ? 2 : 1),
+      mm = B.dbl ? n * talMana(t) : 0;
+    if (!computeFor(st).parts.some(p => /Arm|Leg|Tentacle|Tail|Wing/.test(p.n) && !st.bound[p.n]))
+      return { err: "Barrier Burst needs a limb unbound" };
+    if (trkGet(st, "tal_" + t) < n) return { err: "needs " + n + " " + t + " Barrier Talisman" + (n > 1 ? "s" : "") };
+    if (str < cost)
+      return { err: n + " " + t + " Barrier Talisman" + (n > 1 ? "s" : "") + ": Strength " + str + " < " + cost };
+    if (mm && auto("spellMana") && manaHave(st) < mm) return { err: "needs " + mm + " Mana to double" };
+    if (!dry) {
+      trkAdd(st, "tal_" + t, -n);
+      if (mm && auto("spellMana")) manaSpend(st, mm);
+    }
+    return { txt: n + " " + t + " Barrier Talisman" + (n > 1 ? "s" : "") + " (Strength " + str + " ≥ " + cost + ")" };
+  },
+  reaction: {
+    has: () => hasName(ST, "Mana Barrier"),
+    when: p => OFFR.includes(p.type) || p.type === "SPELL",
+    label: "Barrier Talismans",
+    run: p => {
+      const B = ST.cur.talBar || {},
+        t = B.tier || "Minor",
+        n = Math.max(1, B.n | 0 || 1);
+      if (trkGet(ST, "tal_" + t) < n) return { txt: "needs " + n + " " + t + " Talisman" + (n > 1 ? "s" : "") };
+      const mm = B.dbl ? n * talMana(t) : 0;
+      if (mm && auto("spellMana") && manaHave(ST) < mm) return { txt: "needs " + mm + " Mana to double" };
+      trkAdd(ST, "tal_" + t, -n);
+      if (mm && auto("spellMana")) manaSpend(ST, mm);
+      const str = n * TAL_STR[TAL_T.indexOf(t)] * (B.dbl ? 2 : 1);
+      return str >= (p.total | 0)
+        ? {
+            negate: 1,
+            txt:
+              n +
+              " " +
+              t +
+              " Barrier Talisman" +
+              (n > 1 ? "s" : "") +
+              ": Strength " +
+              str +
+              " ≥ " +
+              p.total +
+              ", blocked"
+          }
+        : {
+            txt:
+              n +
+              " " +
+              t +
+              " Barrier Talisman" +
+              (n > 1 ? "s" : "") +
+              ": Strength " +
+              str +
+              " < " +
+              p.total +
+              ", not enough"
+          };
+    }
+  }
+});
+
+// Tarnished Heart: Malignus, Enthrallment and Curse Traits allowed, each use +1 AP and a Non-Erotic Sensitivity Roll
+const tarnishedUse = st => {
+  const ts = curTraitSpell();
+  return (
+    !!(ts && ts.e && ["Enthrallment", "Curse Traits"].includes(ts.e.g)) || (st.roll.imbue || []).includes("Malignus")
+  );
+};
+REG("Tarnished Heart", {
+  order: 20,
+  rules: { keepBlessings: 1 },
+  boosts: { grant: ["Malignus", "Yin Yang Mastery"], traits: {} },
+  apCost(st, o, w, spell, ts) {
+    return ts && ts.e && ["Enthrallment", "Curse Traits"].includes(ts.e.g) ? w + 1 : w;
+  },
+  imbueCost(st, o, c, n) {
+    return n === "Malignus" ? c + 1 : c;
+  },
+  afterRoll(st, o, res, sent) {
+    if (!tarnishedUse(st)) return;
+    log("Tarnished Heart", sensAs(st, "NE", 0, "Tarnished Heart"));
+  }
+});
+REG("Toxicology", {
+  order: 40,
+  orders: { "always.damaged": 41 },
+  trackers: [["tox", "Toxin uses", ["Toxicology"]]],
+  prompts: {
+    toxStruggle(id) {
+      toxStruggle(id);
+    },
+    toxBone(a) {
+      if (a) {
+        addStatus(a);
+        log("Bone Brittle", a + " applied");
+      }
+    }
+  },
+  rollUI(st, o, rtype, ts, R) {
+    if (toxEligible())
+      return `<div class="shrink"><label>&nbsp;</label>${chk("roll.toxin", R.toxin, "Apply " + TOX[toxOf(st)] + " (" + trkGet(st, "tox") + " uses)")}</div>`;
+  },
+  // uses = the roll's AP cost, checked before rolling and spent afterwards (also on a miss); the bottom 20% poisons them instead
+  block(st, o) {
+    const R = st.roll;
+    if (R.toxin && toxEligible()) {
+      const w = Math.max(1, apCostOf(null, null));
+      if (trkGet(st, "tox") < w)
+        return ["Toxicology", "Needs " + w + " toxin use" + (w > 1 ? "s" : "") + " (" + trkGet(st, "tox") + " left)"];
+    }
+  },
+  preRoll(st, o) {
+    delete st.cur.toxRoll;
+    const R = st.roll;
+    if (R.toxin && toxEligible()) {
+      const w = Math.max(1, apCostOf(null, null));
+      st.cur.toxRoll = { n: TOX[toxOf(st)], cost: w };
+    }
+  },
+  afterRoll(st, o, res, sent) {
+    if (!st.cur.toxRoll) return;
+    const tr = st.cur.toxRoll;
+    trkAdd(st, "tox", -tr.cost);
+    if (res.bot) {
+      sent.forEach(([, P]) => delete P.toxin);
+      log("Toxicology", "Bottom 20%: " + toxApply(st, st, tr.n, res.total));
+    } else if (!sent.length)
+      log("Toxicology", tr.n + " ready: if the roll landed, apply it on the target's sheet (−" + tr.cost + " use)");
+    delete st.cur.toxRoll;
+  },
+  rollAborted(st) {
+    delete st.cur.toxRoll;
+  },
+  sync(st, o) {
+    if (trk(st).tox === undefined) trk(st).tox = toxMax(st);
+  },
+  rest(st, o) {
+    trk(st).tox = toxMax(st);
+    return "Toxicology: " + toxMax(st) + " uses";
+  },
+  always: {
+    send(st, P) {
+      if (st.cur.toxRoll) P.toxin = Object.assign({}, st.cur.toxRoll);
+    },
+    landed(A, T, p) {
+      if (T && p && p.toxin) return " · " + toxApply(T, A, p.toxin.n, p.total);
+    },
+    // Simulated Slumber: 5+ damage wakes them
+    damaged(st, r, p, part, d) {
+      if (d >= 5) {
+        const s = fxFlag(st, "sleep");
+        if (s) {
+          removeEffect(st, s.id);
+          r.txt += "woken up (Simulated Slumber ends) · ";
+        }
+      }
+      return r;
+    },
+    // the poisoned character's turn: damage over time, delayed toxins take effect, Numbed Nerves empties AP, a chance to purge
+    turnStart(st, notes) {
+      const N = x => {
+        if (x) notes.push(x);
+      };
+      const sC = computeFor(st);
+      fxList(st)
+        .filter(e => e.flags && e.flags.toxin)
+        .forEach(e => {
+          const n = e.flags.toxin,
+            k = e.stack | 1;
+          if (n === "Toxic Trip") {
+            const d = Math.ceil(sC.totalHPmax * 0.1) * k;
+            st.hp["Main Body"] = Math.max(0, sC.hpOf("Main Body") - d);
+            N("Toxic Trip: −" + d + " HP");
+          }
+          if (n === "Mana Madness") {
+            const d = Math.ceil((sC.stats.MM | 0) * 0.1) * k;
+            st.cur.mm = Math.max(0, st.cur.mm - d);
+            N("Mana Madness: −" + d + " Mana");
+          }
+          if (e.flags.later) {
+            removeEffect(st, e.id);
+            if (n === "Primrose Path") {
+              st.cur.pp = Math.min(sC.ppMax, st.cur.pp + 1000);
+              N("Primrose Path: +1000 PP");
+            }
+            if (n === "Dulled Desire") {
+              st.cur.pp = Math.max(0, st.cur.pp - 1000);
+              N("Dulled Desire: −1000 PP");
+            }
+            if (n === "Anticoagulant Agent") {
+              statusOn(st, "Bleed");
+              N("Anticoagulant Agent: Bleed");
+            }
+            if (n === "Bone Brittle") {
+              st.prompts.push({
+                id: uid(),
+                title: "Bone Brittle",
+                text: "Apply Broken or Concussed (to the body part of the poisoner's choice).",
+                btns: [
+                  { label: "Broken", fn: "toxBone", arg: "Broken", cls: "primary" },
+                  { label: "Concussed", fn: "toxBone", arg: "Concussed" }
+                ]
+              });
+              N("Bone Brittle takes effect");
+            }
+            if (n === "Heavenway High") {
+              st.hp["Main Body"] = 0;
+              addEffect(st, {
+                name: "Comatose",
+                src: "Heavenway High",
+                dis: ALL_ROLLS.slice(),
+                flags: { battleOnly: 1 },
+                note: "Instant Defeat"
+              });
+              N("Heavenway High: Defeated");
+            }
+            return;
+          }
+          st.prompts = st.prompts.filter(p => p.title !== "Toxin: " + n);
+          st.prompts.push({
+            id: uid(),
+            title: "Toxin: " + n,
+            text: "Struggle Roll higher than " + e.flags.str + " (once per turn) to purge it.",
+            btns: [
+              { label: "Roll Struggle", fn: "toxStruggle", arg: e.id, cls: "alt" },
+              { label: "Not now", fn: "none" }
+            ]
+          });
+        });
+      if (fxFlag(st, "noAPtox")) {
+        st.cur.ap = 0;
+        N("Numbed Nerves: no AP");
+      }
+    }
+  }
+});
+// Transformative Mech Suit: Compact Mode (tier 0, Traits disabled) and Full Mech Mode (tier 1, on its Internal Battery);
+// the Mode track, battery and shared Tech rules are in reg/tech.js
+const mechCyb = st => {
+  const o = recOf(st, "Cybernetics");
+  const cy = o ? advOf(o, BYKEY[o.key]).cy || {} : {};
+  return Object.values(cy).reduce((a, v) => a + Math.max(0, v | 0), 0);
+};
+const MECH_BIG = ["Lanky", "Statuesque", "Giant", "Unneeded Aggression"];
+const MECH_BIND = p =>
+  /Tentacle/.test(p.using || "") ||
+  (p.imbue || []).includes("Glacialis: Corrupted") ||
+  /Sticky|Clingy Glob|Steel Chains/.test((p.pe && p.pe.name) || p.using || "");
+REG("Transformative Mech Suit", {
+  order: 20,
+  // their Armor resizes with them
+  resizeKeep(st, o, what) {
+    return what === "armor";
+  },
+  rules: { mechSuit: 1 },
+  sync(st, o) {
+    mechSync(st, o);
+  },
+  // Full Mech: Damage Negation dice = installed Cybernetics × 5; battery Mana for every roll and change of Position; a Rest recharges it
+  mods(st, o) {
+    if ((o.tier | 0) !== 1) return;
+    const L = [],
+      n = mechCyb(st);
+    if (n) L.push(["DNEG", 5 * n, "Full Mech Mode (Cybernetics ×" + n + " × 5)"]);
+    // Increased Size: Lanky, Statuesque, Giant and Unneeded Aggression's Roll Bonuses and Penalties ×2 (counted once more; Intimidation: its aura)
+    st.chars.forEach(c => {
+      const e = BYKEY[c.key];
+      if (!e || c.on === false || !MECH_BIG.includes(e.n)) return;
+      const t = tierOf(e, c, 1),
+        m = Object.assign({}, e.m || {}, t ? t[1] : {});
+      for (const [k, v] of Object.entries(m))
+        if (["ATT", "GRA", "EVA"].includes(k) && v) L.push([k, v, "Full Mech Mode: " + e.n + " ×2"]);
+    });
+    return L;
+  },
+  afterRoll(st, o, res, sent) {
+    if ((o.tier | 0) !== 1 || !(sent && sent.length)) return;
+    const t = techCharge(st, "roll");
+    if (t)
+      (st.log = st.log || []).unshift({
+        title: "Mana Battery",
+        body: t.replace(/^ · /, ""),
+        turn: st.cur.turn,
+        t: Date.now()
+      });
+  },
+  moved(st, o) {
+    if ((o.tier | 0) !== 1) return;
+    const t = techCharge(st, "change of Position");
+    if (t)
+      (st.log = st.log || []).unshift({
+        title: "Mana Battery",
+        body: t.replace(/^ · /, ""),
+        turn: st.cur.turn,
+        t: Date.now()
+      });
+  },
+  rest(st, o) {
+    o.bat = mechCap(o, st);
+    return "Mech Internal Battery recharged (" + o.bat + ")";
+  },
+  // Full Mech: only Tentacles, Steel Chains, Glacialis: Corrupted or Sticky Goop can Bind them
+  bindBlock(st, o, p) {
+    if ((o.tier | 0) === 1 && !MECH_BIND(p))
+      return "Full Mech Mode: only Tentacles, Steel Chains, Glacialis: Corrupted or Sticky Goop can Bind them";
+  },
+  // switched on the Mech Mode card (reg/tech.js renderMech), not with the tier picker
+  noTierPick: true,
+  actions: {
+    async mechGo(el) {
+      const o = mechRec(ST);
+      if (!o) return;
+      const to = +el.dataset.id;
+      if ((o.tier | 0) === to) return;
+      const W = mechWarn(ST, o, to);
+      if (W.length && !(await ask(W.join("\n") + "\n\nSwitch anyway?", "Switch"))) return;
+      const pay = ST.cur.inBattle && auto("abilityCost") && (ST.cur.ap | 0) > 0;
+      if (pay) ST.cur.ap--;
+      o.tier = to;
+      mechSync(ST, o);
+      log(
+        "Mech Mode",
+        (to ? "Full Mech Mode (" + mechPwrName(ST).replace(/^the /, "") + " " + mechBat(ST) + ")" : "Compact Mode") +
+          (pay ? " · −1 AP" : "")
+      );
+      commit();
+    },
+    // Gemstone Host: power Full Mech from the Special Gemstone or the Internal Battery, switched for 1 AP in battle
+    mechPwr(el) {
+      const o = mechRec(ST);
+      if (!o) return;
+      const to = el.dataset.id || "";
+      if ((o.pwr || "") === to) return;
+      if (to === "gem" && !(gemState(ST) && gemState(ST).A.od > 0)) {
+        note("The Special Gemstone is destroyed.");
+        return;
+      }
+      const pay = ST.cur.inBattle && auto("abilityCost");
+      if (pay && (ST.cur.ap | 0) < 1) {
+        note("Switching the power source costs 1 AP.");
+        return;
+      }
+      if (pay) ST.cur.ap--;
+      o.pwr = to;
+      log(
+        "Mech power",
+        (to ? "the Special Gemstone (" + mechBat(ST) + " Mana)" : "the Internal Battery (" + mechBat(ST) + ")") +
+          (pay ? " · −1 AP" : "")
+      );
+      commit();
+    }
+  },
+  entryUI(st, o, list, i) {
+    return `<div class="row" style="margin-top:4px"><div><label>Mana Battery</label>${sel(
+      `${list}.${i}.batW`,
+      MECH_BAT.map((b, j) => [String(j), b[0] + " (+" + b[1] + " W, " + b[2] + " Mana)"]),
+      String(o.batW | 0)
+    )}</div>
+      <div class="shrink"><label>Battery Mana</label>${num(`${list}.${i}.bat`, o.bat | 0, "s", 'min="0" max="' + mechCap(o, st) + '"')}</div></div>
+      <div class="tiny muted" style="margin-top:4px">Switch Modes, draw from the battery, pick the Power Source and C.O.C.B.L.O.C on the Mech Mode card at the top of the sheet.</div>`;
+  },
+  // C.O.C.B.L.O.C Automatic: a reaction that blocks the roll for its total + 25 battery Mana
+  reaction: {
+    has: () => techOn(ST) && ST.coc === "auto",
+    when: p => OFFR.includes(p.type) || /SPELL/.test(p.type || ""),
+    label: "C.O.C.B.L.O.C (block)",
+    run: p => {
+      const n = (p.total | 0) + 25;
+      if (!techSpend(ST, n, "C.O.C.B.L.O.C")) return { txt: "C.O.C.B.L.O.C: not enough battery Mana (" + n + ")" };
+      return { negate: 1, txt: "C.O.C.B.L.O.C blocked it (−" + Math.ceil(n * techX(ST)) + " battery Mana)" };
+    }
+  },
+  always: {
+    // Power Armor: 5 battery Mana a roll; recharged on a Rest; battery Mana Recovery +5 per Integrated Magic Trait × batteries
+    afterRoll(st, res, sent) {
+      if (mechFull(st) || !paOn(st) || !(sent && sent.length)) return;
+      const t = techCharge(st, "roll");
+      if (t)
+        (st.log = st.log || []).unshift({
+          title: "Mana Battery",
+          body: t.replace(/^ · /, ""),
+          turn: st.cur.turn,
+          t: Date.now()
+        });
+    },
+    rest(st) {
+      const B = paBatteries(st);
+      if (!B.length) return;
+      B.forEach(c => (c.gemMM = paCap(c)));
+      delete st.cur.paOff;
+      return "Power Armor batteries recharged";
+    },
+    turnStart(st, notes) {
+      const B = paBatteries(st);
+      if (!B.length || st.cur.paOff) return;
+      const m = B.reduce((a, o) => a + (paOf(o).intM | 0), 0) * 5 * B.length;
+      if (!m) return;
+      B.forEach(c => (c.gemMM = Math.min(paCap(c), paMM(c) + fl(m / B.length))));
+      notes.push("Power Armor batteries +" + m + " Mana");
+    },
+    // C.O.C.B.L.O.C Assisted: a failed Barrier Roll still protects, for 100 battery Mana
+    barrierResult(st, res, p) {
+      if (res.win || !techOn(st) || st.coc !== "assist") return;
+      if (!techSpend(st, 100, "C.O.C.B.L.O.C")) return;
+      return {
+        win: true,
+        txt:
+          (res.txt || "") +
+          " · C.O.C.B.L.O.C: the failed Barrier Roll still protects (−" +
+          Math.ceil(100 * techX(st)) +
+          " battery Mana)"
+      };
+    },
+    // C.O.C.B.L.O.C Automatic: Evasion disabled while the Tech runs
+    sync(st) {
+      const on = techOn(st) && st.coc === "auto",
+        e = fxNamed(st, "C.O.C.B.L.O.C (Automatic)");
+      if (on && !e)
+        addEffect(st, {
+          name: "C.O.C.B.L.O.C (Automatic)",
+          src: "C.O.C.B.L.O.C",
+          dis: ["EVA"],
+          note: "Evasion disabled; the AI blocks Offensive Rolls (reaction)"
+        });
+      else if (!on && e) removeEffect(st, e.id);
+    },
+    // the Elemental power source halves the Mana cost of its two Kinesis groups
+    manaCost(st, v) {
+      const s = techSrc(st),
+        ts = curTraitSpell();
+      if (!s || !ts || !ts.e || !(TECH_SRC[s] || []).includes(ts.e.g)) return;
+      return fl(v / 2);
+    }
+  }
+});
+REG("Utility Mage", {
+  rules: { halfMana: 1, noCombatSpells: 1 }
+});
+// Charity: give an item to an ally (damage and ID doubled); the giver can never equip it again
+REG("Virtue Embodiment", {
+  order: 40,
+  orders: { "always.turnStart": 41 },
+  // Diligence: top 20% → allies +1 AP next turn; bottom 20% fails outright
+  afterRoll(st, o, res, sent) {
+    const R = st.roll,
+      type = R.type || "";
+    if (!OFFR.includes(type) || R._sloth || (o.tier | 0) !== 4) return;
+    if (res.top) {
+      allies().forEach(t => (t.cur.bonusAP = (t.cur.bonusAP | 0) + 1));
+      log("Diligence", "Top 20%: allies +1 AP next turn");
+    }
+    if (res.bot) {
+      sent.forEach(([t, P]) => {
+        t.incoming = t.incoming.filter(x => x !== P);
+      });
+      log("Diligence", "Bottom 20%: the roll fails automatically" + (sent.length ? " (withdrawn)" : ""));
+    }
+  },
+  // Chastity: −40 PP to everyone Near each turn
+  turnStart(st, o, notes) {
+    if ((o.tier | 0) !== 1) return;
+    const nearL = TABS.filter(t => t !== st && rangeBetween(st, t) === "Near");
+    if (nearL.length) {
+      nearL.forEach(t => (t.cur.pp = Math.max(0, (t.cur.pp | 0) - 40)));
+      notes.push("Chastity: −40 PP to " + nearL.map(tabName).join(", "));
+    }
+  },
+  aura: {
+    // Humility: +5 to anyone above their Level / Category (once, whoever has it)
+    mods(owner, o, st) {
+      if (TABS.find(t => t !== st && virtueOf(t) === 0 && aboveOf(st, t)) === owner)
+        return ["OFF", "EVA", "ESC", "STR", "RES"].map(k => [k, 5, "Humility (respected)"]);
+    },
+    // Patience: allies Near them gain +2 BPD (cumulative) and +2 SP each turn
+    turnStart(owner, o, st, notes) {
+      const nearL = TABS.filter(t => t !== st && rangeBetween(st, t) === "Near");
+      if (nearL.find(t => isAlly(t, st) && virtueOf(t) === 5) !== owner) return;
+      const sC = computeFor(st);
+      const e = fxNamed(st, "Patience");
+      if (e) e.mods.BPD = (e.mods.BPD | 0) + 2;
+      else
+        addEffect(st, {
+          name: "Patience",
+          src: "Virtue Embodiment",
+          mods: { BPD: 2 },
+          flags: { battleOnly: 1, patience: 1 },
+          note: "Grows by +2 each turn Near them; lost on moving away"
+        });
+      st.cur.sp = Math.min(sC.stats.SP | 0, (st.cur.sp | 0) + 2);
+      notes.push("Patience: +2 BPD (total +" + fxNamed(st, "Patience").mods.BPD + "), +2 SP");
+    }
+  },
+  always: {
+    // Temperance (anyone has it, in battle): bonuses gained in battle, HP and Mana gained, and Mana costs are halved for everyone
+    tempMods(st, m, t) {
+      if (m && st.cur.inBattle && temperanceOn() && !t.sus)
+        return Object.fromEntries(Object.entries(m).map(([k, v]) => [k, isRollMod(k) && +v > 0 ? fl(+v / 2) : v]));
+    },
+    manaCost(st, v) {
+      if (temperanceOn() && v > 0) return fl(v / 2);
+    },
+    sync(st) {
+      const sC = computeFor(st);
+      if (temperanceOn() && st.cur.inBattle && !entityOf(st)) {
+        const S = st.cur._tmp || { hp: {} };
+        sC.parts.forEach(p => {
+          if (isInf(st, p.n)) return;
+          const cur = sC.hpOf(p.n),
+            was = S.hp[p.n];
+          if (was != null && cur > was) st.hp[p.n] = was + fl((cur - was) / 2);
+          S.hp[p.n] = st.hp[p.n] ?? cur;
+        });
+        if (S.mm != null && st.cur.mm > S.mm) st.cur.mm = S.mm + fl((st.cur.mm - S.mm) / 2);
+        S.mm = st.cur.mm;
+        st.cur._tmp = S;
+      } else delete st.cur._tmp;
+      // Charity: a given-away item can't be equipped by its giver
+      st.items.forEach(o => {
+        if (o.givenBy === TAB_ID(st) && o.eq) {
+          o.eq = false;
+          (st.log = st.log || []).unshift({
+            title: "Charity",
+            body: itemName(o) + " was given away: it can't be equipped by them again",
+            turn: st.cur.turn,
+            t: Date.now()
+          });
+        }
+      });
+    },
+    // Charity: a given item's damage is doubled
+    itemEPD(st, v, o) {
+      return v * ((o && o.charityX) || 1);
+    },
+    // Kindness: bonuses gained in battle are halved and shared with allies; allies' penalties are halved and shared with them
+    effectIn(st, def) {
+      if (!def || !def.mods || def.kindShare || !st.cur || !st.cur.inBattle) return def;
+      const own = virtueOf(st) === 6,
+        kind = TABS.find(x => x !== st && isAlly(x, st) && virtueOf(x) === 6);
+      const pos = Object.entries(def.mods).filter(([k, v]) => isRollMod(k) && +v > 0),
+        neg = Object.entries(def.mods).filter(([k, v]) => isRollMod(k) && +v < 0);
+      if (own && pos.length) {
+        const half = Object.fromEntries(pos.map(([k, v]) => [k, fl(+v / 2)]));
+        def = Object.assign({}, def, { mods: Object.assign({}, def.mods, half) });
+        TABS.filter(x => x !== st && isAlly(x, st)).forEach(x =>
+          addEffect(x, {
+            name: def.name + " (Kindness)",
+            src: tabName(st),
+            mods: half,
+            turns: def.turns,
+            next: def.next,
+            kindShare: 1,
+            flags: { battleOnly: 1 }
+          })
+        );
+      } else if (kind && neg.length) {
+        const half = Object.fromEntries(neg.map(([k, v]) => [k, Math.ceil(+v / 2)]));
+        def = Object.assign({}, def, { mods: Object.assign({}, def.mods, half) });
+        addEffect(kind, {
+          name: def.name + " (Kindness, shared)",
+          src: tabName(st),
+          mods: half,
+          turns: def.turns,
+          next: def.next,
+          kindShare: 1,
+          flags: { battleOnly: 1 }
+        });
+      }
+      return def;
+    },
+    // Diligence's extra AP arrives at the start of their turn
+    turnStart(st, notes) {
+      if (st.cur.bonusAP) {
+        st.cur.ap += st.cur.bonusAP;
+        notes.push("Diligence: +" + st.cur.bonusAP + " AP");
+        st.cur.bonusAP = 0;
+      }
+    },
+    // Patience ends on moving away
+    moved() {
+      TABS.forEach(t => {
+        const e = fxNamed(t, "Patience");
+        if (e && !TABS.some(x => x !== t && isAlly(x, t) && virtueOf(x) === 5 && rangeBetween(x, t) === "Near"))
+          removeEffect(t, e.id);
+      });
+    },
+    battleStart(st) {
+      delete st.cur._tmp;
+      st.cur.bonusAP = 0;
+    }
+  },
+  ability: {
+    cost: {},
+    ui: () => {
+      const v = virtueOf(ST);
+      if (v !== 3) return `<span class="tiny muted">${esc(VIRTUE[v] || "")}</span>`;
+      const L = ST.items.filter(o => BYKEY[o.key] && !o.dropped);
+      return (
+        (L.length
+          ? sel(
+              "",
+              L.map(o => [o.id, itemName(o)]),
+              "",
+              'class="abil-in" data-in="k" style="width:auto"'
+            )
+          : "") + pickTab(allies(), "ally")
+      );
+    },
+    ok: () => (virtueOf(ST) === 3 ? "" : VIRTUE[virtueOf(ST)] + " has no action (it works by itself)"),
+    use: i => {
+      const o = ST.items.find(x => x.id === i.k),
+        t = tabOf(i.t);
+      if (!o || !t) return false;
+      ST.items = ST.items.filter(x => x !== o);
+      o.eq = false;
+      o.charityX = 2;
+      o.givenBy = TAB_ID(ST);
+      const mx = itemProps(BYKEY[o.key], o).od;
+      o.od = (o.od ?? mx) * 2;
+      t.items.push(o);
+      return (
+        itemName(o) +
+        " given to " +
+        tabName(t) +
+        ": damage, ID and MM doubled; " +
+        tabName(ST) +
+        " can never equip it again"
+      );
+    }
+  }
+});

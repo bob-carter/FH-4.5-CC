@@ -1,0 +1,399 @@
+// ======================= APPAREL (Item registry plan, phase 4) =======================
+// Worn accessories. Their modifiers and toggles are data; these records add what data can't: covering a zone,
+// immunities (equipped Items take part in immuneTo like any owner), and a few roll effects.
+const tierName = o => (tierOf(BYKEY[o.key], o, 1) || [""])[0];
+// immunity by tier: {tier name: pattern of names it is immune to}
+// map: tier → a name pattern, or [pattern, groups] (a whole entry group: "Telepathy" covers every Telepathy Trait)
+const tierImmune = map =>
+  function (st, o, n, b, e) {
+    const v = map[tierName(o).replace(/ \(pair\)$/, "")];
+    if (!v) return false;
+    const [re, G] = Array.isArray(v) ? v : [v, []];
+    return re.test(n) || !!(e && G.includes(e.g));
+  };
+const COLD = /^(Frigid|Chilled)$/;
+// cover clothing parts while worn (Mask: the Mouth; Pasties: Nipples and Pussy / Clit)
+function coverParts(C, parts, name) {
+  parts.forEach(p => {
+    if (C.cov.parts[p]) {
+      if (!C.cov.parts[p].covered) C.cov.parts[p].onlyBy = name;
+      C.cov.parts[p].covered = true;
+    } else C.cov.parts[p] = { covered: true, onlyBy: name, top: { layer: "Body Adornment", name, armor: false } };
+  });
+} // onlyBy: nothing else covers it
+REG("Mask", {
+  order: 5,
+  // Oral stays Covered whatever the clothing's CD; Mouthful can't hold items in the Mouth (flag mouthShut; Beast Tongue: maskOn in body.js)
+  caps(st, o, C) {
+    coverParts(C, ["Head"], "Mask");
+    C.flags.mouthShut = 1;
+  }
+});
+REG("Eyewear", {
+  order: 5,
+  // under an Enclosed Helmet (read as an Armor piece covering the Head) it can't be aimed at
+  item: {
+    noAim: (st, o) =>
+      o.eq &&
+      !st.simpleCloth &&
+      (st.clothes || []).some(c => c.eq !== false && c.layer === "Armor" && c.parts && c.parts.Head)
+  },
+  immuneTest: tierImmune({ Sunglasses: /Flashbang|Flasher|Dazzled/ }),
+  // Prescription: −8 Evasion / Attack / Lewd for its owner while it isn't worn
+  always: {
+    mods(st) {
+      const o = (st.items || []).find(
+        x => BYKEY[x.key] && BYKEY[x.key].n === "Eyewear" && /Prescription/.test(tierName(x))
+      );
+      if (o && !itemActive(o))
+        return [
+          ["EVA", -8, "Prescription Eyewear not worn"],
+          ["ATT", -8, "Prescription Eyewear not worn"],
+          ["LEW", -8, "Prescription Eyewear not worn"]
+        ];
+    }
+  }
+});
+REG("Earwear", {
+  // Earplugs negate voice and sound effects (an opponent's Grapple on them pulls them out); Earmuffs prevent Frigid / Chilled;
+  // Headphones boost Sensational Dancer, Battle Dancer and Whirlwind Dance (headphonesOn, read by those records)
+  itemHit(st, o, A, p) {
+    if (p.type === "GRA" && (o.tier | 0) === 0 && o.eq) {
+      o.eq = false;
+      return { done: 1, txt: "Earplugs pulled out" };
+    }
+  },
+  immuneTest: tierImmune({
+    Earplugs:
+      /^(Sticks & Stones|Come Get Some|High-Pitched Shriek|Ventriloquist|Attack Order|Animal Ears|Debilitating Roar|Draconic Spirit: Debilitating Roar|Hypnotic Suggestion|Honeyed Words|Hypnagogic Tone|Help Me|Autosuggestion|Command|Task|Triggered|Brainwashing Headphones)$/,
+    Earmuffs: COLD
+  })
+});
+// ---- Clothing rules: what a preset's rulebook text (its own and its group's) states, read at build time into its r
+// (build.js clothRules). A worn piece with rules joins its wearer's records (regOwned), as long as the CD it covers holds.
+const CLOTH_R = new Map((typeof CLOTHES !== "undefined" ? CLOTHES : []).filter(c => c.r).map(c => [c.n, c.r]));
+const clothHolds = (c, parts) =>
+  (parts || Object.keys(c.parts || {})).some(p => c.parts && c.parts[p] && effCd(c, p) > 0);
+const clothCovers = (c, part) => clothHolds(c, ARMOR_COVER[part] || [part]);
+const CLOTH_BASE = {
+  order: 30,
+  orders: { targeted: 15 },
+  // im: the wearer is immune (Gas Mask); imCov: only the covered body parts are (user, 2026-10-28): a Status Effect from a hit on a
+  // part it covers, or any, when it covers every body part they have
+  immuneTest(st, c, n, b) {
+    const r = clothR(c),
+      lc = x => String(x).toLowerCase(),
+      has = L => !!L && L.some(x => lc(x) === lc(n) || lc(x) === lc(b));
+    if (!clothHolds(c)) return false;
+    if (has(r.im)) return true;
+    return (
+      has(r.imCov) && (STATUS_AT ? clothCovers(c, STATUS_AT) : computeFor(st).parts.every(p => clothCovers(c, p.n)))
+    );
+  },
+  // Pure Damage and Corrupted Effects of an imbued Elemental: ignored (Fire Proximity, Hazmat, Atmospheric Diver) or halved (Apron, Pinafore)
+  elemTaken(st, c, el) {
+    const r = clothR(c);
+    if (!clothHolds(c)) return;
+    if ((r.elImm || []).includes(el)) return { x: 0, txt: c.name + ": immune to " + el };
+    if ((r.elHalf || []).includes(el)) return { x: 0.5, txt: c.name + ": " + el + " halved" };
+  },
+  // Robe: MR doubled while worn (one Robe counts)
+  caps(st, c, C) {
+    const r = clothR(c);
+    if (r.mrX && clothRecs(st).find(x => clothR(x[0]).mrX)[0] === c) C.stats.MR *= r.mrX;
+  },
+  // Skirts and Dresses: −10 to Lewd / Violate at the Genitalia they protect, until its CD is gone
+  targetPen(st, c, v, Rl) {
+    const r = clothR(c);
+    if (
+      r.genPen &&
+      (Rl.type === "LEW" || Rl.type === "VIO") &&
+      ZONE_PART[Rl.vsZone || Rl.zone] === "Genitalia" &&
+      clothHolds(c, ["Genitalia"])
+    )
+      return v - r.genPen;
+  },
+  // Gas Mask and Helmets: no Lewd or Violate against Oral; Atmospheric Diver: covered body parts can't be targeted with Offensive Rolls
+  targeted(st, c, P) {
+    const r = clothR(c);
+    if (r.noOral && (P.type === "LEW" || P.type === "VIO") && P.zone === "O" && clothHolds(c)) P.blockedBy = c.name;
+    if (
+      r.noAim &&
+      ["ATT", "GRA", "LEW", "VIO"].includes(P.type) &&
+      clothCovers(c, P.type === "LEW" || P.type === "VIO" ? ZONE_PART[P.zone] : P.part)
+    )
+      P.blockedBy = c.name;
+  }
+};
+const CLOTH_RECS = new Map();
+function clothRecs(st) {
+  const L = [];
+  if (st.simpleCloth) return L;
+  for (const c of st.clothes || []) {
+    if (c.eq === false || !clothR(c)) continue;
+    if (!CLOTH_RECS.has(c.name)) CLOTH_RECS.set(c.name, Object.assign({}, CLOTH_BASE, { name: c.name }));
+    L.push([c, { n: c.name, b: "Clothing" }, CLOTH_RECS.get(c.name)]);
+  }
+  return L;
+}
+// a piece's rules: its preset's, or (a Custom Clothing piece) its template's group rules
+const CUSTOM_R = new Map(((typeof DB !== "undefined" && DB.customCloth) || []).filter(t => t.r).map(t => [t.n, t.r]));
+function clothR(c) {
+  return CLOTH_R.get(c.name) || (c.custom && CUSTOM_R.get(c.custom)) || null;
+}
+const clothOwner = c => TABS.find(t => (t.clothes || []).includes(c)) || ST;
+// Serpentine Creature can't wear Pants or Shorts, nor Underwear on the Genitalia (but Strapless or Custom Panties): the reason, or ""
+const SERP_UNDER = [...CLOTH_R.values()].map(r => r.serpUnder).find(Boolean) || [];
+function clothDeny(st, c) {
+  if (!c || st.simpleCloth || !hasName(st, "Serpentine Creature")) return "";
+  const r = clothR(c) || {};
+  if (r.serpNo) return "Serpentine Creature can't wear " + (c.name || "it");
+  if (
+    c.layer === "Underwear" &&
+    c.parts &&
+    c.parts.Genitalia &&
+    !SERP_UNDER.some(x => (c.name + " | " + (c.custom || "")).includes(x))
+  )
+    return "Serpentine Creature can't wear Underwear on the Genitalia (except " + SERP_UNDER.join(" or ") + ")";
+  return "";
+}
+// Multi-Breasted: one Bra per pair of Breasts may be worn at once (Bras don't clash with each other up to that number)
+function clothShare(c, d) {
+  const a = clothR(c),
+    b = clothR(d);
+  if (!(a && a.perPair && b && b.perPair)) return false;
+  const st = clothOwner(c);
+  return (st.clothes || []).filter(x => x.eq !== false && (clothR(x) || {}).perPair).length <= cyBreastPairs(st);
+}
+// Pants and Shorts: items stored inside aren't Targeted and weigh nothing (stored = the piece's id), up to Total Max CD ÷ 30 Weight;
+// putting one in or taking it out is 1 AP in battle (Place / Take an Item)
+const clothStoreCap = c =>
+  fl(Object.keys(c.parts || {}).reduce((a, p) => a + effMax(c, p), 0) / ((clothR(c) || {}).storeDiv || 1));
+const clothStoreW = (st, c) =>
+  st.items.filter(y => y.stored === c.id).reduce((a, y) => a + (itemProps(BYKEY[y.key], y).w || 0) * (y.qty || 1), 0);
+function clothStoreUI(st, c, i) {
+  const r = clothR(c);
+  if (!r || !r.storeDiv) return "";
+  const inside = st.items.filter(y => y.stored === c.id && BYKEY[y.key]),
+    L = st.items.filter(y => !y.stored && !y.dropped && BYKEY[y.key]);
+  return (
+    `<div class="flex small" style="margin-top:6px"><span>Inside: ${inside.length ? inside.map(y => `${esc(itemName(y))} <button class="sm" data-a="clothUnstore" data-i="${i}" data-id="${y.id}" title="Take it out (1 AP in battle)">out</button>`).join(" ") : '<span class="muted">nothing</span>'} · ${clothStoreW(st, c)}/${clothStoreCap(c)} W</span>` +
+    (L.length
+      ? `${sel("", [["", "— put in —"]].concat(L.map(y => [y.id, itemName(y)])), "", `id="cst-${i}" style="width:auto"`)}<button class="sm" data-a="clothStore" data-i="${i}" title="Store it (1 AP in battle): not Targeted, no Weight">Store</button>`
+      : "") +
+    `</div>`
+  );
+}
+const clothStoreAP = () => {
+  if (!inBattleOf(ST)) return true;
+  if (ST.cur.ap < 1) {
+    note("Needs 1 AP.");
+    return false;
+  }
+  ST.cur.ap--;
+  return true;
+};
+const CLOTH_STORE_ACT = {
+  clothStore(el) {
+    const c = ST.clothes[+el.dataset.i],
+      s = $("#cst-" + el.dataset.i),
+      o = c && s && ST.items.find(y => y.id === s.value);
+    if (!o) {
+      note("Pick the item to store.");
+      return;
+    }
+    const w = clothStoreW(ST, c) + (itemProps(BYKEY[o.key], o).w || 0) * (o.qty || 1);
+    if (w > clothStoreCap(c)) {
+      note("Too heavy: " + w + " > " + clothStoreCap(c) + " W.");
+      return;
+    }
+    if (!clothStoreAP()) return;
+    o.stored = c.id;
+    o.eq = false;
+    log("Stored", itemName(o) + " inside " + c.name + " (" + w + "/" + clothStoreCap(c) + " W)");
+    commit();
+  },
+  clothUnstore(el) {
+    const c = ST.clothes[+el.dataset.i],
+      o = ST.items.find(y => y.id === el.dataset.id);
+    if (!c || !o || o.stored !== c.id || !clothStoreAP()) return;
+    delete o.stored;
+    log("Taken out", itemName(o) + " from " + c.name);
+    commit();
+  }
+};
+REG("Hat", { immuneTest: tierImmune({ "Tin Foil": [/Pathokinesis/, ["Telepathy"]] }) });
+REG("Scarf", { immune: ["Frigid", "Chilled"] });
+REG("Tie", {
+  equipBlock(st, o) {
+    return itemsNamed(st, "Tie").some(x => x !== o) ? "Only one Tie can be equipped to the Main Body at a time" : "";
+  }
+});
+// Skateboard: riding (its toggle) ends on a successful Offensive Roll against the rider; damage while riding knocks them down
+const SK_RIDE = "Riding (+6 EVA)";
+REG("Skateboard", {
+  order: 30,
+  // 1 AP to jump on (it is dropped to ride) or step off: the Riding toggle
+  use: {
+    cost: { AP: 1 },
+    run(st, o) {
+      const on = !(o.c || {})[SK_RIDE];
+      (o.c = o.c || {})[SK_RIDE] = on;
+      return on
+        ? "drops the board and starts Riding (+6 Evasion; still −20 Attack as an equipped item)"
+        : "steps off the Skateboard";
+    }
+  },
+  equipBlock(st) {
+    return hasName(st, "Serpentine Creature") || hasName(st, "Multi-Legged")
+      ? "Characters with Serpentine Creature or Multi-Legged can't ride a Skateboard"
+      : "";
+  },
+  struck(T, o, A, p, dealt) {
+    if (!(o.c || {})[SK_RIDE] || (!OFFR.includes(p.type) && p.type !== "SPELL")) return;
+    o.c[SK_RIDE] = false;
+    let t = "knocked off the Skateboard";
+    if (dealt > 0 && T === ST && !immuneTo(T, "Knock Down")) {
+      addStatus("Knock Down");
+      t += " · Knock Down";
+    }
+    return t;
+  }
+});
+// Kick Scooter: +8 Evasion while equipped (data); every successful Offensive Roll against the rider makes them drop it
+REG("Kick Scooter", {
+  order: 30,
+  // equipped to two Arms (both usable)
+  item: { twoArms: 1 },
+  equipBlock(st) {
+    if (hasName(st, "Serpentine Creature") || hasName(st, "Multi-Legged"))
+      return "Characters with Serpentine Creature or Multi-Legged can't ride a Scooter";
+    const c = computeFor(st),
+      A = c.parts.filter(p => /Arm/.test(p.n) && c.hpOf(p.n) > 0 && !st.bound[p.n]);
+    return A.length < 2 ? "A Kick Scooter needs two free Arms" : "";
+  },
+  struck(T, o, A, p) {
+    if (!OFFR.includes(p.type) && p.type !== "SPELL") return;
+    o.eq = false;
+    o.dropped = true;
+    itemEvent(T, o, "dropped");
+    return "Kick Scooter dropped";
+  }
+});
+REG("Gloves", { immuneTest: tierImmune({ Wool: COLD }) });
+REG("Socks", { immuneTest: tierImmune({ Wool: COLD }) });
+REG("Footwear", {
+  immuneTest: tierImmune({ Boots: /Caltrops/ }),
+  equipBlock(st) {
+    return clawFeet(st)
+      ? "Footwear can't be worn with Clawed Feet or Padded Paws"
+      : hasItem(st, "Roller Skates") || hasItem(st, "Jet Boots")
+        ? "Footwear can't be worn with Roller Skates or Jet Boots"
+        : "";
+  }
+});
+REG("Wristwatch", { immune: ["Stop"] });
+REG("Cape", {
+  order: 5,
+  manaCost(st, o, v) {
+    const ts = curTraitSpell();
+    if (ts && /^(Levitation|Flight)$/.test(ts.name) && (!st.roll.vs || st.roll.vs === TAB_ID(st))) return 0;
+  },
+  // grabbed by the cape: Evasion is disabled while any of their limbs is Bound (Levitation / Flight at 0 Mana is rule text)
+  dice(st, o, D) {
+    if (Object.values(st.bound || {}).some(Boolean) && D.EVA) {
+      D.disabled.add("EVA");
+      D.why.cape = "Cape: grabbed (Evasion disabled while Grappled)";
+    }
+  }
+});
+REG("Fake Nails", {
+  order: 5,
+  // not with Gloves (except Fingerless) or Lower Arm Armor
+  equipBlock(st) {
+    if (itemsNamed(st, "Gloves").some(g => !/Fingerless/.test(tierName(g))))
+      return "Fake Nails can't be used with Gloves (except Fingerless)";
+    return !st.simpleCloth &&
+      (st.clothes || []).some(
+        c => c.eq !== false && c.layer === "Armor" && Object.keys(c.parts || {}).some(p => /Lower Arm/.test(p))
+      )
+      ? "Fake Nails can't be used with Lower Arm Armor"
+      : "";
+  },
+  // a Lewd Roll with their hands (no other body part picked) gives +5 to the opponent's Sensitivity Roll
+  send(st, o, P) {
+    const part = st.roll.part || "";
+    if (P.type === "LEW" && (!part || /Arm/.test(part))) P.sensBonus = (P.sensBonus | 0) + 5;
+  }
+});
+// the three pieces; each can be aimed at (Attack or Grapple: Destroyed or Removed) and is listed in o.lost once gone
+const PASTY = [
+  ["Right Nipple", "Chest", { SEN_N: 10 }],
+  ["Left Nipple", "Chest", { SEN_N: 10 }],
+  ["Pussy/Clit", "Genitalia", { SEN_P: 10, SEN_CT: 10 }]
+];
+REG("Pasties", {
+  order: 5,
+  // Nipples and Pussy / Clit stay Covered while worn (−10 Nipple / Clit Sensitivity is data); taken off or lost in battle,
+  // those zones get +10 to Lewd Sensitivity Rolls for the rest of the battle
+  caps(st, o, C) {
+    const lost = o.lost || [];
+    coverParts(
+      C,
+      ["Chest", "Genitalia"].filter(z => !PASTY.some(([n, zz]) => zz === z && lost.includes(n))),
+      "Pasties"
+    );
+  },
+  // a lost piece takes its −10 away too
+  mods(st, o) {
+    const lost = o.lost || [],
+      L = [];
+    if (lost.some(n => /Nipple/.test(n))) L.push(["SEN_N", 10, "Pasties (Nipple Pasty gone)"]);
+    if (lost.includes("Pussy/Clit")) L.push(["SEN_CT", 10, "Pasties (Pussy/Clit Pasty gone)"]);
+    return L;
+  },
+  itemTargets(st, o) {
+    const lost = o.lost || [];
+    return PASTY.filter(([n]) => !lost.includes(n)).map(([n]) => ({
+      id: "pasty:" + o.id + ":" + n,
+      label: n + " Pasty",
+      pen: -20
+    }));
+  },
+  itemTargetHit(st, o, p) {
+    const m = /^pasty:([^:]+):(.+)$/.exec((p.item || {}).id || "");
+    if (!m || m[1] !== o.id) return;
+    const n = m[2],
+      pc = PASTY.find(x => x[0] === n);
+    if (!pc || (o.lost || []).includes(n)) return n + " Pasty is already gone";
+    (o.lost = o.lost || []).push(n);
+    if (st.cur.inBattle)
+      addEffect(st, {
+        name: "Pasties lost (" + n + ")",
+        src: "Pasties",
+        mods: pc[2],
+        flags: { battleOnly: 1 },
+        note: "Exposed: +10 to its Sensitivity Rolls until the end of the battle"
+      });
+    return (
+      n +
+      " Pasty " +
+      (p.type === "GRA" ? "removed" : "destroyed") +
+      ": exposed, +10 to its Sensitivity Rolls for the rest of the battle"
+    );
+  },
+  unequip(st, o) {
+    if (!st.cur.inBattle) return;
+    addEffect(st, {
+      name: "Pasties lost",
+      src: "Pasties",
+      mods: { SEN_N: 10, SEN_P: 10, SEN_CT: 10 },
+      flags: { battleOnly: 1 },
+      note: "Until the end of the battle"
+    });
+    return "Nipples, Pussy and Clit exposed: +10 to their Sensitivity Rolls for the rest of the battle";
+  },
+  dropped(st, o) {
+    return REGS.Pasties.unequip(st, o);
+  }
+});

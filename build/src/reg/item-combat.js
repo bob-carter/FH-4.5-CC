@@ -1,0 +1,524 @@
+// ======================= COMBAT UTILITY (Item registry plan, phase 5) =======================
+const nearTabs = st => TABS.filter(t => t !== st && rangeBetween(st, t) === "Near");
+const firstCopy = (st, o) => itemsNamed(st, BYKEY[o.key].n)[0] === o; // "Does not stack": only one copy counts
+const wears = (t, n) => wornList(t).some(([r]) => BYKEY[r.key] && BYKEY[r.key].n === n);
+const allyOf = (a, b) => a !== b && isAlly(a, b);
+const trueAll = (t, d) => {
+  const c = computeFor(t);
+  c.parts.forEach(p => {
+    t.hp[p.n] = Math.max(0, c.hpOf(p.n) - d);
+  });
+};
+
+// ---- Sustained Spell helpers and team items
+// Cheer Gear (the group rule): Sustained Spells cost 1 AP each turn instead of Mana; Dropped or Destroyed, All Sustained Spells end
+const cheerUpkeep = function (st, o, s) {
+  if (st.cur.ap < 1) return sustainCancel(st, s.link, "no AP for " + itemName(o));
+  st.cur.ap--;
+  return s.name + " sustained by " + itemName(o) + " (−1 AP)";
+};
+const cheerLost = function (st, o) {
+  return sustainCancel(st, null, itemName(o) + " lost") || undefined;
+};
+const CHEER = { upkeep: cheerUpkeep, dropped: cheerLost, destroyed: cheerLost };
+// Headphones (Earwear) on: boosts Sensational Dancer, Battle Dancer and Whirlwind Dance (read by those records)
+const headphonesOn = st =>
+  !!st && st.items.some(o => o.eq && !o.dropped && BYKEY[o.key] && BYKEY[o.key].n === "Earwear" && (o.tier | 0) === 2);
+// Megaphone: the listed voice special rolls reach everyone, allies and opponents alike (Command, Task, Triggered and Ronove: Dictate aren't rolls)
+const MEGAPHONE = ["Sticks & Stones", "High-Pitched Shriek"];
+const megaphoneOn = st =>
+  !!st &&
+  st.items.some(
+    o => o.eq && !o.dropped && BYKEY[o.key] && BYKEY[o.key].n === "Megaphone"
+  ); /* Debilitating Roar (an ability) reads it */
+REG("Megaphone", {
+  order: 20,
+  orders: { targets: 20.05 },
+  targets(st, o, L) {
+    const sr = curSR();
+    if (sr && MEGAPHONE.includes(sr.name)) return TABS.filter(t => t !== st);
+  }
+});
+// Obedience Collar: anyone without Hypnotic Suggestion may order a Collared opponent (a d100, the suggestion table);
+// a Hypnotic Suggestion owner uses the strengthened table through Hypnotic Suggestion itself; Spiral Pupils: a d200
+REG("Obedience Collar", {
+  order: 5,
+  worn: { obedience: 1 },
+  special: {
+    roll: "CUR",
+    noAP: 1,
+    once: "turn",
+    def: ["RES"],
+    replace: 1,
+    avail: () => TABS.some(t => t !== ST && !isAlly(t, ST) && collared(t)),
+    ok: () => {
+      const v = voiceBlock();
+      if (v) return v;
+      if (hasName(ST, "Hypnotic Suggestion")) return "Use Hypnotic Suggestion: the Collar strengthens it";
+      const t = tabOf(ST.roll.vs);
+      return t && collared(t) ? "" : "Order a Collared opponent";
+    },
+    dice: () => {
+      const t = tabOf(ST.roll.vs);
+      return t && spiralOn(ST, t) ? 200 : 100;
+    },
+    ui: () => hypnoUI(),
+    info: () => ({ hypno: ST.roll.hypno | 0, hypnoCloth: ST.roll.hypnoCloth || "" }),
+    land: p => hypnoLand(p, "Obedience Collar")
+  }
+});
+REG("Foam Finger", Object.assign({ order: 5 }, CHEER));
+REG("Banner", {
+  order: 5,
+  ...CHEER,
+  // +1 AP for allies under any Sustained Spell its holder cast (one Banner counts)
+  aura: {
+    mods(owner, o, st) {
+      if (!firstCopy(owner, o) || !allyOf(st, owner)) return;
+      if (fxList(st).some(x => x.sus && x.sus.by === TAB_ID(owner)))
+        return [["AP", 1, "Banner (" + tabName(owner) + ")"]];
+    }
+  }
+});
+REG("Spirit Stick", {
+  order: 5,
+  ...CHEER,
+  // +20 Resistance for its holder and their allies; dropped, −20 Resistance for all of them for 2 turns
+  mods(st, o) {
+    if (firstCopy(st, o)) return [["RES", 20, "Spirit Stick"]];
+  },
+  aura: {
+    mods(owner, o, st) {
+      if (firstCopy(owner, o) && allyOf(st, owner)) return [["RES", 20, "Spirit Stick (" + tabName(owner) + ")"]];
+    }
+  },
+  dropped(st, o) {
+    [st].concat(TABS.filter(t => allyOf(t, st))).forEach(t => rollFx(t, "Spirit Stick dropped", { RES: -20 }, 2));
+    return ["the team's spirits drop: −20 Resistance for 2 turns", cheerLost(st, o)].filter(Boolean).join(" · ");
+  }
+});
+REG("Iron Bell", {
+  // ends every Sustained Spell maintained by its user and all Near characters; their Spell cooldowns are cleared
+  use: {
+    cost: { AP: 1 },
+    run(st) {
+      const L = [st].concat(nearTabs(st));
+      const out = L.map(t => {
+        const x = sustainCancel(t, null, "Iron Bell");
+        t.cur.fxCD = {};
+        return x ? tabName(t) + ": " + x : "";
+      }).filter(Boolean);
+      return out.length ? out.join(" · ") : "no Sustained Spells to end; cooldowns cleared";
+    }
+  }
+});
+REG("Spiritual Object", {
+  order: 5,
+  // Minor and Moderate Combat Spells cost no Mana (its Elemental attunement is rule text)
+  castCost(st, o, c) {
+    if (!firstCopy(st, o)) return;
+    const t = (st.roll.type || "").replace("SPELL:", "");
+    if (t === "Minor" || t === "Moderate") return 0;
+  }
+});
+
+// ---- Area tools
+REG("Laser Pointer", {
+  // Near characters with a Bestial Characteristic (not blindfolded) waste 1 AP unless their Resistance reaches 70
+  use: {
+    cost: { AP: 1 },
+    run(st) {
+      const L = nearTabs(st).filter(
+        t =>
+          t.chars.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].s === "Bestial") &&
+          !wears(t, "Blindfold") &&
+          !hasName(t, "Blind Savant")
+      );
+      return L.length
+        ? L.map(t => {
+            const r = rollTotal(t, "RES");
+            if (r.total >= 70) return tabName(t) + " ignores it (Resistance " + r.total + ")";
+            t.cur.ap = Math.max(0, (t.cur.ap | 0) - 1);
+            return tabName(t) + " chases the dot (Resistance " + r.total + ", −1 AP)";
+          }).join(" · ")
+        : "nobody Near is drawn to it";
+    }
+  }
+});
+REG("Professional Camera", {
+  // the flash: Dazzled on all Near characters; a Near Apparition takes 20% of its Max HP
+  use: {
+    cost: { AP: 2 },
+    run(st) {
+      const L = nearTabs(st);
+      if (!L.length) return "nobody Near";
+      return L.map(t => {
+        let x = immuneTo(t, "Dazzled")
+          ? tabName(t) + " is immune to Dazzled"
+          : t.status.some(s => s.name === "Dazzled")
+            ? tabName(t) + " already Dazzled"
+            : (t.status.push({ name: "Dazzled", turns: (STATUS.Dazzled || {}).turns ?? null }),
+              tabName(t) + " Dazzled");
+        if (hasName(t, "Apparition") && (!st.roll.vs || st.roll.vs === TAB_ID(t))) {
+          const c = computeFor(t),
+            d = fl((c.totalHPmax || c.stats.HP) * 0.2);
+          t.hp["Main Body"] = Math.max(0, c.hpOf("Main Body") - d);
+          x += " (Apparition: −" + d + " HP)";
+        }
+        return x;
+      }).join(" · ");
+    }
+  }
+});
+REG("Flashlight", {
+  // cancels Umbrakinesis Sustained Spells on Near or Far characters (letting Apparitions be hit physically is rule text)
+  use: {
+    cost: { AP: 1 },
+    run(st) {
+      const out = [];
+      TABS.filter(t => rangeBetween(st, t) !== "Distant").forEach(t =>
+        fxList(t)
+          .filter(x => x.sus && (E.find(e => e.n === x.sus.spell) || {}).g === "Umbrakinesis")
+          .forEach(x => {
+            fxEnd(t, x, "Flashlight");
+            out.push(x.name + " on " + tabName(t));
+          })
+      );
+      return out.length ? "ended: " + out.join(", ") : "no Umbrakinesis Spell in range";
+    }
+  }
+});
+const EMP_TECH = /High Tech/;
+REG("EMP Ray", {
+  // Near Opponents: Metallic Frame loses its Traits for a turn, Tool Conversion takes 5 True Damage on every body part,
+  // their High Tech Items lose 5 OD (a Cellphone is wrecked); the other targets in its table are rule text
+  use: {
+    cost: { AP: 1 },
+    run(st) {
+      const L = nearTabs(st).filter(t => !allyOf(t, st));
+      if (!L.length) return "no Near Opponent";
+      return L.map(t => {
+        const x = [];
+        if (hasName(t, "Metallic Frame")) {
+          addEffect(t, { name: "EMP: Traits disabled", src: "EMP Ray", turns: 1, flags: { traitsOff: 1 } });
+          x.push("Traits disabled for 1 turn");
+        }
+        if (ownsAny(t, ["Tool Conversion: Robotification"])) {
+          trueAll(t, 5);
+          x.push("5 True Damage to every body part");
+        }
+        t.items
+          .filter(
+            o =>
+              BYKEY[o.key] &&
+              EMP_TECH.test(BYKEY[o.key].s || "") &&
+              !(REGS[BYKEY[o.key].n] && REGS[BYKEY[o.key].n].item && REGS[BYKEY[o.key].n].item.empProof)
+          )
+          .forEach(o => {
+            const mx = itemProps(BYKEY[o.key], o).od;
+            if (/Cellphone/.test(BYKEY[o.key].n)) o.od = 0;
+            else if (mx) o.od = Math.max(0, (o.od ?? mx) - 5);
+            x.push(itemName(o) + " OD " + (o.od ?? "—"));
+          });
+        return tabName(t) + ": " + (x.join(", ") || "nothing electronic");
+      }).join(" · ");
+    }
+  }
+});
+REG("Cross", {
+  order: 5,
+  // needs a Blessing; Near characters with the listed Characteristics, Magic Spell Traits or Curse Traits take 5 True Damage
+  // × that count on every body part and their Sustained Spells end (being driven Far is rule text); once per turn.
+  // Carried, it gives immunity to a summoned Demon's Authority (the Seals).
+  use: {
+    cost: { AP: 1 },
+    run(st, o) {
+      if (!st.bc.some(b => BYKEY[b.key] && BYKEY[b.key].b === "Blessing" && !b.dis)) {
+        note("The Cross needs its holder to be Blessed.");
+        return false;
+      }
+      if (st.cur.crossTurn === st.cur.turn) {
+        note("The Cross can be used once per turn.");
+        return false;
+      }
+      st.cur.crossTurn = st.cur.turn;
+      const out = nearTabs(st)
+        .map(t => {
+          if (entityOf(t) && !isAlly(t, st)) {
+            t.cur.entity.gone = 1;
+            return tabName(t) + " is banished";
+          }
+          const n = t.chars
+            .concat(t.traits)
+            .filter(
+              x =>
+                x.on !== false &&
+                BYKEY[x.key] &&
+                (CROSS_LIST.includes(BYKEY[x.key].n) ||
+                  (BYKEY[x.key].b === "Magic" && /\bSpell\b/.test(BYKEY[x.key].meta || "")) ||
+                  (BYKEY[x.key].b === "BCTrait" && /Curse/.test(BYKEY[x.key].g || "")))
+            ).length;
+          if (!n) return "";
+          trueAll(t, 5 * n);
+          const s = sustainCancel(t, null, "Cross");
+          return tabName(t) + ": " + 5 * n + " True Damage to every body part" + (s ? " · " + s : "");
+        })
+        .filter(Boolean);
+      return out.length ? out.join(" · ") : "nobody Near is affected";
+    }
+  },
+  immuneTest(st, o, n) {
+    return /^Seal: |Authority/.test(n);
+  }
+});
+const CROSS_LIST = [
+  "Perverted Thoughts",
+  "Motionless Casting",
+  "Surgical Precision",
+  "Horny",
+  "Serpentine Creature",
+  "Undead",
+  "Gemstone Host",
+  "Utility Mage",
+  "One Spell Pony",
+  "Mana Barrier",
+  "Mana Powered",
+  "Prodigious Spellslinger",
+  "Extra Extraordinary",
+  "Perfect Miasma Control",
+  "Magical Girl Transformation",
+  "Carnal Mode Transformation",
+  "Draconic Spirit",
+  "Apparition",
+  "Demonic",
+  "Tarnished Heart",
+  "Sin Embodiment",
+  "Energy Blast",
+  "Idol Love",
+  "Polemokinesis",
+  "Tainted",
+  "Tool Conversion",
+  "Otherworldly Entity",
+  "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation"
+];
+
+// ---- Reactions
+const MIRROR_TIERS = ["Minor", "Moderate", "Major", "Monumental", "Magnificent"];
+REG("Mirror", {
+  // 1 AP (this turn's or next turn's): an incoming Spell is reflected back at its caster if the Mirror can take its Tier,
+  // otherwise the Mirror shatters. Its Max Spell Tier is picked on the item (it follows the Mirror's weight).
+  itemUI: (st, o, i) =>
+    `<label class="inline">Holds up to ${sel(`items.${i}.maxTier`, MIRROR_TIERS, o.maxTier || "Minor", 'style="width:auto"')}</label>`,
+  reaction: {
+    has: () => hasItem(ST, "Mirror"),
+    when: p => (p.type === "SPELL" || !!p.textSpell) && p.textSpell !== "Unseen Hand",
+    label: "Mirror (reflect, 1 AP)",
+    run: p => {
+      const o = itemsNamed(ST, "Mirror")[0];
+      const ap = spendDTF();
+      const tier = p.tier || "Minor";
+      if (MIRROR_TIERS.indexOf(tier) > MIRROR_TIERS.indexOf(o.maxTier || "Minor")) {
+        ST.items.splice(ST.items.indexOf(o), 1);
+        return { txt: ap + " · the Mirror shatters (" + tier + " is too strong)" };
+      }
+      const A = tabOf(p.fromId);
+      if (A) {
+        const back = Object.assign({}, p, {
+          id: uid(),
+          fromId: TAB_ID(ST),
+          from: tabName(ST),
+          label: p.label + " (Mirrored)",
+          done: [],
+          tried: [],
+          part: "Main Body",
+          cloth: null,
+          multi: false
+        });
+        (A.incoming = A.incoming || []).push(back);
+      }
+      return { negate: 1, txt: ap + " · reflected back" + (A ? " at " + tabName(A) : "") };
+    }
+  }
+});
+const GEMS_ELEM = {
+  Sunstone: "Incendium",
+  Amethyst: "Fulgur",
+  Celestite: "Glacialis",
+  Jade: "Terra",
+  Kyanite: "Ventus",
+  Aquamarine: "Nympha",
+  Labradorite: "Sacratus",
+  Opal: "Malignus"
+};
+REG("Unrefined Gemstone", {
+  order: 5,
+  // 1 AP: absorbs an incoming action imbued with its gem's Elemental (negated); charged, it halves the damage of that
+  // Pure Elemental. Releasing the absorbed action is rule text.
+  itemUI: (st, o, i) =>
+    `<label class="inline">${sel(
+      `items.${i}.gem`,
+      Object.keys(GEMS_ELEM).map(g => [g, g + " (" + GEMS_ELEM[g] + ")"]),
+      o.gem || "Sunstone",
+      'style="width:auto"'
+    )}</label>${o.charged ? '<span class="chip">charged</span>' : ""}`,
+  reaction: {
+    has: () => itemsNamed(ST, "Unrefined Gemstone").some(o => !o.charged),
+    when: p => (p.imbue || []).length > 0,
+    label: "Unrefined Gemstone (absorb, 1 AP)",
+    run: p => {
+      const o = itemsNamed(ST, "Unrefined Gemstone").find(
+        o => !o.charged && (p.imbue || []).some(n => elemOf(n) === GEMS_ELEM[o.gem || "Sunstone"])
+      );
+      if (!o) return { txt: "no Gemstone of this Elemental" };
+      ST.cur.ap = Math.max(0, ST.cur.ap - 1);
+      o.charged = GEMS_ELEM[o.gem || "Sunstone"];
+      return { negate: 1, txt: "absorbed " + o.charged + " · −1 AP" };
+    }
+  },
+  damaged(st, o, r, p) {
+    if (o.charged && (p.imbue || []).includes(o.charged + ": Pure")) {
+      r.d = fl(r.d / 2);
+      r.txt = (r.txt || "") + "Unrefined Gemstone halves " + o.charged + " · ";
+    }
+    return r;
+  },
+  orders: { damaged: 20.03 }
+});
+REG("Jet Boots", {
+  equipBlock(st) {
+    return hasItem(st, "Footwear") ? "Jet Boots can't be worn with Footwear" : "";
+  },
+  // while Airborne: one more Evasion Roll after a failed one, once per Opponent each turn
+  reaction: {
+    has: () => hasItem(ST, "Jet Boots") && ST.status.some(s => s.name === "Airborne"),
+    when: p => (p.done || []).includes("EVA") && (ST.cur.jetBoots || {})[p.fromId] !== ST.cur.turn,
+    label: "Jet Boots (another Evasion)",
+    run: p => {
+      (ST.cur.jetBoots = ST.cur.jetBoots || {})[p.fromId] = ST.cur.turn;
+      p.done = p.done.filter(k => k !== "EVA");
+      (ST.incoming = ST.incoming || []).includes(p) || ST.incoming.push(p);
+      return { txt: "Evasion can be rolled again" };
+    }
+  }
+});
+
+// ---- Flight gear (the AP for changing position is rule text)
+REG("Gravity Drive", {
+  immuneTest(st, o, n, b, e) {
+    return !!(e && e.g === "Gyrokinesis" && st.status.some(s => s.name === "Airborne"));
+  }
+});
+REG("Magnetic Rise", {
+  order: 5,
+  item: { empProof: 1 },
+  immuneTest(st, o, n, b, e) {
+    return !!(e && e.g === "Magnokinesis" && st.status.some(s => s.name === "Airborne"));
+  },
+  moveCost(st, o, c) {
+    return st.status.some(s => s.name === "Airborne") ? Math.max(0, c - 1) : c;
+  }
+});
+
+// ---- Augmented Reality Visor: switched between modes for 1 AP (Use). Aim Assist: two Offensive rolls, the higher vs Far /
+// Distant targets and the lower vs Near ones; Thermal: unaffected by stealth and invisibility. Scanner and X-Ray are rule text.
+const VISOR = ["Off", "Scanner", "Aim Assist", "Thermal", "X-Ray"];
+REG("Augmented Reality Visor", {
+  order: 5,
+  // X-Ray: can inflict Broken and Concussed
+  physStatus(st, o, L, key) {
+    if (key === "ATT" && o.mode2 === "X-Ray")
+      return L.concat([
+        { n: "Broken", src: "X-Ray" },
+        { n: "Concussed", src: "X-Ray" }
+      ]);
+  },
+  itemUI: (st, o, i) =>
+    `<span class="muted">Mode: ${esc(o.mode2 || "Off")}</span><label class="inline">switch to ${sel(`items.${i}.next`, VISOR, o.next || "Aim Assist", 'style="width:auto"')}</label>`,
+  use: {
+    cost: { AP: 1 },
+    run(st, o) {
+      o.mode2 = o.next || "Aim Assist";
+      return "Visor: " + o.mode2;
+    }
+  },
+  raw(st, o, r, dice, type) {
+    if (o.mode2 !== "Aim Assist" || !OFFR.includes(type)) return;
+    const T = rollTargets()[0];
+    if (!T || T === st) return;
+    const r2 = rnd(dice),
+      far = rangeBetween(st, T) !== "Near",
+      v = far ? Math.max(r, r2) : Math.min(r, r2);
+    return [v, "Aim Assist: " + r + " / " + r2 + ", the " + (far ? "higher" : "lower") + " counts"];
+  },
+  immuneTest(st, o, n) {
+    return o.mode2 === "Thermal" && /^(Bael|Stealth|False Doll|Invisibility|Stalker Tentacle)/.test(n);
+  }
+});
+
+// ---- The milk set: Pressure Tank stores Milk Jugs (MJ tracker) from its Suction Cups each turn while on; Milk Rifle's
+// Attacks spend up to its limit as Extra Physical Damage
+const TANK_MAX = { Light: 100, Medium: 200, Heavy: 400, Cumbersome: 800, Leaden: 1600 },
+  RIFLE_MAX = { Feathery: 10, Light: 20, Medium: 40, Heavy: 80, Cumbersome: 160, Leaden: 320 };
+const wPick = (i, o, key, L, def) =>
+  `<label class="inline">Weight ${sel(`items.${i}.${key}`, L, o[key] || def, 'style="width:auto"')}</label>`;
+// the Milk in a Pressure Tank (o.mj) is part of the owner's Milk Jugs; spending Milk empties tanks too (capped by the pool)
+const tankMj = (st, o) => Math.min(o.mj | 0, trkGet(st, "mj"));
+REG("Pressure Tank", {
+  order: 5,
+  itemUI: (st, o, i) =>
+    wPick(i, o, "tw", Object.keys(TANK_MAX), "Light") +
+    chk(`items.${i}.on2`, !!o.on2, "extracting") +
+    `<span class="muted">${tankMj(st, o)} / ${TANK_MAX[o.tw || "Light"]} MJ</span>`,
+  // extracting: the sprayed Milk goes into the tank, up to its size; full, extraction turns off
+  milkStore(st, o, n, src) {
+    if (!o.on2) return;
+    const mx = TANK_MAX[o.tw || "Light"],
+      have = tankMj(st, o),
+      k = Math.min(n, mx - have);
+    if (k <= 0) {
+      o.on2 = false;
+      return;
+    }
+    o.mj = have + k;
+    mjGain(st, k, src);
+    if (o.mj >= mx) o.on2 = false;
+    return k + " MJ into the Pressure Tank" + (o.mj >= mx ? " (full: extraction off)" : "");
+  },
+  turnStart(st, o, notes) {
+    if (o.mj) o.mj = tankMj(st, o);
+    if (!o.on2) return;
+    const cups = itemsNamed(st, "Suction Cups").length;
+    if (!cups) return;
+    for (let k = 0; k < cups && o.on2; k++) notes.push("Pressure Tank: " + sensAs(st, "N", 0, "Pressure Tank"));
+  },
+  // OD 0: the Milk inside is lost for good
+  destroyed(st, o) {
+    const n = tankMj(st, o);
+    if (n) {
+      mjSpend(st, n);
+      o.mj = 0;
+      return "the Pressure Tank's " + n + " MJ are lost";
+    }
+  }
+});
+REG("Milk Rifle", {
+  order: 5,
+  item: { weapon: 1 },
+  itemUI: (st, o, i) =>
+    wPick(i, o, "rw", Object.keys(RIFLE_MAX), "Feathery") +
+    `<label class="inline">MJ per shot ${num(`items.${i}.mjShot`, o.mjShot | 0, "xs", 'min="0"')}</label>`,
+  // the EPD of an Attack with it is the MJ spent (up to its limit; taken from the MJ tracker)
+  itemEPD(st, o, ep, it) {
+    if (it !== o) return;
+    const n = Math.min(o.mjShot | 0, RIFLE_MAX[o.rw || "Feathery"], trkGet(st, "mj") | 0);
+    return n;
+  },
+  offensiveRoll(st, o, key) {
+    if (key !== "ATT" || st.roll.weapon !== o.id) return;
+    const n = Math.min(o.mjShot | 0, RIFLE_MAX[o.rw || "Feathery"], trkGet(st, "mj") | 0);
+    if (n) {
+      trkAdd(st, "mj", -n);
+      return " · Milk Rifle: −" + n + " MJ";
+    }
+  }
+});

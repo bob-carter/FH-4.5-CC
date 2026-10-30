@@ -1,0 +1,994 @@
+REG("Jinx", {
+  spellFx: t => ({
+    flags: { jinx: PCT20[tierIx(t)] },
+    note:
+      "Rolls in the bottom " + PCT20[tierIx(t)] + "% of the dice fail automatically (5 True Damage to the Main Body)"
+  })
+});
+REG("Lacerate", {
+  special: {
+    spell: 1,
+    def: ["STR"],
+    noDmg: 1,
+    replace: 1,
+    land: () => {
+      addStatus("Bleed");
+      return "Bleed inflicted";
+    }
+  }
+});
+REG("Leave Luck To The Heavens", {
+  spell: () => {
+    const who = rnd(8),
+      c = rnd(100);
+    const opp = TABS.filter(x => x !== ST && !isAlly(x, ST)),
+      al = TABS.filter(x => x !== ST && isAlly(x, ST));
+    const pick = ST.roll.vs && tabOf(ST.roll.vs);
+    const W = [
+      [ST],
+      pick && isAlly(pick, ST) ? [pick] : al.length ? [al[0]] : [ST],
+      al.length ? al : [ST],
+      [ST].concat(al),
+      pick && !isAlly(pick, ST) ? [pick] : opp.slice(0, 1),
+      opp,
+      TABS.filter(x => x !== ST),
+      TABS.slice()
+    ][who - 1];
+    return "d8 = " + who + ", d100 = " + c + " → " + W.map(tabName).join(", ") + ": " + luckApply(c, W);
+  }
+});
+REG("Level Drain", {
+  rules: { levelDrain: 1 }
+});
+const LIFT_IMMUNE = [
+  "Knock Down",
+  "Shinobi No Jutsu: Traps",
+  "Rune Trap",
+  "Sticky Goop: Gooey Trap",
+  "Devious Trap",
+  "Earthquake"
+];
+REG("Levitation", {
+  // neither Grounded nor Airborne; an extra Evasion Roll after a failed one (the Flight reaction); the trap / Knock Down immunities
+  spellFx: () => ({
+    flags: { liftRetry: 1, restraintFree: 1 },
+    immune: LIFT_IMMUNE.slice(),
+    note: "Neither Grounded nor Airborne; one more Evasion Roll after a failed one; immune to Knock Down and traps. Restraints don't disable Evasion or movement"
+  })
+});
+REG("Lewd Healing", {
+  rules: { lewdHealing: 1 }
+});
+REG("Life Drain", {
+  order: 5,
+  orders: { landed: 5.04 },
+  // a Physical Offensive Roll that deals damage heals their Main Body by that much and removes one of their Physical Status Effects
+  landed(A, o, T, p, dealt) {
+    if (hitIsPhys(p) && dealt > 0) {
+      const aC = computeFor(A);
+      A.hp["Main Body"] = Math.min(aC.maxOf("Main Body"), aC.hpOf("Main Body") + dealt);
+      const i = A.status.findIndex(x => (STATUS[x.name] || {}).t === "Physical"),
+        gone = i >= 0 ? A.status.splice(i, 1)[0].name : "";
+      return "Life Drain: " + tabName(A) + " +" + dealt + " HP" + (gone ? ", " + gone + " removed" : "");
+    }
+  }
+});
+REG("Idealized Form", {
+  rules: { idealizedForm: 1 } // its Level 9 requirement stays met after the reset to Level 1
+});
+// Life Devour: a defeated opponent gives a share of their Max HP and Max MM, by Enemy Category or (other characters) the Level difference
+const DEVOUR_CAT = { Lowly: 20, Monstrous: 40, Devil: 60, Fiend: 80, Lord: 100 };
+const devourPct = (st, t) =>
+  t.id.type === "Enemy"
+    ? DEVOUR_CAT[(t.enemy || {}).cat] | 0
+    : Math.max(0, Math.min(200, 100 + 20 * ((t.lvl.level | 0) - (st.lvl.level | 0))));
+REG("Life Devour", {
+  ability: {
+    ui: () =>
+      pickTab(
+        TABS.filter(t => t !== ST && !isAlly(t, ST) && defeatedNow(t) && !(ST.cur.devoured || []).includes(TAB_ID(t))),
+        "defeated opponent"
+      ),
+    use: i => {
+      const t = tabOf(i.t);
+      if (!t) return false;
+      if (!defeatedNow(t) || (ST.cur.devoured || []).includes(TAB_ID(t))) {
+        note(tabName(t) + " isn't a defeated opponent who hasn't rewarded them yet.");
+        return false;
+      }
+      const pc = devourPct(ST, t),
+        tC = computeFor(t),
+        hp = fl((tC.parts.reduce((a, p) => a + tC.maxOf(p.n), 0) * pc) / 100),
+        mm = fl((tC.stats.MM * pc) / 100);
+      ST.cur.devoured = (ST.cur.devoured || []).concat(TAB_ID(t));
+      const mp = C.parts.find(p => p.n === "Main Body") ? "Main Body" : "Head";
+      ST.hp[mp] = Math.min(C.maxOf(mp), C.hpOf(mp) + hp);
+      manaGain(ST, mm, C.stats.MM);
+      return "Life Devour: " + tabName(t) + " (" + pc + "%) → +" + hp + " HP, +" + mm + " Mana";
+    }
+  },
+  battleEnd(st) {
+    delete st.cur.devoured;
+  } // each opponent rewards once per battle
+});
+REG("Living Item", {
+  spell: () => {
+    const { t, o } = pickItem();
+    if (!o) return "choose the item";
+    const frag = ST.items.findIndex(x => /Soul Fragment/.test(itemName(x)));
+    if (frag < 0) return "needs an equipped Soul Fragment";
+    ST.items.splice(frag, 1);
+    addMod(o, { n: "Tsukumogami", mode: "", soul: "" });
+    return itemName(o) + " becomes a Tsukumogami (choose its Soul on the item)";
+  }
+});
+// Lock On applies to this Spell: ticked, Single-Target (AOE with Holy), not stored as a Charge, and not used yet this turn
+function lockOnNow(st, tp) {
+  const R = st.roll;
+  return (
+    !!R.lockOn &&
+    hasName(st, "Lock On") &&
+    R.spMode !== "Charge" &&
+    st.cur.lockOnTurn !== st.cur.turn &&
+    (tp === "Single" || (tp === "AOE" && boosted(st, "Lock On")))
+  );
+}
+const lockOnType = st => {
+  const ts = curTraitSpell();
+  return ts ? tsType(ts) : st.roll.spType || "Single";
+};
+REG("Lock On", {
+  order: 20,
+  orders: { castCost: 20.01, rollUI: 20.01 },
+  // ×3 Mana (AOE ×2 with Holy): the Spell can't be avoided (sent Unavoidable in doCombatRoll)
+  castCost(st, o, c, tp) {
+    if (lockOnNow(st, tp)) c *= tp === "AOE" ? 2 : 3;
+    return c;
+  },
+  rollUI(st, o, rtype, ts, R) {
+    if (rtype.startsWith("SPELL:") || (ts && ts.key))
+      return `<div class="shrink"><label>&nbsp;</label>${st.cur.lockOnTurn === st.cur.turn ? '<span class="tiny muted">Lock On used this turn</span>' : chk("roll.lockOn", R.lockOn, "Lock On (×3 Mana, guaranteed)")}</div>`;
+  },
+  // its Elemental Status Effects are guaranteed, at Strength 50
+  send(st, o, P) {
+    if (lockOnNow(st, lockOnType(st)) && (P.type === "SPELL" || P.textSpell)) {
+      P.str50 = 1;
+      if ((P.imbue || []).includes("Malignus")) P.lockMal = 1;
+    }
+  },
+  // with Malignus: the one it hits makes a Non-Erotic Sensitivity Roll
+  landed(A, o, T, p) {
+    if (p.lockMal) return " · Lock On (Malignus): " + sensAs(T, "NE", 0, "Lock On (Malignus)");
+  },
+  // once per turn: a cast that went out with it uses it up
+  afterRoll(st, o, res, sent) {
+    const t = st.roll.type || "";
+    if ((t.startsWith("SPELL:") || t.startsWith("TSPELL:")) && sent && sent.length && lockOnNow(st, lockOnType(st))) {
+      st.cur.lockOnTurn = st.cur.turn;
+      st.roll.lockOn = false;
+    }
+  }
+});
+REG("Locked Potential", {
+  spellFx: () => ({ flags: { traitsOff: 1 }, note: "Their Traits are disabled" })
+});
+REG("Love Bomb", {
+  special: {
+    spell: 1,
+    dmg: x => fl((fl(ST.cur.pp / [25, 20, 15, 10, 5][tierIx(x.tier)]) + C.stats.SD) * (x.sdF || 1)),
+    note: "PP ÷ tier divisor"
+  }
+});
+REG("Lucky", {
+  spellFx: t => ({
+    flags: { lucky: PCT20[tierIx(t)] },
+    note: "Rolls in the top " + PCT20[tierIx(t)] + "% of the dice succeed automatically"
+  })
+});
+REG("Lust Aura", {
+  order: 5,
+  orders: { "always.turnStart": 5.03 },
+  // active: everyone Near gains 40 PP at the start of their turn
+  always: {
+    turnStart(st, notes) {
+      TABS.filter(t => t !== st).forEach(t => {
+        if (rangeBetween(st, t) === "Near" && fxNamed(t, "Lust Aura")) {
+          st.cur.pp = Math.min(computeFor(st).ppMax, st.cur.pp + 40);
+          notes.push("Lust Aura from " + tabName(t) + ": +40 PP");
+        }
+      });
+    }
+  },
+  ability: {
+    toggle: () => !!fxNamed(ST, "Lust Aura"),
+    use: () => {
+      const o = fxNamed(ST, "Lust Aura");
+      if (o) {
+        removeEffect(ST, o.id);
+        return "Lust Aura off";
+      }
+      addEffect(ST, {
+        name: "Lust Aura",
+        src: "Lust Aura",
+        note: "All Near characters gain +40 PP at the start of their turn"
+      });
+      return "Lust Aura on";
+    }
+  }
+});
+REG("Magic Devour", {
+  reaction: {
+    has: () =>
+      hasName(ST, "Magic Devour") &&
+      (hasName(ST, "Mana Barrier") ||
+        hasName(ST, "Elemental Immunity") ||
+        hasName(ST, "Elemental Resistance") ||
+        hasName(ST, "Elemental Absorption") ||
+        hasName(ST, "Elemental Affinity") ||
+        hasName(ST, "Magic Resistant")),
+    when: p => p.type === "SPELL" || !!p.textSpell,
+    label: "Magic Devour",
+    run: p => {
+      const corr = (p.imbue || []).some(n => /Corrupted/.test(n)),
+        sp = p.type === "SPELL" && !p.textSpell;
+      const cost =
+        p.cost != null
+          ? p.cost
+          : (() => {
+              const e = E.find(x => x.n === p.textSpell);
+              const tr = e && ((e.meta || "").match(/Tier: (\w+)/) || [])[1];
+              return PK_NAMES.includes(tr) ? pkCost(tr, "Single", "Normal", 0) : 40;
+            })();
+      const n = fl((sp ? (corr ? p.dmgPot | 0 : p.dmg | 0) : cost) / 2),
+        room = manaRoom(ST, C.stats.MM),
+        mm = Math.min(n, room),
+        hp = n - mm,
+        gm = manaGain(ST, mm, C.stats.MM);
+      if (hp > 0) ST.hp["Main Body"] = Math.min(C.maxOf("Main Body"), C.hpOf("Main Body") + hp);
+      let x = hp > 0 ? " (+" + hp + " Main Body HP; split it by hand)" : "";
+      if (boosted(ST, "Magic Devour")) {
+        const s = ST.status.find(z => ["Physical", "Elemental"].includes((STATUS[z.name] || {}).t));
+        if (s) {
+          ST.status = ST.status.filter(z => z !== s);
+          x = " · " + s.name + " removed";
+        }
+      }
+      return { negate: 1, txt: "Spell consumed: +" + mm + " Mana" + gm.to + x };
+    }
+  }
+});
+REG("Magic Mimicry", {
+  ability: {
+    cost: { AP: 1 },
+    ok: () => (ENC.lastSpell && ENC.lastSpell.by !== TAB_ID(ST) ? "" : "No Spell to mimic yet"),
+    ui: () => {
+      const H = (ENC.spellHist || []).filter(s => s.by !== TAB_ID(ST));
+      const last = H.length ? H[H.length - 1].by : null;
+      const L = boosted(ST, "Magic Mimicry") ? H.filter(s => s.by === last) : H.slice(-1);
+      return (
+        sel(
+          "",
+          L.map((s, j) => [H.indexOf(s), s.label + " (" + s.total + ")"]),
+          "",
+          'class="abil-in" data-in="k" style="width:auto"'
+        ) +
+        pickTab(
+          TABS.filter(t => t !== ST),
+          "target"
+        )
+      );
+    },
+    use: i => {
+      {
+        const H = ENC.spellHist || [];
+        if (i.k != null && H[+i.k]) ENC.lastSpell = H[+i.k];
+      }
+      const L = ENC.lastSpell,
+        t = tabOf(i.t);
+      if (!L || !t) return false;
+      pushIncoming(t, ST, {
+        type: L.type,
+        label: "Mimicked " + L.label,
+        total: L.total,
+        dmg: L.dmg,
+        part: L.part || "Main Body",
+        textSpell: L.textSpell || null
+      });
+      return "Mimicked " + L.label + " (" + L.total + ") at " + tabName(t);
+    }
+  }
+});
+REG("Malignus", {
+  order: 20,
+  orders: { castCost: 20.02 },
+  // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands
+  imbue: {
+    rolls: ["CUR", "ATT"],
+    spellOnly: 1,
+    corrupt: 1,
+    minStage: "Blemished",
+    status: { n: "Mindbreak", at: "Head" },
+    land: p => "Malignus: Curse Roll without conditions"
+  },
+  boostRules: { malignusAgain: st => st.traits.some(o => BYKEY[o.key] && BYKEY[o.key].n === "Malignus") },
+  // Spell Modes (Rapid / Power / Dense) can't be used with Malignus
+  block(st) {
+    const R = st.roll;
+    if (/^SPELL:/.test(R.type || "") && (R.imbue || []).includes("Malignus") && (R.spMode || "Normal") !== "Normal")
+      return ["Malignus", "Spell Modes can't be used with Malignus"];
+  },
+  // Spells imbued with Malignus are free
+  castCost(st, o, c) {
+    if ((st.roll.imbue || []).includes("Malignus")) return 0;
+  }
+});
+REG("Mana Aura", {
+  boostRules: { manaAuraFar: 1 },
+  ability: {
+    cost: {},
+    ui: () => numIn("Mana each", ST.cur.manaAura || ""),
+    toggle: () => !!ST.cur.manaAura,
+    use: i => {
+      if (ST.cur.manaAura) {
+        delete ST.cur.manaAura;
+        return "Mana Aura off";
+      }
+      const n = +i.n || 0;
+      if (n <= 0) return false;
+      if (auto("abilityCost")) {
+        if (ST.cur.ap < 1) {
+          note("Mana Aura needs 1 AP.");
+          return false;
+        }
+        ST.cur.ap--;
+      }
+      ST.cur.manaAura = n;
+      return (
+        "Mana Aura on: " +
+        n +
+        " Mana to each " +
+        (boosted(ST, "Mana Aura") ? "Near or Far" : "Near") +
+        " ally at End Turn (1 AP per turn)"
+      );
+    }
+  }
+});
+REG("Mana Cocoon", {
+  order: 20,
+  orders: { "always.damaged": 20.06 },
+  // damage drains Mana instead (×10, Holy ×5) until it runs out
+  always: {
+    damaged(st, r) {
+      if (fxFlag(st, "cocoon") && r.d > 0) {
+        const x = boosted(st, "Mana Cocoon") ? 5 : 10;
+        const need = r.d * x;
+        if (manaHave(st) >= need) {
+          manaSpend(st, need);
+          r.txt += "Mana Cocoon: −" + need + " Mana instead · ";
+          r.d = 0;
+        } else {
+          const cov = fl(st.cur.mm / x);
+          st.cur.mm = 0;
+          r.d -= cov;
+          r.txt += "Mana Cocoon: Mana ran out · ";
+        }
+      }
+      return r;
+    }
+  },
+  ability: {
+    once: "turn",
+    toggle: () => !!fxNamed(ST, "Mana Cocoon"),
+    use: () => {
+      const o = fxNamed(ST, "Mana Cocoon");
+      if (o) {
+        removeEffect(ST, o.id);
+        return "Mana Cocoon off";
+      }
+      addEffect(ST, {
+        name: "Mana Cocoon",
+        src: "Mana Cocoon",
+        flags: { cocoon: 1, noPhysStatus: 1 },
+        note:
+          "Damage to them and their items drains Mana instead (Damage × " + (boosted(ST, "Mana Cocoon") ? 5 : 10) + ")"
+      });
+      return "Mana Cocoon on";
+    }
+  }
+});
+REG("Mana Drip", {
+  order: 5,
+  orders: { landed: 5.03 },
+  landed(A, o, T, p) {
+    if (!OFFR.concat(["SPELL"]).includes(p.type)) return;
+    const n = fl((computeFor(A).stats.MR | 0) / (boosted(A, "Mana Drip") ? 2 : 4));
+    if (n) {
+      const g = manaGain(A, n);
+      return "Mana Drip: +" + g.n + " Mana" + g.to;
+    }
+  }
+});
+const loanLocked = st =>
+  ((st.trk || {}).loan | 0) > 0 && (st.cur.loanTurns | 0) >= 50 + (boosted(st, "Mana Loan") ? 5 : 0);
+REG("Mana Loan", {
+  order: 5,
+  orders: { trackerUI: 5.01, "always.turnStart": 50.07 },
+  // when Mana runs short, borrow the rest (max 10,000 owed)
+  coverMana(st, o, c) {
+    if (payWith() !== "MM" || loanLocked(st)) return false;
+    const short = c - st.cur.mm;
+    if (short <= 0) return true;
+    if (trkGet(st, "loan") + short > 10000) return false;
+    trkAdd(st, "loan", short);
+    st.cur.mm += short;
+    log("Mana Loan", "Borrowed " + short + " Mana (owed " + trkGet(st, "loan") + ")");
+    return true;
+  },
+  trackerUI(st) {
+    if (trkGet(st, "loan")) return `<button class="sm" data-a="loanRepay">Repay from Mana</button>`;
+  },
+  actions: {
+    loanRepay() {
+      const n = Math.min(ST.cur.mm, trkGet(ST, "loan"));
+      ST.cur.mm -= n;
+      trkAdd(ST, "loan", -n);
+      log("Mana Loan", "Repaid " + n + " (owed " + trkGet(ST, "loan") + ")");
+      commit();
+    }
+  },
+  // unpaid debt (+5 turns each with Prodigious Spellslinger): MR to the debt after 10 / 20 turns, 5% Max HP True Damage
+  // to the Main Body each turn after 30, other HP / Mana gains to the debt after 40 (by hand), no Mana use after 50
+  always: {
+    turnStart(st, notes) {
+      if (trkGet(st, "loan") > 0) {
+        const n0 = (st.cur.loanTurns = (st.cur.loanTurns | 0) + 1);
+        const add = boosted(st, "Mana Loan") ? 5 : 0;
+        const sc = computeFor(st),
+          mr = sc.stats.MR | 0;
+        const part = n0 >= 20 + add ? mr : n0 >= 10 + add ? fl(mr / 2) : 0;
+        if (part > 0) {
+          const n = Math.min(part, trkGet(st, "loan"), st.cur.mm);
+          st.cur.mm -= n;
+          trkAdd(st, "loan", -n);
+          notes.push("Mana Loan (" + n0 + " turns owed): " + n + " MR goes to the debt");
+        }
+        if (n0 >= 30 + add) {
+          const d = fl(sc.totalHPmax * 0.05);
+          st.hp["Main Body"] = Math.max(0, sc.hpOf("Main Body") - d);
+          notes.push("Mana Loan: " + d + " True Damage to the Main Body");
+        }
+        if (n0 >= 40 + add) notes.push("Mana Loan: all HP and Mana gained goes to the debt (by hand)");
+        if (n0 >= 50 + add) notes.push("Mana Loan: anything that requires Mana is disabled");
+      } else st.cur.loanTurns = 0;
+    },
+    actGate(st, key, spell) {
+      if (spell && loanLocked(st)) return "Mana Loan: 50 turns in debt, anything that requires Mana is disabled";
+    }
+  }
+});
+REG("Marked", {
+  spellFx: () => ({ flags: { marked: 1 }, note: "Offensive Rolls against them use d100 and ignore negative modifiers" })
+});
+REG("Material Alteration", {
+  spell: () => {
+    const { o } = pickItem();
+    if (!o) return "choose the item";
+    const mat = ST.roll.itemOpt && MATERIALS[ST.roll.itemOpt] ? ST.roll.itemOpt : "Metal";
+    addMod(o, { n: "Material Means", material: mat, spell: 1, replace: 1 });
+    return itemName(o) + " becomes " + mat + " (" + MATERIALS[mat].d + ")";
+  }
+});
+REG("Meditation", {
+  // Max HP reductions (effects, and Anima's soul damage) are undone; lost HP stays lost
+  ability: {
+    cost: { AP: 2 },
+    use: () => {
+      const n = ST.temps.length;
+      ST.temps = ST.temps.filter(
+        t => !(t.mods && Object.entries(t.mods).some(([k, v]) => /^(HP|MaxHP)/.test(k) && +v < 0))
+      );
+      let a = 0;
+      if (ST.cur.animaLoss) {
+        for (const p in ST.cur.animaLoss) {
+          if (ST.hpMax && ST.hpMax[p] != null) {
+            ST.hpMax[p] += ST.cur.animaLoss[p];
+            a += ST.cur.animaLoss[p];
+          }
+        }
+        delete ST.cur.animaLoss;
+      }
+      return (
+        "Max Total HP restored (" +
+        (n - ST.temps.length) +
+        " reductions removed" +
+        (a ? ", +" + a + " Max HP from Anima" : "") +
+        "); lost HP stays lost"
+      );
+    }
+  }
+});
+REG("Meld", {
+  ability: {
+    ok: () =>
+      TABS.some(t => /^Shadow of /.test(tabName(t)) && t.cur && t.id.name === "Shadow of " + tabName(ST))
+        ? ""
+        : "Needs your Shadow",
+    ui: () =>
+      pickTab(
+        TABS.filter(t => t !== ST && !isAlly(t, ST) && !fxFlag(t, "shadowless")),
+        "opponent"
+      ),
+    use: i => {
+      const t = tabOf(i.t);
+      if (!t) return false;
+      addEffect(t, {
+        name: "Meld",
+        src: tabName(ST),
+        unique: 1,
+        flags: { resistStr: 50 },
+        note:
+          tabName(ST) +
+          "'s Shadow can waste their AP or force their actions. Resistance 50+ resists each turn, 90+ cancels (+5 per failure)."
+      });
+      return "Shadow melds into " + tabName(t) + "'s Shadow";
+    }
+  }
+});
+REG("Miniaturize", {
+  spell: (t, tier) => sizeShift(t, tier, -1)
+});
+REG("Moovement", {
+  spellFx: () => ({
+    dis: RED_DIS.slice(),
+    flags: { puppet: 1, noMove: 1 },
+    note: "Puppeted through the Milk they drank; no Physical Offensive Rolls, Evasion or moving. Struggle 50 at the start of each turn: in control for that turn"
+  })
+});
+REG("Necromancy", {
+  spell: t => {
+    const c = computeFor(t);
+    let n = 0;
+    c.parts.forEach(p => {
+      if (c.hpOf(p.n) <= 0) {
+        t.hp[p.n] = 1;
+        n++;
+      }
+    });
+    t.side = sideOf(ST);
+    const uk = Object.keys(BYKEY).find(k => BYKEY[k].n === "Undead");
+    if (uk && !t.chars.some(o => o.key === uk))
+      t.chars.push({ id: uid(), key: uk, tier: 0, tier2: 0, v: 0, k: {}, c: {}, on: true });
+    return tabName(t) + " rises as an Undead ally (" + n + " parts at 1 HP)";
+  }
+});
+REG("Nurse", {
+  ability: {
+    ok: () => (trkGet(ST, "mj") ? "" : "No Milk Jugs"),
+    ui: () => pickTab([ST].concat(TABS.filter(t => t !== ST)), "who") + numIn("MJ"),
+    use: i => {
+      const t = tabOf(i.t) || ST,
+        n = Math.min(+i.n || 0, trkGet(ST, "mj"));
+      if (n < 1) return false;
+      if (!isAlly(t, ST) && t !== ST) {
+        note("Feeding an opponent needs an Attack or Lewd Roll: roll it, then use Nurse when it lands.");
+      }
+      const free = boosted(ST, "Nurse") && (t === ST || (rangeBetween(ST, t) === "Near" && isAlly(t, ST)));
+      if (!free && auto("abilityCost")) {
+        if (ST.cur.ap < 1) {
+          note("Nurse needs 1 AP.");
+          return false;
+        }
+        ST.cur.ap--;
+      }
+      trkAdd(ST, "mj", -n);
+      return mjFeed(ST, t, n) + (free ? " (0 AP, Maternal Symbol)" : "");
+    }
+  }
+});
+REG("Nympha: Corrupted", {
+  // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
+  // the Violate Roll's strength is the damage potential (set when sent, Casting Modes don't change it)
+  imbue: {
+    rolls: ["VIO"],
+    corrupt: 1,
+    status: { n: "Thirsty", at: "Mouth" },
+    land: p => "Nympha: slips past tightness / size limits; can't be challenged with a Violate Roll"
+  }
+});
+REG("Nympha: Pure", {
+  // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
+  imbue: {
+    rolls: ["ATT"],
+    status: { n: "Wet", at: "Main Body" },
+    land: () => {
+      const n = fxList(ST).length;
+      ST.temps = fxList(ST).filter(e => !(e.mods && Object.values(e.mods).some(v => +v > 0)) && !e.sus);
+      (ST.cur.sustain || []).slice().forEach(s => sustainCancel(ST, s.link, "Nympha"));
+      return "Nympha: " + (n - ST.temps.length) + " bonuses and Sustained Spells washed away";
+    }
+  }
+});
+REG("Omni-Directional", {
+  boostRules: { omniCheap: 1 },
+  rules: { omniDirectional: 1 }
+});
+REG("Orgasmic Gasp", {
+  order: 30,
+  // the caster picks: Orgasm (a 56 result), Direct Ejaculation (51) or both
+  rollUI(st, o, rtype, ts, R) {
+    if (ts && ts.name === "Orgasmic Gasp")
+      return `<div><label>Force</label>${sel(
+        "roll.gasp",
+        [
+          ["56", "Orgasm (56)"],
+          ["51", "Direct Ejaculation (51)"],
+          ["both", "Both"]
+        ],
+        R.gasp || "56"
+      )}</div>`;
+  },
+  // a Lewd Roll Spell, contested with Struggle; the Sensitivity Roll's result is set, not raised
+  special: {
+    spell: 1,
+    roll: "LEW",
+    def: ["STR"],
+    replace: 1,
+    info: () => ({ gasp: ST.roll.gasp || "56" }),
+    land: p => {
+      const L = p.gasp === "both" ? [56, 51] : [+p.gasp || 56];
+      return L.map(n => {
+        ST.cur.sensFixed = n;
+        const t = sensAs(ST, p.zone || "P", 0, "Orgasmic Gasp from " + p.from);
+        delete ST.cur.sensFixed;
+        return t;
+      }).join(" · ");
+    }
+  }
+});
+REG("Overcharged", {
+  boostRules: { overchargeTop40: 1 },
+  rules: { overcharged: 1 }
+});
+REG("Overflowing Vitality", {
+  rules: { vitalityX2: 1 }
+});
+REG("Overwhelming Force", {
+  // Lead Weight doubled: Evasion −25 more, Escape / Struggle +25 more; BPD ×4 (Lead Weight's ×2 included), Direct Damage taken ¼
+  // the ¼ replaces Lead Weight's ½ (dmgTakenOnly); the Violate bonus doubles through Lead Weight's record (leadX2)
+  spellFx: () => ({
+    flags: { noMove: 1, moveBpd: 120, dmgTakenX: 0.25, dmgTakenOnly: 1, leadX2: 1 },
+    mods: { EVA: -25, ESC: 25, STR: 25, "BPD*": 2 },
+    note: "Lead Weight Evasion penalty and Escape / Struggle / Violate bonuses ×2, BPD ×4, Direct Damage taken ¼; can't move except by Teleportation / Exchange (unless BPD 120+)"
+  })
+});
+REG("Pain To Pleasure", {
+  // AOE / Omni casts bond every target
+  spellMulti: 1,
+  spell: bondSpell("Pain To Pleasure")
+});
+// Pasteurized Milk gives the Traits of whoever it came from (trk mjBy): pick a source with enough Milk, then one of their Traits
+const pastNeed = () => (boosted(ST, "Pasteurization") ? 50 : 100);
+const pastSources = () => {
+  const B = mjBy(ST);
+  return Object.keys(B).filter(id => B[id] >= pastNeed() && tabOf(id));
+};
+REG("Pasteurization", {
+  // drinking costs 1 AP per 100 MJ
+  ability: {
+    cost: () => (ST.cur.inBattle ? { AP: Math.max(1, Math.ceil(pastNeed() / 100)) } : {}),
+    ok: () => (pastSources().length ? "" : "Needs " + pastNeed() + " MJ of one character's Milk"),
+    ui: () => {
+      const L = [];
+      pastSources().forEach(id => {
+        const t = tabOf(id);
+        t.traits.forEach(o => {
+          const e = BYKEY[o.key];
+          if (e && !o.copied) L.push([id + "|" + e.key, e.n + " (" + tabName(t) + "'s Milk)"]);
+        });
+      });
+      return (
+        pickTab([ST].concat(allies()), "who drinks") +
+        (L.length
+          ? sel("", L, "", 'class="abil-in" data-in="k" style="width:auto"')
+          : '<span class="tiny muted">no Traits in the Milk held</span>')
+      );
+    },
+    use: i => {
+      const d = tabOf(i.t) || ST;
+      if (!i.k) return false;
+      const cut = i.k.indexOf("|"),
+        src = i.k.slice(0, cut),
+        key = i.k.slice(cut + 1),
+        s = tabOf(src);
+      if (!s || !BYKEY[key]) return false;
+      const need = pastNeed();
+      if ((mjBy(ST)[src] | 0) < need) {
+        note("Not enough of " + tabName(s) + "'s Milk.");
+        return false;
+      }
+      mjSpend(ST, need, src);
+      d.traits.push({
+        id: uid(),
+        key,
+        tier: 0,
+        tier2: 0,
+        v: 0,
+        k: {},
+        c: {},
+        on: true,
+        copied: "Pasteurization",
+        free: true
+      });
+      return (
+        tabName(d) +
+        " drinks " +
+        tabName(s) +
+        "'s Milk and gains " +
+        BYKEY[key].n +
+        " until the battle ends (−" +
+        need +
+        " MJ)" +
+        milkContact(d, s, true)
+      );
+    }
+  }
+});
+REG("Perfect Fit", {
+  spell: () => {
+    const { o } = pickItem();
+    if (!o) return "choose the item";
+    const s = ST.roll.itemOpt || "Enlarged";
+    o.mods = (o.mods || []).filter(x => !(x && x.n === "Size Matters"));
+    if (s !== "Normal") o.mods.push({ n: "Size Matters", size: s, spell: 1 });
+    return itemName(o) + ": " + s;
+  }
+});
+// the caster ticks the body parts (roll.paParts; none ticked: Chest), one piece per part, each costing the Spell's Mana
+const paPicked = st => {
+  const P = st.roll.paParts || {},
+    L = CLOTH_PARTS.filter(p => P[p]);
+  return L.length ? L : ["Chest"];
+};
+REG("Phantom Armor", {
+  order: 20,
+  rollUI(st, o, rtype, ts) {
+    if (!ts || ts.name !== "Phantom Armor") return "";
+    const P = st.roll.paParts || {};
+    return `<div style="flex-basis:100%"><label>Phantom Armor pieces (${paPicked(st).length})</label><div class="flex small" style="flex-wrap:wrap;gap:4px 10px">${CLOTH_PARTS.map(p => chk("roll.paParts." + p, !!P[p], p)).join("")}</div></div>`;
+  },
+  castCost(st, o, c) {
+    const ts = curTraitSpell();
+    return ts && ts.name === "Phantom Armor" ? c * paPicked(st).length : c;
+  },
+  // CD 16 / 24 / 32 / 40 / 48 by tier (×2 with Prodigious Spellslinger); Damage Negation dice = CD ÷ 4
+  spell: (t, tier) => {
+    const cd = [16, 24, 32, 40, 48][tierIx(tier)] * (hasName(ST, "Prodigious Spellslinger") ? 2 : 1),
+      P = paPicked(ST),
+      n = P.length;
+    for (const part of P) {
+      t.clothes.push({
+        id: uid(),
+        name: "Phantom Armor (" + part + ")",
+        layer: "Armor",
+        style: "",
+        w: 0,
+        parts: { [part]: { cd, max: cd } },
+        eq: true,
+        mods: []
+      });
+    }
+    return (
+      tabName(t) +
+      " gains " +
+      n +
+      " Phantom Armor piece" +
+      (n > 1 ? "s" : "") +
+      " (" +
+      P.join(", ") +
+      "; " +
+      cd +
+      " CD each, d" +
+      fl(cd / 4) +
+      " Damage Negation)"
+    );
+  }
+});
+REG("Phantom Pain", {
+  order: 5,
+  // once per turn a Resistance Roll against the Spell's original strength undoes it (+5 to the next try after each failure)
+  always: {
+    turnStart(st, notes) {
+      fxList(st)
+        .filter(x => x.flags && x.flags.phantom)
+        .forEach(x => {
+          const r = rollTotal(st, "RES"),
+            tot = r.total + 5 * (x.fails | 0);
+          if (tot >= (x.flags.phantomStr | 0)) {
+            removeEffect(st, x.id);
+            notes.push(x.name + ": shaken off (Resistance " + tot + ")");
+          } else {
+            x.fails = (x.fails | 0) + 1;
+            notes.push(x.name + ": Resistance " + tot + " < " + x.flags.phantomStr);
+          }
+        });
+    }
+  },
+  special: {
+    spell: 1,
+    roll: "CUR",
+    def: ["RES"],
+    replace: 1,
+    land: p => {
+      const part = p.part === "Main Body" ? "Head" : p.part;
+      addEffect(ST, {
+        name: "Phantom Pain: " + part,
+        src: p.from,
+        unique: 1,
+        flags: { phantom: part, phantomStr: p.total },
+        note:
+          part + " acts as if at 0 HP. Resistance Roll once per turn against " + p.total + " to undo (+5 per failure)."
+      });
+      return part + " feels destroyed (Phantom Pain)";
+    }
+  }
+});
+REG("Polarity Charge", {
+  spell: (t, tier) => chargeApply(t, ST.roll.polSign || "+", tsType(curTraitSpell()) === "AOE")
+});
+REG("Polarity Crash", {
+  order: 5,
+  // two opponents attracted to each other: damage by the distance they crossed
+  chargeAttract(st, o, a, b, dist) {
+    if (isAlly(a, st) || isAlly(b, st)) return;
+    const d = { Near: 2, Far: 5, Distant: 20 }[dist] || 2;
+    [a, b].forEach(x => {
+      const xC = computeFor(x);
+      x.hp["Main Body"] = Math.max(0, xC.hpOf("Main Body") - d);
+    });
+    return "Polarity Crash: " + d + " damage to both";
+  }
+});
+REG("Polarity Cushion", {
+  order: 5,
+  // allies they attract keep their Evasion
+  chargeCushion() {
+    return true;
+  }
+});
+REG("Polarity Scatter", {
+  ability: {
+    ui: () => pickTab([ST].concat(allies()), "bound character"),
+    use: i => {
+      const t = tabOf(i.t) || ST;
+      const bs = Object.entries(t.boundBy || {})
+        .filter(([l, b]) => b && t.bound[l])
+        .map(([l, b]) => [l, tabOf(b.by)]);
+      const ct = charged(t);
+      if (!ct || !bs.length) return "needs a Charge and a binder";
+      if (!bs.every(([, b]) => b && charged(b) && charged(b).sign === ct.sign)) {
+        note("Every binder needs the same Charge.");
+        return false;
+      }
+      bs.forEach(([l]) => {
+        t.bound[l] = false;
+        delete t.boundBy[l];
+        if (t.boundStr) delete t.boundStr[l];
+      });
+      placeIn(t, "new");
+      return tabName(t) + " repelled free of every bind";
+    }
+  }
+});
+REG("Portal Creation", {
+  reaction: {
+    has: () => hasName(ST, "Portal Creation"),
+    when: p => OFFR.includes(p.type) || p.type === "SPELL",
+    label: "Portal (two Barrier Rolls)",
+    run: p => {
+      const b1 = rollTotal(ST, "BAR"),
+        b2 = rollTotal(ST, "BAR"),
+        r1 = b1.total,
+        r2 = b2.total;
+      if (auto("barrierMana")) payMana(manaAdj(b1.raw + b2.raw, false)); // two Barrier Rolls (Mana Barrier dice and modifiers; Mana = the dice rolled) if((p.total|0)>=r1+r2) return {txt:"Portals "+r1+" + "+r2+" = "+(r1+r2)+": too slow, the hit still lands"};
+      const A = tabOf(p.fromId);
+      let x = "";
+      if (A) {
+        pushIncoming(A, ST, { type: p.type, label: "Portal: " + p.label, total: p.total, dmg: p.dmg, part: p.part });
+        if (
+          hasName(ST, "Portal Slice") &&
+          !isRanged(p) &&
+          p.type !== "SPELL" &&
+          ST.cur.sliceTurn !== ST.cur.turn &&
+          p.using
+        ) {
+          ST.cur.sliceTurn = ST.cur.turn;
+          const pr = rnd(100) + rnd(100);
+          A.hp[p.using] = 0;
+          x = " · Portal Slice (" + pr + "): " + p.from + "'s " + p.using + " at 0 HP (lasting)";
+        }
+      }
+      return { negate: 1, txt: "Portals " + r1 + " + " + r2 + ": redirected at " + p.from + x };
+    }
+  }
+});
+REG("Possession", {
+  special: {
+    roll: "VIO",
+    ok: () => (hasName(ST, "Apparition") || fxNamed(ST, "Astral Projection") ? "" : "Needs Apparition"),
+    replace: 1,
+    land: p => {
+      addEffect(ST, {
+        name: "Possessed",
+        src: p.from,
+        unique: 1,
+        flags: { resistStr: p.total, possessed: p.fromId },
+        note:
+          p.from +
+          " controls their actions and can use their Traits. Resistance once per turn against " +
+          p.total +
+          " (+5 per failure)."
+      });
+      return "Possessed by " + p.from;
+    }
+  }
+});
+REG("Power Bomb", {
+  order: 20,
+  orders: { targets: 20.03 },
+  // a Power-mode group Combat Spell also hits whoever is Far from that group (Holy: everyone)
+  targets(st, o, L) {
+    const R = st.roll;
+    if (!(R.type.startsWith("SPELL:") && rollMode() === "group" && /Power/.test(R.spMode || ""))) return;
+    const g = ENC.groups.find(x => x.id === R.vsGroup);
+    const extra = TABS.filter(
+      t =>
+        t !== st &&
+        !L.includes(t) &&
+        (boosted(st, "Power Bomb") || (g && g.members.some(m => tabOf(m) && rangeBetween(tabOf(m), t) === "Far")))
+    );
+    return L.concat(extra);
+  }
+});
+REG("Projection", {
+  order: 20,
+  orders: { targets: 20.04 },
+  // these voice special rolls reach everyone they could (Near opponents, or everyone Near)
+  targets(st, o, L) {
+    const sr = curSR();
+    if (
+      rollMode() === "near" &&
+      sr &&
+      ["High-Pitched Shriek", "Hypnotic Suggestion", "Hypnagogic Tone", "Help Me"].includes(sr.name)
+    )
+      return TABS.filter(t => t !== st && (sr.aoe === "near" || !isAlly(t, st)));
+  }
+});
+REG("Purge", {
+  spell: (t, tier) => {
+    const n = (TIER_PURGE[tier] || 40) * (boosted(ST, "Purge") ? 2 : 1),
+      b = t.cur.pp;
+    t.cur.pp = Math.max(0, b - n);
+    return tabName(t) + " PP " + b + " → " + t.cur.pp;
+  }
+});
+REG("Purify", {
+  // boosted: its Mana cost uses this Spell tier
+  boostTier: "Minor",
+  spell: t => {
+    const h = sanitizeHit(t, "purify");
+    if (h) return tabName(t) + h;
+    const n = t.status.length + t.temps.filter(NEG_TEMP).length;
+    t.status = [];
+    t.temps = t.temps.filter(x => !NEG_TEMP(x));
+    return tabName(t) + ": " + n + " effects removed";
+  }
+});
+REG("Push & Pull", {
+  spell: t => {
+    if (holdsAny(t) || Object.values(t.bound || {}).some(Boolean) || Object.values(t.pen || {}).some(v => v > 0))
+      return "can't move a Bound / Penetrated character or one holding someone";
+    const same = groupOf(t) === groupOf(ST);
+    placeIn(t, same ? "new" : (groupOf(ST) || {}).id);
+    return tabName(t) + (same ? " pushed Far" : " pulled Near (grounded for 1 turn if Airborne)");
+  }
+});

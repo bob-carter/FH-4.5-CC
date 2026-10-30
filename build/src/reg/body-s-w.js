@@ -1,0 +1,1032 @@
+REG("Sadist", {
+  rules: { sadist: 1 }
+});
+REG("Scrubber Tentacle", {
+  order: 5,
+  orders: { send: 5.05 },
+  send(st, o, P) {
+    if ((P.type === "LEW" || P.type === "VIO") && /Tentacle/.test(st.roll.part || "")) {
+      P.sensBonus = (P.sensBonus | 0) + 10;
+      if (P.type === "LEW" && boosted(st, "Scrubber Tentacle")) P.ppX = 2;
+    }
+  }
+});
+REG("Seductive Whisper", {
+  order: 5,
+  // voice actions make everyone in the target's group roll a Non-Erotic Sensitivity Roll
+  voiced(st, o, targets) {
+    if (voiceBlock()) return;
+    const out = new Set();
+    targets.forEach(t => {
+      const g = groupOf(t);
+      (g ? g.members.map(tabOf) : [t]).filter(x => x && x !== st).forEach(x => out.add(x));
+    });
+    out.forEach(x =>
+      x.prompts.push({
+        id: uid(),
+        title: "Seductive Whisper",
+        text: tabName(st) + "'s voice: make a Non-Erotic Sensitivity Roll.",
+        btns: [
+          { label: "Roll Non-Erotic Sensitivity", fn: "sensNE", cls: "primary" },
+          { label: "Done by hand", fn: "none" }
+        ]
+      })
+    );
+    if (out.size) return " · Seductive Whisper: " + [...out].map(tabName).join(", ") + " roll Non-Erotic Sensitivity";
+  },
+  onAbility: {
+    "Come Get Some": (st, o, i, r) => r + whisperAt(whisperTargets(i)),
+    "Hypnagogic Tone": (st, o, i, r) => r + whisperAt(whisperTargets(i))
+  },
+  prompts: {
+    sensNE() {
+      const R = ST.roll,
+        keep = { zone: R.zone, src: R.src, cloth: R.cloth };
+      R.zone = "NE";
+      R.src = "Other / forced";
+      R.cloth = "0";
+      doSensRoll(0, "Seductive Whisper");
+      Object.assign(R, keep);
+    }
+  }
+});
+REG("Sensational Dancer", {
+  order: 30,
+  // riding / grinding an opponent with Evasion disabled
+  send(st, o, P, t, info) {
+    const type = rollInfoType(info);
+    if ((type === "VIO" || type === "LEW") && computeFor(t).dice.disabled.has("EVA")) P.dancer = 1;
+  },
+  always: {
+    landed(A, T, p) {
+      let x = "";
+      if (A && T && p.dancer) {
+        addEffect(T, {
+          name: "Sensational Dancer",
+          src: tabName(A),
+          unique: 1,
+          mods: { "ATT/": 2, "LEW/": 2, "STR/": 2, "ESC/": 2, "VIO/": 2 },
+          flags: { dancer: TAB_ID(A), battleOnly: 1 },
+          note: tabName(A) + " is on top: Attack, Lewd, Struggle, Escape and Violate halved"
+        });
+        x = " · " + tabName(T) + " is ridden (rolls halved)";
+      }
+      if (A && T && ["ATT", "LEW", "STR", "ESC", "VIO"].includes(p.type)) {
+        const d = fxNamed(A, "Sensational Dancer");
+        if (d && d.flags.dancer === TAB_ID(T) && !headphonesOn(T)) x += dancerBroken(T, A);
+      }
+      return x;
+    },
+    defended(st, p, k, A) {
+      if (A && ["STR", "ESC"].includes(k)) {
+        const d = fxNamed(st, "Sensational Dancer");
+        if (d && d.flags.dancer === TAB_ID(A)) return dancerBroken(A, st);
+      }
+    },
+    battleEnd(st) {
+      st.temps = fxList(st).filter(e => e.name !== "Rhythm broken");
+      TABS.forEach(t => {
+        t.temps = fxList(t).filter(e => !(e.flags && e.flags.dancer === TAB_ID(st)));
+      });
+    }
+  }
+});
+// Serpentine Creature: the coil, a Grapple with the Snake Body: the first lands on the Legs / Snake Body, a second (later) on the Main
+// Body Binds every remaining limb, then four Escapes in one turn against that roll are needed. No Snake Body Escapes while Penetrated
+REG("Serpentine Creature", {
+  order: 20,
+  boostRules: { motoTierDown: 1 },
+  special: {
+    roll: "GRA",
+    part: "Main Body",
+    label: "Coil (Snake Body)",
+    ok: () => (C.parts.some(p => p.n === "Snake Body") && !ST.bound["Snake Body"] ? "" : "The Snake Body must be free"),
+    land: p => {
+      const by = p.fromId,
+        c = ST.cur.coil,
+        str = p.total | 0,
+        bind = re =>
+          computeFor(ST)
+            .parts.map(x => x.n)
+            .filter(n => re.test(n) && !ST.bound[n])
+            .map(n => {
+              ST.bound[n] = true;
+              (ST.boundStr = ST.boundStr || {})[n] = str;
+              (ST.boundBy = ST.boundBy || {})[n] = { by, name: p.from };
+              return n;
+            });
+      if (c && c.by === by && c.turn !== ST.cur.turn) {
+        const L = bind(/Arm|Leg|Snake|Tail|Wing|Tentacle|Head/);
+        ST.cur.simEsc = { by, need: 4, label: "Coil" };
+        delete ST.cur.coil;
+        return (
+          "Coiled completely: " +
+          (L.join(", ") || "nothing more") +
+          " Bound (four Escapes in one turn against " +
+          str +
+          ")"
+        );
+      }
+      const L = bind(/Leg|Snake/);
+      ST.cur.coil = { by, turn: ST.cur.turn };
+      return "Coil begins: " + (L.join(", ") || "nothing") + " Bound (next turn: the rest)";
+    }
+  },
+  block(st, o) {
+    if ((st.roll.type || "") === "ESC" && st.roll.part === "Snake Body" && Object.values(st.pen || {}).some(v => v > 0))
+      return ["Serpentine Creature", "No Escape for the Snake Body during Penetration"];
+  }
+});
+REG("Sharp Fangs", {
+  order: 30,
+  // a Grapple with the Mouth: Evasion disabled for both while they hold on (sync clears it when the hold ends)
+  send(st, o, P, t) {
+    if (P.type === "GRA" && t && /Head|Mouth/.test(usingPart(st))) st.cur.mouthHold = TAB_ID(t);
+  },
+  sync(st) {
+    const t = st.cur.mouthHold && tabOf(st.cur.mouthHold),
+      held = t && Object.entries(t.boundBy || {}).some(([l, b]) => b && t.bound[l] && b.by === TAB_ID(st));
+    const set = (x, on) => {
+      const e = fxNamed(x, "Mouth Grapple");
+      if (on && !e)
+        addEffect(x, {
+          name: "Mouth Grapple",
+          src: "Sharp Fangs",
+          unique: 1,
+          dis: ["EVA"],
+          note: "Evasion disabled while " + tabName(st) + " holds on with their Mouth"
+        });
+      if (!on && e) removeEffect(x, e.id);
+    };
+    if (t && held) {
+      set(st, true);
+      set(t, true);
+    } else if (st.cur.mouthHold != null) {
+      if (t) set(t, false);
+      set(st, false);
+      delete st.cur.mouthHold;
+    }
+  },
+  physStatus(st, o, L, key) {
+    if ((key === "ATT" || key === "GRA") && /Head|Mouth/.test(usingPart(st)))
+      return L.concat([{ n: "Bleed", src: "Sharp Fangs" }]);
+  },
+  boostRules: { fangHold: 1 },
+  rules: { fangs: 1 },
+  apOnly: { label: "Mouth", re: /^Head$/, lost: (st, P, h) => (P.length && h("Head") <= 0 ? "Head at 0 HP" : "") }
+});
+REG("Slick Walls", {
+  order: 30,
+  chain(st, o, L, p) {
+    if ((p.type === "VIO" || p.type === "LEW") && p.zone === "P") return noStrChain(L);
+  }
+});
+REG("Slurp", {
+  order: 30,
+  chain(st, o, L, p) {
+    if ((p.type === "VIO" || p.type === "LEW") && p.zone === "O") return noStrChain(L);
+  }
+});
+const peekSeen = t => {
+  if (fxNamed(t, "Seen it before")) return "";
+  addEffect(t, {
+    name: "Seen it before",
+    src: "Sneak Peek Distraction",
+    mods: { LEW: 10 },
+    flags: { battleOnly: 1 },
+    note: "+10 Lewd; ignores further Sneak Peek distractions this battle"
+  });
+  return tabName(t) + " +10 Lewd, ignores further distractions";
+};
+REG("Sneak Peek Distraction", {
+  // either way the opponent gets +10 Lewd and ignores later distractions for the battle; not with the Breasts Exposed
+  order: 20,
+  missed(A, o, p, k, T) {
+    if (p.sr === "Sneak Peek Distraction") return " · " + peekSeen(T);
+  },
+  special: {
+    roll: "LEW",
+    cost: { AP: 1 },
+    aoe: "nearOpp",
+    def: ["RES"],
+    zone: "NE",
+    replace: 1,
+    ok: () => (isExposed(ST, "Chest") ? "Breasts are Exposed" : ""),
+    land: p => {
+      if (fxNamed(ST, "Seen it before")) return "ignores the distraction (seen it before)";
+      const A = tabOf(p.fromId);
+      if (A) A.cur.unavoidNext = 1;
+      return "Distracted: " + p.from + "'s next Offensive Roll is Unavoidable · " + peekSeen(ST);
+    }
+  }
+});
+REG("Spindly Tentacle", {
+  ability: {
+    ok: () => "",
+    ui: () =>
+      pickTab(
+        TABS.filter(
+          t =>
+            !isAlly(t, ST) &&
+            rangeBetween(ST, t) === "Far" &&
+            ((boosted(ST, "Spindly Tentacle") && t.id.type !== "Enemy") ||
+              Object.values(t.boundBy || {}).some(b => b && b.by === TAB_ID(ST)))
+        ),
+        "Far opponent"
+      ),
+    use: i => {
+      const t = tabOf(i.t);
+      if (!t) return false;
+      const free = boosted(ST, "Spindly Tentacle") && t.id.type !== "Enemy";
+      if (!free && auto("abilityCost")) {
+        if (ST.cur.ap < 1) {
+          note("Needs 1 AP.");
+          return false;
+        }
+        ST.cur.ap--;
+      }
+      placeIn(t, (groupOf(ST) || {}).id);
+      return tabName(t) + " pulled Near" + (free ? " (0 actions)" : " (1 AP)");
+    }
+  }
+});
+// The Look / Unnerving Stare: a Near character who can see them (Headless and Blind Savant are immune); no damaging actions this turn
+const gazeOk = t => !hasName(t, "Headless") && !hasName(t, "Blind Savant");
+const gazeNoDmg = (n, txt) => {
+  if (!fxNamed(ST, n)) addEffect(ST, { name: n, src: n, turns: 1, note: txt });
+};
+REG("The Look", {
+  ability: {
+    once: "turn",
+    ui: () =>
+      pickTab(nearOf(ST).filter(gazeOk), "Near character who can see them") +
+      " " +
+      sel(
+        "",
+        ["NE", "O", "B", "N", "A", "P", "CT", "CK"].map(z => [z, ZONENAME[z]]),
+        "NE",
+        'class="abil-in" data-in="z" style="width:auto"'
+      ),
+    use: i => {
+      const t = tabOf(i.t),
+        z = i.z || "NE";
+      if (!t) return false;
+      if (!gazeOk(t)) {
+        note(tabName(t) + " is immune (Headless or Blind Savant).");
+        return false;
+      }
+      if (z !== "NE" && zoneCovered(t, z)) {
+        note(ZONENAME[z] + " isn't Exposed.");
+        return false;
+      }
+      t.prompts.push({
+        id: uid(),
+        title: "The Look",
+        text: "Make a " + ZONENAME[z] + " Sensitivity Roll with a 10-sided dice (" + tabName(ST) + "'s gaze).",
+        btns: [{ label: "OK", fn: "none" }]
+      });
+      gazeNoDmg("The Look", "No actions that inflict Direct or True Damage this turn");
+      return tabName(t) + ": " + ZONENAME[z] + " Sensitivity Roll (d10) prompted";
+    }
+  }
+});
+REG("Unnerving Stare", {
+  // −2 to all Offensive and Reactionary Rolls for 1 turn, doubled for every consecutive turn on the same character
+  ability: {
+    once: "turn",
+    ui: () => pickTab(nearOf(ST).filter(gazeOk), "Near character who can see them"),
+    use: i => {
+      const t = tabOf(i.t);
+      if (!t) return false;
+      const s = ST.cur.stare,
+        pen = s && s.t === i.t && s.turn === ST.cur.turn - 1 ? s.pen * 2 : 2;
+      ST.cur.stare = { t: i.t, turn: ST.cur.turn, pen };
+      addEffect(t, {
+        name: "Unnerved",
+        src: tabName(ST),
+        unique: 1,
+        turns: 1,
+        mods: { OFF: -pen, REACT: -pen },
+        note: "Unnerving Stare: −" + pen + " to All Offensive and Reactionary Rolls"
+      });
+      gazeNoDmg("Unnerving Stare", "No actions that inflict Damage this turn");
+      return tabName(t) + " unnerved: −" + pen + " Offensive and Reactionary Rolls for 1 turn";
+    }
+  }
+});
+REG("Spiral Pupils", {
+  order: 30,
+  // anything that makes the opponent defend with Evasion, a Shield or a Barrier ends it
+  send(st, o, P) {
+    const e = fxNamed(st, "Spiral Pupils");
+    if (!e) return;
+    const sr = P.sr && SR[P.sr];
+    const def = sr ? sr.def || [] : P.type === "CUR" ? ["RES"] : ["EVA"];
+    if (def.some(k => ["EVA", "SHD", "BAR"].includes(k))) {
+      removeEffect(st, e.id);
+      P.label += " (Spiral Pupils ends)";
+    }
+  },
+  ability: {
+    toggle: () => !!fxNamed(ST, "Spiral Pupils"),
+    use: () => {
+      const o = fxNamed(ST, "Spiral Pupils");
+      if (o) {
+        removeEffect(ST, o.id);
+        return "Spiral Pupils off";
+      }
+      addEffect(ST, {
+        name: "Spiral Pupils",
+        src: "Spiral Pupils",
+        flags: { spiral: 1 },
+        note: "No actions that inflict Direct or True Damage this turn. Works while both characters can see each other (not Blindfolded or hidden; Headless and Blind Savant are immune). Improves Hypnotic Suggestion (+1 AP to resist), Honeyed Words (stay Near 3 turns), Hypnagogic Tone (−10, applied), Help Me (two Spells), Hibernate (+1 stage below 50, applied), Command (Resistance halved), Task, Triggered. Ends if the target defends with Evasion, Shield or Barrier."
+      });
+      return "Spiral Pupils on";
+    }
+  }
+});
+REG("Squeeze", {
+  order: 30,
+  // the Cock held back by her Pussy doesn't get an Ejaculation check
+  always: {
+    sensPost(st) {
+      const pr = st.prompts.find(p => /^Ejaculation check/.test(p.title));
+      if (!pr) return;
+      const sq = fxNamed(st, "Squeezed");
+      if (sq) {
+        st.prompts = st.prompts.filter(p => p !== pr);
+        log("Squeezed", sq.src + " holds the Ejaculation back");
+      }
+    }
+  },
+  ability: {
+    ok: () =>
+      (ST.pen.Pussy | 0) > 0 && (ST.penBy || {}).Pussy && tabOf(ST.penBy.Pussy.by) ? "" : "Nothing is inside her Pussy",
+    use: () => {
+      const t = tabOf(ST.penBy.Pussy.by);
+      addEffect(t, {
+        name: "Squeezed",
+        src: tabName(ST),
+        unique: 1,
+        turns: 1,
+        note: "Ejaculation is held back by " + tabName(ST) + "'s Pussy"
+      });
+      return tabName(t) + "'s Ejaculation is delayed";
+    }
+  }
+});
+REG("Stalker Tentacle", {
+  boostRules: { stalkerUnavoid: 1 },
+  special: { roll: "GRA", once: "battle", defDice: { EVA: 10 }, label: "Stalker Tentacle (Grapple)" }
+});
+REG("Stallion", {
+  order: 30,
+  send(st, o, P, t, info) {
+    mainCockOppSen(st, P, t, info);
+  }
+});
+REG("Starry", {
+  order: 30,
+  sync(st) {
+    if (st.cur.inBattle && defeatedNow(st)) swapChar(st, "Starry", "Jaded", "Defeated");
+  }
+});
+REG("Sticks & Stones", {
+  order: 20,
+  // resisted: the target picks +5 Attack, Lewd or Curse for the rest of the battle
+  missed(A, o, p, k, T) {
+    if (p.sr !== "Sticks & Stones") return;
+    T.prompts.push({
+      id: uid(),
+      title: "Sticks & Stones",
+      text: "You shrugged off " + tabName(A) + "'s insults. Take +5 to which roll for the rest of the battle?",
+      btns: ["ATT", "LEW", "CUR"].map(r => ({ label: "+5 " + RNAME[r], fn: "sticksBonus", arg: r }))
+    });
+    return " · Sticks & Stones: emboldened (+5, their choice)";
+  },
+  prompts: {
+    sticksBonus(r) {
+      addEffect(ST, {
+        name: "Emboldened (" + RNAME[r] + ")",
+        src: "Sticks & Stones",
+        mods: { [r]: 5 },
+        flags: { battleOnly: 1 },
+        note: "+5 " + RNAME[r] + " for the rest of the battle"
+      });
+      log("Sticks & Stones", "+5 " + RNAME[r] + " for the battle");
+    }
+  },
+  special: {
+    rolls: ["ATT", "LEW", "CUR"],
+    noAP: 1,
+    once: "target",
+    ok: voiceBlock,
+    def: ["RES"],
+    noDmg: 1,
+    replace: 1,
+    land: p => {
+      const b = C.hpOf("Main Body"),
+        d = (hasName(ST, "Codependency") ? 10 : 5) * (p.amp ? 2 : 1);
+      ST.hp["Main Body"] = Math.max(0, b - d);
+      return d + " True Damage to the Main Body (ignores Damage Negation)";
+    }
+  }
+});
+// Supercharged: a Physical Attack or a position change while the Nipples (Clit) are covered
+function superchargedRoll(st, z) {
+  const n = z === "N" ? "Supercharged: Nipples" : "Supercharged: Clit";
+  if (!hasName(st, n) || !zoneCovered(st, z)) return "";
+  const t = sensAs(st, z, 0, n);
+  if (st === ST) log(n, "Covered while moving: " + t);
+  return t;
+}
+REG("Stout Strength", {
+  rules: { keepBaseBPD: 1 }
+});
+REG("Stubborn Teats", {
+  order: 20,
+  // forced Lactation: Struggle 50+ (+10 per earlier success) resists it; failing doubles it
+  lactResist(st) {
+    const need = 50 + 10 * (st.cur.teats | 0);
+    if (rollCheck(st, "STR", need, "Stubborn Teats")) {
+      st.cur.teats = (st.cur.teats | 0) + 1;
+      return true;
+    }
+    st.cur.lactX = 2;
+    return false;
+  }
+});
+// Super Giant: can't grow further; moving costs 2 AP less (read like Jetpack's "+2 AP"); no Distant penalty against them
+REG("Super Giant", {
+  order: 5,
+  immune: ["Embiggen"],
+  rules: { seenFar: 1 },
+  moveCost(st, o, c) {
+    return Math.max(0, c - 2);
+  }
+});
+REG("Super Mini", {
+  order: 5,
+  immune: ["Miniaturize"],
+  block(st) {
+    if (st.roll.type === "GRA") return ["Super Mini", "Grapple Rolls are disabled"];
+  },
+  moveCost(st, o, c) {
+    return c * 2;
+  },
+  // tiny and hard to see: −10 Offensive for whoever targets them from Far, −50 from Distant
+  targetPen(st, o, v) {
+    const rg = rangeBetween(ST, st);
+    return rg === "Far" ? v - 10 : rg === "Distant" ? v - 50 : v;
+  }
+});
+REG("Super Soaker", {
+  order: 5,
+  orders: { orgasm: 5.01 },
+  orgasm(st, o, total) {
+    if (total < 56) return;
+    const r = rnd(100);
+    st.cur.mm = Math.max(0, st.cur.mm - r);
+    st.cur.pp = Math.max(0, st.cur.pp - r);
+    addEffect(st, {
+      name: "Super Soaker",
+      src: "Super Soaker",
+      mods: { RES: r },
+      turns: 1,
+      note: "+" + r + " Resistance after squirting"
+    });
+    return "Super Soaker: d100 = " + r + " (−" + r + " Mana, −" + r + " PP, +" + r + " Resistance for 1 turn)";
+  }
+});
+REG("Supercharged: Clit", {
+  order: 30,
+  afterRoll(st, o) {
+    if (physAttack() && hasName(st, "Battle Dancer") && /Leg/.test(st.roll.part || "")) superchargedRoll(st, "CT");
+  },
+  moved(st, o, voluntary) {
+    if (voluntary) superchargedRoll(st, "CT");
+  }
+});
+REG("Supercharged: Nipples", {
+  order: 30,
+  afterRoll(st, o) {
+    if (physAttack()) superchargedRoll(st, "N");
+  },
+  moved(st, o, voluntary) {
+    if (voluntary) superchargedRoll(st, "N");
+  }
+});
+REG("Sweet Suffocation", {
+  order: 30,
+  // smothered: no Evasion (both), a Non-Erotic Sensitivity Roll every turn, −10 Offensive / Resistance per turn after the first, Defeated after 3 turns
+  special: {
+    roll: "GRA",
+    part: "Head",
+    land: p => {
+      const A = tabOf(p.fromId);
+      if (["Undead", "Avatar", "Metallic Frame"].some(n => hasName(ST, n))) return "no effect on " + tabName(ST);
+      addEffect(ST, {
+        name: "Sweet Suffocation",
+        src: p.from,
+        dis: ["EVA"],
+        mods: {},
+        flags: { smother: A ? TAB_ID(A) : "", battleOnly: 1 },
+        note: "Head buried: Non-Erotic Sensitivity Roll each turn; −10 Offensive / Resistance per turn after the first; Defeated after 3 turns without Escaping"
+      });
+      if (A) addEffect(A, { name: "Smothering", src: tabName(ST), dis: ["EVA"], flags: { battleOnly: 1 } });
+      return "Smothered (both lose Evasion)";
+    }
+  },
+  always: {
+    turnStart(st, notes) {
+      const e = fxNamed(st, "Sweet Suffocation");
+      if (!e) return;
+      // freed (the Head no longer Bound): Evasion back, the penalty fades 10 a turn
+      if (!e.freed && !(st.bound && st.bound.Head)) {
+        e.freed = 1;
+        e.dis = [];
+        const A = tabOf(e.flags.smother),
+          s2 = A && fxNamed(A, "Smothering");
+        if (s2) removeEffect(A, s2.id);
+        e.note = "Freed: the penalty fades by 10 a turn";
+      }
+      if (e.freed) {
+        const x = Math.min(0, ((e.mods && e.mods.OFF) | 0) + 10);
+        if (x >= 0) {
+          removeEffect(st, e.id);
+          notes.push("Sweet Suffocation: penalty gone");
+        } else {
+          e.mods = { OFF: x, RES: x };
+          notes.push("Sweet Suffocation fading: " + x + " Offensive / Resistance");
+        }
+        return;
+      }
+      e.n = (e.n | 0) + 1;
+      if (e.n > 3) {
+        st.hp["Main Body"] = 0;
+        removeEffect(st, e.id);
+        const A = tabOf(e.flags.smother),
+          s2 = A && fxNamed(A, "Smothering");
+        if (s2) removeEffect(A, s2.id);
+        notes.push("Sweet Suffocation: passed out after 3 turns (Defeated)");
+        return;
+      }
+      if (e.n >= 2) {
+        const x = -10 * (e.n - 1);
+        e.mods = { OFF: x, RES: x };
+        notes.push("Sweet Suffocation: " + x + " Offensive / Resistance");
+      }
+      st.prompts.push({
+        id: uid(),
+        title: "Sweet Suffocation",
+        text: "Smothered: make a Non-Erotic Sensitivity Roll.",
+        btns: [
+          { label: "Roll Non-Erotic Sensitivity", fn: "sensNE", cls: "primary" },
+          { label: "Done by hand", fn: "none" }
+        ]
+      });
+    }
+  }
+});
+
+REG("Swift Form", {
+  rules: { swiftForm: 1 }
+});
+REG("Tangled", {
+  // a bound Hair only disables that tendril: Evasion stays
+  rules: { tangledHair: 1 }
+});
+REG("Tentacle Abomination", {
+  // Singular: its one Tentacle at 0 HP Defeats them; Hydra: every Tentacle at 0 HP (Internal Organ: the usual rule)
+  defeatAt(st, o, sC) {
+    const t = o.tier | 0;
+    if (t > 1) return;
+    const T = sC.parts.filter(p => /Tentacle/.test(p.n));
+    if (!T.length) return;
+    return (t === 0 ? T.some(p => sC.hpOf(p.n) <= 0) : T.every(p => sC.hpOf(p.n) <= 0)) ? "yes" : "no";
+  },
+  boostKey: "Singular Type",
+  // Trait boosts while it's active (boosts.js reads TRAIT_BOOSTS, filled from here)
+  boosts: {
+    label: "Singular Type (Tentacle Abomination)",
+    on: st =>
+      st.chars.some(
+        o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === "Tentacle Abomination" && (o.tier | 0) === 0
+      ),
+    traits: {
+      "Modification Tentacle": "All effects are doubled.",
+      "Scrubber Tentacle": "All Pleasure gained from Lewd Rolls is doubled.",
+      "Milker Tentacle": "Lewd Rolls force the Heroine to Lactate; she rolls a d25 for the Mana lost.",
+      "Bloom Tentacle": "All Nipple or Clit Sensitivity Roll penalty results are doubled.",
+      "Roper Tentacle": "Can target all limbs with one Grapple Attack.",
+      "Stalker Tentacle": "The first Grapple Attack in Battle is unavoidable.",
+      "Spindly Tentacle": "Can forcibly pull Far Heroines to Near for 0 actions.",
+      "Knotty Tentacle": "Violate Attacks can't be interrupted once Stage 3 of Ass or Pussy Penetration is reached.",
+      "Bumpy Tentacle": "+20 to the Sensitivity Roll on every Violate Attack.",
+      "Girthy Tentacle": "All Violate Attacks used to interrupt the Heroine's attacks are doubled.",
+      "Slippery Tentacle": {
+        t: "Raised to +20 Violate / −20 Grapple (applied).",
+        m: { "VIO@TENT": 10, "GRA@TENT": -10 }
+      }
+    }
+  }
+});
+REG("Tentacle Polymorphism", {
+  ability: {
+    cost: { AP: 1 },
+    ui: () =>
+      sel(
+        "",
+        E.filter(e => e.b === "Body" && e.g === "Tentacle" && e.s === "Main").map(e => [e.key, e.n]),
+        "",
+        'class="abil-in" data-in="k" style="width:auto"'
+      ),
+    use: i => {
+      if (!i.k) return false;
+      ST.chars = ST.chars.filter(c => !(BYKEY[c.key] && BYKEY[c.key].g === "Tentacle" && BYKEY[c.key].s === "Main"));
+      ST.chars.push({ id: uid(), key: i.k, tier: 0, tier2: 0, v: 0, k: {}, c: {}, on: true });
+      return "Tentacle becomes " + BYKEY[i.k].n + " (pick its Secondary set on the sheet)";
+    }
+  }
+});
+const veilOn = st => !!(st && st.cur && st.cur.veil && hasName(st, "Through The Veil"));
+REG("Thicker Than Oatmeal", {
+  rules: { thickCheeks: 1, ejacHole: { hole: "Ass", stage: 2, pct: 20, why: "Thicker Than Oatmeal" } }
+});
+REG("Through The Veil", {
+  order: 30,
+  // while Active: immune to Hallucikinesis, Offensive Rolls ignore Mana Barrier, the Head and Main Body lose 5 HP each turn
+  immuneTest(st, o, n, b, e) {
+    return !!(veilOn(st) && e && e.g === "Hallucikinesis");
+  },
+  send(st, o, P, t, info) {
+    if (veilOn(st) && OFFR.includes(rollInfoType(info))) P.noBar = 1;
+  },
+  turnStart(st, o, notes) {
+    if (!veilOn(st)) return;
+    const sC = computeFor(st);
+    ["Head", "Main Body"].forEach(p => {
+      if (sC.parts.some(x => x.n === p)) st.hp[p] = Math.max(0, sC.hpOf(p) - 5);
+    });
+    notes.push("Through The Veil: −5 HP to the Head and Main Body");
+  },
+  sync(st, o) {
+    setCond(o, "Active", veilOn(st));
+  },
+  always: {
+    battleEnd(st) {
+      st.cur.veil = false;
+      const o = recOf(st, "Through The Veil");
+      if (o) setCond(o, "Active", false);
+    }
+  },
+  ability: {
+    once: "turn",
+    skipOnce: i => !!(i && i.k),
+    toggle: () => veilOn(ST),
+    ui: () => {
+      const L = TABS.flatMap(t =>
+        fxList(t)
+          .filter(e => e.sus)
+          .map(e => [TAB_ID(t) + "|" + e.id, tabName(t) + ": " + e.name])
+      );
+      return veilOn(ST) && L.length
+        ? sel(
+            "",
+            [["", "Switch off"]].concat(L.map(([v, l]) => [v, "Destroy " + l])),
+            "",
+            'class="abil-in" data-in="k" style="width:auto"'
+          )
+        : "";
+    },
+    use: i => {
+      if (veilOn(ST) && i.k) {
+        const [tid, id] = i.k.split("|"),
+          t = tabOf(tid),
+          e = t && fxList(t).find(x => x.id === id);
+        if (!e) return false;
+        if (auto("abilityCost")) {
+          if (ST.cur.ap < 1) {
+            note("Needs 1 AP.");
+            return false;
+          }
+          ST.cur.ap--;
+        }
+        fxEnd(t, e, "destroyed (Through The Veil)");
+        delete (ST.cur.abilUsed || {})["Through The Veil"];
+        return e.name + " on " + tabName(t) + " destroyed (−1 AP)";
+      }
+      ST.cur.veil = !veilOn(ST);
+      const o = recOf(ST, "Through The Veil");
+      if (o) setCond(o, "Active", ST.cur.veil);
+      return ST.cur.veil ? "Active: −5 Resistance, −5 HP to the Head and Main Body each turn" : "Switched off";
+    }
+  }
+});
+REG("True Shapeshifter", {
+  ability: {
+    ok: () => (hasName(ST, "Preserved Form") && bOn(ST, "Figuration") ? "Preserved Form: your body can't change" : ""),
+    ui: () =>
+      sel("", shapeOptions(ST), "", 'class="abil-in" data-in="k" style="width:auto"') +
+      sel(
+        "",
+        [
+          ["slow", "Slow (1 AP)"],
+          ["fast", "Fast (0 AP, 10 HP)"]
+        ],
+        "slow",
+        'class="abil-in" data-in="n" style="width:auto"'
+      ),
+    use: i => {
+      if (i.n !== "fast" && auto("abilityCost")) {
+        if (ST.cur.ap < 1) {
+          note("Needs 1 AP.");
+          return false;
+        }
+        ST.cur.ap--;
+      }
+      const t = shapeApply(ST, i.k);
+      if (!t) return false;
+      if (i.n === "fast" && !hasName(ST, "Extreme Stretchiness") && !hasName(ST, "Amorphous Blob"))
+        ST.hp["Main Body"] = Math.max(0, C.hpOf("Main Body") - 10);
+      return "Shapeshift (" + (i.n === "fast" ? "fast, −10 HP" : "slow") + "): " + t;
+    }
+  }
+});
+REG("Twitchy", {
+  apOnly: { label: "Tentacle", re: /^Tentacle$/, lost: apPartLost }
+});
+// Twitchy Antennae: 1 AP (this turn's, or next turn's) to perfectly evade a Spell while Evasion works
+REG("Twitchy Antennae", {
+  reaction: {
+    dodge: 1,
+    has: () => hasName(ST, "Twitchy Antennae") && !C.dice.disabled.has("EVA"),
+    when: p => p.type === "SPELL",
+    label: "Twitchy Antennae (1 AP)",
+    run: () => ({ negate: 1, txt: "sensed and evaded (" + spendDTF() + ")" })
+  }
+});
+REG("Unbirth Reincarnation", {
+  special: {
+    roll: "VIO",
+    ok: () => {
+      const t = ST.roll.vs && tabOf(ST.roll.vs);
+      return t && !computeFor(t).dice.disabled.has("EVA") ? "Their Evasion must be Disabled" : "";
+    },
+    label: "Unbirth (Pussy)",
+    replace: 1,
+    land: p => devour(p, "Unbirth")
+  }
+});
+// Undead: immunities (Malignus only without Holy, which instead makes them immune to the healing Spells); the defeat rule
+// and the Trait interactions live in holds.js / more.js and those Traits' records
+const UNDEAD_HOLY = ["Heal", "Slow Heal", "Revive", "Harm", "Soothing Aura", "Cleanse", "Purify", "Exonerate"];
+REG("Undead", {
+  order: 30,
+  // Defeated only when every body part but the Main Body is at 0 HP; the Main Body at 0 HP only disables their Traits
+  defeatAt(st, o, sC) {
+    const L = sC.parts.filter(p => p.n !== "Main Body");
+    if (!L.length) return;
+    return L.every(p => sC.hpOf(p.n) <= 0) ? "yes" : "no";
+  },
+  rules: { downTraitsOff: 1 },
+  // Defeated: every body part but the Main Body is left with 1 HP after the battle
+  battleEnd(st) {
+    if (!defeatedNow(st)) return;
+    const sC = computeFor(st);
+    sC.parts.forEach(p => {
+      if (p.n !== "Main Body" && sC.hpOf(p.n) <= 0) st.hp[p.n] = 1;
+    });
+  },
+  immune: ["Bleed", "Concussed", "Broken", "Mana Void", "Toxicology", "Hibernate"],
+  immuneTest(st, o, n, b, e) {
+    const holy = hasName(st, "Holy");
+    return (
+      (b === "Malignus" && !holy) ||
+      (holy && UNDEAD_HOLY.includes(b)) ||
+      !!(e && e.g === "Hemokinesis" && e.b === "Magic")
+    );
+  },
+  elemTaken(st, o, el) {
+    if (el === "Malignus" && !hasName(st, "Holy")) return { x: 0, txt: "Undead: Malignus immune" };
+  }
+});
+REG("Vacuum Sealed", {
+  ability: {
+    cost: { AP: 1 },
+    toggle: () => !!fxNamed(ST, "Vacuum Sealed"),
+    use: () => {
+      const o = fxNamed(ST, "Vacuum Sealed");
+      if (o) {
+        removeEffect(ST, o.id);
+        return "Vacuum Sealed off";
+      }
+      addEffect(ST, {
+        name: "Vacuum Sealed",
+        src: "Vacuum Sealed",
+        flags: { vacuum: 1 },
+        note: "Anything in their Mouth has its Violate and Struggle Rolls halved; their own Oral Violate can't advance Penetration"
+      });
+      return "Vacuum Sealed on";
+    }
+  }
+});
+REG("Ventriloquist", {
+  order: 5,
+  // the thrown voice makes their next Offensive Roll Unavoidable
+  always: {
+    offensiveRoll(st) {
+      const vo = fxNamed(st, "Ventriloquist");
+      if (vo) {
+        st.cur.unavoidNext = 1;
+        removeEffect(st, vo.id);
+        return " · Ventriloquist: Unavoidable";
+      }
+    }
+  },
+  ability: {
+    once: "turn",
+    ok: voiceBlock,
+    use: () => {
+      const used = ST.cur.ventUsed || (ST.cur.ventUsed = []);
+      const O = nearOf(ST).filter(t => !isAlly(t, ST) && !used.includes(TAB_ID(t)));
+      if (!O.length) {
+        note("Every Near opponent has already been distracted this battle.");
+        return false;
+      }
+      O.forEach(t => used.push(TAB_ID(t)));
+      [ST].concat(nearOf(ST).filter(t => isAlly(t, ST))).forEach(t =>
+        addEffect(t, {
+          name: "Ventriloquist",
+          src: tabName(ST),
+          unique: 1,
+          turns: 1,
+          flags: { unavoidOne: 1 },
+          note: "Next Offensive Roll is Unavoidable"
+        })
+      );
+      return "Distracted " + O.map(tabName).join(", ") + ": you and Near allies get one Unavoidable Offensive Roll";
+    }
+  }
+});
+REG("Vice Grip", {
+  order: 30,
+  aura: {
+    sensPost(host, o, st) {
+      ejacTighten(host, st, 40, "Vice Grip");
+    }
+  }
+});
+REG("Vore-ior", {
+  special: {
+    roll: "VIO",
+    ok: () => {
+      const t = ST.roll.vs && tabOf(ST.roll.vs);
+      if (!t) return "Choose the opponent";
+      let n = 0;
+      if (heightTier(t) < heightTier(ST)) n++;
+      if (heightTier(t) < 4 && heightTier(ST) >= 4) n++;
+      if (hasName(ST, "Super Giant") || fxFlag(ST, "bigMax")) n++;
+      if (hasName(t, "Super Mini") || fxFlag(t, "miniMax")) n++;
+      if (computeFor(t).dice.disabled.has("EVA")) n++;
+      return n >= 2 ? "" : "Needs two of the listed conditions";
+    },
+    label: "Swallow (Vore)",
+    replace: 1,
+    land: p => devour(p, "Vore")
+  }
+});
+REG("Weapon Of Ass Destruction", {
+  special: {
+    roll: "ATT",
+    part: "Main Body",
+    noPartPen: 1,
+    ok: () => (C.dice.disabled.has("EVA") ? "Can't be used while Evasion is disabled" : ""),
+    dmg: () => {
+      const o = recOf(ST, "Weapon Of Ass Destruction");
+      const x = [10, 20, 30][o ? o.tier | 0 : 0];
+      return fl(((C.stats.BPD | 0) + (C.stats.EPD | 0)) * C.pdFactor) + x;
+    },
+    note: "Ass attack: BPD + EPD plus +10 / 20 / 30 by size",
+    label: "Weapon Of Ass Destruction (Attack)"
+  }
+});
+REG("White Fountain", {
+  order: 30,
+  // permanently Lactating
+  sync(st) {
+    lactCause(st, "White Fountain");
+  }
+});
+REG("White Projectile", {
+  special: {
+    roll: "ATT",
+    anyRange: 1,
+    noDmg: 1,
+    replace: 1,
+    cost: { AP: 1 },
+    ok: () =>
+      ST.cur.pp < 100
+        ? "Needs 100 PP"
+        : Object.values(ST.pen || {}).some(v => v > 0) ||
+            TABS.some(t => t !== ST && Object.values(t.penBy || {}).some(b => b && b.by === TAB_ID(ST)))
+          ? "Not during Penetration"
+          : "",
+    ui: () => `<div><label>PP to spend</label>${num("roll.wpPP", ST.roll.wpPP || 100, "s")}</div>`,
+    info: () => ({ wpPP: Math.max(0, Math.min(+ST.roll.wpPP || 100, ST.cur.pp)) }),
+    after: () => {
+      const n = Math.max(0, Math.min(+ST.roll.wpPP || 100, ST.cur.pp));
+      ST.cur.pp -= n;
+    },
+    land: p => {
+      const n = p.wpPP | 0,
+        out = [];
+      const part = p.cloth
+        ? p.cloth.part
+        : { "Main Body": "Chest", Head: "Head" }[p.part] ||
+          (/Arm/.test(p.part) ? "Lower Arm" : /Leg/.test(p.part) ? "Upper Leg" : "Chest");
+      const c = outerPieceAt(ST, part);
+      if (c && n) {
+        hitCloth(c, part, n * 2);
+        out.push(ST.ui.lastHit || c.name + " −" + n * 2 + " CD");
+      } else if (n) {
+        const b = ST.cur.mm;
+        ST.cur.mm = Math.max(0, b - n);
+        out.push(part + " Exposed: Mana −" + (b - ST.cur.mm));
+      }
+      if (/Wing/.test(p.part || "")) {
+        addEffect(ST, {
+          name: "White Projectile (Wings)",
+          src: p.from,
+          turns: 3,
+          note: "Wings glued: no extra Wing Evasion Roll, anyone can become Near (Cleanse / Purify remove it)"
+        });
+        out.push("Wings glued for 3 turns");
+      }
+      return "White Projectile (" + n + " PP): " + (out.join(" · ") || "no effect");
+    }
+  }
+});
+// Wondrous Wings: while Airborne and the Wings aren't broken (its toggle or 0 HP): a second Evasion Roll after a failed one,
+// once per opponent each turn, and immunity to ground effects
+const wingsUp = st => {
+  const o = recOf(st, "Wondrous Wings");
+  return !!o && !grounded(st) && !(o.c || {})["Wings broken (−20 EVA)"] && !(st.hp && st.hp.Wings <= 0);
+};
+const wingEva = p => {
+  const m = (ST.cur.wingEva = ST.cur.wingEva || {});
+  m[p.fromId] = ST.cur.turn;
+};
+REG("Wondrous Wings", {
+  order: 30,
+  // Restraints don't disable Evasion or movement while the Wings work
+  rules: { restraintFree: st => wingsUp(st), freeMove: 1 },
+  // still up while the Wings work (another way out of a fall)
+  staysAirborne(st, o, src) {
+    return src !== "Wondrous Wings" && wingsUp(st);
+  },
+  // a single damaging hit breaks the Wings (−20 Evasion for the battle); Bound (Grapple / Restraint) disables them; either while Airborne: a fall
+  damaged(st, o, r, p, part) {
+    if (part !== "Wings" || !(r.d > 0)) return r;
+    (o.c = o.c || {})["Wings broken (−20 EVA)"] = true;
+    r.txt = (r.txt || "") + "Wings broken (−20 Evasion for the battle) · ";
+    if (!grounded(st)) {
+      const f = fallDown(st, "Wondrous Wings");
+      if (f) r.txt += f + " · ";
+    }
+    return r;
+  },
+  sync(st, o) {
+    if (st.bound.Wings && !grounded(st) && !st.cur.wingFell) {
+      st.cur.wingFell = 1;
+      const f = fallDown(st, "Wondrous Wings");
+      if (f) st.log.unshift({ title: "Wondrous Wings", body: "Wings Bound: " + f, turn: st.cur.turn, t: Date.now() });
+    }
+    if (!st.bound.Wings) delete st.cur.wingFell;
+  },
+  boostRules: { secondEvasion: 1 },
+  immuneTest(st, o, n, b) {
+    return (
+      wingsUp(st) &&
+      ["Knock Down", "Shinobi No Jutsu", "Rune Trap", "Sticky Goop", "Devious Trap", "Earthquake"].includes(b)
+    );
+  },
+  trapImmune(st) {
+    return wingsUp(st);
+  },
+  reaction: {
+    dodge: 1,
+    has: () => wingsUp(ST),
+    when: p =>
+      (p.tried || []).some(x => /^Evasion/.test(x)) &&
+      !(p.tried || []).some(x => /^Wondrous Wings/.test(x)) &&
+      (ST.cur.wingEva || {})[p.fromId] !== ST.cur.turn,
+    roll: "EVA",
+    label: "Second Evasion (Wondrous Wings)",
+    win: p => {
+      wingEva(p);
+      return "evaded on the second try";
+    },
+    loseFx: wingEva
+  }
+});

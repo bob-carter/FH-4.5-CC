@@ -1,0 +1,1304 @@
+// ======================= REGISTRY: Body Characteristics =======================
+// One REG("Name", { … }) per entry, in alphabetical order. Slots and their arguments: see reg/core.js.
+REG("Aggressive", {
+  apOnly: { label: "Tentacle", re: /^Tentacle$/, lost: apPartLost }
+});
+// Amorphous Blob (tiers = States: Solid, Semi-Solid, Liquid). Solid: immune to Physical Status Effects but Knock Down;
+// Semi-Solid: immune to all of them, Direct Physical Damage halved, Combat Spells ×2; Liquid: can't be targeted by Offensive
+// Rolls and can't act. Left as rule text: Stuck, Super Gelatinous Bound Roll Strength, Limited Transformation, Unusual
+// Penetration, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle.
+const PHYS_SE = ["Bleed", "Concussed", "Broken", "Severed", "Knock Down"];
+const blobLiquid = t => {
+  const o = recOf(t, "Amorphous Blob");
+  return !!o && (o.tier | 0) === 2;
+};
+REG("Amorphous Blob", {
+  order: 30,
+  immuneTest(st, o, n, b) {
+    const k = o.tier | 0;
+    return k === 1 ? PHYS_SE.includes(b) : k === 0 ? PHYS_SE.includes(b) && b !== "Knock Down" : false;
+  },
+  damaged(st, o, r, p) {
+    if ((o.tier | 0) !== 1 || !(r.d > 0) || !p) return r;
+    if (p.type === "SPELL") {
+      r.d *= 2;
+      r.txt = (r.txt || "") + "Semi-Solid: Spell damage ×2 · ";
+    } else if (p.type === "ATT") {
+      r.d = fl(r.d / 2);
+      r.txt = (r.txt || "") + "Semi-Solid: Physical Damage halved · ";
+    }
+    return r;
+  },
+  block(st, o) {
+    if ((o.tier | 0) === 2) return ["Liquid", "A Puddle can't make Actions"];
+  },
+  always: {
+    block(st) {
+      const t = st.roll.type || "";
+      if (!OFFR.includes(t) && !t.startsWith("SPELL:") && !t.startsWith("TSPELL:")) return;
+      const L = rollTargets().find(x => x !== st && blobLiquid(x));
+      if (L) return ["Liquid", tabName(L) + " is a Puddle: immune to Offensive Rolls"];
+    }
+  }
+});
+REG("Animal Ears", {
+  order: 5,
+  immune: [
+    "Smoke Bomb",
+    "False Doll",
+    "Rune Trap",
+    "Void",
+    "Invisibility",
+    "Unseen Danger",
+    "Stealth",
+    "Devious Trap",
+    "Stalker Tentacle",
+    "Flasher",
+    "Bael",
+    "Blindfold"
+  ],
+  // with Blind Savant a loud noise costs −100 instead of −10
+  mods(st, o) {
+    const l = condLabel(o, "Loud noise");
+    if (l && (o.c || {})[l] && hasName(st, "Blind Savant"))
+      return [
+        ["OFF", -90, "Animal Ears + Blind Savant (loud noise)"],
+        ["REACT", -90, "Animal Ears + Blind Savant (loud noise)"]
+      ];
+  },
+  boostRules: { secondEvasion: 1 },
+  trapImmune() {
+    return true;
+  }
+});
+REG("Ankle Biter", {
+  rules: { smallTarget: 1 }
+});
+REG("Aphrodisiac Cum", {
+  order: 5,
+  rules: { refractoryPlus: 1 },
+  orders: { cumInto: 5.01 },
+  cumInto(st, o, t, hole) {
+    const i = CUM_AT[hole] ?? 0;
+    const pp = [5, 10, 15, 20][i],
+      sb = [2, 4, 6, 8][i];
+    t.cur.pp = Math.min(computeFor(t).ppMax, t.cur.pp + pp);
+    addEffect(t, {
+      name: "Aphrodisiac Cum",
+      src: tabName(st),
+      next: true,
+      mods: { SEN: sb },
+      note: "+" + sb + " to the next Sensitivity Roll"
+    });
+    if (hole === "Oral" && !fxNamed(t, "Aphrodisiac Cum (Oral)"))
+      addEffect(t, {
+        name: "Aphrodisiac Cum (Oral)",
+        src: tabName(st),
+        unique: 1,
+        flags: { oralSens: 1, battleOnly: 1 },
+        note: "Lewd / Violate force Oral Sensitivity Rolls this battle"
+      });
+    return tabName(t) + " +" + pp + " PP";
+  }
+});
+REG("Attack Order", {
+  ability: {
+    ok: voiceBlock,
+    use: () => {
+      const L = [ST].concat(nearOf(ST).filter(t => isAlly(t, ST)));
+      const b = 2 * L.length;
+      L.forEach(t =>
+        addEffect(t, {
+          name: "Attack Order",
+          src: tabName(ST),
+          unique: 1,
+          mods: { OFF: b * grantX(ST, t) },
+          turns: 1,
+          note: "Coordinated: +" + b * grantX(ST, t) + " while targeting the same opponent (participants spend 1 AP)"
+        })
+      );
+      return L.length + " participants: +" + b + " Offensive this turn";
+    }
+  }
+});
+REG("Attractive Privilege", {
+  order: 5,
+  orders: { targeted: 5.03 },
+  // Lewd / Violate against them are doubled
+  targeted(st, o, P) {
+    if (P.type === "LEW" || P.type === "VIO") {
+      P.total *= 2;
+      P.label += " (×2 Attractive Privilege)";
+    }
+  },
+  grantIn(st, o, x) {
+    return x * 2;
+  }
+});
+REG("Audacious", {
+  ability: {
+    toggle: () => !!ST.cur.audacious,
+    use: () => {
+      ST.cur.audacious = !ST.cur.audacious;
+      return ST.cur.audacious ? "Next combat roll: d2 after modifiers (1 = ×2, 2 = 0)" : "Audacious cancelled";
+    }
+  }
+});
+// Awakened Power: once per battle, Awakened for 3 turns then Backlash for 3
+const NIP_ERECT = s => {
+  const c = s.chars.find(
+    o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].g === "Nipples" && BYKEY[o.key].s === "Main"
+  );
+  const f = c && BYKEY[c.key].fl;
+  return f && f.nipT != null ? f.nipT : 100;
+};
+const CLIT_ERECT = s => {
+  const c = s.chars.find(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].g === "Clit" && BYKEY[o.key].s === "Main");
+  const f = c && BYKEY[c.key].fl;
+  return f && f.clitT != null ? f.clitT : 100;
+};
+function awakenStart(st, z) {
+  const n = z === "N" ? "Awakened Power: Nipples" : "Awakened Power: Clit";
+  const o = recOf(st, n);
+  if (!o || !st.cur.inBattle) return;
+  st.cur.awaken = st.cur.awaken || {};
+  if (st.cur.awaken[z]) return;
+  if ((st.cur.pp | 0) < (z === "N" ? NIP_ERECT(st) : CLIT_ERECT(st))) return;
+  st.cur.awaken[z] = st.cur.turn;
+  awakenSync(st);
+  log(n, "Awakened for 3 turns, then Backlash for 3");
+}
+function awakenSync(st) {
+  [
+    ["N", "Awakened Power: Nipples"],
+    ["CT", "Awakened Power: Clit"]
+  ].forEach(([z, n]) => {
+    const o = recOf(st, n);
+    if (!o) return;
+    const t0 = (st.cur.awaken || {})[z];
+    const age = t0 == null ? -1 : st.cur.turn - t0;
+    setCond(o, "Awakened", age >= 0 && age < 3);
+    setCond(o, "Backlash", age >= 3 && age < 6);
+  });
+}
+REG("Avatar", {
+  order: 30,
+  // no conventional Defeat: the Main Body at 0 HP only disables their Traits (the Controller isn't built, so nothing Defeats them yet)
+  defeatAt() {
+    return "no";
+  },
+  rules: { avatar: 1, scentless: 1, downTraitsOff: 1 },
+  immune: [
+    "Bleed",
+    "Concussed",
+    "Broken",
+    "Severed",
+    "Knock Down",
+    "Mana Void",
+    "Hibernate",
+    "Lewd Healing",
+    "Breath Play",
+    "Aphrodisiac Breath",
+    "Aphrodisiac Fluid",
+    "Aphrodisiac Cum",
+    "Invigorating Cum"
+  ],
+  // and every Hemokinesis Trait, Consumable, Ointment, Apothecary Concoction and effect from Milk
+  immuneTest(st, o, n, b, e) {
+    const it = E.find(x => x.b === "Item" && x.n === b);
+    return (
+      !!(e && e.g === "Hemokinesis") ||
+      !!(it && (it.s === "Consumable" || it.s === "Ointments")) ||
+      /Concoction|Milk/.test(b)
+    );
+  }
+});
+REG("Awakened Power: Clit", {
+  order: 30,
+  sensPost(st, o) {
+    if ((st.roll.zone || "P") === "CT" && st.roll.src !== "Other / forced") awakenStart(st, "CT");
+  },
+  sync(st) {
+    awakenSync(st);
+  },
+  always: {
+    battleStart(st) {
+      st.cur.awaken = {};
+    },
+    battleEnd(st) {
+      st.cur.awaken = {};
+    }
+  }
+});
+REG("Awakened Power: Nipples", {
+  order: 30,
+  sensPost(st, o) {
+    if ((st.roll.zone || "P") === "N" && st.roll.src !== "Other / forced") awakenStart(st, "N");
+  },
+  sync(st) {
+    awakenSync(st);
+  }
+});
+REG("Barded", {
+  apOnly: { label: "Tentacle", re: /^Tentacle$/, lost: apPartLost }
+});
+REG("Beaming Gaze", {
+  special: {
+    roll: "ATT",
+    noAP: 1,
+    once: "turn",
+    cost: { SP: 10 },
+    anyRange: 1,
+    dmg: () => C.stats.SP,
+    label: "Beaming Gaze"
+  }
+});
+// an equipped Mask keeps the Mouth closed: Beast Tongue and Mouthful can't be used
+const maskOn = st => (st.items || []).some(o => itemActive(o) && BYKEY[o.key].n === "Mask");
+REG("Beast Tongue", {
+  boostRules: { tongueDouble: 1 },
+  rules: { ejacHole: { hole: "Oral", stage: 1, pct: 20, why: "Beast Tongue" } },
+  apOnly: { label: "Tongue", re: /Tongue/, lost: (st, P, h) => (maskOn(st) ? "Mask equipped" : apPartLost(st, P, h)) }
+});
+// Packing Heat / Stallion / Behemoth and Girthy: opponent Sensitivity bonus on a successful Cock Violate at Stage 2+ (one label for the total)
+const OPP_SEN_GIRTHY = [4, 8, 12];
+function cockOppSen(st, P, t, info, b) {
+  const R = st.roll,
+    type = rollInfoType(info);
+  if (!b || !(type === "VIO" && /Cock/.test(R.part || "Cock") && !/Tentacle|Arm|Item/.test(R.part || ""))) return;
+  const h = holeFor(P.zone),
+    stg = h ? t.pen[h] | 0 : 0;
+  if (stg < 1) return;
+  P.sensBonus = (P.sensBonus | 0) + b;
+  const re = / \(\+(\d+) opponent Sensitivity\)/;
+  if (re.test(P.label)) P.label = P.label.replace(re, (m, x) => " (+" + (+x + b) + " opponent Sensitivity)");
+  else P.label += " (+" + b + " opponent Sensitivity)";
+}
+// grown by Grower, Not A Shower: doubled
+const mainCockOppSen = (st, P, t, info) =>
+  cockOppSen(
+    st,
+    P,
+    t,
+    info,
+    C.flags.blank && C.flags.blank.Cock
+      ? 0
+      : (C.flags.oppSen | 0) * (st.cur.grown && hasName(st, "Grower, Not A Shower") ? 2 : 1)
+  );
+REG("Behemoth", {
+  order: 30,
+  send(st, o, P, t, info) {
+    mainCockOppSen(st, P, t, info);
+  }
+});
+REG("Bite Down", {
+  // won: Physical Damage to what penetrated them; lost: a Cock / Tentacle Ejaculates, and the Violate lands with two Oral Sensitivity Rolls at double PP
+  reaction: {
+    when: p => p.type === "VIO" && p.zone === "O",
+    roll: "ATT",
+    label: "Bite Down (Attack)",
+    win: p => {
+      const A = tabOf(p.fromId);
+      return A ? hitTab(A, penetrator(p), C.stats.BPD + C.stats.EPD) : "";
+    },
+    lose: "an accidental Ejaculation; two Oral Sensitivity Rolls at double PP",
+    loseFx: p => {
+      p.doubleSens = 1;
+      p.ppX = (p.ppX || 1) * 2;
+      const A = tabOf(p.fromId);
+      if (A && /Cock|Tentacle/.test(p.using || "Cock"))
+        A.prompts.push({
+          id: uid(),
+          title: "Bite Down",
+          text: tabName(ST) + "'s failed bite sets you off: Ejaculate.",
+          btns: [{ label: "Forced Ejaculation", fn: "ejacForced", arg: -1, cls: "primary" }]
+        });
+    }
+  }
+});
+REG("Blind Savant", {
+  order: 30,
+  rules: { noSight: 1 },
+  immune: [
+    "Spiral Pupils",
+    "Sneak Peek Distraction",
+    "Stalker Tentacle",
+    "Smoke Bomb",
+    "Flashbang",
+    "Fake Threat",
+    "Bael",
+    "Void",
+    "Invisibility",
+    "Unseen Danger",
+    "Stealth",
+    "Flasher",
+    "Positive Reinforcement",
+    "Blindfold",
+    "Trance Goggles",
+    "Dazzled"
+  ],
+  // defending: Stalker Tentacle's d10 Evasion doesn't apply; Evasion two / three dice tiers lower against Far / Distant attackers
+  targeted(st, o, P, A) {
+    const tC = computeFor(st);
+    if (P.sr === "Stalker Tentacle") delete P.defDice;
+    const rg = hasName(st, "Animal Ears") ? "" : rangeBetween(A, st);
+    if (rg === "Far" || rg === "Distant") {
+      const d = diceDown(tC.dice.EVA || 100, rg === "Far" ? 2 : 3);
+      P.defDice = Object.assign({}, P.defDice || {}, { EVA: d || 1 });
+      if (!d) P.undodge = true;
+    }
+  },
+  // attacking: unseen / Marked targets don't change their dice; two / three tiers lower against Far / Distant
+  diceVs(st, o, a, key, t, dice) {
+    const [dv, dn] = a;
+    if (!OFFR.includes(key)) return a;
+    const T = rollTargets();
+    if (T.length !== 1) return a;
+    let d = dice,
+      n = "";
+    if (dn && !/unseen|Marked/.test(dn)) {
+      d = dv;
+      n = dn;
+    }
+    const rg = hasName(st, "Animal Ears") ? "" : rangeBetween(ST, T[0]);
+    if (rg === "Far" || rg === "Distant") {
+      const x = diceDown(d, rg === "Far" ? 2 : 3);
+      return [x || 1, (n ? n + "; " : "") + "Blind Savant vs " + rg + ": d" + (x || "— (disabled)")];
+    }
+    return [d, n];
+  },
+  block(st) {
+    const t = ST.roll.type || "";
+    if (!OFFR.includes(t)) return;
+    const T0 = rollTargets();
+    if (T0.length !== 1 || hasName(st, "Animal Ears")) return;
+    const rg = rangeBetween(ST, T0[0]);
+    if ((rg === "Far" || rg === "Distant") && !diceDown(C.dice[t] || 100, rg === "Far" ? 2 : 3))
+      return ["Blind Savant", "Dice lowered below d10 against a " + rg + " target: the roll is disabled"];
+  }
+});
+REG("Bloom Tentacle", {
+  order: 20,
+  orders: { send: 5.02 },
+  // Nipple / Clit Tentacle rolls ignore clothing (Singular Type: penalties doubled)
+  send(st, o, P) {
+    if (
+      (P.type === "LEW" || P.type === "VIO") &&
+      /Tentacle/.test(st.roll.part || "") &&
+      (P.zone === "N" || P.zone === "CT")
+    ) {
+      P.bareSkin = 1;
+      if (boosted(st, "Bloom Tentacle")) P.bloom = 1;
+    }
+  },
+  // Singular Type: Nipple / Clit penalty results doubled (bloomX is set by its Lewd Rolls)
+  always: {
+    sensPenalty(st, mods) {
+      if (mods && st.cur.bloomX) return Object.fromEntries(Object.entries(mods).map(([k, v]) => [k, v * 2]));
+    }
+  }
+});
+REG("Brainwashing Cum", {
+  order: 5,
+  rules: { refractoryPlus: 1 },
+  orders: { cumInto: 5.02 },
+  cumInto(st, o, t, hole) {
+    const i = CUM_AT[hole] ?? 0;
+    stackFx(
+      t,
+      "Brainwashing Cum",
+      tabName(st),
+      "RES",
+      -[2, 4, 6, 8][i],
+      e => "Resistance " + e.mods.RES + " until " + tabName(st) + " is Defeated or the battle ends"
+    );
+    return tabName(t) + " Resistance " + -[2, 4, 6, 8][i];
+  }
+});
+REG("Bumpy Tentacle", {
+  order: 5,
+  orders: { send: 5.06 },
+  send(st, o, P) {
+    if (P.type === "VIO" && /Tentacle/.test(st.roll.part || ""))
+      P.sensBonus = (P.sensBonus | 0) + (boosted(st, "Bumpy Tentacle") ? 20 : 5);
+  }
+});
+REG("Clean Conscience", {
+  order: 30,
+  sync(st) {
+    if ((st.cur.pp | 0) >= 1000) swapChar(st, "Clean Conscience", "Perverted Thoughts", "1000 PP reached: Purity lost");
+  }
+});
+REG("Clench", {
+  ability: {
+    cost: { AP: 1 },
+    ok: () => ((ST.pen.Ass | 0) > 0 ? "" : "Nothing is in your Ass"),
+    use: () => {
+      const b = (ST.penBy || {}).Ass;
+      const A = b && tabOf(b.by);
+      if (A) {
+        A.ejac.delays = (A.ejac.delays | 0) + 1;
+        addEffect(A, { name: "Clenched", src: tabName(ST), turns: 1, note: "Ejaculation delayed by " + tabName(ST) });
+      }
+      return "Ejaculation delayed" + (A ? " for " + tabName(A) : "");
+    }
+  }
+});
+REG("Cock Metamorphose", {
+  ability: {
+    cost: () => ({ AP: hasName(ST, "Amorphous Blob") || hasName(ST, "True Shapeshifter") ? 0 : 1 }),
+    use: () => {
+      const g = ST.id.genitals;
+      ST.id.genitals = g === "Both" ? "Pussy" : "Both";
+      setTimeout(() => lockSweep("Genitals changed to " + ST.id.genitals + "."), 0);
+      return "Genitals " + g + " → " + ST.id.genitals;
+    }
+  }
+});
+REG("Codependency", {
+  order: 5,
+  grantOut(st, o, x) {
+    return x * 2;
+  }
+});
+REG("Comakinetic Generation", {
+  ability: {
+    once: "turn",
+    ui: () => {
+      const L = E.filter(e => e.b === "Body" && e.g === "Hair" && e.s === "Main");
+      const cur = ST.chars.find(o => BYKEY[o.key] && BYKEY[o.key].g === "Hair" && BYKEY[o.key].s === "Main");
+      return sel(
+        "",
+        L.map(e => [e.key, e.n]),
+        cur ? cur.key : "",
+        'class="abil-in" data-in="k" style="width:auto"'
+      );
+    },
+    use: i => {
+      const o = ST.chars.find(o => BYKEY[o.key] && BYKEY[o.key].g === "Hair" && BYKEY[o.key].s === "Main");
+      if (!i.k) return false;
+      const was = o ? BYKEY[o.key].n : "none";
+      if (o) o.key = i.k;
+      else ST.chars.push({ id: uid(), key: i.k, tier: 0, tier2: 0, v: 0, k: {}, on: true });
+      return (
+        "Main Hair " +
+        was +
+        " → " +
+        BYKEY[i.k].n +
+        " (extra Hair Mana returns to MM; Secondaries that need a longer length are disabled)"
+      );
+    }
+  }
+});
+REG("Come Get Some", {
+  ability: {
+    once: "turn",
+    ok: voiceBlock,
+    ui: () => {
+      const G = ENC.groups.filter(g => g !== groupOf(ST) || g.members.length > 1);
+      return sel(
+        "",
+        G.map(g => [g.id, groupLabel(g)]),
+        "",
+        'class="abil-in" data-in="g" style="width:auto"'
+      );
+    },
+    use: i => {
+      const g = ENC.groups.find(x => x.id === i.g);
+      if (!g) return false;
+      const L = g.members.map(tabOf).filter(t => t && t !== ST && !isAlly(t, ST));
+      L.forEach(t => {
+        const o = fxNamed(t, "Come Get Some");
+        if (o) {
+          o.mods.OFF = (o.mods.OFF | 0) + 5;
+          o.turns = 3;
+        } else
+          addEffect(t, {
+            name: "Come Get Some",
+            src: tabName(ST),
+            mods: { OFF: 5 },
+            turns: 3,
+            flags: { taunt: TAB_ID(ST) },
+            note: "Must target " + tabName(ST) + " (spend 1 AP to ignore)"
+          });
+      });
+      return "Taunted " + L.map(tabName).join(", ");
+    }
+  }
+});
+REG("Concentrated Mana Milk", {
+  order: 30,
+  // Mana lost through Lactation ×2 / ×4 / ×6
+  sensPre(st, o) {
+    const zone = st.roll.zone || "P";
+    if ((zone === "B" || zone === "N") && st.status.some(s => s.name === "Lactating"))
+      st.cur.lactX = (st.cur.lactX ?? 1) * ([2, 4, 6][o.tier | 0] || 2);
+  },
+  // Milk Jugs suckled from her ×2 / ×4 / ×6
+  onSpell: {
+    "Suckle"(t, o, caster, r) {
+      if (!/MJ from/.test(String(r))) return r;
+      const k = [2, 4, 6][o.tier | 0] || 2,
+        got = boosted(caster, "Suckle") ? 100 : 50;
+      trkAdd(caster, "mj", got * (k - 1));
+      return r + " · Concentrated Mana Milk ×" + k + " (" + got * k + " MJ)";
+    }
+  }
+});
+REG("Contortionist", {
+  order: 30,
+  // penalties for targeting their limbs are doubled
+  targetPen(st, o, v) {
+    if (v && /Arm|Leg/.test(ST.roll.vsPart || "")) return v * 2;
+  },
+  sync(st, o) {
+    setCond(
+      o,
+      "Escape",
+      Object.values(st.bound || {}).some(Boolean) ||
+        Object.values(st.pen || {}).some(v => v > 0) ||
+        (st.peApplied || []).some(r => !r.dis)
+    );
+  }
+});
+// Purifying / Corrupting Cum: Corruption and damage by where the Semen went
+const CUM_LOC = { Outside: 0, Oral: 1, Ass: 2, Pussy: 3 },
+  CUM_CORR = [2, 4, 6, 8],
+  CUM_DMG = [2, 5, 20, 60];
+REG("Corrupting Cum", {
+  order: 30,
+  rules: { refractoryPlus: 1 },
+  cum(A, o, hole, t) {
+    const out = [];
+    const i = CUM_LOC[hole] ?? 0;
+    if (["Heroine", "Villain", "Distinguished"].includes(t.id.type)) {
+      const resist = t.id.type === "Heroine" && rollCheck(t, "RES", A.cur.lastHit | 0 || 50, "Corrupting Cum");
+      if (resist) out.push("Corrupting Cum resisted");
+      else {
+        const dC = corrGain(t, CUM_CORR[i]);
+        out.push("Corrupting Cum: +" + dC + " Corruption");
+      }
+    }
+    if (hasName(t, "Holy") || isMG(t) || dragonOrigin(t) === 2) {
+      const tC = computeFor(t);
+      t.hp["Main Body"] = Math.max(0, tC.hpOf("Main Body") - CUM_DMG[i]);
+      out.push("Corrupting Cum burns: −" + CUM_DMG[i] + " HP");
+    }
+    return out.join(" · ") || undefined;
+  }
+});
+REG("Cybernetics", {
+  advanced: {
+    init(o, e) {
+      const cy = {};
+      (e.k || []).forEach((k, j) => {
+        const n = (o.k || {})[j] | 0;
+        if (!n) return;
+        const [grp, mod] = k[0].split(": ");
+        let gid = CY_LEGACY[grp];
+        if (grp === "Main Body") gid = ["Strength", "Reinforced", "Balance"].includes(mod) ? "External" : "Internal";
+        const g = CY_BY[gid];
+        if (!g) return;
+        const nm = mod.replace(/ \(.*\)$/, "");
+        const host = g.multi
+          ? "*"
+          : g.host.test("Main Body")
+            ? "Main Body"
+            : g.host.test("Head")
+              ? "Head"
+              : g.id === "Arm"
+                ? "Right Arm"
+                : g.id === "Leg"
+                  ? "Right Leg"
+                  : g.id === "Tail"
+                    ? "Tail"
+                    : g.id === "Tentacle"
+                      ? "Tentacle"
+                      : "Main Body";
+        cy[host + "|" + gid + "|" + nm] = n;
+      });
+      o.adv.cy = cy;
+      o.adv.oc = "off";
+      o.adv.lifter = "RES";
+      o.adv.integ = {};
+    },
+    contrib(o, e, X) {
+      const A = advOf(o, e),
+        cy = A.cy || {};
+      let total = 0;
+      const cyb = cyParts(cy, X.parts);
+      for (const key in cy) {
+        const n = cy[key] | 0;
+        if (n <= 0) continue;
+        const [part, gid, mn] = key.split("|");
+        const g = CY_BY[gid];
+        const m = g && g.mods.find(x => x[0] === mn);
+        if (!m) continue;
+        total += n;
+        const related = X.parts.filter(p => g.host.test(p.n));
+        if (part !== "*" && !X.parts.some(p => p.n === part)) {
+          X.C.notes.push("Cybernetics: " + mn + " is on " + part + ", which this character doesn't have");
+          continue;
+        }
+        const off = part === "*" ? related.length && related.every(p => X.hpOf(p.n) <= 0) : X.hpOf(part) <= 0;
+        if (off) {
+          X.C.notes.push(
+            "Cybernetics: " +
+              g.label +
+              " " +
+              mn +
+              " disabled (" +
+              (part === "*" ? "all related parts" : part) +
+              " at 0 HP)"
+          );
+          continue;
+        }
+        const src =
+          e.n +
+          " · " +
+          g.label.replace(/ Mods$/, "") +
+          ": " +
+          mn +
+          (part !== "*" && part !== "Main Body" ? " (" + part + ")" : "") +
+          (n > 1 ? " ×" + n : "");
+        for (const k in m[1]) {
+          const v = m[1][k] * n;
+          if (g.local && !m[5]) X.addPart(k, part, v, src);
+          else X.add(k, v, src);
+        }
+      }
+      if (total) {
+        const has = nm => Object.keys(cy).some(k => k.split("|")[2] === nm && (cy[k] | 0) > 0);
+        const resTo = has("Soul Lifter") && A.lifter && A.lifter !== "RES" ? A.lifter : "RES";
+        X.add(resTo, -total, e.n + " (" + total + " Mods)" + (resTo !== "RES" ? " · moved by Soul Lifter" : ""));
+        X.add("MR", -2 * total, e.n + " (" + total + " Mods)");
+        if (has("Overclock") && A.oc === "active") X.add("MR", 10 * total, e.n + " · Overclock (active)");
+        if (has("Overclock") && A.oc === "spent")
+          X.add("MR*", 0, e.n + " · Overclock spent (MR 0 for the rest of the Battle)");
+        if (has("Coordination")) {
+          const c = X.parts.filter(p => /Extra Arm/.test(p.n) && cyb.has(p.n)).length;
+          if (c)
+            X.add("OFF", 3 * c, e.n + " · Coordination (" + c + " cybernetic extra arm" + (c > 1 ? "s" : "") + ")");
+        }
+        if (has("Stabilizer")) {
+          const c = X.parts.filter(p => /Leg/.test(p.n) && cyb.has(p.n) && X.hpOf(p.n) <= 0).length;
+          if (c) X.add("EVA", 5 * c, e.n + " · Stabilizer");
+        }
+        if (has("Hard Headed")) {
+          const c = X.parts.filter(p => /Extra Head/.test(p.n) && cyb.has(p.n) && X.hpOf(p.n) <= 0).length;
+          if (c) ["OFF", "EVA", "ESC", "STR", "RES"].forEach(r => X.add(r, 5 * c, e.n + " · Hard Headed"));
+        }
+      }
+      X.C.cyber = { parts: cyb, total };
+    },
+    chips(o, e) {
+      const cy = advOf(o, e).cy || {};
+      const t = Object.values(cy).reduce((a, b) => a + (b | 0), 0);
+      return t
+        ? `<span class="chip">${t} Mod${t > 1 ? "s" : ""}</span><span class="chip neg">Resistance −${t}</span><span class="chip neg">MR −${2 * t}</span>`
+        : `<span class="chip">No Mods yet</span>`;
+    },
+    raw(o, e) {
+      const cy = advOf(o, e).cy || {};
+      const L = [];
+      for (const k in cy) {
+        const n = cy[k] | 0;
+        if (!n) continue;
+        const [p, g, m] = k.split("|");
+        L.push("   " + (p === "*" ? "All" : p) + " · " + CY_BY[g].label + ": " + m + (n > 1 ? " ×" + n : ""));
+      }
+      return L;
+    },
+    ui(o, i, e) {
+      const A = advOf(o, e),
+        cy = A.cy || (A.cy = {});
+      const all = !!ST.ui.cyAll;
+      const total = Object.values(cy).reduce((a, b) => a + (b | 0), 0);
+      const cyb = cyParts(cy, C.parts);
+      const has = nm => Object.keys(cy).some(k => k.split("|")[2] === nm && (cy[k] | 0) > 0);
+      let h = `<div class="flex small" style="margin-bottom:8px"><span><b>${total}</b> Mod${total === 1 ? "" : "s"}</span><span>Resistance <b class="neg">−${total}</b>${has("Soul Lifter") && A.lifter !== "RES" ? " (moved to " + RNAME[A.lifter] + ")" : ""}</span><span>MR <b class="neg">−${2 * total}</b></span><span>Cybernetic parts: ${cyb.size ? [...cyb].map(p => `<span class="chip">⚙ ${esc(p)}</span>`).join("") : '<span class="muted">none</span>'}</span>
+      <label class="inline" style="margin-left:auto">${`<input type="checkbox" data-bind="ui.cyAll" ${all ? "checked" : ""}>`}Show groups the character doesn't qualify for</label></div>`;
+      for (const cat of CY_CATS) {
+        const groups = CY_GROUPS.filter(g => g.cat === cat);
+        let body = "",
+          catN = 0;
+        for (const g of groups) {
+          const ok = cyReqOK(ST, g),
+            hosts = cyHosts(g, C.parts);
+          const n = Object.keys(cy)
+            .filter(k => k.split("|")[1] === g.id)
+            .reduce((a, k) => a + (cy[k] | 0), 0);
+          catN += n;
+          if (!all && (!ok || !hosts.length) && !n) continue;
+          const head = g.mods
+            .map(
+              m =>
+                `<th class="num">${esc(m[0])} ${advInfo(
+                  m[0],
+                  m[3] +
+                    (Object.keys(m[1]).length
+                      ? " (" +
+                        Object.keys(m[1])
+                          .map(k => modTxt(k, m[1][k]))
+                          .join(", ") +
+                        ")"
+                      : "")
+                )}<div class="tiny muted">max ${cyLimit(ST, g, m)}${g.per ? " each" : ""}</div>${m[4] && !hasName(ST, m[4]) ? `<div class="tiny warnline">needs ${esc(m[4])}</div>` : ""}</th>`
+            )
+            .join("");
+          const rows = (hosts.length ? hosts : ["Main Body"])
+            .map(p => {
+              const dis = p === "*" ? false : C.parts.some(x => x.n === p) && C.hpOf(p) <= 0;
+              const lab = p === "*" ? "All " + g.label.replace(/^Multi-/, "").toLowerCase() : p;
+              return `<tr class="${dis ? "muted" : ""}"><td>${esc(lab)}${dis ? ' <span class="chip neg">0 HP · disabled</span>' : ""}</td>${g.mods
+                .map(m => {
+                  const key = p + "|" + g.id + "|" + m[0];
+                  const v = cy[key] | 0;
+                  const lim = cyLimit(ST, g, m);
+                  const reqBad = m[4] && !hasName(ST, m[4]);
+                  return `<td class="num"><input type="number" class="n s${v > lim ? " over" : ""}" min="0" max="${lim}" data-bind="chars.${i}.adv.cy.${key}" value="${v}" ${reqBad && !v ? 'disabled title="Requires ' + esc(m[4]) + '"' : ""}></td>`;
+                })
+                .join("")}</tr>`;
+            })
+            .join("");
+          const warn = [];
+          if (!ok)
+            warn.push(
+              "Requires " +
+                (g.req === "pussy"
+                  ? "a Pussy"
+                  : g.req === "cock"
+                    ? "a Cock"
+                    : g.req === "breast"
+                      ? "a Breast Characteristic"
+                      : g.req)
+            );
+          if (!hosts.length) warn.push("The character has no matching body part");
+          Object.keys(cy).forEach(k => {
+            const [p, gid, mn] = k.split("|");
+            if (gid !== g.id) return;
+            const m = g.mods.find(x => x[0] === mn);
+            if (m && (cy[k] | 0) > cyLimit(ST, g, m))
+              warn.push(mn + " on " + (p === "*" ? "all" : p) + " is over its limit (" + cyLimit(ST, g, m) + ")");
+          });
+          body += `<div class="cyg"><div class="small"><b>${esc(g.label)}</b>${g.local ? ' <span class="tiny muted">· bonuses apply to rolls made with that limb (pick it under “Using body part” in the Actions and Reactions)</span>' : ""}${g.multi ? ' <span class="tiny muted">· one Mod makes all of these parts cybernetic</span>' : ""}</div>${warn.map(w => `<div class="warnline tiny">⚠ ${esc(w)}</div>`).join("")}
+          <div class="tw"><table class="cyt"><tr><th>Part</th>${head}</tr>${rows}</table></div></div>`;
+        }
+        if (body)
+          h += `<details class="more cycat" ${ST.ui["cyc_" + cat] === false ? "" : "open"} data-a="cyCat" data-ev="toggle" data-cat="${esc(cat)}"><summary>${esc(cat)} <span class="muted small">· ${catN} Mod${catN === 1 ? "" : "s"}</span></summary>${body}</details>`;
+      }
+      // magicktech controls
+      if (has("Overclock") || has("Soul Lifter"))
+        h += `<div class="row" style="margin-top:8px">${
+          has("Overclock")
+            ? `<div><label>Overclock</label>${sel(
+                `chars.${i}.adv.oc`,
+                [
+                  ["off", "Not used"],
+                  ["active", "Active (+" + 10 * total + " MR, 3 turns)"],
+                  ["spent", "Spent (MR 0 rest of Battle)"]
+                ],
+                A.oc || "off"
+              )}</div>`
+            : ""
+        }${
+          has("Soul Lifter")
+            ? `<div><label>Soul Lifter: Resistance penalty applies to</label>${sel(
+                `chars.${i}.adv.lifter`,
+                [
+                  ["RES", "Resistance"],
+                  ["EVA", "Evasion"],
+                  ["ESC", "Escape"],
+                  ["STR", "Struggle"]
+                ],
+                A.lifter || "RES"
+              )}</div>`
+            : ""
+        }</div>`;
+      // integration
+      const integ = A.integ || (A.integ = {});
+      const cand = ST.items.filter(it => {
+        const x = BYKEY[it.key];
+        return x && (x.s === "Weapons" || x.s === "Shields" || x.s === "High Tech" || x.s === "Something");
+      });
+      const used = cand.filter(it => integ[it.id] && integ[it.id].part).length;
+      const partOpts = [["", "— not integrated —"]].concat([...cyb].map(p => [p, p]));
+      h += `<details class="more" style="margin-top:10px" ${cand.length ? "open" : ""}><summary>Weapon, Shield, High Tech & Something Integration <span class="muted small">· ${used}/${total} slots</span></summary>
+      <div class="small muted" style="margin:4px 0">Integrated items can't be dropped or taken, keep their weight and toggle on or off for 1 AP (one per body part, and only while that part holds nothing). Usable while the part has at least 1 HP. Slots = number of Mods. Power Armor can't be integrated.</div>
+      ${
+        cand.length
+          ? `<div class="tw"><table><tr><th>Item</th><th>Integrated into</th><th>Toggled on</th></tr>${cand
+              .map(it => {
+                const x = BYKEY[it.key];
+                const g = integ[it.id] || {};
+                const dead = g.part && C.hpOf(g.part) <= 0;
+                return `<tr><td>${esc(it.label || x.n)} <span class="tiny muted">${esc(x.s)}</span></td><td>${sel(`chars.${i}.adv.integ.${it.id}.part`, partOpts, g.part || "")}${g.part && !cyb.has(g.part) ? '<div class="warnline tiny">⚠ that part is no longer cybernetic</div>' : ""}</td><td>${g.part ? chk(`chars.${i}.adv.integ.${it.id}.on`, g.on, dead ? "part at 0 HP" : "") : ""}</td></tr>`;
+              })
+              .join(
+                ""
+              )}</table></div>${used > total ? `<div class="warnline">⚠ ${used} items integrated but only ${total} slots</div>` : ""}`
+          : `<div class="muted small">No weapons, shields, High Tech or Something items in the inventory.</div>`
+      }</details>`;
+      const lost = [...cyb].reduce((a, p) => a + Math.max(0, C.maxOf(p) - C.hpOf(p)), 0);
+      h += `<div class="flex small" style="margin-top:10px"><button class="sm" data-a="cyRepair" ${lost ? "" : "disabled"}>Repair cybernetic parts (${lost} Mana)</button><span class="muted">Cybernetic parts are immune to Physical Status Effects and Mana Burn, Flushed, Brittle, Frigid, Chilled & Petrified. Damage to cybernetic Head, Arm, Leg, Main Body, Tail, Long Tongue, Snake Body & Tentacle is halved (not Sensitivity damage); the Combat Dashboard applies this. Rests and healing don't restore them: repair after Battle with Mana or Tinker. Mods can be added or removed during a Long Rest.</span></div>`;
+      return h;
+    }
+  }
+});
+// Physical Status Effects from a body part used for the roll (Base Mechanics p.81–83 list the Characteristics)
+const usingPart = st => st.roll.part || "";
+// Silk Hiding Steel: a guaranteed Bleed, Broken, Concussed or Severed with Physical Attacks
+REG("Silk Hiding Steel", {
+  order: 30,
+  physStatus(st, o, L, key) {
+    if (key === "ATT")
+      return L.concat(["Bleed", "Broken", "Concussed", "Severed"].map(n => ({ n, g: 1, src: "Silk Hiding Steel" })));
+  }
+});
+// Surgical Precision: Combat Spells can inflict any Physical Status Effect while its condition (Spell Damage halved) is on
+REG("Surgical Precision", {
+  order: 30,
+  physStatus(st, o, L, key) {
+    const l = condLabel(o, "Inflicting");
+    if (key === "SPELL" && l && (o.c || {})[l]) return L.concat(PHYS_ST.map(n => ({ n, src: "Surgical Precision" })));
+  }
+});
+REG("Dangerous Claws", {
+  order: 30,
+  physStatus(st, o, L, key) {
+    if (key !== "ATT" && key !== "GRA") return;
+    const lab = (tierOf(BYKEY[o.key], o, 1) || [""])[0] || "",
+      p = usingPart(st);
+    const ok = (/Arm/.test(p) && !/^Feet/.test(lab)) || (/Leg/.test(p) && /^(Feet|Both)/.test(lab));
+    if (ok)
+      return L.concat([
+        { n: "Bleed", src: "Dangerous Claws" },
+        { n: "Severed", src: "Dangerous Claws" }
+      ]);
+  },
+  boostRules: { clawDouble: 1 }
+});
+REG("Detachable", {
+  order: 20,
+  orders: { damaged: 20.08 },
+  // a blow of half a part's Max HP knocks it off
+  damaged(st, o, r, p, part) {
+    if (
+      r.d > 0 &&
+      part !== "Main Body" &&
+      !/Ass|Genital/.test(part) &&
+      r.d >= fl(C.maxOf(part) / 2) &&
+      !(st.cur.detached || {})[part]
+    ) {
+      (st.cur.detached = st.cur.detached || {})[part] = true;
+      detachSync(st);
+      r.txt += part + " knocked off (Detachable) · ";
+    }
+    return r;
+  },
+  ability: {
+    cost: { AP: 1 },
+    ui: () =>
+      sel(
+        "",
+        computeFor(ST)
+          .parts.filter(p => p.n !== "Main Body")
+          .map(p => [p.n, (ST.cur.detached || {})[p.n] ? "Reattach " + p.n : "Detach " + p.n]),
+        "",
+        'class="abil-in" data-in="k" style="width:auto"'
+      ),
+    use: i => {
+      if (!i.k) return false;
+      const D = (ST.cur.detached = ST.cur.detached || {});
+      D[i.k] = !D[i.k];
+      detachSync(ST);
+      return i.k + (D[i.k] ? " detached (it has its own position and actions)" : " reattached");
+    }
+  }
+});
+// d100 against the opponents' combined Attack Rolls
+function disarmingSmile() {
+  const O = TABS.filter(t => t !== ST && !isAlly(t, ST));
+  if (!O.length) return "No opponents";
+  const r = rnd(100);
+  const sum = O.reduce((a, t) => a + rollTotal(t, "ATT").total, 0);
+  if (r >= sum) return "d100 " + r + " ≥ " + sum + ": they're convinced not to fight (half the EP for defeating them)";
+  O.forEach(t =>
+    addEffect(t, {
+      name: "Unconvinced",
+      src: tabName(ST),
+      mods: { OFF: 5, EVA: 5, RES: 5 },
+      flags: { battleOnly: 1 },
+      note: "Disarming Smile failed: +5 Offensive, Evasion and Resistance for the battle"
+    })
+  );
+  return "d100 " + r + " < " + sum + ": failed, opponents +5 Offensive / Evasion / Resistance";
+}
+REG("Disarming Smile", {
+  ability: { once: "battle", ok: () => (inBattle() ? "" : "Start the battle first"), use: () => disarmingSmile() }
+});
+REG("Divide & Conquer", {
+  ability: {
+    ui: () =>
+      sel(
+        "",
+        [["new", "Create a Duplicate"]].concat(
+          TABS.filter(t => t.cur.dupOf === TAB_ID(ST)).map(t => [
+            "merge:" + TAB_ID(t),
+            "Merge " + tabName(t) + " (1 AP)"
+          ])
+        ),
+        "new",
+        'class="abil-in" data-in="k" style="width:auto"'
+      ) +
+      numIn("AP to give", 1) +
+      `<input type="number" class="n s abil-in" data-in="t" placeholder="Max HP to give" value="20">`,
+    use: i => {
+      if ((i.k || "").startsWith("merge:")) {
+        const d = tabOf(i.k.slice(6));
+        if (!d) return false;
+        if (auto("abilityCost")) {
+          if (ST.cur.ap < 1) {
+            note("Needs 1 AP.");
+            return false;
+          }
+          ST.cur.ap--;
+        }
+        ST.items = ST.items.concat(d.items);
+        const e = fxNamed(ST, "Divided");
+        if (e) {
+          e.mods.AP = Math.min(0, (e.mods.AP | 0) + (d.cur.ap | 0));
+          e.mods.HP = Math.min(0, (e.mods.HP | 0) + ((d.hpMax || {})["Main Body"] | 0));
+        }
+        removeTab(d);
+        return tabName(d) + " merged back (items, Max HP and AP returned)";
+      }
+      const ap = Math.max(1, +i.n || 1);
+      const hp = Math.max(10, +i.t || 20);
+      if (ap > C.stats.AP - 1 + (ST.cur.dupAP | 0) || ap > ST.cur.ap) {
+        note("Not enough AP.");
+        return false;
+      }
+      if (C.totalHPmax - hp <= 0) {
+        note("Not enough HP.");
+        return false;
+      }
+      const d = JSON.parse(JSON.stringify(ST));
+      d.id.name = tabName(ST) + " (Duplicate)";
+      d.items = [];
+      d.hpMax = { "Main Body": hp };
+      d.hp = { "Main Body": hp };
+      d.cur.ap = ap;
+      d.cur.dupOf = TAB_ID(ST);
+      d.temps = [];
+      d.status = [];
+      spawnTab(d, ST, sideOf(ST));
+      ST.cur.ap -= ap;
+      addEffect(ST, {
+        name: "Divided",
+        src: "Divide & Conquer",
+        mods: { AP: -ap, HP: -hp },
+        note: "AP and Max HP given to Duplicates"
+      });
+      return "Duplicate created (" + ap + " AP, " + hp + " HP)";
+    }
+  }
+});
+// Extra Tight Pussy / Vice Grip lower the Ejaculation threshold of the Cock inside her
+function ejacTighten(host, st, b, label) {
+  const pr = st.prompts.find(p => /^Ejaculation check/.test(p.title));
+  if (!pr) return;
+  if (!((host.pen.Pussy | 0) > 0 && (host.penBy || {}).Pussy && host.penBy.Pussy.by === TAB_ID(st))) return;
+  pr.text =
+    pr.text
+      .replace(/top (\d+)%/i, (m, x) => "top " + Math.min(100, +x + b) + "%")
+      .replace(/Top (\d+)%/, (m, x) => "Top " + Math.min(100, +x + b) + "%") +
+    " (" +
+    tabName(host) +
+    "'s " +
+    label +
+    ": threshold +" +
+    b +
+    "%)";
+}
+const ETHEREAL_HP = [20, 30, 40];
+const doubleCockOK = () => hasName(ST, "Double Cocked") && /Cock/.test(ST.roll.part || "Cock");
+const mainCockVio = st => {
+  const o = st.chars.find(
+    x => x.on !== false && BYKEY[x.key] && BYKEY[x.key].g === "Cock" && BYKEY[x.key].s === "Main"
+  );
+  return o ? (BYKEY[o.key].m || {})["VIO@CK"] | 0 : 0;
+};
+REG("Double Cocked", {
+  order: 40,
+  rollUI(st, o, rtype, ts, R) {
+    if (R.type === "VIO" && /Cock/.test(R.part || "Cock"))
+      return `<div class="shrink"><label>&nbsp;</label>${chk("roll.dual", R.dual, "Both Cocks (Pussy + Ass)")}</div>`;
+  },
+  // two rolls, the higher counts, with the main Cock's Violate modifier counted twice
+  raw(st, o, r, dice, type) {
+    if (type === "VIO" && st.roll.dual && doubleCockOK()) {
+      const r2 = rnd(dice);
+      return [Math.max(r, r2), "Double Cocked: rolled " + r + " and " + r2 + ", higher kept"];
+    }
+  },
+  preRoll(st, o) {
+    const R = st.roll;
+    if (R.dual && (R.type || "") === "VIO" && doubleCockOK()) {
+      const v = mainCockVio(st);
+      st.temps = st.temps.filter(e => e.name !== "Double Cocked");
+      if (v) {
+        st.temps.push({ id: uid(), name: "Double Cocked", src: "Double Cocked", mods: { "VIO@CK": v }, next: true });
+        C = compute(st);
+      }
+    }
+  },
+  send(st, o, P, t) {
+    const R = st.roll;
+    if (R.dual && P.type === "VIO" && doubleCockOK()) {
+      P.dual = 1;
+      P.zone = "P";
+      const b = C.flags.blank && C.flags.blank.Cock ? 0 : C.flags.oppSen | 0;
+      if (b && (t.pen.Pussy | 0) + (t.pen.Ass | 0) >= 1) {
+        P.sensBonus = (P.sensBonus | 0) + b;
+      }
+      P.label += " (Both Cocks: Pussy + Ass)";
+    }
+  },
+  // on Accept the Ass advances too, with its own Sensitivity Roll
+  always: {
+    accepted(st, p, accept) {
+      if (!p.dual) return;
+      const q = Object.assign({}, p, {
+        id: uid(),
+        dual: 0,
+        zone: "A",
+        label: p.label.replace(" (Both Cocks: Pussy + Ass)", " (second Cock: Ass)"),
+        toxin: null
+      });
+      (st.incoming = st.incoming || []).push(q);
+      accept(q.id);
+    }
+  }
+});
+REG("Dual Set", {
+  rules: { dualSet: 1 }
+});
+// Eagle Eyed: Offensive Rolls +30 against Distant targets (instead of the Distant penalty), −30 against Near ones
+REG("Eagle Eyed", {
+  rules: { rangeMod: { Distant: 30, Near: -30 } }
+});
+REG("Egg Laying Tentacle", {
+  order: 5,
+  // the Eggs grow over 10 turns: each turn −1 per Egg (at most −5 a turn, −50 in all) to Offensive, Evasion, Escape, Struggle
+  // and MR; at 10 turns they are laid (what hatches is rule text)
+  always: {
+    turnStart(st, notes) {
+      const e = fxNamed(st, "Eggs");
+      if (!e) return;
+      e.age = (e.age | 0) + 1;
+      e.pen = Math.min(50, (e.pen | 0) + Math.min(5, e.count | 0));
+      ["OFF", "EVA", "ESC", "STR", "MR"].forEach(k => (e.mods[k] = -e.pen));
+      if (e.age >= 10) {
+        removeEffect(st, e.id);
+        notes.push("Eggs: " + e.count + " Egg" + (e.count > 1 ? "s are" : " is") + " laid (apply the result by hand)");
+      } else notes.push("Eggs growing: −" + e.pen + " (" + e.age + " / 10 turns)");
+    }
+  },
+  orders: { landed: 10.5 },
+  // a Violate reaching Stage 4 (Pussy) or 5 (Mouth / Ass) lays an Egg (after Violence)
+  landed(A, o, T, p) {
+    if (!T || p.type !== "VIO") return;
+    const h = holeFor(p.zone);
+    const s = h ? T.pen[h] | 0 : 0;
+    if ((h === "Pussy" && s >= 4) || ((h === "Oral" || h === "Ass") && s >= 5)) {
+      const e = fxNamed(T, "Eggs");
+      if (e) {
+        e.count++;
+        e.note = e.count + " Eggs (" + h + "), growing over 10 turns";
+      } else
+        addEffect(T, {
+          name: "Eggs",
+          src: p.from,
+          count: 1,
+          mods: {},
+          note: "1 Egg (" + h + "), growing over 10 turns"
+        });
+      return "an Egg is laid";
+    }
+  },
+  // each Egg pumped in: +10 on that Violate's Sensitivity Roll (ruling 2026-10-29: not kept per Egg)
+  send(st, o, P, t) {
+    if (!t || P.type !== "VIO") return;
+    const h = holeFor(P.zone),
+      s = h ? t.pen[h] | 0 : 0;
+    if ((h === "Pussy" && s >= 4) || ((h === "Oral" || h === "Ass") && s >= 5)) P.sensBonus = (P.sensBonus | 0) + 10;
+  }
+});
+REG("Ethereal Beauty", {
+  order: 30,
+  // permanent low Main Body HP (not with Healthy, Athletic, Swole or Greek Statue)
+  // Living Plushie doubles it
+  caps(st, o, C0) {
+    const cap = ETHEREAL_HP[o.tier | 0] * (hasName(st, "Living Plushie") ? 2 : 1);
+    if (
+      cap &&
+      !["Healthy", "Athletic", "Swole", "Greek Statue"].some(n => charNamed(st, n)) &&
+      C0.parts.some(p => p.n === "Main Body")
+    ) {
+      const mo = C0.maxOf,
+        ho = C0.hpOf;
+      C0.maxOf = n => (n === "Main Body" ? Math.min(mo(n), cap) : mo(n));
+      C0.hpOf = n => (n === "Main Body" ? Math.min(ho(n), C0.maxOf(n)) : ho(n));
+      C0.notes.push("Ethereal Beauty: Main Body HP " + cap);
+    }
+  }
+});
+// Exotic Meat's Bumpy Ride is chosen (its chosen effect, or a second chosen effect)
+const exoticBumpy = (st, o) => {
+  const e = BYKEY[o.key];
+  return [tierOf(e, o, 1), secondTier(st, e, o)].some(t => t && /^Bumpy Ride/.test(t[0]));
+};
+REG("Exotic Meat", {
+  order: 5,
+  orders: { send: 5.11 },
+  // +5 to the opponent's Sensitivity Roll and a fixed 2 damage on every Cock Violate Roll (its −5 Cock Violate is data)
+  send(st, o, P) {
+    if (P.type !== "VIO" || !/Cock/.test(st.roll.part || "Cock") || !exoticBumpy(st, o)) return;
+    P.sensBonus = (P.sensBonus | 0) + 5;
+    P.bumpy = 1;
+  },
+  landed(A, o, T, p) {
+    if (!T || !p.bumpy) return;
+    trueHit(T, "Main Body", 2, "Bumpy Ride (" + tabName(A) + ")");
+    return "Bumpy Ride: 2 damage";
+  },
+  // Tying The Knot: a Cock at Stage 4 can't be released until Defeat or Ejaculation
+  releaseBlockBy(A, o, t, hole) {
+    if (
+      (o.tier | 0) === 0 &&
+      ((t.pen || {})[hole] | 0) >= 4 &&
+      /Cock/.test(((t.penBy || {})[hole] || {}).with || "Cock")
+    )
+      return "Knotted: can't be released until Defeat or Ejaculation (Tying The Knot)";
+  }
+});
+REG("Extra Quiet", {
+  rules: { extraQuiet: 1 }
+});
+REG("Extra Thick Load", {
+  rules: { refractoryPlus: 1 }
+});
+REG("Extra Tight Pussy", {
+  order: 30,
+  aura: {
+    sensPost(host, o, st) {
+      if (!hasName(host, "Vice Grip")) ejacTighten(host, st, 20, "Extra Tight Pussy");
+    }
+  }
+});
+// Femininity / Masculinity Symbol: 20 PP = +1 to a chosen roll or damage until the battle ends; lost (and d10 dice) on a forced Orgasm / Ejaculation
+const SYM_KEYS = ["ATT", "GRA", "LEW", "CUR", "VIO", "EVA", "ESC", "STR", "RES", "BPD", "SD"];
+const symbolUI = () =>
+  numIn("PP (×20)", 20) +
+  sel(
+    "",
+    SYM_KEYS.map(k => [k, "+ " + (RNAME[k] || (k === "BPD" ? "Physical Damage" : "Spell Damage"))]),
+    "ATT",
+    'class="abil-in" data-in="k" style="width:auto"'
+  );
+function symbolUse(n, i) {
+  const pp = fl(Math.min(+i.n || 0, ST.cur.pp) / 20) * 20,
+    v = pp / 20;
+  if (v < 1) {
+    note("Needs at least 20 PP.");
+    return false;
+  }
+  const k = i.k || "ATT";
+  ST.cur.pp -= pp;
+  const o = fxNamed(ST, n);
+  if (o) o.mods[k] = (o.mods[k] | 0) + v;
+  else
+    addEffect(ST, {
+      name: n,
+      src: n,
+      mods: { [k]: v },
+      flags: { battleOnly: 1, symbol: 1 },
+      note:
+        "Converted from PP until the battle ends; lost on a forced " +
+        (n === "Femininity Symbol" ? "Orgasm" : "Ejaculation")
+    });
+  ST.cur.symPP = (ST.cur.symPP | 0) + pp;
+  return pp + " PP → +" + v + " " + (RNAME[k] || k);
+}
+function symbolBacklash(st, turns) {
+  const had = fxList(st).filter(e => e.flags && e.flags.symbol);
+  st.temps = fxList(st).filter(e => !(e.flags && e.flags.symbol));
+  st.cur.symPP = 0;
+  st.temps = st.temps.filter(e => e.name !== "Symbol backlash");
+  st.temps.push({
+    id: uid(),
+    name: "Symbol backlash",
+    src: had[0] ? had[0].name : "Symbol",
+    dice: { ATT: 10, EVA: 10, GRA: 10, ESC: 10, STR: 10 },
+    turns,
+    note: "The converted Mana went berserk: Attack, Evasion, Grapple, Escape and Struggle use d10"
+  });
+  return (
+    "Symbol backlash: bonuses lost" +
+    (had.length ? "" : " (none were active)") +
+    ", d10 for " +
+    turns +
+    " turn" +
+    (turns > 1 ? "s" : "")
+  );
+}
+// Extreme Stretchiness: Direct Physical Damage without an Elemental imbue does nothing; Incendium / Glacialis ×2; Physical
+// actions reach Far characters
+REG("Extreme Stretchiness", {
+  order: 30,
+  // pulling a Far character Near for 1 AP (not Lead Weight; one with BPD at least theirs may pull them instead)
+  ability: {
+    name: "Stretch & pull",
+    cost: { AP: 1 },
+    ui: () =>
+      pickTab(
+        TABS.filter(t => t !== ST && rangeBetween(ST, t) === "Far"),
+        "Far character"
+      ),
+    use: i => {
+      const t = tabOf(i.t);
+      if (!t) return false;
+      if (!gazeOk(t)) {
+        note(tabName(t) + " is immune (Headless or Blind Savant).");
+        return false;
+      }
+      if (hasName(t, "Lead Weight")) return tabName(t) + " (Lead Weight) can't be pulled";
+      const bp =
+        (computeFor(t).stats.BPD | 0) >= (C.stats.BPD | 0)
+          ? " · " + tabName(t) + "'s BPD is at least theirs: they may pull them instead (1 AP)"
+          : "";
+      pullStep(ST, t);
+      return tabName(t) + " pulled Near" + bp;
+    }
+  },
+  rules: { boundEvaFree: 1 },
+  immune: ["Bleed", "Broken", "Concussed", "Severed", "Knock Down"],
+  elemTaken(st, o, el) {
+    if (el === "Incendium" || el === "Glacialis") return { x: 2, txt: "Extreme Stretchiness: " + el + " ×2" };
+  },
+  // and their Elemental Status Effects are guaranteed (unless immune)
+  elemSure(st, o, el) {
+    return el === "Incendium" || el === "Glacialis";
+  },
+  damaged(st, o, r, p) {
+    if (r.d > 0 && p && p.type === "ATT" && !(p.imbue && p.imbue.length)) {
+      r.txt = (r.txt || "") + "Extreme Stretchiness: Physical Damage shrugged off · ";
+      r.d = 0;
+    }
+    return r;
+  },
+  rangeOK(st, o, key) {
+    return OFFR.includes(key) && !rollTargets().some(t => rangeBetween(st, t) === "Distant");
+  }
+});

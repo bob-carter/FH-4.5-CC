@@ -1,0 +1,1209 @@
+REG("Rapid Fire", {
+  boostRules: { rapidTwice: 1 },
+  rules: { rapidFire: 1 }
+});
+const RED_DIS = ["EVA"].concat(ROLLSETS.PHYS);
+REG("Red Strings", {
+  order: 5,
+  spellFx: () => ({
+    dis: RED_DIS.slice(),
+    flags: { puppet: 1, noMove: 1 },
+    note: "The caster decides their actions; no Physical Offensive Rolls, Evasion, limb Spells or moving. Struggle 50 at the start of each turn: in control for that turn"
+  }),
+  // at the start of their turn: Struggle 50 to control their body this turn
+  always: {
+    turnStart(st, notes) {
+      fxList(st)
+        .filter(x => x.flags && x.flags.puppet)
+        .forEach(x => {
+          const tot = rollTotal(st, "STR").total,
+            ok = tot >= 50;
+          x.dis = ok ? [] : RED_DIS.slice();
+          x.flags.noMove = ok ? 0 : 1;
+          notes.push(x.name + ": Struggle " + tot + (ok ? " ≥ 50: in control this turn" : " < 50: still a puppet"));
+        });
+    }
+  }
+});
+REG("Refresh", {
+  order: 5,
+  ability: {
+    name: "Nurse (Refresh)",
+    ok: () => (ST.status.some(s => s.name === "Lactating") ? "" : "Only while Lactating"),
+    ui: () =>
+      pickTab(
+        TABS.filter(t => t !== ST && isAlly(t, ST) && rangeBetween(ST, t) === "Near"),
+        "ally who drinks"
+      ),
+    use: i => {
+      const t = tabOf(i.t);
+      if (!t) return false;
+      if (auto("abilityCost")) {
+        if ((t.cur.ap | 0) < 1) {
+          note(tabName(t) + " needs 1 AP.");
+          return false;
+        }
+        t.cur.ap--;
+      }
+      const lost = sensManaLost(ST, "N", "Refresh (nursing)"),
+        tC = computeFor(t);
+      t.hp["Main Body"] = Math.min(tC.maxOf("Main Body"), tC.hpOf("Main Body") + lost);
+      t.cur.mm += lost;
+      return (
+        tabName(t) +
+        " drinks (1 AP): " +
+        lost +
+        " Mana lost to the Nipple Sensitivity Roll, +" +
+        lost +
+        " HP and Mana for them"
+      );
+    }
+  },
+  orders: { feedMilk: 5.01, trackerUI: 5.02 },
+  // Milk Jugs they feed (or drink) restore that much HP and Mana and remove a Physical Status Effect per 25 (Holy: also −PP)
+  feedMilk(by, o, t, n) {
+    const tC = computeFor(t);
+    const g = n * grantX(by, t);
+    t.hp["Main Body"] = Math.min(tC.maxOf("Main Body"), tC.hpOf("Main Body") + g);
+    t.cur.mm += g;
+    const k = fl(n / 25);
+    const gone = t.status
+      .filter(x => (STATUS[x.name] || {}).t === "Physical")
+      .slice(0, k)
+      .map(x => x.name);
+    t.status = t.status.filter(x => !gone.includes(x.name));
+    if (boosted(by, "Refresh")) t.cur.pp = Math.max(0, t.cur.pp - n);
+    return " · +" + g + " HP and Mana" + (gone.length ? ", removed " + gone.join(", ") : "");
+  },
+  trackerUI(st) {
+    if (trkGet(st, "mj")) return `<button class="sm" data-a="mjDrink">Drink Milk (restore HP & Mana = MJ)</button>`;
+  },
+  actions: {
+    mjDrink() {
+      const n = trkGet(ST, "mj");
+      if (!n) return;
+      trk(ST).mj = 0;
+      ST.hp["Main Body"] = Math.min(C.maxOf("Main Body"), C.hpOf("Main Body") + n);
+      ST.cur.mm += n;
+      if (boosted(ST, "Refresh")) ST.cur.pp = Math.max(0, ST.cur.pp - n);
+      const k = fl(n / 25);
+      const gone = ST.status
+        .filter(s => (STATUS[s.name] || {}).t === "Physical")
+        .slice(0, k)
+        .map(s => s.name);
+      ST.status = ST.status.filter(s => !gone.includes(s.name));
+      log(
+        "Refresh",
+        "Drank " + n + " MJ: +" + n + " HP and Mana" + (gone.length ? ", removed " + gone.join(", ") : "")
+      );
+      commit();
+    }
+  }
+});
+REG("Replicate", {
+  spell: () => {
+    const { t, o } = pickItem();
+    if (!o || o.name) return "choose an item (not clothing)";
+    const c = JSON.parse(JSON.stringify(o));
+    c.id = uid();
+    c.eq = false;
+    c.label = "Replica of " + itemName(o);
+    addMod(c, { n: "Replica" });
+    t.items.push(c);
+    return c.label + " created (stats halved)";
+  }
+});
+REG("Reroute", {
+  order: 20,
+  orders: { missed: 20.02 },
+  // with Portal Creation: a Spell or ranged attack that was evaded can be sent back
+  missed(A, o, p, k, T) {
+    if ((p.type === "SPELL" || isRanged(p)) && hasName(A, "Portal Creation"))
+      A.prompts.push({
+        id: uid(),
+        title: "Reroute",
+        text: tabName(T) + " evaded your " + p.label + ". Reroute it back at them with two Barrier Rolls?",
+        btns: [
+          {
+            label: "Reroute",
+            fn: "reroute",
+            arg: { t: TAB_ID(T), label: p.label, total: p.total, dmg: p.dmg | 0, type: p.type, part: p.part },
+            cls: "primary"
+          },
+          { label: "No", fn: "none" }
+        ]
+      });
+  },
+  prompts: {
+    reroute(a) {
+      const t = tabOf(a.t);
+      if (!t) return;
+      const b1 = rollTotal(ST, "BAR"),
+        b2 = rollTotal(ST, "BAR"),
+        r = b1.raw + b2.raw;
+      if (auto("barrierMana")) payMana(manaAdj(r, false));
+      pushIncoming(t, ST, { type: a.type, label: "Rerouted " + a.label, total: a.total, dmg: a.dmg, part: a.part });
+      log("Reroute", a.label + " rerouted at " + tabName(t) + " (portals " + r + " Mana)");
+    }
+  }
+});
+REG("Resize Convenience", {
+  order: 20,
+  // Embiggen / Miniaturize don't tear their clothing or drop their items
+  resizeKeep(st, o, what) {
+    return what === "all";
+  }
+});
+REG("Reverse", {
+  reaction: {
+    when: p => OFFR.includes(p.type) || p.type === "SPELL",
+    label: "Reverse (time)",
+    run: p => {
+      const spell = p.type === "SPELL" || !!p.textSpell;
+      const tier = spell
+        ? p.tier || "Moderate"
+        : isRanged(p)
+          ? TIERS5[Math.min(4, fl((p.total | 0) / 20.01))]
+          : "Moderate";
+      const c = manaAdj(pkCost(tier, "Single", "Normal", 0), true);
+      if (auto("spellMana")) {
+        if (!canPay(c)) {
+          return { txt: "needs " + c + " Mana" };
+        }
+        payMana(c);
+      }
+      const A = tabOf(p.fromId);
+      if ((spell || isRanged(p)) && A) {
+        pushIncoming(A, ST, { type: p.type, label: "Reversed " + p.label, total: p.total, dmg: p.dmg, part: p.part });
+        return { negate: 1, txt: "redirected back at " + p.from + " (−" + c + " Mana)" };
+      }
+      return { negate: 1, txt: "undone (−" + c + " Mana)" };
+    }
+  }
+});
+REG("Reverse Shadow Puppetry", {
+  ability: {
+    ok: () =>
+      TABS.some(t => t.id.name === "Shadow of " + tabName(ST) && rangeBetween(ST, t) === "Near")
+        ? ""
+        : "Your Shadow must be Near",
+    use: () => {
+      const sh = TABS.find(t => t.id.name === "Shadow of " + tabName(ST));
+      const L = sh && sh.roll && sh.roll.lastC;
+      Object.keys(ST.bound || {}).forEach(l => {
+        ST.bound[l] = false;
+      });
+      return (
+        "Mimics the Shadow" +
+        (L ? " (its last roll " + L.total + ")" : "") +
+        ": bound parts freed, AP and Mana as the Shadow spent"
+      );
+    }
+  }
+});
+REG("Reversed Fortune", {
+  spellFx: () => ({ flags: { reverse: 1 }, note: "Their contests are reversed: wins become losses and vice versa" })
+});
+// a healing Spell cast at an Undead opponent: an Attack Roll they Challenge with Resistance or Struggle; the record's spellLand applies it
+const undeadFoe = t => !!t && t !== ST && !isAlly(t, ST) && hasName(t, "Undead");
+function sendAtUndead(t, name, extra) {
+  const r = rollTotal(ST, "ATT");
+  pushIncoming(
+    t,
+    ST,
+    Object.assign(
+      {
+        type: "ATT",
+        label: name + " (against Undead)",
+        total: r.total,
+        dmg: 0,
+        def: ["RES", "STR"],
+        textSpell: name,
+        landBy: name
+      },
+      extra
+    )
+  );
+  return name + " sent at " + tabName(t) + " as an Attack Roll (" + r.total + "): Resistance or Struggle to Challenge";
+}
+REG("Revive", {
+  // against an Undead opponent: an Attack Roll; landed, they are Defeated outright
+  spellLand(p) {
+    C = computeFor(ST);
+    C.parts.forEach(x => {
+      ST.hp[x.n] = 0;
+    });
+    return "Revive: the Undead " + tabName(ST) + " is Defeated";
+  },
+  // parts at 0 back to 1 HP; a revived Heroine's PP goes down to 500
+  spell: t => {
+    if (undeadFoe(t)) return sendAtUndead(t, "Revive");
+    const tC = computeFor(t);
+    let n = 0;
+    tC.parts.forEach(p => {
+      if (tC.hpOf(p.n) <= 0) {
+        t.hp[p.n] = 1;
+        n++;
+      }
+    });
+    const pp = n && t.id.type === "Heroine" && (t.cur.pp | 0) > 500;
+    if (pp) t.cur.pp = 500;
+    return tabName(t) + " revived (" + n + " parts at 1 HP" + (pp ? ", PP 500" : "") + ")";
+  }
+});
+REG("Rewind", {
+  order: 60,
+  // snapshots of every sheet at the start of each of their turns (the last 6)
+  turnStart(st) {
+    const L = (REWIND[TAB_ID(st)] = REWIND[TAB_ID(st)] || []);
+    L.push({ turn: st.cur.turn, data: JSON.stringify({ tabs: TABS.map(t => [TAB_ID(t), t]), enc: ENC }) });
+    if (L.length > 6) L.shift();
+  },
+  spell: () => {
+    const L = REWIND[TAB_ID(ST)] || [];
+    if (ST.cur.rewound) return "already used this battle";
+    if (L.length < 2) return "no earlier turn to return to";
+    const s = L[L.length - 2];
+    const d = JSON.parse(s.data);
+    d.tabs.forEach(([id, obj]) => {
+      const t = tabOf(id);
+      if (t) {
+        Object.keys(t).forEach(k => {
+          if (k !== "uid") delete t[k];
+        });
+        Object.assign(t, obj);
+      }
+    });
+    Object.assign(ENC, d.enc);
+    ST.cur.rewound = 1;
+    addEffect(ST, {
+      name: "Rewind",
+      src: "Rewind",
+      unique: 1,
+      turns: 1,
+      flags: { clairvoyant: 1 },
+      note: "Knows what's coming: actions against them are evaded, theirs are Unavoidable"
+    });
+    return "Time rewound to the start of turn " + s.turn;
+  }
+});
+REG("Rigged", {
+  spellFx: () => ({
+    flags: { rigged: 1 },
+    note: "Rolls other than ATT/LEW/GRA/VIO/CUR/EVA/ESC/STR/RES/Sensitivity always roll 1"
+  })
+});
+REG("Rune Trap", {
+  boostRules: { runeAllParts: 1 },
+  special: { spell: 1, trap: 1, noDmg: 1 }
+});
+REG("Sacratus", {
+  order: 20,
+  orders: { "always.damaged": 20.02 },
+  // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands
+  imbue: {
+    rolls: ["ATT"],
+    maxStage: "Blemished",
+    send: { noBar: 1, noEvaBonus: 1 },
+    status: { n: "Dazzled", at: "Head" },
+    land: (p, d) => "Sacratus: Evasion bonuses and Barriers ignored" + (unholy(ST) ? " · damage doubled" : "")
+  },
+  // imbued hits on a Fallen Magical Girl, Undead or Demonic deal double damage (×3 for a Sacratus user with Holy)
+  always: {
+    damaged(st, r, p) {
+      if ((p.imbue || []).includes("Sacratus") && unholy(st)) {
+        const A2 = tabOf(p.fromId);
+        const again =
+          A2 && boosted(A2, "Sacratus") && A2.traits.some(o => BYKEY[o.key] && BYKEY[o.key].n === "Sacratus");
+        r.d *= again ? 3 : 2;
+        r.txt += "Sacratus ×" + (again ? 3 : 2) + " · ";
+      }
+      return r;
+    }
+  }
+});
+REG("Schrödinger", {
+  ability: {
+    ok: () =>
+      !(fxFlag(ST, "stealth") || fxFlag(ST, "invisible") || fxNamed(ST, "Stop"))
+        ? "Only while unobserved (Invisible, Stealth, Stop…)"
+        : TABS.some(t => ["Through The Veil", "Blind Savant", "Animal Ears", "Observant"].some(n => hasName(t, n)))
+          ? "Someone can still perceive you"
+          : "",
+    ui: () =>
+      sel(
+        "",
+        ENC.groups
+          .filter(g => g !== groupOf(ST))
+          .map(g => [g.id, groupLabel(g)])
+          .concat([["new", "A new position"]]),
+        "",
+        'class="abil-in" data-in="k" style="width:auto"'
+      ),
+    use: i => {
+      BC_VOLUNTARY++;
+      try {
+        placeIn(ST, i.k || "new");
+      } finally {
+        BC_VOLUNTARY--;
+      }
+      return "Moved for 0 AP while unobserved";
+    }
+  }
+});
+REG("Selective Casting", {
+  order: 20,
+  orders: { targets: 20.02, rollUI: 20.02 },
+  boostRules: { selectiveFree: 1 },
+  rules: { selectiveCasting: 1 },
+  // Omni Magic Trait Spells: only opponents or only allies
+  targets(st, o, L) {
+    const R = st.roll,
+      ts = curTraitSpell();
+    const spell = R.type.startsWith("SPELL:") || !!ts;
+    if (spell && rollMode() === "omni" && R.selCast && ts && !ts.key)
+      return L.filter(t => (R.selCast === "ally" ? isAlly(t, st) : !isAlly(t, st)));
+  },
+  rollUI(st, o, rtype, ts, R) {
+    if (ts && !ts.key && tsType(ts) === "Omni")
+      return `<div><label>Selective Casting</label>${sel(
+        "roll.selCast",
+        [
+          ["", "Everyone"],
+          ["opp", "Opponents only"],
+          ["ally", "Allies only"]
+        ],
+        R.selCast || ""
+      )}</div>`;
+  }
+});
+REG("Shadow Puppetry", {
+  spell: t => {
+    const c = newState();
+    c.uid = uid();
+    c.id.name = "Shadow of " + tabName(ST);
+    c.side = sideOf(ST);
+    c.id.type = ST.id.type;
+    c.chars = JSON.parse(JSON.stringify(ST.chars.filter(o => BYKEY[o.key] && BYKEY[o.key].g === "Form")));
+    TABS.push(migrate(c));
+    const g = groupOf(ST);
+    if (g) g.members.push(TAB_ID(c));
+    const s = shadowOf(ST),
+      free = regFirst("shadowFree", ST);
+    if (s && !free)
+      addEffect(s, {
+        name: "Following",
+        src: tabName(ST),
+        flags: { follow: TAB_ID(ST) },
+        note: "Bound to its Caster's position (Independence frees it)"
+      });
+    return "Shadow created (Physical Offensive Rolls only)" + (free || "");
+  }
+});
+REG("Shadowless", {
+  spell: t => {
+    addEffect(t, {
+      name: "Shadowless",
+      src: tabName(ST),
+      unique: 1,
+      flags: { shadowless: 1 },
+      note: "No Shadow: no Shadow Puppetry, can't be used for Darkness Dive; Incendium and Sacratus damage doubled"
+    });
+    return tabName(t) + " has no Shadow";
+  }
+});
+REG("Share", {
+  spell: bondSpell("Share")
+});
+REG("Sharing Is Caring", {
+  ability: {
+    cost: { AP: 1 },
+    ui: () =>
+      (boosted(ST, "Sharing Is Caring")
+        ? pickTab(
+            allies().filter(t => rangeBetween(ST, t) !== "Distant"),
+            "Near or Far ally"
+          )
+        : pickTab(nearAllies(), "Near ally")) + numIn("Mana"),
+    use: i => {
+      const t = tabOf(i.t),
+        n = Math.min(+i.n || 0, manaHave(ST));
+      if (!t || n <= 0) return false;
+      manaSpend(ST, n);
+      const g = n * grantX(ST, t);
+      t.cur.mm += g;
+      return g + " Mana to " + tabName(t) + (g > n ? " (doubled)" : "");
+    }
+  }
+});
+REG("Shift Phase", {
+  ability: {
+    cost: { AP: 1 },
+    ok: () => (ST.cur.phaseTurn === ST.cur.turn ? "Already switched this turn" : ""),
+    ui: () =>
+      sel(
+        "",
+        [
+          ["blue", "Blue: immune to Spells"],
+          ["red", "Red: immune to Physical"],
+          ["off", "Off"]
+        ].concat(
+          boosted(ST, "Shift Phase") && !ST.cur.phaseInv ? [["inv", "Invincible for 1 turn (once per battle)"]] : []
+        ),
+        "blue",
+        'class="abil-in" data-in="k" style="width:auto"'
+      ),
+    use: i => {
+      ST.cur.phaseTurn = ST.cur.turn;
+      ST.temps = ST.temps.filter(t => t.name !== "Shift Phase");
+      if (i.k === "off") return "Shift Phase off";
+      if (i.k === "inv") {
+        ST.cur.phaseInv = 1;
+        addEffect(ST, {
+          name: "Shift Phase",
+          src: "Shift Phase",
+          turns: 1,
+          flags: { immunePhys: 1, immuneMagic: 1 },
+          note: "Invincible this turn"
+        });
+        return "Invincible for 1 turn";
+      }
+      addEffect(ST, {
+        name: "Shift Phase",
+        src: "Shift Phase",
+        flags: i.k === "blue" ? { immuneMagic: 1 } : { immunePhys: 1 },
+        note: i.k === "blue" ? "Mode Blue: immune to Spells" : "Mode Red: immune to Physical"
+      });
+      return i.k === "blue" ? "Mode Blue" : "Mode Red";
+    }
+  }
+});
+REG("Shining Spirit", {
+  rules: { noSpecialStatus: 1 }
+});
+REG("Shockwave", {
+  order: 20,
+  orders: { missed: 20.01 },
+  // a sonic attack Evaded: Struggle against it or take half its damage
+  missed(A, o, p, k, T) {
+    if (!p.sonic || k !== "EVA") return;
+    if (!rollCheck(T, "STR", p.total, "Shockwave")) {
+      const d = fl((p.dmg | 0) / 2);
+      const pt = C.parts.some(x => x.n === p.part) ? p.part : "Main Body";
+      T.hp[pt] = Math.max(0, C.hpOf(pt) - d);
+      return " · Shockwave: " + pt + " −" + d;
+    }
+    return " · Shockwave resisted";
+  }
+});
+REG("Silence", {
+  spellFx: () => ({ flags: { silenced: 1 }, note: "Can't use, and isn't affected by, the listed Voice abilities" })
+});
+REG("Singularity", {
+  ability: {
+    cost: { AP: 1 },
+    toggle: () => !!fxNamed(ST, "Singularity"),
+    use: () => {
+      const o = fxNamed(ST, "Singularity");
+      if (o) {
+        removeEffect(ST, o.id);
+        return "Singularity off";
+      }
+      addEffect(ST, {
+        name: "Singularity",
+        src: "Gravity Well",
+        flags: { singularity: 1 },
+        note: "Chronokinesis and Spatiokinesis Spells are delayed: Near 6, Far 4, Distant 2 turns"
+      });
+      return "Singularity active";
+    }
+  }
+});
+REG("Skilled Support", {
+  rules: { secondFxRoll: 1 }
+});
+REG("Slow Heal", {
+  // against an Undead opponent: an Attack Roll; landed, the healing becomes damage each turn, with that much PP gained
+  spellLand(p) {
+    const tier = p.healTier | 0;
+    addEffect(ST, {
+      name: "Slow Heal (Undead)",
+      src: p.from,
+      unique: 1,
+      tick: { harm: HEALPCT[tier] },
+      flags: { battleOnly: 1 },
+      note: "−" + HEALPCT[tier] + "% of Max Total HP and that much PP at the start of every turn until the battle ends"
+    });
+    return "Slow Heal turned on the Undead: −" + HEALPCT[tier] + "% Max Total HP and PP every turn";
+  },
+  spellFx: (t, x) =>
+    x && x.apply && undeadFoe(x.target)
+      ? { skip: sendAtUndead(x.target, "Slow Heal", { healTier: tierIx(t) }) }
+      : {
+          tick: { heal: HEALPCT[tierIx(t)], physEvery: 2 },
+          unique: 1,
+          sustained: false,
+          flags: { battleOnly: 1 },
+          note:
+            "Restores " +
+            HEALPCT[tierIx(t)] +
+            "% of Max Total HP at the start of every turn until the battle ends; one Physical Status Effect removed every second turn"
+        }
+});
+REG("Sonic Boom", {
+  // a Polemokinesis Combat Spell cast as Sonic Boom: d200 Attack (Smoke / unseen dice still change it), no dice modifiers, no Elemental Magic
+  spellForm: {
+    dice: 200,
+    noMods: 1,
+    noImbue: 1,
+    dmgX: st => (hasName(st, "Amplify") ? 2 : 1),
+    info: () => ({ sonic: 1, shatter: hasName(ST, "Defense Shatter") })
+  }
+});
+REG("Soothing Aura", {
+  order: 20,
+  // Near Undead: a Resistance or Struggle Roll of 50+ each turn (whichever is better), or every body part takes the healing as damage, with that much PP
+  always: {
+    turnStart(st, notes) {
+      if (!hasName(st, "Undead")) return;
+      const src = TABS.find(t => t !== st && rangeBetween(st, t) === "Near" && fxNamed(t, "Soothing Aura"));
+      if (!src) return;
+      const e = fxNamed(src, "Soothing Aura"),
+        pct = (e.tick && e.tick.heal) | 0;
+      if (!pct) return;
+      const c = computeFor(st),
+        k = !c.dice.disabled.has("STR") && (c.dice.STR | 0) > (c.dice.RES | 0) ? "STR" : "RES";
+      if (rollCheck(st, k, 50, "Soothing Aura")) {
+        notes.push("Soothing Aura: resisted (" + RNAME[k] + " 50+)");
+        return;
+      }
+      let pp = 0;
+      c.parts.forEach(p => {
+        const d = Math.ceil((c.maxOf(p.n) * pct) / 100);
+        st.hp[p.n] = Math.max(0, c.hpOf(p.n) - d);
+        pp += d;
+      });
+      st.cur.pp = Math.min(c.ppMax, (st.cur.pp | 0) + pp);
+      notes.push("Soothing Aura (Undead): −" + pct + "% HP to every body part, +" + pp + " PP");
+    }
+  },
+  spellFx: t => ({
+    tick: { heal: HEALPCT[tierIx(t)], all: 1, physEvery: 2 },
+    note:
+      "Restores " +
+      HEALPCT[tierIx(t)] +
+      "% of each body part's HP at the start of every turn; Physical Status Effects removed every second turn"
+  })
+});
+REG("Soul Absorption", {
+  order: 5,
+  orders: { landed: 5.05 },
+  landed(A, o, T, p, dealt) {
+    if (!(dealt > 0)) return;
+    const e = fxNamed(A, "Soul Absorption");
+    if (e) e.mods.HP = (e.mods.HP | 0) + dealt;
+    else
+      addEffect(A, {
+        name: "Soul Absorption",
+        src: "Soul Absorption",
+        mods: { HP: dealt },
+        note: "Max HP raised by Soul Absorption for this battle"
+      });
+    return "Soul Absorption: +" + dealt + " Max HP";
+  }
+});
+REG("Soul Rend", {
+  special: {
+    spell: 1,
+    def: ["RES"],
+    replace: 1,
+    land: () =>
+      "Soul Rend: disable one Soul Characteristic of the caster's choice (switch it off under Characteristics)"
+  }
+});
+REG("Space Lock", {
+  special: {
+    spell: 1,
+    roll: "GRA",
+    replace: 1,
+    info: () => ({ slTier: tsTier(curTraitSpell()) }),
+    land: p => {
+      const s = { Minor: 20, Moderate: 40, Major: 60, Monumental: 80, Magnificent: 100 }[p.slTier] || 20;
+      ST.bound[p.part] = true;
+      (ST.boundStr = ST.boundStr || {})[p.part] = s;
+      (ST.boundBy = ST.boundBy || {})[p.part] = { by: "", name: "Space Lock (" + p.from + ")" };
+      return p.part + " locked in space (Bound Roll Strength " + s + "; nobody has to hold it)";
+    }
+  }
+});
+REG("Spaghettification", {
+  ability: {
+    cost: { AP: 1 },
+    use: () => {
+      const L = nearOf(ST);
+      const w = L.concat([ST]).reduce((a, t) => a + (computeFor(t).weight | 0), 0) + L.length * 10;
+      L.forEach(t => {
+        const tC = computeFor(t);
+        tC.parts.forEach(p => {
+          t.hp[p.n] = Math.max(0, tC.hpOf(p.n) - w);
+        });
+      });
+      return L.length
+        ? w + " Direct Physical Damage to every body part of " + L.map(tabName).join(", ")
+        : "nobody is Near";
+    }
+  }
+});
+REG("Static Burst", {
+  rules: { staticBurst: 1 }
+});
+REG("Static Charge", {
+  rules: { staticCharge: 1 }
+});
+REG("Stillness", {
+  // boosted: its Mana cost uses this Spell tier
+  boostTier: "Moderate",
+  spellFx: () => ({
+    flags: { stillness: 1 },
+    note: "Elemental / Special Status Effects, toxins and new roll penalties can't be applied"
+  })
+});
+REG("Stop", {
+  ability: {
+    ok: () => (fxNamed(ST, "Stop") ? "Already active" : ""),
+    use: () => {
+      const c = 1000;
+      if (auto("spellMana")) {
+        if (!canPay(c)) {
+          note("Stop needs 1000 Mana per activation.");
+          return false;
+        }
+        payMana(c);
+      }
+      addEffect(ST, {
+        name: "Stop",
+        src: "Stop",
+        unique: 1,
+        turns: 1,
+        flags: { clairvoyant: 1, immunePhys: 1, immuneMagic: 1 },
+        note: "Time is stopped: actions against them fail, theirs succeed (immune: Apparition, Holy, Demonic, Chronokinesis, active Haste)"
+      });
+      return "Time stopped (−1000 Mana)";
+    }
+  }
+});
+REG("Suckle", {
+  spell: t => {
+    if (!t.status.some(s => s.name === "Lactating")) return tabName(t) + " isn't Lactating";
+    const lost = sensManaLost(t, "N", "Suckle"),
+      cov = zoneCovered(t, "B");
+    if (cov)
+      return (
+        tabName(t) +
+        " makes a Nipple Sensitivity Roll (−" +
+        lost +
+        " Mana), but the Breasts are covered: no Milk collected"
+      );
+    const n = lost * (boosted(ST, "Suckle") ? 2 : 1);
+    if (n) mjGain(ST, n, TAB_ID(t));
+    const mc = milkContact(ST, t, true);
+    return tabName(t) + "'s Nipple Sensitivity Roll cost " + lost + " Mana: +" + n + " MJ" + mc;
+  }
+});
+REG("Teleportation", {
+  reaction: {
+    dodge: 1,
+    has: () => hasName(ST, "Teleportation"),
+    when: p => OFFR.includes(p.type) && !p.top,
+    label: "Teleport away",
+    run: () => {
+      const c = manaAdj(pkCost("Magnificent", "Single", "Normal", 0), true);
+      if (auto("spellMana")) {
+        if (!canPay(c)) return { txt: "needs " + c + " Mana" };
+        payMana(c);
+      }
+      return { negate: 1, txt: "teleported out of the way (−" + c + " Mana)" };
+    }
+  },
+  spell: t => {
+    const same = groupOf(t) === groupOf(ST);
+    if (t === ST) {
+      return "teleported (choose the new position with Move)";
+    }
+    placeIn(t, same ? "new" : (groupOf(ST) || {}).id);
+    return tabName(t) + " teleported " + (same ? "away" : "to " + tabName(ST));
+  }
+});
+REG("Terra: Corrupted", {
+  // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
+  // one extra Sensitivity Penalty Effect: the chart result for damage potential ÷ 2, no Sensitivity Roll and no PP
+  imbue: {
+    rolls: ["LEW"],
+    corrupt: 1,
+    status: { n: "Petrified", at: "any" },
+    land: p => {
+      const n = fl((p.dmgPot | 0) / 2);
+      if (n < 1) return "Terra: no Sensitivity Penalty (damage potential " + (p.dmgPot | 0) + ")";
+      ST.cur.sensFixed = n;
+      ST.cur.sensNoPP = 1;
+      const t = sensAs(ST, p.zone || "P", 0, "Terra: Corrupted");
+      delete ST.cur.sensFixed;
+      delete ST.cur.sensNoPP;
+      return "Terra: Sensitivity Penalty Effect for " + n + " (" + t + ")";
+    }
+  }
+});
+REG("Terra: Pure", {
+  // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
+  // a hit on the Main Body: damage dealt ÷ 5 Weight for 1 turn (stacks)
+  imbue: {
+    rolls: ["ATT"],
+    status: { n: "Brittle", at: "any" },
+    land: p => {
+      if (p.part !== "Main Body") return "";
+      const w = fl((p._dealt | 0) / 5);
+      if (!w) return "";
+      addEffect(ST, {
+        name: "Terra weight",
+        src: p.from,
+        flags: { addWeight: w },
+        turns: 1,
+        note: "+" + w + " Weight for 1 turn"
+      });
+      return "Terra: +" + w + " Weight for 1 turn";
+    }
+  }
+});
+REG("Time Shift", {
+  special: {
+    spell: 1,
+    roll: "CUR",
+    def: ["RES"],
+    replace: 1,
+    ui: () =>
+      `<div><label>Direction</label>${sel(
+        "roll.shiftDir",
+        [
+          ["back", "Backwards"],
+          ["fwd", "Forwards"]
+        ],
+        ST.roll.shiftDir || "back"
+      )}</div>`,
+    info: () => ({ dir: ST.roll.shiftDir || "back" }),
+    land: p => {
+      if (["Undead", "Avatar", "Immortal", "Apparition", "Holy", "Demonic"].some(n => hasName(ST, n)))
+        return "Immune to Time Shift";
+      addEffect(ST, {
+        name: "Time Shift (" + (p.dir === "fwd" ? "Forwards" : "Backwards") + ")",
+        src: p.from,
+        unique: 1,
+        flags: { resistStr: p.total },
+        mods: { "HP/": 4, "MM/": 4 },
+        dice: { ATT: 10, GRA: 10, LEW: 10, CUR: 10, VIO: 10, EVA: 10 },
+        note: "Max HP and Mana quartered; Offensive and Evasion use d10 (special Characteristics react as written). Resistance once per turn (+5 per failure)."
+      });
+      return "Time Shifted " + (p.dir === "fwd" ? "forwards" : "backwards");
+    }
+  }
+});
+REG("Tri Elemental Mastery", {
+  order: 5,
+  imbueMax(st, o, v) {
+    return Math.max(v, 3);
+  },
+  imbueCombo(st, o, ok, L) {
+    return ok || elemSet(L, 3);
+  }
+});
+REG("True Doll", {
+  order: 5,
+  // a copy Near the original that lasts 1 / 3 / 5 / 7 / 9 turns on a fixed 1 AP
+  spell: (t, tier) => {
+    const c = JSON.parse(JSON.stringify(t));
+    c.uid = uid();
+    c.incoming = [];
+    c.log = [];
+    c.prompts = [];
+    c.id.name = "Doll of " + tabName(t);
+    const n = tierIx(tier) * 2 + 1;
+    c.cur.doll = n;
+    c.cur.ap = 1;
+    TABS.push(c);
+    const g = groupOf(t);
+    if (g) g.members.push(TAB_ID(c));
+    return "Doll of " + tabName(t) + " created (" + n + " turn" + (n > 1 ? "s" : "") + ", 1 AP, no EP)";
+  },
+  always: {
+    turnStart(st, notes) {
+      if (st.cur.doll == null) return;
+      st.cur.ap = 1;
+      st.cur.doll--;
+      if (st.cur.doll <= 0) {
+        const c = computeFor(st);
+        c.parts.forEach(p => (st.hp[p.n] = 0));
+        delete st.cur.doll;
+        notes.push("True Doll: it turns into goo (with its Items)");
+      } else notes.push("True Doll: 1 AP, " + st.cur.doll + " turn(s) left");
+    }
+  }
+});
+REG("True Elemental Mastery", {
+  order: 5,
+  // the Pure six with Malignus, or the Corrupted six with Sacratus
+  imbueMax(st, o, v) {
+    return Math.max(v, 7);
+  },
+  imbueCombo(st, o, ok, L) {
+    if (ok) return ok;
+    const S = elemSplit(L);
+    return (
+      S.other.length <= 1 &&
+      ((!S.corr.length && S.other.every(n => n === "Malignus")) ||
+        (!S.pure.length && S.other.every(n => n === "Sacratus")))
+    );
+  }
+});
+REG("Twilight", {
+  ability: {
+    ok: () => (shadowOf(ST) ? "" : "Needs your Shadow"),
+    use: () => {
+      const s = shadowOf(ST);
+      let n = 0;
+      ST.traits.forEach(o => {
+        const e = BYKEY[o.key];
+        if (
+          e &&
+          e.b === "Magic" &&
+          e.g !== "Umbrakinesis" &&
+          /Spell/.test(e.meta || "") &&
+          !s.traits.some(x => x.key === o.key)
+        ) {
+          s.traits.push({
+            id: uid(),
+            key: o.key,
+            tier: o.tier | 0,
+            tier2: 0,
+            v: 0,
+            k: {},
+            c: {},
+            on: true,
+            copied: "Twilight",
+            free: true
+          });
+          n++;
+        }
+      });
+      s.cur.mm = ST.cur.mm;
+      return "The Shadow can cast " + n + " of your Spells (Mana comes from you)";
+    }
+  }
+});
+REG("Unseen Danger", {
+  spellFx: () => ({
+    flags: { unseen: 1 },
+    note: "Opponents defend against their Combat Spells with d10; attacking doesn't end Invisibility / Stealth"
+  })
+});
+// Magic Trait Spells that resolve differently
+REG("Unseen Hand", {
+  magicPierce: "attack",
+  order: 20,
+  // Item Manipulation with Motionless Casting: any number of items, not on a limb, weightless; dropped by a successful Attack or Grapple on the Head
+  heldSlots(st) {
+    return hasName(st, "Motionless Casting") ? [{ slot: "Unseen Hand", multi: 1, dropOn: "Head", noWeight: 1 }] : [];
+  },
+  special: { spell: 1, dmg: x => fl((PK_BASE(x.tier) + C.stats.SD) * C.pdFactor), note: "Physical damage" }
+});
+REG("Ventus: Corrupted", {
+  // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
+  // damage potential ÷ 10 Sensitivity Rolls without PP
+  imbue: {
+    rolls: ["LEW"],
+    corrupt: 1,
+    status: { n: "Airhead", at: "Head" },
+    land: p => {
+      const n = fl((p.dmgPot | 0) / 10);
+      if (n < 1) return "Ventus: no extra Sensitivity Rolls (damage potential " + (p.dmgPot | 0) + ")";
+      ST.cur.sensNoPP = 1;
+      const t = sensAs(ST, p.zone || "P", 0, "Ventus: Corrupted", n);
+      delete ST.cur.sensNoPP;
+      return "Ventus: " + n + " Sensitivity Roll" + (n > 1 ? "s" : "") + " without PP (" + t + ")";
+    }
+  }
+});
+REG("Ventus: Pure", {
+  // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
+  imbue: {
+    rolls: ["ATT"],
+    flipPen: 1,
+    status: { n: "Lightheaded", at: "Head" },
+    land: () => "Ventus: targeting penalty became a bonus"
+  }
+});
+REG("Void", {
+  spellFx: () => ({
+    dis: ["EVA"],
+    flags: { noMove: 1, noTarget: 1, hidden: 1 },
+    note: "Can't move, target or Evade; can't be targeted from outside"
+  })
+});
+REG("Voodoo Karma", {
+  spell: bondSpell("Voodoo Karma")
+});
+REG("Voodoo Protection", {
+  spell: bondSpell("Voodoo Protection")
+});
+// Wall: a Barrier Roll (Mana Barrier dice and modifiers) sets its HP; it takes Offensive Rolls in the character's stead, and only
+// Physical / Combat Spell damage wears it down. Mana Barrier Specialties work the Wall way (Elemental Absorption = Elemental Protection)
+const wallSpec = (st, n) => advHas(st, "Mana Barrier", A => (A.spec || []).includes(n));
+// the Wall protecting st: their own, or a Near ally's with Barrier Guardian
+function wallFor(st) {
+  const up = x => x.cur.wall && x.cur.wall.hp > 0;
+  if (up(st)) return st;
+  const g = groupOf(st);
+  return g
+    ? g.members.map(tabOf).find(x => x && x !== st && isAlly(x, st) && up(x) && wallSpec(x, "Barrier Guardian")) || null
+    : null;
+}
+// the Wall comes down: cooldown 2 turns (1 with Energy Efficient Barrier, +extra), Barrier Refund returns its Mana
+function wallBreak(O, extra) {
+  const W = O.cur.wall;
+  O.cur.wall = null;
+  const cd = (wallSpec(O, "Energy Efficient Barrier") ? 1 : 2) + (extra | 0);
+  O.cur.wallCD = O.cur.turn + cd;
+  let t = "Wall destroyed (" + cd + "-turn cooldown)";
+  if (W && W.mana && wallSpec(O, "Barrier Refund")) {
+    const mx = computeFor(O).stats.MM;
+    O.cur.mm = Math.min(Math.max(mx, O.cur.mm), O.cur.mm + W.mana);
+    t += " · Barrier Refund: +" + W.mana + " Mana";
+  }
+  return t;
+}
+const WALL_ELEM = /^(Incendium|Fulgur|Glacialis|Terra|Ventus|Nympha)/;
+REG("Wall", {
+  order: 20,
+  // every Offensive Roll is taken by Wall as it arrives (theirs, or a Barrier Guardian's); the reaction button stays for "by hand"
+  always: {
+    autoReact(st, p) {
+      if (!wallFor(st) || !(OFFR.includes(p.type) || p.type === "SPELL")) return;
+      const r = REGS.Wall.reaction.run(p);
+      return Object.assign({ name: "Wall" }, r);
+    }
+  },
+  reaction: {
+    has: () => !!wallFor(ST),
+    when: p => OFFR.includes(p.type) || p.type === "SPELL",
+    label: "Wall takes it",
+    run: p => {
+      const O = wallFor(ST),
+        W = O.cur.wall,
+        by = O === ST ? "" : " (" + tabName(O) + "'s, Barrier Guardian)";
+      if ((p.imbue && p.imbue.some(n => /Sacratus/.test(n))) || /Rune Trap/.test(p.label))
+        return { txt: "bypasses Wall" };
+      const A = tabOf(p.fromId),
+        hurts = p.type === "ATT" || p.type === "SPELL",
+        x = [];
+      let d = !hurts ? 0 : hasName(O, "Shield Mastery") && pctOf(p) <= 0.2 ? 0 : p.dmg | 0;
+      if (d && wallSpec(O, "Elemental Absorption") && (p.imbue || []).some(n => WALL_ELEM.test(n))) {
+        d = fl(d / 2);
+        x.push("Elemental Protection: Elemental damage halved");
+      }
+      W.hp -= d;
+      if (W.hp <= 0 && wallSpec(O, "Shatter Resistant") && !W.held) {
+        W.hp = 1;
+        W.held = 1;
+        x.push("Shatter Resistant: holds at 1 HP (once per Wall)");
+      }
+      const near = A && !isAlly(A, O) && rangeBetween(O, A) === "Near";
+      // Counter Barrier: a chunk of Wall flies back at a Near attacker who damaged it (avoidable against the Wall's Barrier Roll)
+      if (near && d > 0 && wallSpec(O, "Counter Barrier")) {
+        pushIncoming(A, O, {
+          type: "ATT",
+          label: "Counter Barrier (chunk of Wall)",
+          total: W.roll,
+          dmg: d,
+          part: computeFor(A).parts.some(x => x.n === O.cur.counterPart) ? O.cur.counterPart : "Main Body"
+        });
+        x.push("Counter Barrier: " + d + " damage sent at " + tabName(A));
+      }
+      // Bounce: a Near Physical Attack is reflected; unavoidable on the attacking body part, ranged ones can be avoided
+      if (near && p.type === "ATT" && wallSpec(O, "Bounce")) {
+        if (isRanged(p)) {
+          pushIncoming(A, O, {
+            type: "ATT",
+            label: "Bounce (reflected " + p.label + ")",
+            total: W.roll,
+            dmg: p.dmg | 0,
+            part: "Main Body"
+          });
+          x.push("Bounce: reflected at " + tabName(A));
+        } else x.push("Bounce: " + hitTab(A, p.using || "Main Body", p.dmg | 0));
+      }
+      let t =
+        "Wall" +
+        by +
+        " absorbs " +
+        d +
+        (hurts ? "" : " (only Physical / Combat Spell damage wears it down)") +
+        " (" +
+        Math.max(0, W.hp) +
+        " HP left)";
+      if (W.hp <= 0) t += " · " + wallBreak(O);
+      return { negate: 1, txt: t + x.map(s => " · " + s).join("") };
+    }
+  },
+  ability: {
+    cost: { AP: 1 },
+    ok: () => {
+      if (ST.cur.wall) return wallSpec(ST, "Barrier Burst") ? "" : "Wall is already up";
+      if ((ST.cur.wallCD | 0) >= ST.cur.turn) return "Cooldown: castable again on turn " + ((ST.cur.wallCD | 0) + 1);
+      if (!C.dice.BAR) return "Can't make Barrier Rolls";
+      const th = wallSpec(ST, "Energy Efficient Barrier") ? 50 : 100;
+      return manaHave(ST) < th ? "Needs " + th + " Mana to start a Barrier Roll" : "";
+    },
+    ui: () =>
+      ST.cur.wall
+        ? '<span class="tiny muted">Barrier Burst at</span>' +
+          sel(
+            "",
+            ENC.groups.map(g => [g.id, groupLabel(g)]),
+            (groupOf(ST) || {}).id || "",
+            'class="abil-in" data-in="k" style="width:auto"'
+          ) +
+          (wallSpec(ST, "Counter Barrier")
+            ? '<span class="tiny muted">Counter Barrier aims at</span>' +
+              sel(
+                "cur.counterPart",
+                ["Main Body", "Head", "Left Arm", "Right Arm", "Left Leg", "Right Leg"],
+                ST.cur.counterPart || "Main Body"
+              )
+            : "")
+        : wallSpec(ST, "Energy Efficient Barrier")
+          ? sel(
+              "",
+              [
+                ["50", "d50"],
+                ["100", "d100"]
+              ],
+              "50",
+              'class="abil-in" data-in="k" style="width:auto"'
+            )
+          : "",
+    use: i => {
+      const W = ST.cur.wall;
+      // Barrier Burst: the Wall becomes an AOE Physical Attack, damage = its remaining HP; +1 turn of cooldown
+      if (W) {
+        const g = ENC.groups.find(x => x.id === i.k) || groupOf(ST);
+        const T = (g ? g.members.map(tabOf) : []).filter(x => x && x !== ST && !isAlly(x, ST));
+        if (!T.length) {
+          note("No opponents in that group.");
+          return false;
+        }
+        const r = rollTotal(ST, "ATT");
+        T.forEach(t =>
+          pushIncoming(t, ST, {
+            type: "ATT",
+            label: "Barrier Burst (Wall)",
+            total: r.total,
+            dmg: W.hp,
+            part: "Main Body",
+            wallBurst: 1
+          })
+        );
+        return (
+          "Barrier Burst: Attack " +
+          r.total +
+          ", " +
+          W.hp +
+          " damage at " +
+          T.map(tabName).join(", ") +
+          " · " +
+          wallBreak(ST, 1)
+        );
+      }
+      const dice = i.k === "100" ? 100 : C.dice.BAR,
+        rr = C.rolls.BAR || {},
+        raw = rnd(dice),
+        total = Math.max(1, fl(raw * (rr.factor || 1)) + (rr.add | 0));
+      const cost = auto("barrierMana") ? manaAdj(raw, false) : 0;
+      if (cost) payMana(cost);
+      const rp = hasName(ST, "Reinforced Protection"),
+        hp = total * (rp ? 2 : 1);
+      ST.cur.wall = { hp, max: hp, roll: total, mana: cost };
+      return (
+        "Wall: Barrier Roll d" +
+        dice +
+        " " +
+        raw +
+        (total !== raw ? " → " + total : "") +
+        " · " +
+        hp +
+        " HP" +
+        (rp ? " (Reinforced Protection ×2)" : "") +
+        (cost ? " · −" + cost + " Mana" : "") +
+        " (Offensive Rolls hit the Wall first)"
+      );
+    }
+  },
+  // while a Wall is up: no False Doll or Invisibility (Mana Barrier is closed off in the reaction chain)
+  castBlock(st) {
+    const ts = curTraitSpell();
+    if (st.cur.wall && ts && /^(False Doll|Invisibility)$/.test(ts.name))
+      return ts.name + " can't be used while Wall is Active";
+  },
+  // Barrier Burst landed: Penetration is disrupted and Grapple Rolls are disabled for 1 turn
+  always: {
+    afterHit(st, p) {
+      if (!p.wallBurst) return;
+      const h = holdsOf(st).pen;
+      h.forEach(x => endPen(x.t, x.hole, "disrupted by Barrier Burst"));
+      addEffect(st, { name: "Barrier Burst", src: p.from, dis: ["GRA"], turns: 1, note: "Can't make Grapple Rolls" });
+      return "Barrier Burst: " + (h.length ? "Penetration disrupted, " : "") + "no Grapple Rolls for 1 turn";
+    }
+  }
+});
+REG("Weightless", {
+  // Feather Weight's ±25 doubled (+25 / −25 on top)
+  spellFx: () => ({
+    mods: { EVA: 25, ATT: 25, LEW: 25, ESC: -25, STR: -25, "WC/": 4 },
+    flags: { dmgTakenX: 4, dmgTakenOnly: 1 },
+    note: "Feather Weight bonuses ×2 (Evasion / Attack / Lewd +50), Escape / Struggle penalties ×2 (−50), damage taken ×4, WC ÷4"
+  })
+});
+REG("White Armoury", {
+  ability: {
+    cost: { AP: 1 },
+    ui: () => numIn("MJ"),
+    use: i => {
+      const n = Math.min(+i.n || 0, trkGet(ST, "mj"));
+      const v = boosted(ST, "White Armoury") ? n : fl(n / 2);
+      if (v < 1) {
+        note("Needs enough Milk Jugs for OD 1 (MJ ÷ 2).");
+        return false;
+      }
+      trkAdd(ST, "mj", -n);
+      giveItem(ST, "Weapon User", "Milk weapon (" + n + " MJ: damage & OD " + v + ")", { od: v });
+      return "Milk weapon from " + n + " MJ (damage & OD " + v + ")";
+    }
+  }
+});
+REG("Wordless Connection", {
+  spell: bondSpell("Wordless Connection")
+});
+REG("World Flow", {
+  order: 5,
+  orders: { imbueCost: 5.03 },
+  imbueCost(st, o, c) {
+    return c - 1;
+  }
+});
+REG("Yin Yang Mastery", {
+  order: 20,
+  // Sacratus and Malignus together in one roll
+  imbueMax(st, o, v) {
+    return Math.max(v, 2);
+  },
+  imbueCombo(st, o, ok, L) {
+    return ok || L.every(n => n === "Sacratus" || n === "Malignus");
+  }
+});

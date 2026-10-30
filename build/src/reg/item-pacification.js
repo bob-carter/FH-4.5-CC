@@ -1,0 +1,590 @@
+// ======================= PACIFICATION EQUIPMENT (Item registry plan, phase 2) =======================
+// Worn pieces (Wearable / Insertable) act on their wearer through `applied` slots, whether placed on someone (the Pacification
+// Equipment panel or the offer after a landed roll) or worn by their owner. Held tools (impact toys, the remotes, the key,
+// glue, chains) act through their holder's own slots. Extra slots: worn (rules for the wearer, read by wornRule),
+// stack (how many applications the placed row offers), peStr (Roll Strength from the row), peUI / peActions (row controls),
+// applied.placed / removed / escapeFail (events of a placed piece; a worn piece's equip / unequip / drop reuse them).
+const PE_PART_SEN = {
+  Oral: "O",
+  Mouth: "O",
+  Pussy: "P",
+  Ass: "A",
+  Cock: "CK",
+  Nipples: "N",
+  Breasts: "B",
+  Chest: "B",
+  Clit: "CT"
+};
+const peZone = r => PE_PART_SEN[r.part || r.slot] || "NE";
+// a Sensitivity Roll made twice, the higher one counting (on another sheet: a prompt that says so)
+function sensBest(st, zone, extra, label) {
+  if (st !== ST) return sensAs(st, zone, extra, label + " (two rolls, keep the higher)");
+  ST.roll.best2 = 1;
+  const t = sensAs(st, zone, extra, label);
+  delete ST.roll.best2;
+  return t + " (higher of two)";
+}
+const rollFx = (st, name, mods, turns) => addEffect(st, { name, src: name, mods, turns });
+// a held tool counts as used when its "Using …" toggle is on (or it has none)
+function usingIt(o) {
+  const e = BYKEY[o.key];
+  const c = entryConds(e, o, false).find(c => /^Using/.test(c[0]));
+  if (!c) return true;
+  const u = (o.c || {})[c[0]];
+  return u === undefined ? !!c[2] : !!u;
+}
+// the row controls of a placed piece (advanced2.js peAppliedHTML)
+function peRowUI(r, j) {
+  const e = BYKEY[r.key],
+    R = e && REGS[e.n];
+  if (!R) return "";
+  let h = "";
+  if (R.stack)
+    h += `<label class="inline">Applications ${sel(
+      `peApplied.${j}.stk`,
+      Array.from({ length: R.stack }, (_, k) => [k + 1, String(k + 1)]),
+      Math.max(1, r.stk | 0),
+      'style="width:auto"'
+    )}</label>`;
+  if (typeof R.peUI === "function") h += regSafe(R, "peUI", () => R.peUI(ST, r, j)) || "";
+  for (const k in R.peActions || {})
+    h += `<button class="sm" data-a="peAct" data-j="${j}" data-k="${esc(k)}">${esc(k)}</button>`;
+  return h;
+}
+const PE_ACT = {
+  peAct(el) {
+    const r = (ST.peApplied || [])[+el.dataset.j],
+      e = r && BYKEY[r.key],
+      R = e && REGS[e.n],
+      f = R && R.peActions && R.peActions[el.dataset.k];
+    if (!f) return;
+    const t = regSafe(R, "peActions", () => f(ST, r));
+    if (t) log(e.n, t);
+    commit();
+  }
+};
+
+// ---- Headwear
+REG("Blindfold", {
+  order: 5,
+  worn: { noSight: 1 },
+  // Attack and Evasion on a d10 (its +5 Sensitivity is data); with their eyes covered they are immune to sight-based effects
+  wornImmune: [
+    "Sneak Peek Distraction",
+    "Smoke Bomb",
+    "Flashbang",
+    "Fake Threat",
+    "Flasher",
+    "Positive Reinforcement",
+    "Dazzled",
+    "Trance Goggles"
+  ],
+  applied: {
+    dice(w, r, by, D) {
+      let n = 0;
+      for (const k of ["ATT", "EVA"])
+        if (D[k] > 10) {
+          D[k] = 10;
+          n++;
+        }
+      if (n) D.why.blind = "Blindfold: Attack and Evasion on a d10";
+    }
+  }
+});
+REG("Brainwashing Headphones", {
+  order: 5,
+  // each turn start: a Resistance Roll against its Roll Strength, or one more step of +1 Sensitivity / −2 Escape (gone with it)
+  // on a character with the Triggered Curse the steps are permanent (kept on the Curse, not the piece); Spiral Pupils on the placer: doubled
+  applied: {
+    turnStart(w, r, by, notes) {
+      const t = rollTotal(w, "RES");
+      if (t.total >= peStr(r)) {
+        notes.push("Brainwashing Headphones: resisted (Resistance " + t.total + ")");
+        return;
+      }
+      r.cum = (r.cum | 0) + 1;
+      {
+        const tg = cOn(w, "Triggered");
+        if (tg) {
+          bcS(tg).bwPerm = (bcS(tg).bwPerm | 0) + 1;
+          r.cum--;
+          notes.push("Brainwashing Headphones: the Triggered phrases (permanent ×" + bcS(tg).bwPerm + ")");
+          return;
+        }
+      }
+      notes.push("Brainwashing Headphones: hornier and more submissive (×" + r.cum + ")");
+    },
+    mods(w, r) {
+      const k = r.cum | 0;
+      const x = r.by && spiralOn(tabOf(r.by), w) ? 2 : 1;
+      if (k)
+        return [
+          ["SEN", k * x, "Brainwashing Headphones (×" + k + (x > 1 ? ", Spiral Pupils ×2" : "") + ")"],
+          ["ESC", -2 * k * x, "Brainwashing Headphones (×" + k + (x > 1 ? ", Spiral Pupils ×2" : "") + ")"]
+        ];
+    }
+  }
+});
+REG("Trance Goggles", {
+  order: 5,
+  // before each action: Resistance 50 or more, or the AP is wasted
+  applied: {
+    actGate(w, r, by, key) {
+      if (w !== ST || !key) return;
+      const t = rollTotal(w, "RES");
+      if (t.total < 50) return "Trance Goggles: Resistance " + t.total + " < 50, the AP is wasted";
+    }
+  }
+});
+
+// ---- Collars
+REG("Bell Collar", {
+  order: 5,
+  // the bell gives away anyone hiding: their stealth and invisibility effects end (on placing and every turn start)
+  applied: {
+    placed(w) {
+      return bellRing(w);
+    },
+    turnStart(w, r, by, notes) {
+      const t = bellRing(w);
+      if (t) notes.push(t);
+    }
+  }
+});
+function bellRing(w) {
+  const L = fxList(w).filter(t => t.flags && (t.flags.stealth || t.flags.invisible));
+  L.forEach(t => removeEffect(w, t.id));
+  return L.length ? "Bell Collar: " + L.map(t => t.name).join(", ") + " ended" : "";
+}
+const VICTIM_FX = ["Heartache", "Stunted", "Vulnerable", "Weakness"];
+REG("Victim Collar", {
+  order: 5,
+  // Heartache, Stunted, Vulnerable and Weakness that can't be removed while it is on
+  applied: {
+    placed(w) {
+      VICTIM_FX.forEach(n => {
+        if (!w.status.some(s => s.name === n)) w.status.push({ name: n, turns: null, src: "Victim Collar" });
+      });
+      return VICTIM_FX.join(", ") + " until it is removed";
+    },
+    turnStart(w, r, by, notes) {
+      const miss = VICTIM_FX.filter(n => !w.status.some(s => s.name === n));
+      miss.forEach(n => w.status.push({ name: n, turns: null, src: "Victim Collar" }));
+      if (miss.length) notes.push("Victim Collar: " + miss.join(", ") + " again");
+    },
+    removed(w) {
+      w.status = w.status.filter(s => s.src !== "Victim Collar");
+      return "its Status Effects end";
+    }
+  }
+});
+// Shock Collar: worn; the Remote's holder shocks every Shock Collar they placed (or nobody's)
+const SHOCK = [
+  ["Arms", "NE"],
+  ["Legs", "NE"],
+  ["Breast", "B"],
+  ["Nipples", "N"],
+  ["Ass", "A"],
+  ["Pussy", "P"],
+  ["Clit", "CT"],
+  ["Cock", "CK"]
+];
+function shockOnce(T) {
+  const g = T.id.genitals,
+    pussy = g !== "Cock",
+    cock = g === "Cock" || g === "Both",
+    parts = computeFor(T).parts.map(p => p.n);
+  const L = SHOCK.filter(([n]) =>
+    n === "Arms"
+      ? parts.some(p => /Arm/.test(p))
+      : n === "Legs"
+        ? parts.some(p => /Leg/.test(p))
+        : n === "Pussy" || n === "Clit"
+          ? pussy
+          : n === "Cock"
+            ? cock
+            : true
+  );
+  const [n, z] = L[rnd(L.length) - 1],
+    pw = rnd(3),
+    P = ["Low", "Mid", "High"][pw - 1];
+  let t = n + " (" + P + " Power)";
+  // Fulgur: immune → nothing; resistant (Wooly, Fulgur Resistance) → only High Power; Absorption → a positive modifier instead
+  const et = REG_N ? regFirst("elemTaken", T, "Fulgur") : null;
+  if (immuneTo(T, "Fulgur") || (et && et.x === 0)) return t + ": immune to Fulgur, no effect";
+  if (et && et.absorb) {
+    rollFx(T, "Shock Collar (absorbed)", { OFF: [2, 4, 8][pw - 1] }, 1);
+    return t + ": absorbed, +" + [2, 4, 8][pw - 1] + " Offensive next turn";
+  }
+  if (et && et.x < 1 && pw < 3) return t + ": resisted (only High Power affects them)";
+  if (n === "Arms" || n === "Legs")
+    rollFx(T, "Shock Collar: Numbed " + n, { [n === "Arms" ? "ATT" : "EVA"]: -5 * pw }, 2);
+  else if (["Breast", "Pussy", "Cock"].includes(n)) {
+    const d = rnd(25 * pw);
+    T.cur.mm = Math.max(0, T.cur.mm - d);
+    t += ", −" + d + " Mana";
+  } else if (n === "Nipples" || n === "Clit")
+    rollFx(T, "Shock Collar: " + (n === "Clit" ? "Aching" : "Extra Tingly"), { ["SEN_" + z]: 5 + 5 * pw }, 1);
+  else {
+    T.cur.assShock = { pct: 20 * pw, turn: T.cur.turn };
+    t += ", Ejaculation threshold lowered " + 20 * pw + "% for whoever penetrates their Ass next turn";
+  }
+  return t + " · " + sensAs(T, z, -10, "Shock Collar");
+}
+REG("Shock Collar Remote", {
+  use: {
+    cost: { AP: 1 },
+    run(st) {
+      const L = TABS.filter(
+        T =>
+          T !== st &&
+          (T.peApplied || []).some(
+            r => BYKEY[r.key] && BYKEY[r.key].n === "Shock Collar" && !r.dis && (!r.by || r.by === TAB_ID(st))
+          )
+      );
+      return L.length
+        ? L.map(T => tabName(T) + ": " + shockOnce(T)).join(" · ")
+        : "nobody wears a Shock Collar you placed";
+    }
+  }
+});
+
+// ---- Gags: no Oral Penetration (a Violate Roll at the Mouth is stopped), no Consumables or no solid ones
+function gagBlock(st) {
+  const R = st.roll,
+    k = R.type === "VIO" || (R.type.startsWith("SR:") && R.srRoll === "VIO");
+  if (!k || R.vsZone !== "O") return;
+  const T = rollTargets().find(t => t !== st && wornRule(t, "noOral"));
+  if (T) return ["Oral Penetration blocked", tabName(T) + "'s mouth is blocked (" + wornRule(T, "noOral") + ")"];
+}
+REG("Ball Gag", {
+  order: 5,
+  worn: { noOral: 1, noConsumables: 1 },
+  // the check for every gag sits here (the attacker's roll), reading each target's worn rules
+  always: {
+    block(st) {
+      return gagBlock(st);
+    }
+  }
+});
+REG("Dildo Gag", { worn: { noOral: 1, noConsumables: 1 } });
+REG("Funnel Gag", { worn: { noOral: 1, noSolid: 1 } });
+REG("Ring Gag", {
+  order: 5,
+  worn: { noSolid: 1 },
+  // no Struggle Rolls until Oral Penetration Stage 3
+  applied: {
+    dice(w, r, by, D) {
+      if ((w.pen.Oral | 0) < 3 && D.STR) {
+        D.disabled.add("STR");
+        D.why.ringGag = "Ring Gag: no Struggle until Oral Stage 3";
+      }
+    }
+  }
+});
+REG("Strap-On Gag", { worn: { noOral: 1, noConsumables: 1 } });
+REG("Tentacle Gag", {
+  order: 5,
+  worn: { noOral: 1, noConsumables: 1 },
+  applied: {
+    turnStart(w, r, by, notes) {
+      notes.push("Tentacle Gag: " + sensAs(w, "O", 0, "Tentacle Gag (Violate)"));
+    }
+  }
+}); // its own Violate each turn, read as an Oral Sensitivity Roll; its Ejaculation is rule text
+
+// ---- Vibrators: placed ones are switched on (row toggle); the Vibrator Remote's holder sets off every one they placed;
+// the rings go off by themselves every turn. Held, the toys work on the Lewd / Violate Roll they're used with.
+const VIBE = {
+  "Wand Vibrator": { best: 1 },
+  "Rabbit Vibrator": { best: 1, clitAt: 4 },
+  "Clitoral Vibrator": { zone: "CT", mod: 20 },
+  "Bullet Vibrator": {},
+  "Egg Vibrator": {},
+  "Payload Vibrator": {},
+  "Nipple Ring Vibrator": { zone: "N", mod: 5, auto: 1 },
+  "Clit Ring Vibrator": { zone: "CT", mod: 10, auto: 1 }
+};
+function vibeGo(w, r, name) {
+  const V = VIBE[name],
+    z = V.zone || peZone(r);
+  let t = V.best ? sensBest(w, z, V.mod || 0, name) : sensAs(w, z, V.mod || 0, name);
+  if (V.clitAt && (r.stage | 0) >= V.clitAt) t += " · " + sensAs(w, "CT", 0, name + " (clit)");
+  return t;
+}
+const vibeUI = (st, r, j) => chk(`peApplied.${j}.off`, !!r.off, "switched off");
+const vibeAuto = name => ({
+  turnStart(w, r, by, notes) {
+    if (!r.off) notes.push(name + ": " + vibeGo(w, r, name));
+  }
+});
+const vibeHeld = (name, rolls) =>
+  function (A, o, T, p) {
+    if (T && rolls.includes(p.type) && p.pe && p.pe.id === o.id)
+      return (
+        name +
+        ": " +
+        vibeGo(
+          T,
+          {
+            part: { P: "Pussy", A: "Ass", O: "Oral", CK: "Cock", N: "Nipples", B: "Breasts", CT: "Clit" }[p.zone] || "",
+            stage: 0
+          },
+          name
+        )
+      );
+  };
+REG("Bullet Vibrator", {
+  order: 5,
+  peUI: vibeUI,
+  mods(st, o) {
+    return [["VIO", 20, "Bullet Vibrator"]];
+  }
+});
+REG("Clit Ring Vibrator", { order: 5, peUI: vibeUI, applied: vibeAuto("Clit Ring Vibrator") });
+REG("Clitoral Vibrator", { order: 5, landed: vibeHeld("Clitoral Vibrator", ["LEW"]) });
+REG("Egg Vibrator", {
+  order: 5,
+  peUI: vibeUI,
+  mods(st, o) {
+    return [["VIO", 10, "Egg Vibrator"]];
+  }
+});
+REG("Nipple Ring Vibrator", { order: 5, peUI: vibeUI, applied: vibeAuto("Nipple Ring Vibrator") });
+REG("Payload Vibrator", {
+  order: 5,
+  peUI: vibeUI,
+  applied: {
+    orgasm(w, r) {
+      if ((r.inj | 0) >= 3) return;
+      r.inj = (r.inj | 0) + 1;
+      return " · Payload Vibrator: Semen injected (" + r.inj + " of 3; apply its Balls Characteristic)";
+    }
+  }
+});
+REG("Rabbit Vibrator", { order: 5, peUI: vibeUI, landed: vibeHeld("Rabbit Vibrator", ["VIO"]) });
+REG("Vibrator Remote", {
+  use: {
+    cost: { AP: 1 },
+    run(st) {
+      const out = [];
+      TABS.forEach(T =>
+        (T.peApplied || []).forEach(r => {
+          const e = BYKEY[r.key];
+          if (!e || !VIBE[e.n] || r.off || r.dis || r.by !== TAB_ID(st)) return;
+          out.push(tabName(T) + " · " + e.n + ": " + vibeGo(T, r, e.n));
+        })
+      );
+      return out.length ? out.join(" · ") : "no vibrator you placed is switched on";
+    }
+  }
+});
+REG("Wand Vibrator", { order: 5, peUI: vibeUI, landed: vibeHeld("Wand Vibrator", ["LEW", "VIO"]) });
+
+// ---- Restraints
+REG("Chastity Device", {
+  order: 5,
+  // Bra (Breasts & Nipples), Belt (Pussy & Ass) or Cage (Cock): those parts count as Covered while it is on
+  peUI: (st, r, j) =>
+    `<label class="inline">Type ${sel(`peApplied.${j}.type`, ["Bra", "Belt", "Cage"], r.type || "Belt", 'style="width:auto"')}</label>`,
+  itemUI: (st, o, i) =>
+    `<label class="inline">Type ${sel(`items.${i}.type`, ["Bra", "Belt", "Cage"], o.type || "Belt", 'style="width:auto"')}</label>`,
+  applied: {
+    caps(w, r, by, C) {
+      const parts = { Bra: ["Chest"], Belt: ["Genitalia", "Ass"], Cage: ["Genitalia"] }[r.type || "Belt"] || [];
+      parts.forEach(p => {
+        if (C.cov.parts[p]) C.cov.parts[p].covered = true;
+        else C.cov.parts[p] = { covered: true, top: { layer: "Underclothes", name: "Chastity Device", armor: false } };
+      });
+    }
+  }
+});
+REG("Hardening Glue", {
+  order: 5,
+  // placed on a limb it binds it and hardens to OD 30 (an Escape removes it, Restraints are destroyed then)
+  applied: {
+    placed(w, r) {
+      r.od = 30;
+      r.odMax = 30;
+      return peBindParts(w, r, { test: p => p === r.part }) + " (hardened: OD 30)";
+    },
+    removed(w, r) {
+      return peFreeParts(w, r);
+    }
+  },
+  // a successful Attack aimed at it while carried sets it off: −10 Evasion for the rest of the battle (and the glue is gone)
+  itemHit(T, o, A, p) {
+    if (p.type === "GRA") return;
+    const i = T.items.indexOf(o);
+    if (i >= 0) T.items.splice(i, 1);
+    addEffect(T, { name: "Hardening Glue", src: "Hardening Glue", mods: { EVA: -10 }, flags: { battleOnly: 1 } });
+    return { done: 1, txt: "Hardening Glue burst over " + tabName(T) + ": −10 Evasion for the rest of the battle" };
+  }
+});
+const KEY_OK = ["Obedience Collar", "Shock Collar", "Victim Collar", "Bell Collar", "Handcuffs", "Chastity Device"];
+function keyTargets(st) {
+  const L = [];
+  TABS.forEach(T =>
+    (T.peApplied || []).forEach(r => {
+      const e = BYKEY[r.key];
+      if (e && KEY_OK.includes(e.n) && (!r.by || r.by === TAB_ID(st))) L.push([T, r, e]);
+    })
+  );
+  return L;
+}
+REG("Special Key", {
+  // lock / unlock one paired piece you placed: locked, its Roll Strength doubles and it can't simply be taken off
+  itemUI: (st, o, i) => {
+    const L = keyTargets(st);
+    return L.length
+      ? `<label class="inline">Pairs with ${sel(
+          `items.${i}.keyFor`,
+          L.map(([T, r, e]) => [r.id, e.n + " on " + tabName(T) + (r.locked ? " (locked)" : "")]),
+          o.keyFor || L[0][1].id,
+          'style="width:auto"'
+        )}</label>`
+      : '<span class="muted">nothing of yours to lock</span>';
+  },
+  use: {
+    cost: { AP: 1 },
+    run(st, o) {
+      const L = keyTargets(st);
+      const x = L.find(([T, r]) => r.id === o.keyFor) || L[0];
+      if (!x) return false;
+      const [T, r, e] = x;
+      r.locked = !r.locked;
+      return e.n + " on " + tabName(T) + (r.locked ? " locked (Roll Strength ×2)" : " unlocked");
+    }
+  }
+});
+REG("Tape", {
+  item: { tape: 1 },
+  order: 5,
+  // a taped Vibrator that is switched on goes off once a turn by itself
+  always: {
+    turnStart(st, notes) {
+      (st.peApplied || []).forEach(r => {
+        const e = BYKEY[r.key];
+        if (r.taped && !r.off && !r.dis && e && VIBE[e.n] && !VIBE[e.n].auto)
+          notes.push(e.n + " (taped): " + vibeGo(st, r, e.n));
+      });
+    }
+  },
+  // up to four applications on one body part: +25 Roll Strength each
+  stack: 4,
+  peStr: r => 25 * Math.max(1, r.stk | 0)
+});
+REG("Zip Tie", {
+  order: 5,
+  // a failed Escape Roll cuts in: 2 Physical Damage to the limb it holds
+  applied: {
+    escapeFail(w, r) {
+      const c = computeFor(w),
+        p = c.parts.some(x => x.n === r.part) ? r.part : "Main Body";
+      w.hp[p] = Math.max(0, c.hpOf(p) - 2);
+      return "Zip Tie: " + p + " −2 HP";
+    }
+  }
+});
+
+// ---- Impact toys (held): on a landed Lewd Roll while used
+const impactLand = f =>
+  function (A, o, T, p) {
+    if (T && p.type === "LEW" && usingIt(o)) return f(A, o, T, p);
+  };
+REG("Paddle", { order: 5, landed: impactLand((A, o, T, p) => "Paddle: " + sensAs(T, p.zone || "NE", 10, "Paddle")) });
+REG("Cane", { order: 5, landed: impactLand((A, o, T, p) => "Cane: " + sensAs(T, p.zone || "NE", 5, "Cane")) });
+REG("Balanced Flogger", {
+  order: 5,
+  landed: impactLand((A, o, T) => {
+    rollFx(T, "Balanced Flogger", { ALL: -5 }, 1);
+    return "Balanced Flogger: −5 to all rolls for 1 turn";
+  })
+});
+REG("Ball Handle Flogger", {
+  order: 5,
+  landed: impactLand((A, o, T) => {
+    const n = Math.max(1, itemCount(A, "Ball Handle Flogger"));
+    rollFx(T, "Ball Handle Flogger", { ALL: -2 }, n);
+    return "Ball Handle Flogger: −2 to all rolls for " + n + " turn" + (n > 1 ? "s" : "");
+  })
+});
+REG("Cat O' Nine Tails Flogger", {
+  order: 5,
+  landed: impactLand((A, o, T, p) => {
+    rollFx(T, "Cat O' Nine Tails", { ALL: -30 }, 1);
+    return "Cat O' Nine Tails: −30 to all rolls for 1 turn · " + sensAs(T, p.zone || "NE", -10, "Cat O' Nine Tails", 9);
+  })
+});
+REG("Leather Bullwhip", {
+  order: 5,
+  itemUI: (st, o, i) => lassoUI(st, o, i),
+  use: { cost: { AP: 1 }, run: (st, o) => lassoUse(st, o) },
+  applied: {
+    placed(w, r) {
+      return peBindParts(w, r, { test: p => p === r.part });
+    },
+    removed(w, r) {
+      return peFreeParts(w, r);
+    }
+  },
+  // Lewd: three Sensitivity Rolls and −10 Offensive / Reactionary for 1 turn; Attack: a Sensitivity Roll at −20. Grapple
+  // (bind and pull) is rule text.
+  landed(A, o, T, p) {
+    if (!T) return;
+    if (p.type === "LEW" && usingIt(o)) {
+      rollFx(T, "Leather Bullwhip", { OFF: -10, REACT: -10 }, 1);
+      return (
+        "Leather Bullwhip: −10 Offensive and Reactionary for 1 turn · " +
+        sensAs(T, p.zone || "NE", 0, "Leather Bullwhip", 3)
+      );
+    }
+    if (p.type === "ATT") return "Leather Bullwhip: " + sensAs(T, "NE", -20, "Leather Bullwhip");
+  }
+});
+
+// ---- Ointments: placed with a Lewd Roll, up to three applications
+REG("Aphrodisiac Oil", {
+  order: 5,
+  stack: 3,
+  applied: {
+    mods(w, r) {
+      const k = Math.max(1, r.stk | 0);
+      return [["SEN_" + peZone(r), 10 * k, "Aphrodisiac Oil" + (k > 1 ? " ×" + k : "")]];
+    }
+  }
+});
+REG("Brainwash Oil", { stack: 3 });
+REG("Sedative Oil", { stack: 3 });
+
+// ---- Anal toys
+REG("Anal Beads", {
+  order: 5,
+  // at Stage 5 every physical Offensive Roll of the wearer means an Ass Sensitivity Roll; pulling them out, one per stage
+  applied: {
+    offensiveRoll(w, r, by, key) {
+      if ((r.stage | 0) >= 5 && ["ATT", "GRA", "LEW", "VIO"].includes(key))
+        return " · Anal Beads: " + sensAs(w, "A", 0, "Anal Beads");
+    },
+    moved(w, r) {
+      if ((r.stage | 0) >= 5) log("Anal Beads", sensAs(w, "A", 0, "Anal Beads (moving)"));
+    },
+    removed(w, r) {
+      const n = r.stage | 0;
+      if (n > 0) return "pulled out: " + sensAs(w, "A", 0, "Anal Beads", n);
+    }
+  }
+});
+REG("Crystal Butt Plug", {
+  order: 5,
+  // Mana Recovery flipped: each turn start they lose twice their MR (so the turn's MR leaves them at −MR)
+  applied: {
+    turnStart(w, r, by, notes) {
+      const mr = computeFor(w).stats.MR | 0;
+      if (mr > 0) {
+        w.cur.mm = Math.max(0, w.cur.mm - 2 * mr);
+        notes.push("Crystal Butt Plug: MR flipped (−" + 2 * mr + " Mana)");
+      }
+    }
+  }
+});

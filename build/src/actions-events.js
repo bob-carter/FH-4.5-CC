@@ -1,0 +1,1636 @@
+// ======================= EVENTS =======================
+const ACT = {
+  expand(el) {
+    const v = el.dataset.v === "1",
+      O = openOf(ST);
+    for (const k in O) O[k] = v;
+    ["s1", "s2", "s3", "s4", "s5", "s5a", "s6", "s7", "s8", "s9"].forEach(k => (O[k] = v));
+    commit();
+  },
+  async rollCombat() {
+    const sr = curSR(),
+      L0 = (ST.log || [])[0];
+    if (!(await coveredOffer(sr))) return;
+    doCombatRoll();
+    commit();
+    const L1 = (ST.log || [])[0];
+    if (sr && L1 && L1 !== L0) showConfirm(sr.name, L1.body);
+  }, // a Special roll: brief confirmation
+  rollSens() {
+    doSensRoll();
+    commit();
+  },
+  climax() {
+    climax();
+    commit();
+  },
+  promptBtn(el) {
+    const p = ST.prompts.find(x => x.id === el.dataset.id);
+    if (!p) return;
+    const b = p.btns[+el.dataset.i];
+    ST.prompts = ST.prompts.filter(x => x !== p);
+    if (b && PROMPT_FN[b.fn]) PROMPT_FN[b.fn](b.arg);
+    commit();
+  },
+  promptDismiss(el) {
+    ST.prompts = ST.prompts.filter(x => x.id !== el.dataset.id);
+    commit();
+  },
+  async clearLog(el, ev) {
+    ev && ev.preventDefault();
+    ev && ev.stopPropagation();
+    if (await ask("Clear the roll log? This cannot be undone.", "Clear log")) {
+      ST.log = [];
+      commit();
+    }
+  },
+  exportLog(el, ev) {
+    ev && ev.preventDefault();
+    download(
+      (ST.id.name || "character") + "-roll-log.txt",
+      ST.log
+        .map(
+          l =>
+            "[Turn " +
+            l.turn +
+            "] " +
+            l.title +
+            " — " +
+            (l.body || "") +
+            (l.mods ? "\n    " + l.mods.replace(/\n/g, "\n    ") : "")
+        )
+        .join("\n"),
+      "text/plain"
+    );
+  },
+  delta(el) {
+    const k = el.dataset.k,
+      v = +($("#" + el.dataset.src).value || 0);
+    const max = { mm: C.stats.MM, sp: C.stats.SP, pp: C.ppMax }[k];
+    ST.cur[k] = clamp(
+      (ST.cur[k] | 0) + v,
+      k === "pp" && regRule(ST, "negativePP") ? (regBoost(ST, "negativePPDouble") ? -2000 : -1000) : 0,
+      k === "mm" ? Math.max(max, ST.cur.mm) : max
+    );
+    commit();
+  },
+  addMR() {
+    ST.cur.mm = Math.min(C.stats.MM, ST.cur.mm + C.stats.MR);
+    commit();
+  },
+  apSpend() {
+    ST.cur.ap = Math.max(0, ST.cur.ap - 1);
+    commit();
+  },
+  apReset() {
+    ST.cur.ap = C.stats.AP;
+    commit();
+  },
+  endTurn() {
+    endTurn();
+    commit();
+  },
+  startBattle() {
+    ST.cur.inBattle = true;
+    GRA_N.delete(TAB_ID(ST));
+    MOVE_LOG = MOVE_LOG.filter(m => m.who !== TAB_ID(ST));
+    ["sexHit", "hit1000", "orgBattle", "forcedPP"].forEach(k => delete ST.cur[k]);
+    ST.cur.imbued = {};
+    ST.cur.abilUsed = {};
+    delete ST.cur.innocence;
+    ST.cur.henshinUsed = false;
+    if (isTransformed(ST)) formSwitch(ST, "base", "Battles start Untransformed");
+    ST.cur.turn = 1;
+    ST.cur.ap = C.stats.AP;
+    ST.cur.corrSpent = 0;
+    ST.cur.sensThisTurn = 0;
+    ST.orgasms = 0;
+    if (C.flags.startPP) {
+      ST.cur.pp = Math.min(C.ppMax, ST.cur.pp + C.flags.startPP);
+    }
+    {
+      const L = bcBattleStart(ST);
+      if (L.length) log("Blessings & Curses", L.join(" · "));
+    }
+    log("Battle started", C.flags.startPP ? "Primal Desire: +" + C.flags.startPP + " PP" : "");
+    gemLustPrompt("Battle start");
+    commit();
+  },
+  endBattle() {
+    {
+      const c = corrBattleEnd(ST);
+      if (c) log("Corruption", c.slice(3));
+    }
+    ST.cur.inBattle = false;
+    sustainCancel(ST, null, "battle ended");
+    ST.cur.fxCD = {};
+    if (ST.cur.drained) {
+      ST.lvl.level += ST.cur.drained;
+      ST.cur.drained = 0;
+    }
+    bcBattleEnd(ST);
+    moreBattleEnd(ST);
+    ST.cur.imbued = {};
+    ST.cur.free = {};
+    ST.cur.freeNext = {};
+    ST.cur.ventUsed = [];
+    delete ST.cur.autoSug;
+    delete ST.cur.autoSugNext;
+    delete ST.cur.freeMana;
+    ST.traits = ST.traits.filter(o => o.copied !== "Pasteurization");
+    if (ENC.fistDeep) ENC.fistDeep = ENC.fistDeep.filter(f => f.by !== TAB_ID(ST) && f.t !== TAB_ID(ST));
+    ST.cur.aphroBreath = 0;
+    ST.cur.adaptPart = null;
+    ST.cur.tight = {};
+    if (!regRule(ST, "keepMilk")) trk(ST).mj = 0;
+    if (ENC.traps) ENC.traps = ENC.traps.filter(t => t.owner !== TAB_ID(ST));
+    if (ENC.charges) ENC.charges = ENC.charges.filter(c => c.t !== TAB_ID(ST));
+    ST.temps = [];
+    ST.status = ST.status.filter(s =>
+      ["Broken", "Severed", "Pregnant", "Lactating", "Airborne", "Hidden"].includes(s.name)
+    );
+    for (const k in ST.pen) ST.pen[k] = 0;
+    ST.bound = {};
+    ST.boundStr = {};
+    ST.penBy = {};
+    ST.boundBy = {};
+    const mp = C.parts.find(p => p.n === "Main Body") ? "Main Body" : "Head";
+    if (C.hpOf(mp) < 1) ST.hp[mp] = 1;
+    ST.prompts = [];
+    log("Battle ended", "Temporary effects, binding and penetration cleared; Main Body left with at least 1 HP");
+    commit();
+  },
+  shortRest() {
+    ST.cur.repaired = {};
+    prompt_("Short Rest", "Choose the danger level (the GM decides it).", [
+      { label: "One-Off Threat (½)", fn: "restHalf", cls: "primary" },
+      { label: "Hostile Surroundings (roll d4)", fn: "restRoll", arg: 4 },
+      { label: "Enemy Territory (roll d8)", fn: "restRoll", arg: 8 },
+      { label: "Quarter", fn: "restQuarter" },
+      { label: "No recovery", fn: "restNone" }
+    ]);
+    openSec(ST, "s2");
+    commit();
+  },
+  longRest() {
+    {
+      const b = bcRestBlocked(ST);
+      if (b) {
+        log("Long Rest", b);
+        commit();
+        return;
+      }
+    }
+    ST.cur.repaired = {};
+    C.parts.forEach(p => {
+      if (!C.cyber.parts.has(p.n)) ST.hp[p.n] = C.maxOf(p.n);
+    });
+    ST.cur.mm = C.stats.MM;
+    ST.cur.sp = C.stats.SP;
+    ST.cur.pp = 0;
+    ST.cur.corrSpent = 0;
+    ST.clothes.forEach(c => {
+      for (const p in c.parts) c.parts[p].cd = effMax(c, p);
+    });
+    for (const L in ST.simple || {})
+      for (const p in ST.simple[L]) if (ST.simple[L][p] === "Destroyed") ST.simple[L][p] = "Covered";
+    ST.bc.forEach(o => {
+      o.temp = o.str;
+    });
+    ST.temps = [];
+    ST.status = ST.status.filter(s => ["Broken", "Severed", "Pregnant", "Lactating"].includes(s.name));
+    for (const k in ST.pen) ST.pen[k] = 0;
+    ST.bound = {};
+    ST.boundStr = {};
+    ST.penBy = {};
+    ST.boundBy = {};
+    {
+      const L = bcRest(ST, "long");
+      if (L.length) log("Blessings & Curses", L.join(" · "));
+    }
+    log("Long Rest", "HP, Mana, SP, CD and Corruption restored; PP 0");
+    commit();
+  },
+  damagePart() {
+    const p = $("#dmgPart").value;
+    let a = +($("#dmgAmt").value || 0);
+    const half = C.cyber.parts.has(p) && CY_HALVE.test(p);
+    if (half) a = fl(a / 2);
+    ST.hp[p] = Math.max(0, C.hpOf(p) - a);
+    log("Damage", p + " −" + a + " HP" + (half ? " (cybernetic: halved)" : ""));
+    commit();
+  },
+  healPart() {
+    const p = $("#dmgPart").value;
+    if (C.cyber.parts.has(p)) {
+      note(
+        "Cybernetic body parts can only be repaired after Battle by spending Mana equal to the HP lost (or with Tinker). Use the repair button in Characteristics - Advanced, or edit the HP directly."
+      );
+      return;
+    }
+    const a = +($("#dmgAmt").value || 0);
+    ST.hp[p] = Math.min(C.maxOf(p), C.hpOf(p) + a);
+    log("Heal", p + " +" + a + " HP");
+    commit();
+  },
+  rollDN() {
+    const r = rnd(C.stats.DNEG);
+    log("Damage Negation", "d" + C.stats.DNEG + " = " + r + " damage negated");
+    commit();
+  },
+  addStatus(el) {
+    const n = el.value;
+    if (!n) return;
+    addStatus(n);
+    if (n === "Pregnant" && !ST.preg.stage) {
+      ST.preg.stage = 1;
+      ST.preg.turn = 0;
+    }
+    if (n === "Lactating") {
+    }
+    commit();
+  },
+  rmStatus(el) {
+    const s = ST.status[+el.dataset.i];
+    ST.status.splice(+el.dataset.i, 1);
+    if (s && s.name === "Pregnant") ST.preg.stage = 0;
+    commit();
+  },
+  rmTemp(el) {
+    ST.temps.splice(+el.dataset.i, 1);
+    commit();
+  },
+  addTemp() {
+    const n = $("#tName").value || "Manual effect",
+      k = $("#tKey").value,
+      v = +($("#tVal").value || 0),
+      tt = $("#tTurns").value,
+      nx = $("#tNext").checked;
+    ST.temps.push({ id: uid(), name: n, src: "Manual", mods: { [k]: v }, turns: tt === "" ? null : +tt, next: nx });
+    commit();
+  },
+  addClothPreset() {
+    const i = ST.ui.clothPick;
+    if (i === undefined || i === "") return;
+    const c = CLOTHES[+i];
+    const parts = {};
+    for (const p in c.parts) parts[p] = { cd: c.parts[p], max: c.parts[p] };
+    ST.clothes.push({
+      id: uid(),
+      name: c.n,
+      layer: c.layer,
+      w: WEIGHTS[c.w] || 0,
+      parts,
+      eq: true,
+      desc: c.d,
+      mods: []
+    });
+    log("Clothing added", c.n + " (" + c.layer + ")");
+    clothEnforce(ST.clothes.length - 1, "add");
+    commit();
+  },
+  gotoCloth() {
+    openSec(ST, "s7");
+    ST.ui.addTab = "cloth";
+    ST.ui.cc = ST.ui.cc || {};
+    for (const k in ST.ui.cc) if (/^s7:Clothing/.test(k)) ST.ui.cc[k] = false;
+    commit();
+    const el = $("#clothList") || $('[data-sec="s7"]');
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  },
+  addArmor() {
+    const w = $("#armorW").value,
+      p = $("#armorPart").value;
+    ST.clothes.push({
+      id: uid(),
+      name: w + " Armor (" + p + ")",
+      layer: "Armor",
+      style: "",
+      w: WEIGHTS[w],
+      parts: { [p]: { cd: ARMOR_CD[w], max: ARMOR_CD[w] } },
+      eq: true,
+      mods: []
+    });
+    clothEnforce(ST.clothes.length - 1, "add");
+    commit();
+  },
+  addClothCustom() {
+    const parts = {};
+    document.querySelectorAll("[data-cupart]").forEach(el => {
+      const v = +el.value;
+      if (v > 0) parts[el.dataset.cupart] = { cd: v, max: v };
+    });
+    if (!Object.keys(parts).length) {
+      note("Enter CD for at least one body part.");
+      return;
+    }
+    const t = cuTpl();
+    if (t) {
+      const miss = cuParts(t.req).filter(p => !parts[p]),
+        tot = Object.values(parts).reduce((a, x) => a + x.max, 0);
+      if (miss.length) {
+        note(t.n + " needs CD on " + miss.join(", ") + " (required).");
+        return;
+      }
+      if (tot > t.max) {
+        note(t.n + ": " + tot + " CD is over its Total Max of " + t.max + ".");
+        return;
+      }
+    }
+    ST.ui.cuOpen = 1;
+    ST.clothes.push({
+      id: uid(),
+      name: $("#cuName").value || (t ? t.n : "Custom piece"),
+      layer: t ? t.layer : $("#cuLayer").value,
+      style: "",
+      w: t ? WEIGHTS[t.w] || 0 : +($("#cuW").value || 0),
+      parts,
+      eq: true,
+      mods: [],
+      custom: t ? t.n : undefined
+    });
+    clothEnforce(ST.clothes.length - 1, "add");
+    commit();
+  },
+  rmCloth(el) {
+    const c = ST.clothes.splice(+el.dataset.i, 1)[0];
+    if (c)
+      ST.items.forEach(o => {
+        if (o.stored === c.id) delete o.stored;
+      });
+    commit();
+  }, // what was stored inside comes back to the inventory
+  clothRepair(el) {
+    const c = ST.clothes[+el.dataset.i];
+    if (!c) return;
+    regFire("clothRepaired", ST, c);
+    for (const p in c.parts) c.parts[p].cd = effMax(c, p);
+    log("Clothing repaired", c.name + " restored to full CD");
+    commit();
+  },
+  clothDmg(el) {
+    const i = +el.dataset.i,
+      c = ST.clothes[i];
+    const pre = el.dataset.p || "";
+    const part = ($("#" + pre + "cdPart-" + i) || {}).value,
+      amt = +(($("#" + pre + "cdAmt-" + i) || {}).value || 0);
+    if (!amt) return;
+    if (ST.ui.hitWhole) {
+      const P = accessibleParts(ST, c);
+      if (!P.length) return;
+      hitClothParts(c, P, amt);
+    } else {
+      if (!part || !c.parts[part]) return;
+      hitCloth(c, part, amt);
+    }
+    commit();
+  },
+  dashHit() {
+    const part = ($("#dashHitSel") || {}).value;
+    const amt = +(($("#dashHitAmt") || {}).value || 0);
+    if (!part || !amt) return;
+    ST.ui.dashHit = part;
+    const c = outerPieceAt(ST, part);
+    if (!c) {
+      log("Nothing to hit", "No clothing covers " + part);
+      commit();
+      return;
+    }
+    hitClothParts(c, ST.ui.hitWhole ? accessibleParts(ST, c) : [part], amt);
+    commit();
+  },
+  repairAllCloth() {
+    regFire(
+      "clothRepaired",
+      ST,
+      ST.clothes.find(c => c.eq !== false && c.layer !== "Armor")
+    );
+    ST.clothes.forEach(c => {
+      if (c.eq === false) return;
+      for (const p in c.parts) c.parts[p].cd = effMax(c, p);
+    });
+    log("Clothing repaired", "All worn clothing restored to full CD");
+    commit();
+  },
+  dashHitSimple() {
+    const p = ($("#dashHitPart") || {}).value;
+    const amt = +(($("#dashHitAmt") || {}).value || 0);
+    if (!p) return;
+    ST.ui.dashHitS = p;
+    let msg = "";
+    if (ST.cur.sp > 0 && !ST.ui.hitDirect) {
+      const b = ST.cur.sp;
+      ST.cur.sp = Math.max(0, ST.cur.sp - amt);
+      msg = p + ": SP " + b + "→" + ST.cur.sp + " absorbed the hit, clothing untouched";
+      log("Clothing hit (simplified)", msg);
+    } else {
+      const L = simpleTop(ST, p);
+      if (L) {
+        ST.simple[L] = ST.simple[L] || {};
+        ST.simple[L][p] = "Destroyed";
+        msg = L + " on " + p + " Destroyed";
+        log("Clothing destroyed (simplified)", msg);
+      }
+    }
+    ST.ui.lastHit = msg;
+    commit();
+  },
+  simpleFill() {
+    ST.simple = {};
+    ST.clothes.forEach(c => {
+      if (c.eq === false) return;
+      const L = c.layer === "Armor" ? "Overwear" : c.layer;
+      for (const p in c.parts) {
+        if (effCd(c, p) > 0) {
+          ST.simple[L] = ST.simple[L] || {};
+          ST.simple[L][p] = "Covered";
+        }
+      }
+    });
+    log("Simplified clothing", "Table filled from worn clothing");
+    commit();
+  },
+  simpleRestore() {
+    for (const L in ST.simple)
+      for (const p in ST.simple[L]) if (ST.simple[L][p] === "Destroyed") ST.simple[L][p] = "Covered";
+    commit();
+  },
+  async simpleClear() {
+    if (await ask("Clear the simplified clothing table?", "Clear")) {
+      ST.simple = {};
+      commit();
+    }
+  },
+  cards(el) {
+    const fold = el.dataset.v === "1";
+    ST.ui.cardsFolded = fold;
+    ST.ui.cc = ST.ui.cc || {};
+    (paneRoot() || document.querySelector("#app")).querySelectorAll(".card[data-ckey]").forEach(c => {
+      ST.ui.cc[c.dataset.ckey] = fold;
+      c.classList.toggle("collapsed", fold);
+    });
+    persist();
+    render();
+  },
+  gotoAdv(el) {
+    openSec(ST, "s5a");
+    commit();
+    const d = $("#adv-" + el.dataset.i);
+    if (d) d.scrollIntoView({ behavior: "smooth", block: "start" });
+  },
+  addAdv(el) {
+    const n = el.dataset.n;
+    const e = E.find(x => x.n === n && (x.b === "Body" || x.b === "Soul"));
+    if (!e) return;
+    const o = { id: uid(), key: e.key, tier: 0, tier2: 0, v: e.v ? e.v[1] : 0, k: {}, c: {}, on: true };
+    ST.chars.push(o);
+    advOf(o, e);
+    log("Characteristic added", e.n);
+    commit();
+  },
+  cyRepair() {
+    const lost = [...C.cyber.parts].map(p => [p, Math.max(0, C.maxOf(p) - C.hpOf(p))]).filter(x => x[1] > 0);
+    const need = lost.reduce((a, x) => a + x[1], 0);
+    if (!need) return;
+    if (manaHave(ST) < need) {
+      note(
+        "Repairing every cybernetic part needs " +
+          need +
+          " Mana; you have " +
+          manaHave(ST) +
+          ". Edit HP directly to repair some of them, or use Tinker."
+      );
+      return;
+    }
+    manaSpend(ST, need);
+    lost.forEach(([p]) => (ST.hp[p] = C.maxOf(p)));
+    log("Cybernetics repaired", lost.map(x => x[0] + " +" + x[1]).join(", ") + " · −" + need + " Mana");
+    commit();
+  },
+  castSpell(el) {
+    ST.roll.type = "SPELL:" + el.dataset.t;
+    openSec(ST, "s2");
+    doCombatRoll();
+    commit();
+  },
+  ffiAdd(el) {
+    const o = ST.chars[+el.dataset.i];
+    const A = advOf(o, BYKEY[o.key]);
+    (A.rows = A.rows || []).push({ b: "PR", p: "PR", n: 0 });
+    commit();
+  },
+  ffiRm(el) {
+    const o = ST.chars[+el.dataset.i];
+    const A = advOf(o, BYKEY[o.key]);
+    (A.rows || []).splice(+el.dataset.j, 1);
+    commit();
+  },
+  mbBurst(el) {
+    const c = +el.dataset.c;
+    if (!c) return;
+    const bp = REG_N ? regFirst("burstPay", ST, c, false) : null;
+    if (bp && bp.err) {
+      note(bp.err);
+      return;
+    }
+    if (!bp) {
+      if (manaHave(ST) < c) return;
+      manaSpend(ST, c);
+    }
+    ST.bound = {};
+    ST.boundStr = {};
+    ST.penBy = {};
+    ST.boundBy = {};
+    for (const k in ST.pen) ST.pen[k] = 0;
+    let off = "";
+    ST.peApplied = (ST.peApplied || []).filter(r => {
+      const e = BYKEY[r.key];
+      if (e && (e.s === "Restraints" || peMeta(e).hole)) {
+        off = peOff(ST, r) || off;
+        return false;
+      }
+      return true;
+    });
+    log(
+      "Barrier Burst",
+      "Everything Binding or Penetrating is forced off · " + (bp ? bp.txt : "−" + c + " Mana") + off
+    );
+    commit();
+  },
+  goto(el) {
+    const id = el.dataset.sec;
+    openSec(ST, id);
+    commit();
+    const d = $('[data-sec="' + id + '"]');
+    if (d) d.scrollIntoView({ behavior: "smooth", block: "start" });
+  },
+  addTab(el) {
+    ST.ui.addTab = el.dataset.k;
+    commit();
+  },
+  addMod(el) {
+    const o = ST[el.dataset.list][+el.dataset.i];
+    const n = ($("#addMod-" + el.dataset.list + "-" + el.dataset.i) || {}).value;
+    if (!o || !n) return;
+    normMods(o);
+    if (o.mods.some(m => m.n === n)) return;
+    const m = Object.assign({ n }, (MODS[n] || {}).defaults || {});
+    o.mods.push(m);
+    commit();
+  },
+  rmMod(el) {
+    const o = ST[el.dataset.list][+el.dataset.i];
+    if (!o) return;
+    normMods(o);
+    const m = o.mods[+el.dataset.j];
+    o.mods.splice(+el.dataset.j, 1);
+    {
+      const R = m && MODS[m.n];
+      if (R && R.removed) R.removed(o, m);
+    }
+    commit();
+  },
+  async addEntry(el) {
+    const kind = el.dataset.k;
+    const P = ST.ui["pick_" + kind];
+    const e = BYKEY[P && P.sel];
+    if (!e) return;
+    const o = { id: uid(), key: e.key, tier: 0, tier2: 0, v: e.v ? e.v[1] : 0, k: {}, c: {}, on: true };
+    const w = reqCheck(e);
+    if (kind === "chars" && e.max) {
+      const lim = ST.chars.filter(
+        x => BYKEY[x.key] && BYKEY[x.key].g === e.g && BYKEY[x.key].s === e.s && BYKEY[x.key].b === e.b
+      ).length;
+      if (lim >= e.max) w.push("group limit " + e.max + " reached");
+    }
+    if (w.length && !(await ask("Add " + e.n + " anyway?\n\n• " + w.join("\n• "), "Add anyway"))) return;
+    if (kind === "chars") ST.chars.push(o);
+    else if (kind === "items") {
+      o.eq = true;
+      o.qty = 1;
+      o.mods = [];
+      ST.items.push(o);
+    } else {
+      ST.traits.push(o);
+      if (e.b === "BCTrait") {
+        const g = blessFromTrait(ST, e);
+        if (g) log("Blessing Trait: " + e.n, g);
+      }
+    }
+    implAdvise(e);
+    if (e.b === "Body" && e.n === "Ascension") {
+    }
+    commit();
+  },
+  async rmEntry(el) {
+    const arr = ST[el.dataset.k];
+    const i = +el.dataset.i;
+    const o = arr[i];
+    const e = o && BYKEY[o.key];
+    if (await ask("Remove " + (e ? e.n : "entry") + "?", "Remove")) {
+      const j = arr.indexOf(o);
+      if (j >= 0) arr.splice(j, 1);
+      commit();
+      if (el.dataset.k === "chars") lockSweep("Removed " + (e ? e.n : "entry") + ".");
+    }
+  },
+  mvEntry(el) {
+    const arr = ST[el.dataset.k],
+      i = +el.dataset.i,
+      j = i + +el.dataset.d;
+    if (j < 0 || j >= arr.length) return;
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+    commit();
+  },
+  kset(el) {
+    const o = ST[el.dataset.list][+el.dataset.i];
+    o.k = o.k || {};
+    o.k[+el.dataset.j] = +el.value || 0;
+    commit();
+  },
+  ctog(el) {
+    const o = ST[el.dataset.list][+el.dataset.i];
+    o.c = o.c || {};
+    o.c[el.dataset.label] = el.checked;
+    commit();
+  },
+  // dropping an item on purpose: 0 AP; it lies on the ground at their Position, where anyone there can pick it up (worn
+  // Apparel counts as worn clothing: take it off first)
+  dropOwn(el) {
+    const o = ST.items[+el.dataset.i];
+    if (!o || o.dropped) return;
+    const e = BYKEY[o.key];
+    if (o.eq && e && e.g === "Apparel") {
+      note("Take it off first: worn Apparel can't be dropped.");
+      return;
+    }
+    const n = itemName(o),
+      where = itemDrop(ST, o, "dropped by " + tabName(ST));
+    log("Dropped " + n, "0 AP" + (where ? " · on the ground" + where : " · marked dropped (no Position)"));
+    commit();
+  },
+  pickUp(el) {
+    const o = ST.items[+el.dataset.i];
+    o.dropped = false;
+    o.eq = true;
+    itemEvent(ST, o, "equip");
+    if (auto("equipAP") && ST.cur.inBattle && !regRule(ST, "quickRetrieval")) {
+      const c = regRule(ST, "quickDraw") ? 0 : 1;
+      if (c) {
+        ST.cur.ap = Math.max(0, ST.cur.ap - c);
+        log("Picked up " + (o.label || BYKEY[o.key].n), "−1 AP");
+      }
+    }
+    commit();
+  },
+  traitTab(el) {
+    ST.ui.traitTab = el.dataset.k;
+    commit();
+  },
+  async addBC() {
+    const P = ST.ui.pick_bc;
+    const e = BYKEY[P.sel];
+    if (!e) return;
+    if (
+      ST.bc.some(o => o.loc === P.loc && BYKEY[o.key] && BYKEY[o.key].b !== e.b) &&
+      !(await ask(
+        "That location already holds a " +
+          (e.b === "Curse" ? "Blessing" : "Curse") +
+          ". A Curse cannot be placed on a Blessing (it must corrupt it). Place anyway?",
+        "Place anyway"
+      ))
+    )
+      return;
+    const e2 = e.b === "Blessing" && P.sel2 && BYKEY[P.sel2];
+    const s1 = e2 && !TABS.some(t => regBoost(t, "generousFull")) ? fl((+P.str || 0) / 2) : +P.str || 0;
+    ST.bc.push({ id: uid(), key: e.key, str: s1, temp: s1, loc: P.loc, tier: 0, c: {}, k: {}, v: e.v ? e.v[1] : 0 });
+    if (e.b === "Blessing") {
+      const c = corrEvent(ST, -2, "blessed");
+      if (c) log("Corruption", c.slice(3));
+    }
+    if (e2) {
+      ST.bc.push({
+        id: uid(),
+        key: e2.key,
+        str: s1,
+        temp: s1,
+        loc: P.loc,
+        tier: 0,
+        c: {},
+        k: {},
+        v: e2.v ? e2.v[1] : 0
+      });
+      P.sel2 = "";
+    }
+    implAdvise(e2 && implOf(e2) && !implOf(e) ? e2 : e);
+    log(
+      (e.b === "Curse" ? "Cursed" : "Blessed") + ": " + e.n + (e2 ? " and " + e2.n + " (Generous Split)" : ""),
+      "Strength " + s1 + " on " + P.loc
+    );
+    commit();
+  },
+  addFavored() {
+    const e = BYKEY[ST.ui.pick_bc.sel];
+    if (e && e.b === "Curse") {
+      ST.favored = (ST.favored ? ST.favored + "\n" : "") + e.n;
+      commit();
+    }
+  },
+  async resistCurse(el) {
+    const o = ST.bc[+el.dataset.i];
+    const e = BYKEY[o.key];
+    const loc = (BC_LOCS.find(x => x[0] === o.loc) || [0, 0])[1];
+    const z = C.g("RES", "CUR");
+    const r = rnd(C.dice.RES || 100);
+    const tot = clamp(fl(r * C.rolls.RES.factor) + C.rolls.RES.add + z.add + loc, 1, C.dice.cap || 100);
+    const str = e.b === "Curse" ? o.str : +(await askText("Strength of the incoming Curse?", "50")) || 0;
+    const ok = tot >= str;
+    if (e.b === "Blessing" && !ok) {
+      const drop = regReduce("blessingDrop", ST, 10, o);
+      o.temp = Math.max(0, (o.temp ?? o.str) - drop);
+    }
+    log(
+      "Resistance vs " + (e.b === "Curse" ? e.n : "Curse on " + o.loc),
+      "d" +
+        (C.dice.RES || 100) +
+        "=" +
+        r +
+        " → " +
+        tot +
+        " vs Strength " +
+        str +
+        (ok ? " ✓ resisted" : " ✕ failed") +
+        (e.b === "Blessing" && !ok ? " · " + e.n + " weakened to " + o.temp : ""),
+      [rollBreakdown(C.rolls.RES.list), z.add ? "vs Curse " + sgn(z.add) : "", "location " + o.loc + " " + sgn(loc)]
+        .filter(Boolean)
+        .join("\n")
+    );
+    commit();
+  },
+  awardEP() {
+    const n = +$("#epPick").value || 0,
+      g = n > 0 ? regReduce("epGain", ST, n) : n;
+    ST.lvl.ep = (ST.lvl.ep | 0) + g;
+    if (g !== n) log("EP", "+" + g + " (of " + n + ")");
+    commit();
+  },
+  levelUp() {
+    if (ST.lvl.ep < C.epNeed) return;
+    ST.lvl.ep -= C.epNeed;
+    ST.lvl.level++;
+    log("Level up!", "Now level " + ST.lvl.level + ". Choose the upgrade in section 1.");
+    commit();
+  },
+  ejaculate(el) {
+    if (auto("corrTrack")) ST.cur.orgBattle = 1;
+    if (el.dataset.k === "Forced") PROMPT_FN.ejacForced(-1);
+    else {
+      {
+        const ch = cumHook(ST, true);
+        if (ch) log("Semen", ch.slice(3));
+      }
+      {
+        const iv = invigCum(ST, false, 0);
+        if (iv) log("Invigorating Cum", iv);
+      }
+      {
+        const be = bcEjac(ST, false);
+        if (be) log("Curses", be);
+      }
+      const b = ST.cur.pp;
+      ST.cur.pp = Math.max(0, ST.cur.pp - 800);
+      ST.ejac.refractory = refractoryTurns(ST);
+      ST.ejac.consec = 0;
+      ST.ejac.delays = 0;
+      ST.orgasms++;
+      log("Willing Ejaculation", "PP " + b + " → " + ST.cur.pp, "", "orgasm");
+      PROMPT_FN.askDrop();
+    }
+    commit();
+  },
+  // Masturbation (Base Mechanics): 1 AP, a Lewd Roll on a chosen part not under Armor; no Sensitivity Roll unless forced; at 1000 PP
+  // it brings an Orgasm (Pussy / Ass) without the negative effects, and a Cock rolls the Willing Ejaculation chance
+  masturbate() {
+    const z = ST.roll.zone || "P",
+      cp = ZONE_PART[z];
+    if (
+      cp &&
+      (ST.clothes || []).some(c => c.eq !== false && c.layer === "Armor" && c.parts && c.parts[cp] && effCd(c, cp) > 0)
+    ) {
+      note("That body part is covered by an Armor Piece.");
+      return;
+    }
+    if (inBattle() && ST.cur.ap < 1) {
+      note("Needs 1 AP.");
+      return;
+    }
+    if (inBattle()) ST.cur.ap--;
+    const d = C.dice.LEW || 10,
+      raw = rnd(d);
+    let t = "Lewd Roll " + raw + " (d" + d + ") on their " + (ZONENAME[z] || z);
+    if ((z === "P" || z === "A") && ST.cur.pp >= 1000) {
+      climax();
+      t += " · Orgasm (PP −800, no negative effects)";
+    } else if (z === "CK" && !(ST.ejac.refractory > 0)) {
+      const hit = raw > d * 0.8;
+      if (hit)
+        prompt_(
+          "Willing Ejaculation",
+          "Masturbating: roll " + raw + " is in the top 20 %. Ejaculate, or Delay it for 0 AP.",
+          [
+            { label: "Ejaculate", fn: "willingEjac", cls: "primary" },
+            { label: "Delay (0 AP)", fn: "willingDelay" }
+          ]
+        );
+      t += hit ? " · Willing Ejaculation chance" : "";
+    }
+    log("Masturbation", t + (inBattle() ? " (1 AP)" : ""));
+    commit();
+  },
+  // expose one's own Breasts, Ass or Genitalia without unequipping (1 AP in battle), or cover them again (1 AP; the clothing needs 1+ CD)
+  exposeSelf(el) {
+    const cp = el.dataset.p,
+      on = el.dataset.v === "1";
+    if (inBattle() && ST.cur.ap < 1) {
+      note("Needs 1 AP.");
+      return;
+    }
+    const L = (ST.clothes || []).filter(c => c.eq !== false && c.parts && c.parts[cp] && c.layer !== "Armor");
+    if (!on && !L.some(c => effCd(c, cp) > 0)) {
+      note("Nothing with CD left to cover it.");
+      return;
+    }
+    L.forEach(c => {
+      if (on) c.parts[cp].disp = true;
+      else delete c.parts[cp].disp;
+    });
+    if (inBattle()) ST.cur.ap--;
+    log(on ? "Exposed" : "Covered again", cp + (inBattle() ? " (1 AP)" : ""));
+    commit();
+  },
+  delayEjac() {
+    const mx = regRule(ST, "longEjacDelay") ? 6 : 3;
+    if (regRule(ST, "noEjacDelay")) {
+      note("Firehose: Ejaculation cannot be delayed.");
+      return;
+    }
+    if (ST.ejac.delays >= mx) {
+      note("No delays left.");
+      return;
+    }
+    ST.ejac.delays++;
+    log("Ejaculation delayed", ST.ejac.delays + "/" + mx);
+    commit();
+  },
+  saves() {
+    openSaves();
+  },
+  dupOnce() {
+    ACT.tabDup();
+    $("#modal").hidden = true;
+    showConfirm("Copy added", tabName(ST) + " opened in a new tab");
+  },
+  exportJSON() {
+    download(
+      (ST.id.name || "character").replace(/[^\w-]+/g, "_") + ".json",
+      JSON.stringify(Object.assign({ cc: APP.name + " v" + APP.version }, ST), null, 1),
+      "application/json"
+    );
+  },
+  showVersion() {
+    $("#modal").innerHTML =
+      `<div class="box"><h3 style="margin-top:0">${esc(APP.name)} <span class="muted">v${esc(APP.version)}</span></h3>${APP.changelog.map(c => `<div style="margin-top:8px"><b>v${esc(c.v)}</b> <span class="muted small">${esc(c.date || "")}</span><ul class="small" style="margin:4px 0 0 18px;padding:0">${c.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>`).join("")}<div class="flex" style="margin-top:12px"><button data-a="closeModal" style="margin-left:auto">Close</button></div></div>`;
+    $("#modal").hidden = false;
+  },
+  importJSON() {
+    const inp = document.createElement("input");
+    inp.type = "file";
+    inp.accept = ".json,application/json";
+    inp.onchange = () => {
+      const f = inp.files[0];
+      if (f) f.text().then(importChars, e => note("Could not read that file: " + e.message));
+    };
+    inp.click();
+  },
+  copyRaw() {
+    const t = rawSheet();
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject())
+      .then(
+        () => log("Raw sheet copied", ""),
+        () => {
+          const ta = $("#rawOut");
+          ta.select();
+          document.execCommand("copy");
+        }
+      )
+      .finally(() => commit());
+  },
+  dlRaw() {
+    download((ST.id.name || "character").replace(/[^\w-]+/g, "_") + ".txt", rawSheet(), "text/plain");
+  },
+  printSheet() {
+    window.print();
+  },
+  closeModal() {
+    $("#modal").hidden = true;
+  },
+  async saveAs() {
+    const n = await askText("Save this character as:", ST.id.name || "Character");
+    if (!n) {
+      openSaves();
+      return;
+    }
+    const all = loadAll();
+    all.slots = all.slots || {};
+    all.slots[n] = JSON.parse(JSON.stringify(ST));
+    saveAll(all);
+    openSaves();
+  },
+  async loadSlot(el) {
+    const all = loadAll();
+    const s = all.slots && all.slots[el.dataset.n];
+    if (!s) return;
+    if (await ask("Open " + el.dataset.n + " in a new tab?", "Open")) {
+      openTab(JSON.parse(JSON.stringify(s)));
+      encNormalize();
+      importGroup(ST);
+      $("#modal").hidden = true;
+      commit();
+    } else openSaves();
+  },
+  async delSlot(el) {
+    if (!(await ask("Delete saved character " + el.dataset.n + "?", "Delete"))) {
+      openSaves();
+      return;
+    }
+    const all = loadAll();
+    delete all.slots[el.dataset.n];
+    saveAll(all);
+    openSaves();
+  },
+  async newChar() {
+    openTab(newState());
+    $("#modal").hidden = true;
+    commit();
+  }
+};
+function openSaves() {
+  const all = loadAll();
+  const slots = Object.keys(all.slots || {});
+  $("#modal").innerHTML =
+    `<div class="box"><h3 style="margin-top:0">Characters</h3><p class="small muted">Every open tab autosaves in this browser. The compendium below keeps saved characters after their tab is closed: save the current one with Save current as…, and importing a JSON file saves every character in it here (you choose whether to open them in tabs too). Loading one adds a new tab.</p>
+  <div class="flex"><button class="primary" data-a="saveAs">Save current as…</button><button data-a="newChar">New character</button><button data-a="dupOnce" title="Open one copy of the current character in a new tab">Add a copy of ${esc(tabName(ST) || "this character")}</button><button data-a="closeModal" style="margin-left:auto">Close</button></div>
+  <div class="flex" style="margin-top:8px"><span class="small muted">Files:</span><button class="sm" data-a="exportJSON" title="This character as a .json file">Export character</button><button class="sm" data-a="exportEncounter" title="Every open tab in one file; Import opens them all again">Export all tabs</button><button class="sm" data-a="clOpen" title="Every character's combat log in one file, in the order things happened">Export combat log</button><button class="sm" data-a="importJSON" title="Save the characters in a .json file to the compendium, and open them in new tabs if you like">Import from file</button></div>
+  <div class="small" style="margin-top:10px"><b>Compendium</b> <span class="muted">(saved characters)</span></div><table style="margin-top:4px">${slots.map(n => `<tr><td>${esc(n)}</td><td class="num"><button class="sm" data-a="loadSlot" data-n="${esc(n)}">Load</button> <button class="sm danger" data-a="delSlot" data-n="${esc(n)}">Delete</button></td></tr>`).join("") || '<tr><td class="muted">No saved slots yet.</td></tr>'}</table>${examplesHTML()}</div>`;
+  $("#modal").hidden = false;
+}
+// Import from file: every character in it is saved to the compendium (the saved slots; same uid → that slot is updated), then
+// opened in new tabs if the user wants. New tabs join a group by type (IMPORT_GROUP) unless the file is an encounter that keeps its own groups.
+function slotPut(s) {
+  const all = loadAll();
+  all.slots = all.slots || {};
+  const c = migrate(JSON.parse(JSON.stringify(s)));
+  delete c.cc;
+  c.incoming = [];
+  const base = (c.id.name || "Character").trim() || "Character";
+  let n = base,
+    k = 2;
+  while (all.slots[n] && all.slots[n].uid !== c.uid) n = base + " (" + k++ + ")";
+  all.slots[n] = c;
+  saveAll(all);
+  return (loadAll().slots || {})[n] ? n : "";
+}
+// a new tab joins Group 1 (Heroines), 2 (Enemies, Villains) or 3 (Distinguished); with fewer groups open it keeps its own new group
+const IMPORT_GROUP = { Heroine: 0, Enemy: 1, Villain: 1, Distinguished: 2 };
+function importGroup(st) {
+  const i = IMPORT_GROUP[st.id.type],
+    me = TAB_ID(st),
+    g = groupOf(st),
+    t = i == null ? null : ENC.groups[i];
+  if (!g || !t || t === g) return;
+  g.members = g.members.filter(m => m !== me);
+  t.members.push(me);
+  encNormalize();
+}
+async function importChars(t) {
+  let d, L;
+  try {
+    d = JSON.parse(t);
+    L = (Array.isArray(d) ? d : d && Array.isArray(d.tabs) ? d.tabs : [d]).filter(
+      s => s && typeof s === "object" && s.id
+    );
+    if (!L.length) throw new Error("there are no characters in it");
+  } catch (e) {
+    note("Could not read that file: " + e.message);
+    return;
+  }
+  const ok = L.map(slotPut).filter(Boolean),
+    one = L.length === 1;
+  const msg = [
+    ok.length
+      ? (one ? ok[0] + " was saved" : ok.length + " characters were saved") +
+        " to the compendium (Characters → Compendium):\n• " +
+        ok.join("\n• ")
+      : "",
+    ok.length < L.length
+      ? L.length -
+        ok.length +
+        " could not be saved (the browser's storage is full or blocked); they can still be opened in tabs."
+      : "",
+    "Open " + (one ? "it" : "them") + " in new tabs too?"
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+  if (!(await dlg(msg, { ok: one ? "Open in a new tab" : "Open in new tabs", cancel: "Compendium only" }))) {
+    openSaves();
+    return;
+  }
+  const before = L.map(s => s.uid);
+  L.forEach(x => openTab(x, true));
+  encNormalize();
+  if (d && d.enc && L.every((s, i) => !before[i] || TABS.some(t => t.uid === before[i]))) {
+    const ids = new Set(before);
+    ENC.groups = ENC.groups.filter(g => !g.members.some(m => ids.has(m))).concat(d.enc.groups || []);
+    Object.assign(ENC.rel, d.enc.rel || {});
+  } else {
+    const opened = TABS.slice(-L.length);
+    opened
+      .slice()
+      .sort((a, b) => (IMPORT_GROUP[a.id.type] ?? 9) - (IMPORT_GROUP[b.id.type] ?? 9))
+      .forEach(importGroup);
+  }
+  $("#modal").hidden = true;
+  commit();
+}
+function download(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    URL.revokeObjectURL(a.href);
+    a.remove();
+  }, 500);
+}
+
+document.addEventListener("click", ev => {
+  const ct = ev.target.closest("h4.ctitle");
+  if (ct && !ev.target.closest("button,input,select,textarea,label,a,[data-tip]")) {
+    const card = ct.parentElement;
+    const k = card.dataset.ckey;
+    ST.ui.cc = ST.ui.cc || {};
+    ST.ui.cc[k] = !card.classList.contains("collapsed");
+    card.classList.toggle("collapsed", ST.ui.cc[k]);
+    persist();
+    return;
+  }
+  const el = ev.target.closest("[data-a]");
+  if (!el || el.dataset.ev === "change" || el.tagName === "DETAILS") return;
+  if (el.closest("summary") && el.tagName === "BUTTON") ev.preventDefault();
+  const f = ACT[el.dataset.a];
+  if (f) f(el, ev);
+});
+document.addEventListener("change", ev => {
+  const el = ev.target;
+  if (el.dataset.bind) {
+    const sm = el.dataset.bind.match(/^clothes\.(\d+)\.mods\.\d+\.style$/);
+    let full = null;
+    if (sm) {
+      const c = ST.clothes[+sm[1]];
+      full = {};
+      for (const p in c.parts) full[p] = effCd(c, p) >= effMax(c, p);
+    }
+    const v = parseVal(el);
+    setPath(el.dataset.bind, v);
+    if (full) {
+      const c = ST.clothes[+sm[1]];
+      c.style = v;
+      for (const p in c.parts) if (full[p]) c.parts[p].cd = effMax(c, p);
+    }
+    afterBind(el.dataset.bind, v);
+    commit();
+    return;
+  }
+  if (el.dataset.a && el.dataset.ev === "change") {
+    const f = ACT[el.dataset.a];
+    if (f) f(el, ev);
+  }
+});
+document.addEventListener(
+  "toggle",
+  ev => {
+    const d = ev.target;
+    if (!(d instanceof HTMLDetailsElement)) return;
+    const pn = d.closest(".pane[data-pane]");
+    const S0 = (pn && tabOf(pn.dataset.pane)) || ST;
+    if (d.dataset.sec) {
+      if (d.dataset.sec === "s0") TABS.forEach(t => (openOf(t).s0 = d.open));
+      else openOf(S0)[d.dataset.sec] = d.open;
+      persist();
+    } else if (d.dataset.a === "sensOpen") {
+      S0.ui.sensOpen = d.open;
+      persist();
+    } else if (d.dataset.a === "rollMore") {
+      S0.ui.rollMore = d.open;
+      persist();
+    } else if (d.dataset.a === "clLine") {
+      (S0.ui.clLine = S0.ui.clLine || {})[d.dataset.id] = d.open;
+      persist();
+    } else if (d.dataset.a === "logToggle") {
+      if (layoutOn()) S0.ui.logOpenSplit = d.open;
+      else S0.ui.logOpen1 = d.open;
+      persist();
+    } else if (d.dataset.a === "clothOpen") {
+      S0.ui.clothOpen = d.open;
+      persist();
+    } else if (d.dataset.a === "cyCat") {
+      S0.ui["cyc_" + d.dataset.cat] = d.open;
+      persist();
+    }
+  },
+  true
+);
+const tipEl = $("#tip");
+document.addEventListener("mouseover", ev => {
+  const el = ev.target.closest("[data-tip]");
+  if (!el || !TIPS[el.dataset.tip]) {
+    tipEl.style.display = "none";
+    return;
+  }
+  tipEl.innerHTML = TIPS[el.dataset.tip];
+  tipEl.style.display = "block";
+});
+document.addEventListener("mousemove", ev => {
+  if (tipEl.style.display !== "block") return;
+  const w = tipEl.offsetWidth,
+    h = tipEl.offsetHeight;
+  let x = ev.clientX + 14,
+    y = ev.clientY + 14;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = ev.clientY - h - 14;
+  tipEl.style.left = Math.max(4, x) + "px";
+  tipEl.style.top = Math.max(4, y) + "px";
+});
+document.addEventListener("mouseout", ev => {
+  if (!ev.relatedTarget || !ev.relatedTarget.closest || !ev.relatedTarget.closest("[data-tip]"))
+    tipEl.style.display = "none";
+});
+$("#modal").addEventListener("click", ev => {
+  if (ev.target.id === "modal") $("#modal").hidden = true;
+});
+
+// ======================= BOOT =======================
+(function boot() {
+  const all = loadAll();
+  TABS = (all.tabs && all.tabs.length ? all.tabs : [all.current || newState()]).map(migrate);
+  const ids = new Set();
+  TABS.forEach(s => {
+    if (ids.has(s.uid)) s.uid = uid();
+    ids.add(s.uid);
+  });
+  ST = TABS[clamp(all.active | 0, 0, TABS.length - 1)];
+  ENC = all.enc || { groups: [], rel: {} };
+  Object.assign(AUTO, all.auto || {});
+  Object.assign(LAYOUT, all.layout || {});
+  try {
+    render();
+  } catch (err) {
+    console.error(err);
+    document.getElementById("app").innerHTML =
+      '<div class="card"><b>Something went wrong loading the saved character.</b><pre>' +
+      esc(err.stack || err) +
+      "</pre><button onclick=\"localStorage.removeItem('" +
+      SAVEKEY +
+      "');location.reload()\">Reset saved data</button></div>";
+  }
+})();
+
+// Base Mechanics: damage to worn clothing first depletes SP, and damage beyond SP is still fully blocked.
+// Styles with noSP ignore SP; spX multiplies damage to SP (reg/styles.js). "Bypass SP" (ST.ui.hitDirect) sends the hit straight to CD.
+function hitCloth(c, part, amt) {
+  const sty = styleOf(c);
+  let msg;
+  const ip = ipState(ST);
+  if (ip.pro.has("Clothing")) amt = fl(amt / 2);
+  if (ip.bad.has("Clothing")) amt *= 2;
+  const SR_ = styleRec(sty);
+  if (ST.cur.sp > 0 && !SR_.noSP && !ST.ui.hitDirect) {
+    const d = SR_.spX ? amt * SR_.spX : amt,
+      b = ST.cur.sp;
+    ST.cur.sp = Math.max(0, ST.cur.sp - d);
+    msg =
+      c.name +
+      " (" +
+      part +
+      "): SP " +
+      b +
+      "→" +
+      ST.cur.sp +
+      " absorbed the hit" +
+      (SR_.spX ? " (" + sty + ": ×" + SR_.spX + ")" : "") +
+      ", CD unchanged" +
+      fauxPas(b - ST.cur.sp);
+    log("Clothing hit", msg);
+  } else {
+    const b = effCd(c, part);
+    c.parts[part].cd = Math.max(0, b - amt);
+    msg =
+      c.name +
+      " (" +
+      part +
+      "): CD " +
+      b +
+      "→" +
+      c.parts[part].cd +
+      (c.parts[part].cd === 0 ? " (destroyed, next layer exposed)" : "");
+    log("Clothing damaged", msg);
+  }
+  ST.ui.lastHit = msg;
+}
+
+// ---- binding, applied Pacification Equipment, Gemstone Host & R.A.P.E actions
+// a hold that needs several successful Escapes in the same turn (st.cur.simEsc = {by, need, label}: Full Nelson / Mating Press, a coil):
+// a success on a part it holds counts; when enough different parts succeed in one turn, every part it holds is freed. true = handled
+function simEscHit(st, part) {
+  const s = st.cur.simEsc,
+    b = (st.boundBy || {})[part];
+  if (!s || !b || b.by !== s.by) return false;
+  if (s.turn !== st.cur.turn) {
+    s.turn = st.cur.turn;
+    s.got = [];
+  }
+  if (!s.got.includes(part)) s.got.push(part);
+  const held = Object.keys(st.bound).filter(p => st.bound[p] && (st.boundBy || {})[p] && st.boundBy[p].by === s.by),
+    need = Math.min(s.need, held.length);
+  if (s.got.length < need) {
+    st.cur._simTxt = s.label + ": " + s.got.length + " of " + need + " Escapes this turn (all in the same turn)";
+    return true;
+  }
+  held.forEach(p => {
+    st.bound[p] = false;
+    delete (st.boundStr || {})[p];
+    delete st.boundBy[p];
+  });
+  delete st.cur.simEsc;
+  st.temps = st.temps.filter(e => !(e.flags && e.flags.simHold));
+  st.cur._simTxt = s.label + ": " + need + " Escapes in one turn, " + held.join(", ") + " freed";
+  return true;
+}
+function escapeRoll(part) {
+  const R = ST.roll;
+  const prev = R.lastC;
+  const indo = regRule(ST, "indomitable");
+  if (indo && C.dice.disabled.has("ESC")) {
+    log("✕ Escape disabled", "Indomitable: Resistance can't stand in for it");
+    return null;
+  }
+  R.type = indo ? "RES" : "ESC";
+  R._escRes = indo ? 1 : 0;
+  if (part && C.parts.some(p => p.n === part)) R.part = part;
+  doCombatRoll();
+  delete R._escRes;
+  return R.lastC !== prev ? R.lastC.total : null;
+}
+function unbindIfFree(part) {
+  if (!part || !ST.bound[part]) return;
+  const still = peActive().some(r => r.part === part && BYKEY[r.key].s === "Restraints");
+  if (!still && !((ST.boundStr || {})[part] > 0)) ST.bound[part] = false;
+}
+Object.assign(PROMPT_FN, {
+  landedYes(a) {
+    if (!a) return;
+    const t = landedHooks(ST, null, a, a.dmg | 0);
+    log("Landed: " + a.label, t ? t.slice(3) : "no on-hit effects");
+    if (["ATT", "CUR", "VIO"].includes(a.type) && regRule(ST, "sadist") && !(ST.ejac.refractory > 0))
+      prompt_(
+        "Sadist",
+        "Your " +
+          a.label +
+          " landed: you may make one extra Lewd or Violate Roll for a Willing Ejaculation regardless of PP.",
+        [{ label: "OK", fn: "none" }]
+      );
+  },
+  gemLust(s) {
+    const R = ST.roll,
+      prev = R.lastC;
+    R.type = "RES";
+    doCombatRoll();
+    if (R.lastC === prev) return;
+    const t = R.lastC.total;
+    if (t >= s) log("Gemstone lust check passed", t + " ≥ " + s);
+    else PROMPT_FN.gemFail(t, s);
+  },
+  gemPass() {
+    log("Gemstone lust check passed", "");
+  },
+  gemFail(t, s) {
+    log(
+      "Gemstone lust check FAILED",
+      (t != null ? t + " < " + s + ". " : "") +
+        "Lost to lust: submit to another character, rape opponents and allies alike, or spend the whole turn masturbating.",
+      "",
+      "orgasm"
+    );
+  }
+});
+Object.assign(ACT, {
+  escBound(el) {
+    escapeRoll(el.dataset.p);
+    commit();
+  },
+  boundFill() {
+    const gb = ST.ui.grBPD;
+    if (gb === "" || gb == null) return;
+    const v = 50 + (+gb - C.stats.BPD);
+    ST.boundStr = ST.boundStr || {};
+    Object.keys(ST.bound)
+      .filter(p => ST.bound[p] && !(ST.boundStr[p] > 0))
+      .forEach(p => (ST.boundStr[p] = v));
+    commit();
+  },
+  peAdd() {
+    const P = ST.ui.pePick || {};
+    const e = BYKEY[P.key];
+    if (!e) return;
+    if (peBlock(e)) {
+      commit();
+      return;
+    }
+    const M = peMeta(e);
+    const part = P.part || peDefaultPart(e, M);
+    ST.peApplied = ST.peApplied || [];
+    ST.peApplied.push({
+      id: uid(),
+      key: e.key,
+      part,
+      str: M.str,
+      od: M.od,
+      odMax: M.od,
+      stage: 0,
+      dis: false,
+      by: P.by || ""
+    });
+    const px = peEvent(ST, ST.peApplied[ST.peApplied.length - 1], "placed");
+    implAdvise(e);
+    {
+      const by = P.by && tabOf(P.by),
+        r = ST.peApplied[ST.peApplied.length - 1];
+      if (by) {
+        const init = M.init || "";
+        peAddHook(r, by, init);
+      }
+    }
+    log(
+      "Pacification Equipment applied",
+      e.n + " → " + part + (M.str ? " (Roll Strength " + M.str + ")" : "") + (px ? " · " + px : "")
+    );
+    commit();
+  },
+  peRm(el) {
+    const r = ST.peApplied[+el.dataset.j];
+    if (!r) return;
+    if (r.locked) {
+      note("Locked with a Special Key: unlock it first (or Escape).");
+      return;
+    }
+    ST.peApplied.splice(+el.dataset.j, 1);
+    peEvent(ST, r, "removed");
+    const e = BYKEY[r.key];
+    const h = r.part === "Mouth" ? "Oral" : r.part;
+    if (e && peMeta(e).hole && h in ST.pen) ST.pen[h] = 0;
+    log("Pacification Equipment removed", (e ? e.n : "?") + " from " + r.part + peOff(ST, r));
+    commit();
+  },
+  peEscape(el) {
+    const r = ST.peApplied[+el.dataset.j];
+    if (!r) return;
+    const e = BYKEY[r.key];
+    const t = escapeRoll(r.part);
+    if (t == null) {
+      commit();
+      return;
+    }
+    const str = peStr(r);
+    // applied.escNeed: how many successful Escapes it needs within one turn (Bodysack, Titanium Carbon Fiber Net)
+    {
+      const RA = (REGS[e.n] || {}).applied,
+        need = RA && typeof RA.escNeed === "function" ? RA.escNeed(ST, r) | 0 : 1;
+      if (t >= str && need > 1) {
+        if (r.escTurn !== ST.cur.turn) {
+          r.escTurn = ST.cur.turn;
+          r.escHits = 0;
+        }
+        r.escHits++;
+        if (r.escHits < need) {
+          log(
+            "Escape " + r.escHits + " of " + need + ": " + e.n,
+            t + " ≥ " + str + ": " + (need - r.escHits) + " more this turn"
+          );
+          commit();
+          return;
+        }
+      }
+    }
+    if (t >= str) {
+      r.locked = false;
+      if (e.s === "Restraints") {
+        ST.peApplied.splice(+el.dataset.j, 1);
+        peEvent(ST, r, "removed");
+        log(
+          "Escaped " + e.n,
+          t +
+            " ≥ " +
+            str +
+            ": removed (no AP needed)" +
+            peOff(ST, r) +
+            (ST.bound[r.part] ? ". Untick Bound on " + r.part + " if nothing else holds it" : "")
+        );
+      } else {
+        r.dis = true;
+        log("Escaped " + e.n, t + " ≥ " + str + ": disabled; spend AP to unequip it");
+      }
+    } else {
+      const x = peEvent(ST, r, "escapeFail");
+      log("Failed to escape " + e.n, t + " < " + str + (x ? " · " + x : ""));
+    }
+    commit();
+  },
+  gemXfer(el) {
+    const o = ST.chars[+el.dataset.i];
+    const g = gemState(ST);
+    if (!g) return;
+    const amt = +(($("#gemAmt-" + el.dataset.i) || {}).value || 0);
+    if (g.A.od <= 0) {
+      note("The gemstone's OD is 0: it holds no Mana.");
+      return;
+    }
+    if (el.dataset.d === "out") {
+      const n = Math.min(amt || g.A.mm | 0, g.A.mm | 0);
+      g.A.mm -= n;
+      ST.cur.mm += n;
+      log("Gemstone Mana absorbed", "+" + n + " Mana (0 AP)");
+    } else {
+      if (!regRule(ST, "gemTransfer")) {
+        note("Only characters with Energy Blast or Dedicated Warrior can transfer Mana into their gemstone.");
+        return;
+      }
+      const n = Math.min(amt, ST.cur.mm, g.S.mm - (g.A.mm | 0));
+      if (n <= 0) return;
+      ST.cur.mm -= n;
+      g.A.mm = (g.A.mm | 0) + n;
+      if (ST.cur.ap > 0) ST.cur.ap--;
+      log("Mana transferred to gemstone", n + " Mana · −1 AP");
+    }
+    commit();
+  },
+  gemOD(el) {
+    const g = gemState(ST);
+    if (!g) return;
+    const amt = +(($("#gemAmt-" + el.dataset.i) || {}).value || 0);
+    if (!amt) return;
+    const b = g.A.od;
+    g.A.od = Math.max(0, b - amt);
+    if (!g.A.od) g.A.mm = 0;
+    log("Gemstone damaged", "OD " + b + "→" + g.A.od + (g.A.od ? "" : " · Mana, MR and damage bonus lost"));
+    commit();
+  },
+  gemFull() {
+    const g = gemState(ST);
+    if (!g) return;
+    g.A.od = g.S.od;
+    g.A.mm = g.S.mm;
+    log("Gemstone restored", "OD " + g.S.od + " · Mana " + g.S.mm);
+    commit();
+  },
+  gemLustNow() {
+    gemLustPrompt("manual check");
+    commit();
+  },
+  rapeAdd(el) {
+    const o = ST.chars[+el.dataset.i];
+    const A = advOf(o, BYKEY[o.key]);
+    (A.integ = A.integ || []).push({ key: "", part: "" });
+    commit();
+  },
+  rapeRm(el) {
+    const o = ST.chars[+el.dataset.i];
+    const A = advOf(o, BYKEY[o.key]);
+    (A.integ || []).splice(+el.dataset.j, 1);
+    commit();
+  },
+  rapeHit(el) {
+    const n = +el.dataset.n;
+    ST.temps.push({
+      id: uid(),
+      name: n === 2 ? "Flight disrupted" : "Levitation disrupted",
+      src: "R.A.P.E movement",
+      mods: {},
+      dis: ["EVA"],
+      turns: n
+    });
+    log(
+      "Propulsion disrupted",
+      (n === 2 ? "Flight" : "Levitation") + " and Evasion disabled for " + n + " turn" + (n > 1 ? "s" : "")
+    );
+    commit();
+  }
+});
+
+function clothEnforce(i, why) {
+  const c = ST.clothes[i];
+  if (!c) return;
+  {
+    const no = c.eq !== false && clothDeny(ST, c);
+    if (no) {
+      c.eq = false;
+      note(c.name + (why === "add" ? " was added but isn't worn: " : " can't be worn: ") + no + ".");
+      return;
+    }
+  }
+  const k = clothConflict(c, ST.clothes);
+  if (!k) return;
+  c.eq = false;
+  const slot = clothSlotName(c, k.parts);
+  note(
+    (why === "add"
+      ? c.name + " was added but isn't worn: "
+      : why === "change"
+        ? c.name + " was taken off: "
+        : "Can't wear " + c.name + ": ") +
+      k.other.name +
+      " already occupies " +
+      slot +
+      ". Take it off first."
+  );
+}
+
+Object.assign(
+  ACT,
+  ENC_ACT,
+  REACT_ACT,
+  COMPACT_ACT,
+  ABIL_ACT,
+  ITEM_ACT,
+  PE_ACT,
+  FX_ACT,
+  SPEC_ACT,
+  TRK_ACT,
+  HOOK_ACT,
+  BC_ACT
+);
+Object.assign(PROMPT_FN, EXTRA_PROMPT, {
+  pePlace(a) {
+    const T = tabOf(a.t),
+      o = ST.items.find(x => x.id === a.id);
+    if (!T || !o) {
+      log("Place equipment", "no longer possible");
+      return;
+    }
+    log("Place equipment", pePlaceOn(ST, T, o, a));
+  }
+});
+Object.assign(PROMPT_FN, {
+  willingEjac() {
+    ACT.ejaculate({ dataset: { k: "Willing" } });
+  },
+  willingDelay() {
+    ACT.delayEjac();
+  }
+});
+Object.assign(PROMPT_FN, REACT_FN, {
+  escAgain() {
+    ST.cur.escArtist = ST.cur.turn;
+    ST.roll.type = "ESC";
+    doCombatRoll();
+  }
+});
+
+Object.assign(ACT, EX_ACT);
+
+Object.assign(ACT, POS_ACT, FORM_ACT);
+
+Object.assign(ACT, LAYOUT_ACT);
+
+Object.assign(ACT, CLOTHAIM_ACT, {
+  dispAll(el) {
+    const c = ST.clothes[+el.dataset.i];
+    if (!c) return;
+    for (const p in c.parts) {
+      if (el.checked) c.parts[p].disp = true;
+      else delete c.parts[p].disp;
+    }
+    c.displaced = false;
+    log(el.checked ? "Clothing displaced" : "Clothing put back", c.name);
+    commit();
+  }
+});
+
+Object.assign(ACT, HOLD_ACT, GEM_ACT, CLOTH_STORE_ACT);
+
+Object.assign(ACT, {
+  clearDmgMan() {
+    DMG_MAN.forEach(k => delete ST.manual[k]);
+    commit();
+  }
+});

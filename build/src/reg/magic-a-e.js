@@ -1,0 +1,1068 @@
+// ======================= REGISTRY: Magic Traits =======================
+// One REG("Name", { … }) per entry, in alphabetical order. Slots and their arguments: see reg/core.js.
+REG("Accelerate", {
+  spellFx: () => ({
+    mods: { "OFF*": 2, "EVA*": 2 },
+    cancels: ["Decelerate"],
+    flags: { freeMove: 1 },
+    note: "Offensive and Evasion ×2; can move while Threatened / Surrounded"
+  })
+});
+REG("Advanced Puppetry", {
+  ability: {
+    once: "turn",
+    ok: () => (shadowOf(ST) ? "" : "Needs your Shadow"),
+    use: () => {
+      const s = shadowOf(ST);
+      s.id.genitals = "Both";
+      addEffect(s, {
+        name: "Advanced Puppetry",
+        src: tabName(ST),
+        unique: 1,
+        note: "Grows any body parts it needs for Grapple, Lewd and Violate (base use only)"
+      });
+      return "The Shadow reshapes itself";
+    }
+  }
+});
+REG("Aggressive Care", {
+  rules: { aggressiveCare: 1 }
+});
+REG("Amplify", {
+  order: 5,
+  orders: { send: 5.08 },
+  send(st, o, P, t, info) {
+    if (info && info.sr && info.sr.name === "Sticks & Stones") P.amp = 1;
+  }
+});
+REG("Anima", {
+  magicPierce: true,
+  ability: {
+    ok: () =>
+      ST.cur.ap < (hasName(ST, "Inner Flow") ? 1 : 2) && auto("abilityCost")
+        ? "Needs " + (hasName(ST, "Inner Flow") ? 1 : 2) + " AP"
+        : "",
+    ui: () =>
+      sel(
+        "",
+        [
+          ["on", "Imbue (rolls become Resistance Rolls)"],
+          ["off", "Remove the Imbuement"]
+        ],
+        "on",
+        'class="abil-in" data-in="k" style="width:auto"'
+      ),
+    use: i => {
+      if (auto("abilityCost")) ST.cur.ap -= hasName(ST, "Inner Flow") ? 1 : 2;
+      if (i.k === "off") {
+        delete ST.cur.anima;
+        return "Anima removed";
+      }
+      ST.cur.anima = 1;
+      return (
+        "Anima imbued: Spells cost Max HP instead of Mana, Physical Actions 10 Max HP, damage lowers the target's Max HP" +
+        (hasName(ST, "Inner Flow") ? " (Inner Flow: 1 AP)" : "")
+      );
+    }
+  }
+});
+REG("Animate Object", {
+  spell: (t, tier) => {
+    const L = ST.items.filter(o => (o.mods || []).some(m => m && m.n === "Tsukumogami"));
+    if (!L.length) return "needs a Tsukumogami item";
+    const o = L.find(x => x.id === ST.roll.srItem) || L[0];
+    const d = [10, 25, 50, 75, 100][tierN(tier)];
+    const m = newState();
+    m.id.name = "Animated " + itemName(o);
+    m.cur.ap = 1;
+    m.cur.animated = o.id;
+    m.hpMax = { "Main Body": Math.max(1, o.od | 0 || 10) };
+    m.hp = { "Main Body": Math.max(1, o.od | 0 || 10) };
+    spawnTab(m, ST, sideOf(ST));
+    addEffect(m, {
+      name: "Animated Object",
+      src: tabName(ST),
+      dice: { ATT: d, GRA: d, LEW: d, VIO: d, EVA: d, ESC: d, STR: d },
+      flags: { noRes: 1 },
+      note: "1 AP; immune to Resistance / Struggle / Sensitivity effects; d" + d
+    });
+    return itemName(o) + " comes to life (d" + d + ")";
+  }
+});
+REG("Anti-Magic", {
+  // boosted: its Mana cost uses this Spell tier
+  boostTier: "Moderate",
+  spellFx: () => ({
+    flags: { noSpells: 1, immuneMagic: 1 },
+    note: "Immune to Magic (except the listed); can't cast or maintain other Spells"
+  })
+});
+// Combination Traits: which Elementals can share one roll
+const ELEM6 = ["Incendium", "Fulgur", "Glacialis", "Terra", "Ventus", "Nympha"];
+const elemSplit = L => {
+  const pure = L.filter(n => ELEM6.includes(n.replace(/: Pure$/, "")) && /: Pure$/.test(n)),
+    corr = L.filter(n => ELEM6.includes(n.replace(/: Corrupted$/, "")) && /: Corrupted$/.test(n));
+  return { pure, corr, other: L.filter(n => !pure.includes(n) && !corr.includes(n)) };
+};
+// Tri Elemental Mastery / Arc-en-Ciel: up to 3 / 6 of the six, all Pure or all Corrupted
+const elemSet = (L, max) => {
+  const S = elemSplit(L);
+  return L.length <= max && !S.other.length && (!S.pure.length || !S.corr.length);
+};
+REG("Arc-en-Ciel", {
+  order: 5,
+  imbueMax(st, o, v) {
+    return Math.max(v, 6);
+  },
+  imbueCombo(st, o, ok, L) {
+    return ok || elemSet(L, 6);
+  }
+});
+// Armory Creation: one materialized Weapon / Shield / 6 Ammo / Pacification Equipment (Sinful or higher; its Weight sets the Tier
+// needed) for every target, Unique, Feathery, gone once dropped, unequipped or destroyed. By Spell Tier (×2 with Prodigious
+// Spellslinger): Weapon EPD 8 / 16 one- / two-handed doubling per tier, 1 OD, no Physical Status Effect; Shield OD 32 doubling,
+// DN dice = OD ÷ 4; Ammo EPD 4 doubling. Left as rule text: imbuing the Shield with an Elemental
+const ARM_T = ["Minor", "Moderate", "Major", "Monumental", "Magnificent"],
+  ARM_PE_W = [0, 1, 2, 4, 8, 16];
+const armKinds = () =>
+  [
+    ["W1", "Weapon (one-handed)"],
+    ["W2", "Weapon (two-handed)"],
+    ["S", "Shield"],
+    ["A", "Ammo (6)"]
+  ].concat(["Sinful", "Lewd", "Fallen"].includes(C.stage) ? [["P", "Pacification Equipment"]] : []);
+const armPEs = () => E.filter(e => e.b === "Item" && e.g === "Pacification Equipment").map(e => [e.key, e.n]);
+REG("Armory Creation", {
+  rollUI(st, o, rtype, ts) {
+    if (!ts || ts.name !== "Armory Creation") return "";
+    const k = st.roll.armKind || "W1",
+      W = E.find(e => e.n === "Weapon User" && e.b === "Item");
+    return (
+      `<div><label>Materialize</label>${sel("roll.armKind", armKinds(), k)}</div>` +
+      (k === "W1" || k === "W2" || k === "A"
+        ? `<div><label>Type / Era</label>${sel(
+            "roll.armEra",
+            ((W && W.t2) || []).map((x, j) => [String(j), x[0]]),
+            st.roll.armEra || "0"
+          )}</div>`
+        : "") +
+      (k === "P" ? `<div><label>Equipment</label>${sel("roll.armPE", armPEs(), st.roll.armPE || "")}</div>` : "")
+    );
+  },
+  spell: (t, tier) => {
+    const i = Math.max(0, ARM_T.indexOf(tier)),
+      x = hasName(ST, "Prodigious Spellslinger") ? 2 : 1,
+      k = ST.roll.armKind || "W1",
+      ex = { vanish: 1 };
+    if (k === "W1" || k === "W2") {
+      const d = (k === "W1" ? 8 : 16) * 2 ** i * x;
+      giveItem(
+        t,
+        "Weapon User",
+        "Materialized " + (k === "W1" ? "one" : "two") + "-handed Weapon (+" + d + " EPD)",
+        Object.assign(ex, {
+          tier: k === "W1" ? 0 : 1,
+          tier2: +ST.roll.armEra || 0,
+          armory: 1,
+          od: 1,
+          tierSet: [(k === "W1" ? "One" : "Two") + "-Handed · Materialized", { EPD: d }, {}, [], [], { w: 0, od: 1 }]
+        })
+      );
+      return tabName(t) + " receives a materialized Weapon (+" + d + " EPD, 1 OD)";
+    }
+    if (k === "S") {
+      const od = 32 * 2 ** i * x,
+        dn = fl(od / 4);
+      giveItem(
+        t,
+        "Shield Bearer",
+        "Materialized Shield (OD " + od + ", DN d" + dn + ")",
+        Object.assign(ex, { od, tierSet: ["Materialized", {}, {}, [], [], { w: 0, od, dn }] })
+      );
+      return tabName(t) + " receives a materialized Shield (OD " + od + ", DN d" + dn + ")";
+    }
+    if (k === "A") {
+      const d = 4 * 2 ** i * x;
+      giveItem(
+        t,
+        "Special Ammo",
+        "Materialized Ammo (+" + d + " EPD)",
+        Object.assign(ex, { qty: 6, od: 1, tierSet: ["Materialized", { EPD: d }, {}, [], [], { w: 0 }] })
+      );
+      return tabName(t) + " receives 6 materialized Ammo (+" + d + " EPD)";
+    }
+    const e = BYKEY[ST.roll.armPE];
+    if (!e) return "Pick the Pacification Equipment to materialize";
+    const need = ARM_PE_W.indexOf(itemProps(e, {}).w) - 1;
+    if (need > i) return e.n + " needs a " + ARM_T[need] + " cast";
+    t.items.push({
+      id: uid(),
+      key: e.key,
+      tier: 0,
+      tier2: 0,
+      v: 0,
+      k: {},
+      c: {},
+      on: true,
+      eq: false,
+      qty: 1,
+      mods: [],
+      label: "Materialized " + e.n,
+      unique: 1,
+      vanish: 1,
+      od: 1
+    });
+    return tabName(t) + " receives a materialized " + e.n + " (1 OD)";
+  }
+});
+REG("Astral Projection", {
+  ability: {
+    once: "turn",
+    ok: () => (hasName(ST, "Apparition") ? "Already an Apparition" : ""),
+    toggle: () => !!fxNamed(ST, "Astral Projection"),
+    use: () => {
+      const o = fxNamed(ST, "Astral Projection");
+      if (o) {
+        const b = TABS.find(t => t.cur.bodyOf === TAB_ID(ST));
+        if (b && rangeBetween(ST, b) !== "Near") {
+          note("You must be Near your Body to return.");
+          return false;
+        }
+        if (b) removeTab(b);
+        removeEffect(ST, o.id);
+        return "Returned to the Body";
+      }
+      const b = newState();
+      b.id.name = "Body of " + tabName(ST);
+      b.cur.bodyOf = TAB_ID(ST);
+      b.hpMax = JSON.parse(JSON.stringify(ST.hpMax));
+      b.hp = JSON.parse(JSON.stringify(ST.hp));
+      b.cur.ap = 0;
+      spawnTab(b, ST, sideOf(ST));
+      addEffect(ST, {
+        name: "Astral Projection",
+        src: "Anima",
+        flags: { immunePhys: 1 },
+        note: "An Apparition; whatever happens to the Body happens to them"
+      });
+      return "Left the Body behind";
+    }
+  }
+});
+REG("Auto-Revive", {
+  spellFx: () => ({
+    flags: { autoRevive: 1 },
+    sustained: false,
+    note: "Revived at their next turn if Defeated (once per battle)"
+  })
+});
+REG("Baleful Transformation", {
+  special: {
+    spell: 1,
+    roll: "CUR",
+    def: ["RES"],
+    replace: 1,
+    land: p => {
+      if (["True Shapeshifter", "Amorphous Blob", "Animalistic"].some(n => hasName(ST, n)) || cOn(ST, "Animalistic"))
+        return "Immune to Baleful Transformation";
+      const m = rnd(2),
+        s = rnd(10);
+      const FX = [
+        { dis: ["ATT"], mods: { "LEW*": 2, "VIO*": 2 }, t: "Attack disabled; Lewd and Violate doubled" },
+        { mods: { "PP*": 2 }, t: "all PP earned doubled" },
+        { t: "all Traits disabled", traitsOff: 1 },
+        { t: "the caster may swap their Traits" },
+        { t: "can only speak in animal noises", silence: 1 },
+        { t: "believes they always lived in this body" },
+        { t: "HP of every body part set to 1", hp1: 1 },
+        { mods: { "HP*": 2 }, t: "HP of every body part doubled" },
+        { mods: { "PD/": 999, "SD/": 999 }, t: "Spells and Physical Attacks deal 1 damage" },
+        { mods: { "PD*": 2, "SD*": 2 }, t: "Spell and Physical damage doubled" }
+      ][s - 1];
+      if (FX.hp1) {
+        const c = computeFor(ST);
+        c.parts.forEach(x => (ST.hp[x.n] = 1));
+      }
+      addEffect(ST, {
+        name: "Baleful Transformation",
+        src: p.from,
+        unique: 1,
+        flags: Object.assign(
+          { resistStr: p.total },
+          FX.silence ? { silenced: 1 } : {},
+          FX.traitsOff ? { traitsOff: 1 } : {}
+        ),
+        mods: FX.mods || {},
+        dis: FX.dis || [],
+        note:
+          "Body Characteristics replaced by the caster. Mind: " +
+          (m === 1 ? "under the caster's control" : "keeps their personality") +
+          ". d10 = " +
+          s +
+          ": " +
+          FX.t +
+          ". Two successful Resistance Rolls undo it."
+      });
+      return "Transformed (mind d2 = " + m + ", effect d10 = " + s + ": " + FX.t + ")";
+    }
+  }
+});
+REG("Beyond The Impossible", {
+  spellFx: () => ({ flags: { noClamp: 1 }, note: "Roll results can go above the cap and below 1" })
+});
+REG("Black Box", {
+  order: 5,
+  spellFx: () => ({
+    dis: ["EVA"],
+    flags: { noMove: 1, noTarget: 1, blackBox: 1 },
+    note: "Sensory deprivation: can't move, target or Evade. Resistance 70 at the start of each turn breaks free (+10 per failure)"
+  }),
+  // at the start of their turn: Resistance 70 to regain their senses, +10 per earlier failure
+  always: {
+    turnStart(st, notes) {
+      fxList(st)
+        .filter(x => x.flags && x.flags.blackBox)
+        .forEach(x => {
+          const tot = rollTotal(st, "RES").total + 10 * (x.fails | 0);
+          if (tot >= 70) {
+            removeEffect(st, x.id);
+            notes.push(x.name + ": senses regained (Resistance " + tot + ")");
+          } else {
+            x.fails = (x.fails | 0) + 1;
+            notes.push(x.name + ": Resistance " + tot + " < 70");
+          }
+        });
+    }
+  }
+});
+REG("Body Sacrifice", {
+  ability: {
+    ui: () =>
+      sel(
+        "",
+        C.parts.map(p => p.n),
+        "Main Body",
+        'class="abil-in" data-in="p" style="width:auto"'
+      ) + numIn("HP"),
+    use: i => {
+      const n = +i.n || 0;
+      if (n <= 0) return false;
+      ST.hp[i.p] = Math.max(0, C.hpOf(i.p) - n);
+      ST.cur.sacrifice = (ST.cur.sacrifice | 0) + n;
+      return i.p + " −" + n + " HP: next Attack +" + ST.cur.sacrifice + " damage";
+    }
+  }
+});
+REG("Boom Expert", {
+  boostRules: { aoeHalf: 1 },
+  rules: { boomExpert: 1 }
+});
+REG("Border Crossing", {
+  ability: {
+    once: "turn",
+    ok: () => (hasName(ST, "Portal Creation") ? "" : "Needs Portal Creation"),
+    ui: () =>
+      sel(
+        "",
+        ENC.groups
+          .filter(g => g !== groupOf(ST))
+          .map(g => [g.id, groupLabel(g)])
+          .concat([["new", "A new position"]]),
+        "",
+        'class="abil-in" data-in="k" style="width:auto"'
+      ),
+    use: i => {
+      const r = rnd(100) + rnd(100);
+      if (auto("spellMana")) {
+        if (manaHave(ST) < r) {
+          note("The portals need " + r + " Mana.");
+          return false;
+        }
+        manaSpend(ST, r);
+      }
+      BC_VOLUNTARY++;
+      try {
+        placeIn(ST, i.k || "new");
+      } finally {
+        BC_VOLUNTARY--;
+      }
+      return "Stepped through the portals (−" + r + " Mana, 0 AP)";
+    }
+  }
+});
+REG("Careful Casting", {
+  order: 20,
+  orders: { targets: 20.01 },
+  // group / Omni Spells skip allies (unless an opponent holds them; Holy: always)
+  targets(st, o, L) {
+    const R = st.roll,
+      mode = rollMode(),
+      ts = curTraitSpell();
+    const spell = R.type.startsWith("SPELL:") || !!ts;
+    if (spell && (mode === "group" || mode === "omni") && (R.type.startsWith("SPELL:") || (ts && ts.key)))
+      return L.filter(t => !isAlly(t, st) || (!boosted(st, "Careful Casting") && heldByOpp(t)));
+  }
+});
+// Charge Party: charging a Spell also charges allies (in the group; Holy: everyone) (actions.js)
+function chargeParty(spell) {
+  const L = TABS.filter(t => t !== ST && isAlly(t, ST) && (boosted(ST, "Charge Party") || groupOf(t) === groupOf(ST)));
+  L.forEach(t =>
+    addEffect(t, {
+      name: "Charged (" + spell.tier + ")",
+      src: tabName(ST),
+      next: true,
+      flags: { charge: spell.dmg },
+      note: "+" + spell.dmg + " Spell Damage on the next Energy Blast or Combat Spell"
+    })
+  );
+  return L.length ? L.map(tabName).join(", ") + " charged" : "no allies to charge";
+}
+REG("Charge Party", {
+  order: 5,
+  chargeSpell(st, o, spell) {
+    return "Charge Party: " + chargeParty(spell);
+  }
+});
+REG("Chronic Wound", {
+  spellFx: () => ({ flags: { noHeal: 1 }, note: "Can't recover HP or remove the listed effects" })
+});
+// Cleanse / Purify / Exonerate used on an Undead, Demonic or Fallen Magical Girl opponent (after the Attack Roll beats their Resistance / Struggle)
+function sanitizeHit(t, how) {
+  if (isAlly(t, ST) || !unholy(t)) return "";
+  const c = computeFor(t),
+    part = c.parts.some(x => x.n === ST.roll.vsPart) ? ST.roll.vsPart : "Main Body",
+    und = hasName(t, "Undead");
+  if (how === "exonerate") {
+    if (und) {
+      c.parts.forEach(x => (t.hp[x.n] = 0));
+      t.cur.noRevive = 1;
+      return " · Undead: Defeated (no Necromancy)";
+    }
+    c.parts.forEach(x => (t.hp[x.n] = x.n === "Main Body" ? Math.min(1, c.hpOf(x.n)) : 0));
+    return " · Main Body to 1 HP, every other body part to 0";
+  }
+  t.hp[part] = und ? 0 : fl(c.hpOf(part) / 2);
+  let x = " · " + part + (und ? " to 0 HP" : " HP halved");
+  if (how === "purify") {
+    const e =
+      fxNamed(t, "Purified") ||
+      addEffect(t, { name: "Purified", src: "Purify", mods: {}, flags: { battleOnly: 1 }, stack: 0 });
+    if (e) {
+      e.stack = (e.stack | 0) + 1;
+      const v = -10 * e.stack;
+      e.mods = { OFF: v, REACT: v, SEN: v };
+      x += " · " + v + " to all rolls for the battle";
+    }
+  }
+  return x + " (the Attack Roll is contested by Resistance or Struggle)";
+}
+REG("Cleanse", {
+  boostRules: { freeCleanse: 1 },
+  spell: t => {
+    const h = sanitizeHit(t, "cleanse");
+    if (h) return tabName(t) + h;
+    const st = t.status.shift();
+    const n = t.temps.length;
+    t.temps = t.temps.filter(x => !NEG_TEMP(x));
+    return (
+      tabName(t) + ": " + (st ? st.name + " removed, " : "") + (n - t.temps.length) + " temporary penalties removed"
+    );
+  }
+});
+REG("Clot", {
+  spellFx: () => ({
+    flags: { clot: 1 },
+    note: "Body parts other than the Main Body can't drop below 1 HP; prevents Bleed"
+  })
+});
+REG("Cold Storage", {
+  order: 5,
+  rules: { keepMilk: 1 },
+  // Milk is lost when casting is disabled (Suckle); Maternal Symbol: Cold Storage keeps it then too
+  always: {
+    turnStart(st, notes) {
+      if (!fxFlag(st, "noSpells") || !(trkGet(st, "mj") > 0)) return;
+      if (hasName(st, "Cold Storage") && boosted(st, "Cold Storage")) return;
+      trk(st).mj = 0;
+      notes.push("Milk lost: casting is disabled");
+    }
+  }
+});
+REG("Contraceptive Magic", {
+  spellFx: () => ({
+    sustained: false,
+    note:
+      "Prevents the next " +
+      (boosted(ST, "Contraceptive Magic") ? "two Impregnations" : "Impregnation") +
+      " (given or received); remove the effect once used"
+  })
+});
+REG("Copycat", {
+  order: 5,
+  // Holy: keeps one earlier copy
+  copyKeep(st, o, v, src) {
+    return src === "Copycat" && boosted(st, "Copycat") ? 1 : v;
+  },
+  ability: {
+    cost: { AP: 1 },
+    ui: () => {
+      const L = copyTraitOptions("Magic");
+      return L.length
+        ? sel("", L, "", 'class="abil-in" data-in="k" style="width:auto"')
+        : '<span class="tiny muted">no Magic Traits seen</span>';
+    },
+    use: i => (i.k ? copyTrait(i.k, "Copycat") : false)
+  }
+});
+REG("Creampuff", {
+  special: {
+    spell: 1,
+    roll: "ATT",
+    ui: () =>
+      `<div><label>MJ to spend</label>${num("roll.mjSpend", ST.roll.mjSpend || 0, "s", 'min="0" max="' + trkGet(ST, "mj") + '"')}</div>`,
+    ok: () =>
+      (+ST.roll.mjSpend || 0) > 0 && +ST.roll.mjSpend <= trkGet(ST, "mj")
+        ? ""
+        : "Set the MJ to spend (have " + trkGet(ST, "mj") + ")",
+    dmg: () => +ST.roll.mjSpend || 0,
+    note: "MJ spent",
+    info: () => ({ mj: +ST.roll.mjSpend || 0 }),
+    after: () => {
+      if (!boosted(ST, "Creampuff")) trkAdd(ST, "mj", -(+ST.roll.mjSpend || 0));
+    },
+    land: p => {
+      const A = tabOf(p.fromId);
+      if (A && boosted(A, "Creampuff")) trkAdd(A, "mj", -(p.mj | 0));
+      return "";
+    }
+  }
+});
+REG("Darkness Dive", {
+  order: 20,
+  // a top-20% Offensive Roll that lands: no more dives until their next turn
+  accepted(st, o, p) {
+    if (p.top && OFFR.includes(p.type)) st.cur.diveFail = 1;
+  },
+  turnStart(st) {
+    delete st.cur.diveFail;
+  },
+  reaction: {
+    dodge: 1,
+    has: () => hasName(ST, "Darkness Dive") && !ST.cur.diveFail,
+    when: p => OFFR.includes(p.type) && !p.top && TABS.some(t => t !== ST && !fxFlag(t, "shadowless")),
+    label: "Darkness Dive",
+    run: () => {
+      const c = manaAdj(pkCost("Major", "Single", "Normal", 0), true);
+      if (auto("spellMana")) {
+        if (!canPay(c)) return { txt: "needs " + c + " Mana" };
+        payMana(c);
+      }
+      return { negate: 1, txt: "sinks into a shadow (−" + c + " Mana)" };
+    }
+  },
+  spell: t => {
+    if (fxFlag(t, "shadowless")) return tabName(t) + " has no Shadow";
+    placeIn(ST, (groupOf(t) || {}).id);
+    return "emerged from " + tabName(t) + "'s Shadow";
+  }
+});
+REG("Decelerate", {
+  spellFx: () => ({ mods: { "OFF/": 2, "EVA/": 2 }, cancels: ["Accelerate"], note: "Offensive and Evasion halved" })
+});
+REG("Dense Mix", {
+  boostRules: { tripleMix: 1 },
+  rules: { denseMix: 1 }
+});
+REG("Depower", {
+  spellFx: (t, x) => {
+    const v = -EMPOWER[tierIx(t)],
+      R = [x.inputs.roll || "ATT"].concat(
+        hasName(x.caster, "Skilled Support") && x.inputs.roll2 ? [x.inputs.roll2] : []
+      );
+    return {
+      mods: Object.fromEntries(R.map(r => [r, v])),
+      unique: 1,
+      note: v + " to " + R.map(r => RNAME[r]).join(" and ")
+    };
+  }
+});
+REG("Despair", {
+  spellFx: () => ({ dice: { CORE: 10 }, note: "Offensive, Evasion, Escape and Struggle use d10" })
+});
+REG("Detox", {
+  // each cure: +2 Offensive / Evasion / Resistance for the battle (up to 5 times)
+  spell: t => {
+    const re = /Aphrodisiac|Brainwash|Sedative|Toxi|Pheromone/i;
+    const n = t.temps.length;
+    t.temps = t.temps.filter(x => !re.test((x.name || "") + " " + (x.src || "")));
+    const k = n - t.temps.length;
+    if (!k) return tabName(t) + ": nothing to cure";
+    let e = fxNamed(t, "Detoxed");
+    if (!e) e = addEffect(t, { name: "Detoxed", src: "Detox", mods: {}, flags: { battleOnly: 1 }, stack: 0 });
+    const s = e ? Math.min(5, (e.stack | 0) + k) : 0;
+    if (e) {
+      e.stack = s;
+      e.mods = { OFF: 2 * s, EVA: 2 * s, RES: 2 * s };
+    }
+    return (
+      tabName(t) +
+      ": " +
+      k +
+      " toxin effect" +
+      (k > 1 ? "s" : "") +
+      " removed (+" +
+      2 * s +
+      " Offensive / Evasion / Resistance for the battle)"
+    );
+  }
+});
+REG("Disenchant", {
+  spell: () => {
+    const { o } = pickItem();
+    if (!o) return "choose the item";
+    o.mods = (o.mods || []).filter(x => !(x && x.spell));
+    (o.mods || []).forEach(x => {
+      if (
+        x &&
+        ["Gemstone Accessory", "Enhanced Armory", "Magick Foci", "Enchanted Jewelry", "Enchanted Piercing"].includes(
+          x.n
+        )
+      )
+        x.disabled = 1;
+    });
+    delete o.shift;
+    if (o.styleWas) {
+      o.style = o.styleWas;
+      delete o.styleWas;
+    }
+    return itemName(o) + " disenchanted for the battle";
+  }
+});
+REG("Disorientation", {
+  order: 20,
+  orders: { "always.damaged": 20.09 },
+  // sonic hits on an unarmoured Head
+  always: {
+    damaged(st, r, p, part) {
+      const A = tabOf(p.fromId);
+      if (
+        p.sonic &&
+        part === "Head" &&
+        A &&
+        hasName(A, "Disorientation") &&
+        !st.clothes.some(c => c.eq !== false && c.layer === "Armor" && c.parts && c.parts.Head)
+      ) {
+        addEffect(st, {
+          name: "Disoriented",
+          src: p.from,
+          unique: 1,
+          turns: 1,
+          note: "Every Attack / Evasion / Escape / Struggle / Resistance / Barrier needs two successes in a row; failing both deals 5 True Damage to one of their own body parts"
+        });
+        r.txt += "Disoriented · ";
+      }
+      return r;
+    }
+  }
+});
+REG("Divine Healer", {
+  rules: { fullRevive: 1 },
+  boostRules: { vitaTierDown: 1 }
+});
+REG("Don’t Feel A Thing", {
+  spellFx: () => ({
+    flags: { numb: 1 },
+    count: 0,
+    deferred: { hp: 0, mm: 0 },
+    note: "Sensitivity results give PP only; the rest is applied when the Spell ends (after 20 Sensitivity Rolls)"
+  })
+});
+REG("Double Cast", {
+  order: 5,
+  orders: { landed: 5.09 },
+  landed(A, o, T, p) {
+    if (p.freeRoll || !hitIsSpell(p)) return;
+    const t = [freeNext(A, "SPELL", "Double Cast")];
+    if (boosted(A, "Double Cast")) t.push(freeNext(A, "SPELL", "Double Cast"));
+    return t.join(" · ");
+  }
+});
+REG("Dribble", {
+  order: 20,
+  rollUI(st, o, rtype, ts) {
+    if (!ts || ts.name !== "Dribble") return "";
+    return `<div><label>Dribble</label>${sel(
+      "roll.dribble",
+      [
+        ["", "Make them Lactate (or double it)"],
+        ["Remove", "Remove their Lactation"]
+      ],
+      st.roll.dribble || ""
+    )}</div>`;
+  },
+  // doubled Lactation (Milk Jugs and Mana loss, once); Dribble's own Lactation ends with Defeat or the battle; a removed one comes back after it
+  always: {
+    sensPre(st) {
+      const s = st.status.find(x => x.name === "Lactating");
+      const z = st.roll.zone || "P";
+      if (s && s.dbl && (z === "B" || z === "N")) {
+        st.cur.lactX = (st.cur.lactX ?? 1) * 2;
+        st.cur.mjX = (st.cur.mjX ?? 1) * 2;
+      }
+    },
+    battleEnd(st) {
+      const s = st.status.find(x => x.name === "Lactating");
+      if (s) {
+        if (s.causes) s.causes = s.causes.filter(c => c !== "Dribble");
+        delete s.dbl;
+        if (s.causes && !s.causes.length && (s.causesWas || []).includes("Dribble"))
+          st.status = st.status.filter(x => x !== s);
+      }
+      if (st.cur.lactOff) {
+        st.status.push(st.cur.lactOff);
+        delete st.cur.lactOff;
+      }
+    },
+    defeat(st) {
+      const s = st.status.find(x => x.name === "Lactating");
+      if (s && (s.causes || []).length === 1 && s.causes[0] === "Dribble") st.status = st.status.filter(x => x !== s);
+    }
+  },
+  // gathers Milk (Base Mechanics: Thermos, S.P.L.U.R and Dribble gather it)
+  rules: { milkGather: 1 },
+  // taken again: self-cast for 0 AP
+  apCost(st, o, w, spell, ts) {
+    if (ts && ts.name === "Dribble" && boosted(st, "Dribble") && (!st.roll.vs || st.roll.vs === TAB_ID(st))) return 0;
+  },
+  spellFx: (t, x) => {
+    const T = x.target;
+    if (x.apply && T) {
+      const s = T.status.find(y => y.name === "Lactating");
+      if (ST.roll.dribble === "Remove") {
+        if (s) {
+          T.status = T.status.filter(y => y !== s);
+          if (!((s.causes || []).length === 1 && s.causes[0] === "Dribble")) T.cur.lactOff = s;
+        }
+        return { sustained: false, turns: 1, note: "Lactation removed" + (s ? "" : " (there was none)") };
+      }
+      if (s) {
+        s.dbl = 1;
+        return { sustained: false, turns: 1, note: "Lactation doubled (Milk Jugs and Mana loss)" };
+      }
+      if (lactForce(T)) {
+        const n = lactCause(T, "Dribble");
+        n.causesWas = ["Dribble"];
+      }
+    }
+    return { sustained: false, turns: 1, note: "Lactating (recasting doubles Milk Jugs and Mana loss once)" };
+  }
+});
+REG("Earthquake", {
+  spell: (t, tier) => {
+    const s = { Minor: 20, Moderate: 40, Major: 60, Monumental: 80, Magnificent: 100 }[tier] || 20;
+    const L = TABS.filter(x => x !== ST && !fxFlag(x, "airborne"));
+    const down = L.filter(x => !rollCheck(x, "STR", s, "Earthquake"));
+    down.forEach(x => {
+      if (!x.status.some(q => q.name === "Knock Down"))
+        x.status.push({ name: "Knock Down", turns: STATUS["Knock Down"].turns });
+    });
+    return (
+      "Struggle " +
+      s +
+      "+: " +
+      (down.length ? down.map(tabName).join(", ") + " Knocked Down" : "everyone kept their footing")
+    );
+  }
+});
+REG("Ego Swap", {
+  spell: t => {
+    const a = ST.id.player,
+      b = t.id.player;
+    ST.id.player = b;
+    t.id.player = a;
+    [ST, t].forEach(x =>
+      addEffect(x, {
+        name: "Ego Swap",
+        src: tabName(ST),
+        unique: 1,
+        note: "Souls swapped: players use each other's sheets (Animakinesis stays with the original Soul)"
+      })
+    );
+    return "Souls swapped with " + tabName(t) + " (players swapped)";
+  }
+});
+// Elemental Resistance / Immunity / Absorption (one copy per Elemental; every copy is read through recsOf): Resistance
+// halves the damage of its Elemental and protects from its Status Effects; Immunity upgrades any reduction of that
+// Elemental to immunity, Absorption upgrades immunity to absorbing (encounter.js elemTakenApply)
+const elemPicked = (st, n, el) => recsOf(st, n).some(x => IMB_ELEM[x.tier | 0] === el);
+const elemStatuses = el =>
+  Object.keys(IMBUE)
+    .filter(k => k.split(":")[0].trim() === el)
+    .map(k => IMBUE[k].status && IMBUE[k].status.n)
+    .filter(Boolean);
+REG("Elemental Resistance", {
+  order: 30,
+  elemTaken(st, o, el) {
+    if (elemPicked(st, "Elemental Resistance", el))
+      return { x: 0.5, dmgOnly: 1, txt: "Elemental Resistance: " + el + " ½" };
+  },
+  immuneTest(st, o, n, b) {
+    return recsOf(st, "Elemental Resistance").some(x => elemStatuses(IMB_ELEM[x.tier | 0]).includes(b));
+  }
+});
+REG("Elemental Immunity", {
+  order: 30,
+  elemTaken(st, o, el) {
+    if (elemPicked(st, "Elemental Immunity", el)) return { up: "neg" };
+  }
+});
+REG("Elemental Absorption", {
+  order: 30,
+  elemTaken(st, o, el) {
+    if (elemPicked(st, "Elemental Absorption", el)) return { up: "abs" };
+  }
+});
+REG("Elemental Boost", {
+  order: 30,
+  // doubles the damage of its Elemental (one record per Elemental chosen)
+  damageX(st, o, imb) {
+    const els = [...new Set((imb || []).map(elemOf))];
+    if (!els.length) return;
+    const boost = new Set(recsOf(st, "Elemental Boost").map(x => IMB_ELEM[x.tier | 0]));
+    let x = 1;
+    const t = [];
+    els.forEach(el => {
+      if (boost.has(el)) {
+        x *= 2;
+        t.push("Elemental Boost " + el + " ×2");
+      }
+    });
+    return t.length ? { x, txt: t.join(" · ") } : undefined;
+  }
+});
+REG("Elemental Break", {
+  rules: { elemBreak: 1 }
+});
+REG("Embiggen", {
+  spell: (t, tier) => sizeShift(t, tier, 1)
+});
+REG("Emergency Fix", {
+  ability: {
+    cost: { AP: 1 },
+    ok: () => (Object.values(ST.pen || {}).some(v => v > 0) ? "Not while penetrated" : ""),
+    ui: () => {
+      const L = ST.items
+        .filter(o => o.eq && !o.dropped && BYKEY[o.key])
+        .map(o => [o, itemProps(BYKEY[o.key], o).od])
+        .filter(([o, mx]) => mx && (o.od ?? mx) > 0 && (o.od ?? mx) < mx);
+      return L.length
+        ? sel(
+            "",
+            L.map(([o, mx]) => [o.id, (o.label || BYKEY[o.key].n) + " " + (o.od ?? mx) + "/" + mx]),
+            "",
+            'class="abil-in" data-in="w" style="width:auto"'
+          ) + numIn("OD")
+        : '<span class="tiny muted">nothing damaged</span>';
+    },
+    use: i => {
+      const o = ST.items.find(x => x.id === i.w);
+      if (!o) return false;
+      const mx = itemProps(BYKEY[o.key], o).od,
+        cur = o.od ?? mx;
+      const n = Math.min(+i.n || 0, mx - cur, fl(manaHave(ST) / 2));
+      if (n <= 0) return false;
+      manaSpend(ST, 2 * n);
+      o.od = cur + n;
+      return (o.label || BYKEY[o.key].n) + " +" + n + " OD (−" + 2 * n + " Mana)";
+    }
+  }
+});
+REG("Empathy Protection", {
+  spell: bondSpell("Empathy Protection")
+});
+REG("Empower", {
+  spellFx: (t, x) => {
+    const v = EMPOWER[tierIx(t)],
+      R = [x.inputs.roll || "ATT"].concat(
+        hasName(x.caster, "Skilled Support") && x.inputs.roll2 ? [x.inputs.roll2] : []
+      );
+    return {
+      mods: Object.fromEntries(R.map(r => [r, v])),
+      unique: 1,
+      note: "+" + v + " to " + R.map(r => RNAME[r]).join(" and ")
+    };
+  }
+});
+REG("Enfeeble", {
+  order: 5,
+  // cast on someone: BPD ÷ 1.5 / 2 / 2.5 / 3 / 3.5 (its own toggle covers casting it on themselves; it switches off while the effect is on them)
+  spellFx: t => ({
+    mods: { "BPD/": [1.5, 2, 2.5, 3, 3.5][tierIx(t)] },
+    note: "Base Physical Damage ÷" + [1.5, 2, 2.5, 3, 3.5][tierIx(t)]
+  }),
+  sync(st, o) {
+    if (fxNamed(st, "Enfeeble")) setCond(o, "Affecting self", false);
+  }
+});
+REG("Enhancement", {
+  spell: () => {
+    const { o } = pickItem();
+    if (!o) return "choose the item";
+    if ((o.mods || []).some(x => x && x.n === "Enhanced Armory")) return "already Enhanced";
+    const tr =
+      ST.traits.find(
+        x =>
+          x.on !== false &&
+          !x.copied &&
+          BYKEY[x.key] &&
+          BYKEY[x.key].b !== "BCTrait" &&
+          BYKEY[x.key].n === ST.roll.itemOpt
+      ) || ST.traits.find(x => x.on !== false && !x.copied && BYKEY[x.key] && BYKEY[x.key].b !== "BCTrait");
+    if (!tr) return "no Trait to imprint";
+    addMod(o, { n: "Enhanced Armory", trait: tr.key });
+    return itemName(o) + " Enhanced with " + BYKEY[tr.key].n;
+  }
+});
+REG("Environment Charge", {
+  ability: {
+    ok: () => (hasName(ST, "Polarity Charge") ? "" : "Needs Polarity Charge"),
+    ui: () =>
+      sel(
+        "",
+        ENC.groups.map(g => [g.id, groupLabel(g)]),
+        "",
+        'class="abil-in" data-in="k" style="width:auto"'
+      ) +
+      sel(
+        "",
+        [
+          ["+", "Positive"],
+          ["-", "Negative"]
+        ],
+        "+",
+        'class="abil-in" data-in="n" style="width:auto"'
+      ),
+    use: i => {
+      const g = ENC.groups.find(x => x.id === i.k);
+      if (!g) return false;
+      ENC.envCharge = { group: g.id, sign: i.n || "+" };
+      const out = (ENC.charges || [])
+        .map(c => tabOf(c.t))
+        .filter(Boolean)
+        .map(envReact)
+        .filter(Boolean);
+      return groupLabel(g) + " charged " + (i.n || "+") + (out.length ? " · " + out.join(", ") : "");
+    }
+  }
+});
+REG("Ethereal", {
+  // Feather Weight's ±25 quadrupled (+75 / −75 on top), WC 0, any damage takes the part to 0 HP, free movement
+  spellFx: () => ({
+    mods: { EVA: 75, ATT: 75, LEW: 75, ESC: -75, STR: -75, "WC*": 0 },
+    flags: { anyDmgZero: 1, freeMove: 1 },
+    note: "Feather Weight ×4 (Evasion / Attack / Lewd +100, Escape / Struggle −100), WC 0, any damage sets that body part to 0 HP; moves freely while Threatened / Surrounded"
+  })
+});
+REG("Event Horizon", {
+  order: 20,
+  // Near an Event Horizon at the start of their turn: Lead Weight costs 1 AP (unless Immovable), Clawed Feet 1 AP more, or they are pulled in
+  always: {
+    turnStart(st, notes) {
+      const H = TABS.find(t => t !== st && fxNamed(t, "Event Horizon") && rangeBetween(st, t) === "Near");
+      if (!H || fxNamed(st, "Immoveable")) return;
+      const n = (hasName(st, "Lead Weight") ? 1 : 0) + (clawedFeet(st) ? 1 : 0);
+      if (!n) return;
+      if ((st.cur.ap | 0) >= n) {
+        st.cur.ap -= n;
+        notes.push("Event Horizon: −" + n + " AP to resist the pull");
+      } else notes.push("Event Horizon: not enough AP to resist, pulled into the Gravity Well");
+    }
+  },
+  ability: {
+    cost: { AP: 1 },
+    toggle: () => !!fxNamed(ST, "Event Horizon"),
+    use: () => {
+      const o = fxNamed(ST, "Event Horizon");
+      if (o) {
+        removeEffect(ST, o.id);
+        return "Event Horizon off";
+      }
+      addEffect(ST, {
+        name: "Event Horizon",
+        src: "Gravity Well",
+        flags: { horizon: 1 },
+        note: "Spells, thrown items and ranged attacks made Near the Gravity Well can only target the one who made them. Lead Weight / Clawed Feet need extra AP to resist the pull."
+      });
+      return "Event Horizon: nothing can leave";
+    }
+  }
+});
+REG("Exchange", {
+  spell: t => {
+    if (holdsAny(t) || Object.values(t.bound || {}).some(Boolean)) return "can't Exchange a Bound / holding character";
+    const a = (groupOf(ST) || {}).id,
+      b = (groupOf(t) || {}).id;
+    if (a === b) return "already together";
+    placeIn(t, a);
+    placeIn(ST, b);
+    return "swapped places with " + tabName(t);
+  }
+});
+// Exonerate: the target chooses a Curse to remove (it must be willing)
+REG("Exonerate", {
+  // boosted: its Mana cost uses this Spell tier
+  boostTier: "Major",
+  spell: t => {
+    const h = sanitizeHit(t, "exonerate");
+    if (h) return tabName(t) + h;
+    const L = t.bc.map((o, j) => [o, j]).filter(([o]) => BYKEY[o.key] && BYKEY[o.key].b === "Curse");
+    if (!L.length) return tabName(t) + " has no Curses";
+    t.prompts.push({
+      id: uid(),
+      title: "Exonerate",
+      text: tabName(ST) + " offers to remove a Curse (only if you are willing).",
+      btns: L.map(([o]) => ({ label: "Remove " + BYKEY[o.key].n, fn: "bcRemove", arg: o.id })).concat([
+        { label: "Refuse", fn: "none" }
+      ])
+    });
+    return tabName(t) + " may choose a Curse to remove";
+  }
+});
+REG("Eyes On Me", {
+  order: 5,
+  // strength: the tier's 20 / 40 / 60 / 80 / 100 plus the caster's Attack or Lewd modifier (the higher)
+  spellFx: (t, x) => {
+    const cc = x.caster ? computeFor(x.caster) : null,
+      m = cc ? Math.max((cc.rolls.ATT || {}).add | 0, (cc.rolls.LEW || {}).add | 0) : 0,
+      h = HOLD[tierIx(t)] + m;
+    return {
+      flags: { taunt: x.caster ? TAB_ID(x.caster) : "", hold: h },
+      note:
+        "Must target " +
+        (x.caster ? tabName(x.caster) : "the caster") +
+        " with Offensive Rolls; Resistance " +
+        h +
+        "+ once per turn breaks free (and ends the Spell)"
+    };
+  },
+  always: {
+    // Offensive Rolls and Spells only at the caster
+    actGate(st, key, spell, ts, T) {
+      const e = fxFlag(st, "taunt");
+      if (!e || !(OFFR.includes(key) || spell)) return;
+      const by = tabOf(e.flags.taunt);
+      if (by && T.some(t => t !== by && !isAlly(t, st)))
+        return e.name + ": " + tabName(st) + " can only target " + tabName(by);
+    },
+    // once per turn, at the start of their turn: Resistance against its strength; breaking free ends the Spell
+    turnStart(st, notes) {
+      const e = fxList(st).find(x => x.flags && x.flags.taunt && x.flags.hold);
+      if (!e) return;
+      const tot = rollTotal(st, "RES").total;
+      if (tot >= (e.flags.hold | 0)) {
+        fxEnd(st, e, "broke free");
+        notes.push(e.name + ": Resistance " + tot + " ≥ " + e.flags.hold + ": broke free (the Spell ends)");
+      } else notes.push(e.name + ": Resistance " + tot + " < " + e.flags.hold);
+    }
+  }
+});
