@@ -6,9 +6,6 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Rule text | Question | The sheet now |
 |---|---|---|---|
-| Size Matters: Enlarged on a character it doesn't suit | "Consumables and Pacification Equipment are further affected. Consumable Use is multiplied by 5." | Five times the uses, or each use takes five? | Five times the uses (the mirror of Shrunken's "Consumables can only be used Once"). (Assumption, 2026-10-30, for the user.) |
-| Profane / Sanctified: Status Effects | "if the Profane Item is Equipped to a Body Part the Status Effect is able to influence" | Which body parts can each Status Effect influence? | Every listed Status Effect counts as able to influence any body part, so the item works wherever it is equipped. (Assumption, 2026-10-30, for the user.) |
-| Profane: Status Effects | "Challenging Rolls can be used to Temporarily Remove Status Effects … Must be a Roll of 50 Or Greater." | Which roll is the Challenging Roll? | A Resistance Roll of 50 or more (a Challenge button on the Status Effect, once per turn each). (Assumption, 2026-10-30, for the user.) |
 | Transformative Mech Suit: Mana Battery Limit (Soul Characteristics) | "MM Bonuses from Level Up can be used to increase their Mana Battery Limit." | How much does one Level Up add to the battery? | Its MM bonus: a level's "Mech Battery +50" choice adds 50 to the battery limit instead of their Mana Meter (+100 with Extra Extraordinary). |
 | Surgical Precision (Body · Mind) | "capable of inflicting Any Physical Status Effect at the Cost of Halving (Rounded Down) Spell Damage" | Is Spell Damage always halved, or only on a Spell where they choose to inflict a Physical Status Effect? | Only when they choose: a toggle (off by default) halves Spell Damage. Inflicting the Physical Status Effect is by hand. (User ruling, 2026-10-23, pending the author.) |
 | Reckless Desire (Body · Pussy) | "All Sexual Damage and Mana Loss, both Dealt and Received, from Sensitivity Rolls with her Pussy are Doubled" | Which Sensitivity Rolls count as "dealt with her Pussy"? | Received: her Pussy Sensitivity Rolls. Dealt: Lewd / Violate Rolls she makes with "Using body part: Pussy". |
@@ -83,6 +80,9 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Ruling |
 |---|---|
+| Profane / Sanctified: Status Effects | Every listed Status Effect can influence any body part, so the item works wherever it is equipped. 2026-10-30. |
+| Profane: the Challenging Roll | A Resistance Roll of 50 or more lifts the Status Effect for three turns (once per turn each). 2026-10-30. |
+| Size Matters: Enlarged Consumables on a character it doesn't suit | "Consumable Use is multiplied by 5": each use takes 5 of its uses. 2026-10-30. |
 | Items that are neither held nor clothing: their body part | Head: Mask, Eyewear, Earwear, Hat, Augmented Reality Visor, O.R.A.L. Arms: Gloves, Fake Nails, Cufflink, Wristwatch. Legs: Footwear, Socks, Roller Skates, Jet Boots. Shoulders: Scarf, Cape. Hips: Belt. Main Body: Tie, Pasties, Jetpack, Gravity Drive, Magnetic Rise, Pressure Tank, S.P.L.U.R, C.O.N.D.O.M.S., Yoni Egg, Challenge Badge. Picked on the item (they can go on different parts): Extra Storage, Enchanted Jewelry, Enchanted Piercings, Clasp, Suction Cups and the five medical items. 2026-10-30. |
 | Taking items (Indelible) | A dedicated Take action (not a drop by the owner plus a pick-up), built in item-modifications phase 2: the rulebook's Taking rules (0 ID Wearables with a Grapple Roll, 1 AP per item from a Defeated character, the clothing groups' Taken conditions). Indelible refuses Take unless the wearer allows it. 2026-10-30. |
 | Profane: Leech | "20% of its Max Total HP" is the Max HP of the body part the item is equipped to. 2026-10-30. |

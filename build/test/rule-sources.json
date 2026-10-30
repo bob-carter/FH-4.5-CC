@@ -10408,10 +10408,12 @@
    "q": "Will protect the Wearer if the Sanctified Item is Equipped to a Body Part the Status Effect is able to influence. It will only prevent them from being afflicted with the Status Effect, not Remove it."
   },
   {
-   "a": "Every listed Status Effect can influence any body part (the sheet doesn't record which parts each one influences)."
+   "r": "Profane / Sanctified Status Effects: every listed Status Effect can influence any body part.",
+   "d": "2026-10-30"
   },
   {
-   "a": "The Challenging Roll that lifts a Profane Status Effect for three turns is a Resistance Roll of 50 or more."
+   "r": "Profane: the Challenging Roll that lifts its Status Effect for three turns is a Resistance Roll of 50 or more.",
+   "d": "2026-10-30"
   }
  ],
  "blessed.curse": [
@@ -10444,7 +10446,8 @@
    "q": "Challenging Rolls can be used to Temporarily Remove Status Effects inflicted on the Wearer Once per Turn. The temporary removal will last Three Turns. The Number of Rolls that can be made is Equivalent to the Number of Status Effects they have. Must be a Roll of 50 Or Greater."
   },
   {
-   "a": "The Challenging Roll that lifts a Profane Status Effect for three turns is a Resistance Roll of 50 or more."
+   "r": "Profane: the Challenging Roll that lifts its Status Effect for three turns is a Resistance Roll of 50 or more.",
+   "d": "2026-10-30"
   }
  ],
  "foci.tier": [
@@ -10529,7 +10532,8 @@
    "q": "Consumables can only be used Once"
   },
   {
-   "a": "Size Matters: \"Consumable Use is multiplied by 5\" means five times the uses (the mirror of Shrunken's \"only be used Once\")."
+   "r": "Size Matters: an Enlarged Consumable on a character it doesn't suit: each use takes 5 of its uses.",
+   "d": "2026-10-30"
   }
  ],
  "take.defeated": [

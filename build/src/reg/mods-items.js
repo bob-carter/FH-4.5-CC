@@ -177,7 +177,7 @@ const slowLoader = (st, o) =>
 
 // ---- Size Matters, on a character it doesn't suit (Enlarged: not Super Giant or under a Monumental Embiggen; Shrunken: not Super
 // Mini or under a Monumental Miniaturize). Enlarged: can't be carried unequipped (it is dropped), held only with every limb free,
-// Weight ×5 while equipped, 5× the uses of a Consumable (assumption waiting for a ruling), Pacification Equipment only on Super Giant
+// Weight ×5 while equipped, each use of a Consumable takes 5 of its uses (user ruling 2026-10-30), Pacification Equipment only on Super Giant
 // characters; Super Mini characters can't equip it. Shrunken: rolls with it halved, Weight Feathery, it can't be aimed at, a Consumable
 // used once, Pacification Equipment only on Super Mini characters; Super Giant characters can't equip it. Shrunken on anyone: no
 // body-part targeting penalty for Offensive Rolls made with it.
@@ -197,11 +197,12 @@ function sizeWeightX(st, o) {
   if (!sizeUnsuit(st, o)) return 1;
   return sizeOf(o) === "Shrunken" ? 0 : o.eq ? 5 : 1;
 }
-// a Consumable's uses (reg/item-expendables.js usesOf)
+// a Consumable's uses (reg/item-expendables.js usesOf): Shrunken, only one
 function sizeUses(st, o, n) {
-  if (!st || !sizeUnsuit(st, o)) return n;
-  return sizeOf(o) === "Shrunken" ? 1 : n * 5;
+  return st && sizeUnsuit(st, o) && sizeOf(o) === "Shrunken" ? 1 : n;
 }
+// the uses one use takes (spendUse): Enlarged, 5
+const sizeUseCost = (st, o) => (st && sizeUnsuit(st, o) && sizeOf(o) === "Enlarged" ? 5 : 1);
 // Pacification Equipment from an unsuitable Size Matters item only works on a Super Giant / Super Mini target (advanced2.js pePlaceOn)
 function sizePEBlock(A, T, o) {
   if (!sizeUnsuit(A, o)) return "";

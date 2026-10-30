@@ -5,3 +5,4 @@ Small changes and bugfixes made without a full check (goldens, interaction scrip
 **Last full check:** 2026-10-30, v0.5.16.0 with `node build/test/tools/check-all.js fa54fd1` (against v0.5.15.0: goldens 2,425 / 2,425 with 1 re-recorded (Mod:Size Matters: the unequipped Enlarged test weapon is dropped), interactions 26 / 26, tables identical, rules 266 / 266).
 
 ## Since then
+- 2026-10-30 (user rulings): Status Effects of Profane / Sanctified items count on any body part; the Challenging Roll is a Resistance Roll of 50+; an Enlarged Consumable on a character it does not suit takes 5 of its uses a use (was: five times the uses). No assumptions wait for a ruling now. Rules 266 / 266; goldens not re-run.

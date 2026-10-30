@@ -15,7 +15,7 @@ const usesOf = (o, n) => {
   return o.left;
 };
 const spendUse = o => {
-  o.left = (o.left | 0) - 1;
+  o.left = Math.max(0, (o.left | 0) - sizeUseCost(ST, o)); // Size Matters: an Enlarged Consumable on a character it doesn't suit takes 5 a use
   if (o.left > 0) return false;
   delete o.left;
   return true;
