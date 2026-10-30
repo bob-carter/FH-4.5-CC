@@ -12,3 +12,5 @@ build/test/tools/gap-priorities/gaps-by-entry.json
 build/test/tools/gap-priorities/report-data.json
 # dev tools (npm install: Playwright, Prettier, acorn)
 node_modules/
+# the rulebook reader built by hand (node build/rulebook.js), the user's own copy
+Rulebook.html

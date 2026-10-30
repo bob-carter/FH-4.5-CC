@@ -132,6 +132,7 @@ The rules author's Google Doc (https://docs.google.com/document/d/1rzu_bKwJCISiI
 ```
 Fallen Heroine 4.5 CC.html   ← build output (never edit directly)
 unimplemented-entries.html   ← rebuilt by every build (build/test/report.js)
+Rulebook.html                ← (git-ignored, not in zips) a searchable copy of the rules author’s Google Doc for reading on a phone: node build/rulebook.js (from build/raw/*.norm.txt; rebuild after re-importing the doc). User request 2026-10-30
 Encyclopedia.html            ← the user's personal reference, built only when asked: node build/encyclopedia.js (template build/encyclopedia-template.html; git-ignored, not in zips). ENCYCLOPEDIA-PROPOSAL.md "As built"
 RULES-FOR-CLARIFICATION.md   ← rule texts with more than one reading, how the sheet reads them (for the rules author)
 REMAINING-GAPS.md            ← what is still rule text, by book (node build/test/tools/gaps.js)
