@@ -1,6 +1,6 @@
-Full check: current v0.5.16.0 against fa54fd1 (fa54fd1)
+Full check: current v0.5.16.0 against HEAD (df93f1c)
 Goldens: 2425 / 2425 match
 Interactions: 26 / 26 match
 Tables: identical (453 entries)
-Rules: 263 / 263 pass
-PASSED in 105 s
+Rules: 266 / 266 pass
+PASSED in 110 s

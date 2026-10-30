@@ -278,10 +278,6 @@ function bcRest(st, kind) {
 
 // ---- Curse Rolls that land (ST = the target): place a Curse, or trigger the Forced Activation of the one already placed
 function curseLanded(p) {
-  if (p.strCut) {
-    p.total = Math.max(1, (p.total | 0) - p.strCut);
-    delete p.strCut;
-  } // a bonus that doesn't count for Curse Strength (strCut: Relentless)
   const A = tabOf(p.fromId);
   const by = p.fromId;
   const mine = ST.bc.filter(o => o.by === by && BYKEY[o.key] && BYKEY[o.key].b === "Curse");

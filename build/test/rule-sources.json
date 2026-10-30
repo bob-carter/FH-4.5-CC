@@ -10865,5 +10865,19 @@
    "r": "Willing Ejaculation: only a Willing Ejaculation costs the receiver Mana; penetrated receivers lose it automatically, Outside is a note (the receiver may Evade).",
    "d": "2026-10-29"
   }
+ ],
+ "curse.relentless": [
+  {
+   "b": "Physical",
+   "q": "By repeatedly Targeting the Same Body Part with the Same Offensive Roll in a row, Characters will be rewarded with a +5 Bonus for that Particular Offensive Roll."
+  },
+  {
+   "b": "Curses",
+   "q": "an Attack, Lewd, or Violate Roll can be followed up with a Curse Roll. This Roll will Determine the Curse Strength."
+  },
+  {
+   "r": "Relentless: its bonus also raises the Curse's Strength (the Curse Roll with the bonus sets it).",
+   "d": "2026-10-30"
+  }
  ]
 }

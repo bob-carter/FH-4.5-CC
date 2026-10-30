@@ -80,6 +80,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Ruling |
 |---|---|
+| Relentless and Curse Strength | Relentless's bonus also raises the Curse's Strength: the Curse Roll with the bonus sets it. 2026-10-30. |
 | Profane / Sanctified: Status Effects | Every listed Status Effect can influence any body part, so the item works wherever it is equipped. 2026-10-30. |
 | Profane: the Challenging Roll | A Resistance Roll of 50 or more lifts the Status Effect for three turns (once per turn each). 2026-10-30. |
 | Size Matters: Enlarged Consumables on a character it doesn't suit | "Consumable Use is multiplied by 5": each use takes 5 of its uses. 2026-10-30. |

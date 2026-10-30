@@ -1675,13 +1675,6 @@ REG("Relentless", {
       });
     C = compute(st);
   },
-  // the bonus counts for the Curse Roll but not for the Curse's Strength
-  send(st, o, P) {
-    if (P.type !== "CUR") return;
-    const e = fxNamed(st, "Relentless");
-    const b = e && e.mods ? e.mods.CUR | 0 : 0;
-    if (b) P.strCut = (P.strCut | 0) + b;
-  },
   afterRoll(st, o) {
     if (!OFFR.includes(st.roll.type || "")) return;
     const k = relentKey(),
