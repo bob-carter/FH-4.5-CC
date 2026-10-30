@@ -11269,5 +11269,23 @@
    "r": "Shared Ego: the Sanctified item that has the Ideal Tsukumogami shares its Ideal effects with the other equipped items the wearer ticks on it.",
    "d": "2026-10-30"
   }
+ ],
+ "abilities.builtElsewhere": [
+  {
+   "b": "Physical",
+   "q": "Allows a Character to simultaneously make an Offensive Roll while moving towards any Far Opponent."
+  },
+  {
+   "b": "Physical",
+   "q": "Can step in to receive Any Single-Target Offensive Rolls in place of an Near Ally."
+  },
+  {
+   "b": "Physical",
+   "q": "Any Offensive Roll Targeting them can be redirected to one of their Arms / Tails / Tentacles / Legs (Battle Dancer) or an Equipped Item if it's an Attack Roll."
+  },
+  {
+   "b": "Physical",
+   "q": "Temporarily Triple the Damage of One Physical Attack on their Current Turn."
+  }
  ]
 }

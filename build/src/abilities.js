@@ -364,7 +364,37 @@ const ABIL_SKIP = new Set([
   "Shake It Off",
   "Cast By Style",
   "Cast From Lewd",
-  "Cast From Body"
+  "Cast From Body",
+  // Active entries the sheet applies elsewhere, so a Use button would only log them (and Whirlwind Dance / Coward would spend their AP twice):
+  // roll options and roll rules
+  "Charge!",
+  "Reversal",
+  "Whirlwind Dance",
+  "Vacuum Blast",
+  "Concealed Surprise",
+  "Deflect",
+  "Escape Artist",
+  "Squeezing Hug",
+  "Beastly Desire",
+  "Molester",
+  "Blinding Draw",
+  "Right Back At Ya",
+  "Massage Therapist",
+  "Professional Dom",
+  "Trick Shot",
+  "Aggressive Care",
+  "Twice Blight",
+  "Drag!",
+  // buttons on incoming rolls
+  "Protector",
+  "Coward",
+  "Block",
+  "Hold Back The Moan",
+  "Premonition Of Perversion",
+  "Portal Slice",
+  // ways to pay a Mana cost
+  "Erotic Casting",
+  "Cast By Material"
 ]);
 function abilEntries() {
   const seen = new Set(),

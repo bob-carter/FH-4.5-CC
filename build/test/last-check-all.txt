@@ -1,12 +1,6 @@
-Full check: current v0.5.17.0 against HEAD (32ade71)
+Full check: current v0.5.17.1 against 4a21ecd (4a21ecd)
 Goldens: 2425 / 2425 match
 Interactions: 26 / 26 match
-Tables: 6 differences (453 entries)
-  ABIL : key order differs
-  ABIL Miasma Immunity: added
-  ABIL Perfect Miasma Control: added
-  ABIL Power Inverter: added
-  SR Energy Blast: differs
-  RX Chastity Barrier: differs
-Rules: 297 / 297 pass
-FAILED in 177 s
+Tables: identical (456 entries)
+Rules: 298 / 298 pass
+PASSED in 133 s
