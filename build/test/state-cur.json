@@ -1,0 +1,1095 @@
+{
+ "//": "Fields of a character's cur state (refactor plan B2). Read by build/test/state.js; edit lifetime and note by hand, --init refreshes the cleared lists.",
+ "fields": {
+  "_apb": {
+   "lifetime": "scratch",
+   "cleared": [
+    "incAccept"
+   ]
+  },
+  "_corrAdj": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "_pp": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "_revHP": {
+   "lifetime": "battle",
+   "cleared": [
+    "battleEnd",
+    "battleStart"
+   ]
+  },
+  "_simTxt": {
+   "lifetime": "scratch",
+   "cleared": [
+    "doCombatRoll"
+   ]
+  },
+  "_spMax": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "_tmp": {
+   "lifetime": "battle",
+   "cleared": [
+    "battleStart",
+    "sync"
+   ]
+  },
+  "abilUsed": {
+   "lifetime": "battle",
+   "cleared": [
+    "startBattle"
+   ]
+  },
+  "acc": {
+   "lifetime": "saved",
+   "default": 0,
+   "cleared": [
+    "gemSweep"
+   ],
+   "note": "the old single accessory Mana pool; gemSweep shares it out into the items once"
+  },
+  "actedTurn": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "adaptPart": {
+   "lifetime": "battle",
+   "cleared": [
+    "endBattle"
+   ]
+  },
+  "anima": {
+   "lifetime": "battle",
+   "cleared": [
+    "moreBattleEnd",
+    "use"
+   ]
+  },
+  "animaLoss": {
+   "lifetime": "battle",
+   "cleared": [
+    "moreBattleEnd",
+    "use"
+   ]
+  },
+  "animated": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "ap": {
+   "lifetime": "saved",
+   "default": 2,
+   "cleared": [
+    "forced",
+    "turnStart",
+    "use"
+   ],
+   "note": "current AP; End Turn refills it to Max AP"
+  },
+  "apDebt": {
+   "lifetime": "turn",
+   "cleared": [
+    "endTurn"
+   ]
+  },
+  "aphroBreath": {
+   "lifetime": "battle",
+   "cleared": [
+    "endBattle"
+   ]
+  },
+  "assShock": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "audacious": {
+   "lifetime": "scratch",
+   "cleared": [
+    "doCombatRoll"
+   ]
+  },
+  "autoSug": {
+   "lifetime": "battle",
+   "cleared": [
+    "endBattle"
+   ]
+  },
+  "autoSugNext": {
+   "lifetime": "turn",
+   "cleared": [
+    "endBattle",
+    "turnStart"
+   ]
+  },
+  "autoSugQuarter": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "autoWin": {
+   "lifetime": "scratch",
+   "cleared": [
+    "doCombatRoll"
+   ]
+  },
+  "awaken": {
+   "lifetime": "battle",
+   "cleared": [
+    "battleEnd",
+    "battleStart"
+   ]
+  },
+  "bank": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "barPenX": {
+   "lifetime": "scratch",
+   "cleared": [
+    "doSensRoll"
+   ]
+  },
+  "bdraw": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "bellToll": {
+   "lifetime": "turn",
+   "cleared": [
+    "turnStart"
+   ]
+  },
+  "bloomX": {
+   "lifetime": "scratch",
+   "cleared": [
+    "doSensRoll"
+   ]
+  },
+  "bodyOf": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "bonusAP": {
+   "lifetime": "turn",
+   "cleared": [
+    "battleStart",
+    "turnStart"
+   ]
+  },
+  "boundOpt": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "breathTurn": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "carnalUsed": {
+   "lifetime": "battle",
+   "cleared": [
+    "battleEnd"
+   ]
+  },
+  "carry": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "cdLostBattle": {
+   "lifetime": "saved",
+   "default": 0,
+   "cleared": [],
+   "note": "set by newState only; no code reads it (dead field)"
+  },
+  "charged": {
+   "lifetime": "scratch",
+   "cleared": [
+    "doCombatRoll",
+    "incAccept"
+   ]
+  },
+  "coil": {
+   "lifetime": "scratch",
+   "cleared": [
+    "land"
+   ]
+  },
+  "conserveTurn": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "corrAdj": {
+   "lifetime": "saved",
+   "default": 0,
+   "cleared": []
+  },
+  "corrSpent": {
+   "lifetime": "battle",
+   "default": 0,
+   "cleared": [
+    "longRest",
+    "startBattle"
+   ]
+  },
+  "counterPart": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "crossTurn": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "detached": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "determined": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "devoured": {
+   "lifetime": "battle",
+   "cleared": [
+    "battleEnd"
+   ]
+  },
+  "discount": {
+   "lifetime": "turn",
+   "cleared": [
+    "doCombatRoll",
+    "endTurn"
+   ]
+  },
+  "dispose": {
+   "lifetime": "scratch",
+   "cleared": [
+    "doCombatRoll"
+   ]
+  },
+  "diveFail": {
+   "lifetime": "turn",
+   "cleared": [
+    "turnStart"
+   ]
+  },
+  "doll": {
+   "lifetime": "turn",
+   "cleared": [
+    "turnStart"
+   ]
+  },
+  "doses": {
+   "lifetime": "rest",
+   "cleared": [
+    "rest"
+   ]
+  },
+  "drained": {
+   "lifetime": "battle",
+   "cleared": [
+    "endBattle"
+   ]
+  },
+  "draw": {
+   "lifetime": "scratch",
+   "cleared": [
+    "gemDraw",
+    "gemSweep"
+   ]
+  },
+  "dupAP": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "dupOf": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "ebTxt": {
+   "lifetime": "scratch",
+   "cleared": [
+    "after",
+    "use"
+   ]
+  },
+  "ejacBoost": {
+   "lifetime": "scratch",
+   "cleared": [
+    "willingChance"
+   ]
+  },
+  "ejacRun": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "elemAbsorb": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "endureMod": {
+   "lifetime": "scratch",
+   "cleared": [
+    "penInterruptCheck"
+   ]
+  },
+  "entity": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "entUses": {
+   "lifetime": "rest",
+   "cleared": [
+    "rest"
+   ]
+  },
+  "entwined": {
+   "lifetime": "turn",
+   "cleared": [
+    "turnStart"
+   ]
+  },
+  "escArtist": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "faith": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "fakeThreat": {
+   "lifetime": "battle",
+   "cleared": [
+    "battleEnd"
+   ]
+  },
+  "fallenMode": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "fatigue": {
+   "lifetime": "scratch",
+   "cleared": [
+    "clearSpellFlags"
+   ]
+  },
+  "fbond": {
+   "lifetime": "turn",
+   "cleared": [
+    "moreTurnStart"
+   ]
+  },
+  "flasher": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "flexTurn": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "focus": {
+   "lifetime": "scratch",
+   "cleared": [
+    "doCombatRoll"
+   ]
+  },
+  "forcedPP": {
+   "lifetime": "battle",
+   "cleared": [],
+   "note": "startBattle deletes it (key list in actions.js)"
+  },
+  "free": {
+   "lifetime": "battle",
+   "cleared": [
+    "endBattle",
+    "use"
+   ]
+  },
+  "freeMana": {
+   "lifetime": "battle",
+   "cleared": [
+    "clearSpellFlags",
+    "endBattle"
+   ]
+  },
+  "freeNext": {
+   "lifetime": "battle",
+   "cleared": [
+    "endBattle",
+    "freeTurn"
+   ]
+  },
+  "fsLeft": {
+   "lifetime": "battle",
+   "cleared": [
+    "moreBattleEnd"
+   ]
+  },
+  "fxCD": {
+   "lifetime": "battle",
+   "cleared": [
+    "endBattle",
+    "run"
+   ]
+  },
+  "glitterOff": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "grown": {
+   "lifetime": "turn",
+   "cleared": [
+    "turnStart"
+   ]
+  },
+  "growTo": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "hair": {
+   "lifetime": "saved",
+   "default": 0,
+   "cleared": [
+    "after"
+   ],
+   "note": "Mana stored in the hair (Hair MM); its MR refills it"
+  },
+  "heartVul": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "henshinUsed": {
+   "lifetime": "battle",
+   "default": false,
+   "cleared": [
+    "startBattle"
+   ]
+  },
+  "hit1000": {
+   "lifetime": "battle",
+   "cleared": [],
+   "note": "startBattle deletes it (key list in actions.js)"
+  },
+  "hypnoPen": {
+   "lifetime": "battle",
+   "cleared": [
+    "battleEnd"
+   ]
+  },
+  "icNet": {
+   "lifetime": "battle",
+   "cleared": [
+    "battleEnd",
+    "battleStart"
+   ]
+  },
+  "imbued": {
+   "lifetime": "battle",
+   "cleared": [
+    "endBattle",
+    "startBattle"
+   ]
+  },
+  "immK": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "immMax": {
+   "lifetime": "battle",
+   "cleared": [
+    "battleEnd",
+    "battleStart"
+   ]
+  },
+  "inBattle": {
+   "lifetime": "battle",
+   "default": false,
+   "cleared": [
+    "endBattle"
+   ],
+   "note": "set by Start Battle, cleared by End Battle"
+  },
+  "incant": {
+   "lifetime": "scratch",
+   "cleared": [
+    "clearSpellFlags",
+    "use"
+   ]
+  },
+  "incantTurn": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "innocence": {
+   "lifetime": "battle",
+   "cleared": [
+    "startBattle"
+   ]
+  },
+  "intim": {
+   "lifetime": "battle",
+   "cleared": [
+    "battleEnd"
+   ]
+  },
+  "jetBoots": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "jumpNear": {
+   "lifetime": "turn",
+   "cleared": [
+    "turnStart"
+   ]
+  },
+  "lactOff": {
+   "lifetime": "battle",
+   "cleared": [
+    "battleEnd"
+   ]
+  },
+  "lactX": {
+   "lifetime": "scratch",
+   "cleared": [
+    "doSensRoll",
+    "lactSpray"
+   ]
+  },
+  "lajja": {
+   "lifetime": "scratch",
+   "cleared": [
+    "bcSensPost"
+   ]
+  },
+  "lastHit": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "lastSensFrom": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "lewdBy": {
+   "lifetime": "turn",
+   "cleared": [
+    "turnStart"
+   ]
+  },
+  "lewdHeal": {
+   "lifetime": "scratch",
+   "cleared": [
+    "doSensRoll"
+   ]
+  },
+  "lifeAdvised": {
+   "lifetime": "rest",
+   "cleared": [
+    "rest"
+   ]
+  },
+  "lnw": {
+   "lifetime": "scratch",
+   "cleared": [
+    "afterHit"
+   ]
+  },
+  "loanTurns": {
+   "lifetime": "turn",
+   "cleared": [
+    "turnStart"
+   ]
+  },
+  "lockOnTurn": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "lofty": {
+   "lifetime": "battle",
+   "cleared": [
+    "battleStart"
+   ]
+  },
+  "lube": {
+   "lifetime": "battle",
+   "cleared": [
+    "battleEnd",
+    "battleStart"
+   ]
+  },
+  "manaAura": {
+   "lifetime": "scratch",
+   "cleared": [
+    "use"
+   ]
+  },
+  "manaX": {
+   "lifetime": "scratch",
+   "cleared": [
+    "doSensRoll",
+    "sensMid",
+    "sensPre"
+   ]
+  },
+  "minionOf": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "mjX": {
+   "lifetime": "scratch",
+   "cleared": [
+    "doSensRoll",
+    "lactSpray"
+   ]
+  },
+  "mm": {
+   "lifetime": "saved",
+   "default": 1000,
+   "cleared": [
+    "damaged",
+    "doSensRoll",
+    "luckApply"
+   ],
+   "note": "current Mana"
+  },
+  "moanPen": {
+   "lifetime": "scratch",
+   "cleared": [
+    "loseFx"
+   ]
+  },
+  "motionless": {
+   "lifetime": "scratch",
+   "cleared": [
+    "clearSpellFlags",
+    "use"
+   ]
+  },
+  "motionlessLast": {
+   "lifetime": "scratch",
+   "cleared": [
+    "castFx"
+   ]
+  },
+  "mouthHold": {
+   "lifetime": "scratch",
+   "cleared": [
+    "sync"
+   ]
+  },
+  "mrDebt": {
+   "lifetime": "turn",
+   "cleared": [
+    "turnStart",
+    "use"
+   ]
+  },
+  "mrDebtNext": {
+   "lifetime": "turn",
+   "cleared": [
+    "turnStart"
+   ]
+  },
+  "msgTurn": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "noNegSens": {
+   "lifetime": "scratch",
+   "cleared": [
+    "doSensRoll"
+   ]
+  },
+  "noRevive": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "orgBattle": {
+   "lifetime": "battle",
+   "cleared": [],
+   "note": "startBattle deletes it (key list in actions.js)"
+  },
+  "paOff": {
+   "lifetime": "rest",
+   "cleared": [
+    "rest"
+   ]
+  },
+  "persona": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "phaseInv": {
+   "lifetime": "battle",
+   "cleared": [
+    "moreBattleEnd"
+   ]
+  },
+  "phaseTurn": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "pillQ": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "poseTurn": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "pp": {
+   "lifetime": "saved",
+   "default": 0,
+   "cleared": [
+    "(top level)",
+    "longRest",
+    "luckApply"
+   ],
+   "note": "current PP"
+  },
+  "ppX": {
+   "lifetime": "scratch",
+   "cleared": [
+    "doSensRoll"
+   ]
+  },
+  "prepAP": {
+   "lifetime": "turn",
+   "cleared": [
+    "battleEnd",
+    "battleStart",
+    "turnStart"
+   ]
+  },
+  "prepFrom": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "psac": {
+   "lifetime": "battle",
+   "cleared": [
+    "battleEnd",
+    "battleStart"
+   ]
+  },
+  "ptp": {
+   "lifetime": "turn",
+   "cleared": [
+    "moreTurnStart"
+   ]
+  },
+  "pursonTurn": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "rampage": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "rampageCD": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "relentless": {
+   "lifetime": "battle",
+   "cleared": [
+    "battleEnd",
+    "battleStart"
+   ]
+  },
+  "repaired": {
+   "lifetime": "rest",
+   "cleared": [
+    "longRest",
+    "shortRest"
+   ]
+  },
+  "reuse": {
+   "lifetime": "scratch",
+   "cleared": [
+    "doCombatRoll"
+   ]
+  },
+  "revLost": {
+   "lifetime": "battle",
+   "cleared": [
+    "afterRoll",
+    "battleEnd",
+    "battleStart"
+   ]
+  },
+  "rewound": {
+   "lifetime": "battle",
+   "cleared": [
+    "moreBattleEnd"
+   ]
+  },
+  "riteOn": {
+   "lifetime": "turn",
+   "cleared": [
+    "turnStart"
+   ]
+  },
+  "rollHist": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "rushEnd": {
+   "lifetime": "turn",
+   "cleared": [
+    "turnStart"
+   ]
+  },
+  "sacrifice": {
+   "lifetime": "scratch",
+   "cleared": [
+    "doCombatRoll",
+    "ebDamage"
+   ]
+  },
+  "sensCut": {
+   "lifetime": "scratch",
+   "cleared": [
+    "doSensRoll"
+   ]
+  },
+  "sensFixed": {
+   "lifetime": "scratch",
+   "cleared": [
+    "land"
+   ]
+  },
+  "sensFrom": {
+   "lifetime": "scratch",
+   "cleared": [
+    "doSensRoll"
+   ]
+  },
+  "sensIgnore": {
+   "lifetime": "scratch",
+   "cleared": [
+    "bcSensPost"
+   ]
+  },
+  "sensMul": {
+   "lifetime": "scratch",
+   "cleared": [
+    "doSensRoll",
+    "sensMid"
+   ]
+  },
+  "sensNoPP": {
+   "lifetime": "scratch",
+   "cleared": [
+    "land"
+   ]
+  },
+  "sensThisTurn": {
+   "lifetime": "turn",
+   "default": 0,
+   "cleared": [
+    "endTurn",
+    "startBattle"
+   ]
+  },
+  "sexDmgX": {
+   "lifetime": "scratch",
+   "cleared": [
+    "doSensRoll",
+    "sensPre"
+   ]
+  },
+  "sexHit": {
+   "lifetime": "battle",
+   "cleared": [],
+   "note": "startBattle deletes it (key list in actions.js)"
+  },
+  "shatterTurn": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "shedTurn": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "simEsc": {
+   "lifetime": "turn",
+   "cleared": [
+    "simEscHit",
+    "turnStart"
+   ]
+  },
+  "slam": {
+   "lifetime": "scratch",
+   "cleared": [
+    "use"
+   ]
+  },
+  "sliceTurn": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "sp": {
+   "lifetime": "saved",
+   "default": 20,
+   "cleared": [
+    "land"
+   ],
+   "note": "current SP"
+  },
+  "spGain": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "srUsed": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "stare": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "steadfast": {
+   "lifetime": "scratch",
+   "cleared": [
+    "bcBattleStart"
+   ]
+  },
+  "superAft": {
+   "lifetime": "turn",
+   "cleared": [
+    "battleEnd",
+    "turnStart",
+    "use"
+   ]
+  },
+  "superTurns": {
+   "lifetime": "battle",
+   "cleared": [
+    "battleEnd",
+    "superEnd"
+   ]
+  },
+  "superUsed": {
+   "lifetime": "battle",
+   "cleared": [
+    "battleEnd"
+   ]
+  },
+  "surSeen": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "sustain": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "symPP": {
+   "lifetime": "battle",
+   "cleared": [
+    "battleEnd",
+    "battleStart",
+    "symbolBacklash"
+   ]
+  },
+  "talBar": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "teats": {
+   "lifetime": "battle",
+   "cleared": [
+    "moreBattleEnd"
+   ]
+  },
+  "tight": {
+   "lifetime": "battle",
+   "cleared": [
+    "endBattle"
+   ]
+  },
+  "toxRoll": {
+   "lifetime": "scratch",
+   "cleared": [
+    "afterRoll",
+    "preRoll",
+    "rollAborted"
+   ]
+  },
+  "trend": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "turn": {
+   "lifetime": "saved",
+   "default": 1,
+   "cleared": [],
+   "note": "turn counter"
+  },
+  "unavoidNext": {
+   "lifetime": "scratch",
+   "cleared": [
+    "doCombatRoll"
+   ]
+  },
+  "veil": {
+   "lifetime": "battle",
+   "cleared": [
+    "battleEnd"
+   ]
+  },
+  "ventUsed": {
+   "lifetime": "battle",
+   "cleared": [
+    "endBattle",
+    "use"
+   ]
+  },
+  "vhope": {
+   "lifetime": "rest",
+   "cleared": [
+    "rest"
+   ]
+  },
+  "vision": {
+   "lifetime": "turn",
+   "cleared": [
+    "battleEnd",
+    "turnStart"
+   ]
+  },
+  "wall": {
+   "lifetime": "scratch",
+   "cleared": [
+    "wallBreak"
+   ]
+  },
+  "wallCD": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "wingEva": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "wingFell": {
+   "lifetime": "scratch",
+   "cleared": [
+    "sync"
+   ]
+  },
+  "wombCast": {
+   "lifetime": "scratch",
+   "cleared": [
+    "doCombatRoll"
+   ]
+  },
+  "xDmg": {
+   "lifetime": "scratch",
+   "cleared": [
+    "doCombatRoll"
+   ]
+  }
+ }
+}
