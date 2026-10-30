@@ -11170,7 +11170,8 @@
    "d": "2026-10-30"
   },
   {
-   "a": "Fundamental Force Imbalance on an item: Damage Negation and extra damage received act on the damage the item takes, BPD is Extra Physical Damage for Attacks with it, Max Total HP is its ID and Max MM its Mana; SD, Corruption and Resistance have nothing to act on."
+   "r": "Fundamental Force Imbalance on an item: Damage Negation and extra damage received act on the damage the item takes, BPD is Extra Physical Damage for Attacks with it, Max Total HP is its ID and Max MM its Mana; SD, Corruption and Resistance have nothing to act on.",
+   "d": "2026-10-30"
   }
  ],
  "tsuku.ideal.henshin": [
@@ -11265,7 +11266,8 @@
    "q": "Shared Ego | The effects of an Ideal Tsukumogami can be given to Any Equipped Item. The Wearer can freely choose what Items this effect is given to and when it applies."
   },
   {
-   "a": "Shared Ego: the Sanctified item that has the Ideal Tsukumogami shares its Ideal effects with the other equipped items the wearer ticks on it."
+   "r": "Shared Ego: the Sanctified item that has the Ideal Tsukumogami shares its Ideal effects with the other equipped items the wearer ticks on it.",
+   "d": "2026-10-30"
   }
  ]
 }
