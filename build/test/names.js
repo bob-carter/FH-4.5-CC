@@ -48,9 +48,9 @@ function scan(DB){ DB=DB||db(); const K=known(DB), hits=[];
   const SPECIAL=new Set([...fs.readFileSync(path.join(SRC,"locks.js"),"utf8").matchAll(/(?:\{|^\s+)"?([\w ]+)"?:st=>/gm)].map(m=>m[1]));
   DB.entries.forEach(e=>{ if(e.req) e.req.split("&").flatMap(p=>p.split("|")).map(x=>x.trim()).filter(x=>x&&!SPECIAL.has(x)).forEach(n=>hits.push({file:"data",line:0,name:n,how:e.n+" req",entry:e.n}));
     if(e.inc) e.inc.split(",").map(x=>x.trim()).filter(Boolean).forEach(n=>hits.push({file:"data",line:0,name:n,how:e.n+" inc",entry:e.n,inc:1})); });
-  // inc is read with incHas (reg/shared.js): an entry, a group of entries, a modification, or "Cybernetics: <group> Mod"
+  // inc is read with incHas (reg/shared.js): an entry, a group of entries ("group:X" when X is also an entry's name), a modification, or "Cybernetics: <group> Mod"
   const G=new Set(DB.entries.map(e=>e.g)), CY=new Set([...fs.readFileSync(path.join(SRC,"advanced.js"),"utf8").matchAll(/\{id:"(\w+)"/g)].map(m=>m[1]));
-  const ok=h=>K.has(h.name)||(h.inc&&(G.has(h.name)||(()=>{ const m=h.name.match(/^Cybernetics: (\w+) Mod$/); return !!m&&CY.has(m[1]); })()));
+  const ok=h=>K.has(h.name)||(h.inc&&(G.has(h.name)||/^group:/.test(h.name)&&G.has(h.name.slice(6))||(()=>{ const m=h.name.match(/^Cybernetics: (\w+) Mod$/); return !!m&&CY.has(m[1]); })()));
   return {K,hits,unknown:hits.filter(h=>!ok(h))}; }
 function check(DB){ DB=DB||db(); const {hits,unknown}=scan(DB); let S={}; try{ S=JSON.parse(fs.readFileSync(SKIP,"utf8")); }catch(e){}
   const key=h=>h.file+"|"+h.name, open=unknown.filter(h=>!S[key(h)]), seen=new Set(unknown.map(key)), stale=Object.keys(S).filter(k=>!seen.has(k));

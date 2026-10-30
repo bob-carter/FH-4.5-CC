@@ -24,7 +24,7 @@ function formSwitch(st,id,why){
 }
 // Magical Girl upkeep at the end of each turn (Mana Gain is applied first)
 function formTurn(st,notes){ if(!isMG(st)||!isTransformed(st)) return;
-  if(st.cur.draw==="mech"&&mechFull(st)){ const m=mechRec(st); m.bat=Math.max(0,(m.bat|0)-100); notes.push("Magical Girl State: −100 Mana (from the Mech's Internal Battery)"); techShutdown(st,notes); return; }
+  if(st.cur.draw==="mech"&&mechFull(st)){ mechBatSet(st,mechBat(st)-100); notes.push("Magical Girl State: −100 Mana (from "+mechPwrName(st)+")"); techShutdown(st,notes); return; }
   st.cur.mm=Math.max(0,st.cur.mm-100); notes.push("Magical Girl State: −100 Mana"); if(st.cur.mm<=0){ formSwitch(st,"base","Out of Mana"); notes.push("Out of Mana: reverted to Civilian"); } }
 function renderForms(){
   if(!hasHenshin(ST)) return "";

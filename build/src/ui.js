@@ -64,7 +64,7 @@ function renderS1(){
     let rows="";
     const early=regRule(ST,"earlySacrifice");
     for(let L=early?1:2;L<=ST.lvl.level;L++){ const s=ST.lvl.sac[L]||{};
-      rows+=`<tr><td>${L===1?"1 (Early)":L}</td><td>${L===1?'<span class="muted small">Early Sacrifice Exchange</span>':sel(`lvl.ups.${L}`,[["","—"],["HP","HP +20"],["MM","MM +50"],["MR","MR +5"],["SP","SP +2"]].concat((C.stats.HAIRMR|0)>0||ST.lvl.ups[L]==="HAIRMR"?[["HAIRMR","Hair MR +5"]]:[]),ST.lvl.ups[L]||"")}</td>
+      rows+=`<tr><td>${L===1?"1 (Early)":L}</td><td>${L===1?'<span class="muted small">Early Sacrifice Exchange</span>':sel(`lvl.ups.${L}`,[["","—"],["HP","HP +20"],["MM","MM +50"],["MR","MR +5"],["SP","SP +2"]].concat(regRule(ST,"mechSuit")||ST.lvl.ups[L]==="MECHBAT"?[["MECHBAT","Mech Battery +50"]]:[]).concat((C.stats.HAIRMR|0)>0||ST.lvl.ups[L]==="HAIRMR"?[["HAIRMR","Hair MR +5"]]:[]),ST.lvl.ups[L]||"")}</td>
        ${regRule(ST,"doubleEPNeed")?`<td colspan="2" class="small muted">Immortal: no Sacrifice Exchange</td>`:`<td>${sel(`lvl.sac.${L}.dir`,[["toTrait","Stat → Trait"],["toStat","Trait → Stat"]],s.dir||"toTrait")}</td><td>${sel(`lvl.sac.${L}.stat`,[["","No exchange"],["HP","40 HP"],["MM","100 MM"],["MR","10 MR"],["SP","4 SP"]],s.stat||"")}</td>`}</tr>`; }
     h+=`<div class="card" style="grid-column:1/-1"><h4>Level-Up Bonuses & Sacrifice Exchanges <span class="r small muted">One upgrade and at most one exchange per level. Level-up HP goes to the body-part table's unallocated pool.</span></h4>
      ${rows?`<div class="tw"><table><tr><th>Lv</th><th>Upgrade</th><th>Exchange direction</th><th>Exchange (1 Trait each)</th></tr>${rows}</table></div>`:`<div class="muted small">Level 1, no level-ups yet.</div>`}</div>`;
@@ -321,7 +321,7 @@ function reqCheck(e){
   { const g=genLock(ST,e); if(g) w.push(g); }
   if(e.inc){ const bad=e.inc.split(",").filter(n=>incHas(ST,n.trim())); if(bad.length) w.push("Incompatible with "+bad.join(", ")); }
   // and the other way: something they have lists this entry (or its group) as incompatible
-  { const mine=ST.chars.concat(ST.traits).filter(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].inc&&BYKEY[o.key]!==e).map(o=>BYKEY[o.key]).filter(x=>x.inc.split(",").map(s=>s.trim()).some(n=>n===e.n||n===e.g)&&!(e.inc||"").split(",").some(n=>n.trim().startsWith(x.n+": ")));   /* a list naming one option of theirs ("Handicapped: Missing Arm") is the more exact one */ if(mine.length&&!w.some(s=>/^Incompatible/.test(s))) w.push("Incompatible with "+mine.map(x=>x.n).join(", ")); }
+  { const mine=ST.chars.concat(ST.traits).filter(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].inc&&BYKEY[o.key]!==e).map(o=>BYKEY[o.key]).filter(x=>x.inc.split(",").map(s=>s.trim()).some(n=>n===e.n||n===e.g||n==="group:"+e.g)&&!(e.inc||"").split(",").some(n=>n.trim().startsWith(x.n+": ")));   /* a list naming one option of theirs ("Handicapped: Missing Arm") is the more exact one */ if(mine.length&&!w.some(s=>/^Incompatible/.test(s))) w.push("Incompatible with "+mine.map(x=>x.n).join(", ")); }
   if(e.enemy&&ST.id.type!=="Enemy") w.push("Enemy only");
   w.push(...banReasons(ST,e));
   const m=(e.meta||"").match(/Corruption Stage: (\w+)(?: Or (Higher|Lower))?/i); if(m&&ST.id.type!=="Enemy"){ const need=STAGE_ORDER.indexOf(m[1]); const have=STAGE_ORDER.indexOf(C.stage); if(need>=0){ if(m[2]==="Higher"&&have<need) w.push("Needs Corruption Stage "+m[1]+" or higher (now "+C.stage+")"); else if(m[2]==="Lower"&&have>need) w.push("Needs Corruption Stage "+m[1]+" or lower"); else if(!m[2]&&m[1]!=="Any"&&have!==need) w.push("Needs Corruption Stage "+m[1]); } }
@@ -358,10 +358,12 @@ function handChk(kind,i,o,e){ return regActs(REGS[e.n])?`<div class="tiny handch
 // when it is added
 const implOf=e=>e&&(window.IMPL||{})[e.n];
 function implText(e){ const x=implOf(e); if(!x) return "";
-  return x.s==="partial"?"Partly automated."+(x.w&&x.w!=="."?" Applied by the sheet: "+x.w:"")+" Apply by hand: "+x.m
-    :x.s==="narrative"?"Narrative / GM entry: the sheet doesn't automate it; apply it from the rule text."+(x.m?" "+x.m:"")
-    :"Not implemented yet: the sheet doesn't apply its effects; apply them from the rule text."+(x.m?" "+x.m:""); }
-const implLabel=x=>x.s==="partial"?"partly automated":x.s==="narrative"?"rule text only":"not implemented";
+  return x.s==="partial"?"Partly manual."+(x.w&&x.w!=="."?" Applied by the sheet: "+x.w:"")+" Apply by hand: "+x.m
+    :x.s==="narrative"?"Manual (GM): the sheet doesn't automate it on purpose; apply it from the rule text."+(x.m?" "+x.m:"")
+    :"Manual: the sheet doesn't apply its effects; apply them by hand."+(x.m?" "+x.m:""); }
+const implLabel=x=>x.s==="partial"?"partly manual":x.s==="narrative"?"manual (GM)":"manual";
+// the log line when a marked entry's ability, special roll or Trait Spell is used: what the player still applies by hand
+function implLog(n){ const x=n&&(window.IMPL||{})[n]; return x?" · ⚠ by hand ("+n+"): "+(x.s==="narrative"?"apply it from the rule text":x.m.replace(/.$/,"")):""; }
 function implChip(e,short){ const x=implOf(e); if(!x) return "";
   return `<span class="chip impl impl-${x.s}" data-tip="${tip(`<h5>${esc(e.n)}: ${implLabel(x)}</h5><div style="max-width:340px">${esc(implText(e))}</div>`)}">⚠${short?"":" "+implLabel(x)}</span>`; }
 function implAdvise(e){ const x=implOf(e); if(x&&typeof showToast==="function") showToast("⚠ "+e.n+": "+implLabel(x)+" (hover its ⚠ for details)"); }

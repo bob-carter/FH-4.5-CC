@@ -107,7 +107,7 @@ function useAbility(n,inputs){ const row=abilEntries().find(([e])=>e.n===n); if(
   if(auto("abilityCost")){ if(c.AP) ST.cur.ap-=c.AP; if(c.SP) ST.cur.sp-=c.SP; if(c.MM) manaSpend(ST,c.MM); if(c.PP) ST.cur.pp=Math.min(C.ppMax,ST.cur.pp+c.PP); }
   if(abilOnce(e,A)) (ST.cur.abilUsed=ST.cur.abilUsed||{})[e.n]=ST.cur.turn;
   { const au=regText(regFire("abilityUsed",ST,e,res)); if(au) log("Triggered",au.replace(/^ · /,"")); }
-  log(A&&A.name||e.n,res+(auto("abilityCost")&&Object.keys(c).length?" · −"+Object.entries(c).map(([k,v])=>v+" "+k).join(", "):""));
+  log(A&&A.name||e.n,res+implLog(e.n)+(auto("abilityCost")&&Object.keys(c).length?" · −"+Object.entries(c).map(([k,v])=>v+" "+k).join(", "):""));
   commit(); showConfirm(A&&A.name||e.n,res); }
 
 // ======================= NEUTRAL SPELL EFFECTS =======================

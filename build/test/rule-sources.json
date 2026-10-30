@@ -1647,6 +1647,42 @@
  "data.rows": [
   {
    "b": "Base",
+   "q": "Moderate | 80 | 240 | 400"
+  },
+  {
+   "b": "Base",
+   "q": "Major | 120 | 360 | 600"
+  },
+  {
+   "b": "Base",
+   "q": "Monumental | 160 | 480 | 800"
+  },
+  {
+   "b": "Base",
+   "q": "Magnificent | 200 | 600 | 1000"
+  },
+  {
+   "b": "Base",
+   "q": "Feathery | 0"
+  },
+  {
+   "b": "Base",
+   "q": "Medium | 2"
+  },
+  {
+   "b": "Base",
+   "q": "Heavy | 4"
+  },
+  {
+   "b": "Base",
+   "q": "Cumbersome | 8"
+  },
+  {
+   "b": "Base",
+   "q": "Leaden | 16"
+  },
+  {
+   "b": "Base",
    "q": "Squad | 5 ~ 12"
   },
   {
@@ -1682,16 +1718,208 @@
    "q": "Field Army | 50,001 ~ 200,000"
   },
   {
+   "b": "Base",
+   "q": "Team | x1"
+  },
+  {
+   "b": "Base",
+   "q": "Squad | x2"
+  },
+  {
+   "b": "Base",
+   "q": "Section | x3"
+  },
+  {
+   "b": "Base",
+   "q": "Platoon | x4"
+  },
+  {
+   "b": "Base",
+   "q": "Company | x5"
+  },
+  {
+   "b": "Base",
+   "q": "Battalion | x6"
+  },
+  {
+   "b": "Base",
+   "q": "Brigade | x7"
+  },
+  {
+   "b": "Base",
+   "q": "Division | x8"
+  },
+  {
+   "b": "Base",
+   "q": "Corps | x9"
+  },
+  {
+   "b": "Base",
+   "q": "Field Army | x10"
+  },
+  {
+   "b": "Base",
+   "q": "Army Group | x11"
+  },
+  {
+   "b": "Base",
+   "q": "Army Region | x12"
+  },
+  {
+   "b": "Base",
+   "q": "Team | +1"
+  },
+  {
+   "b": "Base",
+   "q": "Squad | +2"
+  },
+  {
+   "b": "Base",
+   "q": "Section | +3"
+  },
+  {
+   "b": "Base",
+   "q": "Platoon | +4"
+  },
+  {
+   "b": "Base",
+   "q": "Company | +5"
+  },
+  {
+   "b": "Base",
+   "q": "Battalion | +6"
+  },
+  {
+   "b": "Base",
+   "q": "Brigade | +7"
+  },
+  {
+   "b": "Base",
+   "q": "Division | +8"
+  },
+  {
+   "b": "Base",
+   "q": "Corps | +9"
+  },
+  {
+   "b": "Base",
+   "q": "Field Army | +10"
+  },
+  {
+   "b": "Base",
+   "q": "Army Group | +11"
+  },
+  {
+   "b": "Base",
+   "q": "Army Region | +12"
+  },
+  {
+   "b": "Base",
+   "q": "Team | -1"
+  },
+  {
+   "b": "Base",
+   "q": "Squad | -2"
+  },
+  {
+   "b": "Base",
+   "q": "Section | -3"
+  },
+  {
+   "b": "Base",
+   "q": "Platoon | -4"
+  },
+  {
+   "b": "Base",
+   "q": "Company | -5"
+  },
+  {
+   "b": "Base",
+   "q": "Battalion | -6"
+  },
+  {
+   "b": "Base",
+   "q": "Brigade | -7"
+  },
+  {
+   "b": "Base",
+   "q": "Division | -8"
+  },
+  {
+   "b": "Base",
+   "q": "Corps | -9"
+  },
+  {
+   "b": "Base",
+   "q": "Field Army | -10"
+  },
+  {
+   "b": "Base",
+   "q": "Army Group | -11"
+  },
+  {
+   "b": "Base",
+   "q": "Army Region | -12"
+  },
+  {
+   "b": "Base",
+   "q": "Lowly | 100"
+  },
+  {
+   "b": "Base",
+   "q": "Monstrous | 125"
+  },
+  {
+   "b": "Base",
+   "q": "Devil | 150"
+  },
+  {
+   "b": "Base",
+   "q": "Fiend | 175"
+  },
+  {
+   "b": "Base",
+   "q": "Lord | 200"
+  },
+  {
+   "b": "Items",
+   "q": "Feathery | 0"
+  },
+  {
+   "b": "Items",
+   "q": "Light | 1"
+  },
+  {
+   "b": "Items",
+   "q": "Medium | 2"
+  },
+  {
+   "b": "Items",
+   "q": "Heavy | 4"
+  },
+  {
+   "b": "Items",
+   "q": "Cumbersome | 8"
+  },
+  {
+   "b": "Items",
+   "q": "Leaden | 16"
+  },
+  {
    "b": "Items",
    "q": "Active | Weight: Varies | OD: Varies | Held"
   },
   {
    "b": "Items",
-   "q": "Status Effect … Active | Weight: Varies | OD: Varies | Held"
+   "q": "~~~~ Shield Bearer … Active | Weight: Varies | OD: Varies | Held"
   },
   {
    "b": "Items",
    "q": "Active | Weight: Varies | OD: 1/1 | Held"
+  },
+  {
+   "b": "Items",
+   "q": "~~~~ Explosive Crash … Active | Weight: Varies | OD: 1/1 | Held"
   },
   {
    "b": "Items",
@@ -2452,6 +2680,26 @@
   {
    "b": "Items",
    "q": "Tank Crop Top … - Chest | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Tank Crop Top … - Shoulders | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "Tank Crop Top … - Upper Arm | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Tank Crop Top … - Lower Arm | CD: 6/6 (Optional)"
+  },
+  {
+   "b": "Items",
+   "q": "Tank Crop Top … - Lower Arm | CD: 6/6 (Optional) … - Chest | CD: 14/14"
+  },
+  {
+   "b": "Items",
+   "q": "Tank Crop Top … - Stomach | CD: 14/14"
   },
   {
    "b": "Items",
@@ -3835,6 +4083,18 @@
   },
   {
    "b": "Items",
+   "q": "Sheath Dress … - Genitalia | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Sheath Dress … - Ass | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD: 30/30 … - Upper Leg | CD: 6/6"
+  },
+  {
+   "b": "Items",
    "q": "Slip Dress … - Shoulders | CD: 2/2"
   },
   {
@@ -5023,11 +5283,27 @@
   },
   {
    "b": "Items",
+   "q": "Sport Jacket … - Shoulders | CD: 4/4"
+  },
+  {
+   "b": "Items",
    "q": "Total Max CD: 50/50 … - Upper Arm | CD: 6/6"
   },
   {
    "b": "Items",
    "q": "Total Max CD: 50/50 … - Lower Arm | CD: 6/6"
+  },
+  {
+   "b": "Items",
+   "q": "Sport Jacket … - Chest | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Sport Jacket … - Stomach | CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Sport Jacket … - Hips | CD: 2/2"
   },
   {
    "b": "Items",
@@ -5647,7 +5923,7 @@
   },
   {
    "b": "Items",
-   "q": "Eyewear … Passive | Outerwear | Weight: Feathery | OD: 1/1"
+   "q": "~~~~ Eyewear … Passive | Outerwear | Weight: Feathery | OD: 1/1"
   },
   {
    "b": "Items",
@@ -5667,7 +5943,7 @@
   },
   {
    "b": "Items",
-   "q": "Pasties … Passive | Body Adornment | Weight: Feathery | OD: 1/1"
+   "q": "~~~~ Pasties … Passive | Body Adornment | Weight: Feathery | OD: 1/1"
   },
   {
    "b": "Items",
@@ -5675,7 +5951,7 @@
   },
   {
    "b": "Items",
-   "q": "Fake Nails … Passive | Body Adornment | Weight: Feathery | OD: 1/1"
+   "q": "~~~~ Fake Nails … Passive | Body Adornment | Weight: Feathery | OD: 1/1"
   },
   {
    "b": "Items",
@@ -5783,11 +6059,11 @@
   },
   {
    "b": "Items",
-   "q": "Flashlight … Active | Weight: Medium | Held | OD: 10/10 | Cost: 1 AP"
+   "q": "~~~~ Flashlight … Active | Weight: Medium | Held | OD: 10/10 | Cost: 1 AP"
   },
   {
    "b": "Items",
-   "q": "Cellphone … Active | Weight: Light | Held | OD: 1/1"
+   "q": "~~~~ Cellphone … Active | Weight: Light | Held | OD: 1/1"
   },
   {
    "b": "Items",
@@ -5815,7 +6091,7 @@
   },
   {
    "b": "Items",
-   "q": "Magic Marker … Active | Weight: Light | Held | OD: 1/1"
+   "q": "~~~~ Magic Marker … Active | Weight: Light | Held | OD: 1/1"
   },
   {
    "b": "Items",
@@ -5827,15 +6103,15 @@
   },
   {
    "b": "Items",
-   "q": "Tria Prima … Active | Weight: Varies | Held | OD: 1/1 | Cost: 1 AP"
+   "q": "~~~~ Tria Prima … Active | Weight: Varies | Held | OD: 1/1 | Cost: 1 AP"
   },
   {
    "b": "Items",
-   "q": "Thoth Tarot … Active | Weight: Light | Held | OD: 1/1 | Cost: 1 AP"
+   "q": "~~~~ Thoth Tarot … Active | Weight: Light | Held | OD: 1/1 | Cost: 1 AP"
   },
   {
    "b": "Items",
-   "q": "Spiritual Object … Active | Weight: Light | Held | OD: 10/10"
+   "q": "~~~~ Spiritual Object … Active | Weight: Light | Held | OD: 10/10"
   },
   {
    "b": "Items",
@@ -5855,7 +6131,7 @@
   },
   {
    "b": "Items",
-   "q": "Hyperspace Cube … Active | Weight: Light | Held | OD: 10/10 | Cost: 1 AP"
+   "q": "~~~~ Hyperspace Cube … Active | Weight: Light | Held | OD: 10/10 | Cost: 1 AP"
   },
   {
    "b": "Items",
@@ -5900,6 +6176,10 @@
   {
    "b": "Items",
    "q": "Active | Weight: Leaden | Held | OD: 30/30 | Cost: 1 AP To Fire & Disengage"
+  },
+  {
+   "b": "Items",
+   "q": "Cost: 1 AP … Active | Weight: Light | Held | OD: 10/10"
   },
   {
    "b": "Items",
@@ -5983,7 +6263,7 @@
   },
   {
    "b": "Items",
-   "q": "Egg Vibrator … Active | Initiated By Lewd or Violate | Weight: Light | Insertable: Pussy Or Ass | Max Penetration Stage: 4"
+   "q": "~~~~ Egg Vibrator … Active | Initiated By Lewd or Violate | Weight: Light | Insertable: Pussy Or Ass | Max Penetration Stage: 4"
   },
   {
    "b": "Items",
@@ -5995,7 +6275,7 @@
   },
   {
    "b": "Items",
-   "q": "Clit Ring Vibrator … Passive | Initiated By Grapple | Weight: Feathery | Wearable: Body Adornment | Roll Strength: 25 | OD 2/2"
+   "q": "~~~~ Clit Ring Vibrator … Passive | Initiated By Grapple | Weight: Feathery | Wearable: Body Adornment | Roll Strength: 25 | OD 2/2"
   },
   {
    "b": "Items",
@@ -6011,7 +6291,7 @@
   },
   {
    "b": "Items",
-   "q": "Exotic Dildo … Active | Initiated By Violate | Weight: Medium | Held | OD 25/25"
+   "q": "~~~~ Exotic Dildo … Active | Initiated By Violate | Weight: Medium | Held | OD 25/25"
   },
   {
    "b": "Items",
@@ -6023,7 +6303,7 @@
   },
   {
    "b": "Items",
-   "q": "Mouth Onahole … Active | Initiated By Violate | Weight: Light | Held | OD 5/5"
+   "q": "~~~~ Mouth Onahole … Active | Initiated By Violate | Weight: Light | Held | OD 5/5"
   },
   {
    "b": "Items",
@@ -6031,11 +6311,11 @@
   },
   {
    "b": "Items",
-   "q": "Voodoo Onahole … Active | Initiated By Violate | Weight: Medium | Held | OD 10/10"
+   "q": "~~~~ Voodoo Onahole … Active | Initiated By Violate | Weight: Medium | Held | OD 10/10"
   },
   {
    "b": "Items",
-   "q": "Mimic Onahole … Active | Initiated By Violate | Weight: Light | Held | OD 5/5"
+   "q": "~~~~ Mimic Onahole … Active | Initiated By Violate | Weight: Light | Held | OD 5/5"
   },
   {
    "b": "Items",
@@ -6063,11 +6343,11 @@
   },
   {
    "b": "Items",
-   "q": "Sedative Oil … Active | Initiated By Lewd | Weight: Light | Held | OD 1/1"
+   "q": "~~~~ Sedative Oil … Active | Initiated By Lewd | Weight: Light | Held | OD 1/1"
   },
   {
    "b": "Items",
-   "q": "Brainwash Oil … Active | Initiated By Lewd | Weight: Light | Held | OD 1/1"
+   "q": "~~~~ Brainwash Oil … Active | Initiated By Lewd | Weight: Light | Held | OD 1/1"
   },
   {
    "b": "Items",
@@ -6143,7 +6423,7 @@
   },
   {
    "b": "Items",
-   "q": "Challenge Badge … Passive | Weight: Feathery | Wearable"
+   "q": "~~~~ Challenge Badge … Passive | Weight: Feathery | Wearable"
   },
   {
    "b": "Body",
@@ -6571,15 +6851,15 @@
   },
   {
    "b": "Body",
-   "q": "Numbed Nub … -5 MR | -2"
+   "q": "~~~~ Numbed Nub … -5 MR | -2"
   },
   {
    "b": "Body",
-   "q": "Numbed Nub … -10 MR | -4"
+   "q": "~~~~ Numbed Nub … -10 MR | -4"
   },
   {
    "b": "Body",
-   "q": "Numbed Nub … -15 MR | -6"
+   "q": "~~~~ Numbed Nub … -15 MR | -6"
   },
   {
    "b": "Body",
@@ -6754,16 +7034,152 @@
    "q": "Sharpen | +2 Extra Physical Damage. | 30"
   },
   {
+   "b": "Soul",
+   "q": "+1000 ~ 800 PP | 100"
+  },
+  {
+   "b": "Soul",
+   "q": "799 ~ 600 PP | 75"
+  },
+  {
+   "b": "Soul",
+   "q": "599 ~ 400 PP | 50"
+  },
+  {
+   "b": "Soul",
+   "q": "399 ~ 200 PP | 25"
+  },
+  {
+   "b": "Soul",
+   "q": "199 ~ 0 PP | 10"
+  },
+  {
+   "b": "Soul",
+   "q": "199 ~ 0 Mana | 100"
+  },
+  {
+   "b": "Soul",
+   "q": "399 ~ 200 Mana | 75"
+  },
+  {
+   "b": "Soul",
+   "q": "599 ~ 400 Mana | 50"
+  },
+  {
+   "b": "Soul",
+   "q": "799 ~ 600 Mana | 25"
+  },
+  {
+   "b": "Soul",
+   "q": "+1000 ~ 800 Mana | 10"
+  },
+  {
+   "b": "Soul",
+   "q": "+1000 ~ 800 Mana | 100"
+  },
+  {
+   "b": "Soul",
+   "q": "799 ~ 600 Mana | 75"
+  },
+  {
+   "b": "Soul",
+   "q": "~~~~ Mana Powered … 599 ~ 400 Mana | 50"
+  },
+  {
+   "b": "Soul",
+   "q": "399 ~ 200 Mana | 25"
+  },
+  {
+   "b": "Soul",
+   "q": "~~~~ Mana Powered … 199 ~ 0 Mana | 10"
+  },
+  {
+   "b": "Soul",
+   "q": "Proficiency | Increased to +2 AP."
+  },
+  {
+   "b": "Soul",
+   "q": "Fiery | Increased to +10 Attack."
+  },
+  {
+   "b": "Soul",
+   "q": "Nimble | Increased to +10 Evasion."
+  },
+  {
+   "b": "Soul",
+   "q": "Unwavering | Increased to +10 Resistance."
+  },
+  {
+   "b": "Soul",
+   "q": "Flexible | Increased to +10 Escape."
+  },
+  {
+   "b": "Soul",
+   "q": "Defiant | Increased to +10 Struggle."
+  },
+  {
+   "b": "Soul",
+   "q": "Perverted | Increased to +10 Lewd."
+  },
+  {
+   "b": "Soul",
+   "q": "Spiteful | Increased to +10 Curse."
+  },
+  {
+   "b": "Soul",
+   "q": "Forceful | Increased to +10 Violate."
+  },
+  {
+   "b": "Soul",
+   "q": "Minor | 25"
+  },
+  {
+   "b": "Soul",
+   "q": "Moderate | 20"
+  },
+  {
+   "b": "Soul",
+   "q": "Talisman Limit … Major | 15"
+  },
+  {
+   "b": "Soul",
+   "q": "Monumental | 10"
+  },
+  {
+   "b": "Soul",
+   "q": "Magnificent | 5"
+  },
+  {
+   "b": "Soul",
+   "q": "Minor | +5"
+  },
+  {
+   "b": "Soul",
+   "q": "Moderate | +4"
+  },
+  {
+   "b": "Soul",
+   "q": "Major | +3"
+  },
+  {
+   "b": "Soul",
+   "q": "Monumental | +2"
+  },
+  {
+   "b": "Soul",
+   "q": "Magnificent | +1"
+  },
+  {
    "b": "Magic",
    "q": "Passive | Can be Chosen Multiple Times. One per Elemental."
   },
   {
    "b": "Magic",
-   "q": "Elemental Immunity … Passive | Can be Chosen Multiple Times. One per Elemental."
+   "q": "~~~~ Elemental Immunity … Passive | Can be Chosen Multiple Times. One per Elemental."
   },
   {
    "b": "Magic",
-   "q": "Elemental Absorption … Passive | Can be Chosen Multiple Times. One per Elemental."
+   "q": "~~~~ Elemental Absorption … Passive | Can be Chosen Multiple Times. One per Elemental."
   },
   {
    "b": "Magic",
@@ -6779,7 +7195,7 @@
   },
   {
    "b": "Magic",
-   "q": "Copycat … Active | Cost: 1 AP | Neutral Action"
+   "q": "~~~~ Copycat … Active | Cost: 1 AP | Neutral Action"
   },
   {
    "b": "Magic",
@@ -6787,23 +7203,23 @@
   },
   {
    "b": "Magic",
-   "q": "Careful Casting … Passive | Requires Energy Blast or Polemokinesis"
+   "q": "~~~~ Careful Casting … Passive | Requires Energy Blast or Polemokinesis"
   },
   {
    "b": "Magic",
-   "q": "Rapid Fire … Passive | Requires Energy Blast or Polemokinesis"
+   "q": "~~~~ Rapid Fire … Passive | Requires Energy Blast or Polemokinesis"
   },
   {
    "b": "Magic",
-   "q": "Power Bomb … Passive | Requires Energy Blast or Polemokinesis"
+   "q": "~~~~ Power Bomb … Passive | Requires Energy Blast or Polemokinesis"
   },
   {
    "b": "Magic",
-   "q": "Dense Mix … Passive | Requires Energy Blast or Polemokinesis"
+   "q": "~~~~ Dense Mix … Passive | Requires Energy Blast or Polemokinesis"
   },
   {
    "b": "Magic",
-   "q": "Sharing Is Caring … Active | Cost: 1 AP | Neutral Action"
+   "q": "~~~~ Sharing Is Caring … Active | Cost: 1 AP | Neutral Action"
   },
   {
    "b": "Magic",
@@ -6819,7 +7235,7 @@
   },
   {
    "b": "Magic",
-   "q": "Incorporeal … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
+   "q": "~~~~ Incorporeal … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
   },
   {
    "b": "Magic",
@@ -6831,7 +7247,7 @@
   },
   {
    "b": "Magic",
-   "q": "Phantom Armor … Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any"
+   "q": "~~~~ Phantom Armor … Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any"
   },
   {
    "b": "Magic",
@@ -6839,23 +7255,27 @@
   },
   {
    "b": "Magic",
-   "q": "Share … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
+   "q": "~~~~ Share … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
   },
   {
    "b": "Magic",
-   "q": "Voodoo Protection … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
+   "q": "~~~~ Voodoo Protection … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
   },
   {
    "b": "Magic",
-   "q": "Wordless Connection … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
+   "q": "~~~~ Voodoo Karma … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
   },
   {
    "b": "Magic",
-   "q": "Pain To Pleasure … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
+   "q": "~~~~ Wordless Connection … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
   },
   {
    "b": "Magic",
-   "q": "Forced Bond … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
+   "q": "~~~~ Pain To Pleasure … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ Forced Bond … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
   },
   {
    "b": "Magic",
@@ -6864,6 +7284,26 @@
   {
    "b": "Magic",
    "q": "Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any | Undodgeable | Requires Unseen Hand"
+  },
+  {
+   "b": "Magic",
+   "q": "Minor | 20"
+  },
+  {
+   "b": "Magic",
+   "q": "Moderate | 40"
+  },
+  {
+   "b": "Magic",
+   "q": "Major | 60"
+  },
+  {
+   "b": "Magic",
+   "q": "Monumental | 80"
+  },
+  {
+   "b": "Magic",
+   "q": "Magnificent | 100"
   },
   {
    "b": "Magic",
@@ -6895,7 +7335,7 @@
   },
   {
    "b": "Magic",
-   "q": "Polarity Cushion … Passive | Requires Polarity Charge"
+   "q": "~~~~ Polarity Cushion … Passive | Requires Polarity Charge"
   },
   {
    "b": "Magic",
@@ -6903,19 +7343,19 @@
   },
   {
    "b": "Magic",
-   "q": "Static Charge … Passive | Requires Polarity Charge"
+   "q": "~~~~ Static Charge … Passive | Requires Polarity Charge"
   },
   {
    "b": "Magic",
-   "q": "Static Burst … Passive | Requires Polarity Charge"
+   "q": "~~~~ Static Burst … Passive | Requires Polarity Charge"
   },
   {
    "b": "Magic",
-   "q": "Item Charge … Passive | Requires Polarity Charge"
+   "q": "~~~~ Item Charge … Passive | Requires Polarity Charge"
   },
   {
    "b": "Magic",
-   "q": "Environment Charge … Passive | Requires Polarity Charge"
+   "q": "~~~~ Environment Charge … Passive | Requires Polarity Charge"
   },
   {
    "b": "Magic",
@@ -6971,7 +7411,243 @@
   },
   {
    "b": "Magic",
-   "q": "Jinx … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any"
+   "q": "2 | Inflict Surrender"
+  },
+  {
+   "b": "Magic",
+   "q": "3 | Reduce HP Of All Body Parts To 1"
+  },
+  {
+   "b": "Magic",
+   "q": "4 | Reduce HP Of All Body Parts By Half (Round Down)"
+  },
+  {
+   "b": "Magic",
+   "q": "5 | All HP is Restored"
+  },
+  {
+   "b": "Magic",
+   "q": "6 | HP Equivalent To Halve (Round Down) Its Max Is Restored"
+  },
+  {
+   "b": "Magic",
+   "q": "7 | Reduce Mana To 0"
+  },
+  {
+   "b": "Magic",
+   "q": "8 | Reduce Mana By Half (Round Down)"
+  },
+  {
+   "b": "Magic",
+   "q": "9 | All Mana Is Restored"
+  },
+  {
+   "b": "Magic",
+   "q": "10 | Mana Equivalent To Halve (Round Down) Its Max Is Restored"
+  },
+  {
+   "b": "Magic",
+   "q": "11 | Inflict Heartache"
+  },
+  {
+   "b": "Magic",
+   "q": "12 | Inflict Stunted"
+  },
+  {
+   "b": "Magic",
+   "q": "14 | Inflict Weakness"
+  },
+  {
+   "b": "Magic",
+   "q": "15 | Inflict Bleed On All Body Parts"
+  },
+  {
+   "b": "Magic",
+   "q": "16 | Inflict Concussed"
+  },
+  {
+   "b": "Magic",
+   "q": "17 | Inflict Broken On All Arms & Legs"
+  },
+  {
+   "b": "Magic",
+   "q": "18 | Inflict Severed On All Tentacles, Tails, and Tongues"
+  },
+  {
+   "b": "Magic",
+   "q": "19 | Inflict Knock Down"
+  },
+  {
+   "b": "Magic",
+   "q": "20 | Inflict Mana Burn"
+  },
+  {
+   "b": "Magic",
+   "q": "21 | Inflict Paralyzed"
+  },
+  {
+   "b": "Magic",
+   "q": "22 | Inflict Frigid"
+  },
+  {
+   "b": "Magic",
+   "q": "23 | Inflict Brittle On All Body Parts"
+  },
+  {
+   "b": "Magic",
+   "q": "24 | Inflict Lightheaded"
+  },
+  {
+   "b": "Magic",
+   "q": "25 | Inflict Wet"
+  },
+  {
+   "b": "Magic",
+   "q": "26 | Inflict Dazzled"
+  },
+  {
+   "b": "Magic",
+   "q": "27 | Inflict Flushed"
+  },
+  {
+   "b": "Magic",
+   "q": "28 | Inflict Ahegao"
+  },
+  {
+   "b": "Magic",
+   "q": "29 | Inflict Chilled"
+  },
+  {
+   "b": "Magic",
+   "q": "30 | Inflict Petrified On All Body Parts Except The Head"
+  },
+  {
+   "b": "Magic",
+   "q": "31 | Inflict Airhead"
+  },
+  {
+   "b": "Magic",
+   "q": "32 | Inflict Thirsty"
+  },
+  {
+   "b": "Magic",
+   "q": "33 | Inflict Mindbreak"
+  },
+  {
+   "b": "Magic",
+   "q": "34 | Position Cannot Be Changed For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "35 | Freely Change Position For 0 AP For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "36 | PP Is Increased To Max"
+  },
+  {
+   "b": "Magic",
+   "q": "37 | PP Is Decreased To 0"
+  },
+  {
+   "b": "Magic",
+   "q": "53 | Double AP For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "54 | Halve AP (Rounded Down) For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "62 | Double Damage Received For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "63 | Quadruple Damage Received For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "64 | Infinite Damage Received For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "68 | +100 Attack For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "69 | +100 Grapple For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "70 | +100 Lewd For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "71 | +100 Violate For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "72 | +100 Curse For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "73 | +100 Evasion For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "74 | +100 Escape For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "75 | +100 Struggle For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "76 | +100 Resistance For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "77 | -100 Attack For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "78 | -100 Grapple For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "79 | -100 Lewd For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "80 | -100 Violate For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "81 | -100 Curse For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "82 | -100 Evasion For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "83 | -100 Escape For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "84 | -100 Struggle For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "85 | -100 Resistance For 1 Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ Jinx … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ Lucky … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any"
   },
   {
    "b": "Magic",
@@ -6979,11 +7655,11 @@
   },
   {
    "b": "Magic",
-   "q": "Rigged … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
+   "q": "~~~~ Rigged … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
   },
   {
    "b": "Magic",
-   "q": "Fixed … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
+   "q": "~~~~ Fixed … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
   },
   {
    "b": "Magic",
@@ -6991,7 +7667,7 @@
   },
   {
    "b": "Magic",
-   "q": "Despair … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Monumental"
+   "q": "~~~~ Despair … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Monumental"
   },
   {
    "b": "Magic",
@@ -6999,7 +7675,7 @@
   },
   {
    "b": "Magic",
-   "q": "Reversed Fortune … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Magnificent"
+   "q": "~~~~ Reversed Fortune … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Magnificent"
   },
   {
    "b": "Magic",
@@ -7023,7 +7699,7 @@
   },
   {
    "b": "Magic",
-   "q": "Singularity … Active | Neutral Action | AP Cost: 1 | Requires Gravity Well | Increases Spell Tier Of Gravity Well By 1"
+   "q": "~~~~ Singularity … Active | Neutral Action | AP Cost: 1 | Requires Gravity Well | Increases Spell Tier Of Gravity Well By 1"
   },
   {
    "b": "Magic",
@@ -7043,11 +7719,15 @@
   },
   {
    "b": "Magic",
-   "q": "Accelerate … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Monumental"
+   "q": "~~~~ Accelerate … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Monumental"
   },
   {
    "b": "Magic",
    "q": "Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Magnificent | Requires Accelerate"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ Decelerate … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Monumental"
   },
   {
    "b": "Magic",
@@ -7067,7 +7747,7 @@
   },
   {
    "b": "Magic",
-   "q": "Twilight … Passive | Requires Shadow Puppetry."
+   "q": "~~~~ Twilight … Passive | Requires Shadow Puppetry."
   },
   {
    "b": "Magic",
@@ -7083,7 +7763,7 @@
   },
   {
    "b": "Magic",
-   "q": "Shadowless … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Moderate"
+   "q": "~~~~ Shadowless … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Moderate"
   },
   {
    "b": "Magic",
@@ -7099,11 +7779,11 @@
   },
   {
    "b": "Magic",
-   "q": "Black Box … Active | Neutral Action | Sustained Spell | Omni | Tier: Major"
+   "q": "~~~~ Black Box … Active | Neutral Action | Sustained Spell | Omni | Tier: Major"
   },
   {
    "b": "Magic",
-   "q": "Highlight … Active | Neutral Action | Sustained Spell | Omni | Tier: Major"
+   "q": "~~~~ Highlight … Active | Neutral Action | Sustained Spell | Omni | Tier: Major"
   },
   {
    "b": "Magic",
@@ -7111,19 +7791,19 @@
   },
   {
    "b": "Magic",
-   "q": "Marked … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
+   "q": "~~~~ Marked … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
   },
   {
    "b": "Magic",
-   "q": "Invisibility … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
+   "q": "~~~~ Invisibility … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
   },
   {
    "b": "Magic",
-   "q": "Unseen Danger … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
+   "q": "~~~~ Unseen Danger … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
   },
   {
    "b": "Magic",
-   "q": "Doppelganger … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
+   "q": "~~~~ Doppelganger … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
   },
   {
    "b": "Magic",
@@ -7131,7 +7811,7 @@
   },
   {
    "b": "Magic",
-   "q": "Honeyed Words … Active | Curse Roll | Metaphysical: Voice | Cost: 0 AP | Once Per Turn"
+   "q": "~~~~ Honeyed Words … Active | Curse Roll | Metaphysical: Voice | Cost: 0 AP | Once Per Turn"
   },
   {
    "b": "Magic",
@@ -7167,7 +7847,27 @@
   },
   {
    "b": "Magic",
-   "q": "Heated … Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any"
+   "q": "~~~~ Heated … Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "Minor | +10"
+  },
+  {
+   "b": "Magic",
+   "q": "Moderate | +20"
+  },
+  {
+   "b": "Magic",
+   "q": "Major | +30"
+  },
+  {
+   "b": "Magic",
+   "q": "Monumental | +40"
+  },
+  {
+   "b": "Magic",
+   "q": "Magnificent | +50"
   },
   {
    "b": "Magic",
@@ -7183,11 +7883,31 @@
   },
   {
    "b": "Magic",
-   "q": "Eyes On Me … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any | Undodgeable"
+   "q": "~~~~ Eyes On Me … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any | Undodgeable"
   },
   {
    "b": "Magic",
-   "q": "Don't Feel A Thing … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
+   "q": "~~~~ Eyes On Me … Minor | 20"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ Eyes On Me … Moderate | 40"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ Eyes On Me … Major | 60"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ Eyes On Me … Monumental | 80"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ Eyes On Me … Magnificent | 100"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ Don't Feel A Thing … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
   },
   {
    "b": "Magic",
@@ -7203,11 +7923,11 @@
   },
   {
    "b": "Magic",
-   "q": "Defense Shatter … Passive | Requires Sonic Boom"
+   "q": "~~~~ Defense Shatter … Passive | Requires Sonic Boom"
   },
   {
    "b": "Magic",
-   "q": "Shockwave … Passive | Requires Sonic Boom"
+   "q": "~~~~ Shockwave … Passive | Requires Sonic Boom"
   },
   {
    "b": "Magic",
@@ -7215,7 +7935,7 @@
   },
   {
    "b": "Magic",
-   "q": "Silence … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Moderate"
+   "q": "~~~~ Silence … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Moderate"
   },
   {
    "b": "Magic",
@@ -7227,19 +7947,59 @@
   },
   {
    "b": "Magic",
-   "q": "Clot … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Moderate"
+   "q": "~~~~ Clot … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Moderate"
   },
   {
    "b": "Magic",
-   "q": "Chronic Wound … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
+   "q": "~~~~ Chronic Wound … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
   },
   {
    "b": "Magic",
-   "q": "Empower … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any"
+   "q": "~~~~ Empower … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any"
   },
   {
    "b": "Magic",
-   "q": "Depower … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any"
+   "q": "~~~~ Empower … Minor | +8"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ Empower … Moderate | +16"
+  },
+  {
+   "b": "Magic",
+   "q": "Major | +24"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ Empower … Monumental | +32"
+  },
+  {
+   "b": "Magic",
+   "q": "Magnificent | +40"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ Depower … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "Minor | -8"
+  },
+  {
+   "b": "Magic",
+   "q": "Moderate | -16"
+  },
+  {
+   "b": "Magic",
+   "q": "Major | -24"
+  },
+  {
+   "b": "Magic",
+   "q": "Monumental | -32"
+  },
+  {
+   "b": "Magic",
+   "q": "Magnificent | -40"
   },
   {
    "b": "Magic",
@@ -7255,7 +8015,7 @@
   },
   {
    "b": "Magic",
-   "q": "Revive … Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Monumental"
+   "q": "~~~~ Revive … Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Monumental"
   },
   {
    "b": "Magic",
@@ -7267,11 +8027,11 @@
   },
   {
    "b": "Magic",
-   "q": "Necromancy … Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Monumental"
+   "q": "~~~~ Necromancy … Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Monumental"
   },
   {
    "b": "Magic",
-   "q": "Slow Heal … Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any"
+   "q": "~~~~ Slow Heal … Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any"
   },
   {
    "b": "Magic",
@@ -7291,7 +8051,7 @@
   },
   {
    "b": "Magic",
-   "q": "Stillness … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
+   "q": "~~~~ Stillness … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major"
   },
   {
    "b": "Magic",
@@ -7303,7 +8063,7 @@
   },
   {
    "b": "Magic",
-   "q": "Contraceptive Magic … Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Monumental"
+   "q": "~~~~ Contraceptive Magic … Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Monumental"
   },
   {
    "b": "Magic",
@@ -7335,11 +8095,11 @@
   },
   {
    "b": "Magic",
-   "q": "Shining Spirit … Passive | Requires Anima."
+   "q": "~~~~ Shining Spirit … Passive | Requires Anima."
   },
   {
    "b": "Magic",
-   "q": "Soul Absorption … Passive | Requires Anima."
+   "q": "~~~~ Soul Absorption … Passive | Requires Anima."
   },
   {
    "b": "Magic",
@@ -7351,55 +8111,87 @@
   },
   {
    "b": "Magic",
-   "q": "Item Shift … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
+   "q": "~~~~ Item Shift … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
   },
   {
    "b": "Magic",
-   "q": "Material Alteration … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
+   "q": "~~~~ Material Alteration … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
   },
   {
    "b": "Magic",
-   "q": "Perfect Fit … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
+   "q": "~~~~ Perfect Fit … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
   },
   {
    "b": "Magic",
-   "q": "Forge … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
+   "q": "~~~~ Forge … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
   },
   {
    "b": "Magic",
-   "q": "Replicate … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
+   "q": "~~~~ Replicate … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
   },
   {
    "b": "Magic",
-   "q": "Enhancement … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
+   "q": "~~~~ Enhancement … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
   },
   {
    "b": "Magic",
-   "q": "Disenchant … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
+   "q": "~~~~ Disenchant … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major"
   },
   {
    "b": "Magic",
-   "q": "Gemstone Encrustment … Active | Cost: 2 AP"
+   "q": "~~~~ Gemstone Encrustment … Active | Cost: 2 AP"
   },
   {
    "b": "Magic",
-   "q": "Emergency Fix … Active | Cost: 1 AP"
+   "q": "~~~~ Emergency Fix … Active | Cost: 1 AP"
   },
   {
    "b": "Magic",
-   "q": "Magnificent Spell Effect … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any"
+   "q": "Polymorphism … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any"
   },
   {
    "b": "Magic",
-   "q": "Invigorate … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any"
+   "q": "~~~~ Miniaturize … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any"
   },
   {
    "b": "Magic",
-   "q": "Enfeeble … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any"
+   "q": "~~~~ Invigorate … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any"
   },
   {
    "b": "Magic",
-   "q": "True Doll … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Any"
+   "q": "Moderate | x2"
+  },
+  {
+   "b": "Magic",
+   "q": "Monumental | x3"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ Enfeeble … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "Minor | ÷1.5"
+  },
+  {
+   "b": "Magic",
+   "q": "Moderate | ÷2"
+  },
+  {
+   "b": "Magic",
+   "q": "Major | ÷2.5"
+  },
+  {
+   "b": "Magic",
+   "q": "Monumental | ÷3"
+  },
+  {
+   "b": "Magic",
+   "q": "Magnificent | ÷3.5"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ True Doll … Active | Neutral Action | Immediate Spell | Single-Target | Tier: Any"
   },
   {
    "b": "Magic",
@@ -7415,7 +8207,7 @@
   },
   {
    "b": "Magic",
-   "q": "Suckle … Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Moderate"
+   "q": "~~~~ Suckle … Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Moderate"
   },
   {
    "b": "Physical",
@@ -7427,7 +8219,7 @@
   },
   {
    "b": "Physical",
-   "q": "Stance Change … Active | Cost: 2 AP"
+   "q": "~~~~ Stance Change … Active | Cost: 2 AP"
   },
   {
    "b": "Physical",
@@ -7439,15 +8231,15 @@
   },
   {
    "b": "Physical",
-   "q": "Jump! … Active | Cost: 1 AP | Neutral Action"
+   "q": "~~~~ Jump! … Active | Cost: 1 AP | Neutral Action"
   },
   {
    "b": "Physical",
-   "q": "Carry! … Active | Cost: 1 AP | Neutral Action"
+   "q": "~~~~ Carry! … Active | Cost: 1 AP | Neutral Action"
   },
   {
    "b": "Physical",
-   "q": "Shove! … Active | Cost: 1 AP | Neutral Action"
+   "q": "~~~~ Shove! … Active | Cost: 1 AP | Neutral Action"
   },
   {
    "b": "Physical",
@@ -7503,7 +8295,7 @@
   },
   {
    "b": "Physical",
-   "q": "Swagger … Passive | Requires 6 Combined Physical Traits from either Technique or Movement."
+   "q": "~~~~ Swagger … Passive | Requires 6 Combined Physical Traits from either Technique or Movement."
   },
   {
    "b": "Physical",
@@ -7515,23 +8307,23 @@
   },
   {
    "b": "Physical",
-   "q": "Too Cool For You … Passive | Requires Striking Pose"
+   "q": "~~~~ Too Cool For You … Passive | Requires Striking Pose"
   },
   {
    "b": "Physical",
-   "q": "Outshine … Passive | Requires Striking Pose"
+   "q": "~~~~ Outshine … Passive | Requires Striking Pose"
   },
   {
    "b": "Physical",
-   "q": "Flourish … Passive | Requires Striking Pose"
+   "q": "~~~~ Flourish … Passive | Requires Striking Pose"
   },
   {
    "b": "Physical",
-   "q": "Showboasting … Passive | Requires Striking Pose"
+   "q": "~~~~ Showboasting … Passive | Requires Striking Pose"
   },
   {
    "b": "Physical",
-   "q": "My Turn Loser … Passive | Requires Striking Pose"
+   "q": "~~~~ My Turn Loser … Passive | Requires Striking Pose"
   },
   {
    "b": "Physical",
@@ -7547,23 +8339,23 @@
   },
   {
    "b": "Physical",
-   "q": "Pin Down … Active | Cost: 2 AP | Neutral Action"
+   "q": "~~~~ Pin Down … Active | Cost: 2 AP | Neutral Action"
   },
   {
    "b": "Physical",
-   "q": "Waist Grab … Active | Grapple Roll"
+   "q": "~~~~ Waist Grab … Active | Grapple Roll"
   },
   {
    "b": "Physical",
-   "q": "Takedown Flip … Active | Cost: 2 AP | Neutral Action"
+   "q": "~~~~ Takedown Flip … Active | Cost: 2 AP | Neutral Action"
   },
   {
    "b": "Physical",
-   "q": "Slow Breathing … Active | Cost: 2 AP"
+   "q": "~~~~ Slow Breathing … Active | Cost: 2 AP"
   },
   {
    "b": "Physical",
-   "q": "Work Up … Active | Cost: 1 AP"
+   "q": "~~~~ Work Up … Active | Cost: 1 AP"
   },
   {
    "b": "Physical",
@@ -7575,7 +8367,7 @@
   },
   {
    "b": "Physical",
-   "q": "Dress Malfunction … Active | Cost: 1 AP"
+   "q": "~~~~ Dress Malfunction … Active | Cost: 1 AP"
   },
   {
    "b": "Physical",
@@ -7591,11 +8383,11 @@
   },
   {
    "b": "Physical",
-   "q": "Aphrodisiac Breath … Active | Lewd Roll"
+   "q": "~~~~ Aphrodisiac Breath … Active | Lewd Roll"
   },
   {
    "b": "Physical",
-   "q": "Think Fast … Active | Attack Roll"
+   "q": "~~~~ Think Fast … Active | Attack Roll"
   },
   {
    "b": "Physical",
@@ -7603,11 +8395,11 @@
   },
   {
    "b": "Physical",
-   "q": "Scavenger … Active | Cost: 1 AP | Neutral Action"
+   "q": "~~~~ Scavenger … Active | Cost: 1 AP | Neutral Action"
   },
   {
    "b": "Physical",
-   "q": "Combat Pragmatist … Active | Attack Roll"
+   "q": "~~~~ Combat Pragmatist … Active | Attack Roll"
   },
   {
    "b": "Physical",
@@ -7619,7 +8411,7 @@
   },
   {
    "b": "Physical",
-   "q": "Natural Lube … Active | Cost: 1 AP | Neutral Action"
+   "q": "~~~~ Natural Lube … Active | Cost: 1 AP | Neutral Action"
   },
   {
    "b": "Physical",
@@ -7627,7 +8419,7 @@
   },
   {
    "b": "Physical",
-   "q": "Virtual Illness … Active | Cost: Varies"
+   "q": "~~~~ Virtual Illness … Active | Cost: Varies"
   },
   {
    "b": "Physical",
@@ -7635,7 +8427,19 @@
   },
   {
    "b": "Physical",
-   "q": "Nitro Charge … Active | Cost: 1 AP"
+   "q": "~~~~ Multipartite … Passive | Requires Virtual Illness."
+  },
+  {
+   "b": "Physical",
+   "q": "~~~~ Companion … Passive | Requires Virtual Illness."
+  },
+  {
+   "b": "Physical",
+   "q": "~~~~ Nitro Charge … Active | Cost: 1 AP"
+  },
+  {
+   "b": "Physical",
+   "q": "~~~~ Energy Conserver … Active | Cost: 1 AP"
   },
   {
    "b": "Physical",
@@ -7659,7 +8463,7 @@
   },
   {
    "b": "Physical",
-   "q": "Alert … Active | Struggle Roll"
+   "q": "~~~~ Alert … Active | Struggle Roll"
   },
   {
    "b": "Curses",
@@ -7823,7 +8627,7 @@
   },
   {
    "b": "Curses",
-   "q": "Malicious Gift … Active | Cost: 1 AP"
+   "q": "~~~~ Malicious Gift … Active | Cost: 1 AP"
   },
   {
    "b": "Curses",
@@ -7835,7 +8639,7 @@
   },
   {
    "b": "Curses",
-   "q": "Profane Article … Active | Neutral Action | Cost: 1 AP"
+   "q": "~~~~ Profane Article … Active | Neutral Action | Cost: 1 AP"
   },
   {
    "b": "Curses",
@@ -8432,6 +9236,1042 @@
   {
    "b": "Magic",
    "q": "Fixed … Any Roll that is not any of the following will always result in the Maximum"
+  }
+ ],
+ "horde.spellDmg": [
+  {
+   "r": "An Enemy Horde's Direct Damage multiplier by Unit Size applies to Spell damage too (Combat Spells and Trait Spells), not only Attacks.",
+   "d": "2026-10-30"
+  },
+  {
+   "b": "Base",
+   "q": "Direct Damage will be given a multiplier based on the Size Unit."
+  }
+ ],
+ "data.lists": [
+  {
+   "b": "Items",
+   "q": "- Sneak Peek Distraction"
+  },
+  {
+   "b": "Items",
+   "q": "Blindfold … - Flasher"
+  },
+  {
+   "b": "Items",
+   "q": "- Positive Reinforcement"
+  },
+  {
+   "b": "Items",
+   "q": "- Trance Goggles"
+  },
+  {
+   "b": "Body",
+   "q": "- Multi-Legged"
+  },
+  {
+   "b": "Body",
+   "q": "- Legless"
+  },
+  {
+   "b": "Body",
+   "q": "Both … - Multi-Legged"
+  },
+  {
+   "b": "Body",
+   "q": "Both … - Legless"
+  },
+  {
+   "b": "Body",
+   "q": "- Sneak Peek Distraction"
+  },
+  {
+   "b": "Body",
+   "q": "- Stalker Tentacle"
+  },
+  {
+   "b": "Body",
+   "q": "- Void"
+  },
+  {
+   "b": "Body",
+   "q": "- Invisibility"
+  },
+  {
+   "b": "Body",
+   "q": "- Unseen Danger"
+  },
+  {
+   "b": "Body",
+   "q": "- Stealth"
+  },
+  {
+   "b": "Body",
+   "q": "- Flasher"
+  },
+  {
+   "b": "Body",
+   "q": "- Blindfold"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Blind Savant … - Trance Goggles"
+  },
+  {
+   "b": "Body",
+   "q": "- Dazzled"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Armless … - Multi-Armed"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Legless … - Multi-Legged"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Legless … - Serpentine Creature"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Legless … - Battle Dancer"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Legless … - Right To Bear Legs"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Legless … - All Movement Traits"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Headless … - High-Pitched Shriek"
+  },
+  {
+   "b": "Body",
+   "q": "- Draconic Spirit: Debilitating Roar"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Headless … - Hypnotic Suggestion"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Headless … - Honeyed Words"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Headless … - Hypnagogic Tone"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Headless … - Help Me"
+  },
+  {
+   "b": "Body",
+   "q": "- Autosuggestion"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Headless … - Command"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Headless … - Task"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Headless … - Triggered"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Headless … - Mind"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Headless … - Voice"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Headless … - Personality"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Headless … - Hair"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Headless … - Lips"
+  },
+  {
+   "b": "Body",
+   "q": "- Lips … - Hypnotic Suggestion"
+  },
+  {
+   "b": "Body",
+   "q": "- Lips … - Hypnotic Suggestion … - Honeyed Words"
+  },
+  {
+   "b": "Body",
+   "q": "- Lips … - Hypnotic Suggestion … - Honeyed Words … - Hypnagogic Tone"
+  },
+  {
+   "b": "Body",
+   "q": "- Lips … - Hypnotic Suggestion … - Honeyed Words … - Hypnagogic Tone … - Help Me"
+  },
+  {
+   "b": "Body",
+   "q": "- Lips … - Hypnotic Suggestion … - Honeyed Words … - Hypnagogic Tone … - Help Me … - Autosuggestion"
+  },
+  {
+   "b": "Body",
+   "q": "- Lips … - Hypnotic Suggestion … - Honeyed Words … - Hypnagogic Tone … - Help Me … - Autosuggestion … - Command"
+  },
+  {
+   "b": "Body",
+   "q": "- Lips … - Hypnotic Suggestion … - Honeyed Words … - Hypnagogic Tone … - Help Me … - Autosuggestion … - Command … - Task"
+  },
+  {
+   "b": "Body",
+   "q": "- Lips … - Hypnotic Suggestion … - Honeyed Words … - Hypnagogic Tone … - Help Me … - Autosuggestion … - Command … - Task … - Triggered"
+  },
+  {
+   "b": "Body",
+   "q": "Defeat Condition … - Form"
+  },
+  {
+   "b": "Body",
+   "q": "Defeat Condition … - Height"
+  },
+  {
+   "b": "Body",
+   "q": "Defeat Condition … - Breast"
+  },
+  {
+   "b": "Body",
+   "q": "Defeat Condition … - Nipples"
+  },
+  {
+   "b": "Body",
+   "q": "Defeat Condition … - Dangerous Claws"
+  },
+  {
+   "b": "Body",
+   "q": "Defeat Condition … - Padded Paws"
+  },
+  {
+   "b": "Body",
+   "q": "Defeat Condition … - Serpentine Creature"
+  },
+  {
+   "b": "Body",
+   "q": "Defeat Condition … - Exotic Meat"
+  },
+  {
+   "b": "Body",
+   "q": "Defeat Condition … - Multi-Armed"
+  },
+  {
+   "b": "Body",
+   "q": "Defeat Condition … - Armless"
+  },
+  {
+   "b": "Body",
+   "q": "Defeat Condition … - Multi-Legged"
+  },
+  {
+   "b": "Body",
+   "q": "Defeat Condition … - Legless"
+  },
+  {
+   "b": "Body",
+   "q": "Defeat Condition … - Multi-Headed"
+  },
+  {
+   "b": "Body",
+   "q": "Defeat Condition … - Headless"
+  },
+  {
+   "b": "Body",
+   "q": "Defeat Condition … - Multi-Breasted"
+  },
+  {
+   "b": "Body",
+   "q": "Defeat Condition … - Detachable"
+  },
+  {
+   "b": "Body",
+   "q": "Defeat Condition … - Gemstone Host"
+  },
+  {
+   "b": "Body",
+   "q": "Defeat Condition … - Refined Automatonic Pacification Equipment (R.A.P.E)"
+  },
+  {
+   "b": "Body",
+   "q": "Defeat Condition … - Vore-ior"
+  },
+  {
+   "b": "Body",
+   "q": "Defeat Condition … - Cryptoid Symbiont"
+  },
+  {
+   "b": "Body",
+   "q": "Defeat Condition … - Battle Dancer"
+  },
+  {
+   "b": "Body",
+   "q": "Defeat Condition … - Right To Bear Legs"
+  },
+  {
+   "b": "Body",
+   "q": "Defeat Condition … - All Movement Traits"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Lead Weight … - All Movement Traits"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Lead Weight … - Push & Pull"
+  },
+  {
+   "b": "Body",
+   "q": "- Fling"
+  },
+  {
+   "b": "Body",
+   "q": "- Separate"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Lead Weight … - Gravity Well"
+  },
+  {
+   "b": "Body",
+   "q": "- Lift"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Lead Weight … - Knock Down"
+  },
+  {
+   "b": "Body",
+   "q": "- Physical Status Effects"
+  },
+  {
+   "b": "Body",
+   "q": "- Mana Void"
+  },
+  {
+   "b": "Body",
+   "q": "- All Apothecary Concoctions"
+  },
+  {
+   "b": "Body",
+   "q": "- Hibernate"
+  },
+  {
+   "b": "Body",
+   "q": "- All Hemokinesis Traits"
+  },
+  {
+   "b": "Body",
+   "q": "- Lewd Healing"
+  },
+  {
+   "b": "Body",
+   "q": "- Breath Play"
+  },
+  {
+   "b": "Body",
+   "q": "Character Bound … - Aphrodisiac Breath"
+  },
+  {
+   "b": "Body",
+   "q": "- Aphrodisiac Fluid"
+  },
+  {
+   "b": "Body",
+   "q": "Character Bound … - Aphrodisiac Cum"
+  },
+  {
+   "b": "Body",
+   "q": "Character Bound … - Invigorating Cum"
+  },
+  {
+   "b": "Body",
+   "q": "- All Effects from Milk"
+  },
+  {
+   "b": "Body",
+   "q": "- Bleed"
+  },
+  {
+   "b": "Body",
+   "q": "- Concussed"
+  },
+  {
+   "b": "Body",
+   "q": "- Broken"
+  },
+  {
+   "b": "Body",
+   "q": "Corruption Points Earned: +20 … - Mana Void"
+  },
+  {
+   "b": "Body",
+   "q": "- Toxicology"
+  },
+  {
+   "b": "Body",
+   "q": "- Malignus"
+  },
+  {
+   "b": "Body",
+   "q": "Corruption Points Earned: +20 … - Hibernate"
+  },
+  {
+   "b": "Body",
+   "q": "- Hemokinesis Spells"
+  },
+  {
+   "b": "Body",
+   "q": "- Heal"
+  },
+  {
+   "b": "Body",
+   "q": "- Slow Heal"
+  },
+  {
+   "b": "Body",
+   "q": "- Revive"
+  },
+  {
+   "b": "Body",
+   "q": "- Harm"
+  },
+  {
+   "b": "Body",
+   "q": "- Soothing Aura"
+  },
+  {
+   "b": "Body",
+   "q": "- Cleanse"
+  },
+  {
+   "b": "Body",
+   "q": "- Cleanse … - Purify"
+  },
+  {
+   "b": "Body",
+   "q": "- Exonerate"
+  },
+  {
+   "b": "Body",
+   "q": "Generating Mana (MR) … - Metallic Frame"
+  },
+  {
+   "b": "Body",
+   "q": "Generating Mana (MR) … - Refined Automatonic Pacification Equipment (R.A.P.E)"
+  },
+  {
+   "b": "Body",
+   "q": "- Miasma Immunity"
+  },
+  {
+   "b": "Body",
+   "q": "- Perfect Miasma Control"
+  },
+  {
+   "b": "Body",
+   "q": "- All Physical Status Effects"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Metallic Frame … - Mana Burn"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Metallic Frame … - Flushed"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Metallic Frame … - Brittle"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Metallic Frame … - Frigid"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Metallic Frame … - Chilled"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Metallic Frame … - Petrified"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Metallic Frame … - Mana Void"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Metallic Frame … - Toxicology"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Metallic Frame … - All Apothecary Concoctions"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Metallic Frame … - Consumables"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Metallic Frame … - All Vitakinesis Traits"
+  },
+  {
+   "b": "Body",
+   "q": "- All Animakinesis Traits"
+  },
+  {
+   "b": "Body",
+   "q": "~~~~ Metallic Frame … - All Hemokinesis Traits"
+  },
+  {
+   "b": "Body",
+   "q": "- All Polymorphism Traits"
+  },
+  {
+   "b": "Body",
+   "q": "- Phantom Pain"
+  },
+  {
+   "b": "Body",
+   "q": "- All Sanitization Traits"
+  },
+  {
+   "b": "Body",
+   "q": "- All Sanitization Traits … - Hibernate"
+  },
+  {
+   "b": "Body",
+   "q": "- Dribble"
+  },
+  {
+   "b": "Body",
+   "q": "- Dribble … - Lewd Healing"
+  },
+  {
+   "b": "Body",
+   "q": "- Dribble … - Lewd Healing … - Breath Play"
+  },
+  {
+   "b": "Body",
+   "q": "- Dribble … - Lewd Healing … - Breath Play … - Aphrodisiac Breath"
+  },
+  {
+   "b": "Body",
+   "q": "- Dribble … - Lewd Healing … - Breath Play … - Aphrodisiac Breath … - Aphrodisiac Fluid"
+  },
+  {
+   "b": "Body",
+   "q": "- Dribble … - Lewd Healing … - Breath Play … - Aphrodisiac Breath … - Aphrodisiac Fluid … - Aphrodisiac Cum"
+  },
+  {
+   "b": "Body",
+   "q": "- Dribble … - Lewd Healing … - Breath Play … - Aphrodisiac Breath … - Aphrodisiac Fluid … - Aphrodisiac Cum … - Invigorating Cum"
+  },
+  {
+   "b": "Body",
+   "q": "- Dribble … - Lewd Healing … - Breath Play … - Aphrodisiac Breath … - Aphrodisiac Fluid … - Aphrodisiac Cum … - Invigorating Cum … - Pacification Equipment: Ointment"
+  },
+  {
+   "b": "Body",
+   "q": "- Dribble … - Lewd Healing … - Breath Play … - Aphrodisiac Breath … - Aphrodisiac Fluid … - Aphrodisiac Cum … - Invigorating Cum … - Pacification Equipment: Ointment … - All Effects from Milk"
+  },
+  {
+   "b": "Body",
+   "q": "- Habitual Defense"
+  },
+  {
+   "b": "Body",
+   "q": "- Habitual Defense … - Gemstone Host"
+  },
+  {
+   "b": "Body",
+   "q": "- Habitual Defense … - Gemstone Host … - Cybernetics"
+  },
+  {
+   "b": "Body",
+   "q": "- Cybernetics … - Undead"
+  },
+  {
+   "b": "Body",
+   "q": "- Cybernetics … - Undead … - Cryptoid Symbiont"
+  },
+  {
+   "b": "Body",
+   "q": "- Cryptoid Symbiont … - All Animakinesis Traits"
+  },
+  {
+   "b": "Body",
+   "q": "- Hardened Body"
+  },
+  {
+   "b": "Body",
+   "q": "- Hardened Body … - Regeneration"
+  },
+  {
+   "b": "Body",
+   "q": "- Regeneration … - Lewd Healing"
+  },
+  {
+   "b": "Body",
+   "q": "- Determined"
+  },
+  {
+   "b": "Body",
+   "q": "- All Sensitivity Traits"
+  },
+  {
+   "b": "Body",
+   "q": "- All Status Effects"
+  },
+  {
+   "b": "Body",
+   "q": "- All Status Effects … - Mana Void"
+  },
+  {
+   "b": "Body",
+   "q": "- All Status Effects … - Mana Void … - Toxicology"
+  },
+  {
+   "b": "Body",
+   "q": "- All Status Effects … - Mana Void … - Toxicology … - All Apothecary Concoctions"
+  },
+  {
+   "b": "Body",
+   "q": "- All Status Effects … - Mana Void … - Toxicology … - All Apothecary Concoctions … - All Vitakinesis Traits"
+  },
+  {
+   "b": "Body",
+   "q": "- All Status Effects … - Mana Void … - Toxicology … - All Apothecary Concoctions … - All Vitakinesis Traits … - All Animakinesis Traits"
+  },
+  {
+   "b": "Body",
+   "q": "- All Status Effects … - Mana Void … - Toxicology … - All Apothecary Concoctions … - All Vitakinesis Traits … - All Animakinesis Traits … - All Hemokinesis Traits"
+  },
+  {
+   "b": "Body",
+   "q": "- All Status Effects … - Mana Void … - Toxicology … - All Apothecary Concoctions … - All Vitakinesis Traits … - All Animakinesis Traits … - All Hemokinesis Traits … - All Polymorphism Traits"
+  },
+  {
+   "b": "Body",
+   "q": "- All Status Effects … - Mana Void … - Toxicology … - All Apothecary Concoctions … - All Vitakinesis Traits … - All Animakinesis Traits … - All Hemokinesis Traits … - All Polymorphism Traits … - Phantom Pain"
+  },
+  {
+   "b": "Body",
+   "q": "- All Status Effects … - Mana Void … - Toxicology … - All Apothecary Concoctions … - All Vitakinesis Traits … - All Animakinesis Traits … - All Hemokinesis Traits … - All Polymorphism Traits … - Phantom Pain … - All Sanitization Traits"
+  },
+  {
+   "b": "Body",
+   "q": "- All Status Effects … - Mana Void … - Toxicology … - All Apothecary Concoctions … - All Vitakinesis Traits … - All Animakinesis Traits … - All Hemokinesis Traits … - All Polymorphism Traits … - Phantom Pain … - All Sanitization Traits … - Hibernate"
+  },
+  {
+   "b": "Body",
+   "q": "- All Status Effects … - Mana Void … - Toxicology … - All Apothecary Concoctions … - All Vitakinesis Traits … - All Animakinesis Traits … - All Hemokinesis Traits … - All Polymorphism Traits … - Phantom Pain … - All Sanitization Traits … - Hibernate … - Dribble"
+  },
+  {
+   "b": "Body",
+   "q": "- All Status Effects … - Mana Void … - Toxicology … - All Apothecary Concoctions … - All Vitakinesis Traits … - All Animakinesis Traits … - All Hemokinesis Traits … - All Polymorphism Traits … - Phantom Pain … - All Sanitization Traits … - Hibernate … - Dribble … - Breath Play"
+  },
+  {
+   "b": "Body",
+   "q": "- All Status Effects … - Mana Void … - Toxicology … - All Apothecary Concoctions … - All Vitakinesis Traits … - All Animakinesis Traits … - All Hemokinesis Traits … - All Polymorphism Traits … - Phantom Pain … - All Sanitization Traits … - Hibernate … - Dribble … - Breath Play … - Aphrodisiac Breath"
+  },
+  {
+   "b": "Body",
+   "q": "- All Status Effects … - Mana Void … - Toxicology … - All Apothecary Concoctions … - All Vitakinesis Traits … - All Animakinesis Traits … - All Hemokinesis Traits … - All Polymorphism Traits … - Phantom Pain … - All Sanitization Traits … - Hibernate … - Dribble … - Breath Play … - Aphrodisiac Breath … - Aphrodisiac Fluid"
+  },
+  {
+   "b": "Body",
+   "q": "- All Status Effects … - Mana Void … - Toxicology … - All Apothecary Concoctions … - All Vitakinesis Traits … - All Animakinesis Traits … - All Hemokinesis Traits … - All Polymorphism Traits … - Phantom Pain … - All Sanitization Traits … - Hibernate … - Dribble … - Breath Play … - Aphrodisiac Breath … - Aphrodisiac Fluid … - Aphrodisiac Cum"
+  },
+  {
+   "b": "Body",
+   "q": "- All Status Effects … - Mana Void … - Toxicology … - All Apothecary Concoctions … - All Vitakinesis Traits … - All Animakinesis Traits … - All Hemokinesis Traits … - All Polymorphism Traits … - Phantom Pain … - All Sanitization Traits … - Hibernate … - Dribble … - Breath Play … - Aphrodisiac Breath … - Aphrodisiac Fluid … - Aphrodisiac Cum … - Invigorating Cum"
+  },
+  {
+   "b": "Body",
+   "q": "- All Status Effects … - Mana Void … - Toxicology … - All Apothecary Concoctions … - All Vitakinesis Traits … - All Animakinesis Traits … - All Hemokinesis Traits … - All Polymorphism Traits … - Phantom Pain … - All Sanitization Traits … - Hibernate … - Dribble … - Breath Play … - Aphrodisiac Breath … - Aphrodisiac Fluid … - Aphrodisiac Cum … - Invigorating Cum … - Pacification Equipment: Ointment"
+  },
+  {
+   "b": "Body",
+   "q": "- All Status Effects … - Mana Void … - Toxicology … - All Apothecary Concoctions … - All Vitakinesis Traits … - All Animakinesis Traits … - All Hemokinesis Traits … - All Polymorphism Traits … - Phantom Pain … - All Sanitization Traits … - Hibernate … - Dribble … - Breath Play … - Aphrodisiac Breath … - Aphrodisiac Fluid … - Aphrodisiac Cum … - Invigorating Cum … - Pacification Equipment: Ointment … - All Effects from Milk"
+  },
+  {
+   "b": "Body",
+   "q": "- Habitual Defense … - Cybernetics … - Undead … - Cryptoid Symbiont … - All Animakinesis Traits … - Regeneration … - Lewd Healing … - Determined … - All Sensitivity Traits … - Item Proficiency"
+  },
+  {
+   "b": "Body",
+   "q": "- Cybernetics … - Undead … - Cryptoid Symbiont … - All Animakinesis Traits … - Regeneration … - Lewd Healing … - Determined … - All Sensitivity Traits … - Item Proficiency"
+  },
+  {
+   "b": "Body",
+   "q": "- Undead … - Cryptoid Symbiont … - All Animakinesis Traits … - Regeneration … - Lewd Healing … - Determined … - All Sensitivity Traits … - Item Proficiency"
+  },
+  {
+   "b": "Body",
+   "q": "- Cryptoid Symbiont … - All Animakinesis Traits … - Regeneration … - Lewd Healing … - Determined … - All Sensitivity Traits … - Item Proficiency"
+  },
+  {
+   "b": "Body",
+   "q": "- Regeneration … - Lewd Healing … - Determined … - All Sensitivity Traits … - Item Proficiency"
+  },
+  {
+   "b": "Body",
+   "q": "- Determined … - All Sensitivity Traits … - Item Proficiency"
+  },
+  {
+   "b": "Body",
+   "q": "- All Sensitivity Traits … - Item Proficiency"
+  },
+  {
+   "b": "Body",
+   "q": "- Item Proficiency"
+  },
+  {
+   "b": "Soul",
+   "q": "~~~~ Magic Null … - Utility Mage"
+  },
+  {
+   "b": "Soul",
+   "q": "~~~~ Magic Null … - One Spell Pony"
+  },
+  {
+   "b": "Soul",
+   "q": "~~~~ Magic Null … - Mana Barrier"
+  },
+  {
+   "b": "Soul",
+   "q": "~~~~ Magic Null … - Chastity Barrier"
+  },
+  {
+   "b": "Soul",
+   "q": "~~~~ Magic Null … - Prodigious Spellslinger"
+  },
+  {
+   "b": "Soul",
+   "q": "~~~~ Magic Null … - Magic Resistant"
+  },
+  {
+   "b": "Soul",
+   "q": "~~~~ Magic Null … - Magical Girl Transformation"
+  },
+  {
+   "b": "Soul",
+   "q": "- Polemokinesis"
+  },
+  {
+   "b": "Soul",
+   "q": "~~~~ Magic Null … - Apparition"
+  },
+  {
+   "b": "Soul",
+   "q": "- Talisman User"
+  },
+  {
+   "b": "Soul",
+   "q": "- Magic Devour"
+  },
+  {
+   "b": "Soul",
+   "q": "- Gemstone Host"
+  },
+  {
+   "b": "Soul",
+   "q": "- Tainted"
+  },
+  {
+   "b": "Soul",
+   "q": "~~~~ Perfect Miasma Control … - Gemstone Host"
+  },
+  {
+   "b": "Soul",
+   "q": "~~~~ Perfect Miasma Control … - Miasma Immunity"
+  },
+  {
+   "b": "Soul",
+   "q": "~~~~ Perfect Miasma Control … - Holy"
+  },
+  {
+   "b": "Soul",
+   "q": "~~~~ Perfect Miasma Control … - Sacratus"
+  },
+  {
+   "b": "Soul",
+   "q": "- Unseen Hand (Attack Only)"
+  },
+  {
+   "b": "Soul",
+   "q": "- All Gyrokinesis Spells"
+  },
+  {
+   "b": "Soul",
+   "q": "- All Gyrokinesis Spells … - All Vitakinesis Spells"
+  },
+  {
+   "b": "Soul",
+   "q": "- Stop"
+  },
+  {
+   "b": "Soul",
+   "q": "- Time Shift"
+  },
+  {
+   "b": "Soul",
+   "q": "- Sonic Boom"
+  },
+  {
+   "b": "Soul",
+   "q": "- Sonic Boom … - Earthquake"
+  },
+  {
+   "b": "Soul",
+   "q": "- All Polymorphism Spells"
+  },
+  {
+   "b": "Soul",
+   "q": "- Master of One"
+  },
+  {
+   "b": "Soul",
+   "q": "~~~~ Master of None … - Reserved Spirit"
+  },
+  {
+   "b": "Soul",
+   "q": "~~~~ Master of None … - Reckless Drive"
+  },
+  {
+   "b": "Soul",
+   "q": "~~~~ Master of None … - Special"
+  },
+  {
+   "b": "Soul",
+   "q": "- Hard Worker"
+  },
+  {
+   "b": "Soul",
+   "q": "~~~~ Master of One … - Reserved Spirit"
+  },
+  {
+   "b": "Soul",
+   "q": "~~~~ Master of One … - Reckless Drive"
+  },
+  {
+   "b": "Soul",
+   "q": "~~~~ Master of One … - Special"
+  },
+  {
+   "b": "Soul",
+   "q": "~~~~ Master of One … - Hard Worker"
+  },
+  {
+   "b": "Magic",
+   "q": "- Sonic Boom"
+  },
+  {
+   "b": "Magic",
+   "q": "- Earthquake"
+  },
+  {
+   "b": "Magic",
+   "q": "- Knock Down"
+  },
+  {
+   "b": "Magic",
+   "q": "- Shinobi No Jutsu: Traps"
+  },
+  {
+   "b": "Magic",
+   "q": "Levitation … - Rune Trap"
+  },
+  {
+   "b": "Magic",
+   "q": "- Sticky Goop: Gooey Trap"
+  },
+  {
+   "b": "Magic",
+   "q": "- Devious Trap"
+  },
+  {
+   "b": "Magic",
+   "q": "Levitation … - Earthquake"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ Flight … - Knock Down"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ Flight … - Shinobi No Jutsu: Traps"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ Flight … - Rune Trap"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ Flight … - Sticky Goop: Gooey Trap"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ Flight … - Devious Trap"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ Flight … - Earthquake"
+  },
+  {
+   "b": "Physical",
+   "q": "- Knock Down"
+  },
+  {
+   "b": "Physical",
+   "q": "- Rune Trap"
+  },
+  {
+   "b": "Physical",
+   "q": "- Sticky Goop: Gooey Trap"
+  },
+  {
+   "b": "Physical",
+   "q": "- Devious Trap"
+  },
+  {
+   "b": "Physical",
+   "q": "- Earthquake"
+  }
+ ],
+ "data.limits": [
+  {
+   "b": "Base",
+   "q": "Lasts 3 Turns."
+  },
+  {
+   "b": "Base",
+   "q": "Paralyzed … Lasts 1 Turn."
+  },
+  {
+   "b": "Base",
+   "q": "Frigid … Lasts 3 Turns."
+  },
+  {
+   "b": "Base",
+   "q": "Brittle … Lasts 1 Turn."
+  },
+  {
+   "b": "Base",
+   "q": "Lasts 2 Turns."
+  },
+  {
+   "b": "Base",
+   "q": "Wet … Lasts 3 Turns."
+  },
+  {
+   "b": "Base",
+   "q": "5. Resistance … Lasts 2 Turns."
+  },
+  {
+   "b": "Base",
+   "q": "Flushed … Lasts 1 Turn."
+  },
+  {
+   "b": "Base",
+   "q": "Chilled … Lasts 3 Turns."
+  },
+  {
+   "b": "Base",
+   "q": "Airhead … Lasts 2 Turns."
+  },
+  {
+   "b": "Base",
+   "q": "Thirsty … Lasts 2 Turns."
+  },
+  {
+   "b": "Body",
+   "q": "Will Only Activate Once per Battle."
+  },
+  {
+   "b": "Body",
+   "q": "Can only be used Once per Battle."
+  },
+  {
+   "b": "Physical",
+   "q": "~~~~ Quick Strike … Can only be Activated Once per Turn."
+  },
+  {
+   "b": "Curses",
+   "q": "Can only be used Once per Battle."
+  },
+  {
+   "b": "Curses",
+   "q": "This can only be done Once per Battle."
+  },
+  {
+   "b": "Curses",
+   "q": "Can only be Activated Once per Turn."
+  }
+ ],
+ "drop.own": [
+  {
+   "r": "Any item in the inventory can be dropped on purpose for 0 AP (worn clothing excepted; worn Apparel is taken off first), so someone else can pick it up.",
+   "d": "2026-10-30"
+  }
+ ],
+ "displace.own": [
+  {
+   "r": "When making a Lewd or Violate Roll with their own Covered part, the player is offered to displace all clothing covering that part for 1 AP.",
+   "d": "2026-10-30"
+  }
+ ],
+ "mech.gemPower": [
+  {
+   "b": "Soul",
+   "q": "A Character with Gemstone Host or Battery Bitch can be used to power Full Mech Mode. If the Character has access to either and has chosen a Mana Battery, they can switch between the two power sources at any time for 1 AP. The Mana from a Gemstone Host will be drawn from the Special Gemstone itself."
+  }
+ ],
+ "mech.levelBattery": [
+  {
+   "b": "Soul",
+   "q": "MM Bonuses from Level Up can be used to increase their Mana Battery Limit."
+  }
+ ],
+ "mech.powerSource": [
+  {
+   "b": "Soul",
+   "q": "Enables Characters with the following to use Spells, Barriers (Mana and Chastity), remove Curses and Any Traits or Characteristics that require Mana while in Full Mech Mode. … - Chosen Discipline"
+  }
+ ],
+ "mech.heightX2": [
+  {
+   "b": "Soul",
+   "q": "The following Height Characteristics will have their Roll Bonuses and Penalties increased. - Lanky … x2 | ÷2 | x2"
+  }
+ ],
+ "mech.recharge": [
+  {
+   "b": "Soul",
+   "q": "Once its Mana has been reduced to Zero, Full Mech Mode will shutdown and be Disabled. The Internal Battery can be Recharged with the following: - Resting - Mana Barrier: Elemental Absorption - Incendium: Pure - Mana Drip - Magic Devour - Life Devour"
+  },
+  {
+   "r": "Every Mana restore (Elemental Absorption, Incendium: Pure, Mana Drip, Magic Devour, Life Devour) goes into the currently active Mana draw source.",
+   "d": "2026-10-30"
   }
  ]
 }

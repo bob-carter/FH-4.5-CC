@@ -306,5 +306,7 @@ console.log("claims ledger: "+CLM.all.length+" claims ("+CLM.books.join(", ")+")
   for(const [n,v] of Object.entries(CL)){ if(IMPL[n]) continue; const m=/(?:Left|Still rule text|still rule text)\s*:?\s*(.*)$/.exec(v.note||"");
     if(m&&m[1].trim()) { const w=tidy(v.note.slice(0,m.index)); IMPL[n]={s:"partial",w:w.length>400?w.slice(0,w.lastIndexOf(" ",400))+" …":w+".",m:tidy(m[1])+"."}; } else if(v.verdict==="gap") IMPL[n]={s:"partial",w:"",m:tidy(v.note)+"."}; }
   r.D.partial.forEach(([n,w,m])=>{ if(!IMPL[n]&&!CL[n]&&m&&m!=="—") IMPL[n]={s:"partial",w:w||"",m}; });
+  // the markers written by hand (test/manual-notes.json, user review 2026-10-30) win over the automatic ones; null removes one
+  { const MN=JSON.parse(fs.readFileSync(path.join(__dirname,"test","manual-notes.json"),"utf8")); for(const [n,v] of Object.entries(MN)){ if(n.startsWith("//")) continue; if(v===null) delete IMPL[n]; else IMPL[n]=v; } }
   const inj=h=>h.replace("window.APP=",()=>"window.IMPL="+JSON.stringify(IMPL).split("</script").join("<"+String.fromCharCode(92)+"/script")+";window.APP=");
   fs.writeFileSync(OUT,inj(html)); fs.writeFileSync(path.join(OLD,VER.name+" v"+VER.version+".html"),inj(html)); console.log("advisories: "+Object.keys(IMPL).length); }

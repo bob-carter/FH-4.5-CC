@@ -17,10 +17,10 @@ G("Non-Human","Fantastical",0);
 X("Multi-Armed",{},{v:["Extra arms",2,6],f:{AP:"V",OFF:"-5*V"},inc:"Multi-Tailed,Multi-Tentacled,Armless",note:"−1 AP and −10 EVA per bound arm. Opponents gain +5 Offensive per extra arm."});
 X("Armless",{},{inc:"Handicapped: Missing Arm,Multi-Armed,Cybernetics: Arm Mod",fl:{noArms:1}});
 X("Multi-Legged",{},{v:["Extra legs",1,8],f:{EVA:"min(12,2*V)"},inc:"Handicapped,Legless,Serpentine Creature",note:"−10 EVA per leg at 0 HP. Evasion disabled if any leg is bound."});
-X("Legless",{},{inc:"Handicapped,Multi-Legged,Serpentine Creature",fl:{noLegs:1,evaDice:10}});
+X("Legless",{},{inc:"Handicapped,Multi-Legged,Serpentine Creature,Cybernetics: Leg Mod,Battle Dancer,Right To Bear Legs,group:Movement",fl:{noLegs:1,evaDice:10}});
 X("Multi-Headed",{},{v:["Extra heads",1,7],note:"Opponents gain +10 Attack per extra head when targeting heads. −10 to OFF/EVA/ESC/STR/RES per head at 0 HP."});
 X("Headless",{},{inc:"Mind,Voice,Personality,Hair,Eyes,Lips,Hypnotic Suggestion,Honeyed Words,Hypnagogic Tone,Help Me,Autosuggestion,Command,Task,Triggered",fl:{noHead:1}});
-X("Off With Their Head",{},{fl:{onlyHead:1}});
+X("Off With Their Head",{},{inc:"group:Form,group:Height,group:Breast,group:Nipples,Dangerous Claws,Padded Paws,Serpentine Creature,Exotic Meat,Multi-Armed,Armless,Multi-Legged,Legless,Multi-Headed,Headless,Multi-Breasted,Detachable,Gemstone Host,Refined Automatonic Pacification Equipment (R.A.P.E),Vore-ior,Cryptoid Symbiont,Battle Dancer,Right To Bear Legs,group:Movement",fl:{onlyHead:1}});
 const MB=(n,mm,ev)=>[n,{},{MM:mm+"*2*V",EVA:(-ev)+"*2*V"}];
 X("Multi-Breasted",{},{req:"breast",v:["Extra pairs",1,3],t:[MB("Ironing Board",100,1),MB("Super Itty Bitty Tits",125,2),MB("Itty Bitty Tits",150,3),MB("Perfect Pear",175,4),MB("Mana Jugs",200,5),MB("Massive Mana Jugs",225,6),MB("Gargantuan Mana Jugs",250,7)],note:"Extra pairs: 1 → ×2, 2 → ×4, 3 → ×6 (also applies to MJ and lactation Mana loss). Nipple MR bonus (2/4/6/8/10/12/14 by nipple size) uses the same multiplier."});
 X("Lead Weight",{EVA:-25,ESC:25,STR:25,"BPD*":2},{inc:"Feather Weight",c:[["During Penetration (Stage 1+): +25 Violate",{VIO:25}]],fl:{dmgTakenHalf:1}});
@@ -51,7 +51,7 @@ X("Cybernetics",{},{inc:"Metallic Frame,Refined Automatonic Pacification Equipme
  ["Balls: Cannon Blast",{},1],["Balls: Semen Tank",{MM:200},10],["Balls: Energized",{IMPR:4},5],
  ["Wings: Steel Flight",{},5],["Ears: Sound Damper",{},1],["Horns: Devil Horns",{},1],["Antennae: Frequency Dial",{},1],["Tail: Metal Aliment",{},1],["Multi-Tailed: Hydra",{},1],["Snout: Scent Dial",{},1],["Tongue: Metal Twister",{"OFF@TONGUE":1},5],["Fangs: Razor Edge",{},1],["Claws: Sharpen",{EPD:2},30],["Paws: Synthetic Step",{},1],["Serpentine: Living Chain",{},1],["Exotic Meat: Double Pounder",{},1],["Multi-Armed: Coordination",{},1],["Multi-Legged: Stabilizer",{},1],["Multi-Headed: Hard Headed",{},1],["Multi-Breasted: Back Support",{},1],["Tentacle: Malleable",{"GRA@TENT":1,"LEW@TENT":1,"VIO@TENT":1},10],["Multi-Tentacled: Unnerved",{},1]
 ],note:"Each Mod: −1 Resistance and −2 MR. Damage to cybernetic Head/Arm/Leg/Main Body/Tail/Long Tongue/Snake Body/Tentacle is halved (not Sensitivity damage)."});
-X("Metallic Frame",{"SEN/":2},{inc:"Habitual Defense,Gemstone Host,Cybernetics,Undead,Cryptoid Symbiont,Hardened Body,Regeneration,Lewd Healing,Determined"});
+X("Metallic Frame",{"SEN/":2},{inc:"Habitual Defense,Gemstone Host,Cybernetics,Undead,Cryptoid Symbiont,group:Animakinesis,Hardened Body,Regeneration,Lewd Healing,Determined,group:Sensitivity"});
 X("Refined Automatonic Pacification Equipment (R.A.P.E)",{"MR*":0},{inc:"Habitual Defense,Cybernetics,Undead,Cryptoid Symbiont,Animakinesis,Hardened Body,Regeneration,Lewd Healing,Determined,Sensitivity",enemy:1,t:[["Battery: Feathery (500 Mana)",{}],["Battery: Light (1000)",{}],["Battery: Medium (2000)",{}],["Battery: Heavy (3000)",{}],["Battery: Cumbersome (4000)",{}],["Battery: Leaden (5000)",{}]],note:"Enemy only. MM is a battery (set Max MM manually); MR is 0. Choose Power Source, Movement, Integrated Pacification Equipment and Form."});
 X("Vore-ior",{});
 X("Cryptoid Symbiont",{},{inc:"Metallic Frame,Refined Automatonic Pacification Equipment (R.A.P.E)",t:[["Internal",{}],["External",{}]]});

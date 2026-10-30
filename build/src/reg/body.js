@@ -574,7 +574,7 @@ REG("Intimidation",{
   orders: {"aura.groupMods":5.03,damaged:25},
   // opponents in their group: −2 Offensive / Evasion / Resistance per Height tier they're above them (×5 for a Super Giant)
   // once they take HP damage the penalties flip to bonuses, lost by each opponent they successfully target
-  aura: {groupMods(m,o,st,d,mem){ if(!mem.includes(m)||isAlly(m,st)) return; const n=heightTier(m)-heightTier(st); if(n>0){ const hs=fxFlag(m,"heightShift"), x=hasName(m,"Super Giant")||(hs&&(hs.flags.heightShift|0)>=4)?5:1, I=m.cur.intim;
+  aura: {groupMods(m,o,st,d,mem){ if(!mem.includes(m)||isAlly(m,st)) return; const n=heightTier(m)-heightTier(st); if(n>0){ const hs=fxFlag(m,"heightShift"), x=(hasName(m,"Super Giant")||(hs&&(hs.flags.heightShift|0)>=4)?5:1)*(mechFull(m)?2:1), I=m.cur.intim;   /* Full Mech Mode: ×2 */
     if(I&&I.lost.includes(TAB_ID(st))) return; const s=I?1:-1; return ["OFF","EVA","RES"].map(k=>[k,s*2*n*x,(I?"Emboldened against ":"Intimidated by ")+tabName(m)]); } }},
   damaged(st,o,r){ if(r.d>0&&st.cur.inBattle&&!st.cur.intim){ st.cur.intim={lost:[]}; r.txt+="Intimidation broken: opponents' penalties become bonuses · "; } return r; },
   always:{ landed(A,T){ if(T) TABS.forEach(m=>{ if(m.cur.intim&&!isAlly(m,T)&&!m.cur.intim.lost.includes(TAB_ID(T))) m.cur.intim.lost.push(TAB_ID(T)); }); },
@@ -670,7 +670,8 @@ REG("Maternal Symbol",{
 });
 REG("Metallic Frame",{
   order:20,
-  immune:["Bleed","Concussed","Broken","Severed","Knock Down","Mana Burn","Flushed","Brittle","Frigid","Chilled","Petrified","Mana Void","Toxicology","Phantom Pain","Hibernate","Dribble","Lewd Healing","Breath Play","Aphrodisiac Breath","Aphrodisiac Fluid","Aphrodisiac Cum","Invigorating Cum"],
+  immune:["Bleed","Concussed","Broken","Severed","Knock Down","Mana Burn","Flushed","Brittle","Frigid","Chilled","Petrified","Mana Void","Toxicology","Phantom Pain","Hibernate","Dribble","Lewd Healing","Breath Play","Aphrodisiac Breath","Aphrodisiac Fluid","Aphrodisiac Cum","Invigorating Cum","Consumables","Ointment"],
+  immuneTest(st,o,n,b,e){ const it=E.find(x=>x.b==="Item"&&x.n===b); return !!(e&&e.b==="Magic"&&RAPE_IMM_G.includes(e.g))||!!(it&&/Consumable|Concoction|Ointment/.test(it.s||""))||/Concoction|Milk/.test(b); },
   // an Attack's damage is negated by a die the size of that damage
   damaged(st,o,r,p){ if(p&&p.type==="ATT"&&r.d>0&&!p.apb){ const n=rnd(r.d); r.d-=n; r.txt+="Metallic Frame: d"+(r.d+n)+" = "+n+" negated · "; } return r; },
   rules: {scentless:1},   // Nosey Snout can't smell them

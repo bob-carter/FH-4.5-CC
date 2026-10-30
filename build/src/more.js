@@ -282,16 +282,26 @@ Object.assign(RX,{
 function gemCap(st,o){ const c=computeFor(st); return (c.contrib||[]).filter(x=>x.it===o.id&&x.k==="ACCMM"&&x.op==="+"&&!x.z).reduce((a,x)=>a+x.v,0); }
 const gemItems=st=>(st.items||[]).filter(o=>itemActive(o)&&gemCap(st,o)>0);
 function drawSrc(st){ const d=st.cur&&st.cur.draw; if(!d) return null;
-  if(d==="host"){ const g=gemState(st); return g&&g.o.on!==false&&g.A.od>0&&regRule(st,"gemTransfer")?{kind:"host",g}:null; }
-  if(d==="mech"){ const m=mechRec(st); return m&&(m.bat|0)>0?{kind:"mech",o:m}:null; }   // Transformative Mech Suit's Internal Battery (reg/tech.js)
-  const o=(st.items||[]).find(x=>x.id===d); return o&&itemActive(o)&&gemCap(st,o)>0?{kind:"item",o}:null; }
-const srcMM=s=>Math.max(0,(s.kind==="host"?s.g.A.mm:s.kind==="mech"?s.o.bat:s.o.gemMM)|0);
+  if(d==="host"){ const g=gemState(st); return g&&g.o.on!==false&&g.A.od>0&&regRule(st,"gemTransfer")?{kind:"host",g,st}:null; }
+  if(d==="mech"){ const m=mechRec(st); return m&&mechBat(st)>0?{kind:"mech",o:m,st}:null; }   // Transformative Mech Suit's Internal Battery (reg/tech.js)
+  const o=(st.items||[]).find(x=>x.id===d); return o&&itemActive(o)&&gemCap(st,o)>0?{kind:"item",o,st}:null; }
+const srcMM=s=>s.kind==="mech"?mechBat(s.st):Math.max(0,(s.kind==="host"?s.g.A.mm:s.o.gemMM)|0);
+// a Draw source's limit, and setting its Mana
+const srcCap=s=>s.kind==="mech"?mechCapNow(s.st):s.kind==="host"?(s.g.S.mm|0):gemCap(s.st,s.o);
+function srcSet(s,v){ v=Math.max(0,v|0); if(s.kind==="mech") mechBatSet(s.st,v); else if(s.kind==="host") s.g.A.mm=v; else s.o.gemMM=v; }
+const srcLabel=s=>s.kind==="mech"?mechPwrName(s.st):s.kind==="host"?"the Special Gemstone":itemName(s.o);
+// Mana restored to st (Elemental Absorption, Incendium: Pure, Mana Drip, Magic Devour, Life Devour): into the active Mana source,
+// up to its limit (Full Mech's power, else the Draw source), else the Mana Meter (up to cap; no limit when cap is left out).
+// manaRoom: how much fits; manaGain → {n: Mana restored, to: " (into …)" when it went to a source}
+function manaRoom(st,cap){ const s=drawSrc(st); return s?Math.max(0,srcCap(s)-srcMM(s)):cap==null?Infinity:Math.max(0,cap-(st.cur.mm|0)); }
+function manaGain(st,n,cap){ n=Math.max(0,n|0); const s=drawSrc(st); if(s){ const t=Math.min(n,Math.max(0,srcCap(s)-srcMM(s))); srcSet(s,srcMM(s)+t); return {n:t,to:" (into "+srcLabel(s)+")"}; }
+  const b=st.cur.mm|0; st.cur.mm=cap==null?b+n:Math.max(b,Math.min(cap,b+n)); return {n:st.cur.mm-b,to:""}; }
 // the Mana a cost can use: the Draw source's, then the character's
 // an Enemy the GM gave Infinite Mana (Base Mechanics, Enemy Default Stats) never runs out and pays nothing
 const infMana=st=>!!(st&&st.id&&st.id.type==="Enemy"&&st.enemy&&st.enemy.infMana);
 const infTierOver=(st,tier)=>infMana(st)&&TIERS5.indexOf(tier)>TIERS5.indexOf((ENEMY[st.enemy.cat]||{}).tier);   // above its Category's Spell Tier
 function manaHave(st){ if(infMana(st)) return 1e9; const s=drawSrc(st); return (s?srcMM(s):0)+Math.max(0,st.cur.mm|0); }
-function manaSpend(st,n){ n=Math.max(0,n|0); if(!n) return; if(infMana(st)) return; const s=drawSrc(st); let left=n; if(s){ const t=Math.min(srcMM(s),n); if(s.kind==="host") s.g.A.mm=srcMM(s)-t; else if(s.kind==="mech") s.o.bat=srcMM(s)-t; else s.o.gemMM=srcMM(s)-t; left-=t; } st.cur.mm=Math.max(0,st.cur.mm-left); }
+function manaSpend(st,n){ n=Math.max(0,n|0); if(!n) return; if(infMana(st)) return; const s=drawSrc(st); let left=n; if(s){ const t=Math.min(srcMM(s),n); if(s.kind==="host") s.g.A.mm=srcMM(s)-t; else if(s.kind==="mech") mechBatSet(s.st,srcMM(s)-t); else s.o.gemMM=srcMM(s)-t; left-=t; } st.cur.mm=Math.max(0,st.cur.mm-left); }
 // Mana Recovery past Max Mana: into the items with room, in their order
 function gemOverflow(st,n,notes){ let left=n; for(const o of gemItems(st)){ if(left<=0) break; const room=gemCap(st,o)-(o.gemMM|0); if(room<=0) continue; const t=Math.min(room,left); o.gemMM=(o.gemMM|0)+t; left-=t; notes.push(itemName(o)+": +"+t+" Mana (past Max Mana)"); } }
 // after each change: destroyed items lose their Mana; stored Mana within its cap; the old single pool (cur.acc) shared out once

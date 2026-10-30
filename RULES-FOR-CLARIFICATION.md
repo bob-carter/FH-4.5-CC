@@ -6,6 +6,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Rule text | Question | The sheet now |
 |---|---|---|---|
+| Transformative Mech Suit: Mana Battery Limit (Soul Characteristics) | "MM Bonuses from Level Up can be used to increase their Mana Battery Limit." | How much does one Level Up add to the battery? | Its MM bonus: a level's "Mech Battery +50" choice adds 50 to the battery limit instead of their Mana Meter (+100 with Extra Extraordinary). |
 | Surgical Precision (Body · Mind) | "capable of inflicting Any Physical Status Effect at the Cost of Halving (Rounded Down) Spell Damage" | Is Spell Damage always halved, or only on a Spell where they choose to inflict a Physical Status Effect? | Only when they choose: a toggle (off by default) halves Spell Damage. Inflicting the Physical Status Effect is by hand. (User ruling, 2026-10-23, pending the author.) |
 | Reckless Desire (Body · Pussy) | "All Sexual Damage and Mana Loss, both Dealt and Received, from Sensitivity Rolls with her Pussy are Doubled" | Which Sensitivity Rolls count as "dealt with her Pussy"? | Received: her Pussy Sensitivity Rolls. Dealt: Lewd / Violate Rolls she makes with "Using body part: Pussy". |
 | Eagle Eyed (Body · Eyes) | "+30 To All Offensive Rolls" against Distant, "-30 To All Offensive Rolls" against Near | Do Combat Spells count as Offensive Rolls here? Does a multi-target roll with both Near and Distant targets get +30 or −30? | Spells count. Any Distant target gives +30 (in place of the Spell's −10), otherwise any Near target gives −30. |
@@ -84,6 +85,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Dedicated Warrior: Panty Thief | No such Trait in the Physical book: ignored for now. 2026-10-29. |
 | Damage taken (all multipliers and dividers) | Damage-taken multipliers and dividers combine like Roll Multipliers: ×2 and ×2 = ×4, ÷2 and ÷2 = ÷4, ×2 and ÷2 = ×1. Spells that strengthen Lead / Feather Weight (Overwhelming Force ¼, Weightless ×4) replace that entry's own modifier (the sheet's reading of "Strengthens the Effects of"). 2026-10-29. |
 | Enemy Hordes: Unit Size (Army Group, Army Region) | The rulebook gives Army Group 50,001 ~ 200,000 (the same as Field Army) and Army Region 50,001 ~ 1,000,000. Keep the sheet's ranges: Army Group 200,001 ~ 500,000, Army Region 500,001 and up. 2026-10-29. |
+| Enemy Hordes: Direct Damage by Unit Size | "Direct Damage will be given a multiplier based on the Size Unit." The multiplier applies to Spell damage too (Combat Spells and Trait Spells), not only Attacks. 2026-10-30. |
 | Evasion while Bound | The chart's percentages, every die size rounded down; only the bound-limb chart works by percentage (Blindfold, Legless, Rooted, Smoke stay fixed d10). 2026-10-28. |
 | Multi-Tailed (Gradual) | Prehensile Tail is the first tail; one more every three levels, up to nine. 2026-10-28. |
 | Swift Form | Ticked by default; covers every roll on the Attack dice (Attack specials, Trait Spells, Combat Spells) against Near opponents. 2026-10-28. |

@@ -1,0 +1,249 @@
+{
+ "//": "The sheet's ⚠ markers, written by hand (user review 2026-10-30, MANUAL-LIST.md). build.js builds window.IMPL from the report, check-log.json and the partial table, then this file wins: s = open (manual: the sheet does nothing) / partial (partly manual) / narrative (manual, GM); w = what the sheet applies; m = what the player applies by hand. null removes a marker. Update an entry here when its by-hand part changes.",
+ "Heal": {
+  "s": "open",
+  "w": "",
+  "m": "Restore the HP by its tier yourself; only Undead's reaction to Heal is applied."
+ },
+ "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation": {
+  "s": "open",
+  "w": "",
+  "m": "Build custom Spells on paper (points, Spell Tier, Roll Types, Effects): the sheet has no Spell builder."
+ },
+ "The Art of War": {
+  "s": "open",
+  "w": "",
+  "m": "Build custom Physical Traits on paper (points, AP cost, rolls): the sheet has no Trait builder."
+ },
+ "Dramatic Call": {
+  "s": "open",
+  "w": "",
+  "m": "Build the Energized Actions on paper (Call List, Extra Effects): the sheet has no builder for them."
+ },
+ "Combo Spell": {
+  "s": "open",
+  "w": "",
+  "m": "Combine the Spells by hand: the sheet has no Combo Spell builder."
+ },
+ "Doppelganger": {
+  "s": "open",
+  "w": "",
+  "m": "The disguise and the Oblivious / Suspicious / Certain awareness rules."
+ },
+ "Obedience Collar": {
+  "s": "partial",
+  "w": "placement, Roll Strength, Special Key pairing, and its orders (a d100 on the suggestion table, d200 with Spiral Pupils).",
+  "m": "the ordered Opponent being Near isn't checked."
+ },
+ "Refined Gold": {
+  "s": "partial",
+  "w": "Perfect Miasma Control's two actions (Curse immunity, disabling a Curse Trait for 2 turns).",
+  "m": "every Improved Effect it gives their Soul Characteristics (the Idios Kosmos and Koinos Kosmos tables), including Chosen Discipline's +2 AP and Righteous's −1 Roll Penalties."
+ },
+ "Leave Luck To The Heavens": {
+  "s": "partial",
+  "w": "the d8 targets and 58 of the d100 results (HP, Mana and PP changes, the Status Effects with their Resistance 70, the ±100 rolls, AP, rooted / free movement, damage received ×2 / ×4 / 0, the forced Sensitivity Rolls).",
+  "m": "results 38–41, 51–52, 55–61, 65–67 and 86–94: PP gain, Sensitivity, damage dealt / received and Mana cost multipliers for 1 turn, the CD changes, the two explosions, losing a Trait; 95–99 are the GM's choice (redo, choose, two results). The table has two 54s."
+ },
+ "Tsukumogami": {
+  "s": "partial",
+  "w": "Bestow / Endow / Gift granting the Soul itself.",
+  "m": "each Soul's Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics."
+ },
+ "Soul Rend": {
+  "s": "partial",
+  "w": "the Spell.",
+  "m": "disabling the Soul, the Koinos Kosmos leftovers, the Soul Fragment item (absorbing it, recovering the Soul)."
+ },
+ "Cybernetics": {
+  "s": "partial",
+  "w": "the Arm / Leg Mods' stats and the Cybernetic body parts' rules.",
+  "m": "the Mods with special effects (Antivirus, Firewall, Encryption, LCD Color Shift, Light Filter, Heart and the others): they're description only."
+ },
+ "Power Armor Upgrade": {
+  "s": "partial",
+  "w": "5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source.",
+  "m": "C.O.C.B.L.O.C Automatic, the battery's Damage Negation and the rest of the parts list."
+ },
+ "Vore-ior": {
+  "s": "partial",
+  "w": "one stage per landed Violate.",
+  "m": "the stage Pleasure multipliers, Attack disabled from Stage 3, the Escape challenge, the after-meal penalties."
+ },
+ "Unbirth Reincarnation": {
+  "s": "partial",
+  "w": "one stage per landed Violate.",
+  "m": "the stage Pleasure multipliers, Attack disabled from Stage 3 (the sheet disables it at 5), the Escape challenge; its Super Giant requirement isn't checked."
+ },
+ "Minion Recruitment": {
+  "s": "partial",
+  "w": "Minions built from a category (AP by category, fixed HP / MM).",
+  "m": "buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size) and the creator's limit."
+ },
+ "Sanctified": {
+  "s": "partial",
+  "w": "its roll / Sensitivity ±10 options, Controlled Feeling, Uplifting Burden, Divine Knowledge.",
+  "m": "Indelible, Noble Sacrifice, Sealed Miasma, Truly Blessed and the other options."
+ },
+ "Profane": {
+  "s": "partial",
+  "w": "its roll / Sensitivity ±10 options, Unwanted Pleasure, Pressing Burden, Body Shame / Soul Suppression.",
+  "m": "Stuck, Mutual Destruction, Cursed, Truly Damned and the other options."
+ },
+ "Magick Foci": {
+  "s": "open",
+  "w": "",
+  "m": "the Spell Tier lowered by one while equipped (and raised when not)."
+ },
+ "Artifact of Power": {
+  "s": "partial",
+  "w": "the d100 dice while equipped.",
+  "m": "its limits when unequipped or destroyed, and its interactions (Magical Girl, Full Mech, Power Armor, Mana)."
+ },
+ "Shock Collar": {
+  "s": "partial",
+  "w": "its shocks by setting and body part.",
+  "m": "the Fulgur resistances, immunity and absorption; the Ass setting's Ejaculation threshold is a note."
+ },
+ "Gremlin": {
+  "s": "partial",
+  "w": "Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard.",
+  "m": "Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble."
+ },
+ "EMP Ray": {
+  "s": "partial",
+  "w": "its hit.",
+  "m": "the effects on Cybernetics, R.A.P.E, Mech Suit, Power Armor, Audio Recorder and Camera."
+ },
+ "Pills & Injectables": {
+  "s": "partial",
+  "w": "taking them and their listed effects.",
+  "m": "force-feeding / injecting an Opponent; the effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects)."
+ },
+ "Headless": {
+  "s": "partial",
+  "w": "no Head; the immunity list; its incompatibility list, both ways.",
+  "m": "Oral Rolls aren't blocked."
+ },
+ "Off With Their Head": {
+  "s": "partial",
+  "w": "only a Head, Defeat at 0 Head HP, Sensitivity dice and results capped at 50, its incompatibility list.",
+  "m": "the Tentacle exception to the 50 cap, a Grapple taking their AP to 0, the immunity to Severed / Cleave."
+ },
+ "Attack Order": {
+  "s": "partial",
+  "w": "+2 per participating Near ally for one turn.",
+  "m": "the same-target bonus, +6 for the Character participating, Direct (initiator excluded) vs Participate (1 AP, doubled), Far / Distant allies."
+ },
+ "Codependency": {
+  "s": "partial",
+  "w": "bonuses, Mana and HP they grant ×2.",
+  "m": "Seductive Whisper's second Sensitivity Roll and Help Me's extra AP on them."
+ },
+ "Detachable": {
+  "s": "partial",
+  "w": "detach / reattach for 1 AP; a hit of half Max HP knocks it off.",
+  "m": "others ripping a Bound part off (Grapple at double its HP; Lewd for Ass / Genitalia), Severed separating it, Detached parts having their own Position."
+ },
+ "Fetish Fuel": {
+  "s": "partial",
+  "w": "one Fetish (overwrites), ends with the battle.",
+  "m": "the Non-Erotic Sensitivity Roll fires when they use the chosen Trait, not when it's used on them; only active Traits are offered (not Characteristics / Items)."
+ },
+ "Fragrant Mixture": {
+  "s": "partial",
+  "w": "+5 Lewd as a toggle.",
+  "m": "the 10 turns, −10 Evasion against Nosey Snout, disabling Nosey Snout, doubling a Summoned Demon's turns."
+ },
+ "Magic Null": {
+  "s": "partial",
+  "w": "Spells of every kind against them are stopped; their Combat Spells and Magic Traits are disabled; their rolls ignore Mana Barriers.",
+  "m": "Chastity Barrier, Armory Creation / White Armory items and Phantom Armor aren't ignored."
+ },
+ "Magical Girl Transformation": {
+  "s": "partial",
+  "w": "Pure / Fallen bonuses and Corruption, Civilian d10, no Level Up bonuses, −100 Mana per turn.",
+  "m": "the Relic; becoming Fallen at Damned (pick the tier); Fallen vs Pure (rolls ×2, damage taken ×2); Sacratus / Cleanse / Purify / Exonerate treating her as Fallen."
+ },
+ "Spiral Pupils": {
+  "s": "partial",
+  "w": "the toggle with the Hypnagogic Tone and Hibernate improvements.",
+  "m": "Help Me's two Spells, Heart Knight as an Immediate Spell, Task's no-recovery, Triggered's permanent −1 Resistance, the cancel on Evasion / Shield / Barrier."
+ },
+ "Tentacle Abomination": {
+  "s": "partial",
+  "w": "Singular boosts, Internal Organ actions (Max HP ÷ 10), the Singular / Hydra Defeat rules.",
+  "m": "Hydra actions by Tentacles above 0 HP, Internal Organ targeting limits, pulling a character in, Severed instantly Defeating a Singular."
+ },
+ "Time Shift": {
+  "s": "partial",
+  "w": "the Resistance contest; Max HP / Mana ¼, d10 Offensive / Evasion; immunities.",
+  "m": "aging Items (restoring or destroying them), the Backwards / Forwards Characteristic variants."
+ },
+ "Animalistic": {
+  "s": "partial",
+  "w": "the six PP thresholds once each (Breeder Mindbreak, Mating Season floor, Instinctive Need −50s, Beast Transformation prompt), the Forced Activation by PP band.",
+  "m": "the extra Resistance per +200 PP above a threshold, Strange Sensitivity's result table, Animal Babble's +1 / +2 AP on voice actions (and Triggered), the d100 Non-Sexual Sensitivity Roll on gaining a Bestial Characteristic."
+ },
+ "D.R.A.I.N (Detain Remove Analyze Isolate Negate)": {
+  "s": "partial",
+  "w": "Resistance 70 or Lactating (one cause) and Sensitivity after each Attack / Spell.",
+  "m": "the sprays on Orgasm, the random Special Status Effects, Opponents without Breasts being immune (only Mundane is)."
+ },
+ "Handicapped": {
+  "s": "partial",
+  "w": "no Offensive Rolls or Spells without both Arms; a Missing Leg doubles moving AP while Grounded and halves Leg rolls, both Legs disable them; no Items with both Arms missing.",
+  "m": "the Prosthetic Item and its Modifications; Missing Legs (both) being incompatible with Battle Dancer, Right To Bear Legs and the Movement Traits."
+ },
+ "Mother Of A Thousand Young": {
+  "s": "partial",
+  "w": "the flips during Pregnancy, the babies roll, after-birth Tiredness × babies.",
+  "m": "Baby Bump; the incompatibility with Seedbed (a Tool Form the sheet doesn't have)."
+ },
+ "Multi-Tailed": {
+  "s": "partial",
+  "w": "AP per extra tail and −20 Tail Evasion (Immediate).",
+  "m": "Gradual tails by level (count them by hand), a Bound tail disabling all tail actions, Immediate's unusable list (Early Sacrifice Exchange, Multi-Armed, Multi-Tentacled, Battle Dancer, Chosen Discipline)."
+ },
+ "Multi-Tentacled": {
+  "s": "partial",
+  "w": "AP per tentacle, +4 Offensive per tentacle for whoever targets a Tentacle, −1 AP per Tentacle at 0 HP, Tentacle damage also hits the Main Body.",
+  "m": "per-Tentacle Characteristics, AP 1 when every Tentacle is at 0 HP, healing a Tentacle healing the Main Body, the Early Sacrifice Exchange / Battle Dancer / Technique block."
+ },
+ "Silver Heart": {
+  "s": "partial",
+  "w": "grants Sacratus, keeps Blessings; the True Damage and d6 penalty for Sacratus, Sanitization Spells and Blessing Traits.",
+  "m": "spreading the True Damage by choice; Yin Yang Mastery isn't given automatically."
+ },
+ "Augmented Reality Visor": {
+  "s": "partial",
+  "w": "Aim Assist and Thermal immunities; X-Ray lets Attacks apply Broken / Concussed.",
+  "m": "Scanner; Thermal's blinding by fire / flash and not detecting Undead."
+ },
+ "Transformative Mech Suit": {
+  "s": "partial",
+  "w": "the Mode track and 1 AP switch, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown; recharged by Resting and by Elemental Absorption, Incendium: Pure, Mana Drip, Magic Devour, Life Devour; raised by Level Up MM), Gemstone Host power (1 AP switch), Bind limits, C.O.C.B.L.O.C, the Power Source (Spells and Barriers for Mundane, One Spell Pony, Chosen Discipline, Dedicated Warrior), Damage Negation, Height bonuses ×2.",
+  "m": "Battery Bitch power (Tool Forms aren't on the sheet); Reactive Armor Plating (integrated Armor Pieces) and Items integrated into non-Cybernetic parts; stopping Armor Pieces from being equipped."
+ },
+ "Brainwashing Headphones": null,
+ "Hypnotic Suggestion": null,
+ "Purifying / Corrupting Cum": null,
+ "Massage Therapist / Rough Master": null,
+ "Sin Embodiment (Envy)": null,
+ "Virtue Embodiment (Charity)": null,
+ "Rough Master": {
+  "s": "partial",
+  "w": "a log reminder when they apply Pacification Equipment with a Lewd or Violate Roll.",
+  "m": "rolling Attack instead for that equipment (no roll flow for it)."
+ },
+ "Sin Embodiment": {
+  "s": "partial",
+  "w": "each Sin's SP gains (Envy: +4 SP for damaging items, stealing and inflicting or triggering Curses; full SP for a Defeat or a Virginity).",
+  "m": "Envy: the normal ways of gaining SP aren't switched off."
+ },
+ "Virtue Embodiment": {
+  "s": "partial",
+  "w": "each Virtue (Charity: a given item's damage and ID doubled, its giver can't equip it again).",
+  "m": "Charity: the given item's MM isn't doubled."
+ }
+}

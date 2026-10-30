@@ -7,7 +7,7 @@ const fallenMG=st=>{ const o=recOf(st,"Magical Girl Transformation"); return !!o
 const clawedFeet=st=>{ const o=recOf(st,"Dangerous Claws"); return !!o&&/^(Feet|Both)/.test((tierOf(BYKEY[o.key],o,1)||[""])[0]); };
 // an entry's inc list: an entry name, a group of entries (Sanitization), a modification on one of their items
 // (Power Armor Upgrade) or "Cybernetics: <group> Mod" (any Mod of that group installed)
-function incHas(st,n){ if(hasName(st,n)) return true; if(n.includes(": ")&&typeof ownsAny==="function"&&ownsAny(st,[n])) return true;
+function incHas(st,n){ if(hasName(st,n)) return true; if(st.bc.some(o=>BYKEY[o.key]&&BYKEY[o.key].n===n)) return true; if(n.startsWith("group:")) return ownsAny(st,[n]); if(n.includes(": ")&&typeof ownsAny==="function"&&ownsAny(st,[n])) return true;
   if(st.chars.concat(st.traits).some(o=>o.on!==false&&BYKEY[o.key]&&BYKEY[o.key].g===n)) return true;
   if(st.items.concat(st.clothes||[]).some(o=>(o.mods||[]).some(m=>m&&m.n===n))) return true;
   const m=n.match(/^Cybernetics: (\w+) Mod$/); if(m){ const o=recOf(st,"Cybernetics"); const cy=o?(advOf(o,BYKEY[o.key]).cy||{}):{}; return Object.entries(cy).some(([k,v])=>(v|0)>0&&k.split("|")[1]===m[1]); }

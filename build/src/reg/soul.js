@@ -112,7 +112,7 @@ REG("Chastity Barrier",{
 REG("Chosen Discipline",{
   order:30,
   block(st,o){ const t=ST.roll.type||""; const ts=curTraitSpell(), sr=curSR(); const phys=(t==="ATT"||(sr&&!sr.spell&&srKey(sr)==="ATT"))&&!ts;
-    if((o.tier|0)===0&&rollIsSpell()) return ["Chosen Discipline","Physical: Spells are disabled"]; if((o.tier|0)===1&&phys) return ["Chosen Discipline","Magic: Physical Attacks are disabled"]; }
+    if((o.tier|0)===0&&rollIsSpell()&&!mechPowered(st)) return ["Chosen Discipline","Physical: Spells are disabled"];   /* Full Mech with a Power Source: Spells allowed */ if((o.tier|0)===1&&phys) return ["Chosen Discipline","Magic: Physical Attacks are disabled"]; }
 });
 REG("Dedicated Warrior",{
   rules: {dwUpgrades:1,gemTransfer:1},
@@ -435,7 +435,7 @@ REG("Mana Barrier",{
   order:5,
   // after their Barrier Roll: the Specialties (the Wall versions are in magic.js)
   barrierResult(st,o,res,p,t){ const has=n=>wallSpec(st,n), A=tabOf(p.fromId), out=[], rolled=res.win;
-    if(has("Elemental Absorption")){ const el=(p.imbue||[]).map(n=>n.split(":")[0]).find(e=>mbElems(st).includes(e)); if(el){ const g=p.tier?pkCost(p.tier,"Single","Normal",0):(p.dmgPotBase|0); st.cur.mm+=g; out.push("Elemental Absorption: "+el+" absorbed (+"+g+" Mana)"); res.win=true; } }
+    if(has("Elemental Absorption")){ const el=(p.imbue||[]).map(n=>n.split(":")[0]).find(e=>mbElems(st).includes(e)); if(el){ const g=manaGain(st,p.tier?pkCost(p.tier,"Single","Normal",0):(p.dmgPotBase|0)); out.push("Elemental Absorption: "+el+" absorbed (+"+g.n+" Mana"+g.to+")"); res.win=true; } }
     if(!res.win&&has("Barrier Refund")&&LAST_BAR_COST){ const r=rollTotal(st,"BAR"); if(r.total>=t){ st.cur.mm+=LAST_BAR_COST; out.push("Barrier Refund: "+r.total+" ≥ "+t+", "+LAST_BAR_COST+" Mana back"); } else { manaSpend(st,LAST_BAR_COST); out.push("Barrier Refund: "+r.total+" < "+t+", the cost doubles (−"+LAST_BAR_COST+" Mana)"); } }
     if(!res.win&&has("Shatter Resistant")&&st.cur.shatterTurn!==st.cur.turn){ st.cur.shatterTurn=st.cur.turn; res.win=true; out.push("Shatter Resistant: the broken Barrier still protects (once per turn)"); }
     if(rolled&&A&&A!==st){   // a successful Barrier Roll (not a Shatter Resistant save)
@@ -494,7 +494,7 @@ REG("One Spell Pony",{
   entryUI(st,o,list,i){ if((o.tier|0)!==2) return ""; const L=traitSpellNames();
     if(!L.length) return `<div style="margin-top:4px">${sel(`${list}.${i}.osp`,[["","— no Magic Trait Spells taken —"]],"","disabled")}<div class="tiny muted">Add an Active Magic Trait in Traits to choose it here.</div></div>`;
     return `<div style="margin-top:4px">${sel(`${list}.${i}.osp`,(L.includes(o.osp)?[]:[["","— choose the Magic Trait Spell —"]]).concat(L.map(n=>[n,n])),L.includes(o.osp)?o.osp:"")}</div>`; },
-  block(st,o){ if(rollIsSpell()&&!ospAllowed()) return ["One Spell Pony","Only "+ospName(o)+" can be cast"]; },
+  block(st,o){ if(rollIsSpell()&&!ospAllowed()&&!mechPowered(st)) return ["One Spell Pony","Only "+ospName(o)+" can be cast"]; },   // Full Mech with a Power Source: any Spell
   manaCost(st,o,v,c,spell){ const t=ST.roll.type||""; if(ospAllowed()&&(spell||t==="BAR")) return 0; },
   rollUI(st,o,rtype,ts){ if(ts&&ts.name&&ospAllowed()) return `<div class="small muted" style="flex-basis:100%">One Spell Pony: cast for 0 Mana.</div>`; },
   ability: {ui:()=>{ const o=recOf(ST,"One Spell Pony"); if(!o||(o.tier|0)!==2) return `<span class="tiny muted">${esc(o?ospName(o):"")} for 0 Mana</span>`; const L=traitSpellNames(); return L.length?sel("",(L.includes(o.osp)?[]:[["","— choose —"]]).concat(L.map(n=>[n,n])),L.includes(o.osp)?o.osp:"",'class="abil-in" data-in="k" style="width:auto"'):'<span class="tiny muted">no Magic Trait Spells</span>'; },
@@ -895,6 +895,7 @@ REG("Toxicology",{
 // Transformative Mech Suit: Compact Mode (tier 0, Traits disabled) and Full Mech Mode (tier 1, on its Internal Battery);
 // the Mode track, battery and shared Tech rules are in reg/tech.js
 const mechCyb=st=>{ const o=recOf(st,"Cybernetics"); const cy=o?(advOf(o,BYKEY[o.key]).cy||{}):{}; return Object.values(cy).reduce((a,v)=>a+Math.max(0,v|0),0); };
+const MECH_BIG=["Lanky","Statuesque","Giant","Unneeded Aggression"];
 const MECH_BIND=p=>/Tentacle/.test(p.using||"")||(p.imbue||[]).includes("Glacialis: Corrupted")||/Sticky|Clingy Glob|Steel Chains/.test((p.pe&&p.pe.name)||p.using||"");
 REG("Transformative Mech Suit",{
   order:20,
@@ -903,10 +904,14 @@ REG("Transformative Mech Suit",{
   rules: {mechSuit:1},
   sync(st,o){ mechSync(st,o); },
   // Full Mech: Damage Negation dice = installed Cybernetics × 5; battery Mana for every roll and change of Position; a Rest recharges it
-  mods(st,o){ if((o.tier|0)===1){ const n=mechCyb(st); if(n) return [["DNEG",5*n,"Full Mech Mode (Cybernetics ×"+n+" × 5)"]]; } },
+  mods(st,o){ if((o.tier|0)!==1) return; const L=[], n=mechCyb(st); if(n) L.push(["DNEG",5*n,"Full Mech Mode (Cybernetics ×"+n+" × 5)"]);
+    // Increased Size: Lanky, Statuesque, Giant and Unneeded Aggression's Roll Bonuses and Penalties ×2 (counted once more; Intimidation: its aura)
+    st.chars.forEach(c=>{ const e=BYKEY[c.key]; if(!e||c.on===false||!MECH_BIG.includes(e.n)) return; const t=tierOf(e,c,1), m=Object.assign({},e.m||{},t?t[1]:{});
+      for(const [k,v] of Object.entries(m)) if(["ATT","GRA","EVA"].includes(k)&&v) L.push([k,v,"Full Mech Mode: "+e.n+" ×2"]); });
+    return L; },
   afterRoll(st,o,res,sent){ if((o.tier|0)!==1||!(sent&&sent.length)) return; const t=techCharge(st,"roll"); if(t) (st.log=st.log||[]).unshift({title:"Mana Battery",body:t.replace(/^ · /,""),turn:st.cur.turn,t:Date.now()}); },
   moved(st,o){ if((o.tier|0)!==1) return; const t=techCharge(st,"change of Position"); if(t) (st.log=st.log||[]).unshift({title:"Mana Battery",body:t.replace(/^ · /,""),turn:st.cur.turn,t:Date.now()}); },
-  rest(st,o){ o.bat=mechCap(o); return "Mech Internal Battery recharged ("+o.bat+")"; },
+  rest(st,o){ o.bat=mechCap(o,st); return "Mech Internal Battery recharged ("+o.bat+")"; },
   // Full Mech: only Tentacles, Steel Chains, Glacialis: Corrupted or Sticky Goop can Bind them
   bindBlock(st,o,p){ if((o.tier|0)===1&&!MECH_BIND(p)) return "Full Mech Mode: only Tentacles, Steel Chains, Glacialis: Corrupted or Sticky Goop can Bind them"; },
   // switched on the Mech Mode card (reg/tech.js renderMech), not with the tier picker
@@ -915,11 +920,15 @@ REG("Transformative Mech Suit",{
     async mechGo(el){ const o=mechRec(ST); if(!o) return; const to=+el.dataset.id; if((o.tier|0)===to) return; const W=mechWarn(ST,o,to);
       if(W.length&&!(await ask(W.join("\n")+"\n\nSwitch anyway?","Switch"))) return;
       const pay=ST.cur.inBattle&&auto("abilityCost")&&(ST.cur.ap|0)>0; if(pay) ST.cur.ap--;
-      o.tier=to; mechSync(ST,o); log("Mech Mode",(to?"Full Mech Mode (Internal Battery "+(o.bat|0)+")":"Compact Mode")+(pay?" · −1 AP":"")); commit(); }
+      o.tier=to; mechSync(ST,o); log("Mech Mode",(to?"Full Mech Mode ("+mechPwrName(ST).replace(/^the /,"")+" "+mechBat(ST)+")":"Compact Mode")+(pay?" · −1 AP":"")); commit(); },
+    // Gemstone Host: power Full Mech from the Special Gemstone or the Internal Battery, switched for 1 AP in battle
+    mechPwr(el){ const o=mechRec(ST); if(!o) return; const to=el.dataset.id||""; if((o.pwr||"")===to) return; if(to==="gem"&&!(gemState(ST)&&gemState(ST).A.od>0)){ note("The Special Gemstone is destroyed."); return; }
+      const pay=ST.cur.inBattle&&auto("abilityCost"); if(pay&&(ST.cur.ap|0)<1){ note("Switching the power source costs 1 AP."); return; } if(pay) ST.cur.ap--;
+      o.pwr=to; log("Mech power",(to?"the Special Gemstone ("+mechBat(ST)+" Mana)":"the Internal Battery ("+mechBat(ST)+")")+(pay?" · −1 AP":"")); commit(); }
   },
   entryUI(st,o,list,i){
     return `<div class="row" style="margin-top:4px"><div><label>Mana Battery</label>${sel(`${list}.${i}.batW`,MECH_BAT.map((b,j)=>[String(j),b[0]+" (+"+b[1]+" W, "+b[2]+" Mana)"]),String(o.batW|0))}</div>
-      <div class="shrink"><label>Battery Mana</label>${num(`${list}.${i}.bat`,o.bat|0,"s",'min="0" max="'+mechCap(o)+'"')}</div></div>
+      <div class="shrink"><label>Battery Mana</label>${num(`${list}.${i}.bat`,o.bat|0,"s",'min="0" max="'+mechCap(o,st)+'"')}</div></div>
       <div class="tiny muted" style="margin-top:4px">Switch Modes, draw from the battery, pick the Power Source and C.O.C.B.L.O.C on the Mech Mode card at the top of the sheet.</div>`; },
   // C.O.C.B.L.O.C Automatic: a reaction that blocks the roll for its total + 25 battery Mana
   reaction: {has:()=>techOn(ST)&&ST.coc==="auto",when:p=>OFFR.includes(p.type)||/SPELL/.test(p.type||""),label:"C.O.C.B.L.O.C (block)",run:p=>{ const n=(p.total|0)+25; if(!techSpend(ST,n,"C.O.C.B.L.O.C")) return {txt:"C.O.C.B.L.O.C: not enough battery Mana ("+n+")"}; return {negate:1,txt:"C.O.C.B.L.O.C blocked it (−"+Math.ceil(n*techX(ST))+" battery Mana)"}; }},

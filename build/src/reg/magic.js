@@ -542,12 +542,12 @@ REG("Incendium: Pure",{
   // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
   // a hit that deals Direct Damage: roll a die the size of the damage dealt; that much Mana moves from the target to the attacker
   // itemX: Items aimed at take double damage
-  imbue: {rolls:["ATT"],itemX:2,status:{n:"Mana Burn",at:"any"},land:p=>{ const d=p._dealt|0; if(d<1) return ""; const A=tabOf(p.fromId); const n=Math.min(rnd(d),ST.cur.mm); ST.cur.mm-=n; if(A) A.cur.mm+=n; return "Incendium: d"+d+" → "+n+" Mana drained"; }}
+  imbue: {rolls:["ATT"],itemX:2,status:{n:"Mana Burn",at:"any"},land:p=>{ const d=p._dealt|0; if(d<1) return ""; const A=tabOf(p.fromId); const n=Math.min(rnd(d),ST.cur.mm); ST.cur.mm-=n; const g=A?manaGain(A,n):{to:""}; return "Incendium: d"+d+" → "+n+" Mana drained"+g.to; }}
 });
 REG("Incorporeal",{
   // boosted: its Mana cost uses this Spell tier
   boostTier: "Moderate",
-  spellFx: ()=>({dis:ROLLSETS.PHYS,flags:{immunePhys:1},note:"Immune to Physical actions; can't use Physical actions"})
+  spellFx: ()=>({dis:ROLLSETS.PHYS,flags:{immunePhys:1},immune:["Sonic Boom","Earthquake"],note:"Immune to Physical actions, Sonic Boom and Earthquake; can't use Physical actions"})
 });
 REG("Independence",{
   order:20,
@@ -631,7 +631,7 @@ const devourPct=(st,t)=>t.id.type==="Enemy"?DEVOUR_CAT[(t.enemy||{}).cat]|0:Math
 REG("Life Devour",{
   ability: {ui:()=>pickTab(TABS.filter(t=>t!==ST&&!isAlly(t,ST)&&defeatedNow(t)&&!(ST.cur.devoured||[]).includes(TAB_ID(t))),"defeated opponent"),
     use:i=>{ const t=tabOf(i.t); if(!t) return false; if(!defeatedNow(t)||(ST.cur.devoured||[]).includes(TAB_ID(t))){ note(tabName(t)+" isn't a defeated opponent who hasn't rewarded them yet."); return false; } const pc=devourPct(ST,t), tC=computeFor(t), hp=fl(tC.parts.reduce((a,p)=>a+tC.maxOf(p.n),0)*pc/100), mm=fl(tC.stats.MM*pc/100);
-      ST.cur.devoured=(ST.cur.devoured||[]).concat(TAB_ID(t)); const mp=C.parts.find(p=>p.n==="Main Body")?"Main Body":"Head"; ST.hp[mp]=Math.min(C.maxOf(mp),C.hpOf(mp)+hp); ST.cur.mm=Math.min(C.stats.MM,ST.cur.mm+mm);
+      ST.cur.devoured=(ST.cur.devoured||[]).concat(TAB_ID(t)); const mp=C.parts.find(p=>p.n==="Main Body")?"Main Body":"Head"; ST.hp[mp]=Math.min(C.maxOf(mp),C.hpOf(mp)+hp); manaGain(ST,mm,C.stats.MM);
       return "Life Devour: "+tabName(t)+" ("+pc+"%) → +"+hp+" HP, +"+mm+" Mana"; }},
   battleEnd(st){ delete st.cur.devoured; }   // each opponent rewards once per battle
 });
@@ -673,7 +673,7 @@ REG("Lust Aura",{
 REG("Magic Devour",{
   reaction: {has:()=>hasName(ST,"Magic Devour")&&(hasName(ST,"Mana Barrier")||hasName(ST,"Elemental Immunity")||hasName(ST,"Elemental Resistance")||hasName(ST,"Elemental Absorption")||hasName(ST,"Elemental Affinity")||hasName(ST,"Magic Resistant")),when:p=>p.type==="SPELL"||!!p.textSpell,label:"Magic Devour",
     run:p=>{ const corr=(p.imbue||[]).some(n=>/Corrupted/.test(n)), sp=p.type==="SPELL"&&!p.textSpell; const cost=p.cost!=null?p.cost:(()=>{ const e=E.find(x=>x.n===p.textSpell); const tr=e&&((e.meta||"").match(/Tier: (\w+)/)||[])[1]; return PK_NAMES.includes(tr)?pkCost(tr,"Single","Normal",0):40; })();
-      const n=fl((sp?(corr?p.dmgPot|0:p.dmg|0):cost)/2), room=Math.max(0,C.stats.MM-ST.cur.mm), mm=Math.min(n,room), hp=n-mm; ST.cur.mm+=mm; if(hp>0) ST.hp["Main Body"]=Math.min(C.maxOf("Main Body"),C.hpOf("Main Body")+hp); let x=hp>0?" (+"+hp+" Main Body HP; split it by hand)":""; if(boosted(ST,"Magic Devour")){ const s=ST.status.find(z=>["Physical","Elemental"].includes((STATUS[z.name]||{}).t)); if(s){ ST.status=ST.status.filter(z=>z!==s); x=" · "+s.name+" removed"; } } return {negate:1,txt:"Spell consumed: +"+mm+" Mana"+x}; }}
+      const n=fl((sp?(corr?p.dmgPot|0:p.dmg|0):cost)/2), room=manaRoom(ST,C.stats.MM), mm=Math.min(n,room), hp=n-mm, gm=manaGain(ST,mm,C.stats.MM); if(hp>0) ST.hp["Main Body"]=Math.min(C.maxOf("Main Body"),C.hpOf("Main Body")+hp); let x=hp>0?" (+"+hp+" Main Body HP; split it by hand)":""; if(boosted(ST,"Magic Devour")){ const s=ST.status.find(z=>["Physical","Elemental"].includes((STATUS[z.name]||{}).t)); if(s){ ST.status=ST.status.filter(z=>z!==s); x=" · "+s.name+" removed"; } } return {negate:1,txt:"Spell consumed: +"+mm+" Mana"+gm.to+x}; }}
 });
 REG("Magic Mimicry",{
   ability: {cost:{AP:1},ok:()=>ENC.lastSpell&&ENC.lastSpell.by!==TAB_ID(ST)?"":"No Spell to mimic yet",ui:()=>{ const H=(ENC.spellHist||[]).filter(s=>s.by!==TAB_ID(ST)); const last=H.length?H[H.length-1].by:null; const L=boosted(ST,"Magic Mimicry")?H.filter(s=>s.by===last):H.slice(-1); return sel("",L.map((s,j)=>[H.indexOf(s),s.label+" ("+s.total+")"]),"",'class="abil-in" data-in="k" style="width:auto"')+pickTab(TABS.filter(t=>t!==ST),"target"); },
@@ -704,7 +704,7 @@ REG("Mana Cocoon",{
 REG("Mana Drip",{
   order:5,
   orders: {landed:5.03},
-  landed(A,o,T,p){ if(!OFFR.concat(["SPELL"]).includes(p.type)) return; const n=fl((computeFor(A).stats.MR|0)/(boosted(A,"Mana Drip")?2:4)); if(n){ A.cur.mm+=n; return "Mana Drip: +"+n+" Mana"; } }
+  landed(A,o,T,p){ if(!OFFR.concat(["SPELL"]).includes(p.type)) return; const n=fl((computeFor(A).stats.MR|0)/(boosted(A,"Mana Drip")?2:4)); if(n){ const g=manaGain(A,n); return "Mana Drip: +"+g.n+" Mana"+g.to; } }
 });
 const loanLocked=st=>((st.trk||{}).loan|0)>0&&(st.cur.loanTurns|0)>=50+(boosted(st,"Mana Loan")?5:0);
 REG("Mana Loan",{

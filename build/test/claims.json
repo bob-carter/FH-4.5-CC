@@ -19852,16 +19852,16 @@
    "where": "ui.js reqCheck reads inc with incHas (reg/shared.js: entries, groups, modifications, Cybernetics Mods); rules names.inc (fixed 2026-10-29: name guard bugs)"
   },
   "Body|Both|- Battle Dancer": {
-   "s": "built",
-   "where": "entry Handicapped (its data / registry record)"
+   "s": "gap",
+   "why": "list check (lists.js): Handicapped's incompatibility list for Missing Legs (both) only; the sheet has no per-option incompatibility, so Handicapped can still be taken with Battle Dancer"
   },
   "Body|Both|- Right To Bear Legs": {
-   "s": "built",
-   "where": "entry Handicapped (its data / registry record)"
+   "s": "gap",
+   "why": "list check (lists.js): Handicapped's incompatibility list for Missing Legs (both) only; the sheet has no per-option incompatibility, so Handicapped can still be taken with Right To Bear Legs"
   },
   "Body|Both|- All Movement Traits": {
-   "s": "built",
-   "where": "entry Handicapped (its data / registry record)"
+   "s": "gap",
+   "why": "list check (lists.js): Handicapped's incompatibility list for Missing Legs (both) only; the sheet has no per-option incompatibility, so Handicapped can still be taken with All Movement Traits"
   },
   "Body|Beauty & Brawns|Their body is a stunning temple. They can freely choose Any Secondary Form regardless of what their ": {
    "s": "built",
@@ -37820,20 +37820,20 @@
    "where": "entry Leave Luck To The Heavens (its data / registry record)"
   },
   "Magic|Skip To Next Trait|38 | Quadruple PP Gain For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 38 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|39 | Double PP Gain For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 39 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|40 | Halve PP Gain (Rounded Down) For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 40 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|41 | Zero PP Gain For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 41 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|42 | Make A Non-Erotic Sensitivity Roll": {
    "s": "built",
@@ -37872,12 +37872,12 @@
    "where": "fixed 2026-10-29"
   },
   "Magic|Skip To Next Trait|51 | Sensitivity Rolls Are Halved (Rounded Down) For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 51 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|52 | Sensitivity Rolls Are Ignored For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 52 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|53 | Double AP For 1 Turn": {
    "s": "built",
@@ -37892,32 +37892,32 @@
    "where": "entry Leave Luck To The Heavens (its data / registry record)"
   },
   "Magic|Skip To Next Trait|55 | Temporarily Lose One Trait Of Choice For The Remainder Of Battle": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 55 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|56 | Double Damage Dealt For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 56 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|57 | Quadruple Damage Dealt For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 57 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|58 | Infinite Damage Dealt For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 58 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|59 | Halve Damage Dealt (Rounded Down) For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 59 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|60 | Quarter Damage Dealt (Rounded Down) For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 60 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|61 | Zero Damage Dealt For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 61 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|62 | Double Damage Received For 1 Turn": {
    "s": "built",
@@ -37932,16 +37932,16 @@
    "where": "entry Leave Luck To The Heavens (its data / registry record)"
   },
   "Magic|Skip To Next Trait|65 | Halve Damage Received (Rounded Down) For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 65 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|66 | Quarter Damage Received (Rounded Down) For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 66 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|67 | Zero Damage Received For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 67 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|68 | +100 Attack For 1 Turn": {
    "s": "built",
@@ -38016,64 +38016,64 @@
    "where": "entry Leave Luck To The Heavens (its data / registry record)"
   },
   "Magic|Skip To Next Trait|86 | Quadruple Mana Cost For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 86 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|87 | Double Mana Cost For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 87 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|88 | Halve Mana Cost (Rounded Down) For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 88 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|89 | Zero Mana Cost For 1 Turn": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 89 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|90 | Double CD For The Remainder Of Battle": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 90 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|91 | Halve CD (Rounded Down) For The Remainder Of Battle": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 91 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|92 | Reduce CD To Zero For The Remainder Of Battle": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 92 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|93 | Explode & Inflict 200 Physical Damage to All Body Parts with a Static Roll Strength Of 75 On Al": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 93 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|94 | Explode & Inflict 200 Spell Damage to All Body Parts with a Static Roll Strength Of 75 On All C": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens result 94 isn't applied: the sheet only names it for the GM (extras.js luckApply, \"apply by hand\"). Found by the Luck row check"
   },
   "Magic|Skip To Next Trait|95 | Traits From The Last Character They Targeted Can Be Used For 1 Turn.": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "text",
+   "why": "Leave Luck To The Heavens result 95: a choice, a reroll or nothing; the sheet names it for the GM on purpose (luckApply)"
   },
   "Magic|Skip To Next Trait|96 | Redo Both Rolls": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "text",
+   "why": "Leave Luck To The Heavens result 96: a choice, a reroll or nothing; the sheet names it for the GM on purpose (luckApply)"
   },
   "Magic|Skip To Next Trait|97 | Character Is Free To Choose Any Consequence": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "text",
+   "why": "Leave Luck To The Heavens result 97: a choice, a reroll or nothing; the sheet names it for the GM on purpose (luckApply)"
   },
   "Magic|Skip To Next Trait|98 | All Chosen Characters are Free To Choose A Consequence For Themselves": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "text",
+   "why": "Leave Luck To The Heavens result 98: a choice, a reroll or nothing; the sheet names it for the GM on purpose (luckApply)"
   },
   "Magic|Skip To Next Trait|99 | Roll For Two Consequences": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "text",
+   "why": "Leave Luck To The Heavens result 99: a choice, a reroll or nothing; the sheet names it for the GM on purpose (luckApply)"
   },
   "Magic|Skip To Next Trait|100 | Nothing": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "text",
+   "why": "Leave Luck To The Heavens result 100: a choice, a reroll or nothing; the sheet names it for the GM on purpose (luckApply)"
   },
   "Magic|Jinx|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any": {
    "s": "built",
@@ -46424,268 +46424,268 @@
    "where": "entry Refined Gold (its data / registry record)"
   },
   "Curses|Idios Kosmos|Utility Mage | Cooldown for Sustained Spells is reduced by 1 Turn.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Utility Mage isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|One Spell Pony | Allows Any Equipped Enhanced Item to use its Spell for Zero Mana.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for One Spell Pony isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Mana Barrier | Immunity to Sacratus and Armor Piercing Blow.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Mana Barrier isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Chastity Barrier | Unbreakable Chastity Barrier.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Chastity Barrier isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Power Inverter | Spend 1 AP to invert the Loss or Gain of either HP, Mana, PP, or CD from a Single I": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Power Inverter isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Mana Powered | Dice Size cannot fall below 25.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Mana Powered isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Prodigious Spellslinger | Spell Damage is Increased from Double to Triple.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Prodigious Spellslinger isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Elemental Affinity | Automatically given World Flow. +1 TP for Elemental if they already possess Wor": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Elemental Affinity isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Elemental Imbalance | Can shift Elemental Resistances and Vulnerabilities during a Long Rest.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Elemental Imbalance isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Magic Resistant | +1 Additional Reroll.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Magic Resistant isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Magic Null | Can allow Spells to affect them if they wish.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Magic Null isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Mundane | All EPD is Doubled.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Mundane isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Extra Extraordinary | Max HP for All Body Parts will remain at its Default.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Extra Extraordinary isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Miasma Immunity | Give One Near Character Immunity to Curses for 1 AP. Lasts 2 Turns.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Miasma Immunity isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Perfect Miasma Control | Disable One Curse Trait on a Near Character for 1 AP. Lasts 2 Turns.": {
    "s": "built",
    "where": "entry Refined Gold (its data / registry record)"
   },
   "Curses|Idios Kosmos|Fundamental Force Imbalance | Can shift Points for Resistances and Vulnerabilities during a Long Res": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Fundamental Force Imbalance isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Henshin A Go Go Baby! | The limitations of their Unpowered State are Removed.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Henshin A Go Go Baby! isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Magical Girl Transformation | Max MM and MR from Transformation is improved, Adding an Extra +1000 M": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Magical Girl Transformation isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Super Mode Transformation | +1 Turn of Super Mode per Defeated Opponent while the Transformation is ": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Super Mode Transformation isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Carnal Mode Transformation | -100 PP per Turn Penalty is Disabled.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Carnal Mode Transformation isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Sexual Learning | EP earned is Doubled.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Sexual Learning isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Draconic Spirit | +1 Extra Talent.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Draconic Spirit isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Immortal | Requires Three Conditions to knock them Unconscious.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Immortal isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Apparition | Can always carry Items and are capable of Physical Actions.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Apparition isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Holy | Character gains Immunity to Enthrallment Spells.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Holy isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Demonic | Character gains Immunity to Sanitization Spells.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Demonic isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Silver Heart | Negative consequences for using Sacratus and Sanitization Spells are Removed.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Silver Heart isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Tarnished Heart | Negative consequences for using Malignus and Enthrallment Spells are Removed.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Tarnished Heart isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Virtue Embodiment | Can pick a Second Virtue.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Virtue Embodiment isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Sin Embodiment | Can pick a Second Sin.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Sin Embodiment isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Energy Blast | Double Damage.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Energy Blast isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Inner Confidence | Bonuses and Penalties are Doubled.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Inner Confidence isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Idol Love | Bonuses and Penalties are Doubled.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Idol Love isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Reserved Spirit | Mana Barrier Penalty Cost is Disabled.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Reserved Spirit isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Reckless Drive | Combat Spell Penalty Cost is Disabled.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Reckless Drive isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Special | EP Earned is Doubled.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Special isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Idios Kosmos|Master Of None | Static Strength is Increased to 70.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Master Of None isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Polemokinesis | Penalties Disabled.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Polemokinesis isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Dedicated Warrior | +2 Base Physical per Physical Trait possessed by the Character.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Dedicated Warrior isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Vitality Powered | Cannot go below a 25 Dice Size.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Vitality Powered isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Clothing Powered | Cannot go below a 25 Dice Size.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Clothing Powered isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Chosen Discipline | Increased to +2 AP.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "row check: with Refined Gold: AP +1 (without: 1), expected 2"
   },
   "Curses|Koinos Kosmos|Battle Dancer | Rolling within the Bottom Twenty Percent will not endanger them to having their Leg ": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Battle Dancer isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Apothecary | Can refill One Vial in Battle for 2 AP.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Apothecary isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Toxicology | Immune to their chosen Toxin.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Toxicology isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Shinobi No Jutsu | Roll Penalties from Soul are Removed.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Shinobi No Jutsu isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Talisman User | Can refill Halve (Rounded up) of the Max of Any Tier of Talismans at the Cost of the": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Talisman User isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Item Proficiency | All Penalties from Soul are Removed.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Item Proficiency isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Sharpshooter | Magic is no longer limited to Near.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Sharpshooter isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Popularity Contest | No Penalties for being at 0 SP.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Popularity Contest isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Style Is Substance | Can make an Additional Reroll for Each Fashion Trend.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Style Is Substance isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Habitual Defense | Damage Negated is Doubled.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Habitual Defense isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Transformative Mech Suit | Every Roll and Change in Position will Cost 5 Mana in Full Mech Mode.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Transformative Mech Suit isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Inked | Bonuses are Doubled.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Inked isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Righteous | Roll Penalties Reduced to -1.": {
    "s": "gap",
    "why": "hand sample 2026-10-29: Refined Gold's improved Righteous (Roll Penalties reduced to −1) isn't built"
   },
   "Curses|Koinos Kosmos|Tainted | Curse Bonus Increased to +4.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Tainted isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Tool Conversion | Can choose Any Tool Form regardless of the Method.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Tool Conversion isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Minion Recruitment | Main Stats are Doubled.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Minion Recruitment isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Otherworldly Entity | Roll Penalties from Soul are Removed.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Otherworldly Entity isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Faithful Companion | Main Stats are Doubled.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Faithful Companion isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Hard Worker | EP Gain is Doubled.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Hard Worker isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Master of One | Roll Penalties from Soul are Removed.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Master of One isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Early Sacrifice Exchange | Allows the use of Sacrifice Exchange in Battle for 2 AP. Raising a Stat d": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Early Sacrifice Exchange isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|S.P.E.L.L Creation | The Tier of All Spells created are lowered by One Tier. Minor Spells can be Cas": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for S.P.E.L.L Creation isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|The Art of War | AP Cost for Custom Physical Traits are Halved (Rounded Up).": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for The Art of War isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Koinos Kosmos|Dramatic Call | +1 to Call List.": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold's Improved Effect for Dramatic Call isn't built: the sheet has no Refined Gold boost (it isn't a boost source; reg/bctrait.js only has its Curse-immunity ability). Found by the upgrade checker (Chosen Discipline +2 AP)"
   },
   "Curses|Adrenaline Rush|Active | Faith | Neutral Action | Cost: 0 AP": {
    "s": "built",

@@ -171,7 +171,7 @@ function doCombatRoll(){ HID_E=null; SENT_LAST=[];
       else if(!R.weapon&&cl&&regBoost(ST,"clawDouble")&&(/Hands/.test(cn)&&/Arm/.test(pt)||/Feet/.test(cn)&&/Leg/.test(pt))){ dmg*=2; extra.push("Claws ×2 (Draconic Spirit)"); } }
     if(auto("dmgRules")&&spell&&imb.length&&/Tongue/.test(R.part||"")&&regBoost(ST,"tongueDouble")){ dmg*=2; extra.push("Tongue ×2 (Draconic Spirit)"); }
     if(sr&&sr.halfDmg){ dmg=fl(dmg/2); extra.push(sr.name+" ½"); }
-    if(C.horde&&C.horde.idx>1&&key==="ATT"){ dmg*=C.horde.idx; extra.push("Horde ("+C.horde.name+") ×"+C.horde.idx); }   // Direct Damage by Unit Size
+    if(C.horde&&C.horde.idx>1&&key==="ATT"){ dmg*=C.horde.idx; extra.push("Horde ("+C.horde.name+") ×"+C.horde.idx); }   // Direct Damage by Unit Size (Spells too, key ATT: ruling)
     { const T0=rollTargets()[0]; if(T0&&T0.enemy&&T0.enemy.horde&&regBoost(ST,"hordeDouble")){ dmg*=2; extra.push("One-Man Army ×2 vs a Horde"); } if(T0&&(ENC.infoSeduced||[]).some(x=>x.t===TAB_ID(T0)&&x.side===sideOf(ST))){ dmg*=2; extra.push("Info Seducer ×2"); } }
     { const ak=spell?"SPELL":"PHYS"; if(autoSugNow(ak)){ dmg*=3; extra.push("Autosuggestion ×3"); } const aq=ST.cur.autoSugQuarter; if(aq&&aq.turn===ST.cur.turn&&aq.k.includes(ak)){ dmg=fl(dmg/4); extra.push("Autosuggestion backlash ¼"); } }
     if(R.assassin&&regRule(ST,"assassin")){ dmg*=2; extra.push("Assassin ×2"); R.assassin=false; }
@@ -185,7 +185,7 @@ function doCombatRoll(){ HID_E=null; SENT_LAST=[];
     if(ST.dmgOnce&&DMG_MAN.some(k=>+(ST.manual||{})[k])){ DMG_MAN.forEach(k=>delete ST.manual[k]); dmgTxt+=" · one-roll damage modifiers applied and cleared"; }
   }
   if(ts){ if(auto("spellMana")) payMana(spCost); dmgTxt=` · ${ts.name} (${tsTier(ts)} ${tsType(ts)} Spell) · −${spCost} Mana`+(sr?"":" · effect from the rule text"); }
-  if(sr&&sr.dmg){ const sdF=(C.g("SD").mul||1)/(C.g("SD").div||1); outDmg=sr.dmg({tier:ts?tsTier(ts):null,sdF,top,raw,dice}); if(R.assassin&&regRule(ST,"assassin")){ outDmg*=2; R.assassin=false; } if(aud!==1) outDmg*=aud; { const ex=elemDmgX(ST,imb); if(ex.x!==1){ outDmg=fl(outDmg*ex.x); dmgTxt+=" · "+ex.txt; } } dmgTxt+=" · "+outDmg+" dmg"+(sr.note?" ("+sr.note+")":""); }
+  if(sr&&sr.dmg){ const sdF=(C.g("SD").mul||1)/(C.g("SD").div||1); outDmg=sr.dmg({tier:ts?tsTier(ts):null,sdF,top,raw,dice}); if(C.horde&&C.horde.idx>1&&outDmg){ outDmg*=C.horde.idx; dmgTxt+=" · Horde ("+C.horde.name+") ×"+C.horde.idx; } if(R.assassin&&regRule(ST,"assassin")){ outDmg*=2; R.assassin=false; } if(aud!==1) outDmg*=aud; { const ex=elemDmgX(ST,imb); if(ex.x!==1){ outDmg=fl(outDmg*ex.x); dmgTxt+=" · "+ex.txt; } } dmgTxt+=" · "+outDmg+" dmg"+(sr.note?" ("+sr.note+")":""); }
   if(sr&&sr.noDmg) outDmg=0;
   if(sr&&sr.cost&&sr.cost.SP){ ST.cur.sp=Math.max(0,ST.cur.sp-sr.cost.SP); dmgTxt+=" · −"+sr.cost.SP+" SP"; }
   if(sr&&sr.once) (ST.cur.srUsed=ST.cur.srUsed||{})[srUseKey(sr)]=ST.cur.turn;
@@ -219,6 +219,7 @@ function doCombatRoll(){ HID_E=null; SENT_LAST=[];
   HID_E=null; if(sr&&sr.after&&!gateTxt) sr.after();
   if(sent&&(spell||ts)){ ENC.lastSpell={by:TAB_ID(ST),type:spell?"SPELL":key,label:rTitle,total,dmg:outDmg,textSpell:ts&&!spell?ts.name:null,part:R.vsPart,turn:ST.cur.turn}; (ENC.spellHist=ENC.spellHist||[]).push(ENC.lastSpell); if(ENC.spellHist.length>20) ENC.spellHist.shift(); }
   { const at=actionTriggers(sr?sr.name:ts?ts.name:null); if(at) dmgTxt+=" · "+at; }
+  dmgTxt+=implLog(sr?sr.name:ts?ts.name:null);   // a marked entry: what is still by hand
   if(sent&&sr&&WHISPER.includes(sr.name)) dmgTxt+=whisperAt(rollTargets());
   if(sent&&top&&["ATT","LEW","VIO"].includes(key)&&!spell&&!ts&&!sr&&auto("curseFollow")&&ST.id.curseApp) prompt_("Curse Roll","Top 20%: if the targeted body part is exposed, you can follow up with a Curse Roll (its total is the Curse Strength).",[{label:"Set up a Curse Roll",fn:"curseFollow",cls:"primary"},{label:"No",fn:"none"}]);
   if(!sent&&key&&type!=="BAR"&&!(sr&&(sr.trap||sr.replace))&&auto("askLanded")&&!rollTargets().length&&(OFFR.includes(key)||spell||ts)&&LANDED_TRAITS.some(n=>hasName(ST,n))){
@@ -394,12 +395,22 @@ function dlg(msg,opts){ return new Promise(res=>{ const m=$("#modal"); const inp
   if(opts.cancel) $("#dlgNo").onclick=ev=>{ ev.stopPropagation(); done(inp?null:false); };
   (inp?$("#dlgIn"):$("#dlgOk")).focus(); }); }
 const ask=(msg,ok)=>dlg(msg,{ok:ok||"OK",cancel:"Cancel"});
+// a Lewd or Violate Roll with one's own Covered Cock, Pussy or Ass: offer to displace every piece covering it (Armor can't be
+// displaced) for 1 AP, then roll. false: they cancelled (no roll); true: roll (doCombatRoll still refuses a part left Covered)
+function displaceOwn(st,cp){ const L=(st.clothes||[]).filter(c=>c.eq!==false&&c.parts&&c.parts[cp]&&c.layer!=="Armor"&&!c.parts[cp].disp); L.forEach(c=>c.parts[cp].disp=true); return L; }
+async function coveredOffer(sr){ const R=ST.roll, key=ROLLS.includes(R.type)?R.type:sr&&!sr.spell?srKey(sr):null; const z={Cock:"CK",Pussy:"P",Ass:"A"}[R.part||""];
+  if(!(key==="LEW"||key==="VIO")||!z||!zoneCovered(ST,z)) return true; const cp=ZONE_PART[z];
+  const L=(ST.clothes||[]).filter(c=>c.eq!==false&&c.parts&&c.parts[cp]&&c.layer!=="Armor"&&!c.parts[cp].disp); if(!L.length) return true;   // only Armor covers it: the roll explains
+  if(inBattle()&&ST.cur.ap<1) return true;
+  if(!(await ask("Their "+R.part+" is Covered ("+L.map(c=>c.name).join(", ")+"). Displace all clothing covering it for 1 AP, then make the "+RNAME[key]+" Roll?","Displace (1 AP) and roll"))) return false;
+  displaceOwn(ST,cp); if(inBattle()) ST.cur.ap--; log("Displaced",L.map(c=>c.name).join(", ")+" off their "+cp+(inBattle()?" (1 AP)":"")); C=compute(ST);   /* computeFor(ST) would return the cached sheet */
+  if(zoneCovered(ST,z)) note("Their "+R.part+" is still Covered (Armor can't be displaced)."); return true; }
 const askText=(msg,def)=>dlg(msg,{input:def??"",ok:"OK",cancel:"Cancel"});
 const note=msg=>dlg(msg,{ok:"OK"});
 // ======================= EVENTS =======================
 const ACT={
   expand(el){ const v=el.dataset.v==="1", O=openOf(ST); for(const k in O) O[k]=v; ["s1","s2","s3","s4","s5","s5a","s6","s7","s8","s9"].forEach(k=>O[k]=v); commit(); },
-  rollCombat(){ const sr=curSR(), L0=(ST.log||[])[0]; doCombatRoll(); commit(); const L1=(ST.log||[])[0]; if(sr&&L1&&L1!==L0) showConfirm(sr.name,L1.body); },   // a Special roll: brief confirmation
+  async rollCombat(){ const sr=curSR(), L0=(ST.log||[])[0]; if(!(await coveredOffer(sr))) return; doCombatRoll(); commit(); const L1=(ST.log||[])[0]; if(sr&&L1&&L1!==L0) showConfirm(sr.name,L1.body); },   // a Special roll: brief confirmation
   rollSens(){ doSensRoll(); commit(); },
   climax(){ climax(); commit(); },
   promptBtn(el){ const p=ST.prompts.find(x=>x.id===el.dataset.id); if(!p) return; const b=p.btns[+el.dataset.i]; ST.prompts=ST.prompts.filter(x=>x!==p); if(b&&PROMPT_FN[b.fn]) PROMPT_FN[b.fn](b.arg); commit(); },
@@ -459,6 +470,10 @@ const ACT={
   mvEntry(el){ const arr=ST[el.dataset.k], i=+el.dataset.i, j=i+(+el.dataset.d); if(j<0||j>=arr.length) return; [arr[i],arr[j]]=[arr[j],arr[i]]; commit(); },
   kset(el){ const o=ST[el.dataset.list][+el.dataset.i]; o.k=o.k||{}; o.k[+el.dataset.j]=+el.value||0; commit(); },
   ctog(el){ const o=ST[el.dataset.list][+el.dataset.i]; o.c=o.c||{}; o.c[el.dataset.label]=el.checked; commit(); },
+  // dropping an item on purpose: 0 AP; it lies on the ground at their Position, where anyone there can pick it up (worn
+  // Apparel counts as worn clothing: take it off first)
+  dropOwn(el){ const o=ST.items[+el.dataset.i]; if(!o||o.dropped) return; const e=BYKEY[o.key]; if(o.eq&&e&&e.g==="Apparel"){ note("Take it off first: worn Apparel can't be dropped."); return; }
+    const n=itemName(o), where=itemDrop(ST,o,"dropped by "+tabName(ST)); log("Dropped "+n,"0 AP"+(where?" · on the ground"+where:" · marked dropped (no Position)")); commit(); },
   pickUp(el){ const o=ST.items[+el.dataset.i]; o.dropped=false; o.eq=true; itemEvent(ST,o,"equip"); if(auto("equipAP")&&ST.cur.inBattle&&!regRule(ST,"quickRetrieval")){ const c=regRule(ST,"quickDraw")?0:1; if(c){ ST.cur.ap=Math.max(0,ST.cur.ap-c); log("Picked up "+(o.label||BYKEY[o.key].n),"−1 AP"); } } commit(); },
   traitTab(el){ ST.ui.traitTab=el.dataset.k; commit(); },
   async addBC(){ const P=ST.ui.pick_bc; const e=BYKEY[P.sel]; if(!e) return; if(ST.bc.some(o=>o.loc===P.loc&&BYKEY[o.key]&&BYKEY[o.key].b!==e.b)&&!(await ask("That location already holds a "+(e.b==="Curse"?"Blessing":"Curse")+". A Curse cannot be placed on a Blessing (it must corrupt it). Place anyway?","Place anyway"))) return; const e2=e.b==="Blessing"&&P.sel2&&BYKEY[P.sel2]; const s1=e2&&!TABS.some(t=>regBoost(t,"generousFull"))?fl((+P.str||0)/2):(+P.str||0); ST.bc.push({id:uid(),key:e.key,str:s1,temp:s1,loc:P.loc,tier:0,c:{},k:{},v:e.v?e.v[1]:0}); if(e.b==="Blessing"){ const c=corrEvent(ST,-2,"blessed"); if(c) log("Corruption",c.slice(3)); } if(e2){ ST.bc.push({id:uid(),key:e2.key,str:s1,temp:s1,loc:P.loc,tier:0,c:{},k:{},v:e2.v?e2.v[1]:0}); P.sel2=""; } implAdvise(e2&&implOf(e2)&&!implOf(e)?e2:e); log((e.b==="Curse"?"Cursed":"Blessed")+": "+e.n+(e2?" and "+e2.n+" (Generous Split)":""),"Strength "+s1+" on "+P.loc); commit(); },
