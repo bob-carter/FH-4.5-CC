@@ -216,19 +216,23 @@ MOD(
 MOD("Tsukumogami", {
   defaults: { mode: "" },
   // a Soul in the item (and a second one with Sanctified's Twin Soul): Bestow / Endow (or Gift while On) grant it
-  grants(o, m, v, label) {
+  grants(o, m, v, label, only) {
     const twin = blessedHas(o, "Twin Soul");
     [
       [m.soul, m.mode, m.soulTier],
       [twin ? m.soul2 : "", m.mode2, m.soul2Tier]
     ].forEach(([k, mode, t], j) => {
       mode = mode || "";
+      if (only && mode !== only) return;
+      if (k && BYKEY[k] && !koinosGrantOK(o, BYKEY[k].n, mode)) return; // Endow Battle Dancer: on the Legs only
       if (k && (mode === "Bestow" || mode === "Endow" || (mode === "Gift" && (j ? m.giftOn2 : m.giftOn))))
         v(k, t, label + " (Tsukumogami · " + mode + ")");
     });
   },
-  soulKey(m) {
-    return m.soul && (m.mode === "Bestow" || m.mode === "Endow" || (m.mode === "Gift" && m.giftOn)) ? m.soul : "";
+  soulKey(m, o, only) {
+    if (!m.soul || (only && m.mode !== only) || (o && BYKEY[m.soul] && !koinosGrantOK(o, BYKEY[m.soul].n, m.mode)))
+      return "";
+    return m.mode === "Bestow" || m.mode === "Endow" || (m.mode === "Gift" && m.giftOn) ? m.soul : "";
   },
   // Ideal's ID / EPD / Weight (reg/mods-tsuku.js) apply after every modification: modOD, itemEPD, modWeight
   ui(x) {
@@ -242,7 +246,13 @@ MOD("Tsukumogami", {
       const md = modes.find(y => y[0] === m[mk]);
       if (md) h += x.desc(md[1]);
       if (m[mk] === "Gift")
-        h += `<div style="margin-top:4px">${chk(b + "." + gk, m[gk], "Gift toggled On (1 AP)")}</div>`;
+        h += `<div style="margin-top:4px"><button class="sm" data-a="giftToggle" data-b="${b}" data-k="${gk}">${m[gk] ? "Gift is On: turn Off" : "Gift is Off: turn On"}${inBattle() ? " (1 AP)" : ""}</button> <span class="tiny muted">works from anywhere in the inventory</span></div>`;
+      if (soul && m[mk] === "Endow" && soul.n === "Battle Dancer" && !/Leg/.test(x.o.slot || ""))
+        h += `<div class="warnline">Endowed Battle Dancer only works with the item equipped to the Legs.</div>`;
+      if (soul && m[mk] === "Endow" && soul.n === "Hard Worker") {
+        const w = hwEndowWarn(ST);
+        if (w) h += `<div class="warnline">${esc(w)}</div>`;
+      }
       const has = soul && ST.chars.some(y => y.on !== false && y.key === soul.key);
       // Divine Knowledge (Sanctified) lets Mastery work without the matching Soul; Resonate always needs it
       const knows =

@@ -37,11 +37,15 @@ const TOX_MAX = [5, 5, 4, 4, 3, 3, 2, 2, 1],
   TOX_ENEMY = { Lowly: 3, Monstrous: 4, Devil: 5, Fiend: 6, Lord: 7 },
   TOX_LATER = [2, 3, 4, 5, 8];
 const toxOf = st => {
-  const o = recOf(st, "Toxicology");
+  const o = soulRec(st, "Toxicology"); // their own, or an item's (Endow / Gift)
   return o ? o.tier | 0 : -1;
 };
 const toxMax = st =>
-  st.id.type === "Enemy" ? TOX_ENEMY[st.enemy.cat] || 3 : (TOX_MAX[toxOf(st)] || 1) + fl(((st.lvl.level | 0) - 1) / 2);
+  endowOn(st, "Toxicology")
+    ? 3 // Endow: always 3 uses
+    : st.id.type === "Enemy"
+      ? TOX_ENEMY[st.enemy.cat] || 3
+      : (TOX_MAX[toxOf(st)] || 1) + fl(((st.lvl.level | 0) - 1) / 2);
 function toxEligible() {
   const R = ST.roll,
     t = R.type;
@@ -61,6 +65,8 @@ function toxEligible() {
 function toxApply(t, by, n, total) {
   const i = TOX.indexOf(n);
   if (i < 0) return "";
+  if (masteryOn(t, "Toxicology") && TOX[toxOf(t)] === n)
+    return tabName(t) + " is immune to " + n + " (Toxicology, Mastery)";
   const nm = "Toxin: " + n;
   const old = fxNamed(t, nm);
   if (old && (i === 0 || i === 1)) {

@@ -181,7 +181,7 @@ const multiTarget = () => rollMode() !== "single";
 // Physical attacks need the target Near (Sharpshooter / Vacuum Blast reach further); Spells take −10 against Distant
 // rule spellsNear (Sharpshooter): their Spells only reach Near
 function rangeBlock(key, spell) {
-  if (spell && regRule(ST, "spellsNear")) {
+  if (spell && spellsNearOn(ST)) {
     const far = rollTargets().filter(t => t !== ST && rangeBetween(ST, t) !== "Near");
     return far.length
       ? "Spells only reach Near characters (Sharpshooter): " +
@@ -191,7 +191,7 @@ function rangeBlock(key, spell) {
       : "";
   }
   if (!key || spell || !OFFR.includes(key)) return "";
-  if (regRule(ST, "anyRange") || regFirst("rangeOK", ST, key)) return "";
+  if (anyRangeOn(ST) || regFirst("rangeOK", ST, key)) return "";
   const far = rollTargets().filter(t => rangeBetween(ST, t) !== "Near");
   return far.length
     ? "Physical " + RNAME[key] + " can't reach " + far.map(tabName).join(", ") + " (" + rangeBetween(ST, far[0]) + ")"

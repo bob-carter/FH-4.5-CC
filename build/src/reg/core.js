@@ -477,7 +477,7 @@ const regSig = st =>
             ":" +
             (o.dropped ? 1 : 0) +
             ":" +
-            (o.mods ? JSON.stringify(o.mods).length : 0) +
+            (o.mods ? JSON.stringify(o.mods) : 0) + // the whole of it: a changed setting (a Tsukumogami tier) keeps its length
             (o.manual ? ":m" : "") +
             (o.key ? "" : ":" + o.name) +
             (o.stored ? ":s" : "")

@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.5.19.0",
+  "version": "0.5.20.0",
   "changelog": [
+    {
+      "v": "0.5.20.0",
+      "date": "2026-10-31",
+      "notes": [
+        "Tsukumogami, Mastery (an equipped item with a Soul you have yourself; Divine Knowledge: even without it): Polemokinesis penalties lifted; Dedicated Warrior +2 BPD per Physical Trait; Vitality / Clothing Powered dice never below d25; Chosen Discipline +2 AP; Battle Dancer's bottom-20% Leg no longer gets caught; Apothecary refills a Vial in battle for 2 AP; Toxicology immune to their own Toxin; Shinobi No Jutsu without its −20 Attack / Grapple; Talisman User refills half a tier for their turn; Item Proficiency without Skill Issue; Sharpshooter Spells beyond Near; Popularity Contest without the 0 SP penalty; Style Is Substance rerolls each Trend once; Habitual Defense Damage Negation ×2; Full Mech 5 battery Mana a roll or move; Inked tattoos ×2; Righteous −1 per Brand; Tainted +4 per Brand; Minions with doubled stats; Otherworldly Entity rolls not halved; Hard Worker EP ×2; Master of One's other rolls not halved; Early Sacrifice Exchange in battle for 2 AP.",
+        "Tsukumogami, Endow: Polemokinesis gives every Spell Tier without penalties or bonuses; Battle Dancer only on the Legs; Toxicology 3 uses (the item's Toxin), refilled after each battle; Shinobi without its −20; Sharpshooter limited to that weapon and no Spell range limit; Popularity Contest penalty from half SP; Style Is Substance bonuses only with all three Trends; Habitual Defense keeps Armor weight and drops the destroyed-armor ×2; Righteous penalties doubled; Hard Worker warns until half the Traits are off.",
+        "Tsukumogami, Gift: works from anywhere in the inventory; a button toggles it (1 AP in battle). Minions made with a Gift's Minion Recruitment disappear once it is off or gone.",
+        "Dress Malfunction: no Aim at choice (it only aims at clothing).",
+        "Fixed: changing a setting on an item's modification (a Tsukumogami tier) now always takes effect right away."
+      ]
+    },
     {
       "v": "0.5.19.0",
       "date": "2026-10-31",

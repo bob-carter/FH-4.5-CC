@@ -162,7 +162,7 @@ REG("Weapon User", {
   rangeMod(st, o, v, key, T) {
     if (!wpnOn(st, o, key) || !wpnRanged(o)) return;
     const at = r => T.some(t => rangeBetween(st, t) === r),
-      ss = regRule(st, "anyRange");
+      ss = anyRangeOn(st);
     if (at("Near")) return v - 10;
     if (at("Distant") && !ss) return v - 10;
     if (ss && (at("Far") || at("Distant"))) return v + 10;

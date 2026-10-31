@@ -17223,8 +17223,9 @@
    "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
   },
   "Items|Mastery|Tool Conversion | Can choose Any Tool Form regardless of the Method.": {
-   "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "s": "text",
+   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)",
+   "n": "Rule text: the sheet does not build this Soul (phase 4, 2026-10-31)"
   },
   "Items|Mastery|Minion Recruitment | Main Stats are Doubled.": {
    "s": "gap",
@@ -17235,8 +17236,9 @@
    "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
   },
   "Items|Mastery|Faithful Companion | Main Stats are Doubled.": {
-   "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "s": "text",
+   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)",
+   "n": "Rule text: the sheet does not build this Soul (phase 4, 2026-10-31)"
   },
   "Items|Mastery|Hard Worker | EP Gain is Doubled.": {
    "s": "gap",
@@ -17251,16 +17253,19 @@
    "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
   },
   "Items|Mastery|S.P.E.L.L Creation | The Tier of All Spells created are lowered by One Tier. Minor Spells can be Cas": {
-   "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "s": "text",
+   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)",
+   "n": "Rule text: the sheet does not build this Soul (phase 4, 2026-10-31)"
   },
   "Items|Mastery|The Art of War | AP Cost for Custom Physical Traits are Halved (Rounded Up).": {
-   "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "s": "text",
+   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)",
+   "n": "Rule text: the sheet does not build this Soul (phase 4, 2026-10-31)"
   },
   "Items|Mastery|Dramatic Call | +1 to Call List.": {
-   "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "s": "text",
+   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)",
+   "n": "Rule text: the sheet does not build this Soul (phase 4, 2026-10-31)"
   },
   "Items|Endow|Endow grants knowledge to those who are ignorant when they have the Item Equipped, allowing them to ": {
    "s": "built",
@@ -17331,8 +17336,9 @@
    "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
   },
   "Items|Endow|Tool Conversion | Wearable Items will inflict One Tool Form of choice by the Character Equipping the": {
-   "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "s": "text",
+   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)",
+   "n": "Rule text: the sheet does not build this Soul (phase 4, 2026-10-31)"
   },
   "Items|Endow|Otherworldly Entity | Item HP is Reduced to Zero once Entity has been dismissed. Number of Uses scal": {
    "s": "gap",
@@ -17351,16 +17357,19 @@
    "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
   },
   "Items|Endow|S.P.E.L.L Creation | Spells created do not count towards their Trait Total, but can only be used whi": {
-   "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "s": "text",
+   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)",
+   "n": "Rule text: the sheet does not build this Soul (phase 4, 2026-10-31)"
   },
   "Items|Endow|The Art of War | Physical Traits created do not count towards their Trait Total, but can only be use": {
-   "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "s": "text",
+   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)",
+   "n": "Rule text: the sheet does not build this Soul (phase 4, 2026-10-31)"
   },
   "Items|Endow|Dramatic Call | No Call List limit, but Upgraded Traits can only be used while Item is Equipped.": {
-   "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "s": "text",
+   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)",
+   "n": "Rule text: the sheet does not build this Soul (phase 4, 2026-10-31)"
   },
   "Items|Gift|Gifts can Toggle On and Off the Effects of their Soul for 1 AP as long as they are within the Charac": {
    "s": "built",
@@ -17391,8 +17400,9 @@
    "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
   },
   "Items|Gift|Faithful Companion | Will start at Level 1. Having the Item Toggled Off, Destroyed, or Removed from ": {
-   "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "s": "text",
+   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)",
+   "n": "Rule text: the sheet does not build this Soul (phase 4, 2026-10-31)"
   },
   "Items|Reload|Requires Ranged Weapon.": {
    "s": "built",

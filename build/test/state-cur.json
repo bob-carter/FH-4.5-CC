@@ -1116,6 +1116,16 @@
    "cleared": [
     "doCombatRoll"
    ]
+  },
+  "minionGift": {
+   "lifetime": "saved",
+   "cleared": [],
+   "note": "a Minion created with a Gift item's Minion Recruitment: removed once its creator no longer has the Soul"
+  },
+  "trendRe": {
+   "lifetime": "saved",
+   "cleared": [],
+   "note": "Style Is Substance Mastery: which Trends were rerolled (cleared when the Trends are rolled again)"
   }
  }
 }

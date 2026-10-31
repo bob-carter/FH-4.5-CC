@@ -31,7 +31,7 @@ Phase 3 readings put to the user (2026-10-30, suggested answers in brackets):
 - P3.4 Resonate Super Mode "+1 Turn of Super Mode per Defeated Opponent while the Transformation is Active": [every Opponent that becomes Defeated while it is active, whoever defeated them]
 - P3.5 Ideal Virtue / Sin Embodiment "Can only be Equipped or Carried by Blessed / Damned Characters": [anyone else can't equip it, and it is dropped if they hold it (as an unsuitable Enlarged item)]
 
-**Phase 4: Tsukumogami, Koinos Kosmos (59 claims).** Mastery (29 Souls, with the matching Soul or Divine Knowledge), Endow's per-Soul differences (23) and Gift's specifics (6).
+**Phase 4 (done in v0.5.20.0: reg/mods-koinos.js; 15 rules checks `koinos.*`; ledger gaps 1,613 → 1,567): Tsukumogami, Koinos Kosmos (59 claims).** Mastery (29 Souls, with the matching Soul or Divine Knowledge), Endow's per-Soul differences (23) and Gift's specifics (6). The user's nine readings are settled (2026-10-31; Shinobi's Roll Penalty is its −20 Attack / Grapple). Rule text: Tool Conversion, Faithful Companion, S.P.E.L.L Creation, The Art of War and Dramatic Call (the sheet doesn't build these Souls). Not built: Endow's Shinobi Equipment uses, Item Proficiency, Otherworldly Entity, Apothecary's level scaling, Tainted's 1 AP Branding; Gift Inked's 1 AP Tattoos.
 
 **Phase 5 (if wanted): Power Armor Upgrade (35 claims).** C.O.C.B.L.O.C Semi-Manual (+100 Mana) and Auto for Power Armor, several batteries as one pool, the battery backlash when a piece is destroyed, Gemstone Host / Battery Bitch as the power source, Integrated Traits' recharge and Mundane / One Spell Pony / Chosen Discipline / Dedicated Warrior access, integrated items (toggled for 1 AP, damaged on top-20% hits).
 

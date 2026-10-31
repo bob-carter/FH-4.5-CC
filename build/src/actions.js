@@ -750,13 +750,14 @@ function doCombatRoll() {
       mulL.push({ src: R.part + " at 0 HP", op: "/", v: 2 });
     }
   }
-  const mo = ST.chars.find(o => BYKEY[o.key] && BYKEY[o.key].n === "Master of One" && o.on !== false);
+  const mo = soulRec(ST, "Master of One"); // their own, or an item's (Endow: the roll picked on the item)
   if (swift) lines.push("Swift Form: rolled with Evasion dice & modifiers");
   let factor = factorOf(mul, div);
   if (sk && C.g(sk).zero) factor = 0;
   if (mo && key) {
     const r = (tierOf(BYKEY[mo.key], mo, 1)[5] || {}).static100;
-    if (r && r !== key) {
+    if (r && r !== key && !masteryOn(ST, "Master of One")) {
+      // Mastery: the other rolls aren't halved
       factor = factorOf(mul, div + 2);
       lines.push("÷2 Master of One (not chosen roll)");
       mulL.push({ src: "Master of One (not chosen roll)", op: "/", v: 2 });

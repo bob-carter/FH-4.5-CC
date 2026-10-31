@@ -11331,5 +11331,307 @@
    "b": "Base",
    "q": "Attacks against an Equipped Clothing cannot Target the Item as a whole."
   }
+ ],
+ "koinos.mastery": [
+  {
+   "b": "Items",
+   "q": "Mastery improves the Soul if the Character who Equips the Item has a Similar Soul inside them."
+  },
+  {
+   "b": "Items",
+   "q": "Divine Knowledge | Mastery Tsukumogami can be used even if the Character themselves do not possess the right Soul."
+  }
+ ],
+ "koinos.polemo": [
+  {
+   "b": "Items",
+   "q": "Mastery improves the Soul if the Character who Equips the Item has a Similar Soul inside them."
+  },
+  {
+   "b": "Items",
+   "q": "Polemokinesis | Penalties Disabled."
+  },
+  {
+   "b": "Items",
+   "q": "Endow grants knowledge to those who are ignorant when they have the Item Equipped"
+  },
+  {
+   "b": "Items",
+   "q": "Polemokinesis | All Spell Tiers accessible without Any Penalties or Bonuses."
+  },
+  {
+   "r": "Polemokinesis Mastery: the penalties chosen to unlock tiers (Roll, HP, Sensitivity) are lifted while the item is equipped; the tiers, their MM bonus and the two- and three-penalty bonuses stay. Endow: all five tiers castable, with no penalties, no MM bonus and no double-damage / half-cost bonuses.",
+   "d": "2026-10-31"
+  }
+ ],
+ "koinos.stats": [
+  {
+   "b": "Items",
+   "q": "Mastery improves the Soul if the Character who Equips the Item has a Similar Soul inside them."
+  },
+  {
+   "b": "Items",
+   "q": "Dedicated Warrior | +2 Base Physical per Physical Trait possessed by the Character."
+  },
+  {
+   "b": "Items",
+   "q": "Chosen Discipline | Increased to +2 AP."
+  },
+  {
+   "b": "Items",
+   "q": "Shinobi No Jutsu | Roll Penalties from Soul are Removed."
+  },
+  {
+   "b": "Items",
+   "q": "Roll Penalties from Soul will not apply."
+  },
+  {
+   "r": "Shinobi No Jutsu Mastery / Endow: the Roll Penalty from the Soul is its −20 to Attack and Grapple, which is removed.",
+   "d": "2026-10-31"
+  }
+ ],
+ "koinos.brands": [
+  {
+   "b": "Items",
+   "q": "Mastery improves the Soul if the Character who Equips the Item has a Similar Soul inside them."
+  },
+  {
+   "b": "Items",
+   "q": "Inked | Bonuses are Doubled."
+  },
+  {
+   "b": "Items",
+   "q": "Righteous | Roll Penalties Reduced to -1."
+  },
+  {
+   "b": "Items",
+   "q": "Tainted | Curse Bonus Increased to +4."
+  },
+  {
+   "b": "Items",
+   "q": "Endow grants knowledge to those who are ignorant when they have the Item Equipped"
+  },
+  {
+   "b": "Items",
+   "q": "Righteous | Penalties for Branded Blessings are Doubled."
+  }
+ ],
+ "koinos.dice": [
+  {
+   "b": "Items",
+   "q": "Mastery improves the Soul if the Character who Equips the Item has a Similar Soul inside them."
+  },
+  {
+   "b": "Items",
+   "q": "Vitality Powered | Cannot go below a 25 Dice Size."
+  },
+  {
+   "b": "Items",
+   "q": "Otherworldly Entity | Roll Penalties from Soul are Removed."
+  },
+  {
+   "r": "Otherworldly Entity Mastery: the halved rolls while the Entity is summoned are removed; halved damage and AP stay.",
+   "d": "2026-10-31"
+  }
+ ],
+ "koinos.hooks": [
+  {
+   "b": "Items",
+   "q": "Mastery improves the Soul if the Character who Equips the Item has a Similar Soul inside them."
+  },
+  {
+   "b": "Items",
+   "q": "Hard Worker | EP Gain is Doubled."
+  },
+  {
+   "b": "Items",
+   "q": "Toxicology | Immune to their chosen Toxin."
+  },
+  {
+   "b": "Items",
+   "q": "Habitual Defense | Damage Negated is Doubled."
+  },
+  {
+   "b": "Items",
+   "q": "Battle Dancer | Rolling within the Bottom Twenty Percent will not endanger them to having their Leg Grappled and Bound."
+  },
+  {
+   "b": "Items",
+   "q": "Item Proficiency | All Penalties from Soul are Removed."
+  },
+  {
+   "r": "Item Proficiency Mastery: its Skill Issue penalties are removed.",
+   "d": "2026-10-31"
+  }
+ ],
+ "koinos.reach": [
+  {
+   "b": "Items",
+   "q": "Mastery improves the Soul if the Character who Equips the Item has a Similar Soul inside them."
+  },
+  {
+   "b": "Items",
+   "q": "Sharpshooter | Magic is no longer limited to Near."
+  },
+  {
+   "b": "Items",
+   "q": "Endow grants knowledge to those who are ignorant when they have the Item Equipped"
+  },
+  {
+   "b": "Items",
+   "q": "Sharpshooter | If Soul is attached to a Weapon, Sharpshooter will be limited to use of that Weapon and will not affect Spell Range."
+  }
+ ],
+ "koinos.popularity": [
+  {
+   "b": "Items",
+   "q": "Mastery improves the Soul if the Character who Equips the Item has a Similar Soul inside them."
+  },
+  {
+   "b": "Items",
+   "q": "Popularity Contest | No Penalties for being at 0 SP."
+  },
+  {
+   "b": "Items",
+   "q": "Endow grants knowledge to those who are ignorant when they have the Item Equipped"
+  },
+  {
+   "b": "Items",
+   "q": "Popularity Contest | Penalties are given if their Current SP is at Half (Rounded Down) or Lower instead of 0 SP."
+  }
+ ],
+ "koinos.style": [
+  {
+   "b": "Items",
+   "q": "Mastery improves the Soul if the Character who Equips the Item has a Similar Soul inside them."
+  },
+  {
+   "b": "Items",
+   "q": "Style Is Substance | Can make an Additional Reroll for Each Fashion Trend."
+  },
+  {
+   "b": "Items",
+   "q": "Endow grants knowledge to those who are ignorant when they have the Item Equipped"
+  },
+  {
+   "b": "Items",
+   "q": "Style Is Substance | No Bonuses unless the Character follows All Three Fashion Trends."
+  },
+  {
+   "r": "Style Is Substance Mastery: a Reroll button for each of the three Trends, usable once each (again after the Trends are rolled anew).",
+   "d": "2026-10-31"
+  }
+ ],
+ "koinos.actions": [
+  {
+   "b": "Items",
+   "q": "Mastery improves the Soul if the Character who Equips the Item has a Similar Soul inside them."
+  },
+  {
+   "b": "Items",
+   "q": "Apothecary | Can refill One Vial in Battle for 2 AP."
+  },
+  {
+   "b": "Items",
+   "q": "Talisman User | Can refill Halve (Rounded up) of the Max of Any Tier of Talismans at the Cost of their Turn."
+  },
+  {
+   "b": "Items",
+   "q": "Transformative Mech Suit | Every Roll and Change in Position will Cost 5 Mana in Full Mech Mode."
+  },
+  {
+   "r": "Talisman User Mastery: a button picks a tier, adds half its maximum (rounded up, never above the maximum) and ends their turn (their AP is spent).",
+   "d": "2026-10-31"
+  }
+ ],
+ "koinos.minion": [
+  {
+   "b": "Items",
+   "q": "Mastery improves the Soul if the Character who Equips the Item has a Similar Soul inside them."
+  },
+  {
+   "b": "Items",
+   "q": "Minion Recruitment | Main Stats are Doubled."
+  },
+  {
+   "b": "Items",
+   "q": "Gifts can Toggle On and Off the Effects of their Soul for 1 AP as long as they are within the Character’s Inventory"
+  },
+  {
+   "b": "Items",
+   "q": "Minion Recruitment | Having the Item Toggled Off, Destroyed, or Removed from Inventory will cause Any Created Minions to Permanently Disappear."
+  },
+  {
+   "r": "Minion Recruitment Mastery: the Minion's HP, MM, SP, AP and BPD are doubled, not its dice size.",
+   "d": "2026-10-31"
+  }
+ ],
+ "koinos.gift": [
+  {
+   "b": "Items",
+   "q": "Gifts can Toggle On and Off the Effects of their Soul for 1 AP as long as they are within the Character’s Inventory"
+  },
+  {
+   "r": "Gift works from anywhere in the inventory (not once dropped); toggling it costs 1 AP in battle.",
+   "d": "2026-10-31"
+  }
+ ],
+ "koinos.endow": [
+  {
+   "b": "Items",
+   "q": "Endow grants knowledge to those who are ignorant when they have the Item Equipped"
+  },
+  {
+   "b": "Items",
+   "q": "Battle Dancer | Must be Equipped to Legs to gain its properties."
+  },
+  {
+   "b": "Items",
+   "q": "Toxicology | Always 3 Max Uses of One Specific Toxin."
+  },
+  {
+   "b": "Items",
+   "q": "Hard Worker | Must Disable Halve (Rounded Down) their Traits."
+  },
+  {
+   "r": "Hard Worker Endow: while the item is equipped, the sheet warns until half their Traits (rounded down) are turned off; the player picks which.",
+   "d": "2026-10-31"
+  }
+ ],
+ "koinos.earlySac": [
+  {
+   "b": "Items",
+   "q": "Mastery improves the Soul if the Character who Equips the Item has a Similar Soul inside them."
+  },
+  {
+   "b": "Items",
+   "q": "Early Sacrifice Exchange | Allows the use of Sacrifice Exchange in Battle for 2 AP."
+  },
+  {
+   "r": "Early Sacrifice Exchange Mastery: a Trait → Stat exchange in battle raises the maximum only (current HP / Mana / SP stay).",
+   "d": "2026-10-31"
+  }
+ ],
+ "koinos.lent": [
+  {
+   "b": "Items",
+   "q": "Endow grants knowledge to those who are ignorant when they have the Item Equipped"
+  },
+  {
+   "b": "Items",
+   "q": "Chosen Discipline | Can choose Physical or Magic each time the Item is Equipped."
+  },
+  {
+   "b": "Items",
+   "q": "Gifts can Toggle On and Off the Effects of their Soul for 1 AP as long as they are within the Character’s Inventory"
+  },
+  {
+   "b": "Items",
+   "q": "Vitality Powered | Can use HP to Determine Dice Size."
+  },
+  {
+   "b": "Items",
+   "q": "Clothing Powered | Can use CD to Determine Dice Size."
+  }
  ]
 }

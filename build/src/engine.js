@@ -603,8 +603,9 @@ function ownedEntries(st) {
   for (const o of st.bc) out.push([o, BYKEY[o.key], "bc"]);
   for (const o of st.items) out.push([o, BYKEY[o.key], "item"]);
   for (const o of st.items) {
-    if (!o.eq || o.dropped || !BYKEY[o.key]) continue;
-    out.push(...modVirtuals(o, o.label || BYKEY[o.key].n));
+    if (o.dropped || !BYKEY[o.key]) continue;
+    // an unequipped item still lends a Gift Soul (Tsukumogami: anywhere in the inventory)
+    out.push(...modVirtuals(o, o.label || BYKEY[o.key].n, o.eq ? "" : "Gift"));
   }
   for (const c of st.simpleCloth ? [] : st.clothes) {
     if (c.eq === false) continue;
@@ -620,15 +621,19 @@ function itemGrantedKeys(st) {
       if (m.disabled) return;
       const R = MODS[m.n];
       if (!R) return;
-      if (R.grantKeys) R.grantKeys(m).forEach(k => out.push(k));
+      if (R.grantKeys && !only) R.grantKeys(m).forEach(k => out.push(k));
       if (R.soulKey) {
-        const k = R.soulKey(m);
+        const k = R.soulKey(m, o, only);
         if (k) out.push(k);
       }
     });
+  let only = "";
   (st.items || []).forEach(o => {
-    if (o.eq && !o.dropped) scan(o);
+    if (o.dropped) return;
+    only = o.eq ? "" : "Gift"; // unequipped: only a Gift Soul
+    if (!only || (o.mods || []).length) scan(o);
   });
+  only = "";
   (st.simpleCloth ? [] : st.clothes || []).forEach(c => {
     if (c.eq !== false) scan(c);
   });
@@ -1313,7 +1318,8 @@ function compute(st) {
     if (c.eq === false) continue;
     {
       const w = modWeight(c, c.w || 0, true);
-      if (c.layer === "Armor" && regRule(st, "armorLight")) armorW += w;
+      if (c.layer === "Armor" && regRule(st, "armorLight") && !endowOn(st, "Habitual Defense"))
+        armorW += w; // Endow: weight not lowered
       else weight += w;
     }
   }
@@ -1437,6 +1443,7 @@ function compute(st) {
   C.spell = [];
   const pole = st.chars.find(o => BYKEY[o.key] && BYKEY[o.key].n === "Polemokinesis" && o.on !== false);
   if (pole) C.spell = ADV.Polemokinesis.spells(pole, SS, g);
+  else if (endowOn(st, "Polemokinesis")) C.spell = ADV.Polemokinesis.spells(pkEndowRec(), SS, g); // Endow: every tier, no bonuses
   // PP multipliers
   C.pp = {};
   const ppAll = g("PP");

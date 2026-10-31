@@ -512,12 +512,19 @@ REG("Minion Recruitment", {
       m.id.name = c[0] + " Minion of " + tabName(ST);
       m.id.type = "Enemy";
       m.enemy.cat = c[0];
-      const hp = c[1] * (i.t === "HP" ? mult : 1),
-        mm = c[2] * (i.t === "MM" ? mult : 1);
+      const mx = masteryOn(ST, "Minion Recruitment") ? 2 : 1; // Mastery: Main Stats doubled
+      const hp = c[1] * (i.t === "HP" ? mult : 1) * mx,
+        mm = c[2] * (i.t === "MM" ? mult : 1) * mx;
       m.hpMax = { "Main Body": hp };
       m.hp = { "Main Body": hp };
       m.cur.mm = mm;
       m.cur.minionOf = TAB_ID(ST);
+      if (!recOf(ST, "Minion Recruitment")) m.cur.minionGift = 1; // lent by an item: gone with it
+      if (mx > 1) {
+        // Mastery: its Category's SP and AP doubled too (HP and MM above)
+        const ec = ENEMY[c[0]] || {};
+        m.manual = Object.assign(m.manual || {}, { SP: ec.SP | 0, AP: ec.AP | 0 });
+      }
       spawnTab(m, ST, sideOf(ST));
       return c[0] + " Minion summoned (" + hp + " HP, " + mm + " MM, " + c[3] + " Traits to pick)";
     }
@@ -792,12 +799,14 @@ REG("Polemokinesis", {
       o.adv.t = t;
     },
     contrib(o, e, X) {
-      const A = advOf(o, e);
+      const A = advOf(o, e),
+        mast = masteryOn(X.st, "Polemokinesis"); // Mastery: the penalties are lifted, the tiers and bonuses stay
       PK_TIERS.forEach(([n, , r, hp, s, mm]) => {
         const x = (A.t || {})[n] || {};
         if (!pkPens(A, n)) return;
         const src = e.n + " · " + n;
         X.add("MM", mm, src + " unlocked");
+        if (mast) return;
         if (x.roll) {
           X.add("GRA", -r, src + " (Roll penalty)");
           X.add("ESC", -r, src + " (Roll penalty)");

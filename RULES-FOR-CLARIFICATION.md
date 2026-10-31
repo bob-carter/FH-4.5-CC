@@ -80,6 +80,15 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Ruling |
 |---|---|
+| Tsukumogami (Mastery): Polemokinesis | "Penalties Disabled": the penalties chosen to unlock tiers (Roll, HP, Sensitivity) are lifted while the item is equipped; the tiers, their MM bonus and the two- / three-penalty bonuses stay. 2026-10-31. |
+| Tsukumogami (Endow): Polemokinesis | "All Spell Tiers accessible without Any Penalties or Bonuses": all five tiers castable, no penalties, no MM bonus, no double-damage / half-cost bonuses. 2026-10-31. |
+| Tsukumogami (Mastery / Endow): "Roll Penalties from Soul are Removed" | Shinobi No Jutsu: its −20 to Attack and Grapple. Otherworldly Entity: the halved rolls while the Entity is summoned (halved damage and AP stay). Master of One: the other rolls aren't halved. Item Proficiency ("All Penalties"): its Skill Issue penalties. 2026-10-31. |
+| Tsukumogami (Mastery): Minion Recruitment | "Main Stats are Doubled": the Minion's HP, MM, SP, AP and BPD, not its dice size. 2026-10-31. |
+| Tsukumogami (Endow): Hard Worker | "Must Disable Half their Traits": while the item is equipped the sheet warns until half their Traits (rounded down) are off; the player picks which. 2026-10-31. |
+| Tsukumogami (Gift) | Works from anywhere in the inventory (not once dropped); toggling it costs 1 AP in battle. 2026-10-31. |
+| Tsukumogami (Mastery): Talisman User | A button picks a tier, adds half its maximum (rounded up, never above the maximum) and ends their turn. 2026-10-31. |
+| Tsukumogami (Mastery): Early Sacrifice Exchange | "Raising a Stat does not Restore it": a Trait → Stat exchange in battle raises the maximum only (current HP / Mana / SP stay). 2026-10-31. |
+| Tsukumogami (Mastery): Style Is Substance | "Additional Reroll for Each Fashion Trend": a Reroll button per Trend, usable once each. 2026-10-31. |
 | Lewd targeting | A Lewd Roll aims at a Zone, like Violate, not a body part, and takes no body-part targeting penalty (no −40 for an Oral Lewd); the hit lands on the Zone's part (Oral: the Head). 2026-10-31. |
 | Block and Combat Spells | A single-target Combat Spell can be redirected to a limb (Arm / Tail / Tentacle, Legs with Battle Dancer) as well as to an equipped item. 2026-10-31. |
 | Charge! | The move costs no AP of its own; only the roll's AP. 2026-10-31. |

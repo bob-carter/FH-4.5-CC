@@ -105,7 +105,8 @@ function clothAimControls(t) {
         ii ? [["item", "An item they carry"]] : []
       );
   if (!opts.some(o => o[0] === R.vsAim)) R.vsAim = opts[0][0];
-  let h = `<div><label>Aim at</label>${sel("roll.vsAim", opts, R.vsAim || "body")}</div>`;
+  // Dress Malfunction only aims at clothing: no choice to make
+  let h = opts.length > 1 ? `<div><label>Aim at</label>${sel("roll.vsAim", opts, R.vsAim || "body")}</div>` : "";
   if (R.vsAim === "item") return h + itemAimControls(t);
   if (R.vsAim !== "cloth") return h;
   const parts = clothTargetParts(t);

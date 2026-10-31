@@ -562,6 +562,7 @@ function trendState(st) {
   const cd = L.reduce((a, c) => a + Object.keys(c.parts).reduce((b, p) => b + effCd(c, p), 0), 0);
   const r = { outfit: L.length <= t.max, flavor: L.some(c => styleOf(c) === t.style), weight: cd <= t.cd };
   if (flip) for (const k in r) r[k] = !r[k];
+  r.bonus = !endowOn(st, "Style Is Substance") || (r.outfit && r.flavor && r.weight); // Endow: bonuses only with all three met
   return r;
 }
 REG("Special", {
@@ -572,7 +573,7 @@ REG("Style Is Substance", {
   // Outfit Composition met: Direct and Sexual damage hits SP first; not met: SP doesn't protect clothing
   damaged(st, o, r) {
     const s = trendState(st);
-    if (s && s.outfit && r.d > 0 && st.cur.sp > 0) {
+    if (s && s.outfit && s.bonus && r.d > 0 && st.cur.sp > 0) {
       const n = Math.min(st.cur.sp, r.d);
       st.cur.sp -= n;
       r.d -= n;
@@ -587,13 +588,13 @@ REG("Style Is Substance", {
   // Flavor of the Moment: SP gains doubled when met, none when not
   spGain(st, o, n) {
     const s = trendState(st);
-    return s && n > 0 ? (s.flavor ? n * 2 : 0) : n;
+    return s && n > 0 ? (s.flavor ? (s.bonus ? n * 2 : n) : 0) : n;
   },
   // Aesthetic Weight: Max SP ×2 or ½
   sync(st, o) {
     const s = trendState(st);
     if (s) {
-      setCond(o, "Aesthetic Weight bonus", s.weight);
+      setCond(o, "Aesthetic Weight bonus", s.weight && s.bonus);
       setCond(o, "Aesthetic Weight penalty", !s.weight);
     }
   },
@@ -606,6 +607,7 @@ REG("Style Is Substance", {
     },
     use: () => {
       ST.cur.trend = { max: rnd(6), style: STYLE16[rnd(16) - 1], cd: AW_CD[rnd(10) - 1] };
+      delete ST.cur.trendRe; // Mastery rerolls are available again
       const s = trendState(ST);
       return (
         "Outfit Composition ≤" +

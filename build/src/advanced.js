@@ -735,9 +735,10 @@ function ipState(st) {
   const o = advChar(st, "Item Proficiency");
   const r = { pro: new Set(), bad: new Set() };
   if (!o) return r;
+  const mast = masteryOn(st, "Item Proficiency"); // Mastery: no Skill Issue penalties
   (advOf(o, BYKEY[o.key]).pairs || []).forEach(p => {
     if (p.pro) r.pro.add(p.pro);
-    if (p.bad) r.bad.add(p.bad);
+    if (p.bad && !mast) r.bad.add(p.bad);
   });
   return r;
 }

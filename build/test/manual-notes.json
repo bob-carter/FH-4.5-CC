@@ -47,8 +47,8 @@
  },
  "Tsukumogami": {
   "s": "partial",
-  "w": "Bestow / Endow / Gift granting the Soul (and a second one with Twin Soul); every Resonate effect (with the wearer's own matching Soul) and every Ideal effect on the item (Shared Ego gives them to other equipped items).",
-  "m": "each Soul's Mastery effects, Endow's per-Soul differences and the Gift specifics (phase 4)."
+  "w": "Bestow / Endow / Gift granting the Soul (Gift from anywhere in the inventory, toggled for 1 AP); every Resonate and Ideal effect; Mastery for 24 of 29 Souls and the Endow / Gift differences that change numbers or rules (Polemokinesis, Battle Dancer on the Legs, Toxicology, Shinobi, Sharpshooter, Popularity Contest, Style Is Substance, Habitual Defense, Righteous, Hard Worker, Minion Recruitment).",
+  "m": "Tool Conversion, Faithful Companion, S.P.E.L.L Creation, The Art of War and Dramatic Call (the sheet doesn't build these Souls); Endow's Shinobi Equipment uses, Item Proficiency, Otherworldly Entity, Apothecary's level scaling and Tainted's 1 AP Branding; Gift Inked's 1 AP Tattoos."
  },
  "Soul Rend": {
   "s": "partial",
