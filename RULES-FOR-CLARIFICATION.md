@@ -6,7 +6,6 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Rule text | Question | The sheet now |
 |---|---|---|---|
-| Lewd targeting (Base Mechanics p.26–27) | "Lewd can be used in most circumstances, but its effectiveness is Determined by the Type of Clothing Covering the Body Part." / Offensive Roll Penalty: Head −40 … | Lewd aims at a Zone (user ruling 2026-10-31). Does it still take a body-part targeting penalty, e.g. the Head's −40 for an Oral Lewd? | No: like Violate, no body-part penalty; the hit lands on the Zone's part (Oral: the Head) for Status Effects and entries that look at the part. |
 | Transformative Mech Suit: Mana Battery Limit (Soul Characteristics) | "MM Bonuses from Level Up can be used to increase their Mana Battery Limit." | How much does one Level Up add to the battery? | Its MM bonus: a level's "Mech Battery +50" choice adds 50 to the battery limit instead of their Mana Meter (+100 with Extra Extraordinary). |
 | Surgical Precision (Body · Mind) | "capable of inflicting Any Physical Status Effect at the Cost of Halving (Rounded Down) Spell Damage" | Is Spell Damage always halved, or only on a Spell where they choose to inflict a Physical Status Effect? | Only when they choose: a toggle (off by default) halves Spell Damage. Inflicting the Physical Status Effect is by hand. (User ruling, 2026-10-23, pending the author.) |
 | Reckless Desire (Body · Pussy) | "All Sexual Damage and Mana Loss, both Dealt and Received, from Sensitivity Rolls with her Pussy are Doubled" | Which Sensitivity Rolls count as "dealt with her Pussy"? | Received: her Pussy Sensitivity Rolls. Dealt: Lewd / Violate Rolls she makes with "Using body part: Pussy". |
@@ -81,6 +80,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Ruling |
 |---|---|
+| Lewd targeting | A Lewd Roll aims at a Zone, like Violate, not a body part, and takes no body-part targeting penalty (no −40 for an Oral Lewd); the hit lands on the Zone's part (Oral: the Head). 2026-10-31. |
 | Block and Combat Spells | A single-target Combat Spell can be redirected to a limb (Arm / Tail / Tentacle, Legs with Battle Dancer) as well as to an equipped item. 2026-10-31. |
 | Charge! | The move costs no AP of its own; only the roll's AP. 2026-10-31. |
 | Tsukumogami (Ideal): Fundamental Force Imbalance | On an item: its Damage Negation and extra damage received act on damage the item takes; BPD is Extra Physical Damage for Attacks with it; Max Total HP is its ID and Max MM its Mana; SD, Corruption and Resistance have nothing to act on. 2026-10-30. |
