@@ -323,13 +323,11 @@ body.split .posbar details.sec{margin-bottom:0}
 .res .it.badit b{color:var(--bad)}
 .res input.n.xs,.res input.n.s{width:44px;padding:1px 4px}
 .rollwide{flex:1;min-width:140px}
-details.more>summary,details.sensfold>summary,details.cline>summary{cursor:pointer;list-style:none}
-details.more>summary::-webkit-details-marker,details.sensfold>summary::-webkit-details-marker,details.cline>summary::-webkit-details-marker{display:none}
+details.more>summary,details.cline>summary{cursor:pointer;list-style:none}
+details.more>summary::-webkit-details-marker,details.cline>summary::-webkit-details-marker{display:none}
 details.more>summary{font-size:12px;color:var(--accent);margin-top:6px}
-details.sensfold>summary{display:flex;gap:8px;align-items:center;font-size:12px}
-details.sensfold>summary::before,details.cline>summary::before{content:"▸";color:var(--accent)}
-details.sensfold[open]>summary::before,details.cline[open]>summary::before{content:"▾"}
-details.sensfold[open]>summary{margin-bottom:6px}
+details.cline>summary::before{content:"▸";color:var(--accent)}
+details.cline[open]>summary::before{content:"▾"}
 .reftabs .rtabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:6px;flex-wrap:wrap}
 .reftabs .rtabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;font-size:12px;padding:3px 9px;color:var(--muted)}
 .reftabs .rtabs button.on{border-bottom-color:var(--accent);color:var(--text);font-weight:600}
@@ -356,7 +354,15 @@ body.split .pane .row>*{min-width:84px}
 .panehead.sheethead{top:var(--hdr,0px);z-index:20;margin:0 0 8px;border:1px solid var(--line);border-radius:8px;padding:5px 10px}
 .sheethead .ph1{gap:6px 14px}
 @media (max-width:640px){ .panehead.sheethead{top:0} }
-.grid>details.sensfold:not([open]){align-self:start}
+/* Rolls card with the roll log beside it on wide screens (below it otherwise) */
+.rollgrid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);align-items:start}
+.rollgrid>.card{margin:0;min-width:0}
+.rolllog>div{max-height:420px;overflow:auto}
+@media (min-width:1200px){ body:not(.split) .rollgrid{grid-template-columns:minmax(0,2fr) minmax(0,1fr)} body:not(.split) .rolllog>div{max-height:560px} }
+@container (min-width:1100px){ .rollgrid{grid-template-columns:minmax(0,2fr) minmax(0,1fr)} }
+/* section 1: the level-up table takes the rest of a wide row */
+@media (min-width:1200px){ body:not(.split) .span2w{grid-column:span 2} }
+@container (min-width:1100px){ .span2w{grid-column:span 2} }
 /* abilities panel & automation settings */
 .abilities .abil{padding:3px 0;border-bottom:1px dashed var(--line);gap:5px 8px}
 .abilities .abil:last-child{border-bottom:0}

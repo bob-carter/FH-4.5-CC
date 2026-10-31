@@ -590,6 +590,20 @@ const ACT = {
     ST.ui.addTab = el.dataset.k;
     commit();
   },
+  // Rolls card tabs: Offensive / Reactionary pick a roll type of that kind (the last one used there), Sensitivity shows its panel
+  rollTab(el) {
+    const k = el.dataset.k,
+      was = rollKind(ST.roll.type);
+    ST.ui["rollLast_" + was] = ST.roll.type;
+    ST.ui.rollTab = k === "sens" ? "sens" : "";
+    if (k !== "sens" && was !== k) {
+      const L = rollTypeOptions(k).map(o => o[0]),
+        last = ST.ui["rollLast_" + k];
+      ST.roll.type = L.includes(last) ? last : L[0];
+      afterBind("roll.type", ST.roll.type);
+    }
+    commit();
+  },
   addMod(el) {
     const o = ST[el.dataset.list][+el.dataset.i];
     const n = ($("#addMod-" + el.dataset.list + "-" + el.dataset.i) || {}).value;
@@ -1153,9 +1167,6 @@ document.addEventListener(
     if (d.dataset.sec) {
       if (d.dataset.sec === "s0") TABS.forEach(t => (openOf(t).s0 = d.open));
       else openOf(S0)[d.dataset.sec] = d.open;
-      persist();
-    } else if (d.dataset.a === "sensOpen") {
-      S0.ui.sensOpen = d.open;
       persist();
     } else if (d.dataset.a === "rollMore") {
       S0.ui.rollMore = d.open;

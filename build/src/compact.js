@@ -95,6 +95,18 @@ const COMPACT_ACT = {
     card.querySelectorAll(".rpanel").forEach((p, i) => p.classList.toggle("on", i === k));
     persist();
   },
+  // the Sensitivity tab's link: the Combat Dashboard's Sensitivity Modifiers tab
+  sensMods(el) {
+    ST.ui.refTab = REF_TABS.indexOf("Sensitivity");
+    const root = el.closest(".pane[data-pane]") || document.querySelector("#app"),
+      card = root.querySelector(".reftabs");
+    if (card) {
+      card.querySelectorAll(".rtabs button").forEach((b, i) => b.classList.toggle("on", i === ST.ui.refTab));
+      card.querySelectorAll(".rpanel").forEach((p, i) => p.classList.toggle("on", i === ST.ui.refTab));
+    }
+    persist();
+    COMPACT_ACT.paneJump(el);
+  },
   paneJump(el) {
     const pane = el.closest(".pane[data-pane]");
     const root = pane || document.querySelector("#app");
