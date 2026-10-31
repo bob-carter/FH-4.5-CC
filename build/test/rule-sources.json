@@ -11296,6 +11296,20 @@
   {
    "b": "Base",
    "q": "Characters who have been Bound or Penetrated cannot change their Position."
+  },
+  {
+   "r": "Charge!: the move costs no AP of its own; only the roll's AP.",
+   "d": "2026-10-31"
+  }
+ ],
+ "block.spellLimb": [
+  {
+   "b": "Physical",
+   "q": "Any Offensive Roll Targeting them can be redirected to one of their Arms / Tails / Tentacles / Legs (Battle Dancer) or an Equipped Item if it's an Attack Roll."
+  },
+  {
+   "r": "Block: a single-target Combat Spell can be redirected to a limb as well as to an equipped item.",
+   "d": "2026-10-31"
   }
  ]
 }

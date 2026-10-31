@@ -1,6 +1,7 @@
-Full check: current v0.5.17.2 against c1c2b9d (c1c2b9d)
+Full check: current v0.5.17.3 against c9dbc72 (c9dbc72)
 Goldens: 2425 / 2425 match
 Interactions: 26 / 26 match
-Tables: identical (456 entries)
-Rules: 299 / 299 pass
-PASSED in 135 s
+Tables: 1 differences (456 entries)
+  RX Block: differs
+Rules: 300 / 300 pass
+FAILED in 127 s

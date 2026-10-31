@@ -193,20 +193,16 @@ REG("Blinding Draw", {
 });
 REG("Block", {
   order: 5,
-  // the defender picks the Arm / Tail / Tentacle (Legs with Battle Dancer) or, against an Attack Roll (Attacks, Combat Spells), an equipped Item:
+  // the defender picks the Arm / Tail / Tentacle (Legs with Battle Dancer; a Combat Spell too) or, against an Attack Roll (Attacks, Combat Spells), an equipped Item:
   // a Shield takes it as a won Shield Roll would (no Shield Roll, its Damage Negation once), another Item takes it and its limb a quarter
   reaction: {
     when: p => (OFFR.includes(p.type) && !p.multi) || (p.type === "SPELL" && !p.multi && !p.textSpell),
     label: "Block (limb / item)",
     run: p => {
       const c = computeFor(ST);
-      const L =
-        p.type === "SPELL"
-          ? []
-          : c.parts.filter(
-              x =>
-                (/Arm|Tail|Tentacle/.test(x.n) || (/Leg/.test(x.n) && hasName(ST, "Battle Dancer"))) && c.hpOf(x.n) > 0
-            );
+      const L = c.parts.filter(
+        x => (/Arm|Tail|Tentacle/.test(x.n) || (/Leg/.test(x.n) && hasName(ST, "Battle Dancer"))) && c.hpOf(x.n) > 0
+      );
       const I =
         p.type === "ATT" || p.type === "SPELL"
           ? ST.items.filter(
