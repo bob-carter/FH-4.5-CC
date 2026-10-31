@@ -1,6 +1,7 @@
-Full check: current v0.5.18.1 against 4e10cea (4e10cea)
+Full check: current v0.5.18.2 against a8726e6 (a8726e6)
 Goldens: 2425 / 2425 match
-Interactions: 26 / 26 match
+Interactions: 25 / 26 match
+  misc hooks: buttons log
 Tables: identical (456 entries)
 Rules: 300 / 300 pass
-PASSED in 138 s
+FAILED in 135 s

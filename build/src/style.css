@@ -373,6 +373,10 @@ body.split .pane .row>*{min-width:84px}
 .chip.impl-narrative{opacity:.75}
 .grid.g2f{grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))}
 .dashpair{margin-top:12px}
+/* Trackers / Items: the same two columns as the Body Parts / Penetration grid above (g2), one column at the same width it goes to one; a lone card keeps its half */
+.grid.dashpair{grid-template-columns:repeat(auto-fill,minmax(max(340px,calc((100% - 12px) / 2)),1fr))}
+body.dense .grid.dashpair{grid-template-columns:repeat(auto-fill,minmax(max(300px,calc((100% - 12px) / 2)),1fr))}
+body.split .pane .grid.dashpair{grid-template-columns:repeat(auto-fill,minmax(max(260px,calc((100% - 12px) / 2)),1fr))}
 .dashpair>.card{margin:0;align-self:start;min-width:0}
 .itemsdash .itrow{padding:3px 0;border-bottom:1px dashed var(--line);gap:4px 8px;flex-wrap:wrap}
 .itemsdash .itrow:last-child{border-bottom:0}

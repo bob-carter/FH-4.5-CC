@@ -456,9 +456,17 @@ function copyTrait(key, src) {
 
 // ---- Trackers card (Combat Dashboard)
 function trackersHTML() {
+  // one row per tracker, laid out like the Effects table: name (and what gives it), value, details
+  const row = (name, src, val, det) =>
+    `<tr><td><b>${esc(name)}</b>${src ? `<div class="tiny muted">${esc(src)}</div>` : ""}</td><td>${val}</td><td class="small">${det || ""}</td></tr>`;
   const rows = TRK_DEF.filter(([k, , need]) => need.some(n => hasName(ST, n)) || trkGet(ST, k)).map(
-    ([k, l, , mx]) =>
-      `<label class="inline small trk">${esc(l)} ${num("trk." + k, trkGet(ST, k), "s", 'min="0"' + (mx ? ' max="' + mx + '"' : ""))}</label>`
+    ([k, l, need, mx]) =>
+      row(
+        l,
+        need.filter(n => hasName(ST, n)).join(", "),
+        num("trk." + k, trkGet(ST, k), "s", 'min="0"' + (mx ? ' max="' + mx + '"' : "")),
+        mx ? "max " + mx : ""
+      )
   );
   const acts = regFire("trackerUI", ST).filter(x => typeof x === "string");
   const F = ST.cur.free || {},
@@ -477,7 +485,19 @@ function trackersHTML() {
   const ch = charged(ST);
   const any = rows.length || acts.length || fr.length || traps.length || ch;
   if (!any) return "";
-  return `<div class="card" style="margin-top:12px"><h4>Trackers</h4><div class="flex">${rows.join("")}</div>${acts.length ? `<div class="flex" style="margin-top:5px">${acts.join("")}</div>` : ""}${fr.length ? `<div class="small" style="margin-top:4px">${esc(fr.join(" · "))}</div>` : ""}${traps.length ? `<div class="small">Traps: ${esc(traps.join(", "))}</div>` : ""}${ch ? `<div class="small">Polarity Charge <b>${esc(ch.sign)}</b> <button class="sm" data-a="chargeClear">Clear all Charges</button></div>` : ""}</div>`;
+  fr.forEach(x => rows.push(row("Free action", "", esc(x), "")));
+  traps.forEach(x => rows.push(row("Trap", "", esc(x), "")));
+  if (ch)
+    rows.push(
+      row(
+        "Polarity Charge",
+        "",
+        `<b>${esc(ch.sign)}</b>`,
+        `<button class="sm" data-a="chargeClear">Clear all Charges</button>`
+      )
+    );
+  if (acts.length) rows.push(row("Actions", "", `<div class="flex">${acts.join("")}</div>`, ""));
+  return `<div class="card" style="margin-top:12px"><h4>Trackers</h4><div class="tw"><table><tr><th>Tracker</th><th>Value</th><th>Details</th></tr>${rows.join("")}</table></div></div>`;
 }
 
 const TRK_ACT = {
