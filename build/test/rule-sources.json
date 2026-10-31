@@ -11311,5 +11311,25 @@
    "r": "Block: a single-target Combat Spell can be redirected to a limb as well as to an equipped item.",
    "d": "2026-10-31"
   }
+ ],
+ "lewd.zone": [
+  {
+   "b": "Base",
+   "q": "Lewd can be used in most circumstances, but its effectiveness is Determined by the Type of Clothing Covering the Body Part."
+  },
+  {
+   "r": "A Lewd Roll aims at a Zone, like Violate, not at a body part, and takes no body-part targeting penalty; the part it lands on follows the Zone (Oral: the Head).",
+   "d": "2026-10-31"
+  }
+ ],
+ "dress.roll": [
+  {
+   "b": "Physical",
+   "q": "Instead of Destroying Clothes, the Character will simply pull them aside to Expose their Opponent's vulnerable parts with a Lewd Roll."
+  },
+  {
+   "b": "Base",
+   "q": "Attacks against an Equipped Clothing cannot Target the Item as a whole."
+  }
  ]
 }

@@ -109,7 +109,10 @@ function srControls(sr) {
   ].filter(Boolean);
   return (
     h +
-    `<div class="small muted" style="flex-basis:100%">${esc(sr.name)}: ${esc(facts.join(" · "))}</div>${b ? `<div class="small badline" style="flex-basis:100%">✕ ${esc(b)}</div>` : ""}`
+    (facts.length
+      ? `<div class="small muted" style="flex-basis:100%">${esc(sr.name)}: ${esc(facts.join(" · "))}</div>`
+      : "") +
+    `${b ? `<div class="small badline" style="flex-basis:100%">✕ ${esc(b)}</div>` : ""}`
   );
 }
 

@@ -2,7 +2,7 @@
  "books": {
   "Base": {
    "open": 0,
-   "built": 726
+   "built": 725
   },
   "Items": {
    "open": 0,
@@ -22,12 +22,12 @@
   },
   "Physical": {
    "open": 0,
-   "built": 675
+   "built": 674
   },
   "Curses": {
    "open": 0,
    "built": 514
   }
  },
- "updated": "2026-10-30"
+ "updated": "2026-10-31"
 }

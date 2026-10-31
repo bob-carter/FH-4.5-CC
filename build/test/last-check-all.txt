@@ -1,7 +1,9 @@
-Full check: current v0.5.18.3 against 37e02b0 (37e02b0)
-Goldens: 2425 / 2425 match
+Full check: current v0.5.19.0 against 4c971a2 (4c971a2)
+Goldens: 2423 / 2425 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
 Interactions: 25 / 26 match
-  misc hooks: buttons log
-Tables: identical (456 entries)
-Rules: 300 / 300 pass
-FAILED in 132 s
+  rolls sent: grapple and lewd state log, curse sent state, defends state, turns state log
+Tables: 2 differences (456 entries)
+  SR : key order differs
+  SR Dress Malfunction: added
+Rules: 302 / 302 pass
+FAILED in 116 s

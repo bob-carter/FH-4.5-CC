@@ -1358,7 +1358,7 @@ function doCombatRoll() {
         : sent && vsT
           ? tabName(vsT) +
             " (" +
-            (type === "VIO"
+            (type === "VIO" || R.type === "LEW"
               ? ZONENAME[R.vsZone] || R.vsZone
               : R.vsAim === "cloth" && canAimCloth() && clothPayload(vsT)
                 ? (k => k.part + " clothing — " + k.name + (k.whole ? ", whole piece" : ""))(clothPayload(vsT))

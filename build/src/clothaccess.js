@@ -87,20 +87,24 @@ function clothPartLabel(st, p) {
 }
 
 // ---- attacker controls (single target): aim at the body or at the clothing on a body part
+// Dress Malfunction is its own roll (a Lewd Roll aimed at clothing, which it displaces); a plain Lewd aims at a Zone
+const isDressRoll = () => ST.roll.type === "SR:Dress Malfunction";
 function canAimCloth() {
   const t = ST.roll.type;
-  return t === "ATT" || t.startsWith("SPELL:") || (t === "LEW" && regRule(ST, "lewdAimsCloth"));
+  return t === "ATT" || t.startsWith("SPELL:") || isDressRoll();
 }
 function clothAimControls(t) {
   const R = ST.roll;
   const ci = canAimCloth(),
     ii = canAimItem(t);
   if (!ci && !ii) return "";
-  const opts = [["body", "Their body"]].concat(
-    ci ? [["cloth", R.type === "LEW" ? "Their clothing (Dress Malfunction)" : "Their clothing"]] : [],
-    ii ? [["item", "An item they carry"]] : []
-  );
-  if (!opts.some(o => o[0] === R.vsAim)) R.vsAim = "body";
+  const opts = isDressRoll()
+    ? [["cloth", "Their clothing (pull aside)"]]
+    : [["body", "Their body"]].concat(
+        ci ? [["cloth", "Their clothing"]] : [],
+        ii ? [["item", "An item they carry"]] : []
+      );
+  if (!opts.some(o => o[0] === R.vsAim)) R.vsAim = opts[0][0];
   let h = `<div><label>Aim at</label>${sel("roll.vsAim", opts, R.vsAim || "body")}</div>`;
   if (R.vsAim === "item") return h + itemAimControls(t);
   if (R.vsAim !== "cloth") return h;
@@ -123,7 +127,7 @@ function clothAimNote(t) {
   const R = ST.roll;
   if (R.vsAim !== "cloth" || !canAimCloth()) return "";
   const c = !t.simpleCloth && R.vsClothPart ? outerPieceAt(t, R.vsClothPart) : null;
-  return `<div class="tiny muted" style="margin-top:2px">The attack lands on the outermost clothing on that body part${c ? " (now: " + esc(c.name) + ")" : ""}; what's underneath can only be hit once it's destroyed or displaced. ${R.vsWhole ? "Total CD: every exposed part of that piece takes the hit (the rules reserve this for AOE and Omni attacks); no body-part penalty." : "Single-target: the body part's penalty applies."} ${R.type === "LEW" ? "Dress Malfunction displaces it instead of damaging it (Armor can't be displaced)." : "SP absorbs the hit first unless the target bypasses SP."}</div>`;
+  return `<div class="tiny muted" style="margin-top:2px">The attack lands on the outermost clothing on that body part${c ? " (now: " + esc(c.name) + ")" : ""}; what's underneath can only be hit once it's destroyed or displaced. ${R.vsWhole ? "Total CD: every exposed part of that piece takes the hit (the rules reserve this for AOE and Omni attacks); no body-part penalty." : "Single-target: the body part's penalty applies."} ${isDressRoll() ? "Dress Malfunction displaces it instead of damaging it (Armor can't be displaced)." : "SP absorbs the hit first unless the target bypasses SP."}</div>`;
 }
 // Curse and Violate can't target a Covered body part (Base Mechanics, Covered & Exposed): the part it names when it is, else "".
 // Violate aims at a zone (its clothing part); Curse at a body part, Covered when all its clothing parts are (Main Body: Chest and
@@ -163,7 +167,7 @@ function clothPayload(t) {
     simple: !!t.simpleCloth,
     part: R.vsClothPart,
     whole: !t.simpleCloth && !!R.vsWhole,
-    dress: R.type === "LEW",
+    dress: isDressRoll(),
     name: t.simpleCloth ? simpleTop(t, R.vsClothPart) || "clothing" : c ? c.name : "clothing"
   };
 }

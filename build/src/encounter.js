@@ -241,7 +241,10 @@ function vsControls() {
   encNormalize();
   const mode = rollMode();
   const spell = R.type.startsWith("SPELL:");
-  const offensive = OFFR.includes(R.type) || spell || R.type.startsWith("TSPELL:");
+  const srO = R.type.startsWith("SR:") ? curSR() : null,
+    srK = srO && !srO.spell && OFFR.includes(srKey(srO)) ? srKey(srO) : null; // a Special that makes an Offensive Roll
+  const key0 = OFFR.includes(R.type) ? R.type : srK;
+  const offensive = !!key0 || spell || R.type.startsWith("TSPELL:");
   let h = `<div class="row" style="margin-top:8px">`;
   if (mode === "omni")
     h += `<div><label>Targets</label><input value="Omni: everyone except ${esc(tabName(ST))} (Main Body)" disabled></div>`;
@@ -291,7 +294,14 @@ function vsControls() {
       if (armorCovers(t, x[0])) x[1] += " · armored";
     });
     h += clothAimControls(t);
-    if (R.type !== "VIO" && !(R.vsAim === "cloth" && canAimCloth()) && !(R.vsAim === "item" && canAimItem(t))) {
+    // Lewd and Violate aim at a Zone, not a body part
+    if (R.type === "LEW") R.vsPart = lewdPart(tC, R.vsZone || "P");
+    if (
+      R.type !== "VIO" &&
+      R.type !== "LEW" &&
+      !(R.vsAim === "cloth" && canAimCloth()) &&
+      !(R.vsAim === "item" && canAimItem(t))
+    ) {
       h += `<div><label>Their body part</label>${sel("roll.vsPart", parts, R.vsPart)}</div>`;
       const ap = armorRollNow() && armorTarget(t, R.vsPart, R.vsArmor);
       if (ap) {
@@ -324,7 +334,7 @@ function vsControls() {
         ["N", "Nipples"],
         ["CT", "Clit"],
         ["NE", "Non-Erotic"]
-      ],
+      ].concat(R.type === "LEW" && t ? lewdZonesOf(t) : []),
       R.vsZone || "P"
     )}</div>`;
   if (t && t !== ST && R.type === "VIO") {
@@ -343,14 +353,14 @@ function vsControls() {
     }
   }
   if (T.length && offensive) {
-    const blk = rangeBlock(OFFR.includes(R.type) ? R.type : "ATT", spell);
-    const rp = rangePenalty(spell, true, OFFR.includes(R.type) ? R.type : null);
+    const blk = rangeBlock(key0 || "ATT", spell);
+    const rp = rangePenalty(spell, true, key0);
     const lines = T.map(x => {
       const xC = computeFor(x);
-      const chain = defenseChain({ type: spell ? "SPELL" : R.type, zone: R.vsZone || "P", done: [] }, xC, x);
+      const chain = defenseChain({ type: spell ? "SPELL" : key0 || R.type, zone: R.vsZone || "P", done: [] }, xC, x);
       return `<b>${esc(tabName(x))}</b> <span class="muted">(${rangeBetween(ST, x)})</span>: ${chain.map(a => a.map(k => `${RNAME[k]} d${xC.dice[k]} ${sgn(xC.rolls[k] ? xC.rolls[k].add : 0)}`).join(" or ")).join(" → ") || "no defence"}`;
     });
-    h += `<div class="small" style="margin-top:4px">${blk ? `<div class="badline">✕ ${esc(blk)}.</div>` : ""}${rp ? `<div class="warnline">${rp === -10 ? "Distant target: −10 to the Spell." : "Range: " + sgn(rp) + " to the roll."}</div>` : ""}Their defence — ${lines.join(" · ")}. ${multiTarget() ? "One roll against every target's <b>Main Body</b>." : R.type === "VIO" ? "No body-part penalty for Violate." : "Body-part penalty applied automatically."} Each target gets a prompt to accept, negate or contest.</div>`;
+    h += `<div class="small" style="margin-top:4px">${blk ? `<div class="badline">✕ ${esc(blk)}.</div>` : ""}${rp ? `<div class="warnline">${rp === -10 ? "Distant target: −10 to the Spell." : "Range: " + sgn(rp) + " to the roll."}</div>` : ""}Their defence — ${lines.join(" · ")}. ${multiTarget() ? "One roll against every target's <b>Main Body</b>." : R.type === "VIO" || R.type === "LEW" ? "Aimed at a Zone: no body-part penalty." : R.vsAim === "cloth" && canAimCloth() ? "Clothing penalty applied automatically." : "Body-part penalty applied automatically."} Each target gets a prompt to accept, negate or contest.</div>`;
   } else if (T.length)
     h += `<div class="small muted" style="margin-top:4px">Only offensive rolls (Attack, Grapple, Lewd, Curse, Violate, Combat Spells) are sent to other characters.</div>`;
   else if (mode !== "single")
@@ -425,6 +435,26 @@ function elemTakenApply(p) {
 }
 // a hole another character already occupies (Base Mechanics): Number of Cocks / Tentacles × 20 off the Violate Roll. One occupant is
 // tracked per hole (penBy), so it counts two: this one and theirs
+// a Lewd Roll aims at a Zone (Base Mechanics: its effect depends on the clothing over it); the body part it lands on follows
+// the Zone (Oral: the Head; a Tail / Tentacle / the Ears / a Snake Body: that part; the rest: the Main Body)
+const LEW_PART = { O: "Head", TAIL: "Tail", TENT: "Tentacle", EARS: "Ears", SNAKE: "Snake Body" };
+function lewdPart(tC, z) {
+  const n = LEW_PART[z],
+    p = n && tC.parts.find(x => x.n === n || x.n.startsWith(n + " "));
+  return p ? p.n : "Main Body";
+}
+// the non-human Zones a Lewd Roll can aim at on t (the ones their body has)
+function lewdZonesOf(t) {
+  const P = computeFor(t).parts;
+  return [
+    ["TAIL", "Tail", /Tail/],
+    ["EARS", "Ears", /^Ears$/],
+    ["SNAKE", "Snake Body", /^Snake Body$/],
+    ["TENT", "Tentacle", /Tentacle/]
+  ]
+    .filter(([, , re]) => P.some(p => re.test(p.n)))
+    .map(([k, l]) => [k, l]);
+}
 function occupiedPen(t, z) {
   const h = holeFor(z || "P"),
     o = h && t && (t.penBy || {})[h];
@@ -445,6 +475,10 @@ function vsPenalty() {
   }
   if (multiTarget()) return 0;
   if (R.type === "VIO") return occupiedPen(T[0], R.vsZone);
+  if (R.type === "LEW") {
+    R.vsPart = lewdPart(computeFor(T[0]), R.vsZone || "P");
+    return 0;
+  }
   const tC = computeFor(T[0]);
   const part = (sr && sr.part) || R.vsPart;
   const p = tC.parts.find(x => x.n === part);
@@ -745,7 +779,13 @@ function buildPayload(info, type, t, multi, tC) {
       type,
       info.sr,
       tC,
-      info.sr && info.sr.part ? info.sr.part : multi ? "Main Body" : R.vsPart || "Main Body"
+      info.sr && info.sr.part
+        ? info.sr.part
+        : multi
+          ? "Main Body"
+          : R.type === "LEW"
+            ? lewdPart(tC, R.vsZone || "P")
+            : R.vsPart || "Main Body"
     ),
     multi,
     cloth: multi ? null : clothPayload(t),

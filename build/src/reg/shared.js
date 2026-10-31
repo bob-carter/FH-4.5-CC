@@ -259,7 +259,8 @@ const PART_ACTS = [
 ];
 function partActWarn(st, part, type) {
   if (!part || !type || ["EVA", "STR", "RES", "SEN"].includes(type) || /^Item:/.test(part)) return "";
-  const k = type.startsWith("SPELL") || type.startsWith("TSPELL") ? "SPELL" : type;
+  const sr = type.startsWith("SR:") ? SR[type.slice(3)] : null; // a Special by the roll it makes
+  const k = type.startsWith("SPELL") || type.startsWith("TSPELL") || (sr && sr.spell) ? "SPELL" : sr ? srKey(sr) : type;
   const row = PART_ACTS.find(([re]) => re.test(part));
   if (!row) return "";
   const [, d, opt] = row;

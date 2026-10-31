@@ -689,7 +689,15 @@ REG("Drag!", {
   }
 });
 REG("Dress Malfunction", {
-  rules: { lewdAimsCloth: 1 }
+  // a Lewd Roll that pulls a piece of clothing aside instead of damaging it (clothAccept: k.dress)
+  special: {
+    roll: "LEW",
+    note: "pulls the clothing aside instead of damaging it (it keeps its CD; Armor can't be)",
+    ok: () => {
+      const t = rollTargets()[0];
+      return t && !clothTargetParts(t).length ? "Nothing covers " + tabName(t) + ": no clothing to pull aside" : "";
+    }
+  }
 });
 REG("Dressed For The Occasion", {
   ability: {
