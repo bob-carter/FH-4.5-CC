@@ -377,7 +377,7 @@ body.split .pane .row>*{min-width:84px}
 .grid.dashpair{grid-template-columns:repeat(auto-fill,minmax(max(340px,calc((100% - 12px) / 2)),1fr))}
 body.dense .grid.dashpair{grid-template-columns:repeat(auto-fill,minmax(max(300px,calc((100% - 12px) / 2)),1fr))}
 body.split .pane .grid.dashpair{grid-template-columns:repeat(auto-fill,minmax(max(260px,calc((100% - 12px) / 2)),1fr))}
-.dashpair>.card{margin:0;align-self:start;min-width:0}
+.dashpair>.card{margin:0;min-width:0}
 .itemsdash .itrow{padding:3px 0;border-bottom:1px dashed var(--line);gap:4px 8px;flex-wrap:wrap}
 .itemsdash .itrow:last-child{border-bottom:0}
 .itemsdash .itctl{margin-left:auto;display:flex;align-items:center;gap:8px}

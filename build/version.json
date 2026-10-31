@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.5.18.2",
+  "version": "0.5.18.3",
   "changelog": [
+    {
+      "v": "0.5.18.3",
+      "date": "2026-10-31",
+      "notes": [
+        "Combat Dashboard: Trackers and Items now start at the same height and are the same height, like Body Parts and Penetration above them (Trackers had an extra top margin)."
+      ]
+    },
     {
       "v": "0.5.18.2",
       "date": "2026-10-31",
