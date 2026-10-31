@@ -340,7 +340,7 @@ details.cline .cp{font-size:11px;padding:0 5px;border-radius:4px;background:var(
 details.cline .cp.top{color:var(--good)} details.cline .cp.disp{color:var(--warn)} details.cline .cp.dead{color:var(--bad);text-decoration:line-through} details.cline .cp.under{color:var(--muted)}
 details.cline[open]>.ccard{margin-top:5px;border:0;padding:0}
 body.split .ccloth{grid-template-columns:1fr !important;gap:4px}
-.calc{max-height:5.2em;overflow:auto}
+.calc{overflow-wrap:anywhere}
 /* narrow panes: tighter spacing, numbers right-aligned */
 body.split .pane{padding:0 5px 6px}
 body.split .pane details.sec>summary{padding:5px 10px;font-size:13px}
