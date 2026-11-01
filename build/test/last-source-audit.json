@@ -581,7 +581,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "unread",
-   "line": 1394,
+   "line": 1395,
    "text": "Koinos Kosmos",
    "n": 31,
    "next": [
@@ -594,7 +594,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 2030,
+   "line": 2031,
    "text": "What Makes Up A Concoction",
    "n": 1,
    "in": "Apothecary",
@@ -608,7 +608,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 2136,
+   "line": 2137,
    "text": "Concoction Level Up Upgrades",
    "n": 1,
    "in": "Apothecary",
@@ -622,7 +622,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 2420,
+   "line": 2421,
    "text": "Talisman Limit",
    "n": 1,
    "in": "Talisman User",
@@ -636,7 +636,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 2470,
+   "line": 2471,
    "text": "Single",
    "n": 1,
    "in": "Talisman User",
@@ -650,7 +650,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 3142,
+   "line": 3143,
    "text": "Heat",
    "n": 1,
    "in": "Tool Conversion",
@@ -664,7 +664,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 3158,
+   "line": 3159,
    "text": "Medication",
    "n": 1,
    "in": "Tool Conversion",
@@ -678,7 +678,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 3172,
+   "line": 3173,
    "text": "Sanitize",
    "n": 1,
    "in": "Tool Conversion",
@@ -692,7 +692,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 3202,
+   "line": 3203,
    "text": "Light",
    "n": 1,
    "in": "Tool Conversion",
@@ -706,7 +706,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 3208,
+   "line": 3209,
    "text": "Exonerate",
    "n": 1,
    "in": "Tool Conversion",
@@ -720,7 +720,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 3214,
+   "line": 3215,
    "text": "Form Transfer",
    "n": 1,
    "in": "Tool Conversion",
@@ -734,7 +734,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 3236,
+   "line": 3237,
    "text": "Electricity",
    "n": 1,
    "in": "Tool Conversion",
@@ -748,7 +748,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 3244,
+   "line": 3245,
    "text": "Degaussing",
    "n": 1,
    "in": "Tool Conversion",
@@ -762,7 +762,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 3250,
+   "line": 3251,
    "text": "Hacking",
    "n": 1,
    "in": "Tool Conversion",
@@ -776,7 +776,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 3339,
+   "line": 3340,
    "text": "Side",
    "n": 1,
    "in": "Tool Conversion",
@@ -790,7 +790,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 3343,
+   "line": 3344,
    "text": "Back",
    "n": 1,
    "in": "Tool Conversion",
@@ -1094,16 +1094,16 @@
    "text": "Telepathy",
    "n": 1,
    "next": [
-    "Empathy Protection",
-    "Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor",
-    "The Caster can create a Magical Bond between Themselves and an Ally with a Single-Target Cast, Multi"
+    "Wordless Connection",
+    "Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any",
+    "This Magic establishes an intangible connection between Two or More Parties, creating a Magical Bond"
    ],
    "key": "MagicTraits|unread|Telepathy"
   },
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 975,
+   "line": 1024,
    "text": "Telekinesis",
    "n": 1,
    "next": [
@@ -1116,7 +1116,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 1229,
+   "line": 1278,
    "text": "Magnokinesis",
    "n": 1,
    "next": [
@@ -1129,7 +1129,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 1389,
+   "line": 1438,
    "text": "Chronokinesis",
    "n": 1,
    "next": [
@@ -1142,7 +1142,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 1520,
+   "line": 1569,
    "text": "Spatiokinesis",
    "n": 1,
    "next": [
@@ -1155,7 +1155,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 1671,
+   "line": 1720,
    "text": "Tychokinesis",
    "n": 1,
    "next": [
@@ -1168,7 +1168,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 2051,
+   "line": 2100,
    "text": "Gyrokinesis",
    "n": 1,
    "next": [
@@ -1181,7 +1181,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 2214,
+   "line": 2263,
    "text": "Motokinesis",
    "n": 1,
    "next": [
@@ -1194,7 +1194,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 2299,
+   "line": 2348,
    "text": "Umbrakinesis",
    "n": 1,
    "next": [
@@ -1207,7 +1207,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 2419,
+   "line": 2468,
    "text": "Hallucikinesis",
    "n": 1,
    "next": [
@@ -1220,7 +1220,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 2572,
+   "line": 2621,
    "text": "Enthrallment",
    "n": 1,
    "next": [
@@ -1233,7 +1233,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 2790,
+   "line": 2839,
    "text": "Erokinesis",
    "n": 1,
    "next": [
@@ -1246,7 +1246,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 2968,
+   "line": 3017,
    "text": "Acoustikinesis",
    "n": 1,
    "next": [
@@ -1259,7 +1259,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 3098,
+   "line": 3147,
    "text": "Hemokinesis",
    "n": 1,
    "next": [
@@ -1272,7 +1272,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 3277,
+   "line": 3326,
    "text": "Vitakinesis",
    "n": 1,
    "next": [
@@ -1285,7 +1285,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 3469,
+   "line": 3518,
    "text": "Sanitization",
    "n": 1,
    "next": [
@@ -1298,7 +1298,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 3653,
+   "line": 3702,
    "text": "Animakinesis",
    "n": 1,
    "next": [
@@ -1311,7 +1311,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 3977,
+   "line": 4026,
    "text": "Transmutation",
    "n": 1,
    "next": [
@@ -1324,7 +1324,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 4195,
+   "line": 4244,
    "text": "Polymorphism",
    "n": 1,
    "next": [
@@ -1337,7 +1337,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 4481,
+   "line": 4530,
    "text": "Lactokinesis",
    "n": 2,
    "next": [
@@ -1462,7 +1462,7 @@
   {
    "file": "MagicTraits",
    "kind": "heading",
-   "line": 996,
+   "line": 1045,
    "text": "Item Manipulation",
    "n": 1,
    "in": "Unseen Hand",
@@ -1476,7 +1476,7 @@
   {
    "file": "MagicTraits",
    "kind": "heading",
-   "line": 1341,
+   "line": 1390,
    "text": "Gremlin",
    "n": 1,
    "in": "Technokinesis",
@@ -1490,7 +1490,7 @@
   {
    "file": "MagicTraits",
    "kind": "heading",
-   "line": 1359,
+   "line": 1408,
    "text": "Virtual Illness",
    "n": 1,
    "in": "Technokinesis",
@@ -1504,7 +1504,7 @@
   {
    "file": "MagicTraits",
    "kind": "heading",
-   "line": 1377,
+   "line": 1426,
    "text": "Nitro Charge & Energy Conserver",
    "n": 1,
    "in": "Technokinesis",
@@ -1518,7 +1518,7 @@
   {
    "file": "MagicTraits",
    "kind": "heading",
-   "line": 1383,
+   "line": 1432,
    "text": "Code Swap",
    "n": 1,
    "in": "Technokinesis",
@@ -1532,7 +1532,7 @@
   {
    "file": "MagicTraits",
    "kind": "heading",
-   "line": 1591,
+   "line": 1640,
    "text": "Movement",
    "n": 1,
    "in": "Border Crossing",
@@ -1546,7 +1546,7 @@
   {
    "file": "MagicTraits",
    "kind": "heading",
-   "line": 3762,
+   "line": 3811,
    "text": "Soul Fragment",
    "n": 1,
    "in": "Soul Rend",
@@ -2073,7 +2073,7 @@
    "kind": "unread",
    "line": 1,
    "text": "- Blessing List",
-   "n": 73,
+   "n": 74,
    "next": [
     "- Blessing Traits (General)",
     "- Blessing Traits (Righteous)",

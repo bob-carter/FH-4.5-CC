@@ -1138,9 +1138,9 @@ REG("Egg Laying Tentacle", {
 REG("Ethereal Beauty", {
   order: 30,
   // permanent low Main Body HP (not with Healthy, Athletic, Swole or Greek Statue)
-  // Living Plushie doubles it
+  // Living Plushie or Mundane doubles it (both: still doubled once, an assumption until the user rules)
   caps(st, o, C0) {
-    const cap = ETHEREAL_HP[o.tier | 0] * (hasName(st, "Living Plushie") ? 2 : 1);
+    const cap = ETHEREAL_HP[o.tier | 0] * (hasName(st, "Living Plushie") || hasName(st, "Mundane") ? 2 : 1);
     if (
       cap &&
       !["Healthy", "Athletic", "Swole", "Greek Statue"].some(n => charNamed(st, n)) &&

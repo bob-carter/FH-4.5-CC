@@ -247,9 +247,6 @@ REG("Fling", {
     return tabName(t) + " flung, " + tabName(second) + " dodged (" + r + " vs " + ev + "): 5 True Damage" + sep;
   }
 });
-REG("Forced Bond", {
-  spell: bondSpell("Forced Bond")
-});
 REG("Forge", {
   spell: () => {
     const { t, o } = pickItem();

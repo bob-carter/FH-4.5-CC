@@ -895,43 +895,31 @@ Removing Any Phantom Armor Pieces will permanently Destroy it. This also applies
 
 Telepathy
 
-Empathy Protection
-
-Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor
-
-The Caster can create a Magical Bond between Themselves and an Ally with a Single-Target Cast, Multiple Allies with an AOE Cast, or Themselves and All Allies with an Omni Cast to transfer the feelings of one onto the other. The Character or Characters designated as the Protectee will have all their Sensitivity Roll Results directed at the Character designated as the Protector.
-
-~~~~
-Share
-
-Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor
-
-The Caster can create a Magical Bond between Themselves and Another Character with a Single-Target Cast, Multiple Characters with an AOE Cast, or All Characters with an Omni Cast to allow all connected to be affected by any changes to each other. All Temporary Bonuses / Penalties and Status Effects will be automatically given to Any Character connected by this bond.
-
-~~~~
-Voodoo Protection
-
-Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor
-
-The Caster can create a Magical Bond between Themselves and an Ally with a Single-Target Cast, Multiple Allies with an AOE Cast, or Themselves and All Allies with an Omni Cast to transfer any Damage, Status Effects, and Roll Penalties inflicted on them to the one designated as the Protector. Damage done to them will transfer to the corresponding Body Part. If the Character does not possess that particular Body Part or it has 0 HP, the Damage will instead be transferred to their Main Body.
-
-Voodoo Protection will automatically end once the HP for All Protectors has been completely depleted. Cannot be used together with Voodoo Karma.
-
-~~~~
-Voodoo Karma
-
-Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor
-
-The Caster can create a Magical Bond between Themselves and Another Character with a Single-Target Cast, Multiple Characters with an AOE Cast, or All Characters with an Omni Cast to mirror any Damage, Status Effects, and Roll Penalties inflicted on one to the one designated as the Victim. Damage done to them will transfer to the corresponding Body Part. If the Victim does not possess that particular Body Part or it has 0 HP, the Damage will instead be transferred to their Main Body.
-
-Voodoo Karma does not prevent Damage, Status Effects, and Roll Penalties. Cannot be used together with Voodoo Protection.
-
-~~~~
 Wordless Connection
 
-Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor
+Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any
 
-The Caster can create a Magical Bond between Themselves and Another Character with a Single-Target Cast, Multiple Characters with an AOE Cast, or All Characters with an Omni Cast to effortlessly allow all connected to speak to each other with their thoughts. Allows the following to be used at Any Distance:
+This Magic establishes an intangible connection between Two or More Parties, creating a Magical Bond and allowing those connected to speak to each other with their thoughts. The Type of Magical Bond that can be established is Determined by the Target Range the Spell was Cast.
+
+Single-Target Caster and Target. AOE Two or More Targets. The Number of Characters with a Magical Bond and who is connected to who can be freely chosen. Onmi Everyone is connected to each other with a Magical Bond. The Caster can exclude themselves if they wish.
+
+Those who become part of a Magical Bond against their wishes can break free of the connection. They will need to make a Resistance Roll Equal or Greater than the Frequency Strength of the Telepathy Spell. The Frequency Strength is Determined by the Spell Tier.
+
+| Frequency Strength
+
+Minor | 20
+
+Moderate | 40
+
+Major | 60
+
+Monumental | 80
+
+Magnificent | 100
+
+The connection to a Magical Bond can also be unintentionally broken if the Character is Defeated.
+
+Allows the following to be used at Any Distance:
 
 - Sticks & Stones
 - Come Get Some
@@ -953,24 +941,85 @@ Because the words are transmitted directly into the minds of others, this makes 
 - Silence
 
 ~~~~
-Pain To Pleasure
+Empathy Sponge
 
-Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor
+Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond | Frequency Range Needed: 20~40
 
-Corruption Stage: Blemished Or Higher
+Take on the burden of their turbulent emotions. For Every Magical Bond created, the Caster must assign One Character the role of Empath. All Remaining Characters will be assigned the role of Protectee.
 
-The Caster can create a temporary Magical Bond between Themselves and Another Character with a Single-Target Cast, Multiple Characters with an AOE Cast, or All Characters with an Omni Cast. All Successful Attacks against the one designated as the Victim will force the Receiver they are Connected to to experience a strange sense of bliss and make a Non-Erotic Sensitivity Roll on their Next Turn. The Size of the Dice is Equivalent to the Potential Damage of the Attack.
+All PP Earned, Sexual Damage, and Penalties from Sensitivity Rolls meant for the Protectee will instead transfer to the Empath.
 
 ~~~~
-Forced Bond
+Share
 
-Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor
+Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond | Frequency Range Needed: 60~80
+
+Remember, sharing is caring. All Temporary Roll Modifications and Status Effects will be Automatically given to Connected All Characters.
+
+~~~~
+Voodoo Ritual
+
+Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond | Frequency Range Needed: 40~60
+
+For Every Magical Bond created, the Caster must assign One Character the role of a Protector or Vessel. All Remaining Characters will be assigned the role of Victim.
+
+If a Protector was assigned, Any Direct Damage inflicted on a Victim will be transferred to the Protector as True Damage. Inversely, if a Vessel was assigned, Any Direct Damage inflicted on them will be divided among All Victims as True Damage. The Vessel can freely decide how the Damage is distributed among the Victims.
+
+Damage is transferred to the Corresponding Body Part. If the Character does not possess the Corresponding Body Part or the Body Part has 0 HP, the Damage will instead be transferred to their Main Body.
 
 Corruption Stage: Sinful Or Higher
 
-The Caster can create a Magical Bond between Two or Multiple Characters, transferring the feelings of one onto the rest. Every time one is forced to make a Sensitivity Roll, all other Connected Characters will need to make a Resistance Roll. The Roll must be Equal or Greater than the Character who made the Sensitivity Roll.
+By assigning the role of Victim to All Characters, whenever a Character is forced to make a Sensitivity Roll, All Remaining Characters of that Magical Bond will be affected by the Result.
 
-Any Character who Fails their Roll will be inflicted with the same Mana Loss and Penalty Effects of that Sensitivity Roll on their Next Turn.
+~~~~
+Spiritual Dependence
+
+Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond | Frequency Range Needed: 40~80
+
+Off load the Cost. For Every Magical Bond created, the Caster must assign One Character the role of a Benefactor. All Remaining Characters will be assigned the role of Provider.
+
+All Costs of anything that requires Mana for the Benefactor can be taken from the Providers. The Benefactor can freely decide how much to take from each Provider they are connected to.
+
+~~~~
+Idol Theory
+
+Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond | Frequency Range Needed: 20~100
+
+Become an object of worship. For Every Magical Bond created, the Caster must assign One Character the role of an Idol. All Remaining Characters will be assigned the role of Receiver.
+
+All Sustained Spells the Idol is under the influence of will be shared with the Receivers of the Magical Bond.
+
+~~~~
+Pain To Pleasure
+
+Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond | Frequency Range Needed: 60~100
+
+Corruption Stage: Sinful Or Higher
+
+For Every Magical Bond created, the Caster must assign One Character the role of a Masochist. All Remaining Characters will be assigned the role of Sadist.
+
+All Damage against the one assigned as the Masochist will force the Sadists to experience a strange sense of bliss and make a Non-Erotic Sensitivity Roll on their Next Turn.
+
+~~~~
+IP Ban
+
+Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond
+
+Access denied. Temporarily cut off the connection of One Character from a Magical Bond.
+
+~~~~
+Intimate Connection
+
+Active | Cost: 1 AP | Requires Wordless Connection
+
+Establish an Unbreakable Magical Bond whenever you Cast Wordless Connection with a Special Kiss between Yourself and an Ally. Multiple Allies can be connected in this matter. Even if Wordless Connection itself is Canceled, the Magical Bond between all those who have been Kissed will remain until the End of Battle.
+
+~~~~
+Antenna Adjustment
+
+Active | Neutral Action | Metaphysical: Mind
+
+Change the Spell Tier of Any Sunstained Spell you are currently Casting without needing to Cancel it first.
 
 Telekinesis
 
@@ -4461,7 +4510,7 @@ The Transformation itself can persist beyond the Initial Battle. Even worse, if 
 
 Changes to HP are both to the Total Max Amount the Character can have at one time and their Current Amount.
 
-Characters with True Shapshifter, Amorphous Blob, and Animalistic are Immune. Can be undone with Anti-Magic.
+Characters with True Shapeshifter, Amorphous Blob, and Animalistic are Immune. Can be undone with Anti-Magic.
 
 ~~~~
 Idealized Form

@@ -877,9 +877,6 @@ REG("Emergency Fix", {
     }
   }
 });
-REG("Empathy Protection", {
-  spell: bondSpell("Empathy Protection")
-});
 REG("Empower", {
   spellFx: (t, x) => {
     const v = EMPOWER[tierIx(t)],

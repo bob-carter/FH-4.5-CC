@@ -101,35 +101,7 @@ function moreTurnStart(st, notes) {
       });
   });
   regFire("turnStart@20.1-20.2", st, notes);
-  if (st.cur.ptp && st.cur.ptp.length) {
-    st.cur.ptp.forEach(d => {
-      if (st === ST) {
-        const R = ST.roll,
-          keep = { sovr: R.sovr, sovrD: R.sovrD };
-        R.sovr = true;
-        R.sovrD = Math.max(1, d);
-        N("Pain To Pleasure: " + sensAs(st, "NE", 0, "Pain To Pleasure"));
-        Object.assign(R, keep);
-      }
-    });
-    st.cur.ptp = [];
-  }
-  if (st.cur.fbond && st.cur.fbond.length) {
-    st.cur.fbond.forEach(f => {
-      st.cur.mm = Math.max(0, st.cur.mm - (f.mana | 0));
-      (f.temps || []).forEach(t => st.temps.push(Object.assign({}, t, { id: uid(), src: "Forced Bond" })));
-    });
-    N("Forced Bond: shared Sensitivity results applied");
-    st.cur.fbond = [];
-  }
   regFire("turnStart@20.2-20.25", st, notes);
-  {
-    const vp = fxNamed(st, "Voodoo Protection (Protector)");
-    if (vp && sC.parts.every(p => sC.hpOf(p.n) <= 0)) {
-      endBond(st, "Voodoo Protection");
-      N("Voodoo Protection ended (Protector at 0 HP)");
-    }
-  }
   regFire("turnStart@20.25-21", st, notes);
   regFire("turnStart@21-45", st, notes);
 }
@@ -266,16 +238,8 @@ let placeInRaw = null;
 }
 
 // ======================= LINKED CHARACTERS (bonds) =======================
-const BOND_KINDS = {
-  "Empathy Protection": "Protector",
-  "Share": "",
-  "Voodoo Protection": "Protector",
-  "Voodoo Karma": "Victim",
-  "Wordless Connection": "",
-  "Pain To Pleasure": "Victim",
-  "Forced Bond": "",
-  "Intertwined Stars": ""
-};
+// Intertwined Stars (the Telepathy bonds are ENC.links: reg/telepathy.js)
+const BOND_KINDS = { "Intertwined Stars": "" };
 function bondsOf(st, kind) {
   return (ENC.bonds || []).filter(b => (!kind || b.kind === kind) && b.members.includes(TAB_ID(st)));
 }
@@ -297,8 +261,6 @@ const bondSpell = k => t => {
     special: role ? TAB_ID(role === "Protector" ? ST : t) : null,
     by: TAB_ID(ST)
   });
-  if (k === "Voodoo Protection")
-    ENC.bonds = ENC.bonds.filter(b => !(b.kind === "Voodoo Karma" && b.members.includes(TAB_ID(t))));
   [ST, t].forEach(x =>
     addEffect(x, {
       name: k + (role ? " (" + (TAB_ID(x) === ENC.bonds[ENC.bonds.length - 1].special ? role : "bonded") + ")" : ""),
@@ -326,11 +288,6 @@ const bondSpell = k => t => {
     cp(ST, t);
     cp(t, ST);
   }
-  if (k === "Wordless Connection")
-    [ST, t].forEach(x => {
-      const e = fxNamed(x, k);
-      if (e) e.flags = { telepathy: 1 };
-    });
   return (
     k +
     ": " +
@@ -340,79 +297,8 @@ const bondSpell = k => t => {
     (role ? " (" + (role === "Protector" ? tabName(ST) : tabName(t)) + " is the " + role + ")" : "")
   );
 };
-// damage on an accepted hit (ST = target): Voodoo Protection moves it, Voodoo Karma mirrors it, Pain To Pleasure queues a roll
-function bondDamage(p, part, d) {
-  if (!(d > 0)) return { d, txt: "" };
-  let txt = "";
-  for (const b of bondsOf(ST, "Voodoo Protection")) {
-    const P = tabOf(b.special);
-    if (P && P !== ST) {
-      const pC = computeFor(P);
-      const pp = pC.parts.some(x => x.n === part) && pC.hpOf(part) > 0 ? part : "Main Body";
-      P.hp[pp] = Math.max(0, pC.hpOf(pp) - d);
-      txt += " · Voodoo Protection: " + tabName(P) + " takes it (" + pp + " −" + d + ")";
-      d = 0;
-      break;
-    }
-  }
-  if (d > 0)
-    for (const b of bondsOf(ST, "Voodoo Karma")) {
-      const V = tabOf(b.special);
-      if (V && V !== ST) {
-        const vC = computeFor(V);
-        const vp = vC.parts.some(x => x.n === part) && vC.hpOf(part) > 0 ? part : "Main Body";
-        V.hp[vp] = Math.max(0, vC.hpOf(vp) - d);
-        txt += " · Voodoo Karma: " + tabName(V) + " " + vp + " −" + d;
-      }
-    }
-  for (const b of bondsOf(ST, "Pain To Pleasure")) {
-    if (b.special !== TAB_ID(ST)) continue;
-    b.members
-      .filter(m => m !== TAB_ID(ST))
-      .map(tabOf)
-      .filter(Boolean)
-      .forEach(r => {
-        (r.cur.ptp = r.cur.ptp || []).push(Math.max(1, p.dmg | 0));
-        txt += " · Pain To Pleasure: " + tabName(r) + " rolls next turn";
-      });
-  }
-  return { d, txt };
-}
-// Sensitivity Rolls: Empathy Protection redirects; Forced Bond spreads
-function bondSensRedirect(label, zone, extra) {
-  for (const b of bondsOf(ST, "Empathy Protection")) {
-    const P = tabOf(b.special);
-    if (P && P !== ST) {
-      const r = sensAs(P, zone, extra, "Empathy Protection (" + tabName(ST) + ")");
-      log("Empathy Protection", tabName(P) + " takes the Sensitivity Roll: " + r);
-      return true;
-    }
-  }
-  return false;
-}
-function bondSensSpread(total, mana) {
-  const out = [];
-  bondsOf(ST, "Forced Bond").forEach(b =>
-    b.members
-      .filter(m => m !== TAB_ID(ST))
-      .map(tabOf)
-      .filter(Boolean)
-      .forEach(t => {
-        const r = rollTotal(t, "RES").total;
-        if (r < total) {
-          (t.cur.fbond = t.cur.fbond || []).push({
-            mana,
-            temps: ST.temps
-              .filter(x => x.fromSens && x.src === "Sensitivity " + total)
-              .map(x => ({ name: x.name, mods: x.mods, turns: x.turns, next: x.next }))
-          });
-          out.push(tabName(t) + " fails (" + r + ")");
-        } else out.push(tabName(t) + " resists (" + r + ")");
-      })
-  );
-  return out.length ? "Forced Bond: " + out.join(", ") : "";
-}
-// Share: effects and Status Effects spread to everyone bonded
+// Share: effects and Status Effects spread to everyone bonded (no bond of this kind since the 2026-11-01 rulebook: Share is
+// now a Wordless Connection ability, reg/telepathy.js; phase 2 moves this onto ENC.links)
 {
   const ae = addEffect;
   addEffect = function (st, e) {
@@ -907,11 +793,6 @@ function moreDamage(p, part, d0) {
         d = fl(d / 4);
       } else txt += "Block: " + itemName(it) + " broke through (OD " + od + ") · ";
     }
-  }
-  {
-    const b = bondDamage(p, part, d);
-    d = b.d;
-    txt += b.txt ? b.txt.slice(3) + " · " : "";
   }
   r = { d, txt };
   band("20.04-20.07");

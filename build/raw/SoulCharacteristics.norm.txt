@@ -424,11 +424,11 @@ Mundane
 
 The Character was born without any supernatural potential. Their MM and MR will always be at Zero. Neither Characteristics or Level Up Bonuses will grant or lose them any MM or MR. All HP and SP gained from Body Characteristics and Level Up Bonuses are Doubled.
 
-MM or MR Bonus and Penalties from Body Characteristics will instead affect their Resistance Rolls. Below is the Formula:
+MM or MR Bonuses and Penalties from Body Characteristics will instead affect their Resistance Rolls. Below is the Formula:
 
-MM ÷ 25 = Resistance Roll Bonus
+MM ÷ 25 = Resistance Roll Bonus (Rounded Down)
 
-MR ÷ 5 = Resistance Roll Bonus
+MR ÷ 5 = Resistance Roll Bonus (Rounded Down
 
 Incompatible with Extra Extraordinary. Bonuses gained are not affected by Contrarian or Double Down.
 
@@ -531,6 +531,7 @@ Their Unpowered State is quite limited. These limitations include:
 
 - The inability to utilize Mana or Spells.
 - Traits are Disabled.
+- Transformative Mech Suit Characters cannot switch to Full Mech Mode.
 
 Upon transforming into their Powered State, their limitations are removed. They will always start Battle in their Unpowered State and will need to Transform. The transformation itself requires 1 AP. Upon Transforming, All Penalties and HP Damage they received during Battle is Removed. This Transformation can only be done Once per Battle.
 

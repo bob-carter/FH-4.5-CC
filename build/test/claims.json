@@ -19561,10 +19561,6 @@
    "s": "built",
    "where": "entry Hyper Sensitive Body (its data / registry record)"
   },
-  "Body|Living Plushie|So pokeable and soft! Default HP and MM are Doubled. The boons from their extra squishiness does com": {
-   "s": "built",
-   "where": "entry Living Plushie (its data / registry record)"
-  },
   "Body|Handicapped|Whether it be due to an accident or the circumstances of their birth, the Character is missing One o": {
    "s": "built",
    "where": "entry Handicapped (its data / registry record)"
@@ -19722,10 +19718,6 @@
    "where": "entry Attractive Privilege (its data / registry record)"
   },
   "Body|Requires Dainty, Delicate, or Porcelain Doll|More of an illusion than a real being. They seduce any who crosses their path, bending unfortunate s": {
-   "s": "built",
-   "where": "entry Ethereal Beauty (its data / registry record)"
-  },
-  "Body|Requires Dainty, Delicate, or Porcelain Doll|Living Plushie will Double the Permanent Low HP.": {
    "s": "built",
    "where": "entry Ethereal Beauty (its data / registry record)"
   },
@@ -21057,10 +21049,6 @@
    "s": "built",
    "where": "entry Starry (its data / registry record)"
   },
-  "Body|Corruption Points Earned: -10|- True Shapshifter": {
-   "s": "built",
-   "where": "entry Starry (its data / registry record)"
-  },
   "Body|Corruption Points Earned: -10|- Consumables #2": {
    "s": "built",
    "where": "entry Starry (its data / registry record)"
@@ -21073,19 +21061,11 @@
    "s": "built",
    "where": "entry Starry (its data / registry record)"
   },
-  "Body|Corruption Points Earned: -10|- False Shapshifter": {
-   "s": "built",
-   "where": "entry Starry (its data / registry record)"
-  },
   "Body|Corruption Points Earned: +10|Life is unfair and they know it. Their experience in this world has been less than pleasant, leaving": {
    "s": "built",
    "where": "entry Jaded (its data / registry record)"
   },
   "Body|Corruption Points Earned: +10|Incompatible with Starry. Cannot be changed by the following:": {
-   "s": "built",
-   "where": "entry Jaded (its data / registry record)"
-  },
-  "Body|Corruption Points Earned: +10|- True Shapshifter": {
    "s": "built",
    "where": "entry Jaded (its data / registry record)"
   },
@@ -21098,10 +21078,6 @@
    "where": "entry Jaded (its data / registry record)"
   },
   "Body|Corruption Points Earned: +10|- Concoctions #2": {
-   "s": "built",
-   "where": "entry Jaded (its data / registry record)"
-  },
-  "Body|Corruption Points Earned: +10|- False Shapshifter": {
    "s": "built",
    "where": "entry Jaded (its data / registry record)"
   },
@@ -21373,10 +21349,6 @@
    "s": "built",
    "where": "entry Oral Innocence (its data / registry record)"
   },
-  "Body|Corruption Points Earned: -10|- True Shapshifter #2": {
-   "s": "built",
-   "where": "entry Oral Innocence (its data / registry record)"
-  },
   "Body|Corruption Points Earned: -10|- Consumables #3": {
    "s": "built",
    "where": "entry Oral Innocence (its data / registry record)"
@@ -21389,19 +21361,11 @@
    "s": "built",
    "where": "entry Oral Innocence (its data / registry record)"
   },
-  "Body|Corruption Points Earned: -10|- False Shapshifter #2": {
-   "s": "built",
-   "where": "entry Oral Innocence (its data / registry record)"
-  },
   "Body|Corruption Points Earned: +10|There was a time when their gag reflex worked.": {
    "s": "built",
    "where": "entry Popped Throat Barrier (its data / registry record)"
   },
   "Body|Corruption Points Earned: +10|Incompatible with Oral Innocence. Cannot be changed by the following:": {
-   "s": "built",
-   "where": "entry Popped Throat Barrier (its data / registry record)"
-  },
-  "Body|Corruption Points Earned: +10|- True Shapshifter #2": {
    "s": "built",
    "where": "entry Popped Throat Barrier (its data / registry record)"
   },
@@ -21414,10 +21378,6 @@
    "where": "entry Popped Throat Barrier (its data / registry record)"
   },
   "Body|Corruption Points Earned: +10|- Concoctions #3": {
-   "s": "built",
-   "where": "entry Popped Throat Barrier (its data / registry record)"
-  },
-  "Body|Corruption Points Earned: +10|- False Shapshifter #2": {
    "s": "built",
    "where": "entry Popped Throat Barrier (its data / registry record)"
   },
@@ -21905,10 +21865,6 @@
    "s": "built",
    "where": "entry Untouched Flower (its data / registry record)"
   },
-  "Body|Corruption Points Earned: -10|- True Shapshifter #3": {
-   "s": "built",
-   "where": "entry Untouched Flower (its data / registry record)"
-  },
   "Body|Corruption Points Earned: -10|- Consumables #4": {
    "s": "built",
    "where": "entry Untouched Flower (its data / registry record)"
@@ -21921,19 +21877,11 @@
    "s": "built",
    "where": "entry Untouched Flower (its data / registry record)"
   },
-  "Body|Corruption Points Earned: -10|- False Shapshifter #3": {
-   "s": "built",
-   "where": "entry Untouched Flower (its data / registry record)"
-  },
   "Body|Corruption Points Earned: +10|Her Pussy has experienced the joys of womanhood.": {
    "s": "built",
    "where": "entry Deflowered (its data / registry record)"
   },
   "Body|Corruption Points Earned: +10|Incompatible with Untouched Flower. Cannot be changed by the following:": {
-   "s": "built",
-   "where": "entry Deflowered (its data / registry record)"
-  },
-  "Body|Corruption Points Earned: +10|- True Shapshifter #3": {
    "s": "built",
    "where": "entry Deflowered (its data / registry record)"
   },
@@ -21946,10 +21894,6 @@
    "where": "entry Deflowered (its data / registry record)"
   },
   "Body|Corruption Points Earned: +10|- Concoctions #4": {
-   "s": "built",
-   "where": "entry Deflowered (its data / registry record)"
-  },
-  "Body|Corruption Points Earned: +10|- False Shapshifter #3": {
    "s": "built",
    "where": "entry Deflowered (its data / registry record)"
   },
@@ -22181,10 +22125,6 @@
    "s": "built",
    "where": "entry Plump Rump (its data / registry record)"
   },
-  "Body|(Choose No More than One)|Cushioned Butt | Pretty pokeable. | N/A": {
-   "s": "text",
-   "why": "Cushioned Butt: a neutral tier (N/A: no bonus or penalty)"
-  },
   "Body|(Choose No More than One)|Tiny Tushie | Not much to smack. | +2 to Evasion. +4 Ass Sensitivity Roll.": {
    "s": "built",
    "where": "entry Tiny Tushie (its data / registry record)"
@@ -22241,10 +22181,6 @@
    "s": "built",
    "where": "entry Unstretched (its data / registry record)"
   },
-  "Body|Corruption Points Earned: -10|- True Shapshifter #4": {
-   "s": "built",
-   "where": "entry Unstretched (its data / registry record)"
-  },
   "Body|Corruption Points Earned: -10|- Consumables #5": {
    "s": "built",
    "where": "entry Unstretched (its data / registry record)"
@@ -22257,15 +22193,7 @@
    "s": "built",
    "where": "entry Unstretched (its data / registry record)"
   },
-  "Body|Corruption Points Earned: -10|- False Shapshifter #4": {
-   "s": "built",
-   "where": "entry Unstretched (its data / registry record)"
-  },
   "Body|Why does their Ass feel so good!?|Incompatible with Unstretched. Cannot be changed by the following:": {
-   "s": "built",
-   "where": "entry Forbidden Pleasure (its data / registry record)"
-  },
-  "Body|Why does their Ass feel so good!?|- True Shapshifter": {
    "s": "built",
    "where": "entry Forbidden Pleasure (its data / registry record)"
   },
@@ -22278,10 +22206,6 @@
    "where": "entry Forbidden Pleasure (its data / registry record)"
   },
   "Body|Why does their Ass feel so good!?|- Concoctions": {
-   "s": "built",
-   "where": "entry Forbidden Pleasure (its data / registry record)"
-  },
-  "Body|Why does their Ass feel so good!?|- False Shapshifter": {
    "s": "built",
    "where": "entry Forbidden Pleasure (its data / registry record)"
   },
@@ -28262,14 +28186,6 @@
    "where": "entry Magic Null (its data / registry record)"
   },
   "Soul|Mundane|The Character was born without any supernatural potential. Their MM and MR will always be at Zero. N": {
-   "s": "built",
-   "where": "entry Mundane (its data / registry record)"
-  },
-  "Soul|Mundane|MM or MR Bonus and Penalties from Body Characteristics will instead affect their Resistance Rolls. B": {
-   "s": "built",
-   "where": "entry Mundane (its data / registry record)"
-  },
-  "Soul|MR ÷ 5 = Resistance Roll Bonus|Incompatible with Extra Extraordinary. Bonuses gained are not affected by Contrarian or Double Down.": {
    "s": "built",
    "where": "entry Mundane (its data / registry record)"
   },
@@ -36185,101 +36101,53 @@
    "s": "built",
    "where": "entry Phantom Armor (its data / registry record)"
   },
-  "Magic|Empathy Protection|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor": {
-   "s": "built",
-   "where": "Empathy Protection: meta line (requirements and costs read from it)"
-  },
-  "Magic|Empathy Protection|The Caster can create a Magical Bond between Themselves and an Ally with a Single-Target Cast, Multi": {
-   "s": "built",
-   "where": "entry Empathy Protection (its data / registry record)"
-  },
-  "Magic|Share|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor": {
-   "s": "built",
-   "where": "Share: meta line (requirements and costs read from it)"
-  },
-  "Magic|Share|The Caster can create a Magical Bond between Themselves and Another Character with a Single-Target C": {
-   "s": "built",
-   "where": "entry Share (its data / registry record)"
-  },
-  "Magic|Voodoo Protection|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor": {
-   "s": "built",
-   "where": "Voodoo Protection: meta line (requirements and costs read from it)"
-  },
-  "Magic|Voodoo Protection|The Caster can create a Magical Bond between Themselves and an Ally with a Single-Target Cast, Multi": {
-   "s": "built",
-   "where": "entry Voodoo Protection (its data / registry record)"
-  },
-  "Magic|Voodoo Protection|Voodoo Protection will automatically end once the HP for All Protectors has been completely depleted": {
-   "s": "built",
-   "where": "entry Voodoo Protection (its data / registry record)"
-  },
-  "Magic|Voodoo Karma|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor": {
-   "s": "built",
-   "where": "Voodoo Karma: meta line (requirements and costs read from it)"
-  },
-  "Magic|Voodoo Karma|The Caster can create a Magical Bond between Themselves and Another Character with a Single-Target C": {
-   "s": "built",
-   "where": "entry Voodoo Karma (its data / registry record)"
-  },
-  "Magic|Voodoo Karma|Voodoo Karma does not prevent Damage, Status Effects, and Roll Penalties. Cannot be used together wi": {
-   "s": "built",
-   "where": "entry Voodoo Karma (its data / registry record)"
-  },
-  "Magic|Wordless Connection|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor": {
-   "s": "built",
-   "where": "Wordless Connection: meta line (requirements and costs read from it)"
-  },
-  "Magic|Wordless Connection|The Caster can create a Magical Bond between Themselves and Another Character with a Single-Target C": {
-   "s": "built",
-   "where": "entry Wordless Connection (its data / registry record)"
-  },
   "Magic|Wordless Connection|- Sticks & Stones": {
-   "s": "built",
-   "where": "entry Wordless Connection (its data / registry record)"
+   "s": "gap",
+   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
   },
   "Magic|Wordless Connection|- Come Get Some": {
-   "s": "built",
-   "where": "entry Wordless Connection (its data / registry record)"
+   "s": "gap",
+   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
   },
   "Magic|Wordless Connection|- Ventriloquist": {
-   "s": "built",
-   "where": "entry Wordless Connection (its data / registry record)"
+   "s": "gap",
+   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
   },
   "Magic|Wordless Connection|- Attack Order": {
-   "s": "built",
-   "where": "entry Wordless Connection (its data / registry record)"
+   "s": "gap",
+   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
   },
   "Magic|Wordless Connection|- Draconic Spirit: Debilitating Roar": {
-   "s": "built",
-   "where": "entry Wordless Connection (its data / registry record)"
+   "s": "gap",
+   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
   },
   "Magic|Wordless Connection|- Hypnotic Suggestion": {
-   "s": "built",
-   "where": "entry Wordless Connection (its data / registry record)"
+   "s": "gap",
+   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
   },
   "Magic|Wordless Connection|- Honeyed Words": {
-   "s": "built",
-   "where": "entry Wordless Connection (its data / registry record)"
+   "s": "gap",
+   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
   },
   "Magic|Wordless Connection|- Hypnagogic Tone": {
-   "s": "built",
-   "where": "entry Wordless Connection (its data / registry record)"
+   "s": "gap",
+   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
   },
   "Magic|Wordless Connection|- Help Me": {
-   "s": "built",
-   "where": "entry Wordless Connection (its data / registry record)"
+   "s": "gap",
+   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
   },
   "Magic|Wordless Connection|- Command": {
-   "s": "built",
-   "where": "entry Wordless Connection (its data / registry record)"
+   "s": "gap",
+   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
   },
   "Magic|Wordless Connection|- Task": {
-   "s": "built",
-   "where": "entry Wordless Connection (its data / registry record)"
+   "s": "gap",
+   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
   },
   "Magic|Wordless Connection|- Triggered": {
-   "s": "built",
-   "where": "entry Wordless Connection (its data / registry record)"
+   "s": "gap",
+   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
   },
   "Magic|Wordless Connection|Because the words are transmitted directly into the minds of others, this makes them useable while t": {
    "s": "built",
@@ -36296,26 +36164,6 @@
   "Magic|Wordless Connection|- Silence": {
    "s": "built",
    "where": "entry Wordless Connection (its data / registry record)"
-  },
-  "Magic|Pain To Pleasure|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor": {
-   "s": "built",
-   "where": "Pain To Pleasure: meta line (requirements and costs read from it)"
-  },
-  "Magic|Corruption Stage: Blemished Or Higher|The Caster can create a temporary Magical Bond between Themselves and Another Character with a Singl": {
-   "s": "built",
-   "where": "entry Pain To Pleasure (its data / registry record)"
-  },
-  "Magic|Forced Bond|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor": {
-   "s": "built",
-   "where": "Forced Bond: meta line (requirements and costs read from it)"
-  },
-  "Magic|Corruption Stage: Sinful Or Higher|The Caster can create a Magical Bond between Two or Multiple Characters, transferring the feelings o": {
-   "s": "built",
-   "where": "entry Forced Bond (its data / registry record)"
-  },
-  "Magic|Corruption Stage: Sinful Or Higher|Any Character who Fails their Roll will be inflicted with the same Mana Loss and Penalty Effects of ": {
-   "s": "built",
-   "where": "entry Forced Bond (its data / registry record)"
   },
   "Magic|Unseen Hand|Active | Attack Roll | Combat Spell | Immediate Spell | Single-Target | Tier: Any": {
    "s": "built",
@@ -42174,10 +42022,6 @@
    "why": "Baleful Transformation: being unable to resist until a Long Rest after being Defeated while Transformed isn't applied (the once-per-turn Resistance always runs) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
   },
   "Magic|Baleful Transformation|Changes to HP are both to the Total Max Amount the Character can have at one time and their Current ": {
-   "s": "built",
-   "where": "entry Baleful Transformation (its data / registry record)"
-  },
-  "Magic|Baleful Transformation|Characters with True Shapshifter, Amorphous Blob, and Animalistic are Immune. Can be undone with Ant": {
    "s": "built",
    "where": "entry Baleful Transformation (its data / registry record)"
   },
@@ -48732,6 +48576,182 @@
   "Curses|Blessing List|- Womanhood": {
    "s": "skip",
    "why": "contents list"
+  },
+  "Body|Corruption Points Earned: -10|- True Shapeshifter": {
+   "s": "built",
+   "where": "entry Starry (its data / registry record)"
+  },
+  "Body|Corruption Points Earned: -10|- False Shapeshifter": {
+   "s": "built",
+   "where": "entry Starry (its data / registry record)"
+  },
+  "Body|Corruption Points Earned: +10|- True Shapeshifter": {
+   "s": "built",
+   "where": "entry Jaded (its data / registry record)"
+  },
+  "Body|Corruption Points Earned: +10|- False Shapeshifter": {
+   "s": "built",
+   "where": "entry Jaded (its data / registry record)"
+  },
+  "Body|Corruption Points Earned: -10|- True Shapeshifter #2": {
+   "s": "built",
+   "where": "entry Oral Innocence (its data / registry record)"
+  },
+  "Body|Corruption Points Earned: -10|- False Shapeshifter #2": {
+   "s": "built",
+   "where": "entry Oral Innocence (its data / registry record)"
+  },
+  "Body|Corruption Points Earned: +10|- True Shapeshifter #2": {
+   "s": "built",
+   "where": "entry Popped Throat Barrier (its data / registry record)"
+  },
+  "Body|Corruption Points Earned: +10|- False Shapeshifter #2": {
+   "s": "built",
+   "where": "entry Popped Throat Barrier (its data / registry record)"
+  },
+  "Body|Corruption Points Earned: -10|- True Shapeshifter #3": {
+   "s": "built",
+   "where": "entry Untouched Flower (its data / registry record)"
+  },
+  "Body|Corruption Points Earned: -10|- False Shapeshifter #3": {
+   "s": "built",
+   "where": "entry Untouched Flower (its data / registry record)"
+  },
+  "Body|Corruption Points Earned: +10|- True Shapeshifter #3": {
+   "s": "built",
+   "where": "entry Deflowered (its data / registry record)"
+  },
+  "Body|Corruption Points Earned: +10|- False Shapeshifter #3": {
+   "s": "built",
+   "where": "entry Deflowered (its data / registry record)"
+  },
+  "Body|(Choose No More than One)|Cushioned Butt | Pretty pokable. | N/A": {
+   "s": "text",
+   "why": "Cushioned Butt: a neutral tier (N/A: no bonus or penalty)"
+  },
+  "Body|Corruption Points Earned: -10|- True Shapeshifter #4": {
+   "s": "built",
+   "where": "entry Unstretched (its data / registry record)"
+  },
+  "Body|Corruption Points Earned: -10|- False Shapeshifter #4": {
+   "s": "built",
+   "where": "entry Unstretched (its data / registry record)"
+  },
+  "Body|Why does their Ass feel so good!?|- True Shapeshifter": {
+   "s": "built",
+   "where": "entry Forbidden Pleasure (its data / registry record)"
+  },
+  "Body|Why does their Ass feel so good!?|- False Shapeshifter": {
+   "s": "built",
+   "where": "entry Forbidden Pleasure (its data / registry record)"
+  },
+  "Soul|Mundane|MM or MR Bonuses and Penalties from Body Characteristics will instead affect their Resistance Rolls.": {
+   "s": "built",
+   "where": "entry Mundane (its data / registry record)"
+  },
+  "Soul|MR ÷ 5 = Resistance Roll Bonus (Rounded Down|Incompatible with Extra Extraordinary. Bonuses gained are not affected by Contrarian or Double Down.": {
+   "s": "built",
+   "where": "entry Mundane (its data / registry record)"
+  },
+  "Body|Living Plushie|So pokable and soft! Default +200 HP and +1000 MM. The boons from their extra squishiness does come ": {
+   "s": "gap",
+   "why": "the 2026-11-01 rulebook gives +200 HP and +1000 MM; data/body1.js still doubles Default HP and MM (the small rule-change version)"
+  },
+  "Soul|Mundane|MM ÷ 25 = Resistance Roll Bonus (Rounded Down)": {
+   "s": "built",
+   "where": "engine.js Mundane conversion (fl: rounded down)"
+  },
+  "Soul|Henshin A Go Go Baby!|- Transformative Mech Suit Characters cannot switch to Full Mech Mode.": {
+   "s": "gap",
+   "why": "new in the 2026-11-01 rulebook: the Mode switch doesn't check it yet (the small rule-change version)"
+  },
+  "Curses|Blessing Manifestation|Once a Blessing has been given, another one cannot be given until they have a Long Rest.": {
+   "s": "gap",
+   "why": "new in the 2026-11-01 rulebook: giving a Blessing isn't limited to once per Long Rest yet (the small rule-change version)"
+  },
+  "Magic|Wordless Connection|Allows the following to be used at Any Distance:": {
+   "s": "gap",
+   "why": "no range rule reads the Magical Bond: whether these reach a bonded character at any distance isn't checked (unchanged by the 2026-11-01 rewrite; marked built by entry before, never built)"
+  },
+  "Magic|Empathy Sponge|Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordles": {
+   "s": "built",
+   "where": "reg/telepathy.js TP_ABIL: switched on per bond while the Frequency Strength is 20–40"
+  },
+  "Magic|Share|Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordles": {
+   "s": "built",
+   "where": "reg/telepathy.js TP_ABIL: switched on per bond while the Frequency Strength is 60–80"
+  },
+  "Magic|Voodoo Ritual|Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordles": {
+   "s": "built",
+   "where": "reg/telepathy.js TP_ABIL: switched on per bond while the Frequency Strength is 40–60"
+  },
+  "Magic|Spiritual Dependence|Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordles": {
+   "s": "built",
+   "where": "reg/telepathy.js TP_ABIL: switched on per bond while the Frequency Strength is 40–80"
+  },
+  "Magic|Idol Theory|Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordles": {
+   "s": "built",
+   "where": "reg/telepathy.js TP_ABIL: switched on per bond while the Frequency Strength is 20–100"
+  },
+  "Magic|Pain To Pleasure|Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordles": {
+   "s": "built",
+   "where": "reg/telepathy.js TP_ABIL: switched on per bond while the Frequency Strength is 60–100, at Corruption Stage Sinful or higher"
+  },
+  "Magic|Empathy Sponge|Take on the burden of their turbulent emotions. For Every Magical Bond created, the Caster must assi": {
+   "s": "gap",
+   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
+  },
+  "Magic|Empathy Sponge|All PP Earned, Sexual Damage, and Penalties from Sensitivity Rolls meant for the Protectee will inst": {
+   "s": "gap",
+   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
+  },
+  "Magic|Share|Remember, sharing is caring. All Temporary Roll Modifications and Status Effects will be Automatical": {
+   "s": "gap",
+   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
+  },
+  "Magic|Voodoo Ritual|For Every Magical Bond created, the Caster must assign One Character the role of a Protector or Vess": {
+   "s": "gap",
+   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
+  },
+  "Magic|Voodoo Ritual|If a Protector was assigned, Any Direct Damage inflicted on a Victim will be transferred to the Prot": {
+   "s": "gap",
+   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
+  },
+  "Magic|Voodoo Ritual|Damage is transferred to the Corresponding Body Part. If the Character does not possess the Correspo": {
+   "s": "gap",
+   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
+  },
+  "Magic|Corruption Stage: Sinful Or Higher|By assigning the role of Victim to All Characters, whenever a Character is forced to make a Sensitiv": {
+   "s": "gap",
+   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
+  },
+  "Magic|Spiritual Dependence|Off load the Cost. For Every Magical Bond created, the Caster must assign One Character the role of ": {
+   "s": "gap",
+   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
+  },
+  "Magic|Spiritual Dependence|All Costs of anything that requires Mana for the Benefactor can be taken from the Providers. The Ben": {
+   "s": "gap",
+   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
+  },
+  "Magic|Idol Theory|Become an object of worship. For Every Magical Bond created, the Caster must assign One Character th": {
+   "s": "gap",
+   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
+  },
+  "Magic|Idol Theory|All Sustained Spells the Idol is under the influence of will be shared with the Receivers of the Mag": {
+   "s": "gap",
+   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
+  },
+  "Magic|Corruption Stage: Sinful Or Higher|For Every Magical Bond created, the Caster must assign One Character the role of a Masochist. All Re": {
+   "s": "gap",
+   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
+  },
+  "Magic|Corruption Stage: Sinful Or Higher|All Damage against the one assigned as the Masochist will force the Sadists to experience a strange ": {
+   "s": "gap",
+   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
+  },
+  "Magic|Baleful Transformation|Characters with True Shapeshifter, Amorphous Blob, and Animalistic are Immune. Can be undone with An": {
+   "s": "built",
+   "where": "entry Baleful Transformation (its data / registry record)"
   }
  }
 }

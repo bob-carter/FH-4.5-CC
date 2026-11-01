@@ -106,7 +106,7 @@ MR Bonus = Modifier x 2
 ~~~~
 Living Plushie
 
-So pokeable and soft! Default HP and MM are Doubled. The boons from their extra squishiness does come at the cost of nimbleness, Halving All Evasion Rolls (Rounded Down).
+So pokable and soft! Default +200 HP and +1000 MM. The boons from their extra squishiness does come at the cost of nimbleness, Halving All Evasion Rolls (Rounded Down).
 
 ~~~~
 Handicapped
@@ -201,7 +201,7 @@ Requires Dainty, Delicate, or Porcelain Doll
 
 More of an illusion than a real being. They seduce any who crosses their path, bending unfortunate souls to their will. A necessity due to their own frailty. The power of Enthrallment and Erokinesis in exchange for Permanent Low HP.
 
-Living Plushie will Double the Permanent Low HP.
+Both Living Plushie and Mundane will Double the Permanent Low HP.
 
 | Enthrallment Or Erokinesis Trait Bonus | Permanent HP
 
@@ -1091,7 +1091,7 @@ Hair [MP] : X/X
 
 Mana stored within their Hair does not affect the Dice Size of a Mana Powered Character for Rolling. The Mana capability of Hair can be increased with MM Upgrades from Level Ups. Doing so will, however, not increase their Main Mana Meter.
 
-Bald is incompatible with All Secondary Hair Characteristics and Mana Upgrades. The Amount of Mana that can be stored within Hair is not affected by Contrarian and Double Down.
+Bald is incompatible with All Secondary Hair Characteristics and Mana Upgrades. The Amount of Mana that can be stored within Hair is not affected by Contrarian, Double Down, or Mundane.
 
 Secondary
 
@@ -1244,11 +1244,11 @@ Their eyes shine with a spark of aspiration. They are strong, but the harshness 
 
 Incompatible with Jaded. Cannot be changed by the following:
 
-- True Shapshifter
+- True Shapeshifter
 - Consumables
 - Henshin A Go Go Baby!
 - Concoctions
-- False Shapshifter
+- False Shapeshifter
 
 ~~~~
 Jaded
@@ -1259,11 +1259,11 @@ Life is unfair and they know it. Their experience in this world has been less th
 
 Incompatible with Starry. Cannot be changed by the following:
 
-- True Shapshifter
+- True Shapeshifter
 - Consumables
 - Henshin A Go Go Baby!
 - Concoctions
-- False Shapshifter
+- False Shapeshifter
 
 ~~~~
 Heterochromia
@@ -1440,11 +1440,11 @@ Their throat has yet to be defiled. Once they have experienced what it means to 
 
 Incompatible with Popped Throat Barrier. Cannot be changed by the following:
 
-- True Shapshifter
+- True Shapeshifter
 - Consumables
 - Henshin A Go Go Baby!
 - Concoctions
-- False Shapshifter
+- False Shapeshifter
 
 ~~~~
 Popped Throat Barrier
@@ -1455,11 +1455,11 @@ There was a time when their gag reflex worked.
 
 Incompatible with Oral Innocence. Cannot be changed by the following:
 
-- True Shapshifter
+- True Shapeshifter
 - Consumables
 - Henshin A Go Go Baby!
 - Concoctions
-- False Shapshifter
+- False Shapeshifter
 
 ~~~~
 Lipstick Marking
@@ -1854,11 +1854,11 @@ Her Pussy is sealed shut and her Hymen is still intact. Once her Hymen is broken
 
 Incompatible with Deflowered. Cannot be changed by the following:
 
-- True Shapshifter
+- True Shapeshifter
 - Consumables
 - Henshin A Go Go Baby!
 - Concoctions
-- False Shapshifter
+- False Shapeshifter
 
 ~~~~
 Deflowered
@@ -1869,11 +1869,11 @@ Her Pussy has experienced the joys of womanhood.
 
 Incompatible with Untouched Flower. Cannot be changed by the following:
 
-- True Shapshifter
+- True Shapeshifter
 - Consumables
 - Henshin A Go Go Baby!
 - Concoctions
-- False Shapshifter
+- False Shapeshifter
 
 ~~~~
 Pussy Perfection
@@ -2073,7 +2073,7 @@ Dumptruck | Dummy thick. | +250 Max Mana Meter. +8 Ass Sensitivity Roll. -2 Evas
 
 Plump Rump | Begging to be smacked. | +125 Max Mana Meter. +6 Ass Sensitivity Roll.
 
-Cushioned Butt | Pretty pokeable. | N/A
+Cushioned Butt | Pretty pokable. | N/A
 
 Tiny Tushie | Not much to smack. | +2 to Evasion. +4 Ass Sensitivity Roll.
 
@@ -2124,11 +2124,11 @@ They have yet to know the sensation of having their Ass completely stuffed. Once
 
 Incompatible with Forbidden Pleasure. Cannot be changed by the following:
 
-- True Shapshifter
+- True Shapeshifter
 - Consumables
 - Henshin A Go Go Baby!
 - Concoctions
-- False Shapshifter
+- False Shapeshifter
 
 ~~~~
 Forbidden Pleasure
@@ -2139,11 +2139,11 @@ Why does their Ass feel so good!?
 
 Incompatible with Unstretched. Cannot be changed by the following:
 
-- True Shapshifter
+- True Shapeshifter
 - Consumables
 - Henshin A Go Go Baby!
 - Concoctions
-- False Shapshifter
+- False Shapeshifter
 
 ~~~~
 Mindless Fulfillment: Piledrive

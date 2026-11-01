@@ -5,10 +5,6 @@ function doSensRoll(extra, label) {
   delete ST.cur.sensFrom;
   const ct = auto("corrTrack");
   if (forcedBy && ct) ST.cur.lastSensFrom = forcedBy; // an opponent's roll (encounter.js incAccept)
-  if (bondSensRedirect(label, zone, extra)) {
-    R.lastS = { total: 0, calc: "redirected", dmg: 0 };
-    return;
-  }
   {
     const sk = bcSensSkip(label);
     if (sk) {
@@ -278,10 +274,6 @@ function doSensRoll(extra, label) {
   delete ST.cur.bloomX;
   delete ST.cur.barPenX;
   if (bcMid) effect += " · " + bcMid;
-  {
-    const fb = bondSensSpread(total, manaLoss);
-    if (fb) effect += " · " + fb;
-  }
   {
     const bp = bcSensPost(total, chart, label);
     if (bp) effect += " · " + bp;

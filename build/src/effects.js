@@ -554,11 +554,27 @@ function fxButtons(t, i) {
     ? `<button class="sm danger" data-a="fxCancel" data-by="${esc(t.sus.by)}" data-link="${esc(t.sus.link)}" title="Cancel the Spell for everyone it affects">Cancel</button>`
     : `<button class="sm danger" data-a="rmTemp" data-i="${i}">✕</button>`;
 }
+// Antenna Adjustment (rule antenna, reg/telepathy.js): a tier picker on each Sustained Spell with more than one tier
+function antennaSel(s) {
+  if (!regRule(ST, "antenna")) return "";
+  const o = ST.traits.find(x => BYKEY[x.key] && BYKEY[x.key].n === s.name),
+    ts = o && traitSpell(o);
+  if (!ts || ts.tiers.length < 2) return "";
+  return (
+    " " +
+    sel(
+      "",
+      ts.tiers,
+      s.tier,
+      `data-a="tpAntenna" data-ev="change" data-link="${esc(s.link)}" title="Antenna Adjustment: change the tier without cancelling" style="width:auto"`
+    )
+  );
+}
 function sustainingHTML() {
   const L = ST.cur.sustain || [];
   const cds = Object.entries(ST.cur.fxCD || {}).filter(([, v]) => v > ST.cur.turn);
   if (!L.length && !cds.length) return "";
-  return `<div class="small sustaining" style="margin-top:6px"><b>Sustaining:</b> ${L.map(s => `<span class="chip">${esc(s.name)} · ${esc(s.tier)} · ${s.cost} Mana/turn · on ${esc(s.targets.map(id => tabName(tabOf(id) || { id: { name: "?" } })).join(", "))} <button class="sm" data-a="fxCancel" data-by="${esc(TAB_ID(ST))}" data-link="${esc(s.link)}">Cancel</button></span>`).join(" ") || "nothing"}${cds.length ? ` <span class="tiny muted">· cooldown: ${cds.map(([n, v]) => esc(n) + " " + (v - ST.cur.turn) + "t").join(", ")}</span>` : ""}</div>`;
+  return `<div class="small sustaining" style="margin-top:6px"><b>Sustaining:</b> ${L.map(s => `<span class="chip">${esc(s.name)} · ${esc(s.tier)} ${antennaSel(s)} · ${s.cost} Mana/turn · on ${esc(s.targets.map(id => tabName(tabOf(id) || { id: { name: "?" } })).join(", "))} <button class="sm" data-a="fxCancel" data-by="${esc(TAB_ID(ST))}" data-link="${esc(s.link)}">Cancel</button></span>`).join(" ") || "nothing"}${cds.length ? ` <span class="tiny muted">· cooldown: ${cds.map(([n, v]) => esc(n) + " " + (v - ST.cur.turn) + "t").join(", ")}</span>` : ""}</div>`;
 }
 
 // ---- Physical Status Effects (Base Mechanics p.81–83). Records offer them through the physStatus slot (list, roll key →

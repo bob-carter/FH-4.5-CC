@@ -8,8 +8,9 @@
 const PK_BASE = n => (PK_TIERS.find(t => t[0] === n) || PK_TIERS[0])[1];
 // an item held in the Mouth (Mouthful: slot "Head (Mouthful)") also blocks voice actions
 const mouthItem = st => (st.items || []).some(o => o.eq && !o.dropped && o.slot === "Head (Mouthful)");
+// in a Magical Bond (Wordless Connection, reg/telepathy.js) the words go mind to mind
 const voiceBlock = () =>
-  fxFlag(ST, "telepathy")
+  telepathic(ST)
     ? ""
     : fxFlag(ST, "silenced")
       ? "Silenced"

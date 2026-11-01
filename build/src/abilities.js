@@ -552,7 +552,7 @@ function useAbility(n, inputs) {
 // Effects applied to the chosen target (or the caster) when a Neutral-Action Magic Trait Spell is cast.
 const NEG_TEMP = t => t.mods && Object.values(t.mods).some(v => +v < 0);
 const SPELL_FX = {};
-// spellMulti on the record (Pain To Pleasure): an AOE / Omni cast applies the spell slot to every target, not only the one picked
+// spellMulti on the record: an AOE / Omni cast applies the spell slot to every target, not only the one picked
 function spellFx(ts) {
   const f = SPELL_FX[ts.name];
   if (!f) return "";

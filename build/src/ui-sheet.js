@@ -57,6 +57,7 @@ function renderS3() {
     const pair = [trackersHTML(), itemsDashHTML()].filter(Boolean);
     if (pair.length) h += `<div class="grid g2f dashpair">${pair.join("")}</div>`;
   }
+  h += telepathyHTML();
   h += renderStatusPanel();
   h += renderClothing();
   // dice & damage

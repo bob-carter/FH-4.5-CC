@@ -668,11 +668,6 @@ REG("Overwhelming Force", {
     note: "Lead Weight Evasion penalty and Escape / Struggle / Violate bonuses ×2, BPD ×4, Direct Damage taken ¼; can't move except by Teleportation / Exchange (unless BPD 120+)"
   })
 });
-REG("Pain To Pleasure", {
-  // AOE / Omni casts bond every target
-  spellMulti: 1,
-  spell: bondSpell("Pain To Pleasure")
-});
 // Pasteurized Milk gives the Traits of whoever it came from (trk mjBy): pick a source with enough Milk, then one of their Traits
 const pastNeed = () => (boosted(ST, "Pasteurization") ? 50 : 100);
 const pastSources = () => {

@@ -993,7 +993,11 @@
  "gdoc.ethereal": [
   {
    "b": "Body",
-   "q": "Living Plushie will Double the Permanent Low HP."
+   "q": "Both Living Plushie and Mundane will Double the Permanent Low HP."
+  },
+  {
+   "a": "Living Plushie and Mundane together double the Permanent Low HP once, not twice (the rule names both; whether they stack is unclear).",
+   "d": "2026-11-01"
   }
  ],
  "gdoc.immortal": [
@@ -7255,30 +7259,6 @@
   },
   {
    "b": "Magic",
-   "q": "~~~~ Share … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
-  },
-  {
-   "b": "Magic",
-   "q": "~~~~ Voodoo Protection … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
-  },
-  {
-   "b": "Magic",
-   "q": "~~~~ Voodoo Karma … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
-  },
-  {
-   "b": "Magic",
-   "q": "~~~~ Wordless Connection … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
-  },
-  {
-   "b": "Magic",
-   "q": "~~~~ Pain To Pleasure … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
-  },
-  {
-   "b": "Magic",
-   "q": "~~~~ Forced Bond … Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor"
-  },
-  {
-   "b": "Magic",
    "q": "Active | Attack Roll | Combat Spell | Immediate Spell | Single-Target | Tier: Any"
   },
   {
@@ -7287,23 +7267,23 @@
   },
   {
    "b": "Magic",
-   "q": "Minor | 20"
+   "q": "| Hold Strength … Minor | 20"
   },
   {
    "b": "Magic",
-   "q": "Moderate | 40"
+   "q": "| Hold Strength … Moderate | 40"
   },
   {
    "b": "Magic",
-   "q": "Major | 60"
+   "q": "| Hold Strength … Major | 60"
   },
   {
    "b": "Magic",
-   "q": "Monumental | 80"
+   "q": "| Hold Strength … Monumental | 80"
   },
   {
    "b": "Magic",
-   "q": "Magnificent | 100"
+   "q": "| Hold Strength … Magnificent | 100"
   },
   {
    "b": "Magic",
@@ -9129,7 +9109,7 @@
   },
   {
    "b": "Body",
-   "q": "Unstretched … - True Shapshifter"
+   "q": "Unstretched … - True Shapeshifter"
   },
   {
    "b": "Body",
@@ -11868,6 +11848,168 @@
   {
    "b": "Physical",
    "q": "Active | Cost: 2 AP | Neutral Action"
+  }
+ ],
+ "tp.freq": [
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any"
+  },
+  {
+   "b": "Magic",
+   "q": "This Magic establishes an intangible connection between Two or More Parties, creating a Magical Bond and allowing those connected to speak to each other with their thoughts. The Type of Magical Bond that can be established is Determined by the Target Range the Spell was Cast."
+  },
+  {
+   "b": "Magic",
+   "q": "The Frequency Strength is Determined by the Spell Tier."
+  },
+  {
+   "b": "Magic",
+   "q": "| Frequency Strength … Minor | 20 … Moderate | 40 … Major | 60 … Monumental | 80 … Magnificent | 100"
+  },
+  {
+   "b": "Magic",
+   "q": "Single-Target Caster and Target."
+  }
+ ],
+ "tp.ranges": [
+  {
+   "b": "Magic",
+   "q": "AOE Two or More Targets. The Number of Characters with a Magical Bond and who is connected to who can be freely chosen. Onmi Everyone is connected to each other with a Magical Bond. The Caster can exclude themselves if they wish."
+  },
+  {
+   "r": "AOE bonds: the caster groups the AOE's targets into one or more bonds of two or more members; one character can be in more than one bond (T10)",
+   "d": "2026-11-01"
+  }
+ ],
+ "tp.free": [
+  {
+   "b": "Magic",
+   "q": "Those who become part of a Magical Bond against their wishes can break free of the connection. They will need to make a Resistance Roll Equal or Greater than the Frequency Strength of the Telepathy Spell."
+  },
+  {
+   "r": "One Resistance Roll per turn; the roll to beat equals the bond's Frequency Strength (T8)",
+   "d": "2026-11-01"
+  }
+ ],
+ "tp.defeat": [
+  {
+   "b": "Magic",
+   "q": "The connection to a Magical Bond can also be unintentionally broken if the Character is Defeated."
+  },
+  {
+   "b": "Magic",
+   "q": "Establish an Unbreakable Magical Bond whenever you Cast Wordless Connection with a Special Kiss between Yourself and an Ally."
+  }
+ ],
+ "tp.ipban": [
+  {
+   "b": "Magic",
+   "q": "~~~~ IP Ban … Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond"
+  },
+  {
+   "b": "Magic",
+   "q": "Access denied. Temporarily cut off the connection of One Character from a Magical Bond."
+  },
+  {
+   "r": "IP Ban removes the Character from one Magical Bond they're in, but doesn't stop them being added again; no cost; the user must be a member of that Magical Bond (ruling 4)",
+   "d": "2026-11-01"
+  }
+ ],
+ "tp.kiss": [
+  {
+   "b": "Magic",
+   "q": "Active | Cost: 1 AP | Requires Wordless Connection"
+  },
+  {
+   "b": "Magic",
+   "q": "Establish an Unbreakable Magical Bond whenever you Cast Wordless Connection with a Special Kiss between Yourself and an Ally. Multiple Allies can be connected in this matter. Even if Wordless Connection itself is Canceled, the Magical Bond between all those who have been Kissed will remain until the End of Battle."
+  },
+  {
+   "r": "Special Kiss: a 1 AP action on a Near ally, with no roll; not while Gagged or with the Mouth penetrated (T7); IP Ban can't remove a kissed pair (T6)",
+   "d": "2026-11-01"
+  }
+ ],
+ "tp.antenna": [
+  {
+   "b": "Magic",
+   "q": "~~~~ Antenna Adjustment … Active | Neutral Action | Metaphysical: Mind"
+  },
+  {
+   "b": "Magic",
+   "q": "Change the Spell Tier of Any Sunstained Spell you are currently Casting without needing to Cancel it first."
+  },
+  {
+   "b": "Magic",
+   "q": "Frequency Range Needed: 20~40"
+  },
+  {
+   "b": "Magic",
+   "q": "Frequency Range Needed: 60~80"
+  },
+  {
+   "r": "Antenna Adjustment: changing the tier changes the Frequency Strength straight away (ruling 5); an ability works only while the Frequency Strength is in its Frequency Range Needed (ruling 1); the abilities cost nothing and are toggled freely (ruling 2)",
+   "d": "2026-11-01"
+  }
+ ],
+ "tp.voice": [
+  {
+   "b": "Magic",
+   "q": "Because the words are transmitted directly into the minds of others, this makes them useable while their Mouth is being Penetrated and allows them to ignore the following:"
+  }
+ ],
+ "tp.old": [
+  {
+   "r": "The 2026-11-01 rulebook removes Empathy Protection, Voodoo Protection, Voodoo Karma and Forced Bond, and makes Share and Pain To Pleasure Wordless Connection abilities: their old bonds, Spells and effects in older saves end (the rebuild proposal, approved 2026-11-01)",
+   "d": "2026-11-01"
+  }
+ ],
+ "tp.abil": [
+  {
+   "b": "Magic",
+   "q": "~~~~ Empathy Sponge … Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond | Frequency Range Needed: 20~40"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ Share … Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond | Frequency Range Needed: 60~80"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ Voodoo Ritual … Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond | Frequency Range Needed: 40~60"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ Spiritual Dependence … Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond | Frequency Range Needed: 40~80"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ Idol Theory … Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond | Frequency Range Needed: 20~100"
+  },
+  {
+   "b": "Magic",
+   "q": "~~~~ Pain To Pleasure … Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond | Frequency Range Needed: 60~100 … Corruption Stage: Sinful Or Higher"
+  },
+  {
+   "r": "Frequency Range Needed is the Frequency Strength Wordless Connection must have: an ability works only while it is in range (ruling 1); the abilities cost nothing and are toggled on and off freely (ruling 2)",
+   "d": "2026-11-01"
+  }
+ ],
+ "mundane.res": [
+  {
+   "b": "Soul",
+   "q": "MM or MR Bonuses and Penalties from Body Characteristics will instead affect their Resistance Rolls. Below is the Formula:"
+  },
+  {
+   "b": "Soul",
+   "q": "MM ÷ 25 = Resistance Roll Bonus (Rounded Down)"
+  },
+  {
+   "b": "Soul",
+   "q": "MR ÷ 5 = Resistance Roll Bonus (Rounded Down"
+  },
+  {
+   "b": "Soul",
+   "q": "Their MM and MR will always be at Zero."
   }
  ]
 }

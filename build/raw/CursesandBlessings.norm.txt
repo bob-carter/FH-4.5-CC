@@ -15,6 +15,8 @@ Characters can gift Chaste Blessings to their Allies to empower them. A Chaste B
 
 When these conditions are met, a Character can Bless for 1 AP. This can be done at any time, but it does come at a hefty price. The Amount of EP required to Level Up will be Permanently Increased per Blessing. There are Five Sacrifice Tiers that can be chosen. The Higher the Tier, the Greater both the Increase of EP for Future Levels and the Strength of the Blessing.
 
+Once a Blessing has been given, another one cannot be given until they have a Long Rest.
+
 The Blessing Strength is Equivalent to the Increase of EP. An already established Blessing can have its Strength Increased with Additional Sacrifice. A Blessing Strength cannot exceed 100.
 
 | Blessing Strength

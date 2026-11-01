@@ -6,6 +6,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Rule text | Question | The sheet now |
 |---|---|---|---|
+| Ethereal Beauty (Body) | "Both Living Plushie and Mundane will Double the Permanent Low HP." | With both, is it doubled once or twice (×4)? | Doubled once (an assumption, v0.5.25.0). |
 | Transformative Mech Suit: Mana Battery Limit (Soul Characteristics) | "MM Bonuses from Level Up can be used to increase their Mana Battery Limit." | How much does one Level Up add to the battery? | Its MM bonus: a level's "Mech Battery +50" choice adds 50 to the battery limit instead of their Mana Meter (+100 with Extra Extraordinary). |
 | Surgical Precision (Body · Mind) | "capable of inflicting Any Physical Status Effect at the Cost of Halving (Rounded Down) Spell Damage" | Is Spell Damage always halved, or only on a Spell where they choose to inflict a Physical Status Effect? | Only when they choose: a toggle (off by default) halves Spell Damage. Inflicting the Physical Status Effect is by hand. (User ruling, 2026-10-23, pending the author.) |
 | Reckless Desire (Body · Pussy) | "All Sexual Damage and Mana Loss, both Dealt and Received, from Sensitivity Rolls with her Pussy are Doubled" | Which Sensitivity Rolls count as "dealt with her Pussy"? | Received: her Pussy Sensitivity Rolls. Dealt: Lewd / Violate Rolls she makes with "Using body part: Pussy". |
@@ -80,6 +81,21 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Ruling |
 |---|---|
+| Telepathy: "Frequency Range Needed" | The Frequency Strength of the Wordless Connection must be inside the ability's range for it to work. 2026-11-01. |
+| Telepathy abilities: cost | No cost; toggled on and off freely, at will. 2026-11-01. |
+| Pain To Pleasure (new): the roll | Each Sadist makes a regular Sensitivity Roll. 2026-11-01. |
+| IP Ban | Removes one character from one Magical Bond they are in; they can be added again; no cost; the user must be a member of that Magical Bond. 2026-11-01. |
+| Antenna Adjustment | Changing the tier changes the Frequency Strength straight away. 2026-11-01. |
+| Empathy Sponge | The Protectee still rolls; the Empath takes the PP, the Mana loss and the Penalty Effects. 2026-11-01. |
+| Voodoo Ritual (Sinful, all Victims) | The same result applies to every other member, with no roll and no Resistance. 2026-11-01. |
+| Spiritual Dependence | A Provider pays at most their current Mana; the Benefactor covers the rest. 2026-11-01. |
+| Idol Theory | The shared Spells cost no extra upkeep. A Receiver who leaves the bond stops receiving them; the Spell itself doesn't end. 2026-11-01. |
+| Pain To Pleasure: All Damage | HP damage of any kind (Direct, True, from Spells or Status Effects); Sexual Damage doesn't count. 2026-11-01. |
+| Intimate Connection vs IP Ban | IP Ban can't remove a kissed (unbreakable) pair. 2026-11-01. |
+| Special Kiss | A 1 AP action on a Near ally, with no roll; not while Gagged or with the Mouth penetrated. 2026-11-01. |
+| Breaking free of a Magical Bond | One Resistance Roll per turn; the roll to beat equals the bond's Frequency Strength. 2026-11-01. |
+| Telepathy roles | One character can hold roles in several bonds, and the caster can change roles later (0 AP). 2026-11-01. |
+| AOE Magical Bonds | The caster groups the AOE's targets into one or more bonds of two or more members; a character can be in more than one bond. 2026-11-01. |
 | Protector with Dedicated Warrior: "in place of All Near Allies" | It reaches AOE / Omni rolls: stepping in takes the roll off every ally Near the Protector (not one the attacker is binding or penetrating), and the Protector takes one hit for every ally, each on the Main Body. 2026-11-01. |
 | Protector: Block | The Protector can Block (or otherwise defend against) the roll they stepped in for; it reaches them as an ordinary incoming roll on their Main Body. 2026-11-01. |
 | Protector: several Protectors | When more than one Protector can step in, the incoming roll offers one dropdown to choose which. 2026-11-01. |

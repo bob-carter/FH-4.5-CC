@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.5.24.0",
+  "version": "0.5.25.0",
   "changelog": [
+    {
+      "v": "0.5.25.0",
+      "date": "2026-11-01",
+      "notes": [
+        "Telepathy rebuilt for the 2026-11-01 rulebook, phase 1: Wordless Connection makes Magical Bonds with a Frequency Strength by tier (Minor 20 … Magnificent 100); Single-Target bonds the caster and the target, Omni bonds everyone (the caster can leave themselves out), AOE opens a dialog to group the targets into bonds.",
+        "A Telepathy card on the sheet: per bond, the caster switches the abilities on (free, only inside their Frequency Range) and picks their roles; members see their bonds. Break free (a Resistance Roll against the Frequency Strength, once per turn), IP Ban, Intimate Connection's Special Kiss (1 AP: unbreakable until the end of battle) and Antenna Adjustment (a tier picker on any Sustained Spell). The six abilities' effects come in phase 2.",
+        "Empathy Protection, Voodoo Protection, Voodoo Karma and Forced Bond are gone from the rulebook and the sheet; their bonds and Spells end in older saves.",
+        "Ethereal Beauty: Mundane doubles the Permanent Low HP too (new rule text)."
+      ]
+    },
     {
       "v": "0.5.24.0",
       "date": "2026-11-01",

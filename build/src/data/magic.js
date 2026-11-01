@@ -16,7 +16,7 @@ N("Overcharged","Lock On","Double Cast","Boom Expert","Omni-Directional","Rune T
 G("Manakinesis","Mana Manipulation",0);
 N("Mana Drip","Sharing Is Caring","Mana Aura","Fatigue","Mana Cocoon","Mana Loan","Magic Devour","Anti-Magic","Incorporeal","Shift Phase","Armory Creation","Phantom Armor");
 G("Telepathy","",0);
-N("Empathy Protection","Share","Voodoo Protection","Voodoo Karma","Wordless Connection","Pain To Pleasure","Forced Bond");
+N("Wordless Connection","Empathy Sponge","Share","Voodoo Ritual","Spiritual Dependence","Idol Theory","Pain To Pleasure","IP Ban","Intimate Connection","Antenna Adjustment");
 G("Telekinesis","",0);
 N("Unseen Hand","Hold","Push & Pull","Fling","Separate","Wall","Reinforced Protection");
 G("Magnokinesis","",0);

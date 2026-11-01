@@ -1,6 +1,23 @@
-Full check: current v0.5.24.0 against 425c5b3 (425c5b3)
-Goldens: 2423 / 2425 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
+Full check: current v0.5.25.0 against 0fe69df (0fe69df)
+Goldens: 2429 / 2431 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
 Interactions: 26 / 26 match
-Tables: identical (457 entries)
-Rules: 335 / 335 pass
-FAILED in 141 s
+Tables: 17 differences (457 entries)
+  ABIL Come Get Some: differs
+  ABIL Attack Order: differs
+  ABIL Ventriloquist: differs
+  SR Sticks & Stones: differs
+  SR High-Pitched Shriek: differs
+  SR Hypnotic Suggestion: differs
+  SR Honeyed Words: differs
+  SPELL_FX : key order differs
+  SPELL_FX Empathy Protection: missing
+  SPELL_FX Share: missing
+  SPELL_FX Voodoo Protection: missing
+  SPELL_FX Voodoo Karma: missing
+  SPELL_FX Wordless Connection: missing
+  SPELL_FX Pain To Pleasure: missing
+  SPELL_FX Forced Bond: missing
+  FX_DEFS : key order differs
+  FX_DEFS Wordless Connection: added
+Rules: 346 / 346 pass
+FAILED in 135 s

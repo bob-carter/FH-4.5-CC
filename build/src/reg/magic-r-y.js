@@ -418,9 +418,6 @@ REG("Shadowless", {
     return tabName(t) + " has no Shadow";
   }
 });
-REG("Share", {
-  spell: bondSpell("Share")
-});
 REG("Sharing Is Caring", {
   ability: {
     cost: { AP: 1 },
@@ -953,12 +950,6 @@ REG("Void", {
     note: "Can't move, target or Evade; can't be targeted from outside"
   })
 });
-REG("Voodoo Karma", {
-  spell: bondSpell("Voodoo Karma")
-});
-REG("Voodoo Protection", {
-  spell: bondSpell("Voodoo Protection")
-});
 // Wall: a Barrier Roll (Mana Barrier dice and modifiers) sets its HP; it takes Offensive Rolls in the character's stead, and only
 // Physical / Combat Spell damage wears it down. Mana Barrier Specialties work the Wall way (Elemental Absorption = Elemental Protection)
 const wallSpec = (st, n) => advHas(st, "Mana Barrier", A => (A.spec || []).includes(n));
@@ -1192,9 +1183,6 @@ REG("White Armoury", {
       return "Milk weapon from " + n + " MJ (damage & OD " + v + ")";
     }
   }
-});
-REG("Wordless Connection", {
-  spell: bondSpell("Wordless Connection")
 });
 REG("World Flow", {
   order: 5,

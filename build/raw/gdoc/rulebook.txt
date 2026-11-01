@@ -5023,7 +5023,7 @@ MR Bonus = Modifier x 2
 ~~~~
 Living Plushie
 
-So pokeable and soft! Default HP and MM are Doubled. The boons from their extra squishiness does come at the cost of nimbleness, Halving All Evasion Rolls (Rounded Down).
+So pokable and soft! Default +200 HP and +1000 MM. The boons from their extra squishiness does come at the cost of nimbleness, Halving All Evasion Rolls (Rounded Down).
 
 ~~~~
 Handicapped
@@ -5118,7 +5118,7 @@ Requires Dainty, Delicate, or Porcelain Doll
 
 More of an illusion than a real being. They seduce any who crosses their path, bending unfortunate souls to their will. A necessity due to their own frailty. The power of Enthrallment and Erokinesis in exchange for Permanent Low HP.
 
-Living Plushie will Double the Permanent Low HP.
+Both Living Plushie and Mundane will Double the Permanent Low HP.
 
 | Enthrallment Or Erokinesis Trait Bonus | Permanent HP
 
@@ -6008,7 +6008,7 @@ Hair [MP] : X/X
 
 Mana stored within their Hair does not affect the Dice Size of a Mana Powered Character for Rolling. The Mana capability of Hair can be increased with MM Upgrades from Level Ups. Doing so will, however, not increase their Main Mana Meter.
 
-Bald is incompatible with All Secondary Hair Characteristics and Mana Upgrades. The Amount of Mana that can be stored within Hair is not affected by Contrarian and Double Down.
+Bald is incompatible with All Secondary Hair Characteristics and Mana Upgrades. The Amount of Mana that can be stored within Hair is not affected by Contrarian, Double Down, or Mundane.
 
 Secondary
 
@@ -6161,11 +6161,11 @@ Their eyes shine with a spark of aspiration. They are strong, but the harshness 
 
 Incompatible with Jaded. Cannot be changed by the following:
 
-- True Shapshifter
+- True Shapeshifter
 - Consumables
 - Henshin A Go Go Baby!
 - Concoctions
-- False Shapshifter
+- False Shapeshifter
 
 ~~~~
 Jaded
@@ -6176,11 +6176,11 @@ Life is unfair and they know it. Their experience in this world has been less th
 
 Incompatible with Starry. Cannot be changed by the following:
 
-- True Shapshifter
+- True Shapeshifter
 - Consumables
 - Henshin A Go Go Baby!
 - Concoctions
-- False Shapshifter
+- False Shapeshifter
 
 ~~~~
 Heterochromia
@@ -6357,11 +6357,11 @@ Their throat has yet to be defiled. Once they have experienced what it means to 
 
 Incompatible with Popped Throat Barrier. Cannot be changed by the following:
 
-- True Shapshifter
+- True Shapeshifter
 - Consumables
 - Henshin A Go Go Baby!
 - Concoctions
-- False Shapshifter
+- False Shapeshifter
 
 ~~~~
 Popped Throat Barrier
@@ -6372,11 +6372,11 @@ There was a time when their gag reflex worked.
 
 Incompatible with Oral Innocence. Cannot be changed by the following:
 
-- True Shapshifter
+- True Shapeshifter
 - Consumables
 - Henshin A Go Go Baby!
 - Concoctions
-- False Shapshifter
+- False Shapeshifter
 
 ~~~~
 Lipstick Marking
@@ -6771,11 +6771,11 @@ Her Pussy is sealed shut and her Hymen is still intact. Once her Hymen is broken
 
 Incompatible with Deflowered. Cannot be changed by the following:
 
-- True Shapshifter
+- True Shapeshifter
 - Consumables
 - Henshin A Go Go Baby!
 - Concoctions
-- False Shapshifter
+- False Shapeshifter
 
 ~~~~
 Deflowered
@@ -6786,11 +6786,11 @@ Her Pussy has experienced the joys of womanhood.
 
 Incompatible with Untouched Flower. Cannot be changed by the following:
 
-- True Shapshifter
+- True Shapeshifter
 - Consumables
 - Henshin A Go Go Baby!
 - Concoctions
-- False Shapshifter
+- False Shapeshifter
 
 ~~~~
 Pussy Perfection
@@ -6990,7 +6990,7 @@ Dumptruck | Dummy thick. | +250 Max Mana Meter. +8 Ass Sensitivity Roll. -2 Evas
 
 Plump Rump | Begging to be smacked. | +125 Max Mana Meter. +6 Ass Sensitivity Roll.
 
-Cushioned Butt | Pretty pokeable. | N/A
+Cushioned Butt | Pretty pokable. | N/A
 
 Tiny Tushie | Not much to smack. | +2 to Evasion. +4 Ass Sensitivity Roll.
 
@@ -7041,11 +7041,11 @@ They have yet to know the sensation of having their Ass completely stuffed. Once
 
 Incompatible with Forbidden Pleasure. Cannot be changed by the following:
 
-- True Shapshifter
+- True Shapeshifter
 - Consumables
 - Henshin A Go Go Baby!
 - Concoctions
-- False Shapshifter
+- False Shapeshifter
 
 ~~~~
 Forbidden Pleasure
@@ -7056,11 +7056,11 @@ Why does their Ass feel so good!?
 
 Incompatible with Unstretched. Cannot be changed by the following:
 
-- True Shapshifter
+- True Shapeshifter
 - Consumables
 - Henshin A Go Go Baby!
 - Concoctions
-- False Shapshifter
+- False Shapeshifter
 
 ~~~~
 Mindless Fulfillment: Piledrive
@@ -10922,11 +10922,11 @@ Mundane
 
 The Character was born without any supernatural potential. Their MM and MR will always be at Zero. Neither Characteristics or Level Up Bonuses will grant or lose them any MM or MR. All HP and SP gained from Body Characteristics and Level Up Bonuses are Doubled.
 
-MM or MR Bonus and Penalties from Body Characteristics will instead affect their Resistance Rolls. Below is the Formula:
+MM or MR Bonuses and Penalties from Body Characteristics will instead affect their Resistance Rolls. Below is the Formula:
 
-MM ÷ 25 = Resistance Roll Bonus
+MM ÷ 25 = Resistance Roll Bonus (Rounded Down)
 
-MR ÷ 5 = Resistance Roll Bonus
+MR ÷ 5 = Resistance Roll Bonus (Rounded Down
 
 Incompatible with Extra Extraordinary. Bonuses gained are not affected by Contrarian or Double Down.
 
@@ -11029,6 +11029,7 @@ Their Unpowered State is quite limited. These limitations include:
 
 - The inability to utilize Mana or Spells.
 - Traits are Disabled.
+- Transformative Mech Suit Characters cannot switch to Full Mech Mode.
 
 Upon transforming into their Powered State, their limitations are removed. They will always start Battle in their Unpowered State and will need to Transform. The transformation itself requires 1 AP. Upon Transforming, All Penalties and HP Damage they received during Battle is Removed. This Transformation can only be done Once per Battle.
 
@@ -24610,43 +24611,31 @@ Removing Any Phantom Armor Pieces will permanently Destroy it. This also applies
 
 Telepathy
 
-Empathy Protection
-
-Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor
-
-The Caster can create a Magical Bond between Themselves and an Ally with a Single-Target Cast, Multiple Allies with an AOE Cast, or Themselves and All Allies with an Omni Cast to transfer the feelings of one onto the other. The Character or Characters designated as the Protectee will have all their Sensitivity Roll Results directed at the Character designated as the Protector.
-
-~~~~
-Share
-
-Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor
-
-The Caster can create a Magical Bond between Themselves and Another Character with a Single-Target Cast, Multiple Characters with an AOE Cast, or All Characters with an Omni Cast to allow all connected to be affected by any changes to each other. All Temporary Bonuses / Penalties and Status Effects will be automatically given to Any Character connected by this bond.
-
-~~~~
-Voodoo Protection
-
-Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor
-
-The Caster can create a Magical Bond between Themselves and an Ally with a Single-Target Cast, Multiple Allies with an AOE Cast, or Themselves and All Allies with an Omni Cast to transfer any Damage, Status Effects, and Roll Penalties inflicted on them to the one designated as the Protector. Damage done to them will transfer to the corresponding Body Part. If the Character does not possess that particular Body Part or it has 0 HP, the Damage will instead be transferred to their Main Body.
-
-Voodoo Protection will automatically end once the HP for All Protectors has been completely depleted. Cannot be used together with Voodoo Karma.
-
-~~~~
-Voodoo Karma
-
-Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor
-
-The Caster can create a Magical Bond between Themselves and Another Character with a Single-Target Cast, Multiple Characters with an AOE Cast, or All Characters with an Omni Cast to mirror any Damage, Status Effects, and Roll Penalties inflicted on one to the one designated as the Victim. Damage done to them will transfer to the corresponding Body Part. If the Victim does not possess that particular Body Part or it has 0 HP, the Damage will instead be transferred to their Main Body.
-
-Voodoo Karma does not prevent Damage, Status Effects, and Roll Penalties. Cannot be used together with Voodoo Protection.
-
-~~~~
 Wordless Connection
 
-Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor
+Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any
 
-The Caster can create a Magical Bond between Themselves and Another Character with a Single-Target Cast, Multiple Characters with an AOE Cast, or All Characters with an Omni Cast to effortlessly allow all connected to speak to each other with their thoughts. Allows the following to be used at Any Distance:
+This Magic establishes an intangible connection between Two or More Parties, creating a Magical Bond and allowing those connected to speak to each other with their thoughts. The Type of Magical Bond that can be established is Determined by the Target Range the Spell was Cast.
+
+Single-Target Caster and Target. AOE Two or More Targets. The Number of Characters with a Magical Bond and who is connected to who can be freely chosen. Onmi Everyone is connected to each other with a Magical Bond. The Caster can exclude themselves if they wish.
+
+Those who become part of a Magical Bond against their wishes can break free of the connection. They will need to make a Resistance Roll Equal or Greater than the Frequency Strength of the Telepathy Spell. The Frequency Strength is Determined by the Spell Tier.
+
+| Frequency Strength
+
+Minor | 20
+
+Moderate | 40
+
+Major | 60
+
+Monumental | 80
+
+Magnificent | 100
+
+The connection to a Magical Bond can also be unintentionally broken if the Character is Defeated.
+
+Allows the following to be used at Any Distance:
 
 - Sticks & Stones
 - Come Get Some
@@ -24668,24 +24657,85 @@ Because the words are transmitted directly into the minds of others, this makes 
 - Silence
 
 ~~~~
-Pain To Pleasure
+Empathy Sponge
 
-Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor
+Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond | Frequency Range Needed: 20~40
 
-Corruption Stage: Blemished Or Higher
+Take on the burden of their turbulent emotions. For Every Magical Bond created, the Caster must assign One Character the role of Empath. All Remaining Characters will be assigned the role of Protectee.
 
-The Caster can create a temporary Magical Bond between Themselves and Another Character with a Single-Target Cast, Multiple Characters with an AOE Cast, or All Characters with an Omni Cast. All Successful Attacks against the one designated as the Victim will force the Receiver they are Connected to to experience a strange sense of bliss and make a Non-Erotic Sensitivity Roll on their Next Turn. The Size of the Dice is Equivalent to the Potential Damage of the Attack.
+All PP Earned, Sexual Damage, and Penalties from Sensitivity Rolls meant for the Protectee will instead transfer to the Empath.
 
 ~~~~
-Forced Bond
+Share
 
-Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Minor
+Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond | Frequency Range Needed: 60~80
+
+Remember, sharing is caring. All Temporary Roll Modifications and Status Effects will be Automatically given to Connected All Characters.
+
+~~~~
+Voodoo Ritual
+
+Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond | Frequency Range Needed: 40~60
+
+For Every Magical Bond created, the Caster must assign One Character the role of a Protector or Vessel. All Remaining Characters will be assigned the role of Victim.
+
+If a Protector was assigned, Any Direct Damage inflicted on a Victim will be transferred to the Protector as True Damage. Inversely, if a Vessel was assigned, Any Direct Damage inflicted on them will be divided among All Victims as True Damage. The Vessel can freely decide how the Damage is distributed among the Victims.
+
+Damage is transferred to the Corresponding Body Part. If the Character does not possess the Corresponding Body Part or the Body Part has 0 HP, the Damage will instead be transferred to their Main Body.
 
 Corruption Stage: Sinful Or Higher
 
-The Caster can create a Magical Bond between Two or Multiple Characters, transferring the feelings of one onto the rest. Every time one is forced to make a Sensitivity Roll, all other Connected Characters will need to make a Resistance Roll. The Roll must be Equal or Greater than the Character who made the Sensitivity Roll.
+By assigning the role of Victim to All Characters, whenever a Character is forced to make a Sensitivity Roll, All Remaining Characters of that Magical Bond will be affected by the Result.
 
-Any Character who Fails their Roll will be inflicted with the same Mana Loss and Penalty Effects of that Sensitivity Roll on their Next Turn.
+~~~~
+Spiritual Dependence
+
+Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond | Frequency Range Needed: 40~80
+
+Off load the Cost. For Every Magical Bond created, the Caster must assign One Character the role of a Benefactor. All Remaining Characters will be assigned the role of Provider.
+
+All Costs of anything that requires Mana for the Benefactor can be taken from the Providers. The Benefactor can freely decide how much to take from each Provider they are connected to.
+
+~~~~
+Idol Theory
+
+Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond | Frequency Range Needed: 20~100
+
+Become an object of worship. For Every Magical Bond created, the Caster must assign One Character the role of an Idol. All Remaining Characters will be assigned the role of Receiver.
+
+All Sustained Spells the Idol is under the influence of will be shared with the Receivers of the Magical Bond.
+
+~~~~
+Pain To Pleasure
+
+Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond | Frequency Range Needed: 60~100
+
+Corruption Stage: Sinful Or Higher
+
+For Every Magical Bond created, the Caster must assign One Character the role of a Masochist. All Remaining Characters will be assigned the role of Sadist.
+
+All Damage against the one assigned as the Masochist will force the Sadists to experience a strange sense of bliss and make a Non-Erotic Sensitivity Roll on their Next Turn.
+
+~~~~
+IP Ban
+
+Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond
+
+Access denied. Temporarily cut off the connection of One Character from a Magical Bond.
+
+~~~~
+Intimate Connection
+
+Active | Cost: 1 AP | Requires Wordless Connection
+
+Establish an Unbreakable Magical Bond whenever you Cast Wordless Connection with a Special Kiss between Yourself and an Ally. Multiple Allies can be connected in this matter. Even if Wordless Connection itself is Canceled, the Magical Bond between all those who have been Kissed will remain until the End of Battle.
+
+~~~~
+Antenna Adjustment
+
+Active | Neutral Action | Metaphysical: Mind
+
+Change the Spell Tier of Any Sunstained Spell you are currently Casting without needing to Cancel it first.
 
 Telekinesis
 
@@ -28176,7 +28226,7 @@ The Transformation itself can persist beyond the Initial Battle. Even worse, if 
 
 Changes to HP are both to the Total Max Amount the Character can have at one time and their Current Amount.
 
-Characters with True Shapshifter, Amorphous Blob, and Animalistic are Immune. Can be undone with Anti-Magic.
+Characters with True Shapeshifter, Amorphous Blob, and Animalistic are Immune. Can be undone with Anti-Magic.
 
 ~~~~
 Idealized Form
@@ -30627,6 +30677,8 @@ Characters can gift Chaste Blessings to their Allies to empower them. A Chaste B
 - Target is not marked with the Curse Counterpart of the Blessing they wish to give.
 
 When these conditions are met, a Character can Bless for 1 AP. This can be done at any time, but it does come at a hefty price. The Amount of EP required to Level Up will be Permanently Increased per Blessing. There are Five Sacrifice Tiers that can be chosen. The Higher the Tier, the Greater both the Increase of EP for Future Levels and the Strength of the Blessing.
+
+Once a Blessing has been given, another one cannot be given until they have a Long Rest.
 
 The Blessing Strength is Equivalent to the Increase of EP. An already established Blessing can have its Strength Increased with Additional Sacrifice. A Blessing Strength cannot exceed 100.
 
