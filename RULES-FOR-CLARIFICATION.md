@@ -80,6 +80,9 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Ruling |
 |---|---|
+| Protector: Block | The Protector can Block (or otherwise defend against) the roll they stepped in for; it reaches them as an ordinary incoming roll on their Main Body. 2026-11-01. |
+| Protector: several Protectors | When more than one Protector can step in, the incoming roll offers one dropdown to choose which. 2026-11-01. |
+| Protector and Fulgur | A Fulgur-imbued roll can't be redirected by Protector (Fulgur ignores Protector). 2026-11-01. |
 | Power Armor Upgrade: "Every Roll … will Cost 5 Mana" | Every Offensive and Reactionary Roll the wearer makes (sent or not, defending included), not Sensitivity Rolls; Full Mech counts the same rolls. 2026-11-01. |
 | Power Armor Upgrade: battery Damage Negation | The battery bonus is added to that piece's armor Damage Negation result each time it negates. 2026-11-01. |
 | Power Armor Upgrade: backlash | The destroyed battery's DN bonus × the batteries equipped (the destroyed one counted), as True Damage to every other battery piece's CD on each part it covers; the destroyed battery is at 0 Mana until the piece is fixed. 2026-11-01. |

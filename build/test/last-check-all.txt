@@ -1,9 +1,6 @@
-Full check: current v0.5.21.0 against 4c769ff (4c769ff)
+Full check: current v0.5.22.0 against 6ecd879 (6ecd879)
 Goldens: 2423 / 2425 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
 Interactions: 26 / 26 match
-Tables: 3 differences (457 entries)
-  RX Magic Devour: differs
-  RX Transformative Mech Suit: differs
-  IMBUE Incendium: Pure: differs
-Rules: 331 / 331 pass
-FAILED in 157 s
+Tables: identical (457 entries)
+Rules: 333 / 333 pass
+FAILED in 145 s

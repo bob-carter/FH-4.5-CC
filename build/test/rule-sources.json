@@ -11821,5 +11821,29 @@
    "b": "Items",
    "q": "MM from Gemstone Items will be added to the overall Mana Battery Pool"
   }
+ ],
+ "protector.pick": [
+  {
+   "b": "Physical",
+   "q": "Can step in to receive Any Single-Target Offensive Rolls in place of an Near Ally. Any Damage received will be directed to their Main Body."
+  },
+  {
+   "b": "Physical",
+   "q": "Any Offensive Roll Targeting them can be redirected to one of their Arms / Tails / Tentacles / Legs (Battle Dancer) or an Equipped Item if it's an Attack Roll."
+  },
+  {
+   "r": "The Protector can Block the redirected roll; with several Protectors, the reaction gives the choice of which in a dropdown",
+   "d": "2026-11-01"
+  }
+ ],
+ "protector.fulgur": [
+  {
+   "b": "Magic",
+   "q": "- Protector"
+  },
+  {
+   "r": "A Fulgur-infused attack can't be redirected by Protector",
+   "d": "2026-11-01"
+  }
  ]
 }

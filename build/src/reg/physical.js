@@ -1560,11 +1560,13 @@ REG("Proper Cleaning", {
 REG("Protector", {
   order: 5,
   orders: { "aura.rxButtons": 5.01 },
-  // a Near ally can take a single-target roll for them (not against an opponent grappling / penetrating them)
+  // a Near ally can take a single-target roll for them (not against an opponent grappling / penetrating them, nor a
+  // Fulgur-imbued roll: Fulgur ignores Protector); several Protectors become one dropdown (specials.js rxButtons)
   aura: {
     rxButtons(t, o, st, p) {
       if (p.multi || !isAlly(t, st) || rangeBetween(st, t) !== "Near" || heldBy(st, p.fromId)) return;
-      return `<button class="sm" data-a="incMove" data-id="${p.id}" data-to="${TAB_ID(t)}" data-k="protect">${esc(tabName(t))} protects</button>`;
+      if ((p.imbue || []).some(n => /^Fulgur/.test(n))) return;
+      return { protect: t };
     }
   }
 });

@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.5.21.0",
+  "version": "0.5.22.0",
   "changelog": [
+    {
+      "v": "0.5.22.0",
+      "date": "2026-11-01",
+      "notes": [
+        "Protector: when more than one Protector can step in for an incoming roll, one dropdown picks which (one Protector keeps its button).",
+        "Protector can't redirect a Fulgur-imbued roll."
+      ]
+    },
     {
       "v": "0.5.21.0",
       "date": "2026-11-01",

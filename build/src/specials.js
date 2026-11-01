@@ -250,13 +250,15 @@ function rxButtons(p) {
       continue;
     b += `<button class="sm alt" data-a="incRx" data-id="${p.id}" data-n="${esc(n)}">${esc(r.label)}</button>`;
   }
-  // the records' buttons (Protector, Coward: a redirect to a Near ally, incMove)
-  return (
-    b +
-    regFire("rxButtons", ST, p)
-      .filter(x => typeof x === "string")
-      .join("")
-  );
+  // the records' buttons (Protector, Coward: a redirect to a Near ally, incMove); Protectors come back as {protect: tab},
+  // one button for one Protector, a dropdown to pick from several
+  const F = regFire("rxButtons", ST, p),
+    P = F.filter(x => x && x.protect).map(x => x.protect);
+  if (P.length === 1)
+    b += `<button class="sm" data-a="incMove" data-id="${p.id}" data-to="${TAB_ID(P[0])}" data-k="protect">${esc(tabName(P[0]))} protects</button>`;
+  else if (P.length > 1)
+    b += `<select class="sm" data-a="incMove" data-ev="change" data-id="${p.id}" data-k="protect"><option value="">Protector steps in…</option>${P.map(t => `<option value="${TAB_ID(t)}">${esc(tabName(t))}</option>`).join("")}</select>`;
+  return b + F.filter(x => typeof x === "string").join("");
 }
 function rxContest(p, k) {
   const R = ST.roll;
@@ -338,8 +340,10 @@ const SPEC_ACT = {
     commit();
   },
   incMove(el) {
+    const to = el.dataset.to || el.value;
+    if (!to) return;
     const p = takeIncoming(el.dataset.id);
-    const t = tabOf(el.dataset.to);
+    const t = tabOf(to);
     if (!p || !t) return;
     if (el.dataset.k === "coward" && auto("abilityCost")) {
       if (ST.cur.ap < 2) {
