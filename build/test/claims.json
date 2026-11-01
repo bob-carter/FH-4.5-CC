@@ -48382,20 +48382,20 @@
    "why": "contents list"
   },
   "Curses|Blessing Manifestation|Characters can gift Chaste Blessings to their Allies to empower them. A Chaste Blessing is a manifes": {
-   "s": "gap",
-   "why": "blessing a character as an action (Near, a Heroine / Distinguished / Villain bestower, no Curse Counterpart on them, 1 AP) isn't one: Blessings are added by hand"
+   "s": "text",
+   "why": "narrative (user decision 2026-11-01): blessing another character, its conditions (Near, a Heroine / Distinguished / Villain bestower, no Curse Counterpart, 1 AP) and one Blessing given per Long Rest are handled at the table; Blessings are added by hand on the receiver"
   },
   "Curses|Blessing Manifestation|- Target must be Near.": {
-   "s": "gap",
-   "why": "the conditions for blessing (see above)"
+   "s": "text",
+   "why": "narrative (user decision 2026-11-01): blessing another character, its conditions (Near, a Heroine / Distinguished / Villain bestower, no Curse Counterpart, 1 AP) and one Blessing given per Long Rest are handled at the table; Blessings are added by hand on the receiver"
   },
   "Curses|Blessing Manifestation|- The Character bestowing the Blessing must have the Heroine, Distinguished, or Villain Role.": {
-   "s": "gap",
-   "why": "the conditions for blessing (see above)"
+   "s": "text",
+   "why": "narrative (user decision 2026-11-01): blessing another character, its conditions (Near, a Heroine / Distinguished / Villain bestower, no Curse Counterpart, 1 AP) and one Blessing given per Long Rest are handled at the table; Blessings are added by hand on the receiver"
   },
   "Curses|Blessing Manifestation|- Target is not marked with the Curse Counterpart of the Blessing they wish to give.": {
-   "s": "gap",
-   "why": "the conditions for blessing (see above)"
+   "s": "text",
+   "why": "narrative (user decision 2026-11-01): blessing another character, its conditions (Near, a Heroine / Distinguished / Villain bestower, no Curse Counterpart, 1 AP) and one Blessing given per Long Rest are handled at the table; Blessings are added by hand on the receiver"
   },
   "Curses|Blessing Manifestation|When these conditions are met, a Character can Bless for 1 AP. This can be done at any time, but it ": {
    "s": "built",
@@ -48658,8 +48658,8 @@
    "where": "engine.js Mundane conversion (fl: rounded down)"
   },
   "Curses|Blessing Manifestation|Once a Blessing has been given, another one cannot be given until they have a Long Rest.": {
-   "s": "gap",
-   "why": "new in the 2026-11-01 rulebook: giving a Blessing isn't limited to once per Long Rest yet (the small rule-change version)"
+   "s": "text",
+   "why": "narrative (user decision 2026-11-01): blessing another character, its conditions (Near, a Heroine / Distinguished / Villain bestower, no Curse Counterpart, 1 AP) and one Blessing given per Long Rest are handled at the table; Blessings are added by hand on the receiver"
   },
   "Magic|Wordless Connection|Allows the following to be used at Any Distance:": {
    "s": "gap",
