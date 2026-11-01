@@ -6,7 +6,6 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Rule text | Question | The sheet now |
 |---|---|---|---|
-| Ethereal Beauty (Body) | "Both Living Plushie and Mundane will Double the Permanent Low HP." | With both, is it doubled once or twice (×4)? | Doubled once (an assumption, v0.5.25.0). |
 | Transformative Mech Suit: Mana Battery Limit (Soul Characteristics) | "MM Bonuses from Level Up can be used to increase their Mana Battery Limit." | How much does one Level Up add to the battery? | Its MM bonus: a level's "Mech Battery +50" choice adds 50 to the battery limit instead of their Mana Meter (+100 with Extra Extraordinary). |
 | Surgical Precision (Body · Mind) | "capable of inflicting Any Physical Status Effect at the Cost of Halving (Rounded Down) Spell Damage" | Is Spell Damage always halved, or only on a Spell where they choose to inflict a Physical Status Effect? | Only when they choose: a toggle (off by default) halves Spell Damage. Inflicting the Physical Status Effect is by hand. (User ruling, 2026-10-23, pending the author.) |
 | Reckless Desire (Body · Pussy) | "All Sexual Damage and Mana Loss, both Dealt and Received, from Sensitivity Rolls with her Pussy are Doubled" | Which Sensitivity Rolls count as "dealt with her Pussy"? | Received: her Pussy Sensitivity Rolls. Dealt: Lewd / Violate Rolls she makes with "Using body part: Pussy". |
@@ -86,6 +85,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Pain To Pleasure (new): the roll | Each Sadist makes a regular Sensitivity Roll. 2026-11-01. |
 | IP Ban | Removes one character from one Magical Bond they are in; they can be added again; no cost; the user must be a member of that Magical Bond. 2026-11-01. |
 | Antenna Adjustment | Changing the tier changes the Frequency Strength straight away. 2026-11-01. |
+| Ethereal Beauty: Living Plushie and Mundane | Each doubles the Permanent Low HP: with both it is doubled twice (×4). 2026-11-01. |
 | Empathy Sponge | The Protectee still rolls; the Empath takes the PP, the Mana loss and the Penalty Effects. 2026-11-01. |
 | Voodoo Ritual (Sinful, all Victims) | The same result applies to every other member, with no roll and no Resistance. 2026-11-01. |
 | Spiritual Dependence | A Provider pays at most their current Mana; the Benefactor covers the rest. 2026-11-01. |

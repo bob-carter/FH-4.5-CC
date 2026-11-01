@@ -1,6 +1,6 @@
-Full check: current v0.5.27.0 against a1baa09 (a1baa09)
-Goldens: 2427 / 2431 match; 4 differ: Body:Living Plushie|H (setup: state), Body:Living Plushie|E (setup: state), Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
+Full check: current v0.5.28.0 against 381e932 (381e932)
+Goldens: 2429 / 2431 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
 Interactions: 26 / 26 match
 Tables: identical (451 entries)
 Rules: 356 / 356 pass
-FAILED in 210 s
+FAILED in 189 s
