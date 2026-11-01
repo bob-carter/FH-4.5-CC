@@ -251,34 +251,14 @@
  },
  "Empathy Sponge": {
   "s": "partial",
-  "w": "switched on per bond in the Telepathy card (Frequency 20–40), with its role",
-  "m": "Move the Protectee's PP, Mana loss and Penalty Effects from Sensitivity Rolls to the Empath yourself (Telepathy phase 2 automates it)."
+  "w": "the Protectee's PP, Mana loss, Sexual Damage, Penalty Effects and Ahegao / Mindbreak / Surrender go to the Empath.",
+  "m": "An Orgasm's prompts (follow-up rolls, dropping items, PP −800) stay on the Protectee's sheet: apply them to the Empath yourself."
  },
- "Share": {
-  "s": "partial",
-  "w": "switched on per bond in the Telepathy card (Frequency 60–80), with its role",
-  "m": "Give the other members the temporary roll modifiers and Status Effects yourself (Telepathy phase 2 automates it)."
- },
- "Voodoo Ritual": {
-  "s": "partial",
-  "w": "switched on per bond in the Telepathy card (Frequency 40–60), with its role",
-  "m": "Move the Direct Damage as True Damage yourself (Protector, Vessel split, or everyone a Victim) (Telepathy phase 2 automates it)."
- },
- "Spiritual Dependence": {
-  "s": "partial",
-  "w": "switched on per bond in the Telepathy card (Frequency 40–80), with its role",
-  "m": "Take the Benefactor's Mana costs from the Providers yourself (Telepathy phase 2 automates it)."
- },
- "Idol Theory": {
-  "s": "partial",
-  "w": "switched on per bond in the Telepathy card (Frequency 20–100), with its role",
-  "m": "Copy the Idol's Sustained Spells to the Receivers yourself (Telepathy phase 2 automates it)."
- },
- "Pain To Pleasure": {
-  "s": "partial",
-  "w": "switched on per bond in the Telepathy card (Frequency 60–100, Sinful or higher), with its role",
-  "m": "Have each Sadist make a Non-Erotic Sensitivity Roll on their next turn when the Masochist takes damage (Telepathy phase 2 automates it)."
- },
+ "Share": null,
+ "Voodoo Ritual": null,
+ "Spiritual Dependence": null,
+ "Idol Theory": null,
+ "Pain To Pleasure": null,
  "Living Plushie": {
   "s": "partial",
   "w": "Evasion halved.",

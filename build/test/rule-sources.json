@@ -12011,5 +12011,97 @@
    "b": "Soul",
    "q": "Their MM and MR will always be at Zero."
   }
+ ],
+ "tp.share": [
+  {
+   "b": "Magic",
+   "q": "Remember, sharing is caring. All Temporary Roll Modifications and Status Effects will be Automatically given to Connected All Characters."
+  }
+ ],
+ "tp.idol": [
+  {
+   "b": "Magic",
+   "q": "Become an object of worship. For Every Magical Bond created, the Caster must assign One Character the role of an Idol. All Remaining Characters will be assigned the role of Receiver."
+  },
+  {
+   "b": "Magic",
+   "q": "All Sustained Spells the Idol is under the influence of will be shared with the Receivers of the Magical Bond."
+  },
+  {
+   "r": "Idol Theory: the shared Spells cost no extra upkeep; a Receiver who leaves the bond stops receiving them, and the Spell itself doesn't end (T4)",
+   "d": "2026-11-01"
+  }
+ ],
+ "tp.sponge": [
+  {
+   "b": "Magic",
+   "q": "Take on the burden of their turbulent emotions. For Every Magical Bond created, the Caster must assign One Character the role of Empath. All Remaining Characters will be assigned the role of Protectee."
+  },
+  {
+   "b": "Magic",
+   "q": "All PP Earned, Sexual Damage, and Penalties from Sensitivity Rolls meant for the Protectee will instead transfer to the Empath."
+  },
+  {
+   "r": "Empathy Sponge: the Protectee still rolls; the Empath takes the PP, the Mana loss and the Penalty Effects (T1)",
+   "d": "2026-11-01"
+  }
+ ],
+ "tp.voodooP": [
+  {
+   "b": "Magic",
+   "q": "For Every Magical Bond created, the Caster must assign One Character the role of a Protector or Vessel. All Remaining Characters will be assigned the role of Victim."
+  },
+  {
+   "b": "Magic",
+   "q": "If a Protector was assigned, Any Direct Damage inflicted on a Victim will be transferred to the Protector as True Damage."
+  },
+  {
+   "b": "Magic",
+   "q": "Damage is transferred to the Corresponding Body Part. If the Character does not possess the Corresponding Body Part or the Body Part has 0 HP, the Damage will instead be transferred to their Main Body."
+  }
+ ],
+ "tp.voodooV": [
+  {
+   "b": "Magic",
+   "q": "Inversely, if a Vessel was assigned, Any Direct Damage inflicted on them will be divided among All Victims as True Damage. The Vessel can freely decide how the Damage is distributed among the Victims."
+  }
+ ],
+ "tp.voodooS": [
+  {
+   "b": "Magic",
+   "q": "By assigning the role of Victim to All Characters, whenever a Character is forced to make a Sensitivity Roll, All Remaining Characters of that Magical Bond will be affected by the Result."
+  },
+  {
+   "r": "Voodoo Ritual with every member a Victim: the same result applies to every other member, with no roll and no Resistance (T2)",
+   "d": "2026-11-01"
+  }
+ ],
+ "tp.sd": [
+  {
+   "b": "Magic",
+   "q": "Off load the Cost. For Every Magical Bond created, the Caster must assign One Character the role of a Benefactor. All Remaining Characters will be assigned the role of Provider."
+  },
+  {
+   "b": "Magic",
+   "q": "All Costs of anything that requires Mana for the Benefactor can be taken from the Providers. The Benefactor can freely decide how much to take from each Provider they are connected to."
+  },
+  {
+   "r": "Spiritual Dependence: a Provider pays at most their current Mana; the Benefactor covers the rest (T3)",
+   "d": "2026-11-01"
+  }
+ ],
+ "tp.pain": [
+  {
+   "b": "Magic",
+   "q": "For Every Magical Bond created, the Caster must assign One Character the role of a Masochist. All Remaining Characters will be assigned the role of Sadist."
+  },
+  {
+   "b": "Magic",
+   "q": "All Damage against the one assigned as the Masochist will force the Sadists to experience a strange sense of bliss and make a Non-Erotic Sensitivity Roll on their Next Turn."
+  },
+  {
+   "r": "Pain To Pleasure: each Sadist makes a regular Sensitivity Roll (ruling 3); All Damage is HP damage of any kind, Sexual Damage doesn't count (T5)",
+   "d": "2026-11-01"
+  }
  ]
 }

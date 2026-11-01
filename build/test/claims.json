@@ -48697,58 +48697,6 @@
    "s": "built",
    "where": "reg/telepathy.js TP_ABIL: switched on per bond while the Frequency Strength is 60–100, at Corruption Stage Sinful or higher"
   },
-  "Magic|Empathy Sponge|Take on the burden of their turbulent emotions. For Every Magical Bond created, the Caster must assi": {
-   "s": "gap",
-   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
-  },
-  "Magic|Empathy Sponge|All PP Earned, Sexual Damage, and Penalties from Sensitivity Rolls meant for the Protectee will inst": {
-   "s": "gap",
-   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
-  },
-  "Magic|Share|Remember, sharing is caring. All Temporary Roll Modifications and Status Effects will be Automatical": {
-   "s": "gap",
-   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
-  },
-  "Magic|Voodoo Ritual|For Every Magical Bond created, the Caster must assign One Character the role of a Protector or Vess": {
-   "s": "gap",
-   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
-  },
-  "Magic|Voodoo Ritual|If a Protector was assigned, Any Direct Damage inflicted on a Victim will be transferred to the Prot": {
-   "s": "gap",
-   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
-  },
-  "Magic|Voodoo Ritual|Damage is transferred to the Corresponding Body Part. If the Character does not possess the Correspo": {
-   "s": "gap",
-   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
-  },
-  "Magic|Corruption Stage: Sinful Or Higher|By assigning the role of Victim to All Characters, whenever a Character is forced to make a Sensitiv": {
-   "s": "gap",
-   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
-  },
-  "Magic|Spiritual Dependence|Off load the Cost. For Every Magical Bond created, the Caster must assign One Character the role of ": {
-   "s": "gap",
-   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
-  },
-  "Magic|Spiritual Dependence|All Costs of anything that requires Mana for the Benefactor can be taken from the Providers. The Ben": {
-   "s": "gap",
-   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
-  },
-  "Magic|Idol Theory|Become an object of worship. For Every Magical Bond created, the Caster must assign One Character th": {
-   "s": "gap",
-   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
-  },
-  "Magic|Idol Theory|All Sustained Spells the Idol is under the influence of will be shared with the Receivers of the Mag": {
-   "s": "gap",
-   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
-  },
-  "Magic|Corruption Stage: Sinful Or Higher|For Every Magical Bond created, the Caster must assign One Character the role of a Masochist. All Re": {
-   "s": "gap",
-   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
-  },
-  "Magic|Corruption Stage: Sinful Or Higher|All Damage against the one assigned as the Masochist will force the Sadists to experience a strange ": {
-   "s": "gap",
-   "why": "Telepathy phase 2 (TELEPATHY-PROPOSAL.md): the ability can be switched on per bond, with its role, but does nothing yet"
-  },
   "Magic|Baleful Transformation|Characters with True Shapeshifter, Amorphous Blob, and Animalistic are Immune. Can be undone with An": {
    "s": "built",
    "where": "entry Baleful Transformation (its data / registry record)"

@@ -86,7 +86,6 @@ function tpSweep() {
   if ((ENC.bonds || []).some(b => b.kind !== "Intertwined Stars"))
     ENC.bonds = ENC.bonds.filter(b => b.kind === "Intertwined Stars");
   TABS.forEach(t => {
-    if ("ptp" in t.cur) delete t.cur.ptp;
     if ("fbond" in t.cur) delete t.cur.fbond;
     // a Wordless Connection cast without its bonds (an older save, or castFx alone) gets them now
     (t.cur.sustain || [])
@@ -269,6 +268,22 @@ function telepathyHTML() {
               `<select class="sm" data-a="tpBan" data-ev="change" data-l="${x.id}" data-b="${b.id}" style="width:auto"><option value="">IP Ban…</option>${T.map(id => `<option value="${esc(id)}">${esc(tabName(tabOf(id)))}</option>`).join("")}</select>`
             );
         }
+        if (tpOnIn(x, b, "Spiritual Dependence") && b.roles["Spiritual Dependence"] === me) {
+          const P = b.members.filter(id => id !== me && tabOf(id));
+          acts.push(
+            `<label class="inline small"><input type="checkbox" data-a="tpDraw" data-ev="change" ${ST.cur.draw === "bond" ? "checked" : ""}> Draw Mana from my Providers</label>` +
+              P.map(
+                id =>
+                  `<label class="inline small">${esc(tabName(tabOf(id)))} pays <input type="number" class="n s" min="0" max="100" data-a="tpPct" data-ev="change" data-l="${x.id}" data-b="${b.id}" data-m="${esc(id)}" value="${((b.sdPct || {})[id] ?? 0) | 0}">% <span class="tiny muted">(has ${tabOf(id).cur.mm | 0})</span></label>`
+              ).join("")
+          );
+        }
+        if ((b.split || []).length && b.roles["Voodoo Ritual"] === me)
+          b.split.forEach(s =>
+            acts.push(
+              `<button class="sm primary" data-a="tpSplit" data-l="${x.id}" data-b="${b.id}" data-s="${s.id}">Voodoo Ritual: divide ${s.d} Damage among the Victims</button>`
+            )
+          );
         if (mine && kiss && !x.kept) {
           const T = b.members.filter(id => {
             const t = tabOf(id);
@@ -291,6 +306,302 @@ const tpEl = el => {
   return { L, b: tpBond(L, el.dataset.b) };
 };
 
+// ======================= TELEPATHY phase 2: what the abilities do =======================
+// an ability works in a bond while it is on and its Frequency Range / Corruption Stage holds (tpAbilWhy)
+const tpOnIn = (L, b, ab) =>
+  !!b.on[ab] &&
+  !tpAbilWhy(
+    L,
+    TP_ABIL.find(a => a[0] === ab)
+  );
+// the bonds st is in where the ability works
+const tpWith = (st, ab) => tpBondsOf(st).filter(({ L, b }) => tpOnIn(L, b, ab));
+// the other members of those bonds (Share: everyone connected)
+const tpMates = (st, ab) =>
+  [...new Set(tpWith(st, ab).flatMap(({ b }) => b.members.filter(m => m !== TAB_ID(st))))].map(tabOf).filter(Boolean);
+const tpTotalHP = st => {
+  const c = computeFor(st);
+  return c.parts.reduce((a, p) => a + Math.max(0, c.hpOf(p.n)), 0);
+};
+const tpMainPart = (c, part) =>
+  c.parts.some(x => x.n === part) && c.hpOf(part) > 0
+    ? part
+    : c.parts.some(x => x.n === "Main Body")
+      ? "Main Body"
+      : "Head";
+// a Status Effect given to another character (Share), as addStatus does for ST
+let TP_SHARING = 0;
+function tpGiveStatus(t, n) {
+  if (t.status.some(s => s.name === n) || immuneTo(t, n)) return false;
+  t.status.push({ name: n, turns: STATUS[n] && STATUS[n].turns != null ? STATUS[n].turns : null });
+  statusHook(t, n);
+  return true;
+}
+
+// ---- Sensitivity Rolls: what one roll did to the roller (PP gained, Mana lost, Sexual Damage, its Penalty Effects and
+// Status Effects), measured around the roll. Empathy Sponge moves it to the Empath; Voodoo Ritual with every member a
+// Victim (Sinful or higher) gives the same result to every other member (ruling T2: no roll, no Resistance)
+const TP_SENS = [];
+const TP_SENS_ST = ["Ahegao", "Mindbreak", "Surrender"];
+function tpSensDelta(st, s) {
+  const c = computeFor(st),
+    hp = {};
+  c.parts.forEach(p => {
+    const d = (s.hp[p.n] ?? c.hpOf(p.n)) - c.hpOf(p.n);
+    if (d > 0) hp[p.n] = d;
+  });
+  return {
+    pp: Math.max(0, (st.cur.pp | 0) - s.pp),
+    mm: Math.max(0, s.mm - (st.cur.mm | 0)),
+    hp,
+    temps: fxList(st).filter(e => e.fromSens && !s.temps.includes(e.id)),
+    status: st.status.filter(x => TP_SENS_ST.includes(x.name) && !s.status.includes(x.name)).map(x => x.name)
+  };
+}
+const tpSensAny = D => D.pp || D.mm || Object.keys(D.hp).length || D.temps.length || D.status.length;
+function tpSensGive(t, D) {
+  const c = computeFor(t),
+    out = [];
+  if (D.pp) {
+    t.cur.pp = Math.min(c.ppMax, (t.cur.pp | 0) + D.pp);
+    out.push("+" + D.pp + " PP");
+  }
+  if (D.mm) {
+    t.cur.mm = Math.max(0, (t.cur.mm | 0) - D.mm);
+    out.push("Mana −" + D.mm);
+  }
+  const h = Object.values(D.hp).reduce((a, v) => a + v, 0);
+  if (h) {
+    const mp = c.parts.some(p => p.n === "Main Body") ? "Main Body" : "Head";
+    t.hp[mp] = Math.max(0, c.hpOf(mp) - h);
+    out.push(mp + " −" + h + " HP");
+  }
+  D.temps.forEach(e => t.temps.push(Object.assign({}, e, { id: uid() })));
+  if (D.temps.length) out.push(D.temps.map(e => e.name).join(", "));
+  D.status.forEach(n => tpGiveStatus(t, n) && out.push(n));
+  return out.join(", ");
+}
+function tpSensTake(st, s, D) {
+  st.cur.pp = (st.cur.pp | 0) - D.pp;
+  st.cur.mm = (st.cur.mm | 0) + D.mm;
+  for (const p in D.hp) st.hp[p] = s.hp[p];
+  st.temps = fxList(st).filter(e => !D.temps.includes(e));
+  st.status = st.status.filter(x => !D.status.includes(x.name));
+}
+function tpSensPre(st) {
+  if (!telepathic(st)) return void TP_SENS.push({ st, skip: 1 });
+  const c = computeFor(st);
+  TP_SENS.push({
+    st,
+    pp: st.cur.pp | 0,
+    mm: st.cur.mm | 0,
+    hp: Object.fromEntries(c.parts.map(p => [p.n, c.hpOf(p.n)])),
+    temps: fxList(st).map(e => e.id),
+    status: st.status.map(x => x.name)
+  });
+}
+function tpSensPost(st) {
+  const s = TP_SENS.pop();
+  if (!s || s.st !== st) {
+    if (s) TP_SENS.push(s);
+    return;
+  }
+  if (s.skip) return;
+  // Pain To Pleasure counts HP damage, not Sexual Damage: the Masochist's HP after the roll is the new mark
+  tpWith(st, "Pain To Pleasure").forEach(({ b }) => {
+    if (b.roles["Pain To Pleasure"] === TAB_ID(st)) b.ptpHP = tpTotalHP(st);
+  });
+  const D = tpSensDelta(st, s);
+  if (!tpSensAny(D)) return;
+  const sp = tpWith(st, "Empathy Sponge")
+    .map(({ b }) => b.roles["Empathy Sponge"])
+    .find(id => id && id !== TAB_ID(st));
+  const E = sp && tabOf(sp);
+  if (E) {
+    tpSensTake(st, s, D);
+    log("Empathy Sponge", tabName(E) + " takes it: " + tpSensGive(E, D));
+    tpNote(E, "Empathy Sponge", "From " + tabName(st) + "'s Sensitivity Roll");
+  }
+  const V = tpWith(st, "Voodoo Ritual").filter(({ b }) => b.kinds["Voodoo Ritual"] === "Victims");
+  const T = [...new Set(V.flatMap(({ b }) => b.members.filter(m => m !== TAB_ID(st))))].map(tabOf).filter(Boolean);
+  if (T.length)
+    log(
+      "Voodoo Ritual",
+      "Every Victim is affected: " + T.map(t => tabName(t) + " " + (tpSensGive(t, D) || "nothing")).join(" · ")
+    );
+}
+
+// ---- Voodoo Ritual: Direct Damage on an accepted hit (ST = the one hit). Protector: a Victim's goes to the Protector as True
+// Damage; Vessel: the Vessel's is divided among the Victims as True Damage, as the Vessel decides (a split waiting on the card)
+function tpVoodoo(r, p, part) {
+  if (!(r.d > 0)) return r;
+  const me = TAB_ID(ST);
+  for (const { b } of tpWith(ST, "Voodoo Ritual")) {
+    const k = b.kinds["Voodoo Ritual"] || "Protector",
+      who = b.roles["Voodoo Ritual"];
+    if (k === "Protector" && who !== me) {
+      const P = tabOf(who);
+      if (!P) continue;
+      const pc = computeFor(P),
+        pp = tpMainPart(pc, part);
+      P.hp[pp] = Math.max(0, pc.hpOf(pp) - r.d);
+      tpNote(P, "Voodoo Ritual", "Took " + r.d + " True Damage (" + pp + ") for " + tabName(ST));
+      return {
+        d: 0,
+        txt: r.txt + " · Voodoo Ritual: " + tabName(P) + " takes it as True Damage (" + pp + " −" + r.d + ")"
+      };
+    }
+    if (k === "Vessel" && who === me) {
+      const V = b.members.filter(m => m !== me && tabOf(m));
+      if (!V.length) continue;
+      (b.split = b.split || []).push({ id: uid(), d: r.d, part });
+      return { d: 0, txt: r.txt + " · Voodoo Ritual: " + r.d + " to divide among the Victims (Telepathy card)" };
+    }
+  }
+  return r;
+}
+// the Vessel's split: one number per Victim, adding up to the damage
+function vesselDialog(lid, bid, sid) {
+  const L = tpLink(lid),
+    b = tpBond(L, bid),
+    s = b && (b.split || []).find(x => x.id === sid);
+  if (!s) return;
+  const V = b.members.filter(m => m !== b.roles["Voodoo Ritual"] && tabOf(m));
+  const even = V.map((m, i) => fl(s.d / V.length) + (i < s.d % V.length ? 1 : 0));
+  const m = $("#modal");
+  m.innerHTML = `<div class="box" role="dialog" aria-modal="true" style="max-width:420px"><h3 style="margin-top:0">Voodoo Ritual</h3><p class="small muted">Divide ${s.d} Direct Damage (${esc(s.part)}) among the Victims as True Damage, on the same body part (the Main Body when they lack it or it is at 0 HP).</p>${V.map((id, i) => `<div class="flex small" style="margin-top:4px"><span style="min-width:120px">${esc(tabName(tabOf(id)))}</span><input type="number" class="n s" min="0" data-vs="${esc(id)}" value="${even[i]}"></div>`).join("")}<div id="vsSum" class="small" style="margin-top:6px"></div><div class="flex" style="margin-top:12px"><button id="vsNo" style="margin-left:auto">Later</button><button class="primary" id="vsOk">OK</button></div></div>`;
+  const ins = [...m.querySelectorAll("[data-vs]")];
+  const upd = () => {
+    const t = ins.reduce((a, x) => a + Math.max(0, x.value | 0), 0);
+    $("#vsSum").textContent = "Total " + t + " of " + s.d + (t !== s.d ? ": it must add up to " + s.d : "");
+    $("#vsOk").disabled = t !== s.d;
+  };
+  ins.forEach(x => (x.oninput = upd));
+  upd();
+  $("#vsNo").onclick = ev => {
+    ev.stopPropagation();
+    m.hidden = true;
+    m.innerHTML = "";
+  };
+  $("#vsOk").onclick = ev => {
+    ev.stopPropagation();
+    const parts = ins.map(x => [x.dataset.vs, Math.max(0, x.value | 0)]);
+    if (parts.reduce((a, x) => a + x[1], 0) !== s.d) return;
+    tpVesselApply(b, s, parts);
+    m.hidden = true;
+    m.innerHTML = "";
+    commit();
+  };
+  m.hidden = false;
+}
+function tpVesselApply(b, s, parts) {
+  b.split = b.split.filter(x => x !== s);
+  const out = parts
+    .filter(([, d]) => d > 0)
+    .map(([id, d]) => {
+      const t = tabOf(id);
+      if (!t) return "";
+      const c = computeFor(t),
+        pp = tpMainPart(c, s.part);
+      t.hp[pp] = Math.max(0, c.hpOf(pp) - d);
+      tpNote(t, "Voodoo Ritual", "Took " + d + " True Damage (" + pp + ") for the Vessel");
+      return tabName(t) + " " + pp + " −" + d;
+    })
+    .filter(Boolean);
+  log("Voodoo Ritual", "The Vessel's " + s.d + " Damage divided: " + out.join(" · "));
+}
+
+// ---- Spiritual Dependence: the Benefactor's Mana costs are taken from the Providers, by the share the Benefactor gives each
+// (b.sdPct: percent of every cost, at most what the Provider has: ruling T3); the Benefactor pays the rest. A Draw source
+// (more.js drawSrc kind "bond")
+function tpProviders(st) {
+  const L = [];
+  tpWith(st, "Spiritual Dependence").forEach(({ b }) => {
+    if (b.roles["Spiritual Dependence"] !== TAB_ID(st)) return;
+    b.members
+      .filter(m => m !== TAB_ID(st))
+      .forEach(m => {
+        const t = tabOf(m),
+          pc = ((b.sdPct || {})[m] ?? 0) | 0;
+        if (t && pc > 0 && !L.some(x => x.t === t)) L.push({ t, pc });
+      });
+  });
+  return L;
+}
+const tpProvMM = st => tpProviders(st).reduce((a, x) => a + Math.max(0, x.t.cur.mm | 0), 0);
+// pay n from the Providers: what they paid
+function tpProvPay(st, n) {
+  let paid = 0;
+  const out = [];
+  tpProviders(st).forEach(({ t, pc }) => {
+    const v = Math.min(Math.max(0, t.cur.mm | 0), fl((n * Math.min(100, pc)) / 100), n - paid);
+    if (v <= 0) return;
+    t.cur.mm -= v;
+    paid += v;
+    out.push(tabName(t) + " " + v);
+    tpNote(t, "Spiritual Dependence", "Paid " + v + " Mana for " + tabName(st));
+  });
+  if (out.length) tpNote(st, "Spiritual Dependence", "Mana from the Providers: " + out.join(", "));
+  return paid;
+}
+
+// ---- Idol Theory: the Sustained Spells on the Idol are copied to the Receivers (no extra upkeep: the copy keeps the Spell's
+// sustain link, so it ends with it); a Receiver who leaves the bond, or the ability switched off, takes their copies away
+function tpIdolSync() {
+  const want = new Map();
+  tpLinks().forEach(L =>
+    L.bonds.forEach(b => {
+      if (!tpOnIn(L, b, "Idol Theory")) return;
+      const I = tabOf(b.roles["Idol Theory"]);
+      if (!I) return;
+      const E = fxList(I).filter(e => e.sus && e.sus.link !== L.sus && !e.idol);
+      b.members.filter(m => m !== TAB_ID(I)).forEach(m => E.forEach(e => want.set(m + "|" + e.id, { m, e, b, I })));
+    })
+  );
+  TABS.forEach(t => {
+    if ((t.temps || []).some(x => x.idol && !want.has(TAB_ID(t) + "|" + x.idol.e)))
+      t.temps = t.temps.filter(x => !(x.idol && !want.has(TAB_ID(t) + "|" + x.idol.e)));
+  });
+  want.forEach(({ m, e, b, I }) => {
+    const t = tabOf(m);
+    if (!t || fxList(t).some(x => x.idol && x.idol.e === e.id)) return;
+    const c = JSON.parse(JSON.stringify(e));
+    delete c.id;
+    c.idol = { e: e.id, b: b.id, from: TAB_ID(I) };
+    c.src = (e.src || "") + " · Idol Theory (" + tabName(I) + ")";
+    addEffect(t, c);
+  });
+}
+
+// ---- Pain To Pleasure: HP damage of any kind to the Masochist (ruling T5; the Sexual Damage of a Sensitivity Roll doesn't count)
+// gives each Sadist a regular Non-Erotic Sensitivity Roll on their next turn (ruling 3; cur.ptp counts them)
+function tpPainSync() {
+  tpLinks().forEach(L =>
+    L.bonds.forEach(b => {
+      if (!tpOnIn(L, b, "Pain To Pleasure")) {
+        if ("ptpHP" in b) delete b.ptpHP;
+        return;
+      }
+      const M = tabOf(b.roles["Pain To Pleasure"]);
+      if (!M) return;
+      const hp = tpTotalHP(M);
+      if (b.ptpHP != null && hp < b.ptpHP) {
+        const S = b.members
+          .filter(m => m !== TAB_ID(M))
+          .map(tabOf)
+          .filter(Boolean);
+        S.forEach(t => (t.cur.ptp = (Array.isArray(t.cur.ptp) ? t.cur.ptp.length : t.cur.ptp | 0) + 1));
+        tpNote(
+          M,
+          "Pain To Pleasure",
+          "Damaged: " + S.map(tabName).join(", ") + " make a Non-Erotic Sensitivity Roll next turn"
+        );
+      }
+      b.ptpHP = hp;
+    })
+  );
+}
+
 REG("Wordless Connection", {
   order: 20,
   // each target the Spell reaches (castFx: immune characters are left out); the bonds are made after the cast (spellCast)
@@ -303,10 +614,39 @@ REG("Wordless Connection", {
     const s = (st.cur.sustain || []).filter(x => x.name === name).pop();
     if (s && !tpLinks().some(L => L.sus === s.link)) log("Wordless Connection", tpCast(st, s));
   },
+  orders: { "always.damaged": 20.05, "always.turnStart": 20.22 },
   commit() {
     tpSweep();
+    tpIdolSync();
+    tpPainSync();
   },
   always: {
+    sensPre(st) {
+      tpSensPre(st);
+    },
+    sensPost(st) {
+      tpSensPost(st);
+    },
+    damaged(st, r, p, part) {
+      return tpVoodoo(r, p, part);
+    },
+    // Share: a Status Effect on one member is given to the others
+    statusAdded(st, n) {
+      if (TP_SHARING || !telepathic(st)) return;
+      TP_SHARING++;
+      try {
+        tpMates(st, "Share").forEach(t => tpGiveStatus(t, n));
+      } finally {
+        TP_SHARING--;
+      }
+    },
+    // Pain To Pleasure: the Sadist's Non-Erotic Sensitivity Rolls, one per time the Masochist was damaged
+    turnStart(st, notes) {
+      const n = Array.isArray(st.cur.ptp) ? st.cur.ptp.length : st.cur.ptp | 0;
+      if (!("ptp" in st.cur)) return;
+      delete st.cur.ptp;
+      for (let i = 0; i < n; i++) notes.push("Pain To Pleasure: " + sensAs(st, "NE", 0, "Pain To Pleasure"));
+    },
     // the kissed bonds last until the end of battle
     battleEnd(st) {
       tpLinks().forEach(L => L.bonds.forEach(b => (b.firm = (b.firm || []).filter(m => m !== TAB_ID(st)))));
@@ -314,6 +654,24 @@ REG("Wordless Connection", {
     }
   },
   actions: {
+    tpSplit(el) {
+      vesselDialog(el.dataset.l, el.dataset.b, el.dataset.s);
+    },
+    tpDraw(el) {
+      if (el.checked) ST.cur.draw = "bond";
+      else if (ST.cur.draw === "bond") delete ST.cur.draw;
+      log(
+        "Spiritual Dependence",
+        el.checked ? "Mana costs are taken from the Providers first" : "Mana costs are paid alone again"
+      );
+      commit();
+    },
+    tpPct(el) {
+      const { b } = tpEl(el);
+      if (!b || b.roles["Spiritual Dependence"] !== TAB_ID(ST) || !b.members.includes(el.dataset.m)) return;
+      (b.sdPct = b.sdPct || {})[el.dataset.m] = clamp(el.value | 0, 0, 100);
+      commit();
+    },
     tpEdit(el) {
       bondDialog(el.dataset.l);
     },

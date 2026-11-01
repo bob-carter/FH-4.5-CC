@@ -297,8 +297,8 @@ const bondSpell = k => t => {
     (role ? " (" + (role === "Protector" ? tabName(ST) : tabName(t)) + " is the " + role + ")" : "")
   );
 };
-// Share: effects and Status Effects spread to everyone bonded (no bond of this kind since the 2026-11-01 rulebook: Share is
-// now a Wordless Connection ability, reg/telepathy.js; phase 2 moves this onto ENC.links)
+// Share (a Wordless Connection ability, reg/telepathy.js): a temporary roll modification added to one member is given to the
+// others in the bonds where Share works (not a Sustained Spell's effect: Idol Theory shares those); Status Effects: statusAdded
 {
   const ae = addEffect;
   addEffect = function (st, e) {
@@ -308,14 +308,15 @@ const bondSpell = k => t => {
       !e._shared &&
       st &&
       st.temps &&
-      !/^(Share|Empathy|Voodoo|Wordless|Pain To|Forced Bond|Intertwined)/.test(e.name || "")
+      !e.sus &&
+      !e.idol &&
+      e.mods &&
+      Object.keys(e.mods).length &&
+      !/^(Wordless|Intertwined)/.test(e.name || "") &&
+      telepathic(st)
     )
-      bondsOf(st, "Share").forEach(b =>
-        b.members
-          .filter(m => m !== TAB_ID(st))
-          .map(tabOf)
-          .filter(Boolean)
-          .forEach(t => ae(t, Object.assign({}, e, { _shared: 1, id: undefined, src: (e.src || "") + " (Share)" })))
+      tpMates(st, "Share").forEach(t =>
+        ae(t, Object.assign({}, e, { _shared: 1, id: undefined, src: (e.src || "") + " (Share)" }))
       );
     return r;
   };
@@ -1149,15 +1150,18 @@ function drawSrc(st) {
     return m && mechBat(st) > 0 ? { kind: "mech", o: m, st } : null;
   } // Transformative Mech Suit's Internal Battery (reg/tech.js)
   if (d === "pa") return paOn(st) && paPowMM(st) > 0 ? { kind: "pa", st } : null; // Power Armor's batteries (or its Special Gemstone)
+  if (d === "bond") return tpProvMM(st) > 0 ? { kind: "bond", st } : null; // Spiritual Dependence's Providers (reg/telepathy.js)
   const o = (st.items || []).find(x => x.id === d);
   return o && itemActive(o) && gemCap(st, o) > 0 ? { kind: "item", o, st } : null;
 }
 const srcMM = s =>
-  s.kind === "mech"
-    ? mechBat(s.st)
-    : s.kind === "pa"
-      ? paPowMM(s.st)
-      : Math.max(0, (s.kind === "host" ? s.g.A.mm : s.o.gemMM) | 0);
+  s.kind === "bond"
+    ? tpProvMM(s.st)
+    : s.kind === "mech"
+      ? mechBat(s.st)
+      : s.kind === "pa"
+        ? paPowMM(s.st)
+        : Math.max(0, (s.kind === "host" ? s.g.A.mm : s.o.gemMM) | 0);
 // a Draw source's limit, and setting its Mana
 const srcCap = s =>
   s.kind === "mech"
@@ -1222,7 +1226,8 @@ function manaSpend(st, n) {
   if (infMana(st)) return;
   const s = drawSrc(st);
   let left = n;
-  if (s) {
+  if (s && s.kind === "bond") left -= tpProvPay(s.st, n);
+  else if (s) {
     const t = Math.min(srcMM(s), n);
     if (s.kind === "host") s.g.A.mm = srcMM(s) - t;
     else if (s.kind === "mech") mechBatSet(s.st, srcMM(s) - t);
