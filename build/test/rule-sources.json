@@ -11845,5 +11845,28 @@
    "r": "A Fulgur-infused attack can't be redirected by Protector",
    "d": "2026-11-01"
   }
+ ],
+ "dw.protector": [
+  {
+   "b": "Soul",
+   "q": "Protector | Can step in to receive an Offensive Roll in place of All Near Allies."
+  },
+  {
+   "b": "Physical",
+   "q": "Can step in to receive Any Single-Target Offensive Rolls in place of an Near Ally. Any Damage received will be directed to their Main Body."
+  },
+  {
+   "a": "\"All Near Allies\" read as: an AOE / Omni roll too, taken off every ally Near the Protector (not one held by that attacker), the Protector receiving it once on the Main Body"
+  }
+ ],
+ "dw.coward": [
+  {
+   "b": "Soul",
+   "q": "Coward | Cost 1 Action."
+  },
+  {
+   "b": "Physical",
+   "q": "Active | Cost: 2 AP | Neutral Action"
+  }
  ]
 }

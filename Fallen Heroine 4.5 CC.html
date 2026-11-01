@@ -7758,7 +7758,8 @@ function sendIncoming(info) {
     } catch (e) {}
     return "";
   }
-  const multi = multiTarget();
+  const multi = multiTarget(),
+    grp = multi ? uid() : null; // one id shared by every copy of an AOE / Omni roll (Protector with Dedicated Warrior takes them all)
   let autoN = 0,
     immune = [];
   T.forEach(t => {
@@ -7802,6 +7803,7 @@ function sendIncoming(info) {
       return;
     }
     const P = buildPayload(info, type, t, multi, tC);
+    if (grp) P.grp = grp;
     bcSend(P, t);
     if (P.immuneLofty || P.blockedBy) {
       immune.push(tabName(t) + (P.blockedBy ? " (" + P.blockedBy + ")" : ""));
@@ -11362,10 +11364,11 @@ function rxButtons(p) {
   // one button for one Protector, a dropdown to pick from several
   const F = regFire("rxButtons", ST, p),
     P = F.filter(x => x && x.protect).map(x => x.protect);
+  const all = p.multi ? " all Near allies" : "";
   if (P.length === 1)
-    b += `<button class="sm" data-a="incMove" data-id="${p.id}" data-to="${TAB_ID(P[0])}" data-k="protect">${esc(tabName(P[0]))} protects</button>`;
+    b += `<button class="sm" data-a="incMove" data-id="${p.id}" data-to="${TAB_ID(P[0])}" data-k="protect">${esc(tabName(P[0]))} protects${all}</button>`;
   else if (P.length > 1)
-    b += `<select class="sm" data-a="incMove" data-ev="change" data-id="${p.id}" data-k="protect"><option value="">Protector steps in…</option>${P.map(t => `<option value="${TAB_ID(t)}">${esc(tabName(t))}</option>`).join("")}</select>`;
+    b += `<select class="sm" data-a="incMove" data-ev="change" data-id="${p.id}" data-k="protect"><option value="">Protector steps in${all ? " for" + all : ""}…</option>${P.map(t => `<option value="${TAB_ID(t)}">${esc(tabName(t))}</option>`).join("")}</select>`;
   return b + F.filter(x => typeof x === "string").join("");
 }
 function rxContest(p, k) {
@@ -11453,21 +11456,39 @@ const SPEC_ACT = {
     const p = takeIncoming(el.dataset.id);
     const t = tabOf(to);
     if (!p || !t) return;
+    // Coward: 2 AP, 1 AP with Dedicated Warrior
+    const cost = regRule(ST, "dwUpgrades") ? 1 : 2;
     if (el.dataset.k === "coward" && auto("abilityCost")) {
-      if (ST.cur.ap < 2) {
+      if (ST.cur.ap < cost) {
         (ST.incoming = ST.incoming || []).push(p);
-        note("Coward needs 2 AP.");
+        note("Coward needs " + cost + " AP.");
         return;
       }
-      ST.cur.ap -= 2;
+      ST.cur.ap -= cost;
     }
+    // Protector with Dedicated Warrior on an AOE / Omni roll: the copies aimed at every other Near ally go too (not one
+    // held by that attacker); the Protector takes it once, on the Main Body
+    const also = [];
+    if (el.dataset.k === "protect" && p.multi && p.grp)
+      TABS.forEach(a => {
+        if (a === t || a === ST || !isAlly(a, t) || rangeBetween(a, t) !== "Near" || heldBy(a, p.fromId)) return;
+        const n = (a.incoming || []).length;
+        a.incoming = (a.incoming || []).filter(q => q.grp !== p.grp);
+        if (a.incoming.length < n) also.push(tabName(a));
+      });
+    const had = p.grp && (t.incoming || []).some(q => q.grp === p.grp);
     p.part = "Main Body";
     p.cloth = null;
-    p.label += " (redirected from " + tabName(ST) + ")";
-    (t.incoming = t.incoming || []).push(p);
+    p.label += " (redirected from " + [tabName(ST)].concat(also).join(", ") + ")";
+    if (!had) (t.incoming = t.incoming || []).push(p);
     log(
-      el.dataset.k === "protect" ? tabName(t) + " protects" : "Hid behind " + tabName(t),
-      p.from + "'s " + p.label + " now targets " + tabName(t) + "'s Main Body"
+      el.dataset.k === "protect"
+        ? tabName(t) + " protects" + (also.length ? " " + [tabName(ST)].concat(also).join(", ") : "")
+        : "Hid behind " + tabName(t),
+      p.from +
+        "'s " +
+        p.label +
+        (had ? ": " + tabName(t) + " already receives it" : " now targets " + tabName(t) + "'s Main Body")
     );
     tellAttacker(p, "Redirected to " + tabName(t));
     commit();
@@ -25694,12 +25715,13 @@ REG("Counter Dodge", {
 REG("Coward", {
   order: 5,
   orders: { rxButtons: 5.02 },
-  // hide behind a Near ally (2 AP)
+  // hide behind a Near ally (2 AP; 1 AP with Dedicated Warrior)
   rxButtons(st, o, p) {
+    const ap = regRule(st, "dwUpgrades") ? 1 : 2;
     return TABS.filter(t => t !== st && isAlly(t, st) && rangeBetween(st, t) === "Near")
       .map(
         t =>
-          `<button class="sm" data-a="incMove" data-id="${p.id}" data-to="${TAB_ID(t)}" data-k="coward">Hide behind ${esc(tabName(t))} (2 AP)</button>`
+          `<button class="sm" data-a="incMove" data-id="${p.id}" data-to="${TAB_ID(t)}" data-k="coward">Hide behind ${esc(tabName(t))} (${ap} AP)</button>`
       )
       .join("");
   }
@@ -26685,11 +26707,13 @@ REG("Proper Cleaning", {
 REG("Protector", {
   order: 5,
   orders: { "aura.rxButtons": 5.01 },
-  // a Near ally can take a single-target roll for them (not against an opponent grappling / penetrating them, nor a
+  // a Near ally can take a single-target roll for them (any roll with Dedicated Warrior) (not against an opponent grappling / penetrating them, nor a
   // Fulgur-imbued roll: Fulgur ignores Protector); several Protectors become one dropdown (specials.js rxButtons)
   aura: {
     rxButtons(t, o, st, p) {
-      if (p.multi || !isAlly(t, st) || rangeBetween(st, t) !== "Near" || heldBy(st, p.fromId)) return;
+      if (!isAlly(t, st) || rangeBetween(st, t) !== "Near" || heldBy(st, p.fromId)) return;
+      // Dedicated Warrior: an AOE / Omni roll too, in place of every Near ally (specials.js incMove)
+      if (p.multi && !(p.grp && regRule(t, "dwUpgrades"))) return;
       if ((p.imbue || []).some(n => /^Fulgur/.test(n))) return;
       return { protect: t };
     }

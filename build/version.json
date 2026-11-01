@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.5.22.0",
+  "version": "0.5.23.0",
   "changelog": [
+    {
+      "v": "0.5.23.0",
+      "date": "2026-11-01",
+      "notes": [
+        "Dedicated Warrior: Protector can also step in for an AOE or Omni roll, taking it in place of every Near ally at once (received once, on the Main Body).",
+        "Dedicated Warrior: Coward costs 1 AP instead of 2."
+      ]
+    },
     {
       "v": "0.5.22.0",
       "date": "2026-11-01",

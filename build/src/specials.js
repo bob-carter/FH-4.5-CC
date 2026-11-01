@@ -254,10 +254,11 @@ function rxButtons(p) {
   // one button for one Protector, a dropdown to pick from several
   const F = regFire("rxButtons", ST, p),
     P = F.filter(x => x && x.protect).map(x => x.protect);
+  const all = p.multi ? " all Near allies" : "";
   if (P.length === 1)
-    b += `<button class="sm" data-a="incMove" data-id="${p.id}" data-to="${TAB_ID(P[0])}" data-k="protect">${esc(tabName(P[0]))} protects</button>`;
+    b += `<button class="sm" data-a="incMove" data-id="${p.id}" data-to="${TAB_ID(P[0])}" data-k="protect">${esc(tabName(P[0]))} protects${all}</button>`;
   else if (P.length > 1)
-    b += `<select class="sm" data-a="incMove" data-ev="change" data-id="${p.id}" data-k="protect"><option value="">Protector steps in…</option>${P.map(t => `<option value="${TAB_ID(t)}">${esc(tabName(t))}</option>`).join("")}</select>`;
+    b += `<select class="sm" data-a="incMove" data-ev="change" data-id="${p.id}" data-k="protect"><option value="">Protector steps in${all ? " for" + all : ""}…</option>${P.map(t => `<option value="${TAB_ID(t)}">${esc(tabName(t))}</option>`).join("")}</select>`;
   return b + F.filter(x => typeof x === "string").join("");
 }
 function rxContest(p, k) {
@@ -345,21 +346,39 @@ const SPEC_ACT = {
     const p = takeIncoming(el.dataset.id);
     const t = tabOf(to);
     if (!p || !t) return;
+    // Coward: 2 AP, 1 AP with Dedicated Warrior
+    const cost = regRule(ST, "dwUpgrades") ? 1 : 2;
     if (el.dataset.k === "coward" && auto("abilityCost")) {
-      if (ST.cur.ap < 2) {
+      if (ST.cur.ap < cost) {
         (ST.incoming = ST.incoming || []).push(p);
-        note("Coward needs 2 AP.");
+        note("Coward needs " + cost + " AP.");
         return;
       }
-      ST.cur.ap -= 2;
+      ST.cur.ap -= cost;
     }
+    // Protector with Dedicated Warrior on an AOE / Omni roll: the copies aimed at every other Near ally go too (not one
+    // held by that attacker); the Protector takes it once, on the Main Body
+    const also = [];
+    if (el.dataset.k === "protect" && p.multi && p.grp)
+      TABS.forEach(a => {
+        if (a === t || a === ST || !isAlly(a, t) || rangeBetween(a, t) !== "Near" || heldBy(a, p.fromId)) return;
+        const n = (a.incoming || []).length;
+        a.incoming = (a.incoming || []).filter(q => q.grp !== p.grp);
+        if (a.incoming.length < n) also.push(tabName(a));
+      });
+    const had = p.grp && (t.incoming || []).some(q => q.grp === p.grp);
     p.part = "Main Body";
     p.cloth = null;
-    p.label += " (redirected from " + tabName(ST) + ")";
-    (t.incoming = t.incoming || []).push(p);
+    p.label += " (redirected from " + [tabName(ST)].concat(also).join(", ") + ")";
+    if (!had) (t.incoming = t.incoming || []).push(p);
     log(
-      el.dataset.k === "protect" ? tabName(t) + " protects" : "Hid behind " + tabName(t),
-      p.from + "'s " + p.label + " now targets " + tabName(t) + "'s Main Body"
+      el.dataset.k === "protect"
+        ? tabName(t) + " protects" + (also.length ? " " + [tabName(ST)].concat(also).join(", ") : "")
+        : "Hid behind " + tabName(t),
+      p.from +
+        "'s " +
+        p.label +
+        (had ? ": " + tabName(t) + " already receives it" : " now targets " + tabName(t) + "'s Main Body")
     );
     tellAttacker(p, "Redirected to " + tabName(t));
     commit();

@@ -569,12 +569,13 @@ REG("Counter Dodge", {
 REG("Coward", {
   order: 5,
   orders: { rxButtons: 5.02 },
-  // hide behind a Near ally (2 AP)
+  // hide behind a Near ally (2 AP; 1 AP with Dedicated Warrior)
   rxButtons(st, o, p) {
+    const ap = regRule(st, "dwUpgrades") ? 1 : 2;
     return TABS.filter(t => t !== st && isAlly(t, st) && rangeBetween(st, t) === "Near")
       .map(
         t =>
-          `<button class="sm" data-a="incMove" data-id="${p.id}" data-to="${TAB_ID(t)}" data-k="coward">Hide behind ${esc(tabName(t))} (2 AP)</button>`
+          `<button class="sm" data-a="incMove" data-id="${p.id}" data-to="${TAB_ID(t)}" data-k="coward">Hide behind ${esc(tabName(t))} (${ap} AP)</button>`
       )
       .join("");
   }
@@ -1560,11 +1561,13 @@ REG("Proper Cleaning", {
 REG("Protector", {
   order: 5,
   orders: { "aura.rxButtons": 5.01 },
-  // a Near ally can take a single-target roll for them (not against an opponent grappling / penetrating them, nor a
+  // a Near ally can take a single-target roll for them (any roll with Dedicated Warrior) (not against an opponent grappling / penetrating them, nor a
   // Fulgur-imbued roll: Fulgur ignores Protector); several Protectors become one dropdown (specials.js rxButtons)
   aura: {
     rxButtons(t, o, st, p) {
-      if (p.multi || !isAlly(t, st) || rangeBetween(st, t) !== "Near" || heldBy(st, p.fromId)) return;
+      if (!isAlly(t, st) || rangeBetween(st, t) !== "Near" || heldBy(st, p.fromId)) return;
+      // Dedicated Warrior: an AOE / Omni roll too, in place of every Near ally (specials.js incMove)
+      if (p.multi && !(p.grp && regRule(t, "dwUpgrades"))) return;
       if ((p.imbue || []).some(n => /^Fulgur/.test(n))) return;
       return { protect: t };
     }

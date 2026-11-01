@@ -923,7 +923,8 @@ function sendIncoming(info) {
     } catch (e) {}
     return "";
   }
-  const multi = multiTarget();
+  const multi = multiTarget(),
+    grp = multi ? uid() : null; // one id shared by every copy of an AOE / Omni roll (Protector with Dedicated Warrior takes them all)
   let autoN = 0,
     immune = [];
   T.forEach(t => {
@@ -967,6 +968,7 @@ function sendIncoming(info) {
       return;
     }
     const P = buildPayload(info, type, t, multi, tC);
+    if (grp) P.grp = grp;
     bcSend(P, t);
     if (P.immuneLofty || P.blockedBy) {
       immune.push(tabName(t) + (P.blockedBy ? " (" + P.blockedBy + ")" : ""));
