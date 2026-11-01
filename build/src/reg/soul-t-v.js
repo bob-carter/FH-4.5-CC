@@ -656,8 +656,9 @@ REG("Transformative Mech Suit", {
     });
     return L;
   },
-  afterRoll(st, o, res, sent) {
-    if ((o.tier | 0) !== 1 || !(sent && sent.length)) return;
+  // every Offensive and Reactionary Roll (Sensitivity Rolls aren't combat rolls); user ruling 2026-11-01
+  afterRoll(st, o) {
+    if ((o.tier | 0) !== 1) return;
     const t = techCharge(st, "roll");
     if (t)
       (st.log = st.log || []).unshift({
@@ -731,6 +732,122 @@ REG("Transformative Mech Suit", {
           (pay ? " · −1 AP" : "")
       );
       commit();
+    },
+    // C.O.C.B.L.O.C: switching between its three Modes costs 1 AP in battle
+    cocSet(el) {
+      const to = el.value || "";
+      if ((ST.coc || "") === to) return;
+      const pay = ST.cur.inBattle && auto("abilityCost");
+      if (pay && (ST.cur.ap | 0) < 1) {
+        note("Switching C.O.C.B.L.O.C's Mode costs 1 AP.");
+        render();
+        return;
+      }
+      if (pay) ST.cur.ap--;
+      ST.coc = to;
+      log(
+        "C.O.C.B.L.O.C",
+        (COC_MODES.find(x => x[0] === to) || ["", to])[1].replace(/ \(.*$/, "") + (pay ? " · −1 AP" : "")
+      );
+      commit();
+    },
+    // Power Armor: a Trait integrated into this piece (each Trait once), taken out, or the old counters cleared
+    paTrait(el) {
+      const c = (ST.clothes || []).find(x => x.id === el.dataset.id),
+        m = c && paOf(c),
+        k = el.value;
+      if (!m || !k || paPieces(ST).some(x => paTraits(x).includes(k))) return;
+      (m.traits = m.traits || []).push(k);
+      log("Power Armor", (BYKEY[k] || {}).n + " integrated into " + c.name);
+      commit();
+    },
+    paTraitX(el) {
+      const c = (ST.clothes || []).find(x => x.id === el.dataset.id),
+        m = c && paOf(c);
+      if (!m) return;
+      m.traits = (m.traits || []).filter(k => k !== el.dataset.k);
+      commit();
+    },
+    paOldX(el) {
+      const c = (ST.clothes || []).find(x => x.id === el.dataset.id),
+        m = c && paOf(c);
+      if (!m) return;
+      ["intP", "intM", "intC"].forEach(k => delete m[k]);
+      commit();
+    },
+    // Power Armor: an item integrated into this piece (Toggled Off to start), taken out, Toggled On / Off (1 AP in battle; one On per
+    // piece), and an integrated Tsukumogami Soul switched (1 AP in battle)
+    paItem(el) {
+      const c = (ST.clothes || []).find(x => x.id === el.dataset.id),
+        o = (ST.items || []).find(x => x.id === el.value);
+      if (!c || !paOf(c) || !o || o.paIn || !paItemOK(BYKEY[o.key]) || !paFits(BYKEY[o.key], c)) return;
+      o.paIn = c.id;
+      o.eq = false;
+      delete o.slot;
+      log("Power Armor", itemName(o) + " integrated into " + c.name + " (Toggled Off)");
+      commit();
+    },
+    paItemX(el) {
+      const o = (ST.items || []).find(x => x.id === el.dataset.id);
+      if (!o) return;
+      delete o.paIn;
+      delete o.paStop;
+      o.eq = false;
+      commit();
+    },
+    paItemTog(el) {
+      const o = (ST.items || []).find(x => x.id === el.dataset.id),
+        c = o && paHost(ST, o);
+      if (!c) return;
+      const pay = ST.cur.inBattle && auto("abilityCost");
+      if (pay && (ST.cur.ap | 0) < 1) {
+        note("Toggling an integrated item costs 1 AP.");
+        return;
+      }
+      if (pay) ST.cur.ap--;
+      const to = !o.eq;
+      if (to) paItems(ST, c).forEach(x => (x.eq = false));
+      o.eq = to;
+      log("Power Armor", itemName(o) + " Toggled " + (to ? "On" : "Off") + (pay ? " · −1 AP" : ""));
+      commit();
+    },
+    paSoul(el) {
+      const o = (ST.items || []).find(x => x.id === el.dataset.id),
+        m = o && o.paIn && modOn(o, "Tsukumogami");
+      if (!m) return;
+      const pay = ST.cur.inBattle && auto("abilityCost");
+      if (pay && (ST.cur.ap | 0) < 1) {
+        note("Switching an integrated Tsukumogami's Soul costs 1 AP.");
+        return;
+      }
+      if (pay) ST.cur.ap--;
+      if (m.paSoulOff) delete m.paSoulOff;
+      else m.paSoulOff = 1;
+      log("Power Armor", itemName(o) + ": Soul " + (m.paSoulOff ? "Disabled" : "Enabled") + (pay ? " · −1 AP" : ""));
+      commit();
+    },
+    // Power Armor with Gemstone Host: its power from the batteries or the Special Gemstone, switched for 1 AP in battle
+    paPwr(el) {
+      const to = el.dataset.id || "";
+      if ((ST.cur.paPwr || "") === to) return;
+      const g = gemState(ST);
+      if (to === "gem" && !(g && g.A.od > 0)) {
+        note("The Special Gemstone is destroyed.");
+        return;
+      }
+      const pay = ST.cur.inBattle && auto("abilityCost");
+      if (pay && (ST.cur.ap | 0) < 1) {
+        note("Switching the power source costs 1 AP.");
+        return;
+      }
+      if (pay) ST.cur.ap--;
+      if (to) ST.cur.paPwr = to;
+      else delete ST.cur.paPwr;
+      log(
+        "Power Armor power",
+        (to ? "the Special Gemstone" : "the batteries") + " (" + paPowMM(ST) + " Mana)" + (pay ? " · −1 AP" : "")
+      );
+      commit();
     }
   },
   entryUI(st, o, list, i) {
@@ -744,7 +861,7 @@ REG("Transformative Mech Suit", {
   },
   // C.O.C.B.L.O.C Automatic: a reaction that blocks the roll for its total + 25 battery Mana
   reaction: {
-    has: () => techOn(ST) && ST.coc === "auto",
+    has: () => cocMode(ST) === "auto",
     when: p => OFFR.includes(p.type) || /SPELL/.test(p.type || ""),
     label: "C.O.C.B.L.O.C (block)",
     run: p => {
@@ -754,9 +871,10 @@ REG("Transformative Mech Suit", {
     }
   },
   always: {
-    // Power Armor: 5 battery Mana a roll; recharged on a Rest; battery Mana Recovery +5 per Integrated Magic Trait × batteries
-    afterRoll(st, res, sent) {
-      if (mechFull(st) || !paOn(st) || !(sent && sent.length)) return;
+    // Power Armor: 5 battery Mana for every Offensive and Reactionary Roll; recharged on a Rest; battery Mana Recovery +5 per
+    // Integrated Magic Trait × batteries
+    afterRoll(st) {
+      if (mechFull(st) || !paOn(st)) return;
       const t = techCharge(st, "roll");
       if (t)
         (st.log = st.log || []).unshift({
@@ -774,16 +892,34 @@ REG("Transformative Mech Suit", {
       return "Power Armor batteries recharged";
     },
     turnStart(st, notes) {
-      const B = paBatteries(st);
-      if (!B.length || st.cur.paOff) return;
-      const m = B.reduce((a, o) => a + (paOf(o).intM | 0), 0) * 5 * B.length;
+      const m = paMR(st);
       if (!m) return;
-      B.forEach(c => (c.gemMM = Math.min(paCap(c), paMM(c) + fl(m / B.length))));
-      notes.push("Power Armor batteries +" + m + " Mana");
+      const b = paPowMM(st);
+      paSet(st, b + m);
+      notes.push(
+        (paGem(st) ? "Special Gemstone (Power Armor)" : "Power Armor batteries") + " +" + (paPowMM(st) - b) + " Mana"
+      );
+    },
+    // Power Armor deactivated: each equipped piece −10 Attack / Evasion / Escape; running: Integrated Physical +4 BPD, Curse +2 Curse
+    mods(st) {
+      const L = [],
+        P = paPieces(st);
+      if (!P.length) return L;
+      if (!paOn(st)) {
+        ["ATT", "EVA", "ESC"].forEach(k =>
+          L.push([k, -10 * P.length, "Power Armor deactivated (−10 × " + P.length + " pieces)"])
+        );
+        return L;
+      }
+      const bp = paInt(st, "P"),
+        cu = paInt(st, "C");
+      if (bp) L.push(["BPD", 4 * bp, "Power Armor (Integrated Physical Traits ×" + bp + ")"]);
+      if (cu) L.push(["CUR", 2 * cu, "Power Armor (Integrated Curse Traits ×" + cu + ")"]);
+      return L;
     },
     // C.O.C.B.L.O.C Assisted: a failed Barrier Roll still protects, for 100 battery Mana
     barrierResult(st, res, p) {
-      if (res.win || !techOn(st) || st.coc !== "assist") return;
+      if (res.win || cocMode(st) !== "assist") return;
       if (!techSpend(st, 100, "C.O.C.B.L.O.C")) return;
       return {
         win: true,
@@ -796,7 +932,20 @@ REG("Transformative Mech Suit", {
     },
     // C.O.C.B.L.O.C Automatic: Evasion disabled while the Tech runs
     sync(st) {
-      const on = techOn(st) && st.coc === "auto",
+      if (paBatAll(st).length) {
+        const N = [];
+        paBacklash(st, N);
+        if (!st.cur.paOff && !paOn(st)) {
+          st.cur.paOff = 1;
+          N.push("Power Armor deactivated");
+        } else if (st.cur.paOff && paOn(st)) delete st.cur.paOff;
+        N.forEach(n =>
+          (st.log = st.log || []).unshift({ title: "Power Armor", body: n, turn: st.cur.turn, t: Date.now() })
+        );
+      } else if (st.cur.paOff) delete st.cur.paOff;
+      if (paItems(st).length) paItemSync(st);
+      if (st.cur.paPwr && !(typeof gemState === "function" && gemState(st))) delete st.cur.paPwr;
+      const on = cocMode(st) === "auto",
         e = fxNamed(st, "C.O.C.B.L.O.C (Automatic)");
       if (on && !e)
         addEffect(st, {

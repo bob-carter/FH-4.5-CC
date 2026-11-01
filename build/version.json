@@ -1,7 +1,20 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.5.20.0",
+  "version": "0.5.21.0",
   "changelog": [
+    {
+      "v": "0.5.21.0",
+      "date": "2026-11-01",
+      "notes": [
+        "Power Armor Upgrade: the batteries are one pool; every Offensive and Reactionary Roll costs 5 Mana (defending too, not Sensitivity Rolls); Full Mech counts the same rolls.",
+        "Power Armor deactivated (no Mana, no battery equipped, or the Artifact of Power lost): its benefits stop and each equipped piece gives −10 Attack / Evasion / Escape.",
+        "The battery adds its Damage Negation bonus (Feathery +5 … Leaden +30) on its own piece. A destroyed battery piece drops to 0 Mana until fixed, and every other battery piece takes that bonus × the batteries equipped as True Damage.",
+        "Integrated Traits are picked per piece from the character's Traits (Magic +5 battery Mana Recovery × batteries, Physical +4 BPD, Curse +2 Curse); a piece at 0 CD disables them. Integrated Incendium: Pure, Mana Drip, Magic Devour and Life Devour, and Elemental Absorption, recover the batteries instead of the wearer.",
+        "While the armor runs, Mundane, One Spell Pony, Chosen Discipline and Dedicated Warrior characters can cast, paying from the batteries (Draw from the batteries). The Power Source halves its Kinesis groups only when drawing from the batteries.",
+        "C.O.C.B.L.O.C on the Power Armor panel for characters with Mana Barrier; switching its Mode costs 1 AP in battle (on the Mech Mode card too). Gemstone Host can power the armor from the Special Gemstone (1 AP).",
+        "Integrated items: Weapons, Shields, High Tech and Something items go into a piece (held items on an Arm piece); they can't be dropped or taken, are Toggled On / Off for 1 AP (one On per piece), take the damage of top-20% hits on the piece, and stop at 0 OD, at 0 CD or while the armor is off. Enhanced / Malice Infused Traits work On or Off; a Tsukumogami Soul has its own 1 AP switch; a Gemstone item's Mana joins the pool."
+      ]
+    },
     {
       "v": "0.5.20.0",
       "date": "2026-10-31",

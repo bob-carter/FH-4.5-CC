@@ -218,6 +218,7 @@ MOD("Tsukumogami", {
   // a Soul in the item (and a second one with Sanctified's Twin Soul): Bestow / Endow (or Gift while On) grant it
   grants(o, m, v, label, only) {
     const twin = blessedHas(o, "Twin Soul");
+    if (o.paIn && m.paSoulOff) return; // integrated into Power Armor: its Soul switched off (1 AP)
     [
       [m.soul, m.mode, m.soulTier],
       [twin ? m.soul2 : "", m.mode2, m.soul2Tier]
@@ -230,7 +231,12 @@ MOD("Tsukumogami", {
     });
   },
   soulKey(m, o, only) {
-    if (!m.soul || (only && m.mode !== only) || (o && BYKEY[m.soul] && !koinosGrantOK(o, BYKEY[m.soul].n, m.mode)))
+    if (
+      (o && o.paIn && m.paSoulOff) ||
+      !m.soul ||
+      (only && m.mode !== only) ||
+      (o && BYKEY[m.soul] && !koinosGrantOK(o, BYKEY[m.soul].n, m.mode))
+    )
       return "";
     return m.mode === "Bestow" || m.mode === "Endow" || (m.mode === "Gift" && m.giftOn) ? m.soul : "";
   },
@@ -332,9 +338,7 @@ MOD("Power Armor Upgrade", {
     const m = x.m,
       b = BATTERIES.find(y => y[0] === m.battery);
     if (b) x.add("ACCMM", b[2], x.src + " battery (" + b[0] + ")");
-    if (m.intP) x.add("BPD", 4 * m.intP, x.src + " (integrated Physical ×" + m.intP + ")");
-    if (m.intC) x.add("CUR", 2 * m.intC, x.src + " (integrated Curse ×" + m.intC + ")");
-  },
+  }, // the Integrated Trait bonuses and the deactivated penalty: reg/soul-t-v.js (always.mods), while the armor runs or not
   weight(o, m, w) {
     w *= 2;
     const b = BATTERIES.find(x => x[0] === m.battery);
@@ -343,18 +347,59 @@ MOD("Power Armor Upgrade", {
   ui(x) {
     const m = x.m,
       b = x.b,
+      c = x.o,
       bt = BATTERIES.find(y => y[0] === m.battery);
     return (
-      `<div class="row"><div><label>Mana Battery</label>${sel(b + ".battery", [["", "No battery"]].concat(BATTERIES.map(y => [y[0], y[0] + " (+" + y[1] + " W, " + y[2] + " Mana, DN +" + y[3] + ")"])), m.battery || "")}</div><div><label>Power Source</label>${sel(b + ".source", [["", "—"]].concat(ELEMENTS), m.source || "")}</div></div>
-       <div class="row" style="margin-top:6px"><div><label>Integrated Physical Traits (+4 BPD each)</label>${num(b + ".intP", m.intP || 0, "s", "min=0")}</div><div><label>Integrated Magic Traits (+5 battery MR each)</label>${num(b + ".intM", m.intM || 0, "s", "min=0")}</div><div><label>Integrated Curse Traits (+2 Curse each)</label>${num(b + ".intC", m.intC || 0, "s", "min=0")}</div></div>` +
+      `<div class="row"><div><label>Mana Battery</label>${sel(b + ".battery", [["", "No battery"]].concat(BATTERIES.map(y => [y[0], y[0] + " (+" + y[1] + " W, " + y[2] + " Mana, DN +" + y[3] + ")"])), m.battery || "")}</div><div><label>Power Source</label>${sel(b + ".source", [["", "—"]].concat(ELEMENTS), m.source || "")}</div></div>` +
+      (x.isCloth ? paPanel(c, m) : "") +
       x.desc(
-        "Weight ×2. Every roll costs 5 battery Mana; at 0 Mana each piece gives −10 Attack/Evasion/Escape." +
-          (bt ? " Battery DN bonus +" + bt[3] + " on this piece." : "") +
-          (m.intM ? " Battery MR +" + 5 * m.intM + "." : "")
+        "Weight ×2. Every Offensive and Reactionary Roll costs 5 Mana from the batteries (one pool). With no Mana, or no battery equipped, the armor deactivates: its benefits stop and each equipped piece gives −10 Attack / Evasion / Escape." +
+          (bt
+            ? " Battery Damage Negation +" +
+              bt[3] +
+              " on this piece; destroyed, the battery drops to 0 and every other battery piece takes " +
+              bt[3] +
+              " × batteries equipped True Damage."
+            : "") +
+          " The Power Source halves its two Kinesis groups' costs when casting from the batteries (Draw)."
       )
     );
   }
 });
+// the Power Armor panel on a piece: status, Integrated Traits, power source, C.O.C.B.L.O.C and Draw (reg/tech.js, reg/soul-t-v.js)
+function paPanel(c, m) {
+  const on = paOn(ST),
+    used = new Set(paPieces(ST).flatMap(paTraits)),
+    mine = paTraits(c),
+    seen = new Set(),
+    opts = [];
+  for (const [o, e, kind] of ownedEntries(ST)) {
+    if ((kind !== "trait" && kind !== "virt") || o.on === false || !PA_CAT(e) || used.has(o.key) || seen.has(o.key))
+      continue;
+    seen.add(o.key);
+    opts.push([o.key, e.n + " (" + { M: "Magic", P: "Physical", C: "Curse" }[PA_CAT(e)] + ")"]);
+  }
+  const CAT = { M: "+5 battery MR", P: "+4 BPD", C: "+2 Curse" },
+    g = typeof gemState === "function" && gemState(ST),
+    gem = paGem(ST),
+    dead = paDead(c);
+  const chip = k =>
+    `<span class="chip">${esc((BYKEY[k] || {}).n || k)} · ${CAT[PA_CAT(BYKEY[k])]}<button class="sm" data-a="paTraitX" data-id="${c.id}" data-k="${esc(k)}" title="Take it out of the armor">✕</button></span>`;
+  const old = ["P", "M", "C"].filter(k => m["int" + k] | 0);
+  // integrated items: each with its Toggle (and a Tsukumogami Soul's switch); the ones that fit this piece to add
+  const its = paItems(ST, c),
+    iopt = (ST.items || []).filter(o => !o.paIn && !o.dropped && paItemOK(BYKEY[o.key]) && paFits(BYKEY[o.key], c));
+  const irow = o =>
+    `<span class="chip">${esc(itemName(o))}${o.paStop ? ' <span class="tiny warnline">unusable now</span>' : ""}<button class="sm ${o.eq ? "primary" : ""}" data-a="paItemTog" data-id="${o.id}" title="Toggle it On or Off (1 AP in battle; one On per piece)">${o.eq ? "On" : "Off"}</button>${modOn(o, "Tsukumogami") ? `<button class="sm" data-a="paSoul" data-id="${o.id}" title="Enable or Disable its Soul (1 AP in battle)">Soul ${modOn(o, "Tsukumogami").paSoulOff ? "off" : "on"}</button>` : ""}<button class="sm" data-a="paItemX" data-id="${o.id}" title="Take it out of the armor">✕</button></span>`;
+  const items = `<div class="row" style="margin-top:6px"><div style="flex:2"><label>Integrated items (Weapons, Shields, High Tech, Something: never Dropped or Taken)</label><div class="flex">${its.map(irow).join("") || '<span class="tiny muted">none</span>'}${iopt.length ? `<select data-a="paItem" data-ev="change" data-id="${c.id}"><option value="">+ integrate an item</option>${iopt.map(o => `<option value="${o.id}">${esc(itemName(o))}</option>`).join("")}</select>` : ""}</div></div></div>`;
+  return `<div class="small" style="margin-top:6px">Power Armor: <b>${on ? "running" : "deactivated"}</b> · ${paPowMM(ST)} / ${paPowCap(ST)} Mana${gem ? " (Special Gemstone)" : ""}${dead ? ' · <span class="warnline">this piece is at 0 CD: its battery and Integrated Traits are off</span>' : ""}</div>
+    <div class="row" style="margin-top:6px"><div style="flex:2"><label>Integrated Traits (Magic +5 battery MR × batteries, Physical +4 BPD, Curse +2 Curse)</label><div class="flex">${mine.map(chip).join("") || '<span class="tiny muted">none</span>'}${opts.length ? `<select data-a="paTrait" data-ev="change" data-id="${c.id}"><option value="">+ integrate a Trait</option>${opts.map(([k, l]) => `<option value="${esc(k)}">${esc(l)}</option>`).join("")}</select>` : ""}</div></div></div>
+    ${items}
+    ${old.length ? `<div class="tiny muted">Counted from an older save: ${old.map(k => (m["int" + k] | 0) + " " + { P: "Physical", M: "Magic", C: "Curse" }[k]).join(", ")} <button class="sm" data-a="paOldX" data-id="${c.id}">Clear</button></div>` : ""}
+    <div class="row" style="margin-top:6px">${g ? `<div class="shrink"><label>Power from</label><div class="flex"><button class="sm ${gem ? "" : "primary"}" data-a="paPwr" data-id="">Batteries</button><button class="sm ${gem ? "primary" : ""}" data-a="paPwr" data-id="gem" ${g.A.od > 0 ? "" : "disabled"}>Special Gemstone (${Math.max(0, g.A.mm | 0)})</button></div></div>` : ""}
+    ${hasName(ST, "Mana Barrier") ? `<div><label>C.O.C.B.L.O.C</label><select data-a="cocSet" data-ev="change">${COC_MODES.map(([v, l]) => `<option value="${v}" ${(ST.coc || "") === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></div>` : ""}
+    <div class="shrink"><label>&nbsp;</label><label class="inline" title="Draw: Mana costs are paid from the armor's power first (the Power Source's halving needs it)"><input type="checkbox" data-a="gemDraw" data-ev="change" data-id="pa" ${ST.cur.draw === "pa" ? "checked" : ""} ${on && paPowMM(ST) > 0 ? "" : "disabled"}>Draw from the batteries</label></div></div>`;
+}
 MOD("Artifact of Power", {
   effects(x) {
     x.F.artifact = x.label;

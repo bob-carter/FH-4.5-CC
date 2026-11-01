@@ -345,7 +345,12 @@ REG("Mana Barrier", {
     if (has("Elemental Absorption")) {
       const el = (p.imbue || []).map(n => n.split(":")[0]).find(e => mbElems(st).includes(e));
       if (el) {
-        const g = manaGain(st, p.tier ? pkCost(p.tier, "Single", "Normal", 0) : p.dmgPotBase | 0);
+        const g = manaGain(
+          st,
+          p.tier ? pkCost(p.tier, "Single", "Normal", 0) : p.dmgPotBase | 0,
+          undefined,
+          "Elemental Absorption"
+        );
         out.push("Elemental Absorption: " + el + " absorbed (+" + g.n + " Mana" + g.to + ")");
         res.win = true;
       }
@@ -596,9 +601,9 @@ REG("One Spell Pony", {
     return `<div style="margin-top:4px">${sel(`${list}.${i}.osp`, (L.includes(o.osp) ? [] : [["", "— choose the Magic Trait Spell —"]]).concat(L.map(n => [n, n])), L.includes(o.osp) ? o.osp : "")}</div>`;
   },
   block(st, o) {
-    if (rollIsSpell() && !ospAllowed() && !mechPowered(st))
+    if (rollIsSpell() && !ospAllowed() && !techPowered(st))
       return ["One Spell Pony", "Only " + ospName(o) + " can be cast"];
-  }, // Full Mech with a Power Source: any Spell
+  }, // Full Mech with a Power Source, or Power Armor running: any Spell
   manaCost(st, o, v, c, spell) {
     const t = ST.roll.type || "";
     if (ospAllowed() && (spell || t === "BAR")) return 0;

@@ -525,9 +525,9 @@ REG("Chosen Discipline", {
     const ts = curTraitSpell(),
       sr = curSR();
     const phys = (t === "ATT" || (sr && !sr.spell && srKey(sr) === "ATT")) && !ts;
-    if ((o.tier | 0) === 0 && rollIsSpell() && !mechPowered(st))
+    if ((o.tier | 0) === 0 && rollIsSpell() && !techPowered(st))
       return ["Chosen Discipline", "Physical: Spells are disabled"];
-    /* Full Mech with a Power Source: Spells allowed */ if ((o.tier | 0) === 1 && phys)
+    /* Full Mech with a Power Source, or Power Armor running: Spells allowed */ if ((o.tier | 0) === 1 && phys)
       return ["Chosen Discipline", "Magic: Physical Attacks are disabled"];
   }
 });

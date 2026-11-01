@@ -69,15 +69,64 @@ const mechCapNow = st => {
 // Spells, Barriers, Curse removal and Mana Traits (their Mana comes from the battery)
 const mechPowered = st => mechFull(st) && !!mechRec(st).src;
 const paOf = o => (o.mods || []).find(m => m && m.n === "Power Armor Upgrade");
-const paPieces = st => (st.clothes || []).filter(c => c.eq !== false && paOf(c));
-const paBatteries = st => paPieces(st).filter(c => paOf(c).battery);
-const paCap = c => (BATTERIES.find(b => b[0] === paOf(c).battery) || [0, 0, 0])[2];
-const paMM = c => (c.gemMM == null ? paCap(c) : Math.max(0, c.gemMM | 0));
-// Power Armor runs while a battery piece is equipped, holds Mana and isn't shut down
-const paOn = st => !(st.cur && st.cur.paOff) && paBatteries(st).some(c => paMM(c) > 0);
+const paPieces = st => (st.simpleCloth ? [] : st.clothes || []).filter(c => c.eq !== false && paOf(c));
+// a piece at 0 CD on every part it covers is Destroyed: its battery holds 0 Mana and can't be used until it is fixed
+const paDead = c => {
+  const P = Object.keys(c.parts || {});
+  return P.length > 0 && P.every(p => effCd(c, p) <= 0);
+};
+const paBatAll = st => paPieces(st).filter(c => paOf(c).battery);
+const paBatteries = st => paBatAll(st).filter(c => !paDead(c));
+const paBatRow = c => BATTERIES.find(b => b[0] === paOf(c).battery) || [0, 0, 0, 0];
+const paCap = c => paBatRow(c)[2];
+const paMM = c => (paDead(c) ? 0 : c.gemMM == null ? paCap(c) : Math.max(0, c.gemMM | 0));
+// Gemstone Host as the power source (st.cur.paPwr "gem", switched for 1 AP): the armor's Mana is the Special Gemstone's
+const paGem = st => {
+  if (!st.cur || st.cur.paPwr !== "gem" || typeof gemState !== "function") return null;
+  const g = gemState(st);
+  return g && g.o.on !== false && g.A.od > 0 ? g : null;
+};
+// the pool: the batteries, then the integrated Gemstone items (paGemItems, below); each [Mana, limit (read when filling), set]
+const paPool = st =>
+  paBatteries(st)
+    .map(c => [paMM(c), () => paCap(c), v => (c.gemMM = v)])
+    .concat(paGemItems(st).map(o => [Math.max(0, o.gemMM | 0), () => gemCap(st, o), v => (o.gemMM = v)]));
+const paPowMM = st => {
+  const g = paGem(st);
+  return g ? Math.max(0, g.A.mm | 0) : paPool(st).reduce((a, x) => a + x[0], 0);
+};
+const paPowCap = st => {
+  const g = paGem(st);
+  return g ? g.S.mm | 0 : paPool(st).reduce((a, x) => a + x[1](), 0);
+};
+// set the pool's Mana: the Special Gemstone's, or shared over the pool in its order (spent first to last, filled first to last)
+function paSet(st, v) {
+  v = Math.max(0, v | 0);
+  const g = paGem(st);
+  if (g) {
+    g.A.mm = Math.min(g.S.mm | 0, v);
+    return;
+  }
+  let d = v - paPowMM(st);
+  for (const [mm, cap, set] of paPool(st)) {
+    if (!d) break;
+    const x = d > 0 ? Math.max(0, Math.min(d, cap() - mm)) : -Math.min(-d, mm);
+    set(mm + x);
+    d -= x;
+  }
+}
+// Power Armor runs while a battery piece is equipped and its power holds Mana (an Artifact of Power: whatever its Mana, until the
+// Artifact is lost). Deactivated, every benefit of the upgrade stops and each equipped piece gives −10 Attack / Evasion / Escape
+const paOn = st =>
+  paBatAll(st).length > 0 &&
+  !(typeof artifactLost === "function" && artifactLost(st)) &&
+  ((typeof artifactHeld === "function" && artifactHeld(st)) || paPowMM(st) > 0);
 const techOn = st => mechFull(st) || paOn(st);
+// Mundane, One Spell Pony, Chosen Discipline and Dedicated Warrior: Spells, Barriers, Curse removal and Mana Traits while the Tech runs
+// (Full Mech with a Power Source; Power Armor needs none)
+const techPowered = st => mechPowered(st) || paOn(st);
 const techX = st => fxList(st).reduce((a, t) => a * ((t.flags && t.flags.batteryX) || 1), 1);
-const techMM = st => (mechFull(st) ? mechBat(st) : paBatteries(st).reduce((a, c) => a + paMM(c), 0));
+const techMM = st => (mechFull(st) ? mechBat(st) : paPowMM(st));
 // spend battery Mana (× techX); returns false (and spends nothing) when there isn't enough
 function techSpend(st, n, why) {
   n = Math.ceil(n * techX(st));
@@ -87,13 +136,7 @@ function techSpend(st, n, why) {
     mechBatSet(st, mechBat(st) - n);
     return true;
   }
-  let left = n;
-  for (const c of paBatteries(st)) {
-    const x = Math.min(paMM(c), left);
-    c.gemMM = paMM(c) - x;
-    left -= x;
-    if (!left) break;
-  }
+  paSet(st, paPowMM(st) - n);
   return true;
 }
 // a battery at 0: Full Mech drops to Compact Mode, Power Armor deactivates
@@ -105,9 +148,9 @@ function techShutdown(st, notes) {
     mechSync(st, mechRec(st));
     notes.push("Full Mech Mode shut down: " + w + " is empty");
   }
-  if (paPieces(st).length && !st.cur.paOff && !paBatteries(st).some(c => paMM(c) > 0)) {
+  if (paBatAll(st).length && !st.cur.paOff && !paOn(st)) {
     st.cur.paOff = 1;
-    notes.push("Power Armor deactivated: no Mana in its batteries");
+    notes.push("Power Armor deactivated: no Mana in " + (paGem(st) ? "the Special Gemstone" : "its batteries"));
   }
 }
 // a roll or a move with Tech running
@@ -118,7 +161,7 @@ function techCharge(st, what) {
   const ok = techSpend(st, n, what);
   if (!ok) {
     if (mechFull(st)) mechBatSet(st, 0);
-    else paBatteries(st).forEach(c => (c.gemMM = 0));
+    else paSet(st, 0);
   }
   techShutdown(st, N);
   return (
@@ -129,17 +172,107 @@ function techCharge(st, what) {
     (N.length ? " · " + N.join(" · ") : "")
   );
 }
-// the Elemental power source: [element] for Full Mech (its row) or Power Armor (the battery's modification)
+// the Elemental power source: [element] for Full Mech (its row) or Power Armor (the battery's modification; its benefit only when
+// casting from the battery: Draw set to the Power Armor)
 const techSrc = st =>
   mechFull(st)
     ? mechRec(st).src || ""
-    : paOn(st)
+    : paOn(st) && st.cur.draw === "pa"
       ? (
           paBatteries(st)
             .map(paOf)
             .find(m => m.source) || {}
         ).source || ""
       : "";
+
+// C.O.C.B.L.O.C's mode while it works: Full Mech, or Power Armor running for a character with Mana Barrier
+const cocMode = st => (mechFull(st) ? st.coc || "" : paOn(st) && hasName(st, "Mana Barrier") ? st.coc || "" : "");
+
+// ---- Power Armor's Integrated Traits (user rulings 2026-11-01): m.traits holds the keys of Traits picked for that piece (each Trait
+// on one piece only; Enhanced Armory and Malice Infused Traits count), sorted by the Trait's book: a Magic Trait +5 battery Mana
+// Recovery (× the equipped batteries; into the Special Gemstone without it), a Physical Trait +4 BPD, a Curse Trait +2 Curse. The old
+// counters (intP / intM / intC) still count. A piece at 0 CD disables its Traits and their bonuses; deactivated, only the bonuses stop
+const PA_CAT = e =>
+  !e ? "" : e.b === "Magic" ? "M" : e.b === "Physical" ? "P" : e.b === "BCTrait" && e.g === "Curse Traits" ? "C" : "";
+const paTraits = c => ((paOf(c) || {}).traits || []).filter(k => PA_CAT(BYKEY[k]));
+const paIntN = (c, cat) => (paOf(c)["int" + cat] | 0) + paTraits(c).filter(k => PA_CAT(BYKEY[k]) === cat).length;
+const paLive = st => paPieces(st).filter(c => !paDead(c));
+const paInt = (st, cat) => (paOn(st) ? paLive(st).reduce((a, c) => a + paIntN(c, cat), 0) : 0);
+// the Traits that are off: integrated into a piece at 0 CD
+const paDisKeys = st => new Set(paPieces(st).filter(paDead).flatMap(paTraits));
+const paIntKeys = st => new Set(paLive(st).flatMap(paTraits));
+// battery Mana Recovery each turn: into the Special Gemstone (no multiplier) or shared over the batteries (× their number)
+const paMR = st => {
+  const n = paInt(st, "M") * 5;
+  return paGem(st) ? n : n * paBatteries(st).length;
+};
+// the battery's Damage Negation bonus on its own piece while the armor runs
+const paDN = (st, c) => (c && paOn(st) && paOf(c) && paOf(c).battery && !paDead(c) ? paBatRow(c)[3] | 0 : 0);
+// Incendium: Pure, Mana Drip, Magic Devour and Life Devour integrated, and Elemental Absorption: their Mana goes into the armor
+const PA_FEED = ["Incendium: Pure", "Mana Drip", "Magic Devour", "Life Devour"];
+const paFeeds = (st, from) =>
+  !!from &&
+  !mechFull(st) &&
+  paOn(st) &&
+  (from === "Elemental Absorption" ||
+    (PA_FEED.includes(from) && [...paIntKeys(st)].some(k => (BYKEY[k] || {}).n === from)));
+// ---- Integrated items (user rulings 2026-11-01): a Weapon, Shield, High Tech or Something item assigned to a piece (o.paIn = its id)
+// can't be Dropped or Taken; instead of Equipping it is Toggled On / Off (o.eq; 1 AP in battle; one On per piece). It works while the
+// armor runs, the piece has CD and the item OD (o.paStop marks one that can't now; itemActive reads it). Enhanced / Malice Infused
+// Traits work On or Off; a Tsukumogami Soul has its own 1 AP switch (m.paSoulOff). A top-20% roll that damages the piece deals the same
+// damage to the On item's OD. A Gemstone item's Mana joins the battery pool. Held items (Weapons, Shields, "Held") go on Arm pieces;
+// the rest on any piece
+const PA_ITEM_S = ["Weapons", "Shields", "High Tech", "Something"];
+const paItemOK = e => !!e && PA_ITEM_S.includes(e.s);
+const paHeld = e => !!e && (e.s === "Weapons" || e.s === "Shields" || /\bHeld\b/.test(e.meta || ""));
+const paFits = (e, c) => !paHeld(e) || Object.keys(c.parts || {}).some(p => /Arm/.test(p));
+const paHost = (st, o) => (o && o.paIn ? paPieces(st).find(c => c.id === o.paIn) || null : null);
+const paItems = (st, c) => (st.items || []).filter(o => o.paIn && (!c || o.paIn === c.id));
+// the integrated Gemstone items whose Mana is in the pool: toggled On, on a working piece
+const paGemItems = st => paItems(st).filter(o => o.eq && o.gemMM != null && paHost(st, o) && !paDead(paHost(st, o)));
+// sync: what each integrated item can do now, and the rules it keeps (never dropped, one On per piece)
+function paItemSync(st) {
+  const on = paOn(st);
+  for (const o of paItems(st)) {
+    if (!(st.clothes || []).some(c => c.id === o.paIn && paOf(c))) {
+      delete o.paIn;
+      delete o.paStop;
+      continue;
+    }
+    if (o.dropped) delete o.dropped;
+    const c = paHost(st, o),
+      stop = !c || paDead(c) || !on || (o.od != null && o.od <= 0);
+    if (stop) o.paStop = 1;
+    else delete o.paStop;
+  }
+  paPieces(st).forEach(c => {
+    const L = paItems(st, c).filter(o => o.eq);
+    L.slice(1).forEach(o => (o.eq = false));
+  });
+}
+
+// a battery piece Destroyed: its Mana drops to 0, and every other battery piece takes True Damage (that battery's DN bonus × the
+// batteries equipped, the destroyed one counted) to its CD on each part it covers. c.paDown marks one already counted (cleared once fixed)
+function paBacklash(st, notes) {
+  for (let guard = 0; guard < 8; guard++) {
+    const all = paBatAll(st),
+      c = all.find(x => paDead(x) && !x.paDown);
+    paPieces(st).forEach(x => {
+      if (x.paDown && !paDead(x)) delete x.paDown;
+    });
+    if (!c) return;
+    c.paDown = 1;
+    c.gemMM = 0;
+    const d = (paBatRow(c)[3] | 0) * all.length;
+    const hit = all.filter(x => x !== c && !paDead(x));
+    hit.forEach(x => Object.keys(x.parts).forEach(p => (x.parts[p].cd = Math.max(0, effCd(x, p) - d))));
+    notes.push(
+      c.name +
+        " destroyed: its battery is at 0 Mana until fixed" +
+        (hit.length ? "; power backlash: " + d + " True Damage to " + hit.map(x => x.name).join(", ") : "")
+    );
+  }
+}
 
 // ---- Mech Mode as a second transformation track (forms.js keeps Henshin's states; this one keeps Compact / Full Mech)
 // Henshin's model: clothing and items carry over between the Modes unless ticked "only in this Mode" (x.mechOnly, its own flag so
@@ -272,6 +405,6 @@ function renderMech() {
     ${g ? `<div class="shrink"><label>Power from</label><div class="flex"><button class="sm ${gem ? "" : "primary"}" data-a="mechPwr" data-id="">Battery</button><button class="sm ${gem ? "primary" : ""}" data-a="mechPwr" data-id="gem" ${g.A.od > 0 ? "" : "disabled"}>Special Gemstone (${Math.max(0, g.A.mm | 0)})</button></div></div>` : ""}
     <div class="shrink"><label>&nbsp;</label><label class="inline" title="Draw: all Mana use comes from the battery (Spells, and the Magical Girl State's upkeep in Full Mech). Off: Full Mech still pays Mana costs from the battery; the upkeep comes from her own Mana."><input type="checkbox" data-a="gemDraw" data-ev="change" data-id="mech" ${drawn ? "checked" : ""} ${mechBat(ST) > 0 ? "" : "disabled"}>Draw from the battery</label></div>
     <div><label>Power Source</label>${sel(`chars.${i}.src`, [["", "—"]].concat(Object.keys(TECH_SRC).map(k => [k, k + ": " + TECH_SRC[k].join(" & ") + " ½"])), o.src || "")}</div>
-    <div><label>C.O.C.B.L.O.C</label>${sel("coc", COC_MODES, ST.coc || "")}</div></div>
+    <div><label>C.O.C.B.L.O.C</label><select data-a="cocSet" data-ev="change">${COC_MODES.map(([v, l]) => `<option value="${v}" ${(ST.coc || "") === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></div></div>
    <div class="tiny muted" style="margin-top:6px">Switching costs 1 AP in battle and can't be done while Bound or Penetrated. Compact: Traits disabled. Full Mech: runs on the Internal Battery (10 Mana a roll or change of Position; Mana costs come from it; empty, it shuts down; a Rest recharges it), HP doubled, only Tentacles, Steel Chains, Glacialis: Corrupted or Sticky Goop can Bind them. Clothing and items carry over unless ticked “only this one” under Mech Mode. Battery size: on the Characteristic's row. A Gemstone Host can power Full Mech from the Special Gemstone instead (switch for 1 AP). A Level Up's MM bonus can go into the battery (Level-Up Bonuses: Mech Battery +50). With a Power Source, Full Mech lets Mundane, One Spell Pony, Chosen Discipline and Dedicated Warrior characters use Spells and Barriers from the battery.</div></div>`;
 }

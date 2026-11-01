@@ -1142,7 +1142,7 @@ REG("Incendium: Pure", {
       const A = tabOf(p.fromId);
       const n = Math.min(rnd(d), ST.cur.mm);
       ST.cur.mm -= n;
-      const g = A ? manaGain(A, n) : { to: "" };
+      const g = A ? manaGain(A, n, undefined, "Incendium: Pure") : { to: "" };
       return "Incendium: d" + d + " → " + n + " Mana drained" + g.to;
     }
   }

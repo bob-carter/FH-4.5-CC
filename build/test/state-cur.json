@@ -710,6 +710,11 @@
    "cleared": [],
    "note": "startBattle deletes it (key list in actions.js)"
   },
+  "paPwr": {
+   "lifetime": "saved",
+   "cleared": [],
+   "note": "Power Armor powered by the Special Gemstone (reg/tech.js paGem)"
+  },
   "paOff": {
    "lifetime": "rest",
    "cleared": [

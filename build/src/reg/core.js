@@ -480,7 +480,9 @@ const regSig = st =>
             (o.mods ? JSON.stringify(o.mods) : 0) + // the whole of it: a changed setting (a Tsukumogami tier) keeps its length
             (o.manual ? ":m" : "") +
             (o.key ? "" : ":" + o.name) +
-            (o.stored ? ":s" : "")
+            (o.stored ? ":s" : "") +
+            (o.paIn ? ":pi" + (o.paStop ? 1 : 0) : "") +
+            (o.parts && paOf(o) && paDead(o) ? ":x" : "") // a Power Armor piece at 0 CD disables its Integrated Traits
         )
         .join(",")
     )
@@ -515,7 +517,7 @@ function regOwned(st) {
 }
 // an Item copy whose record runs: equipped, not dropped, not stored away
 function itemActive(o) {
-  return !!(o && o.eq && !o.dropped && !o.stored && !(o.broken && !(o.od > 0)) && BYKEY[o.key]);
+  return !!(o && o.eq && !o.dropped && !o.stored && !o.paStop && !(o.broken && !(o.od > 0)) && BYKEY[o.key]); // paStop: integrated into Power Armor that can't use it now (reg/tech.js)
 }
 REG_LIVE = true;
 const regOrd = (R, key) => (R.orders && R.orders[key] != null ? R.orders[key] : +R.order || 0);

@@ -683,11 +683,19 @@ function armorHit(p, cp, d) {
   let n = 0,
     txt = "";
   if (!p.ignoreDN && !(p.imbue || []).some(x => /^Fulgur/.test(x)) && auto("recvMods") && d > 0) {
-    const ad = armorDie(ST, cp, p);
+    const ad = armorDie(ST, cp, p),
+      fx = DN_MODE === "rolled" && !(DN_VALS && DN_VALS.armor != null) ? 0 : paDN(ST, c); // Power Armor: the battery's flat bonus
     if (ad && dnOn()) {
-      n = Math.min(d, dnRoll("armor", ad));
+      n = Math.min(d, dnRoll("armor", ad) + fx);
       dnNote("armor", n);
-      txt = "Armor Damage Negation (d" + ad + dnTag("armor") + "): " + n + " negated · ";
+      txt =
+        "Armor Damage Negation (d" +
+        ad +
+        (fx ? " + " + fx + " battery" : "") +
+        dnTag("armor") +
+        "): " +
+        n +
+        " negated · ";
     }
   }
   const a = d - n,
@@ -695,6 +703,15 @@ function armorHit(p, cp, d) {
   hitCloth(c, cp, a);
   txt += ST.ui.lastHit;
   const absorbed = a > 0 && effCd(c, cp) === was && was > 0; // SP took the hit: nothing reaches the body
+  // Power Armor: a top-20% roll that damages the piece deals the same damage to the item Toggled On in it (reg/tech.js)
+  if (p.top && !absorbed && a > 0)
+    paItems(ST, c)
+      .filter(o => o.eq)
+      .forEach(o => {
+        const od = o.od ?? itemProps(BYKEY[o.key], o).od | 0;
+        o.od = Math.max(0, od - a);
+        txt += " · " + itemName(o) + " (integrated) OD " + od + "→" + o.od;
+      });
   return { txt, body: absorbed ? 0 : fl(a / 4) };
 }
 function recvAdj(type, d, p) {

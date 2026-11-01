@@ -1267,31 +1267,54 @@ function drawSrc(st) {
     const m = mechRec(st);
     return m && mechBat(st) > 0 ? { kind: "mech", o: m, st } : null;
   } // Transformative Mech Suit's Internal Battery (reg/tech.js)
+  if (d === "pa") return paOn(st) && paPowMM(st) > 0 ? { kind: "pa", st } : null; // Power Armor's batteries (or its Special Gemstone)
   const o = (st.items || []).find(x => x.id === d);
   return o && itemActive(o) && gemCap(st, o) > 0 ? { kind: "item", o, st } : null;
 }
-const srcMM = s => (s.kind === "mech" ? mechBat(s.st) : Math.max(0, (s.kind === "host" ? s.g.A.mm : s.o.gemMM) | 0));
+const srcMM = s =>
+  s.kind === "mech"
+    ? mechBat(s.st)
+    : s.kind === "pa"
+      ? paPowMM(s.st)
+      : Math.max(0, (s.kind === "host" ? s.g.A.mm : s.o.gemMM) | 0);
 // a Draw source's limit, and setting its Mana
-const srcCap = s => (s.kind === "mech" ? mechCapNow(s.st) : s.kind === "host" ? s.g.S.mm | 0 : gemCap(s.st, s.o));
+const srcCap = s =>
+  s.kind === "mech"
+    ? mechCapNow(s.st)
+    : s.kind === "pa"
+      ? paPowCap(s.st)
+      : s.kind === "host"
+        ? s.g.S.mm | 0
+        : gemCap(s.st, s.o);
 function srcSet(s, v) {
   v = Math.max(0, v | 0);
   if (s.kind === "mech") mechBatSet(s.st, v);
+  else if (s.kind === "pa") paSet(s.st, v);
   else if (s.kind === "host") s.g.A.mm = v;
   else s.o.gemMM = v;
 }
 const srcLabel = s =>
-  s.kind === "mech" ? mechPwrName(s.st) : s.kind === "host" ? "the Special Gemstone" : itemName(s.o);
+  s.kind === "mech"
+    ? mechPwrName(s.st)
+    : s.kind === "pa"
+      ? paGem(s.st)
+        ? "the Special Gemstone (Power Armor)"
+        : "the Power Armor batteries"
+      : s.kind === "host"
+        ? "the Special Gemstone"
+        : itemName(s.o);
 // Mana restored to st (Elemental Absorption, Incendium: Pure, Mana Drip, Magic Devour, Life Devour): into the active Mana source,
 // up to its limit (Full Mech's power, else the Draw source), else the Mana Meter (up to cap; no limit when cap is left out).
+// from: the Trait restoring it; Power Armor takes it instead when that Trait is integrated (or is Elemental Absorption).
 // manaRoom: how much fits; manaGain → {n: Mana restored, to: " (into …)" when it went to a source}
-function manaRoom(st, cap) {
-  const s = drawSrc(st);
+function manaRoom(st, cap, from) {
+  const s = paFeeds(st, from) ? { kind: "pa", st } : drawSrc(st);
   return s ? Math.max(0, srcCap(s) - srcMM(s)) : cap == null ? Infinity : Math.max(0, cap - (st.cur.mm | 0));
 }
-function manaGain(st, n, cap) {
+function manaGain(st, n, cap, from) {
   n = Math.max(0, n | 0);
   n = fl(n * blessedF(st, "Overflowing Fountain")); // Sanctified: All Mana gained is Doubled
-  const s = drawSrc(st);
+  const s = paFeeds(st, from) ? { kind: "pa", st } : drawSrc(st);
   if (s) {
     const t = Math.min(n, Math.max(0, srcCap(s) - srcMM(s)));
     srcSet(s, srcMM(s) + t);
@@ -1322,6 +1345,7 @@ function manaSpend(st, n) {
     const t = Math.min(srcMM(s), n);
     if (s.kind === "host") s.g.A.mm = srcMM(s) - t;
     else if (s.kind === "mech") mechBatSet(s.st, srcMM(s) - t);
+    else if (s.kind === "pa") paSet(s.st, srcMM(s) - t);
     else s.o.gemMM = srcMM(s) - t;
     left -= t;
   }

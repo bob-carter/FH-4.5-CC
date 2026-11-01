@@ -50,7 +50,7 @@ const pileSpots = () =>
 function pileDrop(st, o, why) {
   const g = TABS.includes(st) && groupOf(st),
     i = g ? st.items.indexOf(o) : -1;
-  if (i < 0) return null;
+  if (i < 0 || o.paIn) return null; // integrated into Power Armor: never dropped
   artifactLeaves(st, o);
   st.items.splice(i, 1);
   o.eq = false;

@@ -62,8 +62,8 @@
  },
  "Power Armor Upgrade": {
   "s": "partial",
-  "w": "5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source.",
-  "m": "C.O.C.B.L.O.C Automatic, the battery's Damage Negation and the rest of the parts list."
+  "w": "batteries as one pool, 5 Mana every Offensive and Reactionary Roll, deactivation (−10 per piece) and the Artifact of Power, the battery Damage Negation and the destroyed-battery backlash, Rest and battery MR recharge, C.O.C.B.L.O.C (Mana Barrier, 1 AP), the Power Source when drawing from the batteries, Gemstone Host power, Mundane / One Spell Pony / Chosen Discipline / Dedicated Warrior casting, Integrated Traits picked per piece, Mana recovery Traits feeding the batteries, integrated items.",
+  "m": "Battery Bitch (Tool Forms aren't built); which body part a non-held High Tech or Something item fits (any piece)."
  },
  "Vore-ior": {
   "s": "partial",

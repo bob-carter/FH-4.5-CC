@@ -605,13 +605,15 @@ function ownedEntries(st) {
   for (const o of st.items) {
     if (o.dropped || !BYKEY[o.key]) continue;
     // an unequipped item still lends a Gift Soul (Tsukumogami: anywhere in the inventory)
-    out.push(...modVirtuals(o, o.label || BYKEY[o.key].n, o.eq ? "" : "Gift"));
+    out.push(...modVirtuals(o, o.label || BYKEY[o.key].n, o.eq || o.paIn ? "" : "Gift")); // integrated into Power Armor: On or Off
   }
   for (const c of st.simpleCloth ? [] : st.clothes) {
     if (c.eq === false) continue;
     out.push(...modVirtuals(c, c.name));
   }
-  return out.filter(x => x[1]);
+  // a Trait integrated into a Power Armor piece at 0 CD is disabled (reg/tech.js)
+  const off = typeof paDisKeys === "function" ? paDisKeys(st) : null;
+  return out.filter(x => x[1] && !(off && off.size && (x[2] === "trait" || x[2] === "virt") && off.has(x[0].key)));
 }
 function itemGrantedKeys(st) {
   const out = [];
@@ -630,7 +632,7 @@ function itemGrantedKeys(st) {
   let only = "";
   (st.items || []).forEach(o => {
     if (o.dropped) return;
-    only = o.eq ? "" : "Gift"; // unequipped: only a Gift Soul
+    only = o.eq || o.paIn ? "" : "Gift"; // unequipped: only a Gift Soul (integrated into Power Armor: everything, On or Off)
     if (!only || (o.mods || []).length) scan(o);
   });
   only = "";
@@ -640,11 +642,13 @@ function itemGrantedKeys(st) {
   return out;
 }
 function hasName(st, n) {
+  const off = typeof paDisKeys === "function" && st.clothes ? paDisKeys(st) : null; // integrated into a Power Armor piece at 0 CD
+  const ok = k => !(off && off.has(k));
   return (
-    grantedTraits(st).some(([k]) => BYKEY[k].n === n) ||
+    grantedTraits(st).some(([k]) => BYKEY[k].n === n && ok(k)) ||
     st.chars.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n) ||
-    st.traits.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n) ||
-    itemGrantedKeys(st).some(k => BYKEY[k] && BYKEY[k].n === n)
+    st.traits.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n && ok(o.key)) ||
+    itemGrantedKeys(st).some(k => BYKEY[k] && BYKEY[k].n === n && ok(k))
   );
 }
 // o.tierSet: a copy that carries its own first tier (materialized items: Armory Creation)

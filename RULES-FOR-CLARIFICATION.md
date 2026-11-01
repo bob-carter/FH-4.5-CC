@@ -80,6 +80,15 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Ruling |
 |---|---|
+| Power Armor Upgrade: "Every Roll … will Cost 5 Mana" | Every Offensive and Reactionary Roll the wearer makes (sent or not, defending included), not Sensitivity Rolls; Full Mech counts the same rolls. 2026-11-01. |
+| Power Armor Upgrade: battery Damage Negation | The battery bonus is added to that piece's armor Damage Negation result each time it negates. 2026-11-01. |
+| Power Armor Upgrade: backlash | The destroyed battery's DN bonus × the batteries equipped (the destroyed one counted), as True Damage to every other battery piece's CD on each part it covers; the destroyed battery is at 0 Mana until the piece is fixed. 2026-11-01. |
+| Power Armor Upgrade: Deactivated | No equipped battery holds Mana (or none is equipped), or the Artifact of Power is lost: the battery DN, Integrated Trait bonuses, C.O.C.B.L.O.C and integrated items stop; each equipped piece −10 Attack / Evasion / Escape; rolls stop costing Mana. 2026-11-01. |
+| Power Armor Upgrade: Mundane / One Spell Pony / Chosen Discipline / Dedicated Warrior | Spells, Barriers, Curse removal and Mana Traits while the armor runs, paid from the battery; no Power Source needed. 2026-11-01. |
+| Power Armor Upgrade: Power Source | The halving applies only when the Spell is paid from the battery (Draw set to the Power Armor). 2026-11-01. |
+| Power Armor Upgrade: Integrated Traits | The actual Traits picked per piece, sorted by book (Magic, Physical, Curse Trait), each Trait once; a piece at 0 CD disables its Traits and their bonuses. 2026-11-01. |
+| Power Armor Upgrade: integrated items | Assigned to a piece covering a matching body part; never dropped or taken; Toggled On / Off for 1 AP in place of Equip, one On per piece; a top-20% damaging hit on the piece deals that damage to the On item's OD; unusable at 0 OD or with the piece at 0 CD; Gemstone Mana joins the pool; Enhanced / Malice Infused Traits work On or Off; a Tsukumogami Soul has its own 1 AP switch. 2026-11-01. |
+| Power Armor Upgrade: alternative power | Gemstone Host: a switch (1 AP in battle) draws the armor's Mana from the Special Gemstone; Battery Bitch stays rule text (Tool Forms aren't built). 2026-11-01. |
 | Tsukumogami (Mastery): Polemokinesis | "Penalties Disabled": the penalties chosen to unlock tiers (Roll, HP, Sensitivity) are lifted while the item is equipped; the tiers, their MM bonus and the two- / three-penalty bonuses stay. 2026-10-31. |
 | Tsukumogami (Endow): Polemokinesis | "All Spell Tiers accessible without Any Penalties or Bonuses": all five tiers castable, no penalties, no MM bonus, no double-damage / half-cost bonuses. 2026-10-31. |
 | Tsukumogami (Mastery / Endow): "Roll Penalties from Soul are Removed" | Shinobi No Jutsu: its −20 to Attack and Grapple. Otherworldly Entity: the halved rolls while the Entity is summoned (halved damage and AP stay). Master of One: the other rolls aren't halved. Item Proficiency ("All Penalties"): its Skill Issue penalties. 2026-10-31. |

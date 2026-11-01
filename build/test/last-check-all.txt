@@ -1,7 +1,9 @@
-Full check: current v0.5.20.0 against e88b802 (e88b802)
+Full check: current v0.5.21.0 against 4c769ff (4c769ff)
 Goldens: 2423 / 2425 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
 Interactions: 26 / 26 match
-Tables: 1 differences (457 entries)
-  ADV Polemokinesis: differs
-Rules: 317 / 317 pass
-FAILED in 174 s
+Tables: 3 differences (457 entries)
+  RX Magic Devour: differs
+  RX Transformative Mech Suit: differs
+  IMBUE Incendium: Pure: differs
+Rules: 331 / 331 pass
+FAILED in 157 s

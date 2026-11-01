@@ -106,8 +106,8 @@ REG("Life Devour", {
       ST.cur.devoured = (ST.cur.devoured || []).concat(TAB_ID(t));
       const mp = C.parts.find(p => p.n === "Main Body") ? "Main Body" : "Head";
       ST.hp[mp] = Math.min(C.maxOf(mp), C.hpOf(mp) + fl(hp * blessedF(ST, "Loved Existence")));
-      manaGain(ST, mm, C.stats.MM);
-      return "Life Devour: " + tabName(t) + " (" + pc + "%) → +" + hp + " HP, +" + mm + " Mana";
+      const lg = manaGain(ST, mm, C.stats.MM, "Life Devour");
+      return "Life Devour: " + tabName(t) + " (" + pc + "%) → +" + hp + " HP, +" + lg.n + " Mana" + lg.to;
     }
   },
   battleEnd(st) {
@@ -243,10 +243,10 @@ REG("Magic Devour", {
               return PK_NAMES.includes(tr) ? pkCost(tr, "Single", "Normal", 0) : 40;
             })();
       const n = fl((sp ? (corr ? p.dmgPot | 0 : p.dmg | 0) : cost) / 2),
-        room = manaRoom(ST, C.stats.MM),
+        room = manaRoom(ST, C.stats.MM, "Magic Devour"),
         mm = Math.min(n, room),
         hp = n - mm,
-        gm = manaGain(ST, mm, C.stats.MM);
+        gm = manaGain(ST, mm, C.stats.MM, "Magic Devour");
       if (hp > 0)
         ST.hp["Main Body"] = Math.min(
           C.maxOf("Main Body"),
@@ -410,7 +410,7 @@ REG("Mana Drip", {
     if (!OFFR.concat(["SPELL"]).includes(p.type)) return;
     const n = fl((computeFor(A).stats.MR | 0) / (boosted(A, "Mana Drip") ? 2 : 4));
     if (n) {
-      const g = manaGain(A, n);
+      const g = manaGain(A, n, undefined, "Mana Drip");
       return "Mana Drip: +" + g.n + " Mana" + g.to;
     }
   }

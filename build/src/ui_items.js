@@ -346,17 +346,19 @@ function itemsDashHTML() {
         `<h5>${esc(itemName(o))}</h5><div class="tiny muted">${esc(e.n)} · ${esc(e.g)} · weight ${ip.w * (o.qty || 1)}${ip.dn ? " · DN d" + ip.dn : ""}</div><div style="max-width:340px;margin-top:4px">${esc(entrySummary(e))}</div>${implOf(e) ? `<div class="tiny warnline" style="max-width:340px;margin-top:4px">⚠ ${esc(implText(e))}</div>` : ""}`
       );
       return `<div class="itrow flex small ${o.dropped ? "muted" : ""}"><b class="abil-n" data-tip="${t}">${esc(itemName(o))}</b>${implChip(e, 1)}${(o.qty || 1) > 1 ? `<span class="chip">×${o.qty}</span>` : ""}${
-        o.eq && !o.dropped && ip.held
-          ? (() => {
-              const L = heldPicker(ST, o, C);
-              return L.length
-                ? `<span class="tiny muted">held in</span>${sel(`items.${i}.slot`, L, o.slot || L[0][0], 'class="xs" style="width:auto"')}`
-                : '<span class="warnline tiny">no free limb</span>';
-            })()
-          : where
-            ? `<span class="tiny muted">${esc(where)}</span>`
-            : ""
-      }<span class="itctl">${itemUseBtn(o, i)}${gemCtl(o)}${ip.od ? `<label class="inline tiny" title="Object Durability">OD ${num(`items.${i}.od`, od, "xs")}<span class="muted">/${ip.od}</span></label>` : ""}${o.dropped ? `<span class="warnline tiny">dropped</span><button class="sm" data-a="pickUp" data-i="${i}">Pick up</button>` : chk(`items.${i}.eq`, o.eq, "Equip") + (o.eq && e.g === "Apparel" ? "" : `<button class="sm" data-a="dropOwn" data-i="${i}" data-tip="Put it on the ground at your Position (0 AP). Anyone there can pick it up.">Drop</button>`)}</span>${itemUIHTML(o, i)}</div>`;
+        o.paIn
+          ? `<span class="tiny muted">integrated · ${esc((paHost(ST, o) || {}).name || "Power Armor")}${o.paStop ? " · unusable now" : ""}</span>`
+          : o.eq && !o.dropped && ip.held
+            ? (() => {
+                const L = heldPicker(ST, o, C);
+                return L.length
+                  ? `<span class="tiny muted">held in</span>${sel(`items.${i}.slot`, L, o.slot || L[0][0], 'class="xs" style="width:auto"')}`
+                  : '<span class="warnline tiny">no free limb</span>';
+              })()
+            : where
+              ? `<span class="tiny muted">${esc(where)}</span>`
+              : ""
+      }<span class="itctl">${itemUseBtn(o, i)}${gemCtl(o)}${ip.od ? `<label class="inline tiny" title="Object Durability">OD ${num(`items.${i}.od`, od, "xs")}<span class="muted">/${ip.od}</span></label>` : ""}${o.paIn ? `<button class="sm ${o.eq ? "primary" : ""}" data-a="paItemTog" data-id="${o.id}" title="Toggle it On or Off (1 AP in battle; one On per Power Armor piece)">${o.eq ? "On" : "Off"}</button>` : o.dropped ? `<span class="warnline tiny">dropped</span><button class="sm" data-a="pickUp" data-i="${i}">Pick up</button>` : chk(`items.${i}.eq`, o.eq, "Equip") + (o.eq && e.g === "Apparel" ? "" : `<button class="sm" data-a="dropOwn" data-i="${i}" data-tip="Put it on the ground at your Position (0 AP). Anyone there can pick it up.">Drop</button>`)}</span>${itemUIHTML(o, i)}</div>`;
     });
   const over = C.weight > C.stats.WC;
   return `<div class="card itemsdash" data-j="items"><h4>Items <span class="r tiny ${over ? "warnline" : "muted"}">weight ${C.weight} / ${C.stats.WC}${over ? " · over capacity" : ""}</span></h4>${hostGemRow()}${rows.join("")}${pileHere()}</div>`;

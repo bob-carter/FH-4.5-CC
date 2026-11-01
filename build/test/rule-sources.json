@@ -11633,5 +11633,193 @@
    "b": "Items",
    "q": "Clothing Powered | Can use CD to Determine Dice Size."
   }
+ ],
+ "pa.rollCost": [
+  {
+   "b": "Items",
+   "q": "Every Roll made wearing Any Power Armor Pieces will Cost 5 Mana and will be taken from its Mana Battery"
+  },
+  {
+   "r": "Power Armor's 5 Mana a roll: every Offensive and Reactionary Roll the wearer makes (sent at someone or not, defending included), not Sensitivity Rolls; Full Mech's per-roll cost counts the same rolls.",
+   "d": "2026-11-01"
+  }
+ ],
+ "pa.dn": [
+  {
+   "b": "Items",
+   "q": "Damage Negation is given a Flat Additive Modifier based on the Weight of the Mana Battery"
+  },
+  {
+   "b": "Items",
+   "q": "This Bonus only applies to the Power Armor Piece it is housed in."
+  },
+  {
+   "r": "The battery's Damage Negation bonus is added to the armor Damage Negation result each time that piece negates.",
+   "d": "2026-11-01"
+  }
+ ],
+ "pa.backlash": [
+  {
+   "b": "Items",
+   "q": "If the Power Armor Piece housing the Mana Battery is Destroyed"
+  },
+  {
+   "b": "Items",
+   "q": "this will drop its Mana to Zero and make it unusable until Power Armor Piece is fixed"
+  },
+  {
+   "b": "Items",
+   "q": "Mana Battery Damage Negation x Number of Mana Batteries Equipped = True Damage"
+  },
+  {
+   "r": "Backlash: the destroyed battery's DN bonus × the batteries equipped (the destroyed one counted), as True Damage to the CD of every other battery piece on each part it covers.",
+   "d": "2026-11-01"
+  }
+ ],
+ "pa.off": [
+  {
+   "b": "Items",
+   "q": "If its Mana reaches Zero or All Mana Batteries are Unequipped"
+  },
+  {
+   "b": "Items",
+   "q": "Power Armor Upgrade will cease and each Equipped Power Armor Piece will give the Wearer -10 Rolls (Attack / Evasion / Escape)"
+  },
+  {
+   "r": "Deactivated: no equipped battery holds Mana, or the Artifact of Power is lost. The battery DN, Integrated Trait bonuses, C.O.C.B.L.O.C and integrated items stop; each equipped piece gives −10 Attack / Evasion / Escape; rolls stop costing Mana.",
+   "d": "2026-11-01"
+  }
+ ],
+ "pa.traits": [
+  {
+   "b": "Items",
+   "q": "Only One Increase per Unique Trait. Multiple of the Same Trait cannot be chosen."
+  },
+  {
+   "b": "Items",
+   "q": "Mana Recovery for Mana Batteries is added"
+  },
+  {
+   "b": "Items",
+   "q": "Base Physical Damage is Increased"
+  },
+  {
+   "b": "Items",
+   "q": "Curse Roll Bonus is Increased"
+  },
+  {
+   "b": "Items",
+   "q": "Keep in mind, if the Power Armor Piece is Reduced to 0 CD and the Assigned Integrated Traits are Disabled"
+  },
+  {
+   "r": "Integrated Traits: the actual Traits are picked per piece, each counted as Magic, Physical or Curse by its book (Curse: a Curse Trait), each Trait once; a piece at 0 CD disables its Traits and their bonuses.",
+   "d": "2026-11-01"
+  }
+ ],
+ "pa.feed": [
+  {
+   "b": "Items",
+   "q": "Alternatively, using Mana Barrier: Elemental Absorption to absorb Spells or Integrating the following Traits into the Power Armor itself will allow it to recover Mana during Battle. Keep in mind doing so will prevent the Wearer from having their own Mana recovered with these Integrated Traits"
+  }
+ ],
+ "pa.cast": [
+  {
+   "b": "Items",
+   "q": "Enables Characters with the following to use Spells"
+  },
+  {
+   "b": "Items",
+   "q": "remove Curses and Any Traits or Characteristics that require Mana while in their Power Armor"
+  },
+  {
+   "r": "Mundane, One Spell Pony, Chosen Discipline and Dedicated Warrior can use Spells, Barriers, Curse removal and Mana Traits while the Power Armor runs, paying from the battery; no Power Source is needed.",
+   "d": "2026-11-01"
+  }
+ ],
+ "pa.source": [
+  {
+   "b": "Items",
+   "q": "Each Elemental has its own Benefits when Casting from the Mana Battery"
+  },
+  {
+   "r": "The Power Source halving applies only when the Spell is paid from the battery (Draw set to the Power Armor).",
+   "d": "2026-11-01"
+  }
+ ],
+ "pa.coc": [
+  {
+   "b": "Items",
+   "q": "Power Armor worn by Characters who possess Mana Barrier comes installed with an advanced AI that can assist with regulating their Mana Barrier"
+  },
+  {
+   "b": "Items",
+   "q": "The Character can Switch between the Three Modes for 1 AP"
+  }
+ ],
+ "pa.gem": [
+  {
+   "b": "Items",
+   "q": "A Character with Gemstone Host or Battery Bitch can be used as an alternative to a Mana Battery"
+  },
+  {
+   "b": "Items",
+   "q": "they can switch between the different power sources at any time for 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "The Mana from a Gemstone Host will be drawn from the Special Gemstone itself."
+  },
+  {
+   "r": "Gemstone Host: a switch (1 AP in battle) makes the armor draw from the Special Gemstone instead of the batteries; Battery Bitch stays rule text (Tool Forms aren't built).",
+   "d": "2026-11-01"
+  }
+ ],
+ "pa.items": [
+  {
+   "b": "Items",
+   "q": "Items can only be Assigned to a Power Armor Piece if they are both capable of being Equipped to the Same Body Part"
+  },
+  {
+   "b": "Items",
+   "q": "This has the benefit of preventing it from being Dropped or Taken"
+  },
+  {
+   "b": "Items",
+   "q": "Only One Item can be Toggled On per Power Armor Piece"
+  },
+  {
+   "r": "Item integration: assigned to a piece covering a matching body part (held Weapons and Shields on an Arm piece, the rest on any piece); never dropped or taken; Toggled On / Off for 1 AP in battle in place of Equip, one On per piece; a top-20% damaging hit on the piece deals that damage to the On item's OD; unusable at 0 OD, while the piece is at 0 CD, or while the armor is deactivated.",
+   "d": "2026-11-01"
+  }
+ ],
+ "pa.itemHit": [
+  {
+   "b": "Items",
+   "q": "Successful Rolls that inflict Damage within the Top Twenty Percent of their Dice will Damage the Integrated Item along with the Power Armor Piece"
+  },
+  {
+   "b": "Items",
+   "q": "The Integrated Item cannot be used once either its OD is Reduced to Zero or the Power Armor Piece it is Integrated into has Zero CD"
+  },
+  {
+   "r": "Item integration: assigned to a piece covering a matching body part (held Weapons and Shields on an Arm piece, the rest on any piece); never dropped or taken; Toggled On / Off for 1 AP in battle in place of Equip, one On per piece; a top-20% damaging hit on the piece deals that damage to the On item's OD; unusable at 0 OD, while the piece is at 0 CD, or while the armor is deactivated.",
+   "d": "2026-11-01"
+  }
+ ],
+ "pa.itemSouls": [
+  {
+   "b": "Items",
+   "q": "Traits from Enhanced or Malice Infused Items can be used regardless if the Item itself is Toggled On or Off"
+  },
+  {
+   "b": "Items",
+   "q": "Characteristics from Tsukumogami Items can be Disabled or Enabled for 1 AP regardless if the Item itself is Toggled On or Off"
+  }
+ ],
+ "pa.itemGem": [
+  {
+   "b": "Items",
+   "q": "MM from Gemstone Items will be added to the overall Mana Battery Pool"
+  }
  ]
 }
