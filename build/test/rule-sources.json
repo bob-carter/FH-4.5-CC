@@ -12103,5 +12103,21 @@
    "r": "Pain To Pleasure: each Sadist makes a regular Sensitivity Roll (ruling 3); All Damage is HP damage of any kind, Sexual Damage doesn't count (T5)",
    "d": "2026-11-01"
   }
+ ],
+ "plushie.stats": [
+  {
+   "b": "Body",
+   "q": "So pokable and soft! Default +200 HP and +1000 MM. The boons from their extra squishiness does come at the cost of nimbleness, Halving All Evasion Rolls (Rounded Down)."
+  }
+ ],
+ "henshin.mech": [
+  {
+   "b": "Soul",
+   "q": "Their Unpowered State is quite limited. These limitations include: … - Transformative Mech Suit Characters cannot switch to Full Mech Mode."
+  },
+  {
+   "b": "Soul",
+   "q": "Upon transforming into their Powered State, their limitations are removed."
+  }
  ]
 }

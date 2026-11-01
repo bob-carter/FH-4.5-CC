@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.5.26.0",
+  "version": "0.5.27.0",
   "changelog": [
+    {
+      "v": "0.5.27.0",
+      "date": "2026-11-01",
+      "notes": [
+        "Living Plushie: Default +200 HP and +1000 MM (the 2026-11-01 rule), no longer doubled; Evasion still halved.",
+        "Henshin A Go Go Baby!: a Transformative Mech Suit character can't switch to Full Mech Mode while Unpowered (the switch warns), and reverting to Unpowered drops them to Compact Mode."
+      ]
+    },
     {
       "v": "0.5.26.0",
       "date": "2026-11-01",

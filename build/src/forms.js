@@ -56,6 +56,15 @@ function formSwitch(st, id, why) {
   if (from === id) return;
   formSnapshot(st);
   formLoad(st, id);
+  // back to the Unpowered State (Henshin A Go Go Baby!): a Transformative Mech Suit drops out of Full Mech Mode
+  if (id === "base" && regRule(st, "henshin")) {
+    const m = mechRec(st);
+    if (m && (m.tier | 0) === 1) {
+      m.tier = 0;
+      mechSync(st, m);
+      why = (why ? why + " · " : "") + "Full Mech Mode → Compact Mode (Unpowered)";
+    }
+  }
   const heal = from === "base" && id !== "base";
   if (heal) {
     const prev = ST;

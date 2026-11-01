@@ -48653,17 +48653,9 @@
    "s": "built",
    "where": "entry Mundane (its data / registry record)"
   },
-  "Body|Living Plushie|So pokable and soft! Default +200 HP and +1000 MM. The boons from their extra squishiness does come ": {
-   "s": "gap",
-   "why": "the 2026-11-01 rulebook gives +200 HP and +1000 MM; data/body1.js still doubles Default HP and MM (the small rule-change version)"
-  },
   "Soul|Mundane|MM ÷ 25 = Resistance Roll Bonus (Rounded Down)": {
    "s": "built",
    "where": "engine.js Mundane conversion (fl: rounded down)"
-  },
-  "Soul|Henshin A Go Go Baby!|- Transformative Mech Suit Characters cannot switch to Full Mech Mode.": {
-   "s": "gap",
-   "why": "new in the 2026-11-01 rulebook: the Mode switch doesn't check it yet (the small rule-change version)"
   },
   "Curses|Blessing Manifestation|Once a Blessing has been given, another one cannot be given until they have a Long Rest.": {
    "s": "gap",

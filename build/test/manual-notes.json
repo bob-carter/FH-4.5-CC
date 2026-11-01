@@ -259,11 +259,7 @@
  "Spiritual Dependence": null,
  "Idol Theory": null,
  "Pain To Pleasure": null,
- "Living Plushie": {
-  "s": "partial",
-  "w": "Evasion halved.",
-  "m": "Default HP and MM are still doubled on the sheet; the 2026-11-01 rule is +200 HP and +1000 MM: adjust by hand until the fix."
- },
+ "Living Plushie": null,
  "Empathy Protection": null,
  "Voodoo Protection": null,
  "Voodoo Karma": null,

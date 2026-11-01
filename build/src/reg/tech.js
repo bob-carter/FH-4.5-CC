@@ -385,6 +385,9 @@ function mechWarn(st, o, to) {
         " is empty: Full Mech Mode shuts down on its first roll."
     );
   if (to === 1 && fxFlag(st, "mechLock")) W.push("A virus locks them in Compact Mode.");
+  // Henshin A Go Go Baby!: the Unpowered State can't switch to Full Mech Mode
+  if (to === 1 && regRule(st, "henshin") && !isTransformed(st))
+    W.push("Unpowered (Henshin A Go Go Baby!): Full Mech Mode needs the Powered State; Transform first.");
   if (st.cur.inBattle && (st.cur.ap | 0) < 1) W.push("Switching costs 1 AP (has " + (st.cur.ap | 0) + ").");
   return W;
 }
