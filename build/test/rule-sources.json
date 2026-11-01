@@ -12119,5 +12119,11 @@
    "b": "Soul",
    "q": "Upon transforming into their Powered State, their limitations are removed."
   }
+ ],
+ "tp.single": [
+  {
+   "b": "Magic",
+   "q": "Single-Target Caster and Target."
+  }
  ]
 }

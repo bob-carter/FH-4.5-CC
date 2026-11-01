@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.5.28.0",
+  "version": "0.5.29.0",
   "changelog": [
+    {
+      "v": "0.5.29.0",
+      "date": "2026-11-01",
+      "notes": [
+        "Telepathy fixes from testing in the sheet: Share now gives every temporary roll modifier and Status Effect however it was added (the manual Add button, Sensitivity penalties, the status list), once each.",
+        "A Single-Target Wordless Connection with no target is refused before any Mana or AP is spent; Omni connections get Edit bonds too, so a character cut off by IP Ban can be added again; the Telepathy entries no longer show a 'Use · apply by hand' button (they are used on the Telepathy card); Voodoo Ritual's log line reads cleanly."
+      ]
+    },
     {
       "v": "0.5.28.0",
       "date": "2026-11-01",

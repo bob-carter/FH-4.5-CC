@@ -1,6 +1,16 @@
-Full check: current v0.5.28.0 against 381e932 (381e932)
+Full check: current v0.5.29.0 against 0538da2 (0538da2)
 Goldens: 2429 / 2431 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
 Interactions: 26 / 26 match
-Tables: identical (451 entries)
-Rules: 356 / 356 pass
-FAILED in 189 s
+Tables: 10 differences (451 entries)
+  ABIL : key order differs
+  ABIL Antenna Adjustment: added
+  ABIL Empathy Sponge: added
+  ABIL Share: added
+  ABIL Voodoo Ritual: added
+  ABIL Spiritual Dependence: added
+  ABIL Idol Theory: added
+  ABIL Pain To Pleasure: added
+  ABIL IP Ban: added
+  ABIL Intimate Connection: added
+Rules: 357 / 357 pass
+FAILED in 185 s

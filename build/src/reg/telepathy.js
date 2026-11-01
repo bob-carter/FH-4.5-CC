@@ -213,7 +213,7 @@ function telepathyHTML() {
   const card = L.map(x => {
     const mine = x.by === me,
       by = tabOf(x.by);
-    const head = `<div class="flex small"><b>${esc(by ? tabName(by) : "?")}'s Wordless Connection</b><span class="chip">${esc(x.tier)} · Frequency ${x.freq}</span>${x.kept ? '<span class="chip">Spell ended: kissed bonds only</span>' : ""}${mine && !x.kept && x.type === "AOE" ? `<button class="sm" data-a="tpEdit" data-l="${x.id}">Edit bonds</button>` : ""}${mine && !x.kept && x.type === "Omni" ? `<label class="inline"><input type="checkbox" data-a="tpExcl" data-ev="change" data-l="${x.id}" ${x.excl ? "checked" : ""}> Leave myself out</label>` : ""}</div>`;
+    const head = `<div class="flex small"><b>${esc(by ? tabName(by) : "?")}'s Wordless Connection</b><span class="chip">${esc(x.tier)} · Frequency ${x.freq}</span>${x.kept ? '<span class="chip">Spell ended: kissed bonds only</span>' : ""}${mine && !x.kept && x.type !== "Single" ? `<button class="sm" data-a="tpEdit" data-l="${x.id}">Edit bonds</button>` : ""}${mine && !x.kept && x.type === "Omni" ? `<label class="inline"><input type="checkbox" data-a="tpExcl" data-ev="change" data-l="${x.id}" ${x.excl ? "checked" : ""}> Leave myself out</label>` : ""}</div>`;
     // the caster sees every bond of the connection; a member only the ones they are in
     const bonds = x.bonds
       .map((b, i) => {
@@ -329,13 +329,70 @@ const tpMainPart = (c, part) =>
     : c.parts.some(x => x.n === "Main Body")
       ? "Main Body"
       : "Head";
-// a Status Effect given to another character (Share), as addStatus does for ST
-let TP_SHARING = 0;
+// a Status Effect given to another character (Share, Empathy Sponge, Voodoo Ritual), as addStatus does for ST; marked shared so
+// Share doesn't give it on again
 function tpGiveStatus(t, n) {
   if (t.status.some(s => s.name === n) || immuneTo(t, n)) return false;
-  t.status.push({ name: n, turns: STATUS[n] && STATUS[n].turns != null ? STATUS[n].turns : null });
+  t.status.push({ name: n, turns: STATUS[n] && STATUS[n].turns != null ? STATUS[n].turns : null, shared: 1 });
   statusHook(t, n);
   return true;
+}
+// Share, on every commit: a temporary roll modification (an effect with modifiers, not a Sustained Spell's: Idol Theory shares those)
+// or a Status Effect a member gained since is given to the other members of the bonds where Share works. The original is marked
+// shareDone, the copies shared, so nothing is given twice; switching Share on marks what the members already have
+const tpShareable = e =>
+  !e.sus &&
+  !e.idol &&
+  !e.shared &&
+  !e.shareDone &&
+  e.mods &&
+  Object.keys(e.mods).length &&
+  !/^(Wordless|Intertwined)/.test(e.name || "");
+function tpShareMark(b) {
+  b.members
+    .map(tabOf)
+    .filter(Boolean)
+    .forEach(t => {
+      fxList(t)
+        .filter(tpShareable)
+        .forEach(e => (e.shareDone = 1));
+      t.status.filter(s => !s.shared).forEach(s => (s.shareDone = 1));
+    });
+}
+function tpShareSync() {
+  tpLinks().forEach(L =>
+    L.bonds.forEach(b => {
+      if (!tpOnIn(L, b, "Share")) return;
+      const M = b.members.map(tabOf).filter(Boolean);
+      M.forEach(t => {
+        const O = M.filter(x => x !== t);
+        fxList(t)
+          .filter(tpShareable)
+          .forEach(e => {
+            e.shareDone = 1;
+            const got = O.filter(o =>
+              addEffect(
+                o,
+                Object.assign({}, e, {
+                  id: undefined,
+                  shareDone: undefined,
+                  shared: 1,
+                  src: (e.src || "") + " (Share: " + tabName(t) + ")"
+                })
+              )
+            );
+            if (got.length) tpNote(t, "Share", e.name + " given to " + got.map(tabName).join(", "));
+          });
+        t.status
+          .filter(s => !s.shared && !s.shareDone)
+          .forEach(s => {
+            s.shareDone = 1;
+            const got = O.filter(o => tpGiveStatus(o, s.name));
+            if (got.length) tpNote(t, "Share", s.name + " given to " + got.map(tabName).join(", "));
+          });
+      });
+    })
+  );
 }
 
 // ---- Sensitivity Rolls: what one roll did to the roller (PP gained, Mana lost, Sexual Damage, its Penalty Effects and
@@ -448,14 +505,14 @@ function tpVoodoo(r, p, part) {
       tpNote(P, "Voodoo Ritual", "Took " + r.d + " True Damage (" + pp + ") for " + tabName(ST));
       return {
         d: 0,
-        txt: r.txt + " · Voodoo Ritual: " + tabName(P) + " takes it as True Damage (" + pp + " −" + r.d + ")"
+        txt: r.txt + "Voodoo Ritual: " + tabName(P) + " takes it as True Damage (" + pp + " −" + r.d + ") · "
       };
     }
     if (k === "Vessel" && who === me) {
       const V = b.members.filter(m => m !== me && tabOf(m));
       if (!V.length) continue;
       (b.split = b.split || []).push({ id: uid(), d: r.d, part });
-      return { d: 0, txt: r.txt + " · Voodoo Ritual: " + r.d + " to divide among the Victims (Telepathy card)" };
+      return { d: 0, txt: r.txt + "Voodoo Ritual: " + r.d + " to divide among the Victims (Telepathy card) · " };
     }
   }
   return r;
@@ -609,6 +666,15 @@ REG("Wordless Connection", {
     tsType(x.ts) === "Single" && x.target === x.caster
       ? { skip: "choose another character" }
       : { flags: { telepathy: 1 }, note: "Magical Bond · Frequency Strength " + (TP_FREQ[tier] || 20) },
+  block(st, o) {
+    if (st.roll.type !== "TSPELL:" + o.id) return;
+    const ts = traitSpell(o);
+    if (ts && tsType(ts) === "Single" && (!st.roll.vs || st.roll.vs === TAB_ID(st)))
+      return [
+        "Wordless Connection",
+        "Pick the character to connect with (Against character): a Single-Target cast bonds the caster and the target"
+      ];
+  },
   spellCast(st, o, name) {
     if (name !== "Wordless Connection") return;
     const s = (st.cur.sustain || []).filter(x => x.name === name).pop();
@@ -617,6 +683,7 @@ REG("Wordless Connection", {
   orders: { "always.damaged": 20.05, "always.turnStart": 20.22 },
   commit() {
     tpSweep();
+    tpShareSync();
     tpIdolSync();
     tpPainSync();
   },
@@ -629,16 +696,6 @@ REG("Wordless Connection", {
     },
     damaged(st, r, p, part) {
       return tpVoodoo(r, p, part);
-    },
-    // Share: a Status Effect on one member is given to the others
-    statusAdded(st, n) {
-      if (TP_SHARING || !telepathic(st)) return;
-      TP_SHARING++;
-      try {
-        tpMates(st, "Share").forEach(t => tpGiveStatus(t, n));
-      } finally {
-        TP_SHARING--;
-      }
     },
     // Pain To Pleasure: the Sadist's Non-Erotic Sensitivity Rolls, one per time the Masochist was damaged
     turnStart(st, notes) {
@@ -692,6 +749,7 @@ REG("Wordless Connection", {
       if (!b || !a || L.by !== TAB_ID(ST) || (el.checked && tpAbilWhy(L, a))) return;
       if (el.checked) b.on[a[0]] = true;
       else delete b.on[a[0]];
+      if (el.checked && a[0] === "Share") tpShareMark(b);
       log(a[0], (el.checked ? "On" : "Off") + " for " + tpNames(b.members));
       commit();
     },
@@ -783,6 +841,7 @@ REG("Wordless Connection", {
 REG("Antenna Adjustment", {
   order: 20,
   rules: { antenna: 1 },
+  ability: { shown: () => false },
   actions: {
     tpAntenna(el) {
       const s = (ST.cur.sustain || []).find(x => x.link === el.dataset.link),
@@ -838,3 +897,16 @@ REG("Antenna Adjustment", {
     }
   }
 });
+
+// the abilities and IP Ban / Intimate Connection / Antenna Adjustment are used on the Telepathy card and the Sustaining line, so the
+// Abilities list doesn't offer them a Use button
+[
+  "Empathy Sponge",
+  "Share",
+  "Voodoo Ritual",
+  "Spiritual Dependence",
+  "Idol Theory",
+  "Pain To Pleasure",
+  "IP Ban",
+  "Intimate Connection"
+].forEach(n => REG(n, { ability: { shown: () => false } }));

@@ -297,30 +297,6 @@ const bondSpell = k => t => {
     (role ? " (" + (role === "Protector" ? tabName(ST) : tabName(t)) + " is the " + role + ")" : "")
   );
 };
-// Share (a Wordless Connection ability, reg/telepathy.js): a temporary roll modification added to one member is given to the
-// others in the bonds where Share works (not a Sustained Spell's effect: Idol Theory shares those); Status Effects: statusAdded
-{
-  const ae = addEffect;
-  addEffect = function (st, e) {
-    const r = ae(st, e);
-    if (
-      e &&
-      !e._shared &&
-      st &&
-      st.temps &&
-      !e.sus &&
-      !e.idol &&
-      e.mods &&
-      Object.keys(e.mods).length &&
-      !/^(Wordless|Intertwined)/.test(e.name || "") &&
-      telepathic(st)
-    )
-      tpMates(st, "Share").forEach(t =>
-        ae(t, Object.assign({}, e, { _shared: 1, id: undefined, src: (e.src || "") + " (Share)" }))
-      );
-    return r;
-  };
-}
 
 // ======================= CASTING OPTIONS =======================
 // characters Sacratus hits harder (the Sacratus record's imbue and damage)
