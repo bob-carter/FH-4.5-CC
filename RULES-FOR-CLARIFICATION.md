@@ -6,7 +6,6 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Rule text | Question | The sheet now |
 |---|---|---|---|
-| Protector with Dedicated Warrior (Soul · Dedicated Warrior) | "Can step in to receive an Offensive Roll in place of All Near Allies." | Does it reach AOE / Omni rolls, and does the Protector take one hit for every Near ally or one hit in all? | Yes for AOE / Omni rolls. Stepping in removes that roll from every ally Near the Protector (except an ally the attacker is binding or penetrating), and the Protector receives it once, on the Main Body (or keeps only their own copy if they were already a target). |
 | Transformative Mech Suit: Mana Battery Limit (Soul Characteristics) | "MM Bonuses from Level Up can be used to increase their Mana Battery Limit." | How much does one Level Up add to the battery? | Its MM bonus: a level's "Mech Battery +50" choice adds 50 to the battery limit instead of their Mana Meter (+100 with Extra Extraordinary). |
 | Surgical Precision (Body · Mind) | "capable of inflicting Any Physical Status Effect at the Cost of Halving (Rounded Down) Spell Damage" | Is Spell Damage always halved, or only on a Spell where they choose to inflict a Physical Status Effect? | Only when they choose: a toggle (off by default) halves Spell Damage. Inflicting the Physical Status Effect is by hand. (User ruling, 2026-10-23, pending the author.) |
 | Reckless Desire (Body · Pussy) | "All Sexual Damage and Mana Loss, both Dealt and Received, from Sensitivity Rolls with her Pussy are Doubled" | Which Sensitivity Rolls count as "dealt with her Pussy"? | Received: her Pussy Sensitivity Rolls. Dealt: Lewd / Violate Rolls she makes with "Using body part: Pussy". |
@@ -81,6 +80,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Ruling |
 |---|---|
+| Protector with Dedicated Warrior: "in place of All Near Allies" | It reaches AOE / Omni rolls: stepping in takes the roll off every ally Near the Protector (not one the attacker is binding or penetrating), and the Protector takes one hit for every ally, each on the Main Body. 2026-11-01. |
 | Protector: Block | The Protector can Block (or otherwise defend against) the roll they stepped in for; it reaches them as an ordinary incoming roll on their Main Body. 2026-11-01. |
 | Protector: several Protectors | When more than one Protector can step in, the incoming roll offers one dropdown to choose which. 2026-11-01. |
 | Protector and Fulgur | A Fulgur-imbued roll can't be redirected by Protector (Fulgur ignores Protector). 2026-11-01. |

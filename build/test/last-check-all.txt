@@ -1,6 +1,6 @@
-Full check: current v0.5.23.0 against d7eecf0 (d7eecf0)
+Full check: current v0.5.24.0 against 425c5b3 (425c5b3)
 Goldens: 2423 / 2425 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
 Interactions: 26 / 26 match
 Tables: identical (457 entries)
 Rules: 335 / 335 pass
-FAILED in 139 s
+FAILED in 141 s

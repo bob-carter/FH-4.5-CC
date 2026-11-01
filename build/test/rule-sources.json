@@ -11856,7 +11856,8 @@
    "q": "Can step in to receive Any Single-Target Offensive Rolls in place of an Near Ally. Any Damage received will be directed to their Main Body."
   },
   {
-   "a": "\"All Near Allies\" read as: an AOE / Omni roll too, taken off every ally Near the Protector (not one held by that attacker), the Protector receiving it once on the Main Body"
+   "r": "The Protector takes one hit for every ally (an AOE / Omni roll is taken off every ally Near the Protector, not one held by that attacker; each copy lands on the Protector's Main Body)",
+   "d": "2026-11-01"
   }
  ],
  "dw.coward": [

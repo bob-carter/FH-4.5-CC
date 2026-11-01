@@ -356,29 +356,32 @@ const SPEC_ACT = {
       }
       ST.cur.ap -= cost;
     }
-    // Protector with Dedicated Warrior on an AOE / Omni roll: the copies aimed at every other Near ally go too (not one
-    // held by that attacker); the Protector takes it once, on the Main Body
-    const also = [];
+    // Protector with Dedicated Warrior on an AOE / Omni roll: the copies aimed at every other Near ally come too (not one
+    // held by that attacker); the Protector takes one hit per ally, each on the Main Body
+    const moved = [[p, ST]];
     if (el.dataset.k === "protect" && p.multi && p.grp)
       TABS.forEach(a => {
         if (a === t || a === ST || !isAlly(a, t) || rangeBetween(a, t) !== "Near" || heldBy(a, p.fromId)) return;
-        const n = (a.incoming || []).length;
+        (a.incoming || []).filter(q => q.grp === p.grp).forEach(q => moved.push([q, a]));
         a.incoming = (a.incoming || []).filter(q => q.grp !== p.grp);
-        if (a.incoming.length < n) also.push(tabName(a));
       });
-    const had = p.grp && (t.incoming || []).some(q => q.grp === p.grp);
-    p.part = "Main Body";
-    p.cloth = null;
-    p.label += " (redirected from " + [tabName(ST)].concat(also).join(", ") + ")";
-    if (!had) (t.incoming = t.incoming || []).push(p);
+    t.incoming = t.incoming || [];
+    moved.forEach(([q, a]) => {
+      q.part = "Main Body";
+      q.cloth = null;
+      q.label += " (redirected from " + tabName(a) + ")";
+      t.incoming.push(q);
+    });
+    const all = moved.length > 1 ? " " + moved.map(([, a]) => tabName(a)).join(", ") : "";
     log(
-      el.dataset.k === "protect"
-        ? tabName(t) + " protects" + (also.length ? " " + [tabName(ST)].concat(also).join(", ") : "")
-        : "Hid behind " + tabName(t),
+      el.dataset.k === "protect" ? tabName(t) + " protects" + all : "Hid behind " + tabName(t),
       p.from +
         "'s " +
         p.label +
-        (had ? ": " + tabName(t) + " already receives it" : " now targets " + tabName(t) + "'s Main Body")
+        " now targets " +
+        tabName(t) +
+        "'s Main Body" +
+        (all ? " (" + moved.length + " hits, one per ally)" : "")
     );
     tellAttacker(p, "Redirected to " + tabName(t));
     commit();
