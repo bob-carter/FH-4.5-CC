@@ -958,30 +958,7 @@ const ACT = {
       return;
     }
     const all = loadAll();
-    all.slots = all.slots || {};
-    all.slots[n] = JSON.parse(JSON.stringify(ST));
-    saveAll(all);
-    openSaves();
-  },
-  async loadSlot(el) {
-    const all = loadAll();
-    const s = all.slots && all.slots[el.dataset.n];
-    if (!s) return;
-    if (await ask("Open " + el.dataset.n + " in a new tab?", "Open")) {
-      openTab(JSON.parse(JSON.stringify(s)));
-      encNormalize();
-      importGroup(ST);
-      $("#modal").hidden = true;
-      commit();
-    } else openSaves();
-  },
-  async delSlot(el) {
-    if (!(await ask("Delete saved character " + el.dataset.n + "?", "Delete"))) {
-      openSaves();
-      return;
-    }
-    const all = loadAll();
-    delete all.slots[el.dataset.n];
+    slotWrite(all, n, JSON.parse(JSON.stringify(ST))); // charfile.js: with its Compendium summary
     saveAll(all);
     openSaves();
   },
@@ -991,16 +968,6 @@ const ACT = {
     commit();
   }
 };
-function openSaves() {
-  const all = loadAll();
-  const slots = Object.keys(all.slots || {});
-  $("#modal").innerHTML =
-    `<div class="box"><h3 style="margin-top:0">Characters</h3><p class="small muted">Every open tab autosaves in this browser. The compendium below keeps saved characters after their tab is closed: save the current one with Save current as…, and importing a JSON file saves every character in it here (you choose whether to open them in tabs too). Loading one adds a new tab.</p>
-  <div class="flex"><button class="primary" data-a="saveAs">Save current as…</button><button data-a="newChar">New character</button><button data-a="dupOnce" title="Open one copy of the current character in a new tab">Add a copy of ${esc(tabName(ST) || "this character")}</button><button data-a="closeModal" style="margin-left:auto">Close</button></div>
-  <div class="flex" style="margin-top:8px"><span class="small muted">Files:</span><button class="sm" data-a="exportJSON" title="This character as a .json file">Export character</button><button class="sm" data-a="dlEncCard" title="Every open tab in one PNG card: their pictures (or initials) in a grid, the encounter inside">Export all tabs as a card</button><button class="sm" data-a="exportEncounter" title="Every open tab in one file; Import opens them all again">Export all tabs</button><button class="sm" data-a="clOpen" title="Every character's combat log in one file, in the order things happened">Export combat log</button><button class="sm" data-a="importJSON" title="Save the characters in a .json file to the compendium, and open them in new tabs if you like">Import from file</button></div>
-  <div class="small" style="margin-top:10px"><b>Compendium</b> <span class="muted">(saved characters)</span></div><table style="margin-top:4px">${slots.map(n => `<tr><td>${esc(n)}</td><td class="num"><button class="sm" data-a="loadSlot" data-n="${esc(n)}">Load</button> <button class="sm danger" data-a="delSlot" data-n="${esc(n)}">Delete</button></td></tr>`).join("") || '<tr><td class="muted">No saved slots yet.</td></tr>'}</table>${examplesHTML()}</div>`;
-  $("#modal").hidden = false;
-}
 // Import from file: every character in it is saved to the compendium (the saved slots; same uid → that slot is updated), then
 // opened in new tabs if the user wants. New tabs join a group by type (IMPORT_GROUP) unless the file is an encounter that keeps its own groups.
 function slotPut(s) {
@@ -1013,7 +980,7 @@ function slotPut(s) {
   let n = base,
     k = 2;
   while (all.slots[n] && all.slots[n].uid !== c.uid) n = base + " (" + k++ + ")";
-  all.slots[n] = c;
+  slotWrite(all, n, c);
   saveAll(all);
   return (loadAll().slots || {})[n] ? n : "";
 }
@@ -1680,7 +1647,7 @@ Object.assign(PROMPT_FN, REACT_FN, {
   }
 });
 
-Object.assign(ACT, EX_ACT, FILE_ACT, CARD_ACT);
+Object.assign(ACT, EX_ACT, FILE_ACT, CARD_ACT, COMP_ACT);
 
 Object.assign(ACT, POS_ACT, FORM_ACT);
 

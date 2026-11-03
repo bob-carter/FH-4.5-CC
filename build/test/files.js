@@ -351,6 +351,74 @@ window.FILES_CHECK = async () => {
     eq("card.badimg", "An imported picture is redrawn; one that won't open is removed", [true, false], [!!t, !!(t && t.id.img)]);
   });
 
+  // ---- part 3: the Character Compendium
+  await try_("comp.list", "", async () => {
+    fresh();
+    const h = newState(),
+      v = newState(),
+      e = exEnemy("Grunt", 120, "");
+    h.id.name = "Hera";
+    exTrait(h, "Stealth");
+    v.id.name = "Vile";
+    v.id.type = "Villain";
+    for (const s of [h, v, e]) slotPut(s);
+    openSaves();
+    const txt = () => $("#compList").innerText;
+    const groups = [...document.querySelectorAll(".compgh")].map(b => b.innerText.replace(/\s+/g, " ").trim());
+    const q = $("#compQ");
+    q.value = "stealth";
+    q.oninput();
+    const found = [...document.querySelectorAll(".comprow b")].map(b => b.innerText);
+    q.value = "";
+    q.oninput();
+    ACT.compToggle({ dataset: { n: "Hera" } });
+    const sum = txt();
+    $("#modal").hidden = true;
+    eq("comp.list", "Saved characters are grouped by type with counts, searchable by entry name, and the arrow shows a summary (type, level, HP, Traits)", [["▾ Heroines (1)", "▾ Villains (1)", "▾ Distinguished (0)", "▾ Enemies (1)"], ["Hera"], true, true],
+      [groups, found, /Traits: Stealth/.test(sum), /Level 1 · EP 0/.test(sum)]);
+  });
+  await try_("comp.add", "", async () => {
+    fresh();
+    const e = exEnemy("Grunt", 120, "");
+    slotPut(e);
+    openSaves();
+    let asked = 0;
+    dlg = async () => {
+      asked++;
+      return true;
+    };
+    const was = ST;
+    ACT.compAdd({ dataset: { n: "Grunt" } });
+    $("#compN-Grunt").value = "2";
+    ACT.compAdd({ dataset: { n: "Grunt" } });
+    dlg = async () => true;
+    const names = TABS.map(t => t.id.name),
+      uids = new Set(TABS.map(t => t.uid));
+    const note = $("#compNote").textContent;
+    ACT.compOpen({ dataset: { n: "Grunt" } });
+    eq("comp.add", "+ Encounter adds copies without asking (new uids, numbered names, ×N for Enemies) and stays on the current tab; Open adds one and goes to it", [0, ["New Character", "Grunt", "Grunt 2", "Grunt 3"], 4, true, "Added Grunt 2, Grunt 3.", "Grunt 4", true],
+      [asked, names, uids.size, was === TABS[0], note, ST.id.name, $("#modal").hidden]);
+  });
+  await try_("comp.sort", "", async () => {
+    fresh();
+    const a = newState(),
+      b = newState();
+    a.id.name = "Alpha";
+    b.id.name = "Beta";
+    b.lvl.level = 5;
+    slotPut(a);
+    slotPut(b);
+    openSaves();
+    ACT.compSort({ value: "level" });
+    const byLevel = [...document.querySelectorAll(".comprow b")].map(x => x.innerText);
+    ACT.compSort({ value: "name" });
+    ACT.compFold({ dataset: { t: "Heroine" } });
+    const shut = document.querySelectorAll(".comprow").length;
+    ACT.compFold({ dataset: { t: "Heroine" } });
+    $("#modal").hidden = true;
+    eq("comp.sort", "Sorting by level puts the higher level first; a folded type hides its rows (both remembered)", [["Beta", "Alpha"], 0], [byLevel, shut]);
+  });
+
   dlg = dlg0; // eslint-disable-line no-global-assign
   TABS.length = 0;
   ENC = { groups: [], rel: {} };

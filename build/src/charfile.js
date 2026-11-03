@@ -1412,3 +1412,284 @@ const CARD_ACT = {
     }
   }
 };
+
+// ======================= CHARACTER COMPENDIUM =======================
+// (IMPORT-EXPORT-PROPOSAL.md part 3) The Characters dialog: saved characters grouped by type, sorted, searched; an arrow opens a
+// short summary; + Encounter adds a copy without asking (a new uid, a numbered name when one is open), Open adds one and goes to it.
+// all.slotMeta[name] = {savedAt, sum} beside all.slots (the saved states stay as they were): sum is what the closed rows show.
+const COMP_TYPES = ["Heroine", "Villain", "Distinguished", "Enemy"],
+  COMP_PLURAL = { Heroine: "Heroines", Villain: "Villains", Distinguished: "Distinguished", Enemy: "Enemies" };
+const COMP_UI_KEY = "fh45cc.compendium";
+const COMP = { q: "", note: "", open: new Set() };
+function compUi() {
+  try {
+    return Object.assign({ sort: "name", show: "", shut: [] }, JSON.parse(localStorage.getItem(COMP_UI_KEY) || "{}"));
+  } catch (e) {
+    return { sort: "name", show: "", shut: [] };
+  }
+}
+function compUiSet(o) {
+  try {
+    localStorage.setItem(COMP_UI_KEY, JSON.stringify(Object.assign(compUi(), o)));
+  } catch (e) {}
+}
+// the closed row's summary of a saved character
+function compSum(s) {
+  const st = migrate(JSON.parse(JSON.stringify(s)));
+  let c = null;
+  try {
+    c = computeFor(st);
+  } catch (e) {}
+  const nm = L => (L || []).map(o => BYKEY[o && o.key] && BYKEY[o.key].n).filter(Boolean);
+  return {
+    type: st.id.type,
+    player: st.id.player || "",
+    level: st.lvl.level,
+    cat: st.enemy.cat,
+    horde: st.enemy.horde ? st.enemy.members : 0,
+    hp: c ? c.parts.reduce((a, p) => a + c.maxOf(p.n), 0) : 0,
+    traits: nm(st.traits),
+    ents: nm(st.chars).concat(nm(st.items), nm(st.bc)),
+    img: !!st.id.img
+  };
+}
+// a slot written with its meta (save, import)
+function slotWrite(all, n, s) {
+  all.slots = all.slots || {};
+  all.slotMeta = all.slotMeta || {};
+  all.slots[n] = s;
+  all.slotMeta[n] = { savedAt: Date.now(), sum: compSum(s) };
+}
+function compMeta(all) {
+  all.slotMeta = all.slotMeta || {};
+  let changed = false;
+  for (const n of Object.keys(all.slots || {}))
+    if (!all.slotMeta[n] || !all.slotMeta[n].sum) {
+      all.slotMeta[n] = { savedAt: (all.slotMeta[n] || {}).savedAt || 0, sum: compSum(all.slots[n]) };
+      changed = true;
+    }
+  for (const n of Object.keys(all.slotMeta))
+    if (!(all.slots || {})[n]) {
+      delete all.slotMeta[n];
+      changed = true;
+    }
+  if (changed) saveAll(all);
+  return all.slotMeta;
+}
+const compShort = m =>
+  m.sum.type === "Enemy"
+    ? m.sum.cat +
+      " · " +
+      (m.sum.horde ? "Horde of " + m.sum.horde + " · " : "") +
+      m.sum.hp +
+      " HP · " +
+      m.sum.traits.length +
+      " Traits"
+    : "Lv " + m.sum.level + " · " + m.sum.hp + " HP · " + m.sum.traits.length + " Traits";
+// the open summary: worked out when the arrow is opened
+function compDetail(n, s, m) {
+  const st = migrate(JSON.parse(JSON.stringify(s)));
+  let c;
+  try {
+    c = computeFor(st);
+  } catch (e) {
+    return `<div class="compsum small warnline">This character can't be worked out: ${esc(e.message)}</div>`;
+  }
+  const cut = (L, k) => (L.length > k ? L.slice(0, k).join(", ") + ", … (" + L.length + ")" : L.join(", ") || "—");
+  const saved = m.savedAt ? new Date(m.savedAt).toISOString().slice(0, 16).replace("T", " ") : "before v0.5.32";
+  return `<div class="compsum flex small">${st.id.img ? `<img src="${esc(st.id.img)}" alt="">` : ""}<div>
+    <div>${esc(st.id.type)}${st.id.type === "Enemy" ? " · " + esc(st.enemy.cat) + (st.enemy.horde ? " · Horde of " + st.enemy.members : "") : " · Level " + st.lvl.level + " · EP " + st.lvl.ep + "/" + c.epNeed}${st.id.player ? " · " + esc(st.id.player) : ""} · <span class="muted">saved ${esc(saved)}</span></div>
+    <div>HP ${c.parts.reduce((a, p) => a + c.maxOf(p.n), 0)} <span class="muted">(${c.parts.map(p => esc(p.n) + " " + c.maxOf(p.n)).join(", ")})</span> · MM ${c.stats.MM} · SP ${c.stats.SP} · AP ${c.stats.AP}</div>
+    <div><b>Traits:</b> ${esc(cut(m.sum.traits, 40))}</div>
+    <div><b>Characteristics:</b> ${esc(cut(st.chars.map(o => BYKEY[o.key] && BYKEY[o.key].n).filter(Boolean), 12))}</div>
+  </div></div>`;
+}
+function compListHTML() {
+  const all = loadAll(),
+    meta = compMeta(all),
+    U = compUi(),
+    q = tsNorm(COMP.q || "");
+  const names = Object.keys(all.slots || {}).filter(n => {
+    if (!q) return true;
+    const s = meta[n].sum;
+    return [n, s.player].concat(s.traits, s.ents).some(x => tsNorm(x).includes(q));
+  });
+  const by =
+    {
+      name: (a, b) => a.localeCompare(b),
+      level: (a, b) =>
+        meta[a].sum.type === "Enemy"
+          ? Object.keys(ENEMY).indexOf(meta[b].sum.cat) - Object.keys(ENEMY).indexOf(meta[a].sum.cat) ||
+            a.localeCompare(b)
+          : meta[b].sum.level - meta[a].sum.level || a.localeCompare(b),
+      saved: (a, b) => (meta[b].savedAt || 0) - (meta[a].savedAt || 0) || a.localeCompare(b),
+      hp: (a, b) => meta[b].sum.hp - meta[a].sum.hp || a.localeCompare(b)
+    }[U.sort] || ((a, b) => a.localeCompare(b));
+  let h = "";
+  COMP_TYPES.filter(t => !U.show || U.show === t).forEach(t => {
+    const L = names.filter(n => (COMP_TYPES.includes(meta[n].sum.type) ? meta[n].sum.type : "Heroine") === t).sort(by);
+    const shut = U.shut.includes(t);
+    h += `<div class="compgrp"><button class="ghost compgh" data-a="compFold" data-t="${t}">${shut ? "▸" : "▾"} ${COMP_PLURAL[t]} <span class="muted">(${L.length})</span></button>`;
+    if (!shut)
+      h += L.length
+        ? L.map(n => {
+            const m = meta[n],
+              open = COMP.open.has(n),
+              en = esc(n);
+            return `<div class="comprow flex small"><button class="sm ghost" data-a="compToggle" data-n="${en}" title="${open ? "Hide" : "Show"} a summary">${open ? "▾" : "▸"}</button><b>${en}</b><span class="muted">${esc(compShort(m))}</span><span class="r flex">${t === "Enemy" ? `<input type="number" class="n xs" id="compN-${en}" value="1" min="1" max="20" title="How many copies">` : ""}<button class="sm primary" data-a="compAdd" data-n="${en}" title="Add a copy to this encounter (no question asked)">+ Encounter</button><button class="sm" data-a="compOpen" data-n="${en}" title="Add a copy and go to it">Open</button><select class="xs" data-a="compMenu" data-ev="change" data-n="${en}" title="More" style="width:auto"><option value="">⋯</option><option value="rename">Rename…</option><option value="update">Update from the current tab…</option><option value="txt">Export .txt</option><option value="json">Export .json</option><option value="png">Export .png</option><option value="delete">Delete…</option></select></span></div>${open ? compDetail(n, all.slots[n], m) : ""}`;
+          }).join("")
+        : `<div class="tiny muted" style="margin:2px 0 6px 22px">${q ? "None match." : "None saved."}</div>`;
+    h += `</div>`;
+  });
+  return h;
+}
+function openSaves() {
+  const U = compUi(),
+    m = $("#modal");
+  m.innerHTML = `<div class="box compbox"><div class="flex"><h3 style="margin:0">Characters</h3><span class="r flex"><button class="primary" data-a="saveAs">Save current as…</button><button data-a="newChar">New</button><button data-a="importJSON" title="A .json character or encounter, a Text Sheet (.txt) or a PNG card">Import…</button><button data-a="closeModal">Close</button></span></div>
+  <p class="small muted" style="margin:6px 0">The Compendium keeps saved characters in this browser. <b>+ Encounter</b> adds a copy to the encounter straight away; <b>Open</b> adds one and goes to it. Every open tab also saves itself.</p>
+  <div class="flex small"><input id="compQ" placeholder="Search names, players, entries…" value="${esc(COMP.q)}" style="flex:1;min-width:160px"><label class="inline">Sort ${sel(
+    "",
+    [
+      ["name", "Name"],
+      ["level", "Level / Category"],
+      ["saved", "Last saved"],
+      ["hp", "Total HP"]
+    ],
+    U.sort,
+    'data-a="compSort" data-ev="change" class="xs" style="width:auto"'
+  )}</label><label class="inline">Show ${sel("", [["", "All types"]].concat(COMP_TYPES.map(t => [t, COMP_PLURAL[t]])), U.show, 'data-a="compShow" data-ev="change" class="xs" style="width:auto"')}</label></div>
+  <div class="tiny accent" id="compNote" style="min-height:1.2em;margin:4px 0">${esc(COMP.note)}</div>
+  <div id="compList">${compListHTML()}</div>
+  <details class="compfiles" style="margin-top:10px"><summary class="small"><b>Files &amp; examples</b></summary><div class="flex" style="margin-top:6px"><button class="sm" data-a="dupOnce" title="Open one copy of the current character in a new tab">Add a copy of ${esc(tabName(ST) || "this character")}</button><button class="sm" data-a="exportJSON" title="This character as a .json file">Export character</button><button class="sm" data-a="dlEncCard" title="Every open tab in one PNG card: their pictures (or initials) in a grid, the encounter inside">Export all tabs as a card</button><button class="sm" data-a="exportEncounter" title="Every open tab in one file; Import opens them all again">Export all tabs</button><button class="sm" data-a="clOpen" title="Every character's combat log in one file, in the order things happened">Export combat log</button></div>${examplesHTML()}</details></div>`;
+  m.hidden = false;
+  const q = $("#compQ");
+  q.oninput = () => {
+    COMP.q = q.value;
+    $("#compList").innerHTML = compListHTML();
+  };
+}
+const compRedraw = () => {
+  if ($("#compList")) {
+    $("#compList").innerHTML = compListHTML();
+    $("#compNote").textContent = COMP.note;
+  } else openSaves();
+};
+// a copy of a saved character in a new tab: a new uid, a number after the name when that name is already open; it joins its type's group
+function compCopy(n) {
+  const s = (loadAll().slots || {})[n];
+  if (!s) return null;
+  const c = JSON.parse(JSON.stringify(s));
+  c.uid = uid();
+  c.incoming = [];
+  const base = (c.id.name || "Character").trim() || "Character";
+  if (TABS.some(t => t.id.name === base)) {
+    let k = 2;
+    while (TABS.some(t => t.id.name === base + " " + k)) k++;
+    c.id.name = base + " " + k;
+  }
+  openTab(c, true);
+  encNormalize();
+  importGroup(ST);
+  return ST;
+}
+const COMP_ACT = {
+  compToggle(el) {
+    const n = el.dataset.n;
+    if (COMP.open.has(n)) COMP.open.delete(n);
+    else COMP.open.add(n);
+    compRedraw();
+  },
+  compFold(el) {
+    const U = compUi(),
+      t = el.dataset.t;
+    compUiSet({ shut: U.shut.includes(t) ? U.shut.filter(x => x !== t) : U.shut.concat(t) });
+    compRedraw();
+  },
+  compSort(el) {
+    compUiSet({ sort: el.value });
+    compRedraw();
+  },
+  compShow(el) {
+    compUiSet({ show: el.value });
+    compRedraw();
+  },
+  compAdd(el) {
+    const n = el.dataset.n,
+      prev = ST,
+      inp = document.getElementById("compN-" + n),
+      k = Math.max(1, Math.min(20, (inp && +inp.value) || 1));
+    const added = [];
+    for (let i = 0; i < k; i++) {
+      const t = compCopy(n);
+      if (t) added.push(t.id.name);
+    }
+    ST = prev;
+    COMP.note = added.length ? "Added " + added.join(", ") + "." : "";
+    commit();
+    compRedraw();
+  },
+  compOpen(el) {
+    const t = compCopy(el.dataset.n);
+    if (!t) return;
+    ST = t;
+    COMP.note = "";
+    $("#modal").hidden = true;
+    window.scrollTo(0, 0);
+    commit();
+  },
+  async compMenu(el) {
+    const n = el.dataset.n,
+      what = el.value;
+    el.value = "";
+    const all = loadAll(),
+      s = (all.slots || {})[n];
+    if (!s) return;
+    if (what === "rename") {
+      const to = ((await askText("Rename " + n + " to:", n)) || "").trim();
+      if (to && to !== n) {
+        const A = loadAll();
+        if (A.slots[to]) note("There is already a saved character called " + to + ".");
+        else {
+          A.slots[to] = A.slots[n];
+          A.slotMeta = A.slotMeta || {};
+          A.slotMeta[to] = A.slotMeta[n];
+          delete A.slots[n];
+          delete A.slotMeta[n];
+          if (COMP.open.delete(n)) COMP.open.add(to);
+          saveAll(A);
+        }
+      }
+    } else if (what === "update") {
+      if (await ask("Replace the saved " + n + " with the current tab (" + tabName(ST) + ")?", "Replace")) {
+        const A = loadAll();
+        slotWrite(A, n, JSON.parse(JSON.stringify(ST)));
+        saveAll(A);
+        COMP.note = n + " updated from " + tabName(ST) + ".";
+      }
+    } else if (what === "txt")
+      download(fileBase(s) + ".txt", textSheet(migrate(JSON.parse(JSON.stringify(s)))), "text/plain");
+    else if (what === "json")
+      download(
+        fileBase(s) + ".json",
+        JSON.stringify(Object.assign({ cc: APP.name + " v" + APP.version }, s), null, 1),
+        "application/json"
+      );
+    else if (what === "png")
+      try {
+        downloadBytes(fileBase(s) + ".png", await cardFor(migrate(JSON.parse(JSON.stringify(s)))), "image/png");
+      } catch (e) {
+        note("Could not make the card: " + e.message);
+      }
+    else if (what === "delete") {
+      if (await ask("Delete saved character " + n + "?", "Delete")) {
+        const A = loadAll();
+        delete A.slots[n];
+        if (A.slotMeta) delete A.slotMeta[n];
+        saveAll(A);
+        COMP.open.delete(n);
+      }
+    }
+    openSaves();
+  }
+};
