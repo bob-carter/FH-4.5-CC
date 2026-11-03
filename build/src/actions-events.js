@@ -943,30 +943,7 @@ const ACT = {
     $("#modal").hidden = false;
   },
   importJSON() {
-    const inp = document.createElement("input");
-    inp.type = "file";
-    inp.accept = ".json,application/json";
-    inp.onchange = () => {
-      const f = inp.files[0];
-      if (f) f.text().then(importChars, e => note("Could not read that file: " + e.message));
-    };
-    inp.click();
-  },
-  copyRaw() {
-    const t = rawSheet();
-    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject())
-      .then(
-        () => log("Raw sheet copied", ""),
-        () => {
-          const ta = $("#rawOut");
-          ta.select();
-          document.execCommand("copy");
-        }
-      )
-      .finally(() => commit());
-  },
-  dlRaw() {
-    download((ST.id.name || "character").replace(/[^\w-]+/g, "_") + ".txt", rawSheet(), "text/plain");
+    importAnyFile(); // charfile.js: .json, .txt (Text Sheet) and .png (card), read by content
   },
   printSheet() {
     window.print();
@@ -1053,9 +1030,9 @@ function importGroup(st) {
   encNormalize();
 }
 async function importChars(t) {
-  let d, L;
+  let d, L, fixed;
   try {
-    d = JSON.parse(t);
+    ({ data: d, fixed } = readImport(t)); // charfile.js: prototype keys dropped, text / numbers / lists cleaned
     L = (Array.isArray(d) ? d : d && Array.isArray(d.tabs) ? d.tabs : [d]).filter(
       s => s && typeof s === "object" && s.id
     );
@@ -1064,9 +1041,48 @@ async function importChars(t) {
     note("Could not read that file: " + e.message);
     return;
   }
+  // characters already in the Compendium (the same uid): update them, or save these as copies (a new uid, a numbered name)
+  const remap = {}; // an encounter file's group members follow a copy's new uid
+  {
+    const have = new Set(Object.values(loadAll().slots || {}).map(s => s && s.uid));
+    const dup = L.filter(s => s.uid && have.has(s.uid));
+    if (dup.length) {
+      const nm = s => s.id.name || "Character";
+      const copy = s => (s.uid = remap[s.uid] = uid());
+      if (dup.length === 1) {
+        if (
+          !(await dlg(nm(dup[0]) + " is already in your Compendium. Update it, or save this one as a copy?", {
+            ok: "Update",
+            cancel: "Save as a copy"
+          }))
+        )
+          copy(dup[0]);
+      } else {
+        const r = await dlg(
+          dup.length + " of these characters are already in your Compendium:\n• " + dup.map(nm).join("\n• "),
+          {
+            ok: "Update all",
+            cancel: "Copies for all",
+            alt: "Choose for each"
+          }
+        );
+        if (r === false) dup.forEach(copy);
+        else if (r === "alt")
+          for (const s of dup)
+            if (
+              !(await dlg(nm(s) + " is already in your Compendium. Update it, or save this one as a copy?", {
+                ok: "Update",
+                cancel: "Save as a copy"
+              }))
+            )
+              copy(s);
+      }
+    }
+  }
   const ok = L.map(slotPut).filter(Boolean),
     one = L.length === 1;
   const msg = [
+    fixed,
     ok.length
       ? (one ? ok[0] + " was saved" : ok.length + " characters were saved") +
         " to the compendium (Characters → Compendium):\n• " +
@@ -1090,8 +1106,15 @@ async function importChars(t) {
   encNormalize();
   if (d && d.enc && L.every((s, i) => !before[i] || TABS.some(t => t.uid === before[i]))) {
     const ids = new Set(before);
-    ENC.groups = ENC.groups.filter(g => !g.members.some(m => ids.has(m))).concat(d.enc.groups || []);
-    Object.assign(ENC.rel, d.enc.rel || {});
+    // the file's groups keep only its own characters; distances only between its own groups
+    const gs = (Array.isArray(d.enc.groups) ? d.enc.groups : [])
+      .filter(g => g && typeof g.id === "string" && Array.isArray(g.members))
+      .map(g => ({ id: g.id, members: g.members.map(m => remap[m] || m).filter(m => ids.has(m)) }))
+      .filter(g => g.members.length);
+    const gids = new Set(gs.map(g => g.id));
+    ENC.groups = ENC.groups.filter(g => !g.members.some(m => ids.has(m))).concat(gs);
+    for (const [k, v] of Object.entries(d.enc.rel || {}))
+      if (typeof v === "string" && k.split("|").every(x => gids.has(x))) ENC.rel[k] = v;
   } else {
     const opened = TABS.slice(-L.length);
     opened
@@ -1644,7 +1667,7 @@ Object.assign(PROMPT_FN, REACT_FN, {
   }
 });
 
-Object.assign(ACT, EX_ACT);
+Object.assign(ACT, EX_ACT, FILE_ACT);
 
 Object.assign(ACT, POS_ACT, FORM_ACT);
 

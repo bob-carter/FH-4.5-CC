@@ -504,9 +504,9 @@ function renderPositions() {
   return sec(
     "s0",
     "Encounter & Positions",
-    (TABS.length > 1 ? tabName(ST) + ": " + groupDyn(ST).dyn + " · " : "") +
+    (TABS.length > 1 ? esc(tabName(ST)) + ": " + groupDyn(ST).dyn + " · " : "") +
       ENC.groups
-        .map(g => groupLabel(g) + ": " + g.members.map(m => tabName(tabOf(m) || { id: { name: "?" } })).join(", "))
+        .map(g => groupLabel(g) + ": " + g.members.map(m => esc(tabName(tabOf(m) || { id: { name: "?" } }))).join(", "))
         .join(" · ") +
       (pileSpots().length ? " · +" + pileSpots().length + " item pile" + (pileSpots().length > 1 ? "s" : "") : ""),
     h

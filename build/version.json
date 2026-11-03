@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.5.29.0",
+  "version": "0.5.30.0",
   "changelog": [
+    {
+      "v": "0.5.30.0",
+      "date": "2026-11-03",
+      "notes": [
+        "Import safety (IMPORT-EXPORT-PROPOSAL.md phase 1): every imported file is cleaned first: keys that reach an object's prototype dropped, control characters stripped, text capped, numbers kept finite and in range, lists capped, ids made plain tokens, pictures only PNG / JPEG / WebP; files over 20 MB refused; an encounter file's groups keep only its own characters. The page now has a Content-Security-Policy that blocks every network request.",
+        "Section 10 is now the Text Sheet (IMPORT-EXPORT-PROPOSAL.md phase 2): a short plain-text character you can edit and import. Current and maximum values share a line (Main Body 90/150); what the sheet works out is written after # and never read back; anything without a short form keeps its exact value in a {= } block, so export → import → export gives the same sheet. Import… reads .json and .txt (and later .png) by their content; Paste a sheet… takes one pasted in. Unknown or misspelt names open a dialog with the closest entries; a character already in the Compendium asks Update, or save as a copy.",
+        "Fixed three places where text from a character file was drawn as markup: the character name in the Encounter & Positions summary, encounter group ids, and the remembered Traits tab.",
+        "Slaver Triad import sheets updated to 4.5: clothing for all seven, Armor Pieces on both arms and the Main Body for the Lieutenant and the Bodyguard (the 4.0 Thug), gear within Weight Capacity (the Controller gains Hidden Strength I and Stout Strength)."
+      ]
+    },
     {
       "v": "0.5.29.0",
       "date": "2026-11-01",

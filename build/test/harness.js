@@ -12,6 +12,8 @@ const hash=s=>fnv(s).toString(36)+"."+s.length.toString(36);
 let uidN=0; W.__testUid=()=>"u"+(++uidN); W.__testRand=Math.random;
 // no rendering or saving; the computed sheet still follows the active character
 render=function(){ C=compute(ST); }; persist=function(){};
+// the sheet's Content-Security-Policy blocks fetch in its frame; the checks that load test files fetch through the runner page
+if(W.parent&&W.parent!==W) W.fetch=(...a)=>W.parent.fetch(...a);
 // errors the sheet catches and only logs count as step errors too
 let LOGGED=[]; { const ce=console.error.bind(console); console.error=(...a)=>{ LOGGED.push(a.map(x=>x&&x.message?x.message:String(x)).join(" ").slice(0,200)); ce(...a); }; }
 // dialogs (ask / note) are answered OK straight away

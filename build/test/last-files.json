@@ -1,0 +1,86 @@
+[
+ {
+  "id": "safe.proto",
+  "rule": "Prototype keys (__proto__, constructor, prototype) are dropped at any depth",
+  "expect": "[null,false,false,false]",
+  "got": "[null,false,false,false]",
+  "pass": true
+ },
+ {
+  "id": "safe.clean",
+  "rule": "Control characters stripped, names capped at 200, Infinity → in range, qty 1–999, temps capped at 200, SVG pictures removed, and the import says so",
+  "expect": "[200,false,999,200,false,true]",
+  "got": "[200,false,999,200,false,true]",
+  "pass": true
+ },
+ {
+  "id": "safe.size",
+  "rule": "Text over 20 MB is refused before parsing",
+  "expect": "\"the file is over 20 MB\"",
+  "got": "\"the file is over 20 MB\"",
+  "pass": true
+ },
+ {
+  "id": "safe.xss",
+  "rule": "Markup in every text field of a Heroine and an Enemy (63 fields) is shown as text, never run or turned into elements: sheet, tabs, Characters dialog, version dialog, encounter import",
+  "expect": "[0,0,true]",
+  "got": "[0,0,true]",
+  "pass": true
+ },
+ {
+  "id": "safe.ids",
+  "rule": "Ids that aren't plain tokens (uid, id, group members) are replaced, since they are written into attributes",
+  "expect": "[true,true,true,\"ok_1\",\"x\"]",
+  "got": "[true,true,true,\"ok_1\",\"x\"]",
+  "pass": true
+ },
+ {
+  "id": "safe.enc",
+  "rule": "An encounter file's groups keep only its own characters, and distances only between its own groups",
+  "expect": "[[\"h0svbe0\"],[\"gx|gy\"],true]",
+  "got": "[[\"h0svbe0\"],[\"gx|gy\"],true]",
+  "pass": true
+ },
+ {
+  "id": "safe.csp",
+  "rule": "The page's Content-Security-Policy blocks every network request",
+  "expect": "[true,true]",
+  "got": "[true,true]",
+  "pass": true
+ },
+ {
+  "id": "text.entries",
+  "rule": "Every Characteristic, Trait, Item and Blessing / Curse (1193), with options changed: Text Sheet → import → Text Sheet is the same",
+  "expect": "[]",
+  "got": "[]",
+  "pass": true
+ },
+ {
+  "id": "text.chars",
+  "rule": "Whole characters (the example encounter, one with damage, low SP, PP, statuses, effects, damaged clothing, penetration and multi-line text): the Text Sheet reads back the same",
+  "expect": "[[],37,3,120,\"line one\\nline # two\\n  indented\",2]",
+  "got": "[[],37,3,120,\"line one\\nline # two\\n  indented\",2]",
+  "pass": true
+ },
+ {
+  "id": "text.problems",
+  "rule": "A misspelt name is listed with the closest entries first and leaves its place; a wrong tier, an unknown line and a value over its maximum are reported; the rest reads",
+  "expect": "[true,\"Quick Strike\",true,true,true,20,\"Escape Artist\"]",
+  "got": "[true,\"Quick Strike\",true,true,true,20,\"Escape Artist\"]",
+  "pass": true
+ },
+ {
+  "id": "text.import",
+  "rule": "Import… / Paste a sheet read a Text Sheet into the Compendium and a new tab, keeping its UID",
+  "expect": "[true,\"ogi6ubx\",\"Quick Strike\"]",
+  "got": "[true,\"ogi6ubx\",\"Quick Strike\"]",
+  "pass": true
+ },
+ {
+  "id": "text.update",
+  "rule": "Importing a character already in the Compendium asks: Update, or save as a copy (a new uid and a numbered name)",
+  "expect": "[[\"Twice\",\"Twice (2)\"],true]",
+  "got": "[[\"Twice\",\"Twice (2)\"],true]",
+  "pass": true
+ }
+]

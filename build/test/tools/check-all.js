@@ -9,6 +9,7 @@ const { chromium } = require("playwright");
 
 const ROOT = path.join(__dirname, "..", "..", ".."), TEST = path.join(ROOT, "build", "test"), BASE = path.join(TEST, "baseline.html");
 const PORT = +process.env.PORT || 8769, commit = process.argv[2] || "HEAD";
+const { runFiles } = require("./files-run.js");
 const git = (...a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" }).trim();
 
 (async () => {
@@ -65,6 +66,10 @@ const git = (...a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" }).tr
 
     const rl = await run("rulesCheck", "__rules"), rBad = rl.filter(x => !x.pass); if (rBad.length) bad++;
     say(`Rules: ${rl.length - rBad.length} / ${rl.length} pass` + rBad.map(x => `\n  ${x.id}: expected ${x.expect}, got ${x.got}`).join(""));
+
+    // character-file checks (files.js) on the real sheet page, rendering on
+    const fl = await runFiles(browser, PORT); const fBad = fl.res.filter(x => !x.pass); if (fBad.length || fl.errs.length) bad++;
+    say(`Files: ${fl.res.length - fBad.length} / ${fl.res.length} pass` + fBad.map(x => `\n  ${x.id}: expected ${x.expect}, got ${x.got}`).join("") + (fl.errs.length ? "\n  page errors: " + fl.errs.slice(0, 5).join("; ") : ""));
 
     if (errs.length) { bad++; say("Page errors:\n  " + errs.slice(0, 20).join("\n  ")); }
   } catch (e) { bad++; say("CHECK ERROR " + (e.stack || e)); }

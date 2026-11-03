@@ -1,5 +1,5 @@
 {
- "cc": "Fallen Heroine 4.5 CC v0.5.4",
+ "cc": "Fallen Heroine 4.5 CC v0.5.29.0",
  "v": 2,
  "uid": "fbtss3a",
  "incoming": [],
@@ -9,7 +9,7 @@
   "type": "Enemy",
   "genitals": "Cock",
   "heroineDice": false,
-  "notes": "Imported from Slaver Triad Character Sheets 4.0 (Import Summary).",
+  "notes": "Imported from Slaver Triad Character Sheets 4.0 (Import Summary).\n\nUpdated to 4.5 (Fallen Heroine 4.5 CC v0.5.29.0): clothing added (Briefs, Dress Pants, Dress Shirt).\n- Weight: the T.I.E.D.U.P (Leaden, W16) was over Weight Capacity 6. Added Hidden Strength I (+10 Base Physical Damage, +5 Struggle, -10 MR) and Stout Strength (Default Base Damage = Max Total HP ÷ 10): Base Physical Damage 38, Weight Capacity 19.",
   "kinks": "",
   "other": ""
  },
@@ -77,6 +77,26 @@
   {
    "id": "zozm14g",
    "key": "Body|Athletic",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "s0i2gek",
+   "key": "Body|Hidden Strength",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true
+  },
+  {
+   "id": "y2anrir",
+   "key": "Body|Stout Strength",
    "tier": 0,
    "tier2": 0,
    "v": 0,
@@ -301,7 +321,112 @@
    "mods": []
   }
  ],
- "clothes": [],
+ "clothes": [
+  {
+   "id": "m83oqap",
+   "name": "Briefs",
+   "layer": "Underwear",
+   "style": "",
+   "w": 0,
+   "parts": {
+    "Hips": {
+     "cd": 4,
+     "max": 4
+    },
+    "Genitalia": {
+     "cd": 8,
+     "max": 8
+    },
+    "Ass": {
+     "cd": 8,
+     "max": 8
+    }
+   },
+   "eq": true,
+   "desc": "A classic. They’re pretty modest, giving nice coverage to both front and back.",
+   "mods": []
+  },
+  {
+   "id": "ovmxw6v",
+   "name": "Dress Pants",
+   "layer": "Outerwear",
+   "style": "",
+   "w": 0,
+   "parts": {
+    "Hips": {
+     "cd": 10,
+     "max": 10
+    },
+    "Genitalia": {
+     "cd": 14,
+     "max": 14
+    },
+    "Ass": {
+     "cd": 10,
+     "max": 10
+    },
+    "R Upper Leg": {
+     "cd": 14,
+     "max": 14
+    },
+    "L Upper Leg": {
+     "cd": 14,
+     "max": 14
+    },
+    "R Lower Leg": {
+     "cd": 14,
+     "max": 14
+    },
+    "L Lower Leg": {
+     "cd": 14,
+     "max": 14
+    }
+   },
+   "eq": true,
+   "desc": "The attire of choice when you want to appear professional and serious.",
+   "mods": []
+  },
+  {
+   "id": "264xao2",
+   "name": "Dress Shirt",
+   "layer": "Outerwear",
+   "style": "",
+   "w": 0,
+   "parts": {
+    "Shoulders": {
+     "cd": 6,
+     "max": 6
+    },
+    "R Upper Arm": {
+     "cd": 4,
+     "max": 4
+    },
+    "L Upper Arm": {
+     "cd": 4,
+     "max": 4
+    },
+    "R Lower Arm": {
+     "cd": 4,
+     "max": 4
+    },
+    "L Lower Arm": {
+     "cd": 4,
+     "max": 4
+    },
+    "Chest": {
+     "cd": 14,
+     "max": 14
+    },
+    "Stomach": {
+     "cd": 14,
+     "max": 14
+    }
+   },
+   "eq": true,
+   "desc": "Crisp and clean, this is something you wear in formal gatherings or during work hours.",
+   "mods": []
+  }
+ ],
  "bc": [],
  "favored": "",
  "penMax": 6,

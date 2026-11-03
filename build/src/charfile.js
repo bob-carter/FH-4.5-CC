@@ -1,0 +1,1030 @@
+// ======================= CHARACTER FILES =======================
+// Import safety (IMPORT-EXPORT-PROPOSAL.md part 5). Every character, encounter or state read from outside this browser goes
+// through readImport: parsed without the keys that reach an object's prototype, then cleaned (strings without control characters
+// and capped, numbers finite and in range, lists capped, pictures only as PNG / JPEG / WebP data). What was changed is counted, so
+// the import note can say so. Formulas never come from a file (evalExpr only runs the rulebook data's), so the remaining risk is
+// markup in a text field: the files check (build/test/files.js) renders a character with markup in every text field.
+const IMPORT_MAX_BYTES = 20e6;
+const IMPORT_BAD_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+// free text that may be long; names and labels are shorter; anything else is capped at IMPORT_STR
+const IMPORT_LONG = new Set(["notes", "kinks", "other", "favored", "desc", "body", "text", "d"]);
+const IMPORT_NAME = new Set(["name", "player", "label", "title", "src"]);
+const IMPORT_STR = 2000;
+// lists that can grow in play, and their caps
+const IMPORT_LISTS = {
+  temps: 200,
+  status: 200,
+  log: 2000,
+  items: 500,
+  clothes: 300,
+  chars: 500,
+  traits: 500,
+  bc: 200,
+  prompts: 100,
+  incoming: 200,
+  tabs: 50
+};
+// numbers kept in a range: a quantity, turns left
+const IMPORT_RANGE = { qty: [1, 999], turns: [-1, 999] };
+const IMPORT_IDS = new Set(["id", "uid", "members"]),
+  IMPORT_TOKEN = /^[\w.:-]{0,80}$/;
+const IMPORT_IMG = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/;
+// JSON.parse with a reviver that drops __proto__ / constructor / prototype at any depth
+function safeParse(text) {
+  return JSON.parse(text, (k, v) => (IMPORT_BAD_KEYS.has(k) ? undefined : v));
+}
+// cleans a parsed value in place; fix counts what was changed ({strings, numbers, lists, pictures, deep})
+function importClean(v, key, fix, depth) {
+  if (depth > 40) {
+    fix.deep++;
+    return undefined;
+  }
+  if (typeof v === "string") {
+    // ids end up in attributes (data-id, data-g, option values): only plain tokens; anything else gets a new id (a group member
+    // that no longer matches is dropped where the groups are read)
+    if (IMPORT_IDS.has(key) && !IMPORT_TOKEN.test(v)) {
+      fix.ids++;
+      return uid();
+    }
+    if (key === "img") {
+      if (v.length <= 4e6 && IMPORT_IMG.test(v)) return v;
+      fix.pictures++;
+      return undefined;
+    }
+    let s = v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "");
+    const cap = IMPORT_LONG.has(key) ? 20000 : IMPORT_NAME.has(key) ? 200 : IMPORT_STR;
+    if (s.length > cap) s = s.slice(0, cap);
+    if (s !== v) fix.strings++;
+    return s;
+  }
+  if (typeof v === "number") {
+    let n = Number.isFinite(v) ? Math.max(-1e15, Math.min(1e15, v)) : 0; // timestamps are ~1.7e12
+    const r = IMPORT_RANGE[key];
+    if (r) n = Math.max(r[0], Math.min(r[1], n));
+    if (n !== v) fix.numbers++;
+    return n;
+  }
+  if (Array.isArray(v)) {
+    const cap = IMPORT_LISTS[key] || 5000;
+    if (v.length > cap) {
+      fix.lists++;
+      v.length = cap;
+    }
+    for (let i = 0; i < v.length; i++) v[i] = importClean(v[i], key === "members" ? key : "", fix, depth + 1);
+    return v.filter(x => x !== undefined);
+  }
+  if (v && typeof v === "object") {
+    for (const k of Object.keys(v)) {
+      const x = importClean(v[k], k, fix, depth + 1);
+      if (x === undefined) delete v[k];
+      else v[k] = x;
+    }
+    return v;
+  }
+  return v;
+}
+// text → {data, fixed: a short description of what was cleaned, or ""}; throws on unreadable JSON
+function readImport(text) {
+  if (typeof text !== "string") throw new Error("not text");
+  if (text.length > IMPORT_MAX_BYTES) throw new Error("the file is over 20 MB");
+  const fix = { strings: 0, numbers: 0, lists: 0, pictures: 0, deep: 0, ids: 0 };
+  const data = importClean(safeParse(text), "", fix, 0);
+  const said = [
+    fix.strings && fix.strings + " text field" + (fix.strings > 1 ? "s" : "") + " shortened or cleaned",
+    fix.numbers && fix.numbers + " number" + (fix.numbers > 1 ? "s" : "") + " brought into range",
+    fix.lists && fix.lists + " list" + (fix.lists > 1 ? "s" : "") + " cut to size",
+    fix.pictures &&
+      fix.pictures + " picture" + (fix.pictures > 1 ? "s" : "") + " that wasn't PNG, JPEG or WebP removed",
+    fix.ids && fix.ids + " id" + (fix.ids > 1 ? "s" : "") + " that weren't plain names replaced",
+    fix.deep && "nesting too deep: " + fix.deep + " part" + (fix.deep > 1 ? "s" : "") + " dropped"
+  ].filter(Boolean);
+  return { data, fixed: said.length ? "Cleaned on import: " + said.join("; ") + "." : "" };
+}
+// a file chosen in an <input type=file>: refused over the size cap before it is read
+function readFileText(f) {
+  if (f.size > IMPORT_MAX_BYTES) return Promise.reject(new Error("the file is over 20 MB"));
+  return f.text();
+}
+
+// ======================= TEXT SHEET =======================
+// The editable plain-text character (IMPORT-EXPORT-PROPOSAL.md part 1; section 10). It holds what the player chose; what the
+// sheet works out is written after "#" and never read back. An entry line carries its common options in short form; whatever the
+// short form can't say goes, unchanged, into a trailing {= json} on that line (found by reading the line back and comparing), so a
+// sheet exported and imported again is the same character. Anything else that differs from a new character goes into [More].
+const TS_LISTS = {
+  chars: { head: "Characteristics", books: ["Body", "Soul"] },
+  traits: { head: "Traits", books: ["Physical", "Magic", "BCTrait"] },
+  items: { head: "Items", books: ["Item"] },
+  bc: { head: "Blessings & Curses", books: ["Blessing", "Curse"] }
+};
+// top-level fields never written: play state that belongs to the encounter, the log, the roll panel and the page
+const TS_SKIP = new Set([
+  "v",
+  "uid",
+  "cc",
+  "incoming",
+  "log",
+  "prompts",
+  "roll",
+  "ui",
+  "bound",
+  "boundBy",
+  "penBy",
+  "boundStr",
+  "peApplied"
+]);
+// fields with their own lines
+const TS_OWN = new Set([
+  "id",
+  "lvl",
+  "enemy",
+  "base",
+  "hpMax",
+  "hp",
+  "cur",
+  "pen",
+  "status",
+  "temps",
+  "chars",
+  "traits",
+  "items",
+  "clothes",
+  "bc",
+  "favored"
+]);
+const TS_CUR = ["mm", "sp", "ap", "pp", "hair", "corrAdj", "corrSpent"];
+const TS_TYPES = ["Heroine", "Villain", "Distinguished", "Enemy"];
+const tsNorm = s => String(s).toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, " ").trim();
+// a value written after "Key: ": as is when it reads back the same, else as JSON
+const tsSafe = s => typeof s === "string" && s === s.trim() && !/\n|\s#(\s|$)|^\{=|^>>>$|^#/.test(s);
+const tsVal = v => (tsSafe(v) ? v : "{= " + JSON.stringify(v) + "}");
+function tsUnval(s) {
+  s = s.trim();
+  if (s.startsWith("{=") && s.endsWith("}")) return JSON.parse(s.slice(2, -1));
+  return s;
+}
+// splits a line at its comment: a "#" after whitespace (or at the start) and before a space or the line's end, outside {} and quotes
+function tsSplit(line) {
+  let d = 0,
+    q = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (q) {
+      if (ch === "\\") i++;
+      else if (ch === '"') q = false;
+    } else if (ch === '"' && d) q = true;
+    else if (ch === "{") d++;
+    else if (ch === "}") d = Math.max(0, d - 1);
+    else if (ch === "#" && !d && (i === 0 || /\s/.test(line[i - 1])) && (i + 1 === line.length || line[i + 1] === " "))
+      return [line.slice(0, i).trimEnd(), line.slice(i + 1).trim()];
+  }
+  return [line.trimEnd(), ""];
+}
+// the trailing {= json} and {options} blocks of an entry line → {rest, opts: [..], raw: object|null}
+function tsBlocks(s) {
+  let raw = null,
+    opts = [];
+  const take = () => {
+    s = s.trimEnd();
+    if (!s.endsWith("}")) return false;
+    let d = 0,
+      i = s.length - 1;
+    // walk back to the "{" that opens the last block (quotes inside JSON can hold braces)
+    const isRaw = () => {
+      let dd = 0,
+        q = false;
+      for (let j = 0; j < s.length; j++) {
+        const ch = s[j];
+        if (q) {
+          if (ch === "\\") j++;
+          else if (ch === '"') q = false;
+        } else if (ch === '"' && dd) q = true;
+        else if (ch === "{") {
+          if (!dd) i = j;
+          dd++;
+        } else if (ch === "}") dd--;
+      }
+      return dd === 0;
+    };
+    if (!isRaw()) return false;
+    const blk = s.slice(i + 1, -1);
+    s = s.slice(0, i);
+    if (blk.startsWith("=")) raw = JSON.parse(blk.slice(1));
+    else
+      opts = blk
+        .split(",")
+        .map(x => x.trim())
+        .filter(Boolean);
+    return true;
+  };
+  if (take()) take();
+  return { rest: s.trim(), opts, raw };
+}
+function tsLines(L, key, text) {
+  if (!text) return;
+  if (text.split("\n").includes("<<<")) return L.push(key + ": " + tsVal(text));
+  L.push(key + ": >>>", ...text.split("\n"), "<<<");
+}
+// tiers: the label before " (" when it finds the same tier again, else "#index"
+function tsTierIdx(T, lbl) {
+  if (!T || !T.length || lbl == null) return -1;
+  if (/^#\d+$/.test(lbl)) return +lbl.slice(1) < T.length ? +lbl.slice(1) : -1;
+  const n = tsNorm(lbl);
+  let i = T.findIndex(t => tsNorm(t[0]) === n);
+  if (i >= 0) return i;
+  const sh = T.map(t => tsNorm(t[0].split(" (")[0]));
+  if (sh.filter(x => x === n).length === 1) return sh.indexOf(n);
+  const L = T.map((t, j) => (tsNorm(t[0]).startsWith(n) ? j : -1)).filter(j => j >= 0);
+  return L.length === 1 ? L[0] : -1;
+}
+function tsTierLbl(T, i) {
+  if (!T || !T[i]) return null;
+  const s = T[i][0].split(" (")[0];
+  return !/[\][{}#,]/.test(s) && s === s.trim() && tsTierIdx(T, s) === i ? s : "#" + i;
+}
+// entries by name in a list's books: the book is written only when the name is in more than one of them
+function tsFind(list, name) {
+  let b = null,
+    n = name;
+  const m = /^(\w+): (.+)$/.exec(name);
+  if (m && TS_LISTS[list].books.includes(m[1])) [b, n] = [m[1], m[2]];
+  const k = tsNorm(n);
+  const L = E.filter(e => TS_LISTS[list].books.includes(e.b) && (!b || e.b === b) && tsNorm(e.n) === k);
+  return L.length === 1 ? L[0] : null;
+}
+const tsName = (list, e) =>
+  E.filter(x => TS_LISTS[list].books.includes(x.b) && tsNorm(x.n) === tsNorm(e.n)).length > 1 ? e.b + ": " + e.n : e.n;
+// a new entry as the sheet adds one (addEntry, the Blessing / Curse placer)
+function tsNewEntry(list, e) {
+  const o = { id: uid(), key: e.key, tier: 0, tier2: 0, v: e.v ? e.v[1] : 0, k: {}, c: {}, on: true };
+  if (list === "items") Object.assign(o, { eq: false, qty: 1, mods: [] });
+  if (list === "bc") {
+    delete o.tier2;
+    delete o.on;
+    Object.assign(o, { str: 1, temp: 1, loc: "" });
+  }
+  return o;
+}
+const tsOptSafe = s => typeof s === "string" && s !== "" && !/[,{}#|]/.test(s) && s === s.trim();
+// an entry line (without its {= }) from an entry
+function tsEntryLine(list, o, e) {
+  let s = "- " + tsName(list, e);
+  if (e.t && e.t.length && typeof o.tier === "number" && o.tier >= 0 && o.tier < e.t.length && o.tier === (o.tier | 0))
+    s += " [" + tsTierLbl(e.t, o.tier) + "]";
+  const op = [];
+  if (list === "items") {
+    if (typeof o.qty === "number" && o.qty !== 1 && o.qty === (o.qty | 0) && o.qty > 0) s += " x" + o.qty;
+    if (o.eq === true) s += " equipped" + (tsOptSafe(o.slot) && !/[()]/.test(o.slot) ? " (" + o.slot + ")" : "");
+    if (o.dropped === true) s += " dropped";
+    if (tsOptSafe(o.label)) op.push("label: " + o.label);
+  }
+  if (list === "bc") {
+    const ok = n => typeof n === "number" && n === (n | 0) && n >= 0;
+    if (ok(o.str) && (o.temp === undefined || ok(o.temp)))
+      s += " | Strength " + (o.temp !== undefined && o.temp !== o.str ? o.temp + "/" : "") + o.str;
+    if (tsOptSafe(o.loc) && !/^Strength /i.test(o.loc)) s += " | " + o.loc;
+  }
+  if (e.t2 && typeof o.tier2 === "number" && o.tier2 > 0 && e.t2[o.tier2] && o.tier2 === (o.tier2 | 0))
+    op.push("2nd: " + tsTierLbl(e.t2, o.tier2));
+  if (e.v && typeof o.v === "number" && o.v !== e.v[1] && tsOptSafe(e.v[0]) && !/-?\d$/.test(e.v[0]))
+    op.push(e.v[0] + " " + o.v);
+  if (o.c && typeof o.c === "object" && !Array.isArray(o.c))
+    for (const [k, v] of Object.entries(o.c))
+      if (typeof v === "boolean" && tsOptSafe(k)) op.push((v ? "" : "-") + "Condition: " + k);
+  if (list !== "bc" && o.on === false) op.push("off");
+  if (list === "bc" && o.dis === true) op.push("off");
+  return s + (op.length ? " {" + op.join(", ") + "}" : "");
+}
+// an entry line → {e, o (rebuilt from the line), bad: [problems]}, or {err: "name", name}
+function tsEntryParse(list, line) {
+  const { rest, opts, raw } = tsBlocks(line.replace(/^-\s*/, ""));
+  let s = rest,
+    bar = [];
+  if (list === "bc") [s, ...bar] = rest.split(" | ").map(x => x.trim());
+  let tier = null,
+    qty = null,
+    eq = false,
+    slot = null,
+    dropped = false;
+  if (list === "items") {
+    let m;
+    if ((m = / dropped$/.exec(s))) {
+      dropped = true;
+      s = s.slice(0, m.index);
+    }
+    if ((m = / equipped(?: \(([^()]*)\))?$/.exec(s))) {
+      eq = true;
+      slot = m[1] || null;
+      s = s.slice(0, m.index);
+    }
+    if ((m = / x(\d+)$/.exec(s))) {
+      qty = +m[1];
+      s = s.slice(0, m.index);
+    }
+  }
+  {
+    const m = / \[([^\]]*)\]$/.exec(s);
+    if (m) {
+      tier = m[1];
+      s = s.slice(0, m.index);
+    }
+  }
+  const e = tsFind(list, s.trim());
+  if (!e) return { err: "name", name: s.trim(), tier };
+  const o = tsNewEntry(list, e);
+  const bad = [];
+  if (tier != null) {
+    const i = tsTierIdx(e.t, tier);
+    if (i < 0) bad.push("no tier “" + tier + "”");
+    else o.tier = i;
+  }
+  if (qty != null) o.qty = qty;
+  if (list === "items") {
+    o.eq = eq;
+    if (slot) o.slot = slot;
+    if (dropped) o.dropped = true;
+  }
+  if (list === "bc")
+    bar.forEach(b => {
+      const m = /^Strength (?:(\d+)\/)?(\d+)$/i.exec(b);
+      if (m) {
+        o.str = +m[2];
+        o.temp = m[1] != null ? +m[1] : +m[2];
+      } else if (b) o.loc = b;
+    });
+  opts.forEach(t => {
+    let m;
+    if ((m = /^label: (.+)$/i.exec(t))) o.label = m[1];
+    else if ((m = /^2nd: (.+)$/i.exec(t))) {
+      const i = tsTierIdx(e.t2, m[1]);
+      if (i < 0) bad.push("no second option “" + m[1] + "”");
+      else o.tier2 = i;
+    } else if ((m = /^(-?)Condition: (.+)$/i.exec(t))) o.c[m[2]] = !m[1];
+    else if (/^off$/i.test(t)) {
+      if (list === "bc") o.dis = true;
+      else o.on = false;
+    } else if (e.v && (m = /^(.+) (-?\d+(?:\.\d+)?)$/.exec(t)) && tsNorm(m[1]) === tsNorm(e.v[0])) o.v = +m[2];
+    else bad.push("unknown option “" + t + "”");
+  });
+  if (raw && typeof raw === "object" && !Array.isArray(raw)) Object.assign(o, raw);
+  return { e, o, bad };
+}
+// what in o the short line doesn't say: o compared with the line read back
+function tsRaw(list, o, line, keep) {
+  const r = tsEntryParse(list, line),
+    out = {};
+  if (!r.o) return Object.assign({}, o);
+  for (const k of Object.keys(o)) {
+    if (k === "id") {
+      if (keep.has(o.id)) out.id = o.id;
+      continue;
+    }
+    if (JSON.stringify(o[k]) !== JSON.stringify(r.o[k])) out[k] = o[k];
+  }
+  return out;
+}
+// clothing: "- Name | Layer | Part cd/max, …" (a preset gives the rest; Armor Pieces have no layer column)
+function tsClothLine(c) {
+  const P = c.parts && typeof c.parts === "object" ? c.parts : {};
+  const ok = Object.keys(P).every(
+    p => tsOptSafe(p) && !/\d$/.test(p) && P[p] && typeof P[p].cd === "number" && typeof P[p].max === "number"
+  );
+  const parts = ok
+    ? Object.keys(P)
+        .map(p => p + " " + P[p].cd + "/" + P[p].max)
+        .join(", ")
+    : "";
+  const nm = tsOptSafe(c.name) ? c.name : "Clothing";
+  const lay = tsOptSafe(c.layer) ? c.layer : "Outerwear";
+  return "- " + nm + (c.layer === "Armor" ? "" : " | " + lay) + " | " + parts + (c.eq === false ? " {unequipped}" : "");
+}
+function tsClothParse(line) {
+  const { rest, opts, raw } = tsBlocks(line.replace(/^-\s*/, ""));
+  const cols = rest.split(" | ").map(x => x.trim());
+  const name = cols[0],
+    armor = cols.length === 2,
+    layer = armor ? "Armor" : cols[1],
+    pre = !armor && CLOTHES.find(x => x.n === name);
+  const parts = {};
+  (cols[cols.length - 1] || "").split(",").forEach(x => {
+    const m = /^(.+) (-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/.exec(x.trim());
+    if (m) parts[m[1]] = { cd: +m[2], max: +m[3] };
+  });
+  const c = pre
+    ? {
+        id: uid(),
+        name: pre.n,
+        layer: pre.layer,
+        style: "",
+        w: WEIGHTS[pre.w] || 0,
+        parts,
+        eq: true,
+        desc: pre.d,
+        mods: []
+      }
+    : {
+        id: uid(),
+        name,
+        layer,
+        style: "",
+        w: armor ? WEIGHTS[(/^(\w+) Armor/.exec(name) || [])[1]] || 0 : 0,
+        parts,
+        eq: true,
+        mods: []
+      };
+  if (opts.some(t => /^unequipped$/i.test(t))) c.eq = false;
+  if (raw && typeof raw === "object" && !Array.isArray(raw)) Object.assign(c, raw);
+  return c;
+}
+// ids another part of the character points at (an item stored in a piece of clothing, a sustain's link …) are kept
+function tsRefIds(st) {
+  const j = JSON.stringify(st),
+    keep = new Set();
+  []
+    .concat(st.chars || [], st.traits || [], st.items || [], st.bc || [], st.clothes || [], st.temps || [])
+    .forEach(o => {
+      if (o && o.id && j.split('"' + o.id + '"').length > 2) keep.add(o.id);
+    });
+  return keep;
+}
+// keys in a fixed order, so a sheet read back writes the same line
+const tsRawTxt = o => {
+  const K = Object.keys(o).sort();
+  return K.length ? " {= " + JSON.stringify(Object.fromEntries(K.map(k => [k, o[k]]))) + "}" : "";
+};
+const tsSame = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function textSheet(st) {
+  const c = st === ST && C ? C : computeFor(st),
+    L = [],
+    keep = tsRefIds(st),
+    isE = st.id.type === "Enemy",
+    D = newState();
+  const sg = v => (v >= 0 ? "+" : "") + v;
+  const ln = (s, note) => L.push(note ? (s.length < 44 ? s + " ".repeat(44 - s.length) : s + "  ") + "# " + note : s);
+  const head = (h, note) =>
+    L.push("", note ? "[" + h + "]" + " ".repeat(Math.max(1, 42 - h.length)) + "# " + note : "[" + h + "]");
+  L.push("# " + APP.name + " · character sheet · v" + APP.version);
+  L.push('# Lines and text after "#" are notes only; Import ignores them.');
+  head("Identity");
+  ln("Name: " + tsVal(st.id.name || ""));
+  if (st.id.player) ln("Player: " + tsVal(st.id.player));
+  ln("Type: " + (TS_TYPES.includes(st.id.type) ? st.id.type : "Heroine"));
+  ln("Genitals: " + tsVal(st.id.genitals || ""));
+  if (st.id.heroineDice) ln("Heroine dice: yes");
+  ln("UID: " + st.uid, "keeps this the same character when imported again");
+  {
+    const rest = {};
+    for (const k of Object.keys(st.id))
+      if (
+        !["name", "player", "type", "genitals", "heroineDice", "notes", "kinks", "other", "img"].includes(k) &&
+        !tsSame(st.id[k], D.id[k])
+      )
+        rest[k] = st.id[k];
+    if (Object.keys(rest).length) ln("Other identity: {= " + JSON.stringify(rest) + "}");
+    if (st.id.img) ln("# Picture: attached; the .json file and the PNG card carry it, the Text Sheet doesn't");
+  }
+  if (isE) {
+    head("Enemy");
+    ln("Category: " + tsVal(st.enemy.cat), "dice and limits follow the category");
+    if (st.enemy.infMana) ln("Infinite Mana: yes");
+    if (st.enemy.horde) ln("Horde: " + st.enemy.members);
+    const sum = Object.values(st.hpMax || {}).reduce((a, b) => a + (+b || 0), 0);
+    if (st.enemy.hp !== sum) ln("Total HP: " + st.enemy.hp, "the GM's total; the HP line sets each part");
+  } else {
+    head("Level");
+    ln("Level: " + st.lvl.level, "EP needed for the next: " + c.epNeed);
+    ln("EP: " + st.lvl.ep);
+    const p = {};
+    for (const k of Object.keys(st.lvl))
+      if (k !== "level" && k !== "ep" && !tsSame(st.lvl[k], D.lvl[k])) p[k] = st.lvl[k];
+    if (Object.keys(p).length) ln("Level-ups: {= " + JSON.stringify(p) + "}", "level-up and sacrifice choices");
+  }
+  {
+    const b = Object.keys(st.base || {}).filter(
+      k => st.base[k] !== D.base[k] && typeof st.base[k] === "number" && /^\w+$/.test(k)
+    );
+    if (b.length) {
+      head("Base", "default stats changed by hand");
+      ln("Base: " + b.map(k => k + " " + st.base[k]).join(", "));
+    }
+  }
+  const hpNow = p => Math.min(c.hpOf(p), c.maxOf(p)); // never above the maximum (a maximum that dropped)
+  head("Status", "current/max");
+  ln(
+    "HP: " + c.parts.map(p => p.n + " " + hpNow(p.n) + "/" + c.maxOf(p.n)).join(", "),
+    (isE ? "an Enemy's maximum per part is read back; " : "") +
+      "total " +
+      c.parts.reduce((a, p) => a + hpNow(p.n), 0) +
+      "/" +
+      c.parts.reduce((a, p) => a + c.maxOf(p.n), 0)
+  );
+  ln("MM: " + st.cur.mm + "/" + c.stats.MM, "MR " + sg(c.stats.MR) + " per post");
+  if (c.stats.HAIRMM || st.cur.hair) ln("Hair MP: " + st.cur.hair + "/" + (c.stats.HAIRMM | 0));
+  ln("SP: " + st.cur.sp + "/" + c.stats.SP);
+  ln("AP: " + st.cur.ap + "/" + c.stats.AP);
+  ln("PP: " + st.cur.pp, "Sensitivity d" + c.dice.SEN);
+  if (st.cur.corrAdj || st.cur.corrSpent || !isE)
+    ln(
+      "Corruption: " + (st.cur.corrAdj || 0) + " added, " + (st.cur.corrSpent || 0) + " spent",
+      isE ? "" : "Corruption " + c.corr + " (" + c.stage + ")"
+    );
+  L.push("");
+  const rolls = ["ATT", "GRA", "LEW", "CUR", "VIO", "EVA", "ESC", "STR", "RES"].map(
+    r => r + " " + sg(c.rolls[r].add) + " d" + (c.dice[r] || "—")
+  );
+  L.push("# Rolls: " + rolls.slice(0, 5).join(" · "));
+  L.push("#        " + rolls.slice(5).join(" · "));
+  L.push("# Damage: BPD " + c.stats.BPD + " · EPD " + c.stats.EPD + " · Weight " + c.weight + " / " + c.stats.WC);
+  const entries = (list, note) => {
+    head(TS_LISTS[list].head, note);
+    (st[list] || []).forEach(o => {
+      const e = o && BYKEY[o.key];
+      if (!e) return ln("- ? {= " + JSON.stringify(o) + "}", "not an entry in this version: kept as it is");
+      const line = tsEntryLine(list, o, e);
+      const ip = list === "items" ? itemProps(e, o) : null;
+      const note =
+        list === "chars"
+          ? e.b === "Soul"
+            ? "Soul"
+            : e.g + (e.s ? " / " + e.s : "")
+          : list === "traits"
+            ? e.b + (e.g ? " · " + e.g : "")
+            : ip
+              ? "W" +
+                ip.w * (o.qty || 1) +
+                (ip.od ? " · OD " + (o.od ?? ip.od) + "/" + ip.od : "") +
+                (ip.dn ? " · DN d" + ip.dn : "")
+              : "";
+      ln(line + tsRawTxt(tsRaw(list, o, line, keep)), note);
+    });
+  };
+  entries("chars");
+  entries("traits", isE ? "Traits " + c.tpUsed + " / " + c.traitLimit : "TP " + c.tpUsed + " / " + c.stats.TP);
+  entries("items", "Weight " + c.weight + " / " + c.stats.WC);
+  head("Clothing", "Max Total CD " + c.cd.max);
+  (st.clothes || []).forEach(cl => {
+    const line = tsClothLine(cl),
+      r = tsClothParse(line),
+      raw = {};
+    for (const k of Object.keys(cl)) {
+      if (k === "id") {
+        if (keep.has(cl.id)) raw.id = cl.id;
+        continue;
+      }
+      if (!tsSame(cl[k], r[k])) raw[k] = cl[k];
+    }
+    ln(line + tsRawTxt(raw));
+  });
+  if ((st.bc || []).length) entries("bc");
+  head("Penetration");
+  {
+    const P = Object.keys(st.pen || {}).filter(k => /^\w+$/.test(k) && typeof st.pen[k] === "number");
+    L.push(P.map(k => k + " " + st.pen[k]).join(", "));
+  }
+  if ((st.status || []).length || (st.temps || []).length) {
+    head("Effects");
+    (st.status || []).forEach(s => {
+      const rest = {};
+      for (const k of Object.keys(s)) if (k !== "name" && k !== "turns") rest[k] = s[k];
+      const nm = tsOptSafe(s.name) && !/\(/.test(s.name) ? s.name : null;
+      const tn = typeof s.turns === "number" && s.turns === (s.turns | 0) ? s.turns : null;
+      if (!nm) rest.name = s.name;
+      if (s.turns != null && tn === null) rest.turns = s.turns;
+      ln("- Status: " + (nm || "") + (tn != null ? " (" + tn + " turns)" : "") + tsRawTxt(rest));
+    });
+    (st.temps || []).forEach(t => {
+      const rest = {};
+      for (const k of Object.keys(t)) if (k !== "name" && !(k === "id" && !keep.has(t.id))) rest[k] = t[k];
+      const nm = tsOptSafe(t.name) ? t.name : "";
+      if (!nm && t.name !== undefined) rest.name = t.name;
+      ln("- Effect: " + nm + tsRawTxt(rest));
+    });
+  }
+  {
+    const more = [];
+    for (const k of Object.keys(st)) {
+      if (TS_SKIP.has(k) || TS_OWN.has(k) || !/^\w+$/.test(k)) continue;
+      if (!tsSame(st[k], D[k])) more.push(k + ": {= " + JSON.stringify(st[k]) + "}");
+    }
+    const enemyRest = {};
+    for (const k of Object.keys(st.enemy || {}))
+      if (!["cat", "infMana", "horde", "members", "hp"].includes(k) && !tsSame(st.enemy[k], D.enemy[k]))
+        enemyRest[k] = st.enemy[k];
+    if (!st.enemy.horde && st.enemy.members !== D.enemy.members) enemyRest.members = st.enemy.members;
+    if (!isE) {
+      for (const k of ["cat", "infMana", "horde", "hp"])
+        if (!tsSame(st.enemy[k], D.enemy[k])) enemyRest[k] = st.enemy[k];
+      if (Object.keys(st.hpMax || {}).length) more.push("hpMax: {= " + JSON.stringify(st.hpMax) + "}");
+    }
+    if (Object.keys(enemyRest).length) more.push("enemy: {= " + JSON.stringify(enemyRest) + "}");
+    {
+      const id2 = {};
+      if (isE && !tsSame(st.hpMax, {})) {
+        const P = new Set(c.parts.map(p => p.n));
+        for (const k of Object.keys(st.hpMax)) if (!P.has(k)) id2[k] = st.hpMax[k];
+        if (Object.keys(id2).length) more.push("hpMax: {= " + JSON.stringify(id2) + "}");
+      }
+    }
+    const curMore = {};
+    for (const k of Object.keys(st.cur || {})) {
+      if (TS_CUR.includes(k) || !(window.CUR_SAVED || []).includes(k)) continue;
+      if (!tsSame(st.cur[k], D.cur[k])) curMore[k] = st.cur[k];
+    }
+    if (Object.keys(curMore).length) more.push("cur: {= " + JSON.stringify(curMore) + "}");
+    if (more.length) {
+      head("More", "other saved choices and counters, as the sheet keeps them");
+      L.push(...more);
+    }
+  }
+  head("Text");
+  tsLines(L, "Notes", st.id.notes);
+  tsLines(L, "Kinks", st.id.kinks);
+  tsLines(L, "Other", st.id.other);
+  tsLines(L, "Favored curses", st.favored);
+  return L.join("\n") + "\n";
+}
+// text → {st, problems: [{n (line number), text, kind: "name" | "line", msg, list?, at?}]}
+// An unknown entry name leaves a gap (null) in its list at its place, so a choice in the problems dialog can fill it later.
+const tsIsSheet = t => /^\s*\[Identity\]\s*$/m.test(t);
+function parseSheet(text) {
+  const st = newState(),
+    P = [],
+    lines = String(text).replace(/\r\n?/g, "\n").split("\n");
+  let sec = "",
+    hpLine = null,
+    gotUid = false,
+    hpTotal = null,
+    hpMaxMore = null;
+  const want = {};
+  const isList = s => Object.keys(TS_LISTS).find(k => TS_LISTS[k].head.toLowerCase() === s);
+  for (let i = 0; i < lines.length; i++) {
+    const n = i + 1,
+      raw = lines[i];
+    const [body] = tsSplit(raw);
+    if (!body.trim()) continue;
+    const h = /^\s*\[(.+)\]\s*$/.exec(body);
+    if (h) {
+      sec = h[1].trim().toLowerCase();
+      continue;
+    }
+    try {
+      const ml = /^\s*([\w ]+):\s*>>>\s*$/.exec(raw);
+      if (ml) {
+        const T = [];
+        while (++i < lines.length && lines[i] !== "<<<") T.push(lines[i]);
+        const k = tsNorm(ml[1]),
+          txt = T.join("\n");
+        if (k === "notes") st.id.notes = txt;
+        else if (k === "kinks") st.id.kinks = txt;
+        else if (k === "other") st.id.other = txt;
+        else if (k === "favored curses") st.favored = txt;
+        else P.push({ n, text: raw.trim(), kind: "line", msg: "unknown text field “" + ml[1] + "” (ignored)" });
+        continue;
+      }
+      const L = isList(sec);
+      if (L) {
+        if (!/^\s*-/.test(body)) throw new Error("an entry line starts with “- ”");
+        if (/^\s*-\s*\?\s*\{=/.test(body)) {
+          st[L].push(tsBlocks(body.trim().replace(/^-\s*\?\s*/, "")).raw);
+          continue;
+        }
+        const r = tsEntryParse(L, body.trim());
+        if (r.err) {
+          P.push({
+            n,
+            text: body.trim(),
+            kind: "name",
+            list: L,
+            at: st[L].length,
+            name: r.name,
+            msg: "“" + r.name + "” isn't one of the " + TS_LISTS[L].head + " in this version"
+          });
+          st[L].push(null);
+        } else {
+          st[L].push(r.o);
+          r.bad.forEach(b =>
+            P.push({ n, text: body.trim(), kind: "line", msg: r.e.n + ": " + b + " (left at the default)" })
+          );
+        }
+        continue;
+      }
+      if (sec === "clothing") {
+        if (!/^\s*-/.test(body)) throw new Error("a clothing line starts with “- ”");
+        st.clothes.push(tsClothParse(body.trim()));
+        continue;
+      }
+      if (sec === "effects") {
+        const { rest, raw: rw } = tsBlocks(body.trim().replace(/^-\s*/, ""));
+        let m;
+        if ((m = /^Status:\s*(.*?)(?: \((-?\d+) turns?\))?$/.exec(rest)))
+          st.status.push(Object.assign({ name: m[1], turns: m[2] != null ? +m[2] : null }, rw || {}));
+        else if ((m = /^Effect:\s*(.*)$/.exec(rest))) st.temps.push(Object.assign({ id: uid(), name: m[1] }, rw || {}));
+        else throw new Error("an effect line is “- Status: …” or “- Effect: …”");
+        continue;
+      }
+      if (sec === "penetration") {
+        body.split(",").forEach(x => {
+          const m = /^\s*(\w+) (\d+)\s*$/.exec(x);
+          if (m) st.pen[m[1]] = +m[2];
+          else if (x.trim()) throw new Error("“" + x.trim() + "” isn't “Hole stage”");
+        });
+        continue;
+      }
+      const kv = /^\s*([^:]+?):\s*(.*)$/.exec(body);
+      if (!kv) throw new Error("not “Key: value”");
+      const key = tsNorm(kv[1]),
+        val = kv[2].trim();
+      if (sec === "more") {
+        const v = tsUnval(val),
+          k = kv[1].trim();
+        if (!/^\w+$/.test(k) || TS_SKIP.has(k)) throw new Error("“" + k + "” can't be set here");
+        if (k === "cur" || k === "enemy") Object.assign(st[k], v);
+        else if (k === "hpMax") hpMaxMore = v;
+        else st[k] = v;
+        continue;
+      }
+      switch (key) {
+        case "name":
+          st.id.name = String(tsUnval(val));
+          break;
+        case "player":
+          st.id.player = String(tsUnval(val));
+          break;
+        case "type": {
+          const t = TS_TYPES.find(x => tsNorm(x) === tsNorm(val));
+          if (!t) throw new Error("Type is one of " + TS_TYPES.join(", "));
+          st.id.type = t;
+          break;
+        }
+        case "genitals":
+          st.id.genitals = String(tsUnval(val));
+          break;
+        case "heroine dice":
+          st.id.heroineDice = /^y/i.test(val);
+          break;
+        case "uid":
+          if (/^[\w.:-]{1,80}$/.test(val)) {
+            st.uid = val;
+            gotUid = true;
+          } else throw new Error("UID is letters, digits, _ . : -");
+          break;
+        case "other identity":
+          Object.assign(st.id, tsUnval(val));
+          break;
+        case "category":
+          st.enemy.cat = String(tsUnval(val));
+          break;
+        case "infinite mana":
+          st.enemy.infMana = /^y/i.test(val);
+          break;
+        case "horde":
+          st.enemy.horde = true;
+          st.enemy.members = Math.max(1, +val || 1);
+          break;
+        case "total hp":
+          hpTotal = +val || 0;
+          break;
+        case "level":
+          st.lvl.level = Math.max(1, +val || 1);
+          break;
+        case "ep":
+          st.lvl.ep = +val || 0;
+          break;
+        case "level-ups":
+          Object.assign(st.lvl, tsUnval(val));
+          break;
+        case "base":
+          val.split(",").forEach(x => {
+            const m = /^\s*(\w+) (-?\d+(?:\.\d+)?)\s*$/.exec(x);
+            if (!m) throw new Error("“" + x.trim() + "” isn't “STAT number”");
+            st.base[m[1]] = +m[2];
+          });
+          break;
+        case "hp":
+          hpLine = { n, parts: {} };
+          val.split(",").forEach(x => {
+            const m = /^\s*(.+?) (-?\d+)(?:\/(\d+))?\s*$/.exec(x);
+            if (!m) throw new Error("“" + x.trim() + "” isn't “Part current/max”");
+            hpLine.parts[m[1]] = [+m[2], m[3] != null ? +m[3] : null];
+          });
+          break;
+        case "mm":
+        case "sp":
+        case "ap":
+        case "pp":
+        case "hair mp": {
+          const m = /^(-?\d+)(?:\/(-?\d+))?$/.exec(val);
+          if (!m) throw new Error(kv[1].trim() + " is a number, or current/max");
+          const f = { mm: "mm", sp: "sp", ap: "ap", pp: "pp", "hair mp": "hair" }[key];
+          st.cur[f] = +m[1];
+          if (m[2] != null) want[f] = +m[2];
+          break;
+        }
+        case "corruption": {
+          const m = /^(-?\d+) added, (-?\d+) spent$/.exec(val);
+          if (!m) throw new Error("Corruption is “N added, M spent”");
+          st.cur.corrAdj = +m[1];
+          st.cur.corrSpent = +m[2];
+          break;
+        }
+        default:
+          P.push({ n, text: raw.trim(), kind: "line", msg: "unknown line “" + kv[1].trim() + "” (ignored)" });
+      }
+    } catch (err) {
+      P.push({ n, text: raw.trim(), kind: "line", msg: err.message });
+    }
+  }
+  // computed on a copy without the gaps an unknown name leaves (null until the problems dialog fills them)
+  const calc = () =>
+    computeFor(Object.assign({}, st, ...Object.keys(TS_LISTS).map(k => ({ [k]: st[k].filter(Boolean) }))));
+  if (!gotUid) st.uid = uid();
+  // an Enemy's HP line sets each part's maximum (the sheet's own bonuses taken back off); the current values come last
+  if (st.id.type === "Enemy" && hpLine) {
+    st.hpMax = {};
+    for (const [p, [, mx]] of Object.entries(hpLine.parts)) if (mx != null) st.hpMax[p] = mx;
+    if (hpMaxMore) Object.assign(st.hpMax, hpMaxMore);
+    st.enemy.hp = hpTotal != null ? hpTotal : Object.values(st.hpMax).reduce((a, b) => a + b, 0);
+    for (let pass = 0; pass < 2; pass++) {
+      const c = calc();
+      for (const [p, [, mx]] of Object.entries(hpLine.parts))
+        if (mx != null && c.parts.some(x => x.n === p) && c.maxOf(p) !== mx)
+          st.hpMax[p] = Math.max(1, st.hpMax[p] - (c.maxOf(p) - mx));
+    }
+    const c = calc();
+    for (const [p, [, mx]] of Object.entries(hpLine.parts))
+      if (mx != null && c.parts.some(x => x.n === p) && c.maxOf(p) !== mx)
+        P.push({
+          n: hpLine.n,
+          text: "HP: " + p,
+          kind: "line",
+          msg: p + ": a maximum of " + mx + " can't be set exactly (the sheet gives " + c.maxOf(p) + ")"
+        });
+  } else {
+    if (hpMaxMore) st.hpMax = hpMaxMore;
+    if (hpTotal != null) st.enemy.hp = hpTotal;
+  }
+  if (hpLine) {
+    const c = calc();
+    st.hp = {};
+    for (const [p, [cur]] of Object.entries(hpLine.parts)) {
+      if (!c.parts.some(x => x.n === p)) {
+        P.push({ n: hpLine.n, text: "HP: " + p, kind: "line", msg: "no body part “" + p + "” (ignored)" });
+        continue;
+      }
+      if (cur < c.maxOf(p)) st.hp[p] = cur;
+      else if (cur > c.maxOf(p))
+        P.push({
+          n: hpLine.n,
+          text: "HP: " + p,
+          kind: "line",
+          msg: p + " " + cur + " is over its maximum " + c.maxOf(p) + ": set to the maximum"
+        });
+    }
+  }
+  // the maxima after "/" are the sheet's own (an Enemy's HP aside): a different one is reported; a value over it comes down
+  {
+    const c = calc(),
+      MX = { mm: c.stats.MM, sp: c.stats.SP, ap: c.stats.AP, hair: c.stats.HAIRMM | 0 };
+    for (const [f, mx] of Object.entries(MX)) {
+      const lbl = { mm: "MM", sp: "SP", ap: "AP", hair: "Hair MP" }[f];
+      if (want[f] != null && want[f] !== mx)
+        P.push({
+          n: 0,
+          text: lbl,
+          kind: "line",
+          msg: lbl + ": the file's maximum is " + want[f] + ", the sheet works out " + mx + " (the sheet's is kept)"
+        });
+      if (st.cur[f] > mx && !(f === "mm" && st.enemy.infMana)) st.cur[f] = mx;
+    }
+  }
+  return { st, problems: P };
+}
+// the closest entry names to a misspelt one (edit distance), for the problems dialog
+function tsSuggest(list, name, n) {
+  const a = tsNorm(name);
+  const dist = (x, y) => {
+    const d = Array.from({ length: y.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= x.length; i++) {
+      let p = d[0];
+      d[0] = i;
+      for (let j = 1; j <= y.length; j++) {
+        const t = d[j];
+        d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (x[i - 1] === y[j - 1] ? 0 : 1));
+        p = t;
+      }
+    }
+    return d[y.length];
+  };
+  return E.filter(e => TS_LISTS[list].books.includes(e.b))
+    .map(e => [dist(a, tsNorm(e.n)), e])
+    .sort((x, y) => x[0] - y[0])
+    .slice(0, n || 6)
+    .map(x => x[1]);
+}
+// the problems dialog: every line that couldn't be read; an unknown name can take a suggested entry or be skipped.
+// Resolves with true (import with the choices) or false (cancel).
+function sheetProblems(parsed) {
+  const P = parsed.problems;
+  if (!P.length) return Promise.resolve(true);
+  return new Promise(res => {
+    const m = $("#modal");
+    const row = (p, i) =>
+      p.kind === "name"
+        ? `<tr><td class="num tiny muted">${p.n}</td><td><code>${esc(p.text)}</code><div class="tiny warnline">${esc(p.msg)}</div></td><td><select id="tsPick${i}" style="width:auto"><option value="">Skip this line</option>${tsSuggest(
+            p.list,
+            p.name
+          )
+            .map((e, j) => `<option value="${esc(e.key)}" ${j ? "" : "selected"}>${esc(tsName(p.list, e))}</option>`)
+            .join("")}</select></td></tr>`
+        : `<tr><td class="num tiny muted">${p.n || ""}</td><td><code>${esc(p.text)}</code><div class="tiny warnline">${esc(p.msg)}</div></td><td class="tiny muted">${/ignored|default|kept|maximum/.test(p.msg) ? "as noted" : "skipped"}</td></tr>`;
+    m.innerHTML = `<div class="box" role="dialog" aria-modal="true" style="max-width:760px"><h3 style="margin-top:0">Some lines need a look</h3><p class="small muted">The rest of the sheet reads fine. Choose what each unknown name should be, or skip it.</p><div class="tw"><table>${P.map(row).join("")}</table></div><div class="flex" style="margin-top:12px;justify-content:flex-end"><button id="tsNo">Cancel</button><button class="primary" id="tsOk">Import</button></div></div>`;
+    m.hidden = false;
+    const done = v => {
+      m.hidden = true;
+      m.innerHTML = "";
+      res(v);
+    };
+    $("#tsNo").onclick = () => done(false);
+    $("#tsOk").onclick = () => {
+      P.forEach((p, i) => {
+        if (p.kind !== "name") return;
+        const k = ($("#tsPick" + i) || {}).value,
+          e = BYKEY[k];
+        if (!e) return;
+        const r = tsEntryParse(p.list, p.text.replace(p.name, tsName(p.list, e)));
+        parsed.st[p.list][p.at] = r.o || tsNewEntry(p.list, e);
+      });
+      done(true);
+    };
+  });
+}
+// any character text: a .json character / encounter or a Text Sheet (PNG cards come through importBytes)
+async function importCharText(t) {
+  t = String(t || "");
+  if (/^\s*[[{]/.test(t)) return importChars(t);
+  if (!tsIsSheet(t))
+    return note("That isn't a character: a .json file, a Text Sheet (it has an [Identity] section) or a PNG card.");
+  let parsed;
+  try {
+    parsed = parseSheet(t);
+  } catch (e) {
+    return note("Could not read that sheet: " + e.message);
+  }
+  if (!(await sheetProblems(parsed))) return;
+  for (const k of Object.keys(TS_LISTS)) parsed.st[k] = parsed.st[k].filter(Boolean);
+  return importChars(JSON.stringify(parsed.st));
+}
+// Import…: a file of any kind, read by its content
+function importAnyFile() {
+  const inp = document.createElement("input");
+  inp.type = "file";
+  inp.accept = ".json,.txt,.png,application/json,text/plain,image/png";
+  inp.onchange = () => {
+    const f = inp.files[0];
+    if (!f) return;
+    if (f.size > IMPORT_MAX_BYTES) return note("Could not read that file: the file is over 20 MB");
+    f.arrayBuffer().then(
+      b => {
+        const u = new Uint8Array(b);
+        if (u[0] === 0x89 && u[1] === 0x50 && u[2] === 0x4e && u[3] === 0x47 && typeof importPng === "function")
+          return importPng(u);
+        return importCharText(new TextDecoder().decode(u));
+      },
+      e => note("Could not read that file: " + e.message)
+    );
+  };
+  inp.click();
+}
+const fileBase = st => (st.id.name || "character").replace(/[^\w-]+/g, "_");
+const FILE_ACT = {
+  importAny() {
+    importAnyFile();
+  },
+  pasteSheet() {
+    const m = $("#modal");
+    m.innerHTML = `<div class="box" role="dialog" aria-modal="true" style="max-width:720px"><h3 style="margin-top:0">Paste a sheet</h3><p class="small muted">A Text Sheet, or a character's .json. It is imported like a file: saved to the Compendium, then you choose whether to open it.</p><textarea id="tsPaste" rows="18" style="font-family:ui-monospace,Consolas,monospace;font-size:12px"></textarea><div class="flex" style="margin-top:10px;justify-content:flex-end"><button data-a="closeModal">Cancel</button><button class="primary" id="tsPasteOk">Import</button></div></div>`;
+    m.hidden = false;
+    $("#tsPaste").focus();
+    $("#tsPasteOk").onclick = () => {
+      const t = $("#tsPaste").value;
+      m.hidden = true;
+      importCharText(t);
+    };
+  },
+  copySheet() {
+    const t = textSheet(ST);
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject())
+      .then(
+        () => log("Text Sheet copied", ""),
+        () => {
+          const ta = $("#rawOut");
+          ta.select();
+          document.execCommand("copy");
+        }
+      )
+      .finally(() => commit());
+  },
+  dlSheet() {
+    download(fileBase(ST) + ".txt", textSheet(ST), "text/plain");
+  }
+};

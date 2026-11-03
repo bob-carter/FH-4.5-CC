@@ -775,11 +775,12 @@ PROMPT_FN.mindbreakRoll = () => {
 };
 
 // ---- in-page dialogs (native confirm/prompt/alert are blocked in some viewers) ----
+// opts: ok, cancel (resolves false), alt (a third button; resolves "alt"), input (a text box; resolves its text or null)
 function dlg(msg, opts) {
   return new Promise(res => {
     const m = $("#modal");
     const inp = opts.input !== undefined;
-    m.innerHTML = `<div class="box" role="dialog" aria-modal="true" style="max-width:480px"><div style="white-space:pre-wrap">${esc(msg)}</div>${inp ? `<input id="dlgIn" style="margin-top:10px" value="${esc(opts.input)}">` : ""}<div class="flex" style="margin-top:14px;justify-content:flex-end">${opts.cancel ? `<button id="dlgNo">${esc(opts.cancel)}</button>` : ""}<button class="primary" id="dlgOk">${esc(opts.ok || "OK")}</button></div></div>`;
+    m.innerHTML = `<div class="box" role="dialog" aria-modal="true" style="max-width:480px"><div style="white-space:pre-wrap">${esc(msg)}</div>${inp ? `<input id="dlgIn" style="margin-top:10px" value="${esc(opts.input)}">` : ""}<div class="flex" style="margin-top:14px;justify-content:flex-end">${opts.cancel ? `<button id="dlgNo">${esc(opts.cancel)}</button>` : ""}${opts.alt ? `<button id="dlgAlt">${esc(opts.alt)}</button>` : ""}<button class="primary" id="dlgOk">${esc(opts.ok || "OK")}</button></div></div>`;
     m.hidden = false;
     let closed = false;
     const done = v => {
@@ -809,6 +810,11 @@ function dlg(msg, opts) {
       ev.stopPropagation();
       done(inp ? $("#dlgIn").value : true);
     };
+    if (opts.alt)
+      $("#dlgAlt").onclick = ev => {
+        ev.stopPropagation();
+        done("alt");
+      };
     if (opts.cancel)
       $("#dlgNo").onclick = ev => {
         ev.stopPropagation();

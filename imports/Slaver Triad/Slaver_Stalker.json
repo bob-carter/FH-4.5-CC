@@ -1,5 +1,5 @@
 {
- "cc": "Fallen Heroine 4.5 CC v0.5.4",
+ "cc": "Fallen Heroine 4.5 CC v0.5.29.0",
  "v": 2,
  "uid": "0ozg7bm",
  "incoming": [],
@@ -9,7 +9,7 @@
   "type": "Enemy",
   "genitals": "Cock",
   "heroineDice": false,
-  "notes": "Imported from Slaver Triad Character Sheets 4.0 (Import Summary).\nNot converted:\n- Sweet Suffocation (female only): left off (female version only; needs Mana Jugs)\n- Enhanced Clothing (Stealth): no clothing in the block to carry it (in 4.5 this is the Enhanced Armory modification on Apparel)\n- Ninja: not a 4.5 entry\n- Launcher: not a 4.5 Item\n- Vibrators: pick 3 (not chosen in the spreadsheet)",
+  "notes": "Imported from Slaver Triad Character Sheets 4.0 (Import Summary).\nNot converted:\n- Sweet Suffocation (female only): left off (female version only; needs Mana Jugs)\n- Enhanced Clothing (Stealth): no clothing in the block to carry it (in 4.5 this is the Enhanced Armory modification on Apparel)\n- Ninja: not a 4.5 entry\n- Launcher: not a 4.5 Item\n- Vibrators: pick 3 (not chosen in the spreadsheet)\n\nUpdated to 4.5 (Fallen Heroine 4.5 CC v0.5.29.0): clothing added (Trunks, Leather Pants, Long-Sleeved).",
   "kinks": "",
   "other": ""
  },
@@ -232,7 +232,33 @@
    "v": 0,
    "k": {},
    "c": {},
-   "on": true
+   "on": true,
+   "adv": {
+    "buy": {
+     "TPP": {
+      "MM": 0,
+      "MR": 0
+     },
+     "BPD": {
+      "MM": 0,
+      "MR": 0
+     },
+     "SP": {
+      "MM": 0,
+      "MR": 0
+     },
+     "HP": {
+      "MM": 0,
+      "MR": 0
+     }
+    },
+    "roll": {
+     "ATT": {
+      "MM": 0,
+      "MR": 0
+     }
+    }
+   }
   },
   {
    "id": "u7gl874",
@@ -376,7 +402,120 @@
    "mods": []
   }
  ],
- "clothes": [],
+ "clothes": [
+  {
+   "id": "eh810dk",
+   "name": "Trunks",
+   "layer": "Underwear",
+   "style": "",
+   "w": 0,
+   "parts": {
+    "Hips": {
+     "cd": 6,
+     "max": 6
+    },
+    "Genitalia": {
+     "cd": 6,
+     "max": 6
+    },
+    "Ass": {
+     "cd": 4,
+     "max": 4
+    },
+    "R Upper Leg": {
+     "cd": 2,
+     "max": 2
+    },
+    "L Upper Leg": {
+     "cd": 2,
+     "max": 2
+    }
+   },
+   "eq": true,
+   "desc": "A shorter, fitted take on Boxer Briefs. Their mid-thigh length suits slim or athletic builds, providing support without excess fabric.",
+   "mods": []
+  },
+  {
+   "id": "2p77csa",
+   "name": "Leather Pants",
+   "layer": "Outerwear",
+   "style": "",
+   "w": 0,
+   "parts": {
+    "Hips": {
+     "cd": 10,
+     "max": 10
+    },
+    "Genitalia": {
+     "cd": 10,
+     "max": 10
+    },
+    "Ass": {
+     "cd": 10,
+     "max": 10
+    },
+    "R Upper Leg": {
+     "cd": 10,
+     "max": 10
+    },
+    "L Upper Leg": {
+     "cd": 10,
+     "max": 10
+    },
+    "R Lower Leg": {
+     "cd": 10,
+     "max": 10
+    },
+    "L Lower Leg": {
+     "cd": 10,
+     "max": 10
+    }
+   },
+   "eq": true,
+   "desc": "Shiny. Brings a bit of edge and attitude to your life.",
+   "mods": []
+  },
+  {
+   "id": "ajlp7ls",
+   "name": "Long-Sleeved",
+   "layer": "Underwear",
+   "style": "",
+   "w": 0,
+   "parts": {
+    "Shoulders": {
+     "cd": 4,
+     "max": 4
+    },
+    "R Upper Arm": {
+     "cd": 4,
+     "max": 4
+    },
+    "L Upper Arm": {
+     "cd": 4,
+     "max": 4
+    },
+    "R Lower Arm": {
+     "cd": 4,
+     "max": 4
+    },
+    "L Lower Arm": {
+     "cd": 4,
+     "max": 4
+    },
+    "Chest": {
+     "cd": 10,
+     "max": 10
+    },
+    "Stomach": {
+     "cd": 10,
+     "max": 10
+    }
+   },
+   "eq": true,
+   "desc": "Has the added bonus of extra insulation for cooler temperatures while retaining the ability to absorb sweat.",
+   "mods": []
+  }
+ ],
  "bc": [],
  "favored": "",
  "penMax": 6,

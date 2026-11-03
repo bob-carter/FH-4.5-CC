@@ -1,4 +1,5 @@
 // node pw.js runner <fn>          → runs runAll / interactions / tables / rulesCheck on the test runner, prints the summary
+// node pw.js files               → runs the character-file checks (files.js) on the sheet
 // node pw.js sheet <script.js>    → loads the sheet, evaluates the script's body as an async function, prints its return value
 //   (scripts usually start with lib.js: node pw.js sheet <(cat lib.js mytest.js); end them with `return out.join("\n");`)
 // env: INSPECT=<scenario or interaction id> (with runner inspect / interactions), MAX=<chars of JSON to print>
@@ -27,6 +28,9 @@ const ROOT = path.join(__dirname, "..", "..", ".."), PORT = 8766;
       const summary = await page.evaluate(() => (document.querySelector("#summary") || {}).innerText || "");
       console.log(summary); console.log(JSON.stringify(out, null, 1).slice(0, +process.env.MAX || 6000));
       if (process.env.INSPECT) console.log(await page.evaluate(() => document.querySelector("#detail").innerText));
+    } else if (mode === "files") {
+      const { runFiles } = require("./files-run.js"); const r = await runFiles(browser, PORT);
+      console.log(r.res.map(x => (x.pass ? "PASS " : "FAIL ") + x.id + (x.pass ? "" : ": expected " + x.expect + ", got " + x.got)).join("\n")); if (r.errs.length) console.log("PAGE ERRORS:\n" + r.errs.join("\n"));
     } else {
       await page.goto(`http://localhost:${PORT}/Fallen%20Heroine%204.5%20CC.html`); await page.waitForTimeout(1200);
       const body = fs.readFileSync(arg, "utf8");

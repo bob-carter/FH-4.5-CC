@@ -1,0 +1,246 @@
+// Character-file checks (IMPORT-EXPORT-PROPOSAL.md): run on the real sheet page, rendering on (check-all.js / pw.js files).
+// Each check: {id, rule, expect, got, pass}. Dialogs are answered OK; the page's storage is cleared before and after.
+window.FILES_CHECK = async () => {
+  const out = [],
+    S = JSON.stringify;
+  const eq = (id, rule, expect, got) => out.push({ id, rule, expect: S(expect), got: S(got), pass: S(expect) === S(got) });
+  const try_ = async (id, rule, f) => {
+    try {
+      await f();
+    } catch (e) {
+      out.push({ id, rule, expect: "no error", got: String((e && e.stack) || e).slice(0, 300), pass: false });
+    }
+  };
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const dlg0 = dlg;
+  dlg = async () => true; // eslint-disable-line no-global-assign
+  const fresh = () => {
+    TABS.length = 0;
+    ENC = { groups: [], rel: {} };
+    try {
+      localStorage.clear();
+    } catch (e) {}
+    openTab(newState(), true);
+    commit();
+  };
+
+  // ---- part 5: import safety
+  await try_("safe.proto", "", async () => {
+    const r = readImport('{"__proto__":{"polluted":1},"id":{"name":"A","constructor":{"prototype":{"polluted":2}}},"x":[{"__proto__":{"polluted":3}}]}');
+    eq("safe.proto", "Prototype keys (__proto__, constructor, prototype) are dropped at any depth", [undefined, false, false, false],
+      [({}).polluted, Object.prototype.hasOwnProperty.call(r.data, "__proto__"), Object.prototype.hasOwnProperty.call(r.data.id, "constructor"), Object.prototype.hasOwnProperty.call(r.data.x[0], "__proto__")]);
+  });
+  await try_("safe.clean", "", async () => {
+    const st = newState();
+    st.id.name = "Bad\u0000Name\u0007" + "x".repeat(300);
+    st.items = [{ id: "a", key: "Item|Tape", qty: 1e9, eq: true }];
+    st.status = [{ name: "Aroused", turns: 7 }];
+    st.temps = Array.from({ length: 1000 }, (_, i) => ({ name: "T" + i, mods: {}, turns: 5 }));
+    st.id.img = "data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=";
+    const txt = JSON.stringify(st).replace('"turns":7', '"turns":1e400');
+    const r = readImport(txt);
+    eq("safe.clean", "Control characters stripped, names capped at 200, Infinity → in range, qty 1–999, temps capped at 200, SVG pictures removed, and the import says so",
+      [200, false, 999, 200, false, true],
+      [r.data.id.name.length, /[\u0000\u0007]/.test(r.data.id.name), r.data.items[0].qty, r.data.temps.length, "img" in r.data.id, /Cleaned on import/.test(r.fixed)]);
+  });
+  await try_("safe.size", "", async () => {
+    let msg = "";
+    try {
+      readImport("x".repeat(IMPORT_MAX_BYTES + 1));
+    } catch (e) {
+      msg = e.message;
+    }
+    eq("safe.size", "Text over 20 MB is refused before parsing", "the file is over 20 MB", msg);
+  });
+  await try_("safe.xss", "", async () => {
+    fresh();
+    window.__xss = 0;
+    const P = n => `<img src=x data-xss="${n}" onerror="window.__xss=1"><svg onload="window.__xss=1" data-xss="${n}"></svg>"'>`;
+    // a full character (the first golden-style build: some of everything), every free-text field holding markup
+    const st = newState();
+    st.id.type = "Heroine";
+    exChar(st, "Athletic");
+    exTrait(st, "Quick Strike");
+    exItem(st, "Weapon User", "One-Handed · Light", "label");
+    exCloth(st, "Sports Bra");
+    st.status.push({ name: "Aroused", turns: 2 });
+    st.temps.push({ id: "t1", name: "temp", src: "src", mods: { ATT: 5 }, turns: 2 });
+    st.log.push({ title: "title", body: "body", t: 1 });
+    st.favored = "favored";
+    // every string except the ones that name rulebook entries or ids (those are looked up or replaced, see safe.ids)
+    let n = 0;
+    const SKIP = new Set(["key", "id", "uid", "members", "cc", "img"]);
+    const walk = o => {
+      for (const k of Object.keys(o)) {
+        if (typeof o[k] === "string" && !SKIP.has(k)) o[k] = o[k] + P(++n);
+        else if (o[k] && typeof o[k] === "object") walk(o[k]);
+      }
+    };
+    walk(st);
+    const en = exEnemy("Foe", 200, "notes");
+    exItem(en, "Tape");
+    walk(en);
+    await importChars(JSON.stringify({ encounter: true, tabs: [st, en] }));
+    ST = TABS[TABS.length - 1];
+    ST.ui.cc = {};
+    commit();
+    render();
+    openSaves();
+    await wait(50);
+    ACT.showVersion();
+    $("#modal").hidden = true;
+    const enc = {
+      encounter: true,
+      tabs: [JSON.parse(JSON.stringify(ST))],
+      enc: { groups: [{ id: "g1" + P(99), members: [ST.uid] }], rel: { ["g1|" + P(98)]: P(97) } }
+    };
+    await importChars(JSON.stringify(enc));
+    render();
+    await wait(300);
+    // where any got through: the nearest element with an id, data-a, data-tip or class, and the field number
+    window.__xssWhere = [...document.querySelectorAll("[data-xss]")].map(el => {
+      let p = el.parentElement;
+      while (p && !(p.id || p.dataset.a || p.className)) p = p.parentElement;
+      return el.dataset.xss + "@" + (p ? p.tagName + (p.id ? "#" + p.id : "") + (p.dataset.a ? "[" + p.dataset.a + "]" : "") + "." + String(p.className).slice(0, 30) : "?");
+    });
+    eq("safe.xss", "Markup in every text field of a Heroine and an Enemy (" + n + " fields) is shown as text, never run or turned into elements: sheet, tabs, Characters dialog, version dialog, encounter import",
+      [0, 0, true],
+      [window.__xss | 0, document.querySelectorAll("[data-xss]").length, document.body.innerText.includes('data-xss="1"')]);
+  });
+  await try_("safe.ids", "", async () => {
+    const r = readImport(JSON.stringify({ uid: "a\"><b>", id: { name: "x" }, items: [{ id: "<i>", key: "Item|Tape" }], enc: { groups: [{ id: "g1", members: ["ok_1", "<x>"] }] } }));
+    const tok = /^[\w.:-]*$/;
+    eq("safe.ids", "Ids that aren't plain tokens (uid, id, group members) are replaced, since they are written into attributes", [true, true, true, "ok_1", "x"],
+      [tok.test(r.data.uid), tok.test(r.data.items[0].id), tok.test(r.data.enc.groups[0].members[1]), r.data.enc.groups[0].members[0], r.data.id.name]);
+  });
+  await try_("safe.enc", "", async () => {
+    fresh();
+    const a = newState(),
+      b = newState();
+    a.id.name = "A";
+    b.id.name = "B";
+    const other = TABS[0].uid;
+    await importChars(JSON.stringify({ encounter: true, tabs: [a, b], enc: { groups: [{ id: "gx", members: [a.uid, other, "nobody"] }, { id: "gy", members: [b.uid] }], rel: { "gx|gy": "Far", "gx|zz": "Far" } } }));
+    const gx = ENC.groups.find(g => g.id === "gx");
+    eq("safe.enc", "An encounter file's groups keep only its own characters, and distances only between its own groups", [[a.uid], ["gx|gy"], true],
+      [gx ? gx.members : null, Object.keys(ENC.rel).filter(k => k.includes("gx")), ENC.groups.some(g => g.members.includes(other))]);
+  });
+  await try_("safe.csp", "", async () => {
+    const m = document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+    let blocked = false;
+    try {
+      await fetch("https://example.com/", { mode: "no-cors" });
+    } catch (e) {
+      blocked = true;
+    }
+    eq("safe.csp", "The page's Content-Security-Policy blocks every network request", [true, true], [!!m && /default-src 'none'/.test(m.content), blocked]);
+  });
+
+  // ---- part 1: the Text Sheet
+  // every entry, alone on a character at its last tier (and last second option, a changed value, a condition switched off):
+  // export → import → export gives the same text, and the entry comes back the same
+  await try_("text.entries", "", async () => {
+    fresh();
+    const bad = [];
+    let n = 0;
+    const LISTS = { chars: ["Body", "Soul"], traits: ["Physical", "Magic", "BCTrait"], items: ["Item"], bc: ["Blessing", "Curse"] };
+    for (const [list, books] of Object.entries(LISTS))
+      for (const e of E.filter(x => books.includes(x.b))) {
+        const st = newState();
+        st.id.name = "RT";
+        const o = tsNewEntry(list, e);
+        if (e.t && e.t.length) o.tier = e.t.length - 1;
+        if (e.t2 && e.t2.length) o.tier2 = e.t2.length - 1;
+        if (e.v) o.v = e.v[1] + 1;
+        if (list === "items") Object.assign(o, { eq: true, qty: 2, label: "My " + e.n.slice(0, 10).replace(/[,{}#|]/g, "") });
+        if (list === "bc") Object.assign(o, { str: 3, temp: 2, loc: "Main Body" });
+        const cond = (e.c || [])[0];
+        if (cond && /^[^,{}#|]+$/.test(cond[0])) o.c[cond[0]] = false;
+        st[list].push(o);
+        exTopUp(st);
+        n++;
+        try {
+          const t1 = textSheet(st);
+          const p = parseSheet(t1);
+          const t2 = textSheet(p.st);
+          const o2 = p.st[list][0] || {};
+          const pick = x => JSON.stringify([x.key, x.tier, x.tier2, x.v, x.c, x.qty, x.eq, x.label, x.str, x.temp, x.loc]);
+          if (t1 !== t2 || pick(o) !== pick(o2) || p.problems.length) bad.push(e.b + ":" + e.n + (p.problems.length ? " (" + p.problems[0].msg + ")" : t1 !== t2 ? " (text differs)" : " (entry differs)"));
+        } catch (err) {
+          bad.push(e.b + ":" + e.n + " (" + err.message + ")");
+        }
+      }
+    eq("text.entries", "Every Characteristic, Trait, Item and Blessing / Curse (" + n + "), with options changed: Text Sheet → import → Text Sheet is the same", [], bad.slice(0, 8));
+  });
+  // whole characters: the example encounter's, one in mid-battle shape, and a Heroine with clothing, effects and text fields
+  await try_("text.chars", "", async () => {
+    fresh();
+    const L = [].concat(...Object.values(EXAMPLES).map(f => f())).map(exTopUp);
+    const st = L[0];
+    st.hp = { "Main Body": 37 };
+    st.cur.sp = 3;
+    st.cur.pp = 120;
+    st.status.push({ name: "Aroused", turns: 2 });
+    st.temps.push({ id: "tx", name: "Rally", src: "test", mods: { ATT: 5 }, turns: 1 });
+    st.clothes[0].parts[Object.keys(st.clothes[0].parts)[0]].cd = 1;
+    st.id.kinks = "line one\nline # two\n  indented";
+    st.favored = "A\nB";
+    st.pen.Pussy = 2;
+    const bad = [];
+    L.forEach(s => {
+      const t1 = textSheet(s),
+        p = parseSheet(t1),
+        t2 = textSheet(p.st);
+      if (t1 !== t2) {
+        const a = t1.split("\n"),
+          b = t2.split("\n");
+        const i = a.findIndex((x, j) => x !== b[j]);
+        bad.push(s.id.name + " line " + (i + 1) + ": " + a[i] + " → " + b[i]);
+      } else if (p.problems.length) bad.push(s.id.name + ": " + p.problems[0].msg);
+    });
+    const back = parseSheet(textSheet(st)).st;
+    eq("text.chars", "Whole characters (the example encounter, one with damage, low SP, PP, statuses, effects, damaged clothing, penetration and multi-line text): the Text Sheet reads back the same", [[], 37, 3, 120, "line one\nline # two\n  indented", 2],
+      [bad, back.hp["Main Body"], back.cur.sp, back.cur.pp, back.id.kinks, back.status[0] && back.status[0].turns]);
+  });
+  await try_("text.problems", "", async () => {
+    fresh();
+    const t = "[Identity]\nName: Typo\nType: Heroine\n\n[Traits]\n- Quik Strike\n- Escape Artist [Nope]\n\n[Status]\nSP: 99/25\nWhatever: 1\n";
+    const p = parseSheet(t);
+    const nameP = p.problems.find(x => x.kind === "name");
+    eq("text.problems", "A misspelt name is listed with the closest entries first and leaves its place; a wrong tier, an unknown line and a value over its maximum are reported; the rest reads", [true, "Quick Strike", true, true, true, 20, "Escape Artist"],
+      [!!nameP, nameP && tsSuggest(nameP.list, nameP.name)[0].n, p.problems.some(x => /no tier/.test(x.msg)), p.problems.some(x => /unknown line/.test(x.msg)), p.problems.some(x => /SP: the file/.test(x.msg)), p.st.cur.sp, BYKEY[p.st.traits[1].key].n]);
+  });
+  await try_("text.import", "", async () => {
+    fresh();
+    const st = newState();
+    st.id.name = "Imported";
+    exTrait(st, "Quick Strike");
+    await importCharText(textSheet(st));
+    const t = TABS.find(x => x.id.name === "Imported");
+    eq("text.import", "Import… / Paste a sheet read a Text Sheet into the Compendium and a new tab, keeping its UID", [true, st.uid, "Quick Strike"],
+      [!!t, t && t.uid, t && t.traits[0] && BYKEY[t.traits[0].key].n]);
+  });
+  await try_("text.update", "", async () => {
+    fresh();
+    const st = newState();
+    st.id.name = "Twice";
+    await importChars(JSON.stringify(st));
+    st.id.notes = "second";
+    dlg = async () => false; // "Save as a copy"
+    await importChars(JSON.stringify(st));
+    dlg = async () => true;
+    const S = loadAll().slots || {};
+    const names = Object.keys(S).filter(k => k.startsWith("Twice")).sort();
+    eq("text.update", "Importing a character already in the Compendium asks: Update, or save as a copy (a new uid and a numbered name)", [["Twice", "Twice (2)"], true],
+      [names, S["Twice (2)"] && S["Twice (2)"].uid !== st.uid]);
+  });
+
+  dlg = dlg0; // eslint-disable-line no-global-assign
+  TABS.length = 0;
+  ENC = { groups: [], rel: {} };
+  try {
+    localStorage.clear();
+  } catch (e) {}
+  $("#modal").hidden = true;
+  return out;
+};

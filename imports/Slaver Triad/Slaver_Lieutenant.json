@@ -1,5 +1,5 @@
 {
- "cc": "Fallen Heroine 4.5 CC v0.5.4",
+ "cc": "Fallen Heroine 4.5 CC v0.5.29.0",
  "v": 2,
  "uid": "48spgk3",
  "incoming": [],
@@ -9,7 +9,7 @@
   "type": "Enemy",
   "genitals": "Cock",
   "heroineDice": false,
-  "notes": "Imported from Slaver Triad Character Sheets 4.0 (Import Summary).\nNot converted:\n- Armored: not a 4.5 entry\n- Vibrators: pick 3 (not chosen in the spreadsheet)\n- Shield HP 400 in the 4.0 sheet; the 4.5 Shield Bearer weight sets its OD",
+  "notes": "Imported from Slaver Triad Character Sheets 4.0 (Import Summary).\nNot converted:\n- Vibrators: pick 3 (not chosen in the spreadsheet)\n- Shield HP 400 in the 4.0 sheet; the 4.5 Shield Bearer weight sets its OD\n\nUpdated to 4.5 (Fallen Heroine 4.5 CC v0.5.29.0): clothing added (Boxer Briefs, Cargo Pants, Athletic (With Lower Arm)).\n- Armored (4.0) → six Light Armor Pieces: both Upper and Lower Arms, Chest and Stomach (Items: Armor Piece).\n- Shield Bearer Leaden → Cumbersome (W8, OD 256, DN d96) to stay within Weight Capacity 26.",
   "kinks": "",
   "other": ""
  },
@@ -252,7 +252,33 @@
    "v": 0,
    "k": {},
    "c": {},
-   "on": true
+   "on": true,
+   "adv": {
+    "buy": {
+     "TPP": {
+      "MM": 0,
+      "MR": 0
+     },
+     "BPD": {
+      "MM": 0,
+      "MR": 0
+     },
+     "SP": {
+      "MM": 0,
+      "MR": 0
+     },
+     "HP": {
+      "MM": 0,
+      "MR": 0
+     }
+    },
+    "roll": {
+     "ATT": {
+      "MM": 0,
+      "MR": 0
+     }
+    }
+   }
   },
   {
    "id": "9nxv2qp",
@@ -361,7 +387,7 @@
   {
    "id": "d5pu775",
    "key": "Item|Shield Bearer",
-   "tier": 5,
+   "tier": 4,
    "tier2": 0,
    "v": 0,
    "k": {},
@@ -385,7 +411,210 @@
    "mods": []
   }
  ],
- "clothes": [],
+ "clothes": [
+  {
+   "id": "ozf7l32",
+   "name": "Boxer Briefs",
+   "layer": "Underwear",
+   "style": "",
+   "w": 0,
+   "parts": {
+    "Hips": {
+     "cd": 6,
+     "max": 6
+    },
+    "Genitalia": {
+     "cd": 8,
+     "max": 8
+    },
+    "Ass": {
+     "cd": 8,
+     "max": 8
+    },
+    "R Upper Leg": {
+     "cd": 4,
+     "max": 4
+    },
+    "L Upper Leg": {
+     "cd": 4,
+     "max": 4
+    }
+   },
+   "eq": true,
+   "desc": "Blends the length of Boxers with the support of Briefs.",
+   "mods": []
+  },
+  {
+   "id": "a47xtzr",
+   "name": "Cargo Pants",
+   "layer": "Outerwear",
+   "style": "",
+   "w": 0,
+   "parts": {
+    "Hips": {
+     "cd": 20,
+     "max": 20
+    },
+    "Genitalia": {
+     "cd": 16,
+     "max": 16
+    },
+    "Ass": {
+     "cd": 16,
+     "max": 16
+    },
+    "R Upper Leg": {
+     "cd": 28,
+     "max": 28
+    },
+    "L Upper Leg": {
+     "cd": 28,
+     "max": 28
+    },
+    "R Lower Leg": {
+     "cd": 26,
+     "max": 26
+    },
+    "L Lower Leg": {
+     "cd": 26,
+     "max": 26
+    }
+   },
+   "eq": true,
+   "desc": "A very utility focused Pants with large flap pockets to hold all your junk. Not the most fashionable of Pants, but quite useful.",
+   "mods": []
+  },
+  {
+   "id": "xdni9gz",
+   "name": "Athletic (With Lower Arm)",
+   "layer": "Underwear",
+   "style": "",
+   "w": 0,
+   "parts": {
+    "Shoulders": {
+     "cd": 8,
+     "max": 8
+    },
+    "R Upper Arm": {
+     "cd": 6,
+     "max": 6
+    },
+    "L Upper Arm": {
+     "cd": 6,
+     "max": 6
+    },
+    "Chest": {
+     "cd": 10,
+     "max": 10
+    },
+    "Stomach": {
+     "cd": 10,
+     "max": 10
+    },
+    "R Lower Arm": {
+     "cd": 6,
+     "max": 6
+    },
+    "L Lower Arm": {
+     "cd": 6,
+     "max": 6
+    }
+   },
+   "eq": true,
+   "desc": "By using microfiber and synthetic materials, these Undershirts stay dry much longer than those made from cotton. They come in a variety of different designs that are meant to be seen, allowing them to be worn openly without breaking any fashion laws.",
+   "mods": []
+  },
+  {
+   "id": "us7tqsz",
+   "name": "Light Armor (R Upper Arm)",
+   "layer": "Armor",
+   "style": "",
+   "w": 1,
+   "parts": {
+    "R Upper Arm": {
+     "cd": 16,
+     "max": 16
+    }
+   },
+   "eq": true,
+   "mods": []
+  },
+  {
+   "id": "iee0243",
+   "name": "Light Armor (R Lower Arm)",
+   "layer": "Armor",
+   "style": "",
+   "w": 1,
+   "parts": {
+    "R Lower Arm": {
+     "cd": 16,
+     "max": 16
+    }
+   },
+   "eq": true,
+   "mods": []
+  },
+  {
+   "id": "i49atxz",
+   "name": "Light Armor (L Upper Arm)",
+   "layer": "Armor",
+   "style": "",
+   "w": 1,
+   "parts": {
+    "L Upper Arm": {
+     "cd": 16,
+     "max": 16
+    }
+   },
+   "eq": true,
+   "mods": []
+  },
+  {
+   "id": "veki9co",
+   "name": "Light Armor (L Lower Arm)",
+   "layer": "Armor",
+   "style": "",
+   "w": 1,
+   "parts": {
+    "L Lower Arm": {
+     "cd": 16,
+     "max": 16
+    }
+   },
+   "eq": true,
+   "mods": []
+  },
+  {
+   "id": "cc413xn",
+   "name": "Light Armor (Chest)",
+   "layer": "Armor",
+   "style": "",
+   "w": 1,
+   "parts": {
+    "Chest": {
+     "cd": 16,
+     "max": 16
+    }
+   },
+   "eq": true,
+   "mods": []
+  },
+  {
+   "id": "u97xk02",
+   "name": "Light Armor (Stomach)",
+   "layer": "Armor",
+   "style": "",
+   "w": 1,
+   "parts": {
+    "Stomach": {
+     "cd": 16,
+     "max": 16
+    }
+   },
+   "eq": true,
+   "mods": []
+  }
+ ],
  "bc": [],
  "favored": "",
  "penMax": 6,

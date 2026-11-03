@@ -626,10 +626,9 @@ function renderS5() {
 }
 // ======================= S6 TRAITS =======================
 function renderS6() {
-  const tab = ST.ui.traitTab || "Physical";
-  const books = { Physical: ["Physical"], Magic: ["Magic"], "Blessing & Curse Traits": ["BCTrait"] }[tab] || [
-    "Physical"
-  ];
+  const TB = { Physical: ["Physical"], Magic: ["Magic"], "Blessing & Curse Traits": ["BCTrait"] };
+  const tab = Object.hasOwn(TB, ST.ui.traitTab) ? ST.ui.traitTab : "Physical"; // only the three tab names (it is shown as markup)
+  const books = TB[tab];
   const filtered = ST.traits;
   const isE = ST.id.type === "Enemy";
   let h = `<div class="tabs">${["Physical", "Magic", "Blessing & Curse Traits"].map(t => `<button class="${t === tab ? "on" : ""}" data-a="traitTab" data-k="${t}">${t}</button>`).join("")}<span class="small muted" style="margin-left:auto">${isE ? `Traits ${C.tpUsed} / ${C.traitLimit}` : `TP used ${C.tpUsed} / ${C.stats.TP}${C.stats.TPM ? " (+" + C.stats.TPM + " Magic-only)" : ""}${C.stats.TPP ? " (+" + C.stats.TPP + " Physical-only)" : ""}`}${regRule(ST, "dwUpgrades") ? " · Dedicated Warrior upgrades active" : ""}</span></div>

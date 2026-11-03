@@ -1,5 +1,5 @@
 {
- "cc": "Fallen Heroine 4.5 CC v0.5.4",
+ "cc": "Fallen Heroine 4.5 CC v0.5.29.0",
  "v": 2,
  "uid": "r05qftv",
  "incoming": [],
@@ -9,7 +9,7 @@
   "type": "Enemy",
   "genitals": "Cock",
   "heroineDice": false,
-  "notes": "Imported from Slaver Triad Character Sheets 4.0 (Import Summary).\nNot converted:\n- Vibrators: pick 3 (not chosen in the spreadsheet)\n- Shield HP 200 in the 4.0 sheet; the 4.5 Shield Bearer weight sets its OD",
+  "notes": "Imported from Slaver Triad Character Sheets 4.0 (Import Summary).\nNot converted:\n- Vibrators: pick 3 (not chosen in the spreadsheet)\n- Shield HP 200 in the 4.0 sheet; the 4.5 Shield Bearer weight sets its OD\n\nUpdated to 4.5 (Fallen Heroine 4.5 CC v0.5.29.0): clothing added (Boxers, Cargo Pants, Athletic (With Lower Arm)).\n- Thug (the 4.0 sheet's tab name): six Light Armor Pieces: both Upper and Lower Arms, Chest and Stomach (Items: Armor Piece).\n- Riot Baton One-Handed Leaden → One-Handed Cumbersome (W8, +64 EPD, the Lieutenant's weapon weight); Shield Bearer Cumbersome → Heavy (W4, OD 128, DN d48); Steel Chains (W4) → Handcuffs (W1): Weight Capacity 21.",
   "kinks": "",
   "other": ""
  },
@@ -242,7 +242,33 @@
    "v": 0,
    "k": {},
    "c": {},
-   "on": true
+   "on": true,
+   "adv": {
+    "buy": {
+     "TPP": {
+      "MM": 0,
+      "MR": 0
+     },
+     "BPD": {
+      "MM": 0,
+      "MR": 0
+     },
+     "SP": {
+      "MM": 0,
+      "MR": 0
+     },
+     "HP": {
+      "MM": 0,
+      "MR": 0
+     }
+    },
+    "roll": {
+     "ATT": {
+      "MM": 0,
+      "MR": 0
+     }
+    }
+   }
   }
  ],
  "traits": [
@@ -311,7 +337,7 @@
   {
    "id": "ipfaitr",
    "key": "Item|Weapon User",
-   "tier": 10,
+   "tier": 8,
    "tier2": 1,
    "v": 0,
    "k": {},
@@ -326,20 +352,7 @@
   {
    "id": "9jvzqyo",
    "key": "Item|Shield Bearer",
-   "tier": 4,
-   "tier2": 0,
-   "v": 0,
-   "k": {},
-   "c": {},
-   "on": true,
-   "eq": true,
-   "qty": 1,
-   "mods": []
-  },
-  {
-   "id": "bnhg8c5",
-   "key": "Item|Steel Chains",
-   "tier": 0,
+   "tier": 3,
    "tier2": 0,
    "v": 0,
    "k": {},
@@ -374,9 +387,225 @@
    "eq": true,
    "qty": 1,
    "mods": []
+  },
+  {
+   "id": "gxh4g0m",
+   "key": "Item|Handcuffs",
+   "tier": 0,
+   "tier2": 0,
+   "v": 0,
+   "k": {},
+   "c": {},
+   "on": true,
+   "eq": true,
+   "qty": 1,
+   "mods": []
   }
  ],
- "clothes": [],
+ "clothes": [
+  {
+   "id": "02cb6tr",
+   "name": "Boxers",
+   "layer": "Underwear",
+   "style": "",
+   "w": 0,
+   "parts": {
+    "Hips": {
+     "cd": 6,
+     "max": 6
+    },
+    "Genitalia": {
+     "cd": 6,
+     "max": 6
+    },
+    "Ass": {
+     "cd": 6,
+     "max": 6
+    },
+    "R Upper Leg": {
+     "cd": 2,
+     "max": 2
+    },
+    "L Upper Leg": {
+     "cd": 2,
+     "max": 2
+    }
+   },
+   "eq": true,
+   "desc": "Prioritizes breathability and freedom.",
+   "mods": []
+  },
+  {
+   "id": "hxym6hj",
+   "name": "Cargo Pants",
+   "layer": "Outerwear",
+   "style": "",
+   "w": 0,
+   "parts": {
+    "Hips": {
+     "cd": 20,
+     "max": 20
+    },
+    "Genitalia": {
+     "cd": 16,
+     "max": 16
+    },
+    "Ass": {
+     "cd": 16,
+     "max": 16
+    },
+    "R Upper Leg": {
+     "cd": 28,
+     "max": 28
+    },
+    "L Upper Leg": {
+     "cd": 28,
+     "max": 28
+    },
+    "R Lower Leg": {
+     "cd": 26,
+     "max": 26
+    },
+    "L Lower Leg": {
+     "cd": 26,
+     "max": 26
+    }
+   },
+   "eq": true,
+   "desc": "A very utility focused Pants with large flap pockets to hold all your junk. Not the most fashionable of Pants, but quite useful.",
+   "mods": []
+  },
+  {
+   "id": "nxet2rx",
+   "name": "Athletic (With Lower Arm)",
+   "layer": "Underwear",
+   "style": "",
+   "w": 0,
+   "parts": {
+    "Shoulders": {
+     "cd": 8,
+     "max": 8
+    },
+    "R Upper Arm": {
+     "cd": 6,
+     "max": 6
+    },
+    "L Upper Arm": {
+     "cd": 6,
+     "max": 6
+    },
+    "Chest": {
+     "cd": 10,
+     "max": 10
+    },
+    "Stomach": {
+     "cd": 10,
+     "max": 10
+    },
+    "R Lower Arm": {
+     "cd": 6,
+     "max": 6
+    },
+    "L Lower Arm": {
+     "cd": 6,
+     "max": 6
+    }
+   },
+   "eq": true,
+   "desc": "By using microfiber and synthetic materials, these Undershirts stay dry much longer than those made from cotton. They come in a variety of different designs that are meant to be seen, allowing them to be worn openly without breaking any fashion laws.",
+   "mods": []
+  },
+  {
+   "id": "0v4gmub",
+   "name": "Light Armor (R Upper Arm)",
+   "layer": "Armor",
+   "style": "",
+   "w": 1,
+   "parts": {
+    "R Upper Arm": {
+     "cd": 16,
+     "max": 16
+    }
+   },
+   "eq": true,
+   "mods": []
+  },
+  {
+   "id": "pxszymw",
+   "name": "Light Armor (R Lower Arm)",
+   "layer": "Armor",
+   "style": "",
+   "w": 1,
+   "parts": {
+    "R Lower Arm": {
+     "cd": 16,
+     "max": 16
+    }
+   },
+   "eq": true,
+   "mods": []
+  },
+  {
+   "id": "m50htil",
+   "name": "Light Armor (L Upper Arm)",
+   "layer": "Armor",
+   "style": "",
+   "w": 1,
+   "parts": {
+    "L Upper Arm": {
+     "cd": 16,
+     "max": 16
+    }
+   },
+   "eq": true,
+   "mods": []
+  },
+  {
+   "id": "wy09uz5",
+   "name": "Light Armor (L Lower Arm)",
+   "layer": "Armor",
+   "style": "",
+   "w": 1,
+   "parts": {
+    "L Lower Arm": {
+     "cd": 16,
+     "max": 16
+    }
+   },
+   "eq": true,
+   "mods": []
+  },
+  {
+   "id": "dz3jkwr",
+   "name": "Light Armor (Chest)",
+   "layer": "Armor",
+   "style": "",
+   "w": 1,
+   "parts": {
+    "Chest": {
+     "cd": 16,
+     "max": 16
+    }
+   },
+   "eq": true,
+   "mods": []
+  },
+  {
+   "id": "oevcyua",
+   "name": "Light Armor (Stomach)",
+   "layer": "Armor",
+   "style": "",
+   "w": 1,
+   "parts": {
+    "Stomach": {
+     "cd": 16,
+     "max": 16
+    }
+   },
+   "eq": true,
+   "mods": []
+  }
+ ],
  "bc": [],
  "favored": "",
  "penMax": 6,

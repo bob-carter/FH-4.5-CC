@@ -1,5 +1,5 @@
 {
- "cc": "Fallen Heroine 4.5 CC v0.5.4",
+ "cc": "Fallen Heroine 4.5 CC v0.5.29.0",
  "v": 2,
  "uid": "es164ie",
  "incoming": [],
@@ -9,7 +9,7 @@
   "type": "Enemy",
   "genitals": "Cock",
   "heroineDice": false,
-  "notes": "Imported from Slaver Triad Character Sheets 4.0 (Import Summary).\nNot converted:\n- Sweet Suffocation (female only): left off (female version only; needs Mana Jugs)",
+  "notes": "Imported from Slaver Triad Character Sheets 4.0 (Import Summary).\nNot converted:\n- Sweet Suffocation (female only): left off (female version only; needs Mana Jugs)\n\nUpdated to 4.5 (Fallen Heroine 4.5 CC v0.5.29.0): clothing added (Briefs, Leather Pants, Tank Top).",
   "kinks": "",
   "other": ""
  },
@@ -322,7 +322,33 @@
    "v": 0,
    "k": {},
    "c": {},
-   "on": true
+   "on": true,
+   "adv": {
+    "buy": {
+     "TPP": {
+      "MM": 0,
+      "MR": 0
+     },
+     "BPD": {
+      "MM": 0,
+      "MR": 0
+     },
+     "SP": {
+      "MM": 0,
+      "MR": 0
+     },
+     "HP": {
+      "MM": 0,
+      "MR": 0
+     }
+    },
+    "roll": {
+     "ATT": {
+      "MM": 0,
+      "MR": 0
+     }
+    }
+   }
   }
  ],
  "traits": [
@@ -430,7 +456,96 @@
    "mods": []
   }
  ],
- "clothes": [],
+ "clothes": [
+  {
+   "id": "rg6rhe0",
+   "name": "Briefs",
+   "layer": "Underwear",
+   "style": "",
+   "w": 0,
+   "parts": {
+    "Hips": {
+     "cd": 4,
+     "max": 4
+    },
+    "Genitalia": {
+     "cd": 8,
+     "max": 8
+    },
+    "Ass": {
+     "cd": 8,
+     "max": 8
+    }
+   },
+   "eq": true,
+   "desc": "A classic. They’re pretty modest, giving nice coverage to both front and back.",
+   "mods": []
+  },
+  {
+   "id": "fwa7my8",
+   "name": "Leather Pants",
+   "layer": "Outerwear",
+   "style": "",
+   "w": 0,
+   "parts": {
+    "Hips": {
+     "cd": 10,
+     "max": 10
+    },
+    "Genitalia": {
+     "cd": 10,
+     "max": 10
+    },
+    "Ass": {
+     "cd": 10,
+     "max": 10
+    },
+    "R Upper Leg": {
+     "cd": 10,
+     "max": 10
+    },
+    "L Upper Leg": {
+     "cd": 10,
+     "max": 10
+    },
+    "R Lower Leg": {
+     "cd": 10,
+     "max": 10
+    },
+    "L Lower Leg": {
+     "cd": 10,
+     "max": 10
+    }
+   },
+   "eq": true,
+   "desc": "Shiny. Brings a bit of edge and attitude to your life.",
+   "mods": []
+  },
+  {
+   "id": "kq7nln4",
+   "name": "Tank Top",
+   "layer": "Outerwear",
+   "style": "",
+   "w": 0,
+   "parts": {
+    "Shoulders": {
+     "cd": 10,
+     "max": 10
+    },
+    "Chest": {
+     "cd": 10,
+     "max": 10
+    },
+    "Stomach": {
+     "cd": 10,
+     "max": 10
+    }
+   },
+   "eq": true,
+   "desc": "A sleeveless Shirt made for keeping the wearer cool while exercising and enjoying the warmth of the sun.",
+   "mods": []
+  }
+ ],
  "bc": [],
  "favored": "",
  "penMax": 6,
