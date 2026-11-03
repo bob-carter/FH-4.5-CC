@@ -122,6 +122,7 @@ const TS_SKIP = new Set([
   "v",
   "uid",
   "cc",
+  "ctl",
   "incoming",
   "log",
   "prompts",
@@ -1693,3 +1694,503 @@ const COMP_ACT = {
     openSaves();
   }
 };
+
+// ======================= STATE SYNC =======================
+// (IMPORT-EXPORT-PROPOSAL.md part 4) Several sheets kept in step by copy and paste: a state carries what is happening now (HP,
+// resources, clothing, statuses, effects, items held or dropped, penetration, the encounter's groups, piles, traps, bonds …), never a
+// build. Two forms of the same data: readable text ("FH45 STATE 1 …") and a short code ("FH45S1:" + deflated JSON, base64url).
+// Applying is automatic: characters are matched by uid (then by a name only one open tab has); a Controlled tab ignores it; no
+// battle hooks run (the sender's sheet already ran them); a note offers Undo. A state older than one already applied from the same
+// sheet asks first. Characters that aren't open are looked up in the Compendium, or the player is asked to import them.
+const SYNC_BUILD = new Set([
+  "v",
+  "uid",
+  "cc",
+  "id",
+  "lvl",
+  "enemy",
+  "base",
+  "hpMax",
+  "chars",
+  "traits",
+  "bc",
+  "favored",
+  "ui",
+  "roll",
+  "log",
+  "prompts",
+  "incoming",
+  "manual",
+  "dmgOnce",
+  "simpleCloth",
+  "simple",
+  "penMax",
+  "ctl"
+]);
+const SYNC_RES = ["mm", "sp", "ap", "pp"];
+const SYNC_KEY = "fh45cc.sheet";
+let SYNC_PENDING = null;
+// this sheet's id is made only when a state is copied or applied (make), not when End Turn or the menu just read the settings
+function syncSheet(make) {
+  let o = {};
+  try {
+    o = JSON.parse(localStorage.getItem(SYNC_KEY) || "{}") || {};
+  } catch (e) {}
+  if (!o.id || !IMPORT_TOKEN.test(o.id)) o.id = make ? uid() : "";
+  o.seq = o.seq | 0;
+  o.seen = o.seen && typeof o.seen === "object" ? o.seen : {};
+  return o;
+}
+function syncSheetSet(o) {
+  try {
+    localStorage.setItem(SYNC_KEY, JSON.stringify(o));
+  } catch (e) {}
+}
+// one character's state: every field but the build and the page's own; cur without its scratch fields; clothing without its text
+function charState(st) {
+  const o = {};
+  for (const k of Object.keys(st)) {
+    if (SYNC_BUILD.has(k)) continue;
+    o[k] = JSON.parse(JSON.stringify(st[k] === undefined ? null : st[k]));
+  }
+  for (const k of Object.keys(o.cur || {})) if ((window.CUR_LIFE || {})[k] === "scratch") delete o.cur[k];
+  (o.clothes || []).forEach(c => delete c.desc);
+  return o;
+}
+function encState() {
+  return JSON.parse(JSON.stringify(ENC));
+}
+// the state of a list of characters (and the encounter): {v, at, from: {id, name, seq}, chars: [{uid, name, s}], enc}
+function stateOf(list, withEnc) {
+  const me = syncSheet(true);
+  me.seq++;
+  syncSheetSet(me);
+  const o = {
+    v: 1,
+    at: Date.now(),
+    from: { id: me.id, name: tabName(ST) + "'s sheet", seq: me.seq },
+    chars: list.map(st => ({ uid: st.uid, name: st.id.name, s: charState(st) }))
+  };
+  if (withEnc) o.enc = encState();
+  return o;
+}
+const syncB64 = u => {
+  let s = "";
+  for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+};
+const syncUnB64 = s => {
+  const b = atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4));
+  const u = new Uint8Array(b.length);
+  for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+  return u;
+};
+async function stateCode(o) {
+  return "FH45S1:" + syncB64(await deflateBytes(new TextEncoder().encode(JSON.stringify(o))));
+}
+// readable: the HP, resources and Status lines can be fixed by hand; everything else is in each Data line
+function stateText(o) {
+  const L = [];
+  const when = new Date(o.at).toISOString().slice(0, 16).replace("T", " ");
+  L.push(
+    "FH45 STATE 1 · " +
+      when +
+      " · from " +
+      o.from.name +
+      " · " +
+      o.chars.length +
+      " character" +
+      (o.chars.length === 1 ? "" : "s") +
+      (o.enc ? " + the encounter" : "") +
+      " · #" +
+      o.from.id +
+      "." +
+      o.from.seq
+  );
+  L.push(
+    "# Paste this into the sheet (or Sync → Apply a state…) to bring these characters to this point. Lines after # are notes."
+  );
+  o.chars.forEach(ch => {
+    const st = TABS.find(t => t.uid === ch.uid);
+    const s = Object.assign({}, ch.s, { cur: Object.assign({}, ch.s.cur) });
+    L.push("", "@" + String(ch.name || "").replace(/[\n#]/g, " ") + " #" + ch.uid);
+    // HP of the hurt parts (the rest are full), maxima from this sheet as notes
+    const hp = s.hp || {};
+    const hurt = Object.keys(hp).filter(p => typeof hp[p] === "number" && /^[\w ]+$/.test(p));
+    let mx = null;
+    if (st) {
+      const c = computeFor(st);
+      mx = p => c.maxOf(p);
+    }
+    L.push("HP: " + (hurt.length ? hurt.map(p => p + " " + hp[p] + (mx ? "/" + mx(p) : "")).join(", ") : "full"));
+    const others = Object.keys(hp).filter(p => !hurt.includes(p));
+    s.hp = others.length ? Object.fromEntries(others.map(p => [p, hp[p]])) : undefined;
+    L.push(SYNC_RES.map(k => k.toUpperCase() + " " + (s.cur[k] ?? 0)).join(" · "));
+    SYNC_RES.forEach(k => delete s.cur[k]);
+    if (
+      (s.status || []).length &&
+      s.status.every(
+        x =>
+          tsOptSafe(x.name) &&
+          !/\d$/.test(x.name) &&
+          Object.keys(x).every(k => k === "name" || k === "turns") &&
+          (x.turns == null || typeof x.turns === "number")
+      )
+    ) {
+      L.push("Status: " + s.status.map(x => x.name + (x.turns != null ? " " + x.turns : "")).join(", "));
+      delete s.status;
+    }
+    const cl = (s.clothes || []).filter(
+      c => c.eq === false || Object.values(c.parts || {}).some(p => p && (p.cd < p.max || p.disp))
+    );
+    if (cl.length)
+      L.push(
+        "# Clothing: " +
+          cl
+            .map(
+              c =>
+                c.name +
+                (c.eq === false ? " (off)" : "") +
+                " " +
+                Object.keys(c.parts)
+                  .map(p => p + " " + c.parts[p].cd + "/" + c.parts[p].max + (c.parts[p].disp ? " displaced" : ""))
+                  .join(", ")
+            )
+            .join(" · ")
+      );
+    if (s.bound && Object.keys(s.bound).some(p => s.bound[p]))
+      L.push(
+        "# Bound: " +
+          Object.keys(s.bound)
+            .filter(p => s.bound[p])
+            .join(", ")
+      );
+    const dropped = (s.items || []).filter(i => i.dropped).map(i => itemName(i));
+    if (dropped.length) L.push("# Dropped: " + dropped.join(", "));
+    if (s.hp === undefined) delete s.hp;
+    L.push("Data: {= " + JSON.stringify(s) + "}");
+  });
+  if (o.enc) {
+    L.push("", "[Encounter]");
+    const gs = (o.enc.groups || []).map(
+      (g, i) =>
+        "Group " +
+        (i + 1) +
+        ": " +
+        g.members
+          .map(m => tabName(tabOf(m) || { id: { name: (o.chars.find(c => c.uid === m) || {}).name || "?" } }))
+          .join(", ")
+    );
+    if (gs.length) L.push("# " + gs.join(" · "));
+    L.push("Data: {= " + JSON.stringify(o.enc) + "}");
+  }
+  return L.join("\n") + "\n";
+}
+const isStateText = t => /^\s*(FH45S1:|FH45 STATE 1\b)/.test(t || "");
+// text or code → the state object (cleaned like any import); throws when it can't be read
+async function stateRead(t) {
+  t = String(t || "").trim();
+  let o;
+  if (t.startsWith("FH45S1:")) {
+    const raw = await inflateCapped(syncUnB64(t.slice(7).replace(/\s+/g, "")), CARD_INFLATE_MAX);
+    o = readImport(new TextDecoder().decode(raw)).data;
+  } else {
+    const lines = t.replace(/\r\n?/g, "\n").split("\n");
+    const m = /#([\w.:-]+)\.(\d+)\s*$/.exec(lines[0]);
+    o = {
+      v: 1,
+      at: Date.now(),
+      from: {
+        id: m ? m[1] : "",
+        name: (/· from (.+?) ·/.exec(lines[0]) || [])[1] || "another sheet",
+        seq: m ? +m[2] : 0
+      },
+      chars: []
+    };
+    let cur = null,
+      inEnc = false;
+    for (const raw of lines.slice(1)) {
+      const [line] = tsSplit(raw);
+      const l = line.trim();
+      if (!l) continue;
+      let k;
+      if ((k = /^@(.*?)\s+#([\w.:-]+)$/.exec(l))) {
+        cur = { uid: k[2], name: k[1].trim(), s: {}, hp: null, res: {}, status: null };
+        o.chars.push(cur);
+        inEnc = false;
+      } else if (/^\[Encounter\]$/i.test(l)) {
+        inEnc = true;
+        cur = null;
+      } else if ((k = /^Data:\s*(\{=.*\})$/.exec(l))) {
+        const v = tsUnval(k[1]);
+        if (inEnc) o.enc = v;
+        else if (cur) cur.s = v;
+      } else if (cur && (k = /^HP:\s*(.*)$/.exec(l))) {
+        cur.hp = {};
+        if (!/^full$/i.test(k[1].trim()))
+          k[1].split(",").forEach(x => {
+            const m2 = /^\s*(.+?) (-?\d+)(?:\/\d+)?\s*$/.exec(x);
+            if (!m2) throw new Error("“" + x.trim() + "” isn't “Part current/max”");
+            cur.hp[m2[1]] = +m2[2];
+          });
+      } else if (cur && (k = /^Status:\s*(.*)$/.exec(l)))
+        cur.status = k[1]
+          .split(",")
+          .map(x => x.trim())
+          .filter(Boolean)
+          .map(x => {
+            const m2 = /^(.*?)(?: (-?\d+))?$/.exec(x);
+            return { name: m2[1], turns: m2[2] != null ? +m2[2] : null };
+          });
+      else if (cur && /^(MM|SP|AP|PP) /i.test(l))
+        l.split("·").forEach(x => {
+          const m2 = /^\s*(MM|SP|AP|PP) (-?\d+)/i.exec(x);
+          if (m2) cur.res[m2[1].toLowerCase()] = +m2[2];
+        });
+      else throw new Error("a line this sheet can't read: “" + l.slice(0, 60) + "”");
+    }
+    o.chars.forEach(c => {
+      c.s.cur = Object.assign({}, c.s.cur || {}, c.res);
+      if (c.hp) c.s.hp = Object.assign({}, c.s.hp || {}, c.hp);
+      if (c.status) c.s.status = c.status;
+      delete c.hp;
+      delete c.res;
+      delete c.status;
+    });
+    o = readImport(JSON.stringify(o)).data;
+  }
+  if (!o || !Array.isArray(o.chars)) throw new Error("there are no characters in it");
+  return o;
+}
+// one character brought to a state: every non-build field replaced (a field the sender doesn't have goes back to new);
+// cur keeps this sheet's scratch fields; clothing keeps its text from this sheet or the preset
+function stateApplyChar(st, s) {
+  const D = newState();
+  for (const k of Object.keys(st))
+    if (!SYNC_BUILD.has(k) && !(k in s)) D[k] !== undefined ? (st[k] = JSON.parse(JSON.stringify(D[k]))) : delete st[k];
+  for (const k of Object.keys(s)) {
+    if (SYNC_BUILD.has(k) || !/^\w+$/.test(k)) continue;
+    if (k === "cur") {
+      const keep = {};
+      for (const f of Object.keys(st.cur || {})) if ((window.CUR_LIFE || {})[f] === "scratch") keep[f] = st.cur[f];
+      st.cur = Object.assign({}, s.cur || {}, keep);
+    } else if (k === "clothes") {
+      const old = st.clothes || [];
+      st.clothes = (s.clothes || []).map(c => {
+        const was = old.find(x => x.id === c.id) || old.find(x => x.name === c.name);
+        const pre = CLOTHES.find(x => x.n === c.name);
+        return Object.assign({}, c, was && was.desc ? { desc: was.desc } : pre ? { desc: pre.d } : {});
+      });
+    } else st[k] = s[k];
+  }
+  if (!st.hp || typeof st.hp !== "object") st.hp = {};
+}
+// a copy of a Compendium character opened to take a state: the sender's uid, so later states find it
+function syncOpenFromCompendium(n, want) {
+  const s = (loadAll().slots || {})[n];
+  if (!s) return null;
+  const c = JSON.parse(JSON.stringify(s));
+  c.uid = want;
+  c.incoming = [];
+  openTab(c, true);
+  encNormalize();
+  importGroup(ST);
+  return ST;
+}
+async function stateApply(o, opts) {
+  opts = opts || {};
+  const me = syncSheet(true);
+  if (o.from && o.from.id && o.from.id !== me.id && (me.seen[o.from.id] | 0) >= (o.from.seq | 0) && !opts.force) {
+    if (
+      !(await dlg(
+        "This state (number " +
+          o.from.seq +
+          " from " +
+          o.from.name +
+          ") is older than one already applied from that sheet (number " +
+          me.seen[o.from.id] +
+          "). Applying it would put things back to how they were then.",
+        { ok: "Apply anyway", cancel: "Cancel" }
+      ))
+    )
+      return;
+  }
+  const snap = JSON.stringify({ tabs: TABS, enc: ENC, active: TAB_ID(ST) });
+  const findTab = ch =>
+    TABS.find(t => t.uid === ch.uid) ||
+    (TABS.filter(t => t.id.name === ch.name).length === 1 ? TABS.find(t => t.id.name === ch.name) : null);
+  // characters not open: from the Compendium (Open and apply), or imported first
+  const missing = o.chars.filter(ch => !findTab(ch));
+  if (missing.length && !opts.noMissing) {
+    const all = loadAll(),
+      slots = all.slots || {};
+    const inComp = missing.map(ch => [
+      ch,
+      Object.keys(slots).find(n => slots[n].uid === ch.uid) ||
+        Object.keys(slots).find(n => slots[n].id && slots[n].id.name === ch.name)
+    ]);
+    const found = inComp.filter(x => x[1]),
+      none = inComp.filter(x => !x[1]);
+    const msg = [
+      found.length ? "Not open here, but in your Compendium:\n• " + found.map(x => x[0].name).join("\n• ") : "",
+      none.length
+        ? "Not in your Compendium:\n• " +
+          none.map(x => x[0].name).join("\n• ") +
+          "\nImport them (a .json, Text Sheet or PNG card), and this state is applied to them once they are open."
+        : ""
+    ]
+      .filter(Boolean)
+      .join("\n\n");
+    const r = await dlg(msg, {
+      ok: found.length ? "Open and apply" : "Apply the rest",
+      cancel: "Skip them",
+      alt: none.length ? "Import…" : undefined
+    });
+    if (r === true) found.forEach(x => syncOpenFromCompendium(x[1], x[0].uid));
+    if (r === "alt") {
+      found.forEach(x => syncOpenFromCompendium(x[1], x[0].uid));
+      SYNC_PENDING = { o: Object.assign({}, o, { chars: none.map(x => x[0]), enc: null }) };
+      importAnyFile();
+    }
+  }
+  const done = [],
+    kept = [],
+    gone = [];
+  o.chars.forEach(ch => {
+    const t = findTab(ch);
+    if (!t) return gone.push(ch.name);
+    if (t.ctl) return kept.push(t.id.name);
+    stateApplyChar(t, ch.s || {});
+    done.push(t.id.name);
+  });
+  if (o.enc && typeof o.enc === "object" && !opts.noEnc) {
+    const ids = new Set(TABS.map(t => t.uid));
+    const E2 = JSON.parse(JSON.stringify(o.enc));
+    E2.groups = (E2.groups || [])
+      .filter(g => g && Array.isArray(g.members))
+      .map(g => Object.assign(g, { members: g.members.filter(m => ids.has(m)) }));
+    // tabs this state doesn't place keep their own groups
+    const placed = new Set([].concat(...E2.groups.map(g => g.members)));
+    (ENC.groups || []).forEach(g => {
+      const rest = g.members.filter(m => !placed.has(m));
+      if (rest.length) E2.groups.push(Object.assign({}, g, { members: rest }));
+    });
+    ENC = E2;
+    encNormalize();
+  }
+  if (o.from && o.from.id && o.from.id !== me.id) {
+    me.seen[o.from.id] = Math.max(me.seen[o.from.id] | 0, o.from.seq | 0);
+    syncSheetSet(me);
+  }
+  commit();
+  if (opts.quiet) return { done, kept, gone };
+  const msg = [
+    "State from " +
+      (o.from && o.from.name ? o.from.name : "another sheet") +
+      " applied" +
+      (done.length ? ": " + done.join(", ") : ": no characters") +
+      (o.enc && !opts.noEnc ? "; encounter positions" : "") +
+      ".",
+    kept.length ? "Kept (Controlled here): " + kept.join(", ") + "." : "",
+    gone.length ? "Not found here: " + gone.join(", ") + "." : ""
+  ]
+    .filter(Boolean)
+    .join("\n");
+  if ((await dlg(msg, { ok: "OK", alt: "Undo" })) === "alt") {
+    const S = JSON.parse(snap);
+    TABS.length = 0;
+    S.tabs.forEach(t => TABS.push(t));
+    ENC = S.enc;
+    ST = TABS.find(t => TAB_ID(t) === S.active) || TABS[0];
+    commit();
+  }
+  return { done, kept, gone };
+}
+// after an import that followed a state's "Import…": the waiting characters get their part of it
+function syncPending() {
+  if (!SYNC_PENDING) return;
+  const P = SYNC_PENDING;
+  SYNC_PENDING = null;
+  stateApply(P.o, { force: true, noMissing: true, noEnc: true });
+}
+async function applyStateText(t) {
+  let o;
+  try {
+    o = await stateRead(t);
+  } catch (e) {
+    return note("Could not read that state: " + e.message);
+  }
+  return stateApply(o);
+}
+// copying to the clipboard; where the browser won't, a box with the text selected
+function syncCopy(text, what) {
+  const box = () => {
+    const m = $("#modal");
+    m.innerHTML = `<div class="box" role="dialog" aria-modal="true" style="max-width:720px"><h3 style="margin-top:0">${esc(what)}</h3><p class="small muted">Copy this and paste it into chat; the other sheets paste it in to catch up.</p><textarea id="syncOut" rows="10" readonly style="font-family:ui-monospace,Consolas,monospace;font-size:12px">${esc(text)}</textarea><div class="flex" style="margin-top:10px;justify-content:flex-end"><button class="primary" data-a="closeModal">Done</button></div></div>`;
+    m.hidden = false;
+    $("#syncOut").select();
+  };
+  if (!navigator.clipboard) return box();
+  navigator.clipboard.writeText(text).then(() => log(what + " copied", text.length + " characters"), box);
+}
+function syncHTML() {
+  return `<label class="inline tiny" title="A Controlled character ignores states pasted from other sheets: this sheet is the authority for it"><input type="checkbox" data-a="syncCtl" data-ev="change" ${ST.ctl ? "checked" : ""}>Controlled</label><button class="sm" data-a="syncCopyMe" title="This character's current state as a short code, for chat">Copy state</button><button class="sm" data-a="syncCopyMeText" title="This character's current state as readable text">Copy as text</button>`;
+}
+function syncMenuHTML() {
+  const auto = syncSheet().auto;
+  return `<select class="xs syncmenu" data-a="syncMenu" data-ev="change" title="Keep several sheets in step: copy what is happening now, paste it into the others" style="width:auto"><option value="">Sync ▾</option><option value="code">Copy encounter state</option><option value="text">Copy as text</option><option value="apply">Apply a state…</option><option value="auto">${auto ? "✓ " : ""}Auto-copy after End Turn</option><option value="ctl">${ST.ctl ? "✓ " : ""}${esc(tabName(ST))} is Controlled here</option></select>`;
+}
+const SYNC_ACT = {
+  syncCtl(el) {
+    ST.ctl = !!el.checked;
+    commit();
+  },
+  async syncCopyMe() {
+    syncCopy(await stateCode(stateOf([ST], false)), tabName(ST) + "'s state");
+  },
+  syncCopyMeText() {
+    syncCopy(stateText(stateOf([ST], false)), tabName(ST) + "'s state");
+  },
+  async syncMenu(el) {
+    const v = el.value;
+    el.value = "";
+    if (v === "code") syncCopy(await stateCode(stateOf(TABS, true)), "Encounter state");
+    else if (v === "text") syncCopy(stateText(stateOf(TABS, true)), "Encounter state");
+    else if (v === "apply") {
+      const m = $("#modal");
+      m.innerHTML = `<div class="box" role="dialog" aria-modal="true" style="max-width:720px"><h3 style="margin-top:0">Apply a state</h3><p class="small muted">Paste a state copied from another sheet (it starts FH45S1: or FH45 STATE). Pasting one anywhere on the sheet does the same.</p><textarea id="syncIn" rows="10" style="font-family:ui-monospace,Consolas,monospace;font-size:12px"></textarea><div class="flex" style="margin-top:10px;justify-content:flex-end"><button data-a="closeModal">Cancel</button><button class="primary" id="syncInOk">Apply</button></div></div>`;
+      m.hidden = false;
+      $("#syncIn").focus();
+      $("#syncInOk").onclick = () => {
+        const t = $("#syncIn").value;
+        m.hidden = true;
+        applyStateText(t);
+      };
+    } else if (v === "auto") {
+      const me = syncSheet();
+      me.auto = !me.auto;
+      syncSheetSet(me);
+      commit();
+    } else if (v === "ctl") {
+      ST.ctl = !ST.ctl;
+      commit();
+    }
+  }
+};
+// after End Turn on this sheet: the encounter state to the clipboard, when Auto-copy is on
+async function syncAfterEndTurn() {
+  if (!syncSheet().auto || !navigator.clipboard) return;
+  try {
+    await navigator.clipboard.writeText(await stateCode(stateOf(TABS, true)));
+    log("Encounter state copied", "Auto-copy after End Turn: paste it into chat");
+  } catch (e) {}
+}
+// pasting a state anywhere outside a text box applies it
+document.addEventListener("paste", ev => {
+  const t = ev.target;
+  if (t && (t.closest("input,textarea,select,[contenteditable]") || t.isContentEditable)) return;
+  const text = (ev.clipboardData && ev.clipboardData.getData("text")) || "";
+  if (!isStateText(text)) return;
+  ev.preventDefault();
+  applyStateText(text);
+});

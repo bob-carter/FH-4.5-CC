@@ -426,3 +426,5 @@ body.split .pane .grid.dashpair{grid-template-columns:repeat(auto-fill,minmax(ma
 .compsum{gap:10px;margin:2px 0 8px 30px;padding:6px 8px;background:var(--chip);border-radius:6px;line-height:1.5}
 .compsum img{width:72px;height:72px;object-fit:cover;border-radius:6px}
 @media (max-width:640px){.comprow{flex-wrap:wrap}.comprow .r{margin-left:24px}}
+/* State Sync (charfile.js): the tab bar's menu stays small */
+.tabbar select.syncmenu{width:auto;max-width:9em;flex:0 0 auto}

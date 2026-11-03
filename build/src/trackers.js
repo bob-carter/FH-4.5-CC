@@ -497,7 +497,7 @@ function trackersHTML() {
       )
     );
   if (acts.length) rows.push(row("Actions", "", `<div class="flex">${acts.join("")}</div>`, ""));
-  return `<div class="card"><h4>Trackers</h4><div class="tw"><table><tr><th>Tracker</th><th>Value</th><th>Details</th></tr>${rows.join("")}</table></div></div>`;
+  return `<div class="card"><h4>Trackers <span class="r flex" style="gap:4px">${syncHTML()}</span></h4><div class="tw"><table><tr><th>Tracker</th><th>Value</th><th>Details</th></tr>${rows.join("")}</table></div></div>`;
 }
 
 const TRK_ACT = {

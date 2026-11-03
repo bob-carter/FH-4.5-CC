@@ -111,6 +111,7 @@ const ACT = {
   endTurn() {
     endTurn();
     commit();
+    syncAfterEndTurn(); // charfile.js: Auto-copy after End Turn
   },
   startBattle() {
     ST.cur.inBattle = true;
@@ -1104,6 +1105,7 @@ async function importChars(t) {
   }
   $("#modal").hidden = true;
   commit();
+  syncPending(); // charfile.js: a state waiting for these characters (State Sync → Import…)
 }
 function download(name, text, type) {
   const a = document.createElement("a");
@@ -1647,7 +1649,7 @@ Object.assign(PROMPT_FN, REACT_FN, {
   }
 });
 
-Object.assign(ACT, EX_ACT, FILE_ACT, CARD_ACT, COMP_ACT);
+Object.assign(ACT, EX_ACT, FILE_ACT, CARD_ACT, COMP_ACT, SYNC_ACT);
 
 Object.assign(ACT, POS_ACT, FORM_ACT);
 

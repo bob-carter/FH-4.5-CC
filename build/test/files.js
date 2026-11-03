@@ -419,6 +419,140 @@ window.FILES_CHECK = async () => {
     eq("comp.sort", "Sorting by level puts the higher level first; a folded type hides its rows (both remembered)", [["Beta", "Alpha"], 0], [byLevel, shut]);
   });
 
+  // ---- part 4: State Sync
+  // two sheets in one page: "theirs" are copies of the characters as the other sheet has them, played on; "ours" are the open tabs
+  const syncPair = () => {
+    fresh();
+    TABS.length = 0;
+    const L = EXAMPLES[Object.keys(EXAMPLES)[0]]().map(exTopUp);
+    L.forEach(s => openTab(s, true));
+    ST = TABS[0];
+    encNormalize();
+    commit();
+    const theirs = JSON.parse(JSON.stringify(TABS));
+    const a = theirs[0],
+      g = theirs[1];
+    a.hp = { "Main Body": 37, "Left Arm": 4 };
+    a.cur.sp = 3;
+    a.cur.pp = 140;
+    a.cur.ap = 0;
+    a.status.push({ name: "Aroused", turns: 2 });
+    a.temps.push({ id: "tx1", name: "Rally", src: "test", mods: { ATT: 5 }, turns: 1 });
+    a.clothes[0].parts[Object.keys(a.clothes[0].parts)[0]].cd = 1;
+    a.items[0].eq = false;
+    a.pen.Pussy = 2;
+    g.hp = { "Main Body": 0 };
+    g.cur.ap = 0;
+    return { theirs, a, g };
+  };
+  // key order aside
+  const canon = v => (v && typeof v === "object" ? (Array.isArray(v) ? v.map(canon) : Object.fromEntries(Object.keys(v).sort().map(k => [k, canon(v[k])]))) : v);
+  // cur fields starting "_" are the sheet's own bookkeeping, refreshed on its next save (the other sheet here never saves)
+  const pick = st => {
+    const o = charState(st);
+    for (const k of Object.keys(o.cur || {})) if (k[0] === "_") delete o.cur[k];
+    return JSON.stringify(canon(o));
+  };
+  await try_("sync.code", "", async () => {
+    const { theirs, a, g } = syncPair();
+    const o = stateOf(theirs, false);
+    o.from.id = "other";
+    const code = await stateCode(o);
+    const r = await stateApply(await stateRead(code), { quiet: true });
+    eq("sync.code", "A state code (FH45S1:…) brings the other sheet's characters to the same HP, resources, statuses, effects, clothing, items and penetration; builds untouched", [true, true, true, true, 2],
+      [code.startsWith("FH45S1:"), pick(TABS[0]) === pick(a), pick(TABS[1]) === pick(g), TABS[0].chars.length === a.chars.length, r.done.length + (r.gone.length ? 99 : 0) - (TABS.length - 2)]);
+  });
+  await try_("sync.text", "", async () => {
+    const { theirs, a } = syncPair();
+    const o = stateOf([a], false);
+    o.from.id = "other2";
+    let t = stateText(o);
+    const same = (await stateRead(t)).chars[0].s;
+    t = t.replace("Main Body 37", "Main Body 50").replace(/SP 3\b/, "SP 9");
+    await stateApply(await stateRead(t), { quiet: true });
+    eq("sync.text", "The readable state reads back the same; its HP and resource lines can be fixed by hand", [true, 50, 9, 4],
+      [JSON.stringify(canon(same)) === JSON.stringify(canon(charState(a))), TABS[0].hp["Main Body"], TABS[0].cur.sp, TABS[0].hp["Left Arm"]]);
+  });
+  await try_("sync.ctl", "", async () => {
+    const { theirs, a } = syncPair();
+    TABS[0].ctl = true;
+    const before = pick(TABS[0]);
+    const o = stateOf(theirs, false);
+    o.from.id = "other3";
+    const r = await stateApply(o, { quiet: true });
+    eq("sync.ctl", "A Controlled tab ignores incoming states (listed as kept); the others still update", [true, [TABS[0].id.name], true],
+      [pick(TABS[0]) === before, r.kept, pick(TABS[1]) === pick(theirs[1])]);
+  });
+  await try_("sync.stale", "", async () => {
+    const { theirs, a } = syncPair();
+    const o1 = stateOf([a], false),
+      o0 = JSON.parse(JSON.stringify(o1));
+    o1.from = { id: "S", name: "S", seq: 5 };
+    o0.from = { id: "S", name: "S", seq: 4 };
+    await stateApply(o1, { quiet: true });
+    TABS[0].cur.sp = 17;
+    let asked = "";
+    dlg = async m => {
+      asked = m;
+      return false;
+    };
+    await stateApply(o0, { quiet: true });
+    dlg = async () => true;
+    eq("sync.stale", "A state older than one already applied from the same sheet asks first (declined: nothing changes)", [true, 17], [/older than one already applied/.test(asked), TABS[0].cur.sp]);
+  });
+  await try_("sync.undo", "", async () => {
+    const { theirs, a } = syncPair();
+    const before = pick(TABS[0]);
+    const o = stateOf([a], false);
+    o.from.id = "other4";
+    dlg = async () => "alt";
+    await stateApply(o);
+    dlg = async () => true;
+    eq("sync.undo", "Undo in the note after applying puts the characters back", true, pick(TABS[0]) === before);
+  });
+  await try_("sync.enc", "", async () => {
+    const { theirs } = syncPair();
+    const E2 = JSON.parse(JSON.stringify(ENC));
+    E2.groups = [{ id: "gA", members: theirs.map(t => t.uid) }];
+    E2.rel = {};
+    E2.piles = [{ g: "gA", items: [] }];
+    const o = stateOf(theirs, false);
+    o.enc = E2;
+    o.from.id = "other5";
+    await stateApply(o, { quiet: true });
+    eq("sync.enc", "The encounter part moves every character into the sender's groups", [1, TABS.length], [ENC.groups.length, ENC.groups[0].members.length]);
+  });
+  await try_("sync.missing", "", async () => {
+    fresh();
+    const g = exEnemy("Lurker", 100, "");
+    exTopUp(g);
+    slotPut(g);
+    const theirs = JSON.parse(JSON.stringify(g));
+    theirs.hp = { "Main Body": 11 };
+    const o = stateOf([theirs], false);
+    o.from.id = "other6";
+    let msg = "";
+    dlg = async m => {
+      if (!msg) msg = m;
+      return true;
+    };
+    await stateApply(o);
+    dlg = async () => true;
+    const t = TABS.find(x => x.uid === g.uid);
+    eq("sync.missing", "A character that isn't open but is in the Compendium is offered (Open and apply): it opens with the sender's uid and takes the state", [true, true, 11], [/in your Compendium/.test(msg), !!t, t && t.hp["Main Body"]]);
+  });
+  await try_("sync.paste", "", async () => {
+    const { theirs, a } = syncPair();
+    const o = stateOf([a], false);
+    o.from.id = "other7";
+    const code = await stateCode(o);
+    const dt = new DataTransfer();
+    dt.setData("text", code);
+    document.body.dispatchEvent(new ClipboardEvent("paste", { clipboardData: dt, bubbles: true }));
+    await wait(300);
+    eq("sync.paste", "Pasting a state anywhere outside a text box applies it", 37, TABS[0].hp["Main Body"]);
+  });
+
   dlg = dlg0; // eslint-disable-line no-global-assign
   TABS.length = 0;
   ENC = { groups: [], rel: {} };
