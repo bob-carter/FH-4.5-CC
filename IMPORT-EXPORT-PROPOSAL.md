@@ -1,6 +1,6 @@
 # Character files: Text Sheet and PNG Card (proposal, 2026-11-03)
 
-**Status:** built. Phases 1 (import safety) and 2 (Text Sheet) are in v0.5.30.0, phase 3 (pictures and PNG cards) in v0.5.31.0, phase 4 (Compendium) in v0.5.32.0, phase 5 (State Sync) in v0.5.33.0, phase 6 (the sample encounter) in v0.5.34.0. All six phases are built. Pictures are refused over 8192 px a side (not 4096: phone photos are often larger).
+**Status:** built. Phases 1 (import safety) and 2 (Text Sheet) are in v0.5.30.0, phase 3 (pictures and PNG cards) in v0.5.31.0, phase 4 (Compendium) in v0.5.32.0, phase 5 (State Sync) in v0.5.33.0, phase 6 (the sample encounter) in v0.6.0.0. All six phases are built. Pictures are refused over 8192 px a side (not 4096: phone photos are often larger).
 
 This proposal covers six things:
 
@@ -340,7 +340,7 @@ Also worth adding: a **Content-Security-Policy** `<meta>` tag in the page that b
 
 ## 6. New sample encounter
 
-**As built (v0.5.34.0)**, changed from the plan below so every character is legal (Trait points, Weight Capacity, requirements; checked by `sample.legal`):
+**As built (v0.6.0.0)**, changed from the plan below so every character is legal (Trait points, Weight Capacity, requirements; checked by `sample.legal`):
 - Recluse and Aurora Frost are Level 8 (5 Trait points each). Recluse: Stealth, Ambush, Takedown Flip, Hidden Stash, Concealed Surprise (Hidden Compartment needs Mana Jugs, so it's Hidden Stash; Feint, Counter Dodge and Waist Grab dropped); Escape Artist comes from her Leather Gloves' Enhanced Armory (an Apparel item, as the rules allow; the Unitard can't take it). Sharpshooter added for her pistols. Curse: Command (Head).
 - Aurora Frost: Wordless Connection, Idol Theory, Share, Striking Pose, Glacialis: Pure (Flourish, Centerpiece and Amplify dropped; Jet Boots dropped for weight). Her Civilian outfit and Magical Girl stage outfit are separate (formOnly). Blessing: Gleam (Chest).
 - Positions: Group 1 is the heroines with the Stalker and the Dominator (the sheet's groups are Near inside, so the ambush shares their group); Group 2 the Lieutenant and three Thugs, Far; Group 3 the Controller, Distant from Group 1.
