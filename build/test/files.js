@@ -553,6 +553,40 @@ window.FILES_CHECK = async () => {
     eq("sync.paste", "Pasting a state anywhere outside a text box applies it", 37, TABS[0].hp["Main Body"]);
   });
 
+  // ---- the sample encounter (part 6): every character builds, and is a legal character the sheet raises no warning about
+  await try_("sample.legal", "", async () => {
+    fresh();
+    TABS.length = 0;
+    const n = Object.keys(EXAMPLES)[0];
+    ACT.loadExample({ dataset: { n } });
+    const bad = [];
+    for (const st of TABS) {
+      const prev = ST;
+      ST = st;
+      const c = compute(st);
+      const lim = st.id.type === "Enemy" ? c.traitLimit : c.stats.TP;
+      if (c.tpUsed > lim) bad.push(st.id.name + ": Traits " + c.tpUsed + "/" + lim);
+      if (c.weight > c.stats.WC) bad.push(st.id.name + ": weight " + c.weight + "/" + c.stats.WC);
+      ["chars", "traits", "items", "bc"].forEach(l =>
+        (st[l] || []).forEach(o => {
+          const w = reqCheck(BYKEY[o.key]);
+          if (w.length) bad.push(st.id.name + ": " + BYKEY[o.key].n + " " + w.join("; "));
+        })
+      );
+      const grp = {};
+      st.chars.forEach(o => {
+        const e = BYKEY[o.key];
+        const k = e.b + "/" + e.g + "/" + e.s;
+        if (e.max && (grp[k] = (grp[k] || 0) + 1) > e.max) bad.push(st.id.name + ": over the limit of " + k);
+      });
+      if ((c.warnings || []).length) bad.push(st.id.name + ": " + c.warnings.join("; "));
+      ST = prev;
+    }
+    const by = nm => TABS.find(t => t.id.name === nm);
+    eq("sample.legal", "The sample encounter opens 9 characters in 3 groups (one Distant), each legal (Traits, weight, requirements, group limits) with no sheet warnings; Aurora starts in her Magical Girl State; the Lieutenant and the Thugs have armor on both arms and the Main Body", [9, 3, true, [], true, true, true],
+      [TABS.length, ENC.groups.length, Object.values(ENC.rel).includes("Distant"), bad, isTransformed(by("Aurora Frost")), armorCovers(by("Slaver Lieutenant"), "Main Body") && armorCovers(by("Slaver Lieutenant"), "Left Arm") && armorCovers(by("Slaver Lieutenant"), "Right Arm"), ["Slaver Thug", "Slaver Thug 2", "Slaver Thug 3"].every(x => armorCovers(by(x), "Main Body") && armorCovers(by(x), "Right Arm"))]);
+  });
+
   dlg = dlg0; // eslint-disable-line no-global-assign
   TABS.length = 0;
   ENC = { groups: [], rel: {} };

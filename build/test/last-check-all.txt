@@ -1,8 +1,7 @@
-Full check: current v0.5.33.0 against f967413 (f967413)
+Full check: current v0.5.34.0 against 61d7fdf (61d7fdf)
 Goldens: 2429 / 2431 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
-Interactions: 25 / 26 match
-  misc hooks: buttons log
+Interactions: 26 / 26 match
 Tables: identical (460 entries)
 Rules: 357 / 357 pass
-Files: 30 / 30 pass
-FAILED in 228 s
+Files: 31 / 31 pass
+FAILED in 239 s
