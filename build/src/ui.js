@@ -137,7 +137,7 @@ function renderTop() {
 function renderS1() {
   const t = ST.id.type,
     isE = t === "Enemy";
-  let h = `<div class="grid g2"><div class="card"><h4>Identity</h4>
+  let h = `<div class="grid g2"><div class="card"><h4>Identity</h4>${picHTML()}
    <div class="row"><div><label>Name</label>${txt("id.name", ST.id.name)}</div><div><label>Player</label>${txt("id.player", ST.id.player)}</div></div>
    <div class="row" style="margin-top:8px"><div><label>Character Type</label>${sel("id.type", ["Heroine", "Villain", "Distinguished", "Enemy"], t)}</div>
    <div><label>Genitals (chooses Sensitivity chart)${hasHenshin(ST) ? " · " + esc(formName(ST)) + " only" : ""}</label>${sel("id.genitals", ["Pussy", "Cock", "Both", "None"], ST.id.genitals)}</div></div>

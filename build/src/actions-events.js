@@ -997,7 +997,7 @@ function openSaves() {
   $("#modal").innerHTML =
     `<div class="box"><h3 style="margin-top:0">Characters</h3><p class="small muted">Every open tab autosaves in this browser. The compendium below keeps saved characters after their tab is closed: save the current one with Save current as…, and importing a JSON file saves every character in it here (you choose whether to open them in tabs too). Loading one adds a new tab.</p>
   <div class="flex"><button class="primary" data-a="saveAs">Save current as…</button><button data-a="newChar">New character</button><button data-a="dupOnce" title="Open one copy of the current character in a new tab">Add a copy of ${esc(tabName(ST) || "this character")}</button><button data-a="closeModal" style="margin-left:auto">Close</button></div>
-  <div class="flex" style="margin-top:8px"><span class="small muted">Files:</span><button class="sm" data-a="exportJSON" title="This character as a .json file">Export character</button><button class="sm" data-a="exportEncounter" title="Every open tab in one file; Import opens them all again">Export all tabs</button><button class="sm" data-a="clOpen" title="Every character's combat log in one file, in the order things happened">Export combat log</button><button class="sm" data-a="importJSON" title="Save the characters in a .json file to the compendium, and open them in new tabs if you like">Import from file</button></div>
+  <div class="flex" style="margin-top:8px"><span class="small muted">Files:</span><button class="sm" data-a="exportJSON" title="This character as a .json file">Export character</button><button class="sm" data-a="dlEncCard" title="Every open tab in one PNG card: their pictures (or initials) in a grid, the encounter inside">Export all tabs as a card</button><button class="sm" data-a="exportEncounter" title="Every open tab in one file; Import opens them all again">Export all tabs</button><button class="sm" data-a="clOpen" title="Every character's combat log in one file, in the order things happened">Export combat log</button><button class="sm" data-a="importJSON" title="Save the characters in a .json file to the compendium, and open them in new tabs if you like">Import from file</button></div>
   <div class="small" style="margin-top:10px"><b>Compendium</b> <span class="muted">(saved characters)</span></div><table style="margin-top:4px">${slots.map(n => `<tr><td>${esc(n)}</td><td class="num"><button class="sm" data-a="loadSlot" data-n="${esc(n)}">Load</button> <button class="sm danger" data-a="delSlot" data-n="${esc(n)}">Delete</button></td></tr>`).join("") || '<tr><td class="muted">No saved slots yet.</td></tr>'}</table>${examplesHTML()}</div>`;
   $("#modal").hidden = false;
 }
@@ -1040,6 +1040,19 @@ async function importChars(t) {
   } catch (e) {
     note("Could not read that file: " + e.message);
     return;
+  }
+  // pictures are redrawn (charfile.js): whatever else the file held goes; one that won't open is dropped
+  {
+    const n = await importPictures(L);
+    if (n)
+      fixed =
+        (fixed ? fixed + " " : "") +
+        n +
+        " picture" +
+        (n > 1 ? "s" : "") +
+        " couldn't be opened and " +
+        (n > 1 ? "were" : "was") +
+        " removed.";
   }
   // characters already in the Compendium (the same uid): update them, or save these as copies (a new uid, a numbered name)
   const remap = {}; // an encounter file's group members follow a copy's new uid
@@ -1667,7 +1680,7 @@ Object.assign(PROMPT_FN, REACT_FN, {
   }
 });
 
-Object.assign(ACT, EX_ACT, FILE_ACT);
+Object.assign(ACT, EX_ACT, FILE_ACT, CARD_ACT);
 
 Object.assign(ACT, POS_ACT, FORM_ACT);
 

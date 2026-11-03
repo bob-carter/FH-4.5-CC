@@ -409,3 +409,8 @@ body.split .pane .grid.dashpair{grid-template-columns:repeat(auto-fill,minmax(ma
 #orgpop.show{opacity:1;transform:translateX(-50%);pointer-events:auto;cursor:pointer}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) #orgpop{background:#4a1530;color:#ffd0e8;border-color:#b24d82} }
 :root[data-theme="dark"] #orgpop{background:#4a1530;color:#ffd0e8;border-color:#b24d82}
+/* character picture (charfile.js): section 1 and the tab bar */
+.picbox{gap:10px;align-items:center;margin:0 0 8px}
+.picbox img,.picbox .picnone{width:96px;height:96px;border-radius:6px;object-fit:cover;border:1px solid var(--line,#8884)}
+.picbox .picnone{display:flex;align-items:center;justify-content:center}
+.ctab img.thumb{width:18px;height:18px;border-radius:3px;object-fit:cover;vertical-align:middle;margin-right:4px}

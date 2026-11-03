@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.5.30.0",
+  "version": "0.5.31.0",
   "changelog": [
+    {
+      "v": "0.5.31.0",
+      "date": "2026-11-03",
+      "notes": [
+        "Pictures and PNG cards (IMPORT-EXPORT-PROPOSAL.md phase 3): section 1 has a picture (Attach / Replace / Remove), shrunk to 768 px (WebP) and kept with the character, shown on its tab. Download .png makes a card: the picture, or the Text Sheet drawn out when there is none, with the whole character inside; Import… reads cards. Export all tabs as a card (Characters dialog) puts every open tab in one PNG with a grid of their pictures. Imported pictures are redrawn, and a card whose contents would unpack past 8 MB is refused."
+      ]
+    },
     {
       "v": "0.5.30.0",
       "date": "2026-11-03",

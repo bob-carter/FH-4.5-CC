@@ -235,6 +235,122 @@ window.FILES_CHECK = async () => {
       [names, S["Twice (2)"] && S["Twice (2)"].uid !== st.uid]);
   });
 
+  // ---- part 2: pictures and PNG cards
+  const pngSize = u => {
+    const dv = new DataView(u.buffer, u.byteOffset);
+    return [dv.getUint32(16), dv.getUint32(20)];
+  };
+  const solid = (w, h, type) => {
+    const cv = document.createElement("canvas");
+    cv.width = w;
+    cv.height = h;
+    const g = cv.getContext("2d");
+    g.fillStyle = "#c33";
+    g.fillRect(0, 0, w, h);
+    g.fillStyle = "#33c";
+    g.fillRect(0, 0, w / 2, h / 2);
+    return type ? cv.toDataURL(type, 0.9) : cv;
+  };
+  await try_("card.cover", "", async () => {
+    fresh();
+    const st = newState();
+    st.id.name = "Card";
+    exTrait(st, "Quick Strike");
+    exTopUp(st);
+    const u = await cardFor(st);
+    const back = JSON.parse(await cardRead(u));
+    eq("card.cover", "A card with no picture: a PNG of the Text Sheet (900 px wide) with the character's .json inside, read back the same", [true, 900, st.uid, textSheet(st)],
+      [isPng(u), pngSize(u)[0], back.uid, textSheet(migrate(back))]);
+  });
+  await try_("card.cap", "", async () => {
+    const st = newState();
+    st.id.notes = Array.from({ length: 2000 }, (_, i) => "line " + i).join("\n");
+    exTopUp(st);
+    const u = await cardFor(st);
+    eq("card.cap", "A very long Text Sheet cover stops at 8000 px high (the whole character is still inside)", [true, 2000],
+      [pngSize(u)[1] <= 8000, JSON.parse(await cardRead(u)).id.notes.split("\n").length]);
+  });
+  await try_("card.picture", "", async () => {
+    fresh();
+    const big = solid(2000, 1000, "image/jpeg");
+    const d = await shrinkPicture(big, PIC_MAX);
+    const im = await imgLoad(d);
+    const st = newState();
+    st.id.name = "Pictured";
+    st.id.img = d;
+    exTopUp(st);
+    const u = await cardFor(st);
+    await importPng(u);
+    const t = TABS.find(x => x.id.name === "Pictured");
+    eq("card.picture", "An attached picture is shrunk to 768 px on its longest side (WebP); the card is that picture with the character inside; importing the card opens the character with its picture", [[768, 384], true, [768, 384], true, true],
+      [[im.naturalWidth, im.naturalHeight], /^data:image\/(webp|jpeg)/.test(d), pngSize(u), !!t, !!(t && /^data:image\/(webp|jpeg)/.test(t.id.img))]);
+  });
+  await try_("card.plain", "", async () => {
+    fresh();
+    const u = await canvasPng(solid(40, 30));
+    let msg = "";
+    dlg = async m => {
+      msg = m;
+      return true;
+    };
+    await importPng(u);
+    dlg = async () => true;
+    eq("card.plain", "A PNG with no character in it is refused with a message", [null, "This picture has no character in it."], [await cardRead(u), msg]);
+  });
+  await try_("card.enc", "", async () => {
+    fresh();
+    const a = newState(),
+      b = newState();
+    a.id.name = "One";
+    b.id.name = "Two";
+    b.id.img = await shrinkPicture(solid(300, 300, "image/png"), PIC_MAX);
+    openTab(a, true);
+    openTab(b, true);
+    encNormalize();
+    const u = await encCardFor("Test encounter");
+    const d = JSON.parse(await cardRead(u));
+    eq("card.enc", "An encounter card holds every open tab and the encounter; its picture is a grid (here 3 across)", [true, 3, ["New Character", "One", "Two"], 3 * 220 + 2 * 16 + 48],
+      [d.encounter, d.tabs.length, d.tabs.map(x => x.id.name), pngSize(u)[0]]);
+  });
+  await try_("card.bomb", "", async () => {
+    const z = await deflateBytes(new Uint8Array(20e6));
+    const u = await cardWrite(await canvasPng(solid(10, 10)), "x");
+    // swap the chunk's text for the 20 MB of zeros (small once deflated)
+    const head = new TextEncoder().encode(CARD_KEY);
+    const data = new Uint8Array(head.length + 5 + z.length);
+    data.set(head, 0);
+    data.set([0, 1, 0, 0, 0], head.length);
+    data.set(z, head.length + 5);
+    const ch = new Uint8Array(12 + data.length),
+      dv = new DataView(ch.buffer);
+    dv.setUint32(0, data.length);
+    ch.set([105, 84, 88, 116], 4);
+    ch.set(data, 8);
+    dv.setUint32(8 + data.length, crc32(ch, 4, 8 + data.length));
+    const C0 = pngChunks(u),
+      it = C0.find(c => c.type === "iTXt");
+    const bomb = new Uint8Array(u.length - (it.to + 4 - it.at) + ch.length);
+    bomb.set(u.subarray(0, it.at), 0);
+    bomb.set(ch, it.at);
+    bomb.set(u.subarray(it.to + 4), it.at + ch.length);
+    let msg = "";
+    try {
+      await cardRead(bomb);
+    } catch (e) {
+      msg = e.message;
+    }
+    eq("card.bomb", "A card whose text would unpack to more than 8 MB is refused (" + z.length + " bytes packed, 20 MB unpacked)", "the character inside is over 8 MB", msg);
+  });
+  await try_("card.badimg", "", async () => {
+    fresh();
+    const st = newState();
+    st.id.name = "BadPic";
+    st.id.img = "data:image/png;base64,AAAA";
+    await importChars(JSON.stringify(st));
+    const t = TABS.find(x => x.id.name === "BadPic");
+    eq("card.badimg", "An imported picture is redrawn; one that won't open is removed", [true, false], [!!t, !!(t && t.id.img)]);
+  });
+
   dlg = dlg0; // eslint-disable-line no-global-assign
   TABS.length = 0;
   ENC = { groups: [], rel: {} };

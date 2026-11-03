@@ -628,7 +628,9 @@ function textSheet(st) {
     const curMore = {};
     for (const k of Object.keys(st.cur || {})) {
       if (TS_CUR.includes(k) || !(window.CUR_SAVED || []).includes(k)) continue;
-      if (!tsSame(st.cur[k], D.cur[k])) curMore[k] = st.cur[k];
+      const v = st.cur[k],
+        blank = v === 0 || v === false || v === "" || v == null || tsSame(v, []) || tsSame(v, {});
+      if (!tsSame(v, D.cur[k]) && !(D.cur[k] === undefined && blank)) curMore[k] = v; // an unset counter (0, false, empty) isn't worth a line
     }
     if (Object.keys(curMore).length) more.push("cur: {= " + JSON.stringify(curMore) + "}");
     if (more.length) {
@@ -1026,5 +1028,387 @@ const FILE_ACT = {
   },
   dlSheet() {
     download(fileBase(ST) + ".txt", textSheet(ST), "text/plain");
+  }
+};
+
+// ======================= PICTURES AND PNG CARDS =======================
+// (IMPORT-EXPORT-PROPOSAL.md part 2) A character's picture is shrunk on attach (longest side 768 px, WebP; JPEG where the browser
+// can't write WebP) and kept in id.img, so it goes wherever the character goes. A PNG card is a picture with the whole character
+// (its .json, deflated) in an iTXt chunk with the keyword "fh45cc" before IEND: any image viewer shows the picture, Import… reads
+// the character. With no picture the card's picture is the Text Sheet drawn out; an encounter card holds every open tab.
+const CARD_KEY = "fh45cc",
+  PIC_MAX = 768,
+  CARD_INFLATE_MAX = 8e6;
+const CRC_T = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+function crc32(u, a, b) {
+  let c = 0xffffffff;
+  for (let i = a; i < b; i++) c = CRC_T[(c ^ u[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+const PNG_SIG = [137, 80, 78, 71, 13, 10, 26, 10];
+const isPng = u => u && u.length > 8 && PNG_SIG.every((b, i) => u[i] === b);
+// the chunks of a PNG: [{type, at (the chunk's start), data: {from, to}}]
+function pngChunks(u) {
+  if (!isPng(u)) throw new Error("not a PNG file");
+  const out = [],
+    dv = new DataView(u.buffer, u.byteOffset, u.byteLength);
+  let p = 8;
+  while (p + 12 <= u.length) {
+    const len = dv.getUint32(p),
+      type = String.fromCharCode(u[p + 4], u[p + 5], u[p + 6], u[p + 7]);
+    if (p + 12 + len > u.length) throw new Error("the PNG file is cut short");
+    out.push({ type, at: p, from: p + 8, to: p + 8 + len });
+    p += 12 + len;
+    if (type === "IEND") break;
+  }
+  return out;
+}
+async function deflateBytes(u) {
+  const s = new Blob([u]).stream().pipeThrough(new CompressionStream("deflate"));
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+// inflates, stopping (and refusing) past cap bytes, so a small chunk can't unpack to gigabytes
+async function inflateCapped(u, cap) {
+  const r = new Blob([u]).stream().pipeThrough(new DecompressionStream("deflate")).getReader();
+  const parts = [];
+  let n = 0;
+  for (;;) {
+    const { done, value } = await r.read();
+    if (done) break;
+    n += value.length;
+    if (n > cap) {
+      r.cancel();
+      throw new Error("the character inside is over " + cap / 1e6 + " MB");
+    }
+    parts.push(value);
+  }
+  const out = new Uint8Array(n);
+  let p = 0;
+  parts.forEach(x => {
+    out.set(x, p);
+    p += x.length;
+  });
+  return out;
+}
+// a PNG with the text (JSON) in an iTXt chunk before IEND (an older fh45cc chunk is replaced)
+async function cardWrite(png, text) {
+  const C0 = pngChunks(png),
+    iend = C0.find(c => c.type === "IEND");
+  if (!iend) throw new Error("the PNG has no end");
+  const z = await deflateBytes(new TextEncoder().encode(text));
+  const head = new TextEncoder().encode(CARD_KEY);
+  // iTXt: keyword \0, compression flag 1, method 0, language \0, translated keyword \0, text
+  const data = new Uint8Array(head.length + 5 + z.length);
+  data.set(head, 0);
+  data.set([0, 1, 0, 0, 0], head.length);
+  data.set(z, head.length + 5);
+  const ch = new Uint8Array(12 + data.length),
+    dv = new DataView(ch.buffer);
+  dv.setUint32(0, data.length);
+  ch.set([105, 84, 88, 116], 4); // "iTXt"
+  ch.set(data, 8);
+  dv.setUint32(8 + data.length, crc32(ch, 4, 8 + data.length));
+  const keep = C0.filter(c => !(c.type === "iTXt" && cardKeyOf(png, c) === CARD_KEY));
+  const parts = [png.subarray(0, 8)];
+  keep.forEach(c => {
+    if (c.type === "IEND") parts.push(ch);
+    parts.push(png.subarray(c.at, c.to + 4));
+  });
+  const n = parts.reduce((a, x) => a + x.length, 0),
+    out = new Uint8Array(n);
+  let p = 0;
+  parts.forEach(x => {
+    out.set(x, p);
+    p += x.length;
+  });
+  return out;
+}
+function cardKeyOf(u, c) {
+  let i = c.from;
+  while (i < c.to && u[i] !== 0) i++;
+  return new TextDecoder().decode(u.subarray(c.from, i));
+}
+// the text inside a card, or null when the PNG carries none (throws on a broken PNG or a chunk too big)
+async function cardRead(u) {
+  const c = pngChunks(u).find(x => x.type === "iTXt" && cardKeyOf(u, x) === CARD_KEY);
+  if (!c) return null;
+  let i = c.from + CARD_KEY.length + 1;
+  const comp = u[i];
+  i += 2;
+  for (let k = 0; k < 2; k++) {
+    while (i < c.to && u[i] !== 0) i++;
+    i++;
+  }
+  const body = u.subarray(i, c.to);
+  const raw = comp ? await inflateCapped(body, CARD_INFLATE_MAX) : body;
+  if (raw.length > CARD_INFLATE_MAX) throw new Error("the character inside is too large");
+  return new TextDecoder().decode(raw);
+}
+const imgLoad = src =>
+  new Promise((res, rej) => {
+    const im = new Image();
+    im.onload = () => res(im);
+    im.onerror = () => rej(new Error("that picture can't be opened"));
+    im.src = src;
+  });
+// a picture redrawn: longest side at most max (refused over 8192 px a side), as WebP (or JPEG)
+async function shrinkPicture(src, max) {
+  const im = await imgLoad(src);
+  const w0 = im.naturalWidth,
+    h0 = im.naturalHeight;
+  if (!w0 || !h0) throw new Error("that picture is empty");
+  if (w0 > 8192 || h0 > 8192) throw new Error("that picture is too large");
+  const k = Math.min(1, (max || PIC_MAX) / Math.max(w0, h0));
+  const cv = document.createElement("canvas");
+  cv.width = Math.max(1, Math.round(w0 * k));
+  cv.height = Math.max(1, Math.round(h0 * k));
+  cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+  let d = cv.toDataURL("image/webp", 0.85);
+  if (!d.startsWith("data:image/webp")) d = cv.toDataURL("image/jpeg", 0.88);
+  return d;
+}
+// imported pictures are redrawn the same way (anything hidden in the file goes); one that won't open is dropped
+async function importPictures(L) {
+  let dropped = 0;
+  for (const s of L)
+    if (s && s.id && s.id.img)
+      try {
+        s.id.img = await shrinkPicture(s.id.img, PIC_MAX);
+      } catch (e) {
+        delete s.id.img;
+        dropped++;
+      }
+  return dropped;
+}
+const canvasPng = cv =>
+  new Promise((res, rej) =>
+    cv.toBlob(
+      b =>
+        b ? b.arrayBuffer().then(x => res(new Uint8Array(x)), rej) : rej(new Error("the picture couldn't be made")),
+      "image/png"
+    )
+  );
+// the card's picture with no picture attached: the Text Sheet drawn out (light theme), a band with the name at the top
+const COVER_W = 900,
+  COVER_MAX_H = 8000;
+function coverCanvas(st) {
+  const lines = textSheet(st).replace(/\n+$/, "").split("\n"),
+    font = "13px ui-monospace, Consolas, Menlo, monospace",
+    lh = 17,
+    pad = 24,
+    band = 64;
+  const cv = document.createElement("canvas"),
+    g = cv.getContext("2d");
+  g.font = font;
+  const cw = g.measureText("M").width || 7.8,
+    per = Math.max(20, Math.floor((COVER_W - 2 * pad) / cw));
+  const rows = [];
+  lines.forEach(l => {
+    if (!l.length) return rows.push("");
+    for (let i = 0; i < l.length; i += per) rows.push((i ? "  " : "") + l.slice(i, i + per));
+  });
+  const fit = Math.floor((COVER_MAX_H - band - 2 * pad - lh) / lh);
+  const cut = rows.length > fit;
+  const shown = cut ? rows.slice(0, fit - 1).concat(["… (the full character is inside this file)"]) : rows;
+  cv.width = COVER_W;
+  cv.height = band + 2 * pad + shown.length * lh;
+  g.fillStyle = "#fbfaf7";
+  g.fillRect(0, 0, cv.width, cv.height);
+  g.fillStyle = "#3b2a4a";
+  g.fillRect(0, 0, cv.width, band);
+  g.fillStyle = "#ffffff";
+  g.font = "bold 22px system-ui, sans-serif";
+  g.fillText((st.id.name || "Character").slice(0, 60), pad, 30);
+  g.font = "14px system-ui, sans-serif";
+  g.fillText(
+    st.id.type + (st.id.type === "Enemy" ? " · " + st.enemy.cat : " · Level " + st.lvl.level) + " · " + APP.name,
+    pad,
+    52
+  );
+  g.font = font;
+  shown.forEach((r, i) => {
+    const t = r.replace(/^\s+/, "");
+    g.fillStyle = /^#/.test(t) || / {2}# /.test(r) ? "#7a7280" : /^\[/.test(t) ? "#3b2a4a" : "#1f1b22";
+    const y = band + pad + (i + 1) * lh - 4;
+    // a line's own comment in grey after its value
+    const k = r.indexOf("  # ");
+    if (k > 0 && !/^#/.test(t)) {
+      g.fillStyle = "#1f1b22";
+      g.fillText(r.slice(0, k), pad, y);
+      g.fillStyle = "#7a7280";
+      g.fillText(r.slice(k), pad + k * cw, y);
+    } else g.fillText(r, pad, y);
+  });
+  return cv;
+}
+// an encounter card's picture: portraits (or initials) up to 4 across, name, type and level under each
+async function encCoverCanvas(tabs, title) {
+  const n = tabs.length,
+    across = Math.min(4, Math.max(1, n)),
+    tw = 220,
+    th = 270,
+    gap = 16,
+    pad = 24,
+    band = title ? 56 : 0;
+  const rowsN = Math.ceil(n / across);
+  const cv = document.createElement("canvas"),
+    g = cv.getContext("2d");
+  cv.width = pad * 2 + across * tw + (across - 1) * gap;
+  cv.height = pad * 2 + band + rowsN * th + (rowsN - 1) * gap;
+  g.fillStyle = "#fbfaf7";
+  g.fillRect(0, 0, cv.width, cv.height);
+  if (title) {
+    g.fillStyle = "#3b2a4a";
+    g.fillRect(0, 0, cv.width, band + 8);
+    g.fillStyle = "#fff";
+    g.font = "bold 22px system-ui, sans-serif";
+    g.fillText(String(title).slice(0, 70), pad, 38);
+  }
+  for (let i = 0; i < n; i++) {
+    const s = tabs[i],
+      x = pad + (i % across) * (tw + gap),
+      y = pad + band + Math.floor(i / across) * (th + gap);
+    g.fillStyle = "#ece6f0";
+    g.fillRect(x, y, tw, tw);
+    let drawn = false;
+    if (s.id.img)
+      try {
+        const im = await imgLoad(s.id.img);
+        const k = Math.max(tw / im.naturalWidth, tw / im.naturalHeight),
+          w = im.naturalWidth * k,
+          h = im.naturalHeight * k;
+        g.save();
+        g.beginPath();
+        g.rect(x, y, tw, tw);
+        g.clip();
+        g.drawImage(im, x + (tw - w) / 2, y + (tw - h) / 2, w, h);
+        g.restore();
+        drawn = true;
+      } catch (e) {}
+    if (!drawn) {
+      const ini = (s.id.name || "?")
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(w => w[0].toUpperCase())
+        .join("");
+      g.fillStyle = "#3b2a4a";
+      g.font = "bold 72px system-ui, sans-serif";
+      g.textAlign = "center";
+      g.fillText(ini, x + tw / 2, y + tw / 2 + 26);
+      g.textAlign = "left";
+    }
+    g.fillStyle = "#1f1b22";
+    g.font = "bold 16px system-ui, sans-serif";
+    g.fillText((s.id.name || "Character").slice(0, 26), x, y + tw + 22);
+    g.fillStyle = "#7a7280";
+    g.font = "13px system-ui, sans-serif";
+    g.fillText(s.id.type + (s.id.type === "Enemy" ? " · " + s.enemy.cat : " · Level " + s.lvl.level), x, y + tw + 42);
+  }
+  return cv;
+}
+// a character's card: its picture (at its stored size) or the Text Sheet cover, with the character's .json inside
+async function cardFor(st) {
+  let cv;
+  if (st.id.img)
+    try {
+      const im = await imgLoad(st.id.img);
+      cv = document.createElement("canvas");
+      cv.width = im.naturalWidth;
+      cv.height = im.naturalHeight;
+      cv.getContext("2d").drawImage(im, 0, 0);
+    } catch (e) {
+      cv = null;
+    }
+  if (!cv) cv = coverCanvas(st);
+  return cardWrite(await canvasPng(cv), JSON.stringify(Object.assign({ cc: APP.name + " v" + APP.version }, st)));
+}
+async function encCardFor(title) {
+  const cv = await encCoverCanvas(TABS, title);
+  return cardWrite(
+    await canvasPng(cv),
+    JSON.stringify({ encounter: true, cc: APP.name + " v" + APP.version, tabs: TABS, enc: ENC })
+  );
+}
+// Import… with a PNG: the character or encounter inside it
+async function importPng(u) {
+  let t;
+  try {
+    t = await cardRead(u);
+  } catch (e) {
+    return note("Could not read that picture: " + e.message);
+  }
+  if (t == null) return note("This picture has no character in it.");
+  return importChars(t);
+}
+function downloadBytes(name, u, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([u], { type }));
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    URL.revokeObjectURL(a.href);
+    a.remove();
+  }, 500);
+}
+// section 1's picture: a thumbnail with Attach / Replace / Remove
+function picHTML() {
+  const im = ST.id.img;
+  return `<div class="picbox flex">${im ? `<img src="${esc(im)}" alt="">` : `<div class="picnone tiny muted">No picture</div>`}<div class="flex" style="flex-direction:column;align-items:flex-start;gap:4px"><button class="sm" data-a="picAttach">${im ? "Replace…" : "Attach picture…"}</button>${im ? `<button class="sm danger" data-a="picRemove">Remove</button>` : ""}<span class="tiny muted">Shown on the tab and on PNG cards</span></div></div>`;
+}
+const CARD_ACT = {
+  picAttach() {
+    const inp = document.createElement("input");
+    inp.type = "file";
+    inp.accept = "image/*";
+    inp.onchange = () => {
+      const f = inp.files[0];
+      if (!f) return;
+      if (f.size > IMPORT_MAX_BYTES) return note("That picture is over 20 MB.");
+      const st = ST,
+        r = new FileReader();
+      r.onload = () =>
+        shrinkPicture(r.result, PIC_MAX).then(
+          d => {
+            st.id.img = d;
+            log("Picture attached", Math.round((d.length * 3) / 4 / 1024) + " KB");
+            commit();
+          },
+          e => note("Could not use that picture: " + e.message)
+        );
+      r.onerror = () => note("Could not read that picture.");
+      r.readAsDataURL(f);
+    };
+    inp.click();
+  },
+  async picRemove() {
+    if (!(await ask("Remove " + (ST.id.name || "this character") + "'s picture?", "Remove"))) return;
+    delete ST.id.img;
+    commit();
+  },
+  async dlCard() {
+    try {
+      downloadBytes(fileBase(ST) + ".png", await cardFor(ST), "image/png");
+    } catch (e) {
+      note("Could not make the card: " + e.message);
+    }
+  },
+  async dlEncCard() {
+    const t = await askText("A title for the encounter card (optional):", "");
+    if (t === null) return;
+    try {
+      downloadBytes((t || "encounter").replace(/[^\w-]+/g, "_") + ".png", await encCardFor(t), "image/png");
+    } catch (e) {
+      note("Could not make the card: " + e.message);
+    }
   }
 };

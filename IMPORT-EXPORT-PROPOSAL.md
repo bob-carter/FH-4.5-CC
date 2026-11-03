@@ -1,6 +1,6 @@
 # Character files: Text Sheet and PNG Card (proposal, 2026-11-03)
 
-**Status:** being built. Phases 1 (import safety) and 2 (Text Sheet) are in v0.5.30.0; phases 3–6 to follow.
+**Status:** being built. Phases 1 (import safety) and 2 (Text Sheet) are in v0.5.30.0, phase 3 (pictures and PNG cards) in v0.5.31.0; phases 4–6 to follow. Pictures are refused over 8192 px a side (not 4096: phone photos are often larger).
 
 This proposal covers six things:
 
