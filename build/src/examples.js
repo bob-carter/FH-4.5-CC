@@ -48,7 +48,17 @@ function exCloth(st, n) {
   if (!c) throw new Error("Unknown clothing " + n);
   const parts = {};
   for (const p in c.parts) parts[p] = { cd: c.parts[p], max: c.parts[p] };
-  st.clothes.push({ id: uid(), name: c.n, layer: c.layer, w: WEIGHTS[c.w] || 0, parts, eq: true, desc: c.d, mods: [] });
+  st.clothes.push({
+    id: uid(),
+    name: c.n,
+    layer: c.layer,
+    style: "",
+    w: WEIGHTS[c.w] || 0,
+    parts,
+    eq: true,
+    desc: c.d,
+    mods: []
+  });
 }
 function exEnemy(name, hp, notes) {
   const st = newState();

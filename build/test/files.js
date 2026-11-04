@@ -459,8 +459,8 @@ window.FILES_CHECK = async () => {
     o.from.id = "other";
     const code = await stateCode(o);
     const r = await stateApply(await stateRead(code), { quiet: true });
-    eq("sync.code", "A state code (FH45S1:…) brings the other sheet's characters to the same HP, resources, statuses, effects, clothing, items and penetration; builds untouched", [true, true, true, true, 2],
-      [code.startsWith("FH45S1:"), pick(TABS[0]) === pick(a), pick(TABS[1]) === pick(g), TABS[0].chars.length === a.chars.length, r.done.length + (r.gone.length ? 99 : 0) - (TABS.length - 2)]);
+    eq("sync.code", "A state code (FH45S2:…) brings the other sheet's characters to the same HP, resources, statuses, effects, clothing, items and penetration; builds untouched", [true, true, true, true, 2],
+      [code.startsWith("FH45S2:"), pick(TABS[0]) === pick(a), pick(TABS[1]) === pick(g), TABS[0].chars.length === a.chars.length, r.done.length + (r.gone.length ? 99 : 0) - (TABS.length - 2)]);
   });
   await try_("sync.text", "", async () => {
     const { theirs, a } = syncPair();
@@ -553,6 +553,112 @@ window.FILES_CHECK = async () => {
     eq("sync.paste", "Pasting a state anywhere outside a text box applies it", 37, TABS[0].hp["Main Body"]);
   });
 
+  await try_("sync.full", "", async () => {
+    syncPair();
+    const r = JSON.parse(JSON.stringify(TABS[0])); // as it opened, before anything happened to it
+    const c0 = syncCalc(r);
+    r.hp = {};
+    Object.assign(r.cur, { mm: c0.stats.MM, sp: c0.stats.SP, ap: c0.stats.AP, pp: 0 });
+    const full = charState(r);
+    // the receiving sheet has been knocked about; a full-strength state puts it back to its own maximums
+    const t = TABS[0];
+    t.hp = { "Main Body": 5 };
+    Object.assign(t.cur, { mm: 1, sp: 1, ap: 0, pp: 300 });
+    t.clothes[0].parts[Object.keys(t.clothes[0].parts)[0]].cd = 0;
+    t.clothes[1].eq = false;
+    t.status.push({ name: "Aroused", turns: 2 });
+    const before = JSON.stringify(TABS[0].chars);
+    stateApplyChar(t, full);
+    const c = syncCalc(t);
+    const first = t.clothes[0];
+    eq("sync.full", "A character at full strength sends no HP, Mana, SP, AP or PP and no damage; the state says only what differs, and the receiving sheet fills the rest from its own maximums; the build is untouched", [false, false, false, true, [true, true, true], {}, 0, true, true, 0, true],
+      [["mm", "sp", "ap", "pp"].some(k => k in (full.cur || {})), "hp" in full, "status" in full, typeof full.clothes[0] === "string", [t.cur.mm === c.stats.MM, t.cur.sp === c.stats.SP, t.cur.ap === c.stats.AP], t.hp, t.cur.pp, Object.values(first.parts).every(p => p.cd === p.max), t.clothes[1].eq, t.status.length, JSON.stringify(t.chars) === before]);
+  });
+  await try_("sync.partial", "", async () => {
+    const { theirs } = syncPair();
+    const r = theirs[0];
+    // a piece hurt and displaced, one taken off, one lost, one gained; an item gained and one used up, an item's fields changed
+    const P = Object.keys(r.clothes[0].parts)[0];
+    r.clothes[0].parts[P].cd = 1;
+    r.clothes[0].parts[P].disp = true;
+    r.clothes[1].eq = false;
+    const lost = r.clothes[2].name;
+    r.clothes.splice(2, 1);
+    exCloth(r, "Trench Coat");
+    exArmor(r, "Heavy", ["Head"]);
+    const gone = r.items[1].label;
+    r.items.splice(1, 1);
+    exItem(r, "Handcuffs");
+    r.items[r.items.length - 1].slot = "Right Arm"; // where the sender's own save would put it
+    r.items[0].od = 3;
+    r.items[0].slot = "Left Arm";
+    const o = stateOf(theirs, false);
+    o.from.id = "otherA";
+    await stateApply(await stateRead(await stateCode(o)), { quiet: true });
+    const t = TABS[0];
+    eq("sync.partial", "Clothing and items that changed come across: damage, displaced, taken off, lost, gained (presets and Armor Pieces); items gained, used up or with changed fields; everything else is rebuilt as it was", [true, 1, true, false, false, true, 32, true, false, 3, "Left Arm", true],
+      [pick(t) === pick(r), t.clothes[0].parts[P].cd, t.clothes[0].parts[P].disp, t.clothes[1].eq, t.clothes.some(c => c.name === lost), t.clothes.some(c => c.name === "Trench Coat"), t.clothes.find(c => c.name === "Heavy Armor (Head)").parts.Head.max, t.items.some(i => BYKEY[i.key].n === "Handcuffs"), t.items.some(i => i.label === gone), t.items[0].od, t.items[0].slot, !!CLOTHES.find(c => c.n === "Trench Coat") && t.clothes.find(c => c.name === "Trench Coat").desc === CLOTHES.find(c => c.n === "Trench Coat").d]);
+  });
+  await try_("sync.custom", "", async () => {
+    const { theirs } = syncPair();
+    const r = theirs[0];
+    r.clothes.push({ id: "cst1", name: "Odd Cloak", layer: "Overwear", style: "", w: 1, parts: { Chest: { cd: 7, max: 9 } }, eq: true, mods: [] });
+    r.items[0].stored = "cst1";
+    const o = stateOf(theirs, false);
+    o.from.id = "otherB";
+    await stateApply(o, { quiet: true });
+    const t = TABS[0].clothes.find(c => c.name === "Odd Cloak");
+    eq("sync.custom", "A custom piece of clothing comes across whole, and an id something else points at (an item stored in it) is kept", [{ Chest: { cd: 7, max: 9 } }, 1, "Overwear", "cst1", "cst1"], [t && t.parts, t && t.w, t && t.layer, t && t.id, TABS[0].items[0].stored]);
+  });
+  await try_("sync.form", "", async () => {
+    syncPair();
+    const t = TABS[1]; // Aurora Frost, starting in her Magical Girl State
+    const theirs = JSON.parse(JSON.stringify(t));
+    const mgTraits = t.traits.map(x => x.key).join();
+    const fid = t.forms.active;
+    // the other sheet takes her back to Civilian, its own way
+    const prev = ST;
+    ST = theirs;
+    formSwitch(theirs, "base", "test");
+    ST = prev;
+    const civClothes = theirs.clothes.map(c => c.name);
+    const size = JSON.stringify(charState(theirs)).length;
+    const o = stateOf([theirs], false);
+    o.from.id = "otherC";
+    await stateApply(await stateRead(await stateCode(o)), { quiet: true });
+    const after1 = [t.forms.active, t.clothes.map(c => c.name), !!t.forms.snap[fid], t.traits.map(x => x.key).join() === theirs.traits.map(x => x.key).join()];
+    // and into Magical Girl again: her stored State is still here
+    const back = JSON.parse(JSON.stringify(t));
+    ST = back;
+    formSwitch(back, fid, "test");
+    ST = prev;
+    const o2 = stateOf([back], false);
+    o2.from.id = "otherC";
+    o2.from.seq = o.from.seq + 1;
+    const carried = JSON.stringify(o2.chars[0].s.forms);
+    await stateApply(o2, { quiet: true });
+    eq("sync.form", "A transformation comes across: the state names the active State only (no stored build) and the receiving sheet switches to it, keeping the other State stored", [["base", civClothes, true, true], fid, true, true, JSON.stringify({ active: fid, name: "Magical Girl" })],
+      [after1, t.forms.active, t.traits.map(x => x.key).join() === mgTraits, !!t.forms.snap.base, carried]);
+  });
+  await try_("sync.old", "", async () => {
+    let msg = "";
+    const d0 = dlg;
+    dlg = async m => {
+      msg = m;
+      return true;
+    };
+    await applyStateText("FH45S1:AAAA");
+    dlg = d0;
+    eq("sync.old", "A state from before this format is refused with a message", true, /older version/.test(msg));
+  });
+  await try_("sync.size", "", async () => {
+    fresh();
+    TABS.length = 0;
+    ACT.loadExample({ dataset: { n: Object.keys(EXAMPLES)[0] } });
+    const start = (await stateCode(stateOf(TABS, true))).length;
+    window.__syncSizes = { start, text: stateText(stateOf(TABS, true)).length };
+    eq("sync.size", "The sample encounter (nine characters) at full strength has a code that fits one 2,000-character chat message (" + start + ")", true, start <= 2000);
+  });
   // ---- the top bar: Export buttons, one Import, dropping files, Controlled ticks
   await try_("top.buttons", "", async () => {
     syncPair();
@@ -597,7 +703,7 @@ window.FILES_CHECK = async () => {
     const shown = [box("stateText").checked, box("stateAuto").checked];
     box("stateText").checked = false;
     box("stateText").dispatchEvent(new Event("change", { bubbles: true }));
-    const code = (await stateExport([ST], false)).startsWith("FH45S1:");
+    const code = (await stateExport([ST], false)).startsWith("FH45S2:");
     $("#modal").hidden = true;
     const ct0 = copyText;
     let got = [];
@@ -611,14 +717,14 @@ window.FILES_CHECK = async () => {
     SETTINGS.stateAuto = true;
     ACT.endTurn();
     await wait(100);
-    const auto = got.length === 1 && got[0].startsWith("FH45S1:");
+    const auto = got.length === 1 && got[0].startsWith("FH45S2:");
     await ACT.syncExpEnc();
     await wait(50);
     copyText = ct0; // eslint-disable-line no-global-assign
     SETTINGS.stateText = true;
     SETTINGS.stateAuto = false;
     eq("top.settings", "Automation settings: Copy as text on by default (text; off: the short code), Auto-copy after End Turn off by default (on: End Turn copies the encounter state in the chosen form)", [[true, false], [true, false], true, 0, true, true],
-      [def, shown, code, off, auto, got.length === 2 && got[1].startsWith("FH45S1:")]);
+      [def, shown, code, off, auto, got.length === 2 && got[1].startsWith("FH45S2:")]);
   });
   await try_("top.import", "", async () => {
     const { a } = syncPair();

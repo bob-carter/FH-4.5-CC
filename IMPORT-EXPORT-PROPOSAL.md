@@ -285,7 +285,7 @@ Ground (group 1): Handcuffs (from Slaver Stalker)
 ```
 Only what differs from a character at full health with nothing going on is written, so a fresh character is one line.
 
-**Compact code (for chat):** `FH45S1:` followed by the same data as deflated JSON in base64url. Measured on the sample encounter (nine characters, v0.6.1.0): one character is about 1,060 characters as a code and 2,320 as text; the whole encounter is about 4,450 as a code and 22,760 as text. (The earlier estimate of 200–800 for an encounter was wrong: only a single character's code fits in one 2,000-character Discord message.)
+**Compact code (for chat):** `FH45S1:` followed by the same data as deflated JSON in base64url. Measured on the sample encounter (nine characters, v0.6.1.0): one character is about 1,060 characters as a code and 2,320 as text; the whole encounter is about 4,450 as a code and 22,760 as text. (The earlier estimate of 200–800 for an encounter was wrong.) **Since v0.6.2.0** a state leaves out whatever is at the character's full strength: the same encounter is 1,349 to 1,605 characters as a code and 3,844 to 4,725 as text, and one character 465 to 605 / 666 to 876. Two sheets with different builds are for the GM and player to sort out.
 
 Both forms import the same way. The **Copy state** button gives the compact code. **Copy as text** gives the readable form.
 

@@ -1733,7 +1733,7 @@ const COMP_ACT = {
 // ======================= STATE SYNC =======================
 // (IMPORT-EXPORT-PROPOSAL.md part 4) Several sheets kept in step by copy and paste: a state carries what is happening now (HP,
 // resources, clothing, statuses, effects, items held or dropped, penetration, the encounter's groups, piles, traps, bonds …), never a
-// build. Two forms of the same data: readable text ("FH45 STATE 1 …") and a short code ("FH45S1:" + deflated JSON, base64url).
+// build. Two forms of the same data: readable text ("FH45 STATE 2 …") and a short code ("FH45S2:" + deflated JSON, base64url).
 // Applying is automatic: characters are matched by uid (then by a name only one open tab has); a Controlled tab ignores it; no
 // battle hooks run (the sender's sheet already ran them); a note offers Undo. A state older than one already applied from the same
 // sheet asks first. Characters that aren't open are looked up in the Compendium, or the player is asked to import them.
@@ -1760,7 +1760,8 @@ const SYNC_BUILD = new Set([
   "simpleCloth",
   "simple",
   "penMax",
-  "ctl"
+  "ctl",
+  "forms"
 ]);
 const SYNC_RES = ["mm", "sp", "ap", "pp"];
 const SYNC_KEY = "fh45cc.sheet";
@@ -1781,30 +1782,162 @@ function syncSheetSet(o) {
     localStorage.setItem(SYNC_KEY, JSON.stringify(o));
   } catch (e) {}
 }
-// one character's state: every field but the build and the page's own; cur without its scratch fields; clothing without its text
-function charState(st) {
-  const o = {};
-  for (const k of Object.keys(st)) {
-    if (SYNC_BUILD.has(k)) continue;
-    o[k] = JSON.parse(JSON.stringify(st[k] === undefined ? null : st[k]));
+// A state says only what differs from the character at full strength: HP, Mana, SP and AP at their maximums, counters at zero,
+// clothing worn and undamaged and items as first equipped are left out, and the receiving sheet fills them in from its own build.
+// Two sheets with different builds are for the GM and player to sort out.
+const syncCalc = st => {
+  const prev = ST;
+  ST = st;
+  try {
+    return compute(st);
+  } finally {
+    ST = prev;
   }
-  for (const k of Object.keys(o.cur || {})) if ((window.CUR_LIFE || {})[k] === "scratch") delete o.cur[k];
-  (o.clothes || []).forEach(c => delete c.desc);
+};
+const syncBlank = v => v === 0 || v === false || v === "" || v == null || tsSame(v, []) || tsSame(v, {});
+const syncRes = c => ({ mm: c.stats.MM, sp: c.stats.SP, ap: c.stats.AP, hair: c.stats.HAIRMM | 0 });
+// ids written somewhere else (an item stored in a piece, a pile, a hold on another tab): those entries must keep theirs
+function syncRefs(list) {
+  const by = new Map(TABS.map(t => [t.uid, t]));
+  list.forEach(t => by.set(t.uid, t));
+  const seen = new Map();
+  (JSON.stringify([...by.values()]) + JSON.stringify(ENC))
+    .match(/"[\w.:-]+"/g)
+    .forEach(t => seen.set(t, (seen.get(t) || 0) + 1));
+  return id => (seen.get('"' + id + '"') || 0) > 1;
+}
+// a piece of clothing as new: a preset, or an Armor Piece by its name; null for anything custom
+function clothBase(name) {
+  const pre = CLOTHES.find(x => x.n === name);
+  const parts = {};
+  if (pre) {
+    for (const p in pre.parts) parts[p] = { cd: pre.parts[p], max: pre.parts[p] };
+    return { name, layer: pre.layer, style: "", w: WEIGHTS[pre.w] || 0, parts, eq: true, mods: [], desc: pre.d };
+  }
+  const m = /^(\w+) Armor \((.+)\)$/.exec(name || "");
+  if (m && ARMOR_CD[m[1]]) {
+    parts[m[2]] = { cd: ARMOR_CD[m[1]], max: ARMOR_CD[m[1]] };
+    return { name, layer: "Armor", style: "", w: WEIGHTS[m[1]], parts, eq: true, mods: [] };
+  }
+  return null;
+}
+// a piece as sent: its name alone when it is as new, else {n, the fields that differ, p: {part: what differs}} (P: all its parts)
+function clothPack(c, ref) {
+  const b = clothBase(c.name),
+    o = {};
+  for (const k of Object.keys(c)) {
+    if (k === "id") {
+      if (ref(c.id)) o.id = c.id;
+    } else if (k !== "name" && k !== "desc" && k !== "parts" && !(b && tsSame(c[k], b[k]))) o[k] = c[k];
+  }
+  const P = c.parts || {};
+  if (!b || !tsSame(Object.keys(P).sort(), Object.keys(b.parts).sort())) o.P = P;
+  else {
+    const d = {};
+    for (const p of Object.keys(P))
+      for (const f of Object.keys(P[p])) if (P[p][f] !== b.parts[p][f]) (d[p] = d[p] || {})[f] = P[p][f];
+    if (Object.keys(d).length) o.p = d;
+  }
+  return Object.keys(o).length ? Object.assign({ n: c.name }, o) : c.name;
+}
+// old: the pieces or items this sheet has, each used once, so their ids (and a custom piece's text) stay
+const syncTake = (old, f) => {
+  const i = old.findIndex(f);
+  return i < 0 ? null : old.splice(i, 1)[0];
+};
+function clothUnpack(x, old) {
+  const f = typeof x === "string" ? { n: x } : x,
+    was = (f.id && syncTake(old, y => y.id === f.id)) || syncTake(old, y => y.name === f.n);
+  const c = Object.assign(
+    JSON.parse(
+      JSON.stringify(
+        clothBase(f.n) || { name: f.n, layer: "Outerwear", style: "", w: 0, parts: {}, eq: true, mods: [] }
+      )
+    ),
+    f
+  );
+  delete c.n;
+  delete c.p;
+  delete c.P;
+  if (f.P) c.parts = f.P;
+  for (const p of Object.keys(f.p || {})) if (c.parts[p]) Object.assign(c.parts[p], f.p[p]);
+  c.id = f.id || (was && was.id) || uid();
+  if (!c.desc && was && was.desc) c.desc = was.desc;
+  return c;
+}
+function itemBase(key) {
+  const e = BYKEY[key];
+  return { key, tier: 0, tier2: 0, v: e && e.v ? e.v[1] : 0, k: {}, c: {}, on: true, eq: true, qty: 1, mods: [] };
+}
+// an item as sent: its key alone when it is as first equipped, else {key, the fields that differ}
+function itemPack(i, ref) {
+  const b = itemBase(i.key),
+    o = {};
+  for (const k of Object.keys(i)) {
+    if (k === "id") {
+      if (ref(i.id)) o.id = i.id;
+    } else if (k !== "key" && !tsSame(i[k], b[k])) o[k] = i[k];
+  }
+  return Object.keys(o).length ? Object.assign({ key: i.key }, o) : i.key;
+}
+function itemUnpack(x, old) {
+  const f = typeof x === "string" ? { key: x } : x,
+    was =
+      (f.id && syncTake(old, y => y.id === f.id)) ||
+      syncTake(old, y => y.key === f.key && y.label === f.label) ||
+      syncTake(old, y => y.key === f.key);
+  const o = Object.assign(itemBase(f.key), f);
+  o.id = f.id || (was && was.id) || uid();
   return o;
 }
+// one character's state: what differs from them at full strength; cur without its scratch fields; never the build
+function charState(st, ref) {
+  const c = syncCalc(st),
+    D = newState(),
+    R = syncRes(c),
+    o = {};
+  ref = ref || syncRefs([st]);
+  for (const k of Object.keys(st)) {
+    if (SYNC_BUILD.has(k) || ["cur", "hp", "items", "clothes"].includes(k)) continue;
+    if (tsSame(st[k], D[k]) || (D[k] === undefined && syncBlank(st[k]))) continue;
+    o[k] = JSON.parse(JSON.stringify(st[k]));
+  }
+  const hurt = {};
+  for (const p of Object.keys(st.hp || {})) if (!(st.hp[p] >= c.maxOf(p))) hurt[p] = st.hp[p];
+  if (Object.keys(hurt).length) o.hp = hurt;
+  const cur = {};
+  for (const k of Object.keys(st.cur || {})) {
+    const v = st.cur[k];
+    if ((window.CUR_LIFE || {})[k] === "scratch") continue;
+    if (k in R) {
+      if (v !== R[k]) cur[k] = v;
+    } else if (!tsSame(v, D.cur[k]) && !(D.cur[k] === undefined && syncBlank(v))) cur[k] = v;
+  }
+  if (Object.keys(cur).length) o.cur = JSON.parse(JSON.stringify(cur));
+  if ((st.items || []).length) o.items = st.items.map(i => itemPack(i, ref));
+  if ((st.clothes || []).length) o.clothes = st.clothes.map(x => clothPack(x, ref));
+  if (st.forms && st.forms.active && st.forms.active !== "base")
+    o.forms = { active: st.forms.active, name: formName(st) };
+  return o;
+}
+// the encounter without its empty lists; which roll codes a sheet has imported stays on that sheet
 function encState() {
-  return JSON.parse(JSON.stringify(ENC));
+  const o = {};
+  for (const k of Object.keys(ENC))
+    if (k !== "importedIds" && (k === "groups" || !syncBlank(ENC[k]))) o[k] = JSON.parse(JSON.stringify(ENC[k]));
+  return o;
 }
 // the state of a list of characters (and the encounter): {v, at, from: {id, name, seq}, chars: [{uid, name, s}], enc}
 function stateOf(list, withEnc) {
   const me = syncSheet(true);
   me.seq++;
   syncSheetSet(me);
+  const ref = syncRefs(list);
   const o = {
-    v: 1,
+    v: 2,
     at: Date.now(),
     from: { id: me.id, name: tabName(ST) + "'s sheet", seq: me.seq },
-    chars: list.map(st => ({ uid: st.uid, name: st.id.name, s: charState(st) }))
+    chars: list.map(st => ({ uid: st.uid, name: st.id.name, s: charState(st, ref) }))
   };
   if (withEnc) o.enc = encState();
   return o;
@@ -1821,14 +1954,14 @@ const syncUnB64 = s => {
   return u;
 };
 async function stateCode(o) {
-  return "FH45S1:" + syncB64(await deflateBytes(new TextEncoder().encode(JSON.stringify(o))));
+  return "FH45S2:" + syncB64(await deflateBytes(new TextEncoder().encode(JSON.stringify(o))));
 }
 // readable: the HP, resources and Status lines can be fixed by hand; everything else is in each Data line
 function stateText(o) {
   const L = [];
   const when = new Date(o.at).toISOString().slice(0, 16).replace("T", " ");
   L.push(
-    "FH45 STATE 1 · " +
+    "FH45 STATE 2 · " +
       when +
       " · from " +
       o.from.name +
@@ -1860,7 +1993,11 @@ function stateText(o) {
     L.push("HP: " + (hurt.length ? hurt.map(p => p + " " + hp[p] + (mx ? "/" + mx(p) : "")).join(", ") : "full"));
     const others = Object.keys(hp).filter(p => !hurt.includes(p));
     s.hp = others.length ? Object.fromEntries(others.map(p => [p, hp[p]])) : undefined;
-    L.push(SYNC_RES.map(k => k.toUpperCase() + " " + (s.cur[k] ?? 0)).join(" · "));
+    // resources not at their maximum (the rest are full)
+    {
+      const R = SYNC_RES.filter(k => k in s.cur);
+      if (R.length) L.push(R.map(k => k.toUpperCase() + " " + s.cur[k]).join(" · "));
+    }
     SYNC_RES.forEach(k => delete s.cur[k]);
     if (
       (s.status || []).length &&
@@ -1875,20 +2012,18 @@ function stateText(o) {
       L.push("Status: " + s.status.map(x => x.name + (x.turns != null ? " " + x.turns : "")).join(", "));
       delete s.status;
     }
-    const cl = (s.clothes || []).filter(
-      c => c.eq === false || Object.values(c.parts || {}).some(p => p && (p.cd < p.max || p.disp))
-    );
+    const cl = (s.clothes || []).filter(c => typeof c === "object" && (c.eq === false || c.p));
     if (cl.length)
       L.push(
         "# Clothing: " +
           cl
             .map(
               c =>
-                c.name +
+                c.n +
                 (c.eq === false ? " (off)" : "") +
                 " " +
-                Object.keys(c.parts)
-                  .map(p => p + " " + c.parts[p].cd + "/" + c.parts[p].max + (c.parts[p].disp ? " displaced" : ""))
+                Object.keys(c.p || {})
+                  .map(p => p + (c.p[p].cd != null ? " " + c.p[p].cd : "") + (c.p[p].disp ? " displaced" : ""))
                   .join(", ")
             )
             .join(" · ")
@@ -1900,10 +2035,11 @@ function stateText(o) {
             .filter(p => s.bound[p])
             .join(", ")
       );
-    const dropped = (s.items || []).filter(i => i.dropped).map(i => itemName(i));
+    const dropped = (s.items || []).filter(i => typeof i === "object" && i.dropped).map(i => itemName(i));
     if (dropped.length) L.push("# Dropped: " + dropped.join(", "));
     if (s.hp === undefined) delete s.hp;
-    L.push("Data: {= " + JSON.stringify(s) + "}");
+    if (!Object.keys(s.cur).length) delete s.cur;
+    if (Object.keys(s).length) L.push("Data: {= " + JSON.stringify(s) + "}");
   });
   if (o.enc) {
     L.push("", "[Encounter]");
@@ -1921,19 +2057,21 @@ function stateText(o) {
   }
   return L.join("\n") + "\n";
 }
-const isStateText = t => /^\s*(FH45S1:|FH45 STATE 1\b)/.test(t || "");
+const isStateText = t => /^\s*(FH45S\d:|FH45 STATE \d\b)/.test(t || "");
 // text or code → the state object (cleaned like any import); throws when it can't be read
 async function stateRead(t) {
   t = String(t || "").trim();
   let o;
-  if (t.startsWith("FH45S1:")) {
+  if (/^(FH45S1:|FH45 STATE 1\b)/.test(t))
+    throw new Error("it was made by an older version of the sheet: export it again");
+  if (t.startsWith("FH45S2:")) {
     const raw = await inflateCapped(syncUnB64(t.slice(7).replace(/\s+/g, "")), CARD_INFLATE_MAX);
     o = readImport(new TextDecoder().decode(raw)).data;
   } else {
     const lines = t.replace(/\r\n?/g, "\n").split("\n");
     const m = /#([\w.:-]+)\.(\d+)\s*$/.exec(lines[0]);
     o = {
-      v: 1,
+      v: 2,
       at: Date.now(),
       from: {
         id: m ? m[1] : "",
@@ -1997,28 +2135,45 @@ async function stateRead(t) {
   if (!o || !Array.isArray(o.chars)) throw new Error("there are no characters in it");
   return o;
 }
-// one character brought to a state: every non-build field replaced (a field the sender doesn't have goes back to new);
-// cur keeps this sheet's scratch fields; clothing keeps its text from this sheet or the preset
+// one character brought to a state: their State first (their build comes with it), then every non-build field; whatever the state
+// leaves out is at full strength. No hooks run: the sender's sheet ran them. Returns a problem to report, or ""
 function stateApplyChar(st, s) {
   const D = newState();
-  for (const k of Object.keys(st))
-    if (!SYNC_BUILD.has(k) && !(k in s)) D[k] !== undefined ? (st[k] = JSON.parse(JSON.stringify(D[k]))) : delete st[k];
-  for (const k of Object.keys(s)) {
-    if (SYNC_BUILD.has(k) || !/^\w+$/.test(k)) continue;
-    if (k === "cur") {
-      const keep = {};
-      for (const f of Object.keys(st.cur || {})) if ((window.CUR_LIFE || {})[f] === "scratch") keep[f] = st.cur[f];
-      st.cur = Object.assign({}, s.cur || {}, keep);
-    } else if (k === "clothes") {
-      const old = st.clothes || [];
-      st.clothes = (s.clothes || []).map(c => {
-        const was = old.find(x => x.id === c.id) || old.find(x => x.name === c.name);
-        const pre = CLOTHES.find(x => x.n === c.name);
-        return Object.assign({}, c, was && was.desc ? { desc: was.desc } : pre ? { desc: pre.d } : {});
-      });
-    } else st[k] = s[k];
+  let warn = "";
+  if (st.forms || s.forms) {
+    const F = formsOf(st),
+      want = s.forms && s.forms.active,
+      to = !want
+        ? "base"
+        : F.list.some(x => x.id === want)
+          ? want
+          : (F.list.find(x => x.name === s.forms.name) || {}).id;
+    if (!to) warn = tabName(st) + ": no State called " + s.forms.name + " on this sheet";
+    else if (to !== F.active) {
+      formSnapshot(st);
+      formLoad(st, to);
+    }
   }
-  if (!st.hp || typeof st.hp !== "object") st.hp = {};
+  const OWN = ["cur", "hp", "items", "clothes"];
+  for (const k of Object.keys(st))
+    if (!SYNC_BUILD.has(k) && !OWN.includes(k) && !(k in s))
+      D[k] !== undefined ? (st[k] = JSON.parse(JSON.stringify(D[k]))) : delete st[k];
+  for (const k of Object.keys(s)) if (!SYNC_BUILD.has(k) && !OWN.includes(k) && /^\w+$/.test(k)) st[k] = s[k];
+  st.hp = s.hp && typeof s.hp === "object" ? s.hp : {};
+  {
+    const old = (st.items || []).slice();
+    st.items = (s.items || []).map(x => itemUnpack(x, old));
+  }
+  {
+    const old = (st.clothes || []).slice();
+    st.clothes = (s.clothes || []).map(x => clothUnpack(x, old));
+  }
+  const keep = {};
+  for (const f of Object.keys(st.cur || {})) if ((window.CUR_LIFE || {})[f] === "scratch") keep[f] = st.cur[f];
+  st.cur = Object.assign({}, D.cur, s.cur || {}, keep);
+  const R = syncRes(syncCalc(st));
+  for (const k of Object.keys(R)) if (!(k in (s.cur || {}))) st.cur[k] = R[k];
+  return warn;
 }
 // a copy of a Compendium character opened to take a state: the sender's uid, so later states find it
 function syncOpenFromCompendium(n, want) {
@@ -2090,12 +2245,14 @@ async function stateApply(o, opts) {
   }
   const done = [],
     kept = [],
-    gone = [];
+    gone = [],
+    warns = [];
   o.chars.forEach(ch => {
     const t = findTab(ch);
     if (!t) return gone.push(ch.name);
     if (t.ctl) return kept.push(t.id.name);
-    stateApplyChar(t, ch.s || {});
+    const w = stateApplyChar(t, ch.s || {});
+    if (w) warns.push(w);
     done.push(t.id.name);
   });
   if (o.enc && typeof o.enc === "object" && !opts.noEnc) {
@@ -2110,6 +2267,7 @@ async function stateApply(o, opts) {
       const rest = g.members.filter(m => !placed.has(m));
       if (rest.length) E2.groups.push(Object.assign({}, g, { members: rest }));
     });
+    if (ENC.importedIds) E2.importedIds = ENC.importedIds;
     ENC = E2;
     encNormalize();
   }
@@ -2127,7 +2285,8 @@ async function stateApply(o, opts) {
       (o.enc && !opts.noEnc ? "; encounter positions" : "") +
       ".",
     kept.length ? "Kept (Controlled here): " + kept.join(", ") + "." : "",
-    gone.length ? "Not found here: " + gone.join(", ") + "." : ""
+    gone.length ? "Not found here: " + gone.join(", ") + "." : "",
+    warns.join("\n")
   ]
     .filter(Boolean)
     .join("\n");
