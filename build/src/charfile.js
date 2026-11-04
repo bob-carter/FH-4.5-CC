@@ -977,42 +977,77 @@ async function importCharText(t) {
   for (const k of Object.keys(TS_LISTS)) parsed.st[k] = parsed.st[k].filter(Boolean);
   return importChars(JSON.stringify(parsed.st));
 }
-// Import…: a file of any kind, read by its content
+// a file of any kind, read by its content: a PNG card, or text (a character, a Text Sheet, a state, a roll code)
+async function importFileObj(f) {
+  if (f.size > IMPORT_MAX_BYTES) return note("Could not read " + f.name + ": the file is over 20 MB");
+  let u;
+  try {
+    u = new Uint8Array(await f.arrayBuffer());
+  } catch (e) {
+    return note("Could not read " + f.name + ": " + e.message);
+  }
+  if (isPng(u)) return importPng(u);
+  return importAnyText(new TextDecoder().decode(u));
+}
 function importAnyFile() {
   const inp = document.createElement("input");
   inp.type = "file";
   inp.accept = ".json,.txt,.png,application/json,text/plain,image/png";
   inp.onchange = () => {
-    const f = inp.files[0];
-    if (!f) return;
-    if (f.size > IMPORT_MAX_BYTES) return note("Could not read that file: the file is over 20 MB");
-    f.arrayBuffer().then(
-      b => {
-        const u = new Uint8Array(b);
-        if (u[0] === 0x89 && u[1] === 0x50 && u[2] === 0x4e && u[3] === 0x47 && typeof importPng === "function")
-          return importPng(u);
-        return importCharText(new TextDecoder().decode(u));
-      },
-      e => note("Could not read that file: " + e.message)
-    );
+    if (inp.files[0]) importFileObj(inp.files[0]);
   };
   inp.click();
 }
+// what a text is: "state", "char" (a Text Sheet, or JSON), "roll" (a roll or effects code or summary), or ""
+function importKind(t) {
+  t = String(t || "");
+  if (isStateText(t)) return "state";
+  if (tsIsSheet(t) || /^\s*[[{]/.test(t)) return "char";
+  return decCode(t) ? "roll" : "";
+}
+// the one Import: any text, sent where it belongs
+function importAnyText(t) {
+  const k = importKind(t);
+  if (k === "state") return applyStateText(t);
+  if (k === "char") return importCharText(t);
+  if (k === "roll") return importText(t);
+  return note("Nothing to import: this isn't a roll or effects code, a state, a Text Sheet or a character's .json.");
+}
+// Ctrl+V anywhere outside a text field imports what is on the clipboard (not behind an open dialog)
+document.addEventListener("paste", ev => {
+  const tg = ev.target;
+  if (tg && tg.closest && tg.closest("input,textarea,select,[contenteditable]")) return;
+  if (!$("#modal").hidden) return;
+  const t = (ev.clipboardData && ev.clipboardData.getData("text")) || "";
+  if (!importKind(t)) return;
+  ev.preventDefault();
+  importAnyText(t);
+});
+// a file dragged into the window imports it, one after another when there are several
+const dragHasFiles = ev => !!(ev.dataTransfer && [...ev.dataTransfer.types].includes("Files"));
+document.addEventListener("dragover", ev => {
+  if (!dragHasFiles(ev)) return;
+  ev.preventDefault();
+  ev.dataTransfer.dropEffect = "copy";
+  document.body.classList.add("dropping");
+});
+document.addEventListener("dragleave", ev => {
+  if (!ev.relatedTarget) document.body.classList.remove("dropping");
+});
+document.addEventListener("drop", async ev => {
+  if (!dragHasFiles(ev)) return;
+  ev.preventDefault();
+  document.body.classList.remove("dropping");
+  if (!$("#modal").hidden) return showToast("Close the dialog first, then drop the file");
+  for (const f of [...ev.dataTransfer.files]) await importFileObj(f);
+});
 const fileBase = st => (st.id.name || "character").replace(/[^\w-]+/g, "_");
 const FILE_ACT = {
   importAny() {
     importAnyFile();
   },
   pasteSheet() {
-    const m = $("#modal");
-    m.innerHTML = `<div class="box" role="dialog" aria-modal="true" style="max-width:720px"><h3 style="margin-top:0">Paste a sheet</h3><p class="small muted">A Text Sheet, or a character's .json. It is imported like a file: saved to the Compendium, then you choose whether to open it.</p><textarea id="tsPaste" rows="18" style="font-family:ui-monospace,Consolas,monospace;font-size:12px"></textarea><div class="flex" style="margin-top:10px;justify-content:flex-end"><button data-a="closeModal">Cancel</button><button class="primary" id="tsPasteOk">Import</button></div></div>`;
-    m.hidden = false;
-    $("#tsPaste").focus();
-    $("#tsPasteOk").onclick = () => {
-      const t = $("#tsPaste").value;
-      m.hidden = true;
-      importCharText(t);
-    };
+    ACT.importOpen();
   },
   copySheet() {
     const t = textSheet(ST);
@@ -1808,7 +1843,7 @@ function stateText(o) {
       o.from.seq
   );
   L.push(
-    "# Paste this into the sheet (or Sync → Apply a state…) to bring these characters to this point. Lines after # are notes."
+    "# Paste this into the sheet (or use Import) to bring these characters to this point. Lines after # are notes."
   );
   o.chars.forEach(ch => {
     const st = TABS.find(t => t.uid === ch.uid);
@@ -2122,75 +2157,46 @@ async function applyStateText(t) {
   }
   return stateApply(o);
 }
+// a state as the settings say: readable text, or the short code (Automation settings)
+async function stateExport(list, withEnc) {
+  const o = stateOf(list, withEnc);
+  return SETTINGS.stateText !== false ? stateText(o) : stateCode(o);
+}
 // copying to the clipboard; where the browser won't, a box with the text selected
-function syncCopy(text, what) {
-  const box = () => {
-    const m = $("#modal");
-    m.innerHTML = `<div class="box" role="dialog" aria-modal="true" style="max-width:720px"><h3 style="margin-top:0">${esc(what)}</h3><p class="small muted">Copy this and paste it into chat; the other sheets paste it in to catch up.</p><textarea id="syncOut" rows="10" readonly style="font-family:ui-monospace,Consolas,monospace;font-size:12px">${esc(text)}</textarea><div class="flex" style="margin-top:10px;justify-content:flex-end"><button class="primary" data-a="closeModal">Done</button></div></div>`;
-    m.hidden = false;
-    $("#syncOut").select();
-  };
-  if (!navigator.clipboard) return box();
-  navigator.clipboard.writeText(text).then(() => log(what + " copied", text.length + " characters"), box);
+async function syncCopy(text, what) {
+  if (await copyText(text)) return showToast(what + " copied (" + text.length + " characters)");
+  const m = $("#modal");
+  m.innerHTML = `<div class="box" role="dialog" aria-modal="true" style="max-width:720px"><h3 style="margin-top:0">${esc(what)}</h3><p class="small muted">Copy this and paste it into chat; the other sheets paste it in to catch up.</p><textarea id="syncOut" rows="10" readonly style="font-family:ui-monospace,Consolas,monospace;font-size:12px">${esc(text)}</textarea><div class="flex" style="margin-top:10px;justify-content:flex-end"><button class="primary" data-a="closeModal">Done</button></div></div>`;
+  m.hidden = false;
+  $("#syncOut").select();
 }
-function syncHTML() {
-  return `<label class="inline tiny" title="A Controlled character ignores states pasted from other sheets: this sheet is the authority for it"><input type="checkbox" data-a="syncCtl" data-ev="change" ${ST.ctl ? "checked" : ""}>Controlled</label><button class="sm" data-a="syncCopyMe" title="This character's current state as a short code, for chat">Copy state</button><button class="sm" data-a="syncCopyMeText" title="This character's current state as readable text">Copy as text</button>`;
-}
-function syncMenuHTML() {
-  const auto = syncSheet().auto;
-  return `<select class="xs syncmenu" data-a="syncMenu" data-ev="change" title="Keep several sheets in step: copy what is happening now, paste it into the others" style="width:auto"><option value="">Sync ▾</option><option value="code">Copy encounter state</option><option value="text">Copy as text</option><option value="apply">Apply a state…</option><option value="auto">${auto ? "✓ " : ""}Auto-copy after End Turn</option><option value="ctl">${ST.ctl ? "✓ " : ""}${esc(tabName(ST))} is Controlled here</option></select>`;
+// the Controlled tick for a character (Encounter & Positions; the top bar)
+function ctlTick(st, label) {
+  return `<label class="inline ctltick" title="Controlled here: this character ignores states pasted from other sheets"><input type="checkbox" data-a="syncCtl" data-ev="change" data-id="${TAB_ID(st)}" ${st.ctl ? "checked" : ""}>${label || ""}</label>`;
 }
 const SYNC_ACT = {
   syncCtl(el) {
-    ST.ctl = !!el.checked;
+    const t = tabOf(el.dataset.id) || ST;
+    t.ctl = !!el.checked;
     commit();
   },
-  async syncCopyMe() {
-    syncCopy(await stateCode(stateOf([ST], false)), tabName(ST) + "'s state");
+  async syncExpChar() {
+    syncCopy(await stateExport([ST], false), tabName(ST) + "'s state");
   },
-  syncCopyMeText() {
-    syncCopy(stateText(stateOf([ST], false)), tabName(ST) + "'s state");
+  async syncExpEnc() {
+    syncCopy(await stateExport(TABS, true), "Encounter state");
   },
-  async syncMenu(el) {
-    const v = el.value;
-    el.value = "";
-    if (v === "code") syncCopy(await stateCode(stateOf(TABS, true)), "Encounter state");
-    else if (v === "text") syncCopy(stateText(stateOf(TABS, true)), "Encounter state");
-    else if (v === "apply") {
-      const m = $("#modal");
-      m.innerHTML = `<div class="box" role="dialog" aria-modal="true" style="max-width:720px"><h3 style="margin-top:0">Apply a state</h3><p class="small muted">Paste a state copied from another sheet (it starts FH45S1: or FH45 STATE). Pasting one anywhere on the sheet does the same.</p><textarea id="syncIn" rows="10" style="font-family:ui-monospace,Consolas,monospace;font-size:12px"></textarea><div class="flex" style="margin-top:10px;justify-content:flex-end"><button data-a="closeModal">Cancel</button><button class="primary" id="syncInOk">Apply</button></div></div>`;
-      m.hidden = false;
-      $("#syncIn").focus();
-      $("#syncInOk").onclick = () => {
-        const t = $("#syncIn").value;
-        m.hidden = true;
-        applyStateText(t);
-      };
-    } else if (v === "auto") {
-      const me = syncSheet();
-      me.auto = !me.auto;
-      syncSheetSet(me);
-      commit();
-    } else if (v === "ctl") {
-      ST.ctl = !ST.ctl;
-      commit();
-    }
+  syncSet(el) {
+    SETTINGS[el.dataset.k] = !!el.checked;
+    persist();
   }
 };
 // after End Turn on this sheet: the encounter state to the clipboard, when Auto-copy is on
 async function syncAfterEndTurn() {
-  if (!syncSheet().auto || !navigator.clipboard) return;
-  try {
-    await navigator.clipboard.writeText(await stateCode(stateOf(TABS, true)));
-    log("Encounter state copied", "Auto-copy after End Turn: paste it into chat");
-  } catch (e) {}
+  if (!SETTINGS.stateAuto) return;
+  showToast(
+    (await copyText(await stateExport(TABS, true)))
+      ? "Encounter state copied: paste it into chat"
+      : "Couldn't copy the encounter state"
+  );
 }
-// pasting a state anywhere outside a text box applies it
-document.addEventListener("paste", ev => {
-  const t = ev.target;
-  if (t && (t.closest("input,textarea,select,[contenteditable]") || t.isContentEditable)) return;
-  const text = (ev.clipboardData && ev.clipboardData.getData("text")) || "";
-  if (!isStateText(text)) return;
-  ev.preventDefault();
-  applyStateText(text);
-});

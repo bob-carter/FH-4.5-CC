@@ -553,6 +553,146 @@ window.FILES_CHECK = async () => {
     eq("sync.paste", "Pasting a state anywhere outside a text box applies it", 37, TABS[0].hp["Main Body"]);
   });
 
+  // ---- the top bar: Export buttons, one Import, dropping files, Controlled ticks
+  await try_("top.buttons", "", async () => {
+    syncPair();
+    render();
+    const top = $("#topbar");
+    const ticks = [...document.querySelectorAll('.prow input[data-a="syncCtl"]')];
+    const target = TABS[1];
+    const tick = document.querySelector('.prow input[data-a="syncCtl"][data-id="' + TAB_ID(target) + '"]');
+    tick.checked = true;
+    tick.dispatchEvent(new Event("change", { bubbles: true }));
+    const on = !!target.ctl;
+    const topTick = () => $("#topbar").querySelector('input[data-a="syncCtl"]');
+    const t0 = topTick();
+    const topFor = t0.dataset.id === TAB_ID(ST);
+    t0.checked = true;
+    t0.dispatchEvent(new Event("change", { bubbles: true }));
+    const stOn = !!ST.ctl;
+    ST.ctl = false;
+    target.ctl = false;
+    render();
+    const sing = () => {
+      TABS.length = 1;
+      ST = TABS[0];
+      encNormalize();
+      commit();
+      render();
+      return !!topTick();
+    };
+    eq("top.buttons", "The top bar has Import, Export Encounter State and Export Character State, and no Sync menu; each character has a Controlled tick in Encounter & Positions, and the top bar has one for the active character, also with a single tab; the Trackers card has none", [true, true, true, false, TABS.length, true, true, true, true, 0],
+      [!!top.querySelector('[data-a="importOpen"]'), !!top.querySelector('[data-a="syncExpEnc"]'), !!top.querySelector('[data-a="syncExpChar"]'), !!top.querySelector('[data-a="syncMenu"]'), ticks.length, on, topFor, stOn, sing(), document.querySelectorAll('.card [data-a="syncCopyMe"]').length]);
+  });
+  await try_("top.settings", "", async () => {
+    syncPair();
+    SETTINGS.stateText = true;
+    SETTINGS.stateAuto = false;
+    const def = [(await stateExport([ST], false)).startsWith("FH45 STATE"), newSettingsAuto()];
+    function newSettingsAuto() {
+      return SETTINGS.stateAuto;
+    }
+    openAutoSettings();
+    const box = k => document.querySelector('#modal input[data-a="syncSet"][data-k="' + k + '"]');
+    const shown = [box("stateText").checked, box("stateAuto").checked];
+    box("stateText").checked = false;
+    box("stateText").dispatchEvent(new Event("change", { bubbles: true }));
+    const code = (await stateExport([ST], false)).startsWith("FH45S1:");
+    $("#modal").hidden = true;
+    const ct0 = copyText;
+    let got = [];
+    copyText = async t => { // eslint-disable-line no-global-assign
+      got.push(t);
+      return true;
+    };
+    ACT.endTurn();
+    await wait(50);
+    const off = got.length;
+    SETTINGS.stateAuto = true;
+    ACT.endTurn();
+    await wait(100);
+    const auto = got.length === 1 && got[0].startsWith("FH45S1:");
+    await ACT.syncExpEnc();
+    await wait(50);
+    copyText = ct0; // eslint-disable-line no-global-assign
+    SETTINGS.stateText = true;
+    SETTINGS.stateAuto = false;
+    eq("top.settings", "Automation settings: Copy as text on by default (text; off: the short code), Auto-copy after End Turn off by default (on: End Turn copies the encounter state in the chosen form)", [[true, false], [true, false], true, 0, true, true],
+      [def, shown, code, off, auto, got.length === 2 && got[1].startsWith("FH45S1:")]);
+  });
+  await try_("top.import", "", async () => {
+    const { a } = syncPair();
+    const o = stateOf([a], false);
+    o.from.id = "other8";
+    const roll = "FH2 " + b64u(JSON.stringify({ k: "x", f: "A", y: "H", c: {}, g: "" }));
+    const st = newState();
+    const kinds = [stateText(o), await stateCode(o), textSheet(st), JSON.stringify(st), roll, "hello there"].map(importKind);
+    // paste: a roll goes to the roll importer, a text field keeps its own paste, an open dialog isn't touched
+    const it0 = importText;
+    let rolls = 0;
+    importText = () => { // eslint-disable-line no-global-assign
+      rolls++;
+      return true;
+    };
+    const paste = (el, text) => {
+      const dt = new DataTransfer();
+      dt.setData("text", text);
+      el.dispatchEvent(new ClipboardEvent("paste", { clipboardData: dt, bubbles: true, cancelable: true }));
+    };
+    paste(document.body, roll);
+    const inp = document.createElement("textarea");
+    document.body.appendChild(inp);
+    paste(inp, roll);
+    inp.remove();
+    const afterField = rolls;
+    $("#modal").hidden = false;
+    paste(document.body, roll);
+    $("#modal").hidden = true;
+    const afterModal = rolls;
+    ACT.importOpen();
+    $("#importBox").value = roll;
+    ACT.importGo();
+    const viaBox = rolls;
+    importText = it0; // eslint-disable-line no-global-assign
+    await importAnyText(await stateCode(o));
+    eq("top.import", "The one Import works out what it was given (state text or code, Text Sheet, .json, roll code, or nothing); pasting anywhere imports, except in a text field or behind an open dialog; the Import box takes rolls and states alike", [["state", "state", "char", "char", "roll", ""], 1, 1, 2, 37],
+      [kinds, afterField, afterModal, viaBox, TABS[0].hp["Main Body"]]);
+  });
+  await try_("top.drop", "", async () => {
+    const { a } = syncPair();
+    const o = stateOf([a], false);
+    o.from.id = "other9";
+    const fire = (type, files) => {
+      const dt = new DataTransfer();
+      files.forEach(f => dt.items.add(f));
+      const ev = new DragEvent(type, { dataTransfer: dt, bubbles: true, cancelable: true });
+      document.body.dispatchEvent(ev);
+      return ev;
+    };
+    const f = new File([stateText(o)], "state.txt", { type: "text/plain" });
+    const over = fire("dragover", [f]);
+    const shown = document.body.classList.contains("dropping");
+    $("#modal").hidden = false;
+    fire("drop", [f]);
+    await wait(100);
+    const blocked = TABS[0].hp["Main Body"] === undefined;
+    $("#modal").hidden = true;
+    fire("dragover", [f]);
+    const drop = fire("drop", [f]);
+    await wait(300);
+    const hp = TABS[0].hp["Main Body"];
+    // two files: a Text Sheet and a PNG card, both imported
+    const s1 = newState();
+    s1.id.name = "Dropped Sheet";
+    const s2 = newState();
+    s2.id.name = "Dropped Card";
+    exTopUp(s1);
+    exTopUp(s2);
+    fire("drop", [new File([textSheet(s1)], "a.txt"), new File([await cardFor(s2)], "b.png", { type: "image/png" })]);
+    await wait(800);
+    eq("top.drop", "Dragging a file over the window shows the drop overlay and doesn't navigate away; dropping imports it by content (a state, a Text Sheet, a PNG card; several in turn); nothing happens behind an open dialog", [true, true, true, true, false, 37, true, true],
+      [over.defaultPrevented, shown, blocked, drop.defaultPrevented, document.body.classList.contains("dropping"), hp, TABS.some(t => t.id.name === "Dropped Sheet"), TABS.some(t => t.id.name === "Dropped Card")]);
+  });
   // ---- the sample encounter (part 6): every character builds, and is a legal character the sheet raises no warning about
   await try_("sample.legal", "", async () => {
     fresh();
@@ -583,8 +723,8 @@ window.FILES_CHECK = async () => {
       ST = prev;
     }
     const by = nm => TABS.find(t => t.id.name === nm);
-    eq("sample.legal", "The sample encounter opens 9 characters in 3 groups (one Distant), each legal (Traits, weight, requirements, group limits) with no sheet warnings; Aurora starts in her Magical Girl State; the Lieutenant and the Thugs have armor on both arms and the Main Body", [9, 3, true, [], true, true, true],
-      [TABS.length, ENC.groups.length, Object.values(ENC.rel).includes("Distant"), bad, isTransformed(by("Aurora Frost")), armorCovers(by("Slaver Lieutenant"), "Main Body") && armorCovers(by("Slaver Lieutenant"), "Left Arm") && armorCovers(by("Slaver Lieutenant"), "Right Arm"), ["Slaver Thug", "Slaver Thug 2", "Slaver Thug 3"].every(x => armorCovers(by(x), "Main Body") && armorCovers(by(x), "Right Arm"))]);
+    eq("sample.legal", "The sample encounter opens 9 characters in 3 groups (one Distant), the heroines Heroes and the seven Slavers Enemies, each legal (Traits, weight, requirements, group limits) with no sheet warnings; Aurora starts in her Magical Girl State; the Lieutenant and the Thugs have armor on both arms and the Main Body", [9, 3, 7, true, [], true, true, true],
+      [TABS.length, ENC.groups.length, TABS.filter(t => sideOf(t) === "Enemies").length, Object.values(ENC.rel).includes("Distant"), bad, isTransformed(by("Aurora Frost")), armorCovers(by("Slaver Lieutenant"), "Main Body") && armorCovers(by("Slaver Lieutenant"), "Left Arm") && armorCovers(by("Slaver Lieutenant"), "Right Arm"), ["Slaver Thug", "Slaver Thug 2", "Slaver Thug 3"].every(x => armorCovers(by(x), "Main Body") && armorCovers(by(x), "Right Arm"))]);
   });
 
   dlg = dlg0; // eslint-disable-line no-global-assign

@@ -285,11 +285,14 @@ Ground (group 1): Handcuffs (from Slaver Stalker)
 ```
 Only what differs from a character at full health with nothing going on is written, so a fresh character is one line.
 
-**Compact code (for chat):** `FH45S1:` followed by the same data as deflated JSON in base64url, typically 200–800 characters for a whole encounter. It fits in one Discord message and survives being copied, where hand-edited text might not.
+**Compact code (for chat):** `FH45S1:` followed by the same data as deflated JSON in base64url. Measured on the sample encounter (nine characters, v0.6.1.0): one character is about 1,060 characters as a code and 2,320 as text; the whole encounter is about 4,450 as a code and 22,760 as text. (The earlier estimate of 200–800 for an encounter was wrong: only a single character's code fits in one 2,000-character Discord message.)
 
 Both forms import the same way. The **Copy state** button gives the compact code. **Copy as text** gives the readable form.
 
-### Buttons
+### Buttons (superseded by v0.6.1.0)
+
+The top bar now has Import, Export Encounter State and Export Character State. Automation settings hold Copy as text (on by default) and Auto-copy after End Turn (off by default). Import works out what it was given (roll, state, Text Sheet, .json); pasting anywhere does the same, and a file dropped into the window imports too. Controlled is a tick beside each name in Encounter & Positions and beside Turn on the top bar. The list below is the original plan.
+
 
 - **On each character (Trackers card header):** Copy state, Copy as text.
 - **Controlled switch (each tab, settled):** a "Controlled" switch on the tab bar and the Trackers card, saved with the character. A tab with it on **ignores incoming states**: its own sheet is the authority. A player turns it on for their own Heroine, and the GM for the enemies. Controlled tabs show a small ● on the tab. The apply note lists them: "Kept: Recluse (Controlled here)". States sent *from* this sheet still include Controlled characters, so the others receive them.

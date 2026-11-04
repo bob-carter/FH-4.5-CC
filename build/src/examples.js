@@ -217,6 +217,7 @@ const EXAMPLES = {
     const lt = newState();
     lt.id.name = "Slaver Lieutenant";
     lt.id.type = "Villain";
+    lt.side = "Enemies"; // a Villain would default to the Heroes team
     lt.id.genitals = "Cock";
     lt.lvl.level = 8;
     lt.id.notes =

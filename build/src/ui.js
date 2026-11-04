@@ -103,9 +103,9 @@ function renderTop() {
   <span class="pill">SP <b>${ST.cur.sp}/${s.SP}</b></span>
   <span class="pill">Combat <b>${d.ATT ? "d" + d.ATT : "✕"}</b> · EVA <b>${d.EVA ? "d" + d.EVA : "✕"}</b> · Lewd <b>${d.LEW ? "d" + d.LEW : "✕"}</b> · Sens <b>d${d.SEN}</b></span>
   ${t !== "Enemy" ? `<span class="pill">Corruption <b>${C.corr}</b> (${C.stage})</span>` : ""}
-  <span class="pill">Turn <b>${ST.cur.turn}</b></span>
+  <span class="pill">Turn <b>${ST.cur.turn}</b></span>${ctlTick(ST, "Controlled")}
   <div class="toolbar">
-    <button class="sm" data-a="autoOpen" title="Choose what the sheet changes automatically">⚙ Automation</button><button class="sm" data-a="importOpen" title="Import a roll or reactionary effects copied from another copy of the sheet">⇩ Import roll</button><button class="sm" data-a="rewindOpen" title="Roll a character back to the end of one of their last 10 turns">⟲ Rewind</button>${(() => {
+    <button class="sm" data-a="autoOpen" title="Choose what the sheet changes automatically">⚙ Automation</button><button class="sm" data-a="importOpen" title="Import a roll, a state, a Text Sheet or a character: paste it, or drop a file. Pasting anywhere on the sheet works too">⇩ Import</button><button class="sm" data-a="syncExpEnc" title="Copy every open character's current state and the encounter's positions, for the other sheets to paste in">⇧ Export Encounter State</button><button class="sm" data-a="syncExpChar" title="Copy this character's current state, for the other sheets to paste in">⇧ Export Character State</button><button class="sm" data-a="rewindOpen" title="Roll a character back to the end of one of their last 10 turns">⟲ Rewind</button>${(() => {
       const O = openOf(ST),
         allOpen = ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"].every(k => O[k]);
       return `<button class="sm" data-a="expand" data-v="${allOpen ? 0 : 1}" title="${allOpen ? "Collapse every section" : "Expand every section"}">${allOpen ? "Collapse all" : "Expand all"}</button>`;

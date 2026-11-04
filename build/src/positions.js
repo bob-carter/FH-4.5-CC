@@ -463,7 +463,7 @@ function renderPositions() {
      ${mem
        .map(
          s =>
-           `<div class="flex small prow"><b class="${s === ST ? "accent" : ""}">● ${esc(tabName(s))}</b>${dynChip(s)}<select data-a="setSide" data-ev="change" data-id="${TAB_ID(s)}" style="width:auto">${teamList()
+           `<div class="flex small prow">${ctlTick(s)}<b class="${s === ST ? "accent" : ""}">● ${esc(tabName(s))}</b>${dynChip(s)}<select data-a="setSide" data-ev="change" data-id="${TAB_ID(s)}" style="width:auto">${teamList()
              .map(x => `<option ${sideOf(s) === x ? "selected" : ""}>${esc(x)}</option>`)
              .join(
                ""

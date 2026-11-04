@@ -5,7 +5,7 @@
 // (the last 10), restored from its own screen.
 
 // settings saved with the browser data (all.settings): what a copied Roll Summary holds, and whether a code may be imported twice
-const SETTINGS = { copyFormat: "i", importDupBlock: true };
+const SETTINGS = { copyFormat: "i", importDupBlock: true, stateText: true, stateAuto: false };
 try {
   Object.assign(SETTINGS, loadAll().settings || {});
 } catch (e) {}
@@ -841,7 +841,7 @@ Object.assign(ACT, {
   },
   importOpen() {
     $("#modal").innerHTML =
-      `<div class="box" style="max-width:560px"><h3 style="margin-top:0">Import a roll</h3><p class="small muted">Paste a Roll Summary, a combat-log line or a code copied from another copy of the sheet. The roll goes to the open character whose name matches its target, otherwise to the active one (${esc(tabName(ST))}). Reactionary-effect codes apply to the active character.</p><textarea id="importBox" rows="6" style="width:100%"></textarea><div class="flex" style="margin-top:10px"><button class="sm" data-a="importClip">Paste from clipboard</button><button class="primary" data-a="importGo" style="margin-left:auto">Import</button><button data-a="closeModal">Cancel</button></div></div>`;
+      `<div class="box" style="max-width:560px"><h3 style="margin-top:0">Import</h3><p class="small muted">Paste a roll or effects code, a Roll Summary, a combat-log line, a state from another sheet, a Text Sheet or a character's .json: the sheet works out which. A roll goes to the open character whose name matches its target, otherwise to the active one (${esc(tabName(ST))}). You can also paste anywhere on the sheet, or drag a file into the window.</p><textarea id="importBox" rows="6" style="width:100%"></textarea><div class="flex" style="margin-top:10px"><button class="sm" data-a="importClip">Paste from clipboard</button><button class="sm" data-a="importAny" title="A .json, a Text Sheet (.txt), a saved state or a PNG card">From a file…</button><button class="primary" data-a="importGo" style="margin-left:auto">Import</button><button data-a="closeModal">Cancel</button></div></div>`;
     $("#modal").hidden = false;
   },
   async importClip() {
@@ -854,7 +854,8 @@ Object.assign(ACT, {
   },
   importGo() {
     const t = ($("#importBox") || {}).value || "";
-    if (importText(t)) $("#modal").hidden = true;
+    $("#modal").hidden = true;
+    importAnyText(t); // charfile.js: a roll, a state or a character, by what it is
   },
   copyFmtSet(el) {
     SETTINGS.copyFormat = el.value;
@@ -866,16 +867,6 @@ Object.assign(ACT, {
     persist();
   }
 });
-// Ctrl+V anywhere outside a text field with a code on the clipboard imports it
-document.addEventListener("paste", ev => {
-  const tg = ev.target;
-  if (tg && (/INPUT|TEXTAREA|SELECT/.test(tg.tagName) || tg.isContentEditable)) return;
-  const t = (ev.clipboardData || window.clipboardData).getData("text");
-  if (decCode(t)) {
-    ev.preventDefault();
-    importText(t);
-  }
-});
 // the Automation screen gains the copy format and duplicate settings
 {
   const oa = openAutoSettings;
@@ -884,7 +875,7 @@ document.addEventListener("paste", ev => {
     const box = document.querySelector("#modal .autoset");
     if (!box) return;
     const div = document.createElement("div");
-    div.innerHTML = `<h4 style="margin:12px 0 4px">Sharing rolls between sheets</h4><label class="autorow"><span><b>Copied Roll Summary holds</b><br><span class="small muted">What clicking a roll's result or a combat-log line copies. The quick summary is for reading; the importable summary is plain "Key: value" lines another sheet can import (and a person can type).</span></span><select data-a="copyFmtSet" data-ev="change">${COPY_FMT.map(([v, l]) => `<option value="${v}" ${SETTINGS.copyFormat === v ? "selected" : ""}>${l}</option>`).join("")}</select></label><label class="autorow"><input type="checkbox" data-a="importDupSet" data-ev="change" ${SETTINGS.importDupBlock ? "checked" : ""}><span><b>Refuse a code imported twice</b><br><span class="small muted">Each code can be imported once in this encounter. Off: the same code can be imported again.</span></span></label>`;
+    div.innerHTML = `<h4 style="margin:12px 0 4px">Sharing rolls between sheets</h4><label class="autorow"><span><b>Copied Roll Summary holds</b><br><span class="small muted">What clicking a roll's result or a combat-log line copies. The quick summary is for reading; the importable summary is plain "Key: value" lines another sheet can import (and a person can type).</span></span><select data-a="copyFmtSet" data-ev="change">${COPY_FMT.map(([v, l]) => `<option value="${v}" ${SETTINGS.copyFormat === v ? "selected" : ""}>${l}</option>`).join("")}</select></label><label class="autorow"><input type="checkbox" data-a="importDupSet" data-ev="change" ${SETTINGS.importDupBlock ? "checked" : ""}><span><b>Refuse a code imported twice</b><br><span class="small muted">Each code can be imported once in this encounter. Off: the same code can be imported again.</span></span></label><h4 style="margin:12px 0 4px">Sharing state between sheets</h4><label class="autorow"><input type="checkbox" data-a="syncSet" data-ev="change" data-k="stateText" ${SETTINGS.stateText !== false ? "checked" : ""}><span><b>Copy as text</b><br><span class="small muted">The Export State buttons copy readable text. Off: a short code, which is better for chat messages with a length limit.</span></span></label><label class="autorow"><input type="checkbox" data-a="syncSet" data-ev="change" data-k="stateAuto" ${SETTINGS.stateAuto ? "checked" : ""}><span><b>Auto-copy after End Turn</b><br><span class="small muted">Ending a turn copies the encounter's state, ready to paste into chat.</span></span></label>`;
     const last = box.querySelector(".flex:last-child");
     box.insertBefore(div, last);
   };

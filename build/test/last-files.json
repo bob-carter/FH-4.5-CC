@@ -37,8 +37,8 @@
  {
   "id": "safe.enc",
   "rule": "An encounter file's groups keep only its own characters, and distances only between its own groups",
-  "expect": "[[\"7ioa2uo\"],[\"gx|gy\"],true]",
-  "got": "[[\"7ioa2uo\"],[\"gx|gy\"],true]",
+  "expect": "[[\"eu9c4q3\"],[\"gx|gy\"],true]",
+  "got": "[[\"eu9c4q3\"],[\"gx|gy\"],true]",
   "pass": true
  },
  {
@@ -72,8 +72,8 @@
  {
   "id": "text.import",
   "rule": "Import… / Paste a sheet read a Text Sheet into the Compendium and a new tab, keeping its UID",
-  "expect": "[true,\"cdst8ht\",\"Quick Strike\"]",
-  "got": "[true,\"cdst8ht\",\"Quick Strike\"]",
+  "expect": "[true,\"s8o852p\",\"Quick Strike\"]",
+  "got": "[true,\"s8o852p\",\"Quick Strike\"]",
   "pass": true
  },
  {
@@ -86,8 +86,8 @@
  {
   "id": "card.cover",
   "rule": "A card with no picture: a PNG of the Text Sheet (900 px wide) with the character's .json inside, read back the same",
-  "expect": "[true,900,\"czvukaz\",\"# Fallen Heroine 4.5 CC · character sheet · v0.6.0.0\\n# Lines and text after \\\"#\\\" are notes only; Import ignores them.\\n\\n[Identity]\\nName: Card\\nType: Heroine\\nGenitals: Pussy\\nUID: czvukaz                                # keeps this the same character when imported again\\n\\n[Level]\\nLevel: 1                                    # EP needed for the next: 100\\nEP: 0\\n\\n[Status]                                    # current/max\\nHP: Head 20/20, Main Body 100/100, Left Arm 20/20, Right Arm 20/20, Left Leg 20/20, Right Leg 20/20  # total 200/200\\nMM: 1000/1000                               # MR +20 per post\\nSP: 20/20\\nAP: 2/2\\nPP: 0                                       # Sensitivity d10\\nCorruption: 0 added, 0 spent                # Corruption -20 (Blessed)\\n\\n# Rolls: ATT +0 d100 · GRA +0 d100 · LEW +0 d10 · CUR +0 d10 · VIO +0 d10\\n#        EVA +0 d100 · ESC +0 d100 · STR +0 d100 · RES +0 d100\\n# Damage: BPD 2 · EPD 0 · Weight 0 / 1\\n\\n[Characteristics]\\n\\n[Traits]                                    # TP 1 / 2\\n- Quick Strike                              # Physical · Technique\\n\\n[Items]                                     # Weight 0 / 1\\n\\n[Clothing]                                  # Max Total CD 0\\n\\n[Penetration]\\nOral 0, Ass 0, Pussy 0, Cock 0, Nipples 0\\n\\n[Text]\\n\"]",
-  "got": "[true,900,\"czvukaz\",\"# Fallen Heroine 4.5 CC · character sheet · v0.6.0.0\\n# Lines and text after \\\"#\\\" are notes only; Import ignores them.\\n\\n[Identity]\\nName: Card\\nType: Heroine\\nGenitals: Pussy\\nUID: czvukaz                                # keeps this the same character when imported again\\n\\n[Level]\\nLevel: 1                                    # EP needed for the next: 100\\nEP: 0\\n\\n[Status]                                    # current/max\\nHP: Head 20/20, Main Body 100/100, Left Arm 20/20, Right Arm 20/20, Left Leg 20/20, Right Leg 20/20  # total 200/200\\nMM: 1000/1000                               # MR +20 per post\\nSP: 20/20\\nAP: 2/2\\nPP: 0                                       # Sensitivity d10\\nCorruption: 0 added, 0 spent                # Corruption -20 (Blessed)\\n\\n# Rolls: ATT +0 d100 · GRA +0 d100 · LEW +0 d10 · CUR +0 d10 · VIO +0 d10\\n#        EVA +0 d100 · ESC +0 d100 · STR +0 d100 · RES +0 d100\\n# Damage: BPD 2 · EPD 0 · Weight 0 / 1\\n\\n[Characteristics]\\n\\n[Traits]                                    # TP 1 / 2\\n- Quick Strike                              # Physical · Technique\\n\\n[Items]                                     # Weight 0 / 1\\n\\n[Clothing]                                  # Max Total CD 0\\n\\n[Penetration]\\nOral 0, Ass 0, Pussy 0, Cock 0, Nipples 0\\n\\n[Text]\\n\"]",
+  "expect": "[true,900,\"0363zgi\",\"# Fallen Heroine 4.5 CC · character sheet · v0.6.1.0\\n# Lines and text after \\\"#\\\" are notes only; Import ignores them.\\n\\n[Identity]\\nName: Card\\nType: Heroine\\nGenitals: Pussy\\nUID: 0363zgi                                # keeps this the same character when imported again\\n\\n[Level]\\nLevel: 1                                    # EP needed for the next: 100\\nEP: 0\\n\\n[Status]                                    # current/max\\nHP: Head 20/20, Main Body 100/100, Left Arm 20/20, Right Arm 20/20, Left Leg 20/20, Right Leg 20/20  # total 200/200\\nMM: 1000/1000                               # MR +20 per post\\nSP: 20/20\\nAP: 2/2\\nPP: 0                                       # Sensitivity d10\\nCorruption: 0 added, 0 spent                # Corruption -20 (Blessed)\\n\\n# Rolls: ATT +0 d100 · GRA +0 d100 · LEW +0 d10 · CUR +0 d10 · VIO +0 d10\\n#        EVA +0 d100 · ESC +0 d100 · STR +0 d100 · RES +0 d100\\n# Damage: BPD 2 · EPD 0 · Weight 0 / 1\\n\\n[Characteristics]\\n\\n[Traits]                                    # TP 1 / 2\\n- Quick Strike                              # Physical · Technique\\n\\n[Items]                                     # Weight 0 / 1\\n\\n[Clothing]                                  # Max Total CD 0\\n\\n[Penetration]\\nOral 0, Ass 0, Pussy 0, Cock 0, Nipples 0\\n\\n[Text]\\n\"]",
+  "got": "[true,900,\"0363zgi\",\"# Fallen Heroine 4.5 CC · character sheet · v0.6.1.0\\n# Lines and text after \\\"#\\\" are notes only; Import ignores them.\\n\\n[Identity]\\nName: Card\\nType: Heroine\\nGenitals: Pussy\\nUID: 0363zgi                                # keeps this the same character when imported again\\n\\n[Level]\\nLevel: 1                                    # EP needed for the next: 100\\nEP: 0\\n\\n[Status]                                    # current/max\\nHP: Head 20/20, Main Body 100/100, Left Arm 20/20, Right Arm 20/20, Left Leg 20/20, Right Leg 20/20  # total 200/200\\nMM: 1000/1000                               # MR +20 per post\\nSP: 20/20\\nAP: 2/2\\nPP: 0                                       # Sensitivity d10\\nCorruption: 0 added, 0 spent                # Corruption -20 (Blessed)\\n\\n# Rolls: ATT +0 d100 · GRA +0 d100 · LEW +0 d10 · CUR +0 d10 · VIO +0 d10\\n#        EVA +0 d100 · ESC +0 d100 · STR +0 d100 · RES +0 d100\\n# Damage: BPD 2 · EPD 0 · Weight 0 / 1\\n\\n[Characteristics]\\n\\n[Traits]                                    # TP 1 / 2\\n- Quick Strike                              # Physical · Technique\\n\\n[Items]                                     # Weight 0 / 1\\n\\n[Clothing]                                  # Max Total CD 0\\n\\n[Penetration]\\nOral 0, Ass 0, Pussy 0, Cock 0, Nipples 0\\n\\n[Text]\\n\"]",
   "pass": true
  },
  {
@@ -210,10 +210,38 @@
   "pass": true
  },
  {
+  "id": "top.buttons",
+  "rule": "The top bar has Import, Export Encounter State and Export Character State, and no Sync menu; each character has a Controlled tick in Encounter & Positions, and the top bar has one for the active character, also with a single tab; the Trackers card has none",
+  "expect": "[true,true,true,false,9,true,true,true,true,0]",
+  "got": "[true,true,true,false,9,true,true,true,true,0]",
+  "pass": true
+ },
+ {
+  "id": "top.settings",
+  "rule": "Automation settings: Copy as text on by default (text; off: the short code), Auto-copy after End Turn off by default (on: End Turn copies the encounter state in the chosen form)",
+  "expect": "[[true,false],[true,false],true,0,true,true]",
+  "got": "[[true,false],[true,false],true,0,true,true]",
+  "pass": true
+ },
+ {
+  "id": "top.import",
+  "rule": "The one Import works out what it was given (state text or code, Text Sheet, .json, roll code, or nothing); pasting anywhere imports, except in a text field or behind an open dialog; the Import box takes rolls and states alike",
+  "expect": "[[\"state\",\"state\",\"char\",\"char\",\"roll\",\"\"],1,1,2,37]",
+  "got": "[[\"state\",\"state\",\"char\",\"char\",\"roll\",\"\"],1,1,2,37]",
+  "pass": true
+ },
+ {
+  "id": "top.drop",
+  "rule": "Dragging a file over the window shows the drop overlay and doesn't navigate away; dropping imports it by content (a state, a Text Sheet, a PNG card; several in turn); nothing happens behind an open dialog",
+  "expect": "[true,true,true,true,false,37,true,true]",
+  "got": "[true,true,true,true,false,37,true,true]",
+  "pass": true
+ },
+ {
   "id": "sample.legal",
-  "rule": "The sample encounter opens 9 characters in 3 groups (one Distant), each legal (Traits, weight, requirements, group limits) with no sheet warnings; Aurora starts in her Magical Girl State; the Lieutenant and the Thugs have armor on both arms and the Main Body",
-  "expect": "[9,3,true,[],true,true,true]",
-  "got": "[9,3,true,[],true,true,true]",
+  "rule": "The sample encounter opens 9 characters in 3 groups (one Distant), the heroines Heroes and the seven Slavers Enemies, each legal (Traits, weight, requirements, group limits) with no sheet warnings; Aurora starts in her Magical Girl State; the Lieutenant and the Thugs have armor on both arms and the Main Body",
+  "expect": "[9,3,7,true,[],true,true,true]",
+  "got": "[9,3,7,true,[],true,true,true]",
   "pass": true
  }
 ]
