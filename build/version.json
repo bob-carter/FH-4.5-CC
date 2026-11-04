@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.6.2.0",
+  "version": "0.6.3.0",
   "changelog": [
+    {
+      "v": "0.6.3.0",
+      "date": "2026-11-04",
+      "notes": [
+        "State Sync messages: after Undo the same state can be pasted again without a question; pasting a state that was already applied says so instead of calling it older; a damaged or cut-off code says so plainly instead of showing a browser error."
+      ]
+    },
     {
       "v": "0.6.2.0",
       "date": "2026-11-04",

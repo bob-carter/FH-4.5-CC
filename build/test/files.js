@@ -640,6 +640,35 @@ window.FILES_CHECK = async () => {
     eq("sync.form", "A transformation comes across: the state names the active State only (no stored build) and the receiving sheet switches to it, keeping the other State stored", [["base", civClothes, true, true], fid, true, true, JSON.stringify({ active: fid, name: "Magical Girl" })],
       [after1, t.forms.active, t.traits.map(x => x.key).join() === mgTraits, !!t.forms.snap.base, carried]);
   });
+  await try_("sync.again", "", async () => {
+    const { a } = syncPair();
+    const o = stateOf([a], false);
+    o.from = { id: "otherD", name: "D", seq: 3 };
+    const asked = [];
+    dlg = async (m, op) => {
+      asked.push(m);
+      return op && op.alt === "Undo" ? "alt" : true;
+    };
+    await stateApply(o); // applied, then Undo
+    const n1 = asked.length;
+    await stateApply(o); // Undo forgot it: no question, just the note (Undo again)
+    const n2 = asked.length;
+    await stateApply(o, { quiet: true });
+    let msg = "";
+    dlg = async m => {
+      msg = m;
+      return false;
+    };
+    await stateApply(o); // now it has been applied
+    dlg = async () => true;
+    let bad = "";
+    try {
+      await stateRead("FH45S2:" + "A".repeat(50));
+    } catch (e) {
+      bad = e.message;
+    }
+    eq("sync.again", "After Undo the same state applies without a question; the same state again says it has already been applied (not older); a damaged code gets a plain message", [1, 2, true, "the code is damaged or cut short: copy it again"], [n1, n2, /has already been applied/.test(msg), bad]);
+  });
   await try_("sync.old", "", async () => {
     let msg = "";
     const d0 = dlg;

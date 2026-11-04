@@ -2065,7 +2065,13 @@ async function stateRead(t) {
   if (/^(FH45S1:|FH45 STATE 1\b)/.test(t))
     throw new Error("it was made by an older version of the sheet: export it again");
   if (t.startsWith("FH45S2:")) {
-    const raw = await inflateCapped(syncUnB64(t.slice(7).replace(/\s+/g, "")), CARD_INFLATE_MAX);
+    let raw;
+    try {
+      raw = await inflateCapped(syncUnB64(t.slice(7).replace(/\s+/g, "")), CARD_INFLATE_MAX);
+    } catch (e) {
+      if (/over \d/.test(e.message)) throw e;
+      throw new Error("the code is damaged or cut short: copy it again");
+    }
     o = readImport(new TextDecoder().decode(raw)).data;
   } else {
     const lines = t.replace(/\r\n?/g, "\n").split("\n");
@@ -2190,20 +2196,23 @@ function syncOpenFromCompendium(n, want) {
 async function stateApply(o, opts) {
   opts = opts || {};
   const me = syncSheet(true);
-  if (o.from && o.from.id && o.from.id !== me.id && (me.seen[o.from.id] | 0) >= (o.from.seq | 0) && !opts.force) {
-    if (
-      !(await dlg(
-        "This state (number " +
-          o.from.seq +
-          " from " +
-          o.from.name +
-          ") is older than one already applied from that sheet (number " +
-          me.seen[o.from.id] +
-          "). Applying it would put things back to how they were then.",
-        { ok: "Apply anyway", cancel: "Cancel" }
-      ))
-    )
-      return;
+  const seen0 = me.seen[(o.from || {}).id];
+  if (o.from && o.from.id && o.from.id !== me.id && (seen0 | 0) >= (o.from.seq | 0) && !opts.force) {
+    const again = (seen0 | 0) === (o.from.seq | 0);
+    const msg = again
+      ? "This state (number " +
+        o.from.seq +
+        " from " +
+        o.from.name +
+        ") has already been applied. Applying it again puts these characters back to how it left them."
+      : "This state (number " +
+        o.from.seq +
+        " from " +
+        o.from.name +
+        ") is older than one already applied from that sheet (number " +
+        seen0 +
+        "). Applying it would put things back to how they were then.";
+    if (!(await dlg(msg, { ok: again ? "Apply again" : "Apply anyway", cancel: "Cancel" }))) return;
   }
   const snap = JSON.stringify({ tabs: TABS, enc: ENC, active: TAB_ID(ST) });
   const findTab = ch =>
@@ -2296,6 +2305,11 @@ async function stateApply(o, opts) {
     S.tabs.forEach(t => TABS.push(t));
     ENC = S.enc;
     ST = TABS.find(t => TAB_ID(t) === S.active) || TABS[0];
+    if (o.from && o.from.id && o.from.id !== me.id) {
+      if (seen0 === undefined) delete me.seen[o.from.id];
+      else me.seen[o.from.id] = seen0;
+      syncSheetSet(me);
+    }
     commit();
   }
   return { done, kept, gone };
