@@ -1022,42 +1022,59 @@ async function importChars(t) {
         (n > 1 ? "were" : "was") +
         " removed.";
   }
-  // characters already in the Compendium (the same uid): update them, or save these as copies (a new uid, a numbered name)
-  const remap = {}; // an encounter file's group members follow a copy's new uid
+  // characters that already exist (the same uid or the same name, in the Compendium or an open tab): replace them, or add these to
+  // the Compendium as copies (a numbered name, and a new uid if theirs is taken)
+  const remap = {}, // an encounter file's group members follow a copy's new uid
+    replaced = []; // the ones replacing what is there
   {
-    const have = new Set(Object.values(loadAll().slots || {}).map(s => s && s.uid));
-    const dup = L.filter(s => s.uid && have.has(s.uid));
-    if (dup.length) {
-      const nm = s => s.id.name || "Character";
-      const copy = s => (s.uid = remap[s.uid] = uid());
-      if (dup.length === 1) {
-        if (
-          !(await dlg(nm(dup[0]) + " is already in your Compendium. Update it, or save this one as a copy?", {
-            ok: "Update",
-            cancel: "Save as a copy"
-          }))
-        )
-          copy(dup[0]);
-      } else {
-        const r = await dlg(
-          dup.length + " of these characters are already in your Compendium:\n• " + dup.map(nm).join("\n• "),
-          {
-            ok: "Update all",
-            cancel: "Copies for all",
-            alt: "Choose for each"
-          }
-        );
-        if (r === false) dup.forEach(copy);
-        else if (r === "alt")
-          for (const s of dup)
-            if (
-              !(await dlg(nm(s) + " is already in your Compendium. Update it, or save this one as a copy?", {
-                ok: "Update",
-                cancel: "Save as a copy"
-              }))
-            )
-              copy(s);
-      }
+    const key = n =>
+      String(n || "")
+        .trim()
+        .toLowerCase();
+    const same = (x, s) => !!x && !!x.id && (x.uid === s.uid || key(x.id.name) === key(s.id.name));
+    const slots0 = Object.values(loadAll().slots || {});
+    const where = s => {
+      const a = slots0.some(x => same(x, s)),
+        b = TABS.some(x => same(x, s));
+      return a && b ? "in your Compendium and open here" : a ? "in your Compendium" : b ? "open here" : "";
+    };
+    const dup = L.filter(where);
+    const nm = s => s.id.name || "Character";
+    const copy = s => {
+      if (slots0.some(x => x.uid === s.uid) || TABS.some(x => x.uid === s.uid)) s.uid = remap[s.uid] = uid();
+    };
+    const replace = s => {
+      replaced.push(s);
+      const A = loadAll();
+      for (const n of Object.keys(A.slots || {}))
+        if (same(A.slots[n], s)) {
+          delete A.slots[n];
+          if (A.slotMeta) delete A.slotMeta[n];
+        }
+      saveAll(A);
+    };
+    const askOne = async s =>
+      (await dlg(nm(s) + " is already " + where(s) + ". Replace it, or add a new copy to the Compendium?", {
+        ok: "Replace",
+        cancel: "Add a copy"
+      }))
+        ? replace(s)
+        : copy(s);
+    if (dup.length === 1) await askOne(dup[0]);
+    else if (dup.length) {
+      const r = await dlg(
+        dup.length +
+          " of these characters already exist:\n• " +
+          dup.map(s => nm(s) + " (" + where(s) + ")").join("\n• "),
+        {
+          ok: "Replace all",
+          cancel: "Copies for all",
+          alt: "Choose for each"
+        }
+      );
+      if (r === true) dup.forEach(replace);
+      else if (r === "alt") for (const s of dup) await askOne(s);
+      else dup.forEach(copy);
     }
   }
   const ok = L.map(slotPut).filter(Boolean),
@@ -1083,6 +1100,25 @@ async function importChars(t) {
     return;
   }
   const before = L.map(s => s.uid);
+  // a replaced character takes over its open tab: the old one goes, and the new one ends up in its place
+  const place = [],
+    tabs0 = TABS.slice();
+  replaced.forEach(s => {
+    const key = n =>
+      String(n || "")
+        .trim()
+        .toLowerCase();
+    const old = TABS.find(x => x.uid === s.uid || key(x.id.name) === key(s.id.name));
+    if (!old) return;
+    const i = tabs0.indexOf(old);
+    TABS.splice(TABS.indexOf(old), 1);
+    place.push([s.uid, i, old.uid === s.uid]);
+    if (old.uid !== s.uid)
+      TABS.forEach(t => {
+        t.incoming = (t.incoming || []).filter(p => p.fromId !== old.uid);
+        if (t.roll.vs === old.uid) t.roll.vs = "";
+      });
+  });
   L.forEach(x => openTab(x, true));
   encNormalize();
   if (d && d.enc && L.every((s, i) => !before[i] || TABS.some(t => t.uid === before[i]))) {
@@ -1097,12 +1133,18 @@ async function importChars(t) {
     for (const [k, v] of Object.entries(d.enc.rel || {}))
       if (typeof v === "string" && k.split("|").every(x => gids.has(x))) ENC.rel[k] = v;
   } else {
-    const opened = TABS.slice(-L.length);
+    const opened = TABS.slice(-L.length).filter(t => !place.some(p => p[0] === t.uid && p[2])); // the same character stays in its group
     opened
       .slice()
       .sort((a, b) => (IMPORT_GROUP[a.id.type] ?? 9) - (IMPORT_GROUP[b.id.type] ?? 9))
       .forEach(importGroup);
   }
+  place
+    .sort((a, b) => a[1] - b[1])
+    .forEach(([u, i]) => {
+      const at = TABS.findIndex(t => t.uid === u);
+      if (at >= 0) TABS.splice(Math.min(i, TABS.length - 1), 0, TABS.splice(at, 1)[0]);
+    });
   $("#modal").hidden = true;
   commit();
   syncPending(); // charfile.js: a state waiting for these characters (State Sync → Import…)

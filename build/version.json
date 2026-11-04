@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.6.3.0",
+  "version": "0.6.4.0",
   "changelog": [
+    {
+      "v": "0.6.4.0",
+      "date": "2026-11-04",
+      "notes": [
+        "Importing checks for characters with the same name as well as the same internal id, in the Compendium and in open tabs, and asks: Replace (the Compendium entry, and the open tab in its place when opening them) or Add a copy (a new numbered Compendium entry, the original kept). Several at once: Replace all, Copies for all or Choose for each."
+      ]
+    },
     {
       "v": "0.6.3.0",
       "date": "2026-11-04",

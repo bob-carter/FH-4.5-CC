@@ -220,6 +220,65 @@ window.FILES_CHECK = async () => {
     eq("text.import", "Import… / Paste a sheet read a Text Sheet into the Compendium and a new tab, keeping its UID", [true, st.uid, "Quick Strike"],
       [!!t, t && t.uid, t && t.traits[0] && BYKEY[t.traits[0].key].n]);
   });
+  await try_("text.samename", "", async () => {
+    // an encounter file whose characters have the names of ones on this sheet, under other uids
+    const make = n => {
+      const c = newState();
+      c.id.name = n;
+      return c;
+    };
+    const setup = () => {
+      fresh();
+      TABS.length = 0;
+      const a = make("Ann"),
+        b = make("Bea");
+      a.id.notes = "old";
+      [a, b].forEach(c => {
+        slotPut(c);
+        openTab(c, true);
+      });
+      ST = TABS[0];
+      encNormalize();
+      commit();
+      const x = make("Ann"),
+        y = make("Bea"),
+        z = make("Cid");
+      x.id.notes = "new";
+      y.id.notes = "new";
+      return { file: JSON.stringify({ encounter: true, tabs: [x, y, z], enc: { groups: [{ id: "gN", members: [x.uid, y.uid, z.uid] }], rel: {} } }), x, y };
+    };
+    const slots = () => Object.keys(loadAll().slots || {}).sort();
+    const asked = [];
+    const answers = list => {
+      dlg = async m => {
+        asked.push(m);
+        return /Open|saved to the compendium/.test(m) && !/already/.test(m) ? true : list.shift();
+      };
+    };
+    // Replace all
+    let S = setup();
+    answers([true]);
+    await importChars(S.file);
+    const r1 = [slots(), TABS.map(t => t.id.name), TABS.find(t => t.id.name === "Ann").id.notes, TABS.find(t => t.id.name === "Ann").uid === S.x.uid, loadAll().slots.Ann.id.notes];
+    const prompt = asked[0];
+    // Copies for all: nothing is lost, the open tabs stay and the copies open beside them
+    S = setup();
+    answers([false]);
+    await importChars(S.file);
+    const r2 = [slots(), TABS.map(t => t.id.name), loadAll().slots.Ann.id.notes, loadAll().slots["Ann (2)"].id.notes, loadAll().slots["Ann (2)"].uid === S.x.uid];
+    // Choose for each: Ann replaced, Bea a copy
+    S = setup();
+    answers(["alt", true, false]);
+    await importChars(S.file);
+    const r3 = [slots(), TABS.map(t => t.id.name)];
+    dlg = async () => true;
+    eq("text.samename", "Importing an encounter asks about characters with the same name, in the Compendium or open: Replace (the entry and the open tab, in its place), Add a copy (a numbered Compendium entry, the original kept), or choose for each", [
+      [["Ann", "Bea", "Cid"], ["Ann", "Bea", "Cid"], "new", true, "new"],
+      true,
+      [["Ann", "Ann (2)", "Bea", "Bea (2)", "Cid"], ["Ann", "Bea", "Ann", "Bea", "Cid"], "old", "new", true],
+      [["Ann", "Bea", "Bea (2)", "Cid"], ["Ann", "Bea", "Bea", "Cid"]]
+    ], [r1, /2 of these characters already exist/.test(prompt) && /Ann \(in your Compendium and open here\)/.test(prompt), r2, r3]);
+  });
   await try_("text.update", "", async () => {
     fresh();
     const st = newState();
