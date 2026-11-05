@@ -233,6 +233,7 @@ REG("Block", {
         p.blockItem = a.item;
         const lb = isHeldItem(it) ? slotParts(it.slot).find(x => C.parts.some(q => q.n === x)) : "";
         if (lb) p.part = lb;
+        if (itemIs(it, "shield")) p.cloth = null; // a Shield protects against a roll aimed at clothing too (the user's ruling, 2026-11-05)
         log(
           "Block",
           "blocked with " +

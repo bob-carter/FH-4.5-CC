@@ -12150,7 +12150,41 @@
    "q": "Damage Negation from Block does not stack with Shields."
   },
   {
-   "r": "Protector redirects, Indomitable negates, Block redirects to the Shield, the Shield's die applies and it takes the damage, a Quarter of that passes to Lower Arm Armor, which applies its own die and takes the rest (SP absorbs it first; damage past its CD is lost; no other Damage Negation dice apply to armor). With no Lower Arm Armor, the Arm takes it, reduced by the other dice and flat reductions. Only Indomitable applies before the Shield.",
+   "r": "Protector redirects, Indomitable negates, Block redirects to the Shield, the Shield's die applies and it takes the damage, a Quarter of that passes to Lower Arm Armor, which applies its own die and takes the rest (SP absorbs it first; no other Damage Negation dice apply to armor). The Arm takes a Quarter of what the armor took, and a Quarter of the damage past its CD. With no Lower Arm Armor, the Arm takes the Shield's Quarter. Either way the other dice and flat reductions apply to what reaches the limb. Only Indomitable applies before the Shield.",
+   "d": "2026-11-05"
+  },
+  {
+   "b": "Items",
+   "q": "Against Attacks, Body Parts protected by Armor Pieces will receive only a Quarter (Rounded Down) of the Damage that had been inflicted on their Armor. This Damage will not force the Character to Drop Held Items. They will only Drop an Item if the HP of their Limb is Reduced to Zero."
+  }
+ ],
+ "shield.cloth": [
+  {
+   "b": "Physical",
+   "q": "Any Offensive Roll Targeting them can be redirected to one of their Arms / Tails / Tentacles / Legs (Battle Dancer) or an Equipped Item if it's an Attack Roll."
+  },
+  {
+   "r": "A Shield can protect against rolls aimed at clothing.",
+   "d": "2026-11-05"
+  }
+ ],
+ "indomitable.negative": [
+  {
+   "b": "Body",
+   "q": "Against Attacks, instead of dodging, Damage inflicted on them will be Negated. The Amount of Damage Negated is directly Equivalent to the Result Rolled."
+  },
+  {
+   "r": "A negative total negates nothing rather than adding damage.",
+   "d": "2026-11-05"
+  }
+ ],
+ "armor.break": [
+  {
+   "b": "Items",
+   "q": "Against Attacks, Body Parts protected by Armor Pieces will receive only a Quarter (Rounded Down) of the Damage that had been inflicted on their Armor. This Damage will not force the Character to Drop Held Items. They will only Drop an Item if the HP of their Limb is Reduced to Zero."
+  },
+  {
+   "r": "Body parts take a Quarter of the Damage inflicted on armor. If the armor is reduced to zero, they still take a Quarter of the remaining damage of the attack.",
    "d": "2026-11-05"
   }
  ]

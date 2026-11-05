@@ -646,17 +646,17 @@ function dnPlan(p) {
     !((p.dmg | 0) > 0)
   )
     return L;
-  // Block to a Shield: its die, then the die of the Lower Arm Armor that takes the quarter, or else the limb's other dice
+  // Block to a Shield: its die, the die of any Lower Arm Armor taking the quarter, then the limb's other dice
   const it = p.blockItem && ST.items.find(o => o.id === p.blockItem),
     bd = it && itemRec(BYKEY[it.key]).blockDie;
-  if (bd && !(p.cloth && outerPieceAt(ST, p.cloth.part)?.layer !== "Armor")) {
+  if (bd) {
     const n = bd(it, p),
       lap = shieldLimb(it).lap,
-      ad = lap && armorAt(ST, lap) ? armorDie(ST, lap, p) : -1,
+      ad = lap ? armorDie(ST, lap, p) : 0,
       sd = C.stats.DNEG | 0;
     if (n) L.push({ k: "shield", n, label: itemName(it) });
-    if (ad > 0) L.push({ k: "armor", n: ad, label: "armor" });
-    else if (ad < 0 && sd) L.push({ k: "nat", n: sd, label: "Damage Negation stat" });
+    if (ad) L.push({ k: "armor", n: ad, label: "armor" });
+    if (sd) L.push({ k: "nat", n: sd, label: "Damage Negation stat" });
     return L;
   }
   let cp = p.armorAt || null;
@@ -1303,7 +1303,7 @@ const ENC_ACT = {
       if (dnOn() && indoOn(p) && d > 0) {
         const t = DN_MODE === "rolled" ? DN_VALS && DN_VALS.indo : rollTotal(ST, "RES").total;
         if (t != null) {
-          const n = Math.min(d, t);
+          const n = Math.max(0, Math.min(d, t)); // a negative total negates nothing (the user's ruling, 2026-11-05)
           d -= n;
           dnNote("Indomitable", n);
           msg +=
@@ -1337,7 +1337,7 @@ const ENC_ACT = {
       }
       if (p.imbue && p.imbue.includes("Fulgur: Pure") && charged(ST) && A0 && regRule(A0, "staticCharge")) d *= 3;
       // Block to a Shield (the user's ruling, 2026-11-05): only Indomitable comes before it. The Shield takes the hit; every step below sees
-      // only the quarter that reaches the limb. Lower Arm Armor taking the quarter ends it (shieldTake).
+      // only what reaches the limb (shieldTake: its quarter, or a quarter of that through Lower Arm Armor).
       const bIt = p.blockItem && ST.items.find(o => o.id === p.blockItem),
         bt = bIt && itemRec(BYKEY[bIt.key]).blockTake;
       const shielded = bt ? { q: 0 } : null;
@@ -1351,7 +1351,7 @@ const ENC_ACT = {
         msg += "Adaptive Immunity: " + part + " is immune · ";
       }
       // armor Damage Negation and the Damage Negation stat (Natural Armor, Scaly Defense): Physical Attacks only; not Armor Piercing / Fulgur
-      let armored = false;
+      let armored = !!(shielded && shielded.armored);
       if ((p.type === "ATT" || p.type === "SPELL") && !p.textSpell && !p.apb && !shielded && d > 0) {
         const cp = p.armorAt || armorTarget(ST, part, p.armorPart);
         HIT_FROM = p;

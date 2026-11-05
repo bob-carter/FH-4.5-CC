@@ -28,10 +28,10 @@ REG("Roller Skates", {
   }
 });
 // a Shield takes a hit (a won Shield Roll, or Block redirecting to it): its Damage Negation dice (Weight × 12; Fulgur bypasses it) come off,
-// the rest wears its OD down (Attacks and Spells only), and past its OD it breaks but still protects. A quarter passes on (the user's ruling,
-// 2026-11-05): on an Arm with Lower Arm Armor, the armor takes it (its own die, SP first, then CD; damage past its CD is lost, and no other
-// Damage Negation applies); otherwise the limb takes it after the other dice and reductions. On Accept, res gets {limb, q} and the caller's
-// damage steps finish the limb's share.
+// the rest wears its OD down (Attacks and Spells only), and past its OD it breaks but still protects. A quarter passes on (the user's rulings,
+// 2026-11-05): on an Arm with Lower Arm Armor, the armor takes it (its own die, SP first, then CD; no other Damage Negation) and the Arm takes
+// a quarter of that as on any armor hit, of the damage past its CD too; with no armor, the limb takes it. Either way the limb's share then meets
+// the other dice and reductions. On Accept, res gets {limb, q, armored} and the caller's damage steps finish the limb's share.
 // the limb a Shield is on, and its Lower Arm clothing part when that limb is an Arm
 function shieldLimb(o) {
   const c = computeFor(ST);
@@ -84,24 +84,32 @@ function shieldTake(o, p, res) {
   // a quarter passes on (Fulgur: the full damage), and the Shield stays held unless the limb reaches 0 HP
   const { limb, lap } = shieldLimb(o),
     q = fulgur ? d : fl(d / 4);
+  let share = q,
+    tag = fulgur ? " (Fulgur: full damage)" : " (¼)",
+    armored = false;
   if (lap && q > 0 && armorAt(ST, lap)) {
     HIT_FROM = p;
     try {
-      out.push((fulgur ? q : "¼ = " + q) + " to " + lap + ": " + armorHit(p, lap, q).txt);
+      const h = armorHit(p, lap, q);
+      out.push((fulgur ? q : "¼ = " + q) + " to " + lap + ": " + h.txt);
+      share = h.body;
+      tag = " (¼ through the armor)";
+      armored = true;
     } finally {
       HIT_FROM = null;
     }
-  } else if (limb && q > 0) {
-    const tag = fulgur ? " (Fulgur: full damage)" : " (¼)";
+  }
+  if (limb && share > 0) {
     if (res) {
       res.limb = limb;
-      res.q = q;
-      out.push(q + tag + " to " + limb);
+      res.q = share;
+      res.armored = armored;
+      out.push(share + tag + " to " + limb);
     } else {
       const c = computeFor(ST),
-        v = limbShare(p, limb, q);
+        v = limbShare(p, limb, share);
       ST.hp[limb] = Math.max(0, c.hpOf(limb) - v.d);
-      out.push(q + tag + " to " + limb + (v.txt ? ": " + v.txt : "") + ": " + limb + " −" + v.d);
+      out.push(share + tag + " to " + limb + (v.txt ? ": " + v.txt : "") + ": " + limb + " −" + v.d);
       if (ST.hp[limb] <= 0) {
         const dr = shieldDropAt0(ST, o);
         if (dr) out.push(dr);
