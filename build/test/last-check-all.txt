@@ -1,7 +1,7 @@
-Full check: current v0.6.7.0 against f87299b (f87299b)
+Full check: current v0.6.8.0 against 7fc1c40 (7fc1c40)
 Goldens: 2429 / 2431 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
 Interactions: 26 / 26 match
 Tables: identical (460 entries)
-Rules: 362 / 362 pass
+Rules: 363 / 363 pass
 Files: 43 / 43 pass
-FAILED in 128 s
+FAILED in 129 s

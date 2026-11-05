@@ -12187,5 +12187,15 @@
    "r": "Body parts take a Quarter of the Damage inflicted on armor. If the armor is reduced to zero, they still take a Quarter of the remaining damage of the attack.",
    "d": "2026-11-05"
   }
+ ],
+ "block.cloth": [
+  {
+   "b": "Physical",
+   "q": "Any Offensive Roll Targeting them can be redirected to one of their Arms / Tails / Tentacles / Legs (Battle Dancer) or an Equipped Item if it's an Attack Roll."
+  },
+  {
+   "r": "Blocking a roll aimed at clothing with an item or body part works: the redirect replaces the hit on the clothing.",
+   "d": "2026-11-05"
+  }
  ]
 }

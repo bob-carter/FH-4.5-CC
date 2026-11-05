@@ -227,13 +227,13 @@ REG("Block", {
     blockWith(a) {
       const p = (ST.incoming || []).find(x => x.id === a.p);
       if (!p) return;
+      p.cloth = null; // a roll aimed at clothing is redirected like any other: the clothing isn't hit (the user's rulings, 2026-11-05)
       if (a.item) {
         const it = ST.items.find(o => o.id === a.item);
         if (!it) return;
         p.blockItem = a.item;
         const lb = isHeldItem(it) ? slotParts(it.slot).find(x => C.parts.some(q => q.n === x)) : "";
         if (lb) p.part = lb;
-        if (itemIs(it, "shield")) p.cloth = null; // a Shield protects against a roll aimed at clothing too (the user's ruling, 2026-11-05)
         log(
           "Block",
           "blocked with " +
