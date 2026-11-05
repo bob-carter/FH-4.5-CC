@@ -12197,5 +12197,21 @@
    "r": "Blocking a roll aimed at clothing with an item or body part works: the redirect replaces the hit on the clothing.",
    "d": "2026-11-05"
   }
+ ],
+ "shield.elem": [
+  {
+   "r": "With Block to a Shield, a shattered Mana Barrier's doubling and Indomitable come before the Shield; Elemental Resistance comes after it.",
+   "d": "2026-11-05"
+  }
+ ],
+ "block.sens": [
+  {
+   "b": "Physical",
+   "q": "Any Offensive Roll Targeting them can be redirected to one of their Arms / Tails / Tentacles / Legs (Battle Dancer) or an Equipped Item if it's an Attack Roll."
+  },
+  {
+   "r": "A Blocked roll prevents the Sensitivity Roll.",
+   "d": "2026-11-05"
+  }
  ]
 }

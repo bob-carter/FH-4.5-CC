@@ -231,6 +231,7 @@ REG("Block", {
       if (a.item) {
         const it = ST.items.find(o => o.id === a.item);
         if (!it) return;
+        p.blocked = itemName(it);
         p.blockItem = a.item;
         const lb = isHeldItem(it) ? slotParts(it.slot).find(x => C.parts.some(q => q.n === x)) : "";
         if (lb) p.part = lb;
@@ -245,6 +246,7 @@ REG("Block", {
         );
       } else {
         p.part = a.part;
+        p.blocked = a.part;
         log("Block", "redirected to " + a.part + " · now Accept");
       }
     }

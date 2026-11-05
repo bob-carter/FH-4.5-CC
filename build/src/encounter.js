@@ -93,9 +93,14 @@ const OUT_TEXT = {
   ATT: p => p.dmg + " damage to " + p.part,
   SPELL: p => p.dmg + " Spell Damage to " + p.part,
   GRA: p => p.part + " Bound (Bound Roll Strength " + p.bstr + ")",
-  LEW: p => "Lewd: Sensitivity Roll on " + (ZONENAME[p.zone] || p.zone),
+  LEW: p =>
+    p.blocked
+      ? "Blocked with " + p.blocked + ": no Sensitivity Roll"
+      : "Lewd: Sensitivity Roll on " + (ZONENAME[p.zone] || p.zone),
   VIO: p =>
-    "Violate: " + (holeFor(p.zone) || ZONENAME[p.zone] || p.zone) + " penetration +1 stage and a Sensitivity Roll",
+    p.blocked
+      ? "Blocked with " + p.blocked + ": no penetration or Sensitivity Roll"
+      : "Violate: " + (holeFor(p.zone) || ZONENAME[p.zone] || p.zone) + " penetration +1 stage and a Sensitivity Roll",
   CUR: p => "Curse lands"
 };
 
@@ -390,7 +395,8 @@ function elemCombine(L, brk) {
   if (imm) return { f: 0, abs };
   return { f: (red ? 0.5 : 1) * inc };
 }
-function elemTakenApply(p) {
+// base: the damage it applies to when that isn't p.dmg (a Shield's share to the limb). Returns the damage factor, or nothing if no record acted
+function elemTakenApply(p, base) {
   if (!p.imbue || !p.imbue.length || !REG_N) return;
   const keep = [],
     txt = [];
@@ -415,7 +421,7 @@ function elemTakenApply(p) {
     if (p.elemBreak) txt.push("Elemental Break: ×" + d.f);
     if (d.f === 0 && !L.some(v => v.x === 0)) txt.push(el + " reduction upgraded to immunity");
     if (d.f === 0) {
-      if (d.abs) absorbed += fl((p.dmg | 0 || p.dmgPot | 0) / 2);
+      if (d.abs) absorbed += fl((base != null ? base : p.dmg | 0 || p.dmgPot | 0) / 2);
       continue;
     }
     keep.push(n);
@@ -432,6 +438,7 @@ function elemTakenApply(p) {
     txt.push("absorbed +" + absorbed + " (stockpile +" + ST.cur.elemAbsorb + ")");
   }
   p.label = (p.label || "") + " (" + txt.join(", ") + ")";
+  return dx;
 }
 // a hole another character already occupies (Base Mechanics): Number of Cocks / Tentacles × 20 off the Violate Roll. One occupant is
 // tracked per hole (penBy), so it counts two: this one and theirs
@@ -747,8 +754,11 @@ const recvFor = (p, d) =>
     ? { d: d + ((p.type === "SPELL" ? C.stats.SDR : C.stats.PDR) | 0), txt: " (Fulgur: Damage Negation ignored)" }
     : recvAdj(p.type, d, p);
 // a limb's share of a won Shield Roll: the other dice and reductions, as on Accept
-function limbShare(p, part, d) {
-  const a = natDN(p, d),
+function limbShare(p, part, d0) {
+  const e = Object.assign({}, p, { imbue: (p.imbue || []).slice(), dmg: d0 });
+  elemTakenApply(e, d0);
+  const d = e.dmg | 0,
+    a = natDN(p, d),
     b = recvFor(p, a.d),
     f = fxOnHit(part, b.d),
     half = auto("recvMods") && !p.ignoreDN && !p.apb && C.cyber.parts.has(part) && CY_HALVE.test(part);
@@ -1207,7 +1217,20 @@ const ENC_ACT = {
     if (!p) return;
     let msg = "";
     const wasDef = defeatedNow(ST);
-    elemTakenApply(p);
+    // Block to a Shield: Elemental effects meet only what gets past the Shield, below (the user's ruling, 2026-11-05)
+    {
+      const it = p.blockItem && ST.items.find(o => o.id === p.blockItem),
+        s = p.sr && SR[p.sr];
+      if (!(
+        it &&
+        itemRec(BYKEY[it.key]).blockTake &&
+        (p.type === "ATT" || p.type === "SPELL") &&
+        !p.textSpell &&
+        !p.item &&
+        !(s && s.replace)
+      ))
+        elemTakenApply(p);
+    }
     // a shattered Mana Barrier: Physical / Spell damage ×2, Grapple roll ×2, Lewd Pleasure ×2, Violate Sensitivity penalties ×2, Curse Strength ×2
     if (p.barFail) {
       delete p.barFail;
@@ -1234,6 +1257,14 @@ const ENC_ACT = {
           CUR: "Curse Strength ×2"
         }[p.type] || ""
       );
+    }
+    // a Lewd or Violate Roll Blocked to a limb never reaches its Zone: nothing lands (the user's ruling, 2026-11-05)
+    if (p.blocked && (p.type === "LEW" || p.type === "VIO")) {
+      msg = OUT_TEXT[p.type](p);
+      log("Accepted " + p.from + "'s " + p.label + " (" + p.total + ")", msg);
+      tellAttacker(p, "Accepted: " + msg);
+      commit();
+      return;
     }
     if ((OFFR.includes(p.type) || p.type === "SPELL") && (ST.cur.charged || []).length) {
       delete ST.cur.charged;
@@ -1345,6 +1376,11 @@ const ENC_ACT = {
         msg += "Block: " + bt(bIt, Object.assign({}, p, { dmg: d }), shielded) + " · ";
         d = shielded.q;
         if (shielded.limb) part = shielded.limb;
+        const full = p.dmg | 0;
+        p.dmg = d;
+        const dx = elemTakenApply(p, d);
+        d = p.dmg | 0;
+        p.dmg = dx == null ? full : fl(full * dx); // what the imbue's own landing effects read
       }
       if (regRule(ST, "adaptive") && ST.cur.adaptPart === part && d > 0) {
         d = 0;
