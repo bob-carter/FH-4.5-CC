@@ -436,8 +436,8 @@ function elemTakenApply(p) {
 // a hole another character already occupies (Base Mechanics): Number of Cocks / Tentacles × 20 off the Violate Roll. One occupant is
 // tracked per hole (penBy), so it counts two: this one and theirs
 // a Lewd Roll aims at a Zone (Base Mechanics: its effect depends on the clothing over it); the body part it lands on follows
-// the Zone (Oral: the Head; a Tail / Tentacle / the Ears / a Snake Body: that part; the rest: the Main Body)
-const LEW_PART = { O: "Head", TAIL: "Tail", TENT: "Tentacle", EARS: "Ears", SNAKE: "Snake Body" };
+// the Zone (Oral: the Head; a Tail / Tentacle / a Snake Body: that part; the rest, the Ears too (a Zone with no HP): the Main Body)
+const LEW_PART = { O: "Head", TAIL: "Tail", TENT: "Tentacle", SNAKE: "Snake Body" };
 function lewdPart(tC, z) {
   const n = LEW_PART[z],
     p = n && tC.parts.find(x => x.n === n || x.n.startsWith(n + " "));
@@ -445,14 +445,15 @@ function lewdPart(tC, z) {
 }
 // the non-human Zones a Lewd Roll can aim at on t (the ones their body has)
 function lewdZonesOf(t) {
-  const P = computeFor(t).parts;
+  const c = computeFor(t),
+    P = c.parts;
   return [
     ["TAIL", "Tail", /Tail/],
-    ["EARS", "Ears", /^Ears$/],
+    ["EARS", "Ears", null], // not a body part: no HP, only Lewd Rolls reach them
     ["SNAKE", "Snake Body", /^Snake Body$/],
     ["TENT", "Tentacle", /Tentacle/]
   ]
-    .filter(([, , re]) => P.some(p => re.test(p.n)))
+    .filter(([, , re]) => (re ? P.some(p => re.test(p.n)) : c.flags.earZone))
     .map(([k, l]) => [k, l]);
 }
 function occupiedPen(t, z) {

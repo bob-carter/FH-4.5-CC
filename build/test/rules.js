@@ -859,4 +859,7 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
       const w0=mechWarn(A,mechRec(A),1).some(x=>/Unpowered/.test(x)); const F=formsOf(A); F.list.push({id:"p1",name:"Powered"}); formSwitch(A,"p1","test"); h.go(A); commit(); const w1=mechWarn(A,mechRec(A),1).some(x=>/Unpowered/.test(x));
       const r=mechRec(A); r.tier=1; mechSync(A,r); commit(); formSwitch(A,"base","test"); h.go(A); commit(); return [[true,false,0],[w0,w1,mechRec(A).tier|0]]; });
   }
+  { fresh(); const A=h.mk("Eared","Heroine","Pussy"), X=h.mk("Foe","Enemy","Cock"); h.near(A,X); const c0=compute(A).parts.map(p=>p.n).join(); h.give(A,h.entry("Animal Ears")); h.go(A);
+    rule("ears.zone","Animal Ears: the Ears have no HP and aren't a body part Attack Rolls can aim at; Lewd Rolls can target them, for an Ear Sensitivity Roll",()=>{ const c=compute(A); h.go(X); const zones=lewdZonesOf(A).map(z=>z[0]); const pt=lewdPart(c,"EARS"); h.go(A); return [[c0,true,"Main Body"],[c.parts.map(p=>p.n).join(),zones.includes("EARS"),pt]]; });
+  }
   return out; };

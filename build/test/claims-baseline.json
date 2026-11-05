@@ -2,7 +2,7 @@
  "books": {
   "Base": {
    "open": 0,
-   "built": 725
+   "built": 724
   },
   "Items": {
    "open": 0,
@@ -10,7 +10,7 @@
   },
   "Body": {
    "open": 0,
-   "built": 1209
+   "built": 1208
   },
   "Soul": {
    "open": 0,
@@ -29,5 +29,5 @@
    "built": 514
   }
  },
- "updated": "2026-11-01"
+ "updated": "2026-11-05"
 }

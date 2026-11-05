@@ -104,7 +104,7 @@ function renderS3() {
   h += `<div class="card"><h4>Sensitivity Modifiers <span class="r small muted">higher = more sensitive</span></h4><div class="tw"><table><tr><th>Zone</th><th>Clothing</th><th class="num">Auto</th><th class="num">Manual</th><th class="num">× / ÷</th><th class="num">Total</th><th class="num">PP ×</th></tr>
    ${SENZ.filter(([k]) => {
      if (k === "SEN_TAIL") return C.parts.some(p => /Tail/.test(p.n));
-     if (k === "SEN_EARS") return C.parts.some(p => p.n === "Ears");
+     if (k === "SEN_EARS") return !!C.flags.earZone;
      if (k === "SEN_SNAKE") return C.parts.some(p => p.n === "Snake Body");
      if (k === "SEN_TENT") return C.parts.some(p => /Tentacle/.test(p.n));
      if (k === "SEN_CK") return ST.id.genitals !== "Pussy" && ST.id.genitals !== "None";
@@ -157,7 +157,10 @@ function zeroHpNotes() {
     .filter(p => /Arm/.test(p.n) && C.hpOf(p.n) <= 0)
     .forEach(p => n.push(p.n + " 0 HP: its Offensive rolls are halved."));
   if (C.parts.some(p => /Leg/.test(p.n) && C.hpOf(p.n) <= 0)) n.push("A Leg is at 0 HP: Evasion halved.");
-  C.parts.filter(p => p.src && C.hpOf(p.n) <= 0).forEach(p => n.push(p.n + " 0 HP: its actions are disabled."));
+  // a part with no HP of its own (Hair Tendrils: their Mana) is never "at 0"
+  C.parts
+    .filter(p => p.src && C.maxOf(p.n) > 0 && C.hpOf(p.n) <= 0)
+    .forEach(p => n.push(p.n + " 0 HP: its actions are disabled."));
   return n.length ? `<div class="note">${n.map(esc).join("<br>")}</div>` : "";
 }
 
@@ -228,7 +231,7 @@ function renderS4() {
     ["CK", "Cock"]
   ];
   if (C.parts.some(p => /Tail/.test(p.n))) zones.push(["TAIL", "Tail"]);
-  if (C.parts.some(p => p.n === "Ears")) zones.push(["EARS", "Ears"]);
+  if (C.flags.earZone) zones.push(["EARS", "Ears"]);
   if (C.parts.some(p => p.n === "Snake Body")) zones.push(["SNAKE", "Snake Body"]);
   if (C.parts.some(p => /Tentacle/.test(p.n))) zones.push(["TENT", "Tentacle"]);
   let h = `<div class="grid g2"><div class="card"><h4>Body Part Pleasure Table</h4><div class="tw"><table><tr><th>Zone</th><th class="num">1–10</th><th class="num">11–25</th><th class="num">26–50</th><th class="num">51–75</th><th class="num">76+</th><th class="num">PP ×</th></tr>

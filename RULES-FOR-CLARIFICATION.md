@@ -78,6 +78,8 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 ## Settled (user rulings)
 
+- **Animal Ears (2026-11-05):** Ears have no HP and can't be targeted by Attack Rolls, only by Lewd Rolls. The Body Part Interaction table also lists Curse for Ears ("Ears | Lewd | Curse"); the sheet doesn't offer a Curse Roll at the Ears.
+
 | Entry | Ruling |
 |---|---|
 | Telepathy: "Frequency Range Needed" | The Frequency Strength of the Wordless Connection must be inside the ability's range for it to work. 2026-11-01. |

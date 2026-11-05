@@ -12125,5 +12125,19 @@
    "b": "Magic",
    "q": "Single-Target Caster and Target."
   }
+ ],
+ "ears.zone": [
+  {
+   "b": "Body",
+   "q": "Their Ears can be Targeted with Lewd Rolls, forcing them to make an Ear Sensitivity Roll."
+  },
+  {
+   "b": "Base",
+   "q": "Ears | Lewd | Curse"
+  },
+  {
+   "r": "Ears have no HP and can't be targeted by Attack Rolls, only by Lewd Rolls.",
+   "d": "2026-11-05"
+  }
  ]
 }

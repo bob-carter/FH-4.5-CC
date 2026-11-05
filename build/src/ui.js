@@ -604,7 +604,7 @@ function renderS2() {
     ["CK", "Cock"]
   ];
   if (C.parts.some(p => /Tail/.test(p.n))) zoneOpts.push(["TAIL", "Tail"]);
-  if (C.parts.some(p => p.n === "Ears")) zoneOpts.push(["EARS", "Ears"]);
+  if (C.flags.earZone) zoneOpts.push(["EARS", "Ears"]);
   if (C.parts.some(p => p.n === "Snake Body")) zoneOpts.push(["SNAKE", "Snake Body"]);
   if (C.parts.some(p => /Tentacle/.test(p.n))) zoneOpts.push(["TENT", "Tentacle"]);
   if (tab === "sens")
