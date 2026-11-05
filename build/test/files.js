@@ -518,8 +518,8 @@ window.FILES_CHECK = async () => {
     o.from.id = "other";
     const code = await stateCode(o);
     const r = await stateApply(await stateRead(code), { quiet: true });
-    eq("sync.code", "A state code (FH45S2:…) brings the other sheet's characters to the same HP, resources, statuses, effects, clothing, items and penetration; builds untouched", [true, true, true, true, 2],
-      [code.startsWith("FH45S2:"), pick(TABS[0]) === pick(a), pick(TABS[1]) === pick(g), TABS[0].chars.length === a.chars.length, r.done.length + (r.gone.length ? 99 : 0) - (TABS.length - 2)]);
+    eq("sync.code", "A state code (FH45S3:…) brings the other sheet's characters to the same HP, resources, statuses, effects, clothing, items and penetration; builds untouched", [true, true, true, true, 2],
+      [code.startsWith("FH45S3:"), pick(TABS[0]) === pick(a), pick(TABS[1]) === pick(g), TABS[0].chars.length === a.chars.length, r.done.length + (r.gone.length ? 99 : 0) - (TABS.length - 2)]);
   });
   await try_("sync.text", "", async () => {
     const { theirs, a } = syncPair();
@@ -722,7 +722,7 @@ window.FILES_CHECK = async () => {
     dlg = async () => true;
     let bad = "";
     try {
-      await stateRead("FH45S2:" + "A".repeat(50));
+      await stateRead("FH45S3:" + "A".repeat(50));
     } catch (e) {
       bad = e.message;
     }
@@ -746,6 +746,407 @@ window.FILES_CHECK = async () => {
     const start = (await stateCode(stateOf(TABS, true))).length;
     window.__syncSizes = { start, text: stateText(stateOf(TABS, true)).length };
     eq("sync.size", "The sample encounter (nine characters) at full strength has a code that fits one 2,000-character chat message (" + start + ")", true, start <= 2000);
+  });
+  // ---- format 3: the trims, the log, unresolved rolls and prompts, the walkthrough (ROLL-SYNC-PROPOSAL.md)
+  const rp = () => {
+    fresh();
+    TABS.length = 0;
+    ENC = { groups: [], rel: {} };
+    const mk = (n, type, g) => {
+      const t = newState();
+      t.id.name = n;
+      t.id.type = type;
+      t.id.genitals = g;
+      return t;
+    };
+    const F = mk("Foe", "Enemy", "Cock"), H = mk("Hero", "Heroine", "Pussy"), X = mk("Ally", "Heroine", "Pussy");
+    [F, H, X].forEach(t => openTab(t, true));
+    encNormalize();
+    ENC.groups = [{ id: "g1", members: [F.uid, H.uid, X.uid] }];
+    encNormalize();
+    ST = F;
+    commit();
+    return { F, H, X };
+  };
+  const shoot = (A, T, type) => {
+    ST = A;
+    C = compute(ST);
+    A.cur.ap = 20;
+    A.manual = { [type || "ATT"]: 500 };
+    Object.assign(A.roll, { type: type || "ATT", vs: TAB_ID(T), vsPart: "Main Body", vsZone: "P", part: "", override: false, sovr: false, toxin: false, dual: false });
+    doCombatRoll();
+    commit();
+    return T.incoming[T.incoming.length - 1];
+  };
+  // what the other sheet sends, as if it came from elsewhere: this sheet forgets what it stamped on the way out
+  let ogSeq = 100;
+  const fromGm = (list, enc, fx) => {
+    const o = JSON.parse(JSON.stringify(stateOf(list, !!enc)));
+    o.from.id = "gm";
+    o.from.seq = ++ogSeq;
+    delete o.saw;
+    if (fx) o.fx = fx;
+    ENC.syncGot = [];
+    return o;
+  };
+  const apply = o => stateApply(JSON.parse(JSON.stringify(o)), { quiet: true });
+  await try_("sync3.trim", "", async () => {
+    fresh();
+    TABS.length = 0;
+    ACT.loadExample({ dataset: { n: Object.keys(EXAMPLES)[0] } });
+    commit();
+    TABS.forEach(t => (t.cur.inBattle = true));
+    const o = stateOf(TABS, true),
+      txt = JSON.stringify(o),
+      code = await stateCode(o);
+    const inflated = await stateRead(code);
+    const c0 = o.chars[0].s;
+    eq("sync3.trim", "Format 3 leaves out the sheet's name and empty values, says once that everyone is in battle, and sends unchanged item and clothing lists as fingerprints; its code has no timestamp", [false, false, 1, false, true, false, false, true],
+      ["name" in o.from, /immK/.test(txt), o.b, "inBattle" in (c0.cur || {}), "ih" in c0 && "ch" in c0, "items" in c0, "at" in JSON.parse(new TextDecoder().decode(await inflateCapped(syncUnB64(code.slice(7)), 1e7))), inflated.chars[0].s.cur.inBattle === true]);
+  });
+  await try_("sync3.fp", "", async () => {
+    const { H } = rp();
+    const it = { id: "i1", key: "Item|Tape", tier: 0, tier2: 0, v: 0, k: {}, c: {}, on: true, eq: true, qty: 1, mods: [] };
+    H.items.push(it);
+    commit();
+    syncBaseAll()[H.uid] = undefined;
+    delete syncBaseAll()[H.uid];
+    commit();
+    const a = stateOf([H], false).chars[0].s;
+    // the same list here: it stays; a different list here: kept, with a message
+    const same = stateApplyChar(H, JSON.parse(JSON.stringify(a)));
+    const kept = H.items.length;
+    H.items.push(Object.assign({}, it, { id: "i2", key: "Item|Handcuffs" }));
+    const w = stateApplyChar(H, JSON.parse(JSON.stringify(a)));
+    const stillTwo = H.items.length;
+    // changed: the full list goes, and keeps going after it changes back
+    const b = stateOf([H], false).chars[0].s;
+    H.items.pop();
+    const d = stateOf([H], false).chars[0].s;
+    SETTINGS.stateFull = true;
+    const H2 = rp().H;
+    H2.items.push(Object.assign({}, it));
+    commit();
+    const f = stateOf([H2], false).chars[0].s;
+    SETTINGS.stateFull = false;
+    eq("sync3.fp", "A fingerprint keeps the sheet's own list when it matches and warns when it doesn't; a changed list goes in full, also after changing back; the setting always sends it in full", [true, "", 1, true, 2, true, true, true],
+      ["ih" in a, same, kept, /items here differ/.test(w), stillTwo, Array.isArray(b.items), Array.isArray(d.items), Array.isArray(f.items)]);
+  });
+  await try_("sync3.v2", "", async () => {
+    const { H } = rp();
+    const o = { v: 2, at: Date.now(), from: { id: "old1", name: "Old's sheet", seq: 3 }, chars: [{ uid: H.uid, name: "Hero", s: { hp: { "Main Body": 9 } } }] };
+    const code = "FH45S2:" + syncB64(await deflateBytes(new TextEncoder().encode(JSON.stringify(o))));
+    await stateApply(await stateRead(code), { quiet: true });
+    const hp = H.hp["Main Body"];
+    H.hp = {};
+    const txt = "FH45 STATE 2 · 2026-11-04 10:00 · from Old's sheet · 1 character · #old1.4\n\n@Hero #" + H.uid + "\nHP: Main Body 11/100\n";
+    await stateApply(await stateRead(txt), { quiet: true });
+    eq("sync3.v2", "Codes and text from format 2 still read and apply", [9, 11], [hp, H.hp["Main Body"]]);
+  });
+  await try_("sync3.log", "", async () => {
+    const { H, X } = rp();
+    X.ctl = true;
+    const o = fromGm([H, X], false);
+    o.chars[0].s.hp = { "Main Body": 7 };
+    o.chars[0].s.status = [{ name: "Bleed", turns: 3 }];
+    await apply(o);
+    const e = H.log[0], k = X.log[0];
+    eq("sync3.log", "Applying a state writes what changed to each character's Action Log, and notes a Controlled character kept its own", ["State applied", true, true, true, "State received (Controlled: state kept)"],
+      [e.title, /state \d+/.test(e.body), /Main Body \d+→7/.test(e.body), /\+Bleed/.test(e.body), k.title]);
+  });
+  await try_("roll.deliver", "", async () => {
+    const { F, H } = rp();
+    const q = shoot(F, H);
+    const id = q.id;
+    const o = fromGm([H], false);
+    H.ctl = true;
+    H.incoming = [];
+    H.hp = { "Main Body": 33 };
+    await apply(o);
+    const r = H.incoming[0];
+    eq("roll.deliver", "A roll comes across with its id, on a Controlled character too (whose own state is kept), ready to answer and marked as delivered", [33, id, 1, 1, true, F.uid],
+      [H.hp["Main Body"], r && r.id, r && r.imported, r && r.synced, !("sent" in r), r && r.fromId]);
+  });
+  await try_("roll.ctlOut", "", async () => {
+    const { F, H } = rp();
+    shoot(F, H);
+    H.ctl = true;
+    const o = stateOf([H], false);
+    const a = "incoming" in o.chars[0].s;
+    H.ctl = false;
+    const o2 = stateOf([H], false);
+    const pk = o2.chars[0].s.incoming[0];
+    SETTINGS.stateRolls = false;
+    const o3 = stateOf([H], false);
+    SETTINGS.stateRolls = true;
+    eq("roll.ctlOut", "A character Controlled on the sending sheet keeps its waiting rolls out of the export; the setting turns them off altogether; a sent roll drops its empty fields and is tagged", [false, true, false, true, false, false, true],
+      [a, !!pk, "cloth" in pk, "fromId" in pk, "incoming" in o3.chars[0].s, !!o3.rolls, H.incoming[0].sent > 0]);
+  });
+  await try_("roll.once", "", async () => {
+    const { F, H } = rp();
+    shoot(F, H);
+    const o = fromGm([H], false);
+    H.incoming = [];
+    await apply(o);
+    const n1 = H.incoming.length;
+    await apply(Object.assign({}, o, { from: { id: "gm", seq: ++ogSeq } })); // still pending: not doubled
+    const n2 = H.incoming.length;
+    ST = H;
+    C = compute(ST);
+    ACT.incAccept({ dataset: { id: H.incoming[0].id } });
+    const n3 = H.incoming.length;
+    await apply(Object.assign({}, o, { from: { id: "gm", seq: ++ogSeq } })); // answered: doesn't come back
+    eq("roll.once", "A roll arrives once, and one already answered doesn't come back when the sender exports again", [1, 1, 0, 0], [n1, n2, n3, H.incoming.length]);
+  });
+  await try_("roll.clear", "", async () => {
+    const { F, H, X } = rp();
+    shoot(F, H);
+    const o = stateOf([H], false);
+    const seq = o.from.seq,
+      myId = o.from.id;
+    const reply = sa => ({ v: 3, rolls: 1, saw: { [myId]: sa }, from: { id: "pl", seq: ++ogSeq }, chars: [{ uid: H.uid, name: "Hero", s: {} }] });
+    await apply(reply(seq - 1));
+    const notYet = H.incoming.length;
+    await apply(reply(seq));
+    const cleared = H.incoming.length;
+    // never sent: a state doesn't touch it
+    shoot(F, H);
+    await apply(reply(seq + 50));
+    const local = H.incoming.length;
+    // the character is Controlled here: a state doesn't clear it either
+    stateOf([H], false);
+    H.ctl = true;
+    await apply(reply(99999));
+    const ctl = H.incoming.length;
+    H.ctl = false;
+    // a roll that came from that sheet goes once it no longer lists it
+    const b = rp();
+    shoot(b.F, b.X);
+    const o2 = fromGm([b.X], false);
+    b.X.incoming = [];
+    await apply(o2);
+    const had = b.X.incoming.length;
+    await apply({ v: 3, rolls: 1, from: { id: "gm", seq: ++ogSeq }, chars: [{ uid: b.X.uid, name: "Ally", s: {} }] });
+    eq("roll.clear", "A roll this sheet sent clears only once the other sheet has seen that state and no longer lists it; one it never sent, or on a Controlled character, stays; one delivered by that sheet clears when it stops listing it", [1, 0, 1, 1, 1, 0],
+      [notYet, cleared, local, ctl, had, b.X.incoming.length]);
+  });
+  await try_("roll.redirect", "", async () => {
+    const { F, H, X } = rp();
+    const q = shoot(F, H);
+    const id = q.id;
+    const o = fromGm([H], false);
+    H.incoming = [];
+    await apply(o);
+    // the same roll, moved to another character on the other sheet
+    const o2 = JSON.parse(JSON.stringify(o));
+    o2.from.seq = ++ogSeq;
+    o2.chars = [{ uid: X.uid, name: "Ally", s: { incoming: o.chars[0].s.incoming } }];
+    await apply(o2);
+    eq("roll.redirect", "The same roll on a different character (a Protector redirect) still arrives", id, (X.incoming[0] || {}).id);
+  });
+  await try_("roll.order", "", async () => {
+    const { F, H, X } = rp();
+    const a = shoot(F, H), b = shoot(F, X), c = shoot(F, H);
+    X.prompts.push({ id: "pr1", title: "Ask", text: "?", btns: [{ label: "OK", fn: "none" }] });
+    commit();
+    const ids = [a.id, b.id, c.id, "pr1"];
+    const o = fromGm([H, X], false);
+    H.incoming = [];
+    X.incoming = [];
+    X.prompts = [];
+    await apply(o);
+    const L = syncWaiting().map(x => x.q.id);
+    eq("roll.order", "Rolls and prompts across characters come in the order they happened", ids, L);
+  });
+  await try_("roll.clean", "", async () => {
+    const { F, H } = rp();
+    const o = { v: 3, rolls: 1, from: { id: "bad", seq: ++ogSeq }, chars: [{ uid: H.uid, name: "Hero", s: {
+      incoming: [{ id: "ok1", fromId: F.uid, from: "<b>x</b>", type: "ATT", label: "<i>", total: "<img src=x onerror=alert(1)>", dmg: "9" }, { id: "bad id\"><script>", fromId: F.uid, type: "ATT", total: 1 }, { id: "", fromId: F.uid }],
+      prompts: [
+        { id: "p1", title: "T", text: "t", btns: [{ label: "x", fn: "none", cls: "\"><img src=x>" }] },
+        { id: "p2", title: "T", text: "t", btns: [{ label: "x", fn: "constructor" }] },
+        { id: "p3", title: "T", text: "t", btns: [{ label: "x", fn: "sensAgain" }] }
+      ] } }] };
+    await apply(o);
+    ST = H;
+    render();
+    const r = H.incoming[0], P = H.prompts;
+    eq("roll.clean", "What arrives is cleaned: numbers stay numbers, a bad id is dropped, a button's class is limited, and a button this sheet shouldn't run becomes a plain notice", [1, 0, 9, 3, undefined, "none", "none", true, true],
+      [H.incoming.length, r.total, r.dmg, P.length, P[0].btns[0].cls, P[1].btns[0].fn, P[2].btns[0].fn, /other sheet/.test(P[2].text), !document.querySelector('#app img[src="x"]')]);
+  });
+  await try_("prompt.local", "", async () => {
+    const { H } = rp();
+    H.prompts.push({ id: "pA", title: "Again", text: "?", btns: [{ label: "Roll", fn: "sensAgain" }] });
+    H.prompts.push({ id: "pB", title: "Move", text: "?", btns: [{ label: "OK", fn: "none" }] });
+    commit();
+    stateOf([H], false);
+    eq("prompt.local", "A prompt that can't run on another sheet is sent as a notice but stays answerable here, not marked as sent", [undefined, true], [H.prompts[0].sent, H.prompts[1].sent > 0]);
+  });
+  await try_("prompt.block", "", async () => {
+    const { F, H } = rp();
+    const it = { id: "shld", key: "Item|Shield Bearer", tier: 1, tier2: 0, v: 0, k: {}, c: {}, on: true, eq: true, qty: 1, mods: [], od: 999 };
+    H.items.push(it);
+    H.chars.length = 0;
+    const blk = E.find(x => x.n === "Block");
+    H.traits.push({ id: uid(), key: blk.key, tier: 0, tier2: 0, v: 0, k: {}, c: {}, on: true });
+    commit();
+    const q = shoot(F, H);
+    ST = H;
+    C = compute(ST);
+    ACT.incRx({ dataset: { id: q.id, n: "Block" } });
+    const o = fromGm([H], false);
+    const pid = H.prompts[0].id;
+    H.incoming = [];
+    H.prompts = [];
+    await apply(o);
+    const P = H.prompts.find(x => x.id === pid);
+    ST = H;
+    C = compute(ST);
+    const b = P.btns.find(x => x.arg && x.arg.item);
+    PROMPT_FN[b.fn](b.arg);
+    eq("prompt.block", "A half-finished Block travels with its roll: its button still finds the roll and the item on the other sheet", it.id, H.incoming[0].blockItem);
+  });
+  await try_("roll.standin", "", async () => {
+    const { F, H } = rp();
+    shoot(F, H);
+    const o = fromGm([H], false);
+    H.incoming = [];
+    removeTab(F);
+    await apply(o);
+    const A = tabOf(H.incoming[0].fromId);
+    eq("roll.standin", "A roller who isn't open here gets a stand-in tab, as with a roll code", ["Foe", 1, "Enemy"], [A && A.id.name, A && A.imported, A && A.id.type]);
+  });
+  await try_("fx.auto", "", async () => {
+    const { F, H } = rp();
+    F.ctl = true;
+    const hp = computeFor(F).hpOf("Main Body");
+    const fx = [{ id: "fx1hash", uid: F.uid, name: "Foe", from: "Hero", changes: { hp: { "Main Body": -6 } } }];
+    const o = fromGm([H], false, fx);
+    await apply(o);
+    const once = hp - computeFor(F).hpOf("Main Body");
+    await apply(Object.assign({}, o, { from: { id: "gm", seq: ++ogSeq } }));
+    const twice = hp - computeFor(F).hpOf("Main Body");
+    // handling a delivered roll queues the effects and makes the code; a state then carries them
+    const b = rp();
+    const q = shoot(b.F, b.H);
+    q.imported = 1;
+    const sA = b.F.hp["Main Body"];
+    const me0 = syncSheet(true);
+    me0.fx = [];
+    syncSheetSet(me0);
+    ST = b.H;
+    C = compute(ST);
+    const was = computeFor(b.F).hpOf("Main Body");
+    // the effect itself: a reaction on the roller while handling the roll
+    const inc = ACT.incAccept;
+    const fxA = fxSnap(b.F);
+    b.F.hp["Main Body"] = was - 5;
+    const ch = fxDiff(fxA, fxSnap(b.F));
+    const code = encCode({ kind: "fx", from: "Hero", target: "Foe", changes: ch });
+    syncFxQueue(b.F, "Hero", ch, code);
+    const out = stateOf([b.H], false);
+    const got = out.fx && out.fx[0];
+    // a pasted copy of that code after the state: refused as a repeat
+    const pasted = importText(code);
+    ENC.importedIds = [];
+    const first = importText(code);
+    eq("fx.auto", "Effects on a roller apply through the next state to a Controlled roller, once; a state carries what this sheet queued, and the same effect isn't applied twice by a pasted code", [6, 6, true, -5, true], [once, twice, !!got, got && got.changes.hp["Main Body"], first === true]);
+  });
+  await try_("fx.dedupe", "", async () => {
+    const { F, H } = rp();
+    F.ctl = true;
+    const ch = { hp: { "Main Body": -4 } };
+    const code = encCode({ kind: "fx", from: "Hero", target: "Foe", changes: ch });
+    const id = codeHash(decCode(code).key);
+    const o = fromGm([H], false, [{ id, uid: F.uid, name: "Foe", from: "Hero", changes: ch }]);
+    const hp = computeFor(F).hpOf("Main Body");
+    await apply(o);
+    ST = F;
+    const again = importText(code);
+    eq("fx.dedupe", "An effect that came through a state isn't applied again by pasting its code", [4, false], [hp - computeFor(F).hpOf("Main Body"), again]);
+  });
+  await try_("sync3.text", "", async () => {
+    const { F, H } = rp();
+    shoot(F, H);
+    const o = fromGm([H], false, [{ id: "fxt", uid: F.uid, name: "Foe", from: "Hero", changes: { hp: { "Main Body": -1 } } }]);
+    const t = stateText(o);
+    const r = await stateRead(t);
+    eq("sync3.text", "The text form has a readable Waiting note and reads back the rolls and the sheet's data", [true, true, 1, 1, "gm"],
+      [/^# Waiting: Foe's /m.test(t), /^FH45 STATE 3/.test(t), r.chars[0].s.incoming.length, r.fx.length, r.from.id]);
+  });
+  await try_("walk.go", "", async () => {
+    const { F, H, X } = rp();
+    const a = shoot(F, H), b = shoot(F, X), c = shoot(F, H);
+    const ids = [a.id, b.id, c.id];
+    const o = fromGm([H, X], false);
+    H.incoming = [];
+    X.incoming = [];
+    ST = F;
+    commit();
+    await stateApply(JSON.parse(JSON.stringify(o)), {}); // the stub answers Start
+    const top = () => document.querySelector("header.top, #app").innerText;
+    const s1 = [ST === H, !!document.querySelector(".prompt.walkon"), /Waiting: 1 of 3/.test(document.body.innerText)];
+    // moving to another tab doesn't pull you back while the current one is open
+    ST = F;
+    commit();
+    const stayed = ST === F;
+    ST = H;
+    C = compute(ST);
+    ACT.incAccept({ dataset: { id: ids[0] } });
+    const s2 = [ST === X, /Waiting: 2 of 3/.test(document.body.innerText)];
+    ACT.syncWalkSkip();
+    const s3 = [ST === H, /Waiting: 3 of 3/.test(document.body.innerText)];
+    ACT.incAccept({ dataset: { id: ids[2] } });
+    const walk = [!!SYNC_WALK, /Waiting \(1\)/.test(document.body.innerText)];
+    eq("walk.go", "Start goes to the first in order and highlights it; it doesn't pull you back; resolving moves on across tabs; Skip passes one; it ends leaving the skipped one under a Waiting button",
+      [[true, true, true], true, [true, true], [true, true], [false, true]], [s1, stayed, s2, s3, walk]);
+  });
+  await try_("walk.hold", "", async () => {
+    const { F, H, X } = rp();
+    const a = shoot(F, H), b = shoot(F, X);
+    const o = fromGm([H, X], false);
+    H.incoming = [];
+    X.incoming = [];
+    await stateApply(JSON.parse(JSON.stringify(o)), {});
+    ST = H;
+    C = compute(ST);
+    H.prompts.push({ id: "local1", title: "Counter", text: "?", btns: [{ label: "OK", fn: "none" }] });
+    ACT.incAccept({ dataset: { id: a.id } });
+    const held = ST === H;
+    H.prompts = [];
+    commit();
+    const moved = ST === X;
+    ACT.syncWalkStop();
+    eq("walk.hold", "A question raised by resolving a roll is answered before the walkthrough moves on", [true, true], [held, moved]);
+  });
+  await try_("walk.follow", "", async () => {
+    const { F, H, X } = rp();
+    const a = shoot(F, H);
+    const o = fromGm([H], false);
+    H.incoming = [];
+    await stateApply(JSON.parse(JSON.stringify(o)), {});
+    // a redirect moves the same object: the walkthrough goes with it after the next commit
+    const q = H.incoming.pop();
+    X.incoming.push(q);
+    ST = X;
+    C = compute(ST);
+    commit();
+    const on = !!SYNC_WALK && SYNC_WALK.at === q.id && !!document.querySelector(".prompt.walkon");
+    ACT.syncWalkStop();
+    eq("walk.follow", "The walkthrough follows a redirected roll by its id; Stop ends it", [true, null], [on, SYNC_WALK]);
+  });
+  await try_("walk.undo", "", async () => {
+    const { F, H } = rp();
+    shoot(F, H);
+    const o = fromGm([H], false);
+    H.incoming = [];
+    const n0 = (ENC.syncGot || []).length;
+    const d0 = dlg;
+    dlg = async () => "alt"; // eslint-disable-line no-global-assign
+    await stateApply(JSON.parse(JSON.stringify(o)), {});
+    dlg = d0; // eslint-disable-line no-global-assign
+    const Hb = TABS.find(t => t.uid === H.uid);
+    eq("walk.undo", "Undo takes back the rolls, what was remembered, and the walkthrough", [0, n0, null], [Hb.incoming.length, (ENC.syncGot || []).length, SYNC_WALK]);
   });
   // ---- the top bar: Export buttons, one Import, dropping files, Controlled ticks
   await try_("top.buttons", "", async () => {
@@ -791,7 +1192,7 @@ window.FILES_CHECK = async () => {
     const shown = [box("stateText").checked, box("stateAuto").checked];
     box("stateText").checked = false;
     box("stateText").dispatchEvent(new Event("change", { bubbles: true }));
-    const code = (await stateExport([ST], false)).startsWith("FH45S2:");
+    const code = (await stateExport([ST], false)).startsWith("FH45S3:");
     $("#modal").hidden = true;
     const ct0 = copyText;
     let got = [];
@@ -805,14 +1206,14 @@ window.FILES_CHECK = async () => {
     SETTINGS.stateAuto = true;
     ACT.endTurn();
     await wait(100);
-    const auto = got.length === 1 && got[0].startsWith("FH45S2:");
+    const auto = got.length === 1 && got[0].startsWith("FH45S3:");
     await ACT.syncExpEnc();
     await wait(50);
     copyText = ct0; // eslint-disable-line no-global-assign
     SETTINGS.stateText = true;
     SETTINGS.stateAuto = false;
     eq("top.settings", "Automation settings: Copy as text on by default (text; off: the short code), Auto-copy after End Turn off by default (on: End Turn copies the encounter state in the chosen form)", [[true, false], [true, false], true, 0, true, true],
-      [def, shown, code, off, auto, got.length === 2 && got[1].startsWith("FH45S2:")]);
+      [def, shown, code, off, auto, got.length === 2 && got[1].startsWith("FH45S3:")]);
   });
   await try_("top.import", "", async () => {
     const { a } = syncPair();

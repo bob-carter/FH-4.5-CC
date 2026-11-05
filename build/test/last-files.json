@@ -37,8 +37,8 @@
  {
   "id": "safe.enc",
   "rule": "An encounter file's groups keep only its own characters, and distances only between its own groups",
-  "expect": "[[\"x9w9xhi\"],[\"gx|gy\"],true]",
-  "got": "[[\"x9w9xhi\"],[\"gx|gy\"],true]",
+  "expect": "[[\"99z93ji\"],[\"gx|gy\"],true]",
+  "got": "[[\"99z93ji\"],[\"gx|gy\"],true]",
   "pass": true
  },
  {
@@ -72,8 +72,8 @@
  {
   "id": "text.import",
   "rule": "Import… / Paste a sheet read a Text Sheet into the Compendium and a new tab, keeping its UID",
-  "expect": "[true,\"mlq6mr8\",\"Quick Strike\"]",
-  "got": "[true,\"mlq6mr8\",\"Quick Strike\"]",
+  "expect": "[true,\"ebn0alr\",\"Quick Strike\"]",
+  "got": "[true,\"ebn0alr\",\"Quick Strike\"]",
   "pass": true
  },
  {
@@ -93,8 +93,8 @@
  {
   "id": "card.cover",
   "rule": "A card with no picture: a PNG of the Text Sheet (900 px wide) with the character's .json inside, read back the same",
-  "expect": "[true,900,\"guoq05r\",\"# Fallen Heroine 4.5 CC · character sheet · v0.6.9.0\\n# Lines and text after \\\"#\\\" are notes only; Import ignores them.\\n\\n[Identity]\\nName: Card\\nType: Heroine\\nGenitals: Pussy\\nUID: guoq05r                                # keeps this the same character when imported again\\n\\n[Level]\\nLevel: 1                                    # EP needed for the next: 100\\nEP: 0\\n\\n[Status]                                    # current/max\\nHP: Head 20/20, Main Body 100/100, Left Arm 20/20, Right Arm 20/20, Left Leg 20/20, Right Leg 20/20  # total 200/200\\nMM: 1000/1000                               # MR +20 per post\\nSP: 20/20\\nAP: 2/2\\nPP: 0                                       # Sensitivity d10\\nCorruption: 0 added, 0 spent                # Corruption -20 (Blessed)\\n\\n# Rolls: ATT +0 d100 · GRA +0 d100 · LEW +0 d10 · CUR +0 d10 · VIO +0 d10\\n#        EVA +0 d100 · ESC +0 d100 · STR +0 d100 · RES +0 d100\\n# Damage: BPD 2 · EPD 0 · Weight 0 / 1\\n\\n[Characteristics]\\n\\n[Traits]                                    # TP 1 / 2\\n- Quick Strike                              # Physical · Technique\\n\\n[Items]                                     # Weight 0 / 1\\n\\n[Clothing]                                  # Max Total CD 0\\n\\n[Penetration]\\nOral 0, Ass 0, Pussy 0, Cock 0, Nipples 0\\n\\n[Text]\\n\"]",
-  "got": "[true,900,\"guoq05r\",\"# Fallen Heroine 4.5 CC · character sheet · v0.6.9.0\\n# Lines and text after \\\"#\\\" are notes only; Import ignores them.\\n\\n[Identity]\\nName: Card\\nType: Heroine\\nGenitals: Pussy\\nUID: guoq05r                                # keeps this the same character when imported again\\n\\n[Level]\\nLevel: 1                                    # EP needed for the next: 100\\nEP: 0\\n\\n[Status]                                    # current/max\\nHP: Head 20/20, Main Body 100/100, Left Arm 20/20, Right Arm 20/20, Left Leg 20/20, Right Leg 20/20  # total 200/200\\nMM: 1000/1000                               # MR +20 per post\\nSP: 20/20\\nAP: 2/2\\nPP: 0                                       # Sensitivity d10\\nCorruption: 0 added, 0 spent                # Corruption -20 (Blessed)\\n\\n# Rolls: ATT +0 d100 · GRA +0 d100 · LEW +0 d10 · CUR +0 d10 · VIO +0 d10\\n#        EVA +0 d100 · ESC +0 d100 · STR +0 d100 · RES +0 d100\\n# Damage: BPD 2 · EPD 0 · Weight 0 / 1\\n\\n[Characteristics]\\n\\n[Traits]                                    # TP 1 / 2\\n- Quick Strike                              # Physical · Technique\\n\\n[Items]                                     # Weight 0 / 1\\n\\n[Clothing]                                  # Max Total CD 0\\n\\n[Penetration]\\nOral 0, Ass 0, Pussy 0, Cock 0, Nipples 0\\n\\n[Text]\\n\"]",
+  "expect": "[true,900,\"ftqp5cb\",\"# Fallen Heroine 4.5 CC · character sheet · v0.6.3.0\\n# Lines and text after \\\"#\\\" are notes only; Import ignores them.\\n\\n[Identity]\\nName: Card\\nType: Heroine\\nGenitals: Pussy\\nUID: ftqp5cb                                # keeps this the same character when imported again\\n\\n[Level]\\nLevel: 1                                    # EP needed for the next: 100\\nEP: 0\\n\\n[Status]                                    # current/max\\nHP: Head 20/20, Main Body 100/100, Left Arm 20/20, Right Arm 20/20, Left Leg 20/20, Right Leg 20/20  # total 200/200\\nMM: 1000/1000                               # MR +20 per post\\nSP: 20/20\\nAP: 2/2\\nPP: 0                                       # Sensitivity d10\\nCorruption: 0 added, 0 spent                # Corruption -20 (Blessed)\\n\\n# Rolls: ATT +0 d100 · GRA +0 d100 · LEW +0 d10 · CUR +0 d10 · VIO +0 d10\\n#        EVA +0 d100 · ESC +0 d100 · STR +0 d100 · RES +0 d100\\n# Damage: BPD 2 · EPD 0 · Weight 0 / 1\\n\\n[Characteristics]\\n\\n[Traits]                                    # TP 1 / 2\\n- Quick Strike                              # Physical · Technique\\n\\n[Items]                                     # Weight 0 / 1\\n\\n[Clothing]                                  # Max Total CD 0\\n\\n[Penetration]\\nOral 0, Ass 0, Pussy 0, Cock 0, Nipples 0\\n\\n[Text]\\n\"]",
+  "got": "[true,900,\"ftqp5cb\",\"# Fallen Heroine 4.5 CC · character sheet · v0.6.3.0\\n# Lines and text after \\\"#\\\" are notes only; Import ignores them.\\n\\n[Identity]\\nName: Card\\nType: Heroine\\nGenitals: Pussy\\nUID: ftqp5cb                                # keeps this the same character when imported again\\n\\n[Level]\\nLevel: 1                                    # EP needed for the next: 100\\nEP: 0\\n\\n[Status]                                    # current/max\\nHP: Head 20/20, Main Body 100/100, Left Arm 20/20, Right Arm 20/20, Left Leg 20/20, Right Leg 20/20  # total 200/200\\nMM: 1000/1000                               # MR +20 per post\\nSP: 20/20\\nAP: 2/2\\nPP: 0                                       # Sensitivity d10\\nCorruption: 0 added, 0 spent                # Corruption -20 (Blessed)\\n\\n# Rolls: ATT +0 d100 · GRA +0 d100 · LEW +0 d10 · CUR +0 d10 · VIO +0 d10\\n#        EVA +0 d100 · ESC +0 d100 · STR +0 d100 · RES +0 d100\\n# Damage: BPD 2 · EPD 0 · Weight 0 / 1\\n\\n[Characteristics]\\n\\n[Traits]                                    # TP 1 / 2\\n- Quick Strike                              # Physical · Technique\\n\\n[Items]                                     # Weight 0 / 1\\n\\n[Clothing]                                  # Max Total CD 0\\n\\n[Penetration]\\nOral 0, Ass 0, Pussy 0, Cock 0, Nipples 0\\n\\n[Text]\\n\"]",
   "pass": true
  },
  {
@@ -162,7 +162,7 @@
  },
  {
   "id": "sync.code",
-  "rule": "A state code (FH45S2:…) brings the other sheet's characters to the same HP, resources, statuses, effects, clothing, items and penetration; builds untouched",
+  "rule": "A state code (FH45S3:…) brings the other sheet's characters to the same HP, resources, statuses, effects, clothing, items and penetration; builds untouched",
   "expect": "[true,true,true,true,2]",
   "got": "[true,true,true,true,2]",
   "pass": true
@@ -240,8 +240,8 @@
  {
   "id": "sync.form",
   "rule": "A transformation comes across: the state names the active State only (no stored build) and the receiving sheet switches to it, keeping the other State stored",
-  "expect": "[[\"base\",[\"Bralette\",\"Hipster Panties\",\"Sweater\",\"Skinny Pants\"],true,true],\"gu8lujd\",true,true,\"{\\\"active\\\":\\\"gu8lujd\\\",\\\"name\\\":\\\"Magical Girl\\\"}\"]",
-  "got": "[[\"base\",[\"Bralette\",\"Hipster Panties\",\"Sweater\",\"Skinny Pants\"],true,true],\"gu8lujd\",true,true,\"{\\\"active\\\":\\\"gu8lujd\\\",\\\"name\\\":\\\"Magical Girl\\\"}\"]",
+  "expect": "[[\"base\",[\"Bralette\",\"Hipster Panties\",\"Sweater\",\"Skinny Pants\"],true,true],\"7r7vpsx\",true,true,\"{\\\"active\\\":\\\"7r7vpsx\\\",\\\"name\\\":\\\"Magical Girl\\\"}\"]",
+  "got": "[[\"base\",[\"Bralette\",\"Hipster Panties\",\"Sweater\",\"Skinny Pants\"],true,true],\"7r7vpsx\",true,true,\"{\\\"active\\\":\\\"7r7vpsx\\\",\\\"name\\\":\\\"Magical Girl\\\"}\"]",
   "pass": true
  },
  {
@@ -260,9 +260,156 @@
  },
  {
   "id": "sync.size",
-  "rule": "The sample encounter (nine characters) at full strength has a code that fits one 2,000-character chat message (1346)",
+  "rule": "The sample encounter (nine characters) at full strength has a code that fits one 2,000-character chat message (658)",
   "expect": "true",
   "got": "true",
+  "pass": true
+ },
+ {
+  "id": "sync3.trim",
+  "rule": "Format 3 leaves out the sheet's name and empty values, says once that everyone is in battle, and sends unchanged item and clothing lists as fingerprints; its code has no timestamp",
+  "expect": "[false,false,1,false,true,false,false,true]",
+  "got": "[false,false,1,false,true,false,false,true]",
+  "pass": true
+ },
+ {
+  "id": "sync3.fp",
+  "rule": "A fingerprint keeps the sheet's own list when it matches and warns when it doesn't; a changed list goes in full, also after changing back; the setting always sends it in full",
+  "expect": "[true,\"\",1,true,2,true,true,true]",
+  "got": "[true,\"\",1,true,2,true,true,true]",
+  "pass": true
+ },
+ {
+  "id": "sync3.v2",
+  "rule": "Codes and text from format 2 still read and apply",
+  "expect": "[9,11]",
+  "got": "[9,11]",
+  "pass": true
+ },
+ {
+  "id": "sync3.log",
+  "rule": "Applying a state writes what changed to each character's Action Log, and notes a Controlled character kept its own",
+  "expect": "[\"State applied\",true,true,true,\"State received (Controlled: state kept)\"]",
+  "got": "[\"State applied\",true,true,true,\"State received (Controlled: state kept)\"]",
+  "pass": true
+ },
+ {
+  "id": "roll.deliver",
+  "rule": "A roll comes across with its id, on a Controlled character too (whose own state is kept), ready to answer and marked as delivered",
+  "expect": "[33,\"mreljso\",1,1,true,\"o8ddk39\"]",
+  "got": "[33,\"mreljso\",1,1,true,\"o8ddk39\"]",
+  "pass": true
+ },
+ {
+  "id": "roll.ctlOut",
+  "rule": "A character Controlled on the sending sheet keeps its waiting rolls out of the export; the setting turns them off altogether; a sent roll drops its empty fields and is tagged",
+  "expect": "[false,true,false,true,false,false,true]",
+  "got": "[false,true,false,true,false,false,true]",
+  "pass": true
+ },
+ {
+  "id": "roll.once",
+  "rule": "A roll arrives once, and one already answered doesn't come back when the sender exports again",
+  "expect": "[1,1,0,0]",
+  "got": "[1,1,0,0]",
+  "pass": true
+ },
+ {
+  "id": "roll.clear",
+  "rule": "A roll this sheet sent clears only once the other sheet has seen that state and no longer lists it; one it never sent, or on a Controlled character, stays; one delivered by that sheet clears when it stops listing it",
+  "expect": "[1,0,1,1,1,0]",
+  "got": "[1,0,1,1,1,0]",
+  "pass": true
+ },
+ {
+  "id": "roll.redirect",
+  "rule": "The same roll on a different character (a Protector redirect) still arrives",
+  "expect": "\"m77jcz5\"",
+  "got": "\"m77jcz5\"",
+  "pass": true
+ },
+ {
+  "id": "roll.order",
+  "rule": "Rolls and prompts across characters come in the order they happened",
+  "expect": "[\"qhuwr6v\",\"dwf527c\",\"uom2dt9\",\"pr1\"]",
+  "got": "[\"qhuwr6v\",\"dwf527c\",\"uom2dt9\",\"pr1\"]",
+  "pass": true
+ },
+ {
+  "id": "roll.clean",
+  "rule": "What arrives is cleaned: numbers stay numbers, a bad id is dropped, a button's class is limited, and a button this sheet shouldn't run becomes a plain notice",
+  "expect": "[1,0,9,3,null,\"none\",\"none\",true,true]",
+  "got": "[1,0,9,3,null,\"none\",\"none\",true,true]",
+  "pass": true
+ },
+ {
+  "id": "prompt.local",
+  "rule": "A prompt that can't run on another sheet is sent as a notice but stays answerable here, not marked as sent",
+  "expect": "[null,true]",
+  "got": "[null,true]",
+  "pass": true
+ },
+ {
+  "id": "prompt.block",
+  "rule": "A half-finished Block travels with its roll: its button still finds the roll and the item on the other sheet",
+  "expect": "\"shld\"",
+  "got": "\"shld\"",
+  "pass": true
+ },
+ {
+  "id": "roll.standin",
+  "rule": "A roller who isn't open here gets a stand-in tab, as with a roll code",
+  "expect": "[\"Foe\",1,\"Enemy\"]",
+  "got": "[\"Foe\",1,\"Enemy\"]",
+  "pass": true
+ },
+ {
+  "id": "fx.auto",
+  "rule": "Effects on a roller apply through the next state to a Controlled roller, once; a state carries what this sheet queued, and the same effect isn't applied twice by a pasted code",
+  "expect": "[6,6,true,-5,true]",
+  "got": "[6,6,true,-5,true]",
+  "pass": true
+ },
+ {
+  "id": "fx.dedupe",
+  "rule": "An effect that came through a state isn't applied again by pasting its code",
+  "expect": "[4,false]",
+  "got": "[4,false]",
+  "pass": true
+ },
+ {
+  "id": "sync3.text",
+  "rule": "The text form has a readable Waiting note and reads back the rolls and the sheet's data",
+  "expect": "[true,true,1,1,\"gm\"]",
+  "got": "[true,true,1,1,\"gm\"]",
+  "pass": true
+ },
+ {
+  "id": "walk.go",
+  "rule": "Start goes to the first in order and highlights it; it doesn't pull you back; resolving moves on across tabs; Skip passes one; it ends leaving the skipped one under a Waiting button",
+  "expect": "[[true,true,true],true,[true,true],[true,true],[false,true]]",
+  "got": "[[true,true,true],true,[true,true],[true,true],[false,true]]",
+  "pass": true
+ },
+ {
+  "id": "walk.hold",
+  "rule": "A question raised by resolving a roll is answered before the walkthrough moves on",
+  "expect": "[true,true]",
+  "got": "[true,true]",
+  "pass": true
+ },
+ {
+  "id": "walk.follow",
+  "rule": "The walkthrough follows a redirected roll by its id; Stop ends it",
+  "expect": "[true,null]",
+  "got": "[true,null]",
+  "pass": true
+ },
+ {
+  "id": "walk.undo",
+  "rule": "Undo takes back the rolls, what was remembered, and the walkthrough",
+  "expect": "[0,0,null]",
+  "got": "[0,0,null]",
   "pass": true
  },
  {

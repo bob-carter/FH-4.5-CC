@@ -1731,9 +1731,10 @@ const COMP_ACT = {
 };
 
 // ======================= STATE SYNC =======================
-// (IMPORT-EXPORT-PROPOSAL.md part 4) Several sheets kept in step by copy and paste: a state carries what is happening now (HP,
-// resources, clothing, statuses, effects, items held or dropped, penetration, the encounter's groups, piles, traps, bonds …), never a
-// build. Two forms of the same data: readable text ("FH45 STATE 2 …") and a short code ("FH45S2:" + deflated JSON, base64url).
+// (IMPORT-EXPORT-PROPOSAL.md part 4, ROLL-SYNC-PROPOSAL.md) Several sheets kept in step by copy and paste: a state carries what is happening
+// now (HP, resources, clothing, statuses, effects, items held or dropped, penetration, the encounter's groups, piles, traps, bonds, unresolved
+// rolls and prompts, effects on a roller …), never a build. Two forms of the same data: readable text ("FH45 STATE 3 …") and a short code
+// ("FH45S3:" + deflated JSON, base64url). Format 2 is still read.
 // Applying is automatic: characters are matched by uid (then by a name only one open tab has); a Controlled tab ignores it; no
 // battle hooks run (the sender's sheet already ran them); a note offers Undo. A state older than one already applied from the same
 // sheet asks first. Characters that aren't open are looked up in the Compendium, or the player is asked to import them.
@@ -1795,6 +1796,7 @@ const syncCalc = st => {
   }
 };
 const syncBlank = v => v === 0 || v === false || v === "" || v == null || tsSame(v, []) || tsSame(v, {});
+const syncEmpty = v => syncBlank(v) || (!!v && typeof v === "object" && Object.values(v).every(syncEmpty));
 const syncRes = c => ({ mm: c.stats.MM, sp: c.stats.SP, ap: c.stats.AP, hair: c.stats.HAIRMM | 0 });
 // ids written somewhere else (an item stored in a piece, a pile, a hold on another tab): those entries must keep theirs
 function syncRefs(list) {
@@ -1911,7 +1913,7 @@ function charState(st, ref) {
     if ((window.CUR_LIFE || {})[k] === "scratch") continue;
     if (k in R) {
       if (v !== R[k]) cur[k] = v;
-    } else if (!tsSame(v, D.cur[k]) && !(D.cur[k] === undefined && syncBlank(v))) cur[k] = v;
+    } else if (!tsSame(v, D.cur[k]) && !(D.cur[k] === undefined && syncEmpty(v))) cur[k] = v;
   }
   if (Object.keys(cur).length) o.cur = JSON.parse(JSON.stringify(cur));
   if ((st.items || []).length) o.items = st.items.map(i => itemPack(i, ref));
@@ -1920,25 +1922,166 @@ function charState(st, ref) {
     o.forms = { active: st.forms.active, name: formName(st) };
   return o;
 }
-// the encounter without its empty lists; which roll codes a sheet has imported stays on that sheet
+// the encounter without its empty lists; which codes and rolls a sheet has received stays on that sheet
+const ENC_LOCAL = ["importedIds", "syncGot", "syncN"];
 function encState() {
   const o = {};
   for (const k of Object.keys(ENC))
-    if (k !== "importedIds" && (k === "groups" || !syncBlank(ENC[k]))) o[k] = JSON.parse(JSON.stringify(ENC[k]));
+    if (!ENC_LOCAL.includes(k) && (k === "groups" || !syncBlank(ENC[k]))) o[k] = JSON.parse(JSON.stringify(ENC[k]));
   return o;
 }
-// the state of a list of characters (and the encounter): {v, at, from: {id, name, seq}, chars: [{uid, name, s}], enc}
+// ---- item and clothing fingerprints. Each sheet remembers a character's lists as they first opened there; while they haven't changed, a state
+// sends a short fingerprint and the other sheet (which opened the same character) keeps its own. Once changed they go in full from then on.
+const SYNC_BASE_KEY = "fh45cc.base";
+let SYNC_BASE = null;
+const syncBaseAll = () => {
+  if (!SYNC_BASE) {
+    try {
+      SYNC_BASE = JSON.parse(localStorage.getItem(SYNC_BASE_KEY) || "{}") || {};
+    } catch (e) {
+      SYNC_BASE = {};
+    }
+  }
+  return SYNC_BASE;
+};
+const syncBaseSave = () => {
+  const B = syncBaseAll(),
+    K = Object.keys(B);
+  if (K.length > 300) K.slice(0, K.length - 300).forEach(k => delete B[k]);
+  try {
+    localStorage.setItem(SYNC_BASE_KEY, JSON.stringify(B));
+  } catch (e) {}
+};
+const syncCanon = v =>
+  Array.isArray(v)
+    ? v.map(syncCanon)
+    : v && typeof v === "object"
+      ? Object.fromEntries(
+          Object.keys(v)
+            .sort()
+            .map(k => [k, syncCanon(v[k])])
+        )
+      : v;
+function syncHash(v) {
+  const t = JSON.stringify(syncCanon(v));
+  let h = 0x811c9dc5;
+  for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 0x01000193);
+  return (h >>> 0).toString(36);
+}
+const syncNoRef = () => false;
+const syncItemsHash = st => syncHash((st.items || []).map(i => itemPack(i, syncNoRef)));
+const syncClothHash = st => syncHash((st.clothes || []).map(x => clothPack(x, syncNoRef)));
+function syncBaseOf(st) {
+  const B = syncBaseAll(),
+    id = TAB_ID(st);
+  if (!B[id]) {
+    B[id] = { i: syncItemsHash(st), c: syncClothHash(st) };
+    syncBaseSave();
+  }
+  return B[id];
+}
+// the order rolls and prompts appeared in, across every character (kept in memory: a reload falls back to tab order). commit() calls this
+const SYNC_ORD = new WeakMap();
+let SYNC_ORD_N = 0;
+function syncMark(st) {
+  syncBaseOf(st);
+  for (const L of [st.incoming, st.prompts])
+    for (const q of L || []) if (!SYNC_ORD.has(q)) SYNC_ORD.set(q, ++SYNC_ORD_N);
+}
+// prompt actions that reuse a roll this state doesn't carry (ST.roll's zone and source, the last action): they arrive as a notice
+const SYNC_PROMPT_LOCAL = new Set(["sensAgain", "sensThree", "slothRepeat"]);
+const syncPromptOk = fn => Object.prototype.hasOwnProperty.call(PROMPT_FN, fn) && !SYNC_PROMPT_LOCAL.has(fn);
+const syncPromptMoves = q => (q.btns || []).every(b => syncPromptOk(b.fn));
+const SYNC_NO_SEND = ["sent", "synced", "syncN", "via", "imported"];
+function syncPack(q) {
+  const o = { n: SYNC_ORD.get(q) | 0 };
+  for (const k of Object.keys(q)) {
+    const v = q[k];
+    if (SYNC_NO_SEND.includes(k) || v === null || v === undefined || v === false || v === "") continue;
+    if (typeof v === "object" && !Object.keys(v).length) continue;
+    o[k] = v;
+  }
+  return JSON.parse(JSON.stringify(o));
+}
+function syncGotAdd(key) {
+  const G = (ENC.syncGot = ENC.syncGot || []);
+  if (!G.includes(key)) G.push(key);
+  if (G.length > 500) G.splice(0, G.length - 500);
+}
+const syncGotHas = key => (ENC.syncGot || []).includes(key);
+// the state of a list of characters (and the encounter): {v, at, from: {id, seq}, chars: [{uid, name, s}], enc, b: everyone in battle,
+// rolls: it says what is waiting (s.incoming, s.prompts), saw: the states its sheet has applied, fx: effects on rollers}
 function stateOf(list, withEnc) {
   const me = syncSheet(true);
   me.seq++;
-  syncSheetSet(me);
-  const ref = syncRefs(list);
+  const ref = syncRefs(list),
+    rolls = SETTINGS.stateRolls !== false;
+  list.forEach(syncMark);
   const o = {
-    v: 2,
+    v: 3,
     at: Date.now(),
-    from: { id: me.id, name: tabName(ST) + "'s sheet", seq: me.seq },
-    chars: list.map(st => ({ uid: st.uid, name: st.id.name, s: charState(st, ref) }))
+    from: { id: me.id, seq: me.seq },
+    chars: list.map(st => {
+      const s = charState(st, ref);
+      if (SETTINGS.stateFull !== true) {
+        const b = syncBaseOf(st);
+        if (s.items) {
+          const h = syncItemsHash(st);
+          if (h === b.i && !b.di) {
+            delete s.items;
+            s.ih = h;
+          } else if (!b.di) {
+            b.di = 1;
+            syncBaseSave();
+          }
+        }
+        if (s.clothes) {
+          const h = syncClothHash(st);
+          if (h === b.c && !b.dc) {
+            delete s.clothes;
+            s.ch = h;
+          } else if (!b.dc) {
+            b.dc = 1;
+            syncBaseSave();
+          }
+        }
+      }
+      if (rolls && !st.ctl) {
+        // a prompt that can't run elsewhere stays answerable here too, so it isn't marked as sent
+        const send = (L, stamp) =>
+          (L || []).map(q => {
+            if (stamp(q)) {
+              q.sent = me.seq;
+              syncGotAdd(q.id + "@" + st.uid);
+            }
+            return syncPack(q);
+          });
+        if ((st.incoming || []).length) s.incoming = send(st.incoming, () => true);
+        if ((st.prompts || []).length) s.prompts = send(st.prompts, syncPromptMoves);
+      }
+      return { uid: st.uid, name: st.id.name, s };
+    })
   };
+  if (list.length && list.every(st => st.cur && st.cur.inBattle)) {
+    o.b = 1;
+    o.chars.forEach(ch => {
+      if (ch.s.cur) {
+        delete ch.s.cur.inBattle;
+        if (!Object.keys(ch.s.cur).length) delete ch.s.cur;
+      }
+    });
+  }
+  if (rolls) {
+    o.rolls = 1;
+    if (Object.keys(me.seen).length) o.saw = me.seen;
+    if ((me.fx || []).length) {
+      me.fx.forEach(f => {
+        if (!f.sent) f.sent = me.seq;
+      });
+      o.fx = me.fx.map(({ id, uid, name, from, changes }) => ({ id, uid, name, from, changes }));
+    }
+  }
+  syncSheetSet(me);
   if (withEnc) o.enc = encState();
   return o;
 }
@@ -1954,22 +2097,36 @@ const syncUnB64 = s => {
   return u;
 };
 async function stateCode(o) {
-  return "FH45S2:" + syncB64(await deflateBytes(new TextEncoder().encode(JSON.stringify(o))));
+  const c = Object.assign({}, o);
+  delete c.at; // the sequence number orders states; only the text form shows the time
+  return "FH45S3:" + syncB64(await deflateBytes(new TextEncoder().encode(JSON.stringify(c))));
 }
+// a roll or prompt as a note in the text form
+const syncWaitLine = q =>
+  q.btns
+    ? "Waiting: " + String(q.title || "a prompt")
+    : "Waiting: " +
+      String(q.from || "?") +
+      "'s " +
+      String(q.label || q.type) +
+      " " +
+      (q.total | 0) +
+      " at " +
+      String(q.part || q.zone || "?") +
+      (q.dmg ? ", " + (q.dmg | 0) + " damage" : "");
 // readable: the HP, resources and Status lines can be fixed by hand; everything else is in each Data line
 function stateText(o) {
   const L = [];
   const when = new Date(o.at).toISOString().slice(0, 16).replace("T", " ");
   L.push(
-    "FH45 STATE 2 · " +
+    "FH45 STATE 3 · " +
       when +
-      " · from " +
-      o.from.name +
       " · " +
       o.chars.length +
       " character" +
       (o.chars.length === 1 ? "" : "s") +
       (o.enc ? " + the encounter" : "") +
+      (o.b ? " · in battle" : "") +
       " · #" +
       o.from.id +
       "." +
@@ -2037,10 +2194,18 @@ function stateText(o) {
       );
     const dropped = (s.items || []).filter(i => typeof i === "object" && i.dropped).map(i => itemName(i));
     if (dropped.length) L.push("# Dropped: " + dropped.join(", "));
+    (s.incoming || []).concat(s.prompts || []).forEach(q => L.push("# " + syncWaitLine(q).replace(/[\n#]/g, " ")));
     if (s.hp === undefined) delete s.hp;
     if (!Object.keys(s.cur).length) delete s.cur;
     if (Object.keys(s).length) L.push("Data: {= " + JSON.stringify(s) + "}");
   });
+  if (o.rolls || o.saw || o.fx) {
+    const x = {};
+    if (o.rolls) x.rolls = 1;
+    if (o.saw) x.saw = o.saw;
+    if (o.fx) x.fx = o.fx;
+    L.push("", "[Sheet]", "Data: {= " + JSON.stringify(x) + "}");
+  }
   if (o.enc) {
     L.push("", "[Encounter]");
     const gs = (o.enc.groups || []).map(
@@ -2064,7 +2229,7 @@ async function stateRead(t) {
   let o;
   if (/^(FH45S1:|FH45 STATE 1\b)/.test(t))
     throw new Error("it was made by an older version of the sheet: export it again");
-  if (t.startsWith("FH45S2:")) {
+  if (/^FH45S[23]:/.test(t)) {
     let raw;
     try {
       raw = await inflateCapped(syncUnB64(t.slice(7).replace(/\s+/g, "")), CARD_INFLATE_MAX);
@@ -2077,7 +2242,8 @@ async function stateRead(t) {
     const lines = t.replace(/\r\n?/g, "\n").split("\n");
     const m = /#([\w.:-]+)\.(\d+)\s*$/.exec(lines[0]);
     o = {
-      v: 2,
+      v: /^FH45 STATE 2\b/.test(lines[0]) ? 2 : 3,
+      b: /· in battle\b/.test(lines[0]) ? 1 : undefined,
       at: Date.now(),
       from: {
         id: m ? m[1] : "",
@@ -2087,7 +2253,8 @@ async function stateRead(t) {
       chars: []
     };
     let cur = null,
-      inEnc = false;
+      inEnc = false,
+      inSheet = false;
     for (const raw of lines.slice(1)) {
       const [line] = tsSplit(raw);
       const l = line.trim();
@@ -2096,13 +2263,19 @@ async function stateRead(t) {
       if ((k = /^@(.*?)\s+#([\w.:-]+)$/.exec(l))) {
         cur = { uid: k[2], name: k[1].trim(), s: {}, hp: null, res: {}, status: null };
         o.chars.push(cur);
-        inEnc = false;
+        inEnc = inSheet = false;
       } else if (/^\[Encounter\]$/i.test(l)) {
         inEnc = true;
+        inSheet = false;
+        cur = null;
+      } else if (/^\[Sheet\]$/i.test(l)) {
+        inSheet = true;
+        inEnc = false;
         cur = null;
       } else if ((k = /^Data:\s*(\{=.*\})$/.exec(l))) {
         const v = tsUnval(k[1]);
-        if (inEnc) o.enc = v;
+        if (inSheet) Object.assign(o, { rolls: v.rolls, saw: v.saw, fx: v.fx });
+        else if (inEnc) o.enc = v;
         else if (cur) cur.s = v;
       } else if (cur && (k = /^HP:\s*(.*)$/.exec(l))) {
         cur.hp = {};
@@ -2139,8 +2312,10 @@ async function stateRead(t) {
     o = readImport(JSON.stringify(o)).data;
   }
   if (!o || !Array.isArray(o.chars)) throw new Error("there are no characters in it");
+  if (o.b) o.chars.forEach(ch => (ch.s = ch.s || {}) && (ch.s.cur = Object.assign({ inBattle: true }, ch.s.cur)));
   return o;
 }
+const syncFromName = o => (o.from && o.from.name) || "another sheet";
 // one character brought to a state: their State first (their build comes with it), then every non-build field; whatever the state
 // leaves out is at full strength. No hooks run: the sender's sheet ran them. Returns a problem to report, or ""
 function stateApplyChar(st, s) {
@@ -2160,17 +2335,29 @@ function stateApplyChar(st, s) {
       formLoad(st, to);
     }
   }
-  const OWN = ["cur", "hp", "items", "clothes"];
+  const OWN = ["cur", "hp", "items", "clothes", "ih", "ch"];
   for (const k of Object.keys(st))
     if (!SYNC_BUILD.has(k) && !OWN.includes(k) && !(k in s))
       D[k] !== undefined ? (st[k] = JSON.parse(JSON.stringify(D[k]))) : delete st[k];
   for (const k of Object.keys(s)) if (!SYNC_BUILD.has(k) && !OWN.includes(k) && /^\w+$/.test(k)) st[k] = s[k];
   st.hp = s.hp && typeof s.hp === "object" ? s.hp : {};
-  {
+  // a fingerprint: the sender's list is as it first opened, and so should this sheet's be
+  const differs = what =>
+    (warn +=
+      (warn ? "\n" : "") +
+      tabName(st) +
+      ": " +
+      what +
+      ' here differ from that sheet\'s, so these were kept. For the full list, turn on "Send full item and clothing lists" on that sheet.');
+  if ("ih" in s) {
+    if (syncItemsHash(st) !== s.ih) differs("items");
+  } else {
     const old = (st.items || []).slice();
     st.items = (s.items || []).map(x => itemUnpack(x, old));
   }
-  {
+  if ("ch" in s) {
+    if (syncClothHash(st) !== s.ch) differs("clothes");
+  } else {
     const old = (st.clothes || []).slice();
     st.clothes = (s.clothes || []).map(x => clothUnpack(x, old));
   }
@@ -2193,6 +2380,141 @@ function syncOpenFromCompendium(n, want) {
   importGroup(ST);
   return ST;
 }
+// ---- a received state's rolls and prompts: cleaned like any import, added once, and cleared when their sender has finished with them
+function syncCleanRoll(q) {
+  if (!q || typeof q !== "object" || !q.id || !q.fromId || !IMPORT_TOKEN.test(q.id) || !IMPORT_TOKEN.test(q.fromId))
+    return null;
+  const p = Object.assign({}, q);
+  ["total", "dmg", "bstr", "pct"].forEach(k => {
+    if (k in p) p[k] = Number(p[k]) || 0;
+  });
+  ["label", "from", "part", "zone", "type"].forEach(k => {
+    if (k in p) p[k] = String(p[k]);
+  });
+  p.done = Array.isArray(p.done) ? p.done.map(String) : [];
+  p.tried = Array.isArray(p.tried) ? p.tried.map(String) : [];
+  p.t = Number(p.t) || Date.now();
+  delete p.n;
+  return p;
+}
+function syncCleanPrompt(q) {
+  if (!q || typeof q !== "object" || !q.id || !IMPORT_TOKEN.test(q.id) || !Array.isArray(q.btns)) return null;
+  const moves = q.btns.every(b => b && syncPromptOk(b.fn));
+  return {
+    id: q.id,
+    title: String(q.title || "Prompt"),
+    text: String(q.text || "") + (moves ? "" : " (Asked on the other sheet: its answer has to be given there.)"),
+    btns: moves
+      ? q.btns.map(b => {
+          const x = { label: String(b.label || "OK"), fn: b.fn };
+          if (b.arg !== undefined) x.arg = b.arg;
+          if (["primary", "alt"].includes(b.cls)) x.cls = b.cls;
+          return x;
+        })
+      : [{ label: "OK", fn: "none" }]
+  };
+}
+function syncDeliver(o, findTab, me) {
+  const rec = { rolls: 0, prompts: 0, by: new Map() };
+  if (!o.rolls) return rec;
+  const saw = (o.saw && o.saw[me.id]) | 0;
+  const fresh = [];
+  o.chars.forEach(ch => {
+    const t = findTab(ch);
+    if (!t) return;
+    const s = ch.s || {},
+      inc = Array.isArray(s.incoming) ? s.incoming : [],
+      pr = Array.isArray(s.prompts) ? s.prompts : [];
+    // what the sender has finished with goes, on a character this sheet doesn't answer for
+    if (!t.ctl) {
+      const listed = new Set(inc.concat(pr).map(q => q && q.id));
+      const gone = q => !listed.has(q.id) && ((q.sent && q.sent <= saw) || q.via === o.from.id);
+      t.incoming = (t.incoming || []).filter(q => !gone(q));
+      t.prompts = (t.prompts || []).filter(q => !gone(q));
+    }
+    const take = (L, clean, list) =>
+      L.forEach(q => {
+        const c = clean(q);
+        if (!c) return;
+        const key = c.id + "@" + t.uid;
+        if (syncGotHas(key) || (t[list] || []).some(x => x.id === c.id)) return;
+        syncGotAdd(key);
+        fresh.push({ t, list, c, n: Number(q.n) || 0 });
+      });
+    take(inc, syncCleanRoll, "incoming");
+    take(pr, syncCleanPrompt, "prompts");
+  });
+  fresh
+    .sort((a, b) => a.n - b.n)
+    .forEach(({ t, list, c }) => {
+      if (list === "incoming") {
+        const A = tabOf(c.fromId) || importSender({ from: c.from, type: c.fromEnemy ? "Enemy" : "Heroine" }, t);
+        c.fromId = TAB_ID(A);
+        c.from = tabName(A);
+        c.imported = 1;
+        rec.rolls++;
+      } else rec.prompts++;
+      c.synced = 1;
+      c.syncN = ENC.syncN = (ENC.syncN | 0) + 1;
+      c.via = o.from.id;
+      (t[list] = t[list] || []).push(c);
+      rec.by.set(tabName(t), (rec.by.get(tabName(t)) | 0) + 1);
+    });
+  // effects on a roller: the same code-hash memory as a pasted code, so neither applies twice
+  const seen = (ENC.importedIds = ENC.importedIds || []);
+  (Array.isArray(o.fx) ? o.fx : []).forEach(f => {
+    if (!f || !f.id || seen.includes(f.id) || typeof f.changes !== "object") return;
+    const t = findTab({ uid: f.uid, name: f.name });
+    if (!t) return;
+    seen.push(f.id);
+    if (seen.length > 200) seen.shift();
+    // a character this state replaced already shows it
+    if (!t.ctl && o.chars.some(ch => findTab(ch) === t)) return;
+    const txt = applyFx(t, { from: f.from, changes: f.changes });
+    t.log.unshift({ title: "Reactionary effects received", body: txt, turn: t.cur.turn, t: Date.now() });
+  });
+  // effects the other sheet has now seen need not be sent again
+  if ((me.fx || []).length) me.fx = me.fx.filter(f => !(f.sent && f.sent <= saw));
+  return rec;
+}
+// what a state changes on a character, for its Action Log
+function syncSum(t) {
+  const c = computeFor(t),
+    hp = {};
+  c.parts.forEach(p => (hp[p.n] = c.hpOf(p.n)));
+  return {
+    hp,
+    res: { Mana: t.cur.mm, SP: t.cur.sp, AP: t.cur.ap, PP: t.cur.pp },
+    status: (t.status || []).map(x => x.name),
+    temps: (t.temps || []).map(x => x.name),
+    bound: Object.keys(t.bound || {}).filter(p => t.bound[p]),
+    pen: JSON.stringify(t.pen || {}),
+    form: t.forms ? formName(t) : "",
+    items: syncItemsHash(t),
+    clothes: syncClothHash(t)
+  };
+}
+function syncSumDiff(a, b) {
+  const L = [];
+  Object.keys(b.hp).forEach(p => {
+    if (a.hp[p] !== b.hp[p]) L.push(p + " " + a.hp[p] + "→" + b.hp[p]);
+  });
+  Object.keys(b.res).forEach(k => {
+    if (a.res[k] !== b.res[k]) L.push(k + " " + (a.res[k] | 0) + "→" + (b.res[k] | 0));
+  });
+  const lists = (x, y, tag) => {
+    y.filter(n => !x.includes(n)).forEach(n => L.push("+" + n + tag));
+    x.filter(n => !y.includes(n)).forEach(n => L.push("−" + n + tag));
+  };
+  lists(a.status, b.status, "");
+  lists(a.temps, b.temps, "");
+  lists(a.bound, b.bound, " Bound");
+  if (a.pen !== b.pen) L.push("penetration changed");
+  if (a.form !== b.form) L.push("State: " + a.form + "→" + b.form);
+  if (a.items !== b.items) L.push("items changed");
+  if (a.clothes !== b.clothes) L.push("clothing changed");
+  return L;
+}
 async function stateApply(o, opts) {
   opts = opts || {};
   const me = syncSheet(true);
@@ -2203,12 +2525,12 @@ async function stateApply(o, opts) {
       ? "This state (number " +
         o.from.seq +
         " from " +
-        o.from.name +
+        syncFromName(o) +
         ") has already been applied. Applying it again puts these characters back to how it left them."
       : "This state (number " +
         o.from.seq +
         " from " +
-        o.from.name +
+        syncFromName(o) +
         ") is older than one already applied from that sheet (number " +
         seen0 +
         "). Applying it would put things back to how they were then.";
@@ -2255,7 +2577,9 @@ async function stateApply(o, opts) {
   const done = [],
     kept = [],
     gone = [],
-    warns = [];
+    warns = [],
+    before = new Map(TABS.map(t => [t, syncSum(t)])),
+    groups0 = JSON.stringify(ENC.groups || []);
   o.chars.forEach(ch => {
     const t = findTab(ch);
     if (!t) return gone.push(ch.name);
@@ -2276,30 +2600,72 @@ async function stateApply(o, opts) {
       const rest = g.members.filter(m => !placed.has(m));
       if (rest.length) E2.groups.push(Object.assign({}, g, { members: rest }));
     });
-    if (ENC.importedIds) E2.importedIds = ENC.importedIds;
+    ENC_LOCAL.forEach(k => {
+      if (ENC[k] !== undefined) E2[k] = ENC[k];
+    });
     ENC = E2;
     encNormalize();
+  }
+  const got = syncDeliver(o, findTab, me);
+  {
+    const stamp = "from " + syncFromName(o) + (o.from && o.from.seq ? " (state " + o.from.seq + ")" : ""),
+      when = Date.now();
+    const seenTabs = new Set();
+    o.chars.forEach(ch => {
+      const t = findTab(ch);
+      if (!t || seenTabs.has(t)) return;
+      seenTabs.add(t);
+      const a = before.get(t),
+        L = a ? syncSumDiff(a, syncSum(t)) : [],
+        n = got.by.get(tabName(t)) | 0;
+      if (n) L.push(n + (n === 1 ? " roll or prompt" : " rolls and prompts") + " received");
+      t.log.unshift({
+        title: t.ctl ? "State received (Controlled: state kept)" : "State applied",
+        body: stamp + ": " + (L.length ? L.join(", ") : "no change"),
+        turn: t.cur.turn,
+        t: when
+      });
+    });
+    if (o.enc && !opts.noEnc && JSON.stringify(ENC.groups || []) !== groups0)
+      ST.log.unshift({ title: "Positions updated", body: stamp, turn: ST.cur.turn, t: when });
   }
   if (o.from && o.from.id && o.from.id !== me.id) {
     me.seen[o.from.id] = Math.max(me.seen[o.from.id] | 0, o.from.seq | 0);
     syncSheetSet(me);
   }
+  if (SYNC_WALK && got.rolls + got.prompts) SYNC_WALK.total += got.rolls + got.prompts;
   commit();
-  if (opts.quiet) return { done, kept, gone };
+  if (opts.quiet) return { done, kept, gone, got };
+  const waiting = got.rolls + got.prompts;
   const msg = [
     "State from " +
-      (o.from && o.from.name ? o.from.name : "another sheet") +
+      syncFromName(o) +
       " applied" +
       (done.length ? ": " + done.join(", ") : ": no characters") +
       (o.enc && !opts.noEnc ? "; encounter positions" : "") +
       ".",
     kept.length ? "Kept (Controlled here): " + kept.join(", ") + "." : "",
     gone.length ? "Not found here: " + gone.join(", ") + "." : "",
-    warns.join("\n")
+    warns.join("\n"),
+    waiting
+      ? [
+          got.rolls ? got.rolls + (got.rolls === 1 ? " roll" : " rolls") : "",
+          got.prompts ? got.prompts + (got.prompts === 1 ? " prompt" : " prompts") : ""
+        ]
+          .filter(Boolean)
+          .join(" and ") +
+        (waiting === 1 ? " is" : " are") +
+        " waiting: " +
+        [...got.by].map(([n, c]) => n + " (" + c + ")").join(", ") +
+        "."
+      : ""
   ]
     .filter(Boolean)
     .join("\n");
-  if ((await dlg(msg, { ok: "OK", alt: "Undo" })) === "alt") {
+  const ans = await dlg(msg, waiting ? { ok: "Start", cancel: "Later", alt: "Undo" } : { ok: "OK", alt: "Undo" });
+  if (ans === true && waiting) syncWalkStart();
+  if (ans === "alt") {
+    SYNC_WALK = null;
     const S = JSON.parse(snap);
     TABS.length = 0;
     S.tabs.forEach(t => TABS.push(t));
@@ -2312,7 +2678,72 @@ async function stateApply(o, opts) {
     }
     commit();
   }
-  return { done, kept, gone };
+  return { done, kept, gone, got };
+}
+// ---- the walkthrough: what a state delivered, in the order it happened. It guides and locks nothing; it follows a roll by its id if it moves
+let SYNC_WALK = null;
+function syncWaiting() {
+  const L = [];
+  TABS.forEach(t =>
+    (t.incoming || []).concat(t.prompts || []).forEach(q => {
+      if (q.synced && !(SYNC_WALK && SYNC_WALK.skip.has(q.id))) L.push({ t, q });
+    })
+  );
+  return L.sort((a, b) => (a.q.syncN | 0) - (b.q.syncN | 0));
+}
+function syncWalkStart() {
+  SYNC_WALK = { skip: new Set(), total: 0, at: "" };
+  SYNC_WALK.total = syncWaiting().length;
+  syncWalkStep(true);
+}
+// after every commit; force: go to the current item even if the player has moved to another tab
+function syncWalkStep(force) {
+  const W = SYNC_WALK;
+  if (!W) return;
+  const L = syncWaiting();
+  if (!L.length) {
+    SYNC_WALK = null;
+    render();
+    showToast("Nothing left waiting");
+    return;
+  }
+  let cur = L.find(x => x.q.id === W.at);
+  if (!cur) {
+    // what it just resolved may have asked something here first (Counter Dodge …): that comes before moving on
+    if (W.at && !force && (ST.prompts || []).some(p => !p.synced)) return;
+    cur = L[0];
+    W.at = cur.q.id;
+    force = true;
+  }
+  if (force) {
+    ST = cur.t;
+    C = compute(ST);
+    openSec(ST, "s2");
+    render();
+  }
+  const el = document.querySelector('[data-id="' + cur.q.id + '"]'),
+    card = el && el.closest(".prompt");
+  if (card) {
+    card.classList.add("walkon");
+    if (force && card.scrollIntoView) card.scrollIntoView({ block: "center" });
+  }
+}
+function syncWalkBar() {
+  const n = syncWaiting().length;
+  if (SYNC_WALK)
+    return `<span class="walkbar">Waiting: ${Math.min(SYNC_WALK.total - n + 1, SYNC_WALK.total)} of ${SYNC_WALK.total} <button class="sm" data-a="syncWalkSkip" title="Leave this one for later and go to the next">Skip</button><button class="sm" data-a="syncWalkStop">Stop</button></span>`;
+  return n
+    ? `<button class="sm primary" data-a="syncWalkGo" title="Go through the rolls and prompts other sheets sent, in the order they happened">Waiting (${n})</button>`
+    : "";
+}
+// a roller's effects from handling a delivered roll, for the next state (the code stays too: the same code hash keeps it from applying twice)
+function syncFxQueue(A, from, changes, code) {
+  const d = decCode(code);
+  if (!d) return;
+  const me = syncSheet(false);
+  (me.fx = me.fx || []).push({ id: codeHash(d.key || ""), uid: TAB_ID(A), name: tabName(A), from, changes });
+  if (me.fx.length > 50) me.fx.shift();
+  syncSheetSet(me);
 }
 // after an import that followed a state's "Import…": the waiting characters get their part of it
 function syncPending() {
@@ -2345,9 +2776,22 @@ async function syncCopy(text, what) {
 }
 // the Controlled tick for a character (Encounter & Positions; the top bar)
 function ctlTick(st, label) {
-  return `<label class="inline ctltick" title="Controlled here: this character ignores states pasted from other sheets"><input type="checkbox" data-a="syncCtl" data-ev="change" data-id="${TAB_ID(st)}" ${st.ctl ? "checked" : ""}>${label || ""}</label>`;
+  return `<label class="inline ctltick" title="Controlled here: this character keeps its own state when another sheet's is pasted in, but still receives rolls and prompts aimed at it. Its own waiting rolls stay on this sheet"><input type="checkbox" data-a="syncCtl" data-ev="change" data-id="${TAB_ID(st)}" ${st.ctl ? "checked" : ""}>${label || ""}</label>`;
 }
 const SYNC_ACT = {
+  syncWalkGo() {
+    syncWalkStart();
+  },
+  syncWalkSkip() {
+    if (!SYNC_WALK) return;
+    SYNC_WALK.skip.add(SYNC_WALK.at);
+    SYNC_WALK.at = "";
+    syncWalkStep(true);
+  },
+  syncWalkStop() {
+    SYNC_WALK = null;
+    render();
+  },
   syncCtl(el) {
     const t = tabOf(el.dataset.id) || ST;
     t.ctl = !!el.checked;

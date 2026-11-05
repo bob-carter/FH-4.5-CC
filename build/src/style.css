@@ -434,3 +434,16 @@ body.dropping::after{content:"Drop to import";position:fixed;inset:12px;z-index:
 .pgroup .prow:has(>.ctltick){flex-wrap:wrap}
 .pgroup .prow>.ctltick{flex:0 0 auto}
 .pgroup .prow>.ctltick+b{flex:1 1 calc(100% - 32px);max-width:none;white-space:normal;overflow:visible}
+.walkbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--accent, #c9a227);
+  border-radius: 6px;
+  font-size: 12px;
+}
+.prompt.walkon {
+  outline: 2px solid var(--accent, #c9a227);
+  outline-offset: 2px;
+}

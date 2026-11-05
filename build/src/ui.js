@@ -105,7 +105,7 @@ function renderTop() {
   ${t !== "Enemy" ? `<span class="pill">Corruption <b>${C.corr}</b> (${C.stage})</span>` : ""}
   <span class="pill">Turn <b>${ST.cur.turn}</b></span>${ctlTick(ST, "Controlled")}
   <div class="toolbar">
-    <button class="sm" data-a="autoOpen" title="Choose what the sheet changes automatically">⚙ Automation</button><button class="sm" data-a="importOpen" title="Import a roll, a state, a Text Sheet or a character: paste it, or drop a file. Pasting anywhere on the sheet works too">⇩ Import</button><button class="sm" data-a="syncExpEnc" title="Copy every open character's current state and the encounter's positions, for the other sheets to paste in">⇧ Export Encounter State</button><button class="sm" data-a="syncExpChar" title="Copy this character's current state, for the other sheets to paste in">⇧ Export Character State</button><button class="sm" data-a="rewindOpen" title="Roll a character back to the end of one of their last 10 turns">⟲ Rewind</button>${(() => {
+    <button class="sm" data-a="autoOpen" title="Choose what the sheet changes automatically">⚙ Automation</button><button class="sm" data-a="importOpen" title="Import a roll, a state, a Text Sheet or a character: paste it, or drop a file. Pasting anywhere on the sheet works too">⇩ Import</button><button class="sm" data-a="syncExpEnc" title="Copy every open character's current state and the encounter's positions, for the other sheets to paste in">⇧ Export Encounter State</button><button class="sm" data-a="syncExpChar" title="Copy this character's current state, for the other sheets to paste in">⇧ Export Character State</button>${syncWalkBar()}<button class="sm" data-a="rewindOpen" title="Roll a character back to the end of one of their last 10 turns">⟲ Rewind</button>${(() => {
       const O = openOf(ST),
         allOpen = ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"].every(k => O[k]);
       return `<button class="sm" data-a="expand" data-v="${allOpen ? 0 : 1}" title="${allOpen ? "Collapse every section" : "Expand every section"}">${allOpen ? "Collapse all" : "Expand all"}</button>`;
@@ -674,7 +674,7 @@ function renderPrompts() {
   return ST.prompts
     .map(
       p =>
-        `<div class="prompt"><b>⚠ ${esc(p.title)}:</b> ${esc(p.text)}<div class="flex" style="margin-top:6px">${p.btns.map((b, i) => `<button class="sm ${b.cls || ""}" data-a="promptBtn" data-id="${p.id}" data-i="${i}">${esc(b.label)}</button>`).join("")}<button class="sm" data-a="promptDismiss" data-id="${p.id}">Dismiss</button></div></div>`
+        `<div class="prompt"><b>⚠ ${esc(p.title)}:</b> ${esc(p.text)}${p.sent ? ` <span class="muted small">Sent in state ${p.sent | 0}.</span>` : ""}<div class="flex" style="margin-top:6px">${p.btns.map((b, i) => `<button class="sm ${b.cls || ""}" data-a="promptBtn" data-id="${p.id}" data-i="${i}">${esc(b.label)}</button>`).join("")}<button class="sm" data-a="promptDismiss" data-id="${p.id}">Dismiss</button></div></div>`
     )
     .join("");
 }

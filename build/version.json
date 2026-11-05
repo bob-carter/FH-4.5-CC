@@ -1,9 +1,23 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.6.9.0",
+  "version": "0.6.3.0",
   "changelog": [
     {
-      "v": "0.6.9.0",
+      "v": "0.6.3.0",
+      "date": "2026-11-05",
+      "notes": [
+        "Export State buttons now send unresolved rolls and prompts. A character ticked Controlled keeps its waiting rolls on its own sheet, and still receives rolls aimed at it. Setting: Include unresolved rolls and prompts (on).",
+        "After importing, the summary says what is waiting and offers Start or Later. Start walks through the cards in the order they happened, across tabs, with Skip and Stop. Later leaves a Waiting button in the top bar. Later cards aren't locked.",
+        "An answered roll doesn't come back when the sender exports again, and a roll you sent clears once the other sheet has seen it and no longer lists it.",
+        "Effects on a roller from a reaction now go back in the next state and apply automatically to a Controlled roller, once. Pasting the code as well won't apply them twice.",
+        "Applying a state now writes to each character's Action Log what it changed.",
+        "Exports are much shorter: unchanged item and clothing lists are sent as a short fingerprint, empty values and the sheet's name are gone, and 'in battle' is said once. On the sample after one attack, text went from 4,395 to 1,794 characters and a code from 1,493 to 815. Setting: Send full item and clothing lists (off), for when another sheet says its lists differ.",
+        "State format 3. Format 2 codes and text still read.",
+        "Versions 0.6.3.0 to 0.6.9.0 are renamed 0.6.2.1 to 0.6.2.7."
+      ]
+    },
+    {
+      "v": "0.6.2.7",
       "date": "2026-11-05",
       "notes": [
         "Block to a Shield: Elemental Resistance, Immunity and similar effects now apply after the Shield, to what reaches the limb. The Shield takes the hit unreduced.",
@@ -11,14 +25,14 @@
       ]
     },
     {
-      "v": "0.6.8.0",
+      "v": "0.6.2.6",
       "date": "2026-11-05",
       "notes": [
         "Block now works against a roll aimed at clothing with any target, a body part or another item as well as a Shield: the redirect replaces the hit on the clothing."
       ]
     },
     {
-      "v": "0.6.7.0",
+      "v": "0.6.2.5",
       "date": "2026-11-05",
       "notes": [
         "Block to a Shield with Lower Arm Armor: the Arm now takes a quarter of what reaches the armor, including the damage past its CD. The other dice and reductions then apply to the Arm's share, not to the armor.",
@@ -27,7 +41,7 @@
       ]
     },
     {
-      "v": "0.6.6.0",
+      "v": "0.6.2.4",
       "date": "2026-11-05",
       "notes": [
         "Block to a Shield now follows this order: Indomitable, then the Shield's own die and its OD, then a quarter passes on. Lower Arm Armor takes that quarter with its own die, SP first; damage past its CD is lost and no other Damage Negation dice apply. With no Lower Arm Armor, the limb takes it after the other dice and flat reductions.",
@@ -36,21 +50,21 @@
       ]
     },
     {
-      "v": "0.6.5.0",
+      "v": "0.6.2.3",
       "date": "2026-11-05",
       "notes": [
         "Animal Ears: the Ears no longer have HP and aren't a body part. No more \"Ears 0 HP: its actions are disabled\" notice, no Ears row in the HP table, and Attack, Grapple and damage can't target them. Lewd Rolls can still aim at the Ears for an Ear Sensitivity Roll."
       ]
     },
     {
-      "v": "0.6.4.0",
+      "v": "0.6.2.2",
       "date": "2026-11-04",
       "notes": [
         "Importing checks for characters with the same name as well as the same internal id, in the Compendium and in open tabs, and asks: Replace (the Compendium entry, and the open tab in its place when opening them) or Add a copy (a new numbered Compendium entry, the original kept). Several at once: Replace all, Copies for all or Choose for each."
       ]
     },
     {
-      "v": "0.6.3.0",
+      "v": "0.6.2.1",
       "date": "2026-11-04",
       "notes": [
         "State Sync messages: after Undo the same state can be pasted again without a question; pasting a state that was already applied says so instead of calling it older; a damaged or cut-off code says so plainly instead of showing a browser error."

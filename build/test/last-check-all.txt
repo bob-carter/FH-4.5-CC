@@ -1,7 +1,7 @@
-Full check: current v0.6.9.0 against 0b44d6e (0b44d6e)
+Full check: current v0.6.3.0 against 128abbe (128abbe)
 Goldens: 2429 / 2431 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
 Interactions: 26 / 26 match
 Tables: identical (460 entries)
 Rules: 365 / 365 pass
-Files: 43 / 43 pass
+Files: 64 / 64 pass
 FAILED in 132 s

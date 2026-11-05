@@ -38,8 +38,10 @@ function commit() {
   TABS.forEach(apFollow);
   TABS.forEach(bcWatch);
   TABS.forEach(virginWatch);
+  TABS.forEach(syncMark);
   persist();
   render();
+  syncWalkStep();
 }
 function log(title, body, mods, cls) {
   ST.log.unshift({ title, body, mods, cls, turn: ST.cur.turn, t: Date.now() });
