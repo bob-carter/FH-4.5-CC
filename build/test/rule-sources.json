@@ -12139,5 +12139,19 @@
    "r": "Ears have no HP and can't be targeted by Attack Rolls, only by Lewd Rolls.",
    "d": "2026-11-05"
   }
+ ],
+ "shield.order": [
+  {
+   "b": "Items",
+   "q": "The Limb the Shield is Equipped to will receive a Quarter (Rounded Down) of the Damage that had been inflicted on the Shield. For Arms, If they have Any Lower Arm Armor Pieces Equipped, the Damage will be absorbed by them."
+  },
+  {
+   "b": "Physical",
+   "q": "Damage Negation from Block does not stack with Shields."
+  },
+  {
+   "r": "Protector redirects, Indomitable negates, Block redirects to the Shield, the Shield's die applies and it takes the damage, a Quarter of that passes to Lower Arm Armor, which applies its own die and takes the rest (SP absorbs it first; damage past its CD is lost; no other Damage Negation dice apply to armor). With no Lower Arm Armor, the Arm takes it, reduced by the other dice and flat reductions. Only Indomitable applies before the Shield.",
+   "d": "2026-11-05"
+  }
  ]
 }

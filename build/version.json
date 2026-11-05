@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.6.5.0",
+  "version": "0.6.6.0",
   "changelog": [
+    {
+      "v": "0.6.6.0",
+      "date": "2026-11-05",
+      "notes": [
+        "Block to a Shield now follows this order: Indomitable, then the Shield's own die and its OD, then a quarter passes on. Lower Arm Armor takes that quarter with its own die, SP first; damage past its CD is lost and no other Damage Negation dice apply. With no Lower Arm Armor, the limb takes it after the other dice and flat reductions.",
+        "Nothing but Indomitable reduces a hit before the Shield any more, and a fully armored arm no longer takes the hit ahead of the Shield.",
+        "A won Shield Roll passes its quarter on the same way."
+      ]
+    },
     {
       "v": "0.6.5.0",
       "date": "2026-11-05",

@@ -733,7 +733,7 @@ function virginWatch(st) {
   st.cur._corrAdj = st.cur.corrAdj | 0;
 }
 
-// ---- damage on an accepted hit (ST = target), in order: Shadowless, damaged 20–20.04, Block, bonds, damaged 20.04–20.07,
+// ---- damage on an accepted hit (ST = target; a Shield taking it by Block has gone first, incAccept), in order: Shadowless, damaged 20–20.04, Block with another Item, bonds, damaged 20.04–20.07,
 // Anima (animaHit pays it another way), damaged 20.07–30 (the core runs 30 and up afterwards)
 function moreDamage(p, part, d0) {
   let r = { d: d0, txt: "" };
@@ -747,15 +747,12 @@ function moreDamage(p, part, d0) {
   band("20-20.04");
   let d = r.d,
     txt = r.txt;
-  // Block with an Item: a Shield takes it as on a won Shield Roll (item.blockTake: its own limb damage, so none here); another Item's OD takes it,
+  // Block with an Item other than a Shield (item.blockTake: handled in incAccept): its OD takes it,
   // its limb (p.part, set by Block) a quarter, or all of it past the OD; Block never drops the Item
   if (p.blockItem) {
     const it = ST.items.find(o => o.id === p.blockItem),
       bt = it && itemRec(BYKEY[it.key]).blockTake;
-    if (it && bt) {
-      txt += "Block: " + bt(it, Object.assign({}, p, { dmg: d })) + " · ";
-      d = 0;
-    } else if (it && !p.ignoreDN) {
+    if (it && !bt && !p.ignoreDN) {
       const ip = itemProps(BYKEY[it.key], it),
         od = it.od ?? ip.od | 0;
       const idl = idealItemHit(it, d, p); // Tsukumogami · Ideal: what reaches the item (reg/mods-tsuku.js)

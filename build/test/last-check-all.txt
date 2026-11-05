@@ -1,8 +1,7 @@
-Full check: current v0.6.5.0 against 2cf3cf7 (2cf3cf7)
+Full check: current v0.6.6.0 against dbbf4b4 (dbbf4b4)
 Goldens: 2429 / 2431 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
-Interactions: 25 / 26 match
-  boost rules: setup state, values state, attacks state, mana aura state, evasion state
+Interactions: 26 / 26 match
 Tables: identical (460 entries)
-Rules: 358 / 358 pass
+Rules: 359 / 359 pass
 Files: 43 / 43 pass
-FAILED in 150 s
+FAILED in 128 s

@@ -646,6 +646,19 @@ function dnPlan(p) {
     !((p.dmg | 0) > 0)
   )
     return L;
+  // Block to a Shield: its die, then the die of the Lower Arm Armor that takes the quarter, or else the limb's other dice
+  const it = p.blockItem && ST.items.find(o => o.id === p.blockItem),
+    bd = it && itemRec(BYKEY[it.key]).blockDie;
+  if (bd && !(p.cloth && outerPieceAt(ST, p.cloth.part)?.layer !== "Armor")) {
+    const n = bd(it, p),
+      lap = shieldLimb(it).lap,
+      ad = lap && armorAt(ST, lap) ? armorDie(ST, lap, p) : -1,
+      sd = C.stats.DNEG | 0;
+    if (n) L.push({ k: "shield", n, label: itemName(it) });
+    if (ad > 0) L.push({ k: "armor", n: ad, label: "armor" });
+    else if (ad < 0 && sd) L.push({ k: "nat", n: sd, label: "Damage Negation stat" });
+    return L;
+  }
   let cp = p.armorAt || null;
   if (p.cloth) {
     if (p.cloth.simple || p.cloth.dress) return L;
@@ -661,12 +674,6 @@ function dnPlan(p) {
   }
   const sd = C.stats.DNEG | 0;
   if (sd) L.push({ k: "nat", n: sd, label: "Damage Negation stat" });
-  const it = p.blockItem && ST.items.find(o => o.id === p.blockItem),
-    bd = it && itemRec(BYKEY[it.key]).blockDie;
-  if (bd) {
-    const n = bd(it, p);
-    if (n) L.push({ k: "shield", n, label: itemName(it) });
-  }
   return L;
 }
 // the incoming card: the button (setting off), or what was rolled
@@ -714,6 +721,41 @@ function armorHit(p, cp, d) {
         txt += " · " + itemName(o) + " (integrated) OD " + od + "→" + o.od;
       });
   return { txt, body: absorbed ? 0 : fl(a / 4) };
+}
+// the Damage Negation stat (Natural Armor …): Attacks and Combat Spells
+function natDN(p, d) {
+  if (
+    !(p.type === "ATT" || p.type === "SPELL") ||
+    p.textSpell ||
+    p.apb ||
+    p.ignoreDN ||
+    (p.imbue || []).some(n => /^Fulgur/.test(n)) ||
+    !auto("recvMods") ||
+    d <= 0 ||
+    !dnOn()
+  )
+    return { d, txt: "" };
+  const sd = C.stats.DNEG | 0;
+  if (!sd) return { d, txt: "" };
+  const n = dnRoll("nat", sd),
+    used = Math.min(n, d);
+  dnNote("Damage Negation stat", used);
+  return { d: Math.max(0, d - n), txt: "Damage Negation (d" + sd + dnTag("nat") + "): " + used + " negated · " };
+}
+const recvFor = (p, d) =>
+  p.ignoreDN
+    ? { d: d + ((p.type === "SPELL" ? C.stats.SDR : C.stats.PDR) | 0), txt: " (Fulgur: Damage Negation ignored)" }
+    : recvAdj(p.type, d, p);
+// a limb's share of a won Shield Roll: the other dice and reductions, as on Accept
+function limbShare(p, part, d) {
+  const a = natDN(p, d),
+    b = recvFor(p, a.d),
+    f = fxOnHit(part, b.d),
+    half = auto("recvMods") && !p.ignoreDN && !p.apb && C.cyber.parts.has(part) && CY_HALVE.test(part);
+  return {
+    d: half ? fl(f[0] / 2) : f[0],
+    txt: (a.txt + b.txt + f[1] + (half ? " (cybernetic: halved)" : "")).replace(/( ·)?\s*$/, "")
+  };
 }
 function recvAdj(type, d, p) {
   if (!auto("recvMods")) return { d, txt: "" };
@@ -1255,9 +1297,7 @@ const ENC_ACT = {
     if (p.type === "ATT" && p.textSpell) {
       msg = p.textSpell + " landed: apply its effect from the rule text";
     } else if (p.type === "ATT" || p.type === "SPELL") {
-      const part = C.parts.some(x => x.n === p.part)
-        ? p.part
-        : (C.parts.find(x => x.n === "Main Body") || C.parts[0]).n;
+      let part = C.parts.some(x => x.n === p.part) ? p.part : (C.parts.find(x => x.n === "Main Body") || C.parts[0]).n;
       let d = p.dmg | 0;
       const A0 = tabOf(p.fromId);
       if (dnOn() && indoOn(p) && d > 0) {
@@ -1296,13 +1336,23 @@ const ENC_ACT = {
         }
       }
       if (p.imbue && p.imbue.includes("Fulgur: Pure") && charged(ST) && A0 && regRule(A0, "staticCharge")) d *= 3;
+      // Block to a Shield (the user's ruling, 2026-11-05): only Indomitable comes before it. The Shield takes the hit; every step below sees
+      // only the quarter that reaches the limb. Lower Arm Armor taking the quarter ends it (shieldTake).
+      const bIt = p.blockItem && ST.items.find(o => o.id === p.blockItem),
+        bt = bIt && itemRec(BYKEY[bIt.key]).blockTake;
+      const shielded = bt ? { q: 0 } : null;
+      if (bt) {
+        msg += "Block: " + bt(bIt, Object.assign({}, p, { dmg: d }), shielded) + " · ";
+        d = shielded.q;
+        if (shielded.limb) part = shielded.limb;
+      }
       if (regRule(ST, "adaptive") && ST.cur.adaptPart === part && d > 0) {
         d = 0;
-        msg = "Adaptive Immunity: " + part + " is immune · ";
+        msg += "Adaptive Immunity: " + part + " is immune · ";
       }
       // armor Damage Negation and the Damage Negation stat (Natural Armor, Scaly Defense): Physical Attacks only; not Armor Piercing / Fulgur
       let armored = false;
-      if ((p.type === "ATT" || p.type === "SPELL") && !p.textSpell && !p.apb && d > 0) {
+      if ((p.type === "ATT" || p.type === "SPELL") && !p.textSpell && !p.apb && !shielded && d > 0) {
         const cp = p.armorAt || armorTarget(ST, part, p.armorPart);
         HIT_FROM = p;
         let h;
@@ -1317,29 +1367,13 @@ const ENC_ACT = {
           d = h.body;
         }
       }
-      // the Damage Negation stat (Natural Armor …): Attacks and Combat Spells
-      if (
-        (p.type === "ATT" || p.type === "SPELL") &&
-        !p.textSpell &&
-        !p.apb &&
-        !p.ignoreDN &&
-        !(p.imbue || []).some(n => /^Fulgur/.test(n)) &&
-        auto("recvMods") &&
-        d > 0 &&
-        dnOn()
-      ) {
-        const sd = C.stats.DNEG | 0;
-        const n = sd ? dnRoll("nat", sd) : 0;
-        if (sd) {
-          dnNote("Damage Negation stat", Math.min(n, d));
-          const was = d;
-          d = Math.max(0, d - n);
-          msg += "Damage Negation (d" + sd + dnTag("nat") + "): " + Math.min(n, was) + " negated · ";
-        }
+      {
+        const n = natDN(p, d);
+        d = n.d;
+        msg += n.txt;
       }
-      const rd = p.ignoreDN
-        ? { d: d + ((p.type === "SPELL" ? C.stats.SDR : C.stats.PDR) | 0), txt: " (Fulgur: Damage Negation ignored)" }
-        : recvAdj(p.type, d, p);
+      // nothing reached the limb past a Shield: no Damage Received to add
+      const rd = shielded && !d ? { d: 0, txt: "" } : recvFor(p, d);
       d = rd.d;
       const fh = fxOnHit(part, d);
       d = fh[0];
@@ -1375,10 +1409,16 @@ const ENC_ACT = {
         d = 0;
       } else {
         ST.hp[part] = Math.max(0, C.hpOf(part) - d);
-        if (d || !p.trueDmg) msg += part + " −" + d + " HP" + rd.txt + (half ? " (cybernetic: halved)" : "");
+        if (d || (!p.trueDmg && !shielded))
+          msg += part + " −" + d + " HP" + rd.txt + (half ? " (cybernetic: halved)" : "");
+        else if (shielded) msg = msg.replace(/ · $/, "");
       }
       p._dealt = d;
       if (d > 0) msg += heldHitDrop(ST, part, p.blockItem, armored);
+      if (shielded && d > 0 && ST.hp[part] <= 0) {
+        const dr = shieldDropAt0(ST, bIt);
+        if (dr) msg += " · " + dr;
+      }
       msg += heldTargetDrop(ST, part);
       if (d > 0 && regRule(ST, "adaptive")) ST.cur.adaptPart = part;
       (p.multiParts || [])
