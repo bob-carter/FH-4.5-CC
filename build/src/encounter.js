@@ -136,6 +136,7 @@ function rxOrderHTML(p) {
   const steps = defenseChain(p, C, ST, true)
     .map(g => ({
       over: g.some(k => done.includes(k)),
+      skipped: g.some(k => (p.skipped || []).includes(k)),
       // Indomitable rolls Resistance in these places, and against an Attack negates damage instead of rolling
       names: [
         ...new Set(
@@ -149,7 +150,7 @@ function rxOrderHTML(p) {
   const parts = steps.map((x, i) => {
     const on = !x.over && !current;
     if (on) current = true;
-    return `<span class="rxstep ${x.over ? "over" : on ? "on" : ""}"><b>${i + 1}</b> ${esc(x.names.join(" or "))}${x.over ? " ✕" : ""}</span>`;
+    return `<span class="rxstep ${x.over ? "over" : on ? "on" : ""}"><b>${i + 1}</b> ${esc(x.names.join(" or "))}${x.skipped ? " skipped" : x.over ? " ✕" : ""}</span>`;
   });
   return `<div class="rxorder small"><span class="muted">Reaction order:</span> ${parts.join('<span class="muted"> → </span>')}<span class="muted"> → </span><span class="rxstep ${current ? "" : "on"}">${current ? "lands if none succeed" : "Accept: it lands"}</span></div>`;
 }
@@ -159,18 +160,21 @@ function renderIncoming() {
   return `<div class="card incoming" data-j="inc"><h4>⚔ Rolls against ${esc(tabName(ST))} <span class="r small muted">${L.length} pending${L.length > 1 ? ", answer top first" : ""}</span></h4>${L.map(
     (p, cardI) => {
       const chain = defenseChain(p, C, ST);
-      const next = chain[0] || [];
-      const noStep = !contestKeys(p, next).length;
-      const others = reactButtons(p, next) + rxButtons(p) + dnButton(p);
+      const first = chain[0] || [];
+      // no contest at this step (Indomitable against an Attack): the step after it is the one on offer
+      const next = contestKeys(p, first).length ? first : chain[1] || first;
+      const contests = contestKeys(p, next);
+      const noStep = !contests.length;
+      const others = reactButtons(p, first) + rxButtons(p) + dnButton(p);
       return `<div class="prompt">${L.length > 1 ? `<b class="rxnum">${cardI + 1}</b> ` : ""}<b>${esc(p.from)}</b> rolled <b>${esc(p.label)}</b> = <b>${p.total}</b>${p.top ? " (top 20%)" : ""} at your <b>${p.cloth ? esc(p.cloth.part + " clothing (" + p.cloth.name + (p.cloth.whole ? ", whole piece" : "") + ")") : esc(p.type === "VIO" ? holeFor(p.zone) || ZONENAME[p.zone] || p.zone : p.type === "LEW" ? (p.part || "—") + " (" + (ZONENAME[p.zone] || p.zone) + ")" : p.part || "—")}</b>.<div class="small">If it lands: ${esc(p.cloth ? clothOutText(p) : p.textSpell && p.type === "ATT" ? p.textSpell + " takes effect (see its rule text)" : OUT_TEXT[p.type] ? OUT_TEXT[p.type](p) : p.label)}.${p.tried && p.tried.length ? ` <span class="muted">Already failed: ${p.tried.map(t => esc(t)).join(", ")}.</span>` : ""}${p.sent ? ` <span class="muted">Sent in state ${p.sent | 0}.</span>` : ""}</div>${rxOrderHTML(p)}
-      <div class="flex" style="margin-top:6px">${contestKeys(p, next)
+      <div class="flex" style="margin-top:6px">${contests
         .map(
           ([k, r]) =>
             `<button class="sm primary" data-a="incDefend" data-id="${p.id}" data-k="${k}" title="Roll ${RNAME[r]} with this character's modifiers; ${ST.id.type === "Enemy" ? "must beat" : "must equal or beat"} ${p.total}${r !== k ? " (Indomitable: Resistance in place of " + RNAME[k] + ")" : ""}">Contest: ${RNAME[r]}${r !== k ? " (Indomitable)" : ""} (d${C.dice[r]} ${sgn(C.rolls[r] ? C.rolls[r].add : 0)})</button>`
         )
         .join(
           ""
-        )}${others ? `<span class="rxgap small muted">Other reactions:</span>${others}` : ""}<span class="rxgap"></span><button class="sm ${noStep ? "primary" : ""}" data-a="incAccept" data-id="${p.id}">Accept outcome</button><button class="sm" data-a="incNegate" data-id="${p.id}">Negate</button>${!next.length ? '<span class="small muted">No reactionary roll left to contest with.</span>' : ""}</div>${holdOptions(p) ? `<div class="flex" style="margin-top:4px">${holdOptions(p)}${boundOptions(p)}</div>` : ""}</div>`;
+        )}${contests.length ? `<button class="sm" data-a="incSkip" data-id="${p.id}" data-k="${next.join(" ")}" title="Don't roll this one: go straight to the next reaction">Skip ${esc([...new Set(contests.map(([, r]) => RNAME[r]))].join(" or "))}</button>` : ""}${others ? `<span class="rxgap small muted">Other reactions:</span>${others}` : ""}<span class="rxgap"></span><button class="sm ${noStep ? "primary" : ""}" data-a="incAccept" data-id="${p.id}">Accept outcome</button><button class="sm" data-a="incNegate" data-id="${p.id}">Negate</button>${!next.length ? '<span class="small muted">No reactionary roll left to contest with.</span>' : ""}</div>${holdOptions(p) ? `<div class="flex" style="margin-top:4px">${holdOptions(p)}${boundOptions(p)}</div>` : ""}</div>`;
     }
   ).join("")}</div>`;
 }
@@ -1104,7 +1108,7 @@ function rollImportCode() {
   if (!SENT_LAST.length) return "";
   const strip = p => {
     const q = Object.assign({}, p);
-    ["id", "done", "tried", "t", "evaBot", "barFail", "_dealt"].forEach(k => delete q[k]);
+    ["id", "done", "tried", "skipped", "t", "evaBot", "barFail", "_dealt"].forEach(k => delete q[k]);
     return q;
   };
   const d = {
@@ -1722,6 +1726,19 @@ const ENC_ACT = {
     if (!p) return;
     log("Negated " + p.from + "'s " + p.label + " (" + p.total + ")", "");
     tellAttacker(p, "Negated");
+    commit();
+  },
+  // no roll at the current reaction step: it counts as done, and the next one is on offer
+  incSkip(el) {
+    const p = (ST.incoming || []).find(x => x.id === el.dataset.id);
+    if (!p) return;
+    const keys = String(el.dataset.k || "")
+      .split(" ")
+      .filter(Boolean);
+    if (!keys.length) return;
+    p.done = [...new Set((p.done || []).concat(keys))];
+    p.skipped = [...new Set((p.skipped || []).concat(keys))];
+    log("Reaction skipped", keys.map(k => RNAME[k]).join(" or ") + " against " + p.from + "'s " + p.label);
     commit();
   },
   incDefend(el) {

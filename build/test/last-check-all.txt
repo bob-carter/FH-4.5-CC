@@ -1,7 +1,7 @@
-Full check: current v0.6.3.1 against e1aba2b (e1aba2b)
+Full check: current v0.6.3.2 against 8a347d3 (8a347d3)
 Goldens: 2429 / 2431 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
 Interactions: 26 / 26 match
 Tables: identical (460 entries)
 Rules: 365 / 365 pass
-Files: 67 / 67 pass
-FAILED in 132 s
+Files: 70 / 70 pass
+FAILED in 131 s

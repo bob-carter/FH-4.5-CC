@@ -431,9 +431,9 @@ body.dropping::after{content:"Drop to import";position:fixed;inset:12px;z-index:
 .ctltick{gap:4px;white-space:nowrap}
 .top .ctltick{font-size:12px}
 /* Encounter & Positions: the tick and the whole name on the first line, the chip and pickers under them */
-.pgroup .prow:has(>.ctltick){flex-wrap:wrap}
+.pgroup .prow{flex-wrap:wrap;padding:2px 0}
 .pgroup .prow>.ctltick{flex:0 0 auto}
-.pgroup .prow>.ctltick+b{flex:1 1 calc(100% - 32px);max-width:none;white-space:normal;overflow:visible}
+.pgroup .prow>.ctltick+b{flex:0 1 auto;max-width:none;white-space:normal;overflow:visible}
 .walkbar {
   display: inline-flex;
   align-items: center;
@@ -485,4 +485,42 @@ body.dropping::after{content:"Drop to import";position:fixed;inset:12px;z-index:
 .incoming .rxnum,
 .incoming .rxstep.on b {
   color: var(--accentText);
+}
+.pgroup h4 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.pgroup h4 .r {
+  margin-left: auto;
+}
+.prel {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.prel select {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.encinfo {
+  display: inline-block;
+  margin-left: 4px;
+}
+.encinfo > summary {
+  display: inline;
+  cursor: pointer;
+  list-style: none;
+  color: var(--accent);
+}
+.encinfo > summary::-webkit-details-marker {
+  display: none;
+}
+.encinfo[open] {
+  flex-basis: 100%;
+  margin-left: 0;
 }

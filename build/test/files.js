@@ -1190,6 +1190,58 @@ window.FILES_CHECK = async () => {
     eq("rx.order", "Incoming cards show the reaction order and light the current step; the contest comes first as the primary button; several rolls are numbered; a failed step is struck through",
       [true, true, true, ["1", "2"], true], [/1 Evasion or Struggle/.test(r0[0]), /Resistance/.test(r0[1]), firstOk, nums, /Evasion or Struggle/.test(over)]);
   });
+  await try_("rx.skip", "", async () => {
+    const { F, H } = rp();
+    const q = shoot(F, H, "CUR");
+    q.total = 999;
+    ST = H;
+    H.traits.length = 0;
+    H.traits.push({ id: uid(), key: E.find(x => x.n === "Mana Barrier").key, tier: 0, tier2: 0, v: 0, k: {}, c: {}, on: true });
+    commit();
+    const row = () => document.querySelector('[data-a="incAccept"][data-id="' + q.id + '"]').closest(".prompt");
+    const lab = () => (row().querySelector('[data-a="incSkip"]') || {}).innerText || "";
+    const first = lab();
+    row().querySelector('[data-a="incSkip"]').click();
+    await wait(10);
+    const on1 = row().querySelector(".rxstep.on").innerText, over = row().querySelector(".rxstep.over").innerText;
+    const contest1 = row().querySelector('[data-a="incDefend"]').dataset.k;
+    const noRoll = !H.roll.lastC;
+    const logged = H.log[0].title;
+    let n = 0;
+    while (row().querySelector('[data-a="incSkip"]') && n++ < 5) {
+      row().querySelector('[data-a="incSkip"]').click();
+      await wait(10);
+    }
+    const end = [row().querySelector('[data-a="incDefend"]'), /primary/.test(row().querySelector('[data-a="incAccept"]').className)];
+    const code = rollImportCode;
+    eq("rx.skip", "Skip marks the current reaction as skipped without rolling, offers the next one, and logs it; when none are left Accept is the primary button and the card stays until it is answered",
+      ["Skip Evasion", true, "BAR", "Reaction skipped", true, null, true, 1], [first, /Evasion skipped/.test(over) && /Barrier/.test(on1), contest1, logged, noRoll, end[0], end[1], H.incoming.length]);
+  });
+  await try_("rx.skipGroup", "", async () => {
+    const { F, H } = rp();
+    const q = shoot(F, H, "LEW");
+    q.total = 999;
+    ST = H;
+    H.traits.length = 0;
+    commit();
+    const row = document.querySelector('[data-a="incAccept"][data-id="' + q.id + '"]').closest(".prompt");
+    const lab = row.querySelector('[data-a="incSkip"]').innerText;
+    row.querySelector('[data-a="incSkip"]').click();
+    await wait(10);
+    eq("rx.skipGroup", "A step with a choice is skipped as one step (Evasion or Struggle)", ["Skip Evasion or Struggle", true, true], [lab, q.done.includes("EVA") && q.skipped.includes("STR"), !document.querySelector('[data-a="incDefend"][data-k="STR"][data-id="' + q.id + '"]')]);
+  });
+  await try_("rx.indomitable", "", async () => {
+    const { F, H } = rp();
+    const q = shoot(F, H, "ATT");
+    const e = E.find(x => x.n === "Indomitable");
+    H.chars.push({ id: uid(), key: e.key, tier: 0, tier2: 0, v: 0, k: {}, c: {}, on: true });
+    H.traits.push({ id: uid(), key: E.find(x => x.n === "Mana Barrier").key, tier: 0, tier2: 0, v: 0, k: {}, c: {}, on: true });
+    ST = H;
+    commit();
+    const row = document.querySelector('[data-a="incAccept"][data-id="' + q.id + '"]').closest(".prompt");
+    const c = row.querySelector('[data-a="incDefend"]');
+    eq("rx.indomitable", "Indomitable against an Attack: no Evasion step is shown, and the highlighted Barrier step has its button", ["BAR", false, true], [c && c.dataset.k, /Evasion/.test(row.querySelector(".rxorder").innerText), /Barrier/.test(row.querySelector(".rxstep.on").innerText)]);
+  });
   // ---- the top bar: Export buttons, one Import, dropping files, Controlled ticks
   await try_("top.buttons", "", async () => {
     syncPair();

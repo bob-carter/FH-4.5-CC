@@ -455,11 +455,21 @@ function renderPositions() {
     const d = groupDyn(s);
     return `<span class="chip ${d.dyn === "Surrounded" ? "neg" : d.dyn === "Harmonized" || d.dyn === "Outnumber" ? "pos" : ""}" title="${esc(DYN_NOTE[d.dyn])}">${d.dyn}</span>`;
   };
-  const gOpts = [["new", "New group (on its own)"]].concat(ENC.groups.map(g => [g.id, groupLabel(g)]));
-  let h = `<div class="small muted" style="margin-bottom:8px">Characters in the same Group are Near each other. Groups are Far (no Physical attacks unless Sharpshooter) or Distant (also −10 to Spells). AOE Combat Spells hit a whole Group (allies too); Omni hits everyone but the caster. Placing characters here is free (GM setup); the Move buttons below charge AP and follow the movement rules.</div><div class="grid g2">`;
+  const gOpts = [["new", "New group"]].concat(ENC.groups.map(g => [g.id, groupLabel(g)]));
+  let h = `<div class="grid g2">`;
   ENC.groups.forEach(g => {
     const mem = g.members.map(tabOf).filter(Boolean);
-    h += `<div class="card pgroup ${groupOf(ST) === g ? "mine" : ""}"><h4>${groupLabel(g)} <span class="r small muted">${mem.length} member${mem.length > 1 ? "s" : ""}</span></h4>
+    h += `<div class="card pgroup ${groupOf(ST) === g ? "mine" : ""}"><h4>${groupLabel(g)}${
+      ENC.groups.length > 1
+        ? `<span class="prel small">${ENC.groups
+            .filter(o => o !== g)
+            .map(
+              o =>
+                `<label class="inline">${groupLabel(o)} <select data-a="setRel" data-ev="change" data-k="${relKey(g.id, o.id)}" style="width:auto">${["Far", "Distant"].map(x => `<option ${relOf(g, o) === x ? "selected" : ""}>${x}</option>`).join("")}</select></label>`
+            )
+            .join("")}</span>`
+        : ""
+    } <span class="r small muted" title="${mem.length} member${mem.length > 1 ? "s" : ""}">${mem.length}</span></h4>
      ${mem
        .map(
          s =>
@@ -470,18 +480,7 @@ function renderPositions() {
              )}</select><select data-a="placeIn" data-ev="change" data-id="${TAB_ID(s)}" style="width:auto;margin-left:auto">${gOpts.map(([v, l]) => `<option value="${v}" ${v === g.id ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></div>`
        )
        .join("")}
-     ${pileCardHTML(g)}${g === groupOf(ST) ? takeCardHTML() : ""}
-     ${
-       ENC.groups.length > 1
-         ? `<div class="small" style="margin-top:6px">${ENC.groups
-             .filter(o => o !== g)
-             .map(
-               o =>
-                 `<label class="inline">${groupLabel(o)}: <select data-a="setRel" data-ev="change" data-k="${relKey(g.id, o.id)}" style="width:auto">${["Far", "Distant"].map(x => `<option ${relOf(g, o) === x ? "selected" : ""}>${x}</option>`).join("")}</select></label>`
-             )
-             .join(" ")}</div>`
-         : ""
-     }</div>`;
+     ${pileCardHTML(g)}${g === groupOf(ST) ? takeCardHTML() : ""}</div>`;
   });
   h += `</div>${pileSpotsHTML()}<div class="flex small" style="margin-top:8px"><span class="muted">Teams:</span>${teamList()
     .map(
@@ -490,7 +489,7 @@ function renderPositions() {
     )
     .join(
       ""
-    )}<button class="sm" data-a="teamAdd">+ Team</button><span class="tiny muted">Same team = allies; Neutral counts as everyone's opponent.</span></div>`;
+    )}<button class="sm" data-a="teamAdd">+ Team</button><details class="encinfo"><summary title="About groups and teams">ⓘ</summary><div class="tiny muted">Characters in the same Group are Near each other. Groups are Far (no Physical attacks unless Sharpshooter) or Distant (also −10 to Spells). AOE Combat Spells hit a whole Group (allies too); Omni hits everyone but the caster. Placing characters here is free (GM setup); the Move buttons below charge AP and follow the movement rules. Same team = allies; Neutral counts as everyone's opponent.</div></details></div>`;
   const mine = groupOf(ST);
   h += `<div class="card" style="margin-top:10px"><h4>Move ${esc(tabName(ST))} <span class="r small muted">${ST.cur.ap} AP · ${groupDyn(ST).dyn}</span></h4><div class="flex small">${ENC.groups
     .filter(o => o !== mine)
@@ -499,8 +498,7 @@ function renderPositions() {
       return `<span class="pmove">${groupLabel(o)} <span class="muted">(${r})</span>: ${r !== "Near" ? `<button class="sm alt" data-a="moveTo" data-g="${o.id}" data-to="Near">Near (${MOVE_COST[r + ">Near"]} AP)</button>` : ""}${r !== "Far" ? `<button class="sm" data-a="moveTo" data-g="${o.id}" data-to="Far">Far (${MOVE_COST[r + ">Far"]} AP)</button>` : ""}${r !== "Distant" ? `<button class="sm" data-a="moveTo" data-g="${o.id}" data-to="Distant">Distant (${MOVE_COST[r + ">Distant"]} AP)</button>` : ""}</span>`;
     })
     .join("")}
-   ${mine && mine.members.length > 1 ? `<span class="pmove">Leave ${groupLabel(mine)}: <button class="sm" data-a="moveTo" data-g="${mine.id}" data-to="Far">Far (1 AP)</button><button class="sm" data-a="moveTo" data-g="${mine.id}" data-to="Distant">Distant (2 AP)</button></span>` : ""}</div>
-   <div class="tiny muted" style="margin-top:4px">${esc(DYN_NOTE[groupDyn(ST).dyn])} Bound or Penetrated characters (and those Binding or Penetrating) can't move.</div><div class="tiny warnline" style="margin-top:4px" data-tip="Water, land, vegetation and flooring, and their Elemental interactions (Base Mechanics, optional GM rules)">⚠ manual (GM): Terrain isn't applied by the sheet.</div></div>`;
+   ${mine && mine.members.length > 1 ? `<span class="pmove">Leave ${groupLabel(mine)}: <button class="sm" data-a="moveTo" data-g="${mine.id}" data-to="Far">Far (1 AP)</button><button class="sm" data-a="moveTo" data-g="${mine.id}" data-to="Distant">Distant (2 AP)</button></span>` : ""}<details class="encinfo"><summary title="About moving">ⓘ</summary><div class="tiny muted">${esc(DYN_NOTE[groupDyn(ST).dyn])} Bound or Penetrated characters (and those Binding or Penetrating) can't move.</div><div class="tiny warnline" style="margin-top:4px">⚠ manual (GM): Terrain isn't applied by the sheet (water, land, vegetation and flooring, and their Elemental interactions: Base Mechanics, optional GM rules).</div></details></div></div>`;
   return sec(
     "s0",
     "Encounter & Positions",

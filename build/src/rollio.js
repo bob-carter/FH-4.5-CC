@@ -96,7 +96,7 @@ const defLabel = t => RNAME[t] || (t === "SPELL" ? "Spell" : t);
 function packP(p) {
   const o = {};
   for (const [k, v] of Object.entries(p)) {
-    if (["fromId", "from", "id", "done", "tried", "t", "imported"].includes(k) || v === undefined) continue;
+    if (["fromId", "from", "id", "done", "tried", "skipped", "t", "imported"].includes(k) || v === undefined) continue;
     if (k in CODE_DEF && JSON.stringify(CODE_DEF[k]) === JSON.stringify(v)) continue;
     if (k === "label" && v === defLabel(p.type)) continue;
     o[CODE_KEY[k] || k] = k === "pct" ? Math.round(v * 100) / 100 : v;
@@ -298,7 +298,7 @@ function rollText(r, d) {
         v != null &&
         v !== false &&
         v !== "" &&
-        !["fromId", "from", "id", "done", "tried", "t", "imported"].includes(k)
+        !["fromId", "from", "id", "done", "tried", "skipped", "t", "imported"].includes(k)
     )
     .map(([k, v]) => k + "=" + txtVal(v).replace(/;/g, ","));
   if (other.length) L.push("Other: " + other.join("; "));
@@ -576,7 +576,7 @@ rollImportCode = function () {
   if (!SENT_LAST.length) return "";
   const strip = p => {
     const q = Object.assign({}, p);
-    ["id", "done", "tried", "t", "evaBot", "barFail", "_dealt", "imported"].forEach(k => delete q[k]);
+    ["id", "done", "tried", "skipped", "t", "evaBot", "barFail", "_dealt", "imported"].forEach(k => delete q[k]);
     return q;
   };
   return encCode({
