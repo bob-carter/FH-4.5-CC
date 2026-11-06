@@ -447,3 +447,42 @@ body.dropping::after{content:"Drop to import";position:fixed;inset:12px;z-index:
   outline: 2px solid var(--accent, #c9a227);
   outline-offset: 2px;
 }
+.rxorder {
+  margin-top: 5px;
+}
+.rxstep {
+  padding: 0 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.rxstep b {
+  opacity: 0.7;
+}
+.rxstep.on {
+  background: var(--accent);
+  color: var(--accentText);
+  font-weight: 600;
+}
+.rxstep.on b {
+  opacity: 1;
+}
+.rxstep.over {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+.rxnum {
+  display: inline-block;
+  min-width: 18px;
+  text-align: center;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--accentText);
+  font-size: 12px;
+}
+.rxgap {
+  margin-left: 8px;
+}
+.incoming .rxnum,
+.incoming .rxstep.on b {
+  color: var(--accentText);
+}

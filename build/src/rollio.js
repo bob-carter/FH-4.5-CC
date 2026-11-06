@@ -447,6 +447,12 @@ function parseText(txt) {
   }
   let from = "",
     type = "Heroine";
+  // a roll needs at least what was rolled and its result
+  const rollOk = b => {
+    const o = kv(b);
+    return (o.roll || o.name) && /^\s*-?\d/.test((o.result || [])[0] || "");
+  };
+  if (!blocks.every(rollOk)) return null;
   const rolls = blocks.map(b => {
     const o = kv(b),
       g = k => (o[k] || [])[0];
@@ -627,7 +633,17 @@ function importText(txt) {
   if (d.kind === "fx") msg = applyFx(ST, d);
   else {
     const out = [];
+    // a roll with several targets (one copy each): a copy for someone not open on this sheet doesn't land on someone else, unless
+    // nobody it names is open: then the active character takes one copy
+    const several = (d.rolls || []).length > 1,
+      anyOpen = several && d.rolls.some(r => tabNamed(r.target)),
+      absent = [];
+    let usedActive = false;
     (d.rolls || []).forEach(r => {
+      if (several && !tabNamed(r.target)) {
+        if (anyOpen || usedActive) return absent.push(r.target || "no one");
+        usedActive = true;
+      }
       const t = tabNamed(r.target) || ST,
         A = importSender(d, t);
       const P = Object.assign({}, r.p, {
@@ -649,7 +665,12 @@ function importText(txt) {
           (r.target && tabName(t) !== r.target ? " (meant for " + (r.target || "no one") + ")" : "")
       );
     });
-    msg = "Imported from " + d.from + ": " + out.join(" · ");
+    msg =
+      "Imported from " +
+      d.from +
+      ": " +
+      out.join(" · ") +
+      (absent.length ? " · not open here: " + absent.join(", ") : "");
   }
   seen.push(hk);
   if (seen.length > 200) seen.shift();

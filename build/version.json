@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.6.3.0",
+  "version": "0.6.3.1",
   "changelog": [
+    {
+      "v": "0.6.3.1",
+      "date": "2026-11-06",
+      "notes": [
+        "Incoming roll cards now show the reaction order, for example 1 Evasion or Struggle → 2 Mana Barrier → lands if none succeed, with the current step highlighted and finished steps struck through.",
+        "The contest button for the current step comes first and is the primary button. Accept outcome only becomes primary when no roll is left, and other reactions are labelled. Several rolls are numbered and the header says to answer top first.",
+        "Fixed: a roll with several targets put the copy for someone not open on this sheet onto the active character, so they could be hit twice. It now skips that copy and says so.",
+        "Fixed: a broken FH ROLL summary created an empty card and an Imported roller tab. It now says what is missing."
+      ]
+    },
     {
       "v": "0.6.3.0",
       "date": "2026-11-05",

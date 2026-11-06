@@ -1148,6 +1148,48 @@ window.FILES_CHECK = async () => {
     const Hb = TABS.find(t => t.uid === H.uid);
     eq("walk.undo", "Undo takes back the rolls, what was remembered, and the walkthrough", [0, n0, null], [Hb.incoming.length, (ENC.syncGot || []).length, SYNC_WALK]);
   });
+  await try_("roll.group", "", async () => {
+    const { F, H, X } = rp();
+    const code = encCode({ kind: "roll", from: "Far Away", type: "Enemy", rolls: [{ target: "Hero", p: { type: "ATT", label: "AOE", total: 50, dmg: 5, part: "Main Body", multi: 1 } }, { target: "Nobody Here", p: { type: "ATT", label: "AOE", total: 50, dmg: 5, part: "Main Body", multi: 1 } }] });
+    ST = X;
+    C = compute(ST);
+    importText(code);
+    const a = [H.incoming.length, X.incoming.length, /not open here: Nobody Here/.test(X.log[0].body)];
+    // nobody it names is open: the active character takes one copy, not all of them
+    H.incoming = [];
+    const code2 = encCode({ kind: "roll", from: "Far Away", type: "Enemy", rolls: [{ target: "Q1", p: { type: "ATT", label: "AOE", total: 51, dmg: 5, part: "Main Body", multi: 1 } }, { target: "Q2", p: { type: "ATT", label: "AOE", total: 51, dmg: 5, part: "Main Body", multi: 1 } }] });
+    ST = X;
+    importText(code2);
+    eq("roll.group", "A copy of a group roll for someone not open doesn't land on someone else, and it says who; if nobody named is open, the active character takes one copy", [[1, 0, true], 1], [a, X.incoming.length]);
+  });
+  await try_("roll.broken", "", async () => {
+    const { X } = rp();
+    const n = TABS.length;
+    ST = X;
+    eq("roll.broken", "A broken FH ROLL isn't a roll: nothing is imported and no stand-in appears; a typed one with a Roll and a Result is", [null, n, 0, true], [decCode("FH ROLL\nnonsense\n"), TABS.length, X.incoming.length, !!decCode("FH ROLL\nFrom: Z\nRoll: Attack\nResult: 40\n")]);
+  });
+  await try_("rx.order", "", async () => {
+    const { F, H } = rp();
+    const q = shoot(F, H, "LEW");
+    const c = shoot(F, H, "CUR");
+    q.total = 999; // it can't be beaten, so the contest fails and the card stays
+    ST = H;
+    H.traits.length = 0;
+    commit();
+    const rows = () => [...document.querySelectorAll(".incoming .rxorder")].map(x => x.innerText.replace(/\s+/g, " "));
+    const r0 = rows();
+    const first = document.querySelector(".incoming .prompt button");
+    const firstOk = first.dataset.a === "incDefend" && /primary/.test(first.className);
+    const nums = [...document.querySelectorAll(".incoming .rxnum")].map(x => x.innerText);
+    H.manual = { EVA: -500, STR: -500 };
+    ACT.incDefend({ dataset: { id: q.id, k: "EVA" } });
+    await wait(10);
+    const card = document.querySelector('[data-a="incAccept"][data-id="' + q.id + '"]').closest(".prompt");
+    const over = (card.querySelector(".rxstep.over") || {}).innerText || "";
+    H.manual = {};
+    eq("rx.order", "Incoming cards show the reaction order and light the current step; the contest comes first as the primary button; several rolls are numbered; a failed step is struck through",
+      [true, true, true, ["1", "2"], true], [/1 Evasion or Struggle/.test(r0[0]), /Resistance/.test(r0[1]), firstOk, nums, /Evasion or Struggle/.test(over)]);
+  });
   // ---- the top bar: Export buttons, one Import, dropping files, Controlled ticks
   await try_("top.buttons", "", async () => {
     syncPair();

@@ -38,7 +38,8 @@ function renderTabs() {
 }
 
 // ---- reactionary chains (Base Mechanics: Roll Order)
-function defenseChain(p, tC, tst) {
+// all: every step, finished ones too (the order shown on the incoming card)
+function defenseChain(p, tC, tst, all) {
   const has = k => (tC.dice[k] | 0) > 0 && !tC.dice.disabled.has(k);
   let chain;
   if (p.type === "ATT" || p.type === "SPELL") chain = ["EVA", "BAR"];
@@ -83,6 +84,11 @@ function defenseChain(p, tC, tst) {
       )
       .filter(Boolean);
   const done = p.done || [];
+  if (all)
+    return chain
+      .map(s => s.split("|"))
+      .map(g => g.filter(has))
+      .filter(a => a.length);
   return chain
     .map(s => s.split("|"))
     .filter(g => !g.some(k => done.includes(k)))
@@ -122,25 +128,49 @@ function contestKeys(p, next) {
   }
   return out;
 }
+// the reactionary rolls in the order they are meant to be made (Base Mechanics: Roll Order): each step, what has been tried, what is next
+function rxOrderHTML(p) {
+  const done = p.done || [],
+    indo = regRule(ST, "indomitable"),
+    atk = ["ATT", "SPELL"].includes(p.type);
+  const steps = defenseChain(p, C, ST, true)
+    .map(g => ({
+      over: g.some(k => done.includes(k)),
+      // Indomitable rolls Resistance in these places, and against an Attack negates damage instead of rolling
+      names: [
+        ...new Set(
+          g.filter(k => !(indo && k === "EVA" && atk)).map(k => (indo && ["EVA", "ESC", "STR"].includes(k) ? "RES" : k))
+        )
+      ].map(k => RNAME[k])
+    }))
+    .filter(x => x.names.length);
+  if (!steps.length) return "";
+  let current = false;
+  const parts = steps.map((x, i) => {
+    const on = !x.over && !current;
+    if (on) current = true;
+    return `<span class="rxstep ${x.over ? "over" : on ? "on" : ""}"><b>${i + 1}</b> ${esc(x.names.join(" or "))}${x.over ? " ✕" : ""}</span>`;
+  });
+  return `<div class="rxorder small"><span class="muted">Reaction order:</span> ${parts.join('<span class="muted"> → </span>')}<span class="muted"> → </span><span class="rxstep ${current ? "" : "on"}">${current ? "lands if none succeed" : "Accept: it lands"}</span></div>`;
+}
 function renderIncoming() {
   const L = ST.incoming || [];
   if (!L.length) return "";
-  return `<div class="card incoming" data-j="inc"><h4>⚔ Rolls against ${esc(tabName(ST))} <span class="r small muted">${L.length} pending</span></h4>${L.map(
-    p => {
+  return `<div class="card incoming" data-j="inc"><h4>⚔ Rolls against ${esc(tabName(ST))} <span class="r small muted">${L.length} pending${L.length > 1 ? ", answer top first" : ""}</span></h4>${L.map(
+    (p, cardI) => {
       const chain = defenseChain(p, C, ST);
       const next = chain[0] || [];
-      return `<div class="prompt"><b>${esc(p.from)}</b> rolled <b>${esc(p.label)}</b> = <b>${p.total}</b>${p.top ? " (top 20%)" : ""} at your <b>${p.cloth ? esc(p.cloth.part + " clothing (" + p.cloth.name + (p.cloth.whole ? ", whole piece" : "") + ")") : esc(p.type === "VIO" ? holeFor(p.zone) || ZONENAME[p.zone] || p.zone : p.type === "LEW" ? (p.part || "—") + " (" + (ZONENAME[p.zone] || p.zone) + ")" : p.part || "—")}</b>.<div class="small">If it lands: ${esc(p.cloth ? clothOutText(p) : p.textSpell && p.type === "ATT" ? p.textSpell + " takes effect (see its rule text)" : OUT_TEXT[p.type] ? OUT_TEXT[p.type](p) : p.label)}.${p.tried && p.tried.length ? ` <span class="muted">Already failed: ${p.tried.map(t => esc(t)).join(", ")}.</span>` : ""}${p.sent ? ` <span class="muted">Sent in state ${p.sent | 0}.</span>` : ""}</div>
-      <div class="flex" style="margin-top:6px"><button class="sm primary" data-a="incAccept" data-id="${p.id}">Accept outcome</button><button class="sm" data-a="incNegate" data-id="${p.id}">Negate</button>${contestKeys(
-        p,
-        next
-      )
+      const noStep = !contestKeys(p, next).length;
+      const others = reactButtons(p, next) + rxButtons(p) + dnButton(p);
+      return `<div class="prompt">${L.length > 1 ? `<b class="rxnum">${cardI + 1}</b> ` : ""}<b>${esc(p.from)}</b> rolled <b>${esc(p.label)}</b> = <b>${p.total}</b>${p.top ? " (top 20%)" : ""} at your <b>${p.cloth ? esc(p.cloth.part + " clothing (" + p.cloth.name + (p.cloth.whole ? ", whole piece" : "") + ")") : esc(p.type === "VIO" ? holeFor(p.zone) || ZONENAME[p.zone] || p.zone : p.type === "LEW" ? (p.part || "—") + " (" + (ZONENAME[p.zone] || p.zone) + ")" : p.part || "—")}</b>.<div class="small">If it lands: ${esc(p.cloth ? clothOutText(p) : p.textSpell && p.type === "ATT" ? p.textSpell + " takes effect (see its rule text)" : OUT_TEXT[p.type] ? OUT_TEXT[p.type](p) : p.label)}.${p.tried && p.tried.length ? ` <span class="muted">Already failed: ${p.tried.map(t => esc(t)).join(", ")}.</span>` : ""}${p.sent ? ` <span class="muted">Sent in state ${p.sent | 0}.</span>` : ""}</div>${rxOrderHTML(p)}
+      <div class="flex" style="margin-top:6px">${contestKeys(p, next)
         .map(
           ([k, r]) =>
-            `<button class="sm alt" data-a="incDefend" data-id="${p.id}" data-k="${k}" title="Roll ${RNAME[r]} with this character's modifiers; ${ST.id.type === "Enemy" ? "must beat" : "must equal or beat"} ${p.total}${r !== k ? " (Indomitable: Resistance in place of " + RNAME[k] + ")" : ""}">Contest: ${RNAME[r]}${r !== k ? " (Indomitable)" : ""} (d${C.dice[r]} ${sgn(C.rolls[r] ? C.rolls[r].add : 0)})</button>`
+            `<button class="sm primary" data-a="incDefend" data-id="${p.id}" data-k="${k}" title="Roll ${RNAME[r]} with this character's modifiers; ${ST.id.type === "Enemy" ? "must beat" : "must equal or beat"} ${p.total}${r !== k ? " (Indomitable: Resistance in place of " + RNAME[k] + ")" : ""}">Contest: ${RNAME[r]}${r !== k ? " (Indomitable)" : ""} (d${C.dice[r]} ${sgn(C.rolls[r] ? C.rolls[r].add : 0)})</button>`
         )
         .join(
           ""
-        )}${reactButtons(p, next)}${rxButtons(p)}${dnButton(p)}${!next.length ? '<span class="small muted">No reactionary roll left to contest with.</span>' : ""}</div>${holdOptions(p) ? `<div class="flex" style="margin-top:4px">${holdOptions(p)}${boundOptions(p)}</div>` : ""}</div>`;
+        )}${others ? `<span class="rxgap small muted">Other reactions:</span>${others}` : ""}<span class="rxgap"></span><button class="sm ${noStep ? "primary" : ""}" data-a="incAccept" data-id="${p.id}">Accept outcome</button><button class="sm" data-a="incNegate" data-id="${p.id}">Negate</button>${!next.length ? '<span class="small muted">No reactionary roll left to contest with.</span>' : ""}</div>${holdOptions(p) ? `<div class="flex" style="margin-top:4px">${holdOptions(p)}${boundOptions(p)}</div>` : ""}</div>`;
     }
   ).join("")}</div>`;
 }

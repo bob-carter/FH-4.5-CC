@@ -1019,7 +1019,11 @@ document.addEventListener("paste", ev => {
   if (tg && tg.closest && tg.closest("input,textarea,select,[contenteditable]")) return;
   if (!$("#modal").hidden) return;
   const t = (ev.clipboardData && ev.clipboardData.getData("text")) || "";
-  if (!importKind(t)) return;
+  if (!importKind(t)) {
+    if (/^\s*FH (ROLL|EFFECTS)\b/m.test(t))
+      note("That summary can't be read: it needs at least a Roll: line and a Result: line with a number.");
+    return;
+  }
   ev.preventDefault();
   importAnyText(t);
 });
