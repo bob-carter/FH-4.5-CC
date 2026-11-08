@@ -12331,5 +12331,15 @@
    "b": "Body",
    "q": "(Choice One Main Tentacle. Multiple can be chosen if the Character has Multi-Tentacled.)"
   }
+ ],
+ "meta.clit": [
+  {
+   "b": "Body",
+   "q": "Both Clit and Cock Characteristics cannot be Active at the same time. They must have the appropriate genitalia to use its associated Characteristics."
+  },
+  {
+   "b": "Body",
+   "q": "Cost: 1 AP | Requires Needy Bud, Swollen, or Clitoromegaly"
+  }
  ]
 }

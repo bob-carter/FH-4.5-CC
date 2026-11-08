@@ -447,24 +447,31 @@ REG("Clench", {
 REG("Cock Metamorphose", {
   ability: {
     cost: () => ({ AP: hasName(ST, "Amorphous Blob") || hasName(ST, "True Shapeshifter") ? 0 : 1 }),
-    // the Cock and Balls Characteristics are switched off while the Cock is gone (marked metaOff) and back on when it
-    // returns, never removed; anything else that stops qualifying is still offered for removal
+    // "Both Clit and Cock Characteristics cannot be Active at the same time": the side not in use is switched off (marked
+    // metaOff: 1 for Cock and Balls, "Clit" for the Clit) and back on when it returns, never removed; anything else that
+    // stops qualifying is still offered for removal (locks.js counts metaOff ones as owned for requirements)
     use: () => {
       const g = ST.id.genitals;
       ST.id.genitals = g === "Both" ? "Pussy" : "Both";
-      const gone = ST.id.genitals === "Pussy",
-        L = [];
+      const cockOut = ST.id.genitals === "Both",
+        off = [],
+        on = [];
       ST.chars.forEach(o => {
         const e = BYKEY[o.key];
-        if (!e || e.b !== "Body" || !(e.g === "Cock" || e.g === "Balls")) return;
-        if (gone && o.on !== false) {
-          o.on = false;
-          o.metaOff = 1;
-          L.push(e.n);
-        } else if (!gone && o.metaOff) {
+        if (!e || e.b !== "Body") return;
+        const side = e.g === "Cock" || e.g === "Balls" ? "Cock" : e.g === "Clit" ? "Clit" : "";
+        if (!side) return;
+        const mark = side === "Cock" ? 1 : "Clit";
+        if ((side === "Clit") === cockOut) {
+          if (o.on !== false) {
+            o.on = false;
+            o.metaOff = mark;
+            off.push(e.n);
+          }
+        } else if (o.metaOff) {
           o.on = true;
           delete o.metaOff;
-          L.push(e.n);
+          on.push(e.n);
         }
       });
       setTimeout(() => lockSweep("Genitals changed to " + ST.id.genitals + "."), 0);
@@ -473,7 +480,8 @@ REG("Cock Metamorphose", {
         g +
         " → " +
         ST.id.genitals +
-        (L.length ? " · " + (gone ? "inactive until the Cock returns: " : "active again: ") + L.join(", ") : "")
+        (off.length ? " · inactive until the " + (cockOut ? "Clit" : "Cock") + " returns: " + off.join(", ") : "") +
+        (on.length ? " · active again: " + on.join(", ") : "")
       );
     }
   }

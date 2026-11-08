@@ -41,6 +41,8 @@ const REQ_SPECIAL = {
   "Level 9": st => (st.lvl.level | 0) >= 9 || regRule(st, "idealizedForm")
 }; // Idealized Form resets the Level to 1 and must be kept
 const isMainOf = (n, g) => E.some(x => x.n === n && x.g === g && x.s === "Main" && (x.b === "Body" || x.b === "Soul"));
+// a Characteristic Cock Metamorphose switched off (the Clit while it is a Cock) still counts for requirements
+const metaHas = (st, n) => (st.chars || []).some(o => o.metaOff && BYKEY[o.key] && BYKEY[o.key].n === n);
 // true when e.req is set and not met (a group unlock counts as having any Main of that group). req: "A|B" = A or B;
 // "P&A|B" = P and (A or B)
 function reqUnmet(st, e, unlock) {
@@ -52,7 +54,11 @@ function reqUnmet(st, e, unlock) {
       part =>
         !part
           .split("|")
-          .some(a => (REQ_SPECIAL[a] ? REQ_SPECIAL[a](st) : reqFx(st, a) || hasName(st, a) || (un && isMainOf(a, e.g))))
+          .some(a =>
+            REQ_SPECIAL[a]
+              ? REQ_SPECIAL[a](st)
+              : reqFx(st, a) || hasName(st, a) || metaHas(st, a) || (un && isMainOf(a, e.g))
+          )
     );
 }
 // "fx:Name@Tier": under that Spell's effect at that tier (Super Mini: Magnificent Miniaturize)
@@ -85,11 +91,14 @@ function lockedOwned(st) {
   const keep = st.chars.slice(),
     out = [];
   for (let pass = 0; pass < 6; pass++) {
-    const tmp = Object.assign({}, st, { chars: keep.filter(o => !out.includes(o)) });
+    // Characteristics Cock Metamorphose switched off (metaOff) still count as owned for requirements
+    const tmp = Object.assign({}, st, {
+      chars: keep.filter(o => !out.includes(o)).map(o => (o.metaOff ? Object.assign({}, o, { on: true }) : o))
+    });
     const un = anySecOf(tmp);
     const bad = tmp.chars.filter(o => {
       const e = BYKEY[o.key];
-      return e && o.on !== false && !FORM_SHARED.includes(e.n) && lockReason(tmp, e, un);
+      return e && o.on !== false && !o.metaOff && !FORM_SHARED.includes(e.n) && lockReason(tmp, e, un);
     });
     if (!bad.length) break;
     out.push(...bad);

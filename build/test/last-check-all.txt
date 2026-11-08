@@ -1,9 +1,7 @@
-Full check: current v0.6.4.0 against c2c2a0f (c2c2a0f)
-Goldens: 2425 / 2431 match; 6 differ: Body:Ethereal Beauty|H (setup: state), Body:Ethereal Beauty|E (setup: state), Soul:Extra Extraordinary|H (setup: state), Soul:Extra Extraordinary|E (setup: state), Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
-Interactions: 24 / 26 match
-  boosts: rolls state log, chained and moved state, turns state, battle end state
-  incoming rules: tentacle rolls state log, accept rules state, defences state, restraint state
+Full check: current v0.6.4.1 against c57b976 (c57b976)
+Goldens: 2429 / 2431 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
+Interactions: 26 / 26 match
 Tables: identical (460 entries)
-Rules: 378 / 378 pass
+Rules: 379 / 379 pass
 Files: 71 / 71 pass
-FAILED in 156 s
+FAILED in 154 s
