@@ -169,7 +169,7 @@ function combatPreview() {
     if (R.zone2) use(C.g(key, R.zone2).list);
     if (R.part) use(C.g(key, "PART:" + R.part).list);
     {
-      const uz = USE_ZONE[R.part];
+      const uz = useZone(R.part);
       if (uz && R.zone2 !== uz) use(C.g(key, uz).list);
     }
     if (spell && R.spMode === "Rapid") use([{ src: "Rapid casting", op: "*", v: 2 }]);

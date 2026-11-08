@@ -837,17 +837,39 @@ function compute(st) {
   C.parts = parts;
   // an Enemy Horde: every body part's HP × the number of members (Base Mechanics p.91)
   const hordeN = st.id.type === "Enemy" && st.enemy && st.enemy.horde ? Math.max(1, st.enemy.members | 0) : 1;
+  const rawMax = n => {
+    const p = parts.find(x => x.n === n);
+    if (!p) return 0;
+    return (st.hpMax[n] ?? p.def * hordeN) * (mechFull(st) ? 2 : 1);
+  }; // Full Mech Mode: every part's Max HP doubled
+  // Permanent HP caps, before any total is counted: Extra Extraordinary fixes every body part at 1 (not with Immortal,
+  // Soul Characteristics); Ethereal Beauty sets the character's total HP (user ruling 2026-11-08), shared out in proportion
+  // to each part's own Max HP, at least 1 each, the remainder on the Main Body
+  const xxHP = F.extraX && !F.immortal;
+  const ethCap = !xxHP && typeof etherealCap === "function" ? etherealCap(st) : 0;
+  let capMax = null;
+  if (xxHP) capMax = Object.fromEntries(parts.map(p => [p.n, 1]));
+  else if (ethCap) {
+    const sum = parts.reduce((a, p) => a + rawMax(p.n), 0) || 1;
+    capMax = Object.fromEntries(parts.map(p => [p.n, Math.max(1, fl((rawMax(p.n) * ethCap) / sum))]));
+    const left = ethCap - Object.values(capMax).reduce((a, v) => a + v, 0),
+      core = capMax["Main Body"] != null ? "Main Body" : parts[0] && parts[0].n;
+    if (core && left > 0) capMax[core] += left;
+  }
+  C.hpCap = capMax
+    ? { total: Object.values(capMax).reduce((a, v) => a + v, 0), why: xxHP ? "Extra Extraordinary" : "Ethereal Beauty" }
+    : null;
+  const maxOf = n => {
+    if (!parts.find(x => x.n === n)) return 0;
+    return capMax ? capMax[n] : rawMax(n);
+  };
   const hpOf = n => {
     const p = parts.find(x => x.n === n);
     if (!p) return 0;
     const mx = st.hpMax[n] ?? p.def * hordeN;
-    return st.hp[n] ?? mx;
+    const v = st.hp[n] ?? mx;
+    return capMax ? Math.min(v, capMax[n]) : v;
   };
-  const maxOf = n => {
-    const p = parts.find(x => x.n === n);
-    if (!p) return 0;
-    return F.extraX ? 1 : (st.hpMax[n] ?? p.def * hordeN) * (mechFull(st) ? 2 : 1);
-  }; // Full Mech Mode: every part's Max HP doubled
   const arms = parts.filter(p => /Arm/.test(p.n)),
     legs = parts.filter(p => /Leg/.test(p.n));
   const armsBound = arms.filter(p => st.bound[p.n]).length,
@@ -943,7 +965,7 @@ function compute(st) {
         if (k) {
           let vv = v;
           if (F.mundane && (k === "HP" || k === "SP")) vv *= 2;
-          if (F.extraX && (k === "MM" || k === "MR")) vv *= 2;
+          if (F.extraX && (k === "MM" || k === "MR") && vv > 0) vv *= 2;
           if (F.mundane && !artifactOwned(st) && (k === "MM" || k === "MR")) vv = 0; // Mundane with an Artifact of Power: MM / MR Level Ups
           add(k, vv, "Level " + L + " upgrade", { lvl: 1 });
         }
@@ -1034,7 +1056,7 @@ function compute(st) {
         if (F.mundane && (p.k === "MM" || p.k === "MR")) {
           return 0;
         }
-        if (F.extraX && e.b === "Body" && (p.k === "MM" || p.k === "MR")) r *= 2;
+        if (F.extraX && e.b === "Body" && (p.k === "MM" || p.k === "MR") && r > 0) r *= 2; // MM / MR gained, not penalties
         if (F.mundane && e.b === "Body" && (p.k === "HP" || p.k === "SP")) r *= 2;
         return r;
       };
@@ -1399,19 +1421,55 @@ function compute(st) {
   }
   // specialised AP (usable by one body part only): lost while that part is Bound or at 0 HP
   C.apSpec = [];
+  let tentMains = 0;
   for (const [o, e, kind] of owned) {
     const sp = e && AP_ONLY[e.n];
     if (!sp || o.on === false || (kind === "trait" && traitsOff)) continue;
     if (CHARBOOK(e.b) && (F.blank[e.g] || (F.replaced || {})[e.g]) && e.s === "Main") continue;
     const ap = (e.m && e.m.AP) | 0;
     if (!ap) continue;
+    if (sp.label === "Tentacle") {
+      tentMains++;
+      continue;
+    } // counted once below, for every Tentacle
     const P = parts.filter(p => sp.re.test(p.n));
     const why = sp.lost(st, P, hpOf);
     C.apSpec.push({ src: e.n, label: sp.label, ap, lost: why });
     if (why) add("AP", -ap, e.n + ": " + sp.label + " AP lost (" + why + ")");
   }
+  // Tentacle AP (Body Characteristics, Tentacle): +1 per Tentacle, usable by Tentacles only; Multi-Tentacled's extra
+  // Tentacles each add one (one Main per Tentacle, not one AP per Main as well); Internal Organ Type adds Main Body Max HP ÷ 10
+  // on top (user ruling 2026-11-08). A Tentacle at 0 HP or Bound takes its AP away; with Multi-Tentacled, all Tentacles at
+  // 0 HP set their AP to 1
+  let allTentDown = false;
+  {
+    const tP = parts.filter(p => /^Tentacle( \d+)?$/.test(p.n));
+    const abom = owned.find(([o, e]) => e && e.n === "Tentacle Abomination" && o.on !== false);
+    const io = abom && (abom[0].tier | 0) === 2 ? fl(maxOf("Main Body") / 10) : 0;
+    const multi = owned.find(([o, e]) => e && e.n === "Multi-Tentacled" && o.on !== false);
+    const mv = multi ? vOf(multi[0]) : 0;
+    if ((tP.length || io) && !(abom && (abom[0].tier | 0) < 2)) {
+      const have = tentMains + mv + io, // what the Mains, Multi-Tentacled and Internal Organ Type already added
+        want = tP.length + io;
+      if (want !== have)
+        add("AP", want - have, "Tentacle AP: one per Tentacle" + (tentMains > 1 ? " (not one per Main)" : ""));
+      const down = tP.filter(p => hpOf(p.n) <= 0 || st.bound[p.n]);
+      C.apSpec.push({ src: "Tentacles", label: "Tentacle", ap: want - down.length, lost: "" });
+      if (down.length) {
+        const why = down.map(p => p.n + (st.bound[p.n] ? " Bound" : " at 0 HP")).join(", ");
+        C.apSpec.push({ src: "Tentacles", label: "Tentacle", ap: down.length, lost: why });
+        add("AP", -down.length, "Tentacle AP lost (" + why + ")");
+      }
+      allTentDown = !!multi && tP.length > 1 && tP.every(p => hpOf(p.n) <= 0);
+    }
+  }
   const T = totals(C.contrib);
   const SS = statsFrom(T);
+  if (allTentDown) {
+    SS.AP = 1;
+    C.notes.push("Multi-Tentacled: every Tentacle at 0 HP, AP set to 1");
+  }
+  if (C.hpCap) SS.HP = C.hpCap.total;
   C.T = T;
   C.stats = SS;
   C.totalHPmax = totalHPmax;
@@ -1569,6 +1627,8 @@ const ZONE_PART = {
 };
 // erogenous zones used for a roll ("Using body part"): picking one applies that zone's roll modifiers (Lips "Full": Lewd (Oral) +4)
 const USE_ZONE = { Cock: "CK", Mouth: "O", Pussy: "P", Ass: "A", Breasts: "B" };
+// the zone mods a roll made with this part takes: a Tentacle's are its "Tentacle …" mods (LEW@TENT and the like)
+const useZone = part => USE_ZONE[part] || (/^Tentacle( \d+)?$/.test(part || "") ? "TENT" : "");
 const ZONE_ROLLS = ["LEW", "VIO", "CUR"];
 function zoneUseParts(st, C) {
   const g = st.id.genitals;

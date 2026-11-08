@@ -716,7 +716,7 @@ function doCombatRoll() {
       lines.push("Alt-Ego persona: modifiers flipped");
     }
     {
-      const uz = USE_ZONE[R.part];
+      const uz = useZone(R.part);
       if (uz && R.zone2 !== uz) {
         const z = C.g(sk, uz);
         if (z.list.length) {

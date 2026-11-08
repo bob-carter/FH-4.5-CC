@@ -998,6 +998,10 @@
   {
    "r": "With both Living Plushie and Mundane, the Permanent Low HP is doubled twice (×4)",
    "d": "2026-11-01"
+  },
+  {
+   "r": "The Permanent Low HP is the character's total HP.",
+   "d": "2026-11-08"
   }
  ],
  "gdoc.immortal": [
@@ -12212,6 +12216,82 @@
   {
    "r": "A Blocked roll prevents the Sensitivity Roll.",
    "d": "2026-11-05"
+  }
+ ],
+ "tent.ap": [
+  {
+   "b": "Body",
+   "q": "All Tentacles are required to have HP and give +1 AP that can be used for Offensive Rolls, Held Items, and Spells. This Extra AP must be performed with their Tentacle."
+  },
+  {
+   "b": "Body",
+   "q": "Each Additional Tentacle they have will Equate to an Additional One Offensive Roll Action."
+  },
+  {
+   "b": "Body",
+   "q": "These Extra AP can only be used by Tentacles. Tentacles that have had their HP reduced to Zero will be subtracted from the Total Amount of Actions. If the HP of All Tentacles are Zero, their AP are set to 1."
+  }
+ ],
+ "tent.allDown": [
+  {
+   "b": "Body",
+   "q": "These Extra AP can only be used by Tentacles. Tentacles that have had their HP reduced to Zero will be subtracted from the Total Amount of Actions. If the HP of All Tentacles are Zero, their AP are set to 1."
+  }
+ ],
+ "tent.internalOrgan": [
+  {
+   "b": "Body",
+   "q": "Main Body Max HP ÷ 10 = Number of Actions (Rounded Down)"
+  },
+  {
+   "r": "Internal Organ Type's Actions are added to the Tentacle's own +1 AP.",
+   "d": "2026-11-08"
+  }
+ ],
+ "tent.rollMods": [
+  {
+   "b": "Body",
+   "q": "Aggressive | +10 Tentacle Violate Roll. -10 Tentacle Lewd & Evasion Roll."
+  }
+ ],
+ "ethereal.total": [
+  {
+   "b": "Body",
+   "q": "The power of Enthrallment and Erokinesis in exchange for Permanent Low HP."
+  },
+  {
+   "b": "Body",
+   "q": "Porcelain Doll | +3 | 20"
+  },
+  {
+   "r": "The character's total HP becomes the Permanent HP (20 / 30 / 40).",
+   "d": "2026-11-08"
+  }
+ ],
+ "extraX.hp": [
+  {
+   "b": "Soul",
+   "q": "Their HP for All Body Parts will always remain at 1 and cannot be gained from Level Ups."
+  },
+  {
+   "b": "Soul",
+   "q": "HP change can be overwritten by Immortal."
+  }
+ ],
+ "extraX.penalty": [
+  {
+   "b": "Soul",
+   "q": "All MM and MR gained from Body Characteristics and Level Up Bonuses are Doubled."
+  }
+ ],
+ "meta.keep": [
+  {
+   "b": "Body",
+   "q": "Allows the Character to transform their Clit into a Cock and vice versa. They are free to pick a set of Cock Characteristics to use."
+  },
+  {
+   "b": "Body",
+   "q": "They must have the appropriate genitalia to use its associated Characteristics."
   }
  ]
 }

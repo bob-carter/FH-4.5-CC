@@ -418,19 +418,14 @@ REG("Legless", {
 });
 // Rooted: once Entrenched (its toggle), nobody can move them, themselves included
 const rootedIn = o => !!(o.c || {})["Entrenched (EVA dice d10)"];
-// Multi-Tentacled: +4 Offensive per Tentacle for whoever targets one; a Tentacle at 0 HP takes away its AP; damage to a
-// Tentacle also hits the Main Body
-const tentDown = st => Object.keys(st.hp || {}).filter(n => /^Tentacle( \d+)?$/.test(n) && st.hp[n] <= 0).length;
+// Multi-Tentacled: +4 Offensive per Tentacle for whoever targets one; damage to a Tentacle also hits the Main Body
+// (its Tentacle AP, and the AP a Tentacle at 0 HP takes away: engine.js, Tentacle AP)
 REG("Multi-Tentacled", {
   order: 30,
   targetPen(st, o, v, Rl) {
     const sr = curSR(),
       part = (sr && sr.part) || Rl.vsPart || "";
     return /Tentacle/.test(part) ? v + 4 * ((o.v | 0) + 1) : v;
-  },
-  mods(st, o) {
-    const n = tentDown(st);
-    if (n) return [["AP", -n, "Multi-Tentacled: Tentacles at 0 HP"]];
   },
   damaged(st, o, r, p, part) {
     if (!(r.d > 0) || !/^Tentacle/.test(part || "")) return r;

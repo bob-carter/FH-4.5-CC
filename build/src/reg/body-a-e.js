@@ -447,11 +447,34 @@ REG("Clench", {
 REG("Cock Metamorphose", {
   ability: {
     cost: () => ({ AP: hasName(ST, "Amorphous Blob") || hasName(ST, "True Shapeshifter") ? 0 : 1 }),
+    // the Cock and Balls Characteristics are switched off while the Cock is gone (marked metaOff) and back on when it
+    // returns, never removed; anything else that stops qualifying is still offered for removal
     use: () => {
       const g = ST.id.genitals;
       ST.id.genitals = g === "Both" ? "Pussy" : "Both";
+      const gone = ST.id.genitals === "Pussy",
+        L = [];
+      ST.chars.forEach(o => {
+        const e = BYKEY[o.key];
+        if (!e || e.b !== "Body" || !(e.g === "Cock" || e.g === "Balls")) return;
+        if (gone && o.on !== false) {
+          o.on = false;
+          o.metaOff = 1;
+          L.push(e.n);
+        } else if (!gone && o.metaOff) {
+          o.on = true;
+          delete o.metaOff;
+          L.push(e.n);
+        }
+      });
       setTimeout(() => lockSweep("Genitals changed to " + ST.id.genitals + "."), 0);
-      return "Genitals " + g + " → " + ST.id.genitals;
+      return (
+        "Genitals " +
+        g +
+        " → " +
+        ST.id.genitals +
+        (L.length ? " · " + (gone ? "inactive until the Cock returns: " : "active again: ") + L.join(", ") : "")
+      );
     }
   }
 });
@@ -1135,23 +1158,19 @@ REG("Egg Laying Tentacle", {
     if ((h === "Pussy" && s >= 4) || ((h === "Oral" || h === "Ass") && s >= 5)) P.sensBonus = (P.sensBonus | 0) + 10;
   }
 });
+// Ethereal Beauty: Permanent Low HP, the character's total HP (user ruling 2026-11-08), not with Healthy, Athletic, Swole
+// or Greek Statue. Living Plushie and Mundane each double it (both: ×4, the user ruling of 2026-11-01). The engine applies
+// it before any total is counted (engine.js, Permanent HP caps)
+function etherealCap(st) {
+  const o = st.chars.find(x => x.on !== false && BYKEY[x.key] && BYKEY[x.key].n === "Ethereal Beauty");
+  if (!o || ["Healthy", "Athletic", "Swole", "Greek Statue"].some(n => charNamed(st, n))) return 0;
+  const b = ETHEREAL_HP[o.tier | 0];
+  return b ? b * (hasName(st, "Living Plushie") ? 2 : 1) * (hasName(st, "Mundane") ? 2 : 1) : 0;
+}
 REG("Ethereal Beauty", {
   order: 30,
-  // permanent low Main Body HP (not with Healthy, Athletic, Swole or Greek Statue)
-  // Living Plushie and Mundane each double it (both: ×4, the user ruling of 2026-11-01)
   caps(st, o, C0) {
-    const cap = ETHEREAL_HP[o.tier | 0] * (hasName(st, "Living Plushie") ? 2 : 1) * (hasName(st, "Mundane") ? 2 : 1);
-    if (
-      cap &&
-      !["Healthy", "Athletic", "Swole", "Greek Statue"].some(n => charNamed(st, n)) &&
-      C0.parts.some(p => p.n === "Main Body")
-    ) {
-      const mo = C0.maxOf,
-        ho = C0.hpOf;
-      C0.maxOf = n => (n === "Main Body" ? Math.min(mo(n), cap) : mo(n));
-      C0.hpOf = n => (n === "Main Body" ? Math.min(ho(n), C0.maxOf(n)) : ho(n));
-      C0.notes.push("Ethereal Beauty: Main Body HP " + cap);
-    }
+    if (C0.hpCap && C0.hpCap.why === "Ethereal Beauty") C0.notes.push("Ethereal Beauty: total HP " + C0.hpCap.total);
   }
 });
 // Exotic Meat's Bumpy Ride is chosen (its chosen effect, or a second chosen effect)

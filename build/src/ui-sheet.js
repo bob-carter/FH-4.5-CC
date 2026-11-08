@@ -4,16 +4,17 @@ function renderS3() {
     d = C.dice;
   let h = resStrip();
   // body parts
+  const cap = C.hpCap; // Ethereal Beauty / Extra Extraordinary: Permanent HP, shared out by the sheet (engine.js)
   let pool = C.totalHPmax,
-    allocated = C.parts.reduce((a, p) => a + (ST.hpMax[p.n] ?? p.def), 0);
-  const hpTotal = C.stats.HP + C.parts.filter(p => p.src).reduce((a, p) => a + p.def, 0);
-  h += `<div class="grid g2"><div class="card" data-j="hp"><h4>Body Parts: HP & Binding <span class="r small ${allocated === hpTotal ? "muted" : "warnline"}">Allocated ${allocated} / ${statSpan("HP", hpTotal)} HP${allocated !== hpTotal ? " (edit the max column)" : ""}</span></h4><div class="tw"><table>
+    allocated = cap ? cap.total : C.parts.reduce((a, p) => a + (ST.hpMax[p.n] ?? p.def), 0);
+  const hpTotal = cap ? cap.total : C.stats.HP + C.parts.filter(p => p.src).reduce((a, p) => a + p.def, 0);
+  h += `<div class="grid g2"><div class="card" data-j="hp"><h4>Body Parts: HP & Binding <span class="r small ${allocated === hpTotal ? "muted" : "warnline"}">${cap ? `Total ${statSpan("HP", hpTotal)} HP <span title="Permanent HP: each part's Max is set by the sheet">(${esc(cap.why)})</span>` : `Allocated ${allocated} / ${statSpan("HP", hpTotal)} HP${allocated !== hpTotal ? " (edit the max column)" : ""}`}</span></h4><div class="tw"><table>
    <tr><th>Part</th><th class="num">HP</th><th class="num">Max</th><th style="width:18%"></th><th>Bound <span class="tiny muted">· Roll Str.</span></th><th>Opp. pen.</th></tr>
    ${C.parts
      .map(p => {
        const mx = C.maxOf(p.n),
          cu = C.hpOf(p.n);
-       return `<tr><td>${esc(p.n)}${p.src ? ` <span class="chip">${esc(p.src)}</span>` : ""}${C.cyber.parts.has(p.n) ? ` <span class="chip" title="Cybernetic: damage halved (not Sensitivity), not restored by rests or healing">⚙ cyber</span>` : ""}</td><td class="num">${num("hp." + p.n, cu, "s")}</td><td class="num">${num("hpMax." + p.n, ST.hpMax[p.n] ?? p.def, "s")}</td><td>${bar(cu, mx, "hp")}</td><td>${p.n === "Main Body" ? "—" : chk("bound." + p.n, ST.bound[p.n], "")}${ST.bound[p.n] ? '<span class="bound">bound</span>' : ""}${peActive()
+       return `<tr><td>${esc(p.n)}${p.src ? ` <span class="chip">${esc(p.src)}</span>` : ""}${C.cyber.parts.has(p.n) ? ` <span class="chip" title="Cybernetic: damage halved (not Sensitivity), not restored by rests or healing">⚙ cyber</span>` : ""}</td><td class="num">${num("hp." + p.n, cu, "s")}</td><td class="num">${cap ? `<span title="Set by ${esc(cap.why)}">${mx}</span>` : num("hpMax." + p.n, ST.hpMax[p.n] ?? p.def, "s")}</td><td>${bar(cu, mx, "hp")}</td><td>${p.n === "Main Body" ? "—" : chk("bound." + p.n, ST.bound[p.n], "")}${ST.bound[p.n] ? '<span class="bound">bound</span>' : ""}${peActive()
          .filter(r => r.part === p.n && BYKEY[r.key].s === "Restraints")
          .map(
            r =>
@@ -601,7 +602,7 @@ function renderOwned(kind, arr) {
       if (!e)
         return `<tr><td>${i + 1}</td><td colspan="5" class="badline">Unknown entry ${esc(o.key)} <button class="sm danger" data-a="rmEntry" data-k="${kind}" data-i="${i}">✕</button></td></tr>`;
       const w = reqCheck(e).filter(x => !/Incompatible/.test(x) || true);
-      return `<tr><td class="oc-c">${i + 1}</td><td class="oc-n"><b>${esc(e.n)}</b>${implChip(e)}<div class="tiny muted">${esc(e.b)} · ${esc(e.g)}${e.s ? " · " + esc(e.s) : ""}</div>${e.meta ? `<div class="tiny muted">${esc(e.meta)}</div>` : ""}${w.map(x => `<div class="warnline tiny">⚠ ${esc(x)}</div>`).join("")}${kind === "traits" && ST.id.type === "Enemy" ? chk(`${kind}.${i}.free`, o.free, "free (prerequisite)") : ""}</td>
+      return `<tr><td class="oc-c">${i + 1}</td><td class="oc-n"><b>${esc(e.n)}</b>${implChip(e)}<div class="tiny muted">${esc(e.b)} · ${esc(e.g)}${e.s ? " · " + esc(e.s) : ""}</div>${e.meta ? `<div class="tiny muted">${esc(e.meta)}</div>` : ""}${w.map(x => `<div class="warnline tiny">⚠ ${esc(x)}</div>`).join("")}${o.metaOff && o.on === false ? `<div class="tiny"><span class="chip" title="Cock Metamorphose: back on when the Cock returns">inactive: no Cock</span></div>` : ""}${kind === "traits" && ST.id.type === "Enemy" ? chk(`${kind}.${i}.free`, o.free, "free (prerequisite)") : ""}</td>
     <td class="oc-f" style="min-width:200px">${entryControls(kind, i, o, e)}</td><td class="oc-f" style="min-width:200px">${entryModChips(e, o)}<details class="more"><summary>Rule text ▾</summary><div class="entry-text">${esc(((e.d ? e.d + "\n\n" : "") + (e.x || "")).trim())}</div>${e.note ? `<div class="note">${esc(e.note)}</div>` : ""}</details>${kind === "traits" ? `<div class="small" style="margin-top:4px">${esc(entrySummary(e))}</div>` : ""}</td>
     <td class="oc-c">${chk(`${kind}.${i}.on`, o.on !== false, "")}${handChk(kind, i, o, e)}</td><td class="oc-c"><button class="sm" data-a="mvEntry" data-k="${kind}" data-i="${i}" data-d="-1">↑</button><button class="sm danger" data-a="rmEntry" data-k="${kind}" data-i="${i}">✕</button></td></tr>`;
     })

@@ -1192,6 +1192,7 @@ function defKinds(p) {
   if (p.type === "VIO") L.push("VIO");
   const e = E.find(x => x.n === (p.textSpell || p.sr) && x.b !== "Item");
   if (e && e.g === "Enthrallment") L.push("ENTH");
+  if (/^Tentacle( \d+)?$/.test(p.part || "")) L.push("TENT"); // aimed at a Tentacle: its "Tentacle Evasion" and the like
   return L;
 }
 const ENC_ACT = {
