@@ -1711,7 +1711,7 @@ Object.assign(ACT, CLOTHAIM_ACT, {
   }
 });
 
-Object.assign(ACT, HOLD_ACT, GEM_ACT, CLOTH_STORE_ACT);
+Object.assign(ACT, HOLD_ACT, GEM_ACT, CLOTH_STORE_ACT, TENT_ACT);
 
 Object.assign(ACT, {
   clearDmgMan() {

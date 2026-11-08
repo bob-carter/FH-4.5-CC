@@ -773,11 +773,69 @@ const ADV_ORDER = [
   "Item Proficiency",
   "Mana Barrier"
 ];
+// ---------------------------------------------------------------- TENTACLES
+// one row per Tentacle: the Main Tentacle's Main and Non-Unique Secondaries are ordinary Characteristics (edited here, added
+// or removed in the Characteristics list); Tentacle 2, 3 … (Multi-Tentacled) each pick a Main and one Secondary
+const TENT_MAINS = () => E.filter(e => e.b === "Body" && e.g === "Tentacle" && e.s === "Main");
+const TENT_SECS = () =>
+  E.filter(e => e.b === "Body" && e.g === "Tentacle" && e.s !== "Main" && !TENT_UNIQUE.includes(e.n));
+function tentAdvHTML() {
+  const slots = tentSlots(ST);
+  if (!C.parts.some(p => /^Tentacle/.test(p.n)) && !ST.chars.some(o => tentE(o))) return "";
+  const io = ST.chars.some(
+    o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === "Tentacle Abomination" && (o.tier | 0) === 2
+  );
+  const opt = (L, v, t, f) =>
+    sel(
+      "",
+      [["", "—"]].concat(L.map(e => [e.key, e.n])),
+      v || "",
+      `data-a="tentSet" data-ev="change" data-t="${t}" data-f="${f}" style="width:auto"`
+    );
+  const rows = slots.map((s, t) => {
+    const n = t === 0 ? Math.max(2, s.secs.length) : 1;
+    const secs = [];
+    for (let j = 0; j < n; j++) secs.push(opt(TENT_SECS(), s.secs[j], t, "sec" + j));
+    const name =
+      t === 0 ? (io ? "All Tentacles (Internal Organ Type)" : slots.length > 1 ? "Main Tentacle" : "Tentacle") : s.part;
+    return `<tr><td><b>${esc(name)}</b><div class="tiny muted">${esc(tentLabel(ST, s.part))}</div></td><td>${opt(TENT_MAINS(), s.main, t, "main")}</td><td><div class="flex" style="gap:4px">${secs.join("")}</div></td></tr>`;
+  });
+  return `<div class="card adv" style="margin-top:12px" id="adv-tent"><h4>Tentacles <span class="r small muted">${slots.length > 1 ? slots.length + " Tentacles · the Main Tentacle up to two Secondaries, the others one" : "one Main, up to two Secondaries"}</span></h4>
+   <div class="small muted">Each Tentacle's modifiers and Secondary effects apply to rolls made with it, or aimed at it. The Main Tentacle's picks are its Characteristics; Unique Secondaries (Multi-Tentacled, Tentacle Polymorphism, Tentacle Abomination) don't take a slot.</div>
+   <div class="tw"><table><tr><th>Tentacle</th><th>Main</th><th>Secondary</th></tr>${rows.join("")}</table></div></div>`;
+}
+const TENT_ACT = {
+  tentSet(el) {
+    const t = +el.dataset.t,
+      f = el.dataset.f,
+      k = el.value;
+    if (t === 0) {
+      const ch = ST.chars.filter(o => tentE(o));
+      const cur =
+        f === "main"
+          ? ch.find(o => BYKEY[o.key].s === "Main")
+          : ch.filter(o => BYKEY[o.key].s !== "Main" && !TENT_UNIQUE.includes(BYKEY[o.key].n))[+f.slice(3)];
+      if (cur && k) cur.key = k;
+      else if (cur) ST.chars = ST.chars.filter(o => o !== cur);
+      else if (k) ST.chars.push({ id: uid(), key: k, tier: 0, tier2: 0, v: 0, k: {}, c: {}, on: true });
+    } else {
+      const m = tentMulti(ST);
+      if (!m) return;
+      m.adv = m.adv || {};
+      const T = (m.adv.tents = m.adv.tents || []);
+      T[t - 1] = Object.assign(T[t - 1] || {}, { [f === "main" ? "main" : "sec"]: k });
+    }
+    log("Tentacle " + (t ? t + 1 : "(Main)") + " set", tentLabel(ST, t ? "Tentacle " + (t + 1) : "Tentacle"));
+    commit();
+  }
+};
 function renderS5a() {
   const own = ST.chars.map((o, i) => [o, i, BYKEY[o.key]]).filter(([o, i, e]) => e && ADV[e.n]);
   const missing = ADV_ORDER.filter(n => !own.some(([o, i, e]) => e.n === n));
   let h = `<div class="small muted">Detailed editors for characteristics with many interacting options. Their modifiers apply automatically. ${missing.length ? "Add one:" : ""} ${missing.map(n => `<button class="sm" data-a="addAdv" data-n="${esc(n)}">+ ${esc(n)}</button>`).join(" ")}</div>`;
-  if (!own.length)
+  const tent = tentAdvHTML();
+  h += tent;
+  if (!own.length && !tent)
     h += `<div class="muted small" style="margin-top:8px">None of this character's Characteristics need an advanced editor yet.</div>`;
   own.forEach(([o, i, e]) => {
     const w = reqCheck(e);
@@ -787,7 +845,9 @@ function renderS5a() {
   return sec(
     "s5a",
     "7 · Characteristics - Advanced",
-    own.length ? own.map(([o, i, e]) => e.n).join(", ") : "Cybernetics, Polemokinesis & other complex characteristics",
+    own.length || tent
+      ? (tent ? ["Tentacles"] : []).concat(own.map(([o, i, e]) => e.n)).join(", ")
+      : "Cybernetics, Polemokinesis & other complex characteristics",
     h
   );
 }

@@ -110,7 +110,7 @@ REG("Milker Tentacle", {
   orders: { send: 5.01 },
   boostRules: { milkerLactates: 1 },
   send(st, o, P) {
-    if (P.type === "LEW" && /Tentacle/.test(st.roll.part || "")) {
+    if (P.type === "LEW" && tentWith(st, "Milker Tentacle", st.roll.part)) {
       P.zone = "B";
       P.milker = 1;
       P.label += " (Milker: Breasts)";
@@ -695,7 +695,7 @@ REG("Roper Tentacle", {
   always: {
     bound(st, p) {
       const A = tabOf(p.fromId);
-      if (!A || !/Tentacle/.test(p.using || "") || !hasName(A, "Roper Tentacle")) return;
+      if (!A || !tentWith(A, "Roper Tentacle", p.using)) return;
       const L = C.parts.filter(x => /Arm|Leg/.test(x.n) && !st.bound[x.n] && x.n !== p.part);
       const take = boosted(A, "Roper Tentacle") ? L : L.slice(0, 1);
       take.forEach(x => {

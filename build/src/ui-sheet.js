@@ -14,7 +14,8 @@ function renderS3() {
      .map(p => {
        const mx = C.maxOf(p.n),
          cu = C.hpOf(p.n);
-       return `<tr><td>${esc(p.n)}${p.src ? ` <span class="chip">${esc(p.src)}</span>` : ""}${C.cyber.parts.has(p.n) ? ` <span class="chip" title="Cybernetic: damage halved (not Sensitivity), not restored by rests or healing">⚙ cyber</span>` : ""}</td><td class="num">${num("hp." + p.n, cu, "s")}</td><td class="num">${cap ? `<span title="Set by ${esc(cap.why)}">${mx}</span>` : num("hpMax." + p.n, ST.hpMax[p.n] ?? p.def, "s")}</td><td>${bar(cu, mx, "hp")}</td><td>${p.n === "Main Body" ? "—" : chk("bound." + p.n, ST.bound[p.n], "")}${ST.bound[p.n] ? '<span class="bound">bound</span>' : ""}${peActive()
+       const tc = /^Tentacle( \d+)?$/.test(p.n) ? tentChip(ST, p.n) : "";
+       return `<tr><td>${esc(p.n)}${tc || p.src ? ` <span class="chip">${esc(tc || p.src)}</span>` : ""}${C.cyber.parts.has(p.n) ? ` <span class="chip" title="Cybernetic: damage halved (not Sensitivity), not restored by rests or healing">⚙ cyber</span>` : ""}</td><td class="num">${num("hp." + p.n, cu, "s")}</td><td class="num">${cap ? `<span title="Set by ${esc(cap.why)}">${mx}</span>` : num("hpMax." + p.n, ST.hpMax[p.n] ?? p.def, "s")}</td><td>${bar(cu, mx, "hp")}</td><td>${p.n === "Main Body" ? "—" : chk("bound." + p.n, ST.bound[p.n], "")}${ST.bound[p.n] ? '<span class="bound">bound</span>' : ""}${peActive()
          .filter(r => r.part === p.n && BYKEY[r.key].s === "Restraints")
          .map(
            r =>

@@ -384,7 +384,7 @@ REG("Bloom Tentacle", {
   send(st, o, P) {
     if (
       (P.type === "LEW" || P.type === "VIO") &&
-      /Tentacle/.test(st.roll.part || "") &&
+      tentWith(st, "Bloom Tentacle", st.roll.part) &&
       (P.zone === "N" || P.zone === "CT")
     ) {
       P.bareSkin = 1;
@@ -419,7 +419,7 @@ REG("Bumpy Tentacle", {
   order: 5,
   orders: { send: 5.06 },
   send(st, o, P) {
-    if (P.type === "VIO" && /Tentacle/.test(st.roll.part || ""))
+    if (P.type === "VIO" && tentWith(st, "Bumpy Tentacle", st.roll.part))
       P.sensBonus = (P.sensBonus | 0) + (boosted(st, "Bumpy Tentacle") ? 20 : 5);
   }
 });
@@ -1132,6 +1132,7 @@ REG("Egg Laying Tentacle", {
   // a Violate reaching Stage 4 (Pussy) or 5 (Mouth / Ass) lays an Egg (after Violence)
   landed(A, o, T, p) {
     if (!T || p.type !== "VIO") return;
+    if (/^Tentacle/.test(p.using || "") && !tentWith(A, "Egg Laying Tentacle", p.using)) return; // another Tentacle (Multi-Tentacled)
     const h = holeFor(p.zone);
     const s = h ? T.pen[h] | 0 : 0;
     if ((h === "Pussy" && s >= 4) || ((h === "Oral" || h === "Ass") && s >= 5)) {

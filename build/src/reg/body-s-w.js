@@ -5,7 +5,7 @@ REG("Scrubber Tentacle", {
   order: 5,
   orders: { send: 5.05 },
   send(st, o, P) {
-    if ((P.type === "LEW" || P.type === "VIO") && /Tentacle/.test(st.roll.part || "")) {
+    if ((P.type === "LEW" || P.type === "VIO") && tentWith(st, "Scrubber Tentacle", st.roll.part)) {
       P.sensBonus = (P.sensBonus | 0) + 10;
       if (P.type === "LEW" && boosted(st, "Scrubber Tentacle")) P.ppX = 2;
     }

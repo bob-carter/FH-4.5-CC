@@ -318,7 +318,12 @@ function vsControls() {
     const tC = computeFor(t);
     const parts = tC.parts.map(p => [
       p.n,
-      p.n + " (" + (p.pen || 0) + ")" + (t.bound[p.n] ? " · bound" : "") + (tC.hpOf(p.n) <= 0 ? " · 0 HP" : "")
+      (/^Tentacle/.test(p.n) ? tentLabel(t, p.n) : p.n) +
+        " (" +
+        (p.pen || 0) +
+        ")" +
+        (t.bound[p.n] ? " · bound" : "") +
+        (tC.hpOf(p.n) <= 0 ? " · 0 HP" : "")
     ]);
     if (R.type === "GRA" && hasHair(t)) parts.push(["Hair", "Hair (grapple)" + (t.bound.Hair ? " · bound" : "")]);
     if (graRollNow() && parts.length > 1) {
@@ -1192,7 +1197,7 @@ function defKinds(p) {
   if (p.type === "VIO") L.push("VIO");
   const e = E.find(x => x.n === (p.textSpell || p.sr) && x.b !== "Item");
   if (e && e.g === "Enthrallment") L.push("ENTH");
-  if (/^Tentacle( \d+)?$/.test(p.part || "")) L.push("TENT"); // aimed at a Tentacle: its "Tentacle Evasion" and the like
+  if (/^Tentacle( \d+)?$/.test(p.part || "")) L.push("TENT", "PART:" + p.part); // aimed at a Tentacle: its "Tentacle Evasion" and the like (that Tentacle's own, with Multi-Tentacled)
   return L;
 }
 const ENC_ACT = {

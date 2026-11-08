@@ -429,7 +429,12 @@ function renderS2() {
   if (!zoneUse && R.part && R.part !== "Cock" && USE_ZONE[R.part]) R.part = "";
   const usingParts = C.parts
     .filter(p => !/Main Body|Head/.test(p.n) || /Head/.test(p.n))
-    .map(p => [p.n, p.n + (ST.bound[p.n] ? " (bound)" : "") + (C.hpOf(p.n) <= 0 ? " (0 HP)" : "")])
+    .map(p => [
+      p.n,
+      (/^Tentacle/.test(p.n) ? tentLabel(ST, p.n) : p.n) +
+        (ST.bound[p.n] ? " (bound)" : "") +
+        (C.hpOf(p.n) <= 0 ? " (0 HP)" : "")
+    ])
     .concat(hasCock ? [["Cock", "Cock" + (cockCovered ? " (covered)" : "")]] : [])
     .concat(zoneUse ? zoneUseParts(ST, C) : [])
     .concat(

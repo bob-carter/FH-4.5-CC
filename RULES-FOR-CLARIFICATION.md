@@ -90,6 +90,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Ethereal Beauty: Living Plushie and Mundane | Each doubles the Permanent Low HP: with both it is doubled twice (×4). 2026-11-01. |
 | Ethereal Beauty: "Permanent HP" | The character's total HP becomes 20 / 30 / 40 (not just the Main Body). The sheet shares it out in proportion to each part's own Max HP, at least 1 each, with the remainder on the Main Body. 2026-11-08. |
 | Tentacle Abomination, Internal Organ Type: Actions | The Main Body Max HP ÷ 10 Actions are added to the Tentacle's own +1 AP, and usable by Tentacles only. 2026-11-08. |
+| Tentacle labels | A Tentacle is named by its Main and Secondaries, numbered when there are several: "Aggressive Knotty Tentacle 2". 2026-11-08. |
 | Tentacle Secondaries with Multi-Tentacled | Unique Secondaries (Multi-Tentacled, Tentacle Polymorphism, Tentacle Abomination) don't use one of the Main Tentacle's two Secondary slots. 2026-11-08. |
 | Empathy Sponge | The Protectee still rolls; the Empath takes the PP, the Mana loss and the Penalty Effects. 2026-11-01. |
 | Voodoo Ritual (Sinful, all Victims) | The same result applies to every other member, with no roll and no Resistance. 2026-11-01. |

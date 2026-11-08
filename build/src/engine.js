@@ -575,6 +575,7 @@ function migrate(s) {
   }
   if (!s.uid) s.uid = uid();
   if (!Array.isArray(s.incoming)) s.incoming = [];
+  if (Array.isArray(s.chars)) tentMigrate(s);
   return s;
 }
 
@@ -593,10 +594,81 @@ function boundFree(st, part) {
     restraintFree(st)
   );
 }
+// ======================= TENTACLES =======================
+// Each Tentacle has its own Main and Secondary Tentacle Characteristics (Body Characteristics, Multi-Tentacled). The Main
+// Tentacle's are ordinary Characteristics (its Main, and its Non-Unique Secondaries: the Unique ones don't take a slot, user
+// ruling 2026-11-08); Multi-Tentacled's Tentacle 2, 3 … each pick a Main and one Secondary, kept on the Multi-Tentacled
+// record (o.adv.tents[i] = {main, sec}: entry keys). Those picks are owned as virtual entries (_tent: the Tentacle), whose
+// "Tentacle" modifiers apply to that Tentacle only (compute, curTent)
+const TENT_UNIQUE = ["Multi-Tentacled", "Tentacle Polymorphism", "Tentacle Abomination"];
+const tentE = o => (o && o.on !== false && BYKEY[o.key] && BYKEY[o.key].g === "Tentacle" ? BYKEY[o.key] : null);
+const tentMulti = st =>
+  (st.chars || []).find(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === "Multi-Tentacled");
+function tentSlots(st) {
+  const ch = (st.chars || []).filter(tentE);
+  const main = ch.find(o => BYKEY[o.key].s === "Main"),
+    secs = ch.filter(o => BYKEY[o.key].s !== "Main" && !TENT_UNIQUE.includes(BYKEY[o.key].n));
+  const out = [{ part: "Tentacle", main: main ? main.key : "", secs: secs.map(o => o.key), own: true }];
+  const m = tentMulti(st);
+  if (m) {
+    const T = (m.adv && m.adv.tents) || [];
+    for (let i = 0; i < vOf(m); i++) {
+      const t = T[i] || {};
+      out.push({ part: "Tentacle " + (i + 2), main: BYKEY[t.main] ? t.main : "", secs: BYKEY[t.sec] ? [t.sec] : [] });
+    }
+  }
+  return out;
+}
+// the Tentacle (body part name) making this roll has the named Main or Secondary
+function tentWith(st, name, part) {
+  if (!st || !/^Tentacle( \d+)?$/.test(part || "")) return false;
+  const s = tentSlots(st).find(x => x.part === part);
+  return !!s && [s.main].concat(s.secs).some(k => BYKEY[k] && BYKEY[k].n === name);
+}
+// "Aggressive Knotty Tentacle 2": its Main, its Secondaries (without "Tentacle"), and its number
+function tentLabel(st, part) {
+  const s = tentSlots(st).find(x => x.part === part);
+  if (!s) return part;
+  const w = [s.main]
+    .concat(s.secs)
+    .filter(k => BYKEY[k])
+    .map(k => BYKEY[k].n.replace(/ Tentacle$/, ""));
+  return w.length ? w.join(" ") + " " + part : part;
+}
+// the Body Parts chip: "Aggressive · Knotty Tentacle" ("" when nothing is picked)
+function tentChip(st, part) {
+  const s = tentSlots(st).find(x => x.part === part);
+  return s
+    ? [s.main]
+        .concat(s.secs)
+        .filter(k => BYKEY[k])
+        .map(k => BYKEY[k].n)
+        .join(" · ")
+    : "";
+}
+// a save from before per-Tentacle picks: extra Main Tentacle Characteristics go to Tentacle 2, 3 … (in order)
+function tentMigrate(s) {
+  const m = tentMulti(s);
+  if (!m) return;
+  const mains = s.chars.filter(o => tentE(o) && BYKEY[o.key].s === "Main");
+  if (mains.length < 2) return;
+  m.adv = m.adv || {};
+  const T = (m.adv.tents = m.adv.tents || []);
+  for (const o of mains.slice(1)) {
+    let i = 0;
+    while (i < vOf(m) && T[i] && T[i].main) i++;
+    if (i >= vOf(m)) break;
+    T[i] = Object.assign(T[i] || {}, { main: o.key });
+    s.chars = s.chars.filter(x => x !== o);
+  }
+}
 // ======================= OWNERSHIP HELPERS =======================
 function ownedEntries(st) {
   const out = [];
   for (const o of st.chars) out.push([o, BYKEY[o.key], "char"]);
+  for (const s of st.chars ? tentSlots(st).slice(1) : [])
+    for (const k of [s.main].concat(s.secs))
+      if (BYKEY[k]) out.push([{ key: k, on: true, _via: s.part, _tent: s.part }, BYKEY[k], "virt"]);
   for (const o of st.traits) out.push([o, BYKEY[o.key], "trait"]);
   for (const [k, s] of grantedTraits(st))
     if (!st.traits.some(o => o.key === k)) out.push([{ key: k, on: true, _via: boostLabel(s) }, BYKEY[k], "virt"]);
@@ -910,11 +982,16 @@ function compute(st) {
   // ---- contribution helpers ----
   // curIt: the item copy whose data is being added (its contributions carry it, so one item's share of a stat can be read: gemCap)
   let curIt = null;
+  // curTent: the Tentacle whose Characteristic is being added (with Multi-Tentacled): its "Tentacle" (TENT) modifiers become
+  // that Tentacle's own (PART:Tentacle 2), so they apply only to rolls made with or aimed at it
+  let curTent = null;
   const add = (key, v, src, extra) => {
     if (!v && v !== 0) return;
     const p = parseKey(key);
-    C.contrib.push(Object.assign({ k: p.k, z: p.z, op: p.op, v: +v, src }, curIt ? { it: curIt } : {}, extra || {}));
+    const z = curTent && p.z === "TENT" ? "PART:" + curTent : p.z;
+    C.contrib.push(Object.assign({ k: p.k, z, op: p.op, v: +v, src }, curIt ? { it: curIt } : {}, extra || {}));
   };
+  const multiT = !!tentMulti(st);
   const fpend = []; // pending formulas
   const addMods = (mods, src, opts) => {
     for (const key in mods) {
@@ -1002,6 +1079,7 @@ function compute(st) {
   const CHARBOOK = b => b === "Body" || b === "Soul";
   for (const [o, e, kind] of owned) {
     curIt = kind === "item" ? o.id : null;
+    curTent = o._tent || (multiT && kind === "char" && e && e.g === "Tentacle" ? "Tentacle" : null);
     if (o.on === false) continue;
     if (kind === "item" && !o.eq) continue;
     if (kind === "trait" && traitsOff) continue;
@@ -1153,6 +1231,7 @@ function compute(st) {
     if (kind === "item" && o.mods) modEffects(o, src, false, add, addMods, {});
   }
   curIt = null;
+  curTent = null;
   // Pacification Equipment placed on this character: its data modifiers, once per application (Item registry plan, phase 2)
   for (const r of st.peApplied || []) {
     if (r.dis || (r.odMax && !(r.od > 0))) continue;

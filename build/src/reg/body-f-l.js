@@ -246,7 +246,7 @@ REG("Girthy", {
 REG("Girthy Tentacle", {
   order: 30,
   send(st, o, P, t) {
-    if (P.type !== "VIO" || !/Tentacle/.test(st.roll.part || "") || !t) return;
+    if (P.type !== "VIO" || !tentWith(st, "Girthy Tentacle", st.roll.part) || !t) return;
     const h = holeFor(P.zone);
     if (!h || (t.pen[h] | 0) < 1) return;
     P.sensBonus = (P.sensBonus | 0) + 20;
@@ -739,7 +739,10 @@ REG("Knotty Tentacle", {
   order: 5,
   releaseBlockBy(A, o, t, hole) {
     const s = (t.pen || {})[hole] | 0;
-    if (s >= (boosted(A, "Knotty Tentacle") ? 3 : 4) && /Tentacle/.test(((t.penBy || {})[hole] || {}).with || ""))
+    if (
+      s >= (boosted(A, "Knotty Tentacle") ? 3 : 4) &&
+      tentWith(A, "Knotty Tentacle", ((t.penBy || {})[hole] || {}).with)
+    )
       return "Knotted: can't be released until Defeat or Ejaculation (Knotty Tentacle)";
   }
 });

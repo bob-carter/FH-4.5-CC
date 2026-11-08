@@ -697,7 +697,7 @@ function doCombatRoll() {
           add += z.add;
           mul += z.mul;
           div += z.div;
-          lines.push(ZONENAME[k] + ": " + rollBreakdown(z.list));
+          lines.push((ZONENAME[k] || k.replace(/^PART:/, "")) + ": " + rollBreakdown(z.list));
           use(z.list);
         }
       });

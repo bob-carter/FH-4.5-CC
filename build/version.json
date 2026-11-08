@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.6.3.3",
+  "version": "0.6.4.0",
   "changelog": [
+    {
+      "v": "0.6.4.0",
+      "date": "2026-11-08",
+      "notes": [
+        "Tentacles card in Characteristics - Advanced: one row per Tentacle. The Main Tentacle picks its Main and up to two Non-Unique Secondaries (Unique ones don't take a slot, ruling); each Tentacle from Multi-Tentacled picks its own Main and one Secondary. With Internal Organ Type the one row is shared by all Tentacles.",
+        "Each Tentacle's modifiers and Secondary effects (Bloom, Bumpy, Girthy, Knotty, Milker, Roper, Scrubber, Egg Laying) apply only to rolls made with that Tentacle, or aimed at it.",
+        "Tentacles are labelled by their Main and Secondaries (Aggressive Knotty Tentacle 2) in the Using body part and target dropdowns; the Body Parts chip shows them instead of \"Multi-Tentacled\".",
+        "Saves with several Main Tentacle Characteristics and Multi-Tentacled move the extra Mains to Tentacle 2, 3 … when loaded."
+      ]
+    },
     {
       "v": "0.6.3.3",
       "date": "2026-11-08",

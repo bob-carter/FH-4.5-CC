@@ -478,6 +478,7 @@ const regSig = st =>
             (o.dropped ? 1 : 0) +
             ":" +
             (o.mods ? JSON.stringify(o.mods) : 0) + // the whole of it: a changed setting (a Tsukumogami tier) keeps its length
+            (o.adv && o.adv.tents ? ":t" + JSON.stringify(o.adv.tents) + vOf(o) : "") + // Multi-Tentacled's per-Tentacle picks (owned as virtual entries)
             (o.manual ? ":m" : "") +
             (o.key ? "" : ":" + o.name) +
             (o.stored ? ":s" : "") +

@@ -12293,5 +12293,43 @@
    "b": "Body",
    "q": "They must have the appropriate genitalia to use its associated Characteristics."
   }
+ ],
+ "tent.perTentacle": [
+  {
+   "b": "Body",
+   "q": "Each Individual Tentacle can be given its own Main and One Secondary Tentacle Characteristics (Lewd / Grapple / Violate Focused)."
+  },
+  {
+   "b": "Body",
+   "q": "Aggressive | +10 Tentacle Violate Roll. -10 Tentacle Lewd & Evasion Roll."
+  }
+ ],
+ "tent.secPer": [
+  {
+   "b": "Body",
+   "q": "Each Individual Tentacle can be given its own Main and One Secondary Tentacle Characteristics (Lewd / Grapple / Violate Focused)."
+  }
+ ],
+ "tent.apPer": [
+  {
+   "b": "Body",
+   "q": "All Tentacles are required to have HP and give +1 AP that can be used for Offensive Rolls, Held Items, and Spells. This Extra AP must be performed with their Tentacle."
+  }
+ ],
+ "tent.label": [
+  {
+   "b": "Body",
+   "q": "Each Individual Tentacle can be given its own Main and One Secondary Tentacle Characteristics (Lewd / Grapple / Violate Focused)."
+  },
+  {
+   "r": "Tentacles are labelled by their Main and Secondary Characteristics (Aggressive Knotty Tentacle), numbered when there are several.",
+   "d": "2026-11-08"
+  }
+ ],
+ "tent.migrate": [
+  {
+   "b": "Body",
+   "q": "(Choice One Main Tentacle. Multiple can be chosen if the Character has Multi-Tentacled.)"
+  }
  ]
 }

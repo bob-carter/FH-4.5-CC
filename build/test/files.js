@@ -1190,6 +1190,34 @@ window.FILES_CHECK = async () => {
     eq("rx.order", "Incoming cards show the reaction order and light the current step; the contest comes first as the primary button; several rolls are numbered; a failed step is struck through",
       [true, true, true, ["1", "2"], true], [/1 Evasion or Struggle/.test(r0[0]), /Resistance/.test(r0[1]), firstOk, nums, /Evasion or Struggle/.test(over)]);
   });
+  await try_("tent.ui", "", async () => {
+    const { H } = rp();
+    ST = H;
+    const K = n => E.find(x => x.n === n).key;
+    const add = n => H.chars.push({ id: uid(), key: K(n), tier: 0, tier2: 0, v: 0, k: {}, c: {}, on: true });
+    add("Aggressive");
+    add("Multi-Tentacled");
+    const m = H.chars[H.chars.length - 1];
+    m.v = 1;
+    commit();
+    const set = (t, fld, n) => {
+      const s = document.querySelector('[data-a="tentSet"][data-t="' + t + '"][data-f="' + fld + '"]');
+      s.value = K(n);
+      s.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    set(1, "main", "Loving");
+    await wait(10);
+    set(1, "sec0", "Knotty Tentacle");
+    await wait(10);
+    set(0, "sec0", "Bumpy Tentacle");
+    await wait(10);
+    const saved = m.adv && m.adv.tents && m.adv.tents[0];
+    const opts = [...document.querySelectorAll('[data-bind="roll.part"] option')].map(o => o.textContent);
+    const chip = [...document.querySelectorAll('[data-j="hp"] tr')].map(r => r.innerText).find(x => /^Tentacle 2/.test(x)) || "";
+    const hasBumpy = H.chars.some(o => BYKEY[o.key].n === "Bumpy Tentacle");
+    eq("tent.ui", "The Tentacles card in Characteristics - Advanced sets each Tentacle's Main and Secondary; the Main Tentacle's Secondary is a Characteristic; the Using dropdown and the Body Parts chip show the labels",
+      [K("Loving"), K("Knotty Tentacle"), true, true, true, true], [saved && saved.main, saved && saved.sec, hasBumpy, opts.includes("Loving Knotty Tentacle 2"), opts.includes("Aggressive Bumpy Tentacle"), /Loving · Knotty Tentacle/.test(chip)]);
+  });
   await try_("rx.skip", "", async () => {
     const { F, H } = rp();
     const q = shoot(F, H, "CUR");
