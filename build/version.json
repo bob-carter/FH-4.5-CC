@@ -1,7 +1,21 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.6.4.1",
+  "version": "0.6.4.2",
   "changelog": [
+    {
+      "v": "0.6.4.2",
+      "date": "2026-11-12",
+      "notes": [
+        "Gravity Drive grants Feather Weight whenever it is equipped (ruling); an owned Lead Weight is turned off meanwhile (marked on its card) and back on when the Drive comes off.",
+        "Fixed: Gravity Shift's Lead or Feather Weight did nothing; it now grants the Characteristic for the battle the same way.",
+        "Special Ammo is Equipped to a Ranged Weapon (a \"loaded in\" choice) instead of being held in a limb; it is unloaded when no Ranged Weapon is equipped, and only the weapon it is loaded in fires it.",
+        "The total Weight carried is rounded down, so decimal weights (Ammo) no longer give decimal Encumbrance penalties.",
+        "Hidden Compartment offers equipped items too (ruling); hiding one unequips it. When nothing fits it says why.",
+        "Prodigious Spellslinger's card, and its note on Armory Creation, now say that Materialized Weapon and Ammo Damage and Shield OD are doubled (already applied).",
+        "Magical Girl Transformation with Gemstone Host: a choice on the Transformation card takes the 100 Mana to transform and the upkeep from her Special Gemstone first, the rest from her own; she reverts only when both are empty (clarification and ruling).",
+        "Imbue checked end to end and added to the rules checks."
+      ]
+    },
     {
       "v": "0.6.4.1",
       "date": "2026-11-08",

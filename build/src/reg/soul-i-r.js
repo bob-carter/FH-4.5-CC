@@ -989,7 +989,8 @@ REG("Prodigious Spellslinger", {
       "Anti-Magic": "Spell Tier is lowered to Moderate.",
       "Incorporeal": "Spell Tier is lowered to Moderate.",
       "Shift Phase": "Become invincible to everything for 1 turn. Once per Battle.",
-      "Armory Creation": "Mana cost is halved (rounded down).",
+      "Armory Creation":
+        "Mana cost is halved (rounded down). Materialized Weapon and Ammo Damage and Shield OD are doubled (applied).",
       "Phantom Armor": "Mana cost is halved (rounded down)."
     }
   }

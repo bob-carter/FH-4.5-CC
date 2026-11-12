@@ -83,6 +83,10 @@ function formSwitch(st, id, why) {
     t: Date.now()
   });
 }
+// Magical Girl Mana from her Special Gemstone (Gemstone Host; user clarification 2026-11-12): with cur.mgGem the 100 Mana to
+// transform and the upkeep come from the Gemstone first, the rest from her Mana Meter; she reverts only when both are empty
+const mgGemOn = st => !!(st.cur.mgGem && typeof gemStoredMana === "function" && gemState(st));
+const mgMana = st => Math.max(0, st.cur.mm | 0) + (mgGemOn(st) ? gemStoredMana(st) : 0);
 // Magical Girl upkeep at the end of each turn (Mana Gain is applied first)
 function formTurn(st, notes) {
   if (!isMG(st) || !isTransformed(st)) return;
@@ -92,9 +96,20 @@ function formTurn(st, notes) {
     techShutdown(st, notes);
     return;
   }
-  st.cur.mm = Math.max(0, st.cur.mm - 100);
-  notes.push("Magical Girl State: −100 Mana");
-  if (st.cur.mm <= 0 && !artifactHeld(st)) {
+  let left = 100;
+  if (mgGemOn(st)) {
+    const g = gemState(st),
+      t = Math.min(gemStoredMana(st), left);
+    if (t) {
+      g.A.mm = (g.A.mm | 0) - t;
+      left -= t;
+    }
+    notes.push(
+      "Magical Girl State: −" + t + " Mana from the Special Gemstone" + (left ? ", −" + left + " from her own" : "")
+    );
+  } else notes.push("Magical Girl State: −100 Mana");
+  st.cur.mm = Math.max(0, st.cur.mm - left);
+  if (mgMana(st) <= 0 && !artifactHeld(st)) {
     formSwitch(st, "base", "Out of Mana");
     notes.push("Out of Mana: reverted to Civilian");
   }
@@ -110,7 +125,7 @@ function renderForms() {
    <div class="flex">${btn("base", mg ? "Civilian" : "Unpowered")}${F.list.map(f => btn(f.id, f.name)).join("")}
     <button class="sm" data-a="formAdd" data-k="copy" title="New Transformed state starting from this state's Characteristics and Traits">+ State (copy)</button><button class="sm" data-a="formAdd" data-k="blank" title="New Transformed state with no Characteristics or Traits">+ State (blank)</button></div>
    ${act ? `<div class="row" style="margin-top:8px"><div><label>State name</label>${txt(`forms.list.${F.list.indexOf(act)}.name`, act.name)}</div><div class="shrink"><label>&nbsp;</label><button class="sm danger" data-a="formDel" data-id="${act.id}">Delete this state</button></div></div>` : ""}
-   <div class="small" style="margin-top:6px">${chk("forms.disableTraits", F.disableTraits !== false, "Disable all Traits while " + (mg ? "Civilian" : "Unpowered"))}</div>
+   <div class="small" style="margin-top:6px">${chk("forms.disableTraits", F.disableTraits !== false, "Disable all Traits while " + (mg ? "Civilian" : "Unpowered"))}${mg && typeof gemState === "function" && gemState(ST) ? " " + chk("cur.mgGem", !!ST.cur.mgGem, "Mana to transform and the 100 per turn from her Special Gemstone first (" + gemStoredMana(ST) + " stored)") : ""}</div>
    <div class="tiny muted" style="margin-top:6px">Each state has its own Characteristics, Traits and Blessings & Curses; edit whichever state is active. ${FORM_SHARED.join(" and ")} apply to every state. Items and clothing carry over unless marked “${esc("only in this state")}”. Transforming from ${mg ? "Civilian" : "Unpowered"} fully heals and removes all penalties.
    ${mg ? "Civilian: no Level Up bonuses, Offensive/Evasion/Escape/Struggle on d10; transforming needs a successful Short or Long Rest and 100 Mana; the Magical Girl State costs 100 Mana per turn." : "Unpowered: no Mana or Spells (Traits per the checkbox above); transforming costs 1 AP, once per Battle."} Battles always start Untransformed.</div></div>`;
 }
@@ -128,8 +143,13 @@ const FORM_ACT = {
         if (ST.cur.ap < 1) warn.push("Transforming costs 1 AP (has " + ST.cur.ap + ").");
       }
     }
-    if (toPowered && isMG(ST) && ST.cur.mm < 100)
-      warn.push("A Magical Girl needs at least 100 Mana to transform (has " + ST.cur.mm + ").");
+    if (toPowered && isMG(ST) && mgMana(ST) < 100)
+      warn.push(
+        "A Magical Girl needs at least 100 Mana to transform (has " +
+          mgMana(ST) +
+          (mgGemOn(ST) ? ", her Special Gemstone's included" : "") +
+          ")."
+      );
     if (warn.length && !(await ask(warn.join("\n") + "\n\nSwitch anyway?", "Switch"))) return;
     if (toPowered && ST.cur.inBattle) {
       ST.cur.henshinUsed = true;

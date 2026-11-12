@@ -487,7 +487,12 @@ const regSig = st =>
         )
         .join(",")
     )
-    .join("|") + (st.bc && earthBound(st) ? "|eb" : "");
+    .join("|") +
+  (st.bc && earthBound(st) ? "|eb" : "") +
+  (st.temps || [])
+    .filter(t => t.flags && (t.flags.lead || t.flags.feather))
+    .map(t => "|gs" + t.name)
+    .join(""); // Gravity Shift's granted Lead / Feather Weight
 function regOwned(st) {
   if (!REG_N || !st || !st.chars) return [];
   const sig = regSig(st),

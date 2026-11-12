@@ -1,7 +1,9 @@
-Full check: current v0.6.4.1 against c57b976 (c57b976)
-Goldens: 2429 / 2431 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
+Full check: current v0.6.4.2 against 50a965a (50a965a)
+Goldens: 2407 / 2431 match; 24 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log), Magic:Gravity Shift|H (entry action: state), Magic:Gravity Shift|E (entry action: state), Item:Adhesive Bandages|H (setup: state), Item:Adhesive Bandages|E (setup: state), Item:Adhesive Surgical Tape|H (setup: state), Item:Adhesive Surgical Tape|E (setup: state), Item:Compression Wrap|H (setup: state), Item:Compression Wrap|E (setup: state), Item:Rolled Gauze|H (setup: state), Item:Rolled Gauze|E (setup: state), Item:Povidone-Iodine Wipe|H (setup: state), Item:Povidone-Iodine Wipe|E (setup: state), Item:Saline Solution Spray|H (setup: state), Item:Saline Solution Spray|E (setup: state), Item:Chlorhexidine Solution Spray|H (setup: state), Item:Chlorhexidine Solution Spray|E (setup: state), Item:Quick Treatments|H (setup: state), Item:Quick Treatments|E (setup: state) …
 Interactions: 26 / 26 match
-Tables: identical (460 entries)
-Rules: 379 / 379 pass
+Tables: 2 differences (460 entries)
+  ABIL Hidden Compartment: differs
+  TRAIT_BOOSTS Prodigious Spellslinger: differs
+Rules: 386 / 386 pass
 Files: 71 / 71 pass
 FAILED in 154 s

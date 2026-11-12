@@ -632,6 +632,11 @@
     "sensPre"
    ]
   },
+  "mgGem": {
+   "lifetime": "saved",
+   "cleared": [],
+   "note": "Magical Girl: the 100 Mana to transform and the upkeep come from her Special Gemstone first (forms.js mgGemOn)"
+  },
   "minionOf": {
    "lifetime": "saved",
    "cleared": []

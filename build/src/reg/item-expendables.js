@@ -710,13 +710,14 @@ const rangedHeld = st =>
 REG("Special Ammo", {
   order: 5,
   // loaded into a Ranged Weapon (equipped), it can't be aimed at
-  item: { noAim: (st, o) => !!o.eq },
+  item: { noAim: (st, o) => !!o.eq, loaded: 1 }, // loaded: Equipped to a Ranged Weapon, not held (more.js isAmmo)
   proficiency: [
     "Can unload multiple Ammo equipped to a Weapon from a single Attack.",
     "Each use damages the Weapon by the Ammo's Extra Physical Damage."
   ],
+  // its EPD counts while it is loaded in an equipped Ranged Weapon (o.load, more.js ammoLoad)
   tierGate(st, o) {
-    return !rangedHeld(st);
+    return !rangedHeld(st) || !(o.eq && (!o.load || rangedWeapons(st).some(w => w.id === o.load)));
   },
   // proficient: a volley (o.volley Ammo) from one Attack, each adding its EPD
   itemUI: (st, o, i) =>
@@ -741,6 +742,7 @@ REG("Special Ammo", {
     if (key !== "ATT" || !rangedHeld(st) || !st.roll.weapon) return;
     const w = st.items.find(x => x.id === st.roll.weapon);
     if (!w || !/^Ranged/.test((tierOf(BYKEY[w.key], w, 2) || [""])[0])) return;
+    if (o.load && o.load !== w.id) return; // loaded in another weapon
     const vol = st.temps.some(t => t.name === "Special Ammo volley") ? Math.min(o.volley | 0, o.qty || 1) : 1;
     st.temps = st.temps.filter(t => t.name !== "Special Ammo volley");
     for (let k = 0; k < vol; k++) {

@@ -12341,5 +12341,67 @@
    "b": "Body",
    "q": "Cost: 1 AP | Requires Needy Bud, Swollen, or Clitoromegaly"
   }
+ ],
+ "gravity.drive": [
+  {
+   "b": "Items",
+   "q": "Manipulates the direction of gravity on the wearer. Grants Feather Weight and Immunity to All Gyrokinesis Traits while Airborne."
+  },
+  {
+   "r": "Gravity Drive grants Feather Weight whenever it is equipped; an owned Lead Weight is turned off meanwhile.",
+   "d": "2026-11-12"
+  }
+ ],
+ "gravity.shift": [
+  {
+   "b": "Magic",
+   "q": "Temporarily grants Any Character the properties of either Lead or Feather Weight. Can also be used to temporarily remove Lead or Feather Weight from a Character for the duration of a Battle."
+  }
+ ],
+ "ammo.load": [
+  {
+   "b": "Items",
+   "q": "Each individual piece of Ammo is considered an Item. To use Ammo, it must be Equipped to a Ranged Weapon. This can be done preemptively before Battle. Ammo can be Equipped directly to an Equipped Ranged Weapon during Battle."
+  }
+ ],
+ "weight.floor": [
+  {
+   "b": "Base",
+   "q": "Characters can exceed their WC at a Cost. Every 1 Point in Weight over their WC will give -2 to All Offensive and Reactionary Rolls except Resistance, Barrier, and Sensitivity."
+  },
+  {
+   "r": "Decimal weights (Ammo) are rounded down.",
+   "d": "2026-11-12"
+  }
+ ],
+ "hidden.equipped": [
+  {
+   "b": "Body",
+   "q": "Using the generous valley in between her mountains, she can keep One Unequipped Item Hidden in her cleavage. What Item can be stored is Determined by its Weight and the size of her Breast."
+  },
+  {
+   "r": "Equipped items are offered too; hiding one unequips it.",
+   "d": "2026-11-12"
+  }
+ ],
+ "imbue.attack": [
+  {
+   "b": "Magic",
+   "q": "It Cost 2 AP to Imbue an Elemental."
+  },
+  {
+   "b": "Magic",
+   "q": "Once an Action or Item has been Imbued it will persist throughout the Entire Battle."
+  }
+ ],
+ "mg.gem": [
+  {
+   "b": "Soul",
+   "q": "Maintaining her Magical Girl State will Cost 100 Mana per Turn. Once she has been completely depleted of Mana, she will be forced to revert back to her Civilian State. In order to transform back into a Magical Girl, she would need a Minimum of 100 Mana."
+  },
+  {
+   "r": "This can be sourced from her Special Gemstone if she has Gemstone Host. She reverts only when both her Mana and the Gemstone's are empty.",
+   "d": "2026-11-12"
+  }
  ]
 }

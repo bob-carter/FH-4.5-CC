@@ -337,8 +337,22 @@ function armPairs(c) {
 }
 const isHeldItem = o => {
   const e = o && BYKEY[o.key];
-  return !!(e && itemProps(e, o).held);
+  return !!(e && itemProps(e, o).held) && !isAmmo(o);
 };
+// Special Ammo is Equipped to a Ranged Weapon, not held in a limb (Items, Special Ammo: "To use Ammo, it must be Equipped to a
+// Ranged Weapon"): o.load is that weapon's id; it is unloaded (unequipped) when the weapon is dropped or unequipped
+const isAmmo = o => !!o && itemIs(o, "loaded"); // item.loaded: Special Ammo (reg/item-expendables.js)
+const rangedWeapons = st =>
+  (st.items || []).filter(
+    o => itemActive(o) && itemIs(o, "weapon") && /^Ranged/.test((tierOf(BYKEY[o.key], o, 2) || [""])[0])
+  );
+function ammoLoad(st, o) {
+  const W = rangedWeapons(st);
+  if (o.load && W.some(w => w.id === o.load)) return "";
+  if (!W.length) return itemName(o) + " is Equipped to a Ranged Weapon: equip one first";
+  o.load = W[0].id;
+  return "";
+}
 const twoHanded = o => {
   const e = BYKEY[o.key],
     t = e && tierOf(e, o, 1);
@@ -380,6 +394,7 @@ function heldChoices(st, o, c) {
 }
 // give a held item a limb (keeps a valid one); "" or why it can't be held
 function heldAssign(st, o, c) {
+  if (isAmmo(o)) return ammoLoad(st, o);
   if (!isHeldItem(o)) return "";
   c = c || computeFor(st);
   if (twoHanded(o)) {
@@ -471,6 +486,24 @@ function heldSweep(st) {
   const c = computeFor(st),
     out = [],
     put = [];
+  // Ammo whose Ranged Weapon is gone: loaded into another equipped one, else unloaded
+  const W = rangedWeapons(st);
+  st.items
+    .filter(o => isAmmo(o) && itemActive(o) && !W.some(w => w.id === o.load))
+    .forEach(o => {
+      if (W.length) o.load = W[0].id;
+      else {
+        o.eq = false;
+        delete o.load;
+        itemEvent(st, o, "unequip");
+        st.log.unshift({
+          title: "Ammo unloaded",
+          body: itemName(o) + ": no Ranged Weapon equipped to hold it",
+          turn: st.cur.turn,
+          t: Date.now()
+        });
+      }
+    });
   heldNow(st).forEach(o => {
     if (extraOf(st, o.slot)) return;
     const P = slotParts(o.slot);

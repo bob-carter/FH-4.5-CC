@@ -559,17 +559,19 @@ REG("Herbivore", {
 REG("Hidden Compartment", {
   ability: {
     ok: () => (isExposed(ST, "Chest") ? "Breasts are exposed" : ""),
+    // "One Unequipped Item": an equipped one is offered too and unequipped when hidden (user ruling 2026-11-12)
     ui: () => {
       const mx = hasName(ST, "Gargantuan Mana Jugs") ? 8 : hasName(ST, "Massive Mana Jugs") ? 4 : 2;
-      const L = ST.items.filter(o => !o.eq && !o.dropped && BYKEY[o.key] && itemProps(BYKEY[o.key], o).w <= mx);
+      const all = ST.items.filter(o => !o.dropped && !o.paIn && BYKEY[o.key]);
+      const L = all.filter(o => itemProps(BYKEY[o.key], o).w <= mx);
       return L.length
         ? sel(
             "",
-            L.map(o => [o.id, itemName(o) + (o.hidden ? " (hidden)" : "")]),
+            L.map(o => [o.id, itemName(o) + (o.hidden ? " (hidden)" : o.eq ? " (equipped: unequips it)" : "")]),
             "",
             'class="abil-in" data-in="k" style="width:auto"'
           )
-        : '<span class="tiny muted">nothing small enough</span>';
+        : `<span class="tiny muted">${all.length ? "no item of Weight " + mx + " or less" : "no items"}</span>`;
     },
     use: i => {
       const o = ST.items.find(x => x.id === i.k);
@@ -581,9 +583,16 @@ REG("Hidden Compartment", {
         delete o.hidden;
         return itemName(o) + " taken out";
       }
+      const was = !!o.eq;
+      if (was) {
+        o.eq = false;
+        delete o.slot;
+        delete o.load;
+        itemEvent(ST, o, "unequip");
+      }
       o.hidden = "cleavage";
       o.wasHidden = 1;
-      return itemName(o) + " hidden in her cleavage";
+      return itemName(o) + (was ? " unequipped and" : "") + " hidden in her cleavage";
     }
   }
 });

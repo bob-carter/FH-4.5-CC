@@ -662,10 +662,32 @@ function tentMigrate(s) {
     s.chars = s.chars.filter(x => x !== o);
   }
 }
+// ======================= GRANTED LEAD / FEATHER WEIGHT =======================
+// Gravity Shift (its effect, flags lead / feather) and an equipped item with item.grants (Gravity Drive: Feather Weight, whenever equipped: user ruling
+// 2026-11-12) grant the Characteristic as a virtual entry; an owned opposite one (Lead / Feather Weight are incompatible) is set
+// aside while it lasts, not removed. Gravity Shift, cast later, wins over the Drive.
+const WEIGHT_OPP = { "Lead Weight": "Feather Weight", "Feather Weight": "Lead Weight" };
+function weightGrant(st) {
+  const fx = (st.temps || []).find(t => t.flags && (t.flags.lead || t.flags.feather));
+  if (fx) return { n: fx.flags.lead ? "Lead Weight" : "Feather Weight", via: fx.name };
+  const gd = (st.items || []).find(
+    o => typeof itemActive === "function" && itemActive(o) && itemRec(BYKEY[o.key]).grants === "Feather Weight"
+  );
+  return gd ? { n: "Feather Weight", via: itemName(gd) } : null;
+}
 // ======================= OWNERSHIP HELPERS =======================
 function ownedEntries(st) {
   const out = [];
-  for (const o of st.chars) out.push([o, BYKEY[o.key], "char"]);
+  const wg = st.chars ? weightGrant(st) : null;
+  for (const o of st.chars) {
+    const e = BYKEY[o.key];
+    if (wg && e && e.n === WEIGHT_OPP[wg.n]) continue; // set aside by the granted one
+    out.push([o, e, "char"]);
+  }
+  if (wg && !st.chars.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === wg.n)) {
+    const e = E.find(x => x.n === wg.n && x.b === "Body");
+    if (e) out.push([{ key: e.key, on: true, _via: wg.via }, e, "virt"]);
+  }
   for (const s of st.chars ? tentSlots(st).slice(1) : [])
     for (const k of [s.main].concat(s.secs))
       if (BYKEY[k]) out.push([{ key: k, on: true, _via: s.part, _tent: s.part }, BYKEY[k], "virt"]);
@@ -716,6 +738,10 @@ function itemGrantedKeys(st) {
 function hasName(st, n) {
   const off = typeof paDisKeys === "function" && st.clothes ? paDisKeys(st) : null; // integrated into a Power Armor piece at 0 CD
   const ok = k => !(off && off.has(k));
+  if (WEIGHT_OPP[n] && st.chars) {
+    const wg = weightGrant(st);
+    if (wg) return wg.n === n; // granted, or set aside by the granted opposite
+  }
   return (
     grantedTraits(st).some(([k]) => BYKEY[k].n === n && ok(k)) ||
     st.chars.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n) ||
@@ -831,6 +857,10 @@ function compute(st) {
   const isEnemy = st.id.type === "Enemy";
   const statusOn = n => st.status.some(s => s.name === n);
   const owned = ownedEntries(st);
+  {
+    const wg = weightGrant(st);
+    if (wg) C.notes.push(wg.n + " from " + wg.via);
+  }
   const hasDW = regRule(st, "dwUpgrades");
   const traitsOff =
     (st.temps || []).some(t => t.flags && t.flags.traitsOff) ||
@@ -1433,6 +1463,8 @@ function compute(st) {
   weight = regReduce("extraWeight", st, weight);
   weight += (st.temps || []).reduce((a, e) => a + ((e.flags && e.flags.addWeight) | 0), 0);
   weight += fl(armorW / 4);
+  // "Every 1 Point in Weight over their WC": whole points only, so the total carried (Ammo's 0.25 and the like) is rounded down
+  weight = fl(weight);
   C.weight = weight;
   const exposedInfo = coverage(st);
   const soulCount = st.chars.filter(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].b === "Soul").length;

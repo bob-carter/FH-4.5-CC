@@ -404,6 +404,8 @@ REG("Jet Boots", {
 
 // ---- Flight gear (the AP for changing position is rule text)
 REG("Gravity Drive", {
+  // grants Feather Weight whenever equipped (user ruling 2026-11-12; engine.js weightGrant)
+  item: { grants: "Feather Weight" },
   immuneTest(st, o, n, b, e) {
     return !!(e && e.g === "Gyrokinesis" && st.status.some(s => s.name === "Airborne"));
   }

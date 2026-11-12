@@ -90,6 +90,10 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Ethereal Beauty: Living Plushie and Mundane | Each doubles the Permanent Low HP: with both it is doubled twice (×4). 2026-11-01. |
 | Ethereal Beauty: "Permanent HP" | The character's total HP becomes 20 / 30 / 40 (not just the Main Body). The sheet shares it out in proportion to each part's own Max HP, at least 1 each, with the remainder on the Main Body. 2026-11-08. |
 | Tentacle Abomination, Internal Organ Type: Actions | The Main Body Max HP ÷ 10 Actions are added to the Tentacle's own +1 AP, and usable by Tentacles only. 2026-11-08. |
+| Gravity Drive: Feather Weight | Granted whenever the Gravity Drive is equipped (not only while Airborne); an owned Lead Weight is turned off meanwhile. 2026-11-12. |
+| Ammo and decimal Weight | The total Weight carried is rounded down before it is compared with WC. 2026-11-12. |
+| Hidden Compartment: equipped items | Equipped items can be hidden too; hiding one unequips it. 2026-11-12. |
+| Magical Girl Transformation: Special Gemstone | The Mana can be sourced from her Special Gemstone if she has Gemstone Host: the 100 to transform and the 100 per turn come from the Gemstone first, the rest from her own Mana; she reverts only when both are empty. 2026-11-12. |
 | Tentacle labels | A Tentacle is named by its Main and Secondaries, numbered when there are several: "Aggressive Knotty Tentacle 2". 2026-11-08. |
 | Tentacle Secondaries with Multi-Tentacled | Unique Secondaries (Multi-Tentacled, Tentacle Polymorphism, Tentacle Abomination) don't use one of the Main Tentacle's two Secondary slots. 2026-11-08. |
 | Empathy Sponge | The Protectee still rolls; the Empath takes the PP, the Mana loss and the Penalty Effects. 2026-11-01. |
