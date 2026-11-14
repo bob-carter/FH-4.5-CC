@@ -90,6 +90,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Ethereal Beauty: Living Plushie and Mundane | Each doubles the Permanent Low HP: with both it is doubled twice (×4). 2026-11-01. |
 | Ethereal Beauty: "Permanent HP" | The character's total HP becomes 20 / 30 / 40 (not just the Main Body). The sheet shares it out in proportion to each part's own Max HP, at least 1 each, with the remainder on the Main Body. 2026-11-08. |
 | Tentacle Abomination, Internal Organ Type: Actions | The Main Body Max HP ÷ 10 Actions are added to the Tentacle's own +1 AP, and usable by Tentacles only. 2026-11-08. |
+| Intimate Connection: joining a bond | Kissing an ally who is in a Magical Bond you aren't in brings you into their bond (unbreakably, until the end of battle). 2026-11-14. |
 | C.O.N.D.O.M.S.: breaking | The Bubble is down once all three Layers burst, but it still regenerates. At 0 OD it bursts too and can't regenerate until the C.O.N.D.O.M.S. is repaired. 2026-11-14. |
 | C.O.N.D.O.M.S.: recovery | The turn count starts when the first Layer takes damage; a Short or Long Rest also brings the Layers back. 2026-11-14. |
 | C.O.N.D.O.M.S.: what it stops | Everything aimed at the wearer, without costing a Layer; only Direct Damage costs one; True Damage doesn't get through. 2026-11-14. |

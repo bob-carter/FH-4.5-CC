@@ -12493,5 +12493,19 @@
    "r": "A Short or Long Rest brings the Layers back.",
    "d": "2026-11-14"
   }
+ ],
+ "tp.kissJoin": [
+  {
+   "b": "Magic",
+   "q": "~~~~ Intimate Connection … Active | Cost: 1 AP"
+  },
+  {
+   "b": "Magic",
+   "q": "Establish an Unbreakable Magical Bond with a Special Kiss between Yourself and an Ally whenever you Cast Wordless Connection or Kiss an Ally who is already connected to Magical Bond."
+  },
+  {
+   "r": "Kissing an ally who is in a bond you aren't in brings you into their bond.",
+   "d": "2026-11-14"
+  }
  ]
 }

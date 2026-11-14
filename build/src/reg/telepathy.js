@@ -135,9 +135,16 @@ function bondDialog(id) {
     by = L && tabOf(L.by);
   if (!L || !by) return;
   const s = (by.cur.sustain || []).find(x => x.link === L.sus);
-  const rows = [L.by].concat((s ? s.targets : []).filter(t => t !== L.by && tabOf(t)));
+  // those who kissed their way into a bond (Intimate Connection) have no Spell effect but stay eligible
+  const firm = L.bonds.flatMap(b => b.firm || []);
+  const rows = [L.by].concat(
+    (s ? s.targets : []).concat(firm).filter((t, i, a) => t !== L.by && tabOf(t) && a.indexOf(t) === i)
+  );
   const elig = rows.filter(
-    t => t === L.by || TABS.some(x => TAB_ID(x) === t && fxList(x).some(e => e.sus && e.sus.link === L.sus))
+    t =>
+      t === L.by ||
+      firm.includes(t) ||
+      TABS.some(x => TAB_ID(x) === t && fxList(x).some(e => e.sus && e.sus.link === L.sus))
   );
   let cols = L.bonds.length ? L.bonds.map(b => elig.filter(t => b.members.includes(t))) : [elig.slice()];
   const m = $("#modal");
@@ -206,10 +213,21 @@ function tpRegroup(L, cols) {
 function telepathyHTML() {
   if (!REG_N) return "";
   const me = TAB_ID(ST);
-  const L = tpLinks().filter(x => x.by === me || x.bonds.some(b => b.members.includes(me)));
-  if (!L.length) return "";
   const kiss = hasName(ST, "Intimate Connection"),
     ban = hasName(ST, "IP Ban");
+  // Intimate Connection: who this character can kiss in bond b (Near allies in it; not when both are already kissed)
+  const kissable = b =>
+    kiss
+      ? b.members.filter(id => {
+          const t = tabOf(id),
+            f = b.firm || [];
+          return (
+            id !== me && t && isAlly(t, ST) && rangeBetween(ST, t) === "Near" && !(f.includes(id) && f.includes(me))
+          );
+        })
+      : [];
+  const L = tpLinks().filter(x => x.by === me || x.bonds.some(b => b.members.includes(me) || kissable(b).length));
+  if (!L.length) return "";
   const card = L.map(x => {
     const mine = x.by === me,
       by = tabOf(x.by);
@@ -217,7 +235,15 @@ function telepathyHTML() {
     // the caster sees every bond of the connection; a member only the ones they are in
     const bonds = x.bonds
       .map((b, i) => {
-        if (!mine && !b.members.includes(me)) return "";
+        const kissSel = T =>
+          `<select class="sm" data-a="tpKiss" data-ev="change" data-l="${x.id}" data-b="${b.id}" style="width:auto"><option value="">Special Kiss (1 AP)${b.members.includes(me) ? "" : ": join the bond"}…</option>${T.map(id => `<option value="${esc(id)}">${esc(tabName(tabOf(id)))}</option>`).join("")}</select>`;
+        // not in this bond: a character with Intimate Connection sees its members and can kiss their way in (user's ruling)
+        if (!mine && !b.members.includes(me)) {
+          const T = kissable(b);
+          return T.length
+            ? `<div style="margin-top:6px"><div class="small"><b>Bond ${i + 1}:</b> ${esc(tpNames(b.members))}</div><div class="flex" style="margin-top:4px">${kissSel(T)}</div></div>`
+            : "";
+        }
         const mem = b.members
           .map(id => esc(tabName(tabOf(id) || { id: { name: "?" } })) + ((b.firm || []).includes(id) ? " ♥" : ""))
           .join(", ");
@@ -284,18 +310,10 @@ function telepathyHTML() {
               `<button class="sm primary" data-a="tpSplit" data-l="${x.id}" data-b="${b.id}" data-s="${s.id}">Voodoo Ritual: divide ${s.d} Damage among the Victims</button>`
             )
           );
-        // Intimate Connection (2026-11-12 text): no longer needs Wordless Connection; the caster, or any member of the bond,
-        // kisses an ally already connected to it (also once the Spell has ended and only kissed bonds remain)
-        if (kiss && (mine || b.members.includes(me))) {
-          const T = b.members.filter(id => {
-            const t = tabOf(id);
-            return id !== me && t && isAlly(t, ST) && rangeBetween(ST, t) === "Near" && !(b.firm || []).includes(id);
-          });
-          if (T.length)
-            acts.push(
-              `<select class="sm" data-a="tpKiss" data-ev="change" data-l="${x.id}" data-b="${b.id}" style="width:auto"><option value="">Special Kiss (1 AP)…</option>${T.map(id => `<option value="${esc(id)}">${esc(tabName(tabOf(id)))}</option>`).join("")}</select>`
-            );
-        }
+        // Intimate Connection (2026-11-12 text): no longer needs Wordless Connection; anyone with it kisses an ally already
+        // connected to the bond (also once the Spell has ended and only kissed bonds remain); a kisser not in it joins
+        const KT = kissable(b);
+        if (KT.length) acts.push(kissSel(KT));
         return `<div style="margin-top:6px"><div class="small"><b>Bond ${i + 1}:</b> ${mem}</div>${ab ? `<div class="tw"><table><tr><th>Ability</th><th>State</th><th>Role</th></tr>${ab}</table></div>` : ""}${acts.length ? `<div class="flex" style="margin-top:4px">${acts.join("")}</div>` : ""}</div>`;
       })
       .join("");
@@ -807,12 +825,12 @@ REG("Wordless Connection", {
       commit();
     },
     // Intimate Connection: a Special Kiss (1 AP, no roll) with a Near ally in the bond makes both unbreakable until the end of
-    // battle; the caster or any member of the bond can kiss (it no longer requires Wordless Connection)
+    // battle (it no longer requires Wordless Connection); a kisser who isn't in the bond joins it (user's ruling 2026-11-14)
     tpKiss(el) {
       const { L, b } = tpEl(el),
-        t = tabOf(el.value);
-      if (!b || !t || !(L.by === TAB_ID(ST) || b.members.includes(TAB_ID(ST))) || !b.members.includes(TAB_ID(t)))
-        return;
+        t = tabOf(el.value),
+        me = TAB_ID(ST);
+      if (!b || !t || t === ST || !b.members.includes(TAB_ID(t))) return;
       const shut = s => (wornRule(s, "noOral") ? "gagged" : (s.pen.Oral | 0) > 0 ? "Mouth is penetrated" : "");
       const w = shut(ST) || (shut(t) && tabName(t) + ": " + shut(t));
       if (w) {
@@ -828,12 +846,19 @@ REG("Wordless Connection", {
         }
         ST.cur.ap -= 1;
       }
-      b.firm = (b.firm || []).concat([TAB_ID(ST), TAB_ID(t)].filter(id => !(b.firm || []).includes(id)));
+      const join = !b.members.includes(me);
+      if (join) {
+        b.members.push(me);
+        tpRoles(L, b);
+      }
+      b.firm = (b.firm || []).concat([me, TAB_ID(t)].filter(id => !(b.firm || []).includes(id)));
+      if (join) tpNote(t, "Intimate Connection", tabName(ST) + " joined the Magical Bond with a Special Kiss");
       log(
         "Intimate Connection",
         "Special Kiss with " +
           tabName(t) +
-          ": an unbreakable Magical Bond until the end of battle" +
+          (join ? ": joined the Magical Bond with " + tpNames(b.members.filter(id => id !== me)) + ";" : ":") +
+          " an unbreakable Magical Bond until the end of battle" +
           (auto("abilityCost") ? " · −1 AP" : "")
       );
       commit();

@@ -1,11 +1,7 @@
-Full check: current v0.6.4.3 against 50a965a (50a965a)
-Goldens: 2427 / 2431 match; 4 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log), Item:C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular|H (setup: state), Item:C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular|E (setup: state)
+Full check: current v0.6.4.3 against d09cc46 (d09cc46)
+Goldens: 2429 / 2431 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
 Interactions: 26 / 26 match
-Tables: 4 differences (460 entries)
-  ABIL Hidden Compartment: differs
-  RX : key order differs
-  RX C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular: added
-  TRAIT_BOOSTS Prodigious Spellslinger: differs
-Rules: 393 / 393 pass
+Tables: identical (461 entries)
+Rules: 394 / 394 pass
 Files: 71 / 71 pass
-FAILED in 195 s
+FAILED in 204 s
