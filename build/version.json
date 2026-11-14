@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.6.4.2",
+  "version": "0.6.4.3",
   "changelog": [
+    {
+      "v": "0.6.4.3",
+      "date": "2026-11-14",
+      "notes": [
+        "Rule text re-imported from the Google Doc (2026-11-12): C.O.N.D.O.M.S., Extra Extraordinary, Magical Girl Transformation, Share, IP Ban, Intimate Connection, Antenna Adjustment and Phantom Armor changed.",
+        "C.O.N.D.O.M.S. is built: Weight Light to Leaden; On / Off for 1 AP, also as a reaction to an incoming roll. On, the Bubble stops every roll aimed at the wearer, True Damage included; only Direct Damage bursts one of its three Layers; with all three burst the Bubble is down until they recover, all at once, 5 / 4 / 3 / 2 / 1 turns after the first one took damage, or on a Rest. At 0 OD the Bubble bursts and can't recover until it is repaired (rulings). The wearer's own rolls at others show a warning while it is On.",
+        "Extra Extraordinary follows the new text: its HP change overrides Ethereal Beauty, and Immortal no longer overrides it; its doubling is of MM / MR Bonuses.",
+        "Intimate Connection no longer requires Wordless Connection: any member of a Magical Bond with it can give a Special Kiss to an ally in that bond, also after the Spell has ended."
+      ]
+    },
     {
       "v": "0.6.4.2",
       "date": "2026-11-12",

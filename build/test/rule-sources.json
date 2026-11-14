@@ -11903,13 +11903,13 @@
   },
   {
    "b": "Magic",
-   "q": "Establish an Unbreakable Magical Bond whenever you Cast Wordless Connection with a Special Kiss between Yourself and an Ally."
+   "q": "Establish an Unbreakable Magical Bond with a Special Kiss between Yourself and an Ally whenever you Cast Wordless Connection or Kiss an Ally who is already connected to Magical Bond."
   }
  ],
  "tp.ipban": [
   {
    "b": "Magic",
-   "q": "~~~~ IP Ban … Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond"
+   "q": "~~~~ IP Ban … Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Connected To A Magical Bond"
   },
   {
    "b": "Magic",
@@ -11923,11 +11923,11 @@
  "tp.kiss": [
   {
    "b": "Magic",
-   "q": "Active | Cost: 1 AP | Requires Wordless Connection"
+   "q": "~~~~ Intimate Connection … Active | Cost: 1 AP"
   },
   {
    "b": "Magic",
-   "q": "Establish an Unbreakable Magical Bond whenever you Cast Wordless Connection with a Special Kiss between Yourself and an Ally. Multiple Allies can be connected in this matter. Even if Wordless Connection itself is Canceled, the Magical Bond between all those who have been Kissed will remain until the End of Battle."
+   "q": "Establish an Unbreakable Magical Bond with a Special Kiss between Yourself and an Ally whenever you Cast Wordless Connection or Kiss an Ally who is already connected to Magical Bond. Multiple Allies can be connected in this matter. Even if Wordless Connection itself is Canceled, the Magical Bond between all those who have been Kissed will remain until the End of Battle."
   },
   {
    "r": "Special Kiss: a 1 AP action on a Near ally, with no roll; not while Gagged or with the Mouth penetrated (T7); IP Ban can't remove a kissed pair (T6)",
@@ -11941,7 +11941,7 @@
   },
   {
    "b": "Magic",
-   "q": "Change the Spell Tier of Any Sunstained Spell you are currently Casting without needing to Cancel it first."
+   "q": "Change the Spell Tier of Any Sustained Spell you are currently Casting without needing to Cancel it first."
   },
   {
    "b": "Magic",
@@ -12019,7 +12019,7 @@
  "tp.share": [
   {
    "b": "Magic",
-   "q": "Remember, sharing is caring. All Temporary Roll Modifications and Status Effects will be Automatically given to Connected All Characters."
+   "q": "Remember, sharing is caring. All Temporary Roll Modifications and Status Effects will be Automatically given to All Connected Characters."
   }
  ],
  "tp.idol": [
@@ -12275,13 +12275,13 @@
   },
   {
    "b": "Soul",
-   "q": "HP change can be overwritten by Immortal."
+   "q": "HP change overrides Ethereal Beauty."
   }
  ],
  "extraX.penalty": [
   {
    "b": "Soul",
-   "q": "All MM and MR gained from Body Characteristics and Level Up Bonuses are Doubled."
+   "q": "All MM and MR Bonuses gained from Body Characteristics and Level Up Bonuses are Doubled."
   }
  ],
  "meta.keep": [
@@ -12402,6 +12402,96 @@
   {
    "r": "This can be sourced from her Special Gemstone if she has Gemstone Host. She reverts only when both her Mana and the Gemstone's are empty.",
    "d": "2026-11-12"
+  }
+ ],
+ "tp.kissMember": [
+  {
+   "b": "Magic",
+   "q": "~~~~ Intimate Connection … Active | Cost: 1 AP"
+  },
+  {
+   "b": "Magic",
+   "q": "Establish an Unbreakable Magical Bond with a Special Kiss between Yourself and an Ally whenever you Cast Wordless Connection or Kiss an Ally who is already connected to Magical Bond. Multiple Allies can be connected in this matter. Even if Wordless Connection itself is Canceled, the Magical Bond between all those who have been Kissed will remain until the End of Battle."
+  }
+ ],
+ "condoms.toggle": [
+  {
+   "b": "Items",
+   "q": "Active | Weight: Varies | Wearable: Over Adornment | OD: 1/1 | Cost: 1 AP To Toggle On or Off | Can Be Done As A Reactionary Action"
+  }
+ ],
+ "condoms.stop": [
+  {
+   "b": "Items",
+   "q": "The ultimate protection in a convenient, portable size that can be Equipped to the Main Body. When Toggled On, CONDOMS will automatically sheath the Wearer in a thin but impenetrable bubble of distorted space that prevents anything from touching or interfering with the Wearer. This applies in reverse as well. As long as CONDOMS is Toggled On, the Wearer cannot meaningfully interact with anything outside of themselves or anything on their person."
+  },
+  {
+   "b": "Items",
+   "q": "Direct Damage applied to the Bubble can stress the CONDOMS. Too much can rip apart both the Bubble and the CONDOMS, leaving the Wearer without protection. The Bubble consists of Three Protective Layers and each can take a Single Attack before busting. All Layers will Recover after a Certain Amount of Turns has passed. How fast it Recovers is Determined by its Weight of the CONDOMS."
+  },
+  {
+   "r": "Everything aimed at the wearer is stopped while the Bubble is up; only Direct Damage costs a Layer; True Damage does not get through.",
+   "d": "2026-11-14"
+  }
+ ],
+ "condoms.layers": [
+  {
+   "b": "Items",
+   "q": "Direct Damage applied to the Bubble can stress the CONDOMS. Too much can rip apart both the Bubble and the CONDOMS, leaving the Wearer without protection. The Bubble consists of Three Protective Layers and each can take a Single Attack before busting. All Layers will Recover after a Certain Amount of Turns has passed. How fast it Recovers is Determined by its Weight of the CONDOMS."
+  },
+  {
+   "r": "The Bubble is down once all three Layers burst, but it can still regenerate.",
+   "d": "2026-11-14"
+  }
+ ],
+ "condoms.recover": [
+  {
+   "b": "Items",
+   "q": "Direct Damage applied to the Bubble can stress the CONDOMS. Too much can rip apart both the Bubble and the CONDOMS, leaving the Wearer without protection. The Bubble consists of Three Protective Layers and each can take a Single Attack before busting. All Layers will Recover after a Certain Amount of Turns has passed. How fast it Recovers is Determined by its Weight of the CONDOMS."
+  },
+  {
+   "b": "Items",
+   "q": "How fast it Recovers is Determined by its Weight of the CONDOMS. … Light | 5"
+  },
+  {
+   "b": "Items",
+   "q": "How fast it Recovers is Determined by its Weight of the CONDOMS. … Medium | 4"
+  },
+  {
+   "b": "Items",
+   "q": "How fast it Recovers is Determined by its Weight of the CONDOMS. … Heavy | 3"
+  },
+  {
+   "b": "Items",
+   "q": "How fast it Recovers is Determined by its Weight of the CONDOMS. … Cumbersome | 2"
+  },
+  {
+   "b": "Items",
+   "q": "How fast it Recovers is Determined by its Weight of the CONDOMS. … Leaden | 1"
+  },
+  {
+   "r": "The turn count starts when the first Layer takes damage.",
+   "d": "2026-11-14"
+  }
+ ],
+ "condoms.broken": [
+  {
+   "b": "Items",
+   "q": "Bubble Layers cannot Recover if the CONDOMS are broken."
+  },
+  {
+   "r": "At 0 OD the Bubble bursts and can't regenerate until the CONDOMS is repaired.",
+   "d": "2026-11-14"
+  }
+ ],
+ "condoms.rest": [
+  {
+   "b": "Items",
+   "q": "Direct Damage applied to the Bubble can stress the CONDOMS. Too much can rip apart both the Bubble and the CONDOMS, leaving the Wearer without protection. The Bubble consists of Three Protective Layers and each can take a Single Attack before busting. All Layers will Recover after a Certain Amount of Turns has passed. How fast it Recovers is Determined by its Weight of the CONDOMS."
+  },
+  {
+   "r": "A Short or Long Rest brings the Layers back.",
+   "d": "2026-11-14"
   }
  ]
 }

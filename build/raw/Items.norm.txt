@@ -6380,25 +6380,25 @@ Can allow Character to inflict Broken and Concussed.
 ~~~~
 C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular Shield)
 
-Active | Weight: Varies | Wearable: Over Adornment | OD: 1/1 | Cost: 1 AP To Toggle On or Off
+Active | Weight: Varies | Wearable: Over Adornment | OD: 1/1 | Cost: 1 AP To Toggle On or Off | Can Be Done As A Reactionary Action
 
-The ultimate protection in a convenient, portable size that can be Equipped to the Main Body. When Toggled On, C.O.N.D.O.M.S will automatically sheath the Wearer in a thin but impenetrable bubble of distorted space that prevents anything from touching or interfering with the Wearer. This applies in reverse as well. As long as C.O.N.D.O.M.S is Toggled On, the Wearer cannot meaningfully interact with anything outside of themselves or anything on their person.
+The ultimate protection in a convenient, portable size that can be Equipped to the Main Body. When Toggled On, CONDOMS will automatically sheath the Wearer in a thin but impenetrable bubble of distorted space that prevents anything from touching or interfering with the Wearer. This applies in reverse as well. As long as CONDOMS is Toggled On, the Wearer cannot meaningfully interact with anything outside of themselves or anything on their person.
 
-Damage applied to the bubble can stress the CONDOMS. Too much can rip apart both the bubble and the CONDOMS, leaving the Wearer without protection. The thickness of the bubble depends on the Weight of the CONDOMS.
+Direct Damage applied to the Bubble can stress the CONDOMS. Too much can rip apart both the Bubble and the CONDOMS, leaving the Wearer without protection. The Bubble consists of Three Protective Layers and each can take a Single Attack before busting. All Layers will Recover after a Certain Amount of Turns has passed. How fast it Recovers is Determined by its Weight of the CONDOMS.
 
-| Bubble HP
+| Recover Time
 
-Light | 10
+Light | 5
 
-Medium | 20
+Medium | 4
 
-Heavy | 40
+Heavy | 3
 
-Cumbersome | 80
+Cumbersome | 2
 
-Leaden | 160
+Leaden | 1
 
-Bubble HP is recovered to full upon a Successful Short Rest or Long Rest. C.O.N.D.O.M.S itself will break if the Bubble HP is completely depleted, but the Wearer will still remain unharmed. Bubble HP cannot recover if the C.O.N.D.O.M.S are broken.
+Bubble Layers cannot Recover if the CONDOMS are broken.
 
 ~~~~
 O.R.A.L. (Oxygen Recycler Artificial Lung)

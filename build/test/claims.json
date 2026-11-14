@@ -14862,39 +14862,7 @@
    "s": "text",
    "why": "C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
-  "Items|X-Ray|Active | Weight: Varies | Wearable: Over Adornment | OD: 1/1 | Cost: 1 AP To Toggle On or Off": {
-   "s": "built",
-   "where": "C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular: meta line imported (OD and Weight against the text: data.itemNumbers)"
-  },
   "Items|X-Ray|The ultimate protection in a convenient, portable size that can be Equipped to the Main Body. When T": {
-   "s": "text",
-   "why": "C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|X-Ray|Damage applied to the bubble can stress the CONDOMS. Too much can rip apart both the bubble and the ": {
-   "s": "text",
-   "why": "C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|X-Ray|Light | 10": {
-   "s": "text",
-   "why": "C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|X-Ray|Medium | 20": {
-   "s": "text",
-   "why": "C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|X-Ray|Heavy | 40": {
-   "s": "text",
-   "why": "C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|X-Ray|Cumbersome | 80": {
-   "s": "text",
-   "why": "C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|X-Ray|Leaden | 160": {
-   "s": "text",
-   "why": "C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|X-Ray|Bubble HP is recovered to full upon a Successful Short Rest or Long Rest. C.O.N.D.O.M.S itself will ": {
    "s": "text",
    "why": "C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
@@ -28188,14 +28156,6 @@
   "Soul|Mundane|The Character was born without any supernatural potential. Their MM and MR will always be at Zero. N": {
    "s": "built",
    "where": "entry Mundane (its data / registry record)"
-  },
-  "Soul|Extra Extraordinary|The Character is overflowing with supernatural potential. All MM and MR gained from Body Characteris": {
-   "s": "built",
-   "where": "entry Extra Extraordinary (its data / registry record)"
-  },
-  "Soul|Extra Extraordinary|HP change can be overwritten by Immortal.": {
-   "s": "built",
-   "where": "entry Extra Extraordinary (its data / registry record)"
   },
   "Soul|Extra Extraordinary|Incompatible with Mundane.": {
    "s": "built",

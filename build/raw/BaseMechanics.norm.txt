@@ -10,7 +10,7 @@ Change Log (10/13/2026)
 - Positions, Group Dynamics, & Hordes
 - Terrain
 - Dice Size Percentage Chance
-- General Character Sheet (Manual Version. Still Very Outdated)
+- General Character Sheet (Manual Version.)
 - Automatic Character Sheet (Coming Eventually)
 - Enemy Build Guide (Very Outdated)
 - Body Characteristics

@@ -1,9 +1,11 @@
-Full check: current v0.6.4.2 against 50a965a (50a965a)
-Goldens: 2407 / 2431 match; 24 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log), Magic:Gravity Shift|H (entry action: state), Magic:Gravity Shift|E (entry action: state), Item:Adhesive Bandages|H (setup: state), Item:Adhesive Bandages|E (setup: state), Item:Adhesive Surgical Tape|H (setup: state), Item:Adhesive Surgical Tape|E (setup: state), Item:Compression Wrap|H (setup: state), Item:Compression Wrap|E (setup: state), Item:Rolled Gauze|H (setup: state), Item:Rolled Gauze|E (setup: state), Item:Povidone-Iodine Wipe|H (setup: state), Item:Povidone-Iodine Wipe|E (setup: state), Item:Saline Solution Spray|H (setup: state), Item:Saline Solution Spray|E (setup: state), Item:Chlorhexidine Solution Spray|H (setup: state), Item:Chlorhexidine Solution Spray|E (setup: state), Item:Quick Treatments|H (setup: state), Item:Quick Treatments|E (setup: state) …
+Full check: current v0.6.4.3 against 50a965a (50a965a)
+Goldens: 2427 / 2431 match; 4 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log), Item:C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular|H (setup: state), Item:C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular|E (setup: state)
 Interactions: 26 / 26 match
-Tables: 2 differences (460 entries)
+Tables: 4 differences (460 entries)
   ABIL Hidden Compartment: differs
+  RX : key order differs
+  RX C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular: added
   TRAIT_BOOSTS Prodigious Spellslinger: differs
-Rules: 386 / 386 pass
+Rules: 393 / 393 pass
 Files: 71 / 71 pass
-FAILED in 154 s
+FAILED in 195 s

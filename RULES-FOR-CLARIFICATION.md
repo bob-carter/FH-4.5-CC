@@ -90,6 +90,9 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Ethereal Beauty: Living Plushie and Mundane | Each doubles the Permanent Low HP: with both it is doubled twice (×4). 2026-11-01. |
 | Ethereal Beauty: "Permanent HP" | The character's total HP becomes 20 / 30 / 40 (not just the Main Body). The sheet shares it out in proportion to each part's own Max HP, at least 1 each, with the remainder on the Main Body. 2026-11-08. |
 | Tentacle Abomination, Internal Organ Type: Actions | The Main Body Max HP ÷ 10 Actions are added to the Tentacle's own +1 AP, and usable by Tentacles only. 2026-11-08. |
+| C.O.N.D.O.M.S.: breaking | The Bubble is down once all three Layers burst, but it still regenerates. At 0 OD it bursts too and can't regenerate until the C.O.N.D.O.M.S. is repaired. 2026-11-14. |
+| C.O.N.D.O.M.S.: recovery | The turn count starts when the first Layer takes damage; a Short or Long Rest also brings the Layers back. 2026-11-14. |
+| C.O.N.D.O.M.S.: what it stops | Everything aimed at the wearer, without costing a Layer; only Direct Damage costs one; True Damage doesn't get through. 2026-11-14. |
 | Gravity Drive: Feather Weight | Granted whenever the Gravity Drive is equipped (not only while Airborne); an owned Lead Weight is turned off meanwhile. 2026-11-12. |
 | Ammo and decimal Weight | The total Weight carried is rounded down before it is compared with WC. 2026-11-12. |
 | Hidden Compartment: equipped items | Equipped items can be hidden too; hiding one unequips it. 2026-11-12. |

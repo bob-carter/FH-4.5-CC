@@ -284,7 +284,9 @@ function telepathyHTML() {
               `<button class="sm primary" data-a="tpSplit" data-l="${x.id}" data-b="${b.id}" data-s="${s.id}">Voodoo Ritual: divide ${s.d} Damage among the Victims</button>`
             )
           );
-        if (mine && kiss && !x.kept) {
+        // Intimate Connection (2026-11-12 text): no longer needs Wordless Connection; the caster, or any member of the bond,
+        // kisses an ally already connected to it (also once the Spell has ended and only kissed bonds remain)
+        if (kiss && (mine || b.members.includes(me))) {
           const T = b.members.filter(id => {
             const t = tabOf(id);
             return id !== me && t && isAlly(t, ST) && rangeBetween(ST, t) === "Near" && !(b.firm || []).includes(id);
@@ -804,11 +806,13 @@ REG("Wordless Connection", {
       tpNote(tabOf(id), "IP Ban", "Cut off from a Magical Bond by " + tabName(ST));
       commit();
     },
-    // Intimate Connection: a Special Kiss (1 AP, no roll) with a Near ally makes both unbreakable until the end of battle
+    // Intimate Connection: a Special Kiss (1 AP, no roll) with a Near ally in the bond makes both unbreakable until the end of
+    // battle; the caster or any member of the bond can kiss (it no longer requires Wordless Connection)
     tpKiss(el) {
       const { L, b } = tpEl(el),
         t = tabOf(el.value);
-      if (!b || !t || L.by !== TAB_ID(ST)) return;
+      if (!b || !t || !(L.by === TAB_ID(ST) || b.members.includes(TAB_ID(ST))) || !b.members.includes(TAB_ID(t)))
+        return;
       const shut = s => (wornRule(s, "noOral") ? "gagged" : (s.pen.Oral | 0) > 0 ? "Mouth is penetrated" : "");
       const w = shut(ST) || (shut(t) && tabName(t) + ": " + shut(t));
       if (w) {

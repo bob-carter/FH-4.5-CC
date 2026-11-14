@@ -944,10 +944,10 @@ function compute(st) {
     if (!p) return 0;
     return (st.hpMax[n] ?? p.def * hordeN) * (mechFull(st) ? 2 : 1);
   }; // Full Mech Mode: every part's Max HP doubled
-  // Permanent HP caps, before any total is counted: Extra Extraordinary fixes every body part at 1 (not with Immortal,
-  // Soul Characteristics); Ethereal Beauty sets the character's total HP (user ruling 2026-11-08), shared out in proportion
-  // to each part's own Max HP, at least 1 each, the remainder on the Main Body
-  const xxHP = F.extraX && !F.immortal;
+  // Permanent HP caps, before any total is counted: Extra Extraordinary fixes every body part at 1 and overrides Ethereal
+  // Beauty (Soul Characteristics, 2026-11-12 text; Immortal no longer overrides it); Ethereal Beauty sets the character's total
+  // HP (user ruling 2026-11-08), shared out in proportion to each part's own Max HP, at least 1 each, the remainder on the Main Body
+  const xxHP = !!F.extraX;
   const ethCap = !xxHP && typeof etherealCap === "function" ? etherealCap(st) : 0;
   let capMax = null;
   if (xxHP) capMax = Object.fromEntries(parts.map(p => [p.n, 1]));

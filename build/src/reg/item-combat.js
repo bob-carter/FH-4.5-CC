@@ -410,6 +410,96 @@ REG("Gravity Drive", {
     return !!(e && e.g === "Gyrokinesis" && st.status.some(s => s.name === "Airborne"));
   }
 });
+// ---- C.O.N.D.O.M.S. (2026-11-12 text and the user's rulings of 2026-11-14): toggled On / Off for 1 AP, also as a reaction to an
+// incoming roll. On, its Bubble stops every roll aimed at the wearer, True Damage included; only Direct Damage stresses it: each
+// of its Three Layers takes a single Attack, and with all three burst the Bubble is down (rolls land) until the Layers recover.
+// They all recover a number of turns after the first one took damage (Light 5 … Leaden 1), and on a Short or Long Rest. At 0 OD
+// the Bubble bursts too and can't recover until the CONDOMS is repaired. State on the item: o.bubble (On), o.layers (3),
+// o.layerAt (the turn the first Layer took damage)
+const CONDOMS = "C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular",
+  CD_RECOVER = [5, 4, 3, 2, 1];
+const cdItem = st => (st.items || []).find(o => itemActive(o) && (BYKEY[o.key] || {}).n === CONDOMS);
+const cdBroken = o => o.od != null && o.od <= 0;
+const cdLayers = o => (cdBroken(o) ? 0 : (o.layers ?? 3));
+const cdUp = o => !!o && !!o.bubble && cdLayers(o) > 0;
+// the Bubble meets an incoming roll: stopped; Direct Damage bursts a Layer (and starts the recovery count)
+function cdStop(st, o, p) {
+  const direct = (p.dmg | 0) > 0;
+  let t = "stopped by the Bubble";
+  if (direct) {
+    if (o.layerAt == null) o.layerAt = st.cur.turn;
+    o.layers = cdLayers(o) - 1;
+    t += ": a Layer bursts (" + o.layers + " / 3 left" + (o.layers ? "" : ", the Bubble is down") + ")";
+  }
+  return { negate: 1, name: "C.O.N.D.O.M.S.", txt: t };
+}
+REG(CONDOMS, {
+  order: 5,
+  itemUI: (st, o) =>
+    `<span class="${cdUp(o) ? "" : "muted"}">${o.bubble ? "On" : "Off"} · Layers ${cdLayers(o)} / 3${cdBroken(o) ? " · broken: no recovery until repaired" : o.layerAt != null && cdLayers(o) < 3 ? " · back in " + Math.max(0, CD_RECOVER[o.tier | 0] - (st.cur.turn - o.layerAt)) + " turn(s)" : ""}</span>`,
+  use: {
+    cost: { AP: 1 },
+    run(st, o) {
+      o.bubble = !o.bubble;
+      return "C.O.N.D.O.M.S. " + (o.bubble ? "On" : "Off");
+    }
+  },
+  // On: every roll aimed at the wearer is stopped as it arrives
+  always: {
+    autoReact(st, p) {
+      const o = cdItem(st);
+      if (cdUp(o)) return cdStop(st, o, p);
+    }
+  },
+  // Off: toggling it On is a Reactionary Action (1 AP), and the Bubble then meets this roll
+  reaction: {
+    has: () => {
+      const o = cdItem(ST);
+      return !!o && !o.bubble && cdLayers(o) > 0;
+    },
+    when: () => true,
+    label: "C.O.N.D.O.M.S. On (1 AP)",
+    run: p => {
+      const o = cdItem(ST);
+      if (auto("abilityCost")) {
+        if (ST.cur.ap < 1) return { txt: "needs 1 AP" };
+        ST.cur.ap -= 1;
+      }
+      o.bubble = true;
+      const r = cdStop(ST, o, p);
+      return { negate: 1, txt: "toggled On (−1 AP), " + r.txt };
+    }
+  },
+  turnStart(st, o, notes) {
+    if (cdBroken(o)) {
+      o.layers = 0;
+      delete o.layerAt;
+      return;
+    }
+    if (o.layerAt == null && cdLayers(o) < 3) o.layerAt = st.cur.turn; // repaired: the count starts again
+    if (o.layerAt != null && st.cur.turn - o.layerAt >= CD_RECOVER[o.tier | 0]) {
+      o.layers = 3;
+      delete o.layerAt;
+      notes.push("C.O.N.D.O.M.S.: all three Layers recovered");
+    }
+  },
+  rest(st, o) {
+    if (cdBroken(o) || cdLayers(o) >= 3) return;
+    o.layers = 3;
+    delete o.layerAt;
+    return "C.O.N.D.O.M.S.: Layers recovered";
+  },
+  destroyed(st, o) {
+    o.layers = 0;
+    delete o.layerAt;
+    return "the Bubble bursts and can't recover until the C.O.N.D.O.M.S. is repaired";
+  },
+  // while On, the wearer can't meaningfully interact with anything outside the Bubble
+  rollUI(st, o, rtype) {
+    if (!o.bubble || !rtype || !(st.roll.vs || "").length) return "";
+    return `<div class="warnline small" style="flex-basis:100%">C.O.N.D.O.M.S. is On: the wearer can't interact with anything outside the Bubble.</div>`;
+  }
+});
 REG("Magnetic Rise", {
   order: 5,
   item: { empProof: 1 },

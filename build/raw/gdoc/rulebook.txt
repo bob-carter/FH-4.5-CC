@@ -10,7 +10,7 @@ Change Log (10/13/2026)
 - Positions, Group Dynamics, & Hordes
 - Terrain
 - Dice Size Percentage Chance
-- General Character Sheet (Manual Version. Still Very Outdated)
+- General Character Sheet (Manual Version.)
 - Automatic Character Sheet (Coming Eventually)
 - Enemy Build Guide (Very Outdated)
 - Body Characteristics
@@ -10933,9 +10933,9 @@ Incompatible with Extra Extraordinary. Bonuses gained are not affected by Contra
 ~~~~
 Extra Extraordinary
 
-The Character is overflowing with supernatural potential. All MM and MR gained from Body Characteristics and Level Up Bonuses are Doubled. This does come at the price of their own health. Their HP for All Body Parts will always remain at 1 and cannot be gained from Level Ups.
+The Character is overflowing with supernatural potential. All MM and MR Bonuses gained from Body Characteristics and Level Up Bonuses are Doubled. This does come at the price of their own health. Their HP for All Body Parts will always remain at 1 and cannot be gained from Level Ups.
 
-HP change can be overwritten by Immortal.
+HP change overrides Ethereal Beauty.
 
 Incompatible with Mundane.
 
@@ -11050,7 +11050,7 @@ The Character is a Magical Girl! This changes the Two States of Henshin A Go Go 
 - All Offensive, Evasion, Escape, and Struggle Rolls are limited to a 10 Sided Dice.
 - Can only Transform into a Magical Girl during a Successful Short Rest or Long Rest.
 
-Maintaining her Magical Girl State will Cost 100 Mana per Turn. Once she has been completely depleted of Mana, she will be forced to revert back to her Civilian State. In order to transform back into a Magical Girl, she would need a Minimum of 100 Mana.
+Maintaining her Magical Girl State will Cost 100 Mana per Turn. Once she has been completely depleted of Mana, she will be forced to revert back to her Civilian State. In order to transform back into a Magical Girl, she would need a Minimum of 100 Mana. This can be sourced from her Special Gemstone if she has Gemstone Host.
 
 The Magical Girl State can be maintained for however long they have Mana.
 
@@ -21358,25 +21358,25 @@ Can allow Character to inflict Broken and Concussed.
 ~~~~
 C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular Shield)
 
-Active | Weight: Varies | Wearable: Over Adornment | OD: 1/1 | Cost: 1 AP To Toggle On or Off
+Active | Weight: Varies | Wearable: Over Adornment | OD: 1/1 | Cost: 1 AP To Toggle On or Off | Can Be Done As A Reactionary Action
 
-The ultimate protection in a convenient, portable size that can be Equipped to the Main Body. When Toggled On, C.O.N.D.O.M.S will automatically sheath the Wearer in a thin but impenetrable bubble of distorted space that prevents anything from touching or interfering with the Wearer. This applies in reverse as well. As long as C.O.N.D.O.M.S is Toggled On, the Wearer cannot meaningfully interact with anything outside of themselves or anything on their person.
+The ultimate protection in a convenient, portable size that can be Equipped to the Main Body. When Toggled On, CONDOMS will automatically sheath the Wearer in a thin but impenetrable bubble of distorted space that prevents anything from touching or interfering with the Wearer. This applies in reverse as well. As long as CONDOMS is Toggled On, the Wearer cannot meaningfully interact with anything outside of themselves or anything on their person.
 
-Damage applied to the bubble can stress the CONDOMS. Too much can rip apart both the bubble and the CONDOMS, leaving the Wearer without protection. The thickness of the bubble depends on the Weight of the CONDOMS.
+Direct Damage applied to the Bubble can stress the CONDOMS. Too much can rip apart both the Bubble and the CONDOMS, leaving the Wearer without protection. The Bubble consists of Three Protective Layers and each can take a Single Attack before busting. All Layers will Recover after a Certain Amount of Turns has passed. How fast it Recovers is Determined by its Weight of the CONDOMS.
 
-| Bubble HP
+| Recover Time
 
-Light | 10
+Light | 5
 
-Medium | 20
+Medium | 4
 
-Heavy | 40
+Heavy | 3
 
-Cumbersome | 80
+Cumbersome | 2
 
-Leaden | 160
+Leaden | 1
 
-Bubble HP is recovered to full upon a Successful Short Rest or Long Rest. C.O.N.D.O.M.S itself will break if the Bubble HP is completely depleted, but the Wearer will still remain unharmed. Bubble HP cannot recover if the C.O.N.D.O.M.S are broken.
+Bubble Layers cannot Recover if the CONDOMS are broken.
 
 ~~~~
 O.R.A.L. (Oxygen Recycler Artificial Lung)
@@ -24619,7 +24619,7 @@ This Magic establishes an intangible connection between Two or More Parties, cre
 
 Single-Target Caster and Target. AOE Two or More Targets. The Number of Characters with a Magical Bond and who is connected to who can be freely chosen. Onmi Everyone is connected to each other with a Magical Bond. The Caster can exclude themselves if they wish.
 
-Those who become part of a Magical Bond against their wishes can break free of the connection. They will need to make a Resistance Roll Equal or Greater than the Frequency Strength of the Telepathy Spell. The Frequency Strength is Determined by the Spell Tier.
+Those who become part of a Magical Bond against their wishes can break free of the connection. They will need to make a Resistance Roll Equal or Greater than the Frequency Strength of the Telepathy Spell. This can be done Once per Turn. The Frequency Strength is Determined by the Spell Tier.
 
 | Frequency Strength
 
@@ -24670,7 +24670,7 @@ Share
 
 Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond | Frequency Range Needed: 60~80
 
-Remember, sharing is caring. All Temporary Roll Modifications and Status Effects will be Automatically given to Connected All Characters.
+Remember, sharing is caring. All Temporary Roll Modifications and Status Effects will be Automatically given to All Connected Characters.
 
 ~~~~
 Voodoo Ritual
@@ -24719,23 +24719,23 @@ All Damage against the one assigned as the Masochist will force the Sadists to e
 ~~~~
 IP Ban
 
-Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond
+Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Connected To A Magical Bond
 
 Access denied. Temporarily cut off the connection of One Character from a Magical Bond.
 
 ~~~~
 Intimate Connection
 
-Active | Cost: 1 AP | Requires Wordless Connection
+Active | Cost: 1 AP
 
-Establish an Unbreakable Magical Bond whenever you Cast Wordless Connection with a Special Kiss between Yourself and an Ally. Multiple Allies can be connected in this matter. Even if Wordless Connection itself is Canceled, the Magical Bond between all those who have been Kissed will remain until the End of Battle.
+Establish an Unbreakable Magical Bond with a Special Kiss between Yourself and an Ally whenever you Cast Wordless Connection or Kiss an Ally who is already connected to Magical Bond. Multiple Allies can be connected in this matter. Even if Wordless Connection itself is Canceled, the Magical Bond between all those who have been Kissed will remain until the End of Battle.
 
 ~~~~
 Antenna Adjustment
 
 Active | Neutral Action | Metaphysical: Mind
 
-Change the Spell Tier of Any Sunstained Spell you are currently Casting without needing to Cancel it first.
+Change the Spell Tier of Any Sustained Spell you are currently Casting without needing to Cancel it first.
 
 Telekinesis
 

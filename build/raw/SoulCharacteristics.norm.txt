@@ -435,9 +435,9 @@ Incompatible with Extra Extraordinary. Bonuses gained are not affected by Contra
 ~~~~
 Extra Extraordinary
 
-The Character is overflowing with supernatural potential. All MM and MR gained from Body Characteristics and Level Up Bonuses are Doubled. This does come at the price of their own health. Their HP for All Body Parts will always remain at 1 and cannot be gained from Level Ups.
+The Character is overflowing with supernatural potential. All MM and MR Bonuses gained from Body Characteristics and Level Up Bonuses are Doubled. This does come at the price of their own health. Their HP for All Body Parts will always remain at 1 and cannot be gained from Level Ups.
 
-HP change can be overwritten by Immortal.
+HP change overrides Ethereal Beauty.
 
 Incompatible with Mundane.
 
@@ -552,7 +552,7 @@ The Character is a Magical Girl! This changes the Two States of Henshin A Go Go 
 - All Offensive, Evasion, Escape, and Struggle Rolls are limited to a 10 Sided Dice.
 - Can only Transform into a Magical Girl during a Successful Short Rest or Long Rest.
 
-Maintaining her Magical Girl State will Cost 100 Mana per Turn. Once she has been completely depleted of Mana, she will be forced to revert back to her Civilian State. In order to transform back into a Magical Girl, she would need a Minimum of 100 Mana.
+Maintaining her Magical Girl State will Cost 100 Mana per Turn. Once she has been completely depleted of Mana, she will be forced to revert back to her Civilian State. In order to transform back into a Magical Girl, she would need a Minimum of 100 Mana. This can be sourced from her Special Gemstone if she has Gemstone Host.
 
 The Magical Girl State can be maintained for however long they have Mana.
 

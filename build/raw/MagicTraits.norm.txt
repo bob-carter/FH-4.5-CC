@@ -903,7 +903,7 @@ This Magic establishes an intangible connection between Two or More Parties, cre
 
 Single-Target Caster and Target. AOE Two or More Targets. The Number of Characters with a Magical Bond and who is connected to who can be freely chosen. Onmi Everyone is connected to each other with a Magical Bond. The Caster can exclude themselves if they wish.
 
-Those who become part of a Magical Bond against their wishes can break free of the connection. They will need to make a Resistance Roll Equal or Greater than the Frequency Strength of the Telepathy Spell. The Frequency Strength is Determined by the Spell Tier.
+Those who become part of a Magical Bond against their wishes can break free of the connection. They will need to make a Resistance Roll Equal or Greater than the Frequency Strength of the Telepathy Spell. This can be done Once per Turn. The Frequency Strength is Determined by the Spell Tier.
 
 | Frequency Strength
 
@@ -954,7 +954,7 @@ Share
 
 Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond | Frequency Range Needed: 60~80
 
-Remember, sharing is caring. All Temporary Roll Modifications and Status Effects will be Automatically given to Connected All Characters.
+Remember, sharing is caring. All Temporary Roll Modifications and Status Effects will be Automatically given to All Connected Characters.
 
 ~~~~
 Voodoo Ritual
@@ -1003,23 +1003,23 @@ All Damage against the one assigned as the Masochist will force the Sadists to e
 ~~~~
 IP Ban
 
-Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Casting Wordless Connection | Targets Must Be Connected To A Magical Bond
+Active | Neutral Action | Metaphysical: Mind | Can Be Activated or Deactivated While Connected To A Magical Bond
 
 Access denied. Temporarily cut off the connection of One Character from a Magical Bond.
 
 ~~~~
 Intimate Connection
 
-Active | Cost: 1 AP | Requires Wordless Connection
+Active | Cost: 1 AP
 
-Establish an Unbreakable Magical Bond whenever you Cast Wordless Connection with a Special Kiss between Yourself and an Ally. Multiple Allies can be connected in this matter. Even if Wordless Connection itself is Canceled, the Magical Bond between all those who have been Kissed will remain until the End of Battle.
+Establish an Unbreakable Magical Bond with a Special Kiss between Yourself and an Ally whenever you Cast Wordless Connection or Kiss an Ally who is already connected to Magical Bond. Multiple Allies can be connected in this matter. Even if Wordless Connection itself is Canceled, the Magical Bond between all those who have been Kissed will remain until the End of Battle.
 
 ~~~~
 Antenna Adjustment
 
 Active | Neutral Action | Metaphysical: Mind
 
-Change the Spell Tier of Any Sunstained Spell you are currently Casting without needing to Cancel it first.
+Change the Spell Tier of Any Sustained Spell you are currently Casting without needing to Cancel it first.
 
 Telekinesis
 
