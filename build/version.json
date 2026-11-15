@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.6.4.6",
+  "version": "0.6.4.7",
   "changelog": [
+    {
+      "v": "0.6.4.7",
+      "date": "2026-11-15",
+      "notes": [
+        "Rule text re-imported from the Google Doc (2026-11-15). Only C.O.N.D.O.M.S. and one S.U.C.C sentence changed.",
+        "C.O.N.D.O.M.S. follows the new text: while it is On the wearer can't Change Position (or be moved); Sustained Spells from others on the wearer, and the wearer's own on others, stop affecting them until it is Toggled Off (the item shows what is held); turning it On frees Bound limbs (theirs and the ones they Bind, Restraints included) and separates Penetration both ways; the reaction says it costs 1 AP for their current turn.",
+        "Gap check plan (GAP-CHECK-PLAN.md), Phase 0: the gap reports (CLAIMS-GAPS.md, REMAINING-GAPS.md, gap-priorities.html) are regenerated, and 98 gap claims with out-of-date reasons were re-read: 24 are built (untested) now, the rest have current reasons."
+      ]
+    },
     {
       "v": "0.6.4.6",
       "date": "2026-11-15",

@@ -11407,12 +11407,12 @@
    "where": "entry Extra Storage (its data / registry record)"
   },
   "Items|Extra Storage|It can be a hassle to lug around so many Items. Ease the Weight of your collection by stuffing them ": {
-   "s": "gap",
-   "why": "Extra Storage: stored Items' weight halved, their protection, the size's Attack modifier when targeted (the partial table)"
+   "s": "built",
+   "where": "Extra Storage (reg/item-expendables.js; Take out v0.6.4.6) (gap reason reconciled 2026-11-15)"
   },
   "Items|Extra Storage|Placing an Item inside a Storage Item Cost 1 AP. Items cannot be Targeted once placed inside. If the": {
-   "s": "gap",
-   "why": "Extra Storage: stored Items' weight halved, their protection, the size's Attack modifier when targeted (the partial table)"
+   "s": "built",
+   "where": "Extra Storage (reg/item-expendables.js; Take out v0.6.4.6) (gap reason reconciled 2026-11-15)"
   },
   "Items|Extra Storage|Only One can be chosen.": {
    "s": "built",
@@ -11420,19 +11420,19 @@
   },
   "Items|Pouch|OD: 5/5 | Max Weight Limit: 4 | -10 Attack When Targeted": {
    "s": "gap",
-   "why": "Extra Storage: stored Items' weight halved, their protection, the size's Attack modifier when targeted (the partial table)"
+   "why": "Extra Storage: the size's Attack modifier when the Storage Item is targeted isn't applied (its OD and Max Weight are)"
   },
   "Items|Satchel|OD: 10/10 | Max Weight Limit: 8 | No Attack Penalty When Targeted": {
    "s": "gap",
-   "why": "Extra Storage: stored Items' weight halved, their protection, the size's Attack modifier when targeted (the partial table)"
+   "why": "Extra Storage: the size's Attack modifier when the Storage Item is targeted isn't applied (its OD and Max Weight are)"
   },
   "Items|Purse|OD: 20/20 | Max Weight Limit: 16 | +10 Attack When Targeted": {
    "s": "gap",
-   "why": "Extra Storage: stored Items' weight halved, their protection, the size's Attack modifier when targeted (the partial table)"
+   "why": "Extra Storage: the size's Attack modifier when the Storage Item is targeted isn't applied (its OD and Max Weight are)"
   },
   "Items|Backpack|OD: 40/40 | Max Weight Limit: 32 | +20 Attack When Targeted": {
    "s": "gap",
-   "why": "Extra Storage: stored Items' weight halved, their protection, the size's Attack modifier when targeted (the partial table)"
+   "why": "Extra Storage: the size's Attack modifier when the Storage Item is targeted isn't applied (its OD and Max Weight are)"
   },
   "Items|Tie|Passive | Overwear | Weight: Feathery | OD: 5/5": {
    "s": "built",
@@ -15166,6 +15166,10 @@
    "s": "text",
    "why": "S.U.C.C (Supernatural Unit Concavity Creator): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
+  "Items|Cybernetic & Power Armor Integration|Sustained Spells will not be drawn in if they had been originally Cast outside the influence of SUCC": {
+   "s": "text",
+   "why": "S.U.C.C (Supernatural Unit Concavity Creator): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+  },
   "Items|Cybernetic & Power Armor Integration|S.P.L.U.R (Super Pressurized Lactation Udder Rifle)": {
    "s": "gap",
    "why": "S.P.L.U.R (Super Pressurized Lactation Udder Rifle): no behaviour (Not automated after Item plan phase 5: The three parts acting as one (dropping, taking); the Tank and Rifle work on their own.)"
@@ -17112,83 +17116,83 @@
   },
   "Items|Mastery|Mastery improves the Soul if the Character who Equips the Item has a Similar Soul inside them. Chara": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|Polemokinesis | Penalties Disabled.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|Dedicated Warrior | +2 Base Physical per Physical Trait possessed by the Character.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|Vitality Powered | Cannot go below a 25 Dice Size.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|Clothing Powered | Cannot go below a 25 Dice Size.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|Chosen Discipline | Increased to +2 AP.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|Battle Dancer | Rolling within the Bottom Twenty Percent will not endanger them to having their Leg ": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|Apothecary | Can refill One Vial in Battle for 2 AP.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|Toxicology | Immune to their chosen Toxin.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|Shinobi No Jutsu | Roll Penalties from Soul are Removed.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|Talisman User | Can refill Halve (Rounded up) of the Max of Any Tier of Talismans at the Cost of the": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|Item Proficiency | All Penalties from Soul are Removed.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|Sharpshooter | Magic is no longer limited to Near.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|Popularity Contest | No Penalties for being at 0 SP.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|Style Is Substance | Can make an Additional Reroll for Each Fashion Trend.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|Habitual Defense | Damage Negated is Doubled.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|Transformative Mech Suit | Every Roll and Change in Position will Cost 5 Mana in Full Mech Mode.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|Inked | Bonuses are Doubled.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|Righteous | Roll Penalties Reduced to -1.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|Tainted | Curse Bonus Increased to +4.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|Tool Conversion | Can choose Any Tool Form regardless of the Method.": {
    "s": "text",
@@ -17197,11 +17201,11 @@
   },
   "Items|Mastery|Minion Recruitment | Main Stats are Doubled.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|Otherworldly Entity | Roll Penalties from Soul are Removed.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|Faithful Companion | Main Stats are Doubled.": {
    "s": "text",
@@ -17210,15 +17214,15 @@
   },
   "Items|Mastery|Hard Worker | EP Gain is Doubled.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|Master of One | Roll Penalties from Soul are Removed.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|Early Sacrifice Exchange | Allows the use of Sacrifice Exchange in Battle for 2 AP. Raising a Stat d": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Mastery specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Mastery|S.P.E.L.L Creation | The Tier of All Spells created are lowered by One Tier. Minor Spells can be Cas": {
    "s": "text",
@@ -17245,63 +17249,63 @@
   },
   "Items|Endow|Polemokinesis | All Spell Tiers accessible without Any Penalties or Bonuses.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Endow|Dedicated Warrior | Cannot exchange MM and MR for Bonuses.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Endow|Chosen Discipline | Can choose Physical or Magic each time the Item is Equipped.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Endow|Battle Dancer | Must be Equipped to Legs to gain its properties.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Endow|Apothecary | Must Rest to create Concoctions. Will scale with Level or Category.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Endow|Toxicology | Always 3 Max Uses of One Specific Toxin. Replenished after each Battle.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Endow|Shinobi No Jutsu | Always 3 Max Uses of One Specific Specialized Equipment. Replenished after each B": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Endow|Talisman User | Number of Talismans scale with Level or Category. Item must be Equipped to use Talis": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Endow|Item Proficiency | Proficiency Bonus matches the Item the Soul inhabits. Every other Item of the Sam": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Endow|Sharpshooter | If Soul is attached to a Weapon, Sharpshooter will be limited to use of that Weapon a": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Endow|Popularity Contest | Penalties are given if their Current SP is at Half (Rounded Down) or Lower inst": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Endow|Style Is Substance | No Bonuses unless the Character follows All Three Fashion Trends.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Endow|Habitual Defense | Double Damage Penalty from Destroyed Armor Pieces does not apply, but Armor Weigh": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Endow|Righteous | Penalties for Branded Blessings are Doubled.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Endow|Tainted | Can Place and Remove Curse Traits for 1 AP in exchange for receiving No Bonuses for Brande": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Endow|Tool Conversion | Wearable Items will inflict One Tool Form of choice by the Character Equipping the": {
    "s": "text",
@@ -17310,19 +17314,19 @@
   },
   "Items|Endow|Otherworldly Entity | Item HP is Reduced to Zero once Entity has been dismissed. Number of Uses scal": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Endow|Hard Worker | Must Disable Halve (Rounded Down) their Traits.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Endow|Master of One | Can choose a Different Roll each time the Item is Equipped.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Endow|Early Sacrifice Exchange | Allows the use of One Additional Sacrifice Exchange. Effects are only app": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Endow specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Endow|S.P.E.L.L Creation | Spells created do not count towards their Trait Total, but can only be used whi": {
    "s": "text",
@@ -17349,23 +17353,23 @@
   },
   "Items|Gift|Vitality Powered | Can use HP to Determine Dice Size.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Gift specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Gift|Clothing Powered | Can use CD to Determine Dice Size.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Gift specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Gift|Transformative Mech Suit | Can be Toggled On to either Compact or Full Mech Mode.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Gift specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Gift|Inked | Can Add or Remove Tattoos for 1 AP.": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Gift specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Gift|Minion Recruitment | Having the Item Toggled Off, Destroyed, or Removed from Inventory will cause An": {
    "s": "gap",
-   "why": "Tsukumogami: only Bestow / Endow / Gift granting the Soul itself are built: the per-Soul Resonate, Ideal and Mastery effects, Endow's per-Soul differences and the Gift specifics are description only (Items read claim by claim, 2026-10-29)"
+   "why": "Tsukumogami: the Gift specifics for some Souls aren't built (Resonate, Ideal, Mastery and most Endow ones are, v0.5.17.0 / v0.5.20.0)"
   },
   "Items|Gift|Faithful Companion | Will start at Level 1. Having the Item Toggled Off, Destroyed, or Removed from ": {
    "s": "text",
@@ -17493,12 +17497,12 @@
    "where": "modification record (reg/mods.js): Power Armor Upgrade"
   },
   "Items|Power Armor Upgrade|C.O.C.B.L.O.C (Calculating Onboard Computer Barrier Logic Operator Chip)": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Requires Mana Barrier|Power Armor worn by Characters who possess Mana Barrier comes installed with an advanced AI that can": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Manual|Users will take full control of employing their Mana Barrier. No changes to how Mana Barrier is used": {
    "s": "gap",
@@ -17509,8 +17513,8 @@
    "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
   },
   "Items|Auto|AI will employ Mana Barrier on its own accord. Evasion is Disabled in exchange for Automatically blo": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Mana Battery|Power Armor does not draw Mana from the Character themselves, but instead draws from its own Mana Ba": {
    "s": "built",
@@ -17545,40 +17549,40 @@
    "where": "modification record (reg/mods.js): Power Armor Upgrade"
   },
   "Items|Mana Battery|Adding a Mana Battery doesn't just increase the overall Mana within the Power Armor, but also its de": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Mana Battery|Feathery | +5": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Mana Battery|Light | +10": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Mana Battery|Medium | +15": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Mana Battery|Heavy | +20": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Mana Battery|Cumbersome | +25": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Mana Battery|Leaden | +30": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Mana Battery|If the Power Armor Piece housing the Mana Battery is Destroyed, this will drop its Mana to Zero and ": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Mana Battery|Mana Battery Damage Negation x Number of Mana Batteries Equipped = True Damage": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Mana Usage|Every Roll made wearing Any Power Armor Pieces will Cost 5 Mana and will be taken from its Mana Batt": {
    "s": "gap",
@@ -17586,47 +17590,47 @@
   },
   "Items|Mana Usage|A Character with Gemstone Host or Battery Bitch can be used as an alternative to a Mana Battery. If ": {
    "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "why": "Power Armor: Battery Bitch as a power source isn't built (Gemstone Host is, v0.6.4.5)"
   },
   "Items|Mana Usage|The Mana Battery can be Recharged by Integrating Magic Traits and with a Successful Short Rest or Lo": {
    "s": "gap",
    "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
   },
   "Items|Mana Usage|- Incendium: Pure": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Mana Usage|- Mana Drip": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Mana Usage|- Magic Devour": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Mana Usage|- Life Devour": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Mana Usage|Enables Characters with the following to use Spells, Barriers (Mana and Chastity), remove Curses and": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Mana Usage|- Mundane": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Mana Usage|- One Spell Pony": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Mana Usage|- Chosen Discipline": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Mana Usage|- Dedicated Warrior": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Power Source|Select One Elemental for the Mana Battery. Each Elemental has its own Benefits when Casting from the": {
    "s": "gap",
@@ -17665,8 +17669,8 @@
    "why": "Power Armor Upgrade: only the battery Mana and the integrated-Trait BPD / Curse bonuses apply: C.O.C.B.L.O.C, 5 Mana per roll and deactivation, the battery Damage Negation, the destruction backlash, battery MR, enabling Mana for Mundane and others, the Elemental power source and item integration aren't built (Items read claim by claim, 2026-10-29)"
   },
   "Items|Power Source|Selecting an Elemental to serve as a Power Source will not reduce the Total Amount of Traits the Cha": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Integrated Trait|Traits earned during Character Creation and Level Up can be made a part of the Armor itself. It will": {
    "s": "built",
@@ -17682,7 +17686,7 @@
   },
   "Items|Magic|Likewise, for those with Gemstone Host, it can be added to their Special Gemstone instead without th": {
    "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "why": "Power Armor: an Integrated Magic Trait's Mana Recovery going to the Special Gemstone (Gemstone Host) isn't built"
   },
   "Items|Physical|Base Physical Damage is Increased. +4 per Integrated Trait.": {
    "s": "built",
@@ -17693,48 +17697,48 @@
    "where": "modification record (reg/mods.js): Power Armor Upgrade"
   },
   "Items|Curse|Keep in mind, if the Power Armor Piece is Reduced to 0 CD and the Assigned Integrated Traits are Dis": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Curse|Weapon, Shield, High Tech, & Something Integration": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Curse|Weapons, Shields, High Tech, and Something Items earned during Character Creation or during roleplay": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Curse|Shoulders | Arm": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Lower Arm|Chest | Main Body": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Ass|Hips | Leg": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Lower Leg|This has the benefit of preventing it from being Dropped or Taken. Multiple Items can be Assigned th": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Lower Leg|Instead of Equipping, Items can be Toggled On and Off. Toggling Cost 1 AP. Only One Item can be Togg": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Lower Leg|While Toggled On, there is a chance it can be Damaged whenever the Power Armor Piece it is Integrate": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Lower Leg|Traits from Enhanced or Malice Infused Items can be used regardless if the Item itself is Toggled On": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Lower Leg|MM from Gemstone Items will be added to the overall Mana Battery Pool.": {
-   "s": "gap",
-   "why": "Power Armor Upgrade: built: 5 battery Mana a roll, deactivation, Rest and battery MR recharge, C.O.C.B.L.O.C Assisted, the power source. Not yet: C.O.C.B.L.O.C Automatic, the battery Damage Negation bonus, the destruction backlash, Gemstone Host / Battery Bitch power, Mundane etc. casting, item integration (Tech system, v0.5.10.0)"
+   "s": "built",
+   "where": "Power Armor Upgrade (reg/tech.js, v0.5.21.0 / v0.6.4.5) (gap reason reconciled 2026-11-15)"
   },
   "Items|Artifact of Power|Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item.": {
    "s": "built",
@@ -17857,8 +17861,8 @@
    "where": "Held, Wearable: one Held Item per limb, dropped when the limb is bound or damaged, limited actions (holds.js, reg)"
   },
   "Items|Wearable|Wearable Items can be Equipped to a number of Different Body Parts depending on the Item. They can b": {
-   "s": "gap",
-   "why": "Take action (ITEM-MODS-PROPOSAL.md phase 2, user ruling 2026-10-30): the sheet has no way to take an item from someone yet (the earlier 'built' was wrong: found 2026-10-30)"
+   "s": "built",
+   "where": "Take: a Grapple aimed at a Wearable item at 0 ID takes it (take.js, v0.5.16.0) (gap reason reconciled 2026-11-15)"
   },
   "Items|Wearable|All Wearable Items can be Held, but their effects cannot be used unless Equipped as a Wearable.": {
    "s": "built",
@@ -27046,16 +27050,16 @@
    "where": "entry Malicious (its data / registry record)"
   },
   "Body|Multi-Tentacled|Each Additional Tentacle they have will Equate to an Additional One Offensive Roll Action. Each Indi": {
-   "s": "gap",
-   "why": "Multi-Tentacled: per-Tentacle Characteristics, AP 1 when every Tentacle is at 0 HP, healing a Tentacle healing the Main Body, and the Early Sacrifice Exchange / Battle Dancer / Technique Traits block aren't applied (Body read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "Tentacle AP (engine.js, v0.6.3.3) (gap reason reconciled 2026-11-15)"
   },
   "Body|Multi-Tentacled|These Extra AP can only be used by Tentacles. Tentacles that have had their HP reduced to Zero will ": {
-   "s": "gap",
-   "why": "Multi-Tentacled: per-Tentacle Characteristics, AP 1 when every Tentacle is at 0 HP, healing a Tentacle healing the Main Body, and the Early Sacrifice Exchange / Battle Dancer / Technique Traits block aren't applied (Body read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "Tentacle AP (engine.js, v0.6.3.3) (gap reason reconciled 2026-11-15)"
   },
   "Body|Multi-Tentacled|All Damage inflicted on their Tentacles will also inflict Damage on the Main Body. Inversely, all HP": {
    "s": "gap",
-   "why": "Multi-Tentacled: per-Tentacle Characteristics, AP 1 when every Tentacle is at 0 HP, healing a Tentacle healing the Main Body, and the Early Sacrifice Exchange / Battle Dancer / Technique Traits block aren't applied (Body read claim by claim, 2026-10-29)"
+   "why": "Multi-Tentacled: healing a Tentacle healing the Main Body and the Early Sacrifice Exchange / Battle Dancer / Technique Traits block aren't applied (per-Tentacle Characteristics and Tentacle AP are, v0.6.3.3 / v0.6.4.0)"
   },
   "Body|Multi-Tentacled|Inability to use the following:": {
    "s": "built",
@@ -27063,7 +27067,7 @@
   },
   "Body|Multi-Tentacled|- Early Sacrifice Exchange": {
    "s": "gap",
-   "why": "Multi-Tentacled: per-Tentacle Characteristics, AP 1 when every Tentacle is at 0 HP, healing a Tentacle healing the Main Body, and the Early Sacrifice Exchange / Battle Dancer / Technique Traits block aren't applied (Body read claim by claim, 2026-10-29)"
+   "why": "Multi-Tentacled: healing a Tentacle healing the Main Body and the Early Sacrifice Exchange / Battle Dancer / Technique Traits block aren't applied (per-Tentacle Characteristics and Tentacle AP are, v0.6.3.3 / v0.6.4.0)"
   },
   "Body|Multi-Tentacled|- Multi-Tailed": {
    "s": "built",
@@ -27083,11 +27087,11 @@
   },
   "Body|Multi-Tentacled|- Battle Dancer": {
    "s": "gap",
-   "why": "Multi-Tentacled: per-Tentacle Characteristics, AP 1 when every Tentacle is at 0 HP, healing a Tentacle healing the Main Body, and the Early Sacrifice Exchange / Battle Dancer / Technique Traits block aren't applied (Body read claim by claim, 2026-10-29)"
+   "why": "Multi-Tentacled: healing a Tentacle healing the Main Body and the Early Sacrifice Exchange / Battle Dancer / Technique Traits block aren't applied (per-Tentacle Characteristics and Tentacle AP are, v0.6.3.3 / v0.6.4.0)"
   },
   "Body|Multi-Tentacled|- Technique Traits": {
    "s": "gap",
-   "why": "Multi-Tentacled: per-Tentacle Characteristics, AP 1 when every Tentacle is at 0 HP, healing a Tentacle healing the Main Body, and the Early Sacrifice Exchange / Battle Dancer / Technique Traits block aren't applied (Body read claim by claim, 2026-10-29)"
+   "why": "Multi-Tentacled: healing a Tentacle healing the Main Body and the Early Sacrifice Exchange / Battle Dancer / Technique Traits block aren't applied (per-Tentacle Characteristics and Tentacle AP are, v0.6.3.3 / v0.6.4.0)"
   },
   "Body|Cost: 1 AP|Is capable of transforming their Tentacle into different forms. Whenever they make the transformatio": {
    "s": "built",
@@ -27166,8 +27170,8 @@
    "why": "Tentacle Abomination: Hydra actions by Tentacles above 0 HP, Internal Organ targeting limits, pulling a character in and Severed instantly Defeating a Singular aren't applied (the Singular / Hydra Defeat rules are built: defeatAt, 2026-10-29)"
   },
   "Body|Hydra Type|The Number of Actions a Hydra Type is capable of is equivalent to the Number of Tentacles above Zero": {
-   "s": "gap",
-   "why": "Tentacle Abomination: Hydra actions by Tentacles above 0 HP, Internal Organ targeting limits, pulling a character in and Severed instantly Defeating a Singular aren't applied (the Singular / Hydra Defeat rules are built: defeatAt, 2026-10-29)"
+   "s": "built",
+   "where": "Tentacle AP: a Tentacle at 0 HP takes away its AP (engine.js, v0.6.3.3) (gap reason reconciled 2026-11-15)"
   },
   "Body|Hydra Type|Incompatible with All Koinos Kosmos and Humanoid Body Characteristics.": {
    "s": "built",

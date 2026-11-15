@@ -21358,11 +21358,33 @@ Can allow Character to inflict Broken and Concussed.
 ~~~~
 C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular Shield)
 
-Active | Weight: Varies | Wearable: Over Adornment | OD: 1/1 | Cost: 1 AP To Toggle On or Off | Can Be Done As A Reactionary Action
+Active | Weight: Varies | Wearable: Over Adornment | OD: 1/1 | Cost: 1 AP To Toggle On or Off | Can Be Done As A Reactionary Action But Will Still Cost 1 AP For Their Current Turn
 
-The ultimate protection in a convenient, portable size that can be Equipped to the Main Body. When Toggled On, CONDOMS will automatically sheath the Wearer in a thin but impenetrable bubble of distorted space that prevents anything from touching or interfering with the Wearer. This applies in reverse as well. As long as CONDOMS is Toggled On, the Wearer cannot meaningfully interact with anything outside of themselves or anything on their person.
+The ultimate protection in a convenient, portable size that can be Equipped to the Main Body. When Toggled On, CONDOMS will automatically sheath the Wearer in a thin but Impenetrable Bubble of distorted space-time that will prevent anything from touching or interfering with the Wearer. It does not matter what that interaction is. No Spell, Physical Action, Blessing, Curse, or Demon Authority can interfere with anyone inside a Bubble.
 
-Direct Damage applied to the Bubble can stress the CONDOMS. Too much can rip apart both the Bubble and the CONDOMS, leaving the Wearer without protection. The Bubble consists of Three Protective Layers and each can take a Single Attack before busting. All Layers will Recover after a Certain Amount of Turns has passed. How fast it Recovers is Determined by its Weight of the CONDOMS.
+This applies in reverse as well. As long as CONDOMS is Toggled On, the Wearer cannot meaningfully interact with anything outside of themselves or anything on their person. Even Changing Position is Impossible.
+
+Special Interactions
+
+If CONDOMS is Activated during Certain Interactions, the following will happen:
+
+Sustained Spells
+
+Any Sustained Spells that the Wearer is Casting on anything outside Themselves or Items on their person will cease affecting them until CONDOMS has been Toggled Off. Likewise, the Effects of Any Sustained Spells on the Wearer from Another Character will not affect them.
+
+Grapples
+
+All Bound Limbs or Limbs the Wearer themselves have Bound will be Automatically Freed.
+
+Penetration
+
+Both the Wearer and those they are Penetrating or being Penetrated by will be Immediately Separated.
+
+Bubble Layers & Recovery
+
+Direct Damage applied to the Bubble can stress the CONDOMS. Too much can rip apart both the Bubble and the CONDOMS, leaving the Wearer without protection. The Bubble consists of Three Protective Layers and each can take a Single Attack before busting. All Layers will Recover after a Certain Amount of Turns has passed.
+
+How fast it Recovers is Determined by its Weight of the CONDOMS. Bubble Layers cannot Recover if the CONDOMS are broken.
 
 | Recover Time
 
@@ -21375,8 +21397,6 @@ Heavy | 3
 Cumbersome | 2
 
 Leaden | 1
-
-Bubble Layers cannot Recover if the CONDOMS are broken.
 
 ~~~~
 O.R.A.L. (Oxygen Recycler Artificial Lung)
@@ -21605,6 +21625,8 @@ Active | Weight: Light | Held | OD: 1/1 | Cost: 1 AP
 A strange circular device that sucks Supernatural Phenomenon Near it and neutralizes them. It can be Activated for 1 AP or by simply Dropping it on the ground. All Spells Targeting Anything Near the Device is rendered useless and harmlessly drawn into the Device. The exception is Spells that Target oneself.
 
 Any Apparitions or Characters under the effects of Incorporeal Near S.U.C.C will find themselves unable to Change Positions and vulnerable to Physical Actions as long as the Device is Active.
+
+Sustained Spells will not be drawn in if they had been originally Cast outside the influence of SUCC.
 
 ~~~~
 S.P.L.U.R (Super Pressurized Lactation Udder Rifle)

@@ -12423,7 +12423,7 @@
  "condoms.stop": [
   {
    "b": "Items",
-   "q": "The ultimate protection in a convenient, portable size that can be Equipped to the Main Body. When Toggled On, CONDOMS will automatically sheath the Wearer in a thin but impenetrable bubble of distorted space that prevents anything from touching or interfering with the Wearer. This applies in reverse as well. As long as CONDOMS is Toggled On, the Wearer cannot meaningfully interact with anything outside of themselves or anything on their person."
+   "q": "The ultimate protection in a convenient, portable size that can be Equipped to the Main Body. When Toggled On, CONDOMS will automatically sheath the Wearer in a thin but Impenetrable Bubble of distorted space-time that will prevent anything from touching or interfering with the Wearer. It does not matter what that interaction is. No Spell, Physical Action, Blessing, Curse, or Demon Authority can interfere with anyone inside a Bubble."
   },
   {
    "b": "Items",
@@ -12614,6 +12614,38 @@
   {
    "r": "Feather Weight whenever equipped is correct; the tooltip should state it clearly.",
    "d": "2026-11-15"
+  }
+ ],
+ "condoms.position": [
+  {
+   "b": "Items",
+   "q": "This applies in reverse as well. As long as CONDOMS is Toggled On, the Wearer cannot meaningfully interact with anything outside of themselves or anything on their person. Even Changing Position is Impossible."
+  }
+ ],
+ "condoms.sustain": [
+  {
+   "b": "Items",
+   "q": "If CONDOMS is Activated during Certain Interactions, the following will happen:"
+  },
+  {
+   "b": "Items",
+   "q": "Any Sustained Spells that the Wearer is Casting on anything outside Themselves or Items on their person will cease affecting them until CONDOMS has been Toggled Off. Likewise, the Effects of Any Sustained Spells on the Wearer from Another Character will not affect them."
+  }
+ ],
+ "condoms.separate": [
+  {
+   "b": "Items",
+   "q": "All Bound Limbs or Limbs the Wearer themselves have Bound will be Automatically Freed."
+  },
+  {
+   "b": "Items",
+   "q": "Both the Wearer and those they are Penetrating or being Penetrated by will be Immediately Separated."
+  }
+ ],
+ "condoms.reactCost": [
+  {
+   "b": "Items",
+   "q": "Cost: 1 AP To Toggle On or Off | Can Be Done As A Reactionary Action But Will Still Cost 1 AP For Their Current Turn"
   }
  ]
 }

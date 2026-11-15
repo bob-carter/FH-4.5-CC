@@ -198,6 +198,11 @@
    "lifetime": "saved",
    "cleared": []
   },
+  "cdHeld": {
+   "lifetime": "battle",
+   "cleared": [],
+   "note": "C.O.N.D.O.M.S.: Sustained Spell effects held while it is On (reg/item-combat.js)"
+  },
   "cdLostBattle": {
    "lifetime": "saved",
    "default": 0,

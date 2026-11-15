@@ -6,11 +6,11 @@
   },
   "Items": {
    "open": 0,
-   "built": 825
+   "built": 848
   },
   "Body": {
    "open": 0,
-   "built": 1199
+   "built": 1200
   },
   "Soul": {
    "open": 0,
@@ -29,5 +29,6 @@
    "built": 514
   }
  },
- "updated": "2026-11-15"
+ "updated": "2026-11-15",
+ "note": "2026-11-15: built raised by gap claims reconciled to built (untested) in GAP-CHECK-PLAN.md Phase 0"
 }

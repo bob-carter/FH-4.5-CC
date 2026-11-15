@@ -424,6 +424,55 @@ const cdItem = st => (st.items || []).find(o => itemActive(o) && (BYKEY[o.key] |
 const cdBroken = o => o.od != null && o.od <= 0;
 const cdLayers = o => (cdBroken(o) ? 0 : (o.layers ?? 3));
 const cdUp = o => !!o && !!o.bubble && cdLayers(o) > 0;
+// Toggled On (2026-11-15 text): no Changing Position, Sustained Spells to or from the wearer held; until Toggled Off (or broken)
+const cdOn = o => !!o && !!o.bubble && !cdBroken(o);
+// Toggling it On: "All Bound Limbs or Limbs the Wearer themselves have Bound will be Automatically Freed"; "Both the Wearer and
+// those they are Penetrating or being Penetrated by will be Immediately Separated" (Restraints binding them come off too)
+function cdSeparate(st) {
+  let n = releaseAll(st);
+  for (const l in st.bound || {})
+    if (st.bound[l]) {
+      freeLimb(st, l);
+      n++;
+    }
+  for (const h in st.pen || {})
+    if ((st.pen[h] | 0) > 0) {
+      endPen(st, h, "C.O.N.D.O.M.S.");
+      n++;
+    }
+  if ((st.peApplied || []).some(r => (BYKEY[r.key] || {}).s === "Restraints"))
+    st.peApplied = st.peApplied.filter(r => {
+      const e = BYKEY[r.key];
+      if (e && e.s === "Restraints") {
+        peOff(st, r);
+        n++;
+        return false;
+      }
+      return true;
+    });
+  return n ? " · Bound limbs freed and Penetration separated" : "";
+}
+// Sustained Spells: the wearer's on anyone or anything outside themselves, and others' on the wearer, stop affecting them while
+// it is On; the effects wait in cur.cdHeld and come back when it is Toggled Off (dropped if the Spell ended meanwhile)
+function cdHoldSync(st) {
+  const me = TAB_ID(st),
+    on = t => !!t && cdOn(cdItem(t)),
+    mine = on(st);
+  const hold = e => e.sus && e.sus.by !== me && (mine || on(tabOf(e.sus.by)));
+  const alive = e => {
+    const c = tabOf(e.sus.by);
+    return !!c && (c.cur.sustain || []).some(s => s.link === e.sus.link);
+  };
+  const T = fxList(st),
+    H = st.cur.cdHeld || [];
+  const out = T.filter(hold),
+    back = H.filter(e => !hold(e) && alive(e));
+  if (!out.length && H.length === back.length + H.filter(e => hold(e) && alive(e)).length && !back.length) return;
+  st.temps = T.filter(e => !out.includes(e)).concat(back);
+  const keep = H.filter(e => hold(e) && alive(e)).concat(out);
+  if (keep.length) st.cur.cdHeld = keep;
+  else delete st.cur.cdHeld;
+}
 // the Bubble meets an incoming roll: stopped; Direct Damage bursts a Layer (and starts the recovery count)
 function cdStop(st, o, p) {
   const direct = (p.dmg | 0) > 0;
@@ -438,19 +487,29 @@ function cdStop(st, o, p) {
 REG(CONDOMS, {
   order: 5,
   itemUI: (st, o) =>
-    `<span class="${cdUp(o) ? "" : "muted"}">${o.bubble ? "On" : "Off"} · Layers ${cdLayers(o)} / 3${cdBroken(o) ? " · broken: no recovery until repaired" : o.layerAt != null && cdLayers(o) < 3 ? " · back in " + Math.max(0, CD_RECOVER[o.tier | 0] - (st.cur.turn - o.layerAt)) + " turn(s)" : ""}</span>`,
+    `<span class="${cdUp(o) ? "" : "muted"}">${o.bubble ? "On" : "Off"}${(st.cur.cdHeld || []).length ? " · Sustained Spells held: " + [...new Set(st.cur.cdHeld.map(e => e.name))].join(", ") : ""} · Layers ${cdLayers(o)} / 3${cdBroken(o) ? " · broken: no recovery until repaired" : o.layerAt != null && cdLayers(o) < 3 ? " · back in " + Math.max(0, CD_RECOVER[o.tier | 0] - (st.cur.turn - o.layerAt)) + " turn(s)" : ""}</span>`,
   use: {
     cost: { AP: 1 },
     run(st, o) {
       o.bubble = !o.bubble;
-      return "C.O.N.D.O.M.S. " + (o.bubble ? "On" : "Off");
+      return "C.O.N.D.O.M.S. " + (o.bubble ? "On" + cdSeparate(st) : "Off");
     }
+  },
+  // "Even Changing Position is Impossible" while it is On; nobody can move them either
+  moveStop(st, o) {
+    if (cdOn(o)) return tabName(st) + " can't Change Position while the C.O.N.D.O.M.S. is On.";
+  },
+  moveBlock(st, o) {
+    if (cdOn(o)) return "C.O.N.D.O.M.S. is On: they can't be moved";
   },
   // On: every roll aimed at the wearer is stopped as it arrives
   always: {
     autoReact(st, p) {
       const o = cdItem(st);
       if (cdUp(o)) return cdStop(st, o, p);
+    },
+    sync(st) {
+      cdHoldSync(st);
     }
   },
   // Off: toggling it On is a Reactionary Action (1 AP), and the Bubble then meets this roll
@@ -468,8 +527,9 @@ REG(CONDOMS, {
         ST.cur.ap -= 1;
       }
       o.bubble = true;
+      const sep = cdSeparate(ST);
       const r = cdStop(ST, o, p);
-      return { negate: 1, txt: "toggled On (−1 AP), " + r.txt };
+      return { negate: 1, txt: "toggled On (−1 AP for their current turn), " + r.txt + sep };
     }
   },
   turnStart(st, o, notes) {
