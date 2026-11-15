@@ -568,9 +568,14 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     return [["Requires Unseen Hand and Mana Barrier","Requires Wall","Requires Otherworldly Entity","","",""],before.concat([w("Wall"),w("Reinforced Protection"),w("Seal: Bael (True Invisibility)")])]; });
   // ---- the hand sample of built claims (sample-built.json, sample-checks.js): every claim that passed on the sheet still passes
   { const src=await (await fetch("/build/test/sample-checks.js",{cache:"no-store"})).text(); const W={}; new Function("window",src)(W);
-    const SB=await (await fetch("/build/test/sample-built.json",{cache:"no-store"})).json(); const ok=new Set(SB.filter(c=>c.result==="pass").map(c=>"s"+c.n));
+    const SB=await (await fetch("/build/test/sample-built-2026-10-29.json",{cache:"no-store"})).json(); const ok=new Set(SB.filter(c=>c.result==="pass").map(c=>"s"+c.n));
     let R=[]; try{ R=await W.SAMPLE(h); }catch(e){ R=[{id:"crash",pass:false,got:String(e)}]; }
     rule("sample.hand","Every claim of the hand sample that passed on the sheet (2026-10-29) still passes",()=>[[],R.filter(r=>ok.has(r.id)&&!r.pass).map(r=>r.id+": expected "+r.expect+", got "+r.got)]); }
+  // ---- Gap check plan Phase 1 (sample-built.json, sample-p1-checks.js): every claim that passed on the sheet still passes
+  { const src=await (await fetch("/build/test/sample-p1-checks.js",{cache:"no-store"})).text(); const W={}; new Function("window",src)(W);
+    const SB=await (await fetch("/build/test/sample-built.json",{cache:"no-store"})).json(); const ok=new Set(SB.filter(c=>c.result==="pass").map(c=>"p"+c.n));
+    let R=[]; try{ R=await W.SAMPLE_P1(h); }catch(e){ R=[{id:"crash",pass:false,got:String(e)}]; }
+    rule("sample.p1","Every claim of the Phase 1 sample that passed on the sheet (2026-11-15) still passes",()=>[[],R.filter(r=>ok.has(r.id)&&!r.pass).map(r=>r.id+": expected "+r.expect+", got "+r.got).concat([...ok].filter(id=>!R.some(r=>r.id===id)).map(id=>id+": no check"))]); }
   // ---- the short-line sample (sample-short.json, sample-short-checks.js): the same for list bullets and short table rows
   { const src=await (await fetch("/build/test/sample-short-checks.js",{cache:"no-store"})).text(); const W={}; new Function("window",src)(W);
     const SB=await (await fetch("/build/test/sample-short.json",{cache:"no-store"})).json(); const ok=new Set(SB.filter(c=>c.result==="pass").map(c=>"q"+c.n));

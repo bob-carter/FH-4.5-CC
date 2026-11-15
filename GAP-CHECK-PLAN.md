@@ -45,6 +45,24 @@ A fresh stratified sample of about 150 built claims, spread over the books by si
 - The result is an error rate per book and per area, which sets the order of Phase 2.
 - The same sample is drawn again at the end to show the effect.
 
+**Result (v0.6.4.8, 2026-11-15).** 150 claims drawn from 4,148 built ones (seed 20261115, `build/test/sample-built.json`; the October sample is `sample-built-2026-10-29.json`).
+
+| Book | tested in the sheet | pass | fail | fail rate | code read only | flavour / ruling |
+|---|---|---|---|---|---|---|
+| Base | 16 | 12 | 4 | 25% | 1 | 0 |
+| Items | 10 | 7 | 3 | 30% | 6 | 3 |
+| Body | 12 | 12 | 0 | 0% | 14 | 4 |
+| Soul | 8 | 6 | 2 | 25% | 17 | 2 |
+| Magic | 8 | 5 | 3 | 38% | 21 | 1 |
+| Physical | 4 | 2 | 2 | 50% | 10 | 1 |
+| Curses | 3 | 3 | 0 | 0% | 9 | 0 |
+| **All** | **61** | **47** | **14** | **23%** | **78** | **11** |
+
+- About 1 in 4 tested claims fails, the same as October (16 of 81). Physical, Curses, Magic and Soul have too few tested claims for a reliable rate on their own.
+- Failures by kind: targeting limits not enforced (Hidden, Clit before 150 PP, Violate at a Tail, Omni and the caster), table rows not read (Dedicated Warrior upgrades ×2, Scavenger's Something Questionable, Combo Craft's chart), exclusivity or immunity lists incomplete (Brainwashing Headphones, Focalor and Power Armor, Stop and Enthrallment, Unseen Hand and Imbue), and one half-built effect each (Classy's SP repair, Magnificent Miniaturize and Super Mini).
+- 78 claims were only confirmed by reading the code: they stay built (untested). Testing them takes setting each mechanic up by hand, which is what the sweeps do.
+- The 47 passes are quoted under the rules check sample.p1 (sample-p1-checks.js reruns them on every full check); the 14 failures are gaps ("Phase 1 sample 2026-11-15"); 10 flavour claims are marked flavour; Sterile is a ruling question.
+
 ## Phase 2: sweeps (several versions)
 
 One area per version, worst first by the Phase 1 error rate. The likely order from what is known now:

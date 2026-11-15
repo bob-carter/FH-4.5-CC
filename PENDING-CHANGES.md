@@ -10,7 +10,7 @@ Work the user has asked about but not yet had built. Higher priority first.
 - The rest of the rules creator's 2026-11-15 report (Cock Metamorphose and Dual Set, Elemental Affinity's Elemental, Gravity Drive tooltip, Tentacles button, Stunning Style on Armor, Readable text sheet, Extra Storage take out, MR in the header and negative warnings): built in v0.6.4.6.
 
 - C.O.N.D.O.M.S. 2026-11-15 text (Change Position, Sustained Spells, Grapples, Penetration, the reaction's AP): built in v0.6.4.7 with the re-import.
-- Gap check plan: Phase 0 done in v0.6.4.7. Next is Phase 1 (GAP-CHECK-PLAN.md); report the error rates to the user before any sweep.
+- Gap check plan: Phase 0 done in v0.6.4.7, Phase 1 in v0.6.4.8 (results in GAP-CHECK-PLAN.md). Waiting on the user for the Phase 2 order before any sweep.
 
 ## Known gaps
 

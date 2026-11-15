@@ -12647,5 +12647,195 @@
    "b": "Items",
    "q": "Cost: 1 AP To Toggle On or Off | Can Be Done As A Reactionary Action But Will Still Cost 1 AP For Their Current Turn"
   }
+ ],
+ "sample.p1": [
+  {
+   "b": "Base",
+   "q": "25 Sided Dice | 11 ~ 25 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "Violate (During Penetration) | Struggle → Barrier"
+  },
+  {
+   "b": "Base",
+   "q": "Bound | Body Part has been restricted, limiting their Evasion Roll and potentially their AP."
+  },
+  {
+   "b": "Base",
+   "q": "Active | Requires manual use."
+  },
+  {
+   "b": "Base",
+   "q": "Head Opponent Offensive Roll Penalty -40 Zero HP Consequence All Offensive, Evasion, Escape, Struggle, and Resistance Rolls suffer a -20 Penalty."
+  },
+  {
+   "b": "Base",
+   "q": "Item Durability (ID) Object Durability (OD) & Clothing Durability (CD) A measurement of sturdiness. Depletion from Damage will Destroy the Item and render it unusable. Most Items use OD while CD is exclusive to Clothing. ID is used to refer to anything that affects both OD and CD."
+  },
+  {
+   "b": "Base",
+   "q": "Increased Flow | -6 Pussy Struggle Roll."
+  },
+  {
+   "b": "Base",
+   "q": "Tiredness | -16 to Attack, Grapple, Evasion, Escape, Struggle, and Resistance Rolls."
+  },
+  {
+   "b": "Base",
+   "q": "50 Sided Dice | 11 ~ 50 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "The Current Danger has been Successfully Neutralized, but there are still threats within the area. Although these potential threats are not aware of the Characters, it does make taking a Rest a bit risky. There are a number of potential Consequences that can happen. The nature of these Consequences is Determined by a Dice Roll made by the GM."
+  },
+  {
+   "b": "Base",
+   "q": "Tiredness | -4 to Attack, Grapple, Evasion, Escape, Struggle, and Resistance Rolls."
+  },
+  {
+   "b": "Base",
+   "q": "Equipped | Any Item being Held or Worn."
+  },
+  {
+   "b": "Items",
+   "q": "Although the Milk Rifle is listed as a High Tech Item, it is classified as a Weapon."
+  },
+  {
+   "b": "Items",
+   "q": "[ Without Lower Arm] | Total Max CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "There are Three Different Types of Idios Kosmos Tsukumogami; Bestow, Resonate, and Ideal."
+  },
+  {
+   "b": "Items",
+   "q": "- Shinobi No Jutsu: Smoke bomb | Flashbang | Fake Threat"
+  },
+  {
+   "b": "Items",
+   "q": "Cumbersome | 8 | 2 | 16 | 4"
+  },
+  {
+   "b": "Items",
+   "q": "A sophisticated Visor Equipped to their Head that provides the Character a wealth of information to assist them in Battle. There are Four Modes that the Visor can be switched; Scanner, Aim Assist, Thermal, and X-Ray. The Character can Switch between the Four Modes for 1 AP. When not needed, the Visor can be switched off for 1 AP."
+  },
+  {
+   "b": "Items",
+   "q": "A Vibrator focused exclusively on clitoral stimulation. Comes in a range of shapes such as butterflies and tongues. Allows a Character to immediately Target the Clit. The Opponent will make a Clit Sensitivity Roll with a +20 Modifier."
+  },
+  {
+   "b": "Body",
+   "q": "More! More! She needs more! All Sexual Damage and Mana Loss, both Dealt and Received, from Sensitivity Rolls with her Pussy are Doubled."
+  },
+  {
+   "b": "Body",
+   "q": "Their body doesn't define who they are. Both Bonuses and Penalties gained from Any Main Eyes will not be applied to them."
+  },
+  {
+   "b": "Body",
+   "q": "Flexible | +10 Tentacle Grapple Roll. -10 Tentacle Attack & Violate Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Immunity to Malignus is removed. All Damage and Rolls against them from Malignus will not be modified by Holy."
+  },
+  {
+   "b": "Body",
+   "q": "Choosing Healthy, Athletic, Swole, or Greek Statue will remove the Permanent Low HP Penalty, but the Enthrallment Or Erokinesis Trait Bonus will always be +1."
+  },
+  {
+   "b": "Body",
+   "q": "It really does come down to how you use it. They can freely choose Any Secondary Cock regardless of what their Main Cock is."
+  },
+  {
+   "b": "Body",
+   "q": "On Your Knees For Your Queen … Requires Slippery Entrance, Dripping Wet Pussy, or Drooling Hole"
+  },
+  {
+   "b": "Body",
+   "q": "Whole Body Length | 1000 Mana"
+  },
+  {
+   "b": "Body",
+   "q": "Humongous | 1600 Mana | -16"
+  },
+  {
+   "b": "Body",
+   "q": "The best of both worlds. She can freely choose Any Secondary Pussy regardless of what her Main Pussy is."
+  },
+  {
+   "b": "Body",
+   "q": "Keep an Opponent pinned and breathless with a passionate kiss directly on the Lips using a Lewd Roll. This will Disable Evasion for both the Opponent and themselves."
+  },
+  {
+   "b": "Body",
+   "q": "+3 Magic Trait | +15 | -15"
+  },
+  {
+   "b": "Soul",
+   "q": "Combat Spell Cost is Doubled while the Cost for Mana Barrier is Halved (Rounded Down)."
+  },
+  {
+   "b": "Soul",
+   "q": "Magnificent | -10 | -50 | +5"
+  },
+  {
+   "b": "Soul",
+   "q": "Special Tattoos can be etched into their Body, boosting Any One Offensive or Reactionary Roll at the cost of heightening All Sensitivity Rolls by 2. Each Tattoo gives +2. Only One Tattoo per Body Part."
+  },
+  {
+   "b": "Soul",
+   "q": "Incompatible with Perfect Miasma Control."
+  },
+  {
+   "b": "Soul",
+   "q": "Supernatural Proficiency Bonus Feel the flow. MR is Doubled while Holding a Supernatural Item. This effect can be Stacked by Holding Multiple Items. Skill Issue Penalty Reverse flow. MR is Halved (Rounded Down) while Holding a Supernatural Item. This effect can be Stacked by Holding Multiple Items."
+  },
+  {
+   "b": "Soul",
+   "q": "Anticoagulant Agent Their blood keeps flowing. Apply a Guaranteed Bleed. Cannot be applied if Target is Immune to Bleed. Player Characters Only Max Default Number of Uses: 3"
+  },
+  {
+   "b": "Magic",
+   "q": "Harm … Major | 60% of Max Total HP"
+  },
+  {
+   "b": "Magic",
+   "q": "Evasion and All Physical Actions are Disabled. The ability to change Positions is Disabled as well unless moved with Teleportation or Exchange. This includes most means of upward momentum such as:"
+  },
+  {
+   "b": "Magic",
+   "q": "Magical convenience at your fingertips. Any Item on their person can be stored in a special place beyond time and space. While in this Inter-Dimensional Storage, the Weight of the Item will not affect them nor can they be Targeted. Retrieving is as easy as simply Casting the Spell again and picking an Item to bring back into reality."
+  },
+  {
+   "b": "Magic",
+   "q": "Undead | Instantly Defeats Opponents. Necromancy cannot be used to revive them."
+  },
+  {
+   "b": "Magic",
+   "q": "Fabricated Threat … Moderate | Top 40% of Roll"
+  },
+  {
+   "b": "Physical",
+   "q": "Incompatible with Coward."
+  },
+  {
+   "b": "Physical",
+   "q": "First | Slow | 5% of Max Total HP | Within 3 Turn"
+  },
+  {
+   "b": "Curses",
+   "q": "Every Task given to the Character will Cost the Opponent a bit of their lifeforce, forcing them to take 5 True Damage to their Main Body."
+  },
+  {
+   "b": "Curses",
+   "q": "Oral | -5 Escape | +5 Grapple"
+  },
+  {
+   "b": "Curses",
+   "q": "Lips | Fuller | Permanent + 2 Oral Sensitivity Roll."
+  }
  ]
 }

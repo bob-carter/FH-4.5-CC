@@ -284,8 +284,8 @@
    "where": "the Key Terms the mechanics use: Active / Passive, Ally / Opponent, Airborne / Grounded, Bound, Direct / True / Sexual Damage, Defeated, Disabled, Hidden, Inventory, Equipped, Single-Target / AOE / Omni"
   },
   "Base|Key Terms|Hidden | Character or Item cannot be Targeted by Opponents or Allies.": {
-   "s": "built",
-   "where": "the Key Terms the mechanics use: Active / Passive, Ally / Opponent, Airborne / Grounded, Bound, Direct / True / Sexual Damage, Defeated, Disabled, Hidden, Inventory, Equipped, Single-Target / AOE / Omni"
+   "s": "gap",
+   "why": "Phase 1 sample 2026-11-15: a character with the Hidden status can still be targeted (an Attack was sent and landed)"
   },
   "Base|Key Terms|Inventory | Any Item in the Character's possession.": {
    "s": "built",
@@ -988,8 +988,8 @@
    "where": "targetable body parts, the Head / Arm / Leg penalties (engine.js HUMAN_PARTS), Nipples and Clit from 150 PP (ui.js warning)"
   },
   "Base|Body Part Interaction|Clit | Targetable with Lewd and Curse at 150 PP.": {
-   "s": "built",
-   "where": "targetable body parts, the Head / Arm / Leg penalties (engine.js HUMAN_PARTS), Nipples and Clit from 150 PP (ui.js warning)"
+   "s": "gap",
+   "why": "Phase 1 sample 2026-11-15: Clit: a Lewd and an Attack aimed at the Clit at 0 PP were both sent; the sheet only warns in the Sensitivity panel (Lewd and Curse only, from 150 PP)"
   },
   "Base|Body Part Interaction|Cock | Targetable at 0 PP with Lewd and Curse and at 150 PP with Violate.": {
    "s": "built",
@@ -1012,8 +1012,8 @@
    "where": "non-human body parts as targets (engine.js parts from Characteristics)"
   },
   "Base|Body Part Interaction|Tail | Attack | Grapple | Lewd | Curse": {
-   "s": "built",
-   "where": "non-human body parts as targets (engine.js parts from Characteristics)"
+   "s": "gap",
+   "why": "Phase 1 sample 2026-11-15: a Violate can be aimed at a Tail; the rule lists Attack, Grapple, Lewd and Curse only"
   },
   "Base|Body Part Interaction|Wings | Attack | Grapple | Restraint Pacification Equipment": {
    "s": "built",
@@ -1424,8 +1424,8 @@
    "where": "Spell target ranges and AP (encounter.js, apCostOf)"
   },
   "Base|Omni|An Omni Spell will Target All Characters or Items at the Cost of 4 AP. The Caster can exclude themse": {
-   "s": "built",
-   "where": "Spell target ranges and AP (encounter.js, apCostOf)"
+   "s": "gap",
+   "why": "Phase 1 sample 2026-11-15: Omni: 4 AP is right, but the caster is always left out and can't choose to be included; Items aren't targets"
   },
   "Base|Immediate Spells|Immediate Spells only last the Turn they were Cast, but can be Cast multiple times within the Same T": {
    "s": "built",
@@ -11327,8 +11327,8 @@
    "where": "Hat: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Hat|More than a piece of cloth to protect the Head from unfavorable weather conditions, they can be a pe": {
-   "s": "built",
-   "where": "entry Hat (its data / registry record)"
+   "s": "flavour",
+   "why": "Phase 1 sample 2026-11-15: introduction to Hats"
   },
   "Items|Hat|Only One Hat can be Equipped to the Head at one time.": {
    "s": "built",
@@ -13903,8 +13903,8 @@
    "where": "Seal record: Seal: Focalor (Submerged)"
   },
   "Items|Authority: Submerged|- Power Armor (Requires Enclosed Helmet)": {
-   "s": "built",
-   "where": "Seal record: Seal: Focalor (Submerged)"
+   "s": "gap",
+   "why": "Phase 1 sample 2026-11-15: Focalor's drowning immunities leave out Power Armor with an Enclosed Helmet"
   },
   "Items|Authority: Submerged|- Unrefined Gemstone: Charged Aquamarine #2": {
    "s": "built",
@@ -15423,8 +15423,8 @@
    "why": "Brainwashing Headphones: the Triggered Curse amplification (the partial table)"
   },
   "Items|Brainwashing Headphones|Only One Brainwashing Headphones can be Placed on or Equipped to the Head at one time. Cannot be Pla": {
-   "s": "built",
-   "where": "Headwear and Collars target the Head; one Collar at a time (advanced2.js)"
+   "s": "gap",
+   "why": "Phase 1 sample 2026-11-15: nothing stops a second Brainwashing Headphones, or placing one on someone wearing Headphones or Earmuffs"
   },
   "Items|Obedience Collar|Passive | Initiated By Grapple | Weight: Medium | Wearable: Outerwear | Roll Strength: 70 | OD 30/30": {
    "s": "built",
@@ -16223,8 +16223,8 @@
    "where": "Animal Gear: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Animal Gear|Cute! These special bondage gear mimic the appendages of a variety of different animals. Puppies, ki": {
-   "s": "built",
-   "where": "entry Animal Gear (its data / registry record)"
+   "s": "flavour",
+   "why": "Phase 1 sample 2026-11-15: description of Animal Gear"
   },
   "Items|Animal Gear|Each Animal Gear will inflict -5 Escape / Struggle / Resistance and can only Restrict One Arm or Leg": {
    "s": "built",
@@ -16663,8 +16663,8 @@
    "where": "modification record (reg/mods.js): Stunning Style"
   },
   "Items|(Only One Can Be Chosen)|Classy Name brand product with a high price tag. Will always directly receive Damage regardless of h": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Stunning Style"
+   "s": "gap",
+   "why": "Phase 1 sample 2026-11-15: Classy: damage goes straight to CD (pass), but restoring CD with SP (SP × 10) outside battle isn't on the sheet"
   },
   "Items|(Only One Can Be Chosen)|Plain Cheap, but bland. All CD restored to it is Doubled, but Damage to SP is also Doubled.": {
    "s": "built",
@@ -16823,8 +16823,8 @@
    "where": "modification record (reg/mods.js): Enhanced Armory"
   },
   "Items|Enhanced Armory|For Traits that give the wielder a Sustained Spell, how they are Canceled is different then Sustaine": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Enhanced Armory"
+   "s": "flavour",
+   "why": "Phase 1 sample 2026-11-15: introduction to how Enhanced Armory Sustained Spells end"
   },
   "Items|Enhanced Armory|- Mana is insufficient and cannot afford the Cost.": {
    "s": "built",
@@ -20558,8 +20558,8 @@
    "where": "entry Assuming Control (its data / registry record)"
   },
   "Body|The Joys of Surrendering|Regardless of how much they Struggle and try to Escape, they can't deny the happiness they feel when": {
-   "s": "built",
-   "where": "entry The Joys of Surrendering (its data / registry record)"
+   "s": "flavour",
+   "why": "Phase 1 sample 2026-11-15: description"
   },
   "Body|The Joys of Surrendering|+2 Struggle / Escape | -2": {
    "s": "built",
@@ -23794,8 +23794,8 @@
    "where": "entry Fuzzy Fluff (its data / registry record)"
   },
   "Body|Fuzzy Fluff|Different Fluff have different Additional Effects.": {
-   "s": "built",
-   "where": "entry Fuzzy Fluff (its data / registry record)"
+   "s": "flavour",
+   "why": "Phase 1 sample 2026-11-15: introduction to the Fluff types"
   },
   "Body|Choose No More than One|Extra Fluffy Immunity to Glacialis.": {
    "s": "built",
@@ -25594,8 +25594,8 @@
    "where": "entry Gemstone Host (its data / registry record)"
   },
   "Body|Cybernetics|Metal for flesh. By replacing parts of their body with highly advanced artificial duplicates or addi": {
-   "s": "built",
-   "where": "entry Cybernetics (its data / registry record)"
+   "s": "flavour",
+   "why": "Phase 1 sample 2026-11-15: introduction to Cybernetics"
   },
   "Body|Cybernetics|All Cybernetic Body Parts are Immune to All Physical Status Effects and a Select Number of Elemental": {
    "s": "built",
@@ -27698,8 +27698,8 @@
    "where": "entry Utility Mage (its data / registry record)"
   },
   "Soul|One Spell Pony|The Character has awakened a supernatural phenomenon within them and can innately wield the power of": {
-   "s": "built",
-   "where": "entry One Spell Pony (its data / registry record)"
+   "s": "flavour",
+   "why": "Phase 1 sample 2026-11-15: introduction to One Spell Pony"
   },
   "Soul|One Spell Pony|There are limitations to keep in mind depending on whether they chose to wield Combat Spells or a Ma": {
    "s": "built",
@@ -30386,16 +30386,16 @@
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
   "Soul|~Restrain~|Waist Grab | +10 Grapple when Targeting Main Body.": {
-   "s": "built",
-   "where": "entry Dedicated Warrior (its data / registry record)"
+   "s": "gap",
+   "why": "Phase 1 sample 2026-11-15: Dedicated Warrior, Waist Grab: the +10 Grapple against the Main Body isn't applied (the special has no modifier and the upgrade table isn't read)"
   },
   "Soul|~Restrain~|Takedown Flip | Inflict Physical Damage based on their BPD to either the Main Body or Head.": {
    "s": "built",
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
   "Soul|~Restrain~|Squeezing Hug | Actives if Opponent gets a Number within the Bottom Forty Percent of their Evasion R": {
-   "s": "built",
-   "where": "entry Dedicated Warrior (its data / registry record)"
+   "s": "gap",
+   "why": "Phase 1 sample 2026-11-15: Dedicated Warrior, Squeezing Hug: it still needs the bottom 20% of the Evasion Roll; the upgraded bottom 40% isn't applied"
   },
   "Soul|~Restrain~|Sticky Goop | Double HP.": {
    "s": "built",
@@ -31938,8 +31938,8 @@
    "where": "entry Style Is Substance (its data / registry record)"
   },
   "Soul|GM Characters|At the beginning of a Battle, the GM will make Trending Rolls for Their Characters that will last th": {
-   "s": "built",
-   "where": "entry Style Is Substance (its data / registry record)"
+   "s": "flavour",
+   "why": "Phase 1 sample 2026-11-15: GM procedure for Trending Rolls"
   },
   "Soul|Trending Rolls & Their Effects|Once each Trend has been decided, the Character will gain Bonuses or Penalties based on if what they": {
    "s": "built",
@@ -36182,8 +36182,8 @@
    "where": "entry Unseen Hand (its data / registry record)"
   },
   "Magic|Passive|Elemental Magic cannot be applied to Unseen Hand.": {
-   "s": "built",
-   "where": "entry Unseen Hand (its data / registry record)"
+   "s": "gap",
+   "why": "Phase 1 sample 2026-11-15: Unseen Hand can be imbued: its special record has no noImbue, so the Imbue list is offered"
   },
   "Magic|Corruption Stage: Sinful Or Higher|Active | Lewd & Violate Roll | Immediate Spell | Single-Target | Tier: Moderate": {
    "s": "built",
@@ -36878,8 +36878,8 @@
    "where": "entry Stop (its data / registry record)"
   },
   "Magic|Stop|- All Enthrallment Traits": {
-   "s": "built",
-   "where": "entry Stop (its data / registry record)"
+   "s": "gap",
+   "why": "Phase 1 sample 2026-11-15: Stop: nothing stops Enthrallment Traits from being activated while Stop is active"
   },
   "Magic|Stop|- Obedience Collar": {
    "s": "built",
@@ -39158,8 +39158,8 @@
    "where": "entry Heart Knight (its data / registry record)"
   },
   "Magic|Corruption Stage: Blemished Or Higher|- Ignoring anyone in need of help that is not the Caster.": {
-   "s": "built",
-   "where": "entry Heart Knight (its data / registry record)"
+   "s": "flavour",
+   "why": "Phase 1 sample 2026-11-15: how Heart Knight's trance makes allies behave (roleplay)"
   },
   "Magic|Corruption Stage: Blemished Or Higher|- Always remaining Near the Caster regardless of how invaluable they would be in a Different Positio": {
    "s": "built",
@@ -41670,8 +41670,8 @@
    "where": "entry Miniaturize (its data / registry record)"
   },
   "Magic|Magnificent Spell Effect|If Cast as a Magnificent Spell, the Character under its influence will gain Super Mini.": {
-   "s": "built",
-   "where": "entry Miniaturize (its data / registry record)"
+   "s": "gap",
+   "why": "Phase 1 sample 2026-11-15: Miniaturize, Magnificent: only a miniMax flag and a note; Super Mini itself isn't gained (hasName(Super Mini) is false, so e.g. its Grapple block doesn't apply)"
   },
   "Magic|Magnificent Spell Effect|The effects of Miniaturize can be neutralized with Embiggen of the Same or Higher Tier.": {
    "s": "built",
@@ -42914,8 +42914,8 @@
    "where": "entry Devious Trap (its data / registry record)"
   },
   "Physical|Active|There are Two Main Components to the creation of a Devious Trap; Items and Set Up Time.": {
-   "s": "built",
-   "where": "entry Devious Trap (its data / registry record)"
+   "s": "flavour",
+   "why": "Phase 1 sample 2026-11-15: introduction to Devious Trap"
   },
   "Physical|Item|What Item is used Determines what Effect the Trap will have and the Roll used to Determine its Stren": {
    "s": "built",
@@ -44574,8 +44574,8 @@
    "where": "entry Scavenger (its data / registry record)"
   },
   "Physical|Something Questionable|44 | Mouth Onahole: Super Suckage": {
-   "s": "built",
-   "where": "entry Scavenger (its data / registry record)"
+   "s": "gap",
+   "why": "Phase 1 sample 2026-11-15: Scavenger: the Something Questionable category is rerolled (rnd(6) until not 6), so its table (44: Mouth Onahole: Super Suckage) is never used"
   },
   "Physical|Something Questionable|45 | Mouth Onahole: Warm": {
    "s": "built",
@@ -44806,8 +44806,8 @@
    "where": "entry Combo Craft (its data / registry record)"
   },
   "Physical|Craft|Base | | Weapon | Shield | Consumable | Explosive | Medical | Ammo | Clothing | Accessory | Ordinary": {
-   "s": "built",
-   "where": "entry Combo Craft (its data / registry record)"
+   "s": "gap",
+   "why": "Phase 1 sample 2026-11-15: Combo Craft: the Base / Craft category chart isn't enforced; any two items combine"
   },
   "Physical|Craft|Weapon | Yes | Yes | No | Yes | No | No | No | No | Yes | Yes | Yes | Yes | Yes | Yes": {
    "s": "built",

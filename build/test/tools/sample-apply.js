@@ -14,6 +14,6 @@ const quote=c=>{ const f=RS.flat(c.text), at=pos[c.key]; const S1=RS.spans(c.boo
 const quotes=[], miss=[]; let gaps=0;
 for(const s of S.filter(s=>!s.spare)){ const c=byKey[s.key]; if(!c){ miss.push(s.n+" (claim gone)"); continue; }
   if(s.result==="pass"){ const q=quote(c); if(q) quotes.push({b:c.book,q}); else miss.push(s.n); }
-  if(s.result==="skip"||s.result==="flavour") continue; if(s.result==="fail"){ led.claims[s.key]={s:"gap",why:(ID==="sample.hand"?"hand sample":"short-line sample")+" 2026-10-29: "+s.why}; gaps++; } }
+  if(s.result==="skip"||s.result==="flavour") continue; if(s.result==="fail"){ led.claims[s.key]={s:"gap",why:({"sample.hand":"hand sample 2026-10-29","sample.short":"short-line sample 2026-10-29","sample.p1":"Phase 1 sample 2026-11-15"}[ID]||ID)+": "+s.why}; gaps++; } }
 src[ID]=quotes; fs.writeFileSync(path.join(T,"rule-sources.json"),JSON.stringify(src,null,1)+"\n"); fs.writeFileSync(path.join(T,"claims.json"),JSON.stringify(led,null,1)+"\n");
 console.log(quotes.length+" passes quoted under "+ID+", "+gaps+" gaps"+(miss.length?", not pinned: "+miss.join(", "):""));

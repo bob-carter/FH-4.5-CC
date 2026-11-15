@@ -1,8 +1,7 @@
-Full check: current v0.6.4.7 against 4fafec4 (4fafec4)
+Full check: current v0.6.4.8 against 94b4493 (94b4493)
 Goldens: 2429 / 2431 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
 Interactions: 26 / 26 match
-Tables: 1 differences (462 entries)
-  RX C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular: differs
-Rules: 408 / 408 pass
+Tables: identical (462 entries)
+Rules: 409 / 409 pass
 Files: 71 / 71 pass
-FAILED in 166 s
+FAILED in 226 s

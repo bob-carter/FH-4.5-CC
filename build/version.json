@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.6.4.7",
+  "version": "0.6.4.8",
   "changelog": [
+    {
+      "v": "0.6.4.8",
+      "date": "2026-11-15",
+      "notes": [
+        "Gap check plan, Phase 1: 150 untested rulebook claims drawn at random and checked. Of the 61 that could be tested in the sheet, 47 work as written and 14 don't (about 1 in 4); the 14 are now listed as gaps, and the 47 are rechecked on every full check. Nothing in the sheet changed in this version."
+      ]
+    },
     {
       "v": "0.6.4.7",
       "date": "2026-11-15",
