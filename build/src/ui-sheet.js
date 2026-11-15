@@ -482,7 +482,8 @@ function reqCheck(e) {
   if (e.enemy && ST.id.type !== "Enemy") w.push("Enemy only");
   w.push(...banReasons(ST, e));
   const m = (e.meta || "").match(/Corruption Stage: (\w+)(?: Or (Higher|Lower))?/i);
-  if (m && ST.id.type !== "Enemy") {
+  const sf = regRule(ST, "stageFree"); // Yin Yang Mastery: Sacratus and Sanitization Traits at any Corruption Stage
+  if (m && ST.id.type !== "Enemy" && !(typeof sf === "function" && sf(e))) {
     const need = STAGE_ORDER.indexOf(m[1]);
     const have = STAGE_ORDER.indexOf(C.stage);
     if (need >= 0) {

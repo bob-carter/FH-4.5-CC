@@ -136,6 +136,8 @@
 //   Casting        imbueMax     imbueMax            max Elementals           max Elementals per roll
 //                  imbueCap     activeImbues        max                      max for the roll set up now
 //                  imbueCombo   imbueComboOk        ok, list of Elementals   true when this record allows them in one roll
+//                  imbueRollOk  imbueOptions        ok, Elemental, roll key  true: the Elemental may go on this roll when combined
+//                  imbueAnyStage imbueOptions       ok, Elemental            true: the Elemental is usable at any Corruption Stage
 //                  physStatus   physOptions (roller)  list, roll key ("SPELL" for Spells)  list + {n, g (guaranteed), src}: Physical Status Effects this roll can inflict
 //                  imbueCost    imbueCostOf         AP, Elemental            AP
 //                  castCost     castExtras          Mana, Spell type         Mana
@@ -321,6 +323,8 @@ const REG_HOOKS = [
   "imbueMax",
   "imbueCap",
   "imbueCombo",
+  "imbueRollOk",
+  "imbueAnyStage",
   "physStatus",
   "imbueCost",
   "castCost",

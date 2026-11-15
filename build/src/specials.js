@@ -142,12 +142,16 @@ function imbueOptions(key) {
   return Object.keys(IMBUE).filter(
     n =>
       hasName(ST, n) &&
-      IMBUE[n].rolls.includes(key) &&
-      imbueStageOk(IMBUE[n]) &&
-      !(IMBUE[n].spellOnly && key === "ATT" && !imbueSpellRoll()) &&
+      (imbueNative(n, key) || imbueExtra(n, key)) &&
+      (imbueStageOk(IMBUE[n]) || (REG_N && regReduce("imbueAnyStage", ST, false, n))) &&
       (!REG_N || regReduce("imbueAllow", ST, true, n))
   );
 }
+// an Elemental's own rolls (spellOnly: on Attack only for Combat Spells)
+const imbueNative = (n, key) =>
+  IMBUE[n].rolls.includes(key) && !(IMBUE[n].spellOnly && key === "ATT" && !imbueSpellRoll());
+// a Combination Trait lets it go on another roll, but only combined with another Elemental (activeImbues)
+const imbueExtra = (n, key) => !!REG_N && !!regReduce("imbueRollOk", ST, false, n, key);
 function imbueControls(key) {
   const L = imbueOptions(key);
   if (!L.length) return "";
@@ -230,7 +234,8 @@ const activeImbues = key => {
   const ok = imbueOptions(key),
     act = ST.roll ? imbueActionKey(key) : key;
   const L = [...new Set(imbuedOn(act).concat(ST.roll.imbue || []))].filter(n => ok.includes(n));
-  return imbueFit(L).slice(0, regReduce("imbueCap", ST, imbueMax()));
+  const F = imbueFit(L).slice(0, regReduce("imbueCap", ST, imbueMax()));
+  return F.length > 1 ? F : F.filter(n => imbueNative(n, key)); // alone, only on its own rolls
 };
 
 // ---- reactions on incoming rolls (shown beside Accept / Negate / Contest)

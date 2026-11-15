@@ -12953,5 +12953,455 @@
    "b": "Items",
    "q": "Classy Name brand product with a high price tag. Will always directly receive Damage regardless of how much SP the wearer has. SP can, however, be used to Restore its CD while outside Battle. SP x 10 = CD Restored"
   }
+ ],
+ "m1.elem.kinds": [
+  {
+   "b": "Magic",
+   "q": "Pure Elements can be Imbued into Combat Spells, Physical Attacks, and Mana Barriers (Elemental Absorption)."
+  },
+  {
+   "b": "Magic",
+   "q": "There is no Corrupted Version of Sacratus or Pure Version of Malignus."
+  },
+  {
+   "b": "Magic",
+   "q": "Mastery of Fire. With this power, Characters can Imbue magical flames capable of burning away the Mana of Opponents and transferring it to them. Only one Elemental per Attack."
+  },
+  {
+   "b": "Magic",
+   "q": "Mastery of Electricity. With this power, Characters can Imbue dazzling lightning that can bypass protection."
+  },
+  {
+   "b": "Magic",
+   "q": "Mastery of Ice. With this power, Characters can Imbue mythical crystals to encase Opponents."
+  },
+  {
+   "b": "Magic",
+   "q": "Mastery of Earth. With this power, Characters Imbue the Weight of the Earth itself to lay Opponents low. Only one Elemental per Attack."
+  },
+  {
+   "b": "Magic",
+   "q": "Mastery of Air. With this power, Characters can Imbue the breath of the world with frightening precision. Only one Elemental per Attack."
+  },
+  {
+   "b": "Magic",
+   "q": "Mastery of Water. With this power, Characters can Imbue cleansing water to wash away strength. Only one Elemental per Attack."
+  },
+  {
+   "b": "Magic",
+   "q": "Mastery of Light. With this power, Characters Imbue purifying rays of light to overwhelm Opponents. Only one Elemental per Attack."
+  },
+  {
+   "b": "Magic",
+   "q": "Mastery of Fire. With this power, Characters can Imbue magical flames to inflame desire. Only one Elemental per Roll."
+  },
+  {
+   "b": "Magic",
+   "q": "Mastery of Electricity. With this power, Characters can Imbue dazzling lightning that can bypass the protection of Clothing and numb Opponents with pleasant tingles."
+  },
+  {
+   "b": "Magic",
+   "q": "Mastery of Ice. With this power, Characters can Imbue biting cold to stimulate Opponents. Only one Elemental per Roll."
+  },
+  {
+   "b": "Magic",
+   "q": "Mastery of Earth. With this power, Characters can Imbue the vitality of Earth to Opponents. Only one Elemental per Roll."
+  },
+  {
+   "b": "Magic",
+   "q": "Mastery of Air. With this power, Characters can Imbue the playfulness of the wind. Only one Elemental per Roll."
+  },
+  {
+   "b": "Magic",
+   "q": "Mastery of Water. With this power, Characters imbue the flexibility of liquid. Only one Elemental per Roll."
+  },
+  {
+   "b": "Magic",
+   "q": "Mastery of Dark. With this power, Characters can Imbue Miasma within their Corrupted Bodies to force Opponents to submit. Only one Elemental per Roll."
+  }
+ ],
+ "m1.elem.bypass": [
+  {
+   "b": "Magic",
+   "q": "Imbued Physical Attacks will still only inflict Physical Damage, but can bypass Any Characteristic or Trait that grants Immunity to Physical Damage unless the Target also has Immunity to the Elementals being Imbued."
+  }
+ ],
+ "m1.incendium": [
+  {
+   "b": "Magic",
+   "q": "Every Successful Attack that inflicts Direct Damage onto an Opponent will give them the opportunity to consume Mana from their Target. The Amount is Determined by a Dice Roll and the Size is tied to the Damage Inflicted. Not only will they Gain Mana based on their Roll, but the Opponent will Lose Mana as a result."
+  },
+  {
+   "b": "Magic",
+   "q": "When Targeting Items, Incendium will inflict Double Damage."
+  },
+  {
+   "b": "Magic",
+   "q": "Can inflict Mana Burn on Opponents."
+  }
+ ],
+ "m1.fulgur": [
+  {
+   "b": "Magic",
+   "q": "Ignore Damage Reduction from the following:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Shiny Scales"
+  },
+  {
+   "b": "Magic",
+   "q": "- Draconic Spirit"
+  },
+  {
+   "b": "Magic",
+   "q": "- Habitual Defense"
+  },
+  {
+   "b": "Magic",
+   "q": "- Shields"
+  },
+  {
+   "b": "Magic",
+   "q": "- Metallic Frame"
+  },
+  {
+   "b": "Magic",
+   "q": "- Cybernetics"
+  },
+  {
+   "b": "Magic",
+   "q": "- Harden Body"
+  },
+  {
+   "b": "Magic",
+   "q": "- Determined"
+  },
+  {
+   "b": "Magic",
+   "q": "- Brace Yourself"
+  },
+  {
+   "b": "Magic",
+   "q": "Can inflict Paralyzed on Opponents."
+  }
+ ],
+ "m1.glacialis": [
+  {
+   "b": "Magic",
+   "q": "The Effect differs depending on whether an Attack or Grapple Roll is used."
+  },
+  {
+   "b": "Magic",
+   "q": "Attack Rolls will give them the opportunity to apply a -5 Penalty to One Roll of Choice. Penalties are removed from the Modified Roll after 1 Turn. Can be Stacked."
+  },
+  {
+   "b": "Magic",
+   "q": "Grapple Rolls can be performed to encase Limbs inside Ice. Unlike regular Grapple Rolls, Characters can still make Evasion Rolls. To free a Bound Limb, the Opponent must either make a Successful Escape Roll against the Strength of the Ice or Destroy the Ice with an Attack."
+  },
+  {
+   "b": "Magic",
+   "q": "Ice Grapple Strength is Determined by the Original Grapple Roll. Ice HP is Determined by either their Spell or Physical Damage Potential."
+  },
+  {
+   "b": "Magic",
+   "q": "Can inflict Frigid on Opponents."
+  }
+ ],
+ "m1.terra": [
+  {
+   "b": "Magic",
+   "q": "Every Successful Attack Targeting the Main Body of an Opponent will Encumber them, slowing them down and increasing the Amount of Weight on them. The Amount of Weight added is Determined by the Damage Inflicted. This can be Stacked. Only Lasts 1 Turn."
+  },
+  {
+   "b": "Magic",
+   "q": "Damage Inflicted ÷ 5 = Weight Added (Rounded Down)"
+  },
+  {
+   "b": "Magic",
+   "q": "Can inflict Brittle on Opponents."
+  }
+ ],
+ "m1.ventus": [
+  {
+   "b": "Magic",
+   "q": "Attack Penalties from Targeting Body Parts are Flipped to Bonuses."
+  },
+  {
+   "b": "Magic",
+   "q": "Can inflict Lightheaded on Opponents."
+  }
+ ],
+ "m1.nympha": [
+  {
+   "b": "Magic",
+   "q": "All Successful Attacks will Remove All Temporary Bonuses and forcibly Cancel Any Sustained Spells being Cast."
+  },
+  {
+   "b": "Magic",
+   "q": "Can inflict Wet on Opponents."
+  }
+ ],
+ "m1.sacratus": [
+  {
+   "b": "Magic",
+   "q": "All Evasion Bonuses and Barriers are Ignored."
+  },
+  {
+   "b": "Magic",
+   "q": "Damage is Doubled on Opponents with Certain Characteristics."
+  },
+  {
+   "b": "Magic",
+   "q": "- Fallen Magical Girl"
+  },
+  {
+   "b": "Magic",
+   "q": "- Undead"
+  },
+  {
+   "b": "Magic",
+   "q": "- Demonic"
+  },
+  {
+   "b": "Magic",
+   "q": "Can inflict Dazzled on Opponents."
+  }
+ ],
+ "m1.incendiumC": [
+  {
+   "b": "Magic",
+   "q": "Every Successful Lewd Roll will fill the body and mind of the Opponent with lust, increasing their Pleasure. The Amount of PP added is Determined by either their Spell or Physical Damage Potential."
+  },
+  {
+   "b": "Magic",
+   "q": "Can inflict Flushed on Opponents."
+  }
+ ],
+ "m1.fulgurC": [
+  {
+   "b": "Magic",
+   "q": "Lewd Rolls can be performed without Any Negative Modifiers to Sensitivity. There are Additional Effects depending on the Body Part Targeted. All Penalties are limited to 1 Turn."
+  },
+  {
+   "b": "Magic",
+   "q": "Breast Milk Spray Lose Mana and release Milk. Damage Potential = Mana Lost & MJ"
+  },
+  {
+   "b": "Magic",
+   "q": "Nipples Extra Tingly Add Modifier to Sensitivity Roll for Nipples. Can be Stacked. Damage Potential ÷ 2 (Rounded Down) = Nipple Sensitivity Roll Modifier"
+  },
+  {
+   "b": "Magic",
+   "q": "Ass & Pussy Twitching Add Modifier to Sensitivity Roll for Ass or Pussy. Can be Stacked. Damage Potential ÷ 4 (Rounded Down) = Ass or Pussy Sensitivity Roll Modifier"
+  },
+  {
+   "b": "Magic",
+   "q": "Clit & Cock Forced To Cum Lose Mana and PP. Damage Potential = Mana & PP Loss"
+  },
+  {
+   "b": "Magic",
+   "q": "Can inflict Ahegao on Opponents."
+  }
+ ],
+ "m1.glacialisC": [
+  {
+   "b": "Magic",
+   "q": "Every Successful Lewd Roll will give them the opportunity to add a Positive Sensitivity Roll Modifier to the Body Part they are Targeting. All added Positive Sensitivity Roll Modifiers are limited to 1 Turn. Cannot be Stacked."
+  },
+  {
+   "b": "Magic",
+   "q": "Only One Positive Sensitivity Modifier per Roll. How powerful the Modifier is is Determined by either their Spell or Physical Damage Potential."
+  },
+  {
+   "b": "Magic",
+   "q": "Potential Damage ÷ 4 = Positive Sensitivity Modifier (Rounded Down)"
+  },
+  {
+   "b": "Magic",
+   "q": "Can inflict Chilled on Opponents."
+  }
+ ],
+ "m1.terraC": [
+  {
+   "b": "Magic",
+   "q": "Lewd Rolls can force Opponents to experience One Additional Sensitivity Penalty Effect without the need for the Opponent to make a Sensitivity Roll. Instead of the Result earned by a Sensitivity Roll Determining what Sensitivity Penalty they receive, it is Determined by either their Spell or Physical Damage Potential."
+  },
+  {
+   "b": "Magic",
+   "q": "Potential Damage ÷ 2 = Number to Determine Sensitivity Penalty (Rounded Down)"
+  },
+  {
+   "b": "Magic",
+   "q": "Can inflict Petrified on Opponents."
+  }
+ ],
+ "m1.ventusC": [
+  {
+   "b": "Magic",
+   "q": "Lewd Rolls can relentlessly tease by forcing the Opponent to make Multiple Sensitivity Rolls without gaining Any PP. The Amount of Sensitivity Rolls the Opponent makes is Determined by either their Spell or Physical Damage Potential."
+  },
+  {
+   "b": "Magic",
+   "q": "Potential Damage ÷ 10 = Number to Determine Sensitivity Rolls (Rounded Down)"
+  },
+  {
+   "b": "Magic",
+   "q": "Can inflict Airhead on Opponents."
+  }
+ ],
+ "m1.nymphaC": [
+  {
+   "b": "Magic",
+   "q": "Violate Rolls can manifest slippery liquid that allows Characters to squeeze through the tightest of holes or engulf any Cock. The Strength of the Violate Roll itself is Determined by either their Spell or Physical Damage Potential. Spell Damage Potential is not affected by Casting Modes."
+  },
+  {
+   "b": "Magic",
+   "q": "Potential Damage = Strength of Violate Roll (Rounded Down)"
+  },
+  {
+   "b": "Magic",
+   "q": "Can inflict Thirsty on Opponents."
+  }
+ ],
+ "m1.malignus": [
+  {
+   "b": "Magic",
+   "q": "All Spells with Malignus do not Cost Mana and Curse Rolls can be initiated without the need to fulfill any of the conditions required to use them."
+  }
+ ],
+ "m1.masteries": [
+  {
+   "b": "Magic",
+   "q": "- Tri Elemental Mastery"
+  },
+  {
+   "b": "Magic",
+   "q": "- Arc-en-Ciel"
+  },
+  {
+   "b": "Magic",
+   "q": "- Yin Yang Mastery"
+  },
+  {
+   "b": "Magic",
+   "q": "- True Elemental Mastery"
+  },
+  {
+   "b": "Magic",
+   "q": "Characters can combine either Three Pure or Corrupted Elementals into a Single Roll."
+  },
+  {
+   "b": "Magic",
+   "q": "Lewd or Violate can be Rolled for Corrupted if either Roll is used for the combined Elementals."
+  },
+  {
+   "b": "Magic",
+   "q": "Characters can combine All Six Pure or Corrupted Elementals into a Single Roll."
+  },
+  {
+   "b": "Magic",
+   "q": "Lewd or Violate can be Rolled for Corrupted Elementals."
+  },
+  {
+   "b": "Magic",
+   "q": "The Character can combine Both Elementals into a Single Roll. Their mastery allows them to use Sacratus and Sanitization Traits at Any Level of Corruption."
+  },
+  {
+   "b": "Magic",
+   "q": "Attack or Curse can be Rolled for Yin Yang Mastery."
+  },
+  {
+   "b": "Magic",
+   "q": "Through sheer dedication and skill, the Character can combine All Pure Elementals along with Malignus or All Corrupted Elementals along with Sacratus into a Single Roll."
+  },
+  {
+   "b": "Magic",
+   "q": "Lewd, Curse, or Violate can be Rolled for Combined Corrupted Elementals."
+  },
+  {
+   "b": "Magic",
+   "q": "Attack or Curse can be Rolled for Combined Pure Elementals."
+  }
+ ],
+ "m1.resist": [
+  {
+   "b": "Magic",
+   "q": "Their Body has started to become attuned to a given Elemental, strengthening their protection against it. Damage from Any Spell or Physical Action that is Imbued with the Chosen Elemental will be Halved (Rounded Down) and they will receive Immunity to that Elemental’s Status Effect."
+  },
+  {
+   "b": "Magic",
+   "q": "The Same Elemental cannot have its Damage Halved Multiple Times. Items Enhanced with this Trait will have its protection."
+  },
+  {
+   "b": "Magic",
+   "q": "Their Chosen Elemental flows freely through their Body, further strengthening their defenses. The following will have its protection upgraded from Reducing Elemental Damage to outright Negating it."
+  },
+  {
+   "b": "Magic",
+   "q": "- Elemental Resistance"
+  },
+  {
+   "b": "Magic",
+   "q": "They have become one with their Chosen Elemental. The following will have its protection upgraded from Negating Elemental Damage to Absorbing it."
+  },
+  {
+   "b": "Magic",
+   "q": "- Anything upgraded by Elemental Immunity"
+  },
+  {
+   "b": "Magic",
+   "q": "The Damage or Damage Potential of the Imbued Action can be used to Increase their Damage or Rolls."
+  },
+  {
+   "b": "Magic",
+   "q": "Damage ÷ 2 = Positive Modifier (Rounded Down)"
+  },
+  {
+   "b": "Magic",
+   "q": "This Positive Modifier can be stockpiled throughout the Entire Battle and can be distributed freely. Can stockpile a Max of +100."
+  }
+ ],
+ "m1.boost": [
+  {
+   "b": "Magic",
+   "q": "By strengthening their connection to a given Elemental, they can increase its potency. The Chosen Elemental will Double the Damage of Any Spell or Physical Action it is Imbued to."
+  },
+  {
+   "b": "Magic",
+   "q": "The Same Elemental cannot be Boosted Multiple Times."
+  }
+ ],
+ "m1.worldFlow": [
+  {
+   "b": "Magic",
+   "q": "The Elementals become a natural extension of themselves, elevating their ability to Imbue them within themselves and Items. Cost to Imbue is Reduced by -1 AP."
+  }
+ ],
+ "m1.break": [
+  {
+   "b": "Magic",
+   "q": "Pierce through the protection of those who can shrug off your Elemental might. How effective this is is Determined by how powerful the protection is."
+  },
+  {
+   "b": "Magic",
+   "q": "Anything that Reduces the Damage of an Elemental can be Ignored. This includes the following:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Elemental Resistance"
+  },
+  {
+   "b": "Magic",
+   "q": "Anything that grants Immunity to an Elemental will have its protection greatly degraded to only Halving (Rounded Down) Elemental Imbued Damage. This includes the following:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Elemental Immunity"
+  },
+  {
+   "b": "Magic",
+   "q": "Anything upgraded with Elemental Absorption will have its protection somewhat degraded, its ability to Replenish HP and Mana Negated. All Elemental Imbuded Damage will be Quartered (Rounded Down) instead of Absorbed."
+  }
  ]
 }

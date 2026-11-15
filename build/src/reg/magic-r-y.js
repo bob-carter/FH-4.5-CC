@@ -822,8 +822,13 @@ REG("Time Shift", {
     }
   }
 });
+// Tri Elemental Mastery / Arc-en-Ciel: "Lewd or Violate can be Rolled for Corrupted" (combined Corrupted Elementals of the six)
+const elemCorrSix = n => !!IMBUE[n] && !!IMBUE[n].corrupt && n !== "Malignus";
 REG("Tri Elemental Mastery", {
   order: 5,
+  imbueRollOk(st, o, ok, n, key) {
+    return ok || (elemCorrSix(n) && (key === "LEW" || key === "VIO"));
+  },
   imbueMax(st, o, v) {
     return Math.max(v, 3);
   },
@@ -865,6 +870,14 @@ REG("True Doll", {
 });
 REG("True Elemental Mastery", {
   order: 5,
+  // "Lewd, Curse, or Violate can be Rolled for Combined Corrupted Elementals. Attack or Curse can be Rolled for Combined Pure
+  // Elementals" (the Corrupted six with Sacratus, the Pure six with Malignus)
+  imbueRollOk(st, o, ok, n, key) {
+    if (ok || !IMBUE[n]) return ok;
+    const corr = n === "Sacratus" || elemCorrSix(n),
+      pure = n === "Malignus" || (!IMBUE[n].corrupt && n !== "Sacratus");
+    return (corr && ["LEW", "CUR", "VIO"].includes(key)) || (pure && ["ATT", "CUR"].includes(key));
+  },
   // the Pure six with Malignus, or the Corrupted six with Sacratus
   imbueMax(st, o, v) {
     return Math.max(v, 7);
@@ -1207,6 +1220,15 @@ REG("World Flow", {
 });
 REG("Yin Yang Mastery", {
   order: 20,
+  // "Attack or Curse can be Rolled for Yin Yang Mastery"; "use Sacratus and Sanitization Traits at Any Level of Corruption"
+  imbueRollOk(st, o, ok, n, key) {
+    return ok || ((n === "Sacratus" || n === "Malignus") && (key === "ATT" || key === "CUR"));
+  },
+  imbueAnyStage(st, o, ok, n) {
+    return ok || n === "Sacratus";
+  },
+  // rule stageFree (e → true): entries whose Corruption Stage requirement doesn't apply to them (ui-sheet.js entry warnings)
+  rules: { stageFree: e => e.g === "Sanitization" || e.n === "Sacratus" },
   // Sacratus and Malignus together in one roll
   imbueMax(st, o, v) {
     return Math.max(v, 2);

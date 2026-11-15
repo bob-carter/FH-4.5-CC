@@ -111,6 +111,9 @@ const elemSet = (L, max) => {
 };
 REG("Arc-en-Ciel", {
   order: 5,
+  imbueRollOk(st, o, ok, n, key) {
+    return ok || (elemCorrSix(n) && (key === "LEW" || key === "VIO"));
+  },
   imbueMax(st, o, v) {
     return Math.max(v, 6);
   },

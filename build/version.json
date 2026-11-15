@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.6.4.9",
+  "version": "0.6.4.10",
   "changelog": [
+    {
+      "v": "0.6.4.10",
+      "date": "2026-11-15",
+      "notes": [
+        "Magic sweep 1, the Elemental chapter: every Elemental, Sacratus, Malignus, the four Combination Traits, Elemental Resistance / Immunity / Absorption / Boost, World Flow and Elemental Break tested in the sheet. Most work as written; 21 new checks keep them that way.",
+        "Tri Elemental Mastery and Arc-en-Ciel: combined Corrupted Elementals can go on either a Lewd or a Violate Roll. Yin Yang Mastery: Sacratus and Malignus together on an Attack or a Curse Roll, and Sacratus and Sanitization Traits at any Corruption Stage. True Elemental Mastery: the Corrupted six with Sacratus on Lewd, Curse or Violate, the Pure six with Malignus on Attack or Curse. An Elemental moved to another roll this way only goes there combined with another one."
+      ]
+    },
     {
       "v": "0.6.4.9",
       "date": "2026-11-15",

@@ -8,7 +8,7 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 | Items | 1477 | 835 | 295 |
 | Body | 421 | 1185 | 363 |
 | Soul | 180 | 1061 | 418 |
-| Magic | 377 | 1278 | 207 |
+| Magic | 478 | 1177 | 207 |
 | Physical | 113 | 665 | 38 |
 | Curses | 96 | 511 | 83 |
 

@@ -69,6 +69,10 @@ A fresh stratified sample of about 150 built claims, spread over the books by si
 
 Your order (2026-11-15): the 14 failures first (v0.6.4.9), then Magic.
 
+| Sweep | Version | Area | Result |
+|---|---|---|---|
+| Magic 1 | v0.6.4.10 | Elemental chapter (12 Elementals, Sacratus, Malignus, 4 Combination Traits, Resistance / Immunity / Absorption / Boost, World Flow, Elemental Break) | 21 checks; fixed: the Combination Traits' rolls and Yin Yang's any-stage Sacratus / Sanitization; 2 ruling questions (Fulgur on Armor, Resistance vs weaknesses); left untested: Malignus' random Curse, Items enhanced with these Traits, Nympha: Corrupted stopping a Violate challenge |
+
 One area per version, worst first by the Phase 1 error rate. The likely order from what is known now:
 
 1. Magic prose (Spells, Spell-on-Spell, Sustained Spells)
