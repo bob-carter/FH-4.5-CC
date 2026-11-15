@@ -671,7 +671,20 @@ REG("Stillness", {
     note: "Elemental / Special Status Effects, toxins and new roll penalties can't be applied"
   })
 });
+// Magic, Stop: "The following cannot be Activated while Stop is Active": Iron Bell, All Enthrallment Traits, Obedience Collar,
+// Task, Command. While anyone has Stop up, nobody rolls or casts those (Obedience Collar, an item, isn't read here)
+const STOP_NO = ["Iron Bell", "Task", "Command"];
 REG("Stop", {
+  always: {
+    block(st) {
+      if (!TABS.some(t => fxNamed(t, "Stop"))) return;
+      const ts = curTraitSpell(),
+        n = ts ? ts.name : st.roll.type.startsWith("SR:") ? st.roll.type.slice(3) : "",
+        e = n && ((ts && ts.e) || E.find(x => x.n === n));
+      if (n && (STOP_NO.includes(n) || (e && e.g === "Enthrallment")))
+        return ["Stop", n + " can't be activated while Stop is Active"];
+    }
+  },
   ability: {
     ok: () => (fxNamed(ST, "Stop") ? "Already active" : ""),
     use: () => {
@@ -915,7 +928,8 @@ REG("Unseen Hand", {
   heldSlots(st) {
     return hasName(st, "Motionless Casting") ? [{ slot: "Unseen Hand", multi: 1, dropOn: "Head", noWeight: 1 }] : [];
   },
-  special: { spell: 1, dmg: x => fl((PK_BASE(x.tier) + C.stats.SD) * C.pdFactor), note: "Physical damage" }
+  // "Elemental Magic cannot be applied to Unseen Hand" (noImbue)
+  special: { spell: 1, noImbue: 1, dmg: x => fl((PK_BASE(x.tier) + C.stats.SD) * C.pdFactor), note: "Physical damage" }
 });
 REG("Ventus: Corrupted", {
   // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect

@@ -12837,5 +12837,121 @@
    "b": "Curses",
    "q": "Lips | Fuller | Permanent + 2 Oral Sensitivity Roll."
   }
+ ],
+ "p1.hidden": [
+  {
+   "b": "Base",
+   "q": "Hidden | Character or Item cannot be Targeted by Opponents or Allies."
+  }
+ ],
+ "p1.clit": [
+  {
+   "b": "Base",
+   "q": "Clit | Targetable with Lewd and Curse at 150 PP."
+  },
+  {
+   "b": "Base",
+   "q": "Nipples | Targetable with Lewd and Curse at 150 PP."
+  }
+ ],
+ "p1.violateZones": [
+  {
+   "b": "Base",
+   "q": "Tail | Attack | Grapple | Lewd | Curse"
+  },
+  {
+   "b": "Base",
+   "q": "Breast | Lewd | Curse"
+  },
+  {
+   "b": "Base",
+   "q": "Cock | Targetable at 0 PP with Lewd and Curse and at 150 PP with Violate."
+  },
+  {
+   "b": "Base",
+   "q": "Pussy | Lewd | Violate | Curse"
+  }
+ ],
+ "p1.omni": [
+  {
+   "b": "Base",
+   "q": "An Omni Spell will Target All Characters or Items at the Cost of 4 AP. The Caster can exclude themselves if they wish."
+  }
+ ],
+ "p1.waistGrab": [
+  {
+   "b": "Soul",
+   "q": "Waist Grab | +10 Grapple when Targeting Main Body."
+  }
+ ],
+ "p1.squeezingHug": [
+  {
+   "b": "Soul",
+   "q": "Squeezing Hug | Actives if Opponent gets a Number within the Bottom Forty Percent of their Evasion Roll."
+  }
+ ],
+ "p1.scavenger": [
+  {
+   "b": "Physical",
+   "q": "44 | Mouth Onahole: Super Suckage"
+  },
+  {
+   "b": "Physical",
+   "q": "A Dubious Pacification Equipment that makes you question why it's there. Roll a 72 Sided Dice to Determine what you get."
+  },
+  {
+   "b": "Physical",
+   "q": "39 | Pussy Onahole: Tight"
+  }
+ ],
+ "p1.comboCraft": [
+  {
+   "b": "Physical",
+   "q": "Base | | Weapon | Shield | Consumable | Explosive | Medical | Ammo | Clothing | Accessory | Ordinary | Supernatural | High Tech | Pacification Equipment | Narrative | Unique"
+  },
+  {
+   "b": "Physical",
+   "q": "Weapon | Yes | Yes | No | Yes | No | No | No | No | Yes | Yes | Yes | Yes | Yes | Yes"
+  }
+ ],
+ "p1.bwHeadphones": [
+  {
+   "b": "Items",
+   "q": "Only One Brainwashing Headphones can be Placed on or Equipped to the Head at one time. Cannot be Placed or Equipped on a Character already Wearing Headphones or Earmuffs."
+  }
+ ],
+ "p1.focalorPA": [
+  {
+   "b": "Items",
+   "q": "- Power Armor (Requires Enclosed Helmet)"
+  }
+ ],
+ "p1.stop": [
+  {
+   "b": "Magic",
+   "q": "- All Enthrallment Traits"
+  },
+  {
+   "b": "Magic",
+   "q": "The following cannot be Activated while Stop is Active:"
+  }
+ ],
+ "p1.unseenImbue": [
+  {
+   "b": "Magic",
+   "q": "Elemental Magic cannot be applied to Unseen Hand."
+  }
+ ],
+ "p1.miniaturize": [
+  {
+   "b": "Magic",
+   "q": "If Cast as a Magnificent Spell, the Character under its influence will gain Super Mini."
+  }
+ ],
+ "p1.classy": [
+  {
+   "b": "Items",
+   "q": "Classy Name brand product with a high price tag. Will always directly receive Damage regardless of how much SP the wearer has. SP can, however, be used to Restore its CD while outside Battle. SP x 10 = CD Restored"
+  }
  ]
 }

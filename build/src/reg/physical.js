@@ -500,6 +500,134 @@ REG("Combat Pragmatist", {
     }
   }
 });
+// Physical, Combo Craft: the chart of Base → Craft Item Categories that combine (Base row: the Craft categories marked Yes).
+// Item Shift or Material Alteration combine anything except Unique Items (the two casts of either Spell are not counted)
+const COMBO_OK = {
+  "Weapon": [
+    "Weapon",
+    "Shield",
+    "Explosive",
+    "Ordinary",
+    "Supernatural",
+    "High Tech",
+    "Pacification Equipment",
+    "Narrative",
+    "Unique"
+  ],
+  "Shield": ["Weapon", "Shield", "Explosive", "Ordinary", "Supernatural", "High Tech", "Narrative", "Unique"],
+  "Consumable": ["Consumable", "Explosive", "Medical", "Narrative"],
+  "Explosive": ["Weapon", "Explosive", "Narrative"],
+  "Medical": ["Consumable", "Explosive", "Medical", "Narrative"],
+  "Ammo": ["Explosive", "Ammo", "Narrative", "Unique"],
+  "Clothing": [
+    "Weapon",
+    "Shield",
+    "Explosive",
+    "Clothing",
+    "Accessory",
+    "Ordinary",
+    "Supernatural",
+    "High Tech",
+    "Pacification Equipment",
+    "Narrative",
+    "Unique"
+  ],
+  "Accessory": [
+    "Weapon",
+    "Shield",
+    "Explosive",
+    "Accessory",
+    "Ordinary",
+    "Supernatural",
+    "High Tech",
+    "Narrative",
+    "Unique"
+  ],
+  "Ordinary": [
+    "Weapon",
+    "Explosive",
+    "Ordinary",
+    "Supernatural",
+    "High Tech",
+    "Pacification Equipment",
+    "Narrative",
+    "Unique"
+  ],
+  "Supernatural": [
+    "Weapon",
+    "Explosive",
+    "Ordinary",
+    "Supernatural",
+    "High Tech",
+    "Pacification Equipment",
+    "Narrative",
+    "Unique"
+  ],
+  "High Tech": [
+    "Weapon",
+    "Explosive",
+    "Ordinary",
+    "Supernatural",
+    "High Tech",
+    "Pacification Equipment",
+    "Narrative",
+    "Unique"
+  ],
+  "Pacification Equipment": ["Weapon", "Explosive", "Pacification Equipment", "Narrative", "Unique"],
+  "Narrative": [
+    "Weapon",
+    "Shield",
+    "Consumable",
+    "Explosive",
+    "Medical",
+    "Ammo",
+    "Clothing",
+    "Accessory",
+    "Ordinary",
+    "Supernatural",
+    "High Tech",
+    "Pacification Equipment",
+    "Narrative",
+    "Unique"
+  ],
+  "Unique": [
+    "Weapon",
+    "Shield",
+    "Explosive",
+    "Clothing",
+    "Accessory",
+    "Ordinary",
+    "Supernatural",
+    "High Tech",
+    "Pacification Equipment",
+    "Narrative"
+  ]
+};
+function comboCat(o) {
+  const e = BYKEY[o.key];
+  if (!e) return "";
+  if (o.unique) return "Unique";
+  const s = e.s || "",
+    g = e.g || "";
+  if (/^Weapons/.test(s)) return "Weapon";
+  if (/^Shields/.test(s)) return "Shield";
+  if (/^Accessories/.test(s)) return "Accessory";
+  if (["Consumable", "Explosive", "Medical", "Ammo", "Ordinary", "Supernatural", "High Tech"].includes(s)) return s;
+  if (g === "Pacification Equipment" || g === "Narrative") return g;
+  if (e.cloth || g === "Apparel") return "Clothing";
+  return "";
+}
+// why a Base and a Craft Item can't combine, or ""
+function comboBlock(st, a, b) {
+  const ca = comboCat(a),
+    cb = comboCat(b);
+  if (!ca || !cb) return "";
+  const shift = hasName(st, "Item Shift") || hasName(st, "Material Alteration");
+  if (shift && ca !== "Unique" && cb !== "Unique") return "";
+  return (COMBO_OK[ca] || []).includes(cb)
+    ? ""
+    : "A " + ca + " Base can't take a " + cb + " Craft Item (Combo Craft chart)";
+}
 REG("Combo Craft", {
   ability: {
     ok: () => (inBattle() ? "Only during a Short or Long Rest" : ""),
@@ -524,6 +652,13 @@ REG("Combo Craft", {
       const a = ST.items.find(x => x.id === i.k),
         b = ST.items.find(x => x.id === i.t);
       if (!a || !b || a === b) return false;
+      {
+        const why = comboBlock(ST, a, b);
+        if (why) {
+          note(why + ".");
+          return false;
+        }
+      }
       ST.items = ST.items.filter(x => x !== b);
       a.combo = { craft: b };
       a.label = "Combo: " + itemName(a) + " + " + itemName(b);
@@ -1778,6 +1913,93 @@ REG("Reverse Pickpocketing", {
 REG("Right To Bear Legs", {
   rules: { legWeapons: 1 }
 });
+// Physical, Scavenger: Something Questionable (d72), the Pacification Equipment found
+const SCAV_Q = [
+  "Blindfold",
+  "Trance Goggles",
+  "Brainwashing Headphones",
+  "Obedience Collar",
+  "Shock Collar",
+  "Shock Collar Remote",
+  "Victim Collar",
+  "Bell Collar",
+  "Ball Gag",
+  "Ring Gag",
+  "Dildo Gag",
+  "Strap-On Gag",
+  "Funnel Gag",
+  "Tentacle Gag: Aphrodisiac Cum",
+  "Tentacle Gag: Brainwashing Cum",
+  "Tentacle Gag: Invigorating Cum",
+  "Tentacle Gag: Purifying Cum",
+  "Tentacle Gag: Corrupting Cum",
+  "Wand Vibrator",
+  "Clitoral Vibrator",
+  "Rabbit Vibrator",
+  "Bullet Vibrator",
+  "Egg Vibrator",
+  "Payload Vibrator: Aphrodisiac Cum",
+  "Payload Vibrator: Brainwashing Cum",
+  "Payload Vibrator: Invigorating Cum",
+  "Payload Vibrator: Purifying Cum",
+  "Payload Vibrator: Corrupting Cum",
+  "Nipple Ring Vibrator",
+  "Clit Ring Vibrator",
+  "Vibrator Remote",
+  "Strap-On Dildo: Normal",
+  "Strap-On Dildo: Magical",
+  "Strap-On Dildo: Cursed",
+  "Double Sided Dildo",
+  "Exotic Dildo",
+  "Cursed Dildo",
+  "Bad Dildo",
+  "Pussy Onahole: Tight",
+  "Pussy Onahole: Adjustable Suckage",
+  "Pussy Onahole: Pleasure Bumps",
+  "Pussy Onahole: Soft",
+  "Mouth Onahole: Living Tongue",
+  "Mouth Onahole: Super Suckage",
+  "Mouth Onahole: Warm",
+  "Mouth Onahole: Lubricated",
+  "Ass Onahole: Extra Thick",
+  "Ass Onahole: Fuckable Cheeks",
+  "Ass Onahole: Gripping",
+  "Ass Onahole: Irresistibly Tight",
+  "Voodoo Onahole",
+  "Mimic Onahole",
+  "Stretchable Onahole",
+  "Anal Beads",
+  "Crystal Butt Plug",
+  "Tail Butt Plug",
+  "Lube",
+  "Aphrodisiac Oil",
+  "Sedative Oil",
+  "Brainwash Oil",
+  "Tape",
+  "Handcuffs",
+  "Enchanted Rope",
+  "Hardening Glue",
+  "Steel Chains",
+  "Titanium Carbon Fiber Net",
+  "Paddle",
+  "Cane",
+  "Balanced Flogger",
+  "Ball Handle Flogger",
+  "Cat O' Nine Tails Flogger",
+  "Leather Bullwhip"
+];
+// the sheet's Item for a table row: the exact name, else the name before ":" (variants such as "Mouth Onahole: Super Suckage"),
+// hyphens ignored ("Double Sided Dildo")
+function scavItemName(row) {
+  const nm = s =>
+      s
+        .toLowerCase()
+        .replace(/[-\s]+/g, " ")
+        .trim(),
+    base = row.split(":")[0];
+  const e = E.find(x => x.b === "Item" && (nm(x.n) === nm(row) || nm(x.n) === nm(base)));
+  return e ? e.n : "";
+}
 REG("Scavenger", {
   ability: { cost: { AP: 1 }, once: "turn", use: () => scavenge() }
 });
@@ -2394,6 +2616,8 @@ REG("Waist Grab", {
   special: {
     roll: "GRA",
     part: "Main Body",
+    // Soul, Dedicated Warrior (~Restrain~): Waist Grab | +10 Grapple when Targeting Main Body
+    bonus: st => (regRule(st, "dwUpgrades") ? [10, "Waist Grab (Dedicated Warrior)"] : null),
     land: p => {
       addEffect(ST, { name: "Waist Grab", src: p.from, dis: ["EVA"], note: "Grabbed around the waist by " + p.from });
       return "Evasion disabled";

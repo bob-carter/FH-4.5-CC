@@ -494,7 +494,11 @@ const regSig = st =>
   (st.temps || [])
     .filter(t => t.flags && (t.flags.lead || t.flags.feather))
     .map(t => "|gs" + t.name)
-    .join(""); // Gravity Shift's granted Lead / Feather Weight
+    .join("") + // Gravity Shift's granted Lead / Feather Weight
+  (st.temps || [])
+    .filter(t => t.grant && t.grant.length)
+    .map(t => "|gr" + t.grant.join("+"))
+    .join(""); // an effect's granted Characteristics (Magnificent Miniaturize / Embiggen)
 function regOwned(st) {
   if (!REG_N || !st || !st.chars) return [];
   const sig = regSig(st),

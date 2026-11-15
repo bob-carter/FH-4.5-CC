@@ -1,7 +1,8 @@
 // ======================= REGISTRY: CLOTHING STYLES (Item registry plan, phase 7) =======================
 // One record per clothing style (Stunning Style). Data: m (modifiers on the wearer), cdx (CD multiplier per body part),
 // nocd (excluded from the CD Lewd / Violate penalty), covered / exposed, d (description). Rule slots read by the
-// clothing code: noSP (a hit skips SP and goes straight to CD), spX (damage to SP ×n), w (extra Weight). STYLES (engine.js)
+// clothing code: noSP (a hit skips SP and goes straight to CD), spX (damage to SP ×n), w (extra Weight), spRepair (outside
+// battle each SP restores this much CD: the SP → CD button). STYLES (engine.js)
 // is filled from these records in this order; the style picker lists them in it.
 const STYLE_RECS = {};
 function STYLE(name, rec) {
@@ -14,7 +15,7 @@ STYLE("Practical", { m: { EVA: -1 }, cdx: 2, d: "CD ×2 per body part; −1 Evas
 STYLE("Skimpy", { m: { LEW: 1 }, cdx: 0.5, d: "CD halved per body part; +1 Lewd." });
 STYLE("Comfy", { d: "Spells housed within cost half." });
 STYLE("Form Fitting", { d: "Can only be enhanced with Technique/Deception Physical Traits." });
-STYLE("Classy", { noSP: 1, d: "Always takes damage directly; SP×10 restores CD outside battle." });
+STYLE("Classy", { noSP: 1, spRepair: 10, d: "Always takes damage directly; SP×10 restores CD outside battle." });
 STYLE("Plain", { spX: 2, d: "CD restored ×2; SP damage ×2." });
 STYLE("Cute", { m: { SP: 4 }, d: "+4 Max SP; body parts only drop to 0 after a number of hits at 0 SP." });
 STYLE("Well-Worn", { d: "Effects stay active at 0 CD; CD permanently low." });

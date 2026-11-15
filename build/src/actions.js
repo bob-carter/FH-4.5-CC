@@ -752,6 +752,14 @@ function doCombatRoll() {
       mulL.push({ src: R.part + " at 0 HP", op: "/", v: 2 });
     }
   }
+  // a special's own roll bonus (sr.bonus(st) → [n, label]; Waist Grab with Dedicated Warrior)
+  if (sr && sr.bonus && !sr.noMods) {
+    const b = sr.bonus(ST);
+    if (b) {
+      add += b[0];
+      lines.push(sgn(b[0]) + " " + b[1]);
+    }
+  }
   const mo = soulRec(ST, "Master of One"); // their own, or an item's (Endow: the roll picked on the item)
   if (swift) lines.push("Swift Form: rolled with Evasion dice & modifiers");
   let factor = factorOf(mul, div);
@@ -780,7 +788,7 @@ function doCombatRoll() {
       factor = 1;
     }
   }
-  const imbDue = key && !(sf && sf.noImbue) ? imbueDue(key) : { L: [], ap: 0 };
+  const imbDue = key && !(sf && sf.noImbue) && !(sr && sr.noImbue) ? imbueDue(key) : { L: [], ap: 0 };
   if (imbDue.ap && ST.cur.ap < imbDue.ap) {
     log(
       "✕ Not enough AP to Imbue",
@@ -789,7 +797,7 @@ function doCombatRoll() {
     commit();
     return;
   }
-  const imb = key && !(sf && sf.noImbue) ? activeImbues(key) : [];
+  const imb = key && !(sf && sf.noImbue) && !(sr && sr.noImbue) ? activeImbues(key) : [];
   if (imb.length) lines.push("Imbued: " + imb.join(", "));
   {
     const ip = imbuePay(imbDue);

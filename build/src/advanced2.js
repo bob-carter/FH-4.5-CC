@@ -254,6 +254,8 @@ function pePlaceOn(A, T, o, a) {
   {
     const sz = sizePEBlock(A, T, o); // Size Matters on a character it doesn't suit
     if (sz) return sz;
+    const bw = bwHeadBlock(T, BYKEY[o.key]);
+    if (bw) return "Brainwashing Headphones can't be placed: " + bw;
   }
   const e = BYKEY[o.key],
     M = peMeta(e);

@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.6.4.8",
+  "version": "0.6.4.9",
   "changelog": [
+    {
+      "v": "0.6.4.9",
+      "date": "2026-11-15",
+      "notes": [
+        "Targeting: a Hidden character can't be targeted. Lewd reaches the Nipples and Clit only from 150 PP (the target's). Violate reaches only Oral, Ass, Pussy, a Tentacle, and the Cock from 150 PP. An Omni Spell has an \"Include yourself\" option.",
+        "Dedicated Warrior: Waist Grab gets +10 Grapple, and Squeezing Hug works on the bottom 40% of the Evasion Roll.",
+        "Scavenger: Something Questionable rolls the d72 table and gives that item. Combo Craft follows the Base / Craft category chart (Item Shift or Material Alteration lift it, except for Unique Items).",
+        "Brainwashing Headphones: only one pair at a time, and none on a character wearing Headphones or Earmuffs. Focalor: Power Armor with a helmet is immune to drowning. While Stop is active, Enthrallment Traits, Iron Bell, Task and Command can't be used. Unseen Hand can't be imbued.",
+        "Miniaturize / Embiggen cast as Magnificent Spells give Super Mini / Super Giant while they last. Classy clothing has an \"SP → CD\" button outside battle (each SP restores 10 CD)."
+      ]
+    },
     {
       "v": "0.6.4.8",
       "date": "2026-11-15",

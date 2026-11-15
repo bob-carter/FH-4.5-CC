@@ -63,7 +63,11 @@ A fresh stratified sample of about 150 built claims, spread over the books by si
 - 78 claims were only confirmed by reading the code: they stay built (untested). Testing them takes setting each mechanic up by hand, which is what the sweeps do.
 - The 47 passes are quoted under the rules check sample.p1 (sample-p1-checks.js reruns them on every full check); the 14 failures are gaps ("Phase 1 sample 2026-11-15"); 10 flavour claims are marked flavour; Sterile is a ruling question.
 
+**The 14 failures were fixed in v0.6.4.9** (rules checks p1.hidden … p1.classy). Sterile stays as the sheet reads it (your answer, 2026-11-15).
+
 ## Phase 2: sweeps (several versions)
+
+Your order (2026-11-15): the 14 failures first (v0.6.4.9), then Magic.
 
 One area per version, worst first by the Phase 1 error rate. The likely order from what is known now:
 

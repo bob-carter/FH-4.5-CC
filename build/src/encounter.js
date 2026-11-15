@@ -198,7 +198,7 @@ function rollMode() {
 function rollTargets() {
   const R = ST.roll,
     mode = rollMode();
-  if (mode === "omni") return TABS.filter(s => s !== ST);
+  if (mode === "omni") return TABS.filter(s => s !== ST || R.omniSelf); // Base Mechanics, Omni: the caster can exclude themselves (an option)
   if (mode === "near") {
     const sr = curSR();
     return TABS.filter(s => s !== ST && rangeBetween(ST, s) === "Near" && (sr.aoe === "near" || !isAlly(s, ST)));
@@ -286,7 +286,7 @@ function vsControls() {
   const offensive = !!key0 || spell || R.type.startsWith("TSPELL:");
   let h = `<div class="row" style="margin-top:8px">`;
   if (mode === "omni")
-    h += `<div><label>Targets</label><input value="Omni: everyone except ${esc(tabName(ST))} (Main Body)" disabled></div>`;
+    h += `<div><label>Targets</label><input value="Omni: everyone${R.omniSelf ? "" : " except " + esc(tabName(ST))} (Main Body)" disabled></div><div class="shrink"><label>&nbsp;</label>${chk("roll.omniSelf", R.omniSelf, "Include yourself")}</div>`;
   else if (mode === "near") {
     const T = rollTargets();
     h += `<div><label>Targets</label><input value="${esc(T.length ? T.map(tabName).join(", ") : "nobody Near")}" disabled></div>`;
@@ -378,7 +378,9 @@ function vsControls() {
         ["N", "Nipples"],
         ["CT", "Clit"],
         ["NE", "Non-Erotic"]
-      ].concat(R.type === "LEW" && t ? lewdZonesOf(t) : []),
+      ]
+        .concat(R.type === "LEW" && t ? lewdZonesOf(t) : [])
+        .filter(([z]) => !t || !zoneBlock(t, R.type, z) || z === (R.vsZone || "P")),
       R.vsZone || "P"
     )}</div>`;
   if (t && t !== ST && R.type === "VIO") {
@@ -490,6 +492,32 @@ function lewdPart(tC, z) {
   return p ? p.n : "Main Body";
 }
 // the non-human Zones a Lewd Roll can aim at on t (the ones their body has)
+// Base Mechanics, Body Part Interaction: which Zones a Lewd or Violate Roll can aim at. Violate reaches Oral, Ass, Pussy, a
+// Tentacle, and the Cock from 150 PP; Lewd reaches every Zone, the Nipples and Clit from 150 PP (the target's PP; a record's
+// flags nipT / clitT change the threshold). Returns why it can't, or "".
+function zoneBlock(t, type, z) {
+  if (type !== "LEW" && type !== "VIO") return "";
+  const pp = t.cur.pp | 0,
+    f = computeFor(t).flags,
+    nm =
+      {
+        CK: "Cock",
+        N: "Nipples",
+        CT: "Clit",
+        B: "Breasts",
+        NE: "Non-Erotic Zones",
+        TAIL: "a Tail",
+        EARS: "the Ears",
+        SNAKE: "the Snake Body"
+      }[z] || z;
+  if (type === "VIO") {
+    if (["O", "P", "A", "TENT"].includes(z)) return "";
+    if (z === "CK") return pp < 150 ? "Violate reaches the Cock from 150 PP (now " + pp + ")" : "";
+    return "Violate can't target " + nm;
+  }
+  const need = z === "N" ? (f.nipT ?? 150) : z === "CT" ? (f.clitT ?? 150) : null;
+  return need != null && pp < need ? nm + " can be targeted from " + need + " PP (now " + pp + ")" : "";
+}
 function lewdZonesOf(t) {
   const c = computeFor(t),
     P = c.parts;
@@ -1021,6 +1049,18 @@ function sendIncoming(info) {
     immune = [];
   T.forEach(t => {
     const tC = computeFor(t);
+    // Base Mechanics, Key Terms: a Hidden character can't be targeted by Opponents or Allies
+    if (t !== ST && t.status.some(s => s.name === "Hidden")) {
+      immune.push(tabName(t) + " (Hidden)");
+      return;
+    }
+    {
+      const zb = !multi && zoneBlock(t, type, R.vsZone || "P");
+      if (zb) {
+        immune.push(tabName(t) + " (" + zb + ")");
+        return;
+      }
+    }
     if (type === "CUR" && curseImmune(t)) {
       immune.push(tabName(t));
       return;
@@ -1073,11 +1113,9 @@ function sendIncoming(info) {
   if (R.trick) R.trick = false;
   delete R._free;
   layoutFollow(T);
+  const sentTo = T.filter(t => !immune.some(x => x === tabName(t) || x.startsWith(tabName(t) + " ("))).map(tabName);
   return (
-    " · sent to " +
-    T.filter(t => !immune.includes(tabName(t)))
-      .map(tabName)
-      .join(", ") +
+    (sentTo.length ? " · sent to " + sentTo.join(", ") : "") +
     (autoN ? " (Counter Dodge: hits automatically)" : "") +
     (immune.length ? " · immune: " + immune.join(", ") : "")
   );
@@ -1834,7 +1872,14 @@ const ENC_ACT = {
       win = true;
       log("Swagger", "Top 20% Evasion: automatic success");
     }
-    if (k === "EVA" && p.type === "GRA" && /Arm|Leg/.test(p.part) && R.lastC.bot && regRule(ST, "squeezingHug")) {
+    // Squeezing Hug: the bottom 20% of the Evasion Roll; the bottom 40% with Dedicated Warrior (Soul, ~Restrain~)
+    if (
+      k === "EVA" &&
+      p.type === "GRA" &&
+      /Arm|Leg/.test(p.part) &&
+      (R.lastC.bot || (regRule(ST, "dwUpgrades") && R.lastC.raw <= fl(computeFor(ST).dice.EVA * 0.4))) &&
+      regRule(ST, "squeezingHug")
+    ) {
       const A = tabOf(p.fromId);
       if (A) {
         const lim = /Arm/.test(p.part) ? /Arm/ : /Leg/;

@@ -486,6 +486,7 @@ function newState() {
       vsZone: "P",
       vsGroup: "",
       whirl: false,
+      omniSelf: false,
       vsAim: "body",
       vsCloth: "",
       vsClothPart: "",
@@ -688,6 +689,14 @@ function ownedEntries(st) {
     const e = E.find(x => x.n === wg.n && x.b === "Body");
     if (e) out.push([{ key: e.key, on: true, _via: wg.via }, e, "virt"]);
   }
+  // an effect's grant: the Characteristics it gives while it lasts (Miniaturize / Embiggen cast as a Magnificent Spell: Super
+  // Mini / Super Giant), like weightGrant
+  for (const fx of st.chars ? st.temps || [] : [])
+    for (const n of fx.grant || []) {
+      if (st.chars.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n)) continue;
+      const e = E.find(x => x.n === n && x.b === "Body");
+      if (e) out.push([{ key: e.key, on: true, _via: fx.name }, e, "virt"]);
+    }
   for (const s of st.chars ? tentSlots(st).slice(1) : [])
     for (const k of [s.main].concat(s.secs))
       if (BYKEY[k]) out.push([{ key: k, on: true, _via: s.part, _tent: s.part }, BYKEY[k], "virt"]);
@@ -744,6 +753,7 @@ function hasName(st, n) {
   }
   return (
     grantedTraits(st).some(([k]) => BYKEY[k].n === n && ok(k)) ||
+    (st.temps || []).some(fx => (fx.grant || []).includes(n)) ||
     st.chars.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n) ||
     st.traits.some(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].n === n && ok(o.key)) ||
     itemGrantedKeys(st).some(k => BYKEY[k] && BYKEY[k].n === n && ok(k))

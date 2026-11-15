@@ -135,6 +135,10 @@ const imbueSpellRoll = () => {
   return t.startsWith("SPELL:") || !!curTraitSpell();
 };
 function imbueOptions(key) {
+  {
+    const sr = ST.roll && curSR();
+    if (sr && sr.noImbue) return []; // a special that takes no Elemental Magic (Unseen Hand)
+  }
   return Object.keys(IMBUE).filter(
     n =>
       hasName(ST, n) &&

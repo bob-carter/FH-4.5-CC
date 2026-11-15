@@ -4,26 +4,22 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 
 | Book | checked | built (untested) | gap |
 |---|---|---|---|
-| Base | 400 | 707 | 134 |
-| Items | 1474 | 835 | 298 |
+| Base | 408 | 703 | 130 |
+| Items | 1477 | 835 | 295 |
 | Body | 421 | 1185 | 363 |
-| Soul | 178 | 1061 | 420 |
-| Magic | 373 | 1279 | 210 |
-| Physical | 108 | 668 | 40 |
+| Soul | 180 | 1061 | 418 |
+| Magic | 377 | 1278 | 207 |
+| Physical | 113 | 665 | 38 |
 | Curses | 96 | 511 | 83 |
 
 "Checked": a rules check quotes the claim. "Built (untested)": implemented, but no check covers it yet; samples found many of these wrong, so they don't count as done.
 
-## Base (134 claims)
+## Base (130 claims)
 
 - 129 · Terrain (optional GM rules: water, land, vegetation, artificial flooring and their Elemental and Characteristic interactions) isn't in the sheet (lines 3041, 3043, 3044, 3045 …)
-- 1 · Phase 1 sample 2026-11-15: a character with the Hidden status can still be targeted (an Attack was sent and landed) (lines 206)
-- 1 · Phase 1 sample 2026-11-15: Clit: a Lewd and an Attack aimed at the Clit at 0 PP were both sent; the sheet only warns in the Sensitivity panel (Lewd and Curse only, from 150 PP) (lines 656)
-- 1 · Phase 1 sample 2026-11-15: a Violate can be aimed at a Tail; the rule lists Attack, Grapple, Lewd and Curse only (lines 668)
-- 1 · Phase 1 sample 2026-11-15: Omni: 4 AP is right, but the caster is always left out and can't choose to be included; Items aren't targets (lines 890)
 - 1 · hand sample 2026-10-29: Moving while Threatened / Surrounded only warns: the Escape Roll, the challenging rolls (the number difference, max 6), staying in place and being hit on a failure are by hand (lines 2570)
 
-## Items (298 claims)
+## Items (295 claims)
 
 - 28 · Seal Shan: no behaviour (lines 5734, 5738, 5742, 5744 …)
 - 17 · Armor Pieces' protection list (Mana Burn, Frigid … Toxicology, Zip Ties, Handcuffs, Bridle, Animal Gear) for covered parts isn't applied (lines 3736, 3738, 3739, 3740 …)
@@ -81,13 +77,11 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · Flashlight: Apparitions affected by Physical Actions for 2 turns (the partial table) (lines 4489)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Character to be Blessed To Use (lines 4690)
 - 1 · Cross: driving them Far (and double damage when they can't move) (the partial table) (lines 4692)
-- 1 · Phase 1 sample 2026-11-15: Focalor's drowning immunities leave out Power Armor with an Enclosed Helmet (lines 5693)
 - 1 · Balam: only the immunity is applied: reflecting the Authority back at the Demon and its Summoner isn't (Items read claim by claim, 2026-10-29) (lines 5868)
 - 1 · Augmented Reality Visor: Thermal mode not detecting Undead characters isn't applied (Items read claim by claim, 2026-10-29) (lines 6364)
 - 1 · Suction Cups: a Grapple detaching them (the partial table) (lines 6668)
 - 1 · D.R.A.I.N (Detain Remove Analyze Isolate Negate): only Mundane is immune: Opponents without Breasts aren't (Items read claim by claim, 2026-10-29) (lines 6750)
 - 1 · Pacification Equipment that comes off always drops to the ground: the Keep / Equip / Drop / Destroy choice isn't offered (random sample of built claims, 2026-10-29) (lines 6780)
-- 1 · Phase 1 sample 2026-11-15: nothing stops a second Brainwashing Headphones, or placing one on someone wearing Headphones or Earmuffs (lines 6845)
 - 1 · Obedience Collar: one suggestion per turn is kept; the Opponent being Near isn't checked (voice system, v0.5.9.0) (lines 6895)
 - 1 · short-line sample 2026-10-29: Gags don't prevent Triggered (only Metaphysical: Voice actions are blocked while gagged; Triggered is a Curse) (lines 7019)
 - 1 · Strap-On Gag: Violate Rolls against it and with the wearer's Head; Exotic / Cursed Dildo properties (the partial table) (lines 7050)
@@ -100,7 +94,6 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · Hardening Glue: destroyed when the Grapple placing it fails; its OD rising to 30 (the partial table) (lines 7475)
 - 1 · Titanium Carbon Fiber Net: the Barrier Burst cost (and the four simultaneous Escape Rolls) (the partial table) (lines 7533)
 - 1 · Leather Bullwhip: Grapple: bind and pull; the Armor Piece exception (the partial table) (lines 7584)
-- 1 · Phase 1 sample 2026-11-15: Classy: damage goes straight to CD (pass), but restoring CD with SP (SP × 10) outside battle isn't on the sheet (lines 7748)
 - 1 · Reload: No Traits: the Ammo's own Traits / imbued Elementals still count (not built in phase 2) (lines 8502)
 - 1 · Power Armor: an Integrated Magic Trait's Mana Recovery going to the Special Gemstone (Gemstone Host) isn't built (lines 8679)
 
@@ -157,7 +150,7 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · hand sample 2026-10-29: Undead hit by Slow Heal (ruling 2026-10-29: the rulebook is right): damage should go to one chosen body part with Pleasure equal to the Slow Heal Roll; the sheet takes a % of Max Total HP and that much PP (lines 4066)
 - 1 · Egg Laying Tentacle: what the laid Eggs become (the copies) is applied by hand (the partial table) (lines 5576)
 
-## Soul (420 claims)
+## Soul (418 claims)
 
 - 134 · Tool Conversion: main effect missing (lines 3106, 3108, 3110, 3112 …)
 - 103 · Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29) (lines 3785, 3789, 3793, 3797 …)
@@ -185,12 +178,10 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · Virtue Embodiment (Charity): the given item's MM isn't doubled (the partial table) (lines 1219)
 - 1 · Sin Embodiment (Envy): triggering Curses on others, and switching off the default ways of gaining SP (the partial table) (lines 1248)
 - 1 · Energy Blast: Dense doesn't damage Equipped Items (note-only scan, 2026-10-29) (lines 1299)
-- 1 · Phase 1 sample 2026-11-15: Dedicated Warrior, Waist Grab: the +10 Grapple against the Main Body isn't applied (the special has no modifier and the upgrade table isn't read) (lines 1781)
-- 1 · Phase 1 sample 2026-11-15: Dedicated Warrior, Squeezing Hug: it still needs the bottom 20% of the Evasion Roll; the upgraded bottom 40% isn't applied (lines 1785)
 - 1 · Popularity Contest: top / bottom 20 % triggers following success / failure aren't applied (the partial table) (lines 2752)
 - 1 · Otherworldly Entity: "any Spell Tier" isn't enforced (the partial table) (lines 3529)
 
-## Magic (210 claims)
+## Magic (207 claims)
 
 - 42 · Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 3749, 3753, 3755, 3757 …)
 - 18 · Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 573, 575, 577, 579 …)
@@ -213,10 +204,8 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · a Combination Trait getting past an immunity or absorption to only some of its Elementals isn't applied (lines 293)
 - 1 · hand sample 2026-10-29: Elemental Absorption doesn't upgrade Plushy Plumage: Eye of the Storm (and the other listed coats) from negating the Elemental to absorbing it (lines 381)
 - 1 · Mana Loan: after 40 turns, HP and Mana gained going to the debt is only noted (by hand) (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 691)
-- 1 · Phase 1 sample 2026-11-15: Unseen Hand can be imbued: its special record has no noImbue, so the Imbue list is offered (lines 1057)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): One Tech Savvy Trait (lines 1386)
 - 1 · short-line sample 2026-10-29: Technokinesis: Virtual Illness's Virus HP by Spell Tier isn't in the sheet (the Physical Trait's Virus HP is 20 per AP) (lines 1422)
-- 1 · Phase 1 sample 2026-11-15: Stop: nothing stops Enthrallment Traits from being activated while Stop is active (lines 1494)
 - 1 · hand sample 2026-10-29: Stop: a Chronokinesis Trait (and Holy, Demonic, Active Haste) doesn't make them immune; only Apparition and a Wristwatch do (lines 1504)
 - 1 · Time Shift: aging Items (restoring or destroying them) isn't built, so the immune Items list does nothing (random sample of built claims, 2026-10-29) (lines 1567)
 - 1 · hand sample 2026-10-29: Teleportation can't keep someone Airborne or ground them safely: the Spell only moves them (lines 1595)
@@ -258,7 +247,6 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · hand sample 2026-10-29: Stillness doesn't suppress the effects of Profane Items (it only blocks new penalties, Status Effects and toxins) (lines 3590)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Any Vitakinesis (lines 3672)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): a Tsukumogami Item Can only be Cast with Anima (lines 3866)
-- 1 · Phase 1 sample 2026-11-15: Miniaturize, Magnificent: only a miniMax flag and a note; Super Mini itself isn't gained (hasName(Super Mini) is false, so e.g. its Grapple block doesn't apply) (lines 4347)
 - 1 · True Doll: Dolls not granting EP isn't applied (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 4410)
 - 1 · Baleful Transformation: being unable to resist until a Long Rest after being Defeated while Transformed isn't applied (the once-per-turn Resistance always runs) (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 4509)
 - 1 · Suckle: the Milk collected is a 50 MJ placeholder, not the Mana lost from the target's Nipple Sensitivity Roll (the partial table) (lines 4551)
@@ -266,7 +254,7 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · Pasteurization: whose Milk each Jug is isn't tracked (the partial table) (lines 4571)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Opponent to Consume 200 MJ (lines 4576)
 
-## Physical (40 claims)
+## Physical (38 claims)
 
 - 9 · Gremlin: built: Power Off, BSOD, Drained Batteries, Resource Mismanagement, Memory Leak, Hazard. Not yet: Loop, Crossed Wires, Trash Bin, Malfunction, GIGO, Toggle Trouble, and Restart / the challenges (by hand) (Tech system, v0.5.10.0) (lines 1977, 1979, 1981, 2001 …)
 - 5 · Fashion Coordinator: Practical, Comfy, Classy, Plain and Cool are text (the partial table) (lines 872, 876, 880, 882 …)
@@ -283,9 +271,7 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · short-line sample 2026-10-29: Scavenger: the Consumable effect roll is shown as a number; the table's effect (10: Attack) isn't looked up (lines 1463)
 - 1 · short-line sample 2026-10-29: Scavenger: the Consumable effect roll is shown as a number; the table's effect (28: Pure Ventus) isn't looked up (lines 1499)
 - 1 · short-line sample 2026-10-29: Scavenger: the Consumable effect roll is shown as a number; the table's effect (60: Weakness) isn't looked up (lines 1563)
-- 1 · Phase 1 sample 2026-11-15: Scavenger: the Something Questionable category is rerolled (rnd(6) until not 6), so its table (44: Mouth Onahole: Super Suckage) is never used (lines 1657)
 - 1 · short-line sample 2026-10-29: Scavenger: the Pacification Equipment roll is shown as a number (d72); the table's item (72: Leather Bullwhip) isn't looked up (lines 1713)
-- 1 · Phase 1 sample 2026-11-15: Combo Craft: the Base / Craft category chart isn't enforced; any two items combine (lines 1809)
 - 1 · Combo Craft: the category chart isn't enforced; any two items can be combined (random sample of built claims, 2026-10-29) (lines 1819)
 - 1 · Massage Therapist / Rough Master: only logged when they apply Pacification Equipment; no roll flow for the option (the partial table) (lines 1932)
 - 1 · hand sample 2026-10-29: Proper Cleaning: repairs stop at Max ID; raising it up to double with Handyman's Friend items isn't built (lines 2245)

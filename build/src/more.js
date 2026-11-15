@@ -149,6 +149,9 @@ function sizeShift(t, tier, dir) {
     tier,
     mods,
     flags: Object.assign({ heightShift: dir * (i + 1) }, i === 4 ? (dir > 0 ? { bigMax: 1 } : { miniMax: 1 }) : {}),
+    // Magic, Embiggen / Miniaturize: "If Cast as a Magnificent Spell, the Character under its influence will gain Super Giant /
+    // Super Mini"
+    ...(i === 4 ? { grant: [dir > 0 ? "Super Giant" : "Super Mini"] } : {}),
     note:
       (dir > 0 ? "Bigger" : "Smaller") +
       " (" +
@@ -608,7 +611,14 @@ function scavenge() {
       " turns)";
   }
   if (cat === 4) {
-    label = "Dubious Pacification Equipment (d72 = " + rnd(72) + ")";
+    const r = rnd(72),
+      row = SCAV_Q[r - 1],
+      n = scavItemName(row);
+    label = "Something Questionable (d72 = " + r + "): " + row;
+    if (n) {
+      giveItem(ST, n, row, extra);
+      return "Found: " + label;
+    }
   }
   if (cat === 5) {
     label = "Junk (" + W + ")";

@@ -262,7 +262,13 @@ REG("Seal: Furfur (Tempest)", {
   }
 });
 // Submerged's two immunity lists, as the rulebook gives them (an option of an entry counts only with that option); a Nympha-charged
-// item stands for a Charged Aquamarine. Not read: Power Armor with an Enclosed Helmet (drowning)
+// item stands for a Charged Aquamarine. Power Armor (Requires Enclosed Helmet), drowning only: Power Armor running with an Armor
+// piece covering the Head (the sheet reads any Armor on the Head as an Enclosed Helmet, as Eyewear does)
+const focalorPA = st =>
+  typeof paOn === "function" &&
+  paOn(st) &&
+  !st.simpleCloth &&
+  (st.clothes || []).some(c => c.eq !== false && c.layer === "Armor" && c.parts && c.parts.Head);
 const FOCALOR_BASE = [
   "Fuzzy Fluff: Slick",
   "Shiny Scales: Aquatic",
@@ -289,7 +295,7 @@ const focalorDice = (st, D) => {
   D.why.focalor = "Focalor: Offensive / Evasion / Escape / Struggle on a d10";
 };
 const focalorDrown = (st, notes) => {
-  if (ownsAny(st, FOCALOR_AIR) || focalorAqua(st)) return;
+  if (ownsAny(st, FOCALOR_AIR) || focalorAqua(st) || focalorPA(st)) return;
   const c = computeFor(st),
     d = fl((c.totalHPmax || c.stats.HP) * 0.2);
   st.hp["Main Body"] = Math.max(0, c.hpOf("Main Body") - d);

@@ -91,6 +91,18 @@ REG("Blindfold", {
     }
   }
 });
+// Items, Brainwashing Headphones: only one on the Head at a time, and none on a character wearing Headphones or Earmuffs
+// (Earwear tier 1 / 2). Returns why it can't be placed on T, or ""
+function bwHeadBlock(T, e) {
+  if (!e || e.n !== "Brainwashing Headphones") return "";
+  const isBW = k => BYKEY[k] && BYKEY[k].n === "Brainwashing Headphones";
+  if ((T.peApplied || []).some(r => isBW(r.key)) || (T.items || []).some(o => o.eq && !o.dropped && isBW(o.key)))
+    return tabName(T) + " already has Brainwashing Headphones on";
+  const ew = (T.items || []).find(
+    o => o.eq && !o.dropped && BYKEY[o.key] && BYKEY[o.key].n === "Earwear" && [1, 2].includes(o.tier | 0)
+  );
+  return ew ? tabName(T) + " is wearing " + ((ew.tier | 0) === 1 ? "Earmuffs" : "Headphones") : "";
+}
 REG("Brainwashing Headphones", {
   order: 5,
   // each turn start: a Resistance Roll against its Roll Strength, or one more step of +1 Sensitivity / −2 Escape (gone with it)

@@ -87,7 +87,7 @@ function clothCompactList() {
          return `<span class="cpart ${s === "outermost" ? "top" : s === "displaced" ? "disp" : s === "destroyed" ? "dead" : "under"}" title="${esc(p + ": " + s)}">${esc(p)} ${num(`clothes.${i}.parts.${p}.cd`, effCd(c, p), "", `min="0" max="${effMax(c, p)}"`)}/${effMax(c, p)}${c.layer !== "Armor" ? `<input type="checkbox" title="Displaced" data-bind="clothes.${i}.parts.${p}.disp" ${c.parts[p].disp ? "checked" : ""}>` : ""}</span>`;
        })
        .join("")}</div>
-     ${c.eq !== false ? `<div class="flex small chit">${reach.length ? `Hit ${sel("", reach, reach[0], `id="dcdPart-${i}" style="width:auto"`)}<input type="number" class="n s" id="dcdAmt-${i}" placeholder="dmg"><button class="sm" data-a="clothDmg" data-p="d" data-i="${i}">Apply</button>` : '<span class="muted">covered: nothing reachable</span>'}<button class="sm" data-a="clothRepair" data-i="${i}">Repair</button></div>` : ""}</div>`;
+     ${c.eq !== false ? `<div class="flex small chit">${reach.length ? `Hit ${sel("", reach, reach[0], `id="dcdPart-${i}" style="width:auto"`)}<input type="number" class="n s" id="dcdAmt-${i}" placeholder="dmg"><button class="sm" data-a="clothDmg" data-p="d" data-i="${i}">Apply</button>` : '<span class="muted">covered: nothing reachable</span>'}<button class="sm" data-a="clothRepair" data-i="${i}">Repair</button>${classyBtn(c, i)}</div>` : ""}</div>`;
         return clLine(c, card, cu, mx);
       })
       .join("")}</div>
@@ -95,6 +95,11 @@ function clothCompactList() {
   );
 }
 
+// a style with spRepair (Classy: "SP x 10 = CD Restored", outside battle): the SP → CD button
+const classyBtn = (c, i) =>
+  styleRec(styleOf(c)).spRepair && !inBattle() && !ST.simpleCloth
+    ? `<button class="sm" data-a="classySP" data-i="${i}" title="Spend SP outside battle: each SP restores ${styleRec(styleOf(c)).spRepair} CD">SP → CD</button>`
+    : "";
 // ======================= S7 ITEMS & CLOTHING =======================
 function itemCat(e) {
   return e.g === "Apparel" ? "Apparel" : e.g;
@@ -247,7 +252,7 @@ function renderS7() {
          return `<tr><td>${p}</td><td class="num">${num(`clothes.${i}.parts.${p}.cd`, effCd(c, p), "s", `min="0" max="${effMax(c, p)}"`)} / ${effMax(c, p)}</td><td class="small ${s === "outermost" ? "pos" : s === "displaced" ? "warnline" : "muted"}">${esc(s)}</td>${c.layer !== "Armor" ? `<td>${chk(`clothes.${i}.parts.${p}.disp`, !!c.parts[p].disp, "")}</td>` : ""}</tr>`;
        })
        .join("")}</table></div>
-     <div class="flex small" style="margin-top:6px">Hit: ${accessibleParts(ST, c).length ? sel("", accessibleParts(ST, c), accessibleParts(ST, c)[0], `id="cdPart-${i}" style="width:auto"`) : `<span class="muted">nothing reachable</span>`}<input type="number" class="n s" id="cdAmt-${i}" placeholder="dmg"><button class="sm" data-a="clothDmg" data-i="${i}">Apply</button><button class="sm" data-a="clothRepair" data-i="${i}">Repair</button><button class="sm danger" data-a="rmCloth" data-i="${i}" style="margin-left:auto">Remove</button></div>
+     <div class="flex small" style="margin-top:6px">Hit: ${accessibleParts(ST, c).length ? sel("", accessibleParts(ST, c), accessibleParts(ST, c)[0], `id="cdPart-${i}" style="width:auto"`) : `<span class="muted">nothing reachable</span>`}<input type="number" class="n s" id="cdAmt-${i}" placeholder="dmg"><button class="sm" data-a="clothDmg" data-i="${i}">Apply</button><button class="sm" data-a="clothRepair" data-i="${i}">Repair</button>${classyBtn(c, i)}<button class="sm danger" data-a="rmCloth" data-i="${i}" style="margin-left:auto">Remove</button></div>
      ${clothStoreUI(ST, c, i)}
      ${c.desc ? `<div class="tiny muted" style="margin-top:4px">${esc(c.desc)}</div>` : ""}
      ${modPanel("clothes", i, c, true)}</div>`;

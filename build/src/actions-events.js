@@ -427,6 +427,27 @@ const ACT = {
       });
     commit();
   }, // what was stored inside comes back to the inventory
+  // a style with spRepair (Classy): outside battle, SP × spRepair = CD restored (as much SP as the missing CD needs, or all they have)
+  classySP(el) {
+    const c = ST.clothes[+el.dataset.i];
+    const x = c && styleRec(styleOf(c)).spRepair;
+    if (!x) return;
+    if (inBattle()) return note(styleOf(c) + " pieces are restored with SP only outside battle.");
+    const P = Object.keys(c.parts).filter(p => effCd(c, p) < effMax(c, p)),
+      miss = P.reduce((a, p) => a + effMax(c, p) - effCd(c, p), 0);
+    if (!miss) return note(c.name + " is at full CD.");
+    const sp = Math.min(ST.cur.sp | 0, Math.ceil(miss / x));
+    if (sp < 1) return note("No SP to spend.");
+    let left = sp * x;
+    P.forEach(p => {
+      const d = Math.min(left, effMax(c, p) - effCd(c, p));
+      c.parts[p].cd = effCd(c, p) + d;
+      left -= d;
+    });
+    ST.cur.sp -= sp;
+    log(styleOf(c) + ": SP into CD", c.name + ": −" + sp + " SP, +" + Math.min(miss, sp * x) + " CD");
+    commit();
+  },
   clothRepair(el) {
     const c = ST.clothes[+el.dataset.i];
     if (!c) return;
@@ -1525,6 +1546,13 @@ Object.assign(ACT, {
     if (peBlock(e)) {
       commit();
       return;
+    }
+    {
+      const bw = bwHeadBlock(ST, e);
+      if (bw) {
+        note("Brainwashing Headphones can't be placed: " + bw + ".");
+        return;
+      }
     }
     const M = peMeta(e);
     const part = P.part || peDefaultPart(e, M);
