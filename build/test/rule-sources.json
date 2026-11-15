@@ -13845,5 +13845,17 @@
    "b": "Soul",
    "q": "Normal Mana Cost: No Change The gold standard. No alterations. Charge Mana Cost: Quartered (Rounded Down) Instead of Attacking, the Character can Spend 1 AP to Add the Damage of their Energy Blast to the Next Attack they or an Ally make. Any Elementals the Character has can also be Imbued to their Ally’s Next Offensive Roll. Charge is Lost if Succussfully Targeted with an Offensive Roll or if the Charged Offensive Roll Fails. Up to a Max of Three Charges can be held onto at a Time. Rapid Mana Cost: Halved (Rounded Down) Nail them before they can react! Double Roll in exchange for Quartering Damage (Rounded Down). Power Mana Cost: Double Slow, but devastating if it hits. Triple Damage in exchange for Halving Roll (Rounded Down). Dense Mana Cost: Triple Completely engulf them. Target All Body Parts and Equipped Items with a Single Spell. This will be done as a Single Roll against the Main Body. Any Items Equipped will receive the Same Damage as the Targeted Character."
   }
+ ],
+ "p1.miniSustain": [
+  {
+   "b": "Magic",
+   "q": "If Cast as a Magnificent Spell, the Character under its influence will gain Super Mini."
+  }
+ ],
+ "p1.zoneReset": [
+  {
+   "b": "Base",
+   "q": "Breast | Lewd | Curse"
+  }
  ]
 }

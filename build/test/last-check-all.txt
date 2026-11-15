@@ -1,7 +1,7 @@
-Full check: current v0.6.4.13 against 7a54de4 (7a54de4)
+Full check: current v0.6.4.14 against ada1e1d (ada1e1d)
 Goldens: 2429 / 2431 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
 Interactions: 26 / 26 match
 Tables: identical (462 entries)
-Rules: 473 / 473 pass
+Rules: 475 / 475 pass
 Files: 71 / 71 pass
-FAILED in 169 s
+FAILED in 168 s

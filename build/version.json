@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.6.4.13",
+  "version": "0.6.4.14",
   "changelog": [
+    {
+      "v": "0.6.4.14",
+      "date": "2026-11-15",
+      "notes": [
+        "Checked every fix from v0.6.4.9 to v0.6.4.13 in the sheet itself (rolls, defences, ability buttons, clothing and item controls). All work.",
+        "Fixed: Miniaturize cast as a Magnificent Spell lost its Mana upkeep (the Super Mini it gives blocked its own Sustained effect). The zone list no longer keeps a Zone the roll can't reach (a Lewd at the Breasts switched to Violate moves to the Pussy). A Hidden character is marked as such in the target list."
+      ]
+    },
     {
       "v": "0.6.4.13",
       "date": "2026-11-15",

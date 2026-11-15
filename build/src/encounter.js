@@ -306,7 +306,14 @@ function vsControls() {
       "roll.vs",
       [["", "— nobody (manual target) —"]].concat(
         selfOK ? [[TAB_ID(ST), "Yourself (" + tabName(ST) + ")"]] : [],
-        others.map(s => [TAB_ID(s), tabName(s) + " (" + rangeBetween(ST, s) + ")"])
+        others.map(s => [
+          TAB_ID(s),
+          tabName(s) +
+            " (" +
+            rangeBetween(ST, s) +
+            ")" +
+            (s.status.some(x => x.name === "Hidden") ? " · Hidden: can't be targeted" : "")
+        ])
       ),
       R.vs || ""
     )}</div>`;
@@ -366,6 +373,8 @@ function vsControls() {
     if (L)
       h += `<div class="shrink"><label>&nbsp;</label>${L < 0 ? '<span class="tiny muted">Armor: can\'t slip inside</span>' : chk("roll.slip", R.slip, "Slip inside (+" + L + " AP, no layer penalty)")}</div>`;
   }
+  if (T.length && (R.type === "LEW" || R.type === "VIO") && t && zoneBlock(t, R.type, R.vsZone || "P"))
+    R.vsZone = zoneBlock(t, R.type, "P") ? "O" : "P"; // a Zone this roll can't reach (Violate at the Breasts) isn't kept selected
   if (T.length && (R.type === "LEW" || R.type === "VIO"))
     h += `<div><label>Their zone</label>${sel(
       "roll.vsZone",
@@ -380,7 +389,7 @@ function vsControls() {
         ["NE", "Non-Erotic"]
       ]
         .concat(R.type === "LEW" && t ? lewdZonesOf(t) : [])
-        .filter(([z]) => !t || !zoneBlock(t, R.type, z) || z === (R.vsZone || "P")),
+        .filter(([z]) => !t || !zoneBlock(t, R.type, z)),
       R.vsZone || "P"
     )}</div>`;
   if (t && t !== ST && R.type === "VIO") {

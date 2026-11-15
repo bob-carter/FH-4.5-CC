@@ -1093,7 +1093,9 @@ function evaHalfOf(p, k, t) {
     }
     const n = (def && def.name) || "";
     const b = n.replace(/\s*\(.*\)$/, "");
-    const src = IMMUNE_FX.includes(b) || (def && def.sus && def.sus.by !== TAB_ID(st)) ? immuneTo(st, b) : "";
+    let src = IMMUNE_FX.includes(b) || (def && def.sus && def.sus.by !== TAB_ID(st)) ? immuneTo(st, b) : "";
+    // an immunity the same Spell's own effect gave them doesn't stop its Sustained part (Magnificent Miniaturize: Super Mini)
+    if (src && fxList(st).some(e => e.name === n && (e.grant || []).includes(src))) src = "";
     if (src) {
       (st.log = st.log || []).unshift({
         title: "Immune",
