@@ -12507,5 +12507,41 @@
    "r": "Kissing an ally who is in a bond you aren't in brings you into their bond.",
    "d": "2026-11-14"
   }
+ ],
+ "pa.gemOnly": [
+  {
+   "b": "Items",
+   "q": "A Character with Gemstone Host or Battery Bitch can be used as an alternative to a Mana Battery."
+  },
+  {
+   "b": "Items",
+   "q": "If its Mana reaches Zero or All Mana Batteries are Unequipped, their Power Armor will Deactivate."
+  }
+ ],
+ "pa.artifactHeld": [
+  {
+   "b": "Items",
+   "q": "Dropping to 0 Mana will not Deactivate their Power Armor and Rolls will not Cost Mana. Power Armor will, however, be Deactivated if Artifact is Unequipped or Destroyed regardless of Mana."
+  },
+  {
+   "r": "Power Armor doesn't Deactivate at all while an Artifact of Power is Equipped (also with no Mana Battery equipped).",
+   "d": "2026-11-15"
+  }
+ ],
+ "eyes.secondary": [
+  {
+   "b": "Body",
+   "q": "(Choose Up To Three) … Eye Of A Different Color"
+  }
+ ],
+ "armor.weightCd": [
+  {
+   "b": "Items",
+   "q": "The Weight of each Armor Piece can be chosen. The higher its Weight, the bigger its CD is. … Light | 16"
+  },
+  {
+   "b": "Items",
+   "q": "The Weight of each Armor Piece can be chosen. … Leaden | 48"
+  }
  ]
 }

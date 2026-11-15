@@ -353,7 +353,7 @@ MOD("Power Armor Upgrade", {
       `<div class="row"><div><label>Mana Battery</label>${sel(b + ".battery", [["", "No battery"]].concat(BATTERIES.map(y => [y[0], y[0] + " (+" + y[1] + " W, " + y[2] + " Mana, DN +" + y[3] + ")"])), m.battery || "")}</div><div><label>Power Source</label>${sel(b + ".source", [["", "—"]].concat(ELEMENTS), m.source || "")}</div></div>` +
       (x.isCloth ? paPanel(c, m) : "") +
       x.desc(
-        "Weight ×2. Every Offensive and Reactionary Roll costs 5 Mana from the batteries (one pool). With no Mana, or no battery equipped, the armor deactivates: its benefits stop and each equipped piece gives −10 Attack / Evasion / Escape." +
+        "Weight ×2. Every Offensive and Reactionary Roll costs 5 Mana from the batteries (one pool). With no Mana, or no battery equipped (a Gemstone Host's Special Gemstone can power it instead), the armor deactivates: its benefits stop and each equipped piece gives −10 Attack / Evasion / Escape. An equipped Artifact of Power keeps it running regardless." +
           (bt
             ? " Battery Damage Negation +" +
               bt[3] +
@@ -396,7 +396,7 @@ function paPanel(c, m) {
     <div class="row" style="margin-top:6px"><div style="flex:2"><label>Integrated Traits (Magic +5 battery MR × batteries, Physical +4 BPD, Curse +2 Curse)</label><div class="flex">${mine.map(chip).join("") || '<span class="tiny muted">none</span>'}${opts.length ? `<select data-a="paTrait" data-ev="change" data-id="${c.id}"><option value="">+ integrate a Trait</option>${opts.map(([k, l]) => `<option value="${esc(k)}">${esc(l)}</option>`).join("")}</select>` : ""}</div></div></div>
     ${items}
     ${old.length ? `<div class="tiny muted">Counted from an older save: ${old.map(k => (m["int" + k] | 0) + " " + { P: "Physical", M: "Magic", C: "Curse" }[k]).join(", ")} <button class="sm" data-a="paOldX" data-id="${c.id}">Clear</button></div>` : ""}
-    <div class="row" style="margin-top:6px">${g ? `<div class="shrink"><label>Power from</label><div class="flex"><button class="sm ${gem ? "" : "primary"}" data-a="paPwr" data-id="">Batteries</button><button class="sm ${gem ? "primary" : ""}" data-a="paPwr" data-id="gem" ${g.A.od > 0 ? "" : "disabled"}>Special Gemstone (${Math.max(0, g.A.mm | 0)})</button></div></div>` : ""}
+    <div class="row" style="margin-top:6px">${g ? `<div class="shrink"><label>Power from</label><div class="flex"><button class="sm ${gem ? "" : "primary"}" data-a="paPwr" data-id="" ${paBatAll(ST).length ? "" : 'disabled title="No piece houses a Mana Battery"'}>Batteries</button><button class="sm ${gem ? "primary" : ""}" data-a="paPwr" data-id="gem" ${g.A.od > 0 ? "" : "disabled"}>Special Gemstone (${Math.max(0, g.A.mm | 0)})</button></div></div>` : ""}
     ${hasName(ST, "Mana Barrier") ? `<div><label>C.O.C.B.L.O.C</label><select data-a="cocSet" data-ev="change">${COC_MODES.map(([v, l]) => `<option value="${v}" ${(ST.coc || "") === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></div>` : ""}
     <div class="shrink"><label>&nbsp;</label><label class="inline" title="Draw: Mana costs are paid from the armor's power first (the Power Source's halving needs it)"><input type="checkbox" data-a="gemDraw" data-ev="change" data-id="pa" ${ST.cur.draw === "pa" ? "checked" : ""} ${on && paPowMM(ST) > 0 ? "" : "disabled"}>Draw from the batteries</label></div></div>`;
 }

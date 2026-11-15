@@ -238,7 +238,7 @@ function renderS7() {
           }
           const w = modWeight(c, c.w || 0, true);
           return `<div class="card"><div class="row"><div style="flex:2"><label>Name</label>${txt(`clothes.${i}.name`, c.name)}</div><div><label>Layer</label>${sel(`clothes.${i}.layer`, ["Underwear", "Outerwear", "Overwear", "Armor"], c.layer)}</div><div class="shrink"><label>Worn</label>${chk(`clothes.${i}.eq`, c.eq !== false, "")}</div>${hasHenshin(ST) ? `<div class="shrink"><label>State</label>${chk(`clothes.${i}.formOnly`, c.formOnly, "only this one")}</div>` : ""}${regRule(ST, "mechSuit") ? `<div class="shrink"><label>Mech Mode</label>${chk(`clothes.${i}.mechOnly`, c.mechOnly, "only this one")}</div>` : ""}</div>
-     <div class="flex small" style="margin-top:6px"><span>CD <b>${cu}/${mx}</b></span><span>Base weight ${num(`clothes.${i}.w`, c.w || 0, "s")}${w !== (c.w || 0) ? " → <b>" + w + "</b> with mods" : ""}</span>${chk(`clothes.${i}.noCost`, c.noCost, "no point cost")}${c.layer !== "Armor" ? `<label class="inline" title="Dress Malfunction: pulled aside. Keeps its CD but stops covering, exposing what is under it."><input type="checkbox" data-a="dispAll" data-ev="change" data-i="${i}" ${Object.values(c.parts).length && Object.values(c.parts).every(x => x.disp) ? "checked" : ""}>Displaced</label>${Object.values(c.parts).some(x => x.disp) || c.displaced ? `<button class="sm" data-a="fixDisplaced" data-i="${i}">Fix (1 AP)</button>` : ""}` : ""}</div>${bar(cu, mx, "cd")}
+     <div class="flex small" style="margin-top:6px"><span>CD <b>${cu}/${mx}</b></span><span>Base weight ${clothWSel(c, i)}${w !== (c.w || 0) ? " → <b>" + w + "</b> with mods" : ""}</span>${chk(`clothes.${i}.noCost`, c.noCost, "no point cost")}${c.layer !== "Armor" ? `<label class="inline" title="Dress Malfunction: pulled aside. Keeps its CD but stops covering, exposing what is under it."><input type="checkbox" data-a="dispAll" data-ev="change" data-i="${i}" ${Object.values(c.parts).length && Object.values(c.parts).every(x => x.disp) ? "checked" : ""}>Displaced</label>${Object.values(c.parts).some(x => x.disp) || c.displaced ? `<button class="sm" data-a="fixDisplaced" data-i="${i}">Fix (1 AP)</button>` : ""}` : ""}</div>${bar(cu, mx, "cd")}
      <div class="tw" style="margin-top:6px"><table><tr><th>Part</th><th class="num">CD</th><th>Reach</th>${c.layer !== "Armor" ? "<th>Displaced</th>" : ""}</tr>${Object.keys(
        c.parts
      )
@@ -287,6 +287,20 @@ function renderS7() {
     `${ST.items.length} items · ${ST.clothes.length} clothing · budget ${spent}/100 · weight ${C.weight}/${C.stats.WC}`,
     h
   );
+}
+// a clothing piece's Weight: a dropdown of the Weight tiers (an Armor Piece: Light to Leaden, and changing it changes its CD, see
+// ACT.clothW); a Custom template's Weight is fixed; an odd weight from an older save stays on the list
+const CLOTH_W_TIERS = ["Feathery", "Light", "Medium", "Heavy", "Cumbersome", "Leaden"];
+function clothWSel(c, i) {
+  const w = c.w || 0;
+  if (c.custom) return `<b>${w}</b> <span class="tiny muted">(fixed by its template)</span>`;
+  const K = c.layer === "Armor" ? Object.keys(ARMOR_CD) : CLOTH_W_TIERS;
+  const opts = K.map(k => [
+    WEIGHTS[k],
+    k + " (W" + WEIGHTS[k] + (c.layer === "Armor" ? ", " + ARMOR_CD[k] + " CD" : "") + ")"
+  ]);
+  if (!opts.some(o => o[0] === w)) opts.push([w, "W" + w]);
+  return sel("", opts, w, `data-a="clothW" data-ev="change" data-i="${i}" class="xs" style="width:auto"`);
 }
 // Custom Clothing (user, 2026-10-28): pick one of the rulebook's Custom templates; its layer and weight are fixed, its required parts
 // must have CD, only its optional parts may be added, and the total CD can't pass its Total Max ("Other": free-form, for the GM)

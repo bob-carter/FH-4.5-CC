@@ -1,7 +1,7 @@
-Full check: current v0.6.4.3 against d09cc46 (d09cc46)
+Full check: current v0.6.4.5 against bf8af7b (bf8af7b)
 Goldens: 2429 / 2431 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
 Interactions: 26 / 26 match
 Tables: identical (461 entries)
-Rules: 394 / 394 pass
+Rules: 398 / 398 pass
 Files: 71 / 71 pass
-FAILED in 204 s
+FAILED in 134 s

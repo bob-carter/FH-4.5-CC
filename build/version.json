@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.6.4.4",
+  "version": "0.6.4.5",
   "changelog": [
+    {
+      "v": "0.6.4.5",
+      "date": "2026-11-15",
+      "notes": [
+        "Secondary Eyes: up to three (was two).",
+        "Power Armor runs on a Gemstone Host's Special Gemstone (Power Core or Devil's Blessing) with no Mana Battery piece; the Batteries button is greyed out when no piece has one.",
+        "Power Armor doesn't deactivate at all while an Artifact of Power is equipped, even with every Mana Battery unequipped or none (ruling); it deactivates once the Artifact comes off.",
+        "Clothing Weight is a dropdown of the Weight tiers instead of a typed number (a Custom template's Weight stays fixed). Changing an Armor Piece's Weight changes its CD with it (Light 16 to Leaden 48), keeping the damage it has taken, and its default name."
+      ]
+    },
     {
       "v": "0.6.4.4",
       "date": "2026-11-14",

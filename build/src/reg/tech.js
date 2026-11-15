@@ -80,9 +80,11 @@ const paBatteries = st => paBatAll(st).filter(c => !paDead(c));
 const paBatRow = c => BATTERIES.find(b => b[0] === paOf(c).battery) || [0, 0, 0, 0];
 const paCap = c => paBatRow(c)[2];
 const paMM = c => (paDead(c) ? 0 : c.gemMM == null ? paCap(c) : Math.max(0, c.gemMM | 0));
-// Gemstone Host as the power source (st.cur.paPwr "gem", switched for 1 AP): the armor's Mana is the Special Gemstone's
+// Gemstone Host as the power source (st.cur.paPwr "gem", switched for 1 AP): the armor's Mana is the Special Gemstone's. It is an
+// alternative to a Mana Battery: Power Armor with no battery piece runs on the Gemstone without picking it
 const paGem = st => {
-  if (!st.cur || st.cur.paPwr !== "gem" || typeof gemState !== "function") return null;
+  if (!st.cur || typeof gemState !== "function") return null;
+  if (st.cur.paPwr !== "gem" && !(paPieces(st).length && !paBatAll(st).length)) return null;
   const g = gemState(st);
   return g && g.o.on !== false && g.A.od > 0 ? g : null;
 };
@@ -115,12 +117,14 @@ function paSet(st, v) {
     d -= x;
   }
 }
-// Power Armor runs while a battery piece is equipped and its power holds Mana (an Artifact of Power: whatever its Mana, until the
-// Artifact is lost). Deactivated, every benefit of the upgrade stops and each equipped piece gives −10 Attack / Evasion / Escape
+// Power Armor runs while a battery piece (or the Special Gemstone) powers it and its power holds Mana. An equipped Artifact of
+// Power keeps it running whatever its Mana, with or without a battery (user's ruling 2026-11-15), until the Artifact is lost. Deactivated, every benefit of the upgrade stops and each equipped piece gives −10 Attack / Evasion / Escape
+// something to run on: a battery piece equipped, or the Special Gemstone
+const paPowered = st => paBatAll(st).length > 0 || !!paGem(st);
 const paOn = st =>
-  paBatAll(st).length > 0 &&
+  paPieces(st).length > 0 &&
   !(typeof artifactLost === "function" && artifactLost(st)) &&
-  ((typeof artifactHeld === "function" && artifactHeld(st)) || paPowMM(st) > 0);
+  ((typeof artifactHeld === "function" && artifactHeld(st)) || (paPowered(st) && paPowMM(st) > 0));
 const techOn = st => mechFull(st) || paOn(st);
 // Mundane, One Spell Pony, Chosen Discipline and Dedicated Warrior: Spells, Barriers, Curse removal and Mana Traits while the Tech runs
 // (Full Mech with a Power Source; Power Armor needs none)
@@ -148,7 +152,7 @@ function techShutdown(st, notes) {
     mechSync(st, mechRec(st));
     notes.push("Full Mech Mode shut down: " + w + " is empty");
   }
-  if (paBatAll(st).length && !st.cur.paOff && !paOn(st)) {
+  if (paPieces(st).length && !st.cur.paOff && !paOn(st)) {
     st.cur.paOff = 1;
     notes.push("Power Armor deactivated: no Mana in " + (paGem(st) ? "the Special Gemstone" : "its batteries"));
   }

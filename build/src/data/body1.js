@@ -146,7 +146,7 @@ X("Violet",{CUR:2,RES:-2},{d:"Eye colour. Roll bonus & penalty: +2 Curse / −2 
 X("Black",{VIO:2,STR:-2},{d:"Eye colour. Roll bonus & penalty: +2 Violate / −2 Struggle."});
 X("Red",{ATT:2,EVA:-2},{d:"Eye colour. Roll bonus & penalty: +2 Attack / −2 Evasion."});
 X("Yellow",{SEN:-2,LEW:-2},{d:"Eye colour. Roll bonus & penalty: −2 Sensitivity / −2 Lewd."});
-G("Eyes","Secondary",2);
+G("Eyes","Secondary",3);
 const EYESETS=[["Brown set",{LEW:2,SEN:2}],["Blue set",{GRA:2,ESC:-2}],["Hazel set",{RES:2,CUR:-2}],["Green set",{ESC:2,GRA:-2}],["Gray set",{STR:2,VIO:-2}],["Amber set",{EVA:2,ATT:-2}],["Violet set",{CUR:2,RES:-2}],["Black set",{VIO:2,STR:-2}],["Red set",{ATT:2,EVA:-2}],["Yellow set",{SEN:-2,LEW:-2}]];
 X("Eye Of A Different Color",{},{inc:"Blank Slate: Eyes",t:EYESETS,fl:{replacesMain:"Eyes"},note:"Choose the bonus set to use instead of the Main Eye colour's set (the Main colour's set is no longer applied)."});
 X("Blank Slate: Eyes",{},{fl:{blank:"Eyes"},inc:"Eye Of A Different Color"});

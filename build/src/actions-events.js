@@ -337,6 +337,32 @@ const ACT = {
     clothEnforce(ST.clothes.length - 1, "add");
     commit();
   },
+  // a clothing piece's Weight (dropdown): an Armor Piece's CD follows its Weight tier (Light 16 … Leaden 48), keeping the damage
+  // it has taken; its default name follows too
+  clothW(el) {
+    const c = ST.clothes[+el.dataset.i],
+      w = +el.value;
+    if (!c || c.custom || w === (c.w || 0)) return;
+    const tier = v => Object.keys(ARMOR_CD).find(k => WEIGHTS[k] === v);
+    const from = tier(c.w || 0),
+      to = tier(w);
+    const P = Object.keys(c.parts || {});
+    if (c.layer === "Armor" && from && to && P.length && P.every(p => (c.parts[p].max | 0) === ARMOR_CD[from])) {
+      P.forEach(p => {
+        const x = c.parts[p],
+          lost = Math.max(0, ARMOR_CD[from] - (x.cd | 0));
+        x.max = ARMOR_CD[to];
+        x.cd = Math.max(0, ARMOR_CD[to] - lost);
+      });
+      if (c.name === from + " Armor (" + P[0] + ")") c.name = to + " Armor (" + P[0] + ")";
+    }
+    log(
+      "Clothing",
+      c.name + ": Weight " + (c.w || 0) + " → " + w + (c.layer === "Armor" && to ? " (" + ARMOR_CD[to] + " CD)" : "")
+    );
+    c.w = w;
+    commit();
+  },
   addClothCustom() {
     const parts = {};
     document.querySelectorAll("[data-cupart]").forEach(el => {

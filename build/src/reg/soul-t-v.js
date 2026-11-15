@@ -932,7 +932,7 @@ REG("Transformative Mech Suit", {
     },
     // C.O.C.B.L.O.C Automatic: Evasion disabled while the Tech runs
     sync(st) {
-      if (paBatAll(st).length) {
+      if (paPieces(st).length) {
         const N = [];
         paBacklash(st, N);
         if (!st.cur.paOff && !paOn(st)) {
