@@ -29694,8 +29694,8 @@
    "where": "entry Energy Blast (its data / registry record)"
   },
   "Soul|Casting Modes|Normal Mana Cost: No Change The gold standard. No alterations. Charge Mana Cost: Quartered (Rounded ": {
-   "s": "gap",
-   "why": "Energy Blast: Dense doesn't damage Equipped Items (note-only scan, 2026-10-29)"
+   "s": "built",
+   "where": "Energy Blast Dense damages Equipped Items (v0.6.4.13); rules check dense.eb"
   },
   "Soul|Casting Modes|Incompatible with Polemokinesis.": {
    "s": "built",

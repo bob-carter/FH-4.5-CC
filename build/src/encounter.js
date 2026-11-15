@@ -762,6 +762,7 @@ function dnButton(p) {
 function armorHit(p, cp, d) {
   const c = armorAt(ST, cp);
   if (!c) return null;
+  if (p.shatter) return { txt: shatterArmor(c, [cp]), body: fl(d / 4) }; // Defense Shatter: the piece to 0 CD, regardless of SP
   let n = 0,
     txt = "";
   if (!p.ignoreDN && !(p.imbue || []).some(x => /^Fulgur/.test(x)) && auto("recvMods") && d > 0) {
@@ -1011,7 +1012,10 @@ function buildPayload(info, type, t, multi, tC) {
   if (R._free) P.freeRoll = 1;
   P.pct = info.pct;
   if (info.anima) P.anima = 1;
-  if (info.dense) P.multiParts = computeFor(t).parts.map(x => x.n);
+  if (info.dense) {
+    P.multiParts = computeFor(t).parts.map(x => x.n);
+    P.dense = 1; // Dense: Equipped Items take the same damage (denseItems); aimed at Clothing, every outermost layer (clothAccept)
+  }
   if (info.spell) P.tier = info.spell.tier;
   if (regRule(ST, "elemBreak") && info.imb && info.imb.length) P.elemBreak = 1;
   regSendFire(ST, t, P, info, "@0-5.025"); // the sender's send / the target's targeted, orders below 10 (Fist Deep's bonus comes between)
@@ -1543,6 +1547,7 @@ const ENC_ACT = {
           ST.hp[x] = Math.max(0, C.hpOf(x) - d);
           msg += " · " + x + " −" + d + " HP";
         });
+      if (p.dense) msg += denseItems(p, d);
       if (p.trueDmg) {
         C = compute(ST);
         const tt = trueApply(p, part);

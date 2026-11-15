@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.6.4.12",
+  "version": "0.6.4.13",
   "changelog": [
+    {
+      "v": "0.6.4.13",
+      "date": "2026-11-15",
+      "notes": [
+        "Defense Shatter now works: a Sonic Boom makes a Mana Barrier fail and takes any Shield or Armor Piece it hits to 0 OD / CD, whatever their SP.",
+        "Dense (Combat Spells and Energy Blast): Equipped Items take the same damage as the character (Armor Pieces aren't Equipped Items). A Dense cast aimed at Clothing hits every outermost layer, Armor included; with Defense Shatter, every Armor Piece hit goes to 0 CD and every equipped Shield to 0 OD."
+      ]
+    },
     {
       "v": "0.6.4.12",
       "date": "2026-11-15",

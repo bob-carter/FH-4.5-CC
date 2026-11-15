@@ -561,6 +561,63 @@ REG("Slow Heal", {
             "% of Max Total HP at the start of every turn until the battle ends; one Physical Status Effect removed every second turn"
         }
 });
+// Defense Shatter (Magic · Acoustikinesis): Sonic Boom (p.shatter) makes a Mana Barrier fail and reduces the CD / OD (the
+// rule's "ID", user ruling 2026-11-15) of Any Shields or Armor Pieces it Targets to Zero regardless of SP
+const isShield = o => !!o && !!BYKEY[o.key] && /^Shields/.test(BYKEY[o.key].s || "");
+function shatterArmor(c, parts) {
+  const P = parts.filter(pp => c.parts[pp]);
+  P.forEach(pp => (c.parts[pp].cd = 0));
+  return "Defense Shatter: " + c.name + " (" + P.join(", ") + ") to 0 CD";
+}
+// Dense (Polemokinesis Spell Mode): "Any Items Equipped will receive the Same Damage as the Targeted Character" (Armor Pieces
+// aren't Equipped Items, user ruling 2026-11-15); Defense Shatter takes a Shield straight to 0 OD
+function denseItems(p, d) {
+  const L = (ST.items || []).filter(
+    o => o.eq && !o.dropped && !o.stored && !o.broken && BYKEY[o.key] && itemProps(BYKEY[o.key], o).od != null
+  );
+  const out = L.map(o => {
+    if (p.shatter && isShield(o)) {
+      o.od = 0;
+      o.broken = 1;
+      if (o.eq) {
+        o.eq = false;
+        itemEvent(ST, o, "unequip");
+      }
+      return "Defense Shatter: " + itemName(o) + " to 0 OD (Destroyed)";
+    }
+    return d > 0 ? itemAccept(Object.assign({}, p, { dmg: d, item: { id: o.id, name: itemName(o) } })) : "";
+  }).filter(Boolean);
+  return out.length ? " · Dense: " + out.join(" · ") : "";
+}
+// a Dense Spell aimed at Clothing hits every outermost layer, Armor included (user ruling 2026-11-15); with Defense Shatter the
+// Armor Pieces go to 0 CD
+function denseCloth(p) {
+  const tops = [...new Set(CLOTH_PARTS.map(pp => outerPieceAt(ST, pp)).filter(Boolean))];
+  if (!tops.length) return "No clothing left to hit";
+  HIT_FROM = p;
+  try {
+    return (
+      "Dense: " +
+      tops
+        .map(c =>
+          p.shatter && c.layer === "Armor"
+            ? shatterArmor(c, accessibleParts(ST, c))
+            : hitClothParts(c, accessibleParts(ST, c), p.dmg | 0).join(" · ")
+        )
+        .join(" · ")
+    );
+  } finally {
+    HIT_FROM = null;
+  }
+}
+REG("Defense Shatter", {
+  always: {
+    barrierResult(st, br, p) {
+      if (p && p.shatter && br.win)
+        return { win: false, txt: "Defense Shatter: the Sonic Boom breaks through the Mana Barrier" + (br.txt || "") };
+    }
+  }
+});
 REG("Sonic Boom", {
   // a Polemokinesis Combat Spell cast as Sonic Boom: d200 Attack (Smoke / unseen dice still change it), no dice modifiers, no Elemental Magic
   spellForm: {

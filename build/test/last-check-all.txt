@@ -1,10 +1,7 @@
-Full check: current v0.6.4.12 against cccc062 (cccc062)
+Full check: current v0.6.4.13 against 7a54de4 (7a54de4)
 Goldens: 2429 / 2431 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
-Interactions: 24 / 26 match
-  act gates: setup state, attacks state, gate log state
-  turn start bands: setup state, turns state, rewind state
-Tables: 1 differences (462 entries)
-  ABIL Copycat: differs
-Rules: 467 / 467 pass
+Interactions: 26 / 26 match
+Tables: identical (462 entries)
+Rules: 473 / 473 pass
 Files: 71 / 71 pass
-FAILED in 166 s
+FAILED in 169 s

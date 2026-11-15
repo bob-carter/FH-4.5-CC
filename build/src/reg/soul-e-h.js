@@ -270,10 +270,11 @@ REG("Energy Blast", {
       f = EB_MODES[m][1];
     if (f !== 1) return [fl(r * f), m + ": roll " + (f > 1 ? "×2" : "÷2")];
   },
-  // Dense: every body part with one roll against the Main Body (equipped Items' damage is by hand)
+  // Dense: every body part with one roll against the Main Body, and Equipped Items take the same damage (P.dense: denseItems)
   send(st, o, P, t, info) {
     if (info.sr && info.sr.name === "Energy Blast" && ebMode() === "Dense" && t) {
       P.multiParts = computeFor(t).parts.map(x => x.n);
+      P.dense = 1;
       P.label += " (Dense: every body part)";
     }
   },

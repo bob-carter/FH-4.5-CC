@@ -13805,5 +13805,45 @@
    "b": "Magic",
    "q": "By skillfully imprinting the Mana of a Spell into their being, they can mimic the Magic Trait of Another Character as long as they qualify for its prerequisites and it has been used at least Once. Once the Trait has been Copied, they are free to use it Indefinitely. They can only have One Copied Magic Trait in their possession at any given time, but they can swap it with a Different Magic Trait."
   }
+ ],
+ "ds.barrier": [
+  {
+   "b": "Magic",
+   "q": "High frequency sounds with Sonic Boom can break through Mana Barriers, causing them to Fail, and reduce the ID of Any Shields or Armor Pieces it Targets to Zero regardless of SP."
+  }
+ ],
+ "ds.armor": [
+  {
+   "b": "Magic",
+   "q": "High frequency sounds with Sonic Boom can break through Mana Barriers, causing them to Fail, and reduce the ID of Any Shields or Armor Pieces it Targets to Zero regardless of SP."
+  }
+ ],
+ "ds.shield": [
+  {
+   "b": "Magic",
+   "q": "High frequency sounds with Sonic Boom can break through Mana Barriers, causing them to Fail, and reduce the ID of Any Shields or Armor Pieces it Targets to Zero regardless of SP."
+  }
+ ],
+ "dense.items": [
+  {
+   "b": "Soul",
+   "q": "Completely engulf them. Target All Body Parts and Equipped Items with a Single Spell. This will be done as a Single Roll against the Main Body. Any Items Equipped will receive the Same Damage as the Targeted Character."
+  }
+ ],
+ "dense.cloth": [
+  {
+   "b": "Soul",
+   "q": "Completely engulf them. Target All Body Parts and Equipped Items with a Single Spell. This will be done as a Single Roll against the Main Body. Any Items Equipped will receive the Same Damage as the Targeted Character."
+  },
+  {
+   "b": "Magic",
+   "q": "High frequency sounds with Sonic Boom can break through Mana Barriers, causing them to Fail, and reduce the ID of Any Shields or Armor Pieces it Targets to Zero regardless of SP."
+  }
+ ],
+ "dense.eb": [
+  {
+   "b": "Soul",
+   "q": "Normal Mana Cost: No Change The gold standard. No alterations. Charge Mana Cost: Quartered (Rounded Down) Instead of Attacking, the Character can Spend 1 AP to Add the Damage of their Energy Blast to the Next Attack they or an Ally make. Any Elementals the Character has can also be Imbued to their Ally’s Next Offensive Roll. Charge is Lost if Succussfully Targeted with an Offensive Roll or if the Charged Offensive Roll Fails. Up to a Max of Three Charges can be held onto at a Time. Rapid Mana Cost: Halved (Rounded Down) Nail them before they can react! Double Roll in exchange for Quartering Damage (Rounded Down). Power Mana Cost: Double Slow, but devastating if it hits. Triple Damage in exchange for Halving Roll (Rounded Down). Dense Mana Cost: Triple Completely engulf them. Target All Body Parts and Equipped Items with a Single Spell. This will be done as a Single Roll against the Main Body. Any Items Equipped will receive the Same Damage as the Targeted Character."
+  }
  ]
 }

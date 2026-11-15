@@ -208,8 +208,10 @@ function clothAccept(p) {
     ST.simple[L][k.part] = "Destroyed";
     return L + " on " + k.part + " Destroyed";
   }
+  if (p.dense && !k.dress) return denseCloth(p);
   const c = outerPieceAt(ST, k.part);
   if (!c) return "Nothing covers " + k.part + " any more";
+  if (p.shatter && c.layer === "Armor") return shatterArmor(c, k.whole ? accessibleParts(ST, c) : [k.part]);
   if (k.dress) {
     if (c.layer === "Armor") return "Armor can't be displaced";
     const P = k.whole ? accessibleParts(ST, c) : [k.part];

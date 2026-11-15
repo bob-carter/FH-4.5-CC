@@ -69,12 +69,13 @@ function shieldTake(o, p, res) {
   dnNote(itemName(o), Math.min(dn, p.dmg | 0));
   if (dn) out.push("Damage Negation d" + dnD + " = " + dn + dnTag("shield"));
   if (fulgur && dnD) out.push("Fulgur bypasses its Damage Negation");
-  if (d > 0 && (p.type === "ATT" || p.type === "SPELL")) {
+  if ((d > 0 || p.shatter) && (p.type === "ATT" || p.type === "SPELL")) {
     const mx = ip.od || 0,
       cur = o.od ?? mx,
       idl = idealItemHit(o, d, p); // Tsukumogami · Ideal (reg/mods-tsuku.js)
     if (idl.txt) out.push(idl.txt);
-    o.od = Math.max(0, cur - idl.d);
+    o.od = p.shatter ? 0 : Math.max(0, cur - idl.d); // Defense Shatter: 0 OD
+    if (p.shatter) out.push("Defense Shatter");
     out.push("Shield OD " + cur + " → " + o.od);
     if (mx && o.od <= 0) {
       ST.items.splice(ST.items.indexOf(o), 1);

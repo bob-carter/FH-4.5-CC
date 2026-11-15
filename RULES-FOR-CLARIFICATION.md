@@ -86,6 +86,8 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Ruling |
 |---|---|
+| Dense (Spell Mode) and Clothing | Armor Pieces aren't Equipped Items for Dense; a Dense cast aimed at Clothing hits every outermost layer of clothing, Armor included. 2026-11-15. |
+| Defense Shatter: "ID" | The ID of Shields and Armor Pieces means their OD / CD: Defense Shatter takes a targeted Shield to 0 OD and Armor Piece to 0 CD. 2026-11-15. |
 | Sterile: "Main Cock Characteristic" | Keep the sheet's reading: every modifier of the Main Balls Characteristic is doubled. 2026-11-15. |
 | Telepathy: "Frequency Range Needed" | The Frequency Strength of the Wordless Connection must be inside the ability's range for it to work. 2026-11-01. |
 | Telepathy abilities: cost | No cost; toggled on and off freely, at will. 2026-11-01. |

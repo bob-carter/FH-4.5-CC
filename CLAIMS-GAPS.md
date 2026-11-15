@@ -7,8 +7,8 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 | Base | 408 | 703 | 130 |
 | Items | 1477 | 835 | 295 |
 | Body | 421 | 1185 | 363 |
-| Soul | 180 | 1061 | 418 |
-| Magic | 563 | 1092 | 207 |
+| Soul | 181 | 1061 | 417 |
+| Magic | 564 | 1091 | 207 |
 | Physical | 113 | 665 | 38 |
 | Curses | 96 | 511 | 83 |
 
@@ -150,7 +150,7 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · hand sample 2026-10-29: Undead hit by Slow Heal (ruling 2026-10-29: the rulebook is right): damage should go to one chosen body part with Pleasure equal to the Slow Heal Roll; the sheet takes a % of Max Total HP and that much PP (lines 4066)
 - 1 · Egg Laying Tentacle: what the laid Eggs become (the copies) is applied by hand (the partial table) (lines 5576)
 
-## Soul (418 claims)
+## Soul (417 claims)
 
 - 134 · Tool Conversion: main effect missing (lines 3106, 3108, 3110, 3112 …)
 - 103 · Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29) (lines 3785, 3789, 3793, 3797 …)
@@ -177,7 +177,6 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · Silver Heart: Yin Yang Mastery isn't given automatically (only Sacratus is) (Soul read claim by claim, 2026-10-29) (lines 1154)
 - 1 · Virtue Embodiment (Charity): the given item's MM isn't doubled (the partial table) (lines 1219)
 - 1 · Sin Embodiment (Envy): triggering Curses on others, and switching off the default ways of gaining SP (the partial table) (lines 1248)
-- 1 · Energy Blast: Dense doesn't damage Equipped Items (note-only scan, 2026-10-29) (lines 1299)
 - 1 · Popularity Contest: top / bottom 20 % triggers following success / failure aren't applied (the partial table) (lines 2752)
 - 1 · Otherworldly Entity: "any Spell Tier" isn't enforced (the partial table) (lines 3529)
 
