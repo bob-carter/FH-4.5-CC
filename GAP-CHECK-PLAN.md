@@ -71,7 +71,7 @@ Your order (2026-11-15): the 14 failures first (v0.6.4.9), then Magic.
 
 | Sweep | Version | Area | Result |
 |---|---|---|---|
-| Magic 2 | v0.6.4.11 | Manakinesis chapter (27 entries) | 20 checks; fixed: Armory Creation's stage check, Incorporeal vs Terra, Phantom Armor destroyed when removed or at 0 CD, Copycat prerequisites, Elemental Imbalance for Magic Devour; gaps: Rune Trap AOE and Corrupted imbue, Copycat "used at least Once"; 1 ruling question (Magic Devour's triggers); left untested: Lock On with Malignus, Power Bomb, Dense Mix, Selective Casting's AP, Unseen Hand against Anti-Magic / Incorporeal |
+| Magic 2 | v0.6.4.11 | Manakinesis chapter (27 entries) | 20 checks; fixed: Armory Creation's stage check, Incorporeal vs Terra, Phantom Armor destroyed when removed or at 0 CD, Copycat prerequisites, Elemental Imbalance for Magic Devour; gaps (built in v0.6.4.12): Rune Trap AOE and Corrupted imbue, Copycat "used at least Once"; 1 ruling question (Magic Devour's triggers); left untested: Lock On with Malignus, Power Bomb, Dense Mix, Selective Casting's AP, Unseen Hand against Anti-Magic / Incorporeal |
 | Magic 1 | v0.6.4.10 | Elemental chapter (12 Elementals, Sacratus, Malignus, 4 Combination Traits, Resistance / Immunity / Absorption / Boost, World Flow, Elemental Break) | 21 checks; fixed: the Combination Traits' rolls and Yin Yang's any-stage Sacratus / Sanitization; 2 ruling questions (Fulgur on Armor, Resistance vs weaknesses); left untested: Malignus' random Curse, Items enhanced with these Traits, Nympha: Corrupted stopping a Violate challenge |
 
 One area per version, worst first by the Phase 1 error rate. The likely order from what is known now:

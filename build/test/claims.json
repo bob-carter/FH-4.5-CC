@@ -35518,12 +35518,12 @@
    "where": "entry Rune Trap (its data / registry record)"
   },
   "Magic|Corruption Stage: Any|Casting it as an AOE will allow it to Damage All Opponents within the Group. The Damage is Equivalen": {
-   "s": "gap",
-   "why": "Magic sweep 2 (v0.6.4.11): a Rune Trap cast as an AOE only hits whoever triggers it, not All Opponents within the Group"
+   "s": "built",
+   "where": "built in v0.6.4.12 (Magic sweep 2 gap); rules checks g12.*"
   },
   "Magic|Corruption Stage: Sinful Or Higher|Allows Character to Imbue Trap with Corrupted Elementals. Casting it as an AOE will allow it to Targ": {
-   "s": "gap",
-   "why": "Magic sweep 2 (v0.6.4.11): a Rune Trap can't be imbued with Corrupted Elementals (the trap carries no imbue)"
+   "s": "built",
+   "where": "built in v0.6.4.12 (Magic sweep 2 gap); rules checks g12.*"
   },
   "Magic|Magic Mimicry|Active | Cost: 1 AP | Neutral Action": {
    "s": "built",
@@ -35538,8 +35538,8 @@
    "where": "Copycat: meta line (requirements and costs read from it)"
   },
   "Magic|Copycat|By skillfully imprinting the Mana of a Spell into their being, they can mimic the Magic Trait of Ano": {
-   "s": "gap",
-   "why": "Magic sweep 2 (v0.6.4.11): Copycat offers any Magic Trait another open character has; prerequisites are checked (v0.6.4.11) but not that it has been used at least Once"
+   "s": "built",
+   "where": "built in v0.6.4.12 (Magic sweep 2 gap); rules checks g12.*"
   },
   "Magic|Copycat|Once a Magic Trait has been swapped out, it can no longer be used. If they want to use any previousl": {
    "s": "built",

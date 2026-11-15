@@ -1,10 +1,10 @@
-Full check: current v0.6.4.11 against 932afa6 (932afa6)
-Goldens: 2425 / 2431 match; 6 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log), Magic:Incorporeal|H (entry action: state), Magic:Incorporeal|E (entry action: state), Magic:Phantom Armor|H (entry action: state), Magic:Phantom Armor|E (entry action: state)
-Interactions: 26 / 26 match
-Tables: 3 differences (462 entries)
+Full check: current v0.6.4.12 against cccc062 (cccc062)
+Goldens: 2429 / 2431 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
+Interactions: 24 / 26 match
+  act gates: setup state, attacks state, gate log state
+  turn start bands: setup state, turns state, rewind state
+Tables: 1 differences (462 entries)
   ABIL Copycat: differs
-  FX_DEFS Incorporeal: differs
-  RX Magic Devour: differs
-Rules: 464 / 464 pass
+Rules: 467 / 467 pass
 Files: 71 / 71 pass
-FAILED in 168 s
+FAILED in 166 s

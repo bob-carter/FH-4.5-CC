@@ -923,6 +923,12 @@ function lactSpray(st, c) {
 // actions that trigger a Non-Erotic Sensitivity Roll for the roller (Aphrodisiac Fluid, Fetish Fuel)
 function actionTriggers(name) {
   const out = [];
+  // the Magic Traits each character has used this encounter (Copycat: "used at least Once")
+  if (name && (E.find(e => e.n === name) || {}).b === "Magic") {
+    const u = (ENC.used = ENC.used || {}),
+      k = TAB_ID(ST);
+    if (!(u[k] = u[k] || []).includes(name)) u[k].push(name);
+  }
   if (fxFlag(ST, "aphroFluid")) out.push("Aphrodisiac Fluid: " + sensAs(ST, "NE", -10, "Aphrodisiac Fluid"));
   const f = fxFlag(ST, "fetish");
   if (f && name && f.flags.fetish === name) out.push("Fetish Fuel: " + sensAs(ST, "NE", 0, "Fetish Fuel"));

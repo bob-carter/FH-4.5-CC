@@ -1201,12 +1201,17 @@ function doCombatRoll() {
       tier: ts ? tsTier(ts) : "",
       dmg: ts ? PK_BASE(tsTier(ts)) + (C.stats.SD | 0) : 0,
       total,
+      // cast as an AOE it reaches every opponent in the group; its Elementals (Pure: damage, Corrupted at Sinful or Higher) go with it
+      ...(ts && tsType(ts) === "AOE" ? { aoe: 1 } : {}),
+      ...(imb.length ? { imbue: imb.slice() } : {}),
       allParts: sr.name === "Rune Trap" && regBoost(ST, "runeAllParts") ? 1 : 0
     });
     dmgTxt +=
       " · " +
       sr.name +
       (sr.name === "Rune Trap" && regBoost(ST, "runeAllParts") ? " (all body parts)" : "") +
+      (ts && tsType(ts) === "AOE" ? " (AOE: every opponent in the group)" : "") +
+      (imb.length ? " (imbued: " + imb.join(", ") + ")" : "") +
       " set on your position";
   }
   if (type === "ATT" && R.weapon) {

@@ -301,6 +301,14 @@ REG("Rigged", {
 });
 REG("Rune Trap", {
   boostRules: { runeAllParts: 1 },
+  // "Allows Character to Imbue Trap with Corrupted Elementals" (their own stage rule: Sinful or Higher)
+  imbueRollOk(st, o, ok, n, key) {
+    if (ok) return ok;
+    const ts = curTraitSpell();
+    return ts && ts.name === "Rune Trap" && key === "ATT" && IMBUE[n] && IMBUE[n].corrupt && n !== "Malignus"
+      ? "solo"
+      : ok;
+  },
   special: { spell: 1, trap: 1, noDmg: 1 }
 });
 REG("Sacratus", {

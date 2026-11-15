@@ -8,7 +8,7 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 | Items | 1477 | 835 | 295 |
 | Body | 421 | 1185 | 363 |
 | Soul | 180 | 1061 | 418 |
-| Magic | 560 | 1092 | 210 |
+| Magic | 563 | 1092 | 207 |
 | Physical | 113 | 665 | 38 |
 | Curses | 96 | 511 | 83 |
 
@@ -181,7 +181,7 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · Popularity Contest: top / bottom 20 % triggers following success / failure aren't applied (the partial table) (lines 2752)
 - 1 · Otherworldly Entity: "any Spell Tier" isn't enforced (the partial table) (lines 3529)
 
-## Magic (210 claims)
+## Magic (207 claims)
 
 - 42 · Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 3749, 3753, 3755, 3757 …)
 - 18 · Combo Spell: there is no Combo Spell builder on the sheet (user ruling 2026-10-29: custom-creation entries count as gaps) (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 573, 575, 577, 579 …)
@@ -203,9 +203,6 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · Corrupted Elementals given automatically with the Pure one and the right Corruption Stage aren't (taken by hand) (lines 50)
 - 1 · a Combination Trait getting past an immunity or absorption to only some of its Elementals isn't applied (lines 293)
 - 1 · hand sample 2026-10-29: Elemental Absorption doesn't upgrade Plushy Plumage: Eye of the Storm (and the other listed coats) from negating the Elemental to absorbing it (lines 381)
-- 1 · Magic sweep 2 (v0.6.4.11): a Rune Trap cast as an AOE only hits whoever triggers it, not All Opponents within the Group (lines 504)
-- 1 · Magic sweep 2 (v0.6.4.11): a Rune Trap can't be imbued with Corrupted Elementals (the trap carries no imbue) (lines 508)
-- 1 · Magic sweep 2 (v0.6.4.11): Copycat offers any Magic Trait another open character has; prerequisites are checked (v0.6.4.11) but not that it has been used at least Once (lines 522)
 - 1 · Mana Loan: after 40 turns, HP and Mana gained going to the debt is only noted (by hand) (Magic, Physical and Curses read claim by claim, 2026-10-29) (lines 691)
 - 1 · Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): One Tech Savvy Trait (lines 1386)
 - 1 · short-line sample 2026-10-29: Technokinesis: Virtual Illness's Virus HP by Spell Tier isn't in the sheet (the Physical Trait's Virus HP is 20 per AP) (lines 1422)

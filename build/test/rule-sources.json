@@ -13783,5 +13783,27 @@
    "b": "Magic",
    "q": "When entering or leaving a Position with a Trap, the Opponent must make a Successful Evasion Roll against the Original Attack Roll of the Trap to avoid triggering it. Once it has been triggered, the Trap will disappear. Any Trap placed will be given its own Position to keep track of it."
   }
+ ],
+ "g12.runeAoe": [
+  {
+   "b": "Magic",
+   "q": "Casting it as an AOE will allow it to Damage All Opponents within the Group. The Damage is Equivalent to the particular Combat Spell Tier it was Cast and can be augmented with Pure Elementals."
+  }
+ ],
+ "g12.runeImbue": [
+  {
+   "b": "Magic",
+   "q": "Casting it as an AOE will allow it to Damage All Opponents within the Group. The Damage is Equivalent to the particular Combat Spell Tier it was Cast and can be augmented with Pure Elementals."
+  },
+  {
+   "b": "Magic",
+   "q": "Allows Character to Imbue Trap with Corrupted Elementals. Casting it as an AOE will allow it to Target All Opponents within the Group."
+  }
+ ],
+ "g12.copycatUsed": [
+  {
+   "b": "Magic",
+   "q": "By skillfully imprinting the Mana of a Spell into their being, they can mimic the Magic Trait of Another Character as long as they qualify for its prerequisites and it has been used at least Once. Once the Trait has been Copied, they are free to use it Indefinitely. They can only have One Copied Magic Trait in their possession at any given time, but they can swap it with a Different Magic Trait."
+  }
  ]
 }

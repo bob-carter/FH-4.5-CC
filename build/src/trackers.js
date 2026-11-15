@@ -237,7 +237,31 @@ function trapCheck(st, fromG, toG) {
       tried: [],
       textSpell: tr.kind === "Devious Trap" ? "Devious Trap" : null
     };
-    (st.incoming = st.incoming || []).push(P);
+    if (tr.imbue && tr.imbue.length) {
+      P.imbue = tr.imbue.slice();
+      P.dmgPot = P.dmgPotBase = tr.dmg | 0;
+      if (P.imbue.every(n => IMBUE[n] && IMBUE[n].corrupt)) P.dmg = 0; // Corrupted Elementals deal no damage
+    }
+    // an AOE trap: every opponent of its owner in the trap's group (and whoever set it off)
+    const hit = tr.aoe
+      ? [st].concat(
+          ((ENC.groups.find(g => g.id === tr.group) || {}).members || [])
+            .map(tabOf)
+            .filter(t => t && t !== st && t !== O && !isAlly(O, t))
+        )
+      : [st];
+    hit.forEach((t, j) =>
+      (t.incoming = t.incoming || []).push(
+        j
+          ? Object.assign({}, P, {
+              id: uid(),
+              multiParts: tr.allParts ? computeFor(t).parts.map(x => x.n) : P.multiParts,
+              done: [],
+              tried: []
+            })
+          : P
+      )
+    );
     out.push(tr.kind + " triggered on " + tabName(st));
   });
   return out;

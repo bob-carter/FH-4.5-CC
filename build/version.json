@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.6.4.11",
+  "version": "0.6.4.12",
   "changelog": [
+    {
+      "v": "0.6.4.12",
+      "date": "2026-11-15",
+      "notes": [
+        "Rune Trap: cast as an AOE, it hits every opponent in its group when set off. It carries the Elementals imbued when it was cast: Pure ones add their effects, and at Sinful or higher it can be imbued with Corrupted ones (no damage, their effects on the target).",
+        "Copycat only offers a Magic Trait once another character has used it (Passive ones count as always in use)."
+      ]
+    },
     {
       "v": "0.6.4.11",
       "date": "2026-11-15",

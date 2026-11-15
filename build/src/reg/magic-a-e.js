@@ -514,7 +514,11 @@ REG("Copycat", {
     cost: { AP: 1 },
     ui: () => {
       // "as long as they qualify for its prerequisites" (reqCheck: requirements, incompatibilities, Corruption Stage)
-      const L = copyTraitOptions("Magic").filter(([k]) => !reqCheck(BYKEY[k]).length);
+      // and "it has been used at least Once" (a Passive one is always in use; ENC.used for the rest)
+      const used = n => Object.entries(ENC.used || {}).some(([id, U]) => id !== TAB_ID(ST) && U.includes(n));
+      const L = copyTraitOptions("Magic").filter(
+        ([k]) => !reqCheck(BYKEY[k]).length && (/^Passive/.test(BYKEY[k].meta || "") || used(BYKEY[k].n))
+      );
       return L.length
         ? sel("", L, "", 'class="abil-in" data-in="k" style="width:auto"')
         : '<span class="tiny muted">no Magic Traits seen</span>';

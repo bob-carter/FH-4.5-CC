@@ -152,6 +152,8 @@ const imbueNative = (n, key) =>
   IMBUE[n].rolls.includes(key) && !(IMBUE[n].spellOnly && key === "ATT" && !imbueSpellRoll());
 // a Combination Trait lets it go on another roll, but only combined with another Elemental (activeImbues)
 const imbueExtra = (n, key) => !!REG_N && !!regReduce("imbueRollOk", ST, false, n, key);
+// a record that allows it on this roll by itself (imbueRollOk returns "solo": a Rune Trap's Corrupted Elementals)
+const imbueSolo = (n, key) => !!REG_N && regReduce("imbueRollOk", ST, false, n, key) === "solo";
 function imbueControls(key) {
   const L = imbueOptions(key);
   if (!L.length) return "";
@@ -235,7 +237,7 @@ const activeImbues = key => {
     act = ST.roll ? imbueActionKey(key) : key;
   const L = [...new Set(imbuedOn(act).concat(ST.roll.imbue || []))].filter(n => ok.includes(n));
   const F = imbueFit(L).slice(0, regReduce("imbueCap", ST, imbueMax()));
-  return F.length > 1 ? F : F.filter(n => imbueNative(n, key)); // alone, only on its own rolls
+  return F.length > 1 ? F : F.filter(n => imbueNative(n, key) || imbueSolo(n, key)); // alone, only on its own rolls
 };
 
 // ---- reactions on incoming rolls (shown beside Accept / Negate / Contest)
