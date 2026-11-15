@@ -157,6 +157,7 @@
 //                  magicPierce  magicImmune: this Spell still reaches characters immune to Magic (Magic Null, Anti-Magic): true, or "attack" (only its Attacks)
 //                  spellForm    doCombatRoll (a Combat Spell cast in this form: roll.spForm = the record's name)   {dice, noMods, noImbue, dmgX(), info()}
 //                  entryUI      entryControls (own Characteristic / Trait row)  list, row index   HTML under the row's tier selects
+//                  tipNote      entrySummary (a string, not a function)                       a ruling added to every tooltip / summary
 //                  rowUI        bcRowHTML (own row) row index                HTML under the row's buttons
 //                  manualUI     bcRowHTML (own row) row index                HTML before a Blessing's trigger button
 //                  rowStatus    bcRowHTML (own row) row index                status text
@@ -388,6 +389,7 @@ const REG_SLOTS = new Set(
     "manualUI",
     "rowStatus",
     "entryUI",
+    "tipNote",
     "ability",
     "special",
     "spell",

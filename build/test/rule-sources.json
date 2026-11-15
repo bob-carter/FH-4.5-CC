@@ -12543,5 +12543,77 @@
    "b": "Items",
    "q": "The Weight of each Armor Piece can be chosen. … Leaden | 48"
   }
+ ],
+ "cm.dualSet": [
+  {
+   "b": "Body",
+   "q": "Automatically gives Dual Set. This will count as One of their Four Secondary Choices."
+  },
+  {
+   "b": "Body",
+   "q": "Allows the Character to transform their Clit into a Cock and vice versa."
+  },
+  {
+   "b": "Body",
+   "q": "Both Clit and Cock Characteristics cannot be Active at the same time."
+  }
+ ],
+ "cm.stuckOff": [
+  {
+   "b": "Body",
+   "q": "Allows the Character to transform their Clit into a Cock and vice versa."
+  },
+  {
+   "b": "Body",
+   "q": "Both Clit and Cock Characteristics cannot be Active at the same time."
+  }
+ ],
+ "elem.affGift": [
+  {
+   "b": "Soul",
+   "q": "The Chosen Elemental will be Automatically given to them"
+  },
+  {
+   "b": "Soul",
+   "q": "- Imbuement Cost 1 AP."
+  },
+  {
+   "r": "The player chooses the Pure or Corrupted version of the Elemental; Elemental Affinity's bonuses also apply to the other version.",
+   "d": "2026-11-15"
+  }
+ ],
+ "store.out": [
+  {
+   "b": "Items",
+   "q": "Placing an Item inside a Storage Item Cost 1 AP. Items cannot be Targeted once placed inside."
+  },
+  {
+   "r": "Taking an item out of Extra Storage costs 1 AP.",
+   "d": "2026-11-15"
+  }
+ ],
+ "style.armor": [
+  {
+   "b": "Items",
+   "q": "Requires Any Clothing."
+  },
+  {
+   "b": "Items",
+   "q": "Clothes designed to protect the wearer from bodily harm."
+  },
+  {
+   "b": "Items",
+   "q": "CD is Doubled for Each Body Part in exchange for -1 Evasion."
+  }
+ ],
+ "gd.tip": [
+  {
+   "b": "Items",
+   "q": "Manipulates the direction of gravity on the wearer. Grants Feather Weight and Immunity to All Gyrokinesis Traits while Airborne."
+  },
+  {
+   "r": "Feather Weight whenever equipped is correct; the tooltip should state it clearly.",
+   "d": "2026-11-15"
+  }
  ]
 }

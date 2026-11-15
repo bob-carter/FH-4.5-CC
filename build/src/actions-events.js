@@ -1,3 +1,21 @@
+// adding a Characteristic or Trait that takes MR or Max Mana below 0 (or further below): say so, with Undo
+async function negCheck(kind, o, e, before) {
+  const L = [
+    ["MR", "MR"],
+    ["MM", "Max Mana"]
+  ]
+    .filter(([k]) => C.stats[k] < 0 && C.stats[k] < before[k])
+    .map(([k, n]) => n + " " + before[k] + " → " + C.stats[k]);
+  if (!L.length) return;
+  if (await dlg(e.n + " puts you in the negatives:\n\n• " + L.join("\n• "), { ok: "Keep it", cancel: "Undo" })) return;
+  const arr = ST[kind],
+    j = arr.indexOf(o);
+  if (j >= 0) arr.splice(j, 1);
+  const g = e.n === CM_BY ? arr.findIndex(x => x.by === CM_BY) : -1;
+  if (g >= 0) arr.splice(g, 1);
+  log("Undone", e.n + " removed (it put " + L.join(", ") + ")");
+  commit();
+}
 // ======================= EVENTS =======================
 const ACT = {
   // Sanctified: Vigilant Defense (reg/mods-blessed.js)
@@ -521,10 +539,15 @@ const ACT = {
     persist();
     render();
   },
+  cmDual() {
+    const t = cmDualAdd(ST);
+    if (t) log("Cock Metamorphose", t);
+    commit();
+  },
   gotoAdv(el) {
     openSec(ST, "s5a");
     commit();
-    const d = $("#adv-" + el.dataset.i);
+    const d = $("#adv-" + (el.dataset.tent ? "tent" : el.dataset.i));
     if (d) d.scrollIntoView({ behavior: "smooth", block: "start" });
   },
   addAdv(el) {
@@ -666,9 +689,22 @@ const ACT = {
       ).length;
       if (lim >= e.max) w.push("group limit " + e.max + " reached");
     }
+    // Cock Metamorphose brings Dual Set, which takes one of the four Cock Secondaries
+    if (
+      kind === "chars" &&
+      e.n === CM_BY &&
+      !ST.chars.some(x => BYKEY[x.key] && BYKEY[x.key].n === "Dual Set") &&
+      cmCockSec(ST) >= 4
+    )
+      w.push("it gives Dual Set, but the four Cock Secondaries are taken (Dual Set would be a fifth)");
     if (w.length && !(await ask("Add " + e.n + " anyway?\n\n• " + w.join("\n• "), "Add anyway"))) return;
-    if (kind === "chars") ST.chars.push(o);
-    else if (kind === "items") {
+    if (kind === "chars") {
+      ST.chars.push(o);
+      if (e.n === CM_BY) {
+        const t = cmDualAdd(ST);
+        if (t) log("Cock Metamorphose", t);
+      }
+    } else if (kind === "items") {
       o.eq = true;
       o.qty = 1;
       o.mods = [];
@@ -681,18 +717,40 @@ const ACT = {
       }
     }
     implAdvise(e);
-    if (e.b === "Body" && e.n === "Ascension") {
-    }
+    const before = { MR: C.stats.MR, MM: C.stats.MM };
     commit();
+    if (kind !== "items") await negCheck(kind, o, e, before);
   },
   async rmEntry(el) {
     const arr = ST[el.dataset.k];
     const i = +el.dataset.i;
     const o = arr[i];
     const e = o && BYKEY[o.key];
-    if (await ask("Remove " + (e ? e.n : "entry") + "?", "Remove")) {
+    const cmGift =
+      el.dataset.k === "chars" &&
+      e &&
+      e.n === "Dual Set" &&
+      o.by === CM_BY &&
+      ST.chars.some(x => BYKEY[x.key] && BYKEY[x.key].n === CM_BY);
+    const cmDual =
+      el.dataset.k === "chars" && e && e.n === CM_BY
+        ? arr.find(x => x.by === CM_BY && BYKEY[x.key] && BYKEY[x.key].n === "Dual Set")
+        : null;
+    if (
+      await ask(
+        "Remove " +
+          (e ? e.n : "entry") +
+          "?" +
+          (cmDual ? "\n\nThe Dual Set it gave is removed with it." : "") +
+          (cmGift
+            ? "\n\nCock Metamorphose gives Dual Set: without it the Cock Metamorphose row offers to add it again."
+            : ""),
+        "Remove"
+      )
+    ) {
       const j = arr.indexOf(o);
       if (j >= 0) arr.splice(j, 1);
+      if (cmDual && arr.indexOf(cmDual) >= 0) arr.splice(arr.indexOf(cmDual), 1);
       commit();
       if (el.dataset.k === "chars") lockSweep("Removed " + (e ? e.n : "entry") + ".");
     }

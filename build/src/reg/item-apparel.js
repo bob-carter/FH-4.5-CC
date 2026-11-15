@@ -213,6 +213,15 @@ const CLOTH_STORE_ACT = {
     log("Stored", itemName(o) + " inside " + c.name + " (" + w + "/" + clothStoreCap(c) + " W)");
     commit();
   },
+  // taking an item out of a Storage Item or a pocket: 1 AP in battle (user ruling 2026-11-15 for Extra Storage)
+  itemOut(el) {
+    const o = el.dataset.id ? ST.items.find(y => y.id === el.dataset.id) : ST.items[+el.dataset.i];
+    if (!o || !o.stored || !clothStoreAP()) return;
+    const c = storeOf(o);
+    delete o.stored;
+    log("Taken out", itemName(o) + " from " + storeName(c));
+    commit();
+  },
   clothUnstore(el) {
     const c = ST.clothes[+el.dataset.i],
       o = ST.items.find(y => y.id === el.dataset.id);

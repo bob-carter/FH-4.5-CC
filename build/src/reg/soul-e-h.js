@@ -1,8 +1,36 @@
 REG("Early Sacrifice Exchange", {
   rules: { earlySacrifice: 1 }
 });
+// "The Chosen Elemental will be Automatically given to them": the player picks the Pure or Corrupted version (o.affVer;
+// Sacratus and Malignus have one); its bonuses apply to both versions of the Elemental (user ruling 2026-11-15)
+const AFF_ONE = ["Sacratus", "Malignus"];
+const affGift = o => {
+  const el = IMB_ELEM[o.tier | 0];
+  return AFF_ONE.includes(el) ? el : el + ": " + (o.affVer === "Corrupted" ? "Corrupted" : "Pure");
+};
 REG("Elemental Affinity", {
   order: 5,
+  boosts: {
+    grant: st => {
+      const o = (st.chars || []).find(x => x.on !== false && BYKEY[x.key] && BYKEY[x.key].n === "Elemental Affinity");
+      return o ? [affGift(o)] : [];
+    },
+    traits: {}
+  },
+  entryUI(st, o, list, i) {
+    const el = IMB_ELEM[o.tier | 0];
+    return AFF_ONE.includes(el)
+      ? `<div class="tiny muted" style="margin-top:4px">Gives ${esc(el)}</div>`
+      : `<div class="small" style="margin-top:4px">Gives ${sel(
+          `${list}.${i}.affVer`,
+          [
+            ["Pure", el + ": Pure"],
+            ["Corrupted", el + ": Corrupted"]
+          ],
+          o.affVer === "Corrupted" ? "Corrupted" : "Pure",
+          'style="width:auto"'
+        )} <span class="tiny muted">its bonuses also apply to the other version</span></div>`;
+  },
   orders: { imbueCost: 5.01 },
   // only its own Elemental can be imbued
   imbueAllow(st, o, ok, n) {

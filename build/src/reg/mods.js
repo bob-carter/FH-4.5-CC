@@ -51,7 +51,8 @@ MOD("Material Means", {
 });
 MOD("Stunning Style", {
   style: 1,
-  eligible: it => it.cloth && !it.armor,
+  // "Requires Any Clothing": Armor Pieces are Clothes too (the style's CD factor applies on top of the Weight's CD)
+  eligible: it => it.cloth,
   removed(o) {
     delete o.style;
   },

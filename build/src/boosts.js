@@ -48,7 +48,9 @@ function secondTierSel(list, i, o, e) {
 function grantedTraits(st) {
   const out = [];
   for (const s of boostSources(st))
-    for (const n of TRAIT_BOOSTS[s].grant || []) {
+    // grant: a list, or a function of the character (Elemental Affinity: the version of its Elemental they chose)
+    for (const n of (typeof TRAIT_BOOSTS[s].grant === "function" ? TRAIT_BOOSTS[s].grant(st) : TRAIT_BOOSTS[s].grant) ||
+      []) {
       const k = TB_KEY(n);
       if (k && !out.some(x => x[0] === k)) out.push([k, s]);
     }

@@ -444,7 +444,42 @@ REG("Clench", {
     }
   }
 });
+// "Automatically gives Dual Set. This will count as One of their Four Secondary Choices": added with it (o.by marks it), removed
+// with it; with the Clit out (no Cock) Dual Set starts switched off like the other Cock Characteristics
+const CM_BY = "Cock Metamorphose";
+function cmDualAdd(st) {
+  const e = E.find(x => x.b === "Body" && x.n === "Dual Set");
+  if (!e || st.chars.some(o => BYKEY[o.key] && BYKEY[o.key].n === "Dual Set")) return "";
+  const o = { id: uid(), key: e.key, tier: 0, tier2: 0, v: 0, k: {}, c: {}, on: true, by: CM_BY };
+  if (st.id.genitals !== "Both" && st.id.genitals !== "Cock") {
+    o.on = false;
+    o.metaOff = 1;
+  }
+  st.chars.push(o);
+  return "Dual Set added (given by Cock Metamorphose; it counts as one of the four Cock Secondaries)";
+}
+// how many Cock Secondaries are taken, Dual Set included
+const cmCockSec = st =>
+  st.chars.filter(o => {
+    const e = BYKEY[o.key];
+    return e && e.b === "Body" && e.g === "Cock" && e.s === "Secondary";
+  }).length;
 REG("Cock Metamorphose", {
+  // older sheets: Cock Metamorphose switched itself off with the other Clit Characteristics; it never does
+  always: {
+    sync(st) {
+      (st.chars || []).forEach(o => {
+        if (o.metaOff && BYKEY[o.key] && BYKEY[o.key].n === CM_BY) {
+          o.on = true;
+          delete o.metaOff;
+        }
+      });
+    }
+  },
+  entryUI(st) {
+    if (st.chars.some(o => BYKEY[o.key] && BYKEY[o.key].n === "Dual Set")) return "";
+    return `<div class="tiny warnline" style="margin-top:4px">Cock Metamorphose gives Dual Set (one of the four Cock Secondaries). <button class="sm" data-a="cmDual">Add Dual Set</button></div>`;
+  },
   ability: {
     cost: () => ({ AP: hasName(ST, "Amorphous Blob") || hasName(ST, "True Shapeshifter") ? 0 : 1 }),
     // "Both Clit and Cock Characteristics cannot be Active at the same time": the side not in use is switched off (marked
@@ -460,7 +495,7 @@ REG("Cock Metamorphose", {
         const e = BYKEY[o.key];
         if (!e || e.b !== "Body") return;
         const side = e.g === "Cock" || e.g === "Balls" ? "Cock" : e.g === "Clit" ? "Clit" : "";
-        if (!side) return;
+        if (!side || e.n === CM_BY) return; // it never switches itself off
         const mark = side === "Cock" ? 1 : "Clit";
         if ((side === "Clit") === cockOut) {
           if (o.on !== false) {

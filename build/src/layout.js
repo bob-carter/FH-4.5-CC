@@ -71,7 +71,7 @@ function headStats(s, sC, inline) {
     ["cloth", "Clothing"],
     ["ref", "Modifiers"]
   ];
-  const stats = `<span class="muted">${esc(mb ? mb.n : "HP")}</span>${bar(cu, mx, "hp")}<b>${cu}/${mx}</b><span class="muted">AP</span><b>${s.cur.ap}/${sC.stats.AP}</b><span class="muted">PP</span><b>${s.cur.pp}/${sC.ppMax}</b><span class="muted">Mana</span><b>${s.cur.mm}/${sC.stats.MM}</b>`;
+  const stats = `<span class="muted">${esc(mb ? mb.n : "HP")}</span>${bar(cu, mx, "hp")}<b>${cu}/${mx}</b><span class="muted">AP</span><b>${s.cur.ap}/${sC.stats.AP}</b><span class="muted">PP</span><b>${s.cur.pp}/${sC.ppMax}</b><span class="muted">Mana</span><b class="${sC.stats.MM < 0 || s.cur.mm < 0 ? "neg" : ""}"${sC.stats.MM < 0 ? ' title="Max Mana is below 0"' : ""}>${s.cur.mm}/${sC.stats.MM}</b><span class="muted">MR</span><b class="${sC.stats.MR < 0 ? "neg" : ""}" title="Mana Recovery per Post${sC.stats.MR < 0 ? ": below 0" : ""}">${sgn(sC.stats.MR)}</b>`;
   const jump = `<nav class="jump">${n ? `<a data-a="paneJump" data-k="inc" class="inc">⚔ ${n} incoming</a>` : ""}${J.map(([k, l]) => `<a data-a="paneJump" data-k="${k}">${l}</a>`).join("")}</nav>`;
   return inline ? `<span class="ph2">${stats}</span>${jump}` : `<div class="ph2">${stats}</div>${jump}`;
 }

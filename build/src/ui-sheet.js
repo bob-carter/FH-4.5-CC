@@ -321,6 +321,14 @@ function entryControls(list, i, o, e) {
     const R = REGS[e.n];
     if (R && R.entryUI) h += R.entryUI(ST, o, list, i) || "";
   }
+  // the Tentacles card (one row per Tentacle) isn't keyed by an entry: every Tentacle entry links to it
+  const tentLink =
+    !ADV[e.n] &&
+    list === "chars" &&
+    e.b === "Body" &&
+    (e.g === "Tentacle" || e.n === "Multi-Tentacled" || e.n === "Tentacle Abomination");
+  if (tentLink)
+    h += `<div style="margin-top:4px"><button class="sm alt" data-a="gotoAdv" data-tent="1">Configure in Characteristics - Advanced ▸</button></div>`;
   if (ADV[e.n])
     h += `<div style="margin-top:4px"><button class="sm alt" data-a="gotoAdv" data-i="${i}">Configure in Characteristics - Advanced ▸</button></div>`;
   else if (e.k) {
@@ -435,7 +443,10 @@ function entrySummary(e) {
     .split(/\n\s*\n/)[0]
     .replace(/\s+/g, " ")
     .trim();
-  return first.length > 320 ? first.slice(0, 320) + "…" : first;
+  const out = first.length > 320 ? first.slice(0, 320) + "…" : first;
+  // a ruling that reads the rule text a particular way (REG tipNote), stated in every tooltip and summary
+  const tn = typeof REGS !== "undefined" && REGS[e.n] && REGS[e.n].tipNote;
+  return tn ? out + " · " + tn : out;
 }
 function reqCheck(e) {
   const w = [];
@@ -608,7 +619,7 @@ function renderOwned(kind, arr) {
         return wg && wg.n !== e.n
           ? `<div class="tiny"><span class="chip" title="Set aside while ${esc(wg.via)} grants ${esc(wg.n)}">inactive: ${esc(wg.via)} (${esc(wg.n)})</span></div>`
           : "";
-      })()}${o.metaOff && o.on === false ? (o.metaOff === "Clit" ? `<div class="tiny"><span class="chip" title="Cock Metamorphose: back on when the Clit returns">inactive: Clit is a Cock</span></div>` : `<div class="tiny"><span class="chip" title="Cock Metamorphose: back on when the Cock returns">inactive: no Cock</span></div>`) : ""}${kind === "traits" && ST.id.type === "Enemy" ? chk(`${kind}.${i}.free`, o.free, "free (prerequisite)") : ""}</td>
+      })()}${o.by ? `<div class="tiny"><span class="chip">given by ${esc(o.by)}</span></div>` : ""}${o.metaOff && o.on === false ? (o.metaOff === "Clit" ? `<div class="tiny"><span class="chip" title="Cock Metamorphose: back on when the Clit returns">inactive: Clit is a Cock</span></div>` : `<div class="tiny"><span class="chip" title="Cock Metamorphose: back on when the Cock returns">inactive: no Cock</span></div>`) : ""}${kind === "traits" && ST.id.type === "Enemy" ? chk(`${kind}.${i}.free`, o.free, "free (prerequisite)") : ""}</td>
     <td class="oc-f" style="min-width:200px">${entryControls(kind, i, o, e)}</td><td class="oc-f" style="min-width:200px">${entryModChips(e, o)}<details class="more"><summary>Rule text ▾</summary><div class="entry-text">${esc(((e.d ? e.d + "\n\n" : "") + (e.x || "")).trim())}</div>${e.note ? `<div class="note">${esc(e.note)}</div>` : ""}</details>${kind === "traits" ? `<div class="small" style="margin-top:4px">${esc(entrySummary(e))}</div>` : ""}</td>
     <td class="oc-c">${chk(`${kind}.${i}.on`, o.on !== false, "")}${handChk(kind, i, o, e)}</td><td class="oc-c"><button class="sm" data-a="mvEntry" data-k="${kind}" data-i="${i}" data-d="-1">↑</button><button class="sm danger" data-a="rmEntry" data-k="${kind}" data-i="${i}">✕</button></td></tr>`;
     })

@@ -270,7 +270,7 @@ function renderS7() {
           return `<div class="card ${o.dropped ? "muted" : ""}"><div class="flex"><b>${esc(e.n)}</b>${implChip(e)}<span class="tiny muted">${esc(e.g)}${e.s ? " · " + esc(e.s) : ""}</span>${o.dropped || (o.eq && e.g === "Apparel") ? "" : `<button class="sm" data-a="dropOwn" data-i="${i}" style="margin-left:auto" data-tip="Put it on the ground at your Position (0 AP). Anyone there can pick it up.">Drop</button>`}<button class="sm danger" data-a="rmEntry" data-k="items" data-i="${i}" style="${o.dropped || (o.eq && e.g === "Apparel") ? "margin-left:auto" : ""}">Remove</button></div>
      ${e.meta ? `<div class="tiny muted">${esc(e.meta)}</div>` : ""}
      <div class="row" style="margin-top:6px"><div style="flex:2"><label>Label / notes</label>${txt(`items.${i}.label`, o.label, 'placeholder="e.g. Longsword"')}</div><div><label>Qty</label>${num(`items.${i}.qty`, o.qty || 1, "s", "min=1")}</div><div><label>Weight</label><input class="n s" value="${ip.w * (o.qty || 1)}" disabled></div>${ip.od ? `<div><label>OD</label>${num(`items.${i}.od`, o.od ?? ip.od, "s")} / ${ip.od}</div>` : ""}</div>
-     <div class="flex small" style="margin-top:6px">${o.dropped ? `<span class="warnline">Dropped</span><button class="sm" data-a="pickUp" data-i="${i}">Pick up</button>` : chk(`items.${i}.eq`, o.eq, "Equipped") + (hasHenshin(ST) ? chk(`items.${i}.formOnly`, o.formOnly, "only in this state") : "") + (regRule(ST, "mechSuit") ? chk(`items.${i}.mechOnly`, o.mechOnly, "only in this Mech Mode") : "") + (o.eq && ip.held ? (heldPartsFor(o).length ? sel(`items.${i}.slot`, heldPartsFor(o), o.slot || heldPartsFor(o)[0][0], 'style="width:auto"') : '<span class="warnline tiny">no free limb</span>') : o.eq && ip.ins ? sel(`items.${i}.slot`, ["Pussy", "Ass", "Oral"], o.slot || "Pussy", 'style="width:auto"') : "")}${itemRec(e).mode ? sonControls(i, o) : ""}<span class="tiny muted">${ip.held ? "Held" : ip.ins ? "Insertable" : "Wearable"}${ip.dn ? " · DN d" + ip.dn : ""}</span>${chk(`items.${i}.noCost`, o.noCost, "no point cost")}${itemUseBtn(o, i)}${handChk("items", i, o, e)}</div>${itemUIHTML(o, i)}
+     <div class="flex small" style="margin-top:6px">${o.dropped ? `<span class="warnline">Dropped</span><button class="sm" data-a="pickUp" data-i="${i}">Pick up</button>` : o.stored ? storedHTML(o, i) : chk(`items.${i}.eq`, o.eq, "Equipped") + (hasHenshin(ST) ? chk(`items.${i}.formOnly`, o.formOnly, "only in this state") : "") + (regRule(ST, "mechSuit") ? chk(`items.${i}.mechOnly`, o.mechOnly, "only in this Mech Mode") : "") + (o.eq && ip.held ? (heldPartsFor(o).length ? sel(`items.${i}.slot`, heldPartsFor(o), o.slot || heldPartsFor(o)[0][0], 'style="width:auto"') : '<span class="warnline tiny">no free limb</span>') : o.eq && ip.ins ? sel(`items.${i}.slot`, ["Pussy", "Ass", "Oral"], o.slot || "Pussy", 'style="width:auto"') : "")}${itemRec(e).mode ? sonControls(i, o) : ""}<span class="tiny muted">${ip.held ? "Held" : ip.ins ? "Insertable" : "Wearable"}${ip.dn ? " · DN d" + ip.dn : ""}</span>${chk(`items.${i}.noCost`, o.noCost, "no point cost")}${itemUseBtn(o, i)}${handChk("items", i, o, e)}</div>${itemUIHTML(o, i)}
      ${gemCtl(o) ? `<div style="margin-top:6px">${gemCtl(o)}</div>` : ""}
      ${entryControls("items", i, o, e)}
      <div style="margin-top:6px">${entryModChips(e, o)}</div><div class="small" style="margin-top:4px">${esc(entrySummary(e))}</div>
@@ -384,7 +384,7 @@ function itemsDashHTML() {
               : where
                 ? `<span class="tiny muted">${esc(where)}</span>`
                 : ""
-      }<span class="itctl">${itemUseBtn(o, i)}${gemCtl(o)}${ip.od ? `<label class="inline tiny" title="Object Durability">OD ${num(`items.${i}.od`, od, "xs")}<span class="muted">/${ip.od}</span></label>` : ""}${o.paIn ? `<button class="sm ${o.eq ? "primary" : ""}" data-a="paItemTog" data-id="${o.id}" title="Toggle it On or Off (1 AP in battle; one On per Power Armor piece)">${o.eq ? "On" : "Off"}</button>` : o.dropped ? `<span class="warnline tiny">dropped</span><button class="sm" data-a="pickUp" data-i="${i}">Pick up</button>` : chk(`items.${i}.eq`, o.eq, "Equip") + (o.eq && e.g === "Apparel" ? "" : `<button class="sm" data-a="dropOwn" data-i="${i}" data-tip="Put it on the ground at your Position (0 AP). Anyone there can pick it up.">Drop</button>`)}</span>${itemUIHTML(o, i)}</div>`;
+      }<span class="itctl">${itemUseBtn(o, i)}${gemCtl(o)}${ip.od ? `<label class="inline tiny" title="Object Durability">OD ${num(`items.${i}.od`, od, "xs")}<span class="muted">/${ip.od}</span></label>` : ""}${o.paIn ? `<button class="sm ${o.eq ? "primary" : ""}" data-a="paItemTog" data-id="${o.id}" title="Toggle it On or Off (1 AP in battle; one On per Power Armor piece)">${o.eq ? "On" : "Off"}</button>` : o.dropped ? `<span class="warnline tiny">dropped</span><button class="sm" data-a="pickUp" data-i="${i}">Pick up</button>` : o.stored ? storedHTML(o, i) : chk(`items.${i}.eq`, o.eq, "Equip") + (o.eq && e.g === "Apparel" ? "" : `<button class="sm" data-a="dropOwn" data-i="${i}" data-tip="Put it on the ground at your Position (0 AP). Anyone there can pick it up.">Drop</button>`)}</span>${itemUIHTML(o, i)}</div>`;
     });
   const over = C.weight > C.stats.WC;
   return `<div class="card itemsdash" data-j="items"><h4>Items <span class="r tiny ${over ? "warnline" : "muted"}">weight ${C.weight} / ${C.stats.WC}${over ? " · over capacity" : ""}</span></h4>${hostGemRow()}${rows.join("")}${pileHere()}</div>`;
@@ -397,13 +397,20 @@ function itemUseBtn(o, i) {
   const c = Object.entries(itemUseCost(R.use, o))
     .map(([k, v]) => v + " " + k)
     .join(" + ");
-  return `<button class="sm alt" data-a="useItem" data-i="${i}" ${o.eq ? "" : "disabled"} title="${esc(o.eq ? (c ? "Costs " + c : "") : "Equip it first")}">Use${c ? " (" + esc(c) + ")" : ""}</button>`;
+  return `<button class="sm alt" data-a="useItem" data-i="${i}" ${o.eq && !o.stored ? "" : "disabled"} title="${esc(o.stored ? "Take it out first" : o.eq ? (c ? "Costs " + c : "") : "Equip it first")}">Use${c ? " (" + esc(c) + ")" : ""}</button>`;
 }
 function itemUIHTML(o, i) {
   const R = REGS[(BYKEY[o.key] || {}).n];
   if (!R || typeof R.itemUI !== "function" || o.dropped) return "";
   const h = regSafe(R, "itemUI", () => R.itemUI(ST, o, i));
   return h ? `<span class="flex tiny itui">${h}</span>` : "";
+}
+// an item inside a Storage Item (Extra Storage) or a pocket (Pants, Shorts): it can't be used or equipped until taken out
+const storeOf = o =>
+  (ST.items || []).find(x => x.id === o.stored) || (ST.clothes || []).find(x => x.id === o.stored) || null;
+const storeName = c => (!c ? "storage" : c.key ? itemName(c) : c.name || "clothing");
+function storedHTML(o, i) {
+  return `<span class="warnline">Inside ${esc(storeName(storeOf(o)))}</span><button class="sm" data-a="itemOut" data-i="${i}" title="Take it out (1 AP in battle)">Take out${inBattleOf(ST) ? " (1 AP)" : ""}</button>`;
 }
 // Use: cost (with "Abilities spend their cost"), the record's effect ("by hand": only logged), then consumption (quantity or OD)
 // Item Proficiency on use: Something (proficient: again this turn for 0 AP; skill issue: double AP), Ordinary (proficient: +2 SP;
@@ -412,7 +419,7 @@ function useItem(i) {
   const o = ST.items[i],
     e = o && BYKEY[o.key],
     R = e && REGS[e.n];
-  if (!R || !R.use || !o.eq || o.dropped) return;
+  if (!R || !R.use || !o.eq || o.dropped || o.stored) return;
   const U = R.use,
     c = Object.assign({}, itemUseCost(U, o)),
     ip = ipState(ST);

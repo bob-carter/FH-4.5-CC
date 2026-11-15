@@ -1,7 +1,9 @@
-Full check: current v0.6.4.5 against bf8af7b (bf8af7b)
+Full check: current v0.6.4.6 against 8315e57 (8315e57)
 Goldens: 2429 / 2431 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
 Interactions: 26 / 26 match
-Tables: identical (461 entries)
-Rules: 398 / 398 pass
+Tables: 2 differences (461 entries)
+  TRAIT_BOOSTS : key order differs
+  TRAIT_BOOSTS Elemental Affinity: added
+Rules: 404 / 404 pass
 Files: 71 / 71 pass
-FAILED in 134 s
+FAILED in 164 s

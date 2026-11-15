@@ -406,6 +406,8 @@ REG("Jet Boots", {
 REG("Gravity Drive", {
   // grants Feather Weight whenever equipped (user ruling 2026-11-12; engine.js weightGrant)
   item: { grants: "Feather Weight" },
+  tipNote:
+    "Ruling: Feather Weight applies whenever the Gravity Drive is equipped, not only while Airborne (an owned Lead Weight is set aside meanwhile). The Gyrokinesis immunity is while Airborne.",
   immuneTest(st, o, n, b, e) {
     return !!(e && e.g === "Gyrokinesis" && st.status.some(s => s.name === "Airborne"));
   }

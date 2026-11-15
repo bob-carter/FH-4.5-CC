@@ -371,7 +371,7 @@ REG("Extra Storage", {
     );
     const inside = st.items.filter(x => x.stored === o.id);
     return (
-      `<span class="tiny muted">${inside.length ? "holds " + inside.map(itemName).join(", ") : "empty"} · max ${STORE_MAX[o.tier | 0]} W</span>` +
+      `<span class="tiny muted">${inside.length ? "holds " + inside.map(x => `${esc(itemName(x))} <button class="sm" data-a="itemOut" data-id="${x.id}" title="Take it out (1 AP in battle)">out</button>`).join(", ") : "empty"} · max ${STORE_MAX[o.tier | 0]} W</span>` +
       (L.length
         ? sel(
             `items.${i}.put`,

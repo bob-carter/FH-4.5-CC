@@ -1,7 +1,21 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.6.4.5",
+  "version": "0.6.4.6",
   "changelog": [
+    {
+      "v": "0.6.4.6",
+      "date": "2026-11-15",
+      "notes": [
+        "Cock Metamorphose no longer switches itself off with the other Clit Characteristics (sheets where it had are fixed on load). It automatically gives Dual Set, which counts as one of the four Cock Secondaries (a warning when they are full), is off while the Clit is out, and is removed with Cock Metamorphose.",
+        "Elemental Affinity gives its chosen Elemental: pick the Pure or Corrupted version on its row (ruling); its bonuses apply to both versions. The Elemental shows under Granted by Characteristics and in the Imbue list.",
+        "Extra Storage: items can be taken out (1 AP in battle, ruling), from the bag's row or the item's own card. An item inside shows \"Inside …\" instead of Equipped and can't be used until taken out.",
+        "Gravity Drive: its tooltip and summary say the ruling: Feather Weight whenever equipped, not only while Airborne.",
+        "Tentacle Characteristics (Mains, Secondaries, Multi-Tentacled, Tentacle Abomination) get a \"Configure in Characteristics - Advanced\" button that goes to the Tentacles card.",
+        "Stunning Style can be put on Armor Pieces (\"Requires Any Clothing\"); the style's CD factor applies on top of the Weight's CD.",
+        "MR shows next to Mana in the header; MR and Max Mana turn red below 0. Adding a Characteristic or Trait that takes either below 0 asks: Keep it or Undo.",
+        "Section 10 has a Readable view next to the Importable Text Sheet: the computed Raw Sheet printout from before v0.5.30.0, for reading or manual play (Copy and Download .txt follow the view)."
+      ]
+    },
     {
       "v": "0.6.4.5",
       "date": "2026-11-15",

@@ -1053,11 +1053,15 @@ const FILE_ACT = {
   pasteSheet() {
     ACT.importOpen();
   },
+  sheetView(el) {
+    ST.ui.sheetView = el.dataset.v === "read" ? "read" : "text";
+    commit();
+  },
   copySheet() {
-    const t = textSheet(ST);
+    const t = sheetViewText();
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject())
       .then(
-        () => log("Text Sheet copied", ""),
+        () => log(sheetView() === "read" ? "Readable sheet copied" : "Text Sheet copied", ""),
         () => {
           const ta = $("#rawOut");
           ta.select();
@@ -1067,7 +1071,7 @@ const FILE_ACT = {
       .finally(() => commit());
   },
   dlSheet() {
-    download(fileBase(ST) + ".txt", textSheet(ST), "text/plain");
+    download(fileBase(ST) + (sheetView() === "read" ? " (readable)" : "") + ".txt", sheetViewText(), "text/plain");
   }
 };
 
