@@ -1481,6 +1481,7 @@ const ENC_ACT = {
       }
       // armor Damage Negation and the Damage Negation stat (Natural Armor, Scaly Defense): Physical Attacks only; not Armor Piercing / Fulgur
       let armored = !!(shielded && shielded.armored);
+      const dPre = d; // the damage before armor: each other body part of a Dense hit meets its own armor (multiParts below)
       if ((p.type === "ATT" || p.type === "SPELL") && !p.textSpell && !p.apb && !shielded && d > 0) {
         const cp = p.armorAt || armorTarget(ST, part, p.armorPart);
         HIT_FROM = p;
@@ -1550,11 +1551,30 @@ const ENC_ACT = {
       }
       msg += heldTargetDrop(ST, part);
       if (d > 0 && regRule(ST, "adaptive")) ST.cur.adaptPart = part;
+      // every other body part takes the same damage; one whose clothing sections are all Armored (Main Body: Chest and Stomach)
+      // is protected like any Attack on Armor: the piece takes it, the body part a quarter (user ruling 2026-11-15)
       (p.multiParts || [])
         .filter(x => x !== part && C.parts.some(q => q.n === x))
         .forEach(x => {
-          ST.hp[x] = Math.max(0, C.hpOf(x) - d);
-          msg += " · " + x + " −" + d + " HP";
+          let dx = armored ? dPre : d;
+          const cpx =
+            (p.type === "ATT" || p.type === "SPELL") && !p.textSpell && !p.apb && dPre > 0
+              ? armorTarget(ST, x, null)
+              : null;
+          if (cpx) {
+            HIT_FROM = p;
+            try {
+              const h = armorHit(p, cpx, dPre);
+              if (h) {
+                msg += " · " + h.txt + " · " + x + " takes ¼ through the armor";
+                dx = h.body;
+              }
+            } finally {
+              HIT_FROM = null;
+            }
+          }
+          ST.hp[x] = Math.max(0, C.hpOf(x) - dx);
+          msg += " · " + x + " −" + dx + " HP";
         });
       if (p.dense) msg += denseItems(p, d);
       if (p.trueDmg) {
