@@ -1077,7 +1077,9 @@ function sendIncoming(info) {
     if (
       ["ATT", "GRA", "LEW", "VIO"].includes(type) &&
       !info.ts &&
-      !(info.imb && info.imb.length) &&
+      // Magic, Elemental: an imbued Physical Attack bypasses Physical immunity "unless the Target also has Immunity to the
+      // Elementals being Imbued" (Incorporeal: Terra)
+      !(info.imb && info.imb.some(n => !immuneTo(t, n.split(":")[0].trim()))) &&
       fxFlag(t, "immunePhys")
     ) {
       immune.push(tabName(t));

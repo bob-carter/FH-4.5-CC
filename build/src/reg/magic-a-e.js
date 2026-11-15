@@ -133,7 +133,11 @@ const armKinds = () =>
     ["W2", "Weapon (two-handed)"],
     ["S", "Shield"],
     ["A", "Ammo (6)"]
-  ].concat(["Sinful", "Lewd", "Fallen"].includes(C.stage) ? [["P", "Pacification Equipment"]] : []);
+  ].concat(
+    STAGE_ORDER.indexOf(C.stage) >= STAGE_ORDER.indexOf("Sinful") || ST.id.type === "Enemy"
+      ? [["P", "Pacification Equipment"]]
+      : []
+  ); // "Corruption Stage: Sinful Or Higher"
 const armPEs = () => E.filter(e => e.b === "Item" && e.g === "Pacification Equipment").map(e => [e.key, e.n]);
 REG("Armory Creation", {
   rollUI(st, o, rtype, ts) {
@@ -509,7 +513,8 @@ REG("Copycat", {
   ability: {
     cost: { AP: 1 },
     ui: () => {
-      const L = copyTraitOptions("Magic");
+      // "as long as they qualify for its prerequisites" (reqCheck: requirements, incompatibilities, Corruption Stage)
+      const L = copyTraitOptions("Magic").filter(([k]) => !reqCheck(BYKEY[k]).length);
       return L.length
         ? sel("", L, "", 'class="abil-in" data-in="k" style="width:auto"')
         : '<span class="tiny muted">no Magic Traits seen</span>';

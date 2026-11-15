@@ -228,6 +228,7 @@ REG("Magic Devour", {
         hasName(ST, "Elemental Resistance") ||
         hasName(ST, "Elemental Absorption") ||
         hasName(ST, "Elemental Affinity") ||
+        hasName(ST, "Elemental Imbalance") ||
         hasName(ST, "Magic Resistant")),
     when: p => p.type === "SPELL" || !!p.textSpell,
     label: "Magic Devour",
@@ -753,6 +754,16 @@ const paPicked = st => {
 };
 REG("Phantom Armor", {
   order: 20,
+  // "Removing Any Phantom Armor Pieces will permanently Destroy it. This also applies if the Phantom Armor Piece has its CD
+  // reduced to Zero."
+  always: {
+    sync(st) {
+      const gone = (st.clothes || []).filter(
+        c => c.phantom && (c.eq === false || Object.keys(c.parts || {}).every(p => (c.parts[p].cd | 0) <= 0))
+      );
+      if (gone.length) st.clothes = st.clothes.filter(c => !gone.includes(c));
+    }
+  },
   rollUI(st, o, rtype, ts) {
     if (!ts || ts.name !== "Phantom Armor") return "";
     const P = st.roll.paParts || {};
@@ -771,6 +782,7 @@ REG("Phantom Armor", {
       t.clothes.push({
         id: uid(),
         name: "Phantom Armor (" + part + ")",
+        phantom: 1,
         layer: "Armor",
         style: "",
         w: 0,

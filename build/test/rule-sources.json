@@ -13403,5 +13403,385 @@
    "b": "Magic",
    "q": "Anything upgraded with Elemental Absorption will have its protection somewhat degraded, its ability to Replenish HP and Mana Negated. All Elemental Imbuded Damage will be Quartered (Rounded Down) instead of Absorbed."
   }
+ ],
+ "m2.overcharged": [
+  {
+   "b": "Magic",
+   "q": "If a Combat Spell gets a number within the Top Twenty Percent of their Dice, the Spell will Multiply Spell Damage by 1.5 (Rounded Up)."
+  }
+ ],
+ "m2.doubleCast": [
+  {
+   "b": "Magic",
+   "q": "The Character is quite the Spellslinger. Every Successful Spell Offensive Roll will allow them to perform an Additional Spell Offensive Roll for Zero Action on their Next Turn."
+  },
+  {
+   "b": "Magic",
+   "q": "All Additional Spell Offensive Rolls earned from Double Cast cannot be used to activate the Trait again."
+  }
+ ],
+ "m2.apCosts": [
+  {
+   "b": "Magic",
+   "q": "AOE Spells Cost 1 AP."
+  },
+  {
+   "b": "Magic",
+   "q": "Omni Spells Cost 3 AP."
+  }
+ ],
+ "m2.rapidFire": [
+  {
+   "b": "Magic",
+   "q": "Two Rapid Single-Target Combat Spells can be Cast back to back for 1 AP."
+  }
+ ],
+ "m2.careful": [
+  {
+   "b": "Magic",
+   "q": "AOE and Omni Damaging Energy Blasts and Spells will not Target Allies as long as an Opponent is not Currently Binding or Penetrating them."
+  }
+ ],
+ "m2.fatigue": [
+  {
+   "b": "Magic",
+   "q": "A strange pressure emanates from them, causing all Near Opponents to exhaust their strength quicker than usual. Before every Spell, the Opponent must make a Resistance Roll of 50 Or Greater. A Failed Roll will force the Opponent to spend Double the Mana required for their Spell."
+  },
+  {
+   "b": "Magic",
+   "q": "Has a Chance to inflict Stunted."
+  }
+ ],
+ "m2.sharing": [
+  {
+   "b": "Magic",
+   "q": "The Character can transfer their Mana to another Near Ally. This can be done for Any Amount."
+  }
+ ],
+ "m2.manaAura": [
+  {
+   "b": "Magic",
+   "q": "The Character can continuously transfer their Mana to All Near Allies. Each Near Ally will receive a set amount of Mana at the End of their Post. They are free to customize how much Mana each Ally receives. No Mana is spent if there are no Near Allies."
+  }
+ ],
+ "m2.cocoon": [
+  {
+   "b": "Magic",
+   "q": "A thin mist of Mana permeates their whole body, Nullifying All Damage to Themselves and Any Items on their person. The protection Mana Cocoon provides even prevents All Physical Status Effects."
+  },
+  {
+   "b": "Magic",
+   "q": "Any Damage taken will instead Deplete Mana. This can be taken from both their MM or from Any Items that have Mana Stored within them. Below is the Formula for the Amount of Mana Depleted:"
+  },
+  {
+   "b": "Magic",
+   "q": "If the Amount of Mana Depleted exceeds their Mana, they will take Damage and have their remaining Mana reduced to Zero."
+  }
+ ],
+ "m2.loan": [
+  {
+   "b": "Magic",
+   "q": "Tap into the Ley Lines of the Earth itself to temporarily offset your Mana Cost. A Character can choose to either partly or completely fund anything that requires Mana in this manner. The Max Amount of Mana a Character can borrow is 10000. This can be paid off anytime they desire, both as one lump sum or in periodic intervals."
+  },
+  {
+   "b": "Magic",
+   "q": "Although the ceiling for borrowing is high, it is advisable to pay off your Mana Loan as soon as possible. The Longer you are in debt, the More Penalties you will accumulate upon yourself."
+  },
+  {
+   "b": "Magic",
+   "q": "After 10 Turns | Half (Rounded Down) of MR gained is redirected to pay off Mana Loan."
+  },
+  {
+   "b": "Magic",
+   "q": "After 20 Turns | All of MR gained is redirected to pay off Mana Loan."
+  },
+  {
+   "b": "Magic",
+   "q": "After 30 Turns | Take True Damage Equivalent of 5% (Rounded Down) of Max HP to Main Body per Turn."
+  },
+  {
+   "b": "Magic",
+   "q": "After 50 Turns | The ability to use anything that Requires Mana is Disabled."
+  }
+ ],
+ "m2.devour": [
+  {
+   "b": "Magic",
+   "q": "The Character can Consume Spells to Restore Mana or Recover HP. The following can Trigger Magic Devour:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Mana Barrier"
+  },
+  {
+   "b": "Magic",
+   "q": "How much Mana or HP they Recover is Determined by whether the Spell is a Combat Spell or Magic Trait Spell. The Total Amount Earned can be given freely split between MM and HP. Any HP Recovered can be split and shared between any of their Body Parts."
+  },
+  {
+   "b": "Magic",
+   "q": "Important Note; if the Combat Spell is Imbued with a Corrupted Elemental, the Damage Potential of the Spell is used instead for the Formula."
+  },
+  {
+   "b": "Magic",
+   "q": "Combat Spell Damage Or Damage Potential ÷ 2 = Mana Or HP Recovered (Rounded Down)"
+  },
+  {
+   "b": "Magic",
+   "q": "Spell Cost ÷ 2 = Mana Or HP Recovered (Rounded Down)"
+  }
+ ],
+ "m2.antiMagic": [
+  {
+   "b": "Magic",
+   "q": "Bestows immunity to all Magic. This includes helpful Magic from Allies. Additionally, as long as this Spell is Active, everyone under its effects cannot Cast or Maintain Any Spells except for Anti-Magic. Can Cancel Sustained Spells."
+  },
+  {
+   "b": "Magic",
+   "q": "Does not bestow Immunity to the following Magic:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Energy Blast"
+  }
+ ],
+ "m2.incorporeal": [
+  {
+   "b": "Magic",
+   "q": "Bestows immunity to Anything Physical, making them untouchable. Only Magic and Imbued Actions can affect them. Additionally, as long as this Spell is Active, everyone under its effect cannot use Anything Physical."
+  },
+  {
+   "b": "Magic",
+   "q": "Bestows Immunity to the following Magic:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Terra"
+  }
+ ],
+ "m2.shiftPhase": [
+  {
+   "b": "Magic",
+   "q": "Characters can grant themselves either Immunity to Spells or Physical depending on which Mode is Activated. Both cannot be Active at the same time. Switching Modes can only be done Once per Turn."
+  }
+ ],
+ "m2.armory": [
+  {
+   "b": "Magic",
+   "q": "This allows a Character to materialize One Weapon, Shield, Ammo, or Pacification Equipment into the Inventory of Every Character Targeted with this Spell. Everything can be Automatically Equipped upon being Materialized."
+  },
+  {
+   "b": "Magic",
+   "q": "All Materialized Items are considered Unique and have a Feathery Weight. Although convenient, they are unstable. Materialized Items, regardless of what it is, when Dropped, Unequipped, or Destroyed will permanently disappear."
+  },
+  {
+   "b": "Magic",
+   "q": "Materialized Weapons follow the same rules for Handedness, Effective Distance, and Era that Physical Weapons do. There are, however, a few key differences between them and their more solid version."
+  },
+  {
+   "b": "Magic",
+   "q": "The Extra Physical Damage Bonuses they give are Determined by the Spell Tier. All Weapons have 1 OD. This Damage is Doubled if the Character has Prodigious Spellslinger."
+  },
+  {
+   "b": "Magic",
+   "q": "Minor | +8 | +16"
+  },
+  {
+   "b": "Magic",
+   "q": "Moderate | +16 | +32"
+  },
+  {
+   "b": "Magic",
+   "q": "Major | +32 | +64"
+  },
+  {
+   "b": "Magic",
+   "q": "Monumental | +64 | +128"
+  },
+  {
+   "b": "Magic",
+   "q": "Magnificent | +128 | +256"
+  },
+  {
+   "b": "Magic",
+   "q": "Materialized Shields follow the same rules as a Physical Shield with a few differences."
+  },
+  {
+   "b": "Magic",
+   "q": "The Amount of OD granted to a Shield is Determined by the Spell Tier. OD is Doubled if the Character has Prodigious Spellslinger."
+  },
+  {
+   "b": "Magic",
+   "q": "Minor | 32"
+  },
+  {
+   "b": "Magic",
+   "q": "Moderate | 64"
+  },
+  {
+   "b": "Magic",
+   "q": "Major | 128"
+  },
+  {
+   "b": "Magic",
+   "q": "Monumental | 256"
+  },
+  {
+   "b": "Magic",
+   "q": "Magnificent | 512"
+  },
+  {
+   "b": "Magic",
+   "q": "Negating Damage works differently than Physical Shields and uses a Different Formula."
+  },
+  {
+   "b": "Magic",
+   "q": "Max Shield OD ÷ 4 = Damage Negation Dice Size (Rounded Down)"
+  },
+  {
+   "b": "Magic",
+   "q": "Minor | 8"
+  },
+  {
+   "b": "Magic",
+   "q": "Moderate | 16"
+  },
+  {
+   "b": "Magic",
+   "q": "Major | 32"
+  },
+  {
+   "b": "Magic",
+   "q": "Monumental | 64"
+  },
+  {
+   "b": "Magic",
+   "q": "Magnificent | 128"
+  },
+  {
+   "b": "Magic",
+   "q": "A Single Cast can create 6 Materialized Ammo. Only its Era can be chosen. Once a Materialized Ammo has been used, it is Permanently Destroyed. The Amount of EPD Any Piece of Ammo can inflict is Determined by the Spell Tier. Damage is Doubled if the Character has Prodigious Spellslinger."
+  },
+  {
+   "b": "Magic",
+   "q": "Minor | +4"
+  },
+  {
+   "b": "Magic",
+   "q": "Moderate | +8"
+  },
+  {
+   "b": "Magic",
+   "q": "Major | +16"
+  },
+  {
+   "b": "Magic",
+   "q": "Monumental | +32"
+  },
+  {
+   "b": "Magic",
+   "q": "Magnificent | +64"
+  },
+  {
+   "b": "Magic",
+   "q": "The Weight Tier of the Original Determines the Spell Tier needed to materialize it. All Pacification Equipment have 1 OD."
+  },
+  {
+   "b": "Magic",
+   "q": "Feathery | None: 0 Mana Needed"
+  },
+  {
+   "b": "Magic",
+   "q": "Light | Minor"
+  },
+  {
+   "b": "Magic",
+   "q": "Medium | Moderate"
+  },
+  {
+   "b": "Magic",
+   "q": "Heavy | Major"
+  },
+  {
+   "b": "Magic",
+   "q": "Cumbersome | Monumental"
+  },
+  {
+   "b": "Magic",
+   "q": "Leaden | Magnificent"
+  }
+ ],
+ "m2.phantom": [
+  {
+   "b": "Magic",
+   "q": "The Character can manifest Unique Armor Pieces to protect themselves or their Allies. Phantom Armor Pieces are Equipped immediately upon being manifested into the world. The Caster can choose how many Phantom Armor Pieces are created and where they are Equipped. All Phantom Armor Pieces have Feathery Weight, but their CD and Damage Negation Dice Size is Determined by the Same Formula as Physical Armor Pieces."
+  },
+  {
+   "b": "Magic",
+   "q": "Max Total Armor CD ÷ 4 = Damage Negation Dice Size (Rounded Down)"
+  },
+  {
+   "b": "Magic",
+   "q": "Minor | 16 | 4"
+  },
+  {
+   "b": "Magic",
+   "q": "Moderate | 24 | 6"
+  },
+  {
+   "b": "Magic",
+   "q": "Major | 32 | 8"
+  },
+  {
+   "b": "Magic",
+   "q": "Monumental | 40 | 10"
+  },
+  {
+   "b": "Magic",
+   "q": "Magnificent | 48 | 12"
+  },
+  {
+   "b": "Magic",
+   "q": "The Mana Cost for Casting increases depending on how many Phantom Armor Pieces are being created in a Single Cast. The Formula is for the Cost is the following:"
+  },
+  {
+   "b": "Magic",
+   "q": "Spell Cost x Number of Phantom Armor Pieces Made = Mana Cost"
+  },
+  {
+   "b": "Magic",
+   "q": "Removing Any Phantom Armor Pieces will permanently Destroy it. This also applies if the Phantom Armor Piece has its CD reduced to Zero."
+  }
+ ],
+ "m2.copycat": [
+  {
+   "b": "Magic",
+   "q": "Once a Magic Trait has been swapped out, it can no longer be used. If they want to use any previously Copied Magic Traits, they would need to be Copied again from another Character."
+  }
+ ],
+ "m2.mimicry": [
+  {
+   "b": "Magic",
+   "q": "Can repeat the Last Spell used by an Opponent or Ally. The Roll for the Spell will be Determined by the Number the Opponent had Previously Rolled for their Spell."
+  }
+ ],
+ "m2.chargeParty": [
+  {
+   "b": "Magic",
+   "q": "Allow Characters to use Charge to increase the Next Energy Blast or Combat Spell of One Group of Allies."
+  }
+ ],
+ "m2.runeTrap": [
+  {
+   "b": "Magic",
+   "q": "A Caster can create a magical explosion underneath the feet of any unfortunate Opponent who steps on it, Targeting their All Legs and Main Body. This Trap is placed at their Position and can be triggered in Two Ways."
+  },
+  {
+   "b": "Magic",
+   "q": "- An Opponent approaches them and becomes Near."
+  },
+  {
+   "b": "Magic",
+   "q": "When entering or leaving a Position with a Trap, the Opponent must make a Successful Evasion Roll against the Original Attack Roll of the Trap to avoid triggering it. Once it has been triggered, the Trap will disappear. Any Trap placed will be given its own Position to keep track of it."
+  }
  ]
 }

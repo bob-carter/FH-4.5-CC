@@ -1150,8 +1150,8 @@ REG("Incorporeal", {
   spellFx: () => ({
     dis: ROLLSETS.PHYS,
     flags: { immunePhys: 1 },
-    immune: ["Sonic Boom", "Earthquake"],
-    note: "Immune to Physical actions, Sonic Boom and Earthquake; can't use Physical actions"
+    immune: ["Sonic Boom", "Earthquake", "Terra"],
+    note: "Immune to Physical actions, Sonic Boom, Earthquake and Terra; can't use Physical actions"
   })
 });
 REG("Independence", {
