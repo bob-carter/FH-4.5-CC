@@ -88,7 +88,17 @@ const AUTO_INFO = [
         "Automatic reactions",
         "Reactions the rules make automatic take an incoming roll as it arrives (Wall)."
       ],
-      ["openOnIncoming", "Open the Actions and Reactions", "The Actions and Reactions opens when a roll arrives."]
+      ["openOnIncoming", "Open the Actions and Reactions", "The Actions and Reactions opens when a roll arrives."],
+      [
+        "armorSpread",
+        "Armor section hit on the other body parts",
+        "In a hit that strikes several body parts at once (Dense, Rune Trap …), the armor section each fully Armored body part other than the targeted one takes it on (Main Body: Chest or Stomach; a limb: Upper or Lower).",
+        [
+          ["lowCD", "The section with the lowest current CD"],
+          ["lowDN", "The section with the lowest Damage Negation die"],
+          ["first", "The first section (Chest, Upper Arm, Upper Leg)"]
+        ]
+      ]
     ]
   ],
   [
@@ -174,16 +184,17 @@ const AUTO_INFO = [
   ]
 ];
 const AUTO = {};
-AUTO_INFO.forEach(([, L]) => L.forEach(([k]) => (AUTO[k] = true)));
+AUTO_INFO.forEach(([, L]) => L.forEach(([k, , , opts]) => (AUTO[k] = opts ? opts[0][0] : true)));
 AUTO.orgasmAuto = false;
 AUTO.dnAuto = false;
 AUTO.peOffer = false;
 AUTO.corrTrack = false; // opt-in
+AUTO.armorSpread = "lowCD"; // a choice, not a switch (armorSpreadPick)
 const auto = k => AUTO[k] !== false;
 function openAutoSettings() {
   $("#modal").innerHTML =
     `<div class="box autoset" style="max-width:640px"><h3 style="margin-top:0">Automation settings</h3><p class="small muted">Turn off anything you'd rather track by hand. These apply to every character in this browser.</p>
-  ${AUTO_INFO.map(([g, L]) => `<h4 style="margin:12px 0 4px">${esc(g)}</h4>${L.map(([k, l, d]) => `<label class="autorow"><input type="checkbox" data-a="autoSet" data-ev="change" data-k="${k}" ${auto(k) ? "checked" : ""}><span><b>${esc(l)}</b><br><span class="small muted">${esc(d)}</span></span></label>`).join("")}`).join("")}
+  ${AUTO_INFO.map(([g, L]) => `<h4 style="margin:12px 0 4px">${esc(g)}</h4>${L.map(([k, l, d, opts]) => (opts ? `<div class="autorow"><span><b>${esc(l)}</b><br><span class="small muted">${esc(d)}</span><br><select data-a="autoPick" data-ev="change" data-k="${k}" style="width:auto;margin-top:4px">${opts.map(([v, t]) => `<option value="${v}" ${AUTO[k] === v ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></span></div>` : `<label class="autorow"><input type="checkbox" data-a="autoSet" data-ev="change" data-k="${k}" ${auto(k) ? "checked" : ""}><span><b>${esc(l)}</b><br><span class="small muted">${esc(d)}</span></span></label>`)).join("")}`).join("")}
   <div class="flex" style="margin-top:14px"><button class="sm" data-a="autoAll" data-v="1">Turn all on</button><button class="sm" data-a="autoAll" data-v="0">Turn all off</button><button class="primary" data-a="closeModal" style="margin-left:auto">Done</button></div></div>`;
   $("#modal").hidden = false;
 }
@@ -584,9 +595,14 @@ const ABIL_ACT = {
     persist();
     render();
   },
+  autoPick(el) {
+    AUTO[el.dataset.k] = el.value;
+    persist();
+    render();
+  },
   autoAll(el) {
     const v = el.dataset.v === "1";
-    for (const k in AUTO) AUTO[k] = v;
+    for (const k in AUTO) if (typeof AUTO[k] === "boolean") AUTO[k] = v; // drop-downs keep their choice
     persist();
     render();
     openAutoSettings();

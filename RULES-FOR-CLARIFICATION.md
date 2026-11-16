@@ -86,6 +86,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Ruling |
 |---|---|
+| Dense: which armor section | In a hit on several body parts, each other fully Armored body part takes it on the section with the lower current CD by default; an Automation setting picks the lowest Damage Negation die or the first section instead. 2026-11-16. |
 | Dense and Armor | In a Dense hit, a body part is protected only if both / all its clothing sections are Armored (Main Body: Chest and Stomach): the Armor takes the hit and the body part a quarter, as with any Attack on Armor. 2026-11-15. |
 | Dense (Spell Mode) and Clothing | Armor Pieces aren't Equipped Items for Dense; a Dense cast aimed at Clothing hits every outermost layer of clothing, Armor included. 2026-11-15. |
 | Defense Shatter: "ID" | The ID of Shields and Armor Pieces means their OD / CD: Defense Shatter takes a targeted Shield to 0 OD and Armor Piece to 0 CD. 2026-11-15. |

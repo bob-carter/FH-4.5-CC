@@ -1,7 +1,7 @@
-Full check: current v0.6.4.15 against e0661f1 (e0661f1)
+Full check: current v0.6.4.15 against 5add9c4 (5add9c4)
 Goldens: 2429 / 2431 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
 Interactions: 26 / 26 match
 Tables: identical (462 entries)
-Rules: 476 / 476 pass
+Rules: 477 / 477 pass
 Files: 71 / 71 pass
-FAILED in 169 s
+FAILED in 170 s

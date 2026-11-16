@@ -678,6 +678,22 @@ function armorTarget(st, part, pick) {
   const L = ARMOR_COVER[part];
   return L.includes(pick) ? pick : L[0];
 }
+// the armor section the other body parts of a multi-part hit (Dense …) land on (user ruling 2026-11-16): by the Automation setting
+// armorSpread, the lowest current CD (default), the lowest Damage Negation die (ties: the lower CD), or the first section
+function armorSpreadPick(st, part, p) {
+  if (!armorCovers(st, part)) return null;
+  const L = ARMOR_COVER[part],
+    m = AUTO.armorSpread || "lowCD";
+  if (m === "first" || L.length < 2) return L[0];
+  const cd = cp => effCd(armorAt(st, cp), cp),
+    key = cp => (m === "lowDN" ? [armorDie(st, cp, p), cd(cp)] : [cd(cp)]);
+  return L.reduce((a, b) => {
+    const ka = key(a),
+      kb = key(b);
+    for (let i = 0; i < ka.length; i++) if (kb[i] !== ka[i]) return kb[i] < ka[i] ? b : a;
+    return a;
+  });
+}
 // the body part a clothing part sits on
 function clothBody(st, cp) {
   const c = computeFor(st),
@@ -1559,7 +1575,7 @@ const ENC_ACT = {
           let dx = armored ? dPre : d;
           const cpx =
             (p.type === "ATT" || p.type === "SPELL") && !p.textSpell && !p.apb && dPre > 0
-              ? armorTarget(ST, x, null)
+              ? armorSpreadPick(ST, x, p)
               : null;
           if (cpx) {
             HIT_FROM = p;
