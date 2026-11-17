@@ -1,7 +1,8 @@
-Full check: current v0.6.4.15 against 5add9c4 (5add9c4)
+Full check: current v0.6.4.16 against ab1e4d3 (ab1e4d3)
 Goldens: 2429 / 2431 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
-Interactions: 26 / 26 match
+Interactions: 25 / 26 match
+  body rules: rolls state log, turn state log
 Tables: identical (462 entries)
-Rules: 477 / 477 pass
+Rules: 481 / 481 pass
 Files: 71 / 71 pass
-FAILED in 170 s
+FAILED in 169 s

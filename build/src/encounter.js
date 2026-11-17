@@ -659,9 +659,13 @@ const armorCovers = (st, part) =>
   (ARMOR_COVER[part] || []).length > 0 &&
   ARMOR_COVER[part].every(cp => armorPieces(st).some(c => c.parts[cp] && effCd(c, cp) > 0));
 const armorAt = (st, cp) => armorPieces(st).find(c => c.parts[cp] && effCd(c, cp) > 0) || null;
+// Transformative Mech Suit in Full Mech: the Integrated Armor's die and Reactive Armor Plating's (the Damage Negation stat) are one
+// combined die, and it negates Armor Piercing Blow too (Soul, Reactive Armor Plating)
+const mechComb = st => regRule(st, "mechSuit") && mechFull(st);
 function armorDie(st, cp, p) {
   if (!armorAt(st, cp)) return 0;
   let d = fl(armorTotal(st) / 4);
+  if (mechComb(st)) d += computeFor(st).stats.DNEG | 0;
   if (REG_N) d = regReduce("armorDN", st, d, cp, p);
   return Math.max(0, d | 0);
 }
@@ -739,7 +743,7 @@ function dnPlan(p) {
     !auto("recvMods") ||
     !["ATT", "SPELL"].includes(p.type) ||
     p.textSpell ||
-    p.apb ||
+    (p.apb && !mechComb(ST)) ||
     p.ignoreDN ||
     (p.imbue || []).some(n => /^Fulgur/.test(n)) ||
     !((p.dmg | 0) > 0)
@@ -767,12 +771,16 @@ function dnPlan(p) {
   }
   const part = C.parts.some(x => x.n === p.part) ? p.part : "Main Body";
   cp = cp || armorTarget(ST, part, p.armorPart);
+  let comb = false;
   if (cp) {
     const n = armorDie(ST, cp, p);
-    if (n) L.push({ k: "armor", n, label: "armor" });
+    if (n) {
+      comb = mechComb(ST);
+      L.push({ k: "armor", n, label: comb ? "Integrated Armor + Reactive Armor Plating" : "armor" });
+    }
   }
-  const sd = C.stats.DNEG | 0;
-  if (sd) L.push({ k: "nat", n: sd, label: "Damage Negation stat" });
+  const sd = (C.stats.DNEG | 0) * mechNitroX(ST, p);
+  if (sd && !comb && !p.apb) L.push({ k: "nat", n: sd, label: "Damage Negation stat" });
   return L;
 }
 // the incoming card: the button (setting off), or what was rolled
@@ -789,15 +797,18 @@ function armorHit(p, cp, d) {
   if (!c) return null;
   if (p.shatter) return { txt: shatterArmor(c, [cp]), body: fl(d / 4) }; // Defense Shatter: the piece to 0 CD, regardless of SP
   let n = 0,
-    txt = "";
+    txt = "",
+    comb = false;
   if (!p.ignoreDN && !(p.imbue || []).some(x => /^Fulgur/.test(x)) && auto("recvMods") && d > 0) {
     const ad = armorDie(ST, cp, p),
       fx = DN_MODE === "rolled" && !(DN_VALS && DN_VALS.armor != null) ? 0 : paDN(ST, c); // Power Armor: the battery's flat bonus
     if (ad && dnOn()) {
       n = Math.min(d, dnRoll("armor", ad) + fx);
       dnNote("armor", n);
+      comb = mechComb(ST);
       txt =
-        "Armor Damage Negation (d" +
+        (comb ? "Integrated Armor + Reactive Armor Plating" : "Armor") +
+        " Damage Negation (d" +
         ad +
         (fx ? " + " + fx + " battery" : "") +
         dnTag("armor") +
@@ -820,7 +831,7 @@ function armorHit(p, cp, d) {
         o.od = Math.max(0, od - a);
         txt += " · " + itemName(o) + " (integrated) OD " + od + "→" + o.od;
       });
-  return { txt, body: absorbed ? 0 : fl(a / 4) };
+  return { txt, body: absorbed ? 0 : fl(a / 4), comb };
 }
 // the Damage Negation stat (Natural Armor …): Attacks and Combat Spells
 function natDN(p, d) {
@@ -835,7 +846,7 @@ function natDN(p, d) {
     !dnOn()
   )
     return { d, txt: "" };
-  const sd = C.stats.DNEG | 0;
+  const sd = (C.stats.DNEG | 0) * mechNitroX(ST, p);
   if (!sd) return { d, txt: "" };
   const n = dnRoll("nat", sd),
     used = Math.min(n, d);
@@ -1498,7 +1509,8 @@ const ENC_ACT = {
       // armor Damage Negation and the Damage Negation stat (Natural Armor, Scaly Defense): Physical Attacks only; not Armor Piercing / Fulgur
       let armored = !!(shielded && shielded.armored);
       const dPre = d; // the damage before armor: each other body part of a Dense hit meets its own armor (multiParts below)
-      if ((p.type === "ATT" || p.type === "SPELL") && !p.textSpell && !p.apb && !shielded && d > 0) {
+      let comb = false;
+      if ((p.type === "ATT" || p.type === "SPELL") && !p.textSpell && (!p.apb || mechComb(ST)) && !shielded && d > 0) {
         const cp = p.armorAt || armorTarget(ST, part, p.armorPart);
         HIT_FROM = p;
         let h;
@@ -1509,11 +1521,12 @@ const ENC_ACT = {
         }
         if (h) {
           armored = true;
+          comb = !!h.comb;
           msg += h.txt + " · " + part + " takes ¼ through the armor · ";
           d = h.body;
         }
       }
-      {
+      if (!comb) {
         const n = natDN(p, d);
         d = n.d;
         msg += n.txt;
@@ -1574,7 +1587,7 @@ const ENC_ACT = {
         .forEach(x => {
           let dx = armored ? dPre : d;
           const cpx =
-            (p.type === "ATT" || p.type === "SPELL") && !p.textSpell && !p.apb && dPre > 0
+            (p.type === "ATT" || p.type === "SPELL") && !p.textSpell && (!p.apb || mechComb(ST)) && dPre > 0
               ? armorSpreadPick(ST, x, p)
               : null;
           if (cpx) {

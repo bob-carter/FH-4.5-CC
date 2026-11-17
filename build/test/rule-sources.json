@@ -13869,5 +13869,49 @@
    "b": "Soul",
    "q": "Completely engulf them. Target All Body Parts and Equipped Items with a Single Spell."
   }
+ ],
+ "mech.armor": [
+  {
+   "b": "Soul",
+   "q": "Requires Cybernetics. Prevents Armor Pieces from being Equipped."
+  },
+  {
+   "b": "Soul",
+   "q": "This defense can be increased further by Integrating Armor Pieces into themselves. Their protection will only be Enabled in Full Mech Mode, enhancing defenses by combining the Damage Negation Dice of the Armor Pieces with the one gained from their Reactive Armor Plating and allowing it to Negate Armor Piercing Blow."
+  },
+  {
+   "b": "Soul",
+   "q": "Weight of Armor Pieces will only affect them in Full Mech Mode. Power Armor Pieces cannot be Integrated."
+  }
+ ],
+ "mech.noMana": [
+  {
+   "b": "Soul",
+   "q": "The true potential of all Physical Traits are unlocked in exchange for being incapable of spending Mana. This includes the use of Spells, Mana Barrier, Repairing Chastity Barrier, Repairing Items, Removing Curses and any Traits or Characteristics that require Mana."
+  },
+  {
+   "b": "Soul",
+   "q": "Enables Characters with the following to use Spells, Barriers (Mana and Chastity), remove Curses and Any Traits or Characteristics that require Mana while in Full Mech Mode."
+  },
+  {
+   "b": "Soul",
+   "q": "- Mundane"
+  },
+  {
+   "b": "Soul",
+   "q": "- Dedicated Warrior"
+  }
+ ],
+ "mech.powerOff": [
+  {
+   "b": "Physical",
+   "q": "Power Off | Roll Threshold: 80 Disables Tech and prevents it from being used. Metallic Frame, R.A.P.E, Transformative Mech Suit, or Tool Characters will be prevented from making Any Actions except for Resistance Rolls against Power Off and Restarting."
+  }
+ ],
+ "mech.nitro": [
+  {
+   "b": "Physical",
+   "q": "Transformative Mech Suit: Full Mech Only Defensive capables are greatly increased. Speed-wise, their Evasion Penalty is Disabled. For anything they can’t dodge, the Damage Negation from Reactive Armor Plating and Armor Pieces is Doubled."
+  }
  ]
 }

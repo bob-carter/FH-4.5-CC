@@ -1,15 +1,15 @@
 # Rulebook claims the sheet doesn't apply
 
-Built by `node build/test/claims.js --summary` from the claims ledger (build/test/claims.json), 2026-11-16. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
+Built by `node build/test/claims.js --summary` from the claims ledger (build/test/claims.json), 2026-11-17. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
 
 | Book | checked | built (untested) | gap |
 |---|---|---|---|
 | Base | 408 | 703 | 130 |
 | Items | 1477 | 835 | 295 |
 | Body | 421 | 1185 | 363 |
-| Soul | 181 | 1061 | 417 |
+| Soul | 185 | 1060 | 414 |
 | Magic | 564 | 1091 | 207 |
-| Physical | 113 | 665 | 38 |
+| Physical | 115 | 663 | 38 |
 | Curses | 96 | 511 | 83 |
 
 "Checked": a rules check quotes the claim. "Built (untested)": implemented, but no check covers it yet; samples found many of these wrong, so they don't count as done.
@@ -150,13 +150,13 @@ Built by `node build/test/claims.js --summary` from the claims ledger (build/tes
 - 1 · hand sample 2026-10-29: Undead hit by Slow Heal (ruling 2026-10-29: the rulebook is right): damage should go to one chosen body part with Pleasure equal to the Slow Heal Roll; the sheet takes a % of Max Total HP and that much PP (lines 4066)
 - 1 · Egg Laying Tentacle: what the laid Eggs become (the copies) is applied by hand (the partial table) (lines 5576)
 
-## Soul (417 claims)
+## Soul (414 claims)
 
 - 134 · Tool Conversion: main effect missing (lines 3106, 3108, 3110, 3112 …)
 - 103 · Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation: there is no custom-spell builder on the sheet (points, Spell Tier, Roll Types, Effects) (Soul read claim by claim, 2026-10-29) (lines 3785, 3789, 3793, 3797 …)
 - 83 · The Art of War: there is no custom Physical Trait builder on the sheet (points, AP cost, Roll Types, Effects) (user ruling 2026-10-29: custom-creation entries count as gaps) (lines 4072, 4076, 4080, 4084 …)
 - 41 · Dramatic Call: there is no Energized Action builder on the sheet (Call List, Extra Effects, Technique Name) (user ruling 2026-10-29: custom-creation entries count as gaps) (lines 4327, 4331, 4369, 4371 …)
-- 12 · Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0) (lines 2896, 2933, 3002, 3006 …)
+- 9 · Transformative Mech Suit: built: the Mode track, Traits off in Compact, the Internal Battery (10 a roll / move, shutdown, Rest), Bind limits, C.O.C.B.L.O.C, the power source, Damage Negation. Not yet: battery recharge sources besides Resting, Gemstone Host / Battery Bitch power, Level Up MM, Mundane etc. casting, integrated Armor, the Height bonus ×2, preventing Armor Pieces (Tech system, v0.5.10.0) (lines 2933, 3002, 3006, 3007 …)
 - 8 · Minion Recruitment: Minions are built from a category (AP by category, fixed HP / MM): buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size), the limit by the creator's TP and the 1 AP Summon / Store aren't applied (Soul read claim by claim, 2026-10-29) (lines 3449, 3451, 3455, 3457 …)
 - 6 · Shinobi No Jutsu: left as rule text (its code comment): aiming at a sprung Trap, Caltrops' Toxin below 50, restarting after a Pulse Grenade, the Sonic Grenade against Incendium Spells, changing Position while Threatened / Surrounded, Smoke Bomb's block on Neutral Spells / Physical Traits (Soul read claim by claim, 2026-10-29) (lines 2240, 2248, 2324, 2340 …)
 - 4 · Apparition: left as rule text (its code comment): shared HP across body parts, no healing / reset after battle, the Items limit and Anima-only Spells (Soul read claim by claim, 2026-10-29) (lines 857, 860, 862, 863)

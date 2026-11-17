@@ -123,6 +123,7 @@ function paSet(st, v) {
 const paPowered = st => paBatAll(st).length > 0 || !!paGem(st);
 const paOn = st =>
   paPieces(st).length > 0 &&
+  !fxFlag(st, "techOff") && // Power Off / BSOD
   !(typeof artifactLost === "function" && artifactLost(st)) &&
   ((typeof artifactHeld === "function" && artifactHeld(st)) || (paPowered(st) && paPowMM(st) > 0));
 const techOn = st => mechFull(st) || paOn(st);
@@ -356,12 +357,61 @@ function mechSync(st, o) {
   mechSwap(st, o, t);
 }
 
+// characters who can't spend Mana: Dedicated Warrior (Spells, Barriers, repairs, Curse removal, Mana Traits), and Mundane in Full
+// Mech (its battery holds Mana); both may while the Tech runs with its Power Source (Full Mech with one picked, or Power Armor)
+const manaBarred = st =>
+  !!st &&
+  !techPowered(st) &&
+  (regRule(st, "dwUpgrades") || (mechFull(st) && computeFor(st).flags.mundane && !artifactHeld(st)));
 // Full Mech Mode pays every Mana cost from its Internal Battery, never the character
 {
   const mh = manaHave;
   manaHave = function (st) {
+    if (manaBarred(st)) return 0;
     return mechFull(st) ? mechBat(st) : mh.apply(this, arguments);
   };
+}
+// Nitro Charge's Mech bonus: ×2 Damage Negation (Integrated Armor and Reactive Armor Plating) against what they can't dodge
+const mechNitroX = (st, p) =>
+  mechFull(st) && fxNamed(st, "Nitro Charge") && p && (p.undodge || p.unavoid || (p.pierce || []).length) ? 2 : 1;
+// a Tech body (Power Off / BSOD stop all its rolls but Resistance): Metallic Frame, R.A.P.E, Mech Suit, Tool Conversion: Robotification
+const techBody = st =>
+  ["Metallic Frame", "Refined Automatonic Pacification Equipment (R.A.P.E)", "Transformative Mech Suit"].some(n =>
+    hasName(st, n)
+  ) || ownsAny(st, ["Tool Conversion: Robotification"]);
+// Transformative Mech Suit: Armor Pieces can't be Equipped, only Integrated. An Armor Piece on a Mech belongs to Full Mech Mode
+// (mechOnly): its protection, Damage Negation and Weight count only there; added in Compact Mode it goes straight to Full Mech's
+// pieces. Power Armor Pieces can't be Integrated (taken off). Returns what it did
+function mechArmor(st, o) {
+  if (st.simpleCloth) return "";
+  const N = [],
+    A = (st.clothes || []).filter(c => c.layer === "Armor");
+  A.forEach(c => {
+    if (paOf(c)) {
+      if (c.eq !== false) {
+        c.eq = false;
+        N.push(c.name + " taken off: Power Armor Pieces can't be Integrated");
+      }
+      return;
+    }
+    c.mechOnly = true;
+  });
+  const mv = (o.tier | 0) === 0 ? A.filter(c => !paOf(c)) : [];
+  if (mv.length) {
+    st.clothes = st.clothes.filter(c => !mv.includes(c));
+    const S = (o.snap = o.snap || {});
+    if (!S[1])
+      S[1] = {
+        chars: JSON.parse(JSON.stringify(st.chars.filter(x => (BYKEY[x.key] || {}).g === "Height"))).map(x =>
+          Object.assign(x, { id: uid() })
+        ),
+        clothes: [],
+        items: []
+      };
+    S[1].clothes = (S[1].clothes || []).concat(mv);
+    N.push(mv.map(c => c.name).join(", ") + " Integrated: worn in Full Mech Mode only");
+  }
+  return N.join(" · ");
 }
 {
   const ds = drawSrc;
@@ -389,6 +439,7 @@ function mechWarn(st, o, to) {
         " is empty: Full Mech Mode shuts down on its first roll."
     );
   if (to === 1 && fxFlag(st, "mechLock")) W.push("A virus locks them in Compact Mode.");
+  if (to === 1 && fxFlag(st, "techOff")) W.push("Power Off: the Tech is disabled until Restarted.");
   // Henshin A Go Go Baby!: the Unpowered State can't switch to Full Mech Mode
   if (to === 1 && regRule(st, "henshin") && !isTransformed(st))
     W.push("Unpowered (Henshin A Go Go Baby!): Full Mech Mode needs the Powered State; Transform first.");

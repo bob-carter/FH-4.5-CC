@@ -1114,7 +1114,13 @@ REG("Gremlin", {
       t.temps = t.temps.filter(e => !e.name.startsWith("Hacked:"));
       const flags = { hackStr: g[1] };
       const mods = {};
-      if (g[0] === "Power Off" || g[0] === "BSOD") flags.techOff = 1;
+      // Power Off / BSOD: the Tech is disabled (techOff: Full Mech drops to Compact and can't be entered, Power Armor deactivates);
+      // a Metallic Frame, R.A.P.E, Mech Suit or Tool (Robotification) character makes no rolls but Resistance until Restarted
+      let dis = [];
+      if (g[0] === "Power Off" || g[0] === "BSOD") {
+        flags.techOff = 1;
+        if (techBody(t)) dis = ALL_ROLLS.filter(k => k !== "RES");
+      }
       if (g[0] === "Resource Mismanagement") flags.batteryX = 2;
       if (g[0] === "Memory Leak") flags.memLeak = 1;
       if (g[0] === "Hazard") flags.hazard = 1;
@@ -1136,6 +1142,7 @@ REG("Gremlin", {
         src: tabName(ST),
         flags,
         mods,
+        ...(dis.length ? { dis } : {}),
         note:
           g[2] +
           ". Remove: Restart (1 AP, 1-turn cooldown), Resistance / Struggle " +
@@ -1487,8 +1494,9 @@ REG("Nipple Play", {
 });
 REG("Nitro Charge", {
   order: 20,
+  // Nitro Bonuses: Full Mech only, against what they can't dodge (Integrated Armor and Reactive Armor Plating: one die, doubled)
   armorDN(st, o, d, part, p) {
-    return fxNamed(st, "Nitro Charge") && p && (p.undodge || p.unavoid || (p.pierce || []).length) ? d * 2 : d;
+    return d * mechNitroX(st, p);
   },
   ability: {
     cost: { AP: 1 },

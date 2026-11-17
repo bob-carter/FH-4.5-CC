@@ -638,6 +638,19 @@ REG("Transformative Mech Suit", {
   rules: { mechSuit: 1 },
   sync(st, o) {
     mechSync(st, o);
+    // Power Off / BSOD: Full Mech Mode is disabled
+    if ((o.tier | 0) === 1 && fxFlag(st, "techOff")) {
+      o.tier = 0;
+      mechSync(st, o);
+      (st.log = st.log || []).unshift({
+        title: "Mech Mode",
+        body: "Power Off: Full Mech Mode disabled (Compact Mode)",
+        turn: st.cur.turn,
+        t: Date.now()
+      });
+    }
+    const a = mechArmor(st, o);
+    if (a) (st.log = st.log || []).unshift({ title: "Mech Armor", body: a, turn: st.cur.turn, t: Date.now() });
   },
   // Full Mech: Damage Negation dice = installed Cybernetics × 5; battery Mana for every roll and change of Position; a Rest recharges it
   mods(st, o) {
@@ -645,6 +658,8 @@ REG("Transformative Mech Suit", {
     const L = [],
       n = mechCyb(st);
     if (n) L.push(["DNEG", 5 * n, "Full Mech Mode (Cybernetics ×" + n + " × 5)"]);
+    // Nitro Charge: Full Mech's Evasion Penalty is Disabled
+    if (fxNamed(st, "Nitro Charge")) L.push(["EVA", 10, "Nitro Charge: Full Mech's Evasion penalty disabled"]);
     // Increased Size: Lanky, Statuesque, Giant and Unneeded Aggression's Roll Bonuses and Penalties ×2 (counted once more; Intimidation: its aura)
     st.chars.forEach(c => {
       const e = BYKEY[c.key];

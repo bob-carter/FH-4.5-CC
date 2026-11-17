@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.6.4.16",
+  "version": "0.6.4.17",
   "changelog": [
+    {
+      "v": "0.6.4.17",
+      "date": "2026-11-17",
+      "notes": [
+        "Transformative Mech Suit and Armor: Armor Pieces can't be Equipped, only Integrated. An Armor Piece added to a Mech belongs to Full Mech Mode: it protects and weighs only there. In Full Mech its Damage Negation die combines with Reactive Armor Plating's into one die (e.g. d12 + d10 = d22), which also works against Armor Piercing Blow. Power Armor Pieces can't be Integrated and are taken off.",
+        "Dedicated Warrior can no longer spend Mana: no Spells, Barrier Rolls, repairs or other Mana costs. Mundane in Full Mech can't cast from the battery either. With a Power Source picked, Full Mech lets both cast from the battery.",
+        "Power Off and BSOD (Gremlin): the Tech is disabled. Full Mech drops to Compact and can't be entered, and Power Armor deactivates. A Mech Suit, Metallic Frame, R.A.P.E or Robotification character can make only Resistance Rolls until Restarted.",
+        "Nitro Charge in Full Mech: the −10 Evasion is removed, and against what they can't dodge the Damage Negation die is doubled. It no longer doubles armor for characters who aren't in Full Mech."
+      ]
+    },
     {
       "v": "0.6.4.16",
       "date": "2026-11-16",

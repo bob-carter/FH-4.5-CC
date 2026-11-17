@@ -533,6 +533,11 @@ REG("Chosen Discipline", {
 });
 REG("Dedicated Warrior", {
   rules: { dwUpgrades: 1, gemTransfer: 1 },
+  // incapable of spending Mana: no Spells (nor Barriers, repairs, Curse removal or Mana Traits: manaBarred, reg/tech.js), unless Full
+  // Mech runs with a Power Source or Power Armor runs
+  block(st) {
+    if (rollIsSpell() && !techPowered(st)) return ["Dedicated Warrior", "can't spend Mana: no Spells or Barrier Rolls"];
+  },
   advanced: {
     init(o, e) {
       const k = o.k || {};

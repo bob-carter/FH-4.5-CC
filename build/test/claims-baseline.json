@@ -14,7 +14,7 @@
   },
   "Soul": {
    "open": 0,
-   "built": 1061
+   "built": 1060
   },
   "Magic": {
    "open": 0,
@@ -22,13 +22,13 @@
   },
   "Physical": {
    "open": 0,
-   "built": 665
+   "built": 663
   },
   "Curses": {
    "open": 0,
    "built": 511
   }
  },
- "updated": "2026-11-15",
+ "updated": "2026-11-17",
  "note": "2026-11-15: built raised by gap claims reconciled to built (untested) in GAP-CHECK-PLAN.md Phase 0"
 }
