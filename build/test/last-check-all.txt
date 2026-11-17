@@ -1,7 +1,7 @@
-Full check: current v0.6.4.18 against be73ac0 (be73ac0)
+Full check: current v0.6.4.19 against 394072b (394072b)
 Goldens: 2431 / 2431 match
 Interactions: 26 / 26 match
 Tables: identical (462 entries)
-Rules: 481 / 481 pass
+Rules: 482 / 482 pass
 Files: 71 / 71 pass
-PASSED in 167 s
+PASSED in 175 s

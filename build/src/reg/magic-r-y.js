@@ -589,8 +589,9 @@ function denseItems(p, d) {
   }).filter(Boolean);
   return out.length ? " · Dense: " + out.join(" · ") : "";
 }
-// a Dense Spell aimed at Clothing hits every outermost layer, Armor included (user ruling 2026-11-15); with Defense Shatter the
-// Armor Pieces go to 0 CD
+// a Dense Spell aimed at Clothing hits every outermost layer, Armor included (user ruling 2026-11-15), whatever the aimed section
+// wears: each exposed part of each piece takes the damage, an Armor section after its Damage Negation die (user ruling 2026-11-17;
+// the body under it takes nothing). With Defense Shatter the Armor Pieces go to 0 CD
 function denseCloth(p) {
   const tops = [...new Set(CLOTH_PARTS.map(pp => outerPieceAt(ST, pp)).filter(Boolean))];
   if (!tops.length) return "No clothing left to hit";
@@ -602,7 +603,15 @@ function denseCloth(p) {
         .map(c =>
           p.shatter && c.layer === "Armor"
             ? shatterArmor(c, accessibleParts(ST, c))
-            : hitClothParts(c, accessibleParts(ST, c), p.dmg | 0).join(" · ")
+            : c.layer === "Armor"
+              ? accessibleParts(ST, c)
+                  .map(cp => {
+                    const h = armorHit(p, cp, p.dmg | 0);
+                    return h ? h.txt : "";
+                  })
+                  .filter(Boolean)
+                  .join(" · ")
+              : hitClothParts(c, accessibleParts(ST, c), p.dmg | 0).join(" · ")
         )
         .join(" · ")
     );

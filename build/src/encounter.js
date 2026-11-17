@@ -1411,9 +1411,11 @@ const ENC_ACT = {
       return;
     }
     // a roll aimed at an armor piece through the clothing lands as one on the body part under it, on that piece: the same armor hit,
-    // quarter and later steps (Natural Armor, Damage Received / Negation, Block, Habitual Defense …) as an Attack on the armored body part
+    // quarter and later steps (Natural Armor, Damage Received / Negation, Block, Habitual Defense …) as an Attack on the armored body part.
+    // Not Dense: aimed at the clothing it hits every outermost layer (denseCloth)
     if (
       p.cloth &&
+      !p.dense &&
       !p.cloth.simple &&
       !p.cloth.dress &&
       (p.type === "ATT" || p.type === "SPELL") &&

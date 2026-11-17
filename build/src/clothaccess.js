@@ -120,15 +120,15 @@ function clothAimControls(t) {
         )
       : '<input disabled value="Nothing is covered">'
   }</div>`;
-  if (parts.length && !t.simpleCloth)
-    h += `<div class="shrink"><label>&nbsp;</label>${chk("roll.vsWhole", R.vsWhole, R.type === "LEW" ? "Whole piece" : "Total CD (whole piece)")}</div>`;
+  if (parts.length && !t.simpleCloth && isDressRoll())
+    h += `<div class="shrink"><label>&nbsp;</label>${chk("roll.vsWhole", R.vsWhole, "Whole piece")}</div>`;
   return h;
 }
 function clothAimNote(t) {
   const R = ST.roll;
   if (R.vsAim !== "cloth" || !canAimCloth()) return "";
   const c = !t.simpleCloth && R.vsClothPart ? outerPieceAt(t, R.vsClothPart) : null;
-  return `<div class="tiny muted" style="margin-top:2px">The attack lands on the outermost clothing on that body part${c ? " (now: " + esc(c.name) + ")" : ""}; what's underneath can only be hit once it's destroyed or displaced. ${R.vsWhole ? "Total CD: every exposed part of that piece takes the hit (the rules reserve this for AOE and Omni attacks); no body-part penalty." : "Single-target: the body part's penalty applies."} ${isDressRoll() ? "Dress Malfunction displaces it instead of damaging it (Armor can't be displaced)." : "SP absorbs the hit first unless the target bypasses SP."}</div>`;
+  return `<div class="tiny muted" style="margin-top:2px">The attack lands on the outermost clothing on that body part${c ? " (now: " + esc(c.name) + ")" : ""}; what's underneath can only be hit once it's destroyed or displaced. ${denseAim() ? "Dense: every outermost layer on the body takes the hit, Armor included (each Armor section rolls its Damage Negation die); no body-part penalty." : isDressRoll() && R.vsWhole ? "Every exposed part of that piece; no body-part penalty." : "Single-target: the body part's penalty applies."} ${isDressRoll() ? "Dress Malfunction displaces it instead of damaging it (Armor can't be displaced)." : "SP absorbs the hit first unless the target bypasses SP."}</div>`;
 }
 // Curse and Violate can't target a Covered body part (Base Mechanics, Covered & Exposed): the part it names when it is, else "".
 // Violate aims at a zone (its clothing part); Curse at a body part, Covered when all its clothing parts are (Main Body: Chest and
@@ -158,7 +158,16 @@ function coveredTarget(t, type) {
 function clothAimPenalty() {
   const R = ST.roll;
   if (R.vsAim !== "cloth" || !canAimCloth()) return null;
-  return R.vsWhole ? 0 : CLOTH_PEN[R.vsClothPart] || 0;
+  return (R.vsWhole && isDressRoll()) || denseAim() ? 0 : CLOTH_PEN[R.vsClothPart] || 0;
+}
+// the roll being set up is cast Dense (a Combat Spell's Spell Mode, or Energy Blast's)
+function denseAim() {
+  const R = ST.roll,
+    t = R.type || "";
+  return (
+    (t.startsWith("SPELL:") && /Dense/.test(R.spMode || "")) ||
+    (t === "SR:Energy Blast" && typeof ebMode === "function" && ebMode() === "Dense")
+  );
 }
 function clothPayload(t) {
   const R = ST.roll;
@@ -167,7 +176,7 @@ function clothPayload(t) {
   return {
     simple: !!t.simpleCloth,
     part: R.vsClothPart,
-    whole: !t.simpleCloth && !!R.vsWhole,
+    whole: !t.simpleCloth && !!R.vsWhole && isDressRoll(),
     dress: isDressRoll(),
     name: t.simpleCloth ? simpleTop(t, R.vsClothPart) || "clothing" : c ? c.name : "clothing"
   };

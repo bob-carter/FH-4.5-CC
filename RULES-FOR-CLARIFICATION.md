@@ -86,6 +86,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Ruling |
 |---|---|
+| Dense aimed at Clothing | Hits every outermost layer on the body whatever the aimed section wears: each exposed part of each piece takes the damage, an Armor section after its own Damage Negation die; the body under it takes nothing, and there is no body-part penalty. The Total CD (whole piece) tick for single Attacks is gone: Dense covers it. Dense aimed at a body part works as before. 2026-11-17. |
 | Transformative Mech Suit: Integrated Armor | Integrating an Armor Piece is the player's choice (the piece's Integrated tick). Armor that isn't Integrated works as usual in both Modes; Integrated Armor is worn only in Full Mech, where its Damage Negation die and Reactive Armor Plating's are one die of the summed size (e.g. d12 + d10 = d22). Power Armor Pieces can't be Integrated (they can still be worn). 2026-11-17. |
 | Mundane in Full Mech; Power Off on Power Armor | Mundane casts from the Full Mech battery only with a Power Source picked. Power Off / BSOD deactivate Power Armor. 2026-11-17. |
 | Dense: which armor section | In a hit on several body parts, each other fully Armored body part takes it on the section with the lower current CD by default; an Automation setting picks the lowest Damage Negation die or the first section instead. 2026-11-16. |

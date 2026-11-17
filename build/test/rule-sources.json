@@ -13913,5 +13913,15 @@
    "b": "Physical",
    "q": "Transformative Mech Suit: Full Mech Only Defensive capables are greatly increased. Speed-wise, their Evasion Penalty is Disabled. For anything they can’t dodge, the Damage Negation from Reactive Armor Plating and Armor Pieces is Doubled."
   }
+ ],
+ "dense.clothAll": [
+  {
+   "b": "Soul",
+   "q": "Completely engulf them. Target All Body Parts and Equipped Items with a Single Spell. This will be done as a Single Roll against the Main Body. Any Items Equipped will receive the Same Damage as the Targeted Character."
+  },
+  {
+   "b": "Magic",
+   "q": "High frequency sounds with Sonic Boom can break through Mana Barriers, causing them to Fail, and reduce the ID of Any Shields or Armor Pieces it Targets to Zero regardless of SP."
+  }
  ]
 }
