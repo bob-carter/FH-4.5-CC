@@ -1,7 +1,7 @@
-Full check: current v0.6.4.18 against 19835b1 (19835b1)
-Goldens: 2429 / 2431 match; 2 differ: Physical:Dress Malfunction|H (entry action: log), Physical:Dress Malfunction|E (entry action: log)
+Full check: current v0.6.4.18 against be73ac0 (be73ac0)
+Goldens: 2431 / 2431 match
 Interactions: 26 / 26 match
 Tables: identical (462 entries)
 Rules: 481 / 481 pass
 Files: 71 / 71 pass
-FAILED in 165 s
+PASSED in 167 s
