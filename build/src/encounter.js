@@ -659,13 +659,17 @@ const armorCovers = (st, part) =>
   (ARMOR_COVER[part] || []).length > 0 &&
   ARMOR_COVER[part].every(cp => armorPieces(st).some(c => c.parts[cp] && effCd(c, cp) > 0));
 const armorAt = (st, cp) => armorPieces(st).find(c => c.parts[cp] && effCd(c, cp) > 0) || null;
-// Transformative Mech Suit in Full Mech: the Integrated Armor's die and Reactive Armor Plating's (the Damage Negation stat) are one
-// combined die, and it negates Armor Piercing Blow too (Soul, Reactive Armor Plating)
-const mechComb = st => regRule(st, "mechSuit") && mechFull(st);
+// Transformative Mech Suit in Full Mech: an Integrated Armor Piece's die and Reactive Armor Plating's (the Damage Negation stat) are
+// one combined die, and it negates Armor Piercing Blow too (Soul, Reactive Armor Plating). With cp: the piece at that section is
+// Integrated; without: any worn piece is. Armor that isn't Integrated works as usual (user ruling 2026-11-17)
+const mechComb = (st, cp) =>
+  regRule(st, "mechSuit") &&
+  mechFull(st) &&
+  (cp === undefined ? armorPieces(st).some(c => c.integ) : !!(armorAt(st, cp) || {}).integ);
 function armorDie(st, cp, p) {
   if (!armorAt(st, cp)) return 0;
   let d = fl(armorTotal(st) / 4);
-  if (mechComb(st)) d += computeFor(st).stats.DNEG | 0;
+  if (mechComb(st, cp)) d += computeFor(st).stats.DNEG | 0;
   if (REG_N) d = regReduce("armorDN", st, d, cp, p);
   return Math.max(0, d | 0);
 }
@@ -772,10 +776,11 @@ function dnPlan(p) {
   const part = C.parts.some(x => x.n === p.part) ? p.part : "Main Body";
   cp = cp || armorTarget(ST, part, p.armorPart);
   let comb = false;
+  if (cp && p.apb && !mechComb(ST, cp)) cp = null; // Armor Piercing Blow: only Integrated Armor negates it
   if (cp) {
     const n = armorDie(ST, cp, p);
     if (n) {
-      comb = mechComb(ST);
+      comb = mechComb(ST, cp);
       L.push({ k: "armor", n, label: comb ? "Integrated Armor + Reactive Armor Plating" : "armor" });
     }
   }
@@ -794,7 +799,7 @@ function dnButton(p) {
 }
 function armorHit(p, cp, d) {
   const c = armorAt(ST, cp);
-  if (!c) return null;
+  if (!c || (p.apb && !mechComb(ST, cp))) return null;
   if (p.shatter) return { txt: shatterArmor(c, [cp]), body: fl(d / 4) }; // Defense Shatter: the piece to 0 CD, regardless of SP
   let n = 0,
     txt = "",
@@ -805,7 +810,7 @@ function armorHit(p, cp, d) {
     if (ad && dnOn()) {
       n = Math.min(d, dnRoll("armor", ad) + fx);
       dnNote("armor", n);
-      comb = mechComb(ST);
+      comb = mechComb(ST, cp);
       txt =
         (comb ? "Integrated Armor + Reactive Armor Plating" : "Armor") +
         " Damage Negation (d" +

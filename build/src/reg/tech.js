@@ -379,24 +379,28 @@ const techBody = st =>
   ["Metallic Frame", "Refined Automatonic Pacification Equipment (R.A.P.E)", "Transformative Mech Suit"].some(n =>
     hasName(st, n)
   ) || ownsAny(st, ["Tool Conversion: Robotification"]);
-// Transformative Mech Suit: Armor Pieces can't be Equipped, only Integrated. An Armor Piece on a Mech belongs to Full Mech Mode
-// (mechOnly): its protection, Damage Negation and Weight count only there; added in Compact Mode it goes straight to Full Mech's
-// pieces. Power Armor Pieces can't be Integrated (taken off). Returns what it did
+// Transformative Mech Suit: Integrating an Armor Piece is the player's choice (the Integrated tick on its row, c.integ; user ruling
+// 2026-11-17). An Integrated piece belongs to Full Mech (mechOnly, c.integMo marks that the tick set it): its protection, Damage
+// Negation and Weight count only there; ticked in Compact Mode it goes straight to Full Mech's pieces. Armor that isn't Integrated
+// is ordinary clothing in both Modes. Power Armor Pieces can't be Integrated. Returns what it did
 function mechArmor(st, o) {
   if (st.simpleCloth) return "";
   const N = [],
     A = (st.clothes || []).filter(c => c.layer === "Armor");
   A.forEach(c => {
-    if (paOf(c)) {
-      if (c.eq !== false) {
-        c.eq = false;
-        N.push(c.name + " taken off: Power Armor Pieces can't be Integrated");
-      }
-      return;
+    if (c.integ && paOf(c)) {
+      delete c.integ;
+      N.push(c.name + ": Power Armor Pieces can't be Integrated");
     }
-    c.mechOnly = true;
+    if (c.integ) {
+      c.mechOnly = true;
+      c.integMo = 1;
+    } else if (c.integMo) {
+      delete c.mechOnly;
+      delete c.integMo;
+    }
   });
-  const mv = (o.tier | 0) === 0 ? A.filter(c => !paOf(c)) : [];
+  const mv = (o.tier | 0) === 0 ? A.filter(c => c.integ) : [];
   if (mv.length) {
     st.clothes = st.clothes.filter(c => !mv.includes(c));
     const S = (o.snap = o.snap || {});
