@@ -354,7 +354,9 @@ REG("Bullet Vibrator", {
   }
 });
 REG("Clit Ring Vibrator", { order: 5, peUI: vibeUI, applied: vibeAuto("Clit Ring Vibrator") });
-REG("Clitoral Vibrator", { order: 5, landed: vibeHeld("Clitoral Vibrator", ["LEW"]) });
+// held: "Allows a Character to immediately Target the Clit. The Opponent will make a Clit Sensitivity Roll with a +20 Modifier":
+// the Lewd Roll targets the Clit whatever the PP, and its one Sensitivity Roll has +20 (advanced2.js peHeldZone, pePayload)
+REG("Clitoral Vibrator", { order: 5, heldZone: { type: "LEW", zone: "CT", sens: 20 } });
 REG("Egg Vibrator", {
   order: 5,
   peUI: vibeUI,

@@ -344,6 +344,17 @@ function peInserted(t, zone) {
       (r.stage | 0) < (peMeta(BYKEY[r.key]).maxStage || 6)
   );
 }
+// a held piece whose record names a Zone for a roll type (heldZone: {type, zone, sens}): used with that roll it targets the Zone at
+// once, whatever the PP, and the Sensitivity Roll gets sens. Returns the heldZone or null
+function peHeldZone(type) {
+  const R = ST.roll;
+  type = type || R.type;
+  if (!R.peUse || /^tape:/.test(R.peUse)) return null;
+  const o = (ST.items || []).find(x => x.id === R.peUse),
+    e = o && BYKEY[o.key],
+    hz = e && REGS[e.n] && REGS[e.n].heldZone;
+  return hz && hz.type === type && itemActive(o) && heldReady(o) ? hz : null;
+}
 const peUsing = () => {
   const R = ST.roll;
   return ["GRA", "LEW", "VIO"].includes(R.type) && !!R.peUse;
@@ -359,6 +370,14 @@ function pePayload(P, type) {
   P.pe = { id, name: itemName(o), key: o.key, tape: tape ? 1 : 0 };
   P.label += " (" + (tape ? "Tape on: " : "with ") + itemName(o) + ")";
   if (type === "VIO") P.using = "Item: " + itemName(o);
+  const hz = !tape && peHeldZone(type);
+  if (hz) {
+    P.zone = hz.zone;
+    if (hz.sens) {
+      P.sensBonus = (P.sensBonus | 0) + hz.sens;
+      P.label += " (Sensitivity Roll +" + hz.sens + ")";
+    }
+  }
 }
 // Accept (ST = target): the piece leaves the roller's hands and goes on (taped, at the Violate's stage)
 function peLand(p) {

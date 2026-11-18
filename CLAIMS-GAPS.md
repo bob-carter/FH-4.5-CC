@@ -1,6 +1,6 @@
 # Rulebook claims the sheet doesn't apply
 
-Built by `node build/test/claims.js --summary` from the claims ledger (build/test/claims.json), 2026-11-17. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
+Built by `node build/test/claims.js --summary` from the claims ledger (build/test/claims.json), 2026-11-18. Terrain is out of scope for now. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
 
 | Book | checked | built (untested) | gap |
 |---|---|---|---|

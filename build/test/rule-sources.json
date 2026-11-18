@@ -13923,5 +13923,11 @@
    "b": "Magic",
    "q": "High frequency sounds with Sonic Boom can break through Mana Barriers, causing them to Fail, and reduce the ID of Any Shields or Armor Pieces it Targets to Zero regardless of SP."
   }
+ ],
+ "pe.clitVibe": [
+  {
+   "b": "Items",
+   "q": "A Vibrator focused exclusively on clitoral stimulation. Comes in a range of shapes such as butterflies and tongues. Allows a Character to immediately Target the Clit. The Opponent will make a Clit Sensitivity Roll with a +20 Modifier."
+  }
  ]
 }

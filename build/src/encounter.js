@@ -373,6 +373,8 @@ function vsControls() {
     if (L)
       h += `<div class="shrink"><label>&nbsp;</label>${L < 0 ? '<span class="tiny muted">Armor: can\'t slip inside</span>' : chk("roll.slip", R.slip, "Slip inside (+" + L + " AP, no layer penalty)")}</div>`;
   }
+  const hz = T.length && t ? peHeldZone() : null; // a held piece that only reaches one Zone
+  if (hz) R.vsZone = hz.zone;
   if (T.length && (R.type === "LEW" || R.type === "VIO") && t && zoneBlock(t, R.type, R.vsZone || "P"))
     R.vsZone = zoneBlock(t, R.type, "P") ? "O" : "P"; // a Zone this roll can't reach (Violate at the Breasts) isn't kept selected
   if (T.length && (R.type === "LEW" || R.type === "VIO"))
@@ -389,7 +391,7 @@ function vsControls() {
         ["NE", "Non-Erotic"]
       ]
         .concat(R.type === "LEW" && t ? lewdZonesOf(t) : [])
-        .filter(([z]) => !t || !zoneBlock(t, R.type, z)),
+        .filter(([z]) => (!t || !zoneBlock(t, R.type, z)) && (!hz || z === hz.zone)),
       R.vsZone || "P"
     )}</div>`;
   if (t && t !== ST && R.type === "VIO") {
@@ -524,6 +526,7 @@ function zoneBlock(t, type, z) {
     if (z === "CK") return pp < 150 ? "Violate reaches the Cock from 150 PP (now " + pp + ")" : "";
     return "Violate can't target " + nm;
   }
+  if (t !== ST && (peHeldZone(type) || {}).zone === z) return ""; // a held piece that targets this Zone at once
   const need = z === "N" ? (f.nipT ?? 150) : z === "CT" ? (f.clitT ?? 150) : null;
   return need != null && pp < need ? nm + " can be targeted from " + need + " PP (now " + pp + ")" : "";
 }

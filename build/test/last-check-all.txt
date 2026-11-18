@@ -1,7 +1,7 @@
-Full check: current v0.6.4.19 against 394072b (394072b)
+Full check: current v0.6.4.20 against 850e9a8 (850e9a8)
 Goldens: 2431 / 2431 match
 Interactions: 26 / 26 match
 Tables: identical (462 entries)
-Rules: 482 / 482 pass
+Rules: 483 / 483 pass
 Files: 71 / 71 pass
-PASSED in 175 s
+PASSED in 220 s
