@@ -1291,3 +1291,10 @@ body.bdragon,body.bdragon *{cursor:grabbing!important;user-select:none!important
 [data-cost]::after{content:attr(data-cost);position:absolute;right:6px;top:-11px;z-index:5;padding:1px 8px;border-radius:999px;background:var(--accent);color:var(--accentText,#fff);font-size:11px;font-weight:700;white-space:nowrap;pointer-events:none}
 .plane[data-cost]{position:relative}
 @media (max-width:900px){.planes{grid-template-columns:1fr}.plc .pgc{max-width:none}}
+/* v0.7.18 · Encounter on a phone: tap a character, then the group or lane (each shows what a tap there does) */
+.ptok.sel{background:color-mix(in srgb,var(--accent) 22%,var(--panel));box-shadow:0 0 0 2px var(--accent)}
+.pselbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 8px;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent)}
+.pselbar .sm{margin-left:auto}
+.ptarget{cursor:pointer}
+.pgc.ptarget,.plane.ptarget{border-style:dashed;border-color:var(--accent)}
+.ptbadge{margin-left:auto;padding:1px 8px;border-radius:999px;background:var(--accent);color:var(--accentText,#fff);font-size:11px;font-weight:700;letter-spacing:0;text-transform:none;white-space:nowrap}

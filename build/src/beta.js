@@ -838,6 +838,7 @@ function bdragMark(t, x) {
 }
 function bdragStart() {
   BDRAG.on = true;
+  if (BDRAG.kind === "tok" || BDRAG.kind === "grp") BDRAG.iv = setInterval(bdragAuto, 30);
   BDRAG.src.classList.add("bdragging");
   document.body.classList.add("bdragon");
 }
@@ -846,6 +847,7 @@ function bdragEnd(drop, ev) {
   BDRAG = null;
   if (!D) return;
   clearTimeout(D.timer);
+  clearInterval(D.iv);
   document.body.classList.remove("bdragon");
   D.src.classList.remove("bdragging");
   if (!D.on) return;
@@ -900,8 +902,25 @@ document.addEventListener("pointermove", ev => {
     }
     bdragStart();
   }
+  BDRAG.lx = ev.clientX;
+  BDRAG.ly = ev.clientY;
   bdragMark(bdragTarget(ev.clientX, ev.clientY), ev.clientX);
 });
+// while a character or group is dragged in the Encounter, holding near the panel's (or the screen's) top or bottom edge scrolls it
+function bdragAuto() {
+  const D = BDRAG;
+  if (!D || !D.on || D.ly == null || (D.kind !== "tok" && D.kind !== "grp")) return;
+  const y = D.ly,
+    p = document.querySelector(".bpos2");
+  if (p) {
+    const r = p.getBoundingClientRect();
+    if (y < r.top + 44 && p.scrollTop > 0) p.scrollTop -= 12;
+    else if (y > r.bottom - 44 && p.scrollTop + p.clientHeight < p.scrollHeight) p.scrollTop += 12;
+  }
+  if (y < 56) window.scrollBy(0, -12);
+  else if (y > innerHeight - 56) window.scrollBy(0, 12);
+  bdragMark(bdragTarget(D.lx, y), D.lx);
+}
 document.addEventListener("pointerup", ev => bdragEnd(true, ev));
 document.addEventListener("pointercancel", ev => {
   if (BDRAG && BDRAG.on) return; // a held finger: keep the drag (touchmove below stops the scroll)
@@ -933,6 +952,7 @@ function encFocus() {
   return ENC.groups.find(g => g.id === LAYOUT.encFrom) || groupOf(ST) || ENC.groups[0];
 }
 const encFree = () => !!LAYOUT.freeMove;
+let BETA_MOVESEL = ""; // a phone: the character picked to move
 // a token can be dragged unless it is a copy of a character played on another sheet
 const encCanDrag = s => !(tableOf().mode === "players" && !s.ctl);
 function betaEncounter() {
@@ -941,26 +961,33 @@ function betaEncounter() {
     free = encFree(),
     T = tableOf();
   const me = groupOf(ST);
+  // a phone moves by tapping: tap a character (selected), then the group or lane they go to; each shows what a tap there does
+  const ph = betaPhone(),
+    sel = ph && BETA_MOVESEL && tabOf(BETA_MOVESEL) ? BETA_MOVESEL : "";
+  if (!sel) BETA_MOVESEL = "";
+  const badge = t =>
+    sel ? `<span class="ptbadge">${esc(encDropLabel({ kind: "tok", uid: sel }, { dataset: t }))}</span>` : "";
   const dynCls = d => (d === "Surrounded" ? "neg" : d === "Harmonized" || d === "Outnumber" ? "pos" : "");
   const near = me ? me.members.filter(m => m !== TAB_ID(ST)).map(m => tabName(tabOf(m))) : [];
   const sum = `${esc(tabName(ST))}: <b>${esc(groupDyn(ST).dyn)}</b> · ${near.length ? "Near " + esc(near.join(", ")) : "nobody Near"}`;
   const tok = s => {
     const d = groupDyn(s).dyn,
       drag = encCanDrag(s);
-    return `<span class="ptok${s === ST ? " cur" : ""}${drag ? "" : " fixed"}" data-a="bTokActive" data-id="${TAB_ID(s)}" ${drag ? `data-drag="${TAB_ID(s)}" data-kind="tok"` : ""} role="button" tabindex="0" style="--side:${sideColor(sideOf(s))}" title="${esc(tabName(s))} · ${esc(sideOf(s))} · ${esc(d)}: ${esc(DYN_NOTE[d])}${drag ? (free ? " Drag to place (Free Move)." : " Drag to move (" + s.cur.ap + " AP).") : " Moves on its own sheet."} Tap to make active.">${s.id.img ? `<img src="${esc(s.id.img)}" alt="">` : `<i class="dot"></i>`}<b>${esc(tabName(s))}</b><span class="ptap num" title="AP">${s.cur.ap} AP</span><span class="chip ${dynCls(d)}">${esc(d)}</span></span>`;
+    return `<span class="ptok${s === ST ? " cur" : ""}${drag ? "" : " fixed"}${sel === TAB_ID(s) ? " sel" : ""}" data-a="${ph && drag ? "bTokSel" : "bTokActive"}" data-id="${TAB_ID(s)}" ${drag ? `data-drag="${TAB_ID(s)}" data-kind="tok"` : ""} role="button" tabindex="0" style="--side:${sideColor(sideOf(s))}" title="${esc(tabName(s))} · ${esc(sideOf(s))} · ${esc(d)}: ${esc(DYN_NOTE[d])}${drag ? (free ? " Drag to place (Free Move)." : " Drag to move (" + s.cur.ap + " AP).") : " Moves on its own sheet."} Tap to make active.">${s.id.img ? `<img src="${esc(s.id.img)}" alt="">` : `<i class="dot"></i>`}<b>${esc(tabName(s))}</b><span class="ptap num" title="AP">${s.cur.ap} AP</span><span class="chip ${dynCls(d)}">${esc(d)}</span></span>`;
   };
   const card = g => {
     const mem = g.members.map(tabOf).filter(Boolean);
-    return `<div class="pgc${g === me ? " mine" : ""}${g === F ? " focus" : ""}" data-pdrop="${g.id}"><div class="pgch" ${free && g !== F ? `data-drag="${g.id}" data-kind="grp" title="Free Move: drag the group into a lane to set its range from ${esc(groupLabel(F))}"` : ""}><b>${esc(groupLabel(g))}</b>${g === me ? '<span class="pgr here">you</span>' : ""}${free && g !== F ? '<span class="pgrip" aria-hidden="true">⠿</span>' : ""}</div><div class="pgct">${mem.map(tok).join("")}</div>${pileCardHTML(g)}${g === me ? takeCardHTML() : ""}</div>`;
+    return `<div class="pgc${g === me ? " mine" : ""}${g === F ? " focus" : ""}${sel ? " ptarget" : ""}" data-pdrop="${g.id}" ${sel ? `data-a="bEncTap" data-k="pdrop" data-v="${g.id}"` : ""}><div class="pgch" ${free && g !== F ? `data-drag="${g.id}" data-kind="grp" title="Free Move: drag the group into a lane to set its range from ${esc(groupLabel(F))}"` : ""}><b>${esc(groupLabel(g))}</b>${g === me ? '<span class="pgr here">you</span>' : ""}${badge({ pdrop: g.id })}${free && g !== F ? '<span class="pgrip" aria-hidden="true">⠿</span>' : ""}</div><div class="pgct">${mem.map(tok).join("")}</div>${pileCardHTML(g)}${g === me ? takeCardHTML() : ""}</div>`;
   };
   const lane = (k, lab, L) =>
-    `<div class="plane pl-${k.toLowerCase()}" ${k === "Here" ? "" : `data-plane="${k}"`}><div class="plh">${lab}<span class="tiny muted">${L.length ? L.length + " group" + (L.length > 1 ? "s" : "") : ""}</span></div><div class="plc">${L.map(card).join("") || `<div class="plempty tiny muted">${k === "Here" ? "" : "Drop a character here to move " + k + " from " + esc(groupLabel(F))}</div>`}</div></div>`;
+    `<div class="plane pl-${k.toLowerCase()}${sel && k !== "Here" ? " ptarget" : ""}" ${k === "Here" ? "" : `data-plane="${k}"`} ${sel && k !== "Here" ? `data-a="bEncTap" data-k="plane" data-v="${k}"` : ""}><div class="plh">${lab}<span class="tiny muted">${L.length ? L.length + " group" + (L.length > 1 ? "s" : "") : ""}</span>${k === "Here" ? "" : badge({ plane: k })}</div><div class="plc">${L.map(card).join("") || `<div class="plempty tiny muted">${k === "Here" ? "" : (ph ? "Tap a character, then here, to move " : "Drop a character here to move ") + k + " from " + esc(groupLabel(F))}</div>`}</div></div>`;
   const far = G.filter(g => g !== F && relOf(F, g) === "Far"),
     dist = G.filter(g => g !== F && relOf(F, g) === "Distant");
   const from = `<label class="inline small">Seen from <select data-a="bEncFrom" data-ev="change" style="width:auto">${G.map(g => `<option value="${g.id}" ${g === F ? "selected" : ""}>${esc(groupLabel(g))}${g === me ? " (" + esc(tabName(ST)) + ")" : ""}</option>`).join("")}</select></label>`;
   const sw = `<label class="bbswl pfree" title="Free Move: dragging places characters without AP or movement rules (GM setup), and group cards can be dragged into a lane to set ranges"><span class="bpsw"><input type="checkbox" data-a="bFreeMove" data-ev="change" ${free ? "checked" : ""}><span></span></span>Free Move</label>`;
   return `<section class="bpos2 lanes${free ? " free" : ""}"><div class="bposh"><b>Encounter</b><span class="small">${sum}</span><span class="pghead">${from}${sw}<button class="sm" data-a="bPos">Close</button></span></div>
-   ${free ? `<div class="pfreebar small">Free Move: dragging places characters with no AP and no movement rules. Drag a group by its header into a lane to set its range from ${esc(groupLabel(F))}.</div>` : `<div class="tiny muted pghint">Drag a character onto a group to move Near it, or into the Far or Distant lane to move that far from ${esc(groupLabel(F))}. It costs their AP and follows the movement rules. Tap a character to make them active.</div>`}
+   ${sel ? `<div class="pselbar small"><span>Moving <b>${esc(tabName(tabOf(sel)))}</b>${free ? " (Free Move: no AP)" : ` (${tabOf(sel).cur.ap} AP)`}: tap a group to move Near it, or the Far or Distant lane.</span><button class="sm" data-a="bTokSel" data-id="${sel}">Cancel</button></div>` : ""}
+   ${ph ? `<div class="tiny muted pghint">Tap a character, then tap the group or lane they go to. ${free ? "Free Move: no AP, no movement rules." : "It costs their AP and follows the movement rules."}</div>` : free ? `<div class="pfreebar small">Free Move: dragging places characters with no AP and no movement rules. Drag a group by its header into a lane to set its range from ${esc(groupLabel(F))}.</div>` : `<div class="tiny muted pghint">Drag a character onto a group to move Near it, or into the Far or Distant lane to move that far from ${esc(groupLabel(F))}. It costs their AP and follows the movement rules. Tap a character to make them active.</div>`}
    <div class="planes">${lane("Here", "Here", [F])}${lane("Far", "Far", far)}${lane("Distant", "Distant", dist)}</div>
    ${pileSpotsHTML()}<details class="encinfo"><summary title="About ranges and moving">ⓘ Ranges and moving</summary><div class="tiny muted">The same group is Near. Far: no Physical attacks unless Sharpshooter. Distant: also −10 to Spells. AOE Combat Spells hit a whole group (allies too); Omni hits everyone but the caster. Moving from Near or Distant to Far costs 1 AP, Far to Distant 1, Far to Near 1, Distant to Near 2. A Threatened or Surrounded character must win Escape Rolls to leave; Bound or Penetrated characters (and those Binding or Penetrating) can't move. Teams are set in Table setup.</div><div class="tiny warnline">⚠ manual (GM): Terrain isn't applied by the sheet.</div></details></section>`;
 }
@@ -1045,6 +1072,22 @@ async function encDrop(D, t) {
   return moveTo(s, F, to);
 }
 Object.assign(ACT, {
+  // a phone: select the character to move (again: cancel)
+  bTokSel(el) {
+    BETA_MOVESEL = BETA_MOVESEL === el.dataset.id ? "" : el.dataset.id;
+    render();
+  },
+  // a phone: the group (Near it) or lane (that range from the Seen-from group) the selected character goes to
+  async bEncTap(el) {
+    const uid = BETA_MOVESEL;
+    if (!uid || !/^(pdrop|plane)$/.test(el.dataset.k)) return;
+    BETA_MOVESEL = "";
+    try {
+      await encDrop({ kind: "tok", uid }, { dataset: { [el.dataset.k]: el.dataset.v } });
+    } finally {
+      render();
+    }
+  },
   bTokActive(el) {
     const s = tabOf(el.dataset.id);
     if (!s) return;
