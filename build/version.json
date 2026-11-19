@@ -1,7 +1,19 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.5.0",
+  "version": "0.7.6.0",
   "changelog": [
+    {
+      "v": "0.7.6.0",
+      "date": "2026-11-19",
+      "notes": [
+        "Build page (beta), from the mockup: the Sheet page's Build tab now has a section list (Identity, Level & EP, Characteristics, Traits, Blessings & Curses, Base stats & notes), the sections, and Live stats beside them.",
+        "Live stats lists HP, Mana, MR, SP, AP, Trait Points, Base and Extra Physical, Spell Damage, Weight Capacity, Corruption, PP max and the dice; hover one for every source. A pending choice shows there first as old → new: a level-up pick, or the Characteristic or Trait selected in its picker with Preview on. With nothing pending it shows what changed since Build was opened (Reset starts the comparison again).",
+        "Identity: character type, genitals and an Enemy's Category as buttons with what each sets; name, player, picture; Heroine dice and Curse Application; an Enemy's Main Body HP, Infinite Mana and Horde; the Transformation and Mech cards.",
+        "Level & EP: the level and EP with the bar; with enough EP, pick the upgrade and an optional Sacrifice Exchange, see them in Live stats, then Confirm (levels up and records both); award EP; earlier levels' choices stay editable under Earlier levels.",
+        "Characteristics and Traits: + Add opens the picker; each chosen entry is a row with its source, modifiers, options, On, by hand, order, remove and rule text; the Detailed editors fold for characteristics with many options; Trait tabs and the TP count.",
+        "Same fields and actions as the classic sections; no rule changes."
+      ]
+    },
     {
       "v": "0.7.5.0",
       "date": "2026-11-19",
