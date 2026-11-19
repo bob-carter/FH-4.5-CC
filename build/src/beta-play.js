@@ -56,14 +56,14 @@ function bpHead(s, i, isAct) {
       : "";
   return `<div class="bhead"><div class="bh1">${s.id.img ? `<img class="bav" src="${esc(s.id.img)}" alt="">` : ""}<div class="bname"><b class="bdisp">${esc(tabName(s))}</b><span class="muted small">${esc(sub)}</span></div>${badge ? `<span class="bbadge ${s.ctl || T.mode !== "players" ? "here" : "copy"}">${esc(badge)}</span>` : ""}</div>
    <div class="bpbars">${mb ? bar("hp:" + mb.n, mb.n, C.hpOf(mb.n), C.maxOf(mb.n), "hp" + (C.maxOf(mb.n) && C.hpOf(mb.n) / C.maxOf(mb.n) <= 0.25 ? " low" : "")) : ""}${bar("mm", "Mana", s.cur.mm, C.stats.MM, "mm")}${bar("pp", "PP", s.cur.pp, C.ppMax, "pp")}<button class="bpbar ap" data-a="bpAdj" data-k="ap" title="Adjust AP by hand"><span class="bpbl"><span>AP</span><b>${s.cur.ap}<span class="sub">/${apMax}</span></b></span><span class="pips">${pips}</span></button></div>
-   ${bpAdjBox(s)}
+   ${bpAdjBox(s, "head")}
    <div class="bdice small muted">SP ${s.cur.sp}/${C.stats.SP} · MR ${sgn(C.stats.MR)}${s.id.type !== "Enemy" ? " · Corruption " + C.corr : ""} · Turn ${s.cur.turn}<br>Combat ${dz("ATT")} · Evasion ${dz("EVA")} · Lewd ${dz("LEW")} · Sensitivity d${d.SEN}</div>
    ${pick ? `<div class="bh2">${pick}${isAct ? "" : `<span class="tiny muted">click to make active</span>`}</div>` : ""}
    ${T.mode === "players" && !s.ctl ? `<div class="bcopy small">${esc(tabName(s))} is played on ${esc(tblOwner(s) === "GM" ? "the GM's" : tblOwner(s) + "'s")} sheet. This is their last pasted state; pasting their next one replaces it.</div>` : ""}</div>`;
 }
 // tap a bar (or a body part): adjust it by hand, with a reason for the log
-function bpAdjBox(s) {
-  if (!BP_ADJ || BP_ADJ.uid !== TAB_ID(s)) return "";
+function bpAdjBox(s, where) {
+  if (!BP_ADJ || BP_ADJ.uid !== TAB_ID(s) || (BP_ADJ.w === "body") !== (where === "body")) return "";
   const k = BP_ADJ.k,
     part = k.startsWith("hp:") ? k.slice(3) : "";
   const lab = part || { mm: "Mana", pp: "PP", ap: "AP", sp: "SP" }[k] || k;
@@ -319,22 +319,20 @@ function bpTargets(s) {
       ["NE", "Non-Erotic"]
     ]
       .concat(R.type === "LEW" ? lewdZonesOf(t) : [])
-      .filter(([z]) => !zoneBlock(t, R.type, z) && (!hz || z === hz.zone));
+      .filter(([z]) => !zoneBlock(t, R.type, z) && (!hz || z === hz.zone))
+      .filter(([z]) => bpHasZone(t, z));
+    // the figure greys out and the Zones sit where they are on the body; Non-Erotic beside the heading
+    const zon = R.vsZone || "P",
+      za = z => `data-a="bpSet" data-k="vsZone" data-v="${z}"`,
+      ne = Z.find(([z]) => z === "NE");
     return (
       h +
-      bpRow(
-        "Their zone",
-        `<div class="bpparts">${Z.map(([z, l]) => {
-          const cp = ZONE_PART[z] ? clothPenaltyFor(tC, z) : null,
-            hole = holeFor(z),
-            stg = hole ? (t.pen || {})[hole] | 0 : 0;
-          const tag = cp
-            ? cp.txt === "Exposed"
-              ? `<span class="bptag bad">Exposed</span>`
-              : `<span class="bptag">${esc(cp.armor ? "Armor" : "Covered")}${cp.v ? " " + cp.v : ""}</span>`
-            : "";
-          return `<button class="bppart ${(R.vsZone || "P") === z ? "on" : ""}" data-a="bpSet" data-k="vsZone" data-v="${z}"><b>${esc(l)}</b>${tag}${stg ? `<span class="bptag warn">Stage ${stg}</span>` : ""}</button>`;
-        }).join("")}</div>`
+      `<div class="bprow2"><span class="bplbl">Their zone</span>${ne ? `<button class="bpopt ${zon === "NE" ? "on" : ""}" ${za("NE")}>Non-Erotic</button>` : ""}</div>` +
+      bpFigure(
+        t,
+        tC,
+        tC.parts.map(p => p.n),
+        { zones: Z.filter(([z]) => z !== "NE"), zon, zattr: za }
       )
     );
   }
@@ -363,31 +361,23 @@ function bpTargets(s) {
   // their body parts: HP, Bound, Armored, the aim penalty
   const P = tC.parts.map(p => p.n);
   if (R.type === "GRA" && hasHair(t)) P.push("Hair");
-  let L = P;
-  if (graRollNow() && L.length > 1) L = L.filter(n => n !== "Main Body");
+  // a Grapple can't take the Main Body (when there is anything else): greyed with the reason
+  const noMain = graRollNow() && P.length > 1;
   return (
     h +
-    bpRow(
-      "Their body",
-      `<div class="bpparts">${L.map(n => {
-        const p = tC.parts.find(x => x.n === n),
-          cu = p ? tC.hpOf(n) : null,
-          mx = p ? tC.maxOf(n) : null;
-        const tags = [
-          p && p.pen ? `<span class="bptag">${p.pen > 0 ? "+" : ""}${p.pen}</span>` : "",
-          t.bound[n] ? `<span class="bptag warn">Bound</span>` : "",
-          armorCovers(t, n) ? `<span class="bptag">Armored</span>` : "",
-          cu !== null && cu <= 0 ? `<span class="bptag bad">0 HP</span>` : ""
-        ].join("");
-        return `<button class="bppart ${R.vsPart === n ? "on" : ""}" data-a="bpSet" data-k="vsPart" data-v="${esc(n)}"><b>${esc(/^Tentacle/.test(n) ? tentLabel(t, n) : n)}</b>${cu !== null ? `<span class="bphp"><i style="width:${mx ? Math.max(0, Math.min(100, (cu / mx) * 100)) : 0}%"></i></span><span class="num tiny">${cu}/${mx}</span>` : ""}${tags}</button>`;
-      }).join("")}</div>`
-    )
+    (ci ? "" : `<div class="bplbl">Their body</div>`) +
+    bpFigure(t, tC, P, {
+      box: n => ({
+        on: R.vsPart === n,
+        attrs: `data-a="bpSet" data-k="vsPart" data-v="${esc(n)}"`,
+        why: noMain && n === "Main Body" ? "A Grapple can't take the Main Body" : ""
+      })
+    })
   );
 }
 // Sensitivity: the Zone hit and its source, then Roll; Climax, Masturbate and Expose beside it
-function bpSens(s) {
-  const R = s.roll,
-    zone = R.zone || "P";
+// the Zones a Sensitivity Roll can hit on this character
+function bpSensZones(s) {
   const Z = [
     ["NE", "Non-Erotic"],
     ["O", "Oral"],
@@ -402,6 +392,12 @@ function bpSens(s) {
   if (C.flags.earZone) Z.push(["EARS", "Ears"]);
   if (C.parts.some(p => p.n === "Snake Body")) Z.push(["SNAKE", "Snake Body"]);
   if (C.parts.some(p => /Tentacle/.test(p.n))) Z.push(["TENT", "Tentacle"]);
+  return Z;
+}
+function bpSens(s) {
+  const R = s.roll,
+    zone = R.zone || "P",
+    Z = bpSensZones(s);
   const opt = (k, v, lab, on) =>
     `<button class="bpopt ${on ? "on" : ""}" data-a="bpSet" data-k="${k}" data-v="${esc(v)}">${lab}</button>`;
   let h =
@@ -438,19 +434,327 @@ function bpAbil(s) {
   return `<div class="bpcomp">${rows || '<div class="small muted">No abilities.</div>'}${T.length ? `<div class="bplbl">Situational toggles</div>${T.join("")}` : ""}</div>`;
 }
 
-// ---- Body: own parts (tap one to adjust its HP), statuses, effects, turn buttons
+// ---- Body figure: the body parts laid out like a mech's damage sheet: Head on top, Arms beside the Main Body, Legs below, any
+// other part (Tails, Tentacles, Wings, Horns, extra Heads / Arms / Legs, the Snake Body, Hair for a Grapple) in a row under it.
+// Each box: HP, the aim penalty, Armor (lowest CD), clothing layers (and how many are displaced), Bound (Roll Strength), held
+// items and Pacification Equipment; every chip has a hover (data-tip; press and hold on a touch screen). Used for the target in
+// the Act composer (tap a part to aim), for Lewd / Violate (the figure greys out and the zones sit where they are on the body),
+// and for the character's own Body (tap a part to adjust its HP; Zones shows exposure, equipment and stages).
+const BP_SLOT = {
+  "Head": "g-head",
+  "Left Arm": "g-la",
+  "Main Body": "g-mb",
+  "Right Arm": "g-ra",
+  "Left Leg": "g-ll",
+  "Right Leg": "g-rl"
+};
+// the clothing sections over each standard body part
+const BP_CLOTH = {
+  "Head": ["Head"],
+  "Main Body": ["Shoulders", "Chest", "Stomach", "Hips", "Ass", "Genitalia"],
+  "Left Arm": ["L Upper Arm", "L Lower Arm"],
+  "Right Arm": ["R Upper Arm", "R Lower Arm"],
+  "Left Leg": ["L Upper Leg", "L Lower Leg"],
+  "Right Leg": ["R Upper Leg", "R Lower Leg"]
+};
+// where Pacification Equipment or an inserted item sits → its Zone; a Zone → the body part it is on
+const BP_PLACE_ZONE = {
+  Oral: "O",
+  Mouth: "O",
+  Pussy: "P",
+  Ass: "A",
+  Cock: "CK",
+  Nipples: "N",
+  Breasts: "B",
+  Clit: "CT"
+};
+const bpZonePart = z => (z === "O" || z === "EARS" ? "Head" : ["TAIL", "TENT", "SNAKE"].includes(z) ? "" : "Main Body");
+// the Zones on the figure, row by row (Non-Erotic sits beside the heading; Tail, Tentacle, Snake Body on their boxes below)
+const BP_ZROWS = [
+  ["g-z1", ["EARS", "O"]],
+  ["g-z2", ["B", "N"]],
+  ["g-z3", ["CT", "P", "CK"]],
+  ["g-z4", ["A"]]
+];
+// the figure draws only the genitals the character has (id.genitals: Pussy, Cock or Both)
+function bpHasZone(t, z) {
+  const g = (t.id && t.id.genitals) || "Pussy";
+  return z === "CK" ? g === "Cock" || g === "Both" : z === "P" || z === "CT" ? g !== "Cock" : true;
+}
+const BP_ZEXTRA = { TAIL: /Tail/, TENT: /Tentacle/, SNAKE: /^Snake Body$/ };
+const bpIc = d => `<svg class="bpic" viewBox="0 0 12 12" aria-hidden="true">${d}</svg>`;
+const BP_IC = {
+  arm: bpIc('<path d="M6 1l4.5 1.7v3.1c0 2.8-1.9 4.7-4.5 5.7C3.4 10.5 1.5 8.6 1.5 5.8V2.7z"/>'),
+  cl: bpIc('<path d="M6 1.5L11 4 6 6.5 1 4z"/><path d="M1 7l5 2.5L11 7"/>'),
+  bd: bpIc(
+    '<rect x="0.8" y="3.5" width="6" height="5" rx="2.5"/><rect x="5.2" y="3.5" width="6" height="5" rx="2.5"/>'
+  ),
+  held: bpIc('<path d="M2 10L9.5 2.5"/><path d="M7.5 2.5h2v2"/><path d="M3.5 7l1.5 1.5"/>'),
+  pe: bpIc('<rect x="2" y="5.5" width="8" height="5" rx="1"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/>')
+};
+const bpName = (t, n) => (/^Tentacle/.test(n) ? tentLabel(t, n) : n);
+const bpWhoName = id => {
+  const w = id && tabOf(id);
+  return w ? tabName(w) : "";
+};
+// a piece's sections among L, with their CD and whether they are displaced
+// (a piece displaced as a whole says so once, before its sections)
+const bpPieceSecs = (c, L) =>
+  (c.displaced && c.layer !== "Armor" ? '<span class="tipwarn">displaced</span> · ' : "") +
+  L.filter(cp => c.parts[cp])
+    .map(
+      cp =>
+        `${esc(cp)} ${effCd(c, cp)}/${effMax(c, cp)}${!c.displaced && clothDisp(c, cp) ? ' <span class="tipwarn">displaced</span>' : ""}`
+    )
+    .join(" · ");
+// clothing over sections L: {n layers, off displaced, tip} or null
+function bpClothOn(t, L, title) {
+  if (t.simpleCloth) {
+    const S = L.map(cp => [cp, simpleTop(t, cp)]).filter(x => x[1]);
+    if (!S.length) return null;
+    return {
+      n: new Set(S.map(x => x[1])).size,
+      off: 0,
+      tip: tip(
+        `<h5>Clothing · ${esc(title)}</h5>${S.map(([cp, l]) => `<div>${esc(cp)}: ${esc(l)}</div>`).join("")}<div class="tiny muted">Simplified Clothing rules: no CD.</div>`
+      )
+    };
+  }
+  const P = (t.clothes || [])
+    .filter(c => c.eq !== false && L.some(cp => c.parts[cp]))
+    .sort((a, b) => (LAYER_RANK[b.layer] | 0) - (LAYER_RANK[a.layer] | 0));
+  const live = P.filter(c => L.some(cp => c.parts[cp] && effCd(c, cp) > 0));
+  if (!live.length) return null;
+  const off = live.filter(c => L.some(cp => c.parts[cp] && clothDisp(c, cp))).length;
+  return {
+    n: live.length,
+    off,
+    tip: tip(
+      `<h5>Clothing · ${esc(title)}</h5><div class="tiny muted">Outermost first, CD per section</div>${P.map(c => `<div><b>${esc(c.name)}</b> <span class="muted">${esc(c.layer)}</span> · ${bpPieceSecs(c, L)}</div>`).join("")}`
+    )
+  };
+}
+// what is on body part n of t: armor, clothing, binding, held items, Pacification Equipment, inserted items, statuses on it
+function bpPartInfo(t, tC, n) {
+  const I = { arm: null, cl: null, bd: null, items: [], fx: [] };
+  const secs = ARMOR_COVER[n] || [];
+  const ap = secs.map(cp => [cp, armorAt(t, cp)]).filter(x => x[1]);
+  if (ap.length) {
+    let die = 0;
+    try {
+      die = armorDie(t, ap[0][0]);
+    } catch (e) {
+      die = fl(armorTotal(t) / 4);
+    }
+    const pcs = [...new Set(ap.map(x => x[1]))];
+    I.arm = {
+      cd: Math.min(...ap.map(([cp, c]) => effCd(c, cp))),
+      tip: tip(
+        `<h5>Armor · ${esc(n)}</h5>${pcs.map(c => `<div><b>${esc(c.name)}</b> · ${bpPieceSecs(c, secs)}</div>`).join("")}<div>Damage Negation d${die}</div><div class="tiny muted">${armorCovers(t, n) ? "Covers the whole part: an Attack aimed here lands on the Armor." : "Covers only part of it."}</div>`
+      )
+    };
+  }
+  if (BP_CLOTH[n]) I.cl = bpClothOn(t, BP_CLOTH[n], n);
+  if ((t.bound || {})[n]) {
+    const by = (t.boundBy || {})[n],
+      pe = (t.peApplied || []).find(r => r.part === n && (r.str | 0) > 0 && BYKEY[r.key]),
+      str = (t.boundStr || {})[n] | 0 || (pe ? pe.str | 0 : 0);
+    const who = by ? by.name || bpWhoName(by.by) : pe && pe.by ? bpWhoName(pe.by) : "";
+    I.bd = {
+      str,
+      tip: tip(
+        `<h5>Bound · ${esc(bpName(t, n))}</h5><div>${who ? `Bound by <b>${esc(who)}</b>` : "Bound"}${pe ? ` with <b>${esc(BYKEY[pe.key].n)}</b> (Pacification Equipment)` : by ? " (a hold)" : ""}.</div><div>${str ? `Roll Strength <b>${str}</b>: what an Escape is rolled against.` : "No Roll Strength set."}</div>`
+      )
+    };
+  }
+  for (const o of heldOn(t, n)) {
+    const e = BYKEY[o.key] || {};
+    I.items.push({
+      k: "held",
+      n: itemName(o),
+      tip: tip(
+        `<h5>${esc(itemName(o))}</h5><div>Held in the ${esc(o.slot || n)}</div><div class="tiny muted">${esc([e.n, e.g, e.s].filter(Boolean).join(" · "))}</div>`
+      )
+    });
+  }
+  for (const [z, x] of bpZoneThings(t)) if (bpZonePart(z) === n) I.items.push(x);
+  for (const r of t.peApplied || []) if (r.part === n && BYKEY[r.key]) I.items.push(bpPeItem(t, r));
+  I.fx = (t.status || []).filter(x => x.part === n);
+  return I;
+}
+function bpPeItem(t, r) {
+  const e = BYKEY[r.key],
+    by = bpWhoName(r.by);
+  return {
+    k: "pe",
+    n: e.n,
+    off: !!r.dis,
+    tip: tip(
+      `<h5>${esc(e.n)}</h5><div>Pacification Equipment on the ${esc(r.part)}${by ? ", applied by " + esc(by) : ""}</div>${r.str ? `<div>Roll Strength ${r.str}</div>` : ""}${r.odMax ? `<div>Overdrive ${r.od}/${r.odMax}</div>` : ""}${r.stage ? `<div>Stage ${r.stage}</div>` : ""}${r.dis ? "<div>Switched off</div>" : ""}${r.locked ? "<div>Locked with a Special Key</div>" : ""}<div class="tiny muted" style="max-width:320px">${esc(entrySummary(e))}</div>`
+    )
+  };
+}
+// Pacification Equipment and inserted items on a Zone: [[zone, item], …]
+function bpZoneThings(t) {
+  const out = [];
+  for (const r of t.peApplied || []) {
+    const z = BP_PLACE_ZONE[r.part];
+    if (z && BYKEY[r.key]) out.push([z, bpPeItem(t, r)]);
+  }
+  for (const o of t.items || []) {
+    const e = BYKEY[o.key];
+    if (!e || !o.eq || o.dropped || !itemActive(o) || !itemProps(e, o).ins) continue;
+    const z = BP_PLACE_ZONE[o.slot || "Pussy"];
+    if (z)
+      out.push([
+        z,
+        {
+          k: "pe",
+          n: itemName(o),
+          tip: tip(
+            `<h5>${esc(itemName(o))}</h5><div>Inserted · ${esc(o.slot || "Pussy")}</div><div class="tiny muted">${esc(e.n)}</div>`
+          )
+        }
+      ]);
+  }
+  return out;
+}
+const bpItemsHTML = L =>
+  L.length
+    ? `<span class="bpits">${L.map(x => `<span class="bpit ${x.k}${x.off ? " off" : ""}" data-tip="${x.tip}">${x.k === "pe" ? BP_IC.pe : BP_IC.held}<span>${esc(x.n)}</span></span>`).join("")}</span>`
+    : "";
+// one part box. o: {cls, on, why (can't pick: the reason), attrs (the click), title}
+function bpBox(t, tC, n, o) {
+  const p = tC.parts.find(x => x.n === n),
+    I = bpPartInfo(t, tC, n),
+    cu = p ? tC.hpOf(n) : null,
+    mx = p ? tC.maxOf(n) : null;
+  const pen = p ? p.pen | 0 : 0;
+  const nm = bpName(t, n);
+  const chips = [
+    I.arm
+      ? `<span class="bpst sa" data-tip="${I.arm.tip}">${BP_IC.arm}<span class="num">${I.arm.cd}</span></span>`
+      : `<span class="bpst s0" data-tip="${tip(`<h5>Armor · ${esc(nm)}</h5><div>No Armor over the ${esc(nm)}.</div>`)}">${BP_IC.arm}<span>—</span></span>`,
+    BP_CLOTH[n]
+      ? I.cl
+        ? `<span class="bpst sc" data-tip="${I.cl.tip}">${BP_IC.cl}<span class="num">${I.cl.n}${I.cl.off ? `<span class="bpoff">·${I.cl.off}↓</span>` : ""}</span></span>`
+        : `<span class="bpst sx" data-tip="${tip(`<h5>Clothing · ${esc(nm)}</h5><div>Nothing covers the ${esc(nm)}.</div>`)}">${BP_IC.cl}<span>Bare</span></span>`
+      : "",
+    I.bd
+      ? `<span class="bpst sb" data-tip="${I.bd.tip}">${BP_IC.bd}<span class="num">${I.bd.str || "Bound"}</span></span>`
+      : "",
+    ...I.fx.map(
+      x =>
+        `<span class="bpst sf" data-tip="${tip(`<h5>${esc(x.name)}</h5><div>On the ${esc(nm)}${x.turns != null ? " · " + x.turns + " turn(s) left" : ""}</div>`)}">${esc(x.name)}</span>`
+    )
+  ].join("");
+  const hp =
+    cu === null
+      ? `<span class="bppd">no HP</span>`
+      : `<span class="bphpl" data-tip="${tip(`<h5>HP · ${esc(nm)}</h5><div>${cu} of ${mx} HP${cu <= 0 ? " · at 0 HP" : ""}</div>`)}"><span class="bphp"><i style="width:${mx ? Math.max(0, Math.min(100, (cu / mx) * 100)) : 0}%"></i></span><span class="num bphpn">${cu}/${mx}</span></span>`;
+  return `<button class="bpfp ${o.cls || ""}${o.on ? " on" : ""}${I.bd ? " bound" : ""}${cu !== null && cu <= 0 ? " down" : ""}" ${o.why ? "disabled" : o.attrs || ""}${o.title ? ` title="${esc(o.title)}"` : ""}><span class="bpfn"><b>${esc(nm)}</b><span class="num bppen" data-tip="${tip(`<h5>Aim penalty · ${esc(nm)}</h5><div>${pen ? sgn(pen) : "±0"} to a roll aimed at the ${esc(nm)}.</div><div class="tiny muted">The targeting penalty for this part.</div>`)}">${pen ? sgn(pen).replace("-", "−") : "±0"}</span></span>${hp}${o.why ? `<span class="bppd why">${esc(o.why)}</span>` : ""}<span class="bpsts">${chips}</span>${bpItemsHTML(I.items)}</button>`;
+}
+// a Zone button: cover, Penetration Stage, equipment on it. zi: {z, l, on, attrs}
+function bpZoneBtn(t, tC, z, l, on, attrs, things) {
+  const cp = ZONE_PART[z] ? clothPenaltyFor(tC, z) : null,
+    hole = holeFor(z),
+    stg = hole ? (t.pen || {})[hole] | 0 : 0,
+    pb = hole && (t.penBy || {})[hole];
+  const sec = ZONE_PART[z];
+  let cover = "";
+  if (cp) {
+    const ct = sec ? bpClothOn(t, [sec], l) : null;
+    cover =
+      cp.txt === "Exposed"
+        ? `<span class="bpzt bad" data-tip="${tip(`<h5>${esc(l)}</h5><div>Exposed: nothing covers it.</div>`)}">Exposed</span>`
+        : `<span class="bpzt" data-tip="${ct ? ct.tip : tip(`<h5>${esc(l)}</h5><div>${esc(cp.txt)}</div>`)}">${cp.armor ? "Armor" : "Covered"}${cp.v ? " " + sgn(cp.v).replace("-", "−") : ""}</span>`;
+  }
+  const st = stg
+    ? `<span class="bpzt warn" data-tip="${tip(`<h5>Penetration · ${esc(l)}</h5><div>Stage ${stg}${pb ? " · by " + esc(pb.name || bpWhoName(pb.by)) + (pb.with ? " (" + esc(pb.with) + ")" : "") : ""}</div>`)}">Stage ${stg}</span>`
+    : "";
+  const eq = things.filter(x => x[0] === z).map(x => x[1]);
+  return `<button class="bpz${on ? " on" : ""}" ${attrs}><b>${esc(l)}</b>${cover || st ? `<span class="bpzts">${cover}${st}</span>` : ""}${bpItemsHTML(eq)}</button>`;
+}
+// the figure. names: parts to draw; o: {box(n) → bpBox options, dim, zones: [[z, l]…], zon (selected Zone), zattr(z) → click,
+// extraLabel}
+function bpFigure(t, tC, names, o) {
+  const std = names.filter(n => BP_SLOT[n]),
+    ext = names.filter(n => !BP_SLOT[n]);
+  const Z = o.zones || null,
+    things = Z ? bpZoneThings(t) : [];
+  const zb = ([z, l]) => bpZoneBtn(t, tC, z, l, o.zon === z, o.zattr(z), things);
+  let over = "";
+  const placed = new Set();
+  if (Z) {
+    for (const [cls, row] of BP_ZROWS) {
+      const L = row.map(z => Z.find(x => x[0] === z)).filter(Boolean);
+      L.forEach(x => placed.add(x[0]));
+      if (L.length) over += `<div class="bpzrow ${cls}">${L.map(zb).join("")}</div>`;
+    }
+  }
+  const box = n =>
+    bpBox(t, tC, n, Object.assign({}, o.box ? o.box(n) : {}, { cls: (BP_SLOT[n] || "x") + (Z ? " dim" : "") }));
+  let xrow = ext.map(n => {
+    if (Z) {
+      const zz = Z.find(([z]) => BP_ZEXTRA[z] && !placed.has(z) && BP_ZEXTRA[z].test(n));
+      if (zz) {
+        placed.add(zz[0]);
+        return zb(zz);
+      }
+    }
+    return box(n);
+  });
+  // a Zone left over (Ears without a Head, a Tail zone with no Tail box): after the extra parts
+  if (Z) Z.filter(([z]) => z !== "NE" && !placed.has(z)).forEach(x => xrow.push(zb(x)));
+  return `<div class="bpfig${Z ? " zones" : ""}">${std.map(box).join("")}${over}</div>${o.after || ""}${xrow.length ? `<div class="bplbl">${esc(o.extraLabel || "Also targetable")}</div><div class="bpxrow">${xrow.join("")}</div>` : ""}`;
+}
+// press and hold a part's chip on a touch screen: its hover tip (the click after it is swallowed)
+let BP_HOLD = 0,
+  BP_HELD = false;
+document.addEventListener(
+  "touchstart",
+  ev => {
+    clearTimeout(BP_HOLD);
+    const el = ev.target.closest && ev.target.closest(".bp [data-tip]");
+    if (!el || !TIPS[el.dataset.tip]) return;
+    const T = ev.touches[0],
+      x = T.clientX,
+      y = T.clientY;
+    BP_HOLD = setTimeout(() => {
+      BP_HELD = true;
+      tipEl.innerHTML = TIPS[el.dataset.tip];
+      tipEl.style.display = "block";
+      const w = tipEl.offsetWidth,
+        h = tipEl.offsetHeight;
+      tipEl.style.left = Math.max(4, Math.min(innerWidth - w - 4, x - w / 2)) + "px";
+      tipEl.style.top = Math.max(4, y - h - 16) + "px";
+    }, 450);
+  },
+  { passive: true }
+);
+document.addEventListener("touchend", () => clearTimeout(BP_HOLD), { passive: true });
+document.addEventListener("touchmove", () => clearTimeout(BP_HOLD), { passive: true });
+document.addEventListener(
+  "click",
+  ev => {
+    if (!BP_HELD) return;
+    BP_HELD = false;
+    tipEl.style.display = "none";
+    ev.stopPropagation();
+    ev.preventDefault();
+  },
+  true
+);
+
+// ---- Body: the character's own figure (tap a part to adjust its HP) or their Zones; statuses, effects, turn buttons
 function bpBody(s) {
-  const parts = C.parts
-    .map(p => {
-      const cu = C.hpOf(p.n),
-        mx = C.maxOf(p.n);
-      return `<button class="bppart mine ${cu <= 0 ? "down" : ""}" data-a="bpAdj" data-k="hp:${esc(p.n)}" title="Adjust ${esc(p.n)} HP by hand"><b>${esc(/^Tentacle/.test(p.n) ? tentLabel(s, p.n) : p.n)}</b><span class="bphp"><i style="width:${mx ? Math.max(0, Math.min(100, (cu / mx) * 100)) : 0}%"></i></span><span class="num tiny">${cu}/${mx}</span>${s.bound[p.n] ? `<span class="bptag warn">Bound${s.boundBy && s.boundBy[p.n] ? " · " + esc(s.boundBy[p.n].name) : ""}</span>` : ""}${armorCovers(s, p.n) ? `<span class="bptag">Armored</span>` : ""}</button>`;
-    })
-    .join("");
+  const zv = s.ui.bFig === "zones";
+  const seg = `<span class="bseg bpfseg"><button class="${zv ? "" : "on"}" data-a="bpFig" data-v="body">Body</button><button class="${zv ? "on" : ""}" data-a="bpFig" data-v="zones">Zones</button></span>`;
   const st = (s.status || [])
+    .filter(x => !x.part)
     .map(
       x =>
-        `<span class="bptag ${/Defeated|Broken|Stun/.test(x.name) ? "bad" : ""}">${esc(x.name)}${x.part ? " (" + esc(x.part) + ")" : ""}${x.turns != null ? " · " + x.turns : ""}</span>`
+        `<span class="bptag ${/Defeated|Broken|Stun/.test(x.name) ? "bad" : ""}">${esc(x.name)}${x.turns != null ? " · " + x.turns : ""}</span>`
     )
     .join("");
   const fx = (s.temps || [])
@@ -459,8 +763,41 @@ function bpBody(s) {
         `<span class="bptag" title="${esc(x.src || "")}">${esc(x.name || "Effect")}${x.turns != null ? " · " + x.turns : ""}</span>`
     )
     .join("");
-  return `<section class="bsec bpbody"><div class="bsh">Body</div><div class="bpparts">${parts}</div>
-   ${st || fx ? `<div class="bptags">${st}${fx}</div>` : ""}
+  let fig;
+  if (zv) {
+    // only the genitals they have (the Sensitivity list keeps them all)
+    const Z = bpSensZones(s).filter(([z]) => bpHasZone(s, z));
+    const pp = C.ppMax ? Math.max(0, Math.min(100, (s.cur.pp / C.ppMax) * 100)) : 0;
+    fig =
+      `<div class="bpppl"><span class="bplbl">PP</span><span class="bphp"><i style="width:${pp}%;background:var(--accent)"></i></span><span class="num small">${s.cur.pp}/${C.ppMax}</span></div>` +
+      bpFigure(
+        s,
+        C,
+        C.parts.map(p => p.n),
+        {
+          zones: Z.filter(([z]) => z !== "NE"),
+          zon: s.ui.bAct === "sens" ? s.roll.zone || "P" : "",
+          zattr: z => `data-a="bpZone" data-v="${z}" title="Roll Sensitivity on this Zone"`,
+          extraLabel: "Other parts"
+        }
+      ) +
+      `<div class="tiny muted">Tap a Zone to roll Sensitivity there. Expose and Cover are in Sensitivity.</div>`;
+  } else
+    fig = bpFigure(
+      s,
+      C,
+      C.parts.map(p => p.n),
+      {
+        box: n => ({
+          attrs: `data-a="bpAdj" data-k="hp:${esc(n)}" data-w="body"`,
+          on: BP_ADJ && BP_ADJ.uid === TAB_ID(s) && BP_ADJ.k === "hp:" + n
+        }),
+        extraLabel: "Other parts",
+        after: bpAdjBox(s, "body")
+      }
+    );
+  return `<section class="bsec bpbody"><div class="bsh bpbsh"><span>Body</span>${seg}</div>
+   ${st || fx ? `<div class="bptags" style="margin:0 0 6px">${st}${fx}</div>` : ""}${fig}
    <div class="bpbtns" style="margin-top:8px"><button class="sm primary" data-a="endTurn">End Turn ▸</button>${s.cur.inBattle ? `<button class="sm" data-a="endBattle">End Battle</button>` : `<button class="sm" data-a="startBattle">Start Battle</button>`}<button class="sm" data-a="shortRest">Short Rest…</button><button class="sm" data-a="longRest">Long Rest</button><button class="sm" data-a="bpSheet" title="This character's whole sheet">Full sheet ▸</button></div></section>`;
 }
 
@@ -499,7 +836,10 @@ const BP_ACT = {
   bpAdj(el) {
     const p = el.closest(".pane[data-pane]"),
       id = p ? p.dataset.pane : TAB_ID(ST);
-    BP_ADJ = BP_ADJ && BP_ADJ.uid === id && BP_ADJ.k === el.dataset.k ? null : { uid: id, k: el.dataset.k };
+    BP_ADJ =
+      BP_ADJ && BP_ADJ.uid === id && BP_ADJ.k === el.dataset.k
+        ? null
+        : { uid: id, k: el.dataset.k, w: el.dataset.w || "head" };
     render();
     const box = document.querySelector('.pane[data-pane="' + id + '"] .bpadjv');
     if (box) box.select();
@@ -540,6 +880,18 @@ const BP_ACT = {
       txt = { mm: "Mana", sp: "SP", pp: "PP", ap: "AP" }[k] + " " + (v > 0 ? "+" : "") + v;
     }
     log("Sheet", txt + (why ? " · " + why : ""));
+    commit();
+  },
+  // own Body section: the figure or the Zones
+  bpFig(el) {
+    ST.ui.bFig = el.dataset.v === "zones" ? "zones" : "";
+    commit();
+  },
+  // own Zones: tap one to roll Sensitivity on it (opens Sensitivity with that Zone)
+  bpZone(el) {
+    ST.roll.zone = el.dataset.v;
+    ST.ui.bAct = "sens";
+    ST.ui.rollTab = "sens";
     commit();
   },
   bpSheet(el) {

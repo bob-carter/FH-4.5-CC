@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.1.0",
+  "version": "0.7.2.0",
   "changelog": [
+    {
+      "v": "0.7.2.0",
+      "date": "2026-11-19",
+      "notes": [
+        "Body figure (beta): a character's body parts are laid out like a mech's damage sheet, with the Head on top, the Arms beside the Main Body (now the same height as the Arms) and the Legs below. Any other part (Tails, Tentacles, Wings, Horns, extra Heads, Arms and Legs, the Snake Body, Hair for a Grapple) sits in a row under the figure. Each part shows its HP, its aim penalty, Armor (lowest CD), clothing layers and how many are displaced, Bound with its Roll Strength, what it holds and the Pacification Equipment on it. Equipment on a Zone shows on that Zone and on the part it belongs to.",
+        "Hovering over any of these explains it: who bound the part and with what, and the Roll Strength; the aim penalty for that part; each clothing piece outermost first with its CD per section and whether it is displaced; the Armor piece, its CDs and Damage Negation; held items and Pacification Equipment; HP; Penetration stage. On a touch screen, press and hold.",
+        "Attack, Grapple and the other body-aimed rolls use the figure to pick the target's part (a Grapple greys out the Main Body with the reason). Lewd and Violate grey the figure out and put the target's Zones where they are on the body, each with Exposed or Covered, its Penetration stage and the equipment on it; Non-Erotic sits beside the heading, Tail, Tentacle and Snake Body Zones on their boxes below. Only the genitals the target has are drawn.",
+        "A character's own column shows the same figure under Body: tap a part to adjust its HP (the adjuster opens right under the figure). Zones switches to their own Zones with PP above; tap one to roll Sensitivity there.",
+        "Display only: every pick sets the same roll field as before, no rule changes."
+      ]
+    },
     {
       "v": "0.7.1.0",
       "date": "2026-11-19",
