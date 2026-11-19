@@ -30,7 +30,7 @@ const bpOpen = s => (s.ui.bAct || "") + "";
 function bpColumn(s, i, isAct) {
   renderS2(); // unshown: keeps ST.roll valid for this character, as the classic Rolls card did
   const T = tableOf();
-  return `<div class="pane bcol bp ${isAct ? "active" : ""} ${(s.incoming || []).length ? "waiting" : ""}" data-pane="${TAB_ID(s)}" style="--side:${sideColor(sideOf(s))}">${bpHead(s, i, isAct)}<div class="bcolbody">${bpReact(s, T)}${T.mode === "players" && !s.ctl ? "" : bpAct(s)}${bpBody(s)}</div></div>`;
+  return `<div class="pane bcol bp ${isAct ? "active" : ""} ${(s.incoming || []).length ? "waiting" : ""}" data-pane="${TAB_ID(s)}" style="--side:${sideColor(sideOf(s))}">${bpHead(s, i, isAct)}<div class="bcolbody"><div class="bpg"><div class="bpga">${bpReact(s, T)}${T.mode === "players" && !s.ctl ? "" : bpAct(s)}</div>${bpBody(s)}</div></div></div>`;
 }
 
 // ---- header: name and who controls them, then Main Body / Mana / PP / AP (tap one to adjust it). Tap the name for SP, MR,
@@ -56,7 +56,7 @@ function bpHead(s, i, isAct) {
     ? `<div class="bhmore"><div class="bpills"><button class="bpill" data-a="bpAdj" data-k="sp" title="Adjust SP by hand">SP <b>${s.cur.sp}/${C.stats.SP}</b></button><span class="bpill" title="Mana Recovery">MR <b>${sgn(C.stats.MR)}</b></span><button class="bpill" data-a="addMR" title="Add Mana Recovery to Mana">+MR</button>${C.stats.HAIRMM ? `<span class="bpill">Hair MM ${num("cur.hair", s.cur.hair, "xs")}<span class="muted">/${C.stats.HAIRMM}</span></span>` : ""}${C.stats.ACCMM ? `<span class="bpill">Item MM <b>${gemItems(s).reduce((a, o) => a + (o.gemMM | 0), 0)}</b><span class="muted">/${C.stats.ACCMM}</span></span>` : ""}<span class="bpill ${C.over ? "bad" : ""}" title="Weight Capacity">WC <b>${C.weight}/${C.stats.WC}</b>${C.over ? ` · −${2 * C.over} to rolls` : ""}</span><span class="bpill">Turn <b>${s.cur.turn}</b></span></div>${s.id.type !== "Enemy" ? `<div class="bpills"><span class="bpill">Corruption <b>${C.corr}</b> <span class="muted">${esc(C.stage)} · spent ${s.cur.corrSpent}/${Math.abs(C.corr)} · ±</span>${num("cur.corrAdj", s.cur.corrAdj, "xs")}</span></div>` : ""}
        <div class="small muted">Combat ${dz("ATT")} · Evasion ${dz("EVA")} · Lewd ${dz("LEW")} · Curse ${dz("CUR")} · Violate ${dz("VIO")} · Sensitivity d${d.SEN}</div>${bpForm(s)}</div>`
     : "";
-  return `<div class="bhead"><button class="bh1" data-a="bpHead" aria-expanded="${open}" title="${open ? "Hide" : "Show"} SP, MR, Corruption, dice${hasHenshin(s) ? " and the form switch" : ""}">${s.id.img ? `<img class="bav" src="${esc(s.id.img)}" alt="">` : ""}<span class="bname"><b class="bdisp">${esc(tabName(s))}</b><span class="muted small">${esc(sub)}</span></span>${badge ? `<span class="bbadge ${s.ctl || T.mode !== "players" ? "here" : "copy"}">${esc(badge)}</span>` : ""}<span class="bhcar" aria-hidden="true">${open ? "▴" : "▾"}</span></button>
+  return `<div class="bhead"><button class="bh1" data-a="bpHead" ${TABS.length > 1 && !betaPhone() ? `data-drag="${TAB_ID(s)}" data-kind="col"` : ""} aria-expanded="${open}" title="${open ? "Hide" : "Show"} SP, MR, Corruption, dice${hasHenshin(s) ? " and the form switch" : ""}">${s.id.img ? `<img class="bav" src="${esc(s.id.img)}" alt="">` : ""}<span class="bname"><b class="bdisp">${esc(tabName(s))}</b><span class="muted small">${esc(sub)}</span></span>${badge ? `<span class="bbadge ${s.ctl || T.mode !== "players" ? "here" : "copy"}">${esc(badge)}</span>` : ""}<span class="bhcar" aria-hidden="true">${open ? "▴" : "▾"}</span></button>
    <div class="bpbars">${mb ? bar("hp:" + mb.n, mb.n, C.hpOf(mb.n), C.maxOf(mb.n), "hp" + (C.maxOf(mb.n) && C.hpOf(mb.n) / C.maxOf(mb.n) <= 0.25 ? " low" : "")) : ""}${bar("mm", "Mana", s.cur.mm, C.stats.MM, "mm")}${bar("pp", "PP", s.cur.pp, C.ppMax, "pp")}<button class="bpbar ap" data-a="bpAdj" data-k="ap" title="Adjust AP by hand"><span class="bpbl"><span>AP</span><b>${s.cur.ap}<span class="sub">/${apMax}</span></b></span><span class="pips">${pips}</span></button></div>
    ${bpAdjBox(s, "head")}${more}
    ${T.mode === "players" && !s.ctl ? `<div class="bcopy small">${esc(tabName(s))} is played on ${esc(tblOwner(s) === "GM" ? "the GM's" : tblOwner(s) + "'s")} sheet. This is their last pasted state; pasting their next one replaces it.</div>` : ""}</div>`;
@@ -188,7 +188,7 @@ function bpReact(s, T) {
     tell = `<div class="bask">Ask ${esc(tblPlayer(s))} how ${esc(tabName(s))} reacts, then click their choice. <button class="sm" data-a="bAskCopy">Copy the question</button></div>`;
   if (T.mode === "players" && !s.ctl && L.length)
     tell = `<div class="bask">${esc(tabName(s))} answers on ${esc(tblOwner(s) === "GM" ? "the GM's" : tblOwner(s) + "'s")} sheet: Send, and they react there.</div>`;
-  const auto =
+  const autoBtn =
     L.length && s.id.type === "Enemy" && (T.mode !== "players" || s.ctl)
       ? `<button class="sm" data-a="bAutoReact" title="Roll this character's reactions in order (the first contest each time) until every roll is answered">Auto-react</button>`
       : "";
@@ -205,28 +205,54 @@ function bpReact(s, T) {
           ? OUT_TEXT[p.type](p)
           : p.label;
     const need = ST.id.type === "Enemy" ? "more than " + p.total : p.total + " or more";
-    const big = contests
-      .map(
-        ([k, r]) =>
-          `<button class="bpbig primary" data-a="incDefend" data-id="${p.id}" data-k="${k}" title="${esc(RNAME[r])} must reach ${need}">${esc(RNAME[r])}${r !== k ? " (Indomitable)" : ""} <span class="num">d${C.dice[r]} ${sgn(C.rolls[r] ? C.rolls[r].add : 0)}</span></button>`
-      )
-      .join("");
-    const others = reactButtons(p, first) + rxButtons(p) + dnButton(p),
+    // Damage Negation is the last reaction: offered as the main answer once nothing is left to contest with
+    const dnL = auto("dnAuto") || p.dnRolled ? [] : dnPlan(p),
+      dnTxt = dnL
+        .map(
+          x =>
+            (x.k === "nat" ? "" : x.label.replace(/^armor$/, "Armor") + " ") +
+            "d" +
+            x.n +
+            (x.roll ? " + modifiers" : "")
+        )
+        .join(" + "),
+      dnNow = !contests.length && dnL.length;
+    const big =
+      contests
+        .map(
+          ([k, r]) =>
+            `<button class="bpbig primary" data-a="incDefend" data-id="${p.id}" data-k="${k}" title="${esc(RNAME[r])} must reach ${need}">${esc(RNAME[r])}${r !== k ? " (Indomitable)" : ""} <span class="num">d${C.dice[r]} ${sgn(C.rolls[r] ? C.rolls[r].add : 0)}</span></button>`
+        )
+        .join("") +
+      (dnNow
+        ? `<button class="bpbig primary" data-a="bpDN" data-id="${p.id}" title="Roll Damage Negation and take what is left of the hit">Damage Negation <span class="num">${esc(dnTxt)}</span></button>`
+        : "");
+    const others = reactButtons(p, first) + rxButtons(p) + (p.dnRolled ? dnButton(p) : ""),
       holds = holdOptions(p) ? holdOptions(p) + boundOptions(p) : "";
     return `<div class="bpcard prompt" style="--rkc:${bpRkVar(p.type)}">${L.length > 1 ? `<span class="bpn rxnum">${n + 1}</span>` : ""}<div class="bplbl warn">${esc(p.from)} → ${esc(tabName(s))}</div>
      <div class="bptot"><span class="num">${p.total}</span><span><b>${esc(p.label)}</b>${p.top ? " · top 20%" : ""}<br><span class="muted small">at ${esc(bpWhere(p))}</span></span></div>
-     ${rxOrderHTML(p)}
-     <div class="small">${contests.length ? "To avoid it: " + need + "." : "No reaction left to contest with."} <span class="muted">If it lands: ${esc(land)}.</span>${p.tried && p.tried.length ? ` <span class="muted">Already failed: ${p.tried.map(esc).join(", ")}.</span>` : ""}${p.sent ? ` <span class="muted">Sent in state ${p.sent | 0}.</span>` : ""}</div>
-     <div class="bpbtns">${big}${contests.length ? `<button class="sm" data-a="incSkip" data-id="${p.id}" data-k="${next.join(" ")}" title="Don&#39;t roll this one: go straight to the next reaction">Skip ${esc([...new Set(contests.map(([, r]) => RNAME[r]))].join(" or "))}</button>` : ""}<button class="sm ${contests.length ? "" : "primary"}" data-a="incAccept" data-id="${p.id}">Accept</button><button class="sm" data-a="incNegate" data-id="${p.id}" title="The table agrees it doesn't happen">Negate</button></div>
+     ${bpRxOrder(p, dnL.length, dnNow)}
+     <div class="small">${contests.length ? "To avoid it: " + need + "." + (dnL.length ? ` <span class="muted">If every reaction fails: Damage Negation (${esc(dnTxt)}).</span>` : "") : dnNow ? "Every reaction failed: Damage Negation reduces the damage." : "No reaction left to contest with."} <span class="muted">If it lands: ${esc(land)}.</span>${p.tried && p.tried.length ? ` <span class="muted">Already failed: ${p.tried.map(esc).join(", ")}.</span>` : ""}${p.sent ? ` <span class="muted">Sent in state ${p.sent | 0}.</span>` : ""}</div>
+     <div class="bpbtns">${big}${contests.length ? `<button class="sm" data-a="incSkip" data-id="${p.id}" data-k="${next.join(" ")}" title="Don&#39;t roll this one: go straight to the next reaction">Skip ${esc([...new Set(contests.map(([, r]) => RNAME[r]))].join(" or "))}</button>` : ""}<button class="sm ${contests.length || dnNow ? "" : "primary"}" data-a="incAccept" data-id="${p.id}"${dnNow ? ` title="Take the hit without rolling Damage Negation"` : ""}>${dnNow ? "Accept without it" : "Accept"}</button><button class="sm" data-a="incNegate" data-id="${p.id}" title="The table agrees it doesn't happen">Negate</button></div>
      ${others || holds ? `<div class="bpother"><span class="muted tiny">Other answers</span>${others}${holds}</div>` : ""}</div>`;
   }).join("");
   const prompts = P.map(
     p =>
       `<div class="bpcard bpprompt prompt"><div class="bplbl warn">${esc(p.title)}</div><div class="small">${esc(p.text)}${p.sent ? ` <span class="muted">Sent in state ${p.sent | 0}.</span>` : ""}</div><div class="bpbtns">${p.btns.map((b, k) => `<button class="sm ${b.cls || ""}" data-a="promptBtn" data-id="${p.id}" data-i="${k}">${esc(b.label)}</button>`).join("")}<button class="sm" data-a="promptDismiss" data-id="${p.id}">Dismiss</button></div></div>`
   ).join("");
-  return `<section class="bsec bpreact incoming" data-j="inc"><div class="bsh">React <span class="bcount">${L.length + P.length}</span>${auto}</div>${tell}${ans}${cards}${prompts}</section>`;
+  return `<section class="bsec bpreact incoming" data-j="inc"><div class="bsh">React <span class="bcount">${L.length + P.length}</span>${autoBtn}</div>${tell}${ans}${cards}${prompts}</section>`;
 }
 
+// the reaction order, with Damage Negation as the last reaction before the roll lands
+function bpRxOrder(p, dn, dnNow) {
+  let h = rxOrderHTML(p);
+  const sep = '<span class="muted"> → </span>',
+    i = h.lastIndexOf(sep + '<span class="rxstep');
+  if (!dn || i < 0) return h;
+  const n = (h.match(/class="rxstep[^"]*"><b>/g) || []).length + 1;
+  const tail = h.slice(i).replace('<span class="rxstep on">Accept: it lands', '<span class="rxstep">then it lands');
+  return h.slice(0, i) + sep + `<span class="rxstep ${dnNow ? "on" : ""}"><b>${n}</b> Damage Negation</span>` + tail;
+}
 // what this character's answers to rolls against them did: the newest answers not yet dismissed (from their own log)
 const BP_ANS_RE =
   /^(Accepted|Negated|Failed to contest|Dodged|Contested|Defended against|Parried|Evaded|Interrupted)\b/;
@@ -1250,6 +1276,13 @@ function bpBody(s) {
 }
 
 const BP_ACT = {
+  // Damage Negation as a reaction: roll it, then take what is left (the classic Damage Negation button, then Accept)
+  bpDN(el) {
+    const p = (ST.incoming || []).find(x => x.id === el.dataset.id);
+    if (!p) return;
+    if (!p.dnRolled) ACT.incDN(el);
+    ACT.incAccept(el);
+  },
   bpAct(el) {
     const k = el.dataset.k,
       R = ST.roll;

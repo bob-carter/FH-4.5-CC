@@ -1162,3 +1162,17 @@ details.bbsec[open] .bbcar{transform:rotate(45deg)}
 .bpz.bpzs,body.dense .bpz.bpzs{min-width:0;max-width:none;width:100%;min-height:0;padding:3px 6px;gap:0;font-size:11.5px}
 .bpzs b{font-size:11.5px}
 .bpzs .bpzt{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+/* v0.7.14 · a wide column puts its sections side by side at a steady width: React + Actions | Body, then React | Actions | Body */
+.bpg{min-width:0}
+@container (min-width:700px){
+.bp .bpg{display:grid;grid-template-columns:repeat(2,minmax(320px,560px));justify-content:center;gap:12px;align-items:start}
+.bp .bpg>.bpbody{position:sticky;top:0}
+}
+@container (min-width:1060px){.bp .bpg:has(>.bpga>.bpreact){grid-template-columns:repeat(3,minmax(320px,560px))}.bp .bpga:has(>.bpreact){display:contents}}
+/* drag to reorder characters */
+[data-drag]{touch-action:pan-x pan-y}
+.bh1[data-drag]{cursor:grab}
+body.bdragon,body.bdragon *{cursor:grabbing!important;user-select:none!important}
+.bdragging{opacity:.45}
+.bdropl{box-shadow:inset 3px 0 0 var(--accent),-3px 0 0 var(--accent)!important}
+.bdropr{box-shadow:inset -3px 0 0 var(--accent),3px 0 0 var(--accent)!important}

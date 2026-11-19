@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.13.0",
+  "version": "0.7.14.0",
   "changelog": [
+    {
+      "v": "0.7.14.0",
+      "date": "2026-11-19",
+      "notes": [
+        "React (beta): Damage Negation is the last reaction. While a contest is left the card says what Damage Negation would roll if every reaction fails; once none is left, Damage Negation is the main answer (it rolls and takes what is left of the hit in one step), beside Accept without it. The Reaction order line shows it as the last step. Auto-react uses it too.",
+        "Columns (beta): a wide column puts its sections side by side at a steady width instead of stretching them: React and Actions beside Body, and with room for three (one character on a wide screen), React, Actions and Body each in their own pane. Narrow columns and phones are unchanged.",
+        "Characters (beta): drag a character chip, or a column header, onto another to reorder them; the columns follow the order. On a touch screen, hold the chip for a moment, then drag.",
+        "Same rules: Damage Negation rolls and applies exactly as the Damage Negation button and Accept did."
+      ]
+    },
     {
       "v": "0.7.13.0",
       "date": "2026-11-19",

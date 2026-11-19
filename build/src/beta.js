@@ -109,10 +109,10 @@ function betaChips() {
       : on
         ? "tap to hide their column"
         : "tap to show them in a column (up to 4)";
-    return `<span class="bchip ${on ? "shown" : ""}" data-a="bShow" data-i="${i}" role="button" tabindex="0" aria-pressed="${on}" style="--side:${sideColor(sideOf(s))}" title="${esc(tabName(s))} · ${esc(s.id.type === "Enemy" ? s.enemy.cat : s.id.type)}${own ? " · " + esc(own) : ""} · ${mb ? esc(mb.n) + " " + cu + "/" + mx : ""}: ${why}">${s.id.img ? `<img class="thumb" src="${esc(s.id.img)}" alt="">` : `<i class="dot"></i>`}<b>${esc(tabName(s))}</b>${mb ? `<span class="bchp ${mx && cu / mx <= 0.25 ? "low" : ""}" aria-hidden="true"><i style="width:${mx ? Math.max(0, Math.min(100, (cu / mx) * 100)) : 0}%"></i></span><span class="bchn">${cu}</span>` : ""}${own ? `<span class="tiny muted">${esc(own)}</span>` : ""}${n ? `<span class="badge" title="${n} roll${n > 1 ? "s" : ""} to answer">${n}</span>` : ""}<button class="x" data-a="tabClose" data-i="${i}" title="Close ${esc(tabName(s))}" aria-label="Close ${esc(tabName(s))}">✕</button></span>`;
+    return `<span class="bchip ${on ? "shown" : ""}" data-a="bShow" data-i="${i}" data-drag="${TAB_ID(s)}" role="button" tabindex="0" aria-pressed="${on}" style="--side:${sideColor(sideOf(s))}" title="${esc(tabName(s))} · ${esc(s.id.type === "Enemy" ? s.enemy.cat : s.id.type)}${own ? " · " + esc(own) : ""} · ${mb ? esc(mb.n) + " " + cu + "/" + mx : ""}: ${why}">${s.id.img ? `<img class="thumb" src="${esc(s.id.img)}" alt="">` : `<i class="dot"></i>`}<b>${esc(tabName(s))}</b>${mb ? `<span class="bchp ${mx && cu / mx <= 0.25 ? "low" : ""}" aria-hidden="true"><i style="width:${mx ? Math.max(0, Math.min(100, (cu / mx) * 100)) : 0}%"></i></span><span class="bchn">${cu}</span>` : ""}${own ? `<span class="tiny muted">${esc(own)}</span>` : ""}${n ? `<span class="badge" title="${n} roll${n > 1 ? "s" : ""} to answer">${n}</span>` : ""}<button class="x" data-a="tabClose" data-i="${i}" title="Close ${esc(tabName(s))}" aria-label="Close ${esc(tabName(s))}">✕</button></span>`;
   }).join(
     ""
-  )}<button class="sm" data-a="tabNew" title="New blank character">+ New</button><button class="sm" data-a="tabDup" title="Copy ${esc(tabName(ST))} (e.g. several identical enemies)">Duplicate</button>${TABS.length > 1 && !phone ? `<span class="tiny muted bchint">Tap a character to show or hide their column · up to 4</span>` : ""}</div>`;
+  )}<button class="sm" data-a="tabNew" title="New blank character">+ New</button><button class="sm" data-a="tabDup" title="Copy ${esc(tabName(ST))} (e.g. several identical enemies)">Duplicate</button>${TABS.length > 1 && !phone ? `<span class="tiny muted bchint">Tap a character to show or hide their column · up to 4 · drag to reorder</span>` : ""}</div>`;
 }
 // who controls a character, in a few words (the column header and the chips)
 function betaBadge(s, short) {
@@ -520,7 +520,7 @@ function betaAutoReact(st) {
         next = contestKeys(p, first).length ? first : chain[1] || first,
         contests = contestKeys(p, next);
       if (contests.length) ACT.incDefend({ dataset: { id: p.id, k: contests[0][0] } });
-      else ACT.incAccept({ dataset: { id: p.id } });
+      else ACT.bpDN({ dataset: { id: p.id } }); // Damage Negation (when there is any), then Accept
       did++;
       C = compute(ST);
       const L2 = ST.incoming || [],
@@ -766,6 +766,108 @@ document.addEventListener("keydown", ev => {
     ev.preventDefault();
     ev.target.click();
   }
+});
+// ---- drag to reorder: a character's chip, or their column header, dropped before or after another character's. A mouse drags
+// at once; a finger holds for a moment first (so the chip strip still scrolls)
+let BDRAG = null;
+function bdragTarget(x, y, D = BDRAG) {
+  const el = document.elementFromPoint(x, y);
+  const t = el && el.closest("[data-drag]");
+  return t && D && t.dataset.drag !== D.uid && (t.dataset.kind || "") === D.kind ? t : null;
+}
+function bdragMark(t, x) {
+  document.querySelectorAll(".bdropl,.bdropr").forEach(e => e.classList.remove("bdropl", "bdropr"));
+  if (!t) return null;
+  const r = t.getBoundingClientRect(),
+    after = x > r.left + r.width / 2;
+  t.classList.add(after ? "bdropr" : "bdropl");
+  return after;
+}
+function bdragStart() {
+  BDRAG.on = true;
+  BDRAG.src.classList.add("bdragging");
+  document.body.classList.add("bdragon");
+}
+function bdragEnd(drop, ev) {
+  const D = BDRAG;
+  BDRAG = null;
+  if (!D) return;
+  clearTimeout(D.timer);
+  document.body.classList.remove("bdragon");
+  D.src.classList.remove("bdragging");
+  if (!D.on) return;
+  const t = drop && bdragTarget(ev.clientX, ev.clientY, D),
+    after = t && bdragMark(t, ev.clientX);
+  bdragMark(null);
+  // the click that ends a drag doesn't toggle the chip
+  const swallow = e => {
+    e.stopPropagation();
+    e.preventDefault();
+  };
+  document.addEventListener("click", swallow, { capture: true, once: true });
+  setTimeout(() => document.removeEventListener("click", swallow, { capture: true }), 0);
+  if (!t) return;
+  const from = TABS.findIndex(s => TAB_ID(s) === D.uid);
+  if (from < 0) return;
+  const [s] = TABS.splice(from, 1);
+  let to = TABS.findIndex(x => TAB_ID(x) === t.dataset.drag);
+  if (to < 0) return TABS.splice(from, 0, s);
+  TABS.splice(to + (after ? 1 : 0), 0, s);
+  // the columns follow the new order
+  const ix = id => TABS.findIndex(x => TAB_ID(x) === id);
+  if (Array.isArray(LAYOUT.panes)) LAYOUT.panes.sort((a, b) => ix(a) - ix(b));
+  commit();
+}
+document.addEventListener("pointerdown", ev => {
+  if (!BETA_LIVE || !betaOn() || ev.button > 0 || ev.target.closest("button.x,input,select,textarea")) return;
+  const src = ev.target.closest("[data-drag]");
+  if (!src || TABS.length < 2) return;
+  BDRAG = {
+    uid: src.dataset.drag,
+    kind: src.dataset.kind || "",
+    src,
+    x: ev.clientX,
+    y: ev.clientY,
+    on: false,
+    touch: ev.pointerType !== "mouse"
+  };
+  if (BDRAG.touch) BDRAG.timer = setTimeout(() => BDRAG && bdragStart(), 380);
+});
+document.addEventListener("pointermove", ev => {
+  if (!BDRAG) return;
+  const far = Math.abs(ev.clientX - BDRAG.x) + Math.abs(ev.clientY - BDRAG.y) > 6;
+  if (!BDRAG.on) {
+    if (!far) return;
+    if (BDRAG.touch) {
+      // moved before the hold: it's a scroll, not a drag
+      clearTimeout(BDRAG.timer);
+      BDRAG = null;
+      return;
+    }
+    bdragStart();
+  }
+  bdragMark(bdragTarget(ev.clientX, ev.clientY), ev.clientX);
+});
+document.addEventListener("pointerup", ev => bdragEnd(true, ev));
+document.addEventListener("pointercancel", ev => {
+  if (BDRAG && BDRAG.on) return; // a held finger: keep the drag (touchmove below stops the scroll)
+  bdragEnd(false, ev);
+});
+document.addEventListener(
+  "touchmove",
+  ev => {
+    if (BDRAG && BDRAG.on) {
+      ev.preventDefault();
+      const t = ev.touches[0];
+      bdragMark(bdragTarget(t.clientX, t.clientY), t.clientX);
+      BDRAG.lx = t.clientX;
+      BDRAG.ly = t.clientY;
+    }
+  },
+  { passive: false }
+);
+document.addEventListener("touchend", () => {
+  if (BDRAG && BDRAG.on && BDRAG.lx != null) bdragEnd(true, { clientX: BDRAG.lx, clientY: BDRAG.ly });
 });
 // the More menu closes on a click anywhere else
 document.addEventListener("click", ev => {
