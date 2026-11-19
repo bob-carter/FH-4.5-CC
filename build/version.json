@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.19.0",
+  "version": "0.7.20.0",
   "changelog": [
+    {
+      "v": "0.7.20.0",
+      "date": "2026-11-19",
+      "notes": [
+        "Build (beta): added Characteristics and Traits fold. Each one shows a single line (name, book and group, its modifiers, a ⚠ count, On, by hand, move, remove); tap its name to unfold its options, warnings and rule text. The Added list itself folds too, with Unfold all / Fold all. Folds are remembered; Add a Characteristic / Trait still folds as before.",
+        "Build: each section has its own icon and colour (header, top edge, section list); added entries have a coloured edge by book (Body, Soul, Physical, Magic, Blessing & Curse).",
+        "Gear: the meters have icons and colour; items show an icon and a coloured edge by group (Warfare, Apparel, Expendable, Utility, Pacification Equipment, Narrative), clothing pieces by layer (Underwear, Outerwear, Overwear, Armor), with the same colour on the coverage table and the CD bar.",
+        "Same fields and actions; no rule changes."
+      ]
+    },
     {
       "v": "0.7.19.0",
       "date": "2026-11-19",

@@ -29,7 +29,10 @@ function bbPage() {
   if (!BB_BASE[id]) BB_BASE[id] = bbVals(C, ST);
   const isE = ST.id.type === "Enemy";
   const nav = BB_SECS.filter(([k]) => !(isE && k === "lvl"))
-    .map(([k, l]) => `<button data-a="bbJump" data-v="${k}">${esc(l)}</button>`)
+    .map(
+      ([k, l]) =>
+        `<button class="bbs-${k}" data-a="bbJump" data-v="${k}"><span class="bbic" aria-hidden="true">${BB_IC[k] || ""}</span>${esc(l)}</button>`
+    )
     .join("");
   return `<div class="bbuild"><nav class="bbnav" aria-label="Build sections">${nav}<div class="tiny muted bbsaved">Saved in this browser · changes apply at once</div></nav>
    <div class="bbmain">${bbIdentity()}${isE ? "" : bbLevel()}${bbChars()}${bbTraits()}${bbCard("bc", "Blessings & Curses", `${ST.bc.length} placed · effects, locations, resistance`, bbBC())}${bbNotes()}</div>
@@ -177,19 +180,29 @@ function bbLevel() {
 // ---- an owned Characteristic or Trait: name, where it's from, its modifiers, its options, on / by hand, order, rule text
 function bbOwned(kind, arr) {
   if (!arr.length) return `<div class="small muted">None yet.</div>`;
-  return arr
+  const RO = ST.ui.bbRow || {};
+  const rows = arr
     .map((o, i) => {
       const e = BYKEY[o.key];
       if (!e)
         return `<div class="bbrow"><span class="badline">Unknown entry ${esc(o.key)}</span><button class="sm danger" data-a="rmEntry" data-k="${kind}" data-i="${i}">✕</button></div>`;
       const w = reqCheck(e),
-        ctl = entryControls(kind, i, o, e),
-        off = o.on === false;
-      return `<div class="bbrow ${off ? "off" : ""}"><div class="bbrh"><span class="bbrn"><b>${esc(e.n)}</b>${implChip(e)}<span class="tiny muted">${esc(e.b)} · ${esc(e.g)}${e.s ? " · " + esc(e.s) : ""}${o.by ? " · given by " + esc(o.by) : ""}${o.free ? " · free" : ""}</span></span><span class="bbract"><label class="bbswl"><span class="bpsw"><input type="checkbox" data-bind="${kind}.${i}.on" ${off ? "" : "checked"} aria-label="${esc(e.n)} on"><span></span></span>On</label>${handChk(kind, i, o, e)}<button class="sm" data-a="mvEntry" data-k="${kind}" data-i="${i}" data-d="-1" title="Move up" aria-label="Move ${esc(e.n)} up">↑</button><button class="sm danger" data-a="rmEntry" data-k="${kind}" data-i="${i}" title="Remove ${esc(e.n)}" aria-label="Remove ${esc(e.n)}">✕</button></span></div>
-       <div class="bbmods">${entryModChips(e, o)}</div>${ctl ? `<div class="bbctl">${ctl}</div>` : ""}${w.map(x => `<div class="warnline small">⚠ ${esc(x)}</div>`).join("")}${e.meta ? `<div class="tiny muted">${esc(e.meta)}</div>` : ""}
-       <details class="bbtext"><summary>Rule text</summary><div class="entry-text">${esc(((e.d ? e.d + "\n\n" : "") + (e.x || "")).trim() || "(no rule text)")}</div></details></div>`;
+        off = o.on === false,
+        rk = kind + ":" + o.key,
+        open = !!RO[rk],
+        ctl = open ? entryControls(kind, i, o, e) : "";
+      return `<div class="bbrow bk-${esc(String(e.b || "").toLowerCase())}${off ? " off" : ""}${open ? " open" : ""}"><div class="bbrh"><button class="bbrt" data-a="bbRowTog" data-k="${esc(rk)}" aria-expanded="${open}" title="${open ? "Fold" : "Unfold: options and rule text"}"><span class="bbrcar" aria-hidden="true"></span><span class="bbrn"><b>${esc(e.n)}</b><span class="tiny muted">${esc(e.b)} · ${esc(e.g)}${e.s ? " · " + esc(e.s) : ""}${o.by ? " · given by " + esc(o.by) : ""}${o.free ? " · free" : ""}</span></span></button>${implChip(e)}${w.length ? `<span class="bptag warn" title="${esc(w.join(" · "))}">⚠ ${w.length}</span>` : ""}<span class="bbract"><label class="bbswl"><span class="bpsw"><input type="checkbox" data-bind="${kind}.${i}.on" ${off ? "" : "checked"} aria-label="${esc(e.n)} on"><span></span></span>On</label>${handChk(kind, i, o, e)}<button class="sm" data-a="mvEntry" data-k="${kind}" data-i="${i}" data-d="-1" title="Move up" aria-label="Move ${esc(e.n)} up">↑</button><button class="sm danger" data-a="rmEntry" data-k="${kind}" data-i="${i}" title="Remove ${esc(e.n)}" aria-label="Remove ${esc(e.n)}">✕</button></span></div>
+       ${
+         open
+           ? `<div class="bbmods">${entryModChips(e, o)}</div>${ctl ? `<div class="bbctl">${ctl}</div>` : ""}${w.map(x => `<div class="warnline small">⚠ ${esc(x)}</div>`).join("")}${e.meta ? `<div class="tiny muted">${esc(e.meta)}</div>` : ""}
+       <details class="bbtext"><summary>Rule text</summary><div class="entry-text">${esc(((e.d ? e.d + "\n\n" : "") + (e.x || "")).trim() || "(no rule text)")}</div></details>`
+           : (m => (/No fixed modifiers/.test(m) ? "" : `<div class="bbmods bbmods1">${m}</div>`))(entryModChips(e, o))
+       }</div>`;
     })
     .join("");
+  const on = ST.ui["bbOwn_" + kind] !== false,
+    nOpen = arr.filter(o => RO[kind + ":" + o.key]).length;
+  return `<details class="bbown" data-a="bbOwnOpen" data-k="${kind}" ${on ? "open" : ""}><summary><span class="bbownh">Added</span><span class="bcount">${arr.length}</span></summary><div class="bbownt">${nOpen < arr.length ? `<button class="bplink" data-a="bbRowAll" data-k="${kind}" data-v="1">Unfold all</button>` : ""}${nOpen ? `<button class="bplink" data-a="bbRowAll" data-k="${kind}" data-v="0">Fold all</button>` : ""}<span class="tiny muted">Tap a name for its options and rule text</span></div>${rows}</details>`;
 }
 function bbChars() {
   const adv = bbSecBody(renderS5a());
@@ -379,6 +392,28 @@ const BB_ACT = {
   }
 };
 Object.assign(ACT, BB_ACT);
+Object.assign(ACT, {
+  // fold or unfold an added Characteristic or Trait (its options, warnings and rule text)
+  bbRowTog(el) {
+    const R = (ST.ui.bbRow = ST.ui.bbRow || {}),
+      k = el.dataset.k;
+    if (R[k]) delete R[k];
+    else R[k] = 1;
+    commit();
+  },
+  bbRowAll(el) {
+    const kind = el.dataset.k,
+      R = (ST.ui.bbRow = ST.ui.bbRow || {}),
+      L = kind === "chars" ? ST.chars : ST.traits;
+    L.forEach(o => {
+      if (el.dataset.v === "1") R[kind + ":" + o.key] = 1;
+      else delete R[kind + ":" + o.key];
+    });
+    commit();
+  }
+});
+// each Build section's icon (the cards and the section list)
+const BB_IC = { id: "◉", lvl: "▲", chars: "❖", traits: "✦", bc: "✧", notes: "✎" };
 // the Build page's folds remember whether they are open (a picker, Earlier levels, Detailed editors)
 document.addEventListener(
   "toggle",
@@ -387,6 +422,7 @@ document.addEventListener(
     if (!(d instanceof HTMLDetailsElement) || !d.closest(".bbuild")) return;
     const a = d.dataset.a;
     if (a === "bbPickOpen") ST.ui["bbPick_" + d.dataset.k] = d.open;
+    else if (a === "bbOwnOpen") ST.ui["bbOwn_" + d.dataset.k] = d.open;
     else if (a === "bbEarly") ST.ui.bbEarly = d.open;
     else if (a === "bbAdv") ST.ui.bbAdv = d.open;
     else return;
@@ -403,7 +439,7 @@ const bbOpenOf = id => {
   return id in O ? !!O[id] : id === "id";
 };
 const bbCard = (id, title, sub, body) =>
-  `<details class="bbsec" id="bb-${id}" data-a="bbSec" data-k="${id}" ${bbOpenOf(id) ? "open" : ""}><summary class="bbsh"><h3 class="bdisp">${esc(title)}</h3>${sub ? `<span class="muted small">${sub}</span>` : ""}<span class="bbcar" aria-hidden="true"></span></summary><div class="bbsb">${body}</div></details>`;
+  `<details class="bbsec bbs-${id}" id="bb-${id}" data-a="bbSec" data-k="${id}" ${bbOpenOf(id) ? "open" : ""}><summary class="bbsh">${BB_IC[id] ? `<span class="bbic" aria-hidden="true">${BB_IC[id]}</span>` : ""}<h3 class="bdisp">${esc(title)}</h3>${sub ? `<span class="muted small">${sub}</span>` : ""}<span class="bbcar" aria-hidden="true"></span></summary><div class="bbsb">${body}</div></details>`;
 
 // the entry picker: Book, a search, the Group, then the entries as a list; the chosen one shows its modifiers, warnings and
 // rule text with Add and Preview (Live stats shows what adding it changes)
