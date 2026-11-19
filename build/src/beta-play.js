@@ -61,14 +61,20 @@ function bpHead(s, i, isAct) {
    ${bpAdjBox(s, "head")}${more}
    ${T.mode === "players" && !s.ctl ? `<div class="bcopy small">${esc(tabName(s))} is played on ${esc(tblOwner(s) === "GM" ? "the GM's" : tblOwner(s) + "'s")} sheet. This is their last pasted state; pasting their next one replaces it.</div>` : ""}</div>`;
 }
-// tapping one of your own body parts: its HP (a change and a reason, no step buttons), Escape when it is Bound, what it holds
-// (Unequip) and what it could hold (Equip here), and the clothing and Armor over it (Take off / Put on)
+// tapping one of your own body parts opens its card: HP with a compact change field (it doesn't grab the keyboard), Escape when
+// it is Bound, a Holding drop-down (equip a carried item here, or nothing), and the clothing and Armor over it: a Worn switch and
+// each section's CD, editable
 function bpPartBox(s, part) {
   const now = C.hpOf(part),
     max = C.maxOf(part),
-    nm = bpName(s, part);
-  let h = `<div class="bpadj bppbox" role="dialog" aria-label="${esc(nm)}"><div class="bppbh"><b>${esc(nm)}</b><span class="muted small">${now}/${max} HP</span><button class="sm" data-a="bpAdjClose" aria-label="Close">✕</button></div>
-   <div class="bplbl">HP</div><div class="bpadjrow"><input class="bpadjv" type="number" value="0" aria-label="Change to ${esc(nm)} HP (negative for damage)" title="Negative for damage, positive to heal"><input class="bpadjwhy" placeholder="Why? (shows in the log)"><button class="primary" data-a="bpAdjGo">Apply</button></div>`;
+    nm = bpName(s, part),
+    pc = C.parts.find(p => p.n === part),
+    pen = pc ? pc.pen | 0 : 0,
+    pct = max ? Math.max(0, Math.min(100, (now / max) * 100)) : 0;
+  let h = `<div class="bpadj bpx2" role="dialog" aria-label="${esc(nm)}">
+   <div class="bpx2h"><span class="bpx2t"><b>${esc(nm)}</b><span class="muted small">aim ${pen ? sgn(pen).replace("-", "−") : "±0"}${(s.bound || {})[part] ? ' · <span class="bpx2w">Bound</span>' : ""}</span></span><button class="bpx2c" data-a="bpAdjClose" aria-label="Close">✕</button></div>
+   <div class="bpx2hp"><span class="num"><b>${now}</b><span class="muted">/${max} HP</span></span><span class="bphp ${now <= 0 ? "low" : ""}"><i style="width:${pct}%"></i></span></div>
+   <div class="bpx2adj"><input class="bpadjv" type="number" inputmode="numeric" placeholder="±HP" aria-label="Change to ${esc(nm)} HP (negative for damage)" title="Negative for damage, positive to heal"><input class="bpadjwhy" placeholder="Reason (for the log)" aria-label="Reason"><button class="bpx2go" data-a="bpAdjGo" title="Apply the change">Apply</button></div>`;
   // binding
   if ((s.bound || {})[part]) {
     const by = (s.boundBy || {})[part],
@@ -76,40 +82,59 @@ function bpPartBox(s, part) {
     const R = (s.peApplied || [])
       .map((r, j) => [r, j])
       .filter(([r]) => r.part === part && BYKEY[r.key] && (r.str | 0) > 0);
-    h += `<div class="bplbl warn">Bound${by ? " by " + esc(by.name) : ""}${str ? " · Roll Strength " + str : ""}</div><div class="bpbtns"><button class="sm primary" data-a="escBound" data-p="${esc(part)}" title="Escape Roll for this part">Escape</button>${R.map(([r, j]) => `<button class="sm" data-a="peEscape" data-j="${j}" title="Escape Roll against its Roll Strength ${r.str | 0}">Escape the ${esc(BYKEY[r.key].n)}</button>`).join("")}</div>`;
+    h += `<div class="bpx2tile warn"><div class="bpx2l">Bound${by ? " by " + esc(by.name) : ""}${str ? ` <span class="num">· Strength ${str}</span>` : ""}</div><div class="bpx2row"><button class="bpx2btn" data-a="escBound" data-p="${esc(part)}">Escape</button>${R.map(([r, j]) => `<button class="bpx2btn ghost" data-a="peEscape" data-j="${j}" title="Escape Roll against its Roll Strength ${r.str | 0}">Escape the ${esc(BYKEY[r.key].n)}</button>`).join("")}</div></div>`;
   }
-  // items held in this part, and items that could be
+  // holding: one drop-down
   const held = heldOn(s, part).map(o => [o, s.items.indexOf(o)]);
   const could = s.items
     .map((o, i) => [o, i])
     .filter(([o]) => {
-      const e = BYKEY[o.key];
-      if (!e || o.eq || o.dropped || o.stored || !isHeldItem(o)) return false;
+      if (!BYKEY[o.key] || o.eq || o.dropped || o.stored || !isHeldItem(o)) return false;
       try {
         return heldPicker(s, o, C).some(([v]) => v === part || slotParts(v).includes(part));
       } catch (er) {
         return false;
       }
     });
-  if (held.length || could.length)
-    h += `<div class="bplbl">Items</div>${held.map(([o, i]) => `<div class="bppline"><span>${esc(itemName(o))} <span class="muted small">held</span></span><button class="sm" data-a="bgEq" data-i="${i}">Unequip</button></div>`).join("")}${could.map(([o, i]) => `<div class="bppline"><span>${esc(itemName(o))} <span class="muted small">carried</span></span><button class="sm" data-a="bpEquipAt" data-i="${i}" data-p="${esc(part)}">Equip here</button></div>`).join("")}`;
-  // clothing and Armor over this part
+  if (held.length || could.length) {
+    const cur = held.length ? String(held[0][1]) : "";
+    h += `<div class="bpx2tile"><div class="bpx2l">Holding</div><select class="bpx2sel" data-a="bpHold" data-ev="change" data-p="${esc(part)}" aria-label="What the ${esc(nm)} holds"><option value="" ${cur ? "" : "selected"}>Nothing</option>${held.map(([o, i]) => `<option value="${i}" ${String(i) === cur ? "selected" : ""}>${esc(itemName(o))}</option>`).join("")}${could.length ? `<optgroup label="Carried: equip here">${could.map(([o, i]) => `<option value="${i}">${esc(itemName(o))}</option>`).join("")}</optgroup>` : ""}</select>${
+      held.length > 1
+        ? `<div class="tiny muted">Also held: ${held
+            .slice(1)
+            .map(([o]) => esc(itemName(o)))
+            .join(", ")}</div>`
+        : ""
+    }</div>`;
+  }
+  // clothing and Armor over this part: Worn switch, CD per section
   const secs = BP_CLOTH[part] || [];
   const pieces = (s.clothes || [])
     .map((c, i) => [c, i])
     .filter(([c]) => secs.some(cp => c.parts[cp]))
     .sort(([a], [b]) => (LAYER_RANK[b.layer] | 0) - (LAYER_RANK[a.layer] | 0));
   if (pieces.length)
-    h += `<div class="bplbl">Clothing &amp; Armor</div>${pieces
+    h += `<div class="bpx2tile"><div class="bpx2l">Clothing &amp; Armor</div>${pieces
       .map(([c, i]) => {
         const worn = c.eq !== false;
-        const cd = secs
+        const cds = secs
           .filter(cp => c.parts[cp])
-          .map(cp => effCd(c, cp) + "/" + effMax(c, cp))
-          .join(" · ");
-        return `<div class="bppline ${worn ? "" : "off"}"><span>${esc(c.name)} <span class="muted small">${esc(c.layer)} · CD ${cd}${worn ? "" : " · not worn"}</span></span><button class="sm" data-a="bpWear" data-i="${i}" data-v="${worn ? "0" : "1"}">${worn ? "Take off" : "Put on"}</button></div>`;
+          .map(
+            cp =>
+              `<label class="bpx2cd"><span>${esc(cp)}</span><input type="number" class="n xs" data-bind="clothes.${i}.parts.${cp}.cd" value="${effCd(c, cp)}" min="0" max="${effMax(c, cp)}" inputmode="numeric" aria-label="${esc(c.name)} ${esc(cp)} CD"><span class="muted">/${effMax(c, cp)}</span></label>`
+          )
+          .join("");
+        return `<div class="bpx2pc ${worn ? "" : "off"}"><div class="bpx2pch"><label class="bpsw" title="${worn ? "Worn: tap to take it off" : "Not worn: tap to put it on"}"><input type="checkbox" data-bind="clothes.${i}.eq" ${worn ? "checked" : ""} aria-label="${esc(c.name)} worn"><span></span></label><span class="bpx2pn"><b>${esc(c.name)}</b><span class="muted small">${esc(c.layer)}${
+          c.layer === "Armor"
+            ? " · DN d" +
+              armorDie(
+                s,
+                secs.find(cp => c.parts[cp])
+              )
+            : ""
+        }${clothDisp(c, secs.find(cp => c.parts[cp]) || "") ? " · displaced" : ""}</span></span></div><div class="bpx2cds">${cds}</div></div>`;
       })
-      .join("")}`;
+      .join("")}</div>`;
   return h + `</div>`;
 }
 // tap a bar (or a body part): adjust it by hand, with a reason for the log
@@ -1198,7 +1223,7 @@ const BP_ACT = {
         : { uid: id, k: el.dataset.k, w: el.dataset.w || "head" };
     render();
     const box = document.querySelector('.pane[data-pane="' + id + '"] .bpadjv');
-    if (box) box.select();
+    if (box && !(BP_ADJ && BP_ADJ.w === "body")) box.select();
   },
   bpAdjStep(el) {
     const box = el.closest(".bpadj").querySelector(".bpadjv");
@@ -1251,6 +1276,27 @@ const BP_ACT = {
     if (!o) return;
     const L = heldPicker(ST, o, C).map(([v]) => v);
     o.slot = L.includes(p) ? p : L.find(v => slotParts(v).includes(p)) || o.slot;
+    setPath("items." + i + ".eq", true);
+    afterBind("items." + i + ".eq", true);
+    commit();
+  },
+  // the part card's Holding drop-down: Nothing unequips what the part holds; a carried item is equipped there
+  bpHold(el) {
+    const p = el.dataset.p,
+      v = el.value;
+    if (v === "") {
+      heldOn(ST, p).forEach(o => {
+        const i = ST.items.indexOf(o);
+        setPath("items." + i + ".eq", false);
+        afterBind("items." + i + ".eq", false);
+      });
+      return commit();
+    }
+    const i = +v,
+      o = ST.items[i];
+    if (!o || o.eq) return commit();
+    const L = heldPicker(ST, o, C).map(([x]) => x);
+    o.slot = L.includes(p) ? p : L.find(x => slotParts(x).includes(p)) || o.slot;
     setPath("items." + i + ".eq", true);
     afterBind("items." + i + ".eq", true);
     commit();
