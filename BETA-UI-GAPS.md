@@ -1,55 +1,30 @@
-# Beta UI: what the new Play columns don't do yet
+# Beta UI: what the new layout doesn't do yet
 
-The beta branch (`beta/new-ui`) replaced the classic controls in the Play columns with the mockup's: React cards, Act chips with a short composer, body-part target chips, a Body grid and a tap-to-adjust popover. The rules are unchanged, because every button still runs the classic action. Some classic controls have no new home yet. They are listed here so each one gets rebuilt.
+The beta branch (`beta/new-ui`) replaced the classic controls on the Play page with the mockup's: React cards, Act / React action chips with a short composer, the body figure, a Body section with Details tabs, and a tap-to-adjust popover. The rules are unchanged, because every button still runs the classic action.
 
-Until then, most of them are still reachable on the **Sheet page** (Sheet: name › a tab), which still shows the classic sections. Any of them can also be used from **More › Classic layout**.
+## Play page: closed in v0.7.5.0
 
-## Act composer (was the Rolls card)
+Every control the classic Play page had now has a home on the beta Play page:
 
-- **Dice override**, **Corruption to spend** on a roll, and Sensitivity's **Situational ±** and **dice override**.
-- **Zone mods** (vs Curse, vs Enthrallment, vs Impregnation, Arms, Hair…) and the **manual target-part penalty** used when no character is targeted.
-- **Spells:** the **casting mode** (Polemokinesis modes), **Cast as** a Spell form, **Cast with the Womb** (Womanhood), and **Omni: include yourself**.
-- **Trait Spells' own controls** (`tsControls`) and the **Empower / Depower** roll pick.
-- **Item use controls** (`peUseCtl`): the Pacification items' "use with" choices.
-- **Controls added by entries through the registry** (`moreRollUI`), for example the Inter-Dimensional Storage item pick.
-- **Toggles:** **Swift Form** (use Evasion), **Whirlwind Dance**, **Gentle** (Lewd / Violate), and **Slip inside** (+AP, no layer penalty).
-- **Violate › Penetrate with** an item already inserted (push deeper).
-- **Aim at an item they carry.** Aiming at their body or their clothing works.
-- **Armor piece hit** choice when one part has several. The default piece is used.
-- **Whole piece** for Dress Malfunction.
-- **Counter Dodge / Parry follow-up:** the "no AP, can't be dodged" note and **Cancel counter**. The roll itself still works.
-- **The Vigil button** (Blessed modification).
-- **Warnings** about body-part actions, and about a covered or missing Cock for Lewd / Violate.
-- **Sensitivity:** the **Clothing on zone** override, the **PP multiplier**, the **Penetration ×** display, and the "targetable from N PP" notes for the Nipples and Clit.
-- **The per-character roll log and its Export.** The Combat Log beside the columns and its Export… replace it.
+- **Act composer:** the roll's own controls appear under Using: casting mode, Cast as a Spell form, Womb casting, Trait Spell controls, Empower / Depower, item "use with" choices, registry controls (such as the Inter-Dimensional Storage item pick), Pay Mana with, Swift Form, Feint, Charge, Trick Shot, Assassin, Gentle, imbues and physical status effects. **More** holds the dice override, Corruption to spend, zone mods and the target part when nobody is targeted (Target › "Nobody: aim by hand"). Notes (Counter Dodge / Parry with Cancel counter, Trait Spell rule text) and warnings (body-part actions, a covered or missing Cock, a disabled roll) sit above the Roll button; Vigil sits under it. A Trait Spell with no roll shows **Cast**.
+- **Targets:** Whirlwind Dance, Omni "Include yourself", aiming at an item they carry, Whole piece for Dress Malfunction (with the clothing note), the Armor piece hit, Slip inside for Lewd, Penetrate with for Violate, and the "no roll needed" note for Trait Spells.
+- **Sensitivity:** Clothing on zone, Penetration ×, PP multiplier, the armor and "targetable from N PP" warnings, and More (situational, dice override).
+- **React:** the "Sent in state N" note on incoming rolls and prompts.
+- **Column header (tap the name):** +MR, Hair MM, Item MM, Weight Capacity and the over-weight penalty, Corruption spent and its ± adjustment, SP.
+- **Body › Details tabs:** Effects (add and remove statuses and temporary effects), Binding & damage (Bound, Bound Roll Strength, Escape, Hair, the Roll Strength helper, a hit or heal by hand, Roll Damage Negation), Penetration (stages, maximum stage, holds, Pacification Equipment applied), Clothing (the one-line rows, displacing), Trackers (trackers, ejaculation and pregnancy, Telepathy, items), Dice & modifiers (dice sizes, damage with the manual damage modifiers, roll modifiers, Sensitivity modifiers), Forms & Mech (adding, renaming and deleting states, "Disable all Traits while Civilian", the Mech panel).
+- **Combat Log:** with a character's filter on, "Export <name>'s log" exports that character's own log.
+- **Columns:** More › Columns has "Anchor the first column" and "Follow incoming rolls".
 
-## React
+Several Details tabs and composer fields reuse the classic cards' own controls inside the new layout, restyled to fit a column; they can be redrawn in the mockup's style later without losing anything.
 
-- The **"Sent in state N"** note on incoming rolls and prompts.
+## By design
 
-## Column body (was the Combat Dashboard)
+- **Viewing a whole sheet inside a column:** Full sheet ▸ opens the Sheet page instead.
+- **The per-character roll log** is replaced by the shared Combat Log beside the columns (filter by character, Export…).
 
-- **The resource strip extras:** Hair MM, Item MM, Weight Capacity and the over-weight penalty, Corruption spent and its ± adjustment, and **+MR**.
-- **Binding details:** Bound Roll Strength and **Escape** for a Bound limb, and Hair Bound.
-- **Roll Damage Negation** by hand.
-- **The Penetration card:** stages per hole and the maximum stage.
-- **Adding and removing statuses and temporary effects.** They are shown, but can't be changed here.
-- **The reference tabs:** Dice, Damage, Roll mods and Sensitivity mods.
-- **The one-line clothing rows**, including displacing clothing.
-- **Manual damage modifiers** (EPD, multipliers, Spell Damage).
-- **Ejaculation and pregnancy counters**, and **Telepathy**.
-- **Forms:** adding, renaming and deleting Transformed states, and "Disable all Traits while Civilian". The state switch itself is in the column.
-- **The Mech panel** (Full Mech / Compact Mode).
-- **Viewing a whole sheet inside a column.** Full sheet ▸ opens the Sheet page instead.
+## Not yet rebuilt (outside the Play columns)
 
-## Page shell (v0.7.3.0)
-
-- **Columns** are now chosen with the character chips (tap to show or hide, up to 4). The classic **Columns 1–4** buttons, the **character picker in each column header**, and the classic **Anchor left** and **Follow incoming rolls** options have no beta home.
-- **Hiding the Combat Log** (◂) still works on desktop; on a phone the log is its own page.
-
-## Elsewhere
-
-- **Encounter & positions** is still the classic panel.
+- **Encounter & positions** (Positions in the top bar) is still the classic panel.
 - **The Sheet page** (Build, Gear, Body & Pleasure, Rolls & log, Text sheet) is still the classic sections. The mockup's Build and Gear pages are to come.
 - **Paste** has no preview yet.
 - **Copies** of characters played on another sheet aren't locked against edits.

@@ -34,7 +34,21 @@ function renderS3() {
    )}<input type="number" class="n s" id="dmgAmt" placeholder="dmg"><button class="sm" data-a="damagePart">Apply</button><button class="sm" data-a="healPart">Heal</button>${C.stats.DNEG ? `<span class="muted">Damage Negation d${C.stats.DNEG}</span><button class="sm" data-a="rollDN">Roll DN</button>` : ""}</div>
    ${hasHair(ST) ? `<div class="small" style="margin-top:6px">${chk("bound.Hair", ST.bound.Hair, "Hair Bound")}${ST.bound.Hair && ST.boundStr && ST.boundStr.Hair ? ` <span class="muted">· Bound Roll Strength ${ST.boundStr.Hair}${ST.boundBy && ST.boundBy.Hair ? " (by " + esc(ST.boundBy.Hair.name) + ")" : ""}</span>` : ""}</div>` : ""}${boundCalcHTML()}${zeroHpNotes()}</div>`;
   // penetration + status/temps
-  h += `<div class="card"><h4>Penetration <span class="r small"><label class="inline" title="The character's limit: penetration never goes past this stage">Max stage ${sel(
+  h += penCardHTML() + `</div>`;
+  // Trackers and Items side by side (each takes half the width even when the other is missing; one column when narrow)
+  {
+    const pair = [trackersHTML(), itemsDashHTML()].filter(Boolean);
+    if (pair.length) h += `<div class="grid g2f dashpair">${pair.join("")}</div>`;
+  }
+  h += telepathyHTML();
+  h += renderStatusPanel();
+  h += renderClothing();
+  h += refTabs(s3RefHTML());
+  return sec("s3", "3 · Combat Dashboard", "stats, HP, binding, status & temporary effects, clothing, modifiers", h);
+}
+// the Penetration card: maximum stage, each hole's stage, holds, Pacification Equipment applied (the classic dashboard and the beta column)
+function penCardHTML() {
+  return `<div class="card"><h4>Penetration <span class="r small"><label class="inline" title="The character's limit: penetration never goes past this stage">Max stage ${sel(
     "penMax",
     [6, 5, 4, 3, 2, 1].map(n => [n, "Stage " + n]),
     ST.penMax ?? 6,
@@ -53,18 +67,14 @@ function renderS3() {
          )}</td><td class="small">${esc((PEN_DESC[k] || [])[ST.pen[k]] || "")}</td><td><b>×${(k === "Nipples" ? NIP_PEN_MULT : PEN_MULT)[ST.pen[k]]}</b></td></tr>`
      )
      .join("")}</table></div>
-   ${holdsHTML()}<div class="small muted" style="margin-top:4px">Stage 5+: Struggle no longer possible. Each extra Cock/Tentacle in the same hole: −20 Violate per Cock/Tentacle.</div>${peAppliedHTML()}</div></div>`;
-  // Trackers and Items side by side (each takes half the width even when the other is missing; one column when narrow)
-  {
-    const pair = [trackersHTML(), itemsDashHTML()].filter(Boolean);
-    if (pair.length) h += `<div class="grid g2f dashpair">${pair.join("")}</div>`;
-  }
-  h += telepathyHTML();
-  h += renderStatusPanel();
-  h += renderClothing();
-  // dice & damage
-  const dw = C.dice.why;
-  const refAt = h.length;
+   ${holdsHTML()}<div class="small muted" style="margin-top:4px">Stage 5+: Struggle no longer possible. Each extra Cock/Tentacle in the same hole: −20 Violate per Cock/Tentacle.</div>${peAppliedHTML()}</div>`;
+}
+// the reference cards (Dice Sizes, Damage with its manual modifiers, Roll Modifiers, Sensitivity Modifiers), shown as tabs by refTabs
+function s3RefHTML() {
+  const s = C.stats,
+    d = C.dice,
+    dw = C.dice.why;
+  let h = "";
   h += `<div class="grid g2" style="margin-top:12px"><div class="card"><h4>Dice Sizes (automatic)</h4><div class="tw"><table><tr><th>Roll</th><th>Dice</th></tr>
    ${["ATT", "GRA", "LEW", "CUR", "VIO", "EVA", "ESC", "STR", "RES"].map(r => `<tr class="${d.disabled.has(r) ? "hl" : ""}"><td>${RNAME[r]}</td><td><b>${d.disabled.has(r) || !d[r] ? "Disabled" : "d" + d[r]}</b>${r === "EVA" && d.EVAraw ? ` <span class="muted small">(from d${d.EVAraw})</span>` : ""}</td></tr>`).join("")}
    <tr><td>Sensitivity</td><td><b>d${d.SEN}</b></td></tr>${d.BAR ? `<tr><td>Mana Barrier</td><td><b>d${d.BAR}</b></td></tr>` : ""}${regRule(ST, "chastityBarrier") ? `<tr><td>Chastity Barrier</td><td><b>${chaDice() ? "d" + chaDice() : "Destroyed"}</b></td></tr>` : ""}</table></div>
@@ -126,8 +136,7 @@ function renderS3() {
      })
      .join("")}
    </table></div><div class="small muted" style="margin-top:6px">Zone totals include the All [SEN] modifier. Clothing penalties are added at roll time from the zone's outermost intact layer.</div></div></div>`;
-  h = h.slice(0, refAt) + refTabs(h.slice(refAt));
-  return sec("s3", "3 · Combat Dashboard", "stats, HP, binding, status & temporary effects, clothing, modifiers", h);
+  return h;
 }
 function modFactorSpan(f, list, title) {
   const id = tip(srcTable(list, title));
@@ -244,33 +253,7 @@ function renderS4() {
   h += `<div class="card"><h4>Sensitivity Roll Buffs & Debuffs</h4><div class="tw"><table><tr><th>Effect</th><th>Modifier</th><th>Expires</th></tr>${sensT.map(t => `<tr><td>${esc(t.name)}</td><td>${chipsFor(t.mods)}</td><td>${t.next ? "next Sensitivity roll" : t.turns + " turn(s)"}</td></tr>`).join("") || `<tr><td colspan="3" class="muted small">None active.</td></tr>`}</table></div>
    <div class="small" style="margin-top:6px">Orgasms this battle: <b>${ST.orgasms}</b> · Sensitivity rolls this turn: <b>${ST.cur.sensThisTurn}</b></div>
    <div class="small muted">These also appear in the Status & Temporary Effects panel in the Combat Dashboard.</div></div>`;
-  // ejaculation tracker
-  if (ST.id.genitals === "Cock" || ST.id.genitals === "Both" || C.parts.some(p => /Tentacle/.test(p.n))) {
-    const maxDelay = regRule(ST, "noEjacDelay") ? 0 : regRule(ST, "longEjacDelay") ? 6 : 3;
-    h += `<div class="card"><h4>Ejaculation Tracker</h4><div class="row"><div><label>Delays used (max ${maxDelay})</label>${num("ejac.delays", ST.ejac.delays, "s")}</div><div><label>Forced Direct chance bonus %</label>${num("ejac.bonus", ST.ejac.bonus, "s")}</div><div><label>Consecutive Willing rolls</label>${num("ejac.consec", ST.ejac.consec, "s")}</div><div><label>Refractory turns left</label>${num("ejac.refractory", ST.ejac.refractory, "s")}</div></div>
-     <div class="flex" style="margin-top:8px"><button class="sm" data-a="ejaculate" data-k="Forced">Forced Ejaculation</button><button class="sm" data-a="ejaculate" data-k="Willing">Willing Ejaculation</button><button class="sm" data-a="delayEjac">Delay (0 AP)</button></div>
-     <div class="small muted" style="margin-top:6px">Willing chance by consecutive rolls: 1–2 top 20% · 3–4 top 40% · 5–6 top 60% · 7–8 top 80% · 9 = 100%. Ejaculation: PP −800, Refractory 1 turn per Cock/Tentacle. Willing ejaculation Mana loss to opponent: Outside −25 · Oral −50 · Ass −100 · Pussy −200.</div></div>`;
-  }
-  // pregnancy
-  if (ST.id.genitals !== "Cock") {
-    if (C.flags.noPreg && !ST.preg.stage)
-      h += `<div class="card"><h4>Pregnancy</h4><div class="small muted">Can't be impregnated (infertile Womb).</div></div>`;
-    else
-      h += `<div class="card"><h4>Pregnancy</h4><div class="row"><div><label>Stage</label>${sel(
-        "preg.stage",
-        [
-          [0, "Not pregnant"],
-          [1, "Stage 1"],
-          [2, "Stage 2"],
-          [3, "Stage 3"],
-          [4, "Stage 4"],
-          [5, "Stage 5"],
-          ["B", "After birth (5 turns)"]
-        ],
-        ST.preg.stage
-      )}</div><div><label>Speed</label>${sel("preg.mode", ["Fast", "Slow"], ST.preg.mode)}</div><div><label>Turns pregnant</label>${num("preg.turn", ST.preg.turn, "s")}</div></div>
-     ${ST.preg.stage ? `<div class="small" style="margin-top:6px">${pregText()}</div>` : `<div class="small muted" style="margin-top:6px">Impregnation resist: Resistance ≥ opponent's Lewd/Violate dice + 10 × consecutive creampies. Stages advance automatically with turns (Fast: 2 turns/stage, Slow: 20) starting 5 turns after impregnation.</div>`}</div>`;
-  }
+  h += s4CountersHTML();
   // chart reference
   h += `<div class="card" style="grid-column:1/-1"><h4>Sensitivity Chart Reference</h4><div class="grid g3">
    <div><b class="small">General (1–50)</b><table>${GEN_CHART.map((r, i) => `<tr class="${last && last.total <= r[0] && (i === 0 || last.total > GEN_CHART[i - 1][0]) ? "hl" : ""}"><td class="num">${i ? GEN_CHART[i - 1][0] + 1 : 1}–${r[0]}</td><td>${r[1]}</td><td class="num">−${r[2]}</td><td class="small">${r[3]}</td></tr>`).join("")}</table></div>
@@ -759,4 +742,37 @@ function isCovered(loc) {
   };
   const p = map[loc];
   return p && C.cov.parts[p] && C.cov.parts[p].covered;
+}
+
+// the Ejaculation Tracker and Pregnancy cards (the Pleasure section and the beta column)
+function s4CountersHTML() {
+  let h = "";
+  // ejaculation tracker
+  if (ST.id.genitals === "Cock" || ST.id.genitals === "Both" || C.parts.some(p => /Tentacle/.test(p.n))) {
+    const maxDelay = regRule(ST, "noEjacDelay") ? 0 : regRule(ST, "longEjacDelay") ? 6 : 3;
+    h += `<div class="card"><h4>Ejaculation Tracker</h4><div class="row"><div><label>Delays used (max ${maxDelay})</label>${num("ejac.delays", ST.ejac.delays, "s")}</div><div><label>Forced Direct chance bonus %</label>${num("ejac.bonus", ST.ejac.bonus, "s")}</div><div><label>Consecutive Willing rolls</label>${num("ejac.consec", ST.ejac.consec, "s")}</div><div><label>Refractory turns left</label>${num("ejac.refractory", ST.ejac.refractory, "s")}</div></div>
+     <div class="flex" style="margin-top:8px"><button class="sm" data-a="ejaculate" data-k="Forced">Forced Ejaculation</button><button class="sm" data-a="ejaculate" data-k="Willing">Willing Ejaculation</button><button class="sm" data-a="delayEjac">Delay (0 AP)</button></div>
+     <div class="small muted" style="margin-top:6px">Willing chance by consecutive rolls: 1–2 top 20% · 3–4 top 40% · 5–6 top 60% · 7–8 top 80% · 9 = 100%. Ejaculation: PP −800, Refractory 1 turn per Cock/Tentacle. Willing ejaculation Mana loss to opponent: Outside −25 · Oral −50 · Ass −100 · Pussy −200.</div></div>`;
+  }
+  // pregnancy
+  if (ST.id.genitals !== "Cock") {
+    if (C.flags.noPreg && !ST.preg.stage)
+      h += `<div class="card"><h4>Pregnancy</h4><div class="small muted">Can't be impregnated (infertile Womb).</div></div>`;
+    else
+      h += `<div class="card"><h4>Pregnancy</h4><div class="row"><div><label>Stage</label>${sel(
+        "preg.stage",
+        [
+          [0, "Not pregnant"],
+          [1, "Stage 1"],
+          [2, "Stage 2"],
+          [3, "Stage 3"],
+          [4, "Stage 4"],
+          [5, "Stage 5"],
+          ["B", "After birth (5 turns)"]
+        ],
+        ST.preg.stage
+      )}</div><div><label>Speed</label>${sel("preg.mode", ["Fast", "Slow"], ST.preg.mode)}</div><div><label>Turns pregnant</label>${num("preg.turn", ST.preg.turn, "s")}</div></div>
+     ${ST.preg.stage ? `<div class="small" style="margin-top:6px">${pregText()}</div>` : `<div class="small muted" style="margin-top:6px">Impregnation resist: Resistance ≥ opponent's Lewd/Violate dice + 10 × consecutive creampies. Stages advance automatically with turns (Fast: 2 turns/stage, Slow: 20) starting 5 turns after impregnation.</div>`}</div>`;
+  }
+  return h;
 }

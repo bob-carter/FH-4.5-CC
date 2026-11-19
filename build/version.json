@@ -1,7 +1,20 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.4.0",
+  "version": "0.7.5.0",
   "changelog": [
+    {
+      "v": "0.7.5.0",
+      "date": "2026-11-19",
+      "notes": [
+        "Play gaps closed (beta): every control the classic Play page had now has a home in the new layout (BETA-UI-GAPS.md lists them).",
+        "Act composer: the roll's own controls under Using (casting mode, Cast as, Womb casting, Trait Spell and item controls, registry controls, Pay Mana with, Swift Form, Feint, Charge, Trick Shot, Assassin, Gentle, imbues); More with the dice override, Corruption to spend, zone mods and the target part when nobody is targeted; notes, warnings, Cancel counter and Vigil; Cast for a Trait Spell with no roll. Using lists every part the classic list did (zones for Lewd, Violate and Curse, an item for Violate, Fangs, Hair).",
+        "Targets: Whirlwind Dance, Omni Include yourself, aiming at an item they carry, Whole piece for Dress Malfunction, the Armor piece hit, Slip inside, Penetrate with, and Nobody (aim by hand).",
+        "Sensitivity: Clothing on zone, Penetration ×, PP multiplier, the warnings, situational and dice override. React cards show Sent in state N.",
+        "Column header (tap the name): +MR, Hair MM, Item MM, Weight Capacity and its penalty, Corruption spent and ±. Body › Details tabs: Effects, Binding & damage (Bound, Roll Strength, Escape, a hit or heal by hand, Damage Negation), Penetration, Clothing, Trackers (with ejaculation, pregnancy, Telepathy, items), Dice & modifiers, Forms & Mech.",
+        "Combat Log: Export a character's own log from their filter. More › Columns: Anchor the first column, Follow incoming rolls.",
+        "Classic code: the Rolls card names its pieces for the composer, and the Penetration card, the reference tables and the ejaculation and pregnancy cards are functions both layouts use; the classic layout looks and works as before (its Weapon field now sits after the roll's other controls). No rule changes."
+      ]
+    },
     {
       "v": "0.7.4.0",
       "date": "2026-11-19",

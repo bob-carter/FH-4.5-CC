@@ -488,23 +488,27 @@ function renderS2() {
   const tab = rollTab();
   // Combat Roll card: compact, rarely used fields under "More"
   const tgtZone = `${R.vs && tabOf(R.vs) ? "" : `<div><label>Target</label>${sel("roll.target", TARGETS, R.target)}</div>`}<div><label>Zone mods</label>${sel("roll.zone2", ZONES, R.zone2 || "")}</div>`;
-  const spellBits = `${
+  const spTypeSel = rtype.startsWith("SPELL:")
+    ? `<div><label>Spell type</label>${sel(
+        "roll.spType",
+        [
+          ["Single", "Single-Target"],
+          ["AOE", "AOE"],
+          ["Omni", "Omni"]
+        ],
+        R.spType || "Single"
+      )}</div>`
+    : "";
+  // the roll's own extra controls (casting mode, Trait Spell and item controls, toggles, Pay Mana with…): the beta composer shows these
+  const spellExtra = `${
     rtype.startsWith("SPELL:")
-      ? `<div><label>Spell type</label>${sel(
-          "roll.spType",
-          [
-            ["Single", "Single-Target"],
-            ["AOE", "AOE"],
-            ["Omni", "Omni"]
-          ],
-          R.spType || "Single"
-        )}</div><div><label>Casting mode</label>${sel(
+      ? `<div><label>Casting mode</label>${sel(
           "roll.spMode",
           Object.keys(PK_MODES).map(k => [k, k + " (" + PK_MODES[k][0] + ")"]),
           R.spMode || "Normal"
         )}</div>${spellForms(ST).length ? `<div><label>Cast as</label>${sel("roll.spForm", [["", "Combat Spell"]].concat(spellForms(ST).map(n => [n, n])), spellFormOn(ST) ? R.spForm : "")}</div>` : ""}`
       : ""
-  }${ts ? tsControls(ts) : ""}${peUseCtl()}${rtype === "ATT" ? `<div><label>Weapon</label>${sel("roll.weapon", [["", "Unarmed / all EPD"]].concat(weapons), R.weapon)}</div>` : ""}${(() => {
+  }${ts ? tsControls(ts) : ""}${peUseCtl()}${(() => {
     const w = swiftWhyNot();
     if (w === "n/a") return "";
     return w
@@ -568,6 +572,12 @@ function renderS2() {
       x += `<div class="shrink"><label>&nbsp;</label>${chk("roll.gentle", R.gentle, "Gentle (PP only, no roll)")}</div>`;
     return x;
   })()}`;
+  const spellBits =
+    spTypeSel +
+    spellExtra +
+    (rtype === "ATT"
+      ? `<div><label>Weapon</label>${sel("roll.weapon", [["", "Unarmed / all EPD"]].concat(weapons), R.weapon)}</div>`
+      : "");
   const fxPick =
     ts && (ts.name === "Empower" || ts.name === "Depower")
       ? `<div><label>${esc(ts.name)} roll</label>${sel(
@@ -578,17 +588,21 @@ function renderS2() {
       : "";
   const fxBlk = ts ? fxCastBlock(ts) : "";
   const notes = `${fxPick ? `<div class="row" style="margin-top:6px">${fxPick}</div>` : ""}${fxBlk ? `<div class="small badline" style="margin-top:6px">✕ ${esc(fxBlk)}</div>` : ""}${fxFlag(ST, "noSpells") && (ts || rtype.startsWith("SPELL")) ? `<div class="small badline">✕ Anti-Magic: no Spells</div>` : ""}${R.counter && R.vs === R.counter.vs ? `<div class="small warnline" style="margin-top:6px">${R.counter.kind === "parry" ? `Parry counter vs ${esc(tabName(tabOf(R.vs) || { id: {} }))}: no AP; they can defend against it.` : `Counter Dodge vs ${esc(tabName(tabOf(R.vs) || { id: {} }))}: no AP, undodgeable, hits automatically unless they have ${esc(DTF)}.`} <button class="sm" data-a="counterCancel">Cancel counter</button></div>` : ""}${ts ? `<div class="small muted" style="margin-top:4px">${esc(ts.e.meta || "")} · effect from the rule text (no automatic damage)</div>` : ""}`;
+  const diceOvr = `<div><label>${chk("roll.override", R.override, "Override dice")}</label>${num("roll.ovr", R.ovr)}</div>
+   ${ST.id.type !== "Enemy" ? `<div><label>Corruption to spend (${ST.cur.corrSpent}/${Math.abs(C.corr)} used)</label>${num("roll.corr", R.corr)}</div>` : ""}`;
   const diceRow = `<div><label>Dice (auto)</label><input value="${autoD ? "d" + autoD : "disabled"}" disabled></div>
-   <div><label>${chk("roll.override", R.override, "Override dice")}</label>${num("roll.ovr", R.ovr)}</div>
-   ${ST.id.type !== "Enemy" ? `<div><label>Corruption to spend (${ST.cur.corrSpent}/${Math.abs(C.corr)} used)</label>${num("roll.corr", R.corr)}</div>` : ""}
+   ${diceOvr}
    <div><label>Situational ±</label>${num("roll.sit", R.sit)}</div>`;
-  const rollBtn = `<div class="flex" style="margin-top:10px">${noRoll ? `<button class="alt rollwide" data-a="rollCombat" title="No roll needed: spends the cost and applies the effect">Cast</button>` : `<button class="alt rollwide" data-a="rollCombat" data-tip="${tip(combatPreview())}">Roll${autoD ? " d" + autoD : ""}</button>`}${rollCostPreview()}${d.disabled.has(rtype) ? `<span class="badline">${RNAME[rtype]} is disabled by a status effect.</span>` : ""}${R.part === "Cock" && (rtype === "VIO" || rtype === "LEW") && cockCovered ? `<span class="warnline">The Cock must be Exposed to Lewd or Violate with it.</span>` : ""}${R.part === "Cock" && !hasCock ? `<span class="warnline">This character has no Cock.</span>` : ""}${rtype === "EVA" && !d.EVA ? `<span class="badline">Evasion disabled (${esc(d.why.bound || "")})</span>` : ""}</div>`;
+  // warnings under the Roll button (also shown by the beta composer)
+  const rollWarn = `${d.disabled.has(rtype) ? `<span class="badline">${RNAME[rtype]} is disabled by a status effect.</span>` : ""}${R.part === "Cock" && (rtype === "VIO" || rtype === "LEW") && cockCovered ? `<span class="warnline">The Cock must be Exposed to Lewd or Violate with it.</span>` : ""}${R.part === "Cock" && !hasCock ? `<span class="warnline">This character has no Cock.</span>` : ""}${rtype === "EVA" && !d.EVA ? `<span class="badline">Evasion disabled (${esc(d.why.bound || "")})</span>` : ""}`;
+  const rollBtn = `<div class="flex" style="margin-top:10px">${noRoll ? `<button class="alt rollwide" data-a="rollCombat" title="No roll needed: spends the cost and applies the effect">Cast</button>` : `<button class="alt rollwide" data-a="rollCombat" data-tip="${tip(combatPreview())}">Roll${autoD ? " d" + autoD : ""}</button>`}${rollCostPreview()}${rollWarn}</div>`;
   const result = `<div class="flex" style="margin-top:10px;align-items:stretch"><div class="result copyable" data-a="copyRoll" data-k="C" title="Click to copy a summary of this roll">${R.lastC ? R.lastC.total : "–"}</div><div class="calc" style="flex:1">${R.lastC ? esc(R.lastC.calc) : "Roll to see the breakdown."}</div></div>${vigilButton() ? `<div class="flex" style="margin-top:6px">${vigilButton()}</div>` : ""}`;
+  const partWarn = (() => {
+    const w = partActWarn(ST, R.part, R.type);
+    return w ? `<div class="warnline">${esc(w)} (Body Part Actions).</div>` : "";
+  })();
   const typeRow = `<div class="row"><div><label>Roll type</label>${sel("roll.type", rollTypeOptions(tab), rtype)}</div>
-   <div><label>Using body part</label>${sel("roll.part", usingParts, R.part)}</div></div>${(() => {
-     const w = partActWarn(ST, R.part, R.type);
-     return w ? `<div class="warnline">${esc(w)} (Body Part Actions).</div>` : "";
-   })()}`;
+   <div><label>Using body part</label>${sel("roll.part", usingParts, R.part)}</div></div>${partWarn}`;
   const tabBtn = (k, l) => `<button class="${tab === k ? "on" : ""}" data-a="rollTab" data-k="${k}">${l}</button>`;
   h += `<div class="card rollcard" data-j="roll"><h4>Rolls <span class="r tiny muted">hover Roll for the breakdown</span></h4><div class="tabs">${tabBtn("off", "Offensive")}${tabBtn("reac", "Reactionary")}${tabBtn("sens", "Sensitivity")}</div>`;
   if (tab !== "sens")
@@ -614,23 +628,48 @@ function renderS2() {
   if (C.flags.earZone) zoneOpts.push(["EARS", "Ears"]);
   if (C.parts.some(p => p.n === "Snake Body")) zoneOpts.push(["SNAKE", "Snake Body"]);
   if (C.parts.some(p => /Tentacle/.test(p.n))) zoneOpts.push(["TENT", "Tentacle"]);
+  const sensCloth = `<div><label>Clothing on zone</label>${sel(
+    "roll.cloth",
+    [
+      ["auto", "Auto: " + cp.txt + (cp.v ? " (" + cp.v + ")" : "")],
+      ["0", "Exposed (0)"],
+      ["-4", "Underwear (−4)"],
+      ["-6", "Outerwear (−6)"],
+      ["-10", "Overwear (−10)"]
+    ],
+    R.cloth
+  )}</div>`;
+  const sensPen = `<div><label>Penetration ×</label><input value="${hole ? "×" + pm + " (" + hole + " Stage " + stg + ")" : "—"}" disabled></div>`;
+  const sensMult = `<div><label>PP multiplier</label>${num("roll.ppMult", R.ppMult, "", "step=0.5")}</div>`;
+  const sensWarn = `${cp.armor && R.cloth === "auto" && R.src === "Lewd" ? `<div class="warnline">Armor covers this zone: Lewd has no effect.</div>` : ""}${(() => {
+    const pp = ST.cur.pp;
+    let need = null,
+      lab = "";
+    if (zone === "N") {
+      need = C.flags.nipT ?? 150;
+      lab = "Nipples";
+    }
+    if (zone === "CT") {
+      need = C.flags.clitT ?? 150;
+      lab = "Clit";
+    }
+    if (zone === "CK" && R.src === "Violate") {
+      need = 150;
+      lab = "Cock (Violate)";
+    }
+    return need !== null && pp < need
+      ? `<div class="warnline">${lab} is targetable from ${need} PP (now ${pp}).</div>`
+      : "";
+  })()}`;
+  const sensMore = `<div><label>Situational ±</label>${num("roll.sit2", R.sit2)}</div>
+   <div><label>${chk("roll.sovr", R.sovr, "Override dice")}</label>${num("roll.sovrD", R.sovrD)}</div>`;
   if (tab === "sens")
     h += `<div class="small muted" style="margin-bottom:6px">${esc(ZONENAME[zone] || zone)}${stg ? " · Stage " + stg : ""} · d${C.dice.SEN} <button class="sm" data-a="sensMods" data-k="ref" title="The Sensitivity Modifiers tab in the Combat Dashboard">Sensitivity modifiers ▸</button></div>
    <div class="row"><div><label>Zone hit</label>${sel("roll.zone", zoneOpts, zone)}</div><div><label>Source</label>${sel("roll.src", ["Lewd", "Violate", "Other / forced"], R.src)}</div>
-   <div><label>Clothing on zone</label>${sel(
-     "roll.cloth",
-     [
-       ["auto", "Auto: " + cp.txt + (cp.v ? " (" + cp.v + ")" : "")],
-       ["0", "Exposed (0)"],
-       ["-4", "Underwear (−4)"],
-       ["-6", "Outerwear (−6)"],
-       ["-10", "Overwear (−10)"]
-     ],
-     R.cloth
-   )}</div></div>
+   ${sensCloth}</div>
    <div class="row" style="margin-top:8px"><div><label>Dice (auto)</label><input value="d${d.SEN}" disabled></div>
-   <div><label>Penetration ×</label><input value="${hole ? "×" + pm + " (" + hole + " Stage " + stg + ")" : "—"}" disabled></div>
-   <div><label>PP multiplier</label>${num("roll.ppMult", R.ppMult, "", "step=0.5")}</div></div>
+   ${sensPen}
+   ${sensMult}</div>
    <div class="small" style="margin-top:8px">Applied automatically: ${
      ["sensPP", "sensMana", "sensDmg", "sensTemp"]
        .filter(auto)
@@ -639,34 +678,30 @@ function renderS2() {
        )
        .join(", ") || "nothing"
    } <button class="sm" data-a="autoOpen">Automation settings…</button></div>
-   ${cp.armor && R.cloth === "auto" && R.src === "Lewd" ? `<div class="warnline">Armor covers this zone: Lewd has no effect.</div>` : ""}
-   ${(() => {
-     const pp = ST.cur.pp;
-     let need = null,
-       lab = "";
-     if (zone === "N") {
-       need = C.flags.nipT ?? 150;
-       lab = "Nipples";
-     }
-     if (zone === "CT") {
-       need = C.flags.clitT ?? 150;
-       lab = "Clit";
-     }
-     if (zone === "CK" && R.src === "Violate") {
-       need = 150;
-       lab = "Cock (Violate)";
-     }
-     return need !== null && pp < need
-       ? `<div class="warnline">${lab} is targetable from ${need} PP (now ${pp}).</div>`
-       : "";
-   })()}
+   ${sensWarn}
    <div class="flex" style="margin-top:10px"><button class="alt" data-a="rollSens" data-tip="${tip(sensPreview())}">Roll Sensitivity</button><button class="primary" data-a="climax">Climax (PP −800)</button><button class="sm" data-a="masturbate" title="1 AP in battle: a Lewd Roll on this zone (not under Armor); no Sensitivity Roll unless forced">Masturbate</button>${exposeButtons()}<span class="small muted">Sensitivity rolls this turn: ${ST.cur.sensThisTurn}${ST.cur.sensThisTurn >= 2 ? " · Neutral Actions disabled if a result ≥26" : ""}${ST.cur.sensThisTurn >= 4 ? " · Offensive Actions disabled if a result ≥51" : ""}</span></div>
    <div class="flex" style="margin-top:10px;align-items:stretch"><div class="result copyable" data-a="copyRoll" data-k="S" title="Click to copy a summary of this roll">${R.lastS ? R.lastS.total : "–"}</div><div class="calc" style="flex:1">${R.lastS ? esc(R.lastS.calc) : "Roll to see the result, PP, Mana loss and damage."}</div></div>
-   <details class="more" data-a="rollMore" ${ST.ui.rollMore ? "open" : ""}><summary>More ▾ <span class="muted">dice override · situational</span></summary><div class="row" style="margin-top:6px"><div><label>Situational ±</label>${num("roll.sit2", R.sit2)}</div>
-   <div><label>${chk("roll.sovr", R.sovr, "Override dice")}</label>${num("roll.sovrD", R.sovrD)}</div></div></details>`;
+   <details class="more" data-a="rollMore" ${ST.ui.rollMore ? "open" : ""}><summary>More ▾ <span class="muted">dice override · situational</span></summary><div class="row" style="margin-top:6px">${sensMore}</div></details>`;
   h += `</div>`;
   // the pieces the beta layout places itself (beta.js): React, abilities, the Rolls card
-  S2_PARTS = { react: s2React, abil: s2Abil, roll: h.slice(s2RollAt) };
+  S2_PARTS = {
+    react: s2React,
+    abil: s2Abil,
+    roll: h.slice(s2RollAt),
+    extra: spellExtra,
+    notes,
+    diceOvr,
+    zone2: `<div><label>Zone mods</label>${sel("roll.zone2", ZONES, R.zone2 || "")}</div>`,
+    manual:
+      R.vs && tabOf(R.vs)
+        ? ""
+        : `<div><label>Their body part (no character)</label>${sel("roll.target", TARGETS, R.target)}</div>`,
+    warn: partWarn + rollWarn,
+    vigil: vigilButton(),
+    noRoll,
+    sens: { cloth: sensCloth, pen: sensPen, mult: sensMult, warn: sensWarn, more: sensMore },
+    using: usingParts
+  };
   // log
   h += `<details class="card rolllog" ${(layoutOn() ? ST.ui.logOpenSplit !== false : ST.ui.logOpen1 !== false) ? "open" : ""} data-a="logToggle"><summary style="cursor:pointer;font-weight:700;display:flex;align-items:center;gap:8px">Roll log <span class="small muted">(${ST.log.length})</span><span style="margin-left:auto" class="flex"><button class="sm" data-a="exportLog" title="This character's log">Export</button><button class="sm" data-a="clOpen" title="Every character's log in one file, in the order things happened">Combat log (all)</button><button class="sm danger" data-a="clearLog">Clear log</button></span></summary>
    <div style="margin-top:8px">${ST.log.map((l, li) => `<div class="logrow copyable ${l.cls || ""}" data-a="copyLog" data-i="${li}" style="border-left:3px solid ${sideColor(sideOf(logActor(ST, l)))};padding-left:6px" title="Click to copy${l.code ? " (with its import code)" : ""}">${rtChip(l)}<b>${esc(l.title)}</b>${l.code ? ' <span class="chip">code</span>' : ""} ${esc(l.body || "")} <span class="muted">· Turn ${l.turn}</span>${l.mods ? `<div class="mods">${esc(l.mods)}</div>` : ""}</div>`).join("") || '<div class="muted small">No rolls yet.</div>'}</div></details></div>`;
