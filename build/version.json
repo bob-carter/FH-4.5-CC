@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.6.0",
+  "version": "0.7.7.0",
   "changelog": [
+    {
+      "v": "0.7.7.0",
+      "date": "2026-11-19",
+      "notes": [
+        "Rolling (beta): above the Roll button, a roll summary readable without hovering: the die, the modifier total, the multiplier and the result range; it opens to every modifier and its source. Under it, the range penalty and what each target defends with (\"Slaver Stalker defends with Evasion d25 −2, must beat your total\"). Sensitivity gets the same summary with its PP multipliers.",
+        "After rolling, a result card in the roller's column: the total, top or bottom 20%, the damage if it lands, and per target whether it is waiting for their reaction, landed (and what it did, e.g. Main Body −28 HP) or was avoided (e.g. Evasion 12: negated). It follows the target's answer; show the math opens the calculation. A Sensitivity roll's card shows what it did (PP, Mana, HP).",
+        "Combat Log lines say what happened in plain words (rolled 1, the d100 showed 12 · 28 damage · −1 AP · at Slaver Stalker); ▸ numbers opens the exact arithmetic.",
+        "The composer is in steps: What (Spell or Special, Cast as), Who and where (target, aim, the figure), With (Weapon and Using as drop-downs), Options (one fold whose heading names what is switched on: the roll's own options, dice override, Corruption, zone mods), then Roll. The Roll button stays in view while the composer scrolls (desktop).",
+        "Classic code: the Roll and Sensitivity hover breakdowns are worked out by combatCalc and sensCalc, which the composer also reads; the hovers are unchanged. No rule changes."
+      ]
+    },
     {
       "v": "0.7.6.0",
       "date": "2026-11-19",

@@ -1,7 +1,7 @@
-Full check: current v0.7.6.0 against HEAD (cfc3c24)
+Full check: current v0.7.7.0 against HEAD (c9929ef)
 Goldens: 2431 / 2431 match
 Interactions: 26 / 26 match
 Tables: identical (462 entries)
 Rules: 483 / 483 pass
 Files: 71 / 71 pass
-PASSED in 140 s
+PASSED in 143 s

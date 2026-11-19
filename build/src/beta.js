@@ -259,6 +259,37 @@ function betaBattleStart() {
   TABS.forEach(t => (t.log || []).forEach(l => l.title === "Battle started" && (l.t || 0) > b && (b = l.t || 0)));
   return b ? b - 1 : 0;
 }
+// a log line's body in plain words: what was rolled, damage, HP and other changes, contests, AP, where it went. "" when the
+// body has no roll arithmetic to translate (then it is shown as written)
+const BL_OPEN = new Set();
+function blPlain(l) {
+  const b = String(l.body || "");
+  if (!/\bd\d+\s*=|\bdmg\b|\bvs\b \d|[−-]\d+ HP\b/.test(b)) return "";
+  const out = [];
+  let m = /\bd(\d+)\s*=\s*(\d+)\s*→\s*(-?\d+)/.exec(b);
+  if (m) out.push("rolled " + m[3] + (m[2] !== m[3] ? " (the d" + m[1] + " showed " + m[2] + ")" : " on a d" + m[1]));
+  if (/Top 20%/i.test(b)) out.push("top 20%");
+  if (/Bottom 20%/i.test(b)) out.push("bottom 20%");
+  m = /(\d+) dmg/.exec(b);
+  if (m) out.push(m[1] + " damage");
+  const hp = b.match(/([A-Z][A-Za-z]+(?: [A-Z][a-z]+)?(?: \d)?) ([−-]\d+) HP/g);
+  if (hp) hp.slice(0, 3).forEach(x => out.push(x.replace("-", "−")));
+  m =
+    /\b(Evasion|Barrier|Escape|Struggle|Resistance|Parry|Shield|Damage Negation) (\d+) vs (\d+)(?::\s*([a-z ]+))?/.exec(
+      b
+    );
+  if (m) out.push(m[1] + " " + m[2] + " against " + m[3] + (m[4] ? ": " + m[4].trim() : ""));
+  if (/\bnegated\b/i.test(b) && !(m && m[4])) out.push("negated");
+  m = /([−-]\d+) AP\b/.exec(b);
+  if (m) out.push(m[1].replace("-", "−") + " AP");
+  m = /([−-]\d+) (?:MM|Mana)\b/.exec(b);
+  if (m && !/^[−-]0$/.test(m[1])) out.push(m[1].replace("-", "−") + " Mana");
+  m = /PP ([+−-]\d+)/.exec(b);
+  if (m) out.push("PP " + m[1]);
+  m = /sent to ([^·]+)/.exec(b);
+  if (m) out.push("at " + m[1].trim());
+  return out.join(" · ");
+}
 function betaRail() {
   const T = tableOf(),
     f = LAYOUT.logF || "all",
@@ -275,7 +306,12 @@ function betaRail() {
     const tn = x.l.turn | 0,
       head = tn !== lastTurn ? `<div class="blturn">Turn ${tn}</div>` : "";
     lastTurn = tn;
-    return `${head}<div class="blrow copyable ${x.l.cls || ""} ${(x.l.t || 0) > mark ? "new" : ""}" data-a="bCopyLine" data-u="${TAB_ID(x.t)}" data-i="${x.i}" style="--c:${x.col}" title="Click to copy${x.l.code ? " (with its import code)" : ""}"><b class="blwho">${esc(x.who)}</b> ${rtChip(x.l)}<b>${esc(x.l.title)}</b>${x.l.code ? ' <span class="chip">code</span>' : ""} <span class="blbody">${esc(x.l.body || "")}</span>${x.l.mods ? `<div class="mods">${esc(x.l.mods)}</div>` : ""}</div>`;
+    // the line in plain words (what was rolled, what it did); the exact numbers open with ▸
+    const key = TAB_ID(x.t) + ":" + (x.l.t || x.i),
+      plain = blPlain(x.l),
+      open = BL_OPEN.has(key);
+    const nums = (x.l.body || "") + (x.l.mods ? "\n" + x.l.mods : "");
+    return `${head}<div class="blrow copyable ${x.l.cls || ""} ${(x.l.t || 0) > mark ? "new" : ""}" data-a="bCopyLine" data-u="${TAB_ID(x.t)}" data-i="${x.i}" style="--c:${x.col}" title="Click to copy${x.l.code ? " (with its import code)" : ""}"><b class="blwho">${esc(x.who)}</b> ${rtChip(x.l)}<b>${esc(x.l.title)}</b>${x.l.code ? ' <span class="chip">code</span>' : ""}${plain ? `<div class="blplain">${esc(plain)}${nums ? ` <button class="blx" data-a="bLogNum" data-k="${esc(key)}" aria-expanded="${open}" title="${open ? "Hide" : "Show"} the exact numbers">${open ? "▾" : "▸"} numbers</button>` : ""}</div>${open ? `<div class="blnums">${esc(nums)}</div>` : ""}` : ` <span class="blbody">${esc(x.l.body || "")}</span>${x.l.mods ? `<div class="mods">${esc(x.l.mods)}</div>` : ""}`}</div>`;
   }).join("");
   const fb = (k, l) => `<button class="${f === k ? "on" : ""}" data-a="bLogF" data-v="${k}">${l}</button>`;
   const nNew = betaNewCount();
@@ -593,6 +629,14 @@ const BETA_ACT = {
       LAYOUT.posOpen = el.open;
       persist();
     });
+  },
+  // a log line's exact numbers: show or hide
+  bLogNum(el, ev) {
+    if (ev) ev.stopPropagation();
+    const k = el.dataset.k;
+    if (BL_OPEN.has(k)) BL_OPEN.delete(k);
+    else BL_OPEN.add(k);
+    render();
   },
   bCopyLine(el) {
     const t = tabOf(el.dataset.u),

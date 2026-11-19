@@ -136,7 +136,8 @@ const LAYOUT_ACT = {
   }
 };
 // tooltip breakdowns for the Roll buttons (what the next roll would use)
-function combatPreview() {
+// the next Combat Roll's numbers: its die, every modifier (L), the flat total, the multiplier, the result range, a range block
+function combatCalc() {
   const R = ST.roll,
     d = C.dice,
     type = R.type,
@@ -197,12 +198,17 @@ function combatPreview() {
   const blk = key ? rangeBlock(key, spell) : "";
   const lo = clamp(fl(1 * f) + add, 1, cap),
     hi = clamp(fl(dice * f) + add, 1, cap);
+  return { R, d, type, spell, key, dice, L, add, f, lo, hi, blk, rp, tgt, cap };
+}
+function combatPreview() {
+  const { d, type, spell, dice, L, add, f, lo, hi, blk } = combatCalc();
   return (
     srcTable(L, (spell ? "Combat Spell " + type.slice(6) : RNAME[type] || type) + " · d" + (dice || "—")) +
     `<div class="small" style="margin-top:4px">Flat <b>${sgn(add)}</b> · Multiplier <b>${factorTxt(f)}</b> · Result range <b>${dice ? lo + "–" + hi : "disabled"}</b></div><div class="tiny muted">${esc(Object.values(d.why).join("; "))}</div>${blk ? `<div class="badline small">${esc(blk)}</div>` : ""}`
   );
 }
-function sensPreview() {
+// the next Sensitivity Roll's numbers
+function sensCalc() {
   const R = ST.roll,
     zone = R.zone || "P",
     dice = R.sovr ? +R.sovrD || 1 : C.dice.SEN;
@@ -220,6 +226,10 @@ function sensPreview() {
   const add = sa.add + sz.add + cp.v + sit;
   const lo = Math.max(1, fl(1 * sa.factor) + add),
     hi = Math.max(1, fl(dice * sa.factor) + add);
+  return { R, zone, dice, sa, cp, sit, hole, stg, pm, L, add, lo, hi };
+}
+function sensPreview() {
+  const { R, zone, dice, sa, hole, stg, pm, L, add, lo, hi } = sensCalc();
   return (
     srcTable(L, "Sensitivity · " + (ZONENAME[zone] || zone) + " · d" + dice) +
     `<div class="small" style="margin-top:4px">Flat <b>${sgn(add)}</b> · Multiplier <b>${factorTxt(sa.factor)}</b> · Result range <b>${lo}–${hi}</b></div><div class="tiny muted">PP ×${(C.pp[zone] || { f: 1 }).f} (modifiers)${pm !== 1 ? " · ×" + pm + " " + hole + " stage " + stg : ""}${(+R.ppMult || 1) !== 1 ? " · ×" + R.ppMult + " roll multiplier" : ""}</div>`

@@ -204,6 +204,9 @@ function bpAct(s) {
   }
   return `<section class="bsec bpact"><div class="bsh bpbsh"><span>Actions</span>${seg}</div>${h}</section>`;
 }
+// the composer, in four steps: What (the roll), Who and where (target, aim, the figure), With (weapon, the part used) and
+// Options (one fold naming what is switched on), then Roll: the roll summary (die, modifiers, range, their defence, readable
+// without hovering), the cost, warnings, the Roll button and the result card
 function bpCompose(s, open, spells, specials, reac) {
   const R = s.roll;
   // an open panel always holds a roll of its own kind (a roll type left over from another panel is replaced)
@@ -212,13 +215,17 @@ function bpCompose(s, open, spells, specials, reac) {
   if (OFFR.includes(open) && R.type !== open) R.type = open;
   const opt = (k, v, lab, on, why) =>
     `<button class="bpopt ${on ? "on" : ""}" data-a="bpSet" data-k="${k}" data-v="${esc(v)}" ${why ? `disabled title="${esc(why)}"` : ""}>${lab}</button>`;
+  const step = (n, lab, body) =>
+    body ? `<div class="bpstep"><div class="bpsth"><span class="bpstn">${n}</span>${esc(lab)}</div>${body}</div>` : "";
+  let n = 0;
   let h = "";
-  // what kind of roll
-  if (open === "spell") h += bpRow("Spell", spells.map(([v, l]) => opt("type", v, esc(l), R.type === v)).join(""));
+  // 1 · What: the Spell or Special, Cast as
+  let what = "";
+  if (open === "spell") what += bpRow("Spell", spells.map(([v, l]) => opt("type", v, esc(l), R.type === v)).join(""));
   if (open === "special")
-    h += bpRow("Special", specials.map(([v, l]) => opt("type", v, esc(l), R.type === v)).join(""));
+    what += bpRow("Special", specials.map(([v, l]) => opt("type", v, esc(l), R.type === v)).join(""));
   if (R.type.startsWith("SPELL:"))
-    h += bpRow(
+    what += bpRow(
       "Cast as",
       [
         ["Single", "Single-Target"],
@@ -228,32 +235,42 @@ function bpCompose(s, open, spells, specials, reac) {
         .map(([v, l]) => opt("spType", v, l, (R.spType || "Single") === v))
         .join("")
     );
-  // with what
-  if (R.type === "ATT") {
-    const W = s.items.filter(i => i.eq && !i.dropped && itemIs(i, "weapon") && heldReady(i));
-    if (W.length)
-      h += bpRow(
-        "Weapon",
-        opt("weapon", "", "Unarmed / all EPD", !R.weapon) +
-          W.map(i => opt("weapon", i.id, esc(i.label || itemName(i)), R.weapon === i.id)).join("")
-      );
-  }
-  if (OFFR.includes(R.type) || R.type.startsWith("SPELL:")) {
-    const own = (S2_PARTS.using || []).map(([v, l]) => [v, l]);
-    if (own.length) h += bpSelRow("Using", "part", own, R.part, "The part you act with");
-  }
-  // the roll's own controls: casting mode and Spell form, Trait Spell and item controls, Swift Form, Feint, Charge, imbues,
-  // Pay Mana with, Womb casting, Gentle, entries' registry controls (the classic Rolls card's fields, same data)
-  if (S2_PARTS.extra && S2_PARTS.extra.replace(/\s/g, "")) h += `<div class="bpx">${S2_PARTS.extra}</div>`;
-  if (S2_PARTS.notes) h += `<div class="bpnotes">${S2_PARTS.notes}</div>`;
-  // at whom, and where
+  if (what) h += step(++n, "What", what);
+  // 2 · Who and where
   const offensive =
     OFFR.includes(R.type) ||
     R.type.startsWith("SPELL:") ||
     R.type.startsWith("TSPELL:") ||
     (R.type.startsWith("SR:") && rollKind(R.type) !== "reac");
-  if (offensive) h += bpTargets(s);
-  // the roll
+  if (offensive) h += step(++n, "Who and where", bpTargets(s));
+  // 3 · With: the weapon and the part used
+  let wth = "";
+  if (R.type === "ATT") {
+    const W = s.items.filter(i => i.eq && !i.dropped && itemIs(i, "weapon") && heldReady(i));
+    if (W.length)
+      wth += bpSelRow(
+        "Weapon",
+        "weapon",
+        [["", "Unarmed / all EPD"]].concat(W.map(i => [i.id, i.label || itemName(i)])),
+        R.weapon || "",
+        "The weapon you attack with"
+      );
+  }
+  if (OFFR.includes(R.type) || R.type.startsWith("SPELL:")) {
+    const U = (S2_PARTS.using || []).map(([v, l]) => [v, l]);
+    if (U.length) wth += bpSelRow("Using", "part", U, R.part, "The part you act with");
+  }
+  if (wth) h += step(++n, "With", wth);
+  // 4 · Options: the roll's own controls and the rarely used ones, in one fold that names what is switched on
+  const extra = S2_PARTS.extra && S2_PARTS.extra.replace(/\s/g, "") ? S2_PARTS.extra : "";
+  const on = bpOptsOn(extra, s);
+  const optBody = `${extra ? `<div class="bpx">${extra}</div>` : ""}<div class="bpx">${S2_PARTS.diceOvr || ""}${S2_PARTS.zone2 || ""}${S2_PARTS.manual || ""}</div>`;
+  h += step(
+    ++n,
+    "Options",
+    `<details class="bpmore bpoptf" data-a="rollMore" ${s.ui.rollMore ? "open" : ""}><summary>${on.length ? `<b>${esc(on.join(", "))}</b>` : `<span class="muted">none on</span>`} <span class="muted">· ${extra ? "this roll's options, " : ""}dice override${s.id.type !== "Enemy" ? ", Corruption" : ""}, zone mods${S2_PARTS.manual ? ", target part" : ""}</span></summary>${optBody}</details>`
+  );
+  // Roll
   const key = ROLLS.includes(R.type) ? R.type : R.type.startsWith("SPELL:") ? "ATT" : null;
   const dice = key && C.dice[key] ? "d" + C.dice[key] : "";
   const T = offensive ? rollTargets() : [];
@@ -271,17 +288,119 @@ function bpCompose(s, open, spells, specials, reac) {
   const blk = offensive && T.length ? rangeBlock(key || "ATT", R.type.startsWith("SPELL:")) : "";
   const lab = (rollTypeOptions().find(([v]) => v === R.type) || [, RNAME[R.type] || "Roll"])[1];
   const ovr = R.override && R.ovr ? "d" + R.ovr : dice;
-  h += `<details class="bpmore" data-a="rollMore" ${s.ui.rollMore ? "open" : ""}><summary>More <span class="muted">dice override${s.id.type !== "Enemy" ? " · Corruption" : ""} · zone mods${S2_PARTS.manual ? " · target part" : ""}</span></summary><div class="bpx">${S2_PARTS.diceOvr || ""}${S2_PARTS.zone2 || ""}${S2_PARTS.manual || ""}</div></details>
+  const roll = `${S2_PARTS.notes ? `<div class="bpnotes">${S2_PARTS.notes}</div>` : ""}${S2_PARTS.noRoll ? "" : bpSummary(s, offensive, T)}
    <div class="bpledger small">${rollCostPreview()}<label class="inline">Situational ± ${num("roll.sit", R.sit, "s")}</label></div>
    ${blk ? `<div class="badline small">✕ ${esc(blk)}</div>` : ""}${S2_PARTS.warn ? `<div class="bpwarn small">${S2_PARTS.warn}</div>` : ""}
    ${
      S2_PARTS.noRoll
        ? `<button class="bpfire" data-a="rollCombat" title="No roll needed: spends the cost and applies the effect">Cast ${esc(lab.replace(/ \(.*\)$/, ""))}${tName ? " → " + esc(tName) : ""}</button>`
-       : `<button class="bpfire" data-a="rollCombat" data-tip="${tip(combatPreview())}">Roll ${esc(lab.replace(/ \(.*\)$/, ""))}${ovr ? " " + ovr : ""}${tName ? " → " + esc(tName) : ""}</button>`
-   }${S2_PARTS.vigil ? `<div class="bpbtns" style="margin-top:6px">${S2_PARTS.vigil}</div>` : ""}`;
-  if (R.lastC)
-    h += `<details class="bplast"><summary><span class="num">${R.lastC.total}</span> <span class="muted small">last roll · show the math</span></summary><div class="calc small">${esc(R.lastC.calc)}</div></details>`;
+       : `<button class="bpfire" data-a="rollCombat">Roll ${esc(lab.replace(/ \(.*\)$/, ""))}${ovr ? " " + ovr : ""}${tName ? " → " + esc(tName) : ""}</button>`
+   }${S2_PARTS.vigil ? `<div class="bpbtns" style="margin-top:6px">${S2_PARTS.vigil}</div>` : ""}${bpResult(s, "c")}`;
+  h += step("▸", "Roll", roll);
   return `<div class="bpcomp">${h}</div>`;
+}
+// the options switched on for this roll, in a few words (the Options fold's heading)
+function bpOptsOn(extra, s) {
+  const R = s.roll,
+    L = [];
+  if (extra) {
+    const t = document.createElement("template");
+    t.innerHTML = extra;
+    t.content.querySelectorAll("input[type=checkbox]").forEach(c => {
+      if (!c.hasAttribute("checked") || c.disabled) return;
+      const l = c.closest("label");
+      const txt = l ? l.textContent.trim().replace(/\s*\(.*\)$/, "") : "";
+      if (txt) L.push(txt);
+    });
+  }
+  if (R.override && R.ovr) L.push("dice d" + R.ovr);
+  if (s.id.type !== "Enemy" && +R.corr) L.push("Corruption " + R.corr);
+  if (R.zone2) L.push("zone mods");
+  return L;
+}
+// the roll summary: die, flat modifiers and multiplier, the result range, the range penalty, what each target defends with.
+// Opens to every modifier and its source
+function bpSummary(s, offensive, T) {
+  let c;
+  try {
+    c = combatCalc();
+  } catch (e) {
+    return "";
+  }
+  if (!c.dice) return "";
+  const R = s.roll;
+  const parts = [
+    `<b class="num">d${c.dice}</b>`,
+    `<span>modifiers <b class="num">${sgn(c.add)}</b></span>`,
+    c.f !== 1 ? `<span>multiplier <b class="num">${esc(factorTxt(c.f))}</b></span>` : "",
+    `<span>result <b class="num">${c.lo}–${c.hi}</b></span>`
+  ].filter(Boolean);
+  let def = "";
+  if (offensive && T.length) {
+    const spell = R.type.startsWith("SPELL:"),
+      srO = R.type.startsWith("SR:") ? curSR() : null,
+      srK = srO && !srO.spell && OFFR.includes(srKey(srO)) ? srKey(srO) : null,
+      key0 = OFFR.includes(R.type) ? R.type : srK;
+    def = T.slice(0, 4)
+      .map(x => {
+        const xC = computeFor(x);
+        const ch = defenseChain({ type: spell ? "SPELL" : key0 || R.type, zone: R.vsZone || "P", done: [] }, xC, x);
+        return `<div class="bpdef"><b>${esc(x === s ? "You" : tabName(x))}</b> defend${x === s ? "" : "s"} with ${ch.length ? ch.map(a => a.map(k => `${esc(RNAME[k])} <span class="num">d${xC.dice[k]} ${sgn(xC.rolls[k] ? xC.rolls[k].add : 0)}</span>`).join(" or ")).join(" → ") : "nothing: it lands"}${x.id.type === "Enemy" ? ' <span class="muted">(must beat your total)</span>' : ' <span class="muted">(must reach your total)</span>'}</div>`;
+      })
+      .join("");
+    if (T.length > 4) def += `<div class="tiny muted">and ${T.length - 4} more</div>`;
+  }
+  const L = c.L.map(
+    m =>
+      `<div class="bpsl"><span>${esc(m.src || "")}</span><b class="num">${m.op === "+" ? sgn(m.v) : m.op === "*" ? (m.v === 0 ? "=0" : "×" + m.v) : "÷" + m.v}</b></div>`
+  ).join("");
+  return `<details class="bpsum" ${s.ui.bpSumOpen ? "open" : ""} data-a="bpSumOpen"><summary class="bpsums">${parts.join('<span class="muted">·</span>')}</summary><div class="bpsumb">${L || '<div class="tiny muted">No modifiers.</div>'}<div class="tiny muted">${esc(Object.values(c.d.why || {}).join("; "))}</div></div></details>${c.rp ? `<div class="warnline small">${c.rp === -10 ? "Distant target: −10 to the Spell." : "Range: " + sgn(c.rp) + " to the roll."}</div>` : ""}${def}`;
+}
+// the Sensitivity summary: die, modifiers, range, PP multipliers; opens to every modifier
+function bpSensSummary(s) {
+  let c;
+  try {
+    c = sensCalc();
+  } catch (e) {
+    return "";
+  }
+  const L = c.L.map(
+    m =>
+      `<div class="bpsl"><span>${esc(m.src || "")}</span><b class="num">${m.op === "+" || !m.op ? sgn(m.v) : m.op === "*" ? "×" + m.v : "÷" + m.v}</b></div>`
+  ).join("");
+  const ppf = (C.pp[c.zone] || { f: 1 }).f;
+  return `<details class="bpsum" ${s.ui.bpSumOpen ? "open" : ""} data-a="bpSumOpen"><summary class="bpsums"><b class="num">d${c.dice}</b><span class="muted">·</span><span>modifiers <b class="num">${sgn(c.add)}</b></span>${c.sa.factor !== 1 ? `<span class="muted">·</span><span>multiplier <b class="num">${esc(factorTxt(c.sa.factor))}</b></span>` : ""}<span class="muted">·</span><span>result <b class="num">${c.lo}–${c.hi}</b></span><span class="muted">·</span><span>PP ×${ppf}${c.pm !== 1 ? " ×" + c.pm : ""}</span></summary><div class="bpsumb">${L || '<div class="tiny muted">No modifiers.</div>'}</div></details>`;
+}
+// the result card: the last roll's total, and per target whether it is waiting for their reaction, landed (and what it did) or
+// was avoided, read from what the target answered (their answer is written to the roller's log); opens to the math
+function bpResult(s, k) {
+  const r = s.ui.bpRes;
+  if (!r || r.k !== k) return "";
+  const last = k === "c" ? s.roll.lastC : s.roll.lastS;
+  if (!last || last.total !== r.total) return "";
+  const rows = (r.sent || [])
+    .map(x => {
+      const t = tabOf(x.u);
+      if (!t) return "";
+      const pend = (t.incoming || []).find(p => (x.ids || []).includes(p.id));
+      if (pend)
+        return `<div class="bpres wait"><span class="bpdot"></span><span><b>${esc(x.name)}</b> hasn't answered yet${pend.tried && pend.tried.length ? ` (failed ${esc(pend.tried.join(", "))})` : ""}${tableOf().mode === "players" && !t.ctl ? ": Send, and they answer on their sheet" : ""}.</span></div>`;
+      const ans = (s.log || []).filter(l => (l.t || 0) >= r.t && (l.title || "").startsWith("vs " + x.name + ":"));
+      const msg = ans.length ? ans[0].body || "" : "";
+      if (!msg)
+        return x.ids && x.ids.length
+          ? `<div class="bpres"><span class="bpdot"></span><span><b>${esc(x.name)}</b> answered (see the Combat Log).</span></div>`
+          : `<div class="bpres"><span class="bpdot"></span><span>Not sent to <b>${esc(x.name)}</b> (immune or blocked: see the Combat Log).</span></div>`;
+      const landed = /^Accepted/.test(msg),
+        avoided = !landed && /negated|Negated|Dodged|Evaded|Parried|Redirected/.test(msg);
+      return `<div class="bpres ${landed ? "hit" : avoided ? "miss" : ""}"><span class="bpdot"></span><span><b>${esc(x.name)}</b>: ${landed ? "<b>landed</b>" : avoided ? "<b>avoided</b>" : ""} ${esc(msg.replace(/^Accepted:\s*/, ""))}</span></div>`;
+    })
+    .join("");
+  const own =
+    k === "s"
+      ? (s.log || []).find(l => (l.t || 0) >= r.t && /Sensitivity|Orgasm|Moan|Climax/.test(l.title || ""))
+      : null;
+  return `<div class="bprcard"><div class="bprtop"><span class="num bprt">${last.total}</span><span><b>${esc(r.label || (k === "s" ? "Sensitivity" : "Roll"))}</b>${last.top ? ` <span class="bptag warn">top 20%</span>` : ""}${last.bot ? ` <span class="bptag">bottom 20%</span>` : ""}${k === "c" && last.dmg ? `<br><span class="small">${last.dmg} damage if it lands</span>` : ""}${own ? `<br><span class="small">${esc(own.title)}${own.body ? ": " + esc(own.body) : ""}</span>` : ""}</span></div>${rows}<details class="bplast"><summary class="muted small">show the math</summary><div class="calc small">${esc(last.calc || "")}</div></details></div>`;
 }
 const bpRow = (lab, inner) => `<div class="bplbl">${esc(lab)}</div><div class="bpopts">${inner}</div>`;
 // a labelled drop-down that sets one roll field (bpSel). L: [[value, label, disabled]]; an unset value shows "Choose…"
@@ -500,11 +619,11 @@ function bpSens(s) {
   h += `<div class="bpx">${S.cloth || ""}${S.pen || ""}${S.mult || ""}</div>${S.warn ? `<div class="bpwarn small">${S.warn}</div>` : ""}
    <details class="bpmore" data-a="rollMore" ${s.ui.rollMore ? "open" : ""}><summary>More <span class="muted">situational · dice override</span></summary><div class="bpx">${S.more || ""}</div></details>`;
   const sens = s.cur.sensThisTurn | 0;
-  h += `<button class="bpfire" data-a="rollSens" data-tip="${tip(sensPreview())}">Roll Sensitivity ${R.sovr && R.sovrD ? "d" + R.sovrD : "d" + C.dice.SEN}</button>
+  h += bpSensSummary(s);
+  h += `<button class="bpfire" data-a="rollSens">Roll Sensitivity ${R.sovr && R.sovrD ? "d" + R.sovrD : "d" + C.dice.SEN}</button>
    <div class="bpbtns"><button class="sm primary" data-a="climax">Climax (PP −800)</button><button class="sm" data-a="masturbate" title="1 AP in battle: a Lewd Roll on this zone (not under Armor)">Masturbate</button>${exposeButtons()}</div>
    <div class="tiny muted">Sensitivity rolls this turn: ${sens}${sens >= 2 ? " · Neutral Actions disabled if a result ≥26" : ""}${sens >= 4 ? " · Offensive Actions disabled if a result ≥51" : ""}</div>`;
-  if (R.lastS)
-    h += `<details class="bplast"><summary><span class="num">${R.lastS.total}</span> <span class="muted small">last Sensitivity roll · show the math</span></summary><div class="calc small">${esc(R.lastS.calc)}</div></details>`;
+  h += bpResult(s, "s");
   return `<div class="bpcomp">${h}</div>`;
 }
 // Abilities: one row each, with the entry's own inputs; situational toggles under them
@@ -997,7 +1116,7 @@ const BP_ACT = {
   },
   bpSel(el) {
     const k = el.dataset.k;
-    if (!/^(part|vs|weapon)$/.test(k) || (!el.value && k !== "vs")) return;
+    if (!/^(part|vs|weapon)$/.test(k) || (!el.value && k !== "vs" && k !== "weapon")) return;
     ST.roll[k] = el.value;
     commit();
   },
@@ -1088,6 +1207,79 @@ const BP_ACT = {
   }
 };
 Object.assign(ACT, BP_ACT);
+// the result card follows a roll: Roll and Roll Sensitivity note what they rolled, at whom and which incoming entries they made
+// (the new layout only: the classic layout and the tests see the same actions as before)
+{
+  const rc = ACT.rollCombat,
+    rs = ACT.rollSens;
+  ACT.rollCombat = async function (el, ev) {
+    if (!BETA_LIVE || !betaOn()) return rc.call(this, el, ev);
+    const s = ST,
+      t0 = Date.now(),
+      prev = s.roll.lastC,
+      lab = ((rollTypeOptions().find(([v]) => v === s.roll.type) || [, RNAME[s.roll.type] || "Roll"])[1] || "").replace(
+        / \(.*\)$/,
+        ""
+      );
+    let T = [];
+    try {
+      T = rollTargets().filter(t => t && t !== s);
+    } catch (e) {
+      T = [];
+    }
+    const before = new Set();
+    T.forEach(t => (t.incoming || []).forEach(p => before.add(p.id)));
+    const r = await rc.call(this, el, ev);
+    if (s.roll.lastC && s.roll.lastC !== prev) {
+      s.ui.bpRes = {
+        k: "c",
+        t: t0,
+        total: s.roll.lastC.total,
+        label: lab,
+        sent: T.map(t => ({
+          u: TAB_ID(t),
+          name: tabName(t),
+          ids: (t.incoming || []).filter(p => !before.has(p.id)).map(p => p.id)
+        }))
+      };
+      persist();
+      render();
+    }
+    return r;
+  };
+  ACT.rollSens = function (el, ev) {
+    if (!BETA_LIVE || !betaOn()) return rs.call(this, el, ev);
+    const s = ST,
+      t0 = Date.now(),
+      prev = s.roll.lastS;
+    const r = rs.call(this, el, ev);
+    if (s.roll.lastS && s.roll.lastS !== prev) {
+      s.ui.bpRes = {
+        k: "s",
+        t: t0,
+        total: s.roll.lastS.total,
+        label: "Sensitivity · " + (ZONENAME[s.roll.zone || "P"] || ""),
+        sent: []
+      };
+      persist();
+      render();
+    }
+    return r;
+  };
+}
+// the roll summary remembers whether it is open
+document.addEventListener(
+  "toggle",
+  ev => {
+    const d = ev.target;
+    if (!(d instanceof HTMLDetailsElement) || d.dataset.a !== "bpSumOpen") return;
+    const p = d.closest(".pane[data-pane]"),
+      s = (p && tabOf(p.dataset.pane)) || ST;
+    s.ui.bpSumOpen = d.open;
+    persist();
+  },
+  true
+);
 
 // boot drew the classic layout before the beta files ran (this is the last of them): draw the beta one now
 BETA_READY = true;
