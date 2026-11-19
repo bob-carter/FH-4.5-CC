@@ -149,27 +149,60 @@ function bpReact(s, T) {
   return `<section class="bsec bpreact incoming" data-j="inc"><div class="bsh">React <span class="bcount">${L.length + P.length}</span>${auto}</div>${tell}${cards}${prompts}</section>`;
 }
 
-// ---- Act
+// ---- Act. Act / React splits the chips: Act holds the offensive and neutral actions (each coloured by the roll it makes, with
+// its die), React the reaction rolls a character can make on their own (Evasion, Barrier, Escape, Struggle…; answering a roll
+// made against them happens in the React cards above)
+// the roll a chip makes → its colour (style.css --rk-*) and the die it rolls
+const BP_RK = { ATT: "att", GRA: "gra", LEW: "lew", VIO: "vio", CUR: "cur", spell: "spl", special: "sr", sens: "sen" };
+const BP_RK_NAME = {
+  ATT: "Attack Roll (Combat die)",
+  GRA: "Grapple Roll (Combat die)",
+  LEW: "Lewd Roll (Lewd die)",
+  VIO: "Violate Roll (Lewd die)",
+  CUR: "Curse Roll (Lewd die)",
+  spell: "Spells",
+  special: "Specials",
+  sens: "Sensitivity Roll (a neutral action)"
+};
+const bpSide = s => (s.ui.bSide === "react" || (!s.ui.bSide && bpOpen(s) === "defend") ? "react" : "act");
 function bpAct(s) {
   const R = s.roll,
     open = bpOpen(s),
-    dis = C.dice.disabled;
+    dis = C.dice.disabled,
+    side = bpSide(s);
   const offs = rollTypeOptions("off"),
     reac = rollTypeOptions("reac");
   const spells = offs.filter(([v]) => v.startsWith("SPELL:") || v.startsWith("TSPELL:")),
     specials = offs.filter(([v]) => v.startsWith("SR:"));
-  const chip = (k, lab, why) =>
-    `<button class="bpchip ${open === k ? "on" : ""}" data-a="bpAct" data-k="${k}" ${why ? `disabled title="${esc(why)}"` : ""}>${esc(lab)}</button>`;
-  const ab = abilEntries();
-  let h = `<div class="bpchips">${BP_ACTS.filter(([k]) => offs.some(([v]) => v === k))
-    .map(([k, l]) => chip(k, l, dis.has(k) ? l + " is disabled by a status effect" : ""))
-    .join(
-      ""
-    )}${spells.length ? chip("spell", "Spell…") : ""}${specials.length ? chip("special", "Special…") : ""}${chip("defend", "Defend…")}${chip("sens", "Sensitivity")}${ab.length || activeToggleRows().length ? chip("abil", "Abilities" + (ab.length ? " · " + ab.length : "")) : ""}</div>`;
-  if (open === "sens") h += bpSens(s);
-  else if (open === "abil") h += bpAbil(s);
-  else if (open) h += bpCompose(s, open, spells, specials, reac);
-  return `<section class="bsec bpact"><div class="bsh">Act</div>${h}</section>`;
+  const chip = (k, lab, why, die) => {
+    const rk = BP_RK[k];
+    return `<button class="bpchip ${rk ? "rk rk-" + rk : ""} ${open === k ? "on" : ""}" data-a="bpAct" data-k="${k}" ${why ? `disabled title="${esc(why)}"` : `title="${esc(BP_RK_NAME[k] || lab)}"`}>${rk ? '<i class="rkdot" aria-hidden="true"></i>' : ""}${esc(lab)}${die ? ` <span class="bpw">${esc(die)}</span>` : ""}</button>`;
+  };
+  const dz = k => (C.dice[k] ? "d" + C.dice[k] : "");
+  const seg = `<span class="bseg bpside"><button class="${side === "act" ? "on" : ""}" data-a="bpSide" data-v="act" title="Offensive and neutral actions">Act</button><button class="${side === "react" ? "on" : ""}" data-a="bpSide" data-v="react" title="Reaction rolls you make yourself">React</button></span>`;
+  let h;
+  if (side === "react") {
+    h = `<div class="bpchips">${reac
+      .map(
+        ([v, l]) =>
+          `<button class="bpchip ${open === "defend" && R.type === v ? "on" : ""}" data-a="bpReac" data-v="${esc(v)}" ${dis.has(v) ? `disabled title="${esc(l)} is disabled by a status effect"` : ""}>${esc(l)}${dz(v) ? ` <span class="bpw">${dz(v)}</span>` : ""}</button>`
+      )
+      .join(
+        ""
+      )}</div><div class="tiny muted" style="margin-top:4px">Rolls made against you are answered in the React cards above.</div>`;
+    if (open === "defend") h += bpCompose(s, open, spells, specials, reac);
+  } else {
+    const ab = abilEntries();
+    h = `<div class="bpchips">${BP_ACTS.filter(([k]) => offs.some(([v]) => v === k))
+      .map(([k, l]) => chip(k, l, dis.has(k) ? l + " is disabled by a status effect" : "", dz(k)))
+      .join(
+        ""
+      )}${spells.length ? chip("spell", "Spell…") : ""}${specials.length ? chip("special", "Special…") : ""}${chip("sens", "Sensitivity", "", C.dice.SEN ? "d" + C.dice.SEN : "")}${ab.length || activeToggleRows().length ? chip("abil", "Abilities" + (ab.length ? " · " + ab.length : "")) : ""}</div>`;
+    if (open === "sens") h += bpSens(s);
+    else if (open === "abil") h += bpAbil(s);
+    else if (open && open !== "defend") h += bpCompose(s, open, spells, specials, reac);
+  }
+  return `<section class="bsec bpact"><div class="bsh bpbsh"><span>Actions</span>${seg}</div>${h}</section>`;
 }
 function bpCompose(s, open, spells, specials, reac) {
   const R = s.roll;
@@ -180,7 +213,6 @@ function bpCompose(s, open, spells, specials, reac) {
   if (open === "spell") h += bpRow("Spell", spells.map(([v, l]) => opt("type", v, esc(l), R.type === v)).join(""));
   if (open === "special")
     h += bpRow("Special", specials.map(([v, l]) => opt("type", v, esc(l), R.type === v)).join(""));
-  if (open === "defend") h += bpRow("Roll", reac.map(([v, l]) => opt("type", v, esc(l), R.type === v)).join(""));
   if (R.type.startsWith("SPELL:"))
     h += bpRow(
       "Cast as",
@@ -213,11 +245,12 @@ function bpCompose(s, open, spells, specials, reac) {
     if ((s.id.genitals === "Cock" || s.id.genitals === "Both") && !own.some(x => x[0] === "Cock"))
       own.push(["Cock", "Cock", ""]);
     if (own.length)
-      h += bpRow(
+      h += bpSelRow(
         "Using",
-        own
-          .map(([v, l, w]) => opt("part", v, esc(l) + (w ? ` <span class="bpw">${esc(w)}</span>` : ""), R.part === v))
-          .join("")
+        "part",
+        own.map(([v, l, w]) => [v, l + (w ? " (" + w + ")" : "")]),
+        R.part,
+        "The part you act with"
       );
   }
   // at whom, and where
@@ -252,6 +285,11 @@ function bpCompose(s, open, spells, specials, reac) {
   return `<div class="bpcomp">${h}</div>`;
 }
 const bpRow = (lab, inner) => `<div class="bplbl">${esc(lab)}</div><div class="bpopts">${inner}</div>`;
+// a labelled drop-down that sets one roll field (bpSel). L: [[value, label, disabled]]; an unset value shows "Choose…"
+function bpSelRow(lab, k, L, cur, title, pre) {
+  const has = L.some(([v]) => v === cur);
+  return `<label class="bpsel"><span class="bplbl">${esc(lab)}</span><span class="bpselw">${pre || ""}<select data-a="bpSel" data-ev="change" data-k="${k}" title="${esc(title || lab)}">${has ? "" : '<option value="" selected>Choose…</option>'}${L.map(([v, l, off]) => `<option value="${esc(v)}" ${v === cur ? "selected" : ""} ${off ? "disabled" : ""}>${esc(l)}</option>`).join("")}</select></span></label>`;
+}
 // the target, then their body parts as status chips (Lewd and Violate: their Zones)
 function bpTargets(s) {
   const R = s.roll,
@@ -286,22 +324,26 @@ function bpTargets(s) {
     );
   const selfOK = isSpellRoll() || (peUsing() && R.type !== "LEW");
   const others = TABS.filter(t => t !== s);
-  h += bpRow(
-    "Target",
-    (selfOK ? opt("vs", TAB_ID(s), "Yourself", R.vs === TAB_ID(s)) : "") +
-      others
-        .map(t => {
-          const hid = t.status.some(x => x.name === "Hidden");
-          return opt(
-            "vs",
-            TAB_ID(t),
-            `<i class="dot" style="background:${sideColor(sideOf(t))}"></i>${esc(tabName(t))} <span class="bpw">${esc(rangeBetween(s, t))}</span>`,
-            R.vs === TAB_ID(t),
-            hid ? "Hidden: can't be targeted" : ""
-          );
-        })
-        .join("") || `<span class="small muted">Nobody else is open. Add characters with + New.</span>`
+  const L = (selfOK ? [[TAB_ID(s), "Yourself"]] : []).concat(
+    others.map(t => [
+      TAB_ID(t),
+      tabName(t) + " · " + rangeBetween(s, t) + (t.status.some(x => x.name === "Hidden") ? " · Hidden" : ""),
+      t.status.some(x => x.name === "Hidden")
+    ])
   );
+  const cur = TABS.find(t => TAB_ID(t) === R.vs);
+  h += L.length
+    ? bpSelRow(
+        "Target",
+        "vs",
+        L,
+        R.vs,
+        "Who the roll is aimed at",
+        cur && cur !== s
+          ? `<i class="dot" style="background:${sideColor(sideOf(cur))}" title="${esc(sideOf(cur) || "")}"></i>`
+          : ""
+      )
+    : bpRow("Target", `<span class="small muted">Nobody else is open. Add characters with + New.</span>`);
   const t = rollTargets()[0];
   if (!t) return h;
   const tC = computeFor(t);
@@ -827,6 +869,31 @@ const BP_ACT = {
         if (L.length) R.type = L[0][0];
       }
     }
+    commit();
+  },
+  // Act / React: switching closes a composer that belongs to the other side
+  bpSide(el) {
+    const v = el.dataset.v === "react" ? "react" : "act";
+    ST.ui.bSide = v;
+    const o = bpOpen(ST);
+    if ((v === "react") !== (o === "defend")) ST.ui.bAct = "";
+    commit();
+  },
+  // a React chip: open the composer on that reaction roll (again: close it)
+  bpReac(el) {
+    const v = el.dataset.v;
+    if (ST.ui.bAct === "defend" && ST.roll.type === v) ST.ui.bAct = "";
+    else {
+      ST.ui.bAct = "defend";
+      ST.ui.rollTab = "";
+      ST.roll.type = v;
+    }
+    commit();
+  },
+  bpSel(el) {
+    const k = el.dataset.k;
+    if (!/^(part|vs|weapon)$/.test(k) || !el.value) return;
+    ST.roll[k] = el.value;
     commit();
   },
   bpSet(el) {

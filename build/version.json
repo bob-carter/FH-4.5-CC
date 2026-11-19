@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.3.0",
+  "version": "0.7.4.0",
   "changelog": [
+    {
+      "v": "0.7.4.0",
+      "date": "2026-11-19",
+      "notes": [
+        "Actions (beta): an Act / React toggle splits the action chips. Act holds the offensive and neutral actions (Attack, Grapple, Lewd, Violate, Curse, Spell…, Special…, Sensitivity, Abilities); React holds the reaction rolls a character makes on their own (Evasion, Escape, Struggle, Resistance and the like), each its own chip in place of Defend…. Rolls made against a character are still answered in the React cards above.",
+        "Each Act chip is coloured by the roll it makes and shows its die: Attack red, Grapple green, Lewd violet, Violate rose, Curse gold, Spells blue, Specials orange, Sensitivity lime; Abilities stay plain. Hovering names the roll.",
+        "In the composer, Using and Target are drop-downs instead of rows of buttons; the target's side colour shows beside it.",
+        "Display only, no rule changes."
+      ]
+    },
     {
       "v": "0.7.3.0",
       "date": "2026-11-19",
