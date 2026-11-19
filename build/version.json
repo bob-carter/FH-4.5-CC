@@ -1,7 +1,20 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.18.0",
+  "version": "0.7.19.0",
   "changelog": [
+    {
+      "v": "0.7.19.0",
+      "date": "2026-11-19",
+      "notes": [
+        "Sheet › Body & Pleasure (beta): rebuilt as folding cards, each remembering whether it is open.",
+        "Body: the body figure (tap a part for its card) beside one line per part: name, HP bar, HP / Max (editable), a Bound switch; a Bound part adds its Roll Strength, who bound it and Escape. Allocated HP, the 0 HP notes, a hit or heal by hand, Damage Negation and the Roll Strength helper sit underneath. A Bound part is orange, one at 0 HP red.",
+        "Penetration: one tile per hole with a stage picker (— to the maximum stage), what the stage means and its PP multiplier; Maximum stage in the header; holds, and Pacification Equipment applied in a fold.",
+        "Pleasure: the PP bar, orgasms and Sensitivity rolls, the last Sensitivity roll, the pleasure table by zone (the last roll's cell marked, PP multipliers on hover) and the Sensitivity buffs as chips.",
+        "Effects: statuses and temporary effects as rows (type, what it does, modifiers, turns left, Shake off / remove), an Add a status picker and Add a manual effect in a fold.",
+        "Ejaculation & pregnancy, Trackers & items, Dice & modifiers and the Sensitivity chart keep their classic contents inside the new cards. Clothing is on the Gear page (linked from Body).",
+        "Same fields and actions; no rule changes."
+      ]
+    },
     {
       "v": "0.7.18.0",
       "date": "2026-11-19",

@@ -24,8 +24,8 @@ Several Details tabs and composer fields reuse the classic cards' own controls i
 
 ## Not yet rebuilt (outside the Play columns)
 
-- **Encounter & positions** is rebuilt as a group map (v0.7.16.0); the item piles inside it keep the classic rows.
-- **The Sheet page:** Build is rebuilt from the mockup (v0.7.6.0). Gear, Body & Pleasure, Rolls & log and Text sheet are still the classic sections; the mockup's Gear page is to come. Gear is rebuilt (v0.7.8.0, cleaner item and clothing details in v0.7.12.0). On Build, sections fold, the picker and Blessings & Curses are rebuilt (curses are placed on the body figure); each entry's own options (tiers, values, choices) and the Modifications panel are still the classic controls.
+- **Encounter & positions** is rebuilt as Here / Far / Distant lanes (v0.7.17.0, tap-to-move on phones in v0.7.18.0); the item piles inside it keep the classic rows.
+- **The Sheet page:** Build is rebuilt from the mockup (v0.7.6.0). Body & Pleasure is rebuilt (v0.7.19.0; Ejaculation & pregnancy, Trackers & items, Dice & modifiers and the Sensitivity chart keep classic contents inside its cards). Rolls & log and Text sheet are still the classic sections. Gear is rebuilt (v0.7.8.0, cleaner item and clothing details in v0.7.12.0). On Build, sections fold, the picker and Blessings & Curses are rebuilt (curses are placed on the body figure); each entry's own options (tiers, values, choices) and the Modifications panel are still the classic controls.
 - **Paste** has no preview yet.
 - **Copies** of characters played on another sheet aren't locked against edits.
 - **Auto-react** takes the first contest each time, then Damage Negation (when there is any) and Accept. It never offers Block or Holds.
