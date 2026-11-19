@@ -607,6 +607,8 @@ function bpTargets(s) {
   const t = rollTargets()[0];
   if (!t) return h;
   const tC = computeFor(t);
+  const k0 = h.length,
+    framed = x => x.slice(0, k0) + bpTgtFrame(s, t, x.slice(k0));
   // a Trait Spell with no roll lands on its own
   const tsN = curTraitSpell();
   if (tsN && !tsN.key)
@@ -651,6 +653,7 @@ function bpTargets(s) {
             ? `<div class="tiny muted">Armor: can't slip inside.</div>`
             : tg("roll.slip", R.slip, "Slip inside (+" + sl + " AP, no layer penalty)");
     }
+    h = framed(h);
     // Violate: push a piece already inserted there deeper
     if (R.type === "VIO" && t !== s) {
       const P = peInserted(t, zon);
@@ -676,7 +679,7 @@ function bpTargets(s) {
     h += `<div class="bprow2"><span class="bplbl">Aim at</span><span class="bseg bpaimseg">${aims
       .map(([v, l]) => `<button class="${R.vsAim === v ? "on" : ""}" data-a="bpAimMode" data-v="${v}">${l}</button>`)
       .join("")}</span></div>`;
-  if (R.vsAim === "item") return h + `<div class="bpx">${itemAimControls(t)}</div>`;
+  if (R.vsAim === "item") return framed(h + `<div class="bpx">${itemAimControls(t)}</div>`);
   // their body parts: HP, Bound, Armored, the aim penalty
   const P = tC.parts.map(p => p.n);
   if (R.type === "GRA" && hasHair(t)) P.push("Hair");
@@ -756,7 +759,12 @@ function bpTargets(s) {
   if (R.vsAim === "cloth" && dress && R.vsClothPart && !t.simpleCloth)
     h += tg("roll.vsWhole", R.vsWhole, "Whole piece");
   if (R.vsAim === "cloth") h += clothAimNote(t);
-  return h;
+  return framed(h);
+}
+// the frame around whoever the roll is aimed at, so it never reads as your own Body
+function bpTgtFrame(s, t, inner) {
+  const self = t === s;
+  return `<div class="bptgt${self ? " self" : ""}" style="--tside:${sideColor(sideOf(t))}"><div class="bptgth">${t.id.img ? `<img class="bav" src="${esc(t.id.img)}" alt="">` : `<i class="dot" style="background:var(--tside)"></i>`}<span class="bptgtn"><span class="bptgtk">◎ Targeting</span><b>${esc(self ? "Yourself" : tabName(t))}</b></span>${self ? "" : `<span class="bpw">${esc(rangeBetween(s, t))}</span>`}</div>${inner}</div>`;
 }
 // Sensitivity: the Zone hit and its source, then Roll; Climax, Masturbate and Expose beside it
 // the Zones a Sensitivity Roll can hit on this character
@@ -1270,12 +1278,30 @@ function bpBody(s) {
           after: bpAdjBox(s, "body")
         }
       ) + bpDetails(s);
-  return `<section class="bsec bpbody"><div class="bsh bpbsh"><span>Body</span>${seg}</div>
+  const k = bpOpen(s),
+    acting = !!k && k !== "sens" && bpSide(s) === "act",
+    peek = acting && s.ui.bBodyPeek;
+  const strip = acting
+    ? `<div class="bpstrip">${C.parts
+        .map(p => {
+          const cu = C.hpOf(p.n),
+            mx = C.maxOf(p.n);
+          return `<span class="bpsp${cu <= 0 && mx ? " down" : ""}${(s.bound || {})[p.n] ? " bound" : ""}" title="${esc(bpName(s, p.n))} ${cu}/${mx}"><span>${esc(bpName(s, p.n).replace(/^(Left|Right) /, (m, a) => a[0] + " "))}</span><i style="--w:${mx ? Math.max(0, Math.min(100, (cu / mx) * 100)) : 0}%"></i><b class="num">${cu}</b></span>`;
+        })
+        .join(
+          ""
+        )}<button class="sm bppeek" data-a="bpBodyPeek" title="${peek ? "Shrink your body while you act" : "Show your whole body"}">${peek ? "Shrink ▴" : "Show ▾"}</button></div>`
+    : "";
+  return `<section class="bsec bpbody${acting ? (peek ? " peek" : " acting") : ""}"><div class="bsh bpbsh"><span>Your body</span>${seg}</div>${strip}
    ${st || fx ? `<div class="bptags" style="margin:0 0 6px">${st}${fx}</div>` : ""}${fig}
    <div class="bpbtns" style="margin-top:8px"><button class="sm primary" data-a="endTurn">End Turn ▸</button>${s.cur.inBattle ? `<button class="sm" data-a="endBattle">End Battle</button>` : `<button class="sm" data-a="startBattle">Start Battle</button>`}<button class="sm" data-a="shortRest">Short Rest…</button><button class="sm" data-a="longRest">Long Rest</button><button class="sm" data-a="bpSheet" title="This character's whole sheet">Full sheet ▸</button></div></section>`;
 }
 
 const BP_ACT = {
+  bpBodyPeek() {
+    ST.ui.bBodyPeek = !ST.ui.bBodyPeek;
+    commit();
+  },
   // Damage Negation as a reaction: roll it, then take what is left (the classic Damage Negation button, then Accept)
   bpDN(el) {
     const p = (ST.incoming || []).find(x => x.id === el.dataset.id);

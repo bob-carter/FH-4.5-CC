@@ -1176,3 +1176,32 @@ body.bdragon,body.bdragon *{cursor:grabbing!important;user-select:none!important
 .bdragging{opacity:.45}
 .bdropl{box-shadow:inset 3px 0 0 var(--accent),-3px 0 0 var(--accent)!important}
 .bdropr{box-shadow:inset -3px 0 0 var(--accent),3px 0 0 var(--accent)!important}
+/* v0.7.15 · the target's figure in a sight frame (their side colour, dashed edge, corner brackets), so it never reads as your own */
+.bptgt{position:relative;margin:8px 0 4px;padding:8px;border:1.5px dashed color-mix(in srgb,var(--tside) 70%,transparent);border-radius:12px;background:color-mix(in srgb,var(--tside) 7%,transparent)}
+.bptgt::before{content:"";position:absolute;inset:-5px;pointer-events:none;--c:var(--tside);background:linear-gradient(var(--c),var(--c)) top left/16px 3px,linear-gradient(var(--c),var(--c)) top left/3px 16px,linear-gradient(var(--c),var(--c)) top right/16px 3px,linear-gradient(var(--c),var(--c)) top right/3px 16px,linear-gradient(var(--c),var(--c)) bottom left/16px 3px,linear-gradient(var(--c),var(--c)) bottom left/3px 16px,linear-gradient(var(--c),var(--c)) bottom right/16px 3px,linear-gradient(var(--c),var(--c)) bottom right/3px 16px;background-repeat:no-repeat;border-radius:4px}
+.bptgth{display:flex;align-items:center;gap:8px;margin:-2px 0 6px;padding-bottom:6px;border-bottom:1px solid color-mix(in srgb,var(--tside) 35%,transparent)}
+.bptgth .bav{width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid var(--tside)}
+.bptgth .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.bptgtn{display:flex;flex-direction:column;line-height:1.15;min-width:0;flex:1}
+.bptgtk{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--tside);font-weight:700}
+.bptgt .bpfp.on,.bptgt .bpz.on{box-shadow:0 0 0 2px var(--tside),0 0 14px color-mix(in srgb,var(--tside) 55%,transparent)}
+@media (prefers-reduced-motion:no-preference){.bptgt .bpfp.on,.bptgt .bpz.on{animation:bptpulse 1.8s ease-in-out infinite}}
+@keyframes bptpulse{50%{box-shadow:0 0 0 2px var(--tside),0 0 4px color-mix(in srgb,var(--tside) 30%,transparent)}}
+/* your own Body: a strip of HP bars while you act in a one-pane column (the full figure in wider columns, or with Show) */
+.bpstrip{display:none;flex-wrap:wrap;gap:4px;align-items:center}
+.bpsp{display:inline-grid;grid-template-columns:auto 34px auto;align-items:center;gap:4px;padding:2px 6px;border:1px solid var(--line);border-radius:999px;font-size:11px;background:var(--panel2)}
+.bpsp i{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--good,#4caf6a) var(--w),color-mix(in srgb,var(--line) 70%,transparent) var(--w))}
+.bpsp.bound{border-color:#b9773a}.bpsp.down{border-color:#a8473f;color:#e08a82}
+.bppeek{margin-left:auto}
+@container (max-width:699px){
+.bpbody.acting>*:not(.bsh):not(.bpstrip){display:none!important}
+.bpbody.acting .bpstrip,.bpbody.peek .bpstrip{display:flex}
+.bpbody.acting .bpbsh .bpfseg{display:none}
+}
+/* chips: the active character, and the eye that shows or hides their column */
+.bchip.cur{outline:2px solid var(--accent);outline-offset:1px}
+.bchip .beye{background:none;border:0;padding:0 2px;min-height:0;color:var(--muted);display:inline-flex;align-items:center;cursor:pointer}
+.bchip .beye.on{color:var(--accent)}
+.bchip .beye:hover{color:var(--text)}
+.bsheetwho{width:auto;max-width:180px;font-size:12px;padding:2px 6px;min-height:0}
+@media (max-width:700px){.bsheetwho{display:none}}

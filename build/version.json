@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.14.0",
+  "version": "0.7.15.0",
   "changelog": [
+    {
+      "v": "0.7.15.0",
+      "date": "2026-11-19",
+      "notes": [
+        "Targeting (beta): the figure you aim at sits in a sight frame: their portrait and name under \"Targeting\", their range, a dashed edge and corner brackets in their side colour, and a glowing, pulsing chosen part or Zone. Your own figure is headed \"Your body\".",
+        "While an action is open in a one-pane column, your own Body shrinks to a strip of HP bars per part (orange edge when Bound, red at 0 HP), so only the target figure is big; Show brings the whole figure back. Wider columns keep both figures, each in its own pane.",
+        "Characters (beta): tapping a chip makes that character active (their column appears if it wasn't shown, and scrolls into view); the eye on the chip shows or hides their column. The active character's chip is outlined. On a phone a tap still switches to them.",
+        "Top bar: Sheet is a plain button, with a drop-down beside it for whose sheet (and the active character); phones keep switching with the chips."
+      ]
+    },
     {
       "v": "0.7.14.0",
       "date": "2026-11-19",

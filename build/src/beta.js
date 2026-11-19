@@ -76,7 +76,11 @@ function betaTop() {
   const sendN = betaSendCount();
   const pg = (k, l) => `<button class="${page === k ? "on" : ""}" data-a="bPage" data-v="${k}">${l}</button>`;
   return `<div class="btop1"><span class="bbrand">Fallen Heroine 4.5</span><span class="pill btn ver" data-a="showVersion" title="${esc(APP.name)} v${esc(APP.version)}: click for the changelog">v${esc(APP.version)}</span>
-   <span class="bseg bpages">${pg("play", "Play")}${pg("sheet", "Sheet: " + esc(tabName(ST)))}</span>
+   <span class="bseg bpages">${pg("play", "Play")}${pg("sheet", "Sheet")}</span>${
+     TABS.length > 1
+       ? `<select class="bsheetwho" data-a="bSheetWho" data-ev="change" aria-label="Whose sheet" title="Whose sheet: the active character">${TABS.map(t => `<option value="${TAB_ID(t)}" ${t === ST ? "selected" : ""}>${esc(tabName(t))}</option>`).join("")}</select>`
+       : `<span class="small muted">${esc(tabName(ST))}</span>`
+   }
    <button class="bmode" data-a="bTable" title="Table setup: how your table plays and who controls each character">${esc(mode)} ▾</button>${TABS.length > 1 && page === "play" ? `<button class="sm ${LAYOUT.posOpen ? "primary" : ""}" data-a="bPos" aria-expanded="${LAYOUT.posOpen ? "true" : "false"}" title="Encounter groups, Near / Far / Distant, teams">Positions</button>` : ""}
    <span class="bsync">${syncWalkBar()}${T.mode === "players" ? `<button class="sm ${sendN ? "primary" : ""}" data-a="bSend" title="Copy what the other sheets need from this one">Send${sendN ? " · " + sendN : ""}</button><button class="sm" data-a="importOpen" title="Paste what another sheet sent">Paste</button>` : ""}<button class="sm" data-a="bRecap" title="What happened since you last shared it, ready to paste">Recap${betaNewCount() ? " · " + betaNewCount() : ""}</button></span>
    <span class="bmore"><button class="sm" data-a="bMenu" aria-haspopup="true" aria-expanded="${BETA_MENU ? "true" : "false"}">More ▾</button>${BETA_MENU ? betaMenu() : ""}</span></div>
@@ -93,6 +97,10 @@ function betaMenu() {
 }
 // one chip per character, with their Main Body HP: tap to show or hide their column (up to 4 side by side; on a phone, tap to
 // switch to them). The badge counts rolls waiting on them; ✕ closes the character
+const BETA_EYE =
+  '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>';
+const BETA_EYE_OFF =
+  '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/><path d="M4 20L20 4" stroke="currentColor" stroke-width="2"/></svg>';
 function betaChips() {
   const shown = new Set(betaPanes().map(TAB_ID)),
     phone = betaPhone();
@@ -104,15 +112,11 @@ function betaChips() {
       cu = mb ? sC.hpOf(mb.n) : 0,
       mx = mb ? sC.maxOf(mb.n) : 0,
       on = shown.has(TAB_ID(s));
-    const why = phone
-      ? "tap to switch to them"
-      : on
-        ? "tap to hide their column"
-        : "tap to show them in a column (up to 4)";
-    return `<span class="bchip ${on ? "shown" : ""}" data-a="bShow" data-i="${i}" data-drag="${TAB_ID(s)}" role="button" tabindex="0" aria-pressed="${on}" style="--side:${sideColor(sideOf(s))}" title="${esc(tabName(s))} · ${esc(s.id.type === "Enemy" ? s.enemy.cat : s.id.type)}${own ? " · " + esc(own) : ""} · ${mb ? esc(mb.n) + " " + cu + "/" + mx : ""}: ${why}">${s.id.img ? `<img class="thumb" src="${esc(s.id.img)}" alt="">` : `<i class="dot"></i>`}<b>${esc(tabName(s))}</b>${mb ? `<span class="bchp ${mx && cu / mx <= 0.25 ? "low" : ""}" aria-hidden="true"><i style="width:${mx ? Math.max(0, Math.min(100, (cu / mx) * 100)) : 0}%"></i></span><span class="bchn">${cu}</span>` : ""}${own ? `<span class="tiny muted">${esc(own)}</span>` : ""}${n ? `<span class="badge" title="${n} roll${n > 1 ? "s" : ""} to answer">${n}</span>` : ""}<button class="x" data-a="tabClose" data-i="${i}" title="Close ${esc(tabName(s))}" aria-label="Close ${esc(tabName(s))}">✕</button></span>`;
+    const why = phone ? "tap to switch to them" : on ? "tap to make them active" : "tap to show and make them active";
+    return `<span class="bchip ${on ? "shown" : ""}${s === ST ? " cur" : ""}" data-a="bShow" data-i="${i}" data-drag="${TAB_ID(s)}" role="button" tabindex="0" aria-pressed="${on}" style="--side:${sideColor(sideOf(s))}" title="${esc(tabName(s))} · ${esc(s.id.type === "Enemy" ? s.enemy.cat : s.id.type)}${own ? " · " + esc(own) : ""} · ${mb ? esc(mb.n) + " " + cu + "/" + mx : ""}: ${why}">${s.id.img ? `<img class="thumb" src="${esc(s.id.img)}" alt="">` : `<i class="dot"></i>`}<b>${esc(tabName(s))}</b>${mb ? `<span class="bchp ${mx && cu / mx <= 0.25 ? "low" : ""}" aria-hidden="true"><i style="width:${mx ? Math.max(0, Math.min(100, (cu / mx) * 100)) : 0}%"></i></span><span class="bchn">${cu}</span>` : ""}${own ? `<span class="tiny muted">${esc(own)}</span>` : ""}${n ? `<span class="badge" title="${n} roll${n > 1 ? "s" : ""} to answer">${n}</span>` : ""}${TABS.length > 1 && !phone ? `<button class="beye ${on ? "on" : ""}" data-a="bEye" data-i="${i}" title="${on ? "Hide" : "Show"} ${esc(tabName(s))}'s column" aria-label="${on ? "Hide" : "Show"} ${esc(tabName(s))}'s column" aria-pressed="${on}">${on ? BETA_EYE : BETA_EYE_OFF}</button>` : ""}<button class="x" data-a="tabClose" data-i="${i}" title="Close ${esc(tabName(s))}" aria-label="Close ${esc(tabName(s))}">✕</button></span>`;
   }).join(
     ""
-  )}<button class="sm" data-a="tabNew" title="New blank character">+ New</button><button class="sm" data-a="tabDup" title="Copy ${esc(tabName(ST))} (e.g. several identical enemies)">Duplicate</button>${TABS.length > 1 && !phone ? `<span class="tiny muted bchint">Tap a character to show or hide their column · up to 4 · drag to reorder</span>` : ""}</div>`;
+  )}<button class="sm" data-a="tabNew" title="New blank character">+ New</button><button class="sm" data-a="tabDup" title="Copy ${esc(tabName(ST))} (e.g. several identical enemies)">Duplicate</button>${TABS.length > 1 && !phone ? `<span class="tiny muted bchint">Tap a character to make them active · the eye shows or hides their column (up to 4) · drag to reorder</span>` : ""}</div>`;
 }
 // who controls a character, in a few words (the column header and the chips)
 function betaBadge(s, short) {
@@ -566,9 +570,33 @@ const BETA_ACT = {
     if (t && t[0] !== "all") t[2].forEach(id => openSec(ST, id));
     commit();
   },
-  // a character chip: show or hide their column (at most 4; a fifth replaces the last). On a phone: switch to them
+  // a character chip: make them the active character, showing their column if it isn't (at most 4; a fifth replaces the
+  // last) and scrolling to it. On a phone: switch to them
   bShow(el, ev) {
-    if (ev && ev.target.closest(".x")) return;
+    if (ev && ev.target.closest(".x,.beye")) return;
+    const s0 = TABS[+el.dataset.i];
+    if (s0 && !betaPhone() && TABS.length > 1) {
+      const id = TAB_ID(s0),
+        P = betaPanes().map(TAB_ID);
+      ST = s0;
+      C = compute(ST);
+      if (!P.includes(id)) {
+        if (P.length >= 4) {
+          showToast(tabName(tabOf(P[3])) + "'s column now shows " + tabName(s0));
+          P[3] = id;
+        } else P.push(id);
+        LAYOUT.panes = P;
+        LAYOUT.n = P.length;
+      }
+      commit();
+      const col = document.querySelector(`.pane[data-pane="${CSS.escape(id)}"]`);
+      if (col && col.scrollIntoView) col.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+      return;
+    }
+    return BETA_ACT.bEye(el, ev);
+  },
+  // the eye on a chip: show or hide their column
+  bEye(el, ev) {
     const s = TABS[+el.dataset.i];
     if (!s) return;
     if (betaPhone() || TABS.length < 2) {
@@ -595,6 +623,15 @@ const BETA_ACT = {
     LAYOUT.panes = P;
     LAYOUT.n = P.length;
     C = compute(ST);
+    commit();
+  },
+  // the Sheet drop-down: whose sheet (and the active character)
+  bSheetWho(el) {
+    const s = tabOf(el.value);
+    if (!s) return;
+    ST = s;
+    C = compute(ST);
+    LAYOUT.page = "sheet";
     commit();
   },
   bPos() {
