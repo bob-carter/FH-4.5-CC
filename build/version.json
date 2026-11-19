@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.20.0",
+  "version": "0.7.21.0",
   "changelog": [
+    {
+      "v": "0.7.21.0",
+      "date": "2026-11-19",
+      "notes": [
+        "Play › Body › Details (beta): the tabs use the new pieces, the same as the Sheet's Body & Pleasure and Gear pages, and show a count when something is active (effects, Bound parts, penetrated holes, displaced pieces).",
+        "Effects: status and effect rows with turns and remove, Add a status, Add a manual effect. HP & binding (was Binding & damage): one line per part with HP / Max and a Bound switch (Roll Strength and Escape when Bound), the 0 HP notes, a hit or heal by hand, Damage Negation, the Roll Strength helper. Penetration: the stage tiles, Maximum stage, holds and Pacification Equipment. Clothing: the Gear page's pieces (tap one for its CD by part and displacing), Repair all, and a link to Gear for coverage and adding.",
+        "Dice & modifiers: a tile per roll with its die and modifier total (hover for the sources), Sensitivity, Physical Attack and Spell Damage, Damage Negation; the full tables and manual modifier fields in a fold.",
+        "Trackers and Forms & Mech keep their classic contents, restyled to the card look.",
+        "Same fields and actions; no rule changes."
+      ]
+    },
     {
       "v": "0.7.20.0",
       "date": "2026-11-19",

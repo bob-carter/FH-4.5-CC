@@ -1203,7 +1203,7 @@ document.addEventListener(
 // the clothing rows, trackers, the reference tables, the forms and Mech cards)
 const BP_DET = [
   ["status", "Effects"],
-  ["bind", "Binding & damage"],
+  ["bind", "HP & binding"],
   ["pen", "Penetration"],
   ["cloth", "Clothing"],
   ["track", "Trackers"],
@@ -1215,19 +1215,73 @@ function bpDetails(s) {
   const forms = hasHenshin(s) ? renderForms() : "",
     mech = renderMech();
   const L = BP_DET.filter(([v]) => v !== "forms" || forms || mech);
+  // what each tab holds right now, as a count on it
+  const cnt = {
+    status: s.status.length + s.temps.length,
+    bind: C.parts.filter(p => s.bound[p.n]).length + (s.bound.Hair ? 1 : 0),
+    pen: Object.values(s.pen || {}).filter(Boolean).length,
+    cloth: s.clothes.filter(c => c.displaced || Object.values(c.parts).some(x => x.disp)).length
+  };
   const tabs = L.map(
     ([v, l]) =>
-      `<button class="${k === v ? "on" : ""}" data-a="bpDet" data-v="${v}" aria-expanded="${k === v}">${l}</button>`
+      `<button class="${k === v ? "on" : ""}" data-a="bpDet" data-v="${v}" aria-expanded="${k === v}">${l}${cnt[v] ? `<span class="bpdn">${cnt[v]}</span>` : ""}</button>`
   ).join("");
   let body = "";
-  if (k === "status") body = renderStatusPanel() + zeroHpNotes();
-  else if (k === "bind") body = bpBindHTML(s);
-  else if (k === "pen") body = penCardHTML();
-  else if (k === "cloth") body = renderClothing();
-  else if (k === "track") body = trackersHTML() + s4CountersHTML() + telepathyHTML() + itemsDashHTML();
-  else if (k === "ref") body = refTabs(s3RefHTML());
-  else if (k === "forms") body = forms + mech;
+  // the same pieces as the Sheet's Body & Pleasure and Gear pages, so a column and the sheet look and work alike
+  if (k === "status") body = bxEffectsBody() + zeroHpNotes();
+  else if (k === "bind") {
+    const helper = boundCalcHTML();
+    body = `<div class="bxlist">${bxPartRows()}${zeroHpNotes()}${bxHit()}${helper ? `<details class="bxmore"><summary>Roll Strength helper</summary>${helper}</details>` : ""}</div>`;
+  } else if (k === "pen") body = bxPenBody();
+  else if (k === "cloth")
+    body = `<div class="bpdhead"><span class="tiny muted">${s.clothes.length} piece${s.clothes.length === 1 ? "" : "s"} · tap one for its CD by part and displacing</span><button class="sm" data-a="repairAllCloth">Repair all</button><button class="bplink" data-a="bpGoSheet" data-v="gear">Coverage and adding ▸</button></div>${s.clothes.map((c, i) => bgClothRow(c, i)).join("") || `<div class="small muted">No clothing: Nude.</div>`}`;
+  else if (k === "track") {
+    const t = [trackersHTML(), telepathyHTML(), s4CountersHTML()].filter(Boolean).join("");
+    body = `<div class="bxclassic">${t || `<div class="small muted">No trackers.</div>`}</div>`;
+  } else if (k === "ref") body = bpRefSummary();
+  else if (k === "forms") body = `<div class="bxclassic">${forms + mech}</div>`;
   return `<div class="bpdet"><div class="bpdtabs" role="tablist" aria-label="Details">${tabs}</div>${body ? `<div class="bpdbody">${body}</div>` : ""}</div>`;
+}
+// Dice & modifiers at a glance: each roll's die and modifier total (hover a total for its sources), damage, Damage Negation;
+// the full tables (with the manual modifier fields) open below or on the Sheet
+function bpRefSummary() {
+  const d = C.dice,
+    s = C.stats;
+  const K = ["ATT", "GRA", "LEW", "CUR", "VIO", "EVA", "ESC", "STR", "RES"].concat(d.BAR ? ["BAR"] : []);
+  const tiles = K.map(r => {
+    const R = C.rolls[r],
+      off = d.disabled.has(r) || !d[r];
+    return `<div class="bprt${off ? " off" : ""}"><span class="bprtk">${esc(RNAME[r])}</span><b class="num">${off ? "✕" : "d" + d[r]}</b><span class="num bprtm">${
+      R
+        ? modSpan(
+            R.add,
+            R.list.filter(c => c.op === "+"),
+            RNAME[r]
+          )
+        : ""
+    }</span></div>`;
+  }).join("");
+  const pdF = C.pdFactor;
+  const dmg = [
+    ["Physical Attack", fl((s.BPD + s.EPD) * pdF), "BPD " + s.BPD + " + EPD " + s.EPD + (pdF !== 1 ? " × " + pdF : "")],
+    ["Spell Damage", sgn(s.SD), "added to Combat Spells"]
+  ]
+    .concat(s.DNEG ? [["Damage Negation", "d" + s.DNEG, ""]] : [])
+    .map(
+      ([k, v, t]) =>
+        `<div class="bprt"><span class="bprtk">${k}</span><b class="num">${v}</b><span class="tiny muted">${esc(t)}</span></div>`
+    )
+    .join("");
+  const notes = Object.values(d.why || {});
+  return `<div class="bprts">${tiles}<div class="bprt"><span class="bprtk">Sensitivity</span><b class="num">d${d.SEN}</b><span class="num bprtm">${modSpan(
+    C.sen.SEN.add,
+    C.sen.SEN.list.filter(c => c.op === "+"),
+    "Sensitivity",
+    { invert: true }
+  )}</span></div></div>
+   <div class="bplbl">Damage</div><div class="bprts">${dmg}</div>
+   ${notes.length ? `<div class="tiny muted">${notes.map(esc).join(" · ")}</div>` : ""}
+   <details class="bxmore"><summary>All tables and manual modifiers</summary><div class="bxclassic">${refTabs(s3RefHTML())}</div></details>`;
 }
 // Binding & damage: each part's Bound tick, Bound Roll Strength and Escape; Hair; the Bound Roll Strength helper; a hit or heal
 // by hand; Damage Negation
@@ -1579,6 +1633,13 @@ const BP_ACT = {
   bpDet(el) {
     ST.ui.bDet = ST.ui.bDet === el.dataset.v ? "" : el.dataset.v;
     commit();
+  },
+  // this character's Sheet page, at a tab (Gear, Body & Pleasure)
+  bpGoSheet(el) {
+    LAYOUT.page = "sheet";
+    LAYOUT.sheetTab = /^(build|gear|body)$/.test(el.dataset.v) ? el.dataset.v : "build";
+    commit();
+    window.scrollTo(0, 0);
   },
   // own Body section: the figure or the Zones
   bpFig(el) {

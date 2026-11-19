@@ -15,24 +15,9 @@ function bxPage() {
   return `<div class="bxpage">${L.join("")}</div>`;
 }
 
-// ---- Body: the figure (tap a part for its card) beside each part's HP / Max, Bound with its Roll Strength and Escape
-function bxBody() {
+// each part on one line: name, HP bar, HP / Max, Bound; a Bound part adds its Roll Strength and Escape (Body & Pleasure, Play › Details)
+function bxPartRows() {
   const cap = C.hpCap;
-  const alloc = cap ? cap.total : C.parts.reduce((a, p) => a + (ST.hpMax[p.n] ?? p.def), 0),
-    total = cap ? cap.total : C.stats.HP + C.parts.filter(p => p.src).reduce((a, p) => a + p.def, 0);
-  const fig = bpFigure(
-    ST,
-    C,
-    C.parts.map(p => p.n),
-    {
-      box: n => ({
-        attrs: `data-a="bpAdj" data-k="hp:${esc(n)}" data-w="body"`,
-        on: BP_ADJ && BP_ADJ.uid === TAB_ID(ST) && BP_ADJ.k === "hp:" + n
-      }),
-      extraLabel: "Other parts",
-      after: bpAdjBox(ST, "body")
-    }
-  );
   const rows = C.parts
     .map(p => {
       const mx = C.maxOf(p.n),
@@ -61,12 +46,39 @@ function bxBody() {
   const hair = hasHair(ST)
     ? `<div class="bxrow${ST.bound.Hair ? " bound" : ""}"><div class="bxr1"><span class="bxnm"><b class="bxn">Hair</b>${ST.bound.Hair && ST.boundStr && ST.boundStr.Hair ? `<span class="tiny muted">Roll Strength ${ST.boundStr.Hair}${ST.boundBy && ST.boundBy.Hair ? " · by " + esc(ST.boundBy.Hair.name) : ""}</span>` : ""}</span><span></span><span></span><span class="bxbs">${bgSw("bound.Hair", ST.bound.Hair, "Bound")}</span></div></div>`
     : "";
+  return rows + hair;
+}
+// a hit or heal by hand, and Damage Negation
+function bxHit() {
   const hit = `<div class="bxhit"><span class="bplbl">A hit or heal by hand</span><span class="bpbtns">${sel(
     "",
     C.parts.map(p => p.n),
     "Main Body",
     'id="dmgPart" style="width:auto" aria-label="Body part"'
   )}<input type="number" class="n s" id="dmgAmt" placeholder="amount" aria-label="Amount"><button class="sm" data-a="damagePart">Damage</button><button class="sm" data-a="healPart">Heal</button>${C.stats.DNEG ? `<button class="sm" data-a="rollDN" title="Damage Negation d${C.stats.DNEG}">Roll Damage Negation d${C.stats.DNEG}</button>` : ""}</span></div>`;
+  return hit;
+}
+// ---- Body: the figure (tap a part for its card) beside each part's HP / Max, Bound with its Roll Strength and Escape
+function bxBody() {
+  const cap = C.hpCap;
+  const alloc = cap ? cap.total : C.parts.reduce((a, p) => a + (ST.hpMax[p.n] ?? p.def), 0),
+    total = cap ? cap.total : C.stats.HP + C.parts.filter(p => p.src).reduce((a, p) => a + p.def, 0);
+  const fig = bpFigure(
+    ST,
+    C,
+    C.parts.map(p => p.n),
+    {
+      box: n => ({
+        attrs: `data-a="bpAdj" data-k="hp:${esc(n)}" data-w="body"`,
+        on: BP_ADJ && BP_ADJ.uid === TAB_ID(ST) && BP_ADJ.k === "hp:" + n
+      }),
+      extraLabel: "Other parts",
+      after: bpAdjBox(ST, "body")
+    }
+  );
+  const rows = bxPartRows(),
+    hair = "",
+    hit = bxHit();
   const helper = boundCalcHTML();
   const body = `<div class="bxbody"><div class="bxfig">${fig}<div class="tiny muted">Tap a part for its card: HP, Escape, what it holds and wears. Clothing and Armor pieces are on <button class="bplink" data-a="bSheetTab" data-v="gear">Gear ▸</button></div></div>
    <div class="bxlist"><div class="bxalloc ${alloc === total ? "muted" : "warnline"}">${cap ? `Total ${total} HP <span class="tiny">(${esc(cap.why)}: each part's Max is set by the sheet)</span>` : `Allocated ${alloc} / ${total} HP${alloc !== total ? " · edit the Max fields" : ""}`}</div>${rows}${hair}${zeroHpNotes()}${hit}${helper ? `<details class="bxmore"><summary>Roll Strength helper</summary>${helper}</details>` : ""}</div></div>`;
@@ -83,10 +95,23 @@ function bxBody() {
 
 // ---- Penetration: each hole as a tile with its stage (0 – the maximum), what it means, and the PP multiplier
 function bxPen() {
-  const max = ST.penMax ?? 6;
-  const H = Object.keys(ST.pen)
+  const H = bxHoles(),
+    on = H.filter(k => ST.pen[k]);
+  return bxCard(
+    "bx_pen",
+    "Penetration",
+    on.length ? on.map(k => k + " " + ST.pen[k]).join(" · ") : "none",
+    bxPenBody(),
+    on.length > 0
+  );
+}
+const bxHoles = () =>
+  Object.keys(ST.pen)
     .filter(k => k !== "Nipples" || regRule(ST, "nipplePen"))
     .filter(k => !(k === "Cock" && ST.id.genitals === "Pussy") && !(k === "Pussy" && ST.id.genitals === "Cock"));
+function bxPenBody() {
+  const max = ST.penMax ?? 6;
+  const H = bxHoles();
   const tiles = H.map(k => {
     const st = ST.pen[k] | 0,
       mult = (k === "Nipples" ? NIP_PEN_MULT : PEN_MULT)[st],
@@ -95,21 +120,13 @@ function bxPen() {
      <div class="bseg bxstages" role="group" aria-label="${esc(k)} stage">${Array.from({ length: max + 1 }, (_, n) => `<button class="${st === n ? "on" : ""}" data-a="bxPen" data-k="${esc(k)}" data-v="${n}" title="${n ? "Stage " + n : "Not penetrated"}">${n || "—"}</button>`).join("")}</div>
      <div class="small ${st ? "" : "muted"}">${esc(st ? (PEN_DESC[k] || [])[st] || "Stage " + st : "Not penetrated.")}</div></div>`;
   }).join("");
-  const on = H.filter(k => ST.pen[k]);
-  const body = `<div class="bxrowh"><label class="inline small" title="The character's limit: penetration never goes past this stage">Maximum stage ${sel(
+  return `<div class="bxrowh"><label class="inline small" title="The character's limit: penetration never goes past this stage">Maximum stage ${sel(
     "penMax",
     [6, 5, 4, 3, 2, 1].map(n => [n, "Stage " + n]),
     max,
     'style="width:auto"'
   )}</label><span class="tiny muted">Stage 5+: Struggle no longer possible. Each extra Cock or Tentacle in the same hole: −20 Violate.</span></div>
    <div class="bxholes">${tiles}</div>${holdsHTML()}<details class="bxmore bxpe"${peActive().length ? " open" : ""}><summary>Pacification Equipment applied${peActive().length ? " · " + peActive().length : ""}</summary>${peAppliedHTML()}</details>`;
-  return bxCard(
-    "bx_pen",
-    "Penetration",
-    on.length ? on.map(k => k + " " + ST.pen[k]).join(" · ") : "none",
-    body,
-    on.length > 0
-  );
 }
 
 // ---- Pleasure: PP, the counters, the last Sensitivity roll, the pleasure table by zone and the Sensitivity buffs
@@ -155,7 +172,7 @@ function bxPleasure() {
 }
 
 // ---- Effects: statuses and temporary effects as rows (what it does, its modifiers, how long, its buttons), adding one
-function bxEffects() {
+function bxEffectsBody() {
   const groups = {};
   Object.keys(STATUS).forEach(n => (groups[STATUS[n].t] = groups[STATUS[n].t] || []).push(n));
   let o = `<option value="" selected>+ Add a status…</option>`;
@@ -200,9 +217,11 @@ function bxEffects() {
   );
   const add = `<div class="bxadd"><select id="addStatusSel" data-a="addStatus" data-ev="change" style="width:auto" aria-label="Add a status">${o}</select>
    <details class="bxmore"><summary>Add a manual effect</summary><div class="bxman"><label>Name <input id="tName" placeholder="e.g. Conserve bonus"></label><label>Applies to ${sel("", keys, "EVA", 'id="tKey"')}</label><label>Value <input type="number" class="n s" id="tVal" value="0"></label><label>Turns <input type="number" class="n s" id="tTurns" value="1" title="Blank: until removed"></label>${`<label class="bbswl"><span class="bpsw"><input type="checkbox" id="tNext"><span></span></span>next roll only</label>`}<button class="sm primary" data-a="addTemp">Add</button></div></details></div>`;
+  return `${add}<div class="bxfxl">${rows.join("") || `<div class="small muted">No active effects. Statuses, Sensitivity results, Spells cast on this character and manual effects appear here.</div>`}</div>${sustainingHTML()}`;
+}
+function bxEffects() {
   const n = ST.status.length + ST.temps.length;
-  const body = `${add}<div class="bxfxl">${rows.join("") || `<div class="small muted">No active effects. Statuses, Sensitivity results, Spells cast on this character and manual effects appear here.</div>`}</div>${sustainingHTML()}`;
-  return bxCard("bx_fx", "Effects", n ? n + " active" : "none active", body, n > 0);
+  return bxCard("bx_fx", "Effects", n ? n + " active" : "none active", bxEffectsBody(), n > 0);
 }
 
 // ---- the rest keep their classic contents inside the new cards

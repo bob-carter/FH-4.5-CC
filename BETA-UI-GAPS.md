@@ -15,7 +15,7 @@ Every control the classic Play page had now has a home on the beta Play page:
 - **Combat Log:** with a character's filter on, "Export <name>'s log" exports that character's own log.
 - **Columns:** More › Columns has "Anchor the first column" and "Follow incoming rolls".
 
-Several Details tabs and composer fields reuse the classic cards' own controls inside the new layout, restyled to fit a column; they can be redrawn in the mockup's style later without losing anything.
+Since v0.7.21.0 the Details tabs Effects, HP & binding, Penetration, Clothing and Dice & modifiers use the new pieces (shared with Body & Pleasure and Gear); Trackers and Forms & Mech, and some composer fields, still reuse the classic cards' controls inside the new layout.
 
 ## By design
 
