@@ -1443,3 +1443,42 @@ section.bbsec{position:relative;overflow:hidden}
 @container (max-width:330px){.bpdbody .bxrow .bxr1{grid-template-columns:1fr auto 78px}.bpdbody .bxrow .bxbar{grid-column:1/-1;grid-row:2}}
 .bpdbody .bxrow .bxr1{grid-template-columns:minmax(80px,1fr) minmax(30px,1fr) auto auto}
 @container (max-width:330px){.bpdbody .bxrow .bxr1{grid-template-columns:1fr auto auto}}
+/* v0.7.22 · the control kit (new layout only): steppers, segmented choices, switches */
+.kit-h{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden}
+.kstep{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--input);vertical-align:middle;max-width:100%}
+.kstep:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}
+.kstep input[type=number],body.dense .kstep input[type=number]{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:center;width:4.2em;min-width:0;padding:3px 2px;-moz-appearance:textfield;appearance:textfield}
+.kstep input.xs{width:3.2em}
+.kstep input.s{width:3.8em}
+.kstep input::-webkit-outer-spin-button,.kstep input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.kstb,body.dense .kstb{border:0;border-radius:0;min-height:0;min-width:24px;padding:0 6px;background:color-mix(in srgb,var(--line) 45%,transparent);color:var(--muted);font-size:14px;line-height:1;cursor:pointer}
+.kstb:hover{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--text)}
+.kstb:active{background:color-mix(in srgb,var(--accent) 40%,transparent)}
+.kseg{display:inline-flex;flex-wrap:wrap;vertical-align:middle;max-width:100%}
+.kseg button,body.dense .kseg button{padding:3px 10px;font-size:12px;min-height:0}
+label>.kseg,label>.kstep{margin-top:2px}
+.bbfields label>.kseg,.bbfields label>.kstep{align-self:flex-start}
+/* tick boxes as switches */
+body.beta #app input[type=checkbox]:not(.bpsw input):not(.kitno){appearance:none;-webkit-appearance:none;flex:none;width:30px;height:18px;margin:0 6px 0 0;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--line) 60%,var(--input));position:relative;cursor:pointer;vertical-align:middle;transition:background .15s,border-color .15s}
+body.beta #app input[type=checkbox]:not(.bpsw input):not(.kitno)::before{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--muted);transition:transform .15s,background .15s}
+body.beta #app input[type=checkbox]:not(.bpsw input):not(.kitno):checked{background:var(--accent);border-color:var(--accent)}
+body.beta #app input[type=checkbox]:not(.bpsw input):not(.kitno):checked::before{transform:translateX(12px);background:#fff}
+body.beta #app input[type=checkbox]:not(.bpsw input):not(.kitno):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body.beta #app input[type=checkbox]:not(.bpsw input):not(.kitno):disabled{opacity:.5;cursor:not-allowed}
+body.beta #app label.inline:has(>input[type=checkbox]),body.beta #app label.ctog{display:inline-flex;align-items:center;gap:0}
+@media (prefers-reduced-motion:reduce){body.beta #app input[type=checkbox]::before{transition:none}}
+/* the composer's Corruption stepper matches the kit */
+.bpstepper{gap:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--input)}
+.bpstepper button,body.dense .bpstepper button{border:0;border-radius:0;min-width:24px;background:color-mix(in srgb,var(--line) 45%,transparent);color:var(--muted)}
+.bpstepper button:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--text)}
+.bpstepper input,body.dense .bpstepper input{border:0!important;border-radius:0!important;background:transparent!important;-moz-appearance:textfield;appearance:textfield}
+.bpstepper input::-webkit-outer-spin-button,.bpstepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+/* fingers: bigger targets */
+@media (pointer:coarse){
+.kstb,body.dense .kstb,.bpstepper button,body.dense .bpstepper button{min-width:34px;font-size:17px}
+.kstep input[type=number],body.dense .kstep input[type=number]{padding:6px 2px}
+.kseg button,body.dense .kseg button{padding:6px 12px;font-size:13px}
+body.beta #app input[type=checkbox]:not(.bpsw input):not(.kitno){width:36px;height:22px}
+body.beta #app input[type=checkbox]:not(.bpsw input):not(.kitno)::before{width:16px;height:16px}
+body.beta #app input[type=checkbox]:not(.bpsw input):not(.kitno):checked::before{transform:translateX(14px)}
+}

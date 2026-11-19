@@ -216,7 +216,7 @@ function bgItemDetail(o, i) {
   ]
     .filter(x => x && x.replace(/<[^>]+>|\s/g, ""))
     .join("");
-  return `<div class="bgd"><div class="bbfields bbf3"><label>Label ${txt(`items.${i}.label`, o.label, 'placeholder="e.g. Longsword"')}</label><label>Quantity ${num(`items.${i}.qty`, q, "s", "min=1")}</label>${ip.od ? `<label>OD ${num(`items.${i}.od`, o.od ?? ip.od, "s")} <span class="tiny muted">of ${ip.od}</span></label>` : ""}${where}</div>
+  return `<div class="bgd"><div class="bbfields bbf3"><label>Label ${txt(`items.${i}.label`, o.label, 'placeholder="e.g. Longsword"')}</label><label>Quantity ${num(`items.${i}.qty`, q, "s", "min=1")}</label>${ip.od ? `<label>OD ${num(`items.${i}.od`, o.od ?? ip.od, "s", `min="0" max="${ip.od}"`)} <span class="tiny muted">of ${ip.od}</span></label>` : ""}${where}</div>
    <div class="bgflags">${flags}<span class="tiny muted">${ip.held ? "Held" : ip.ins ? "Insertable" : "Wearable"} · weight ${ip.w * q}${ip.dn ? " · Damage Negation d" + ip.dn : ""}</span></div>
    ${extra ? `<div class="bgx">${extra}</div>` : ""}
    <div class="bbmods">${entryModChips(e, o)}</div><div class="small">${esc(entrySummary(e))}</div>

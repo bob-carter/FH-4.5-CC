@@ -146,6 +146,7 @@ function betaRender() {
     $("#topbar").innerHTML = betaTop();
     app.innerHTML = betaSheet() + betaNav(page);
     enhanceCollapsibles(app);
+    kitEnhance(app);
     document.documentElement.style.setProperty("--hdr", (document.querySelector("#topbar").offsetHeight | 0) + "px");
     return;
   }
@@ -195,9 +196,93 @@ function betaRender() {
     const b = p.querySelector(".bcolbody");
     if (b && keep[p.dataset.pane]) b.scrollTop = keep[p.dataset.pane];
   });
+  kitEnhance(app);
   const logEl = app.querySelector(".blog");
   if (logEl) logEl.scrollTop = railTop;
 }
+
+// ---- the control kit (new layout only): the shared helpers' plain controls upgraded where they are drawn. A number field
+// gets − / + around it; a drop-down with a few short choices becomes segmented buttons (the drop-down stays, hidden, and
+// holds the value); tick boxes look like switches (CSS). Every button sets the real control and fires its change event, so
+// a field saves exactly as before (data-bind, afterBind, the field's own action)
+const KIT_SKIP = ".nokit,.bpstepper,.bxhp,.bpadj,.bbpk,.bposh,.bsheetwho,[data-nokit]";
+function kitEnhance(root) {
+  if (!root || !betaOn()) return;
+  root.querySelectorAll('input[type="number"]').forEach(inp => {
+    if (inp.disabled || inp.closest(KIT_SKIP) || inp.parentElement.classList.contains("kstep")) return;
+    if (!inp.dataset.bind && !(inp.dataset.a && inp.dataset.ev === "change")) return; // a bare field read by a button: left as it is
+    const w = document.createElement("span");
+    w.className = "kstep";
+    inp.replaceWith(w);
+    const b = d => {
+      const x = document.createElement("button");
+      x.type = "button";
+      x.className = "kstb";
+      x.dataset.kstep = d;
+      x.tabIndex = -1;
+      x.setAttribute("aria-label", d > 0 ? "Increase" : "Decrease");
+      x.textContent = d > 0 ? "+" : "−";
+      return x;
+    };
+    w.append(b(-1), inp, b(1));
+  });
+  root.querySelectorAll("select").forEach(s => {
+    if (s.multiple || s.disabled || s.closest(KIT_SKIP) || s.classList.contains("kit-h")) return;
+    if (!s.dataset.bind && !(s.dataset.a && s.dataset.ev === "change")) return;
+    const O = [...s.options];
+    if (O.length < 2 || O.length > 5 || O.some(o => o.parentElement.tagName === "OPTGROUP")) return;
+    const lab = O.map(o => o.textContent.trim());
+    if (lab.some(l => l.length > 16) || lab.join("").length > 46) return;
+    const g = document.createElement("span");
+    g.className = "bseg kseg";
+    g.setAttribute("role", "radiogroup");
+    if (s.getAttribute("aria-label")) g.setAttribute("aria-label", s.getAttribute("aria-label"));
+    O.forEach((o, i) => {
+      const x = document.createElement("button");
+      x.type = "button";
+      x.dataset.kseg = i;
+      x.textContent = lab[i] || "—";
+      x.setAttribute("role", "radio");
+      x.setAttribute("aria-checked", o.selected);
+      if (o.selected) x.className = "on";
+      if (o.disabled) x.disabled = true;
+      g.append(x);
+    });
+    s.classList.add("kit-h");
+    s.tabIndex = -1;
+    s.after(g);
+  });
+}
+// the kit's buttons: set the real control, then fire its change event (the shared handler saves it)
+document.addEventListener(
+  "click",
+  ev => {
+    const st = ev.target.closest("[data-kstep]");
+    const sg = !st && ev.target.closest("[data-kseg]");
+    if (!st && !sg) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    let el;
+    if (st) {
+      el = st.parentElement.querySelector('input[type="number"]');
+      if (!el) return;
+      const step = +el.step || 1,
+        lo = el.min !== "" ? +el.min : -Infinity,
+        hi = el.max !== "" ? +el.max : Infinity;
+      const v = Math.max(lo, Math.min(hi, (+el.value || 0) + +st.dataset.kstep * step));
+      if (String(v) === el.value) return;
+      el.value = v;
+    } else {
+      el = sg.parentElement.previousElementSibling;
+      if (!el || el.tagName !== "SELECT") return;
+      const i = +sg.dataset.kseg;
+      if (el.selectedIndex === i) return;
+      el.selectedIndex = i;
+    }
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+  },
+  true
+);
 // a Play column: beta-play.js draws it from the mockup
 function betaColumn(s, i, isAct) {
   return bpColumn(s, i, isAct);
