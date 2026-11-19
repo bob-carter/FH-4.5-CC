@@ -385,13 +385,7 @@ function bpCompose(s, open, spells, specials, reac) {
   if (wth) h += step(++n, "With", wth);
   // 4 · Options: the roll's own controls and the rarely used ones, in one fold that names what is switched on
   const extra = S2_PARTS.extra && S2_PARTS.extra.replace(/\s/g, "") ? S2_PARTS.extra : "";
-  const on = bpOptsOn(extra, s);
-  const optBody = `${extra ? `<div class="bpx">${extra}</div>` : ""}<div class="bpx">${S2_PARTS.diceOvr || ""}${S2_PARTS.zone2 || ""}${S2_PARTS.manual || ""}</div>`;
-  h += step(
-    ++n,
-    "Options",
-    `<details class="bpmore bpoptf" data-a="rollMore" ${s.ui.rollMore ? "open" : ""}><summary>${on.length ? `<b>${esc(on.join(", "))}</b>` : `<span class="muted">none on</span>`} <span class="muted">· ${extra ? "this roll's options, " : ""}dice override${s.id.type !== "Enemy" ? ", Corruption" : ""}, zone mods${S2_PARTS.manual ? ", target part" : ""}</span></summary>${optBody}</details>`
-  );
+  h += step(++n, "Options", bpOptions(s, extra));
   // Roll
   const key = ROLLS.includes(R.type) ? R.type : R.type.startsWith("SPELL:") ? "ATT" : null;
   const dice = key && C.dice[key] ? "d" + C.dice[key] : "";
@@ -430,6 +424,38 @@ function bpRkVar(t) {
     BP_RK[t] ||
     (t.startsWith("SPELL") || t.startsWith("TSPELL") ? "spl" : t.startsWith("SR:") ? "sr" : t === "SEN" ? "sen" : "");
   return k ? "var(--rk-" + k + ")" : "var(--line)";
+}
+// Options: the roll's own switches as chips (always in view, coloured when on), Corruption as a stepper, and the dice override and
+// zone mods behind one link (what is set shows as a removable tag)
+const BP_DICE = [4, 6, 8, 10, 12, 20, 25, 30, 50, 100];
+function bpOptions(s, extra) {
+  const R = s.roll;
+  let h = "";
+  if (extra) h += `<div class="bpopts">${extra}</div>`;
+  const cmax = Math.abs(C.corr | 0),
+    left = Math.max(0, cmax - (s.cur.corrSpent | 0));
+  if (s.id.type !== "Enemy" && cmax)
+    h += `<div class="bprow2 bpcorr"><span class="bplbl">Spend Corruption</span><span class="bpstepper"><button class="sm" data-a="bpCorr" data-v="-1" aria-label="Less" ${+R.corr > 0 ? "" : "disabled"}>−</button>${num("roll.corr", R.corr || 0, "xs", 'min="0" aria-label="Corruption to spend"')}<button class="sm" data-a="bpCorr" data-v="1" aria-label="More" ${(+R.corr | 0) < left ? "" : "disabled"}>+</button></span><span class="tiny muted">${left} of ${cmax} left</span></div>`;
+  const zl = ZONES.find(([v]) => v === R.zone2);
+  const tags = [
+    R.override && R.ovr
+      ? `<span class="bptagx">Dice d${esc(R.ovr)} · overridden<button class="x" data-a="bpDie" data-v="0" title="Back to the automatic dice" aria-label="Clear the dice override">✕</button></span>`
+      : "",
+    R.zone2 && zl
+      ? `<span class="bptagx">Zone mods: ${esc(zl[1])}<button class="x" data-a="bpSet" data-k="zone2" data-v="" title="No zone mods" aria-label="Clear zone mods">✕</button></span>`
+      : ""
+  ].join("");
+  const op = !!s.ui.bpDice;
+  h += `<div class="bpbtns bpoptl">${tags}<button class="bplink" data-a="bpDiceOpen" aria-expanded="${op}">${op ? "Hide dice and zone mods ▴" : "Change dice, zone mods… ▾"}</button></div>`;
+  if (op)
+    h += `<div class="bpdice"><div class="bprow2"><span class="bplbl">Dice</span><span class="bpdies"><button class="bpopt ${R.override && R.ovr ? "" : "on"}" data-a="bpDie" data-v="0">Auto</button>${BP_DICE.map(n => `<button class="bpopt ${R.override && +R.ovr === n ? "on" : ""}" data-a="bpDie" data-v="${n}">d${n}</button>`).join("")}<label class="tiny muted">other d<input type="number" class="n xs" min="2" data-a="bpDieOther" data-ev="change" aria-label="Other die size" value="${R.override && R.ovr && !BP_DICE.includes(+R.ovr) ? esc(R.ovr) : ""}"></label></span></div>
+     <div class="bprow2"><span class="bplbl">Zone mods</span>${sel(
+       "roll.zone2",
+       ZONES.map(([v, l]) => [v, v ? l : "None"]),
+       R.zone2 || ""
+     )}<span class="tiny muted">the modifiers you set for one zone (Details › Dice &amp; modifiers)</span></div></div>`;
+  if (S2_PARTS.manual) h += `<div class="bpx">${S2_PARTS.manual}</div>`;
+  return h;
 }
 // the options switched on for this roll, in a few words (the Options fold's heading)
 function bpOptsOn(extra, s) {
@@ -1298,6 +1324,30 @@ function bpBody(s) {
 }
 
 const BP_ACT = {
+  bpCorr(el) {
+    const R = ST.roll,
+      left = Math.max(0, Math.abs(C.corr | 0) - (ST.cur.corrSpent | 0));
+    R.corr = Math.max(0, Math.min(left, (+R.corr | 0) + (+el.dataset.v | 0)));
+    commit();
+  },
+  bpDie(el) {
+    const n = +el.dataset.v | 0,
+      R = ST.roll;
+    R.override = n > 0;
+    if (n > 0) R.ovr = n;
+    commit();
+  },
+  bpDieOther(el) {
+    const n = +el.value | 0;
+    if (n < 2) return;
+    ST.roll.override = true;
+    ST.roll.ovr = n;
+    commit();
+  },
+  bpDiceOpen() {
+    ST.ui.bpDice = !ST.ui.bpDice;
+    commit();
+  },
   bpBodyPeek() {
     ST.ui.bBodyPeek = !ST.ui.bBodyPeek;
     commit();
@@ -1361,7 +1411,7 @@ const BP_ACT = {
   bpSet(el) {
     const k = el.dataset.k,
       v = el.dataset.v;
-    if (!/^(type|spType|weapon|part|vs|vsGroup|vsPart|vsZone|vsAim|vsClothPart|zone|src)$/.test(k)) return;
+    if (!/^(type|spType|weapon|part|vs|vsGroup|vsPart|vsZone|vsAim|vsClothPart|zone|zone2|src)$/.test(k)) return;
     ST.roll[k] = v;
     commit();
   },

@@ -1205,3 +1205,57 @@ body.bdragon,body.bdragon *{cursor:grabbing!important;user-select:none!important
 .bchip .beye:hover{color:var(--text)}
 .bsheetwho{width:auto;max-width:180px;font-size:12px;padding:2px 6px;min-height:0}
 @media (max-width:700px){.bsheetwho{display:none}}
+/* v0.7.16 · Options: chips, the Corruption stepper, dice and zone mods behind a link */
+.bpopts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.bpopts .bpx,.bpopts>div{display:contents}
+.bpopts label:has(>input[type=checkbox]){display:inline-flex;align-items:center;gap:5px;margin:0;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);font-size:12px;cursor:pointer;user-select:none}
+.bpopts label:has(>input[type=checkbox]) input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.bpopts label:has(>input[type=checkbox])::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted)}
+.bpopts label:has(>input:checked){background:color-mix(in srgb,var(--rkc,var(--accent)) 22%,var(--panel2));border-color:var(--rkc,var(--accent));color:var(--text);font-weight:600}
+.bpopts label:has(>input:checked)::before{background:var(--rkc,var(--accent));border-color:var(--rkc,var(--accent))}
+.bpopts label:has(>input:disabled){opacity:.5;cursor:not-allowed}
+.bpopts label:has(>input:focus-visible){outline:2px solid var(--accent);outline-offset:1px}
+.bpopts label:has(>select),.bpopts label:has(>input[type=number]){display:inline-flex;align-items:center;gap:5px;font-size:12px;margin:0}
+.bpopts select{width:auto;max-width:200px}
+.bpstepper{display:inline-flex;align-items:center;gap:3px}
+.bpstepper input{width:46px;text-align:center}
+.bpstepper button{min-width:26px;padding:2px 0}
+.bpoptl{align-items:center}
+.bplink{background:none;border:0;padding:2px 0;color:var(--accent);font-size:12px;cursor:pointer;min-height:0}
+.bplink:hover{text-decoration:underline}
+.bptagx{display:inline-flex;align-items:center;gap:4px;padding:2px 4px 2px 9px;border-radius:999px;font-size:12px;background:color-mix(in srgb,var(--warn) 18%,var(--panel2));border:1px solid color-mix(in srgb,var(--warn) 55%,transparent)}
+.bptagx .x{background:none;border:0;padding:0 4px;min-height:0;color:var(--muted);cursor:pointer}
+.bpdice{border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin-top:4px;display:grid;gap:6px;background:var(--panel2)}
+.bpdies{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.bpdies .bpopt{padding:2px 8px;min-width:0}
+.bpdies input{width:52px}
+/* Encounter: group cards with tokens */
+.bpos2{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px 12px 10px;max-height:52vh;overflow:auto}
+.bpos2 .bposh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.pghint{margin-bottom:8px}
+.pgmap{display:flex;gap:10px;align-items:stretch;overflow-x:auto;padding:2px 2px 6px}
+.pgc{flex:0 0 220px;min-width:200px;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--panel2);display:flex;flex-direction:column;gap:6px;transition:box-shadow .12s}
+.pgc.mine{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.pgc.bdropin{box-shadow:0 0 0 2px var(--accent),0 0 16px color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 10%,var(--panel2))}
+.pgnew{flex-basis:140px;min-width:130px;border-style:dashed;align-items:center;justify-content:center;text-align:center;color:var(--muted);background:transparent}
+.pgch{display:flex;align-items:center;gap:8px}
+.pgr{font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.pgr.here{color:var(--accent);border-color:var(--accent)}
+.pgr.r-far,.prl.r-far{border-color:#c9a24a;color:#e2c47a}
+.pgr.r-distant,.prl.r-distant{border-color:#b0635b;color:#e0938a}
+.pgct{display:flex;flex-direction:column;gap:4px}
+.ptok{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:10px;border:1px solid var(--line);border-left:4px solid var(--side);background:var(--panel);font-size:12px;cursor:grab;user-select:none;touch-action:pan-x pan-y}
+.ptok img{width:20px;height:20px;border-radius:50%;object-fit:cover}
+.ptok .dot{width:9px;height:9px;border-radius:50%;background:var(--side);flex:none}
+.ptok b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptok .chip{font-size:10px;padding:0 6px}
+.ptok.cur{box-shadow:0 0 0 1px var(--accent)}
+.ptok.open{background:color-mix(in srgb,var(--accent) 14%,var(--panel))}
+.ptokcard{margin:6px 0;border:1px solid var(--line);border-left:4px solid var(--side);border-radius:12px;padding:8px 10px;background:var(--panel2);display:grid;gap:6px;max-width:560px}
+.ptokcard .bml{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:4px}
+.pmv{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pmv>span{min-width:110px}
+.prels{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+.prl{font-size:12px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);min-height:0}
+.pteams{margin-top:6px}
+@media (max-width:700px){.pgc{flex-basis:180px;min-width:170px}.bpos2{max-height:none}}

@@ -24,7 +24,7 @@ Several Details tabs and composer fields reuse the classic cards' own controls i
 
 ## Not yet rebuilt (outside the Play columns)
 
-- **Encounter & positions** (Positions in the top bar) is still the classic panel.
+- **Encounter & positions** is rebuilt as a group map (v0.7.16.0); the item piles inside it keep the classic rows.
 - **The Sheet page:** Build is rebuilt from the mockup (v0.7.6.0). Gear, Body & Pleasure, Rolls & log and Text sheet are still the classic sections; the mockup's Gear page is to come. Gear is rebuilt (v0.7.8.0, cleaner item and clothing details in v0.7.12.0). On Build, sections fold, the picker and Blessings & Curses are rebuilt (curses are placed on the body figure); each entry's own options (tiers, values, choices) and the Modifications panel are still the classic controls.
 - **Paste** has no preview yet.
 - **Copies** of characters played on another sheet aren't locked against edits.

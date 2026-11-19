@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.15.0",
+  "version": "0.7.16.0",
   "changelog": [
+    {
+      "v": "0.7.16.0",
+      "date": "2026-11-19",
+      "notes": [
+        "Act composer, Options (beta): no longer a fold. The roll's own switches (Imbue, Charge, Feint…) are chips, coloured in the roll's colour when on; Corruption to spend is a − / + stepper with how much is left; the dice override and zone mods sit behind one link (Auto or a die from d4 to d100, or another size; zone mods for one zone), and what is set shows as a tag with ✕. The Roll button names an overridden die.",
+        "Encounter (beta): Positions opens a map: one card per group with its range from the active character (You are here / Far / Distant) and a token per character (team colour, group dynamic). Drag a token to another group or to New group to place it (free, GM setup). Tap a token for its card: team, who controls it, and for the active character the moves with their AP cost (the same Move as before). The ranges between groups are pills (tap: Far ↔ Distant); Teams and the rule notes fold away. Items on the ground and items-only positions are unchanged.",
+        "Same fields and actions; no rule changes."
+      ]
+    },
     {
       "v": "0.7.15.0",
       "date": "2026-11-19",

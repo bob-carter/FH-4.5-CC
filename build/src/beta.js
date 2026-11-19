@@ -177,10 +177,7 @@ function betaRender() {
   $("#topbar").innerHTML = betaTop();
   const n = Math.max(1, panes.length);
   // Encounter & positions: opened from Positions in the top bar
-  const pos =
-    TABS.length > 1 && LAYOUT.posOpen
-      ? `<section class="bpos"><div class="bposh"><b>Encounter &amp; positions</b> <span class="muted small">groups, Near / Far / Distant, teams</span><button class="sm" data-a="bPos">Close</button></div>${renderPositions()}</section>`
-      : "";
+  const pos = TABS.length > 1 && LAYOUT.posOpen ? betaEncounter() : "";
   const rail = phone
     ? ""
     : LAYOUT.logHide
@@ -809,12 +806,14 @@ document.addEventListener("keydown", ev => {
 let BDRAG = null;
 function bdragTarget(x, y, D = BDRAG) {
   const el = document.elementFromPoint(x, y);
+  if (D && D.kind === "tok") return (el && el.closest("[data-pdrop]")) || null;
   const t = el && el.closest("[data-drag]");
   return t && D && t.dataset.drag !== D.uid && (t.dataset.kind || "") === D.kind ? t : null;
 }
 function bdragMark(t, x) {
-  document.querySelectorAll(".bdropl,.bdropr").forEach(e => e.classList.remove("bdropl", "bdropr"));
+  document.querySelectorAll(".bdropl,.bdropr,.bdropin").forEach(e => e.classList.remove("bdropl", "bdropr", "bdropin"));
   if (!t) return null;
+  if (t.dataset.pdrop) return (t.classList.add("bdropin"), null);
   const r = t.getBoundingClientRect(),
     after = x > r.left + r.width / 2;
   t.classList.add(after ? "bdropr" : "bdropl");
@@ -844,6 +843,14 @@ function bdragEnd(drop, ev) {
   document.addEventListener("click", swallow, { capture: true, once: true });
   setTimeout(() => document.removeEventListener("click", swallow, { capture: true }), 0);
   if (!t) return;
+  if (D.kind === "tok") {
+    const s = tabOf(D.uid);
+    if (s && t.dataset.pdrop) {
+      placeIn(s, t.dataset.pdrop);
+      commit();
+    }
+    return;
+  }
   const from = TABS.findIndex(s => TAB_ID(s) === D.uid);
   if (from < 0) return;
   const [s] = TABS.splice(from, 1);
@@ -905,6 +912,104 @@ document.addEventListener(
 );
 document.addEventListener("touchend", () => {
   if (BDRAG && BDRAG.on && BDRAG.lx != null) bdragEnd(true, { clientX: BDRAG.lx, clientY: BDRAG.ly });
+});
+// ---- Encounter: one card per group (its range from the active character, its tokens, items on the ground), the ranges between
+// groups as pills (tap: Far ↔ Distant), and a token's card (team, who controls it, and for the active character the moves with
+// their AP). Dragging a token places it for free (GM setup); Move charges AP and follows the movement rules
+let BETA_TOK = "";
+function betaEncounter() {
+  encNormalize();
+  const me = groupOf(ST),
+    G = ENC.groups;
+  const dynCls = d => (d === "Surrounded" ? "neg" : d === "Harmonized" || d === "Outnumber" ? "pos" : "");
+  const near = me ? me.members.filter(m => m !== TAB_ID(ST)).map(m => tabName(tabOf(m))) : [];
+  const sum = `${esc(tabName(ST))}: <b>${esc(groupDyn(ST).dyn)}</b> · ${near.length ? "Near " + esc(near.join(", ")) : "nobody Near"} · ${G.length} group${G.length > 1 ? "s" : ""}`;
+  const tok = s => {
+    const d = groupDyn(s).dyn,
+      on = BETA_TOK === TAB_ID(s);
+    return `<span class="ptok${s === ST ? " cur" : ""}${on ? " open" : ""}" data-a="bTok" data-id="${TAB_ID(s)}" data-drag="${TAB_ID(s)}" data-kind="tok" role="button" tabindex="0" style="--side:${sideColor(sideOf(s))}" title="${esc(tabName(s))} · ${esc(sideOf(s))} · ${esc(d)}: tap for team and moves, drag to place (free)">${s.id.img ? `<img src="${esc(s.id.img)}" alt="">` : `<i class="dot"></i>`}<b>${esc(tabName(s))}</b><span class="chip ${dynCls(d)}">${esc(d)}</span></span>`;
+  };
+  const cards = G.map(g => {
+    const mem = g.members.map(tabOf).filter(Boolean),
+      r = me && g !== me ? relOf(me, g) : "";
+    return `<div class="pgc${g === me ? " mine" : ""}" data-pdrop="${g.id}"><div class="pgch"><b>${esc(groupLabel(g))}</b><span class="pgr ${r ? "r-" + r.toLowerCase() : "here"}">${g === me ? "You are here" : r ? esc(r) + " from you" : ""}</span></div><div class="pgct">${mem.map(tok).join("")}</div>${pileCardHTML(g)}${g === me ? takeCardHTML() : ""}</div>`;
+  }).join("");
+  const pairs = [];
+  for (let i = 0; i < G.length; i++)
+    for (let j = i + 1; j < G.length; j++) {
+      const r = relOf(G[i], G[j]);
+      pairs.push(
+        `<button class="prl r-${r.toLowerCase()}" data-a="bRel" data-k="${relKey(G[i].id, G[j].id)}" data-v="${r === "Far" ? "Distant" : "Far"}" title="Tap to make it ${r === "Far" ? "Distant" : "Far"}">${esc(groupLabel(G[i]))} ↔ ${esc(groupLabel(G[j]))} <b>${esc(r)}</b></button>`
+      );
+    }
+  // the open token's card
+  let pop = "";
+  const t = BETA_TOK && tabOf(BETA_TOK);
+  if (t) {
+    const d = groupDyn(t),
+      tg = groupOf(t);
+    let moves = "";
+    if (t === ST) {
+      const L = G.filter(o => o !== tg).map(o => {
+        const r = relOf(tg, o);
+        return `<div class="pmv"><span>${esc(groupLabel(o))} <span class="muted">${esc(r)}</span></span>${[
+          "Near",
+          "Far",
+          "Distant"
+        ]
+          .filter(x => x !== r)
+          .map(
+            x =>
+              `<button class="sm ${x === "Near" ? "alt" : ""}" data-a="moveTo" data-g="${o.id}" data-to="${x}">${x} · ${MOVE_COST[r + ">" + x] || 1} AP</button>`
+          )
+          .join("")}</div>`;
+      });
+      if (tg && tg.members.length > 1)
+        L.push(
+          `<div class="pmv"><span>Leave ${esc(groupLabel(tg))}</span><button class="sm" data-a="moveTo" data-g="${tg.id}" data-to="Far">Far · 1 AP</button><button class="sm" data-a="moveTo" data-g="${tg.id}" data-to="Distant">Distant · 2 AP</button></div>`
+        );
+      moves = `<div class="bml">Move (${t.cur.ap} AP)</div>${L.join("") || '<div class="tiny muted">No other group.</div>'}<details class="encinfo"><summary title="About moving">ⓘ</summary><div class="tiny muted">${esc(DYN_NOTE[d.dyn])} Bound or Penetrated characters (and those Binding or Penetrating) can't move.</div><div class="tiny warnline">⚠ manual (GM): Terrain isn't applied by the sheet.</div></details>`;
+    } else
+      moves = `<button class="sm" data-a="bTokActive" data-id="${TAB_ID(t)}">Make ${esc(tabName(t))} active to move them</button>`;
+    pop = `<div class="ptokcard" style="--side:${sideColor(sideOf(t))}"><div class="pgch"><b>${esc(tabName(t))}</b><span class="chip ${dynCls(d.dyn)}" title="${esc(DYN_NOTE[d.dyn])}">${esc(d.dyn)}</span><button class="sm ghost" data-a="bTok" data-id="${TAB_ID(t)}" aria-label="Close" style="margin-left:auto">✕</button></div>
+     <div class="bprow2"><span class="bplbl">Team</span><select data-a="setSide" data-ev="change" data-id="${TAB_ID(t)}" style="width:auto">${teamList()
+       .map(x => `<option ${sideOf(t) === x ? "selected" : ""}>${esc(x)}</option>`)
+       .join(
+         ""
+       )}</select>${tableOf().mode === "solo" ? "" : ctlTick(t, "Controlled here")}</div><div class="tiny muted">${esc(DYN_NOTE[d.dyn])}</div>${moves}</div>`;
+  }
+  const teams = `<details class="encinfo pteams"><summary>Teams</summary><div class="flex small">${teamList()
+    .map(
+      x =>
+        `<span class="chip">${esc(x)}${BASE_TEAMS.includes(x) ? "" : ` <button class="sm danger" data-a="teamDel" data-k="${esc(x)}" title="Remove this team">✕</button>`}</span>`
+    )
+    .join(
+      ""
+    )}<button class="sm" data-a="teamAdd">+ Team</button></div><div class="tiny muted">Same team = allies; Neutral counts as everyone's opponent.</div></details>`;
+  return `<section class="bpos2"><div class="bposh"><b>Encounter</b><span class="small">${sum}</span><button class="sm" data-a="bPos" style="margin-left:auto">Close</button></div>
+   <div class="tiny muted pghint"><b>Place</b>: drag a character to another group, or to New group (free, GM setup). <b>Move</b>: tap the active character's token (costs AP, follows the movement rules).</div>
+   <div class="pgmap">${cards}<div class="pgc pgnew" data-pdrop="new"><b>+ New group</b><span class="tiny muted">drop a character here</span></div></div>
+   ${pop}
+   ${pairs.length ? `<div class="prels"><span class="bplbl">Ranges</span>${pairs.join("")}<details class="encinfo"><summary title="About ranges">ⓘ</summary><div class="tiny muted">The same group is Near. Far: no Physical attacks unless Sharpshooter. Distant: also −10 to Spells. AOE Combat Spells hit a whole group (allies too); Omni hits everyone but the caster.</div></details></div>` : ""}
+   ${pileSpotsHTML()}${teams}</section>`;
+}
+Object.assign(ACT, {
+  bTok(el) {
+    BETA_TOK = BETA_TOK === el.dataset.id ? "" : el.dataset.id;
+    render();
+  },
+  bTokActive(el) {
+    const s = tabOf(el.dataset.id);
+    if (!s) return;
+    ST = s;
+    C = compute(ST);
+    commit();
+  },
+  bRel(el) {
+    if (!/^(Far|Distant)$/.test(el.dataset.v)) return;
+    ENC.rel[el.dataset.k] = el.dataset.v;
+    commit();
+  }
 });
 // the More menu closes on a click anywhere else
 document.addEventListener("click", ev => {
