@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.12.0",
+  "version": "0.7.13.0",
   "changelog": [
+    {
+      "v": "0.7.13.0",
+      "date": "2026-11-19",
+      "notes": [
+        "Aiming (beta): an Aim at toggle picks Body, Clothing or An item they carry.",
+        "Clothing: the figure greys out and every clothing section that can be hit sits where it is on the body, each with its outermost piece and CD, in the same style as the Lewd and Violate zones; tap one to aim there.",
+        "Body: tapping a part aims at it. Only a fully armored part changes the view: the figure greys out and its Armor sections appear on it the same way (piece, CD, Damage Negation die), with Back.",
+        "Same fields and actions; no rule changes."
+      ]
+    },
     {
       "v": "0.7.12.0",
       "date": "2026-11-19",
