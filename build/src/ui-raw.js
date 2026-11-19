@@ -287,6 +287,15 @@ function render() {
   encNormalize();
   const app = document.querySelector("#app");
   const kept = keepCapture(app);
+  // the new layout (beta.js), unless More › Classic layout
+  if (BETA_READY && betaOn()) {
+    betaRender();
+    keepRestore(app, kept);
+    document.title = (ST.id.name || "Character") + " · " + APP.name + " v" + APP.version;
+    return;
+  }
+  document.body.classList.remove("beta");
+  BETA_MODE = "";
   if (layoutOn()) {
     const act = ST,
       actC = C,

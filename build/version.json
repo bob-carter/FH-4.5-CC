@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.6.4.21",
+  "version": "0.7.0.0",
   "changelog": [
+    {
+      "v": "0.7.0.0",
+      "date": "2026-11-19",
+      "notes": [
+        "New layout (beta). Play shows up to four characters side by side. Each column has React on top (rolls made against them, with their reactions in order) and Act under it (the Rolls card, then abilities); the Combat Dashboard sits below. One Combat Log for everyone runs beside the columns, newest first, with filters. Sheet shows the active character in tabs: Build, Gear, Body & Pleasure, Rolls & log, Text sheet, Everything. More › Classic layout switches back at any time.",
+        "Table setup: GM runs everyone, Players run their own, or Solo. It sets who controls each character from who plays them. In GM mode, rolls against a player's character say to ask that player, with a button that copies the question. In Players mode, Send copies the encounter state for the other sheets and Paste reads theirs. In Solo, Enemies can answer rolls on their own.",
+        "Recap: what happened since you last shared it, for everyone, for one player (their characters' lines) or as a journal. Copying it marks it as shared, so the next Recap starts after it.",
+        "Auto-react on an Enemy's React card rolls its reactions in order (the first contest each time) until every roll against it is answered.",
+        "Dull blue theme: the dark theme, the Lewd / Violate and Sensitivity roll chips and the Orgasm notice are dull blue instead of pink and purple."
+      ]
+    },
     {
       "v": "0.6.4.21",
       "date": "2026-11-18",

@@ -4,6 +4,16 @@ window.FILES_CHECK = async () => {
   const out = [],
     S = JSON.stringify;
   const eq = (id, rule, expect, got) => out.push({ id, rule, expect: S(expect), got: S(got), pass: S(expect) === S(got) });
+  // checks of the classic layout's own controls run with the new layout (beta.js) switched off
+  const classicOnly = f => async () => {
+    const was = SETTINGS.classic;
+    SETTINGS.classic = true;
+    try {
+      return await f();
+    } finally {
+      SETTINGS.classic = was;
+    }
+  };
   const try_ = async (id, rule, f) => {
     try {
       await f();
@@ -1190,7 +1200,7 @@ window.FILES_CHECK = async () => {
     eq("rx.order", "Incoming cards show the reaction order and light the current step; the contest comes first as the primary button; several rolls are numbered; a failed step is struck through",
       [true, true, true, ["1", "2"], true], [/1 Evasion or Struggle/.test(r0[0]), /Resistance/.test(r0[1]), firstOk, nums, /Evasion or Struggle/.test(over)]);
   });
-  await try_("tent.ui", "", async () => {
+  await try_("tent.ui", "", classicOnly(async () => {
     const { H } = rp();
     ST = H;
     const K = n => E.find(x => x.n === n).key;
@@ -1217,7 +1227,7 @@ window.FILES_CHECK = async () => {
     const hasBumpy = H.chars.some(o => BYKEY[o.key].n === "Bumpy Tentacle");
     eq("tent.ui", "The Tentacles card in Characteristics - Advanced sets each Tentacle's Main and Secondary; the Main Tentacle's Secondary is a Characteristic; the Using dropdown and the Body Parts chip show the labels",
       [K("Loving"), K("Knotty Tentacle"), true, true, true, true], [saved && saved.main, saved && saved.sec, hasBumpy, opts.includes("Loving Knotty Tentacle 2"), opts.includes("Aggressive Bumpy Tentacle"), /Loving · Knotty Tentacle/.test(chip)]);
-  });
+  }));
   await try_("rx.skip", "", async () => {
     const { F, H } = rp();
     const q = shoot(F, H, "CUR");
@@ -1271,7 +1281,7 @@ window.FILES_CHECK = async () => {
     eq("rx.indomitable", "Indomitable against an Attack: no Evasion step is shown, and the highlighted Barrier step has its button", ["BAR", false, true], [c && c.dataset.k, /Evasion/.test(row.querySelector(".rxorder").innerText), /Barrier/.test(row.querySelector(".rxstep.on").innerText)]);
   });
   // ---- the top bar: Export buttons, one Import, dropping files, Controlled ticks
-  await try_("top.buttons", "", async () => {
+  await try_("top.buttons", "", classicOnly(async () => {
     syncPair();
     render();
     const top = $("#topbar");
@@ -1300,7 +1310,7 @@ window.FILES_CHECK = async () => {
     };
     eq("top.buttons", "The top bar has Import, Export Encounter State and Export Character State, and no Sync menu; each character has a Controlled tick in Encounter & Positions, and the top bar has one for the active character, also with a single tab; the Trackers card has none", [true, true, true, false, TABS.length, true, true, true, true, 0],
       [!!top.querySelector('[data-a="importOpen"]'), !!top.querySelector('[data-a="syncExpEnc"]'), !!top.querySelector('[data-a="syncExpChar"]'), !!top.querySelector('[data-a="syncMenu"]'), ticks.length, on, topFor, stOn, sing(), document.querySelectorAll('.card [data-a="syncCopyMe"]').length]);
-  });
+  }));
   await try_("top.settings", "", async () => {
     syncPair();
     SETTINGS.stateText = true;

@@ -105,7 +105,7 @@ function renderTop() {
   ${t !== "Enemy" ? `<span class="pill">Corruption <b>${C.corr}</b> (${C.stage})</span>` : ""}
   <span class="pill">Turn <b>${ST.cur.turn}</b></span>${ctlTick(ST, "Controlled")}
   <div class="toolbar">
-    <button class="sm" data-a="autoOpen" title="Choose what the sheet changes automatically">⚙ Automation</button><button class="sm" data-a="importOpen" title="Import a roll, a state, a Text Sheet or a character: paste it, or drop a file. Pasting anywhere on the sheet works too">⇩ Import</button><button class="sm" data-a="syncExpEnc" title="Copy every open character's current state and the encounter's positions, for the other sheets to paste in">⇧ Export Encounter State</button><button class="sm" data-a="syncExpChar" title="Copy this character's current state, for the other sheets to paste in">⇧ Export Character State</button>${syncWalkBar()}<button class="sm" data-a="rewindOpen" title="Roll a character back to the end of one of their last 10 turns">⟲ Rewind</button>${(() => {
+    <button class="sm primary" data-a="bNewLayout" title="Switch to the new layout (beta)">New layout</button><button class="sm" data-a="autoOpen" title="Choose what the sheet changes automatically">⚙ Automation</button><button class="sm" data-a="importOpen" title="Import a roll, a state, a Text Sheet or a character: paste it, or drop a file. Pasting anywhere on the sheet works too">⇩ Import</button><button class="sm" data-a="syncExpEnc" title="Copy every open character's current state and the encounter's positions, for the other sheets to paste in">⇧ Export Encounter State</button><button class="sm" data-a="syncExpChar" title="Copy this character's current state, for the other sheets to paste in">⇧ Export Character State</button>${syncWalkBar()}<button class="sm" data-a="rewindOpen" title="Roll a character back to the end of one of their last 10 turns">⟲ Rewind</button>${(() => {
       const O = openOf(ST),
         allOpen = ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"].every(k => O[k]);
       return `<button class="sm" data-a="expand" data-v="${allOpen ? 0 : 1}" title="${allOpen ? "Collapse every section" : "Expand every section"}">${allOpen ? "Collapse all" : "Expand all"}</button>`;
@@ -414,6 +414,7 @@ function logActor(st, l) {
   const t = m && TABS.find(x => tabName(x) === m[1]);
   return t || st;
 }
+let S2_PARTS = { react: "", abil: "", roll: "" };
 function renderS2() {
   const R = ST.roll;
   const d = C.dice;
@@ -478,11 +479,12 @@ function renderS2() {
                 : d[rtype] || 0;
   const pend = (ST.incoming || []).length;
   if (pend && auto("openOnIncoming")) openSec(ST, "s2");
-  let h =
-    renderIncoming() +
-    (ST.prompts.length ? `<div class="card prompts" style="margin-bottom:12px">${renderPrompts()}</div>` : "") +
-    abilitiesHTML() +
-    `<div class="rollgrid">`;
+  const s2React =
+      renderIncoming() +
+      (ST.prompts.length ? `<div class="card prompts" style="margin-bottom:12px">${renderPrompts()}</div>` : ""),
+    s2Abil = abilitiesHTML();
+  let h = s2React + s2Abil + `<div class="rollgrid">`;
+  const s2RollAt = h.length;
   const tab = rollTab();
   // Combat Roll card: compact, rarely used fields under "More"
   const tgtZone = `${R.vs && tabOf(R.vs) ? "" : `<div><label>Target</label>${sel("roll.target", TARGETS, R.target)}</div>`}<div><label>Zone mods</label>${sel("roll.zone2", ZONES, R.zone2 || "")}</div>`;
@@ -663,6 +665,8 @@ function renderS2() {
    <details class="more" data-a="rollMore" ${ST.ui.rollMore ? "open" : ""}><summary>More ▾ <span class="muted">dice override · situational</span></summary><div class="row" style="margin-top:6px"><div><label>Situational ±</label>${num("roll.sit2", R.sit2)}</div>
    <div><label>${chk("roll.sovr", R.sovr, "Override dice")}</label>${num("roll.sovrD", R.sovrD)}</div></div></details>`;
   h += `</div>`;
+  // the pieces the beta layout places itself (beta.js): React, abilities, the Rolls card
+  S2_PARTS = { react: s2React, abil: s2Abil, roll: h.slice(s2RollAt) };
   // log
   h += `<details class="card rolllog" ${(layoutOn() ? ST.ui.logOpenSplit !== false : ST.ui.logOpen1 !== false) ? "open" : ""} data-a="logToggle"><summary style="cursor:pointer;font-weight:700;display:flex;align-items:center;gap:8px">Roll log <span class="small muted">(${ST.log.length})</span><span style="margin-left:auto" class="flex"><button class="sm" data-a="exportLog" title="This character's log">Export</button><button class="sm" data-a="clOpen" title="Every character's log in one file, in the order things happened">Combat log (all)</button><button class="sm danger" data-a="clearLog">Clear log</button></span></summary>
    <div style="margin-top:8px">${ST.log.map((l, li) => `<div class="logrow copyable ${l.cls || ""}" data-a="copyLog" data-i="${li}" style="border-left:3px solid ${sideColor(sideOf(logActor(ST, l)))};padding-left:6px" title="Click to copy${l.code ? " (with its import code)" : ""}">${rtChip(l)}<b>${esc(l.title)}</b>${l.code ? ' <span class="chip">code</span>' : ""} ${esc(l.body || "")} <span class="muted">· Turn ${l.turn}</span>${l.mods ? `<div class="mods">${esc(l.mods)}</div>` : ""}</div>`).join("") || '<div class="muted small">No rolls yet.</div>'}</div></details></div>`;

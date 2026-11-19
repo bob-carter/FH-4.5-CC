@@ -42,6 +42,7 @@ function commit() {
   persist();
   render();
   syncWalkStep();
+  betaAfterCommit(); // beta.js: in Solo, Enemies answer what reached them when the Table setup says so
 }
 function log(title, body, mods, cls) {
   ST.log.unshift({ title, body, mods, cls, turn: ST.cur.turn, t: Date.now() });

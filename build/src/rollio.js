@@ -1258,7 +1258,7 @@ function clHtml(L, o) {
   const body = L.map(
     x =>
       (x.head ? `<h2>Turn ${x.head}</h2>` : "") +
-      `<div class="r" style="border-left-color:${x.col}"><span class="t">T${x.l.turn | 0}</span> <b style="color:${x.col}">${esc(x.who)}</b>${(t => (t ? ` <span style="font-size:11px;font-weight:700;padding:0 6px;border:1px solid;border-radius:9px;color:${{ red: "#b42318", green: "#1e7a3c", blue: "#1d5fb8", purple: "#7a3bb0", orange: "#a85a00", pink: "#b0246e" }[t.grp] || "#1d2733"}">${esc(t.name)}</span>` : ""))(logType(x.l))} <b>${esc(x.l.title)}</b> ${esc(x.l.body || "")}${o.mods && x.l.mods ? `<div class="m">${esc(x.l.mods)}</div>` : ""}${o.codes && x.l.code ? `<div class="c">${esc(x.l.code)}</div>` : ""}</div>`
+      `<div class="r" style="border-left-color:${x.col}"><span class="t">T${x.l.turn | 0}</span> <b style="color:${x.col}">${esc(x.who)}</b>${(t => (t ? ` <span style="font-size:11px;font-weight:700;padding:0 6px;border:1px solid;border-radius:9px;color:${{ red: "#b42318", green: "#1e7a3c", blue: "#1d5fb8", purple: "#4a5f7a", orange: "#a85a00", pink: "#5b6b80" }[t.grp] || "#1d2733"}">${esc(t.name)}</span>` : ""))(logType(x.l))} <b>${esc(x.l.title)}</b> ${esc(x.l.body || "")}${o.mods && x.l.mods ? `<div class="m">${esc(x.l.mods)}</div>` : ""}${o.codes && x.l.code ? `<div class="c">${esc(x.l.code)}</div>` : ""}</div>`
   ).join("");
   return `<!doctype html><html><head><meta charset="utf-8"><title>Combat log</title><style>body{font:14px/1.45 system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#222}h1{font-size:20px}h2{font-size:15px;margin:18px 0 6px;border-bottom:1px solid #ccc}.r{border-left:4px solid #888;padding:3px 8px;margin:3px 0}.t{color:#888;font-size:12px}.m{white-space:pre-wrap;color:#666;font-size:12px;margin-top:2px}.c{font:11px monospace;color:#777;word-break:break-all}@media print{.r{break-inside:avoid}}</style></head><body><h1>${esc(APP.name)} v${esc(APP.version)}: combat log</h1><p style="color:#666">${esc(names.join(", "))} · exported ${esc(new Date().toLocaleString())}</p>${body}</body></html>`;
 }
@@ -1295,7 +1295,7 @@ Object.assign(ACT, {
   }
 });
 
-// a pink card whenever anyone has an Orgasm (or a Climax), whoever's tab it happens on
+// a card whenever anyone has an Orgasm (or a Climax), whoever's tab it happens on
 function orgasmNotice(st, txt) {
   let t = document.getElementById("orgpop");
   if (!t) {

@@ -9,7 +9,8 @@ function paneRoot() {
     PANE_ROOT = PANE_ID ? document.querySelector('.pane[data-pane="' + PANE_ID + '"]') : null;
   return PANE_ROOT;
 }
-const layoutOn = () => LAYOUT.n > 1 && TABS.length > 1;
+// the beta layout (beta.js, BETA_MODE): its Play columns always draw like side-by-side panes, its Sheet page like the single sheet
+const layoutOn = () => BETA_MODE === "play" || (BETA_MODE !== "sheet" && LAYOUT.n > 1 && TABS.length > 1);
 const paneCount = () => Math.min(LAYOUT.n, TABS.length);
 function paneList() {
   const n = paneCount(),

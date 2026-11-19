@@ -1931,7 +1931,8 @@ function charState(st, ref) {
   return o;
 }
 // the encounter without its empty lists; which codes and rolls a sheet has received stays on that sheet
-const ENC_LOCAL = ["importedIds", "syncGot", "syncN"];
+// table: the Table setup (beta.js) belongs to this sheet
+const ENC_LOCAL = ["importedIds", "syncGot", "syncN", "table"];
 function encState() {
   const o = {};
   for (const k of Object.keys(ENC))
