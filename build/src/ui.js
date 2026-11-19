@@ -116,7 +116,8 @@ function renderTop() {
       [
         ["auto", "Theme: auto"],
         ["light", "Light"],
-        ["dark", "Dark"]
+        ["dark", "Dark"],
+        ["vivid", "Vivid"]
       ],
       ST.ui.theme,
       'style="width:auto"'

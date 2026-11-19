@@ -135,7 +135,7 @@ function bpReact(s, T) {
       .join("");
     const others = reactButtons(p, first) + rxButtons(p) + dnButton(p),
       holds = holdOptions(p) ? holdOptions(p) + boundOptions(p) : "";
-    return `<div class="bpcard prompt">${L.length > 1 ? `<span class="bpn rxnum">${n + 1}</span>` : ""}<div class="bplbl warn">${esc(p.from)} → ${esc(tabName(s))}</div>
+    return `<div class="bpcard prompt" style="--rkc:${bpRkVar(p.type)}">${L.length > 1 ? `<span class="bpn rxnum">${n + 1}</span>` : ""}<div class="bplbl warn">${esc(p.from)} → ${esc(tabName(s))}</div>
      <div class="bptot"><span class="num">${p.total}</span><span><b>${esc(p.label)}</b>${p.top ? " · top 20%" : ""}<br><span class="muted small">at ${esc(bpWhere(p))}</span></span></div>
      ${rxOrderHTML(p)}
      <div class="small">${contests.length ? "To avoid it: " + need + "." : "No reaction left to contest with."} <span class="muted">If it lands: ${esc(land)}.</span>${p.tried && p.tried.length ? ` <span class="muted">Already failed: ${p.tried.map(esc).join(", ")}.</span>` : ""}${p.sent ? ` <span class="muted">Sent in state ${p.sent | 0}.</span>` : ""}</div>
@@ -297,7 +297,15 @@ function bpCompose(s, open, spells, specials, reac) {
        : `<button class="bpfire" data-a="rollCombat">Roll ${esc(lab.replace(/ \(.*\)$/, ""))}${ovr ? " " + ovr : ""}${tName ? " → " + esc(tName) : ""}</button>`
    }${S2_PARTS.vigil ? `<div class="bpbtns" style="margin-top:6px">${S2_PARTS.vigil}</div>` : ""}${bpResult(s, "c")}`;
   h += step("▸", "Roll", roll);
-  return `<div class="bpcomp">${h}</div>`;
+  return `<div class="bpcomp" style="--rkc:${bpRkVar(R.type)}">${h}</div>`;
+}
+// a roll type's colour variable (style.css --rk-*), for the composer's and React cards' edge
+function bpRkVar(t) {
+  t = String(t || "");
+  const k =
+    BP_RK[t] ||
+    (t.startsWith("SPELL") || t.startsWith("TSPELL") ? "spl" : t.startsWith("SR:") ? "sr" : t === "SEN" ? "sen" : "");
+  return k ? "var(--rk-" + k + ")" : "var(--line)";
 }
 // the options switched on for this roll, in a few words (the Options fold's heading)
 function bpOptsOn(extra, s) {
@@ -400,7 +408,9 @@ function bpResult(s, k) {
     k === "s"
       ? (s.log || []).find(l => (l.t || 0) >= r.t && /Sensitivity|Orgasm|Moan|Climax/.test(l.title || ""))
       : null;
-  return `<div class="bprcard"><div class="bprtop"><span class="num bprt">${last.total}</span><span><b>${esc(r.label || (k === "s" ? "Sensitivity" : "Roll"))}</b>${last.top ? ` <span class="bptag warn">top 20%</span>` : ""}${last.bot ? ` <span class="bptag">bottom 20%</span>` : ""}${k === "c" && last.dmg ? `<br><span class="small">${last.dmg} damage if it lands</span>` : ""}${own ? `<br><span class="small">${esc(own.title)}${own.body ? ": " + esc(own.body) : ""}</span>` : ""}</span></div>${rows}<details class="bplast"><summary class="muted small">show the math</summary><div class="calc small">${esc(last.calc || "")}</div></details></div>`;
+  const hit = /bpres hit/.test(rows),
+    miss = !hit && /bpres miss/.test(rows);
+  return `<div class="bprcard ${hit ? "hit" : miss ? "miss" : ""}"><div class="bprtop"><span class="num bprt">${last.total}</span><span><b>${esc(r.label || (k === "s" ? "Sensitivity" : "Roll"))}</b>${last.top ? ` <span class="bptag warn">top 20%</span>` : ""}${last.bot ? ` <span class="bptag">bottom 20%</span>` : ""}${k === "c" && last.dmg ? `<br><span class="small">${last.dmg} damage if it lands</span>` : ""}${own ? `<br><span class="small">${esc(own.title)}${own.body ? ": " + esc(own.body) : ""}</span>` : ""}</span></div>${rows}<details class="bplast"><summary class="muted small">show the math</summary><div class="calc small">${esc(last.calc || "")}</div></details></div>`;
 }
 const bpRow = (lab, inner) => `<div class="bplbl">${esc(lab)}</div><div class="bpopts">${inner}</div>`;
 // a labelled drop-down that sets one roll field (bpSel). L: [[value, label, disabled]]; an unset value shows "Choose…"

@@ -1,4 +1,4 @@
-Full check: current v0.7.8.0 against HEAD (f537b91)
+Full check: current v0.7.9.0 against HEAD (71d97b1)
 Goldens: 2431 / 2431 match
 Interactions: 26 / 26 match
 Tables: identical (462 entries)

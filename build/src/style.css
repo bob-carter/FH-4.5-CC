@@ -1000,3 +1000,41 @@ button.bpill{cursor:pointer}
 .bgcov tr.bgsec td{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:10px}
 @media (max-width:900px){.bgms{grid-template-columns:repeat(2,minmax(0,1fr))}.bgrow>summary{grid-template-columns:minmax(0,1fr) auto}.bgtags{grid-column:1/-1;order:3}}
 .bgn .chip,.bbrn .chip{align-self:flex-start}
+/* ---- Vivid theme (More › Theme › Vivid): the dark layout with more contrast between layers, a saturated azure accent, amber
+   for the next thing to press, stronger meaning colours and the roll colours carried further. Only colours and small accents ---- */
+:root[data-theme="vivid"]{
+  --bg:#0b0e14; --panel:#141a24; --panel2:#1c2533; --line:#2a3547; --text:#f5f8fc; --muted:#8797ad; --chip:#202a39;
+  --accent:#4d9fff; --accent2:#6fa8e8; --accentText:#ffffff; --good:#3ddc84; --bad:#ff5c6c; --warn:#ff8a3d; --hl:#16304f;
+  --input:#0b0e14; --shadow:0 10px 30px #000b;
+  --cta:#ffb547; --ctaText:#1f1405; --mana:#2fd3e8; --pp:#ff5fa2; --apc:#2ed3b7;
+  --rt-red:#ff6b6b;--rt-green:#3ddc84;--rt-blue:#5ab0ff;--rt-purple:#c49bff;--rt-orange:#ffa94d;--rt-pink:#ff7eb6;--rt-plain:#f5f8fc;
+  --rk-att:#ff6b6b;--rk-gra:#3ddc84;--rk-lew:#c49bff;--rk-vio:#ff7eb6;--rk-cur:#ffd24d;--rk-spl:#5ab0ff;--rk-sr:#ffa94d;--rk-sen:#b6f06a;
+  color-scheme:dark;
+}
+:root[data-theme="vivid"] #orgpop{background:#16304f;color:#d6e8ff;border-color:#4d9fff}
+/* the next thing to press: amber */
+[data-theme="vivid"] .bpfire,[data-theme="vivid"] body.dense .bpfire,[data-theme="vivid"] .bpinbtn,[data-theme="vivid"] body.dense .bpinbtn{background:var(--cta);color:var(--ctaText);box-shadow:0 0 0 1px #ffd08a inset,0 8px 22px #ffb54733}
+[data-theme="vivid"] .bpinbtn.answer,[data-theme="vivid"] body.dense .bpinbtn.answer,[data-theme="vivid"] .bpbig,[data-theme="vivid"] body.dense .bpbig{background:var(--cta);color:var(--ctaText)}
+[data-theme="vivid"] .bbgo{background:var(--cta);border-color:var(--cta);color:var(--ctaText)}
+/* bars */
+[data-theme="vivid"] .bpbar.mm .track i,[data-theme="vivid"] .bbar.mm .track i{background:var(--mana)}
+[data-theme="vivid"] .bpbar.pp .track i,[data-theme="vivid"] .bbar.pp .track i,[data-theme="vivid"] .bpppl .bphp i{background:var(--pp) !important}
+[data-theme="vivid"] .bpbar .pips i.on{background:var(--apc)}
+/* selected things: a filled accent, not only an outline */
+[data-theme="vivid"] .bpchip.on,[data-theme="vivid"] .bpopt.on,[data-theme="vivid"] .bppart.on,[data-theme="vivid"] .bpfp.on,[data-theme="vivid"] .bbch.on,[data-theme="vivid"] .ch.on{background:color-mix(in srgb,var(--accent) 22%,var(--chip));border-color:var(--accent)}
+[data-theme="vivid"] .bseg button.on{background:var(--accent);color:#fff}
+/* columns: a 4px side band, the header tinted toward the side, a glow when something waits on them */
+[data-theme="vivid"] .bcol{border-top-width:4px;box-shadow:var(--shadow)}
+[data-theme="vivid"] .bhead{background:linear-gradient(color-mix(in srgb,var(--side) 9%,var(--panel2)),color-mix(in srgb,var(--side) 9%,var(--panel2)))}
+[data-theme="vivid"] .bcol.waiting{box-shadow:0 0 0 1px var(--warn),0 0 26px #ff8a3d40}
+[data-theme="vivid"] .bpcard{border-color:var(--warn);box-shadow:0 6px 20px #0008}
+[data-theme="vivid"] .bpcomp,[data-theme="vivid"] .bpadj,[data-theme="vivid"] .bbstats,[data-theme="vivid"] .bprcard{box-shadow:var(--shadow)}
+/* the roll colours carried further: the Roll button's edge, React cards and Combat Log lines; a result's total by outcome */
+[data-theme="vivid"] .bpcomp{border-left:3px solid var(--rkc,var(--line))}
+[data-theme="vivid"] .bpres.hit{background:color-mix(in srgb,var(--good) 10%,var(--bg))}
+[data-theme="vivid"] .bpres.miss{background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+[data-theme="vivid"] .bprcard.hit .bprt{color:var(--good)}
+[data-theme="vivid"] .bprcard.miss .bprt{color:var(--bad)}
+[data-theme="vivid"] .blrow{background:color-mix(in srgb,var(--c) 6%,transparent)}
+[data-theme="vivid"] .bptag.bad,[data-theme="vivid"] .bpst.sx,[data-theme="vivid"] .bpzt.bad{color:var(--bad);border-color:var(--bad)}
+[data-theme="vivid"] .bpcard{border-left:4px solid var(--rkc,var(--warn))}
