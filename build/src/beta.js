@@ -157,36 +157,9 @@ function betaRender() {
   const rail = app.querySelector(".blog");
   if (rail) rail.scrollTop = railTop;
 }
+// a Play column: beta-play.js draws it from the mockup
 function betaColumn(s, i, isAct) {
-  let body;
-  if (paneView(s) === "full") body = sheetBody(true);
-  else {
-    renderS2(); // fills S2_PARTS: incoming rolls and prompts, abilities, the Rolls card
-    const P = S2_PARTS;
-    body =
-      renderForms() +
-      renderMech() +
-      betaReact(s, P) +
-      `<section class="bsec bact"><div class="bsh">Act <span class="muted small">roll, cast, use an ability</span></div>${P.roll}${P.abil}</section>` +
-      renderS3();
-  }
-  return `<div class="pane bcol ${isAct ? "active" : ""} ${(s.incoming || []).length ? "waiting" : ""}" data-pane="${TAB_ID(s)}" style="--side:${sideColor(sideOf(s))}">${betaColHead(s, i, isAct)}<div class="bcolbody">${body}</div></div>`;
-}
-function betaColHead(s, i, isAct) {
-  const d = C.dice,
-    T = tableOf(),
-    badge = betaBadge(s),
-    dz = k => (d[k] ? "d" + d[k] : "✕");
-  const sub =
-    (s.id.type === "Enemy" ? s.enemy.cat : s.id.type + " · Level " + s.lvl.level) +
-    (TABS.length > 1 && groupOf(s) ? " · " + groupLabel(groupOf(s)) : "") +
-    (hasHenshin(s) && isTransformed(s) ? " · ✦ " + formName(s) : "");
-  const pick =
-    TABS.length > 1
-      ? `<select class="bpick" data-a="paneSet" data-ev="change" data-i="${i}" title="Show another character in this column">${TABS.map(t => `<option value="${TAB_ID(t)}" ${t === s ? "selected" : ""}>${esc(tabName(t))}</option>`).join("")}</select>`
-      : "";
-  return `<div class="bhead"><div class="bh1">${s.id.img ? `<img class="bav" src="${esc(s.id.img)}" alt="">` : ""}<div class="bname"><b>${esc(tabName(s))}</b><span class="muted small">${esc(sub)}</span></div>${badge ? `<span class="bbadge ${s.ctl || T.mode !== "players" ? "here" : "copy"}">${esc(badge)}</span>` : ""}${isAct ? "" : `<span class="tiny muted bact-hint">click to make active</span>`}</div>
-   <div class="bh2">${pick}${viewSeg(s)}</div>${betaBars(s, C)}<div class="bdice small muted">Combat ${dz("ATT")} · Evasion ${dz("EVA")} · Lewd ${dz("LEW")} · Sensitivity d${d.SEN}</div>${T.mode === "players" && !s.ctl ? `<div class="bcopy small">${esc(tabName(s))} is played on ${esc(tblOwner(s) === "GM" ? "the GM's" : tblOwner(s) + "'s")} sheet. What you see here is their last pasted state; pasting their next one replaces it.</div>` : ""}</div>`;
+  return bpColumn(s, i, isAct);
 }
 function betaBars(s, sC) {
   const mb = sC.parts.find(p => p.n === "Main Body") || sC.parts[0];
@@ -195,23 +168,6 @@ function betaBars(s, sC) {
     `<div class="bbar ${cls}"><span class="k">${esc(k)}</span><span class="track"><i style="width:${mx > 0 ? Math.max(0, Math.min(100, (cu / mx) * 100)) : 0}%"></i></span><b class="v">${cu}<span class="sub">/${mx}</span></b></div>`;
   return `<div class="bbars">${row(mb ? mb.n : "HP", hp[0], hp[1], "hp" + (hp[1] && hp[0] / hp[1] <= 0.25 ? " low" : ""))}${row("Mana", s.cur.mm, sC.stats.MM, "mm")}${row("PP", s.cur.pp, sC.ppMax, "pp")}</div>
    <div class="bpills"><span>AP <b>${s.cur.ap}/${sC.stats.AP}</b></span><span title="Mana Recovery">MR <b>${sgn(sC.stats.MR)}</b></span><span>SP <b>${s.cur.sp}/${sC.stats.SP}</b></span>${s.id.type !== "Enemy" ? `<span>Corruption <b>${sC.corr}</b></span>` : ""}<span>Turn <b>${s.cur.turn}</b></span></div>`;
-}
-function betaReact(s, P) {
-  const T = tableOf(),
-    n = (s.incoming || []).length,
-    pr = (s.prompts || []).length;
-  if (!n && !pr)
-    return `<section class="bsec breact idle"><div class="bsh">React <span class="muted small">nothing to answer</span></div></section>`;
-  let tell = "";
-  if (T.mode === "gm" && tblPlayer(s) && T.ask && n)
-    tell = `<div class="bask">Ask ${esc(tblPlayer(s))} how ${esc(tabName(s))} reacts, then click their choice. <button class="sm" data-a="bAskCopy">Copy the question</button></div>`;
-  if (T.mode === "players" && !s.ctl && n)
-    tell = `<div class="bask">${esc(tabName(s))} answers on ${esc(tblOwner(s) === "GM" ? "the GM's" : tblOwner(s) + "'s")} sheet: Send, and they react there.</div>`;
-  const autoBtn =
-    n && s.id.type === "Enemy" && (T.mode !== "players" || s.ctl)
-      ? `<button class="sm" data-a="bAutoReact" title="Roll this character's reactions in order (the first contest each time) until every roll is answered">Auto-react</button>`
-      : "";
-  return `<section class="bsec breact on" data-j="inc"><div class="bsh">React <span class="bcount">${n + pr}</span>${autoBtn}</div>${tell}${P.react}</section>`;
 }
 // the Combat Log beside the columns: everyone's log lines in the order they happened, newest on top
 function betaGather(from) {
@@ -675,7 +631,3 @@ document.addEventListener("click", ev => {
       tb.innerHTML = `<button class="sm" data-a="bMenu" aria-haspopup="true" aria-expanded="false">More ▾</button>`;
   }
 });
-
-// boot drew the classic layout before this file ran: draw the beta one now
-BETA_READY = true;
-if (betaOn() && TABS.length) render();
