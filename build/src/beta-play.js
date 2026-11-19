@@ -30,14 +30,16 @@ const bpOpen = s => (s.ui.bAct || "") + "";
 function bpColumn(s, i, isAct) {
   renderS2(); // unshown: keeps ST.roll valid for this character, as the classic Rolls card did
   const T = tableOf();
-  return `<div class="pane bcol bp ${isAct ? "active" : ""} ${(s.incoming || []).length ? "waiting" : ""}" data-pane="${TAB_ID(s)}" style="--side:${sideColor(sideOf(s))}">${bpHead(s, i, isAct)}<div class="bcolbody">${bpForm(s)}${bpReact(s, T)}${T.mode === "players" && !s.ctl ? "" : bpAct(s)}${bpBody(s)}</div></div>`;
+  return `<div class="pane bcol bp ${isAct ? "active" : ""} ${(s.incoming || []).length ? "waiting" : ""}" data-pane="${TAB_ID(s)}" style="--side:${sideColor(sideOf(s))}">${bpHead(s, i, isAct)}<div class="bcolbody">${bpReact(s, T)}${T.mode === "players" && !s.ctl ? "" : bpAct(s)}${bpBody(s)}</div></div>`;
 }
 
-// ---- header
+// ---- header: name and who controls them, then Main Body / Mana / PP / AP (tap one to adjust it). Tap the name for SP, MR,
+// Corruption, the turn, the dice and the form switch (the mockup's "Column header, opened")
 function bpHead(s, i, isAct) {
   const T = tableOf(),
     d = C.dice,
     badge = betaBadge(s),
+    open = !!s.ui.bHead,
     dz = k => (d[k] ? "d" + d[k] : "✕");
   const mb = C.parts.find(p => p.n === "Main Body") || C.parts[0];
   const sub =
@@ -50,15 +52,13 @@ function bpHead(s, i, isAct) {
     pips = Array.from({ length: Math.min(apMax, 12) }, (_, k) => `<i class="${k < s.cur.ap ? "on" : ""}"></i>`).join(
       ""
     );
-  const pick =
-    TABS.length > 1
-      ? `<select class="bpick" data-a="paneSet" data-ev="change" data-i="${i}" title="Show another character in this column" aria-label="Character in this column">${TABS.map(t => `<option value="${TAB_ID(t)}" ${t === s ? "selected" : ""}>${esc(tabName(t))}</option>`).join("")}</select>`
-      : "";
-  return `<div class="bhead"><div class="bh1">${s.id.img ? `<img class="bav" src="${esc(s.id.img)}" alt="">` : ""}<div class="bname"><b class="bdisp">${esc(tabName(s))}</b><span class="muted small">${esc(sub)}</span></div>${badge ? `<span class="bbadge ${s.ctl || T.mode !== "players" ? "here" : "copy"}">${esc(badge)}</span>` : ""}</div>
+  const more = open
+    ? `<div class="bhmore"><div class="bpills"><button class="bpill" data-a="bpAdj" data-k="sp" title="Adjust SP by hand">SP <b>${s.cur.sp}/${C.stats.SP}</b></button><span class="bpill" title="Mana Recovery">MR <b>${sgn(C.stats.MR)}</b></span>${s.id.type !== "Enemy" ? `<span class="bpill">Corruption <b>${C.corr}</b></span>` : ""}<span class="bpill">Turn <b>${s.cur.turn}</b></span></div>
+       <div class="small muted">Combat ${dz("ATT")} · Evasion ${dz("EVA")} · Lewd ${dz("LEW")} · Curse ${dz("CUR")} · Violate ${dz("VIO")} · Sensitivity d${d.SEN}</div>${bpForm(s)}</div>`
+    : "";
+  return `<div class="bhead"><button class="bh1" data-a="bpHead" aria-expanded="${open}" title="${open ? "Hide" : "Show"} SP, MR, Corruption, dice${hasHenshin(s) ? " and the form switch" : ""}">${s.id.img ? `<img class="bav" src="${esc(s.id.img)}" alt="">` : ""}<span class="bname"><b class="bdisp">${esc(tabName(s))}</b><span class="muted small">${esc(sub)}</span></span>${badge ? `<span class="bbadge ${s.ctl || T.mode !== "players" ? "here" : "copy"}">${esc(badge)}</span>` : ""}<span class="bhcar" aria-hidden="true">${open ? "▴" : "▾"}</span></button>
    <div class="bpbars">${mb ? bar("hp:" + mb.n, mb.n, C.hpOf(mb.n), C.maxOf(mb.n), "hp" + (C.maxOf(mb.n) && C.hpOf(mb.n) / C.maxOf(mb.n) <= 0.25 ? " low" : "")) : ""}${bar("mm", "Mana", s.cur.mm, C.stats.MM, "mm")}${bar("pp", "PP", s.cur.pp, C.ppMax, "pp")}<button class="bpbar ap" data-a="bpAdj" data-k="ap" title="Adjust AP by hand"><span class="bpbl"><span>AP</span><b>${s.cur.ap}<span class="sub">/${apMax}</span></b></span><span class="pips">${pips}</span></button></div>
-   ${bpAdjBox(s, "head")}
-   <div class="bdice small muted">SP ${s.cur.sp}/${C.stats.SP} · MR ${sgn(C.stats.MR)}${s.id.type !== "Enemy" ? " · Corruption " + C.corr : ""} · Turn ${s.cur.turn}<br>Combat ${dz("ATT")} · Evasion ${dz("EVA")} · Lewd ${dz("LEW")} · Sensitivity d${d.SEN}</div>
-   ${pick ? `<div class="bh2">${pick}${isAct ? "" : `<span class="tiny muted">click to make active</span>`}</div>` : ""}
+   ${bpAdjBox(s, "head")}${more}
    ${T.mode === "players" && !s.ctl ? `<div class="bcopy small">${esc(tabName(s))} is played on ${esc(tblOwner(s) === "GM" ? "the GM's" : tblOwner(s) + "'s")} sheet. This is their last pasted state; pasting their next one replaces it.</div>` : ""}</div>`;
 }
 // tap a bar (or a body part): adjust it by hand, with a reason for the log
@@ -648,11 +648,14 @@ function bpBox(t, tC, n, o) {
         `<span class="bpst sf" data-tip="${tip(`<h5>${esc(x.name)}</h5><div>On the ${esc(nm)}${x.turns != null ? " · " + x.turns + " turn(s) left" : ""}</div>`)}">${esc(x.name)}</span>`
     )
   ].join("");
+  // the name on its own line (narrow columns keep it whole); the aim penalty sits at the end of the HP line
+  const penTxt = pen ? sgn(pen).replace("-", "−") : "±0",
+    penHTML = `<span class="num bppen" data-tip="${tip(`<h5>Aim penalty · ${esc(nm)}</h5><div>${pen ? sgn(pen) : "±0"} to a roll aimed at the ${esc(nm)}.</div><div class="tiny muted">The targeting penalty for this part.</div>`)}">${penTxt}</span>`;
   const hp =
     cu === null
-      ? `<span class="bppd">no HP</span>`
-      : `<span class="bphpl" data-tip="${tip(`<h5>HP · ${esc(nm)}</h5><div>${cu} of ${mx} HP${cu <= 0 ? " · at 0 HP" : ""}</div>`)}"><span class="bphp"><i style="width:${mx ? Math.max(0, Math.min(100, (cu / mx) * 100)) : 0}%"></i></span><span class="num bphpn">${cu}/${mx}</span></span>`;
-  return `<button class="bpfp ${o.cls || ""}${o.on ? " on" : ""}${I.bd ? " bound" : ""}${cu !== null && cu <= 0 ? " down" : ""}" ${o.why ? "disabled" : o.attrs || ""}${o.title ? ` title="${esc(o.title)}"` : ""}><span class="bpfn"><b>${esc(nm)}</b><span class="num bppen" data-tip="${tip(`<h5>Aim penalty · ${esc(nm)}</h5><div>${pen ? sgn(pen) : "±0"} to a roll aimed at the ${esc(nm)}.</div><div class="tiny muted">The targeting penalty for this part.</div>`)}">${pen ? sgn(pen).replace("-", "−") : "±0"}</span></span>${hp}${o.why ? `<span class="bppd why">${esc(o.why)}</span>` : ""}<span class="bpsts">${chips}</span>${bpItemsHTML(I.items)}</button>`;
+      ? `<span class="bphrow"><span class="bppd">no HP</span>${penHTML}</span>`
+      : `<span class="bphp" data-tip="${tip(`<h5>HP · ${esc(nm)}</h5><div>${cu} of ${mx} HP${cu <= 0 ? " · at 0 HP" : ""}</div>`)}"><i style="width:${mx ? Math.max(0, Math.min(100, (cu / mx) * 100)) : 0}%"></i></span><span class="bphrow"><span class="num bphpn" data-tip="${tip(`<h5>HP · ${esc(nm)}</h5><div>${cu} of ${mx} HP${cu <= 0 ? " · at 0 HP" : ""}</div>`)}">${cu}/${mx}</span>${penHTML}</span>`;
+  return `<button class="bpfp ${o.cls || ""}${o.on ? " on" : ""}${I.bd ? " bound" : ""}${cu !== null && cu <= 0 ? " down" : ""}" ${o.why ? "disabled" : o.attrs || ""}${o.title ? ` title="${esc(o.title)}"` : ""}><b class="bpfn">${esc(nm)}</b>${hp}${o.why ? `<span class="bppd why">${esc(o.why)}</span>` : ""}<span class="bpsts">${chips}</span>${bpItemsHTML(I.items)}</button>`;
 }
 // a Zone button: cover, Penetration Stage, equipment on it. zi: {z, l, on, attrs}
 function bpZoneBtn(t, tC, z, l, on, attrs, things) {
@@ -880,6 +883,11 @@ const BP_ACT = {
       txt = { mm: "Mana", sp: "SP", pp: "PP", ap: "AP" }[k] + " " + (v > 0 ? "+" : "") + v;
     }
     log("Sheet", txt + (why ? " · " + why : ""));
+    commit();
+  },
+  // the column header: show or hide SP, MR, Corruption, the dice and the form switch
+  bpHead() {
+    ST.ui.bHead = !ST.ui.bHead;
     commit();
   },
   // own Body section: the figure or the Zones

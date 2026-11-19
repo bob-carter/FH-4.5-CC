@@ -42,6 +42,11 @@ Until then, most of them are still reachable on the **Sheet page** (Sheet: name 
 - **The Mech panel** (Full Mech / Compact Mode).
 - **Viewing a whole sheet inside a column.** Full sheet ▸ opens the Sheet page instead.
 
+## Page shell (v0.7.3.0)
+
+- **Columns** are now chosen with the character chips (tap to show or hide, up to 4). The classic **Columns 1–4** buttons, the **character picker in each column header**, and the classic **Anchor left** and **Follow incoming rolls** options have no beta home.
+- **Hiding the Combat Log** (◂) still works on desktop; on a phone the log is its own page.
+
 ## Elsewhere
 
 - **Encounter & positions** is still the classic panel.

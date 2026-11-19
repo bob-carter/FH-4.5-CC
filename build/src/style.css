@@ -773,3 +773,53 @@ body.beta header.top,body.beta.dense header.top{display:block;padding:0}
 .bpz.on,body.dense .bpz.on{background:var(--accent);color:var(--accentText)}
 .bpfp.on,body.dense .bpfp.on{border-color:var(--accent);background:var(--hl);box-shadow:inset 0 0 0 1px var(--accent)}
 .bpfp.bound,body.dense .bpfp.bound{border-color:var(--warn)}
+/* ---- Page and column shell (beta): columns grow instead of scrolling inside, the log stays pinned beside them, compact
+   header, chips that show and hide columns; at phone width one character, a bottom tab bar and the next roll pinned ---- */
+.bcol{max-height:none}
+.bcolbody{overflow:visible}
+.bcol.active{box-shadow:none}
+.bh1,body.dense .bh1{display:flex;align-items:center;gap:8px;width:100%;background:transparent;border:0;padding:0;margin:0;text-align:left;color:var(--text);min-height:0;cursor:pointer;font:inherit;border-radius:6px}
+.bh1:hover .bdisp{color:var(--accent)}
+.bhcar{color:var(--muted);font-size:12px;flex:none}
+.bhmore{display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--line)}
+.bhmore .bpform{margin:0}
+.bpill,body.dense .bpill{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--chip);border:1px solid var(--line);color:var(--text);min-height:0;font-weight:400}
+button.bpill{cursor:pointer}
+@container (min-width:430px){.bp .bpbars{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bchip b{font-weight:600}
+.bchip:not(.shown) b{color:var(--muted)}
+.bchip.shown{background:var(--hl);border-color:var(--side)}
+.bchip:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.bchp{display:inline-block;width:30px;height:4px;border-radius:99px;background:var(--line);overflow:hidden;flex:none}
+.bchp i{display:block;height:100%;background:var(--good)}
+.bchp.low i{background:var(--bad)}
+.bchn{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bchint{margin-left:auto}
+.bpos{margin-bottom:10px}
+.bposh{display:flex;gap:8px;align-items:baseline;padding:8px 14px;border-bottom:1px solid var(--line)}
+.bposh .sm{margin-left:auto}
+.bpfn{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bphrow{display:flex;justify-content:space-between;gap:4px;align-items:baseline}
+.bpfp .bphp{cursor:help}
+@container (max-width:330px){.bp .bcolbody{padding:8px 6px}.bpfig{gap:4px;padding:4px}.bpfp,body.dense .bpfp{padding:4px 5px}.bpst{padding:0 3px}.bpxrow{gap:4px}}
+.bnav,.bpin{display:none}
+@media (max-width:700px){
+  body.beta main{padding-bottom:132px}
+  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .bnav button,body.dense .bnav button{flex:1;min-height:52px;border:0;border-radius:0;background:transparent;color:var(--muted);font-size:12.5px;position:relative;padding:0}
+  .bnav button.on{color:var(--accent);font-weight:700;box-shadow:inset 0 2px 0 var(--accent)}
+  .bnav .badge,.bnav .bnew{display:inline-block;margin-left:4px;border-radius:999px;padding:0 6px;font-size:10.5px;font-weight:700}
+  .bnav .badge{background:var(--warn);color:#1a1205}
+  .bnav .bnew{background:var(--chip);color:var(--text);border:1px solid var(--line)}
+  .bpin{display:block;position:fixed;left:0;right:0;bottom:calc(52px + env(safe-area-inset-bottom));z-index:39;padding:8px 12px;background:var(--panel);border-top:1px solid var(--line)}
+  .bpinbtn,body.dense .bpinbtn{width:100%;min-height:50px;border-radius:12px;border:0;font-weight:700;font-size:15px;background:var(--accent);color:var(--accentText);display:flex;gap:8px;align-items:center;justify-content:center;white-space:normal;padding:4px 12px}
+  .bpinbtn.answer{background:#63bdb4;color:#0e1f1e}
+  .bpink{font-size:11px;font-weight:700;opacity:.8;text-transform:uppercase;letter-spacing:.06em}
+  .bp .bhead{position:sticky;top:0;z-index:5}
+  .blogpage{display:block}
+  .blogpage .brail{position:static;max-height:none}
+  .blogpage .blog{overflow:visible}
+  .bchint{display:none}
+}
+@media (max-width:700px){body.dense .bpinbtn.answer,.bpinbtn.answer{background:#63bdb4;color:#0e1f1e}.btop1 .bpages,.btop1 .bsync [data-a=bRecap]{display:none}}
+@media (max-width:700px){.btop1 .ver{display:none}}

@@ -1,7 +1,19 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.2.0",
+  "version": "0.7.3.0",
   "changelog": [
+    {
+      "v": "0.7.3.0",
+      "date": "2026-11-19",
+      "notes": [
+        "Page and column shell (beta). Columns no longer scroll inside themselves: each grows to its content and the page scrolls, with the Combat Log pinned beside them. The column header is compact: name, who controls them, Main Body, Mana, PP and AP (four across in a wide column). Tap the name for SP (adjustable), MR, Corruption, the turn, every die and the form switch.",
+        "The character chips show each character's Main Body HP. Tap a chip to show or hide their column, up to 4 side by side; a fifth replaces the last, with a notice. The Columns buttons, the picker in each column and the 'click to make active' hint are gone: every column acts for its own character.",
+        "Encounter & positions opens from Positions in the top bar instead of sitting above the columns.",
+        "Phone: one character at a time (tap a chip to switch), a sticky header, the Combat Log as its own page, and a bottom tab bar (Play, Log, Sheet, Recap, More). The next answer to a roll against the character, or else the open composer's Roll button, is pinned above the tab bar.",
+        "Body figure: each part's name has its own line so it isn't cut short in narrow columns; the aim penalty sits at the end of the HP line.",
+        "Display only, no rule changes."
+      ]
+    },
     {
       "v": "0.7.2.0",
       "date": "2026-11-19",

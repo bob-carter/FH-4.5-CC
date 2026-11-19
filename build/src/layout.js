@@ -96,7 +96,7 @@ function paneFocus(ev) {
   if (s && s !== ST) {
     ST = s;
     C = compute(ST);
-    $("#topbar").innerHTML = renderTop();
+    $("#topbar").innerHTML = BETA_MODE ? betaTop() : renderTop();
     const pb = document.querySelector("#app .posbar");
     if (pb) pb.innerHTML = renderPositions();
     document.querySelectorAll("#app .pane").forEach(x => {
