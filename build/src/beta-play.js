@@ -61,11 +61,63 @@ function bpHead(s, i, isAct) {
    ${bpAdjBox(s, "head")}${more}
    ${T.mode === "players" && !s.ctl ? `<div class="bcopy small">${esc(tabName(s))} is played on ${esc(tblOwner(s) === "GM" ? "the GM's" : tblOwner(s) + "'s")} sheet. This is their last pasted state; pasting their next one replaces it.</div>` : ""}</div>`;
 }
+// tapping one of your own body parts: its HP (a change and a reason, no step buttons), Escape when it is Bound, what it holds
+// (Unequip) and what it could hold (Equip here), and the clothing and Armor over it (Take off / Put on)
+function bpPartBox(s, part) {
+  const now = C.hpOf(part),
+    max = C.maxOf(part),
+    nm = bpName(s, part);
+  let h = `<div class="bpadj bppbox" role="dialog" aria-label="${esc(nm)}"><div class="bppbh"><b>${esc(nm)}</b><span class="muted small">${now}/${max} HP</span><button class="sm" data-a="bpAdjClose" aria-label="Close">✕</button></div>
+   <div class="bplbl">HP</div><div class="bpadjrow"><input class="bpadjv" type="number" value="0" aria-label="Change to ${esc(nm)} HP (negative for damage)" title="Negative for damage, positive to heal"><input class="bpadjwhy" placeholder="Why? (shows in the log)"><button class="primary" data-a="bpAdjGo">Apply</button></div>`;
+  // binding
+  if ((s.bound || {})[part]) {
+    const by = (s.boundBy || {})[part],
+      str = (s.boundStr || {})[part] | 0;
+    const R = (s.peApplied || [])
+      .map((r, j) => [r, j])
+      .filter(([r]) => r.part === part && BYKEY[r.key] && (r.str | 0) > 0);
+    h += `<div class="bplbl warn">Bound${by ? " by " + esc(by.name) : ""}${str ? " · Roll Strength " + str : ""}</div><div class="bpbtns"><button class="sm primary" data-a="escBound" data-p="${esc(part)}" title="Escape Roll for this part">Escape</button>${R.map(([r, j]) => `<button class="sm" data-a="peEscape" data-j="${j}" title="Escape Roll against its Roll Strength ${r.str | 0}">Escape the ${esc(BYKEY[r.key].n)}</button>`).join("")}</div>`;
+  }
+  // items held in this part, and items that could be
+  const held = heldOn(s, part).map(o => [o, s.items.indexOf(o)]);
+  const could = s.items
+    .map((o, i) => [o, i])
+    .filter(([o]) => {
+      const e = BYKEY[o.key];
+      if (!e || o.eq || o.dropped || o.stored || !isHeldItem(o)) return false;
+      try {
+        return heldPicker(s, o, C).some(([v]) => v === part || slotParts(v).includes(part));
+      } catch (er) {
+        return false;
+      }
+    });
+  if (held.length || could.length)
+    h += `<div class="bplbl">Items</div>${held.map(([o, i]) => `<div class="bppline"><span>${esc(itemName(o))} <span class="muted small">held</span></span><button class="sm" data-a="bgEq" data-i="${i}">Unequip</button></div>`).join("")}${could.map(([o, i]) => `<div class="bppline"><span>${esc(itemName(o))} <span class="muted small">carried</span></span><button class="sm" data-a="bpEquipAt" data-i="${i}" data-p="${esc(part)}">Equip here</button></div>`).join("")}`;
+  // clothing and Armor over this part
+  const secs = BP_CLOTH[part] || [];
+  const pieces = (s.clothes || [])
+    .map((c, i) => [c, i])
+    .filter(([c]) => secs.some(cp => c.parts[cp]))
+    .sort(([a], [b]) => (LAYER_RANK[b.layer] | 0) - (LAYER_RANK[a.layer] | 0));
+  if (pieces.length)
+    h += `<div class="bplbl">Clothing &amp; Armor</div>${pieces
+      .map(([c, i]) => {
+        const worn = c.eq !== false;
+        const cd = secs
+          .filter(cp => c.parts[cp])
+          .map(cp => effCd(c, cp) + "/" + effMax(c, cp))
+          .join(" · ");
+        return `<div class="bppline ${worn ? "" : "off"}"><span>${esc(c.name)} <span class="muted small">${esc(c.layer)} · CD ${cd}${worn ? "" : " · not worn"}</span></span><button class="sm" data-a="bpWear" data-i="${i}" data-v="${worn ? "0" : "1"}">${worn ? "Take off" : "Put on"}</button></div>`;
+      })
+      .join("")}`;
+  return h + `</div>`;
+}
 // tap a bar (or a body part): adjust it by hand, with a reason for the log
 function bpAdjBox(s, where) {
   if (!BP_ADJ || BP_ADJ.uid !== TAB_ID(s) || (BP_ADJ.w === "body") !== (where === "body")) return "";
   const k = BP_ADJ.k,
     part = k.startsWith("hp:") ? k.slice(3) : "";
+  if (part && where === "body") return bpPartBox(s, part);
   const lab = part || { mm: "Mana", pp: "PP", ap: "AP", sp: "SP" }[k] || k;
   const now = part ? C.hpOf(part) : s.cur[k] | 0,
     max = part ? C.maxOf(part) : { mm: C.stats.MM, pp: C.ppMax, ap: C.stats.AP, sp: C.stats.SP }[k];
@@ -1189,6 +1241,27 @@ const BP_ACT = {
   // the column header: show or hide SP, MR, Corruption, the dice and the form switch
   bpHead() {
     ST.ui.bHead = !ST.ui.bHead;
+    commit();
+  },
+  // the part popover: equip a carried item in this part (the item's own limb rules decide; a busy limb swaps as usual)
+  bpEquipAt(el) {
+    const i = +el.dataset.i,
+      o = ST.items[i],
+      p = el.dataset.p;
+    if (!o) return;
+    const L = heldPicker(ST, o, C).map(([v]) => v);
+    o.slot = L.includes(p) ? p : L.find(v => slotParts(v).includes(p)) || o.slot;
+    setPath("items." + i + ".eq", true);
+    afterBind("items." + i + ".eq", true);
+    commit();
+  },
+  // the part popover: take a piece of clothing or Armor off, or put it on (the same field as its Worn tick)
+  bpWear(el) {
+    const i = +el.dataset.i;
+    if (!ST.clothes[i]) return;
+    const v = el.dataset.v === "1";
+    setPath("clothes." + i + ".eq", v);
+    afterBind("clothes." + i + ".eq", v);
     commit();
   },
   // a Details tab under the Body figure (again: close it)

@@ -1038,3 +1038,11 @@ button.bpill{cursor:pointer}
 [data-theme="vivid"] .blrow{background:color-mix(in srgb,var(--c) 6%,transparent)}
 [data-theme="vivid"] .bptag.bad,[data-theme="vivid"] .bpst.sx,[data-theme="vivid"] .bpzt.bad{color:var(--bad);border-color:var(--bad)}
 [data-theme="vivid"] .bpcard{border-left:4px solid var(--rkc,var(--warn))}
+.bppbox{gap:4px}
+.bppbh{display:flex;align-items:center;gap:8px}
+.bppbh .sm{margin-left:auto}
+.bppbox .bplbl{margin:8px 0 2px}
+.bppbox .bpadjrow input.bpadjv{flex:0 0 70px}
+.bppbox .bpadjrow input.bpadjwhy{flex:1}
+.bppline{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.bppline.off{opacity:.7}
