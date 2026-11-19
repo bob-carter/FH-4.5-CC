@@ -1,7 +1,19 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.16.0",
+  "version": "0.7.17.0",
   "changelog": [
+    {
+      "v": "0.7.17.0",
+      "date": "2026-11-19",
+      "notes": [
+        "Build (beta): the entry picker for Characteristics, Traits and Blessing & Curse Traits keeps each row's height (rows shrank in the scrolling list until their text overlapped) and shows the description on one line.",
+        "Encounter (beta): the groups sit in three lanes by their range from one group: Here, Far and Distant. Seen from picks the group (the active character's by default). The range arrows and the token card are gone.",
+        "Dragging a character is now a move with their own AP and the movement rules (the same as the Move buttons, prompts included): onto a group, Near it; into the Far or Distant lane, that range from the Seen-from group. The target shows the cost while dragging. Characters played on another sheet can't be dragged. Tapping a character makes them active.",
+        "Free Move (a switch in the Encounter header, kept with the layout): dragging places characters with no AP and no movement rules, and is logged; group cards can be dragged by their header into a lane to set their range. The panel gets an amber edge while it is on.",
+        "Table setup: a Team column for each character, and teams are added and removed there.",
+        "Same rules: a dragged move runs the same movement code as before."
+      ]
+    },
     {
       "v": "0.7.16.0",
       "date": "2026-11-19",
