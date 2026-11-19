@@ -349,7 +349,7 @@ function betaSheet() {
     ([id, l]) => `<button class="${id === k ? "on" : ""}" data-a="bSheetTab" data-v="${id}">${l}</button>`
   ).join("");
   return `<div class="bsheet"><div class="bsheethead"><div class="bname"><b>${esc(tabName(ST))}</b><span class="muted small">${esc(ST.id.type === "Enemy" ? ST.enemy.cat : ST.id.type + " · Level " + ST.lvl.level)}</span></div><div>${betaBars(ST, C)}</div><button class="sm" data-a="bPage" data-v="play">◂ Back to Play</button></div>
-   <nav class="bseg bsheetnav">${nav}</nav>${k === "build" ? bbPage() : (k === "all" ? renderForms() + renderMech() : "") + tab[2].map(id => SEC_FN[id]()).join("")}</div>`;
+   <nav class="bseg bsheetnav">${nav}</nav>${k === "build" ? bbPage() : k === "gear" ? bgPage() : (k === "all" ? renderForms() + renderMech() : "") + tab[2].map(id => SEC_FN[id]()).join("")}</div>`;
 }
 
 // ---- Recap: what happened since it was last shared, for everyone, one player or a journal

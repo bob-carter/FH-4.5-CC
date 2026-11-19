@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.7.0",
+  "version": "0.7.8.0",
   "changelog": [
+    {
+      "v": "0.7.8.0",
+      "date": "2026-11-19",
+      "notes": [
+        "Gear page (beta), from the mockup: four meters (creation budget with points left, Weight with the encumbrance penalty, Item Mana, Equipped) and + Add Item / + Add Clothing or Armor, which open the item picker or the clothing presets, an Armor Piece and a custom piece.",
+        "Items are grouped by where they are (Equipped, Carried, Stored, Dropped), one line each with where it is held or worn, quantity, weight, OD and Damage Negation, and Equip / Unequip, Use, Drop and remove; a line opens to the item's full card (label, quantity, OD, limb, controls, modifiers, modifications, rule text). On the ground nearby stays below.",
+        "Clothing & Armor shows what covers each body part: the outermost layer with what is under it, its CD with Repair, an Armor piece's Damage Negation die, and displaced pieces with Fix (1 AP); Repair all. Each piece is one line (worn, CD, displaced, Repair, Fix, SP → CD for Classy, remove) that opens to its full card.",
+        "Classic code: the budget, the Add panel, the item card and the clothing card are functions both layouts use; the classic section is unchanged. No rule changes."
+      ]
+    },
     {
       "v": "0.7.7.0",
       "date": "2026-11-19",

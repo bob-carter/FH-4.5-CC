@@ -180,7 +180,8 @@ function clothPresetSelect() {
     h += `<optgroup label="${esc(g)}">${groups[g].map(([c, i]) => `<option value="${i}" ${String(ST.ui.clothPick) === String(i) ? "selected" : ""}>${esc(c.n)} (CD ${Object.values(c.parts).reduce((a, b) => a + b, 0)})</option>`).join("")}</optgroup>`;
   return h + "</select>";
 }
-function renderS7() {
+// creation points spent on items and clothing (the Gear budget)
+function gearSpent() {
   let spent = 0;
   ST.items.forEach(o => {
     const e = BYKEY[o.key];
@@ -191,12 +192,11 @@ function renderS7() {
     if (c.noCost) return;
     spent += ITEM_COST.Apparel + modCost(c);
   });
-  const tab = ST.ui.addTab || "item";
-  let h = `<div class="grid g4"><div class="card"><h4>Creation budget</h4><div class="stat"><span class="v">${spent}</span><span class="muted">/ 100 pts</span></div>${spent < 100 ? `<div class="small muted">${100 - spent} left (convertible to EP)</div>` : spent > 100 ? '<div class="badline">Over budget</div>' : ""}</div>
-   <div class="card"><h4>Weight</h4><div class="stat"><span class="v">${C.weight}</span><span class="muted">/ ${C.stats.WC} WC</span></div>${C.over ? `<div class="badline">Encumbered (−${2 * C.over})</div>` : ""}</div>
-   <div class="card"><h4>Item Mana</h4><div class="stat"><span class="v">${gemItems(ST).reduce((a, o) => a + (o.gemMM | 0), 0)}</span><span class="muted">/ ${C.stats.ACCMM}</span></div><div class="tiny muted">Stored in Gemstones, jewelry, piercings, Power Armor batteries (each on its item)${ST.cur.draw ? " · Drawing from " + esc(ST.cur.draw === "bond" ? "the Providers" : ST.cur.draw === "host" ? (gemState(ST) || {}).form || "gem" : itemName(ST.items.find(o => o.id === ST.cur.draw) || {})) : ""}</div></div>
-   <div class="card"><h4>Equipped</h4><div class="stat"><span class="v">${ST.items.filter(o => o.eq && !o.dropped).length + ST.clothes.filter(c => c.eq !== false).length}</span><span class="muted">of ${ST.items.length + ST.clothes.length}</span></div></div></div>
-  <div class="card" style="margin-top:12px"><div class="tabs"><button class="${tab === "item" ? "on" : ""}" data-a="addTab" data-k="item">Add Item</button><button class="${tab === "cloth" ? "on" : ""}" data-a="addTab" data-k="cloth">Add Clothing</button><span class="small muted" style="margin-left:auto">Costs: Warfare 10 · Expendable 2 · Apparel/Clothing 2 · Utility 20 · Pacification 10 · Narrative 1 · plus modifications</span></div>`;
+  return spent;
+}
+// the Add panel: the item picker, or the clothing presets, an Armor Piece and a custom piece
+function gearAddBody(tab) {
+  let h = "";
   if (tab === "item") h += renderPicker("items", ["Item"]);
   else {
     const pi = ST.ui.clothPick;
@@ -221,28 +221,19 @@ function renderS7() {
      )}</div><div><label>Covers one part</label>${sel("", CLOTH_PARTS, "Chest", 'id="armorPart"')}</div><div class="shrink"><label>&nbsp;</label><button data-a="addArmor">Add Armor Piece</button></div></div>
      <details class="more" style="margin-top:8px" ${ST.ui.cuOpen ? "open" : ""}><summary>Custom clothing piece ▾</summary>${customClothForm()}</details>`;
   }
-  h += `</div>`;
-  // clothing list
-  const clash = [];
-  ST.clothes.forEach((c, j) => {
-    const k = clothConflict(c, ST.clothes.slice(j + 1));
-    const no = c.eq !== false && clothDeny(ST, c);
-    if (no) clash.push(c.name + ": " + no);
-    if (k) clash.push(c.name + " and " + k.other.name + " both occupy " + clothSlotName(c, k.parts));
-  });
-  h += `<div class="card" id="clothList" style="margin-top:12px"><h4>Clothing <span class="r small muted">${ST.clothes.length} piece(s)</span></h4>${clash.map(t => `<div class="warnline">⚠ ${esc(t)}${/ both occupy /.test(t) ? ". Only one piece can be worn per slot." : ""}</div>`).join("")}<div class="tiny muted" style="margin-bottom:6px">One piece per slot: two worn pieces of the same layer can't cover the same body part.</div>${ST.simpleCloth ? `<div class="note" style="margin-bottom:8px">Simplified Clothing rules are on: these pieces stay in the inventory, but CD, styles, modifications, weight and the Lewd/Violate penalty are ignored. Track coverage in the Combat Dashboard table.</div>` : ""}`;
-  h += ST.clothes.length
-    ? `<div class="grid g2">${ST.clothes
-        .map((c, i) => {
-          normMods(c);
-          let mx = 0,
-            cu = 0;
-          for (const p in c.parts) {
-            mx += effMax(c, p);
-            cu += effCd(c, p);
-          }
-          const w = modWeight(c, c.w || 0, true);
-          return `<div class="card"><div class="row"><div style="flex:2"><label>Name</label>${txt(`clothes.${i}.name`, c.name)}</div><div><label>Layer</label>${sel(`clothes.${i}.layer`, ["Underwear", "Outerwear", "Overwear", "Armor"], c.layer)}</div><div class="shrink"><label>Worn</label>${chk(`clothes.${i}.eq`, c.eq !== false, "")}</div>${hasHenshin(ST) ? `<div class="shrink"><label>State</label>${chk(`clothes.${i}.formOnly`, c.formOnly, "only this one")}</div>` : ""}${regRule(ST, "mechSuit") ? (c.layer === "Armor" && !ST.simpleCloth ? `<div class="shrink"><label>Integrated</label>${chk(`clothes.${i}.integ`, !!c.integ, "Full Mech only")}</div>` : "") + (c.integ ? "" : `<div class="shrink"><label>Mech Mode</label>${chk(`clothes.${i}.mechOnly`, c.mechOnly, "only this one")}</div>`) : ""}</div>
+  return h;
+}
+// one clothing piece's card: name, layer, worn, CD per part, displacing, a hit or repair, modifications
+function clothCardHTML(c, i) {
+  normMods(c);
+  let mx = 0,
+    cu = 0;
+  for (const p in c.parts) {
+    mx += effMax(c, p);
+    cu += effCd(c, p);
+  }
+  const w = modWeight(c, c.w || 0, true);
+  return `<div class="card"><div class="row"><div style="flex:2"><label>Name</label>${txt(`clothes.${i}.name`, c.name)}</div><div><label>Layer</label>${sel(`clothes.${i}.layer`, ["Underwear", "Outerwear", "Overwear", "Armor"], c.layer)}</div><div class="shrink"><label>Worn</label>${chk(`clothes.${i}.eq`, c.eq !== false, "")}</div>${hasHenshin(ST) ? `<div class="shrink"><label>State</label>${chk(`clothes.${i}.formOnly`, c.formOnly, "only this one")}</div>` : ""}${regRule(ST, "mechSuit") ? (c.layer === "Armor" && !ST.simpleCloth ? `<div class="shrink"><label>Integrated</label>${chk(`clothes.${i}.integ`, !!c.integ, "Full Mech only")}</div>` : "") + (c.integ ? "" : `<div class="shrink"><label>Mech Mode</label>${chk(`clothes.${i}.mechOnly`, c.mechOnly, "only this one")}</div>`) : ""}</div>
      <div class="flex small" style="margin-top:6px"><span>CD <b>${cu}/${mx}</b></span><span>Base weight ${clothWSel(c, i)}${w !== (c.w || 0) ? " → <b>" + w + "</b> with mods" : ""}</span>${chk(`clothes.${i}.noCost`, c.noCost, "no point cost")}${c.layer !== "Armor" ? `<label class="inline" title="Dress Malfunction: pulled aside. Keeps its CD but stops covering, exposing what is under it."><input type="checkbox" data-a="dispAll" data-ev="change" data-i="${i}" ${Object.values(c.parts).length && Object.values(c.parts).every(x => x.disp) ? "checked" : ""}>Displaced</label>${Object.values(c.parts).some(x => x.disp) || c.displaced ? `<button class="sm" data-a="fixDisplaced" data-i="${i}">Fix (1 AP)</button>` : ""}` : ""}</div>${bar(cu, mx, "cd")}
      <div class="tw" style="margin-top:6px"><table><tr><th>Part</th><th class="num">CD</th><th>Reach</th>${c.layer !== "Armor" ? "<th>Displaced</th>" : ""}</tr>${Object.keys(
        c.parts
@@ -256,23 +247,15 @@ function renderS7() {
      ${clothStoreUI(ST, c, i)}
      ${c.desc ? `<div class="tiny muted" style="margin-top:4px">${esc(c.desc)}</div>` : ""}
      ${modPanel("clothes", i, c, true)}</div>`;
-        })
-        .join("")}</div>`
-    : `<div class="muted small">No clothing. Characters are Nude by default. Use “Add Clothing” above.</div>`;
-  h += `</div>`;
-  // items list
-  h += `<div class="card" style="margin-top:12px"><h4>Items <span class="r small muted">${ST.items.length} item(s)</span></h4>`;
-  // a held item's limb: the free limbs plus its own (Both Arms: Kick Scooter, Two-Handed weapons)
-  const heldPartsFor = o => heldPicker(ST, o, C);
-  h += hostGemRow() ? `<div class="card" style="margin-bottom:8px">${hostGemRow()}</div>` : "";
-  h += ST.items.length
-    ? `<div class="grid g2">${ST.items
-        .map((o, i) => {
-          const e = BYKEY[o.key];
-          if (!e) return "";
-          normMods(o);
-          const ip = itemProps(e, o);
-          return `<div class="card ${o.dropped ? "muted" : ""}"><div class="flex"><b>${esc(e.n)}</b>${implChip(e)}<span class="tiny muted">${esc(e.g)}${e.s ? " · " + esc(e.s) : ""}</span>${o.dropped || (o.eq && e.g === "Apparel") ? "" : `<button class="sm" data-a="dropOwn" data-i="${i}" style="margin-left:auto" data-tip="Put it on the ground at your Position (0 AP). Anyone there can pick it up.">Drop</button>`}<button class="sm danger" data-a="rmEntry" data-k="items" data-i="${i}" style="${o.dropped || (o.eq && e.g === "Apparel") ? "margin-left:auto" : ""}">Remove</button></div>
+}
+// one item's card: label, quantity, weight, OD, equipped and where, its controls, modifiers, rule text, modifications
+function itemCardHTML(o, i) {
+  const heldPartsFor = x => heldPicker(ST, x, C);
+  const e = BYKEY[o.key];
+  if (!e) return "";
+  normMods(o);
+  const ip = itemProps(e, o);
+  return `<div class="card ${o.dropped ? "muted" : ""}"><div class="flex"><b>${esc(e.n)}</b>${implChip(e)}<span class="tiny muted">${esc(e.g)}${e.s ? " · " + esc(e.s) : ""}</span>${o.dropped || (o.eq && e.g === "Apparel") ? "" : `<button class="sm" data-a="dropOwn" data-i="${i}" style="margin-left:auto" data-tip="Put it on the ground at your Position (0 AP). Anyone there can pick it up.">Drop</button>`}<button class="sm danger" data-a="rmEntry" data-k="items" data-i="${i}" style="${o.dropped || (o.eq && e.g === "Apparel") ? "margin-left:auto" : ""}">Remove</button></div>
      ${e.meta ? `<div class="tiny muted">${esc(e.meta)}</div>` : ""}
      <div class="row" style="margin-top:6px"><div style="flex:2"><label>Label / notes</label>${txt(`items.${i}.label`, o.label, 'placeholder="e.g. Longsword"')}</div><div><label>Qty</label>${num(`items.${i}.qty`, o.qty || 1, "s", "min=1")}</div><div><label>Weight</label><input class="n s" value="${ip.w * (o.qty || 1)}" disabled></div>${ip.od ? `<div><label>OD</label>${num(`items.${i}.od`, o.od ?? ip.od, "s")} / ${ip.od}</div>` : ""}</div>
      <div class="flex small" style="margin-top:6px">${o.dropped ? `<span class="warnline">Dropped</span><button class="sm" data-a="pickUp" data-i="${i}">Pick up</button>` : o.stored ? storedHTML(o, i) : chk(`items.${i}.eq`, o.eq, "Equipped") + (hasHenshin(ST) ? chk(`items.${i}.formOnly`, o.formOnly, "only in this state") : "") + (regRule(ST, "mechSuit") ? chk(`items.${i}.mechOnly`, o.mechOnly, "only in this Mech Mode") : "") + (o.eq && ip.held ? (heldPartsFor(o).length ? sel(`items.${i}.slot`, heldPartsFor(o), o.slot || heldPartsFor(o)[0][0], 'style="width:auto"') : '<span class="warnline tiny">no free limb</span>') : o.eq && ip.ins ? sel(`items.${i}.slot`, ["Pussy", "Ass", "Oral"], o.slot || "Pussy", 'style="width:auto"') : "")}${itemRec(e).mode ? sonControls(i, o) : ""}<span class="tiny muted">${ip.held ? "Held" : ip.ins ? "Insertable" : "Wearable"}${ip.dn ? " · DN d" + ip.dn : ""}</span>${chk(`items.${i}.noCost`, o.noCost, "no point cost")}${itemUseBtn(o, i)}${handChk("items", i, o, e)}</div>${itemUIHTML(o, i)}
@@ -281,8 +264,35 @@ function renderS7() {
      <div style="margin-top:6px">${entryModChips(e, o)}</div><div class="small" style="margin-top:4px">${esc(entrySummary(e))}</div>
      <details class="more"><summary>Full rule text ▾</summary><div class="entry-text">${esc(((e.d ? e.d + "\n\n" : "") + (e.x || "")).trim())}</div>${e.note ? `<div class="note">${esc(e.note)}</div>` : ""}</details>
      ${modPanel("items", i, o, false)}</div>`;
-        })
-        .join("")}</div>`
+}
+function renderS7() {
+  const spent = gearSpent();
+  const tab = ST.ui.addTab || "item";
+  let h = `<div class="grid g4"><div class="card"><h4>Creation budget</h4><div class="stat"><span class="v">${spent}</span><span class="muted">/ 100 pts</span></div>${spent < 100 ? `<div class="small muted">${100 - spent} left (convertible to EP)</div>` : spent > 100 ? '<div class="badline">Over budget</div>' : ""}</div>
+   <div class="card"><h4>Weight</h4><div class="stat"><span class="v">${C.weight}</span><span class="muted">/ ${C.stats.WC} WC</span></div>${C.over ? `<div class="badline">Encumbered (−${2 * C.over})</div>` : ""}</div>
+   <div class="card"><h4>Item Mana</h4><div class="stat"><span class="v">${gemItems(ST).reduce((a, o) => a + (o.gemMM | 0), 0)}</span><span class="muted">/ ${C.stats.ACCMM}</span></div><div class="tiny muted">Stored in Gemstones, jewelry, piercings, Power Armor batteries (each on its item)${ST.cur.draw ? " · Drawing from " + esc(ST.cur.draw === "bond" ? "the Providers" : ST.cur.draw === "host" ? (gemState(ST) || {}).form || "gem" : itemName(ST.items.find(o => o.id === ST.cur.draw) || {})) : ""}</div></div>
+   <div class="card"><h4>Equipped</h4><div class="stat"><span class="v">${ST.items.filter(o => o.eq && !o.dropped).length + ST.clothes.filter(c => c.eq !== false).length}</span><span class="muted">of ${ST.items.length + ST.clothes.length}</span></div></div></div>
+  <div class="card" style="margin-top:12px"><div class="tabs"><button class="${tab === "item" ? "on" : ""}" data-a="addTab" data-k="item">Add Item</button><button class="${tab === "cloth" ? "on" : ""}" data-a="addTab" data-k="cloth">Add Clothing</button><span class="small muted" style="margin-left:auto">Costs: Warfare 10 · Expendable 2 · Apparel/Clothing 2 · Utility 20 · Pacification 10 · Narrative 1 · plus modifications</span></div>`;
+  h += gearAddBody(tab);
+  h += `</div>`;
+  // clothing list
+  const clash = [];
+  ST.clothes.forEach((c, j) => {
+    const k = clothConflict(c, ST.clothes.slice(j + 1));
+    const no = c.eq !== false && clothDeny(ST, c);
+    if (no) clash.push(c.name + ": " + no);
+    if (k) clash.push(c.name + " and " + k.other.name + " both occupy " + clothSlotName(c, k.parts));
+  });
+  h += `<div class="card" id="clothList" style="margin-top:12px"><h4>Clothing <span class="r small muted">${ST.clothes.length} piece(s)</span></h4>${clash.map(t => `<div class="warnline">⚠ ${esc(t)}${/ both occupy /.test(t) ? ". Only one piece can be worn per slot." : ""}</div>`).join("")}<div class="tiny muted" style="margin-bottom:6px">One piece per slot: two worn pieces of the same layer can't cover the same body part.</div>${ST.simpleCloth ? `<div class="note" style="margin-bottom:8px">Simplified Clothing rules are on: these pieces stay in the inventory, but CD, styles, modifications, weight and the Lewd/Violate penalty are ignored. Track coverage in the Combat Dashboard table.</div>` : ""}`;
+  h += ST.clothes.length
+    ? `<div class="grid g2">${ST.clothes.map((c, i) => clothCardHTML(c, i)).join("")}</div>`
+    : `<div class="muted small">No clothing. Characters are Nude by default. Use “Add Clothing” above.</div>`;
+  h += `</div>`;
+  // items list
+  h += `<div class="card" style="margin-top:12px"><h4>Items <span class="r small muted">${ST.items.length} item(s)</span></h4>`;
+  h += hostGemRow() ? `<div class="card" style="margin-bottom:8px">${hostGemRow()}</div>` : "";
+  h += ST.items.length
+    ? `<div class="grid g2">${ST.items.map((o, i) => itemCardHTML(o, i)).join("")}</div>`
     : `<div class="muted small">No items.</div>`;
   h += `</div>`;
   h += pileReachHTML();

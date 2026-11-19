@@ -968,3 +968,35 @@ button.bpill{cursor:pointer}
 .blx,body.dense .blx{border:0;background:transparent;color:var(--accent);font-size:11px;padding:0 2px;min-height:0;cursor:pointer}
 .blnums{white-space:pre-wrap;color:var(--muted);font-size:11.5px;margin-top:2px}
 @media (max-width:700px){.bpcomp .bpfire{position:static;box-shadow:none}}
+/* ---- Gear page (beta-gear.js) ---- */
+.bgear{display:flex;flex-direction:column;gap:12px;max-width:1100px}
+.bgms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bgm{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.bgm .bphp{height:5px}
+.bgm.bad{border-color:var(--bad)}
+.bgm.bad .bphp i{background:var(--bad)}
+.bgml{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bgmv b{font-size:22px}
+.bgadd{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bgaddp{background:var(--panel);border:1px solid var(--accent2);border-radius:12px;padding:12px}
+.bgaddp .card{background:var(--panel2);box-shadow:none}
+.bgrow{border:1px solid var(--line);border-radius:10px;background:var(--panel2);margin-bottom:6px}
+.bgrow.off{opacity:.65}
+.bgrow.bgplain{padding:8px 10px}
+.bgrow>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.2fr) auto;gap:8px;align-items:center;padding:8px 10px}
+.bgrow>summary::-webkit-details-marker{display:none}
+.bgrow[open]>summary{border-bottom:1px solid var(--line)}
+.bgn{display:flex;flex-direction:column;gap:1px;min-width:0}
+.bgn b{font-size:13.5px}
+.bgtags{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.bgtags .bptag.on{border-color:var(--accent);color:var(--text)}
+.bgcd{width:60px;display:inline-block}
+.bgq{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.bgbody{padding:10px}
+.bgbody>.card{margin:0;background:var(--panel);box-shadow:none}
+.bgr{margin-left:auto}
+.bgcov{font-size:12.5px;width:100%}
+.bgcov td{vertical-align:top}
+.bgcov tr.bgsec td{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:10px}
+@media (max-width:900px){.bgms{grid-template-columns:repeat(2,minmax(0,1fr))}.bgrow>summary{grid-template-columns:minmax(0,1fr) auto}.bgtags{grid-column:1/-1;order:3}}
+.bgn .chip,.bbrn .chip{align-self:flex-start}
