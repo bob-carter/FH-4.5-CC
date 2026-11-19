@@ -1097,3 +1097,53 @@ button.bpill{cursor:pointer}
 .bpx2cd{justify-content:space-between}
 .bpx2cd span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .bpx2cds{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}
+/* body figure shading: Bound dull orange, Violated dull purple, 0 HP dull red (the most severe wins) */
+.bpfp.bound{background:color-mix(in srgb,#c9853a 26%,var(--panel)) !important}
+.bpfp.violated{background:color-mix(in srgb,#8e63b8 30%,var(--panel)) !important}
+.bpfp.violated:not(.on){border-color:#8e63b8}
+.bpfp.down{background:color-mix(in srgb,#b54a52 32%,var(--panel)) !important;opacity:1}
+.bpfp.down:not(.on){border-color:#b54a52}
+.bpcov{margin:6px 0;padding:10px;border-radius:14px;border:1px solid color-mix(in srgb,var(--accent) 50%,var(--line));background:var(--panel2);box-shadow:0 14px 34px #0007;display:flex;flex-direction:column;gap:6px}
+.bpcovh{display:flex;align-items:center;gap:8px}
+.bpcovh .muted{flex:1}
+.bpcovo,body.dense .bpcovo{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);min-height:0}
+.bpcovo span{font-size:11.5px;color:var(--muted)}
+.bpcovo:hover{border-color:var(--accent2)}
+.bpcovo.on,body.dense .bpcovo.on{border-color:var(--accent);background:var(--hl)}
+.bpcovo.armor{border-left:3px solid var(--accent2)}
+.bpcovo.cloth{border-left:3px solid #8e9fb5}
+.bpaimnow{margin:4px 0 2px;color:var(--muted)}
+.bpaimnow b{color:var(--text)}
+.bpans{display:flex;flex-direction:column;gap:5px;margin-bottom:8px}
+.bpansx{align-self:flex-end}
+/* ---- Build: folding sections, the entry picker, Blessings & Curses ---- */
+details.bbsec{padding:0}
+details.bbsec>summary.bbsh{list-style:none;cursor:pointer;padding:14px;margin:0;align-items:center}
+details.bbsec>summary.bbsh::-webkit-details-marker{display:none}
+details.bbsec[open]>summary.bbsh{padding-bottom:6px}
+.bbcar{margin-left:auto;width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;flex:none}
+details.bbsec[open] .bbcar{transform:rotate(45deg)}
+.bbsb{padding:0 14px 14px}
+.bbpk{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bbpkq{flex:1;min-width:160px;height:34px;border-radius:9px}
+.bbpkg{flex:1;min-width:160px;height:34px}
+.bbpkl{margin-top:8px;max-height:280px;overflow:auto;display:flex;flex-direction:column;gap:4px;padding:2px}
+.bbpki,body.dense .bbpki{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;text-align:left;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--text);min-height:0}
+.bbpki span.tiny{flex-basis:100%}
+.bbpki.on,body.dense .bbpki.on{border-color:var(--accent);background:var(--hl)}
+.bbpkd{margin-top:10px;padding:10px;border-radius:12px;border:1px solid var(--accent2);background:var(--panel2);display:flex;flex-direction:column;gap:6px}
+.bbpkdh{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.bbpkdh b{font-size:15px}
+.bbswl{display:inline-flex;align-items:center;gap:6px;font-size:12px}
+.bbswl .bpsw{display:inline-block;position:relative}
+.bbbcadd{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);margin-bottom:8px}
+.bbbcadd .bpfig{max-width:420px}
+.bgd{display:flex;flex-direction:column;gap:8px}
+.bgflags{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.bgx{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.bgcps{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.bgcp{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 8px;border-radius:9px;background:var(--bg);border:1px solid var(--line)}
+.bgcpn{display:flex;flex-direction:column;min-width:80px;font-size:12.5px}
+.bgcpv{display:inline-flex;align-items:center;gap:3px}
+.bgcpv input{width:52px}
+.bgd .bbfields label{font-size:12px}

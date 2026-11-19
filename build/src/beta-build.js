@@ -21,8 +21,6 @@ function bbSecBody(html) {
   const b = t.content.querySelector(".body");
   return b ? b.innerHTML : html;
 }
-const bbCard = (id, title, sub, body) =>
-  `<section class="bbsec" id="bb-${id}"><div class="bbsh"><h3 class="bdisp">${esc(title)}</h3>${sub ? `<span class="muted small">${sub}</span>` : ""}</div>${body}</section>`;
 const bbChip = (k, v, lab, on, sub, why) =>
   `<button class="bbch ${on ? "on" : ""}" data-a="bbSet" data-k="${k}" data-v="${esc(v)}" ${why ? `disabled title="${esc(why)}"` : ""}><b>${lab}</b>${sub ? `<span>${sub}</span>` : ""}</button>`;
 
@@ -34,7 +32,7 @@ function bbPage() {
     .map(([k, l]) => `<button data-a="bbJump" data-v="${k}">${esc(l)}</button>`)
     .join("");
   return `<div class="bbuild"><nav class="bbnav" aria-label="Build sections">${nav}<div class="tiny muted bbsaved">Saved in this browser · changes apply at once</div></nav>
-   <div class="bbmain">${bbIdentity()}${isE ? "" : bbLevel()}${bbChars()}${bbTraits()}${bbCard("bc", "Blessings & Curses", `${ST.bc.length} placed · effects, locations, resistance`, bbSecBody(renderS8()))}${bbNotes()}</div>
+   <div class="bbmain">${bbIdentity()}${isE ? "" : bbLevel()}${bbChars()}${bbTraits()}${bbCard("bc", "Blessings & Curses", `${ST.bc.length} placed · effects, locations, resistance`, bbBC())}${bbNotes()}</div>
    <aside class="bbstats" aria-label="Live stats">${bbStats()}</aside></div>`;
 }
 
@@ -187,18 +185,11 @@ function bbOwned(kind, arr) {
       const w = reqCheck(e),
         ctl = entryControls(kind, i, o, e),
         off = o.on === false;
-      return `<div class="bbrow ${off ? "off" : ""}"><div class="bbrh"><span class="bbrn"><b>${esc(e.n)}</b>${implChip(e)}<span class="tiny muted">${esc(e.b)} · ${esc(e.g)}${e.s ? " · " + esc(e.s) : ""}${o.by ? " · given by " + esc(o.by) : ""}${o.free ? " · free" : ""}</span></span><span class="bbract">${chk(`${kind}.${i}.on`, !off, "On")}${handChk(kind, i, o, e)}<button class="sm" data-a="mvEntry" data-k="${kind}" data-i="${i}" data-d="-1" title="Move up" aria-label="Move ${esc(e.n)} up">↑</button><button class="sm danger" data-a="rmEntry" data-k="${kind}" data-i="${i}" title="Remove ${esc(e.n)}" aria-label="Remove ${esc(e.n)}">✕</button></span></div>
+      return `<div class="bbrow ${off ? "off" : ""}"><div class="bbrh"><span class="bbrn"><b>${esc(e.n)}</b>${implChip(e)}<span class="tiny muted">${esc(e.b)} · ${esc(e.g)}${e.s ? " · " + esc(e.s) : ""}${o.by ? " · given by " + esc(o.by) : ""}${o.free ? " · free" : ""}</span></span><span class="bbract"><label class="bbswl"><span class="bpsw"><input type="checkbox" data-bind="${kind}.${i}.on" ${off ? "" : "checked"} aria-label="${esc(e.n)} on"><span></span></span>On</label>${handChk(kind, i, o, e)}<button class="sm" data-a="mvEntry" data-k="${kind}" data-i="${i}" data-d="-1" title="Move up" aria-label="Move ${esc(e.n)} up">↑</button><button class="sm danger" data-a="rmEntry" data-k="${kind}" data-i="${i}" title="Remove ${esc(e.n)}" aria-label="Remove ${esc(e.n)}">✕</button></span></div>
        <div class="bbmods">${entryModChips(e, o)}</div>${ctl ? `<div class="bbctl">${ctl}</div>` : ""}${w.map(x => `<div class="warnline small">⚠ ${esc(x)}</div>`).join("")}${e.meta ? `<div class="tiny muted">${esc(e.meta)}</div>` : ""}
        <details class="bbtext"><summary>Rule text</summary><div class="entry-text">${esc(((e.d ? e.d + "\n\n" : "") + (e.x || "")).trim() || "(no rule text)")}</div></details></div>`;
     })
     .join("");
-}
-// the picker (the classic one), with Preview: the entry selected in it shows in Live stats as old → new before it is added
-function bbPicker(kind, books, title) {
-  const P = ST.ui["pick_" + kind] || {},
-    on = (ST.ui.bbPrev || "") === kind;
-  return `<details class="bbpick" ${ST.ui["bbPick_" + kind] ? "open" : ""} data-a="bbPickOpen" data-k="${kind}"><summary>+ ${esc(title)}</summary>
-   <div class="bbpickbody">${renderPicker(kind, books)}<div class="bbbtns"><button class="sm ${on ? "primary" : ""}" data-a="bbPrev" data-k="${kind}" aria-pressed="${on}" title="Show what adding the selected entry would change, in Live stats">${on ? "Previewing" : "Preview"} in Live stats</button>${P.sel && BYKEY[P.sel] ? `<span class="small muted">${esc(BYKEY[P.sel].n)}</span>` : ""}</div></div></details>`;
 }
 function bbChars() {
   const adv = bbSecBody(renderS5a());
@@ -348,6 +339,8 @@ function bbStats() {
 
 const BB_ACT = {
   bbJump(el) {
+    (ST.ui.bbOpen = ST.ui.bbOpen || {})[el.dataset.v] = true;
+    commit();
     const t = document.getElementById("bb-" + el.dataset.v);
     if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
   },
@@ -397,6 +390,209 @@ document.addEventListener(
     else if (a === "bbEarly") ST.ui.bbEarly = d.open;
     else if (a === "bbAdv") ST.ui.bbAdv = d.open;
     else return;
+    persist();
+  },
+  true
+);
+
+// ---- v0.7.12: collapsible sections, the entry picker, Blessings & Curses on the body figure
+
+// every Build section folds; the section list opens the one it jumps to. Identity starts open, the rest folded
+const bbOpenOf = id => {
+  const O = ST.ui.bbOpen || {};
+  return id in O ? !!O[id] : id === "id";
+};
+const bbCard = (id, title, sub, body) =>
+  `<details class="bbsec" id="bb-${id}" data-a="bbSec" data-k="${id}" ${bbOpenOf(id) ? "open" : ""}><summary class="bbsh"><h3 class="bdisp">${esc(title)}</h3>${sub ? `<span class="muted small">${sub}</span>` : ""}<span class="bbcar" aria-hidden="true"></span></summary><div class="bbsb">${body}</div></details>`;
+
+// the entry picker: Book, a search, the Group, then the entries as a list; the chosen one shows its modifiers, warnings and
+// rule text with Add and Preview (Live stats shows what adding it changes)
+function bbPicker(kind, books, title) {
+  const P = ST.ui["pick_" + kind] || (ST.ui["pick_" + kind] = { book: books[0], group: "", q: "", sel: "" });
+  if (!books.includes(P.book)) P.book = books[0];
+  const un = anySecOf(ST),
+    locked = e => !P.showLocked && !!lockReason(ST, e, un);
+  const groups = groupsOf(P.book).filter(
+    id => P.showLocked || E.some(e => e.b === P.book && e.g + (e.s ? " · " + e.s : "") === id && !genLock(ST, e))
+  );
+  if (!groups.includes(P.group)) P.group = groups[0] || "";
+  const q = (P.q || "").toLowerCase();
+  const all = E.filter(
+    e =>
+      e.b === P.book &&
+      (q ? (e.n + " " + (e.x || "")).toLowerCase().includes(q) : e.g + (e.s ? " · " + e.s : "") === P.group)
+  );
+  const list = all.filter(e => !locked(e)).slice(0, 200),
+    hidden = all.length - all.filter(e => !locked(e)).length;
+  if (!list.some(e => e.key === P.sel)) P.sel = list[0] ? list[0].key : "";
+  const e = BYKEY[P.sel],
+    prev = (ST.ui.bbPrev || "") === kind;
+  const BL = {
+    Body: "Body",
+    Soul: "Soul",
+    Physical: "Physical",
+    Magic: "Magic",
+    BCTrait: "Blessing & Curse",
+    Item: "Items"
+  };
+  const owned = new Set((kind === "chars" ? ST.chars : ST.traits).map(o => o.key));
+  let body = `<div class="bbpk">${books.length > 1 ? `<span class="bseg">${books.map(b => `<button class="${P.book === b ? "on" : ""}" data-a="bbPk" data-k="${kind}" data-f="book" data-v="${b}">${esc(BL[b] || b)}</button>`).join("")}</span>` : ""}
+    <input class="bbpkq" data-bind="ui.pick_${kind}.q" value="${esc(P.q || "")}" placeholder="Search names and rule text" aria-label="Search">
+    ${q ? `<button class="sm" data-a="bbPk" data-k="${kind}" data-f="q" data-v="">Clear</button>` : sel(`ui.pick_${kind}.group`, groups, P.group, 'aria-label="Group" class="bbpkg"')}</div>
+   <div class="bbpkl" role="listbox" aria-label="Entries">${
+     list
+       .map(
+         x =>
+           `<button class="bbpki ${x.key === P.sel ? "on" : ""}" data-a="bbPk" data-k="${kind}" data-f="sel" data-v="${esc(x.key)}" role="option" aria-selected="${x.key === P.sel}"><b>${esc(x.n)}</b>${owned.has(x.key) ? '<span class="bptag on">owned</span>' : ""}<span class="tiny muted">${esc((entrySummary(x) || x.g || "").slice(0, 90))}</span></button>`
+       )
+       .join("") || `<div class="small muted">Nothing matches.</div>`
+   }</div><div class="tiny muted">${list.length} entr${list.length === 1 ? "y" : "ies"}${hidden ? ` · ${hidden} locked` : ""} ${books.some(b => b === "Body" || b === "Soul") ? chk(`ui.pick_${kind}.showLocked`, P.showLocked, "show locked") : ""}</div>`;
+  if (e) {
+    const fake = { tier: 0, tier2: 0, v: e.v ? e.v[1] : 0, k: {}, c: {} };
+    const w = reqCheck(e);
+    const lim =
+      e.max && kind === "chars"
+        ? ST.chars.filter(
+            o => BYKEY[o.key] && BYKEY[o.key].g === e.g && BYKEY[o.key].s === e.s && BYKEY[o.key].b === e.b
+          ).length
+        : 0;
+    body += `<div class="bbpkd"><div class="bbpkdh"><b>${esc(e.n)}</b>${implChip(e)}<span class="muted small">${esc(e.g)}${e.s ? " · " + esc(e.s) : ""}${e.max ? ` · max ${e.max} (${lim} taken)` : ""}</span></div>
+     <div class="bbmods">${entryModChips(e, fake)}</div>${boostsFor(ST, e)
+       .map(([sx, tx]) => `<div class="small boostnote">★ <b>${esc(boostLabel(sx))}:</b> ${esc(tx)}</div>`)
+       .join(
+         ""
+       )}${w.map(x => `<div class="warnline small">⚠ ${esc(x)}</div>`).join("")}${e.max && lim >= e.max ? `<div class="warnline small">⚠ Group limit reached (${e.max})</div>` : ""}
+     <details class="bbtext"><summary>Rule text</summary><div class="entry-text">${esc(((e.d ? e.d + "\n\n" : "") + (e.x || "")).trim() || "(no rule text)")}</div>${e.note ? `<div class="note">${esc(e.note)}</div>` : ""}</details>
+     <div class="bbbtns"><button class="primary" data-a="addEntry" data-k="${kind}">Add ${esc(e.n)}</button><button class="sm ${prev ? "primary" : ""}" data-a="bbPrev" data-k="${kind}" aria-pressed="${prev}">${prev ? "Previewing" : "Preview"} in Live stats</button></div></div>`;
+  }
+  return `<details class="bbpick" ${ST.ui["bbPick_" + kind] ? "open" : ""} data-a="bbPickOpen" data-k="${kind}"><summary>+ ${esc(title)}</summary><div class="bbpickbody">${body}</div></details>`;
+}
+
+// ---- Blessings & Curses: what to place and how strong, where on the body (the figure: tap a part, pick the location), then
+// each placed one as a row
+const BC_ON = {
+  "Head": ["Head"],
+  "Left Arm": ["Upper Arm", "Lower Arm"],
+  "Right Arm": ["Upper Arm", "Lower Arm"],
+  "Main Body": ["Shoulders", "Chest", "Breast", "Stomach", "Hips", "Ass", "Pussy", "Cock", "Balls"],
+  "Left Leg": ["Upper Leg", "Lower Leg"],
+  "Right Leg": ["Upper Leg", "Lower Leg"]
+};
+function bbBC() {
+  const P = ST.ui.pick_bc || (ST.ui.pick_bc = { kind: "Curse", sel: "", str: 50, loc: "Stomach" });
+  const list = E.filter(e => e.b === P.kind);
+  if (!list.some(e => e.key === P.sel)) P.sel = list[0] ? list[0].key : "";
+  const e = BYKEY[P.sel];
+  const curse = P.kind === "Curse";
+  const locMod = (BC_LOCS.find(x => x[0] === P.loc) || [0, 0])[1];
+  const partOf = l => Object.keys(BC_ON).find(n => BC_ON[n].includes(l));
+  const open = ST.ui.bbBcPart || "";
+  const here = l => ST.bc.filter(o => o.loc === l && BYKEY[o.key]);
+  const pane =
+    open && BC_ON[open]
+      ? `<div class="bpcov" role="dialog" aria-label="Locations on the ${esc(open)}"><div class="bpcovh"><b>${esc(open)}</b><span class="muted small">pick the location</span><button class="bpx2c" data-a="bbBcPart" data-p="" aria-label="Close">✕</button></div>${BC_ON[
+          open
+        ]
+          .filter(l => BC_LOCS.some(x => x[0] === l))
+          .map(l => {
+            const m = (BC_LOCS.find(x => x[0] === l) || [0, 0])[1];
+            const H = here(l);
+            return `<button class="bpcovo ${P.loc === l ? "on" : ""}" data-a="bbBcLoc" data-v="${esc(l)}"><b>${esc(l)}</b><span>${curse ? "Resistance " + sgn(m) : ""}${H.length ? (curse ? " · " : "") + H.map(o => BYKEY[o.key].b + ": " + BYKEY[o.key].n).join(", ") : ""}${isCovered(l) ? " · covered" : ""}</span></button>`;
+          })
+          .join("")}</div>`
+      : "";
+  const fig = bpFigure(
+    ST,
+    C,
+    C.parts.map(p => p.n).filter(n => BC_ON[n]),
+    {
+      box: n => ({ on: partOf(P.loc) === n, attrs: `data-a="bbBcPart" data-p="${esc(n)}"` }),
+      after: pane
+    }
+  );
+  let h = `<div class="bbbcadd"><div class="bbchips">${["Curse", "Blessing"].map(k => `<button class="bbch ${P.kind === k ? "on" : ""}" data-a="bbBcSet" data-k="kind" data-v="${k}"><b>${k === "Curse" ? "Lewd Curse" : "Chaste Blessing"}</b></button>`).join("")}</div>
+   <div class="bbfields"><label>${curse ? "Curse" : "Blessing"} ${sel(
+     "ui.pick_bc.sel",
+     list.map(x => [x.key, x.n]),
+     P.sel
+   )}</label><label>Strength ${P.kind === "Blessing" ? sel("ui.pick_bc.str", BLESS_TIERS, P.str) : num("ui.pick_bc.str", P.str, "", "min=0 max=200")}</label>${P.kind === "Blessing" && TABS.some(t => regRule(t, "generousSplit")) ? `<label>Generous Split ${sel("ui.pick_bc.sel2", [["", "— no second Blessing —"]].concat(list.filter(x => x.key !== P.sel).map(x => [x.key, x.n])), P.sel2 || "")}</label>` : ""}</div>
+   <div class="bblbl">Where <span class="muted">· tap a body part, then the location</span></div>${fig}
+   <div class="bpaimnow small">Placing on <b>${esc(P.loc)}</b>${curse ? ` · Resistance ${sgn(locMod)}` : ""}${
+     here(P.loc).length
+       ? ` · already there: ${esc(
+           here(P.loc)
+             .map(o => BYKEY[o.key].n)
+             .join(", ")
+         )}`
+       : ""
+   }</div>
+   ${e ? `<div class="small muted">${e.act ? "Activation: " + esc(e.act) + " · " : ""}${e.trait ? "Trait: <b>" + esc(e.trait) + "</b> · " : ""}${e.counter ? "Counterpart: " + esc(e.counter) : ""}</div><details class="bbtext"><summary>Rule text</summary><div class="entry-text">${esc(e.x || "")}</div></details>` : ""}
+   <div class="bbbtns"><button class="primary" data-a="addBC">Place ${e ? esc(e.n) : ""} on ${esc(P.loc)}</button>${curse ? `<button class="sm" data-a="addFavored">Add to Favored Curses</button>` : ""}</div>
+   <div class="tiny muted">${curse ? "Resist a Curse: Resistance ≥ Curse Strength, with the location's modifier." : "Blessings raise the EP needed for future levels by their Strength."}</div></div>`;
+  // placed
+  h += `<div class="bblbl">Placed · ${ST.bc.length}</div>${
+    ST.bc
+      .map((o, i) => {
+        const x = BYKEY[o.key];
+        if (!x) return "";
+        const lm = (BC_LOCS.find(y => y[0] === o.loc) || [0, 0])[1];
+        return `<div class="bbrow ${o.dis ? "off" : ""}"><div class="bbrh"><span class="bbrn"><b>${esc(x.n)}</b>${implChip(x)}<span class="tiny muted">${x.b === "Curse" ? "Lewd Curse" : "Chaste Blessing"}${x.trait ? " · Trait: " + esc(x.trait) : ""}${x.counter ? " · Counterpart: " + esc(x.counter) : ""}</span></span><span class="bbract"><button class="sm" data-a="resistCurse" data-i="${i}">${x.b === "Curse" ? "Resist" : "Resist a curse here"}</button><span class="bbswl"><span class="bpsw"><input type="checkbox" data-a="bbBcDis" data-ev="change" data-i="${i}" ${o.dis ? "" : "checked"} aria-label="Active"><span></span></span>Active</span>${handChk("bc", i, o, x)}<button class="sm danger" data-a="rmEntry" data-k="bc" data-i="${i}" aria-label="Remove ${esc(x.n)}">✕</button></span></div>
+         <div class="bbfields bbf3"><label>Location ${sel(
+           `bc.${i}.loc`,
+           BC_LOCS.map(y => y[0]),
+           o.loc
+         )}</label><label>Strength ${num(`bc.${i}.str`, o.str, "s")}</label>${x.b === "Blessing" ? `<label>Current ${num(`bc.${i}.temp`, o.temp ?? o.str, "s")}</label>` : `<label>Resistance <input value="${sgn(lm)}" disabled></label>`}</div>
+         ${isCovered(o.loc) ? '<div class="tiny muted">Hidden by clothing</div>' : ""}${x.act ? `<div class="small"><b>Activation:</b> ${esc(x.act)}</div>` : ""}${bcRowHTML(i, o, x)}
+         <div class="bbmods">${entryModChips(x, o)}</div>${entryControls("bc", i, o, x) ? `<div class="bbctl">${entryControls("bc", i, o, x)}</div>` : ""}
+         <details class="bbtext"><summary>Effects</summary><div class="entry-text">${esc(x.x || "")}</div></details></div>`;
+      })
+      .join("") || `<div class="small muted">No Blessings or Curses.</div>`
+  }
+   <div class="bblbl">Favored Curses · wish-list</div><textarea data-bind="favored" rows="3" placeholder="One per line: curses you'd like your character to be afflicted with">${esc(ST.favored)}</textarea>`;
+  return h;
+}
+
+Object.assign(ACT, {
+  // picker: book, search cleared, entry chosen
+  bbPk(el) {
+    const P = ST.ui["pick_" + el.dataset.k];
+    if (!P) return;
+    const f = el.dataset.f;
+    if (!/^(book|q|sel)$/.test(f)) return;
+    P[f] = el.dataset.v;
+    commit();
+  },
+  bbBcSet(el) {
+    const P = ST.ui.pick_bc;
+    if (!P || el.dataset.k !== "kind") return;
+    P.kind = el.dataset.v === "Blessing" ? "Blessing" : "Curse";
+    commit();
+  },
+  // the figure on Blessings & Curses: a part opens its locations (again, or ✕: close)
+  bbBcPart(el) {
+    const p = el.dataset.p || "";
+    ST.ui.bbBcPart = ST.ui.bbBcPart === p ? "" : p;
+    commit();
+  },
+  bbBcDis(el) {
+    const o = ST.bc[+el.dataset.i];
+    if (!o) return;
+    o.dis = !el.checked;
+    commit();
+  },
+  bbBcLoc(el) {
+    (ST.ui.pick_bc = ST.ui.pick_bc || {}).loc = el.dataset.v;
+    ST.ui.bbBcPart = "";
+    commit();
+  }
+});
+// a Build section remembers whether it is open
+document.addEventListener(
+  "toggle",
+  ev => {
+    const d = ev.target;
+    if (!(d instanceof HTMLDetailsElement) || d.dataset.a !== "bbSec") return;
+    (ST.ui.bbOpen = ST.ui.bbOpen || {})[d.dataset.k] = d.open;
     persist();
   },
   true

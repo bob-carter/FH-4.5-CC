@@ -25,7 +25,7 @@ Several Details tabs and composer fields reuse the classic cards' own controls i
 ## Not yet rebuilt (outside the Play columns)
 
 - **Encounter & positions** (Positions in the top bar) is still the classic panel.
-- **The Sheet page:** Build is rebuilt from the mockup (v0.7.6.0). Gear, Body & Pleasure, Rolls & log and Text sheet are still the classic sections; the mockup's Gear page is to come. On Build, the Characteristic and Trait pickers and their per-entry options (tiers, values, choices) are the classic controls placed in the new rows; Blessings & Curses is the classic table inside the new section.
+- **The Sheet page:** Build is rebuilt from the mockup (v0.7.6.0). Gear, Body & Pleasure, Rolls & log and Text sheet are still the classic sections; the mockup's Gear page is to come. Gear is rebuilt (v0.7.8.0, cleaner item and clothing details in v0.7.12.0). On Build, sections fold, the picker and Blessings & Curses are rebuilt (curses are placed on the body figure); each entry's own options (tiers, values, choices) and the Modifications panel are still the classic controls.
 - **Paste** has no preview yet.
 - **Copies** of characters played on another sheet aren't locked against edits.
 - **Auto-react** takes the first contest each time and then accepts. It never offers Damage Negation, Block or Holds.

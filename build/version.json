@@ -1,7 +1,21 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.11.0",
+  "version": "0.7.12.0",
   "changelog": [
+    {
+      "v": "0.7.12.0",
+      "date": "2026-11-19",
+      "notes": [
+        "Body figure (beta): a Bound part is shaded dull orange, a part being Violated (a Penetrated hole on it) dull purple, a part at 0 HP dull red.",
+        "Aiming at clothing and Armor goes through the figure: tap a part and a pane lists the part itself (with its HP) and each section covering it with its outermost piece and CD; on a fully armored part, the Armor sections (CD and Damage Negation). Picking one aims there. The Aim at row now only offers an item they carry; Dress Malfunction picks clothing the same way. The Roll button and an Aiming at line name the choice.",
+        "React: a character who answered rolls against them sees what came of it (It landed / You avoided it, with what it did) until they dismiss it.",
+        "Build: every section folds (Identity starts open; the section list opens the one it jumps to). The entry picker is a search, the Book and Group, and the entries as a list; the chosen one shows its modifiers, warnings and rule text with Add and Preview. On / off is a switch.",
+        "Blessings & Curses rebuilt: Lewd Curse or Chaste Blessing, which one and its Strength, then where: tap a body part on the figure and pick the location (with its Resistance modifier, what is already there and whether it is covered), then Place. Each placed one is a row with Resist, an Active switch, location, Strength and its effects.",
+        "Play: a Curse roll has Add a curse ▸, which opens Blessings & Curses on the target with Curse chosen.",
+        "Gear: an item opens to its label, quantity, OD, where it is held, switches (only in this state, no point cost, by hand), its own controls, modifiers, rule text and modifications, without repeating the line's name, Equip, Use, Drop and remove. A clothing piece opens to its name, layer, weight, switches (worn, displaced, state, no cost), each part's CD with a displaced switch, a hit, and modifications.",
+        "Same fields and actions as before; no rule changes."
+      ]
+    },
     {
       "v": "0.7.11.0",
       "date": "2026-11-19",

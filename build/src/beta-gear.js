@@ -64,7 +64,7 @@ function bgItemRow(o, i) {
       : "",
     `<button class="sm danger" data-a="rmEntry" data-k="items" data-i="${i}" aria-label="Remove ${esc(itemName(o))}">✕</button>`
   ].join("");
-  return `<details class="bgrow ${o.dropped ? "off" : ""}" data-a="bgOpen" data-k="i:${esc(o.id || i)}" ${open ? "open" : ""}><summary><span class="bgn"><b>${esc(itemName(o))}</b>${implChip(e, 1)}<span class="tiny muted">${itemName(o) !== e.n ? esc(e.n) + " · " : ""}${esc(e.g)}${e.s ? " · " + esc(e.s) : ""}</span></span><span class="bgtags"><span class="bptag ${o.eq && !o.dropped ? "on" : ""}">${esc(where)}</span>${q > 1 ? `<span class="bptag">×${q}</span>` : ""}<span class="bptag">W ${ip.w * q}</span>${ip.od ? `<span class="bptag">OD ${o.od ?? ip.od}/${ip.od}</span>` : ""}${ip.dn ? `<span class="bptag">DN d${ip.dn}</span>` : ""}</span><span class="bgq">${quick}</span></summary><div class="bgbody">${itemCardHTML(o, i)}</div></details>`;
+  return `<details class="bgrow ${o.dropped ? "off" : ""}" data-a="bgOpen" data-k="i:${esc(o.id || i)}" ${open ? "open" : ""}><summary><span class="bgn"><b>${esc(itemName(o))}</b>${implChip(e, 1)}<span class="tiny muted">${itemName(o) !== e.n ? esc(e.n) + " · " : ""}${esc(e.g)}${e.s ? " · " + esc(e.s) : ""}</span></span><span class="bgtags"><span class="bptag ${o.eq && !o.dropped ? "on" : ""}">${esc(where)}</span>${q > 1 ? `<span class="bptag">×${q}</span>` : ""}<span class="bptag">W ${ip.w * q}</span>${ip.od ? `<span class="bptag">OD ${o.od ?? ip.od}/${ip.od}</span>` : ""}${ip.dn ? `<span class="bptag">DN d${ip.dn}</span>` : ""}</span><span class="bgq">${quick}</span></summary><div class="bgbody">${bgItemDetail(o, i)}</div></details>`;
 }
 
 // ---- Clothing & Armor: what covers each body part, then each piece
@@ -131,7 +131,7 @@ function bgClothRow(c, i) {
     `<button class="sm danger" data-a="rmCloth" data-i="${i}" aria-label="Remove ${esc(c.name)}">✕</button>`
   ].join("");
   const pct = mx ? Math.round((cu / mx) * 100) : 0;
-  return `<details class="bgrow ${c.eq === false ? "off" : ""}" data-a="bgOpen" data-k="c:${esc(c.id || i)}" ${open ? "open" : ""}><summary><span class="bgn"><b>${esc(c.name)}</b><span class="tiny muted">${esc(c.layer)} · ${esc(Object.keys(c.parts).join(", "))}</span></span><span class="bgtags"><span class="bptag ${c.eq !== false ? "on" : ""}">${c.eq === false ? "not worn" : "worn"}</span><span class="bptag">CD ${cu}/${mx}</span>${disp ? `<span class="bptag warn">displaced</span>` : ""}<span class="bphp bgcd"><i style="width:${pct}%"></i></span></span><span class="bgq">${quick}</span></summary><div class="bgbody">${clothCardHTML(c, i)}</div></details>`;
+  return `<details class="bgrow ${c.eq === false ? "off" : ""}" data-a="bgOpen" data-k="c:${esc(c.id || i)}" ${open ? "open" : ""}><summary><span class="bgn"><b>${esc(c.name)}</b><span class="tiny muted">${esc(c.layer)} · ${esc(Object.keys(c.parts).join(", "))}</span></span><span class="bgtags"><span class="bptag ${c.eq !== false ? "on" : ""}">${c.eq === false ? "not worn" : "worn"}</span><span class="bptag">CD ${cu}/${mx}</span>${disp ? `<span class="bptag warn">displaced</span>` : ""}<span class="bphp bgcd"><i style="width:${pct}%"></i></span></span><span class="bgq">${quick}</span></summary><div class="bgbody">${bgClothDetail(c, i)}</div></details>`;
 }
 
 const BG_ACT = {
@@ -163,3 +163,76 @@ document.addEventListener(
   },
   true
 );
+
+// ---- v0.7.12: the details an item or piece opens to, without what its line already has (name, Equip, Use, Drop, remove)
+const bgSw = (bind, on, lab, title) =>
+  `<label class="bbswl" ${title ? `title="${esc(title)}"` : ""}><span class="bpsw"><input type="checkbox" data-bind="${bind}" ${on ? "checked" : ""}><span></span></span>${esc(lab)}</label>`;
+function bgItemDetail(o, i) {
+  const e = BYKEY[o.key];
+  if (!e) return "";
+  normMods(o);
+  const ip = itemProps(e, o),
+    q = o.qty || 1;
+  const where =
+    o.eq && !o.dropped && !o.stored && ip.held
+      ? (() => {
+          const L = heldPicker(ST, o, C);
+          return L.length
+            ? `<label>Held in ${sel(`items.${i}.slot`, L, o.slot || L[0][0])}</label>`
+            : `<label>Held in <span class="warnline small">no free limb</span></label>`;
+        })()
+      : o.eq && !o.dropped && ip.ins
+        ? `<label>Inserted in ${sel(`items.${i}.slot`, ["Pussy", "Ass", "Oral"], o.slot || "Pussy")}</label>`
+        : "";
+  const flags = [
+    hasHenshin(ST) ? bgSw(`items.${i}.formOnly`, o.formOnly, "Only in this state") : "",
+    regRule(ST, "mechSuit") ? bgSw(`items.${i}.mechOnly`, o.mechOnly, "Only in this Mech Mode") : "",
+    bgSw(`items.${i}.noCost`, o.noCost, "No point cost", "Doesn't count against the creation budget"),
+    handChk("items", i, o, e)
+  ].join("");
+  const extra = [
+    o.stored ? storedHTML(o, i) : "",
+    itemRec(e).mode ? sonControls(i, o) : "",
+    itemUIHTML(o, i),
+    gemCtl(o) || "",
+    entryControls("items", i, o, e)
+  ]
+    .filter(x => x && x.replace(/<[^>]+>|\s/g, ""))
+    .join("");
+  return `<div class="bgd"><div class="bbfields bbf3"><label>Label ${txt(`items.${i}.label`, o.label, 'placeholder="e.g. Longsword"')}</label><label>Quantity ${num(`items.${i}.qty`, q, "s", "min=1")}</label>${ip.od ? `<label>OD ${num(`items.${i}.od`, o.od ?? ip.od, "s")} <span class="tiny muted">of ${ip.od}</span></label>` : ""}${where}</div>
+   <div class="bgflags">${flags}<span class="tiny muted">${ip.held ? "Held" : ip.ins ? "Insertable" : "Wearable"} · weight ${ip.w * q}${ip.dn ? " · Damage Negation d" + ip.dn : ""}</span></div>
+   ${extra ? `<div class="bgx">${extra}</div>` : ""}
+   <div class="bbmods">${entryModChips(e, o)}</div><div class="small">${esc(entrySummary(e))}</div>
+   <details class="bbtext"><summary>Rule text</summary><div class="entry-text">${esc(((e.d ? e.d + "\n\n" : "") + (e.x || "")).trim())}</div>${e.note ? `<div class="note">${esc(e.note)}</div>` : ""}</details>
+   ${modPanel("items", i, o, false)}</div>`;
+}
+function bgClothDetail(c, i) {
+  normMods(c);
+  const w = modWeight(c, c.w || 0, true);
+  const armor = c.layer === "Armor";
+  const rows = Object.keys(c.parts)
+    .map(p => {
+      const st = partStatus(ST, c, p);
+      return `<div class="bgcp"><span class="bgcpn">${esc(p)}<span class="tiny ${st === "outermost" ? "pos" : st === "displaced" ? "warnline" : "muted"}">${esc(st)}</span></span><span class="bgcpv">${num(`clothes.${i}.parts.${p}.cd`, effCd(c, p), "xs", `min="0" max="${effMax(c, p)}" aria-label="${esc(p)} CD"`)}<span class="muted">/${effMax(c, p)}</span></span>${armor ? "" : `<label class="bbswl" title="Pulled aside: keeps its CD but stops covering"><span class="bpsw"><input type="checkbox" data-bind="clothes.${i}.parts.${p}.disp" ${c.parts[p].disp ? "checked" : ""} aria-label="${esc(p)} displaced"><span></span></span>displaced</label>`}</div>`;
+    })
+    .join("");
+  const acc = accessibleParts(ST, c);
+  const flags = [
+    bgSw(`clothes.${i}.eq`, c.eq !== false, "Worn"),
+    hasHenshin(ST) ? bgSw(`clothes.${i}.formOnly`, c.formOnly, "Only in this state") : "",
+    regRule(ST, "mechSuit") && armor && !ST.simpleCloth
+      ? bgSw(`clothes.${i}.integ`, !!c.integ, "Integrated (Full Mech only)")
+      : "",
+    regRule(ST, "mechSuit") && !c.integ ? bgSw(`clothes.${i}.mechOnly`, c.mechOnly, "Only in this Mech Mode") : "",
+    bgSw(`clothes.${i}.noCost`, c.noCost, "No point cost"),
+    armor
+      ? ""
+      : `<label class="bbswl" title="Dress Malfunction: pulled aside. Keeps its CD but stops covering, exposing what is under it."><span class="bpsw"><input type="checkbox" data-a="dispAll" data-ev="change" data-i="${i}" ${Object.values(c.parts).length && Object.values(c.parts).every(x => x.disp) ? "checked" : ""}><span></span></span>Displaced (whole piece)</label>`
+  ].join("");
+  return `<div class="bgd"><div class="bbfields bbf3"><label>Name ${txt(`clothes.${i}.name`, c.name)}</label><label>Layer ${sel(`clothes.${i}.layer`, ["Underwear", "Outerwear", "Overwear", "Armor"], c.layer)}</label><label>Weight ${clothWSel(c, i)}${w !== (c.w || 0) ? ` <span class="tiny muted">→ ${w} with modifications</span>` : ""}</label></div>
+   <div class="bgflags">${flags}</div>
+   <div class="bblbl">CD by part</div><div class="bgcps">${rows}</div>
+   <div class="bgflags"><span class="small">A hit</span>${acc.length ? sel("", acc, acc[0], `id="cdPart-${i}" style="width:auto" aria-label="Part hit"`) : `<span class="muted small">nothing reachable</span>`}<input type="number" class="n s" id="cdAmt-${i}" placeholder="damage" aria-label="Damage"><button class="sm" data-a="clothDmg" data-i="${i}">Apply</button></div>
+   ${clothStoreUI(ST, c, i)}${c.desc ? `<div class="tiny muted">${esc(c.desc)}</div>` : ""}
+   ${modPanel("clothes", i, c, true)}</div>`;
+}

@@ -181,7 +181,8 @@ function bpWhere(p) {
 function bpReact(s, T) {
   const L = s.incoming || [],
     P = s.prompts || [];
-  if (!L.length && !P.length) return "";
+  const ans = bpAnswers(s);
+  if (!L.length && !P.length) return ans ? `<section class="bsec bpreact">${ans}</section>` : "";
   let tell = "";
   if (T.mode === "gm" && tblPlayer(s) && T.ask && L.length)
     tell = `<div class="bask">Ask ${esc(tblPlayer(s))} how ${esc(tabName(s))} reacts, then click their choice. <button class="sm" data-a="bAskCopy">Copy the question</button></div>`;
@@ -223,9 +224,27 @@ function bpReact(s, T) {
     p =>
       `<div class="bpcard bpprompt prompt"><div class="bplbl warn">${esc(p.title)}</div><div class="small">${esc(p.text)}${p.sent ? ` <span class="muted">Sent in state ${p.sent | 0}.</span>` : ""}</div><div class="bpbtns">${p.btns.map((b, k) => `<button class="sm ${b.cls || ""}" data-a="promptBtn" data-id="${p.id}" data-i="${k}">${esc(b.label)}</button>`).join("")}<button class="sm" data-a="promptDismiss" data-id="${p.id}">Dismiss</button></div></div>`
   ).join("");
-  return `<section class="bsec bpreact incoming" data-j="inc"><div class="bsh">React <span class="bcount">${L.length + P.length}</span>${auto}</div>${tell}${cards}${prompts}</section>`;
+  return `<section class="bsec bpreact incoming" data-j="inc"><div class="bsh">React <span class="bcount">${L.length + P.length}</span>${auto}</div>${tell}${ans}${cards}${prompts}</section>`;
 }
 
+// what this character's answers to rolls against them did: the newest answers not yet dismissed (from their own log)
+const BP_ANS_RE =
+  /^(Accepted|Negated|Failed to contest|Dodged|Contested|Defended against|Parried|Evaded|Interrupted)\b/;
+function bpAnswers(s) {
+  const seen = s.ui.bpAnsSeen || 0;
+  const L = (s.log || [])
+    .slice(0, 25)
+    .filter(l => (l.t || 0) > seen && BP_ANS_RE.test(l.title || ""))
+    .slice(0, 3);
+  if (!L.length) return "";
+  return `<div class="bpans">${L.map(l => {
+    const landed = /^(Accepted|Failed to contest)/.test(l.title);
+    const plain = blPlain(l) || l.body || "";
+    return `<div class="bpres ${landed ? "miss" : "hit"}"><span class="bpdot"></span><span><b>${landed ? "It landed" : "You avoided it"}</b> · ${esc(l.title)}${plain ? `<br><span class="small">${esc(plain)}</span>` : ""}</span></div>`;
+  }).join(
+    ""
+  )}<button class="sm bpansx" data-a="bpAnsSeen" data-t="${L[0].t || 0}" title="Hide these results">Dismiss</button></div>`;
+}
 // ---- Act. Act / React splits the chips: Act holds the offensive and neutral actions (each coloured by the roll it makes, with
 // its die), React the reaction rolls a character can make on their own (Evasion, Barrier, Escape, Struggle…; answering a roll
 // made against them happens in the React cards above)
@@ -354,11 +373,13 @@ function bpCompose(s, open, spells, specials, reac) {
   const tName =
     T.length === 1
       ? tabName(T[0]) +
-        (R.vsPart && !["LEW", "VIO"].includes(R.type)
-          ? "'s " + R.vsPart
-          : R.type === "LEW" || R.type === "VIO"
-            ? " · " + (ZONENAME[R.vsZone || "P"] || "")
-            : "")
+        (R.vsAim === "cloth" && R.vsClothPart && !["LEW", "VIO"].includes(R.type)
+          ? "'s " + R.vsClothPart + " clothing"
+          : R.vsPart && !["LEW", "VIO"].includes(R.type)
+            ? "'s " + R.vsPart
+            : R.type === "LEW" || R.type === "VIO"
+              ? " · " + (ZONENAME[R.vsZone || "P"] || "")
+              : "")
       : T.length > 1
         ? T.length + " targets"
         : "";
@@ -372,7 +393,7 @@ function bpCompose(s, open, spells, specials, reac) {
      S2_PARTS.noRoll
        ? `<button class="bpfire" data-a="rollCombat" title="No roll needed: spends the cost and applies the effect">Cast ${esc(lab.replace(/ \(.*\)$/, ""))}${tName ? " → " + esc(tName) : ""}</button>`
        : `<button class="bpfire" data-a="rollCombat">Roll ${esc(lab.replace(/ \(.*\)$/, ""))}${ovr ? " " + ovr : ""}${tName ? " → " + esc(tName) : ""}</button>`
-   }${S2_PARTS.vigil ? `<div class="bpbtns" style="margin-top:6px">${S2_PARTS.vigil}</div>` : ""}${bpResult(s, "c")}`;
+   }${R.type === "CUR" ? `<div class="bpbtns" style="margin-top:6px"><button class="sm" data-a="bpAddCurse" title="Open Blessings & Curses on ${esc(T.length === 1 ? tabName(T[0]) : tabName(s))}'s Build page to place the Curse">Add a curse${T.length === 1 ? " to " + esc(tabName(T[0])) : ""} ▸</button></div>` : ""}${S2_PARTS.vigil ? `<div class="bpbtns" style="margin-top:6px">${S2_PARTS.vigil}</div>` : ""}${bpResult(s, "c")}`;
   h += step("▸", "Roll", roll);
   return `<div class="bpcomp" style="--rkc:${bpRkVar(R.type)}">${h}</div>`;
 }
@@ -613,59 +634,121 @@ function bpTargets(s) {
     }
     return h;
   }
-  // aim at their body, their clothing or an item they carry
+  // aim: their body (the figure) or an item they carry. Clothing and Armor are aimed through the figure: tapping a part opens
+  // a pane with what covers it (each section with its outermost piece and CD); picking one aims there
   const ci = canAimCloth(),
     ii = canAimItem(t),
     dress = isDressRoll();
-  const aims = dress
-    ? [["cloth", "Their clothing (pull aside)"]]
-    : [["body", "Their body"]].concat(
-        ci ? [["cloth", "Their clothing"]] : [],
-        ii ? [["item", "An item they carry"]] : []
-      );
-  if (!aims.some(a => a[0] === R.vsAim)) R.vsAim = aims[0][0];
-  if (aims.length > 1) h += bpRow("Aim at", aims.map(([v, l]) => opt("vsAim", v, l, R.vsAim === v)).join(""));
+  const aims = [["body", dress ? "Their clothing" : "Their body"]].concat(
+    ii && !dress ? [["item", "An item they carry"]] : []
+  );
+  if (R.vsAim === "item" && !ii) R.vsAim = "body";
+  if (dress) R.vsAim = "cloth";
+  else if (R.vsAim === "cloth" && !ci) R.vsAim = "body";
+  const curAim = R.vsAim === "item" ? "item" : "body";
+  if (aims.length > 1) h += bpRow("Aim at", aims.map(([v, l]) => opt("vsAim", v, l, curAim === v)).join(""));
   if (R.vsAim === "item") return h + `<div class="bpx">${itemAimControls(t)}</div>`;
-  if (R.vsAim === "cloth") {
-    const parts = clothTargetParts(t);
-    if (!parts.includes(R.vsClothPart)) R.vsClothPart = parts[0] || "";
-    h += bpRow(
-      "Clothing on",
-      parts.length
-        ? parts.map(p => opt("vsClothPart", p, esc(clothPartLabel(t, p)), R.vsClothPart === p)).join("")
-        : `<span class="small muted">Nothing is covered.</span>`
-    );
-    if (parts.length && !t.simpleCloth && dress) h += tg("roll.vsWhole", R.vsWhole, "Whole piece");
-    return h + clothAimNote(t);
-  }
   // their body parts: HP, Bound, Armored, the aim penalty
   const P = tC.parts.map(p => p.n);
   if (R.type === "GRA" && hasHair(t)) P.push("Hair");
   // a Grapple can't take the Main Body (when there is anything else): greyed with the reason
   const noMain = graRollNow() && P.length > 1;
+  // the part being aimed at (with clothing, the part its section is on)
+  const clothOn = R.vsAim === "cloth" ? Object.keys(BP_CLOTH).find(n => BP_CLOTH[n].includes(R.vsClothPart)) : "";
+  const onPart = clothOn || R.vsPart;
+  // keep the Armor piece valid for a fully armored part
+  const ap = armorRollNow() && armorTarget(t, R.vsPart, R.vsArmor);
+  if (ap) R.vsArmor = ap;
   h +=
-    (aims.length > 1 ? "" : `<div class="bplbl">Their body</div>`) +
+    `<div class="bplbl">${dress ? "Their clothing: tap a body part" : "Their body: tap a part"}</div>` +
     bpFigure(t, tC, P, {
       box: n => ({
-        on: R.vsPart === n,
-        attrs: `data-a="bpSet" data-k="vsPart" data-v="${esc(n)}"`,
+        on: onPart === n,
+        attrs: `data-a="bpAimPart" data-p="${esc(n)}"`,
         why: noMain && n === "Main Body" ? "A Grapple can't take the Main Body" : ""
-      })
+      }),
+      after: bpCoverPane(t, tC, s, ci, dress)
     });
-  // a fully armored part: which Armor piece the Attack lands on
-  const ap = armorRollNow() && armorTarget(t, R.vsPart, R.vsArmor);
-  if (ap) {
-    R.vsArmor = ap;
-    h += `<div class="bpx"><div><label>Armor piece hit</label>${sel(
-      "roll.vsArmor",
-      ARMOR_COVER[R.vsPart].map(cp => [
-        cp,
-        cp + " (" + armorAt(t, cp).name + ", " + effCd(armorAt(t, cp), cp) + " CD)"
-      ]),
-      ap
-    )}</div></div>`;
-  }
+  // what is aimed at now
+  const tgtTxt =
+    R.vsAim === "cloth"
+      ? (() => {
+          const c = !t.simpleCloth && R.vsClothPart ? outerPieceAt(t, R.vsClothPart) : null;
+          return R.vsClothPart
+            ? "the clothing on the " +
+                R.vsClothPart +
+                (c ? " (" + c.name + ", CD " + effCd(c, R.vsClothPart) + "/" + effMax(c, R.vsClothPart) + ")" : "")
+            : "nothing yet";
+        })()
+      : R.vsPart
+        ? "the " +
+          bpName(t, R.vsPart) +
+          (ap ? " · lands on the Armor at the " + ap + " (" + armorAt(t, ap).name + ")" : "")
+        : "nothing yet";
+  h += `<div class="bpaimnow small">Aiming at <b>${esc(tgtTxt)}</b></div>`;
+  if (R.vsAim === "cloth" && dress && R.vsClothPart && !t.simpleCloth)
+    h += tg("roll.vsWhole", R.vsWhole, "Whole piece");
+  if (R.vsAim === "cloth") h += clothAimNote(t);
   return h;
+}
+// the pane a tapped part opens: the part itself (when it isn't fully armored), the Armor sections over it (an Attack on a fully
+// armored part lands on one of them), or the clothing sections (when the roll can aim at clothing), each with its outermost piece
+function bpCoverPane(t, tC, s, ci, dress) {
+  const R = s.roll,
+    n = s.ui.bpCov;
+  if (!n || !tC.parts.some(p => p.n === n)) return "";
+  const nm = bpName(t, n),
+    opts = [];
+  const full = armorRollNow() && armorCovers(t, n);
+  if (!dress && !full) {
+    const p = tC.parts.find(x => x.n === n);
+    opts.push([
+      "body",
+      "",
+      `The ${esc(nm)} itself`,
+      `${tC.hpOf(n)}/${tC.maxOf(n)} HP · aim ${p && p.pen ? sgn(p.pen) : "±0"}`,
+      R.vsAim !== "cloth" && R.vsPart === n
+    ]);
+  }
+  if (full)
+    (ARMOR_COVER[n] || []).forEach(cp => {
+      const a = armorAt(t, cp);
+      if (a)
+        opts.push([
+          "armor",
+          cp,
+          `${esc(cp)} · ${esc(a.name)}`,
+          `Armor · CD ${effCd(a, cp)}/${effMax(a, cp)} · DN d${armorDie(t, cp)}`,
+          R.vsAim !== "cloth" && R.vsPart === n && R.vsArmor === cp
+        ]);
+    });
+  else if (ci || dress) {
+    const T = clothTargetParts(t);
+    (BP_CLOTH[n] || [])
+      .filter(cp => T.includes(cp))
+      .forEach(cp => {
+        if (t.simpleCloth) {
+          opts.push(["cloth", cp, esc(cp), esc(simpleTop(t, cp) || ""), R.vsAim === "cloth" && R.vsClothPart === cp]);
+          return;
+        }
+        const c = outerPieceAt(t, cp);
+        if (c)
+          opts.push([
+            "cloth",
+            cp,
+            `${esc(cp)} · ${esc(c.name)}`,
+            `${esc(c.layer)} · CD ${effCd(c, cp)}/${effMax(c, cp)}${clothDisp(c, cp) ? " · displaced" : ""}`,
+            R.vsAim === "cloth" && R.vsClothPart === cp
+          ]);
+      });
+  }
+  if (!opts.length) return "";
+  return `<div class="bpcov" role="dialog" aria-label="Aim at the ${esc(nm)}"><div class="bpcovh"><b>${esc(nm)}</b><span class="muted small">${full ? "fully armored: pick the Armor section" : dress ? "pick the clothing section" : "the part, or what covers it"}</span><button class="bpx2c" data-a="bpCovClose" aria-label="Close">✕</button></div>${opts
+    .map(
+      ([k, cp, lab, sub, on]) =>
+        `<button class="bpcovo ${on ? "on" : ""} ${k}" data-a="bpAimSec" data-p="${esc(n)}" data-k="${k}" data-cp="${esc(cp)}"><b>${lab}</b><span>${sub}</span></button>`
+    )
+    .join("")}</div>`;
 }
 // Sensitivity: the Zone hit and its source, then Roll; Climax, Masturbate and Expose beside it
 // the Zones a Sensitivity Roll can hit on this character
@@ -920,6 +1003,9 @@ const bpItemsHTML = L =>
   L.length
     ? `<span class="bpits">${L.map(x => `<span class="bpit ${x.k}${x.off ? " off" : ""}" data-tip="${x.tip}">${x.k === "pe" ? BP_IC.pe : BP_IC.held}<span>${esc(x.n)}</span></span>`).join("")}</span>`
     : "";
+// a part being Violated: a hole on it is Penetrated (the Mouth on the Head; Pussy, Ass, Cock and Nipples on the Main Body)
+const BP_HOLES = { Head: ["Oral"], "Main Body": ["Pussy", "Ass", "Cock", "Nipples"] };
+const bpViolated = (t, n) => (BP_HOLES[n] || []).some(h => ((t.pen || {})[h] | 0) > 0);
 // one part box. o: {cls, on, why (can't pick: the reason), attrs (the click), title}
 function bpBox(t, tC, n, o) {
   const p = tC.parts.find(x => x.n === n),
@@ -952,7 +1038,7 @@ function bpBox(t, tC, n, o) {
     cu === null
       ? `<span class="bphrow"><span class="bppd">no HP</span>${penHTML}</span>`
       : `<span class="bphp" data-tip="${tip(`<h5>HP · ${esc(nm)}</h5><div>${cu} of ${mx} HP${cu <= 0 ? " · at 0 HP" : ""}</div>`)}"><i style="width:${mx ? Math.max(0, Math.min(100, (cu / mx) * 100)) : 0}%"></i></span><span class="bphrow"><span class="num bphpn" data-tip="${tip(`<h5>HP · ${esc(nm)}</h5><div>${cu} of ${mx} HP${cu <= 0 ? " · at 0 HP" : ""}</div>`)}">${cu}/${mx}</span>${penHTML}</span>`;
-  return `<button class="bpfp ${o.cls || ""}${o.on ? " on" : ""}${I.bd ? " bound" : ""}${cu !== null && cu <= 0 ? " down" : ""}" ${o.why ? "disabled" : o.attrs || ""}${o.title ? ` title="${esc(o.title)}"` : ""}><b class="bpfn">${esc(nm)}</b>${hp}${o.why ? `<span class="bppd why">${esc(o.why)}</span>` : ""}<span class="bpsts">${chips}</span>${bpItemsHTML(I.items)}</button>`;
+  return `<button class="bpfp ${o.cls || ""}${o.on ? " on" : ""}${I.bd ? " bound" : ""}${cu !== null && cu <= 0 ? " down" : ""}${bpViolated(t, n) ? " violated" : ""}" ${o.why ? "disabled" : o.attrs || ""}${o.title ? ` title="${esc(o.title)}"` : ""}><b class="bpfn">${esc(nm)}</b>${hp}${o.why ? `<span class="bppd why">${esc(o.why)}</span>` : ""}<span class="bpsts">${chips}</span>${bpItemsHTML(I.items)}</button>`;
 }
 // a Zone button: cover, Penetration Stage, equipment on it. zi: {z, l, on, attrs}
 function bpZoneBtn(t, tC, z, l, on, attrs, things) {
@@ -1278,6 +1364,69 @@ const BP_ACT = {
     o.slot = L.includes(p) ? p : L.find(v => slotParts(v).includes(p)) || o.slot;
     setPath("items." + i + ".eq", true);
     afterBind("items." + i + ".eq", true);
+    commit();
+  },
+  // a part tapped on the target's figure: aim there, and open the pane of what covers it (when anything can be aimed at)
+  bpAimPart(el) {
+    const p = el.dataset.p,
+      R = ST.roll;
+    if (ST.ui.bpCov === p) {
+      ST.ui.bpCov = "";
+      return commit();
+    }
+    const t = rollTargets()[0];
+    if (!isDressRoll()) {
+      R.vsAim = "body";
+      R.vsPart = p;
+    }
+    let pane = false;
+    if (t) {
+      const full = armorRollNow() && armorCovers(t, p);
+      const T = canAimCloth() || isDressRoll() ? clothTargetParts(t) : [];
+      pane = full || (BP_CLOTH[p] || []).some(cp => T.includes(cp));
+    }
+    ST.ui.bpCov = pane ? p : "";
+    commit();
+  },
+  // a section picked in that pane: the part itself, an Armor section (the Attack lands there) or the clothing on a section
+  bpAimSec(el) {
+    const R = ST.roll,
+      k = el.dataset.k,
+      p = el.dataset.p,
+      cp = el.dataset.cp;
+    if (k === "cloth") {
+      R.vsAim = "cloth";
+      R.vsClothPart = cp;
+      R.vsPart = p;
+    } else {
+      R.vsAim = "body";
+      R.vsPart = p;
+      if (k === "armor") R.vsArmor = cp;
+    }
+    ST.ui.bpCov = "";
+    commit();
+  },
+  bpCovClose() {
+    ST.ui.bpCov = "";
+    commit();
+  },
+  // Curse roll: open Blessings & Curses on the target's Build page (or this character's with no target), Curse chosen
+  bpAddCurse() {
+    const T = rollTargets();
+    const t = T.length === 1 ? T[0] : ST;
+    ST = t;
+    C = compute(ST);
+    const P = (ST.ui.pick_bc = ST.ui.pick_bc || { kind: "Curse", sel: "", str: 50, loc: "Stomach" });
+    P.kind = "Curse";
+    (ST.ui.bbOpen = ST.ui.bbOpen || {}).bc = true;
+    LAYOUT.page = "sheet";
+    LAYOUT.sheetTab = "build";
+    commit();
+    const el = document.getElementById("bb-bc");
+    if (el) el.scrollIntoView({ block: "start" });
+  },
+  bpAnsSeen(el) {
+    ST.ui.bpAnsSeen = +el.dataset.t || Date.now();
     commit();
   },
   // the part card's Holding drop-down: Nothing unequips what the part holds; a carried item is equipped there
