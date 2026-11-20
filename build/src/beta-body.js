@@ -370,14 +370,150 @@ function bxTrack() {
     false
   );
 }
+// ---- Dice & modifiers (v0.7.31.0): four tabs. Rolls and Sensitivity: one row per roll / zone with its die, what the sheet adds,
+// the manual modifier (a stepper on the same manual.* field), multipliers and the total (hover a value for its sources).
+// Damage: the totals as tiles, the Combat Spells as rows, the manual damage modifiers as labelled fields. Dice: one tile per roll
+// and why a die changed. The same fields and numbers as the classic tables (s3RefHTML), which the classic layout keeps.
+const BXR_TABS = [
+  ["rolls", "Rolls"],
+  ["sen", "Sensitivity"],
+  ["dmg", "Damage"],
+  ["dice", "Dice"]
+];
+const bxrCell = (lab, inner, cls) => `<span class="bxmc ${cls || ""}"><span class="bxml">${lab}</span>${inner}</span>`;
+function bxRefRolls() {
+  const d = C.dice;
+  const rows = ROLLS.filter(r => r !== "BAR" || d.BAR)
+    .map(r => {
+      const R = C.rolls[r],
+        man = +(ST.manual[r] || 0),
+        off = d.disabled.has(r) || !d[r];
+      return `<div class="bxmr${man ? " man" : ""}${off ? " off" : ""}"><span class="bxmn"><b>${esc(RNAME[r])}</b><span class="tiny muted">${off ? "disabled" : "d" + d[r]}</span></span>${bxrCell("Auto", `<span class="num">${sgn(R.add - man)}</span>`)}${bxrCell("Manual", num("manual." + r, ST.manual[r] || 0, "xs", `aria-label="${esc(RNAME[r])} manual modifier"`))}${bxrCell(
+        "× / ÷",
+        modFactorSpan(
+          R.factor,
+          R.list.filter(c => c.op !== "+"),
+          RNAME[r] + " multipliers"
+        )
+      )}${bxrCell(
+        "Total",
+        `<b class="num">${modSpan(
+          R.add,
+          R.list.filter(c => c.op === "+"),
+          RNAME[r]
+        )}</b>`,
+        "tot"
+      )}</div>`;
+    })
+    .join("");
+  const z = zoneModsHTML(false);
+  return `<div class="bxmh"><span>Roll</span><span>Auto</span><span>Manual</span><span>× / ÷</span><span>Total</span></div><div class="bxms">${rows}</div>${z ? `<div class="bxzm">${z}</div>` : ""}<div class="tiny muted">Hover a total or a multiplier for its sources. Manual modifiers are yours to set (GM rulings, situational bonuses).</div>`;
+}
+function bxRefSen() {
+  const rows = SENZ.filter(([k]) => {
+    if (k === "SEN_TAIL") return C.parts.some(p => /Tail/.test(p.n));
+    if (k === "SEN_EARS") return !!C.flags.earZone;
+    if (k === "SEN_SNAKE") return C.parts.some(p => p.n === "Snake Body");
+    if (k === "SEN_TENT") return C.parts.some(p => /Tentacle/.test(p.n));
+    if (k === "SEN_CK") return ST.id.genitals !== "Pussy" && ST.id.genitals !== "None";
+    if (k === "SEN_P" || k === "SEN_CT") return ST.id.genitals !== "Cock" && ST.id.genitals !== "None";
+    return true;
+  })
+    .map(([k, z, nm]) => {
+      const R = C.sen[k],
+        man = +(ST.manual[k] || 0),
+        all = k === "SEN",
+        tot = all ? R.add : R.add + C.sen.SEN.add,
+        ppz = C.pp[z];
+      return `<div class="bxmr sen${man ? " man" : ""}${all ? " all" : ""}"><span class="bxmn"><b>${esc(nm)}</b>${all ? '<span class="tiny muted">added to every zone</span>' : `<span class="bxmcl">${zoneCoverChip(z)}</span>`}</span>${bxrCell("Auto", `<span class="num">${sgn(R.add - man)}</span>`)}${bxrCell("Manual", num("manual." + k, ST.manual[k] || 0, "xs", `aria-label="${esc(nm)} manual modifier"`))}${bxrCell(
+        "× / ÷",
+        modFactorSpan(
+          all ? R.factor : C.sen.SEN.factor,
+          (all ? R.list : C.sen.SEN.list).filter(c => c.op !== "+"),
+          "Sensitivity multipliers"
+        )
+      )}${bxrCell(
+        "Total",
+        `<b class="num">${modSpan(tot, (all ? [] : C.sen.SEN.list.filter(c => c.op === "+")).concat(R.list.filter(c => c.op === "+")), nm + " Sensitivity", { invert: true })}</b>`,
+        "tot"
+      )}${bxrCell("PP ×", ppz ? modFactorSpan(ppz.f, ppz.list, "Pleasure multipliers") : '<span class="muted">—</span>')}</div>`;
+    })
+    .join("");
+  return `<div class="bxmh sen"><span>Zone</span><span>Auto</span><span>Manual</span><span>× / ÷</span><span>Total</span><span>PP ×</span></div><div class="bxms">${rows}</div><div class="tiny muted">Higher is more sensitive. Zone totals include the All modifier; a clothing penalty is added at roll time from the zone's outermost intact layer.</div>`;
+}
+function bxRefDmg() {
+  const s = C.stats,
+    pdF = C.pdFactor,
+    m = ST.manual || {};
+  const tile = (k, v, sub, cls) =>
+    `<div class="bprt ${cls || ""}"><span class="bprtk">${k}</span><b class="num">${v}</b>${sub ? `<span class="tiny muted">${sub}</span>` : ""}</div>`;
+  const tiles =
+    tile(
+      "Physical Attack",
+      fl((s.BPD + s.EPD) * pdF),
+      `BPD ${statSpan("BPD", s.BPD)} + EPD ${statSpan("EPD", s.EPD)}${pdF !== 1 ? " " + modFactorSpan(pdF, C.pdList, "Physical damage multipliers") : ""}`
+    ) +
+    tile("Base Physical", fl(s.BPD * pdF), pdF !== 1 ? factorTxt(pdF) : "BPD") +
+    tile("Extra Physical", fl(s.EPD * pdF), pdF !== 1 ? factorTxt(pdF) : "EPD") +
+    tile("Spell Damage", statSpan("SD", sgn(s.SD)), "added to Combat Spells") +
+    (s.DNEG ? tile("Damage Negation", "d" + s.DNEG, "") : "") +
+    [
+      ["PDN", "Physical Negation"],
+      ["SDN", "Spell Negation"],
+      ["PDR", "Extra Physical taken"],
+      ["SDR", "Extra Spell taken"]
+    ]
+      .filter(([k]) => s[k])
+      .map(([k, l]) => tile(l, statSpan(k, (s[k] > 0 ? "+" : "") + s[k]), ""))
+      .join("");
+  const spells = C.spell.length
+    ? `<div class="bxms">${C.spell.map(x => `<div class="bxmr sp"><span class="bxmn"><b>${esc(x.tier)}</b><span class="tiny muted">Combat Spell${x.pens >= 2 ? " · ×2" : ""}${x.cheap ? " · ½ Mana" : ""}</span></span>${bxrCell("Base", `<span class="num">${x.base}</span>`)}${bxrCell("Damage", `<b class="num">${x.dmg}</b>`, "tot")}</div>`).join("")}</div>`
+    : `<div class="small muted">No Combat Spells (they come with Polemokinesis).</div>`;
+  const f = (k, lab, t) =>
+    `<label class="bxtile bxdm"><span class="bprtk">${lab}</span><input type="number" class="n xs" data-bind="manual.${k}" value="${esc(m[k] ?? "")}" placeholder="${/[*/]/.test(k) ? "—" : "0"}" title="${esc(t)}" step="${/[*/]/.test(k) ? "0.5" : "1"}" aria-label="${esc(t)}"></label>`;
+  const any = DMG_MAN.some(k => +m[k]);
+  const man = `<div class="bplbl">Manual damage modifiers <span class="tiny muted" style="text-transform:none;letter-spacing:0">situational, e.g. Static Charge ×3 against Charged opponents</span></div>
+   <div class="bxdmr"><span class="bxdmk">Physical</span>${f("EPD", "± flat", "Flat Extra Physical Damage")}${f("PD*", "× multiply", "Physical damage multiplier (stacks with other multipliers: ×2 + ×3 = ×5)")}${f("PD/", "÷ divide", "Physical damage divider")}</div>
+   <div class="bxdmr"><span class="bxdmk">Spell</span>${f("SD", "± flat", "Flat Spell Damage")}${f("SD*", "× multiply", "Spell damage multiplier (stacks with other multipliers: ×2 + ×3 = ×5)")}${f("SD/", "÷ divide", "Spell damage divider")}</div>
+   <div class="bxbtns"><label class="bbswr"><span class="bpsw"><input type="checkbox" data-bind="dmgOnce" ${ST.dmgOnce ? "checked" : ""}><span></span></span><span>Only for the next damaging roll, then clear</span></label>${any ? `<button class="sm" data-a="clearDmgMan">Clear</button>` : ""}</div>`;
+  return `<div class="bprts">${tiles}</div><div class="bplbl">Combat Spells</div>${spells}${man}`;
+}
+function bxRefDice() {
+  const d = C.dice;
+  const tile = (k, v, sub, off) =>
+    `<div class="bprt${off ? " off" : ""}"><span class="bprtk">${esc(k)}</span><b class="num">${v}</b>${sub ? `<span class="tiny muted">${sub}</span>` : ""}</div>`;
+  const tiles =
+    ["ATT", "GRA", "LEW", "CUR", "VIO", "EVA", "ESC", "STR", "RES"]
+      .map(r => {
+        const off = d.disabled.has(r) || !d[r];
+        return tile(
+          RNAME[r],
+          off ? "✕" : "d" + d[r],
+          off ? "disabled" : r === "EVA" && d.EVAraw ? "from d" + d.EVAraw : "",
+          off
+        );
+      })
+      .join("") +
+    tile("Sensitivity", "d" + d.SEN, "") +
+    (d.BAR ? tile("Mana Barrier", "d" + d.BAR, "") : "") +
+    (regRule(ST, "chastityBarrier")
+      ? tile("Chastity Barrier", chaDice() ? "d" + chaDice() : "✕", chaDice() ? "" : "destroyed", !chaDice())
+      : "");
+  const why = Object.values(d.why || {});
+  return `<div class="bprts">${tiles}</div>${why.length ? `<div class="bplbl">Why a die changed</div><ul class="bxwhy">${why.map(w => `<li>${esc(w)}</li>`).join("")}</ul>` : `<div class="tiny muted">Dice sizes come from the character type, Level and entries; nothing is changing them now.</div>`}`;
+}
+function bxRefBody() {
+  const k = BXR_TABS.some(t => t[0] === ST.ui.bxRef) ? ST.ui.bxRef : "rolls";
+  const nMan = ROLLS.concat(SENZ.map(z => z[0])).filter(r => +(ST.manual[r] || 0)).length;
+  const tabs = BXR_TABS.map(
+    ([v, l]) =>
+      `<button class="${k === v ? "on" : ""}" data-a="bxRefTab" data-v="${v}" aria-pressed="${k === v}">${l}</button>`
+  ).join("");
+  const body = k === "rolls" ? bxRefRolls() : k === "sen" ? bxRefSen() : k === "dmg" ? bxRefDmg() : bxRefDice();
+  return `<div class="bxref"><div class="bxrefh"><span class="bseg" role="group" aria-label="Table">${tabs}</span>${nMan ? `<span class="bptag on">${nMan} manual modifier${nMan === 1 ? "" : "s"}</span>` : ""}</div>${body}</div>`;
+}
 function bxRef() {
-  return bxCard(
-    "bx_ref",
-    "Dice & modifiers",
-    "dice sizes, damage, roll and Sensitivity modifiers",
-    `<div class="bxclassic">${refTabs(s3RefHTML())}</div>`,
-    false
-  );
+  return bxCard("bx_ref", "Dice & modifiers", "roll and Sensitivity modifiers, damage, dice sizes", bxRefBody(), false);
 }
 function bxChart() {
   const last = ST.roll.lastS;
@@ -392,6 +528,11 @@ function bxChart() {
 }
 
 Object.assign(ACT, {
+  // Dice & modifiers: which table is shown (Body & Pleasure and Play › Details share it)
+  bxRefTab(el) {
+    ST.ui.bxRef = el.dataset.v;
+    commit();
+  },
   // the pregnancy stage track: the same path and checks as the classic drop-down (afterBind adds / removes Pregnant)
   bxPreg(el) {
     const v = el.dataset.v === "B" ? "B" : +el.dataset.v | 0;

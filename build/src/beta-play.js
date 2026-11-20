@@ -1288,7 +1288,7 @@ function bpRefSummary() {
   )}</span></div></div>
    <div class="bplbl">Damage</div><div class="bprts">${dmg}</div>
    ${notes.length ? `<div class="tiny muted">${notes.map(esc).join(" · ")}</div>` : ""}
-   <details class="bxmore"><summary>All tables and manual modifiers</summary><div class="bxclassic">${refTabs(s3RefHTML())}</div></details>`;
+   <details class="bxmore" ${ST.ui.bxRefOpen ? "open" : ""} data-a="bgFold" data-k="bxRefOpen"><summary>All tables and manual modifiers</summary>${bxRefBody()}</details>`;
 }
 // Binding & damage: each part's Bound tick, Bound Roll Strength and Escape; Hair; the Bound Roll Strength helper; a hit or heal
 // by hand; Damage Negation

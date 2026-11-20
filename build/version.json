@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.30.0",
+  "version": "0.7.31.0",
   "changelog": [
+    {
+      "v": "0.7.31.0",
+      "date": "2026-11-20",
+      "notes": [
+        "Beta layout: Dice & modifiers rebuilt (Body & Pleasure card, and the 'All tables and manual modifiers' fold in Play › Details). Four tabs: Rolls and Sensitivity are one row per roll / zone with its die (or clothing on the zone), what the sheet adds, the manual modifier as a − / + stepper, multipliers and the total (hover a value for its sources), a row outlined when it has a manual modifier, and a count of manual modifiers by the tabs. Damage: Physical Attack, Base / Extra Physical, Spell Damage and any Negation or extra damage taken as tiles, the Combat Spells as rows, the manual damage modifiers as labelled fields with the 'next damaging roll only' switch. Dice: one tile per roll and a list of why a die changed. On a narrow screen or in a column each row takes two lines. The same fields and numbers as the classic tables, which the classic layout keeps."
+      ]
+    },
     {
       "v": "0.7.30.0",
       "date": "2026-11-20",

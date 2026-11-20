@@ -239,7 +239,7 @@ document.addEventListener(
     const d = ev.target;
     if (!(d instanceof HTMLDetailsElement)) return;
     // the Add panel's Armor Piece and custom piece folds (ui flags)
-    if (d.dataset.a === "bgFold" && /^(bgArmorOpen|cuOpen)$/.test(d.dataset.k)) {
+    if (d.dataset.a === "bgFold" && /^(bgArmorOpen|cuOpen|bxRefOpen)$/.test(d.dataset.k)) {
       ST.ui[d.dataset.k] = d.open ? 1 : 0;
       return persist();
     }
