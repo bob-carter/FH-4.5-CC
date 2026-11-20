@@ -1549,6 +1549,7 @@ function compDetail(n, s, m) {
   </div></div>`;
 }
 function compListHTML() {
+  if (betaOn()) return bCompList();
   const all = loadAll(),
     meta = compMeta(all),
     U = compUi(),
@@ -1588,6 +1589,7 @@ function compListHTML() {
   return h;
 }
 function openSaves() {
+  if (betaOn()) return bCompOpen(); // the new layout's Characters dialog (beta-dlg.js)
   const U = compUi(),
     m = $("#modal");
   m.innerHTML = `<div class="box compbox"><div class="flex"><h3 style="margin:0">Characters</h3><span class="r flex"><button class="primary" data-a="saveAs">Save current as…</button><button data-a="newChar">New</button><button data-a="importJSON" title="A .json character or encounter, a Text Sheet (.txt) or a PNG card">Import…</button><button data-a="closeModal">Close</button></span></div>

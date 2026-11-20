@@ -421,7 +421,7 @@ window.FILES_CHECK = async () => {
   });
 
   // ---- part 3: the Character Compendium
-  await try_("comp.list", "", async () => {
+  await try_("comp.list", "", classicOnly(async () => {
     fresh();
     const h = newState(),
       v = newState(),
@@ -445,7 +445,7 @@ window.FILES_CHECK = async () => {
     $("#modal").hidden = true;
     eq("comp.list", "Saved characters are grouped by type with counts, searchable by entry name, and the arrow shows a summary (type, level, HP, Traits)", [["▾ Heroines (1)", "▾ Villains (1)", "▾ Distinguished (0)", "▾ Enemies (1)"], ["Hera"], true, true],
       [groups, found, /Traits: Stealth/.test(sum), /Level 1 · EP 0/.test(sum)]);
-  });
+  }));
   await try_("comp.add", "", async () => {
     fresh();
     const e = exEnemy("Grunt", 120, "");
@@ -468,7 +468,7 @@ window.FILES_CHECK = async () => {
     eq("comp.add", "+ Encounter adds copies without asking (new uids, numbered names, ×N for Enemies) and stays on the current tab; Open adds one and goes to it", [0, ["New Character", "Grunt", "Grunt 2", "Grunt 3"], 4, true, "Added Grunt 2, Grunt 3.", "Grunt 4", true],
       [asked, names, uids.size, was === TABS[0], note, ST.id.name, $("#modal").hidden]);
   });
-  await try_("comp.sort", "", async () => {
+  await try_("comp.sort", "", classicOnly(async () => {
     fresh();
     const a = newState(),
       b = newState();
@@ -486,7 +486,7 @@ window.FILES_CHECK = async () => {
     ACT.compFold({ dataset: { t: "Heroine" } });
     $("#modal").hidden = true;
     eq("comp.sort", "Sorting by level puts the higher level first; a folded type hides its rows (both remembered)", [["Beta", "Alpha"], 0], [byLevel, shut]);
-  });
+  }));
 
   // ---- part 4: State Sync
   // two sheets in one page: "theirs" are copies of the characters as the other sheet has them, played on; "ours" are the open tabs
@@ -1347,7 +1347,7 @@ window.FILES_CHECK = async () => {
     eq("top.settings", "Automation settings: Copy as text on by default (text; off: the short code), Auto-copy after End Turn off by default (on: End Turn copies the encounter state in the chosen form)", [[true, false], [true, false], true, 0, true, true],
       [def, shown, code, off, auto, got.length === 2 && got[1].startsWith("FH45S3:")]);
   });
-  await try_("top.import", "", async () => {
+  await try_("top.import", "", classicOnly(async () => {
     const { a } = syncPair();
     const o = stateOf([a], false);
     o.from.id = "other8";
@@ -1384,7 +1384,7 @@ window.FILES_CHECK = async () => {
     await importAnyText(await stateCode(o));
     eq("top.import", "The one Import works out what it was given (state text or code, Text Sheet, .json, roll code, or nothing); pasting anywhere imports, except in a text field or behind an open dialog; the Import box takes rolls and states alike", [["state", "state", "char", "char", "roll", ""], 1, 1, 2, 37],
       [kinds, afterField, afterModal, viaBox, TABS[0].hp["Main Body"]]);
-  });
+  }));
   await try_("top.drop", "", async () => {
     const { a } = syncPair();
     const o = stateOf([a], false);

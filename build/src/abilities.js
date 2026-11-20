@@ -190,6 +190,8 @@ AUTO.dnAuto = false;
 AUTO.peOffer = false;
 AUTO.corrTrack = false; // opt-in
 AUTO.armorSpread = "lowCD"; // a choice, not a switch (armorSpreadPick)
+// the defaults, before saved settings load (the new layout's Automation dialog marks what differs and can reset)
+const AUTO_DEF = Object.assign({}, AUTO);
 const auto = k => AUTO[k] !== false;
 function openAutoSettings() {
   $("#modal").innerHTML =

@@ -481,7 +481,7 @@ function betaSheet() {
     ([id, l]) => `<button class="${id === k ? "on" : ""}" data-a="bSheetTab" data-v="${id}">${l}</button>`
   ).join("");
   return `<div class="bsheet"><div class="bsheethead"><div class="bname"><b>${esc(tabName(ST))}</b><span class="muted small">${esc(ST.id.type === "Enemy" ? ST.enemy.cat : ST.id.type + " · Level " + ST.lvl.level)}</span></div><div>${betaBars(ST, C)}</div><button class="sm" data-a="bPage" data-v="play">◂ Back to Play</button></div>
-   <nav class="bseg bsheetnav">${nav}</nav>${k === "build" ? bbPage() : k === "gear" ? bgPage() : k === "body" ? bxPage() : k === "rolls" ? brPage() : (k === "all" ? renderForms() + renderMech() : "") + tab[2].map(id => SEC_FN[id]()).join("")}</div>`;
+   <nav class="bseg bsheetnav">${nav}</nav>${k === "build" ? bbPage() : k === "gear" ? bgPage() : k === "body" ? bxPage() : k === "rolls" ? brPage() : k === "text" ? txPage() : (k === "all" ? renderForms() + renderMech() : "") + tab[2].map(id => SEC_FN[id]()).join("")}</div>`;
 }
 
 // ---- Recap: what happened since it was last shared, for everyone, one player or a journal
@@ -601,48 +601,7 @@ function betaSendOpen() {
 }
 
 // ---- Table setup
-function betaTableOpen() {
-  const T = tableOf(),
-    players = tblPlayers();
-  const modeCard = k =>
-    `<label class="bmodecard ${T.mode === k ? "on" : ""}"><input type="radio" name="bMode" data-a="bMode" data-ev="change" value="${k}" ${T.mode === k ? "checked" : ""}><b>${TABLE_MODES[k][0]}</b><span class="small muted">${TABLE_MODES[k][1]}</span></label>`;
-  const rows = TABS.map(
-    t =>
-      `<tr><td><b>${esc(tabName(t))}</b> <span class="tiny muted">${esc(t.id.type === "Enemy" ? t.enemy.cat : t.id.type)}</span></td><td>${t.id.type === "Enemy" ? '<span class="muted small">GM</span>' : `<input class="bplayer" data-a="bPlayer" data-ev="change" data-id="${TAB_ID(t)}" value="${esc(t.id.player || "")}" placeholder="GM">`}</td><td><select data-a="bTeamSet" data-ev="change" data-id="${TAB_ID(t)}" style="width:auto">${teamList()
-        .map(x => `<option ${sideOf(t) === x ? "selected" : ""}>${esc(x)}</option>`)
-        .join("")}</select></td><td>${ctlTick(t, "")}</td></tr>`
-  ).join("");
-  $("#modal").innerHTML =
-    `<div class="box btable" role="dialog" aria-modal="true" aria-label="Table setup"><h3 style="margin-top:0">Table setup</h3>
-   <div class="bmodes">${modeCard("gm")}${modeCard("players")}${modeCard("solo")}</div>
-   ${
-     T.mode === "players"
-       ? `<div class="flex" style="margin-top:10px"><label class="inline">This sheet belongs to <select data-a="bMe" data-ev="change" style="width:auto">${[
-           "GM"
-         ]
-           .concat(players)
-           .map(
-             p => `<option value="${esc(p)}" ${T.me === p ? "selected" : ""}>${p === "GM" ? "the GM" : esc(p)}</option>`
-           )
-           .join(
-             ""
-           )}</select></label><span class="small muted">Give each Player Character a player below first.</span></div>`
-       : ""
-   }
-   ${T.mode === "gm" ? `<label class="inline" style="margin-top:10px">${'<input type="checkbox" data-a="bAsk" data-ev="change" ' + (T.ask ? "checked" : "") + ">"} Mark rolls against a player's character "Ask the player" before rolling their reactions</label>` : ""}
-   ${T.mode === "solo" ? `<label class="inline" style="margin-top:10px"><input type="checkbox" data-a="bAutoEnemy" data-ev="change" ${T.autoEnemy ? "checked" : ""}> Enemies react on their own (they roll their reactions in order as soon as a roll reaches them)</label>` : ""}
-   <table style="margin-top:12px"><thead><tr><th>Character</th><th>Played by</th><th title="Same team = allies; Neutral counts as everyone's opponent">Team</th><th title="Controlled here: this sheet's version wins when another sheet's state is pasted">Controlled here</th></tr></thead><tbody>${rows}</tbody></table>
-   <div class="flex small" style="margin-top:10px;flex-wrap:wrap;gap:6px"><span class="muted">Teams</span>${teamList()
-     .map(
-       x =>
-         `<span class="chip">${esc(x)}${BASE_TEAMS.includes(x) ? "" : ` <button class="sm ghost" data-a="bTeamDel" data-k="${esc(x)}" title="Remove this team (its members go back to Heroes / Enemies)" aria-label="Remove ${esc(x)}">✕</button>`}</span>`
-     )
-     .join(
-       ""
-     )}<input id="bTeamNew" placeholder="New team" style="width:130px"><button class="sm" data-a="bTeamAdd">+ Team</button></div>
-   <div class="flex" style="margin-top:12px;justify-content:flex-end"><button data-a="bPreset" title="Set Controlled here for every character from the mode and who plays them">Set control from the mode</button><button class="primary" data-a="closeModal">Done</button></div></div>`;
-  $("#modal").hidden = false;
-}
+// betaTableOpen (Table setup) is in beta-dlg.js since v0.7.33.0
 
 // ---- Auto-react: roll a character's reactions in order, the first contest each time, until nothing is left to answer
 function betaAutoReact(st) {

@@ -1,7 +1,20 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.32.0",
+  "version": "0.7.33.0",
   "changelog": [
+    {
+      "v": "0.7.33.0",
+      "date": "2026-11-20",
+      "notes": [
+        "Beta layout, Sheet › Text sheet: opens straight on the sheet (no fold). A toolbar (Importable / Readable, Read / Edit, Copy, Download ▾ .txt / .json / .png, Import…, Print), a line saying what's in it, and the text in a monospaced panel. Edit makes it editable (the draft survives redraws); Apply changes… shows what changes (name, type, level, entries added or removed) and then goes through the usual character import, which asks whether to replace the character or add a copy. Discard drops the draft.",
+        "Beta layout, Import: a drop zone (paste, drop a file, Paste from clipboard, From a file…) and a live preview of what the sheet recognised before anything happens: the rolls in a code and who each goes to (with a picker when one has no open target), a state's characters and whether they're open, a character file's or Text Sheet's name, type and level, lines that need a look, an already-imported code, or why the text isn't recognised. Import stays off until there is something to import. A PNG card imports straight away.",
+        "Beta layout, Automation settings: the groups down the side with how many switches are on, one group at a time, a search across every setting, switches instead of tick boxes, All on / All off per group, a mark on what differs from the default (live), and Reset to defaults (asks first). The sharing settings are groups of their own.",
+        "Beta layout, Table setup: the modes as cards with an icon (tap one), the options as switches, one row per character with its team colour, Played by (with suggestions), the team as buttons and Controlled here as a switch, the teams as chips with + Team, and 'Set Controlled here from the mode' beside the list.",
+        "Beta layout, Characters: saved characters as cards (picture or initials in the type's colour, type and level or category, a few entries), + Encounter and Open on the card, Rename / Update / Export / Delete in a ⋯ menu, Details opening the summary; the type as buttons, search and sort kept; Files & examples on its own tab.",
+        "Beta layout, Rewind: the character as buttons, the snapshots as a timeline (newest first, each with its HP, Mana, SP, PP and AP), what rewinding changes as 'now → then' chips, links to other sheets reported, and Rewind to here… asks in the dialog before it replaces the sheet.",
+        "The classic layout keeps its versions of all of these."
+      ]
+    },
     {
       "v": "0.7.32.0",
       "date": "2026-11-20",
