@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.41.0",
+  "version": "0.7.42.0",
   "changelog": [
+    {
+      "v": "0.7.42.0",
+      "date": "2026-11-20",
+      "notes": [
+        "Beta layout, Play › Your body: hovering an item on the figure (held, or inserted on a Zone) shows its Overdrive (current / max) when it has OD.",
+        "Beta layout, Play › Details: a new Items tab beside Clothing and Trackers, with every item by where it is (Equipped, Carried, Stored, Dropped) as Gear's rows (tap one for its card; Equip, Use, Drop and remove work here), the weight against capacity, the Gemstone host row, items on the ground within reach, and a link to Gear for adding.",
+        "Beta layout: every text size in the body and targeting figures (part names, HP, aim penalty, Armor / clothing / Bound chips, items, Zones and their tags, clothing sections) is 1pt (about 1.33px) larger."
+      ]
+    },
     {
       "v": "0.7.41.0",
       "date": "2026-11-20",

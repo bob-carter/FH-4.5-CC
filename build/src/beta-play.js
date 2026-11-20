@@ -1035,7 +1035,7 @@ function bpPartInfo(t, tC, n) {
       k: "held",
       n: itemName(o),
       tip: tip(
-        `<h5>${esc(itemName(o))}</h5><div>Held in the ${esc(o.slot || n)}</div><div class="tiny muted">${esc([e.n, e.g, e.s].filter(Boolean).join(" · "))}</div>`
+        `<h5>${esc(itemName(o))}</h5><div>Held in the ${esc(o.slot || n)}</div>${bpOdLine(o)}<div class="tiny muted">${esc([e.n, e.g, e.s].filter(Boolean).join(" · "))}</div>`
       )
     });
   }
@@ -1074,12 +1074,18 @@ function bpZoneThings(t) {
           k: "pe",
           n: itemName(o),
           tip: tip(
-            `<h5>${esc(itemName(o))}</h5><div>Inserted · ${esc(o.slot || "Pussy")}</div><div class="tiny muted">${esc(e.n)}</div>`
+            `<h5>${esc(itemName(o))}</h5><div>Inserted · ${esc(o.slot || "Pussy")}</div>${bpOdLine(o)}<div class="tiny muted">${esc(e.n)}</div>`
           )
         }
       ]);
   }
   return out;
+}
+// an item's Overdrive for its hover tip (the same numbers as its OD tag in Gear)
+function bpOdLine(o) {
+  const e = BYKEY[o.key];
+  const ip = e ? itemProps(e, o) : {};
+  return ip.od ? `<div>Overdrive <b>${o.od ?? ip.od}/${ip.od}</b></div>` : "";
 }
 const bpItemsHTML = L =>
   L.length
@@ -1247,6 +1253,7 @@ const BP_DET = [
   ["pen", "Penetration"],
   ["cloth", "Clothing"],
   ["track", "Trackers"],
+  ["items", "Items"],
   ["ref", "Dice & modifiers"],
   ["forms", "Forms & Mech"]
 ];
@@ -1260,6 +1267,7 @@ function bpDetails(s) {
     status: s.status.length + s.temps.length,
     bind: C.parts.filter(p => s.bound[p.n]).length + (s.bound.Hair ? 1 : 0),
     pen: Object.values(s.pen || {}).filter(Boolean).length,
+    items: s.items.length,
     cloth: s.clothes.filter(c => c.displaced || Object.values(c.parts).some(x => x.disp)).length
   };
   const tabs = L.map(
@@ -1285,9 +1293,29 @@ function bpDetails(s) {
       .filter(Boolean)
       .join("");
     body = t || `<div class="small muted">No trackers.</div>`;
-  } else if (k === "ref") body = bpRefSummary();
+  } else if (k === "items") body = bpItemsTab(s);
+  else if (k === "ref") body = bpRefSummary();
   else if (k === "forms") body = forms + mech;
   return `<div class="bpdet"><div class="bpdtabs" role="tablist" aria-label="Details">${tabs}</div>${body ? `<div class="bpdbody">${body}</div>` : ""}</div>`;
+}
+// the Items tab: every item by where it is (the Gear rows, so Equip / Use / Drop work here too), then items in reach on the ground
+function bpItemsTab(s) {
+  const G = [
+    ["Equipped", o => o.eq && !o.dropped && !o.stored],
+    ["Carried", o => !o.eq && !o.dropped && !o.stored],
+    ["Stored", o => o.stored && !o.dropped],
+    ["Dropped", o => o.dropped]
+  ];
+  const over = C.weight > C.stats.WC;
+  const gem = hostGemRow(),
+    pile = pileReachHTML();
+  const groups = G.map(([lab, f]) => {
+    const L = s.items.map((o, i) => [o, i]).filter(([o]) => BYKEY[o.key] && f(o));
+    return L.length
+      ? `<div class="bplbl">${lab} · ${L.length}</div>${L.map(([o, i]) => bgItemRow(o, i)).join("")}`
+      : "";
+  }).join("");
+  return `<div class="bpdhead"><span class="tiny ${over ? "warnline" : "muted"}">weight ${C.weight} / ${C.stats.WC}${over ? " · over capacity" : ""}</span><button class="bplink" data-a="bpGoSheet" data-v="gear">Add and manage in Gear ▸</button></div>${gem ? `<div class="bgrow bgplain">${gem}</div>` : ""}${groups || `<div class="small muted">No items.</div>`}${pile ? `<div class="bxclassic">${pile}</div>` : ""}`;
 }
 // Dice & modifiers at a glance: each roll's die and modifier total (hover a total for its sources), damage, Damage Negation;
 // the full tables (with the manual modifier fields) open below or on the Sheet
