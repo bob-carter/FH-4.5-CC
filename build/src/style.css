@@ -1634,3 +1634,67 @@ body.beta #app select option,body.beta #app select optgroup{background:var(--pan
 .bbadv .cycat[open]>summary::before{transform:rotate(90deg)}
 /* a stepper sizes to its number, it never stretches across a box (the empty block after + in Vivid / Light) */
 .bxtile>.kstep,.bbadv .kstep,.bbopti>.kstep,.dwst>.kstep{align-self:flex-start;flex:none;width:auto}
+/* v0.7.30 · more themes (High contrast, Sepia, Solarized light / dark) and the colour-blind safe switch.
+   They come after every other theme rule so they win over the system dark-mode defaults. */
+:root[data-theme="contrast"]{
+  --bg:#000000; --panel:#0a0a0a; --panel2:#141414; --line:#d9d9d9; --text:#ffffff; --muted:#e8e8e8; --chip:#1c1c1c;
+  --accent:#ffd400; --accent2:#00e5ff; --accentText:#000000; --good:#33ff99; --bad:#ff5c5c; --warn:#ffb000; --hl:#3a3300;
+  --input:#000000; --shadow:none;
+  --rt-red:#ff6b6b;--rt-green:#33ff99;--rt-blue:#66ccff;--rt-purple:#d9b3ff;--rt-orange:#ffb000;--rt-pink:#ff99cc;--rt-plain:#ffffff;
+  --rk-att:#ff6b6b;--rk-gra:#33ff99;--rk-lew:#d9b3ff;--rk-vio:#ff99cc;--rk-cur:#ffe14d;--rk-spl:#66ccff;--rk-sr:#ffb000;--rk-sen:#c6ff66;
+  color-scheme:dark;
+}
+:root[data-theme="sepia"]{
+  --bg:#ece0c8; --panel:#f6eedc; --panel2:#fbf6ea; --line:#d3bf9c; --text:#3a2817; --muted:#6e5640; --chip:#e8d8ba;
+  --accent:#8b2e1f; --accent2:#9a6b3a; --accentText:#fffaf0; --good:#4c7a26; --bad:#a3321f; --warn:#9c5c12; --hl:#ead3ad;
+  --input:#fffaf0; --shadow:0 6px 24px #3a281722;
+  --rt-red:#a3321f;--rt-green:#4c7a26;--rt-blue:#2d5c8a;--rt-purple:#6b4a7a;--rt-orange:#9c5c12;--rt-pink:#8a5a6a;--rt-plain:#3a2817;
+  --rk-att:#a3321f;--rk-gra:#4c7a26;--rk-lew:#7a3f8f;--rk-vio:#9c2f63;--rk-cur:#806000;--rk-spl:#2d5c8a;--rk-sr:#9c5c12;--rk-sen:#5c7512;
+  color-scheme:light;
+}
+:root[data-theme="solar"]{
+  --bg:#eee8d5; --panel:#f6f0dd; --panel2:#fdf6e3; --line:#d6ceb5; --text:#3f545b; --muted:#6c7f84; --chip:#e8e1cb;
+  --accent:#268bd2; --accent2:#2aa198; --accentText:#fdf6e3; --good:#6b7d00; --bad:#dc322f; --warn:#cb4b16; --hl:#e3dcc4;
+  --input:#fdf6e3; --shadow:0 6px 24px #0736421f;
+  --rt-red:#dc322f;--rt-green:#6b7d00;--rt-blue:#268bd2;--rt-purple:#6c71c4;--rt-orange:#cb4b16;--rt-pink:#d33682;--rt-plain:#3f545b;
+  --rk-att:#dc322f;--rk-gra:#6b7d00;--rk-lew:#6c71c4;--rk-vio:#d33682;--rk-cur:#a07800;--rk-spl:#268bd2;--rk-sr:#cb4b16;--rk-sen:#2aa198;
+  color-scheme:light;
+}
+:root[data-theme="solardark"]{
+  --bg:#002b36; --panel:#073642; --panel2:#0b3f4c; --line:#1f5563; --text:#c5d0cf; --muted:#93a1a1; --chip:#0e4655;
+  --accent:#3a9be0; --accent2:#2aa198; --accentText:#002b36; --good:#9fb800; --bad:#f0524f; --warn:#e8743a; --hl:#0e4757;
+  --input:#002b36; --shadow:0 8px 28px #0009;
+  --rt-red:#f0524f;--rt-green:#9fb800;--rt-blue:#3a9be0;--rt-purple:#8f93e0;--rt-orange:#e8743a;--rt-pink:#e05a9a;--rt-plain:#c5d0cf;
+  --rk-att:#f0524f;--rk-gra:#9fb800;--rk-lew:#8f93e0;--rk-vio:#e05a9a;--rk-cur:#d4a40a;--rk-spl:#3a9be0;--rk-sr:#e8743a;--rk-sen:#2aa198;
+  color-scheme:dark;
+}
+:root[data-theme="contrast"] #orgpop{background:#000;color:#fff;border-color:#ffd400}
+:root[data-theme="solardark"] #orgpop{background:#073642;color:#c5d0cf;border-color:#3a9be0}
+/* High contrast: thicker outlines, a visible focus ring, no faint text */
+[data-theme="contrast"] button,[data-theme="contrast"] input,[data-theme="contrast"] select,[data-theme="contrast"] textarea,[data-theme="contrast"] .kstep,[data-theme="contrast"] .bseg{border-width:2px}
+[data-theme="contrast"] .bbrow,[data-theme="contrast"] .bxtile,[data-theme="contrast"] .bprt,[data-theme="contrast"] .bbtc,[data-theme="contrast"] .bbpki,[data-theme="contrast"] .bxfxr,[data-theme="contrast"] .dwt,[data-theme="contrast"] .bcol,[data-theme="contrast"] .bbsec{border-width:2px}
+[data-theme="contrast"] :focus-visible{outline:3px solid #00e5ff;outline-offset:2px}
+[data-theme="contrast"] .muted,[data-theme="contrast"] .tiny.muted,[data-theme="contrast"] .small.muted{color:var(--muted);opacity:1}
+[data-theme="contrast"] .bseg button.on,[data-theme="contrast"] .bbtc.on,[data-theme="contrast"] .bxpgs button.on{background:var(--accent);color:#000}
+[data-theme="contrast"] .bbtc.on .muted,[data-theme="contrast"] .bbtc.on b{color:#000}
+[data-theme="contrast"] a,[data-theme="contrast"] .bplink{text-decoration:underline}
+/* the theme picker: one button per theme with a swatch of its background and accent */
+.bthemes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.bthemes button{display:flex;align-items:center;gap:6px;justify-content:flex-start;padding:4px 8px;font-size:12.5px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text)}
+.bthemes button.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);font-weight:700}
+.bthemes i{flex:none;width:14px;height:14px;border-radius:50%;border:1px solid #8888;background:conic-gradient(var(--sw2) 0 50%,var(--sw1) 0)}
+.bthemes [data-tv="dark"] i{--sw1:#161d25;--sw2:#7d9bbf}
+.bthemes [data-tv="vivid"] i{--sw1:#141a24;--sw2:#4d9fff}
+.bthemes [data-tv="light"] i{--sw1:#f6f8fa;--sw2:#3f6e9e}
+.bthemes [data-tv="contrast"] i{--sw1:#000;--sw2:#ffd400}
+.bthemes [data-tv="sepia"] i{--sw1:#f6eedc;--sw2:#8b2e1f}
+.bthemes [data-tv="solar"] i{--sw1:#fdf6e3;--sw2:#268bd2}
+.bthemes [data-tv="solardark"] i{--sw1:#073642;--sw2:#3a9be0}
+.bthemes [data-tv="auto"] i{--sw1:#f6f8fa;--sw2:#161d25}
+.bcbsw{margin-top:6px}
+/* colour-blind safe: good / bad and the green / red pairs become blue / orange (Okabe–Ito), on any theme */
+:root[data-cb]{--good:#2f86d6;--bad:#e07b00;--rt-red:#e07b00;--rt-green:#2f86d6;--rk-att:#d55e00;--rk-gra:#0072b2;--rk-lew:#cc79a7;--rk-vio:#a8467f;--rk-cur:#b08800;--rk-spl:#56b4e9;--rk-sr:#e69f00;--rk-sen:#009e73}
+:root[data-cb][data-theme="dark"],:root[data-cb][data-theme="vivid"],:root[data-cb][data-theme="contrast"],:root[data-cb][data-theme="solardark"]{--good:#5aaeff;--bad:#ffa133;--rt-red:#ffa133;--rt-green:#5aaeff;--rk-att:#ff8a3d;--rk-gra:#5aaeff;--rk-sen:#3fd1a8}
+@media (prefers-color-scheme: dark){:root[data-cb]:not([data-theme]){--good:#5aaeff;--bad:#ffa133;--rt-red:#ffa133;--rt-green:#5aaeff;--rk-att:#ff8a3d;--rk-gra:#5aaeff;--rk-sen:#3fd1a8}}
+:root[data-cb] .bxrow.down .bxbar i{background:var(--bad)}
+[data-theme="contrast"] button.alt,[data-theme="contrast"] button.alt:hover{color:#000}

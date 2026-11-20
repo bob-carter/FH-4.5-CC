@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.29.0",
+  "version": "0.7.30.0",
   "changelog": [
+    {
+      "v": "0.7.30.0",
+      "date": "2026-11-20",
+      "notes": [
+        "Themes: four new ones. High contrast (black and white with yellow and cyan, thicker outlines, a clear focus ring, no faint text), Sepia (warm paper with brown ink and deep red), Solarized light and Solarized dark (the Solarized palette, text a shade stronger for readability). In the new layout More › Theme lists every theme with a swatch of its colours; the classic layout's theme drop-down has them too.",
+        "Colour-blind safe colours: a switch under the themes (and a tick box in the classic toolbar) that works with any theme. Good / bad (HP bars, hits and misses, + / − modifiers) become blue / orange, and the roll colours use the Okabe–Ito palette so Attack and Grapple no longer rely on red vs green. Like the theme, it applies to every open character."
+      ]
+    },
     {
       "v": "0.7.29.0",
       "date": "2026-11-20",

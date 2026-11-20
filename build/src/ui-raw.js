@@ -282,6 +282,9 @@ function render() {
   C = compute(ST);
   document.documentElement.dataset.theme = ST.ui.theme === "auto" ? "" : ST.ui.theme;
   if (ST.ui.theme === "auto") delete document.documentElement.dataset.theme;
+  // colour-blind safe colours (blue / orange for good / bad), on top of any theme
+  if (ST.ui.cb) document.documentElement.dataset.cb = "1";
+  else delete document.documentElement.dataset.cb;
   document.body.classList.toggle("dense", (ST.ui.density || "compact") === "compact");
   const y = window.scrollY;
   encNormalize();

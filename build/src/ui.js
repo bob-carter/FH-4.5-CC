@@ -117,11 +117,15 @@ function renderTop() {
         ["auto", "Theme: auto"],
         ["light", "Light"],
         ["dark", "Dark"],
-        ["vivid", "Vivid"]
+        ["vivid", "Vivid"],
+        ["contrast", "High contrast"],
+        ["sepia", "Sepia"],
+        ["solar", "Solarized light"],
+        ["solardark", "Solarized dark"]
       ],
       ST.ui.theme,
       'style="width:auto"'
-    )}${sel(
+    )}${chk("ui.cb", !!ST.ui.cb, "Colour-blind safe")}${sel(
       "ui.density",
       [
         ["compact", "Compact"],
