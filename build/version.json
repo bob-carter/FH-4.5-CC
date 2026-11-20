@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.33.0",
+  "version": "0.7.34.0",
   "changelog": [
+    {
+      "v": "0.7.34.0",
+      "date": "2026-11-20",
+      "notes": [
+        "Beta layout, Body & Pleasure › Trackers & items: the classic items list is replaced by 'Items in use': the equipped items as Gear's rows (tap one for held in, OD, Gemstone and the rest), the weight against capacity, a line for what else is carried, stored or on the ground, and Manage in Gear ▸. A Gemstone host row and the items on the ground within reach stay.",
+        "Beta layout, Build › Traits: Traits a Characteristic grants are rows under the owned ones (granted by …, free · no TP or also taken, what the grant adds, the rule text when unfolded) instead of the classic card.",
+        "Beta layout, Cybernetics: a Mod locked by a missing requirement shows as a 'locked' cell (hover for what it needs) instead of a plain greyed box.",
+        "Fix (both layouts): the custom clothing form opened on the free-form fields the first time even though a custom type was selected; it now opens on that type's form."
+      ]
+    },
     {
       "v": "0.7.33.0",
       "date": "2026-11-20",

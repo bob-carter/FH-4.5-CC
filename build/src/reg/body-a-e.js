@@ -825,6 +825,8 @@ REG("Cybernetics", {
                   const v = cy[key] | 0;
                   const lim = cyLimit(ST, g, m);
                   const reqBad = m[4] && !hasName(ST, m[4]);
+                  if (beta && reqBad && !v)
+                    return `<td class="num"><span class="cylock" title="Requires ${esc(m[4])}" aria-label="Locked: requires ${esc(m[4])}"><span aria-hidden="true">⊘</span> locked</span></td>`;
                   return `<td class="num"><input type="number" class="n s${v > lim ? " over" : ""}" min="0" max="${lim}" data-bind="chars.${i}.adv.cy.${key}" value="${v}" ${reqBad && !v ? 'disabled title="Requires ' + esc(m[4]) + '"' : ""}></td>`;
                 })
                 .join("")}</tr>`;

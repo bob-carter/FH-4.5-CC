@@ -355,6 +355,26 @@ function bbChars() {
     h
   );
 }
+// Traits a Characteristic gives for free (v0.7.34.0), as rows like the owned ones: "Granted by …", free or "also taken" (the
+// taken-again bonus), what the grant adds, and the rule text when unfolded. They apply automatically; there is nothing to switch.
+function bbGranted() {
+  const G = grantedTraits(ST);
+  if (!G.length) return "";
+  const RO = ST.ui.bbRow || {};
+  const rows = G.map(([k, src]) => {
+    const e = BYKEY[k];
+    if (!e) return "";
+    const own = ST.traits.some(o => o.key === k),
+      extra = (TRAIT_BOOSTS[src].traits || {})[e.n] || "",
+      rk = "granted:" + k,
+      open = !!RO[rk];
+    const fake = { tier: 0, tier2: 0, v: e.v ? e.v[1] : 0, k: {}, c: {} };
+    const mods = entryModChips(e, fake);
+    return `<div class="bbrow bbgrant bk-${esc(String(e.b || "").toLowerCase())}${open ? " open" : ""}"><div class="bbrh"><button class="bbrt" data-a="bbRowTog" data-k="${esc(rk)}" aria-expanded="${open}"><span class="bbrcar" aria-hidden="true"></span><span class="bbrn"><b>${esc(e.n)}</b><span class="tiny muted">${esc(e.b)} · ${esc(e.g)} · granted by ${esc(boostLabel(src))}</span></span></button><span class="bbract">${own ? '<span class="bptag on" title="Taken as a normal Trait too: its taken-again bonus applies">also taken</span>' : '<span class="bptag" title="Given by the Characteristic: no Trait Points">free · no TP</span>'}</span></div>
+      ${extra ? `<div class="bbabout">${esc(extra)}</div>` : ""}${open ? `${/No fixed modifiers/.test(mods) ? "" : `<div class="bbmods">${mods}</div>`}<details class="bbtext"><summary>Rule text</summary><div class="entry-text">${esc(((e.d ? e.d + "\n\n" : "") + (e.x || "")).trim() || "(no rule text)")}</div></details>` : ""}</div>`;
+  }).join("");
+  return `<div class="bbgranth"><span class="bplbl">Granted by Characteristics</span><span class="bcount">${G.length}</span><span class="tiny muted">apply automatically; taking one again as a normal Trait unlocks its “taken again” bonus</span></div>${rows}`;
+}
 function bbTraits() {
   const TB = { Physical: ["Physical"], Magic: ["Magic"], "Blessing & Curse Traits": ["BCTrait"] };
   const tab = Object.hasOwn(TB, ST.ui.traitTab) ? ST.ui.traitTab : "Physical";
@@ -367,7 +387,7 @@ function bbTraits() {
     .map(t => `<button class="bbch ${t === tab ? "on" : ""}" data-a="traitTab" data-k="${t}"><b>${esc(t)}</b></button>`)
     .join(
       ""
-    )}</div>${bbPicker("traits_" + tab.replace(/\W/g, ""), TB[tab], "Add a " + tab.replace(/s$/, "").replace(" Traits", " Trait") + (tab === "Blessing & Curse Traits" ? "" : " Trait"))}${grantedHTML()}${bbOwned("traits", ST.traits)}${regRule(ST, "dwUpgrades") ? `<div class="small muted">Dedicated Warrior upgrades active.</div>` : ""}`;
+    )}</div>${bbPicker("traits_" + tab.replace(/\W/g, ""), TB[tab], "Add a " + tab.replace(/s$/, "").replace(" Traits", " Trait") + (tab === "Blessing & Curse Traits" ? "" : " Trait"))}${bbOwned("traits", ST.traits)}${bbGranted()}${regRule(ST, "dwUpgrades") ? `<div class="small muted">Dedicated Warrior upgrades active.</div>` : ""}`;
   return bbCard("traits", "Traits", `<span class="${over ? "badline" : ""}">${tp}</span>`, h);
 }
 function bbNotes() {

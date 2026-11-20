@@ -328,9 +328,9 @@ const CU_PART = {
 const cuParts = L => [].concat(...(L || []).map(p => CU_PART[p] || [p]));
 const cuTpl = () => (DB.customCloth || []).find(t => t.n === ST.ui.cuType) || null;
 function customClothForm() {
-  const T = DB.customCloth || [],
-    t = cuTpl();
-  if (ST.ui.cuType == null && T.length) ST.ui.cuType = T[0].n;
+  const T = DB.customCloth || [];
+  if (ST.ui.cuType == null && T.length) ST.ui.cuType = T[0].n; // before cuTpl(): the first opening shows that type's form
+  const t = cuTpl();
   const typeSel = `<div><label>Custom type</label>${sel("ui.cuType", T.map(x => [x.n, x.n + " (" + x.layer + ", max " + x.max + " CD)"]).concat([["", "Other (free-form, GM)"]]), ST.ui.cuType || "")}</div>`;
   if (!t)
     return `<div class="row" style="margin-top:6px">${typeSel}<div><label>Name</label><input id="cuName" placeholder="Custom piece"></div><div><label>Layer</label>${sel("", ["Underwear", "Outerwear", "Overwear", "Armor"], "Outerwear", 'id="cuLayer"')}</div><div><label>Weight</label><input type="number" class="n" id="cuW" value="0"></div></div>

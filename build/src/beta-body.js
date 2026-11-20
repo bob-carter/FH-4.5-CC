@@ -350,12 +350,32 @@ function bxTrackersBody() {
   if (!rows.length && !chips.length && !acts.length) return "";
   return `<div class="bxsect"><div class="bplbl">Trackers</div>${rows.length ? `<div class="bxfxl">${rows.join("")}</div>` : ""}${chips.length ? `<div class="bxfxs">${chips.join("")}</div>` : ""}${acts.length ? `<div class="bxbtns">${acts.join("")}</div>` : ""}</div>`;
 }
+// the items in use (v0.7.34.0): the equipped ones as Gear's rows (tap one for its details: held in, OD, Gemstone…), the weight,
+// what else is carried, stored or dropped, with a link to Gear; a Gemstone host row and what is on the ground within reach stay
+function bxItemsInUse() {
+  const L = ST.items.map((o, i) => [o, i]).filter(([o]) => BYKEY[o.key] && o.eq && !o.dropped && !o.stored);
+  const carried = ST.items.filter(o => BYKEY[o.key] && !o.eq && !o.dropped && !o.stored).length,
+    stored = ST.items.filter(o => o.stored && !o.dropped).length,
+    dropped = ST.items.filter(o => o.dropped).length;
+  const gem = hostGemRow(),
+    pile = pileReachHTML();
+  if (!ST.items.length && !gem && !pile) return "";
+  const over = C.weight > C.stats.WC;
+  const rest = [
+    carried ? carried + " carried" : "",
+    stored ? stored + " stored" : "",
+    dropped ? dropped + " on the ground" : ""
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  return `<div class="bxsect"><div class="bxith"><span class="bplbl">Items in use</span><span class="tiny ${over ? "warnline" : "muted"}">weight ${C.weight} / ${C.stats.WC}${over ? " · over capacity" : ""}</span><button class="bplink" data-a="bpGoSheet" data-v="gear">Manage in Gear ▸</button></div>${gem ? `<div class="bgrow bgplain">${gem}</div>` : ""}${L.map(([o, i]) => bgItemRow(o, i)).join("") || '<div class="small muted">Nothing equipped.</div>'}${rest ? `<div class="tiny muted">Also: ${rest}.</div>` : ""}${pile ? `<div class="bxclassic">${pile}</div>` : ""}</div>`;
+}
 function bxTrack() {
   const t = bxTrackersBody(),
     tp = telepathyHTML(),
-    it = itemsDashHTML();
+    it = bxItemsInUse();
   if (!t && !tp && !it) return "";
-  const body = `${t}${tp ? `<div class="bxsect"><div class="bplbl">Telepathy</div><div class="bxclassic">${tp}</div></div>` : ""}${it ? `<div class="bxsect"><div class="bxclassic">${it}</div></div>` : ""}`;
+  const body = `${t}${tp ? `<div class="bxsect"><div class="bplbl">Telepathy</div><div class="bxclassic">${tp}</div></div>` : ""}${it}`;
   const n = TRK_DEF.filter(([k, , need]) => need.some(x => hasName(ST, x)) || trkGet(ST, k)).length;
   return bxCard(
     "bx_tr",
