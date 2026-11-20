@@ -631,6 +631,25 @@ REG("Dedicated Warrior", {
      }).join("")}</table></div></div></div>
      <div class="small" style="margin-top:6px">Spent: <b>${t.mm}</b> MM · <b>${t.mr}</b> MR → Max Mana now <b>${C.stats.MM}</b>, MR <b>${C.stats.MR}</b>${C.stats.MM < 0 || C.stats.MR < 0 ? ' <span class="warnline">⚠ spent more than the character has</span>' : ""}</div>`;
       return h;
+    },
+    // the new layout (v0.7.28.0): what is spent and left on top, then each bonus as a tile with its cost and an MM and an MR
+    // stepper (the same fields as the tables above)
+    bui(o, i, e) {
+      const A = advOf(o, e);
+      A.buy = A.buy || {};
+      A.roll = A.roll || {};
+      const t = this.totals(A),
+        over = C.stats.MM < 0 || C.stats.MR < 0;
+      const pair = (base, x, lim) =>
+        `<span class="dwst"><span class="tiny muted">MM</span>${num(base + ".MM", x.MM | 0, "xs", `min="0"${lim != null ? ` max="${lim}"` : ""} aria-label="With MM"`)}</span><span class="dwst"><span class="tiny muted">MR</span>${num(base + ".MR", x.MR | 0, "xs", `min="0"${lim != null ? ` max="${lim}"` : ""} aria-label="With MR"`)}</span>`;
+      const tile = (lab, cost, x, base, lim) => {
+        const n = (x.MM | 0) + (x.MR | 0);
+        return `<div class="dwt${n ? " on" : ""}"><div class="dwth"><b>${esc(lab)}</b><span class="bptag ${n ? "on" : ""}">+${n}</span></div><span class="tiny muted">${cost}</span><div class="dwsts">${pair(base, x, lim)}</div></div>`;
+      };
+      return `<div class="small muted">Exchange Max Mana (MM) or Mana Recovery (MR) for permanent bonuses. This character can't spend Mana.</div>
+       <div class="cytot"><span class="bprt"><span class="bprtk">MM spent</span><b class="num">${t.mm}</b></span><span class="bprt"><span class="bprtk">MR spent</span><b class="num">${t.mr}</b></span><span class="bprt${over ? " bad" : ""}"><span class="bprtk">Max Mana now</span><b class="num">${C.stats.MM}</b></span><span class="bprt${over ? " bad" : ""}"><span class="bprtk">MR now</span><b class="num">${C.stats.MR}</b></span></div>${over ? '<div class="warnline small">⚠ Spent more than the character has.</div>' : ""}
+       <div class="bbol">Bonuses</div><div class="dwts">${DW_BUY.map(([k, lab, cm, cr, lim]) => tile("+1 " + lab, `${cm} MM or ${cr} MR each · up to ${lim}`, A.buy[k] || {}, `chars.${i}.adv.buy.${k}`, lim)).join("")}</div>
+       <div class="bbol">Roll bonuses <span class="tiny muted" style="text-transform:none;letter-spacing:0">${DW_ROLL[0]} MM or ${DW_ROLL[1]} MR for each +1</span></div><div class="dwts dwts2">${ADV_ROLLS.map(([r, lab]) => tile(lab, "", A.roll[r] || {}, `chars.${i}.adv.roll.${r}`)).join("")}</div>`;
     }
   }
 });

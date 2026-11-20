@@ -1,7 +1,9 @@
-Full check: current v0.7.27.0 against HEAD (efaff9e)
+Full check: current v0.7.28.0 against HEAD (781f374)
 Goldens: 2431 / 2431 match
 Interactions: 26 / 26 match
-Tables: identical (462 entries)
-Rules: 483 / 483 pass
+Tables: 2 differences (462 entries)
+  ADV Cybernetics: differs
+  ADV Dedicated Warrior: differs
+Rules: 484 / 484 pass
 Files: 71 / 71 pass
-PASSED in 158 s
+FAILED in 157 s

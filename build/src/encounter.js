@@ -48,7 +48,9 @@ function defenseChain(p, tC, tst, all) {
   else if (p.type === "GRA") {
     const limbs = tC.parts.filter(x => /Arm|Leg/.test(x.n));
     const b = limbs.filter(x => tst.bound[x.n] && !((tst.boundBy || {})[x.n] || {}).ice).length;
-    chain = !b ? ["EVA", "BAR"] : b < limbs.length ? ["ESC", "EVA", "BAR"] : ["ESC"];
+    // some limbs Bound: straight to Evasion (disabled if the Legs are Bound), then Barrier; Escape is no longer rolled first
+    // (user ruling 2026-11-20, changing the Base Mechanics Roll Order line "Escape → Evasion → Barrier"); all limbs Bound: Escape
+    chain = b < limbs.length ? ["EVA", "BAR"] : ["ESC"];
   } else if (p.type === "VIO") {
     const h = holeFor(p.zone);
     const stg = h ? tst.pen[h] | 0 : 0;

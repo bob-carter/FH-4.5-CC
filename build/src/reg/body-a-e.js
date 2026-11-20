@@ -775,14 +775,17 @@ REG("Cybernetics", {
       }
       return L;
     },
-    ui(o, i, e) {
+    // beta: the new layout (v0.7.28.0): the totals as tiles, an area folded until it has Mods
+    ui(o, i, e, beta) {
       const A = advOf(o, e),
         cy = A.cy || (A.cy = {});
       const all = !!ST.ui.cyAll;
       const total = Object.values(cy).reduce((a, b) => a + (b | 0), 0);
       const cyb = cyParts(cy, C.parts);
       const has = nm => Object.keys(cy).some(k => k.split("|")[2] === nm && (cy[k] | 0) > 0);
-      let h = `<div class="flex small" style="margin-bottom:8px"><span><b>${total}</b> Mod${total === 1 ? "" : "s"}</span><span>Resistance <b class="neg">−${total}</b>${has("Soul Lifter") && A.lifter !== "RES" ? " (moved to " + RNAME[A.lifter] + ")" : ""}</span><span>MR <b class="neg">−${2 * total}</b></span><span>Cybernetic parts: ${cyb.size ? [...cyb].map(p => `<span class="chip">⚙ ${esc(p)}</span>`).join("") : '<span class="muted">none</span>'}</span>
+      let h = beta
+        ? `<div class="cytot"><span class="bprt"><span class="bprtk">Mods</span><b class="num">${total}</b></span><span class="bprt"><span class="bprtk">Resistance</span><b class="num neg">−${total}</b>${has("Soul Lifter") && A.lifter !== "RES" ? `<span class="tiny muted">moved to ${RNAME[A.lifter]}</span>` : ""}</span><span class="bprt"><span class="bprtk">MR</span><b class="num neg">−${2 * total}</b></span><span class="bprt cytotp"><span class="bprtk">Cybernetic parts</span><span>${cyb.size ? [...cyb].map(p => `<span class="chip">⚙ ${esc(p)}</span>`).join("") : '<span class="muted small">none</span>'}</span></span></div><label class="bbswr cyall"><span class="bpsw"><input type="checkbox" data-bind="ui.cyAll" ${all ? "checked" : ""}><span></span></span><span>Show areas the character doesn't qualify for</span></label>`
+        : `<div class="flex small" style="margin-bottom:8px"><span><b>${total}</b> Mod${total === 1 ? "" : "s"}</span><span>Resistance <b class="neg">−${total}</b>${has("Soul Lifter") && A.lifter !== "RES" ? " (moved to " + RNAME[A.lifter] + ")" : ""}</span><span>MR <b class="neg">−${2 * total}</b></span><span>Cybernetic parts: ${cyb.size ? [...cyb].map(p => `<span class="chip">⚙ ${esc(p)}</span>`).join("") : '<span class="muted">none</span>'}</span>
       <label class="inline" style="margin-left:auto">${`<input type="checkbox" data-bind="ui.cyAll" ${all ? "checked" : ""}>`}Show groups the character doesn't qualify for</label></div>`;
       for (const cat of CY_CATS) {
         const groups = CY_GROUPS.filter(g => g.cat === cat);
@@ -851,7 +854,7 @@ REG("Cybernetics", {
           <div class="tw"><table class="cyt"><tr><th>Part</th>${head}</tr>${rows}</table></div></div>`;
         }
         if (body)
-          h += `<details class="more cycat" ${ST.ui["cyc_" + cat] === false ? "" : "open"} data-a="cyCat" data-ev="toggle" data-cat="${esc(cat)}"><summary>${esc(cat)} <span class="muted small">· ${catN} Mod${catN === 1 ? "" : "s"}</span></summary>${body}</details>`;
+          h += `<details class="more cycat" ${(beta ? ST.ui["cyc_" + cat] === true || (catN > 0 && ST.ui["cyc_" + cat] !== false) : ST.ui["cyc_" + cat] !== false) ? "open" : ""} data-a="cyCat" data-ev="toggle" data-cat="${esc(cat)}"><summary>${esc(cat)} <span class="muted small">· ${catN} Mod${catN === 1 ? "" : "s"}</span></summary>${body}</details>`;
       }
       // magicktech controls
       if (has("Overclock") || has("Soul Lifter"))

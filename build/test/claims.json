@@ -712,8 +712,9 @@
    "where": "encounter.js defenseChain: the Reactionary sequence for each Offensive Roll"
   },
   "Base|Action Order|Grapple (Some Limbs Bound) | Escape → Evasion (Disabled If Legs Bound) → Barrier": {
-   "s": "built",
-   "where": "encounter.js defenseChain: the Reactionary sequence for each Offensive Roll"
+   "s": "ruling",
+   "r": "Grapple with some limbs Bound: Escape is no longer rolled; straight to Evasion (disabled if the Legs are Bound), then Barrier (encounter.js defenseChain).",
+   "d": "2026-11-20"
   },
   "Base|Action Order|Grapple (All Limbs Bound) | Escape": {
    "s": "built",

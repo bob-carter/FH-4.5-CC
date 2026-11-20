@@ -270,7 +270,8 @@ function bbEntryControls(kind, i, o, e) {
   let h = "";
   const R = REGS[e.n];
   // a detailed editor that sets the choice itself (Gemstone Host's form…) replaces the choice cards
-  const adv = ADV[e.n] && kind === "chars" ? ADV[e.n].ui(o, i, e) : "",
+  const A = ADV[e.n],
+    adv = A && kind === "chars" ? (A.bui ? A.bui(o, i, e) : A.ui(o, i, e, true)) : "",
     advTier = adv.includes('"' + kind + "." + i + ".tier") || adv.includes('data-a="advTier');
   if (e.t && e.t.length && !(R && R.noTierPick) && !advTier) h += bbTierPick(kind, i, o, e, "tier");
   if (e.t2 && e.t2.length) h += bbTierPick(kind, i, o, e, "tier2");
@@ -283,7 +284,7 @@ function bbEntryControls(kind, i, o, e) {
   else if (e.k) h += bbKList(kind, i, o, e);
   if (i === bbTentRow(kind)) {
     const t = tentAdvHTML();
-    if (t) h += `<div class="bbopt bbadv"><span class="bbol">Tentacles</span>${t}</div>`;
+    if (t) h += `<div class="bbopt bbadv bbtent">${t}</div>`;
   }
   h += bbBoosts(kind, i, o, e) + bbConds(kind, i, o, e);
   return h;

@@ -1590,3 +1590,42 @@ body.beta #app select option,body.beta #app select optgroup{background:var(--pan
 .bbmenup button{text-align:left}
 .bbrow .bbctl{flex-wrap:nowrap}
 .bbtcs{align-items:start;align-content:start}
+/* v0.7.28 · the detailed editors inside Build rows (new layout) */
+.bbadv{display:flex;flex-direction:column;gap:8px}
+.bbadv .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;align-items:start;margin:0}
+.bbadv .row>div{min-width:0;display:flex;flex-direction:column;gap:4px}
+.bbadv .row>div.shrink{flex:none}
+.bbadv label:not(.bbswr):not(.bbswl):not(.inline):not(.ctog){font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.bbadv select{max-width:100%}
+.bbadv input:disabled:not([type=checkbox]){border-color:transparent;background:transparent;font-weight:700;color:var(--text);padding-left:0;box-shadow:none}
+.bbadv table{font-size:12.5px;border-collapse:separate;border-spacing:0}
+.bbadv th{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);vertical-align:bottom;padding:4px 6px;border-bottom:1px solid var(--line)}
+.bbadv td{padding:4px 6px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);vertical-align:middle}
+.bbadv tr:last-child td{border-bottom:0}
+.bbadv .flex{flex-wrap:wrap;gap:6px;align-items:center}
+.bbadv .note{font-size:12px}
+.bbtent>.more>summary,.bbtent>details>summary{font-weight:700}
+/* Cybernetics: totals as tiles, areas as folds */
+.cytot{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px}
+.cytot .bprt.cytotp{grid-column:span 2}
+.cytot .bprt.bad{border-color:var(--bad)}
+.cyall{margin:2px 0 4px}
+.bbadv .cycat{border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:0;margin:0}
+.bbadv .cycat>summary{padding:8px 12px;font-weight:700;cursor:pointer}
+.bbadv .cycat[open]>summary{border-bottom:1px solid var(--line)}
+.bbadv .cycat>.cyg{padding:8px 12px}
+.bbadv .cycat>.cyg+.cyg{border-top:1px dashed var(--line)}
+.bbadv .cyt input{width:64px}
+/* Dedicated Warrior: one tile per bonus */
+.dwts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.dwts2{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.dwt{display:flex;flex-direction:column;gap:4px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);min-width:0}
+.dwt.on{border-color:var(--accent)}
+.dwth{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.dwsts{display:flex;gap:8px;flex-wrap:wrap}
+.dwst{display:inline-flex;align-items:center;gap:4px}
+.bbadv .tw{overflow-x:auto;max-width:100%}
+.bbadv th{text-transform:none;letter-spacing:0;font-size:11px;white-space:normal}
+.bbadv input:disabled:not([type=checkbox]){width:auto;min-width:4ch;field-sizing:content}
+.bbadv .row>div{align-items:flex-start}
+.bbadv .row>div>select,.bbadv .row>div>.kseg,.bbadv .row>div>.kstep{align-self:stretch}
