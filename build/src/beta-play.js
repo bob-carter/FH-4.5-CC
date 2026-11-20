@@ -1212,8 +1212,8 @@ const BP_DET = [
 ];
 function bpDetails(s) {
   const k = s.ui.bDet || "";
-  const forms = hasHenshin(s) ? renderForms() : "",
-    mech = renderMech();
+  const forms = bfForms(),
+    mech = bfMech();
   const L = BP_DET.filter(([v]) => v !== "forms" || forms || mech);
   // what each tab holds right now, as a count on it
   const cnt = {
@@ -1246,7 +1246,7 @@ function bpDetails(s) {
       .join("");
     body = t || `<div class="small muted">No trackers.</div>`;
   } else if (k === "ref") body = bpRefSummary();
-  else if (k === "forms") body = `<div class="bxclassic">${forms + mech}</div>`;
+  else if (k === "forms") body = forms + mech;
   return `<div class="bpdet"><div class="bpdtabs" role="tablist" aria-label="Details">${tabs}</div>${body ? `<div class="bpdbody">${body}</div>` : ""}</div>`;
 }
 // Dice & modifiers at a glance: each roll's die and modifier total (hover a total for its sources), damage, Damage Negation;

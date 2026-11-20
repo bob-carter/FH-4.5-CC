@@ -1524,3 +1524,34 @@ body.beta #app select option,body.beta #app select optgroup{background:var(--pan
 .brlh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .brlh .bxbtns{margin-left:auto}
 .brlog{max-height:none;overflow:visible}
+/* v0.7.26 · Gear's Add panels in the new style */
+.bgaddp .bbpickbody{display:flex;flex-direction:column;gap:8px}
+.bgaddx{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.bgaddx>summary{font-weight:600}
+.bgaddrow{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-top:8px}
+.bgaddrow .bxtile{flex:0 1 auto;min-width:150px}
+.bgcustom .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.bgcustom .row>div{flex:1 1 150px;min-width:0;display:flex;flex-direction:column;gap:3px}
+.bgcustom label{font-size:12px;color:var(--muted)}
+.bgcustom .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
+.bgcustom .kgrid label{display:flex;flex-direction:column;gap:3px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.bgcustom .flex{flex-wrap:wrap;gap:8px}
+.bgcustom .kgrid{border:0;padding:0;background:none}
+.bgcustom .kgrid label{align-items:flex-start;text-align:left}
+.bgaddrow .bxtile select{width:auto;max-width:100%}
+/* v0.7.26 · Forms & Mech in the new layout */
+.bfblk{display:flex;flex-direction:column;gap:8px}
+.bfblk+.bfblk{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.bfh{display:flex;align-items:center;gap:8px}
+.bfh .bplbl{margin:0}
+.bptag.on{border-color:var(--accent);color:var(--accent)}
+.bfrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bfrow .bxbtns{margin-left:auto}
+.bfstates{flex-wrap:wrap;max-width:100%}
+.bfname{flex:1 1 220px;max-width:360px}
+.bfname input{width:100%}
+.bfsw{display:flex;flex-wrap:wrap;gap:6px 16px}
+.bfbat{display:grid;grid-template-columns:auto minmax(80px,1fr) auto auto;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.bfbat .bxbar i{background:var(--accent)}
+.bfbat>b{font-size:17px}
+.bfblk .bxtile select{width:100%}

@@ -75,7 +75,7 @@ function bbIdentity() {
      <div class="small muted">Enemies have no Corruption, EP or Trait Points; prerequisite traits are granted free (tick “free” on a trait).</div>`;
   } else
     h += `<div class="small muted">Type sets the default stats, dice rules and starting Corruption. Enemies use their Category instead.</div>`;
-  const fm = (hasHenshin(ST) ? renderForms() : "") + renderMech();
+  const fm = bfForms() + bfMech();
   if (fm) h += `<div class="bbsub">${fm}</div>`;
   return bbCard("id", "Identity", isE ? "Enemy · " + esc(ST.enemy.cat) : esc(t), h);
 }
@@ -444,6 +444,10 @@ const bbCard = (id, title, sub, body) =>
 // the entry picker: Book, a search, the Group, then the entries as a list; the chosen one shows its modifiers, warnings and
 // rule text with Add and Preview (Live stats shows what adding it changes)
 function bbPicker(kind, books, title) {
+  return `<details class="bbpick" ${ST.ui["bbPick_" + kind] ? "open" : ""} data-a="bbPickOpen" data-k="${kind}"><summary>+ ${esc(title)}</summary><div class="bbpickbody">${bbPickerBody(kind, books)}</div></details>`;
+}
+// the picker itself (also Gear › + Add Item: kind "items", no Live stats preview; an item shows its point cost and weight)
+function bbPickerBody(kind, books) {
   const P = ST.ui["pick_" + kind] || (ST.ui["pick_" + kind] = { book: books[0], group: "", q: "", sel: "" });
   if (!books.includes(P.book)) P.book = books[0];
   const un = anySecOf(ST),
@@ -471,7 +475,8 @@ function bbPicker(kind, books, title) {
     BCTrait: "Blessing & Curse",
     Item: "Items"
   };
-  const owned = new Set((kind === "chars" ? ST.chars : ST.traits).map(o => o.key));
+  const isItem = kind === "items";
+  const owned = new Set((kind === "chars" ? ST.chars : isItem ? ST.items : ST.traits).map(o => o.key));
   let body = `<div class="bbpk">${books.length > 1 ? `<span class="bseg">${books.map(b => `<button class="${P.book === b ? "on" : ""}" data-a="bbPk" data-k="${kind}" data-f="book" data-v="${b}">${esc(BL[b] || b)}</button>`).join("")}</span>` : ""}
     <input class="bbpkq" data-bind="ui.pick_${kind}.q" value="${esc(P.q || "")}" placeholder="Search names and rule text" aria-label="Search">
     ${q ? `<button class="sm" data-a="bbPk" data-k="${kind}" data-f="q" data-v="">Clear</button>` : sel(`ui.pick_${kind}.group`, groups, P.group, 'aria-label="Group" class="bbpkg"')}</div>
@@ -499,9 +504,9 @@ function bbPicker(kind, books, title) {
          ""
        )}${w.map(x => `<div class="warnline small">⚠ ${esc(x)}</div>`).join("")}${e.max && lim >= e.max ? `<div class="warnline small">⚠ Group limit reached (${e.max})</div>` : ""}
      <details class="bbtext"><summary>Rule text</summary><div class="entry-text">${esc(((e.d ? e.d + "\n\n" : "") + (e.x || "")).trim() || "(no rule text)")}</div>${e.note ? `<div class="note">${esc(e.note)}</div>` : ""}</details>
-     <div class="bbbtns"><button class="primary" data-a="addEntry" data-k="${kind}">Add ${esc(e.n)}</button><button class="sm ${prev ? "primary" : ""}" data-a="bbPrev" data-k="${kind}" aria-pressed="${prev}">${prev ? "Previewing" : "Preview"} in Live stats</button></div></div>`;
+     <div class="bbbtns"><button class="primary" data-a="addEntry" data-k="${kind}">Add ${esc(e.n)}</button>${isItem ? `<span class="tiny muted">${ITEM_COST[itemCat(e)] || 0} point${ITEM_COST[itemCat(e)] === 1 ? "" : "s"} · weight ${esc(String(itemProps(e, fake).w))}</span>` : `<button class="sm ${prev ? "primary" : ""}" data-a="bbPrev" data-k="${kind}" aria-pressed="${prev}">${prev ? "Previewing" : "Preview"} in Live stats</button>`}</div></div>`;
   }
-  return `<details class="bbpick" ${ST.ui["bbPick_" + kind] ? "open" : ""} data-a="bbPickOpen" data-k="${kind}"><summary>+ ${esc(title)}</summary><div class="bbpickbody">${body}</div></details>`;
+  return body;
 }
 
 // ---- Blessings & Curses: what to place and how strong, where on the body (the figure: tap a part, pick the location), then

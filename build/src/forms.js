@@ -129,6 +129,23 @@ function renderForms() {
    <div class="tiny muted" style="margin-top:6px">Each state has its own Characteristics, Traits and Blessings & Curses; edit whichever state is active. ${FORM_SHARED.join(" and ")} apply to every state. Items and clothing carry over unless marked “${esc("only in this state")}”. Transforming from ${mg ? "Civilian" : "Unpowered"} fully heals and removes all penalties.
    ${mg ? "Civilian: no Level Up bonuses, Offensive/Evasion/Escape/Struggle on d10; transforming needs a successful Short or Long Rest and 100 Mana; the Magical Girl State costs 100 Mana per turn." : "Unpowered: no Mana or Spells (Traits per the checkbox above); transforming costs 1 AP, once per Battle."} Battles always start Untransformed.</div></div>`;
 }
+// the new layout's Transformation block (v0.7.26.0): the states as one strip (tap to switch), the active state's name and Delete,
+// switches for the Trait and Gemstone options, the rules in a fold; the same fields and actions as renderForms
+function bfForms() {
+  if (!hasHenshin(ST)) return "";
+  const F = formsOf(ST),
+    mg = isMG(ST),
+    act = F.list.find(x => x.id === F.active);
+  const st = (id, lab) =>
+    `<button class="${F.active === id ? "on" : ""}" data-a="formGo" data-id="${id}" aria-pressed="${F.active === id}">${esc(lab)}</button>`;
+  const sw = (bind, on, lab) =>
+    `<label class="bbswl"><span class="bpsw"><input type="checkbox" data-bind="${bind}" ${on ? "checked" : ""}><span></span></span>${esc(lab)}</label>`;
+  return `<div class="bfblk"><div class="bfh"><span class="bplbl">Transformation</span><span class="bptag ${F.active === "base" ? "" : "on"}">${esc(formName(ST))}</span></div>
+   <div class="bfrow"><span class="bseg bfstates" role="group" aria-label="States">${st("base", mg ? "Civilian" : "Unpowered")}${F.list.map(f => st(f.id, f.name)).join("")}</span><span class="bxbtns"><button class="sm" data-a="formAdd" data-k="copy" title="A new Transformed state starting from this state's Characteristics and Traits">+ State (copy)</button><button class="sm" data-a="formAdd" data-k="blank" title="A new Transformed state with no Characteristics or Traits">+ State (blank)</button></span></div>
+   ${act ? `<div class="bfrow"><label class="bxtile bfname"><span class="bprtk">State name</span>${txt(`forms.list.${F.list.indexOf(act)}.name`, act.name)}</label><button class="sm danger" data-a="formDel" data-id="${act.id}">Delete this state</button></div>` : ""}
+   <div class="bfsw">${sw("forms.disableTraits", F.disableTraits !== false, "Disable all Traits while " + (mg ? "Civilian" : "Unpowered"))}${mg && typeof gemState === "function" && gemState(ST) ? sw("cur.mgGem", !!ST.cur.mgGem, "Pay from the Special Gemstone first (" + gemStoredMana(ST) + " stored)") : ""}</div>
+   <details class="bxmore"><summary>How states work</summary><div class="small muted">Each state has its own Characteristics, Traits and Blessings & Curses; edit whichever state is active. ${esc(FORM_SHARED.join(" and "))} apply to every state. Items and clothing carry over unless marked “only in this state”. Transforming from ${mg ? "Civilian" : "Unpowered"} fully heals and removes all penalties. ${mg ? "Civilian: no Level Up bonuses, Offensive / Evasion / Escape / Struggle on d10; transforming needs a successful Short or Long Rest and 100 Mana; the Magical Girl State costs 100 Mana per turn." : "Unpowered: no Mana or Spells (Traits per the switch above); transforming costs 1 AP, once per Battle."} Battles always start Untransformed.</div></details></div>`;
+}
 const FORM_ACT = {
   async formGo(el) {
     const id = el.dataset.id,

@@ -450,6 +450,28 @@ function mechWarn(st, o, to) {
   if (st.cur.inBattle && (st.cur.ap | 0) < 1) W.push("Switching costs 1 AP (has " + (st.cur.ap | 0) + ").");
   return W;
 }
+// the new layout's Mech Mode block (v0.7.26.0): the mode as two buttons, the battery as a meter, where the power comes from,
+// Draw as a switch, Power Source and the C.O.C.B.L.O.C mode as tiles, the rules in a fold; the same fields and actions as renderMech
+function bfMech() {
+  const o = mechRec(ST);
+  if (!o) return "";
+  const i = ST.chars.indexOf(o),
+    t = o.tier | 0,
+    cap = mechCap(o, ST),
+    bat = o.bat | 0,
+    g = typeof gemState === "function" && gemState(ST),
+    gem = mechGem(ST);
+  const md = (m, lab) =>
+    `<button class="${t === m ? "on" : ""}" data-a="mechGo" data-id="${m}" aria-pressed="${t === m}">${esc(lab)}</button>`;
+  const pct = cap ? Math.max(0, Math.min(100, (bat / cap) * 100)) : 0;
+  const lv = mechLvBat(ST);
+  return `<div class="bfblk"><div class="bfh"><span class="bplbl">Mech Mode</span><span class="bptag ${t ? "on" : ""}">${t ? "Full Mech Mode" : "Compact Mode"}</span></div>
+   <div class="bfrow"><span class="bseg" role="group" aria-label="Mech Mode">${md(0, "Compact")}${md(1, "Full Mech")}</span>${g ? `<span class="bseg" role="group" aria-label="Power from"><button class="${gem ? "" : "on"}" data-a="mechPwr" data-id="">Battery</button><button class="${gem ? "on" : ""}" data-a="mechPwr" data-id="gem" ${g.A.od > 0 ? "" : "disabled"}>Gemstone (${Math.max(0, g.A.mm | 0)})</button></span>` : ""}</div>
+   <div class="bfbat"><span class="bprtk">Internal Battery</span><span class="bxbar"><i style="width:${pct}%"></i></span><b class="num">${bat}</b><span class="muted small">/ ${cap}${lv ? ` <span class="tiny">(+${lv} Level Up)</span>` : ""}</span></div>
+   <div class="bfsw"><label class="bbswl" title="Draw: all Mana use comes from the battery (Spells, and the Magical Girl State's upkeep in Full Mech). Off: Full Mech still pays Mana costs from the battery; the upkeep comes from her own Mana."><span class="bpsw"><input type="checkbox" data-a="gemDraw" data-ev="change" data-id="mech" ${ST.cur.draw === "mech" ? "checked" : ""} ${mechBat(ST) > 0 ? "" : "disabled"}><span></span></span>Draw from the battery</label></div>
+   <div class="bxtiles"><label class="bxtile"><span class="bprtk">Power Source</span>${sel(`chars.${i}.src`, [["", "—"]].concat(Object.keys(TECH_SRC).map(k => [k, k + ": " + TECH_SRC[k].join(" & ") + " ½"])), o.src || "")}</label><label class="bxtile"><span class="bprtk">C.O.C.B.L.O.C</span><select data-a="cocSet" data-ev="change">${COC_MODES.map(([v, l]) => `<option value="${v}" ${(ST.coc || "") === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label></div>
+   <details class="bxmore"><summary>How Mech Mode works</summary><div class="small muted">Switching costs 1 AP in battle and can't be done while Bound or Penetrated. Compact: Traits disabled. Full Mech: runs on the Internal Battery (10 Mana a roll or change of Position; Mana costs come from it; empty, it shuts down; a Rest recharges it), HP doubled, only Tentacles, Steel Chains, Glacialis: Corrupted or Sticky Goop can Bind them. Clothing and items carry over unless ticked “only this one” under Mech Mode. Battery size: on the Characteristic's row. A Gemstone Host can power Full Mech from the Special Gemstone instead (switch for 1 AP). A Level Up's MM bonus can go into the battery (Level-Up Bonuses: Mech Battery +50). With a Power Source, Full Mech lets Mundane, One Spell Pony, Chosen Discipline and Dedicated Warrior characters use Spells and Barriers from the battery.</div></details></div>`;
+}
 function renderMech() {
   const o = mechRec(ST);
   if (!o) return "";

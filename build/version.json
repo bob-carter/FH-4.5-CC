@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.25.0",
+  "version": "0.7.26.0",
   "changelog": [
+    {
+      "v": "0.7.26.0",
+      "date": "2026-11-20",
+      "notes": [
+        "Beta layout: Gear's Add panels rebuilt. + Add Item uses the Build picker (search names and rule text, the group, the entries as a list with a one-line summary and 'owned', the chosen item's modifiers and rule text, its point cost and weight, Add). + Add Clothing or Armor gets the same shape: Underwear / Outerwear / Overwear / Armor tabs, a search across every layer, the group, the pieces as a list (CD and weight), the chosen piece's CD by part, text and group rules, Add; the Armor Piece and the custom piece sit in folds that remember whether they are open. Adding runs the same actions as before.",
+        "Beta layout: Forms & Mech rebuilt (Build › Identity and Play › Details › Forms & Mech). Transformation: the states as one strip (tap to switch), + State (copy / blank), the active state's name and Delete, switches for 'Disable all Traits' and paying from the Special Gemstone, the rules in a fold. Mech Mode: Compact / Full Mech, Battery / Gemstone power, the Internal Battery as a meter, Draw as a switch, Power Source and C.O.C.B.L.O.C as tiles, the rules in a fold. The same fields and actions as the classic cards, which the classic layout keeps."
+      ]
+    },
     {
       "v": "0.7.25.0",
       "date": "2026-11-20",
