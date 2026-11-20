@@ -13955,5 +13955,25 @@
    "b": "Items",
    "q": "Alternatively, Two Arms or Legs can be Restrained Together."
   }
+ ],
+ "mode.rapidX2": [
+  {
+   "b": "Soul",
+   "q": "Nail them before they can react! Double Roll in exchange for Quartering Damage (Rounded Down)."
+  },
+  {
+   "r": "Rapid casting: 'Double Roll' means the number rolled is doubled (×2), not rolled twice.",
+   "d": "2026-11-20"
+  }
+ ],
+ "breath.rapidTwice": [
+  {
+   "b": "Soul",
+   "q": "Rapid Breath | Can Double Roll for Breath in exchange for Quartering Damage (Rounded Down)."
+  },
+  {
+   "r": "Rapid Breath: 'Double Roll' means rolling twice and keeping the higher roll, not doubling the result.",
+   "d": "2026-11-20"
+  }
  ]
 }

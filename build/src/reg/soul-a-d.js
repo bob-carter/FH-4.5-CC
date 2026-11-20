@@ -816,6 +816,7 @@ REG("Draconic Spirit", {
   raw(st, o, r, dice, type) {
     if ((st.roll.type || "") !== "SR:Draconic Spirit") return;
     if (drakeTal(st) === "Power Breath") return [fl(r / 2), "Power Breath: roll halved"];
+    // Rapid Breath's "Double Roll" rolls twice and keeps the higher (user ruling 2026-11-20; Rapid casting instead doubles the result)
     if (drakeTal(st) === "Rapid Breath") {
       const r2 = rnd(dice);
       return [Math.max(r, r2), "Rapid Breath: rolled twice (" + r + ", " + r2 + ")"];

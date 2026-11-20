@@ -28699,8 +28699,9 @@
    "where": "entry Draconic Spirit (its data / registry record)"
   },
   "Soul|Choose No More than One|Rapid Breath | Can Double Roll for Breath in exchange for Quartering Damage (Rounded Down).": {
-   "s": "built",
-   "where": "entry Draconic Spirit (its data / registry record)"
+   "s": "ruling",
+   "r": "Rapid Breath: 'Double Roll' means rolling twice and keeping the higher roll, not doubling the result. Damage quartered (soul-a-d.js Draconic Spirit).",
+   "d": "2026-11-20"
   },
   "Soul|Choose No More than One|Power Breath | Can Triple Damage for Breath in exchange for Halving Roll (Rounded Down).": {
    "s": "built",
@@ -29935,8 +29936,9 @@
    "where": "entry Polemokinesis (its data / registry record)"
   },
   "Soul|Mana Cost: Halved (Rounded Down)|Nail them before they can react! Double Roll in exchange for Quartering Damage (Rounded Down).": {
-   "s": "built",
-   "where": "entry Polemokinesis (its data / registry record)"
+   "s": "ruling",
+   "r": "Rapid casting: 'Double Roll' means the number rolled is doubled (×2), not rolled twice. Cost halved, damage quartered (actions.js, advanced.js pkCost).",
+   "d": "2026-11-20"
   },
   "Soul|Mana Cost: Double|Slow, but devastating if it hits. Triple Damage in exchange for Halving Roll (Rounded Down).": {
    "s": "built",

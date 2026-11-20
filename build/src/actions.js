@@ -731,6 +731,7 @@ function doCombatRoll() {
     }
     if (spell) {
       const md = R.spMode || "Normal";
+      // Rapid's "Double Roll" doubles the number rolled (user ruling 2026-11-20; Rapid Breath instead rolls twice, soul-a-d.js)
       if ((/Rapid/.test(md) && md !== "Rapid+Power+Dense") || md === "Rapid+Power+Dense") {
         mul += 2;
         lines.push("×2 Rapid casting");
