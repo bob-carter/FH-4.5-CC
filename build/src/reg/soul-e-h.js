@@ -323,6 +323,26 @@ REG("Fundamental Force Imbalance", {
         .filter(r => r.n)
         .map(r => "   " + r.n + " pts: " + FFI[r.b][3] + " / " + FFI[r.p][5]);
     },
+    // the new layout (v0.7.36.0): a points meter (200 in total, 100 per force), then each pair as a row: Bonus ↔ Penalty, its
+    // points stepper and what it does, with remove
+    bui(o, i, e) {
+      const A = advOf(o, e);
+      const rows = A.rows || (A.rows = []);
+      const c = ffiCheck(ST, rows);
+      const bOpts = Object.keys(FFI).map(k => [k, ffiName(k) + ": " + FFI[k][3]]),
+        pOpts = Object.keys(FFI).map(k => [k, ffiName(k) + ": " + FFI[k][5]]);
+      const pct = Math.min(100, (c.tot / 200) * 100);
+      return `<div class="small muted">Each point raises both the chosen Bonus and Penalty. They may come from different forces, but a force can't be both Resilient and Vulnerable. Max 200 points in total and 100 per force.</div>
+     <div class="ffim"><span class="bprtk">Points</span><span class="bxbar"><i style="width:${pct}%"></i></span><b class="num">${c.tot}</b><span class="muted small">/ 200</span>${Object.keys(
+       c.force
+     )
+       .map(f => `<span class="bptag${c.force[f] > 100 ? " warn" : ""}">${esc(f)} ${c.force[f]}/100</span>`)
+       .join("")}</div>
+     ${rows.length ? `<div class="ffirs">${rows.map((r, j) => `<div class="ffir"><label class="bxtile"><span class="bprtk">Bonus</span>${sel(`chars.${i}.adv.rows.${j}.b`, bOpts, r.b)}</label><span class="ffiarr" aria-hidden="true">↔</span><label class="bxtile"><span class="bprtk">Penalty</span>${sel(`chars.${i}.adv.rows.${j}.p`, pOpts, r.p)}</label><label class="bxtile ffin"><span class="bprtk">Points</span>${num(`chars.${i}.adv.rows.${j}.n`, r.n | 0, "xs", 'min="0" max="100"')}</label><span class="ffie">${chipsFor(Object.fromEntries(Object.entries(FFI[r.b][2]).map(([k, v]) => [k, v * (r.n | 0)])))}${chipsFor(Object.fromEntries(Object.entries(FFI[r.p][4]).map(([k, v]) => [k, v * (r.n | 0)])))}</span><button class="sm danger" data-a="ffiRm" data-i="${i}" data-j="${j}" aria-label="Remove this pair">✕</button></div>`).join("")}</div>` : '<div class="small muted">No points spent yet.</div>'}
+     <div class="bxbtns"><button class="sm" data-a="ffiAdd" data-i="${i}">+ Add a Bonus / Penalty pair</button></div>
+     ${c.w.map(w => `<div class="warnline small">⚠ ${esc(w)}</div>`).join("")}
+     <div class="tiny muted">Damage Negation and extra damage received show in Dice & modifiers › Damage.</div>`;
+    },
     ui(o, i, e) {
       const A = advOf(o, e);
       const rows = A.rows || (A.rows = []);

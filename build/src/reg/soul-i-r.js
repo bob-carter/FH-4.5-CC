@@ -137,6 +137,24 @@ REG("Inked", {
         .filter(k => tat[k])
         .map(k => "   " + k + ": +2 " + RNAME[tat[k]]);
     },
+    // the new layout (v0.7.36.0): the totals as tiles, then one tile per body part showing its tattoo, with its picker
+    bui(o, i, e) {
+      const tat = advOf(o, e).tat || (o.adv.tat = {});
+      const n = Object.values(tat).filter(Boolean).length;
+      const per = {};
+      Object.values(tat).forEach(r => {
+        if (r) per[r] = (per[r] || 0) + 2;
+      });
+      return `<div class="small muted">One tattoo per body part. Each gives +2 to its roll, +2 to all Sensitivity Rolls and +2 Corruption.</div>
+     <div class="cytot"><span class="bprt"><span class="bprtk">Tattoos</span><b class="num">${n}</b></span><span class="bprt"><span class="bprtk">Sensitivity</span><b class="num neg">+${2 * n}</b></span><span class="bprt"><span class="bprtk">Corruption</span><b class="num neg">+${2 * n}</b></span><span class="bprt cytotp"><span class="bprtk">Roll bonuses</span><span class="small">${
+       Object.keys(per).length
+         ? Object.keys(per)
+             .map(r => esc(RNAME[r]) + " +" + per[r])
+             .join(" · ")
+         : '<span class="muted">none</span>'
+     }</span></span></div>
+     <div class="inkg">${INK_LOCS.map(loc => `<label class="inkt${tat[loc] ? " on" : ""}"><span class="bprtk">${esc(loc)}</span><b>${tat[loc] ? "+2 " + esc(RNAME[tat[loc]]) : '<span class="muted">+ tattoo</span>'}</b>${sel(`chars.${i}.adv.tat.${loc}`, [["", "— none —"]].concat(ADV_ROLLS.map(([r, l]) => [r, "+2 " + l])), tat[loc] || "", `aria-label="${esc(loc)} tattoo"`)}</label>`).join("")}</div>`;
+    },
     ui(o, i, e) {
       const tat = advOf(o, e).tat || (o.adv.tat = {});
       const n = Object.values(tat).filter(Boolean).length;
@@ -248,6 +266,27 @@ REG("Item Proficiency", {
       return (advOf(o, e).pairs || [])
         .filter(p => p.pro || p.bad)
         .map(p => "   Proficient: " + (p.pro || "—") + " · Skill Issue: " + (p.bad || "—"));
+    },
+    // the new layout (v0.7.36.0): one card per Proficiency, Proficient and Skill issue side by side with what each does
+    bui(o, i, e) {
+      const A = advOf(o, e);
+      const P = A.pairs || (A.pairs = [{}, {}, {}]);
+      while (P.length < 3) P.push({});
+      const used = [];
+      P.forEach(p => {
+        if (p.pro) used.push(p.pro);
+        if (p.bad) used.push(p.bad);
+      });
+      const dup = used.filter((c, j) => used.indexOf(c) !== j);
+      const opts = [["", "— none —"]].concat(Object.keys(IP_CATS));
+      return `<div class="small muted">Up to three Item Categories. Each Proficiency needs a different category where their skill falters.</div>
+     <div class="ipcs">${P.slice(0, 3)
+       .map(
+         (p, j) =>
+           `<div class="ipc${p.pro ? " on" : ""}"><span class="bptag">${j + 1}</span><label class="bxtile"><span class="bprtk">Proficient</span>${sel(`chars.${i}.adv.pairs.${j}.pro`, opts, p.pro || "")}${p.pro ? `<span class="tiny">${esc(IP_CATS[p.pro][0])}</span>` : ""}</label><label class="bxtile"><span class="bprtk">Skill issue</span>${sel(`chars.${i}.adv.pairs.${j}.bad`, opts, p.bad || "")}${p.bad ? `<span class="tiny">${esc(IP_CATS[p.bad][1])}</span>` : ""}${p.pro && !p.bad ? '<span class="tiny warnline">⚠ pick a Skill issue for this Proficiency</span>' : ""}</label></div>`
+       )
+       .join("")}</div>
+     ${dup.length ? `<div class="warnline small">⚠ Each category can only be used once (${esc([...new Set(dup)].join(", "))})</div>` : ""}`;
     },
     ui(o, i, e) {
       const A = advOf(o, e);
@@ -439,6 +478,23 @@ REG("Mana Barrier", {
     },
     raw(o, e) {
       return (advOf(o, e).spec || []).filter(Boolean).map(s => "   Specialty: " + s);
+    },
+    // the new layout (v0.7.36.0): the two Specialties as tiles, then the Barrier die and the Mana it needs as tiles (Barrier Burst
+    // keeps the classic calculator under them)
+    bui(o, i, e) {
+      const A = advOf(o, e);
+      const S = A.spec || (A.spec = ["", ""]);
+      const ee = S.includes("Energy Efficient Barrier");
+      const opts = [["", "— choose —"]].concat(Object.keys(MB_SPECS));
+      const need = ee ? 50 : 100,
+        have = manaHave(ST);
+      const classic = this.ui(o, i, e);
+      const burst = classic.indexOf('<div class="calcgrid">');
+      return `<div class="small muted">Barrier Rolls can follow a failed Evasion Roll or be made while Bound / Penetrated. They cost Mana equal to the number rolled. A failed Barrier shatters: Physical / Spell damage ×2, Grapple roll ×2, Lewd Pleasure ×2, Violate Sensitivity penalties ×2, Curse Strength ×2.</div>
+     <div class="bxtiles">${[0, 1].map(j => `<label class="bxtile"><span class="bprtk">Specialty ${j + 1}</span>${sel(`chars.${i}.adv.spec.${j}`, opts, S[j] || "")}${S[j] ? `<span class="tiny">${esc(MB_SPECS[S[j]])}</span>` : ""}</label>`).join("")}</div>
+     ${S[0] && S[0] === S[1] ? '<div class="warnline small">⚠ Choose two different Specialties</div>' : ""}
+     <div class="cytot"><span class="bprt"><span class="bprtk">Barrier die</span><b class="num">d${need}</b></span><span class="bprt${have < need ? " bad" : ""}"><span class="bprtk">Mana needed to roll</span><b class="num">${need}</b><span class="tiny muted">you have ${have}${have < need ? " · not enough" : ""}</span></span></div>
+     ${burst >= 0 ? classic.slice(burst) : ""}`;
     },
     ui(o, i, e) {
       const A = advOf(o, e);
@@ -851,6 +907,36 @@ REG("Polemokinesis", {
           [x.roll && "Roll penalty", x.hp && "HP sacrifice", x.sen && "Sensitivity"].filter(Boolean).join(", ")
         );
       });
+    },
+    // the new layout (v0.7.36.0): one card per tier with its base damage, the three penalty switches and what they unlock (Mana,
+    // Spell damage, cost for Single / AOE / Omni, Cast); Spell type as buttons and the Casting mode below
+    bui(o, i, e) {
+      const A = advOf(o, e);
+      A.t = A.t || {};
+      const R = ST.roll;
+      const type = R.spType || "Single",
+        mode = R.spMode || "Normal";
+      const sp = C.spell || [];
+      const cards = PK_TIERS.map(([n, base, r, hp, s, mm]) => {
+        const p = pkPens(A, n),
+          x = A.t[n] || {},
+          S = sp.find(z => z.tier === n);
+        return `<div class="pkc${p ? " on" : ""}"><div class="pkch"><b>${esc(n)}</b>${p >= 3 ? '<span class="bptag on">½ cost</span>' : p >= 2 ? '<span class="bptag on">×2 dmg</span>' : ""}<span class="tiny muted">base ${base}</span></div>
+          <div class="pkcs">${chk(`chars.${i}.adv.t.${n}.roll`, x.roll, "Roll penalty −" + r)}${chk(`chars.${i}.adv.t.${n}.hp`, x.hp, "Max HP −" + hp)}${chk(`chars.${i}.adv.t.${n}.sen`, x.sen, "Sensitivity +" + s)}</div>
+          ${p ? `<div class="pkco"><span><span class="bprtk">MM</span><b>+${mm}</b></span><span><span class="bprtk">Spell dmg</span><b>${S ? S.dmg : "—"}</b></span><span><span class="bprtk">Cost S / A / O</span><b>${["Single", "AOE", "Omni"].map(t => pkCost(n, t, "Normal", p)).join(" / ")}</b></span></div><button class="sm alt" data-a="castSpell" data-t="${esc(n)}">Cast</button>` : '<div class="tiny muted">Switch on a penalty to unlock this tier.</div>'}</div>`;
+      }).join("");
+      return `<div class="small muted">Switch on at least one penalty to unlock a tier (+MM). Two penalties double that tier's Spell Damage; three also halve its Mana cost.</div>
+     <div class="pkcards">${cards}</div>
+     <div class="bxtiles"><label class="bxtile"><span class="bprtk">Spell type</span>${sel(
+       "roll.spType",
+       Object.keys(PK_TYPES).map(k => [k, k]),
+       type
+     )}<span class="tiny muted">${esc(PK_TYPES[type][1])}</span></label><label class="bxtile"><span class="bprtk">Casting mode</span>${sel(
+       "roll.spMode",
+       Object.keys(PK_MODES).map(k => [k, k + " (" + PK_MODES[k][0] + ")"]),
+       mode
+     )}<span class="tiny muted">${esc(PK_MODES[mode][1])}</span></label></div>
+     ${sp.length ? `<div class="small">With these options: ${sp.map(z => `${esc(z.tier)} <b>${pkCost(z.tier, type, mode, z.pens)}</b> Mana`).join(" · ")} · current Mana ${ST.cur.mm}. All Combat Spells are Immediate; the Act composer uses the same type and mode.</div>` : ""}`;
     },
     ui(o, i, e) {
       const A = advOf(o, e);

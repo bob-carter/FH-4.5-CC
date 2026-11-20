@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.35.0",
+  "version": "0.7.36.0",
   "changelog": [
+    {
+      "v": "0.7.36.0",
+      "date": "2026-11-20",
+      "notes": [
+        "Beta layout, Build › detailed editors: Inked has its totals as tiles and one tile per body part showing its tattoo with its picker; Item Proficiency one card per pair, Proficient and Skill issue side by side with what each does; Mana Barrier the two Specialties as tiles and the Barrier die and Mana needed (with what you have) as tiles, Barrier Burst unchanged under them; Polemokinesis one card per tier with its base damage, the three penalty switches and, once unlocked, Mana, Spell damage, cost and Cast, then Spell type as buttons and Casting mode; Fundamental Force Imbalance a points meter (with each force's points) and one row per pair (Bonus ↔ Penalty, points, what it does, remove).",
+        "Beta layout, Build › detailed editors: every editor's fields are tiles (R.A.P.E, Gemstone Host and the rest), and the Tentacles card shows one card per tentacle. The same fields and actions as before; the classic layout keeps its editors."
+      ]
+    },
     {
       "v": "0.7.35.0",
       "date": "2026-11-20",
