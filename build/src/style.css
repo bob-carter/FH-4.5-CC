@@ -1628,4 +1628,9 @@ body.beta #app select option,body.beta #app select optgroup{background:var(--pan
 .bbadv th{text-transform:none;letter-spacing:0;font-size:11px;white-space:normal}
 .bbadv input:disabled:not([type=checkbox]){width:auto;min-width:4ch;field-sizing:content}
 .bbadv .row>div{align-items:flex-start}
-.bbadv .row>div>select,.bbadv .row>div>.kseg,.bbadv .row>div>.kstep{align-self:stretch}
+.bbadv .row>div>select,.bbadv .row>div>.kseg{align-self:stretch}
+.bbadv .cycat>summary{display:flex;align-items:center;gap:8px}
+.bbadv .cycat>summary::before{content:"";flex:none;width:0;height:0;border-left:6px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s}
+.bbadv .cycat[open]>summary::before{transform:rotate(90deg)}
+/* a stepper sizes to its number, it never stretches across a box (the empty block after + in Vivid / Light) */
+.bxtile>.kstep,.bbadv .kstep,.bbopti>.kstep,.dwst>.kstep{align-self:flex-start;flex:none;width:auto}

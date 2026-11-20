@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.28.0",
+  "version": "0.7.29.0",
   "changelog": [
+    {
+      "v": "0.7.29.0",
+      "date": "2026-11-20",
+      "notes": [
+        "Beta layout: each Cybernetics area (Head, Arms & Legs, Main Body…) has an arrow showing it opens, turned down while open.",
+        "Beta layout: theme check of the pieces from v0.7.25–v0.7.28 in Light, Vivid and Dull blue. A − / + stepper inside a tile or an editor no longer stretches across the box (it left an empty block after the + that showed as a black bar in Vivid and a white one in Light)."
+      ]
+    },
     {
       "v": "0.7.28.0",
       "date": "2026-11-20",
