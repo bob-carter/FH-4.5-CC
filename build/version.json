@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.26.0",
+  "version": "0.7.27.0",
   "changelog": [
+    {
+      "v": "0.7.27.0",
+      "date": "2026-11-20",
+      "notes": [
+        "Beta layout, Build: an owned entry's options rebuilt. A choice list (tier, second tier) is a labelled set of cards, each with its name, what its brackets say and its modifiers (X for the value); a long list scrolls. The value (Extra arms, Stance amount…) is a labelled stepper, or the value its option sets. Pick-any-number options are one row each with what they give, the count and its maximum, and the total chosen. Conditions and boosts are labelled switches with what they change written out; the second effect is a labelled drop-down. Every control writes the same field as before.",
+        "Beta layout, Build: the detailed editors (Cybernetics, Gemstone Host and the other advanced Characteristics, and the Tentacles card) open inside their entry's row; the separate 'Detailed editors' fold is gone (the classic layout and Everything keep it). An editor that sets the choice itself replaces the choice cards.",
+        "Beta layout, Build: each row's header keeps On and a ⋯ menu (Handle by hand, Move up, Remove); 'by hand' shows in the row's subtitle. A warning shows once (a count when folded, the full line on top when open) with 'Go to …' to the clashing entry. 'No fixed modifiers' is replaced by a short summary of the rule text, and a partly manual or GM entry says what the sheet applies and what to apply by hand."
+      ]
+    },
     {
       "v": "0.7.26.0",
       "date": "2026-11-20",

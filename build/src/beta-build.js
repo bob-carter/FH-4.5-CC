@@ -178,6 +178,144 @@ function bbLevel() {
 }
 
 // ---- an owned Characteristic or Trait: name, where it's from, its modifiers, its options, on / by hand, order, rule text
+// ---- v0.7.27: an owned entry's options in the new style. Every control writes the same field as the classic one (tier, tier2,
+// v, k, c, boost, tierB, manual) through the same paths; the registry's own controls (entryUI) and the detailed editors (ADV,
+// the Tentacles card) open inside the entry's row instead of the separate "Detailed editors" fold.
+// one choice of a tier list as a card: its name, what is in brackets as a subtitle, its modifiers
+const bbTierChips = t =>
+  chipsFor(t[1] || {}) +
+  Object.entries(t[2] || {})
+    .map(([k, ex]) => {
+      const p = parseKey(k);
+      return `<span class="chip">${esc(keyLabel(p.k, p.z))} ${esc(String(ex).replace(/\bV\b/g, "X"))}</span>`;
+    })
+    .join("");
+function bbTierPick(kind, i, o, e, f) {
+  const L = f === "tier2" ? e.t2 : e.t,
+    cur = Math.min(L.length - 1, (f === "tier2" ? o.tier2 : o.tier) | 0);
+  const R = REGS[e.n] || {};
+  const lab = (f === "tier2" ? R.tier2Label : R.tierLabel) || (f === "tier2" ? "Second choice" : "Choose one");
+  const cards = L.map((t, j) => {
+    const m = /^(.*?)\s*\((.+)\)\s*$/.exec(t[0]),
+      nm = m ? m[1] : t[0],
+      sub = m ? m[2] : "",
+      ch = bbTierChips(t);
+    return `<button class="bbtc${j === cur ? " on" : ""}" data-a="bbTier" data-k="${kind}" data-i="${i}" data-f="${f}" data-v="${j}" aria-pressed="${j === cur}"><b>${esc(nm)}</b>${sub ? `<span class="tiny muted">${esc(sub)}</span>` : ""}${ch ? `<span class="bbtcm">${ch}</span>` : ""}</button>`;
+  }).join("");
+  return `<div class="bbopt"><span class="bbol">${esc(lab)}</span><div class="bbtcs${L.length > 6 ? " long" : ""}" role="group" aria-label="${esc(e.n)}: ${esc(lab)}">${cards}</div></div>`;
+}
+// k options (pick any number of each): one row per option with what it gives, its count and its maximum; the total chosen on top
+function bbKList(kind, i, o, e) {
+  const tot = Object.values(o.k || {}).reduce((a, b) => a + (b | 0), 0);
+  const rows = e.k
+    .map((k, j) => {
+      const n = (o.k || {})[j] | 0,
+        mx = k[2],
+        m = /^(.*?)\s*\((.+)\)\s*$/.exec(k[0]);
+      return `<div class="bbkr${n ? " on" : ""}"><span class="bbkn"><b>${esc(m ? m[1] : k[0])}</b><span class="tiny muted">${esc(
+        m
+          ? m[2]
+          : Object.keys(k[1])
+              .map(x => modTxt(x, k[1][x]))
+              .join(", ")
+      )}</span></span><span class="bbkc"><input type="number" class="n xs" min="0" ${mx && mx < 999 ? `max="${mx}"` : ""} data-a="kset" data-ev="change" data-list="${kind}" data-i="${i}" data-j="${j}" value="${n}" aria-label="${esc(k[0])}">${mx && mx < 999 ? `<span class="tiny muted">/ ${mx}</span>` : ""}</span></div>`;
+    })
+    .join("");
+  return `<div class="bbopt"><span class="bbol">Options <span class="bptag ${tot ? "on" : ""}">${tot} chosen</span></span><div class="bbks">${rows}</div></div>`;
+}
+// conditions and boosts as labelled switches with what they change written out
+function bbConds(kind, i, o, e) {
+  const conds = entryConds(e, o, regRule(ST, "dwUpgrades"));
+  if (!conds.length) return "";
+  return `<div class="bbopt"><span class="bbol">When it applies</span><div class="bbsws">${conds
+    .map(c => {
+      const auto = !!c[3],
+        user = (o.c || {})[c[0]],
+        on = auto ? evalCond(c[3], C.S) && user !== false : user === undefined ? !!c[2] : !!user;
+      const m = Object.keys(c[1] || {})
+        .map(x => modTxt(x, c[1][x]))
+        .join(", ");
+      return `<label class="bbswr"><span class="bpsw"><input type="checkbox" data-a="ctog" data-ev="change" data-list="${kind}" data-i="${i}" data-label="${esc(c[0])}" ${on ? "checked" : ""}><span></span></span><span><b>${esc(c[0])}</b>${m ? `<span class="tiny muted"> · ${esc(m)}</span>` : ""}${auto ? ` <span class="bptag">${evalCond(c[3], C.S) ? "auto: on now" : "auto: off now"}</span>` : ""}</span></label>`;
+    })
+    .join("")}</div></div>`;
+}
+function bbBoosts(kind, i, o, e) {
+  const L = boostsFor(ST, e);
+  if (!L.length) return "";
+  const two =
+    e.t && secondOK(ST, e, o)
+      ? `<label class="bxtile bbsecond"><span class="bprtk">Second effect</span>${sel(`${kind}.${i}.tierB`, [["", "— none —"]].concat(e.t.map((t, j) => [j, t[0]]).filter(x => x[0] !== (o.tier | 0))), o.tierB ?? "")}</label>`
+      : "";
+  return `<div class="bbopt"><span class="bbol">Boosts</span><div class="bbsws">${L.map(([s, t]) => `<label class="bbswr"><span class="bpsw"><input type="checkbox" data-bind="${kind}.${i}.boost.${s}" ${(o.boost || {})[s] !== false ? "checked" : ""}><span></span></span><span><b>${esc(boostLabel(s))}</b><span class="tiny muted"> · ${esc(t)}</span></span></label>`).join("")}</div>${two}</div>`;
+}
+// the value (Extra arms, Stance amount…): a labelled stepper, or the value its option sets
+function bbValue(kind, i, o, e) {
+  const R = REGS[e.n],
+    va = R && typeof R.vAuto === "function" ? R.vAuto(ST, o) : null;
+  return `<div class="bbopt bbopti"><span class="bbol">${esc(e.v[0])}</span>${
+    va != null
+      ? `<b class="num">${va}</b><span class="tiny muted">${esc(R.vAutoWhy ? R.vAutoWhy(ST, o) : "set by its option")}</span>`
+      : num(`${kind}.${i}.v`, o.v ?? e.v[1], "xs", `min="${e.v[1]}" max="${e.v[2]}" aria-label="${esc(e.v[0])}"`)
+  }</div>`;
+}
+// the Tentacles card goes in the first Tentacle entry's row
+const bbTentRow = kind => {
+  if (kind !== "chars") return -1;
+  return ST.chars.findIndex(o => {
+    const e = BYKEY[o.key];
+    return e && e.b === "Body" && (e.g === "Tentacle" || /Tentacle/.test(e.n));
+  });
+};
+function bbEntryControls(kind, i, o, e) {
+  let h = "";
+  const R = REGS[e.n];
+  // a detailed editor that sets the choice itself (Gemstone Host's form…) replaces the choice cards
+  const adv = ADV[e.n] && kind === "chars" ? ADV[e.n].ui(o, i, e) : "",
+    advTier = adv.includes('"' + kind + "." + i + ".tier") || adv.includes('data-a="advTier');
+  if (e.t && e.t.length && !(R && R.noTierPick) && !advTier) h += bbTierPick(kind, i, o, e, "tier");
+  if (e.t2 && e.t2.length) h += bbTierPick(kind, i, o, e, "tier2");
+  if (e.v) h += bbValue(kind, i, o, e);
+  if (R && R.entryUI) {
+    const x = R.entryUI(ST, o, kind, i) || "";
+    if (x) h += `<div class="bbopt bbreg">${x}</div>`;
+  }
+  if (adv) h += `<div class="bbopt bbadv">${adv}</div>`;
+  else if (e.k) h += bbKList(kind, i, o, e);
+  if (i === bbTentRow(kind)) {
+    const t = tentAdvHTML();
+    if (t) h += `<div class="bbopt bbadv"><span class="bbol">Tentacles</span>${t}</div>`;
+  }
+  h += bbBoosts(kind, i, o, e) + bbConds(kind, i, o, e);
+  return h;
+}
+// what an incompatibility warning names, so it can link to that entry's row
+function bbWarnHTML(kind, w) {
+  return w
+    .map(x => {
+      const m = /^Incompatible with (.+)$/.exec(x);
+      const j = m ? ST[kind].findIndex(o => BYKEY[o.key] && BYKEY[o.key].n === m[1]) : -1;
+      return `<div class="bbwarn">⚠ ${esc(x)}${j >= 0 ? ` <button class="bplink" data-a="bbJumpRow" data-k="${esc(kind + ":" + ST[kind][j].key)}">Go to ${esc(m[1])} ▸</button>` : ""}</div>`;
+    })
+    .join("");
+}
+// what the sheet does with it, in a line: the advisory (partly manual / GM) or a short summary of the rule text
+function bbAboutHTML(e, o) {
+  const x = implOf(e);
+  if (x) return `<div class="bbabout impl-${x.s}">${esc(implText(e))}</div>`;
+  const m = entryModChips(e, o);
+  if (/No fixed modifiers/.test(m)) {
+    const s = entrySummary(e);
+    return s ? `<div class="bbabout">${esc(s)}</div>` : "";
+  }
+  return "";
+}
+// the row's ⋯ menu: by hand (when the entry has automation), Move up, Remove
+function bbMenu(kind, i, o, e) {
+  const hand = regActs(REGS[e.n])
+    ? `<label class="bbswr" data-tip="${tip(HAND_TIP)}"><span class="bpsw"><input type="checkbox" data-bind="${kind}.${i}.manual" ${o.manual ? "checked" : ""}><span></span></span><span>Handle by hand</span></label>`
+    : "";
+  return `<details class="bbmenu"><summary class="sm" aria-label="More for ${esc(e.n)}" title="More">⋯</summary><div class="bbmenup">${hand}<button class="sm" data-a="mvEntry" data-k="${kind}" data-i="${i}" data-d="-1" ${i ? "" : "disabled"}>↑ Move up</button><button class="sm danger" data-a="rmEntry" data-k="${kind}" data-i="${i}">✕ Remove ${esc(e.n)}</button></div></details>`;
+}
 function bbOwned(kind, arr) {
   if (!arr.length) return `<div class="small muted">None yet.</div>`;
   const RO = ST.ui.bbRow || {};
@@ -190,11 +328,13 @@ function bbOwned(kind, arr) {
         off = o.on === false,
         rk = kind + ":" + o.key,
         open = !!RO[rk],
-        ctl = open ? entryControls(kind, i, o, e) : "";
-      return `<div class="bbrow bk-${esc(String(e.b || "").toLowerCase())}${off ? " off" : ""}${open ? " open" : ""}"><div class="bbrh"><button class="bbrt" data-a="bbRowTog" data-k="${esc(rk)}" aria-expanded="${open}" title="${open ? "Fold" : "Unfold: options and rule text"}"><span class="bbrcar" aria-hidden="true"></span><span class="bbrn"><b>${esc(e.n)}</b><span class="tiny muted">${esc(e.b)} · ${esc(e.g)}${e.s ? " · " + esc(e.s) : ""}${o.by ? " · given by " + esc(o.by) : ""}${o.free ? " · free" : ""}</span></span></button>${implChip(e)}${w.length ? `<span class="bptag warn" title="${esc(w.join(" · "))}">⚠ ${w.length}</span>` : ""}<span class="bbract"><label class="bbswl"><span class="bpsw"><input type="checkbox" data-bind="${kind}.${i}.on" ${off ? "" : "checked"} aria-label="${esc(e.n)} on"><span></span></span>On</label>${handChk(kind, i, o, e)}<button class="sm" data-a="mvEntry" data-k="${kind}" data-i="${i}" data-d="-1" title="Move up" aria-label="Move ${esc(e.n)} up">↑</button><button class="sm danger" data-a="rmEntry" data-k="${kind}" data-i="${i}" title="Remove ${esc(e.n)}" aria-label="Remove ${esc(e.n)}">✕</button></span></div>
+        ctl = open ? bbEntryControls(kind, i, o, e) : "";
+      const mods = entryModChips(e, o),
+        noMods = /No fixed modifiers/.test(mods);
+      return `<div class="bbrow bk-${esc(String(e.b || "").toLowerCase())}${off ? " off" : ""}${open ? " open" : ""}" id="bbr-${esc(rk.replace(/[^\w-]/g, "_"))}"><div class="bbrh"><button class="bbrt" data-a="bbRowTog" data-k="${esc(rk)}" aria-expanded="${open}" title="${open ? "Fold" : "Unfold: options and rule text"}"><span class="bbrcar" aria-hidden="true"></span><span class="bbrn"><b>${esc(e.n)}</b><span class="tiny muted">${esc(e.b)} · ${esc(e.g)}${e.s ? " · " + esc(e.s) : ""}${o.by ? " · given by " + esc(o.by) : ""}${o.free ? " · free" : ""}${o.manual ? " · by hand" : ""}</span></span></button>${implChip(e, 1)}${w.length && !open ? `<span class="bptag warn" title="${esc(w.join(" · "))}">⚠ ${w.length}</span>` : ""}<span class="bbract"><label class="bbswl"><span class="bpsw"><input type="checkbox" data-bind="${kind}.${i}.on" ${off ? "" : "checked"} aria-label="${esc(e.n)} on"><span></span></span>On</label>${bbMenu(kind, i, o, e)}</span></div>
        ${
          open
-           ? `<div class="bbmods">${entryModChips(e, o)}</div>${ctl ? `<div class="bbctl">${ctl}</div>` : ""}${w.map(x => `<div class="warnline small">⚠ ${esc(x)}</div>`).join("")}${e.meta ? `<div class="tiny muted">${esc(e.meta)}</div>` : ""}
+           ? `${bbWarnHTML(kind, w)}${bbAboutHTML(e, o)}${noMods ? "" : `<div class="bbmods">${mods}</div>`}${ctl ? `<div class="bbctl">${ctl}</div>` : ""}${e.meta ? `<div class="tiny muted">${esc(e.meta)}</div>` : ""}
        <details class="bbtext"><summary>Rule text</summary><div class="entry-text">${esc(((e.d ? e.d + "\n\n" : "") + (e.x || "")).trim() || "(no rule text)")}</div></details>`
            : (m => (/No fixed modifiers/.test(m) ? "" : `<div class="bbmods bbmods1">${m}</div>`))(entryModChips(e, o))
        }</div>`;
@@ -205,10 +345,8 @@ function bbOwned(kind, arr) {
   return `<details class="bbown" data-a="bbOwnOpen" data-k="${kind}" ${on ? "open" : ""}><summary><span class="bbownh">Added</span><span class="bcount">${arr.length}</span></summary><div class="bbownt">${nOpen < arr.length ? `<button class="bplink" data-a="bbRowAll" data-k="${kind}" data-v="1">Unfold all</button>` : ""}${nOpen ? `<button class="bplink" data-a="bbRowAll" data-k="${kind}" data-v="0">Fold all</button>` : ""}<span class="tiny muted">Tap a name for its options and rule text</span></div>${rows}</details>`;
 }
 function bbChars() {
-  const adv = bbSecBody(renderS5a());
-  let h = bbPicker("chars", ["Body", "Soul"], "Add a Characteristic") + bbOwned("chars", ST.chars);
-  if (adv && adv.replace(/<[^>]+>|\s/g, ""))
-    h += `<details class="bbmore" ${ST.ui.bbAdv ? "open" : ""} data-a="bbAdv"><summary>Detailed editors <span class="muted">characteristics with many interacting options</span></summary>${adv}</details>`;
+  // the detailed editors (ADV, the Tentacles card) open inside their entries' rows (v0.7.27.0)
+  const h = bbPicker("chars", ["Body", "Soul"], "Add a Characteristic") + bbOwned("chars", ST.chars);
   return bbCard(
     "chars",
     "Characteristics",
@@ -594,6 +732,26 @@ function bbBC() {
 }
 
 Object.assign(ACT, {
+  // a choice card on an owned entry: the same field as its classic drop-down
+  bbTier(el) {
+    const L = ST[el.dataset.k],
+      o = L && L[+el.dataset.i],
+      f = el.dataset.f;
+    if (!o || !/^tier2?$/.test(f)) return;
+    const p = el.dataset.k + "." + el.dataset.i + "." + f,
+      v = +el.dataset.v | 0;
+    setPath(p, v);
+    afterBind(p, v);
+    commit();
+  },
+  // a warning's "Go to": unfold that entry's row and bring it into view
+  bbJumpRow(el) {
+    const k = el.dataset.k;
+    (ST.ui.bbRow = ST.ui.bbRow || {})[k] = true;
+    commit();
+    const r = document.getElementById("bbr-" + k.replace(/[^\w-]/g, "_"));
+    if (r) r.scrollIntoView({ block: "center" });
+  },
   // picker: book, search cleared, entry chosen
   bbPk(el) {
     const P = ST.ui["pick_" + el.dataset.k];
