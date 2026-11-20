@@ -602,6 +602,18 @@ function betaSendOpen() {
 
 // ---- Table setup
 // betaTableOpen (Table setup) is in beta-dlg.js since v0.7.33.0
+// items on the ground at a position (v0.7.35.0): a strip of chips (the item, whose it was); at your own position each chip has its
+// Pick up / Take button with the AP cost (the same pileTake action), elsewhere it says to move there
+function bPileStrip(g) {
+  const L = (ENC.piles || {})[g.id] || [];
+  if (!L.length) return "";
+  const here = groupOf(ST) === g,
+    c = pileCost(ST);
+  return `<div class="bpile"><span class="bpileh">On the ground <b>${L.length}</b></span>${L.map(x => {
+    const own = x.owner === TAB_ID(ST);
+    return `<span class="bpilec" title="${esc(itemName(x.o))} · ${esc(own ? "yours" : pileWho(x))}${here ? "" : " · move here to pick it up"}"><b>${esc(itemName(x.o))}</b><span class="tiny muted">${own ? "yours" : esc(pileWho(x))}</span>${here ? `<button class="sm" data-a="pileTake" data-id="${x.o.id}">${own ? "Pick up" : "Take"}${c ? " · " + c + " AP" : ""}</button>` : ""}</span>`;
+  }).join("")}</div>`;
+}
 
 // ---- Auto-react: roll a character's reactions in order, the first contest each time, until nothing is left to answer
 function betaAutoReact(st) {
@@ -1072,7 +1084,7 @@ function betaEncounter() {
   };
   const card = g => {
     const mem = g.members.map(tabOf).filter(Boolean);
-    return `<div class="pgc${g === me ? " mine" : ""}${g === F ? " focus" : ""}${sel ? " ptarget" : ""}" data-pdrop="${g.id}" ${sel ? `data-a="bEncTap" data-k="pdrop" data-v="${g.id}"` : ""}><div class="pgch" ${free && g !== F ? `data-drag="${g.id}" data-kind="grp" title="Free Move: drag the group into a lane to set its range from ${esc(groupLabel(F))}"` : ""}><b>${esc(groupLabel(g))}</b>${g === me ? '<span class="pgr here">you</span>' : ""}${badge({ pdrop: g.id })}${free && g !== F ? '<span class="pgrip" aria-hidden="true">⠿</span>' : ""}</div><div class="pgct">${mem.map(tok).join("")}</div>${pileCardHTML(g)}${g === me ? takeCardHTML() : ""}</div>`;
+    return `<div class="pgc${g === me ? " mine" : ""}${g === F ? " focus" : ""}${sel ? " ptarget" : ""}" data-pdrop="${g.id}" ${sel ? `data-a="bEncTap" data-k="pdrop" data-v="${g.id}"` : ""}><div class="pgch" ${free && g !== F ? `data-drag="${g.id}" data-kind="grp" title="Free Move: drag the group into a lane to set its range from ${esc(groupLabel(F))}"` : ""}><b>${esc(groupLabel(g))}</b>${g === me ? '<span class="pgr here">you</span>' : ""}${badge({ pdrop: g.id })}${free && g !== F ? '<span class="pgrip" aria-hidden="true">⠿</span>' : ""}</div><div class="pgct">${mem.map(tok).join("")}</div>${bPileStrip(g)}${g === me ? takeCardHTML() : ""}</div>`;
   };
   const lane = (k, lab, L) =>
     `<div class="plane pl-${k.toLowerCase()}${sel && k !== "Here" ? " ptarget" : ""}" ${k === "Here" ? "" : `data-plane="${k}"`} ${sel && k !== "Here" ? `data-a="bEncTap" data-k="plane" data-v="${k}"` : ""}><div class="plh">${lab}<span class="tiny muted">${L.length ? L.length + " group" + (L.length > 1 ? "s" : "") : ""}</span>${k === "Here" ? "" : badge({ plane: k })}</div><div class="plc">${L.map(card).join("") || `<div class="plempty tiny muted">${k === "Here" ? "" : (ph ? "Tap a character, then here, to move " : "Drop a character here to move ") + k + " from " + esc(groupLabel(F))}</div>`}</div></div>`;

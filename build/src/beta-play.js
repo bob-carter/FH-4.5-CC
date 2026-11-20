@@ -1236,10 +1236,10 @@ function bpDetails(s) {
   else if (k === "cloth")
     body = `<div class="bpdhead"><span class="tiny muted">${s.clothes.length} piece${s.clothes.length === 1 ? "" : "s"} · tap one for its CD by part and displacing</span><button class="sm" data-a="repairAllCloth">Repair all</button><button class="bplink" data-a="bpGoSheet" data-v="gear">Coverage and adding ▸</button></div>${s.clothes.map((c, i) => bgClothRow(c, i)).join("") || `<div class="small muted">No clothing: Nude.</div>`}`;
   else if (k === "track") {
-    const tp = telepathyHTML();
+    const tp = telepathyHTML(true);
     const t = [
       bxTrackersBody(),
-      tp ? `<div class="bxsect"><div class="bplbl">Telepathy</div><div class="bxclassic">${tp}</div></div>` : "",
+      tp ? `<div class="bxsect"><div class="bplbl">Telepathy</div>${tp}</div>` : "",
       bxCountersBody()
     ]
       .filter(Boolean)

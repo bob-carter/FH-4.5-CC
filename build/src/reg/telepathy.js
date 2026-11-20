@@ -210,7 +210,7 @@ function tpRegroup(L, cols) {
 }
 
 // ---- the Telepathy card: the caster sets abilities and roles; members see them, and can break free / IP Ban
-function telepathyHTML() {
+function telepathyHTML(beta) {
   if (!REG_N) return "";
   const me = TAB_ID(ST);
   const kiss = hasName(ST, "Intimate Connection"),
@@ -244,9 +244,16 @@ function telepathyHTML() {
             ? `<div style="margin-top:6px"><div class="small"><b>Bond ${i + 1}:</b> ${esc(tpNames(b.members))}</div><div class="flex" style="margin-top:4px">${kissSel(T)}</div></div>`
             : "";
         }
-        const mem = b.members
-          .map(id => esc(tabName(tabOf(id) || { id: { name: "?" } })) + ((b.firm || []).includes(id) ? " ♥" : ""))
-          .join(", ");
+        const mem = beta
+          ? b.members
+              .map(
+                id =>
+                  `<span class="bptag${(b.firm || []).includes(id) ? " on" : ""}">${esc(tabName(tabOf(id) || { id: { name: "?" } }))}${(b.firm || []).includes(id) ? " ♥" : ""}</span>`
+              )
+              .join("")
+          : b.members
+              .map(id => esc(tabName(tabOf(id) || { id: { name: "?" } })) + ((b.firm || []).includes(id) ? " ♥" : ""))
+              .join(", ");
         const ab = TP_ABIL.filter(a => hasName(by || ST, a[0]))
           .map(a => {
             const why = tpAbilWhy(x, a),
@@ -277,6 +284,8 @@ function telepathyHTML() {
                       (b.kinds[a[0]] || a[3])
                   )
               : "";
+            if (beta)
+              return `<div class="tpab${on ? " on" : ""}"><span class="tpabn"><b>${esc(a[0])}</b>${a[3] ? `<span class="tiny muted">${esc(a[3])}${a[4] ? " / Vessel" : ""}</span>` : ""}</span>${mine ? `<label class="bbswr"><span class="bpsw"><input type="checkbox" data-a="tpOn" data-ev="change" data-l="${x.id}" data-b="${b.id}" data-ab="${esc(a[0])}" ${on ? "checked" : ""} ${why ? "disabled" : ""} aria-label="${esc(a[0])} on"><span></span></span></label>` : `<span class="bptag${on ? " on" : ""}">${on ? "On" : "Off"}</span>`}${why ? `<span class="tiny muted">${esc(why)}</span>` : ""}${role ? `<span class="tprole small">${role}</span>` : ""}</div>`;
             return `<tr><td>${esc(a[0])}${a[3] ? `<div class="tiny muted">${esc(a[3])}${a[4] ? " / Vessel" : ""}</div>` : ""}</td><td>${mine ? `<label class="inline"><input type="checkbox" data-a="tpOn" data-ev="change" data-l="${x.id}" data-b="${b.id}" data-ab="${esc(a[0])}" ${on ? "checked" : ""} ${why ? "disabled" : ""}> On</label>` : on ? "On" : "Off"}${why ? ` <span class="tiny muted">${esc(why)}</span>` : ""}</td><td class="small">${role}</td></tr>`;
           })
           .join("");
@@ -314,11 +323,15 @@ function telepathyHTML() {
         // connected to the bond (also once the Spell has ended and only kissed bonds remain); a kisser not in it joins
         const KT = kissable(b);
         if (KT.length) acts.push(kissSel(KT));
+        if (beta)
+          return `<div class="tpbond"><div class="tpbh"><b>Bond ${i + 1}</b><span class="tpmem">${mem}</span></div>${ab ? `<div class="tpabs">${ab}</div>` : ""}${acts.length ? `<div class="bxbtns">${acts.join("")}</div>` : ""}</div>`;
         return `<div style="margin-top:6px"><div class="small"><b>Bond ${i + 1}:</b> ${mem}</div>${ab ? `<div class="tw"><table><tr><th>Ability</th><th>State</th><th>Role</th></tr>${ab}</table></div>` : ""}${acts.length ? `<div class="flex" style="margin-top:4px">${acts.join("")}</div>` : ""}</div>`;
       })
       .join("");
+    if (beta) return `<div class="tpconn">${head}${bonds || '<div class="small muted">No bonds.</div>'}</div>`;
     return `<div style="margin-top:6px">${head}${bonds || '<div class="small muted">No bonds.</div>'}</div>`;
   }).join("");
+  if (beta) return `<div class="tpwrap">${card}<div class="tiny muted">♥ = kissed (Intimate Connection)</div></div>`;
   return `<div class="card"><h4>Telepathy <span class="r small muted">♥ = kissed (Intimate Connection)</span></h4>${card}</div>`;
 }
 const tpEl = el => {

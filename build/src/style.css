@@ -1818,3 +1818,22 @@ button.bmodecard.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent
 .bbgranth .bplbl{margin:0}
 .bbrow.bbgrant{border-style:dashed}
 .cylock{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border:1px dashed var(--line);border-radius:9px;color:var(--muted);font-size:12px;background:color-mix(in srgb,var(--line) 18%,transparent)}
+/* v0.7.35 · Telepathy in the new layout */
+.tpwrap{display:flex;flex-direction:column;gap:8px}
+.tpconn{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.tpconn>.flex{flex-wrap:wrap;gap:6px;align-items:center}
+.tpbond{display:flex;flex-direction:column;gap:6px;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;background:var(--panel)}
+.tpbh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tpmem{display:flex;flex-wrap:wrap;gap:4px}
+.tpabs{display:flex;flex-direction:column;gap:4px}
+.tpab{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+.tpab.on{border-color:var(--accent)}
+.tpabn{display:flex;flex-direction:column;flex:1 1 160px;min-width:0}
+.tprole{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tprole select{max-width:100%}
+/* v0.7.35 · items on the ground in the Encounter lanes */
+.bpile{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.bpileh{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-right:2px}
+.bpilec{display:inline-flex;align-items:center;gap:5px;padding:2px 4px 2px 8px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);font-size:12px;max-width:100%}
+.bpilec b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:140px}
+.bpilec button{padding:1px 8px;font-size:11px;border-radius:999px}

@@ -1,8 +1,7 @@
-Full check: current v0.7.34.0 against HEAD (d5060a3)
+Full check: current v0.7.35.0 against HEAD (e24a418)
 Goldens: 2431 / 2431 match
 Interactions: 26 / 26 match
-Tables: 1 differences (462 entries)
-  ADV Cybernetics: differs
+Tables: identical (462 entries)
 Rules: 484 / 484 pass
 Files: 71 / 71 pass
-FAILED in 157 s
+PASSED in 166 s

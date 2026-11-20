@@ -372,10 +372,10 @@ function bxItemsInUse() {
 }
 function bxTrack() {
   const t = bxTrackersBody(),
-    tp = telepathyHTML(),
+    tp = telepathyHTML(true),
     it = bxItemsInUse();
   if (!t && !tp && !it) return "";
-  const body = `${t}${tp ? `<div class="bxsect"><div class="bplbl">Telepathy</div><div class="bxclassic">${tp}</div></div>` : ""}${it}`;
+  const body = `${t}${tp ? `<div class="bxsect"><div class="bplbl">Telepathy</div>${tp}</div>` : ""}${it}`;
   const n = TRK_DEF.filter(([k, , need]) => need.some(x => hasName(ST, x)) || trkGet(ST, k)).length;
   return bxCard(
     "bx_tr",
