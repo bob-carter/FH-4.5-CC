@@ -1884,3 +1884,14 @@ button.bmodecard.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent
 .bbadv label.bxtile,.bbadv label.inkt{font-size:inherit;font-weight:inherit;letter-spacing:0;text-transform:none;color:var(--text)}
 .bbadv label.bxtile .tiny,.bbadv label.inkt .tiny{color:var(--muted)}
 .bbadv .bxtiles{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+/* v0.7.37 · the Act composer's ability controls and option pills */
+.bpabilui{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end}
+.bpabf{display:flex;flex-direction:column;gap:2px;padding:5px 8px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);min-width:0;max-width:100%}
+.bpabf .bprtk{white-space:nowrap}
+.bpabf select,.bpabf input{max-width:100%}
+.bpabil{flex-wrap:wrap;align-items:flex-start;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.bpabil>.bpopt{flex:none}
+.bpopts .shrink>label:not(:has(input)){display:none}
+body.beta #app .bpopts label:has(>input[type=checkbox]) input[type=checkbox]{position:absolute!important;opacity:0!important;width:1px!important;height:1px!important;margin:0!important;pointer-events:none}
+.bpopts label:has(>input[type=checkbox])::before{flex:none;margin-right:2px}
+body.beta #app .bpopts label.inline:has(>input[type=checkbox]){display:inline-flex!important;gap:6px!important;padding-left:9px}

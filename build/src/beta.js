@@ -206,8 +206,37 @@ function betaRender() {
 // holds the value); tick boxes look like switches (CSS). Every button sets the real control and fires its change event, so
 // a field saves exactly as before (data-bind, afterBind, the field's own action)
 const KIT_SKIP = ".nokit,.bpstepper,.bxhp,.bpadj,.bbpk,.bposh,.bsheetwho,[data-nokit]";
+// an ability's own controls in the Act composer (v0.7.37.0): each becomes a small labelled field, the label taken from the control's
+// aria-label / title, else from what kind of value it holds (data-in); the controls themselves are unchanged
+const ABIL_IN_LAB = {
+  n: "Amount",
+  k: "Choice",
+  r: "Roll",
+  c: "Category",
+  p: "Part",
+  t: "Target",
+  s: "Side",
+  m: "Mode",
+  i: "Item",
+  z: "Zone"
+};
+function abilLabels(root) {
+  root.querySelectorAll(".bpabilui .abil-in").forEach(el => {
+    if (el.closest(".bpabf")) return;
+    const lab = el.getAttribute("aria-label") || el.title || ABIL_IN_LAB[el.dataset.in] || "";
+    if (!lab) return;
+    const w = document.createElement("label");
+    w.className = "bpabf";
+    const t = document.createElement("span");
+    t.className = "bprtk";
+    t.textContent = lab;
+    el.before(w);
+    w.append(t, el);
+  });
+}
 function kitEnhance(root) {
   if (!root || !betaOn()) return;
+  abilLabels(root);
   root.querySelectorAll('input[type="number"]').forEach(inp => {
     if (inp.disabled || inp.closest(KIT_SKIP) || inp.parentElement.classList.contains("kstep")) return;
     if (!inp.dataset.bind && !(inp.dataset.a && inp.dataset.ev === "change")) return; // a bare field read by a button: left as it is

@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.36.0",
+  "version": "0.7.37.0",
   "changelog": [
+    {
+      "v": "0.7.37.0",
+      "date": "2026-11-20",
+      "notes": [
+        "Beta layout, Act composer › Abilities: each ability is a card, and each of its own controls is a small labelled field. The label comes from the control's own name, else from what it holds (Amount, Choice, Roll, Category…), so every ability with options gets labels without a separate layout. Stance Change's controls are named (Switch to, Amount (≤40), Bonus to).",
+        "Beta layout, Act composer › Options: the option pills (Feint, Charge!, Trick Shot…) no longer leave a blank gap before their text (the control kit gave the hidden tick box a switch's width), and the empty spacer label above each is hidden."
+      ]
+    },
     {
       "v": "0.7.36.0",
       "date": "2026-11-20",

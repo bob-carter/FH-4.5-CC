@@ -1,12 +1,8 @@
-Full check: current v0.7.36.0 against HEAD (6aaf96b)
+Full check: current v0.7.37.0 against HEAD (be3424e)
 Goldens: 2431 / 2431 match
 Interactions: 26 / 26 match
-Tables: 5 differences (462 entries)
-  ADV Polemokinesis: differs
-  ADV Inked: differs
-  ADV Fundamental Force Imbalance: differs
-  ADV Item Proficiency: differs
-  ADV Mana Barrier: differs
+Tables: 1 differences (462 entries)
+  ABIL Stance Change: differs
 Rules: 484 / 484 pass
 Files: 71 / 71 pass
 FAILED in 158 s

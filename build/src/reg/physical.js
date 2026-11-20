@@ -2178,9 +2178,9 @@ REG("Stance Change", {
             ["3", "Defense"]
           ].filter(([v]) => +v !== ((o && o.tier) | 0)),
           "",
-          'class="abil-in" data-in="k" style="width:auto"'
+          'class="abil-in" data-in="k" style="width:auto" aria-label="Switch to"'
         ) +
-        numIn("≤40", (o && o.v) || 10) +
+        numIn("≤40", (o && o.v) || 10).replace("<input ", '<input aria-label="Amount (≤40)" ') +
         sel(
           "",
           ["ATT", "GRA", "LEW", "CUR", "VIO", "EVA", "ESC", "STR", "RES", "BAR", "SHD", "DNEG"].map(r => [
@@ -2188,7 +2188,7 @@ REG("Stance Change", {
             "+X to " + (RNAME[r] || "Damage Negation")
           ]),
           k,
-          'class="abil-in" data-in="r" style="width:auto"'
+          'class="abil-in" data-in="r" style="width:auto" aria-label="Bonus to"'
         )
       );
     },
