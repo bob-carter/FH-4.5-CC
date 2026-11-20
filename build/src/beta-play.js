@@ -1231,7 +1231,7 @@ function bpDetails(s) {
   if (k === "status") body = bxEffectsBody() + zeroHpNotes();
   else if (k === "bind") {
     const helper = boundCalcHTML();
-    body = `<div class="bxlist">${bxPartRows()}${zeroHpNotes()}${bxHit()}${helper ? `<details class="bxmore"><summary>Roll Strength helper</summary>${helper}</details>` : ""}</div>`;
+    body = `<div class="bxlist">${bxAlloc()}${bxPartRows()}${zeroHpNotes()}${bxHit()}${helper ? `<details class="bxmore"><summary>Roll Strength helper</summary>${helper}</details>` : ""}</div>`;
   } else if (k === "pen") body = bxPenBody();
   else if (k === "cloth")
     body = `<div class="bpdhead"><span class="tiny muted">${s.clothes.length} piece${s.clothes.length === 1 ? "" : "s"} · tap one for its CD by part and displacing</span><button class="sm" data-a="repairAllCloth">Repair all</button><button class="bplink" data-a="bpGoSheet" data-v="gear">Coverage and adding ▸</button></div>${s.clothes.map((c, i) => bgClothRow(c, i)).join("") || `<div class="small muted">No clothing: Nude.</div>`}`;

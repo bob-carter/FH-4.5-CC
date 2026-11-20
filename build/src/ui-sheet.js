@@ -7,7 +7,7 @@ function renderS3() {
   const cap = C.hpCap; // Ethereal Beauty / Extra Extraordinary: Permanent HP, shared out by the sheet (engine.js)
   let pool = C.totalHPmax,
     allocated = cap ? cap.total : C.parts.reduce((a, p) => a + (ST.hpMax[p.n] ?? p.def), 0);
-  const hpTotal = cap ? cap.total : C.stats.HP + C.parts.filter(p => p.src).reduce((a, p) => a + p.def, 0);
+  const hpTotal = cap ? cap.total : C.stats.HP; // added parts count against the pool (user ruling 2026-11-20)
   h += `<div class="grid g2"><div class="card" data-j="hp"><h4>Body Parts: HP & Binding <span class="r small ${allocated === hpTotal ? "muted" : "warnline"}">${cap ? `Total ${statSpan("HP", hpTotal)} HP <span title="Permanent HP: each part's Max is set by the sheet">(${esc(cap.why)})</span>` : `Allocated ${allocated} / ${statSpan("HP", hpTotal)} HP${allocated !== hpTotal ? " (edit the max column)" : ""}`}</span></h4><div class="tw"><table>
    <tr><th>Part</th><th class="num">HP</th><th class="num">Max</th><th style="width:18%"></th><th>Bound <span class="tiny muted">· Roll Str.</span></th><th>Opp. pen.</th></tr>
    ${C.parts

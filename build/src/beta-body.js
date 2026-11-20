@@ -48,6 +48,23 @@ function bxPartRows() {
     : "";
   return rows + hair;
 }
+// the HP pool: how much of it the parts' Max HP uses and what to do when it doesn't add up (added parts count against it)
+function bxAlloc() {
+  const cap = C.hpCap;
+  if (cap)
+    return `<div class="bxalloc muted">Total ${cap.total} HP <span class="tiny">(${esc(cap.why)}: each part's Max is set by the sheet)</span></div>`;
+  // the pool is the HP stat: added parts don't grow it (user ruling 2026-11-20)
+  const alloc = C.parts.reduce((a, p) => a + (ST.hpMax[p.n] ?? p.def), 0),
+    total = C.stats.HP,
+    d = alloc - total;
+  const added = C.parts.filter(p => p.src && (ST.hpMax[p.n] ?? p.def) > 0).map(p => bpName(ST, p.n));
+  const msg = !d
+    ? ""
+    : d > 0
+      ? ` · <b>${d} over the pool</b>: lower some parts' Max HP`
+      : ` · <b>${-d} left to give out</b>: raise some parts' Max HP`;
+  return `<div class="bxalloc ${d ? "warnline" : "muted"}">Max HP ${alloc} / ${total} pool${msg}</div>${d > 0 && added.length ? `<div class="bxalloc warnline small">Added parts take their Max HP from the pool too: ${esc(added.join(", "))}.</div>` : ""}`;
+}
 // a hit or heal by hand, and Damage Negation
 function bxHit() {
   const hit = `<div class="bxhit"><span class="bplbl">A hit or heal by hand</span><span class="bpbtns">${sel(
@@ -62,7 +79,7 @@ function bxHit() {
 function bxBody() {
   const cap = C.hpCap;
   const alloc = cap ? cap.total : C.parts.reduce((a, p) => a + (ST.hpMax[p.n] ?? p.def), 0),
-    total = cap ? cap.total : C.stats.HP + C.parts.filter(p => p.src).reduce((a, p) => a + p.def, 0);
+    total = cap ? cap.total : C.stats.HP;
   const fig = bpFigure(
     ST,
     C,
@@ -81,7 +98,7 @@ function bxBody() {
     hit = bxHit();
   const helper = boundCalcHTML();
   const body = `<div class="bxbody"><div class="bxfig">${fig}<div class="tiny muted">Tap a part for its card: HP, Escape, what it holds and wears. Clothing and Armor pieces are on <button class="bplink" data-a="bSheetTab" data-v="gear">Gear ▸</button></div></div>
-   <div class="bxlist"><div class="bxalloc ${alloc === total ? "muted" : "warnline"}">${cap ? `Total ${total} HP <span class="tiny">(${esc(cap.why)}: each part's Max is set by the sheet)</span>` : `Allocated ${alloc} / ${total} HP${alloc !== total ? " · edit the Max fields" : ""}`}</div>${rows}${hair}${zeroHpNotes()}${hit}${helper ? `<details class="bxmore"><summary>Roll Strength helper</summary>${helper}</details>` : ""}</div></div>`;
+   <div class="bxlist">${bxAlloc()}${rows}${hair}${zeroHpNotes()}${hit}${helper ? `<details class="bxmore"><summary>Roll Strength helper</summary>${helper}</details>` : ""}</div></div>`;
   const down = C.parts.filter(p => C.maxOf(p.n) && C.hpOf(p.n) <= 0).length,
     nb = C.parts.filter(p => ST.bound[p.n]).length;
   return bxCard(

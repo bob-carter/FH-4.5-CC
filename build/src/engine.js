@@ -911,6 +911,9 @@ function compute(st) {
   const PP = st.cur.pp;
   // parts list
   const parts = [];
+  // a part a Characteristic adds (extra limbs, heads, tails, tentacles, wings…) has its Default HP (Base Mechanics table), but it
+  // doesn't grow the HP pool: its Max HP comes out of the pool like any other part's (user ruling 2026-11-20; the Body page shows
+  // the pool over-allocated until the player lowers other parts)
   const addPart = (n, hp, pen, sen, src) => {
     if (!parts.find(p => p.n === n)) parts.push({ n, def: hp, pen, sen, src });
   };

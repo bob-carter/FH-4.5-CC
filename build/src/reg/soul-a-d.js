@@ -531,12 +531,24 @@ REG("Chosen Discipline", {
       return ["Chosen Discipline", "Magic: Physical Attacks are disabled"];
   }
 });
+// this roll spends no Mana: One Spell Pony's chosen Spell (its Mana Barrier included), or a Spell / Trait Spell that costs 0
+function dwFreeCast(st) {
+  if (hasName(st, "One Spell Pony") && ospAllowed()) return true;
+  try {
+    return rollManaNow() === 0;
+  } catch (e) {
+    return false;
+  }
+}
 REG("Dedicated Warrior", {
   rules: { dwUpgrades: 1, gemTransfer: 1 },
   // incapable of spending Mana: no Spells (nor Barriers, repairs, Curse removal or Mana Traits: manaBarred, reg/tech.js), unless Full
   // Mech runs with a Power Source or Power Armor runs
+  // a Spell that costs no Mana spends none, so it is allowed ("incapable of spending Mana", Soul Characteristics; user ruling
+  // 2026-11-20: One Spell Pony's 0-Mana Spell bypasses Dedicated Warrior)
   block(st) {
-    if (rollIsSpell() && !techPowered(st)) return ["Dedicated Warrior", "can't spend Mana: no Spells or Barrier Rolls"];
+    if (rollIsSpell() && !techPowered(st) && !dwFreeCast(st))
+      return ["Dedicated Warrior", "can't spend Mana: no Spells or Barrier Rolls"];
   },
   advanced: {
     init(o, e) {

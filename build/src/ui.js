@@ -321,6 +321,20 @@ const ZONES = [
 ];
 // what the roll set up in the Combat Roll card will cost (AP and Mana), shown beside the Roll button; a preview only, the roll
 // itself still works the cost out and pays it
+// the Mana the current roll's Spell or Trait Spell costs (null when it isn't a Spell, or when the cost is the number rolled)
+function rollManaNow() {
+  const R = ST.roll,
+    t = R.type || "",
+    ts = curTraitSpell(),
+    spell = t.startsWith("SPELL:") ? C.spell.find(x => x.tier === t.slice(6)) : null;
+  if (spell) {
+    const md = R.spMode || "Normal",
+      tp = R.spType || "Single";
+    return castExtras(manaAdj(boostAOE(fociCost(ST, spell.tier, tp, md, spell.pens), tp), true), tp);
+  }
+  if (ts) return castExtras(manaAdj(tsMana(ts), true), tsType(ts));
+  return null;
+}
 function rollCostPreview() {
   const R = ST.roll,
     t = R.type || "",
@@ -336,11 +350,7 @@ function rollCostPreview() {
     else if (sr && sr.noAP) ap = 0;
     else if (sr && sr.cost && sr.cost.AP != null) ap = sr.cost.AP;
     else if (OFFR.includes(key) || spell || ts) ap = apCostOf(spell, ts);
-    if (spell) {
-      const md = R.spMode || "Normal",
-        tp = R.spType || "Single";
-      mana = castExtras(manaAdj(boostAOE(fociCost(ST, spell.tier, tp, md, spell.pens), tp), true), tp);
-    } else if (ts) mana = castExtras(manaAdj(tsMana(ts), true), tsType(ts));
+    if (spell || ts) mana = rollManaNow();
     else if (t === "BAR") note = "Mana = the number rolled";
     if (sr && sr.cost)
       Object.entries(sr.cost)

@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.23.0",
+  "version": "0.7.24.0",
   "changelog": [
+    {
+      "v": "0.7.24.0",
+      "date": "2026-11-20",
+      "notes": [
+        "Body parts a Characteristic adds (extra arms, legs and heads, tails, tentacles, wings…) no longer grow the HP pool (user ruling 2026-11-20): the pool is the HP stat alone. Each added part still has its Default HP from the Base Mechanics table (Tail 20, Wings 1, Snake Body 40…), so it works at once, but that HP counts against the pool: the Body page and Play › HP & binding show the pool over (Max HP used / pool, how much is over, which added parts take from it) until the player lowers other parts to make room. The classic layout's allocation line uses the same pool.",
+        "Dedicated Warrior allows a Spell or Barrier that costs no Mana (user ruling 2026-11-20; the Characteristic is 'incapable of spending Mana'): One Spell Pony's chosen Spell, the One Spell Pony Ideal, or any other 0-Mana cast. Every other Spell and Barrier Roll is still blocked.",
+        "Tests: the True Shapeshifter goldens are re-recorded for v0.7.23.0's change (used with nothing picked, it no longer spends 1 AP)."
+      ]
+    },
     {
       "v": "0.7.23.0",
       "date": "2026-11-20",
