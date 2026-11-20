@@ -381,17 +381,44 @@ function blPlain(l) {
   if (m) out.push("at " + m[1].trim());
   return out.join(" · ");
 }
-function betaRail() {
-  const T = tableOf(),
-    f = LAYOUT.logF || "all",
-    shown = new Set(betaPanes().map(TAB_ID)),
-    mark = T.recap.all || 0;
-  let L = betaGather(0);
-  if (f === "shown") L = L.filter(x => shown.has(TAB_ID(x.t)));
-  if (f === "active") L = L.filter(x => x.t === ST);
+// ---- Sheet › Rolls & log (v0.7.25.0): rolls are made on Play; here are what is waiting, the last results and this character's log
+function brPage() {
+  const R = ST.roll,
+    pend = (ST.incoming || []).length,
+    pr = ST.prompts.length;
+  const waiting =
+    pend || pr
+      ? `<div class="brpend"><span>${[pend ? pend + " incoming roll" + (pend > 1 ? "s" : "") : "", pr ? pr + " prompt" + (pr > 1 ? "s" : "") : ""].filter(Boolean).join(" and ")} waiting for ${esc(tabName(ST))}</span><button class="sm primary" data-a="bPage" data-v="play">Answer on Play ▸</button></div>`
+      : "";
+  const res = (k, l, x, none) =>
+    `<div class="brres"><span class="bprtk">${l}</span><div class="brresv"><b class="num${x ? " copyable" : ""}" ${x ? `data-a="copyRoll" data-k="${k}" title="Click to copy a summary of this roll"` : ""}>${x ? x.total : "–"}</b><div class="small ${x ? "" : "muted"}">${x ? esc(x.calc) : none}</div></div></div>`;
+  const last = bxCard(
+    "br_last",
+    "Last rolls",
+    R.lastC || R.lastS ? "tap a result to copy it" : "nothing rolled yet",
+    `<div class="brress">${res("C", "Combat roll", R.lastC, "No combat roll yet.")}${res("S", "Sensitivity roll", R.lastS, "No Sensitivity roll yet.")}</div><div class="bxbtns"><button class="sm primary" data-a="bPage" data-v="play">Roll on Play ▸</button><span class="tiny muted">Act, React and Sensitivity Rolls are made in the character's column.</span></div>`,
+    true
+  );
+  const f = LAYOUT.brF || "all";
+  let L = ST.log.map((l, i) => ({ t: ST, l, i, who: tabName(ST), col: sideColor(sideOf(logActor(ST, l))) }));
+  const all = L.length;
   if (f === "rolls") L = L.filter(x => x.l.rt || /Roll|roll/.test(x.l.title || ""));
-  const total = L.length;
-  L = L.reverse().slice(0, 250);
+  const fb = (k, l) => `<button class="${f === k ? "on" : ""}" data-a="brF" data-v="${k}">${l}</button>`;
+  const log = bxCard(
+    "br_log",
+    "Log",
+    all + " line" + (all === 1 ? "" : "s"),
+    `<div class="brlh"><span class="bseg">${fb("all", "Everything")}${fb("rolls", "Rolls only")}</span><span class="bxbtns"><button class="sm" data-a="exportLog" title="${esc(tabName(ST))}'s own log as a file">Export</button><button class="sm" data-a="clOpen" title="Every character's log in one file, in the order things happened">Combat log (all)…</button><button class="sm danger" data-a="clearLog">Clear</button></span></div><div class="blog brlog">${blRows(L.slice(0, 400), tableOf().recap.all || 0) || `<div class="small muted">${all ? "No rolls in the log." : "Nothing yet. This character's rolls and changes appear here."}</div>`}</div>`,
+    true
+  );
+  return `<div class="bxpage">${waiting}${last}${log}</div>`;
+}
+ACT.brF = el => {
+  LAYOUT.brF = el.dataset.v;
+  render();
+};
+// Combat Log rows, newest first, with a Turn heading where the turn changes (shared by the Combat Log and Sheet › Rolls & log)
+function blRows(L, mark) {
   let lastTurn = null;
   const rows = L.map(x => {
     const tn = x.l.turn | 0,
@@ -404,6 +431,20 @@ function betaRail() {
     const nums = (x.l.body || "") + (x.l.mods ? "\n" + x.l.mods : "");
     return `${head}<div class="blrow copyable ${x.l.cls || ""} ${(x.l.t || 0) > mark ? "new" : ""}" data-a="bCopyLine" data-u="${TAB_ID(x.t)}" data-i="${x.i}" style="--c:${x.col}" title="Click to copy${x.l.code ? " (with its import code)" : ""}"><b class="blwho">${esc(x.who)}</b> ${rtChip(x.l)}<b>${esc(x.l.title)}</b>${x.l.code ? ' <span class="chip">code</span>' : ""}${plain ? `<div class="blplain">${esc(plain)}${nums ? ` <button class="blx" data-a="bLogNum" data-k="${esc(key)}" aria-expanded="${open}" title="${open ? "Hide" : "Show"} the exact numbers">${open ? "▾" : "▸"} numbers</button>` : ""}</div>${open ? `<div class="blnums">${esc(nums)}</div>` : ""}` : ` <span class="blbody">${esc(x.l.body || "")}</span>${x.l.mods ? `<div class="mods">${esc(x.l.mods)}</div>` : ""}`}</div>`;
   }).join("");
+  return rows;
+}
+function betaRail() {
+  const T = tableOf(),
+    f = LAYOUT.logF || "all",
+    shown = new Set(betaPanes().map(TAB_ID)),
+    mark = T.recap.all || 0;
+  let L = betaGather(0);
+  if (f === "shown") L = L.filter(x => shown.has(TAB_ID(x.t)));
+  if (f === "active") L = L.filter(x => x.t === ST);
+  if (f === "rolls") L = L.filter(x => x.l.rt || /Roll|roll/.test(x.l.title || ""));
+  const total = L.length;
+  L = L.reverse().slice(0, 250);
+  const rows = blRows(L, mark);
   const fb = (k, l) => `<button class="${f === k ? "on" : ""}" data-a="bLogF" data-v="${k}">${l}</button>`;
   const nNew = betaNewCount();
   return `<aside class="brail"><div class="brh"><b>Combat Log</b><span class="muted small">${total} line${total === 1 ? "" : "s"}${nNew ? " · " + nNew + " new since the last Recap" : ""}</span><button class="sm bx" data-a="bLogHide" title="Hide the log">◂</button></div>
@@ -440,7 +481,7 @@ function betaSheet() {
     ([id, l]) => `<button class="${id === k ? "on" : ""}" data-a="bSheetTab" data-v="${id}">${l}</button>`
   ).join("");
   return `<div class="bsheet"><div class="bsheethead"><div class="bname"><b>${esc(tabName(ST))}</b><span class="muted small">${esc(ST.id.type === "Enemy" ? ST.enemy.cat : ST.id.type + " · Level " + ST.lvl.level)}</span></div><div>${betaBars(ST, C)}</div><button class="sm" data-a="bPage" data-v="play">◂ Back to Play</button></div>
-   <nav class="bseg bsheetnav">${nav}</nav>${k === "build" ? bbPage() : k === "gear" ? bgPage() : k === "body" ? bxPage() : (k === "all" ? renderForms() + renderMech() : "") + tab[2].map(id => SEC_FN[id]()).join("")}</div>`;
+   <nav class="bseg bsheetnav">${nav}</nav>${k === "build" ? bbPage() : k === "gear" ? bgPage() : k === "body" ? bxPage() : k === "rolls" ? brPage() : (k === "all" ? renderForms() + renderMech() : "") + tab[2].map(id => SEC_FN[id]()).join("")}</div>`;
 }
 
 // ---- Recap: what happened since it was last shared, for everyone, one player or a journal

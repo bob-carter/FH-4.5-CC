@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.24.0",
+  "version": "0.7.25.0",
   "changelog": [
+    {
+      "v": "0.7.25.0",
+      "date": "2026-11-20",
+      "notes": [
+        "Beta layout: Ejaculation & pregnancy rebuilt (Body & Pleasure card and Play › Details › Trackers). Ejaculation shows Ready or Refractory, a five-step Willing-chance meter, tiles with − / + for delays used (of the maximum), consecutive Willing rolls, Forced Direct bonus and refractory turns, and the Willing / Forced / Delay buttons (Delay greys out at the maximum; hidden when it can't be delayed); the rules text sits in a fold. Pregnancy has a stage track (None, 1–5, After birth: tap to set, the same path as the classic drop-down, so Pregnant is added or removed as before), Speed as two buttons, Turns pregnant, and each stage effect as a chip.",
+        "Beta layout: Trackers rebuilt the same way: one row per tracker with what gives it, a stepper and a bar when it has a maximum; free actions, traps and Polarity Charge (with Clear) as chips; the trackers' own buttons in a row. Telepathy and the items list keep their own controls under their own headings. The card's summary counts trackers and items; Ejaculation & pregnancy opens on its own while pregnant or refractory.",
+        "Beta layout: Sheet › Rolls & log rebuilt. Rolls are made on Play, so the tab no longer repeats the classic Rolls card: it shows what is waiting (incoming rolls and prompts, with Answer on Play), the last Combat and Sensitivity results (tap to copy, with their breakdown), and this character's log in the Combat Log's style (turn headings, plain words, the exact numbers on ▸) with Everything / Rolls only, Export, Combat log (all) and Clear. The Everything tab keeps the classic sections."
+      ]
+    },
     {
       "v": "0.7.24.0",
       "date": "2026-11-20",

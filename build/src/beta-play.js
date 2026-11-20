@@ -1236,8 +1236,15 @@ function bpDetails(s) {
   else if (k === "cloth")
     body = `<div class="bpdhead"><span class="tiny muted">${s.clothes.length} piece${s.clothes.length === 1 ? "" : "s"} · tap one for its CD by part and displacing</span><button class="sm" data-a="repairAllCloth">Repair all</button><button class="bplink" data-a="bpGoSheet" data-v="gear">Coverage and adding ▸</button></div>${s.clothes.map((c, i) => bgClothRow(c, i)).join("") || `<div class="small muted">No clothing: Nude.</div>`}`;
   else if (k === "track") {
-    const t = [trackersHTML(), telepathyHTML(), s4CountersHTML()].filter(Boolean).join("");
-    body = `<div class="bxclassic">${t || `<div class="small muted">No trackers.</div>`}</div>`;
+    const tp = telepathyHTML();
+    const t = [
+      bxTrackersBody(),
+      tp ? `<div class="bxsect"><div class="bplbl">Telepathy</div><div class="bxclassic">${tp}</div></div>` : "",
+      bxCountersBody()
+    ]
+      .filter(Boolean)
+      .join("");
+    body = t || `<div class="small muted">No trackers.</div>`;
   } else if (k === "ref") body = bpRefSummary();
   else if (k === "forms") body = `<div class="bxclassic">${forms + mech}</div>`;
   return `<div class="bpdet"><div class="bpdtabs" role="tablist" aria-label="Details">${tabs}</div>${body ? `<div class="bpdbody">${body}</div>` : ""}</div>`;

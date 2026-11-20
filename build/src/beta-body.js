@@ -241,22 +241,134 @@ function bxEffects() {
   return bxCard("bx_fx", "Effects", n ? n + " active" : "none active", bxEffectsBody(), n > 0);
 }
 
-// ---- the rest keep their classic contents inside the new cards
+// ---- Ejaculation & pregnancy (v0.7.25.0): tiles with steppers, a Willing-chance meter, a stage track; the same fields as the classic cards
+const bxHasEjac = () =>
+  ST.id.genitals === "Cock" || ST.id.genitals === "Both" || C.parts.some(p => /Tentacle/.test(p.n));
+const bxHasPreg = () => ST.id.genitals !== "Cock";
+// a labelled tile holding one field (the control kit adds − / + to the number)
+const bxTile = (k, inner, hint) =>
+  `<div class="bxtile"><span class="bprtk">${esc(k)}</span>${inner}${hint ? `<span class="tiny muted">${hint}</span>` : ""}</div>`;
+function bxEjacBody() {
+  const E2 = ST.ejac,
+    noDelay = regRule(ST, "noEjacDelay"),
+    maxDelay = noDelay ? 0 : regRule(ST, "longEjacDelay") ? 6 : 3;
+  const c = E2.consec | 0,
+    pct = c >= 9 ? 100 : c >= 7 ? 80 : c >= 5 ? 60 : c >= 3 ? 40 : c >= 1 ? 20 : 0;
+  const steps = [20, 40, 60, 80, 100]
+    .map(p => `<i class="${pct >= p ? "on" : ""}" title="${p === 100 ? "9 rolls: 100%" : "top " + p + "%"}"></i>`)
+    .join("");
+  const ref = E2.refractory | 0;
+  const head = `<div class="bxejh"><span class="bptag ${ref ? "warn" : ""}">${ref ? `Refractory · ${ref} turn${ref === 1 ? "" : "s"}` : "Ready"}</span><span class="bxwill"><span class="tiny muted">Willing chance</span><span class="bxmeter">${steps}</span><b class="small">${pct ? (pct === 100 ? "100%" : "top " + pct + "%") : "none yet"}</b></span></div>`;
+  const tiles = `<div class="bxtiles">${bxTile("Delays used", num("ejac.delays", E2.delays, "xs", `min="0" max="${maxDelay}" aria-label="Delays used"`), noDelay ? "can't be delayed" : "of " + maxDelay)}${bxTile("Consecutive Willing rolls", num("ejac.consec", E2.consec, "xs", 'min="0" aria-label="Consecutive Willing rolls"'))}${bxTile("Forced Direct bonus %", num("ejac.bonus", E2.bonus, "xs", 'min="0" aria-label="Forced Direct chance bonus"'))}${bxTile("Refractory turns", num("ejac.refractory", E2.refractory, "xs", 'min="0" aria-label="Refractory turns left"'))}</div>`;
+  const btns = `<div class="bxbtns"><button class="sm primary" data-a="ejaculate" data-k="Willing">Willing Ejaculation</button><button class="sm" data-a="ejaculate" data-k="Forced">Forced Ejaculation</button>${noDelay ? "" : `<button class="sm alt" data-a="delayEjac" ${(E2.delays | 0) >= maxDelay ? "disabled" : ""}>Delay (0 AP)</button>`}</div>`;
+  const help = `<details class="bxmore"><summary>How it works</summary><div class="small muted">Willing chance by consecutive rolls: 1–2 top 20% · 3–4 top 40% · 5–6 top 60% · 7–8 top 80% · 9 = 100%. Ejaculation: PP −800, Refractory 1 turn per Cock / Tentacle. Willing Ejaculation Mana loss to the opponent: Outside −25 · Oral −50 · Ass −100 · Pussy −200.</div></details>`;
+  return `<div class="bxsect"><div class="bplbl">Ejaculation</div>${head}${tiles}${btns}${help}</div>`;
+}
+function bxPregBody() {
+  if (C.flags.noPreg && !ST.preg.stage)
+    return `<div class="bxsect"><div class="bplbl">Pregnancy</div><div class="small muted">Can't be impregnated (infertile Womb).</div></div>`;
+  const cur = ST.preg.stage || 0;
+  const track = [
+    [0, "None"],
+    [1, "1"],
+    [2, "2"],
+    [3, "3"],
+    [4, "4"],
+    [5, "5"],
+    ["B", "After birth"]
+  ]
+    .map(([v, l], i, L) => {
+      const ci = L.findIndex(x => x[0] == cur),
+        st = v == cur ? "on" : i && i < ci ? "past" : "";
+      return `<button class="${st}" data-a="bxPreg" data-v="${v}" aria-pressed="${v == cur}" title="${v === 0 ? "Not pregnant" : v === "B" ? "After birth (5 turns)" : "Stage " + v}">${l}</button>`;
+    })
+    .join("");
+  const tiles = `<div class="bxtiles">${bxTile("Speed", sel("preg.mode", ["Fast", "Slow"], ST.preg.mode, 'aria-label="Pregnancy speed"'), ST.preg.mode === "Slow" ? "20 turns a stage" : "2 turns a stage")}${bxTile("Turns pregnant", num("preg.turn", ST.preg.turn, "xs", 'min="0" aria-label="Turns pregnant"'))}</div>`;
+  const fx = cur
+    ? `<div class="bxfxs">${pregText()
+        .split(" · ")
+        .map(t => `<span class="bxfx small">${t}</span>`)
+        .join("")}</div>`
+    : `<div class="small muted">Impregnation resist: Resistance ≥ the opponent's Lewd / Violate dice + 10 × consecutive creampies. Stages advance with turns (Fast: 2 turns a stage, Slow: 20), starting 5 turns after impregnation.</div>`;
+  return `<div class="bxsect"><div class="bplbl">Pregnancy</div><div class="bxpgs" role="group" aria-label="Pregnancy stage">${track}</div>${tiles}${fx}</div>`;
+}
+function bxCountersBody() {
+  return [bxHasEjac() ? bxEjacBody() : "", bxHasPreg() ? bxPregBody() : ""].filter(Boolean).join("");
+}
 function bxCounters() {
-  const h = s4CountersHTML();
-  return h ? bxCard("bx_ej", "Ejaculation & pregnancy", "", `<div class="bxclassic">${h}</div>`, false) : "";
+  const h = bxCountersBody();
+  if (!h) return "";
+  const sub = [
+    bxHasEjac() ? (ST.ejac.refractory | 0 ? "refractory" : "ready") : "",
+    bxHasPreg()
+      ? ST.preg.stage
+        ? ST.preg.stage === "B"
+          ? "after birth"
+          : "pregnant · stage " + ST.preg.stage
+        : "not pregnant"
+      : ""
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  return bxCard("bx_ej", "Ejaculation & pregnancy", sub, h, !!(ST.preg.stage || ST.ejac.refractory));
+}
+// ---- Trackers (v0.7.25.0): one row per tracker with its stepper and a bar when it has a maximum; free actions, traps and
+// Polarity Charge as chips; the trackers' own buttons in a row. Telepathy and items keep their own controls below.
+function bxTrackersBody() {
+  const rows = TRK_DEF.filter(([k, , need]) => need.some(n => hasName(ST, n)) || trkGet(ST, k)).map(
+    ([k, l, need, mx]) => {
+      const v = trkGet(ST, k) | 0,
+        src = need.filter(n => hasName(ST, n)).join(", ");
+      return `<div class="bxfxr"><div class="bxfxh"><b>${esc(l)}</b>${src ? `<span class="bptag">${esc(src)}</span>` : ""}<span class="bxfxd">${num("trk." + k, v, "xs", 'min="0"' + (mx ? ' max="' + mx + '"' : "") + ` aria-label="${esc(l)}"`)}${mx ? `<span class="tiny muted">/ ${mx}</span>` : ""}</span></div>${mx ? `<span class="bxbar"><i style="width:${Math.min(100, (v / mx) * 100)}%"></i></span>` : ""}</div>`;
+    }
+  );
+  const acts = regFire("trackerUI", ST).filter(x => typeof x === "string");
+  const F = ST.cur.free || {},
+    N = ST.cur.freeNext || {};
+  const chips = Object.entries(F)
+    .filter(([, n]) => n > 0)
+    .map(([k, n]) => n + " free " + (RNAME[k] || "Spell") + " this turn")
+    .concat(
+      Object.entries(N)
+        .filter(([, n]) => n > 0)
+        .map(([k, n]) => n + " free " + (RNAME[k] || "Spell") + " next turn")
+    )
+    .map(t => `<span class="bxfx small">${esc(t)}</span>`)
+    .concat(
+      (ENC.traps || [])
+        .filter(t => t.owner === TAB_ID(ST))
+        .map(
+          t =>
+            `<span class="bxfx small">Trap: ${esc(t.kind)} on ${esc(groupLabel(ENC.groups.find(g => g.id === t.group) || { id: "?" }))}</span>`
+        )
+    );
+  const ch = charged(ST);
+  if (ch)
+    chips.push(
+      `<span class="bxfx small">Polarity Charge <b>${esc(ch.sign)}</b><button class="sm ghost" data-a="chargeClear">Clear</button></span>`
+    );
+  if (!rows.length && !chips.length && !acts.length) return "";
+  return `<div class="bxsect"><div class="bplbl">Trackers</div>${rows.length ? `<div class="bxfxl">${rows.join("")}</div>` : ""}${chips.length ? `<div class="bxfxs">${chips.join("")}</div>` : ""}${acts.length ? `<div class="bxbtns">${acts.join("")}</div>` : ""}</div>`;
 }
 function bxTrack() {
-  const h = [trackersHTML(), telepathyHTML(), itemsDashHTML()].filter(Boolean).join("");
-  return h
-    ? bxCard(
-        "bx_tr",
-        "Trackers & items",
-        "trackers, Telepathy, items in use",
-        `<div class="bxclassic">${h}</div>`,
-        false
-      )
-    : "";
+  const t = bxTrackersBody(),
+    tp = telepathyHTML(),
+    it = itemsDashHTML();
+  if (!t && !tp && !it) return "";
+  const body = `${t}${tp ? `<div class="bxsect"><div class="bplbl">Telepathy</div><div class="bxclassic">${tp}</div></div>` : ""}${it ? `<div class="bxsect"><div class="bxclassic">${it}</div></div>` : ""}`;
+  const n = TRK_DEF.filter(([k, , need]) => need.some(x => hasName(ST, x)) || trkGet(ST, k)).length;
+  return bxCard(
+    "bx_tr",
+    "Trackers & items",
+    [
+      n ? n + " tracker" + (n === 1 ? "" : "s") : "",
+      ST.items.length ? ST.items.length + " item" + (ST.items.length === 1 ? "" : "s") : ""
+    ]
+      .filter(Boolean)
+      .join(" · ") || "Telepathy",
+    body,
+    false
+  );
 }
 function bxRef() {
   return bxCard(
@@ -280,6 +392,13 @@ function bxChart() {
 }
 
 Object.assign(ACT, {
+  // the pregnancy stage track: the same path and checks as the classic drop-down (afterBind adds / removes Pregnant)
+  bxPreg(el) {
+    const v = el.dataset.v === "B" ? "B" : +el.dataset.v | 0;
+    setPath("preg.stage", v);
+    afterBind("preg.stage", v);
+    commit();
+  },
   // a hole's stage (the same path and checks as the classic drop-down)
   bxPen(el) {
     const k = el.dataset.k,

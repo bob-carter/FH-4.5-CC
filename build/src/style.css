@@ -1494,3 +1494,33 @@ body.beta #app select option,body.beta #app select optgroup{background:var(--pan
 .bpabil select,.bpabil input{max-width:100%;min-width:0}
 .bpabil select{flex:0 1 auto;text-overflow:ellipsis}
 .bpabilui{flex-wrap:wrap;min-width:0;max-width:100%;gap:6px}
+/* v0.7.25 · Trackers, Ejaculation & pregnancy in the new layout */
+.bxsect{display:flex;flex-direction:column;gap:8px}
+.bxsect+.bxsect{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.bxtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.bxtile{display:flex;flex-direction:column;gap:4px;padding:7px 9px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);min-width:0}
+.bxtile .bprtk{white-space:normal}
+.bxtile select{width:auto;max-width:100%}
+.bxbtns{display:flex;flex-wrap:wrap;gap:6px}
+.bxejh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bxwill{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
+.bxmeter{display:inline-flex;gap:3px}
+.bxmeter i{width:18px;height:8px;border-radius:3px;background:color-mix(in srgb,var(--line) 80%,transparent)}
+.bxmeter i.on{background:var(--accent)}
+.bxpgs{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:max-content;max-width:100%}
+.bxpgs button{border:0;border-radius:0;background:var(--panel2);color:var(--muted);padding:6px 11px;font-size:12.5px;min-width:36px;box-shadow:none}
+.bxpgs button+button{border-left:1px solid var(--line)}
+.bxpgs button.past{background:color-mix(in srgb,var(--accent) 14%,var(--panel2));color:var(--text)}
+.bxpgs button.on{background:var(--accent);color:#fff;font-weight:700}
+.bxfxr>.bxbar{flex:none;width:100%}
+/* v0.7.25 · Sheet › Rolls & log in the new layout */
+.brpend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;margin-bottom:12px;border:1px solid var(--warn);border-radius:12px;background:color-mix(in srgb,var(--warn) 10%,var(--panel));font-weight:600}
+.brpend button{margin-left:auto}
+.brress{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin-bottom:10px}
+.brres{display:flex;flex-direction:column;gap:4px;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);min-width:0}
+.brresv{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.brresv>b{font-size:30px;line-height:1;color:var(--accent);min-width:44px}
+.brresv>div{min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.brlh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.brlh .bxbtns{margin-left:auto}
+.brlog{max-height:none;overflow:visible}
