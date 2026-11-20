@@ -188,6 +188,8 @@ const EB_COMPAT = [
 // casting modes: Mana and the roll / damage factors (Charge is the ability below)
 const EB_MODES = { Normal: [1, 1, 1], Rapid: [0.5, 2, 0.25], Power: [2, 0.5, 3], Dense: [3, 1, 1] };
 const ebMode = () => (EB_MODES[ST.roll.ebMode] ? ST.roll.ebMode : "Normal");
+// an Energy Blast cast in Rapid mode (Rapid Fire repeats it like a Rapid Combat Spell; user ruling 2026-11-20)
+const ebRapidNow = () => ST.roll.type === "SR:Energy Blast" && ebMode() === "Rapid";
 const ebCost = m => manaAdj(fl(20 * (m === "Charge" ? 0.25 : EB_MODES[m || ebMode()][0])), true);
 function ebDamage(x) {
   const own = EB_COMPAT.filter(n => hasName(ST, n)),

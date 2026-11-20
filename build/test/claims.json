@@ -27955,8 +27955,9 @@
    "where": "entry Prodigious Spellslinger (its data / registry record)"
   },
   "Soul|Manakinesis: Spell Manipulation|Rapid Fire | Three Rapid Combat Spells can be Cast back to back for 1 AP.": {
-   "s": "built",
-   "where": "entry Prodigious Spellslinger (its data / registry record)"
+   "s": "ruling",
+   "r": "Rapid Fire: 2 Rapid casts back to back for 1 AP, 3 when Boosted; AOE and Omni casts may use it (not only Single-Target); it also works with Energy Blast's Rapid mode. (actions.js rapidCastNow / rapidFireCasts)",
+   "d": "2026-11-20"
   },
   "Soul|Manakinesis: Spell Manipulation|Power Bomb | Power AOE Combat Spells can Target All Characters.": {
    "s": "built",
@@ -35573,8 +35574,9 @@
    "where": "Rapid Fire: meta line (requirements and costs read from it)"
   },
   "Magic|Rapid Fire|Two Rapid Single-Target Combat Spells can be Cast back to back for 1 AP.": {
-   "s": "built",
-   "where": "entry Rapid Fire (its data / registry record)"
+   "s": "ruling",
+   "r": "Rapid Fire: 2 Rapid casts back to back for 1 AP, 3 when Boosted; AOE and Omni casts may use it (not only Single-Target); it also works with Energy Blast's Rapid mode. (actions.js rapidCastNow / rapidFireCasts)",
+   "d": "2026-11-20"
   },
   "Magic|Power Bomb|Passive | Requires Energy Blast or Polemokinesis": {
    "s": "built",

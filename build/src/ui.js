@@ -549,8 +549,12 @@ function renderS2() {
     if (k && OFFR.includes(k) && regRule(ST, "charge"))
       x += tg("Charge! (move Near from Far first)", "roll.charge", R.charge);
     if (k === "ATT" && regRule(ST, "trickShot")) x += tg("Trick Shot (they must roll under)", "roll.trick", R.trick);
-    if (rtype.startsWith("SPELL:") && R.spMode === "Rapid" && regRule(ST, "rapidFire"))
-      x += tg("Rapid Fire (cast twice, 1 AP)", "roll.rapidFire", R.rapidFire);
+    if (rapidCastNow() && regRule(ST, "rapidFire"))
+      x += tg(
+        `Rapid Fire (cast ${rapidFireCasts() === 3 ? "three times" : "twice"}, 1 AP)`,
+        "roll.rapidFire",
+        R.rapidFire
+      );
     return x;
   })()}${regRule(ST, "assassin") && (rtype === "ATT" || rtype.startsWith("SPELL:")) ? `<div class="shrink"><label>&nbsp;</label>${chk("roll.assassin", R.assassin, "Assassin ×2 (after stealth / teleport)")}</div>` : ""}${
     (rtype.startsWith("SPELL") || rtype.startsWith("TSPELL") || rtype === "BAR") &&

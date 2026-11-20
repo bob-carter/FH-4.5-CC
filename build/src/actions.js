@@ -1,6 +1,12 @@
 // ======================= ACTIONS =======================
 const rnd = n => 1 + Math.floor((window.__testRand ? window.__testRand() : Math.random()) * Math.max(1, n));
 const AP_SEEN = new WeakMap();
+// a Rapid cast Rapid Fire can repeat (user ruling 2026-11-20): a Combat Spell in Rapid mode, Single-Target, AOE or Omni, or an
+// Energy Blast in Rapid mode; Rapid Fire casts it twice for 1 AP, three times when Boosted
+const rapidCastNow = () =>
+  ((ST.roll.type || "").startsWith("SPELL:") && ST.roll.spMode === "Rapid") ||
+  (typeof ebRapidNow === "function" && ebRapidNow());
+const rapidFireCasts = () => (regBoost(ST, "rapidTwice") ? 3 : 2);
 // only a change of the character's entries (added, removed, switched, a count or option changed) moves current AP; Max AP changes from
 // binding, effects or statuses don't
 const apSig = st =>
@@ -1354,17 +1360,17 @@ function doCombatRoll() {
     );
   }
   if (!sent) delete R._free;
-  if (spell && R.spMode === "Rapid" && R.rapidFire && regRule(ST, "rapidFire") && !R._rf && sent) {
+  if (rapidCastNow() && R.rapidFire && regRule(ST, "rapidFire") && !R._rf && sent) {
     R._rf = 1;
     const d0 = ST.cur.discount;
-    const nrf = regBoost(ST, "rapidTwice") ? 2 : 1;
+    const nrf = rapidFireCasts() - 1;
     for (let i = 0; i < nrf; i++) {
       ST.cur.discount = 99;
       doCombatRoll();
     }
     ST.cur.discount = d0;
     delete R._rf;
-    dmgTxt += " · Rapid Fire: " + (nrf + 1) + " Spells rolled";
+    dmgTxt += " · Rapid Fire: " + (nrf + 1) + " casts rolled";
   }
   const calc = `d${dice} → ${raw}  ${factorTxt(factor)} = ${fl(raw * factor)}\n${add ? sgn(add) + " modifiers " : ""}${corr ? sgn(corr) + " corruption " : ""}${sit ? sgn(sit) + " situational " : ""}${tgt ? sgn(tgt) + " target " : ""}${rp ? sgn(rp) + (rp === -10 ? " distant " : " range ") : ""}\n= ${total}${staticNote ? " (" + staticNote + ")" : ""}  (clamped 1–${cap})\nTop 20%? ${top ? "YES" : "no"} (≥${dice - fl(dice * 0.2) + 1})${bot ? "  · Bottom 20%" : ""}${dmgTxt}`;
   R.lastC = { total, calc, dmg: outDmg, top, bot, raw };

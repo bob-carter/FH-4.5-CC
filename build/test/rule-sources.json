@@ -13434,6 +13434,10 @@
   {
    "b": "Magic",
    "q": "Two Rapid Single-Target Combat Spells can be Cast back to back for 1 AP."
+  },
+  {
+   "r": "Rapid Fire: 2 Rapid casts back to back for 1 AP, 3 when Boosted; AOE and Omni casts may use it (not only Single-Target); it also works with Energy Blast's Rapid mode.",
+   "d": "2026-11-20"
   }
  ],
  "m2.careful": [
@@ -13973,6 +13977,26 @@
   },
   {
    "r": "Rapid Breath: 'Double Roll' means rolling twice and keeping the higher roll, not doubling the result.",
+   "d": "2026-11-20"
+  }
+ ],
+ "m2.rapidFireAoe": [
+  {
+   "b": "Magic",
+   "q": "Two Rapid Single-Target Combat Spells can be Cast back to back for 1 AP."
+  },
+  {
+   "r": "Rapid Fire: 2 Rapid casts back to back for 1 AP, 3 when Boosted; AOE and Omni casts may use it (not only Single-Target); it also works with Energy Blast's Rapid mode.",
+   "d": "2026-11-20"
+  }
+ ],
+ "m2.rapidFireEb": [
+  {
+   "b": "Magic",
+   "q": "Passive | Requires Energy Blast or Polemokinesis"
+  },
+  {
+   "r": "Rapid Fire: 2 Rapid casts back to back for 1 AP, 3 when Boosted; AOE and Omni casts may use it (not only Single-Target); it also works with Energy Blast's Rapid mode.",
    "d": "2026-11-20"
   }
  ]

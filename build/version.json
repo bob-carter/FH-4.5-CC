@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.45.0",
+  "version": "0.7.46.0",
   "changelog": [
+    {
+      "v": "0.7.46.0",
+      "date": "2026-11-20",
+      "notes": [
+        "Rapid Fire (user rulings 2026-11-20): two Rapid casts back to back for 1 AP, three when Boosted (as before; the option now says which). AOE and Omni Rapid Combat Spells can use it, not only Single-Target. It also works with Energy Blast's Rapid mode: the Rapid Fire option appears there and the Blast is cast again (each Blast pays its own Mana, as each Rapid Fire Spell does). The log says 'casts rolled' instead of 'Spells rolled'. New rules checks m2.rapidFireAoe and m2.rapidFireEb."
+      ]
+    },
     {
       "v": "0.7.45.0",
       "date": "2026-11-20",
