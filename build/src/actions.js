@@ -45,6 +45,7 @@ function commit() {
   TABS.forEach(bcWatch);
   TABS.forEach(virginWatch);
   TABS.forEach(syncMark);
+  undoNote(); // actions-events.js: keep the state from before this action for Undo last
   persist();
   render();
   syncWalkStep();

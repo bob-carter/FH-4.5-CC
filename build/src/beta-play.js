@@ -96,9 +96,13 @@ function bpPartBox(s, part) {
         return false;
       }
     });
-  if (held.length || could.length) {
+  const canHere = new Set(could.map(x => x[1]));
+  const cant = s.items
+    .map((o, i) => [o, i])
+    .filter(([o, i]) => BYKEY[o.key] && !o.eq && !o.dropped && !o.stored && !canHere.has(i));
+  if (held.length || could.length || cant.length) {
     const cur = held.length ? String(held[0][1]) : "";
-    h += `<div class="bpx2tile"><div class="bpx2l">Holding</div><select class="bpx2sel" data-a="bpHold" data-ev="change" data-p="${esc(part)}" aria-label="What the ${esc(nm)} holds"><option value="" ${cur ? "" : "selected"}>Nothing</option>${held.map(([o, i]) => `<option value="${i}" ${String(i) === cur ? "selected" : ""}>${esc(itemName(o))}</option>`).join("")}${could.length ? `<optgroup label="Carried: equip here">${could.map(([o, i]) => `<option value="${i}">${esc(itemName(o))}</option>`).join("")}</optgroup>` : ""}</select>${
+    h += `<div class="bpx2tile"><div class="bpx2l">Holding</div><select class="bpx2sel" data-a="bpHold" data-ev="change" data-p="${esc(part)}" aria-label="What the ${esc(nm)} holds"><option value="" ${cur ? "" : "selected"}>Nothing</option>${held.map(([o, i]) => `<option value="${i}" ${String(i) === cur ? "selected" : ""}>${esc(itemName(o))}</option>`).join("")}${could.length ? `<optgroup label="Carried: equip here">${could.map(([o, i]) => `<option value="${i}">${esc(itemName(o))}</option>`).join("")}</optgroup>` : ""}${cant.length ? `<optgroup label="Carried: can't be held here">${cant.map(([o]) => `<option disabled>${esc(itemName(o))} · ${isHeldItem(o) ? "not in this limb" : "not a held item"}</option>`).join("")}</optgroup>` : ""}</select>${
       held.length > 1
         ? `<div class="tiny muted">Also held: ${held
             .slice(1)
@@ -1456,7 +1460,7 @@ function bpBody(s) {
     : "";
   return `<section class="bsec bpbody${acting ? (peek ? " peek" : " acting") : ""}"><div class="bsh bpbsh"><span>Your body</span>${seg}</div>${strip}
    ${st || fx ? `<div class="bptags" style="margin:0 0 6px">${st}${fx}</div>` : ""}${fig}
-   <div class="bpbtns" style="margin-top:8px"><button class="sm primary" data-a="endTurn">End Turn ▸</button>${s.cur.inBattle ? `<button class="sm" data-a="endBattle">End Battle</button>` : `<button class="sm" data-a="startBattle">Start Battle</button>`}<button class="sm" data-a="shortRest">Short Rest…</button><button class="sm" data-a="longRest">Long Rest</button><button class="sm" data-a="bpSheet" title="This character's whole sheet">Full sheet ▸</button></div></section>`;
+   <div class="bpbtns" style="margin-top:8px"><button class="sm primary" data-a="endTurn">End Turn ▸</button>${TABS.length > 1 ? `<button class="sm" data-a="endRound" title="End Turn for every character still on this round, then everyone on the highest turn">End Round ▸▸</button>` : ""}${s.cur.inBattle ? `<button class="sm" data-a="endBattle">End Battle</button>` : `<button class="sm" data-a="startBattle">Start Battle</button>`}<button class="sm" data-a="shortRest">Short Rest…</button><button class="sm" data-a="longRest">Long Rest</button><button class="sm" data-a="bpSheet" title="This character's whole sheet">Full sheet ▸</button></div></section>`;
 }
 
 const BP_ACT = {

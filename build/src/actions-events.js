@@ -1369,6 +1369,126 @@ $("#modal").addEventListener("click", ev => {
   if (ev.target.id === "modal") $("#modal").hidden = true;
 });
 
+// ======================= UNDO LAST =======================
+// Before each click or change, a copy of every character and the encounter (each character's screen state, ui and the composer's
+// roll, left out). The first commit after it that changed anything keeps the copy on a stack (the last 30, this session only).
+// Undo last puts the newest copy back: every character and the encounter as they were, the screen as it is now. It works on this
+// sheet only; another sheet's copy of a character is not changed.
+const UNDO = [],
+  UNDO_MAX = 30;
+let UNDO_PRE = null;
+function undoKey() {
+  return JSON.stringify({ tabs: TABS, enc: ENC }, function (k, v) {
+    return (k === "ui" || k === "roll") && this && this.uid && this.cur ? undefined : v;
+  });
+}
+// what the action was, for the button's tip and the notice: the control's text, else its label
+function undoWhat(el) {
+  const t = (el.getAttribute("aria-label") || el.textContent || el.title || el.dataset.a || "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return (t.length > 48 ? t.slice(0, 47) + "…" : t) || "the last change";
+}
+function undoCapture(el) {
+  if (!el || el.dataset.a === "undoLast" || !TABS.length) return;
+  UNDO_PRE = { key: undoKey(), what: undoWhat(el) };
+}
+document.addEventListener(
+  "click",
+  ev => {
+    const el = ev.target.closest && ev.target.closest("[data-a]");
+    if (el && el.dataset.ev !== "change") undoCapture(el);
+  },
+  true
+);
+document.addEventListener(
+  "change",
+  ev => {
+    const el = ev.target;
+    if (el && el.dataset && (el.dataset.bind || el.dataset.a)) undoCapture(el);
+  },
+  true
+);
+function undoNote() {
+  const pre = UNDO_PRE;
+  if (!pre) return;
+  UNDO_PRE = null;
+  if (undoKey() === pre.key) return; // nothing but the screen changed
+  UNDO.push(pre);
+  if (UNDO.length > UNDO_MAX) UNDO.shift();
+}
+function undoLast() {
+  const pre = UNDO.pop();
+  if (!pre) {
+    showToast("Nothing to undo");
+    return;
+  }
+  const o = JSON.parse(pre.key),
+    keep = new Map(TABS.map(t => [t.uid, t])),
+    act = ST && ST.uid;
+  TABS = o.tabs.map(t => {
+    const was = keep.get(t.uid),
+      n = newState();
+    t.ui = was ? was.ui : n.ui;
+    t.roll = was ? was.roll : n.roll;
+    delete t.roll.lastC; // the result card of a roll that is undone
+    delete t.roll.lastS;
+    return migrate(t);
+  });
+  ENC = o.enc;
+  ST = TABS.find(t => t.uid === act) || TABS[0];
+  C = compute(ST);
+  UNDO_PRE = null;
+  commit();
+  showToast("Undone: " + pre.what);
+}
+ACT.undoLast = () => undoLast();
+// Ctrl+Z / Cmd+Z outside a text field
+document.addEventListener("keydown", ev => {
+  if (!(ev.ctrlKey || ev.metaKey) || ev.shiftKey || ev.altKey || (ev.key || "").toLowerCase() !== "z") return;
+  const t = ev.target;
+  if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+  if (!$("#modal").hidden) return;
+  ev.preventDefault();
+  undoLast();
+});
+
+// ======================= END ROUND =======================
+// End Turn for every character still on the round's turn, then everyone on the highest turn: when all are on the same turn, each
+// ends their turn; otherwise each character behind the highest turn ends their turn once (the usual End Turn steps) and is then
+// set to the highest turn. In Players mode only the characters controlled here.
+function endRound() {
+  const T = typeof tableOf === "function" ? tableOf() : {};
+  const L = TABS.filter(t => !(T.mode === "players" && !t.ctl));
+  if (!L.length) return;
+  const prev = ST;
+  const hi = Math.max(...L.map(t => t.cur.turn | 0)),
+    same = L.every(t => (t.cur.turn | 0) === hi);
+  const todo = same ? L : L.filter(t => (t.cur.turn | 0) < hi);
+  const names = [];
+  try {
+    todo.forEach(t => {
+      ST = t;
+      C = compute(ST);
+      endTurn();
+      names.push(tabName(t));
+    });
+    const top = Math.max(...L.map(t => t.cur.turn | 0));
+    L.forEach(t => {
+      if ((t.cur.turn | 0) < top) t.cur.turn = top;
+    });
+    ST = TABS.includes(prev) ? prev : TABS[0];
+    C = compute(ST);
+    log("End Round", "Turn ended for " + (names.join(", ") || "nobody") + " · everyone on turn " + top);
+  } finally {
+    if (!TABS.includes(ST)) ST = TABS[0];
+    C = compute(ST);
+  }
+  commit();
+  if (typeof syncAfterEndTurn === "function") syncAfterEndTurn();
+}
+ACT.endRound = () => endRound();
+
 // ======================= BOOT =======================
 (function boot() {
   const all = loadAll();

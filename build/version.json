@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.46.0",
+  "version": "0.7.47.0",
   "changelog": [
+    {
+      "v": "0.7.47.0",
+      "date": "2026-11-20",
+      "notes": [
+        "Undo (top bar ↶ Undo, or Ctrl+Z / Cmd+Z outside a text field): puts every character and the encounter back as they were before the last action that changed them (a roll, an answer, End Turn, an HP change, an edit…), one step at a time, up to 30 steps. The screen (open panels, the composer's choices) stays as it is. Undo history lasts until the page is reloaded and covers this sheet only; another sheet's copy is not changed. Hovering the button names what it would undo.",
+        "End Round (Play, next to End Turn, with two or more characters): ends the turn of every character still on this round. When everyone is on the same turn, each ends their turn; otherwise each character behind the highest turn ends their turn once and is then set to the highest turn, so every character is on the same turn. In Players mode only the characters controlled here. The log says who ended their turn.",
+        "Play › Your body: while an offensive roll is open in a narrow column, the Details tabs (Effects, HP & binding, Penetration, Clothing, Trackers, Items…) stay under the HP strip.",
+        "Body part card › Holding: the drop-down lists every carried item. The ones that part can hold are under 'Carried: equip here'; the rest are greyed under 'Carried: can't be held here' with why (not a held item, or not in this limb)."
+      ]
+    },
     {
       "v": "0.7.46.0",
       "date": "2026-11-20",
