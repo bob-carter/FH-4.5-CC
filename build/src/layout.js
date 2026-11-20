@@ -81,6 +81,14 @@ function layoutControls() {
   return `<span class="layoutctl"><select data-a="layoutN" data-ev="change" title="Show several characters side by side">${[1, 2, 3, 4].map(k => `<option value="${k}" ${LAYOUT.n === k ? "selected" : ""}>${k === 1 ? "Single sheet" : k + " side by side"}</option>`).join("")}</select>${LAYOUT.n > 1 ? `<label class="inline small"><input type="checkbox" data-a="layoutAnchor" data-ev="change" ${LAYOUT.anchor ? "checked" : ""}>Anchor left</label><label class="inline small" title="Panes switch to characters receiving incoming rolls"><input type="checkbox" data-a="layoutFollow" data-ev="change" ${LAYOUT.follow ? "checked" : ""}>Follow incoming rolls</label>` : ""}</span>`;
 }
 // focus a pane on click / focus without re-rendering the sheets (keeps the input being clicked)
+// Corruption spent on a roll counts with the character's own sign (Base Mechanics: "-20 Corruption. They use -10 on the 50
+// Sensitivity Roll they make, bringing it down to 40"; "+20 Corruption. They use +10 on their 50 Attack Roll, bringing it up
+// to 60"): the amount entered is how much is spent; negative Corruption lowers the roll, positive raises it
+function corrSpend(R) {
+  if (ST.id.type === "Enemy") return 0;
+  const a = Math.abs(+R.corr || 0);
+  return (C.corr < 0 ? -1 : 1) * a;
+}
 function paneFocus(ev) {
   const p = ev.target && ev.target.closest && ev.target.closest(".pane[data-pane]");
   if (!p) {
@@ -179,7 +187,7 @@ function combatCalc() {
     if (OFFR.includes(key) && /Arm/.test(R.part) && C.hpOf(R.part) <= 0 && !(key === "GRA" && regRule(ST, "deathGrip")))
       use([{ src: R.part + " at 0 HP", op: "/", v: 2 }]);
   }
-  const corr = ST.id.type === "Enemy" ? 0 : +R.corr || 0,
+  const corr = corrSpend(R),
     sit = +R.sit || 0;
   const vp = vsPenalty();
   const tgt = vp !== null ? vp : R.target === "" ? 0 : +R.target;

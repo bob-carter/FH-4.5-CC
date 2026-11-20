@@ -1482,3 +1482,15 @@ body.beta #app input[type=checkbox]:not(.bpsw input):not(.kitno){width:36px;heig
 body.beta #app input[type=checkbox]:not(.bpsw input):not(.kitno)::before{width:16px;height:16px}
 body.beta #app input[type=checkbox]:not(.bpsw input):not(.kitno):checked::before{transform:translateX(14px)}
 }
+/* v0.7.23 · drop-downs that stay drop-downs: the kit's look (rounded, a chevron, the same height as the steppers) */
+body.beta #app select:not(.kit-h){appearance:none;-webkit-appearance:none;border:1px solid var(--line);border-radius:9px;background-color:var(--input);color:var(--text);padding:4px 28px 4px 10px;min-height:28px;line-height:1.2;cursor:pointer;
+ background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;transition:border-color .15s,box-shadow .15s}
+body.beta #app select:not(.kit-h):hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+body.beta #app select:not(.kit-h):focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}
+body.beta #app select:not(.kit-h):disabled{opacity:.55;cursor:not-allowed}
+body.beta #app select option,body.beta #app select optgroup{background:var(--panel);color:var(--text)}
+@media (pointer:coarse){body.beta #app select:not(.kit-h){min-height:36px;font-size:14px}}
+.bpabil{min-width:0;max-width:100%;gap:6px}
+.bpabil select,.bpabil input{max-width:100%;min-width:0}
+.bpabil select{flex:0 1 auto;text-overflow:ellipsis}
+.bpabilui{flex-wrap:wrap;min-width:0;max-width:100%;gap:6px}

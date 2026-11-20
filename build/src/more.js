@@ -699,14 +699,60 @@ function techTurnStart(st, notes) {
 
 // ======================= FORMS =======================
 const SHAPE_GROUPS = ["Form", "Non-Human", "Tentacle", "Breast"];
-function shapeOptions(st) {
+// True Shapeshifter (and False Shapeshifter) change Body Characteristics by category: Form, the Non-Human ones (never the
+// shapeshifting Characteristic itself), Tentacle, Breast, and every other Secondary Body Characteristic but Mind and
+// Personality (Body Characteristics: "Secondary Body Characteristics can be Added, Changed, or Removed … Mind and
+// Personality cannot be altered")
+const SHAPE_SELF = ["True Shapeshifter"];
+const SHAPE_CATS = [
+  ["form", "Form", e => e.g === "Form"],
+  ["bestial", "Non-Human · Bestial", e => e.g === "Non-Human" && e.s === "Bestial"],
+  [
+    "fantastical",
+    "Non-Human · Fantastical",
+    e => e.g === "Non-Human" && e.s === "Fantastical" && !SHAPE_SELF.includes(e.n)
+  ],
+  ["tentacle", "Tentacle", e => e.g === "Tentacle"],
+  ["breast", "Breast", e => e.g === "Breast"],
+  [
+    "secondary",
+    "Other Secondary",
+    e => e.s === "Secondary" && !["Form", "Tentacle", "Breast", "Mind", "Personality"].includes(e.g)
+  ]
+];
+// a long name with its acronym in brackets shows the acronym (Refined … Equipment (R.A.P.E) → R.A.P.E)
+const shapeName = e => {
+  const m = /\(([^)]+)\)\s*$/.exec(e.n);
+  return m && e.n.length > 28 ? m[1] : e.n;
+};
+function shapeOptions(st, cat) {
+  const C0 = SHAPE_CATS.find(c => c[0] === cat);
+  // never the Characteristics nothing can change (fl.formFixed: Unstretched, Untouched Flower…, the same as transformations)
+  const inCat = e =>
+    e && e.b === "Body" && !(e.fl && e.fl.formFixed) && (C0 ? C0[2](e) : SHAPE_CATS.some(c => c[2](e)));
+  const grp = e => (C0 && C0[0] !== "secondary" ? "" : " (" + e.g + (C0 ? "" : e.s ? " · " + e.s : "") + ")");
   const own = st.chars
-    .filter(o => BYKEY[o.key] && SHAPE_GROUPS.includes(BYKEY[o.key].g))
-    .map(o => ["rm:" + o.id, "Remove " + BYKEY[o.key].n]);
-  const add = E.filter(e => e.b === "Body" && SHAPE_GROUPS.includes(e.g) && !st.chars.some(o => o.key === e.key))
+    .filter(o => inCat(BYKEY[o.key]))
+    .map(o => ["rm:" + o.id, "Remove " + shapeName(BYKEY[o.key]) + grp(BYKEY[o.key])]);
+  const add = E.filter(e => inCat(e) && !st.chars.some(o => o.key === e.key))
     .slice(0, 300)
-    .map(e => ["add:" + e.key, "Add " + e.n + " (" + e.g + (e.s ? " · " + e.s : "") + ")"]);
+    .map(e => ["add:" + e.key, (e.s === "Main" ? "Change to " : "Add ") + shapeName(e) + grp(e)]);
   return own.concat(add);
+}
+// the two drop-downs: a category (kept in ST.ui.tsCat, so the second list follows it), then what to change. extra: more
+// categories ahead of the Body Characteristics ([value, label]), e.g. True Shapeshifter's Slow-only actions
+function shapeUI(st, extra) {
+  const cats = (extra || []).concat(SHAPE_CATS.map(c => [c[0], c[1]]));
+  const cat = cats.some(c => c[0] === ST.ui.tsCat) ? ST.ui.tsCat : "form";
+  const catSel = sel("ui.tsCat", cats, cat, 'class="abil-in" data-in="c" style="width:auto" aria-label="Category"');
+  if ((extra || []).some(c => c[0] === cat)) return catSel;
+  const L = shapeOptions(st, cat);
+  return (
+    catSel +
+    (L.length
+      ? sel("", L, "", 'class="abil-in" data-in="k" style="width:auto" aria-label="Change"')
+      : `<span class="small muted">Nothing to change here</span>`)
+  );
 }
 function shapeApply(st, v) {
   const [k, x] = (v || "").split(/:(.*)/);

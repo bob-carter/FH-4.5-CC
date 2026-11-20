@@ -804,7 +804,7 @@ function doCombatRoll() {
     const ip = imbuePay(imbDue);
     if (ip) lines.push(ip);
   }
-  const corr = ST.id.type === "Enemy" ? 0 : +R.corr || 0,
+  const corr = corrSpend(R),
     sit = +R.sit || 0,
     tgt = (() => {
       let v = vsPenalty();

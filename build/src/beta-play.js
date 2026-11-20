@@ -435,7 +435,7 @@ function bpOptions(s, extra) {
   const cmax = Math.abs(C.corr | 0),
     left = Math.max(0, cmax - (s.cur.corrSpent | 0));
   if (s.id.type !== "Enemy" && cmax)
-    h += `<div class="bprow2 bpcorr"><span class="bplbl">Spend Corruption</span><span class="bpstepper"><button class="sm" data-a="bpCorr" data-v="-1" aria-label="Less" ${+R.corr > 0 ? "" : "disabled"}>−</button>${num("roll.corr", R.corr || 0, "xs", 'min="0" aria-label="Corruption to spend"')}<button class="sm" data-a="bpCorr" data-v="1" aria-label="More" ${(+R.corr | 0) < left ? "" : "disabled"}>+</button></span><span class="tiny muted">${left} of ${cmax} left</span></div>`;
+    h += `<div class="bprow2 bpcorr"><span class="bplbl">Spend Corruption</span><span class="bpstepper"><button class="sm" data-a="bpCorr" data-v="-1" aria-label="Less" ${+R.corr > 0 ? "" : "disabled"}>−</button>${num("roll.corr", R.corr || 0, "xs", 'min="0" aria-label="Corruption to spend"')}<button class="sm" data-a="bpCorr" data-v="1" aria-label="More" ${(+R.corr | 0) < left ? "" : "disabled"}>+</button></span><span class="tiny muted">${+R.corr ? `<b class="mod ${C.corr < 0 ? "neg" : "pos"}">${C.corr < 0 ? "−" : "+"}${Math.abs(+R.corr)} to the roll</b> · ` : C.corr < 0 ? "negative: lowers the roll · " : ""}${left} of ${cmax} left</span></div>`;
   const zl = ZONES.find(([v]) => v === R.zone2);
   const tags = [
     R.override && R.ovr
@@ -472,7 +472,7 @@ function bpOptsOn(extra, s) {
     });
   }
   if (R.override && R.ovr) L.push("dice d" + R.ovr);
-  if (s.id.type !== "Enemy" && +R.corr) L.push("Corruption " + R.corr);
+  if (s.id.type !== "Enemy" && +R.corr) L.push("Corruption " + sgn(corrSpend(R)));
   if (R.zone2) L.push("zone mods");
   return L;
 }

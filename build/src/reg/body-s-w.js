@@ -726,24 +726,86 @@ REG("Through The Veil", {
 REG("True Shapeshifter", {
   ability: {
     ok: () => (hasName(ST, "Preserved Form") && bOn(ST, "Figuration") ? "Preserved Form: your body can't change" : ""),
-    ui: () =>
-      sel("", shapeOptions(ST), "", 'class="abil-in" data-in="k" style="width:auto"') +
-      sel(
-        "",
-        [
-          ["slow", "Slow (1 AP)"],
-          ["fast", "Fast (0 AP, 10 HP)"]
-        ],
-        "slow",
-        'class="abil-in" data-in="n" style="width:auto"'
-      ),
+    // Slow Transformation also lets them "freely adjust the HP of Any Body Part to Another Body Part for 1 AP or Remove All
+    // Physical Status Effects for 2 AP"
+    ui: () => {
+      const P = C.parts.map(p => [p.n, p.n + " (Max " + C.maxOf(p.n) + ")"]);
+      const extra = [
+        ["hp", "Move Max HP (Slow, 1 AP)"],
+        ["phys", "Remove Physical Status Effects (Slow, 2 AP)"]
+      ];
+      const cat = ST.ui.tsCat;
+      return (
+        sel(
+          "",
+          [
+            ["slow", "Slow (1 AP)"],
+            ["fast", "Fast (0 AP, 10 HP)"]
+          ],
+          "slow",
+          'class="abil-in" data-in="n" style="width:auto" aria-label="Speed"'
+        ) +
+        shapeUI(ST, extra) +
+        (cat === "hp" && !C.hpCap
+          ? sel("", P, P[0] && P[0][0], 'class="abil-in" data-in="f" style="width:auto" aria-label="From"') +
+            `<span class="small">→</span>` +
+            sel("", P, P[1] && P[1][0], 'class="abil-in" data-in="t" style="width:auto" aria-label="To"') +
+            `<input type="number" class="n s abil-in" data-in="a" min="1" value="10" aria-label="Max HP to move">`
+          : cat === "hp"
+            ? `<span class="small muted">Max HP here is set by ${esc(C.hpCap.why)}</span>`
+            : "")
+      );
+    },
     use: i => {
-      if (i.n !== "fast" && auto("abilityCost")) {
-        if (ST.cur.ap < 1) {
-          note("Needs 1 AP.");
+      const slowOnly = i.c === "hp" || i.c === "phys";
+      if (slowOnly && i.n === "fast") {
+        note("Only a Slow Transformation can move HP or remove Physical Status Effects.");
+        return false;
+      }
+      if (!slowOnly && !i.k) {
+        note("Pick what to change.");
+        return false;
+      }
+      const cost = i.c === "phys" ? 2 : i.n === "fast" ? 0 : 1;
+      if (i.c === "phys" && !ST.status.some(s => STATUS[s.name] && STATUS[s.name].t === "Physical")) {
+        note("No Physical Status Effects to remove.");
+        return false;
+      }
+      if (i.c === "hp") {
+        const a = Math.floor(+i.a || 0),
+          f = i.f,
+          t = i.t;
+        if (C.hpCap || !f || !t || f === t || a < 1) {
+          note("Pick two different body parts and how much Max HP to move.");
           return false;
         }
-        ST.cur.ap--;
+        const mf = C.maxOf(f);
+        if (a >= mf) {
+          note("The " + f + " would be left with no Max HP (it has " + mf + ").");
+          return false;
+        }
+      }
+      if (cost && auto("abilityCost")) {
+        if (ST.cur.ap < cost) {
+          note("Needs " + cost + " AP.");
+          return false;
+        }
+        ST.cur.ap -= cost;
+      }
+      if (i.c === "phys") {
+        const L = ST.status.filter(s => STATUS[s.name] && STATUS[s.name].t === "Physical").map(s => s.name);
+        ST.status = ST.status.filter(s => !(STATUS[s.name] && STATUS[s.name].t === "Physical"));
+        return "Slow Transformation (−2 AP): removed " + L.join(", ");
+      }
+      if (i.c === "hp") {
+        // the Max moves; a lowered part loses any HP over its new Max, a raised one recovers nothing
+        const a = Math.floor(+i.a),
+          pf = C.parts.find(p => p.n === i.f),
+          pt = C.parts.find(p => p.n === i.t);
+        ST.hpMax[i.f] = (ST.hpMax[i.f] ?? pf.def) - a;
+        ST.hpMax[i.t] = (ST.hpMax[i.t] ?? pt.def) + a;
+        ST.hp[i.f] = Math.min(C.hpOf(i.f), ST.hpMax[i.f]);
+        return "Slow Transformation (−1 AP): " + a + " Max HP from the " + i.f + " to the " + i.t;
       }
       const t = shapeApply(ST, i.k);
       if (!t) return false;

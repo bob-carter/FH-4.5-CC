@@ -233,6 +233,9 @@ function kitEnhance(root) {
     if (O.length < 2 || O.length > 5 || O.some(o => o.parentElement.tagName === "OPTGROUP")) return;
     const lab = O.map(o => o.textContent.trim());
     if (lab.some(l => l.length > 16) || lab.join("").length > 46) return;
+    // a list of characters stays a drop-down (it grows and shrinks with the table)
+    const names = new Set(TABS.map(t => tabName(t)));
+    if (lab.filter(l => names.has(l)).length >= 2) return;
     const g = document.createElement("span");
     g.className = "bseg kseg";
     g.setAttribute("role", "radiogroup");
@@ -266,8 +269,10 @@ document.addEventListener(
     if (st) {
       el = st.parentElement.querySelector('input[type="number"]');
       if (!el) return;
+      // with no minimum set, a count stops at 0; a modifier (manual roll modifiers, ± adjustments, situational) can go below
+      const signed = /^manual\.|Adj$|\.sit$|^roll\.target$|bonus$|\.add$/i.test(el.dataset.bind || "");
       const step = +el.step || 1,
-        lo = el.min !== "" ? +el.min : -Infinity,
+        lo = el.min !== "" ? +el.min : signed ? -Infinity : Math.min(0, +el.value || 0),
         hi = el.max !== "" ? +el.max : Infinity;
       const v = Math.max(lo, Math.min(hi, (+el.value || 0) + +st.dataset.kstep * step));
       if (String(v) === el.value) return;

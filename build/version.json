@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.22.0",
+  "version": "0.7.23.0",
   "changelog": [
+    {
+      "v": "0.7.23.0",
+      "date": "2026-11-20",
+      "notes": [
+        "Corruption spent on a roll now counts with the character's own sign (Base Mechanics: -10 of -20 Corruption on a 50 Sensitivity Roll brings it down to 40; +10 of +20 on a 50 Attack Roll brings it up to 60). The amount entered is how much is spent: negative Corruption lowers the roll, positive raises it. Before, spending from negative Corruption in the new composer raised the roll. The composer shows the effect (e.g. −5 to the roll); the roll summary and the result show it too.",
+        "True Shapeshifter: two drop-downs, a category (Form, Non-Human · Bestial, Non-Human · Fantastical, Tentacle, Breast, Other Secondary) then what to change in it (Change to … for a Main one, Add / Remove …). Every Secondary Body Characteristic but Mind and Personality can now be changed. It no longer offers to remove itself, and a long name with an acronym shows the acronym (R.A.P.E). Slow Transformation's own options are added: Move Max HP between two parts (1 AP; the lowered part loses HP over its new Max) and Remove Physical Status Effects (2 AP). False Shapeshifter uses the same category picker.",
+        "Controls (new layout): a list of characters stays a drop-down; with no minimum set, a stepper stops at 0 (modifiers such as manual roll modifiers and ± adjustments can still go below); the remaining drop-downs get the new look (rounded, with a chevron, larger on touch screens). Ability inputs wrap inside the composer."
+      ]
+    },
     {
       "v": "0.7.22.0",
       "date": "2026-11-19",

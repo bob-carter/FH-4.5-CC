@@ -68,10 +68,7 @@ REG("False Shapeshifter", {
         .filter(([, v]) => v > 0)
         .map(([id, v]) => [id, tabName(tabOf(id) || ST) + " (" + v + " left)"]);
       const t = tabOf((L[0] || [])[0]) || ST;
-      return (
-        sel("", L, "", 'class="abil-in" data-in="t" style="width:auto"') +
-        sel("", shapeOptions(t), "", 'class="abil-in" data-in="k" style="width:auto"')
-      );
+      return sel("", L, "", 'class="abil-in" data-in="t" style="width:auto"') + shapeUI(t);
     },
     use: i => {
       const t = tabOf(i.t);
