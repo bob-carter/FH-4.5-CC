@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.42.0",
+  "version": "0.7.43.0",
   "changelog": [
+    {
+      "v": "0.7.43.0",
+      "date": "2026-11-20",
+      "notes": [
+        "Beta layout, Play: while an offensive roll is open, only Your body shrinks to its strip of HP bars; End Turn, Start / End Battle, Short Rest, Long Rest and Full sheet stay under it at full size (they were hidden). Style-only change."
+      ]
+    },
     {
       "v": "0.7.42.0",
       "date": "2026-11-20",

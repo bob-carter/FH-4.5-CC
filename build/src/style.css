@@ -1194,7 +1194,7 @@ body.bdragon,body.bdragon *{cursor:grabbing!important;user-select:none!important
 .bpsp.bound{border-color:#b9773a}.bpsp.down{border-color:#a8473f;color:#e08a82}
 .bppeek{margin-left:auto}
 @container (max-width:699px){
-.bpbody.acting>*:not(.bsh):not(.bpstrip){display:none!important}
+.bpbody.acting>*:not(.bsh):not(.bpstrip):not(.bpbtns){display:none!important}
 .bpbody.acting .bpstrip,.bpbody.peek .bpstrip{display:flex}
 .bpbody.acting .bpbsh .bpfseg{display:none}
 }
