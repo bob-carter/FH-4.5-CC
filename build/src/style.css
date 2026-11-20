@@ -1903,3 +1903,12 @@ body.beta #app .bpopts label.inline:has(>input[type=checkbox]){display:inline-fl
 .bpsel.bptgt.none select{border-style:dashed;font-weight:500;background-color:var(--input)}
 .bpsel.bptgt .dot{width:12px;height:12px}
 @media (pointer:coarse){.bpsel select{min-height:44px}}
+/* v0.7.39 · Target drop-down the same size as the Roll button: both span the composer, 46px tall */
+.bpsel.bptgt{grid-template-columns:1fr;gap:4px}
+.bpsel.bptgt .bpselw{display:flex;align-items:center;gap:8px;width:100%}
+.bpsel.bptgt select,body.dense .bpsel.bptgt select{min-height:46px;height:46px;border-radius:12px;font-size:16px;width:100%}
+.bpcomp .bpfire,body.dense .bpcomp .bpfire{width:100%}
+.bpsel.bptgt .bpselw>.dot{display:none}
+.bpsel.bptgt .bpselw{margin:0 -8px;width:calc(100% + 16px)}
+body.beta #app .bpsel.bptgt select{min-height:46px;height:46px;border-radius:12px;font-size:16px;font-weight:700;border:2px solid var(--tc,var(--accent));background-color:color-mix(in srgb,var(--tc,var(--accent)) 14%,var(--input));color:var(--text)}
+body.beta #app .bpsel.bptgt.none select{border-style:dashed;font-weight:500;background-color:var(--input)}

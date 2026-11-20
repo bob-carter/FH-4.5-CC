@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.38.0",
+  "version": "0.7.39.0",
   "changelog": [
+    {
+      "v": "0.7.39.0",
+      "date": "2026-11-20",
+      "notes": [
+        "Beta layout, Act composer: the Target drop-down is the same size as the Roll button: both span the composer and are 46px tall, with Target → above the drop-down. (Not run through the full check: a style-only change.)"
+      ]
+    },
     {
       "v": "0.7.38.0",
       "date": "2026-11-20",
