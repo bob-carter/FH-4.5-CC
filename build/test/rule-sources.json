@@ -13939,5 +13939,21 @@
    "r": "Grapple with some limbs Bound: Escape is no longer rolled; straight to Evasion (disabled if the Legs are Bound), then Barrier. All limbs Bound: Escape.",
    "d": "2026-11-20"
   }
+ ],
+ "pe.twoLimb": [
+  {
+   "b": "Items",
+   "q": "A flexible adhesive. Can be used to restrain Two Limbs at Once."
+  },
+  {
+   "b": "Items",
+   "q": "Alternatively, Two Arms or Legs can be Restrained Together."
+  }
+ ],
+ "pe.twoLimbPair": [
+  {
+   "b": "Items",
+   "q": "Alternatively, Two Arms or Legs can be Restrained Together."
+  }
  ]
 }

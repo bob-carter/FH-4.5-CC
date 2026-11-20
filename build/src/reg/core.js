@@ -421,6 +421,7 @@ const REG_SLOTS = new Set(
     "peActions",
     "stack",
     "peStr",
+    "twoLimb",
     "itemOpts",
     "equipBlock",
     "wornImmune",
@@ -788,12 +789,14 @@ function wornRule(st, k) {
 function peEvent(st, r, ev) {
   if (!r) return "";
   if (ev === "removed") {
-    const b = (st.boundBy || {})[r.part];
-    if (b && b.pe === r.id) {
-      delete st.bound[r.part];
-      delete st.boundBy[r.part];
+    for (const part of [r.part, r.part2].filter(Boolean)) {
+      const b = (st.boundBy || {})[part];
+      if (b && b.pe === r.id) {
+        delete st.bound[part];
+        delete st.boundBy[part];
+      }
     }
-  } // a limb its Restraint bound is free again
+  } // the limb (or both limbs) its Restraint bound are free again
   if (r.manual) return "";
   const e = BYKEY[r.key],
     R = e && REGS[e.n];

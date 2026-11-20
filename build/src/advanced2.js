@@ -355,6 +355,25 @@ function peHeldZone(type) {
     hz = e && REGS[e.n] && REGS[e.n].heldZone;
   return hz && hz.type === type && itemActive(o) && heldReady(o) ? hz : null;
 }
+// a Restraint that can restrain two limbs at once (record twoLimb: "any" two limbs, or "pair": two Arms or two Legs), used on this
+// Grapple: its mode, else ""
+function peTwoLimb() {
+  const R = ST.roll;
+  if (R.type !== "GRA" || !R.peUse || /^tape:/.test(R.peUse)) return "";
+  const o = (ST.items || []).find(x => x.id === R.peUse),
+    e = o && BYKEY[o.key];
+  return (e && e.s === "Restraints" && REGS[e.n] && REGS[e.n].twoLimb) || "";
+}
+const peLimbKind = n => (/Arm/.test(n || "") ? "Arm" : /Leg/.test(n || "") ? "Leg" : "");
+// two different limbs the mode allows together
+const peTwoOk = (mode, a, b) =>
+  !!mode &&
+  !!a &&
+  !!b &&
+  a !== b &&
+  !!peLimbKind(a) &&
+  !!peLimbKind(b) &&
+  (mode !== "pair" || peLimbKind(a) === peLimbKind(b));
 const peUsing = () => {
   const R = ST.roll;
   return ["GRA", "LEW", "VIO"].includes(R.type) && !!R.peUse;
@@ -369,6 +388,12 @@ function pePayload(P, type) {
   if (!o || (tape && !peTape(ST))) return;
   P.pe = { id, name: itemName(o), key: o.key, tape: tape ? 1 : 0 };
   P.label += " (" + (tape ? "Tape on: " : "with ") + itemName(o) + ")";
+  // the second limb it restrains at once
+  const two = !tape && peTwoLimb();
+  if (two && peTwoOk(two, R.vsPart, R.vsPart2)) {
+    P.pe.part2 = R.vsPart2;
+    P.label += " (also the " + R.vsPart2 + ")";
+  }
   if (type === "VIO") P.using = "Item: " + itemName(o);
   const hz = !tape && peHeldZone(type);
   if (hz) {
@@ -408,6 +433,13 @@ function peLand(p) {
     if (r && e.s === "Restraints" && C.parts.some(x => x.n === r.part)) {
       ST.bound[r.part] = true;
       (ST.boundBy = ST.boundBy || {})[r.part] = { by: "", name: e.n + " (" + p.from + ")", pe: r.id };
+      const p2 = p.pe.part2;
+      if (p2 && p2 !== r.part && C.parts.some(x => x.n === p2) && peTwoOk((REGS[e.n] || {}).twoLimb, r.part, p2)) {
+        r.part2 = p2;
+        ST.bound[p2] = true;
+        ST.boundBy[p2] = { by: "", name: e.n + " (" + p.from + ")", pe: r.id };
+        return txt + " · " + r.part + " and " + p2 + " Bound by it" + heldBoundDrop(ST, r.part) + heldBoundDrop(ST, p2);
+      }
       return txt + " · " + r.part + " Bound by it" + heldBoundDrop(ST, r.part);
     }
     return txt;

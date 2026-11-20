@@ -758,8 +758,13 @@ function bpTargets(s) {
   const ap = armorRollNow() && armorTarget(t, R.vsPart, R.vsArmor);
   if (ap) R.vsArmor = ap;
   const short = cp => cp.replace(/^([LR]) (Upper|Lower) (Arm|Leg)$/, "$2 $3");
+  // a Restraint that takes two limbs at once: the second limb picked
+  const two = R.vsAim === "body" ? peTwoLimb() : "",
+    both = peTwoOk(two, R.vsPart, R.vsPart2);
   let secs = null,
-    lab = "Their body: tap a part";
+    lab = two
+      ? `Their body: tap a limb, then ${two === "pair" ? "the other Arm or Leg" : "a second limb"} to restrain both at once`
+      : "Their body: tap a part";
   if (R.vsAim === "cloth") {
     const T = clothTargetParts(t);
     secs = T.map(cp => {
@@ -799,7 +804,7 @@ function bpTargets(s) {
     `<div class="bplbl">${lab}</div>` +
     bpFigure(t, tC, P, {
       box: n => ({
-        on: onPart === n,
+        on: onPart === n || (both && R.vsPart2 === n),
         attrs: `data-a="bpAimPart" data-p="${esc(n)}"`,
         why: noMain && n === "Main Body" ? "A Grapple can't take the Main Body" : ""
       }),
@@ -816,11 +821,13 @@ function bpTargets(s) {
                 (c ? " (" + c.name + ", CD " + effCd(c, R.vsClothPart) + "/" + effMax(c, R.vsClothPart) + ")" : "")
             : "nothing yet";
         })()
-      : R.vsPart
-        ? "the " +
-          bpName(t, R.vsPart) +
-          (ap ? " · lands on the Armor at the " + ap + " (" + armorAt(t, ap).name + ")" : "")
-        : "nothing yet";
+      : both
+        ? "the " + bpName(t, R.vsPart) + " and the " + bpName(t, R.vsPart2) + " (restrained together)"
+        : R.vsPart
+          ? "the " +
+            bpName(t, R.vsPart) +
+            (ap ? " · lands on the Armor at the " + ap + " (" + armorAt(t, ap).name + ")" : "")
+          : "nothing yet";
   h += `<div class="bpaimnow small">Aiming at <b>${esc(tgtTxt)}</b></div>`;
   if (R.vsAim === "cloth" && dress && R.vsClothPart && !t.simpleCloth)
     h += tg("roll.vsWhole", R.vsWhole, "Whole piece");
@@ -1627,7 +1634,27 @@ const BP_ACT = {
     }
     const t = rollTargets()[0];
     if (isDressRoll() || R.vsAim === "cloth") return;
+    // a Restraint that takes two limbs at once: a second limb tapped is the other one; tapping a picked limb lets it go
+    const two = peTwoLimb();
+    if (two && peLimbKind(p) && peLimbKind(R.vsPart)) {
+      if (p === R.vsPart2) {
+        R.vsPart2 = "";
+        return commit();
+      }
+      if (p === R.vsPart) {
+        if (R.vsPart2) {
+          R.vsPart = R.vsPart2;
+          R.vsPart2 = "";
+        }
+        return commit();
+      }
+      if (peTwoOk(two, R.vsPart, p)) {
+        R.vsPart2 = p;
+        return commit();
+      }
+    }
     R.vsPart = p;
+    R.vsPart2 = "";
     const pane = !!t && armorRollNow() && armorCovers(t, p);
     ST.ui.bpCov = pane ? p : "";
     commit();

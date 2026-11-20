@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.43.0",
+  "version": "0.7.44.0",
   "changelog": [
+    {
+      "v": "0.7.44.0",
+      "date": "2026-11-20",
+      "notes": [
+        "Tape restrains two limbs at once, and Zip Tie and Handcuffs two Arms or two Legs together, as the Items text says. In the Act composer, with one of them under Use on a Grapple, tap a limb on the target's figure and then a second one: both light up and 'Aiming at' names both. Tap a picked limb to let it go. When the Grapple lands, one piece binds both limbs (the same Roll Strength); escaping it or removing it frees both. Zip Tie and Handcuffs won't pair an Arm with a Leg (tapping one starts a new pick).",
+        "Before, each of them bound only the targeted limb. New rules checks pe.twoLimb and pe.twoLimbPair. The classic layout has no second-limb pick yet."
+      ]
+    },
     {
       "v": "0.7.43.0",
       "date": "2026-11-20",

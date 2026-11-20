@@ -446,6 +446,11 @@ function keyTargets(st) {
   );
   return L;
 }
+REG("Handcuffs", {
+  order: 5,
+  // "Two Arms or Legs can be Restrained Together": two Arms or two Legs
+  twoLimb: "pair"
+});
 REG("Special Key", {
   // lock / unlock one paired piece you placed: locked, its Roll Strength doubles and it can't simply be taken off
   itemUI: (st, o, i) => {
@@ -473,6 +478,8 @@ REG("Special Key", {
 });
 REG("Tape", {
   item: { tape: 1 },
+  // "Can be used to restrain Two Limbs at Once": any two limbs (pick the second on the target's figure)
+  twoLimb: "any",
   order: 5,
   // a taped Vibrator that is switched on goes off once a turn by itself
   always: {
@@ -490,6 +497,8 @@ REG("Tape", {
 });
 REG("Zip Tie", {
   order: 5,
+  // "Two Arms or Legs can be Restrained Together": two Arms or two Legs
+  twoLimb: "pair",
   // a failed Escape Roll cuts in: 2 Physical Damage to the limb it holds
   applied: {
     escapeFail(w, r) {
