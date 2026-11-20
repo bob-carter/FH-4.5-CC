@@ -439,6 +439,7 @@ const curseImmune = t => !!(regRule(t, "curseImmune") || fxFlag(t, "curseImmune"
 
 // ---- Resonate: Sexual Learning: EP earned is doubled
 REG("Sexual Learning", {
+  order: 0, // explicit since v0.7.41.0: the default it always ran at
   epGain(st, o, n) {
     return resOn(st, "Sexual Learning") ? n * 2 : n;
   }

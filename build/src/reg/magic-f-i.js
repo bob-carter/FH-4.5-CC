@@ -13,6 +13,7 @@ REG("Fabricated Threat", {
   }
 });
 REG("False Doll", {
+  order: 0, // explicit since v0.7.41.0: the default it always ran at
   // 1 / 3 / 5 / 7 / 9 Dolls until the Original is found; moves freely while Threatened / Surrounded
   spell: (t, tier) => {
     const n = tierIx(tier) * 2 + 1;
@@ -815,6 +816,7 @@ REG("Hold", {
   })
 });
 REG("Honeyed Words", {
+  order: 0, // explicit since v0.7.41.0: the default it always ran at
   // Spiral Pupils: they must stay Near the caster for 3 turns
   special: {
     roll: "CUR",

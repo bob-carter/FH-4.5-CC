@@ -465,6 +465,7 @@ const cmCockSec = st =>
     return e && e.b === "Body" && e.g === "Cock" && e.s === "Secondary";
   }).length;
 REG("Cock Metamorphose", {
+  order: 0, // explicit since v0.7.41.0: the default it always ran at
   // older sheets: Cock Metamorphose switched itself off with the other Clit Characteristics; it never does
   always: {
     sync(st) {

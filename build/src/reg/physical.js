@@ -1067,6 +1067,7 @@ REG("Full Nelson / Mating Press", {
   }
 });
 REG("Gremlin", {
+  order: 0, // explicit since v0.7.41.0: the default it always ran at
   // every roll made with the hacked Tech: Memory Leak −5 more (cumulative), Hazard 10 Physical Damage to the Main Body
   always: {
     afterRoll(st, res, sent) {
@@ -2535,6 +2536,7 @@ REG("Vacuum Jump!", {
   }
 });
 REG("Virtual Illness", {
+  order: 0, // explicit since v0.7.41.0: the default it always ran at
   always: {
     turnStart(st, notes) {
       const v = st.temps.find(e => e.flags && e.flags.virus && e.flags.hidden);

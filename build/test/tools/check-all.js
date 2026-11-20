@@ -39,6 +39,10 @@ const git = (...a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" }).tr
     browser = await chromium.launch();
     const page = await browser.newPage(), errs = [];
     page.on("pageerror", e => errs.push(String(e)));
+    // the registry checks its records as it loads (reg/core.js REG): a warning there means a record needs fixing (the current build's
+    // only: the baseline, an older build, is loaded in the same page)
+    const regWarn = [];
+    page.on("console", m => { if (m.type() === "warning" && /^REG /.test(m.text()) && !/baseline.html/.test((m.location() || {}).url || "") && !regWarn.includes(m.text())) regWarn.push(m.text()); });
     await page.goto(`http://localhost:${PORT}/`); await page.waitForTimeout(1500);
     await page.evaluate(() => { document.querySelector("#inspectId").value = ""; });
     const run = async (fn, key) => {
@@ -72,6 +76,7 @@ const git = (...a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" }).tr
     say(`Files: ${fl.res.length - fBad.length} / ${fl.res.length} pass` + fBad.map(x => `\n  ${x.id}: expected ${x.expect}, got ${x.got}`).join("") + (fl.errs.length ? "\n  page errors: " + fl.errs.slice(0, 5).join("; ") : ""));
 
     if (errs.length) { bad++; say("Page errors:\n  " + errs.slice(0, 20).join("\n  ")); }
+    if (regWarn.length) { bad++; say("Registry warnings:\n  " + regWarn.slice(0, 20).join("\n  ")); }
   } catch (e) { bad++; say("CHECK ERROR " + (e.stack || e)); }
   if (browser) await browser.close();
   srv.kill();

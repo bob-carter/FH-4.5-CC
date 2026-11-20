@@ -140,6 +140,7 @@ const armKinds = () =>
   ); // "Corruption Stage: Sinful Or Higher"
 const armPEs = () => E.filter(e => e.b === "Item" && e.g === "Pacification Equipment").map(e => [e.key, e.n]);
 REG("Armory Creation", {
+  order: 0, // explicit since v0.7.41.0: the default it always ran at
   rollUI(st, o, rtype, ts) {
     if (!ts || ts.name !== "Armory Creation") return "";
     const k = st.roll.armKind || "W1",

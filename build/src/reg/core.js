@@ -425,7 +425,12 @@ const REG_SLOTS = new Set(
     "equipBlock",
     "wornImmune",
     "itemHit",
-    "destroyed"
+    "destroyed",
+    // read by the sheet but missing from this list until v0.7.41.0 (they printed console warnings)
+    "noTierPick",
+    "heldZone",
+    "summon",
+    "summoned"
   ])
 ); // the last line: Item slots (reg/item.js)
 const REG_BOOKS = ["Body", "Soul", "Physical", "Magic", "BCTrait", "Blessing", "Curse", "Item"];
@@ -436,19 +441,22 @@ function REG(name, rec) {
     .concat(
       ["aura", "always", "applied"].flatMap(g =>
         Object.keys(rec[g] || {})
-          .filter(s => !REG_HOOKS.includes(s) && !(g === "applied" && ["placed", "removed", "escapeFail"].includes(s)))
+          .filter(
+            s =>
+              !REG_HOOKS.includes(s) && !(g === "applied" && ["placed", "removed", "escapeFail", "escNeed"].includes(s))
+          )
           .map(s => g + "." + s)
       )
     );
   if (bad.length) console.warn("REG " + name + ": unknown slot(s) " + bad.join(", "));
   // a modification (Profane, Sanctified) may have a record of its own for its always slots
   if (
-    !E.some(e => e.n === name && REG_BOOKS.includes(e.b)) &&
+    !E.some(e => (e.n === name && REG_BOOKS.includes(e.b)) || e.g === name) && // a whole group's record (Koinos Kosmos) too
     !((window.DB || {}).itemMods || []).some(m => m.n === name)
   )
     console.warn("REG " + name + ": no Characteristic, Trait, Blessing, Curse or Item has this name");
   if (
-    !rec.order &&
+    !("order" in rec) && // order: 0 is a choice (run with the default group)
     (Object.keys(rec).some(k => REG_HOOKS.includes(k) && !["rowUI", "immuneTest", "tierGate"].includes(k)) ||
       rec.always ||
       rec.aura ||

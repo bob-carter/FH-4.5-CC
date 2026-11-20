@@ -86,6 +86,7 @@ const devourPct = (st, t) =>
     ? DEVOUR_CAT[(t.enemy || {}).cat] | 0
     : Math.max(0, Math.min(200, 100 + 20 * ((t.lvl.level | 0) - (st.lvl.level | 0))));
 REG("Life Devour", {
+  order: 0, // explicit since v0.7.41.0: the default it always ran at
   ability: {
     ui: () =>
       pickTab(

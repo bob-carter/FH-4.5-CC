@@ -597,6 +597,7 @@ REG("Tangled", {
   rules: { tangledHair: 1 }
 });
 REG("Tentacle Abomination", {
+  order: 0, // explicit since v0.7.41.0: the default it always ran at
   // Singular: its one Tentacle at 0 HP Defeats them; Hydra: every Tentacle at 0 HP (Internal Organ: the usual rule)
   defeatAt(st, o, sC) {
     const t = o.tier | 0;

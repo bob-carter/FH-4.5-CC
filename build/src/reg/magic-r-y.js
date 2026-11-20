@@ -300,6 +300,7 @@ REG("Rigged", {
   })
 });
 REG("Rune Trap", {
+  order: 0, // explicit since v0.7.41.0: the default it always ran at
   boostRules: { runeAllParts: 1 },
   // "Allows Character to Imbue Trap with Corrupted Elementals" (their own stage rule: Sinful or Higher)
   imbueRollOk(st, o, ok, n, key) {
@@ -620,6 +621,7 @@ function denseCloth(p) {
   }
 }
 REG("Defense Shatter", {
+  order: 0, // explicit since v0.7.41.0: the default it always ran at
   always: {
     barrierResult(st, br, p) {
       if (p && p.shatter && br.win)
@@ -749,6 +751,7 @@ REG("Stillness", {
 // Task, Command. While anyone has Stop up, nobody rolls or casts those (Obedience Collar, an item, isn't read here)
 const STOP_NO = ["Iron Bell", "Task", "Command"];
 REG("Stop", {
+  order: 0, // explicit since v0.7.41.0: the default it always ran at
   always: {
     block(st) {
       if (!TABS.some(t => fxNamed(t, "Stop"))) return;

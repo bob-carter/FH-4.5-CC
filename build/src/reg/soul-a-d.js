@@ -541,6 +541,7 @@ function dwFreeCast(st) {
   }
 }
 REG("Dedicated Warrior", {
+  order: 0, // explicit since v0.7.41.0: the default it always ran at
   rules: { dwUpgrades: 1, gemTransfer: 1 },
   // incapable of spending Mana: no Spells (nor Barriers, repairs, Curse removal or Mana Traits: manaBarred, reg/tech.js), unless Full
   // Mech runs with a Power Source or Power Armor runs
