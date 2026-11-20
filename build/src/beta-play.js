@@ -365,7 +365,8 @@ function bpCompose(s, open, spells, specials, reac) {
     R.type.startsWith("TSPELL:") ||
     (R.type.startsWith("SR:") && rollKind(R.type) !== "reac");
   if (offensive) h += step(++n, "Who and where", bpTargets(s));
-  // 3 · With: the weapon and the part used
+  // 3 · With: the weapon and the part used (defaults: an unbound limb holding a weapon, unless chosen here)
+  bpDefaults(s);
   let wth = "";
   if (R.type === "ATT") {
     const W = s.items.filter(i => i.eq && !i.dropped && itemIs(i, "weapon") && heldReady(i));
@@ -564,9 +565,45 @@ function bpResult(s, k) {
 }
 const bpRow = (lab, inner) => `<div class="bplbl">${esc(lab)}</div><div class="bpopts">${inner}</div>`;
 // a labelled drop-down that sets one roll field (bpSel). L: [[value, label, disabled]]; an unset value shows "Choose…"
-function bpSelRow(lab, k, L, cur, title, pre) {
+// the composer's defaults (v0.7.38.0), until the player picks: the weapon is one held in an unbound limb with HP, and the part used
+// is that limb (else the first such arm, else any usable part); a part that becomes Bound or drops to 0 HP is replaced
+function bpDefaults(s) {
+  const R = s.roll;
+  const okPart = p => !!p && !s.bound[p] && (!C.parts.some(x => x.n === p) || C.hpOf(p) > 0);
+  const W = s.items.filter(i => i.eq && !i.dropped && itemIs(i, "weapon") && heldReady(i));
+  const Wok = W.filter(i => okPart(i.slot));
+  if (R.type === "ATT" && !R.weaponPick && Wok.length && !Wok.some(i => i.id === R.weapon)) R.weapon = Wok[0].id;
+  const U = (S2_PARTS.using || []).map(([v]) => v);
+  if (!U.length) return;
+  const bad = !U.includes(R.part) || !okPart(R.part);
+  if (R.partPick && !bad) return;
+  const held = (W.find(i => i.id === R.weapon && okPart(i.slot)) || Wok[0] || {}).slot;
+  const pick = (held && U.includes(held) && held) || U.find(p => /Arm/.test(p) && okPart(p)) || U.find(okPart);
+  if (pick && pick !== R.part) R.part = pick;
+  if (bad) R.partPick = 0;
+}
+// the target's default (v0.7.38.0): the last one picked, else someone on an opposing team (at random, then kept), unless the player
+// chose "Nobody"
+function bpTargetDefault(s) {
+  const R = s.roll;
+  const ok = t => t && t !== s && !t.status.some(x => x.name === "Hidden");
+  if (R.vs && tabOf(R.vs)) {
+    s.ui.lastVs = R.vs;
+    return;
+  }
+  if (R.vsNone) return;
+  const last = tabOf(s.ui.lastVs);
+  if (ok(last)) R.vs = TAB_ID(last);
+  else {
+    const O = TABS.filter(t => ok(t) && !isAlly(t, s));
+    if (!O.length) return;
+    R.vs = TAB_ID(O[Math.floor(Math.random() * O.length)]);
+  }
+  s.ui.lastVs = R.vs;
+}
+function bpSelRow(lab, k, L, cur, title, pre, cls, sty) {
   const has = L.some(([v]) => v === cur);
-  return `<label class="bpsel"><span class="bplbl">${esc(lab)}</span><span class="bpselw">${pre || ""}<select data-a="bpSel" data-ev="change" data-k="${k}" title="${esc(title || lab)}">${has ? "" : '<option value="" selected>Choose…</option>'}${L.map(([v, l, off]) => `<option value="${esc(v)}" ${v === cur ? "selected" : ""} ${off ? "disabled" : ""}>${esc(l)}</option>`).join("")}</select></span></label>`;
+  return `<label class="bpsel nokit ${cls || ""}" ${sty ? `style="${sty}"` : ""}><span class="bplbl">${esc(lab)}</span><span class="bpselw">${pre || ""}<select data-a="bpSel" data-ev="change" data-k="${k}" title="${esc(title || lab)}">${has ? "" : '<option value="" selected>Choose…</option>'}${L.map(([v, l, off]) => `<option value="${esc(v)}" ${v === cur ? "selected" : ""} ${off ? "disabled" : ""}>${esc(l)}</option>`).join("")}</select></span></label>`;
 }
 // the target, then their body parts as status chips (Lewd and Violate: their Zones)
 function bpTargets(s) {
@@ -609,6 +646,7 @@ function bpTargets(s) {
           .join("")
       )
     );
+  bpTargetDefault(s);
   const selfOK = isSpellRoll() || (peUsing() && R.type !== "LEW");
   const others = TABS.filter(t => t !== s);
   const L = (selfOK ? [[TAB_ID(s), "Yourself"]] : []).concat(
@@ -628,7 +666,9 @@ function bpTargets(s) {
     "Who the roll is aimed at",
     cur && cur !== s
       ? `<i class="dot" style="background:${sideColor(sideOf(cur))}" title="${esc(sideOf(cur) || "")}"></i>`
-      : ""
+      : "",
+    "bptgt" + (cur ? "" : " none"),
+    cur && cur !== s ? `--tc:${sideColor(sideOf(cur))}` : ""
   );
   const t = rollTargets()[0];
   if (!t) return h;
@@ -1467,6 +1507,13 @@ const BP_ACT = {
     const k = el.dataset.k;
     if (!/^(part|vs|weapon)$/.test(k) || (!el.value && k !== "vs" && k !== "weapon")) return;
     ST.roll[k] = el.value;
+    // a choice made here stands: the defaults (bpDefaults) don't replace it
+    if (k === "part") ST.roll.partPick = 1;
+    if (k === "weapon") ST.roll.weaponPick = 1;
+    if (k === "vs") {
+      ST.roll.vsNone = el.value ? 0 : 1;
+      if (el.value) ST.ui.lastVs = el.value;
+    }
     commit();
   },
   bpSet(el) {

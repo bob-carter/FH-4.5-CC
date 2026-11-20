@@ -1895,3 +1895,11 @@ button.bmodecard.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent
 body.beta #app .bpopts label:has(>input[type=checkbox]) input[type=checkbox]{position:absolute!important;opacity:0!important;width:1px!important;height:1px!important;margin:0!important;pointer-events:none}
 .bpopts label:has(>input[type=checkbox])::before{flex:none;margin-right:2px}
 body.beta #app .bpopts label.inline:has(>input[type=checkbox]){display:inline-flex!important;gap:6px!important;padding-left:9px}
+/* v0.7.38 · the composer's drop-downs: larger; the target in its team's colour */
+.bpsel select{min-height:38px;font-size:14px;padding:6px 32px 6px 10px;border-radius:10px;width:100%}
+.bpsel.bptgt{grid-template-columns:64px minmax(0,1fr)}
+.bpsel.bptgt select{min-height:44px;font-size:15px;font-weight:700;border:2px solid var(--tc,var(--accent));background-color:color-mix(in srgb,var(--tc,var(--accent)) 12%,var(--input));color:var(--text)}
+.bpsel.bptgt .bplbl::after{content:" →";color:var(--tc,var(--accent))}
+.bpsel.bptgt.none select{border-style:dashed;font-weight:500;background-color:var(--input)}
+.bpsel.bptgt .dot{width:12px;height:12px}
+@media (pointer:coarse){.bpsel select{min-height:44px}}

@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 CC",
-  "version": "0.7.37.0",
+  "version": "0.7.38.0",
   "changelog": [
+    {
+      "v": "0.7.38.0",
+      "date": "2026-11-20",
+      "notes": [
+        "Beta layout, Act composer: Weapon and Using are drop-downs again (no segmented pills), larger and easier to tap. Until you pick one yourself, the weapon is one held in an unbound limb with HP and Using is that limb (else the first such arm, else any usable part); a part that becomes Bound or drops to 0 HP is replaced.",
+        "Beta layout, Act composer: Target defaults to the last target picked, else someone on an opposing team at random (then kept), unless you chose 'Nobody: aim by hand'. Its drop-down is larger, bold and tinted in the target's team colour, with an arrow after 'Target'; with nobody targeted it is dashed."
+      ]
+    },
     {
       "v": "0.7.37.0",
       "date": "2026-11-20",
