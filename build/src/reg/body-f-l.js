@@ -742,7 +742,7 @@ REG("Kiss Addiction", {
     if (p.sr === "Kiss Addiction" && k === "LEW")
       return " · Kiss Addiction backfires: " + sensAs(A, "O", 0, "Kiss Addiction");
   },
-  special: { roll: "LEW", zone: "O", def: ["LEW"], land: () => "Oral Sensitivity Roll" }
+  special: { roll: "LEW", zone: "O", using: "Mouth", def: ["LEW"], land: () => "Oral Sensitivity Roll" } // a kiss: made with the Mouth (user, 2026-11-21)
 });
 REG("Knotty Tentacle", {
   order: 5,

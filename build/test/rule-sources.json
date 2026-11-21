@@ -14797,5 +14797,15 @@
    "r": "Lip Lock targets the Oral Zone (no -40 Head penalty) and is made with the Mouth (Oral).",
    "d": "2026-11-21"
   }
+ ],
+ "body.kissMouth": [
+  {
+   "b": "Body",
+   "q": "Their technique is able to make Opponents Roll Sensitivity for Oral by Targeting their Lips with a Lewd Roll."
+  },
+  {
+   "r": "Kiss Addiction is made with the Mouth.",
+   "d": "2026-11-21"
+  }
  ]
 }
