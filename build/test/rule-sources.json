@@ -14137,5 +14137,11 @@
    "b": "Soul",
    "q": "Can Activate Twice per Battle."
   }
+ ],
+ "phys.determinedBattle": [
+  {
+   "b": "Base",
+   "q": "The Main Body can survive a lethal blow and live on 1 HP. Only Once per Battle."
+  }
  ]
 }

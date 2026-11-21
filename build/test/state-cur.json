@@ -252,8 +252,10 @@
    "cleared": []
   },
   "determined": {
-   "lifetime": "saved",
-   "cleared": []
+   "lifetime": "battle",
+   "cleared": [
+    "battleEnd"
+   ]
   },
   "devoured": {
    "lifetime": "battle",

@@ -757,6 +757,10 @@ REG("Deflect", {
 });
 REG("Determined", {
   order: 10,
+  // once (twice with Dedicated Warrior) per battle: the count clears when the battle ends
+  battleEnd(st) {
+    delete st.cur.determined;
+  },
   // the Main Body at 0 HP: survives on 1 HP once per battle
   defeat(st) {
     // Dedicated Warrior (~Defense~): twice per battle

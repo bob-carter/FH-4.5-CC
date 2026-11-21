@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.54.0",
+  "version": "0.7.55.0",
   "changelog": [
+    {
+      "v": "0.7.55.0",
+      "date": "2026-11-21",
+      "notes": [
+        "Determined: its once-per-battle use (twice with Dedicated Warrior) is reset when the battle ends; before, it was used up for good.",
+        "The two BCTrait:A Little Beastly goldens re-recorded (user approved 2026-11-21)."
+      ]
+    },
     {
       "v": "0.7.54.0",
       "date": "2026-11-21",
