@@ -323,6 +323,7 @@ function doCombatRoll() {
     return;
   }
   if (sr && !sr.spell) key = srKey(sr);
+  if (sr && sr.using) R.part = sr.using; // a special made with a set body part (Lip Lock: the Mouth)
   {
     const b = srBlock(sr);
     if (b) {

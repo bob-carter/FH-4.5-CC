@@ -14787,5 +14787,15 @@
    "r": "Lip Lock functionally counts as a binding effect (no change of Position).",
    "d": "2026-11-21"
   }
+ ],
+ "body.lipLockAim": [
+  {
+   "b": "Body",
+   "q": "Keep an Opponent pinned and breathless with a passionate kiss directly on the Lips using a Lewd Roll."
+  },
+  {
+   "r": "Lip Lock targets the Oral Zone (no -40 Head penalty) and is made with the Mouth (Oral).",
+   "d": "2026-11-21"
+  }
  ]
 }

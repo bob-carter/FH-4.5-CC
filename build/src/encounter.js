@@ -578,8 +578,8 @@ function vsPenalty() {
   }
   if (multiTarget()) return 0;
   if (R.type === "VIO") return occupiedPen(T[0], R.vsZone);
-  if (R.type === "LEW") {
-    R.vsPart = lewdPart(computeFor(T[0]), R.vsZone || "P");
+  if (R.type === "LEW" || (sr && !sr.spell && srKey(sr) === "LEW")) {
+    R.vsPart = lewdPart(computeFor(T[0]), (sr && sr.zone) || R.vsZone || "P");
     return 0;
   }
   const tC = computeFor(T[0]);
@@ -981,8 +981,8 @@ function buildPayload(info, type, t, multi, tC) {
         ? info.sr.part
         : multi
           ? "Main Body"
-          : R.type === "LEW"
-            ? lewdPart(tC, R.vsZone || "P")
+          : R.type === "LEW" || (info.sr && !info.sr.spell && srKey(info.sr) === "LEW")
+            ? lewdPart(tC, (info.sr && info.sr.zone) || R.vsZone || "P")
             : R.vsPart || "Main Body"
     ),
     multi,

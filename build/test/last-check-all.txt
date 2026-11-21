@@ -1,7 +1,8 @@
-Full check: current v0.7.69.0 against HEAD (5051d2a)
-Goldens: 2439 / 2441 match; 2 differ: Body:Lip Lock|H (entry action: state/log), Body:Lip Lock|E (entry action: state/log)
+Full check: current v0.7.70.0 against HEAD (bef939e)
+Goldens: 2439 / 2441 match; 2 differ: Body:Lip Lock|H (entry action: log), Body:Lip Lock|E (entry action: log)
 Interactions: 26 / 26 match
-Tables: identical (466 entries)
-Rules: 540 / 540 pass
+Tables: 1 differences (466 entries)
+  SR Lip Lock: differs
+Rules: 541 / 541 pass
 Files: 71 / 71 pass
-FAILED in 162 s
+FAILED in 159 s

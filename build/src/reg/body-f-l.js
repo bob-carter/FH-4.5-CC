@@ -817,6 +817,7 @@ REG("Lip Lock", {
   special: {
     roll: "LEW",
     zone: "O",
+    using: "Mouth",
     land: p => {
       const A = tabOf(p.fromId);
       // one kiss at a time: a new one replaces the old

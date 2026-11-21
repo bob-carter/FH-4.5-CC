@@ -443,6 +443,11 @@ function renderS2() {
     })(),
     zoneUse = ZONE_ROLLS.includes(ek);
   if (!zoneUse && R.part && R.part !== "Cock" && USE_ZONE[R.part]) R.part = "";
+  const srUse = (() => {
+    const sr = curSR();
+    return sr && !sr.spell && sr.using ? sr.using : "";
+  })();
+  if (srUse) R.part = srUse;
   const usingParts = C.parts
     .filter(p => !/Main Body|Head/.test(p.n) || /Head/.test(p.n))
     .map(p => [
@@ -622,7 +627,7 @@ function renderS2() {
     return w ? `<div class="warnline">${esc(w)} (Body Part Actions).</div>` : "";
   })();
   const typeRow = `<div class="row"><div><label>Roll type</label>${sel("roll.type", rollTypeOptions(tab), rtype)}</div>
-   <div><label>Using body part</label>${sel("roll.part", usingParts, R.part)}</div></div>${partWarn}`;
+   <div><label>Using body part</label>${sel("roll.part", usingParts, R.part, srUse ? "disabled" : "")}</div></div>${partWarn}`;
   const tabBtn = (k, l) => `<button class="${tab === k ? "on" : ""}" data-a="rollTab" data-k="${k}">${l}</button>`;
   h += `<div class="card rollcard" data-j="roll"><h4>Rolls <span class="r tiny muted">hover Roll for the breakdown</span></h4><div class="tabs">${tabBtn("off", "Offensive")}${tabBtn("reac", "Reactionary")}${tabBtn("sens", "Sensitivity")}</div>`;
   if (tab !== "sens")
