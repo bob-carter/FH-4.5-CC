@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.49.0",
+  "version": "0.7.50.0",
   "changelog": [
+    {
+      "v": "0.7.50.0",
+      "date": "2026-11-21",
+      "notes": [
+        "Shove! can no longer be used on a character who is Binding or Penetrating someone else (rulebook). Test tool: pw.js sheet mode loads the renamed sheet."
+      ]
+    },
     {
       "v": "0.7.49.0",
       "date": "2026-11-21",

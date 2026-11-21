@@ -32,11 +32,11 @@ const ROOT = path.join(__dirname, "..", "..", ".."), PORT = 8766;
       const { runFiles } = require("./files-run.js"); const r = await runFiles(browser, PORT);
       console.log(r.res.map(x => (x.pass ? "PASS " : "FAIL ") + x.id + (x.pass ? "" : ": expected " + x.expect + ", got " + x.got)).join("\n")); if (r.errs.length) console.log("PAGE ERRORS:\n" + r.errs.join("\n"));
     } else {
-      await page.goto(`http://localhost:${PORT}/Fallen%20Heroine%204.5%20CC.html`); await page.waitForTimeout(1200);
+      const V = JSON.parse(fs.readFileSync(path.join(ROOT, "build/version.json"), "utf8"));
+      await page.goto(`http://localhost:${PORT}/${encodeURIComponent(V.name)}.html`); await page.waitForTimeout(1200);
       const body = fs.readFileSync(arg, "utf8");
       const out = await page.evaluate(`(async()=>{ ${body} })()`);
       console.log(typeof out === "string" ? out : JSON.stringify(out, null, 1));
-      await page.evaluate(() => localStorage.clear());
     }
   } catch (e) { console.log("DRIVER ERROR", e.message); }
   if (errs.length) console.log("CONSOLE ERRORS:\n" + errs.join("\n"));

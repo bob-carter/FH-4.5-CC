@@ -2031,7 +2031,17 @@ REG("Shove!", {
         note(tabName(t) + " has more BPD.");
         return false;
       }
-      if (Object.values(t.bound || {}).some(Boolean) || Object.values(t.pen || {}).some(v => v > 0) || heldDown()) {
+      // nor on anyone Binding or Penetrating another character (Shove!)
+      const tid = TAB_ID(t),
+        holding = TABS.some(
+          o => o !== t && [o.boundBy, o.penBy].some(m => Object.values(m || {}).some(x => x && x.by === tid))
+        );
+      if (
+        Object.values(t.bound || {}).some(Boolean) ||
+        Object.values(t.pen || {}).some(v => v > 0) ||
+        holding ||
+        heldDown()
+      ) {
         note("Not while anyone involved is Bound or Penetrated.");
         return false;
       }

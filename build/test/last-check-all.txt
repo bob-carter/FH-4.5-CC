@@ -1,11 +1,7 @@
-Full check: current v0.7.49.0 against HEAD (91fea1f)
+Full check: current v0.7.50.0 against HEAD (e62877f)
 Goldens: 2427 / 2431 match; 4 differ: Item:Vibrator Remote|H (use it: log), Item:Vibrator Remote|E (use it: log), setup:holds and escapes (penetrated to stage 3: state/log), setup:double cocked (both holes: state/log)
-Interactions: 22 / 26 match
-  rolls sent: defends state log, turns state log
-  landed traits: hits state log, defeat state, single sheet state, turn state
-  cum and milk: setup state log, ejaculate state, milk state
-  incoming rules: tentacle rolls state log, accept rules state log, defences state log, restraint state
+Interactions: 26 / 26 match
 Tables: identical (462 entries)
-Rules: 494 / 494 pass
+Rules: 495 / 495 pass
 Files: 71 / 71 pass
-FAILED in 169 s
+FAILED in 160 s
