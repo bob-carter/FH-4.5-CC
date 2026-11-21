@@ -14453,5 +14453,23 @@
    "b": "Soul",
    "q": "5 Damage to any Appendages Binding them each time they change Positions."
   }
+ ],
+ "dw.rulings": [
+  {
+   "b": "Soul",
+   "q": "Can bypass Immunities."
+  },
+  {
+   "r": "Too Cool For You (Dedicated Warrior) bypasses every immunity except C.O.N.D.O.M.S.",
+   "d": "2026-11-21"
+  },
+  {
+   "b": "Soul",
+   "q": "-10 Attack when using a Trick Shot."
+  },
+  {
+   "r": "Trick Shot (Dedicated Warrior): the -10 applies to the attacker's roll.",
+   "d": "2026-11-21"
+  }
  ]
 }

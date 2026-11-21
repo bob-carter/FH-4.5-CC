@@ -25,7 +25,8 @@ function trueApply(p, part) {
   if (n <= 0) return "";
   if (A) n = regReduce("trueOut", A, n, ST, p);
   {
-    const im = regFirst("trueImmune", ST, part, A, p);
+    // Too Cool For You with Dedicated Warrior: bypasses the immunities (C.O.N.D.O.M.S. still negates it before it lands)
+    const im = p.coolBypass ? "" : regFirst("trueImmune", ST, part, A, p);
     if (im) return im;
   }
   n = fl(n * blessedF(ST, "Pained Existence")); // Profane: All HP Damage is Doubled (True Damage too)

@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.61.0",
+  "version": "0.7.62.0",
   "changelog": [
+    {
+      "v": "0.7.62.0",
+      "date": "2026-11-21",
+      "notes": [
+        "Dedicated Warrior rulings (user, 2026-11-21): Too Cool For You's True Damage bypasses every immunity except C.O.N.D.O.M.S.; Trick Shot -10 to the attacker's roll."
+      ]
+    },
     {
       "v": "0.7.61.0",
       "date": "2026-11-21",

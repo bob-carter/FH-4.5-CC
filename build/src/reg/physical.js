@@ -2605,6 +2605,8 @@ REG("Too Cool For You", {
         last.trueDmg = (last.trueDmg | 0) + (last.dmg | 0);
         last.dmg = 0;
         last.coolSP = 1;
+        // Dedicated Warrior (~Style~): Can bypass Immunities (user ruling 2026-11-21: everything except C.O.N.D.O.M.S.)
+        if (regRule(st, "dwUpgrades")) last.coolBypass = 1;
         last.label += " (True Damage)";
         return r + " · Too Cool For You: " + last.label + " deals True Damage";
       }

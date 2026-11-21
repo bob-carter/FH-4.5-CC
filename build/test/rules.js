@@ -540,6 +540,11 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
       r.push(dwT(dw,([A,X])=>{ h.give(A,"Drag!"); A.bound["Left Arm"]=true; A.boundBy={"Left Arm":{by:TAB_ID(X),name:"X"}}; X.bound["Right Arm"]=true; X.boundBy={"Right Arm":{by:TAB_ID(A),name:"A"}}; X.hp["Left Arm"]=20; const L=REGS["Drag!"].companions(A); return X.hp["Left Arm"]; }));
       return r; };
     return [[[49,50,20],[48,48,15]],[go(0),go(1)]]; });
+  rule("dw.rulings","Dedicated Warrior: Too Cool For You's True Damage bypasses immunities (ruling: all but C.O.N.D.O.M.S.); Trick Shot −10 to the attacker's roll (ruling)",()=>{ const go=dw=>{ const r=[];
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Too Cool For You"); h.give(X,"Godly"); X.cur.pp=0; X.hp["Main Body"]=50; const p={fromId:TAB_ID(A),from:"A",dmg:7,label:"",type:"ATT"}; X.incoming=[p]; h.go(A); REGS["Too Cool For You"].onAbility["Striking Pose"](A,null,{},""); h.go(X); const gb=boosted; boosted=()=>true; let t; try{ t=trueApply(p,"Main Body"); } finally { boosted=gb; } return X.hp["Main Body"]; }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Trick Shot"); A.manual={ATT:500}; window.__testRand=()=>0.5; const L=h.roll(A,X,"ATT",{vsPart:"Main Body",trick:true}); return [(L[0]||{}).total,!!(L[0]||{}).under].join(","); }));
+      return r; };
+    return [[[50,"100,true"],[43,"90,true"]],[go(0),go(1)]]; });
   // ---- items on the ground at Positions (2026-10-28)
   rule("pile.drop","A Dropped Item lies at its holder's Position: out of their inventory, in that group's pile",()=>{ const [A,X]=pair(); const w=eqIt(X,"Weapon User"); X.bound[w.slot]=true; h.go(X); commit(); const g=groupOf(X); return [[false,true,"Weapon User"],[X.items.includes(w),((ENC.piles||{})[g.id]||[]).some(x=>x.o===w),((ENC.piles[g.id]||[]).find(x=>x.o===w)||{}).owner===TAB_ID(X)?"Weapon User":"?"]]; });
   rule("pile.take","Anyone at that Position can Take it (1 AP in battle; free with Quick Retrieval and outside battle); it goes to their inventory",()=>{ const [A,X]=pair(); const w=eqIt(X,"Weapon User"); X.bound[w.slot]=true; h.go(X); commit(); h.go(A); const ap=A.cur.ap; ACT.pileTake({dataset:{id:w.id}}); const took=A.items.includes(w)&&!!w.eq, paid=ap-A.cur.ap;

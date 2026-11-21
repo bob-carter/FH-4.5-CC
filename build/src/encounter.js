@@ -1055,7 +1055,14 @@ function buildPayload(info, type, t, multi, tC) {
   if (info.foc && (type === "LEW" || type === "VIO")) {
     P.sensBonus = (P.sensBonus | 0) + 5 * info.foc;
   } // Focused Release's roll bonus also goes to the Sensitivity Roll
-  if (R.trick && regRule(ST, "trickShot")) P.under = 1;
+  if (R.trick && regRule(ST, "trickShot")) {
+    P.under = 1;
+    // Dedicated Warrior (~Survival~): −10 to the attacker's roll (user ruling 2026-11-21)
+    if (regRule(ST, "dwUpgrades")) {
+      P.total = (P.total | 0) - 10;
+      P.label += " (Trick Shot −10)";
+    }
+  }
   if (R._free) P.freeRoll = 1;
   P.pct = info.pct;
   if (info.anima) P.anima = 1;
