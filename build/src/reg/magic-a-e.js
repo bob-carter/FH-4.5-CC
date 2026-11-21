@@ -283,14 +283,14 @@ REG("Baleful Transformation", {
         { t: "can only speak in animal noises", silence: 1 },
         { t: "believes they always lived in this body" },
         { t: "HP of every body part set to 1", hp1: 1 },
-        { mods: { "HP*": 2 }, t: "HP of every body part doubled" },
+        { mods: { "HP*": 2 }, t: "HP of every body part doubled", hp2: 1 },
         { mods: { "PD/": 999, "SD/": 999 }, t: "Spells and Physical Attacks deal 1 damage" },
         { mods: { "PD*": 2, "SD*": 2 }, t: "Spell and Physical damage doubled" }
       ][s - 1];
-      if (FX.hp1) {
-        const c = computeFor(ST);
-        c.parts.forEach(x => (ST.hp[x.n] = 1));
-      }
+      // HP changes apply to both the Max and the Current HP of every body part (Baleful Transformation)
+      const c = computeFor(ST);
+      if (FX.hp1) c.parts.forEach(x => (ST.hp[x.n] = 1));
+      if (FX.hp2) c.parts.forEach(x => (ST.hp[x.n] = c.hpOf(x.n) * 2));
       addEffect(ST, {
         name: "Baleful Transformation",
         src: p.from,
@@ -298,6 +298,8 @@ REG("Baleful Transformation", {
         flags: Object.assign(
           { resistStr: p.total },
           FX.silence ? { silenced: 1 } : {},
+          FX.hp1 ? { hpSet1: 1 } : {},
+          FX.hp2 ? { hpX2: 1 } : {},
           FX.traitsOff ? { traitsOff: 1 } : {}
         ),
         mods: FX.mods || {},

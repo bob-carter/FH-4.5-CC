@@ -14055,5 +14055,23 @@
    "b": "Magic",
    "q": "The Effects of Lucky can be neutralized with Jinx."
   }
+ ],
+ "m.balefulHp": [
+  {
+   "b": "Magic",
+   "q": "Changes to HP are both to the Total Max Amount the Character can have at one time and their Current Amount."
+  },
+  {
+   "b": "Magic",
+   "q": "HP for All Body Parts is Doubled."
+  },
+  {
+   "b": "Magic",
+   "q": "HP for All Body Parts is set to 1."
+  },
+  {
+   "b": "Magic",
+   "q": "The First will remove the Additional Effects placed on them and the Second will remove the Spell altogether from them."
+  }
  ]
 }

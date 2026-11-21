@@ -84,6 +84,12 @@ function moreTurnStart(st, notes) {
           if (n === "Baleful Transformation" && !e.stage2) {
             e.stage2 = 1;
             e.mods = {};
+            e.dis = [];
+            e.flags = { resistStr: e.flags.resistStr };
+            const bc = computeFor(st);
+            bc.parts.forEach(x => {
+              if (st.hp[x.n] != null) st.hp[x.n] = Math.min(st.hp[x.n], bc.maxOf(x.n));
+            });
             e.note = "Special Effects removed; one more successful Resistance ends the Transformation";
             N(n + ": Resistance " + r + " vs " + need + ": Special Effects removed");
             return;

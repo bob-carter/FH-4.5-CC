@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.51.0",
+  "version": "0.7.52.0",
   "changelog": [
+    {
+      "v": "0.7.52.0",
+      "date": "2026-11-21",
+      "notes": [
+        "Baleful Transformation: HP doubled / set to 1 change each body part's Max and Current HP; the first successful Resistance removes every Special Effect."
+      ]
+    },
     {
       "v": "0.7.51.0",
       "date": "2026-11-21",
