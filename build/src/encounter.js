@@ -194,6 +194,7 @@ function rollMode() {
   {
     const sr = curSR();
     if (sr && sr.aoe) return sr.aoe === "group" ? "group" : "near";
+    if (sr && sr.whirlOK && R.whirl && regRule(ST, "whirlwind") && sr.whirlOK()) return "whirl";
   }
   if (spell && tp === "Omni") return "omni";
   if (spell && tp === "AOE") return "group";
@@ -332,7 +333,7 @@ function vsControls() {
       ),
       R.vs || ""
     )}</div>`;
-  if (R.type === "ATT" && regRule(ST, "whirlwind"))
+  if ((R.type === "ATT" || srWhirl()) && regRule(ST, "whirlwind"))
     h += `<div class="shrink"><label>&nbsp;</label>${chk("roll.whirl", R.whirl, "Whirlwind Dance (AOE, 2 AP)")}</div>`;
   const T = rollTargets();
   const t = mode === "single" ? T[0] : null;
@@ -997,6 +998,7 @@ function buildPayload(info, type, t, multi, tC) {
     undodge: !!(info.counter || info.unavoid),
     parry: !!info.parry
   };
+  if (info.disoHi != null) P.disoHi = info.disoHi; // Disoriented attacker: the higher roll's total
   itemAimDef(P);
   if (!info.sr) pePayload(P, type);
   if (type === "VIO" && R.vsPeIn && !P.pe) {
@@ -2069,7 +2071,10 @@ const ENC_ACT = {
     } else {
       p.tried.push(RNAME[k] + " " + t);
       (p.done = p.done || []).push(k);
-      log("Failed to contest " + p.from + "'s " + p.label, RNAME[k] + " " + t + " vs " + p.total);
+      log(
+        "Failed to contest " + p.from + "'s " + p.label,
+        RNAME[k] + " " + t + " vs " + p.total + regText(regFire("defendLost", ST, p, k, R.lastC))
+      );
     }
     commit();
   }

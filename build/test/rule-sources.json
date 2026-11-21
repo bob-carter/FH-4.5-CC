@@ -14735,5 +14735,35 @@
    "b": "Physical",
    "q": "Active | Cost: 1 AP | Neutral Action"
   }
+ ],
+ "m.disoriented": [
+  {
+   "b": "Magic",
+   "q": "Opponents must make Two Successful Attack, Evasion, Escape, Struggle, Resistance, or Barrier Rolls in succession per Action."
+  },
+  {
+   "b": "Magic",
+   "q": "Failing One Roll will cause the Action to Fail. If they Fail both Rolls, they will inflict a 5 True Damage to One of their own Body Parts in their confusion. Opponent is free to choose which one."
+  }
+ ],
+ "phys.rbayCatch": [
+  {
+   "b": "Physical",
+   "q": "Be careful. Having Any Body Part Bound will hamper their ability to catch their own returning Item. They will need to either Intercept it with a Grapple Roll or avoid it with an Evasion Roll. Avoiding will cause it to crash into the ground Near them, making it a Dropped Item."
+  },
+  {
+   "b": "Physical",
+   "q": "Failure to Intercept or Avoid will cause it smack into them, inflicting Damage onto them."
+  },
+  {
+   "b": "Physical",
+   "q": "Cannot be used Integrated Items."
+  }
+ ],
+ "phys.rbayWhirl": [
+  {
+   "b": "Physical",
+   "q": "Can be used with Whirlwind Dance, but will require Multiple Items to toss at Each Target and Quick Draw to use Unequipped Items."
+  }
  ]
 }

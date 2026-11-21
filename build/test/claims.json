@@ -39318,12 +39318,12 @@
    "where": "row check (rows.js): fixed"
   },
   "Magic|Disorientation|Successful Attacks with Sonic Boom that Target the Head will mess with the equilibrium of the Oppone": {
-   "s": "gap",
-   "why": "Disorientation: the Disoriented effect is a note only: two successes per action and the 5 True Damage on a double failure aren't applied (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "Disorientation (reg/magic-a-e.js): Disoriented rolls twice (effects.js fxRaw), the lower kept; both failing: disoBoth"
   },
   "Magic|Disorientation|Failing One Roll will cause the Action to Fail. If they Fail both Rolls, they will inflict a 5 True ": {
-   "s": "gap",
-   "why": "Disorientation: the Disoriented effect is a note only: two successes per action and the 5 True Damage on a double failure aren't applied (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "s": "built",
+   "where": "Disorientation (reg/magic-a-e.js): Disoriented rolls twice (effects.js fxRaw), the lower kept; both failing: disoBoth"
   },
   "Magic|Disorientation|Lasts Only 1 Turn. Can be Negated by an Armor Piece Equipped to the Head.": {
    "s": "built",
@@ -43742,20 +43742,20 @@
    "where": "entry Right Back At Ya (its data / registry record)"
   },
   "Physical|Right Back At Ya|Be careful. Having Any Body Part Bound will hamper their ability to catch their own returning Item. ": {
-   "s": "gap",
-   "why": "not built: the sheet keeps the thrown Item and handles the return trip (0 AP, Extra Damage only), not catching it, being hit by it, Whirlwind Dance with several Items or the Integrated Items limit (checked 2026-11-21)"
+   "s": "built",
+   "where": "Right Back At Ya (reg/physical.js): rbayReturn, its catch reaction, Think Fast whirlOK / itemIntegrated"
   },
   "Physical|Right Back At Ya|Failure to Intercept or Avoid will cause it smack into them, inflicting Damage onto them.": {
-   "s": "gap",
-   "why": "not built: the sheet keeps the thrown Item and handles the return trip (0 AP, Extra Damage only), not catching it, being hit by it, Whirlwind Dance with several Items or the Integrated Items limit (checked 2026-11-21)"
+   "s": "built",
+   "where": "Right Back At Ya (reg/physical.js): rbayReturn, its catch reaction, Think Fast whirlOK / itemIntegrated"
   },
   "Physical|Right Back At Ya|Can be used with Whirlwind Dance, but will require Multiple Items to toss at Each Target and Quick D": {
-   "s": "gap",
-   "why": "not built: the sheet keeps the thrown Item and handles the return trip (0 AP, Extra Damage only), not catching it, being hit by it, Whirlwind Dance with several Items or the Integrated Items limit (checked 2026-11-21)"
+   "s": "built",
+   "where": "Right Back At Ya (reg/physical.js): rbayReturn, its catch reaction, Think Fast whirlOK / itemIntegrated"
   },
   "Physical|Right Back At Ya|Cannot be used Integrated Items.": {
-   "s": "gap",
-   "why": "not built: the sheet keeps the thrown Item and handles the return trip (0 AP, Extra Damage only), not catching it, being hit by it, Whirlwind Dance with several Items or the Integrated Items limit (checked 2026-11-21)"
+   "s": "built",
+   "where": "Right Back At Ya (reg/physical.js): rbayReturn, its catch reaction, Think Fast whirlOK / itemIntegrated"
   },
   "Physical|Disposable Weapon|Active | Cost: 0 AP | Requires a Weapon": {
    "s": "gap",

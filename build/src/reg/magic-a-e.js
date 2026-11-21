@@ -653,9 +653,26 @@ REG("Disenchant", {
     return itemName(o) + " disenchanted for the battle";
   }
 });
+// both of a Disoriented character's rolls failed: 5 True Damage to one of their own body parts, which they choose
+function disoBoth(st) {
+  const c = computeFor(st);
+  st.prompts.push({
+    id: uid(),
+    title: "Disoriented",
+    text: "Both rolls failed: in their confusion they deal 5 True Damage to one of their own body parts. Which one?",
+    btns: c.parts.filter(x => c.hpOf(x.n) > 0).map(x => ({ label: x.n, fn: "disoHurt", arg: x.n }))
+  });
+  return " · Disoriented: both rolls failed — 5 True Damage to a body part of their choice";
+}
+const disoWins = (st, t, vs, under) => (under ? t < vs : st.id.type === "Enemy" ? t > vs : t >= vs);
 REG("Disorientation", {
   order: 20,
-  orders: { "always.damaged": 20.09 },
+  orders: { "always.damaged": 20.09, "always.defendLost": 20.01, "always.defended": 20.09 },
+  prompts: {
+    disoHurt(part) {
+      trueHit(ST, part, 5, "Disoriented");
+    }
+  },
   // sonic hits on an unarmoured Head
   always: {
     damaged(st, r, p, part) {
@@ -672,11 +689,21 @@ REG("Disorientation", {
           src: p.from,
           unique: 1,
           turns: 1,
+          flags: { diso: 1 },
           note: "Every Attack / Evasion / Escape / Struggle / Resistance / Barrier needs two successes in a row; failing both deals 5 True Damage to one of their own body parts"
         });
         r.txt += "Disoriented · ";
       }
       return r;
+    },
+    // a Disoriented defender lost: did the higher roll lose too?
+    defendLost(st, p, k, c) {
+      if (c && c.disoHi != null && !disoWins(st, c.disoHi, p.total, p.under)) return disoBoth(st);
+    },
+    // a Disoriented attacker was defended against: did the defence beat the higher roll too?
+    defended(st, p, k, A) {
+      const c = st.roll.lastC;
+      if (A && p.disoHi != null && c && disoWins(st, c.total, p.disoHi, p.under)) return disoBoth(A);
     }
   }
 });

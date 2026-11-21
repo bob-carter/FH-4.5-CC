@@ -677,7 +677,8 @@ function doCombatRoll() {
         if (c.v) flatL.push(c);
       } else mulL.push(c);
     });
-  let [raw, fxRawNotes] = fxRaw(type, rnd(dice), dice);
+  let [raw, fxRawNotes] = fxRaw(type, rnd(dice), dice, key);
+  const diso = DISO; // Disoriented: [lower, higher] raw roll
   let add = 0,
     mul = 0,
     div = 0,
@@ -933,6 +934,12 @@ function doCombatRoll() {
     staticNote = (staticNote ? staticNote + "; " : "") + "Audacious d2 = " + r2 + (aud ? ": ×2" : ": 0");
     delete ST.cur.audacious;
   }
+  // Disoriented: the total the higher of the two rolls would have made (both failing: 5 True Damage to one of their own parts)
+  const disoHi = diso
+    ? /static/i.test(staticNote)
+      ? total
+      : clamp(total + fl(diso[1] * factor) - fl(diso[0] * factor), 1, fxFlag(ST, "noClamp") ? Infinity : cap)
+    : null;
   const top = raw >= dice - fl(dice * 0.2) + 1,
     bot = raw <= fl(dice * 0.2);
   if (corr) {
@@ -1231,6 +1238,7 @@ function doCombatRoll() {
       dmgTxt += " · vs Bound Roll Strength " + bs + ": " + R.part + " freed";
     } else {
       dmgTxt += " · vs Bound Roll Strength " + bs + ": still bound";
+      if (disoHi != null && disoHi < bs) dmgTxt += disoBoth(ST);
       // Escape Artist: one more Escape after a failed one a turn (Dedicated Warrior ~Defense~: two)
       if (
         regRule(ST, "escapeArtist") &&
@@ -1332,6 +1340,7 @@ function doCombatRoll() {
           top,
           bot,
           rawRoll: raw,
+          disoHi,
           rawDice: dice,
           dmg: outDmg,
           foc,
@@ -1439,6 +1448,7 @@ function doCombatRoll() {
   }
   const calc = `d${dice} → ${raw}  ${factorTxt(factor)} = ${fl(raw * factor)}\n${add ? sgn(add) + " modifiers " : ""}${corr ? sgn(corr) + " corruption " : ""}${sit ? sgn(sit) + " situational " : ""}${tgt ? sgn(tgt) + " target " : ""}${rp ? sgn(rp) + (rp === -10 ? " distant " : " range ") : ""}\n= ${total}${staticNote ? " (" + staticNote + ")" : ""}  (clamped 1–${cap})\nTop 20%? ${top ? "YES" : "no"} (≥${dice - fl(dice * 0.2) + 1})${bot ? "  · Bottom 20%" : ""}${dmgTxt}`;
   R.lastC = { total, calc, dmg: outDmg, top, bot, raw };
+  if (disoHi != null) R.lastC.disoHi = disoHi;
   R.lastC.summary = rollSummary({
     title: rTitle,
     vs:

@@ -398,8 +398,13 @@ function fxHiddenDef(P, t, phys, spell, off) {
 // Rigged / Fixed leave only the rolls they list alone: Attack, Lewd, Grapple, Violate, Curse, Evasion, Escape, Struggle, Resistance,
 // Sensitivity (a Barrier, a Shield or a Spell roll is affected)
 const FX_RAW_CORE = ["ATT", "LEW", "GRA", "VIO", "CUR", "EVA", "ESC", "STR", "RES"];
-function fxRaw(type, raw, dice) {
+// Disoriented (Disorientation): Two Successful Attack, Evasion, Escape, Struggle, Resistance, or Barrier Rolls in succession per Action —
+// rolled twice and the lower kept (one opposing roll: both succeed exactly when the lower does); DISO keeps both for the double failure
+const DISO_ROLLS = ["ATT", "EVA", "ESC", "STR", "RES", "BAR"];
+let DISO = null;
+function fxRaw(type, raw, dice, key) {
   const notes = [];
+  DISO = null;
   const core = FX_RAW_CORE.includes(type) || /^SEN/.test(type);
   if (!core && fxFlag(ST, "rigged")) {
     raw = 1;
@@ -416,6 +421,12 @@ function fxRaw(type, raw, dice) {
       notes.push("Hibernate: rolled twice (" + raw + ", " + r2 + "), lower kept");
       raw = r2;
     } else notes.push("Hibernate: rolled twice (" + raw + ", " + r2 + "), lower kept");
+  }
+  if (fxFlag(ST, "diso") && DISO_ROLLS.includes(key || type)) {
+    const r2 = rnd(dice);
+    DISO = [Math.min(raw, r2), Math.max(raw, r2)];
+    notes.push("Disoriented: rolled twice (" + raw + ", " + r2 + "), both must succeed");
+    raw = DISO[0];
   }
   return [raw, notes];
 }

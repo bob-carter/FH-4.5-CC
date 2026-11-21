@@ -2065,20 +2065,73 @@ const rbayNow = st => {
   const r = st && st.cur && st.cur.rbay;
   return r && r.turn === st.cur.turn ? r : null;
 };
+// an Item integrated into a cybernetic part (Cybernetics: adv.integ by item id)
+const itemIntegrated = (st, o) =>
+  !!o &&
+  (st.chars || []).some(c => c.adv && c.adv.integ && !Array.isArray(c.adv.integ) && (c.adv.integ[o.id] || {}).part);
+// "Cannot be used Integrated Items"
+const rbayOn = st =>
+  hasName(st, "Right Back At Ya") &&
+  !itemIntegrated(
+    st,
+    st.items.find(o => o.id === st.roll.weapon)
+  );
+// the Item comes back to the thrower: with Any Body Part Bound they must Intercept it with a Grapple Roll or avoid it with an
+// Evasion Roll (avoided: Dropped Near them; neither: it hits them). Its roll is the throw's total, its damage the Item's Extra Damage
+function rbayReturn(A, p) {
+  if (!Object.values(A.bound || {}).some(Boolean)) return "";
+  const w = A.items.find(o => o.id === p.rbayW);
+  (A.incoming = A.incoming || []).push({
+    id: uid(),
+    fromId: TAB_ID(A),
+    from: tabName(A),
+    type: "ATT",
+    label: "Right Back At Ya: the returning " + (w ? itemName(w) : "Item"),
+    total: p.total | 0,
+    dmg: w ? itemEPD(w) | 0 : 0,
+    part: "Main Body",
+    zone: "P",
+    def: ["EVA"],
+    rbayCatch: p.rbayW || 1,
+    done: [],
+    tried: [],
+    t: Date.now()
+  });
+  return " · Right Back At Ya: a Bound body part — " + tabName(A) + " must catch it (Grapple) or avoid it (Evasion)";
+}
 REG("Right Back At Ya", {
   order: 20,
-  orders: { landed: 20.01, missed: 20.01 },
+  orders: { landed: 20.01, missed: 20.01, defended: 20.01 },
   // dodged with an Evasion Roll: back at them or another target on the next turn for 0 AP (the Item's Extra Damage only)
   missed(A, o, p, k) {
-    if (p.sr !== "Think Fast" || !p.rbay || p.rbayBack || k !== "EVA") return;
+    if (p.sr !== "Think Fast" || !p.rbay) return;
+    if (k !== "EVA" || p.rbayBack) return rbayReturn(A, p);
     A.cur.rbay = { k: "back", turn: (A.cur.turn | 0) + 1 };
     return " · Right Back At Ya: the Item comes back next turn — throw it again with Think Fast for 0 AP (its Extra Damage only)";
   },
   // Dedicated Warrior (~Item Mastery~): Can hit Two Targets if the first hit is Successful
   landed(A, o, T, p) {
-    if (p.sr !== "Think Fast" || !p.rbay || p.rbay2 || p.rbayBack || !regRule(A, "dwUpgrades")) return;
+    if (p.sr !== "Think Fast" || !p.rbay) return;
+    if (p.rbay2 || p.rbayBack || !regRule(A, "dwUpgrades")) return rbayReturn(A, p);
     A.cur.rbay = { k: "two", turn: A.cur.turn | 0, first: T ? TAB_ID(T) : null };
     return " · Right Back At Ya: it can hit a second target — throw it again with Think Fast for 0 AP";
+  },
+  // the returning Item avoided with Evasion: it crashes into the ground Near them (a Dropped Item)
+  defended(st, o, p, k) {
+    if (!p.rbayCatch || k !== "EVA") return;
+    const w = st.items.find(x => x.id === p.rbayCatch);
+    if (!w) return;
+    w.eq = false;
+    w.dropped = true;
+    itemEvent(st, w, "dropped");
+    return " · Right Back At Ya: " + itemName(w) + " crashed into the ground Near them";
+  },
+  // Intercept it with a Grapple Roll: caught
+  reaction: {
+    when: p => !!p.rbayCatch,
+    roll: "GRA",
+    label: "Catch it (Grapple)",
+    win: () => "caught"
   }
 });
 REG("Right To Bear Legs", {
@@ -2600,11 +2653,27 @@ REG("Think Fast", {
   special: {
     roll: "ATT",
     anyRange: 1,
+    // Right Back At Ya: "Can be used with Whirlwind Dance, but will require Multiple Items to toss at Each Target and Quick Draw to use Unequipped Items"
+    whirlOK: () => hasName(ST, "Right Back At Ya"),
     // thrown at Far Characters; Dedicated Warrior (~Item Mastery~): Distant Characters and Positions are Targetable
     ok: () => {
       const r = rbayNow(ST);
       if (r && r.k === "two" && rollTargets().some(t => TAB_ID(t) === r.first))
         return "Right Back At Ya: the second hit needs a different target";
+      if (rollMode() === "whirl") {
+        const n = rollTargets().length,
+          m = ST.items.filter(o => itemIs(o, "weapon") && (o.eq || hasName(ST, "Quick Draw"))).length;
+        if (m < n)
+          return (
+            "Right Back At Ya with Whirlwind Dance: one Item for each target (" +
+            n +
+            " targets, " +
+            m +
+            " Items" +
+            (hasName(ST, "Quick Draw") ? "" : " equipped; Quick Draw lets unequipped Items count") +
+            ")"
+          );
+      }
       return !regRule(ST, "dwUpgrades") && rollTargets().some(t => t !== ST && rangeBetween(ST, t) === "Distant")
         ? "Think Fast reaches Far characters (Distant with Dedicated Warrior)"
         : "";
@@ -2612,23 +2681,26 @@ REG("Think Fast", {
     label: "Think Fast (throw)",
     // Right Back At Ya: the return trip (next turn) and the second target (Dedicated Warrior) cost 0 AP
     get noAP() {
-      return !!rbayNow(ST);
+      return !!rbayNow(ST) && rbayOn(ST);
     },
     info: () => {
       const r = rbayNow(ST);
-      if (!hasName(ST, "Right Back At Ya")) return {};
-      if (!r) return { rbay: 1 };
+      if (!rbayOn(ST)) return {};
+      const W = { rbay: 1, rbayW: ST.roll.weapon || null };
+      if (!r) return W;
+      r.used = 1;
       if (r.k === "back") {
         // "Damage for the return trip is limited to the Extra Damage of the Item itself"
         const w = ST.items.find(o => o.id === ST.roll.weapon);
-        return { rbay: 1, rbayBack: 1, dmg: w ? itemEPD(w) | 0 : 0 };
+        return Object.assign(W, { rbayBack: 1, dmg: w ? itemEPD(w) | 0 : 0 });
       }
-      return { rbay: 1, rbay2: 1 };
+      return Object.assign(W, { rbay2: 1 });
     },
     after: () => {
-      if (rbayNow(ST)) delete ST.cur.rbay;
-      if (!hasName(ST, "Right Back At Ya")) {
-        const w = ST.items.find(o => o.id === ST.roll.weapon);
+      if (rbayNow(ST) && rbayNow(ST).used) delete ST.cur.rbay;
+      const w = ST.items.find(o => o.id === ST.roll.weapon);
+      // without Right Back At Ya the Item stays where it lands (an Integrated Item can't be dropped)
+      if (!hasName(ST, "Right Back At Ya") && !itemIntegrated(ST, w)) {
         if (w) {
           w.eq = false;
           w.dropped = true;

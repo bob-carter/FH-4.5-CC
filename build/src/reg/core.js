@@ -359,7 +359,8 @@ const REG_HOOKS = [
   "elemTaken",
   "epGain",
   "barrierResult",
-  "defendResult"
+  "defendResult",
+  "defendLost"
 ];
 const REG_SLOTS = new Set(
   REG_HOOKS.concat([

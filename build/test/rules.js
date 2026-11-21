@@ -581,6 +581,36 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     return [[[true,5,true,true],[false,1,1,3,true],[true,0,1,5,true]],[r1,two(0),two(1)]]; });
   rule("dw.jump","Dedicated Warrior (~Movement~): Jump! can simultaneously change their Position and make a Physical Offensive Roll (the roll goes with the jump's action: 0 AP, once); without it the roll costs its AP",()=>{ const go=dw=>dwT(dw,([A,X])=>{ X.status.push({name:"Airborne",turns:null}); h.give(A,"Jump!"); h.go(A); A.cur.ap=5; REGS["Jump!"].ability.use({t:TAB_ID(X)}); const c=[]; for(let k=0;k<2;k++){ const a=A.cur.ap; h.roll(A,X,"ATT"); X.incoming=[]; c.push(a-A.cur.ap); } return c; });
     return [[[1,1],[0,1]],[go(0),go(1)]]; });
+  // ---- Disoriented and the rest of Right Back At Ya (2026-11-21)
+  const seqR=(vals,f)=>{ const r0=window.__testRand; let k=0; window.__testRand=()=>k<vals.length?vals[k++]:0.5; try { return f(); } finally { window.__testRand=r0; } };
+  const diso=t=>addEffect(t,{name:"Disoriented",src:"A",unique:1,turns:1,flags:{diso:1}});
+  rule("m.disoriented","Disorientation: Disoriented opponents must make Two Successful Attack, Evasion, Escape, Struggle, Resistance or Barrier Rolls in succession per Action (rolled twice, both must succeed); failing both: 5 True Damage to one of their own body parts, their choice",()=>{
+    // a Disoriented defender: the lower roll decides; one roll failing fails the action, both failing asks for the part
+    const def=(vals,vs)=>{ const [A,X]=pair(); diso(X); const L=h.roll(A,X,"ATT"); const p=L[0]; p.total=vs; p.defDice={EVA:100}; h.go(X); X.prompts=[]; seqR(vals,()=>ACT.incDefend({dataset:{id:p.id,k:"EVA"}})); return [X.roll.lastC.raw,(X.incoming||[]).includes(p),X.prompts.some(q=>q.title==="Disoriented")]; };
+    const mixed=def([0.999,0],60), both=def([0.009,0],999), ok=def([0.999,0.95],1);
+    // the part they choose takes 5 True Damage
+    const [A,X]=pair(); X.prompts=[]; h.go(X); const hp0=compute(X).hpOf("Left Arm"); disoBoth(X); const q=X.prompts.find(q=>q.title==="Disoriented"); const b=q.btns.find(b=>b.arg==="Left Arm"); PROMPT_FN[b.fn](b.arg); const hurt=hp0-compute(X).hpOf("Left Arm");
+    // a Disoriented attacker: the payload carries the higher roll; a defence that beats both asks them for the part
+    const [B,Y]=pair(); diso(B); const P=seqR([0.999,0],()=>h.roll(B,Y,"ATT"))[0]; const hiCarried=P.disoHi>P.total;
+    const [B2,Y2]=pair(); diso(B2); const P2=seqR([0.009,0],()=>h.roll(B2,Y2,"ATT"))[0]; B2.prompts=[]; P2.defDice={EVA:100}; h.go(Y2); Y2.manual={EVA:500}; ACT.incDefend({dataset:{id:P2.id,k:"EVA"}}); const atkBoth=B2.prompts.some(q=>q.title==="Disoriented");
+    // Escape against a bind, and no second roll once it wears off
+    const [C1,Z]=pair(); diso(Z); Z.bound["Left Arm"]=true; Z.boundStr={"Left Arm":999}; Z.prompts=[]; h.roll(Z,null,"ESC",{part:"Left Arm"}); const esc=Z.prompts.some(q=>q.title==="Disoriented");
+    const [D,W]=pair(); const Q=h.roll(D,W,"ATT")[0]; const plain=Q.disoHi===undefined;
+    return [[[1,true,false],[1,true,true],[96,false,false],5,true,true,true,true],[mixed,both,ok,hurt,hiCarried,atkBoth,esc,plain]]; });
+  rule("phys.rbayCatch","Right Back At Ya: with Any Body Part Bound the returning Item must be Intercepted with a Grapple Roll or avoided with an Evasion Roll (avoided: a Dropped Item Near them; neither: it hits them); not with Integrated Items",()=>{
+    const setup=(bound)=>{ const [A,X]=pair(); h.give(A,"Think Fast"); h.give(A,"Right Back At Ya"); const w=eqIt(A,"Weapon User"); h.go(A); A.cur.ap=9; if(bound) A.bound["Left Leg"]=true; A.manual={ATT:500}; X.manual={EVA:-500}; h.accept(X,h.roll(A,X,"SR:Think Fast",{weapon:w.id})); const p=(A.incoming||[]).find(q=>q.rbayCatch); return [A,X,w,p]; };
+    let [A,X,w,p]=setup(false); const free=!p;
+    [A,X,w,p]=setup(true); const shape=!!p&&p.def.join()==="EVA"&&p.dmg===(itemEPD(w)|0)&&p.total>0;
+    A.manual={GRA:500}; h.go(A); ACT.incRx({dataset:{id:p.id,n:"Right Back At Ya"}}); const caught=!(A.incoming||[]).includes(p)&&w.eq!==false;
+    [A,X,w,p]=setup(true); A.manual={EVA:500}; h.go(A); p.total=1; ACT.incDefend({dataset:{id:p.id,k:"EVA"}}); const dropped=w.eq===false&&!!w.dropped;
+    [A,X,w,p]=setup(true); const hp0=compute(A).hpOf("Main Body"); h.accept(A,[p]); const hit=compute(A).hpOf("Main Body")<hp0||!(itemEPD(w)|0);
+    // Integrated: no return trip, no catch, never dropped
+    const [B,Y]=pair(); h.give(B,"Think Fast"); h.give(B,"Right Back At Ya"); const cy=h.give(B,h.entry("Cybernetics")); const v=eqIt(B,"Weapon User"); cy.adv={integ:{[v.id]:{part:"Right Arm",on:true}}}; h.go(B); B.cur.ap=9; B.bound["Left Leg"]=true; const Pi=h.roll(B,Y,"SR:Think Fast",{weapon:v.id})[0]||{};
+    return [[true,true,true,true,true,[false,true]],[free,shape,caught,dropped,hit,[!!Pi.rbay,v.eq!==false]]]; });
+  rule("phys.rbayWhirl","Right Back At Ya can be used with Whirlwind Dance, but will require Multiple Items to toss at Each Target and Quick Draw to use Unequipped Items",()=>{
+    const go=(eq2,qd)=>{ const [A,X,Y]=trio21(); Y.id.type="Enemy"; placeIn(Y,groupOf(X).id); encNormalize(); h.give(A,"Think Fast"); h.give(A,"Right Back At Ya"); h.give(A,"Whirlwind Dance"); if(qd) h.give(A,"Quick Draw"); const w=eqIt(A,"Weapon User"); const w2=h.give(A,h.entry("Weapon User","Item"),{eq:eq2}); h.go(A); A.cur.ap=9;
+      const L=h.roll(A,X,"SR:Think Fast",{weapon:w.id,whirl:true,vsGroup:groupOf(X).id}); return (X.incoming||[]).length+(Y.incoming||[]).length; };
+    return [[0,2,2],[go(false,false),go(true,false),go(false,true)]]; });
   // ---- items on the ground at Positions (2026-10-28)
   rule("pile.drop","A Dropped Item lies at its holder's Position: out of their inventory, in that group's pile",()=>{ const [A,X]=pair(); const w=eqIt(X,"Weapon User"); X.bound[w.slot]=true; h.go(X); commit(); const g=groupOf(X); return [[false,true,"Weapon User"],[X.items.includes(w),((ENC.piles||{})[g.id]||[]).some(x=>x.o===w),((ENC.piles[g.id]||[]).find(x=>x.o===w)||{}).owner===TAB_ID(X)?"Weapon User":"?"]]; });
   rule("pile.take","Anyone at that Position can Take it (1 AP in battle; free with Quick Retrieval and outside battle); it goes to their inventory",()=>{ const [A,X]=pair(); const w=eqIt(X,"Weapon User"); X.bound[w.slot]=true; h.go(X); commit(); h.go(A); const ap=A.cur.ap; ACT.pileTake({dataset:{id:w.id}}); const took=A.items.includes(w)&&!!w.eq, paid=ap-A.cur.ap;

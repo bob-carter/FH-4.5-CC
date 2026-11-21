@@ -48,6 +48,11 @@ const curSR = () => {
   const ts = curTraitSpell();
   return ts && SR[ts.name] && SR[ts.name].spell ? Object.assign({ name: ts.name }, SR[ts.name]) : null;
 };
+// a special roll that can be made as a Whirlwind Dance (sr.whirlOK)
+const srWhirl = () => {
+  const s = curSR();
+  return !!(s && s.whirlOK && s.whirlOK());
+};
 const srKey = sr => (sr.rolls ? (sr.rolls.includes(ST.roll.srRoll) ? ST.roll.srRoll : sr.rolls[0]) : sr.roll);
 // once: "battle", "turn", or "target" (once per opponent per turn)
 const srUseKey = sr => (sr.once === "target" ? sr.name + "@" + (ST.roll.vs || "") : sr.name);
