@@ -1038,8 +1038,9 @@ function doCombatRoll() {
       }
     }
     if (R.assassin && regRule(ST, "assassin")) {
-      dmg *= 2;
-      extra.push("Assassin ×2");
+      const ax = regRule(ST, "dwUpgrades") ? 3 : 2; // Dedicated Warrior (~Deception~): Triple Damage
+      dmg *= ax;
+      extra.push("Assassin ×" + ax);
       R.assassin = false;
     }
     if (aud !== 1) {
@@ -1079,7 +1080,7 @@ function doCombatRoll() {
       dmgTxt += " · Horde (" + C.horde.name + ") ×" + C.horde.idx;
     }
     if (R.assassin && regRule(ST, "assassin")) {
-      outDmg *= 2;
+      outDmg *= regRule(ST, "dwUpgrades") ? 3 : 2;
       R.assassin = false;
     }
     if (aud !== 1) outDmg *= aud;

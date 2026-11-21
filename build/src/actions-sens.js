@@ -603,13 +603,17 @@ function rest(f, label) {
     ST.hp[p.n] = Math.min(mx, C.hpOf(p.n) + fl(mx * ff * hf));
   });
   ST.cur.mm = Math.min(C.stats.MM, ST.cur.mm + fl(C.stats.MM * ff * mf));
-  if (regRule(ST, "coolDown")) ST.cur.pp = Math.max(0, ST.cur.pp - 250);
-  if (pr) ST.cur.sp = C.stats.SP;
+  // Cool Down: −250 PP (Dedicated Warrior: −500); Power Rest with Dedicated Warrior also restores SP to Full
+  const dwR = regRule(ST, "dwUpgrades"),
+    cool = dwR ? 500 : 250;
+  if (regRule(ST, "coolDown")) ST.cur.pp = Math.max(0, ST.cur.pp - cool);
+  if (pr && dwR) ST.cur.sp = C.stats.SP;
   log(
     label,
     (pr ? "Power Rest: full" : "Recovered " + Math.round(ff * 100) + "%") +
       " HP & Mana" +
-      (regRule(ST, "coolDown") ? " · Cool Down: PP −250" : "")
+      (pr && dwR ? " · SP full" : "") +
+      (regRule(ST, "coolDown") ? " · Cool Down: PP −" + cool : "")
   );
   {
     const L = bcRest(ST, "short");

@@ -14143,5 +14143,89 @@
    "b": "Base",
    "q": "The Main Body can survive a lethal blow and live on 1 HP. Only Once per Battle."
   }
+ ],
+ "dw.ap": [
+  {
+   "b": "Soul",
+   "q": "Two Extra AP."
+  },
+  {
+   "b": "Soul",
+   "q": "Spend 20 SP to gain +2 AP."
+  },
+  {
+   "b": "Soul",
+   "q": "Increased to +2 AP."
+  },
+  {
+   "b": "Soul",
+   "q": "AP Cost reduced to 1 AP."
+  },
+  {
+   "b": "Soul",
+   "q": "Cost lowered to 1 AP."
+  }
+ ],
+ "dw.pp": [
+  {
+   "b": "Soul",
+   "q": "Increase PP by 10."
+  },
+  {
+   "b": "Soul",
+   "q": "Reduce PP by 10."
+  },
+  {
+   "b": "Soul",
+   "q": "Reduce PP by 100."
+  },
+  {
+   "b": "Soul",
+   "q": "Increase PP by 100."
+  },
+  {
+   "b": "Soul",
+   "q": "Reduce PP by 500."
+  }
+ ],
+ "dw.sens": [
+  {
+   "b": "Soul",
+   "q": "Force Opponent to make a Sensitivity Roll with a +10 Modifier."
+  },
+  {
+   "b": "Soul",
+   "q": "Force Opponent to make a Nipple Sensitivity Roll with a +20 Modifier."
+  },
+  {
+   "b": "Soul",
+   "q": "Force Opponent to make a Clit Sensitivity Roll with a +20 Modifier."
+  },
+  {
+   "b": "Soul",
+   "q": "Penalty lowered to -5."
+  }
+ ],
+ "dw.combat": [
+  {
+   "b": "Soul",
+   "q": "Triple Damage."
+  },
+  {
+   "b": "Soul",
+   "q": "Bonus increased to +10."
+  },
+  {
+   "b": "Soul",
+   "q": "+5 Evasion."
+  },
+  {
+   "b": "Soul",
+   "q": "All Offensive Rolls against them are Quartered (Rounded Down) regardless of which Body Part is Targeted."
+  },
+  {
+   "b": "Soul",
+   "q": "Negate Damage Dice Size is Doubled."
+  }
  ]
 }

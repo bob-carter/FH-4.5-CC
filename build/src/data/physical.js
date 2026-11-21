@@ -33,7 +33,7 @@ X("Devious Trap",{}); X("Stealth",{}); X("Assassin",{}); X("Leave No Witnesses",
 X("Sticky Fingers",{}); X("Reverse Pickpocketing",{}); X("Hidden Stash",{}); X("Concealed Surprise",{}); X("Afterimage",{});
 G("Defense","",0);
 X("Protector",{},{inc:"Coward"}); X("Coward",{},{inc:"Protector"});
-X("Hardened Body",{},{f:{DNEG:"APMAX*10"}});
+X("Hardened Body",{},{f:{DNEG:"APMAX*10"},dw:{f:{DNEG:"APMAX*20"}}});
 X("Regeneration",{},{t:[["First (Slow, 5%)",{}],["Second (Mid, 10%)",{}],["Third (Fast, 15%)",{}],["Fourth (Extreme, 20%)",{}]]});
 X("Determined",{}); X("Brace Yourself",{},{inc:"Indomitable"}); X("Deflect",{}); X("Escape Artist",{}); X("Shake It Off",{});
 X("Observant",{}); X("Hostage",{}); X("Block",{}); X("Shield Mastery",{}); X("Swagger",{});

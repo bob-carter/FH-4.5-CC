@@ -1,7 +1,10 @@
-Full check: current v0.7.55.0 against HEAD (6156a96)
+Full check: current v0.7.56.0 against HEAD (6cb30ac)
 Goldens: 2431 / 2431 match
-Interactions: 26 / 26 match
-Tables: identical (464 entries)
-Rules: 506 / 506 pass
+Interactions: 25 / 26 match
+  action rules: rests log
+Tables: 2 differences (464 entries)
+  ABIL Pin Down: differs
+  RX Hold Back The Moan: differs
+Rules: 510 / 510 pass
 Files: 71 / 71 pass
-PASSED in 161 s
+FAILED in 163 s

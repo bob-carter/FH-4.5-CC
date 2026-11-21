@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.55.0",
+  "version": "0.7.56.0",
   "changelog": [
+    {
+      "v": "0.7.56.0",
+      "date": "2026-11-21",
+      "notes": [
+        "Dedicated Warrior upgrades, batch 1 (21): Ambush +2 AP, Sick Maneuvering +2 AP, Prepared +2 AP (automatic), Pin Down 1 AP, Whirlwind Dance 1 AP, Excitement +10 PP, Tension Relief -10 PP, Slow Breathing -100 PP, Work Up +100 PP, Cool Down -500 PP, Power Rest restores SP to Full (only with Dedicated Warrior), Slap +10, Nipple Play +20, Clit Play +20, Hold Back The Moan -5 a success, Assassin x3, Relentless +10 a stack, Observant +5 Evasion, Hostage at any Body Part, Hardened Body dice doubled, Breath Play -10 a turn."
+      ]
+    },
     {
       "v": "0.7.55.0",
       "date": "2026-11-21",

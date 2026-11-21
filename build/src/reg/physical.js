@@ -64,8 +64,9 @@ REG("Ambush", {
   ability: {
     once: "turn",
     use: () => {
-      ST.cur.ap++;
-      return "+1 AP this turn";
+      const n = regRule(ST, "dwUpgrades") ? 2 : 1; // Dedicated Warrior (~Deception~): Two Extra AP
+      ST.cur.ap += n;
+      return "+" + n + " AP this turn";
     }
   }
 });
@@ -347,7 +348,8 @@ REG("Breath Play", {
       }
       e.n = (e.n | 0) + 1;
       if (e.n >= 2) {
-        e.pen = -5 * (e.n - 1);
+        const by = tabOf(e.flags.choke); // Dedicated Warrior (~Perversion~): −10 Rolls instead of −5 per Turn
+        e.pen = (by && regRule(by, "dwUpgrades") ? -10 : -5) * (e.n - 1);
         e.mods = { "EVA/": 2, OFF: e.pen, EVA: e.pen, RES: e.pen };
         notes.push("Breath Play: " + e.pen + " Offensive / Evasion / Resistance");
       }
@@ -469,7 +471,8 @@ REG("Clit Play", {
   order: 5,
   orders: { send: 5.1 },
   send(st, o, P) {
-    if (P.type === "LEW" && P.zone === "CT") P.sensBonus = (P.sensBonus | 0) + 10;
+    // Dedicated Warrior (~Perversion~): a +20 Modifier
+    if (P.type === "LEW" && P.zone === "CT") P.sensBonus = (P.sensBonus | 0) + (regRule(st, "dwUpgrades") ? 20 : 10);
   }
 });
 REG("Code Swap", {
@@ -879,8 +882,9 @@ REG("Excitement", {
   orders: { landed: 5.02 },
   landed(A, o, T, p) {
     if (p.type === "LEW" || p.type === "VIO") {
-      A.cur.pp = Math.min(computeFor(A).ppMax, A.cur.pp + 5);
-      return "Excitement: " + tabName(A) + " +5 PP";
+      const n = regRule(A, "dwUpgrades") ? 10 : 5; // Dedicated Warrior (~Sensitivity~): Increase PP by 10
+      A.cur.pp = Math.min(computeFor(A).ppMax, A.cur.pp + n);
+      return "Excitement: " + tabName(A) + " +" + n + " PP";
     }
   }
 });
@@ -1177,7 +1181,7 @@ REG("Hold Back The Moan", {
     win: p => {
       p.noSens = 1;
       (ST.incoming = ST.incoming || []).push(p);
-      ST.cur.moanPen = (ST.cur.moanPen | 0) + 10;
+      ST.cur.moanPen = (ST.cur.moanPen | 0) + (regRule(ST, "dwUpgrades") ? 5 : 10); // Dedicated Warrior (~Sensitivity~): Penalty lowered to -5
       return "no Sensitivity Roll when accepted";
     },
     keep: 1,
@@ -1205,7 +1209,12 @@ REG("Hostage", {
     },
     // Offensive Rolls at their Main Body are quartered
     targeted(st, P) {
-      if (fxNamed(st, "Hostage") && (P.part || "Main Body") === "Main Body" && OFFR.includes(P.type)) {
+      // Dedicated Warrior (~Defense~): regardless of which Body Part is Targeted
+      if (
+        fxNamed(st, "Hostage") &&
+        ((P.part || "Main Body") === "Main Body" || regRule(st, "dwUpgrades")) &&
+        OFFR.includes(P.type)
+      ) {
         P.total = fl((P.total | 0) / 4);
         P.label += " (¼ Hostage)";
       }
@@ -1495,7 +1504,8 @@ REG("Nipple Play", {
   order: 5,
   orders: { send: 5.09 },
   send(st, o, P) {
-    if (P.type === "LEW" && P.zone === "N") P.sensBonus = (P.sensBonus | 0) + 10;
+    // Dedicated Warrior (~Perversion~): a +20 Modifier
+    if (P.type === "LEW" && P.zone === "N") P.sensBonus = (P.sensBonus | 0) + (regRule(st, "dwUpgrades") ? 20 : 10);
   }
 });
 REG("Nitro Charge", {
@@ -1537,6 +1547,10 @@ REG("Nitro Charge", {
 });
 REG("Observant", {
   order: 5,
+  // Dedicated Warrior (~Defense~): +5 Evasion
+  mods(st) {
+    if (regRule(st, "dwUpgrades")) return [["EVA", 5, "Observant (Dedicated Warrior)"]];
+  },
   immune: [
     "Bael",
     "Void",
@@ -1612,7 +1626,7 @@ REG("Pin Down", {
     }
   },
   ability: {
-    cost: { AP: 2 },
+    cost: () => ({ AP: regRule(ST, "dwUpgrades") ? 1 : 2 }), // Dedicated Warrior (~Restrain~): AP Cost reduced to 1 AP
     ui: () =>
       pickTab(
         TABS.filter(t => t !== ST && rangeBetween(ST, t) === "Near" && computeFor(t).dice.disabled.has("EVA")),
@@ -1657,10 +1671,11 @@ REG("Prepared", {
       t.cur.prepFrom = t.cur.prepFrom || {};
       if (t.cur.prepFrom[TAB_ID(st)] === t.cur.turn) return;
       t.cur.prepFrom[TAB_ID(st)] = t.cur.turn;
-      t.cur.prepAP = (t.cur.prepAP | 0) + 1;
+      const n = regRule(t, "dwUpgrades") ? 2 : 1; // Dedicated Warrior (~Technique~): Increased to +2 AP
+      t.cur.prepAP = (t.cur.prepAP | 0) + n;
       (t.log = t.log || []).unshift({
         title: "Prepared",
-        body: tabName(st) + " moved Near: +1 AP next turn",
+        body: tabName(st) + " moved Near: +" + n + " AP next turn",
         turn: t.cur.turn,
         t: Date.now()
       });
@@ -1830,7 +1845,7 @@ REG("Relentless", {
         id: uid(),
         name: "Relentless",
         src: "Relentless",
-        mods: { [key]: 5 * n },
+        mods: { [key]: (regRule(st, "dwUpgrades") ? 10 : 5) * n }, // Dedicated Warrior (~Technique~): Bonus increased to +10
         next: true,
         note: n + " in a row on the same body part"
       });
@@ -2061,8 +2076,9 @@ REG("Sick Maneuvering", {
     cost: { SP: 20 },
     ok: () => (ST.cur.sp < 20 ? "Needs 20 SP" : ST.cur.spGain !== ST.cur.turn ? "Only after gaining SP this turn" : ""),
     use: () => {
-      ST.cur.ap++;
-      return "+1 AP";
+      const n = regRule(ST, "dwUpgrades") ? 2 : 1; // Dedicated Warrior (~Style~): +2 AP
+      ST.cur.ap += n;
+      return "+" + n + " AP";
     }
   }
 });
@@ -2137,10 +2153,12 @@ REG("Slap", {
       R.zone = p.zone || "B";
       R.cloth = C.cov && R.zone && clothPenaltyFor(C, R.zone).armor ? "auto" : "0";
       R.src = "Other / forced";
-      doSensRoll(5, "Slap from " + p.from);
+      const by = tabOf(p.fromId),
+        n = by && regRule(by, "dwUpgrades") ? 10 : 5; // Dedicated Warrior (~Perversion~): a +10 Modifier
+      doSensRoll(n, "Slap from " + p.from);
       const s = R.lastS ? R.lastS.total : "";
       Object.assign(R, keep);
-      return "Slap: Sensitivity Roll +5 (" + s + "), no HP or clothing damage";
+      return "Slap: Sensitivity Roll +" + n + " (" + s + "), no HP or clothing damage";
     }
   }
 });
@@ -2149,8 +2167,9 @@ REG("Slow Breathing", {
     cost: { AP: 2 },
     ok: () => (!inBattle() ? "Battle only" : heldDown() ? "Not while Bound or Penetrated" : ""),
     use: () => {
-      ST.cur.pp = Math.max(0, ST.cur.pp - 50);
-      return "PP −50";
+      const n = regRule(ST, "dwUpgrades") ? 100 : 50; // Dedicated Warrior (~Sensitivity~): Reduce PP by 100
+      ST.cur.pp = Math.max(0, ST.cur.pp - n);
+      return "PP −" + n;
     }
   }
 });
@@ -2402,8 +2421,9 @@ REG("Tension Relief", {
   orders: { landed: 5.01 },
   landed(A, o, T, p) {
     if (hitIsAtt(p)) {
-      A.cur.pp = Math.max(0, A.cur.pp - 5);
-      return "Tension Relief: " + tabName(A) + " −5 PP";
+      const n = regRule(A, "dwUpgrades") ? 10 : 5; // Dedicated Warrior (~Sensitivity~): Reduce PP by 10
+      A.cur.pp = Math.max(0, A.cur.pp - n);
+      return "Tension Relief: " + tabName(A) + " −" + n + " PP";
     }
   }
 });
@@ -2667,8 +2687,9 @@ REG("Work Up", {
     cost: { AP: 1 },
     ok: () => (inBattle() ? "" : "Battle only"),
     use: () => {
-      ST.cur.pp = Math.min(C.ppMax, ST.cur.pp + 50);
-      return "PP +50";
+      const n = regRule(ST, "dwUpgrades") ? 100 : 50; // Dedicated Warrior (~Sensitivity~): Increase PP by 100
+      ST.cur.pp = Math.min(C.ppMax, ST.cur.pp + n);
+      return "PP +" + n;
     }
   }
 });

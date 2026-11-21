@@ -272,7 +272,7 @@ function manaAdj(c, spell) {
 }
 // AP for an action: Spells 1 / AOE 2 / Omni 4 (Boom Expert 1, Omni-Directional 3), Whirlwind Dance 2; Motionless Casting / Incantation 0; Showboasting −1
 function apCostOf(spell, ts) {
-  let w = rollMode() === "whirl" ? 2 : 1;
+  let w = rollMode() === "whirl" ? (regRule(ST, "dwUpgrades") ? 1 : 2) : 1; // Whirlwind Dance: 2 AP (Dedicated Warrior: 1)
   if (
     ts &&
     !ts.key &&

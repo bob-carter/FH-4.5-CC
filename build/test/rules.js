@@ -426,6 +426,34 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
   rule("dw.determined","Dedicated Warrior (~Defense~): Determined can Activate Twice per Battle",()=>{ const go=dw=>{ const [A,X]=pair(); h.give(X,"Determined"); if(dw) h.give(X,"Dedicated Warrior"); A.manual={ATT:500,EPD:300}; X.manual={EVA:-500}; const hs=[]; for(let i=0;i<3;i++){ X.hp["Main Body"]=20; h.accept(X,h.roll(A,X,"ATT",{vsPart:"Main Body"})); hs.push(X.hp["Main Body"]); } return hs; }; return [[[1,0,0],[1,1,0]],[go(0),go(1)]]; });
   rule("phys.determinedBattle","Determined: Only Once per Battle — used up in one battle, it saves the Main Body again in the next",()=>{ const [A,X]=pair(); h.give(X,"Determined"); A.manual={ATT:500,EPD:300}; X.manual={EVA:-500}; const hit=()=>{ X.hp["Main Body"]=20; h.accept(X,h.roll(A,X,"ATT",{vsPart:"Main Body"})); return X.hp["Main Body"]; }; const a=[hit(),hit()];
     [A,X].forEach(t=>{ h.go(t); ACT.endBattle(); }); [A,X].forEach(t=>{ h.go(t); ACT.startBattle(); t.cur.ap=9; }); return [[1,0,1],[a[0],a[1],hit()]]; });
+  // ---- Dedicated Warrior upgrade sweep, batch 1 (2026-11-21): each check runs without and with Dedicated Warrior
+  const dwPair=dw=>{ const [A,X]=pair(); if(dw) h.give(A,"Dedicated Warrior"); A.cur.ap=5; return [A,X]; };
+  rule("dw.ap","Dedicated Warrior: Ambush Two Extra AP; Sick Maneuvering +2 AP; Prepared Increased to +2 AP (an Opponent moving Near); Pin Down and Whirlwind Dance cost 1 AP",()=>{ const go=dw=>{ const r=[];
+      let [A,X]=dwPair(dw); h.give(A,"Ambush"); h.go(A); REGS["Ambush"].ability.use(); r.push(A.cur.ap);
+      [A,X]=dwPair(dw); h.give(A,"Sick Maneuvering"); h.go(A); A.cur.sp=30; A.cur.spGain=A.cur.turn; REGS["Sick Maneuvering"].ability.use(); r.push(A.cur.ap);
+      [A,X]=dwPair(dw); h.give(A,"Prepared"); REGS["Prepared"].aura.moved(A,null,X); r.push(A.cur.prepAP|0);
+      [A,X]=dwPair(dw); h.give(A,"Pin Down"); h.go(A); r.push(REGS["Pin Down"].ability.cost().AP);
+      [A,X]=dwPair(dw); h.give(A,"Whirlwind Dance"); h.go(A); A.roll.type="ATT"; A.roll.whirl=true; r.push(apCostOf(null,null)); A.roll.whirl=false; return r; };
+    return [[[6,6,1,2,2],[7,7,2,1,1]],[go(0),go(1)]]; });
+  rule("dw.pp","Dedicated Warrior: Excitement Increase PP by 10; Tension Relief Reduce PP by 10; Slow Breathing Reduce PP by 100; Work Up Increase PP by 100; Cool Down Reduce PP by 500",()=>{ const go=dw=>{ const r=[];
+      let [A,X]=dwPair(dw); h.give(A,"Excitement"); A.cur.pp=0; REGS["Excitement"].landed(A,null,X,{type:"LEW"}); r.push(A.cur.pp);
+      [A,X]=dwPair(dw); h.give(A,"Tension Relief"); A.cur.pp=50; REGS["Tension Relief"].landed(A,null,X,{type:"ATT"}); r.push(A.cur.pp);
+      [A,X]=dwPair(dw); h.give(A,"Slow Breathing"); h.go(A); A.cur.pp=300; REGS["Slow Breathing"].ability.use(); r.push(A.cur.pp);
+      [A,X]=dwPair(dw); h.give(A,"Work Up"); h.go(A); A.cur.pp=300; REGS["Work Up"].ability.use(); r.push(A.cur.pp);
+      [A,X]=dwPair(dw); h.give(A,"Cool Down"); h.go(A); A.cur.pp=800; ACT.endBattle(); h.go(A); A.cur.pp=800; PROMPT_FN.restHalf(); r.push(A.cur.pp); return r; };
+    return [[[5,45,250,350,550],[10,40,200,400,300]],[go(0),go(1)]]; });
+  rule("dw.sens","Dedicated Warrior: Slap a +10 Modifier; Nipple Play and Clit Play a +20 Modifier; Hold Back The Moan's Penalty lowered to -5",()=>{ const go=dw=>{ const r=[];
+      let [A,X]=dwPair(dw); h.give(A,"Nipple Play"); h.give(A,"Clit Play"); h.go(A); const P={type:"LEW",zone:"N"}, Q={type:"LEW",zone:"CT"}; REGS["Nipple Play"].send(A,null,P); REGS["Clit Play"].send(A,null,Q); r.push(P.sensBonus,Q.sensBonus);
+      [A,X]=dwPair(dw); h.give(X,"Hold Back The Moan"); if(dw) h.give(X,"Dedicated Warrior"); h.go(X); X.cur.moanPen=0; RX["Hold Back The Moan"].win({}); r.push(X.cur.moanPen);
+      [A,X]=dwPair(dw); h.go(X); let got=null; const d0=doSensRoll; doSensRoll=(n)=>{ got=n; }; try{ REGS["Slap"].special.land({fromId:TAB_ID(A),from:"A",zone:"B"}); } finally { doSensRoll=d0; } r.push(got); return r; };
+    return [[[10,10,10,5],[20,20,5,10]],[go(0),go(1)]]; });
+  rule("dw.combat","Dedicated Warrior: Assassin Triple Damage; Relentless Bonus increased to +10; Observant +5 Evasion; Hostage quarters Offensive Rolls at any Body Part; Hardened Body's Negate Damage Dice Size is Doubled",()=>{ const go=dw=>{ const r=[];
+      let [A,X]=dwPair(dw); h.give(A,"Assassin"); A.manual={ATT:500}; X.manual={EVA:-500}; h.go(A); A.roll.assassin=true; const L=h.roll(A,X,"ATT",{vsPart:"Main Body",assassin:true}); r.push((L[0]||{}).dmg);
+      [A,X]=dwPair(dw); h.give(A,"Relentless"); A.cur.relentless={k:"x",n:2}; h.go(A); A.roll.type="ATT"; const rk=relentKey; relentKey=()=>"x"; try{ REGS["Relentless"].preRoll(A,null); } finally { relentKey=rk; } r.push((A.temps.find(e=>e.name==="Relentless")||{mods:{}}).mods.ATT);
+      [A,X]=dwPair(dw); h.give(A,"Observant"); r.push(compute(A).contrib.filter(x=>x.k==="EVA").reduce((a,x)=>a+x.v,0));
+      [A,X]=dwPair(dw); h.give(A,"Hostage"); addEffect(A,{name:"Hostage",flags:{hostage:TAB_ID(X)}}); const P={type:"ATT",part:"Left Arm",total:40,label:""}; REGS["Hostage"].always.targeted(A,P); r.push(P.total);
+      [A,X]=dwPair(dw); h.give(A,"Hardened Body"); const cc=compute(A); r.push((cc.dice||{}).DNEG|0||(cc.stats||{}).DNEG|0); return r; };
+    return [[[4,10,0,40,20],[6,20,5,10,40]],[go(0),go(1)]]; });
   // ---- items on the ground at Positions (2026-10-28)
   rule("pile.drop","A Dropped Item lies at its holder's Position: out of their inventory, in that group's pile",()=>{ const [A,X]=pair(); const w=eqIt(X,"Weapon User"); X.bound[w.slot]=true; h.go(X); commit(); const g=groupOf(X); return [[false,true,"Weapon User"],[X.items.includes(w),((ENC.piles||{})[g.id]||[]).some(x=>x.o===w),((ENC.piles[g.id]||[]).find(x=>x.o===w)||{}).owner===TAB_ID(X)?"Weapon User":"?"]]; });
   rule("pile.take","Anyone at that Position can Take it (1 AP in battle; free with Quick Retrieval and outside battle); it goes to their inventory",()=>{ const [A,X]=pair(); const w=eqIt(X,"Weapon User"); X.bound[w.slot]=true; h.go(X); commit(); h.go(A); const ap=A.cur.ap; ACT.pileTake({dataset:{id:w.id}}); const took=A.items.includes(w)&&!!w.eq, paid=ap-A.cur.ap;
