@@ -140,7 +140,8 @@ function pullStep(st, t) {
 const quietOn = t => {
   let q = regRule(t, "extraQuiet");
   if (typeof q === "function") q = q(t);
-  return !!q;
+  // Silence: Opponents can't Target a hidden character under it with Offensive Rolls, nor Evade their Offensive Rolls
+  return !!q || !!fxNamed(t, "Silence");
 };
 // SP gains go through the spGain calls (Style Is Substance: Flavor of the Moment)
 // addSP: a gain never lowers SP that is already above its max

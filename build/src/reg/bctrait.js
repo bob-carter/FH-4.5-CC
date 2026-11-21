@@ -1,3 +1,14 @@
+// Animal Whisper (A Little Beastly): the voice actions its Resistance penalty applies to
+const BEASTLY_WHISPER = [
+  "Sticks & Stones",
+  "Come Get Some",
+  "Hypnotic Suggestion",
+  "Honeyed Words",
+  "Help Me",
+  "Command",
+  "Task",
+  "Triggered"
+];
 REG("A Little Beastly", {
   order: 50,
   // Petting Addiction: Lewd against them +1 AP; Wild Side (1000+ PP): Violate against them +1 AP (with Animalistic)
@@ -9,6 +20,55 @@ REG("A Little Beastly", {
     }
   },
   orders: { "always.turnStart": 50.01 },
+  // Animal Whisper (50+ PP): the listed voice actions get −10 Resistance per Bestial Characteristic of the target (raises the roll to beat)
+  send(st, o, P, t) {
+    if (!t || !cOn(st, "Animalistic") || (st.cur.pp | 0) < 50 || !BEASTLY_WHISPER.includes(P.sr)) return;
+    const n = t.chars.filter(x => x.on !== false && BYKEY[x.key] && BYKEY[x.key].s === "Bestial").length;
+    if (!n) return;
+    P.total = (P.total | 0) + 10 * n;
+    P.label = (P.label || "") + " (Animal Whisper: −" + 10 * n + " Resistance)";
+  },
+  // Heat Valve (300+ PP), 0 AP: Mating Season toggled On / Off, or PP spiked to Max (once per battle)
+  ability: {
+    label: "Heat Valve",
+    ok: () =>
+      !cOn(ST, "Animalistic") ? "Animalistic must be active" : (ST.cur.pp | 0) < 300 ? "Needs 300 PP (Heat Valve)" : "",
+    ui: () =>
+      sel(
+        "",
+        [
+          ["season", "Toggle Mating Season"],
+          ["spike", "Spike PP to Max (once per battle)"]
+        ],
+        "season",
+        'class="abil-in" data-in="m" style="width:auto"'
+      ),
+    use: i => {
+      const a = cOn(ST, "Animalistic"),
+        S = bcS(a);
+      if (i.m === "spike") {
+        if (ST.cur.heatSpike) {
+          note("PP can only be spiked once per battle.");
+          return false;
+        }
+        ST.cur.heatSpike = 1;
+        ST.cur.pp = computeFor(ST).ppMax;
+        return "Heat Valve: PP spiked to " + ST.cur.pp;
+      }
+      S.seasonOff = S.seasonOff ? 0 : 1;
+      return "Heat Valve: Mating Season " + (S.seasonOff ? "Off" : "On");
+    }
+  },
+  battleEnd(st) {
+    delete st.cur.heatSpike;
+  },
+  // Needy Mate (600+ PP): a failed Escape, Struggle or Resistance Roll made Successful by making a Non-Erotic Sensitivity Roll
+  reaction: {
+    has: () => hasName(ST, "A Little Beastly") && !!cOn(ST, "Animalistic") && (ST.cur.pp | 0) >= 600,
+    when: p => ["ESC", "STR", "RES"].some(k => (p.done || []).includes(k)),
+    label: "Needy Mate (succeed; Non-Erotic Sensitivity Roll)",
+    run: () => ({ negate: 1, txt: "Needy Mate: made Successful · " + sensAs(ST, "NE", 0, "Needy Mate") })
+  },
   // Demonic: +2 Lewd / Violate per count
   always: {
     turnStart(st) {

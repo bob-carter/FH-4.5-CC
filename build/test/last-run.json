@@ -1,1 +1,1 @@
-{"total":2431,"match":2431,"bad":[],"fresh":[],"gone":[]}
+{"total":2431,"match":2429,"bad":[{"id":"BCTrait:A Little Beastly|H","step":"entry action","i":14,"what":["state","log"],"err":"","was":""},{"id":"BCTrait:A Little Beastly|E","step":"entry action","i":14,"what":["state","log"],"err":"","was":""}],"fresh":[],"gone":[]}

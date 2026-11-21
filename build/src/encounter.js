@@ -1966,7 +1966,8 @@ const ENC_ACT = {
     ) {
       const A = tabOf(p.fromId);
       if (A) {
-        const lim = /Arm/.test(p.part) ? /Arm/ : /Leg/;
+        // a Snake Body (Serpentine Creature) binds All Limbs with one Grapple (Squeezing Hug)
+        const lim = regRule(ST, "hugAllLimbs") ? /Arm|Leg/ : /Arm/.test(p.part) ? /Arm/ : /Leg/;
         computeFor(A)
           .parts.filter(x => lim.test(x.n))
           .forEach(x => {
@@ -1974,7 +1975,13 @@ const ENC_ACT = {
             (A.boundBy = A.boundBy || {})[x.n] = { by: TAB_ID(ST), name: tabName(ST) };
             (A.boundStr = A.boundStr || {})[x.n] = 50;
           });
-        log("Squeezing Hug", tabName(A) + "'s " + (/Arm/.test(p.part) ? "Arms" : "Legs") + " are Bound");
+        log(
+          "Squeezing Hug",
+          tabName(A) +
+            "'s " +
+            (lim.test("Arm") && lim.test("Leg") ? "Arms and Legs" : /Arm/.test(p.part) ? "Arms" : "Legs") +
+            " are Bound"
+        );
       }
     }
     {

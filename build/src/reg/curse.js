@@ -1,6 +1,7 @@
 // Animal Babble (600+ PP): voice actions are disabled (specials.js)
 function animalBabble() {
   const a = cOn(ST, "Animalistic");
+  if (hasName(ST, "A Little Beastly") && ST.cur.pp >= 50) return ""; // Animal Whisper: the Animal Speak penalties no longer apply
   return a && (bcS(a).bands || {})[600] && ST.cur.pp >= 600 ? "Animal Babble: can't speak" : "";
 }
 // ======================= REGISTRY: Curses =======================
@@ -24,7 +25,7 @@ REG("Animalistic", {
         if (was < b + (b ? 0 : 1) && p >= b && b > 0 && !(bcS(o).bands || {})[b])
           curseAct(st, "Animalistic", { band: b });
       });
-    if ((bcS(o).bands || {})[300] && st.cur.pp < 300) {
+    if ((bcS(o).bands || {})[300] && !bcS(o).seasonOff && st.cur.pp < 300) {
       st.cur.pp = 300;
       st.cur._pp = 300;
     }

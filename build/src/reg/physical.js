@@ -388,7 +388,7 @@ REG("Brown Bagger", {
 });
 REG("Carry!", {
   ability: {
-    cost: { AP: 1 },
+    cost: () => ({ AP: regRule(ST, "dwUpgrades") ? 0 : 1 }), // Dedicated Warrior (~Movement~): 0 AP
     ui: () =>
       pickTab(
         nearOf(ST).filter(t => isAlly(t, ST)),
@@ -759,8 +759,9 @@ REG("Determined", {
   order: 10,
   // the Main Body at 0 HP: survives on 1 HP once per battle
   defeat(st) {
-    if (st.cur.determined || st.cur._apb) return;
-    st.cur.determined = 1;
+    // Dedicated Warrior (~Defense~): twice per battle
+    if ((st.cur.determined | 0) >= (regRule(st, "dwUpgrades") ? 2 : 1) || st.cur._apb) return;
+    st.cur.determined = (st.cur.determined | 0) + 1;
     st.hp["Main Body"] = 1;
     return " · Determined: survives on 1 HP (once per battle)";
   }
@@ -2031,17 +2032,18 @@ REG("Shove!", {
         note(tabName(t) + " has more BPD.");
         return false;
       }
-      // nor on anyone Binding or Penetrating another character (Shove!)
+      // nor on anyone Binding or Penetrating another character (Shove!); with Dedicated Warrior (~Movement~) it can be used on a
+      // Bound / Penetrated character, or an opponent Binding / Penetrating an ally (not one holding anybody else)
       const tid = TAB_ID(t),
+        dw = regRule(ST, "dwUpgrades"),
         holding = TABS.some(
-          o => o !== t && [o.boundBy, o.penBy].some(m => Object.values(m || {}).some(x => x && x.by === tid))
+          o =>
+            o !== t &&
+            !(dw && (o === ST || isAlly(o, ST))) &&
+            [o.boundBy, o.penBy].some(m => Object.values(m || {}).some(x => x && x.by === tid))
         );
-      if (
-        Object.values(t.bound || {}).some(Boolean) ||
-        Object.values(t.pen || {}).some(v => v > 0) ||
-        holding ||
-        heldDown()
-      ) {
+      const held = Object.values(t.bound || {}).some(Boolean) || Object.values(t.pen || {}).some(v => v > 0);
+      if ((held && !dw) || holding || heldDown()) {
         note("Not while anyone involved is Bound or Penetrated.");
         return false;
       }
@@ -2302,23 +2304,25 @@ REG("Striking Pose", {
     cost: { AP: 1 },
     ok: () => (TABS.length > 1 ? "" : "Nobody is watching"),
     use: () => {
-      const n = hasName(ST, "Flourish") && ST.cur.actedTurn === ST.cur.turn ? (regRule(ST, "dwUpgrades") ? 6 : 4) : 2;
+      // Dedicated Warrior (~Style~): Striking Pose +4, Flourish +6, Showboasting −2 AP, Centerpiece +6, Outshine −6
+      const dw = regRule(ST, "dwUpgrades");
+      const n = hasName(ST, "Flourish") && ST.cur.actedTurn === ST.cur.turn ? (dw ? 6 : 4) : dw ? 4 : 2;
       ST.cur.sp = Math.min(C.stats.SP, ST.cur.sp + n);
       ST.cur.spGain = ST.cur.turn;
       const t = ["SP +" + n];
       if (hasName(ST, "Showboasting")) {
-        ST.cur.discount = 1;
-        t.push("next action −1 AP");
+        ST.cur.discount = dw ? 2 : 1;
+        t.push("next action −" + ST.cur.discount + " AP");
       }
       if (hasName(ST, "Centerpiece"))
         nearAllies().forEach(a => {
-          a.cur.sp = Math.min(computeFor(a).stats.SP, a.cur.sp + 4);
-          t.push(tabName(a) + " +4 SP");
+          a.cur.sp = Math.min(computeFor(a).stats.SP, a.cur.sp + (dw ? 6 : 4));
+          t.push(tabName(a) + " +" + (dw ? 6 : 4) + " SP");
         });
       if (hasName(ST, "Outshine"))
         nearOpps().forEach(a => {
-          a.cur.sp = Math.max(0, a.cur.sp - 4);
-          t.push(tabName(a) + " −4 SP");
+          a.cur.sp = Math.max(0, a.cur.sp - (dw ? 6 : 4));
+          t.push(tabName(a) + " −" + (dw ? 6 : 4) + " SP");
         });
       ST.cur.poseTurn = ST.cur.turn;
       return t.join(" · ");

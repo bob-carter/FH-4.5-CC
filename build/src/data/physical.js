@@ -12,7 +12,7 @@ G("Brutality","",0);
 X("Blue Blood",{}); X("Confused",{}); X("Cracked",{}); X("Cleave",{}); X("Bulldozed",{});
 G("Technique","",0);
 X("Proficiency",{AP:1},{dw:{m:{AP:2}}});
-X("Prepared",{},{c:[["Opponent moved Near (+1 AP next turn)",{AP:1}]]});
+X("Prepared",{},{c:[["Opponent moved Near (+1 AP next turn)",{AP:1}]],dw:{c:[["Opponent moved Near (+1 AP next turn)",{AP:2}]]}});
 X("Patience Is A Virtue",{});
 X("Whirlwind Dance",{});
 X("Weapon Mastery",{});

@@ -1137,7 +1137,7 @@ function doCombatRoll() {
       dmgTxt += " · −" + w + " AP";
     }
     if (ST.cur.discount) {
-      dmgTxt += " · Showboasting −1 AP";
+      dmgTxt += " · Showboasting −" + ST.cur.discount + " AP";
       ST.cur.discount = 0;
     }
   }

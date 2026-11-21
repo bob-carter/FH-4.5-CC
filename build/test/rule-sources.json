@@ -14073,5 +14073,69 @@
    "b": "Magic",
    "q": "The First will remove the Additional Effects placed on them and the Second will remove the Spell altogether from them."
   }
+ ],
+ "phys.hugSerp": [
+  {
+   "b": "Physical",
+   "q": "Characters with Serpentine Creature will be capable of Binding All Limbs with their Snake Body with a Single Grapple Roll."
+  }
+ ],
+ "m.silenceHidden": [
+  {
+   "b": "Magic",
+   "q": "Additionally, Opponents will be completely unable to Target Any Character using Shinobi No Jutsu: Smoke Bomb, Bael: True Invisibility, Stealth, or Invisibility with Offensive Rolls or dodge Offensive Rolls against them with Evasion Rolls while they are under the influence of Silence."
+  }
+ ],
+ "body.worm": [
+  {
+   "b": "Body",
+   "q": "One Extra Lewd or Violate Roll can be performed with their Cock Once per Turn for 0 AP."
+  }
+ ],
+ "bc.beastly": [
+  {
+   "b": "Curses",
+   "q": "Amount of Bestial Characteristics x 10 = Resistance Roll Penalty"
+  },
+  {
+   "b": "Curses",
+   "q": "The Effects of Mating Season can be Toggled On and Off for 0 AP. Additionally, PP can be spiked to their Max for 0 AP Once per Battle."
+  },
+  {
+   "b": "Curses",
+   "q": "Failed Escape, Struggle, and Resistance Rolls can be made Successful in exchange for making a Non-Erotic Sensitivity Roll."
+  }
+ ],
+ "dw.style": [
+  {
+   "b": "Soul",
+   "q": "SP Gain increased to +4."
+  },
+  {
+   "b": "Soul",
+   "q": "AP Cost of the Next Offensive or Neutral Action is lowered by -2."
+  }
+ ],
+ "dw.prepared": [
+  {
+   "b": "Soul",
+   "q": "Increased to +2 AP."
+  }
+ ],
+ "dw.shove": [
+  {
+   "b": "Soul",
+   "q": "Can be used on a Bound / Penetrated Character or an Opponent Binding / Penetrating an Ally."
+  },
+  {
+   "b": "Soul",
+   "q": "0 AP Cost."
+  }
+ ],
+ "dw.determined": [
+  {
+   "b": "Soul",
+   "q": "Can Activate Twice per Battle."
+  }
  ]
 }

@@ -96,6 +96,7 @@ REG("Sensational Dancer", {
 REG("Serpentine Creature", {
   order: 20,
   boostRules: { motoTierDown: 1 },
+  rules: { hugAllLimbs: 1 }, // Squeezing Hug binds All Limbs with the Snake Body (encounter.js)
   special: {
     roll: "GRA",
     part: "Main Body",

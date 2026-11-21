@@ -1,7 +1,12 @@
-Full check: current v0.7.53.0 against HEAD (e6d2e97)
-Goldens: 2431 / 2431 match
+Full check: current v0.7.54.0 against HEAD (b812c33)
+Goldens: 2429 / 2431 match; 2 differ: BCTrait:A Little Beastly|H (entry action: state/log), BCTrait:A Little Beastly|E (entry action: state/log)
 Interactions: 26 / 26 match
-Tables: identical (462 entries)
-Rules: 497 / 497 pass
+Tables: 5 differences (462 entries)
+  ABIL : key order differs
+  ABIL Carry!: differs
+  ABIL A Little Beastly: added
+  RX : key order differs
+  RX A Little Beastly: added
+Rules: 505 / 505 pass
 Files: 71 / 71 pass
-PASSED in 155 s
+FAILED in 158 s

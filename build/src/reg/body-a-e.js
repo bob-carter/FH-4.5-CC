@@ -1228,9 +1228,29 @@ const exoticBumpy = (st, o) => {
   const e = BYKEY[o.key];
   return [tierOf(e, o, 1), secondTier(st, e, o)].some(t => t && /^Bumpy Ride/.test(t[0]));
 };
+// Exotic Meat's Prehensile Worm is chosen, and this roll is a Lewd or Violate Roll with the Cock
+const exoticWorm = (st, o) => {
+  const e = BYKEY[o.key],
+    k = st.roll.type || "";
+  return (
+    (k === "LEW" || k === "VIO") &&
+    /Cock/.test(st.roll.part || "Cock") &&
+    [tierOf(e, o, 1), secondTier(st, e, o)].some(t => t && /^Prehensile Worm/.test(t[0]))
+  );
+};
 REG("Exotic Meat", {
   order: 5,
   orders: { send: 5.11 },
+  // Prehensile Worm: One Extra Lewd or Violate Roll with their Cock Once per Turn for 0 AP (the turn's first one is free)
+  apCost(st, o, w) {
+    if (w && exoticWorm(st, o) && st.cur.wormTurn !== st.cur.turn) return 0;
+  },
+  offensiveRoll(st, o) {
+    if (exoticWorm(st, o) && st.cur.wormTurn !== st.cur.turn) {
+      st.cur.wormTurn = st.cur.turn;
+      return " · Prehensile Worm: 0 AP (once per turn)";
+    }
+  },
   // +5 to the opponent's Sensitivity Roll and a fixed 2 damage on every Cock Violate Roll (its −5 Cock Violate is data)
   send(st, o, P) {
     if (P.type !== "VIO" || !/Cock/.test(st.roll.part || "Cock") || !exoticBumpy(st, o)) return;

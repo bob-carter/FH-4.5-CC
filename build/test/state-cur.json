@@ -1141,6 +1141,16 @@
    "lifetime": "saved",
    "cleared": [],
    "note": "Style Is Substance Mastery: which Trends were rerolled (cleared when the Trends are rolled again)"
+  },
+  "heatSpike": {
+   "lifetime": "battle",
+   "cleared": [
+    "battleEnd"
+   ]
+  },
+  "wormTurn": {
+   "lifetime": "saved",
+   "cleared": []
   }
  }
 }

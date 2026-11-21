@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.53.0",
+  "version": "0.7.54.0",
   "changelog": [
+    {
+      "v": "0.7.54.0",
+      "date": "2026-11-21",
+      "notes": [
+        "Squeezing Hug with Serpentine Creature binds All Limbs.",
+        "Silence: a hidden (Stealth / Invisibility / Smoke Bomb) character under Silence can't be Targeted with Offensive Rolls and their Offensive Rolls can't be Evaded.",
+        "Exotic Meat, Prehensile Worm: one Cock Lewd or Violate Roll a turn for 0 AP.",
+        "A Little Beastly: Animal Whisper (50 PP), Heat Valve (300 PP), Needy Mate (600 PP).",
+        "Dedicated Warrior upgrades: Striking Pose +4 SP, Showboasting -2 AP, Centerpiece +6, Outshine -6, Prepared +2 AP, Shove! on Bound / Penetrated characters and opponents holding an ally, Carry! 0 AP, Determined twice per battle."
+      ]
+    },
     {
       "v": "0.7.53.0",
       "date": "2026-11-21",
