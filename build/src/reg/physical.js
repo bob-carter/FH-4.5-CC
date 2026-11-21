@@ -2078,6 +2078,7 @@ const rbayOn = st =>
   );
 // the Item comes back to the thrower: with Any Body Part Bound they must Intercept it with a Grapple Roll or avoid it with an
 // Evasion Roll (avoided: Dropped Near them; neither: it hits them). Its roll is the throw's total, its damage the Item's Extra Damage
+// (user ruling 2026-11-21)
 function rbayReturn(A, p) {
   if (!Object.values(A.bound || {}).some(Boolean)) return "";
   const w = A.items.find(o => o.id === p.rbayW);

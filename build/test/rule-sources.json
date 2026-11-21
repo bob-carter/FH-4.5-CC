@@ -14758,6 +14758,10 @@
   {
    "b": "Physical",
    "q": "Cannot be used Integrated Items."
+  },
+  {
+   "r": "Right Back At Ya: the returning Item rolls the throw's total and deals the Item's Extra Damage.",
+   "d": "2026-11-21"
   }
  ],
  "phys.rbayWhirl": [

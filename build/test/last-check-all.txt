@@ -1,11 +1,7 @@
-Full check: current v0.7.67.0 against HEAD (6719d98)
-Goldens: 2439 / 2441 match; 2 differ: Physical:Right Back At Ya|H (entry action: state/log), Physical:Right Back At Ya|E (entry action: state/log)
-Interactions: 25 / 26 match
-  damage chain: hits state, cocoon on state, defended state log
-Tables: 3 differences (465 entries)
-  SR Think Fast: differs
-  RX : key order differs
-  RX Right Back At Ya: added
+Full check: current v0.7.68.0 against HEAD (bef80d0)
+Goldens: 2441 / 2441 match
+Interactions: 26 / 26 match
+Tables: identical (466 entries)
 Rules: 539 / 539 pass
 Files: 71 / 71 pass
-FAILED in 158 s
+PASSED in 202 s
