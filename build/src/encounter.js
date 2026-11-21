@@ -184,7 +184,13 @@ function rollMode() {
     ts = curTraitSpell(),
     spell = R.type.startsWith("SPELL:") || !!ts,
     tp = ts ? tsType(ts) : R.spType;
-  if (R.counter && R.vs === R.counter.vs) return "single"; // Counter Dodge / Parry follow-ups are single-target
+  // Counter Dodge / Parry follow-ups are single-target; Dedicated Warrior (~Technique~): One AOE can be used per Turn
+  if (
+    R.counter &&
+    R.vs === R.counter.vs &&
+    !(counterAoeOK() && ((spell && tp === "AOE") || (R.type === "ATT" && R.whirl && regRule(ST, "whirlwind"))))
+  )
+    return "single";
   {
     const sr = curSR();
     if (sr && sr.aoe) return sr.aoe === "group" ? "group" : "near";

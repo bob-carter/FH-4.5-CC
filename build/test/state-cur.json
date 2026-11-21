@@ -1173,6 +1173,25 @@
   "escArtistN": {
    "lifetime": "saved",
    "cleared": []
+  },
+  "cntAOE": {
+   "lifetime": "saved",
+   "cleared": [],
+   "note": "the turn a Parry / Counter Dodge AOE counter was used (Dedicated Warrior); compared with cur.turn"
+  },
+  "rbay": {
+   "lifetime": "saved",
+   "cleared": [
+    "after"
+   ],
+   "note": "Right Back At Ya's 0 AP throw: { k: back | two, turn }; only counts on that turn"
+  },
+  "jumpAtk": {
+   "lifetime": "saved",
+   "cleared": [
+    "offensiveRoll"
+   ],
+   "note": "the turn Jump! was used with Dedicated Warrior: its Physical Offensive Roll is 0 AP"
   }
  }
 }

@@ -43742,20 +43742,20 @@
    "where": "entry Right Back At Ya (its data / registry record)"
   },
   "Physical|Right Back At Ya|Be careful. Having Any Body Part Bound will hamper their ability to catch their own returning Item. ": {
-   "s": "built",
-   "where": "entry Right Back At Ya (its data / registry record)"
+   "s": "gap",
+   "why": "not built: the sheet keeps the thrown Item and handles the return trip (0 AP, Extra Damage only), not catching it, being hit by it, Whirlwind Dance with several Items or the Integrated Items limit (checked 2026-11-21)"
   },
   "Physical|Right Back At Ya|Failure to Intercept or Avoid will cause it smack into them, inflicting Damage onto them.": {
-   "s": "built",
-   "where": "entry Right Back At Ya (its data / registry record)"
+   "s": "gap",
+   "why": "not built: the sheet keeps the thrown Item and handles the return trip (0 AP, Extra Damage only), not catching it, being hit by it, Whirlwind Dance with several Items or the Integrated Items limit (checked 2026-11-21)"
   },
   "Physical|Right Back At Ya|Can be used with Whirlwind Dance, but will require Multiple Items to toss at Each Target and Quick D": {
-   "s": "built",
-   "where": "entry Right Back At Ya (its data / registry record)"
+   "s": "gap",
+   "why": "not built: the sheet keeps the thrown Item and handles the return trip (0 AP, Extra Damage only), not catching it, being hit by it, Whirlwind Dance with several Items or the Integrated Items limit (checked 2026-11-21)"
   },
   "Physical|Right Back At Ya|Cannot be used Integrated Items.": {
-   "s": "built",
-   "where": "entry Right Back At Ya (its data / registry record)"
+   "s": "gap",
+   "why": "not built: the sheet keeps the thrown Item and handles the return trip (0 AP, Extra Damage only), not catching it, being hit by it, Whirlwind Dance with several Items or the Integrated Items limit (checked 2026-11-21)"
   },
   "Physical|Disposable Weapon|Active | Cost: 0 AP | Requires a Weapon": {
    "s": "gap",

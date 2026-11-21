@@ -1355,8 +1355,19 @@ REG("How Dare You", {
     }
   }
 });
+const JUMP_PHYS = ["ATT", "GRA", "LEW", "VIO"];
 REG("Jump!", {
   order: 20,
+  orders: { apCost: 20.01, offensiveRoll: 20.01 },
+  // Dedicated Warrior (~Movement~): Can simultaneously change their Position and make a Physical Offensive Roll (the jump's 1 AP covers both)
+  apCost(st, o, w, spell, ts) {
+    if (w && !spell && !ts && st.cur.jumpAtk === st.cur.turn && JUMP_PHYS.includes(st.roll.type)) return 0;
+  },
+  offensiveRoll(st, o, key, sr) {
+    if (st.cur.jumpAtk !== st.cur.turn || !JUMP_PHYS.includes(key) || (sr && sr.spell)) return;
+    delete st.cur.jumpAtk;
+    return " · Jump!: made with the jump (0 AP)";
+  },
   // can always land safely while no Leg / Snake Body is Bound or at 0 HP (fallDown)
   rules: { safeLanding: 1 },
   // Near an Airborne character this turn: back to Far at the start of the next one, unless they can stay Airborne
@@ -1390,16 +1401,18 @@ REG("Jump!", {
     },
     use: i => {
       const t = i.t && tabOf(i.t);
+      const dw = regRule(ST, "dwUpgrades") ? " · a Physical Offensive Roll this turn goes with the jump (0 AP)" : "";
+      if (dw) ST.cur.jumpAtk = ST.cur.turn;
       if (t && t !== ST && (!grounded(t) || fxFlag(t, "airborne")) && groupOf(t)) {
         placeIn(ST, groupOf(t).id);
         ST.cur.jumpNear = TAB_ID(t);
-        return "Jumped Near " + tabName(t) + " (back to Far next turn unless they stay Airborne)";
+        return "Jumped Near " + tabName(t) + " (back to Far next turn unless they stay Airborne)" + dw;
       }
       const old = groupOf(ST);
       placeIn(ST, "new");
       const g = groupOf(ST);
       if (old && g && old !== g) ENC.rel[relKey(g.id, old.id)] = "Distant";
-      return "Jumped to Distant";
+      return "Jumped to Distant" + dw;
     }
   }
 });
@@ -2047,6 +2060,27 @@ REG("Reverse Pickpocketing", {
     }
   }
 });
+// Right Back At Ya's next throw for 0 AP: the return trip on the turn after a dodge (k "back"), the second target the turn of a hit (k "two")
+const rbayNow = st => {
+  const r = st && st.cur && st.cur.rbay;
+  return r && r.turn === st.cur.turn ? r : null;
+};
+REG("Right Back At Ya", {
+  order: 20,
+  orders: { landed: 20.01, missed: 20.01 },
+  // dodged with an Evasion Roll: back at them or another target on the next turn for 0 AP (the Item's Extra Damage only)
+  missed(A, o, p, k) {
+    if (p.sr !== "Think Fast" || !p.rbay || p.rbayBack || k !== "EVA") return;
+    A.cur.rbay = { k: "back", turn: (A.cur.turn | 0) + 1 };
+    return " · Right Back At Ya: the Item comes back next turn — throw it again with Think Fast for 0 AP (its Extra Damage only)";
+  },
+  // Dedicated Warrior (~Item Mastery~): Can hit Two Targets if the first hit is Successful
+  landed(A, o, T, p) {
+    if (p.sr !== "Think Fast" || !p.rbay || p.rbay2 || p.rbayBack || !regRule(A, "dwUpgrades")) return;
+    A.cur.rbay = { k: "two", turn: A.cur.turn | 0, first: T ? TAB_ID(T) : null };
+    return " · Right Back At Ya: it can hit a second target — throw it again with Think Fast for 0 AP";
+  }
+});
 REG("Right To Bear Legs", {
   rules: { legWeapons: 1 }
 });
@@ -2567,12 +2601,32 @@ REG("Think Fast", {
     roll: "ATT",
     anyRange: 1,
     // thrown at Far Characters; Dedicated Warrior (~Item Mastery~): Distant Characters and Positions are Targetable
-    ok: () =>
-      !regRule(ST, "dwUpgrades") && rollTargets().some(t => t !== ST && rangeBetween(ST, t) === "Distant")
+    ok: () => {
+      const r = rbayNow(ST);
+      if (r && r.k === "two" && rollTargets().some(t => TAB_ID(t) === r.first))
+        return "Right Back At Ya: the second hit needs a different target";
+      return !regRule(ST, "dwUpgrades") && rollTargets().some(t => t !== ST && rangeBetween(ST, t) === "Distant")
         ? "Think Fast reaches Far characters (Distant with Dedicated Warrior)"
-        : "",
+        : "";
+    },
     label: "Think Fast (throw)",
+    // Right Back At Ya: the return trip (next turn) and the second target (Dedicated Warrior) cost 0 AP
+    get noAP() {
+      return !!rbayNow(ST);
+    },
+    info: () => {
+      const r = rbayNow(ST);
+      if (!hasName(ST, "Right Back At Ya")) return {};
+      if (!r) return { rbay: 1 };
+      if (r.k === "back") {
+        // "Damage for the return trip is limited to the Extra Damage of the Item itself"
+        const w = ST.items.find(o => o.id === ST.roll.weapon);
+        return { rbay: 1, rbayBack: 1, dmg: w ? itemEPD(w) | 0 : 0 };
+      }
+      return { rbay: 1, rbay2: 1 };
+    },
     after: () => {
+      if (rbayNow(ST)) delete ST.cur.rbay;
       if (!hasName(ST, "Right Back At Ya")) {
         const w = ST.items.find(o => o.id === ST.roll.weapon);
         if (w) {

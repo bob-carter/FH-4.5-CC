@@ -148,6 +148,16 @@ function offerCounter(p) {
     opts
   );
 }
+// Dedicated Warrior (~Technique~) on Parry / Counter Dodge: One AOE can be used per Turn (cur.cntAOE: the turn it was used)
+function counterAoeOK() {
+  const c = ST.roll.counter;
+  return !!(
+    c &&
+    regRule(ST, "dwUpgrades") &&
+    regRule(ST, c.kind === "parry" ? "parry" : "counterDodge") &&
+    ST.cur.cntAOE !== ST.cur.turn
+  );
+}
 // ---- Parry: after a successful Parry, a free follow-up with the roll used to parry (they can still defend against it)
 function offerParry(p, k) {
   const A = tabOf(p.fromId);
@@ -200,6 +210,8 @@ const REACT_FN = {
     R.vs = a.vs;
     R.counter = { vs: a.vs, kind: a.kind || "dodge" };
     R.whirl = false;
+    // an AOE counter (Dedicated Warrior) aims at the attacker's group
+    if (counterAoeOK() && tabOf(a.vs) && groupOf(tabOf(a.vs))) R.vsGroup = groupOf(tabOf(a.vs)).id;
     if (a.k.startsWith("SPELL:")) {
       R.spType = "Single";
       R.spMode = "Normal";

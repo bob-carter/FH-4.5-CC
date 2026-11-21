@@ -1,9 +1,8 @@
-Full check: current v0.7.65.0 against HEAD (f29d6c7)
-Goldens: 2435 / 2441 match; 6 differ: Magic:Spell Magnet|H (entry action: state/log), Magic:Spell Magnet|E (entry action: state/log), Item:Broom|H (use it: state/log), Item:Broom|E (use it: state/log), Item:N.U.L.L (Non-Euclidean Universal Limb Link)|H (setup: state), Item:N.U.L.L (Non-Euclidean Universal Limb Link)|E (setup: state)
+Full check: current v0.7.66.0 against HEAD (ca2f9d7)
+Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 2 differences (464 entries)
-  FX_DEFS : key order differs
-  FX_DEFS Spell Magnet: added
-Rules: 533 / 533 pass
+Tables: 1 differences (465 entries)
+  SR Think Fast: differs
+Rules: 536 / 536 pass
 Files: 71 / 71 pass
-FAILED in 157 s
+FAILED in 160 s

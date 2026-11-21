@@ -14697,5 +14697,43 @@
    "b": "Items",
    "q": "Cost: 2 AP To Pair / 1 AP To Activate & Deactivate"
   }
+ ],
+ "dw.counterAOE": [
+  {
+   "b": "Soul",
+   "q": "Counter Dodge | One AOE can be used per Turn."
+  },
+  {
+   "b": "Soul",
+   "q": "Parry | One AOE can be used per Turn."
+  },
+  {
+   "b": "Physical",
+   "q": "An Attack made with Counter Dodge does not subtract from their overall amount of AP for their Current Turn."
+  }
+ ],
+ "dw.rbay": [
+  {
+   "b": "Soul",
+   "q": "Right Back At Ya | Can hit Two Targets if the first hit is Successful."
+  },
+  {
+   "b": "Physical",
+   "q": "If the Item had been dodged with an Evasion Roll by the Chosen Target, the Character who threw the Item can choose to Target Them Again or pick a Different Target for the Item to hit on its return journey on their Next Turn for 0 AP."
+  },
+  {
+   "b": "Physical",
+   "q": "Damage for the return trip is limited to the Extra Damage of the Item itself."
+  }
+ ],
+ "dw.jump": [
+  {
+   "b": "Soul",
+   "q": "Jump! | Can simultaneously change their Position and make a Physical Offensive Roll."
+  },
+  {
+   "b": "Physical",
+   "q": "Active | Cost: 1 AP | Neutral Action"
+  }
  ]
 }

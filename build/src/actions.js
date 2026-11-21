@@ -1354,6 +1354,7 @@ function doCombatRoll() {
     dmgTxt += sent;
     delete ST.cur.unavoidNext;
   }
+  if (counter && sent && rollMode() !== "single") ST.cur.cntAOE = ST.cur.turn; // the turn's AOE counter (Dedicated Warrior)
   if (counter) R.counter = null;
   HID_E = null;
   if (sr && sr.after && !gateTxt) sr.after();
