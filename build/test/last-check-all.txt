@@ -1,12 +1,9 @@
-Full check: current v0.7.58.0 against HEAD (900f8d0)
+Full check: current v0.7.59.0 against HEAD (057e7c1)
 Goldens: 2431 / 2431 match
 Interactions: 26 / 26 match
-Tables: 5 differences (464 entries)
-  ABIL Stealth: differs
-  ABIL Reverse Pickpocketing: differs
-  SR Sticky Fingers: differs
-  RX Brace Yourself: differs
-  RX Wall: differs
-Rules: 516 / 516 pass
+Tables: 2 differences (464 entries)
+  ABIL Vacuum Jump!: differs
+  ABIL Full Nelson / Mating Press: differs
+Rules: 518 / 518 pass
 Files: 71 / 71 pass
-FAILED in 141 s
+FAILED in 143 s

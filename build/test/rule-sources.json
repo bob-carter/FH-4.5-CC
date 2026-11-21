@@ -14359,5 +14359,49 @@
    "b": "Soul",
    "q": "+2 SP per Turn as long as All Equipped Clothing has the Same Style."
   }
+ ],
+ "dw.restrain": [
+  {
+   "b": "Soul",
+   "q": "Ignore Broken."
+  },
+  {
+   "b": "Soul",
+   "q": "Opponents must make Three Successful Escape Rolls to free a Body Part"
+  },
+  {
+   "b": "Soul",
+   "q": "Only One Arm or Leg is required to fulfill either Condition."
+  },
+  {
+   "b": "Soul",
+   "q": "All Escape Rolls are Halved (Rounded Down) while Active."
+  },
+  {
+   "b": "Soul",
+   "q": "Inflict Physical Damage based on their BPD to either the Main Body or Head."
+  }
+ ],
+ "dw.move": [
+  {
+   "b": "Soul",
+   "q": "+10 Extra Physical Damage."
+  },
+  {
+   "b": "Soul",
+   "q": "0 AP Cost."
+  },
+  {
+   "b": "Soul",
+   "q": "+20 in Lewd and Grapple while Riding."
+  },
+  {
+   "b": "Soul",
+   "q": "AP is Tripled."
+  },
+  {
+   "b": "Soul",
+   "q": "Chance to Activate Bleed upped to Top Forty Percent of Dice."
+  }
  ]
 }

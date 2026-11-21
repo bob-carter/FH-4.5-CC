@@ -1047,7 +1047,8 @@ function buildPayload(info, type, t, multi, tC) {
       P.pstatG = ps.g ? 1 : 0;
     }
   }
-  if (type === "ATT" && brokenPart(ST, R.part)) {
+  // Death Grip with Dedicated Warrior (~Restrain~): Ignore Broken
+  if (type === "ATT" && brokenPart(ST, R.part) && !(regRule(ST, "deathGrip") && regRule(ST, "dwUpgrades"))) {
     P.dmg = fl((P.dmg | 0) / 2);
     P.label += " (Broken Arm: half damage)";
   }

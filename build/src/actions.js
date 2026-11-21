@@ -594,6 +594,7 @@ function doCombatRoll() {
       else {
         placeIn(ST, groupOf(T[0]).id);
         R.charge = false;
+        if (regRule(ST, "dwUpgrades")) R._chargeDW = 1; // Dedicated Warrior (~Movement~): +10 Extra Physical Damage on this Attack
         log("Charge!", "Moved Near " + tabName(T[0]));
       }
     }
@@ -993,6 +994,13 @@ function doCombatRoll() {
       extra.push("+" + 10 * focX * foc + " Focused Release");
     }
     {
+      if (R._chargeDW) {
+        if (type === "ATT" && !spell) {
+          dmg += 10;
+          extra.push("+10 Charge!");
+        }
+        delete R._chargeDW;
+      }
       const xb = type === "ATT" && !spell ? ST.cur.xDmg : null;
       if (xb && xb.v) {
         dmg += xb.v;
@@ -1206,9 +1214,12 @@ function doCombatRoll() {
     const bs = ST.boundStr[R.part] | 0;
     const tb = (ST.boundBy || {})[R.part],
       TH = tb && tabOf(tb.by);
-    if (total >= bs && TH && regRule(TH, "tightHold") && !(ST.cur.tight || {})[R.part]) {
-      (ST.cur.tight = ST.cur.tight || {})[R.part] = 1;
-      dmgTxt += " · Tight Hold: one more successful Escape needed";
+    // Tight Hold: one more successful Escape (Dedicated Warrior ~Restrain~: Three in all)
+    const thN = TH && regRule(TH, "tightHold") ? (regRule(TH, "dwUpgrades") ? 2 : 1) : 0;
+    if (total >= bs && thN && ((ST.cur.tight || {})[R.part] | 0) < thN) {
+      const n = ((ST.cur.tight = ST.cur.tight || {})[R.part] = ((ST.cur.tight || {})[R.part] | 0) + 1);
+      dmgTxt +=
+        " · Tight Hold: " + (thN - n + 1) + " more successful Escape" + (thN - n + 1 > 1 ? "s" : "") + " needed";
     } else if (total >= bs && simEscHit(ST, R.part)) {
       dmgTxt += " · " + ST.cur._simTxt;
       delete ST.cur._simTxt;

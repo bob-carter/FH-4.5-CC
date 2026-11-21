@@ -502,6 +502,23 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
       r.push(dwT(dw,([A,X])=>{ h.give(A,"My Turn Loser"); h.go(A); REGS["My Turn Loser"].prompts.turnLoser(); return A.cur.autoWin|0; }));
       return r; };
     return [[[5,30,5,1],[10,15,0,2]],[go(0),go(1)]]; });
+  // ---- Dedicated Warrior upgrade sweep, batch 4 (2026-11-21)
+  rule("dw.restrain","Dedicated Warrior: Death Grip ignores Broken; Tight Hold Three Successful Escape Rolls; Full Nelson / Mating Press with One Arm or Leg; Lift halves Escape Rolls; Takedown Flip inflicts BPD damage",()=>{ const go=dw=>{ const r=[];
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Death Grip"); A.status.push({name:"Broken",part:"Right Arm",turns:null}); A.manual={ATT:500}; X.manual={EVA:-500}; const L=h.roll(A,X,"ATT",{vsPart:"Main Body",part:"Right Arm"}); return (L[0]||{}).dmg; }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Tight Hold"); X.bound["Left Arm"]=true; X.boundBy={"Left Arm":{by:TAB_ID(A),name:"A"}}; X.boundStr={"Left Arm":5}; X.manual={ESC:500}; h.go(X); let n=0; for(let i=0;i<4&&X.bound["Left Arm"];i++){ X.cur.ap=9; X.roll.type="ESC"; X.roll.part="Left Arm"; doCombatRoll(); n++; } return n; }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Full Nelson / Mating Press"); X.bound["Left Arm"]=true; X.boundBy={"Left Arm":{by:TAB_ID(A),name:"A"}}; X.clothes=[]; h.go(A); return !!REGS["Full Nelson / Mating Press"].ability.use({t:TAB_ID(X)}); }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Lift"); X.bound["Left Arm"]=true; X.boundBy={"Left Arm":{by:TAB_ID(A),name:"A"}}; h.go(A); REGS["Lift"].ability.use({t:TAB_ID(X)}); const e=fxNamed(X,"Lifted"); return JSON.stringify((e||{}).mods||{}); }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Takedown Flip"); X.bound["Left Arm"]=true; X.boundBy={"Left Arm":{by:TAB_ID(A),name:"A"}}; X.hp["Main Body"]=50; h.go(A); REGS["Takedown Flip"].ability.use({t:TAB_ID(X)}); return X.hp["Main Body"]; }));
+      return r; };
+    return [[[1,2,false,"{}",50],[2,3,true,"{\"ESC/\":2}",48]],[go(0),go(1)]]; });
+  rule("dw.move","Dedicated Warrior: Charge! +10 Extra Physical Damage; Vacuum Jump! 0 AP; Trick Riding +20 Lewd and Grapple; Zoom! AP Tripled; Brutality Statuses in the Top Forty Percent",()=>{ const go=dw=>{ const r=[];
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Charge!"); placeIn(A,"new"); encNormalize(); ENC.rel[relKey(groupOf(A).id,groupOf(X).id)]="Far"; A.manual={ATT:500}; X.manual={EVA:-500}; const L=h.roll(A,X,"ATT",{vsPart:"Main Body",charge:true}); return (L[0]||{}).dmg; }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Vacuum Jump!"); h.go(A); return REGS["Vacuum Jump!"].ability.cost().AP|0; }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Trick Riding",{c:{"Riding a Carry!/Bridled ally (+10 LEW/GRA)":true}}); return compute(A).contrib.filter(x=>x.k==="GRA").reduce((a,x)=>a+x.v,0); }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Zoom!",{c:{"On the ground, no leg Bound/0 HP (AP ×2)":true}}); return compute(A).stats.AP; }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Blue Blood"); h.go(X); const out=physStatusLand({pstat:"Bleed",fromId:TAB_ID(A),pct:0.7,total:999,part:"Main Body"}); return /Bleed/.test(out)&&X.status.some(s=>s.name==="Bleed"); }));
+      return r; };
+    return [[[2,1,10,4,false],[12,0,20,6,true]],[go(0),go(1)]]; });
   // ---- items on the ground at Positions (2026-10-28)
   rule("pile.drop","A Dropped Item lies at its holder's Position: out of their inventory, in that group's pile",()=>{ const [A,X]=pair(); const w=eqIt(X,"Weapon User"); X.bound[w.slot]=true; h.go(X); commit(); const g=groupOf(X); return [[false,true,"Weapon User"],[X.items.includes(w),((ENC.piles||{})[g.id]||[]).some(x=>x.o===w),((ENC.piles[g.id]||[]).find(x=>x.o===w)||{}).owner===TAB_ID(X)?"Weapon User":"?"]]; });
   rule("pile.take","Anyone at that Position can Take it (1 AP in battle; free with Quick Retrieval and outside battle); it goes to their inventory",()=>{ const [A,X]=pair(); const w=eqIt(X,"Weapon User"); X.bound[w.slot]=true; h.go(X); commit(); h.go(A); const ap=A.cur.ap; ACT.pileTake({dataset:{id:w.id}}); const took=A.items.includes(w)&&!!w.eq, paid=ap-A.cur.ap;

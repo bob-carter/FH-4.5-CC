@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.58.0",
+  "version": "0.7.59.0",
   "changelog": [
+    {
+      "v": "0.7.59.0",
+      "date": "2026-11-21",
+      "notes": [
+        "Dedicated Warrior upgrades, batch 4: Death Grip ignores Broken, Tight Hold three Escapes, Full Nelson / Mating Press with one limb, Lift halves Escape, Takedown Flip BPD damage, Charge! +10 EPD, Vacuum Jump! 0 AP, Trick Riding +20, Zoom! AP x3, Blue Blood / Confused / Cracked / Cleave / Bulldozed land their Status in the top 40%."
+      ]
+    },
     {
       "v": "0.7.58.0",
       "date": "2026-11-21",

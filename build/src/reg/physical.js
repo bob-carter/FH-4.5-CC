@@ -270,6 +270,7 @@ REG("Block", {
 });
 REG("Blue Blood", {
   order: 20,
+  rules: { "brutal40:Bleed": 1 }, // Dedicated Warrior (~Brutality~): Bleed in the Top Forty Percent (effects.js physStatusLand)
   orders: { "always.turnStart": 20.01 },
   // Bleeding with an opponent who has it: −2 Mana and HP per turn
   always: {
@@ -456,6 +457,7 @@ REG("Charge!", {
 });
 REG("Cleave", {
   order: 20,
+  rules: { "brutal40:Severed": 1 }, // Dedicated Warrior (~Brutality~): Severed in the Top Forty Percent (effects.js physStatusLand)
   orders: { "always.statusAdded": 20.02 },
   // an opponent is Severed: on the Head, Defeated (every Head with Multi-Headed)
   always: {
@@ -696,6 +698,7 @@ REG("Concealed Surprise", {
 });
 REG("Confused", {
   order: 20,
+  rules: { "brutal40:Concussed": 1 }, // Dedicated Warrior (~Brutality~): Concussed in the Top Forty Percent (effects.js physStatusLand)
   orders: { "always.turnStart": 20.02 },
   // Concussed with an opponent who has it: d2, on a 2 they attack their own allies this turn
   always: {
@@ -744,6 +747,7 @@ REG("Coward", {
 });
 REG("Cracked", {
   order: 20,
+  rules: { "brutal40:Broken": 1 }, // Dedicated Warrior (~Brutality~): Broken in the Top Forty Percent (effects.js physStatusLand)
   orders: { "always.statusAdded": 20.01 },
   // an opponent is Broken: on the Main Body, every AP cost doubles
   always: {
@@ -1060,8 +1064,13 @@ REG("Full Nelson / Mating Press", {
   ability: {
     ui: () =>
       pickTab(
-        TABS.filter(t => t !== ST && Object.values(t.boundBy || {}).filter(b => b && b.by === TAB_ID(ST)).length >= 2),
-        "opponent with 2+ limbs Bound by you"
+        TABS.filter(
+          t =>
+            t !== ST &&
+            Object.values(t.boundBy || {}).filter(b => b && b.by === TAB_ID(ST)).length >=
+              (regRule(ST, "dwUpgrades") ? 1 : 2)
+        ),
+        regRule(ST, "dwUpgrades") ? "opponent with a limb Bound by you" : "opponent with 2+ limbs Bound by you"
       ),
     use: i => {
       const t = tabOf(i.t);
@@ -1069,8 +1078,10 @@ REG("Full Nelson / Mating Press", {
       const mine = Object.entries(t.boundBy || {})
           .filter(([l, b]) => b && b.by === TAB_ID(ST) && t.bound[l])
           .map(([l]) => l),
-        arms = mine.filter(l => /Arm/.test(l)).length >= 2,
-        legs = mine.filter(l => /Leg/.test(l)).length >= 2,
+        // Dedicated Warrior (~Restrain~): Only One Arm or Leg is required to fulfill either Condition
+        need = regRule(ST, "dwUpgrades") ? 1 : 2,
+        arms = mine.filter(l => /Arm/.test(l)).length >= need,
+        legs = mine.filter(l => /Leg/.test(l)).length >= need,
         ex = z => isExposed(t, z === "A" ? "Ass" : "Genitalia");
       // Full Nelson: both Arms Bound and the Ass Exposed; Mating Press: both Legs Bound and the Pussy Exposed
       const fn = arms && ex("A"),
@@ -1422,6 +1433,7 @@ REG("Lift", {
         src: tabName(ST),
         unique: 1,
         dis: ["EVA"],
+        mods: regRule(ST, "dwUpgrades") ? { "ESC/": 2 } : {}, // Dedicated Warrior (~Restrain~): All Escape Rolls are Halved while Active
         flags: { lifted: TAB_ID(ST) },
         note: "Held in the air by " + tabName(ST) + ": Evasion disabled until every bound body part is freed"
       });
@@ -2447,6 +2459,7 @@ REG("Swift Withdraw", {
 // Bulldozed: a Knock Down they inflict halves the target's AP for 2 turns (Takedown Flip applies it itself)
 REG("Bulldozed", {
   order: 20,
+  rules: { "brutal40:Knock Down": 1 }, // Dedicated Warrior (~Brutality~): Knock Down in the Top Forty Percent (effects.js physStatusLand)
   inflicted(A, o, T, L) {
     if (!L.includes("Knock Down") || fxNamed(T, "Bulldozed")) return;
     addEffect(T, { name: "Bulldozed", src: tabName(A), mods: { "AP/": 2 }, turns: 2, note: "AP halved for 2 turns" });
@@ -2474,6 +2487,14 @@ REG("Takedown Flip", {
           turns: STATUS["Knock Down"] && STATUS["Knock Down"].turns != null ? STATUS["Knock Down"].turns : null
         });
       let x = tabName(t) + " Knocked Down";
+      // Dedicated Warrior (~Restrain~): Inflict Physical Damage based on their BPD to the Main Body (or Head)
+      if (regRule(ST, "dwUpgrades")) {
+        const d = fl((C.stats.BPD | 0) * (C.pdFactor || 1)),
+          tC = computeFor(t),
+          part = i.part === "Head" && tC.parts.some(p => p.n === "Head") ? "Head" : "Main Body";
+        t.hp[part] = Math.max(0, tC.hpOf(part) - d);
+        x += ", " + part + " −" + d + " HP";
+      }
       if (hasName(ST, "Bulldozed")) {
         addEffect(t, {
           name: "Bulldozed",
@@ -2632,7 +2653,7 @@ REG("Vacuum Jump!", {
     });
   },
   ability: {
-    cost: { AP: 1 },
+    cost: () => (regRule(ST, "dwUpgrades") ? {} : { AP: 1 }), // Dedicated Warrior (~Movement~): 0 AP Cost
     toggle: () => !!fxNamed(ST, "Airborne (Vacuum Jump!)"),
     use: () => {
       const o = fxNamed(ST, "Airborne (Vacuum Jump!)");

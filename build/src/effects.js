@@ -621,7 +621,10 @@ function physStatusUI(k) {
 // str50: guaranteed at Strength 50 (Quick Strike)
 function physStatusLand(p) {
   const n = p.pstat;
-  if (!n || (!p.pstatG && !p.top && !p.str50 && !p.statusSure)) return "";
+  // Dedicated Warrior (~Brutality~): the attacker's Blue Blood / Confused / Cracked / Cleave / Bulldozed lands its Status in the Top 40%
+  const A0 = tabOf(p.fromId),
+    top40 = !!A0 && regRule(A0, "dwUpgrades") && regRule(A0, "brutal40:" + n) && (p.pct != null ? p.pct : 0) > 0.6;
+  if (!n || (!p.pstatG && !p.top && !top40 && !p.str50 && !p.statusSure)) return "";
   const str = p.str50 ? 50 : p.total | 0;
   const part = p.part || "Main Body",
     tC = computeFor(ST);
