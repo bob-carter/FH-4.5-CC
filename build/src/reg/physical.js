@@ -866,6 +866,19 @@ REG("Drag!", {
         t.hp["Main Body"] = Math.max(0, tC.hpOf("Main Body") - 10);
       }
       out.push(tabName(t) + " dragged along (10 damage)");
+      // Dedicated Warrior (~Movement~): 5 Damage to any Appendages Binding them
+      if (regRule(st, "dwUpgrades"))
+        Object.entries(st.boundBy || {})
+          .filter(([l, b]) => b && b.by === TAB_ID(t) && st.bound[l])
+          .forEach(([l, b]) => {
+            const tC = computeFor(t),
+              part =
+                (b.with && tC.parts.some(p => p.n === b.with) && b.with) ||
+                (tC.parts.find(p => /Arm/.test(p.n)) || {}).n ||
+                "Main Body";
+            t.hp[part] = Math.max(0, tC.hpOf(part) - 5);
+            out.push(tabName(t) + "'s " + part + " −5 (binding " + l + ")");
+          });
     });
     return out;
   }
@@ -884,7 +897,11 @@ REG("Dress Malfunction", {
 REG("Dressed For The Occasion", {
   ability: {
     ok: () => (inBattle() ? "Only during a Long Rest" : ""),
-    use: () => "Swap clothing in your inventory for new pieces now (Stunning Style Modifications allowed)"
+    // Dedicated Warrior (~Style~): New Clothing can be given One Additional Modification
+    use: () =>
+      "Swap clothing in your inventory for new pieces now (Stunning Style Modifications allowed" +
+      (regRule(ST, "dwUpgrades") ? ", one more Modification each" : "") +
+      ")"
   }
 });
 REG("Energy Conserver", {
@@ -2174,6 +2191,16 @@ REG("Sick Maneuvering", {
 });
 REG("Slam!", {
   order: 20,
+  // Dedicated Warrior (~Movement~): Failing the Second Roll will still Damage the Opponent they moved
+  missed(A, o, p, k, T) {
+    if (p.landBy !== "Slam!" || !regRule(A, "dwUpgrades")) return;
+    const m = tabOf(p.slamT);
+    if (!m) return;
+    const d = p.dmg | 0,
+      mC = computeFor(m);
+    m.hp["Main Body"] = Math.max(0, mC.hpOf("Main Body") - d);
+    return " · Slam!: " + tabName(m) + " still takes " + d + " (BPD)";
+  },
   ability: {
     name: "Slam! (smash)",
     ok: () => {
@@ -2622,10 +2649,12 @@ REG("Toss!", {
       const t2 = p.tossInto && tabOf(p.tossInto);
       let x = "";
       if (t2 && t2 !== ST) {
-        const h = fl(d / 2),
+        // Dedicated Warrior (~Movement~): Full Base Physical Damage inflicted on the Second Opponent
+        const full = A && regRule(A, "dwUpgrades"),
+          h = full ? d : fl(d / 2),
           t2C = computeFor(t2);
         t2.hp["Main Body"] = Math.max(0, t2C.hpOf("Main Body") - h);
-        x = " · " + tabName(t2) + " hit for " + h + " (half BPD)";
+        x = " · " + tabName(t2) + " hit for " + h + (full ? " (BPD)" : " (half BPD)");
       }
       return "Tossed Far · " + d + " damage (BPD) to the Main Body" + x;
     },

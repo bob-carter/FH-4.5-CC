@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.60.0",
+  "version": "0.7.61.0",
   "changelog": [
+    {
+      "v": "0.7.61.0",
+      "date": "2026-11-21",
+      "notes": [
+        "Dedicated Warrior upgrades, batch 6: Toss! full BPD to the second opponent, Slam! a failed second roll still damages the moved opponent, Drag! 5 damage to the appendages binding them, Dressed For The Occasion one more Modification."
+      ]
+    },
     {
       "v": "0.7.60.0",
       "date": "2026-11-21",

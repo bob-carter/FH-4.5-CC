@@ -533,6 +533,13 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
       r.push(dwT(dw,([A,X])=>{ h.give(A,"Alert"); A.manual={STR:-500}; h.go(A); ACT.endBattle(); h.go(A); window.__testRand=()=>0.99; const n0=(A.log||[]).length; PROMPT_FN.restRoll(10); return (A.log||[]).slice(0,4).some(e=>e.title==="Alert"); }));
       return r; };
     return [[[1,"0/3",false],[0,"0/2",true]],[go(0),go(1)]]; });
+  // ---- Dedicated Warrior upgrade sweep, batch 6 (2026-11-21)
+  rule("dw.move2","Dedicated Warrior: Toss! Full Base Physical Damage on the Second Opponent; Slam! a Failed Second Roll still Damages the Opponent they moved; Drag! 5 Damage to the Appendages Binding them",()=>{ const go=dw=>{ const r=[];
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Toss!"); const Y=h.mk("Second","Enemy","Both"); Y.hp["Main Body"]=50; h.go(X); SR["Toss!"].land({fromId:TAB_ID(A),from:"A",tossInto:TAB_ID(Y)}); return Y.hp["Main Body"]; }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Slam!"); X.hp["Main Body"]=50; const Y=h.mk("Second","Enemy","Both"); h.go(Y); const out=REGS["Slam!"].missed(A,null,{landBy:"Slam!",slamT:TAB_ID(X),dmg:2},"EVA",Y); return X.hp["Main Body"]; }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Drag!"); A.bound["Left Arm"]=true; A.boundBy={"Left Arm":{by:TAB_ID(X),name:"X"}}; X.bound["Right Arm"]=true; X.boundBy={"Right Arm":{by:TAB_ID(A),name:"A"}}; X.hp["Left Arm"]=20; const L=REGS["Drag!"].companions(A); return X.hp["Left Arm"]; }));
+      return r; };
+    return [[[49,50,20],[48,48,15]],[go(0),go(1)]]; });
   // ---- items on the ground at Positions (2026-10-28)
   rule("pile.drop","A Dropped Item lies at its holder's Position: out of their inventory, in that group's pile",()=>{ const [A,X]=pair(); const w=eqIt(X,"Weapon User"); X.bound[w.slot]=true; h.go(X); commit(); const g=groupOf(X); return [[false,true,"Weapon User"],[X.items.includes(w),((ENC.piles||{})[g.id]||[]).some(x=>x.o===w),((ENC.piles[g.id]||[]).find(x=>x.o===w)||{}).owner===TAB_ID(X)?"Weapon User":"?"]]; });
   rule("pile.take","Anyone at that Position can Take it (1 AP in battle; free with Quick Retrieval and outside battle); it goes to their inventory",()=>{ const [A,X]=pair(); const w=eqIt(X,"Weapon User"); X.bound[w.slot]=true; h.go(X); commit(); h.go(A); const ap=A.cur.ap; ACT.pileTake({dataset:{id:w.id}}); const took=A.items.includes(w)&&!!w.eq, paid=ap-A.cur.ap;

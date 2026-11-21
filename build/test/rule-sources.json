@@ -14439,5 +14439,19 @@
    "b": "Soul",
    "q": "Ignore Consequences without the need to make a Struggle Roll."
   }
+ ],
+ "dw.move2": [
+  {
+   "b": "Soul",
+   "q": "Full Base Physical Damage inflicted on the Second Opponent."
+  },
+  {
+   "b": "Soul",
+   "q": "Failing the Second Roll will still Damage the Opponent they moved."
+  },
+  {
+   "b": "Soul",
+   "q": "5 Damage to any Appendages Binding them each time they change Positions."
+  }
  ]
 }

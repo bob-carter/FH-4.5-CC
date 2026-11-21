@@ -1,9 +1,7 @@
-Full check: current v0.7.60.0 against HEAD (ba4ccb5)
+Full check: current v0.7.61.0 against HEAD (fbaf2fa)
 Goldens: 2431 / 2431 match
-Interactions: 25 / 26 match
-  body rules: setup state, sheets state log, bound state log, rolls state log, turn state log
-Tables: 1 differences (464 entries)
-  ABIL Energy Conserver: differs
-Rules: 520 / 520 pass
+Interactions: 26 / 26 match
+Tables: identical (464 entries)
+Rules: 521 / 521 pass
 Files: 71 / 71 pass
-FAILED in 141 s
+PASSED in 141 s
