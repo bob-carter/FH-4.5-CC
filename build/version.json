@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.48.0",
+  "version": "0.7.49.0",
   "changelog": [
+    {
+      "v": "0.7.49.0",
+      "date": "2026-11-21",
+      "notes": [
+        "Vibrators (the rulebook's Vibrators section, quoted by the user): switched on and at its Max Penetration Stage, an inserted Vibrator (Wand, Rabbit, Bullet, Egg, Payload) makes its wearer roll Sensitivity once every turn by itself; the Egg Vibrator counts from Stage 2 (user ruling; it can still be pushed to Stage 4). Switching a placed Vibrator on or off is a button on its row and costs 1 AP; switched off it does nothing (the Payload doesn't inject). The Vibrator Remote (1 AP) now toggles every Vibrator its holder placed (all on if any is off, else all off) instead of setting them off.",
+        "Delaying Penetration (Base Mechanics): a successful Struggle or Mana Barrier Roll against a Violate on a hole already Penetrated no longer cancels it: the Stage stays where it is, and the Sensitivity Roll is still made (only a successful Attack spares it). A failed Struggle advances it one Stage; no Struggle Roll at all, two Stages (before Stage 5)."
+      ]
+    },
     {
       "v": "0.7.48.0",
       "date": "2026-11-21",

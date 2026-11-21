@@ -361,6 +361,7 @@ const HOLD_ACT = {
     } else {
       p.doubleSens = 1;
       if (h && h in ST.pen) ST.pen[h] = Math.max(ST.pen[h] | 0, 4);
+      p.oneStage = 1; // answered with a Challenge: Accept adds the one Stage to 5 (not the two of no Struggle Roll)
       log("Challenge failed", "Violate " + t + " vs " + p.total + ": accept it for two Sensitivity Rolls and Stage 5");
     }
     commit();

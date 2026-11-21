@@ -1677,11 +1677,18 @@ const ENC_ACT = {
       const h = holeFor(p.zone);
       if (p.type === "VIO" && h && h in ST.pen && !p.noPen) {
         const lim = Math.min(ST.penMax ?? 6, /^Item:/.test(p.using || "") ? 5 : 9),
-          was = ST.pen[h] | 0;
-        ST.pen[h] = Math.min(lim, was + 1);
+          was = ST.pen[h] | 0,
+          noStr = was > 0 && was < 5 && !p.oneStage && !(p.done || []).includes("STR");
+        ST.pen[h] = Math.min(lim, was + (noStr ? 2 : 1));
         ST.penBy = ST.penBy || {};
         ST.penBy[h] = { by: p.fromId, name: p.from, with: p.using || "Cock" };
-        msg = h + " penetration Stage " + ST.pen[h] + (was >= lim ? " (held at the character's limit)" : "") + " · ";
+        msg =
+          h +
+          " penetration Stage " +
+          ST.pen[h] +
+          (noStr && ST.pen[h] > was + 1 ? " (no Struggle Roll: two Stages)" : "") +
+          (was >= lim ? " (held at the character's limit)" : "") +
+          " · ";
         {
           const AF = tabOf(p.fromId);
           if (
@@ -1763,7 +1770,7 @@ const ENC_ACT = {
       openSec(ST, "s8");
     }
     if (p.type === "VIO" && p.pe) msg += " · " + peLand(p);
-    if (p.type === "VIO" && p.peIn) {
+    if (p.type === "VIO" && p.peIn && !p.noPen) {
       const r = (ST.peApplied || []).find(q => q.id === p.peIn),
         h = holeFor(p.zone);
       if (r && h && h in ST.pen) {
@@ -1980,6 +1987,32 @@ const ENC_ACT = {
           need - p.res1 + " more successful Resistance Roll" + (need - p.res1 > 1 ? "s are" : " is") + " needed"
         );
         commit();
+        return;
+      }
+    }
+    // Delaying Penetration: a successful Struggle or Barrier against a Violate on a hole already Penetrated keeps the Stage where
+    // it is, but the Sensitivity Roll is still made (only a successful Attack spares it); the Violate is accepted with no advance
+    {
+      const hh = p.type === "VIO" && holeFor(p.zone);
+      if (win && hh && hh in ST.pen && (ST.pen[hh] | 0) > 0 && (k === "STR" || k === "BAR")) {
+        p.noPen = 1;
+        delete p.barFail;
+        log(
+          "Delayed " + p.from + "'s " + p.label,
+          RNAME[k] +
+            " " +
+            t +
+            " vs " +
+            p.total +
+            ": the " +
+            hh +
+            " Penetration doesn't advance; the Sensitivity Roll is still made"
+        );
+        tellAttacker(
+          p,
+          "Contested with " + RNAME[k] + " " + t + ": Penetration delayed (the Sensitivity Roll is still made)"
+        );
+        ENC_ACT.incAccept({ dataset: { id: p.id } });
         return;
       }
     }

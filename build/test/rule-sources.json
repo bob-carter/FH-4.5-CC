@@ -13999,5 +13999,45 @@
    "r": "Rapid Fire: 2 Rapid casts back to back for 1 AP, 3 when Boosted; AOE and Omni casts may use it (not only Single-Target); it also works with Energy Blast's Rapid mode.",
    "d": "2026-11-20"
   }
+ ],
+ "vio.strDelay": [
+  {
+   "b": "Base",
+   "q": "A Successful Roll will prevent Penetration from Advancing"
+  },
+  {
+   "b": "Base",
+   "q": "regardless of whether the Opponent makes a Successful Struggle or Barrier Roll, they will still need to make a Sensitivity Roll"
+  }
+ ],
+ "vio.advance": [
+  {
+   "b": "Base",
+   "q": "A Failure will make it advance One Stage. If no Struggle Roll is made, the Penetration advances Two Stages"
+  }
+ ],
+ "pe.vibeMax": [
+  {
+   "b": "Items",
+   "q": "Max Penetration Special: Will force Opponent to make One Sensitivity Roll Every Turn without the need for a Roll."
+  },
+  {
+   "b": "Items",
+   "q": "They must be Toggled On to use their Effect"
+  },
+  {
+   "r": "Egg Vibrator counts as being at Max Penetration from Stage 2, but can be pushed further to Stage 4.",
+   "d": "2026-11-21"
+  }
+ ],
+ "pe.vibeToggle": [
+  {
+   "b": "Items",
+   "q": "All Vibrators can be Toggled On or Off for 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "A fun little Remote that can be Paired with Any Vibrator to Toggle them On or Off"
+  }
  ]
 }

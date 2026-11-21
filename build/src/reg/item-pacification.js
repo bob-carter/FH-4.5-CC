@@ -52,6 +52,22 @@ function peRowUI(r, j) {
   return h;
 }
 const PE_ACT = {
+  // a placed vibrator's switch: 1 AP (with the Ability-cost automation on)
+  vibeToggle(el) {
+    const r = (ST.peApplied || [])[+el.dataset.j],
+      e = r && BYKEY[r.key];
+    if (!e || !VIBE[e.n]) return;
+    if (auto("abilityCost") && ST.cur.inBattle) {
+      if ((ST.cur.ap | 0) < 1) {
+        note("Toggling a Vibrator costs 1 AP.");
+        return;
+      }
+      ST.cur.ap -= 1;
+    }
+    r.off = !r.off;
+    log(e.n, "switched " + (r.off ? "off" : "on") + " (1 AP)");
+    commit();
+  },
   peAct(el) {
     const r = (ST.peApplied || [])[+el.dataset.j],
       e = r && BYKEY[r.key],
@@ -305,14 +321,17 @@ REG("Tentacle Gag", {
   }
 }); // its own Violate each turn, read as an Oral Sensitivity Roll; its Ejaculation is rule text
 
-// ---- Vibrators: placed ones are switched on (row toggle); the Vibrator Remote's holder sets off every one they placed;
-// the rings go off by themselves every turn. Held, the toys work on the Lewd / Violate Roll they're used with.
+// ---- Vibrators: placed ones start switched on; switching one on or off costs 1 AP (the row's button, the wearer's AP; the
+// Vibrator Remote's holder switches every one they placed for the Remote's 1 AP). Switched on, an inserted one at its Max
+// Penetration Stage (the Egg from Stage 2) makes its wearer roll Sensitivity once every turn by itself (the section's "Max
+// Penetration Special", user 2026-11-21), the rings every turn by their own text, a taped one once a turn (Tape). Held, the toys
+// work on the Lewd / Violate Roll they're used with.
 const VIBE = {
   "Wand Vibrator": { best: 1 },
   "Rabbit Vibrator": { best: 1, clitAt: 4 },
   "Clitoral Vibrator": { zone: "CT", mod: 20 },
   "Bullet Vibrator": {},
-  "Egg Vibrator": {},
+  "Egg Vibrator": { eqAt: 2 },
   "Payload Vibrator": {},
   "Nipple Ring Vibrator": { zone: "N", mod: 5, auto: 1 },
   "Clit Ring Vibrator": { zone: "CT", mod: 10, auto: 1 }
@@ -324,7 +343,18 @@ function vibeGo(w, r, name) {
   if (V.clitAt && (r.stage | 0) >= V.clitAt) t += " · " + sensAs(w, "CT", 0, name + " (clit)");
   return t;
 }
-const vibeUI = (st, r, j) => chk(`peApplied.${j}.off`, !!r.off, "switched off");
+// the row's switch: a button, 1 AP (the section's "Toggled On or Off for 1 AP")
+const vibeUI = (st, r, j) =>
+  `<span class="chip ${r.off ? "" : "pos"}">${r.off ? "Off" : "On"}</span><button class="sm" data-a="vibeToggle" data-j="${j}" title="Toggle it ${r.off ? "on" : "off"}: 1 AP">${r.off ? "Switch on" : "Switch off"} (1 AP)</button>`;
+// an inserted vibrator at its Max Penetration Stage (VIBE eqAt: earlier, the Egg's Stage 2)
+const vibeAtMax = (r, name) => (r.stage | 0) >= (VIBE[name].eqAt || peMeta(BYKEY[r.key]).maxStage || 4);
+// Max Penetration Special: one Sensitivity Roll every turn without a roll, while switched on (a taped one goes off through Tape)
+const vibeIns = name => ({
+  turnStart(w, r, by, notes) {
+    if (!r.off && !r.dis && !r.taped && vibeAtMax(r, name))
+      notes.push(name + " (Max Penetration): " + vibeGo(w, r, name));
+  }
+});
 const vibeAuto = name => ({
   turnStart(w, r, by, notes) {
     if (!r.off) notes.push(name + ": " + vibeGo(w, r, name));
@@ -349,6 +379,7 @@ const vibeHeld = (name, rolls) =>
 REG("Bullet Vibrator", {
   order: 5,
   peUI: vibeUI,
+  applied: vibeIns("Bullet Vibrator"),
   mods(st, o) {
     return [["VIO", 20, "Bullet Vibrator"]];
   }
@@ -360,6 +391,7 @@ REG("Clitoral Vibrator", { order: 5, heldZone: { type: "LEW", zone: "CT", sens: 
 REG("Egg Vibrator", {
   order: 5,
   peUI: vibeUI,
+  applied: vibeIns("Egg Vibrator"),
   mods(st, o) {
     return [["VIO", 10, "Egg Vibrator"]];
   }
@@ -369,31 +401,44 @@ REG("Payload Vibrator", {
   order: 5,
   peUI: vibeUI,
   applied: {
+    turnStart: vibeIns("Payload Vibrator").turnStart,
     orgasm(w, r) {
-      if ((r.inj | 0) >= 3) return;
+      if (r.off || (r.inj | 0) >= 3) return;
       r.inj = (r.inj | 0) + 1;
       return " · Payload Vibrator: Semen injected (" + r.inj + " of 3; apply its Balls Characteristic)";
     }
   }
 });
-REG("Rabbit Vibrator", { order: 5, peUI: vibeUI, landed: vibeHeld("Rabbit Vibrator", ["VIO"]) });
+REG("Rabbit Vibrator", {
+  order: 5,
+  peUI: vibeUI,
+  applied: vibeIns("Rabbit Vibrator"),
+  landed: vibeHeld("Rabbit Vibrator", ["VIO"])
+});
 REG("Vibrator Remote", {
   use: {
     cost: { AP: 1 },
     run(st) {
-      const out = [];
+      const L = [];
       TABS.forEach(T =>
         (T.peApplied || []).forEach(r => {
           const e = BYKEY[r.key];
-          if (!e || !VIBE[e.n] || r.off || r.dis || r.by !== TAB_ID(st)) return;
-          out.push(tabName(T) + " · " + e.n + ": " + vibeGo(T, r, e.n));
+          if (e && VIBE[e.n] && !r.dis && r.by === TAB_ID(st)) L.push([T, r, e]);
         })
       );
-      return out.length ? out.join(" · ") : "no vibrator you placed is switched on";
+      if (!L.length) return "no vibrator you placed";
+      const on = L.some(([, r]) => r.off);
+      L.forEach(([, r]) => (r.off = !on));
+      return "switched " + (on ? "on" : "off") + ": " + L.map(([T, , e]) => tabName(T) + "'s " + e.n).join(", ");
     }
   }
 });
-REG("Wand Vibrator", { order: 5, peUI: vibeUI, landed: vibeHeld("Wand Vibrator", ["LEW", "VIO"]) });
+REG("Wand Vibrator", {
+  order: 5,
+  peUI: vibeUI,
+  applied: vibeIns("Wand Vibrator"),
+  landed: vibeHeld("Wand Vibrator", ["LEW", "VIO"])
+});
 
 // ---- Restraints
 REG("Chastity Device", {
