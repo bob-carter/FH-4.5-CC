@@ -14403,5 +14403,41 @@
    "b": "Soul",
    "q": "Chance to Activate Bleed upped to Top Forty Percent of Dice."
   }
+ ],
+ "dw.perv": [
+  {
+   "b": "Soul",
+   "q": "Every Successful Violate Roll will allow them to perform Two Additional Violate Rolls for Zero Action on their Next Turn"
+  },
+  {
+   "b": "Soul",
+   "q": "Every Successful Lewd Roll will allow them to perform Two Additional Lewd Roll for Zero Action on their Next Turn."
+  },
+  {
+   "b": "Soul",
+   "q": "Opponents must make a Successful Resistance Roll against Double the Strength of the Original Roll."
+  },
+  {
+   "b": "Soul",
+   "q": "PP and Roll Modifier Values are Doubled."
+  },
+  {
+   "b": "Soul",
+   "q": "A Compromised Portion will require the Opponent to spend 2 AP to fix."
+  }
+ ],
+ "dw.tech3": [
+  {
+   "b": "Soul",
+   "q": "Toggling On or Off Cost 0 AP."
+  },
+  {
+   "b": "Soul",
+   "q": "Every 30 Medical Supplies will Equal 1 Weight."
+  },
+  {
+   "b": "Soul",
+   "q": "Ignore Consequences without the need to make a Struggle Roll."
+  }
  ]
 }

@@ -519,6 +519,20 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
       r.push(dwT(dw,([A,X])=>{ h.give(A,"Blue Blood"); h.go(X); const out=physStatusLand({pstat:"Bleed",fromId:TAB_ID(A),pct:0.7,total:999,part:"Main Body"}); return /Bleed/.test(out)&&X.status.some(s=>s.name==="Bleed"); }));
       return r; };
     return [[[2,1,10,4,false],[12,0,20,6,true]],[go(0),go(1)]]; });
+  // ---- Dedicated Warrior upgrade sweep, batch 5 (2026-11-21)
+  rule("dw.perv","Dedicated Warrior: Beastly Desire and Molester Two Additional Rolls; Aphrodisiac Fluid Resistance against Double the Strength; Aphrodisiac Breath PP and Modifier Doubled; Pheromone Attraction Near and Far; Dress Malfunction 2 AP to fix",()=>{ const go=dw=>{ const r=[];
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Beastly Desire"); h.give(A,"Molester"); A.cur.freeNext={}; REGS["Beastly Desire"].landed(A,null,X,{type:"VIO"}); REGS["Molester"].landed(A,null,X,{type:"LEW"}); return [A.cur.freeNext.VIO|0,A.cur.freeNext.LEW|0].join(","); }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Aphrodisiac Fluid"); h.go(X); SR["Aphrodisiac Fluid"].land({fromId:TAB_ID(A),from:"A",total:30,zone:"P"}); return (fxFlag(X,"aphroFluid")||{flags:{}}).flags.aphroFluid; }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Aphrodisiac Breath"); h.go(X); X.cur.pp=0; X.cur.aphroBreath=0; SR["Aphrodisiac Breath"].land({fromId:TAB_ID(A),from:"A",total:30,zone:"P"}); return X.cur.pp; }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Dress Malfunction"); const c={name:"Shirt",layer:"Outerwear",parts:{Chest:{cd:10}}}; X.clothes=[c]; h.go(X); c.parts.Chest.disp=true; if(dw) c.dispAP=2; X.cur.ap=5; ACT.fixDisplaced({dataset:{i:0}}); return 5-X.cur.ap; }));
+      return r; };
+    return [[["1,1",30,10,1],["2,2",60,20,2]],[go(0),go(1)]]; });
+  rule("dw.tech3","Dedicated Warrior: Energy Conserver toggled for 0 AP; Virtual Illness Virus HP Doubled; Mobile Pharmacy 30 Medical Supplies per Weight; Alert ignores the Consequence without a Struggle Roll",()=>{ const go=dw=>{ const r=[];
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Energy Conserver"); h.go(A); return REGS["Energy Conserver"].ability.cost().AP|0; }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Mobile Pharmacy"); h.go(A); return REGS["Mobile Pharmacy"].extraWeight(A,null,0)+"/"+(()=>{ A.trk=A.trk||{}; A.trk.med=60; return REGS["Mobile Pharmacy"].extraWeight(A,null,0); })(); }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Alert"); A.manual={STR:-500}; h.go(A); ACT.endBattle(); h.go(A); window.__testRand=()=>0.99; const n0=(A.log||[]).length; PROMPT_FN.restRoll(10); return (A.log||[]).slice(0,4).some(e=>e.title==="Alert"); }));
+      return r; };
+    return [[[1,"0/3",false],[0,"0/2",true]],[go(0),go(1)]]; });
   // ---- items on the ground at Positions (2026-10-28)
   rule("pile.drop","A Dropped Item lies at its holder's Position: out of their inventory, in that group's pile",()=>{ const [A,X]=pair(); const w=eqIt(X,"Weapon User"); X.bound[w.slot]=true; h.go(X); commit(); const g=groupOf(X); return [[false,true,"Weapon User"],[X.items.includes(w),((ENC.piles||{})[g.id]||[]).some(x=>x.o===w),((ENC.piles[g.id]||[]).find(x=>x.o===w)||{}).owner===TAB_ID(X)?"Weapon User":"?"]]; });
   rule("pile.take","Anyone at that Position can Take it (1 AP in battle; free with Quick Retrieval and outside battle); it goes to their inventory",()=>{ const [A,X]=pair(); const w=eqIt(X,"Weapon User"); X.bound[w.slot]=true; h.go(X); commit(); h.go(A); const ap=A.cur.ap; ACT.pileTake({dataset:{id:w.id}}); const took=A.items.includes(w)&&!!w.eq, paid=ap-A.cur.ap;

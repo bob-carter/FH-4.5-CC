@@ -557,8 +557,13 @@ const PROMPT_FN = {
   },
   restRoll(n) {
     const r = rnd(n);
-    if (n !== 4 && r > 4 && regRule(ST, "alert") && rollCheck(ST, "STR", 50, "Alert")) {
-      log("Alert", "Enemy Territory result " + r + " ignored (Struggle 50+)");
+    // Alert: a Struggle Roll of 50+ ignores the Consequence (Dedicated Warrior ~Survival~: no roll needed)
+    const alertDW = regRule(ST, "alert") && regRule(ST, "dwUpgrades");
+    if (n !== 4 && r > 4 && regRule(ST, "alert") && (alertDW || rollCheck(ST, "STR", 50, "Alert"))) {
+      log(
+        "Alert",
+        "Enemy Territory result " + r + " ignored (" + (alertDW ? "Dedicated Warrior" : "Struggle 50+") + ")"
+      );
       rest(0.25, "Short Rest (¼)");
       commit();
       return;

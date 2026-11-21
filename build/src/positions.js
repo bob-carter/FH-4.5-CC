@@ -291,7 +291,12 @@ async function moveTo(st, tg, to) {
   }
   {
     const ph = TABS.find(
-      t => t !== st && !isAlly(t, st) && rangeBetween(st, t) === "Near" && regRule(t, "pheromoneAttraction")
+      t =>
+        t !== st &&
+        !isAlly(t, st) &&
+        regRule(t, "pheromoneAttraction") &&
+        // Dedicated Warrior (~Perversion~): Affects Both Near and Far Opponents
+        (rangeBetween(st, t) === "Near" || (rangeBetween(st, t) === "Far" && regRule(t, "dwUpgrades")))
     );
     if (ph && !resCheck(st, 50, "Pheromone Attraction")) {
       specialChance(st, "Vulnerable", "Pheromone Attraction");

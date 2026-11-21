@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.59.0",
+  "version": "0.7.60.0",
   "changelog": [
+    {
+      "v": "0.7.60.0",
+      "date": "2026-11-21",
+      "notes": [
+        "Dedicated Warrior upgrades, batch 5: Beastly Desire / Molester two free rolls, Wrongful Insertion 2 Weight, Aphrodisiac Fluid double strength, Aphrodisiac Breath doubled, Pheromone Attraction Near and Far, Dress Malfunction 2 AP to fix, Energy Conserver 0 AP, Virtual Illness virus HP x2, Polymorphic Resistance 70, Code Swap two Traits, Mobile Pharmacy 30 per Weight, Alert without a Struggle Roll."
+      ]
+    },
     {
       "v": "0.7.59.0",
       "date": "2026-11-21",

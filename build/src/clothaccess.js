@@ -225,6 +225,9 @@ function clothAccept(p) {
     if (c.layer === "Armor") return "Armor can't be displaced";
     const P = k.whole ? accessibleParts(ST, c) : [k.part];
     P.forEach(pp => (c.parts[pp].disp = true));
+    // Dedicated Warrior (~Perversion~): the Opponent must spend 2 AP to fix it
+    const A = tabOf(p.fromId);
+    if (A && regRule(A, "dwUpgrades")) c.dispAP = 2;
     return c.name + " displaced (" + P.join(", ") + ")";
   }
   HIT_FROM = p;
@@ -247,10 +250,12 @@ const CLOTHAIM_ACT = {
   fixDisplaced(el) {
     const c = ST.clothes[+el.dataset.i];
     if (!c) return;
+    const ap = c.dispAP || 1;
     c.displaced = false;
+    delete c.dispAP;
     for (const p in c.parts) delete c.parts[p].disp;
-    if (ST.cur.ap > 0) ST.cur.ap--;
-    log("Clothing fixed", c.name + " put back in place · −1 AP");
+    ST.cur.ap = Math.max(0, (ST.cur.ap | 0) - ap);
+    log("Clothing fixed", c.name + " put back in place · −" + ap + " AP");
     commit();
   }
 };

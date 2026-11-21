@@ -456,7 +456,8 @@ function renderS2() {
     .concat(
       regRule(ST, "itemViolate") && R.type === "VIO"
         ? ST.items
-            .filter(o => BYKEY[o.key] && itemProps(BYKEY[o.key], o).w <= 1)
+            // Wrongful Insertion: Weight 1 or lighter (Dedicated Warrior ~Perversion~: up to 2 Weight)
+            .filter(o => BYKEY[o.key] && itemProps(BYKEY[o.key], o).w <= (regRule(ST, "dwUpgrades") ? 2 : 1))
             .map(o => ["Item: " + itemName(o), "Item: " + itemName(o)])
         : []
     )

@@ -37,8 +37,8 @@
  {
   "id": "safe.enc",
   "rule": "An encounter file's groups keep only its own characters, and distances only between its own groups",
-  "expect": "[[\"c7eobhc\"],[\"gx|gy\"],true]",
-  "got": "[[\"c7eobhc\"],[\"gx|gy\"],true]",
+  "expect": "[[\"uw9rmvc\"],[\"gx|gy\"],true]",
+  "got": "[[\"uw9rmvc\"],[\"gx|gy\"],true]",
   "pass": true
  },
  {
@@ -72,8 +72,8 @@
  {
   "id": "text.import",
   "rule": "Import… / Paste a sheet read a Text Sheet into the Compendium and a new tab, keeping its UID",
-  "expect": "[true,\"kazzjik\",\"Quick Strike\"]",
-  "got": "[true,\"kazzjik\",\"Quick Strike\"]",
+  "expect": "[true,\"13j15a1\",\"Quick Strike\"]",
+  "got": "[true,\"13j15a1\",\"Quick Strike\"]",
   "pass": true
  },
  {
@@ -93,8 +93,8 @@
  {
   "id": "card.cover",
   "rule": "A card with no picture: a PNG of the Text Sheet (900 px wide) with the character's .json inside, read back the same",
-  "expect": "[true,900,\"icst4rz\",\"# Fallen Heroine 4.5 Simulator · character sheet · v0.7.59.0\\n# Lines and text after \\\"#\\\" are notes only; Import ignores them.\\n\\n[Identity]\\nName: Card\\nType: Heroine\\nGenitals: Pussy\\nUID: icst4rz                                # keeps this the same character when imported again\\n\\n[Level]\\nLevel: 1                                    # EP needed for the next: 100\\nEP: 0\\n\\n[Status]                                    # current/max\\nHP: Head 20/20, Main Body 100/100, Left Arm 20/20, Right Arm 20/20, Left Leg 20/20, Right Leg 20/20  # total 200/200\\nMM: 1000/1000                               # MR +20 per post\\nSP: 20/20\\nAP: 2/2\\nPP: 0                                       # Sensitivity d10\\nCorruption: 0 added, 0 spent                # Corruption -20 (Blessed)\\n\\n# Rolls: ATT +0 d100 · GRA +0 d100 · LEW +0 d10 · CUR +0 d10 · VIO +0 d10\\n#        EVA +0 d100 · ESC +0 d100 · STR +0 d100 · RES +0 d100\\n# Damage: BPD 2 · EPD 0 · Weight 0 / 1\\n\\n[Characteristics]\\n\\n[Traits]                                    # TP 1 / 2\\n- Quick Strike                              # Physical · Technique\\n\\n[Items]                                     # Weight 0 / 1\\n\\n[Clothing]                                  # Max Total CD 0\\n\\n[Penetration]\\nOral 0, Ass 0, Pussy 0, Cock 0, Nipples 0\\n\\n[Text]\\n\"]",
-  "got": "[true,900,\"icst4rz\",\"# Fallen Heroine 4.5 Simulator · character sheet · v0.7.59.0\\n# Lines and text after \\\"#\\\" are notes only; Import ignores them.\\n\\n[Identity]\\nName: Card\\nType: Heroine\\nGenitals: Pussy\\nUID: icst4rz                                # keeps this the same character when imported again\\n\\n[Level]\\nLevel: 1                                    # EP needed for the next: 100\\nEP: 0\\n\\n[Status]                                    # current/max\\nHP: Head 20/20, Main Body 100/100, Left Arm 20/20, Right Arm 20/20, Left Leg 20/20, Right Leg 20/20  # total 200/200\\nMM: 1000/1000                               # MR +20 per post\\nSP: 20/20\\nAP: 2/2\\nPP: 0                                       # Sensitivity d10\\nCorruption: 0 added, 0 spent                # Corruption -20 (Blessed)\\n\\n# Rolls: ATT +0 d100 · GRA +0 d100 · LEW +0 d10 · CUR +0 d10 · VIO +0 d10\\n#        EVA +0 d100 · ESC +0 d100 · STR +0 d100 · RES +0 d100\\n# Damage: BPD 2 · EPD 0 · Weight 0 / 1\\n\\n[Characteristics]\\n\\n[Traits]                                    # TP 1 / 2\\n- Quick Strike                              # Physical · Technique\\n\\n[Items]                                     # Weight 0 / 1\\n\\n[Clothing]                                  # Max Total CD 0\\n\\n[Penetration]\\nOral 0, Ass 0, Pussy 0, Cock 0, Nipples 0\\n\\n[Text]\\n\"]",
+  "expect": "[true,900,\"wol63i1\",\"# Fallen Heroine 4.5 Simulator · character sheet · v0.7.60.0\\n# Lines and text after \\\"#\\\" are notes only; Import ignores them.\\n\\n[Identity]\\nName: Card\\nType: Heroine\\nGenitals: Pussy\\nUID: wol63i1                                # keeps this the same character when imported again\\n\\n[Level]\\nLevel: 1                                    # EP needed for the next: 100\\nEP: 0\\n\\n[Status]                                    # current/max\\nHP: Head 20/20, Main Body 100/100, Left Arm 20/20, Right Arm 20/20, Left Leg 20/20, Right Leg 20/20  # total 200/200\\nMM: 1000/1000                               # MR +20 per post\\nSP: 20/20\\nAP: 2/2\\nPP: 0                                       # Sensitivity d10\\nCorruption: 0 added, 0 spent                # Corruption -20 (Blessed)\\n\\n# Rolls: ATT +0 d100 · GRA +0 d100 · LEW +0 d10 · CUR +0 d10 · VIO +0 d10\\n#        EVA +0 d100 · ESC +0 d100 · STR +0 d100 · RES +0 d100\\n# Damage: BPD 2 · EPD 0 · Weight 0 / 1\\n\\n[Characteristics]\\n\\n[Traits]                                    # TP 1 / 2\\n- Quick Strike                              # Physical · Technique\\n\\n[Items]                                     # Weight 0 / 1\\n\\n[Clothing]                                  # Max Total CD 0\\n\\n[Penetration]\\nOral 0, Ass 0, Pussy 0, Cock 0, Nipples 0\\n\\n[Text]\\n\"]",
+  "got": "[true,900,\"wol63i1\",\"# Fallen Heroine 4.5 Simulator · character sheet · v0.7.60.0\\n# Lines and text after \\\"#\\\" are notes only; Import ignores them.\\n\\n[Identity]\\nName: Card\\nType: Heroine\\nGenitals: Pussy\\nUID: wol63i1                                # keeps this the same character when imported again\\n\\n[Level]\\nLevel: 1                                    # EP needed for the next: 100\\nEP: 0\\n\\n[Status]                                    # current/max\\nHP: Head 20/20, Main Body 100/100, Left Arm 20/20, Right Arm 20/20, Left Leg 20/20, Right Leg 20/20  # total 200/200\\nMM: 1000/1000                               # MR +20 per post\\nSP: 20/20\\nAP: 2/2\\nPP: 0                                       # Sensitivity d10\\nCorruption: 0 added, 0 spent                # Corruption -20 (Blessed)\\n\\n# Rolls: ATT +0 d100 · GRA +0 d100 · LEW +0 d10 · CUR +0 d10 · VIO +0 d10\\n#        EVA +0 d100 · ESC +0 d100 · STR +0 d100 · RES +0 d100\\n# Damage: BPD 2 · EPD 0 · Weight 0 / 1\\n\\n[Characteristics]\\n\\n[Traits]                                    # TP 1 / 2\\n- Quick Strike                              # Physical · Technique\\n\\n[Items]                                     # Weight 0 / 1\\n\\n[Clothing]                                  # Max Total CD 0\\n\\n[Penetration]\\nOral 0, Ass 0, Pussy 0, Cock 0, Nipples 0\\n\\n[Text]\\n\"]",
   "pass": true
  },
  {
@@ -240,8 +240,8 @@
  {
   "id": "sync.form",
   "rule": "A transformation comes across: the state names the active State only (no stored build) and the receiving sheet switches to it, keeping the other State stored",
-  "expect": "[[\"base\",[\"Bralette\",\"Hipster Panties\",\"Sweater\",\"Skinny Pants\"],true,true],\"72dy40q\",true,true,\"{\\\"active\\\":\\\"72dy40q\\\",\\\"name\\\":\\\"Magical Girl\\\"}\"]",
-  "got": "[[\"base\",[\"Bralette\",\"Hipster Panties\",\"Sweater\",\"Skinny Pants\"],true,true],\"72dy40q\",true,true,\"{\\\"active\\\":\\\"72dy40q\\\",\\\"name\\\":\\\"Magical Girl\\\"}\"]",
+  "expect": "[[\"base\",[\"Bralette\",\"Hipster Panties\",\"Sweater\",\"Skinny Pants\"],true,true],\"6be93h2\",true,true,\"{\\\"active\\\":\\\"6be93h2\\\",\\\"name\\\":\\\"Magical Girl\\\"}\"]",
+  "got": "[[\"base\",[\"Bralette\",\"Hipster Panties\",\"Sweater\",\"Skinny Pants\"],true,true],\"6be93h2\",true,true,\"{\\\"active\\\":\\\"6be93h2\\\",\\\"name\\\":\\\"Magical Girl\\\"}\"]",
   "pass": true
  },
  {
@@ -260,7 +260,7 @@
  },
  {
   "id": "sync.size",
-  "rule": "The sample encounter (nine characters) at full strength has a code that fits one 2,000-character chat message (654)",
+  "rule": "The sample encounter (nine characters) at full strength has a code that fits one 2,000-character chat message (651)",
   "expect": "true",
   "got": "true",
   "pass": true
@@ -296,8 +296,8 @@
  {
   "id": "roll.deliver",
   "rule": "A roll comes across with its id, on a Controlled character too (whose own state is kept), ready to answer and marked as delivered",
-  "expect": "[33,\"s9urfcx\",1,1,true,\"5r0z1iu\"]",
-  "got": "[33,\"s9urfcx\",1,1,true,\"5r0z1iu\"]",
+  "expect": "[33,\"qugounu\",1,1,true,\"xgtxn5y\"]",
+  "got": "[33,\"qugounu\",1,1,true,\"xgtxn5y\"]",
   "pass": true
  },
  {
@@ -324,15 +324,15 @@
  {
   "id": "roll.redirect",
   "rule": "The same roll on a different character (a Protector redirect) still arrives",
-  "expect": "\"m07ruv5\"",
-  "got": "\"m07ruv5\"",
+  "expect": "\"i98bin5\"",
+  "got": "\"i98bin5\"",
   "pass": true
  },
  {
   "id": "roll.order",
   "rule": "Rolls and prompts across characters come in the order they happened",
-  "expect": "[\"opo9q8q\",\"qv93lvy\",\"uyeqcoa\",\"pr1\"]",
-  "got": "[\"opo9q8q\",\"qv93lvy\",\"uyeqcoa\",\"pr1\"]",
+  "expect": "[\"1q42yzq\",\"kz7zo4s\",\"3tcnasu\",\"pr1\"]",
+  "got": "[\"1q42yzq\",\"kz7zo4s\",\"3tcnasu\",\"pr1\"]",
   "pass": true
  },
  {

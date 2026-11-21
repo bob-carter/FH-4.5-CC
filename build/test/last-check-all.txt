@@ -1,9 +1,9 @@
-Full check: current v0.7.59.0 against HEAD (057e7c1)
+Full check: current v0.7.60.0 against HEAD (ba4ccb5)
 Goldens: 2431 / 2431 match
-Interactions: 26 / 26 match
-Tables: 2 differences (464 entries)
-  ABIL Vacuum Jump!: differs
-  ABIL Full Nelson / Mating Press: differs
-Rules: 518 / 518 pass
+Interactions: 25 / 26 match
+  body rules: setup state, sheets state log, bound state log, rolls state log, turn state log
+Tables: 1 differences (464 entries)
+  ABIL Energy Conserver: differs
+Rules: 520 / 520 pass
 Files: 71 / 71 pass
-FAILED in 143 s
+FAILED in 141 s

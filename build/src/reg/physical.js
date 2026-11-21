@@ -98,8 +98,9 @@ REG("Aphrodisiac Breath", {
     land: p => {
       const n = Math.min(4, (ST.cur.aphroBreath | 0) + 1);
       ST.cur.aphroBreath = n;
-      const pp = 10 * n,
-        sb = 5 * n;
+      const bx = tabOf(p.fromId) && regRule(tabOf(p.fromId), "dwUpgrades") ? 2 : 1; // Dedicated Warrior (~Perversion~): Doubled
+      const pp = 10 * n * bx,
+        sb = 5 * n * bx;
       ST.cur.pp = Math.min(C.ppMax, ST.cur.pp + pp);
       addEffect(ST, {
         name: "Aphrodisiac Breath",
@@ -135,7 +136,8 @@ REG("Aphrodisiac Fluid", {
         name: "Aphrodisiac Fluid",
         src: p.from,
         unique: 1,
-        flags: { aphroFluid: p.total },
+        // Dedicated Warrior (~Perversion~): a Resistance Roll against Double the Strength of the Original Roll
+        flags: { aphroFluid: (p.total | 0) * (tabOf(p.fromId) && regRule(tabOf(p.fromId), "dwUpgrades") ? 2 : 1) },
         note:
           "Every Offensive / Reactionary Roll and Neutral Action forces a Non-Erotic Sensitivity Roll (−10) until a Resistance Roll of " +
           p.total +
@@ -189,7 +191,11 @@ REG("Beastly Desire", {
   order: 5,
   orders: { landed: 5.07 },
   landed(A, o, T, p) {
-    if (!p.freeRoll && p.type === "VIO") return freeNext(A, "VIO", "Beastly Desire");
+    // Dedicated Warrior (~Perversion~): Two Additional Violate Rolls for Zero Action on their Next Turn
+    if (!p.freeRoll && p.type === "VIO") {
+      if (regRule(A, "dwUpgrades")) freeNext(A, "VIO", "Beastly Desire");
+      return freeNext(A, "VIO", "Beastly Desire");
+    }
   }
 });
 REG("Blacksmith", {
@@ -496,7 +502,11 @@ REG("Clit Play", {
 REG("Code Swap", {
   ability: {
     ok: () => (inBattle() && !hasName(ST, "Technokinesis") ? "Only on a Rest" : ""),
-    use: () => "Swap one Trait on your Tech now (edit the Cybernetics / Frame / item)"
+    // Dedicated Warrior (~Tech Savvy~): Can Swap out Two Traits
+    use: () =>
+      "Swap " +
+      (regRule(ST, "dwUpgrades") ? "two Traits" : "one Trait") +
+      " on your Tech now (edit the Cybernetics / Frame / item)"
   }
 });
 REG("Combat Pragmatist", {
@@ -879,7 +889,7 @@ REG("Dressed For The Occasion", {
 });
 REG("Energy Conserver", {
   ability: {
-    cost: { AP: 1 },
+    cost: () => (regRule(ST, "dwUpgrades") ? {} : { AP: 1 }), // Dedicated Warrior (~Tech Savvy~): Toggling On or Off Cost 0 AP
     toggle: () => !!fxNamed(ST, "Energy Conserver"),
     use: () => {
       const o = fxNamed(ST, "Energy Conserver");
@@ -1452,14 +1462,18 @@ REG("Mobile Pharmacy", {
   order: 5,
   // Medical Supplies weigh 1 per 20
   extraWeight(st, o, w) {
-    return w + fl(((st.trk || {}).med | 0) / 20);
+    return w + fl(((st.trk || {}).med | 0) / (regRule(st, "dwUpgrades") ? 30 : 20)); // Dedicated Warrior (~Survival~): every 30
   }
 });
 REG("Molester", {
   order: 5,
   orders: { landed: 5.08 },
   landed(A, o, T, p) {
-    if (!p.freeRoll && p.type === "LEW") return freeNext(A, "LEW", "Molester");
+    // Dedicated Warrior (~Perversion~): Two Additional Lewd Rolls for Zero Action on their Next Turn
+    if (!p.freeRoll && p.type === "LEW") {
+      if (regRule(A, "dwUpgrades")) freeNext(A, "LEW", "Molester");
+      return freeNext(A, "LEW", "Molester");
+    }
   }
 });
 // what an item held in the Mouth blocks besides voice actions (voiceBlock): these Spells and actions
@@ -2680,7 +2694,7 @@ REG("Virtual Illness", {
       const v = st.temps.find(e => e.flags && e.flags.virus && e.flags.hidden);
       if (!v) return;
       const r = rollTotal(st, "RES").total;
-      if (r >= 50) {
+      if (r >= (v.flags.findRes || 50)) {
         delete v.flags.hidden;
         notes.push("Polymorphic virus found (Resistance " + r + ")");
       } else notes.push("Polymorphic virus still hidden (Resistance " + r + ")");
@@ -2735,28 +2749,30 @@ REG("Virtual Illness", {
         mo.tier = 0;
         mechSync(t, mo);
       }
+      // Dedicated Warrior (~Tech Savvy~): Virus HP is Doubled; Polymorphic needs a Resistance Roll of 70 or Higher
+      const vhp = ap * 20 * (regRule(ST, "dwUpgrades") ? 2 : 1);
       addEffect(t, {
         name: "Virus" + (i.k ? ": " + i.k : ""),
         src: tabName(ST),
-        hp: ap * 20,
+        hp: vhp,
         mods: vm,
         flags: Object.assign(
           { virus: 1 },
           vf,
           i.k === "Multipartite" ? { multipartite: 1 } : {},
-          i.k === "Polymorphic" ? { hidden: 1 } : {}
+          i.k === "Polymorphic" ? { hidden: 1, findRes: regRule(ST, "dwUpgrades") ? 70 : 50 } : {}
         ),
         age: 0,
         note:
           (VIRUS[tech] || "") +
           " · Virus HP " +
-          ap * 20 +
+          vhp +
           " (Anti-Virus attacks: no roll; AP, Mana and damage as the infected character's own)" +
-          (i.k === "Polymorphic" ? " · hidden until Resistance 50+" : "") +
+          (i.k === "Polymorphic" ? " · hidden until Resistance " + (regRule(ST, "dwUpgrades") ? 70 : 50) + "+" : "") +
           (i.k === "Multipartite" ? " · 5 True Damage per turn" : "") +
           (i.k === "Companion" ? " · +5 to Gremlin per turn" : "")
       });
-      return tabName(t) + " infected (" + tech + ", " + ap * 20 + " HP)";
+      return tabName(t) + " infected (" + tech + ", " + vhp + " HP)";
     }
   }
 });
