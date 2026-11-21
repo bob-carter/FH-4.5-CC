@@ -2918,6 +2918,7 @@ All Attacks that Target their Wings will suffer a -10 Attack Penalty. However, W
 Immunity to the following while Airborne:
 
 - Knock Down
+- PRISON
 - Shinobi No Jutsu: Traps
 - Rune Trap
 - Sticky Goop: Gooey Trap

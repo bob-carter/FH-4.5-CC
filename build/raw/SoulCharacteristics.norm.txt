@@ -14,6 +14,7 @@ Idios Kosmos
 - Magic Resistant
 - Magic Null
 - Mundane
+- Spellbound
 - Extra Extraordinary
 - Miasma Immunity
 - Perfect Miasma Control
@@ -301,6 +302,8 @@ Overcharged | Extra Damage if the number Rolled is within the Top Forty Percent.
 
 Lock On | AOE Spells can be made guaranteed for Double the Mana.
 
+Spell Magnet | Dispelled upon Two Spells.
+
 Double Cast | Two Additional Combat Spells for Zero Action on their Next Turn.
 
 Boom Expert | AOE Spell Cost is Halved (Rounded Down).
@@ -400,7 +403,7 @@ Does not give immunity to Energy Blast, Unseen Hand (Attack Only), or Anima. Inc
 ~~~~
 Magic Null
 
-No Magic can touch them. All Spells harmlessly disperse into nothingness upon contact. Mana Barrier, Chastity Barrier, Items from Armory Creation or White Armory, and Phantom Armor are ignored as if they don’t exist. Whether it be friend or foe, Any Spells or Magic Targeting them will be nullified.
+No Magic can touch them. All Spells and Supernatural Item Effects harmlessly disperse into nothingness upon contact. Mana Barrier, Chastity Barrier, Items from Armory Creation or White Armory, and Phantom Armor are ignored as if they don’t exist. Whether it be friend or foe, Any Spells or Magic Targeting them will be nullified.
 
 Their nullification of the supernatural even affects their own ability to use Magic of any kind, including Magic Cast from Items. All Combat Spells and Magic Traits are Disabled.
 
@@ -418,6 +421,7 @@ Does not give immunity to Energy Blast, Unseen Hand (Attack Only), or Anima. Inc
 - Talisman User
 - Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation
 - Magic Devour
+- Supernatural Items
 
 ~~~~
 Mundane
@@ -431,6 +435,25 @@ MM ÷ 25 = Resistance Roll Bonus (Rounded Down)
 MR ÷ 5 = Resistance Roll Bonus (Rounded Down
 
 Incompatible with Extra Extraordinary. Bonuses gained are not affected by Contrarian or Double Down.
+
+~~~~
+Spellbound
+
+They are truly beloved by Spells to an obsessive degree. All Spells Cast Near Them or Targeting Near Characters will be Redirected to them instead. This includes even Spells that they themselves have Cast.
+
+Sustained Spells will not be Redirected if they had been originally Cast outside the influence of a Spellbound Character.
+
+Effect On AOE & Omni Spells
+
+AOE and Omni Spells will exclusively Target the Character.
+
+Any Spells that Inflict SD, Affect Stats, or Directly Change Roll Modifiers will be forcibly concentrated to that Single Character or Item, multiplying the effect based on the Number of Targets.
+
+(SD / Stat / Roll Modifier) x Number of Targets
+
+Attraction Limitations
+
+If Multiple Characters within a Group has Spellbound, the Caster can decide who to Target. Spell Magnet and SUCC, however, will always take precedence.
 
 ~~~~
 Extra Extraordinary
@@ -3453,6 +3476,10 @@ Only a Limited Number of Minions can be Created and Stored. This is Determined b
 Minion Stats & Rolls
 
 The Stats of Any Minion is Determined by what the Creator is willing to Spend. The exception is PP.
+
+Minon Stat
+
+Stat Spent From Creator
 
 +1 TP | +1 HP | +1 MM
 

@@ -1230,7 +1230,7 @@ window.FILES_CHECK = async () => {
   }));
   await try_("rx.skip", "", async () => {
     const { F, H } = rp();
-    const q = shoot(F, H, "CUR");
+    const q = shoot(F, H, "ATT"); // Evasion → Barrier (a Curse is Resistance only since the Doc of 2026-11-21)
     q.total = 999;
     ST = H;
     H.traits.length = 0;

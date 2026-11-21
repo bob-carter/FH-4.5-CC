@@ -1035,7 +1035,10 @@ REG("White Projectile", {
 // once per opponent each turn, and immunity to ground effects
 const wingsUp = st => {
   const o = recOf(st, "Wondrous Wings");
-  return !!o && !grounded(st) && !(o.c || {})["Wings broken (−20 EVA)"] && !(st.hp && st.hp.Wings <= 0);
+  // the Wings are disabled once they take any damage (Non-Human Parts: "Consequence From Taking Any Damage", Doc of 2026-11-21)
+  const wHP = st.hp && st.hp.Wings,
+    wMax = (st.hpMax && st.hpMax.Wings) ?? 1;
+  return !!o && !grounded(st) && !(o.c || {})["Wings broken (−20 EVA)"] && !(wHP != null && wHP < wMax);
 };
 const wingEva = p => {
   const m = (ST.cur.wingEva = ST.cur.wingEva || {});
@@ -1072,7 +1075,15 @@ REG("Wondrous Wings", {
   immuneTest(st, o, n, b) {
     return (
       wingsUp(st) &&
-      ["Knock Down", "Shinobi No Jutsu", "Rune Trap", "Sticky Goop", "Devious Trap", "Earthquake"].includes(b)
+      [
+        "Knock Down",
+        "Shinobi No Jutsu",
+        "Rune Trap",
+        "Sticky Goop",
+        "Devious Trap",
+        "Earthquake",
+        "P.R.I.S.O.N"
+      ].includes(b)
     );
   },
   trapImmune(st) {

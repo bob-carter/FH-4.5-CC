@@ -86,6 +86,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Ruling |
 |---|---|
+| Default HP: Extra Parts | The Doc of 2026-11-21 drops the extra parts' own default HP ("must be distributed at least 1 HP from their Max Total"): they start at 1 HP. 2026-11-21. |
 | Dedicated Warrior: Too Cool For You | "Can bypass Immunities": the True Damage bypasses every immunity except C.O.N.D.O.M.S. 2026-11-21. |
 | Dedicated Warrior: Trick Shot | "-10 Attack when using a Trick Shot": the −10 applies to the attacker's roll. 2026-11-21. |
 | Dedicated Warrior: Follow! | "One Extra Action": one extra action (+1 AP) each time they follow someone. 2026-11-21. |

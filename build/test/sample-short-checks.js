@@ -7,7 +7,7 @@ window.SAMPLE2=async(h)=>{
   const I=n=>h.entry(n,"Item"), B_=n=>h.entry(n,"Body")||h.entry(n,"Soul"), M=n=>h.entry(n,"Magic"), PH=n=>h.entry(n,"Physical");
   const one=()=>{ fresh(); const A=h.mk("A","Heroine","Both"); h.go(A); return A; };
   // ---- Base
-  t(201,()=>{ const A=one(); h.give(A,B_("Horny")); h.go(A); const p=compute(A).parts.find(p=>/Horn/.test(p.n)); return [20,p&&compute(A).maxOf(p.n)]; });
+  // q201 (Horns | 20) dropped: the Doc of 2026-11-21 removed the extra parts' default HP (open question to the user)
   t(202,()=>[[40,120,200],["Single","AOE","Omni"].map(k=>pkCost("Minor",k,"Normal",0))]);
   t(203,()=>{ const [A,X]=pair(); X.bound["Left Arm"]=true; X.boundBy={"Left Arm":{by:TAB_ID(A)}}; h.go(A); return [5,releaseBonus(A)]; });
   t(204,()=>{ const A=one(); A.status.push({name:"Bleed",turns:null}); A.hp["Main Body"]=0; addEffect(A,{name:"Auto-Revive",src:"t",flags:{autoRevive:1}}); h.go(A); ACT.startBattle(); ACT.endTurn(); return [false,A.status.some(s=>s.name==="Bleed")]; });

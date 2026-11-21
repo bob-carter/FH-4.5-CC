@@ -14,6 +14,7 @@ X("Elemental Imbalance",{},{inc:"Elemental Affinity",v:["Pairs",1,4]});
 X("Magic Resistant",{},{inc:"Apparition,Magic Null"});
 X("Magic Null",{},{inc:"Utility Mage,One Spell Pony,Mana Barrier,Chastity Barrier,Prodigious Spellslinger,Magic Resistant,Magical Girl Transformation,Polemokinesis,Apparition,Talisman User,Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation,Magic Devour"});
 X("Mundane",{"MM*":0,"MR*":0},{inc:"Extra Extraordinary",fl:{mundane:1},note:"MM/MR from Body Characteristics convert to Resistance (MM ÷ 25, MR ÷ 5). HP and SP from Body Characteristics and Level Ups are doubled."});
+X("Spellbound",{}); // 2026-11-21 Doc: no behaviour yet
 X("Extra Extraordinary",{},{inc:"Mundane",fl:{extraX:1},note:"MM/MR from Body Characteristics and Level Ups doubled; HP for every body part fixed at 1."});
 X("Miasma Immunity",{},{inc:"Gemstone Host,Perfect Miasma Control,Tainted"});
 X("Perfect Miasma Control",{},{inc:"Gemstone Host,Miasma Immunity,Holy,Sacratus,Sanitization"});

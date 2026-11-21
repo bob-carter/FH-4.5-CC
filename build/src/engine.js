@@ -911,7 +911,7 @@ function compute(st) {
   const PP = st.cur.pp;
   // parts list
   const parts = [];
-  // a part a Characteristic adds (extra limbs, heads, tails, tentacles, wings…) has its Default HP (Base Mechanics table), but it
+  // a part a Characteristic adds (extra limbs, heads, tails, tentacles, wings…) has its Default HP (an Extra Part: 1, below), but it
   // doesn't grow the HP pool: its Max HP comes out of the pool like any other part's (user ruling 2026-11-20; the Body page shows
   // the pool over-allocated until the player lowers other parts)
   const addPart = (n, hp, pen, sen, src) => {
@@ -949,6 +949,11 @@ function compute(st) {
       for (let i = 1; i <= vOf(o); i++) addPart("Tentacle " + (i + 1), 20, -20, "SEN_TENT", e.n);
     }
   }
+  // the Extra Parts (Default HP, Doc of 2026-11-21: extra Heads, Arms and Legs, Horns, Tongue, Tails, Snake Body, Tentacles) start at
+  // 1 HP; they 'must be distributed at least 1 HP from their Max Total' (user ruling 2026-11-21: start them at 1 HP)
+  parts.forEach(p => {
+    if (p.src && /Arm|Leg|Head|Horn|Tongue|Tail|Snake Body|Tentacle/.test(p.n)) p.def = 1;
+  });
   C.parts = parts;
   // an Enemy Horde: every body part's HP × the number of members (Base Mechanics p.91)
   const hordeN = st.id.type === "Enemy" && st.enemy && st.enemy.horde ? Math.max(1, st.enemy.members | 0) : 1;

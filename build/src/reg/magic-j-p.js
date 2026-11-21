@@ -46,7 +46,8 @@ const LIFT_IMMUNE = [
   "Rune Trap",
   "Sticky Goop: Gooey Trap",
   "Devious Trap",
-  "Earthquake"
+  "Earthquake",
+  "P.R.I.S.O.N" // added in the Doc of 2026-11-21
 ];
 REG("Levitation", {
   // neither Grounded nor Airborne; an extra Evasion Roll after a failed one (the Flight reaction); the trap / Knock Down immunities

@@ -190,8 +190,21 @@ REG("Flashlight", {
 });
 const EMP_TECH = /High Tech/;
 REG("EMP Ray", {
+  order: 5,
+  // an item the EMP disabled works again once their next turn has passed
+  always: {
+    turnStart(st) {
+      (st.items || []).forEach(o => {
+        if (o.empOff != null && (st.cur.turn | 0) > o.empOff) delete o.empOff;
+      });
+    },
+    battleEnd(st) {
+      (st.items || []).forEach(o => delete o.empOff);
+    }
+  },
   // Near Opponents: Metallic Frame loses its Traits for a turn, Tool Conversion takes 5 True Damage on every body part,
-  // their High Tech Items lose 5 OD (a Cellphone is wrecked); the other targets in its table are rule text
+  // their High Tech Items are Disabled for 1 Turn (a Cellphone's OD goes to Zero) (Doc of 2026-11-21); the other targets in its
+  // table are rule text
   use: {
     cost: { AP: 1 },
     run(st) {
@@ -211,14 +224,17 @@ REG("EMP Ray", {
           .filter(
             o =>
               BYKEY[o.key] &&
-              EMP_TECH.test(BYKEY[o.key].s || "") &&
+              (EMP_TECH.test(BYKEY[o.key].s || "") || /^Cellphone/.test(BYKEY[o.key].n)) && // a Cellphone is an Ordinary item in its own row
               !(REGS[BYKEY[o.key].n] && REGS[BYKEY[o.key].n].item && REGS[BYKEY[o.key].n].item.empProof)
           )
           .forEach(o => {
-            const mx = itemProps(BYKEY[o.key], o).od;
-            if (/Cellphone/.test(BYKEY[o.key].n)) o.od = 0;
-            else if (mx) o.od = Math.max(0, (o.od ?? mx) - 5);
-            x.push(itemName(o) + " OD " + (o.od ?? "—"));
+            if (/Cellphone/.test(BYKEY[o.key].n)) {
+              o.od = 0;
+              x.push(itemName(o) + " OD 0");
+            } else {
+              o.empOff = (t.cur.turn | 0) + 1; // itemActive: off until their next turn is over
+              x.push(itemName(o) + " disabled for 1 turn");
+            }
           });
         return tabName(t) + ": " + (x.join(", ") || "nothing electronic");
       }).join(" · ");

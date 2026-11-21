@@ -544,6 +544,8 @@ Magic Null | Can allow Spells to affect them if they wish.
 
 Mundane | All EPD is Doubled.
 
+Spellbound | Canceling a Sustained Spell from a Character will instead give it to them. Spell must be Canceled again to truly Remove its Effects.
+
 Extra Extraordinary | Max HP for All Body Parts will remain at its Default.
 
 Miasma Immunity | Give One Near Character Immunity to Curses for 1 AP. Lasts 2 Turns.

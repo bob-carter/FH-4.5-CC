@@ -432,7 +432,7 @@
   {
    "file": "BodyCharacteristics",
    "kind": "unread",
-   "line": 3376,
+   "line": 3377,
    "text": "Fantastical",
    "n": 26,
    "next": [
@@ -445,7 +445,7 @@
   {
    "file": "BodyCharacteristics",
    "kind": "unread",
-   "line": 5154,
+   "line": 5155,
    "text": "Tentacle",
    "n": 4,
    "next": [
@@ -458,7 +458,7 @@
   {
    "file": "BodyCharacteristics",
    "kind": "unread",
-   "line": 5178,
+   "line": 5179,
    "text": "Secondary",
    "n": 23,
    "next": [
@@ -499,7 +499,7 @@
   {
    "file": "BodyCharacteristics",
    "kind": "heading",
-   "line": 4110,
+   "line": 4111,
    "text": "Devil’s Blessing",
    "n": 1,
    "in": "Gemstone Host",
@@ -513,7 +513,7 @@
   {
    "file": "BodyCharacteristics",
    "kind": "heading",
-   "line": 4154,
+   "line": 4155,
    "text": "Power Core",
    "n": 1,
    "in": "Gemstone Host",
@@ -527,7 +527,7 @@
   {
    "file": "BodyCharacteristics",
    "kind": "heading",
-   "line": 5245,
+   "line": 5246,
    "text": "Singular Type",
    "n": 1,
    "in": "Tentacle Abomination",
@@ -541,7 +541,7 @@
   {
    "file": "BodyCharacteristics",
    "kind": "heading",
-   "line": 5279,
+   "line": 5280,
    "text": "Hydra Type",
    "n": 1,
    "in": "Tentacle Abomination",
@@ -557,7 +557,7 @@
    "kind": "unread",
    "line": 1,
    "text": "Soul",
-   "n": 40,
+   "n": 41,
    "next": [
     "Idios Kosmos",
     "- Utility Mage",
@@ -568,7 +568,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "unread",
-   "line": 75,
+   "line": 76,
    "text": "Mana Barrier",
    "n": 55,
    "next": [
@@ -581,7 +581,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "unread",
-   "line": 1395,
+   "line": 1418,
    "text": "Koinos Kosmos",
    "n": 31,
    "next": [
@@ -594,7 +594,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 2031,
+   "line": 2054,
    "text": "What Makes Up A Concoction",
    "n": 1,
    "in": "Apothecary",
@@ -608,7 +608,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 2137,
+   "line": 2160,
    "text": "Concoction Level Up Upgrades",
    "n": 1,
    "in": "Apothecary",
@@ -622,7 +622,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 2421,
+   "line": 2444,
    "text": "Talisman Limit",
    "n": 1,
    "in": "Talisman User",
@@ -636,7 +636,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 2471,
+   "line": 2494,
    "text": "Single",
    "n": 1,
    "in": "Talisman User",
@@ -650,7 +650,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 3143,
+   "line": 3166,
    "text": "Heat",
    "n": 1,
    "in": "Tool Conversion",
@@ -664,7 +664,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 3159,
+   "line": 3182,
    "text": "Medication",
    "n": 1,
    "in": "Tool Conversion",
@@ -678,7 +678,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 3173,
+   "line": 3196,
    "text": "Sanitize",
    "n": 1,
    "in": "Tool Conversion",
@@ -692,7 +692,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 3203,
+   "line": 3226,
    "text": "Light",
    "n": 1,
    "in": "Tool Conversion",
@@ -706,7 +706,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 3209,
+   "line": 3232,
    "text": "Exonerate",
    "n": 1,
    "in": "Tool Conversion",
@@ -720,7 +720,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 3215,
+   "line": 3238,
    "text": "Form Transfer",
    "n": 1,
    "in": "Tool Conversion",
@@ -734,7 +734,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 3237,
+   "line": 3260,
    "text": "Electricity",
    "n": 1,
    "in": "Tool Conversion",
@@ -748,7 +748,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 3245,
+   "line": 3268,
    "text": "Degaussing",
    "n": 1,
    "in": "Tool Conversion",
@@ -762,7 +762,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 3251,
+   "line": 3274,
    "text": "Hacking",
    "n": 1,
    "in": "Tool Conversion",
@@ -776,7 +776,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 3340,
+   "line": 3363,
    "text": "Side",
    "n": 1,
    "in": "Tool Conversion",
@@ -790,7 +790,7 @@
   {
    "file": "SoulCharacteristics",
    "kind": "heading",
-   "line": 3344,
+   "line": 3367,
    "text": "Back",
    "n": 1,
    "in": "Tool Conversion",
@@ -856,7 +856,7 @@
   {
    "file": "PhysicalTraits",
    "kind": "unread",
-   "line": 459,
+   "line": 460,
    "text": "Deception",
    "n": 1,
    "next": [
@@ -869,7 +869,7 @@
   {
    "file": "PhysicalTraits",
    "kind": "unread",
-   "line": 619,
+   "line": 620,
    "text": "Defense",
    "n": 1,
    "next": [
@@ -882,7 +882,7 @@
   {
    "file": "PhysicalTraits",
    "kind": "unread",
-   "line": 788,
+   "line": 789,
    "text": "Style",
    "n": 1,
    "next": [
@@ -895,7 +895,7 @@
   {
    "file": "PhysicalTraits",
    "kind": "unread",
-   "line": 934,
+   "line": 935,
    "text": "Restrain",
    "n": 1,
    "next": [
@@ -908,7 +908,7 @@
   {
    "file": "PhysicalTraits",
    "kind": "unread",
-   "line": 1057,
+   "line": 1058,
    "text": "Sensitivity",
    "n": 1,
    "next": [
@@ -921,7 +921,7 @@
   {
    "file": "PhysicalTraits",
    "kind": "unread",
-   "line": 1106,
+   "line": 1107,
    "text": "Perversion",
    "n": 1,
    "next": [
@@ -934,7 +934,7 @@
   {
    "file": "PhysicalTraits",
    "kind": "unread",
-   "line": 1251,
+   "line": 1252,
    "text": "Item Mastery",
    "n": 1,
    "next": [
@@ -947,7 +947,7 @@
   {
    "file": "PhysicalTraits",
    "kind": "unread",
-   "line": 1952,
+   "line": 1953,
    "text": "Tech Savvy",
    "n": 15,
    "next": [
@@ -960,7 +960,7 @@
   {
    "file": "PhysicalTraits",
    "kind": "unread",
-   "line": 2172,
+   "line": 2173,
    "text": "Survival",
    "n": 1,
    "next": [
@@ -973,7 +973,7 @@
   {
    "file": "PhysicalTraits",
    "kind": "unread",
-   "line": 2261,
+   "line": 2262,
    "text": "Roll Bonuses",
    "n": 1,
    "next": [
@@ -1077,7 +1077,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 626,
+   "line": 651,
    "text": "Mana Manipulation",
    "n": 1,
    "next": [
@@ -1090,7 +1090,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 896,
+   "line": 921,
    "text": "Telepathy",
    "n": 1,
    "next": [
@@ -1103,7 +1103,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 1024,
+   "line": 1049,
    "text": "Telekinesis",
    "n": 1,
    "next": [
@@ -1116,7 +1116,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 1278,
+   "line": 1303,
    "text": "Magnokinesis",
    "n": 1,
    "next": [
@@ -1129,7 +1129,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 1438,
+   "line": 1463,
    "text": "Chronokinesis",
    "n": 1,
    "next": [
@@ -1142,7 +1142,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 1569,
+   "line": 1594,
    "text": "Spatiokinesis",
    "n": 1,
    "next": [
@@ -1155,7 +1155,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 1720,
+   "line": 1745,
    "text": "Tychokinesis",
    "n": 1,
    "next": [
@@ -1168,7 +1168,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 2100,
+   "line": 2125,
    "text": "Gyrokinesis",
    "n": 1,
    "next": [
@@ -1181,7 +1181,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 2263,
+   "line": 2288,
    "text": "Motokinesis",
    "n": 1,
    "next": [
@@ -1194,7 +1194,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 2348,
+   "line": 2375,
    "text": "Umbrakinesis",
    "n": 1,
    "next": [
@@ -1207,7 +1207,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 2468,
+   "line": 2495,
    "text": "Hallucikinesis",
    "n": 1,
    "next": [
@@ -1220,7 +1220,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 2621,
+   "line": 2648,
    "text": "Enthrallment",
    "n": 1,
    "next": [
@@ -1233,7 +1233,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 2839,
+   "line": 2866,
    "text": "Erokinesis",
    "n": 1,
    "next": [
@@ -1246,7 +1246,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 3017,
+   "line": 3044,
    "text": "Acoustikinesis",
    "n": 1,
    "next": [
@@ -1259,7 +1259,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 3147,
+   "line": 3174,
    "text": "Hemokinesis",
    "n": 1,
    "next": [
@@ -1272,7 +1272,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 3326,
+   "line": 3353,
    "text": "Vitakinesis",
    "n": 1,
    "next": [
@@ -1285,7 +1285,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 3518,
+   "line": 3545,
    "text": "Sanitization",
    "n": 1,
    "next": [
@@ -1298,7 +1298,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 3702,
+   "line": 3729,
    "text": "Animakinesis",
    "n": 1,
    "next": [
@@ -1311,7 +1311,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 4026,
+   "line": 4053,
    "text": "Transmutation",
    "n": 1,
    "next": [
@@ -1324,7 +1324,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 4244,
+   "line": 4271,
    "text": "Polymorphism",
    "n": 1,
    "next": [
@@ -1337,7 +1337,7 @@
   {
    "file": "MagicTraits",
    "kind": "unread",
-   "line": 4530,
+   "line": 4557,
    "text": "Lactokinesis",
    "n": 2,
    "next": [
@@ -1462,7 +1462,7 @@
   {
    "file": "MagicTraits",
    "kind": "heading",
-   "line": 1045,
+   "line": 1070,
    "text": "Item Manipulation",
    "n": 1,
    "in": "Unseen Hand",
@@ -1476,7 +1476,7 @@
   {
    "file": "MagicTraits",
    "kind": "heading",
-   "line": 1390,
+   "line": 1415,
    "text": "Gremlin",
    "n": 1,
    "in": "Technokinesis",
@@ -1490,7 +1490,7 @@
   {
    "file": "MagicTraits",
    "kind": "heading",
-   "line": 1408,
+   "line": 1433,
    "text": "Virtual Illness",
    "n": 1,
    "in": "Technokinesis",
@@ -1504,7 +1504,7 @@
   {
    "file": "MagicTraits",
    "kind": "heading",
-   "line": 1426,
+   "line": 1451,
    "text": "Nitro Charge & Energy Conserver",
    "n": 1,
    "in": "Technokinesis",
@@ -1518,7 +1518,7 @@
   {
    "file": "MagicTraits",
    "kind": "heading",
-   "line": 1432,
+   "line": 1457,
    "text": "Code Swap",
    "n": 1,
    "in": "Technokinesis",
@@ -1532,7 +1532,7 @@
   {
    "file": "MagicTraits",
    "kind": "heading",
-   "line": 1640,
+   "line": 1665,
    "text": "Movement",
    "n": 1,
    "in": "Border Crossing",
@@ -1546,7 +1546,7 @@
   {
    "file": "MagicTraits",
    "kind": "heading",
-   "line": 3811,
+   "line": 3838,
    "text": "Soul Fragment",
    "n": 1,
    "in": "Soul Rend",
@@ -1731,18 +1731,18 @@
    "kind": "unread",
    "line": 4200,
    "text": "Utility",
-   "n": 23,
+   "n": 24,
    "next": [
     "Ordinary",
     "- Hairdressing",
-    "- Thermos"
+    "- Broom"
    ],
    "key": "Items|unread|Utility"
   },
   {
    "file": "Items",
    "kind": "unread",
-   "line": 4317,
+   "line": 4329,
    "text": "Cheer Gear",
    "n": 3,
    "next": [
@@ -1755,7 +1755,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 4348,
+   "line": 4360,
    "text": "Rad Wheels",
    "n": 2,
    "next": [
@@ -1768,7 +1768,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 4581,
+   "line": 4594,
    "text": "Handyman’s Friend",
    "n": 2,
    "next": [
@@ -1781,9 +1781,9 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 4643,
+   "line": 4656,
    "text": "Supernatural",
-   "n": 12,
+   "n": 13,
    "next": [
     "- Ordinary",
     "- Unrefined Gemstone",
@@ -1794,7 +1794,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 5048,
+   "line": 5103,
    "text": "The 72 Ars Goetia Demons",
    "n": 13,
    "next": [
@@ -1807,9 +1807,9 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 6205,
+   "line": 6260,
    "text": "High Tech",
-   "n": 18,
+   "n": 19,
    "next": [
     "- Supernatural",
     "- Photoacoustic Microphone",
@@ -1820,9 +1820,9 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 6284,
+   "line": 6340,
    "text": "Artificial Lift",
-   "n": 14,
+   "n": 15,
    "next": [
     "Cost: 1 AP",
     "The power of Flight, now made portable. 1 AP to become Airborne or Grounded.",
@@ -1833,7 +1833,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 6506,
+   "line": 6563,
    "text": "Restraints",
    "n": 18,
    "next": [
@@ -1846,7 +1846,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 6754,
+   "line": 6840,
    "text": "Pacification Equipment",
    "n": 24,
    "next": [
@@ -1859,7 +1859,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 6793,
+   "line": 6879,
    "text": "Headwear",
    "n": 2,
    "next": [
@@ -1872,7 +1872,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 6847,
+   "line": 6933,
    "text": "Collars",
    "n": 2,
    "next": [
@@ -1885,7 +1885,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 6999,
+   "line": 7085,
    "text": "Gags",
    "n": 19,
    "next": [
@@ -1898,7 +1898,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 7093,
+   "line": 7179,
    "text": "Vibrators",
    "n": 3,
    "next": [
@@ -1911,7 +1911,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 7173,
+   "line": 7259,
    "text": "Dildos",
    "n": 1,
    "next": [
@@ -1924,7 +1924,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 7216,
+   "line": 7302,
    "text": "Onaholes",
    "n": 1,
    "next": [
@@ -1937,7 +1937,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 7302,
+   "line": 7388,
    "text": "Anal Toys",
    "n": 1,
    "next": [
@@ -1950,7 +1950,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 7345,
+   "line": 7431,
    "text": "Ointments",
    "n": 2,
    "next": [
@@ -1963,7 +1963,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 7376,
+   "line": 7462,
    "text": "Restraints",
    "n": 2,
    "next": [
@@ -1976,7 +1976,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 7535,
+   "line": 7619,
    "text": "Impact",
    "n": 2,
    "next": [
@@ -1989,7 +1989,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 7596,
+   "line": 7680,
    "text": "Narrative",
    "n": 1,
    "next": [
@@ -2002,7 +2002,7 @@
   {
    "file": "Items",
    "kind": "unread",
-   "line": 7663,
+   "line": 7747,
    "text": "Modification",
    "n": 16,
    "next": [
@@ -2057,7 +2057,7 @@
   {
    "file": "Items",
    "kind": "heading",
-   "line": 6576,
+   "line": 6633,
    "text": "Atomization Beam",
    "n": 1,
    "in": "C.A.P.T.U.R.E (Capsulize Atomic Portable Titanium Utilitarian Restrain Ellipsoid)",
@@ -2067,6 +2067,20 @@
     "20 + Chance Number = Atomization Roll Strength"
    ],
    "key": "Items|heading|Atomization Beam"
+  },
+  {
+   "file": "Items",
+   "kind": "heading",
+   "line": 6670,
+   "text": "Paired NULL",
+   "n": 1,
+   "in": "N.U.L.L (Non-Euclidean Universal Limb Link)",
+   "next": [
+    "Cost: 2 AP To Pair / 1 AP To Activate & Deactivate",
+    "If properly Paired, a part of the Body Part will materialize out of a Different NULL. They can be in",
+    "To Pair, the two NULL must be Equipped and have their sync buttons held down for a couple of seconds"
+   ],
+   "key": "Items|heading|Paired NULL"
   },
   {
    "file": "CursesandBlessings",

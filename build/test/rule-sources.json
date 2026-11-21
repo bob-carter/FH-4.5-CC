@@ -9069,10 +9069,6 @@
  "sample.short": [
   {
    "b": "Base",
-   "q": "Horns | 20"
-  },
-  {
-   "b": "Base",
    "q": "Minor | 40 | 120 | 200"
   },
   {
@@ -13537,7 +13533,7 @@
  "m2.antiMagic": [
   {
    "b": "Magic",
-   "q": "Bestows immunity to all Magic. This includes helpful Magic from Allies. Additionally, as long as this Spell is Active, everyone under its effects cannot Cast or Maintain Any Spells except for Anti-Magic. Can Cancel Sustained Spells."
+   "q": "Bestows immunity to All Magic. This includes helpful Magic from Allies and Supernatural Items."
   },
   {
    "b": "Magic",
@@ -13937,11 +13933,11 @@
  "base.grappleSomeBound": [
   {
    "b": "Base",
-   "q": "Grapple (No Limbs Bound)"
+   "q": "Grapple | Evasion → Barrier / Shield → Escape"
   },
   {
-   "r": "Grapple with some limbs Bound: Escape is no longer rolled; straight to Evasion (disabled if the Legs are Bound), then Barrier. All limbs Bound: Escape.",
-   "d": "2026-11-20"
+   "b": "Base",
+   "q": "Curse | Resistance"
   }
  ],
  "pe.twoLimb": [
@@ -14479,6 +14475,96 @@
   },
   {
    "r": "Follow! (Dedicated Warrior): One Extra Action when they follow someone.",
+   "d": "2026-11-21"
+  }
+ ],
+ "base.rollOrder21": [
+  {
+   "b": "Base",
+   "q": "Attack | Evasion → Barrier / Shield"
+  },
+  {
+   "b": "Base",
+   "q": "Lewd | Evasion → Barrier / Shield"
+  },
+  {
+   "b": "Base",
+   "q": "Violate (Before Penetration) | Evasion → Barrier / Shield"
+  }
+ ],
+ "base.wings21": [
+  {
+   "b": "Base",
+   "q": "Wings: Wondrous Wings Opponent Offensive Roll Penalty -10 Consequence From Taking Any Damage Characteristic Disabled."
+  }
+ ],
+ "air.prison21": [
+  {
+   "b": "Body",
+   "q": "- PRISON"
+  },
+  {
+   "b": "Magic",
+   "q": "Immunity to the following: - Knock Down - PRISON"
+  },
+  {
+   "b": "Magic",
+   "q": "This Spell allows anyone to freely soar through the sky … - Knock Down - PRISON"
+  },
+  {
+   "b": "Physical",
+   "q": "- PRISON"
+  }
+ ],
+ "emp.disable21": [
+  {
+   "b": "Items",
+   "q": "Cellphone | OD reduced to Zero."
+  },
+  {
+   "b": "Items",
+   "q": "Any High Tech Item | Disables Item. Lasts 1 Turn."
+  }
+ ],
+ "hp.extraParts21": [
+  {
+   "b": "Base",
+   "q": "All the following Extra Parts must be distributed at least 1 HP from their Max Total in order to use them."
+  },
+  {
+   "b": "Base",
+   "q": "Horns | Horny"
+  },
+  {
+   "b": "Base",
+   "q": "Tail | Prehensile Tail & Multi-Tailed"
+  },
+  {
+   "b": "Base",
+   "q": "Snake Body | Serpentine Creature"
+  },
+  {
+   "b": "Base",
+   "q": "Arm | Multi-Armed"
+  },
+  {
+   "b": "Base",
+   "q": "Head | Multi-Headed"
+  },
+  {
+   "b": "Base",
+   "q": "Leg | Multi-Legged"
+  },
+  {
+   "b": "Base",
+   "q": "Tongue | Beast Tongue (Extremely Long)"
+  },
+  {
+   "b": "Base",
+   "q": "Tentacle | Main Tentacle & Multi-Tentacled"
+  },
+  {
+   "r": "Extra parts start at 1 HP.",
    "d": "2026-11-21"
   }
  ]

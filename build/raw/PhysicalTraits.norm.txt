@@ -325,6 +325,7 @@ Active | Cost: 1 AP per Turn | Neutral Action | Requires Jump! & Legs
 Their tenaciousness has allowed them to remain Airborne by repeatedly Jumping in midair. Gives Immunity to the following:
 
 - Knock Down
+- PRISON
 - Shinobi No Jutsu: Traps
 - Rune Trap
 - Sticky Goop: Gooey Trap

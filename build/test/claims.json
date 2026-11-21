@@ -695,35 +695,6 @@
    "s": "built",
    "where": "encounter.js defenseChain: the Reactionary sequence for each Offensive Roll"
   },
-  "Base|Action Order|Attack | Evasion → Barrier": {
-   "s": "built",
-   "where": "encounter.js defenseChain: the Reactionary sequence for each Offensive Roll"
-  },
-  "Base|Action Order|Lewd | Evasion → Barrier": {
-   "s": "built",
-   "where": "encounter.js defenseChain: the Reactionary sequence for each Offensive Roll"
-  },
-  "Base|Action Order|Curse | Evasion → Barrier → Resistance": {
-   "s": "built",
-   "where": "encounter.js defenseChain: the Reactionary sequence for each Offensive Roll"
-  },
-  "Base|Action Order|Grapple (No Limbs Bound) | Evasion → Barrier": {
-   "s": "built",
-   "where": "encounter.js defenseChain: the Reactionary sequence for each Offensive Roll"
-  },
-  "Base|Action Order|Grapple (Some Limbs Bound) | Escape → Evasion (Disabled If Legs Bound) → Barrier": {
-   "s": "ruling",
-   "r": "Grapple with some limbs Bound: Escape is no longer rolled; straight to Evasion (disabled if the Legs are Bound), then Barrier (encounter.js defenseChain).",
-   "d": "2026-11-20"
-  },
-  "Base|Action Order|Grapple (All Limbs Bound) | Escape": {
-   "s": "built",
-   "where": "encounter.js defenseChain: the Reactionary sequence for each Offensive Roll"
-  },
-  "Base|Action Order|Violate (Before Penetration) | Evasion → Barrier": {
-   "s": "built",
-   "where": "encounter.js defenseChain: the Reactionary sequence for each Offensive Roll"
-  },
   "Base|Action Order|Violate (During Penetration) | Struggle → Barrier": {
    "s": "built",
    "where": "encounter.js defenseChain: the Reactionary sequence for each Offensive Roll"
@@ -1288,10 +1259,6 @@
    "s": "built",
    "where": "non-human parts, their penalties and Zero HP consequences (engine.js, reg/body.js)"
   },
-  "Base|Non-Human Parts|Wings: Wondrous Wings Opponent Offensive Roll Penalty -10 Zero HP Consequence Characteristic Disable": {
-   "s": "built",
-   "where": "non-human parts, their penalties and Zero HP consequences (engine.js, reg/body.js)"
-  },
   "Base|Non-Human Parts|Snake Body: Serpentine Creature Opponent Offensive Roll Penalty N/A Zero HP Consequence Evasion is H": {
    "s": "built",
    "where": "non-human parts, their penalties and Zero HP consequences (engine.js, reg/body.js)"
@@ -1299,30 +1266,6 @@
   "Base|Non-Human Parts|Tentacle: Tentacle Opponent Offensive Roll Penalty -20 Zero HP Consequence All Offensive Rolls Are D": {
    "s": "built",
    "where": "non-human parts, their penalties and Zero HP consequences (engine.js, reg/body.js)"
-  },
-  "Base|Extra Parts|Extra Body Parts can only be given if the following Characteristics are chosen:": {
-   "s": "built",
-   "where": "extra parts from Characteristics (engine.js, advanced.js)"
-  },
-  "Base|Extra Parts|- Multi-Armed": {
-   "s": "built",
-   "where": "extra parts from Characteristics (engine.js, advanced.js)"
-  },
-  "Base|Extra Parts|- Multi-Legged": {
-   "s": "built",
-   "where": "extra parts from Characteristics (engine.js, advanced.js)"
-  },
-  "Base|Extra Parts|- Multi-Headed": {
-   "s": "built",
-   "where": "extra parts from Characteristics (engine.js, advanced.js)"
-  },
-  "Base|Extra Parts|- Multi-Breasted": {
-   "s": "built",
-   "where": "extra parts from Characteristics (engine.js, advanced.js)"
-  },
-  "Base|Extra Parts|- Multi-Tentacled": {
-   "s": "built",
-   "where": "extra parts from Characteristics (engine.js, advanced.js)"
   },
   "Base|Default HP|All Heroines, Villains, and Distinguished start with a Default set of 200 Health Points (HP). The di": {
    "s": "built",
@@ -1341,30 +1284,6 @@
    "where": "engine.js default HP by body part"
   },
   "Base|Default HP|Leg | 20": {
-   "s": "built",
-   "where": "engine.js default HP by body part"
-  },
-  "Base|Default HP|Horns | 20": {
-   "s": "built",
-   "where": "engine.js default HP by body part"
-  },
-  "Base|Default HP|Tongue | 20": {
-   "s": "built",
-   "where": "engine.js default HP by body part"
-  },
-  "Base|Default HP|Tail | 20": {
-   "s": "built",
-   "where": "engine.js default HP by body part"
-  },
-  "Base|Default HP|Wings | 1": {
-   "s": "built",
-   "where": "engine.js default HP by body part"
-  },
-  "Base|Default HP|Snake Body | 40": {
-   "s": "built",
-   "where": "engine.js default HP by body part"
-  },
-  "Base|Default HP|Tentacle | 20": {
    "s": "built",
    "where": "engine.js default HP by body part"
   },
@@ -2717,10 +2636,6 @@
    "s": "built",
    "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
   },
-  "Base|Impregnation|Leaky Teats | Breast Lactate.": {
-   "s": "built",
-   "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
-  },
   "Base|Impregnation|Baby Bump | Her enlarged belly makes performing Actions difficult. The Character must make a Success": {
    "s": "built",
    "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
@@ -2750,10 +2665,6 @@
    "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
   },
   "Base|Impregnation|Swelling Breasts | Breast Sensitivity Roll PP Gain is Quadrupled.": {
-   "s": "built",
-   "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
-  },
-  "Base|Impregnation|Leaky Teats | Breast Lactate. MJ and Mana Loss are Doubled.": {
    "s": "built",
    "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
   },
@@ -2790,14 +2701,6 @@
    "where": "Birthing by rest type and its lingering effects (actions.js)"
   },
   "Base|Hostile Surroundings & Enemy Territory|Increased Flow | -10 Pussy Struggle Roll.": {
-   "s": "built",
-   "where": "Birthing by rest type and its lingering effects (actions.js)"
-  },
-  "Base|Hostile Surroundings & Enemy Territory|Swelling Breasts | Breast Sensitivity Roll PP Gain is Quintuple.": {
-   "s": "built",
-   "where": "Birthing by rest type and its lingering effects (actions.js)"
-  },
-  "Base|Hostile Surroundings & Enemy Territory|Leaky Teats | Breast Lactate. MJ and Mana Loss are Tripled.": {
    "s": "built",
    "where": "Birthing by rest type and its lingering effects (actions.js)"
   },
@@ -14723,14 +14626,6 @@
    "s": "gap",
    "why": "EMP Ray: Cybernetics, R.A.P.E, Mech Suit, Power Armor, Audio Recorder and Camera effects (the partial table)"
   },
-  "Items|EMP Ray|Cellphone | HP reduced to Zero.": {
-   "s": "built",
-   "where": "entry EMP Ray (its data / registry record)"
-  },
-  "Items|EMP Ray|Any High Tech Item | Inflict 5 True Damage.": {
-   "s": "built",
-   "where": "entry EMP Ray (its data / registry record)"
-  },
   "Items|EMP Ray|The pulse created is quite powerful, but has a short range and can only Target Near Opponents.": {
    "s": "built",
    "where": "entry EMP Ray (its data / registry record)"
@@ -15074,58 +14969,6 @@
   "Items|Direct Atomization Transformation|Success will ensure the Target is completely unable to free themselves. All Characteristics and Trai": {
    "s": "text",
    "why": "C.A.P.T.U.R.E (Capsulize Atomic Portable Titanium Utilitarian Restrain Ellipsoid): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Direct Atomization Transformation|P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)": {
-   "s": "text",
-   "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Direct Atomization Transformation|Passive | Weight: Varies | Held | OD: Varies": {
-   "s": "built",
-   "where": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): meta line imported (OD and Weight against the text: data.itemNumbers)"
-  },
-  "Items|Direct Atomization Transformation|Although it has the appearance of a simple metallic slab, it is in reality a highly advanced Trap me": {
-   "s": "text",
-   "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Direct Atomization Transformation|- A Character approaches the Trap and becomes Near.": {
-   "s": "text",
-   "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Direct Atomization Transformation|- A Near Character moves away from its Position.": {
-   "s": "text",
-   "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Direct Atomization Transformation|All Characters, with the exception of the one who laid down the Trap, must make a Successful Evasion": {
-   "s": "text",
-   "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Direct Atomization Transformation|PRISON comes in a variety of Different Weights that can have an effect on its performance. Higher We": {
-   "s": "text",
-   "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Direct Atomization Transformation|Feathery | 0 | 20 | 100": {
-   "s": "text",
-   "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Direct Atomization Transformation|Light | 1 | 40 | 85": {
-   "s": "text",
-   "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Direct Atomization Transformation|Medium | 2 | 80 | 70": {
-   "s": "text",
-   "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Direct Atomization Transformation|Heavy | 4 | 160 | 55": {
-   "s": "text",
-   "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Direct Atomization Transformation|Cumbersome | 8 | 320 | 40": {
-   "s": "text",
-   "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
-  },
-  "Items|Direct Atomization Transformation|Leaden | 16 | 640 | 25": {
-   "s": "text",
-   "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
   "Items|Binding|Upon Activation, it will extend a bar upwards from its base fitted with cuffs that will lock both th": {
    "s": "text",
@@ -16382,14 +16225,6 @@
   "Items|Bodysack|The Mana Cost with Barrier Burst would be 100 at Half and 200 when Equipped.": {
    "s": "built",
    "where": "entry Bodysack (its data / registry record)"
-  },
-  "Items|Titanium Carbon Fiber Net|Passive | Initiated By Grapple | Weight: Cumbersome | Wearable: Over Adornment": {
-   "s": "built",
-   "where": "Titanium Carbon Fiber Net: meta line imported (OD and Weight against the text: data.itemNumbers)"
-  },
-  "Items|Titanium Carbon Fiber Net|Roll Strength: 50 | OD 40/40": {
-   "s": "built",
-   "where": "entry Titanium Carbon Fiber Net (its data / registry record)"
   },
   "Items|Titanium Carbon Fiber Net|Built for extreme conditions and abuse. Can be used to restrain All Limbs at Once by Targeting the M": {
    "s": "built",
@@ -28099,10 +27934,6 @@
    "s": "built",
    "where": "entry Magic Resistant (its data / registry record)"
   },
-  "Soul|Magic Null|No Magic can touch them. All Spells harmlessly disperse into nothingness upon contact. Mana Barrier,": {
-   "s": "gap",
-   "why": "Magic Null: Chastity Barrier, Armory Creation / White Armory items and Phantom Armor aren't ignored (Spells of every kind are stopped since magicImmune, 2026-10-29)"
-  },
   "Soul|Magic Null|Their nullification of the supernatural even affects their own ability to use Magic of any kind, inc": {
    "s": "built",
    "where": "entry Magic Null (its data / registry record)"
@@ -33021,26 +32852,6 @@
    "s": "gap",
    "why": "Minion Recruitment: Minions are built from a category (AP by category, fixed HP / MM): buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size), the limit by the creator's TP and the 1 AP Summon / Store aren't applied (Soul read claim by claim, 2026-10-29)"
   },
-  "Soul|Minion Stats & Rolls|+1 TP | +1 HP | +1 MM": {
-   "s": "gap",
-   "why": "Minion Recruitment: Minions are built from a category (AP by category, fixed HP / MM): buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size), the limit by the creator's TP and the 1 AP Summon / Store aren't applied (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Minion Stats & Rolls|4 SP | 2 HP | 5 Mana": {
-   "s": "gap",
-   "why": "Minion Recruitment: Minions are built from a category (AP by category, fixed HP / MM): buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size), the limit by the creator's TP and the 1 AP Summon / Store aren't applied (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Minion Stats & Rolls|+1 AP | +2 BPD | +10 Dice Size (Max: 200)": {
-   "s": "gap",
-   "why": "Minion Recruitment: Minions are built from a category (AP by category, fixed HP / MM): buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size), the limit by the creator's TP and the 1 AP Summon / Store aren't applied (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Minion Stats & Rolls|8 SP | 10 HP | 200 Mana": {
-   "s": "gap",
-   "why": "Minion Recruitment: Minions are built from a category (AP by category, fixed HP / MM): buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size), the limit by the creator's TP and the 1 AP Summon / Store aren't applied (Soul read claim by claim, 2026-10-29)"
-  },
-  "Soul|Minion Stats & Rolls|Their Dice Size affects All Offensive and Reactionary Rolls with the exception of Sensitivity.": {
-   "s": "gap",
-   "why": "Minion Recruitment: Minions are built from a category (AP by category, fixed HP / MM): buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size), the limit by the creator's TP and the 1 AP Summon / Store aren't applied (Soul read claim by claim, 2026-10-29)"
-  },
   "Soul|Body Characteristics|By Default, Minions possess the Same Number of Body Parts as a Regular Character. Any HP Spent on th": {
    "s": "built",
    "where": "entry Minion Recruitment (its data / registry record)"
@@ -35805,10 +35616,6 @@
   "Magic|Anti-Magic|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major": {
    "s": "built",
    "where": "Anti-Magic: meta line (requirements and costs read from it)"
-  },
-  "Magic|Anti-Magic|Bestows immunity to all Magic. This includes helpful Magic from Allies. Additionally, as long as thi": {
-   "s": "built",
-   "where": "entry Anti-Magic (its data / registry record)"
   },
   "Magic|Anti-Magic|Does not bestow Immunity to the following Magic:": {
    "s": "built",
@@ -48661,6 +48468,390 @@
   "Magic|Baleful Transformation|Characters with True Shapeshifter, Amorphous Blob, and Animalistic are Immune. Can be undone with An": {
    "s": "built",
    "where": "entry Baleful Transformation (its data / registry record)"
+  },
+  "Items|Paired NULL|P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)": {
+   "s": "text",
+   "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+  },
+  "Items|Paired NULL|Although it has the appearance of a simple metallic slab, it is in reality a highly advanced Trap me": {
+   "s": "text",
+   "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+  },
+  "Items|Paired NULL|- A Character approaches the Trap and becomes Near.": {
+   "s": "text",
+   "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+  },
+  "Items|Paired NULL|- A Near Character moves away from its Position.": {
+   "s": "text",
+   "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+  },
+  "Items|Paired NULL|All Characters, with the exception of the one who laid down the Trap, must make a Successful Evasion": {
+   "s": "text",
+   "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+  },
+  "Items|Paired NULL|PRISON comes in a variety of Different Weights that can have an effect on its performance. Higher We": {
+   "s": "text",
+   "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+  },
+  "Items|Paired NULL|Feathery | 0 | 20 | 100": {
+   "s": "text",
+   "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+  },
+  "Items|Paired NULL|Light | 1 | 40 | 85": {
+   "s": "text",
+   "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+  },
+  "Items|Paired NULL|Medium | 2 | 80 | 70": {
+   "s": "text",
+   "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+  },
+  "Items|Paired NULL|Heavy | 4 | 160 | 55": {
+   "s": "text",
+   "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+  },
+  "Items|Paired NULL|Cumbersome | 8 | 320 | 40": {
+   "s": "text",
+   "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+  },
+  "Items|Paired NULL|Leaden | 16 | 640 | 25": {
+   "s": "text",
+   "why": "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+  },
+  "Soul|Stat Spent From Creator|+1 TP | +1 HP | +1 MM": {
+   "s": "gap",
+   "why": "Minion Recruitment: Minions are built from a category (AP by category, fixed HP / MM): buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size), the limit by the creator's TP and the 1 AP Summon / Store aren't applied (Soul read claim by claim, 2026-10-29)"
+  },
+  "Soul|Stat Spent From Creator|4 SP | 2 HP | 5 Mana": {
+   "s": "gap",
+   "why": "Minion Recruitment: Minions are built from a category (AP by category, fixed HP / MM): buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size), the limit by the creator's TP and the 1 AP Summon / Store aren't applied (Soul read claim by claim, 2026-10-29)"
+  },
+  "Soul|Stat Spent From Creator|+1 AP | +2 BPD | +10 Dice Size (Max: 200)": {
+   "s": "gap",
+   "why": "Minion Recruitment: Minions are built from a category (AP by category, fixed HP / MM): buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size), the limit by the creator's TP and the 1 AP Summon / Store aren't applied (Soul read claim by claim, 2026-10-29)"
+  },
+  "Soul|Stat Spent From Creator|8 SP | 10 HP | 200 Mana": {
+   "s": "gap",
+   "why": "Minion Recruitment: Minions are built from a category (AP by category, fixed HP / MM): buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size), the limit by the creator's TP and the 1 AP Summon / Store aren't applied (Soul read claim by claim, 2026-10-29)"
+  },
+  "Soul|Stat Spent From Creator|Their Dice Size affects All Offensive and Reactionary Rolls with the exception of Sensitivity.": {
+   "s": "gap",
+   "why": "Minion Recruitment: Minions are built from a category (AP by category, fixed HP / MM): buying their stats from the creator's SP / HP / Mana (TP, AP, BPD, dice size), the limit by the creator's TP and the 1 AP Summon / Store aren't applied (Soul read claim by claim, 2026-10-29)"
+  },
+  "Base|Action Order|Lewd | Evasion → Barrier / Shield": {
+   "s": "built",
+   "where": "encounter.js defenseChain: the Reactionary sequence for each Offensive Roll (Doc of 2026-11-21); a Shield is its own reaction, not against a Curse (reg/item.js)"
+  },
+  "Base|Action Order|Violate (Before Penetration) | Evasion → Barrier / Shield": {
+   "s": "built",
+   "where": "encounter.js defenseChain: the Reactionary sequence for each Offensive Roll (Doc of 2026-11-21); a Shield is its own reaction, not against a Curse (reg/item.js)"
+  },
+  "Base|Non-Human Parts|Wings: Wondrous Wings Opponent Offensive Roll Penalty -10 Consequence From Taking Any Damage Charact": {
+   "s": "built",
+   "where": "reg/body-s-w.js wingsUp: the Wings stop working once they take any damage (Doc of 2026-11-21)"
+  },
+  "Base|Default HP|All the following Extra Parts must be distributed at least 1 HP from their Max Total in order to use": {
+   "s": "built",
+   "where": "engine.js: Extra Parts start at 1 HP (user ruling 2026-11-21)"
+  },
+  "Base|Default HP|Head | Multi-Headed": {
+   "s": "built",
+   "where": "engine.js: Extra Parts start at 1 HP (user ruling 2026-11-21)"
+  },
+  "Base|Default HP|Arm | Multi-Armed": {
+   "s": "built",
+   "where": "engine.js: Extra Parts start at 1 HP (user ruling 2026-11-21)"
+  },
+  "Base|Default HP|Leg | Multi-Legged": {
+   "s": "built",
+   "where": "engine.js: Extra Parts start at 1 HP (user ruling 2026-11-21)"
+  },
+  "Base|Default HP|Horns | Horny": {
+   "s": "built",
+   "where": "engine.js: Extra Parts start at 1 HP (user ruling 2026-11-21)"
+  },
+  "Base|Default HP|Tongue | Beast Tongue (Extremely Long)": {
+   "s": "built",
+   "where": "engine.js: Extra Parts start at 1 HP (user ruling 2026-11-21)"
+  },
+  "Base|Default HP|Tail | Prehensile Tail & Multi-Tailed": {
+   "s": "built",
+   "where": "engine.js: Extra Parts start at 1 HP (user ruling 2026-11-21)"
+  },
+  "Base|Default HP|Snake Body | Serpentine Creature": {
+   "s": "built",
+   "where": "engine.js: Extra Parts start at 1 HP (user ruling 2026-11-21)"
+  },
+  "Base|Default HP|Tentacle | Main Tentacle & Multi-Tentacled": {
+   "s": "built",
+   "where": "engine.js: Extra Parts start at 1 HP (user ruling 2026-11-21)"
+  },
+  "Base|Impregnation|Leaky Teats | Breasts Lactate.": {
+   "s": "built",
+   "where": "Pregnancy and birthing effects (actions.js preg, engine.js); wording change only in the Doc of 2026-11-21"
+  },
+  "Base|Impregnation|Leaky Teats | Breasts Lactate. MJ and Mana Loss are Doubled.": {
+   "s": "built",
+   "where": "Pregnancy and birthing effects (actions.js preg, engine.js); wording change only in the Doc of 2026-11-21"
+  },
+  "Base|Hostile Surroundings & Enemy Territory|Swelling Breasts | Breast Sensitivity Roll PP Gain is Quintupled.": {
+   "s": "built",
+   "where": "Pregnancy and birthing effects (actions.js preg, engine.js); wording change only in the Doc of 2026-11-21"
+  },
+  "Base|Hostile Surroundings & Enemy Territory|Leaky Teats | Breasts Lactate. MJ and Mana Loss are Tripled.": {
+   "s": "built",
+   "where": "Pregnancy and birthing effects (actions.js preg, engine.js); wording change only in the Doc of 2026-11-21"
+  },
+  "Items|Ordinary|- Broom": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Broom|What is this mess on the ground? Better sweep it away. Tidy up and Remove the following:": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Broom|- Shinobi No Jutsu: Traps": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Broom|- Rune Trap": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Broom|- Sticky Goop: Gooey Trap": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Umbrella|- PRISON": {
+   "s": "text",
+   "why": "P.R.I.S.O.N is a narrative tool that stays rule text (user decision 2026-10-23), so this immunity has nothing to act on"
+  },
+  "Items|Supernatural|- Poppet": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Poppet|Passive | Weight: Light | Held | OD (Untransformed): 10/10 | OD (Transformed): Same As Current Total": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Poppet|That looks kind of creepy. While the most popular depiction of a Poppet is their association with Ha": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Establishing The Magical Bond|Because of the wide array of cultures that utilize Poppets, the materials used to construct one are ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Establishing The Magical Bond|Blood | Any Target inflicted with Bleed.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Establishing The Magical Bond|Breast Milk | 10 MJ.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Establishing The Magical Bond|Clothing Scrap | Any Clothing except Environmental and Armor that had been Damaged.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Establishing The Magical Bond|Cum | Target must have Ejaculated within the past 2 Turns.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Establishing The Magical Bond|Hair | Only Targets with Shoulder Length or Longer Hair.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Establishing The Magical Bond|Pussy Juices | Target must have their Pussy Exposed and have at least 100 PP.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Establishing The Magical Bond|Sentimental Memento | Only Items with a Weight of 1 or Less. Item must be in Inventory.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Effects Of A Transformed Poppet|The Poppet will Transform once the Magical Bond has been created, taking on the appearance of the Su": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Effects Of A Transformed Poppet|Damage & Healing Any change to the Poppet OD will be reflected on the Subject HP and visa versa. The": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Reverting The Transformation|Both the Transformation and Magical Bond will be undone under the following conditions:": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Reverting The Transformation|- The Subject has a Successful Short Rest or Long Rest while the Poppet is in their Inventory.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Reverting The Transformation|- Poppet OD is Reduced to Zero.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Reverting The Transformation|- Poppet is Successfully Targeted with an Action Imbued with Nympha: Pure.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|High Tech|- N.U.L.L (Non-Euclidean Universal Limb Link)": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|EMP Ray|Cellphone | OD reduced to Zero.": {
+   "s": "built",
+   "where": "reg/item-combat.js EMP Ray: a Cellphone's OD to 0, other High Tech Items disabled for 1 turn (itemActive: empOff) (Doc of 2026-11-21)"
+  },
+  "Items|EMP Ray|Any High Tech Item | Disables Item. Lasts 1 Turn.": {
+   "s": "built",
+   "where": "reg/item-combat.js EMP Ray: a Cellphone's OD to 0, other High Tech Items disabled for 1 turn (itemActive: empOff) (Doc of 2026-11-21)"
+  },
+  "Items|Cost: 1 AP|- PRISON": {
+   "s": "text",
+   "why": "P.R.I.S.O.N is a narrative tool that stays rule text (user decision 2026-10-23), so this immunity has nothing to act on"
+  },
+  "Items|N.U.L.L (Non-Euclidean Universal Limb Link)|Passive | Classified As Both High Tech & Restrain Pacification Equipment | Initiated By Grapple |": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|N.U.L.L (Non-Euclidean Universal Limb Link)|Weight: Feathery | Wearable: Over Adornment | Roll Strength: 80 | OD 200/200": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|N.U.L.L (Non-Euclidean Universal Limb Link)|A metallic shackle-like device that can be adjusted in size to fit a variety of Different Body Parts": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|N.U.L.L (Non-Euclidean Universal Limb Link)|All Body Parts can be Equipped with a NULL. If their Head is transported, they will incapable of the": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|N.U.L.L (Non-Euclidean Universal Limb Link)|- Changing Position.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|N.U.L.L (Non-Euclidean Universal Limb Link)|- Targeting Characters and Items.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|N.U.L.L (Non-Euclidean Universal Limb Link)|- Evasion": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Interdimensional Space|Body Parts are sent to Interdimensional Space by Default. While inside, the Character will feel as i": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Paired NULL|Cost: 2 AP To Pair / 1 AP To Activate & Deactivate": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Paired NULL|If properly Paired, a part of the Body Part will materialize out of a Different NULL. They can be in": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Paired NULL|To Pair, the two NULL must be Equipped and have their sync buttons held down for a couple of seconds": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Paired NULL|A Paired NULL in use cannot be Equipped as a Wearable nor can it be Activated if Both Paired NULLs a": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Items|Ideal|Spellbound | Spells Cast Near it or Targeting Near Items will be Redirected to it instead.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Body|Wondrous Wings|- PRISON": {
+   "s": "built",
+   "where": "the Airborne immunity lists (Wondrous Wings, Levitation / Flight LIFT_IMMUNE, Vacuum Jump!) include P.R.I.S.O.N (Doc of 2026-11-21); P.R.I.S.O.N itself stays rule text"
+  },
+  "Soul|Idios Kosmos|- Spellbound": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Soul|Manakinesis: Spell Manipulation|Spell Magnet | Dispelled upon Two Spells.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Soul|Magic Null|No Magic can touch them. All Spells and Supernatural Item Effects harmlessly disperse into nothingne": {
+   "s": "gap",
+   "why": "Magic Null's immunity to Supernatural Item effects (Doc of 2026-11-21) isn't built; its Spell immunity is"
+  },
+  "Soul|Magic Null|- Supernatural Items": {
+   "s": "gap",
+   "why": "Magic Null's immunity to Supernatural Item effects (Doc of 2026-11-21) isn't built; its Spell immunity is"
+  },
+  "Soul|Spellbound|They are truly beloved by Spells to an obsessive degree. All Spells Cast Near Them or Targeting Near": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Soul|Spellbound|Sustained Spells will not be Redirected if they had been originally Cast outside the influence of a ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Soul|Effect On AOE & Omni Spells|AOE and Omni Spells will exclusively Target the Character.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Soul|Effect On AOE & Omni Spells|Any Spells that Inflict SD, Affect Stats, or Directly Change Roll Modifiers will be forcibly concent": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Soul|Effect On AOE & Omni Spells|(SD / Stat / Roll Modifier) x Number of Targets": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Soul|Attraction Limitations|If Multiple Characters within a Group has Spellbound, the Caster can decide who to Target. Spell Mag": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Magic|Spell Magnet|Transform Any Character or Item into a Magnet that Attracts Spells to them. Any Character under the ": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Magic|Spell Magnet|Sustained Spells will not be Redirected if they had been originally Cast outside the influence of Sp": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Magic|Effect On AOE & Omni Spells|This will warp even AOE and Omni Spells to exclusively Target the Character or Item with Spell Magne": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Magic|Effect On AOE & Omni Spells|Any Spells that Inflict SD, Affect Stats, or Directly Change Roll Modifiers will be forcibly concent": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Magic|Effect On AOE & Omni Spells|(SD / Stat / Roll Modifier) x Number of Targets": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Magic|Limitations|Only Spells of the Same Tier of Spell Magnet will be Attracted to the Character or Item. Multiple Ca": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Magic|Limitations|The Effects of Spell Magnet will be Dispelled upon the Character or Item being Successfully Targeted": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Magic|Limitations|SUCC can override Spell Magnet.": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
+  },
+  "Magic|Levitation|- PRISON": {
+   "s": "built",
+   "where": "the Airborne immunity lists (Wondrous Wings, Levitation / Flight LIFT_IMMUNE, Vacuum Jump!) include P.R.I.S.O.N (Doc of 2026-11-21); P.R.I.S.O.N itself stays rule text"
+  },
+  "Magic|Flight|- PRISON": {
+   "s": "built",
+   "where": "the Airborne immunity lists (Wondrous Wings, Levitation / Flight LIFT_IMMUNE, Vacuum Jump!) include P.R.I.S.O.N (Doc of 2026-11-21); P.R.I.S.O.N itself stays rule text"
+  },
+  "Physical|Vacuum Jump!|- PRISON": {
+   "s": "built",
+   "where": "the Airborne immunity lists (Wondrous Wings, Levitation / Flight LIFT_IMMUNE, Vacuum Jump!) include P.R.I.S.O.N (Doc of 2026-11-21); P.R.I.S.O.N itself stays rule text"
+  },
+  "Curses|Idios Kosmos|Spellbound | Canceling a Sustained Spell from a Character will instead give it to them. Spell must b": {
+   "s": "gap",
+   "why": "new in the Doc of 2026-11-21; not built yet"
   }
  }
 }

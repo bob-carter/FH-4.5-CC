@@ -141,6 +141,7 @@ REG("Shield Bearer", {
     has: () => ST.items.some(o => o.eq && !o.dropped && itemIs(o, "shield") && heldReady(o)),
     when: p =>
       (OFFR.includes(p.type) || p.type === "SPELL") &&
+      p.type !== "CUR" && // Roll Order: Curse | Resistance (Doc of 2026-11-21)
       !["Rune Trap", "Devious Trap"].includes(p.sr) &&
       !(p.pierce && p.pierce.length) &&
       !(p.tried || []).some(x => /^Shield/.test(x)),

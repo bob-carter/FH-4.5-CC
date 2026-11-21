@@ -470,19 +470,15 @@ Key: Offensive Roll | Reactionary Roll → Next Reactionary Roll if Previous Rol
 
 | Roll Order
 
-Attack | Evasion → Barrier
+Attack | Evasion → Barrier / Shield
 
-Lewd | Evasion → Barrier
+Lewd | Evasion → Barrier / Shield
 
-Curse | Evasion → Barrier → Resistance
+Curse | Resistance
 
-Grapple (No Limbs Bound) | Evasion → Barrier
+Grapple | Evasion → Barrier / Shield → Escape
 
-Grapple (Some Limbs Bound) | Escape → Evasion (Disabled If Legs Bound) → Barrier
-
-Grapple (All Limbs Bound) | Escape
-
-Violate (Before Penetration) | Evasion → Barrier
+Violate (Before Penetration) | Evasion → Barrier / Shield
 
 Violate (During Penetration) | Struggle → Barrier
 
@@ -807,21 +803,11 @@ Tongue: Beast Tongue (Extremely Long) Opponent Offensive Roll Penalty -20 Zero H
 
 Tail: Prehensile Tail Opponent Offensive Roll Penalty -20 Zero HP Consequence All Offensive Rolls Are Disabled for that Particular Tail.
 
-Wings: Wondrous Wings Opponent Offensive Roll Penalty -10 Zero HP Consequence Characteristic Disabled.
+Wings: Wondrous Wings Opponent Offensive Roll Penalty -10 Consequence From Taking Any Damage Characteristic Disabled.
 
 Snake Body: Serpentine Creature Opponent Offensive Roll Penalty N/A Zero HP Consequence Evasion is Halved for the Snake Body and Main Body (Rounded Down).
 
 Tentacle: Tentacle Opponent Offensive Roll Penalty -20 Zero HP Consequence All Offensive Rolls Are Disabled for that Particular Tentacle.
-
-Extra Parts
-
-Extra Body Parts can only be given if the following Characteristics are chosen:
-
-- Multi-Armed
-- Multi-Legged
-- Multi-Headed
-- Multi-Breasted
-- Multi-Tentacled
 
 ~~~~
 Default HP
@@ -838,17 +824,25 @@ Arm | 20
 
 Leg | 20
 
-Horns | 20
+All the following Extra Parts must be distributed at least 1 HP from their Max Total in order to use them.
 
-Tongue | 20
+| Characteristic
 
-Tail | 20
+Head | Multi-Headed
 
-Wings | 1
+Arm | Multi-Armed
 
-Snake Body | 40
+Leg | Multi-Legged
 
-Tentacle | 20
+Horns | Horny
+
+Tongue | Beast Tongue (Extremely Long)
+
+Tail | Prehensile Tail & Multi-Tailed
+
+Snake Body | Serpentine Creature
+
+Tentacle | Main Tentacle & Multi-Tentacled
 
 All Enemies are assigned a set amount of HP based on the discretion of the GM.
 
@@ -1681,7 +1675,7 @@ Increased Flow | -6 Pussy Struggle Roll.
 
 Swelling Breasts | Breast Sensitivity Roll PP Gain is Tripled.
 
-Leaky Teats | Breast Lactate.
+Leaky Teats | Breasts Lactate.
 
 Baby Bump | Her enlarged belly makes performing Actions difficult. The Character must make a Successful Dice Roll at the start of Every Turn or else suffer -1 Action for that Turn. This chance is determined by a 2 Sided Dice. Must Roll a 1 to Succeed.
 
@@ -1701,7 +1695,7 @@ Increased Flow | -8 Pussy Struggle Roll.
 
 Swelling Breasts | Breast Sensitivity Roll PP Gain is Quadrupled.
 
-Leaky Teats | Breast Lactate. MJ and Mana Loss are Doubled.
+Leaky Teats | Breasts Lactate. MJ and Mana Loss are Doubled.
 
 Baby Bump | Her enlarged belly makes performing Actions difficult. The Character must make a Successful Dice Roll at the start of Every Turn or else suffer -2 Action for that Turn. This chance is determined by a 2 Sided Dice. Must Roll a 1 to Succeed.
 
@@ -1729,9 +1723,9 @@ Tiredness | -24 to Attack, Grapple, Evasion, Escape, Struggle, and Resistance Ro
 
 Increased Flow | -10 Pussy Struggle Roll.
 
-Swelling Breasts | Breast Sensitivity Roll PP Gain is Quintuple.
+Swelling Breasts | Breast Sensitivity Roll PP Gain is Quintupled.
 
-Leaky Teats | Breast Lactate. MJ and Mana Loss are Tripled.
+Leaky Teats | Breasts Lactate. MJ and Mana Loss are Tripled.
 
 These Effects will last for Five Turns before disappearing. If Birthing is done outside Battle, these will take effect at the beginning of her Next Battle.
 

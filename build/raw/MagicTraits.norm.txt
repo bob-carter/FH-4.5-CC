@@ -465,6 +465,31 @@ If used with Malignus, it will instead cause the Character to make a Non-Erotic 
 Can only be Activated Once per Turn.
 
 ~~~~
+Spell Magnet
+
+Active | Neutral Action | Immediate Spell | Single-Target | Tier: Any
+
+Transform Any Character or Item into a Magnet that Attracts Spells to them. Any Character under the influence of Spell Magnet will cause Spells Cast Near Them or Targeting Near Characters to be Redirected to them instead. This includes even Spells that they themselves have Cast. Likewise, Any Item under its influence will Redirect Spells in a similar manner as well.
+
+Sustained Spells will not be Redirected if they had been originally Cast outside the influence of Spell Magnet.
+
+Effect On AOE & Omni Spells
+
+This will warp even AOE and Omni Spells to exclusively Target the Character or Item with Spell Magnet.
+
+Any Spells that Inflict SD, Affect Stats, or Directly Change Roll Modifiers will be forcibly concentrated to that Single Character or Item, multiplying the effect based on the Number of Targets.
+
+(SD / Stat / Roll Modifier) x Number of Targets
+
+Limitations
+
+Only Spells of the Same Tier of Spell Magnet will be Attracted to the Character or Item. Multiple Casting of Spell Magnet can be placed on the Same Character or Item, but Multiples of Spell Magnet with the Same Spell Tier cannot be Active at the Same Time regardless of who Casts the Spell. New incidences of the Same Spell Tier will Replace the previous one that had been Cast.
+
+The Effects of Spell Magnet will be Dispelled upon the Character or Item being Successfully Targeted with a Spell of the Corresponding Tier.
+
+SUCC can override Spell Magnet.
+
+~~~~
 Double Cast
 
 Passive
@@ -726,7 +751,7 @@ Anti-Magic
 
 Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Major
 
-Bestows immunity to all Magic. This includes helpful Magic from Allies. Additionally, as long as this Spell is Active, everyone under its effects cannot Cast or Maintain Any Spells except for Anti-Magic. Can Cancel Sustained Spells.
+Bestows immunity to All Magic. This includes helpful Magic from Allies and Supernatural Items. Additionally, as long as this Spell is Active, everyone under its effects cannot Cast or Maintain Any Spells except for Anti-Magic. Can Cancel Sustained Spells.
 
 Does not bestow Immunity to the following Magic:
 
@@ -2271,6 +2296,7 @@ This Spell can suspend someone a couple inches off the ground. While under the i
 Immunity to the following:
 
 - Knock Down
+- PRISON
 - Shinobi No Jutsu: Traps
 - Rune Trap
 - Sticky Goop: Gooey Trap
@@ -2289,6 +2315,7 @@ Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: M
 This Spell allows anyone to freely soar through the sky, becoming Airborne and allowing them to become Near other Airborne Characters. With their increased mobility, they can initiate an Additional Evasion Roll after a Failed Roll and is granted Immunity to the following:
 
 - Knock Down
+- PRISON
 - Shinobi No Jutsu: Traps
 - Rune Trap
 - Sticky Goop: Gooey Trap

@@ -4202,6 +4202,7 @@ Utility
 Ordinary
 
 - Hairdressing
+- Broom
 - Thermos
 - Mimikaki
 - Fragrant Mixture
@@ -4254,6 +4255,17 @@ Dryer
 Active | Weight: Medium | Held | OD: 10/10 | Cost: 1 AP
 
 For when you need to dry off in a hurry. Removes Wet from Character.
+
+~~~~
+Broom
+
+Active | Weight: Light | Held | OD: 10/10 | Cost: 1 AP
+
+What is this mess on the ground? Better sweep it away. Tidy up and Remove the following:
+
+- Shinobi No Jutsu: Traps
+- Rune Trap
+- Sticky Goop: Gooey Trap
 
 ~~~~
 Thermos
@@ -4562,6 +4574,7 @@ Teleportation (Used On Midair Character) | Must be used directly on Character.
 
 Gives Immunity to the following while Airborne:
 
+- PRISON
 - Rune Trap
 - Sticky Goop: Gooey Trap
 - Devious Trap
@@ -4648,6 +4661,7 @@ Supernatural
 - Tria Prima
 - Thoth Tarot
 - Spiritual Object
+- Poppet
 - Iron Bell
 - Yoni Egg
 - Grimoire
@@ -4976,6 +4990,47 @@ Wand + Dagger = Fulgur
 Cup + Coin = Glacialis
 
 All Four Spiritual Objects = Sacratus or Malignus
+
+~~~~
+Poppet
+
+Passive | Weight: Light | Held | OD (Untransformed): 10/10 | OD (Transformed): Same As Current Total HP of Subject
+
+That looks kind of creepy. While the most popular depiction of a Poppet is their association with Haitian Vodou in the form of a Voodoo Doll, in reality they are present in nearly every human culture. From being used as a focal point for prayers in Christianity to severing the dead in Ancient Egyptian tombs to even the Greeks using them to Curse their foes. The idea of representing a person with a doll and establishing a connection between the two is an idea deeply rooted in the Collective Unconscious of Humanity.
+
+Establishing The Magical Bond
+
+Because of the wide array of cultures that utilize Poppets, the materials used to construct one are quite diverse. Cloth, wax, clay, and wood are the most common. Regardless of the material or origin, the most important part of making use of a Poppet is creating the Magical Bond between the Poppet itself and the intended Subject. This requires incorporating something personal into the Poppet that belonged to the Subject. The following can be obtained to create a Magical Bond. This can be taken from Themselves or a Near Character for 1 AP. Once obtained, it can be properly absorbed into the Poppet for 1 AP.
+
+| Condition For Obtaining
+
+Blood | Any Target inflicted with Bleed.
+
+Breast Milk | 10 MJ.
+
+Clothing Scrap | Any Clothing except Environmental and Armor that had been Damaged.
+
+Cum | Target must have Ejaculated within the past 2 Turns.
+
+Hair | Only Targets with Shoulder Length or Longer Hair.
+
+Pussy Juices | Target must have their Pussy Exposed and have at least 100 PP.
+
+Sentimental Memento | Only Items with a Weight of 1 or Less. Item must be in Inventory.
+
+Effects Of A Transformed Poppet
+
+The Poppet will Transform once the Magical Bond has been created, taking on the appearance of the Subject. Any Actions performed on the Poppet will be transferred onto the Subject. The Actions that can be performed are the following:
+
+Damage & Healing Any change to the Poppet OD will be reflected on the Subject HP and visa versa. The Character inflicting this change can freely dictate what Body Parts of the Subject is Affected. Lewd & Violate Both Lewd and Violate can be used freely on the Poppet to force the Subject to make Sensitivity Rolls. While the appearance of the Popplet is, for the most part, a simplified caricature of the Subject, their Mouth, Ass, and Genitalia can complete All Stages of Penetration. Since the violation is being technically done to the Popplet, this does prevent the Subject from making Struggle Rolls against the Penetration. Virginity cannot be taken with this method. Fluid Transfer Any Fluids given to the Poppet will be magically transported to the Subject. This includes the following: Consumable Liquids Injectables Concoctions Toxins Milk Semen Supernatural Spells, Authorities, Blessings, and Curses placed on the Poppet will transfer to the Subject as long as they are not either Immune or have Effects that do not apply to them. The Character weaving these can freely dictate what Body Parts of the Subject are Affected. Item Modifications Any Modifications given to the Poppet will Affect the Subject as if it had been Equipped to their Main Body.
+
+Reverting The Transformation
+
+Both the Transformation and Magical Bond will be undone under the following conditions:
+
+- The Subject has a Successful Short Rest or Long Rest while the Poppet is in their Inventory.
+- Poppet OD is Reduced to Zero.
+- Poppet is Successfully Targeted with an Action Imbued with Nympha: Pure.
 
 ~~~~
 Iron Bell
@@ -6216,6 +6271,7 @@ High Tech
 - R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster)
 - T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle)
 - C.A.P.T.U.R.E (Capsulize Atomic Portable Titanium Utilitarian Restrain Ellipsoid)
+- N.U.L.L (Non-Euclidean Universal Limb Link)
 - P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)
 - S.U.C.C (Supernatural Unit Concavity Creator)
 - S.P.L.U.R (Super Pressurized Lactation Udder Rifle)
@@ -6274,9 +6330,9 @@ Audio Recorder | All Recordings are wiped.
 
 Professional Camera | Disables Item. Lasts 1 Turn.
 
-Cellphone | HP reduced to Zero.
+Cellphone | OD reduced to Zero.
 
-Any High Tech Item | Inflict 5 True Damage.
+Any High Tech Item | Disables Item. Lasts 1 Turn.
 
 The pulse created is quite powerful, but has a short range and can only Target Near Opponents.
 
@@ -6290,6 +6346,7 @@ The power of Flight, now made portable. 1 AP to become Airborne or Grounded.
 Immunity to the following while Airborne:
 
 - Knock Down
+- PRISON
 - Shinobi No Jutsu: Traps
 - Rune Trap
 - Sticky Goop: Gooey Trap
@@ -6590,6 +6647,35 @@ The CAPTURE is physically pressed against the Target and absorbs them. This is i
 If the Target Succeeds, not only will they be free but also the CAPTURE will be Destroyed.
 
 Success will ensure the Target is completely unable to free themselves. All Characteristics and Traits will Disabled. They are considered Defeated unless they are willingly released for 1 AP or the CAPTURE is Destroyed.
+
+~~~~
+N.U.L.L (Non-Euclidean Universal Limb Link)
+
+Passive | Classified As Both High Tech & Restrain Pacification Equipment | Initiated By Grapple |
+
+Weight: Feathery | Wearable: Over Adornment | Roll Strength: 80 | OD 200/200
+
+A metallic shackle-like device that can be adjusted in size to fit a variety of Different Body Parts. When Placed, it can utilize a Portal to transport the Body Part to either an Interdimensional Space or a Paired NULL.
+
+All Body Parts can be Equipped with a NULL. If their Head is transported, they will incapable of the following Actions:
+
+- Changing Position.
+- Targeting Characters and Items.
+- Evasion
+
+Interdimensional Space
+
+Body Parts are sent to Interdimensional Space by Default. While inside, the Character will feel as if their Body Part is missing.
+
+Paired NULL
+
+Cost: 2 AP To Pair / 1 AP To Activate & Deactivate
+
+If properly Paired, a part of the Body Part will materialize out of a Different NULL. They can be interacted with like normal. Mouth, Ass, and Genitalia from a NULL can be used with Lewd or Violate Actions while Held.
+
+To Pair, the two NULL must be Equipped and have their sync buttons held down for a couple of seconds. NULL cannot be Paired with Multiple NULL. If a NULL is already Paired and is Paired with a Different NULL, the Previous Pairing will be desynced and replaced with the New Pairing.
+
+A Paired NULL in use cannot be Equipped as a Wearable nor can it be Activated if Both Paired NULLs are currently being Worn.
 
 ~~~~
 P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)
@@ -7524,9 +7610,7 @@ The Mana Cost with Barrier Burst would be 100 at Half and 200 when Equipped.
 ~~~~
 Titanium Carbon Fiber Net
 
-Passive | Initiated By Grapple | Weight: Cumbersome | Wearable: Over Adornment
-
-Roll Strength: 50 | OD 40/40
+Passive | Initiated By Grapple | Weight: Cumbersome | Wearable: Over Adornment | Roll Strength: 50 | OD 40/40
 
 Built for extreme conditions and abuse. Can be used to restrain All Limbs at Once by Targeting the Main Body. This includes All Non-Human Body Parts. Requires Four Simultaneous Successful Escape Rolls within the Same Turn.
 
@@ -8315,6 +8399,8 @@ Magic Resistant | Item itself has the Effects of Magic Resistant.
 Magic Null | Item itself has the Effects of Magic Null.
 
 Mundane | Item ID and Extra Physical Damage Doubled.
+
+Spellbound | Spells Cast Near it or Targeting Near Items will be Redirected to it instead.
 
 Extra Extraordinary | Item Mana Doubled and ID reduced to 1.
 

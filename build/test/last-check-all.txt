@@ -1,7 +1,10 @@
-Full check: current v0.7.63.0 against HEAD (c5050f9)
-Goldens: 2431 / 2431 match
-Interactions: 26 / 26 match
-Tables: identical (464 entries)
-Rules: 523 / 523 pass
+Full check: current v0.7.64.0 against HEAD (5d78e2a)
+Goldens: 2441 / 2441 match
+Interactions: 24 / 26 match
+  boosts: setup state, sheets state log, abilities state, rolls state, chained and moved state, turns state log, battle end state
+  boost rules: setup state, values state, attacks state, mana aura state, evasion state log
+Tables: 1 differences (464 entries)
+  RX Shield Bearer: differs
+Rules: 528 / 528 pass
 Files: 71 / 71 pass
-PASSED in 142 s
+FAILED in 161 s

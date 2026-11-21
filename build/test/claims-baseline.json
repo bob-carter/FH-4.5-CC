@@ -2,11 +2,11 @@
  "books": {
   "Base": {
    "open": 0,
-   "built": 700
+   "built": 684
   },
   "Items": {
    "open": 0,
-   "built": 831
+   "built": 830
   },
   "Body": {
    "open": 0,
@@ -18,7 +18,7 @@
   },
   "Magic": {
    "open": 0,
-   "built": 1084
+   "built": 1083
   },
   "Physical": {
    "open": 0,

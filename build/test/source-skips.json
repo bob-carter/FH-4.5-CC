@@ -526,5 +526,9 @@
  "Items|unread|Feminine": {
   "s": "skip",
   "why": "a sub-heading inside Underpants (Feminine presets follow)"
+ },
+ "Items|heading|Paired NULL": {
+  "s": "skip",
+  "why": "a part of N.U.L.L's rule text (read with it): pairing two NULLs (2026-11-21 Doc)"
  }
 }

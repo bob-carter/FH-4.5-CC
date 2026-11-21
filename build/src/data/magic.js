@@ -12,7 +12,7 @@ X("Elemental Resistance",{},{t:EL6,multi:1}); X("Elemental Immunity",{},{t:EL6,m
 G("Elemental","Power & Control",0);
 X("Elemental Boost",{},{t:EL6,multi:1}); N("World Flow","Elemental Break");
 G("Manakinesis","Spell Manipulation",0);
-N("Overcharged","Lock On","Double Cast","Boom Expert","Omni-Directional","Rune Trap","Magic Mimicry","Copycat","Charge Party","Careful Casting","Selective Casting","Rapid Fire","Power Bomb","Dense Mix","Combo Spell");
+N("Overcharged","Lock On","Spell Magnet","Double Cast","Boom Expert","Omni-Directional","Rune Trap","Magic Mimicry","Copycat","Charge Party","Careful Casting","Selective Casting","Rapid Fire","Power Bomb","Dense Mix","Combo Spell");
 G("Manakinesis","Mana Manipulation",0);
 N("Mana Drip","Sharing Is Caring","Mana Aura","Fatigue","Mana Cocoon","Mana Loan","Magic Devour","Anti-Magic","Incorporeal","Shift Phase","Armory Creation","Phantom Armor");
 G("Telepathy","",0);

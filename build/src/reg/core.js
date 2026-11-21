@@ -542,7 +542,16 @@ function regOwned(st) {
 }
 // an Item copy whose record runs: equipped, not dropped, not stored away
 function itemActive(o) {
-  return !!(o && o.eq && !o.dropped && !o.stored && !o.paStop && !(o.broken && !(o.od > 0)) && BYKEY[o.key]); // paStop: integrated into Power Armor that can't use it now (reg/tech.js)
+  return !!(
+    o &&
+    o.eq &&
+    !o.dropped &&
+    !o.stored &&
+    !o.paStop &&
+    o.empOff == null &&
+    !(o.broken && !(o.od > 0)) &&
+    BYKEY[o.key]
+  ); // paStop: integrated into Power Armor that can't use it now (reg/tech.js)
 }
 REG_LIVE = true;
 const regOrd = (R, key) => (R.orders && R.orders[key] != null ? R.orders[key] : +R.order || 0);
