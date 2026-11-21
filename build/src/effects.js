@@ -410,6 +410,8 @@ function fxResult(raw, dice, total, cap) {
     jinxed = false;
   const j = fxFlag(ST, "jinx"),
     l = fxFlag(ST, "lucky");
+  // Jinx and Lucky on the same character neutralize each other (Magic Traits: "The Effects of Jinx can be neutralized with Lucky")
+  if (j && l) return [total, "Jinx and Lucky neutralize each other"];
   if (j && raw <= Math.ceil((dice * j.flags.jinx) / 100)) {
     out = 1;
     jinxed = true;

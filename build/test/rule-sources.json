@@ -14045,5 +14045,15 @@
    "b": "Physical",
    "q": "Cannot be used on any Character being Bound / Penetrated or Binding / Penetrating Another Character."
   }
+ ],
+ "m.jinxLucky": [
+  {
+   "b": "Magic",
+   "q": "The Effects of Jinx can be neutralized with Lucky."
+  },
+  {
+   "b": "Magic",
+   "q": "The Effects of Lucky can be neutralized with Jinx."
+  }
  ]
 }
