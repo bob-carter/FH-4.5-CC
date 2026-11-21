@@ -1,7 +1,7 @@
 {
-  "name": "fallen-heroine-4.5-cc",
+  "name": "fallen-heroine-4.5-simulator",
   "private": true,
-  "description": "Fallen Heroine 4.5 Character Creator: build and test tools (node build/build.js)",
+  "description": "Fallen Heroine 4.5 Simulator: build and test tools (node build/build.js)",
   "scripts": {
     "build": "node build/build.js",
     "check": "node build/test/tools/check-all.js",

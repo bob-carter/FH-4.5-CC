@@ -1,9 +1,11 @@
-# Fallen Heroine 4.5 CC — Handoff
+# Fallen Heroine 4.5 Simulator — Handoff
+
+(Called "Fallen Heroine 4.5 CC" until v0.7.47.0; renamed in v0.7.48.0, and the folder moves to `C:\Users\justi\Documents\Fallen Heroine 4.5 Simulator`. Older notes below may use the old name.)
 
 ## What this is
 A single self-contained HTML **character sheet + character creator + encounter tool** for the *Fallen Heroine 4.5* lewd TTRPG, built from the user's rulebook PDFs (`C:\Users\justi\Downloads\`: Base Mechanics-combined, Body Characteristics, Soul Characteristics, Physical Traits, Magic Traits, Curses and Blessings, Items, Character Sheet Template). Every rulebook entry (~1,186 Characteristics / Traits / Items / Curses / Blessings, 169 clothing presets, item modifications) is selectable, and modifiers and rules are applied automatically.
 
-- **Deliverable:** `Fallen Heroine 4.5 CC.html` (~1.9 MB, works offline, data in `localStorage` key `tabletop-sheet.v2`).
+- **Deliverable:** `Fallen Heroine 4.5 Simulator.html` (~1.9 MB, works offline, data in `localStorage` key `tabletop-sheet.v2`).
 - **Current version:** v0.5.11.0 (2026-10-29; four parts at the user's request, set by hand in version.json: `bump.js` adds to the third number). Semantic versioning ("4.5" is the rules version; the app version is separate).
 - **Status:** the registry refactor (`REGISTRY-PLAN.md`, phases 0–8) is finished: every entry's behaviour is in its registry record or in its data, and the shared code names no entry (the name-check counter is 0). `unimplemented-entries.html` (rebuilt on every build) lists what is left: 25 entries (narrative / GM / no-effect ones, Tool Conversion, Cryptoid Symbiont) and 8 boost texts.
 
@@ -189,7 +191,7 @@ The rules author's Google Doc (https://docs.google.com/document/d/1rzu_bKwJCISiI
 
 ## Project layout
 ```
-Fallen Heroine 4.5 CC.html   ← build output (never edit directly)
+Fallen Heroine 4.5 Simulator.html   ← build output (never edit directly)
 unimplemented-entries.html   ← rebuilt by every build (build/test/report.js)
 Rulebook.html                ← (git-ignored, not in zips) a searchable copy of the rules author’s Google Doc for reading on a phone: node build/rulebook.js (from build/raw/*.norm.txt; rebuild after re-importing the doc). User request 2026-10-30
 Encyclopedia.html            ← the user's personal reference, built only when asked: node build/encyclopedia.js (template build/encyclopedia-template.html; git-ignored, not in zips). ENCYCLOPEDIA-PROPOSAL.md "As built"
@@ -471,4 +473,4 @@ REG("Hostage", { order: 20, always: {damaged(st, r, p, part){ … }} });  // alw
 - **Versioning:** a new version number only when asked, or once per registry phase while that plan ran; `node build/bump.js "notes"` before the first build of the version.
 
 ## Prompt for a new session
-> You are continuing work on **Fallen Heroine 4.5 CC**, a single-file HTML character sheet / creator / encounter tool for the Fallen Heroine 4.5 TTRPG. Read `HANDOFF.md` first (especially "How an entry's behaviour is written"), then the slot table at the top of `build/src/reg/core.js`. Never edit `Fallen Heroine 4.5 CC.html` directly: change `build/src` (entry behaviour goes in its record in `build/src/reg/<book>.js`, data in `build/src/data`), run `node build/build.js`, and verify: the sheet in the Browser pane via the "sheet" preview server, and the regression runner via the "tests" server (`runAll()`, `interactions()`, `tables()`). Rule text is in `build/raw/*.norm.txt`. Use in-page dialogs (`ask` / `askText` / `note`). Current version: v0.4.21. Make a new version only when the user asks (or once per ruleset-check phase) (`node build/bump.js "notes"` before the first build). Small changes go in `CHANGES-SINCE-CHECK.md`; the full check runs at a version bump or on request. The character portrait stays a mockup. Current work: `RULESET-CHECK-PLAN.md`, Phases 1–2 done at v0.4.20 / v0.4.21 (the section 6 questions are answered, see "In progress"); start Phase 3. The user receives a zip of the project after each phase (GitHub pushes are off for now). Log readings that need the rules author in `RULES-FOR-CLARIFICATION.md`.
+> You are continuing work on **Fallen Heroine 4.5 Simulator**, a single-file HTML character sheet / creator / encounter tool for the Fallen Heroine 4.5 TTRPG. Read `HANDOFF.md` first (especially "How an entry's behaviour is written"), then the slot table at the top of `build/src/reg/core.js`. Never edit `Fallen Heroine 4.5 CC.html` directly: change `build/src` (entry behaviour goes in its record in `build/src/reg/<book>.js`, data in `build/src/data`), run `node build/build.js`, and verify: the sheet in the Browser pane via the "sheet" preview server, and the regression runner via the "tests" server (`runAll()`, `interactions()`, `tables()`). Rule text is in `build/raw/*.norm.txt`. Use in-page dialogs (`ask` / `askText` / `note`). Current version: v0.4.21. Make a new version only when the user asks (or once per ruleset-check phase) (`node build/bump.js "notes"` before the first build). Small changes go in `CHANGES-SINCE-CHECK.md`; the full check runs at a version bump or on request. The character portrait stays a mockup. Current work: `RULESET-CHECK-PLAN.md`, Phases 1–2 done at v0.4.20 / v0.4.21 (the section 6 questions are answered, see "In progress"); start Phase 3. The user receives a zip of the project after each phase (GitHub pushes are off for now). Log readings that need the rules author in `RULES-FOR-CLARIFICATION.md`.
