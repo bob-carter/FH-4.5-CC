@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.52.0",
+  "version": "0.7.53.0",
   "changelog": [
+    {
+      "v": "0.7.53.0",
+      "date": "2026-11-21",
+      "notes": [
+        "No sheet change: the four goldens v0.7.49.0 changed (Vibrator Remote H / E, holds and escapes, double cocked) re-recorded with the user's approval."
+      ]
+    },
     {
       "v": "0.7.52.0",
       "date": "2026-11-21",

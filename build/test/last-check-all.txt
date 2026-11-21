@@ -1,7 +1,7 @@
-Full check: current v0.7.52.0 against HEAD (a9477f3)
-Goldens: 2427 / 2431 match; 4 differ: Item:Vibrator Remote|H (use it: log), Item:Vibrator Remote|E (use it: log), setup:holds and escapes (penetrated to stage 3: state/log), setup:double cocked (both holes: state/log)
+Full check: current v0.7.53.0 against HEAD (e6d2e97)
+Goldens: 2431 / 2431 match
 Interactions: 26 / 26 match
 Tables: identical (462 entries)
 Rules: 497 / 497 pass
 Files: 71 / 71 pass
-FAILED in 154 s
+PASSED in 155 s
