@@ -545,6 +545,7 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
       r.push(dwT(dw,([A,X])=>{ h.give(A,"Trick Shot"); A.manual={ATT:500}; window.__testRand=()=>0.5; const L=h.roll(A,X,"ATT",{vsPart:"Main Body",trick:true}); return [(L[0]||{}).total,!!(L[0]||{}).under].join(","); }));
       return r; };
     return [[[50,"100,true"],[43,"90,true"]],[go(0),go(1)]]; });
+  rule("dw.follow","Dedicated Warrior: Follow! One Extra Action (ruling: +1 AP each time they follow someone)",()=>{ const go=dw=>dwT(dw,([A,X])=>{ h.give(A,"Follow!"); h.go(A); REGS["Follow!"].ability.use({t:TAB_ID(X)}); const a=A.cur.ap; moveCompanions(X,(groupOf(X)||{}).id); return A.cur.ap-a; }); return [[0,1],[go(0),go(1)]]; });
   // ---- items on the ground at Positions (2026-10-28)
   rule("pile.drop","A Dropped Item lies at its holder's Position: out of their inventory, in that group's pile",()=>{ const [A,X]=pair(); const w=eqIt(X,"Weapon User"); X.bound[w.slot]=true; h.go(X); commit(); const g=groupOf(X); return [[false,true,"Weapon User"],[X.items.includes(w),((ENC.piles||{})[g.id]||[]).some(x=>x.o===w),((ENC.piles[g.id]||[]).find(x=>x.o===w)||{}).owner===TAB_ID(X)?"Weapon User":"?"]]; });
   rule("pile.take","Anyone at that Position can Take it (1 AP in battle; free with Quick Retrieval and outside battle); it goes to their inventory",()=>{ const [A,X]=pair(); const w=eqIt(X,"Weapon User"); X.bound[w.slot]=true; h.go(X); commit(); h.go(A); const ap=A.cur.ap; ACT.pileTake({dataset:{id:w.id}}); const took=A.items.includes(w)&&!!w.eq, paid=ap-A.cur.ap;

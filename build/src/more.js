@@ -208,7 +208,11 @@ function moveCompanions(st, gid) {
       } finally {
         BC_VOLUNTARY--;
       }
-      out.push(tabName(t) + " follows");
+      // Follow! with Dedicated Warrior (~Movement~): One Extra Action each time they follow someone (user ruling 2026-11-21)
+      if (regRule(t, "followAction") && regRule(t, "dwUpgrades")) {
+        t.cur.ap = (t.cur.ap | 0) + 1;
+        out.push(tabName(t) + " follows (+1 AP)");
+      } else out.push(tabName(t) + " follows");
     }
     const c = fxNamed(t, "Carried");
     if (c && c.flags.carriedBy === TAB_ID(st)) {

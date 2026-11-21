@@ -14471,5 +14471,15 @@
    "r": "Trick Shot (Dedicated Warrior): the -10 applies to the attacker's roll.",
    "d": "2026-11-21"
   }
+ ],
+ "dw.follow": [
+  {
+   "b": "Soul",
+   "q": "One Extra Action."
+  },
+  {
+   "r": "Follow! (Dedicated Warrior): One Extra Action when they follow someone.",
+   "d": "2026-11-21"
+  }
  ]
 }

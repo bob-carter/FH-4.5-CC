@@ -1048,6 +1048,7 @@ REG("Focused Release", {
   }
 });
 REG("Follow!", {
+  rules: { followAction: 1 }, // Dedicated Warrior: One Extra Action when they follow (more.js moveCompanions)
   ability: {
     ui: () => pickTab(nearOf(ST), "Near character"),
     toggle: () => !!fxNamed(ST, "Following"),
