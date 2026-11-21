@@ -52,7 +52,7 @@ G("Utility","Supernatural",0);
 N("Unrefined Gemstone","Cross","Tria Prima","Thoth Tarot","Spiritual Object","Poppet","Iron Bell","Yoni Egg","Grimoire","Seals of Ars Goetia");
 GOETIA();
 G("Utility","High Tech",0);
-N("Photoacoustic Microphone","Hyperspace Cube","EMP Ray","Jetpack","Gravity Drive","Magnetic Rise","Jet Boots","Augmented Reality Visor","O.R.A.L. (Oxygen Recycler Artificial Lung)","M.A.T.E.D. (Mass Atomization Temporal Euclid Device)","R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster)","T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle)","C.A.P.T.U.R.E (Capsulize Atomic Portable Titanium Utilitarian Restrain Ellipsoid)","N.U.L.L (Non-Euclidean Universal Limb Link)","P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)","S.U.C.C (Supernatural Unit Concavity Creator)","Suction Cups","S.P.L.U.R (Super Pressurized Lactation Udder Rifle)","Pressure Tank","Milk Rifle","D.R.A.I.N (Detain Remove Analyze Isolate Negate)");
+N("Photoacoustic Microphone","Hyperspace Cube","EMP Ray","Jetpack","Gravity Drive","Magnetic Rise","Jet Boots","Augmented Reality Visor","O.R.A.L. (Oxygen Recycler Artificial Lung)","M.A.T.E.D. (Mass Atomization Temporal Euclid Device)","R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster)","T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle)","C.A.P.T.U.R.E (Capsulize Atomic Portable Titanium Utilitarian Restrain Ellipsoid)","P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)","S.U.C.C (Supernatural Unit Concavity Creator)","Suction Cups","S.P.L.U.R (Super Pressurized Lactation Udder Rifle)","Pressure Tank","Milk Rifle","D.R.A.I.N (Detain Remove Analyze Isolate Negate)");
 X("C.O.N.D.O.M.S. (Compact Omnidirectional Non-Euclidean Dome Oscillating Molecular",{},{t:[["Light (W1, layers back in 5 turns)",{},{},[],[],{w:1,od:1}],["Medium (W2, layers back in 4 turns)",{},{},[],[],{w:2,od:1}],["Heavy (W4, layers back in 3 turns)",{},{},[],[],{w:4,od:1}],["Cumbersome (W8, layers back in 2 turns)",{},{},[],[],{w:8,od:1}],["Leaden (W16, layers back in 1 turn)",{},{},[],[],{w:16,od:1}]]});
 G("Pacification Equipment","Headwear",0);
 X("Blindfold",{SEN:5}); N("Trance Goggles","Brainwashing Headphones");
@@ -76,7 +76,7 @@ X("Brainwash Oil",{RES:-10},{note:"Applies to the character it was used on; stac
 G("Pacification Equipment","Restraints",0);
 N("Tape","Zip Tie","Handcuffs");
 X("Animal Gear",{ESC:-5,STR:-5,RES:-5});
-N("Chastity Device","Special Key","Rope","Hardening Glue","Steel Chains","Bodysack","Titanium Carbon Fiber Net");
+N("Chastity Device","Special Key","Rope","Hardening Glue","Steel Chains","Bodysack","Titanium Carbon Fiber Net","N.U.L.L (Non-Euclidean Universal Limb Link)"); // N.U.L.L: "Classified As Both High Tech & Restrain Pacification Equipment"
 G("Pacification Equipment","Impact",0);
 X("Paddle",{},{c:[["Using (+5 Lewd)",{LEW:5},1]]});
 X("Cane",{},{c:[["Using (+10 Lewd)",{LEW:10},1]]});

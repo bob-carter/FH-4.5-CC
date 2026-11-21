@@ -249,6 +249,133 @@ function peFreeParts(w, r) {
   });
   return (r.boundParts || []).length ? "freed: " + r.boundParts.join(", ") : "";
 }
+// N.U.L.L: placed on a body part (a Grapple), it sends the part to Interdimensional Space: it can't be used or aimed at. A Head sent
+// there can't change Position, Target anyone, or Evade. Paired (2 AP) with a NULL they hold and switched on (1 AP), the part comes out
+// of that NULL: its holder can reach it at any range, and the Mouth, Ass and Genitalia with Lewd and Violate. Left as rule text: a
+// part sent out of a NULL worn by someone else
+const nullFx = (st, part) => fxList(st).find(e => e.flags && e.flags.nullPart === part);
+// the transported part a Lewd / Violate Zone lands on (Oral: the Head or Mouth; Pussy / Clit / Cock: the Genitalia; …)
+const NULL_ZONE = {
+  O: /Head|Mouth|Lips/,
+  P: /Pussy|Genital|Clit/,
+  CT: /Clit|Pussy|Genital/,
+  CK: /Cock|Genital/,
+  A: /Ass/,
+  B: /Breast|Chest/,
+  N: /Nipple|Breast|Chest/
+};
+const nullZone = (st, z) =>
+  fxList(st).find(e => e.flags && e.flags.nullPart && NULL_ZONE[z] && NULL_ZONE[z].test(e.flags.nullPart));
+const nullHeld = (A, T, part) =>
+  A.items.some(
+    o =>
+      o.eq &&
+      !o.dropped &&
+      BYKEY[o.key] &&
+      BYKEY[o.key].n === "N.U.L.L (Non-Euclidean Universal Limb Link)" &&
+      o.nullOn &&
+      o.nullPair &&
+      (T.peApplied || []).some(r => r.id === o.nullPair && r.part === part)
+  );
+REG("N.U.L.L (Non-Euclidean Universal Limb Link)", {
+  order: 5,
+  applied: {
+    placed(w, r) {
+      const head = /Head/.test(r.part || "");
+      addEffect(w, {
+        name: "N.U.L.L: " + (r.part || "body part"),
+        src: "N.U.L.L",
+        flags: Object.assign({ nullPart: r.part || "", nullRec: r.id }, head ? { noMove: 1, noTarget: 1 } : {}),
+        dis: head ? ["EVA"] : [],
+        note:
+          (r.part || "The part") +
+          " is in Interdimensional Space" +
+          (head ? ": no changing Position, Targeting or Evasion" : "")
+      });
+      return (r.part || "the part") + " sent to Interdimensional Space";
+    },
+    removed(w, r) {
+      w.temps = fxList(w).filter(e => !(e.flags && e.flags.nullRec === r.id));
+      return (r.part || "the part") + " is back";
+    }
+  },
+  always: {
+    // aiming at a part in Interdimensional Space (not through a paired NULL), or using one of their own
+    block(st) {
+      const R = st.roll;
+      if (R.part && nullFx(st, R.part)) return ["N.U.L.L", R.part + " is in Interdimensional Space"];
+      const T = rollTargets().filter(t => t !== st);
+      const t = T.find(x => R.vsPart && nullFx(x, R.vsPart) && !nullHeld(st, x, R.vsPart));
+      if (t) return ["N.U.L.L", tabName(t) + "'s " + R.vsPart + " is in Interdimensional Space"];
+      if (["LEW", "VIO"].includes(R.type) && R.vsZone) {
+        const z = T.find(x => {
+          const e = nullZone(x, R.vsZone);
+          return e && !nullHeld(st, x, e.flags.nullPart);
+        });
+        if (z)
+          return [
+            "N.U.L.L",
+            tabName(z) + "'s " + nullZone(z, R.vsZone).flags.nullPart + " is in Interdimensional Space"
+          ];
+      }
+    }
+  },
+  // the paired, switched-on NULL they hold: Lewd / Violate the part at any range
+  rangeOK(st, o, key) {
+    if (!["LEW", "VIO"].includes(key) || !o.nullOn || !o.nullPair) return;
+    return rollTargets().some(t => (t.peApplied || []).some(r => r.id === o.nullPair));
+  },
+  itemUI: (st, o, i) => {
+    const L = [];
+    TABS.forEach(t =>
+      (t.peApplied || []).forEach(
+        r =>
+          BYKEY[r.key] &&
+          BYKEY[r.key].n === "N.U.L.L (Non-Euclidean Universal Limb Link)" &&
+          r.by === TAB_ID(st) &&
+          L.push([r.id, tabName(t) + ": " + (r.part || "?")])
+      )
+    );
+    return L.length
+      ? `<label class="inline">Paired with ${sel(`items.${i}.nullPick`, L, o.nullPick || L[0][0], 'style="width:auto"')}</label>` +
+          (o.nullPair ? `<span class="muted">${o.nullOn ? "On" : "Off"}</span>` : "")
+      : '<span class="muted">no NULL of yours placed</span>';
+  },
+  use: {
+    cost: o => ({ AP: o.nullPair && o.nullPair === o.nullPick ? 1 : 2 }),
+    run(st, o) {
+      const pick =
+        o.nullPick ||
+        (() => {
+          let id = "";
+          TABS.forEach(t =>
+            (t.peApplied || []).forEach(r => {
+              if (
+                !id &&
+                BYKEY[r.key] &&
+                BYKEY[r.key].n === "N.U.L.L (Non-Euclidean Universal Limb Link)" &&
+                r.by === TAB_ID(st)
+              )
+                id = r.id;
+            })
+          );
+          return id;
+        })();
+      if (!pick) {
+        note("Place a NULL on someone first.");
+        return false;
+      }
+      if (o.nullPair !== pick) {
+        o.nullPair = pick;
+        o.nullPick = pick;
+        o.nullOn = 0;
+        return "paired (the previous pairing is desynced)";
+      }
+      o.nullOn = o.nullOn ? 0 : 1;
+      return "Paired NULL " + (o.nullOn ? "On: the part comes out of it" : "Off");
+    }
+  }
+});
 REG("Titanium Carbon Fiber Net", {
   order: 5,
   // every limb at once, Non-Human ones too (four simultaneous Escape Rolls are rule text)

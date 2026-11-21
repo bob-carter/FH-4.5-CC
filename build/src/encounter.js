@@ -194,7 +194,17 @@ function rollMode() {
   if (R.type === "ATT" && R.whirl && regRule(ST, "whirlwind")) return "whirl";
   return "single";
 }
+// a Spell pulled to a Spell Magnet or a Spellbound character (reg/magic-r-y.js spellAttract): how many targets it stood in for
+let SPELL_CONC = 1;
 function rollTargets() {
+  const L = rollTargetsRaw();
+  SPELL_CONC = 1;
+  if (!isSpellRoll() || typeof spellAttract !== "function") return L;
+  const a = spellAttract(L, spellTierNow());
+  SPELL_CONC = a.n;
+  return a.L;
+}
+function rollTargetsRaw() {
   const R = ST.roll,
     mode = rollMode();
   if (mode === "omni") return TABS.filter(s => s !== ST || R.omniSelf); // Base Mechanics, Omni: the caster can exclude themselves (an option)
@@ -1098,6 +1108,7 @@ function sendIncoming(info) {
     } catch (e) {}
     return "";
   }
+  const conc = isSpellRoll() ? SPELL_CONC : 1; // pulled onto one character (Spell Magnet, Spellbound): SD × the targets
   const multi = multiTarget(),
     grp = multi ? uid() : null; // one id shared by every copy of an AOE / Omni roll (Protector with Dedicated Warrior takes them all)
   let autoN = 0,
@@ -1158,6 +1169,11 @@ function sendIncoming(info) {
     }
     const P = buildPayload(info, type, t, multi, tC);
     if (grp) P.grp = grp;
+    if (conc > 1) {
+      P.dmg = (P.dmg | 0) * conc;
+      P.label += " (×" + conc + ": the AOE / Omni Spell pulled onto them)";
+    }
+    if (isSpellRoll() && typeof spellMagnetHit === "function") spellMagnetHit(t, spellTierNow());
     bcSend(P, t);
     if (P.immuneLofty || P.blockedBy) {
       immune.push(tabName(t) + (P.blockedBy ? " (" + P.blockedBy + ")" : ""));

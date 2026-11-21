@@ -14567,5 +14567,135 @@
    "r": "Extra parts start at 1 HP.",
    "d": "2026-11-21"
   }
+ ],
+ "new.spellMagnet": [
+  {
+   "b": "Magic",
+   "q": "Any Character under the influence of Spell Magnet will cause Spells Cast Near Them or Targeting Near Characters to be Redirected to them instead."
+  },
+  {
+   "b": "Magic",
+   "q": "Only Spells of the Same Tier of Spell Magnet will be Attracted to the Character or Item."
+  },
+  {
+   "b": "Magic",
+   "q": "The Effects of Spell Magnet will be Dispelled upon the Character or Item being Successfully Targeted with a Spell of the Corresponding Tier."
+  },
+  {
+   "b": "Magic",
+   "q": "Sustained Spells will not be Redirected if they had been originally Cast outside the influence of Spell Magnet."
+  },
+  {
+   "b": "Magic",
+   "q": "This will warp even AOE and Omni Spells to exclusively Target the Character or Item with Spell Magnet."
+  },
+  {
+   "b": "Magic",
+   "q": "Any Spells that Inflict SD, Affect Stats, or Directly Change Roll Modifiers will be forcibly concentrated"
+  },
+  {
+   "b": "Magic",
+   "q": "(SD / Stat / Roll Modifier) x Number of Targets"
+  }
+ ],
+ "new.spellbound": [
+  {
+   "b": "Soul",
+   "q": "All Spells Cast Near Them or Targeting Near Characters will be Redirected to them instead."
+  },
+  {
+   "b": "Soul",
+   "q": "AOE and Omni Spells will exclusively Target the Character."
+  },
+  {
+   "b": "Soul",
+   "q": "Sustained Spells will not be Redirected if they had been originally Cast outside the influence of a Spellbound Character."
+  },
+  {
+   "b": "Soul",
+   "q": "Any Spells that Inflict SD, Affect Stats, or Directly Change Roll Modifiers will be forcibly concentrated to that Single Character or Item, multiplying the effect based on the Number of Targets."
+  },
+  {
+   "b": "Soul",
+   "q": "(SD / Stat / Roll Modifier) x Number of Targets"
+  }
+ ],
+ "new.broom": [
+  {
+   "b": "Items",
+   "q": "Active | Weight: Light | Held | OD: 10/10 | Cost: 1 AP"
+  },
+  {
+   "b": "Items",
+   "q": "Tidy up and Remove the following: - Shinobi No Jutsu: Traps - Rune Trap - Sticky Goop: Gooey Trap"
+  }
+ ],
+ "new.poppet": [
+  {
+   "b": "Items",
+   "q": "Blood | Any Target inflicted with Bleed."
+  },
+  {
+   "b": "Items",
+   "q": "Any change to the Poppet OD will be reflected on the Subject HP and visa versa. The Character inflicting this change can freely dictate what Body Parts of the Subject is Affected."
+  },
+  {
+   "b": "Items",
+   "q": "this does prevent the Subject from making Struggle Rolls against the Penetration"
+  },
+  {
+   "b": "Items",
+   "q": "OD (Transformed): Same As Current Total HP of Subject"
+  },
+  {
+   "b": "Items",
+   "q": "This can be taken from Themselves or a Near Character for 1 AP. Once obtained, it can be properly absorbed into the Poppet for 1 AP."
+  },
+  {
+   "b": "Items",
+   "q": "Breast Milk | 10 MJ."
+  },
+  {
+   "b": "Items",
+   "q": "Pussy Juices | Target must have their Pussy Exposed and have at least 100 PP."
+  },
+  {
+   "b": "Items",
+   "q": "Any Actions performed on the Poppet will be transferred onto the Subject."
+  },
+  {
+   "b": "Items",
+   "q": "- Poppet OD is Reduced to Zero."
+  }
+ ],
+ "new.null": [
+  {
+   "b": "Items",
+   "q": "If their Head is transported, they will incapable of the following Actions:"
+  },
+  {
+   "b": "Items",
+   "q": "Body Parts are sent to Interdimensional Space by Default. While inside, the Character will feel as if their Body Part is missing."
+  },
+  {
+   "b": "Items",
+   "q": "If properly Paired, a part of the Body Part will materialize out of a Different NULL."
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Classified As Both High Tech & Restrain Pacification Equipment | Initiated By Grapple |"
+  },
+  {
+   "b": "Items",
+   "q": "Weight: Feathery | Wearable: Over Adornment | Roll Strength: 80 | OD 200/200"
+  },
+  {
+   "b": "Items",
+   "q": "- Changing Position. - Targeting Characters and Items. - Evasion"
+  },
+  {
+   "b": "Items",
+   "q": "Cost: 2 AP To Pair / 1 AP To Activate & Deactivate"
+  }
  ]
 }

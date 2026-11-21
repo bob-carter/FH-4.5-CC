@@ -241,6 +241,162 @@ REG("EMP Ray", {
     }
   }
 });
+REG("Broom", {
+  // 1 AP: sweeps away the Shinobi No Jutsu Traps, Rune Traps and Gooey Traps lying at their Position
+  use: {
+    cost: { AP: 1 },
+    run(st) {
+      const g = (groupOf(st) || {}).id,
+        L = (ENC.traps || []).filter(
+          tr => tr.group === g && /^Shinobi No Jutsu|Rune Trap|Gooey Trap/.test(tr.kind || "")
+        );
+      if (!L.length) return "nothing to sweep up here";
+      ENC.traps = ENC.traps.filter(tr => !L.includes(tr));
+      return "swept away: " + L.map(tr => tr.kind).join(", ");
+    }
+  }
+});
+// Poppet: a Magical Bond (one of the materials, taken from themselves or a Near character; 2 AP: obtaining and absorbing it) makes
+// it the Subject: damage and healing done to it go to the Subject's chosen body part, Lewd / Violate on it force the Subject's
+// Sensitivity Rolls (Violate: Penetration advances with no Struggle Roll; Virginity can't be taken: the rule text). Its OD is then
+// the Subject's current Total HP; at 0 the Bond ends. Left as rule text: Fluid Transfer, Spells / Blessings / Curses and
+// Modifications passing to the Subject, a Rest with the Poppet in the Subject's inventory, Nympha: Pure.
+const POPPET_MAT = ["Blood", "Breast Milk", "Clothing Scrap", "Cum", "Hair", "Pussy Juices", "Sentimental Memento"];
+const poppetOf = o => (o.bond && tabOf(o.bond.t)) || null;
+const poppetHP = t => {
+  const c = computeFor(t);
+  return c.parts.reduce((a, p) => a + Math.max(0, c.hpOf(p.n)), 0);
+};
+const poppetActs = o =>
+  poppetOf(o)
+    ? [
+        ["hurt", "Damage"],
+        ["heal", "Heal"],
+        ["lewd", "Lewd"],
+        ["vio", "Violate"],
+        ["undo", "End the Bond"]
+      ]
+    : [["bond", "Bond"]];
+const poppetAct = o => (poppetActs(o).some(a => a[0] === o.ppAct) ? o.ppAct : poppetActs(o)[0][0]);
+// a material that can't be taken from t (the conditions the sheet tracks; the rest are taken on trust)
+function poppetMatBlock(st, t, m) {
+  const tC = computeFor(t);
+  if (m === "Blood" && !t.status.some(s => s.name === "Bleed")) return tabName(t) + " isn't Bleeding";
+  if (m === "Breast Milk" && (trkGet(st, "mj") | 0) < 10) return "needs 10 MJ";
+  if (
+    m === "Pussy Juices" &&
+    (!tC.parts.length || !isExposed(t, "Genitalia") || (t.cur.pp | 0) < 100 || t.id.genitals === "Cock")
+  )
+    return tabName(t) + "'s Pussy must be Exposed, at 100+ PP";
+  return "";
+}
+REG("Poppet", {
+  order: 5,
+  itemUI: (st, o, i) => {
+    const s = poppetOf(o),
+      act = poppetAct(o);
+    let h = sel(`items.${i}.ppAct`, poppetActs(o), act, 'style="width:auto"');
+    if (act === "bond") {
+      const T = [st].concat(nearOf(st).filter(t => t !== st));
+      h +=
+        sel(
+          `items.${i}.ppT`,
+          T.map(t => [TAB_ID(t), tabName(t)]),
+          o.ppT || TAB_ID(T[0]),
+          'style="width:auto"'
+        ) + sel(`items.${i}.ppMat`, POPPET_MAT, o.ppMat || POPPET_MAT[0], 'style="width:auto"');
+    } else if (s && (act === "hurt" || act === "heal")) {
+      const P = computeFor(s).parts.map(p => p.n);
+      h +=
+        sel(`items.${i}.ppPart`, P, P.includes(o.ppPart) ? o.ppPart : "Main Body", 'style="width:auto"') +
+        num(`items.${i}.ppN`, o.ppN || 5, "s");
+    } else if (s && act === "lewd")
+      h += sel(
+        `items.${i}.ppZone`,
+        Object.keys(ZONENAME)
+          .filter(z => ["O", "B", "N", "A", "P", "CT", "CK"].includes(z))
+          .map(z => [z, ZONENAME[z]]),
+        o.ppZone || "B",
+        'style="width:auto"'
+      );
+    else if (s && act === "vio")
+      h += sel(`items.${i}.ppHole`, ["Oral", "Pussy", "Ass"], o.ppHole || "Pussy", 'style="width:auto"');
+    if (s) h += `<span class="muted">Subject: ${esc(tabName(s))} (OD = Total HP ${poppetHP(s)})</span>`;
+    return h;
+  },
+  use: {
+    cost: o => (poppetAct(o) === "bond" ? { AP: 2 } : {}),
+    run(st, o) {
+      const act = poppetAct(o),
+        s = poppetOf(o);
+      if (act === "bond") {
+        const t = tabOf(o.ppT) || st,
+          m = o.ppMat || POPPET_MAT[0];
+        if (t !== st && rangeBetween(st, t) !== "Near") {
+          note("The material is taken from themselves or a Near character.");
+          return false;
+        }
+        const why = poppetMatBlock(st, t, m);
+        if (why) {
+          note("Poppet (" + m + "): " + why + ".");
+          return false;
+        }
+        if (m === "Breast Milk") trkAdd(st, "mj", -10);
+        o.bond = { t: TAB_ID(t), mat: m };
+        o.od = poppetHP(t);
+        return "Poppet bonded to " + tabName(t) + " (" + m + "): it takes on their appearance";
+      }
+      if (!s) return false;
+      if (act === "undo") {
+        delete o.bond;
+        o.od = itemProps(BYKEY[o.key], o).od;
+        return "the Bond is undone";
+      }
+      const sC = computeFor(s);
+      let out = "";
+      if (act === "hurt" || act === "heal") {
+        const part = sC.parts.some(p => p.n === o.ppPart) ? o.ppPart : "Main Body",
+          n = Math.max(0, +o.ppN || 0),
+          was = sC.hpOf(part);
+        s.hp[part] = act === "hurt" ? Math.max(0, was - n) : Math.min(sC.maxOf(part), was + n);
+        out = tabName(s) + "'s " + part + " " + was + " → " + s.hp[part];
+      } else if (act === "lewd") out = tabName(s) + ": " + sensAs(s, o.ppZone || "B", 0, "Poppet (Lewd)");
+      else if (act === "vio") {
+        const hole = o.ppHole || "Pussy",
+          z = { Oral: "O", Pussy: "P", Ass: "A" }[hole];
+        s.pen[hole] = Math.min(6, (s.pen[hole] | 0) + 1);
+        out =
+          tabName(s) +
+          "'s " +
+          hole +
+          ": Stage " +
+          s.pen[hole] +
+          " (no Struggle Roll) · " +
+          sensAs(s, z, 0, "Poppet (Violate)");
+      }
+      o.od = poppetHP(s);
+      if (o.od <= 0) {
+        delete o.bond;
+        out += " · the Poppet's OD is 0: the Bond is undone";
+      }
+      return out;
+    }
+  },
+  // aimed at: the damage goes to the Subject's Main Body (the attacker could pick the part: that's by hand)
+  itemHit(st, o, A, p) {
+    const s = poppetOf(o);
+    if (!s || !(p.dmg > 0)) return;
+    const c = computeFor(s);
+    s.hp["Main Body"] = Math.max(0, c.hpOf("Main Body") - (p.dmg | 0));
+    o.od = poppetHP(s);
+    let txt = "Poppet: " + tabName(s) + "'s Main Body −" + (p.dmg | 0);
+    if (o.od <= 0) {
+      delete o.bond;
+      txt += " · the Bond is undone";
+    }
+    return { txt, done: 1 };
+  }
+});
 REG("Cross", {
   order: 5,
   // needs a Blessing; Near characters with the listed Characteristics, Magic Spell Traits or Curse Traits take 5 True Damage

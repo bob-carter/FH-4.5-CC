@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.64.0",
+  "version": "0.7.65.0",
   "changelog": [
+    {
+      "v": "0.7.65.0",
+      "date": "2026-11-21",
+      "notes": [
+        "New entries from the Doc of 2026-11-21 built: Spell Magnet, Spellbound, Broom, Poppet, N.U.L.L."
+      ]
+    },
     {
       "v": "0.7.64.0",
       "date": "2026-11-21",

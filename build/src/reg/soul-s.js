@@ -568,6 +568,10 @@ function trendState(st) {
 REG("Special", {
   rules: { doubleTraits: 1, doubleEP: 1 }
 });
+REG("Spellbound", {
+  // Spells Cast Near them or at Near characters are pulled to them, every Tier (reg/magic-r-y.js spellAttract; a Spell Magnet first)
+  rules: { spellbound: 1 }
+});
 REG("Style Is Substance", {
   order: 30,
   // Outfit Composition met: Direct and Sexual damage hits SP first; not met: SP doesn't protect clothing

@@ -48602,100 +48602,100 @@
    "where": "Pregnancy and birthing effects (actions.js preg, engine.js); wording change only in the Doc of 2026-11-21"
   },
   "Items|Ordinary|- Broom": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "skip",
+   "why": "contents list"
   },
   "Items|Broom|What is this mess on the ground? Better sweep it away. Tidy up and Remove the following:": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Items|Broom|- Shinobi No Jutsu: Traps": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Items|Broom|- Rune Trap": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Items|Broom|- Sticky Goop: Gooey Trap": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Items|Umbrella|- PRISON": {
    "s": "text",
    "why": "P.R.I.S.O.N is a narrative tool that stays rule text (user decision 2026-10-23), so this immunity has nothing to act on"
   },
   "Items|Supernatural|- Poppet": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "skip",
+   "why": "contents list"
   },
   "Items|Poppet|Passive | Weight: Light | Held | OD (Untransformed): 10/10 | OD (Transformed): Same As Current Total": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Items|Poppet|That looks kind of creepy. While the most popular depiction of a Poppet is their association with Ha": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "flavour",
+   "why": "description (its rules are read from the lines after it)"
   },
   "Items|Establishing The Magical Bond|Because of the wide array of cultures that utilize Poppets, the materials used to construct one are ": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "flavour",
+   "why": "description (its rules are read from the lines after it)"
   },
   "Items|Establishing The Magical Bond|Blood | Any Target inflicted with Bleed.": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Items|Establishing The Magical Bond|Breast Milk | 10 MJ.": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Items|Establishing The Magical Bond|Clothing Scrap | Any Clothing except Environmental and Armor that had been Damaged.": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "text",
+   "why": "Poppet material the sheet doesn't track: taken on trust when bonding (reg/item-combat.js)"
   },
   "Items|Establishing The Magical Bond|Cum | Target must have Ejaculated within the past 2 Turns.": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "text",
+   "why": "Poppet material the sheet doesn't track: taken on trust when bonding (reg/item-combat.js)"
   },
   "Items|Establishing The Magical Bond|Hair | Only Targets with Shoulder Length or Longer Hair.": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "text",
+   "why": "Poppet material the sheet doesn't track: taken on trust when bonding (reg/item-combat.js)"
   },
   "Items|Establishing The Magical Bond|Pussy Juices | Target must have their Pussy Exposed and have at least 100 PP.": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Items|Establishing The Magical Bond|Sentimental Memento | Only Items with a Weight of 1 or Less. Item must be in Inventory.": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "text",
+   "why": "Poppet material the sheet doesn't track: taken on trust when bonding (reg/item-combat.js)"
   },
   "Items|Effects Of A Transformed Poppet|The Poppet will Transform once the Magical Bond has been created, taking on the appearance of the Su": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "flavour",
+   "why": "description (its rules are read from the lines after it)"
   },
   "Items|Effects Of A Transformed Poppet|Damage & Healing Any change to the Poppet OD will be reflected on the Subject HP and visa versa. The": {
    "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "why": "new in the Doc of 2026-11-21: this piece isn't built (rule text)"
   },
   "Items|Reverting The Transformation|Both the Transformation and Magical Bond will be undone under the following conditions:": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "text",
+   "why": "lead-in to the list below (OD at zero is built; the rest is rule text)"
   },
   "Items|Reverting The Transformation|- The Subject has a Successful Short Rest or Long Rest while the Poppet is in their Inventory.": {
    "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "why": "new in the Doc of 2026-11-21: this piece isn't built (rule text)"
   },
   "Items|Reverting The Transformation|- Poppet OD is Reduced to Zero.": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Items|Reverting The Transformation|- Poppet is Successfully Targeted with an Action Imbued with Nympha: Pure.": {
    "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "why": "new in the Doc of 2026-11-21: this piece isn't built (rule text)"
   },
   "Items|High Tech|- N.U.L.L (Non-Euclidean Universal Limb Link)": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "skip",
+   "why": "contents list"
   },
   "Items|EMP Ray|Cellphone | OD reduced to Zero.": {
    "s": "built",
@@ -48710,68 +48710,68 @@
    "why": "P.R.I.S.O.N is a narrative tool that stays rule text (user decision 2026-10-23), so this immunity has nothing to act on"
   },
   "Items|N.U.L.L (Non-Euclidean Universal Limb Link)|Passive | Classified As Both High Tech & Restrain Pacification Equipment | Initiated By Grapple |": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Items|N.U.L.L (Non-Euclidean Universal Limb Link)|Weight: Feathery | Wearable: Over Adornment | Roll Strength: 80 | OD 200/200": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Items|N.U.L.L (Non-Euclidean Universal Limb Link)|A metallic shackle-like device that can be adjusted in size to fit a variety of Different Body Parts": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "flavour",
+   "why": "description (its rules are read from the lines after it)"
   },
   "Items|N.U.L.L (Non-Euclidean Universal Limb Link)|All Body Parts can be Equipped with a NULL. If their Head is transported, they will incapable of the": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Items|N.U.L.L (Non-Euclidean Universal Limb Link)|- Changing Position.": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Items|N.U.L.L (Non-Euclidean Universal Limb Link)|- Targeting Characters and Items.": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Items|N.U.L.L (Non-Euclidean Universal Limb Link)|- Evasion": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Items|Interdimensional Space|Body Parts are sent to Interdimensional Space by Default. While inside, the Character will feel as i": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Items|Paired NULL|Cost: 2 AP To Pair / 1 AP To Activate & Deactivate": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Items|Paired NULL|If properly Paired, a part of the Body Part will materialize out of a Different NULL. They can be in": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Items|Paired NULL|To Pair, the two NULL must be Equipped and have their sync buttons held down for a couple of seconds": {
    "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "why": "new in the Doc of 2026-11-21: this piece isn't built (rule text)"
   },
   "Items|Paired NULL|A Paired NULL in use cannot be Equipped as a Wearable nor can it be Activated if Both Paired NULLs a": {
    "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "why": "new in the Doc of 2026-11-21: this piece isn't built (rule text)"
   },
   "Items|Ideal|Spellbound | Spells Cast Near it or Targeting Near Items will be Redirected to it instead.": {
    "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "why": "new in the Doc of 2026-11-21: this piece isn't built (rule text)"
   },
   "Body|Wondrous Wings|- PRISON": {
    "s": "built",
    "where": "the Airborne immunity lists (Wondrous Wings, Levitation / Flight LIFT_IMMUNE, Vacuum Jump!) include P.R.I.S.O.N (Doc of 2026-11-21); P.R.I.S.O.N itself stays rule text"
   },
   "Soul|Idios Kosmos|- Spellbound": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "skip",
+   "why": "contents list"
   },
   "Soul|Manakinesis: Spell Manipulation|Spell Magnet | Dispelled upon Two Spells.": {
    "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "why": "coded (Spell Magnet flags.need 2 when the caster's Prodigious Spellslinger boosts it) but not tested"
   },
   "Soul|Magic Null|No Magic can touch them. All Spells and Supernatural Item Effects harmlessly disperse into nothingne": {
    "s": "gap",
@@ -48782,60 +48782,60 @@
    "why": "Magic Null's immunity to Supernatural Item effects (Doc of 2026-11-21) isn't built; its Spell immunity is"
   },
   "Soul|Spellbound|They are truly beloved by Spells to an obsessive degree. All Spells Cast Near Them or Targeting Near": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Soul|Spellbound|Sustained Spells will not be Redirected if they had been originally Cast outside the influence of a ": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Soul|Effect On AOE & Omni Spells|AOE and Omni Spells will exclusively Target the Character.": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Soul|Effect On AOE & Omni Spells|Any Spells that Inflict SD, Affect Stats, or Directly Change Roll Modifiers will be forcibly concent": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Soul|Effect On AOE & Omni Spells|(SD / Stat / Roll Modifier) x Number of Targets": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Soul|Attraction Limitations|If Multiple Characters within a Group has Spellbound, the Caster can decide who to Target. Spell Mag": {
    "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "why": "new in the Doc of 2026-11-21: this piece isn't built (rule text)"
   },
   "Magic|Spell Magnet|Transform Any Character or Item into a Magnet that Attracts Spells to them. Any Character under the ": {
    "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "why": "new in the Doc of 2026-11-21: this piece isn't built (rule text)"
   },
   "Magic|Spell Magnet|Sustained Spells will not be Redirected if they had been originally Cast outside the influence of Sp": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Magic|Effect On AOE & Omni Spells|This will warp even AOE and Omni Spells to exclusively Target the Character or Item with Spell Magne": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Magic|Effect On AOE & Omni Spells|Any Spells that Inflict SD, Affect Stats, or Directly Change Roll Modifiers will be forcibly concent": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Magic|Effect On AOE & Omni Spells|(SD / Stat / Roll Modifier) x Number of Targets": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Magic|Limitations|Only Spells of the Same Tier of Spell Magnet will be Attracted to the Character or Item. Multiple Ca": {
    "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "why": "new in the Doc of 2026-11-21: this piece isn't built (rule text)"
   },
   "Magic|Limitations|The Effects of Spell Magnet will be Dispelled upon the Character or Item being Successfully Targeted": {
-   "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "s": "built",
+   "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Magic|Limitations|SUCC can override Spell Magnet.": {
    "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "why": "new in the Doc of 2026-11-21: this piece isn't built (rule text)"
   },
   "Magic|Levitation|- PRISON": {
    "s": "built",
@@ -48851,7 +48851,7 @@
   },
   "Curses|Idios Kosmos|Spellbound | Canceling a Sustained Spell from a Character will instead give it to them. Spell must b": {
    "s": "gap",
-   "why": "new in the Doc of 2026-11-21; not built yet"
+   "why": "new in the Doc of 2026-11-21: this piece isn't built (rule text)"
   }
  }
 }

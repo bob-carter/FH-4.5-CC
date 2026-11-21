@@ -733,6 +733,54 @@ REG("Spaghettification", {
     }
   }
 });
+// Spell Magnet / Spellbound (Doc of 2026-11-21): the tier of the Spell being set up (a Combat Spell or a Magic Trait Spell)
+function spellTierNow() {
+  const t = ST.roll.type || "";
+  if (t.startsWith("SPELL:")) return t.slice(6);
+  const ts = curTraitSpell();
+  return ts ? tsTier(ts) : "";
+}
+// who a Spell is pulled to: a Spell Magnet of the Spell's Tier, else a Spellbound character, either one Near the caster or Near one
+// of the targets ("Spells Cast Near Them or Targeting Near Characters"; even the caster's own). An AOE or Omni Spell then
+// "exclusively Targets" them: {L: [them], n: how many targets it stood in for} (SD, Stats and Roll Modifiers × n). Several
+// Spellbound characters: the one targeted if any (the caster decides), else the first. Spell Magnet comes before Spellbound.
+function spellAttract(L, tier) {
+  if (!REG_N || !tier || !L.length) return { L, n: 1 };
+  const near = a => a === ST || rangeBetween(ST, a) === "Near" || L.some(x => x === a || rangeBetween(x, a) === "Near");
+  let a = TABS.find(x => {
+    const e = fxNamed(x, "Spell Magnet");
+    return e && e.flags && e.flags.magnet === tier && near(x);
+  });
+  if (!a) {
+    const S = TABS.filter(x => regRule(x, "spellbound") && near(x));
+    a = S.find(x => L.includes(x)) || S[0];
+  }
+  if (!a || (L.length === 1 && L[0] === a)) return { L, n: 1 };
+  return { L: [a], n: L.length };
+}
+// a Spell of its Tier landing on a Spell Magnet's bearer dispels it (two Spells with Prodigious Spellslinger's upgrade)
+function spellMagnetHit(t, tier) {
+  const e = fxNamed(t, "Spell Magnet");
+  if (!e || !e.flags || e.flags.magnet !== tier) return;
+  e.flags.hits = (e.flags.hits | 0) + 1;
+  if (e.flags.hits >= (e.flags.need || 1)) removeEffect(t, e.id);
+}
+REG("Spell Magnet", {
+  // Immediate, Single-Target, any Tier: Spells of that Tier Cast Near them or at Near characters go to them; one Spell Magnet per
+  // Tier at a time (a new one replaces it); dispelled once a Spell of its Tier lands on them (Prodigious Spellslinger: two)
+  spellFx: (t, x) => {
+    if (x.apply)
+      TABS.forEach(s => {
+        const o = fxNamed(s, "Spell Magnet");
+        if (o && o.flags && o.flags.magnet === t) removeEffect(s, o.id);
+      });
+    return {
+      sustained: false,
+      flags: { magnet: t, need: x.caster && boosted(x.caster, "Spell Magnet") ? 2 : 1 },
+      note: t + " Spells Cast Near them or at Near characters are pulled to them (AOE / Omni: only them, × the targets)"
+    };
+  }
+});
 REG("Static Burst", {
   rules: { staticBurst: 1 }
 });

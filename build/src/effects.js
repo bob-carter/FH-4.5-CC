@@ -51,7 +51,16 @@ const PCT20 = [20, 40, 60, 80, 95],
 const FX_DEFS = {};
 
 // who a Neutral Spell lands on: Single → the chosen character (or the caster); AOE → the chosen Group; Omni → everyone
+let FX_CONC = 1;
 function fxTargets(ts) {
+  const L = fxTargetsRaw(ts);
+  FX_CONC = 1;
+  if (typeof spellAttract !== "function") return L;
+  const a = spellAttract(L, tsTier(ts));
+  FX_CONC = a.n;
+  return a.L;
+}
+function fxTargetsRaw(ts) {
   const R = ST.roll,
     tp = tsType(ts);
   if (tp === "Omni") return TABS.slice();
@@ -107,6 +116,12 @@ function castFx(ts, cost) {
     }
     const x = { caster: ST, target: t, ts, apply: 1, inputs: { roll: ST.roll.fxRoll, roll2: ST.roll.fxRoll2 } };
     const f = def ? def(tier, x) : { note: entrySummary(ts.e) };
+    // pulled onto one character (Spell Magnet, Spellbound): (Stat / Roll Modifier) × Number of Targets
+    if (FX_CONC > 1 && f && f.mods)
+      f.mods = Object.fromEntries(
+        Object.entries(f.mods).map(([k, v]) => [k, typeof v === "number" && !/[*\/]$/.test(k) ? v * FX_CONC : v])
+      );
+    if (typeof spellMagnetHit === "function" && ts.name !== "Spell Magnet") spellMagnetHit(t, tier);
     if (f && f.skip) {
       out.push(tabName(t) + " (" + f.skip + ")");
       return;
