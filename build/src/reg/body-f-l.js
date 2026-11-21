@@ -889,6 +889,7 @@ REG("Lipstick Marking", {
 });
 REG("Long Reach", {
   order: 5,
+  rules: { longReach: 1 }, // All Physical Offensive Rolls made with Arms are Doubled against Near Opponents (actions.js)
   // their long Arms are easy to hit: targeting an Arm gets +20 instead of its usual −5 (not Violate / clothing aim)
   targetPen(st, o, v, Rl) {
     const sr = curSR();

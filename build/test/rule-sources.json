@@ -14807,5 +14807,11 @@
    "r": "Kiss Addiction is made with the Mouth.",
    "d": "2026-11-21"
   }
+ ],
+ "body.longReach2": [
+  {
+   "b": "Body",
+   "q": "All Physical Offensive Rolls made with Arms are Doubled against Near Opponents."
+  }
  ]
 }

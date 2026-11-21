@@ -771,6 +771,21 @@ function doCombatRoll() {
         mulL.push({ src: "Power casting", op: "/", v: 2 });
       }
     }
+    // Long Reach: All Physical Offensive Rolls made with Arms (an Arm, or a held weapon) are Doubled against Near Opponents
+    if (
+      ["ATT", "GRA", "LEW", "VIO"].includes(key) &&
+      !spell &&
+      !ts &&
+      (/Arm/.test(R.part || "") || (R.weapon && !R.part)) &&
+      regRule(ST, "longReach")
+    ) {
+      const T = rollTargets().filter(t => t !== ST);
+      if (T.length && T.every(t => rangeBetween(ST, t) === "Near")) {
+        mul += 2;
+        lines.push("×2 Long Reach (Arms vs Near)");
+        mulL.push({ src: "Long Reach", op: "*", v: 2 });
+      }
+    }
     if (
       OFFR.includes(key) &&
       /Arm/.test(R.part) &&
