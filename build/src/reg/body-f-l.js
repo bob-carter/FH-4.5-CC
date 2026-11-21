@@ -783,13 +783,34 @@ REG("Lead Weight", {
 REG("Lean", {
   apOnly: { label: "Tentacle", re: /^Tentacle$/, lost: apPartLost }
 });
+// Lip Lock: the kissed one (flags.lipStr) and the kisser (flags.lipKiss) carry the effect; the kiss is a bind on the kissed one's Head
+// (user ruling 2026-11-21: it functionally counts as a binding effect), its Bound Roll Strength the Lewd Roll that started it
+const lipPair = st => {
+  const e = fxNamed(st, "Lip Lock");
+  if (!e) return null;
+  const o = tabOf(e.flags.lipWith);
+  return e.flags.lipKiss ? { kissed: o, kisser: st } : { kissed: st, kisser: o };
+};
 const lipEnd = st => {
-  const e = fxNamed(st, "Lip Lock"),
-    o = e && tabOf(e.flags.lipWith);
-  [st, o].forEach(x => {
+  const pr = lipPair(st);
+  if (!pr) return;
+  const { kissed, kisser } = pr;
+  [kissed, kisser].forEach(x => {
     const f = x && fxNamed(x, "Lip Lock");
     if (f) removeEffect(x, f.id);
   });
+  const bb = kissed && (kissed.boundBy || {}).Head;
+  if (kissed && kissed.bound.Head && bb && bb.lip) freeLimb(kissed, "Head");
+};
+// the bind is gone (an Escape at the Head, a Release, any freeing): the kiss ends with it
+const lipCheck = st => {
+  const pr = lipPair(st);
+  if (!pr || !pr.kissed) return;
+  const bb = (pr.kissed.boundBy || {}).Head;
+  if (!pr.kissed.bound.Head || !bb || !bb.lip || !pr.kisser || bb.by !== TAB_ID(pr.kisser)) {
+    lipEnd(st);
+    return true;
+  }
 };
 REG("Lip Lock", {
   order: 20,
@@ -798,38 +819,53 @@ REG("Lip Lock", {
     zone: "O",
     land: p => {
       const A = tabOf(p.fromId);
+      // one kiss at a time: a new one replaces the old
+      lipEnd(ST);
+      if (A) lipEnd(A);
+      if (ST.bound.Head && !((ST.boundBy || {}).Head || {}).lip) return "their Head is already Bound: no Lip Lock";
+      ST.bound.Head = true;
+      (ST.boundBy = ST.boundBy || {}).Head = { by: p.fromId, name: p.from, with: "Lip Lock", lip: 1 };
+      (ST.boundStr = ST.boundStr || {}).Head = p.total | 0;
       addEffect(ST, {
         name: "Lip Lock",
         src: p.from,
         dis: ["EVA"],
-        flags: { lipWith: p.fromId, lipStr: p.total },
-        note: "Kissed by " + p.from + ": Escape vs " + p.total + " or a successful Attack on them ends it"
+        flags: { lipWith: p.fromId, lipStr: p.total, battleOnly: 1 },
+        note:
+          "Kissed by " +
+          p.from +
+          ": the Head is Bound (Escape vs " +
+          p.total +
+          "); a successful Attack on " +
+          p.from +
+          " ends it"
       });
       if (A)
         addEffect(A, {
           name: "Lip Lock",
           src: tabName(ST),
           dis: ["EVA"],
-          flags: { lipWith: TAB_ID(ST) },
-          note: "Kissing " + tabName(ST)
+          flags: { lipWith: TAB_ID(ST), lipKiss: 1, battleOnly: 1 },
+          note: "Kissing " + tabName(ST) + ": Binding them (no Evasion, no change of Position)"
         });
-      return "Lip Lock: both lose Evasion";
+      return "Lip Lock: the Head is Bound (Escape vs " + p.total + "); both lose Evasion";
     }
   },
   always: {
-    // the kissed one breaks free with an Escape at the Lewd Roll's strength
-    afterRoll(st, res) {
-      if (st.roll.type !== "ESC") return;
-      const e = fxNamed(st, "Lip Lock");
-      if (!e || !e.flags.lipStr) return;
-      if (res.total >= e.flags.lipStr) {
-        lipEnd(st);
-        log("Lip Lock", "Escape " + res.total + " ≥ " + e.flags.lipStr + ": the kiss is broken");
-      }
+    // an Escape at the Head against the Lewd Roll frees it (actions.js): the kiss ends with the bind
+    afterRoll(st) {
+      if (fxNamed(st, "Lip Lock") && lipCheck(st)) log("Lip Lock", "the Head is free: the kiss is broken");
     },
-    // a successful Attack on the kisser ends it
+    turnStart(st) {
+      if (fxNamed(st, "Lip Lock")) lipCheck(st);
+    },
+    // a successful Attack on the kisser, by anyone, ends it (user ruling 2026-11-21)
     accepted(st, p) {
-      if (p.type === "ATT" && fxNamed(st, "Lip Lock")) lipEnd(st);
+      const e = fxNamed(st, "Lip Lock");
+      if (p.type === "ATT" && e && e.flags.lipKiss) {
+        lipEnd(st);
+        return " · Lip Lock: the kiss is broken";
+      }
     }
   }
 });

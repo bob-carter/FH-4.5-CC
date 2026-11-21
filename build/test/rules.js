@@ -611,6 +611,14 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     const go=(eq2,qd)=>{ const [A,X,Y]=trio21(); Y.id.type="Enemy"; placeIn(Y,groupOf(X).id); encNormalize(); h.give(A,"Think Fast"); h.give(A,"Right Back At Ya"); h.give(A,"Whirlwind Dance"); if(qd) h.give(A,"Quick Draw"); const w=eqIt(A,"Weapon User"); const w2=h.give(A,h.entry("Weapon User","Item"),{eq:eq2}); h.go(A); A.cur.ap=9;
       const L=h.roll(A,X,"SR:Think Fast",{weapon:w.id,whirl:true,vsGroup:groupOf(X).id}); return (X.incoming||[]).length+(Y.incoming||[]).length; };
     return [[0,2,2],[go(false,false),go(true,false),go(false,true)]]; });
+  rule("body.lipLock","Lip Lock: Evasion Disabled for both; it counts as a bind (the kissed one's Head, Bound Roll Strength the Lewd Roll: no change of Position for either); an Escape at it against the Lewd Roll, or a Successful Attack on the kisser by anyone, ends it; one kiss at a time",()=>{
+    const kiss=()=>{ const [A,X,Y]=trio21(); h.go(X); REGS["Lip Lock"].special.land({fromId:TAB_ID(A),from:tabName(A),total:60}); return [A,X,Y]; };
+    const on=(A,X)=>!!fxNamed(A,"Lip Lock")&&!!fxNamed(X,"Lip Lock")&&!!X.bound.Head;
+    let [A,X,Y]=kiss(); const st=[X.boundStr.Head,moveHeld(X).length>0,moveHeld(A).length>0,compute(X).dice.disabled.has("EVA"),(h.go(A),compute(A).dice.disabled.has("EVA"))];
+    h.go(X); REGS["Lip Lock"].special.land({fromId:TAB_ID(A),from:tabName(A),total:70}); const once=[X.temps.filter(e=>e.name==="Lip Lock").length,A.temps.filter(e=>e.name==="Lip Lock").length,X.boundStr.Head];
+    X.manual={ESC:500}; h.go(X); h.roll(X,null,"ESC",{part:"Left Arm"}); const other=on(A,X); h.roll(X,null,"ESC",{part:"Head"}); const esc=on(A,X);
+    [A,X,Y]=kiss(); Y.manual={ATT:500}; X.manual={EVA:-500}; h.go(Y); h.hit(Y,X,"ATT"); const onKissed=on(A,X); A.manual={EVA:-500}; h.go(Y); h.hit(Y,A,"ATT"); const onKisser=on(A,X);
+    return [[[60,true,true,true,true],[1,1,70],true,false,true,false],[st,once,other,esc,onKissed,onKisser]]; });
   // ---- items on the ground at Positions (2026-10-28)
   rule("pile.drop","A Dropped Item lies at its holder's Position: out of their inventory, in that group's pile",()=>{ const [A,X]=pair(); const w=eqIt(X,"Weapon User"); X.bound[w.slot]=true; h.go(X); commit(); const g=groupOf(X); return [[false,true,"Weapon User"],[X.items.includes(w),((ENC.piles||{})[g.id]||[]).some(x=>x.o===w),((ENC.piles[g.id]||[]).find(x=>x.o===w)||{}).owner===TAB_ID(X)?"Weapon User":"?"]]; });
   rule("pile.take","Anyone at that Position can Take it (1 AP in battle; free with Quick Retrieval and outside battle); it goes to their inventory",()=>{ const [A,X]=pair(); const w=eqIt(X,"Weapon User"); X.bound[w.slot]=true; h.go(X); commit(); h.go(A); const ap=A.cur.ap; ACT.pileTake({dataset:{id:w.id}}); const took=A.items.includes(w)&&!!w.eq, paid=ap-A.cur.ap;

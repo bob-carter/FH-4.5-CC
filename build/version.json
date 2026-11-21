@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.68.0",
+  "version": "0.7.69.0",
   "changelog": [
+    {
+      "v": "0.7.69.0",
+      "date": "2026-11-21",
+      "notes": [
+        "Lip Lock as a Head bind; Attack on the kisser by anyone; one kiss at a time"
+      ]
+    },
     {
       "v": "0.7.68.0",
       "date": "2026-11-21",

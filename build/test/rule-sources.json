@@ -14769,5 +14769,23 @@
    "b": "Physical",
    "q": "Can be used with Whirlwind Dance, but will require Multiple Items to toss at Each Target and Quick Draw to use Unequipped Items."
   }
+ ],
+ "body.lipLock": [
+  {
+   "b": "Body",
+   "q": "Keep an Opponent pinned and breathless with a passionate kiss directly on the Lips using a Lewd Roll. This will Disable Evasion for both the Opponent and themselves."
+  },
+  {
+   "b": "Body",
+   "q": "The Opponent can disengage from the kiss by either making an Escape Roll against the Original Lewd Roll that Activated Lip Lock or a Successful Attack on them."
+  },
+  {
+   "r": "Lip Lock: anyone landing a successful Attack on the kisser ends it.",
+   "d": "2026-11-21"
+  },
+  {
+   "r": "Lip Lock functionally counts as a binding effect (no change of Position).",
+   "d": "2026-11-21"
+  }
  ]
 }
