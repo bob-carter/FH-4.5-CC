@@ -1169,6 +1169,10 @@
   "swTurn": {
    "lifetime": "saved",
    "cleared": []
+  },
+  "escArtistN": {
+   "lifetime": "saved",
+   "cleared": []
   }
  }
 }

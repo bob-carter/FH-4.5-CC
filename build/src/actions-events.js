@@ -1928,6 +1928,7 @@ Object.assign(PROMPT_FN, {
 });
 Object.assign(PROMPT_FN, REACT_FN, {
   escAgain() {
+    ST.cur.escArtistN = ST.cur.escArtist === ST.cur.turn ? (ST.cur.escArtistN | 0) + 1 : 1;
     ST.cur.escArtist = ST.cur.turn;
     ST.roll.type = "ESC";
     doCombatRoll();

@@ -56,12 +56,14 @@ function shieldDie(o) {
   if (pf.bad.has("Shield Bearer")) dnD = fl(dnD / 2);
   return dnD;
 }
+// Shield Mastery: the attacker's roll in the bottom 20% (Dedicated Warrior ~Defense~: 40%) does no damage
+const smBot = (st, p) =>
+  hasName(st, "Shield Mastery") && (p.bot || pctOf(p) <= (regRule(st, "dwUpgrades") ? 0.4 : 0.2));
 function shieldTake(o, p, res) {
   const ip = itemProps(BYKEY[o.key], o);
   const dnD = shieldDie(o);
   // Shield Mastery: an attacker's roll in the bottom 20% does no damage to the Shield
-  if (hasName(ST, "Shield Mastery") && (p.bot || pctOf(p) <= 0.2))
-    return "blocked with " + itemName(o) + " (Shield Mastery: their bottom-20% roll does no damage)";
+  if (smBot(ST, p)) return "blocked with " + itemName(o) + " (Shield Mastery: their low roll does no damage)";
   const fulgur = (p.imbue || []).some(n => /^Fulgur/.test(n));
   const dn = dnD && !fulgur && dnOn() ? dnRoll("shield", dnD) : 0,
     d = Math.max(0, (p.dmg | 0) - dn),
@@ -130,10 +132,7 @@ REG("Shield Bearer", {
   item: {
     shield: 1,
     blockTake: (o, p, res) => shieldTake(o, p, res),
-    blockDie: (o, p) =>
-      (p.imbue || []).some(n => /^Fulgur/.test(n)) || (hasName(ST, "Shield Mastery") && (p.bot || pctOf(p) <= 0.2))
-        ? 0
-        : shieldDie(o)
+    blockDie: (o, p) => ((p.imbue || []).some(n => /^Fulgur/.test(n)) || smBot(ST, p) ? 0 : shieldDie(o))
   },
   proficiency: ["Shield Damage Negation is doubled.", "Shield Damage Negation is halved (rounded down)."],
   // against any Offensive Roll (not Rune Trap / Devious Trap): a Shield Roll (d100). Won, the Shield takes the hit (shieldTake)

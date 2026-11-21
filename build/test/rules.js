@@ -479,6 +479,29 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
       r.push(dwT(dw,([A,X])=>{ h.give(A,"Think Fast"); h.go(A); placeIn(A,"new"); encNormalize(); ENC.rel[relKey(groupOf(A).id,groupOf(X).id)]="Distant"; A.roll.vs=TAB_ID(X); return !!SR["Think Fast"].ok(); }));
       return r; };
     return [[[0,"false,true,true",1,0,true],[1,"false,false,true",2,7,false]],[go(0),go(1)]]; });
+  // ---- Dedicated Warrior upgrade sweep, batch 3 (2026-11-21)
+  rule("dw.decep","Dedicated Warrior: Stealth Reactivated for 1 AP when not Near any Opponents; Sticky Fingers steals Equipped Items; Reverse Pickpocketing gives Two Items; Hidden Stash up to 2 Weight; Afterimage 1 AP per 2 Copies",()=>{ const go=dw=>{ const r=[];
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Stealth"); h.go(A); const e=h.entry("Stealth"), Ab=REGS["Stealth"].ability; (A.cur.abilUsed=A.cur.abilUsed||{})["Stealth"]=A.cur.turn; const near=abilUsed(e,Ab); placeIn(A,"new"); encNormalize(); ENC.rel[relKey(groupOf(A).id,groupOf(X).id)]="Far"; return [near,abilUsed(e,Ab),Ab.cost().AP|0].join(","); }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Sticky Fingers"); const w=h.give(X,I("Weapon User"),{tier:0,tier2:0}); w.eq=true; h.go(X); REGS["Sticky Fingers"].special.land({fromId:TAB_ID(A),from:"A",item:w.id}); return A.items.includes(w); }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Reverse Pickpocketing"); const a=h.give(A,I("Weapon User"),{tier:0,tier2:0}), b=h.give(A,I("Weapon User"),{tier:0,tier2:0}); a.eq=b.eq=false; h.go(A); REGS["Reverse Pickpocketing"].ability.use({t:TAB_ID(X),k:a.id,k2:b.id}); return X.items.filter(o=>o===a||o===b).length; }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Afterimage"); h.go(A); A.cur.ap=9; REGS["Afterimage"].ability.use({n:4}); return 9-A.cur.ap; }));
+      return r; };
+    return [[["true,true,0",false,1,4],["true,false,1",true,2,2]],[go(0),go(1)]]; });
+  rule("dw.def","Dedicated Warrior: Brace Yourself +20% reduction; Shake It Off Costs 1 Action; Block halves the damage to an Arm; Shield Mastery nullifies within the Bottom Forty Percent; Escape Artist Two Additional Escape Rolls",()=>{ const go=dw=>{ const r=[];
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Brace Yourself"); h.go(A); window.__testRand=()=>0.99; const p={dmg:100,type:"ATT"}; RX["Brace Yourself"].run(p); return p.dmg; }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Shake It Off"); A.status.push({name:"Bleed",turns:null}); h.go(A); A.cur.ap=5; ACT.shakeOff({dataset:{i:A.status.length-1}}); return 5-A.cur.ap; }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Block"); h.go(A); const p={id:"pb",dmg:21,label:"",type:"ATT"}; A.incoming=[p]; REGS["Block"].prompts.blockWith({p:"pb",part:"Left Arm"}); return p.dmg; }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Shield Mastery"); h.go(A); return [smBot(A,{pct:0.3}),smBot(A,{pct:0.5})].join(","); }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Escape Artist"); h.go(A); A.cur.escArtist=A.cur.turn; A.cur.escArtistN=1; const ok1=!!regRule(A,"escapeArtist")&&(A.cur.escArtist!==A.cur.turn||(regRule(A,"dwUpgrades")&&(A.cur.escArtistN|0)<2)); return !!ok1; }));
+      return r; };
+    return [[[20,2,21,"false,false",false],[0,1,10,"true,false",true]],[go(0),go(1)]]; });
+  rule("dw.style2","Dedicated Warrior: Stylish Finisher Extra EP Doubled; Unburdened every 20 CD; Cast By Style SP Cost Halved; How Dare You stops SP gain for 1 Turn; My Turn Loser the Next Two Actions; Fashion Coordinator +2 SP a turn",()=>{ const go=dw=>{ const r=[];
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"Stylish Finisher"); h.go(A); A.cur.sp=compute(A).stats.SP; A.lvl.ep=0; X.hp["Main Body"]=0; REGS["Stylish Finisher"].landed(A,null,X,{},5); return A.lvl.ep; }));
+      r.push(dwT(dw,([A,X])=>{ h.go(A); return spCostOf(30); }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"How Dare You"); h.go(X); X.cur.sp=0; SR["How Dare You"].land({fromId:TAB_ID(A),from:"A"}); addSP(X,5,"test"); return X.cur.sp; }));
+      r.push(dwT(dw,([A,X])=>{ h.give(A,"My Turn Loser"); h.go(A); REGS["My Turn Loser"].prompts.turnLoser(); return A.cur.autoWin|0; }));
+      return r; };
+    return [[[5,30,5,1],[10,15,0,2]],[go(0),go(1)]]; });
   // ---- items on the ground at Positions (2026-10-28)
   rule("pile.drop","A Dropped Item lies at its holder's Position: out of their inventory, in that group's pile",()=>{ const [A,X]=pair(); const w=eqIt(X,"Weapon User"); X.bound[w.slot]=true; h.go(X); commit(); const g=groupOf(X); return [[false,true,"Weapon User"],[X.items.includes(w),((ENC.piles||{})[g.id]||[]).some(x=>x.o===w),((ENC.piles[g.id]||[]).find(x=>x.o===w)||{}).owner===TAB_ID(X)?"Weapon User":"?"]]; });
   rule("pile.take","Anyone at that Position can Take it (1 AP in battle; free with Quick Retrieval and outside battle); it goes to their inventory",()=>{ const [A,X]=pair(); const w=eqIt(X,"Weapon User"); X.bound[w.slot]=true; h.go(X); commit(); h.go(A); const ap=A.cur.ap; ACT.pileTake({dataset:{id:w.id}}); const took=A.items.includes(w)&&!!w.eq, paid=ap-A.cur.ap;

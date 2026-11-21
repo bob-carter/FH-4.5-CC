@@ -35,13 +35,14 @@ REG("Afterimage", {
         : "",
     ui: () => numIn("copies", 1),
     use: i => {
-      const n = Math.max(1, +i.n || 1);
+      const n = Math.max(1, +i.n || 1),
+        ap = regRule(ST, "dwUpgrades") ? Math.ceil(n / 2) : n; // Dedicated Warrior (~Deception~): 1 AP per 2 Copies
       if (auto("abilityCost")) {
-        if (ST.cur.ap < n) {
-          note("Afterimage needs " + n + " AP.");
+        if (ST.cur.ap < ap) {
+          note("Afterimage needs " + ap + " AP.");
           return false;
         }
-        ST.cur.ap -= n;
+        ST.cur.ap -= ap;
       }
       addEffect(ST, {
         name: "Afterimage",
@@ -234,6 +235,14 @@ REG("Block", {
     blockWith(a) {
       const p = (ST.incoming || []).find(x => x.id === a.p);
       if (!p) return;
+      // Dedicated Warrior (~Defense~): All Damage to Arms and Shields are Halved (Rounded Down)
+      {
+        const it = a.item && ST.items.find(o => o.id === a.item);
+        if (regRule(ST, "dwUpgrades") && ((a.part && /Arm/.test(a.part)) || (it && itemIs(it, "shield")))) {
+          p.dmg = fl((p.dmg | 0) / 2);
+          p.label += " (Block ½)";
+        }
+      }
       p.cloth = null; // a roll aimed at clothing is redirected like any other: the clothing isn't hit (the user's rulings, 2026-11-05)
       if (a.item) {
         const it = ST.items.find(o => o.id === a.item);
@@ -287,7 +296,8 @@ REG("Brace Yourself", {
     label: "Brace Yourself (Struggle)",
     run: p => {
       const r = rollTotal(ST, "STR");
-      const cut = pctMult(r.raw / r.dice, [0.8, 0.6, 0.4, 0.2, 0]);
+      // Dedicated Warrior (~Defense~): Up Percentage Reduction by +20%
+      const cut = Math.min(1, pctMult(r.raw / r.dice, [0.8, 0.6, 0.4, 0.2, 0]) + (regRule(ST, "dwUpgrades") ? 0.2 : 0));
       p.dmg = (Math.round((p.dmg | 0) * (1 - cut) * 1000) / 1000) | 0;
       p.sensCut = cut;
       return {
@@ -929,6 +939,11 @@ REG("Fashion Coordinator", {
   // Ugly / Slutty PP and Passé SP to themselves and those around them
   turnStart(st, o, notes) {
     const s = fashionStyle(st);
+    // Dedicated Warrior (~Style~): +2 SP per Turn as long as All Equipped Clothing has the Same Style
+    if (s && regRule(st, "dwUpgrades")) {
+      addSP(st, 2, "Fashion Coordinator");
+      notes.push("Fashion Coordinator: +2 SP");
+    }
     const nearL = TABS.filter(t => t !== st && rangeBetween(st, t) === "Near");
     const ppTo = (L, v) =>
       L.forEach(t => {
@@ -1289,8 +1304,14 @@ REG("How Dare You", {
         ? tabName(t) + " hasn't targeted them with Lewd or Violate this turn"
         : "";
     },
-    land: () => {
+    land: p => {
       ST.cur.sp = 0;
+      // Dedicated Warrior (~Style~): Opponents cannot gain SP for 1 Turn
+      const A = tabOf(p.fromId);
+      if (A && regRule(A, "dwUpgrades")) {
+        addEffect(ST, { name: "How Dare You", src: p.from, turns: 1, flags: { noSPGain: 1 }, note: "Can't gain SP" });
+        return "SP → 0 · can't gain SP for 1 turn";
+      }
       return "SP → 0";
     }
   }
@@ -1349,11 +1370,17 @@ REG("Leave No Witnesses", {
   // a one-action defeat keeps them hidden
   always: {
     afterHit(st, p, A) {
-      if (A && A.cur.lnw && A.cur.lnw.turn === A.cur.turn && computeFor(st).hpOf("Main Body") <= 0) {
-        addEffect(A, A.cur.lnw.e);
+      if (!A || !A.cur.lnw) return;
+      // Dedicated Warrior (~Deception~): in Two Attacks (the next attack after the one that revealed them counts too)
+      const L = A.cur.lnw,
+        dw = regRule(A, "dwUpgrades");
+      if ((L.turn === A.cur.turn || (dw && L.hit)) && computeFor(st).hpOf("Main Body") <= 0) {
+        addEffect(A, L.e);
         delete A.cur.lnw;
         return " · Leave No Witnesses: " + tabName(A) + " stays hidden";
       }
+      if (dw && !L.hit) L.hit = 1;
+      else delete A.cur.lnw;
     }
   }
 });
@@ -1477,8 +1504,14 @@ REG("My Turn Loser", {
   prompts: {
     turnLoser() {
       ST.cur.unavoidNext = 1;
-      ST.cur.autoWin = 1;
-      log("My Turn Loser", "Your next action always succeeds unless the target is Immune");
+      const n = regRule(ST, "dwUpgrades") ? 2 : 1; // Dedicated Warrior (~Style~): Increased to the Next Two Actions
+      ST.cur.autoWin = n;
+      log(
+        "My Turn Loser",
+        "Your next " +
+          (n > 1 ? n + " actions always succeed" : "action always succeeds") +
+          " unless the target is Immune"
+      );
     }
   }
 });
@@ -1938,7 +1971,16 @@ REG("Reverse Pickpocketing", {
               L.map(o => [o.id, o.label || BYKEY[o.key].n]),
               "",
               'class="abil-in" data-in="k" style="width:auto"'
-            )
+            ) +
+            // Dedicated Warrior (~Deception~): Can give Two Items at Once
+            (regRule(ST, "dwUpgrades") && L.length > 1
+              ? sel(
+                  "",
+                  [["", "(no second item)"]].concat(L.map(o => [o.id, o.label || BYKEY[o.key].n])),
+                  "",
+                  'class="abil-in" data-in="k2" style="width:auto"'
+                )
+              : "")
           : '<span class="tiny muted">no unequipped items</span>')
       );
     },
@@ -1949,7 +1991,15 @@ REG("Reverse Pickpocketing", {
       const o = ST.items.splice(j, 1)[0];
       o.eq = false;
       t.items.push(o);
-      return (o.label || BYKEY[o.key].n) + " given to " + tabName(t);
+      let x = "";
+      const j2 = i.k2 && i.k2 !== i.k && regRule(ST, "dwUpgrades") ? ST.items.findIndex(q => q.id === i.k2) : -1;
+      if (j2 >= 0) {
+        const o2 = ST.items.splice(j2, 1)[0];
+        o2.eq = false;
+        t.items.push(o2);
+        x = " and " + (o2.label || BYKEY[o2.key].n);
+      }
+      return (o.label || BYKEY[o.key].n) + x + " given to " + tabName(t);
     }
   }
 });
@@ -2275,6 +2325,9 @@ REG("Stance Change", {
 REG("Stealth", {
   ability: {
     once: "battle",
+    // Dedicated Warrior (~Deception~): Can Reactivate Stealth for 1 AP as long as they are not Near any Opponents
+    dwAgain: () => !nearOf(ST).some(t => !isAlly(t, ST)),
+    cost: () => ((ST.cur.abilUsed || {})["Stealth"] != null && regRule(ST, "dwUpgrades") ? { AP: 1 } : {}),
     ok: () => (fxFlag(ST, "glow") ? "Glow: can't hide" : fxFlag(ST, "gleamed") ? "Gleam: can't hide" : ""),
     use: () => {
       addEffect(ST, {
@@ -2297,11 +2350,16 @@ REG("Sticky Fingers", {
       const L = t
         ? t.items.filter(
             o =>
-              !o.eq &&
+              // Dedicated Warrior (~Deception~): Can steal Equipped Items
+              (!o.eq || regRule(ST, "dwUpgrades")) &&
               !o.dropped &&
               BYKEY[o.key] &&
               !o.hidden &&
-              !(hasName(t, "Hidden Stash") && itemProps(BYKEY[o.key], o).w <= 1)
+              !(
+                hasName(t, "Hidden Stash") &&
+                !o.eq &&
+                itemProps(BYKEY[o.key], o).w <= (regRule(t, "dwUpgrades") ? 2 : 1)
+              )
           )
         : [];
       return `<div><label>Item to steal</label>${
@@ -2317,7 +2375,7 @@ REG("Sticky Fingers", {
     info: () => ({ item: ST.roll.srItem }),
     land: p => {
       const A = tabOf(p.fromId);
-      const i = ST.items.findIndex(o => o.id === p.item && !o.eq);
+      const i = ST.items.findIndex(o => o.id === p.item && (!o.eq || regRule(A, "dwUpgrades")));
       if (!A || i < 0) return "nothing stolen";
       const o = ST.items.splice(i, 1)[0];
       o.eq = true;
@@ -2374,7 +2432,7 @@ REG("Stylish Finisher", {
   landed(A, o, T, p, dealt) {
     const aC = computeFor(A);
     if (dealt > 0 && (T ? computeFor(T).hpOf("Main Body") <= 0 : p.defeated) && A.cur.sp >= aC.stats.SP) {
-      const ep = fl(aC.stats.SP / 4);
+      const ep = fl(aC.stats.SP / 4) * (regRule(A, "dwUpgrades") ? 2 : 1); // Dedicated Warrior (~Style~): Extra EP is Doubled
       A.lvl.ep = (A.lvl.ep | 0) + ep;
       return "Stylish Finisher: +" + ep + " EP";
     }

@@ -201,7 +201,13 @@ function afterBind(path, val) {
       if (!cl && val) {
         const it = ST.items[+m[2]];
         it.eqTurn = ST.cur.turn;
-        if (regRule(ST, "hiddenStash") && BYKEY[it.key] && itemProps(BYKEY[it.key], it).w <= 1) it.wasHidden = 1;
+        // Hidden Stash: Weight 1 or lighter (Dedicated Warrior: up to 2 Weight)
+        if (
+          regRule(ST, "hiddenStash") &&
+          BYKEY[it.key] &&
+          itemProps(BYKEY[it.key], it).w <= (regRule(ST, "dwUpgrades") ? 2 : 1)
+        )
+          it.wasHidden = 1;
       }
       if (!cl && val && regRule(ST, "blindingDraw") && !(ST.cur.bdraw && ST.cur.bdraw.turn === ST.cur.turn))
         ST.cur.bdraw = { id: ST.items[+m[2]].id, turn: ST.cur.turn };
@@ -1214,7 +1220,11 @@ function doCombatRoll() {
       dmgTxt += " · vs Bound Roll Strength " + bs + ": " + R.part + " freed";
     } else {
       dmgTxt += " · vs Bound Roll Strength " + bs + ": still bound";
-      if (regRule(ST, "escapeArtist") && ST.cur.escArtist !== ST.cur.turn)
+      // Escape Artist: one more Escape after a failed one a turn (Dedicated Warrior ~Defense~: two)
+      if (
+        regRule(ST, "escapeArtist") &&
+        (ST.cur.escArtist !== ST.cur.turn || (regRule(ST, "dwUpgrades") && (ST.cur.escArtistN | 0) < 2))
+      )
         prompt_("Escape Artist", "The Escape failed. Roll one more Escape for " + R.part + "?", [
           { label: "Roll Escape again", fn: "escAgain", cls: "alt" },
           { label: "No", fn: "none" }
@@ -1279,7 +1289,8 @@ function doCombatRoll() {
     if (autoSugNow(key) || fxFlag(ST, "clairvoyant")) ST.cur.unavoidNext = 1;
     if (ST.cur.autoWin) {
       ST.cur.unavoidNext = 1;
-      delete ST.cur.autoWin;
+      if ((ST.cur.autoWin | 0) > 1) ST.cur.autoWin--;
+      else delete ST.cur.autoWin;
     }
     if (fxFlag(ST, "autoWin"))
       ST.cur.unavoidNext = 1; /* an effect (Empyreal Plane: Absolute): every roll while it lasts */

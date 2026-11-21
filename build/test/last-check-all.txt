@@ -1,11 +1,12 @@
-Full check: current v0.7.57.0 against HEAD (c2eb49b)
-Goldens: 2427 / 2431 match; 4 differ: Physical:Quick Strike|H (entry action: state), Physical:Quick Strike|E (entry action: state), Physical:Scavenger|H (entry action: state), Physical:Scavenger|E (entry action: state)
+Full check: current v0.7.58.0 against HEAD (900f8d0)
+Goldens: 2431 / 2431 match
 Interactions: 26 / 26 match
-Tables: 4 differences (464 entries)
-  ABIL Scavenger: differs
-  SR Think Fast: differs
-  SR Combat Pragmatist: differs
-  SR Quick Strike: differs
-Rules: 513 / 513 pass
+Tables: 5 differences (464 entries)
+  ABIL Stealth: differs
+  ABIL Reverse Pickpocketing: differs
+  SR Sticky Fingers: differs
+  RX Brace Yourself: differs
+  RX Wall: differs
+Rules: 516 / 516 pass
 Files: 71 / 71 pass
-FAILED in 143 s
+FAILED in 141 s

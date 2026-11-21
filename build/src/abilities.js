@@ -215,6 +215,8 @@ const payWith = () => {
   return p && PAY_SRC[p] && hasName(ST, PAY_SRC[p]) ? p : "MM";
 };
 const altPay = () => payWith() !== "MM";
+// Cast By Style with Dedicated Warrior (~Style~): the SP Cost is Halved (Rounded Down)
+const spCostOf = c => (regRule(ST, "dwUpgrades") ? fl(c / 2) : c);
 function canPay(c) {
   const p = payWith();
   if (p === "EROS") return ST.cur.pp + c <= C.ppMax;
@@ -222,7 +224,7 @@ function canPay(c) {
   return p === "MM"
     ? manaHave(ST) >= c || loanCover(c)
     : p === "SP"
-      ? ST.cur.sp >= c
+      ? ST.cur.sp >= spCostOf(c)
       : p === "PP"
         ? true
         : C.hpOf("Main Body") > c;
@@ -257,7 +259,7 @@ function payMana(c) {
     return;
   }
   if (p === "MM") manaSpend(ST, c);
-  else if (p === "SP") ST.cur.sp = Math.max(0, ST.cur.sp - c);
+  else if (p === "SP") ST.cur.sp = Math.max(0, ST.cur.sp - spCostOf(c));
   else if (p === "PP") ST.cur.pp = Math.min(C.ppMax, ST.cur.pp + c);
   else ST.hp["Main Body"] = Math.max(0, C.hpOf("Main Body") - c);
 }
@@ -447,6 +449,8 @@ const abilOnce = (e, A) =>
 function abilUsed(e, A) {
   const u = (ST.cur.abilUsed || {})[e.n],
     o = abilOnce(e, A);
+  // an ability Dedicated Warrior lets them use again (A.dwAgain(): true while a re-use is allowed)
+  if (A && A.dwAgain && regRule(ST, "dwUpgrades") && A.dwAgain()) return false;
   // an ability Dedicated Warrior lets them use twice a turn (A.dwTwice): used up after the second
   if (A && A.dwTwice && o === "turn" && regRule(ST, "dwUpgrades"))
     return u === ST.cur.turn && ((ST.cur.abilTwice || {})[e.n] | 0) >= 2;
@@ -625,15 +629,16 @@ const ABIL_ACT = {
     const i = +el.dataset.i,
       s = ST.status[i];
     if (!s) return;
+    const ap = regRule(ST, "dwUpgrades") ? 1 : 2; // Dedicated Warrior (~Defense~): Cost 1 Action
     if (auto("abilityCost")) {
-      if (ST.cur.ap < 2) {
-        note("Shake It Off needs 2 AP.");
+      if (ST.cur.ap < ap) {
+        note("Shake It Off needs " + ap + " AP.");
         return;
       }
-      ST.cur.ap -= 2;
+      ST.cur.ap -= ap;
     }
     ST.status.splice(i, 1);
-    log("Shake It Off", s.name + " removed" + (auto("abilityCost") ? " · −2 AP" : ""));
+    log("Shake It Off", s.name + " removed" + (auto("abilityCost") ? " · −" + ap + " AP" : ""));
     commit();
   }
 };

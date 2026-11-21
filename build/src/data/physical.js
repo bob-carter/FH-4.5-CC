@@ -41,7 +41,7 @@ G("Style","",0);
 X("Striking Pose",{}); X("Centerpiece",{}); X("Too Cool For You",{}); X("Outshine",{}); X("Flourish",{}); X("Showboasting",{});
 X("My Turn Loser",{}); X("Sick Maneuvering",{}); X("Stylish Finisher",{}); X("How Dare You",{});
 X("Fashion Coordinator",{},{t:[["Practical",{}],["Skimpy (+1 EVA)",{EVA:1}],["Comfy",{}],["Form Fitting (+1 ATT)",{ATT:1}],["Classy",{}],["Plain",{}],["Cute (+8 Max SP)",{SP:8}],["Well-Worn",{}],["Fortified",{}],["Super (+6 BPD)",{BPD:6}],["Sexy (+2 LEW/VIO)",{LEW:2,VIO:2}],["Ugly",{}],["Cool",{}],["Passé",{}],["Slutty",{}],["Conservative (+2 STR/RES)",{STR:2,RES:2}]],note:"Bonus applies only while all equipped clothing shares the chosen Style."});
-X("Quick Change",{}); X("Unburdened",{},{f:{EVA:"floor(CDLOST/30)"}}); X("Dressed For The Occasion",{}); X("Cast By Style",{});
+X("Quick Change",{}); X("Unburdened",{},{f:{EVA:"floor(CDLOST/30)"},dw:{f:{EVA:"floor(CDLOST/20)"}}}); X("Dressed For The Occasion",{}); X("Cast By Style",{});
 G("Restrain","",0);
 X("Death Grip",{}); X("Tight Hold",{}); X("Full Nelson / Mating Press",{}); X("Lift",{}); X("Pin Down",{}); X("Waist Grab",{}); X("Takedown Flip",{}); X("Squeezing Hug",{}); X("Sticky Goop",{});
 G("Sensitivity","",0);

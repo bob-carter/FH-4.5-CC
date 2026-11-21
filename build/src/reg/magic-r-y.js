@@ -1104,7 +1104,7 @@ REG("Wall", {
       const A = tabOf(p.fromId),
         hurts = p.type === "ATT" || p.type === "SPELL",
         x = [];
-      let d = !hurts ? 0 : hasName(O, "Shield Mastery") && pctOf(p) <= 0.2 ? 0 : p.dmg | 0;
+      let d = !hurts ? 0 : smBot(O, Object.assign({}, p, { bot: 0 })) ? 0 : p.dmg | 0;
       if (d && wallSpec(O, "Elemental Absorption") && (p.imbue || []).some(n => WALL_ELEM.test(n))) {
         d = fl(d / 2);
         x.push("Elemental Protection: Elemental damage halved");

@@ -146,6 +146,7 @@ const quietOn = t => {
 // SP gains go through the spGain calls (Style Is Substance: Flavor of the Moment)
 // addSP: a gain never lowers SP that is already above its max
 const addSP = (st, n, why) => {
+  if (fxFlag(st, "noSPGain")) return; // How Dare You (Dedicated Warrior): no SP gained
   if (typeof n === "number" && REG_N) {
     n = regReduce("spGain", st, n, why);
     if (!n) return;

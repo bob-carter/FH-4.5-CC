@@ -14289,5 +14289,75 @@
    "b": "Soul",
    "q": "Distant Characters and Positions are Targetable."
   }
+ ],
+ "dw.decep": [
+  {
+   "b": "Soul",
+   "q": "Can Reactivate Stealth for 1 AP as long as they are not Near any Opponents."
+  },
+  {
+   "b": "Soul",
+   "q": "Can steal Equipped Items."
+  },
+  {
+   "b": "Soul",
+   "q": "Can give Two Items at Once."
+  },
+  {
+   "b": "Soul",
+   "q": "Can hide Items up to 2 Weight."
+  },
+  {
+   "b": "Soul",
+   "q": "1 AP per 2 Copies."
+  }
+ ],
+ "dw.def": [
+  {
+   "b": "Soul",
+   "q": "Up Percentage Reduction by +20%."
+  },
+  {
+   "b": "Soul",
+   "q": "Cost 1 Action."
+  },
+  {
+   "b": "Soul",
+   "q": "All Damage to Arms and Shields are Halved (Rounded Down)."
+  },
+  {
+   "b": "Soul",
+   "q": "Damage is Nullified if Opponent Rolls within the Bottom Forty Percent of their Dice."
+  },
+  {
+   "b": "Soul",
+   "q": "Two Additional Escape Rolls."
+  }
+ ],
+ "dw.style2": [
+  {
+   "b": "Soul",
+   "q": "Extra EP is Doubled."
+  },
+  {
+   "b": "Soul",
+   "q": "Every 20 CD Lost from their Max Total during Battle will earn them +1 Evasion."
+  },
+  {
+   "b": "Soul",
+   "q": "SP Cost is Halved (Rounded Downed)."
+  },
+  {
+   "b": "Soul",
+   "q": "Opponents cannot gain SP for 1 Turn."
+  },
+  {
+   "b": "Soul",
+   "q": "Increased to the Next Two Actions."
+  },
+  {
+   "b": "Soul",
+   "q": "+2 SP per Turn as long as All Equipped Clothing has the Same Style."
+  }
  ]
 }

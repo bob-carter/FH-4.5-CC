@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.57.0",
+  "version": "0.7.58.0",
   "changelog": [
+    {
+      "v": "0.7.58.0",
+      "date": "2026-11-21",
+      "notes": [
+        "Dedicated Warrior upgrades, batch 3: Stealth again for 1 AP away from opponents, Leave No Witnesses two attacks, Sticky Fingers equipped items, Reverse Pickpocketing two items, Hidden Stash 2 Weight, Afterimage 1 AP per 2 copies, Brace Yourself +20%, Escape Artist two extra Escapes, Shake It Off 1 AP, Block halves damage to Arms and Shields, Shield Mastery bottom 40%, Stylish Finisher EP x2, Unburdened every 20 CD, Cast By Style SP halved, How Dare You no SP for 1 turn, My Turn Loser two actions, Fashion Coordinator +2 SP a turn."
+      ]
+    },
     {
       "v": "0.7.57.0",
       "date": "2026-11-21",
