@@ -206,7 +206,15 @@ function afterBind(path, val) {
       if (!cl && val && regRule(ST, "blindingDraw") && !(ST.cur.bdraw && ST.cur.bdraw.turn === ST.cur.turn))
         ST.cur.bdraw = { id: ST.items[+m[2]].id, turn: ST.cur.turn };
       if (!cl && val && regRule(ST, "quickDraw")) c--;
-      if (!cl && !val && regRule(ST, "swiftWithdraw")) c--;
+      if (!cl && !val && regRule(ST, "swiftWithdraw")) {
+        c--;
+        // Dedicated Warrior (~Item Mastery~): One Extra AP to use on their Current Turn, Once per Turn
+        if (ST.cur.inBattle && regRule(ST, "dwUpgrades") && ST.cur.swTurn !== ST.cur.turn) {
+          ST.cur.swTurn = ST.cur.turn;
+          ST.cur.ap++;
+          log("Swift Withdraw", "+1 AP (Dedicated Warrior)");
+        }
+      }
       if (cl && regRule(ST, "quickChange")) c--;
       if (!cl && val && slowLoader(ST, ST.items[+m[2]])) c++; // Reload: Slow Loader
       c = Math.max(0, c);
@@ -668,9 +676,13 @@ function doCombatRoll() {
     div = 0,
     lines = fxRawNotes.slice();
   if (R.feint && regRule(ST, "feint") && ["ATT", "GRA", "LEW", "VIO"].includes(key)) {
-    const r2 = rnd(dice);
-    lines.push("Feint: rolled " + raw + " and " + r2 + ", higher kept");
-    raw = Math.max(raw, r2);
+    // Dedicated Warrior (~Technique~): Two Additional Physical Offensive Rolls
+    const more = Array.from({ length: regRule(ST, "dwUpgrades") ? 2 : 1 }, () => rnd(dice));
+    lines.push(
+      "Feint: rolled " +
+        (more.length > 1 ? [raw].concat(more).join(", ") + ", highest kept" : raw + " and " + more[0] + ", higher kept")
+    );
+    raw = Math.max(raw, ...more);
     R.feint = false;
   }
   if (key) {
@@ -824,23 +836,28 @@ function doCombatRoll() {
       return v;
     })(),
     rp = rangePenalty(!!(spell || ts), !!(spell || ts) || OFFR.includes(key), key);
-  const foc = ST.cur.focus | 0;
-  if (foc) lines.push("+" + 5 * foc + " Focused Release (" + foc + " AP)");
+  const foc = ST.cur.focus | 0,
+    focX = regRule(ST, "dwUpgrades") ? 2 : 1; // Dedicated Warrior (~Technique~): 1 AP = +10 To Roll & +20 Damage
+  if (foc) lines.push("+" + 5 * focX * foc + " Focused Release (" + foc + " AP)");
+  // No Need for Spells with Dedicated Warrior (~Technique~): Immunity to Attack Penalties on Physical Attacks
+  const nnfs = key === "ATT" && !spell && !ts && C.flags.attackD100 && regRule(ST, "dwUpgrades");
   // a Marked target: Offensive Rolls against it ignore negative modifiers
   const mk =
-      OFFR.includes(key) &&
-      (() => {
-        const T0 = rollTargets();
-        return T0.length === 1 && !!fxFlag(T0[0], "marked");
-      })(),
+      nnfs ||
+      (OFFR.includes(key) &&
+        (() => {
+          const T0 = rollTargets();
+          return T0.length === 1 && !!fxFlag(T0[0], "marked");
+        })()),
     pos = v => (mk ? Math.max(0, v) : v);
   if (mk) {
     const neg = flatL.filter(c => c.v < 0).reduce((a, c) => a + c.v, 0);
     add -= neg;
     if (factor < 1) factor = 1;
-    if (neg || corr < 0 || sit < 0 || tgt < 0 || rp < 0) lines.push("Marked target: negative modifiers ignored");
+    if (neg || corr < 0 || sit < 0 || tgt < 0 || rp < 0)
+      lines.push((nnfs ? "No Need for Spells" : "Marked target") + ": negative modifiers ignored");
   }
-  total = fl(raw * factor) + add + pos(corr) + pos(sit) + pos(tgt) + pos(rp) + 5 * foc;
+  total = fl(raw * factor) + add + pos(corr) + pos(sit) + pos(tgt) + pos(rp) + 5 * focX * foc;
   const cap = imperious ? 200 : Math.max(d.cap || 100, (sf && sf.dice) || 0);
   let staticNote = "";
   if (C.flags.static50 && key && (OFFR.includes(key) || ["EVA", "BAR", "RES", "SHD", "CHA"].includes(key))) {
@@ -926,12 +943,13 @@ function doCombatRoll() {
       const w = weps.find(o => o.id === R.weapon);
       epd = s.EPD - all + (w ? itemEPD(w) : 0);
       if (w && ST.cur.dispose === w.id) {
-        epd += itemEPD(w) * 2;
+        const dx = regRule(ST, "dwUpgrades") ? 4 : 3; // Dedicated Warrior (~Item Mastery~): Extra Physical Damage is Quadrupled
+        epd += itemEPD(w) * (dx - 1);
         w.od = 0;
         w.eq = false;
         w.label = (w.label || "Weapon") + " (broken)";
         delete ST.cur.dispose;
-        lines.push("Disposable Weapon: EPD ×3, weapon broken");
+        lines.push("Disposable Weapon: EPD ×" + dx + ", weapon broken");
       }
     }
     const pe = R.part ? C.g("EPD", "PART:" + R.part).add : 0;
@@ -965,8 +983,8 @@ function doCombatRoll() {
       delete ST.cur.sacrifice;
     }
     if (foc) {
-      dmg += 10 * foc;
-      extra.push("+" + 10 * foc + " Focused Release");
+      dmg += 10 * focX * foc;
+      extra.push("+" + 10 * focX * foc + " Focused Release");
     }
     {
       const xb = type === "ATT" && !spell ? ST.cur.xDmg : null;
@@ -975,7 +993,12 @@ function doCombatRoll() {
         extra.push("+" + xb.v + " " + xb.src);
       }
     }
-    const apb = auto("dmgRules") && top && !spell && regRule(ST, "armorPiercing");
+    // Armor Piercing Blow: Double Damage on a top-20% roll; Dedicated Warrior (~Damage~): the Top Sixty Percent
+    const apb =
+      auto("dmgRules") &&
+      (top || (regRule(ST, "dwUpgrades") && raw > dice - fl(dice * 0.6))) &&
+      !spell &&
+      regRule(ST, "armorPiercing");
     if (apb) dmg *= 2;
     {
       const ocB = regBoost(ST, "overchargeTop40"),
@@ -1098,7 +1121,15 @@ function doCombatRoll() {
     ST.cur.sp = Math.max(0, ST.cur.sp - sr.cost.SP);
     dmgTxt += " · −" + sr.cost.SP + " SP";
   }
-  if (sr && sr.once) (ST.cur.srUsed = ST.cur.srUsed || {})[srUseKey(sr)] = ST.cur.turn;
+  if (sr && sr.once) {
+    const k = srUseKey(sr),
+      U = (ST.cur.srUsed = ST.cur.srUsed || {});
+    if (sr.dwTwice) {
+      const N = (ST.cur.srTwice = ST.cur.srTwice || {});
+      N[k] = U[k] === ST.cur.turn ? (N[k] | 0) + 1 : 1;
+    }
+    U[k] = ST.cur.turn;
+  }
   if (type === "BAR" && auto("barrierMana")) {
     const bc = manaAdj(raw, false);
     payMana(bc);
@@ -1127,9 +1158,18 @@ function doCombatRoll() {
     delete ST.cur.wombCast;
     {
       const bd = ST.cur.bdraw;
-      if (w && key === "ATT" && R.weapon && bd && bd.id === R.weapon && bd.turn === ST.cur.turn && !bd.used) {
+      // Dedicated Warrior (~Item Mastery~): used Twice immediately afterwards for 0 AP
+      if (
+        w &&
+        key === "ATT" &&
+        R.weapon &&
+        bd &&
+        bd.id === R.weapon &&
+        bd.turn === ST.cur.turn &&
+        (bd.used | 0) < (regRule(ST, "dwUpgrades") ? 2 : 1)
+      ) {
         w = 0;
-        bd.used = 1;
+        bd.used = (bd.used | 0) + 1;
         dmgTxt += " · Blinding Draw (0 AP)";
       }
     }

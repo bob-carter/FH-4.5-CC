@@ -820,6 +820,17 @@ const ACT = {
     o.dropped = false;
     o.eq = true;
     itemEvent(ST, o, "equip");
+    // Quick Retrieval with Dedicated Warrior (~Item Mastery~): One Extra AP on their Current Turn, Once per Turn
+    if (
+      ST.cur.inBattle &&
+      regRule(ST, "quickRetrieval") &&
+      regRule(ST, "dwUpgrades") &&
+      ST.cur.qrTurn !== ST.cur.turn
+    ) {
+      ST.cur.qrTurn = ST.cur.turn;
+      ST.cur.ap++;
+      log("Quick Retrieval", "+1 AP (Dedicated Warrior)");
+    }
     if (auto("equipAP") && ST.cur.inBattle && !regRule(ST, "quickRetrieval")) {
       const c = regRule(ST, "quickDraw") ? 0 : 1;
       if (c) {

@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.56.0",
+  "version": "0.7.57.0",
   "changelog": [
+    {
+      "v": "0.7.57.0",
+      "date": "2026-11-21",
+      "notes": [
+        "Dedicated Warrior upgrades, batch 2 (19): Armor Piercing Blow top 60%, Reversal full HP lost, Patience Is A Virtue two turns of AP, No Need for Spells ignores Attack penalties, Vacuum Blast no Distant penalty and +10 vs Far / Distant, Feint two extra rolls, Quick Strike twice a turn, Focused Release +10 / +20 per AP, Adoptive Muscle Memory keeps two, Quick Retrieval and Swift Withdraw +1 AP once a turn, Blinding Draw twice, Think Fast Distant (Far only without), Disposable Weapon x4, Scavenger twice a turn, Combat Pragmatist doubled for Shields / Pacification Equipment / Unique Items, Combo Craft uses doubled, Right To Bear Legs, Blacksmith double and past Max."
+      ]
+    },
     {
       "v": "0.7.56.0",
       "date": "2026-11-21",

@@ -14227,5 +14227,67 @@
    "b": "Soul",
    "q": "Negate Damage Dice Size is Doubled."
   }
+ ],
+ "dw.tech": [
+  {
+   "b": "Soul",
+   "q": "Double Damage if Dice Roll is within the Top Sixty Percent."
+  },
+  {
+   "b": "Soul",
+   "q": "HP Loss = Bonus Physical Damage"
+  },
+  {
+   "b": "Soul",
+   "q": "Can save AP for Two Turns."
+  },
+  {
+   "b": "Soul",
+   "q": "Can make Two Additional Physical Offensive Rolls."
+  },
+  {
+   "b": "Soul",
+   "q": "1 AP = +10 To Roll & +20 Damage"
+  }
+ ],
+ "dw.tech2": [
+  {
+   "b": "Soul",
+   "q": "Can Activate Twice per Turn."
+  },
+  {
+   "b": "Soul",
+   "q": "No Distant Penalty. +10 Attack Roll against Far & Distant Enemies."
+  },
+  {
+   "b": "Soul",
+   "q": "Immunity to Attack Penalties."
+  },
+  {
+   "b": "Soul",
+   "q": "Can mimic and keep Two Physical Traits."
+  }
+ ],
+ "dw.items": [
+  {
+   "b": "Soul",
+   "q": "Equipping a Dropped Item will grant One Extra AP to use on their Current Turn. Only Once per Turn."
+  },
+  {
+   "b": "Soul",
+   "q": "Can search for Items Twice per Turn."
+  },
+  {
+   "b": "Soul",
+   "q": "Held Combo Item Uses are Doubled."
+  },
+  {
+   "b": "Soul",
+   "q": "Double HP / CD earned for Roll. Can exceed Max."
+  },
+  {
+   "b": "Soul",
+   "q": "Distant Characters and Positions are Targetable."
+  }
  ]
 }

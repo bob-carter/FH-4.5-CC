@@ -1153,6 +1153,22 @@
   "wormTurn": {
    "lifetime": "saved",
    "cleared": []
+  },
+  "abilTwice": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "srTwice": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "qrTurn": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "swTurn": {
+   "lifetime": "saved",
+   "cleared": []
   }
  }
 }

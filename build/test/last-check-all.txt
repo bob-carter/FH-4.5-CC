@@ -1,10 +1,11 @@
-Full check: current v0.7.56.0 against HEAD (6cb30ac)
-Goldens: 2431 / 2431 match
-Interactions: 25 / 26 match
-  action rules: rests log
-Tables: 2 differences (464 entries)
-  ABIL Pin Down: differs
-  RX Hold Back The Moan: differs
-Rules: 510 / 510 pass
+Full check: current v0.7.57.0 against HEAD (c2eb49b)
+Goldens: 2427 / 2431 match; 4 differ: Physical:Quick Strike|H (entry action: state), Physical:Quick Strike|E (entry action: state), Physical:Scavenger|H (entry action: state), Physical:Scavenger|E (entry action: state)
+Interactions: 26 / 26 match
+Tables: 4 differences (464 entries)
+  ABIL Scavenger: differs
+  SR Think Fast: differs
+  SR Combat Pragmatist: differs
+  SR Quick Strike: differs
+Rules: 513 / 513 pass
 Files: 71 / 71 pass
-FAILED in 163 s
+FAILED in 143 s

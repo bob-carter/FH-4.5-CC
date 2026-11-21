@@ -53,6 +53,9 @@ const srKey = sr => (sr.rolls ? (sr.rolls.includes(ST.roll.srRoll) ? ST.roll.srR
 const srUseKey = sr => (sr.once === "target" ? sr.name + "@" + (ST.roll.vs || "") : sr.name);
 const srUsed = sr => {
   const u = (ST.cur.srUsed || {})[srUseKey(sr)];
+  // a special that Dedicated Warrior lets them use twice a turn (sr.dwTwice): used up after the second
+  if (sr.dwTwice && sr.once === "turn" && regRule(ST, "dwUpgrades"))
+    return u === ST.cur.turn && ((ST.cur.srTwice || {})[srUseKey(sr)] | 0) >= 2;
   return sr.once === "battle" ? !!u : sr.once === "turn" || sr.once === "target" ? u === ST.cur.turn : false;
 };
 function srBlock(sr) {

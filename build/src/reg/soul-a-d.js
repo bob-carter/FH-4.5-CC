@@ -286,6 +286,13 @@ REG("Battle Dancer", {
   missed(A, o, p, k, T) {
     if (p.type !== "ATT" || k !== "EVA" || !p.bot || !/Leg/.test(p.using || "") || !T || rangeBetween(A, T) !== "Near")
       return;
+    // Right To Bear Legs with Dedicated Warrior (~Item Mastery~): disabled for Any Leg Equipped with a Weapon
+    if (
+      regRule(A, "legWeapons") &&
+      regRule(A, "dwUpgrades") &&
+      A.items.some(x => x.eq && !x.dropped && x.slot === p.using && BYKEY[x.key] && BYKEY[x.key].n === "Weapon User")
+    )
+      return;
     A.bound[p.using] = true;
     (A.boundBy = A.boundBy || {})[p.using] = { by: TAB_ID(T), name: tabName(T) };
     (A.boundStr = A.boundStr || {})[p.using] = 50;

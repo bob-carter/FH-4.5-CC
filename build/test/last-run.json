@@ -1,1 +1,1 @@
-{"total":2431,"match":2431,"bad":[],"fresh":[],"gone":[]}
+{"total":2431,"match":2427,"bad":[{"id":"Physical:Quick Strike|H","step":"entry action","i":14,"what":["state"],"err":"","was":""},{"id":"Physical:Quick Strike|E","step":"entry action","i":14,"what":["state"],"err":"","was":""},{"id":"Physical:Scavenger|H","step":"entry action","i":14,"what":["state"],"err":"","was":""},{"id":"Physical:Scavenger|E","step":"entry action","i":14,"what":["state"],"err":"","was":""}],"fresh":[],"gone":[]}

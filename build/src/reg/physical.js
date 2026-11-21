@@ -1,6 +1,11 @@
 // ======================= REGISTRY: Physical Traits =======================
 // One REG("Name", { … }) per entry, in alphabetical order. Slots and their arguments: see reg/core.js.
 REG("Adoptive Muscle Memory", {
+  order: 5,
+  // Dedicated Warrior (~Technique~): Can mimic and keep Two Physical Traits (one earlier copy kept)
+  copyKeep(st, o, v, src) {
+    return src === "Adoptive Muscle Memory" && regRule(st, "dwUpgrades") ? Math.max(v, 1) : v;
+  },
   ability: {
     cost: { AP: 1 },
     ui: () => {
@@ -187,6 +192,7 @@ REG("Beastly Desire", {
   }
 });
 REG("Blacksmith", {
+  rules: { blacksmithX: 1 }, // Dedicated Warrior: its repair Roll counts double and can exceed Max (abilities.js Repair)
   ability: ABIL.Repair
 });
 REG("Blinding Draw", {
@@ -498,8 +504,12 @@ REG("Combat Pragmatist", {
     },
     dmg: x => {
       const o = ST.items.find(i => i.id === ST.roll.srItem);
-      const w = o ? itemProps(BYKEY[o.key], o).w : 0;
-      return fl((C.stats.BPD + Math.max(1, w * 2)) * C.pdFactor);
+      const w = o ? itemProps(BYKEY[o.key], o).w : 0,
+        e = o && BYKEY[o.key],
+        // Dedicated Warrior (~Item Mastery~): doubled for Shields, Pacification Equipment and Unique Items
+        x2 =
+          e && regRule(ST, "dwUpgrades") && (e.s === "Shields" || e.g === "Pacification Equipment" || o.unique) ? 2 : 1;
+      return fl((C.stats.BPD + Math.max(1, w * 2) * x2) * C.pdFactor);
     }
   }
 });
@@ -665,7 +675,8 @@ REG("Combo Craft", {
       ST.items = ST.items.filter(x => x !== b);
       a.combo = { craft: b };
       a.label = "Combo: " + itemName(a) + " + " + itemName(b);
-      a.uses = Math.max(1, itemProps(BYKEY[a.key], a).w + itemProps(BYKEY[b.key], b).w);
+      a.uses =
+        Math.max(1, itemProps(BYKEY[a.key], a).w + itemProps(BYKEY[b.key], b).w) * (regRule(ST, "dwUpgrades") ? 2 : 1); // Dedicated Warrior: Uses Doubled
       return a.label + " (" + a.uses + " uses)";
     }
   }
@@ -1579,7 +1590,9 @@ REG("Patience Is A Virtue", {
   order: 5,
   // unused AP carries into the next turn; carried AP is spent first and isn't carried again
   carryAP(st) {
-    return Math.max(0, Math.min(st.cur.ap | 0, computeFor(st).stats.AP | 0));
+    // Dedicated Warrior (~Technique~): Can save AP for Two Turns (up to two turns' AP carried)
+    const k = regRule(st, "dwUpgrades") ? 2 : 1;
+    return Math.max(0, Math.min(st.cur.ap | 0, k * (computeFor(st).stats.AP | 0)));
   }
 });
 REG("Pheromone Attraction", {
@@ -1759,6 +1772,7 @@ REG("Quick Strike", {
   special: {
     rolls: ["ATT", "GRA", "LEW", "VIO"],
     once: "turn",
+    dwTwice: 1, // Dedicated Warrior (~Technique~): Can Activate Twice per Turn
     unavoid: 1,
     halfDmg: 1,
     bypass: ["Block", "Portal Creation"],
@@ -1883,7 +1897,7 @@ REG("Reversal", {
   order: 30,
   preRoll(st, o) {
     if (physAttack() && (o.c || {})[condLabel(o, "Unleash")]) {
-      const v = fl((st.cur.revLost | 0) / 2);
+      const v = regRule(st, "dwUpgrades") ? st.cur.revLost | 0 : fl((st.cur.revLost | 0) / 2); // Dedicated Warrior (~Damage~): HP Loss = Bonus
       if (v) st.cur.xDmg = { v, src: "Reversal" };
     }
   },
@@ -2030,7 +2044,7 @@ function scavItemName(row) {
   return e ? e.n : "";
 }
 REG("Scavenger", {
-  ability: { cost: { AP: 1 }, once: "turn", use: () => scavenge() }
+  ability: { cost: { AP: 1 }, once: "turn", dwTwice: 1, use: () => scavenge() } // Dedicated Warrior: Twice per Turn
 });
 REG("Shake It Off", {
   rules: { shakeOff: 1 }
@@ -2431,6 +2445,11 @@ REG("Think Fast", {
   special: {
     roll: "ATT",
     anyRange: 1,
+    // thrown at Far Characters; Dedicated Warrior (~Item Mastery~): Distant Characters and Positions are Targetable
+    ok: () =>
+      !regRule(ST, "dwUpgrades") && rollTargets().some(t => t !== ST && rangeBetween(ST, t) === "Distant")
+        ? "Think Fast reaches Far characters (Distant with Dedicated Warrior)"
+        : "",
     label: "Think Fast (throw)",
     after: () => {
       if (!hasName(ST, "Right Back At Ya")) {
@@ -2530,6 +2549,8 @@ REG("Trick Shot", {
 REG("Vacuum Blast", {
   order: 30,
   rangeMod(st, o, v, key, T) {
+    // Dedicated Warrior (~Technique~): No Distant Penalty. +10 Attack Roll against Far & Distant Enemies
+    if (regRule(st, "dwUpgrades")) return T.some(t => rangeBetween(st, t) !== "Near") ? Math.max(0, v) + 10 : v;
     if (T.some(t => rangeBetween(st, t) === "Distant" && !regRule(t, "seenFar")) && !regRule(st, "rangeMod"))
       return v - 10;
   },

@@ -348,8 +348,10 @@ const ABIL = {
         return false;
       }
       const full = regRule(ST, "properCleaning");
-      const r = full ? mx - cur : rnd(mx);
-      o.od = Math.min(mx, cur + r);
+      // Blacksmith with Dedicated Warrior (~Item Mastery~): Double HP / CD earned for Roll. Can exceed Max
+      const bs = !full && regRule(ST, "blacksmithX") && regRule(ST, "dwUpgrades");
+      const r = full ? mx - cur : rnd(mx) * (bs ? 2 : 1);
+      o.od = bs ? cur + r : Math.min(mx, cur + r);
       rep[o.id] = 1;
       return (o.label || BYKEY[o.key].n) + (full ? " fully restored" : " d" + mx + " = " + r) + " → " + o.od + "/" + mx;
     }
@@ -445,6 +447,9 @@ const abilOnce = (e, A) =>
 function abilUsed(e, A) {
   const u = (ST.cur.abilUsed || {})[e.n],
     o = abilOnce(e, A);
+  // an ability Dedicated Warrior lets them use twice a turn (A.dwTwice): used up after the second
+  if (A && A.dwTwice && o === "turn" && regRule(ST, "dwUpgrades"))
+    return u === ST.cur.turn && ((ST.cur.abilTwice || {})[e.n] | 0) >= 2;
   return !!u && (o === "battle" || (o === "turn" && u === ST.cur.turn));
 }
 // hover tip (the sheet's data-tip; title tooltips aren't used): the rule text, then what Use does on the sheet.
@@ -541,7 +546,14 @@ function useAbility(n, inputs) {
     if (c.MM) manaSpend(ST, c.MM);
     if (c.PP) ST.cur.pp = Math.min(C.ppMax, ST.cur.pp + c.PP);
   }
-  if (abilOnce(e, A)) (ST.cur.abilUsed = ST.cur.abilUsed || {})[e.n] = ST.cur.turn;
+  if (abilOnce(e, A)) {
+    const U = (ST.cur.abilUsed = ST.cur.abilUsed || {});
+    if (A && A.dwTwice) {
+      const N = (ST.cur.abilTwice = ST.cur.abilTwice || {});
+      N[e.n] = U[e.n] === ST.cur.turn ? (N[e.n] | 0) + 1 : 1;
+    }
+    U[e.n] = ST.cur.turn;
+  }
   {
     const au = regText(regFire("abilityUsed", ST, e, res));
     if (au) log("Triggered", au.replace(/^ · /, ""));
