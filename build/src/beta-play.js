@@ -82,7 +82,7 @@ function bpPartBox(s, part) {
     const R = (s.peApplied || [])
       .map((r, j) => [r, j])
       .filter(([r]) => r.part === part && BYKEY[r.key] && (r.str | 0) > 0);
-    h += `<div class="bpx2tile warn"><div class="bpx2l">Bound${by ? " by " + esc(by.name) : ""}${str ? ` <span class="num">· Strength ${str}</span>` : ""}</div><div class="bpx2row"><button class="bpx2btn" data-a="escBound" data-p="${esc(part)}">Escape</button>${R.map(([r, j]) => `<button class="bpx2btn ghost" data-a="peEscape" data-j="${j}" title="Escape Roll against its Roll Strength ${r.str | 0}">Escape the ${esc(BYKEY[r.key].n)}</button>`).join("")}</div></div>`;
+    h += `<div class="bpx2tile warn"><div class="bpx2l">Bound${by ? " by " + esc(by.name) : ""}${str ? ` <span class="num">· Strength ${str}</span>` : ""}</div><div class="bpx2row"><button class="bpx2btn" data-a="escBound" data-p="${esc(part)}"${escBtnAttr(s, part)}>Escape</button>${R.map(([r, j]) => `<button class="bpx2btn ghost" data-a="peEscape" data-j="${j}" title="Escape Roll against its Roll Strength ${r.str | 0}">Escape the ${esc(BYKEY[r.key].n)}</button>`).join("")}</div></div>`;
   }
   // holding: one drop-down
   const held = heldOn(s, part).map(o => [o, s.items.indexOf(o)]);
@@ -1379,7 +1379,7 @@ function bpBindHTML(s) {
       const b = !!s.bound[p.n],
         by = (s.boundBy || {})[p.n],
         R = peActive().filter(r => r.part === p.n && BYKEY[r.key].s === "Restraints");
-      return `<div class="bpbrow ${b ? "on" : ""}"><span class="bpbn">${chk("bound." + p.n, b, bpName(s, p.n))}</span>${R.map(r => `<span class="bptag">${esc(BYKEY[r.key].n)} ${r.str | 0}</span>`).join("")}${b ? `${by ? `<span class="tiny muted">by ${esc(by.name)}</span>` : ""}<span class="bpbs">${num("boundStr." + p.n, (s.boundStr || {})[p.n] ?? "", "s", 'placeholder="str" title="Bound Roll Strength: Escape Rolls for this limb must reach this"')}<button class="sm" data-a="escBound" data-p="${esc(p.n)}" title="Escape Roll for this limb">Escape</button></span>` : ""}</div>`;
+      return `<div class="bpbrow ${b ? "on" : ""}"><span class="bpbn">${chk("bound." + p.n, b, bpName(s, p.n))}</span>${R.map(r => `<span class="bptag">${esc(BYKEY[r.key].n)} ${r.str | 0}</span>`).join("")}${b ? `${by ? `<span class="tiny muted">by ${esc(by.name)}</span>` : ""}<span class="bpbs">${num("boundStr." + p.n, (s.boundStr || {})[p.n] ?? "", "s", 'placeholder="str" title="Bound Roll Strength: Escape Rolls for this limb must reach this"')}<button class="sm" data-a="escBound" data-p="${esc(p.n)}"${escBtnAttr(s, p.n)}>Escape</button></span>` : ""}</div>`;
     })
     .join("");
   const hair = hasHair(s)

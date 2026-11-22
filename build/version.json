@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.72.0",
+  "version": "0.7.73.0",
   "changelog": [
+    {
+      "v": "0.7.73.0",
+      "date": "2026-11-22",
+      "notes": [
+        "Escape is no longer a reaction to Grapples; chosen Escape once per Bound limb a turn; Lewd chain without Struggle"
+      ]
+    },
     {
       "v": "0.7.72.0",
       "date": "2026-11-21",

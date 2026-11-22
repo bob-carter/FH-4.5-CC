@@ -40,7 +40,7 @@ function bxPartRows() {
       const pct = mx ? Math.max(0, Math.min(100, (cu / mx) * 100)) : 0;
       return `<div class="bxrow${b ? " bound" : ""}${mx && cu <= 0 ? " down" : ""}">
        <div class="bxr1"><span class="bxnm"><b class="bxn">${esc(bpName(ST, p.n))}</b>${tags}</span><span class="bxbar"><i style="width:${pct}%"></i></span><span class="bxhp">${num("hp." + p.n, cu, "xs", `aria-label="${esc(p.n)} HP"`)}<span class="muted">/</span>${cap ? `<span class="num" title="Set by ${esc(cap.why)}">${mx}</span>` : num("hpMax." + p.n, ST.hpMax[p.n] ?? p.def, "xs", `aria-label="${esc(p.n)} Max HP" title="Max HP"`)}</span><span class="bxbs">${p.n === "Main Body" ? "" : bgSw("bound." + p.n, b, "Bound", "Bound: this part can't act")}</span></div>
-       ${b ? `<div class="bxr3"><span class="tiny muted">Roll Strength</span>${num("boundStr." + p.n, (ST.boundStr || {})[p.n] ?? "", "xs", 'placeholder="str" title="Bound Roll Strength: Escape Rolls for this limb must reach this"')}${by ? `<span class="tiny muted">by ${esc(by.name)}</span>` : ""}<button class="sm" data-a="escBound" data-p="${esc(p.n)}" title="Escape Roll for this limb">Escape</button></div>` : ""}</div>`;
+       ${b ? `<div class="bxr3"><span class="tiny muted">Roll Strength</span>${num("boundStr." + p.n, (ST.boundStr || {})[p.n] ?? "", "xs", 'placeholder="str" title="Bound Roll Strength: Escape Rolls for this limb must reach this"')}${by ? `<span class="tiny muted">by ${esc(by.name)}</span>` : ""}<button class="sm" data-a="escBound" data-p="${esc(p.n)}"${escBtnAttr(ST, p.n)}>Escape</button></div>` : ""}</div>`;
     })
     .join("");
   const hair = hasHair(ST)

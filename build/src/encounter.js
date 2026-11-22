@@ -43,11 +43,13 @@ function defenseChain(p, tC, tst, all) {
   const has = k => (tC.dice[k] | 0) > 0 && !tC.dice.disabled.has(k);
   let chain;
   if (p.type === "ATT" || p.type === "SPELL") chain = ["EVA", "BAR"];
-  else if (p.type === "LEW") chain = ["EVA|STR", "BAR"];
-  // Base Mechanics Roll Order (Doc of 2026-11-21): Curse | Resistance; Grapple | Evasion → Barrier / Shield → Escape (Evasion is
-  // disabled while the Legs are Bound; the Shield is its own reaction, reg/item.js)
+  // Lewd | Evasion → Barrier: Struggle against a Lewd is only Wiggle (Defense While Bound Or Penetrated, holds.js boundOptions)
+  else if (p.type === "LEW") chain = ["EVA", "BAR"];
+  // Curse | Resistance; Grapple | Evasion → Barrier / Shield (Evasion is disabled while the Legs are Bound; the Shield is its own
+  // reaction, reg/item.js). No Escape against a Grapple (user ruling 2026-11-22): Escape is rolled by choice, against the
+  // Bound Roll Strength, once per Bound limb a turn (actions.js escLimbUsed)
   else if (p.type === "CUR") chain = ["RES"];
-  else if (p.type === "GRA") chain = ["EVA", "BAR", "ESC"];
+  else if (p.type === "GRA") chain = ["EVA", "BAR"];
   else if (p.type === "VIO") {
     const h = holeFor(p.zone);
     const stg = h ? tst.pen[h] | 0 : 0;

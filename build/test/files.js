@@ -1198,7 +1198,7 @@ window.FILES_CHECK = async () => {
     const over = (card.querySelector(".rxstep.over") || {}).innerText || "";
     H.manual = {};
     eq("rx.order", "Incoming cards show the reaction order and light the current step; the contest comes first as the primary button; several rolls are numbered; a failed step is struck through",
-      [true, true, true, ["1", "2"], true], [/1 Evasion or Struggle/.test(r0[0]), /Resistance/.test(r0[1]), firstOk, nums, /Evasion or Struggle/.test(over)]);
+      [true, true, true, ["1", "2"], true], [/1 Evasion/.test(r0[0]) && !/Struggle/.test(r0[0]), /Resistance/.test(r0[1]), firstOk, nums, /Evasion/.test(over)]);
   });
   await try_("tent.ui", "", classicOnly(async () => {
     const { H } = rp();
@@ -1266,7 +1266,7 @@ window.FILES_CHECK = async () => {
     const lab = row.querySelector('[data-a="incSkip"]').innerText;
     row.querySelector('[data-a="incSkip"]').click();
     await wait(10);
-    eq("rx.skipGroup", "A step with a choice is skipped as one step (Evasion or Struggle)", ["Skip Evasion or Struggle", true, true], [lab, q.done.includes("EVA") && q.skipped.includes("STR"), !document.querySelector('[data-a="incDefend"][data-k="STR"][data-id="' + q.id + '"]')]);
+    eq("rx.skipGroup", "A Lewd offers Evasion, not Struggle (Struggle is Wiggle, Defense While Bound Or Penetrated); skipping it skips Evasion", ["Skip Evasion", true, true], [lab, q.done.includes("EVA") && q.skipped.includes("EVA"), !document.querySelector('[data-a="incDefend"][data-k="STR"][data-id="' + q.id + '"]')]);
   });
   await try_("rx.indomitable", "", async () => {
     const { F, H } = rp();

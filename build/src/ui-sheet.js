@@ -23,7 +23,7 @@ function renderS3() {
          )
          .join(
            ""
-         )}${ST.bound[p.n] ? `<div class="flex" style="gap:4px;margin-top:2px">${num("boundStr." + p.n, (ST.boundStr || {})[p.n] ?? "", "s", 'placeholder="str" style="width:52px" title="Bound Roll Strength: Escape Rolls for this limb must reach this"')}<button class="sm" data-a="escBound" data-p="${esc(p.n)}" title="Escape Roll for this limb">Escape</button></div>` : ""}</td><td>${p.pen || "—"}</td></tr>`;
+         )}${ST.bound[p.n] ? `<div class="flex" style="gap:4px;margin-top:2px">${num("boundStr." + p.n, (ST.boundStr || {})[p.n] ?? "", "s", 'placeholder="str" style="width:52px" title="Bound Roll Strength: Escape Rolls for this limb must reach this"')}<button class="sm" data-a="escBound" data-p="${esc(p.n)}"${escBtnAttr(ST, p.n)}>Escape</button></div>` : ""}</td><td>${p.pen || "—"}</td></tr>`;
      })
      .join("")}
    </table></div><div class="flex small" style="margin-top:6px">Damage: ${sel(

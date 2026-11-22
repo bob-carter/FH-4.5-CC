@@ -1192,6 +1192,11 @@
     "offensiveRoll"
    ],
    "note": "the turn Jump! was used with Dedicated Warrior: its Physical Offensive Roll is 0 AP"
+  },
+  "escTry": {
+   "lifetime": "saved",
+   "cleared": [],
+   "note": "Escape tried against a bind: part → the turn (once per Bound limb a turn)"
   }
  }
 }

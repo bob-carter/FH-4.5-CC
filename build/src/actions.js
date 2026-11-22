@@ -360,6 +360,21 @@ function doCombatRoll() {
     commit();
     return;
   }
+  if (
+    (type === "ESC" || (type === "RES" && R._escRes)) &&
+    !R._escAgain &&
+    R.part &&
+    ST.bound[R.part] &&
+    ((ST.boundStr || {})[R.part] | 0) > 0 &&
+    escLimbUsed(ST, R.part)
+  ) {
+    log(
+      "✕ Escape",
+      "An Escape Roll can be made for each Bound limb once per turn: " + R.part + " already tried this turn"
+    );
+    commit();
+    return;
+  }
   if ((key === "LEW" || key === "VIO") && !spell && /^(Cock|Pussy|Ass)$/.test(R.part || "")) {
     const z = { Cock: "CK", Pussy: "P", Ass: "A" }[R.part];
     if (zoneCovered(ST, z)) {
@@ -1235,6 +1250,7 @@ function doCombatRoll() {
     ((ST.boundStr || {})[R.part] | 0) > 0
   ) {
     const bs = ST.boundStr[R.part] | 0;
+    (ST.cur.escTry = ST.cur.escTry || {})[R.part] = ST.cur.turn;
     const tb = (ST.boundBy || {})[R.part],
       TH = tb && tabOf(tb.by);
     // Tight Hold: one more successful Escape (Dedicated Warrior ~Restrain~: Three in all)

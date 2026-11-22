@@ -1,7 +1,8 @@
-Full check: current v0.7.72.0 against HEAD (79da161)
+Full check: current v0.7.73.0 against HEAD (117bd8e)
 Goldens: 2441 / 2441 match
-Interactions: 26 / 26 match
+Interactions: 25 / 26 match
+  action rules: rolls state log, statuses and ejaculation state, rests state
 Tables: identical (466 entries)
-Rules: 543 / 543 pass
+Rules: 544 / 544 pass
 Files: 71 / 71 pass
-PASSED in 153 s
+FAILED in 165 s

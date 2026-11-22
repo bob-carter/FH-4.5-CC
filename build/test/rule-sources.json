@@ -13936,6 +13936,10 @@
    "q": "Grapple | Evasion → Barrier / Shield → Escape"
   },
   {
+   "r": "Escape is not a reaction to a Grapple: it is rolled by choice against the Bound Roll Strength, once per turn.",
+   "d": "2026-11-22"
+  },
+  {
    "b": "Base",
    "q": "Curse | Resistance"
   }
@@ -14812,6 +14816,16 @@
   {
    "b": "Body",
    "q": "All Physical Offensive Rolls made with Arms are Doubled against Near Opponents."
+  }
+ ],
+ "base.escOnce": [
+  {
+   "b": "Base",
+   "q": "Each Escape Roll is tied to a Specific Limb. Making a Successful Escape Roll against the Bound Roll Strength will allow them to free the Specific Limb they are rolling for. An Escape Roll can be made for Each Bound Limb Once per Turn."
+  },
+  {
+   "r": "Escape is not a reaction to a Grapple: it is rolled by choice against the Bound Roll Strength, once per turn.",
+   "d": "2026-11-22"
   }
  ]
 }

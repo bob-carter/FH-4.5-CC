@@ -1598,6 +1598,16 @@ function simEscHit(st, part) {
   st.cur._simTxt = s.label + ": " + need + " Escapes in one turn, " + held.join(", ") + " freed";
   return true;
 }
+// an Escape Roll can be made for each Bound limb once per turn (Base Mechanics; cur.escTry: part → the turn it was tried)
+function escLimbUsed(st, part) {
+  return ((st.cur || {}).escTry || {})[part] === st.cur.turn;
+}
+// the Escape button for a Bound limb: greyed out once tried this turn
+function escBtnAttr(st, part) {
+  return escLimbUsed(st, part) && ((st.boundStr || {})[part] | 0) > 0
+    ? ' disabled title="Escape already tried for this limb this turn"'
+    : ' title="Escape Roll for this limb (once per turn)"';
+}
 function escapeRoll(part) {
   const R = ST.roll;
   const prev = R.lastC;
@@ -1931,7 +1941,9 @@ Object.assign(PROMPT_FN, REACT_FN, {
     ST.cur.escArtistN = ST.cur.escArtist === ST.cur.turn ? (ST.cur.escArtistN | 0) + 1 : 1;
     ST.cur.escArtist = ST.cur.turn;
     ST.roll.type = "ESC";
+    ST.roll._escAgain = 1;
     doCombatRoll();
+    delete ST.roll._escAgain;
   }
 });
 
