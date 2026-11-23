@@ -2104,7 +2104,13 @@ const ENC_ACT = {
     // it is, but the Sensitivity Roll is still made (only a successful Attack spares it); the Violate is accepted with no advance
     {
       const hh = p.type === "VIO" && holeFor(p.zone);
-      if (win && hh && hh in ST.pen && (ST.pen[hh] | 0) > 0 && (k === "STR" || k === "BAR")) {
+      if (
+        win &&
+        hh &&
+        hh in ST.pen &&
+        ((ST.pen[hh] | 0) > 0 || (p.intVio && k === "STR")) &&
+        (k === "STR" || k === "BAR")
+      ) {
         p.noPen = 1;
         delete p.barFail;
         log(

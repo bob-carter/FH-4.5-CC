@@ -526,15 +526,20 @@ const HOLD_ACT = {
       att.incoming.push(q);
       q.interrupt = 1;
       if (k === "VIO" && !auto("intPen")) q.noPen = 1;
-      landOn(att, q);
-      extra =
-        " · it lands on " +
-        tabName(att) +
-        " at their " +
-        (ZONENAME[q.zone] || q.zone) +
-        " (their Sensitivity Roll" +
-        (k === "VIO" && !q.noPen ? ", a penetration stage" : "") +
-        ")";
+      if (k === "VIO" && !q.noPen) {
+        q.def = ["STR"];
+        q.intVio = 1;
+        extra =
+          " · " +
+          tabName(att) +
+          " Struggles against it: a failed Struggle advances their " +
+          (holeFor(q.zone) || ZONENAME[q.zone]) +
+          " one penetration stage (the Sensitivity Roll is made either way)";
+      } else {
+        landOn(att, q);
+        extra =
+          " · it lands on " + tabName(att) + " at their " + (ZONENAME[q.zone] || q.zone) + " (their Sensitivity Roll)";
+      }
     } else if (att && (k === "LEW" || k === "VIO")) {
       att.prompts = att.prompts || [];
       att.prompts.push({

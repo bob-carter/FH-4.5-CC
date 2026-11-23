@@ -97,7 +97,7 @@ const AUTO_INFO = [
       [
         "intPen",
         "A Violate Interrupt penetrates",
-        "An Interrupt that wins with a Violate Roll lands like any Violate and adds a penetration stage. Off: it only stops their action and brings their Additional Sensitivity Roll."
+        "An Interrupt that wins with a Violate Roll can penetrate: they Struggle against it, and a failed Struggle adds a penetration stage (the Sensitivity Roll is made either way). Off: it only stops their action and brings their Additional Sensitivity Roll."
       ],
       [
         "armorSpread",

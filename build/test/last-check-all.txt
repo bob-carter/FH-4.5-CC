@@ -1,12 +1,7 @@
-Full check: current v0.7.75.0 against HEAD (7af56b8)
+Full check: current v0.7.76.0 against HEAD (019012c)
 Goldens: 2441 / 2441 match
-Interactions: 23 / 26 match
-  landed traits: hits state, defeat state, single sheet state, turn state
-  cum and milk: ejaculate state, milk state
-  incoming rules: tentacle rolls state, accept rules state, defences state, restraint state
-Tables: 2 differences (466 entries)
-  SR : key order differs
-  SR Quick Strike: missing
+Interactions: 26 / 26 match
+Tables: identical (465 entries)
 Rules: 550 / 550 pass
 Files: 71 / 71 pass
-FAILED in 160 s
+PASSED in 161 s
