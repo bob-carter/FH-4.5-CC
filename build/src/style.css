@@ -1203,6 +1203,10 @@ body.bdragon,body.bdragon *{cursor:grabbing!important;user-select:none!important
 .bchip .beye{background:none;border:0;padding:0 2px;min-height:0;color:var(--muted);display:inline-flex;align-items:center;cursor:pointer}
 .bchip .beye.on{color:var(--accent)}
 .bchip .beye:hover{color:var(--text)}
+.bprtop .bprr{flex:1 1 40%;align-self:stretch;margin-left:auto;padding:8px 12px;font-weight:600;border-radius:8px;border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--text);cursor:pointer}
+.bprtop .bprr:hover{background:color-mix(in srgb,var(--accent) 26%,transparent)}
+.bpacts .bpstepper button,body.dense .bpacts .bpstepper button{min-width:34px;padding:5px 0;font-size:15px}
+.bpacts .bpstepper input{width:52px;font-size:14px}
 .chip.bad{border-color:var(--bad);color:var(--bad)}
 .intpop{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;width:100%;margin-top:6px;padding:8px 10px;border:1px solid var(--rk-vio);border-radius:8px;background:var(--panel2)}.intpop label{display:inline-flex;gap:6px;align-items:center}.intpopb{display:inline-flex;gap:6px;margin-left:auto}
 .bsheetwho,.bsheetn{width:auto;max-width:180px;font-size:12px;padding:2px 6px;min-height:0}

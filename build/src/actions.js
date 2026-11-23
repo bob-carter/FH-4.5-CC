@@ -398,10 +398,10 @@ function doCombatRoll() {
     commit();
     return;
   }
-  if (cmb > 1 && auto("actAP") && R.autoAP !== false && (ST.cur.ap | 0) < apCostOf(spell, ts) * cmb) {
+  if (cmb > 1 && auto("actAP") && R.autoAP !== false && (ST.cur.ap | 0) < rollAPBase(sr, spell, ts) * cmb) {
     log(
       "✕ Combine",
-      cmb + " Actions in one roll need " + apCostOf(spell, ts) * cmb + " AP (you have " + (ST.cur.ap | 0) + ")"
+      cmb + " Actions in one roll need " + rollAPBase(sr, spell, ts) * cmb + " AP (you have " + (ST.cur.ap | 0) + ")"
     );
     commit();
     return;
@@ -1162,10 +1162,6 @@ function doCombatRoll() {
         extra.push(ex.txt);
       }
     }
-    if (cmb > 1 && key === "ATT") {
-      dmg *= cmb;
-      extra.push("Combined ×" + cmb + ": the damage of each Action added together");
-    }
     outDmg = dmg;
     dmgTxt = spell
       ? ` · ${spell.tier} ${R.spType || "Single"} spell (${md}) ${dmg} dmg · −${spCost} Mana`
@@ -1206,6 +1202,10 @@ function doCombatRoll() {
     dmgTxt += " · " + outDmg + " dmg" + (sr.note ? " (" + sr.note + ")" : "");
   }
   if (sr && sr.noDmg) outDmg = 0;
+  if (cmb > 1 && key === "ATT" && outDmg) {
+    outDmg *= cmb;
+    dmgTxt += " · Combined ×" + cmb + ": " + outDmg + " damage (each Action added together)";
+  }
   if (sr && sr.cost && sr.cost.SP) {
     ST.cur.sp = Math.max(0, ST.cur.sp - sr.cost.SP);
     dmgTxt += " · −" + sr.cost.SP + " SP";
@@ -1440,13 +1440,8 @@ function doCombatRoll() {
     dmgTxt += sent;
     delete ST.cur.unavoidNext;
   }
-  if (OFFR.includes(key))
-    fragKeep(
-      R,
-      frag0,
-      !!sent && cmb === 1 && !offX && !spell && !ts && !(sr && (sr.spell || sr.trap || sr.after || sr.replace)),
-      total
-    );
+  if (OFFR.includes(key) || spell || ts)
+    fragKeep(R, frag0, !!sent && cmb === 1 && !offX && !(sr && sr.trap), total, rTitle);
   if (counter && sent && rollMode() !== "single") ST.cur.cntAOE = ST.cur.turn; // the turn's AOE counter (Dedicated Warrior)
   if (counter) R.counter = null;
   HID_E = null;
@@ -1596,6 +1591,7 @@ function doCombatRoll() {
   if (R.lastC.code && ST.log[0]) ST.log[0].code = R.lastC.code;
   if (ST.log[0]) ST.log[0].rt = spell || ts ? "SPELL" : key || type; // the roll type, for the log's colour label   // the log line copies the roll's import code too
   consumeNext(key ? [key] : []);
+  fragHeads();
   if (type === "CHA") {
     prompt_("Chastity Barrier", "Did " + total + " beat the opponent's Violate roll?", [
       { label: "Success (5 True Damage to attacker)", fn: "chaOK" },
@@ -1632,13 +1628,31 @@ function offRollExempt(R, key, spell) {
     (bd.used | 0) < (regRule(ST, "dwUpgrades") ? 2 : 1)
   );
 }
-// a roll that can Combine Actions: a plain Attack / Grapple / Lewd / Violate / Curse (not a Spell or a special roll)
-const cmbOK = st => CMB_KEYS.includes(st.roll.type || "") && !curTraitSpell();
+// the roll key a Combine applies to: a plain Attack / Grapple / Lewd / Violate / Curse, a Combat Spell (Attack), or a special roll or
+// Trait Spell that makes one of those rolls. Not: an Attack that does no damage (an effect-only Spell or special), a trap (user 2026-11-23)
+function cmbKey(st) {
+  const R = st.roll,
+    t = R.type || "";
+  if (CMB_KEYS.includes(t)) return curTraitSpell() ? null : t;
+  if (t.startsWith("SPELL:")) return "ATT";
+  const sr = curSR(),
+    ts = curTraitSpell();
+  if (sr && (sr.trap || sr.noCondense)) return null;
+  const k = sr && !sr.spell ? srKey(sr) : ts ? ts.key || (SR[ts.name] && SR[ts.name].roll) || null : null;
+  if (!CMB_KEYS.includes(k)) return null;
+  if (k === "ATT" && ((sr && sr.noDmg) || (ts && !(sr && sr.dmg)) || (sr && sr.spell && !sr.dmg))) return null;
+  return k;
+}
+const cmbOK = st => !!cmbKey(st);
 const cmbN = st => (cmbOK(st) ? Math.max(1, Math.min(20, st.roll.acts | 0 || 1)) : 1);
+// the AP one Action of the roll costs (a special's own AP cost, else the roll's)
+function rollAPBase(sr, spell, ts) {
+  return sr && sr.noAP ? 0 : sr && sr.cost && sr.cost.AP != null ? sr.cost.AP : apCostOf(spell, ts);
+}
 function cmbText(k, n) {
   const x = n - 1;
   return {
-    ATT: "damage ×" + n + " (Armor once)",
+    ATT: "damage ×" + n,
     GRA: "+" + 4 * x + " to the Grapple Roll",
     LEW: "+" + 10 * x + " PP to them if it lands",
     VIO:
@@ -1652,26 +1666,46 @@ function cmbText(k, n) {
     CUR: "+" + 4 * x + " to the Curse Roll"
   }[k];
 }
-const FRAG_KEYS = ["cur", "roll", "temps", "status", "items", "manual", "prompts", "hp"];
+// Reroll (Fragment): a snapshot of every sheet (but their logs and view settings) and the encounter before the roll, so the roll's
+// effects on anyone (Mana, uses, a Spell's cast effects) are undone before it is made again
+const FRAG_SKIP = ["log", "ui"];
 function fragSnap(R) {
-  if (R._reroll || R._interrupt || R._rx || R.autoAP === false || !OFFR.includes(R.type) || !rollTargets().length)
-    return null;
-  const o = {};
-  FRAG_KEYS.forEach(k => (o[k] = ST[k]));
-  return JSON.stringify(o);
+  const t = R.type || "";
+  if (R._reroll || R._interrupt || R._rx || R._rf || R.autoAP === false) return null;
+  if (!(OFFR.includes(t) || /^(SPELL|TSPELL|SR):/.test(t)) || !rollTargets().length) return null;
+  return JSON.stringify({
+    tabs: TABS.map(s => {
+      const o = {};
+      for (const k in s) if (!FRAG_SKIP.includes(k)) o[k] = s[k];
+      return o;
+    }),
+    enc: ENC
+  });
 }
-function fragKeep(R, snap, ok, total) {
+function fragKeep(R, snap, ok, total, label) {
+  if (R._rf) return; // Rapid Fire's extra casts: the first cast is the one rerolled
   const ids = SENT_LAST.filter(([n]) => n).map(([, p]) => p.id),
     F = FRAG[ST.uid];
-  if (R._reroll && F) Object.assign(F, { ids, total });
-  else if (ok && snap && ids.length)
-    FRAG[ST.uid] = { turn: ST.cur.turn, snap, ids, total, label: RNAME[R.type] || R.type };
+  if (R._reroll && F) Object.assign(F, { ids, total, heads: null });
+  else if (ok && snap && ids.length) FRAG[ST.uid] = { turn: ST.cur.turn, snap, ids, total, label, heads: null };
   else delete FRAG[ST.uid];
 }
-// the pending copies of the last roll on its targets, or null once one is gone or reacted to
+// after the roll's own log line: every sheet's newest log line, so anything that happens afterwards ends the Reroll
+function fragHeads() {
+  const F = FRAG[ST.uid];
+  if (F && !F.heads) F.heads = TABS.map(t => [t.uid, (t.log || [])[0] || null]);
+}
+// the last roll can still be rerolled: same turn, nothing logged since, every copy still waiting on its target unanswered
 function fragLive(st) {
   const F = FRAG[st.uid];
-  if (!F || F.turn !== st.cur.turn) return null;
+  if (!F || F.turn !== st.cur.turn || !F.heads) return null;
+  if (
+    F.heads.some(([u, l]) => {
+      const t = TABS.find(x => x.uid === u);
+      return t && ((t.log || [])[0] || null) !== l;
+    })
+  )
+    return null;
   const L = F.ids.map(id => {
     for (const t of TABS) {
       const p = (t.incoming || []).find(x => x.id === id);
@@ -1679,26 +1713,39 @@ function fragLive(st) {
     }
     return null;
   });
-  return L.length && L.every(x => x && !(x[1].done || []).length && !x[1].intOpen)
+  return L.length && L.every(x => x && !(x[1].done || []).length && !(x[1].tried || []).length && !x[1].intOpen)
     ? Object.assign({ live: L }, F)
     : null;
 }
-// the roll panel: the six-roll counter, the Actions stepper, Reroll
-function offRollUI() {
-  const R = ST.roll,
-    t = R.type || "";
+// the six-roll counter
+function offRollChip() {
+  const t = ST.roll.type || "";
   if (!(OFFR.includes(t) || /^(SPELL|TSPELL|SR):/.test(t))) return "";
   const n = offRollsNow(ST),
-    lim = auto("rollLimit"),
-    F = fragLive(ST);
-  let h = `<span class="chip ${lim && n >= OFF_ROLL_MAX ? "bad" : ""}" title="Offensive Roll Limit: ${OFF_ROLL_MAX} Offensive Rolls a turn (not a limit on AP)${lim ? "" : "; not enforced (Automation)"}. Free rolls from Traits and rolls in place of a reaction don't count.">Rolls ${n} / ${OFF_ROLL_MAX}</span>`;
+    lim = auto("rollLimit");
+  return `<span class="chip ${lim && n >= OFF_ROLL_MAX ? "bad" : ""}" title="Offensive Roll Limit: ${OFF_ROLL_MAX} Offensive Rolls a turn (not a limit on AP)${lim ? "" : "; not enforced (Automation)"}. Free rolls from Traits and rolls in place of a reaction don't count.">Rolls ${n} / ${OFF_ROLL_MAX}</span>`;
+}
+// Condense Actions: a stepper row (Play view's Options)
+function cmbRow() {
+  if (!cmbOK(ST)) return "";
+  const c = cmbN(ST);
+  return `<div class="bprow2 bpacts" title="Condense several of the same Action (same target, body part and zone) into one roll: AP × Actions; Mana, SP, uses and extras (Quick Strike, Lock On) once; one roll towards the limit"><span class="bplbl">Condense Actions</span><span class="bpstepper"><button class="sm" data-a="bpActs" data-v="-1" aria-label="Fewer Actions" ${c > 1 ? "" : "disabled"}>−</button>${num("roll.acts", c, "xs", 'min="1" max="20" aria-label="Actions in this roll"')}<button class="sm" data-a="bpActs" data-v="1" aria-label="More Actions" ${c < 20 ? "" : "disabled"}>+</button></span><span class="tiny muted">${c > 1 ? esc(cmbText(cmbKey(ST), c)) : "one Action"}</span></div>`;
+}
+// the Reroll button (Play view: on the last roll's card; the classic panel: beside the cost)
+function rerollBtn(st, cls) {
+  const F = st === ST ? fragLive(st) : null;
+  return F
+    ? `<button class="${cls || "sm"}" data-a="offReroll" title="Fragment the Action: roll the ${esc(F.label)} again for no AP. The new roll replaces this one (${F.total}), even if it's lower, and counts towards the ${OFF_ROLL_MAX}; they react only to the last.">Reroll (replaces ${F.total})</button>`
+    : "";
+}
+// the classic roll panel: the counter, the Actions field, Reroll
+function offRollUI() {
+  let h = offRollChip();
   if (cmbOK(ST)) {
     const c = cmbN(ST);
-    h += `<label class="inline" title="Combine several of the same Action (same target, body part and zone) into one roll: AP × Actions, one roll towards the limit">Actions × ${num("roll.acts", c, "s", 'min="1" max="20" style="width:3.5em"')}</label>${c > 1 ? `<span class="small muted">${esc(cmbText(t, c))}</span>` : ""}`;
+    h += `<label class="inline" title="Condense several of the same Action (same target, body part and zone) into one roll: AP × Actions">Actions × ${num("roll.acts", c, "s", 'min="1" max="20" style="width:3.5em"')}</label>${c > 1 ? `<span class="small muted">${esc(cmbText(cmbKey(ST), c))}</span>` : ""}`;
   }
-  if (F)
-    h += `<button class="sm" data-a="offReroll" title="Fragment the Action: roll the ${esc(F.label)} again for no AP. The new roll replaces the last (${F.total}), even if it's lower, and counts towards the ${OFF_ROLL_MAX}; they react only to the last.">Reroll ${esc(F.label)} (replaces ${F.total})</button>`;
-  return h;
+  return h + rerollBtn(ST);
 }
 // the roll the panel is set to would go over the limit (the Roll button greys out)
 function offLimitHit() {
@@ -1712,10 +1759,18 @@ function offLimitHit() {
   return !offRollExempt(R, key, spell);
 }
 const OFFLIM_ACT = {
+  bpActs(el) {
+    const R = ST.roll;
+    R.acts = Math.max(1, Math.min(20, cmbN(ST) + (+el.dataset.v | 0)));
+    commit();
+  },
   offReroll() {
     const F = fragLive(ST);
     if (!F) {
-      log("✕ Reroll", "Nothing to reroll: they have reacted to the roll, or it was from an earlier turn");
+      log(
+        "✕ Reroll",
+        "Nothing to reroll: they have reacted to the roll, something happened since, or it was from an earlier turn"
+      );
       commit();
       return;
     }
@@ -1727,8 +1782,15 @@ const OFFLIM_ACT = {
     const n = offRollsNow(ST) + 1,
       old = F.total,
       S = JSON.parse(F.snap);
-    F.live.forEach(([t, p]) => (t.incoming = t.incoming.filter(q => q !== p)));
-    FRAG_KEYS.forEach(k => (ST[k] = S[k])); // the sheet as it was before the roll: its AP and once-per-turn uses are spent again by the new roll
+    // every sheet and the encounter as they were before the roll (logs kept): the new roll spends its AP, Mana and uses again
+    S.tabs.forEach(o => {
+      const t = TABS.find(x => x.uid === o.uid);
+      if (!t) return;
+      for (const k of Object.keys(t)) if (!FRAG_SKIP.includes(k) && !(k in o)) delete t[k];
+      Object.assign(t, o);
+    });
+    ENC = S.enc;
+    C = compute(ST);
     ST.roll._reroll = 1;
     try {
       doCombatRoll();
@@ -1737,6 +1799,17 @@ const OFFLIM_ACT = {
     }
     ST.cur.offRolls = { turn: ST.cur.turn, n };
     if (ST.log[0]) ST.log[0].body = "Reroll (Fragment): replaces " + old + " · " + ST.log[0].body;
+    const rc = ST.ui && ST.ui.bpRes;
+    if (rc && rc.k === "c" && ST.roll.lastC) {
+      rc.total = ST.roll.lastC.total;
+      rc.label = (rc.label || "").replace(/ (reroll)$/, "") + " (reroll)";
+      (rc.sent || []).forEach(x => {
+        const t = tabOf(x.u);
+        x.ids = SENT_LAST.filter(([, p]) => t && (t.incoming || []).includes(p)).map(([, p]) => p.id);
+      });
+    }
+    const G = FRAG[ST.uid];
+    if (G) G.heads = TABS.map(t => [t.uid, (t.log || [])[0] || null]);
     commit();
   }
 };

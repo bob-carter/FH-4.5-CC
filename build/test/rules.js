@@ -774,6 +774,12 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
       const r=[live,Q.length,Q[0].id!==id,/\(reroll\)/.test(Q[0].label),A.cur.ap===ap,offRollsNow(A)]; h.accept(X,Q); return r.concat([!!fragLive(A)]); })();
     const noRR=(()=>{ const [A,X]=pair(); A.cur.ap=9; h.roll(A,X,"ATT",{acts:2}); return !!fragLive(A); })();
     return [[[6,7,true,1],0,[true,3,2,true],[true,6],[0,2,true],true,[3,0],[6,8],[true,1,true,true,true,2,false],false],[six,free,att,gra,short,lew,vio(0),vio(5),rr,noRR]]; } finally { AUTO.rollLimit=l0; } });
+  rule("base.offRollSpecials","Offensive Roll Limit: special rolls and Spells Condense and Reroll like the roll they make (Lip Lock ×3: one Lewd, 3 AP, +20 PP when it lands; a Reroll of a special pays its AP once); a Spell or special that deals no damage, and Harm, are not condensed (user 2026-11-23)",()=>{ const l0=AUTO.rollLimit; AUTO.rollLimit=true; try {
+    const opt=(A,re)=>{ h.go(A); const o=rollTypeOptions().find(o=>re.test(o[1])); return o&&o[0]; };
+    const ll=(()=>{ const [A,X]=pair(); A.cur.ap=9; h.give(A,"Lip Lock"); const t=opt(A,/Lip Lock/); A.manual={LEW:500}; const L=h.roll(A,X,t,{acts:3,vsZone:"O"}); const r=[A.cur.ap,offRollsNow(A),(L[0]||{}).acts|0]; h.accept(X,L); return r.concat([(X.log||[]).some(l=>/Combined ×3: \+20 PP/.test((l.title||"")+" "+(l.body||"")))]); })();
+    const rr=(()=>{ const [A,X]=pair(); A.cur.ap=9; h.give(A,"Lip Lock"); const t=opt(A,/Lip Lock/); h.roll(A,X,t,{acts:1,vsZone:"O"}); h.go(A); ACT.offReroll(); return [A.cur.ap,offRollsNow(A),(X.incoming||[]).filter(q=>q.fromId===TAB_ID(A)).length]; })();
+    const no=(()=>{ const [A]=pair(); h.give(A,"Harm"); h.give(A,"Slap"); const a=opt(A,/Harm/), b=opt(A,/Slap/); A.roll.type=a; const x=cmbOK(A); A.roll.type=b; return [x,cmbOK(A)]; })();
+    return [[[6,1,3,true],[8,2,1],[false,false]],[ll,rr,no]]; } finally { AUTO.rollLimit=l0; } });
   // ---- Base Mechanics batch 2: Corruption in play (Automation, off by default; 2026-10-28)
   const withCorr=f=>{ const was=AUTO.corrTrack; AUTO.corrTrack=true; try{ return f(); } finally{ AUTO.corrTrack=was; } };
   rule("base.corrOff","Corruption in play is off by default: events change nothing",()=>{ const [A]=pair(); const a0=A.cur.corrAdj|0; const t=corrEvent(A,2,"test"); return [[false,"",0],[AUTO.corrTrack,t,(A.cur.corrAdj|0)-a0]]; });

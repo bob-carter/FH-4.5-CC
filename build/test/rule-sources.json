@@ -14885,5 +14885,11 @@
    "r": "Condensed actions must share the target, body part and zone; a condensed Violate gets one Struggle and the stage caps still apply; a condensed Attack goes through Armor once; for a Fragmented action they react only to the last roll; Spells count towards the six; extras such as Quick Strike or Lock On are paid once; only single-Action rolls can be Fragmented. The example's 'remaining 5 AP' is a typo for 6.",
    "d": "2026-11-23"
   }
+ ],
+ "base.offRollSpecials": [
+  {
+   "r": "Special rolls and Spells that make an Offensive Roll can be Condensed and Fragmented like the basic roll, with Mana, SP, uses and extras paid once; effect-only ones can not be Condensed; Harm ignores Condense.",
+   "d": "2026-11-23"
+  }
  ]
 }

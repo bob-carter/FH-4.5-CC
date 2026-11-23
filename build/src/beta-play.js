@@ -439,8 +439,8 @@ function bpCompose(s, open, spells, specials, reac) {
   const lab = (rollTypeOptions().find(([v]) => v === R.type) || [, RNAME[R.type] || "Roll"])[1];
   const ovr = R.override && R.ovr ? "d" + R.ovr : dice;
   const roll = `${S2_PARTS.notes ? `<div class="bpnotes">${S2_PARTS.notes}</div>` : ""}${S2_PARTS.noRoll ? "" : bpSummary(s, offensive, T)}
-   <div class="bpledger small">${rollCostPreview()}${offRollUI()}<label class="inline">Situational ± ${num("roll.sit", R.sit, "s")}</label></div>
-   ${blk ? `<div class="badline small">✕ ${esc(blk)}</div>` : ""}${S2_PARTS.warn ? `<div class="bpwarn small">${S2_PARTS.warn}</div>` : ""}
+   <div class="bpledger small">${rollCostPreview()}${offRollChip()}<label class="inline">Situational ± ${num("roll.sit", R.sit, "s")}</label></div>
+   ${bpCorrRow(s)}${blk ? `<div class="badline small">✕ ${esc(blk)}</div>` : ""}${S2_PARTS.warn ? `<div class="bpwarn small">${S2_PARTS.warn}</div>` : ""}
    ${
      S2_PARTS.noRoll
        ? `<button class="bpfire" data-a="rollCombat" title="No roll needed: spends the cost and applies the effect">Cast ${esc(lab.replace(/ \(.*\)$/, ""))}${tName ? " → " + esc(tName) : ""}</button>`
@@ -466,8 +466,19 @@ function bpOptions(s, extra) {
   if (extra) h += `<div class="bpopts">${extra}</div>`;
   const cmax = Math.abs(C.corr | 0),
     left = Math.max(0, cmax - (s.cur.corrSpent | 0));
-  if (s.id.type !== "Enemy" && cmax)
-    h += `<div class="bprow2 bpcorr"><span class="bplbl">Spend Corruption</span><span class="bpstepper"><button class="sm" data-a="bpCorr" data-v="-1" aria-label="Less" ${+R.corr > 0 ? "" : "disabled"}>−</button>${num("roll.corr", R.corr || 0, "xs", 'min="0" aria-label="Corruption to spend"')}<button class="sm" data-a="bpCorr" data-v="1" aria-label="More" ${(+R.corr | 0) < left ? "" : "disabled"}>+</button></span><span class="tiny muted">${+R.corr ? `<b class="mod ${C.corr < 0 ? "neg" : "pos"}">${C.corr < 0 ? "−" : "+"}${Math.abs(+R.corr)} to the roll</b> · ` : C.corr < 0 ? "negative: lowers the roll · " : ""}${left} of ${cmax} left</span></div>`;
+  h += cmbRow();
+  return h + bpOptions2(s, R);
+}
+// Spend Corruption (the Roll section, beside the cost)
+function bpCorrRow(s) {
+  const R = s.roll,
+    cmax = Math.abs(C.corr | 0),
+    left = Math.max(0, cmax - (s.cur.corrSpent | 0));
+  if (s.id.type === "Enemy" || !cmax) return "";
+  return `<div class="bprow2 bpcorr"><span class="bplbl">Spend Corruption</span><span class="bpstepper"><button class="sm" data-a="bpCorr" data-v="-1" aria-label="Less" ${+R.corr > 0 ? "" : "disabled"}>−</button>${num("roll.corr", R.corr || 0, "xs", 'min="0" aria-label="Corruption to spend"')}<button class="sm" data-a="bpCorr" data-v="1" aria-label="More" ${(+R.corr | 0) < left ? "" : "disabled"}>+</button></span><span class="tiny muted">${+R.corr ? `<b class="mod ${C.corr < 0 ? "neg" : "pos"}">${C.corr < 0 ? "−" : "+"}${Math.abs(+R.corr)} to the roll</b> · ` : C.corr < 0 ? "negative: lowers the roll · " : ""}${left} of ${cmax} left</span></div>`;
+}
+function bpOptions2(s, R) {
+  let h = "";
   const zl = ZONES.find(([v]) => v === R.zone2);
   const tags = [
     R.override && R.ovr
@@ -504,7 +515,7 @@ function bpOptsOn(extra, s) {
     });
   }
   if (R.override && R.ovr) L.push("dice d" + R.ovr);
-  if (s.id.type !== "Enemy" && +R.corr) L.push("Corruption " + sgn(corrSpend(R)));
+  if (cmbN(s) > 1) L.push("×" + cmbN(s) + " Actions");
   if (R.zone2) L.push("zone mods");
   return L;
 }
@@ -592,7 +603,7 @@ function bpResult(s, k) {
       : null;
   const hit = /bpres hit/.test(rows),
     miss = !hit && /bpres miss/.test(rows);
-  return `<div class="bprcard ${hit ? "hit" : miss ? "miss" : ""}"><div class="bprtop"><span class="num bprt">${last.total}</span><span><b>${esc(r.label || (k === "s" ? "Sensitivity" : "Roll"))}</b>${last.top ? ` <span class="bptag warn">top 20%</span>` : ""}${last.bot ? ` <span class="bptag">bottom 20%</span>` : ""}${k === "c" && last.dmg ? `<br><span class="small">${last.dmg} damage if it lands</span>` : ""}${own ? `<br><span class="small">${esc(own.title)}${own.body ? ": " + esc(own.body) : ""}</span>` : ""}</span></div>${rows}<details class="bplast"><summary class="muted small">show the math</summary><div class="calc small">${esc(last.calc || "")}</div></details></div>`;
+  return `<div class="bprcard ${hit ? "hit" : miss ? "miss" : ""}"><div class="bprtop"><span class="num bprt">${last.total}</span><span><b>${esc(r.label || (k === "s" ? "Sensitivity" : "Roll"))}</b>${last.top ? ` <span class="bptag warn">top 20%</span>` : ""}${last.bot ? ` <span class="bptag">bottom 20%</span>` : ""}${k === "c" && last.dmg ? `<br><span class="small">${last.dmg} damage if it lands</span>` : ""}${own ? `<br><span class="small">${esc(own.title)}${own.body ? ": " + esc(own.body) : ""}</span>` : ""}</span>${k === "c" ? rerollBtn(s, "bprr") : ""}</div>${rows}<details class="bplast"><summary class="muted small">show the math</summary><div class="calc small">${esc(last.calc || "")}</div></details></div>`;
 }
 const bpRow = (lab, inner) => `<div class="bplbl">${esc(lab)}</div><div class="bpopts">${inner}</div>`;
 // a labelled drop-down that sets one roll field (bpSel). L: [[value, label, disabled]]; an unset value shows "Choose…"
