@@ -963,7 +963,7 @@ function compute(st) {
     // Baleful Transformation: every part's Max HP set to 1 or doubled while its Special Effect lasts
     const bal = typeof fxFlag === "function" ? (fxFlag(st, "hpSet1") ? 1 : fxFlag(st, "hpX2") ? 2 : 0) : 0;
     if (bal === 1) return 1;
-    return (st.hpMax[n] ?? p.def * hordeN) * (mechFull(st) ? 2 : 1) * (bal || 1);
+    return (st.hpMax[n] ?? p.def) * hordeN * (mechFull(st) ? 2 : 1) * (bal || 1);
   }; // Full Mech Mode: every part's Max HP doubled
   // Permanent HP caps, before any total is counted: Extra Extraordinary fixes every body part at 1 and overrides Ethereal
   // Beauty (Soul Characteristics, 2026-11-12 text; Immortal no longer overrides it); Ethereal Beauty sets the character's total
@@ -989,7 +989,7 @@ function compute(st) {
   const hpOf = n => {
     const p = parts.find(x => x.n === n);
     if (!p) return 0;
-    const mx = st.hpMax[n] ?? p.def * hordeN;
+    const mx = (st.hpMax[n] ?? p.def) * hordeN;
     const v = st.hp[n] ?? mx;
     return capMax ? Math.min(v, capMax[n]) : v;
   };

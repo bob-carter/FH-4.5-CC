@@ -10745,11 +10745,11 @@
  "horde.hp": [
   {
    "b": "Base",
-   "q": "Original Enemy Body Part HP x Number of Members = Enemy Hoard"
+   "q": "Bonuses are given to HP and Direct Damage depending on the Unit Size of an Enemy Hoard."
   },
   {
    "b": "Base",
-   "q": "Bonuses are given to HP and Direct Damage depending on the Unit Size of an Enemy Hoard. … Squad | x2"
+   "q": "Original Enemy Body Part HP x Number of Members = Enemy Hoard"
   }
  ],
  "sens.chart.effects": [
@@ -14920,6 +14920,36 @@
   {
    "b": "Magic",
    "q": "This Trait can be taken up to Four Times, improving the repair factor each time and replacing the previous version."
+  }
+ ],
+ "item.explosive.radius": [
+  {
+   "b": "Items",
+   "q": "Small | All Body Parts Of One Character. | x2"
+  },
+  {
+   "b": "Items",
+   "q": "Tiny | One Body Part. | x1"
+  },
+  {
+   "b": "Items",
+   "q": "Medium | All Characters & Their Body Parts Within A Group | x3"
+  }
+ ],
+ "item.explosive.pick": [
+  {
+   "r": "With several Explosives equipped, the player picks which one the roll uses (bug report).",
+   "d": "2026-11-23"
+  }
+ ],
+ "item.explosive.magical": [
+  {
+   "b": "Items",
+   "q": "An Explosive can either cause Physical or Magical Damage."
+  },
+  {
+   "b": "Items",
+   "q": "Each individual Explosive can be Imbued with One Pure or Corrupted Elemental."
   }
  ]
 }

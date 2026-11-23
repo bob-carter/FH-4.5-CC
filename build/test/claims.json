@@ -5031,8 +5031,8 @@
    "where": "entry Explosive Crash (its data / registry record)"
   },
   "Items|Damage|The destructive power of the Explosive. An Explosive can either cause Physical or Magical Damage. No": {
-   "s": "gap",
-   "why": "Explosive Crash: Magical damage and its Elemental (the partial table)"
+   "s": "built",
+   "where": "entry Explosive Crash: Damage Physical / Magical on the item (2026-11-23)"
   },
   "Items|Damage|The Heavier the Explosive, the Higher the Damage.": {
    "s": "built",
@@ -5059,8 +5059,8 @@
    "where": "entry Explosive Crash (its data / registry record)"
   },
   "Items|Blast Radius|How far reaching the Damage of the Explosive is. The Weight of the Explosive is Multiplied depending": {
-   "s": "built",
-   "where": "entry Explosive Crash (its data / registry record)"
+   "s": "gap",
+   "why": "Explosive Crash set off early by damage to its carrier: the carrier takes it; the blast on the other characters in its radius is by hand (a thrown one reaches them all)"
   },
   "Items|Blast Radius|| | Weight Multiplier": {
    "s": "built",

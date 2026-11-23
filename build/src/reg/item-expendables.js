@@ -628,7 +628,28 @@ REG("Quick Treatments", {
 });
 
 // ---- Explosives: an Attack special roll with fixed damage by weight; set off early when its carrier takes damage
-const boomOf = st => itemsNamed(st, "Explosive Crash")[0];
+// the Explosive the roll uses: the one picked on the roll panel (roll.boomId), else the first one carried
+const boomOf = st => {
+  const L = itemsNamed(st, "Explosive Crash");
+  return L.find(o => o.id === st.roll.boomId) || L[0];
+};
+// Blast Radius (Items, Explosive Crash): Tiny one body part; Small every body part of one character; Medium every character in a
+// group, every body part; Large the group and the characters Far from it; Massive everyone
+const boomRadius = o =>
+  ((tierOf(BYKEY[o.key], o, 2) || [""])[0].match(/^(Tiny|Small|Medium|Large|Massive)/) || [, "Tiny"])[1];
+const boomLabel = o =>
+  itemName(o) +
+  " · " +
+  (tierOf(BYKEY[o.key], o, 1) || ["Light"])[0].replace(/ \(.*$/, "") +
+  " " +
+  boomDmg(o) +
+  " · " +
+  boomRadius(o) +
+  " · " +
+  (o.boomKind === "Magical"
+    ? "Magical" + (o.boomEl ? " (" + o.boomEl + ")" : "")
+    : "Physical" + (o.fxArg ? " (" + o.fxArg + ")" : "")) +
+  ((o.qty || 1) > 1 ? " ×" + o.qty : "");
 const boomDmg = o => {
   const t = tierOf(BYKEY[o.key], o, 1) || ["(10 dmg)"];
   return +((t[0].match(/(\d+) dmg/) || [])[1] || 10);
@@ -637,14 +658,49 @@ const boomWide = o => /Medium|Large|Massive/.test((tierOf(BYKEY[o.key], o, 2) ||
 REG("Explosive Crash", {
   order: 5,
   proficiency: ["Unaffected by their own Explosives.", "Any Explosive they equip explodes after 1 Turn."],
+  // Damage: Physical (one guaranteed Physical Status Effect of choice) or Magical (one Pure or Corrupted Elemental imbued)
   itemUI: (st, o, i) =>
-    `<label class="inline">Status ${sel(`items.${i}.fxArg`, [["", "— none —"]].concat(Object.keys(STATUS).filter(n => STATUS[n].t === "Physical")), o.fxArg || "", 'style="width:auto"')}</label>`,
+    `<label class="inline">Damage ${sel(
+      `items.${i}.boomKind`,
+      [
+        ["Physical", "Physical"],
+        ["Magical", "Magical"]
+      ],
+      o.boomKind || "Physical",
+      'style="width:auto"'
+    )}</label>${
+      o.boomKind === "Magical"
+        ? `<label class="inline">Elemental ${sel(`items.${i}.boomEl`, [["", "— none —"]].concat(Object.keys(IMBUE).map(n => [n, n])), o.boomEl || "", 'style="width:auto"')}</label>`
+        : `<label class="inline">Status ${sel(`items.${i}.fxArg`, [["", "— none —"]].concat(Object.keys(STATUS).filter(n => STATUS[n].t === "Physical")), o.fxArg || "", 'style="width:auto"')}</label>`
+    }`,
+  // the roll panel: which Explosive to throw, when more than one is carried
+  orders: { rollUI: 20.01 },
+  rollUI(st, o, rtype) {
+    const L = itemsNamed(st, "Explosive Crash");
+    if (rtype !== "SR:Explosive Crash" || L[0] !== o) return;
+    const cur = boomOf(st);
+    return `<div><label>Explosive</label>${
+      L.length > 1
+        ? sel(
+            "roll.boomId",
+            L.map(x => [x.id, boomLabel(x)]),
+            cur ? cur.id : ""
+          )
+        : `<span class="small">${esc(cur ? boomLabel(cur) : "none carried")}</span>`
+    }</div>`;
+  },
+  // every body part of each character it reaches (Small and bigger)
+  send(st, o, P, t, info) {
+    if (!(info && info.sr && info.sr.name === "Explosive Crash") || o !== boomOf(st) || !t) return;
+    if (boomRadius(o) !== "Tiny") P.multiParts = computeFor(t).parts.map(x => x.n);
+  },
   special: {
     roll: "ATT",
     label: "Explosive Crash",
     get aoe() {
       const o = ST && boomOf(ST);
-      return o && boomWide(o) ? "nearOpp" : undefined;
+      if (!o) return undefined;
+      return { Medium: "group", Large: "groupFar", Massive: "all" }[boomRadius(o)];
     },
     dmg: () => {
       const o = boomOf(ST);
@@ -652,12 +708,18 @@ REG("Explosive Crash", {
     },
     land: p => {
       const n = p.boomFx;
+      if (n && immuneTo(ST, n)) return immuneTxt(ST, n, immuneTo(ST, n));
       if (n && !ST.status.some(s => s.name === n)) {
         ST.status.push({ name: n, turns: (STATUS[n] || {}).turns ?? null });
         return "Explosive: " + n;
       }
     },
-    info: () => ({ boomFx: (boomOf(ST) || {}).fxArg || "" }),
+    info: () => {
+      const o = boomOf(ST) || {};
+      return o.boomKind === "Magical"
+        ? Object.assign({ boomFx: "", magDmg: 1 }, o.boomEl ? { imbue: [o.boomEl] } : {})
+        : { boomFx: o.fxArg || "" };
+    },
     after: () => {
       const o = boomOf(ST);
       if (!o) return;

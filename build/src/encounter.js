@@ -211,7 +211,7 @@ function rollMode() {
     return "single";
   {
     const sr = curSR();
-    if (sr && sr.aoe) return sr.aoe === "group" ? "group" : "near";
+    if (sr && sr.aoe) return sr.aoe === "group" || sr.aoe === "groupFar" ? "group" : sr.aoe === "all" ? "omni" : "near";
     if (sr && sr.whirlOK && R.whirl && regRule(ST, "whirlwind") && sr.whirlOK()) return "whirl";
   }
   if (spell && tp === "Omni") return "omni";
@@ -241,9 +241,24 @@ function rollTargetsRaw() {
     encNormalize();
     const g = ENC.groups.find(x => x.id === R.vsGroup);
     if (!g) return [];
-    return g.members
+    const M = g.members
       .map(tabOf)
       .filter(s => s && s !== ST && ((mode === "group" && !(curSR() || {}).boostAoe) || !isAlly(s, ST)));
+    // Large Explosive: the characters Far from the group too
+    if (mode === "group" && (curSR() || {}).aoe === "groupFar")
+      TABS.forEach(s => {
+        if (
+          s !== ST &&
+          !M.includes(s) &&
+          !g.members.includes(TAB_ID(s)) &&
+          g.members.some(id => {
+            const m = tabOf(id);
+            return m && rangeBetween(m, s) === "Far";
+          })
+        )
+          M.push(s);
+      });
+    return M;
   }
   const t = R.vs && tabOf(R.vs);
   return t && (t !== ST || isSpellRoll()) ? [t] : [];
@@ -911,7 +926,7 @@ function natDN(p, d) {
 const recvFor = (p, d) =>
   p.ignoreDN
     ? { d: d + ((p.type === "SPELL" ? C.stats.SDR : C.stats.PDR) | 0), txt: " (Fulgur: Damage Negation ignored)" }
-    : recvAdj(p.type, d, p);
+    : recvAdj(p.magDmg ? "SPELL" : p.type, d, p);
 // a limb's share of a won Shield Roll: the other dice and reductions, as on Accept
 function limbShare(p, part, d0) {
   const e = Object.assign({}, p, { imbue: (p.imbue || []).slice(), dmg: d0 });

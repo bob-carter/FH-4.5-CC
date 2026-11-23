@@ -1,7 +1,8 @@
-Full check: current v0.7.79.0 against HEAD (9faddee)
+Full check: current v0.7.80.0 against HEAD (7f24b40)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: identical (465 entries)
-Rules: 557 / 557 pass
+Tables: 1 differences (465 entries)
+  SR Explosive Crash: differs
+Rules: 561 / 561 pass
 Files: 71 / 71 pass
-PASSED in 167 s
+FAILED in 186 s

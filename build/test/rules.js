@@ -792,6 +792,20 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     return [[0,true,true],[L.length,A.cur.ap===ap,/immune to Hypnotic Suggestion \(Headless\)/.test(A.log[0].body||"")]]; });
   rule("s79.itemRec","Item Reconstruction: up to Four Times, each replacing the previous version (Level on the Trait): Second 30%, Third 40% of Max ID once per turn",()=>{ const run=lv=>{ fresh(); const A=h.mk("Mender","Heroine","Pussy"); const o=h.give(A,"Item Reconstruction"); o.lvl=String(lv); const e=E.filter(e=>e.b==="Item"&&e.s==="Weapons")[0]; const it=h.give(A,e); it.eq=true; it.odMax=100; it.od=10; h.go(A); ACT.startBattle(); h.go(A); ACT.endTurn(); return it.od; };
     return [[30,40,50],[run(1),run(2),run(3)]]; });
+  // ---- bug reports 2026-11-23: Explosives, Horde HP
+  { const BOOM=()=>E.find(e=>e.n==="Explosive Crash"&&e.b==="Item");
+    const boomSet=()=>{ fresh(); const A=h.mk("Bomber","Heroine","Pussy"), X=h.mk("Grunt1","Enemy","Cock"), Y=h.mk("Grunt2","Enemy","Cock"); h.near(A,X); h.near(A,Y); [A,X,Y].forEach(t=>{ h.go(t); ACT.startBattle(); t.cur.ap=20; }); return [A,X,Y]; };
+    const boomThrow=(A,o,X,extra)=>{ A.manual={ATT:500}; h.go(A); Object.assign(A.roll,{type:"SR:Explosive Crash",vs:TAB_ID(X),vsPart:"Left Arm",boomId:o.id},extra||{}); const pre=TABS.map(t=>(t.incoming||[]).length); doCombatRoll();
+      return TABS.map((t,i)=>(t.incoming||[]).slice(pre[i]).filter(q=>q.fromId===TAB_ID(A))).filter(L=>L.length).map(L=>[L[0].dmg,(L[0].multiParts||[]).length]); };
+    rule("item.explosive.radius","Explosive Crash, Blast Radius: Tiny One Body Part; Small All Body Parts Of One Character; Medium All Characters & Their Body Parts Within A Group",()=>{
+      const run=(t2,grp)=>{ const [A,X]=boomSet(); const o=h.give(A,BOOM(),{tier:0,tier2:t2}); return boomThrow(A,o,X,grp?{vsGroup:groupOf(X).id}:{}); };
+      return [[[[10,0]],[[10,6]],[[10,6],[10,6]]],[run(0),run(1),run(2,1)]]; });
+    rule("item.explosive.pick","Explosive Crash: with several Explosives carried, the roll uses the one picked (its damage by weight), and only that one is used up",()=>{ const [A,X]=boomSet(); const a=h.give(A,BOOM(),{tier:0,tier2:0}), b=h.give(A,BOOM(),{tier:2,tier2:0}); const r=boomThrow(A,b,X);
+      return [[[[40,0]],[a.id]],[r,A.items.filter(x=>BYKEY[x.key].n==="Explosive Crash").map(x=>x.id)]]; });
+    rule("item.explosive.magical","Explosive Crash: Physical or Magical Damage; a Magical one can be Imbued with One Pure or Corrupted Elemental (its damage is Spell damage)",()=>{ const [A,X]=boomSet(); const o=h.give(A,BOOM(),{tier:1,tier2:0}); o.boomKind="Magical"; o.boomEl="Incendium: Pure"; boomThrow(A,o,X); const q=X.incoming[X.incoming.length-1];
+      return [[20,["Incendium: Pure"],1],[q.dmg,q.imbue,q.magDmg]]; }); }
+  rule("horde.hp","Enemy Horde HP: Original Enemy Body Part HP x Number of Members, also with a Max HP set on the sheet; the HP left scales when Horde or the members change",()=>{ fresh(); const X=h.mk("Grunt","Enemy","Cock"); X.hpMax={"Main Body":150}; h.go(X); ACT.startBattle(); X.hp["Main Body"]=90;
+    X.enemy.horde=true; X.enemy.members=10; afterBind("enemy.horde",true); h.go(X); const a=[C.hpOf("Main Body"),C.maxOf("Main Body")]; X.enemy.horde=false; afterBind("enemy.horde",false); h.go(X); return [[[900,1500],[90,150]],[a,[C.hpOf("Main Body"),C.maxOf("Main Body")]]]; });
   // ---- Base Mechanics batch 2: Corruption in play (Automation, off by default; 2026-10-28)
   const withCorr=f=>{ const was=AUTO.corrTrack; AUTO.corrTrack=true; try{ return f(); } finally{ AUTO.corrTrack=was; } };
   rule("base.corrOff","Corruption in play is off by default: events change nothing",()=>{ const [A]=pair(); const a0=A.cur.corrAdj|0; const t=corrEvent(A,2,"test"); return [[false,"",0],[AUTO.corrTrack,t,(A.cur.corrAdj|0)-a0]]; });

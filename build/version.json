@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.79.0",
+  "version": "0.7.80.0",
   "changelog": [
+    {
+      "v": "0.7.80.0",
+      "date": "2026-11-23",
+      "notes": [
+        "Bug reports: Explosive Blast Radius reaches every body part and character it should; pick which Explosive; Physical or Magical Explosives; Horde HP"
+      ]
+    },
     {
       "v": "0.7.79.0",
       "date": "2026-11-23",

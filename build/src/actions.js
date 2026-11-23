@@ -85,7 +85,17 @@ function parseVal(el) {
     ? Number(v)
     : v;
 }
+// an Enemy Horde's current HP scales with its members (Base Mechanics, Horde HP = body part HP × members): switching Horde on or off,
+// or changing the members, multiplies what each body part has left by the change (enemy._hn: the multiplier last applied)
+function hordeHPRescale(st) {
+  const n = st.id.type === "Enemy" && st.enemy && st.enemy.horde ? Math.max(1, st.enemy.members | 0) : 1,
+    o = (st.enemy && st.enemy._hn) || 1;
+  if (!st.enemy || n === o) return;
+  for (const k in st.hp) if (st.hp[k] != null) st.hp[k] = Math.round((st.hp[k] * n) / o);
+  st.enemy._hn = n;
+}
 function afterBind(path, val) {
+  if (/^enemy\.(horde|members)$|^id\.type$/.test(path)) hordeHPRescale(ST);
   if (path === "id.type") {
     if (val !== "Enemy") {
       ST.cur.corrAdj = ST.cur.corrAdj || 0;
