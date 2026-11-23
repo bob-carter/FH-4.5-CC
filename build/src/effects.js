@@ -284,7 +284,9 @@ function fxTurnStart(st, notes) {
         });
         notes.push(e.name + ": +" + e.tick.heal + "% HP to every body part");
       } else {
-        const h = Math.ceil((sC.totalHPmax * e.tick.heal * hf) / 100);
+        const h =
+          Math.ceil((sC.totalHPmax * e.tick.heal * hf) / 100) *
+          (typeof gauzeX === "function" ? gauzeX(st, "Main Body") : 1);
         st.hp["Main Body"] = Math.min(sC.maxOf("Main Body") * ovX(e, st), sC.hpOf("Main Body") + h);
         notes.push(e.name + ": +" + h + " HP");
       }

@@ -24,6 +24,47 @@ const CHEER = { upkeep: cheerUpkeep, dropped: cheerLost, destroyed: cheerLost };
 // Headphones (Earwear) on: boosts Sensational Dancer, Battle Dancer and Whirlwind Dance (read by those records)
 const headphonesOn = st =>
   !!st && st.items.some(o => o.eq && !o.dropped && BYKEY[o.key] && BYKEY[o.key].n === "Earwear" && (o.tier | 0) === 2);
+// st hears music: their own Headphones, or a Musical Instrument played (this turn of its player) by them or a Near / Far character
+const musicOn = st =>
+  headphonesOn(st) ||
+  (!!st &&
+    TABS.some(
+      p =>
+        (p === st || ["Near", "Far"].includes(rangeBetween(p, st))) &&
+        p.items.some(
+          o => o.eq && !o.dropped && BYKEY[o.key] && BYKEY[o.key].n === "Musical Instrument" && o.playing === p.cur.turn
+        )
+    ));
+REG("Musical Instrument", {
+  order: 5,
+  itemUI: (st, o, i) =>
+    `<label class="inline">Weight ${sel(
+      `items.${i}.wt`,
+      [
+        ["0", "Feathery"],
+        ["1", "Light"],
+        ["2", "Medium"],
+        ["4", "Heavy"],
+        ["8", "Cumbersome"],
+        ["16", "Leaden"]
+      ],
+      String(o.wt || 0),
+      'style="width:auto"'
+    )}</label>${o.playing === st.cur.turn ? '<span class="tiny muted"> playing this turn</span>' : ""}`,
+  use: {
+    cost: { AP: 1 },
+    run(st, o) {
+      o.playing = st.cur.turn;
+      return "Playing: Sensational Dancer, Battle Dancer and Whirlwind Dance improved for them and every Near or Far character until their next turn";
+    }
+  },
+  // Battle Dancer hearing music (or Headphones): AP for Legs increased to +3
+  always: {
+    mods(st) {
+      if (hasName(st, "Battle Dancer") && musicOn(st)) return [["AP", 1, "Battle Dancer (music: +3 AP for Legs)"]];
+    }
+  }
+});
 // Megaphone: the listed voice special rolls reach everyone, allies and opponents alike (Command, Task, Triggered and Ronove: Dictate aren't rolls)
 const MEGAPHONE = ["Sticks & Stones", "High-Pitched Shriek"];
 const megaphoneOn = st =>

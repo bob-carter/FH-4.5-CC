@@ -468,6 +468,13 @@ function renderS2() {
         : []
     )
     .concat(
+      R.type === "VIO"
+        ? ST.items
+            .filter(o => o.eq && !o.dropped && BYKEY[o.key] && ((REGS[BYKEY[o.key].n] || {}).item || {}).violateWith)
+            .map(o => ["Item: " + itemName(o), "Item: " + itemName(o)])
+        : []
+    )
+    .concat(
       regRule(ST, "fangs") && C.parts.some(p => p.n === "Head")
         ? [["Mouth (Fangs)", "Mouth (Fangs)" + (C.hpOf("Head") <= 0 ? " (0 HP)" : "")]]
         : []

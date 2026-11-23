@@ -507,6 +507,351 @@ const repairRec = n => ({
   }
 });
 Object.keys(REPAIR_TOOL).forEach(n => REG(n, repairRec(n)));
+// a stored / written Spell: the roll set to it and cast with no Mana (the reader must know it: the roll list holds only their own)
+const castStored = (st, sp, from, noAP) => {
+  const R = st.roll,
+    keep = R.type;
+  R.type = sp.type;
+  st.cur.freeCast = { from, noAP: noAP ? 1 : 0 };
+  try {
+    doCombatRoll();
+  } finally {
+    delete st.cur.freeCast;
+  }
+  if (R.type === sp.type && keep !== sp.type) R.type = keep;
+};
+const spellChoices = st => {
+  const keep = st === ST;
+  return keep ? rollTypeOptions().filter(([v]) => /^(TSPELL|SPELL):/.test(v)) : [];
+};
+const spellCostNow = (st, type) => {
+  const R = st.roll,
+    k = R.type;
+  R.type = type;
+  try {
+    return rollManaNow() | 0;
+  } finally {
+    R.type = k;
+  }
+};
+// Grimoire: Spells stored during a rest (their Mana cost paid then), cast later for no Mana; each is gone once cast; all lost at 0 OD
+const GRIM_LIMIT = { 1: 4, 2: 8, 4: 16, 8: 32, 16: 64 },
+  GRIM_OD = { 1: 10, 2: 15, 4: 20, 8: 25, 16: 30 };
+REG("Grimoire", {
+  order: 5,
+  itemUI: (st, o, i) => {
+    const S = o.spells || [],
+      L = spellChoices(st);
+    return `<label class="inline">Weight ${sel(
+      `items.${i}.wt`,
+      [
+        ["0", "Feathery"],
+        ["1", "Light"],
+        ["2", "Medium"],
+        ["4", "Heavy"],
+        ["8", "Cumbersome"],
+        ["16", "Leaden"]
+      ].slice(1),
+      String(o.wt || 1),
+      'style="width:auto"'
+    )}</label> <span class="tiny muted">${S.length} / ${GRIM_LIMIT[o.wt || 1]} stored${S.length ? ": " + S.map(x => esc(x.label)).join(", ") : ""}</span>${L.length ? ` <label class="inline">${inBattle() ? "Cast" : "Store"} ${sel(`items.${i}.pick`, [["", "—"]].concat(inBattle() ? S.map((x, j) => [String(j), x.label]) : L), o.pick || "", 'style="width:auto"')}</label>` : ""}`;
+  },
+  use: {
+    cost: { AP: 0 },
+    run(st, o) {
+      o.spells = o.spells || [];
+      if ((o.od ?? GRIM_OD[o.wt || 1]) <= 0) {
+        o.spells = [];
+        note("The Grimoire is at 0 OD: its Spells are lost.");
+        return false;
+      }
+      if (!inBattle()) {
+        const L = spellChoices(st),
+          x = L.find(([v]) => v === o.pick);
+        if (!x) return (note("Pick a Spell to store."), false);
+        if (o.spells.length >= GRIM_LIMIT[o.wt || 1]) return (note("The Grimoire is full."), false);
+        const m = spellCostNow(st, x[0]);
+        if (manaHave(st) < m) return (note("Storing it costs " + m + " Mana."), false);
+        manaSpend(st, m);
+        o.spells.push({ type: x[0], label: x[1] });
+        o.pick = "";
+        return x[1] + " stored (−" + m + " Mana)";
+      }
+      const j = +o.pick,
+        sp = o.spells[j];
+      if (!sp) return (note("Pick a stored Spell to cast."), false);
+      o.spells.splice(j, 1);
+      o.pick = "";
+      castStored(st, sp, "the Grimoire");
+      return sp.label + " cast from the Grimoire (no Mana; gone from it)";
+    }
+  }
+});
+// Magic Marker: writing a Spell costs double its AP and half its Mana; the written Spell is activated later for 0 AP, once
+REG("Magic Marker", {
+  order: 5,
+  itemUI: (st, o, i) => {
+    const L = spellChoices(st);
+    return o.written
+      ? `<span class="tiny muted">written: ${esc(o.written.label)} (activate for 0 AP, once)</span>`
+      : L.length
+        ? `<label class="inline">Write ${sel(`items.${i}.pick`, [["", "—"]].concat(L), o.pick || "", 'style="width:auto"')}</label>`
+        : "";
+  },
+  use: {
+    cost: { AP: 0 },
+    run(st, o) {
+      if (o.written) {
+        const sp = o.written;
+        delete o.written;
+        castStored(st, sp, "the Magic Marker", 1);
+        return sp.label + " activated (0 AP, no Mana)";
+      }
+      const x = spellChoices(st).find(([v]) => v === o.pick);
+      if (!x) return (note("Pick a Spell to write."), false);
+      const m = fl(spellCostNow(st, x[0]) / 2),
+        ap = 2 * Math.max(1, apCostOf(null, null));
+      if (auto("abilityCost") && (st.cur.ap | 0) < ap) return (note("Writing it costs " + ap + " AP."), false);
+      if (manaHave(st) < m) return (note("Writing it costs " + m + " Mana."), false);
+      if (auto("abilityCost")) st.cur.ap -= ap;
+      manaSpend(st, m);
+      o.written = { type: x[0], label: x[1] };
+      o.pick = "";
+      return x[1] + " written (−" + ap + " AP, −" + m + " Mana, half)";
+    }
+  }
+});
+// P.R.I.S.O.N: dropped, a camouflaged Trap on its Position (trapCheck); triggered, an Evasion Roll against its Deployment Speed; caught:
+// Arms and Legs Bound at 50 + (Weight × 10) − their BPD; with the Ass or Pussy Exposed, a Violate at 50 + (Weight × 5) once per turn
+const PRISON_SPEED = { 0: 100, 1: 85, 2: 70, 4: 55, 8: 40, 16: 25 };
+const PRISON_N = "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)";
+const prisonVio = (t, by, w) => {
+  const z = !zoneCovered(t, "P") && /Pussy|Both/.test(t.id.genitals || "") ? "P" : !zoneCovered(t, "A") ? "A" : "";
+  if (!z) return "";
+  pushIncoming(t, tabOf(by) || ST, {
+    type: "VIO",
+    label: "P.R.I.S.O.N (Violate)",
+    total: 50 + w * 5,
+    zone: z,
+    dmg: 0,
+    using: "Item: P.R.I.S.O.N",
+    def: ["STR"]
+  });
+  return " · its bar tries to Penetrate the " + ZONENAME[z] + " (" + (50 + w * 5) + ")";
+};
+REG(PRISON_N, {
+  order: 5,
+  itemUI: (st, o, i) =>
+    `<label class="inline">Weight ${sel(
+      `items.${i}.wt`,
+      [
+        ["0", "Feathery"],
+        ["1", "Light"],
+        ["2", "Medium"],
+        ["4", "Heavy"],
+        ["8", "Cumbersome"],
+        ["16", "Leaden"]
+      ],
+      String(o.wt || 0),
+      'style="width:auto"'
+    )}</label>`,
+  use: {
+    cost: { AP: 0 },
+    run(st, o) {
+      const w = +o.wt || 0;
+      placeTrap(PRISON_N, { prison: 1, w, keep: 1 });
+      o.eq = false;
+      o.dropped = true;
+      return "P.R.I.S.O.N dropped on their Position (camouflaged; Deployment Speed " + PRISON_SPEED[w] + ")";
+    }
+  },
+  spellLand(p) {
+    const w = p.prisonW | 0,
+      c = computeFor(ST),
+      str = Math.max(1, 50 + w * 10 - (c.stats.BPD | 0)),
+      L = c.parts.map(x => x.n).filter(n => /Arm|Leg/.test(n));
+    L.forEach(n => {
+      ST.bound[n] = true;
+      (ST.boundStr = ST.boundStr || {})[n] = str;
+      (ST.boundBy = ST.boundBy || {})[n] = { by: p.fromId, name: p.from, with: "P.R.I.S.O.N" };
+    });
+    ST.cur.prison = { by: p.fromId, w };
+    return (
+      "Caught by P.R.I.S.O.N: " +
+      L.join(", ") +
+      " Bound (Bound Roll Strength " +
+      str +
+      "), Evasion disabled" +
+      prisonVio(ST, p.fromId, w)
+    );
+  },
+  always: {
+    turnStart(st, notes) {
+      const pr = st.cur.prison;
+      if (!pr) return;
+      if (!Object.values(st.boundBy || {}).some(b => b && b.with === "P.R.I.S.O.N")) {
+        delete st.cur.prison;
+        return;
+      }
+      const v = prisonVio(st, pr.by, pr.w);
+      if (v) notes.push("P.R.I.S.O.N" + v);
+    },
+    battleEnd(st) {
+      delete st.cur.prison;
+    }
+  }
+});
+// S.U.C.C: active (used, or dropped), every Spell aimed at anyone Near it is drawn in (not one cast on oneself)
+const succNear = t =>
+  TABS.some(h =>
+    h.items.some(
+      o =>
+        BYKEY[o.key] &&
+        BYKEY[o.key].n === "S.U.C.C (Supernatural Unit Concavity Creator)" &&
+        o.succOn &&
+        (h === t || rangeBetween(h, t) === "Near")
+    )
+  );
+REG("S.U.C.C (Supernatural Unit Concavity Creator)", {
+  order: 5,
+  itemUI: (st, o) => `<span class="tiny muted">${o.succOn ? "active" : "off"}</span>`,
+  use: {
+    cost: { AP: 1 },
+    run(st, o) {
+      o.succOn = !o.succOn;
+      return o.succOn ? "active: Spells aimed at anyone Near it are drawn in" : "switched off";
+    }
+  }
+});
+// R.O.C.K.E.T: load an Item (1 AP; it can't be Targeted), then launch it at a Far or Distant opponent: they must roll 70 (Far) / 50
+// (Distant) or more to avoid it. An Explosive's damage is doubled; any other Item deals Extra Physical Damage by its Weight (doubled with
+// Combat Pragmatist); Restraints launched are rule text
+const ROCKET_N = "R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster)",
+  ROCKET_EPD = { 0: 1, 1: 2, 2: 4, 4: 8, 8: 16, 16: 32 };
+const rocketOf = st => st.items.find(o => BYKEY[o.key] && BYKEY[o.key].n === ROCKET_N && o.eq && !o.dropped);
+const rocketLoad = st => {
+  const r = rocketOf(st);
+  return r && r.loaded && st.items.find(x => x.id === r.loaded);
+};
+REG(ROCKET_N, {
+  order: 5,
+  // its launch reaches Far and Distant targets (and only those: the special refuses Near)
+  rangeOK(st, o) {
+    const sr = curSR();
+    return !!(sr && sr.name === ROCKET_N && o.eq && !o.dropped);
+  },
+  itemUI: (st, o, i) => {
+    const L = st.items.filter(x => x !== o && !x.stored && !x.dropped && BYKEY[x.key]);
+    const ld = o.loaded && st.items.find(x => x.id === o.loaded);
+    return ld
+      ? `<span class="tiny muted">loaded: ${esc(itemName(ld))} (launch it with the R.O.C.K.E.T roll)</span>`
+      : `<label class="inline">Load ${sel(`items.${i}.put`, [["", "—"]].concat(L.map(x => [x.id, itemName(x)])), o.put || "", 'style="width:auto"')}</label>`;
+  },
+  use: {
+    cost: { AP: 1 },
+    run(st, o) {
+      const x = st.items.find(y => y.id === o.put);
+      if (o.loaded) return (note("It's already loaded."), false);
+      if (!x) return (note("Pick the Item to load."), false);
+      o.loaded = x.id;
+      x.stored = o.id;
+      x.eq = false;
+      o.put = "";
+      return itemName(x) + " loaded (it can't be Targeted)";
+    }
+  },
+  special: {
+    roll: "ATT",
+    label: "R.O.C.K.E.T launch",
+    avail: () => !!rocketLoad(ST),
+    ok: () => {
+      const t = ST.roll.vs && tabOf(ST.roll.vs);
+      return t && rangeBetween(ST, t) === "Near" ? "It can't Target a Near character" : "";
+    },
+    dmg: () => {
+      const x = rocketLoad(ST);
+      if (!x) return 0;
+      const e = BYKEY[x.key];
+      if (e.n === "Explosive Crash") return boomDmg(x) * 2;
+      return (ROCKET_EPD[itemProps(e, x).w | 0] || 1) * (hasName(ST, "Combat Pragmatist") ? 2 : 1);
+    },
+    info: () => {
+      const t = ST.roll.vs && tabOf(ST.roll.vs);
+      return { total: t && rangeBetween(ST, t) === "Distant" ? 50 : 70 };
+    },
+    after: () => {
+      const r = rocketOf(ST),
+        x = rocketLoad(ST);
+      if (!r || !x) return;
+      delete r.loaded;
+      ST.items.splice(ST.items.indexOf(x), 1);
+    }
+  }
+});
+// Umbrella (Feather Weight): stays Airborne after Flight / Vacuum Jump! end (Teleportation, Toss!, Jump! too when they fall the same way)
+// for up to 3 (Toss! / Jump!: 2) turns, then falls
+const UMB_MAX = { Flight: 3, Teleportation: 3, "Toss!": 2, "Jump!": 2, "Vacuum Jump!": 3 };
+REG("Umbrella", {
+  order: 5,
+  staysAirborne(st, o, src) {
+    if (!o.eq || o.dropped || !hasName(st, "Feather Weight")) return;
+    if (o.floatLeft > 0) return "Umbrella";
+    const m = UMB_MAX[src];
+    if (!m) return;
+    o.floatLeft = m;
+    return "Umbrella";
+  },
+  turnStart(st, o, notes) {
+    if (!(o.floatLeft > 0)) return;
+    o.floatLeft--;
+    if (o.floatLeft > 0) return notes.push("Umbrella: still Airborne (" + o.floatLeft + " more turn(s))");
+    const f = fallDown(st, "Umbrella");
+    if (f) notes.push(f);
+  }
+});
+REG("Strap-On Dildo", {
+  order: 5,
+  item: { violateWith: 1 },
+  equipBlock(st) {
+    return (st.pen.Pussy | 0) > 0 ? "A Strap-On Dildo can't be put on while the Pussy is penetrated" : "";
+  }
+});
+// Double-Sided Dildo: once it has them at Stage 3 or deeper, the user inserts the other end: their own Pussy at Stage 5
+REG("Double-Sided Dildo", {
+  order: 5,
+  use: {
+    cost: { AP: 0 },
+    run(st, o) {
+      let hit = null;
+      TABS.forEach(t =>
+        (t.peApplied || []).forEach(r => {
+          if (!hit && r.by === TAB_ID(st) && BYKEY[r.key] && BYKEY[r.key].n === "Double-Sided Dildo") {
+            const h = r.part === "Mouth" ? "Oral" : r.part;
+            if ((t.pen[h] | 0) >= 3) hit = [t, h];
+          }
+        })
+      );
+      if (!hit) return (note("The Dildo must be in them at Stage 3 or deeper."), false);
+      if (!(st.id.genitals === "Pussy" || st.id.genitals === "Both"))
+        return (note("It needs the user's Pussy."), false);
+      st.pen.Pussy = Math.max(st.pen.Pussy | 0, 5);
+      (st.penBy = st.penBy || {}).Pussy = {
+        by: TAB_ID(hit[0]),
+        name: tabName(hit[0]),
+        with: "Item: Double-Sided Dildo"
+      };
+      return "the other end inside: Pussy Stage 5 (Violate Rolls with the Dildo are made with the Pussy, theirs too)";
+    }
+  }
+});
+// Rolled Gauze: HP recovered on the body part it is worn on is doubled (Heal, healing over time)
+const gauzeX = (st, part) =>
+  st &&
+  st.items.some(
+    o => o.eq && !o.dropped && BYKEY[o.key] && BYKEY[o.key].n === "Rolled Gauze" && (o.slot || "Main Body") === part
+  )
+    ? 2
+    : 1;
 REG("Hyperspace Cube", {
   order: 5,
   itemUI: (st, o, i) => {

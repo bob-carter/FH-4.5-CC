@@ -73,7 +73,7 @@ REG("Sensational Dancer", {
       }
       if (A && T && ["ATT", "LEW", "STR", "ESC", "VIO"].includes(p.type)) {
         const d = fxNamed(A, "Sensational Dancer");
-        if (d && d.flags.dancer === TAB_ID(T) && !headphonesOn(T)) x += dancerBroken(T, A);
+        if (d && d.flags.dancer === TAB_ID(T) && !musicOn(T)) x += dancerBroken(T, A);
       }
       return x;
     },

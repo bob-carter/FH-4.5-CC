@@ -1150,6 +1150,8 @@ function buildPayload(info, type, t, multi, tC) {
   if (R._free) P.freeRoll = 1;
   P.pct = info.pct;
   if (info.anima) P.anima = 1;
+  if (rollMode() === "whirl" && typeof musicOn === "function" && musicOn(ST))
+    P.multiParts = computeFor(t).parts.map(x => x.n);
   if (info.dense) {
     P.multiParts = computeFor(t).parts.map(x => x.n);
     P.dense = 1; // Dense: Equipped Items take the same damage (denseItems); aimed at Clothing, every outermost layer (clothAccept)

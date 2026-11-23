@@ -1,11 +1,11 @@
-Full check: current v0.7.82.0 against HEAD (60401c2)
-Goldens: 2427 / 2441 match; 14 differ: Magic:Heal|H (entry action: state/log), Magic:Heal|E (entry action: state/log), Item:Brush|H (use it: state/log), Item:Brush|E (use it: state/log), Item:Dryer|H (use it: state/log), Item:Dryer|E (use it: state/log), Item:Mimikaki|H (use it: state/log), Item:Mimikaki|E (use it: state/log), Item:Yoni Egg|H (setup: state), Item:Yoni Egg|E (setup: state), Item:Hyperspace Cube|H (setup: state), Item:Hyperspace Cube|E (setup: state), Item:Ass Onahole|H (setup: state), Item:Ass Onahole|E (setup: state)
+Full check: current v0.7.83.0 against HEAD (bf7bc17)
+Goldens: 2429 / 2441 match; 12 differ: Item:Musical Instrument|H (use it: state/log), Item:Musical Instrument|E (use it: state/log), Item:Grimoire|H (use it: state), Item:Grimoire|E (use it: state), Item:R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster)|H (entry action: log), Item:R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster)|E (entry action: log), Item:P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)|H (use it: state/log), Item:P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)|E (use it: state/log), Item:S.U.C.C (Supernatural Unit Concavity Creator)|H (use it: state/log), Item:S.U.C.C (Supernatural Unit Concavity Creator)|E (use it: state/log), Item:Strap-On Dildo|H (unequip and equip: state/log), Item:Strap-On Dildo|E (unequip and equip: state/log)
 Interactions: 26 / 26 match
-Tables: 4 differences (465 entries)
+Tables: 4 differences (467 entries)
   ABIL : key order differs
-  ABIL Forbearance: added
-  SPELL_FX : key order differs
-  SPELL_FX Heal: added
-Rules: 591 / 591 pass
+  ABIL Semen Conversion: added
+  SR : key order differs
+  SR R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster): added
+Rules: 603 / 603 pass
 Files: 71 / 71 pass
-FAILED in 197 s
+FAILED in 170 s

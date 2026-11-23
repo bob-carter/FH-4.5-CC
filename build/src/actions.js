@@ -1210,7 +1210,7 @@ function doCombatRoll() {
     dmgTxt = spell
       ? ` · ${spell.tier} ${R.spType || "Single"} spell (${md}) ${dmg} dmg · −${spCost} Mana`
       : ` · ${dmg} dmg (BPD ${s.BPD} + EPD ${epd}${pe ? " incl. " + pe + " from " + R.part : ""}) ${factorTxt(C.pdFactor)}`;
-    if (spell && auto("spellMana")) payMana(spCost);
+    if (spell && auto("spellMana") && !ST.cur.freeCast) payMana(spCost);
     if (apb) dmgTxt += " · Armor Piercing Blow: ×2 (top 20%) included";
     if (extra.length) dmgTxt += " · " + extra.join(" · ");
     if (ST.dmgOnce && DMG_MAN.some(k => +(ST.manual || {})[k])) {
@@ -1219,7 +1219,8 @@ function doCombatRoll() {
     }
   }
   if (ts) {
-    if (auto("spellMana")) payMana(spCost);
+    if (auto("spellMana") && !ST.cur.freeCast) payMana(spCost);
+    if (ST.cur.freeCast) dmgTxt += " · cast from " + ST.cur.freeCast.from + " (no Mana)";
     dmgTxt =
       ` · ${ts.name} (${tsTier(ts)} ${tsType(ts)} Spell) · −${spCost} Mana` +
       (sr ? "" : " · effect from the rule text");
@@ -1284,6 +1285,10 @@ function doCombatRoll() {
       w = 0;
       R._free = 1;
       dmgTxt += " · free follow-up (0 AP)";
+    }
+    if (w && ST.cur.freeCast && ST.cur.freeCast.noAP) {
+      w = 0;
+      dmgTxt += " · a written Spell (0 AP)";
     }
     if (w && ST.cur.wombCast) {
       w = 0;

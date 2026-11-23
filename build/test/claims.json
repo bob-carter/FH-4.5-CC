@@ -11895,60 +11895,60 @@
    "why": "Musical Instrument: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
   "Items|Instrument Weight|Feathery | 0 | 2": {
-   "s": "text",
-   "why": "Musical Instrument: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Musical Instrument: the Pitch (combined Instrument weight) and its improved versions aren't built; playing it improves the four dancer entries"
   },
   "Items|Instrument Weight|Light | 1 | 4": {
-   "s": "text",
-   "why": "Musical Instrument: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Musical Instrument: the Pitch (combined Instrument weight) and its improved versions aren't built; playing it improves the four dancer entries"
   },
   "Items|Instrument Weight|Medium | 2 | 8": {
-   "s": "text",
-   "why": "Musical Instrument: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Musical Instrument: the Pitch (combined Instrument weight) and its improved versions aren't built; playing it improves the four dancer entries"
   },
   "Items|Instrument Weight|Heavy | 4 | 16": {
-   "s": "text",
-   "why": "Musical Instrument: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Musical Instrument: the Pitch (combined Instrument weight) and its improved versions aren't built; playing it improves the four dancer entries"
   },
   "Items|Instrument Weight|Cumbersome | 8 | 32": {
-   "s": "text",
-   "why": "Musical Instrument: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Musical Instrument: the Pitch (combined Instrument weight) and its improved versions aren't built; playing it improves the four dancer entries"
   },
   "Items|Instrument Weight|Leaden | 16 | 64": {
-   "s": "text",
-   "why": "Musical Instrument: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Musical Instrument: the Pitch (combined Instrument weight) and its improved versions aren't built; playing it improves the four dancer entries"
   },
   "Items|Affected Characteristics and Traits|Hypnagogic Tone | 0 | Increased to -10 Resistance per Use.": {
-   "s": "text",
-   "why": "Musical Instrument: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Musical Instrument: the Pitch improvements aren't built"
   },
   "Items|Affected Characteristics and Traits|Honeyed Words | 0 ~ 2 | AP Wasted is Doubled.": {
-   "s": "text",
-   "why": "Musical Instrument: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Musical Instrument: the Pitch improvements aren't built"
   },
   "Items|Affected Characteristics and Traits|Hypnotic Suggestion | 2 ~ 4 | Opponent Resistance Roll is Halved (Rounded Down).": {
-   "s": "text",
-   "why": "Musical Instrument: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Musical Instrument: the Pitch improvements aren't built"
   },
   "Items|Affected Characteristics and Traits|Incantation | 4 ~ 8 | 0 Mana Cost for Spells.": {
-   "s": "text",
-   "why": "Musical Instrument: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Musical Instrument: the Pitch improvements aren't built"
   },
   "Items|Affected Characteristics and Traits|Come Get Some | 8 Or Higher | Requires 2 AP to ignore.": {
-   "s": "text",
-   "why": "Musical Instrument: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Musical Instrument: the Pitch improvements aren't built"
   },
   "Items|Affected Characteristics and Traits|Attack Order | 8 ~ 16 | Roll Bonuses for Allies are Doubled.": {
-   "s": "text",
-   "why": "Musical Instrument: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Musical Instrument: the Pitch improvements aren't built"
   },
   "Items|Affected Characteristics and Traits|Sonic Boom | 16 Or Higher | Double Damage.": {
-   "s": "text",
-   "why": "Musical Instrument: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Musical Instrument: the Pitch improvements aren't built"
   },
   "Items|Affected Characteristics and Traits|All Custom Acoustikinesis Spells | Any | Main Stats are Doubled.": {
-   "s": "text",
-   "why": "Musical Instrument: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Musical Instrument: the Pitch improvements aren't built"
   },
   "Items|Audio Recorder|Active | Weight: Light | Held | OD: 5/5 | Cost: 1 AP": {
    "s": "built",
@@ -12051,116 +12051,116 @@
    "where": "Umbrella: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Umbrella|Float away on the breeze. For Feather Weight Characters, they can remain Airborne as long as they ha": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "built",
+   "where": "entry Umbrella: staysAirborne after Flight / Vacuum Jump! (Feather Weight)"
   },
   "Items|Umbrella|Flight | Zero Mana needed upon the following Turns. Can last a Max of 3 Turns before falling back to": {
    "s": "text",
    "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
   "Items|Umbrella|Teleportation | Can last a Max of 3 Turns before falling back to the ground.": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: only an Airborne status ended through fallDown (Flight, Vacuum Jump!) is kept; Teleportation / Toss! / Jump! and the 0 AP / 0 Mana upkeep aren't wired"
   },
   "Items|Umbrella|Toss! | Can last a Max of 2 Turns before falling back to the ground.": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: only an Airborne status ended through fallDown (Flight, Vacuum Jump!) is kept; Teleportation / Toss! / Jump! and the 0 AP / 0 Mana upkeep aren't wired"
   },
   "Items|Umbrella|Jump! | Can last a Max of 2 Turns before falling back to the ground.": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: only an Airborne status ended through fallDown (Flight, Vacuum Jump!) is kept; Teleportation / Toss! / Jump! and the 0 AP / 0 Mana upkeep aren't wired"
   },
   "Items|Umbrella|Vacuum Jump! | 0 AP to remain Airborne. Can last a Max of 3 Turns before falling back to the ground ": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: only an Airborne status ended through fallDown (Flight, Vacuum Jump!) is kept; Teleportation / Toss! / Jump! and the 0 AP / 0 Mana upkeep aren't wired"
   },
   "Items|Umbrella|While Airborne, unless they approach, it is not possible to get Near them under normal means. The fo": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
   },
   "Items|Umbrella|Wondrous Wings | Character will automatically become Far from everyone at the beginning of their Tur": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
   },
   "Items|Umbrella|Artificial Lift | Character will automatically become Far from everyone at the beginning of their Tu": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
   },
   "Items|Umbrella|Flight | Character will automatically become Far from everyone at the beginning of their Turn once F": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
   },
   "Items|Umbrella|Fling | Must use Pull.": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
   },
   "Items|Umbrella|Gravity Well | Disables Additional Evasion Roll.": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
   },
   "Items|Umbrella|Honeyed Words | Disables Additional Evasion Roll.": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
   },
   "Items|Umbrella|Overwhelming Force | Disables Additional Evasion Roll.": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
   },
   "Items|Umbrella|Immoveable | Disables Evasion.": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
   },
   "Items|Umbrella|Jump! | Character will automatically become Far from everyone at the beginning of their Next Turn.": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
   },
   "Items|Umbrella|Vacuum Jump! | Character will automatically become Far from everyone at the beginning of their Turn ": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
   },
   "Items|Umbrella|Polarity Charge | Must have them be Attracted.": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
   },
   "Items|Umbrella|Push & Pull | Must use Pull.": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
   },
   "Items|Umbrella|Teleportation (Used On Self) | Character will automatically become Far from everyone at the beginnin": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
   },
   "Items|Umbrella|Teleportation (Used On Midair Character) | Must be used directly on Character.": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
   },
   "Items|Umbrella|Gives Immunity to the following while Airborne:": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
   },
   "Items|Umbrella|- Rune Trap": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
   },
   "Items|Umbrella|- Sticky Goop: Gooey Trap": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
   },
   "Items|Umbrella|- Devious Trap": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
   },
   "Items|Umbrella|- Caltrops": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
   },
   "Items|Umbrella|- Earthquake": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
   },
   "Items|Umbrella|If their Umbrella is Destroyed while they are Airborne, Character will fall and sustain 20 Physical ": {
-   "s": "text",
-   "why": "Umbrella: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
   },
   "Items|Sewing Kit|Active | Weight: Light | Held | OD: 10/10 | Cost: 1 AP": {
    "s": "built",
@@ -12863,48 +12863,48 @@
    "where": "Grimoire: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Grimoire|A grand textbook meant to house Spells that can be Cast for Zero Mana. All Grimoire start completely": {
-   "s": "text",
-   "why": "Grimoire: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "built",
+   "where": "entry Grimoire: store at a rest, cast for no Mana, removed once cast, the limit by weight"
   },
   "Items|Grimoire|Any Spells that Require a Roll must be done by the Character. Once Cast, the Stored Spell will be Pe": {
    "s": "text",
    "why": "Grimoire: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
   "Items|Grimoire|Light | 4 | 10": {
-   "s": "text",
-   "why": "Grimoire: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "built",
+   "where": "entry Grimoire: store at a rest, cast for no Mana, removed once cast, the limit by weight"
   },
   "Items|Grimoire|Medium | 8 | 15": {
-   "s": "text",
-   "why": "Grimoire: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "built",
+   "where": "entry Grimoire: store at a rest, cast for no Mana, removed once cast, the limit by weight"
   },
   "Items|Grimoire|Heavy | 16 | 20": {
-   "s": "text",
-   "why": "Grimoire: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "built",
+   "where": "entry Grimoire: store at a rest, cast for no Mana, removed once cast, the limit by weight"
   },
   "Items|Grimoire|Cumbersome | 32 | 25": {
-   "s": "text",
-   "why": "Grimoire: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "built",
+   "where": "entry Grimoire: store at a rest, cast for no Mana, removed once cast, the limit by weight"
   },
   "Items|Grimoire|Leaden | 64 | 30": {
-   "s": "text",
-   "why": "Grimoire: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "built",
+   "where": "entry Grimoire: store at a rest, cast for no Mana, removed once cast, the limit by weight"
   },
   "Items|Grimoire|Storing Spells can only be done during a Successful Short Rest or Long Rest. Each Spell must note bo": {
    "s": "text",
    "why": "Grimoire: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
   "Items|Grimoire|For Sustained Spells, the Number of Turns they can last depends on how much Mana was spent on the Sp": {
-   "s": "text",
-   "why": "Grimoire: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Grimoire: Stored Sustained Spells (turns bought) and Combat Spells kept with their Mode and the storer's damage aren't built; casting needs a Spell the reader knows"
   },
   "Items|Grimoire|Sustained Spell Cost x Number of Turns Wanted = Mana Cost": {
-   "s": "text",
-   "why": "Grimoire: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Grimoire: Stored Sustained Spells (turns bought) and Combat Spells kept with their Mode and the storer's damage aren't built; casting needs a Spell the reader knows"
   },
   "Items|Grimoire|Combat Spells will be Stored with what Spell Mode they were Cast with and its Damage will be based o": {
-   "s": "text",
-   "why": "Grimoire: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Grimoire: Stored Sustained Spells (turns bought) and Combat Spells kept with their Mode and the storer's damage aren't built; casting needs a Spell the reader knows"
   },
   "Items|Seals of Ars Goetia|Passive | Weight: Light | Held | OD: 10/10 | Requires Otherworldly Entity": {
    "s": "built",
@@ -19018,36 +19018,36 @@
    "why": "R.O.C.K.E.T: launching Restraints from afar isn't built (the entry has no behaviour)"
   },
   "Items|Miscellaneous|Any Random Item not listed above can be used to inflict Extra Physical Damage. The Amount is Determi": {
-   "s": "gap",
-   "why": "R.O.C.K.E.T: launching any item for Extra Physical Damage by Weight isn't built (the entry has no behaviour)"
+   "s": "built",
+   "where": "entry R.O.C.K.E.T: Extra Physical Damage by the launched Item's weight, doubled with Combat Pragmatist"
   },
   "Items|Miscellaneous|Feathery | +1": {
-   "s": "gap",
-   "why": "R.O.C.K.E.T: launching any item for Extra Physical Damage by Weight isn't built (the entry has no behaviour)"
+   "s": "built",
+   "where": "entry R.O.C.K.E.T: Extra Physical Damage by the launched Item's weight, doubled with Combat Pragmatist"
   },
   "Items|Miscellaneous|Light | +2": {
-   "s": "gap",
-   "why": "R.O.C.K.E.T: launching any item for Extra Physical Damage by Weight isn't built (the entry has no behaviour)"
+   "s": "built",
+   "where": "entry R.O.C.K.E.T: Extra Physical Damage by the launched Item's weight, doubled with Combat Pragmatist"
   },
   "Items|Miscellaneous|Medium | +4": {
-   "s": "gap",
-   "why": "R.O.C.K.E.T: launching any item for Extra Physical Damage by Weight isn't built (the entry has no behaviour)"
+   "s": "built",
+   "where": "entry R.O.C.K.E.T: Extra Physical Damage by the launched Item's weight, doubled with Combat Pragmatist"
   },
   "Items|Miscellaneous|Heavy | +8": {
-   "s": "gap",
-   "why": "R.O.C.K.E.T: launching any item for Extra Physical Damage by Weight isn't built (the entry has no behaviour)"
+   "s": "built",
+   "where": "entry R.O.C.K.E.T: Extra Physical Damage by the launched Item's weight, doubled with Combat Pragmatist"
   },
   "Items|Miscellaneous|Cumbersome | +16": {
-   "s": "gap",
-   "why": "R.O.C.K.E.T: launching any item for Extra Physical Damage by Weight isn't built (the entry has no behaviour)"
+   "s": "built",
+   "where": "entry R.O.C.K.E.T: Extra Physical Damage by the launched Item's weight, doubled with Combat Pragmatist"
   },
   "Items|Miscellaneous|Leaden | +32": {
-   "s": "gap",
-   "why": "R.O.C.K.E.T: launching any item for Extra Physical Damage by Weight isn't built (the entry has no behaviour)"
+   "s": "built",
+   "where": "entry R.O.C.K.E.T: Extra Physical Damage by the launched Item's weight, doubled with Combat Pragmatist"
   },
   "Items|Miscellaneous|Damage is Doubled if the Character has Combat Pragmatist.": {
-   "s": "gap",
-   "why": "R.O.C.K.E.T: launching any item for Extra Physical Damage by Weight isn't built (the entry has no behaviour)"
+   "s": "built",
+   "where": "entry R.O.C.K.E.T: Extra Physical Damage by the launched Item's weight, doubled with Combat Pragmatist"
   },
   "Items|Pacification Equipment|- Headwear": {
    "s": "skip",
@@ -22362,8 +22362,8 @@
    "why": "Semen Conversion: a GM / narrative entry (no rule for the sheet to apply)"
   },
   "Body|Semen Conversion|Unless granted from a Characteristic, Traits must be earned with Semen Conversion. Her Default Amoun": {
-   "s": "text",
-   "why": "Semen Conversion: a GM / narrative entry (no rule for the sheet to apply)"
+   "s": "gap",
+   "why": "Semen Conversion: zero default Traits and no Traits from Level Ups or Sacrifice Exchange aren't enforced (the partial table)"
   },
   "Body|Semen Conversion|Incompatible with Special and Hard Worker.": {
    "s": "text",
@@ -48622,8 +48622,8 @@
    "where": "the Doc of 2026-11-21's new entries: reg/magic-r-y.js (Spell Magnet, spellAttract), reg/soul-s.js (Spellbound), reg/item-combat.js (Broom, Poppet), reg/item-followups.js (N.U.L.L)"
   },
   "Items|Umbrella|- PRISON": {
-   "s": "text",
-   "why": "P.R.I.S.O.N is a narrative tool that stays rule text (user decision 2026-10-23), so this immunity has nothing to act on"
+   "s": "gap",
+   "why": "Umbrella: the Airborne positioning notes and immunities aren't built"
   },
   "Items|Supernatural|- Poppet": {
    "s": "skip",

@@ -1586,11 +1586,6 @@
    "Effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects, +1 AP), force-feeding / injecting an Opponent."
   ],
   [
-   "Rolled Gauze",
-   "Worn: ends Bleed; falls off after three hits on its body part or a rest.",
-   "HP recovered doubled on its body part."
-  ],
-  [
    "Povidone-Iodine Wipe",
    "Use (1 AP, 1 use) on themself or an ally with Bleed.",
    "Setting the Bleed damage to 2 (Bleed is tracked by hand)."
@@ -1608,7 +1603,7 @@
   [
    "Earwear",
    "Earplugs negate voice effects and come out on a Grapple; Earmuffs prevent Frigid / Chilled; Headphones keep Sensational Dancer's rhythm.",
-   "Headphones' Battle Dancer, The Art of War and Whirlwind Dance boosts."
+   "Headphones' The Art of War boost (Custom Traits aren't built)."
   ],
   [
    "Hat",
@@ -1714,6 +1709,51 @@
    "Ass Onahole",
    "Held, Initiated By Violate; Gripping PP doubled.",
    "Extra Thick (Item HP 30), Fuckable Cheeks (initiated by Lewd), Irresistibly Tight (no delaying Ejaculation)."
+  ],
+  [
+   "Musical Instrument",
+   "Played (1 AP) until the player's next turn: them and every Near / Far character get Sensational Dancer's, Battle Dancer's (+3 AP) and Whirlwind Dance's (every body part) improvements.",
+   "The Pitch improvements by combined Instrument weight; The Art of War."
+  ],
+  [
+   "Umbrella",
+   "Feather Weight: stays Airborne up to 3 turns after Flight / Vacuum Jump! end, then falls.",
+   "Teleportation / Toss! / Jump!; the 0 AP / 0 Mana upkeep; the positioning notes and immunities while Airborne."
+  ],
+  [
+   "Grimoire",
+   "Spells stored at a rest (their Mana), cast for no Mana, removed once cast; the limit by weight.",
+   "Sustained Spells (turns bought), Combat Spells with their Mode; a Spell the reader doesn't know."
+  ],
+  [
+   "R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster)",
+   "Load (1 AP), launch at a Far (70) or Distant (50) opponent; Explosives doubled; other Items Extra Physical Damage by weight.",
+   "Launching Restraints."
+  ],
+  [
+   "P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)",
+   "Dropped as a camouflaged trap; Evasion against its speed; Arms and Legs Bound; its Violate once per turn.",
+   "Its OD and being Targeted after it triggers."
+  ],
+  [
+   "S.U.C.C (Supernatural Unit Concavity Creator)",
+   "Active: Spells at anyone Near it drawn in.",
+   "Apparitions / Incorporeal held in place and vulnerable; Sustained Spells cast from outside."
+  ],
+  [
+   "Strap-On Dildo",
+   "Worn: Violates as the wearer's Using option; not while their Pussy is penetrated.",
+   "The Exotic / Cursed Dildo properties."
+  ],
+  [
+   "Double-Sided Dildo",
+   "At Stage 3+ in them, the user takes the other end: their Pussy at Stage 5.",
+   "Violate Rolls with it made with the Pussy (both sides)."
+  ],
+  [
+   "Semen Conversion",
+   "Semen in her Pussy lets her assimilate one of that character's Traits per battle (an ability).",
+   "The Resistance Roll against Impregnation it needs; zero default Traits and no Traits from Level Ups."
   ]
  ],
  "boosts": [

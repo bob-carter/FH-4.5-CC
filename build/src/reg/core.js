@@ -846,6 +846,7 @@ function bcEjac(st, forced) {
 // Combat Spell), attack: it is an Attack. Returns why they are immune, or ""
 function magicImmune(st, spell, attack) {
   if (!st) return "";
+  if (st !== ST && typeof succNear === "function" && succNear(st)) return "S.U.C.C: drawn into the device";
   const nm = regRule(st, "magicNull"),
     fx = fxFlag(st, "immuneMagic");
   if (!nm && !fx) return "";

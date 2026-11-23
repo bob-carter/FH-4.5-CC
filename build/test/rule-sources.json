@@ -15195,5 +15195,121 @@
    "b": "Items",
    "q": "Don’t accidentally poke your finger. It can be used on All Clothing except for Environmental Suits, Environmental Helmets, and Armor Pieces"
   }
+ ],
+ "wire.music": [
+  {
+   "b": "Items",
+   "q": "Music is food for the Soul! All Near or Far Characters and the Character Themself will have the following improved:"
+  },
+  {
+   "b": "Items",
+   "q": "Their footwork is the hottest around! AP for Legs increased to +3."
+  },
+  {
+   "b": "Items",
+   "q": "Their movements are like a blur! They can Target Multiple Opponents within a Group and All Body Parts at once."
+  }
+ ],
+ "wire.prison": [
+  {
+   "b": "Items",
+   "q": "must make a Successful Evasion Roll against the Trap Deployment Speed when Triggered."
+  },
+  {
+   "b": "Items",
+   "q": "50 + ((PRISON Weight x 10) - Bound Character BPD) = Bound Roll Strength"
+  },
+  {
+   "b": "Items",
+   "q": "50 + (PRISON Weight x 5) = Violate Roll Strength"
+  }
+ ],
+ "wire.succ": [
+  {
+   "b": "Items",
+   "q": "All Spells Targeting Anything Near the Device is rendered useless and harmlessly drawn into the Device. The exception is Spells that Target oneself."
+  }
+ ],
+ "wire.rocket": [
+  {
+   "b": "Items",
+   "q": "Far Opponents will need to make a Roll of 70 or Greater to Successfully avoid the projectiles being launched at them."
+  },
+  {
+   "b": "Items",
+   "q": "R.O.C.K.E.T can give Explosives a little oomph, Doubling their Damage."
+  }
+ ],
+ "wire.grimoire": [
+  {
+   "b": "Items",
+   "q": "Once Cast, the Stored Spell will be Permanently Removed from the Grimoire regardless if it Succeeds or Fails."
+  },
+  {
+   "b": "Items",
+   "q": "The Mana Cost for Storing is no different then what it would have Cost to Cast the Spell itself."
+  }
+ ],
+ "wire.marker": [
+  {
+   "b": "Items",
+   "q": "While writing out the Spell does Cost Double the AP compared to simply just Casting it normally, this does have the benefit of reducing its Mana Cost by Half (Rounded Down) and allowing the Caster to Activate the Spell at Any Time for 0 AP."
+  },
+  {
+   "b": "Items",
+   "q": "Written Spells can only be Activated Once."
+  }
+ ],
+ "wire.umbrella": [
+  {
+   "b": "Items",
+   "q": "Flight | Zero Mana needed upon the following Turns. Can last a Max of 3 Turns before falling back to the ground"
+  },
+  {
+   "b": "Items",
+   "q": "Float away on the breeze. For Feather Weight Characters, they can remain Airborne as long as they have their Umbrella Equipped after being affected by or using the following:"
+  }
+ ],
+ "wire.strapon": [
+  {
+   "b": "Items",
+   "q": "A Wearable Dildo that Covers the User’s Pussy and is Equipped to the Main Body Itself."
+  }
+ ],
+ "wire.semenConv": [
+  {
+   "b": "Body",
+   "q": "assimilate One Permanent Trait of choice from the one who creampied her."
+  },
+  {
+   "b": "Body",
+   "q": "Only One Trait can be gained per Battle."
+  }
+ ],
+ "wire.gauze": [
+  {
+   "r": "Rolled Gauze: HP recovered on the body part it is worn on is doubled (partial table: 'HP recovered doubled on its body part').",
+   "d": "2026-11-23"
+  }
+ ],
+ "wire.rocketMisc": [
+  {
+   "b": "Items",
+   "q": "Any Random Item not listed above can be used to inflict Extra Physical Damage. The Amount is Determined by the Weight of the Item being launched."
+  },
+  {
+   "b": "Items",
+   "q": "Feathery | +1 … Light | +2 … Medium | +4 … Heavy | +8 … Cumbersome | +16 … Leaden | +32 … Damage is Doubled if the Character has Combat Pragmatist."
+  }
+ ],
+ "wire.grimLimit": [
+  {
+   "b": "Items",
+   "q": "A grand textbook meant to house Spells that can be Cast for Zero Mana."
+  },
+  {
+   "b": "Items",
+   "q": "Light | 4 | 10 … Medium | 8 | 15 … Heavy | 16 | 20 … Cumbersome | 32 | 25 … Leaden | 64 | 30"
+  }
  ]
 }

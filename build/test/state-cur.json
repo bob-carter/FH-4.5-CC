@@ -421,6 +421,13 @@
     "use"
    ]
   },
+  "freeCast": {
+   "lifetime": "scratch",
+   "cleared": [
+    "castStored"
+   ],
+   "note": "a Spell cast from a Grimoire / Magic Marker: no Mana (noAP: 0 AP)"
+  },
   "freeMana": {
    "lifetime": "battle",
    "cleared": [
@@ -794,6 +801,14 @@
   "prepFrom": {
    "lifetime": "saved",
    "cleared": []
+  },
+  "prison": {
+   "lifetime": "battle",
+   "cleared": [
+    "turnStart",
+    "battleEnd"
+   ],
+   "note": "P.R.I.S.O.N holding them {by, w}: its Violate once per turn"
   },
   "profLift": {
    "lifetime": "saved",

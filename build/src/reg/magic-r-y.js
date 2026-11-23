@@ -254,12 +254,13 @@ REG("Heal", {
     let left = fl(amt * blessedF(t, "Loved Existence"));
     const got = [];
     ["Main Body"].concat(tC.parts.map(p => p.n).filter(n => n !== "Main Body")).forEach(n => {
-      const room = Math.max(0, tC.maxOf(n) - tC.hpOf(n)),
-        a = Math.min(room, left);
+      const gx = typeof gauzeX === "function" ? gauzeX(t, n) : 1,
+        room = Math.max(0, tC.maxOf(n) - tC.hpOf(n)),
+        a = Math.min(room, left * gx);
       if (a > 0) {
         t.hp[n] = tC.hpOf(n) + a;
-        left -= a;
-        got.push(n + " +" + a);
+        left -= Math.ceil(a / gx);
+        got.push(n + " +" + a + (gx > 1 ? " (Rolled Gauze ×2)" : ""));
       }
     });
     const s = t.status.find(z => (STATUS[z.name] || {}).t === "Physical");

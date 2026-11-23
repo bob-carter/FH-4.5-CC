@@ -211,6 +211,25 @@ function trapCheck(st, fromG, toG) {
     if (regFirst("trapImmune", st, tr) || (fxFlag(st, "airborne") && tr.kind === "Rune Trap")) return;
     if (tr.keep) tr.sprung = 1;
     else ENC.traps = ENC.traps.filter(x => x !== tr); // tr.keep: it stays on its Position
+    if (tr.prison) {
+      (st.incoming = st.incoming || []).push({
+        id: uid(),
+        fromId: tr.owner,
+        from: tr.ownerName,
+        type: "ATT",
+        label: "P.R.I.S.O.N (Trap)",
+        total: (st.id.type === "Enemy" ? -1 : 0) + ({ 0: 100, 1: 85, 2: 70, 4: 55, 8: 40, 16: 25 }[tr.w | 0] || 100),
+        dmg: 0,
+        part: "Main Body",
+        def: ["EVA"],
+        done: [],
+        tried: [],
+        landBy: tr.kind,
+        prisonW: tr.w | 0
+      });
+      out.push("P.R.I.S.O.N triggered by " + tabName(st));
+      return;
+    }
     if (tr.shin) {
       (st.incoming = st.incoming || []).push({
         id: uid(),

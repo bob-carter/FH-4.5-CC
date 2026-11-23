@@ -1070,6 +1070,61 @@ REG("Infection", {
     return t;
   }
 });
+REG("Semen Conversion", {
+  order: 10,
+  orders: { semen: 10.05 },
+  semen(st, o, hole, A) {
+    if (!A || hole !== "Pussy") return;
+    o.from = [...new Set((o.from || []).concat(TAB_ID(A)))];
+    return "Semen Conversion: " + tabName(A) + "'s Traits can be assimilated (one per battle)";
+  },
+  ability: {
+    name: "Assimilate a Trait (Semen Conversion)",
+    ok: () => {
+      const o = recOf(ST, "Semen Conversion");
+      if (!o || !(o.from || []).length) return "Needs Semen in her Womb first";
+      return o.usedBattle ? "One Trait per battle" : "";
+    },
+    ui: () => {
+      const o = recOf(ST, "Semen Conversion") || {};
+      const L = (o.from || [])
+        .map(tabOf)
+        .filter(Boolean)
+        .flatMap(A =>
+          (A.traits || [])
+            .filter(x => BYKEY[x.key] && !ST.traits.some(y => y.key === x.key))
+            .map(x => [x.key, BYKEY[x.key].n + " (" + tabName(A) + ")"])
+        );
+      return L.length
+        ? sel("", L, "", 'class="abil-in" data-in="k" style="width:auto"')
+        : '<span class="tiny muted">no Trait to take</span>';
+    },
+    use: i => {
+      const o = recOf(ST, "Semen Conversion"),
+        e = BYKEY[i.k];
+      if (!o || !e) return false;
+      ST.traits.push({
+        id: uid(),
+        key: e.key,
+        tier: 0,
+        tier2: 0,
+        v: e.v ? e.v[1] : 0,
+        k: {},
+        c: {},
+        on: true,
+        by: "Semen Conversion"
+      });
+      o.usedBattle = 1;
+      return (
+        e.n + " assimilated (permanent; she needs a Successful Resistance Roll against Impregnation or Empty Cradle)"
+      );
+    }
+  },
+  battleEnd(st, o) {
+    delete o.usedBattle;
+    delete o.from;
+  }
+});
 REG("Info Seducer", {
   order: 10,
   orders: { semen: 10.04 },
