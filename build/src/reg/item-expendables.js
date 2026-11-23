@@ -421,6 +421,322 @@ REG("Extra Storage", {
     return L.length ? L.map(itemName).join(", ") + " spill out (dropped)" : "";
   }
 });
+// Hyperspace Cube: like Extra Storage, with no limit: stored Items weigh nothing and can't be Targeted; 1 AP to put one in or take
+// it out (itemOut); destroyed, what is inside is trapped until it is repaired
+const REPAIR_TOOL = {
+  "Sewing Kit": { trait: "Handyman", cloth: c => !/Armor|Environmental/.test((c.layer || "") + " " + (c.name || "")) },
+  "Crazy Glue": {
+    trait: "Handyman",
+    item: e => /^Accessories|Ordinary|Something/.test(e.s || "") || e.g === "Pacification Equipment"
+  },
+  "Machinist’s Hammer": {
+    trait: "Blacksmith",
+    cloth: c => /Armor|Environmental/.test((c.layer || "") + " " + (c.name || "")),
+    item: e => /Shields|Weapons/.test(e.s || "")
+  },
+  "Universal Screwdriver": { trait: "Tinker", item: e => /High Tech/.test(e.s || "") }
+};
+const repairTargets = (st, n) => {
+  const R = REPAIR_TOOL[n],
+    L = [];
+  if (R.item)
+    st.items.forEach(x => {
+      const e = BYKEY[x.key],
+        mx = e && itemProps(e, x).od;
+      if (e && mx && R.item(e) && (x.od ?? mx) < mx)
+        L.push(["i:" + x.id, itemName(x) + " " + (x.od ?? mx) + "/" + mx, mx - (x.od ?? mx)]);
+    });
+  if (R.cloth)
+    (st.clothes || []).forEach(c => {
+      if (!R.cloth(c)) return;
+      const lost = Object.keys(c.parts || {}).reduce((a, p) => a + Math.max(0, effMax(c, p) - effCd(c, p)), 0);
+      if (lost > 0) L.push(["c:" + c.id, c.name + " (−" + lost + " CD)", lost]);
+    });
+  return L;
+};
+const repairRec = n => ({
+  order: 5,
+  itemUI: (st, o, i) => {
+    const L = repairTargets(st, n);
+    return L.length
+      ? `<label class="inline">Repair ${sel(`items.${i}.fix`, [["", "—"]].concat(L.map(([v, l, d]) => [v, l + " · " + fl(d / 2) + " Mana"])), o.fix || "", 'style="width:auto"')}</label>`
+      : '<span class="tiny muted">nothing it can repair</span>';
+  },
+  use: {
+    cost: { AP: 1 },
+    run(st, o) {
+      if (inBattle()) {
+        note("Repairing with Mana is done during a rest.");
+        return false;
+      }
+      const t = repairTargets(st, n).find(x => x[0] === o.fix);
+      if (!t) {
+        note("Pick what to repair.");
+        return false;
+      }
+      const cost = fl(t[2] / 2),
+        dbl = hasName(st, REPAIR_TOOL[n].trait);
+      if (manaHave(st) < cost) {
+        note("Needs " + cost + " Mana.");
+        return false;
+      }
+      manaSpend(st, cost);
+      if (t[0][0] === "i") {
+        const x = st.items.find(y => "i:" + y.id === t[0]),
+          mx = itemProps(BYKEY[x.key], x).od;
+        x.od = (x.od ?? mx) + t[2] * (dbl ? 2 : 1);
+        if (x.broken && x.od > 0) delete x.broken;
+      } else {
+        const c = st.clothes.find(y => "c:" + y.id === t[0]);
+        for (const p in c.parts) {
+          const d = Math.max(0, effMax(c, p) - effCd(c, p));
+          c.parts[p].cd = effCd(c, p) + d * (dbl ? 2 : 1);
+        }
+      }
+      o.fix = "";
+      return (
+        n +
+        ": " +
+        t[1].replace(/ \(.*$/, "") +
+        " repaired for " +
+        cost +
+        " Mana (half)" +
+        (dbl ? " · " + REPAIR_TOOL[n].trait + ": restored doubled, past the Max" : "")
+      );
+    }
+  }
+});
+Object.keys(REPAIR_TOOL).forEach(n => REG(n, repairRec(n)));
+REG("Hyperspace Cube", {
+  order: 5,
+  itemUI: (st, o, i) => {
+    const L = st.items.filter(
+      x => x !== o && !x.stored && !x.dropped && BYKEY[x.key] && BYKEY[x.key].n !== "Hyperspace Cube"
+    );
+    const inside = st.items.filter(x => x.stored === o.id);
+    const broken = (o.od ?? itemProps(BYKEY[o.key], o).od) <= 0;
+    return (
+      `<span class="tiny muted">${inside.length ? "holds " + inside.map(x => esc(itemName(x)) + (broken ? "" : ` <button class="sm" data-a="itemOut" data-id="${x.id}" title="Take it out (1 AP in battle)">out</button>`)).join(", ") + (broken ? " (trapped until it is repaired)" : "") : "empty"}</span>` +
+      (L.length && !broken
+        ? sel(
+            `items.${i}.put`,
+            [["", "— put in —"]].concat(L.map(x => [x.id, itemName(x)])),
+            o.put || "",
+            'style="width:auto"'
+          )
+        : "")
+    );
+  },
+  use: {
+    cost: { AP: 1 },
+    run(st, o) {
+      if ((o.od ?? itemProps(BYKEY[o.key], o).od) <= 0) {
+        note("The Hyperspace Cube is destroyed: repair it first.");
+        return false;
+      }
+      const x = st.items.find(y => y.id === o.put);
+      if (!x) {
+        note("Pick the item to put in.");
+        return false;
+      }
+      x.stored = o.id;
+      x.eq = false;
+      o.put = "";
+      return itemName(x) + " put in the Hyperspace Cube (weightless, can't be Targeted)";
+    }
+  },
+  sync(st, o) {
+    o.wPlus = 0;
+  },
+  destroyed(st, o) {
+    const n = st.items.filter(y => y.stored === o.id).length;
+    return n ? n + " item(s) trapped inside until it is repaired" : "";
+  }
+});
+// Dryer: removes Wet
+REG("Dryer", {
+  order: 5,
+  itemUI: (st, o, i) => targetPick(st, o, i),
+  use: {
+    cost: { AP: 1 },
+    run(st, o) {
+      const t = useTarget(st, o),
+        had = dropStatus(t, ["Wet"]);
+      return (had.length ? "Wet removed" : "not Wet") + (t !== st ? " (" + tabName(t) + ")" : "");
+    }
+  }
+});
+// Mimikaki: on a willing ally or an opponent whose Evasion is disabled: a Non-Erotic (Animal Ears: Ear) Sensitivity Roll and −10
+// Resistance for 1 turn, stacking
+const earPickTargets = st =>
+  TABS.filter(
+    t => t !== st && (isAlly(t, st) || computeFor(t).dice.disabled.has("EVA")) && rangeBetween(st, t) === "Near"
+  );
+REG("Mimikaki", {
+  order: 5,
+  itemUI: (st, o, i) => {
+    const L = earPickTargets(st);
+    return `<label class="inline">On ${sel(`items.${i}.to`, [["", "themself"]].concat(L.map(t => [TAB_ID(t), tabName(t)])), o.to || "", 'style="width:auto"')}</label>`;
+  },
+  use: {
+    cost: { AP: 1 },
+    run(st, o) {
+      const t = useTarget(st, o);
+      if (t !== st && !earPickTargets(st).includes(t)) {
+        note("A willing ally, or an opponent whose Evasion is disabled, Near.");
+        return false;
+      }
+      const e = stackFx(
+        t,
+        "Mimikaki",
+        tabName(st),
+        "RES",
+        -10,
+        x => "Resistance " + x.mods.RES + " (Mimikaki, 1 turn)"
+      );
+      if (e) e.turns = 1;
+      const ears = lewdZonesOf(t).some(([k]) => k === "EARS");
+      return (
+        "Mimikaki: " +
+        sensAs(t, ears ? "EARS" : "NE", 0, "Mimikaki") +
+        " · Resistance −10 for 1 turn" +
+        (t !== st ? " (" + tabName(t) + ")" : "")
+      );
+    }
+  }
+});
+// Heavy Duty Duct Tape: in battle, 1 ID back on an Item at 0 ID (not a Consumable), or 1 HP on a body part at 0 HP
+REG("Heavy Duty Duct Tape", {
+  order: 5,
+  itemUI: (st, o, i) => {
+    const c = computeFor(st),
+      L = st.items
+        .filter(
+          x =>
+            x !== o &&
+            BYKEY[x.key] &&
+            BYKEY[x.key].s !== "Consumable" &&
+            itemProps(BYKEY[x.key], x).od &&
+            (x.od ?? 1) <= 0
+        )
+        .map(x => [x.id, itemName(x) + " (0 ID)"])
+        .concat(c.parts.filter(p => c.hpOf(p.n) <= 0).map(p => ["part:" + p.n, p.n + " (0 HP)"]));
+    return L.length
+      ? `<label class="inline">Fix ${sel(`items.${i}.fix`, [["", "—"]].concat(L), o.fix || "", 'style="width:auto"')}</label>`
+      : '<span class="tiny muted">nothing at 0</span>';
+  },
+  use: {
+    cost: { AP: 2 },
+    run(st, o) {
+      const f = o.fix || "";
+      if (/^part:/.test(f)) {
+        const p = f.slice(5);
+        if (computeFor(st).hpOf(p) > 0) return false;
+        st.hp[p] = 1;
+        o.fix = "";
+        return p + " back to 1 HP";
+      }
+      const x = st.items.find(y => y.id === f);
+      if (!x || (x.od ?? 1) > 0) {
+        note("Pick something at 0.");
+        return false;
+      }
+      x.od = 1;
+      if (x.broken) delete x.broken;
+      o.fix = "";
+      return itemName(x) + " back to 1 ID";
+    }
+  }
+});
+// Brush (2 AP, on themself or an ally): removes Frizzled; Mana Porosity and Fluffy MR doubled for 20 turns; brushing Animal Ears and
+// Tails brings their Sensitivity Rolls
+REG("Brush", {
+  order: 5,
+  itemUI: (st, o, i) => targetPick(st, o, i),
+  use: {
+    cost: { AP: 2 },
+    run(st, o) {
+      const t = useTarget(st, o),
+        out = [];
+      const fz = fxNamed(t, "Frizzled");
+      if (fz) {
+        fxEnd(t, fz, "Brush");
+        out.push("Frizzled removed");
+      }
+      // Mana Porosity (Hair MR) and Fluffy (Prehensile Tail, MR): their MR added again for 20 turns
+      const tc = computeFor(t),
+        mods = {};
+      ["MR", "HAIRMR"].forEach(k => {
+        const v = (tc.g(k).list || [])
+          .filter(c => c.op === "+" && /Mana Porosity|Fluffy/.test(c.src || ""))
+          .reduce((a, c) => a + (+c.v || 0), 0);
+        if (v) mods[k] = v;
+      });
+      if (Object.keys(mods).length) {
+        addEffect(t, {
+          name: "Brushed",
+          src: tabName(st),
+          unique: 1,
+          turns: 20,
+          mods,
+          note: "Mana Porosity / Fluffy MR doubled"
+        });
+        out.push("Mana Porosity / Fluffy MR doubled for 20 turns");
+      }
+      const Z = lewdZonesOf(t).map(([k]) => k);
+      if (Z.includes("EARS")) out.push(sensAs(t, "EARS", 0, "Brush"));
+      if (Z.includes("TAIL")) out.push(sensAs(t, "TAIL", 0, "Brush"));
+      return (
+        "Brush" + (t !== st ? " (" + tabName(t) + ")" : "") + ": " + (out.length ? out.join(" · ") : "nothing to fix")
+      );
+    }
+  }
+});
+// Yoni Egg: inserted (equipped) in the Pussy, MR doubled; dropped on an Orgasm or Ejaculation while the Pussy is Exposed
+REG("Yoni Egg", {
+  order: 5,
+  mods(st, o) {
+    if (o.eq && !o.dropped && /Pussy|Both/.test(st.id.genitals || "")) return [["MR*", 2, "Yoni Egg"]];
+  },
+  sensResult(st, o, total) {
+    if (!o.eq || o.dropped || total < 56 || zoneCovered(st, "P")) return;
+    o.eq = false;
+    o.dropped = true;
+    return "Yoni Egg dropped (Orgasm with the Pussy Exposed)";
+  }
+});
+// Onaholes (held, Initiated By Violate; Using on the roll panel): the model chosen on the item changes the Violate it makes
+const ONA_MODELS = {
+  "Pussy Onahole": ["Tight", "Adjustable Suckage", "Pleasure Bumps", "Soft"],
+  "Mouth Onahole": ["Living Tongue", "Super Suckage", "Warm", "Lubricated"],
+  "Ass Onahole": ["Extra Thick", "Fuckable Cheeks", "Gripping", "Irresistibly Tight"]
+};
+const onaRec = n => ({
+  order: 5,
+  itemUI: (st, o, i) =>
+    `<label class="inline">Model ${sel(
+      `items.${i}.model`,
+      ONA_MODELS[n].map(m => [m, m]),
+      o.model || ONA_MODELS[n][0],
+      'style="width:auto"'
+    )}</label>`,
+  sync(st, o) {
+    if (n === "Ass Onahole") o.odMax = (o.model || ONA_MODELS[n][0]) === "Extra Thick" ? 30 : undefined;
+  },
+  send(st, o, P) {
+    if (!(P.pe && P.pe.id === o.id && P.type === "VIO")) return;
+    const m = o.model || ONA_MODELS[n][0];
+    if (m === "Tight") P.sensBonus = (P.sensBonus | 0) + 10;
+    else if (m === "Pleasure Bumps" || m === "Warm" || m === "Gripping") P.ppX = (P.ppX || 1) * 2;
+    else if (m === "Soft") {
+      P.manaX = 2;
+      P.noSexDmg = 1;
+    } else if (m === "Living Tongue") P.doubleSens = 1;
+    else if (m === "Super Suckage") P.noRefr = 1;
+    P.label += " (" + m + ")";
+  }
+});
+Object.keys(ONA_MODELS).forEach(n => REG(n, onaRec(n)));
 REG("Suction Cups", {
   order: 5,
   itemUI: (st, o, i) => `<span class="tiny muted">${o.attached ? "attached" : "detached"}</span>`,

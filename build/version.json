@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.81.0",
+  "version": "0.7.82.0",
   "changelog": [
+    {
+      "v": "0.7.82.0",
+      "date": "2026-11-23",
+      "notes": [
+        "Autosuggestion, Grapple: binds made that turn can't be escaped until the grappler's next turn",
+        "Built from existing mechanisms: Heal, Hyperspace Cube, Photoacoustic Microphone, O.R.A.L., Dryer, Mimikaki, Heavy Duty Duct Tape, Brush, Yoni Egg, Sewing Kit, Crazy Glue, Machinist's Hammer, Universal Screwdriver, Pussy / Mouth / Ass Onahole models, Forbearance"
+      ]
+    },
     {
       "v": "0.7.81.0",
       "date": "2026-11-23",

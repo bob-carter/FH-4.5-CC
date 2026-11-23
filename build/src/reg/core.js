@@ -785,6 +785,12 @@ function wornList(st) {
       R = e && REGS[e.n];
     if (R) out.push([r, R, (r.by && tabOf(r.by)) || null]);
   }
+  // a worn Item of their own with worn rules (not Pacification Equipment, which is worn only when placed): O.R.A.L.
+  for (const o of st.items || []) {
+    const e = BYKEY[o.key],
+      R = e && REGS[e.n];
+    if (R && R.worn && o.eq && !o.dropped && e.g !== "Pacification Equipment" && peMeta(e).wear) out.push([o, R, null]);
+  }
   return out;
 }
 // a worn rule (record `worn: {noOral: 1}` or worn(piece) → {…}): the first worn piece that sets it

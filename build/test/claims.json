@@ -11655,12 +11655,12 @@
    "why": "Brush: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
   "Items|Brush|It's not just good at fixing messy Hair. Brushing can help improve the MR of Mana Porosity and Fluff": {
-   "s": "text",
-   "why": "Brush: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "built",
+   "where": "entry Brush (its registry record, 2026-11-23)"
   },
   "Items|Brush|Just make sure to be gentle when brushing Animal Ears, Tails, and Fur. Brushing them will cause the ": {
-   "s": "text",
-   "why": "Brush: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "built",
+   "where": "entry Brush (its registry record, 2026-11-23)"
   },
   "Items|Comb|Active | Weight: Light | Held | OD: 4/4 | Cost: 2 AP": {
    "s": "built",
@@ -11715,8 +11715,8 @@
    "why": "Mimikaki: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
   "Items|Mimikaki|Characters with Animal Ears will make an Ear Sensitivity Roll instead of Non-Erotic.": {
-   "s": "text",
-   "why": "Mimikaki: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "built",
+   "where": "entry Mimikaki (its registry record, 2026-11-23)"
   },
   "Items|Fragrant Mixture|Active | Weight: Light | Held | OD: 1/1 | Cost: 2 AP": {
    "s": "built",
@@ -12167,8 +12167,8 @@
    "where": "Sewing Kit: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Sewing Kit|Don't accidentally poke your finger. It can be used on All Clothing except for Environmental Suits, ": {
-   "s": "text",
-   "why": "Sewing Kit: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "built",
+   "where": "entry Sewing Kit (its registry record, 2026-11-23)"
   },
   "Items|Heavy Duty Duct Tape|Active | Weight: Light | Held | OD: 15/15 | Cost: 2 AP": {
    "s": "built",
@@ -12183,12 +12183,12 @@
    "where": "Universal Screwdriver: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Universal Screwdriver|Comes with a variety of interchangeable bits. It can be used on Cybernetics, Metallic Frame Characte": {
-   "s": "text",
-   "why": "Universal Screwdriver: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "built",
+   "where": "entry Universal Screwdriver (its registry record, 2026-11-23)"
   },
   "Items|Universal Screwdriver|For those who love creating mischief, it can help make Devious Traps extra sturdy, Doubling their HP": {
-   "s": "text",
-   "why": "Universal Screwdriver: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Universal Screwdriver: doubling / dismantling a Devious Trap's HP (traps have no HP on the sheet)"
   },
   "Items|Crazy Glue|Active | Weight: Light | Held | OD: 5/5 | Cost: 1 AP": {
    "s": "built",
@@ -12203,8 +12203,8 @@
    "where": "Machinist’s Hammer: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Machinist’s Hammer|A versatile tool used for metalworking and numerous engineering applications. Using this can help wi": {
-   "s": "text",
-   "why": "Machinist’s Hammer: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "built",
+   "where": "entry Machinist’s Hammer (its registry record, 2026-11-23)"
   },
   "Items|Magic Marker|Active | Weight: Light | Held | OD: 1/1": {
    "s": "built",
@@ -12855,8 +12855,8 @@
    "why": "Yoni Egg: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
   "Items|Yoni Egg|Having an Orgasm (Any Roll 56 Or Higher) or Ejaculation will force the Character to Drop their Yoni ": {
-   "s": "text",
-   "why": "Yoni Egg: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "built",
+   "where": "entry Yoni Egg (its registry record, 2026-11-23)"
   },
   "Items|Grimoire|Active | Weight: Varies | Held | OD: Varies | Cost: 1 AP To Cast Spell": {
    "s": "built",
@@ -14539,32 +14539,32 @@
    "why": "Photoacoustic Microphone: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
   "Items|Photoacoustic Microphone|- Sticks & Stones": {
-   "s": "text",
-   "why": "Photoacoustic Microphone: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "built",
+   "where": "entry Photoacoustic Microphone (its registry record, 2026-11-23)"
   },
   "Items|Photoacoustic Microphone|- High-Pitched Shriek": {
-   "s": "text",
-   "why": "Photoacoustic Microphone: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "built",
+   "where": "entry Photoacoustic Microphone (its registry record, 2026-11-23)"
   },
   "Items|Photoacoustic Microphone|- Draconic Spirit: Debilitating Roar": {
-   "s": "text",
-   "why": "Photoacoustic Microphone: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Photoacoustic Microphone: only the special rolls (Sticks & Stones, High-Pitched Shriek) reach Far / Distant; this one is an ability or a command, not extended"
   },
   "Items|Photoacoustic Microphone|- Ronove: Dictate": {
-   "s": "text",
-   "why": "Photoacoustic Microphone: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Photoacoustic Microphone: only the special rolls (Sticks & Stones, High-Pitched Shriek) reach Far / Distant; this one is an ability or a command, not extended"
   },
   "Items|Photoacoustic Microphone|- Command": {
-   "s": "text",
-   "why": "Photoacoustic Microphone: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Photoacoustic Microphone: only the special rolls (Sticks & Stones, High-Pitched Shriek) reach Far / Distant; this one is an ability or a command, not extended"
   },
   "Items|Photoacoustic Microphone|- Task": {
-   "s": "text",
-   "why": "Photoacoustic Microphone: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Photoacoustic Microphone: only the special rolls (Sticks & Stones, High-Pitched Shriek) reach Far / Distant; this one is an ability or a command, not extended"
   },
   "Items|Photoacoustic Microphone|- Triggered": {
-   "s": "text",
-   "why": "Photoacoustic Microphone: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "Photoacoustic Microphone: only the special rolls (Sticks & Stones, High-Pitched Shriek) reach Far / Distant; this one is an ability or a command, not extended"
   },
   "Items|Hyperspace Cube|Active | Weight: Light | Held | OD: 10/10 | Cost: 1 AP": {
    "s": "built",
@@ -14575,12 +14575,12 @@
    "why": "Hyperspace Cube: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
   "Items|Hyperspace Cube|If Destroyed, All Items inside the Cube will become trapped and inaccessible until repaired.": {
-   "s": "text",
-   "why": "Hyperspace Cube: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "built",
+   "where": "entry Hyperspace Cube (its registry record, 2026-11-23)"
   },
   "Items|Hyperspace Cube|The Number of Items that can be stored is infinite. However, only One Item can be stored or retrieve": {
-   "s": "text",
-   "why": "Hyperspace Cube: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "built",
+   "where": "entry Hyperspace Cube (its registry record, 2026-11-23)"
   },
   "Items|EMP Ray|Active | Weight: Heavy | Held | OD: 1/1 | Cost: 1 AP": {
    "s": "built",
@@ -14771,32 +14771,32 @@
    "why": "O.R.A.L. (Oxygen Recycler Artificial Lung): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
   "Items|O.R.A.L. (Oxygen Recycler Artificial Lung)|- Lightheaded": {
-   "s": "text",
-   "why": "O.R.A.L. (Oxygen Recycler Artificial Lung): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "built",
+   "where": "entry O.R.A.L.: immune list"
   },
   "Items|O.R.A.L. (Oxygen Recycler Artificial Lung)|- Airhead": {
-   "s": "text",
-   "why": "O.R.A.L. (Oxygen Recycler Artificial Lung): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "built",
+   "where": "entry O.R.A.L.: immune list"
   },
   "Items|O.R.A.L. (Oxygen Recycler Artificial Lung)|- On Your Knees For Your Queen": {
-   "s": "text",
-   "why": "O.R.A.L. (Oxygen Recycler Artificial Lung): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "built",
+   "where": "entry O.R.A.L.: immune list"
   },
   "Items|O.R.A.L. (Oxygen Recycler Artificial Lung)|- On Your Knees For Your King": {
-   "s": "text",
-   "why": "O.R.A.L. (Oxygen Recycler Artificial Lung): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "built",
+   "where": "entry O.R.A.L.: immune list"
   },
   "Items|O.R.A.L. (Oxygen Recycler Artificial Lung)|- Focalor: Drowning Effect Only": {
-   "s": "text",
-   "why": "O.R.A.L. (Oxygen Recycler Artificial Lung): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "gap",
+   "why": "O.R.A.L.: Focalor's Drowning Effect isn't a separate effect on the sheet, so its immunity can't apply"
   },
   "Items|O.R.A.L. (Oxygen Recycler Artificial Lung)|- Aphrodisiac Breath": {
-   "s": "text",
-   "why": "O.R.A.L. (Oxygen Recycler Artificial Lung): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "built",
+   "where": "entry O.R.A.L.: immune list"
   },
   "Items|O.R.A.L. (Oxygen Recycler Artificial Lung)|- Pheromone Attraction": {
-   "s": "text",
-   "why": "O.R.A.L. (Oxygen Recycler Artificial Lung): a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
+   "s": "built",
+   "where": "entry O.R.A.L.: immune list"
   },
   "Items|O.R.A.L. (Oxygen Recycler Artificial Lung)|M.A.T.E.D. (Mass Atomization Temporal Euclid Device)": {
    "s": "text",
@@ -15844,7 +15844,7 @@
   },
   "Items|Pussy Onahole|An Artificial Pussy designed to pleasure Cocks and Tentacles made of thermoplastic elastomers that g": {
    "s": "gap",
-   "why": "Pussy Onahole: no behaviour (Not automated after Item plan phase 2: The model options (Sensitivity bonus, Ejaculation threshold, PP, Mana loss).)"
+   "why": "Pussy Onahole: the model options that map to existing roll effects are built (+10 Sensitivity, PP doubled, Mana loss doubled for no Sensitivity Damage, two Sensitivity Rolls, no Ejaculation cooldown); Adjustable Suckage, Lubricated, Extra Thick, Fuckable Cheeks and Irresistibly Tight are not (the partial table)"
   },
   "Items|Choose Only One Option Per Onahole|Tight | +10 to Opponent Sensitivity Roll.": {
    "s": "gap",
@@ -15868,7 +15868,7 @@
   },
   "Items|Mouth Onahole|An Artificial Mouth designed to pleasure Cocks and Tentacles made to feel like one is receiving a bl": {
    "s": "gap",
-   "why": "Mouth Onahole: no behaviour (Not automated after Item plan phase 2: The model options (two Sensitivity Rolls, cooldown, PP, two stages).)"
+   "why": "Mouth Onahole: the model options that map to existing roll effects are built (+10 Sensitivity, PP doubled, Mana loss doubled for no Sensitivity Damage, two Sensitivity Rolls, no Ejaculation cooldown); Adjustable Suckage, Lubricated, Extra Thick, Fuckable Cheeks and Irresistibly Tight are not (the partial table)"
   },
   "Items|Choose Only One Option Per Onahole|Living Tongue | Opponent forced to make Two Sensitivity Rolls.": {
    "s": "gap",
@@ -15892,7 +15892,7 @@
   },
   "Items|Ass Onahole|An Artificial Ass designed to pleasure Cocks and Tentacles made with squishy cheeks to grab. Comes i": {
    "s": "gap",
-   "why": "Ass Onahole: no behaviour (Not automated after Item plan phase 2: The model options (HP 30, Lewd initiation, PP, no delaying).)"
+   "why": "Ass Onahole: the model options that map to existing roll effects are built (+10 Sensitivity, PP doubled, Mana loss doubled for no Sensitivity Damage, two Sensitivity Rolls, no Ejaculation cooldown); Adjustable Suckage, Lubricated, Extra Thick, Fuckable Cheeks and Irresistibly Tight are not (the partial table)"
   },
   "Items|Choose Only One Option Per Onahole|Extra Thick | Item HP Increased to 30.": {
    "s": "gap",
@@ -39810,32 +39810,32 @@
    "where": "entry Life Devour (its data / registry record)"
   },
   "Magic|Heal|Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any": {
-   "s": "gap",
-   "why": "Heal: named in shared code only, no rule behind it"
+   "s": "built",
+   "where": "entry Heal (its registry record, 2026-11-23)"
   },
   "Magic|Heal|A Character can restore the HP of either themself or an Ally as long as their Main Body has at least": {
-   "s": "gap",
-   "why": "Heal: named in shared code only, no rule behind it"
+   "s": "built",
+   "where": "entry Heal (its registry record, 2026-11-23)"
   },
   "Magic|Heal|Minor | 20% of Max Total HP": {
-   "s": "gap",
-   "why": "Heal: named in shared code only, no rule behind it"
+   "s": "built",
+   "where": "entry Heal (its registry record, 2026-11-23)"
   },
   "Magic|Heal|Moderate | 40% of Max Total HP": {
-   "s": "gap",
-   "why": "Heal: named in shared code only, no rule behind it"
+   "s": "built",
+   "where": "entry Heal (its registry record, 2026-11-23)"
   },
   "Magic|Heal|Major | 60% of Max Total HP": {
-   "s": "gap",
-   "why": "Heal: named in shared code only, no rule behind it"
+   "s": "built",
+   "where": "entry Heal (its registry record, 2026-11-23)"
   },
   "Magic|Heal|Monumental | 80% of Max Total HP": {
-   "s": "gap",
-   "why": "Heal: named in shared code only, no rule behind it"
+   "s": "built",
+   "where": "entry Heal (its registry record, 2026-11-23)"
   },
   "Magic|Heal|Magnificent | 100% of Max Total HP": {
-   "s": "gap",
-   "why": "Heal: named in shared code only, no rule behind it"
+   "s": "built",
+   "where": "entry Heal (its registry record, 2026-11-23)"
   },
   "Magic|Heal|Each Cast of Heal will Remove One Physical Status Effect. Can be used offensively against Undead Opp": {
    "s": "gap",

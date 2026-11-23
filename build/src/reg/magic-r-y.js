@@ -232,6 +232,46 @@ function sendAtUndead(t, name, extra) {
   );
   return name + " sent at " + tabName(t) + " as an Attack Roll (" + r.total + "): Resistance or Struggle to Challenge";
 }
+// Heal: HP Restored (Rounded Down) by Tier, % of the target's Max Total HP; one Physical Status Effect removed. The HP goes to the
+// Main Body first, the rest to the other damaged body parts in order (the rule lets them distribute it). Main Body at 0: no effect.
+// Against an Undead opponent: an Attack Roll (Resistance / Struggle); landed, that much damage to the Main Body and that much PP
+const HEAL_PCT = { Minor: 20, Moderate: 40, Major: 60, Monumental: 80, Magnificent: 100 };
+REG("Heal", {
+  spellMulti: 1,
+  spellLand(p) {
+    const c = computeFor(ST),
+      d = p.healAmt | 0;
+    ST.hp["Main Body"] = Math.max(0, c.hpOf("Main Body") - d);
+    ST.cur.pp = Math.min(c.ppMax, (ST.cur.pp | 0) + d);
+    return "Heal on the Undead " + tabName(ST) + ": " + d + " damage to the Main Body, +" + d + " PP";
+  },
+  spell: (t, tier) => {
+    const tC = computeFor(t),
+      amt = fl(((tC.totalHPmax | 0) * (HEAL_PCT[tier] || 20)) / 100);
+    if (undeadFoe(t)) return sendAtUndead(t, "Heal", { healAmt: amt });
+    if (tC.hpOf("Main Body") < 1) return tabName(t) + ": no effect (Main Body at 0 HP)";
+    if (fxFlag(t, "noHeal")) return tabName(t) + ": can't be healed";
+    let left = fl(amt * blessedF(t, "Loved Existence"));
+    const got = [];
+    ["Main Body"].concat(tC.parts.map(p => p.n).filter(n => n !== "Main Body")).forEach(n => {
+      const room = Math.max(0, tC.maxOf(n) - tC.hpOf(n)),
+        a = Math.min(room, left);
+      if (a > 0) {
+        t.hp[n] = tC.hpOf(n) + a;
+        left -= a;
+        got.push(n + " +" + a);
+      }
+    });
+    const s = t.status.find(z => (STATUS[z.name] || {}).t === "Physical");
+    if (s) t.status = t.status.filter(z => z !== s);
+    return (
+      tabName(t) +
+      " healed: " +
+      (got.length ? got.join(", ") : "already at full HP") +
+      (s ? " · " + s.name + " removed" : "")
+    );
+  }
+});
 REG("Revive", {
   // against an Undead opponent: an Attack Roll; landed, they are Defeated outright
   spellLand(p) {

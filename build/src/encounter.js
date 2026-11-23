@@ -1133,6 +1133,11 @@ function buildPayload(info, type, t, multi, tC) {
     P.label += " (Autosuggestion: Double Pleasure)";
   }
   if (type === "CUR" && autoSugNow("CUR")) P.noDef = (P.noDef || []).concat("RES");
+  // Grapple: its binds can't be escaped until the grappler's next turn (user ruling 2026-11-23)
+  if (type === "GRA" && autoSugNow("GRA")) {
+    P.noEsc = ST.cur.turn;
+    P.label += " (Autosuggestion: no Escape until " + tabName(ST) + "'s next turn)";
+  }
   if (type === "VIO" && autoSugNow("VIO")) P.noDef = (P.noDef || []).concat("STR"); // Combined Actions (Offensive Roll Limit): applied when it lands // Focused Release's roll bonus also goes to the Sensitivity Roll
   if (R.trick && regRule(ST, "trickShot")) {
     P.under = 1;
@@ -1293,6 +1298,9 @@ function sensLand(p) {
     ST.cur.manaX = (ST.cur.manaX ?? 1) * p.sexDmgX;
   }
   if (p.sensCut) ST.cur.sensCut = p.sensCut;
+  if (p.manaX) ST.cur.manaX = (ST.cur.manaX ?? 1) * p.manaX; // Soft Onahole: Mana loss doubled
+  if (p.noSexDmg) ST.cur.sexDmgX = 0; // … for no Sensitivity Damage
+  if (p.noRefr) ST.ejac.refractory = 0; // Super Suckage: no Ejaculation cooldown
   if (p.bloom) ST.cur.bloomX = 1;
   if (p.barPen) ST.cur.barPenX = 1;
   if (p.milker) {
@@ -1850,6 +1858,7 @@ const ENC_ACT = {
       ST.boundBy = ST.boundBy || {};
       ST.boundBy[p.part] = { by: p.fromId, name: p.from };
       ST.boundBy[p.part].with = p.using || "";
+      if (p.noEsc != null) ST.boundBy[p.part].noEsc = p.noEsc;
       msg =
         p.part +
         " Bound (strength " +

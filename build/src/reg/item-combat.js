@@ -31,6 +31,29 @@ const megaphoneOn = st =>
   st.items.some(
     o => o.eq && !o.dropped && BYKEY[o.key] && BYKEY[o.key].n === "Megaphone"
   ); /* Debilitating Roar (an ability) reads it */
+const MICROPHONE = ["Sticks & Stones", "High-Pitched Shriek"];
+REG("Photoacoustic Microphone", {
+  order: 20,
+  orders: { targets: 20.06 },
+  targets(st, o, L) {
+    const sr = curSR();
+    if (!(o.eq && !o.dropped && sr && MICROPHONE.includes(sr.name) && sr.aoe)) return;
+    return TABS.filter(t => t !== st && (sr.aoe === "near" || !isAlly(t, st)));
+  }
+});
+// O.R.A.L.: Prevents Oral Penetration (a gag's noOral) and its immunities
+REG("O.R.A.L. (Oxygen Recycler Artificial Lung)", {
+  order: 5,
+  worn: { noOral: 1 },
+  immune: [
+    "Lightheaded",
+    "Airhead",
+    "On Your Knees For Your Queen",
+    "On Your Knees For Your King",
+    "Aphrodisiac Breath",
+    "Pheromone Attraction"
+  ]
+});
 REG("Megaphone", {
   order: 20,
   orders: { targets: 20.05 },

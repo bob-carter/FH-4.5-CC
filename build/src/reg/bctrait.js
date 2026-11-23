@@ -926,6 +926,69 @@ REG("Glutton", {
     }
   }
 });
+REG("Forbearance", {
+  order: 40,
+  // EP awarded: every 1000 earned adds a free grant (o.v)
+  epGain(st, o, n) {
+    const was = o.epEarned | 0;
+    o.epEarned = was + Math.max(0, n | 0);
+    const k = Math.floor(o.epEarned / 1000) - Math.floor(was / 1000);
+    if (k > 0) {
+      o.v = (o.v | 0) + k;
+      (st.log = st.log || []).unshift({
+        title: "Forbearance",
+        body: k + " free Chaste Blessing(s) to grant (Strength 50, no EP increase)",
+        turn: st.cur.turn,
+        t: Date.now()
+      });
+    }
+    return n;
+  },
+  ability: {
+    name: "Grant a Chaste Blessing (Forbearance)",
+    ok: () => {
+      const o = recOf(ST, "Forbearance");
+      return o && (o.v | 0) > 0 ? "" : "No free grant: one comes with every 1000 EP earned";
+    },
+    ui: () =>
+      sel(
+        "",
+        E.filter(e => e.b === "Blessing" && e.g === "Chaste Blessing").map(e => [e.key, e.n]),
+        "",
+        'class="abil-in" data-in="k" style="width:auto"'
+      ) +
+      sel(
+        "",
+        [[TAB_ID(ST), tabName(ST) + " (themself)"]].concat(
+          TABS.filter(t => t !== ST && isAlly(t, ST)).map(t => [TAB_ID(t), tabName(t)])
+        ),
+        "",
+        'class="abil-in" data-in="t" style="width:auto"'
+      ),
+    use: i => {
+      const o = recOf(ST, "Forbearance"),
+        e = BYKEY[i.k],
+        t = tabOf(i.t) || ST;
+      if (!o || !e || (o.v | 0) < 1) return false;
+      o.v--;
+      t.bc.push({
+        id: uid(),
+        key: e.key,
+        str: 50,
+        temp: 50,
+        s: {},
+        loc: "Stomach",
+        tier: 0,
+        c: {},
+        k: {},
+        v: e.v ? e.v[1] : 0,
+        by: t === ST ? "self" : TAB_ID(ST),
+        epFree: 1
+      });
+      return e.n + " granted to " + tabName(t) + " (Strength 50, no EP increase)";
+    }
+  }
+});
 REG("Godly", {
   order: 5,
   orders: { trueImmune: 5.01 },

@@ -374,6 +374,16 @@ function doCombatRoll() {
     return;
   }
   if ((type === "ESC" || (type === "RES" && R._escRes)) && !R._peEsc && R.part && ST.bound[R.part]) {
+    const bb = (ST.boundBy || {})[R.part],
+      gb = bb && bb.noEsc != null && tabOf(bb.by);
+    if (gb && gb.cur.turn === bb.noEsc) {
+      log(
+        "✕ Escape",
+        R.part + " was Grappled under " + tabName(gb) + "'s Autosuggestion: no Escape until their next turn"
+      );
+      commit();
+      return;
+    }
     const pm = peMultiEscape(ST, R.part);
     if (pm) {
       log(

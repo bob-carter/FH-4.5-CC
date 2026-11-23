@@ -15037,5 +15037,163 @@
    "b": "Items",
    "q": "Can Damage Clothing and force the Opponent to make a Sensitivity Roll with a -20 Modifier. Sensitivity Roll is ignored if Attack is against an Armor Piece."
   }
+ ],
+ "s82.autosugGra": [
+  {
+   "b": "Curses",
+   "q": "Grapple | All Grapple Rolls can ignore Escape Rolls."
+  },
+  {
+   "r": "Binds made under Autosuggestion (Grapple) that turn can't be escaped until the grappler's next turn.",
+   "d": "2026-11-23"
+  }
+ ],
+ "new.heal": [
+  {
+   "b": "Magic",
+   "q": "Each Cast of Heal will Remove One Physical Status Effect."
+  },
+  {
+   "b": "Magic",
+   "q": "HP Restored = Damage Dealt And PP Gained To Undead"
+  }
+ ],
+ "new.cube": [
+  {
+   "b": "Items",
+   "q": "While inside the Hyperspace Cube, the Weight of the Item will not affect the Character nor can be Targeted."
+  }
+ ],
+ "new.dryer": [
+  {
+   "b": "Items",
+   "q": "For when you need to dry off in a hurry. Removes Wet from Character."
+  }
+ ],
+ "new.mimikaki": [
+  {
+   "b": "Items",
+   "q": "Each use will cause the Character to make an Non-Erotic Sensitivity Roll and receive a -10 Resistance Roll Penalty."
+  }
+ ],
+ "new.ductTape": [
+  {
+   "b": "Items",
+   "q": "Can be used during Battle to Restore 1 ID to an Item if they have been reduced to Zero ID."
+  }
+ ],
+ "new.brush": [
+  {
+   "b": "Items",
+   "q": "Brushing after use of Frizzled can Remove its Penalty"
+  }
+ ],
+ "new.yoni": [
+  {
+   "b": "Items",
+   "q": "Double the MR of those who have Inserted it inside their Pussy."
+  }
+ ],
+ "new.oral": [
+  {
+   "b": "Items",
+   "q": "Prevents Oral Penetration and makes the Wearer Immune to the following:"
+  }
+ ],
+ "new.microphone": [
+  {
+   "b": "Items",
+   "q": "Can extend the distance of the following to affect Far and Distant Characters."
+  },
+  {
+   "b": "Items",
+   "q": "Can extend the distance of the following to affect Far and Distant Characters. - Sticks & Stones - High-Pitched Shriek"
+  }
+ ],
+ "new.glue": [
+  {
+   "b": "Items",
+   "q": "Crazy sticky! It can be used on Accessories, Ordinary, Pacification Equipment, and Something to keep everything in place. Mana Cost for Restoring ID is Halved (Rounded down)."
+  }
+ ],
+ "new.onahole": [
+  {
+   "b": "Items",
+   "q": "Tight | +10 to Opponent Sensitivity Roll."
+  }
+ ],
+ "new.forbearance": [
+  {
+   "b": "Curses",
+   "q": "They can grant One Chaste Blessing with a 50 Blessing Strength without the Increased EP Level Up Cost whenever they earn 1000 EP."
+  }
+ ],
+ "new.healTiers": [
+  {
+   "b": "Magic",
+   "q": "A Character can restore the HP of either themself or an Ally as long as their Main Body has at least 1 HP. Characters can distribute the HP gained however they want."
+  },
+  {
+   "b": "Magic",
+   "q": "Minor | 20% of Max Total HP … Moderate | 40% of Max Total HP … Major | 60% of Max Total HP … Monumental | 80% of Max Total HP … Magnificent | 100% of Max Total HP"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any … A Character can restore the HP"
+  }
+ ],
+ "new.cubeMore": [
+  {
+   "b": "Items",
+   "q": "If Destroyed, All Items inside the Cube will become trapped and inaccessible until repaired."
+  },
+  {
+   "b": "Items",
+   "q": "The Number of Items that can be stored is infinite. However, only One Item can be stored or retrieved per AP."
+  }
+ ],
+ "new.mimiEars": [
+  {
+   "b": "Items",
+   "q": "Characters with Animal Ears will make an Ear Sensitivity Roll instead of Non-Erotic."
+  }
+ ],
+ "new.brushMore": [
+  {
+   "b": "Items",
+   "q": "Brushing can help improve the MR of Mana Porosity and Fluffy, Doubling their Effects for 20 Turns."
+  },
+  {
+   "b": "Items",
+   "q": "Just make sure to be gentle when brushing Animal Ears, Tails, and Fur. Brushing them will cause the Character to make a Sensitivity Roll"
+  }
+ ],
+ "new.yoniDrop": [
+  {
+   "b": "Items",
+   "q": "Having an Orgasm (Any Roll 56 Or Higher) or Ejaculation will force the Character to Drop their Yoni Egg if their Pussy is Exposed."
+  }
+ ],
+ "new.oralList": [
+  {
+   "b": "Items",
+   "q": "- Lightheaded … - Airhead … - On Your Knees For Your Queen … - On Your Knees For Your King … - Aphrodisiac Breath … - Pheromone Attraction"
+  }
+ ],
+ "new.toolsTrait": [
+  {
+   "b": "Items",
+   "q": "A versatile tool used for metalworking and numerous engineering applications. Using this can help with repairs for Environmental Suits, Environmental Helmets, Armor Pieces, and Metal Items."
+  },
+  {
+   "b": "Items",
+   "q": "Comes with a variety of interchangeable bits. It can be used on Cybernetics, Metallic Frame Characters, R.A.P.E, and High Tech Items to repair them in a more effective manner"
+  }
+ ],
+ "new.sewing": [
+  {
+   "b": "Items",
+   "q": "Don’t accidentally poke your finger. It can be used on All Clothing except for Environmental Suits, Environmental Helmets, and Armor Pieces"
+  }
  ]
 }

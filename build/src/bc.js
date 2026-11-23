@@ -440,7 +440,7 @@ function bcRowHTML(i, o, e) {
 // Trait gave it to a character without it: "Double the Increased EP Level Up Cost")
 function blessEP(st) {
   return (st.bc || [])
-    .filter(o => o.by === "self" && BYKEY[o.key] && BYKEY[o.key].b === "Blessing")
+    .filter(o => o.by === "self" && !o.epFree && BYKEY[o.key] && BYKEY[o.key].b === "Blessing")
     .reduce((a, o) => a + fl((o.str | 0) * (regRule(st, "blessEPHalf") ? 0.5 : 1)) * (o.epX || 1), 0);
 }
 // a Blessing Trait taken (or worn: Sanctified Article) without its Blessing gives that Blessing, self-given, its EP increase doubled

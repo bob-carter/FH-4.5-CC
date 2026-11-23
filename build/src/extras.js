@@ -108,7 +108,7 @@ function mjFeed(by, t, n) {
 const AUTOSUG = {
   ATT: "Attacks are Unavoidable",
   LEW: "Lewd Rolls force Double Pleasure",
-  GRA: "Grapple Rolls ignore Escape",
+  GRA: "Grapple Rolls ignore Escape (their binds can't be escaped until your next turn)",
   CUR: "Curse Rolls ignore Resistance",
   VIO: "Violate Rolls ignore Struggle",
   EVA: "Evade everything this turn",
