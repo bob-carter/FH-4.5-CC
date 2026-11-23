@@ -247,6 +247,13 @@
    "lifetime": "saved",
    "cleared": []
   },
+  "cumX": {
+   "lifetime": "scratch",
+   "cleared": [
+    "cumHook"
+   ],
+   "note": "Glutton: the Cum penalties multiplier for the next Ejaculation into the Glutton {t, x}"
+  },
   "detached": {
    "lifetime": "saved",
    "cleared": []

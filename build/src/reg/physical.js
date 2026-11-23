@@ -2462,7 +2462,9 @@ REG("Stance Change", {
         note("Choose a different Stance.");
         return false;
       }
-      const v = clamp(+i.n || 0, 0, 40);
+      // Technical can't give away more Base Physical Damage than they have (before the stance's own sacrifice)
+      const bpd0 = (C.stats.BPD | 0) + ((o.tier | 0) === 2 ? clamp(o.v | 0, 0, 40) : 0);
+      const v = clamp(+i.n || 0, 0, s === 2 ? Math.min(40, Math.max(0, bpd0)) : 40);
       const r = i.r || "ATT";
       if (s === 2 && !["ATT", "GRA", "LEW", "CUR", "VIO"].includes(r)) {
         note("Technical: pick an Offensive Roll.");

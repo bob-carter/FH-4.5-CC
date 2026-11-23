@@ -120,7 +120,7 @@ function bbLevel() {
   }
   h += `<div class="bbfields bbf3"><label>Level ${num("lvl.level", L, "", "min=1")}</label><label>EP ${num("lvl.ep", ST.lvl.ep)}</label><label>EP from blessing others ${num("lvl.surcharge", ST.lvl.surcharge, "", 'title="Tally by hand: each Blessing this character gives another character adds its Strength (Reverence: half). Blessings received from others add nothing."')}</label></div>
    <div class="small muted">Self-given Blessings add ${blessEP(ST)} to the requirement. Traits earned from levels: <b>${C.levelTraits || 0}</b> (every ${2 / (C.flags.tpRate || 1)} levels; the interval doubles after every 5 traits).</div>${gemLvlHTML()}
-   <div class="bbaward"><span class="small">Award EP for defeating</span>${sel(
+   ${ST.id.type !== "Enemy" && regRule(ST, "doubleEP") ? `<div class="small"><span class="chip">Reward Double EP when Defeated</span> whoever defeats them gets twice the EP</div>` : ""}<div class="bbaward"><span class="small">Award EP for defeating</span>${sel(
      "",
      [
        ["10", "Lowly (10)"],
@@ -141,7 +141,7 @@ function bbLevel() {
      ],
      "",
      'id="epPick" style="width:auto"'
-   )}<button class="sm" data-a="awardEP">Award</button></div>`;
+   )}<label class="inline small" title="The defeated character had Special (or another Reward Double EP when Defeated)"><input type="checkbox" id="epX2"> ×2 EP (Special)</label><button class="sm" data-a="awardEP">Award</button></div>`;
   // earlier levels: each level's upgrade and exchange, still editable
   const early = regRule(ST, "earlySacrifice");
   let rows = "";

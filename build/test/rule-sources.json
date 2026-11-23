@@ -14951,5 +14951,91 @@
    "b": "Items",
    "q": "Each individual Explosive can be Imbued with One Pure or Corrupted Elemental."
   }
+ ],
+ "s81.technical": [
+  {
+   "b": "Physical",
+   "q": "Aim for precision. Sacrifice Base Physical Damage for Positive Modifiers on Offensive Rolls. This will not affect WC."
+  }
+ ],
+ "s81.autosugAtt": [
+  {
+   "b": "Curses",
+   "q": "Attack | All Attacks are made Unavoidable for their Current Turn."
+  },
+  {
+   "b": "Curses",
+   "q": "Lewd | All Lewd Rolls force the Opponent to Gain Double Pleasure."
+  },
+  {
+   "b": "Curses",
+   "q": "Curse | All Curse Rolls can ignore Resistance Rolls."
+  },
+  {
+   "b": "Curses",
+   "q": "Violate | All Violate Rolls can ignore Struggle Rolls."
+  }
+ ],
+ "s81.autosugDef": [
+  {
+   "b": "Curses",
+   "q": "Evasion | Allows them to Evade everything for their Current Turn. This includes Traits that are labeled Unavoidable."
+  },
+  {
+   "b": "Curses",
+   "q": "Escape | Allows them to Automatically free themselves from All Grapples for their Current Turn."
+  },
+  {
+   "b": "Curses",
+   "q": "Struggle | Automatically prevents Penetration from advancing any Stages for their Current Turn."
+  },
+  {
+   "b": "Curses",
+   "q": "Resistance | Prevents anything that requires a Resistance Roll from working on them for their Current Turn."
+  },
+  {
+   "b": "Curses",
+   "q": "Mana Barrier | Mana Barrier blocks all Attacks regardless of what they Roll for their Current Turn."
+  }
+ ],
+ "s81.devour": [
+  {
+   "b": "Soul",
+   "q": "Magic Devour | Remove One Physical or Elemental Status Effect per Spell Devoured."
+  }
+ ],
+ "s81.timeShift": [
+  {
+   "b": "Magic",
+   "q": "Immortal | Immune. | Immune."
+  }
+ ],
+ "s81.glutton": [
+  {
+   "b": "Curses",
+   "q": "While this does Double All Cum Penalties"
+  },
+  {
+   "b": "Curses",
+   "q": "Ejaculation will be Disabled for 3 Turns afterwards."
+  }
+ ],
+ "s81.cape": [
+  {
+   "b": "Items",
+   "q": "the Cape itself has -20 Evasion and can be grabbed with a Grapple Roll."
+  }
+ ],
+ "s81.bandages": [
+  {
+   "b": "Items",
+   "q": "Temporarily Negates Bleed on a Body Part as long as the Damage"
+  }
+ ],
+ "s81.bullwhip": [
+  {
+   "b": "Items",
+   "q": "Can Damage Clothing and force the Opponent to make a Sensitivity Roll with a -20 Modifier. Sensitivity Roll is ignored if Attack is against an Armor Piece."
+  }
  ]
 }

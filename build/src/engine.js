@@ -1438,7 +1438,11 @@ function compute(st) {
     R.BPD = F.pdFixed ? 2 : F.weakness || F.apparition ? 0 : sv("BPD", bpdBase);
     R.EPD = F.pdFixed ? 0 : sv("EPD", 0);
     R.SD = g("SD").zero ? 0 : fl(g("SD").add); // ×/÷ on SD scale the whole spell (see spells()), not the flat bonus
-    R.WC = F.apparition ? 0 : sv("WC", fl(R.BPD / 2));
+    // Stance Change, Technical: its Base Physical Damage sacrifice doesn't lower WC
+    const techBPD = (g("BPD").list || [])
+      .filter(c => /^Stance Change · Technical/.test(c.src || ""))
+      .reduce((a, c) => a + (+c.v || 0), 0);
+    R.WC = F.apparition ? 0 : sv("WC", fl((R.BPD - techBPD) / 2));
     R.CORR = g("CORR").add;
     R.HAIRMM = sv("HAIRMM", 0);
     R.HAIRMR = sv("HAIRMR", 0);

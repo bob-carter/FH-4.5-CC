@@ -607,7 +607,11 @@ REG("Leather Bullwhip", {
         sensAs(T, p.zone || "NE", 0, "Leather Bullwhip", 3)
       );
     }
-    if (p.type === "ATT") return "Leather Bullwhip: " + sensAs(T, "NE", -20, "Leather Bullwhip");
+    if (p.type === "ATT") {
+      if (armorTarget(T, p.part || "Main Body", p.armorPart))
+        return "Leather Bullwhip: it struck an Armor Piece, no Sensitivity Roll";
+      return "Leather Bullwhip: " + sensAs(T, "NE", -20, "Leather Bullwhip");
+    }
   }
 });
 

@@ -304,6 +304,7 @@ REG("Footwear", {
 REG("Wristwatch", { immune: ["Stop"] });
 REG("Cape", {
   order: 5,
+  item: { aimEva: -20 },
   manaCost(st, o, v) {
     const ts = curTraitSpell();
     if (ts && /^(Levitation|Flight)$/.test(ts.name) && (!st.roll.vs || st.roll.vs === TAB_ID(st))) return 0;

@@ -1441,11 +1441,6 @@
    "It hits Near opponents only (the rule says All Opponents); Equipped Items; Physical vs Spell by what was sacrificed."
   ],
   [
-   "Glutton",
-   "Forces Ejaculation; the doubled Cum penalties are text.",
-   "Apply the multiplier in the ejaculation result (halved with Demonic)."
-  ],
-  [
    "Egg Laying Tentacle",
    "Eggs laid at Stage 4 / 5, +10 Sensitivity each, the growing penalty each turn (−1 per Egg, max −5 a turn, −50 in all) and the laying at 10 turns.",
    "What the laid Eggs become."
@@ -1576,11 +1571,6 @@
    "Destroyed when the Grapple placing it fails; its OD rising to 30."
   ],
   [
-   "Leather Bullwhip",
-   "Lewd: three Sensitivity Rolls and −10 Offensive / Reactionary; Attack: a −20 Sensitivity Roll; Grapple: bind a Near limb or pull a Far character (the lasso).",
-   "The Armor Piece exception (no Sensitivity Roll against Armor)."
-  ],
-  [
    "Special Key",
    "Locks / unlocks one paired piece you placed (Roll Strength ×2 while locked; locked pieces can't simply be removed).",
    "Pieces must be unlocked before they can be placed."
@@ -1594,11 +1584,6 @@
    "Pills & Injectables",
    "Pill (from next turn, 5 turns, then side effects 5 turns) or Injectable (both now, 3 turns); the effects that are modifiers, flags or Status Effects; Overdosed after Max Total HP ÷ 40 doses and the defeat on another dose; rests reset the count.",
    "Effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects, +1 AP), force-feeding / injecting an Opponent."
-  ],
-  [
-   "Adhesive Bandages",
-   "Worn: ends Bleed when equipped.",
-   "The ≤10 Bleed damage condition; one body part only."
   ],
   [
    "Rolled Gauze",
@@ -1634,11 +1619,6 @@
    "Gloves",
    "Tier toggles; Wool prevents Frigid / Chilled.",
    "Fingerless (no forced drop), Latex (blocking Balls effects)."
-  ],
-  [
-   "Cape",
-   "Evasion disabled while grabbed; Levitation and Flight cost no Mana on themself.",
-   "The Cape's own −20 Evasion when targeted."
   ],
   [
    "Extra Storage",
@@ -1708,7 +1688,7 @@
   [
    "Titanium Carbon Fiber Net",
    "Placing it binds every limb (Bound Roll Strength = its Roll Strength); removing frees them.",
-   "Four simultaneous Escape Rolls; Barrier Burst cost."
+   "The Mana Cost with Barrier Burst (200)."
   ],
   [
    "Silicone Butt Plug",

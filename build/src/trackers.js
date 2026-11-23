@@ -158,18 +158,29 @@ function stackFx(st, name, src, key, v, note) {
 // A Willing Ejaculation also costs the receiver Mana: Outside 25 (avoided with an Evasion Roll), Oral 50, Ass 100, Pussy 200 (semenGuard blocks it)
 const CUM_AT = { Outside: 0, Oral: 1, Ass: 2, Pussy: 3 },
   CUM_MANA = [25, 50, 100, 200];
+// CUM_X: the multiplier on the Cum penalties the current Ejaculation leaves (Glutton: ×2, boosted ½), read by the cumInto records
+let CUM_X = 1;
+const cumX = v => Math.floor(v * CUM_X);
 function cumHook(st, willing) {
   const out = [];
   let inside = 0;
+  const gx = st.cur.cumX;
+  delete st.cur.cumX;
+  if (gx && gx.refr) st.ejac.refrMin = gx.refr; // the refractory set after this Ejaculation is at least this long
   TABS.forEach(t => {
     if (t === st) return;
     Object.entries(t.penBy || {}).forEach(([hole, b]) => {
       if (!b || b.by !== TAB_ID(st)) return;
-      out.push(...regFire("cumInto", st, t, hole).filter(x => typeof x === "string"));
+      CUM_X = gx && gx.t === TAB_ID(t) ? gx.x : 1;
+      try {
+        out.push(...regFire("cumInto", st, t, hole).filter(x => typeof x === "string"));
+      } finally {
+        if (CUM_X !== 1) out.push("Glutton: Cum penalties ×" + CUM_X);
+      }
       if (willing && hole in CUM_AT && (t.pen[hole] | 0) > 0) {
         inside = 1;
         if (!regFirst("semenGuard", t, hole, st) && auto("sensMana")) {
-          const m = Math.min(t.cur.mm | 0, CUM_MANA[CUM_AT[hole]]);
+          const m = Math.min(t.cur.mm | 0, cumX(CUM_MANA[CUM_AT[hole]]));
           t.cur.mm = (t.cur.mm | 0) - m;
           out.push(tabName(t) + " Mana −" + m + " (" + hole + ")");
         }
@@ -178,6 +189,7 @@ function cumHook(st, willing) {
         const b = bcSemen(t, hole, st);
         if (b) out.push(tabName(t) + ": " + b);
       }
+      CUM_X = 1;
     });
   });
   if (willing && !inside) out.push("Outside: whoever it lands on loses " + CUM_MANA[0] + " Mana unless they Evade");

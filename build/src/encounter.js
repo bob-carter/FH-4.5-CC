@@ -61,6 +61,16 @@ function defenseChain(p, tC, tst, all) {
     chain = stg >= 5 ? ["BAR"] : stg > 0 ? ["STR", "BAR"] : ["EVA", "BAR"];
   } else chain = [];
   if (p.def) chain = p.def.slice();
+  // reactions the roll ignores (Autosuggestion: Curse past Resistance, Violate past Struggle)
+  if (p.noDef && p.noDef.length)
+    chain = chain
+      .map(g =>
+        g
+          .split("|")
+          .filter(k => !p.noDef.includes(k))
+          .join("|")
+      )
+      .filter(Boolean);
   if (p.noBar)
     chain = chain
       .map(g =>
@@ -1117,7 +1127,13 @@ function buildPayload(info, type, t, multi, tC) {
   if (info.foc && (type === "LEW" || type === "VIO")) {
     P.sensBonus = (P.sensBonus | 0) + 5 * info.foc;
   }
-  if (info.acts > 1) P.acts = info.acts; // Combined Actions (Offensive Roll Limit): applied when it lands // Focused Release's roll bonus also goes to the Sensitivity Roll
+  if (info.acts > 1) P.acts = info.acts;
+  if (type === "LEW" && autoSugNow("LEW")) {
+    P.ppX = (P.ppX || 1) * 2;
+    P.label += " (Autosuggestion: Double Pleasure)";
+  }
+  if (type === "CUR" && autoSugNow("CUR")) P.noDef = (P.noDef || []).concat("RES");
+  if (type === "VIO" && autoSugNow("VIO")) P.noDef = (P.noDef || []).concat("STR"); // Combined Actions (Offensive Roll Limit): applied when it lands // Focused Release's roll bonus also goes to the Sensitivity Roll
   if (R.trick && regRule(ST, "trickShot")) {
     P.under = 1;
     // Dedicated Warrior (~Survival~): −10 to the attacker's roll (user ruling 2026-11-21)
@@ -1231,6 +1247,7 @@ function sendIncoming(info) {
     }
     if (isSpellRoll() && typeof spellMagnetHit === "function") spellMagnetHit(t, spellTierNow());
     bcSend(P, t);
+    autoSugIn(t, P);
     if (P.immuneLofty || P.blockedBy) {
       immune.push(tabName(t) + (P.blockedBy ? " (" + P.blockedBy + ")" : ""));
       return;
@@ -2053,7 +2070,13 @@ const ENC_ACT = {
       note("Indomitable doesn't dodge: use its reaction (Resistance negates the damage).");
       return;
     }
-    const keep = { type: R.type, part: R.part, vs: R.vs, override: R.override, ovr: R.ovr };
+    const keep = { type: R.type, part: R.part, vs: R.vs, override: R.override, ovr: R.ovr, sit: R.sit };
+    // an item aimed at with its own Evasion modifier (Cape: −20)
+    if (k === "EVA" && p.item) {
+      const it = (ST.items || []).find(x => x.id === p.item.id),
+        ie = it && BYKEY[it.key] && ((REGS[BYKEY[it.key].n] || {}).item || {}).aimEva;
+      if (ie) R.sit = (+R.sit || 0) + ie;
+    }
     R.type = indo ? "RES" : k;
     R.vs = "";
     if (C.parts.some(x => x.n === p.part) && k === "ESC") R.part = p.part;

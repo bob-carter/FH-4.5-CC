@@ -225,10 +225,17 @@ REG("Autosuggestion", {
           : (ST.cur.autoSug = { turn: ST.cur.turn, k: [] });
       a.k.push(i.k);
       (ST.cur.autoSugNext = ST.cur.autoSugNext || []).push(i.k);
+      let freed = "";
+      if (i.k === "ESC") {
+        const L = Object.keys(ST.boundBy || {}).filter(p => ST.bound[p]);
+        L.forEach(p => freeLimb(ST, p));
+        if (L.length) freed = " · freed: " + L.join(", ");
+      }
       return (
         AUTOSUG[i.k] +
         " · next turn: " +
-        (i.k === "SPELL" || i.k === "PHYS" ? "Quarter damage" : (RNAME[i.k] || i.k) + " disabled")
+        (i.k === "SPELL" || i.k === "PHYS" ? "Quarter damage" : (RNAME[i.k] || i.k) + " disabled") +
+        freed
       );
     }
   }
@@ -879,6 +886,16 @@ REG("Glitter Glue", {
   }
 });
 REG("Glutton", {
+  order: 40,
+  // a forced Ejaculation not made by the end of that turn doesn't carry the doubled Cum penalties to a later one
+  always: {
+    turnStart(st) {
+      delete st.cur.cumX;
+    },
+    battleEnd(st) {
+      delete st.cur.cumX;
+    }
+  },
   ability: {
     use: () => {
       const L = Object.values(ST.penBy || {})
@@ -892,7 +909,8 @@ REG("Glutton", {
           dis: ALL_ROLLS,
           note: "Drained dry: no actions for 1 turn"
         });
-        A.ejac.refractory = Math.max(A.ejac.refractory | 0, 3);
+        // read by cumHook on this Ejaculation: the Cum penalties multiplier, and Ejaculation disabled for 3 turns afterwards
+        A.cur.cumX = { t: TAB_ID(ST), x: boosted(ST, "Glutton") ? 0.5 : 2, refr: 3 };
         A.prompts.push({
           id: uid(),
           title: "Glutton",

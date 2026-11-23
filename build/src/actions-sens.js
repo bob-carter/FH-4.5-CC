@@ -495,7 +495,8 @@ const PROMPT_FN = {
     }
     const b = ST.cur.pp;
     ST.cur.pp = Math.max(0, ST.cur.pp - 800);
-    ST.ejac.refractory = refractoryTurns(ST);
+    ST.ejac.refractory = Math.max(refractoryTurns(ST), ST.ejac.refrMin | 0);
+    delete ST.ejac.refrMin;
     ST.ejac.bonus = 0;
     ST.ejac.delays = 0;
     ST.orgasms++;

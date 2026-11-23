@@ -915,9 +915,11 @@ REG("Terra: Pure", {
     }
   }
 });
+const TIMESHIFT_IMMUNE = ["Undead", "Avatar", "Immortal", "Apparition", "Holy", "Demonic"];
 REG("Time Shift", {
   special: {
     spell: 1,
+    immuneWhy: t => TIMESHIFT_IMMUNE.find(n => hasName(t, n)) || "",
     roll: "CUR",
     def: ["RES"],
     replace: 1,
@@ -932,8 +934,7 @@ REG("Time Shift", {
       )}</div>`,
     info: () => ({ dir: ST.roll.shiftDir || "back" }),
     land: p => {
-      if (["Undead", "Avatar", "Immortal", "Apparition", "Holy", "Demonic"].some(n => hasName(ST, n)))
-        return "Immune to Time Shift";
+      if (TIMESHIFT_IMMUNE.some(n => hasName(ST, n))) return "Immune to Time Shift";
       addEffect(ST, {
         name: "Time Shift (" + (p.dir === "fwd" ? "Forwards" : "Backwards") + ")",
         src: p.from,

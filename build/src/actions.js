@@ -1412,7 +1412,7 @@ function doCombatRoll() {
   if (sr && sr.name === "Stalker Tentacle" && regBoost(ST, "stalkerUnavoid")) ST.cur.unavoidNext = 1;
   if (OFFR.includes(key)) {
     dmgTxt += regText(regFire("offensiveRoll", ST, key, sr));
-    if (autoSugNow(key) || fxFlag(ST, "clairvoyant")) ST.cur.unavoidNext = 1;
+    if ((key === "ATT" && autoSugNow("ATT")) || fxFlag(ST, "clairvoyant")) ST.cur.unavoidNext = 1;
     if (ST.cur.autoWin) {
       ST.cur.unavoidNext = 1;
       if ((ST.cur.autoWin | 0) > 1) ST.cur.autoWin--;
@@ -1854,8 +1854,9 @@ function rollImmuneTxt(sr, ts) {
   const nm = sr ? sr.name : ts ? ts.name : "";
   if (!nm) return "";
   const T = rollTargets().filter(t => t !== ST);
-  if (!T.length || !T.every(t => immuneTo(t, nm))) return "";
-  return T.map(t => immuneTxt(t, nm, immuneTo(t, nm))).join(" · ");
+  const why = t => immuneTo(t, nm) || (sr && typeof sr.immuneWhy === "function" ? sr.immuneWhy(t) : "");
+  if (!T.length || !T.every(t => why(t))) return "";
+  return T.map(t => immuneTxt(t, nm, why(t))).join(" · ");
 }
 function consumeNext(keys) {
   const before = ST.temps.length;

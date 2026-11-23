@@ -932,7 +932,7 @@ const ACT = {
     commit();
   },
   awardEP() {
-    const n = +$("#epPick").value || 0,
+    const n = (+$("#epPick").value || 0) * ($("#epX2") && $("#epX2").checked ? 2 : 1),
       g = n > 0 ? regReduce("epGain", ST, n) : n;
     ST.lvl.ep = (ST.lvl.ep | 0) + g;
     if (g !== n) log("EP", "+" + g + " (of " + n + ")");

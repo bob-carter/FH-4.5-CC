@@ -5191,8 +5191,8 @@
    "where": "Adhesive Bandages: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Adhesive Bandages|Perfect for types of small boo-boos. Temporarily Negates Bleed on a Body Part as long as the Damage ": {
-   "s": "gap",
-   "why": "Adhesive Bandages: the 10-or-less Bleed damage condition; one body part only (the partial table)"
+   "s": "built",
+   "where": "entry Adhesive Bandages: Bleed of 10 or less on its body part negated"
   },
   "Items|Adhesive Surgical Tape|Passive | Body Adornment | OD: 1/1 | Wearable | Cost: 1 AP": {
    "s": "built",
@@ -11367,8 +11367,8 @@
    "where": "Cape: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Cape|A symbol of freedom. When worn, Levitation and Flight will Cost 0 Mana when Cast on themself. While ": {
-   "s": "gap",
-   "why": "Cape: the Cape's own -20 Evasion when targeted (the partial table)"
+   "s": "built",
+   "where": "entry Cape: 0-Mana Levitation / Flight, −20 Evasion when it is the target, Evasion disabled while Grappled"
   },
   "Items|Cape|Only One Cape can be Equipped to the Main Body at a time.": {
    "s": "built",
@@ -16232,7 +16232,7 @@
   },
   "Items|Titanium Carbon Fiber Net|The Mana Cost with Barrier Burst would be 200.": {
    "s": "gap",
-   "why": "Titanium Carbon Fiber Net: the Barrier Burst cost (and the four simultaneous Escape Rolls) (the partial table)"
+   "why": "Titanium Carbon Fiber Net: the Barrier Burst cost (the partial table)"
   },
   "Items|Paddle|Active | Initiated By Lewd | Weight: Medium | Held | OD 3/3": {
    "s": "built",
@@ -16287,8 +16287,8 @@
    "where": "entry Leather Bullwhip (its data / registry record)"
   },
   "Items|Attack|Can Damage Clothing and force the Opponent to make a Sensitivity Roll with a -20 Modifier. Sensitivi": {
-   "s": "gap",
-   "why": "Leather Bullwhip: Grapple: bind and pull; the Armor Piece exception (the partial table)"
+   "s": "built",
+   "where": "entry Leather Bullwhip: Attack: a Sensitivity Roll at −20, none against an Armor Piece"
   },
   "Items|Lewd|-50 Lewd when used, but if it connects, the Opponent will be forced to make Three Sensitivity Rolls ": {
    "s": "built",
@@ -47746,8 +47746,8 @@
    "where": "Glutton: meta line (requirements and costs read from it)"
   },
   "Curses|Glutton|The Character fully embraces their Curse, allowing them to instantly force Any Cock or Tentacle Pene": {
-   "s": "gap",
-   "why": "Glutton: the doubled Cum penalties are text (the multiplier isn't applied, halved with Demonic) (the partial table)"
+   "s": "built",
+   "where": "entry Glutton: the forced Ejaculation, Cum penalties ×2 (½ boosted) on the Glutton (cumHook CUM_X), Ejaculation disabled 3 turns"
   },
   "Curses|Glutton|Ejaculation will be Disabled for 3 Turns afterwards.": {
    "s": "built",

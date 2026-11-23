@@ -222,6 +222,14 @@ REG("Lust Aura", {
   }
 });
 REG("Magic Devour", {
+  prompts: {
+    devourDrop(n) {
+      const s = ST.status.find(z => z.name === n);
+      if (!s) return;
+      ST.status = ST.status.filter(z => z !== s);
+      log("Magic Devour", n + " removed");
+    }
+  },
   reaction: {
     has: () =>
       hasName(ST, "Magic Devour") &&
@@ -257,10 +265,17 @@ REG("Magic Devour", {
         );
       let x = hp > 0 ? " (+" + hp + " Main Body HP; split it by hand)" : "";
       if (boosted(ST, "Magic Devour")) {
-        const s = ST.status.find(z => ["Physical", "Elemental"].includes((STATUS[z.name] || {}).t));
-        if (s) {
-          ST.status = ST.status.filter(z => z !== s);
-          x = " · " + s.name + " removed";
+        const L = ST.status.filter(z => ["Physical", "Elemental"].includes((STATUS[z.name] || {}).t));
+        if (L.length === 1) {
+          ST.status = ST.status.filter(z => z !== L[0]);
+          x += " · " + L[0].name + " removed";
+        } else if (L.length > 1) {
+          prompt_(
+            "Magic Devour",
+            "Remove one Physical or Elemental Status Effect:",
+            L.map(z => ({ label: z.name, fn: "devourDrop", arg: z.name })).concat([{ label: "None", fn: "none" }])
+          );
+          x += " · pick the Status Effect to remove";
         }
       }
       return { negate: 1, txt: "Spell consumed: +" + mm + " Mana" + gm.to + x };

@@ -107,7 +107,7 @@ function mjFeed(by, t, n) {
 // ---- Autosuggestion: a self-Command this turn, its consequence next turn
 const AUTOSUG = {
   ATT: "Attacks are Unavoidable",
-  LEW: "Lewd Rolls are Unavoidable",
+  LEW: "Lewd Rolls force Double Pleasure",
   GRA: "Grapple Rolls ignore Escape",
   CUR: "Curse Rolls ignore Resistance",
   VIO: "Violate Rolls ignore Struggle",
@@ -119,10 +119,30 @@ const AUTOSUG = {
   SPELL: "Combat Spells deal Triple Damage this turn (Quarter next turn)",
   PHYS: "Physical Attacks deal Triple Damage this turn (Quarter next turn)"
 };
-const autoSugNow = k => {
-  const a = ST.cur.autoSug;
-  return a && a.turn === ST.cur.turn && a.k.includes(k);
+const autoSugNow = k => autoSugOf(ST, k);
+// Autosuggestion choice k is in force for st (their current turn)
+const autoSugOf = (st, k) => {
+  const a = st && st.cur && st.cur.autoSug;
+  return !!(a && a.turn === st.cur.turn && a.k.includes(k));
 };
+// the target's own Autosuggestion against an incoming roll (Evasion, Mana Barrier, Escape, Resistance: not delivered; Struggle: no stage)
+function autoSugIn(t, P) {
+  if (!t || t === ST) return;
+  if (autoSugOf(t, "EVA")) P.blockedBy = "Autosuggestion: evades everything this turn";
+  else if (autoSugOf(t, "BAR") && (P.type === "ATT" || P.type === "SPELL"))
+    P.blockedBy = "Autosuggestion: Mana Barrier blocks every Attack this turn";
+  else if (autoSugOf(t, "ESC") && P.type === "GRA")
+    P.blockedBy = "Autosuggestion: frees themselves from every Grapple this turn";
+  else if (
+    autoSugOf(t, "RES") &&
+    defenseChain(P, computeFor(t), t).some(g => [].concat(g).join("|").split("|").includes("RES"))
+  )
+    P.blockedBy = "Autosuggestion: nothing needing a Resistance Roll works on them this turn";
+  if (autoSugOf(t, "STR") && P.type === "VIO" && !P.blockedBy) {
+    P.noPen = 1;
+    P.label += " (Autosuggestion: penetration can't advance this turn)";
+  }
+}
 
 // ---- Fist Deep: Stage 5 with an Arm gives +30 Violate (Cock / Tentacle) on that hole to the whole team
 function fistDeepBonus(t, hole) {

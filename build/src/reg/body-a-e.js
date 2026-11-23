@@ -80,8 +80,8 @@ REG("Aphrodisiac Cum", {
   orders: { cumInto: 5.01 },
   cumInto(st, o, t, hole) {
     const i = CUM_AT[hole] ?? 0;
-    const pp = [5, 10, 15, 20][i],
-      sb = [2, 4, 6, 8][i];
+    const pp = cumX([5, 10, 15, 20][i]),
+      sb = cumX([2, 4, 6, 8][i]);
     t.cur.pp = Math.min(computeFor(t).ppMax, t.cur.pp + pp);
     addEffect(t, {
       name: "Aphrodisiac Cum",
@@ -409,10 +409,10 @@ REG("Brainwashing Cum", {
       "Brainwashing Cum",
       tabName(st),
       "RES",
-      -[2, 4, 6, 8][i],
+      -cumX([2, 4, 6, 8][i]),
       e => "Resistance " + e.mods.RES + " until " + tabName(st) + " is Defeated or the battle ends"
     );
-    return tabName(t) + " Resistance " + -[2, 4, 6, 8][i];
+    return tabName(t) + " Resistance " + -cumX([2, 4, 6, 8][i]);
   }
 });
 REG("Bumpy Tentacle", {
