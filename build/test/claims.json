@@ -30429,8 +30429,8 @@
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
   "Soul|~Survival~|Gourmet Chef | +1 Turn Duration to Effects for Consumables they cook.": {
-   "s": "built",
-   "where": "entry Dedicated Warrior (its data / registry record)"
+   "s": "gap",
+   "why": "claim sample 2026-11-23: Consumables are a counter only (eating one applies no effects), so Dedicated Warrior's Gourmet Chef +1 Turn Duration has nothing to extend"
   },
   "Soul|~Survival~|Explosive Cook | Can create Explosives during a Short Rest. For Hostile Surroundings or Enemy Territ": {
    "s": "built",

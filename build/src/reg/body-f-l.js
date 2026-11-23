@@ -502,6 +502,11 @@ REG("Shiny Scales", {
 REG("Plushy Plumage", {
   order: 30,
   elemTaken: coatTaken("Plushy Plumage"),
+  // Sky Dancer: +1 AP while Airborne (the tick follows the Airborne status)
+  sync(st, o) {
+    if (!coatHas(st, o, 4)) return;
+    (o.c = o.c || {})["Airborne (+1 AP)"] = st.status.some(s => s.name === "Airborne");
+  },
   // Vibrant: Offensive Rolls against them +10, against their Near allies −10
   targetPen(st, o, v) {
     return coatHas(st, o, 3) ? v + 10 : v;

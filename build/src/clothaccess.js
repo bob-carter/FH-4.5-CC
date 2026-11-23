@@ -273,6 +273,11 @@ const itemNoAim = (st, o) => {
 };
 // an equipped Unique Item (given by an entry; the Gemstone): Item Proficiency moves the penalty by half Max SP (the holder's when
 // proficient, the attacker's on a skill issue)
+// the name of the item the roll is aimed at (roll.vsItem) on target t
+function aimItemName(t) {
+  const x = t && ST.roll.vsItem && itemAimList(t).find(y => y.id === ST.roll.vsItem);
+  return x ? x.label.replace(/ \(\d+\/\d+ OD\).*$/, "").replace(/ · .*$/, "") : "";
+}
 function itemAimList(t) {
   const G = pileOwn(t);
   const L = (t.items || [])

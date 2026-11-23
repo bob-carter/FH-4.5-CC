@@ -363,6 +363,22 @@ function doCombatRoll() {
     commit();
     return;
   }
+  if ((type === "ESC" || (type === "RES" && R._escRes)) && !R._peEsc && R.part && ST.bound[R.part]) {
+    const pm = peMultiEscape(ST, R.part);
+    if (pm) {
+      log(
+        "✕ Escape",
+        R.part +
+          " is held by the " +
+          pm.n +
+          ": escape from it with its own Escape button (" +
+          pm.need +
+          " successful Escapes in one turn)"
+      );
+      commit();
+      return;
+    }
+  }
   if (
     (type === "ESC" || (type === "RES" && R._escRes)) &&
     !R._escAgain &&
@@ -446,6 +462,14 @@ function doCombatRoll() {
           T.map(t => tabName(t) + ": " + coveredTarget(t, key)).join(", ") +
           ")"
       );
+      commit();
+      return;
+    }
+  }
+  {
+    const im = rollImmuneTxt(sr, ts);
+    if (im) {
+      log("✕ " + (sr ? sr.name : ts.name), im + ": not rolled, nothing spent");
       commit();
       return;
     }
@@ -1541,7 +1565,9 @@ function doCombatRoll() {
               ? ZONENAME[R.vsZone] || R.vsZone
               : R.vsAim === "cloth" && canAimCloth() && clothPayload(vsT)
                 ? (k => k.part + " clothing — " + k.name + (k.whole ? ", whole piece" : ""))(clothPayload(vsT))
-                : R.vsPart || "Main Body") +
+                : R.vsAim === "item" && aimItemName(vsT)
+                  ? "item: " + aimItemName(vsT)
+                  : R.vsPart || "Main Body") +
             ")"
           : "",
     dice,
@@ -1813,6 +1839,14 @@ const OFFLIM_ACT = {
     commit();
   }
 };
+// every target of this special / Spell is immune to it by name (their Traits' immunity lists): the reason, else ""
+function rollImmuneTxt(sr, ts) {
+  const nm = sr ? sr.name : ts ? ts.name : "";
+  if (!nm) return "";
+  const T = rollTargets().filter(t => t !== ST);
+  if (!T.length || !T.every(t => immuneTo(t, nm))) return "";
+  return T.map(t => immuneTxt(t, nm, immuneTo(t, nm))).join(" · ");
+}
 function consumeNext(keys) {
   const before = ST.temps.length;
   ST.temps = ST.temps.filter(t => {

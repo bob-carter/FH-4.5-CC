@@ -780,6 +780,18 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
     const rr=(()=>{ const [A,X]=pair(); A.cur.ap=9; h.give(A,"Lip Lock"); const t=opt(A,/Lip Lock/); h.roll(A,X,t,{acts:1,vsZone:"O"}); h.go(A); ACT.offReroll(); return [A.cur.ap,offRollsNow(A),(X.incoming||[]).filter(q=>q.fromId===TAB_ID(A)).length]; })();
     const no=(()=>{ const [A]=pair(); h.give(A,"Harm"); h.give(A,"Slap"); const a=opt(A,/Harm/), b=opt(A,/Slap/); A.roll.type=a; const x=cmbOK(A); A.roll.type=b; return [x,cmbOK(A)]; })();
     return [[[6,1,3,true],[8,2,1],[false,false]],[ll,rr,no]]; } finally { AUTO.rollLimit=l0; } });
+  // ---- claim sample 2026-11-23
+  rule("s79.bodysack","Bodysack: Simultaneous Successful Escape Rolls within the Same Turn (two; four stuffed in fully): its Bound limbs aren't freed one by one with ordinary Escapes; its own Escape needs two in a turn",()=>{ const [A,X]=pair(); place(A,X,"Bodysack"); const r=X.peApplied[X.peApplied.length-1]; X.manual={ESC:500}; h.go(X); X.roll.type="ESC"; X.roll.part="Head"; doCombatRoll();
+    const limb=[/✕ Escape/.test(X.log[0].title),!!X.bound.Head]; h.go(X); ACT.peEscape({dataset:{j:String(X.peApplied.indexOf(r))}}); const one=X.peApplied.includes(r); h.go(X); ACT.peEscape({dataset:{j:String(X.peApplied.indexOf(r))}});
+    return [[true,true,true,false],limb.concat([one,X.peApplied.includes(r)])]; });
+  rule("s79.skyDancer","Plushy Plumage, Sky Dancer: +1 AP while Airborne (follows the Airborne status)",()=>{ fresh(); const A=h.mk("Dancer","Heroine","Pussy"); h.give(A,"Plushy Plumage",{tier:4}); const ap=()=>{ regFire("sync",A); h.go(A); return C.stats.AP; };
+    const a0=ap(); A.status.push({name:"Airborne"}); const a1=ap(); A.status=[]; return [[2,3,2],[a0,a1,ap()]]; });
+  rule("s79.itemAim","An Attack at an item: a Reactionary Roll can be made, and the card names the item",()=>{ const [A,X]=pair(); const e=E.filter(e=>e.b==="Item"&&e.s==="Weapons")[0]; const it=h.give(X,e); it.eq=true; it.slot="Right Arm"; const L=h.roll(A,X,"ATT",{vsAim:"item",vsItem:it.id,part:"Right Arm"}); h.go(X);
+    return [[true,"your item: "+e.n,["EVA"]],[!!L[0],L[0]&&bpWhere(L[0]),L[0]&&defenseChain(L[0],compute(X),X)[0]]]; });
+  rule("s79.immune","Headless: Immune to the Effects of Hypnotic Suggestion; a special or Spell every target is immune to isn't rolled (nothing spent)",()=>{ const [A,X]=pair(); h.give(X,"Headless"); h.give(A,"Hypnotic Suggestion"); h.go(A); const t=rollTypeOptions().find(o=>/Hypnotic/.test(o[1]))[0]; const ap=A.cur.ap; const L=h.roll(A,X,t);
+    return [[0,true,true],[L.length,A.cur.ap===ap,/immune to Hypnotic Suggestion \(Headless\)/.test(A.log[0].body||"")]]; });
+  rule("s79.itemRec","Item Reconstruction: up to Four Times, each replacing the previous version (Level on the Trait): Second 30%, Third 40% of Max ID once per turn",()=>{ const run=lv=>{ fresh(); const A=h.mk("Mender","Heroine","Pussy"); const o=h.give(A,"Item Reconstruction"); o.lvl=String(lv); const e=E.filter(e=>e.b==="Item"&&e.s==="Weapons")[0]; const it=h.give(A,e); it.eq=true; it.odMax=100; it.od=10; h.go(A); ACT.startBattle(); h.go(A); ACT.endTurn(); return it.od; };
+    return [[30,40,50],[run(1),run(2),run(3)]]; });
   // ---- Base Mechanics batch 2: Corruption in play (Automation, off by default; 2026-10-28)
   const withCorr=f=>{ const was=AUTO.corrTrack; AUTO.corrTrack=true; try{ return f(); } finally{ AUTO.corrTrack=was; } };
   rule("base.corrOff","Corruption in play is off by default: events change nothing",()=>{ const [A]=pair(); const a0=A.cur.corrAdj|0; const t=corrEvent(A,2,"test"); return [[false,"",0],[AUTO.corrTrack,t,(A.cur.corrAdj|0)-a0]]; });

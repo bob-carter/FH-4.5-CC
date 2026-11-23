@@ -1263,12 +1263,22 @@ REG("Item Flux", {
     return itemName(o) + " weight " + sgn(n);
   }
 });
+const IREC_LV = ["First · Slow (20% of Max ID)", "Second · Mid (30%)", "Third · Fast (40%)", "Fourth · Extreme (50%)"];
 REG("Item Reconstruction", {
   order: 20,
   orders: { turnStart: 20.15 },
   // equipped items and clothing mend once per turn (20% with one copy, +10% per extra copy, up to 50%)
+  rules: { levels: 1 }, // taken again: the Build page asks to raise its Level instead
+  entryUI(st, o, list, i) {
+    return `<div class="small" style="margin-top:4px">Level ${sel(
+      `${list}.${i}.lvl`,
+      IREC_LV.map((l, j) => [String(j + 1), l]),
+      String(o.lvl || 1)
+    )} <span class="tiny muted">(taking it again replaces the previous version)</span></div>`;
+  },
   turnStart(st, o, notes) {
-    const n = st.traits.filter(x => x.on !== false && BYKEY[x.key] && BYKEY[x.key].n === "Item Reconstruction").length;
+    const R = st.traits.filter(x => x.on !== false && BYKEY[x.key] && BYKEY[x.key].n === "Item Reconstruction"),
+      n = Math.max(R.length, ...R.map(x => +x.lvl || 1));
     if (!n) return;
     const pc = [0.1, 0.2, 0.3, 0.4, 0.5][Math.min(4, n)];
     let k = 0;

@@ -14891,5 +14891,35 @@
    "r": "Special rolls and Spells that make an Offensive Roll can be Condensed and Fragmented like the basic roll, with Mana, SP, uses and extras paid once; effect-only ones can not be Condensed; Harm ignores Condense.",
    "d": "2026-11-23"
   }
+ ],
+ "s79.bodysack": [
+  {
+   "b": "Items",
+   "q": "Regardless of which is picked, the Character being sacked needs to make Simultaneous Successful Escape Rolls within the Same Turn."
+  }
+ ],
+ "s79.skyDancer": [
+  {
+   "b": "Body",
+   "q": "Sky Dancer +1 AP while Airborne."
+  }
+ ],
+ "s79.itemAim": [
+  {
+   "b": "Items",
+   "q": "A Reactionary Roll can be made if an Item in their possession is being Targeted."
+  }
+ ],
+ "s79.immune": [
+  {
+   "b": "Body",
+   "q": "They are Immune to the Effects of the following:"
+  }
+ ],
+ "s79.itemRec": [
+  {
+   "b": "Magic",
+   "q": "This Trait can be taken up to Four Times, improving the repair factor each time and replacing the previous version."
+  }
  ]
 }

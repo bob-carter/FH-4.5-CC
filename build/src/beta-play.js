@@ -176,11 +176,13 @@ function bpForm(s) {
 function bpWhere(p) {
   return p.cloth
     ? p.cloth.part + " clothing (" + p.cloth.name + (p.cloth.whole ? ", whole piece" : "") + ")"
-    : p.type === "VIO"
-      ? holeFor(p.zone) || ZONENAME[p.zone] || p.zone
-      : p.type === "LEW"
-        ? (p.part || "—") + " (" + (ZONENAME[p.zone] || p.zone) + ")"
-        : p.part || "—";
+    : p.item
+      ? "your item: " + p.item.name + (p.item.dropped ? " (dropped)" : "")
+      : p.type === "VIO"
+        ? holeFor(p.zone) || ZONENAME[p.zone] || p.zone
+        : p.type === "LEW"
+          ? (p.part || "—") + " (" + (ZONENAME[p.zone] || p.zone) + ")"
+          : p.part || "—";
 }
 // a Sensitivity Roll waiting as a reaction (encounter.js sensQueue), and the steps a Sensitivity Roll brings (Orgasm, follow-up
 // rolls, ejaculation: prompts tagged rx "sens"): React cards like the ones for incoming rolls
@@ -427,11 +429,13 @@ function bpCompose(s, open, spells, specials, reac) {
       ? tabName(T[0]) +
         (R.vsAim === "cloth" && R.vsClothPart && !["LEW", "VIO"].includes(R.type)
           ? "'s " + R.vsClothPart + " clothing"
-          : R.vsPart && !["LEW", "VIO"].includes(R.type)
-            ? "'s " + R.vsPart
-            : R.type === "LEW" || R.type === "VIO"
-              ? " · " + (ZONENAME[R.vsZone || "P"] || "")
-              : "")
+          : R.vsAim === "item" && aimItemName(T[0]) && !["LEW", "VIO"].includes(R.type)
+            ? "'s " + aimItemName(T[0])
+            : R.vsPart && !["LEW", "VIO"].includes(R.type)
+              ? "'s " + R.vsPart
+              : R.type === "LEW" || R.type === "VIO"
+                ? " · " + (ZONENAME[R.vsZone || "P"] || "")
+                : "")
       : T.length > 1
         ? T.length + " targets"
         : "";
@@ -440,7 +444,7 @@ function bpCompose(s, open, spells, specials, reac) {
   const ovr = R.override && R.ovr ? "d" + R.ovr : dice;
   const roll = `${S2_PARTS.notes ? `<div class="bpnotes">${S2_PARTS.notes}</div>` : ""}${S2_PARTS.noRoll ? "" : bpSummary(s, offensive, T)}
    <div class="bpledger small">${rollCostPreview()}${offRollChip()}<label class="inline">Situational ± ${num("roll.sit", R.sit, "s")}</label></div>
-   ${bpCorrRow(s)}${blk ? `<div class="badline small">✕ ${esc(blk)}</div>` : ""}${S2_PARTS.warn ? `<div class="bpwarn small">${S2_PARTS.warn}</div>` : ""}
+   ${bpCorrRow(s)}${offensive && T.length && rollImmuneTxt(curSR(), curTraitSpell()) ? `<div class="badline small">✕ ${esc(rollImmuneTxt(curSR(), curTraitSpell()))}</div>` : ""}${blk ? `<div class="badline small">✕ ${esc(blk)}</div>` : ""}${S2_PARTS.warn ? `<div class="bpwarn small">${S2_PARTS.warn}</div>` : ""}
    ${
      S2_PARTS.noRoll
        ? `<button class="bpfire" data-a="rollCombat" title="No roll needed: spends the cost and applies the effect">Cast ${esc(lab.replace(/ \(.*\)$/, ""))}${tName ? " → " + esc(tName) : ""}</button>`

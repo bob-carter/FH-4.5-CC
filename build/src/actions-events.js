@@ -723,6 +723,8 @@ const ACT = {
       cmCockSec(ST) >= 4
     )
       w.push("it gives Dual Set, but the four Cock Secondaries are taken (Dual Set would be a fifth)");
+    if (kind === "traits" && ((REGS[e.n] || {}).rules || {}).levels && ST.traits.some(x => x.key === e.key))
+      w.push(e.n + " is already taken: raise its Level on the Trait instead");
     if (w.length && !(await ask("Add " + e.n + " anyway?\n\n• " + w.join("\n• "), "Add anyway"))) return;
     if (kind === "chars") {
       ST.chars.push(o);
@@ -1618,6 +1620,17 @@ function escBtnAttr(st, part) {
     ? ' disabled title="Escape already tried for this limb this turn"'
     : ' title="Escape Roll for this limb (once per turn)"';
 }
+// the equipment holding a body part that needs several successful Escapes in one turn (Bodysack, Titanium Carbon Fiber Net): {n, need}
+function peMultiEscape(st, part) {
+  for (const r of st.peApplied || []) {
+    if (!(r.boundParts || []).includes(part) && r.part !== part) continue;
+    const e = BYKEY[r.key],
+      RA = e && (REGS[e.n] || {}).applied,
+      need = RA && typeof RA.escNeed === "function" ? RA.escNeed(st, r) | 0 : 1;
+    if (need > 1) return { n: e.n, need };
+  }
+  return null;
+}
 function escapeRoll(part) {
   const R = ST.roll;
   const prev = R.lastC;
@@ -1754,7 +1767,13 @@ Object.assign(ACT, {
     const r = ST.peApplied[+el.dataset.j];
     if (!r) return;
     const e = BYKEY[r.key];
-    const t = escapeRoll(r.part);
+    ST.roll._peEsc = 1; // the equipment's own Escape (not refused as a single limb's)
+    let t;
+    try {
+      t = escapeRoll(r.part);
+    } finally {
+      delete ST.roll._peEsc;
+    }
     if (t == null) {
       commit();
       return;

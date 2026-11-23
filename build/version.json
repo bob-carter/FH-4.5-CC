@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.78.1",
+  "version": "0.7.79.0",
   "changelog": [
+    {
+      "v": "0.7.79.0",
+      "date": "2026-11-23",
+      "notes": [
+        "Sample fixes: Bodysack single-limb Escapes refused; Sky Dancer follows Airborne; item targets named; immune specials and Spells not rolled; Item Reconstruction Level"
+      ]
+    },
     {
       "v": "0.7.78.1",
       "date": "2026-11-23",
