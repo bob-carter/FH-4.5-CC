@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.76.0",
+  "version": "0.7.77.0",
   "changelog": [
+    {
+      "v": "0.7.77.0",
+      "date": "2026-11-23",
+      "notes": [
+        "Violate Interrupt: Stage 1 into an unpenetrated hole, Struggle from Stage 1; Lewd / Violate Interrupt pop-up for body part and zone"
+      ]
+    },
     {
       "v": "0.7.76.0",
       "date": "2026-11-23",

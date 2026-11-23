@@ -131,18 +131,55 @@ function penInterruptCheck(D, A, p, dmg) {
 }
 // the Offensive Rolls an Interrupt can be made with: Attack, Grapple, and Lewd / Violate at each zone of theirs it can reach
 function interruptOpts(att) {
-  const L = [
-    ["ATT", "Attack"],
-    ["GRA", "Grapple"]
-  ];
-  const zs = ["O", "P", "A", "CK", "B", "N", "CT"].concat(att ? lewdZonesOf(att).map(([k]) => k) : []);
-  for (const k of ["LEW", "VIO"])
-    for (const z of zs) {
-      if (k === "VIO" && !["O", "P", "A", "CK", "N"].includes(z)) continue;
-      if (att && (zoneBlock(att, k, z) || !bpHasZone(att, z))) continue;
-      L.push([k + ":" + z, RNAME[k] + " · " + (ZONENAME[z] || z)]);
-    }
-  return L;
+  return ["ATT", "GRA", "LEW", "VIO"]
+    .filter(k => k === "ATT" || k === "GRA" || interruptZones(att, k).length)
+    .map(k => [k, RNAME[k]]);
+}
+// the zones of theirs a Lewd / Violate Interrupt can aim at
+function interruptZones(att, k) {
+  const zs = ["O", "P", "A", "CK", "B", "N", "CT"].concat(att ? lewdZonesOf(att).map(([z]) => z) : []);
+  return zs
+    .filter(z => !(k === "VIO" && !["O", "P", "A", "CK", "N"].includes(z)))
+    .filter(z => !(att && (zoneBlock(att, k, z) || !bpHasZone(att, z))))
+    .map(z => [z, ZONENAME[z] || z]);
+}
+// the body parts the interrupter can make a Lewd / Violate with (as the roll panel's Using: limbs, Tentacles, the Cock, the erogenous
+// zones, and for a Violate the items Wrongful Insertion allows)
+function interruptUsing(st, k) {
+  const c = computeFor(st),
+    g = st.id.genitals;
+  return c.parts
+    .filter(p => p.n !== "Main Body")
+    .map(p => [
+      p.n,
+      (/^Tentacle/.test(p.n) ? tentLabel(st, p.n) : p.n) +
+        (st.bound[p.n] ? " (bound)" : "") +
+        (c.hpOf(p.n) <= 0 ? " (0 HP)" : "")
+    ])
+    .concat(g === "Cock" || g === "Both" ? [["Cock", "Cock"]] : [], zoneUseParts(st, c))
+    .concat(
+      k === "VIO" && regRule(st, "itemViolate")
+        ? st.items
+            .filter(o => BYKEY[o.key] && itemProps(BYKEY[o.key], o).w <= (regRule(st, "dwUpgrades") ? 2 : 1))
+            .map(o => ["Item: " + itemName(o), "Item: " + itemName(o)])
+        : []
+    );
+}
+// the pop-up in the reaction card: Using and Their zone for a Lewd / Violate Interrupt
+function interruptPop(p) {
+  const att = tabOf(p.fromId),
+    k = p.intPick,
+    U = interruptUsing(ST, k),
+    Z = interruptZones(att, k);
+  const use = U.some(([v]) => v === p.intUse)
+    ? p.intUse
+    : (U.find(([v]) => v === (k === "VIO" ? "Cock" : ST.roll.part)) ||
+        U.find(([v]) => /Arm/.test(v)) ||
+        U[0] || [""])[0];
+  const zone = Z.some(([v]) => v === p.intZone) ? p.intZone : (Z.find(([v]) => v === "P") || Z[0] || [""])[0];
+  const opt = (L, cur) =>
+    L.map(([v, l]) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(l)}</option>`).join("");
+  return `<div class="intpop" role="dialog" aria-label="Interrupt with ${RNAME[k]}"><b class="small">Interrupt with ${RNAME[k]}</b><label class="small">Using <select class="sm" data-a="intSet" data-ev="change" data-k="intUse" data-id="${p.id}">${opt(U, use)}</select></label><label class="small">Their zone <select class="sm" data-a="intSet" data-ev="change" data-k="intZone" data-id="${p.id}">${opt(Z, zone)}</select></label><span class="intpopb"><button class="sm primary" data-a="incInterrupt" data-go="1" data-id="${p.id}" data-use="${esc(use)}" data-zone="${esc(zone)}">Interrupt</button><button class="sm" data-a="intCancel" data-id="${p.id}">Cancel</button></span></div>`;
 }
 // land a roll on t at once, as t (an Interrupt that won: no reactions to it)
 function landOn(t, p) {
@@ -168,7 +205,9 @@ function holdOptions(p) {
   if (fromHeld && !p.interrupted) {
     const opts = interruptOpts(tabOf(p.fromId)),
       cur = opts.some(([v]) => v === p.intPick) ? p.intPick : opts[0][0];
-    b += `<span class="intpick"><select class="sm" data-a="intPick" data-ev="change" data-id="${p.id}" aria-label="Interrupt with" title="The Offensive Roll to Interrupt with">${opts.map(([v, l]) => `<option value="${v}"${v === cur ? " selected" : ""}>${esc(l)}</option>`).join("")}</select><button class="sm" data-a="incInterrupt" data-id="${p.id}" title="Interrupt with the chosen Offensive Roll (costs AP); success stops their action. Grapple: Binds the limb they used; Lewd / Violate: lands on them (their Sensitivity Roll${auto("intPen") ? ", Violate a penetration stage" : ""})">Interrupt</button></span>`;
+    if (p.intOpen && (p.intPick === "LEW" || p.intPick === "VIO")) b += interruptPop(p);
+    else
+      b += `<span class="intpick"><select class="sm" data-a="intPick" data-ev="change" data-id="${p.id}" aria-label="Interrupt with" title="The Offensive Roll to Interrupt with">${opts.map(([v, l]) => `<option value="${v}"${v === cur ? " selected" : ""}>${esc(l)}</option>`).join("")}</select><button class="sm" data-a="incInterrupt" data-id="${p.id}" title="Interrupt with the chosen Offensive Roll (costs AP); success stops their action. Grapple: Binds the limb they used; Lewd / Violate: choose the body part and their zone, then it lands on them (their Sensitivity Roll${auto("intPen") ? "; a Violate penetrates: Stage 1, or a Struggle Roll for the next stage" : ""})">Interrupt</button></span>`;
   }
   if ((p.type === "ATT" || p.type === "SPELL") && def.length && !p.defended)
     b += `<button class="sm" data-a="incDefendHold" data-id="${p.id}" title="${esc(def.join(", "))}: take it without the penetration ending">Defend (${esc(def[0])})</button>`;
@@ -460,6 +499,18 @@ const HOLD_ACT = {
     const p = (ST.incoming || []).find(x => x.id === el.dataset.id);
     if (p) p.intPick = el.value;
   },
+  intSet(el) {
+    const p = (ST.incoming || []).find(x => x.id === el.dataset.id);
+    if (!p) return;
+    p[el.dataset.k] = el.value;
+    commit();
+  },
+  intCancel(el) {
+    const p = (ST.incoming || []).find(x => x.id === el.dataset.id);
+    if (!p) return;
+    delete p.intOpen;
+    commit();
+  },
   // Interrupt (Defense While Grabbing & Penetrating): an Offensive Roll in place of a reaction; a Successful Roll stops their
   // Action. A Grapple Binds the limb they used; a Lewd / Violate lands on them (their Additional Sensitivity Roll, the on-hit
   // Traits such as Beastly Desire / Molester, and, for a Violate, a penetration stage unless the intPen automation is off)
@@ -468,13 +519,24 @@ const HOLD_ACT = {
     if (!p) return;
     const att = tabOf(p.fromId),
       pick = el.dataset.k || p.intPick || interruptOpts(att)[0][0],
-      [k, z] = pick.split(":"),
       R = ST.roll;
+    let [k, z] = pick.split(":");
+    // Lewd / Violate from the drop-down: the pop-up first (the body part used and their zone), then the roll
+    if ((k === "LEW" || k === "VIO") && !z && !el.dataset.go) {
+      p.intPick = k;
+      p.intOpen = 1;
+      commit();
+      return;
+    }
+    if (el.dataset.go) z = el.dataset.zone || z;
+    const use = el.dataset.go ? el.dataset.use || "" : null;
+    delete p.intOpen;
     const lands = !!att && (k === "LEW" || k === "VIO") && att !== ST;
     const keep = { type: R.type, vs: R.vs, part: R.part, vsZone: R.vsZone, vsPart: R.vsPart };
     R.type = k;
     R.vs = lands ? TAB_ID(att) : "";
     if (z) R.vsZone = z;
+    if (use != null) R.part = use;
     const prev = R.lastC,
       n0 = lands ? (att.incoming || []).length : 0;
     R._interrupt = 1; // its success is known here: no "Did it land?" question
@@ -526,7 +588,9 @@ const HOLD_ACT = {
       att.incoming.push(q);
       q.interrupt = 1;
       if (k === "VIO" && !auto("intPen")) q.noPen = 1;
-      if (k === "VIO" && !q.noPen) {
+      const hole = k === "VIO" && holeFor(q.zone),
+        stg = hole ? (att.pen || {})[hole] | 0 : 0;
+      if (k === "VIO" && !q.noPen && stg > 0) {
         q.def = ["STR"];
         q.intVio = 1;
         extra =
@@ -538,7 +602,13 @@ const HOLD_ACT = {
       } else {
         landOn(att, q);
         extra =
-          " · it lands on " + tabName(att) + " at their " + (ZONENAME[q.zone] || q.zone) + " (their Sensitivity Roll)";
+          " · it lands on " +
+          tabName(att) +
+          " at their " +
+          (ZONENAME[q.zone] || q.zone) +
+          " (their Sensitivity Roll" +
+          (k === "VIO" && !q.noPen && hole ? ", " + hole + " Penetration Stage 1" : "") +
+          ")";
       }
     } else if (att && (k === "LEW" || k === "VIO")) {
       att.prompts = att.prompts || [];
