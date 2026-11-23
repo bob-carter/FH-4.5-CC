@@ -1957,7 +1957,7 @@ Object.assign(PROMPT_FN, REACT_FN, {
   }
 });
 
-Object.assign(ACT, EX_ACT, FILE_ACT, CARD_ACT, COMP_ACT, SYNC_ACT);
+Object.assign(ACT, EX_ACT, FILE_ACT, CARD_ACT, COMP_ACT, SYNC_ACT, OFFLIM_ACT);
 
 Object.assign(ACT, POS_ACT, FORM_ACT);
 

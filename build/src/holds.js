@@ -397,7 +397,12 @@ const HOLD_ACT = {
       prev = R.lastC;
     R.type = "VIO";
     R.vs = "";
-    doCombatRoll();
+    R._rx = 1; // in place of a Reactionary Roll: not counted towards the Offensive Roll Limit
+    try {
+      doCombatRoll();
+    } finally {
+      delete R._rx;
+    }
     Object.assign(R, keep);
     if (R.lastC === prev) {
       commit();

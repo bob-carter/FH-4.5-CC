@@ -196,7 +196,8 @@ function combatCalc() {
     ["Corruption spent", corr],
     ["Situational", sit],
     [tgtLabel(), tgt],
-    ["Distant target", rp]
+    ["Distant target", rp],
+    ["Combined ×" + cmbN(ST), (key === "GRA" || key === "CUR") && !spell ? 4 * (cmbN(ST) - 1) : 0]
   ]
     .filter(x => x[1])
     .map(([s, v]) => ({ src: s, op: "+", v }));

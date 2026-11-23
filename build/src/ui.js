@@ -354,6 +354,7 @@ function rollCostPreview() {
     else if (sr && sr.noAP) ap = 0;
     else if (sr && sr.cost && sr.cost.AP != null) ap = sr.cost.AP;
     else if (OFFR.includes(key) || spell || ts) ap = apCostOf(spell, ts);
+    if (cmbN(ST) > 1) ap *= cmbN(ST);
     if (spell || ts) mana = rollManaNow();
     else if (t === "BAR") note = "Mana = the number rolled";
     if (sr && sr.cost)
@@ -620,7 +621,7 @@ function renderS2() {
    <div><label>Situational ±</label>${num("roll.sit", R.sit)}</div>`;
   // warnings under the Roll button (also shown by the beta composer)
   const rollWarn = `${d.disabled.has(rtype) ? `<span class="badline">${RNAME[rtype]} is disabled by a status effect.</span>` : ""}${R.part === "Cock" && (rtype === "VIO" || rtype === "LEW") && cockCovered ? `<span class="warnline">The Cock must be Exposed to Lewd or Violate with it.</span>` : ""}${R.part === "Cock" && !hasCock ? `<span class="warnline">This character has no Cock.</span>` : ""}${rtype === "EVA" && !d.EVA ? `<span class="badline">Evasion disabled (${esc(d.why.bound || "")})</span>` : ""}`;
-  const rollBtn = `<div class="flex" style="margin-top:10px">${noRoll ? `<button class="alt rollwide" data-a="rollCombat" title="No roll needed: spends the cost and applies the effect">Cast</button>` : `<button class="alt rollwide" data-a="rollCombat" data-tip="${tip(combatPreview())}">Roll${autoD ? " d" + autoD : ""}</button>`}${rollCostPreview()}${rollWarn}</div>`;
+  const rollBtn = `<div class="flex" style="margin-top:10px">${noRoll ? `<button class="alt rollwide" data-a="rollCombat" title="No roll needed: spends the cost and applies the effect">Cast</button>` : `<button class="alt rollwide" data-a="rollCombat"${offLimitHit() ? " disabled" : ""} data-tip="${tip(combatPreview())}">Roll${autoD ? " d" + autoD : ""}</button>`}${rollCostPreview()}${offRollUI()}${rollWarn}</div>`;
   const result = `<div class="flex" style="margin-top:10px;align-items:stretch"><div class="result copyable" data-a="copyRoll" data-k="C" title="Click to copy a summary of this roll">${R.lastC ? R.lastC.total : "–"}</div><div class="calc" style="flex:1">${R.lastC ? esc(R.lastC.calc) : "Roll to see the breakdown."}</div></div>${vigilButton() ? `<div class="flex" style="margin-top:6px">${vigilButton()}</div>` : ""}`;
   const partWarn = (() => {
     const w = partActWarn(ST, R.part, R.type);

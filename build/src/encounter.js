@@ -1101,7 +1101,8 @@ function buildPayload(info, type, t, multi, tC) {
   }
   if (info.foc && (type === "LEW" || type === "VIO")) {
     P.sensBonus = (P.sensBonus | 0) + 5 * info.foc;
-  } // Focused Release's roll bonus also goes to the Sensitivity Roll
+  }
+  if (info.acts > 1) P.acts = info.acts; // Combined Actions (Offensive Roll Limit): applied when it lands // Focused Release's roll bonus also goes to the Sensitivity Roll
   if (R.trick && regRule(ST, "trickShot")) {
     P.under = 1;
     // Dedicated Warrior (~Survival~): −10 to the attacker's roll (user ruling 2026-11-21)
@@ -1835,6 +1836,23 @@ const ENC_ACT = {
           was = ST.pen[h] | 0,
           noStr = was > 0 && was < 5 && !p.oneStage && !(p.done || []).includes("STR");
         ST.pen[h] = Math.min(lim, was + (noStr ? 2 : 1));
+        // Combined Violate: +1 Stage per Additional Action (to the hole's limit); once at Stage 5+, +4 to their Sensitivity Roll instead
+        let cmbTxt = "";
+        if (p.acts > 1) {
+          const s0 = ST.pen[h];
+          let sb = 0;
+          for (let i = 1; i < p.acts; i++) {
+            if (ST.pen[h] >= 5) sb += 4;
+            else if (ST.pen[h] < lim) ST.pen[h]++;
+          }
+          if (sb) p.sensBonus = (p.sensBonus | 0) + sb;
+          const g = ST.pen[h] - s0,
+            L = [
+              g ? "+" + g + " Stage" + (g > 1 ? "s" : "") : "",
+              sb ? "+" + sb + " to the Sensitivity Roll" : ""
+            ].filter(Boolean);
+          cmbTxt = "Combined ×" + p.acts + ": " + (L.length ? L.join(", ") : "at the hole's limit") + " · ";
+        }
         ST.penBy = ST.penBy || {};
         ST.penBy[h] = { by: p.fromId, name: p.from, with: p.using || "Cock" };
         msg =
@@ -1843,7 +1861,8 @@ const ENC_ACT = {
           ST.pen[h] +
           (noStr && ST.pen[h] > was + 1 ? " (no Struggle Roll: two Stages)" : "") +
           (was >= lim ? " (held at the character's limit)" : "") +
-          " · ";
+          " · " +
+          cmbTxt;
         {
           const AF = tabOf(p.fromId);
           if (
@@ -1858,6 +1877,13 @@ const ENC_ACT = {
             msg += "Fist Deep: +30 Violate (Cock / Tentacle) on this " + h + " for " + tabName(AF) + "'s team · ";
           }
         }
+      }
+      // Combined Lewd: +10 PP to them per Additional Action
+      if (p.type === "LEW" && p.acts > 1 && auto("sensPP")) {
+        const v = 10 * (p.acts - 1),
+          b = ST.cur.pp;
+        ST.cur.pp = Math.min(C.ppMax, b + v);
+        msg += "Combined ×" + p.acts + ": +" + v + " PP (" + b + "→" + ST.cur.pp + ") · ";
       }
       C = compute(ST);
       msg += bcLewd(p);
@@ -2023,7 +2049,12 @@ const ENC_ACT = {
     const prev = R.lastC;
     R.noBonus = k === "EVA" && !!p.noEvaBonus;
     R.vsKind = defKinds(p);
-    doCombatRoll();
+    R._rx = 1; // a reaction: not counted towards the Offensive Roll Limit
+    try {
+      doCombatRoll();
+    } finally {
+      delete R._rx;
+    }
     delete R.noBonus;
     delete R.vsKind;
     Object.assign(R, keep);

@@ -16,6 +16,11 @@ const AUTO_INFO = [
       ],
       ["barrierMana", "Mana Barrier costs Mana", "A Barrier roll deducts the rolled amount."],
       [
+        "rollLimit",
+        "Offensive Roll Limit",
+        "At most six Offensive Rolls a turn (Spells included); free rolls from Traits and rolls in place of a reaction don't count. Off: the counter still shows, but nothing is refused."
+      ],
+      [
         "askLanded",
         "Ask whether a roll landed (single sheet)",
         "When an Offensive Roll or Spell has no target on another sheet, ask whether it hit, so on-hit Traits (Mana Drip, Life Drain, Tension Relief, Weapon Mastery, Double Cast, Stylish Finisher…) can apply."

@@ -1,7 +1,23 @@
-Full check: current v0.7.77.0 against HEAD (28c3af0)
+Full check: current v0.7.78.0 against HEAD (116cd16)
 Goldens: 2441 / 2441 match
-Interactions: 26 / 26 match
+Interactions: 10 / 26 match
+  defeat chain: heavy hits state, partner down state, turns state
+  rolls sent: grapple and lewd state, curse sent state, defends state, turns state
+  sensitivity: kiss state, rolls state, violated state, pp drop state, battle end state
+  curse rolls: curses state
+  camaraderie and earth-bound: earth-bound state, silver heart state
+  landed traits: hits state, defeat state, single sheet state, turn state
+  damage chain: hits state, cocoon on state, defended state, turn state
+  true damage: true hits state, pose state
+  cum and milk: setup state, ejaculate state, milk state
+  misc hooks: buttons state, traps and charges state, voice state
+  boosts: rolls state, chained and moved state, turns state, battle end state
+  body rules: rolls state, turn state
+  action rules: rolls state, statuses and ejaculation state, rests state
+  incoming rules: tentacle rolls state, accept rules state, defences state, restraint state
+  misc rules: inferiority dice state, defend state
+  boost rules: attacks state, mana aura state, evasion state
 Tables: identical (465 entries)
-Rules: 550 / 550 pass
+Rules: 551 / 551 pass
 Files: 71 / 71 pass
-PASSED in 163 s
+FAILED in 161 s

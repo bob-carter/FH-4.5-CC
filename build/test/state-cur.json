@@ -717,6 +717,11 @@
    "lifetime": "saved",
    "cleared": []
   },
+  "offRolls": {
+   "lifetime": "saved",
+   "cleared": [],
+   "note": "Offensive Roll Limit: {turn, n} Offensive Rolls made this turn (counts only when turn matches)"
+  },
   "orgBattle": {
    "lifetime": "battle",
    "cleared": [],

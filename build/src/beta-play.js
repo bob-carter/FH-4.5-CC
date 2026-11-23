@@ -439,12 +439,12 @@ function bpCompose(s, open, spells, specials, reac) {
   const lab = (rollTypeOptions().find(([v]) => v === R.type) || [, RNAME[R.type] || "Roll"])[1];
   const ovr = R.override && R.ovr ? "d" + R.ovr : dice;
   const roll = `${S2_PARTS.notes ? `<div class="bpnotes">${S2_PARTS.notes}</div>` : ""}${S2_PARTS.noRoll ? "" : bpSummary(s, offensive, T)}
-   <div class="bpledger small">${rollCostPreview()}<label class="inline">Situational ± ${num("roll.sit", R.sit, "s")}</label></div>
+   <div class="bpledger small">${rollCostPreview()}${offRollUI()}<label class="inline">Situational ± ${num("roll.sit", R.sit, "s")}</label></div>
    ${blk ? `<div class="badline small">✕ ${esc(blk)}</div>` : ""}${S2_PARTS.warn ? `<div class="bpwarn small">${S2_PARTS.warn}</div>` : ""}
    ${
      S2_PARTS.noRoll
        ? `<button class="bpfire" data-a="rollCombat" title="No roll needed: spends the cost and applies the effect">Cast ${esc(lab.replace(/ \(.*\)$/, ""))}${tName ? " → " + esc(tName) : ""}</button>`
-       : `<button class="bpfire" data-a="rollCombat">Roll ${esc(lab.replace(/ \(.*\)$/, ""))}${ovr ? " " + ovr : ""}${tName ? " → " + esc(tName) : ""}</button>`
+       : `<button class="bpfire" data-a="rollCombat"${offLimitHit() ? ' disabled title="The Offensive Roll Limit: six Offensive Rolls already made this turn"' : ""}>Roll ${esc(lab.replace(/ \(.*\)$/, ""))}${ovr ? " " + ovr : ""}${tName ? " → " + esc(tName) : ""}</button>`
    }${R.type === "CUR" ? `<div class="bpbtns" style="margin-top:6px"><button class="sm" data-a="bpAddCurse" title="Open Blessings & Curses on ${esc(T.length === 1 ? tabName(T[0]) : tabName(s))}'s Build page to place the Curse">Add a curse${T.length === 1 ? " to " + esc(tabName(T[0])) : ""} ▸</button></div>` : ""}${S2_PARTS.vigil ? `<div class="bpbtns" style="margin-top:6px">${S2_PARTS.vigil}</div>` : ""}${bpResult(s, "c")}`;
   h += step("▸", "Roll", roll);
   return `<div class="bpcomp" style="--rkc:${bpRkVar(R.type)}">${h}</div>`;

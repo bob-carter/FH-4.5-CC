@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.77.0",
+  "version": "0.7.78.0",
   "changelog": [
+    {
+      "v": "0.7.78.0",
+      "date": "2026-11-23",
+      "notes": [
+        "Offensive Roll Limit"
+      ]
+    },
     {
       "v": "0.7.77.0",
       "date": "2026-11-23",
