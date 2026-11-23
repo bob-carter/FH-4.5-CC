@@ -195,7 +195,7 @@ function combatCalc() {
   const extra = [
     ["Corruption spent", corr],
     ["Situational", sit],
-    ["Target body part", tgt],
+    [tgtLabel(), tgt],
     ["Distant target", rp]
   ]
     .filter(x => x[1])

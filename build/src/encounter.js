@@ -39,6 +39,11 @@ function renderTabs() {
 
 // ---- reactionary chains (Base Mechanics: Roll Order)
 // all: every step, finished ones too (the order shown on the incoming card)
+// the HP a body part has left after a hit, for the Accept log: " (12 / 133 HP left)"
+const hpLeftTxt = (st, part) => {
+  const c = computeFor(st);
+  return " (" + (c.hpOf(part) | 0) + " / " + (c.maxOf(part) | 0) + " HP left)";
+};
 function defenseChain(p, tC, tst, all) {
   const has = k => (tC.dice[k] | 0) > 0 && !tC.dice.disabled.has(k);
   let chain;
@@ -560,11 +565,24 @@ function lewdZonesOf(t) {
     .filter(([, , re]) => (re ? P.some(p => re.test(p.n)) : c.flags.earZone))
     .map(([k, l]) => [k, l]);
 }
+// Number of Cocks / Tentacles x 20 = Violate Roll Penalty (a Hole already Occupied by another Cock or Tentacle: two, −40).
+// Not when the Hole holds only an Item (Pacification Equipment, a toy), nor when pushing an Item already inside deeper (roll.vsPeIn)
 function occupiedPen(t, z) {
   const h = holeFor(z || "P"),
     o = h && t && (t.penBy || {})[h];
-  return o && o.by !== TAB_ID(ST) && (t.pen[h] | 0) > 0 ? -40 : 0;
+  if (ST.roll.vsPeIn) return 0;
+  return o && o.by !== TAB_ID(ST) && !/^Item:/.test(o.with || "") && (t.pen[h] | 0) > 0 ? -40 : 0;
 }
+// the label of the target penalty line: a Violate's is the occupied Hole's penalty, not a body-part aim
+const tgtLabel = () => {
+  const T = rollTargets();
+  return ST.roll.type === "VIO" &&
+    T.length === 1 &&
+    vsPenalty() === occupiedPen(T[0], ST.roll.vsZone) &&
+    occupiedPen(T[0], ST.roll.vsZone) < 0
+    ? "Hole occupied (2 Cocks / Tentacles × 20)"
+    : "Target body part";
+};
 function vsPenalty() {
   const R = ST.roll;
   const T = rollTargets();
@@ -1612,7 +1630,7 @@ const ENC_ACT = {
       } else {
         ST.hp[part] = Math.max(0, C.hpOf(part) - d);
         if (d || (!p.trueDmg && !shielded))
-          msg += part + " −" + d + " HP" + rd.txt + (half ? " (cybernetic: halved)" : "");
+          msg += part + " −" + d + " HP" + rd.txt + (half ? " (cybernetic: halved)" : "") + hpLeftTxt(ST, part);
         else if (shielded) msg = msg.replace(/ · $/, "");
       }
       p._dealt = d;
@@ -1646,7 +1664,7 @@ const ENC_ACT = {
             }
           }
           ST.hp[x] = Math.max(0, C.hpOf(x) - dx);
-          msg += " · " + x + " −" + dx + " HP";
+          msg += " · " + x + " −" + dx + " HP" + hpLeftTxt(ST, x);
         });
       if (p.dense) msg += denseItems(p, d);
       if (p.trueDmg) {

@@ -1503,7 +1503,7 @@ function doCombatRoll() {
       .concat(
         corr ? ["Corruption " + sgn(corr)] : [],
         sit ? ["Situational " + sgn(sit)] : [],
-        tgt ? ["Target body part " + sgn(tgt)] : [],
+        tgt ? [tgtLabel() + " " + sgn(tgt)] : [],
         rp ? ["Distant target " + sgn(rp)] : []
       ),
     flatTotal: add + corr + sit + tgt + rp,

@@ -43,7 +43,7 @@ const AUTO_INFO = [
       [
         "orgasmAuto",
         "Orgasms handle themselves",
-        "An Orgasm (56+) drops the Held items and reduces PP by 800 without asking (off by default)."
+        "An Orgasm (56+) drops the Held items and, at 1000 PP with a Sensitivity Roll of 61+, reduces PP by 800 without asking (off by default)."
       ],
       ["sensPP", "PP gain", "Sensitivity results add PP."],
       ["sensMana", "Mana loss", "Sensitivity results, squirting and ejaculation remove Mana."],

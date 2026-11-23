@@ -14827,5 +14827,17 @@
    "r": "Escape is not a reaction to a Grapple: it is rolled by choice against the Bound Roll Strength, once per turn.",
    "d": "2026-11-22"
   }
+ ],
+ "sens.orgasmPP": [
+  {
+   "b": "Base",
+   "q": "Once they reach 1000 PP, it will be reduced by 800 if any of the following conditions are meet: … They make a Sensitivity Roll of 61 or Higher."
+  }
+ ],
+ "base.occupiedItem": [
+  {
+   "b": "Base",
+   "q": "Making a Violate Roll for a Hole that is already Occupied is possible. Each Cock or Tentacle after the first will cause All Cocks / Tentacles to suffer a Violate Roll Penalty. This is the Formula: … Number of Cocks / Tentacles x 20 = Violate Roll Penalty"
+  }
  ]
 }

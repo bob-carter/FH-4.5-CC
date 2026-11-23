@@ -1,8 +1,21 @@
-Full check: current v0.7.73.0 against HEAD (117bd8e)
-Goldens: 2441 / 2441 match
-Interactions: 25 / 26 match
-  action rules: rolls state log, statuses and ejaculation state, rests state
+Full check: current v0.7.74.0 against HEAD (e762014)
+Goldens: 9 / 2441 match; 2432 differ: Body:Porcelain Doll|H (owner attacks: log), Body:Porcelain Doll|E (owner attacks: log), Body:Delicate|H (owner attacks: log), Body:Delicate|E (owner attacks: log), Body:Dainty|H (owner attacks: log), Body:Dainty|E (owner attacks: log), Body:Healthy|H (owner attacks: log), Body:Healthy|E (owner attacks: log), Body:Athletic|H (owner attacks: log), Body:Athletic|E (owner attacks: log), Body:Swole|H (owner attacks: log), Body:Swole|E (owner attacks: log), Body:Greek Statue|H (owner attacks: log), Body:Greek Statue|E (owner attacks: log), Body:Hidden Strength|H (owner attacks: log), Body:Hidden Strength|E (owner attacks: log), Body:Magically Trained|H (owner attacks: log), Body:Magically Trained|E (owner attacks: log), Body:Blank Slate: Form|H (owner attacks: log), Body:Blank Slate: Form|E (owner attacks: log) …
+Interactions: 12 / 26 match
+  defeat chain: heavy hits log, partner down log
+  rolls sent: grapple and lewd log
+  sensitivity: rolls state, violated state, pp drop state
+  turn start: turns state, all-mother state, radiance moved away state, battle end state
+  camaraderie and earth-bound: earth-bound log, silver heart log
+  landed traits: hits log, defeat log
+  damage chain: hits log, cocoon on log, defended log
+  misc hooks: buttons log
+  boosts: rolls log, chained and moved state, turns state
+  body rules: rolls log
+  action rules: rolls log
+  incoming rules: tentacle rolls state log, accept rules state log, defences state, restraint state
+  misc rules: inferiority dice log
+  boost rules: attacks log, evasion log
 Tables: identical (466 entries)
-Rules: 544 / 544 pass
+Rules: 546 / 546 pass
 Files: 71 / 71 pass
 FAILED in 165 s

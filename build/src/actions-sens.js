@@ -244,28 +244,39 @@ function doSensRoll(extra, label) {
     }
     const held = heldItems(),
       hn = held.map(o => o.label || BYKEY[o.key].n).join(", ");
-    // Orgasm: drop the Held items and −800 PP; automatic with Automation "Orgasms handle themselves", otherwise a prompt that always offers the PP reduction
+    // Orgasm: drop the Held items; Orgasm Pleasure Reduction (Base Mechanics): "Once they reach 1000 PP, it will be reduced by 800"
+    // on a Sensitivity Roll of 61 or Higher (this roll's PP already added). Automatic with Automation "Orgasms handle themselves",
+    // otherwise a prompt
+    const ppRed = total >= 61 && (ST.cur.pp | 0) >= 1000;
     if (auto("orgasmAuto")) {
       if (held.length) PROMPT_FN.dropHeld();
-      PROMPT_FN.ppMinus800();
-      orgasmNotice(ST, "Orgasm (" + total + ")" + (held.length ? ": dropped " + hn : "") + ", PP −800");
+      if (ppRed) PROMPT_FN.ppMinus800();
+      orgasmNotice(ST, "Orgasm (" + total + ")" + (held.length ? ": dropped " + hn : "") + (ppRed ? ", PP −800" : ""));
     } else {
-      prompt_(
-        "Orgasm (56+)",
-        "Drop all equipped Held items" +
-          (held.length ? " (" + hn + ")" : " (none equipped)") +
-          " and reduce PP by 800.",
-        held.length
-          ? [
-              { label: "Drop held items and reduce PP by 800", fn: "orgasmBoth", cls: "primary" },
-              { label: "Drop held items only", fn: "dropHeld" },
-              { label: "Reduce PP by 800 only", fn: "ppMinus800" }
-            ]
-          : [
-              { label: "Reduce PP by 800", fn: "ppMinus800", cls: "primary" },
-              { label: "Not now", fn: "none" }
-            ]
-      );
+      const btns = [];
+      if (held.length && ppRed)
+        btns.push({ label: "Drop held items and reduce PP by 800", fn: "orgasmBoth", cls: "primary" });
+      if (held.length)
+        btns.push({ label: "Drop held items" + (ppRed ? " only" : ""), fn: "dropHeld", cls: ppRed ? "" : "primary" });
+      if (ppRed)
+        btns.push({
+          label: "Reduce PP by 800" + (held.length ? " only" : ""),
+          fn: "ppMinus800",
+          cls: held.length ? "" : "primary"
+        });
+      if (btns.length) {
+        btns.push({ label: "Not now", fn: "none" });
+        prompt_(
+          "Orgasm (" + total + ")",
+          (held.length ? "Drop all equipped Held items (" + hn + ")" : "") +
+            (held.length && ppRed ? " and " : "") +
+            (ppRed
+              ? (held.length ? "reduce" : "Reduce") + " PP by 800 (1000 PP and a Sensitivity Roll of 61 or Higher)"
+              : "") +
+            ".",
+          btns
+        );
+      }
       orgasmNotice(ST, "Orgasm (" + total + ")");
     }
   }
