@@ -1852,21 +1852,41 @@ REG("Quick Draw", {
 REG("Quick Retrieval", {
   rules: { quickRetrieval: 1 }
 });
+// Quick Strike: a tick on any Physical Offensive Roll (Attack, Grapple, Lewd, Violate, and the specials that make one, e.g. Lip Lock),
+// like Lock On on a Spell: Undodgeable, past Shields, Block, Mana Barrier, Parry and Portal Creation; damage halved; Status Effects
+// guaranteed at Strength 50. Once per turn (twice with Dedicated Warrior ~Technique~): cur.srUsed / cur.srTwice["Quick Strike"]
+function qsRollOK(st) {
+  const t = st.roll.type || "";
+  if (["ATT", "GRA", "LEW", "VIO"].includes(t)) return !curTraitSpell();
+  if (!t.startsWith("SR:")) return false;
+  const sr = curSR();
+  return !!(sr && !sr.spell && ["ATT", "GRA", "LEW", "VIO"].includes(srKey(sr)));
+}
+function qsUsedUp(st) {
+  if ((st.cur.srUsed || {})["Quick Strike"] !== st.cur.turn) return false;
+  return !regRule(st, "dwUpgrades") || ((st.cur.srTwice || {})["Quick Strike"] | 0) >= 2;
+}
+const quickStrikeNow = st => !!st.roll.qs && hasName(st, "Quick Strike") && qsRollOK(st) && !qsUsedUp(st);
 REG("Quick Strike", {
   order: 20,
+  orders: { rollUI: 20.02 },
+  rules: { quickStrike: { once: "turn", dwTwice: 1 } }, // Can only be Activated Once per Turn (qsUsedUp; Dedicated Warrior ~Technique~: Twice)
+  rollUI(st, o, rtype, ts, R) {
+    if (!qsRollOK(st)) return;
+    return `<div class="shrink"><label>&nbsp;</label>${qsUsedUp(st) ? '<span class="tiny muted">Quick Strike used this turn</span>' : chk("roll.qs", R.qs, "Quick Strike (Undodgeable, damage ½)")}</div>`;
+  },
   // its Status Effects are guaranteed, at Strength 50
   send(st, o, P) {
-    if (P.sr === "Quick Strike") P.str50 = 1;
+    if ((P.pierce || []).includes("Quick Strike")) P.str50 = 1;
   },
-  // any Physical Offensive Roll, once per turn; damage is halved on Attacks
-  special: {
-    rolls: ["ATT", "GRA", "LEW", "VIO"],
-    once: "turn",
-    dwTwice: 1, // Dedicated Warrior (~Technique~): Can Activate Twice per Turn
-    unavoid: 1,
-    halfDmg: 1,
-    bypass: ["Block", "Portal Creation"],
-    label: "Quick Strike (Unavoidable)"
+  // used up by a roll that went out with it
+  afterRoll(st, o, res, sent) {
+    if (!(sent && sent.length && quickStrikeNow(st))) return;
+    const U = (st.cur.srUsed = st.cur.srUsed || {}),
+      N = (st.cur.srTwice = st.cur.srTwice || {});
+    N["Quick Strike"] = U["Quick Strike"] === st.cur.turn ? (N["Quick Strike"] | 0) + 1 : 1;
+    U["Quick Strike"] = st.cur.turn;
+    st.roll.qs = false;
   }
 });
 const REGEN = [

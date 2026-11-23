@@ -1,4 +1,13 @@
+// a Sensitivity Roll; prompts made while it (or a follow-up from one of its prompts) runs are reactions (SENS_CTX, actions.js prompt_)
 function doSensRoll(extra, label) {
+  SENS_CTX++;
+  try {
+    return sensRollRaw(extra, label);
+  } finally {
+    SENS_CTX--;
+  }
+}
+function sensRollRaw(extra, label) {
   const R = ST.roll,
     zone = R.zone || "P";
   const forcedBy = ST.cur.sensFrom;
@@ -406,6 +415,16 @@ function climax() {
 // with noEjacDelay (Firehose)
 const refractoryTurns = st =>
   regRule(st, "noEjacDelay") ? 0 : 1 + regOwned(st).filter(([, , R]) => R.rules && R.rules.refractoryPlus).length;
+// Base Mechanics, Refractory Period: "Characters cannot Ejaculate back to back … Ejaculation is Disabled for 1 Turn Every time
+// they Ejaculate" (Forced or Willing): refused while it lasts. Ejaculating also drops any Willing Ejaculation chance still pending
+function ejacRefused(st, what) {
+  if (!(st.ejac && st.ejac.refractory > 0)) return false;
+  log("✕ " + what, "Refractory Period: Ejaculation is disabled for " + st.ejac.refractory + " more turn(s)");
+  return true;
+}
+const dropWilling = st => {
+  st.prompts = (st.prompts || []).filter(p => p.kind !== "willing");
+};
 const PROMPT_FN = {
   noop() {},
   statusShake(a) {
@@ -413,6 +432,9 @@ const PROMPT_FN = {
   },
   sensAgain() {
     doSensRoll(0, "Orgasm follow-up");
+  },
+  intSens(a) {
+    sensAs(ST, (a && a.zone) || "P", 0, "Interrupted by " + ((a && a.by) || "their target"));
   },
   sensThree() {
     for (let i = 0; i < 3; i++) {
@@ -444,6 +466,8 @@ const PROMPT_FN = {
     PROMPT_FN.ppMinus800();
   },
   ejacForced(i) {
+    if (ejacRefused(ST, "Forced Ejaculation")) return;
+    dropWilling(ST);
     sustainBreak(ST, "Forced Ejaculation");
     if (auto("corrTrack")) ST.cur.orgBattle = 1;
     {

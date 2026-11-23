@@ -20,6 +20,7 @@ function rollTotal(st, k) {
 function spawnTab(st, near, side) {
   st.uid = uid();
   st.incoming = [];
+  st.sensQ = [];
   st.log = [];
   st.prompts = [];
   if (side) st.side = side;

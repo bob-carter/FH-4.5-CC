@@ -14839,5 +14839,41 @@
    "b": "Base",
    "q": "Making a Violate Roll for a Hole that is already Occupied is possible. Each Cock or Tentacle after the first will cause All Cocks / Tentacles to suffer a Violate Roll Penalty. This is the Formula: … Number of Cocks / Tentacles x 20 = Violate Roll Penalty"
   }
+ ],
+ "entry.quickStrike.any": [
+  {
+   "b": "Physical",
+   "q": "Launch an Undodgeable Physical Offensive Roll."
+  },
+  {
+   "r": "Quick Strike is a toggle on any Physical Offensive Roll, special rolls such as Lip Lock included, like Lock On on a Spell.",
+   "d": "2026-11-23"
+  }
+ ],
+ "semen.refractory": [
+  {
+   "b": "Base",
+   "q": "Whether the Ejactulation was Forced or Willing, Characters cannot Ejaculate back to back and will experience a Refractory Period. Ejactulation is Disabled for 1 Turn Every time they Ejaculate for that individual Cock or Tentacle."
+  }
+ ],
+ "base.interrupt": [
+  {
+   "b": "Base",
+   "q": "A Successful Roll will stop their Action."
+  },
+  {
+   "b": "Base",
+   "q": "A Successful Lewd or Violate Roll will force them to make an Additional Sensitivity Roll."
+  },
+  {
+   "r": "A winning Violate Interrupt also adds a penetration stage, with an Automation toggle; Beastly Desire and Molester track a winning Interrupt on their own.",
+   "d": "2026-11-23"
+  }
+ ],
+ "sens.react": [
+  {
+   "r": "Sensitivity Rolls and Orgasm are treated as Reactionary rolls and share the reaction UI.",
+   "d": "2026-11-23"
+  }
  ]
 }

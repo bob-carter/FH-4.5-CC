@@ -129,6 +129,33 @@ function penInterruptCheck(D, A, p, dmg) {
   D.cur.endureMod = 0;
   return " · " + tabName(D) + "'s penetration of " + tabName(A) + " ended";
 }
+// the Offensive Rolls an Interrupt can be made with: Attack, Grapple, and Lewd / Violate at each zone of theirs it can reach
+function interruptOpts(att) {
+  const L = [
+    ["ATT", "Attack"],
+    ["GRA", "Grapple"]
+  ];
+  const zs = ["O", "P", "A", "CK", "B", "N", "CT"].concat(att ? lewdZonesOf(att).map(([k]) => k) : []);
+  for (const k of ["LEW", "VIO"])
+    for (const z of zs) {
+      if (k === "VIO" && !["O", "P", "A", "CK", "N"].includes(z)) continue;
+      if (att && (zoneBlock(att, k, z) || !bpHasZone(att, z))) continue;
+      L.push([k + ":" + z, RNAME[k] + " · " + (ZONENAME[z] || z)]);
+    }
+  return L;
+}
+// land a roll on t at once, as t (an Interrupt that won: no reactions to it)
+function landOn(t, p) {
+  const prev = ST;
+  ST = t;
+  C = compute(ST);
+  try {
+    ENC_ACT.incAccept({ dataset: { id: p.id } });
+  } finally {
+    ST = prev;
+    C = compute(ST);
+  }
+}
 // defender-side option buttons for an incoming roll
 function holdOptions(p) {
   if (!holdsAny(ST)) return "";
@@ -138,13 +165,11 @@ function holdOptions(p) {
   const end = hasAnyName(ST, ENDURE_SRC.concat(["Armor Piece"])),
     def = hasAnyName(ST, DEFEND_SRC);
   let b = `<span class="hopt"><b class="tiny">While holding:</b> <button class="sm" data-a="incRelease" data-id="${p.id}" title="Let go of everyone you are binding or penetrating, regain Evasion and roll it with +${bonus}">Release + Evasion (+${bonus})</button>`;
-  if (fromHeld && !p.interrupted)
-    b += ["ATT", "GRA", "LEW", "VIO"]
-      .map(
-        k =>
-          `<button class="sm" data-a="incInterrupt" data-id="${p.id}" data-k="${k}" title="Interrupt with an Offensive Roll (costs AP); success stops their action">Interrupt: ${RNAME[k]}</button>`
-      )
-      .join("");
+  if (fromHeld && !p.interrupted) {
+    const opts = interruptOpts(tabOf(p.fromId)),
+      cur = opts.some(([v]) => v === p.intPick) ? p.intPick : opts[0][0];
+    b += `<span class="intpick"><select class="sm" data-a="intPick" data-ev="change" data-id="${p.id}" aria-label="Interrupt with" title="The Offensive Roll to Interrupt with">${opts.map(([v, l]) => `<option value="${v}"${v === cur ? " selected" : ""}>${esc(l)}</option>`).join("")}</select><button class="sm" data-a="incInterrupt" data-id="${p.id}" title="Interrupt with the chosen Offensive Roll (costs AP); success stops their action. Grapple: Binds the limb they used; Lewd / Violate: lands on them (their Sensitivity Roll${auto("intPen") ? ", Violate a penetration stage" : ""})">Interrupt</button></span>`;
+  }
   if ((p.type === "ATT" || p.type === "SPELL") && def.length && !p.defended)
     b += `<button class="sm" data-a="incDefendHold" data-id="${p.id}" title="${esc(def.join(", "))}: take it without the penetration ending">Defend (${esc(def[0])})</button>`;
   if ((p.type === "ATT" || p.type === "SPELL") && end.length)
@@ -431,27 +456,47 @@ const HOLD_ACT = {
     p.defended = true;
     ENC_ACT.incAccept(el);
   },
+  intPick(el) {
+    const p = (ST.incoming || []).find(x => x.id === el.dataset.id);
+    if (p) p.intPick = el.value;
+  },
+  // Interrupt (Defense While Grabbing & Penetrating): an Offensive Roll in place of a reaction; a Successful Roll stops their
+  // Action. A Grapple Binds the limb they used; a Lewd / Violate lands on them (their Additional Sensitivity Roll, the on-hit
+  // Traits such as Beastly Desire / Molester, and, for a Violate, a penetration stage unless the intPen automation is off)
   incInterrupt(el) {
     const p = (ST.incoming || []).find(x => x.id === el.dataset.id);
     if (!p) return;
-    const k = el.dataset.k,
-      R = ST.roll,
-      att = tabOf(p.fromId);
-    const keep = { type: R.type, vs: R.vs, part: R.part };
+    const att = tabOf(p.fromId),
+      pick = el.dataset.k || p.intPick || interruptOpts(att)[0][0],
+      [k, z] = pick.split(":"),
+      R = ST.roll;
+    const lands = !!att && (k === "LEW" || k === "VIO") && att !== ST;
+    const keep = { type: R.type, vs: R.vs, part: R.part, vsZone: R.vsZone, vsPart: R.vsPart };
     R.type = k;
-    R.vs = "";
-    const prev = R.lastC;
-    doCombatRoll();
+    R.vs = lands ? TAB_ID(att) : "";
+    if (z) R.vsZone = z;
+    const prev = R.lastC,
+      n0 = lands ? (att.incoming || []).length : 0;
+    R._interrupt = 1; // its success is known here: no "Did it land?" question
+    try {
+      doCombatRoll();
+    } finally {
+      delete R._interrupt;
+    }
+    const sent = lands ? (att.incoming || []).slice(n0).filter(q => q.fromId === TAB_ID(ST)) : [];
     Object.assign(R, keep);
-    p.interrupted = true;
+    const drop = () => sent.length && (att.incoming = att.incoming.filter(q => !sent.includes(q)));
     if (R.lastC === prev) {
+      drop();
       commit();
       return;
     }
+    p.interrupted = true;
     let t = R.lastC.total;
     if (k === "VIO" && regBoost(ST, "girthyInterrupt")) t *= 2;
     const win = ST.id.type === "Enemy" ? t > p.total : t >= p.total;
     if (!win) {
+      drop();
       log(
         "Interrupt failed",
         RNAME[k] + " " + t + " vs " + p.total + ": you can still Endure, Defend, contest or accept"
@@ -475,16 +520,43 @@ const HOLD_ACT = {
         extra = " · " + tabName(att) + "'s " + limb + " Bound";
       }
     }
-    if (att && (k === "LEW" || k === "VIO")) {
+    if (lands && sent.length) {
+      const q = sent[0];
+      drop();
+      att.incoming.push(q);
+      q.interrupt = 1;
+      if (k === "VIO" && !auto("intPen")) q.noPen = 1;
+      landOn(att, q);
+      extra =
+        " · it lands on " +
+        tabName(att) +
+        " at their " +
+        (ZONENAME[q.zone] || q.zone) +
+        " (their Sensitivity Roll" +
+        (k === "VIO" && !q.noPen ? ", a penetration stage" : "") +
+        ")";
+    } else if (att && (k === "LEW" || k === "VIO")) {
       att.prompts = att.prompts || [];
       att.prompts.push({
         id: uid(),
         title: "Interrupted by " + tabName(ST),
-        text: "Your action was interrupted with a " + RNAME[k] + " Roll: make an additional Sensitivity Roll.",
-        btns: [{ label: "Roll Sensitivity", fn: "sensAgain", cls: "alt" }]
+        text:
+          "Your action was interrupted with a " +
+          RNAME[k] +
+          " Roll at your " +
+          (ZONENAME[z] || z || "body") +
+          ": make an Additional Sensitivity Roll.",
+        btns: [{ label: "Roll Sensitivity", fn: "intSens", arg: { zone: z || "P", by: tabName(ST) }, cls: "alt" }]
       });
-      extra = " · " + tabName(att) + " must make an extra Sensitivity Roll";
+      extra = " · " + tabName(att) + " must make an Additional Sensitivity Roll";
     }
+    if (!lands || !sent.length)
+      extra += landedHooks(
+        ST,
+        att || null,
+        { type: k, label: "Interrupt (" + RNAME[k] + ")", total: t, dmg: 0, zone: z || "" },
+        0
+      );
     log("Interrupted " + p.from + "'s " + p.label, RNAME[k] + " " + t + " vs " + p.total + ": action stopped" + extra);
     tellAttacker(p, "Interrupted by " + tabName(ST) + " (" + RNAME[k] + " " + t + ")" + extra);
     commit();

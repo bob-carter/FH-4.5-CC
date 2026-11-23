@@ -160,9 +160,20 @@ function rxOrderHTML(p) {
   });
   return `<div class="rxorder small"><span class="muted">Reaction order:</span> ${parts.join('<span class="muted"> → </span>')}<span class="muted"> → </span><span class="rxstep ${current ? "" : "on"}">${current ? "lands if none succeed" : "Accept: it lands"}</span></div>`;
 }
+function sensQHTML() {
+  return (ST.sensQ || [])
+    .map(
+      q =>
+        `<div class="prompt"><b>${esc(q.p.from)}</b>'s <b>${esc(q.p.label)}</b> landed at your <b>${esc(ZONENAME[q.p.zone] || q.p.zone)}</b>: Sensitivity Roll to make.<div class="flex" style="margin-top:6px"><button class="sm primary" data-a="sensReact" data-id="${q.id}">Roll Sensitivity (d${C.dice.SEN})</button></div></div>`
+    )
+    .join("");
+}
 function renderIncoming() {
   const L = ST.incoming || [];
-  if (!L.length) return "";
+  if (!L.length)
+    return (ST.sensQ || []).length
+      ? `<div class="card incoming" data-j="inc"><h4>⚔ Reactions for ${esc(tabName(ST))}</h4>${sensQHTML()}</div>`
+      : "";
   return `<div class="card incoming" data-j="inc"><h4>⚔ Rolls against ${esc(tabName(ST))} <span class="r small muted">${L.length} pending${L.length > 1 ? ", answer top first" : ""}</span></h4>${L.map(
     (p, cardI) => {
       const chain = defenseChain(p, C, ST);
@@ -182,7 +193,7 @@ function renderIncoming() {
           ""
         )}${contests.length ? `<button class="sm" data-a="incSkip" data-id="${p.id}" data-k="${next.join(" ")}" title="Don't roll this one: go straight to the next reaction">Skip ${esc([...new Set(contests.map(([, r]) => RNAME[r]))].join(" or "))}</button>` : ""}${others ? `<span class="rxgap small muted">Other reactions:</span>${others}` : ""}<span class="rxgap"></span><button class="sm ${noStep ? "primary" : ""}" data-a="incAccept" data-id="${p.id}">Accept outcome</button><button class="sm" data-a="incNegate" data-id="${p.id}">Negate</button>${!next.length ? '<span class="small muted">No reactionary roll left to contest with.</span>' : ""}</div>${holdOptions(p) ? `<div class="flex" style="margin-top:4px">${holdOptions(p)}${boundOptions(p)}</div>` : ""}</div>`;
     }
-  ).join("")}</div>`;
+  ).join("")}${sensQHTML()}</div>`;
 }
 
 // ---- attacker side: who a roll is aimed at (single character, a whole Group for AOE / Whirlwind Dance, everyone for Omni)
@@ -947,9 +958,10 @@ function willingChance(A, p) {
     hit = pct >= 100 || p.rawRoll > p.rawDice * (1 - pct / 100);
   if (!hit) return "";
   delete A.cur.ejacBoost; /* Handjob (Hypnotic Suggestion): one roll's chance 20 % higher */
-  A.prompts = A.prompts || [];
+  dropWilling(A); // one chance pending at a time: the newest replaces an unanswered one
   A.prompts.push({
     id: uid(),
+    kind: "willing",
     title: "Willing Ejaculation",
     text:
       "Your " +
@@ -1232,6 +1244,73 @@ function tellAttacker(p, msg) {
     });
   }
 }
+// the Sensitivity Roll a landed Lewd / Violate brings (Accept, or later from its React card: sensReact): its modifiers and the
+// payload's effects on it; returns the log text
+function sensLand(p) {
+  const R = ST.roll;
+  let msg = "";
+  const kc = R.cloth;
+  if (p.bareSkin) R.cloth = "0";
+  if (p.noNegSens) ST.cur.noNegSens = 1;
+  const ex = p.sensBonus | 0;
+  ST.cur.lastHit = p.total | 0;
+  if (p.ppX) ST.cur.ppX = p.ppX;
+  if (p.sexDmgX) {
+    ST.cur.sexDmgX = p.sexDmgX;
+    ST.cur.manaX = (ST.cur.manaX ?? 1) * p.sexDmgX;
+  }
+  if (p.sensCut) ST.cur.sensCut = p.sensCut;
+  if (p.bloom) ST.cur.bloomX = 1;
+  if (p.barPen) ST.cur.barPenX = 1;
+  if (p.milker) {
+    const lac = ST.status.some(s => s.name === "Lactating");
+    const lj = lac && !!regFirst("lactManaFree", ST);
+    if (lac && !lj) ST.cur.lactX = (ST.cur.lactX ?? 1) * 3;
+    if (lj) msg += "Lajja: no Mana lost from Lactation · ";
+    else if (regBoost(tabOf(p.fromId), "milkerLactates")) {
+      if (!lac && lactForce(ST)) lactCause(ST, "Milker Tentacle");
+      const r = rnd(25);
+      ST.cur.mm = Math.max(0, ST.cur.mm - r);
+      msg += "Milker Tentacle: Lactating, d25 = " + r + " Mana lost · ";
+    } else if (lac) msg += "Milker Tentacle: Lactation Mana loss ×3 · ";
+  }
+  if (auto("corrTrack")) ST.cur.sensFrom = p.fromId;
+  doSensRoll(ex, "from " + p.from);
+  const s1 = R.lastS ? R.lastS.total : "";
+  if ((p.zone === "B" || p.zone === "N") && ST.status.some(s => s.name === "Lactating")) {
+    const A = tabOf(p.fromId),
+      mc = A ? milkContact(A, ST, false) : "";
+    if (mc) msg += mc.slice(3) + " · ";
+  }
+  /* the sprayed Milk touches whoever stimulated them */ if (p.doubleSens) {
+    if (p.ppX) ST.cur.ppX = p.ppX;
+    doSensRoll(ex, "from " + p.from + " (second roll)");
+  }
+  R.cloth = kc;
+  msg +=
+    "Sensitivity Roll " +
+    s1 +
+    (p.doubleSens ? " and " + (R.lastS ? R.lastS.total : "") : "") +
+    (ex ? " (+" + ex + ")" : "");
+  return msg;
+}
+// Sensitivity Rolls wait as reactions (automation sensAuto off): one React card per landed roll, rolled with sensReact
+function sensQueue(st, p) {
+  p._sensQ = 1;
+  (st.sensQ = st.sensQ || []).push({ id: uid(), p, mul: st.cur.sensMul, heal: st.cur.lewdHeal ? 1 : 0 });
+  delete st.cur.sensMul;
+  delete st.cur.lewdHeal;
+}
+// Level Drain: a Sensitivity Roll of 56+ from a Lewd / Violate of theirs costs a Level unless Resisted
+function levelDrainTxt(p) {
+  const A2 = tabOf(p.fromId);
+  if (A2 && regRule(A2, "levelDrain") && !p.gentle && !p.noSens && !resCheck(ST, ST.roll.lastS.total, "Level Drain")) {
+    ST.lvl.level = Math.max(1, ST.lvl.level - 1);
+    ST.cur.drained = (ST.cur.drained | 0) + 1;
+    return " · Level Drain: −1 Level (restored after battle)";
+  }
+  return "";
+}
 function takeIncoming(id) {
   const L = ST.incoming || [];
   const i = L.findIndex(p => p.id === id);
@@ -1371,6 +1450,7 @@ const ENC_ACT = {
     const c = JSON.parse(JSON.stringify(ST));
     c.uid = uid();
     c.incoming = [];
+    c.sensQ = [];
     c.log = [];
     c.prompts = [];
     c.roll.vs = "";
@@ -1390,6 +1470,32 @@ const ENC_ACT = {
     copyText(r.summary).then(ok =>
       showToast(ok ? "Roll summary copied" : "Couldn't copy: your browser blocked clipboard access")
     );
+  },
+  // a waiting Sensitivity Roll (React card): rolled now, with the landed roll's modifiers
+  sensReact(el) {
+    const L = ST.sensQ || [],
+      i = L.findIndex(q => q.id === el.dataset.id);
+    if (i < 0) return;
+    const q = L.splice(i, 1)[0],
+      p = q.p,
+      R = ST.roll;
+    R.zone = p.zone;
+    R.src = p.type === "LEW" ? "Lewd" : "Violate";
+    if (q.mul) ST.cur.sensMul = q.mul;
+    if (q.heal) ST.cur.lewdHeal = 1;
+    const wasDef = defeatedNow(ST);
+    let msg = sensLand(p);
+    if (R.lastS && R.lastS.total >= 56) msg += levelDrainTxt(p);
+    C = compute(ST);
+    if (!wasDef && defeatedNow(ST)) msg += corrEvent(tabOf(p.fromId), 4, "defeated " + tabName(ST) + " via rape");
+    log(
+      "Sensitivity Roll",
+      p.from + "'s " + p.label + " at your " + (ZONENAME[p.zone] || p.zone) + ": " + msg,
+      "",
+      "sens"
+    );
+    tellAttacker(p, tabName(ST) + "'s Sensitivity Roll: " + msg);
+    commit();
   },
   incAccept(el) {
     const p = takeIncoming(el.dataset.id);
@@ -1768,50 +1874,10 @@ const ENC_ACT = {
         if (auto("sensPP")) ST.cur.pp = Math.min(C.ppMax, ST.cur.pp + n);
         msg += "Gentle Lover: +" + n + " PP without a Sensitivity Roll";
       } else if (p.noSens) msg += p.oralNo ? "Oral: no Pleasure or Sensitivity Roll" : "Sensitivity Roll held back";
+      else if (auto("sensAuto")) msg += sensLand(p);
       else {
-        const kc = R.cloth;
-        if (p.bareSkin) R.cloth = "0";
-        if (p.noNegSens) ST.cur.noNegSens = 1;
-        const ex = p.sensBonus | 0;
-        ST.cur.lastHit = p.total | 0;
-        if (p.ppX) ST.cur.ppX = p.ppX;
-        if (p.sexDmgX) {
-          ST.cur.sexDmgX = p.sexDmgX;
-          ST.cur.manaX = (ST.cur.manaX ?? 1) * p.sexDmgX;
-        }
-        if (p.sensCut) ST.cur.sensCut = p.sensCut;
-        if (p.bloom) ST.cur.bloomX = 1;
-        if (p.barPen) ST.cur.barPenX = 1;
-        if (p.milker) {
-          const lac = ST.status.some(s => s.name === "Lactating");
-          const lj = lac && !!regFirst("lactManaFree", ST);
-          if (lac && !lj) ST.cur.lactX = (ST.cur.lactX ?? 1) * 3;
-          if (lj) msg += "Lajja: no Mana lost from Lactation · ";
-          else if (regBoost(tabOf(p.fromId), "milkerLactates")) {
-            if (!lac && lactForce(ST)) lactCause(ST, "Milker Tentacle");
-            const r = rnd(25);
-            ST.cur.mm = Math.max(0, ST.cur.mm - r);
-            msg += "Milker Tentacle: Lactating, d25 = " + r + " Mana lost · ";
-          } else if (lac) msg += "Milker Tentacle: Lactation Mana loss ×3 · ";
-        }
-        if (auto("corrTrack")) ST.cur.sensFrom = p.fromId;
-        doSensRoll(ex, "from " + p.from);
-        const s1 = R.lastS ? R.lastS.total : "";
-        if ((p.zone === "B" || p.zone === "N") && ST.status.some(s => s.name === "Lactating")) {
-          const A = tabOf(p.fromId),
-            mc = A ? milkContact(A, ST, false) : "";
-          if (mc) msg += mc.slice(3) + " · ";
-        }
-        /* the sprayed Milk touches whoever stimulated them */ if (p.doubleSens) {
-          if (p.ppX) ST.cur.ppX = p.ppX;
-          doSensRoll(ex, "from " + p.from + " (second roll)");
-        }
-        R.cloth = kc;
-        msg +=
-          "Sensitivity Roll " +
-          s1 +
-          (p.doubleSens ? " and " + (R.lastS ? R.lastS.total : "") : "") +
-          (ex ? " (+" + ex + ")" : "");
+        sensQueue(ST, p);
+        msg += "Sensitivity Roll to make (React)";
       }
       openSec(ST, "s2");
     } else if (p.type === "CUR") {
@@ -1838,20 +1904,8 @@ const ENC_ACT = {
       const t = S.land(p);
       if (t) msg += " · " + t;
     }
-    if ((p.type === "LEW" || p.type === "VIO") && ST.roll.lastS && ST.roll.lastS.total >= 56) {
-      const A2 = tabOf(p.fromId);
-      if (
-        A2 &&
-        regRule(A2, "levelDrain") &&
-        !p.gentle &&
-        !p.noSens &&
-        !resCheck(ST, ST.roll.lastS.total, "Level Drain")
-      ) {
-        ST.lvl.level = Math.max(1, ST.lvl.level - 1);
-        ST.cur.drained = (ST.cur.drained | 0) + 1;
-        msg += " · Level Drain: −1 Level (restored after battle)";
-      }
-    }
+    if ((p.type === "LEW" || p.type === "VIO") && !p._sensQ && ST.roll.lastS && ST.roll.lastS.total >= 56)
+      msg += levelDrainTxt(p);
     if ((p.type === "LEW" || p.type === "VIO") && !wasDef) {
       C = compute(ST);
       if (defeatedNow(ST)) msg += corrEvent(tabOf(p.fromId), 4, "defeated " + tabName(ST) + " via rape");

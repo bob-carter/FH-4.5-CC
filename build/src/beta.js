@@ -81,6 +81,19 @@ function betaTop() {
        ? `<select class="bsheetwho" data-a="bSheetWho" data-ev="change" aria-label="Whose sheet" title="Whose sheet: the active character">${TABS.map(t => `<option value="${TAB_ID(t)}" ${t === ST ? "selected" : ""}>${esc(tabName(t))}</option>`).join("")}</select>`
        : `<span class="small muted">${esc(tabName(ST))}</span>`
    }
+   ${
+     TABS.length > 1 && page === "play" && !betaPhone()
+       ? `<select class="bsheetn" data-a="bCols" data-ev="change" aria-label="Sheets side by side" title="How many sheets to show side by side; clicking a character shows them in one of these columns">${[
+           1, 2, 3, 4
+         ]
+           .filter(k => k <= TABS.length)
+           .map(
+             k =>
+               `<option value="${k}" ${betaPanes().length === k ? "selected" : ""}>${k === 1 ? "1 sheet" : k + " sheets"}</option>`
+           )
+           .join("")}</select>`
+       : ""
+   }
    <button class="bmode" data-a="bTable" title="Table setup: how your table plays and who controls each character">${esc(mode)} ▾</button>${TABS.length > 1 && page === "play" ? `<button class="sm ${LAYOUT.posOpen ? "primary" : ""}" data-a="bPos" aria-expanded="${LAYOUT.posOpen ? "true" : "false"}" title="Encounter groups, Near / Far / Distant, teams">Positions</button>` : ""}
    <span class="bsync">${syncWalkBar()}${T.mode === "players" ? `<button class="sm ${sendN ? "primary" : ""}" data-a="bSend" title="Copy what the other sheets need from this one">Send${sendN ? " · " + sendN : ""}</button><button class="sm" data-a="importOpen" title="Paste what another sheet sent">Paste</button>` : ""}<button class="sm" data-a="undoLast" ${UNDO.length ? "" : "disabled"} title="${UNDO.length ? "Undo: " + esc(UNDO[UNDO.length - 1].what) + " (Ctrl+Z)" : "Nothing to undo yet"}">↶ Undo</button><button class="sm" data-a="bRecap" title="What happened since you last shared it, ready to paste">Recap${betaNewCount() ? " · " + betaNewCount() : ""}</button></span>
    <span class="bmore"><button class="sm" data-a="bMenu" aria-haspopup="true" aria-expanded="${BETA_MENU ? "true" : "false"}">More ▾</button>${BETA_MENU ? betaMenu() : ""}</span></div>
@@ -95,8 +108,14 @@ function betaMenu() {
    ${TABS.length > 1 ? `<div class="bml">Columns</div><label class="inline small bmchk" title="The first column never changes on its own"><input type="checkbox" data-a="layoutAnchor" data-ev="change" ${LAYOUT.anchor ? "checked" : ""}>Anchor the first column</label><label class="inline small bmchk" title="A character who is rolled against appears in a column (not the anchored one)"><input type="checkbox" data-a="layoutFollow" data-ev="change" ${LAYOUT.follow ? "checked" : ""}>Follow incoming rolls</label>` : ""}
    <div class="bmsep"></div>${it("bClassic", "Classic layout", "Go back to the old layout (More › New layout returns here)")}</div>`;
 }
-// one chip per character, with their Main Body HP: tap to show or hide their column (up to 4 side by side; on a phone, tap to
-// switch to them). The badge counts rolls waiting on them; ✕ closes the character
+// the column a character shown from a chip takes: the last one that isn't anchored and isn't the active character's
+function betaSlot(P, cur) {
+  const me = cur ? TAB_ID(cur) : "";
+  for (let i = P.length - 1; i >= 0; i--) if (P[i] !== me && !(LAYOUT.anchor && i === 0 && P.length > 1)) return i;
+  return P.length - 1;
+}
+// one chip per character, with their Main Body HP: tap to show them in a column (the Sheets drop-down sets how many; on a
+// phone, tap to switch to them). The badge counts rolls waiting on them; ✕ closes the character
 const BETA_EYE =
   '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>';
 const BETA_EYE_OFF =
@@ -105,7 +124,7 @@ function betaChips() {
   const shown = new Set(betaPanes().map(TAB_ID)),
     phone = betaPhone();
   return `<div class="bchips">${TABS.map((s, i) => {
-    const n = (s.incoming || []).length,
+    const n = (s.incoming || []).length + (s.sensQ || []).length,
       own = betaBadge(s, true),
       sC = s === ST && C ? C : computeFor(s),
       mb = sC.parts.find(p => p.n === "Main Body") || sC.parts[0],
@@ -116,7 +135,7 @@ function betaChips() {
     return `<span class="bchip ${on ? "shown" : ""}${s === ST ? " cur" : ""}" data-a="bShow" data-i="${i}" data-drag="${TAB_ID(s)}" role="button" tabindex="0" aria-pressed="${on}" style="--side:${sideColor(sideOf(s))}" title="${esc(tabName(s))} · ${esc(s.id.type === "Enemy" ? s.enemy.cat : s.id.type)}${own ? " · " + esc(own) : ""} · ${mb ? esc(mb.n) + " " + cu + "/" + mx : ""}: ${why}">${s.id.img ? `<img class="thumb" src="${esc(s.id.img)}" alt="">` : `<i class="dot"></i>`}<b>${esc(tabName(s))}</b>${mb ? `<span class="bchp ${mx && cu / mx <= 0.25 ? "low" : ""}" aria-hidden="true"><i style="width:${mx ? Math.max(0, Math.min(100, (cu / mx) * 100)) : 0}%"></i></span><span class="bchn">${cu}</span>` : ""}${own ? `<span class="tiny muted">${esc(own)}</span>` : ""}${n ? `<span class="badge" title="${n} roll${n > 1 ? "s" : ""} to answer">${n}</span>` : ""}${TABS.length > 1 && !phone ? `<button class="beye ${on ? "on" : ""}" data-a="bEye" data-i="${i}" title="${on ? "Hide" : "Show"} ${esc(tabName(s))}'s column" aria-label="${on ? "Hide" : "Show"} ${esc(tabName(s))}'s column" aria-pressed="${on}">${on ? BETA_EYE : BETA_EYE_OFF}</button>` : ""}<button class="x" data-a="tabClose" data-i="${i}" title="Close ${esc(tabName(s))}" aria-label="Close ${esc(tabName(s))}">✕</button></span>`;
   }).join(
     ""
-  )}<button class="sm" data-a="tabNew" title="New blank character">+ New</button><button class="sm" data-a="tabDup" title="Copy ${esc(tabName(ST))} (e.g. several identical enemies)">Duplicate</button>${TABS.length > 1 && !phone ? `<span class="tiny muted bchint">Tap a character to make them active · the eye shows or hides their column (up to 4) · drag to reorder</span>` : ""}</div>`;
+  )}<button class="sm" data-a="tabNew" title="New blank character">+ New</button><button class="sm" data-a="tabDup" title="Copy ${esc(tabName(ST))} (e.g. several identical enemies)">Duplicate</button>${TABS.length > 1 && !phone ? `<span class="tiny muted bchint">Tap a character to show them and make them active · the Sheets drop-down sets how many columns · drag to reorder</span>` : ""}</div>`;
 }
 // who controls a character, in a few words (the column header and the chips)
 function betaBadge(s, short) {
@@ -669,6 +688,10 @@ function betaAutoReact(st) {
         p2 = L2[0];
       if (p2 && JSON.stringify([L2.length, p2.id, p2.done, p2.tried, p2.skipped]) === sig) break; // nothing moved: leave it to the player
     }
+    while ((ST.sensQ || []).length && guard++ < 48 && $("#modal").hidden) {
+      ACT.sensReact({ dataset: { id: ST.sensQ[0].id } });
+      did++;
+    }
   } finally {
     if (TABS.includes(prev)) ST = prev;
     C = compute(ST);
@@ -716,13 +739,13 @@ const BETA_ACT = {
     if (s0 && !betaPhone() && TABS.length > 1) {
       const id = TAB_ID(s0),
         P = betaPanes().map(TAB_ID);
+      const was = ST;
       ST = s0;
       C = compute(ST);
       if (!P.includes(id)) {
-        if (P.length >= 4) {
-          showToast(tabName(tabOf(P[3])) + "'s column now shows " + tabName(s0));
-          P[3] = id;
-        } else P.push(id);
+        const k = betaSlot(P, was);
+        if (P.length > 1) showToast(tabName(tabOf(P[k])) + "'s column now shows " + tabName(s0));
+        P[k] = id;
         LAYOUT.panes = P;
         LAYOUT.n = P.length;
       }
@@ -752,10 +775,9 @@ const BETA_ACT = {
       P = P.filter(x => x !== id);
       if (ST === s) ST = tabOf(P[0]);
     } else {
-      if (P.length >= 4) {
-        showToast(tabName(tabOf(P[3])) + "'s column now shows " + tabName(s));
-        P[3] = id;
-      } else P.push(id);
+      const k = betaSlot(P, ST);
+      if (P.length > 1) showToast(tabName(tabOf(P[k])) + "'s column now shows " + tabName(s));
+      P[k] = id;
       ST = s;
     }
     LAYOUT.panes = P;
@@ -782,9 +804,19 @@ const BETA_ACT = {
     $("#topbar").innerHTML = betaTop();
     window.scrollTo(0, 0);
   },
+  // the Sheets drop-down: how many columns; fewer keeps the active character's, more fills them with the next characters
   bCols(el) {
-    LAYOUT.n = +el.dataset.v || 1;
-    if (LAYOUT.n > 1 && !LAYOUT.panes.includes(TAB_ID(ST))) LAYOUT.panes.unshift(TAB_ID(ST));
+    const n = Math.max(1, Math.min(4, +(el.value || el.dataset.v) || 1));
+    const P0 = betaPanes().map(TAB_ID);
+    let P = P0;
+    if (n < P0.length) {
+      const me = TAB_ID(ST);
+      const keep = P0.filter((id, i) => id === me || (LAYOUT.anchor && i === 0));
+      P = keep.concat(P0.filter(id => !keep.includes(id))).slice(0, n);
+      P.sort((a, b) => P0.indexOf(a) - P0.indexOf(b));
+    }
+    LAYOUT.panes = P;
+    LAYOUT.n = n;
     commit();
   },
   bLogF(el) {

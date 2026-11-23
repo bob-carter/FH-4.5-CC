@@ -55,9 +55,11 @@ function log(title, body, mods, cls) {
   ST.log.unshift({ title, body, mods, cls, turn: ST.cur.turn, t: Date.now() });
   if (ST.log.length > 500) ST.log.length = 500;
 }
+// SENS_CTX: inside a Sensitivity Roll or one of its follow-ups (Orgasm, ejaculation …): the prompt is a reaction (rx "sens")
+let SENS_CTX = 0;
 function prompt_(title, text, btns) {
   ST.prompts = ST.prompts.filter(p => p.title !== title);
-  ST.prompts.push({ id: uid(), title, text, btns });
+  ST.prompts.push(Object.assign({ id: uid(), title, text, btns }, SENS_CTX > 0 ? { rx: "sens" } : {}));
   if (ST.prompts.length > 8) ST.prompts.shift();
 }
 function setPath(path, val) {
@@ -1085,6 +1087,10 @@ function doCombatRoll() {
       dmg = fl(dmg / 2);
       extra.push(sr.name + " ½");
     }
+    if (quickStrikeNow(ST)) {
+      dmg = fl(dmg / 2);
+      extra.push("Quick Strike ½");
+    }
     if (C.horde && C.horde.idx > 1 && key === "ATT") {
       dmg *= C.horde.idx;
       extra.push("Horde (" + C.horde.name + ") ×" + C.horde.idx);
@@ -1358,9 +1364,12 @@ function doCombatRoll() {
   // Quick Strike / Lock On: Unavoidable, past Mana Barrier and Shields, and the reactions they name (only this roll)
   const pierce = [
     sr && sr.unavoid ? sr.name : "",
-    (spell || ts) && lockOnNow(ST, spell ? R.spType || "Single" : tsType(ts)) ? "Lock On" : ""
+    (spell || ts) && lockOnNow(ST, spell ? R.spType || "Single" : tsType(ts)) ? "Lock On" : "",
+    quickStrikeNow(ST) ? "Quick Strike" : ""
   ].filter(Boolean);
-  const bypass = pierce.length ? ["Block"].concat((sr && sr.bypass) || []) : [];
+  const bypass = pierce.length
+    ? ["Block"].concat((sr && sr.bypass) || [], pierce.includes("Quick Strike") ? ["Portal Creation"] : [])
+    : [];
   const vsT = R.vs && tabOf(R.vs);
   const sent =
     key && type !== "BAR" && !(sr && sr.trap) && !gateTxt
@@ -1443,6 +1452,7 @@ function doCombatRoll() {
     type !== "BAR" &&
     !(sr && (sr.trap || sr.replace)) &&
     auto("askLanded") &&
+    !R._interrupt &&
     !rollTargets().length &&
     (OFFR.includes(key) || spell || ts) &&
     LANDED_TRAITS.some(n => hasName(ST, n))

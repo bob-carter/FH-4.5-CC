@@ -1628,6 +1628,7 @@ function compCopy(n) {
   const c = JSON.parse(JSON.stringify(s));
   c.uid = uid();
   c.incoming = [];
+  c.sensQ = [];
   const base = (c.id.name || "Character").trim() || "Character";
   if (TABS.some(t => t.id.name === base)) {
     let k = 2;
@@ -2386,6 +2387,7 @@ function syncOpenFromCompendium(n, want) {
   const c = JSON.parse(JSON.stringify(s));
   c.uid = want;
   c.incoming = [];
+  c.sensQ = [];
   openTab(c, true);
   encNormalize();
   importGroup(ST);

@@ -69,7 +69,12 @@ const ACT = {
     if (!p) return;
     const b = p.btns[+el.dataset.i];
     ST.prompts = ST.prompts.filter(x => x !== p);
-    if (b && PROMPT_FN[b.fn]) PROMPT_FN[b.fn](b.arg);
+    if (p.rx) SENS_CTX++;
+    try {
+      if (b && PROMPT_FN[b.fn]) PROMPT_FN[b.fn](b.arg);
+    } finally {
+      if (p.rx) SENS_CTX--;
+    }
     commit();
   },
   promptDismiss(el) {
@@ -941,7 +946,11 @@ const ACT = {
   ejaculate(el) {
     if (auto("corrTrack")) ST.cur.orgBattle = 1;
     if (el.dataset.k === "Forced") PROMPT_FN.ejacForced(-1);
-    else {
+    else if (ejacRefused(ST, "Willing Ejaculation")) {
+      commit();
+      return;
+    } else {
+      dropWilling(ST);
       {
         const ch = cumHook(ST, true);
         if (ch) log("Semen", ch.slice(3));
@@ -1093,6 +1102,7 @@ function slotPut(s) {
   const c = migrate(JSON.parse(JSON.stringify(s)));
   delete c.cc;
   c.incoming = [];
+  c.sensQ = [];
   const base = (c.id.name || "Character").trim() || "Character";
   let n = base,
     k = 2;

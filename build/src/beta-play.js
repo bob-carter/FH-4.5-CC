@@ -182,18 +182,38 @@ function bpWhere(p) {
         ? (p.part || "—") + " (" + (ZONENAME[p.zone] || p.zone) + ")"
         : p.part || "—";
 }
+// a Sensitivity Roll waiting as a reaction (encounter.js sensQueue), and the steps a Sensitivity Roll brings (Orgasm, follow-up
+// rolls, ejaculation: prompts tagged rx "sens"): React cards like the ones for incoming rolls
+function bpSensCard(s, q, n, many) {
+  const p = q.p;
+  return `<div class="bpcard prompt" style="--rkc:var(--rk-sen)">${many ? `<span class="bpn rxnum">${n}</span>` : ""}<div class="bplbl warn">Sensitivity Roll · ${esc(p.from)} → ${esc(tabName(s))}</div>
+     <div class="bptot"><span class="num">${p.total}</span><span><b>${esc(p.label)}</b> landed<br><span class="muted small">at ${esc(bpWhere(p))}</span></span></div>
+     <div class="rxorder small"><span class="muted">Reaction order:</span> <span class="rxstep on"><b>1</b> Sensitivity Roll</span><span class="muted"> → </span><span class="rxstep">Orgasm at 56+</span></div>
+     <div class="small">The roll landed: make its Sensitivity Roll${p.sensBonus ? " (+" + (p.sensBonus | 0) + ")" : ""}${p.doubleSens ? " (twice)" : ""}.</div>
+     <div class="bpbtns"><button class="bpbig primary" data-a="sensReact" data-id="${q.id}" title="Roll Sensitivity with this character's modifiers for the ${esc(ZONENAME[p.zone] || p.zone)}">Sensitivity <span class="num">d${C.dice.SEN}</span></button></div></div>`;
+}
+function bpSensStep(p) {
+  const btns = p.btns.map((b, k) => {
+    const big = b.cls === "primary" || b.cls === "alt";
+    return `<button class="${big ? "bpbig primary" : "sm"}" data-a="promptBtn" data-id="${p.id}" data-i="${k}">${esc(b.label)}</button>`;
+  });
+  return `<div class="bpcard prompt" style="--rkc:var(--rk-sen)"><div class="bplbl warn">${esc(p.title)}</div>
+     <div class="rxorder small"><span class="muted">Reaction order:</span> <span class="rxstep over"><b>1</b> Sensitivity Roll ✕</span><span class="muted"> → </span><span class="rxstep on"><b>2</b> ${esc(p.title.replace(/ (.*)$/, ""))}</span></div>
+     <div class="small">${esc(p.text)}${p.sent ? ` <span class="muted">Sent in state ${p.sent | 0}.</span>` : ""}</div><div class="bpbtns">${btns.join("")}${p.btns.some(b => /^(Not now|No|Skip|Keep)/.test(b.label) || b.fn === "none") ? "" : `<button class="sm" data-a="promptDismiss" data-id="${p.id}">Not now</button>`}</div></div>`;
+}
 function bpReact(s, T) {
   const L = s.incoming || [],
+    Q = s.sensQ || [],
     P = s.prompts || [];
   const ans = bpAnswers(s);
-  if (!L.length && !P.length) return ans ? `<section class="bsec bpreact">${ans}</section>` : "";
+  if (!L.length && !P.length && !Q.length) return ans ? `<section class="bsec bpreact">${ans}</section>` : "";
   let tell = "";
   if (T.mode === "gm" && tblPlayer(s) && T.ask && L.length)
     tell = `<div class="bask">Ask ${esc(tblPlayer(s))} how ${esc(tabName(s))} reacts, then click their choice. <button class="sm" data-a="bAskCopy">Copy the question</button></div>`;
   if (T.mode === "players" && !s.ctl && L.length)
     tell = `<div class="bask">${esc(tabName(s))} answers on ${esc(tblOwner(s) === "GM" ? "the GM's" : tblOwner(s) + "'s")} sheet: Send, and they react there.</div>`;
   const autoBtn =
-    L.length && s.id.type === "Enemy" && (T.mode !== "players" || s.ctl)
+    (L.length || Q.length) && s.id.type === "Enemy" && (T.mode !== "players" || s.ctl)
       ? `<button class="sm" data-a="bAutoReact" title="Roll this character's reactions in order (the first contest each time) until every roll is answered">Auto-react</button>`
       : "";
   const cards = L.map((p, n) => {
@@ -240,11 +260,18 @@ function bpReact(s, T) {
      <div class="bpbtns">${big}${contests.length ? `<button class="sm" data-a="incSkip" data-id="${p.id}" data-k="${next.join(" ")}" title="Don&#39;t roll this one: go straight to the next reaction">Skip ${esc([...new Set(contests.map(([, r]) => RNAME[r]))].join(" or "))}</button>` : ""}<button class="sm ${contests.length || dnNow ? "" : "primary"}" data-a="incAccept" data-id="${p.id}"${dnNow ? ` title="Take the hit without rolling Damage Negation"` : ""}>${dnNow ? "Accept without it" : "Accept"}</button><button class="sm" data-a="incNegate" data-id="${p.id}" title="The table agrees it doesn't happen">Negate</button></div>
      ${others || holds ? `<div class="bpother"><span class="muted tiny">Other answers</span>${others}${holds}</div>` : ""}</div>`;
   }).join("");
-  const prompts = P.map(
-    p =>
-      `<div class="bpcard bpprompt prompt"><div class="bplbl warn">${esc(p.title)}</div><div class="small">${esc(p.text)}${p.sent ? ` <span class="muted">Sent in state ${p.sent | 0}.</span>` : ""}</div><div class="bpbtns">${p.btns.map((b, k) => `<button class="sm ${b.cls || ""}" data-a="promptBtn" data-id="${p.id}" data-i="${k}">${esc(b.label)}</button>`).join("")}<button class="sm" data-a="promptDismiss" data-id="${p.id}">Dismiss</button></div></div>`
-  ).join("");
-  return `<section class="bsec bpreact incoming" data-j="inc"><div class="bsh">React <span class="bcount">${L.length + P.length}</span>${autoBtn}</div>${tell}${ans}${cards}${prompts}</section>`;
+  const sens =
+    Q.map((q, i) => bpSensCard(s, q, L.length + i + 1, L.length + Q.length > 1)).join("") +
+    P.filter(p => p.rx === "sens")
+      .map(bpSensStep)
+      .join("");
+  const prompts = P.filter(p => p.rx !== "sens")
+    .map(
+      p =>
+        `<div class="bpcard bpprompt prompt"><div class="bplbl warn">${esc(p.title)}</div><div class="small">${esc(p.text)}${p.sent ? ` <span class="muted">Sent in state ${p.sent | 0}.</span>` : ""}</div><div class="bpbtns">${p.btns.map((b, k) => `<button class="sm ${b.cls || ""}" data-a="promptBtn" data-id="${p.id}" data-i="${k}">${esc(b.label)}</button>`).join("")}<button class="sm" data-a="promptDismiss" data-id="${p.id}">Dismiss</button></div></div>`
+    )
+    .join("");
+  return `<section class="bsec bpreact incoming" data-j="inc"><div class="bsh">React <span class="bcount">${L.length + Q.length + P.length}</span>${autoBtn}</div>${tell}${ans}${cards}${sens}${prompts}</section>`;
 }
 
 // the reaction order, with Damage Negation as the last reaction before the roll lands

@@ -41,6 +41,11 @@ const AUTO_INFO = [
     "Sensitivity Rolls",
     [
       [
+        "sensAuto",
+        "Sensitivity Rolls roll themselves",
+        "When a Lewd or Violate Roll lands, its Sensitivity Roll is made at once. Off (default): it waits as a reaction in React, with its Orgasm and ejaculation steps after it."
+      ],
+      [
         "orgasmAuto",
         "Orgasms handle themselves",
         "An Orgasm (56+) drops the Held items and, at 1000 PP with a Sensitivity Roll of 61+, reduces PP by 800 without asking (off by default)."
@@ -89,6 +94,11 @@ const AUTO_INFO = [
         "Reactions the rules make automatic take an incoming roll as it arrives (Wall)."
       ],
       ["openOnIncoming", "Open the Actions and Reactions", "The Actions and Reactions opens when a roll arrives."],
+      [
+        "intPen",
+        "A Violate Interrupt penetrates",
+        "An Interrupt that wins with a Violate Roll lands like any Violate and adds a penetration stage. Off: it only stops their action and brings their Additional Sensitivity Roll."
+      ],
       [
         "armorSpread",
         "Armor section hit on the other body parts",
@@ -186,6 +196,7 @@ const AUTO_INFO = [
 const AUTO = {};
 AUTO_INFO.forEach(([, L]) => L.forEach(([k, , , opts]) => (AUTO[k] = opts ? opts[0][0] : true)));
 AUTO.orgasmAuto = false;
+AUTO.sensAuto = false;
 AUTO.dnAuto = false;
 AUTO.peOffer = false;
 AUTO.corrTrack = false; // opt-in
