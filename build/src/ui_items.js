@@ -435,6 +435,13 @@ function useItem(i) {
     e = o && BYKEY[o.key],
     R = e && REGS[e.n];
   if (!R || !R.use || !o.eq || o.dropped || o.stored) return;
+  {
+    const sb = silenceBlock(ST, e.n); // Silence (reg/shared.js)
+    if (sb) {
+      note(sb);
+      return;
+    }
+  }
   const U = R.use,
     c = Object.assign({}, itemUseCost(U, o)),
     ip = ipState(ST);

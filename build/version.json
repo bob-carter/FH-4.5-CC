@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.86.1",
+  "version": "0.7.87.0",
   "changelog": [
+    {
+      "v": "0.7.87.0",
+      "date": "2026-11-24",
+      "notes": [
+        "Claim check v4: 40 entries tested (the rest of tier 3, then tier 4); Wall now really takes Offensive Rolls by itself (its record had two 'always' blocks, one hiding the other); Harm deals the right share of Max HP (40 / 60 / 80 % were wrong); Silence makes its listed sound abilities unusable and harmless; Time Shift: Undead are only immune Forwards, an equipped Artifact of Power protects; Shadow Puppetry's Shadow gets 1–5 AP by Spell Tier; an ally's healing over time triggers Tribute",
+        "Claim check v4 sample fix: Blessing Strength is capped at 100, or 200 with Saintly Aura"
+      ]
+    },
     {
       "v": "0.7.86.1",
       "date": "2026-11-24",

@@ -16469,5 +16469,1001 @@
    "b": "Curses",
    "q": "Beware; Opponents can Nurse from them by Successfully Targeting their Nipples with an Oral Lewd Roll."
   }
+ ],
+ "cc4.steadfast": [
+  {
+   "b": "Curses",
+   "q": "Description Determination fills their Body and Soul with the will to continue. Activation Upon Defeat. Effects Make a Roll with a Dice Size Equivalent to the Blessing Strength of Steadiness. The First Roll must be Equivalent or Greater than 10. A Successful Roll will allow them to Nullify their Defeat for 1 Turn. If there are Any Remaining Opponents or they haven’t managed to recover enough to prevent the Defeat Condition from triggering, they will at the Beginning of Their Following Turn make Another Roll and the Number needed to Succeed will Increase by +10. This Increase is Cumulative and will only reset once the Battle has Finished. Blessing Trait Blaze of Glory Curse Counterpart Suffer"
+  }
+ ],
+ "cc4.tribute": [
+  {
+   "b": "Curses",
+   "q": "Description True respect is a feeling earned through deeds and trust. Activation An Ally helps the Character. This will Activate under the following conditions: Gift an Item. Restore their HP, Mana, or SP. Cast a helpful Spell on them. Effects Character will gain a +10 Bonus to All Offensive, Evasion, Escape, Struggle, and Resistance Rolls for 1 Turn per Activation. This can Stack. Blessing Trait Life Advice Curse Counterpart Triggered"
+  }
+ ],
+ "cc4.chained": [
+  {
+   "b": "Curses",
+   "q": "Description If anyone kisses them, regardless of consent, they will have intrusive sexual fantasies about them until the one who kissed them makes them Orgasm or Cum. Activation Kissed upon the Lips with the use of a Lewd Roll. Once Activated, it cannot be Triggered again until it has been Canceled. Effects They will feel compelled to remain Near the Character who kissed them and will prioritize Spending AP to stay Near. If they cannot become Near and are able to Change Position, they will try to stay as close to them as possible. This means at least staying Far from them. The Effects of Chained will be Canceled if Any of the following happens: The Character who Triggered Chained is Defeated. They are forced to Orgasm (56 Sensitivity Roll or Higher) or spurt out their Semen with an Ejaculation (51 Sensitivity Roll or Higher) by the Character who Triggered Chained. Forced Activation Effect Their ability to defend themselves from Lewd Rolls against their Mouth is Disabled for 1 Turn. Curse Trait Fatal Obsession Blessing Counterpart Camraderie"
+  }
+ ],
+ "cc4.liberated": [
+  {
+   "b": "Curses",
+   "q": "Description They will find it impossible to Cover themselves completely when in public, either remaining oblivious to their state of dress or justifying it. Activation Any attempt to Repair their Clothes to prevent their Breast, Ass, Pussy, or Cock from being Exposed. Effects If the Character Fails their Resistance Roll, Any Repairs they attempt will either Add or Change the Style of the Clothing to Slutty. This change can be reverted if they can make a Successful Resistance Roll during Attempt to Repair their Affected Clothing or have Liberated Removed. Forced Activation Effect The Character will waste AP to Unequip and Drop One Clothing Item. Curse Trait Freedom Blessing Counterpart Loom"
+  }
+ ],
+ "cc4.violove": [
+  {
+   "b": "Curses",
+   "q": "Description Being abused turns them on and forces them to develop a strong crush on their abuser. This does not negate the pain. Activation Bound with a Successful Grapple Roll. Once a Body Part is Bound, All Future Grapple Rolls will not Trigger Violove unless All Bound Body Parts are Freed. Effects Make a Non Erotic Sensitivity Roll with a +10 Modifier. Additionally, All Lewd and Violate Rolls against Oral will be capable of forcing the Character to make Oral Sensitivity Rolls while Bound. Forced Activation Effect All Reactionary Rolls that can be used against Grapple are Disabled for 1 Turn. Curse Trait Feel The Love Blessing Counterpart Violence"
+  }
+ ],
+ "cc4.baleful": [
+  {
+   "b": "Magic",
+   "q": "Poof! Completely change Characters to whatever you desire. This is done with a Special 100 Sided Dice. Characters can prevent themselves from having their Forms twisted with a Resistance Roll."
+  },
+  {
+   "b": "Magic",
+   "q": "If they Fail, the Caster can force the Character to use a completely different set of Body Characteristics, along with Two Special Effects for the Remainder of the Battle. The Caster will make Two Dice Rolls; a 2 Sided Dice To Determine if the mind of the Transformed Character has been compromised and a 10 Sided Dice to Determine the Second Special Effect."
+  },
+  {
+   "b": "Magic",
+   "q": "1 | Under the complete control of the one who Transformed them."
+  },
+  {
+   "b": "Magic",
+   "q": "2 | Retain personality."
+  },
+  {
+   "b": "Magic",
+   "q": "1 | Attack Rolls are Disabled. Lewd and Violate Rolls are Doubled."
+  },
+  {
+   "b": "Magic",
+   "q": "2 | All PP Earned is Doubled."
+  },
+  {
+   "b": "Magic",
+   "q": "3 | All Traits are Disabled."
+  },
+  {
+   "b": "Magic",
+   "q": "4 | Caster can swap the Traits of the Transformed Character for new ones."
+  },
+  {
+   "b": "Magic",
+   "q": "5 | Can only speak in animal noises."
+  },
+  {
+   "b": "Magic",
+   "q": "6 | Believes they have always lived their whole life in their Transformed new body"
+  },
+  {
+   "b": "Magic",
+   "q": "9 | All Spells and Physical Attacks do 1 Damage."
+  },
+  {
+   "b": "Magic",
+   "q": "10 | All Spell and Physical Attack Damage is Doubled."
+  },
+  {
+   "b": "Magic",
+   "q": "Each Failed Roll will earn them +5 Resistance for future Resistance Rolls against Baleful Transformation. This Bonus is Cumulative and lasts until Effects of Baleful Transformation has been Removed."
+  },
+  {
+   "b": "Magic",
+   "q": "Characters with True Shapeshifter, Amorphous Blob, and Animalistic are Immune. Can be undone with Anti-Magic."
+  }
+ ],
+ "cc4.silence": [
+  {
+   "b": "Magic",
+   "q": "Shh. Characters can be cloaked in an aura that dampens all sound. While under the Effects of Silence, the Character will be both unaffected by and unable to use the following:"
+  },
+  {
+   "b": "Magic",
+   "q": "Shh. Characters can be cloaked in an aura that dampens all sound. While under the Effects of Silence, the Character will be both unaffected by and unable to use the following: … - Sticks & Stones"
+  },
+  {
+   "b": "Magic",
+   "q": "Shh. Characters can be cloaked in an aura that dampens all sound. While under the Effects of Silence, the Character will be both unaffected by and unable to use the following: … - Come Get Some"
+  },
+  {
+   "b": "Magic",
+   "q": "- High-Pitched Shriek"
+  },
+  {
+   "b": "Magic",
+   "q": "- High-Pitched Shriek … - Ventriloquist"
+  },
+  {
+   "b": "Magic",
+   "q": "- High-Pitched Shriek … - Attack Order"
+  },
+  {
+   "b": "Magic",
+   "q": "- Attack Order … - Animal Ears"
+  },
+  {
+   "b": "Magic",
+   "q": "- Animal Ears … - Draconic Spirit: Debilitating Roar"
+  },
+  {
+   "b": "Magic",
+   "q": "- Musical Instrument"
+  },
+  {
+   "b": "Magic",
+   "q": "- Audio Recorder"
+  },
+  {
+   "b": "Magic",
+   "q": "- Audio Recorder … - Hypnotic Suggestion"
+  },
+  {
+   "b": "Magic",
+   "q": "- Audio Recorder … - Honeyed Words"
+  },
+  {
+   "b": "Magic",
+   "q": "- Audio Recorder … - Hypnagogic Tone"
+  },
+  {
+   "b": "Magic",
+   "q": "- Audio Recorder … - Help Me"
+  },
+  {
+   "b": "Magic",
+   "q": "- Help Me … - Sonic Boom"
+  },
+  {
+   "b": "Magic",
+   "q": "- Autosuggestion"
+  },
+  {
+   "b": "Magic",
+   "q": "- Autosuggestion … - Command"
+  },
+  {
+   "b": "Magic",
+   "q": "- Autosuggestion … - Task"
+  },
+  {
+   "b": "Magic",
+   "q": "- Autosuggestion … - Triggered"
+  },
+  {
+   "b": "Magic",
+   "q": "There are a few abilities that can only be neutralized if the Character with it has Silence placed on them:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Incantation"
+  },
+  {
+   "b": "Magic",
+   "q": "- Incantation … - Iron Bell"
+  },
+  {
+   "b": "Magic",
+   "q": "- Purson: Enochian"
+  },
+  {
+   "b": "Magic",
+   "q": "- Ronove: Dictate"
+  },
+  {
+   "b": "Magic",
+   "q": "- Bell Collar"
+  }
+ ],
+ "cc4.timeShift": [
+  {
+   "b": "Magic",
+   "q": "Characters and Items can be Aged Backwards or Forwards through Time. This is done with a Special 100 Sided Dice. Characters can prevent themselves from having their Age warped with a Resistance Roll."
+  },
+  {
+   "b": "Magic",
+   "q": "Most Characters are weakened regardless if Aged Backwards or Forwards. Max HP and Mana are Quartered (Rounded Down). Dice Size for Offensive and Evasion is lowered to a 10 Sided Dice."
+  },
+  {
+   "b": "Magic",
+   "q": "Avatar | Immune. | Immune."
+  },
+  {
+   "b": "Magic",
+   "q": "Apparition | Immune. | Immune."
+  },
+  {
+   "b": "Magic",
+   "q": "Holy | Immune. | Immune."
+  },
+  {
+   "b": "Magic",
+   "q": "Demonic | Immune. | Immune."
+  },
+  {
+   "b": "Magic",
+   "q": "Time Shifted Characters can make a Resistance Roll Once per Turn to preemptively undo the magic."
+  },
+  {
+   "b": "Magic",
+   "q": "Each Failed Roll will earn them +5 Resistance for future Resistance Rolls against Time Shift. This Bonus is Cumulative and lasts until the end of Battle."
+  }
+ ],
+ "cc4.falseShape": [
+  {
+   "b": "Magic",
+   "q": "The Character can transform both their Body and the Body of their Allies to adapt to whatever situation arises."
+  },
+  {
+   "b": "Magic",
+   "q": "How many alterations they can make at once is Determined by the Spell Tier."
+  },
+  {
+   "b": "Magic",
+   "q": "How many alterations they can make at once is Determined by the Spell Tier. … Minor | 1"
+  },
+  {
+   "b": "Magic",
+   "q": "How many alterations they can make at once is Determined by the Spell Tier. … Moderate | 3"
+  },
+  {
+   "b": "Magic",
+   "q": "How many alterations they can make at once is Determined by the Spell Tier. … Major | 5"
+  },
+  {
+   "b": "Magic",
+   "q": "How many alterations they can make at once is Determined by the Spell Tier. … Monumental | 7"
+  },
+  {
+   "b": "Magic",
+   "q": "How many alterations they can make at once is Determined by the Spell Tier. … Magnificent | 9"
+  }
+ ],
+ "cc4.stop": [
+  {
+   "b": "Magic",
+   "q": "An immensely powerful Magic that halts the flow of Time for Everyone but the Caster. Stop must be Cast first before making any other Actions. While this Trait is Active, All Actions Targeting them prior to Activation will Automatically Fail and all their Actions will Automatically Succeed. This includes Positive Effects that Activate upon getting a Roll within a Certain Percentage."
+  },
+  {
+   "b": "Magic",
+   "q": "- Iron Bell"
+  },
+  {
+   "b": "Magic",
+   "q": "- Iron Bell … - Task"
+  },
+  {
+   "b": "Magic",
+   "q": "- Task … - Command"
+  }
+ ],
+ "cc4.harm": [
+  {
+   "b": "Magic",
+   "q": "Minor | 20% of Max Total HP … Harm cannot Damage Characters with the following:"
+  },
+  {
+   "b": "Magic",
+   "q": "Moderate | 40% of Max Total HP … Harm cannot Damage Characters with the following:"
+  },
+  {
+   "b": "Magic",
+   "q": "Monumental | 80% of Max Total HP … Harm cannot Damage Characters with the following:"
+  },
+  {
+   "b": "Magic",
+   "q": "Magnificent | 100% of Max Total HP … Harm cannot Damage Characters with the following:"
+  },
+  {
+   "b": "Magic",
+   "q": "Harm cannot Damage Characters with the following:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Null Magic"
+  },
+  {
+   "b": "Magic",
+   "q": "- Null Magic … - Apparition"
+  },
+  {
+   "b": "Magic",
+   "q": "- Apparition … - Metallic Frame"
+  },
+  {
+   "b": "Magic",
+   "q": "- Cybernetic Body Parts"
+  },
+  {
+   "b": "Magic",
+   "q": "- R.A.P.E"
+  },
+  {
+   "b": "Magic",
+   "q": "- Anti-Magic (Must Be Active On Character)"
+  },
+  {
+   "b": "Magic",
+   "q": "- Incorporeal (Must Be Active On Character)"
+  },
+  {
+   "b": "Magic",
+   "q": "Any Undead Characters Targeted with Harm will be Healed instead. The HP Restored is Equivalent to the Particular Tier it was Cast."
+  }
+ ],
+ "cc4.shadow": [
+  {
+   "b": "Magic",
+   "q": "The Amount of AP a Shadow can use per Turn is Determined by the Spell Tier."
+  },
+  {
+   "b": "Magic",
+   "q": "The Amount of AP a Shadow can use per Turn is Determined by the Spell Tier. … Minor | 1"
+  },
+  {
+   "b": "Magic",
+   "q": "The Amount of AP a Shadow can use per Turn is Determined by the Spell Tier. … Moderate | 2"
+  },
+  {
+   "b": "Magic",
+   "q": "The Amount of AP a Shadow can use per Turn is Determined by the Spell Tier. … Major | 3"
+  },
+  {
+   "b": "Magic",
+   "q": "The Amount of AP a Shadow can use per Turn is Determined by the Spell Tier. … Monumental | 4"
+  },
+  {
+   "b": "Magic",
+   "q": "Monumental | 4 … Magnificent | 5"
+  }
+ ],
+ "cc4.piercings": [
+  {
+   "b": "Items",
+   "q": "These special pieces of jewelry can store Mana within them, acting as an extra reserve of Mana separate from themselves. Mana stored within an Enchanted Piercings does not affect their Dice Size for Rolling with Mana Powered. Each Piercing can hold a Max of 200 Mana at the cost of adding a Positive Modifier to the Sensitivity Roll of the Body Part they are placed on. Only One Piercing per Body Part can be placed. In order for an Enchanted Piercing to function, it must be adorn in a spot where their Mana is at its most concentrated."
+  },
+  {
+   "b": "Items",
+   "q": "Tongue | +2 Oral"
+  },
+  {
+   "b": "Items",
+   "q": "Lip | +2 Oral"
+  },
+  {
+   "b": "Items",
+   "q": "Right Nipple | +2 Nipple"
+  },
+  {
+   "b": "Items",
+   "q": "Left Nipple | +2 Nipple"
+  },
+  {
+   "b": "Items",
+   "q": "Clit | +2 Clit"
+  },
+  {
+   "b": "Items",
+   "q": "Cock | +2 Cock"
+  },
+  {
+   "b": "Items",
+   "q": "Belly Button | +2 Non Erotic"
+  }
+ ],
+ "cc4.jewelry": [
+  {
+   "b": "Items",
+   "q": "These special pieces of jewelry can store Mana within them, acting as an extra reserve of Mana separate from themself. Mana stored within an Enchanted Jewelry does not affect their Dice Size for Rolling with Mana Powered. Each Accessory can hold a Max of 100 Mana at the cost of adding +2 to Every Sensitivity Roll."
+  }
+ ],
+ "cc4.wall": [
+  {
+   "b": "Magic",
+   "q": "A special Barrier Spell that grants a Character the ability to Shield themselves from Offensive Rolls using an assortment of random objects within their environment. All Offensive Rolls will be Automatically taken by Wall in their steed. A Barrier Roll can be made to create a Shield that will protect them until it is Destroyed. Although this is done as a Reactionary Roll, it will Cost 1 AP for their Current Turn."
+  },
+  {
+   "b": "Magic",
+   "q": "The Mana Spent for their Roll is what Determines how much HP it will have and is only reduced from Physical or Combat Spells. Damage that exceeds its HP will break it, but it will still protect them from the Attack. Once Destroyed, they will need to wait 2 Turns to create another."
+  },
+  {
+   "b": "Magic",
+   "q": "Attacks can bypass it using the following Traits:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Sacratus"
+  },
+  {
+   "b": "Magic",
+   "q": "- Rune Trap"
+  }
+ ],
+ "cc4.void": [
+  {
+   "b": "Magic",
+   "q": "Manifest a sphere of darkness to blind Characters. Those enveloped within this artificial night will find the following Actions Disabled:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Changing Position."
+  },
+  {
+   "b": "Magic",
+   "q": "- Targeting Characters and Items."
+  },
+  {
+   "b": "Magic",
+   "q": "- Targeting Characters and Items. … - Evasion"
+  }
+ ],
+ "cc4.fuckNip": [
+  {
+   "b": "Body",
+   "q": "Requires Suckable Gumballs, Protruding Gumballs, or Massive Gumballs … Stage 3 | Double Pleasure & Damage | Stop Pushing!"
+  },
+  {
+   "b": "Body",
+   "q": "The Amount of Mana being generated and passed through her Nipples is far above the norm. While a boon, this has also changed the anatomy of her Nipples, making it so they can be Penetrated like a Pussy."
+  },
+  {
+   "b": "Body",
+   "q": "Stage 1 | N/A | What Are You Doing?!"
+  },
+  {
+   "b": "Body",
+   "q": "Stage 2 | Double Pleasure & Damage | That Doesn't Go In There!"
+  },
+  {
+   "b": "Body",
+   "q": "Stage 3 | Double Pleasure & Damage | Stop Pushing!"
+  },
+  {
+   "b": "Body",
+   "q": "Stage 4 | Double Pleasure & Damage | Isn’t That Deep Enough!?"
+  },
+  {
+   "b": "Body",
+   "q": "Stage 5 | Triple Pleasure & Damage | Too Much!"
+  },
+  {
+   "b": "Body",
+   "q": "Stage 6: Special (Optional) | Quadruple Pleasure, Mana Loss & Sensitivity Roll Damage | AHHHHHH!"
+  },
+  {
+   "b": "Body",
+   "q": "How much surplus of Mana her unusual Nipples provide and the ease it is to Penetrate is Determined by her Nipple Size."
+  },
+  {
+   "b": "Body",
+   "q": "Suckable Gumballs | +20 | -10"
+  },
+  {
+   "b": "Body",
+   "q": "Protruding Gumballs | +35 | -20"
+  },
+  {
+   "b": "Body",
+   "q": "Massive Gumballs | +50 | -30"
+  }
+ ],
+ "cc4.immoveable": [
+  {
+   "b": "Magic",
+   "q": "Immensely strengthens the Effects of Lead Weight."
+  },
+  {
+   "b": "Magic",
+   "q": "- Base Physical Damage is Sextupled."
+  },
+  {
+   "b": "Magic",
+   "q": "- Struggle / Escape / Violate Bonuses from Lead Weight are Quadrupled."
+  },
+  {
+   "b": "Magic",
+   "q": "- All Direct Damage is Nullified."
+  },
+  {
+   "b": "Magic",
+   "q": "Characters with a Base Physical Damage of 360 or Greater will be able to move thanks to their impressive strength, allowing them to ignore the restrictions on making Actions and ability to change to their Position."
+  }
+ ],
+ "cc4.rigged": [
+  {
+   "b": "Magic",
+   "q": "Any Roll that is not any of the following will always result in a 1."
+  },
+  {
+   "b": "Magic",
+   "q": "Any Roll that is not any of the following will always result in a 1. … - Attack"
+  },
+  {
+   "b": "Magic",
+   "q": "- Lewd"
+  },
+  {
+   "b": "Magic",
+   "q": "- Grapple"
+  },
+  {
+   "b": "Magic",
+   "q": "- Violate"
+  },
+  {
+   "b": "Magic",
+   "q": "- Curse"
+  },
+  {
+   "b": "Magic",
+   "q": "- Evasion"
+  },
+  {
+   "b": "Magic",
+   "q": "- Escape"
+  },
+  {
+   "b": "Magic",
+   "q": "- Struggle"
+  },
+  {
+   "b": "Magic",
+   "q": "- Resistance"
+  },
+  {
+   "b": "Magic",
+   "q": "- Sensitivity"
+  },
+  {
+   "b": "Magic",
+   "q": "Any Roll that is not any of the following will always result in the Maximum number possible."
+  },
+  {
+   "b": "Magic",
+   "q": "Any Roll that is not any of the following will always result in the Maximum number possible. … - Attack"
+  },
+  {
+   "b": "Magic",
+   "q": "Any Roll that is not any of the following will always result in the Maximum number possible. … - Lewd"
+  },
+  {
+   "b": "Magic",
+   "q": "Any Roll that is not any of the following will always result in the Maximum number possible. … - Grapple"
+  },
+  {
+   "b": "Magic",
+   "q": "Any Roll that is not any of the following will always result in the Maximum number possible. … - Violate"
+  },
+  {
+   "b": "Magic",
+   "q": "Any Roll that is not any of the following will always result in the Maximum number possible. … - Curse"
+  },
+  {
+   "b": "Magic",
+   "q": "Any Roll that is not any of the following will always result in the Maximum number possible. … - Evasion"
+  },
+  {
+   "b": "Magic",
+   "q": "Any Roll that is not any of the following will always result in the Maximum number possible. … - Escape"
+  },
+  {
+   "b": "Magic",
+   "q": "Any Roll that is not any of the following will always result in the Maximum number possible. … - Struggle"
+  },
+  {
+   "b": "Magic",
+   "q": "Any Roll that is not any of the following will always result in the Maximum number possible. … - Sensitivity"
+  }
+ ],
+ "cc4.lucky": [
+  {
+   "b": "Magic",
+   "q": "Rig the odds in your favor. The Character can increase the Chance of Any Offensive, Evasion, Escape, Struggle, Resistance, Mana Barrier, Chastity Barrier, and Shield Roll Automatically Succeeding."
+  },
+  {
+   "b": "Magic",
+   "q": "This Chance is Determined by the Spell Tier Lucky is Cast."
+  },
+  {
+   "b": "Magic",
+   "q": "Minor | Top 20% of Roll"
+  },
+  {
+   "b": "Magic",
+   "q": "Moderate | Top 40% of Roll"
+  },
+  {
+   "b": "Magic",
+   "q": "Monumental | Top 80% of Roll"
+  },
+  {
+   "b": "Magic",
+   "q": "Magnificent | Near Guaranteed Succuss"
+  }
+ ],
+ "cc4.jinx": [
+  {
+   "b": "Magic",
+   "q": "Every Failed Roll caused by Jinx will inflict 5 True Damage onto the Main Body of the Opponent."
+  },
+  {
+   "b": "Magic",
+   "q": "Moderate | Bottom 40% of Roll"
+  },
+  {
+   "b": "Magic",
+   "q": "Major | Bottom 60% of Roll"
+  },
+  {
+   "b": "Magic",
+   "q": "Magnificent | Near Guaranteed Failure"
+  }
+ ],
+ "cc4.overwhelming": [
+  {
+   "b": "Magic",
+   "q": "Strengthens the Effects of Lead Weight."
+  },
+  {
+   "b": "Magic",
+   "q": "The Evasion Penalty for Lead Weight is Doubled and Characters cannot change their Position unless moved with Teleportation or Exchange. Most means of upward momentum will be Disabled. This includes the following:"
+  },
+  {
+   "b": "Magic",
+   "q": "Characters with a Base Physical Damage of 120 or Greater will be able to move thanks to their impressive strength, allowing them to ignore the restriction on changing to their Position."
+  }
+ ],
+ "cc4.falseDoll": [
+  {
+   "b": "Magic",
+   "q": "Allows a Caster to create multiple false copies of themselves to confuse Opponents. These false copies cannot Evade, but can act as a decoy to mislead opponents. The Spell Tier Determines both the Cost and Amount of False Dolls created."
+  },
+  {
+   "b": "Magic",
+   "q": "Allows a Caster to create multiple false copies of themselves to confuse Opponents. These false copies cannot Evade, but can act as a decoy to mislead opponents. The Spell Tier Determines both the Cost and Amount of False Dolls created. … Minor | 1"
+  },
+  {
+   "b": "Magic",
+   "q": "Allows a Caster to create multiple false copies of themselves to confuse Opponents. These false copies cannot Evade, but can act as a decoy to mislead opponents. The Spell Tier Determines both the Cost and Amount of False Dolls created. … Moderate | 3"
+  },
+  {
+   "b": "Magic",
+   "q": "Allows a Caster to create multiple false copies of themselves to confuse Opponents. These false copies cannot Evade, but can act as a decoy to mislead opponents. The Spell Tier Determines both the Cost and Amount of False Dolls created. … Major | 5"
+  },
+  {
+   "b": "Magic",
+   "q": "Allows a Caster to create multiple false copies of themselves to confuse Opponents. These false copies cannot Evade, but can act as a decoy to mislead opponents. The Spell Tier Determines both the Cost and Amount of False Dolls created. … Monumental | 7"
+  },
+  {
+   "b": "Magic",
+   "q": "Any Opponent Targeting them will have to Roll a Dice Size Equivalent to the Number of Dolls plus the Caster. If the Opponent is using a Single-Target Action and Rolls a 1, their Action will Succeed and All Dolls will disappear. Targeting multiple in a Group with an AOE Action will increase the probability of a Successful Roll. The Roll needed to Succeed will be 1 plus Any Additional Targets."
+  },
+  {
+   "b": "Magic",
+   "q": "Failing the Roll will cause a Doll or Group of Dolls to disappear. If All Doll and the Original are able to be Targeted at once, the Opponent does not need to Roll and All Dolls will disappear."
+  }
+ ],
+ "cc4.slowHeal": [
+  {
+   "b": "Magic",
+   "q": "A Character can grant themself or an Ally the power to Slowly Restore their HP at the Beginning of Every Turn as long as their Main Body has at least 1 HP. Characters can distribute the HP gained however they want."
+  },
+  {
+   "b": "Magic",
+   "q": "Minor | 5% of Max Total HP"
+  },
+  {
+   "b": "Magic",
+   "q": "Moderate | 10% of Max Total HP"
+  },
+  {
+   "b": "Magic",
+   "q": "Major | 15% of Max Total HP"
+  },
+  {
+   "b": "Magic",
+   "q": "Monumental | 20% of Max Total HP"
+  },
+  {
+   "b": "Magic",
+   "q": "Magnificent | 25% of Max Total HP"
+  },
+  {
+   "b": "Magic",
+   "q": "Effect lasts Indefinitely until the Battle Ends. Cannot be Stacked, but can be Replaced with a Slow Heal from a Higher Tier. One Physical Status Effect is Removed Every Second Turn that Slow Heal is Active."
+  }
+ ],
+ "cc4.soothing": [
+  {
+   "b": "Magic",
+   "q": "A comforting wave of rejuvenating magic spills from their presence, Healing the Target and All Allies Near them at the Beginning of Every Turn. This Miraculous Spell will Simultaneously Restore the HP of All Body Parts."
+  },
+  {
+   "b": "Magic",
+   "q": "A comforting wave of rejuvenating magic spills from their presence, Healing the Target and All Allies Near them at the Beginning of Every Turn. This Miraculous Spell will Simultaneously Restore the HP of All Body Parts. … Minor | 5% of Max Total HP"
+  },
+  {
+   "b": "Magic",
+   "q": "A comforting wave of rejuvenating magic spills from their presence, Healing the Target and All Allies Near them at the Beginning of Every Turn. This Miraculous Spell will Simultaneously Restore the HP of All Body Parts. … Moderate | 10% of Max Total HP"
+  },
+  {
+   "b": "Magic",
+   "q": "A comforting wave of rejuvenating magic spills from their presence, Healing the Target and All Allies Near them at the Beginning of Every Turn. This Miraculous Spell will Simultaneously Restore the HP of All Body Parts. … Major | 15% of Max Total HP"
+  },
+  {
+   "b": "Magic",
+   "q": "A comforting wave of rejuvenating magic spills from their presence, Healing the Target and All Allies Near them at the Beginning of Every Turn. This Miraculous Spell will Simultaneously Restore the HP of All Body Parts. … Monumental | 20% of Max Total HP"
+  },
+  {
+   "b": "Magic",
+   "q": "A comforting wave of rejuvenating magic spills from their presence, Healing the Target and All Allies Near them at the Beginning of Every Turn. This Miraculous Spell will Simultaneously Restore the HP of All Body Parts. … Magnificent | 25% of Max Total HP"
+  },
+  {
+   "b": "Magic",
+   "q": "Any Physical Status Effects inflicted are Removed Every Second Turn."
+  },
+  {
+   "b": "Magic",
+   "q": "All Near Undead Characters will be forced to make a Resistance or Struggle Roll Equal or Above 50 to avoid receiving Damage. Otherwise, Soothing Aura will Damage All Body Parts at the Beginning of their Every Turn and force them to Gain PP Equivalent to the HP Restore Value."
+  }
+ ],
+ "cc4.multiTailed": [
+  {
+   "b": "Body",
+   "q": "Requires Prehensile Tail."
+  },
+  {
+   "b": "Body",
+   "q": "Each Additional Tail they have will Equate to an Additional Action for either Physical Offensive Rolls or Spells depending on what was chosen for Prehensile Tail. These Additional Actions must be done with their Tails. They can have a Max of Nine Tails."
+  },
+  {
+   "b": "Body",
+   "q": "Tails given by this Characteristic can be either Immediate or Gradual."
+  }
+ ],
+ "cc4.itemCharge": [
+  {
+   "b": "Magic",
+   "q": "Using the mysterious power of magnetism, a Character can apply Positive or Negative magnetic forces to Items with Polarity Charge. Follows the Same Rules as Polarity Charge with Some Differences."
+  },
+  {
+   "b": "Magic",
+   "q": "- All Repelled Items are considered Dropped."
+  }
+ ],
+ "cc4.earthquake": [
+  {
+   "b": "Magic",
+   "q": "Shake the very Earth beneath their feet with powerful vibrations. By transmitting sounds through the ground instead of the air, the Character can potentially inflict Knock Down to All Earth-Bound Characters. Those caught must make a Struggle Roll Equal or Greater than the Roll Strength of Earthquake. The Roll Strength is Determined by the Spell Tier."
+  },
+  {
+   "b": "Magic",
+   "q": "Shake the very Earth beneath their feet with powerful vibrations. By transmitting sounds through the ground instead of the air, the Character can potentially inflict Knock Down to All Earth-Bound Characters. Those caught must make a Struggle Roll Equal or Greater than the Roll Strength of Earthquake. The Roll Strength is Determined by the Spell Tier. … Minor | 20"
+  },
+  {
+   "b": "Magic",
+   "q": "Shake the very Earth beneath their feet with powerful vibrations. By transmitting sounds through the ground instead of the air, the Character can potentially inflict Knock Down to All Earth-Bound Characters. Those caught must make a Struggle Roll Equal or Greater than the Roll Strength of Earthquake. The Roll Strength is Determined by the Spell Tier. … Moderate | 40"
+  },
+  {
+   "b": "Magic",
+   "q": "Shake the very Earth beneath their feet with powerful vibrations. By transmitting sounds through the ground instead of the air, the Character can potentially inflict Knock Down to All Earth-Bound Characters. Those caught must make a Struggle Roll Equal or Greater than the Roll Strength of Earthquake. The Roll Strength is Determined by the Spell Tier. … Major | 60"
+  },
+  {
+   "b": "Magic",
+   "q": "Shake the very Earth beneath their feet with powerful vibrations. By transmitting sounds through the ground instead of the air, the Character can potentially inflict Knock Down to All Earth-Bound Characters. Those caught must make a Struggle Roll Equal or Greater than the Roll Strength of Earthquake. The Roll Strength is Determined by the Spell Tier. … Monumental | 80"
+  },
+  {
+   "b": "Magic",
+   "q": "Shake the very Earth beneath their feet with powerful vibrations. By transmitting sounds through the ground instead of the air, the Character can potentially inflict Knock Down to All Earth-Bound Characters. Those caught must make a Struggle Roll Equal or Greater than the Roll Strength of Earthquake. The Roll Strength is Determined by the Spell Tier. … Magnificent | 100"
+  },
+  {
+   "b": "Magic",
+   "q": "Earthquake is unaffected by Shinobi No Jutsu: Smoke Bomb, Bael: True Invisibility, Stealth, or Invisibility."
+  }
+ ],
+ "cc4.trueDoll": [
+  {
+   "b": "Magic",
+   "q": "The Character can create One Doll of themselves or an Ally. Multiple Dolls can be created, but requires multiple Casting of True Doll. All Dolls are spawned Near the Character they are a copy of and are considered separate entities."
+  },
+  {
+   "b": "Magic",
+   "q": "Dolls are almost an Exact Copy of the Original Character at the moment they were created. This includes even Items the Original was carrying. However, unlike the Original, their Total AP will always be a Fixed 1 AP no matter what. This imperfection also extends to their life expectancy. They can only remain in a stable state for a Set Number of Turns before destabilizing and transforming into a pile of useless goo. All Items created due to True Doll will also transform into goo along with the Doll. How long they last is Determined by the Spell Tier."
+  },
+  {
+   "b": "Magic",
+   "q": "Dolls are almost an Exact Copy of the Original Character at the moment they were created. This includes even Items the Original was carrying. However, unlike the Original, their Total AP will always be a Fixed 1 AP no matter what. This imperfection also extends to their life expectancy. They can only remain in a stable state for a Set Number of Turns before destabilizing and transforming into a pile of useless goo. All Items created due to True Doll will also transform into goo along with the Doll. How long they last is Determined by the Spell Tier. … Minor | 1"
+  },
+  {
+   "b": "Magic",
+   "q": "Dolls are almost an Exact Copy of the Original Character at the moment they were created. This includes even Items the Original was carrying. However, unlike the Original, their Total AP will always be a Fixed 1 AP no matter what. This imperfection also extends to their life expectancy. They can only remain in a stable state for a Set Number of Turns before destabilizing and transforming into a pile of useless goo. All Items created due to True Doll will also transform into goo along with the Doll. How long they last is Determined by the Spell Tier. … Moderate | 3"
+  },
+  {
+   "b": "Magic",
+   "q": "Dolls are almost an Exact Copy of the Original Character at the moment they were created. This includes even Items the Original was carrying. However, unlike the Original, their Total AP will always be a Fixed 1 AP no matter what. This imperfection also extends to their life expectancy. They can only remain in a stable state for a Set Number of Turns before destabilizing and transforming into a pile of useless goo. All Items created due to True Doll will also transform into goo along with the Doll. How long they last is Determined by the Spell Tier. … Major | 5"
+  },
+  {
+   "b": "Magic",
+   "q": "Dolls are almost an Exact Copy of the Original Character at the moment they were created. This includes even Items the Original was carrying. However, unlike the Original, their Total AP will always be a Fixed 1 AP no matter what. This imperfection also extends to their life expectancy. They can only remain in a stable state for a Set Number of Turns before destabilizing and transforming into a pile of useless goo. All Items created due to True Doll will also transform into goo along with the Doll. How long they last is Determined by the Spell Tier. … Monumental | 7"
+  },
+  {
+   "b": "Magic",
+   "q": "Dolls are almost an Exact Copy of the Original Character at the moment they were created. This includes even Items the Original was carrying. However, unlike the Original, their Total AP will always be a Fixed 1 AP no matter what. This imperfection also extends to their life expectancy. They can only remain in a stable state for a Set Number of Turns before destabilizing and transforming into a pile of useless goo. All Items created due to True Doll will also transform into goo along with the Doll. How long they last is Determined by the Spell Tier. … Magnificent | 9"
+  }
+ ],
+ "cc4.awakenClit": [
+  {
+   "b": "Body",
+   "q": "Requires Cute Button, Delicate Button, or Hidden Button"
+  },
+  {
+   "b": "Body",
+   "q": "A surge of Mana courses through them once their Clit has become fully erect and been played with using a Lewd Roll, temporarily increasing their power for 3 Turns. This power increase will boost All Offensive Rolls, Evasion, Escape, Struggle, Base Physical Damage, and Spell Damage. It is best to quickly capitalize on this extra power as once it fades all Bonuses are Flipped into Penalties for 3 Turns. The power of the boost and following consequences is Determined by Clit Size."
+  },
+  {
+   "b": "Body",
+   "q": "Hidden Button | +30"
+  },
+  {
+   "b": "Body",
+   "q": "Delicate Button | +20"
+  },
+  {
+   "b": "Body",
+   "q": "Cute Button | +10"
+  },
+  {
+   "b": "Body",
+   "q": "Cute Button | +10 … Will Only Activate Once per Battle."
+  }
+ ],
+ "cc4.woad": [
+  {
+   "b": "Body",
+   "q": "Requires Plump Rump, Dumptruck, or Cake Factory"
+  },
+  {
+   "b": "Body",
+   "q": "They better be careful where they swing that thing. The Character can make a Special Physical Attack with their Ass. They are granted Extra Damage depending on the Size."
+  },
+  {
+   "b": "Body",
+   "q": "Plump Rump | +10"
+  },
+  {
+   "b": "Body",
+   "q": "Dumptruck | +20"
+  },
+  {
+   "b": "Body",
+   "q": "Cake Factory | +30"
+  },
+  {
+   "b": "Body",
+   "q": "Can only Target the Main Body of a Near Opponent. Cannot be used if Evasion is Disabled."
+  }
+ ],
+ "cc4.spaceLock": [
+  {
+   "b": "Magic",
+   "q": "Can warp space itself to completely halt the movement of One Appendage with a Grapple Roll without the need for the Caster to physically hold down their Target. The Bound Hold Strength of the Space Lock is Determined by the Spell Tier it was Cast."
+  },
+  {
+   "b": "Magic",
+   "q": "Can warp space itself to completely halt the movement of One Appendage with a Grapple Roll without the need for the Caster to physically hold down their Target. The Bound Hold Strength of the Space Lock is Determined by the Spell Tier it was Cast. … Minor | 20"
+  },
+  {
+   "b": "Magic",
+   "q": "Can warp space itself to completely halt the movement of One Appendage with a Grapple Roll without the need for the Caster to physically hold down their Target. The Bound Hold Strength of the Space Lock is Determined by the Spell Tier it was Cast. … Moderate | 40"
+  },
+  {
+   "b": "Magic",
+   "q": "Can warp space itself to completely halt the movement of One Appendage with a Grapple Roll without the need for the Caster to physically hold down their Target. The Bound Hold Strength of the Space Lock is Determined by the Spell Tier it was Cast. … Major | 60"
+  },
+  {
+   "b": "Magic",
+   "q": "Can warp space itself to completely halt the movement of One Appendage with a Grapple Roll without the need for the Caster to physically hold down their Target. The Bound Hold Strength of the Space Lock is Determined by the Spell Tier it was Cast. … Monumental | 80"
+  },
+  {
+   "b": "Magic",
+   "q": "Can warp space itself to completely halt the movement of One Appendage with a Grapple Roll without the need for the Caster to physically hold down their Target. The Bound Hold Strength of the Space Lock is Determined by the Spell Tier it was Cast. … Magnificent | 100"
+  }
+ ],
+ "cc4.fabThreat": [
+  {
+   "b": "Magic",
+   "q": "Unleash fierce Spells that intimidate Opponents with their foreboding appearance, promising nothing less than unimaginable devastation upon all who oppose your might. Or at least it would if it wasn’t just an elaborate illusion. All Spells, regardless of Tier, will always deal Zero Damage. Instead, Spell Tier Determines how convincing the illusionary Attack is. The Higher the Tier, the Higher the chances are Opponents will be convinced they are in grave danger."
+  },
+  {
+   "b": "Magic",
+   "q": "Unleash fierce Spells that intimidate Opponents with their foreboding appearance, promising nothing less than unimaginable devastation upon all who oppose your might. Or at least it would if it wasn’t just an elaborate illusion. All Spells, regardless of Tier, will always deal Zero Damage. Instead, Spell Tier Determines how convincing the illusionary Attack is. The Higher the Tier, the Higher the chances are Opponents will be convinced they are in grave danger. … Minor | Top 20% of Roll"
+  },
+  {
+   "b": "Magic",
+   "q": "Unleash fierce Spells that intimidate Opponents with their foreboding appearance, promising nothing less than unimaginable devastation upon all who oppose your might. Or at least it would if it wasn’t just an elaborate illusion. All Spells, regardless of Tier, will always deal Zero Damage. Instead, Spell Tier Determines how convincing the illusionary Attack is. The Higher the Tier, the Higher the chances are Opponents will be convinced they are in grave danger. … Major | Top 60% of Roll"
+  },
+  {
+   "b": "Magic",
+   "q": "Unleash fierce Spells that intimidate Opponents with their foreboding appearance, promising nothing less than unimaginable devastation upon all who oppose your might. Or at least it would if it wasn’t just an elaborate illusion. All Spells, regardless of Tier, will always deal Zero Damage. Instead, Spell Tier Determines how convincing the illusionary Attack is. The Higher the Tier, the Higher the chances are Opponents will be convinced they are in grave danger. … Monumental | Top 80% of Roll"
+  },
+  {
+   "b": "Magic",
+   "q": "Magnificent | Automatic"
+  },
+  {
+   "b": "Magic",
+   "q": "If Successful, Opponents will be forced to exhaust all of their defensive options to prevent themselves from being Targeted by the illusion. Failing will allow the Opponent to see through the ruse and ignore it."
+  }
+ ],
+ "cc4.magicalGirl": [
+  {
+   "b": "Soul",
+   "q": "Requires Henshin A Go Go Baby! Incompatible with Magic Null."
+  },
+  {
+   "b": "Soul",
+   "q": "The Character is a Magical Girl! This changes the Two States of Henshin A Go Go Baby from Unpowered and Powered to Civilian and Magical Girl. Her Unpowered Civilian State is burdened with Additional Limitations such as:"
+  },
+  {
+   "b": "Soul",
+   "q": "- All Level Up Bonuses are Disabled."
+  },
+  {
+   "b": "Soul",
+   "q": "- All Offensive, Evasion, Escape, and Struggle Rolls are limited to a 10 Sided Dice."
+  }
+ ],
+ "bulk.release": [
+  {
+   "b": "Base",
+   "q": "1 Limb | +5"
+  },
+  {
+   "b": "Base",
+   "q": "2 Limbs | +10"
+  },
+  {
+   "b": "Base",
+   "q": "3 Limbs | +15"
+  },
+  {
+   "b": "Base",
+   "q": "4 Limbs | +20"
+  },
+  {
+   "b": "Base",
+   "q": "+5 Limbs | +25"
+  },
+  {
+   "b": "Base",
+   "q": "Stage 1 | +25"
+  },
+  {
+   "b": "Base",
+   "q": "Stage 2 | +20"
+  },
+  {
+   "b": "Base",
+   "q": "Stage 3 | +15"
+  },
+  {
+   "b": "Base",
+   "q": "Stage 4 | +10"
+  },
+  {
+   "b": "Base",
+   "q": "Stage 5 | +5"
+  }
+ ],
+ "s4.saintly": [
+  {
+   "b": "Curses",
+   "q": "They have become the perfect Vessel capable of channeling the miraculous power of Blessings. The Blessing Strength for All Chaste Blessing both given and received can be raised above 100 to a Max of 200."
+  }
  ]
 }

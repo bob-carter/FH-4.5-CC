@@ -541,7 +541,7 @@ REG("Harm", {
   send(st, o, P, t, info) {
     if (!(info && info.sr && info.sr.name === "Harm") || !t) return;
     const tC = computeFor(t),
-      d = fl(((tC.totalHPmax | 0) * (P.harmPct | 20)) / 100);
+      d = fl(((tC.totalHPmax | 0) * (P.harmPct || 20)) / 100);
     if (
       HARM_NO.some(n => hasName(t, n)) ||
       fxFlag(t, "immuneMagic") ||

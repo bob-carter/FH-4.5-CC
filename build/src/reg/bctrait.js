@@ -1923,6 +1923,8 @@ REG("Sacred Ground", {
     }
   }
 });
+// Saintly Aura: the Strength of Chaste Blessings given and received can go above 100, to 200 (the cap on the sheet's field)
+const blessCap = st => (hasName(st, "Saintly Aura") ? 200 : 100);
 REG("Saintly Aura", {
   order: 10,
   orders: { turnStart: 10.07 },

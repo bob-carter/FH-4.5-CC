@@ -724,8 +724,8 @@
    "where": "multiple targets: one roll or up to six (effects.js, ui.js)"
   },
   "Base|Action Order|Likewise, Reactionary Rolls against Actions that Target Multiple Body Parts at Once can be done as e": {
-   "s": "built",
-   "where": "multiple targets: one roll or up to six (effects.js, ui.js)"
+   "s": "gap",
+   "why": "Action Order: main effect missing: a Reaction to an Action that Targets several Body Parts at once is always one Roll; reacting once per Body Part is left to the player (claim check v4 sample, 2026-11-24)"
   },
   "Base|Roll Modifiers|All Roll Multipliers or Dividers (Double / Triple / Quadruple) are applied to the Roll itself. Addit": {
    "s": "built",
@@ -22966,36 +22966,36 @@
    "where": "entry Overflow (its data / registry record)"
   },
   "Body|Overflow|Too much! That's way too much! Their sperm production is in overdrive, producing a ridiculous amount": {
-   "s": "built",
-   "where": "entry Overflow (its data / registry record)"
+   "s": "gap",
+   "why": "Overflow: main effect missing: the ability spends the 200 PP, but nothing doubles the Semen Mana Loss, the Impregnation Roll Bonus or the listed Balls Secondaries (claim check v4, 2026-11-24)"
   },
   "Body|Overflow|The Following Balls Secondary Characteristics will have their Bonuses and Penalties Doubled. This in": {
-   "s": "built",
-   "where": "entry Overflow (its data / registry record)"
+   "s": "gap",
+   "why": "Overflow: main effect missing: the ability spends the 200 PP, but nothing doubles the Semen Mana Loss, the Impregnation Roll Bonus or the listed Balls Secondaries (claim check v4, 2026-11-24)"
   },
   "Body|Overflow|- Extra Thick Load": {
-   "s": "built",
-   "where": "entry Overflow (its data / registry record)"
+   "s": "gap",
+   "why": "Overflow: main effect missing: the ability spends the 200 PP, but nothing doubles the Semen Mana Loss, the Impregnation Roll Bonus or the listed Balls Secondaries (claim check v4, 2026-11-24)"
   },
   "Body|Overflow|- Aphrodisiac Cum": {
-   "s": "built",
-   "where": "entry Overflow (its data / registry record)"
+   "s": "gap",
+   "why": "Overflow: main effect missing: the ability spends the 200 PP, but nothing doubles the Semen Mana Loss, the Impregnation Roll Bonus or the listed Balls Secondaries (claim check v4, 2026-11-24)"
   },
   "Body|Overflow|- Brainwashing Cum": {
-   "s": "built",
-   "where": "entry Overflow (its data / registry record)"
+   "s": "gap",
+   "why": "Overflow: main effect missing: the ability spends the 200 PP, but nothing doubles the Semen Mana Loss, the Impregnation Roll Bonus or the listed Balls Secondaries (claim check v4, 2026-11-24)"
   },
   "Body|Overflow|- Invigorating Cum": {
-   "s": "built",
-   "where": "entry Overflow (its data / registry record)"
+   "s": "gap",
+   "why": "Overflow: main effect missing: the ability spends the 200 PP, but nothing doubles the Semen Mana Loss, the Impregnation Roll Bonus or the listed Balls Secondaries (claim check v4, 2026-11-24)"
   },
   "Body|Overflow|- Purifying Cum": {
-   "s": "built",
-   "where": "entry Overflow (its data / registry record)"
+   "s": "gap",
+   "why": "Overflow: main effect missing: the ability spends the 200 PP, but nothing doubles the Semen Mana Loss, the Impregnation Roll Bonus or the listed Balls Secondaries (claim check v4, 2026-11-24)"
   },
   "Body|Overflow|- Corrupting Cum": {
-   "s": "built",
-   "where": "entry Overflow (its data / registry record)"
+   "s": "gap",
+   "why": "Overflow: main effect missing: the ability spends the 200 PP, but nothing doubles the Semen Mana Loss, the Impregnation Roll Bonus or the listed Balls Secondaries (claim check v4, 2026-11-24)"
   },
   "Body|Wondrous Wings|Thanks to the superior air mobility afforded by their Wings, they can initiate an Additional Evasion": {
    "s": "built",
@@ -36678,8 +36678,8 @@
    "where": "entry Stop (its data / registry record)"
   },
   "Magic|Stop|All Damage and Effects imposed on a Stopped Character are delayed until Stop is released. Opponents ": {
-   "s": "built",
-   "where": "entry Stop (its data / registry record)"
+   "s": "gap",
+   "why": "Stop: main effect missing: Damage and Effects on a Stopped Character aren't held back until Stop is released (claim check v4, 2026-11-24)"
   },
   "Magic|Stop|The following cannot be Activated while Stop is Active:": {
    "s": "built",
@@ -36766,32 +36766,32 @@
    "where": "entry Time Shift (its data / registry record)"
   },
   "Magic|Time Shift|Amorphous Blob | Diminished Blob. Max HP and Mana is Halved (Rounded Down). | Grand Blob. Max HP and": {
-   "s": "built",
-   "where": "entry Time Shift (its data / registry record)"
+   "s": "gap",
+   "why": "Time Shift: main effect missing for the special Characteristics: only the immunities are built (Avatar, Apparition, Holy, Demonic, Undead Forwards, an equipped Artifact of Power); the Backwards / Forwards changes for Amorphous Blob, Undead, Cybernetics, Metallic Frame, R.A.P.E and Draconic Spirit are left to the player (claim check v4, 2026-11-24)"
   },
   "Magic|Time Shift|Avatar | Immune. | Immune.": {
    "s": "built",
    "where": "entry Time Shift (its data / registry record)"
   },
   "Magic|Time Shift|Undead | Brought back to the living. Undead Disabled. | Immune.": {
-   "s": "built",
-   "where": "entry Time Shift (its data / registry record)"
+   "s": "gap",
+   "why": "Time Shift: main effect missing for the special Characteristics: only the immunities are built (Avatar, Apparition, Holy, Demonic, Undead Forwards, an equipped Artifact of Power); the Backwards / Forwards changes for Amorphous Blob, Undead, Cybernetics, Metallic Frame, R.A.P.E and Draconic Spirit are left to the player (claim check v4, 2026-11-24)"
   },
   "Magic|Time Shift|Cybernetics | Flesh restored. Cybernetics Disabled. | Maintenance needed. Resistance Penalty Doubled": {
-   "s": "built",
-   "where": "entry Time Shift (its data / registry record)"
+   "s": "gap",
+   "why": "Time Shift: main effect missing for the special Characteristics: only the immunities are built (Avatar, Apparition, Holy, Demonic, Undead Forwards, an equipped Artifact of Power); the Backwards / Forwards changes for Amorphous Blob, Undead, Cybernetics, Metallic Frame, R.A.P.E and Draconic Spirit are left to the player (claim check v4, 2026-11-24)"
   },
   "Magic|Time Shift|Metallic Frame | Shiny. Damage Negation Results are Doubled. | Rusted. Damage Negation Results are H": {
-   "s": "built",
-   "where": "entry Time Shift (its data / registry record)"
+   "s": "gap",
+   "why": "Time Shift: main effect missing for the special Characteristics: only the immunities are built (Avatar, Apparition, Holy, Demonic, Undead Forwards, an equipped Artifact of Power); the Backwards / Forwards changes for Amorphous Blob, Undead, Cybernetics, Metallic Frame, R.A.P.E and Draconic Spirit are left to the player (claim check v4, 2026-11-24)"
   },
   "Magic|Time Shift|R.A.P.E | Brand New. Mana Cost for All Spells is Halved (Rounded Down). | Run down. Mana Cost for Al": {
-   "s": "built",
-   "where": "entry Time Shift (its data / registry record)"
+   "s": "gap",
+   "why": "Time Shift: main effect missing for the special Characteristics: only the immunities are built (Avatar, Apparition, Holy, Demonic, Undead Forwards, an equipped Artifact of Power); the Backwards / Forwards changes for Amorphous Blob, Undead, Cybernetics, Metallic Frame, R.A.P.E and Draconic Spirit are left to the player (claim check v4, 2026-11-24)"
   },
   "Magic|Time Shift|Draconic Spirit | Inexperienced. All Offensive, Evasion, Resistance, and Damage are Halved (Rounded ": {
-   "s": "built",
-   "where": "entry Time Shift (its data / registry record)"
+   "s": "gap",
+   "why": "Time Shift: main effect missing for the special Characteristics: only the immunities are built (Avatar, Apparition, Holy, Demonic, Undead Forwards, an equipped Artifact of Power); the Backwards / Forwards changes for Amorphous Blob, Undead, Cybernetics, Metallic Frame, R.A.P.E and Draconic Spirit are left to the player (claim check v4, 2026-11-24)"
   },
   "Magic|Time Shift|Immortal | Immune. | Immune.": {
    "s": "built",
@@ -36822,20 +36822,20 @@
    "where": "entry Time Shift (its data / registry record)"
   },
   "Magic|Time Shift|Items can have their ID Completely Restored by Aging them Backwards or turned into a broken mess and": {
-   "s": "built",
-   "where": "entry Time Shift (its data / registry record)"
+   "s": "gap",
+   "why": "Time Shift: no behaviour for Items: Aging an Item (ID restored / Destroyed, no Roll) and the immune Items (Magick Foci, Enhanced Armory) are left to the player (claim check v4, 2026-11-24)"
   },
   "Magic|Time Shift|The following Items are Immune to Time Shift:": {
-   "s": "built",
-   "where": "entry Time Shift (its data / registry record)"
+   "s": "gap",
+   "why": "Time Shift: no behaviour for Items: Aging an Item (ID restored / Destroyed, no Roll) and the immune Items (Magick Foci, Enhanced Armory) are left to the player (claim check v4, 2026-11-24)"
   },
   "Magic|Time Shift|- Magick Foci": {
-   "s": "built",
-   "where": "entry Time Shift (its data / registry record)"
+   "s": "gap",
+   "why": "Time Shift: no behaviour for Items: Aging an Item (ID restored / Destroyed, no Roll) and the immune Items (Magick Foci, Enhanced Armory) are left to the player (claim check v4, 2026-11-24)"
   },
   "Magic|Time Shift|- Enhanced Armory": {
-   "s": "built",
-   "where": "entry Time Shift (its data / registry record)"
+   "s": "gap",
+   "why": "Time Shift: no behaviour for Items: Aging an Item (ID restored / Destroyed, no Roll) and the immune Items (Magick Foci, Enhanced Armory) are left to the player (claim check v4, 2026-11-24)"
   },
   "Magic|Time Shift|- Artifact of Power": {
    "s": "gap",
@@ -37618,12 +37618,12 @@
    "where": "entry Lucky (its data / registry record)"
   },
   "Magic|Lucky|Every Successful Roll caused by Lucky will allow the Character under its influence to Guarantee they": {
-   "s": "built",
-   "where": "entry Lucky (its data / registry record)"
+   "s": "gap",
+   "why": "Lucky: main effect missing for these: only the automatic success is built; the guaranteed Status Effect on a Lucky success and the top 20 % / bottom 20 % cancel are left to the player (claim check v4, 2026-11-24)"
   },
   "Magic|Lucky|It is still possible for a Character to overcome an Opponent under the influence of Lucky if they ma": {
-   "s": "built",
-   "where": "entry Lucky (its data / registry record)"
+   "s": "gap",
+   "why": "Lucky: main effect missing for these: only the automatic success is built; the guaranteed Status Effect on a Lucky success and the top 20 % / bottom 20 % cancel are left to the player (claim check v4, 2026-11-24)"
   },
   "Magic|Lucky|The Effects of Lucky can be neutralized with Jinx. If Multiple Characters under the influence of Luc": {
    "s": "built",
@@ -37994,8 +37994,8 @@
    "where": "Gravity Well: meta line (requirements and costs read from it)"
   },
   "Magic|Gravity Well|Forcibly draw in Everyone and All Dropped Items to the Same Position as the Position the Spell was C": {
-   "s": "built",
-   "where": "entry Gravity Well (its data / registry record)"
+   "s": "gap",
+   "why": "Gravity Well: main effect missing: the Spell only stops its targets from moving (noMove); drawing Everyone and the Dropped Items to the Spell's Position is left to the player (claim check v4, 2026-11-24)"
   },
   "Magic|Gravity Well|The gravitational distortion is strong enough to drag down All Airborne Characters and forcibly Grou": {
    "s": "gap",

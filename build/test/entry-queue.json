@@ -705,241 +705,281 @@
    "e": "Steadfast",
    "b": "Blessing",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.87.0"
   },
   {
    "e": "Tribute",
    "b": "Blessing",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.87.0"
   },
   {
    "e": "Chained",
    "b": "Curse",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.87.0"
   },
   {
    "e": "Liberated",
    "b": "Curse",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.87.0"
   },
   {
    "e": "Violove",
    "b": "Curse",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.87.0"
   },
   {
    "e": "Baleful Transformation",
    "b": "Magic",
    "tier": 4,
-   "built": 29
+   "built": 29,
+   "done": "0.7.87.0"
   },
   {
    "e": "Silence",
    "b": "Magic",
    "tier": 4,
-   "built": 26
+   "built": 26,
+   "done": "0.7.87.0"
   },
   {
    "e": "Time Shift",
    "b": "Magic",
    "tier": 4,
-   "built": 20
+   "built": 20,
+   "done": "0.7.87.0"
   },
   {
    "e": "False Shapeshifter",
    "b": "Magic",
    "tier": 4,
-   "built": 20
+   "built": 20,
+   "done": "0.7.87.0"
   },
   {
    "e": "Stop",
    "b": "Magic",
    "tier": 4,
-   "built": 18
+   "built": 18,
+   "done": "0.7.87.0"
   },
   {
    "e": "Harm",
    "b": "Magic",
    "tier": 4,
-   "built": 16
+   "built": 16,
+   "done": "0.7.87.0"
   },
   {
    "e": "Shadow Puppetry",
    "b": "Magic",
    "tier": 4,
-   "built": 15
+   "built": 15,
+   "done": "0.7.87.0"
   },
   {
    "e": "Enchanted Piercings",
    "b": "Item",
    "tier": 4,
-   "built": 14
+   "built": 14,
+   "done": "0.7.87.0"
   },
   {
    "e": "Wall",
    "b": "Magic",
    "tier": 4,
-   "built": 13
+   "built": 13,
+   "done": "0.7.87.0"
   },
   {
    "e": "Void",
    "b": "Magic",
    "tier": 4,
-   "built": 13
+   "built": 13,
+   "done": "0.7.87.0"
   },
   {
    "e": "Fuckable Nipples",
    "b": "Body",
    "tier": 4,
-   "built": 12
+   "built": 12,
+   "done": "0.7.87.0"
   },
   {
    "e": "Immoveable",
    "b": "Magic",
    "tier": 4,
-   "built": 12
+   "built": 12,
+   "done": "0.7.87.0"
   },
   {
    "e": "Overflow",
    "b": "Body",
    "tier": 4,
-   "built": 9
+   "built": 9,
+   "done": "0.7.87.0"
   },
   {
    "e": "Elemental Resistance",
    "b": "Magic",
    "tier": 4,
-   "built": 9
+   "built": 9,
+   "done": "0.7.87.0"
   },
   {
    "e": "Rigged",
    "b": "Magic",
    "tier": 4,
-   "built": 9
+   "built": 9,
+   "done": "0.7.87.0"
   },
   {
    "e": "Fixed",
    "b": "Magic",
    "tier": 4,
-   "built": 9
+   "built": 9,
+   "done": "0.7.87.0"
   },
   {
    "e": "Elemental Immunity",
    "b": "Magic",
    "tier": 4,
-   "built": 8
+   "built": 8,
+   "done": "0.7.87.0"
   },
   {
    "e": "Lucky",
    "b": "Magic",
    "tier": 4,
-   "built": 8
+   "built": 8,
+   "done": "0.7.87.0"
   },
   {
    "e": "Overwhelming Force",
    "b": "Magic",
    "tier": 4,
-   "built": 8
+   "built": 8,
+   "done": "0.7.87.0"
   },
   {
    "e": "False Doll",
    "b": "Magic",
    "tier": 4,
-   "built": 8
+   "built": 8,
+   "done": "0.7.87.0"
   },
   {
    "e": "Slow Heal",
    "b": "Magic",
    "tier": 4,
-   "built": 8
+   "built": 8,
+   "done": "0.7.87.0"
   },
   {
    "e": "Soothing Aura",
    "b": "Magic",
    "tier": 4,
-   "built": 8
+   "built": 8,
+   "done": "0.7.87.0"
   },
   {
    "e": "Multi-Tailed",
    "b": "Body",
    "tier": 4,
-   "built": 7
+   "built": 7,
+   "done": "0.7.87.0"
   },
   {
    "e": "Elemental Absorption",
    "b": "Magic",
    "tier": 4,
-   "built": 7
+   "built": 7,
+   "done": "0.7.87.0"
   },
   {
    "e": "Item Charge",
    "b": "Magic",
    "tier": 4,
-   "built": 7
+   "built": 7,
+   "done": "0.7.87.0"
   },
   {
    "e": "Earthquake",
    "b": "Magic",
    "tier": 4,
-   "built": 7
+   "built": 7,
+   "done": "0.7.87.0"
   },
   {
    "e": "True Doll",
    "b": "Magic",
    "tier": 4,
-   "built": 7
+   "built": 7,
+   "done": "0.7.87.0"
   },
   {
    "e": "Enchanted Jewelry",
    "b": "Item",
    "tier": 4,
-   "built": 7
+   "built": 7,
+   "done": "0.7.87.0"
   },
   {
    "e": "Awakened Power: Clit",
    "b": "Body",
    "tier": 4,
-   "built": 6
+   "built": 6,
+   "done": "0.7.87.0"
   },
   {
    "e": "Weapon Of Ass Destruction",
    "b": "Body",
    "tier": 4,
-   "built": 6
+   "built": 6,
+   "done": "0.7.87.0"
   },
   {
    "e": "Magical Girl Transformation",
    "b": "Soul",
    "tier": 4,
-   "built": 6
+   "built": 6,
+   "done": "0.7.87.0"
   },
   {
    "e": "Space Lock",
    "b": "Magic",
    "tier": 4,
-   "built": 6
+   "built": 6,
+   "done": "0.7.87.0"
   },
   {
    "e": "Jinx",
    "b": "Magic",
    "tier": 4,
-   "built": 6
+   "built": 6,
+   "done": "0.7.87.0"
   },
   {
    "e": "Gravity Well",
    "b": "Magic",
    "tier": 4,
-   "built": 6
+   "built": 6,
+   "done": "0.7.87.0"
   },
   {
    "e": "Fabricated Threat",
    "b": "Magic",
    "tier": 4,
-   "built": 6
+   "built": 6,
+   "done": "0.7.87.0"
   },
   {
    "e": "Black Box",

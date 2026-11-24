@@ -79,6 +79,8 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Silver Heart (Soul) | "Max Blessing Strength ÷ 5"; Sanitization table columns | Whose Max Blessing Strength (the highest Blessing they hold)? | The highest Strength among their Blessings; the table read as Minor 5 / 10 / 15 … Magnificent 25 / 50 / 75 (Single / AOE / Omni). |
 | Bodysack (Item) | "needs to make Simultaneous Successful Escape Rolls within the Same Turn. Upon being fully stuffed inside, this will increase to Four" | How many at half? | Two at half, four once stuffed in fully. |
 | Full Nelson / Mating Press (Physical) | "as long as they make at least One Successful Violate Roll per Turn" | When does it end? | When a whole turn of the held character passes with no Violate from the holder accepted. |
+| Time Shift: Immortal (Magic · claim check v4) | Time Shift's table lists Avatar, Apparition, Holy, Demonic (Immune) and Undead (Immune Forwards); Immortal: "Their HP cannot be Depleted by Damage nor can the Max Total be Changed by anything except Level Up Bonuses." | Is an Immortal character Immune to Time Shift, or only to its Max HP change (the Mana quartering and the d10 dice still apply)? | Immune, as before. |
+| Stop: Obedience Collar (Magic · claim check v4) | "The following cannot be Activated while Stop is Active: Iron Bell, Obedience Collar, Task, Command" | The Obedience Collar is a worn Pacification item. Does this mean its commands (the wearer's forced obedience) don't work while Stop is Active? | Iron Bell, Task and Command are refused; the Obedience Collar isn't affected. |
 
 ## Settled (user rulings)
 

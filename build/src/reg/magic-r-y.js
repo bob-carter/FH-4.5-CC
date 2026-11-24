@@ -457,8 +457,17 @@ REG("Selective Casting", {
   }
 });
 REG("Shadow Puppetry", {
-  spell: t => {
+  order: 5,
+  // the Shadow's AP per turn: 1 / 2 / 3 / 4 / 5 by Spell Tier (cur.shadowAP, set again at the start of each of its turns)
+  always: {
+    turnStart(st) {
+      if (st.cur.shadowAP) st.cur.ap = st.cur.shadowAP;
+    }
+  },
+  spell: (t, tier) => {
     const c = newState();
+    c.cur.shadowAP = tierIx(tier || "Minor") + 1;
+    c.cur.ap = c.cur.shadowAP;
     c.uid = uid();
     c.id.name = "Shadow of " + tabName(ST);
     c.side = sideOf(ST);
@@ -476,7 +485,7 @@ REG("Shadow Puppetry", {
         flags: { follow: TAB_ID(ST) },
         note: "Bound to its Caster's position (Independence frees it)"
       });
-    return "Shadow created (Physical Offensive Rolls only)" + (free || "");
+    return "Shadow created (Physical Offensive Rolls only, " + c.cur.shadowAP + " AP a turn)" + (free || "");
   }
 });
 REG("Shadowless", {
@@ -573,7 +582,19 @@ REG("Shockwave", {
   }
 });
 REG("Silence", {
-  spellFx: () => ({ flags: { silenced: 1 }, note: "Can't use, and isn't affected by, the listed Voice abilities" })
+  order: 5,
+  // a Silenced character can't cast the listed Spells (abilities and specials: metaBlock; items: useItem)
+  always: {
+    castBlock(st) {
+      const ts = curTraitSpell();
+      return ts ? silenceBlock(st, ts.name) : "";
+    }
+  },
+  spellFx: () => ({
+    flags: { silenced: 1 },
+    immune: SILENCE_LIST.slice(),
+    note: "Can't use, and isn't affected by, the sound abilities Silence lists"
+  })
 });
 REG("Singularity", {
   ability: {
@@ -979,11 +1000,17 @@ REG("Terra: Pure", {
     }
   }
 });
-const TIMESHIFT_IMMUNE = ["Undead", "Avatar", "Immortal", "Apparition", "Holy", "Demonic"];
+// Immune both ways: Avatar, Apparition, Holy, Demonic (and Immortal, whose Max HP can't change); Undead only Forwards; an equipped
+// Artifact of Power
+const TIMESHIFT_IMMUNE = ["Avatar", "Immortal", "Apparition", "Holy", "Demonic"];
+const timeShiftImmune = (t, dir) =>
+  TIMESHIFT_IMMUNE.find(n => hasName(t, n)) ||
+  (dir === "fwd" && hasName(t, "Undead") ? "Undead" : "") ||
+  (typeof artifactHeld === "function" && artifactHeld(t) ? "Artifact of Power" : "");
 REG("Time Shift", {
   special: {
     spell: 1,
-    immuneWhy: t => TIMESHIFT_IMMUNE.find(n => hasName(t, n)) || "",
+    immuneWhy: t => timeShiftImmune(t, ST.roll.shiftDir || "back"),
     roll: "CUR",
     def: ["RES"],
     replace: 1,
@@ -998,7 +1025,8 @@ REG("Time Shift", {
       )}</div>`,
     info: () => ({ dir: ST.roll.shiftDir || "back" }),
     land: p => {
-      if (TIMESHIFT_IMMUNE.some(n => hasName(ST, n))) return "Immune to Time Shift";
+      const im = timeShiftImmune(ST, p.dir);
+      if (im) return "Immune to Time Shift (" + im + ")";
       addEffect(ST, {
         name: "Time Shift (" + (p.dir === "fwd" ? "Forwards" : "Backwards") + ")",
         src: p.from,
@@ -1202,6 +1230,14 @@ REG("Wall", {
       if (!wallFor(st) || !(OFFR.includes(p.type) || p.type === "SPELL")) return;
       const r = REGS.Wall.reaction.run(p);
       return Object.assign({ name: "Wall" }, r);
+    },
+    // Barrier Burst landed: Penetration is disrupted and Grapple Rolls are disabled for 1 turn
+    afterHit(st, p) {
+      if (!p.wallBurst) return;
+      const h = holdsOf(st).pen;
+      h.forEach(x => endPen(x.t, x.hole, "disrupted by Barrier Burst"));
+      addEffect(st, { name: "Barrier Burst", src: p.from, dis: ["GRA"], turns: 1, note: "Can't make Grapple Rolls" });
+      return "Barrier Burst: " + (h.length ? "Penetration disrupted, " : "") + "no Grapple Rolls for 1 turn";
     }
   },
   reaction: {
@@ -1364,16 +1400,6 @@ REG("Wall", {
     const ts = curTraitSpell();
     if (st.cur.wall && ts && /^(False Doll|Invisibility)$/.test(ts.name))
       return ts.name + " can't be used while Wall is Active";
-  },
-  // Barrier Burst landed: Penetration is disrupted and Grapple Rolls are disabled for 1 turn
-  always: {
-    afterHit(st, p) {
-      if (!p.wallBurst) return;
-      const h = holdsOf(st).pen;
-      h.forEach(x => endPen(x.t, x.hole, "disrupted by Barrier Burst"));
-      addEffect(st, { name: "Barrier Burst", src: p.from, dis: ["GRA"], turns: 1, note: "Can't make Grapple Rolls" });
-      return "Barrier Burst: " + (h.length ? "Penetration disrupted, " : "") + "no Grapple Rolls for 1 turn";
-    }
   }
 });
 REG("Weightless", {

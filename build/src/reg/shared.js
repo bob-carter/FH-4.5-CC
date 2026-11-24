@@ -312,8 +312,37 @@ function ownsAny(st, L) {
     });
   });
 }
+// Silence (Magic): the sound abilities a Silenced character can neither use nor be affected by (Custom Acoustikinesis Spells are
+// by hand), and those only Silence on their owner neutralizes (they can't use them either)
+const SILENCE_LIST = [
+  "Sticks & Stones",
+  "Come Get Some",
+  "High-Pitched Shriek",
+  "Ventriloquist",
+  "Attack Order",
+  "Animal Ears",
+  "Draconic Spirit: Debilitating Roar",
+  "Musical Instrument",
+  "Audio Recorder",
+  "Hypnotic Suggestion",
+  "Honeyed Words",
+  "Hypnagogic Tone",
+  "Help Me",
+  "Sonic Boom",
+  "Autosuggestion",
+  "Command",
+  "Task",
+  "Triggered"
+];
+const SILENCE_OWN = ["Incantation", "Iron Bell", "Purson: Enochian", "Ronove: Dictate", "Bell Collar"];
+const silenceBlock = (st, n) =>
+  fxFlag(st, "silenced") && (SILENCE_LIST.includes(n) || SILENCE_OWN.includes(n))
+    ? n + " can't be used under Silence"
+    : "";
 const metaKind = e => (((e && e.meta) || "").match(/Metaphysical: (Mind|Voice|Soul)/) || [])[1] || "";
 function metaBlock(st, e) {
+  const sb = e && silenceBlock(st, e.n);
+  if (sb) return sb;
   const k = metaKind(e);
   if (!k) return "";
   if (k === "Mind" && (st.cur.pp | 0) >= 600) return e.n + " (Metaphysical: Mind) can't be used at 600 PP or more";

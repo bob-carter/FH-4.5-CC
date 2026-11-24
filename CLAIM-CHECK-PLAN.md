@@ -58,7 +58,7 @@ Then one bump, one build, quick checks while working (`node build/test/claims.js
 - The sample's failure count.
 - The ruling questions.
 
-At 40 entries a version, the 611 entries left after version 1 take about 16 more versions. Tiers 1 to 3 (105 entries) are done in version 4 (5 of tier 3 were left after version 3).
+At 40 entries a version, the 611 entries left after version 1 take about 16 more versions. Tiers 1 to 3 (105 entries) were finished in version 4.
 
 ## Version 1 (v0.7.84.0)
 
@@ -100,37 +100,55 @@ At 40 entries a version, the 611 entries left after version 1 take about 16 more
 - **Ruling questions** (RULES-FOR-CLARIFICATION.md, Open): Hold It In's "Damage", Lofty's Roll of 50, the Miracle Egg's list, Amorphous Blob's once-per-turn Reaction, Armor in the layer rule.
 - **Not built, for later:** Technokinesis' Spell Versions of Gremlin, Virtual Illness, Nitro Charge and Energy Conserver. They are their own queue entries. Lofty's "Roll of 50" waits on the ruling.
 
-## Version 4 (v0.7.87.0): start here
+## Version 4 (v0.7.87.0)
 
-Handoff written 2026-11-24 at the end of version 3. The working folder is `C:\Users\justi\Documents\FH-4.5-CC v0.5.4`; stay on the current branch.
+- **Rulings from version 3:** all five answered and built in v0.7.86.1 (Hold It In, Lofty, Amorphous Blob; Miracle Egg and Armor as built).
+- **Entries (40):** the last 5 of tier 3 (Steadfast, Tribute, Chained, Liberated, Violove) and 35 of tier 4 (Baleful Transformation to Fabricated Threat). Checks `cc4.*`: 34 checks, with Rigged and Fixed sharing one. Overflow and Gravity Well are recorded as gaps. Elemental Resistance, Immunity and Absorption have no new check: their source lists wait on the open Elemental Resistance ruling. Fixed:
+  - **Wall** never took Offensive Rolls by itself. Its record had two `always` blocks, and the second (Barrier Burst's `afterHit`) replaced the first (`autoReact`). They are merged. A scan of every record found no other duplicate keys.
+  - **Harm** used `harmPct | 20` (bitwise), so Moderate dealt 60 %, Monumental 84 % and Magnificent 116 % of Max HP. It is now `||`.
+  - **Silence** only blocked Metaphysical: Voice entries. The Silenced character is now immune to the 18 listed sound abilities (an `immune` list on the effect). They can't use those or the five "only Silence neutralizes" ones: `silenceBlock` in `metaBlock`, an `always.castBlock`, and item Use.
+  - **Time Shift:** Undead were immune both ways. They are now immune only Forwards, and an equipped Artifact of Power protects (`timeShiftImmune`).
+  - **Shadow Puppetry:** the Shadow now gets 1–5 AP by Spell Tier (`cur.shadowAP`, set at the start of each of its turns).
+  - **Tribute:** an ally's healing over time (Slow Heal and the like) now triggers it (`fxTurnStart`). "Gift an Item" has no action in the sheet, so it stays by hand.
+- **Gaps recorded** (claims.json; all five are on the partial table):
+  - Time Shift: the Characteristic changes Backwards / Forwards, and Aging Items.
+  - Overflow: nothing doubles.
+  - Lucky: the guaranteed Status Effect, and the top 20 % / bottom 20 % cancel.
+  - Gravity Well: the pull to its Position.
+  - Stop: holding back Damage and Effects until it ends.
+- **Quotes:** short rows are quoted alone when unique in the book. Otherwise they are anchored on another tested claim of the same section. Each check covers exactly the claims it tests (`node build/test/tools/quote-gen.js build/test <map.json>`; version 4's map is `tools/quote-map-v4.json`). An earlier anchoring on "Active | …" header lines had matched other spells' tables; it was caught and redone.
+- **Bulk slice:** the Release table (`bulk.release`): Evasion Bonus by Limbs (1–4, +5 Limbs) and by Penetration Stage (1–5). 10 rows, all right.
+- **Sample:** seed 4421, 10 claims, 2 failed:
+  - Saintly Aura: Blessing Strength had no cap at all. It is now 100, or 200 with Saintly Aura (`blessCap`, `s4.saintly`).
+  - Action Order: a Reaction to an Action against several Body Parts is always one Roll. Recorded as a gap.
+  - Passed: Skimpy, Starry → Jaded, Handicapped's leg incompatibilities (enforced from the other entries' lists), Apothecary's repeated effects, Otherworldly Entity's stats, Polarity Charge with Lead Weight, Revive, Fashion Coordinator (Slutty).
+- **Ruling questions** (RULES-FOR-CLARIFICATION.md, Open): Time Shift and Immortal; what Stop's "Obedience Collar cannot be Activated" means.
 
-### Rulings
-The five version 3 questions were answered on 2026-11-24 and built in v0.7.86.1:
-- Hold It In: the doubled Damage is the Sensitivity Roll's.
-- Lofty: covers every forced Resistance Roll (`resCheck` hooks `resPre` / `resDone`), and 50 when no number is stated.
-- Amorphous Blob: a Reaction to Liquid, once per turn.
-- The Miracle Egg and Armor stay as built.
+## Version 5 (v0.7.88.0): start here
 
-The Sensitivity Roll now records its damage in `roll.lastS.dmg`; before this, Milk Drink always read 0.
+Handoff written 2026-11-24 at the end of version 4. The working folder is `C:\Users\justi\Documents\FH-4.5-CC v0.5.4`; stay on the current branch.
 
-### The 40 entries for version 4
-The next 40 not-done rows of `build/test/entry-queue.json`. First the 5 left in tier 3 (Steadfast, Tribute, Chained, Liberated, Violove), then 35 of tier 4: Baleful Transformation, Silence, Time Shift, False Shapeshifter, Stop, Harm, Shadow Puppetry, Enchanted Piercings, Wall, Void, Fuckable Nipples, Immoveable, Overflow, Elemental Resistance, Rigged, Fixed, Elemental Immunity, Lucky, Overwhelming Force, False Doll, Slow Heal, Soothing Aura, Multi-Tailed, Elemental Absorption, Item Charge, Earthquake, True Doll, Enchanted Jewelry, Awakened Power: Clit, Weapon Of Ass Destruction, Magical Girl Transformation, Space Lock, Jinx, Gravity Well, Fabricated Threat. Checks `cc4.*`, in a block `// ---- claim check v4` inserted before `// ---- claim check v3 sample`.
+### First: the open rulings
+If the user has answered the two version 4 questions (RULES-FOR-CLARIFICATION.md, Open, "claim check v4"), build the answers first, extend `cc4.timeShift` / `cc4.stop`, and move them to Settled.
 
-### How versions 2 and 3 were run (do the same)
+### The 40 entries for version 5
+The next 40 not-done rows of `build/test/entry-queue.json` (tier 4): Black Box, Virgin Hope, Sweet Suffocation, Hidden Compartment, Ethereal, Sonic Boom, Overflowing Vitality, Perverse Sacrifice, Talisman User, Polarity Crash, Portal Creation, Weightless, Singularity, Invisibility, Invigorate, Disarming Smile, Super Soaker, Empty Cradle, Mana Void, Wordless Connection, Hold, Accelerate, Haste, Decelerate, Slow, Reverse Shadow Puppetry, Meld, Phantom Pain, Eyes On Me, Idealized Form, Dribble, Super Giant, Comakinetic Generation, Empty Cup, Supercharged: Nipples, Kegel Expert, Squeeze, Supercharged: Clit, Power Inverter, Anti-Magic. Checks `cc5.*`, in a block `// ---- claim check v5` inserted before `// ---- claim check v4 sample`. Generate the quotes the way version 4 did: each claim alone when unique, otherwise anchored on a tested claim of its own section, and confirm each check covers exactly the claims it tests.
+
+### How versions 2 to 4 were run (do the same)
 1. **Dump the claims and code.** For the 40 names, write each entry's claims (`require("./claims.js").check().all`, filtered by `sec`) and its `REG(...)` block to a scratch file, and read them against `build/raw/gdoc/rulebook.txt`.
 2. **One test per entry,** in a block `// ---- claim check v3` in `build/test/rules.js`, ids `cc3.<name>`. Insert it before `// ---- Base Mechanics batch 2`. Use the helpers from the cc2 block (`pair`, `cast`, `it2`, `IT`, `wpn`, `h.give`, `h.roll`, `h.accept`, `h.go`, `compute(A).rolls.X.add`, `compute(A).dice`).
 3. **Every new check needs a rulebook quote** in `build/test/rule-sources.json` (`{b, q}`, where b is Base, Body, Soul, Physical, Magic, Items or Curses; quotes support " … "). Otherwise the build stops ("checks without a source"). Version 2 generated the quotes from each entry's claim text and validated them with `require("./rule-sources.js").find(b, q)`. Add the quotes as new keys before the file's closing brace; don't re-stringify the whole file.
 4. **Fast loop:** `node build/build.js`, then `MAX=1 node build/test/tools/pw.js runner rulesCheck` (about 10 s), then read the failures from `build/test/last-rules.json` (an array of `{id, expect, got, pass}`). Tell test mistakes apart from real bugs by reading the code. For one-off probes, use `node build/test/tools/pw.js sheet <script.js>`: the script body runs in the sheet and returns a string.
 5. **Fixes** go in `build/src/reg/` (or the shared file the rule lives in). Patch with Node scripts or Edit, never Python. Use a new `spellOk` on a Spell's record when it should refuse with nothing spent.
 6. **Bulk slice:** one cheap whole-table check, added as `bulk.<name>`.
-7. **Sample:** first copy `build/test/sample-built.json` to the scratchpad. Run `node build/test/tools/sample-built.js 10 <new seed>` (v2 used 2411, v3 3307), copy the result out, then put the original back. Test the 10 non-spare claims, and add an `s4.*` check for each failure you fix (insert it before `// ---- claim check v3 sample`).
-8. **Mark the 40 done** in `entry-queue.json` (`done: "0.7.87.0"`).
+7. **Sample:** first copy `build/test/sample-built.json` to the scratchpad. Run `node build/test/tools/sample-built.js 10 <new seed>` (v2 used 2411, v3 3307, v4 4421), copy the result out, then put the original back. Test the 10 non-spare claims, and add an `s5.*` check for each failure you fix (insert it before `// ---- claim check v4 sample`).
+8. **Mark the 40 done** in `entry-queue.json` (`done: "0.7.88.0"`).
 9. **Bump** `build/version.json` by hand (`"version"` and a new changelog entry `"v": "0.7.86.0"`), then build.
 10. **One full check:** `npm run check` from the project root (about 3 min, run it in the background). If a new `cur` field makes every golden differ (in v2, `atkTurn` did), switch that line off, rebuild and re-check to see the real differences. Trace them with `git show HEAD:"Fallen Heroine 4.5 Simulator.html" > build/test/baseline.html`, then `INSPECT="<id>" node build/test/tools/pw.js runner inspect`, then `git checkout -- build/test/baseline.html`. Then switch the line back on.
 11. **Re-record goldens** in one job: `node build/test/tools/rec.js jobs.json`, where jobs.json is `[[[ids], "reason"]]`. The ids are the keys of `build/test/golden.json` that changed (or all of them).
 12. **Commit** with `git add -u` and `git -c user.name=Claude -c user.email=noreply@anthropic.com commit -F msgfile`, ending in the Co-Authored-By line. Never add `build/test/backups/`, `imports/Slaver Triad/Slaver_Lieutenant.png` or `DW-UPGRADE-SWEEP.md`.
-13. **Zip:** copy the HTML as `index.html` and Compress-Archive it to `itch\Fallen Heroine 4.5 Simulator v0.7.87.0 (itch.io).zip`.
-14. **Report:** the entries tested, what failed and was fixed, the bulk slice, the sample's failure count, the full-check numbers and the ruling questions (with your assumed answers). Add a "Version 4" section here and the questions to RULES-FOR-CLARIFICATION.md (Open).
+13. **Zip:** copy the HTML as `index.html` and Compress-Archive it to `itch\Fallen Heroine 4.5 Simulator v0.7.88.0 (itch.io).zip`.
+14. **Report:** the entries tested, what failed and was fixed, the bulk slice, the sample's failure count, the full-check numbers and the ruling questions (with your assumed answers). Add a "Version 5" section here and the questions to RULES-FOR-CLARIFICATION.md (Open).
 
 ### Standing rules (from the user)
 - **Local only:** never mention GitHub, pushing or PRs. Never switch branches, stash or reset.
@@ -157,3 +175,8 @@ The next 40 not-done rows of `build/test/entry-queue.json`. First the 5 left in 
 - `computeFor(st)` returns the cached `C` when `st` is `ST`. If an effect has just been removed, recompute before reading the maximums.
 - "Requires <a Status Effect>" header lines (Brutality, Refresh's Milk, Disposable Weapon's Weapon) are conditions, not locks. Quote them in the check that shows the effect only fires under that condition.
 - Rulebook examples written as "Ex: 1. … 2. …" are rules too (Body Adornments). The sampler draws them.
+
+### Version 4 lessons
+- A record with two keys of the same name (two `always` blocks) silently keeps only the last. Check the record when a hook "never fires".
+- `x | 20` as a default is a bitwise OR. Grep for `| <number>)` defaults in percentages.
+- Quote anchors: a header line such as "Active | Neutral Action | …" occurs in many spells, so a quote starting with it matches the first spell in the book. Anchor only on a line of the claim's own section, and check where the span lands.

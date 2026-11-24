@@ -1754,6 +1754,31 @@
    "Scavenger",
    "Scavenge rolls each find (Something Questionable, Dubious Weapon / Shield / Consumable, Junk) and hands it out as an item.",
    "Eating a Dubious Consumable (1 AP, force-feeding with a Violate Roll), applying its effect and using it up."
+  ],
+  [
+   "Time Shift",
+   "Resisted with Resistance (once per turn, +5 per failure); Max HP and Mana quartered, Offensive and Evasion on a d10; the immunities.",
+   "The Backwards / Forwards changes for Amorphous Blob, Undead, Cybernetics, Metallic Frame, R.A.P.E and Draconic Spirit; Aging Items."
+  ],
+  [
+   "Overflow",
+   "The ability spends the 200 PP.",
+   "Doubling the Semen Mana Loss, the Impregnation Roll Bonus and the listed Balls Secondaries."
+  ],
+  [
+   "Lucky",
+   "Rolls in the top 20–95 % of the dice (by Spell Tier) succeed automatically; Jinx neutralizes it.",
+   "The guaranteed Status Effect on a Lucky success; the top 20 % / bottom 20 % cancel."
+  ],
+  [
+   "Gravity Well",
+   "Its targets can't change their Position.",
+   "Drawing everyone and the Dropped Items to the Spell's Position."
+  ],
+  [
+   "Stop",
+   "1000 Mana per Activation; actions against the Caster fail; Iron Bell, Task and Command can't be used meanwhile.",
+   "Holding back the Damage and Effects on a Stopped Character until Stop is released."
   ]
  ],
  "boosts": [

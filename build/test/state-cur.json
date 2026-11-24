@@ -1203,6 +1203,10 @@
    "lifetime": "saved",
    "cleared": []
   },
+  "shadowAP": {
+   "lifetime": "saved",
+   "cleared": []
+  },
   "abilTwice": {
    "lifetime": "saved",
    "cleared": []

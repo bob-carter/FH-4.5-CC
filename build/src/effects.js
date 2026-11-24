@@ -290,6 +290,12 @@ function fxTurnStart(st, notes) {
         st.hp["Main Body"] = Math.min(sC.maxOf("Main Body") * ovX(e, st), sC.hpOf("Main Body") + h);
         notes.push(e.name + ": +" + h + " HP");
       }
+      // an ally's healing Spell restored their HP: Tribute (reg/blessing.js)
+      {
+        const by = TABS.find(t => t !== st && tabName(t) === e.src && isAlly(t, st));
+        const tb = by && typeof tribute === "function" ? tribute(st, by) : "";
+        if (tb) notes.push(tb.replace(/^ · /, ""));
+      }
     }
     if (e.flags && e.flags.autoRevive && sC.hpOf("Main Body") <= 0) {
       const full = regRule(tabOf(e.sus && e.sus.by) || st, "fullRevive");

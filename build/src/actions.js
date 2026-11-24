@@ -132,6 +132,18 @@ function afterBind(path, val) {
     const m = path.match(/^clothes\.(\d+)\.(eq|layer)$/);
     if (m) clothEnforce(+m[1], m[2] === "eq" ? "wear" : "change");
   }
+  {
+    // Blessing Strength tops out at 100 (blessCap: Saintly Aura raises it to 200, reg/bctrait.js)
+    const m = path.match(/^bc\.(\d+)\.(str|temp)$/),
+      o = m && ST.bc[+m[1]];
+    if (o && BYKEY[o.key] && BYKEY[o.key].b === "Blessing") {
+      const cap = blessCap(ST);
+      if (+val > cap) {
+        o[m[2]] = cap;
+        note("Blessing Strength can't go above " + cap + ".");
+      }
+    }
+  }
   if (path.startsWith("hpMax.")) {
     const p = path.slice(6);
     if (ST.hp[p] !== undefined && ST.hp[p] > val) ST.hp[p] = val;
