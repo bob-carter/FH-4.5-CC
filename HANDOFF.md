@@ -1,5 +1,7 @@
 # Fallen Heroine 4.5 Simulator — Handoff
 
+> **Current work (2026-11-24): the claim check.** Start with CLAIM-CHECK-PLAN.md, section "Version 3 (v0.7.86.0): start here". Latest version: v0.7.85.0. The notes below are older.
+
 (Called "Fallen Heroine 4.5 CC" until v0.7.47.0; renamed in v0.7.48.0, and the folder moves to `C:\Users\justi\Documents\Fallen Heroine 4.5 Simulator`. Older notes below may use the old name.)
 
 ## What this is
