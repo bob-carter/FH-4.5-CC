@@ -4991,8 +4991,8 @@
    "where": "entry Consumable Connoisseur (its data / registry record)"
   },
   "Items|Both|Medium | 2 | Removed upon a Long Rest.": {
-   "s": "built",
-   "where": "entry Consumable Connoisseur (its data / registry record)"
+   "s": "gap",
+   "why": "Consumable Connoisseur: Lasting Effects and their Rest durations (Short Rest / Long Rest / indefinitely by weight) aren't built (the partial table)"
   },
   "Items|Both|Heavy | 4 | Lasts indefinitely.": {
    "s": "built",
@@ -42362,8 +42362,8 @@
    "where": "Adoptive Muscle Memory: meta line (requirements and costs read from it)"
   },
   "Physical|Adoptive Muscle Memory|By intensely observing the movements of others, they can mimic the Physical Trait of Another Charact": {
-   "s": "built",
-   "where": "entry Adoptive Muscle Memory (its data / registry record)"
+   "s": "gap",
+   "why": "Adoptive Muscle Memory: any Physical Trait another character owns can be copied (prerequisites checked since v0.7.94.0); \"it has been used at least Once\" isn't tracked (the partial table)"
   },
   "Physical|Adoptive Muscle Memory|Once a Physical Trait has been swapped out, it can no longer be used. If they want to use any previo": {
    "s": "built",

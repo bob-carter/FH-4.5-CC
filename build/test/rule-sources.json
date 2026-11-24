@@ -21257,5 +21257,383 @@
    "b": "Soul",
    "q": "A Single Minor Talisman can be used to defend against Any Offensive Roll."
   }
+ ],
+ "cc11.vacuum": [
+  {
+   "b": "Body",
+   "q": "Cost: 1 AP | Can Only Activate or Deactivate Once per Turn."
+  },
+  {
+   "b": "Body",
+   "q": "Once something enters their Mouth, pulling out becomes an intense challenge. Anything Penetrating their Mouth will have its movements greatly impeded, Halving (Rounded Down) both their Violate and Struggle Rolls during Oral Penetration."
+  }
+ ],
+ "cc11.doubleCocked": [
+  {
+   "b": "Body",
+   "q": "The Character has been gifted with Two Cocks instead of One. With Double the Cocks, they gain Double Bonuses or Penalties for MR depending on their Main Cock of choice."
+  },
+  {
+   "b": "Body",
+   "q": "Their Two Cocks has the added benefit of being capable of Penetrating both Ass and Pussy at the same time using a Single Violate Roll. The Cock Violate Modifier and Added Sensitivity Roll Modifier for Opponents gained from their Main Cock Characteristic will be Doubled when using Both Cocks at once. The Opponent is limited to a Single Struggle Roll to defend both Holes while they can Roll Twice. As long as they Succeed on One of their Two Rolls, they can advance a Stage on both Holes."
+  }
+ ],
+ "cc11.firehose": [
+  {
+   "b": "Body",
+   "q": "They just keep cumming. There is No Refractory Period after Ejaculation nor can they Delay it."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Hold It In."
+  }
+ ],
+ "cc11.sharpFangs": [
+  {
+   "b": "Body",
+   "q": "Be careful trying to stick anything in their Mouth. An Additional +1 AP is granted to the Character, allowing them to perform a Physical Attack or Grapple Roll with their Mouth that can inflict Bleed. Damage will be inflicted regardless if done as an Attack or Grapple Roll. Grappling with their Mouth will Disable Evasion for both themselves and their Opponent."
+  },
+  {
+   "b": "Body",
+   "q": "Can only Target Near Opponents. Can be used even if All Limbs are Bound. Automatically grants Bite Down. The Extra AP must be performed with their Mouth."
+  }
+ ],
+ "cc11.gemHost": [
+  {
+   "b": "Body",
+   "q": "These Special Gemstones come in Two Main Forms; Devil’s Blessing and Power Core."
+  }
+ ],
+ "cc11.manaPowered": [
+  {
+   "b": "Soul",
+   "q": "The Dice for Attack, Grapple, Evasion, Escape, and Struggle is Determined by MM."
+  },
+  {
+   "b": "Soul",
+   "q": "Incompatible with Vitality Powered and Clothing Powered."
+  }
+ ],
+ "cc11.miasmaImm": [
+  {
+   "b": "Soul",
+   "q": "No matter how powerful a Curse is, it is incapable of tainting their Soul. They cannot be Cursed nor can they Curse others."
+  },
+  {
+   "b": "Soul",
+   "q": "No matter how powerful a Curse is, it is incapable of tainting their Soul. They cannot be Cursed nor can they Curse others. … Incompatible with the following:"
+  }
+ ],
+ "cc11.pmc": [
+  {
+   "b": "Soul",
+   "q": "Curses embedded into them cannot be Activated unless the Character desires it."
+  },
+  {
+   "b": "Soul",
+   "q": "Curses embedded into them cannot be Activated unless the Character desires it. … Incompatible with the following:"
+  }
+ ],
+ "cc11.innerConf": [
+  {
+   "b": "Soul",
+   "q": "Their belief in themselves can help strengthen their mental will. +5 Resistance for Every Successful Offensive Roll that they land on an Opponent during Battle. However, just as easy as it is for them to build themselves up, they can be torn down. -5 Resistance for Every Failed Offensive Roll against an Opponent during Battle."
+  },
+  {
+   "b": "Soul",
+   "q": "Both Bonuses and Penalties are Removed at the end of Battle."
+  }
+ ],
+ "cc11.reserved": [
+  {
+   "b": "Soul",
+   "q": "Their more cautious nature has them greatly prioritize Defense over Offense. All Barrier (Mana & Chastity), Shield, Escape, Struggle, and Resistance Rolls are Doubled. This comes at the expense of Halving (Rounded Down) All Offensive Rolls and Damage."
+  },
+  {
+   "b": "Soul",
+   "q": "Mana Barrier Costs are Doubled while the Costs for Combat Spells are Halved (Rounded Down)."
+  }
+ ],
+ "cc11.style": [
+  {
+   "b": "Soul",
+   "q": "The Character is in tune with the fashion world, to the point their sense of Style ebbs and flows with its movements. What Clothing they wear can have a drastic effect on their SP depending on what is currently Trending."
+  },
+  {
+   "b": "Soul",
+   "q": "Fashion Trends move quickly. There are Three Trending Categories that must be taken account of; Outfit Composition, Flavor of the Moment, and Aesthetic Weight."
+  }
+ ],
+ "cc11.amm": [
+  {
+   "b": "Physical",
+   "q": "Once a Physical Trait has been swapped out, it can no longer be used. If they want to use any previously Copied Physical Traits, they would need to be Copied again from another Character."
+  }
+ ],
+ "cc11.zoom": [
+  {
+   "b": "Physical",
+   "q": "What tremendous speed! AP is Doubled while on the ground."
+  },
+  {
+   "b": "Physical",
+   "q": "Zoom is Disabled if Any Leg is Bound or reduced to 0 HP. Can freely Change Position while Threatened or Surrounded."
+  }
+ ],
+ "cc11.deflect": [
+  {
+   "b": "Physical",
+   "q": "Physical Attacks can send Spell, Ranged Weapon, and Sharpshooter Attacks back at the Opponent."
+  },
+  {
+   "b": "Physical",
+   "q": "The Redirected Attacks can be avoided with a Reactionary Roll against their Original Roll or with Certain Traits."
+  }
+ ],
+ "cc11.tooCool": [
+  {
+   "b": "Physical",
+   "q": "Did you see that!? Making a Striking Pose immediately after Any Action that can inflict Direct Damage will transform it into True Damage."
+  },
+  {
+   "b": "Physical",
+   "q": "If the Action they buffed Defeats the Opponent, they gain an Additional +2 SP."
+  }
+ ],
+ "cc11.slowBreath": [
+  {
+   "b": "Physical",
+   "q": "By controlling their breath and keeping their mind focused, the Character can calm their lustful body, lowering their PP by 50. Can only be used in Battle."
+  },
+  {
+   "b": "Physical",
+   "q": "Cannot be used while Bound or during Penetration."
+  }
+ ],
+ "cc11.energyCons": [
+  {
+   "b": "Physical",
+   "q": "Save your Mana for a better opportunity. The Mana Cost of Rolls and Spells that draw from their Mana Battery is Halved (Rounded Down). Energy Conserver can be Toggled On or Off for 1 AP."
+  },
+  {
+   "b": "Physical",
+   "q": "Toggling On Energy Conserver while Nitro Charge is On will switch both."
+  }
+ ],
+ "cc11.consumable": [
+  {
+   "b": "Items",
+   "q": "There are Two Types of Consumable; Solids and Liquids. Both Types only have 1 OD. The Weight and Type of the Consumable Determines both how many times it can be used to gain their Effect before they are completely Consumed and the Turn Duration for Lingering Effects. For Lasting Effects, only the Weight Determines how long its Effect lasts."
+  }
+ ],
+ "cc11.scarf": [
+  {
+   "b": "Items",
+   "q": "Protection from the cold. Prevents Frigid and Chilled on Main Body."
+  },
+  {
+   "b": "Items",
+   "q": "Only One Scarf can be Equipped to the Main Body at a time."
+  }
+ ],
+ "cc11.skates": [
+  {
+   "b": "Items",
+   "q": "Fun for people of all ages! It doesn’t take long to learn how to start maneuvering like a pro and even performing cool tricks! +2 Evasion Per Skate Equipped. Just make sure to be careful while riding. You will be more prone to Knock Down. If they Roll within the Bottom Twenty Percent of their Evasion Dice and are Successfully Targeted with an Attack, they will suffer Knock Down."
+  },
+  {
+   "b": "Items",
+   "q": "Roller Skates must be Equipped to All Legs to gain their Effects. Cannot be Equipped if they are already wearing Footwear or Jet Boots."
+  }
+ ],
+ "cc11.scooter": [
+  {
+   "b": "Items",
+   "q": "Not as popular as Roller Skates or Skateboards, but no less worth your time to master. This foldable two-wheeler must be Equipped to Two Arms. +8 Evasion while Equipped. All Successful Offensive Rolls against the Character will force them to Drop their Scooter."
+  },
+  {
+   "b": "Items",
+   "q": "Characters with Serpentine Creature or Multi-Legged cannot Ride a Scooter."
+  }
+ ],
+ "cc11.mirror": [
+  {
+   "b": "Items",
+   "q": "Not all Mirrors are equal in their protection. If the Spell Tier exceeds the capabilities of the Mirror, it will shatter and be reduced to Zero HP. This will occur even if the Spell does not inflict Damage. The Max Spell Tier a Mirror can handle is Determined by its Weight Tier."
+  }
+ ],
+ "cc11.jetpack": [
+  {
+   "b": "Items",
+   "q": "A bit weighty, but the power behind its thrusters gives it a massive boost in speed, making it perfect for covering large distances fast. +2 AP for Position Change while Airborne."
+  },
+  {
+   "b": "Items",
+   "q": "Must be Equipped to the Main Body. Cannot be Equipped by Winged Characters."
+  }
+ ],
+ "cc11.jetBoots": [
+  {
+   "b": "Items",
+   "q": "Makes maneuvering in the air a breeze. Grants One Additional Evasion Roll after a Failed Roll Once per Opponent each Turn while Airborne."
+  },
+  {
+   "b": "Items",
+   "q": "Must be Equipped to All Legs or else the Item will be Disabled. Cannot be worn if they have Footwear Equipped."
+  }
+ ],
+ "cc11.cursedDildo": [
+  {
+   "b": "Items",
+   "q": "A surprisingly smooth Dildo carved from stone. Upon Penetration, the Opponent is afflicted with a Random Curse. The Curse is chosen from the list of preferred Curses provided by the Opponent. The Strength is Determined by a 100 Sided Dice. If the Curse chosen has already been placed upon the Opponent, it will instead Trigger the Forced Activation Effect."
+  },
+  {
+   "b": "Items",
+   "q": "A newly afflicted Curse will disappear upon removal of the Cursed Dildo. However, if the Opponent experiences an Orgasm (Any Roll 56 Or Higher) or Ejaculation, the Curse will remain even without the Cursed Dildo. Additionally, all currently afflicted Curses will be strengthened by +5."
+  }
+ ],
+ "cc11.tape": [
+  {
+   "b": "Items",
+   "q": "Has a secondary use in sticking Items onto Characters, making them Wearable on Any Body Part."
+  }
+ ],
+ "cc11.glue": [
+  {
+   "b": "Items",
+   "q": "Any Successful Attack against it while a Character is carrying it will cause it to preemptively explode, covering the Character with the Hardening Glue and giving them a Permanent -10 Evasion Penalty for the Remainder of the Battle."
+  }
+ ],
+ "cc11.soulSearch": [
+  {
+   "b": "Curses",
+   "q": "Close your eyes. Take a Short Rest during Battle. HP and Mana are Restored by a Quarter (Rounded Down) based on their Max. Counts as a Successful Short Rest."
+  },
+  {
+   "b": "Curses",
+   "q": "Will Fail if they are forced to make Any Action or Take Damage during their Turn."
+  }
+ ],
+ "cc11.unsullied": [
+  {
+   "b": "Curses",
+   "q": "Ensure the bodily fluids of others never stain your skin. All direct contact against their Exposed Body with Semen or Milk will be Nullified, preventing them from affecting the Character in exchange for Temporarily Decreasing the Blessing Strength of Continence by 5."
+  },
+  {
+   "b": "Curses",
+   "q": "This protection does not apply if the Semen or Milk is ingested."
+  }
+ ],
+ "cc11.preserved": [
+  {
+   "b": "Curses",
+   "q": "Their Body shall become static, its form more of a representation of an ideal than something real. While Figuration is Active, they will have Immunity against anything that could change their Body Characteristics. This includes even making changes themselves."
+  },
+  {
+   "b": "Curses",
+   "q": "Any changes made before the Activation of Preserved Form will remain."
+  }
+ ],
+ "cc11.allMother": [
+  {
+   "b": "Curses",
+   "q": "Their Milk contains the nurturing comfort of a Goddess. Any ingestion of their Milk, whether it be Directly or via a Concoction that uses it as an ingredient, will cleanse them of Miasma. All Curses and Any Traits associated with them will be Disabled for a Set Amount of Turns based on the Blessing Strength of Lajja."
+  },
+  {
+   "b": "Curses",
+   "q": "Lajja Blessing Strength ÷ 10 = Turns Disabled (Rounded Up)"
+  }
+ ],
+ "cc11.weaved": [
+  {
+   "b": "Curses",
+   "q": "A single strand spun tightly around you. Max SP is Increased depending on the Blessing Strength of Loom."
+  },
+  {
+   "b": "Curses",
+   "q": "Loom Blessing Strength ÷ 2 = Added Max SP (Rounded Down)"
+  }
+ ],
+ "cc11.clairvoyance": [
+  {
+   "b": "Curses",
+   "q": "I see! A Succussful Short Rest will grant them a Vision showing them a snippet of what might happen during their Next Battle. On a Specific Turn during the Next Battle, they will be able use this knowledge to Automatically Evade or Defend against All Predicted Actions against them and All Actions for their Current Turn will be Unavoidable."
+  },
+  {
+   "b": "Curses",
+   "q": "The Specific Turn their Vision shows is Random and decided with a Six Sided Dice. If the Battle ends before the Vision comes true, that simply means their Actions have clearly diverted the future enough to render the Vision completely useless."
+  }
+ ],
+ "cc11.lifeAdvice": [
+  {
+   "b": "Curses",
+   "q": "The most invaluable gift you can give someone is the experiences and lessons you learned throughout your life. Whenever the Character takes a Long Rest, they can Increase the Level of an Ally by +1 in exchange for Decreasing theirs by -1. They will permanently lose whatever Bonuses they gained from their Previous Level Up as a result of this exchange."
+  },
+  {
+   "b": "Curses",
+   "q": "Only One Level Up per Ally per Long Rest. Cannot go below Level 1."
+  }
+ ],
+ "cc11.matingBond": [
+  {
+   "b": "Curses",
+   "q": "Only One Opponent can be Affected at a time."
+  }
+ ],
+ "cc11.pitiable": [
+  {
+   "b": "Curses",
+   "q": "The Character can induce a sense of high superiority in an Opponent towards them, making them come to the conclusion that they are not worth going after and focus their attention on their Allies instead. This Effect lasts for 1 Turn, but can be renewed indefinitely."
+  },
+  {
+   "b": "Curses",
+   "q": "When alone, using Pitiable can force One Opponent to hesitate when making Offensive Rolls against them. The Chances of this happening is Determined by a 2 Sided Dice. If the Opponent Rolls a 1, they will have their ability to make Offensive Rolls Disabled. A Roll of 2, however, will allow them to act normally."
+  }
+ ],
+ "cc11.milkDrink": [
+  {
+   "b": "Curses",
+   "q": "The Character can use their overflowing Milk to aid Allies. Near Allies can choose to Nurse from them, supplying them with HP, Mana, and a +10 For All Offensive / Reactionary Rolls. The Character must make a Nipple Sensitivity Roll with a -10 Modifier when Nursed from. The Roll Bonus cannot be Stacked, but will remain Active for 3 Turns."
+  }
+ ],
+ "cc11.brat": [
+  {
+   "b": "Curses",
+   "q": "Even when supernaturally compelled to believe those superior to them, they will push back. The effects of Lesser are reversed whenever they make a Successful Resistance Roll against the Curse, gaining a Permanent +1 to All Resistance Rolls."
+  },
+  {
+   "b": "Curses",
+   "q": "Failed Rolls, however, will have an increased Penalty. They will receive a Permanent -2 to All Resistance Rolls."
+  }
+ ],
+ "bulk.mainStatsMods": [
+  {
+   "b": "Items",
+   "q": "Unwanted Pleasure | All PP gained is Doubled."
+  },
+  {
+   "b": "Items",
+   "q": "Pressing Burden | The Weight of All Items is Doubled."
+  },
+  {
+   "b": "Items",
+   "q": "Controlled Feeling | All PP gained is Halved (Rounded Down)."
+  },
+  {
+   "b": "Items",
+   "q": "Uplifting Burden | The Weight of All Items is Halved (Rounded Down)."
+  }
+ ],
+ "s11.prepared": [
+  {
+   "b": "Base",
+   "q": "8 | Prepared Enemies use their knowledge on the Characters to get the upper hand. | Enemy Offensive, Evasion, Escape, Struggle, and Resistance are boosted by +20 for the Remainder of the Battle."
+  }
+ ],
+ "s11.multiTail": [
+  {
+   "b": "Body",
+   "q": "Only the Effects of Fluffy, Silky, and Healthy Stack."
+  }
  ]
 }

@@ -212,6 +212,19 @@ REG("Multi-Tailed", {
   sync(st, o) {
     const v = REGS["Multi-Tailed"].vAuto(st, o);
     if (v != null && o.v !== v) o.v = v;
+  },
+  // "Only the Effects of Fluffy, Silky, and Healthy Stack": each extra Tail adds the Prehensile Tail type's bonus again
+  mods(st, o) {
+    const p = recOf(st, "Prehensile Tail"),
+      e = p && BYKEY[p.key],
+      t = e && e.t && e.t[p.tier | 0],
+      n = o.v | 0;
+    if (!t || !n || !/^(Fluffy|Silky|Healthy)/.test(t[0])) return;
+    return Object.entries(t[1] || {}).map(([k, v]) => [
+      k,
+      v * n,
+      "Multi-Tailed: " + t[0].split(" (")[0] + " × " + n + " more Tails"
+    ]);
   }
 });
 REG("Multi-Armed", {

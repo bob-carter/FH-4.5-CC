@@ -242,7 +242,15 @@ const CLOTH_STORE_ACT = {
   }
 };
 REG("Hat", { immuneTest: tierImmune({ "Tin Foil": [/Pathokinesis/, ["Telepathy"]] }) });
-REG("Scarf", { immune: ["Frigid", "Chilled"] });
+REG("Scarf", {
+  immune: ["Frigid", "Chilled"],
+  // Only One Scarf can be Equipped to the Main Body at a time
+  equipBlock(st, o) {
+    return itemsNamed(st, "Scarf").some(x => x !== o)
+      ? "Only one Scarf can be equipped to the Main Body at a time"
+      : "";
+  }
+});
 REG("Tie", {
   equipBlock(st, o) {
     return itemsNamed(st, "Tie").some(x => x !== o) ? "Only one Tie can be equipped to the Main Body at a time" : "";

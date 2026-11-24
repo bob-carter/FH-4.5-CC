@@ -279,32 +279,51 @@ Small gaps found while checking are built in the version that finds them, or the
 - **Full check:** goldens 2441 / 2441, rules 976 / 976, files 71 / 71; interactions 24 / 26 and tables 2 differences, all from this version's fixes (the Curse Egg's new `omni` field and log line in "turn start" and "blessing buttons"; White Projectile's cost and the Talisman reaction in the tables). No goldens to re-record.
 - **Left untested, as built:** Egg Nuke's Explosive Categorization, Spiral Pupils' Hypnagogic Tone and Hibernate rows, Magic Null's "does not give immunity" line, Extra Storage's and Blindfold's header lines, Triggered's description, Beaming Gaze's "BPD not applied", Beast Tongue's Metal Twister row.
 
-## Version 11 (v0.7.94.0): start here
+## Version 11 (v0.7.94.0)
 
-Handoff written 2026-11-24 at the end of version 10. The working folder is `C:\Users\justi\Documents\FH-4.5-CC v0.5.4`; stay on the current branch.
+- **Entries (40):** Vacuum Sealed to Rebellious Brat (tier 5). Checks `cc11.*` (38 checks; Mundane and Concealed Surprise have none). Maps `tools/quote-map-v11*.json`. Fixed:
+  - **Sharp Fangs:** "Automatically grants Bite Down" was missing. Bite Down's reaction now has `has: Bite Down or Sharp Fangs`.
+  - **Inner Confidence:** the count was capped at ±20 (±100 Resistance); the rule has no cap (the slider now runs −99 to 99).
+  - **Unsullied Body:** Milk on their Exposed Body was nullified for free. It now costs 5 Continence Strength, as Semen does.
+  - **Scarf:** "Only One Scarf on the Main Body" wasn't enforced (an `equipBlock`).
+  - **Adoptive Muscle Memory:** offered Traits whose prerequisites they don't meet (`copyTraitOptions` checks `reqUnmet`).
+- **Partial table: one row added:** **Adoptive Muscle Memory**: only Traits that have been used at least Once.
+- **Bulk slice:** the Profane / Sanctified Main Stats rows not checked yet (Unwanted Pleasure, Pressing Burden, Controlled Feeling, Uplifting Burden), `bulk.mainStatsMods`: right.
+- **Sample:** seed 11161, 10 claims, 3 failed:
+  - Enemy Territory's 8 (Prepared Enemies, +20 for the battle) was only a log line (fixed, `s11.prepared`: the Enemies get a battle-long effect).
+  - Multi-Tailed's "Only the Effects of Fluffy, Silky, and Healthy Stack" was missing (fixed, `s11.multiTail`: each extra Tail adds the Prehensile Tail type's bonus again).
+  - Consumable Connoisseur's Lasting Effect durations: recorded as a gap on the existing Consumable Connoisseur row.
+  - Passed: Trance Goggles' and Hyperspermia's descriptions, Talisman Sustained Spells (3 turns, +3 doubled), Style Is Substance's trends, Wall's Barrier Refund, Reversal, Alt-Ego.
+- **Ruling question (Open):** are Multi-Tailed's extra Tails all of Prehensile Tail's type? Assumed yes.
+- **Full check:** goldens 2441 / 2441, interactions 26 / 26, rules 1017 / 1017, files 71 / 71; tables 1 difference (Bite Down's reaction, now with its Sharp Fangs `has`). No goldens to re-record.
+- **Left untested, as built:** Gemstone Host's "cannot be Removed or Taken", Mundane's Artifact of Power lines, Concealed Surprise, Consumable Connoisseur's "removed once eaten", Mirror's directly targeted Spells, Tape's taped Vibrator, Hardening Glue's Escape, Mating Bond's protection, Milk Drink's amounts.
 
-### The 40 entries for version 11
-The next 40 not-done rows of `build/test/entry-queue.json` (tier 5): Vacuum Sealed, Double Cocked, Firehose, Sharp Fangs, Gemstone Host, Mana Powered, Mundane, Miasma Immunity, Perfect Miasma Control, Inner Confidence, Reserved Spirit, Style Is Substance, Adoptive Muscle Memory, Zoom!, Concealed Surprise, Deflect, Too Cool For You, Slow Breathing, Energy Conserver, Consumable Connoisseur, Scarf, Roller Skates, Kick Scooter, Mirror, Jetpack, Jet Boots, Cursed Dildo, Tape, Hardening Glue, Soul Searching, Unsullied Body, Preserved Form, All-Mother, Weaved Fate, Clairvoyance, Life Advice, Mating Bond, Pitiable, Milk Drink, Rebellious Brat.
-- Checks `cc11.*`, in a block `// ---- claim check v11` inserted before `// ---- claim check v10 sample`; sample checks `s11.*` (seed 11161).
-- Write `tools/quote-map-v11.json` (and `-bulk`, `-sample`), add empty `"id": []` keys to `rule-sources.json`, then run quote-gen and the coverage check.
-- Entries whose book is Curses (BCTrait, Curse, Blessing) are under book "Curses" in the ledger, and Items under "Items": the dump has to map them.
+## Version 12 (v0.7.95.0): start here
+
+Handoff written 2026-11-24 at the end of version 11. The working folder is `C:\Users\justi\Documents\FH-4.5-CC v0.5.4`; stay on the current branch.
+
+### The 40 entries for version 12
+The next 40 not-done rows of `build/test/entry-queue.json` (tier 5): Fatal Obsession, Hidden Strength, Beauty & Brawns, Standard, Unneeded Aggression, Blank Slate: Height, Contortionist, Super Mini, Stoic Resolve, I Want To Be Loved, Blank Slate: Mind, Emotional Intelligence, Motionless Casting, Vocalist, Falsetto, Blank Slate: Voice, Pitch Control, Assuming Control, Blank Slate: Personality, Switch, Insatiable, Blank Slate: Eyes, Heterochromia, Unnerving Stare, Head Skills, Head Held High, Blank Slate: Lips, Lipstick Marking, Aerodynamic, Blank Slate: Breast, Eager, Not Feeling It, Blank Slate: Nipples, White Fountain, Grool, Blank Slate: Pussy, Primal Desire: Wet, Lust Drunk: Bitch In Heat, Sensational Dancer, On Your Knees For Your Queen.
+- Checks `cc12.*`, in a block `// ---- claim check v12` inserted before `// ---- claim check v11 sample`; sample checks `s12.*` (seed 12271). Version 13 (v0.7.96.0) follows the same way: `cc13.*`, `s13.*`, seed 13381, inserted before `// ---- claim check v12 sample`.
+- Write `tools/quote-map-v12.json` (and `-bulk`, `-sample`), add empty `"id": []` keys to `rule-sources.json`, then run quote-gen and the coverage check.
+- Entries whose book is Curses (BCTrait, Curse, Blessing) are under book "Curses" in the ledger, and Items under "Items": the dump has to map them. Several queued names share a section name with another book's entry (v10's "Athletic" was the Undershirt's lines): check the dumped lines belong to the entry.
 - Small gaps found along the way: build them in the same version. Tell the user about every row added to the partial table.
 
-### How versions 2 to 10 were run (do the same)
+### How versions 2 to 11 were run (do the same)
 1. **Dump the claims and code.** For the 40 names, write each entry's claims (`require("./claims.js").check().all`, filtered by `sec`) and its `REG(...)` block to a scratch file, and read them against `build/raw/gdoc/rulebook.txt`.
 2. **One test per entry,** in a block `// ---- claim check v3` in `build/test/rules.js`, ids `cc3.<name>`. Insert it before `// ---- Base Mechanics batch 2`. Use the helpers from the cc2 block (`pair`, `cast`, `it2`, `IT`, `wpn`, `h.give`, `h.roll`, `h.accept`, `h.go`, `compute(A).rolls.X.add`, `compute(A).dice`).
 3. **Every new check needs a rulebook quote** in `build/test/rule-sources.json` (`{b, q}`, where b is Base, Body, Soul, Physical, Magic, Items or Curses; quotes support " … "). Otherwise the build stops ("checks without a source"). Version 2 generated the quotes from each entry's claim text and validated them with `require("./rule-sources.js").find(b, q)`. Add the quotes as new keys before the file's closing brace; don't re-stringify the whole file.
 4. **Fast loop:** `node build/build.js`, then `MAX=1 node build/test/tools/pw.js runner rulesCheck` (about 10 s), then read the failures from `build/test/last-rules.json` (an array of `{id, expect, got, pass}`). Tell test mistakes apart from real bugs by reading the code. For one-off probes, use `node build/test/tools/pw.js sheet <script.js>`: the script body runs in the sheet and returns a string.
 5. **Fixes** go in `build/src/reg/` (or the shared file the rule lives in). Patch with Node scripts or Edit, never Python. Use a new `spellOk` on a Spell's record when it should refuse with nothing spent.
 6. **Bulk slice:** one cheap whole-table check, added as `bulk.<name>`.
-7. **Sample:** first copy `build/test/sample-built.json` to the scratchpad. Run `node build/test/tools/sample-built.js 10 <new seed>` (v2 used 2411, v3 3307, v4 4421, v5 5527, v6 6619, v7 7723, v8 8831, v9 9941, v10 10051), copy the result out, then put the original back. Test the 10 non-spare claims, and add an `s11.*` check for each failure you fix (insert it before `// ---- claim check v10 sample`).
-8. **Mark the 40 done** in `entry-queue.json` (`done: "0.7.94.0"`).
+7. **Sample:** first copy `build/test/sample-built.json` to the scratchpad. Run `node build/test/tools/sample-built.js 10 <new seed>` (v2 used 2411, v3 3307, v4 4421, v5 5527, v6 6619, v7 7723, v8 8831, v9 9941, v10 10051, v11 11161), copy the result out, then put the original back. Test the 10 non-spare claims, and add an `s12.*` check for each failure you fix (insert it before `// ---- claim check v11 sample`).
+8. **Mark the 40 done** in `entry-queue.json` (`done: "0.7.95.0"`).
 9. **Bump** `build/version.json` by hand (`"version"` and a new changelog entry `"v": "0.7.86.0"`), then build.
 10. **One full check:** `npm run check` from the project root (about 3 min, run it in the background). If a new `cur` field makes every golden differ (in v2, `atkTurn` did), switch that line off, rebuild and re-check to see the real differences. Trace them with `git show HEAD:"Fallen Heroine 4.5 Simulator.html" > build/test/baseline.html`, then `INSPECT="<id>" node build/test/tools/pw.js runner inspect`, then `git checkout -- build/test/baseline.html`. Then switch the line back on.
 11. **Re-record goldens** in one job: `node build/test/tools/rec.js jobs.json`, where jobs.json is `[[[ids], "reason"]]`. The ids are the keys of `build/test/golden.json` that changed (or all of them).
 12. **Commit** with `git add -u` and `git -c user.name=Claude -c user.email=noreply@anthropic.com commit -F msgfile`, ending in the Co-Authored-By line. Never add `build/test/backups/`, `imports/Slaver Triad/Slaver_Lieutenant.png` or `DW-UPGRADE-SWEEP.md`.
-13. **Zip:** copy the HTML as `index.html` and Compress-Archive it to `itch\Fallen Heroine 4.5 Simulator v0.7.94.0 (itch.io).zip`.
-14. **Report:** the entries tested, what failed and was fixed, the bulk slice, the sample's failure count, the full-check numbers and the ruling questions (with your assumed answers). Add a "Version 11" section here and the questions to RULES-FOR-CLARIFICATION.md (Open).
+13. **Zip:** copy the HTML as `index.html` and Compress-Archive it to `itch\Fallen Heroine 4.5 Simulator v0.7.95.0 (itch.io).zip`.
+14. **Report:** the entries tested, what failed and was fixed, the bulk slice, the sample's failure count, the full-check numbers and the ruling questions (with your assumed answers). Add a "Version 12" section here and the questions to RULES-FOR-CLARIFICATION.md (Open).
 
 ### Standing rules (from the user)
 - **One session per two versions** (user 2026-11-24, to keep token use down): from version 10 on, each session runs two versions (each with its own bump, full check, commit and zip), then starts a new session (fresh context, same folder, no worktree) for the next two, pointing it at the next "start here" section. Read code by grepping each entry's record; read the full code only for entries whose check fails.
@@ -374,3 +393,8 @@ It prints nothing when each check covers exactly its claims. A "Requires …" li
 - A check that quotes part of a gap line marks the whole line checked and hides the gap. When an entry's lines are all gaps, give it no check (Composure).
 - `rules.js` edits made to the live file are lost if you later restore it from HEAD and re-insert an older copy of the block: keep the scratch block file as the one source and re-insert from it.
 - An item rule that reads `p.evaBot`, a reaction with `has`, or a special's `cost` can be tested by calling the record's hook directly; a getter (`get AP()`) works for a cost that depends on the moment.
+
+### Version 11 lessons
+- A Characteristic hook that reads `o.v` set by its own `sync` (Multi-Tailed) sees 0 in a test until `sync` runs: call it before `h.go`.
+- `immuneTo` returns the name of what gives the immunity, not `true`: compare with `!!`.
+- Rest results, Danger Level tables and similar outcome lists are often log lines only; check that each outcome does something.

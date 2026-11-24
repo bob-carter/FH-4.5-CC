@@ -80,6 +80,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Bodysack (Item) | "needs to make Simultaneous Successful Escape Rolls within the Same Turn. Upon being fully stuffed inside, this will increase to Four" | How many at half? | Two at half, four once stuffed in fully. |
 | Full Nelson / Mating Press (Physical) | "as long as they make at least One Successful Violate Roll per Turn" | When does it end? | When a whole turn of the held character passes with no Violate from the holder accepted. |
 | Masochist / Sadist (Body · Mind) | "Can be used to Activate White Projectile for 0 AP if they possess the Characteristic." | When their Willing Ejaculation activates White Projectile, does White Projectile still need its 100 PP (the Ejaculation itself is "regardless of PP")? | White Projectile costs 0 AP for the rest of the turn, once; its 100 PP requirement and PP spend stay (claim check v10). |
+| Multi-Tailed (Body · Tail) | "Only the Effects of Fluffy, Silky, and Healthy Stack." | Are the extra Tails all of the type chosen for Prehensile Tail, so that each one adds its bonus again (Fluffy +10 MR, Silky +100 MM, Healthy +20 HP per Tail)? | Yes: each extra Tail adds the Prehensile Tail type's bonus again when it is Fluffy, Silky or Healthy (claim check v11). |
 
 ## Settled (user rulings)
 

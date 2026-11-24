@@ -492,7 +492,8 @@ function copyTraitOptions(book) {
   TABS.filter(t => t !== ST).forEach(t =>
     t.traits.forEach(o => {
       const e = BYKEY[o.key];
-      if (e && e.b === book && !hasName(ST, e.n)) seen.set(e.key, e.n);
+      // Adoptive Muscle Memory: "as long as they qualify for its prerequisites"
+      if (e && e.b === book && !hasName(ST, e.n) && !reqUnmet(ST, e)) seen.set(e.key, e.n);
     })
   );
   return [...seen].map(([k, n]) => [k, n]);

@@ -399,6 +399,8 @@ REG("Behemoth", {
 REG("Bite Down", {
   // won: Physical Damage to what penetrated them; lost: a Cock / Tentacle Ejaculates, and the Violate lands with two Oral Sensitivity Rolls at double PP
   reaction: {
+    // Sharp Fangs: "Automatically grants Bite Down"
+    has: () => hasName(ST, "Bite Down") || hasName(ST, "Sharp Fangs"),
     when: p => p.type === "VIO" && p.zone === "O",
     roll: "ATT",
     label: "Bite Down (Attack)",

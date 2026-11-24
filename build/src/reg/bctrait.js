@@ -2101,9 +2101,12 @@ REG("Unsullied Body", {
   semenGuard(st, o, hole) {
     return !!bOn(st, "Continence") && (hole === "Outside" || boosted(st, "Unsullied Body"));
   },
-  // Milk on the outside the same (drunk too with Holy)
+  // Milk on the outside the same (drunk too with Holy), for −5 Continence Strength
   milkGuard(st, o, src, ingested) {
-    return !!bOn(st, "Continence") && (!ingested || boosted(st, "Unsullied Body"));
+    const c = bOn(st, "Continence");
+    if (!c || (ingested && !boosted(st, "Unsullied Body"))) return false;
+    c.temp = Math.max(0, bStr(c) - 5);
+    return true;
   }
 });
 // Virgin Hope with Herbivore: only Violate Rolls can force an Ejaculation (actions-sens.js)

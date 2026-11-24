@@ -34,7 +34,7 @@ X("Tarnished Heart",{},{cp:50,req:"Holy|Yin Yang Mastery"});
 X("Virtue Embodiment",{},{cp:-10,inc:"Sin Embodiment",t:[["Humility",{}],["Chastity",{}],["Temperance",{}],["Charity",{}],["Diligence",{}],["Patience",{}],["Kindness",{}]]});
 X("Sin Embodiment",{},{cp:10,inc:"Virtue Embodiment",t:[["Pride",{}],["Lust (+40 PP every turn)",{}],["Gluttony",{}],["Greed",{}],["Sloth",{}],["Wrath (damage ×2, self-damage)",{"PD*":2}],["Envy",{}]]});
 X("Energy Blast",{},{inc:"Polemokinesis"});
-X("Inner Confidence",{},{v:["Net successes − failures",-20,20],f:{RES:"5*V"}});
+X("Inner Confidence",{},{v:["Net successes − failures",-99,99],f:{RES:"5*V"}});
 X("Idol Love",{},{f:{RES:"4*EXPOSED-2*COVERED"},note:"Counts the 11 eligible body parts automatically from the clothing grid."});
 X("Reserved Spirit",{"BAR*":2,"CHA*":2,"SHD*":2,"ESC*":2,"STR*":2,"RES*":2,"OFF/":2,"PD/":2,"SD/":2},{inc:"Reckless Drive,Master Of None,Master of One"});
 X("Reckless Drive",{"OFF*":2,"PD*":2,"SD*":2,"BAR/":2,"CHA/":2,"SHD/":2,"ESC/":2,"STR/":2,"RES/":2},{inc:"Reserved Spirit,Master Of None,Master of One"});

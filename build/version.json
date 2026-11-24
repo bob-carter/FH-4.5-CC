@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.93.0",
+  "version": "0.7.94.0",
   "changelog": [
+    {
+      "v": "0.7.94.0",
+      "date": "2026-11-24",
+      "notes": [
+        "Claim check v11: 40 entries tested: Sharp Fangs grants Bite Down; Inner Confidence has no ±100 cap; Unsullied Body's nullified Milk costs 5 Continence Strength; only one Scarf on the Main Body; Adoptive Muscle Memory only offers Traits whose prerequisites they meet",
+        "Claim check v11 sample fixes: Enemy Territory's Prepared Enemies (+20 to Enemy Offensive, Evasion, Escape, Struggle and Resistance for the battle); Multi-Tailed stacks Fluffy, Silky and Healthy per extra Tail"
+      ]
+    },
     {
       "v": "0.7.93.0",
       "date": "2026-11-24",

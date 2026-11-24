@@ -2665,241 +2665,281 @@
    "e": "Vacuum Sealed",
    "b": "Body",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Double Cocked",
    "b": "Body",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Firehose",
    "b": "Body",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Sharp Fangs",
    "b": "Body",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Gemstone Host",
    "b": "Body",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Mana Powered",
    "b": "Soul",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Mundane",
    "b": "Soul",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Miasma Immunity",
    "b": "Soul",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Perfect Miasma Control",
    "b": "Soul",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Inner Confidence",
    "b": "Soul",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Reserved Spirit",
    "b": "Soul",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Style Is Substance",
    "b": "Soul",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Adoptive Muscle Memory",
    "b": "Physical",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Zoom!",
    "b": "Physical",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Concealed Surprise",
    "b": "Physical",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Deflect",
    "b": "Physical",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Too Cool For You",
    "b": "Physical",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Slow Breathing",
    "b": "Physical",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Energy Conserver",
    "b": "Physical",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Consumable Connoisseur",
    "b": "Item",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Scarf",
    "b": "Item",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Roller Skates",
    "b": "Item",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Kick Scooter",
    "b": "Item",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Mirror",
    "b": "Item",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Jetpack",
    "b": "Item",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Jet Boots",
    "b": "Item",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Cursed Dildo",
    "b": "Item",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Tape",
    "b": "Item",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Hardening Glue",
    "b": "Item",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Soul Searching",
    "b": "BCTrait",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Unsullied Body",
    "b": "BCTrait",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Preserved Form",
    "b": "BCTrait",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "All-Mother",
    "b": "BCTrait",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Weaved Fate",
    "b": "BCTrait",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Clairvoyance",
    "b": "BCTrait",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Life Advice",
    "b": "BCTrait",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Mating Bond",
    "b": "BCTrait",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Pitiable",
    "b": "BCTrait",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Milk Drink",
    "b": "BCTrait",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Rebellious Brat",
    "b": "BCTrait",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.94.0"
   },
   {
    "e": "Fatal Obsession",

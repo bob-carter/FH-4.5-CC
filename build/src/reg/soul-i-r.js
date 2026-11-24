@@ -182,7 +182,7 @@ REG("Inked", {
 REG("Inner Confidence", {
   order: 30,
   sync(st, o) {
-    o.v = clamp(st.cur.icNet | 0, -20, 20);
+    o.v = clamp(st.cur.icNet | 0, -99, 99); // no limit in the rule text; the slider's range
   },
   // everyone's landed and failed Offensive Rolls are counted, so the slider is right if the Characteristic is gained mid-battle
   always: {

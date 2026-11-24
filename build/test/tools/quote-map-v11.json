@@ -1,0 +1,336 @@
+{
+ "cc11.vacuum": [
+  [
+   "Vacuum Sealed",
+   [
+    1505,
+    1507
+   ]
+  ]
+ ],
+ "cc11.doubleCocked": [
+  [
+   "Double Cocked",
+   [
+    2485,
+    2487
+   ]
+  ]
+ ],
+ "cc11.firehose": [
+  [
+   "Firehose",
+   [
+    2853,
+    2855
+   ]
+  ]
+ ],
+ "cc11.sharpFangs": [
+  [
+   "Sharp Fangs",
+   [
+    3150,
+    3152
+   ]
+  ]
+ ],
+ "cc11.gemHost": [
+  [
+   "Gemstone Host",
+   [
+    4109
+   ]
+  ]
+ ],
+ "cc11.manaPowered": [
+  [
+   "Mana Powered",
+   [
+    276,
+    290
+   ]
+  ]
+ ],
+ "cc11.miasmaImm": [
+  [
+   "Miasma Immunity",
+   [
+    470,
+    472
+   ]
+  ]
+ ],
+ "cc11.pmc": [
+  [
+   "Perfect Miasma Control",
+   [
+    481,
+    483
+   ]
+  ]
+ ],
+ "cc11.innerConf": [
+  [
+   "Inner Confidence",
+   [
+    1329,
+    1331
+   ]
+  ]
+ ],
+ "cc11.reserved": [
+  [
+   "Reserved Spirit",
+   [
+    1371,
+    1373
+   ]
+  ]
+ ],
+ "cc11.style": [
+  [
+   "Style Is Substance",
+   [
+    2780,
+    2782
+   ]
+  ]
+ ],
+ "cc11.amm": [
+  [
+   "Adoptive Muscle Memory",
+   [
+    288
+   ]
+  ]
+ ],
+ "cc11.zoom": [
+  [
+   "Zoom!",
+   [
+    456,
+    458
+   ]
+  ]
+ ],
+ "cc11.deflect": [
+  [
+   "Deflect",
+   [
+    712,
+    714
+   ]
+  ]
+ ],
+ "cc11.tooCool": [
+  [
+   "Too Cool For You",
+   [
+    809,
+    811
+   ]
+  ]
+ ],
+ "cc11.slowBreath": [
+  [
+   "Slow Breathing",
+   [
+    1096,
+    1098
+   ]
+  ]
+ ],
+ "cc11.energyCons": [
+  [
+   "Energy Conserver",
+   [
+    2149,
+    2151
+   ]
+  ]
+ ],
+ "cc11.consumable": [
+  [
+   "Consumable Connoisseur",
+   [
+    356
+   ]
+  ]
+ ],
+ "cc11.scarf": [
+  [
+   "Scarf",
+   [
+    3994,
+    3996
+   ]
+  ]
+ ],
+ "cc11.skates": [
+  [
+   "Roller Skates",
+   [
+    4368,
+    4370
+   ]
+  ]
+ ],
+ "cc11.scooter": [
+  [
+   "Kick Scooter",
+   [
+    4388,
+    4390
+   ]
+  ]
+ ],
+ "cc11.mirror": [
+  [
+   "Mirror",
+   [
+    4640
+   ]
+  ]
+ ],
+ "cc11.jetpack": [
+  [
+   "Jetpack",
+   [
+    6368,
+    6370
+   ]
+  ]
+ ],
+ "cc11.jetBoots": [
+  [
+   "Jet Boots",
+   [
+    6388,
+    6390
+   ]
+  ]
+ ],
+ "cc11.cursedDildo": [
+  [
+   "Cursed Dildo",
+   [
+    7296,
+    7298
+   ]
+  ]
+ ],
+ "cc11.tape": [
+  [
+   "Tape",
+   [
+    7472
+   ]
+  ]
+ ],
+ "cc11.glue": [
+  [
+   "Hardening Glue",
+   [
+    7563
+   ]
+  ]
+ ],
+ "cc11.soulSearch": [
+  [
+   "Soul Searching",
+   [
+    478,
+    480
+   ]
+  ]
+ ],
+ "cc11.unsullied": [
+  [
+   "Unsullied Body",
+   [
+    508,
+    510
+   ]
+  ]
+ ],
+ "cc11.preserved": [
+  [
+   "Preserved Form",
+   [
+    687,
+    689
+   ]
+  ]
+ ],
+ "cc11.allMother": [
+  [
+   "All-Mother",
+   [
+    717,
+    719
+   ]
+  ]
+ ],
+ "cc11.weaved": [
+  [
+   "Weaved Fate",
+   [
+    733,
+    735
+   ]
+  ]
+ ],
+ "cc11.clairvoyance": [
+  [
+   "Clairvoyance",
+   [
+    749,
+    751
+   ]
+  ]
+ ],
+ "cc11.lifeAdvice": [
+  [
+   "Life Advice",
+   [
+    972,
+    974
+   ]
+  ]
+ ],
+ "cc11.matingBond": [
+  [
+   "Mating Bond",
+   [
+    1893
+   ]
+  ]
+ ],
+ "cc11.pitiable": [
+  [
+   "Pitiable",
+   [
+    1967,
+    1969
+   ]
+  ]
+ ],
+ "cc11.milkDrink": [
+  [
+   "Milk Drink",
+   [
+    1976
+   ]
+  ]
+ ],
+ "cc11.brat": [
+  [
+   "Rebellious Brat",
+   [
+    1989,
+    1991
+   ]
+  ]
+ ]
+}
