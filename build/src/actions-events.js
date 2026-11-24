@@ -1673,7 +1673,8 @@ Object.assign(PROMPT_FN, {
         "Sadist",
         "Your " +
           a.label +
-          " landed: you may make one extra Lewd or Violate Roll for a Willing Ejaculation regardless of PP.",
+          " landed: you may make one extra Lewd or Violate Roll for a Willing Ejaculation regardless of PP." +
+          wpFreeGrant(ST, "Sadist"),
         [{ label: "OK", fn: "none" }]
       );
   },

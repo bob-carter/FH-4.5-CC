@@ -20757,5 +20757,505 @@
    "b": "Magic",
    "q": "Only One Fetish per Character. Can be overwritten with a New Fetish. The Effects are Automatically Removed at the End of Battle."
   }
+ ],
+ "cc10.siphoning": [
+  {
+   "b": "Curses",
+   "q": "Description Anytime they come in Contact with Semen or Forced to Ejaculate, they will be drained of their Energy. Activation Any Contact with Semen or a Forced Ejaculation. Effects The Character gains a Penalty and the Opponent a Bonus depending on where either of them deposit their Semen. The Effect is Cumulative and will remain active until the Defeat of the Opponent or the End of Battle. | Character | Opponent"
+  },
+  {
+   "b": "Curses",
+   "q": "Outside | -5 Evasion | +5 Lewd"
+  },
+  {
+   "b": "Curses",
+   "q": "Ass | -5 Resistance | +5 Curse"
+  },
+  {
+   "b": "Curses",
+   "q": "Pussy | -5 Struggle | +5 Violate"
+  }
+ ],
+ "cc10.eggNuke": [
+  {
+   "b": "Curses",
+   "q": "If it is Destroyed or Impacts against anything, this will cause it to release all the compressed Mana inside, creating an AOE Magical Explosion that inflicts Direct Damage to All Body Parts and Items Near the Curse Egg. This Magical Explosion will not harm the Character who Birthed the Curse Egg nor Any Items they have."
+  },
+  {
+   "b": "Curses",
+   "q": "The Direct Damage it can inflict is Determined by how many Successful Struggle Rolls they made to Delay giving Birth. If they manage to Delay the Birth of the Curse Egg beyond 4 Turns, its range will increase from AOE to Omni."
+  },
+  {
+   "b": "Curses",
+   "q": "40 x Successful Struggle Rolls = Spell Damage"
+  }
+ ],
+ "cc10.autosug": [
+  {
+   "b": "Curses",
+   "q": "Spell | All Combat Spells deal Triple Damage for their Current Turn. | All Combat Spells deal Quarter Damage (Rounded Down) on their Next Turn."
+  },
+  {
+   "b": "Curses",
+   "q": "Physical | All Physical Attacks deal Triple Damage for their Current Turn. | All Physical Attacks deal Quarter Damage (Rounded Down) on their Next Turn."
+  },
+  {
+   "b": "Curses",
+   "q": "Cannot be used if their Mouth is being Penetrated. Only One Autosuggestion per Turn."
+  }
+ ],
+ "cc10.magTrained": [
+  {
+   "b": "Body",
+   "q": "All those long hours staring at dusty books and dubious internet forums have finally paid off. For the price of their health and being bathed in sunlight, they have obtained supernatural knowledge."
+  },
+  {
+   "b": "Body",
+   "q": "+1 Magic Trait | +5 | -5"
+  },
+  {
+   "b": "Body",
+   "q": "+2 Magic Trait | +10 | -10"
+  }
+ ],
+ "cc10.sticks": [
+  {
+   "b": "Body",
+   "q": "Words can hurt. Using their foul mouth, the Character sling nasty insults to Any Opponent to pierce their hearts for 5 True Damage to their Main Body. Each barrage of emotional abuse will be done with either an Attack, Lewd, or Curse Roll. Regardless of which Roll is chosen, the Opponent can defend their heart with a Resistance Roll."
+  },
+  {
+   "b": "Body",
+   "q": "A Successful Roll will inflict Damage no matter what. A Failed Roll will only embolden the Opponent, giving them +5 in either Attack, Lewd, or Curse Roll of their choice for the remainder of the Battle."
+  },
+  {
+   "b": "Body",
+   "q": "Cannot be used if their Mouth is being Penetrated. Can only be done Once per Opponent per Turn."
+  }
+ ],
+ "cc10.comeGetSome": [
+  {
+   "b": "Body",
+   "q": "Be careful; each repeated use on the same Opponent will increase the Offensive Roll Bonus, multiplying it by the Number of Times Come Get Some was used on them."
+  },
+  {
+   "b": "Body",
+   "q": "Be careful; each repeated use on the same Opponent will increase the Offensive Roll Bonus, multiplying it by the Number of Times Come Get Some was used on them. … Cannot be used if their Mouth is being Penetrated."
+  }
+ ],
+ "cc10.manaPorosity": [
+  {
+   "b": "Body",
+   "q": "Their Hair naturally absorbs Mana within its surroundings, giving it a nice glow and its own Mana Recovery."
+  },
+  {
+   "b": "Body",
+   "q": "+5 MR Per Turn."
+  },
+  {
+   "b": "Body",
+   "q": "Mana Recovery for Hair can be increased with MR Upgrades from Level Ups. Doing so will, however, not increase their Main Mana Recovery."
+  }
+ ],
+ "cc10.spiral": [
+  {
+   "b": "Body",
+   "q": "Command | Resistance Rolls from Opponents are Halved (Rounded Down). … Both Characters must be able to see each other. Those who are Headless or have Blind Savant are outright Immune."
+  }
+ ],
+ "cc10.blindSavant": [
+  {
+   "b": "Body",
+   "q": "Without the gift of sight, their other senses have immensely sharpened, enhancing their reflex to absurd degrees. All Offensive and Evasion Rolls are Doubled. Additionally, they are Immune to the following:"
+  },
+  {
+   "b": "Body",
+   "q": "It is an incredible feat, but their blindness is still quite a liability. Their Dice Size Tier for Offensive and Evasion is Lowered by Two Tiers against Far Opponents. This is Lowered even further by Three Tiers against Distant Opponents. If Lowered beyond a 10 Sided Dice, it will be considered Disabled."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Eagle Eyed and Augmented Reality Visor. Cannot benefit from Marked."
+  }
+ ],
+ "cc10.unbirth": [
+  {
+   "b": "Body",
+   "q": "Return Opponents back to where they once belonged. The Character can devour an Opponent whole with her Pussy with a Violate Roll if the Opponent has their Evasion Disabled. Unbirth utilizes a Special Six Stages of Penetration for Pussy while inserting the Opponent."
+  },
+  {
+   "b": "Body",
+   "q": "Stage 1 | N/A | Labia Shut Tight."
+  },
+  {
+   "b": "Body",
+   "q": "Stage 6 | Quadruple Pleasure | Warmth. 一一一 Opponent Defeated."
+  }
+ ],
+ "cc10.hypospermia": [
+  {
+   "b": "Body",
+   "q": "It might take a couple loads before they can impregnate anyone."
+  },
+  {
+   "b": "Body",
+   "q": "-10 Lewd or Violate Impregnation Roll | -250 | +4"
+  },
+  {
+   "b": "Body",
+   "q": "-15 Lewd or Violate Impregnation Roll | -500 | +8"
+  }
+ ],
+ "cc10.masochist": [
+  {
+   "b": "Body",
+   "q": "They get off on the pain. Every Successful Attack on them will allow them to make a Lewd or Violate Roll for a Willing Ejaculation regardless of PP as long as it's not during their Refractory Period."
+  },
+  {
+   "b": "Body",
+   "q": "Can be used to Activate White Projectile for 0 AP if they possess the Characteristic."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Sadist."
+  }
+ ],
+ "cc10.sadist": [
+  {
+   "b": "Body",
+   "q": "They get off on inflicting pain. Every Successful Attack, Curse, or Violate Roll made by them will allow them to make One Additional Lewd or Violate Roll for a Willing Ejaculation regardless of PP as long as it's not during their Refractory Period."
+  },
+  {
+   "b": "Body",
+   "q": "They get off on inflicting pain. Every Successful Attack, Curse, or Violate Roll made by them will allow them to make One Additional Lewd or Violate Roll for a Willing Ejaculation regardless of PP as long as it's not during their Refractory Period. … Can be used to Activate White Projectile for 0 AP if they possess the Characteristic."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Masochist."
+  }
+ ],
+ "cc10.tail": [
+  {
+   "b": "Body",
+   "q": "Tail requires HP to be used."
+  },
+  {
+   "b": "Body",
+   "q": "Thanks to the amazing dexterity afforded by their Tail, they gain an Additional Action in either Physical Offensive Rolls or Spells. This Additional Action must be done with their Tail. Only One Can Be Chosen."
+  },
+  {
+   "b": "Body",
+   "q": "Different Tails have different Additional Effects. These Effects are only usable with their Tail."
+  }
+ ],
+ "cc10.horny": [
+  {
+   "b": "Body",
+   "q": "Horns require HP to be used."
+  },
+  {
+   "b": "Body",
+   "q": "An Additional +1 AP Physical Attack is granted to the Character by their sturdy Horns. Opponent must be Near. Can be used even if All Limbs are Bound. The Extra AP must be performed with their Horns."
+  },
+  {
+   "b": "Body",
+   "q": "Different Horns have different Additional Effects. These Effects are only usable with their Horns."
+  }
+ ],
+ "cc10.beastTongue": [
+  {
+   "b": "Body",
+   "q": "An Additional +1 AP Spell Cast is granted to the Character thanks to their inhuman Tongue, allowing them to Cast Spells even if All Limbs are Bound. The Extra AP must be performed with their Tongue."
+  },
+  {
+   "b": "Body",
+   "q": "Different Tongues have different Additional Effects. These Effects are only usable with their Tongue."
+  }
+ ],
+ "cc10.rooted": [
+  {
+   "b": "Body",
+   "q": "Bury part of yourself firmly into the ground, preventing anything from Changing Your Position. Anytime during Battle you can Entrench yourself for 2 AP with the use of your study tendrils. Do not make this decision lightly. Neither Yourself nor Anybody Else will be capable of moving you by Any Means."
+  },
+  {
+   "b": "Body",
+   "q": "Once Entrenched, their Evasion Dice will drop to a 10 Sided Dice."
+  },
+  {
+   "b": "Body",
+   "q": "Lasts until the End of Battle."
+  }
+ ],
+ "cc10.magicRes": [
+  {
+   "b": "Soul",
+   "q": "All Spells Targeting them, including any Cast by their Allies or even themselves, have a tendency to fizzle into nothingness. The chances of this happening is Determined by a 2 Sided Dice. If the Character Rolls a 1, the Spell will Fail to affect them. A Roll of 2, however, will allow the Spell to proceed as normal. For Active Sustained Spells, the Character will Roll Once per Turn to see if it Fails."
+  },
+  {
+   "b": "Soul",
+   "q": "Their powerful resistance to the supernatural even affects their own ability to use Magic of any kind. The Mana Cost for everything is Doubled."
+  },
+  {
+   "b": "Soul",
+   "q": "Does not give immunity to Energy Blast, Unseen Hand (Attack Only), or Anima. Incompatible with Apparition, & Magic Null. Can Automatically Active Magic Devour upon Rolling a 1."
+  }
+ ],
+ "cc10.magicNull": [
+  {
+   "b": "Soul",
+   "q": "Their nullification of the supernatural even affects their own ability to use Magic of any kind, including Magic Cast from Items. All Combat Spells and Magic Traits are Disabled."
+  },
+  {
+   "b": "Soul",
+   "q": "- Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation"
+  }
+ ],
+ "cc10.stance": [
+  {
+   "b": "Physical",
+   "q": "By shifting their posture and mentality, they can strengthen certain aspects of their fighting style at the expense of weakening other areas. There are Four Stances they can take; Balanced, Power, Technical, and Defense."
+  },
+  {
+   "b": "Physical",
+   "q": "Whenever they shift into Power, Technical, or Defense, there is a limit to how big of a Bonus can be gained. Any Bonus gained cannot exceed 40. Once they decide what Penalty and Bonus they receive from the Stance, they are stuck with it until they either Change or Lose their Stance."
+  },
+  {
+   "b": "Physical",
+   "q": "Only the Effects of One Stance can be used at a time. Changing will Remove the Effects of the Previous Stance. They must choose a Different Stance when Changing. Will automatically revert back to Balanced if Any Body Part is Bound or Evasion has been Disabled."
+  }
+ ],
+ "cc10.jump": [
+  {
+   "b": "Physical",
+   "q": "Allows a Character to move from Near to Distant and Temporarily become Near Airborne Characters during their Current Turn. Character will automatically become Far from the Airborne Character at the beginning of their Next Turn if they chose to become Near an Airborne Character and cannot remain Airborne themselves."
+  },
+  {
+   "b": "Physical",
+   "q": "As long as none of their Legs or Snake Body has been Reduced to 0 HP or Bound, they can always safely become Grounded."
+  },
+  {
+   "b": "Physical",
+   "q": "Can be used to freely Change Position while Threatened or Surrounded."
+  }
+ ],
+ "cc10.extraStorage": [
+  {
+   "b": "Items",
+   "q": "It can be a hassle to lug around so many Items. Ease the Weight of your collection by stuffing them into these Items designed to safely house your goods. The Weight of these Storage Items is Equivalent to the Combined Weight of all the Items placed inside divided by Half (Rounded Down). Each Storage Item has a Max Weight Limit they can reach. The bigger the Max Weight Limit is, the easier it is to Target the Storage Item."
+  },
+  {
+   "b": "Items",
+   "q": "Only One can be chosen."
+  }
+ ],
+ "cc10.laser": [
+  {
+   "b": "Items",
+   "q": "Those with more animalistic instincts find it hard to ignore the wonderful red dot it manifests. All Near Characters with Any Bestial Characterstics will be compelled to chase or watch the strange red dot, wasting 1 AP with each use of the Laser Pointer."
+  },
+  {
+   "b": "Items",
+   "q": "Opponents can ignore chasing the red dot with a Resistance Roll. Challenging Rolls require a Roll Strength of 70 or Greater."
+  },
+  {
+   "b": "Items",
+   "q": "Does not affect Characters who are Blind or Blindfolded."
+  }
+ ],
+ "cc10.emp": [
+  {
+   "b": "Items",
+   "q": "Metallic Frame | Disables Traits. Lasts 1 Turn."
+  },
+  {
+   "b": "Items",
+   "q": "The pulse created is quite powerful, but has a short range and can only Target Near Opponents."
+  }
+ ],
+ "cc10.blindfold": [
+  {
+   "b": "Items",
+   "q": "- +5 to all Sensitivity Rolls"
+  },
+  {
+   "b": "Items",
+   "q": "Only One Blindfold can be Placed on or Equipped to the Head at one time."
+  }
+ ],
+ "cc10.triggered": [
+  {
+   "b": "Curses",
+   "q": "Horny Trigger Phrase | Permanent +1 to Every Sensitivity Roll"
+  },
+  {
+   "b": "Curses",
+   "q": "Submissive Trigger Phrase | Permanent -1 to Every Escape Roll"
+  }
+ ],
+ "cc10.sacred": [
+  {
+   "b": "Curses",
+   "q": "Those with Corrupted Souls are unwelcome here. The Character can instill their holiness into their surrounding area, making it hostile to All Damned Characters. This Sacred Ground is given its own Position and will remain where it is until its power has been exhausted. For Every Turn that Damned Characters stay in the Same Position as the Sacred Ground, they will take 5 True Damage to All Body Parts at the Beginning of their Turn and Curse Rolls will be Halved (Rounded Down)."
+  },
+  {
+   "b": "Curses",
+   "q": "The Number of Turns that Sacred Ground can last is Determined by the Blessing Strength of Tithe."
+  },
+  {
+   "b": "Curses",
+   "q": "Tithe Blessing Strength ÷ 10 = Turn Limit (Rounded Up)"
+  }
+ ],
+ "cc10.powerWord": [
+  {
+   "b": "Curses",
+   "q": "The Phrases stimulate their Body, slowly increasing their ability to hold and channel Mana the Hornier and more Submissive they become."
+  },
+  {
+   "b": "Curses",
+   "q": "Horny Trigger Phrase | Permanent +10 to MR"
+  },
+  {
+   "b": "Curses",
+   "q": "Submissive Trigger Phrase | Permanent +100 to MM"
+  }
+ ],
+ "cc10.athletic": [
+  {
+   "b": "Items",
+   "q": "[ Without Lower Arm ] | Total Max CD: 40/40"
+  },
+  {
+   "b": "Items",
+   "q": "[ With Lower Arm ] | Total Max CD: 52/52"
+  }
+ ],
+ "cc10.handicapped": [
+  {
+   "b": "Body",
+   "q": "Whether it be due to an accident or the circumstances of their birth, the Character is missing One or Multiple Limbs. Although they are capable of pushing forward even with their disability, it doesn’t lessen the reality of their disadvantage."
+  },
+  {
+   "b": "Body",
+   "q": "Having a Missing Limb does not affect their Total HP."
+  }
+ ],
+ "cc10.contrarian": [
+  {
+   "b": "Body",
+   "q": "Always go against the grain no matter what. All Roll Modifiers, MM, and MR Earned from Characteristics are Flipped. All Positives and Negatives will be switched to their opposite. This affects All Roll Modifiers, MM, and MR including anything temporarily earned during Battle."
+  },
+  {
+   "b": "Body",
+   "q": "This does not affect Multipliers, Dividers, Penalties when Targeting Limbs, Penalties from Bound Limbs, or Penalties received from going over their WC."
+  }
+ ],
+ "cc10.doubleDown": [
+  {
+   "b": "Body",
+   "q": "Dig your heels in. All Roll Modifiers, MM, and MR Earned from Characteristics are Doubled regardless if they are Positive or Negative."
+  },
+  {
+   "b": "Body",
+   "q": "This does not affect Multipliers or Dividers."
+  }
+ ],
+ "cc10.shriek": [
+  {
+   "b": "Body",
+   "q": "Ah, my Ears! All Near Opponents and Allies will have their eardrums violently assaulted with an Attack Roll, reducing Head HP to Zero. The Roll Penalty for Targeting the Head does not apply. Characters can defend themselves by making a Struggle Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Cannot be used if their Mouth is being Penetrated. Can only be done Once per Turn."
+  }
+ ],
+ "cc10.ventriloquist": [
+  {
+   "b": "Body",
+   "q": "By projecting their Voice, they are able to surprise and distract All Near Opponents, giving them and their Allies the opportunity to make One Unavoidable Offensive Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Can only be done Once per Opponent per Battle. Cannot be used if their Mouth is being Penetrated."
+  }
+ ],
+ "cc10.blankHair": [
+  {
+   "b": "Body",
+   "q": "Their body doesn’t define who they are. Both Bonuses and Penalties gained from Any Main Hair will not be applied to them."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Tangled."
+  }
+ ],
+ "cc10.eyeColor": [
+  {
+   "b": "Body",
+   "q": "Symbolism of any kind can be quite subjective. The Character is free to pair Any Eye Color with Any Set of Roll Bonuses and Penalty."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Blank Slate: Eyes."
+  }
+ ],
+ "cc10.beaming": [
+  {
+   "b": "Body",
+   "q": "Their Eyes can be used as a medium to manifest concentrated beams of energy. Each Beam has a SP Cost of 10 and inflicts Direct Extra Physical Damage Equivalent to their Max Total SP. Beams are capable of reaching Near, Far, and Distant Targets."
+  }
+ ],
+ "cc10.eagle": [
+  {
+   "b": "Body",
+   "q": "Their sharp eyes are able to track Distant Opponents with frightening accuracy. The Offensive Roll Penalty for Targeting Distant Opponents does not apply to them. Instead, they receive +30 To All Offensive Rolls. This incredible accuracy of theirs is completely lost when Targeting Near Opponents, earning them -30 To All Offensive Rolls against them."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Blind Savant."
+  }
+ ],
+ "cc10.biteDown": [
+  {
+   "b": "Body",
+   "q": "Anything looking to use their Mouth to Pleasure themselves is in for a painful awakening. The Character can Challenge any Violate Roll against Oral with an Attack Roll to deal Physical Damage upon a Successful Roll. The Opponent will receive Damage to either their Main Body (Cock), Arm, Tail, or Tentacle depending on what Body Part was used to Penetrate them."
+  },
+  {
+   "b": "Body",
+   "q": "A Failed Roll will accidentally cause Any Cock or Tentacle to Ejaculate. Additionally, if they are able to make Oral Sensitivity Rolls then they will receive Double the Pleasure gained from the Two Sensitivity Rolls earned by Failing the Challenge."
+  }
+ ],
+ "bulk.defaultHP": [
+  {
+   "b": "Base",
+   "q": "All Heroines, Villains, and Distinguished start with a Default set of 200 Health Points (HP). The distribution of HP between each Body Part can be changed when creating any Level 1 Character. The Maximum Limit for HP can be increased with Level Up Bonuses. All HP earned from Level Up Bonuses can be freely distributed to any of their Body Parts."
+  },
+  {
+   "b": "Base",
+   "q": "Head | 20"
+  },
+  {
+   "b": "Base",
+   "q": "Main Body | 100"
+  },
+  {
+   "b": "Base",
+   "q": "Arm | 20"
+  },
+  {
+   "b": "Base",
+   "q": "Leg | 20"
+  }
+ ],
+ "s10.gremlin": [
+  {
+   "b": "Soul",
+   "q": "Gremlin | Instructions higher than their Roll can be chosen if the Roll is within a range of 10 below."
+  }
+ ],
+ "s10.shatterTal": [
+  {
+   "b": "Soul",
+   "q": "A Single Minor Talisman can be used to defend against Any Offensive Roll."
+  }
  ]
 }

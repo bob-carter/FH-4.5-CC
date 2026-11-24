@@ -416,6 +416,17 @@ REG("Talisman User", {
       if (mm && auto("spellMana") && manaHave(ST) < mm) return { txt: "needs " + mm + " Mana to double" };
       trkAdd(ST, "tal_" + t, -n);
       if (mm && auto("spellMana")) manaSpend(ST, mm);
+      // Shatter Resistant: a Single Minor Talisman can defend against Any Offensive Roll, Once per Turn
+      if (
+        t === "Minor" &&
+        n === 1 &&
+        OFFR.includes(p.type) &&
+        wallSpec(ST, "Shatter Resistant") &&
+        ST.cur.shatterTurn !== ST.cur.turn
+      ) {
+        ST.cur.shatterTurn = ST.cur.turn;
+        return { negate: 1, txt: "1 Minor Barrier Talisman (Shatter Resistant): blocked" };
+      }
       const str = n * TAL_STR[TAL_T.indexOf(t)] * (B.dbl ? 2 : 1);
       return str >= (p.total | 0)
         ? {

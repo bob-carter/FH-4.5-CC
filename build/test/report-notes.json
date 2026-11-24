@@ -1819,6 +1819,21 @@
    "General Item Mechanics (Swap)",
    "Give, Place, Take (from the Defeated or an Opponent whose Evasion is Disabled, Hidden Items at double AP), Drop and Pick Up, in the Positions card.",
    "Swap: two Allies switching an Equipped Item, both spending AP."
+  ],
+  [
+   "Come Get Some",
+   "+5 to All Offensive Rolls (multiplied by the times used), the taunt for 3 Turns, its Voice block.",
+   "Opponents ignoring the taunt by spending 1 AP."
+  ],
+  [
+   "Composure",
+   "PP can go below Zero, to −1000 (−2000 boosted).",
+   "The automatic 1 Result instead of a Sensitivity Roll at Negative PP; Negative PP turned Positive when Composure is Disabled; Negative PP counting as 0 PP."
+  ],
+  [
+   "Skirts",
+   "−10 to Lewd / Violate at the Genitalia they protect.",
+   "Can't be Taken during Battle unless the Hips CD is Zero (the sheet has no Taking of Clothing)."
   ]
  ],
  "boosts": [

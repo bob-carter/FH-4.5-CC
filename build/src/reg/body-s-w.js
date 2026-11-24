@@ -1007,13 +1007,30 @@ REG("White Fountain", {
     lactCause(st, "White Fountain");
   }
 });
+// Masochist / Sadist: their Willing Ejaculation can Activate White Projectile for 0 AP (until the end of the turn, used once)
+function wpFreeGrant(st, why) {
+  if (!hasName(st, "White Projectile")) return "";
+  addEffect(st, {
+    name: "White Projectile for 0 AP (" + why + ")",
+    src: why,
+    turns: 1,
+    unique: 1,
+    flags: { wpFree: 1 },
+    note: "The Willing Ejaculation can Activate White Projectile for 0 AP"
+  });
+  return " It can Activate White Projectile for 0 AP.";
+}
 REG("White Projectile", {
   special: {
     roll: "ATT",
     anyRange: 1,
     noDmg: 1,
     replace: 1,
-    cost: { AP: 1 },
+    cost: {
+      get AP() {
+        return fxFlag(ST, "wpFree") ? 0 : 1;
+      }
+    },
     ok: () =>
       ST.cur.pp < 100
         ? "Needs 100 PP"
@@ -1026,6 +1043,8 @@ REG("White Projectile", {
     after: () => {
       const n = Math.max(0, Math.min(+ST.roll.wpPP || 100, ST.cur.pp));
       ST.cur.pp -= n;
+      const fr = fxFlag(ST, "wpFree");
+      if (fr) removeEffect(ST, fr.id);
     },
     land: p => {
       const n = p.wpPP | 0,

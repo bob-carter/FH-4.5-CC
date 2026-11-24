@@ -1238,7 +1238,9 @@ REG("Gremlin", {
       const comp = fxNamed(t, "Virus: Companion");
       const bonus = comp ? 5 * (comp.age | 0) : 0;
       const r = rollTotal(ST, "ATT").total + bonus;
-      if (r < g[1])
+      // Dedicated Warrior (~Tech Savvy~): an Instruction higher than the Roll can be chosen if the Roll is within 10 below it
+      const slack = regRule(ST, "dwUpgrades") ? 10 : 0;
+      if (r + slack < g[1])
         return "Attack " + r + (bonus ? " (+" + bonus + " Companion)" : "") + " vs " + g[1] + ": the hack fails";
       t.temps = t.temps.filter(e => !e.name.startsWith("Hacked:"));
       const flags = { hackStr: g[1] };

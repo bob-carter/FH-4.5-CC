@@ -18382,8 +18382,8 @@
    "where": "Skirts group: the −10 at the Genitalia (reg/item.js targetPen; cloth.skirt)"
   },
   "Items|Skirts|A piece of free-hanging Clothing worn that descends down from the Hips. Cannot be Taken during Battl": {
-   "s": "built",
-   "where": "Skirts group: the −10 at the Genitalia (reg/item.js targetPen; cloth.skirt)"
+   "s": "gap",
+   "why": "Skirts: the sheet has no Taking of Clothing during Battle, so the Hips CD exception isn't built (the partial table)"
   },
   "Items|Skirts|Characters attempting to Target the Genitalia of the wearer with a Lewd or Violate Roll will be give": {
    "s": "built",
@@ -20166,8 +20166,8 @@
    "where": "Come Get Some: meta line (requirements and costs read from it)"
   },
   "Body|Come Get Some|You heard me! Characters can taunt One Group of Opponents and trick them into Targeting them with Of": {
-   "s": "built",
-   "where": "entry Come Get Some (its data / registry record)"
+   "s": "gap",
+   "why": "Come Get Some: Opponents ignoring the taunt by spending 1 AP isn't built (the taunt holds until it ends) (the partial table)"
   },
   "Body|Come Get Some|Be careful; each repeated use on the same Opponent will increase the Offensive Roll Bonus, multiplyi": {
    "s": "built",
@@ -46518,16 +46518,16 @@
    "where": "Composure: meta line (requirements and costs read from it)"
   },
   "Curses|Composure|Huh? Did you do anything? Sorry, I didn't notice. Their PP has the potential to drop Below Zero and ": {
-   "s": "built",
-   "where": "entry Composure (its data / registry record)"
+   "s": "gap",
+   "why": "Composure: at Negative PP the Sensitivity Roll is still made; the automatic 1 Result isn't built (the partial table)"
   },
   "Curses|Composure|The Max Negative PP they can gain is -1000. If Composure is Disabled, their Negative PP will be imme": {
-   "s": "built",
-   "where": "entry Composure (its data / registry record)"
+   "s": "gap",
+   "why": "Composure: the −1000 floor is built; converting Negative PP to Positive when Composure is Disabled isn't (the partial table)"
   },
   "Curses|Composure|Negative PP can trigger anything that requires 0 PP.": {
-   "s": "built",
-   "where": "entry Composure (its data / registry record)"
+   "s": "gap",
+   "why": "Composure: Negative PP doesn't count for what requires 0 PP (the partial table)"
   },
   "Curses|Sacred Ground|Active | Tithe | Neutral Action | Cost: 2 AP": {
    "s": "built",

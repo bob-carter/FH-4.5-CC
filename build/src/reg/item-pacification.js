@@ -110,11 +110,11 @@ REG("Blindfold", {
 // Items, Brainwashing Headphones: only one on the Head at a time, and none on a character wearing Headphones or Earmuffs
 // (Earwear tier 1 / 2). Returns why it can't be placed on T, or ""
 function bwHeadBlock(T, e) {
-  // Trance Goggles: Only One placed on or Equipped to the Head at one time
-  if (e && e.n === "Trance Goggles") {
-    const isTG = k => BYKEY[k] && BYKEY[k].n === "Trance Goggles";
+  // Trance Goggles, Blindfold: Only One placed on or Equipped to the Head at one time
+  if (e && (e.n === "Trance Goggles" || e.n === "Blindfold")) {
+    const isTG = k => BYKEY[k] && BYKEY[k].n === e.n;
     return (T.peApplied || []).some(r => isTG(r.key)) || (T.items || []).some(o => o.eq && !o.dropped && isTG(o.key))
-      ? tabName(T) + " already has Trance Goggles on"
+      ? tabName(T) + " already has " + e.n + " on"
       : "";
   }
   if (!e || e.n !== "Brainwashing Headphones") return "";

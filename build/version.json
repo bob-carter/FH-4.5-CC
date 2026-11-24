@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.92.0",
+  "version": "0.7.93.0",
   "changelog": [
+    {
+      "v": "0.7.93.0",
+      "date": "2026-11-24",
+      "notes": [
+        "Claim check v10: 40 entries tested: Egg Nuke's Curse Egg also damages the equipped Items of those it hits, and Delayed beyond 4 Turns it is Omni; only one Blindfold on the Head; Masochist and Sadist let their Willing Ejaculation activate White Projectile for 0 AP",
+        "Claim check v10 sample fixes: Gremlin's Dedicated Warrior upgrade (~Tech Savvy~) lets an Instruction up to 10 above the Roll be chosen; a single Minor Barrier Talisman with Shatter Resistant blocks Any Offensive Roll once per turn"
+      ]
+    },
     {
       "v": "0.7.92.0",
       "date": "2026-11-24",

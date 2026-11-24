@@ -259,32 +259,52 @@ Small gaps found while checking are built in the version that finds them, or the
 - **Ruling questions:** none.
 - **Left untested, as built:** Pressure Tank's OD column, Divide & Conquer's Duplicate limit and AP rule, Henshin's States and Items, Slam!'s smash, Headless' list, Legless' other lines, Pin Down's damage push-off, Think Fast's Combat Pragmatist and Far Allies, Multipartite's damage by Tech, Afterimage's single-target decoy, Chastity Device's Exposed requirement.
 
-## Version 10 (v0.7.93.0): start here
+## Version 10 (v0.7.93.0)
 
-Handoff written 2026-11-24 at the end of version 9. The working folder is `C:\Users\justi\Documents\FH-4.5-CC v0.5.4`; stay on the current branch.
+- **Entries (40):** Siphoning to Bite Down (tier 5). Checks `cc10.*` (39 checks; Composure has none, its three lines are gaps). Maps `tools/quote-map-v10*.json`. Fixed:
+  - **Egg Nuke:** the explosion hit only body parts, always AOE. It now hits the equipped Items of those caught as well, and Delayed beyond 4 Turns it is Omni (everyone else in the battle).
+  - **Blindfold:** "Only One Blindfold on the Head" wasn't enforced (the Trance Goggles check in `bwHeadBlock` now covers it).
+  - **Masochist / Sadist:** "Can be used to Activate White Projectile for 0 AP" was missing. Their Willing Ejaculation prompt now gives a one-turn `wpFree` effect, and White Projectile's AP cost is a getter that reads it (`wpFreeGrant`, reg/body-s-w.js).
+- **Partial table: three rows added:**
+  - **Come Get Some:** Opponents ignoring the taunt by spending 1 AP.
+  - **Composure:** the automatic 1 Result at Negative PP, Negative PP turned Positive when Disabled, Negative PP counting as 0 PP (only the −1000 floor is built).
+  - **Skirts:** "Cannot be Taken unless the Hips CD is Zero": the sheet has no Taking of Clothing at all (Shirts' line is the same and still marked built).
+- **Bulk slice:** the Default HP table (200 HP: Head 20, Main Body 100, each Arm and Leg 20), `bulk.defaultHP`: right.
+- **Sample:** seed 10051, 10 claims, 3 failed:
+  - Gremlin's Dedicated Warrior upgrade (~Tech Savvy~: an Instruction up to 10 above the Roll) was missing (fixed, `s10.gremlin`).
+  - Barrier Talismans' Shatter Resistant (a single Minor Talisman blocks Any Offensive Roll, once per turn) was missing (fixed, `s10.shatterTal`).
+  - Skirts can't be Taken unless the Hips CD is Zero: recorded as a gap (the Skirts row).
+  - Passed: the Damage Modifiers example (HP Damage Negation dice add up, the Shield's stays apart), Cybernetics' Item Integration, Spiral Pupils' sight rule, Extra Tight Pussy, Heart Knight's halved damage, Alert, Sacred Ground.
+- **Ruling question (Open):** does White Projectile activated through Masochist / Sadist still need its 100 PP? Assumed yes: only the AP is waived.
+- **Full check:** goldens 2441 / 2441, rules 976 / 976, files 71 / 71; interactions 24 / 26 and tables 2 differences, all from this version's fixes (the Curse Egg's new `omni` field and log line in "turn start" and "blessing buttons"; White Projectile's cost and the Talisman reaction in the tables). No goldens to re-record.
+- **Left untested, as built:** Egg Nuke's Explosive Categorization, Spiral Pupils' Hypnagogic Tone and Hibernate rows, Magic Null's "does not give immunity" line, Extra Storage's and Blindfold's header lines, Triggered's description, Beaming Gaze's "BPD not applied", Beast Tongue's Metal Twister row.
 
-### The 40 entries for version 10
-The next 40 not-done rows of `build/test/entry-queue.json` (tier 5): Siphoning, Egg Nuke, Autosuggestion, Magically Trained, Sticks & Stones, Come Get Some, Mana Porosity, Spiral Pupils, Blind Savant, Unbirth Reincarnation, Hypospermia, Masochist, Sadist, Prehensile Tail, Horny, Beast Tongue, Rooted, Magic Resistant, Magic Null, Stance Change, Jump!, Extra Storage, Laser Pointer, EMP Ray, Blindfold, Triggered, Composure, Sacred Ground, Power Word, Athletic, Handicapped, Contrarian, Double Down, High-Pitched Shriek, Ventriloquist, Blank Slate: Hair, Eye Of A Different Color, Beaming Gaze, Eagle Eyed, Bite Down.
-- Checks `cc10.*`, in a block `// ---- claim check v10` inserted before `// ---- claim check v9 sample`.
-- Write `tools/quote-map-v10.json` (and `-bulk`, `-sample`), add empty `"id": []` keys to `rule-sources.json`, then run quote-gen and the coverage check.
+## Version 11 (v0.7.94.0): start here
+
+Handoff written 2026-11-24 at the end of version 10. The working folder is `C:\Users\justi\Documents\FH-4.5-CC v0.5.4`; stay on the current branch.
+
+### The 40 entries for version 11
+The next 40 not-done rows of `build/test/entry-queue.json` (tier 5): Vacuum Sealed, Double Cocked, Firehose, Sharp Fangs, Gemstone Host, Mana Powered, Mundane, Miasma Immunity, Perfect Miasma Control, Inner Confidence, Reserved Spirit, Style Is Substance, Adoptive Muscle Memory, Zoom!, Concealed Surprise, Deflect, Too Cool For You, Slow Breathing, Energy Conserver, Consumable Connoisseur, Scarf, Roller Skates, Kick Scooter, Mirror, Jetpack, Jet Boots, Cursed Dildo, Tape, Hardening Glue, Soul Searching, Unsullied Body, Preserved Form, All-Mother, Weaved Fate, Clairvoyance, Life Advice, Mating Bond, Pitiable, Milk Drink, Rebellious Brat.
+- Checks `cc11.*`, in a block `// ---- claim check v11` inserted before `// ---- claim check v10 sample`; sample checks `s11.*` (seed 11161).
+- Write `tools/quote-map-v11.json` (and `-bulk`, `-sample`), add empty `"id": []` keys to `rule-sources.json`, then run quote-gen and the coverage check.
 - Entries whose book is Curses (BCTrait, Curse, Blessing) are under book "Curses" in the ledger, and Items under "Items": the dump has to map them.
 - Small gaps found along the way: build them in the same version. Tell the user about every row added to the partial table.
 
-### How versions 2 to 9 were run (do the same)
+### How versions 2 to 10 were run (do the same)
 1. **Dump the claims and code.** For the 40 names, write each entry's claims (`require("./claims.js").check().all`, filtered by `sec`) and its `REG(...)` block to a scratch file, and read them against `build/raw/gdoc/rulebook.txt`.
 2. **One test per entry,** in a block `// ---- claim check v3` in `build/test/rules.js`, ids `cc3.<name>`. Insert it before `// ---- Base Mechanics batch 2`. Use the helpers from the cc2 block (`pair`, `cast`, `it2`, `IT`, `wpn`, `h.give`, `h.roll`, `h.accept`, `h.go`, `compute(A).rolls.X.add`, `compute(A).dice`).
 3. **Every new check needs a rulebook quote** in `build/test/rule-sources.json` (`{b, q}`, where b is Base, Body, Soul, Physical, Magic, Items or Curses; quotes support " … "). Otherwise the build stops ("checks without a source"). Version 2 generated the quotes from each entry's claim text and validated them with `require("./rule-sources.js").find(b, q)`. Add the quotes as new keys before the file's closing brace; don't re-stringify the whole file.
 4. **Fast loop:** `node build/build.js`, then `MAX=1 node build/test/tools/pw.js runner rulesCheck` (about 10 s), then read the failures from `build/test/last-rules.json` (an array of `{id, expect, got, pass}`). Tell test mistakes apart from real bugs by reading the code. For one-off probes, use `node build/test/tools/pw.js sheet <script.js>`: the script body runs in the sheet and returns a string.
 5. **Fixes** go in `build/src/reg/` (or the shared file the rule lives in). Patch with Node scripts or Edit, never Python. Use a new `spellOk` on a Spell's record when it should refuse with nothing spent.
 6. **Bulk slice:** one cheap whole-table check, added as `bulk.<name>`.
-7. **Sample:** first copy `build/test/sample-built.json` to the scratchpad. Run `node build/test/tools/sample-built.js 10 <new seed>` (v2 used 2411, v3 3307, v4 4421, v5 5527, v6 6619, v7 7723, v8 8831, v9 9941), copy the result out, then put the original back. Test the 10 non-spare claims, and add an `s10.*` check for each failure you fix (insert it before `// ---- claim check v9 sample`).
-8. **Mark the 40 done** in `entry-queue.json` (`done: "0.7.93.0"`).
+7. **Sample:** first copy `build/test/sample-built.json` to the scratchpad. Run `node build/test/tools/sample-built.js 10 <new seed>` (v2 used 2411, v3 3307, v4 4421, v5 5527, v6 6619, v7 7723, v8 8831, v9 9941, v10 10051), copy the result out, then put the original back. Test the 10 non-spare claims, and add an `s11.*` check for each failure you fix (insert it before `// ---- claim check v10 sample`).
+8. **Mark the 40 done** in `entry-queue.json` (`done: "0.7.94.0"`).
 9. **Bump** `build/version.json` by hand (`"version"` and a new changelog entry `"v": "0.7.86.0"`), then build.
 10. **One full check:** `npm run check` from the project root (about 3 min, run it in the background). If a new `cur` field makes every golden differ (in v2, `atkTurn` did), switch that line off, rebuild and re-check to see the real differences. Trace them with `git show HEAD:"Fallen Heroine 4.5 Simulator.html" > build/test/baseline.html`, then `INSPECT="<id>" node build/test/tools/pw.js runner inspect`, then `git checkout -- build/test/baseline.html`. Then switch the line back on.
 11. **Re-record goldens** in one job: `node build/test/tools/rec.js jobs.json`, where jobs.json is `[[[ids], "reason"]]`. The ids are the keys of `build/test/golden.json` that changed (or all of them).
 12. **Commit** with `git add -u` and `git -c user.name=Claude -c user.email=noreply@anthropic.com commit -F msgfile`, ending in the Co-Authored-By line. Never add `build/test/backups/`, `imports/Slaver Triad/Slaver_Lieutenant.png` or `DW-UPGRADE-SWEEP.md`.
-13. **Zip:** copy the HTML as `index.html` and Compress-Archive it to `itch\Fallen Heroine 4.5 Simulator v0.7.93.0 (itch.io).zip`.
-14. **Report:** the entries tested, what failed and was fixed, the bulk slice, the sample's failure count, the full-check numbers and the ruling questions (with your assumed answers). Add a "Version 10" section here and the questions to RULES-FOR-CLARIFICATION.md (Open).
+13. **Zip:** copy the HTML as `index.html` and Compress-Archive it to `itch\Fallen Heroine 4.5 Simulator v0.7.94.0 (itch.io).zip`.
+14. **Report:** the entries tested, what failed and was fixed, the bulk slice, the sample's failure count, the full-check numbers and the ruling questions (with your assumed answers). Add a "Version 11" section here and the questions to RULES-FOR-CLARIFICATION.md (Open).
 
 ### Standing rules (from the user)
 - **One session per two versions** (user 2026-11-24, to keep token use down): from version 10 on, each session runs two versions (each with its own bump, full check, commit and zip), then starts a new session (fresh context, same folder, no worktree) for the next two, pointing it at the next "start here" section. Read code by grepping each entry's record; read the full code only for entries whose check fails.
@@ -349,3 +369,8 @@ It prints nothing when each check covers exactly its claims. A "Requires …" li
 - A new `block` (or any hook slot) on a record needs an `order`; only the full check's registry warnings catch a missing one.
 - Rows of one entry's table can be substrings of another entry's (Mana Stuffed's "+125 Mana | +2" inside Concentrated Mana Milk's): add the section's opening line to the map as their anchor.
 
+
+### Version 10 lessons
+- A check that quotes part of a gap line marks the whole line checked and hides the gap. When an entry's lines are all gaps, give it no check (Composure).
+- `rules.js` edits made to the live file are lost if you later restore it from HEAD and re-insert an older copy of the block: keep the scratch block file as the one source and re-insert from it.
+- An item rule that reads `p.evaBot`, a reaction with `has`, or a special's `cost` can be tested by calling the record's hook directly; a getter (`get AP()`) works for a cost that depends on the moment.

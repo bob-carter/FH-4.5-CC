@@ -1,7 +1,11 @@
-Full check: current v0.7.92.0 against HEAD (b118c6a)
+Full check: current v0.7.93.0 against HEAD (0cf21e5)
 Goldens: 2441 / 2441 match
-Interactions: 26 / 26 match
-Tables: identical (474 entries)
-Rules: 934 / 934 pass
+Interactions: 24 / 26 match
+  turn start: turns state, all-mother state, radiance moved away state, battle end state
+  blessing buttons: birth state, rows after state, nuke log
+Tables: 2 differences (474 entries)
+  SR White Projectile: differs
+  RX Talisman User: differs
+Rules: 976 / 976 pass
 Files: 71 / 71 pass
-PASSED in 156 s
+FAILED in 181 s

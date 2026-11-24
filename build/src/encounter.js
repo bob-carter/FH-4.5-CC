@@ -1841,7 +1841,8 @@ const ENC_ACT = {
       if (d > 0 && regRule(ST, "masochist") && !(ST.ejac.refractory > 0))
         prompt_(
           "Masochist",
-          "The hit lets you make a Lewd or Violate Roll for a Willing Ejaculation regardless of PP.",
+          "The hit lets you make a Lewd or Violate Roll for a Willing Ejaculation regardless of PP." +
+            wpFreeGrant(ST, "Masochist"),
           [{ label: "OK", fn: "none" }]
         );
       if (ST.hp[part] <= 0) {

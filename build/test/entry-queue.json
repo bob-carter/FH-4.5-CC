@@ -2385,241 +2385,281 @@
    "e": "Siphoning",
    "b": "Curse",
    "tier": 5,
-   "built": 4
+   "built": 4,
+   "done": "0.7.93.0"
   },
   {
    "e": "Egg Nuke",
    "b": "BCTrait",
    "tier": 5,
-   "built": 4
+   "built": 4,
+   "done": "0.7.93.0"
   },
   {
    "e": "Autosuggestion",
    "b": "BCTrait",
    "tier": 5,
-   "built": 4
+   "built": 4,
+   "done": "0.7.93.0"
   },
   {
    "e": "Magically Trained",
    "b": "Body",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Sticks & Stones",
    "b": "Body",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Come Get Some",
    "b": "Body",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Mana Porosity",
    "b": "Body",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Spiral Pupils",
    "b": "Body",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Blind Savant",
    "b": "Body",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Unbirth Reincarnation",
    "b": "Body",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Hypospermia",
    "b": "Body",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Masochist",
    "b": "Body",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Sadist",
    "b": "Body",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Prehensile Tail",
    "b": "Body",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Horny",
    "b": "Body",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Beast Tongue",
    "b": "Body",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Rooted",
    "b": "Body",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Magic Resistant",
    "b": "Soul",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Magic Null",
    "b": "Soul",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Stance Change",
    "b": "Physical",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Jump!",
    "b": "Physical",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Extra Storage",
    "b": "Item",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Laser Pointer",
    "b": "Item",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "EMP Ray",
    "b": "Item",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Blindfold",
    "b": "Item",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Triggered",
    "b": "Curse",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Composure",
    "b": "BCTrait",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Sacred Ground",
    "b": "BCTrait",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Power Word",
    "b": "BCTrait",
    "tier": 5,
-   "built": 3
+   "built": 3,
+   "done": "0.7.93.0"
   },
   {
    "e": "Athletic",
    "b": "Body",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.93.0"
   },
   {
    "e": "Handicapped",
    "b": "Body",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.93.0"
   },
   {
    "e": "Contrarian",
    "b": "Body",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.93.0"
   },
   {
    "e": "Double Down",
    "b": "Body",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.93.0"
   },
   {
    "e": "High-Pitched Shriek",
    "b": "Body",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.93.0"
   },
   {
    "e": "Ventriloquist",
    "b": "Body",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.93.0"
   },
   {
    "e": "Blank Slate: Hair",
    "b": "Body",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.93.0"
   },
   {
    "e": "Eye Of A Different Color",
    "b": "Body",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.93.0"
   },
   {
    "e": "Beaming Gaze",
    "b": "Body",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.93.0"
   },
   {
    "e": "Eagle Eyed",
    "b": "Body",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.93.0"
   },
   {
    "e": "Bite Down",
    "b": "Body",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.93.0"
   },
   {
    "e": "Vacuum Sealed",

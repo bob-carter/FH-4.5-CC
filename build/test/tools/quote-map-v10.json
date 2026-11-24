@@ -1,0 +1,373 @@
+{
+ "cc10.siphoning": [
+  [
+   "Siphoning",
+   [
+    1374,
+    1376,
+    1380,
+    1382
+   ]
+  ]
+ ],
+ "cc10.eggNuke": [
+  [
+   "Egg Nuke",
+   [
+    1836,
+    1838,
+    1840
+   ]
+  ]
+ ],
+ "cc10.autosug": [
+  [
+   "Autosuggestion",
+   [
+    1871,
+    1873,
+    1875
+   ]
+  ]
+ ],
+ "cc10.magTrained": [
+  [
+   "Magically Trained",
+   [
+    75,
+    79,
+    81
+   ]
+  ]
+ ],
+ "cc10.sticks": [
+  [
+   "Sticks & Stones",
+   [
+    737,
+    739,
+    741
+   ]
+  ]
+ ],
+ "cc10.comeGetSome": [
+  [
+   "Come Get Some",
+   [
+    750,
+    752
+   ]
+  ]
+ ],
+ "cc10.manaPorosity": [
+  [
+   "Mana Porosity",
+   [
+    1109,
+    1111,
+    1113
+   ]
+  ]
+ ],
+ "cc10.spiral": [
+  [
+   "Spiral Pupils",
+   [
+    1316,
+    1322
+   ]
+  ]
+ ],
+ "cc10.blindSavant": [
+  [
+   "Blind Savant",
+   [
+    1358,
+    1374,
+    1376
+   ]
+  ]
+ ],
+ "cc10.unbirth": [
+  [
+   "Unbirth Reincarnation",
+   [
+    2305,
+    2309,
+    2319
+   ]
+  ]
+ ],
+ "cc10.hypospermia": [
+  [
+   "Hypospermia",
+   [
+    2592,
+    2596,
+    2598
+   ]
+  ]
+ ],
+ "cc10.masochist": [
+  [
+   "Masochist",
+   [
+    2610,
+    2612,
+    2614
+   ]
+  ]
+ ],
+ "cc10.sadist": [
+  [
+   "Sadist",
+   [
+    2619,
+    2621,
+    2623
+   ]
+  ]
+ ],
+ "cc10.tail": [
+  [
+   "Prehensile Tail",
+   [
+    2935,
+    2937,
+    2939
+   ]
+  ]
+ ],
+ "cc10.horny": [
+  [
+   "Horny",
+   [
+    3055,
+    3057,
+    3059
+   ]
+  ]
+ ],
+ "cc10.beastTongue": [
+  [
+   "Beast Tongue",
+   [
+    3127,
+    3129
+   ]
+  ]
+ ],
+ "cc10.rooted": [
+  [
+   "Rooted",
+   [
+    3698,
+    3700,
+    3702
+   ]
+  ]
+ ],
+ "cc10.magicRes": [
+  [
+   "Magic Resistant",
+   [
+    397,
+    399,
+    401
+   ]
+  ]
+ ],
+ "cc10.magicNull": [
+  [
+   "Magic Null",
+   [
+    408,
+    422
+   ]
+  ]
+ ],
+ "cc10.stance": [
+  [
+   "Stance Change",
+   [
+    253,
+    255,
+    257
+   ]
+  ]
+ ],
+ "cc10.jump": [
+  [
+   "Jump!",
+   [
+    314,
+    316,
+    318
+   ]
+  ]
+ ],
+ "cc10.extraStorage": [
+  [
+   "Extra Storage",
+   [
+    3958,
+    3962
+   ]
+  ]
+ ],
+ "cc10.laser": [
+  [
+   "Laser Pointer",
+   [
+    4397,
+    4399,
+    4401
+   ]
+  ]
+ ],
+ "cc10.emp": [
+  [
+   "EMP Ray",
+   [
+    6317,
+    6337
+   ]
+  ]
+ ],
+ "cc10.blindfold": [
+  [
+   "Blindfold",
+   [
+    6890,
+    6901
+   ]
+  ]
+ ],
+ "cc10.triggered": [
+  [
+   "Triggered",
+   [
+    1426,
+    1428
+   ]
+  ]
+ ],
+ "cc10.sacred": [
+  [
+   "Sacred Ground",
+   [
+    961,
+    963,
+    965
+   ]
+  ]
+ ],
+ "cc10.powerWord": [
+  [
+   "Power Word",
+   [
+    2155,
+    2159,
+    2161
+   ]
+  ]
+ ],
+ "cc10.athletic": [
+  [
+   "Athletic",
+   [
+    1164,
+    1166
+   ]
+  ]
+ ],
+ "cc10.handicapped": [
+  [
+   "Handicapped",
+   [
+    114,
+    116
+   ]
+  ]
+ ],
+ "cc10.contrarian": [
+  [
+   "Contrarian",
+   [
+    628,
+    630
+   ]
+  ]
+ ],
+ "cc10.doubleDown": [
+  [
+   "Double Down",
+   [
+    635,
+    637
+   ]
+  ]
+ ],
+ "cc10.shriek": [
+  [
+   "High-Pitched Shriek",
+   [
+    759,
+    761
+   ]
+  ]
+ ],
+ "cc10.ventriloquist": [
+  [
+   "Ventriloquist",
+   [
+    809,
+    811
+   ]
+  ]
+ ],
+ "cc10.blankHair": [
+  [
+   "Blank Slate: Hair",
+   [
+    1102,
+    1104
+   ]
+  ]
+ ],
+ "cc10.eyeColor": [
+  [
+   "Eye Of A Different Color",
+   [
+    1227,
+    1229
+   ]
+  ]
+ ],
+ "cc10.beaming": [
+  [
+   "Beaming Gaze",
+   [
+    1329
+   ]
+  ]
+ ],
+ "cc10.eagle": [
+  [
+   "Eagle Eyed",
+   [
+    1351,
+    1353
+   ]
+  ]
+ ],
+ "cc10.biteDown": [
+  [
+   "Bite Down",
+   [
+    1472,
+    1474
+   ]
+  ]
+ ]
+}
