@@ -137,12 +137,52 @@ REG("Aphrodisiac Cum", {
     return tabName(t) + " +" + pp + " PP";
   }
 });
+// Attack Order: Direct (0 AP: the initiator isn't included) or Participate (1 AP: included, Bonuses doubled). +2 per participant,
+// +2 more per participant Targeting the same Opponent, +6 when a character with Attack Order participates; allies at any range
+function attackOrderBonus(n, same, withAO, participate) {
+  return (2 * n + (same ? 2 * n : 0) + (withAO ? 6 : 0)) * (participate ? 2 : 1);
+}
 REG("Attack Order", {
   ability: {
+    once: "turn",
     ok: voiceBlock,
-    use: () => {
-      const L = [ST].concat(nearOf(ST).filter(t => isAlly(t, ST)));
-      const b = 2 * L.length;
+    ui: () =>
+      sel(
+        "",
+        [
+          ["direct", "Direct (0 AP)"],
+          ["part", "Participate (1 AP)"]
+        ],
+        "direct",
+        'class="abil-in" data-in="k" style="width:auto"'
+      ) +
+      sel(
+        "",
+        [
+          ["same", "all at the same Opponent"],
+          ["", "different Opponents"]
+        ],
+        "same",
+        'class="abil-in" data-in="r" style="width:auto"'
+      ),
+    use: i => {
+      const part = (i && i.k) === "part";
+      if (part && auto("abilityCost")) {
+        if ((ST.cur.ap | 0) < 1) {
+          note("Participating costs 1 AP.");
+          return false;
+        }
+        ST.cur.ap -= 1;
+      }
+      const allies = TABS.filter(t => t !== ST && isAlly(t, ST));
+      const L = (part ? [ST] : []).concat(allies);
+      if (!L.length) {
+        note("No allies to direct.");
+        return false;
+      }
+      const same = !i || i.r !== "";
+      const withAO = L.some(t => hasName(t, "Attack Order"));
+      const b = attackOrderBonus(L.length, same, withAO, part);
       L.forEach(t =>
         addEffect(t, {
           name: "Attack Order",
@@ -150,10 +190,19 @@ REG("Attack Order", {
           unique: 1,
           mods: { OFF: b * grantX(ST, t) },
           turns: 1,
-          note: "Coordinated: +" + b * grantX(ST, t) + " while targeting the same opponent (participants spend 1 AP)"
+          note: "Coordinated: +" + b * grantX(ST, t) + " to their next Offensive Roll"
         })
       );
-      return L.length + " participants: +" + b + " Offensive this turn";
+      return (
+        (part ? "Participates" : "Directs") +
+        ": " +
+        L.length +
+        " participant" +
+        (L.length > 1 ? "s" : "") +
+        ", +" +
+        b +
+        " Offensive"
+      );
     }
   }
 });

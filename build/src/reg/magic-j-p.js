@@ -960,7 +960,10 @@ REG("Portal Creation", {
         b2 = rollTotal(ST, "BAR"),
         r1 = b1.total,
         r2 = b2.total;
-      if (auto("barrierMana")) payMana(manaAdj(b1.raw + b2.raw, false)); // two Barrier Rolls (Mana Barrier dice and modifiers; Mana = the dice rolled) if((p.total|0)>=r1+r2) return {txt:"Portals "+r1+" + "+r2+" = "+(r1+r2)+": too slow, the hit still lands"};
+      if (auto("barrierMana")) payMana(manaAdj(b1.raw + b2.raw, false)); // two Barrier Rolls (Mana Barrier dice and modifiers; Mana = the dice rolled)
+      // an Offensive Roll Equal or Greater than the two Portal Rolls combined still lands
+      if ((p.total | 0) >= r1 + r2)
+        return { txt: "Portals " + r1 + " + " + r2 + " = " + (r1 + r2) + ": too slow, the hit still lands" };
       const A = tabOf(p.fromId);
       let x = "";
       if (A) {

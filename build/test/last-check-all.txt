@@ -1,10 +1,14 @@
-Full check: current v0.7.87.0 against HEAD (18ec51c)
-Goldens: 2437 / 2441 match; 4 differ: Magic:Shadow Puppetry|H (entry action: state/log), Magic:Shadow Puppetry|E (entry action: state/log), Magic:Silence|H (entry action: state), Magic:Silence|E (entry action: state)
-Interactions: 25 / 26 match
-  boosts: abilities state log, rolls state, chained and moved state, turns state, battle end state
-Tables: 2 differences (471 entries)
-  SR Time Shift: differs
-  FX_DEFS Silence: differs
-Rules: 744 / 744 pass
+Full check: current v0.7.88.0 against HEAD (0608586)
+Goldens: 2433 / 2441 match; 8 differ: Body:Attack Order|H (entry action: state/log), Body:Attack Order|E (entry action: state/log), Magic:Weightless|H (entry action: state), Magic:Weightless|E (entry action: state), Magic:Slow|H (entry action: state), Magic:Slow|E (entry action: state), Magic:Invisibility|H (entry action: state), Magic:Invisibility|E (entry action: state)
+Interactions: 26 / 26 match
+Tables: 7 differences (471 entries)
+  ABIL Attack Order: differs
+  ABIL Squeeze: differs
+  FX_DEFS : key order differs
+  FX_DEFS Weightless: differs
+  FX_DEFS Invisibility: differs
+  FX_DEFS Slow: added
+  RX Portal Creation: differs
+Rules: 781 / 781 pass
 Files: 71 / 71 pass
 FAILED in 155 s

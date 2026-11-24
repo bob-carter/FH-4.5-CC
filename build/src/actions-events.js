@@ -970,6 +970,7 @@ const ACT = {
       ST.ejac.refractory = refractoryTurns(ST);
       ST.ejac.consec = 0;
       ST.ejac.delays = 0;
+      ST.ejac.bonus = 0;
       ST.orgasms++;
       log("Willing Ejaculation", "PP " + b + " → " + ST.cur.pp, "", "orgasm");
       PROMPT_FN.askDrop();

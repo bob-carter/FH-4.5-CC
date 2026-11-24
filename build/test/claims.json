@@ -20301,25 +20301,9 @@
    "s": "built",
    "where": "entry Attack Order (its data / registry record)"
   },
-  "Body|Attack Order|Number of Participants Targeting the Same Opponent | +2 Added Per Participant": {
-   "s": "gap",
-   "why": "Attack Order: a flat +2 per participant for Near allies: the same-target bonus, +6 for the Character participating, Direct (initiator excluded) vs Participate (1 AP, doubled), and Far / Distant allies aren't applied (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Attack Order|Character with Attack Order Participating | +6": {
-   "s": "gap",
-   "why": "Attack Order: a flat +2 per participant for Near allies: the same-target bonus, +6 for the Character participating, Direct (initiator excluded) vs Participate (1 AP, doubled), and Far / Distant allies aren't applied (Body read claim by claim, 2026-10-29)"
-  },
   "Body|Attack Order|There are Two Ways to use Attack Order:": {
    "s": "built",
    "where": "entry Attack Order (its data / registry record)"
-  },
-  "Body|Attack Order|Direct | 0 AP | All Participating Characters gain Roll Bonuses for 1 Roll. Character who initiated A": {
-   "s": "gap",
-   "why": "Attack Order: a flat +2 per participant for Near allies: the same-target bonus, +6 for the Character participating, Direct (initiator excluded) vs Participate (1 AP, doubled), and Far / Distant allies aren't applied (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Attack Order|Participate | 1 AP | All Participating Characters gain Double Roll Bonuses for 1 Roll. Character who": {
-   "s": "gap",
-   "why": "Attack Order: a flat +2 per participant for Near allies: the same-target bonus, +6 for the Character participating, Direct (initiator excluded) vs Participate (1 AP, doubled), and Far / Distant allies aren't applied (Body read claim by claim, 2026-10-29)"
   },
   "Body|Attack Order|Ex:": {
    "s": "built",
@@ -20344,10 +20328,6 @@
   "Body|Attack Order|Character B, C, and D are all given +12 to their Roll, making the total of each Roll 22, 42, and 17 ": {
    "s": "built",
    "where": "entry Attack Order (its data / registry record)"
-  },
-  "Body|Attack Order|Can Target Near, Far, & Distant Allies. Cannot be used if their Mouth is being Penetrated. Can only ": {
-   "s": "gap",
-   "why": "Attack Order: a flat +2 per participant for Near allies: the same-target bonus, +6 for the Character participating, Direct (initiator excluded) vs Participate (1 AP, doubled), and Far / Distant allies aren't applied (Body read claim by claim, 2026-10-29)"
   },
   "Body|(Choose No More than One)|Beta | Natural born follower. | +8 Struggle / Escape. -8 Resistance.": {
    "s": "built",
@@ -20698,8 +20678,8 @@
    "where": "entry Comakinetic Generation (its data / registry record)"
   },
   "Body|Comakinetic Generation|Any Hair Secondary they have that Requires Hip, Whole Body, or Rapunzel will be Disabled when switch": {
-   "s": "built",
-   "where": "entry Comakinetic Generation (its data / registry record)"
+   "s": "gap",
+   "why": "Comakinetic Generation: no behaviour: switching the Main Hair doesn't disable the Hair Secondaries that Require Hip, Whole Body or Rapunzel (claim check v5, 2026-11-24)"
   },
   "Body|Frizzled|Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP & All Hair Mana | Once Per Turn": {
    "s": "built",
@@ -38046,20 +38026,20 @@
    "where": "row check (rows.js): fixed"
   },
   "Magic|Singularity|Chronokinesis and Spatiokinesis Spells will behave strangely while Gravity Well is Active. All Spell": {
-   "s": "built",
-   "where": "entry Singularity (its data / registry record)"
+   "s": "gap",
+   "why": "Singularity: main effect missing: the ability only sets a flag nothing reads; delaying Chronokinesis and Spatiokinesis Spells by the caster's distance from the Gravity Well (Near 6, Far 4, Distant 2 turns) is left to the player (claim check v5, 2026-11-24)"
   },
   "Magic|Singularity|Near | 6": {
-   "s": "built",
-   "where": "entry Singularity (its data / registry record)"
+   "s": "gap",
+   "why": "Singularity: main effect missing: the ability only sets a flag nothing reads; delaying Chronokinesis and Spatiokinesis Spells by the caster's distance from the Gravity Well (Near 6, Far 4, Distant 2 turns) is left to the player (claim check v5, 2026-11-24)"
   },
   "Magic|Singularity|Far | 4": {
-   "s": "built",
-   "where": "entry Singularity (its data / registry record)"
+   "s": "gap",
+   "why": "Singularity: main effect missing: the ability only sets a flag nothing reads; delaying Chronokinesis and Spatiokinesis Spells by the caster's distance from the Gravity Well (Near 6, Far 4, Distant 2 turns) is left to the player (claim check v5, 2026-11-24)"
   },
   "Magic|Singularity|Distant | 2": {
-   "s": "built",
-   "where": "entry Singularity (its data / registry record)"
+   "s": "gap",
+   "why": "Singularity: main effect missing: the ability only sets a flag nothing reads; delaying Chronokinesis and Spatiokinesis Spells by the caster's distance from the Gravity Well (Near 6, Far 4, Distant 2 turns) is left to the player (claim check v5, 2026-11-24)"
   },
   "Magic|Spaghettification|Active | Neutral Action | AP Cost: 1 | Requires Event Horizon & Singularity": {
    "s": "built",
@@ -38358,12 +38338,12 @@
    "where": "entry Reverse Shadow Puppetry (its data / registry record)"
   },
   "Magic|Reverse Shadow Puppetry|The Shadow must be Near the Caster for Reverse Shadow Puppetry to be used and will Cost the Caster t": {
-   "s": "built",
-   "where": "entry Reverse Shadow Puppetry (its data / registry record)"
+   "s": "gap",
+   "why": "Reverse Shadow Puppetry: main effect missing for these: only freeing the Bound parts is built; the Shadow's AP / Mana / Roll Strength, the Advanced Puppetry exception and the Same Body Parts condition are left to the player (claim check v5, 2026-11-24)"
   },
   "Magic|Reverse Shadow Puppetry|While Reverse Shadow Puppetry allows for perfect mimicry, the changes by Advanced Puppetry will not ": {
-   "s": "built",
-   "where": "entry Reverse Shadow Puppetry (its data / registry record)"
+   "s": "gap",
+   "why": "Reverse Shadow Puppetry: main effect missing for these: only freeing the Bound parts is built; the Shadow's AP / Mana / Roll Strength, the Advanced Puppetry exception and the Same Body Parts condition are left to the player (claim check v5, 2026-11-24)"
   },
   "Magic|Meld|Active | Requires Reverse Shadow Puppetry.": {
    "s": "built",
@@ -41814,16 +41794,16 @@
    "where": "entry Idealized Form (its data / registry record)"
   },
   "Magic|Idealized Form|- All Stats earned from Level Ups or lost from Sacrifice Exchange will persist. Stats gained from Sa": {
-   "s": "built",
-   "where": "entry Idealized Form (its data / registry record)"
+   "s": "gap",
+   "why": "Idealized Form: no behaviour: only its Level 9 requirement is kept after the reset; which stats and Characteristic bonuses persist is left to the player (claim check v5, 2026-11-24)"
   },
   "Magic|Idealized Form|- Only TP gained from Sacrifice Exchange or Characteristics will be kept. Characters may keep Any Tr": {
    "s": "built",
    "where": "entry Idealized Form (its data / registry record)"
   },
   "Magic|Idealized Form|- Bonuses gained from Characteristics by Leveling Up will be retained. This only applies if the Char": {
-   "s": "built",
-   "where": "entry Idealized Form (its data / registry record)"
+   "s": "gap",
+   "why": "Idealized Form: no behaviour: only its Level 9 requirement is kept after the reset; which stats and Characteristic bonuses persist is left to the player (claim check v5, 2026-11-24)"
   },
   "Magic|Dribble|Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Minor": {
    "s": "built",

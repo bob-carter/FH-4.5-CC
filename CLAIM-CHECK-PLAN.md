@@ -124,31 +124,60 @@ At 40 entries a version, the 611 entries left after version 1 take about 16 more
   - Passed: Skimpy, Starry → Jaded, Handicapped's leg incompatibilities (enforced from the other entries' lists), Apothecary's repeated effects, Otherworldly Entity's stats, Polarity Charge with Lead Weight, Revive, Fashion Coordinator (Slutty).
 - **Ruling questions:** Time Shift and Immortal (Immune), and Stop and the Obedience Collar (not affected). Both were confirmed as built on 2026-11-24.
 
-## Version 5 (v0.7.88.0): start here
+## Version 5 (v0.7.88.0)
 
-Handoff written 2026-11-24 at the end of version 4. The working folder is `C:\Users\justi\Documents\FH-4.5-CC v0.5.4`; stay on the current branch.
+- **Rulings from version 4:** both confirmed as built (Immortal is Immune to Time Shift; Stop doesn't affect the Obedience Collar).
+- **Entries (40):** Black Box to Anti-Magic (tier 4). Checks `cc5.*`: 33 checks, with Accelerate / Haste / Decelerate / Slow sharing one and the two Supercharged entries sharing one. Quote maps are in `tools/quote-map-v5*.json`. Fixed:
+  - **Portal Creation:** the "too slow" check had been swallowed into a `//` comment on the line before, so every Portal redirected. Now an Offensive Roll Equal to or above the two Portal Rolls still lands.
+  - **Slow** had no record. It now halves Offensive and Evasion and the AP, and overrides Accelerate and Decelerate. Haste and Slow cancel each other.
+  - **Squeeze** had no cost; it is now 1 AP.
+  - **Weightless and Invisibility** were missing "freely Change Position while Threatened or Surrounded" (`freeMove`).
+  - **Sonic Boom** was still changed by Smoke Bomb, Stealth and Invisibility. A new `spellForm.seesAll` makes `fxDiceVs` skip them.
+  - **Virgin Hope with Herbivore:** only Violate Rolls force an Ejaculation now (`violateEjacOnly`).
+  - **Decelerate / Slow:** with every Opponent in the Group under one of them, the Allies move freely (`slowedFree`, positions.js).
+  - **Silence** (from version 4): a Voice ability in a Magical Bond ignores it (Wordless Connection).
+- **Gaps recorded** (all four on the partial table):
+  - Singularity: the delays.
+  - Reverse Shadow Puppetry: the Shadow's AP / Mana / Roll Strength and its two conditions.
+  - Comakinetic Generation: disabling the longer-hair Secondaries.
+  - Idealized Form: what persists after the reset.
+- **Bulk slice:** the Combat Spell Tiers tables (`bulk.spellTiers`): damage, the three Penalties and the MM Bonus. 16 rows against `PK_TIERS`, all right.
+- **Sample:** seed 5527, 10 claims, 3 failed, all fixed:
+  - Attack Order had no Direct / Participate modes, no same-target bonus and Near allies only. Rebuilt (`s5.attackOrder`). The rows recorded as gaps for it before are now checked. Hand-sample check s38 was updated: Direct leaves the initiator out.
+  - Forced Direct: a failure didn't raise the Willing chance (`s5.forcedDirect`). A Willing Ejaculation now resets the bonus too.
+  - Holy Virgin Hope: the bonus only ended on a Long Rest. It now ends on any Rest or a lost Virginity (`s5.virginHopeHoly`).
+  - Passed: Vassago (Truth Seeker), Profane Soul Suppression, Teensy Nub, Holy's Sacratus, Counter Barrier, Slow Breathing, Triggered's Forced Activation.
+- **Ruling question** (RULES-FOR-CLARIFICATION.md, Open): Sweet Suffocation's Sensitivity Roll timing.
+- **Not tested:** Supercharged's "wearing anything over it" roll; three "Requires" lines (Disarming Smile, Empty Cup, Kegel Expert) that have no unique anchor in their sections.
 
-### Rulings
-Both version 4 questions were answered on 2026-11-24, and both stay as built: Immortal is Immune to Time Shift, and Stop doesn't affect the Obedience Collar. They are recorded in Settled and in the checks' sources.
+## Version 6 (v0.7.89.0): start here
 
-### The 40 entries for version 5
-The next 40 not-done rows of `build/test/entry-queue.json` (tier 4): Black Box, Virgin Hope, Sweet Suffocation, Hidden Compartment, Ethereal, Sonic Boom, Overflowing Vitality, Perverse Sacrifice, Talisman User, Polarity Crash, Portal Creation, Weightless, Singularity, Invisibility, Invigorate, Disarming Smile, Super Soaker, Empty Cradle, Mana Void, Wordless Connection, Hold, Accelerate, Haste, Decelerate, Slow, Reverse Shadow Puppetry, Meld, Phantom Pain, Eyes On Me, Idealized Form, Dribble, Super Giant, Comakinetic Generation, Empty Cup, Supercharged: Nipples, Kegel Expert, Squeeze, Supercharged: Clit, Power Inverter, Anti-Magic. Checks `cc5.*`, in a block `// ---- claim check v5` inserted before `// ---- claim check v4 sample`. Generate the quotes the way version 4 did: each claim alone when unique, otherwise anchored on a tested claim of its own section, and confirm each check covers exactly the claims it tests.
+Handoff written 2026-11-24 at the end of version 5. The working folder is `C:\Users\justi\Documents\FH-4.5-CC v0.5.4`; stay on the current branch.
 
-### How versions 2 to 4 were run (do the same)
+### First: the open ruling
+If the user has answered the Sweet Suffocation question (RULES-FOR-CLARIFICATION.md, Open, "claim check v5"), build it, extend `cc5.sweetSuff`, and move it to Settled.
+
+### The 40 entries for version 6
+The next 40 not-done rows of `build/test/entry-queue.json` (tier 4): Static Burst, Reroute, Portal Slice, Leave Luck To The Heavens, Spaghettification, Levitation, Flight, Advanced Puppetry, Shadowless, Darkness Dive, Marked, Unseen Danger, Don’t Feel A Thing, Shockwave, Red Strings, Empower, Depower, Auto-Revive, Ego Swap, Astral Projection, Soul Absorption, Emergency Fix, Creampuff, Moovement, Nurse, Ball Handle Flogger, Reckless Desire, Silver Heart, Tarnished Heart, Tri Elemental Mastery, Arc-en-Ciel, Yin Yang Mastery, True Elemental Mastery, Power Bomb, Dense Mix, Incorporeal, Shift Phase, Phantom Armor, Separate, Reinforced Protection.
+- Checks `cc6.*`, in a block `// ---- claim check v6` inserted before `// ---- claim check v5 sample`.
+- Write a quote map `tools/quote-map-v6.json` and add each check to `rule-sources.json` as `"id": []`.
+- Run `node build/test/tools/quote-gen.js build/test build/test/tools/quote-map-v6.json`, then the coverage check (below).
+
+### How versions 2 to 5 were run (do the same)
 1. **Dump the claims and code.** For the 40 names, write each entry's claims (`require("./claims.js").check().all`, filtered by `sec`) and its `REG(...)` block to a scratch file, and read them against `build/raw/gdoc/rulebook.txt`.
 2. **One test per entry,** in a block `// ---- claim check v3` in `build/test/rules.js`, ids `cc3.<name>`. Insert it before `// ---- Base Mechanics batch 2`. Use the helpers from the cc2 block (`pair`, `cast`, `it2`, `IT`, `wpn`, `h.give`, `h.roll`, `h.accept`, `h.go`, `compute(A).rolls.X.add`, `compute(A).dice`).
 3. **Every new check needs a rulebook quote** in `build/test/rule-sources.json` (`{b, q}`, where b is Base, Body, Soul, Physical, Magic, Items or Curses; quotes support " … "). Otherwise the build stops ("checks without a source"). Version 2 generated the quotes from each entry's claim text and validated them with `require("./rule-sources.js").find(b, q)`. Add the quotes as new keys before the file's closing brace; don't re-stringify the whole file.
 4. **Fast loop:** `node build/build.js`, then `MAX=1 node build/test/tools/pw.js runner rulesCheck` (about 10 s), then read the failures from `build/test/last-rules.json` (an array of `{id, expect, got, pass}`). Tell test mistakes apart from real bugs by reading the code. For one-off probes, use `node build/test/tools/pw.js sheet <script.js>`: the script body runs in the sheet and returns a string.
 5. **Fixes** go in `build/src/reg/` (or the shared file the rule lives in). Patch with Node scripts or Edit, never Python. Use a new `spellOk` on a Spell's record when it should refuse with nothing spent.
 6. **Bulk slice:** one cheap whole-table check, added as `bulk.<name>`.
-7. **Sample:** first copy `build/test/sample-built.json` to the scratchpad. Run `node build/test/tools/sample-built.js 10 <new seed>` (v2 used 2411, v3 3307, v4 4421), copy the result out, then put the original back. Test the 10 non-spare claims, and add an `s5.*` check for each failure you fix (insert it before `// ---- claim check v4 sample`).
-8. **Mark the 40 done** in `entry-queue.json` (`done: "0.7.88.0"`).
+7. **Sample:** first copy `build/test/sample-built.json` to the scratchpad. Run `node build/test/tools/sample-built.js 10 <new seed>` (v2 used 2411, v3 3307, v4 4421, v5 5527), copy the result out, then put the original back. Test the 10 non-spare claims, and add an `s6.*` check for each failure you fix (insert it before `// ---- claim check v5 sample`).
+8. **Mark the 40 done** in `entry-queue.json` (`done: "0.7.89.0"`).
 9. **Bump** `build/version.json` by hand (`"version"` and a new changelog entry `"v": "0.7.86.0"`), then build.
 10. **One full check:** `npm run check` from the project root (about 3 min, run it in the background). If a new `cur` field makes every golden differ (in v2, `atkTurn` did), switch that line off, rebuild and re-check to see the real differences. Trace them with `git show HEAD:"Fallen Heroine 4.5 Simulator.html" > build/test/baseline.html`, then `INSPECT="<id>" node build/test/tools/pw.js runner inspect`, then `git checkout -- build/test/baseline.html`. Then switch the line back on.
 11. **Re-record goldens** in one job: `node build/test/tools/rec.js jobs.json`, where jobs.json is `[[[ids], "reason"]]`. The ids are the keys of `build/test/golden.json` that changed (or all of them).
 12. **Commit** with `git add -u` and `git -c user.name=Claude -c user.email=noreply@anthropic.com commit -F msgfile`, ending in the Co-Authored-By line. Never add `build/test/backups/`, `imports/Slaver Triad/Slaver_Lieutenant.png` or `DW-UPGRADE-SWEEP.md`.
-13. **Zip:** copy the HTML as `index.html` and Compress-Archive it to `itch\Fallen Heroine 4.5 Simulator v0.7.88.0 (itch.io).zip`.
-14. **Report:** the entries tested, what failed and was fixed, the bulk slice, the sample's failure count, the full-check numbers and the ruling questions (with your assumed answers). Add a "Version 5" section here and the questions to RULES-FOR-CLARIFICATION.md (Open).
+13. **Zip:** copy the HTML as `index.html` and Compress-Archive it to `itch\Fallen Heroine 4.5 Simulator v0.7.89.0 (itch.io).zip`.
+14. **Report:** the entries tested, what failed and was fixed, the bulk slice, the sample's failure count, the full-check numbers and the ruling questions (with your assumed answers). Add a "Version 6" section here and the questions to RULES-FOR-CLARIFICATION.md (Open).
 
 ### Standing rules (from the user)
 - **Local only:** never mention GitHub, pushing or PRs. Never switch branches, stash or reset.
@@ -180,3 +209,14 @@ The next 40 not-done rows of `build/test/entry-queue.json` (tier 4): Black Box, 
 - A record with two keys of the same name (two `always` blocks) silently keeps only the last. Check the record when a hook "never fires".
 - `x | 20` as a default is a bitwise OR. Grep for `| <number>)` defaults in percentages.
 - Quote anchors: a header line such as "Active | Neutral Action | …" occurs in many spells, so a quote starting with it matches the first spell in the book. Anchor only on a line of the claim's own section, and check where the span lands.
+
+### Coverage check (after quote-gen)
+```
+node -e "const all=require('./build/test/claims.js').check().all;const M=require('./build/test/tools/quote-map-v6.json');for(const [id,L] of Object.entries(M)){const w=new Set();L.forEach(([s,ls])=>ls.forEach(l=>w.add(s+'|'+l)));const g=all.filter(c=>c.checks.includes(id));const x=g.filter(c=>!w.has(c.sec+'|'+c.line)).map(c=>c.line);const m=[...w].filter(k=>!g.some(c=>c.sec+'|'+c.line===k));if(x.length||m.length)console.log(id,x,m)}"
+```
+It prints nothing when each check covers exactly its claims. A "Requires …" line with no unique anchor in its section can't be quoted alone; leave it out of the map.
+
+### Version 5 lessons
+- A `// comment` that runs on past the end of a statement can swallow the next statement (Portal Creation's check). Look for code after `//` on one line.
+- An entry listed under `N(...)` in data has no record unless a REG exists. Grep `REG("<name>"` before trusting "built" (Slow).
+- Before "fixing" an incompatibility, check the other direction: the other entry's `inc` may already name it (Handicapped).

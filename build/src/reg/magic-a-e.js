@@ -584,6 +584,13 @@ REG("Darkness Dive", {
 REG("Decelerate", {
   spellFx: () => ({ mods: { "OFF/": 2, "EVA/": 2 }, cancels: ["Accelerate"], note: "Offensive and Evasion halved" })
 });
+// Decelerate / Slow: when every Opponent in their Group is under one of them, a character moves freely while Threatened or
+// Surrounded (positions.js)
+function slowedFree(st) {
+  const g = groupOf(st);
+  const O = g ? g.members.map(tabOf).filter(t => t && t !== st && !isAlly(t, st)) : [];
+  return O.length > 0 && O.every(t => fxNamed(t, "Decelerate") || fxNamed(t, "Slow"));
+}
 REG("Dense Mix", {
   boostRules: { tripleMix: 1 },
   rules: { denseMix: 1 }

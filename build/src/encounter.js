@@ -980,7 +980,8 @@ function willingChance(A, p) {
   const r = A.cur.ejacRun && A.cur.ejacRun.part === p.using ? A.cur.ejacRun : { part: p.using, n: 0 };
   r.n++;
   A.cur.ejacRun = r;
-  const pct = Math.min(100, WILLING_PCT[Math.min(8, r.n - 1)] + (A.cur.ejacBoost | 0)),
+  // a failed Forced Direct raises the next Willing chance as well (Base Mechanics, Forced Direct: ejac.bonus)
+  const pct = Math.min(100, WILLING_PCT[Math.min(8, r.n - 1)] + (A.cur.ejacBoost | 0) + ((A.ejac && A.ejac.bonus) | 0)),
     hit = pct >= 100 || p.rawRoll > p.rawDice * (1 - pct / 100);
   if (!hit) return "";
   delete A.cur.ejacBoost; /* Handjob (Hypnotic Suggestion): one roll's chance 20 % higher */

@@ -2087,6 +2087,8 @@ REG("Unsullied Body", {
     return !!bOn(st, "Continence") && (!ingested || boosted(st, "Unsullied Body"));
   }
 });
+// Virgin Hope with Herbivore: only Violate Rolls can force an Ejaculation (actions-sens.js)
+const violateEjacOnly = st => hasName(st, "Virgin Hope") && hasName(st, "Herbivore");
 REG("Virgin Hope", {
   order: 10,
   orders: { rest: 10.05, corrWatch: 20, battleEnd: 20.5, "always.turnStart": 50.05 },
@@ -2105,14 +2107,16 @@ REG("Virgin Hope", {
   },
   always: {
     turnStart(st) {
+      if (st.cur.vhope && st.chars.some(x => BYKEY[x.key] && LOST.includes(BYKEY[x.key].n))) st.cur.vhope = 0; // a Virginity lost
       const vh = st.cur.vhope | 0;
       st.temps = st.temps.filter(e => e.name !== "Virgin Hope (Holy)");
       if (vh && boosted(st, "Virgin Hope"))
         addEffect(st, { name: "Virgin Hope (Holy)", src: "Holy", mods: { OFF: 4 * vh, REACT: 4 * vh } });
     }
   },
-  rest(st, o, kind) {
-    if (kind === "long" && st.cur.vhope) st.cur.vhope = 0;
+  // any Rest removes the Holy bonuses
+  rest(st) {
+    if (st.cur.vhope) st.cur.vhope = 0;
   },
   ability: {
     cost: { AP: 2 },

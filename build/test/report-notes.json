@@ -1779,6 +1779,26 @@
    "Stop",
    "1000 Mana per Activation; actions against the Caster fail; Iron Bell, Task and Command can't be used meanwhile.",
    "Holding back the Damage and Effects on a Stopped Character until Stop is released."
+  ],
+  [
+   "Singularity",
+   "A toggle that marks the Gravity Well's caster.",
+   "Delaying Chronokinesis and Spatiokinesis Spells by distance (Near 6, Far 4, Distant 2 turns)."
+  ],
+  [
+   "Reverse Shadow Puppetry",
+   "Frees the Caster's Bound parts when their Shadow is Near.",
+   "Paying the Shadow's AP and Mana, its Roll Strength, the Advanced Puppetry and Same Body Parts conditions."
+  ],
+  [
+   "Comakinetic Generation",
+   "The Main Hair can be switched freely.",
+   "Disabling the Hair Secondaries that need a longer Main Hair."
+  ],
+  [
+   "Idealized Form",
+   "Its Level 9 requirement stays met after the reset to Level 1.",
+   "Keeping the Level Up stats and Characteristic bonuses."
   ]
  ],
  "boosts": [

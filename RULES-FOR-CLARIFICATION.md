@@ -79,6 +79,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Silver Heart (Soul) | "Max Blessing Strength ÷ 5"; Sanitization table columns | Whose Max Blessing Strength (the highest Blessing they hold)? | The highest Strength among their Blessings; the table read as Minor 5 / 10 / 15 … Magnificent 25 / 50 / 75 (Single / AOE / Omni). |
 | Bodysack (Item) | "needs to make Simultaneous Successful Escape Rolls within the Same Turn. Upon being fully stuffed inside, this will increase to Four" | How many at half? | Two at half, four once stuffed in fully. |
 | Full Nelson / Mating Press (Physical) | "as long as they make at least One Successful Violate Roll per Turn" | When does it end? | When a whole turn of the held character passes with no Violate from the holder accepted. |
+| Sweet Suffocation (Body · claim check v5) | "the Opponent is forced to make a Non-Erotic Sensitivity Roll at the End of Their Every Turn" | Should the roll come at the end of the smothered Opponent's turn (as written), not the start? | Offered as a prompt at the start of their turn, with the penalty and the 3-turn Defeat counted there. |
 
 ## Settled (user rulings)
 

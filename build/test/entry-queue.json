@@ -985,241 +985,281 @@
    "e": "Black Box",
    "b": "Magic",
    "tier": 4,
-   "built": 6
+   "built": 6,
+   "done": "0.7.88.0"
   },
   {
    "e": "Virgin Hope",
    "b": "BCTrait",
    "tier": 4,
-   "built": 6
+   "built": 6,
+   "done": "0.7.88.0"
   },
   {
    "e": "Sweet Suffocation",
    "b": "Body",
    "tier": 4,
-   "built": 5
+   "built": 5,
+   "done": "0.7.88.0"
   },
   {
    "e": "Hidden Compartment",
    "b": "Body",
    "tier": 4,
-   "built": 5
+   "built": 5,
+   "done": "0.7.88.0"
   },
   {
    "e": "Ethereal",
    "b": "Magic",
    "tier": 4,
-   "built": 5
+   "built": 5,
+   "done": "0.7.88.0"
   },
   {
    "e": "Sonic Boom",
    "b": "Magic",
    "tier": 4,
-   "built": 5
+   "built": 5,
+   "done": "0.7.88.0"
   },
   {
    "e": "Overflowing Vitality",
    "b": "Magic",
    "tier": 4,
-   "built": 5
+   "built": 5,
+   "done": "0.7.88.0"
   },
   {
    "e": "Perverse Sacrifice",
    "b": "Body",
    "tier": 4,
-   "built": 4
+   "built": 4,
+   "done": "0.7.88.0"
   },
   {
    "e": "Talisman User",
    "b": "Soul",
    "tier": 4,
-   "built": 4
+   "built": 4,
+   "done": "0.7.88.0"
   },
   {
    "e": "Polarity Crash",
    "b": "Magic",
    "tier": 4,
-   "built": 4
+   "built": 4,
+   "done": "0.7.88.0"
   },
   {
    "e": "Portal Creation",
    "b": "Magic",
    "tier": 4,
-   "built": 4
+   "built": 4,
+   "done": "0.7.88.0"
   },
   {
    "e": "Weightless",
    "b": "Magic",
    "tier": 4,
-   "built": 4
+   "built": 4,
+   "done": "0.7.88.0"
   },
   {
    "e": "Singularity",
    "b": "Magic",
    "tier": 4,
-   "built": 4
+   "built": 4,
+   "done": "0.7.88.0"
   },
   {
    "e": "Invisibility",
    "b": "Magic",
    "tier": 4,
-   "built": 4
+   "built": 4,
+   "done": "0.7.88.0"
   },
   {
    "e": "Invigorate",
    "b": "Magic",
    "tier": 4,
-   "built": 4
+   "built": 4,
+   "done": "0.7.88.0"
   },
   {
    "e": "Disarming Smile",
    "b": "Body",
    "tier": 4,
-   "built": 3
+   "built": 3,
+   "done": "0.7.88.0"
   },
   {
    "e": "Super Soaker",
    "b": "Body",
    "tier": 4,
-   "built": 3
+   "built": 3,
+   "done": "0.7.88.0"
   },
   {
    "e": "Empty Cradle",
    "b": "Body",
    "tier": 4,
-   "built": 3
+   "built": 3,
+   "done": "0.7.88.0"
   },
   {
    "e": "Mana Void",
    "b": "Body",
    "tier": 4,
-   "built": 3
+   "built": 3,
+   "done": "0.7.88.0"
   },
   {
    "e": "Wordless Connection",
    "b": "Magic",
    "tier": 4,
-   "built": 3
+   "built": 3,
+   "done": "0.7.88.0"
   },
   {
    "e": "Hold",
    "b": "Magic",
    "tier": 4,
-   "built": 3
+   "built": 3,
+   "done": "0.7.88.0"
   },
   {
    "e": "Accelerate",
    "b": "Magic",
    "tier": 4,
-   "built": 3
+   "built": 3,
+   "done": "0.7.88.0"
   },
   {
    "e": "Haste",
    "b": "Magic",
    "tier": 4,
-   "built": 3
+   "built": 3,
+   "done": "0.7.88.0"
   },
   {
    "e": "Decelerate",
    "b": "Magic",
    "tier": 4,
-   "built": 3
+   "built": 3,
+   "done": "0.7.88.0"
   },
   {
    "e": "Slow",
    "b": "Magic",
    "tier": 4,
-   "built": 3
+   "built": 3,
+   "done": "0.7.88.0"
   },
   {
    "e": "Reverse Shadow Puppetry",
    "b": "Magic",
    "tier": 4,
-   "built": 3
+   "built": 3,
+   "done": "0.7.88.0"
   },
   {
    "e": "Meld",
    "b": "Magic",
    "tier": 4,
-   "built": 3
+   "built": 3,
+   "done": "0.7.88.0"
   },
   {
    "e": "Phantom Pain",
    "b": "Magic",
    "tier": 4,
-   "built": 3
+   "built": 3,
+   "done": "0.7.88.0"
   },
   {
    "e": "Eyes On Me",
    "b": "Magic",
    "tier": 4,
-   "built": 3
+   "built": 3,
+   "done": "0.7.88.0"
   },
   {
    "e": "Idealized Form",
    "b": "Magic",
    "tier": 4,
-   "built": 3
+   "built": 3,
+   "done": "0.7.88.0"
   },
   {
    "e": "Dribble",
    "b": "Magic",
    "tier": 4,
-   "built": 3
+   "built": 3,
+   "done": "0.7.88.0"
   },
   {
    "e": "Super Giant",
    "b": "Body",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.88.0"
   },
   {
    "e": "Comakinetic Generation",
    "b": "Body",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.88.0"
   },
   {
    "e": "Empty Cup",
    "b": "Body",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.88.0"
   },
   {
    "e": "Supercharged: Nipples",
    "b": "Body",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.88.0"
   },
   {
    "e": "Kegel Expert",
    "b": "Body",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.88.0"
   },
   {
    "e": "Squeeze",
    "b": "Body",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.88.0"
   },
   {
    "e": "Supercharged: Clit",
    "b": "Body",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.88.0"
   },
   {
    "e": "Power Inverter",
    "b": "Soul",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.88.0"
   },
   {
    "e": "Anti-Magic",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.88.0"
   },
   {
    "e": "Static Burst",

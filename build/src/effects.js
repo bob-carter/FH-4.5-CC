@@ -382,6 +382,11 @@ function hiddenFrom(t, v, flags) {
 }
 function fxDiceVs(key, dice) {
   if (!OFFR.includes(key)) return [dice, ""];
+  {
+    // a spell form that sound carries past sight (spellForm.seesAll: Sonic Boom)
+    const F = ST.roll.spForm && REGS[ST.roll.spForm];
+    if (F && F.spellForm && F.spellForm.seesAll) return [dice, ""];
+  }
   const T = rollTargets();
   if (T.length !== 1) return [dice, ""];
   const t = T[0];

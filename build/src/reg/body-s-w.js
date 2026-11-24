@@ -380,6 +380,7 @@ REG("Squeeze", {
     }
   },
   ability: {
+    cost: { AP: 1 },
     ok: () =>
       (ST.pen.Pussy | 0) > 0 && (ST.penBy || {}).Pussy && tabOf(ST.penBy.Pussy.by) ? "" : "Nothing is inside her Pussy",
     use: () => {

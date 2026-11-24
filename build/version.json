@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.87.0",
+  "version": "0.7.88.0",
   "changelog": [
+    {
+      "v": "0.7.88.0",
+      "date": "2026-11-24",
+      "notes": [
+        "Claim check v5: 40 entries tested; Portal Creation's 'too slow' check was commented out (a strong enough roll now lands); Slow now works (it had no record); Squeeze costs 1 AP; Weightless and Invisibility let them move freely while Threatened or Surrounded; Sonic Boom ignores Smoke Bomb, Stealth and Invisibility; Virgin Hope with Herbivore: only Violate Rolls force an Ejaculation; Decelerate / Slow on every opponent in a group frees the allies' movement",
+        "Claim check v5 sample fixes: Attack Order's Direct / Participate modes, same-target bonus and range; a failed Forced Direct also raises the Willing chance; Holy Virgin Hope's bonus ends on any Rest or a lost Virginity"
+      ]
+    },
     {
       "v": "0.7.87.0",
       "date": "2026-11-24",

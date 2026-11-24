@@ -213,7 +213,7 @@ function sensRollRaw(extra, label) {
       ]);
     if (/Convulsions|Contraction/.test(name)) effect += " (note for the opponent)";
   }
-  if (chart === "Cock" && !ignore) {
+  if (chart === "Cock" && !ignore && !(violateEjacOnly(ST) && ST.roll.src !== "Violate")) {
     if (ST.cur.pp >= 400 || zone === "CK")
       prompt_(
         "Ejaculation check",

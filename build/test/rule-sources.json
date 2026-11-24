@@ -17473,5 +17473,623 @@
    "b": "Curses",
    "q": "They have become the perfect Vessel capable of channeling the miraculous power of Blessings. The Blessing Strength for All Chaste Blessing both given and received can be raised above 100 to a Max of 200."
   }
+ ],
+ "cc5.blackBox": [
+  {
+   "b": "Magic",
+   "q": "Total sensory deprivation. Everybody is swallowed into a seemingly endless void, leaving them with only their thoughts to keep them company. Without any awareness of the world beyond themselves, this makes many Actions impossible. The following is Disabled:"
+  },
+  {
+   "b": "Magic",
+   "q": "Total sensory deprivation. Everybody is swallowed into a seemingly endless void, leaving them with only their thoughts to keep them company. Without any awareness of the world beyond themselves, this makes many Actions impossible. The following is Disabled: … - Changing Position."
+  },
+  {
+   "b": "Magic",
+   "q": "Total sensory deprivation. Everybody is swallowed into a seemingly endless void, leaving them with only their thoughts to keep them company. Without any awareness of the world beyond themselves, this makes many Actions impossible. The following is Disabled: … - Targeting Characters and Items."
+  },
+  {
+   "b": "Magic",
+   "q": "Total sensory deprivation. Everybody is swallowed into a seemingly endless void, leaving them with only their thoughts to keep them company. Without any awareness of the world beyond themselves, this makes many Actions impossible. The following is Disabled: … - Evasion"
+  },
+  {
+   "b": "Magic",
+   "q": "While the experience can be terrifying, it is still simply an illusion. Characters can regain their senses by making a Resistance Roll at the Beginning of Their Every Turn. Roll must be Equal or Higher than 70 to free themselves from the illusion."
+  },
+  {
+   "b": "Magic",
+   "q": "Each Failed Roll will earn them +10 Resistance for future Resistance Rolls against Black Box. This Bonus is Cumulative and lasts until the end of Battle."
+  }
+ ],
+ "cc5.virginHope": [
+  {
+   "b": "Curses",
+   "q": "Your purity empowers you, filling you with hope. It is Impossible to have their CM Increased as long as All Virginities they possess remain intact."
+  },
+  {
+   "b": "Curses",
+   "q": "Neutral Action | Cost: 2 AP | Requires Untouched Flower"
+  },
+  {
+   "b": "Curses",
+   "q": "Creation born from a Miracle. The Character can become Pregnant without needing to be inseminated."
+  },
+  {
+   "b": "Curses",
+   "q": "Passive | Requires Herbivore"
+  },
+  {
+   "b": "Curses",
+   "q": "Strong-willed. Only Violate Rolls can make them have a Forced Ejaculation."
+  }
+ ],
+ "cc5.sweetSuff": [
+  {
+   "b": "Body",
+   "q": "Requires Mana Jugs, Massive Mana Jugs, or Gargantuan Mana Jugs"
+  },
+  {
+   "b": "Body",
+   "q": "If Sweet Suffocation is still Active after 1 Turn, the Opponent will start receiving Penalties to All Offensive and Resistance Rolls. -10 per Turn Sweet Suffocation is Active. The Effect is Cumulative. Once freed, these Penalties will be removed at a rate of 10 per Turn."
+  },
+  {
+   "b": "Body",
+   "q": "If the Opponent Fails to Escape after 3 Turns have passed, they will fall unconscious and will be Defeated."
+  },
+  {
+   "b": "Body",
+   "q": "Ineffective against Undead, Avatar, and Metallic Frame Opponents."
+  }
+ ],
+ "cc5.hiddenComp": [
+  {
+   "b": "Body",
+   "q": "Requires Mana Jugs, Massive Mana Jugs, or Gargantuan Mana Jugs … Will be Dropped if Breast is Exposed while Item is Hidden. Cannot be used if Breast is Exposed."
+  },
+  {
+   "b": "Body",
+   "q": "Will be Dropped if Breast is Exposed while Item is Hidden. Cannot be used if Breast is Exposed."
+  }
+ ],
+ "cc5.ethereal": [
+  {
+   "b": "Magic",
+   "q": "Immensely strengthens the Effects of Feather Weight."
+  },
+  {
+   "b": "Magic",
+   "q": "The Evasion and Offensive Roll Bonus for Feather Weight is Quadrupled. However, in exchange:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Escape / Struggle Penalties from Feather Weight are Quadrupled."
+  },
+  {
+   "b": "Magic",
+   "q": "- Any Damage will Instantly Reduce HP of Body Part to Zero."
+  },
+  {
+   "b": "Magic",
+   "q": "- Weight Capacity is set to Zero."
+  }
+ ],
+ "cc5.sonicBoom": [
+  {
+   "b": "Magic",
+   "q": "- Shinobi No Jutsu: Smoke Bomb"
+  },
+  {
+   "b": "Magic",
+   "q": "- Bael: True Invisibility"
+  },
+  {
+   "b": "Magic",
+   "q": "- Stealth"
+  },
+  {
+   "b": "Magic",
+   "q": "- Stealth … - Invisibility"
+  },
+  {
+   "b": "Magic",
+   "q": "Elemental Magic cannot be applied to Sonic Boom."
+  }
+ ],
+ "cc5.overVitality": [
+  {
+   "b": "Magic",
+   "q": "So skilled that they can make anyone better than new. Character can Restore HP up to Double the Max HP of their Target when using Any of the Following:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Heal"
+  },
+  {
+   "b": "Magic",
+   "q": "- Heal … - Slow Heal"
+  },
+  {
+   "b": "Magic",
+   "q": "- Soothing Aura"
+  },
+  {
+   "b": "Magic",
+   "q": "- Harm (Undead Only)"
+  }
+ ],
+ "cc5.perverse": [
+  {
+   "b": "Body",
+   "q": "Cost: No Offensive, Evasion, Escape, or Struggle Rolls For At Least 1 Turn. Any Equipped Weapons Must be Dropped. | Requires Agreeable, Subservient, or Beta"
+  },
+  {
+   "b": "Body",
+   "q": "This is, of course, to ensure the Opponents playing with them believe they have truly given themselves to them. With their guard down, All Offensive and Evasion Rolls for All Opponents who are Targeting the Character are Halved (Rounded Down). This gives them the perfect opportunity to strike when they least suspect it."
+  },
+  {
+   "b": "Body",
+   "q": "All Damage and Grapple Rolls against their unaware Opponents are Doubled on the Turn they finally decide to Attack."
+  }
+ ],
+ "cc5.talisman": [
+  {
+   "b": "Soul",
+   "q": "There are Five Tiers of Talismans, each Tier corresponding with the Five Spell Tiers (Minor / Moderate / Major / Monumental / Magnificent). Regardless of which Tier for a Talisman is chosen, it will not Cost Mana. Talismans are, however, Destroyed upon use. The Amount of Talismans within Each Spell Tier they can use per Battle is limited."
+  },
+  {
+   "b": "Soul",
+   "q": "Talismans are considered Unique Held Items and are Feathery in Weight. All Talismans have 5 OD and are incredibly hard to Target, giving a -50 Offensive Penalty to Any Opponent who tries to Target one. Only Equipped Talismans can be Targeted."
+  }
+ ],
+ "cc5.polarityCrash": [
+  {
+   "b": "Magic",
+   "q": "Attracted Opponents will smash into each other, dealing Physical Direct Damage to the Main Body of both. The Amount of Damage is Determined by the Distance between the Two Opponents."
+  },
+  {
+   "b": "Magic",
+   "q": "Near | 2"
+  },
+  {
+   "b": "Magic",
+   "q": "Far | 5"
+  },
+  {
+   "b": "Magic",
+   "q": "Distant | 20"
+  }
+ ],
+ "cc5.portal": [
+  {
+   "b": "Magic",
+   "q": "A Special Barrier Spell that grants the Caster the power to rip holes in the space-time continuum. A Barrier Roll can be made to create a Portal that will transport any Action made by an Offensive Roll back at the Original Opponent who Targeted them or at a Different Opponent. Two Barrier Rolls are required; one for the Entrance Portal and one for the Exit Portal. Portals are manifested instantaneously, but it still requires the Character to react in time. They can still be Successfully Targeted if the Offensive Roll they are defending against is Equal or Greater than the Combined Number of the Two Portal Rolls."
+  },
+  {
+   "b": "Magic",
+   "q": "The Redirected Action can be avoided with a Reactionary Roll against their Original Roll or defended against."
+  }
+ ],
+ "cc5.weightless": [
+  {
+   "b": "Magic",
+   "q": "The Evasion and Offensive Roll Bonus for Feather Weight is Doubled. However, in exchange:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Escape / Struggle Penalties from Feather Weight are Doubled."
+  },
+  {
+   "b": "Magic",
+   "q": "- Weight Capacity is Quartered (Rounded Down)."
+  }
+ ],
+ "cc5.invisibility": [
+  {
+   "b": "Magic",
+   "q": "Allows a Character to become undetectable to the naked eye. All Opponents will be forced to roll with a 10 Sided Dice for Offensive Rolls against them and a 10 Sided Dice for Evasion, Shield, and Barrier Rolls against Physical Actions."
+  },
+  {
+   "b": "Magic",
+   "q": "Using an Offensive Roll or defending with a Shield / Mana Barrier will prematurely end this effect. Charge can be used without ending Invisibility."
+  },
+  {
+   "b": "Magic",
+   "q": "Using an Offensive Roll or defending with a Shield / Mana Barrier will prematurely end this effect. Charge can be used without ending Invisibility. … Can freely Change Position while Threatened or Surrounded."
+  }
+ ],
+ "cc5.invigorate": [
+  {
+   "b": "Magic",
+   "q": "Swell up with power! Base Physical Damage is Increased depending on the Spell Tier."
+  },
+  {
+   "b": "Magic",
+   "q": "Minor | x1.5 (Round Down)"
+  },
+  {
+   "b": "Magic",
+   "q": "Major | x2.5 (Round Down)"
+  },
+  {
+   "b": "Magic",
+   "q": "Magnificent | x3.5 (Round Down)"
+  }
+ ],
+ "cc5.disarming": [
+  {
+   "b": "Body",
+   "q": "Sometimes words can be more powerful than any Spell or Weapon. At the Start of Battle, the Character can try to convince their Opponent to not fight them. Success is Determined by a 100 Sided Dice. Their Roll must be Equal or Higher than the Combined Attack Roll of All their Opponents."
+  }
+ ],
+ "cc5.superSoaker": [
+  {
+   "b": "Body",
+   "q": "Requires Cute Button, Delicate Button, or Hidden Button … -X PP Lost and +X Resistance Equivalent to her Squirt Dice Roll. Resistance Bonus Lasts for 1 Turn."
+  },
+  {
+   "b": "Body",
+   "q": "When she squirts, she squirts hard. All Orgasms (Any Sensitivity Roll 56 or Higher) will cause her to Squirt and Roll A 100 Sided Dice. Number Determines How much Extra Mana Is Lost. In exchange, once she comes down from the intense pleasure, she will find that it is much easier to think."
+  },
+  {
+   "b": "Body",
+   "q": "-X PP Lost and +X Resistance Equivalent to her Squirt Dice Roll. Resistance Bonus Lasts for 1 Turn."
+  }
+ ],
+ "cc5.emptyCradle": [
+  {
+   "b": "Body",
+   "q": "Requires Unfruitful, Nearly Barren, or Desert"
+  },
+  {
+   "b": "Body",
+   "q": "Impregnation is outright impossible. No amount of Semen will ever make her belly swell."
+  },
+  {
+   "b": "Body",
+   "q": "Due to her infertility disrupting her Mana and its flow throughout her body, both Curse Resistance Bonus and Mana Recovery Penalty for her Main Womb Characteristic will be Doubled."
+  }
+ ],
+ "cc5.manaVoid": [
+  {
+   "b": "Body",
+   "q": "Requires Unfruitful, Nearly Barren, or Desert … Instead of generating Mana within her Womb, it draws it in from its surroundings, greedily absorbing everything it can. The Character is incapable of producing Mana themselves, resulting in their MR being permanently set to Zero and preventing her from selecting MR Bonuses during Level Up. In response to this defect, their body has adapted to absorbing Mana from any nearby living creatures. All Characters Near her will have their own MR Halved (Rounded Down) and used to supplement her own lacking reserves. How much Mana she recovers per Turn is Determined by the following Formula:"
+  },
+  {
+   "b": "Body",
+   "q": "Instead of generating Mana within her Womb, it draws it in from its surroundings, greedily absorbing everything it can. The Character is incapable of producing Mana themselves, resulting in their MR being permanently set to Zero and preventing her from selecting MR Bonuses during Level Up. In response to this defect, their body has adapted to absorbing Mana from any nearby living creatures. All Characters Near her will have their own MR Halved (Rounded Down) and used to supplement her own lacking reserves. How much Mana she recovers per Turn is Determined by the following Formula:"
+  },
+  {
+   "b": "Body",
+   "q": "Total MR Of All Near Characters ÷ 2 = Mana Gained Per Turn"
+  }
+ ],
+ "cc5.hold": [
+  {
+   "b": "Magic",
+   "q": "Using an invisible force, a Character can prevent an Opponent from moving, Disabling Evasion and their ability to Physical Change Positions. The Opponent can break free of their invisible bonds with an Successful Escape Roll against the Strength of Hold. Escape Roll must be Equal or Greater than Hold. Opponents can make an Escape Roll against Hold Once per Turn."
+  },
+  {
+   "b": "Magic",
+   "q": "How powerful Hold is is Determined by the Spell Tier it was Cast."
+  },
+  {
+   "b": "Magic",
+   "q": "If Any Opponent under the influence of Hold breaks free, this will Prematurely End the Spell."
+  }
+ ],
+ "cc5.speed": [
+  {
+   "b": "Magic",
+   "q": "Increases movement. With their inhuman speed, all Offensive and Evasion Rolls are Doubled."
+  },
+  {
+   "b": "Magic",
+   "q": "The effects of Accelerate can be neutralized with Decelerate. Haste and Slow can override Accelerate with their effects."
+  },
+  {
+   "b": "Magic",
+   "q": "The effects of Accelerate can be neutralized with Decelerate. Haste and Slow can override Accelerate with their effects. … Can freely Change Position while Threatened or Surrounded."
+  },
+  {
+   "b": "Magic",
+   "q": "Immensely increases movement to ridiculous speeds. With their superhuman speed, all Offensive and Evasion Rolls are Doubled. Additionally, their Current Amount of Available AP they can potentially use during their Turn is Doubled."
+  },
+  {
+   "b": "Magic",
+   "q": "The effects of Haste can be neutralized with Slow. Overrides Accelerate and Decelerate."
+  },
+  {
+   "b": "Magic",
+   "q": "The effects of Haste can be neutralized with Slow. Overrides Accelerate and Decelerate. … Can freely Change Position while Threatened or Surrounded."
+  },
+  {
+   "b": "Magic",
+   "q": "Decreases movement. With their speed slowed down, all Offensive and Evasion Rolls are Halved (Rounded Down)."
+  },
+  {
+   "b": "Magic",
+   "q": "The effects of Decelerate can be neutralized with Accelerate. Haste and Slow can override Decelerate with their effects."
+  },
+  {
+   "b": "Magic",
+   "q": "Can allow All Allies to freely Change Position while Threatened or Surrounded if All Opponents in Group are affected by Decelerate."
+  },
+  {
+   "b": "Magic",
+   "q": "Immensely decreases the movement of an Opponent to a crawl. With their lethargic movements, all Offensive and Evasion Rolls are Halved (Rounded Down). Additionally, the Number of Actions they can perform are Halved (Rounded Down)."
+  },
+  {
+   "b": "Magic",
+   "q": "The effects of Slow can be neutralized with Haste. Overrides Accelerate and Decelerate."
+  },
+  {
+   "b": "Magic",
+   "q": "Can allow All Allies to freely Change Position while Threatened or Surrounded if All Opponents in Group are affected by Slow."
+  }
+ ],
+ "cc5.reverseShadow": [
+  {
+   "b": "Magic",
+   "q": "The Caster can forcibly be made to mimic the Actions of their Shadow regardless of how impossible said Action is. This includes freeing Any Bound Body Parts and allowing them to perform Actions even if said Action is Disabled."
+  }
+ ],
+ "cc5.meld": [
+  {
+   "b": "Magic",
+   "q": "Their Shadow can join the Shadow of Another Character in an attempt to take it over. This will allow it to perform Reverse Shadow Puppetry on the Target, allowing it to either spend AP to waste the affected Character’s AP for the equivalent amount or force them to perform Actions against their will."
+  },
+  {
+   "b": "Magic",
+   "q": "Characters can make a Resistance Roll Once per Turn to keep their independence. A Resistance Roll of 50 or Higher will prevent the invading Shadow from influencing them. A Resistance Roll of 90 or Higher will Cancel Shadow Puppetry."
+  },
+  {
+   "b": "Magic",
+   "q": "Each Failed Roll will earn them +5 Resistance for future Resistance Rolls against Meld. This Bonus is Cumulative and lasts until the end of Battle."
+  }
+ ],
+ "cc5.phantom": [
+  {
+   "b": "Magic",
+   "q": "Trick the mind of an Opponent into believing that something has gone horribly wrong with their body. This is done by Targeting a Body Part with a Special 100 Sided Dice. Opponents can overcome the false pain assaulting them with a Resistance Roll."
+  },
+  {
+   "b": "Magic",
+   "q": "Opponents afflicted with Phantom Pain can make a Resistance Roll Once per Turn against the Original Strength of the Roll of the Spell to preemptively undo the magic. For Multiple Affected Body Parts, only One Resistance Roll is used to Challenge all of them."
+  },
+  {
+   "b": "Magic",
+   "q": "Each Failed Roll will earn them +5 Resistance for future Resistance Rolls against Phantom Pain. This Bonus is Cumulative and lasts until the end of Battle."
+  }
+ ],
+ "cc5.eyesOnMe": [
+  {
+   "b": "Magic",
+   "q": "An oddly compelling Spell that forces Opponents to only direct their attention at them. Any Opponent under the influence of this Magic will exclusively Target the Caster. The Opponent can prevent the Spell from influencing them with a Successful Resistance Roll against the Strength of Eyes On Me. Resistance Roll must be Equal or Greater than Eyes On Me. Opponents can make a Resistance Roll against Eyes On Me Once per Turn."
+  },
+  {
+   "b": "Magic",
+   "q": "How powerful Eyes On Me is is Determined by the Spell Tier it was Cast combined with Any Attack or Lewd Modifiers they have. Only One Roll Modifier can be chosen."
+  },
+  {
+   "b": "Magic",
+   "q": "If One Opponent under the influence of an AOE or Omni Eyes On Me breaks free, this will prematurely end the Spell."
+  }
+ ],
+ "cc5.dribble": [
+  {
+   "b": "Magic",
+   "q": "The most basic of Lactokinesis Spells. It forces the Target to Lactate."
+  },
+  {
+   "b": "Magic",
+   "q": "Dribble can be Cast on an already Lactating Character. This will Double the Amount of Milk Jugs and Mana Loss caused by Lactation. This cannot be Stacked."
+  },
+  {
+   "b": "Magic",
+   "q": "Alternatively, it can Remove the Effects of Lactation. With the exception of Lactation caused by Dribble, this is Temporary until the End of Battle. Lactation caused by Dribble will Automatically be Removed if either the Character is Defeated or the Battle Ends."
+  }
+ ],
+ "cc5.superGiant": [
+  {
+   "b": "Body",
+   "q": "Requires Giant Or Be Under The Influence Of Magnificent Embiggen."
+  },
+  {
+   "b": "Body",
+   "q": "The Character is big enough to hold others in their palm. Their extremely large size greatly changes how they interact with the world."
+  }
+ ],
+ "cc5.comakinetic": [
+  {
+   "b": "Body",
+   "q": "They have complete control of their Hair Length, allowing them to shorten and lengthen it as much as they please. Main Hair can be freely changed at any time. If the Mana within their Hair is more than the Max it can hold when shortened, it will either be returned to their MM or lost in the event their MM is full."
+  }
+ ],
+ "cc5.emptyCup": [
+  {
+   "b": "Body",
+   "q": "Opponents attempting to grope her Breasts with Lewd Rolls will find it frustratingly hard to grab a handful. Bonus to Evasion against All Lewd Rolls Targeting her Breast in exchange for a Penalty to her self-esteem and Resistance."
+  }
+ ],
+ "cc5.supercharged": [
+  {
+   "b": "Body",
+   "q": "Requires Suckable Gumballs, Protruding Gumballs, or Massive Gumballs"
+  },
+  {
+   "b": "Body",
+   "q": "The size of her Nipples allows them to channel dangerous amounts of Mana. Both MR and Nipple Sensitivity gained from the Main Nipple Characteristic is Tripled. Her Nipples are so engorged and sensitive that wearing anything over them causes her intense pleasure. Every time she Changes Position or makes a Physical Attack while wearing anything that Covers her Nipples, she will be forced to make a Nipple Sensitivity Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Requires Needy Bud, Swollen, or Clitoromegaly"
+  },
+  {
+   "b": "Body",
+   "q": "The size of her Clit allows it to channel dangerous amounts of Mana. Both MR and Clit Sensitivity gained from the Main Clit Characteristic is Tripled. Her Clit is so engorged and sensitive that wearing anything below causes her intense pleasure. Everytime she Changes Position or makes an Attack with Battle Dancer while wearing anything that Covers her Clit, she will be forced to make a Clit Sensitivity Roll."
+  }
+ ],
+ "cc5.kegel": [
+  {
+   "b": "Body",
+   "q": "Whenever she Challenges a Violate Roll against her Pussy, she can use her extraordinary powerful Pussy muscles to deal Base Physical Damage upon a Successful Roll. The Opponent will receive Damage to either their Main Body (Cock), Arm, Tail, or Tentacle depending on what Body Part was used to Penetrate her."
+  }
+ ],
+ "cc5.squeeze": [
+  {
+   "b": "Body",
+   "q": "Cost: 1 AP | Requires Simply Tight, Extra Tight Pussy, or Vice Grip"
+  },
+  {
+   "b": "Body",
+   "q": "Don’t you dare cum without her permission. She can Delay the Ejaculation of her Opponent while they are inside her Pussy using her powerful muscles."
+  }
+ ],
+ "cc5.powerInverter": [
+  {
+   "b": "Soul",
+   "q": "Requires Contrarian."
+  },
+  {
+   "b": "Soul",
+   "q": "Contrary to their peers, their strength grows while others weaken in the same circumstances. The Dice for Attack, Grapple, Evasion, Escape, and Struggle is inverted depending on either their Pleasure or a chosen Powered Characteristic."
+  }
+ ],
+ "cc5.antiMagic": [
+  {
+   "b": "Magic",
+   "q": "- Unseen Hand (Attacks Only)"
+  },
+  {
+   "b": "Magic",
+   "q": "- Unseen Hand (Attacks Only) … - Anima"
+  }
+ ],
+ "bulk.spellTiers": [
+  {
+   "b": "Soul",
+   "q": "Spell Damage is Determined by the Spell Tier a Combat Spell is Cast on."
+  },
+  {
+   "b": "Soul",
+   "q": "Minor | 4"
+  },
+  {
+   "b": "Soul",
+   "q": "Moderate | 8"
+  },
+  {
+   "b": "Soul",
+   "q": "Major | 16"
+  },
+  {
+   "b": "Soul",
+   "q": "Monumental | 32"
+  },
+  {
+   "b": "Soul",
+   "q": "Magnificent | 64"
+  },
+  {
+   "b": "Soul",
+   "q": "Minor | -2 | -10 | +1"
+  },
+  {
+   "b": "Soul",
+   "q": "Moderate | -4 | -20 | +2"
+  },
+  {
+   "b": "Soul",
+   "q": "Major | -6 | -30 | +3"
+  },
+  {
+   "b": "Soul",
+   "q": "Monumental | -8 | -40 | +4"
+  },
+  {
+   "b": "Soul",
+   "q": "Only One Penalty is needed to unlock a Spell Tier. Each Spell Tier unlocked will give a Bonus to MM."
+  },
+  {
+   "b": "Soul",
+   "q": "Minor | 50"
+  },
+  {
+   "b": "Soul",
+   "q": "Moderate | 100"
+  },
+  {
+   "b": "Soul",
+   "q": "Major | 150"
+  },
+  {
+   "b": "Soul",
+   "q": "Monumental | 200"
+  },
+  {
+   "b": "Soul",
+   "q": "Magnificent | 250"
+  }
+ ],
+ "s5.attackOrder": [
+  {
+   "b": "Body",
+   "q": "Using their authority and charisma, a Character can command and organize Allies into coordinated effective Rolls or Maneuvers against Opponents. By working together, All Rolls are given Bonuses depending on a number of different factors:"
+  },
+  {
+   "b": "Body",
+   "q": "Number of Participants in Total | +2 Added Per Participant"
+  },
+  {
+   "b": "Body",
+   "q": "Number of Participants Targeting the Same Opponent | +2 Added Per Participant"
+  },
+  {
+   "b": "Body",
+   "q": "Character with Attack Order Participating | +6"
+  },
+  {
+   "b": "Body",
+   "q": "There are Two Ways to use Attack Order:"
+  },
+  {
+   "b": "Body",
+   "q": "Direct | 0 AP | All Participating Characters gain Roll Bonuses for 1 Roll. Character who initiated Attack Order is not included."
+  },
+  {
+   "b": "Body",
+   "q": "Participate | 1 AP | All Participating Characters gain Double Roll Bonuses for 1 Roll. Character who initiated Attack Order is included."
+  },
+  {
+   "b": "Body",
+   "q": "- There are Four Characters. Character A Directs Character B, C, and D to make an Attack against Opponent A. None of the Characters Attacking are within a Group. Character B, C, and D each make a Roll of 10, 30, and 5 respectively. They receive the following Bonuses for their Rolls:"
+  },
+  {
+   "b": "Body",
+   "q": "Number of Participants in Total | 3 | +6"
+  },
+  {
+   "b": "Body",
+   "q": "Enemy with Attack Order Participating | No | +0"
+  },
+  {
+   "b": "Body",
+   "q": "Character B, C, and D are all given +12 to their Roll, making the total of each Roll 22, 42, and 17 respectively."
+  },
+  {
+   "b": "Body",
+   "q": "Can Target Near, Far, & Distant Allies. Cannot be used if their Mouth is being Penetrated. Can only be done Once per Turn."
+  }
+ ],
+ "s5.forcedDirect": [
+  {
+   "b": "Base",
+   "q": "Any Sensitivity Roll Result of 51 Or Above that Targets their Cock or Tentacle with a Lewd or Violate Roll. If they Fail to Ejaculate, their Ejaculation Chance is Increased on the next attempt for both Forced Direct and Willing. No Mana Loss if Character does not Ejaculate or has a Willing Ejaculation."
+  }
+ ],
+ "s5.virginHopeHoly": [
+  {
+   "b": "Soul",
+   "q": "Virgin Hope | +4 To All Offensive and Reactionary (Except Sensitivity) Roll for Every Battle they finish with All Virginities Intact. Bonuses are Removed upon either losing a Virginity or Resting."
+  }
  ]
 }

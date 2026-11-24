@@ -318,6 +318,7 @@ async function moveTo(st, tg, to) {
   let fm = regRule(st, "freeMove");
   if (typeof fm === "function") fm = fm(st);
   if (!fm && fxFlag(st, "freeMove")) fm = 1;
+  if (!fm && typeof slowedFree === "function" && slowedFree(st)) fm = 1; // Decelerate / Slow on every Opponent in the Group
   const free =
     fm &&
     !(

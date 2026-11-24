@@ -335,10 +335,12 @@ const SILENCE_LIST = [
   "Triggered"
 ];
 const SILENCE_OWN = ["Incantation", "Iron Bell", "Purson: Enochian", "Ronove: Dictate", "Bell Collar"];
-const silenceBlock = (st, n) =>
-  fxFlag(st, "silenced") && (SILENCE_LIST.includes(n) || SILENCE_OWN.includes(n))
-    ? n + " can't be used under Silence"
-    : "";
+// (a Voice ability in a Magical Bond goes mind to mind: Wordless Connection ignores Silence)
+const silenceBlock = (st, n) => {
+  if (!fxFlag(st, "silenced") || !(SILENCE_LIST.includes(n) || SILENCE_OWN.includes(n))) return "";
+  if (typeof telepathic === "function" && telepathic(st) && metaKind(E.find(e => e.n === n)) === "Voice") return "";
+  return n + " can't be used under Silence";
+};
 const metaKind = e => (((e && e.meta) || "").match(/Metaphysical: (Mind|Voice|Soul)/) || [])[1] || "";
 function metaBlock(st, e) {
   const sb = e && silenceBlock(st, e.n);

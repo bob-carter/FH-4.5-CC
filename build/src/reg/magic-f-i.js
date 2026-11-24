@@ -1227,7 +1227,7 @@ REG("Invigorate", {
 });
 REG("Invisibility", {
   spellFx: () => ({
-    flags: { invisible: 1, endOnAttack: 1 },
+    flags: { invisible: 1, endOnAttack: 1, freeMove: 1 }, // freely Changes Position while Threatened or Surrounded
     note: "Opponents roll d10 to attack them and d10 to defend against their Physical actions; ends when they attack or use Shield / Barrier"
   })
 });

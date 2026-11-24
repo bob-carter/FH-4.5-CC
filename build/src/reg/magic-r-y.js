@@ -596,6 +596,15 @@ REG("Silence", {
     note: "Can't use, and isn't affected by, the sound abilities Silence lists"
   })
 });
+// Slow: Offensive and Evasion halved, the Number of Actions (AP) halved (Rounded Down); Haste neutralizes it, it overrides
+// Accelerate and Decelerate
+REG("Slow", {
+  spellFx: () => ({
+    mods: { "OFF/": 2, "EVA/": 2, "AP/": 2 },
+    cancels: ["Accelerate", "Decelerate", "Haste"],
+    note: "Offensive and Evasion halved; Actions (AP) halved"
+  })
+});
 REG("Singularity", {
   ability: {
     cost: { AP: 1 },
@@ -715,11 +724,12 @@ REG("Defense Shatter", {
   }
 });
 REG("Sonic Boom", {
-  // a Polemokinesis Combat Spell cast as Sonic Boom: d200 Attack (Smoke / unseen dice still change it), no dice modifiers, no Elemental Magic
+  // a Polemokinesis Combat Spell cast as Sonic Boom: d200 Attack, no dice modifiers, no Elemental Magic; Smoke and unseen targets don't change it
   spellForm: {
     dice: 200,
     noMods: 1,
     noImbue: 1,
+    seesAll: 1, // unaffected by Smoke Bomb, True Invisibility, Stealth and Invisibility (fxDiceVs)
     dmgX: st => (hasName(st, "Amplify") ? 2 : 1),
     info: () => ({ sonic: 1, shatter: hasName(ST, "Defense Shatter") })
   }
@@ -1406,7 +1416,7 @@ REG("Weightless", {
   // Feather Weight's ±25 doubled (+25 / −25 on top)
   spellFx: () => ({
     mods: { EVA: 25, ATT: 25, LEW: 25, ESC: -25, STR: -25, "WC/": 4 },
-    flags: { dmgTakenX: 4, dmgTakenOnly: 1 },
+    flags: { dmgTakenX: 4, dmgTakenOnly: 1, freeMove: 1 }, // freely Changes Position while Threatened or Surrounded
     note: "Feather Weight bonuses ×2 (Evasion / Attack / Lewd +50), Escape / Struggle penalties ×2 (−50), damage taken ×4, WC ÷4"
   })
 });
