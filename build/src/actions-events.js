@@ -1916,7 +1916,14 @@ function clothEnforce(i, why) {
     }
   }
   const k = clothConflict(c, ST.clothes);
-  if (!k) return;
+  if (!k) {
+    const u = why === "wear" ? clothUnder(c, ST.clothes) : null;
+    if (u) {
+      c.eq = false;
+      note("Can't wear " + c.name + " under " + u.other.name + " (" + u.parts.join(", ") + "): take it off first.");
+    }
+    return;
+  }
   c.eq = false;
   const slot = clothSlotName(c, k.parts);
   note(

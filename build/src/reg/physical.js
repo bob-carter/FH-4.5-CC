@@ -487,13 +487,19 @@ REG("Cleave", {
     }
   },
   prompts: {
+    // one Head Severed (0 HP) each time; Defeated once every Head is Severed (Multi-Headed: not before)
     cleaveYes() {
-      const heads = C.parts.filter(p => /Head/.test(p.n));
-      heads.forEach(p => (ST.hp[p.n] = 0));
-      if (heads.length <= 1) {
+      const heads = C.parts.filter(p => /Head/.test(p.n)).map(p => p.n);
+      const done = (ST.cur.cleaved = (ST.cur.cleaved || []).filter(n => heads.includes(n) && C.hpOf(n) <= 0)); // a Head that has HP again is back
+      const h = heads.find(n => !done.includes(n));
+      if (h) {
+        done.push(h);
+        ST.hp[h] = 0;
+      }
+      if (heads.every(n => done.includes(n))) {
         ST.hp["Main Body"] = 0;
-        log("Cleave", "Head Severed: Defeated");
-      } else log("Cleave", "One Head Severed");
+        log("Cleave", "Head Severed: Defeated" + (heads.length > 1 ? " (every Head Severed)" : ""));
+      } else log("Cleave", h + " Severed: " + (heads.length - done.length) + " Head(s) left");
     }
   }
 });
@@ -508,6 +514,11 @@ REG("Clit Play", {
 REG("Code Swap", {
   ability: {
     ok: () => (inBattle() && !hasName(ST, "Technokinesis") ? "Only on a Rest" : ""),
+    // Technokinesis: the Spell Version (Monumental, Single-Target) can be Cast at Any Time
+    cost: () =>
+      inBattle() && hasName(ST, "Technokinesis")
+        ? { MM: manaAdj(pkCost("Monumental", "Single", "Normal", 0), true) }
+        : {},
     // Dedicated Warrior (~Tech Savvy~): Can Swap out Two Traits
     use: () =>
       "Swap " +

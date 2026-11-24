@@ -752,8 +752,13 @@ REG("Kiss Addiction", {
 });
 REG("Knotty Tentacle", {
   order: 5,
+  // an Ejaculation frees the Knot for the rest of that turn; still inside, it is renewed on their next turn
+  ejac(st) {
+    st.cur.knotFree = st.cur.turn;
+  },
   releaseBlockBy(A, o, t, hole) {
     const s = (t.pen || {})[hole] | 0;
+    if (A.cur.knotFree != null && A.cur.knotFree === A.cur.turn) return;
     if (
       s >= (boosted(A, "Knotty Tentacle") ? 3 : 4) &&
       tentWith(A, "Knotty Tentacle", ((t.penBy || {})[hole] || {}).with)

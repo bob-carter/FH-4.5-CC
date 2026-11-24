@@ -299,6 +299,20 @@ function clothConflict(c, list) {
   }
   return null;
 }
+// Base Mechanics, Body Adornments: a piece can't be put on under an equipped Overwear / Outerwear piece covering the same body
+// part (take that one off first); putting one on over it is fine. Armor is left out. Returns {other, parts} or null
+const CLOTH_UNDER = { Overwear: 1, Outerwear: 2, Underwear: 3 };
+function clothUnder(c, list) {
+  if (!c || c.eq === false || !CLOTH_UNDER[c.layer]) return null;
+  const mine = Object.keys(c.parts || {});
+  for (const d of list) {
+    if (d === c || d.eq === false || !CLOTH_UNDER[d.layer] || CLOTH_UNDER[d.layer] >= CLOTH_UNDER[c.layer]) continue;
+    if (clothShare(c, d)) continue;
+    const both = mine.filter(p => d.parts && d.parts[p]);
+    if (both.length) return { other: d, parts: both };
+  }
+  return null;
+}
 // (its modifications stay on the first piece only: copying them would double their bonuses and point cost)
 function armorSplit(st) {
   if (

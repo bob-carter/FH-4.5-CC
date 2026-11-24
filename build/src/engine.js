@@ -1541,8 +1541,8 @@ function compute(st) {
       add(r, -2 * over, "Encumbered (" + weight + "/" + S1.WC + " WC)")
     );
   }
-  // zero HP consequences
-  if (parts.find(p => p.n === "Head") && hpOf("Head") <= 0)
+  // zero HP consequences (Multi-Headed: its −10 per Head replaces the −20, the main Head included; user ruling 2026-11-24)
+  if (!regRule(st, "multiHeaded") && parts.find(p => p.n === "Head") && hpOf("Head") <= 0)
     ["ATT", "GRA", "LEW", "CUR", "VIO", "EVA", "ESC", "STR", "RES"].forEach(r => add(r, -20, "Head at 0 HP"));
   const legs0 = legs.filter(p => hpOf(p.n) <= 0).length;
   if (legs0) {

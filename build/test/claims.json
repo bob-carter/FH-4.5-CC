@@ -43954,16 +43954,16 @@
    "where": "entry Scavenger (its data / registry record)"
   },
   "Physical|Something Edible|This Dubious Consumable might be safe to eat. Stuff your Mouth for 1 AP. Opponents can be force fed ": {
-   "s": "built",
-   "where": "entry Scavenger (its data / registry record)"
+   "s": "gap",
+   "why": "Scavenger: main effect missing: the Dubious Consumable is handed out as a Something of Note whose label records the d60 effect, its sign, the d5 multiplier and the d5 turns (scavenge, more.js); eating it (1 AP, force-feeding with a Violate Roll), applying the effect and using it up are left to the player (claim check v3 sample, 2026-11-24)"
   },
   "Physical|Something Edible|Roll a 60 Sided Dice to Determine its Effect and a 2 Sided Dice to see if it gives a Positive or Neg": {
    "s": "built",
    "where": "entry Scavenger (its data / registry record)"
   },
   "Physical|Something Edible|Next use a 5 Sided Dice to Determine the Turn Duration of said Effect. Once used, the Dubious Consum": {
-   "s": "built",
-   "where": "entry Scavenger (its data / registry record)"
+   "s": "gap",
+   "why": "Scavenger: main effect missing: the Dubious Consumable is handed out as a Something of Note whose label records the d60 effect, its sign, the d5 multiplier and the d5 turns (scavenge, more.js); eating it (1 AP, force-feeding with a Violate Roll), applying the effect and using it up are left to the player (claim check v3 sample, 2026-11-24)"
   },
   "Physical|Full Effect Table|HP Restore or Reduce (Rounded Down) 20% of Max Total HP of Character. Mana Restore or Reduce (Rounde": {
    "s": "built",

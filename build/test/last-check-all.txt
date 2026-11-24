@@ -1,12 +1,13 @@
-Full check: current v0.7.85.0 against HEAD (d3bcccc)
-Goldens: 2431 / 2441 match; 10 differ: Body:No Bindings Necessary|H (setup: state), Body:No Bindings Necessary|E (setup: state), Magic:Item Shift|H (entry action: state/log), Magic:Item Shift|E (entry action: state/log), Magic:Material Alteration|H (entry action: state/log), Magic:Material Alteration|E (entry action: state/log), Magic:Forge|H (entry action: state/log), Magic:Forge|E (entry action: state/log), Magic:Enhancement|H (entry action: state/log), Magic:Enhancement|E (entry action: state/log)
-Interactions: 26 / 26 match
-Tables: 4 differences (469 entries)
-  ABIL Explosive Cook: differs
-  SR Sneak Peek Distraction: differs
-  TRAIT_BOOSTS : key order differs
-  TRAIT_BOOSTS Tainted: added
-Rules: 666 / 667 pass
-  cc1.sneakPeek: expected [1,1,0,0], got [1,1,0,1]
+Full check: current v0.7.86.0 against HEAD (d1c4881)
+Goldens: 2433 / 2441 match; 8 differ: Body:Exotic Meat|H (forced orgasm & ejaculation: state), Body:Exotic Meat|E (forced orgasm & ejaculation: state), Body:Amorphous Blob|H (setup: state), Body:Amorphous Blob|E (setup: state), Body:Knotty Tentacle|H (forced orgasm & ejaculation: state), Body:Knotty Tentacle|E (forced orgasm & ejaculation: state), Blessing:Figuration|H (setup: state), Blessing:Figuration|E (setup: state)
+Interactions: 22 / 26 match
+  blessing buttons: triggers state, egg state, curse rows state, pmc allow state, birth state, rows after state, nuke state
+  boosts: rolls state, chained and moved state, turns state, battle end state
+  body rules: bound log, rolls state log, turn state log
+  incoming rules: tentacle rolls state log, accept rules state log, defences state log, restraint state
+Tables: 2 differences (470 entries)
+  ABIL Code Swap: differs
+  CURSE Futafication: differs
+Rules: 708 / 708 pass
 Files: 71 / 71 pass
-FAILED in 196 s
+FAILED in 178 s

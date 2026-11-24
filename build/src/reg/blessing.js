@@ -46,7 +46,7 @@ REG("Bountiful", {
       ST.items.splice(j, 1);
       const n = ST.status.length;
       ST.status = ST.status.filter(s => ["Pregnant", "Lactating"].includes(s.name));
-      ST.temps = ST.temps.filter(t => !NEG_TEMP(t));
+      ST.temps = ST.temps.filter(t => !NEG_TEMP(t) && !(t.flags && t.flags.toxin)); // Temporary Roll Penalties and Toxicology
       let x = "";
       if (hasName(ST, "Panacea")) {
         C.parts.forEach(p => (ST.hp[p.n] = C.maxOf(p.n)));
@@ -186,6 +186,43 @@ REG("Galvanize", {
     (o.c = o.c || {})["Near Allies"] = v > 0;
   }
 });
+// Figuration (300 PP or lower): no Pussy or Cock (Genitals "None": nothing to Target, no Pussy / Cock Sensitivity), every Pussy,
+// Clit, Womb, Cock and Balls Characteristic switched off (figOff) and none can be added (their lock reads the Genitals); back
+// as they were once it ends
+const FIG_GROUPS = ["Pussy", "Clit", "Womb", "Cock", "Balls"];
+const figOn = st => !!bOn(st, "Figuration") && (st.cur.pp | 0) <= 300;
+REG("Figuration", {
+  order: 10,
+  always: {
+    sync(st) {
+      const o = (st.bc || []).find(x => BYKEY[x.key] && BYKEY[x.key].n === "Figuration");
+      const S = o ? bcS(o) : {};
+      if (!o && !st.chars.some(x => x.figOff)) return;
+      if (figOn(st)) {
+        st.chars.forEach(x => {
+          const e = BYKEY[x.key];
+          if (e && e.b === "Body" && FIG_GROUPS.includes(e.g) && x.on !== false) {
+            x.on = false;
+            x.figOff = 1;
+          }
+        });
+        if (st.id.genitals !== "None") {
+          S.gen = st.id.genitals;
+          st.id.genitals = "None";
+        }
+      } else {
+        if (S.gen) st.id.genitals = S.gen;
+        delete S.gen;
+        st.chars.forEach(x => {
+          if (x.figOff) {
+            x.on = true;
+            delete x.figOff;
+          }
+        });
+      }
+    }
+  }
+});
 REG("Gleam", {
   order: 10,
   orders: { turnStart: 10.06 },
@@ -321,7 +358,7 @@ REG("Rite", {
   turnStart(st, o, notes) {
     if (!st.cur.riteOn || fxNamed(st, "Rite")) return;
     delete st.cur.riteOn;
-    const c = computeFor(st);
+    const c = st === ST ? (C = compute(st)) : computeFor(st); // fresh: the doubled maximums are gone
     let lost = 0;
     c.parts.forEach(p => {
       const mx = c.maxOf(p.n),
@@ -344,6 +381,7 @@ REG("Rite", {
         unique: 1,
         turns: 10,
         mods: { "HP*": 2, "MM*": 2 },
+        flags: { hpX2: 1 }, // the HP stat and every body part's Max HP doubled (as Baleful Transformation)
         note: "Max HP and MM doubled for 10 turns (no HP / Mana recovered from this Rest)"
       });
       log("Rite", "Max HP and MM doubled for 10 turns");

@@ -1412,7 +1412,45 @@ REG("Mating Bond", {
     }
   }
 });
+// Milk Drink: t Nurses from ST (Lactating): ST makes a Nipple Sensitivity Roll at −10; t gains MJ × its Sexual Damage in HP and Mana
+// and +10 to Offensive / Reactionary Rolls for 3 turns (not stacked)
+function milkNurse(t) {
+  const s = sensAs(ST, "N", -10, "Milk Drink");
+  const dmg = (ST.roll.lastS && ST.roll.lastS.dmg) | 0;
+  const g = Math.max(1, trkGet(ST, "mj")) * Math.max(1, dmg);
+  const tC = computeFor(t);
+  t.hp["Main Body"] = Math.min(tC.maxOf("Main Body"), tC.hpOf("Main Body") + fl(g * blessedF(t, "Loved Existence")));
+  t.cur.mm += g;
+  addEffect(t, { name: "Milk Drink", src: tabName(ST), unique: 1, turns: 3, mods: { OFF: 10, REACT: 10 } });
+  let x = "";
+  if (boosted(ST, "Milk Drink")) {
+    const k = fl(g / 80);
+    const gone = t.status.slice(0, k).map(z => z.name);
+    t.status = t.status.slice(k);
+    if (gone.length) x = " · removed " + gone.join(", ");
+  }
+  return (
+    s +
+    " · " +
+    tabName(t) +
+    " +" +
+    g +
+    " HP and Mana, +10 rolls for 3 turns" +
+    x +
+    soter(ST, "Nursed " + tabName(t)) +
+    tribute(t, ST) +
+    allMotherDrink(ST, t)
+  );
+}
 REG("Milk Drink", {
+  order: 20,
+  // Beware: an opponent who lands an Oral Lewd Roll on their Nipples Nurses from them as well
+  struck(st, o, A, p) {
+    if (!A || A === st || isAlly(A, st) || p.type !== "LEW" || p.zone !== "N" || !/Mouth|Oral/.test(p.using || ""))
+      return;
+    if (!st.status.some(s => s.name === "Lactating")) return;
+    return " · Milk Drink: " + milkNurse(A);
+  },
   ability: {
     cost: { AP: 1 },
     ok: () => (ST.status.some(s => s.name === "Lactating") ? "" : "Not Lactating"),
@@ -1424,35 +1462,7 @@ REG("Milk Drink", {
     use: i => {
       const t = tabOf(i.t);
       if (!t) return false;
-      const s = sensAs(ST, "N", -10, "Milk Drink");
-      const dmg = (ST.roll.lastS && ST.roll.lastS.dmg) | 0;
-      const g = Math.max(1, trkGet(ST, "mj")) * Math.max(1, dmg);
-      const tC = computeFor(t);
-      t.hp["Main Body"] = Math.min(
-        tC.maxOf("Main Body"),
-        tC.hpOf("Main Body") + fl(g * blessedF(t, "Loved Existence"))
-      );
-      t.cur.mm += g;
-      addEffect(t, { name: "Milk Drink", src: tabName(ST), unique: 1, turns: 3, mods: { OFF: 10, REACT: 10 } });
-      let x = "";
-      if (boosted(ST, "Milk Drink")) {
-        const k = fl(g / 80);
-        const gone = t.status.slice(0, k).map(z => z.name);
-        t.status = t.status.slice(k);
-        if (gone.length) x = " · removed " + gone.join(", ");
-      }
-      return (
-        s +
-        " · " +
-        tabName(t) +
-        " +" +
-        g +
-        " HP and Mana, +10 rolls for 3 turns" +
-        x +
-        soter(ST, "Nursed " + tabName(t)) +
-        tribute(t, ST) +
-        allMotherDrink(ST, t)
-      );
+      return milkNurse(t);
     }
   }
 });

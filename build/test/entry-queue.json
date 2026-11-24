@@ -425,241 +425,281 @@
    "e": "Mindless Fulfillment: Piledrive",
    "b": "Body",
    "tier": 3,
-   "built": 2
+   "built": 2,
+   "done": "0.7.86.0"
   },
   {
    "e": "Hold It In",
    "b": "Body",
    "tier": 3,
-   "built": 2
+   "built": 2,
+   "done": "0.7.86.0"
   },
   {
    "e": "Shiny Scales",
    "b": "Body",
    "tier": 3,
-   "built": 2
+   "built": 2,
+   "done": "0.7.86.0"
   },
   {
    "e": "Plushy Plumage",
    "b": "Body",
    "tier": 3,
-   "built": 2
+   "built": 2,
+   "done": "0.7.86.0"
   },
   {
    "e": "Slippery Slime",
    "b": "Body",
    "tier": 3,
-   "built": 2
+   "built": 2,
+   "done": "0.7.86.0"
   },
   {
    "e": "Exotic Meat",
    "b": "Body",
    "tier": 3,
-   "built": 2
+   "built": 2,
+   "done": "0.7.86.0"
   },
   {
    "e": "Bloom Tentacle",
    "b": "Body",
    "tier": 3,
-   "built": 2
+   "built": 2,
+   "done": "0.7.86.0"
   },
   {
    "e": "Utility Mage",
    "b": "Soul",
    "tier": 3,
-   "built": 2
+   "built": 2,
+   "done": "0.7.86.0"
   },
   {
    "e": "Sharpshooter",
    "b": "Soul",
    "tier": 3,
-   "built": 2
+   "built": 2,
+   "done": "0.7.86.0"
   },
   {
    "e": "Cleave",
    "b": "Physical",
    "tier": 3,
-   "built": 2
+   "built": 2,
+   "done": "0.7.86.0"
   },
   {
    "e": "Code Swap",
    "b": "Physical",
    "tier": 3,
-   "built": 2
+   "built": 2,
+   "done": "0.7.86.0"
   },
   {
    "e": "Refresh",
    "b": "Magic",
    "tier": 3,
-   "built": 2
+   "built": 2,
+   "done": "0.7.86.0"
   },
   {
    "e": "Earwear",
    "b": "Item",
    "tier": 3,
-   "built": 2
+   "built": 2,
+   "done": "0.7.86.0"
   },
   {
    "e": "Balanced",
    "b": "Body",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Quick Shot",
    "b": "Body",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Amorphous Blob",
    "b": "Body",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Detachable",
    "b": "Body",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Scrubber Tentacle",
    "b": "Body",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Roper Tentacle",
    "b": "Body",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Knotty Tentacle",
    "b": "Body",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Girthy Tentacle",
    "b": "Body",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Slippery Tentacle",
    "b": "Body",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Blue Blood",
    "b": "Physical",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Confused",
    "b": "Physical",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Cracked",
    "b": "Physical",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Bulldozed",
    "b": "Physical",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Disposable Weapon",
    "b": "Physical",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Technokinesis",
    "b": "Magic",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Ataraxia",
    "b": "Blessing",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Bountiful",
    "b": "Blessing",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Camaraderie",
    "b": "Blessing",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Conduct",
    "b": "Blessing",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Deliberation",
    "b": "Blessing",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Figuration",
    "b": "Blessing",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Gleam",
    "b": "Blessing",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Lajja",
    "b": "Blessing",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Lofty",
    "b": "Blessing",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Love",
    "b": "Blessing",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Memorize",
    "b": "Blessing",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Rite",
    "b": "Blessing",
    "tier": 3,
-   "built": 1
+   "built": 1,
+   "done": "0.7.86.0"
   },
   {
    "e": "Steadfast",

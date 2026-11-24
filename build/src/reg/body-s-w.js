@@ -9,6 +9,11 @@ REG("Scrubber Tentacle", {
       P.sensBonus = (P.sensBonus | 0) + 10;
       if (P.type === "LEW" && boosted(st, "Scrubber Tentacle")) P.ppX = 2;
     }
+  },
+  // incapable of making Violate Rolls (and of Ejaculation: willingChance, encounter.js)
+  block(st) {
+    if (st.roll.type === "VIO" && tentWith(st, "Scrubber Tentacle", st.roll.part))
+      return ["Scrubber Tentacle", "A Scrubber Tentacle can't make Violate Rolls"];
   }
 });
 REG("Seductive Whisper", {

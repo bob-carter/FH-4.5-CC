@@ -34,7 +34,7 @@ MOD("Material Means", {
     if (ep) x.add("EPD", Math.floor(ep * mat.epd) - ep, x.src + " (" + x.m.material + ")");
   },
   weight(o, m, w) {
-    return MATERIALS[m.material] ? w * MATERIALS[m.material].w : w;
+    return MATERIALS[m.material] ? fl(w * MATERIALS[m.material].w) : w; // Quarter / Halve Weight (Rounded Down)
   },
   od(o, m, od) {
     return MATERIALS[m.material] ? Math.max(1, Math.floor(od * MATERIALS[m.material].id)) : od;

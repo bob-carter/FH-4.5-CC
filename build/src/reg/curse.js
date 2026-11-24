@@ -498,7 +498,7 @@ REG("Futafication", {
     }
   },
   curse: {
-    can: st => !(hasName(st, "Preserved Form") && bOn(st, "Figuration")),
+    can: st => !(hasName(st, "Preserved Form") && bOn(st, "Figuration")) && !figOn(st), // Figuration: no Cock can be given
     on: (st, o) => {
       const S = bcS(o);
       if (st.id.genitals === "Both") return "already Futa";

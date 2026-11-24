@@ -57,6 +57,16 @@ REG("Eyewear", {
 REG("Earwear", {
   // Earplugs negate voice and sound effects (an opponent's Grapple on them pulls them out); Earmuffs prevent Frigid / Chilled;
   // Headphones boost Sensational Dancer, Battle Dancer and Whirlwind Dance (headphonesOn, read by those records)
+  // Only One Earwear on the Head at a time; under an Enclosed Helmet (an Armor piece covering the Head) it can't be targeted
+  equipBlock(st, o) {
+    return itemsNamed(st, "Earwear").some(x => x !== o) ? "Only one Earwear can be equipped to the Head at a time" : "";
+  },
+  item: {
+    noAim: (st, o) =>
+      o.eq &&
+      !st.simpleCloth &&
+      (st.clothes || []).some(c => c.eq !== false && c.layer === "Armor" && c.parts && c.parts.Head)
+  },
   itemHit(st, o, A, p) {
     if (p.type === "GRA" && (o.tier | 0) === 0 && o.eq) {
       o.eq = false;

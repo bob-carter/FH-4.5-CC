@@ -976,6 +976,7 @@ function recvAdj(type, d, p) {
 const WILLING_PCT = [20, 20, 40, 40, 60, 60, 80, 80, 100];
 function willingChance(A, p) {
   if (!A || !p.rawDice || (A.ejac && A.ejac.refractory > 0)) return "";
+  if (["Bloom Tentacle", "Scrubber Tentacle"].some(n => tentWith(A, n, p.using))) return ""; // Incapable of Ejaculation
   const r = A.cur.ejacRun && A.cur.ejacRun.part === p.using ? A.cur.ejacRun : { part: p.using, n: 0 };
   r.n++;
   A.cur.ejacRun = r;

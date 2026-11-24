@@ -15830,6 +15830,10 @@
   {
    "b": "Body",
    "q": "Having Additional Heads does make Targeting them much easier."
+  },
+  {
+   "r": "The −10 per Head reduced to Zero HP replaces the usual −20 for a Head at 0 HP, the main Head included: the main Head at 0 HP gives −10, not −30.",
+   "d": "2026-11-24"
   }
  ],
  "cc2.maternal": [
@@ -15982,6 +15986,468 @@
   {
    "b": "Physical",
    "q": "The Character can assemble Any Number of Explosives and pass them out to their Allies whenever they have a Long Rest."
+  }
+ ],
+ "cc3.piledrive": [
+  {
+   "b": "Body",
+   "q": "Harder! Harder! Harder! The Bigger their Base Physical Damage is, the Bigger the Bonus they receive for their Ass Violate Rolls."
+  },
+  {
+   "b": "Body",
+   "q": "Base Physical Damage ÷ 4 = Violate Roll Bonus (Rounded Down)"
+  }
+ ],
+ "cc3.holdItIn": [
+  {
+   "b": "Body",
+   "q": "Try not to cum. They can Delay their Ejaculation for an impressive 6 Times in succession. Mana Loss and Damage for a Forced Ejaculation will be Doubled after the 3th Delay. This Penalty is Removed if they manage to Reset their Delay Limit or have a Willing Ejaculation."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Firehose."
+  }
+ ],
+ "cc3.coats": [
+  {
+   "b": "Body",
+   "q": "The Character is covered in rows of shimmering smooth Scales. These Scales are excellent at dispersing heat, Halving (Rounded Down) both the Damage of Pure and PP Gain of Corrupted from Actions Imbued with Incendium."
+  },
+  {
+   "b": "Body",
+   "q": "A soft lining of Plumage covers them. This Plumage makes them quite aerodynamic, Halving (Rounded Down) both the Damage of Pure and Number of Sensitivity Rolls of Corrupted from Actions Imbued with Ventus."
+  },
+  {
+   "b": "Body",
+   "q": "A generous layer of Slime sticks to their skin. This Slime provides protection while also keeping their skin hydrated, Halving (Rounded Down) both the Damage of Pure and Effects of Corrupted from Actions Imbued with Nympha."
+  }
+ ],
+ "cc3.exoticMeat": [
+  {
+   "b": "Body",
+   "q": "Requires Any Cock Characteristic."
+  },
+  {
+   "b": "Body",
+   "q": "Their equipment for inseminating females are quite the sight to behold. Each of these inhuman Cocks have their own advantages and disadvantages when it comes to love making."
+  }
+ ],
+ "cc3.bloom": [
+  {
+   "b": "Body",
+   "q": "A Tentacle in the shape of a flower bud. Inside is multiple tiny dexterous Tentacles, capable of Immediately Targeting Nipples and Clits."
+  },
+  {
+   "b": "Body",
+   "q": "Incapable of Ejaculation."
+  }
+ ],
+ "cc3.utilityMage": [
+  {
+   "b": "Soul",
+   "q": "The Character has refined their magical prowess for the purpose of providing more effective support for themselves and their Allies. The Mana Cost for All Spells and Mana Barrier is Halved (Rounded Down) in exchange for losing the ability to Cast Combat Spells."
+  },
+  {
+   "b": "Soul",
+   "q": "Incompatible with One Spell Pony, Magic Null and Polemokinesis."
+  }
+ ],
+ "cc3.sharpshooter": [
+  {
+   "b": "Soul",
+   "q": "Instead of slinging Spells at Far or Distant Opponents, the Character can utilize Ranged Physical Attacks. All Physical Attacks can reach Far or Distant Opponents in exchange for limiting All Spells to Near Range."
+  },
+  {
+   "b": "Soul",
+   "q": "Incompatible with Vacuum Blast."
+  }
+ ],
+ "cc3.cleave": [
+  {
+   "b": "Physical",
+   "q": "Passive | Requires Severed."
+  },
+  {
+   "b": "Physical",
+   "q": "No Mercy. Can apply Severed on Arms, Legs, and Head. Will Instantly Defeat Opponents if Successfully applied to their Head."
+  },
+  {
+   "b": "Physical",
+   "q": "Characters with Multi-Headed will not be Defeated unless All Heads are Successfully inflicted with Severed."
+  }
+ ],
+ "cc3.codeSwap": [
+  {
+   "b": "Magic",
+   "q": "Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Monumental"
+  },
+  {
+   "b": "Magic",
+   "q": "Needing to Rest is no longer necessary. This Spell Version can be Cast at Any Time."
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Requires One Tech Savvy Trait."
+  },
+  {
+   "b": "Magic",
+   "q": "Cast Certain Tech Savvy Traits as Spells to manipulate technology with the power of Magic! Due to code being primarily interacted with through supernatural forces that bend the laws of reality, there are minor changes to how these programming feats are achieved."
+  }
+ ],
+ "cc3.refresh": [
+  {
+   "b": "Magic",
+   "q": "Passive | Requires Milk"
+  },
+  {
+   "b": "Magic",
+   "q": "Any Milk they drank themselves or Nurse to an Ally will Restore Mana and HP Equivalent to the MJ Spent. Removes One Physical Status Effect per 25 MJ."
+  },
+  {
+   "b": "Magic",
+   "q": "Alternatively, if the Character themselves is Lactating, Allies can drink directly from her Nipples for 1 AP. This will, however, cause her to make a Nipple Sensitivity Roll. Restore Mana and HP Equivalent to the Amount of Mana Lost."
+  }
+ ],
+ "cc3.earwear": [
+  {
+   "b": "Items",
+   "q": "Clothes for Ears. These useful items can provide much needed love to their lonely Ears. Must be Equipped to Head to use their Effects."
+  },
+  {
+   "b": "Items",
+   "q": "Only One Earwear can be Equipped to the Head at one time. Cannot be Targeted when Equipped along with a Helmet."
+  }
+ ],
+ "cc3.balanced": [
+  {
+   "b": "Physical",
+   "q": "Back to normal. No Changes."
+  }
+ ],
+ "cc3.quickShot": [
+  {
+   "b": "Body",
+   "q": "Already finished? Chance for Forced Direct and Willing Ejaculation is more likely to happen."
+  }
+ ],
+ "cc3.amorphous": [
+  {
+   "b": "Body",
+   "q": "Their whole being consists of gelatinous substances. This makes their form very malleable and easy to manipulate, granting them advantages over those with a more fixed state of being. They can shift into Three Different States, each with their own benefits and downsides. The Character can Switch between the Three States for 0 AP. Cannot Transform to Solid during Penetration. Can be done as a Reactionary Action for 0 AP Once per Turn."
+  }
+ ],
+ "cc3.detachable": [
+  {
+   "b": "Body",
+   "q": "Is that meant to just come off like that? The Character can fully separate Any Number of their Body Parts from themselves. What Body Parts are Detachable can be freely decided. The following Body Parts are Eligible:"
+  }
+ ],
+ "cc3.scrubber": [
+  {
+   "b": "Body",
+   "q": "A strange brush-like Tentacle that loves to rub itself all over its hapless prey. +10 to Every Sensitivity Roll triggered by Tentacle. Because of their interesting evolution, they are incapable of Ejaculation or making Violate Rolls."
+  }
+ ],
+ "cc3.roper": [
+  {
+   "b": "Body",
+   "q": "This Tentacle is quite skilled, allowing it to Target Two Limbs at Once with a Single Grapple Roll. Its other skills, however, are much more lackluster. -10 Lewd / Violate."
+  }
+ ],
+ "cc3.knotty": [
+  {
+   "b": "Body",
+   "q": "Violate Rolls cannot be interrupted once Stage 4 Penetration has been reached due to their Knot preventing their Tentacle from being removed by either the Opponent or Character themself. Release is not possible. They must either be Defeated or Ejaculate before their Tentacle is able to be removed. If they Ejaculate and remain inside, the Effects of Knotty Tentacle will be renewed on their Next Turn."
+  }
+ ],
+ "cc3.girthy": [
+  {
+   "b": "Body",
+   "q": "Its massive size makes Penetration difficult, giving the Tentacle -20 Violate Roll, but if the Character does manage to get a Successful Violate Roll during Stage 2 Penetration or Higher, the Opponent must add +20 to their Sensitivity Roll."
+  }
+ ],
+ "cc3.slipperyTent": [
+  {
+   "b": "Body",
+   "q": "Its slickness makes it easier for the Character to Penetrate. +10 Violate Roll for Tentacle. That same slickness, however, makes it easier for the Opponent to Escape their hold when Grappling them and vice versa. -10 Grapple and Escape Roll for Tentacle."
+  }
+ ],
+ "cc3.blueBlood": [
+  {
+   "b": "Physical",
+   "q": "Passive | Requires Bleed."
+  },
+  {
+   "b": "Physical",
+   "q": "Cut through both the lifeblood that fuels the Body and Magic. -2 Mana and HP with Bleed."
+  }
+ ],
+ "cc3.confused": [
+  {
+   "b": "Physical",
+   "q": "Passive | Requires Concussed."
+  },
+  {
+   "b": "Physical",
+   "q": "Seeing stars. Concussed Characters will no longer be able to tell friends from foes. They must Roll a 2 Sided Dice at the beginning of their Turn to Determine their state of mind. If the Character Rolls a 1, they can continue as normal. A Roll of 2, however, will have them wildly Target their own Allies with Offensive Rolls or simply waste their Turn if they do not have Allies."
+  }
+ ],
+ "cc3.cracked": [
+  {
+   "b": "Physical",
+   "q": "Passive | Requires Broken."
+  },
+  {
+   "b": "Physical",
+   "q": "Definitely will feel it in the morning. Can apply Broken on the Main Body, Doubling the Cost of AP needed to perform anything."
+  }
+ ],
+ "cc3.bulldozed": [
+  {
+   "b": "Physical",
+   "q": "Passive | Requires Knock Down."
+  },
+  {
+   "b": "Physical",
+   "q": "Send them rolling. Knock Down will Halve AP (Rounded Down) for 2 Turns."
+  }
+ ],
+ "cc3.disposable": [
+  {
+   "b": "Physical",
+   "q": "Active | Cost: 0 AP | Requires a Weapon"
+  },
+  {
+   "b": "Physical",
+   "q": "By abusing and pushing their Weapon past its limit, they can greatly increase its Extra Damage by Triple the Amount. This comes at the Cost of its destruction, reducing its HP to 0."
+  }
+ ],
+ "cc3.ataraxia": [
+  {
+   "b": "Curses",
+   "q": "Description Inner peace brought about through solitude. Activation No Near Characters. Effects Any Negative Corruption used during Battle will be slowly Recovered. The rate is -2 Corruption per Turn. Blessing Trait Soul Searching Curse Counterpart Attraction"
+  }
+ ],
+ "cc3.bountiful": [
+  {
+   "b": "Curses",
+   "q": "Description A gift actualized by two lovers. As long as either partner has a Womb, an Egg can be birthed between them as crystallized proof of their bond. Partaking in this Miracle Egg can cure any grievous affliction one is suffering. Activation Consensual Sex with an Ally. Creates One Miracle Egg for Every Instance of Sex between the Character and Ally is Roleplayed. Effects Miracle Egg Unique | Consumable: Solid | Active | Weight: Feathery | OD: 1/1 A strange egg that glows with a soft blue light. Removes the following upon Consumption: All Status Effects Toxicology Sabnock: Strange Illness Temporary Roll Penalties Earned During Battle Effects of Tool Conversion Is completely used up upon a Single Use. Blessing Trait Panacea Curse Counterpart Breedgasm"
+  }
+ ],
+ "cc3.camaraderie": [
+  {
+   "b": "Curses",
+   "q": "Description The red string of fate can tightly entwine and bind together people forevermore. Activation Near an Ally who they consider their Partner. Effects While Near each other, neither the Character or their Partner can be forcibly separated against their will by any means. Anything that could make them Far or Distant from each other will be Nullified. Blessing Trait Entwined Lives Curse Counterpart Chained"
+  }
+ ],
+ "cc3.conduct": [
+  {
+   "b": "Curses",
+   "q": "Description The way one holds themselves and their convictions speaks volumes about their character. Activation Upon receiving this Blessing, the Character must create a Righteous Oath that they must do everything in their power to follow. This Righteous Oath cannot be vague; it must be something reasonably achievable and specific to their Character. Ex: I will always try to rescue those in danger. I will attempt to stop wrongdoers with words before I resort to force. I will never lie. Effects As long as they maintain their Righteous Oath, they will gain an Extra 20% (Rounded Down) of All EP they receive. If their Righteous Oath is ever broken, they will gain +10 CM and Conduct will be Disabled until they take a Long Rest. Blessing Trait Quick Prayer Curse Counterpart Command"
+  }
+ ],
+ "cc3.deliberation": [
+  {
+   "b": "Curses",
+   "q": "Description Dive deep within oneself and refine your Soul into gold. Activation Use of or Affected by Anima Imbued Actions. Effects Should the Character wish to when using Anima or Fail to protect themselves from an Anima Imbued Action, the Character will Automatically Spend Corruption to prevent themselves from being negatively affected. This includes both having their Total Max HP Reduced and being affected by Non-Combat Spells Cast with Anima. Receiving Damage Or Using Anima Imbued Actions Total Max HP Spent On Action (Character Or Opponent) ÷ 10 = Positive Or Negative Corruption Spent (Rounded Down) Blessing Trait Refined Gold Curse Counterpart Deep Focus"
+  }
+ ],
+ "cc3.figuration": [
+  {
+   "b": "Curses",
+   "q": "Description An idealized body crafted to withstand earthly wants. Activation 300 PP or Lower. Effects Their Genitalia have disappeared, leaving only a smooth doll-like area. They no longer have a Pussy or Cock to Target nor can Any Pussy or Cock Sensitivity Effects be Triggered by any means. All Pussy, Cock, and Balls Characteristics will be Disabled and cannot be given to the Character by any means while Figuration is Active. Blessing Trait Preserved Form Curse Counterpart Futafication"
+  }
+ ],
+ "cc3.gleam": [
+  {
+   "b": "Curses",
+   "q": "Description Reveal truths that lay concealed within the darkness. Activation Near Hidden Items and Characters. Effects A near imperceivable blue light radiates from the Character, allowing All Near Hidden Items to be Targetable and Disabling the Effects of the following for both Near Characters and Themselves: False Doll Invisibility Stealth Afterimage Blessing Trait Glitter Glue Curse Counterpart Glow"
+  }
+ ],
+ "cc3.lajja": [
+  {
+   "b": "Curses",
+   "q": "Description A blooming flower rising from muddy waters. The gift of life is a symbol of modesty, not sexual deviancy. Activation Anytime the Character Lactate. Effects All Breast and Nipple Sensitivity Roll Penalties along with Mana Loss from Lactation are Nullified. Blessing Trait All-Mother Curse Counterpart Lactation"
+  }
+ ],
+ "cc3.lofty": [
+  {
+   "b": "Curses",
+   "q": "Description There is a difference between confidence and arrogance. Understanding that difference is the key to your success. Activation Successful Resistance Roll. Effects Making a Successful Resistance Roll against the Effects of Any Trait or Status Effect Targeting them will render them Immune to it for the Reminder of the Battle. For Actions that do not use Rolls or have a Roll Strength, they must make a Roll that is Equal or Greater than 50. Blessing Trait Adaptive Immunity Curse Counterpart Lesser"
+  }
+ ],
+ "cc3.love": [
+  {
+   "b": "Curses",
+   "q": "Description Tightly embrace those you hold dear and cherish their presence. Activation Consensual Sex with an Ally. Can only be Activated Once per Completed Battle. Effects Every Instance of Sex between the Character and Ally that is Roleplayed will lower their CM by -10. Blessing Trait Handholding Curse Counterpart Libido"
+  }
+ ],
+ "cc3.memorize": [
+  {
+   "b": "Curses",
+   "q": "Description Clear your mind and please try to remember who you once were. Activation Loss of PP. Effects Any Characteristics or Traits that were Disabled thanks to the Actions of an Opponent are Enabled again. Blessing Trait Mother of Learning Curse Counterpart Mindmelt"
+  }
+ ],
+ "cc3.rite": [
+  {
+   "b": "Curses",
+   "q": "Description Everyone has their own ceremony they perform daily unique to themselves even if they don’t consciously realize it. Activation Perform a ceremony that holds significant meaning to you during a Succussful Short Rest or Long Rest. Effects In exchange for Recovering their HP and Mana or performing Any Action that require Resting, they will instead Temporarily Double their Max HP and MM for 10 Turns During Battle. Raising it does not Recover Any HP or Mana. Once the Effects of Rite are finished, they will lose Any Excess HP or Mana when their HP and Mana returns to normal. Blessing Trait Ritual Channeling Curse Counterpart Reprogram"
+  }
+ ],
+ "bulk.sensCharts": [
+  {
+   "b": "Base",
+   "q": "1 - 4 Result | Nothing | N/A | N/A"
+  },
+  {
+   "b": "Base",
+   "q": "5 - 10 Result | Light Breathing | -5 | N/A"
+  },
+  {
+   "b": "Base",
+   "q": "11 - 20 Result | Heavy Breathing | -10 | N/A"
+  },
+  {
+   "b": "Base",
+   "q": "21 - 25 Result | Moaning | -15 | N/A"
+  },
+  {
+   "b": "Base",
+   "q": "26 - 30 Result | Loud Moaning | -20 | N/A"
+  },
+  {
+   "b": "Base",
+   "q": "31 - 35 Result | Screaming | -25 | N/A"
+  },
+  {
+   "b": "Base",
+   "q": "36 - 40 Result | Orgasmic Convulsion | -30 | +5 To Next Sensitivity Roll"
+  },
+  {
+   "b": "Base",
+   "q": "41 - 45 Result | Intense Orgasmic Convulsions | -35 | +10 To Next Sensitivity Roll"
+  },
+  {
+   "b": "Base",
+   "q": "46 - 50 Result | Full Body Convulsions | -40 | +15 To Next Sensitivity Roll"
+  },
+  {
+   "b": "Base",
+   "q": "51 - 55 Result | Deep Vaginal Convulsions | -45 | Threshold For Ejaculation For Cocks or Tentacles Penetrating Her Pussy Is Lowed By 20% Next Turn"
+  },
+  {
+   "b": "Base",
+   "q": "56 - 60 Result | Orgasm | -50 | Roll Another Sensitivity Dice"
+  },
+  {
+   "b": "Base",
+   "q": "61 - 65 Result | Intense Orgasm | -55 | -5 Penalty To All Attack, Evasion, Resistance, Escape & Struggle Rolls Next Turn"
+  },
+  {
+   "b": "Base",
+   "q": "66 - 70 Result | Anal Contraction Climax | -60 | Threshold For Ejaculation For Cocks or Tentacles Penetrating Her Ass Is Lowed By 40% Next Turn"
+  },
+  {
+   "b": "Base",
+   "q": "71 - 75 Result | Vaginal Contraction Climax | -65 | Threshold For Ejaculation For Cocks or Tentacles Penetrating Her Pussy Is Lowed By 40% Next Turn"
+  },
+  {
+   "b": "Base",
+   "q": "76 - 80 Result | Multiple Orgasms | -70 | Roll Three Sensitivity Dice with a -10 Modifier"
+  },
+  {
+   "b": "Base",
+   "q": "81 - 85 Result | Squirting Orgasm | -75 | Roll A 50 Sided Dice. Number Determines How much Extra Mana Is Lost"
+  },
+  {
+   "b": "Base",
+   "q": "86 - 90 Result | Full Body Orgasm | -80 | -15 Penalty To All Attack, Evasion, Resistance, Escape & Struggle Rolls Next Turn"
+  },
+  {
+   "b": "Base",
+   "q": "91 - 96 Result | Ahegao | -85 | Prevents a Character from making Resistance Rolls. Lasts 1 Turn."
+  },
+  {
+   "b": "Base",
+   "q": "97 - +100 Result | Mindbreak | -90 | Lose All Will To Fight. Must Make A Resistance Roll Of 50 Or Higher At The Start Of Every Turn To Regain Senses. Must Be Rolled First. Threshold Is Lowered By 10 After Each Failed Roll. A Successful Roll Will Allow Character To Immediately Act Again. Cannot Be Applied Again Until 2 Turns Have Passed."
+  },
+  {
+   "b": "Base",
+   "q": "51 - 60 Result | Top 20 % Of Opponent Roll | -100 | +20%"
+  },
+  {
+   "b": "Base",
+   "q": "61 - 70 Result | Top 40 % Of Opponent Roll | -150 | +40%"
+  },
+  {
+   "b": "Base",
+   "q": "71 - 80 Result | Top 60 % Of Opponent Roll | -200 | +60%"
+  },
+  {
+   "b": "Base",
+   "q": "81 - 90 Result | Top 80 % Of Opponent Roll | -250 | +80%"
+  },
+  {
+   "b": "Base",
+   "q": "91 - 100 Result | 100 % | -300 | N/A"
+  },
+  {
+   "b": "Base",
+   "q": "51 - 60 Result | Ejaclation | -15 Penalty To All Attack, Evasion, Resistance, Escape & Struggle Rolls Next Turn"
+  },
+  {
+   "b": "Base",
+   "q": "61 - 70 Result | Exhausting Ejaclation | -30 Penalty To All Attack, Evasion, Resistance, Escape & Struggle Rolls Next Turn"
+  },
+  {
+   "b": "Base",
+   "q": "71 - 80 Result | Multiple Ejaclations | Roll Three Sensitivity Dice with a -10 Modifier"
+  },
+  {
+   "b": "Base",
+   "q": "81 - 90 Result | Ahegao | Prevents a Character from making Resistance Rolls. Lasts 1 Turn."
+  },
+  {
+   "b": "Base",
+   "q": "91 - 100 Result | Mindbreak | Lose All Will To Fight. Must Make A Resistance Roll Of 50 Or Higher At The Start Of Every Turn To Regain Senses. Must Be Rolled First. Threshold Is Lowered By 10 After Each Failed Roll. A Successful Roll Will Allow Character To Immediately Act Again. Cannot Be Applied Again Until 2 Turns Have Passed."
+  }
+ ],
+ "s3.wood": [
+  {
+   "b": "Magic",
+   "q": "Change the properties of One Weapon, Shield, or Something into one of the below Materials … Wood … - Quarter Weight (Rounded Down)"
+  },
+  {
+   "b": "Magic",
+   "q": "Change the properties of One Weapon, Shield, or Something into one of the below Materials … Plastic … - Halve Weight (Rounded Down)"
+  },
+  {
+   "b": "Magic",
+   "q": "Change the properties of One Weapon, Shield, or Something into one of the below Materials … Exotic … - Halve Weight (Rounded Down)"
+  }
+ ],
+ "s3.adornments": [
+  {
+   "b": "Base",
+   "q": "1. Character A has Outerwear Equipped that Covers their Chest. They have Underclothes that Covers their Chest they wish to Equip. They must Unequip their Outerwear first before they can Equip the Underclothes."
+  },
+  {
+   "b": "Base",
+   "q": "2. Character A has Outerwear Equipped that Covers their Chest. They have Overwear that Covers their Chest they wish to Equip. They can Equip the Overwear on top of their Outerwear without any issues."
+  },
+  {
+   "b": "Base",
+   "q": "3. Character A has Outerwear Equipped that Covers their Chest. They have Underclothes that Covers their Hips they wish to Equip. They can Equip the Underclothes without any issues."
+  },
+  {
+   "b": "Base",
+   "q": "2. Character A has Two Wearable Items Equipped; One is Underclothes that Covers both their Chest and Shoulders while the other is Outerwear that only Covers their Chest. The Outerwear CD for the Chest has been previously Reduced to Zero. This allows Opponents to Target the Underclothes for both Shoulders and Chest."
+  }
+ ],
+ "s3.milkDrink": [
+  {
+   "b": "Curses",
+   "q": "Beware; Opponents can Nurse from them by Successfully Targeting their Nipples with an Oral Lewd Roll."
   }
  ]
 }

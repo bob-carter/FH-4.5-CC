@@ -58,7 +58,7 @@ Then one bump, one build, quick checks while working (`node build/test/claims.js
 - The sample's failure count.
 - The ruling questions.
 
-At 40 entries a version, the 611 entries left take about 16 more versions. Tiers 1 to 3 (105 entries) are done by version 3.
+At 40 entries a version, the 611 entries left after version 1 take about 16 more versions. Tiers 1 to 3 (105 entries) are done in version 4 (5 of tier 3 were left after version 3).
 
 ## Version 1 (v0.7.84.0)
 
@@ -76,37 +76,55 @@ At 40 entries a version, the 611 entries left take about 16 more versions. Tiers
 - **Bulk slice:** every "Requires" line against the sheet's requirement locks (`bulk.requires`): 235 locks, each names only what its text lists; 40 Requires lines have no lock (conditions rather than entries: a Status Effect, a count of Traits, a Soul Fragment, Milk).
 - **Sample:** 10 random built claims, 2 failed: Detachable's penalty table (fixed, `s2.detach`) and Explosive Cook (made no real Explosives; fixed, `s2.explosiveCook`).
 
-## Version 3 (v0.7.86.0): start here
+## Version 3 (v0.7.86.0)
 
-Handoff written 2026-11-24 at the end of version 2 (commit after 51f0f98). The working folder is `C:\Users\justi\Documents\FH-4.5-CC v0.5.4`; stay on the current branch.
+- **Ruling built first:** Multi-Headed's −10 per Head at 0 HP replaces the −20, the main Head included (`engine.js`; `cc2.multiHeaded` extended, `{r, d}` added).
+- **Entries (40):** the next 40 of tier 3, Mindless Fulfillment: Piledrive to Rite. Checks `cc3.*` (37 checks; the three coats share one, Code Swap and Technokinesis share one). Fixed:
+  - Cleave set every Head to 0 HP at once and never Defeated a Multi-Headed character. Now one Head per Severed, and Defeat once all are Severed (`cur.cleaved`).
+  - Figuration had no effect. Now, at 300 PP or lower, the Genitals are "None", the Pussy, Clit, Womb, Cock and Balls Characteristics are switched off (`figOff`), and Futafication can't give a Cock. All of it comes back when Figuration ends.
+  - Rite doubled the HP stat but not the body parts' Max HP. It now uses `hpX2`, and when it ends it recomputes, so the excess really goes.
+  - Earwear: only one at a time (`equipBlock`), and it can't be targeted under a Helmet (`noAim`, as for Eyewear).
+  - Scrubber Tentacle: it can't make Violate Rolls (`block`). Scrubber and Bloom Tentacles never get a Willing Ejaculation (`willingChance`).
+  - Knotty Tentacle and Exotic Meat's Tying The Knot: an Ejaculation frees the Knot for that turn (`cur.knotFree`, the `ejac` hook). Still inside, it is back next turn.
+  - Amorphous Blob: it can't change to Solid during Penetration (a `sync` that puts the State back).
+  - Code Swap with Technokinesis: the in-battle Spell Version now costs Monumental Single-Target Mana (160, Utility Mage halves it).
+  - Bountiful's Miracle Egg also removes Toxins (`flags.toxin`).
+  - The "Requires Bleed / Concussed / Broken / Severed / Knock Down / Milk / a Weapon" lines are conditions, enforced where they are used. They are now quoted by their checks.
+- **Bulk slice:** the Sensitivity charts (`bulk.sensCharts`): the General chart (9 rows), the Pussy chart (10) and the Cock / Forced Direct tables (5 + 5), with their failure bonuses. 29 rows, all right.
+- **Sample:** seed 3307, 10 claims, 4 failed:
+  - Material Alteration's weights weren't rounded down. Fixed (`s3.wood`).
+  - Body Adornments: an inner layer could be put on under an equipped outer one. Fixed: `clothUnder`, on equipping only, with Armor left out (`s3.adornments`).
+  - Milk Drink: opponents couldn't Nurse with an Oral Lewd Roll on the Nipples. Fixed (`struck`, `s3.milkDrink`).
+  - Scavenger's Dubious Consumable can't be eaten or used up. Recorded as a gap, and Scavenger is on the partial table.
+  - Passed: Trance Goggles' header, Awakened Power: Nipples, Gemstone Host's Incompatible list, Explosive Powder, Energy Blast's +2 per compatible entry, Lucky Magnificent (95 %).
+- **Ruling questions** (RULES-FOR-CLARIFICATION.md, Open): Hold It In's "Damage", Lofty's Roll of 50, the Miracle Egg's list, Amorphous Blob's once-per-turn Reaction, Armor in the layer rule.
+- **Not built, for later:** Technokinesis' Spell Versions of Gremlin, Virtual Illness, Nitro Charge and Energy Conserver. They are their own queue entries. Lofty's "Roll of 50" waits on the ruling.
 
-### First: the open ruling to build
-- **Multi-Headed (user 2026-11-24):** the −10 per Head at 0 HP **replaces** the usual −20 for a Head at 0 HP, the main Head included. So the main Head at 0 HP gives −10, not −30.
-  - Where: `build/src/engine.js`, the "zero HP consequences" block. With rule `multiHeaded`, skip the `Head at 0 HP` −20 and let the `Heads at 0 HP` −10 per Head count the main Head too (it already does, through `/Head/`).
-  - Check: extend `cc2.multiHeaded` in `build/test/rules.js` (main Head at 0 HP → −10 on EVA), and add an `{r, d}` to its entry in `rule-sources.json`. The ruling is already in RULES-FOR-CLARIFICATION.md under Settled.
-- Fashionista (revert automatically) and Padded Paws / Extra Quiet (as built) were confirmed; no change.
+## Version 4 (v0.7.87.0): start here
 
-### The 40 entries for version 3
-The next 40 not-done rows of `build/test/entry-queue.json`, all tier 3: Mindless Fulfillment: Piledrive, Hold It In, Shiny Scales, Plushy Plumage, Slippery Slime, Exotic Meat, Bloom Tentacle, Utility Mage, Sharpshooter, Cleave, Code Swap, Refresh, Earwear, Balanced, Quick Shot, Amorphous Blob, Detachable, Scrubber Tentacle, Roper Tentacle, Knotty Tentacle, Girthy Tentacle, Slippery Tentacle, Blue Blood, Confused, Cracked, Bulldozed, Disposable Weapon, Technokinesis, Ataraxia, Bountiful, Camaraderie, Conduct, Deliberation, Figuration, Gleam, Lajja, Lofty, Love, Memorize, Rite.
-- Detachable's penalty table was fixed in v0.7.85.0 (`s2.detach`); test the rest of it (detach / reattach, Position, strong blows).
-- Blue Blood, Confused, Cracked and Bulldozed have "Requires Bleed / Concussed / Broken / Knock Down" lines with no requirement lock (the bulk slice found 40 such lines). Decide whether the requirement is enforced where it's used.
-- Tier 3 ends after these; version 4 starts tier 4 (Magic, Dedicated Warrior, requirement texts).
+Handoff written 2026-11-24 at the end of version 3. The working folder is `C:\Users\justi\Documents\FH-4.5-CC v0.5.4`; stay on the current branch.
 
-### How version 2 was run (do the same)
+### First: the open rulings
+If the user has answered the five version 3 questions (RULES-FOR-CLARIFICATION.md, Open, "claim check v3"), build the answers first, extend the matching `cc3.*` / `s3.*` check, and move each question to Settled.
+
+### The 40 entries for version 4
+The next 40 not-done rows of `build/test/entry-queue.json`. First the 5 left in tier 3 (Steadfast, Tribute, Chained, Liberated, Violove), then 35 of tier 4: Baleful Transformation, Silence, Time Shift, False Shapeshifter, Stop, Harm, Shadow Puppetry, Enchanted Piercings, Wall, Void, Fuckable Nipples, Immoveable, Overflow, Elemental Resistance, Rigged, Fixed, Elemental Immunity, Lucky, Overwhelming Force, False Doll, Slow Heal, Soothing Aura, Multi-Tailed, Elemental Absorption, Item Charge, Earthquake, True Doll, Enchanted Jewelry, Awakened Power: Clit, Weapon Of Ass Destruction, Magical Girl Transformation, Space Lock, Jinx, Gravity Well, Fabricated Threat. Checks `cc4.*`, in a block `// ---- claim check v4` inserted before `// ---- claim check v3 sample`.
+
+### How versions 2 and 3 were run (do the same)
 1. **Dump the claims and code.** For the 40 names, write each entry's claims (`require("./claims.js").check().all`, filtered by `sec`) and its `REG(...)` block to a scratch file, and read them against `build/raw/gdoc/rulebook.txt`.
 2. **One test per entry,** in a block `// ---- claim check v3` in `build/test/rules.js`, ids `cc3.<name>`. Insert it before `// ---- Base Mechanics batch 2`. Use the helpers from the cc2 block (`pair`, `cast`, `it2`, `IT`, `wpn`, `h.give`, `h.roll`, `h.accept`, `h.go`, `compute(A).rolls.X.add`, `compute(A).dice`).
 3. **Every new check needs a rulebook quote** in `build/test/rule-sources.json` (`{b, q}`, where b is Base, Body, Soul, Physical, Magic, Items or Curses; quotes support " … "). Otherwise the build stops ("checks without a source"). Version 2 generated the quotes from each entry's claim text and validated them with `require("./rule-sources.js").find(b, q)`. Add the quotes as new keys before the file's closing brace; don't re-stringify the whole file.
 4. **Fast loop:** `node build/build.js`, then `MAX=1 node build/test/tools/pw.js runner rulesCheck` (about 10 s), then read the failures from `build/test/last-rules.json` (an array of `{id, expect, got, pass}`). Tell test mistakes apart from real bugs by reading the code. For one-off probes, use `node build/test/tools/pw.js sheet <script.js>`: the script body runs in the sheet and returns a string.
 5. **Fixes** go in `build/src/reg/` (or the shared file the rule lives in). Patch with Node scripts or Edit, never Python. Use a new `spellOk` on a Spell's record when it should refuse with nothing spent.
 6. **Bulk slice:** one cheap whole-table check, added as `bulk.<name>`.
-7. **Sample:** first copy `build/test/sample-built.json` to the scratchpad. Run `node build/test/tools/sample-built.js 10 <new seed>` (v2 used 2411), copy the result out, then put the original back. Test the 10 non-spare claims, and add an `s3.*` check for each failure you fix.
-8. **Mark the 40 done** in `entry-queue.json` (`done: "0.7.86.0"`).
+7. **Sample:** first copy `build/test/sample-built.json` to the scratchpad. Run `node build/test/tools/sample-built.js 10 <new seed>` (v2 used 2411, v3 3307), copy the result out, then put the original back. Test the 10 non-spare claims, and add an `s4.*` check for each failure you fix (insert it before `// ---- claim check v3 sample`).
+8. **Mark the 40 done** in `entry-queue.json` (`done: "0.7.87.0"`).
 9. **Bump** `build/version.json` by hand (`"version"` and a new changelog entry `"v": "0.7.86.0"`), then build.
 10. **One full check:** `npm run check` from the project root (about 3 min, run it in the background). If a new `cur` field makes every golden differ (in v2, `atkTurn` did), switch that line off, rebuild and re-check to see the real differences. Trace them with `git show HEAD:"Fallen Heroine 4.5 Simulator.html" > build/test/baseline.html`, then `INSPECT="<id>" node build/test/tools/pw.js runner inspect`, then `git checkout -- build/test/baseline.html`. Then switch the line back on.
 11. **Re-record goldens** in one job: `node build/test/tools/rec.js jobs.json`, where jobs.json is `[[[ids], "reason"]]`. The ids are the keys of `build/test/golden.json` that changed (or all of them).
 12. **Commit** with `git add -u` and `git -c user.name=Claude -c user.email=noreply@anthropic.com commit -F msgfile`, ending in the Co-Authored-By line. Never add `build/test/backups/`, `imports/Slaver Triad/Slaver_Lieutenant.png` or `DW-UPGRADE-SWEEP.md`.
-13. **Zip:** copy the HTML as `index.html` and Compress-Archive it to `itch\Fallen Heroine 4.5 Simulator v0.7.86.0 (itch.io).zip`.
-14. **Report:** the entries tested, what failed and was fixed, the bulk slice, the sample's failure count, the full-check numbers and the ruling questions (with your assumed answers). Add a "Version 3" section here and the questions to RULES-FOR-CLARIFICATION.md (Open).
+13. **Zip:** copy the HTML as `index.html` and Compress-Archive it to `itch\Fallen Heroine 4.5 Simulator v0.7.87.0 (itch.io).zip`.
+14. **Report:** the entries tested, what failed and was fixed, the bulk slice, the sample's failure count, the full-check numbers and the ruling questions (with your assumed answers). Add a "Version 4" section here and the questions to RULES-FOR-CLARIFICATION.md (Open).
 
 ### Standing rules (from the user)
 - **Local only:** never mention GitHub, pushing or PRs. Never switch branches, stash or reset.
@@ -127,3 +145,9 @@ The next 40 not-done rows of `build/test/entry-queue.json`, all tier 3: Mindless
 - Several "built" entries only set a label or a counter that nothing reads (Item Shift's `o.shift`, Explosive Cook's tracker). Grep for the field's readers.
 - Data-driven conditions (`t[i][3]`, ticked by hand) can often be automated with a `sync` hook (see No Bindings Necessary).
 - Dedicated Warrior upgrade tables (Tinker = ~Item Mastery~) are easy to miss: grep for `dwUpgrades` in the record.
+
+### Version 3 lessons
+- An effect's `"HP*"` mod changes the HP stat only, not the body parts' Max HP. To double the parts, use the `hpX2` flag (Baleful Transformation, Rite).
+- `computeFor(st)` returns the cached `C` when `st` is `ST`. If an effect has just been removed, recompute before reading the maximums.
+- "Requires <a Status Effect>" header lines (Brutality, Refresh's Milk, Disposable Weapon's Weapon) are conditions, not locks. Quote them in the check that shows the effect only fires under that condition.
+- Rulebook examples written as "Ex: 1. … 2. …" are rules too (Body Adornments). The sampler draws them.

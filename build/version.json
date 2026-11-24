@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.85.0",
+  "version": "0.7.86.0",
   "changelog": [
+    {
+      "v": "0.7.86.0",
+      "date": "2026-11-24",
+      "notes": [
+        "Claim check v3: 40 entries tested (the rest of tier 3); Multi-Headed: a Head at 0 HP gives −10 instead of −20 (the main Head too); Cleave Severs one Head at a time, Defeat once every Head is Severed; Figuration now removes the Genitals and switches off Pussy / Clit / Womb / Cock / Balls Characteristics while active; Rite doubles every body part's Max HP and drops the excess when it ends; Earwear: one at a time, not targetable under a Helmet; Scrubber Tentacle can't Violate, Scrubber / Bloom Tentacles can't Ejaculate; Knotty Tentacle and Tying The Knot release after an Ejaculation; Amorphous Blob can't turn Solid during Penetration; Code Swap's Technokinesis Spell costs Monumental Mana; the Miracle Egg also removes Toxins",
+        "Claim check v3 sample fixes: Material Alteration weights rounded down; an inner clothing layer can't be put on under an equipped outer one; opponents can Nurse from a Milk Drink character with an Oral Lewd Roll on the Nipples"
+      ]
+    },
     {
       "v": "0.7.85.0",
       "date": "2026-11-24",

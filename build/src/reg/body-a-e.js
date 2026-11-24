@@ -14,6 +14,24 @@ const blobLiquid = t => {
 };
 REG("Amorphous Blob", {
   order: 30,
+  // Cannot Transform to Solid during Penetration (penetrated, or penetrating someone): the State goes back
+  sync(st, o) {
+    const k = o.tier | 0;
+    const pen =
+      Object.values(st.pen || {}).some(v => v > 0) ||
+      (typeof holdsOf === "function" && TABS.includes(st) && holdsOf(st).pen.length > 0);
+    if (k === 0 && o.blobPrev != null && o.blobPrev !== 0 && pen) {
+      o.tier = o.blobPrev;
+      st.log.unshift({
+        title: "Amorphous Blob",
+        body: "Can't Transform to Solid during Penetration",
+        turn: st.cur.turn,
+        t: Date.now()
+      });
+      return;
+    }
+    o.blobPrev = k;
+  },
   immuneTest(st, o, n, b) {
     const k = o.tier | 0;
     return k === 1 ? PHYS_SE.includes(b) : k === 0 ? PHYS_SE.includes(b) && b !== "Knock Down" : false;
@@ -1262,10 +1280,14 @@ REG("Exotic Meat", {
     trueHit(T, "Main Body", 2, "Bumpy Ride (" + tabName(A) + ")");
     return "Bumpy Ride: 2 damage";
   },
-  // Tying The Knot: a Cock at Stage 4 can't be released until Defeat or Ejaculation
+  // Tying The Knot: a Cock at Stage 4 can't be released until Defeat or Ejaculation (an Ejaculation frees it for that turn)
+  ejac(st) {
+    st.cur.knotFree = st.cur.turn;
+  },
   releaseBlockBy(A, o, t, hole) {
     if (
       (o.tier | 0) === 0 &&
+      !(A.cur.knotFree != null && A.cur.knotFree === A.cur.turn) &&
       ((t.pen || {})[hole] | 0) >= 4 &&
       /Cock/.test(((t.penBy || {})[hole] || {}).with || "Cock")
     )
