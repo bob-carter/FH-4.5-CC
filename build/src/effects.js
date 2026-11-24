@@ -364,8 +364,11 @@ function ovX(e, st) {
 // ---- roll hooks (doCombatRoll)
 // before rolling: Marked / Invisibility on the target change the attacker's dice
 // t is hidden (flag names: invisible / stealth) from the viewer v
+// a lit battlefield (flags.lit: Highlight): Smoke Bombs, True Invisibility, Stealth and Invisibility do nothing; traps are ignored
+const litAll = () => TABS.some(t => fxFlag(t, "lit"));
 const seesThrough = (t, v) =>
   !!(
+    litAll() ||
     fxFlag(t, "gleamed") ||
     fxFlag(t, "glow") ||
     (regRule(v, "seesHidden") && (!regRule(t, "scentless") || regBoost(v, "noseAll"))) ||
@@ -392,7 +395,7 @@ function fxDiceVs(key, dice) {
   if (T.length !== 1) return [dice, ""];
   const t = T[0];
   if (fxFlag(t, "marked")) return [100, "Marked target: d100"];
-  if (fxFlag(t, "smoke")) return [10, "In the smoke: d10"];
+  if (fxFlag(t, "smoke") && !litAll()) return [10, "In the smoke: d10"];
   // Padded Paws against Blind Savant / Animal Ears Near: two dice tiers down
   if (
     (fxFlag(t, "stealth") || fxFlag(t, "invisible") || fxFlag(t, "smoke")) &&

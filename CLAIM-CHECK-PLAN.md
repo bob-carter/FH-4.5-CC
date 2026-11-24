@@ -62,7 +62,7 @@ At 40 entries a version, the 611 entries left after version 1 take about 16 more
 
 ## After every entry is checked: build out the partial entries
 
-Once every queued entry has been tested, the next step (user 2026-11-24) is to build out the entries on the partial table (`build/test/report-notes.json`, `partial`: 75 rows on 2026-11-24). Each row names what works and what is missing, and its missing piece is a gap claim in `claims.json` with the reason. For each one:
+Once every queued entry has been tested, the next step (user 2026-11-24) is to build out the entries on the partial table (`build/test/report-notes.json`, `partial`: 79 rows on 2026-11-24, after version 7). Each row names what works and what is missing, and its missing piece is a gap claim in `claims.json` with the reason. For each one:
 1. Build the missing piece.
 2. Add a check quoting its claims (`quote-gen.js`). This turns the gap claims into checked ones.
 3. Remove the row from the partial table and the gap entries from `claims.json`.
@@ -175,7 +175,7 @@ Small gaps found while checking are built in the version that finds them, or the
   - Idealized Form: a "Become Idealized" ability resets to Level 1 and keeps the Level Up stats and Sacrifice Exchange losses (`lvl.ideal`).
   - Scavenger: a Dubious Consumable is eaten for 1 AP, lasts its d5 turns and is used up (a new `use.avail` on Something of Note).
   - Still gaps: Lucky's top / bottom 20 % cancel, Idealized Form's Characteristic bonuses, force-feeding a Dubious Consumable.
-- **Entries (40):** Static Burst to Reinforced Protection. Checks `cc6.*` (27 checks; map `tools/quote-map-v7.json`). Fixed:
+- **Entries (40):** Static Burst to Reinforced Protection. Checks `cc6.*` (27 checks; map `tools/quote-map-v6.json`). Fixed:
   - Auto-Revive could trigger again in the same battle after a recast (`cur.revived`).
   - Static Burst's −10 now applies to All Rolls (`ALL`).
   - Portal Slice now pays its two Barrier Rolls and skips Sharpshooter. Its Lasting Damage (`cur.lasting`) isn't restored by Rests.
@@ -188,32 +188,66 @@ Small gaps found while checking are built in the version that finds them, or the
   - Passed: Villain Heroine-dice option, Bodysack halves, Sticks & Stones, Magically Trained, Shinobi traps, Holy Justice Enforcer, Trick Riding, Gaze.
 - **Ruling questions:** none.
 
-## Version 7 (v0.7.90.0): start here
+## Version 7 (v0.7.90.0)
 
-Handoff written 2026-11-24 at the end of version 6. The working folder is `C:\Users\justi\Documents\FH-4.5-CC v0.5.4`; stay on the current branch.
+- **Entries (40):** Polarity Charge to Dedicated Warrior (the last of tier 4, the first of tier 5). Checks `cc7.*` (38 checks; Chronic Wound was already checked by `s6.chronic`). Maps `tools/quote-map-v7*.json`. Fixed:
+  - **Highlight** only ended Invisibility and Stealth at the moment it was cast. While it lasts (`flags.lit`, `litAll`), Smoke Bombs, Bael's True Invisibility, Stealth and Invisibility do nothing, and traps are ignored. Targeting a Devious Trap before it activates has no action in the sheet (traps aren't targets); the claim is quoted anyway, as Tribute's gift was in version 4.
+  - **Twilight:** the Shadow got a copy of the Caster's Mana. It now spends the Caster's (`cur.manaFrom`, `manaPayer` in more.js).
+  - **"Can only be Cast with Anima" and "Requires an Equipped Soul Fragment"** were checked only by Living Item. `soulReqBlock` (reg/shared.js) now refuses them for every Spell whose header says so: Soul Rend, Intertwined Stars, Ego Swap, Locked Potential, Animate Object, Ideal Self. Ideal Self on an Ally needs a Soul Fragment from them; Animate Object needs a Tsukumogami Item.
+  - **Soul Rend** only printed "disable it by hand". The caster now picks the Soul Characteristic (a prompt), it is switched off, and the caster gains its Soul Fragment.
+  - **Clot** prevented Bleed but didn't remove one already there.
+  - **Shining Spirit:** a blocked Special Status Effect still broke Sustained Spells (the immunity check came after `sustainBreak`).
+  - **Final Rites:** the Sustained Spells cast with it now end when the Defeat is undone (`cur.finalRites`).
+  - **Gemstone Encrustment** offered every item (Consumables too) and couldn't Transfer. It now lists the eligible kinds and can move a Gemstone, with its Mana, to another item.
+  - **White Armoury:** the Milk weapon kept the default damage. Weapons now get EPD = MJ ÷ 2 and Shields OD = MJ ÷ 2, both Light and Equipped; a Dropped one is destroyed.
+  - **Energy Blast** counted Power Bomb without Whirlwind Dance.
+  - **Cybernetics:** the immunity to Mana Burn, Flushed, Brittle, Frigid, Chilled and Petrified on a Cybernetic part was only a note (`CY_ELEM_IMM`, encounter.js `elemStatus`).
+- **Partial table: five rows added** (all with gap claims in `claims.json`):
+  - Soul Rend (it had gaps but no row): the Koinos Kosmos leftovers, Absorbing a Fragment, Recovering the Soul.
+  - Animate Object: several Items with one Dense cast.
+  - White Armoury: remote control at Far / Distant.
+  - Dedicated Warrior: MM and MR staying static through the seven listed changes.
+  - General Item Mechanics: Swap (from the sample).
+- **Bulk slice:** the Shock Collar table (`bulk.shockCollar`): every Body Part at every Power, 21 results, all right. The Ass row and the Fulgur resistance rows stay gaps: Shock Collar reads Elemental Immunity and Absorption as `x === 0` / `absorb`, but those records return `up: "neg"` / `up: "abs"`; this waits on the open Elemental Resistance ruling.
+- **Sample:** seed 7723, 10 claims, **8 failed**, all fixed (`s7.*`):
+  - Pregnancy's Leaky Teats did nothing: from Stage 4 the Breasts Lactate; Stage 5 doubles and after birth triples the Milk and Mana lost (`lactSpray`).
+  - Place (and Give, and Take from an Opponent whose Evasion is Disabled) had no action. The Positions card's take section now has all three (take.js `handAct`); Hidden Items cost double to Take. Swap is a gap.
+  - Gags: "Must Target the Head" and "Only One Gag" weren't enforced (`gagBlock2`).
+  - Dangerous Claws: Clawed Feet blocked only Footwear. Socks, Roller Skates and Jet Boots are blocked now too, unless Retractable (`clawFeetBlock`).
+  - Dedicated Warrior didn't double Regeneration's HP.
+  - Early Sacrifice Exchange (and Horny, Beast Tongue, Multi-Armed, Multi-Tentacled, Battle Dancer, Chosen Discipline) were incompatible with every Multi-Tailed; only Multi-Tailed: Immediate is. Six gap claims under Multi-Tailed's Immediate list are now checked.
+  - Cast By Material counted an undamaged item's ID as 0 (`itemIdNow`).
+  - Chi Block had no Arm, Tail, Long Tongue or Tentacle points (`flags.chiPart`, a `block`).
+  - Passed: Femininity Symbol's forced Orgasm, Parry with Stealth / at range.
+  - One older check changed: `item.pe.offer` Grappled the Left Arm to Gag someone; it now Grapples the Head.
+- **Ruling questions:** none.
+- **Left untested, as built:** Righteous's "without spending TP", Cybernetics' removal by the Shapeshifters, its repair list and Long Rest Mods, the Cross's banishing and Seal immunity, Dedicated Warrior's per-Trait additions list.
 
-### The 40 entries for version 7
-The next 40 not-done rows of `build/test/entry-queue.json` (tier 4): Polarity Charge, Polarity Cushion, Polarity Scatter, Static Charge, Environment Charge, Border Crossing, Beyond The Impossible, Hope, Despair, Fate Defiance, Reversed Fortune, Independence, Twilight, Highlight, Disorientation, Lacerate, Clot, Chronic Wound, Skilled Support, Final Rites, Necromancy, Soul Rend, Intertwined Stars, Locked Potential, Animate Object, Ideal Self, Meditation, Inner Flow, Shining Spirit, Heavenly Depths, Gemstone Encrustment, Enfeeble, Cold Storage, White Armoury, Righteous, Energy Blast, Cybernetics, Shock Collar, Cross, Dedicated Warrior.
-- Checks `cc7.*`, in a block `// ---- claim check v7` inserted before `// ---- claim check v6 sample`.
-- Write `tools/quote-map-v7.json`, then run quote-gen and the coverage check.
-- Cybernetics and Dedicated Warrior are large (see DW-UPGRADE-SWEEP.md): test their main tables and record what doesn't fit as gaps.
-- Small gaps found along the way: build them in the same version.
+## Version 8 (v0.7.91.0): start here
 
-### How versions 2 to 6 were run (do the same)
+Handoff written 2026-11-24 at the end of version 7. The working folder is `C:\Users\justi\Documents\FH-4.5-CC v0.5.4`; stay on the current branch.
+
+### The 40 entries for version 8
+The next 40 not-done rows of `build/test/entry-queue.json` (tier 5): Animal Ears, Shield Bearer, Super Mode Transformation, Lactation, Chi Block, Popularity Contest, Apparition, Item Proficiency, Scavenger, Metallic Frame, Immortal, Milk Rifle, Multi-Tentacled, Mana Barrier, One-Man Army, Seductive Whisper, Modification Tentacle, Vitality Powered, Toxicology, Otherworldly Entity, Bodysack, Wondrous Wings, Armless, Empyreal Plane, Serpentine Creature, Clothing Powered, Battle Dancer, Unrefined Gemstone, Adrenaline Rush, Gremlin, Animalistic, Obedience Reward, Attack Order, Lead Weight, Elemental Imbalance, Bell Collar, Afro, Aphrodisiac Cum, Brainwashing Cum, Brace Yourself.
+- Checks `cc8.*`, in a block `// ---- claim check v8` inserted before `// ---- claim check v7 sample`.
+- Write `tools/quote-map-v8.json` (and `-bulk`, `-sample`), add empty `"id": []` keys to `rule-sources.json`, then run quote-gen and the coverage check.
+- Small gaps found along the way: build them in the same version. Tell the user about every row added to the partial table.
+
+### How versions 2 to 7 were run (do the same)
 1. **Dump the claims and code.** For the 40 names, write each entry's claims (`require("./claims.js").check().all`, filtered by `sec`) and its `REG(...)` block to a scratch file, and read them against `build/raw/gdoc/rulebook.txt`.
 2. **One test per entry,** in a block `// ---- claim check v3` in `build/test/rules.js`, ids `cc3.<name>`. Insert it before `// ---- Base Mechanics batch 2`. Use the helpers from the cc2 block (`pair`, `cast`, `it2`, `IT`, `wpn`, `h.give`, `h.roll`, `h.accept`, `h.go`, `compute(A).rolls.X.add`, `compute(A).dice`).
 3. **Every new check needs a rulebook quote** in `build/test/rule-sources.json` (`{b, q}`, where b is Base, Body, Soul, Physical, Magic, Items or Curses; quotes support " … "). Otherwise the build stops ("checks without a source"). Version 2 generated the quotes from each entry's claim text and validated them with `require("./rule-sources.js").find(b, q)`. Add the quotes as new keys before the file's closing brace; don't re-stringify the whole file.
 4. **Fast loop:** `node build/build.js`, then `MAX=1 node build/test/tools/pw.js runner rulesCheck` (about 10 s), then read the failures from `build/test/last-rules.json` (an array of `{id, expect, got, pass}`). Tell test mistakes apart from real bugs by reading the code. For one-off probes, use `node build/test/tools/pw.js sheet <script.js>`: the script body runs in the sheet and returns a string.
 5. **Fixes** go in `build/src/reg/` (or the shared file the rule lives in). Patch with Node scripts or Edit, never Python. Use a new `spellOk` on a Spell's record when it should refuse with nothing spent.
 6. **Bulk slice:** one cheap whole-table check, added as `bulk.<name>`.
-7. **Sample:** first copy `build/test/sample-built.json` to the scratchpad. Run `node build/test/tools/sample-built.js 10 <new seed>` (v2 used 2411, v3 3307, v4 4421, v5 5527, v6 6619), copy the result out, then put the original back. Test the 10 non-spare claims, and add an `s7.*` check for each failure you fix (insert it before `// ---- claim check v6 sample`).
-8. **Mark the 40 done** in `entry-queue.json` (`done: "0.7.90.0"`).
+7. **Sample:** first copy `build/test/sample-built.json` to the scratchpad. Run `node build/test/tools/sample-built.js 10 <new seed>` (v2 used 2411, v3 3307, v4 4421, v5 5527, v6 6619, v7 7723), copy the result out, then put the original back. Test the 10 non-spare claims, and add an `s8.*` check for each failure you fix (insert it before `// ---- claim check v7 sample`).
+8. **Mark the 40 done** in `entry-queue.json` (`done: "0.7.91.0"`).
 9. **Bump** `build/version.json` by hand (`"version"` and a new changelog entry `"v": "0.7.86.0"`), then build.
 10. **One full check:** `npm run check` from the project root (about 3 min, run it in the background). If a new `cur` field makes every golden differ (in v2, `atkTurn` did), switch that line off, rebuild and re-check to see the real differences. Trace them with `git show HEAD:"Fallen Heroine 4.5 Simulator.html" > build/test/baseline.html`, then `INSPECT="<id>" node build/test/tools/pw.js runner inspect`, then `git checkout -- build/test/baseline.html`. Then switch the line back on.
 11. **Re-record goldens** in one job: `node build/test/tools/rec.js jobs.json`, where jobs.json is `[[[ids], "reason"]]`. The ids are the keys of `build/test/golden.json` that changed (or all of them).
 12. **Commit** with `git add -u` and `git -c user.name=Claude -c user.email=noreply@anthropic.com commit -F msgfile`, ending in the Co-Authored-By line. Never add `build/test/backups/`, `imports/Slaver Triad/Slaver_Lieutenant.png` or `DW-UPGRADE-SWEEP.md`.
-13. **Zip:** copy the HTML as `index.html` and Compress-Archive it to `itch\Fallen Heroine 4.5 Simulator v0.7.90.0 (itch.io).zip`.
-14. **Report:** the entries tested, what failed and was fixed, the bulk slice, the sample's failure count, the full-check numbers and the ruling questions (with your assumed answers). Add a "Version 7" section here and the questions to RULES-FOR-CLARIFICATION.md (Open).
+13. **Zip:** copy the HTML as `index.html` and Compress-Archive it to `itch\Fallen Heroine 4.5 Simulator v0.7.91.0 (itch.io).zip`.
+14. **Report:** the entries tested, what failed and was fixed, the bulk slice, the sample's failure count, the full-check numbers and the ruling questions (with your assumed answers). Add a "Version 8" section here and the questions to RULES-FOR-CLARIFICATION.md (Open).
 
 ### Standing rules (from the user)
 - **Local only:** never mention GitHub, pushing or PRs. Never switch branches, stash or reset.
@@ -260,3 +294,11 @@ It prints nothing when each check covers exactly its claims. A "Requires …" li
 ### Version 6 lessons
 - A single place every heal passes through (here `blessedF(st, "Loved Existence")`) is the cheapest way to enforce a "no HP Recovery" rule. Look for such a funnel before patching call sites.
 - A clothing item's kind reports `apparel` too: exclude `it.cloth` when a rule names Accessories but not clothing.
+
+### Version 7 lessons
+- An object key built with `+` (`{"a|"+x:1}`) is a syntax error that crashes the whole rules page ("Target crashed"), not one check. Write `{["a|"+x]:1}`. To find a crashing check, comment out halves of the block in a scratch copy of rules.js and rerun.
+- `pair()` leaves `ST` on the second character, so `computeFor(X)` returns its cached `C` from before the test changed it. Call `h.go(X)` before reading.
+- A header condition checked by one entry's record (Living Item's Soul Fragment) is often missing on its siblings. When one Spell checks a shared header phrase, grep the phrase and enforce it once, by the header text.
+- A quote that is a substring of another entry's header line (Living Item's "Requires an Equipped Soul Fragment | Can only be Cast with Anima.") marks that other header checked too. Treat an entry's checked header claims as possibly borrowed.
+- "Only the Immediate kind" is written `"Name: Option"` in `inc` (`ownsAny` matches the tier); the name guard needs a review line for it.
+

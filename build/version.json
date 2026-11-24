@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.89.0",
+  "version": "0.7.90.0",
   "changelog": [
+    {
+      "v": "0.7.90.0",
+      "date": "2026-11-24",
+      "notes": [
+        "Claim check v7: 40 entries tested: Highlight now disables Smoke Bombs, True Invisibility, Stealth and Invisibility while it lasts and traps are ignored; Twilight's Shadow casts with its Caster's Mana; the Animakinesis Spells need Anima and (where listed) an Equipped Soul Fragment; Soul Rend takes the chosen Soul Characteristic and gives a Soul Fragment; Clot removes Bleed; Shining Spirit's immunity no longer breaks Sustained Spells; Final Rites' Sustained Spells end when the Defeat is undone; Gemstone Encrustment can Transfer a Gemstone and only Embeds into the listed kinds; White Armoury makes Weapons or Shields with the right Damage and OD, Light and destroyed when Dropped; Energy Blast counts Power Bomb only with Whirlwind Dance; Cybernetic parts are immune to the six listed Elemental Status Effects",
+        "Claim check v7 sample fixes: Pregnancy's Leaky Teats (Lactation from Stage 4, doubled / tripled Milk and Mana loss); Give, Place and Take (Evasion Disabled) item actions; Gags must target the Head, one at a time; Clawed Feet block Socks, Roller Skates and Jet Boots; Dedicated Warrior doubles Regeneration; only Multi-Tailed: Immediate is incompatible with Early Sacrifice Exchange and the others; Cast By Material counts undamaged items' ID; Chi Block's Arm, Tail, Long Tongue and Tentacle points"
+      ]
+    },
     {
       "v": "0.7.89.0",
       "date": "2026-11-24",

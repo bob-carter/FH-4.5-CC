@@ -47,8 +47,8 @@ X("Polemokinesis",{},{inc:"Utility Mage,Energy Blast,Magic Null",k:[].concat(...
 X("Dedicated Warrior",{},{k:[["+1 Physical Trait (500 MM)",{TPP:1,MM:-500},20],["+1 Roll Bonus (250 MM)",{MM:-250},100],["+1 BPD (125 MM)",{BPD:1,MM:-125},100],["+1 SP (50 MM)",{SP:1,MM:-50},100],["+1 HP (25 MM)",{HP:1,MM:-25},200],["+1 Physical Trait (20 MR)",{TPP:1,MR:-20},20],["+1 Roll Bonus (10 MR)",{MR:-10},100],["+1 BPD (5 MR)",{BPD:1,MR:-5},100],["+1 SP (2 MR)",{SP:1,MR:-2},100],["+1 HP (1 MR)",{HP:1,MR:-1},200]],note:"Cannot spend Mana. Roll Bonuses bought here go in the manual modifier column for the roll you choose."});
 X("Vitality Powered",{},{inc:"Mana Powered,Clothing Powered",fl:{dice:"HP"}});
 X("Clothing Powered",{},{inc:"Mana Powered,Vitality Powered",fl:{dice:"CD"}});
-X("Chosen Discipline",{AP:1},{inc:"Multi-Tailed",t:[["Physical (Spells disabled)",{}],["Magic (Physical Attacks disabled)",{}]]});
-X("Battle Dancer",{AP:2},{inc:"Serpentine Creature,Multi-Tailed",f:{OFF:"-10*LEGSBOUND"},note:"+2 AP (Legs only) is lost while a leg is Bound or at 0 HP; −10 Offensive per Bound/0 HP leg is applied automatically."});
+X("Chosen Discipline",{AP:1},{inc:"Multi-Tailed: Immediate",t:[["Physical (Spells disabled)",{}],["Magic (Physical Attacks disabled)",{}]]});
+X("Battle Dancer",{AP:2},{inc:"Serpentine Creature,Multi-Tailed: Immediate",f:{OFF:"-10*LEGSBOUND"},note:"+2 AP (Legs only) is lost while a leg is Bound or at 0 HP; −10 Offensive per Bound/0 HP leg is applied automatically."});
 X("Apothecary",{});
 X("Toxicology",{},{t:[["Toxic Trip",{}],["Mana Madness",{}],["Primrose Path",{}],["Dulled Desire",{}],["Bone Brittle",{}],["Anticoagulant Agent",{}],["Simulated Slumber",{}],["Numbed Nerves",{}],["Heavenway High",{}]]});
 X("Shinobi No Jutsu",{ATT:-20,GRA:-20},{_from:"Physical Roll it’s being applied to."});   // its own heading, not the Toxicology table row
@@ -68,7 +68,7 @@ X("Otherworldly Entity",{},{c:[["Entity summoned (rolls & damage ½, AP ½)",{"O
 X("Faithful Companion",{});
 X("Hard Worker",{TP:-1,"OFF*":2,"EVA*":2,"BAR*":2,"CHA*":2,"SHD*":2,"RES*":2},{inc:"Master Of None,Master of One,Special",fl:{tpRate:0.5}});
 X("Master of One",{},{inc:"Master Of None,Reserved Spirit,Reckless Drive,Special,Hard Worker",t:["ATT","GRA","LEW","CUR","VIO","EVA","BAR","RES","SHD","CHA"].map(r=>[r+" static 100",{},{},[],[],{static100:r}])});
-X("Early Sacrifice Exchange",{},{inc:"Multi-Tailed,Multi-Armed"});
+X("Early Sacrifice Exchange",{},{inc:"Multi-Tailed: Immediate,Multi-Armed"});
 X("Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation",{},{inc:"Magic Null"});
 X("The Art of War",{});
 X("Dramatic Call",{});

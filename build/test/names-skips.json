@@ -7,5 +7,6 @@
  "data|fx:Miniaturize@Magnificent": "fine: a req that is met by being under a Spell effect at a tier (locks.js reqFx), not an entry",
  "data|fx:Embiggen@Magnificent": "fine: a req that is met by being under a Spell effect at a tier (locks.js reqFx), not an entry",
  "data|Handicapped: Missing Arm": "fine: an entry with that option (incHas → ownsAny)",
+ "data|Multi-Tailed: Immediate": "fine: an entry with that option (incHas → ownsAny); only the Immediate kind is incompatible (claim check v7 sample)",
  "reg/mods-koinos.js|Koinos Kosmos": "fine: a record for the Tsukumogami Koinos Kosmos item modes (Mastery / Endow / Gift), not an entry; its slots look up the Souls themselves"
 }

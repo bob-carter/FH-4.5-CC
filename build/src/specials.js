@@ -30,7 +30,12 @@ const CHI = {
   Ass: { txt: "Lewd Rolls", dis: ["LEW"] },
   Hips: { txt: "Violate Rolls", dis: ["VIO"] },
   Leg: { txt: "Evasion Rolls", dis: ["EVA"] },
-  Wings: { txt: "Airborne (Wings only)", flags: { noFly: 1 } }
+  Wings: { txt: "Airborne (Wings only)", flags: { noFly: 1 } },
+  // these points stop that Body Part making Any Actions (flags.chiPart, the Chi Block record's block)
+  Arm: { txt: "Actions with that Arm", part: /Arm/ },
+  Tail: { txt: "Actions with that Tail", part: /Tail/ },
+  "Long Tongue": { txt: "Actions with the Tongue", part: /Tongue/ },
+  Tentacle: { txt: "Actions with that Tentacle", part: /Tentacle/ }
 };
 // they own the entry or hold the item, or the roll's avail() says anyone may make it (ordering a Collared opponent)
 const srHas = n => hasName(ST, n) || hasItem(ST, n) || !!(SR[n] && SR[n].avail && SR[n].avail());

@@ -186,6 +186,7 @@ function afterBind(path, val) {
         R = o && REGS[(BYKEY[o.key] || {}).n];
       const why =
         (R && typeof R.equipBlock === "function" ? regSafe(R, "equipBlock", () => R.equipBlock(ST, o)) : "") ||
+        (o && gagBlock2(ST, o)) ||
         (REG_N && o ? regFirst("equipDeny", ST, o) : "");
       if (why) {
         o.eq = false;
@@ -516,7 +517,7 @@ function doCombatRoll() {
     return;
   }
   if (ts) {
-    const blk = fxCastBlock(ts);
+    const blk = fxCastBlock(ts) || soulReqBlock(ST, ts.e);
     if (blk) {
       log("✕ " + ts.name, blk);
       commit();

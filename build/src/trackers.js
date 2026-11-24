@@ -207,7 +207,7 @@ function trapCheck(st, fromG, toG) {
     const O = tabOf(tr.owner);
     if (!O || O === st || (isAlly(O, st) && !tr.allies)) return;
     if (tr.group !== fromG && tr.group !== toG) return;
-    if (regFirst("trapImmune", st, tr) || (fxFlag(st, "airborne") && tr.kind === "Rune Trap")) return;
+    if (regFirst("trapImmune", st, tr) || (fxFlag(st, "airborne") && tr.kind === "Rune Trap") || litAll()) return;
     if (tr.keep) tr.sprung = 1;
     else ENC.traps = ENC.traps.filter(x => x !== tr); // tr.keep: it stays on its Position
     if (tr.prison) {

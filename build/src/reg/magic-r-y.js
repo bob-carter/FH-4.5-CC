@@ -791,8 +791,35 @@ REG("Soul Rend", {
     spell: 1,
     def: ["RES"],
     replace: 1,
-    land: () =>
-      "Soul Rend: disable one Soul Characteristic of the caster's choice (switch it off under Characteristics)"
+    // landed (ST = the target): the caster picks one of their Soul Characteristics (a prompt on the caster's sheet)
+    land: p => {
+      const A = tabOf(p.fromId);
+      const L = ST.chars.filter(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].b === "Soul");
+      if (!A || !L.length) return "Soul Rend: no Soul Characteristic to take";
+      (A.prompts = A.prompts || []).push({
+        id: uid(),
+        title: "Soul Rend",
+        text: "Your Soul Rend landed on " + tabName(ST) + ". Which Soul Characteristic do you take?",
+        btns: L.map(o => ({ label: BYKEY[o.key].n, fn: "soulRend", arg: { t: TAB_ID(ST), id: o.id } }))
+      });
+      return "Soul Rend: " + tabName(A) + " chooses a Soul Characteristic to take";
+    }
+  },
+  // the chosen Soul Characteristic is Disabled (off, rent) and the caster gains a Soul Fragment of it
+  prompts: {
+    soulRend(a) {
+      const t = tabOf(a.t),
+        o = t && t.chars.find(x => x.id === a.id);
+      if (!o) return;
+      o.on = false;
+      o.rent = TAB_ID(ST);
+      const n = BYKEY[o.key].n;
+      giveItem(ST, "Something of Note", "Soul Fragment (" + tabName(t) + ": " + n + ")", {
+        soulOf: a.t,
+        soulChar: o.key
+      });
+      log("Soul Rend", n + " torn from " + tabName(t) + " · Soul Fragment gained");
+    }
   }
 });
 REG("Space Lock", {
@@ -1153,7 +1180,7 @@ REG("Twilight", {
           n++;
         }
       });
-      s.cur.mm = ST.cur.mm;
+      s.cur.manaFrom = TAB_ID(ST); // its Spells' Mana comes from the Caster (more.js manaPayer)
       return "The Shadow can cast " + n + " of your Spells (Mana comes from you)";
     }
   }
@@ -1424,9 +1451,35 @@ REG("Weightless", {
   })
 });
 REG("White Armoury", {
+  order: 5,
+  // Dropping a White Armoury Item instantly Destroys it
+  always: {
+    sync(st) {
+      const L = (st.items || []).filter(o => o.milkMade && o.dropped);
+      if (!L.length) return;
+      st.items = st.items.filter(o => !L.includes(o));
+      st.log.unshift({
+        title: "White Armoury",
+        body: L.map(itemName).join(", ") + " dropped: destroyed",
+        turn: st.cur.turn,
+        t: Date.now()
+      });
+    }
+  },
   ability: {
     cost: { AP: 1 },
-    ui: () => numIn("MJ"),
+    ui: () =>
+      numIn("MJ") +
+      sel(
+        "",
+        [
+          ["W", "Weapon"],
+          ["S", "Shield"]
+        ],
+        "W",
+        'class="abil-in" data-in="k" style="width:auto"'
+      ),
+    // MJ ÷ 2 = its Damage and OD (OD at least 1); Light, Equipped on creation (Maternal Symbol: MJ = Damage or HP)
     use: i => {
       const n = Math.min(+i.n || 0, trkGet(ST, "mj"));
       const v = boosted(ST, "White Armoury") ? n : fl(n / 2);
@@ -1435,8 +1488,23 @@ REG("White Armoury", {
         return false;
       }
       trkAdd(ST, "mj", -n);
-      giveItem(ST, "Weapon User", "Milk weapon (" + n + " MJ: damage & OD " + v + ")", { od: v });
-      return "Milk weapon from " + n + " MJ (damage & OD " + v + ")";
+      const sh = i.k === "S",
+        w = WEIGHTS.Light;
+      if (sh)
+        giveItem(ST, "Shield Bearer", "Milk Shield (" + n + " MJ: OD " + v + ")", {
+          od: v,
+          milkMade: 1,
+          tierSet: ["Milk", {}, {}, [], [], { w, od: v }]
+        });
+      else
+        giveItem(ST, "Weapon User", "Milk Weapon (" + n + " MJ: +" + v + " EPD, OD " + v + ")", {
+          od: v,
+          milkMade: 1,
+          tierSet: ["Milk", { EPD: v }, {}, [], [], { w, od: v }]
+        });
+      return (
+        "Milk " + (sh ? "Shield" : "Weapon") + " from " + n + " MJ (" + (sh ? "" : "+" + v + " EPD, ") + "OD " + v + ")"
+      );
     }
   }
 });

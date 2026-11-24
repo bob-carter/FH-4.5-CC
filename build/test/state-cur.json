@@ -1219,6 +1219,14 @@
    "lifetime": "saved",
    "cleared": []
   },
+  "manaFrom": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "finalRites": {
+   "lifetime": "saved",
+   "cleared": []
+  },
   "abilTwice": {
    "lifetime": "saved",
    "cleared": []

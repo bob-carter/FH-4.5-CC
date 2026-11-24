@@ -164,7 +164,23 @@ REG("Final Rites", {
       const F = ST.cur.free || (ST.cur.free = {});
       F.SPELL = (F.SPELL | 0) + 1;
       ST.cur.freeMana = 1;
-      return "Cast any one Spell now for 0 AP and 0 Mana (Sustained Spells stay until the battle ends)";
+      ST.cur.finalRites = (ST.cur.sustain || []).map(s => s.link); // the Sustained Spells from before
+      return "Cast any one Spell now for 0 AP and 0 Mana (Sustained Spells stay until the battle ends or the Defeat is undone)";
+    }
+  },
+  order: 5,
+  // a Sustained Spell cast with it (0 Mana upkeep) lasts until the End of Battle, or until their Defeat is Nullified
+  always: {
+    sync(st) {
+      const was = st.cur.finalRites;
+      if (!was || computeFor(st).hpOf("Main Body") <= 0) return;
+      delete st.cur.finalRites;
+      (st.cur.sustain || [])
+        .filter(s => !was.includes(s.link))
+        .forEach(s => sustainCancel(st, s.link, "Defeat undone"));
+    },
+    battleEnd(st) {
+      delete st.cur.finalRites;
     }
   }
 });
@@ -377,20 +393,43 @@ REG("Gemstone Encrustment", {
   ability: {
     cost: { AP: 2 },
     ui: () => {
-      const L = ST.items.concat(ST.clothes).filter(o => o.parts || BYKEY[o.key]);
+      const L = gemEncTargets(ST),
+        F = L.filter(o => (o.mods || []).some(m => m && m.n === "Gemstone Accessory"));
       return (
         sel(
           "",
           L.map(o => [o.id, itemName(o)]),
           "",
           'class="abil-in" data-in="k" style="width:auto"'
-        ) + numIn("Max MM to sacrifice", 100)
+        ) +
+        sel(
+          "",
+          [["", "Manifest a new Gemstone"]].concat(F.map(o => [o.id, "Transfer from " + itemName(o)])),
+          "",
+          'class="abil-in" data-in="f" style="width:auto"'
+        ) +
+        numIn("Max MM to sacrifice", 100)
       );
     },
     use: i => {
-      const o = ST.items.concat(ST.clothes).find(x => x.id === i.k);
+      const L = gemEncTargets(ST),
+        o = L.find(x => x.id === i.k);
+      if (!o) return false;
+      // Transfer: an existing Gemstone is Removed from One Item and Embedded into Another (with its Mana)
+      if (i.f) {
+        const s = L.find(x => x.id === i.f),
+          m = s && s !== o && (s.mods || []).find(x => x && x.n === "Gemstone Accessory");
+        if (!m) return false;
+        s.mods = s.mods.filter(x => x !== m);
+        (o.mods = o.mods || []).push(m);
+        if (s.gemMM) {
+          o.gemMM = s.gemMM;
+          delete s.gemMM;
+        }
+        return "Gemstone moved from " + itemName(s) + " to " + itemName(o);
+      }
       const n = Math.max(0, +i.n || 0);
-      if (!o || !n) return false;
+      if (!n) return false;
       const g =
         GEMS.slice()
           .reverse()
@@ -406,6 +445,12 @@ REG("Gemstone Encrustment", {
     }
   }
 });
+// what a Gemstone can be Embedded into: a Weapon, Shield, Apparel, Utility, Pacification Equipment or Something in the Inventory (clothing
+// counts as Apparel)
+const gemEncTargets = st =>
+  st.items
+    .filter(o => BYKEY[o.key] && modEligible("Gemstone Accessory", itemKind(o)))
+    .concat(st.clothes.filter(o => o.parts || BYKEY[o.key]));
 REG("Glacialis: Corrupted", {
   // the Elemental imbue (specials.js IMBUE): rolls it can go on, what it does when the roll lands, status = its Elemental Status Effect
   imbue: {
@@ -882,6 +927,14 @@ REG("Honeyed Words", {
     }
   }
 });
+// Highlight (Omni, Sustained): while it lasts, Smoke Bombs, Bael's True Invisibility, Stealth and Invisibility are disabled (litAll:
+// seesThrough, fxDiceVs, rollTargets) and traps are ignored (trapCheck); casting it also ends Invisibility and Stealth (castFx)
+REG("Highlight", {
+  spellFx: () => ({
+    flags: { lit: 1 },
+    note: "Everyone and every trap is visible: Smoke Bombs, True Invisibility, Stealth and Invisibility do nothing; traps are ignored"
+  })
+});
 REG("Hope", {
   spellFx: () => ({ dice: { CORE: 100 }, note: "Offensive, Evasion, Escape and Struggle use d100" })
 });
@@ -1100,6 +1153,19 @@ REG("Hypnotic Suggestion", {
   }
 });
 REG("Ideal Self", {
+  // on an Ally: a Soul Fragment from them must be Equipped (one that names someone else doesn't count)
+  spellOk: t =>
+    !t ||
+    t === ST ||
+    ST.items.some(
+      x =>
+        x.eq !== false &&
+        !x.dropped &&
+        /Soul Fragment/.test(itemName(x)) &&
+        (!/\(/.test(itemName(x)) || itemName(x).includes(tabName(t)))
+    )
+      ? ""
+      : "needs an Equipped Soul Fragment from " + tabName(t),
   spell: t => {
     const c = computeFor(t);
     const m = {};

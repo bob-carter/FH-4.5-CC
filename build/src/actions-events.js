@@ -28,6 +28,17 @@ const ACT = {
     takeAct(el.dataset.t, el.dataset.id);
     commit();
   },
+  // Place / Give an item (take.js): the item picked in the row's selector
+  placeItem(el) {
+    const s = el.parentNode && el.parentNode.querySelector('[data-in="placeItem"]');
+    handAct("place", el.dataset.t, s ? s.value : "");
+    commit();
+  },
+  giveItem(el) {
+    const s = el.parentNode && el.parentNode.querySelector('[data-in="giveItem"]');
+    handAct("give", el.dataset.t, s ? s.value : "");
+    commit();
+  },
   // Henshin A Go Go Baby! · Ideal Tsukumogami: switch to the item's other form (reg/mods-tsuku.js)
   henshinSwap(el) {
     const o = ST.items.find(x => x.id === el.dataset.id),

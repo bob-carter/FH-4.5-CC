@@ -18441,5 +18441,875 @@
    "b": "Items",
    "q": "Something about their Item feels as if it is alive. Any Weapon, Shield, Accessory, Utility, Pacification Equipment, or Something earned during Character Creation can be given an Idios Kosmos or Koinos Kosmos Characteristic, granting the Item itself strange properties."
   }
+ ],
+ "cc7.polarityCharge": [
+  {
+   "b": "Magic",
+   "q": "Using the mysterious power of magnetism, a Character can apply Positive or Negative magnetic forces onto Anybody including Themselves. There is a limit of Two Charges that can exist at any given moment during Battle regardless of who Cast the Spell. Additionally, only Two Single Targets or One Group can be affected by Polarity Charge at One Time."
+  }
+ ],
+ "cc7.cushion": [
+  {
+   "b": "Magic",
+   "q": "Attracted Allies will no longer stick to each other, allowing them to make Evasion Rolls."
+  }
+ ],
+ "cc7.scatter": [
+  {
+   "b": "Magic",
+   "q": "Can Unbind a Character by Repelling them from the Opponent who captured them. If Multiple Opponents are Binding them, all of them must be given a Charge."
+  }
+ ],
+ "cc7.staticCharge": [
+  {
+   "b": "Magic",
+   "q": "All Opponents with a Charge will receive Triple Damage from Fulgur: Pure and Double the Effects (Sensitivity Roll Modifier / Roll Dice Size) from Fulgur: Corrupted."
+  }
+ ],
+ "cc7.envCharge": [
+  {
+   "b": "Magic",
+   "q": "Using the mysterious power of magnetism, a Character can apply Positive or Negative magnetic forces to large objects or the very ground itself with Polarity Charge. Only One Target can be affected by Environment Charge at One Time. Selecting a Second Target will remove the previous Charge made. When placed, it will be given its own Position to keep track of it. Any Character with a Positive or Negative Charge will be Repelled or Attracted to the Charged Position depending on what Charge they have."
+  }
+ ],
+ "cc7.borderCrossing": [
+  {
+   "b": "Magic",
+   "q": "The convenience of Portal Creation can allow for quick travel and Offensive tactics. All Rolls made Cost Mana Equivalent to the Number Rolled."
+  }
+ ],
+ "cc7.beyond": [
+  {
+   "b": "Magic",
+   "q": "All Offensive, Evasion, Escape, Struggle, and Resistance Roll Results can exceed 100 or go below 0. This affects All Characters."
+  }
+ ],
+ "cc7.hopeDespair": [
+  {
+   "b": "Magic",
+   "q": "All Offensive, Evasion, Escape, and Struggle Rolls will be done with a 100 Sided Dice as long as said Rolls are not Disabled."
+  },
+  {
+   "b": "Magic",
+   "q": "All Offensive, Evasion, Escape, and Struggle Rolls will be done with a 10 Sided Dice as long as said Rolls are not Disabled."
+  }
+ ],
+ "cc7.fateDefiance": [
+  {
+   "b": "Magic",
+   "q": "Don’t succumb. Any Action that would directly lead to the Defeat of a Character under the influence of Fate Defiance will be preemptively prevented from happening."
+  }
+ ],
+ "cc7.reversed": [
+  {
+   "b": "Magic",
+   "q": "All Successful Rolls will instead become Failures and vice versa."
+  }
+ ],
+ "cc7.independence": [
+  {
+   "b": "Magic",
+   "q": "Shadow can detach itself from its Caster. Is capable of changing its Position independent of the Caster."
+  }
+ ],
+ "cc7.twilight": [
+  {
+   "b": "Magic",
+   "q": "Shadow can Cast any Spell available to the Caster except Umbrakinesis. Mana is taken from Caster."
+  }
+ ],
+ "cc7.highlight": [
+  {
+   "b": "Magic",
+   "q": "Give a guiding light to all. Make All Characters and Traps (Rune / Devious / Sticky) highly visible to everyone. Bael: True Invisibility, Smoke Bombs, Stealth, and Invisibility are rendered useless, Disabling their Effects. Traps become trivial to avoid, allowing Characters to ignore them and Target Devious Traps without having to wait for them to Activate."
+  }
+ ],
+ "cc7.disorientation": [
+  {
+   "b": "Magic",
+   "q": "Lasts Only 1 Turn. Can be Negated by an Armor Piece Equipped to the Head."
+  }
+ ],
+ "cc7.lacerate": [
+  {
+   "b": "Magic",
+   "q": "Cause wounds to open up and suddenly appear on the Opponent. They can inflict a Guaranteed Bleed on a Character with an Attack Roll unless they are Immune. This cannot be evaded or defended against, but can be prevented by challenging the Attack Roll with a Struggle Roll."
+  }
+ ],
+ "cc7.clot": [
+  {
+   "b": "Magic",
+   "q": "Better than nothing. Prevents Body Parts, except for the Main Body, from dropping to Zero HP. Also has the added benefit of Preventing and Removing Bleed."
+  }
+ ],
+ "cc7.skilledSupport": [
+  {
+   "b": "Magic",
+   "q": "Two Roll Bonuses or Penalties can be used with a Single Cast of either Empower or Depower."
+  }
+ ],
+ "cc7.finalRites": [
+  {
+   "b": "Magic",
+   "q": "Go out swinging. Upon Defeat, Any One Spell in their possession can be Automatically Cast for 0 AP and Mana. Sustained Spells will remain Active until the End of Battle or their Defeat has been Nullified."
+  }
+ ],
+ "cc7.necromancy": [
+  {
+   "b": "Magic",
+   "q": "All Resurrected Characters will be given Undead."
+  }
+ ],
+ "cc7.soulRend": [
+  {
+   "b": "Magic",
+   "q": "Tear apart and remove a crucial piece of a Soul from a Character. This can be used to Remove One Soul Characteristic of choice from the unfortunate Character, Disabling it. The Character being Targeted can make a Resistance Roll to prevent Soul Rend from stealing parts of their very being."
+  }
+ ],
+ "cc7.intertwined": [
+  {
+   "b": "Magic",
+   "q": "Using the connection a Soul Fragment has to its original host, the Character can weave together the original host to themselves or a different Character using a Second Soul Fragment from the chosen Target. Those who had their Souls tied into one will be able to use each other’s Traits as if they were their own."
+  }
+ ],
+ "cc7.lockedPotential": [
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Single-Target | Tier: Moderate | Requires an Equipped Soul Fragment | Can only be Cast with Anima."
+  },
+  {
+   "b": "Magic",
+   "q": "Using the connection a Soul Fragment has to its original host, the Character can forcibly suppress the Soul and identity of the person they stole it from, Disabling their Traits."
+  }
+ ],
+ "cc7.animateObject": [
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Sustained Spell | Single-Target | Tier: Any | Requires a Tsukumogami Item Can only be Cast with Anima."
+  }
+ ],
+ "cc7.idealSelf": [
+  {
+   "b": "Magic",
+   "q": "Blossom into the best version of oneself. All Additive and Subtractive Roll Penalties from Characteristics are Removed. Requires a Soul Fragment from their Ally to be Equipped in order to use Ideal Self on them."
+  }
+ ],
+ "cc7.meditation": [
+  {
+   "b": "Magic",
+   "q": "Breath in. Breath out. All Damage inflicted on their Soul is mended by drawing in the residual spiritual power surrounding them. Max Total HP is completely Restored. This does not Restore HP, only their Max Total HP. All HP Lost from Damage or having their Max Total Reduced will remain."
+  }
+ ],
+ "cc7.innerFlow": [
+  {
+   "b": "Magic",
+   "q": "They have gained awareness of every inch of their being, elevating their ability to Imbue Anima within themselves and Items. Cost to Imbue is Reduced from 2 AP to 1 AP."
+  }
+ ],
+ "cc7.shiningSpirit": [
+  {
+   "b": "Magic",
+   "q": "Protect yourself from anything that could cause abnormalities in your Soul. Immunity to All Special Status Effects."
+  }
+ ],
+ "cc7.heavenlyDepths": [
+  {
+   "b": "Magic",
+   "q": "Proper manipulation of a Soul requires extensive knowledge and precision to become efficient without becoming wasteful. The Cost for All Anima Imbued Spells is Halved (Rounded Down)."
+  }
+ ],
+ "cc7.gemstone": [
+  {
+   "b": "Magic",
+   "q": "Using their Mana, a Character can Manifest or Transfer a Gemstone Accessory and Embed it into a Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something within their Inventory."
+  }
+ ],
+ "cc7.enfeeble": [
+  {
+   "b": "Magic",
+   "q": "Turn their powerful muscles into soft dough. Base Physical Damage is Reduced depending on the Spell Tier."
+  }
+ ],
+ "cc7.coldStorage": [
+  {
+   "b": "Magic",
+   "q": "Any MJ gathered in Battle will be retained after it has Ended."
+  }
+ ],
+ "cc7.whiteArmoury": [
+  {
+   "b": "Magic",
+   "q": "Active | Cost: 1 AP | Requires Milk … Utilize Milk to materialize a Weapon or Shield. They can create as many Items as they want as long as they have enough Milk."
+  },
+  {
+   "b": "Magic",
+   "q": "Utilize Milk to materialize a Weapon or Shield. They can create as many Items as they want as long as they have enough Milk."
+  },
+  {
+   "b": "Magic",
+   "q": "Both Damage and OD of Any Item is Determined by how much MJ is used in the creation of the Item. OD must be at least 1 in order to form the desired Item."
+  },
+  {
+   "b": "Magic",
+   "q": "All White Armoury Items are Light. Dropping will instantly Destroy them. Everything can be Automatically Equipped upon being Materialized."
+  }
+ ],
+ "cc7.righteous": [
+  {
+   "b": "Soul",
+   "q": "Characters can intentionally Sacrifice parts of their very being to Brand themselves with Blessings, gaining their Effects in Battle as Traits without the need to spend TP. Each Blessing gained in this manner will incur a -2 Penalty to All Offensive and Reactionary Rolls (Except Sensitivity)."
+  },
+  {
+   "b": "Soul",
+   "q": "Multiple Blessings can be Branded at once. Both the Trait and Blessing itself will be Disabled if the Body Part it is Branded on has 0 HP."
+  }
+ ],
+ "cc7.energyBlast": [
+  {
+   "b": "Soul",
+   "q": "By foregoing the necessary steps to formulate proper Combat Spells and losing their ability to Cast them, the Character can release bursts of raw Mana at Opponents. Each Energy Blast created will cost 20 Mana and inflict 2 Damage by Default. Can Target Near, Far, and Distant Opponents."
+  },
+  {
+   "b": "Soul",
+   "q": "Damage can be improved with Certain Traits and Characteristics that are compatible with Energy Blast, adding an Additional 2 Damage with each one. Each listed Characteristic or Trait can apply their Effect to Energy Blast."
+  },
+  {
+   "b": "Soul",
+   "q": "- Compatible Traits"
+  },
+  {
+   "b": "Soul",
+   "q": "- Whirlwind Dance"
+  },
+  {
+   "b": "Soul",
+   "q": "- No Need for Spells"
+  },
+  {
+   "b": "Soul",
+   "q": "- Weapon Mastery"
+  },
+  {
+   "b": "Soul",
+   "q": "- Full Force"
+  },
+  {
+   "b": "Soul",
+   "q": "- Full Force … - Armor Piercing Blow"
+  },
+  {
+   "b": "Soul",
+   "q": "- Feint"
+  },
+  {
+   "b": "Soul",
+   "q": "- Quick Strike"
+  },
+  {
+   "b": "Soul",
+   "q": "- Quick Strike … - Lock On"
+  },
+  {
+   "b": "Soul",
+   "q": "- Body Sacrifice"
+  },
+  {
+   "b": "Soul",
+   "q": "- Rapid Fire"
+  },
+  {
+   "b": "Soul",
+   "q": "- Power Bomb: Whirlwind Dance Required"
+  },
+  {
+   "b": "Soul",
+   "q": "- Overcharged:"
+  },
+  {
+   "b": "Soul",
+   "q": "- Fulgur: Pure Only"
+  },
+  {
+   "b": "Soul",
+   "q": "- Incendium: Pure Only"
+  },
+  {
+   "b": "Soul",
+   "q": "- Glacialis: Pure Only"
+  },
+  {
+   "b": "Soul",
+   "q": "- Terra: Pure Only"
+  },
+  {
+   "b": "Soul",
+   "q": "- Ventus: Pure Only"
+  },
+  {
+   "b": "Soul",
+   "q": "- Nympha: Pure Only"
+  },
+  {
+   "b": "Soul",
+   "q": "- Tri Elemental Mastery: Pure Only"
+  },
+  {
+   "b": "Soul",
+   "q": "- Tri Elemental Mastery: Pure Only … - Sacratus"
+  },
+  {
+   "b": "Soul",
+   "q": "- Sacratus … - Malignus"
+  },
+  {
+   "b": "Soul",
+   "q": "- Yang Ying Mastery"
+  },
+  {
+   "b": "Soul",
+   "q": "- True Elemental Mastery: Pure Only"
+  },
+  {
+   "b": "Soul",
+   "q": "- Elemental Boost"
+  },
+  {
+   "b": "Soul",
+   "q": "- Anima"
+  },
+  {
+   "b": "Soul",
+   "q": "- Compatible Characteristics"
+  },
+  {
+   "b": "Soul",
+   "q": "- Compatible Characteristics … - Prodigious Spellslinger"
+  },
+  {
+   "b": "Soul",
+   "q": "- Compatible Characteristics … - Elemental Affinity"
+  },
+  {
+   "b": "Soul",
+   "q": "- Compatible Characteristics … - Magical Girl Transformation"
+  },
+  {
+   "b": "Soul",
+   "q": "- Compatible Characteristics … - Super Mode Transformation"
+  },
+  {
+   "b": "Soul",
+   "q": "- Super Mode Transformation … - Transformative Mech Suit"
+  }
+ ],
+ "cc7.cybernetics": [
+  {
+   "b": "Body",
+   "q": "All Cybernetic Body Parts are Immune to All Physical Status Effects and a Select Number of Elemental Status Effects."
+  },
+  {
+   "b": "Body",
+   "q": "- Mana Burn"
+  },
+  {
+   "b": "Body",
+   "q": "- Flushed"
+  },
+  {
+   "b": "Body",
+   "q": "- Brittle"
+  },
+  {
+   "b": "Body",
+   "q": "- Frigid"
+  },
+  {
+   "b": "Body",
+   "q": "- Chilled"
+  },
+  {
+   "b": "Body",
+   "q": "- Petrified"
+  },
+  {
+   "b": "Body",
+   "q": "Any Damage sustained to the following Cybernetic Body Parts is Halved (Rounded Down). This does not Halve Damage from Sensitivity Rolls:"
+  },
+  {
+   "b": "Body",
+   "q": "Any Damage sustained to the following Cybernetic Body Parts is Halved (Rounded Down). This does not Halve Damage from Sensitivity Rolls: … - Head"
+  },
+  {
+   "b": "Body",
+   "q": "- Head … - Arm"
+  },
+  {
+   "b": "Body",
+   "q": "- Head … - Leg"
+  },
+  {
+   "b": "Body",
+   "q": "- Main Body"
+  },
+  {
+   "b": "Body",
+   "q": "- Main Body … - Prehensile Tail"
+  },
+  {
+   "b": "Body",
+   "q": "- Beast Tongue: Long Tongue"
+  },
+  {
+   "b": "Body",
+   "q": "- Beast Tongue: Long Tongue … - Snake Body"
+  },
+  {
+   "b": "Body",
+   "q": "- Snake Body … - Tentacle"
+  },
+  {
+   "b": "Body",
+   "q": "They can only be repaired by spending Mana Equivalent to the Amount of HP Lost or with Tinker. This can only be done after Battle. Neither Resting or any of the following will be able to Restore the HP of a Cybernetic Body Part."
+  },
+  {
+   "b": "Body",
+   "q": "If a Cybernetic Body Part has its HP reduced to Zero, all Mod Bonuses for that Body Part will be Disabled. Mod Bonuses for Multi Mods are Disabled upon All Related Body Parts being reduced to Zero HP."
+  }
+ ],
+ "cc7.shockCollar": [
+  {
+   "b": "Items",
+   "q": "The owner of the remote can simulate the Collared Character with shocks, forcing them to make Sensitivity Rolls. All Sensitivity Rolls will be done with a -10 Modifier. The Targeted Body Part is Determined by a Dice and its Size is Determined by what Body Parts the Character has. Associated Penalties are Determined with a Separate 3 Sided Dice."
+  },
+  {
+   "b": "Items",
+   "q": "1. Arms | Numbed | Penalty to Attack Next Turn"
+  },
+  {
+   "b": "Items",
+   "q": "- 1 | Low Power | -5"
+  },
+  {
+   "b": "Items",
+   "q": "- 2 | Mid Power | -10"
+  },
+  {
+   "b": "Items",
+   "q": "- 3 | High Power | -15"
+  },
+  {
+   "b": "Items",
+   "q": "4. Nipples | Extra Tingly | Sensitivity Roll Penalty on the Next Lewd Attack / Cannot be Stacked."
+  },
+  {
+   "b": "Items",
+   "q": "- 1 | Low Power | +10"
+  },
+  {
+   "b": "Items",
+   "q": "- 2 | Mid Power | +15"
+  },
+  {
+   "b": "Items",
+   "q": "- 3 | High Power | +20"
+  },
+  {
+   "b": "Items",
+   "q": "8. Cock | Forced To Cum | Lose Mana. Roll to determine the amount lost."
+  },
+  {
+   "b": "Items",
+   "q": "8. Cock | Forced To Cum | Lose Mana. Roll to determine the amount lost. … - 1 | Low Power | 25 Sided Dice"
+  },
+  {
+   "b": "Items",
+   "q": "8. Cock | Forced To Cum | Lose Mana. Roll to determine the amount lost. … - 2 | Mid Power | 50 Sided Dice"
+  },
+  {
+   "b": "Items",
+   "q": "- 1 | High Power | 75 Sided Dice"
+  }
+ ],
+ "cc7.cross": [
+  {
+   "b": "Items",
+   "q": "Active | Weight: Light | Held | OD: 1/1 | Cost: 1 AP | Requires Character to be Blessed To Use"
+  },
+  {
+   "b": "Items",
+   "q": "The Cross can forcibly Cancel Sustained Spells and is effective against those with the following Characteristics:"
+  },
+  {
+   "b": "Items",
+   "q": "- Perverted Thoughts"
+  },
+  {
+   "b": "Items",
+   "q": "- Motionless Casting"
+  },
+  {
+   "b": "Items",
+   "q": "- Surgical Precision"
+  },
+  {
+   "b": "Items",
+   "q": "- Horny"
+  },
+  {
+   "b": "Items",
+   "q": "- Serpentine Creature"
+  },
+  {
+   "b": "Items",
+   "q": "- Undead"
+  },
+  {
+   "b": "Items",
+   "q": "- Gemstone Host"
+  },
+  {
+   "b": "Items",
+   "q": "- Utility Mage"
+  },
+  {
+   "b": "Items",
+   "q": "- One Spell Pony"
+  },
+  {
+   "b": "Items",
+   "q": "- Mana Barrier"
+  },
+  {
+   "b": "Items",
+   "q": "- Mana Powered"
+  },
+  {
+   "b": "Items",
+   "q": "- Prodigious Spellslinger"
+  },
+  {
+   "b": "Items",
+   "q": "- Extra Extraordinary"
+  },
+  {
+   "b": "Items",
+   "q": "- Perfect Miasma Control"
+  },
+  {
+   "b": "Items",
+   "q": "- Magical Girl Transformation"
+  },
+  {
+   "b": "Items",
+   "q": "- Carnal Mode Transformation"
+  },
+  {
+   "b": "Items",
+   "q": "- Carnal Mode Transformation … - Draconic Spirit"
+  },
+  {
+   "b": "Items",
+   "q": "- Apparition"
+  },
+  {
+   "b": "Items",
+   "q": "- Demonic"
+  },
+  {
+   "b": "Items",
+   "q": "- Tarnished Heart"
+  },
+  {
+   "b": "Items",
+   "q": "- Sin Embodiment"
+  },
+  {
+   "b": "Items",
+   "q": "- Energy Blast"
+  },
+  {
+   "b": "Items",
+   "q": "- Idol Love"
+  },
+  {
+   "b": "Items",
+   "q": "- Polemokinesis"
+  },
+  {
+   "b": "Items",
+   "q": "- Tainted"
+  },
+  {
+   "b": "Items",
+   "q": "- Tool Conversion"
+  },
+  {
+   "b": "Items",
+   "q": "- Otherworldly Entity"
+  },
+  {
+   "b": "Items",
+   "q": "- Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation"
+  }
+ ],
+ "cc7.dedicatedWarrior": [
+  {
+   "b": "Soul",
+   "q": "Mana can be Exchanged for a Permanent Bonus for Physical Traits, Rolls, Base Physical Damage, SP, or HP. Roll Bonuses can be freely applied to Any Offensive or Reactionary Roll of Choice:"
+  },
+  {
+   "b": "Soul",
+   "q": "MM | 500 = +1 | 250 = +1 | 125 = +1 | 50 = +1 | 25 = +1"
+  },
+  {
+   "b": "Soul",
+   "q": "MR | 20 = +1 | 10 = +1 | 5 = +1 | 2 = +1 | 1 = +1"
+  }
+ ],
+ "bulk.shockCollar": [
+  {
+   "b": "Items",
+   "q": "There are Different Effects depending on what Body Part is Targeted."
+  },
+  {
+   "b": "Items",
+   "q": "1. Arms | Numbed | Penalty to Attack Next Turn"
+  },
+  {
+   "b": "Items",
+   "q": "- 1 | Low Power | -5"
+  },
+  {
+   "b": "Items",
+   "q": "- 2 | Mid Power | -10"
+  },
+  {
+   "b": "Items",
+   "q": "- 3 | High Power | -15"
+  },
+  {
+   "b": "Items",
+   "q": "2. Legs | Numbed | Penalty to Evasion Next Turn"
+  },
+  {
+   "b": "Items",
+   "q": "2. Legs | Numbed | Penalty to Evasion Next Turn … - 1 | Low Power | -5"
+  },
+  {
+   "b": "Items",
+   "q": "2. Legs | Numbed | Penalty to Evasion Next Turn … - 2 | Mid Power | -10"
+  },
+  {
+   "b": "Items",
+   "q": "2. Legs | Numbed | Penalty to Evasion Next Turn … - 3 | High Power | -15"
+  },
+  {
+   "b": "Items",
+   "q": "3. Breast | Milk Spray | Lose Mana. Roll to determine the amount"
+  },
+  {
+   "b": "Items",
+   "q": "- 1 | Low Power | 25 Sided Dice"
+  },
+  {
+   "b": "Items",
+   "q": "- 2 | Mid Power | 50 Sided Dice"
+  },
+  {
+   "b": "Items",
+   "q": "- 3 | High Power | 75 Sided Dice"
+  },
+  {
+   "b": "Items",
+   "q": "4. Nipples | Extra Tingly | Sensitivity Roll Penalty on the Next Lewd Attack / Cannot be Stacked."
+  },
+  {
+   "b": "Items",
+   "q": "- 1 | Low Power | +10"
+  },
+  {
+   "b": "Items",
+   "q": "- 2 | Mid Power | +15"
+  },
+  {
+   "b": "Items",
+   "q": "- 3 | High Power | +20"
+  },
+  {
+   "b": "Items",
+   "q": "6. Pussy | Forced To Squirt | Lose Mana. Roll to determine the amount lost."
+  },
+  {
+   "b": "Items",
+   "q": "6. Pussy | Forced To Squirt | Lose Mana. Roll to determine the amount lost. … - 1 | Low Power | 25 Sided Dice"
+  },
+  {
+   "b": "Items",
+   "q": "6. Pussy | Forced To Squirt | Lose Mana. Roll to determine the amount lost. … - 2 | Mid Power | 50 Sided Dice"
+  },
+  {
+   "b": "Items",
+   "q": "6. Pussy | Forced To Squirt | Lose Mana. Roll to determine the amount lost. … - 3 | High Power | 75 Sided Dice"
+  },
+  {
+   "b": "Items",
+   "q": "7. Clit | Aching | Sensitivity Roll Penalty on the Next Lewd Attack / Cannot be Stacked."
+  },
+  {
+   "b": "Items",
+   "q": "7. Clit | Aching | Sensitivity Roll Penalty on the Next Lewd Attack / Cannot be Stacked. … - 1 | Low Power | +10"
+  },
+  {
+   "b": "Items",
+   "q": "7. Clit | Aching | Sensitivity Roll Penalty on the Next Lewd Attack / Cannot be Stacked. … - 2 | Mid Power | +15"
+  },
+  {
+   "b": "Items",
+   "q": "7. Clit | Aching | Sensitivity Roll Penalty on the Next Lewd Attack / Cannot be Stacked. … - 3 | High Power | +20"
+  },
+  {
+   "b": "Items",
+   "q": "8. Cock | Forced To Cum | Lose Mana. Roll to determine the amount lost."
+  },
+  {
+   "b": "Items",
+   "q": "8. Cock | Forced To Cum | Lose Mana. Roll to determine the amount lost. … - 1 | Low Power | 25 Sided Dice"
+  },
+  {
+   "b": "Items",
+   "q": "8. Cock | Forced To Cum | Lose Mana. Roll to determine the amount lost. … - 2 | Mid Power | 50 Sided Dice"
+  },
+  {
+   "b": "Items",
+   "q": "- 1 | High Power | 75 Sided Dice"
+  }
+ ],
+ "s7.leakyTeats": [
+  {
+   "b": "Base",
+   "q": "Leaky Teats | Breasts Lactate."
+  },
+  {
+   "b": "Base",
+   "q": "Leaky Teats | Breasts Lactate. MJ and Mana Loss are Doubled."
+  }
+ ],
+ "s7.itemHands": [
+  {
+   "b": "Items",
+   "q": "An Item is either Equipped onto or put into the Inventory of an Ally."
+  },
+  {
+   "b": "Items",
+   "q": "An Item can be placed into the Inventory of an Opponent or Equipped if it is Wearable. The Opponent must have their Evasion Disabled before this can be done."
+  },
+  {
+   "b": "Items",
+   "q": "Characters who have either had their Evasion Disabled or been Defeated can be relieved of Any Item they have on their person. Hidden Items will Cost Double AP to Take."
+  }
+ ],
+ "s7.gags": [
+  {
+   "b": "Items",
+   "q": "Must Target the Head to Place. Only One Gag can be Placed on or Equipped to the Head at one time. All Gags prevent the following:"
+  }
+ ],
+ "s7.clawFeet": [
+  {
+   "b": "Body",
+   "q": "Due to their Clawed Feet, this makes Equipping the following impossible unless they are Disabled with Retractable."
+  },
+  {
+   "b": "Body",
+   "q": "- Footwear"
+  },
+  {
+   "b": "Body",
+   "q": "- Socks"
+  },
+  {
+   "b": "Body",
+   "q": "- Rad Wheels: Roller Skates"
+  },
+  {
+   "b": "Body",
+   "q": "- Artificial Lift: Jet Boots"
+  }
+ ],
+ "s7.dwRegen": [
+  {
+   "b": "Soul",
+   "q": "Regeneration | Double HP Gain."
+  }
+ ],
+ "s7.earlySacrifice": [
+  {
+   "b": "Soul",
+   "q": "Incompatible with Multi-Tailed: Immediate and Multi-Armed."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Multi-Tailed: Immediate. Items cannot be Held with Extremely Long Tongue if they are already holding an Item with Mouthful."
+  },
+  {
+   "b": "Body",
+   "q": "- Inability to use the following Characteristics:"
+  },
+  {
+   "b": "Body",
+   "q": "- Early Sacrifice Exchange"
+  },
+  {
+   "b": "Body",
+   "q": "- Early Sacrifice Exchange … - Beast Tongue"
+  },
+  {
+   "b": "Body",
+   "q": "- Beast Tongue … - Horny"
+  },
+  {
+   "b": "Body",
+   "q": "- Horny … - Multi-Armed"
+  },
+  {
+   "b": "Body",
+   "q": "- Multi-Tentacled"
+  },
+  {
+   "b": "Body",
+   "q": "- Multi-Tentacled … - Battle Dancer"
+  },
+  {
+   "b": "Body",
+   "q": "- Chosen Discipline"
+  }
+ ],
+ "s7.castByMaterial": [
+  {
+   "b": "Magic",
+   "q": "Instead of using Mana, the Character can substitute the Cost for Anything that requires Mana from their Equipped Items."
+  }
+ ],
+ "s7.chiBlock": [
+  {
+   "b": "Curses",
+   "q": "Using Seal on Any of the following Body Parts will prevent that Particular Body Part from making Any Actions:"
+  },
+  {
+   "b": "Curses",
+   "q": "- Arm"
+  },
+  {
+   "b": "Curses",
+   "q": "- Tail"
+  },
+  {
+   "b": "Curses",
+   "q": "- Long Tongue"
+  },
+  {
+   "b": "Curses",
+   "q": "- Tentecle"
+  }
  ]
 }

@@ -994,9 +994,12 @@ function lactCause(st, src) {
 // a Breast / Nipple Sensitivity Roll while Lactating sprays Max MM ÷ 25 Milk Jugs (×mjX) and Mana (×lactX) per cause; at 0 Mana, Max HP ÷ 5 Milk Jugs.
 // Lactation Mana loss is skipped by lactManaFree (Lajja); the Milk is kept by a store or a gatherer (milkKeep)
 function lactSpray(st, c) {
-  const s = st.status.find(x => x.name === "Lactating"),
-    x = st.cur.lactX ?? 1,
-    mx = st.cur.mjX ?? 1;
+  // Pregnancy's Leaky Teats: from Stage 4 the Breasts Lactate; Stage 5 Doubles, after birth Triples the MJ and Mana Loss
+  const pg = st.preg && st.preg.stage,
+    leak = pg === "B" ? 3 : pg === 5 ? 2 : 1;
+  const s = st.status.find(x => x.name === "Lactating") || (pg === "B" || pg >= 4 ? lactCause(st, "Pregnancy") : null),
+    x = (st.cur.lactX ?? 1) * leak,
+    mx = (st.cur.mjX ?? 1) * leak;
   delete st.cur.lactX;
   delete st.cur.mjX;
   if (!s) return "";
@@ -1061,7 +1064,7 @@ function hiddenFromAction() {
   const rt = rollTargets;
   rollTargets = function () {
     let L = rt();
-    if (L.length && hiddenFromAction())
+    if (L.length && hiddenFromAction() && !litAll())
       L = L.filter(t => t === ST || isAlly(t, ST) || !(fxFlag(t, "stealth") || fxFlag(t, "invisible")));
     return REG_N ? regReduce("targets", ST, L) : L;
   };
@@ -1330,7 +1333,13 @@ function manaGain(st, n, cap, from) {
 const infMana = st => !!(st && st.id && st.id.type === "Enemy" && st.enemy && st.enemy.infMana);
 const infTierOver = (st, tier) =>
   infMana(st) && TIERS5.indexOf(tier) > TIERS5.indexOf((ENEMY[st.enemy.cat] || {}).tier); // above its Category's Spell Tier
+// cur.manaFrom: another character pays this one's Mana (Twilight: the Shadow casts with its Caster's)
+const manaPayer = st => {
+  const p = st && st.cur && st.cur.manaFrom && tabOf(st.cur.manaFrom);
+  return p && p !== st ? p : null;
+};
 function manaHave(st) {
+  if (manaPayer(st)) return manaHave(manaPayer(st));
   if (artifactLost(st) && computeFor(st).flags.mundane) return 0; // Mundane: no Mana to spend once the Artifact of Power is lost
   if (infMana(st)) return 1e9;
   const s = drawSrc(st);
@@ -1339,6 +1348,7 @@ function manaHave(st) {
 function manaSpend(st, n) {
   n = Math.max(0, n | 0);
   if (!n) return;
+  if (manaPayer(st)) return manaSpend(manaPayer(st), n);
   if (infMana(st)) return;
   const s = drawSrc(st);
   let left = n;

@@ -622,7 +622,7 @@ REG("Unrefined Gemstone", {
 });
 REG("Jet Boots", {
   equipBlock(st) {
-    return hasItem(st, "Footwear") ? "Jet Boots can't be worn with Footwear" : "";
+    return hasItem(st, "Footwear") ? "Jet Boots can't be worn with Footwear" : clawFeetBlock(st, "Jet Boots");
   },
   // while Airborne: one more Evasion Roll after a failed one, once per Opponent each turn
   reaction: {

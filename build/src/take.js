@@ -35,36 +35,90 @@ function takeItem(from, to, o, why) {
   });
   return tabName(to) + " took " + n + " from " + tabName(from) + " (" + why + ")";
 }
-// the Defeated characters at the active character's Position, with their items
-function takeFromDefeated() {
+// Item actions at the active character's Position (General Item Mechanics, 1 AP each in Battle): Take from a Defeated character or an
+// Opponent whose Evasion is Disabled (Hidden Items cost Double AP), Place an Item on an Opponent whose Evasion is Disabled (Equipped if
+// it is Wearable), Give an Item to an Ally (into their Inventory)
+const evaOff = t => computeFor(t).dice.disabled.has("EVA");
+const nearHere = () => {
   const g = groupOf(ST);
-  if (!g) return [];
-  return g.members.map(tabOf).filter(t => t && t !== ST && defeatedNow(t) && (t.items || []).length);
+  return g ? g.members.map(tabOf).filter(t => t && t !== ST) : [];
+};
+function takeFromDefeated() {
+  return nearHere().filter(t => (defeatedNow(t) || (!isAlly(t, ST) && evaOff(t))) && (t.items || []).length);
 }
+const placeTargets = () => nearHere().filter(t => !isAlly(t, ST) && !defeatedNow(t) && evaOff(t));
+const giveTargets = () => nearHere().filter(t => isAlly(t, ST));
+const takeCost = o => (ST.cur.inBattle ? 1 : 0) * (o && o.hidden ? 2 : 1);
 function takeCardHTML() {
-  const L = takeFromDefeated();
-  if (!L.length) return "";
+  const L = takeFromDefeated(),
+    P = placeTargets(),
+    G = giveTargets();
+  const mine = (ST.items || []).filter(o => BYKEY[o.key] && !o.paIn);
   const c = ST.cur.inBattle ? 1 : 0;
-  return `<div class="ppile"><div class="tiny muted">Defeated: their items can be taken (${c} AP each)</div>${L.map(t =>
-    t.items
-      .map(o => {
-        const b = takeBlock(t, o);
-        return `<div class="flex small prow"><span>${esc(tabName(t))}: ${esc(itemName(o))}</span>${b ? `<span class="tiny muted">${esc(b)}</span>` : `<button class="sm" data-a="takeItem" data-t="${esc(TAB_ID(t))}" data-id="${esc(o.id)}" title="Take it (${c} AP)">Take</button>`}</div>`;
-      })
-      .join("")
-  ).join("")}</div>`;
+  let h = "";
+  if (L.length)
+    h += `<div class="tiny muted">Defeated or Evasion Disabled: their items can be taken (${c} AP each, Hidden Items double)</div>${L.map(
+      t =>
+        t.items
+          .map(o => {
+            const b = takeBlock(t, o);
+            return `<div class="flex small prow"><span>${esc(tabName(t))}: ${esc(itemName(o))}</span>${b ? `<span class="tiny muted">${esc(b)}</span>` : `<button class="sm" data-a="takeItem" data-t="${esc(TAB_ID(t))}" data-id="${esc(o.id)}" title="Take it (${takeCost(o)} AP)">Take</button>`}</div>`;
+          })
+          .join("")
+    ).join("")}`;
+  const row = (L2, act, lab, why) =>
+    L2.length && mine.length
+      ? `<div class="tiny muted">${why}</div>${L2.map(
+          t =>
+            `<div class="flex small prow"><span>${esc(tabName(t))}</span>${sel(
+              "",
+              mine.map(o => [o.id, itemName(o)]),
+              "",
+              'class="abil-in" data-in="' + act + '" style="width:auto"'
+            )}<button class="sm" data-a="${act}" data-t="${esc(TAB_ID(t))}" title="${lab} (${c} AP)">${lab}</button></div>`
+        ).join("")}`
+      : "";
+  h += row(P, "placeItem", "Place", "Evasion Disabled: an Item can be Placed on them (Equipped if it is Wearable)");
+  h += row(G, "giveItem", "Give", "Allies here: Give an Item into their Inventory");
+  return h ? `<div class="ppile">${h}</div>` : "";
 }
-// the Take button: 1 AP in battle (a Neutral Action)
+// the Take button: 1 AP in battle (a Neutral Action); Double for a Hidden Item
 function takeAct(tid, id) {
   const t = tabOf(tid),
     o = t && (t.items || []).find(x => x.id === id);
-  if (!t || !o || !defeatedNow(t)) return;
+  if (!t || !o || !(defeatedNow(t) || (!isAlly(t, ST) && evaOff(t)))) return;
   const b = takeBlock(t, o);
   if (b) return note(b);
-  const c = ST.cur.inBattle ? 1 : 0;
-  if (c && ST.cur.ap < c) return note("Taking an item costs " + c + " AP.");
+  const c = takeCost(o);
+  if (c && ST.cur.ap < c) return note("Taking " + (o.hidden ? "a Hidden item" : "an item") + " costs " + c + " AP.");
   if (c) ST.cur.ap = Math.max(0, ST.cur.ap - neutralAP(ST, c)[0]);
-  log("Took " + itemName(o), takeItem(t, ST, o, "Defeated" + (c ? ", " + c + " AP" : "")));
+  delete o.hidden;
+  log(
+    "Took " + itemName(o),
+    takeItem(t, ST, o, (defeatedNow(t) ? "Defeated" : "Evasion Disabled") + (c ? ", " + c + " AP" : ""))
+  );
+}
+// Place (an Opponent with Evasion Disabled: Equipped if Wearable) or Give (an Ally: into their Inventory): 1 AP in battle
+function handAct(kind, tid, id) {
+  const t = tabOf(tid),
+    o = (ST.items || []).find(x => x.id === id);
+  if (!t || !o) return;
+  if (kind === "place" ? isAlly(t, ST) || !evaOff(t) : !isAlly(t, ST)) return;
+  const b = takeBlock(ST, o);
+  if (b) return note(b);
+  const c = ST.cur.inBattle ? 1 : 0;
+  if (c && ST.cur.ap < c) return note((kind === "place" ? "Placing" : "Giving") + " an item costs " + c + " AP.");
+  if (c) ST.cur.ap = Math.max(0, ST.cur.ap - neutralAP(ST, c)[0]);
+  takeItem(ST, t, o, kind === "place" ? "Placed" : "Given");
+  const ip = BYKEY[o.key] && itemProps(BYKEY[o.key], o);
+  if (kind === "place" && ip && ip.wear) {
+    o.eq = true;
+    itemEvent(t, o, "equip");
+  }
+  log(
+    (kind === "place" ? "Placed " : "Gave ") + itemName(o),
+    tabName(t) + (kind === "place" && o.eq ? " (Equipped: Wearable)" : "") + (c ? " · " + c + " AP" : "")
+  );
 }
 // a Grapple aimed at a 0 ID Wearable item takes it (clothaccess.js itemAccept; ST is the item's holder, A the Grappler)
 function takeByGrapple(st, A, o) {

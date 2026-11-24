@@ -250,12 +250,27 @@ function peOff(st, r) {
   pileOf(g.id).push({ o, owner: tabOf(r.by) ? r.by : "", why: "came off " + tabName(st) });
   return " · on the ground in " + groupLabel(g);
 }
+// Only One Gag can be Placed on or Equipped to the Head at one time (an equipped one, or one applied as Pacification Equipment)
+function gagBlock2(st, o) {
+  if (!BYKEY[o.key] || BYKEY[o.key].s !== "Gags") return "";
+  const other =
+    (st.items || []).some(x => x !== o && x.eq && !x.dropped && BYKEY[x.key] && BYKEY[x.key].s === "Gags") ||
+    (st.peApplied || []).some(r => !r.dis && BYKEY[r.key] && BYKEY[r.key].s === "Gags");
+  return other ? "Only One Gag can be Placed on or Equipped to the Head at a time" : "";
+}
 function pePlaceOn(A, T, o, a) {
   {
     const sz = sizePEBlock(A, T, o); // Size Matters on a character it doesn't suit
     if (sz) return sz;
     const bw = bwHeadBlock(T, BYKEY[o.key]);
     if (bw) return "Brainwashing Headphones can't be placed: " + bw;
+    // Gags: Must Target the Head to Place; Only One Gag on or Equipped to the Head at one time
+    if (BYKEY[o.key].s === "Gags") {
+      if (!a.at && a.part && a.part !== "Head" && a.zone !== "O")
+        return itemName(o) + " can't be placed: a Gag must Target the Head";
+      const g = gagBlock2(T, o);
+      if (g) return itemName(o) + " can't be placed: " + g;
+    }
   }
   const e = BYKEY[o.key],
     M = peMeta(e);

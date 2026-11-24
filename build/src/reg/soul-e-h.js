@@ -192,7 +192,8 @@ const ebMode = () => (EB_MODES[ST.roll.ebMode] ? ST.roll.ebMode : "Normal");
 const ebRapidNow = () => ST.roll.type === "SR:Energy Blast" && ebMode() === "Rapid";
 const ebCost = m => manaAdj(fl(20 * (m === "Charge" ? 0.25 : EB_MODES[m || ebMode()][0])), true);
 function ebDamage(x) {
-  const own = EB_COMPAT.filter(n => hasName(ST, n)),
+  // Power Bomb counts only with Whirlwind Dance ("Power Bomb: Whirlwind Dance Required")
+  const own = EB_COMPAT.filter(n => hasName(ST, n) && (n !== "Power Bomb" || hasName(ST, "Whirlwind Dance"))),
     txt = [];
   let d = 2 + 2 * own.length;
   let mul = 0,

@@ -67,6 +67,8 @@ REG("Anima", {
   }
 });
 REG("Animate Object", {
+  spellOk: () =>
+    ST.items.some(o => (o.mods || []).some(m => m && m.n === "Tsukumogami")) ? "" : "needs a Tsukumogami Item",
   spell: (t, tier) => {
     const L = ST.items.filter(o => (o.mods || []).some(m => m && m.n === "Tsukumogami"));
     if (!L.length) return "needs a Tsukumogami item";
@@ -504,9 +506,19 @@ REG("Cleanse", {
   }
 });
 REG("Clot", {
+  order: 5,
+  // Preventing (addStatus) and Removing Bleed: one they already have goes
+  always: {
+    sync(st) {
+      if (fxFlag(st, "clot") && st.status.some(s => s.name === "Bleed")) {
+        st.status = st.status.filter(s => s.name !== "Bleed");
+        st.log.unshift({ title: "Clot", body: "Bleed removed", turn: st.cur.turn, t: Date.now() });
+      }
+    }
+  },
   spellFx: () => ({
     flags: { clot: 1 },
-    note: "Body parts other than the Main Body can't drop below 1 HP; prevents Bleed"
+    note: "Body parts other than the Main Body can't drop below 1 HP; prevents and removes Bleed"
   })
 });
 REG("Cold Storage", {

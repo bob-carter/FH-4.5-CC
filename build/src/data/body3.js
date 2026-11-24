@@ -2,7 +2,7 @@
 G("Non-Human","Bestial",0);
 X("Twitchy Antennae",{"RES@CUR/":2,"RES@ENTH/":2},{note:"Resistance vs Curse Rolls and Enthrallment Traits is halved."});
 X("Nosey Snout",{});
-X("Beast Tongue",{AP:1,"STR@O":-20},{t:[["Rough (+5 Sens on Oral Lewd/Violate)",{}],["Forked (Hallucikinesis −1 tier cost)",{}],["Extremely Long (Physical Offensive; Tongue part)",{},{},[],[["Tongue",20,-20]]]],inc:"Multi-Tailed"});
+X("Beast Tongue",{AP:1,"STR@O":-20},{t:[["Rough (+5 Sens on Oral Lewd/Violate)",{}],["Forked (Hallucikinesis −1 tier cost)",{}],["Extremely Long (Physical Offensive; Tongue part)",{},{},[],[["Tongue",20,-20]]]],inc:"Multi-Tailed: Immediate"});
 X("Sharp Fangs",{AP:1});
 X("Dangerous Claws",{},{t:[["Hands: Short (+10 ATT claws)",{},{},[["Claw attack",{ATT:10},1],["Held items in arms (−5 OFF)",{OFF:-5}]]],["Hands: Long (+10 EPD claws)",{},{},[["Claw attack",{EPD:10},1],["Held items in arms (−10 OFF)",{OFF:-10}]]],["Hands: Pincers (+10 GRA)",{},{},[["Claw grapple",{GRA:10},1],["Held items in arms (−20 OFF)",{OFF:-20}]]],["Hands: Retractable",{},{},[["Held items while enabled (−10 OFF)",{OFF:-10}]]],["Feet: Short (+10 ATT legs)",{},{},[["Leg attack",{ATT:10},1]]],["Feet: Long (+10 EPD legs)",{},{},[["Leg attack",{EPD:10},1]]],["Feet: Jagged",{}],["Feet: Retractable",{}]]});
 X("Padded Paws",{});
@@ -14,7 +14,7 @@ X("Serpentine Creature",{"ESC@SNAKE":10},{inc:"Multi-Legged,Prehensile Tail",par
 X("Exotic Meat",{},{req:"cock",t:[["Tying The Knot",{}],["Bumpy Ride (+5 opp. Sens; 2 dmg)",{"VIO@CK":-5}],["Drill Bit (Cock Violate ×2)",{"VIO@CK*":2}],["Prehensile Worm (Cock Violate ½)",{"VIO@CK/":2}]]});
 
 G("Non-Human","Fantastical",0);
-X("Multi-Armed",{},{v:["Extra arms",2,6],f:{AP:"V",OFF:"-5*V"},inc:"Multi-Tailed,Multi-Tentacled,Armless",note:"−1 AP and −10 EVA per bound arm. Opponents gain +5 Offensive per extra arm."});
+X("Multi-Armed",{},{v:["Extra arms",2,6],f:{AP:"V",OFF:"-5*V"},inc:"Multi-Tailed: Immediate,Multi-Tentacled,Armless",note:"−1 AP and −10 EVA per bound arm. Opponents gain +5 Offensive per extra arm."});
 X("Armless",{},{inc:"Handicapped: Missing Arm,Multi-Armed,Cybernetics: Arm Mod",fl:{noArms:1}});
 X("Multi-Legged",{},{v:["Extra legs",1,8],f:{EVA:"min(12,2*V)"},inc:"Handicapped,Legless,Serpentine Creature",note:"−10 EVA per leg at 0 HP. Evasion disabled if any leg is bound."});
 X("Legless",{},{inc:"Handicapped,Multi-Legged,Serpentine Creature,Cybernetics: Leg Mod,Battle Dancer,Right To Bear Legs,group:Movement",fl:{noLegs:1,evaDice:10}});
@@ -66,7 +66,7 @@ X("Barded",{AP:1,"ATT@TENT":10,"LEW@TENT":-10,"VIO@TENT":-10},{parts:TENT,d:"+10
 X("Twitchy",{AP:1,"EVA@TENT":10,"GRA@TENT":-10,"CUR@TENT":-10},{parts:TENT,d:"+10 Tentacle Evasion; −10 Tentacle Grapple & Curse."});
 X("Malicious",{AP:1,"CUR@TENT":10,"GRA@TENT":-10,"EVA@TENT":-10},{parts:TENT,d:"+10 Tentacle Curse; −10 Tentacle Grapple & Evasion."});
 G("Tentacle","Secondary",2); FROM("Lewd Focused");
-X("Multi-Tentacled",{},{_from:"(Only One Can Be Chosen Per Character)",v:["Extra tentacles",1,19],f:{AP:"V"},inc:"Multi-Tailed,Beast Tongue,Horny,Multi-Armed",note:"Opponents gain +4 Offensive per tentacle when targeting tentacles. Damage to tentacles also damages the Main Body."});
+X("Multi-Tentacled",{},{_from:"(Only One Can Be Chosen Per Character)",v:["Extra tentacles",1,19],f:{AP:"V"},inc:"Multi-Tailed: Immediate,Beast Tongue,Horny,Multi-Armed",note:"Opponents gain +4 Offensive per tentacle when targeting tentacles. Damage to tentacles also damages the Main Body."});
 X("Tentacle Polymorphism",{});
 X("Tentacle Abomination",{},{enemy:1,t:[["Singular Type",{}],["Hydra Type",{}],["Internal Organ Type",{},{AP:"floor(HPMAIN/10)"}]]});
 X("Modification Tentacle",{},{inc:"Knotty Tentacle,Bumpy Tentacle,Girthy Tentacle,Slippery Tentacle,Egg Laying Tentacle"});

@@ -300,7 +300,7 @@ REG("Kick Scooter", {
   }
 });
 REG("Gloves", { immuneTest: tierImmune({ Wool: COLD }) });
-REG("Socks", { immuneTest: tierImmune({ Wool: COLD }) });
+REG("Socks", { immuneTest: tierImmune({ Wool: COLD }), equipBlock: st => clawFeetBlock(st, "Socks") });
 REG("Footwear", {
   immuneTest: tierImmune({ Boots: /Caltrops/ }),
   equipBlock(st) {

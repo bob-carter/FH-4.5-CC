@@ -395,15 +395,34 @@ REG("Chi Block", {
     land: p => {
       const c = CHI[p.point] || {},
         n = p.chiTurns || 1;
+      // a limb point: the aimed part if it is one, else their first such part
+      const part = c.part
+        ? p.part && c.part.test(p.part)
+          ? p.part
+          : (computeFor(ST).parts.find(x => c.part.test(x.n)) || {}).n
+        : "";
+      if (c.part && !part) return p.point + ": they have no such Body Part";
       addEffect(ST, {
-        name: "Chi Block: " + p.point,
+        name: "Chi Block: " + (part || p.point),
         src: p.from,
         turns: n,
         dis: c.dis || [],
-        flags: Object.assign({}, c.flags || {}),
-        note: "Disabled: " + c.txt + " (" + n + " turn" + (n > 1 ? "s" : "") + ")"
+        flags: Object.assign({}, c.flags || {}, part ? { chiPart: part } : {}),
+        note:
+          "Disabled: " + (part ? "Any Actions with the " + part : c.txt) + " (" + n + " turn" + (n > 1 ? "s" : "") + ")"
       });
-      return p.point + ": " + c.txt + " disabled for " + n + " turn" + (n > 1 ? "s" : "");
+      return (
+        (part || p.point) + ": " + (part ? "Any Actions" : c.txt) + " disabled for " + n + " turn" + (n > 1 ? "s" : "")
+      );
+    }
+  },
+  order: 5,
+  // a Chi Blocked Arm / Tail / Long Tongue / Tentacle can't make Any Actions (a roll using it is refused)
+  always: {
+    block(st) {
+      const p = st.roll && st.roll.part,
+        e = p && fxList(st).find(x => x.flags && x.flags.chiPart === p);
+      if (e) return ["Chi Block", p + " can't make Any Actions (" + e.name + ")"];
     }
   }
 });

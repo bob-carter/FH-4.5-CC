@@ -1794,6 +1794,31 @@
    "Idealized Form",
    "The reset to Level 1 (an ability) keeps the Level Up stats and Sacrifice Exchange losses; its Level 9 requirement stays met.",
    "Keeping the Characteristic bonuses earned by Leveling Up."
+  ],
+  [
+   "Soul Rend",
+   "A landed Soul Rend lets the caster pick one of the target's Soul Characteristics: it is Disabled and the caster gains its Soul Fragment.",
+   "What Koinos Kosmos Characteristics keep when Disabled (the table), Absorbing a Soul Fragment, and Recovering the Soul (destroying the Fragment, taking it back, Resting)."
+  ],
+  [
+   "Animate Object",
+   "One Tsukumogami Item comes to life with 1 AP and its own dice; it needs a Tsukumogami Item and Anima.",
+   "Several Tsukumogami Items at once with one Dense Single-Target cast."
+  ],
+  [
+   "White Armoury",
+   "Milk Weapons and Shields (MJ ÷ 2 = Damage and OD), Light, Equipped on creation, destroyed when Dropped.",
+   "Remote control: Weapons at Far / Distant, Shields blocking for Far / Distant Allies, Motionless Casting's unlimited Items."
+  ],
+  [
+   "Dedicated Warrior",
+   "The Mana exchange (MM / MR for Physical Traits, Roll Bonuses, BPD, SP, HP), the no-Mana rule and the Trait upgrades.",
+   "MM and MR staying static through Amorphous Blob, the Shapeshifters, Cybernetics, Henshin, Magical Girl Transformation and Vibrancy."
+  ],
+  [
+   "General Item Mechanics (Swap)",
+   "Give, Place, Take (from the Defeated or an Opponent whose Evasion is Disabled, Hidden Items at double AP), Drop and Pick Up, in the Positions card.",
+   "Swap: two Allies switching an Equipped Item, both spending AP."
   ]
  ],
  "boosts": [

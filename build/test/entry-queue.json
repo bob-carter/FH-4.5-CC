@@ -1545,241 +1545,281 @@
    "e": "Polarity Charge",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Polarity Cushion",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Polarity Scatter",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Static Charge",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Environment Charge",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Border Crossing",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Beyond The Impossible",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Hope",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Despair",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Fate Defiance",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Reversed Fortune",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Independence",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Twilight",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Highlight",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Disorientation",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Lacerate",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Clot",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Chronic Wound",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Skilled Support",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Final Rites",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Necromancy",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Soul Rend",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Intertwined Stars",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Locked Potential",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Animate Object",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Ideal Self",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Meditation",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Inner Flow",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Shining Spirit",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Heavenly Depths",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Gemstone Encrustment",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Enfeeble",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Cold Storage",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "White Armoury",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.90.0"
   },
   {
    "e": "Righteous",
    "b": "Soul",
    "tier": 5,
-   "built": 34
+   "built": 34,
+   "done": "0.7.90.0"
   },
   {
    "e": "Energy Blast",
    "b": "Soul",
    "tier": 5,
-   "built": 32
+   "built": 32,
+   "done": "0.7.90.0"
   },
   {
    "e": "Cybernetics",
    "b": "Body",
    "tier": 5,
-   "built": 31
+   "built": 31,
+   "done": "0.7.90.0"
   },
   {
    "e": "Shock Collar",
    "b": "Item",
    "tier": 5,
-   "built": 30
+   "built": 30,
+   "done": "0.7.90.0"
   },
   {
    "e": "Cross",
    "b": "Item",
    "tier": 5,
-   "built": 29
+   "built": 29,
+   "done": "0.7.90.0"
   },
   {
    "e": "Dedicated Warrior",
    "b": "Soul",
    "tier": 5,
-   "built": 27
+   "built": 27,
+   "done": "0.7.90.0"
   },
   {
    "e": "Animal Ears",

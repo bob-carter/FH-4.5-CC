@@ -35,6 +35,7 @@ REG("Seal: Bael (True Invisibility)", {
       const T = rollTargets().find(
         t =>
           t !== st &&
+          !litAll() &&
           demonOf(t) === sealFull("Bael") &&
           !hasItem(st, sealFull("Bael")) &&
           !immuneTo(st, sealFull("Bael"))

@@ -1967,7 +1967,8 @@ REG("Regeneration", {
     const sC = computeFor(st);
     if (fxFlag(st, "noHeal") || !(sC.hpOf("Main Body") > 0)) return;
     const [pct, turns] = REGEN[o.tier | 0] || REGEN[0];
-    let left = Math.ceil((sC.totalHPmax * pct) / 100),
+    // Dedicated Warrior (~Defense~): Double HP Gain
+    let left = Math.ceil((sC.totalHPmax * pct) / 100) * (regRule(st, "dwUpgrades") ? 2 : 1),
       got = 0;
     const P = sC.parts
       .slice()

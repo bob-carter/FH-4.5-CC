@@ -512,6 +512,8 @@ const CY_GROUPS = [
 const CY_BY = {};
 CY_GROUPS.forEach(g => (CY_BY[g.id] = g));
 const CY_CATS = ["Head", "Arms & Legs", "Main Body", "Chest & Genitals", "Non-Human", "Multi"];
+// the Elemental Status Effects a Cybernetic body part is Immune to (besides every Physical one)
+const CY_ELEM_IMM = ["Mana Burn", "Flushed", "Brittle", "Frigid", "Chilled", "Petrified"];
 const CY_HALVE =
   /^(Head|Extra Head|Main Body|Left Arm|Right Arm|Extra Arm|Left Leg|Right Leg|Extra Leg|Tail|Tongue|Snake Body|Tentacle)/;
 // legacy flat counter names → [group, mod]

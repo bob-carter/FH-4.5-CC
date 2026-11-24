@@ -379,11 +379,12 @@ function addStatus(n, turns) {
     log("Stillness", n + " prevented");
     return;
   }
-  sustainBreak(ST, "afflicted with " + n);
+  // immune (Shining Spirit): never afflicted, so nothing Sustained breaks either
   if (d && d.t === "Special" && regRule(ST, "noSpecialStatus")) {
     log("Shining Spirit", n + " blocked (immune to Special Status Effects)");
     return;
   }
+  sustainBreak(ST, "afflicted with " + n);
   ST.status.push({ name: n, turns: turns !== undefined ? turns : d && d.turns != null ? d.turns : null });
 }
 function climax() {
@@ -793,6 +794,7 @@ function endTurn() {
     if (ns !== ST.preg.stage) {
       ST.preg.stage = ns;
       notes.push("Pregnancy stage " + ns);
+      if (ns >= 4) lactCause(ST, "Pregnancy"); // Leaky Teats: the Breasts Lactate
     }
     const lim = ST.preg.mode === "Slow" ? 100 : 10;
     if (ST.preg.turn >= lim)
@@ -812,6 +814,7 @@ function endTurn() {
 }
 PROMPT_FN.birth = () => {
   ST.preg.stage = "B";
+  lactCause(ST, "Pregnancy");
   ST.preg.turn = 0;
   log("Birth", "Post-birth effects for 5 turns");
   ST.temps.push({

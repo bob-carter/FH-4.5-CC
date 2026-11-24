@@ -17,7 +17,7 @@ REG("Roller Skates", {
   equipBlock(st) {
     return itemsNamed(st, "Footwear").length || itemsNamed(st, "Jet Boots").length
       ? "Roller Skates can't be worn with Footwear or Jet Boots"
-      : "";
+      : clawFeetBlock(st, "Roller Skates");
   },
   struck(T, o, A, p, dealt) {
     if (p.type !== "ATT" || !p.evaBot || immuneTo(T, "Knock Down") || T.status.some(s => s.name === "Knock Down"))

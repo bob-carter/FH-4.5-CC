@@ -11,6 +11,12 @@ const clawedFeet = st => {
   const o = recOf(st, "Dangerous Claws");
   return !!o && /^(Feet|Both)/.test((tierOf(BYKEY[o.key], o, 1) || [""])[0]);
 };
+// Clawed Feet make Equipping Footwear, Socks, Roller Skates and Jet Boots impossible, unless Retractable (they can be put away)
+const clawFeetBlock = (st, what) => {
+  const o = recOf(st, "Dangerous Claws"),
+    t = o ? (tierOf(BYKEY[o.key], o, 1) || [""])[0] : "";
+  return clawedFeet(st) && !/Retractable/.test(t) ? what + " can't be Equipped with Clawed Feet" : "";
+};
 // an entry's inc list: an entry name, a group of entries (Sanitization), a modification on one of their items
 // (Power Armor Upgrade) or "Cybernetics: <group> Mod" (any Mod of that group installed)
 function incHas(st, n) {
@@ -342,8 +348,16 @@ const silenceBlock = (st, n) => {
   return n + " can't be used under Silence";
 };
 const metaKind = e => (((e && e.meta) || "").match(/Metaphysical: (Mind|Voice|Soul)/) || [])[1] || "";
+// a Spell header's "Can only be Cast with Anima" and "Requires an Equipped Soul Fragment" (Animakinesis)
+const soulFragOn = st => (st.items || []).some(x => x.eq !== false && !x.dropped && /Soul Fragment/.test(itemName(x)));
+function soulReqBlock(st, e) {
+  const m = (e && e.meta) || "";
+  if (/Can only be Cast with Anima/.test(m) && !st.cur.anima) return e.n + " can only be Cast with Anima";
+  if (/Requires an Equipped Soul Fragment/.test(m) && !soulFragOn(st)) return e.n + " needs an Equipped Soul Fragment";
+  return "";
+}
 function metaBlock(st, e) {
-  const sb = e && silenceBlock(st, e.n);
+  const sb = (e && silenceBlock(st, e.n)) || soulReqBlock(st, e);
   if (sb) return sb;
   const k = metaKind(e);
   if (!k) return "";

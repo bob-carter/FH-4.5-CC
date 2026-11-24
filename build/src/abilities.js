@@ -231,12 +231,14 @@ const payWith = () => {
   return p && PAY_SRC[p] && hasName(ST, PAY_SRC[p]) ? p : "MM";
 };
 const altPay = () => payWith() !== "MM";
+// an item's ID now: o.od once it has been damaged or repaired, else its full ID (Cast By Material)
+const itemIdNow = o => (o.od != null ? o.od | 0 : BYKEY[o.key] ? itemProps(BYKEY[o.key], o).od | 0 : 0);
 // Cast By Style with Dedicated Warrior (~Style~): the SP Cost is Halved (Rounded Down)
 const spCostOf = c => (regRule(ST, "dwUpgrades") ? fl(c / 2) : c);
 function canPay(c) {
   const p = payWith();
   if (p === "EROS") return ST.cur.pp + c <= C.ppMax;
-  if (p === "ID") return ST.items.filter(o => o.eq).reduce((a, o) => a + (o.od | 0), 0) >= c;
+  if (p === "ID") return ST.items.filter(o => o.eq).reduce((a, o) => a + itemIdNow(o), 0) >= c;
   return p === "MM"
     ? manaHave(ST) >= c || loanCover(c)
     : p === "SP"
@@ -265,10 +267,10 @@ function payMana(c) {
   if (p === "ID") {
     let left = c;
     ST.items
-      .filter(o => o.eq && (o.od | 0) > 0)
+      .filter(o => o.eq && itemIdNow(o) > 0)
       .forEach(o => {
-        const n = Math.min(left, o.od);
-        o.od -= n;
+        const n = Math.min(left, itemIdNow(o));
+        o.od = itemIdNow(o) - n;
         left -= n;
       });
     log("Cast By Material", c - left + " ID spent from equipped items");

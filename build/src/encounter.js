@@ -677,7 +677,11 @@ function elemStatus(p) {
       out += " · " + s.n + ": the Horde is immune (its Unit Size and the roll\x27s reach)";
       return;
     }
-    const im = immuneAt(ST, s.n, sx ? ZONE_PART[p.zone] : p.part);
+    const at = sx ? ZONE_PART[p.zone] : p.part,
+      cyb = computeFor(ST).cyber;
+    const im =
+      immuneAt(ST, s.n, at) ||
+      (CY_ELEM_IMM.includes(s.n) && cyb && cyb.parts.has(at || "Main Body") ? "cybernetic part" : "");
     if (im) {
       out += " · " + s.n + ": immune (" + im + ")";
       return;

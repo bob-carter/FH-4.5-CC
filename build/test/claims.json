@@ -12306,10 +12306,6 @@
    "s": "built",
    "where": "entry Unrefined Gemstone (its data / registry record)"
   },
-  "Items|Cross|Active | Weight: Light | Held | OD: 1/1 | Cost: 1 AP | Requires Character to be Blessed To Use": {
-   "s": "gap",
-   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Character to be Blessed To Use"
-  },
   "Items|Cross|Stay back! This symbol of the Christian faith has buried itself deep within the Collective Unconscio": {
    "s": "gap",
    "why": "Cross: driving them Far (and double damage when they can't move) (the partial table)"
@@ -17665,8 +17661,8 @@
    "where": "Give, Swap, Place, Take, Drop, Pick Up (actions.js, positions.js piles)"
   },
   "Items|Swap|Two Allies switch One Equipped Item to each other. Requires Both Characters to spend AP and for them": {
-   "s": "built",
-   "where": "Give, Swap, Place, Take, Drop, Pick Up (actions.js, positions.js piles)"
+   "s": "gap",
+   "why": "Swap: two Allies switching Equipped Items (both spending AP) has no action in the sheet (the partial table)"
   },
   "Items|Place|An Item can be placed into the Inventory of an Opponent or Equipped if it is Wearable. The Opponent ": {
    "s": "built",
@@ -23125,14 +23121,6 @@
    "s": "built",
    "where": "entry Multi-Tailed (its data / registry record)"
   },
-  "Body|Immediate|- Inability to use the following Characteristics:": {
-   "s": "gap",
-   "why": "Multi-Tailed: Immediate: Early Sacrifice Exchange, Multi-Armed, Multi-Tentacled, Battle Dancer and Chosen Discipline aren't flagged as unusable (only Beast Tongue and Horny list it) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Immediate|- Early Sacrifice Exchange": {
-   "s": "gap",
-   "why": "Multi-Tailed: Immediate: Early Sacrifice Exchange, Multi-Armed, Multi-Tentacled, Battle Dancer and Chosen Discipline aren't flagged as unusable (only Beast Tongue and Horny list it) (Body read claim by claim, 2026-10-29)"
-  },
   "Body|Immediate|- Beast Tongue": {
    "s": "built",
    "where": "entry Multi-Tailed (its data / registry record)"
@@ -23140,22 +23128,6 @@
   "Body|Immediate|- Horny": {
    "s": "built",
    "where": "entry Multi-Tailed (its data / registry record)"
-  },
-  "Body|Immediate|- Multi-Armed": {
-   "s": "gap",
-   "why": "Multi-Tailed: Immediate: Early Sacrifice Exchange, Multi-Armed, Multi-Tentacled, Battle Dancer and Chosen Discipline aren't flagged as unusable (only Beast Tongue and Horny list it) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Immediate|- Multi-Tentacled": {
-   "s": "gap",
-   "why": "Multi-Tailed: Immediate: Early Sacrifice Exchange, Multi-Armed, Multi-Tentacled, Battle Dancer and Chosen Discipline aren't flagged as unusable (only Beast Tongue and Horny list it) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Immediate|- Battle Dancer": {
-   "s": "gap",
-   "why": "Multi-Tailed: Immediate: Early Sacrifice Exchange, Multi-Armed, Multi-Tentacled, Battle Dancer and Chosen Discipline aren't flagged as unusable (only Beast Tongue and Horny list it) (Body read claim by claim, 2026-10-29)"
-  },
-  "Body|Immediate|- Chosen Discipline": {
-   "s": "gap",
-   "why": "Multi-Tailed: Immediate: Early Sacrifice Exchange, Multi-Armed, Multi-Tentacled, Battle Dancer and Chosen Discipline aren't flagged as unusable (only Beast Tongue and Horny list it) (Body read claim by claim, 2026-10-29)"
   },
   "Body|Gradual|They will start off with only One Tail, gaining a Tail Every Three Levels up to a Max of Nine Tails ": {
    "s": "built",
@@ -29777,36 +29749,36 @@
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
   "Soul|Dedicated Warrior|Their MM or MR will remain static regardless of the changes made by the following during the game:": {
-   "s": "built",
-   "where": "entry Dedicated Warrior (its data / registry record)"
+   "s": "gap",
+   "why": "Dedicated Warrior: MM and MR staying static through the listed changes (Amorphous Blob, the Shapeshifters, Cybernetics, the Transformations, Vibrancy) isn't built (the partial table)"
   },
   "Soul|Dedicated Warrior|- Amorphous Blob": {
-   "s": "built",
-   "where": "entry Dedicated Warrior (its data / registry record)"
+   "s": "gap",
+   "why": "Dedicated Warrior: MM and MR staying static through the listed changes (Amorphous Blob, the Shapeshifters, Cybernetics, the Transformations, Vibrancy) isn't built (the partial table)"
   },
   "Soul|Dedicated Warrior|- True Shapeshifter": {
-   "s": "built",
-   "where": "entry Dedicated Warrior (its data / registry record)"
+   "s": "gap",
+   "why": "Dedicated Warrior: MM and MR staying static through the listed changes (Amorphous Blob, the Shapeshifters, Cybernetics, the Transformations, Vibrancy) isn't built (the partial table)"
   },
   "Soul|Dedicated Warrior|- Cybernetics": {
-   "s": "built",
-   "where": "entry Dedicated Warrior (its data / registry record)"
+   "s": "gap",
+   "why": "Dedicated Warrior: MM and MR staying static through the listed changes (Amorphous Blob, the Shapeshifters, Cybernetics, the Transformations, Vibrancy) isn't built (the partial table)"
   },
   "Soul|Dedicated Warrior|- Henshin A Go Go Baby!": {
-   "s": "built",
-   "where": "entry Dedicated Warrior (its data / registry record)"
+   "s": "gap",
+   "why": "Dedicated Warrior: MM and MR staying static through the listed changes (Amorphous Blob, the Shapeshifters, Cybernetics, the Transformations, Vibrancy) isn't built (the partial table)"
   },
   "Soul|Dedicated Warrior|- Magical Girl Transformation": {
-   "s": "built",
-   "where": "entry Dedicated Warrior (its data / registry record)"
+   "s": "gap",
+   "why": "Dedicated Warrior: MM and MR staying static through the listed changes (Amorphous Blob, the Shapeshifters, Cybernetics, the Transformations, Vibrancy) isn't built (the partial table)"
   },
   "Soul|Dedicated Warrior|- False Shapeshifter": {
-   "s": "built",
-   "where": "entry Dedicated Warrior (its data / registry record)"
+   "s": "gap",
+   "why": "Dedicated Warrior: MM and MR staying static through the listed changes (Amorphous Blob, the Shapeshifters, Cybernetics, the Transformations, Vibrancy) isn't built (the partial table)"
   },
   "Soul|Dedicated Warrior|- Vibrancy": {
-   "s": "built",
-   "where": "entry Dedicated Warrior (its data / registry record)"
+   "s": "gap",
+   "why": "Dedicated Warrior: MM and MR staying static through the listed changes (Amorphous Blob, the Shapeshifters, Cybernetics, the Transformations, Vibrancy) isn't built (the partial table)"
   },
   "Soul|Dedicated Warrior|Below lists the Additions made for Each Trait:": {
    "s": "built",
@@ -40495,171 +40467,171 @@
   },
   "Magic|Soul Rend|While Idios Kosmos Characteristics are Completely Disabled, Certain Koinos Kosmos when Disabled will": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Polemokinesis | Bonuses from taking Multiple Penalties are Disabled. Mana Cost for Combat Spells is ": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Dedicated Warrior | Bonuses from trading MM and MR remain. No upgraded Physical Traits.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Vitality Powered | Dice Size Reduced to 10.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Clothing Powered | Dice Size Reduced to 10.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Chosen Discipline | Completely Disabled.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Battle Dancer | Completely Disabled.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Apothecary | Previously created Concoctions remain, but cannot create more.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Toxicology | Completely Disabled.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Shinobi No Jutsu | Specialized Equipment remains, but unable to use them. Penalties Disabled.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Talisman User | Talismans remain, but unable to use them. Can Cast Spells normally again.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Item Proficiency | Completely Disabled.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Sharpshooter | Completely Disabled.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Popularity Contest | SP is dropped to 0 and Soul is Disabled.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Style Is Substance | Completely Disabled.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Habitual Defense | Completely Disabled.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Transformative Mech Suit | Full Mech Mode Disabled.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Inked | Completely Disabled.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Righteous | Branded Blessing Traits are Disabled.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Tainted | Branded Curse Traits are Disabled.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Tool Conversion | Completely Disabled.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Minion Recruitment | Cannot create more Minions.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Otherworldly Entity | Completely Disabled.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Faithful Companion | All Rolls and Stats of Companion are Halved (Rounded Down).": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Hard Worker | Roll Bonus is Disabled.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Master of One | Completely Disabled.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Early Sacrifice Exchange | Completely Disabled.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|S.P.E.L.L Creation | Custom Spells cannot be used or created.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|The Art of War | Custom Physical Traits cannot be used or created.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Rend|Dramatic Call | Completely Disabled.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Fragment|Unique | Active | Weight: Feathery | OD: 1/1": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Fragment|If Soul Rend is Successful, the Caster will gain a Soul Fragment. Soul Fragments can be created from": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Fragment|Alternatively, they can be used for the following Animakinesis Spells:": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Fragment|- Intertwined Stars": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Fragment|- Ego Swap": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Fragment|- Locked Potential": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Fragment|- Living Item": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Fragment|- Ideal Self": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Fragment|Stolen Soul Characteristics can be Recovered with a Number of Methods:": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Fragment|- Destroying the Soul Fragment.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Fragment|- Taking it back and Absorbing it.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Soul Fragment|- Taking a Short Successful Rest or Long Rest.": {
    "s": "gap",
-   "why": "Soul Rend: disabling the Soul is done by hand (its note says so): the Koinos Kosmos leftovers when disabled and the Soul Fragment item (absorbing it, recovering the Soul) aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "Soul Rend: what Koinos Kosmos Characteristics keep when Disabled (this table), Absorbing a Soul Fragment and Recovering the Soul aren't built (the partial table)"
   },
   "Magic|Intertwined Stars|Active | Neutral Action | Sustained Spell | Single- Target | Tier: Minor | Requires an Equipped Soul": {
    "s": "gap",
@@ -40681,10 +40653,6 @@
    "s": "built",
    "where": "entry Ego Swap (its data / registry record)"
   },
-  "Magic|Locked Potential|Active | Neutral Action | Sustained Spell | Single-Target | Tier: Moderate | Requires an Equipped So": {
-   "s": "gap",
-   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): an Equipped Soul Fragment"
-  },
   "Magic|Locked Potential|Using the connection a Soul Fragment has to its original host, the Character can forcibly suppress t": {
    "s": "built",
    "where": "entry Locked Potential (its data / registry record)"
@@ -40701,13 +40669,9 @@
    "s": "built",
    "where": "entry Living Item (its data / registry record)"
   },
-  "Magic|Animate Object|Active | Neutral Action | Sustained Spell | Single-Target | Tier: Any | Requires a Tsukumogami Item ": {
-   "s": "gap",
-   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): a Tsukumogami Item Can only be Cast with Anima"
-  },
   "Magic|Animate Object|Bring Any Tsukumogami Item in your possession to life! Multiple Tsukumogami Items can be given life ": {
-   "s": "built",
-   "where": "entry Animate Object (its data / registry record)"
+   "s": "gap",
+   "why": "Animate Object: Multiple Tsukumogami Items at once with a Dense Single-Target Spell isn't built (one Item per cast) (the partial table)"
   },
   "Magic|General Actions|All Items are capable of making Evasion, Escape, and Struggle Rolls. They are Immune to anything tha": {
    "s": "built",
@@ -41893,25 +41857,13 @@
    "s": "built",
    "where": "entry Cold Storage (its data / registry record)"
   },
-  "Magic|White Armoury|Active | Cost: 1 AP | Requires Milk": {
-   "s": "gap",
-   "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Milk"
-  },
-  "Magic|White Armoury|Utilize Milk to materialize a Weapon or Shield. They can create as many Items as they want as long a": {
-   "s": "gap",
-   "why": "White Armoury: it only makes a generic Weapon User item: Shields, Light, destroyed on Drop, auto-equip and remote control at Far / Distant aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
   "Magic|White Armoury|Both Damage and OD of Any Item is Determined by how much MJ is used in the creation of the Item. OD ": {
    "s": "built",
    "where": "entry White Armoury (its data / registry record)"
   },
-  "Magic|MJ ÷ 2 = Damage or OD|All White Armoury Items are Light. Dropping will instantly Destroy them. Everything can be Automatic": {
-   "s": "gap",
-   "why": "White Armoury: it only makes a generic Weapon User item: Shields, Light, destroyed on Drop, auto-equip and remote control at Far / Distant aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
-  },
   "Magic|MJ ÷ 2 = Damage or OD|Due to their power over Milk, the Character can remotely control White Armoury Items without the nee": {
    "s": "gap",
-   "why": "White Armoury: it only makes a generic Weapon User item: Shields, Light, destroyed on Drop, auto-equip and remote control at Far / Distant aren't built (Magic, Physical and Curses read claim by claim, 2026-10-29)"
+   "why": "White Armoury: remote control of its Items (Weapons at Far / Distant, Shields blocking for Far / Distant Allies, Motionless Casting) isn't built (the partial table)"
   },
   "Magic|MJ ÷ 2 = Damage or OD|Can use Elemental Imbued Milk to enhance Rolls.": {
    "s": "built",
