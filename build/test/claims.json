@@ -20677,10 +20677,6 @@
    "s": "built",
    "where": "entry Comakinetic Generation (its data / registry record)"
   },
-  "Body|Comakinetic Generation|Any Hair Secondary they have that Requires Hip, Whole Body, or Rapunzel will be Disabled when switch": {
-   "s": "gap",
-   "why": "Comakinetic Generation: no behaviour: switching the Main Hair doesn't disable the Hair Secondaries that Require Hip, Whole Body or Rapunzel (claim check v5, 2026-11-24)"
-  },
   "Body|Frizzled|Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP & All Hair Mana | Once Per Turn": {
    "s": "built",
    "where": "Frizzled: meta line (requirements and costs read from it)"
@@ -37597,10 +37593,6 @@
    "s": "built",
    "where": "entry Lucky (its data / registry record)"
   },
-  "Magic|Lucky|Every Successful Roll caused by Lucky will allow the Character under its influence to Guarantee they": {
-   "s": "gap",
-   "why": "Lucky: main effect missing for these: only the automatic success is built; the guaranteed Status Effect on a Lucky success and the top 20 % / bottom 20 % cancel are left to the player (claim check v4, 2026-11-24)"
-  },
   "Magic|Lucky|It is still possible for a Character to overcome an Opponent under the influence of Lucky if they ma": {
    "s": "gap",
    "why": "Lucky: main effect missing for these: only the automatic success is built; the guaranteed Status Effect on a Lucky success and the top 20 % / bottom 20 % cancel are left to the player (claim check v4, 2026-11-24)"
@@ -41793,10 +41785,6 @@
    "s": "built",
    "where": "entry Idealized Form (its data / registry record)"
   },
-  "Magic|Idealized Form|- All Stats earned from Level Ups or lost from Sacrifice Exchange will persist. Stats gained from Sa": {
-   "s": "gap",
-   "why": "Idealized Form: no behaviour: only its Level 9 requirement is kept after the reset; which stats and Characteristic bonuses persist is left to the player (claim check v5, 2026-11-24)"
-  },
   "Magic|Idealized Form|- Only TP gained from Sacrifice Exchange or Characteristics will be kept. Characters may keep Any Tr": {
    "s": "built",
    "where": "entry Idealized Form (its data / registry record)"
@@ -43935,15 +43923,11 @@
   },
   "Physical|Something Edible|This Dubious Consumable might be safe to eat. Stuff your Mouth for 1 AP. Opponents can be force fed ": {
    "s": "gap",
-   "why": "Scavenger: main effect missing: the Dubious Consumable is handed out as a Something of Note whose label records the d60 effect, its sign, the d5 multiplier and the d5 turns (scavenge, more.js); eating it (1 AP, force-feeding with a Violate Roll), applying the effect and using it up are left to the player (claim check v3 sample, 2026-11-24)"
+   "why": "Scavenger: force-feeding an opponent with a Violate Roll (and their Oral Struggle Roll) is left to the player; eating it for 1 AP is built (claim check v6, 2026-11-24)"
   },
   "Physical|Something Edible|Roll a 60 Sided Dice to Determine its Effect and a 2 Sided Dice to see if it gives a Positive or Neg": {
    "s": "built",
    "where": "entry Scavenger (its data / registry record)"
-  },
-  "Physical|Something Edible|Next use a 5 Sided Dice to Determine the Turn Duration of said Effect. Once used, the Dubious Consum": {
-   "s": "gap",
-   "why": "Scavenger: main effect missing: the Dubious Consumable is handed out as a Something of Note whose label records the d60 effect, its sign, the d5 multiplier and the d5 turns (scavenge, more.js); eating it (1 AP, force-feeding with a Violate Roll), applying the effect and using it up are left to the player (claim check v3 sample, 2026-11-24)"
   },
   "Physical|Full Effect Table|HP Restore or Reduce (Rounded Down) 20% of Max Total HP of Character. Mana Restore or Reduce (Rounde": {
    "s": "built",

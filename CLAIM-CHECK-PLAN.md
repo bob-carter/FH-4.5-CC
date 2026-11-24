@@ -39,7 +39,7 @@ Alongside the entries, each version takes one slice of the cheap groups:
 - **Name lists (~470):** by hand, a few owners at a time. They are written in different directions and under sub-entries, so no single check fits them.
 
 ### 3. A small random sample as the measure
-Each version also tests **10 random built claims**, drawn with `tools/sample-built.js` and a new seed each time. The share that fails is the measure. When it drops to about 1 in 20 over three versions, the untested claims left are trusted enough to leave, and the work turns to new features.
+Each version also tests **10 random built claims**, drawn with `tools/sample-built.js` and a new seed each time. The share that fails is the measure. When it drops to about 1 in 20 over three versions, the untested claims left are trusted enough to leave. After the queue, the work turns to building out the partial entries (below).
 
 ### 4. Ruling questions in batches
 Unclear rule texts are collected while testing and asked once per version, at its end. Answers go to RULES-FOR-CLARIFICATION.md and into the rules checks (`rule-sources.json` `{r, d}`), as now.
@@ -59,6 +59,22 @@ Then one bump, one build, quick checks while working (`node build/test/claims.js
 - The ruling questions.
 
 At 40 entries a version, the 611 entries left after version 1 take about 16 more versions. Tiers 1 to 3 (105 entries) were finished in version 4.
+
+## After every entry is checked: build out the partial entries
+
+Once every queued entry has been tested, the next step (user 2026-11-24) is to build out the entries on the partial table (`build/test/report-notes.json`, `partial`: 75 rows on 2026-11-24). Each row names what works and what is missing, and its missing piece is a gap claim in `claims.json` with the reason. For each one:
+1. Build the missing piece.
+2. Add a check quoting its claims (`quote-gen.js`). This turns the gap claims into checked ones.
+3. Remove the row from the partial table and the gap entries from `claims.json`.
+
+Small gaps found while checking are built in the version that finds them, or the next one. Version 6 built four from versions 3–5: Lucky, Comakinetic Generation, Idealized Form and Scavenger. Feature-sized ones wait for this step, starting with the claim check's own:
+- Time Shift's Characteristic table and Items.
+- Overflow.
+- Singularity.
+- Gravity Well's pull.
+- Stop's delayed damage.
+- Reverse Shadow Puppetry's costs.
+- Per-part Reactions (Action Order).
 
 ## Version 1 (v0.7.84.0)
 
@@ -150,34 +166,54 @@ At 40 entries a version, the 611 entries left after version 1 take about 16 more
 - **Ruling question:** Sweet Suffocation's Sensitivity Roll comes at the end of the turn (answered 2026-11-24, built in v0.7.88.1).
 - **Not tested:** Supercharged's "wearing anything over it" roll; three "Requires" lines (Disarming Smile, Empty Cup, Kegel Expert) that have no unique anchor in their sections.
 
-## Version 6 (v0.7.89.0): start here
+## Version 6 (v0.7.89.0)
 
-Handoff written 2026-11-24 at the end of version 5. The working folder is `C:\Users\justi\Documents\FH-4.5-CC v0.5.4`; stay on the current branch.
+- **Ruling from version 5:** Sweet Suffocation's roll at the end of the turn, built in v0.7.88.1 (new REG slot `turnEnd`).
+- **Small gaps built first** (checks `g6.*`, map `tools/quote-map-v6-gaps.json`):
+  - Lucky: a Lucky success guarantees its Status Effect (`cur.luckyHit` → `statusSure`).
+  - Comakinetic Generation: the longer-hair Secondaries are switched off (`hairOff`), not removed.
+  - Idealized Form: a "Become Idealized" ability resets to Level 1 and keeps the Level Up stats and Sacrifice Exchange losses (`lvl.ideal`).
+  - Scavenger: a Dubious Consumable is eaten for 1 AP, lasts its d5 turns and is used up (a new `use.avail` on Something of Note).
+  - Still gaps: Lucky's top / bottom 20 % cancel, Idealized Form's Characteristic bonuses, force-feeding a Dubious Consumable.
+- **Entries (40):** Static Burst to Reinforced Protection. Checks `cc6.*` (27 checks; map `tools/quote-map-v7.json`). Fixed:
+  - Auto-Revive could trigger again in the same battle after a recast (`cur.revived`).
+  - Static Burst's −10 now applies to All Rolls (`ALL`).
+  - Portal Slice now pays its two Barrier Rolls and skips Sharpshooter. Its Lasting Damage (`cur.lasting`) isn't restored by Rests.
+  - Tri Elemental Mastery, Arc-en-Ciel, Yin Yang Mastery and True Elemental Mastery had no requirement. They now have `elem3` / `elem6` locks (`elemOwned`) and the named pairs.
+  - Left untested, as built: Unseen Danger, Dense Mix, Incorporeal's Unseen Hand row, Shift Phase, Separate, and a few second lines (Levitation / Flight override, Advanced Puppetry, Don't Feel A Thing's delayed effects, Ego Swap's Animakinesis line, Creampuff's imbued Milk).
+- **Bulk slice:** Experience Points & Level Up (`bulk.levelUp`): the four upgrades and the EP by Enemy Category, 10 rows, all right. The Level-difference EP rows exist only as the Award picker's options, so they are left out.
+- **Sample:** seed 6619, 10 claims, 2 failed, both fixed:
+  - Chronic Wound only stopped heals over time. All HP recovery now goes through `blessedF("Loved Existence")`, which returns 0 under `noHeal`. A removed Bleed comes back while it lasts (`s6.chronic`).
+  - Tsukumogami was offered on clothing (`s6.tsuku`).
+  - Passed: Villain Heroine-dice option, Bodysack halves, Sticks & Stones, Magically Trained, Shinobi traps, Holy Justice Enforcer, Trick Riding, Gaze.
+- **Ruling questions:** none.
 
-### Ruling
-Sweet Suffocation was answered on 2026-11-24 and built in v0.7.88.1: the roll comes at the end of the smothered Opponent's turn, through a new REG slot `turnEnd`, fired by `endTurn` before the turn advances.
+## Version 7 (v0.7.90.0): start here
 
-### The 40 entries for version 6
-The next 40 not-done rows of `build/test/entry-queue.json` (tier 4): Static Burst, Reroute, Portal Slice, Leave Luck To The Heavens, Spaghettification, Levitation, Flight, Advanced Puppetry, Shadowless, Darkness Dive, Marked, Unseen Danger, Don’t Feel A Thing, Shockwave, Red Strings, Empower, Depower, Auto-Revive, Ego Swap, Astral Projection, Soul Absorption, Emergency Fix, Creampuff, Moovement, Nurse, Ball Handle Flogger, Reckless Desire, Silver Heart, Tarnished Heart, Tri Elemental Mastery, Arc-en-Ciel, Yin Yang Mastery, True Elemental Mastery, Power Bomb, Dense Mix, Incorporeal, Shift Phase, Phantom Armor, Separate, Reinforced Protection.
-- Checks `cc6.*`, in a block `// ---- claim check v6` inserted before `// ---- claim check v5 sample`.
-- Write a quote map `tools/quote-map-v6.json` and add each check to `rule-sources.json` as `"id": []`.
-- Run `node build/test/tools/quote-gen.js build/test build/test/tools/quote-map-v6.json`, then the coverage check (below).
+Handoff written 2026-11-24 at the end of version 6. The working folder is `C:\Users\justi\Documents\FH-4.5-CC v0.5.4`; stay on the current branch.
 
-### How versions 2 to 5 were run (do the same)
+### The 40 entries for version 7
+The next 40 not-done rows of `build/test/entry-queue.json` (tier 4): Polarity Charge, Polarity Cushion, Polarity Scatter, Static Charge, Environment Charge, Border Crossing, Beyond The Impossible, Hope, Despair, Fate Defiance, Reversed Fortune, Independence, Twilight, Highlight, Disorientation, Lacerate, Clot, Chronic Wound, Skilled Support, Final Rites, Necromancy, Soul Rend, Intertwined Stars, Locked Potential, Animate Object, Ideal Self, Meditation, Inner Flow, Shining Spirit, Heavenly Depths, Gemstone Encrustment, Enfeeble, Cold Storage, White Armoury, Righteous, Energy Blast, Cybernetics, Shock Collar, Cross, Dedicated Warrior.
+- Checks `cc7.*`, in a block `// ---- claim check v7` inserted before `// ---- claim check v6 sample`.
+- Write `tools/quote-map-v7.json`, then run quote-gen and the coverage check.
+- Cybernetics and Dedicated Warrior are large (see DW-UPGRADE-SWEEP.md): test their main tables and record what doesn't fit as gaps.
+- Small gaps found along the way: build them in the same version.
+
+### How versions 2 to 6 were run (do the same)
 1. **Dump the claims and code.** For the 40 names, write each entry's claims (`require("./claims.js").check().all`, filtered by `sec`) and its `REG(...)` block to a scratch file, and read them against `build/raw/gdoc/rulebook.txt`.
 2. **One test per entry,** in a block `// ---- claim check v3` in `build/test/rules.js`, ids `cc3.<name>`. Insert it before `// ---- Base Mechanics batch 2`. Use the helpers from the cc2 block (`pair`, `cast`, `it2`, `IT`, `wpn`, `h.give`, `h.roll`, `h.accept`, `h.go`, `compute(A).rolls.X.add`, `compute(A).dice`).
 3. **Every new check needs a rulebook quote** in `build/test/rule-sources.json` (`{b, q}`, where b is Base, Body, Soul, Physical, Magic, Items or Curses; quotes support " … "). Otherwise the build stops ("checks without a source"). Version 2 generated the quotes from each entry's claim text and validated them with `require("./rule-sources.js").find(b, q)`. Add the quotes as new keys before the file's closing brace; don't re-stringify the whole file.
 4. **Fast loop:** `node build/build.js`, then `MAX=1 node build/test/tools/pw.js runner rulesCheck` (about 10 s), then read the failures from `build/test/last-rules.json` (an array of `{id, expect, got, pass}`). Tell test mistakes apart from real bugs by reading the code. For one-off probes, use `node build/test/tools/pw.js sheet <script.js>`: the script body runs in the sheet and returns a string.
 5. **Fixes** go in `build/src/reg/` (or the shared file the rule lives in). Patch with Node scripts or Edit, never Python. Use a new `spellOk` on a Spell's record when it should refuse with nothing spent.
 6. **Bulk slice:** one cheap whole-table check, added as `bulk.<name>`.
-7. **Sample:** first copy `build/test/sample-built.json` to the scratchpad. Run `node build/test/tools/sample-built.js 10 <new seed>` (v2 used 2411, v3 3307, v4 4421, v5 5527), copy the result out, then put the original back. Test the 10 non-spare claims, and add an `s6.*` check for each failure you fix (insert it before `// ---- claim check v5 sample`).
-8. **Mark the 40 done** in `entry-queue.json` (`done: "0.7.89.0"`).
+7. **Sample:** first copy `build/test/sample-built.json` to the scratchpad. Run `node build/test/tools/sample-built.js 10 <new seed>` (v2 used 2411, v3 3307, v4 4421, v5 5527, v6 6619), copy the result out, then put the original back. Test the 10 non-spare claims, and add an `s7.*` check for each failure you fix (insert it before `// ---- claim check v6 sample`).
+8. **Mark the 40 done** in `entry-queue.json` (`done: "0.7.90.0"`).
 9. **Bump** `build/version.json` by hand (`"version"` and a new changelog entry `"v": "0.7.86.0"`), then build.
 10. **One full check:** `npm run check` from the project root (about 3 min, run it in the background). If a new `cur` field makes every golden differ (in v2, `atkTurn` did), switch that line off, rebuild and re-check to see the real differences. Trace them with `git show HEAD:"Fallen Heroine 4.5 Simulator.html" > build/test/baseline.html`, then `INSPECT="<id>" node build/test/tools/pw.js runner inspect`, then `git checkout -- build/test/baseline.html`. Then switch the line back on.
 11. **Re-record goldens** in one job: `node build/test/tools/rec.js jobs.json`, where jobs.json is `[[[ids], "reason"]]`. The ids are the keys of `build/test/golden.json` that changed (or all of them).
 12. **Commit** with `git add -u` and `git -c user.name=Claude -c user.email=noreply@anthropic.com commit -F msgfile`, ending in the Co-Authored-By line. Never add `build/test/backups/`, `imports/Slaver Triad/Slaver_Lieutenant.png` or `DW-UPGRADE-SWEEP.md`.
-13. **Zip:** copy the HTML as `index.html` and Compress-Archive it to `itch\Fallen Heroine 4.5 Simulator v0.7.89.0 (itch.io).zip`.
-14. **Report:** the entries tested, what failed and was fixed, the bulk slice, the sample's failure count, the full-check numbers and the ruling questions (with your assumed answers). Add a "Version 6" section here and the questions to RULES-FOR-CLARIFICATION.md (Open).
+13. **Zip:** copy the HTML as `index.html` and Compress-Archive it to `itch\Fallen Heroine 4.5 Simulator v0.7.90.0 (itch.io).zip`.
+14. **Report:** the entries tested, what failed and was fixed, the bulk slice, the sample's failure count, the full-check numbers and the ruling questions (with your assumed answers). Add a "Version 7" section here and the questions to RULES-FOR-CLARIFICATION.md (Open).
 
 ### Standing rules (from the user)
 - **Local only:** never mention GitHub, pushing or PRs. Never switch branches, stash or reset.
@@ -220,3 +256,7 @@ It prints nothing when each check covers exactly its claims. A "Requires …" li
 - A `// comment` that runs on past the end of a statement can swallow the next statement (Portal Creation's check). Look for code after `//` on one line.
 - An entry listed under `N(...)` in data has no record unless a REG exists. Grep `REG("<name>"` before trusting "built" (Slow).
 - Before "fixing" an incompatibility, check the other direction: the other entry's `inc` may already name it (Handicapped).
+
+### Version 6 lessons
+- A single place every heal passes through (here `blessedF(st, "Loved Existence")`) is the cheapest way to enforce a "no HP Recovery" rule. Look for such a funnel before patching call sites.
+- A clothing item's kind reports `apparel` too: exclude `it.cloth` when a rule names Accessories but not clothing.

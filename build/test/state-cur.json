@@ -1207,6 +1207,18 @@
    "lifetime": "saved",
    "cleared": []
   },
+  "luckyHit": {
+   "lifetime": "scratch",
+   "cleared": []
+  },
+  "lasting": {
+   "lifetime": "saved",
+   "cleared": []
+  },
+  "revived": {
+   "lifetime": "saved",
+   "cleared": []
+  },
   "abilTwice": {
    "lifetime": "saved",
    "cleared": []

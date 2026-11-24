@@ -1052,6 +1052,9 @@ REG("Time Shift", {
 });
 // Tri Elemental Mastery / Arc-en-Ciel: "Lewd or Violate can be Rolled for Corrupted" (combined Corrupted Elementals of the six)
 const elemCorrSix = n => !!IMBUE[n] && !!IMBUE[n].corrupt && n !== "Malignus";
+// how many of the six Elementals (Incendium, Glacialis, Fulgur, Terra, Ventus, Nympha) they have, Pure or Corrupted
+const ELEM_SIX = ["Incendium", "Glacialis", "Fulgur", "Terra", "Ventus", "Nympha"];
+const elemOwned = st => ELEM_SIX.filter(n => hasName(st, n + ": Pure") || hasName(st, n + ": Corrupted")).length;
 REG("Tri Elemental Mastery", {
   order: 5,
   imbueRollOk(st, o, ok, n, key) {

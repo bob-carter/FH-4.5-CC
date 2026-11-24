@@ -103,6 +103,8 @@ const blessedOn = (st, n) => blessedPicks(st).filter(p => p.n === n);
 const blessedN = (st, n) => blessedOn(st, n).length;
 // a doubling picked k times as a factor (multipliers add); a doubling against a halving: factorOf
 const blessedF = (st, up, down) => {
+  // every HP recovery passes through "Loved Existence": Chronic Wound (noHeal) rejects all of it
+  if (up === "Loved Existence" && st && typeof fxFlag === "function" && fxFlag(st, "noHeal")) return 0;
   const u = up ? blessedN(st, up) : 0,
     d = down ? blessedN(st, down) : 0;
   return u || d ? factorOf(2 * u, 2 * d) : 1;

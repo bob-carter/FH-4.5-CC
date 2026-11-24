@@ -1265,241 +1265,281 @@
    "e": "Static Burst",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Reroute",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Portal Slice",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Leave Luck To The Heavens",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Spaghettification",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Levitation",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Flight",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Advanced Puppetry",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Shadowless",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Darkness Dive",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Marked",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Unseen Danger",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Don’t Feel A Thing",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Shockwave",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Red Strings",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Empower",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Depower",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Auto-Revive",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Ego Swap",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Astral Projection",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Soul Absorption",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Emergency Fix",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Creampuff",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Moovement",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Nurse",
    "b": "Magic",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Ball Handle Flogger",
    "b": "Item",
    "tier": 4,
-   "built": 2
+   "built": 2,
+   "done": "0.7.89.0"
   },
   {
    "e": "Reckless Desire",
    "b": "Body",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.89.0"
   },
   {
    "e": "Silver Heart",
    "b": "Soul",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.89.0"
   },
   {
    "e": "Tarnished Heart",
    "b": "Soul",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.89.0"
   },
   {
    "e": "Tri Elemental Mastery",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.89.0"
   },
   {
    "e": "Arc-en-Ciel",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.89.0"
   },
   {
    "e": "Yin Yang Mastery",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.89.0"
   },
   {
    "e": "True Elemental Mastery",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.89.0"
   },
   {
    "e": "Power Bomb",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.89.0"
   },
   {
    "e": "Dense Mix",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.89.0"
   },
   {
    "e": "Incorporeal",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.89.0"
   },
   {
    "e": "Shift Phase",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.89.0"
   },
   {
    "e": "Phantom Armor",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.89.0"
   },
   {
    "e": "Separate",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.89.0"
   },
   {
    "e": "Reinforced Protection",
    "b": "Magic",
    "tier": 4,
-   "built": 1
+   "built": 1,
+   "done": "0.7.89.0"
   },
   {
    "e": "Polarity Charge",

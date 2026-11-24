@@ -632,12 +632,28 @@ REG("Comakinetic Generation", {
       const was = o ? BYKEY[o.key].n : "none";
       if (o) o.key = i.k;
       else ST.chars.push({ id: uid(), key: i.k, tier: 0, tier2: 0, v: 0, k: {}, on: true });
+      // a Hair Secondary that needs a longer Main Hair (Hip, Whole Body, Rapunzel) is Disabled, not removed (hairOff); it
+      // comes back once the Main Hair is long enough again
+      const off = [];
+      ST.chars.forEach(x => {
+        const e = BYKEY[x.key];
+        if (!e || e.b !== "Body" || e.g !== "Hair" || e.s === "Main" || !e.req) return;
+        if (x.on !== false && reqUnmet(ST, e)) {
+          x.on = false;
+          x.hairOff = 1;
+          off.push(e.n);
+        } else if (x.hairOff && !reqUnmet(ST, e)) {
+          x.on = true;
+          delete x.hairOff;
+        }
+      });
       return (
         "Main Hair " +
         was +
         " → " +
         BYKEY[i.k].n +
-        " (extra Hair Mana returns to MM; Secondaries that need a longer length are disabled)"
+        " (extra Hair Mana returns to MM)" +
+        (off.length ? " · disabled: " + off.join(", ") : "")
       );
     }
   }

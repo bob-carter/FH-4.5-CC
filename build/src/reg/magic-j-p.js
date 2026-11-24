@@ -78,7 +78,32 @@ REG("Life Drain", {
   }
 });
 REG("Idealized Form", {
-  rules: { idealizedForm: 1 } // its Level 9 requirement stays met after the reset to Level 1
+  rules: { idealizedForm: 1 }, // its Level 9 requirement stays met after the reset to Level 1
+  // the reset: back to Level 1, keeping the Level Up stats and the Sacrifice Exchange losses (lvl.ideal, read by compute)
+  ability: {
+    name: "Become Idealized (reset to Level 1)",
+    ok: () => (ST.lvl.ideal ? "Already done" : (ST.lvl.level | 0) < 9 ? "Needs Level 9" : ""),
+    use: () => {
+      const L = ST.lvl.level | 0,
+        ups = {},
+        sac = {};
+      for (let i = 2; i <= L; i++) {
+        if (ST.lvl.ups[i]) ups[i] = ST.lvl.ups[i];
+        if (ST.lvl.sac[i]) sac[i] = ST.lvl.sac[i];
+      }
+      ST.lvl.ideal = { from: L, ups, sac };
+      for (let i = 2; i <= L; i++) {
+        delete ST.lvl.ups[i];
+        delete ST.lvl.sac[i];
+      }
+      ST.lvl.level = 1;
+      return (
+        "Reset from Level " +
+        L +
+        " to Level 1: Level Up stats and Sacrifice Exchange losses kept; change the Body and Idios Kosmos Characteristics now"
+      );
+    }
+  }
 });
 // Life Devour: a defeated opponent gives a share of their Max HP and Max MM, by Enemy Category or (other characters) the Level difference
 const DEVOUR_CAT = { Lowly: 20, Monstrous: 40, Devil: 60, Fiend: 80, Lord: 100 };
@@ -209,6 +234,17 @@ REG("Love Bomb", {
   }
 });
 REG("Lucky", {
+  order: 5,
+  // a Successful Roll caused by Lucky guarantees the Physical or Elemental Status Effect it carries (statusSure; the
+  // target's immunities still apply)
+  always: {
+    send(st, P) {
+      if (st.cur.luckyHit) P.statusSure = 1;
+    },
+    afterRoll(st) {
+      delete st.cur.luckyHit;
+    }
+  },
   spellFx: t => ({
     flags: { lucky: PCT20[tierIx(t)] },
     note: "Rolls in the top " + PCT20[tierIx(t)] + "% of the dice succeed automatically"
@@ -971,14 +1007,28 @@ REG("Portal Creation", {
         if (
           hasName(ST, "Portal Slice") &&
           !isRanged(p) &&
+          !anyRangeOn(A) &&
           p.type !== "SPELL" &&
           ST.cur.sliceTurn !== ST.cur.turn &&
           p.using
         ) {
+          // an Additional Two Barrier Rolls (their Mana as usual); the Appendage takes Lasting Damage: Rests don't restore it
           ST.cur.sliceTurn = ST.cur.turn;
-          const pr = rnd(100) + rnd(100);
+          const s1 = rollTotal(ST, "BAR"),
+            s2 = rollTotal(ST, "BAR");
+          if (auto("barrierMana")) payMana(manaAdj(s1.raw + s2.raw, false));
           A.hp[p.using] = 0;
-          x = " · Portal Slice (" + pr + "): " + p.from + "'s " + p.using + " at 0 HP (lasting)";
+          (A.cur.lasting = A.cur.lasting || {})[p.using] = 1;
+          x =
+            " · Portal Slice (" +
+            s1.total +
+            " + " +
+            s2.total +
+            "): " +
+            p.from +
+            "'s " +
+            p.using +
+            " at 0 HP (Lasting Damage: Rests don't restore it)";
         }
       }
       return { negate: 1, txt: "Portals " + r1 + " + " + r2 + ": redirected at " + p.from + x };

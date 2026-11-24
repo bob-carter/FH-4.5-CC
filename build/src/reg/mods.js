@@ -216,6 +216,8 @@ MOD(
 );
 MOD("Tsukumogami", {
   defaults: { mode: "" },
+  // a Weapon, Shield, Accessory, Utility, Pacification Equipment or Something (not clothing)
+  eligible: it => !it.cloth && !!(it.weapon || it.shield || it.apparel || it.utility || it.pac || it.something),
   // a Soul in the item (and a second one with Sanctified's Twin Soul): Bestow / Endow (or Gift while On) grant it
   grants(o, m, v, label, only) {
     const twin = blessedHas(o, "Twin Soul");

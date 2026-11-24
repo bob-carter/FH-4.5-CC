@@ -1,1 +1,1 @@
-{"total":2441,"match":2439,"bad":[{"id":"Body:Sweet Suffocation|H","step":"three turns","i":15,"what":["state"],"err":"","was":""},{"id":"Body:Sweet Suffocation|E","step":"three turns","i":15,"what":["state"],"err":"","was":""}],"fresh":[],"gone":[]}
+{"total":2441,"match":2439,"bad":[{"id":"Magic:Chronic Wound|H","step":"entry action","i":14,"what":["state"],"err":"","was":""},{"id":"Magic:Chronic Wound|E","step":"entry action","i":14,"what":["state"],"err":"","was":""}],"fresh":[],"gone":[]}

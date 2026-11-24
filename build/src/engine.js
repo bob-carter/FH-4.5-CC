@@ -1107,6 +1107,24 @@ function compute(st) {
         add("TP", -sign, "Sacrifice Exchange (Lv " + L + ")");
       }
     }
+    // Idealized Form (lvl.ideal, kept when it reset them to Level 1): the stats earned from those Level Ups and the stats lost
+    // (and TP gained) from those Sacrifice Exchanges persist; stats gained from Sacrifice Exchange don't
+    if (st.lvl.ideal) {
+      const I = st.lvl.ideal,
+        map = { HP: ["HP", 20], MM: ["MM", 50], MR: ["MR", 5], SP: ["SP", 2], HAIRMR: ["HAIRMR", 5] },
+        SX = { HP: 40, MM: 100, MR: 10, SP: 4 };
+      Object.keys(I.ups || {}).forEach(L => {
+        const [k, v] = map[I.ups[L]] || [];
+        if (k) add(k, v, "Kept from Level " + L + " (Idealized Form)", { lvl: 1 });
+      });
+      Object.keys(I.sac || {}).forEach(L => {
+        const s = I.sac[L];
+        if (s && s.stat && s.dir !== "toStat" && SX[s.stat]) {
+          add(s.stat, -SX[s.stat], "Sacrifice Exchange Lv " + L + " kept (Idealized Form)");
+          add("TP", 1, "Sacrifice Exchange Lv " + L + " kept (Idealized Form)");
+        }
+      });
+    }
     // trait schedule
     const rate = F.tpRate || 1;
     let interval = 2 / rate,

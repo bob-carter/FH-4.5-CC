@@ -18095,5 +18095,351 @@
    "b": "Soul",
    "q": "Virgin Hope | +4 To All Offensive and Reactionary (Except Sensitivity) Roll for Every Battle they finish with All Virginities Intact. Bonuses are Removed upon either losing a Virginity or Resting."
   }
+ ],
+ "g6.lucky": [
+  {
+   "b": "Magic",
+   "q": "Every Successful Roll caused by Lucky will allow the Character under its influence to Guarantee they Trigger One Physical or Elemental Status Effect they possess onto the Opponent. Cannot inflict Any Status Effects the Opponent is Immune to."
+  }
+ ],
+ "g6.comakinetic": [
+  {
+   "b": "Body",
+   "q": "Any Hair Secondary they have that Requires Hip, Whole Body, or Rapunzel will be Disabled when switching to a different Main Hair."
+  }
+ ],
+ "g6.idealized": [
+  {
+   "b": "Magic",
+   "q": "- All Stats earned from Level Ups or lost from Sacrifice Exchange will persist. Stats gained from Sacrifice Exchange will not be retained."
+  }
+ ],
+ "g6.scavenger": [
+  {
+   "b": "Physical",
+   "q": "Next use a 5 Sided Dice to Determine the Turn Duration of said Effect. Once used, the Dubious Consumable is permanently gone."
+  }
+ ],
+ "cc6.staticBurst": [
+  {
+   "b": "Magic",
+   "q": "All Opponents with a Charge will violently disperse a discharge of harmful magnetic waves upon being hit with a Successful Attack. -10 to All Rolls for 1 Turn to All Opponents within the Same Group as the Character."
+  },
+  {
+   "b": "Magic",
+   "q": "Does not Affect the Character who was hit."
+  }
+ ],
+ "cc6.reroute": [
+  {
+   "b": "Magic",
+   "q": "Any Offensive Spell, Attack from a Ranged Weapon, or Physical Attack Modified with Sharpshooter Evaded by an Opponent can be rerouted back at them. Two Barrier Rolls per Offensive Action; one for the Entrance Portal and one for the Exit Portal. This Roll must be done right after the Opponent makes their Evasion Roll."
+  },
+  {
+   "b": "Magic",
+   "q": "The Rerouted Action can be avoided by the Opponent with a Reactionary Roll against the Original Roll or defended against."
+  }
+ ],
+ "cc6.portalSlice": [
+  {
+   "b": "Magic",
+   "q": "Anytime a Physical Action is made without a Ranged Weapon or Sharpshooter from an Opponent that is redirected with a Portal can, for an Additional Two Barrier Rolls, the Caster can forcibly close the Portal on whatever Appendage was inside and instantly reduce its HP to Zero."
+  },
+  {
+   "b": "Magic",
+   "q": "This will cause Lasting Damage to that Appendage. HP cannot be Restored by Resting."
+  }
+ ],
+ "cc6.leaveLuck": [
+  {
+   "b": "Magic",
+   "q": "Randomness at its finest. The Character will make Two Dice Rolls; a 8 Sided Dice To Determine who will be chosen to receive a Consequence and a 100 Sided Dice to Determine what that Consequence is."
+  },
+  {
+   "b": "Magic",
+   "q": "Status Effects have a Roll Strength of 70 and cannot be applied if the Target is Immune."
+  }
+ ],
+ "cc6.spaghetti": [
+  {
+   "b": "Magic",
+   "q": "The ultimate crushing force. Inflict Direct Physical Damage on All Body Parts based on the Combined Weight of Every Item and Number of Characters currently Near Gravity Well."
+  },
+  {
+   "b": "Magic",
+   "q": "All Item Weight + (Characters x 10) = Direct Physical Damage Per Turn"
+  }
+ ],
+ "cc6.lift": [
+  {
+   "b": "Magic",
+   "q": "This Spell can suspend someone a couple inches off the ground. While under the influence of Levitation, they are considered neither Grounded or Airborne. With their increased mobility, they can initiate an Additional Evasion Roll after a Failed Roll."
+  },
+  {
+   "b": "Magic",
+   "q": "Prevents Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Change Position. Can freely Change Position while Threatened or Surrounded."
+  }
+ ],
+ "cc6.advPuppetry": [
+  {
+   "b": "Magic",
+   "q": "Shadow is no longer limited to the same form as their Caster. Can morph themselves in any way to provide themselves with Any Number of Body Parts needed to freely use Grapple, Lewd, and Violate."
+  }
+ ],
+ "cc6.shadowless": [
+  {
+   "b": "Magic",
+   "q": "Make it impossible for the Target to be able to cast a Shadow. Negates their ability to use Shadow Puppetry or be affected by it. Their lack of Shadow also makes the affected Character unusable for Darkness Dive."
+  },
+  {
+   "b": "Magic",
+   "q": "Strangely, the removal of their Shadow greatly increases their vulnerability to Incendium and Sacratus, Doubling their Damage against them."
+  }
+ ],
+ "cc6.darknessDive": [
+  {
+   "b": "Magic",
+   "q": "Use the Shadows to travel in between dimensions. By sinking into their own Shadow, they can disappear from the world and instantaneously reemerge using a different Shadow. While this Spell can be incredibly useful, the Caster can only emerge from the Shadows of others. They must reappear Near a Character."
+  },
+  {
+   "b": "Magic",
+   "q": "This can be used to Evade All Offensive Rolls Targeting them that can be challenged with an Evasion Roll. Offensive Rolls within the Top Twenty Percent will still require them to Roll against them. Failing against these Rolls will prevent the Character from using Darkness Dive to Evade Any Remaining Offensive Rolls Targeting them."
+  }
+ ],
+ "cc6.marked": [
+  {
+   "b": "Magic",
+   "q": "Yeah, that guy! That guy right over there! Get’em! The Caster can place a helpful magical indicator to guide their Allies towards Opponents and make Targeting them with Offensive Rolls much easier."
+  },
+  {
+   "b": "Magic",
+   "q": "All Offensive Rolls against Marked Opponents will use a 100 Sided Dice and will not be affected by Negative Roll Modifiers."
+  }
+ ],
+ "cc6.dontFeel": [
+  {
+   "b": "Magic",
+   "q": "A Dangerous Spell that completely numbs the senses. All HP Damage, Mana Loss and Additional Effects from Sensitivity Roll Results will not be applied during its duration. Pleasure, however, will still be gained. Spell will automatically end after 20 Sensitivity Rolls."
+  }
+ ],
+ "cc6.shockwave": [
+  {
+   "b": "Magic",
+   "q": "It’s not enough to just dodge. If the Opponent manages to Successfully Evade an Attack against Sonic Boom, there is still a chance to inflict Damage on them. The Opponent must make an Additional Successful Struggle Roll to remain unscathed."
+  },
+  {
+   "b": "Magic",
+   "q": "A Failed Roll will inflict about Halve (Rounded Down) of the intended Damage from Sonic Boom."
+  }
+ ],
+ "cc6.redStrings": [
+  {
+   "b": "Magic",
+   "q": "A forbidden Spell that makes Opponents dance to the Caster’s tune and forces them to move against their will. The Caster can make them perform Any Action they desire while preventing the Opponent from making Any Physical Offensive Rolls, Evasion, Spells with their Limbs, or Position changes without Spells themselves unless willed by the Caster."
+  },
+  {
+   "b": "Magic",
+   "q": "The Opponent can fight against it by making a Struggle Roll at the Beginning of Their Every Turn. Roll must be Equal or Higher than 50 to gain control of their body. They will need to make this Roll Every Turn until Red Strings has been canceled."
+  },
+  {
+   "b": "Magic",
+   "q": "Anyone who has recently drank Milk can have their body freely controlled like a puppet. The Caster can make them perform Any Action they desire while preventing the Opponent from making Any Physical Offensive Rolls, Evasion, Spells with their Limbs, or Physical Change Position themselves unless willed by the Caster."
+  },
+  {
+   "b": "Magic",
+   "q": "The Opponent can fight against it by making a Struggle Roll at the Beginning of Their Every Turn. Roll must be Equal or Higher than 50 to gain control of their body. They will need to make this Roll Every Turn until Moovement has been canceled."
+  }
+ ],
+ "cc6.empower": [
+  {
+   "b": "Magic",
+   "q": "The Character can heighten the abilities of themselves or Allies by skillfully simulating the body in the right way. This allows them to give a Bonus to One Offensive Roll. The size of the Bonus is Determined by the Spell Tier."
+  },
+  {
+   "b": "Magic",
+   "q": "Only One Cast of Empower can be Active."
+  },
+  {
+   "b": "Magic",
+   "q": "The Character can weaken the abilities of an Opponent by skillfully disrupting their bodies. This allows them to give a Penalty to One Offensive Roll. The size of the Penalty is Determined by the Spell Tier."
+  },
+  {
+   "b": "Magic",
+   "q": "Only One Cast of Depower can be Active."
+  }
+ ],
+ "cc6.autoRevive": [
+  {
+   "b": "Magic",
+   "q": "A Miraculous Spell that can be placed on a Character and Triggered to Revive them on their Next Turn if they were to be Defeated. Lasts Indefinitely until used."
+  },
+  {
+   "b": "Magic",
+   "q": "Will Only Activate Once Per Battle."
+  }
+ ],
+ "cc6.egoSwap": [
+  {
+   "b": "Magic",
+   "q": "Using the connection a Soul Fragment has to its original host, the Character can switch bodies with the original host or have them swap with a Different Character with use of a Second Soul Fragment. The swap will have the Two Characters use each other’s Character Sheets."
+  }
+ ],
+ "cc6.astral": [
+  {
+   "b": "Magic",
+   "q": "The Character can leave the confines of their mortal body, becoming an Apparition. Their Body stays behind where they left it and will be given its own Position separate from the Character. Be careful when using Astral Projection as Opponents can still interact with the discarded Body. They are still connected to their Body, meaning anything that happens to their Body will be mirrored onto them."
+  },
+  {
+   "b": "Magic",
+   "q": "They can return back to their Body anytime they want as long as they are Near it."
+  }
+ ],
+ "cc6.soulAbsorb": [
+  {
+   "b": "Magic",
+   "q": "Temporarily increase Max HP with Every Successful Offensive Roll by consuming bits of the Opponent's Soul and adding it to their own. The Amount gained is directly Equivalent to the Damage inflicted on the Opponent. This does not Restore HP, only increases their Max Total HP."
+  },
+  {
+   "b": "Magic",
+   "q": "Lasts until the End of Battle."
+  }
+ ],
+ "cc6.emergencyFix": [
+  {
+   "b": "Magic",
+   "q": "The Character can repair their Items in the middle of Battle for 2 Mana per 1 ID. Cannot be performed while being Penetrated."
+  },
+  {
+   "b": "Magic",
+   "q": "Cannot Repair an Item that has been reduced to 0 ID."
+  }
+ ],
+ "cc6.creampuff": [
+  {
+   "b": "Magic",
+   "q": "Inflicts SD on Opponents with high speed milky blasts by spending MJ. The SD is Equivalent to the Amount of MJ Spent on the Attack."
+  }
+ ],
+ "cc6.nurse": [
+  {
+   "b": "Magic",
+   "q": "The Character can feed Any Near, Far, or Distant Character with Milk. When used against Opponents, the Character can make either an Attack or Lewd Roll."
+  },
+  {
+   "b": "Magic",
+   "q": "This will subtract from their MJ. The Amount is Determined by the Character."
+  }
+ ],
+ "cc6.flogger": [
+  {
+   "b": "Items",
+   "q": "A Flogger created with multi-wielding in mind. Requires advanced knowledge and skill use to its fullest potential. -25 Lewd when used and each Successful hit will inflict a -2 Penalty to All Rolls for 1 Turn. Can be Stacked."
+  },
+  {
+   "b": "Items",
+   "q": "Equipping Multiple Ball Handle Floggers will increase the Turn Duration the Roll Penalty is applied. +1 Turn for Every Extra Ball Handle Flogger Equipped."
+  }
+ ],
+ "cc6.reqs": [
+  {
+   "b": "Body",
+   "q": "Requires Slippery Entrance, Dripping Wet Pussy, or Drooling Hole"
+  },
+  {
+   "b": "Soul",
+   "q": "Requires Demonic or Yin Yang Mastery."
+  },
+  {
+   "b": "Soul",
+   "q": "Requires Holy or Yin Yang Mastery."
+  },
+  {
+   "b": "Magic",
+   "q": "Requires Three of the following Elementals; Incendium, Glacialis, Fulgur, Terra, Ventus, or Nympha."
+  },
+  {
+   "b": "Magic",
+   "q": "Requires All Six of the following Elementals; Incendium, Glacialis, Fulgur, Terra, Ventus, and Nympha."
+  },
+  {
+   "b": "Magic",
+   "q": "Requires Sacratus and Malignus."
+  },
+  {
+   "b": "Magic",
+   "q": "Requires Arc-en-Ciel and Yin Yang Mastery."
+  }
+ ],
+ "cc6.powerBomb": [
+  {
+   "b": "Magic",
+   "q": "Power AOE Combat Spells can Target All Far Characters relative to the Character being Targeted."
+  }
+ ],
+ "cc6.reinforced": [
+  {
+   "b": "Magic",
+   "q": "Wall HP when Rolled is Doubled."
+  }
+ ],
+ "cc6.phantomArmor": [
+  {
+   "b": "Magic",
+   "q": "CD is Doubled if the Character has Prodigious Spellslinger."
+  }
+ ],
+ "bulk.levelUp": [
+  {
+   "b": "Base",
+   "q": "Every Level Up will grant them the option to choose one of Four Permanent Upgrades; Health Points (HP), Mana Recovery (MR), Mana Meter (MM), & Style Points (SP)."
+  },
+  {
+   "b": "Base",
+   "q": "HP | +20 Max Health"
+  },
+  {
+   "b": "Base",
+   "q": "MM | +50 Max Mana Meter"
+  },
+  {
+   "b": "Base",
+   "q": "MR | +5 Mana Every Turn"
+  },
+  {
+   "b": "Base",
+   "q": "SP | +2 Max Style"
+  },
+  {
+   "b": "Base",
+   "q": "The Amount of EP earned from an Enemy depends on their Category."
+  },
+  {
+   "b": "Base",
+   "q": "The Amount of EP earned from an Enemy depends on their Category. … Lowly | 10"
+  },
+  {
+   "b": "Base",
+   "q": "The Amount of EP earned from an Enemy depends on their Category. … Monstrous | 25"
+  },
+  {
+   "b": "Base",
+   "q": "The Amount of EP earned from an Enemy depends on their Category. … Devil | 50"
+  },
+  {
+   "b": "Base",
+   "q": "The Amount of EP earned from an Enemy depends on their Category. … Lord | 100"
+  }
+ ],
+ "s6.chronic": [
+  {
+   "b": "Magic",
+   "q": "There is nothing more frustrating than an Opponent who keeps undoing your hard work by consistently Restoring their HP. Ensure they can no longer escape their inevitable Defeat by making their whole body reject all means of HP Recovery and ability to rid themselves of Bleed."
+  }
+ ],
+ "s6.tsuku": [
+  {
+   "b": "Items",
+   "q": "Something about their Item feels as if it is alive. Any Weapon, Shield, Accessory, Utility, Pacification Equipment, or Something earned during Character Creation can be given an Idios Kosmos or Koinos Kosmos Characteristic, granting the Item itself strange properties."
+  }
  ]
 }

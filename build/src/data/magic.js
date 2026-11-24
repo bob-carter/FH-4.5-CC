@@ -5,7 +5,9 @@ N("Incendium: Pure","Fulgur: Pure","Glacialis: Pure","Terra: Pure","Ventus: Pure
 G("Elemental","Corrupted",0);
 N("Incendium: Corrupted","Fulgur: Corrupted","Glacialis: Corrupted","Terra: Corrupted","Ventus: Corrupted","Nympha: Corrupted","Malignus");
 G("Elemental","Combination",0);
-N("Tri Elemental Mastery","Arc-en-Ciel","Yin Yang Mastery","True Elemental Mastery");
+// "Requires Three (All Six) of the following Elementals" (Pure or Corrupted: elemOwned, reg/magic-r-y.js); "Requires Sacratus and
+// Malignus"; "Requires Arc-en-Ciel and Yin Yang Mastery"
+X("Tri Elemental Mastery",{},{req:"elem3"}); X("Arc-en-Ciel",{},{req:"elem6"}); X("Yin Yang Mastery",{},{req:"Sacratus&Malignus"}); X("True Elemental Mastery",{},{req:"Arc-en-Ciel&Yin Yang Mastery"});
 G("Elemental","Defense",0);
 const EL6=["Incendium","Fulgur","Glacialis","Terra","Ventus","Nympha","Sacratus","Malignus"].map(e=>[e,{}]);
 X("Elemental Resistance",{},{t:EL6,multi:1}); X("Elemental Immunity",{},{t:EL6,multi:1}); X("Elemental Absorption",{},{t:EL6,multi:1});

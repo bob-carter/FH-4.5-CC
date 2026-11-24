@@ -297,7 +297,8 @@ function fxTurnStart(st, notes) {
         if (tb) notes.push(tb.replace(/^ · /, ""));
       }
     }
-    if (e.flags && e.flags.autoRevive && sC.hpOf("Main Body") <= 0) {
+    if (e.flags && e.flags.autoRevive && sC.hpOf("Main Body") <= 0 && !st.cur.revived) {
+      st.cur.revived = 1; // Will Only Activate Once Per Battle (cleared at battle start / end: Auto-Revive's record)
       const full = regRule(tabOf(e.sus && e.sus.by) || st, "fullRevive");
       sC.parts.forEach(p => {
         if (sC.hpOf(p.n) <= 0) st.hp[p.n] = full ? sC.maxOf(p.n) : 1;
@@ -468,6 +469,7 @@ function fxResult(raw, dice, total, cap) {
   } else if (l && raw > dice - Math.ceil((dice * l.flags.lucky) / 100)) {
     out = cap;
     note = "Lucky: automatic success (top " + l.flags.lucky + "%)";
+    ST.cur.luckyHit = 1; // its Physical / Elemental Status Effect is guaranteed (Lucky's send, reg/magic-j-p.js)
   }
   if (jinxed) {
     ST.hp["Main Body"] = Math.max(0, C.hpOf("Main Body") - 5);

@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.88.1",
+  "version": "0.7.89.0",
   "changelog": [
+    {
+      "v": "0.7.89.0",
+      "date": "2026-11-24",
+      "notes": [
+        "Claim check v6: four small gaps built (Lucky guarantees its Status Effect; Comakinetic Generation disables the longer-hair Secondaries; Idealized Form's reset to Level 1 keeps the Level Up stats; a Dubious Consumable can be eaten); 40 entries tested: Auto-Revive once per battle; Static Burst −10 to all rolls; Portal Slice pays its Barrier Rolls and its Lasting Damage survives Rests; Tri Elemental Mastery, Arc-en-Ciel, Yin Yang Mastery and True Elemental Mastery have their requirements",
+        "Claim check v6 sample fixes: Chronic Wound blocks every kind of HP recovery and keeps Bleed on; Tsukumogami isn't offered on clothing"
+      ]
+    },
     {
       "v": "0.7.88.1",
       "date": "2026-11-24",

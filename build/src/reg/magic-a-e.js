@@ -258,6 +258,15 @@ REG("Astral Projection", {
   }
 });
 REG("Auto-Revive", {
+  order: 5,
+  always: {
+    battleStart(st) {
+      delete st.cur.revived;
+    },
+    battleEnd(st) {
+      delete st.cur.revived;
+    }
+  },
   spellFx: () => ({
     flags: { autoRevive: 1 },
     sustained: false,
@@ -433,8 +442,23 @@ REG("Charge Party", {
     return "Charge Party: " + chargeParty(spell);
   }
 });
+// Chronic Wound: no HP Recovery (noHeal: every heal passes blessedF "Loved Existence", reg/mods-blessed.js) and no ridding
+// themselves of Bleed: while it lasts, a Bleed that is removed comes back (the effect keeps a copy)
 REG("Chronic Wound", {
-  spellFx: () => ({ flags: { noHeal: 1 }, note: "Can't recover HP or remove the listed effects" })
+  order: 5,
+  always: {
+    sync(st) {
+      const e = fxFlag(st, "noHeal");
+      if (!e) return;
+      const now = st.status.filter(x => x.name === "Bleed");
+      if (!now.length && (e.bleeds || []).length) {
+        e.bleeds.forEach(b => st.status.push(Object.assign({}, b)));
+        st.log.unshift({ title: "Chronic Wound", body: "Bleed can't be removed", turn: st.cur.turn, t: Date.now() });
+      }
+      e.bleeds = st.status.filter(x => x.name === "Bleed").map(x => Object.assign({}, x));
+    }
+  },
+  spellFx: () => ({ flags: { noHeal: 1 }, note: "Can't recover HP or get rid of Bleed" })
 });
 // Cleanse / Purify / Exonerate used on an Undead, Demonic or Fallen Magical Girl opponent (after the Attack Roll beats their Resistance / Struggle)
 function sanitizeHit(t, how) {

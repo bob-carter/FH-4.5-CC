@@ -1752,8 +1752,8 @@
   ],
   [
    "Scavenger",
-   "Scavenge rolls each find (Something Questionable, Dubious Weapon / Shield / Consumable, Junk) and hands it out as an item.",
-   "Eating a Dubious Consumable (1 AP, force-feeding with a Violate Roll), applying its effect and using it up."
+   "Scavenge rolls each find and hands it out as an item; a Dubious Consumable is eaten for 1 AP, lasts its d5 turns and is gone.",
+   "Force-feeding an opponent with a Violate Roll; applying the Full Effect Table automatically."
   ],
   [
    "Time Shift",
@@ -1767,8 +1767,8 @@
   ],
   [
    "Lucky",
-   "Rolls in the top 20–95 % of the dice (by Spell Tier) succeed automatically; Jinx neutralizes it.",
-   "The guaranteed Status Effect on a Lucky success; the top 20 % / bottom 20 % cancel."
+   "Rolls in the top 20–95 % of the dice (by Spell Tier) succeed automatically, guaranteeing their Status Effect; Jinx neutralizes it.",
+   "The top 20 % / bottom 20 % cancel."
   ],
   [
    "Gravity Well",
@@ -1791,14 +1791,9 @@
    "Paying the Shadow's AP and Mana, its Roll Strength, the Advanced Puppetry and Same Body Parts conditions."
   ],
   [
-   "Comakinetic Generation",
-   "The Main Hair can be switched freely.",
-   "Disabling the Hair Secondaries that need a longer Main Hair."
-  ],
-  [
    "Idealized Form",
-   "Its Level 9 requirement stays met after the reset to Level 1.",
-   "Keeping the Level Up stats and Characteristic bonuses."
+   "The reset to Level 1 (an ability) keeps the Level Up stats and Sacrifice Exchange losses; its Level 9 requirement stays met.",
+   "Keeping the Characteristic bonuses earned by Leveling Up."
   ]
  ],
  "boosts": [

@@ -38,6 +38,8 @@ const REQ_SPECIAL = {
   cock: st => st.id.genitals === "Cock" || st.id.genitals === "Both",
   breast: st => st.chars.some(o => BYKEY[o.key] && BYKEY[o.key].g === "Breast" && BYKEY[o.key].s === "Main"),
   personality: st => st.chars.some(o => BYKEY[o.key] && BYKEY[o.key].g === "Personality" && BYKEY[o.key].s === "Main"),
+  elem3: st => elemOwned(st) >= 3, // Tri Elemental Mastery
+  elem6: st => elemOwned(st) >= 6, // Arc-en-Ciel
   "Level 9": st => (st.lvl.level | 0) >= 9 || regRule(st, "idealizedForm")
 }; // Idealized Form resets the Level to 1 and must be kept
 const isMainOf = (n, g) => E.some(x => x.n === n && x.g === g && x.s === "Main" && (x.b === "Body" || x.b === "Soul"));
@@ -68,7 +70,9 @@ const reqFx = (st, a) => {
   const o = fxNamed(st, m[1]);
   return !!o && (!m[2] || o.tier === m[2]);
 };
+const REQ_LABEL = { elem3: "Three of the six Elementals", elem6: "All Six Elementals" };
 const reqName = a => {
+  if (REQ_LABEL[a]) return REQ_LABEL[a];
   const m = /^fx:(.+?)(?:@(\w+))?$/.exec(a);
   return m ? "under " + (m[2] ? m[2] + " " : "") + m[1] : a;
 };

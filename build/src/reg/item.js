@@ -156,7 +156,43 @@ REG("Shield Bearer", {
 REG("Something of Note", {
   // its owner picks how it is equipped (Held / Wearable / Insertable, sonControls); a worn one shows up as a linked
   // clothing piece (sonSync); Scavenge hands out found things as one
-  item: { mode: 1, found: "other" }
+  item: { mode: 1, found: "other" },
+  // Scavenger's Dubious Consumable (o.dubious, scavenge): Stuff your Mouth for 1 AP; the rolled effect lasts its d5 turns, and
+  // then the Consumable is permanently gone. The effect itself is read from the Full Effect Table (by hand); force-feeding an
+  // opponent with a Violate Roll is by hand too
+  use: {
+    avail: o => !!o.dubious,
+    cost: { AP: 1 },
+    consume: true,
+    run(st, o) {
+      const D = o.dubious;
+      addEffect(st, {
+        name: "Dubious Consumable",
+        src: "Scavenger",
+        turns: D.d,
+        mods: {},
+        note:
+          "Effect " +
+          D.e +
+          (D.e <= 23 ? " ×" + D.m : "") +
+          " (" +
+          (D.pos ? "positive" : "negative") +
+          ") from the Full Effect Table, " +
+          D.d +
+          " turns"
+      });
+      return (
+        "eaten: effect " +
+        D.e +
+        (D.e <= 23 ? " ×" + D.m : "") +
+        ", " +
+        (D.pos ? "positive" : "negative") +
+        ", for " +
+        D.d +
+        " turns"
+      );
+    }
+  }
 });
 // Weapon User's Era / Effective Distance (t2: Melee · Antiquated, Modern, Energy, then Ranged ·): Antiquated +2 SP per Attack
 // that deals damage, Modern ignores 5 Damage Negation, Energy +5 Attack (data); Ranged reaches any range, −10 against Near,

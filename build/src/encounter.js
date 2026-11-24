@@ -1828,8 +1828,8 @@ const ENC_ACT = {
         const g = groupOf(ST);
         (g ? g.members.map(tabOf) : [])
           .filter(x => x && x !== ST && isAlly(x, ST))
-          .forEach(x =>
-            addEffect(x, { name: "Static Burst", src: tabName(A0), mods: { OFF: -10, REACT: -10, RES: -10 }, turns: 1 })
+          .forEach(
+            x => addEffect(x, { name: "Static Burst", src: tabName(A0), mods: { ALL: -10 }, turns: 1 }) // −10 to All Rolls for 1 Turn
           );
         msg += " · Static Burst on " + tabName(ST) + "'s group";
       }

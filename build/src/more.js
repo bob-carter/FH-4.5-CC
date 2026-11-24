@@ -653,6 +653,7 @@ function scavenge() {
       pos = rnd(2) === 1,
       m = e <= 23 ? rnd(5) : 1,
       d = rnd(5);
+    extra.dubious = { e, pos, m, d }; // eaten with Something of Note's Use (reg/item.js)
     label =
       "Dubious Consumable (effect " +
       e +

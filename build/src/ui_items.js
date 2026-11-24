@@ -408,7 +408,7 @@ function itemsDashHTML() {
 const itemUseCost = (U, o) => (typeof U.cost === "function" ? U.cost(o) : U.cost) || {};
 function itemUseBtn(o, i) {
   const R = REGS[(BYKEY[o.key] || {}).n];
-  if (!R || !R.use || o.dropped || (o.eq && !heldReady(o))) return "";
+  if (!R || !R.use || (R.use.avail && !R.use.avail(o)) || o.dropped || (o.eq && !heldReady(o))) return "";
   const c = Object.entries(itemUseCost(R.use, o))
     .map(([k, v]) => v + " " + k)
     .join(" + ");
@@ -434,7 +434,7 @@ function useItem(i) {
   const o = ST.items[i],
     e = o && BYKEY[o.key],
     R = e && REGS[e.n];
-  if (!R || !R.use || !o.eq || o.dropped || o.stored) return;
+  if (!R || !R.use || (R.use.avail && !R.use.avail(o)) || !o.eq || o.dropped || o.stored) return;
   {
     const sb = silenceBlock(ST, e.n); // Silence (reg/shared.js)
     if (sb) {

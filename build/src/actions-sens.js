@@ -648,7 +648,7 @@ function rest(f, label) {
   const hf = blessedF(ST, "Loved Existence"),
     mf = blessedF(ST, "Overflowing Fountain");
   C.parts.forEach(p => {
-    if (C.cyber.parts.has(p.n)) return;
+    if (C.cyber.parts.has(p.n) || (ST.cur.lasting || {})[p.n]) return; // Lasting Damage (Portal Slice): not restored by Resting
     const mx = C.maxOf(p.n);
     ST.hp[p.n] = Math.min(mx, C.hpOf(p.n) + fl(mx * ff * hf));
   });
