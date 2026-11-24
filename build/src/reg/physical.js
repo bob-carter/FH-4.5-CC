@@ -2926,7 +2926,7 @@ REG("Vacuum Jump!", {
         name: "Airborne (Vacuum Jump!)",
         src: "Vacuum Jump!",
         upkeepAP: 1,
-        flags: { airborne: 1 },
+        flags: { airborne: 1, freeMove: 1 }, // freely Change Position while Threatened or Surrounded
         immune: ["Knock Down", "Rune Trap", "Gooey Trap", "Devious Trap", "Earthquake", "P.R.I.S.O.N"],
         note: "Immune to Knock Down, traps, Rune Trap, Gooey Trap and Earthquake; 1 AP per turn; ends if a Leg is Bound or at 0 HP"
       });

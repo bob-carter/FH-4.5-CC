@@ -931,6 +931,15 @@ REG("Receptacle", {
     if (was) out.push("Receptacle reset");
     return out.join(" · ");
   },
+  // intaking Milk resets it too
+  milk(st, o, src, ingested) {
+    if (!ingested) return;
+    const was = recepOn(o);
+    (o.c = o.c || {}).Active = false;
+    o.v = 0;
+    bcS(o).t = 0;
+    if (was) return "Receptacle reset (Milk)";
+  },
   // active: the penalty grows every turn; otherwise a turn counter towards its trigger
   turnStart(st, o, notes) {
     if (recepOn(o)) {

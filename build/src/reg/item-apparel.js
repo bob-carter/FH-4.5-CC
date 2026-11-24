@@ -302,7 +302,8 @@ REG("Kick Scooter", {
 REG("Gloves", { immuneTest: tierImmune({ Wool: COLD }) });
 REG("Socks", {
   immuneTest: tierImmune({ Wool: COLD }),
-  equipBlock: st => clawFeetBlock(st, "Socks"),
+  equipBlock: st =>
+    clawFeetBlock(st, "Socks") || (hasName(st, "Padded Paws") ? "Socks can't be Equipped with Padded Paws" : ""),
   // not Targeted while Footwear or a Lower Leg Armor Piece covers them (both legs assumed, as a pair)
   item: {
     noAim: (st, o) =>

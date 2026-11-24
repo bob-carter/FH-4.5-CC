@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.91.1",
+  "version": "0.7.92.0",
   "changelog": [
+    {
+      "v": "0.7.92.0",
+      "date": "2026-11-24",
+      "notes": [
+        "Claim check v9: 40 entries tested: the Henshin Unpowered State can't use Mana or Spells; Receptacle also resets on Milk; Socks are blocked by Padded Paws; only one Trance Goggles on the Head; Steel Chains restrain All Limbs on a character whose Evasion is Disabled; Vacuum Jump! lets them move freely while Threatened or Surrounded",
+        "Claim check v9 sample fix: Fetish Fuel's Fetish ends with the battle"
+      ]
+    },
     {
       "v": "0.7.91.1",
       "date": "2026-11-24",

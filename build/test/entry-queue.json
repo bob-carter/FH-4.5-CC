@@ -2105,241 +2105,281 @@
    "e": "Virtual Illness",
    "b": "Physical",
    "tier": 5,
-   "built": 7
+   "built": 7,
+   "done": "0.7.92.0"
   },
   {
    "e": "Pressure Tank",
    "b": "Item",
    "tier": 5,
-   "built": 7
+   "built": 7,
+   "done": "0.7.92.0"
   },
   {
    "e": "Off With Their Head",
    "b": "Body",
    "tier": 5,
-   "built": 6
+   "built": 6,
+   "done": "0.7.92.0"
   },
   {
    "e": "Divide & Conquer",
    "b": "Body",
    "tier": 5,
-   "built": 6
+   "built": 6,
+   "done": "0.7.92.0"
   },
   {
    "e": "Elemental Affinity",
    "b": "Soul",
    "tier": 5,
-   "built": 6
+   "built": 6,
+   "done": "0.7.92.0"
   },
   {
    "e": "Henshin A Go Go Baby!",
    "b": "Soul",
    "tier": 5,
-   "built": 6
+   "built": 6,
+   "done": "0.7.92.0"
   },
   {
    "e": "Slam!",
    "b": "Physical",
    "tier": 5,
-   "built": 6
+   "built": 6,
+   "done": "0.7.92.0"
   },
   {
    "e": "Ascension",
    "b": "Blessing",
    "tier": 5,
-   "built": 6
+   "built": 6,
+   "done": "0.7.92.0"
   },
   {
    "e": "Overflowing Confidence",
    "b": "BCTrait",
    "tier": 5,
-   "built": 6
+   "built": 6,
+   "done": "0.7.92.0"
   },
   {
    "e": "Through The Veil",
    "b": "Body",
    "tier": 5,
-   "built": 5
+   "built": 5,
+   "done": "0.7.92.0"
   },
   {
    "e": "Girthy",
    "b": "Body",
    "tier": 5,
-   "built": 5
+   "built": 5,
+   "done": "0.7.92.0"
   },
   {
    "e": "Legless",
    "b": "Body",
    "tier": 5,
-   "built": 5
+   "built": 5,
+   "done": "0.7.92.0"
   },
   {
    "e": "Headless",
    "b": "Body",
    "tier": 5,
-   "built": 5
+   "built": 5,
+   "done": "0.7.92.0"
   },
   {
    "e": "Feather Weight",
    "b": "Body",
    "tier": 5,
-   "built": 5
+   "built": 5,
+   "done": "0.7.92.0"
   },
   {
    "e": "Fundamental Force Imbalance",
    "b": "Soul",
    "tier": 5,
-   "built": 5
+   "built": 5,
+   "done": "0.7.92.0"
   },
   {
    "e": "Pasties",
    "b": "Item",
    "tier": 5,
-   "built": 5
+   "built": 5,
+   "done": "0.7.92.0"
   },
   {
    "e": "Socks",
    "b": "Item",
    "tier": 5,
-   "built": 5
+   "built": 5,
+   "done": "0.7.92.0"
   },
   {
    "e": "Brainwashing Headphones",
    "b": "Item",
    "tier": 5,
-   "built": 5
+   "built": 5,
+   "done": "0.7.92.0"
   },
   {
    "e": "Rope",
    "b": "Item",
    "tier": 5,
-   "built": 5
+   "built": 5,
+   "done": "0.7.92.0"
   },
   {
    "e": "Steel Chains",
    "b": "Item",
    "tier": 5,
-   "built": 5
+   "built": 5,
+   "done": "0.7.92.0"
   },
   {
    "e": "Vibrancy",
    "b": "Curse",
    "tier": 5,
-   "built": 5
+   "built": 5,
+   "done": "0.7.92.0"
   },
   {
    "e": "Yoni Worship",
    "b": "BCTrait",
    "tier": 5,
-   "built": 5
+   "built": 5,
+   "done": "0.7.92.0"
   },
   {
    "e": "Side Step",
    "b": "Body",
    "tier": 5,
-   "built": 4
+   "built": 4,
+   "done": "0.7.92.0"
   },
   {
    "e": "Incantation",
    "b": "Body",
    "tier": 5,
-   "built": 4
+   "built": 4,
+   "done": "0.7.92.0"
   },
   {
    "e": "Concentrated Mana Milk",
    "b": "Body",
    "tier": 5,
-   "built": 4
+   "built": 4,
+   "done": "0.7.92.0"
   },
   {
    "e": "Tiny Entrance",
    "b": "Body",
    "tier": 5,
-   "built": 4
+   "built": 4,
+   "done": "0.7.92.0"
   },
   {
    "e": "Mana Stuffed",
    "b": "Body",
    "tier": 5,
-   "built": 4
+   "built": 4,
+   "done": "0.7.92.0"
   },
   {
    "e": "Symbol Of Fertility",
    "b": "Body",
    "tier": 5,
-   "built": 4
+   "built": 4,
+   "done": "0.7.92.0"
   },
   {
    "e": "Uncultivated",
    "b": "Body",
    "tier": 5,
-   "built": 4
+   "built": 4,
+   "done": "0.7.92.0"
   },
   {
    "e": "Hyperspermia",
    "b": "Body",
    "tier": 5,
-   "built": 4
+   "built": 4,
+   "done": "0.7.92.0"
   },
   {
    "e": "Vacuum Jump!",
    "b": "Physical",
    "tier": 5,
-   "built": 4
+   "built": 4,
+   "done": "0.7.92.0"
   },
   {
    "e": "Afterimage",
    "b": "Physical",
    "tier": 5,
-   "built": 4
+   "built": 4,
+   "done": "0.7.92.0"
   },
   {
    "e": "Pin Down",
    "b": "Physical",
    "tier": 5,
-   "built": 4
+   "built": 4,
+   "done": "0.7.92.0"
   },
   {
    "e": "Think Fast",
    "b": "Physical",
    "tier": 5,
-   "built": 4
+   "built": 4,
+   "done": "0.7.92.0"
   },
   {
    "e": "Multipartite",
    "b": "Physical",
    "tier": 5,
-   "built": 4
+   "built": 4,
+   "done": "0.7.92.0"
   },
   {
    "e": "Skateboard",
    "b": "Item",
    "tier": 5,
-   "built": 4
+   "built": 4,
+   "done": "0.7.92.0"
   },
   {
    "e": "Suction Cups",
    "b": "Item",
    "tier": 5,
-   "built": 4
+   "built": 4,
+   "done": "0.7.92.0"
   },
   {
    "e": "Trance Goggles",
    "b": "Item",
    "tier": 5,
-   "built": 4
+   "built": 4,
+   "done": "0.7.92.0"
   },
   {
    "e": "Chastity Device",
    "b": "Item",
    "tier": 5,
-   "built": 4
+   "built": 4,
+   "done": "0.7.92.0"
   },
   {
    "e": "Receptacle",
    "b": "Curse",
    "tier": 5,
-   "built": 4
+   "built": 4,
+   "done": "0.7.92.0"
   },
   {
    "e": "Siphoning",

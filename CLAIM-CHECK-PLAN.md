@@ -239,32 +239,52 @@ Small gaps found while checking are built in the version that finds them, or the
 - **Ruling question** (RULES-FOR-CLARIFICATION.md, Open): Serpentine Creature's Snake Body: its own text gives it 40 HP as the Default, but the Base Default HP section (ruling 2026-11-21) starts the Extra Parts, Snake Body included, at 1 HP. Answered 2026-11-24: 40 HP; built in v0.7.91.1.
 - **Left untested, as built:** Animal Ears with Blind Savant at range, Shield Bearer's OD and Negation details, Super Mode's MR and SD, Popularity Contest's Shield and Barrier dice, Item Proficiency's other categories, Scavenger's weights, Milk Rifle's OD column, Toxicology's uses and self-poisoning, Wondrous Wings' fall, Serpentine's Lewd and Penetration coil, Clothing Powered's table, Animalistic.
 
-## Version 9 (v0.7.92.0): start here
+## Version 9 (v0.7.92.0)
 
-Handoff written 2026-11-24 at the end of version 8. The working folder is `C:\Users\justi\Documents\FH-4.5-CC v0.5.4`; stay on the current branch.
+- **Ruling from version 8:** the Snake Body starts at its 40 HP Default (built in v0.7.91.1).
+- **Entries (40):** Virtual Illness to Receptacle (tier 5). Checks `cc9.*` (31 checks; Off With Their Head, Ascension, Overflowing Confidence and Headless are left untested). Maps `tools/quote-map-v9*.json`. Fixed:
+  - **Henshin A Go Go Baby!:** the Unpowered State could still cast Spells and make Barrier Rolls. It now can't until they Transform (a `block`).
+  - **Receptacle** only reset on Semen; intaking Milk resets it too (a `milk` hook).
+  - **Socks** weren't blocked by Padded Paws.
+  - **Trance Goggles:** "Only One on the Head" wasn't enforced (placing or equipping).
+  - **Steel Chains** with Evasion Disabled now Restrain All Limbs (Tails, Tentacles, Wings, a Snake Body), not just Arms and Legs like Rope.
+  - **Vacuum Jump!:** "freely Change Position while Threatened or Surrounded" was missing.
+- **Partial table:** no rows added; two rows extended (below).
+- **Bulk slice:** Vibrancy's body-change table, its two unchecked rows (Breast, Hips): right.
+- **Sample:** seed 9941, 10 claims, 3 failed:
+  - Fetish Fuel's Fetish didn't end with the battle (fixed, `s9.fetish`).
+  - Scavenger's Junk effects (Viscous, Horribly Smelly, Unnecessarily Big, Cursed, Jagged) aren't applied: recorded as a gap; the Scavenger row now names them.
+  - Pills & Injectables: Ivermectin's Parasitization (there's no Parasitization in the sheet): recorded as a gap; the Pills & Injectables row now names it.
+  - Passed: the Main Stats header, Enhanced Armory's eligible items, Stoic Resolve, Detachable's Strong Impact, Holy's Unsullied Body, Draconic Spirit's Hubris, A Little Beastly's Animal Whisper.
+- **Ruling questions:** none.
+- **Left untested, as built:** Pressure Tank's OD column, Divide & Conquer's Duplicate limit and AP rule, Henshin's States and Items, Slam!'s smash, Headless' list, Legless' other lines, Pin Down's damage push-off, Think Fast's Combat Pragmatist and Far Allies, Multipartite's damage by Tech, Afterimage's single-target decoy, Chastity Device's Exposed requirement.
 
-### The 40 entries for version 9
-The next 40 not-done rows of `build/test/entry-queue.json` (tier 5): Virtual Illness, Pressure Tank, Off With Their Head, Divide & Conquer, Elemental Affinity, Henshin A Go Go Baby!, Slam!, Ascension, Overflowing Confidence, Through The Veil, Girthy, Legless, Headless, Feather Weight, Fundamental Force Imbalance, Pasties, Socks, Brainwashing Headphones, Rope, Steel Chains, Vibrancy, Yoni Worship, Side Step, Incantation, Concentrated Mana Milk, Tiny Entrance, Mana Stuffed, Symbol Of Fertility, Uncultivated, Hyperspermia, Vacuum Jump!, Afterimage, Pin Down, Think Fast, Multipartite, Skateboard, Suction Cups, Trance Goggles, Chastity Device, Receptacle.
-- Checks `cc9.*`, in a block `// ---- claim check v9` inserted before `// ---- claim check v8 sample`.
-- Write `tools/quote-map-v9.json` (and `-bulk`, `-sample`), add empty `"id": []` keys to `rule-sources.json`, then run quote-gen and the coverage check.
-- Entries whose book is Curses (BCTrait, Curse) are under book "Curses" in the ledger, and Items under "Items": the dump has to map them.
+## Version 10 (v0.7.93.0): start here
+
+Handoff written 2026-11-24 at the end of version 9. The working folder is `C:\Users\justi\Documents\FH-4.5-CC v0.5.4`; stay on the current branch.
+
+### The 40 entries for version 10
+The next 40 not-done rows of `build/test/entry-queue.json` (tier 5): Siphoning, Egg Nuke, Autosuggestion, Magically Trained, Sticks & Stones, Come Get Some, Mana Porosity, Spiral Pupils, Blind Savant, Unbirth Reincarnation, Hypospermia, Masochist, Sadist, Prehensile Tail, Horny, Beast Tongue, Rooted, Magic Resistant, Magic Null, Stance Change, Jump!, Extra Storage, Laser Pointer, EMP Ray, Blindfold, Triggered, Composure, Sacred Ground, Power Word, Athletic, Handicapped, Contrarian, Double Down, High-Pitched Shriek, Ventriloquist, Blank Slate: Hair, Eye Of A Different Color, Beaming Gaze, Eagle Eyed, Bite Down.
+- Checks `cc10.*`, in a block `// ---- claim check v10` inserted before `// ---- claim check v9 sample`.
+- Write `tools/quote-map-v10.json` (and `-bulk`, `-sample`), add empty `"id": []` keys to `rule-sources.json`, then run quote-gen and the coverage check.
+- Entries whose book is Curses (BCTrait, Curse, Blessing) are under book "Curses" in the ledger, and Items under "Items": the dump has to map them.
 - Small gaps found along the way: build them in the same version. Tell the user about every row added to the partial table.
 
-### How versions 2 to 8 were run (do the same)
+### How versions 2 to 9 were run (do the same)
 1. **Dump the claims and code.** For the 40 names, write each entry's claims (`require("./claims.js").check().all`, filtered by `sec`) and its `REG(...)` block to a scratch file, and read them against `build/raw/gdoc/rulebook.txt`.
 2. **One test per entry,** in a block `// ---- claim check v3` in `build/test/rules.js`, ids `cc3.<name>`. Insert it before `// ---- Base Mechanics batch 2`. Use the helpers from the cc2 block (`pair`, `cast`, `it2`, `IT`, `wpn`, `h.give`, `h.roll`, `h.accept`, `h.go`, `compute(A).rolls.X.add`, `compute(A).dice`).
 3. **Every new check needs a rulebook quote** in `build/test/rule-sources.json` (`{b, q}`, where b is Base, Body, Soul, Physical, Magic, Items or Curses; quotes support " … "). Otherwise the build stops ("checks without a source"). Version 2 generated the quotes from each entry's claim text and validated them with `require("./rule-sources.js").find(b, q)`. Add the quotes as new keys before the file's closing brace; don't re-stringify the whole file.
 4. **Fast loop:** `node build/build.js`, then `MAX=1 node build/test/tools/pw.js runner rulesCheck` (about 10 s), then read the failures from `build/test/last-rules.json` (an array of `{id, expect, got, pass}`). Tell test mistakes apart from real bugs by reading the code. For one-off probes, use `node build/test/tools/pw.js sheet <script.js>`: the script body runs in the sheet and returns a string.
 5. **Fixes** go in `build/src/reg/` (or the shared file the rule lives in). Patch with Node scripts or Edit, never Python. Use a new `spellOk` on a Spell's record when it should refuse with nothing spent.
 6. **Bulk slice:** one cheap whole-table check, added as `bulk.<name>`.
-7. **Sample:** first copy `build/test/sample-built.json` to the scratchpad. Run `node build/test/tools/sample-built.js 10 <new seed>` (v2 used 2411, v3 3307, v4 4421, v5 5527, v6 6619, v7 7723, v8 8831), copy the result out, then put the original back. Test the 10 non-spare claims, and add an `s9.*` check for each failure you fix (insert it before `// ---- claim check v8 sample`).
-8. **Mark the 40 done** in `entry-queue.json` (`done: "0.7.92.0"`).
+7. **Sample:** first copy `build/test/sample-built.json` to the scratchpad. Run `node build/test/tools/sample-built.js 10 <new seed>` (v2 used 2411, v3 3307, v4 4421, v5 5527, v6 6619, v7 7723, v8 8831, v9 9941), copy the result out, then put the original back. Test the 10 non-spare claims, and add an `s10.*` check for each failure you fix (insert it before `// ---- claim check v9 sample`).
+8. **Mark the 40 done** in `entry-queue.json` (`done: "0.7.93.0"`).
 9. **Bump** `build/version.json` by hand (`"version"` and a new changelog entry `"v": "0.7.86.0"`), then build.
 10. **One full check:** `npm run check` from the project root (about 3 min, run it in the background). If a new `cur` field makes every golden differ (in v2, `atkTurn` did), switch that line off, rebuild and re-check to see the real differences. Trace them with `git show HEAD:"Fallen Heroine 4.5 Simulator.html" > build/test/baseline.html`, then `INSPECT="<id>" node build/test/tools/pw.js runner inspect`, then `git checkout -- build/test/baseline.html`. Then switch the line back on.
 11. **Re-record goldens** in one job: `node build/test/tools/rec.js jobs.json`, where jobs.json is `[[[ids], "reason"]]`. The ids are the keys of `build/test/golden.json` that changed (or all of them).
 12. **Commit** with `git add -u` and `git -c user.name=Claude -c user.email=noreply@anthropic.com commit -F msgfile`, ending in the Co-Authored-By line. Never add `build/test/backups/`, `imports/Slaver Triad/Slaver_Lieutenant.png` or `DW-UPGRADE-SWEEP.md`.
-13. **Zip:** copy the HTML as `index.html` and Compress-Archive it to `itch\Fallen Heroine 4.5 Simulator v0.7.92.0 (itch.io).zip`.
-14. **Report:** the entries tested, what failed and was fixed, the bulk slice, the sample's failure count, the full-check numbers and the ruling questions (with your assumed answers). Add a "Version 9" section here and the questions to RULES-FOR-CLARIFICATION.md (Open).
+13. **Zip:** copy the HTML as `index.html` and Compress-Archive it to `itch\Fallen Heroine 4.5 Simulator v0.7.93.0 (itch.io).zip`.
+14. **Report:** the entries tested, what failed and was fixed, the bulk slice, the sample's failure count, the full-check numbers and the ruling questions (with your assumed answers). Add a "Version 10" section here and the questions to RULES-FOR-CLARIFICATION.md (Open).
 
 ### Standing rules (from the user)
 - **Local only:** never mention GitHub, pushing or PRs. Never switch branches, stash or reset.
@@ -322,4 +342,9 @@ It prints nothing when each check covers exactly its claims. A "Requires …" li
 ### Version 8 lessons
 - New checks without sources stop the build, but the rules runner reads `build/test/rules.js` directly. Build first with the source changes, then insert the checks and run the runner; generate the quotes once they pass.
 - An effect that stands for a Defeat (Immortal's "Knocked Unconscious") needs a `defeatAt` on its record, or nothing downstream treats the character as Defeated.
+
+### Version 9 lessons
+- "Total Max HP" in this sheet is the HP stat (the pool shared out over the parts), as Anima's cost and Divide & Conquer use it; the sum of the parts' Max HP doesn't move. Check `C.stats.HP`, not `C.totalHPmax`.
+- A new `block` (or any hook slot) on a record needs an `order`; only the full check's registry warnings catch a missing one.
+- Rows of one entry's table can be substrings of another entry's (Mana Stuffed's "+125 Mana | +2" inside Concentrated Mana Milk's): add the section's opening line to the map as their anchor.
 

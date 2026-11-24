@@ -1578,7 +1578,7 @@
   [
    "Pills & Injectables",
    "Pill (from next turn, 5 turns, then side effects 5 turns) or Injectable (both now, 3 turns); the effects that are modifiers, flags or Status Effects; Overdosed after Max Total HP ÷ 40 doses and the defeat on another dose; rests reset the count.",
-   "Effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects, +1 AP), force-feeding / injecting an Opponent."
+   "Effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects, +1 AP), Ivermectin's Parasitization, force-feeding / injecting an Opponent."
   ],
   [
    "Povidone-Iodine Wipe",
@@ -1753,7 +1753,7 @@
   [
    "Scavenger",
    "Scavenge rolls each find and hands it out as an item; a Dubious Consumable is eaten for 1 AP, lasts its d5 turns and is gone.",
-   "Force-feeding an opponent with a Violate Roll; applying the Full Effect Table automatically."
+   "Force-feeding an opponent with a Violate Roll; applying the Full Effect Table automatically; Junk's effects (Viscous, Horribly Smelly, Unnecessarily Big, Cursed, Jagged)."
   ],
   [
    "Time Shift",

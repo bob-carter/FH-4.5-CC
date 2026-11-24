@@ -134,7 +134,7 @@ REG("Fetish Fuel", {
       addEffect(t, {
         name: "Fetish Fuel",
         src: tabName(ST),
-        flags: { fetish: a.n },
+        flags: { fetish: a.n, battleOnly: 1 }, // removed at the End of Battle; a new Fetish overwrites it
         note: "Using " + a.n + " (or having it used on them) forces a Non-Erotic Sensitivity Roll until the battle ends"
       });
       log("Fetish Fuel", tabName(t) + " fixates on " + a.n);

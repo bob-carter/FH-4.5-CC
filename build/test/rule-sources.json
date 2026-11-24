@@ -20279,5 +20279,483 @@
    "b": "Soul",
    "q": "One-Man Army | All Direct and True Damage on Hordes are Doubled."
   }
+ ],
+ "cc9.virtualIllness": [
+  {
+   "b": "Physical",
+   "q": "Gift your Opponents with a lovely Virus designed by yours truly to wreak their internal systems. A Character can only be infected by One Virus at a Time. What Effect the Virus has is Determined by what Characteristics or Tool Form the Infected Character has."
+  }
+ ],
+ "cc9.pressureTank": [
+  {
+   "b": "Items",
+   "q": "Equipped to either their Main Body or Legs, these Pressure Tanks extract Milk from their Breasts to be stored and later used. Extraction can be Toggled On or Off for 1 AP."
+  },
+  {
+   "b": "Items",
+   "q": "When Toggled On, the User will make a Nipple Sensitivity Roll per Suction Cup attached to them Once per Turn. MJ is then stored inside the Tank."
+  }
+ ],
+ "cc9.divide": [
+  {
+   "b": "Body",
+   "q": "The Character can split themself into Multiple Duplicates. The Max Number of Duplicates that can be created is Determined by the Max Total AP of the Character. Creating a Duplicate will Cost a Minimum of 1 AP and 10 Total Max HP."
+  },
+  {
+   "b": "Body",
+   "q": "The AP spent to create the Duplicate will be subtracted from the Max AP of the creator and given to the Duplicate to use. Extra AP can be spent to give the Duplicate more AP. Likewise, the HP spent is subtracted from their Total Max HP and Additional HP can be spent. This can be taken from Any Body Part."
+  },
+  {
+   "b": "Body",
+   "q": "The creator cannot be left with Negative AP or Zero HP."
+  },
+  {
+   "b": "Body",
+   "q": "The creator cannot be left with Negative AP or Zero HP. … Ex:"
+  },
+  {
+   "b": "Body",
+   "q": "- Character A has 2 AP and 200/200 Total Max HP. Character A creates One Duplicate, spending 1 AP and 40 HP. They now have 1 AP and 160/160 Total Max HP. The newly made Duplicate has 1 AP and 40 Total Max HP."
+  }
+ ],
+ "cc9.elemAffinity": [
+  {
+   "b": "Soul",
+   "q": "- Spell Cost with Chosen Elemental is Halved (Rounded Down)."
+  },
+  {
+   "b": "Soul",
+   "q": "- Double Damage with Chosen Elemental."
+  },
+  {
+   "b": "Soul",
+   "q": "- Immunity to All Offensive Rolls that utilizes Chosen Elemental. Offensive Rolls that utilize Multiple Elementals will still affect them, albeit with reduced efficiency. Only the effects of their Chosen Elemental will be Negated."
+  },
+  {
+   "b": "Soul",
+   "q": "If Malignus is chosen, a Different Bonus is given. All Curse Rolls will be done with a 100 Sided Dice."
+  },
+  {
+   "b": "Soul",
+   "q": "Because of how intertwined they are to their Chosen Elemental, they are unable to use Any Other Elemental."
+  },
+  {
+   "b": "Soul",
+   "q": "Incompatible with Elemental Imbalance."
+  }
+ ],
+ "cc9.henshin": [
+  {
+   "b": "Soul",
+   "q": "- The inability to utilize Mana or Spells."
+  },
+  {
+   "b": "Soul",
+   "q": "- Traits are Disabled."
+  }
+ ],
+ "cc9.slam": [
+  {
+   "b": "Physical",
+   "q": "Allows a Character to violently change the Position of Any Opponent Near them to Far with Any Physical Attack against their Main Body or Grapple Roll."
+  },
+  {
+   "b": "Physical",
+   "q": "Allows a Character to violently change the Position of Any Opponent Near them to Far with Any Physical Attack against their Main Body or Grapple Roll. … Cannot be used on any Character being Bound / Penetrated or Binding / Penetrating Another Character."
+  }
+ ],
+ "cc9.veil": [
+  {
+   "b": "Body",
+   "q": "- Immunity to All Hallucikinesis Traits."
+  },
+  {
+   "b": "Body",
+   "q": "- Ability for Offensive Rolls to Ignore Mana Barrier. This does not Affect Barrier Bust."
+  }
+ ],
+ "cc9.girthy": [
+  {
+   "b": "Body",
+   "q": "+10 MR | -4 | +4"
+  },
+  {
+   "b": "Body",
+   "q": "+20 MR | -8 | +8"
+  },
+  {
+   "b": "Body",
+   "q": "+30 MR | -16 | +12"
+  }
+ ],
+ "cc9.legless": [
+  {
+   "b": "Body",
+   "q": "- Physically Changing Position. AP Cost is Doubled."
+  },
+  {
+   "b": "Body",
+   "q": "- Handicapped: Missing Leg"
+  },
+  {
+   "b": "Body",
+   "q": "- Handicapped: Missing Leg … - Cybernetics: Leg Mod"
+  }
+ ],
+ "cc9.featherWeight": [
+  {
+   "b": "Body",
+   "q": "Their tiny mass gives them +25 Evasion / Attack / Lewd, but makes them receive the following Penalties:"
+  },
+  {
+   "b": "Body",
+   "q": "- -25 Escape / Struggle"
+  },
+  {
+   "b": "Body",
+   "q": "- All Direct and Sexual Damage inflicted on them are Doubled."
+  },
+  {
+   "b": "Body",
+   "q": "- Weight Capacity is Halved (Rounded Down)"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Lead Weight."
+  }
+ ],
+ "cc9.ffi": [
+  {
+   "b": "Soul",
+   "q": "Points Spent x Bonus & Penalty of a Fundamental Force"
+  },
+  {
+   "b": "Soul",
+   "q": "A Max of 200 Points can be spent in Total. Each Fundamental Force has a Cap of 100 Points. There are a handful of changes to the Bonuses and Penalties depending on if Fundamental Force Imbalance is being applied to the Character themselves or an Item."
+  }
+ ],
+ "cc9.pasties": [
+  {
+   "b": "Items",
+   "q": "Once Exposed, all Lewd Rolls against their Nipples, Pussy, and Clit will give an Extra +10 to their respective Sensitivity Roll for the Remainder of Battle. Additionally, Characters can immediately Target their Nipples and Clit upon them being Exposed."
+  }
+ ],
+ "cc9.socks": [
+  {
+   "b": "Items",
+   "q": "Cotton | Breathable and affordable. +1 Attack per Sock."
+  },
+  {
+   "b": "Items",
+   "q": "Wool | Prevents Frigid and Chilled on Equipped Leg."
+  },
+  {
+   "b": "Items",
+   "q": "Silk | Smooth and delicate. +1 Lewd per Leg."
+  }
+ ],
+ "cc9.bwHeadphones": [
+  {
+   "b": "Items",
+   "q": "Makes the Opponent increasingly hornier and submissive the longer they wear them. The Effect is Cumulative and is Triggered Once per Turn for each effect at the beginning of their Turn, but will disappear once the headphones are removed. The Effects can be prevented with a Successful Resistance Roll."
+  },
+  {
+   "b": "Items",
+   "q": "Hornier | +1 All Sensitivity Rolls"
+  },
+  {
+   "b": "Items",
+   "q": "Submissive | -2 to Every Escape Roll"
+  }
+ ],
+ "cc9.rope": [
+  {
+   "b": "Items",
+   "q": "Any Arms Or Legs Bound | Restrain the Bound Arm or Leg along with the remainder."
+  },
+  {
+   "b": "Items",
+   "q": "Evasion Disabled | Restrain All All Arms and Legs."
+  },
+  {
+   "b": "Items",
+   "q": "Those who are more skilled can lasso Near and Far Characters. Can be used to Bind One Limb of a Near Character or Target Far Character and pull them Near for 1 AP. While Binding them, the Character can still perform Evasion Rolls, but the Rope attached to them can be Targeted."
+  },
+  {
+   "b": "Items",
+   "q": "Pulling will inflict Knock Down unless the Character is Immune. Cannot pull Lead Weight Characters. Target can pull them instead for 1 AP if their BPD is Equal or Greater then theirs."
+  }
+ ],
+ "cc9.steelChains": [
+  {
+   "b": "Items",
+   "q": "Reliable solid metal bindings. They are stronger than Rope, but more unwieldy to use. -20 Grapple when Rolled. The Number of Body Parts that can be Bound at Once depends on the condition of the Target."
+  },
+  {
+   "b": "Items",
+   "q": "Evasion Disabled | Restrain All Limbs."
+  }
+ ],
+ "cc9.yoni": [
+  {
+   "b": "Curses",
+   "q": "Breathe gently into the lower belly and pelvis, restoring the flow of Mana within your Womb. Using this spiritual technique on the Turn their MR has been Depleted with Womanhood will Completely Restore their MR back to its Max."
+  }
+ ],
+ "cc9.sideStep": [
+  {
+   "b": "Body",
+   "q": "+2 Evasion | -2"
+  },
+  {
+   "b": "Body",
+   "q": "+4 Evasion | -4"
+  },
+  {
+   "b": "Body",
+   "q": "+8 Evasion | -8"
+  }
+ ],
+ "cc9.incantation": [
+  {
+   "b": "Body",
+   "q": "Weave a tapestry of magic with the power of voice. Spells can be spoken into existence instead of through motion. This method can be utilized Once per Turn for 0 AP and reduces the Mana Cost of Any Spell by Half (Rounded Down)."
+  },
+  {
+   "b": "Body",
+   "q": "- On the Turn an Incantation Spell is being invoked, other Spells cannot be Cast."
+  },
+  {
+   "b": "Body",
+   "q": "- Incantation cannot be used if their Mouth is being Penetrated."
+  }
+ ],
+ "cc9.cmm": [
+  {
+   "b": "Body",
+   "q": "+125 Mana | +2 | x2"
+  },
+  {
+   "b": "Body",
+   "q": "+250 Mana | +4 | x4"
+  },
+  {
+   "b": "Body",
+   "q": "+500 Mana | +6 | x6"
+  }
+ ],
+ "cc9.tables": [
+  {
+   "b": "Body",
+   "q": "+2 Struggle | +2"
+  },
+  {
+   "b": "Body",
+   "q": "+4 Struggle | +4"
+  },
+  {
+   "b": "Body",
+   "q": "+8 Struggle | +6"
+  },
+  {
+   "b": "Body",
+   "q": "The Extra Mana makes their Ass tingly when touched."
+  },
+  {
+   "b": "Body",
+   "q": "The Extra Mana makes their Ass tingly when touched. … +125 Mana | +2"
+  },
+  {
+   "b": "Body",
+   "q": "The Extra Mana makes their Ass tingly when touched. … +250 Mana | +4"
+  },
+  {
+   "b": "Body",
+   "q": "The Extra Mana makes their Ass tingly when touched. … +500 Mana | +6"
+  },
+  {
+   "b": "Body",
+   "q": "+10 MR | -5"
+  },
+  {
+   "b": "Body",
+   "q": "+15 MR | -10"
+  },
+  {
+   "b": "Body",
+   "q": "+20 MR | -15"
+  },
+  {
+   "b": "Body",
+   "q": "-10 MR | +5"
+  },
+  {
+   "b": "Body",
+   "q": "-15 MR | +10"
+  },
+  {
+   "b": "Body",
+   "q": "-20 MR | +15"
+  },
+  {
+   "b": "Body",
+   "q": "+10 Lewd or Violate Impregnation Roll | +250 | Double"
+  },
+  {
+   "b": "Body",
+   "q": "+15 Lewd or Violate Impregnation Roll | +500 | Triple"
+  },
+  {
+   "b": "Body",
+   "q": "+20 Lewd or Violate Impregnation Roll | +1000 | Quadruple"
+  }
+ ],
+ "cc9.vacuumJump": [
+  {
+   "b": "Physical",
+   "q": "Their tenaciousness has allowed them to remain Airborne by repeatedly Jumping in midair. Gives Immunity to the following:"
+  },
+  {
+   "b": "Physical",
+   "q": "They must spend 1 AP per Turn to remain Airborne. Vacuum Jump is Disabled if Any Leg is Bound or Reduced to 0 HP. If Disabled while Airborne, the Character will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically inflict Knock Down if they lack the means to remain Airborne or safely become Grounded."
+  },
+  {
+   "b": "Physical",
+   "q": "They must spend 1 AP per Turn to remain Airborne. Vacuum Jump is Disabled if Any Leg is Bound or Reduced to 0 HP. If Disabled while Airborne, the Character will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically inflict Knock Down if they lack the means to remain Airborne or safely become Grounded. … Can be used to freely Change Position while Threatened or Surrounded."
+  }
+ ],
+ "cc9.afterimage": [
+  {
+   "b": "Physical",
+   "q": "The Character can make swift, skillful motions to give off the illusion that there are Multiple Copies of themselves. Every AP Spent is Equivalent to One Copy. These Copies only Last 1 Turn and will also remain Near the Original due to being nothing more than a fancy trick."
+  },
+  {
+   "b": "Physical",
+   "q": "AOE or Omni Actions do not require the Opponent to make this Roll, but they will suffer a Roll Penalty against the Character if the Action they are trying to perform requires a Roll. This Penalty is Determined by how many Copies have been made."
+  }
+ ],
+ "cc9.pinDown": [
+  {
+   "b": "Physical",
+   "q": "Whenever the Opponent has their Evasion Disabled, they can take advantage of the situation to keep them pinned to the ground. This will prevent both Themselves and the Opponent from making Any Evasion Rolls until they are forced off. The Opponent can push them off by either Successfully Damaging them or making an Escape Roll."
+  },
+  {
+   "b": "Physical",
+   "q": "In order for an Escape Roll to be Successful, it must be Equal or Greater than the Pin Roll Strength of the Character holding them down. The Pin Roll Strength is Determined by 50 plus the difference between the BPD of the Pinning Character and Restrained Opponent."
+  },
+  {
+   "b": "Physical",
+   "q": "50 + (Pinning Character BPD - Restrained Opponent BPD) = Pin Roll Strength"
+  },
+  {
+   "b": "Physical",
+   "q": "Lead Weight Characters cannot be forced off with an Escape Roll."
+  }
+ ],
+ "cc9.thinkFast": [
+  {
+   "b": "Physical",
+   "q": "Equipped Weapons, Shinobi No Jutsu: Disruption Items, and Explosives can be thrown directly at Far Characters with an Attack Roll to inflict Physical Damage. Alternatively, All Items can be harmlessly tossed at Far Allies or any Far Position away from the Character. Targeted Characters can either defend against the incoming Item or Intercept it with a Grapple Roll. Intercepting will not only allow them to avoid taking Damage but also Equip the Item if they so choose. Choosing to Intercept does come with a risk. They will be unable to Barrier or Shield themselves if they Fail to Intercept the Item and will take Double Damage."
+  },
+  {
+   "b": "Physical",
+   "q": "Except for Explosives, unless the Item is Intercepted, it will be considered Dropped at the Position it was tossed at."
+  },
+  {
+   "b": "Physical",
+   "q": "Cannot be used with Whirlwind Dance."
+  }
+ ],
+ "cc9.multipartite": [
+  {
+   "b": "Physical",
+   "q": "A Special Virus capable of affecting both the boot sector and executable files simultaneously, causing 5 True Damage per Turn. Where this Damage is applied depends on the Characteristic or Tool Form."
+  },
+  {
+   "b": "Physical",
+   "q": "Cannot be used simultaneously with Polymorphic or Companion."
+  }
+ ],
+ "cc9.skateboard": [
+  {
+   "b": "Items",
+   "q": "While Riding on a Skateboard, it will have the same -20 Attack Roll Penalty as any other Equipped Item."
+  },
+  {
+   "b": "Items",
+   "q": "You may be blazing fast, but it won’t take much to ruin your vibe. All Successful Offensive Rolls against the Character will prevent them from Riding and force them off their Skateboard. Additionally, Any Damage while Riding received will inflict Knock Down on them."
+  },
+  {
+   "b": "Items",
+   "q": "Characters with Serpentine Creature or Multi-Legged cannot Ride a Skateboard."
+  }
+ ],
+ "cc9.suctionCups": [
+  {
+   "b": "Items",
+   "q": "Suction Cups are attached to their Breasts to drain their Milk and transport it with a series of transparent tubes. Nipples must be Exposed to attach Suction Cups. Attaching and Detaching Cost 2 AP."
+  },
+  {
+   "b": "Items",
+   "q": "Milk cannot be collected if the Suction Cups are Detached or Destroyed."
+  }
+ ],
+ "cc9.tranceGoggles": [
+  {
+   "b": "Items",
+   "q": "It becomes hard to focus on anything but the pretty lights within the Goggles. The Opponent must make a Resistance Roll Equal or Higher than 50 before performing Any Action. Failed Rolls will result in the Opponent wasting their AP by doing nothing."
+  },
+  {
+   "b": "Items",
+   "q": "Only One Trance Goggles can be Placed on or Equipped to the Head at one time."
+  }
+ ],
+ "cc9.chastity": [
+  {
+   "b": "Items",
+   "q": "Chastity Bra | Breast & Nipples"
+  },
+  {
+   "b": "Items",
+   "q": "Chastity Belt | Pussy & Ass"
+  },
+  {
+   "b": "Items",
+   "q": "Chastity Cage | Cock"
+  }
+ ],
+ "cc9.receptacle": [
+  {
+   "b": "Curses",
+   "q": "Description Slowly weaken unless they indulge in either Semen or Milk. Activation Every 10 Turns until the Character has Failed their Resistance Roll. Resets upon intaking Semen or Milk. Effects The Character will be inflicted Penlites that will steadily debilitate them Every Turn. All Penlites are Cumulative. They will only be Removed upon intaking Semen or Milk. Removing Receptacle will also Cancel the Effects. | Penalty"
+  },
+  {
+   "b": "Curses",
+   "q": "Offensive & Reactionary Rolls (Sensitivity & Squirt Excluded) | 1"
+  },
+  {
+   "b": "Curses",
+   "q": "HP | 1 Per Body Part"
+  },
+  {
+   "b": "Curses",
+   "q": "Mana | 10"
+  }
+ ],
+ "bulk.vibrancy": [
+  {
+   "b": "Curses",
+   "q": "Breast | Larger | Permanent + 2 Breast Sensitivity Roll."
+  },
+  {
+   "b": "Curses",
+   "q": "Hips (Womb) | Wider | Permanent -2 to Evasion Rolls."
+  }
+ ],
+ "s9.fetish": [
+  {
+   "b": "Magic",
+   "q": "Only One Fetish per Character. Can be overwritten with a New Fetish. The Effects are Automatically Removed at the End of Battle."
+  }
  ]
 }

@@ -447,7 +447,13 @@ REG("Hard Worker", {
   rules: { halfTraits: 1, doubleEP: 1 }
 });
 REG("Henshin A Go Go Baby!", {
-  rules: { henshin: 1 }
+  order: 5,
+  rules: { henshin: 1 },
+  // the Unpowered State: no Mana or Spells (Spells and Barrier Rolls are refused until they Transform)
+  block(st) {
+    if (!isTransformed(st) && rollIsSpell())
+      return ["Henshin A Go Go Baby!", "Unpowered State: no Mana or Spells (Transform first)"];
+  }
 });
 REG("Holy", {
   order: 30,

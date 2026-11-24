@@ -5171,8 +5171,8 @@
    "why": "Pills & Injectables: force-feeding / injecting an Opponent; effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects) (the partial table)"
   },
   "Items|Effect Chart|Ivermectin | Prevents and Removes Parasitization. | Inflicted with Weakness. Cannot be Removed until": {
-   "s": "built",
-   "where": "entry Pills & Injectables (its data / registry record)"
+   "s": "gap",
+   "why": "Pills & Injectables: Ivermectin's Parasitization (there's no Parasitization in the sheet yet; Egg Laying Tentacle's eggs are rule text) (the partial table)"
   },
   "Items|Effect Chart|Medroxyprogesterone | Prevents Impregnation. | Inflicted with Stunted. Cannot be Removed until Side ": {
    "s": "built",
@@ -44422,8 +44422,8 @@
    "where": "entry Scavenger (its data / registry record)"
   },
   "Physical|Full Effect Table|Useless Does nothing but take up space. Viscous AP Cost for Equipping, Unequipping, and Dropping Ite": {
-   "s": "built",
-   "where": "entry Scavenger (its data / registry record)"
+   "s": "gap",
+   "why": "Scavenger: Junk's effects (Viscous, Horribly Smelly, Unnecessarily Big, Cursed, Jagged) aren't applied; Junk is a label (the partial table)"
   },
   "Physical|Roll Table|1 | Useless": {
    "s": "built",

@@ -1,8 +1,7 @@
-Full check: current v0.7.91.1 against HEAD (261bec8)
-Goldens: 2439 / 2441 match; 2 differ: Body:Serpentine Creature|H (setup: state), Body:Serpentine Creature|E (setup: state)
-Interactions: 25 / 26 match
-  boost rules: setup state, values state, attacks state, mana aura state, evasion state log
+Full check: current v0.7.92.0 against HEAD (b118c6a)
+Goldens: 2441 / 2441 match
+Interactions: 26 / 26 match
 Tables: identical (474 entries)
-Rules: 901 / 901 pass
+Rules: 934 / 934 pass
 Files: 71 / 71 pass
-FAILED in 156 s
+PASSED in 156 s

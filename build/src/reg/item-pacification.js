@@ -110,6 +110,13 @@ REG("Blindfold", {
 // Items, Brainwashing Headphones: only one on the Head at a time, and none on a character wearing Headphones or Earmuffs
 // (Earwear tier 1 / 2). Returns why it can't be placed on T, or ""
 function bwHeadBlock(T, e) {
+  // Trance Goggles: Only One placed on or Equipped to the Head at one time
+  if (e && e.n === "Trance Goggles") {
+    const isTG = k => BYKEY[k] && BYKEY[k].n === "Trance Goggles";
+    return (T.peApplied || []).some(r => isTG(r.key)) || (T.items || []).some(o => o.eq && !o.dropped && isTG(o.key))
+      ? tabName(T) + " already has Trance Goggles on"
+      : "";
+  }
   if (!e || e.n !== "Brainwashing Headphones") return "";
   const isBW = k => BYKEY[k] && BYKEY[k].n === "Brainwashing Headphones";
   if ((T.peApplied || []).some(r => isBW(r.key)) || (T.items || []).some(o => o.eq && !o.dropped && isBW(o.key)))
@@ -155,6 +162,12 @@ REG("Brainwashing Headphones", {
 });
 REG("Trance Goggles", {
   order: 5,
+  equipBlock(st, o) {
+    return (st.items || []).some(x => x !== o && x.eq && !x.dropped && x.key === o.key) ||
+      (st.peApplied || []).some(r => r.key === o.key)
+      ? "Only One Trance Goggles can be on the Head at a time"
+      : "";
+  },
   // before each action: Resistance 50 or more, or the AP is wasted
   applied: {
     actGate(w, r, by, key) {

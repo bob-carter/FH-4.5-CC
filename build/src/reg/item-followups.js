@@ -438,10 +438,14 @@ REG("Bodysack", {
 // Near with Knock Down (not Lead Weight; one with BPD at least theirs may pull back instead)
 const ROPE_LIMB = /Arm|Leg/;
 const ropeApplied = nm => ({
+  // Steel Chains on a character whose Evasion is Disabled: All Limbs (Tails, Tentacles, Wings, a Snake Body too), not only Arms and Legs
   placed(w, r) {
-    const all =
-      Object.keys(w.bound || {}).some(p => w.bound[p] && ROPE_LIMB.test(p)) || computeFor(w).dice.disabled.has("EVA");
-    return all ? peBindParts(w, r, ROPE_LIMB) + " (Evasion disabled)" : peBindParts(w, r, { test: p => p === r.part });
+    const eva = computeFor(w).dice.disabled.has("EVA"),
+      all = Object.keys(w.bound || {}).some(p => w.bound[p] && ROPE_LIMB.test(p)) || eva;
+    const re = eva && nm === "Steel Chains" ? /Arm|Leg|Tail|Tentacle|Wing|Snake/ : ROPE_LIMB;
+    return all
+      ? peBindParts(w, r, re) + (eva ? " (Evasion disabled)" : "")
+      : peBindParts(w, r, { test: p => p === r.part });
   },
   removed(w, r) {
     return peFreeParts(w, r);
