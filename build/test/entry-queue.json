@@ -2945,241 +2945,281 @@
    "e": "Fatal Obsession",
    "b": "BCTrait",
    "tier": 5,
-   "built": 2
+   "built": 2,
+   "done": "0.7.95.0"
   },
   {
    "e": "Hidden Strength",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Beauty & Brawns",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Standard",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Unneeded Aggression",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Blank Slate: Height",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Contortionist",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Super Mini",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Stoic Resolve",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "I Want To Be Loved",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Blank Slate: Mind",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Emotional Intelligence",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Motionless Casting",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Vocalist",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Falsetto",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Blank Slate: Voice",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Pitch Control",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Assuming Control",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Blank Slate: Personality",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Switch",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Insatiable",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Blank Slate: Eyes",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Heterochromia",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Unnerving Stare",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Head Skills",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Head Held High",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Blank Slate: Lips",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Lipstick Marking",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Aerodynamic",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Blank Slate: Breast",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Eager",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Not Feeling It",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Blank Slate: Nipples",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "White Fountain",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Grool",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Blank Slate: Pussy",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Primal Desire: Wet",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Lust Drunk: Bitch In Heat",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Sensational Dancer",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "On Your Knees For Your Queen",
    "b": "Body",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.95.0"
   },
   {
    "e": "Begging For Attention",

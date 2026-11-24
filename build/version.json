@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.94.0",
+  "version": "0.7.95.0",
   "changelog": [
+    {
+      "v": "0.7.95.0",
+      "date": "2026-11-24",
+      "notes": [
+        "Claim check v12: 40 entries tested: Fatal Obsession (Chained) ignores everyone but whoever Chained them, and Curses others set off; Lipstick Marks cost 1 AP to remove during battle; gaze abilities (Unnerving Stare, The Look …) need both characters to see each other (Blindfold, hidden)",
+        "Claim check v12 bulk: the Milk Rifle's OD and Weight follow its chosen Weight (Feathery 5 OD … Leaden 160 OD)",
+        "Claim check v12 sample fixes: with Holy, every lasting Empyreal Plane effect lasts 2 turns, and Everlasting makes every Spell free while it lasts; a Devil's Blessing gemstone hit to 0 OD loses its Mana"
+      ]
+    },
     {
       "v": "0.7.94.0",
       "date": "2026-11-24",

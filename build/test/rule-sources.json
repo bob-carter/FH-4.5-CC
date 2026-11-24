@@ -21635,5 +21635,291 @@
    "b": "Body",
    "q": "Only the Effects of Fluffy, Silky, and Healthy Stack."
   }
+ ],
+ "cc12.fatalObs": [
+  {
+   "b": "Curses",
+   "q": "The Character will devote the entirety of their attention to the Opponent who Activated Chained. They will completely ignore All Allies and Other Opponents until the effects of Chained have been Canceled."
+  },
+  {
+   "b": "Curses",
+   "q": "All Lewd Rolls, Violate Rolls, or the Effects of Curses will be ignored and unable to force them to make Sensitivity Rolls unless done by the Opponent who Activated Chained."
+  }
+ ],
+ "cc12.hiddenStr": [
+  {
+   "b": "Body",
+   "q": "Within them radiates a strength that goes beyond their bodily limitations. Their magical potential is what fuels this power, reducing their Mana Recovery."
+  }
+ ],
+ "cc12.beautyBrawns": [
+  {
+   "b": "Body",
+   "q": "Their body is a stunning temple. They can freely choose Any Secondary Form regardless of what their Main Form is."
+  }
+ ],
+ "cc12.weight": [
+  {
+   "b": "Base",
+   "q": "Weight (W) A measurement of heaviness. In general, the more Weight an Item has, the more powerful it is."
+  }
+ ],
+ "cc12.unneeded": [
+  {
+   "b": "Body",
+   "q": "They sacrifice defense to make their Opponents think twice about underestimating them."
+  }
+ ],
+ "cc12.blankHeight": [
+  {
+   "b": "Body",
+   "q": "Their body doesn’t define who they are. Both Bonuses and Penalties gained from Any Main Height will not be applied to them."
+  }
+ ],
+ "cc12.contortionist": [
+  {
+   "b": "Body",
+   "q": "Super bendy. The control they have over their body makes it notoriously difficult to Target any of their Limbs, Doubling All Body Part Roll Penalties when Targeting them. Once they have been caught, it becomes easy to use their flexibility against them. All Escape Rolls against Opponents holding them down and Restraint Pacification Equipment is Halved (Rounded Down)."
+  }
+ ],
+ "cc12.superMini": [
+  {
+   "b": "Body",
+   "q": "The Character is tiny enough to sit in someone’s palm. Their extremely small size greatly changes how they interact with the world."
+  }
+ ],
+ "cc12.stoic": [
+  {
+   "b": "Body",
+   "q": "A soft heart protected by a steely wall. The Character keeps their emotions in check to Resist anything that might try to take advantage of them. Although their mind is better guarded than most, they have forgotten how readily their body wants to betray them."
+  }
+ ],
+ "cc12.wantLoved": [
+  {
+   "b": "Body",
+   "q": "Their body is less responsive to just anyone trying to feel them up. Unfortunately, they can be quite more susceptible to the sweet nothings and enchanting words of those who want to use them."
+  }
+ ],
+ "cc12.blankMind": [
+  {
+   "b": "Body",
+   "q": "Their body doesn’t define who they are. Both Bonuses and Penalties gained from Any Main Mind will not be applied to them."
+  }
+ ],
+ "cc12.emotional": [
+  {
+   "b": "Body",
+   "q": "Warm and calculating. They can freely choose Any Secondary Mind regardless of what their Main Mind is."
+  }
+ ],
+ "cc12.motionless": [
+  {
+   "b": "Body",
+   "q": "Thanks to their mental training, they can Cast Spells without the need of their Limbs. Using their Mind, the Character can Cast a Spell Once per Turn for Triple the Cost for 0 AP. Sustained Spells Cast with this method will revert to their Original Cost on their Next Turn."
+  }
+ ],
+ "cc12.vocalist": [
+  {
+   "b": "Body",
+   "q": "The way your Character can go from high-pitched to a surly low Voice is quite impressive. How low they can go depends on their training and a drop of magical tuning."
+  }
+ ],
+ "cc12.falsetto": [
+  {
+   "b": "Body",
+   "q": "The Character could have a voice acting career given how high they can make their Voice."
+  }
+ ],
+ "cc12.blankVoice": [
+  {
+   "b": "Body",
+   "q": "Their body doesn’t define who they are. Both Bonuses and Penalties gained from Any Main Voice will not be applied to them."
+  }
+ ],
+ "cc12.pitch": [
+  {
+   "b": "Body",
+   "q": "The Character has amazing control over their Voice. They can freely choose Any Secondary Voice regardless of what their Main Voice is."
+  }
+ ],
+ "cc12.assuming": [
+  {
+   "b": "Body",
+   "q": "The expressions people make when they hold the reins makes them want for more."
+  }
+ ],
+ "cc12.blankPers": [
+  {
+   "b": "Body",
+   "q": "Their body doesn’t define who they are. Both Bonuses and Penalties gained from Any Main Personality will not be applied to them."
+  }
+ ],
+ "cc12.switch": [
+  {
+   "b": "Body",
+   "q": "The Character enjoys experiencing both worlds, submitting and dominating when it suits their mood. They can freely choose Any Secondary Personality regardless of what their Main Personality is."
+  }
+ ],
+ "cc12.insatiable": [
+  {
+   "b": "Body",
+   "q": "Their horniness knows no limits. PP can rise beyond 1000, soaring to a Max of 2000."
+  }
+ ],
+ "cc12.blankEyes": [
+  {
+   "b": "Body",
+   "q": "Incompatible with Eye Of A Different Color."
+  }
+ ],
+ "cc12.hetero": [
+  {
+   "b": "Body",
+   "q": "What a rare sight to behold. Each Eye is a different shade of Color. The Character will gain the Bonuses and Penalties for the Two Different Eye Colors they possess."
+  }
+ ],
+ "cc12.stareSee": [
+  {
+   "b": "Body",
+   "q": "Stop looking at me so menacingly! Disturb One Near Character, inflicting -2 to All Offensive and Reactionary Rolls for 1 Turn. For Every Consecutive Turn it is used on the Same Character, the Penalties are Doubled."
+  },
+  {
+   "b": "Body",
+   "q": "Stop looking at me so menacingly! Disturb One Near Character, inflicting -2 to All Offensive and Reactionary Rolls for 1 Turn. For Every Consecutive Turn it is used on the Same Character, the Penalties are Doubled. … Both Characters must be able to see each other. Those who are Headless or have Blind Savant are outright Immune."
+  }
+ ],
+ "cc12.headSkills": [
+  {
+   "b": "Body",
+   "q": "Their technique can leave anyone begging for more."
+  }
+ ],
+ "cc12.headHigh": [
+  {
+   "b": "Body",
+   "q": "They will not debase themselves with such filth."
+  }
+ ],
+ "cc12.blankLips": [
+  {
+   "b": "Body",
+   "q": "Their body doesn’t define who they are. Both Bonuses and Penalties gained from Any Main Lips will not be applied to them."
+  }
+ ],
+ "cc12.lipstick": [
+  {
+   "b": "Body",
+   "q": "Muah! Place a Mark on Opponents with tingling kisses by making a Lewd Roll. Each Mark will raise the Sensitivity of the Body Part it was placed on by +2. These Marks stay until the Opponent wipes them off. It Costs 1 AP to Remove All Marks and the Sensitivity Penalties they inflict from One Body Part."
+  }
+ ],
+ "cc12.aero": [
+  {
+   "b": "Body",
+   "q": "By burning their Mana, they can permanently increase their movement speed to make it harder for Enemies to Target them."
+  }
+ ],
+ "cc12.blankBreast": [
+  {
+   "b": "Body",
+   "q": "Their body doesn’t define who they are. Both Bonuses and Penalties gained from Any Main Breast will not be applied to them."
+  }
+ ],
+ "cc12.eager": [
+  {
+   "b": "Body",
+   "q": "All the Mana flowing through her Nipples have made them quite easy to please."
+  }
+ ],
+ "cc12.notFeeling": [
+  {
+   "b": "Body",
+   "q": "It takes a bit of playing to have her start feeling good with her Nipples."
+  }
+ ],
+ "cc12.blankNipples": [
+  {
+   "b": "Body",
+   "q": "Their body doesn’t define who they are. Both Bonuses and Penalties gained from Any Main Nipples will not be applied to them."
+  }
+ ],
+ "cc12.whiteFountain": [
+  {
+   "b": "Body",
+   "q": "Milk continuously drips from their Nipples with no signs of stopping. The Character will be Permanently under the Effects of Lactation."
+  }
+ ],
+ "cc12.grool": [
+  {
+   "b": "Body",
+   "q": "Her Pussy drips like crazy when wet."
+  }
+ ],
+ "cc12.blankPussy": [
+  {
+   "b": "Body",
+   "q": "Their body doesn’t define who they are. Both Bonuses and Penalties gained from Any Main Pussy will not be applied to them."
+  }
+ ],
+ "cc12.primalWet": [
+  {
+   "b": "Body",
+   "q": "They're already wet and ready to go. Automatically gain +1000 PP at the beginning of Battle."
+  }
+ ],
+ "cc12.bitchHeat": [
+  {
+   "b": "Body",
+   "q": "Easy to Please. All Pussy PP gained is Doubled."
+  }
+ ],
+ "cc12.dancer": [
+  {
+   "b": "Body",
+   "q": "Her movements while fucking are a beautiful sight to behold. If the Opponent has their Evasion Disabled, she can take advantage of their weakness to start riding their Cock with Violate Rolls or grinding Pussy with Lewd Rolls to skillfully bring them to Orgasm."
+  }
+ ],
+ "cc12.queen": [
+  {
+   "b": "Body",
+   "q": "Her Pussy demands worship. All Near Opponents will feel compelled to lick and fuck her Pussy as long as it is Exposed. Near Opponents must make a Resistance Roll of 50 Or Greater whenever they make Any Action against her. A Failed Roll will force them to make Lewd or Violate Rolls against her Pussy."
+  }
+ ],
+ "bulk.milkRifle": [
+  {
+   "b": "Items",
+   "q": "Feathery | 10 | 5"
+  },
+  {
+   "b": "Items",
+   "q": "Light | 20 | 10"
+  },
+  {
+   "b": "Items",
+   "q": "Medium | 40 | 20"
+  },
+  {
+   "b": "Items",
+   "q": "Heavy | 80 | 40"
+  },
+  {
+   "b": "Items",
+   "q": "Cumbersome | 160 | 80"
+  },
+  {
+   "b": "Items",
+   "q": "Leaden | 320 | 160"
+  }
+ ],
+ "s12.empyreal": [
+  {
+   "b": "Soul",
+   "q": "Empyreal Plane | Lasts 2 Turns."
+  }
+ ],
+ "s12.gemMana": [
+  {
+   "b": "Body",
+   "q": "The way a Special Gemstone can be Damaged depends on its Form. Its Mana, MR, and Damage Bonus will be Reduced to Zero if its OD has been completely Depleted."
+  }
  ]
 }

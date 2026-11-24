@@ -809,6 +809,14 @@ function itemProps(e, o) {
     if (w === null && tn.w != null) w = tn.w;
     if (od === null && tn.od != null) od = tn.od;
   }
+  // "Weight: Varies" items whose record picks the Weight (and the OD that goes with it) from the item row: item.byWeight(o) → [weight, od]
+  if (o && itemRec(e).byWeight) {
+    const bw = itemRec(e).byWeight(o);
+    if (bw) {
+      if (w === null) w = WEIGHTS[bw[0]] ?? 0;
+      if (od === null && bw[1] != null) od = bw[1];
+    }
+  }
   const meta = e.meta || "";
   if (w === null && itemRec(e).w != null) w = itemRec(e).w;
   if (w === null) {

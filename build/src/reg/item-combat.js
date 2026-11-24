@@ -848,7 +848,8 @@ REG("Augmented Reality Visor", {
 // ---- The milk set: Pressure Tank stores Milk Jugs (MJ tracker) from its Suction Cups each turn while on; Milk Rifle's
 // Attacks spend up to its limit as Extra Physical Damage
 const TANK_MAX = { Light: 100, Medium: 200, Heavy: 400, Cumbersome: 800, Leaden: 1600 },
-  RIFLE_MAX = { Feathery: 10, Light: 20, Medium: 40, Heavy: 80, Cumbersome: 160, Leaden: 320 };
+  RIFLE_MAX = { Feathery: 10, Light: 20, Medium: 40, Heavy: 80, Cumbersome: 160, Leaden: 320 },
+  RIFLE_OD = { Feathery: 5, Light: 10, Medium: 20, Heavy: 40, Cumbersome: 80, Leaden: 160 };
 const wPick = (i, o, key, L, def) =>
   `<label class="inline">Weight ${sel(`items.${i}.${key}`, L, o[key] || def, 'style="width:auto"')}</label>`;
 // the Milk in a Pressure Tank (o.mj) is part of the owner's Milk Jugs; spending Milk empties tanks too (capped by the pool)
@@ -893,7 +894,8 @@ REG("Pressure Tank", {
 });
 REG("Milk Rifle", {
   order: 5,
-  item: { weapon: 1 },
+  // its Weight is picked on the row (rw); the OD goes with it
+  item: { weapon: 1, byWeight: o => [o.rw || "Feathery", RIFLE_OD[o.rw || "Feathery"]] },
   itemUI: (st, o, i) =>
     wPick(i, o, "rw", Object.keys(RIFLE_MAX), "Feathery") +
     `<label class="inline">MJ per shot ${num(`items.${i}.mjShot`, o.mjShot | 0, "xs", 'min="0"')}</label>`,

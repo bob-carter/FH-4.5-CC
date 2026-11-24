@@ -271,7 +271,14 @@ REG("Spindly Tentacle", {
   }
 });
 // The Look / Unnerving Stare: a Near character who can see them (Headless and Blind Savant are immune); no damaging actions this turn
-const gazeOk = t => !hasName(t, "Headless") && !hasName(t, "Blind Savant");
+// both must be able to see each other (no Blindfold or other noSight, neither hidden); Headless and Blind Savant are immune
+const gazeOk = t =>
+  !hasName(t, "Headless") &&
+  !hasName(t, "Blind Savant") &&
+  !sightless(t) &&
+  !sightless(ST) &&
+  !hiddenFrom(t, ST) &&
+  !hiddenFrom(ST, t);
 const gazeNoDmg = (n, txt) => {
   if (!fxNamed(ST, n)) addEffect(ST, { name: n, src: n, turns: 1, note: txt });
 };

@@ -644,9 +644,15 @@ const EMPYREAL = [
   [
     "Everlasting: Spells cost 0 Mana",
     50,
-    t => {
-      t.cur.freeMana = 1;
-    }
+    t =>
+      addEffect(t, {
+        name: "Everlasting",
+        src: "Empyreal Plane",
+        unique: 1,
+        turns: boosted(ST, "Empyreal Plane") ? 2 : 1,
+        flags: { freeMana: 1 },
+        note: "All Spells cost 0 Mana while the Plane lasts"
+      })
   ],
   [
     "Eternal: invulnerable",
@@ -682,7 +688,7 @@ const EMPYREAL = [
         name: "Omniscience",
         src: "Empyreal Plane",
         unique: 1,
-        turns: 1,
+        turns: boosted(ST, "Empyreal Plane") ? 2 : 1,
         note: "Access to all Traits this turn"
       })
   ],
@@ -694,7 +700,7 @@ const EMPYREAL = [
         name: "Omnilock",
         src: "Empyreal Plane",
         unique: 1,
-        turns: 1,
+        turns: boosted(ST, "Empyreal Plane") ? 2 : 1,
         note: "Immune to all non-damage actions"
       })
   ],
@@ -706,7 +712,7 @@ const EMPYREAL = [
         name: "All-Mighty",
         src: "Empyreal Plane",
         unique: 1,
-        turns: 1,
+        turns: boosted(ST, "Empyreal Plane") ? 2 : 1,
         mods: { "PD*": 999, "SD*": 999 },
         note: "Infinite damage"
       })
@@ -805,7 +811,7 @@ REG("Entwined Lives", {
 });
 REG("Fatal Obsession", {
   order: 10,
-  orders: { lewdHit: 10.06, "always.moveStop": 20 },
+  orders: { lewdHit: 10.06, "always.moveStop": 20, actGate: 10.07, curseIgnore: 10.08 },
   // Demonic: whoever Chained them can't move away from them
   always: {
     moveStop(st, tg, to) {
@@ -818,6 +824,17 @@ REG("Fatal Obsession", {
       )
         return tabName(st) + " is held by a Cursed Chain (Fatal Obsession) and can't move away.";
     }
+  },
+  // Chained: they ignore All Allies and Other Opponents (no action against anyone but whoever Chained them)
+  actGate(st, o, key, spell, ts, T) {
+    const ch = fxFlag(st, "chainedTo");
+    if (ch && (T || []).some(t => t !== st && TAB_ID(t) !== ch.flags.chainedTo))
+      return "Fatal Obsession: " + tabName(st) + " ignores everyone but " + tabName(tabOf(ch.flags.chainedTo) || st);
+  },
+  // Chained: the Effects of Curses set off by anyone else are ignored
+  curseIgnore(st, o, n, by) {
+    const ch = fxFlag(st, "chainedTo");
+    if (ch && by && by !== st && TAB_ID(by) !== ch.flags.chainedTo) return n + ": ignored (Fatal Obsession)";
   },
   // Chained: Lewd / Violate from anyone else is ignored
   lewdHit(st, o, p) {

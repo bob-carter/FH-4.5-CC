@@ -68,6 +68,15 @@ function curseAct(st, n, ctx, mode) {
   }
   ctx = ctx || {};
   mode = mode || "on";
+  {
+    // a record can ignore a Curse set off by someone (curseIgnore: Fatal Obsession)
+    const by0 = ctx.by ? tabOf(ctx.by) : HIT_FROM ? tabOf(HIT_FROM.fromId) : null;
+    const ig = by0 && regFirst("curseIgnore", st, n, by0);
+    if (ig) {
+      bcLog(st, "Curse: " + n, ig);
+      return ig;
+    }
+  }
   if (mode === "on" && D.can && !D.can(st, o, ctx)) return "";
   const r =
     D.noRoll && mode === "on"

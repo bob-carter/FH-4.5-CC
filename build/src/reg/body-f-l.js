@@ -84,6 +84,7 @@ REG("Gemstone Host", {
       d = fl((p.dmg | 0) * x),
       was = A.od ?? S.od;
     A.od = Math.max(0, was - d);
+    if (A.od <= 0) A.mm = 0; // its Mana drops to 0 with the OD (as the Power Core's does)
     return (
       "Gemstone −" +
       d +
@@ -886,7 +887,7 @@ REG("Lipstick Marking", {
     roll: "LEW",
     land: p => {
       const k = SENKEY[p.zone] || "SEN";
-      stackFx(
+      const e = stackFx(
         ST,
         "Lipstick Marks (" + (ZONENAME[p.zone] || p.zone) + ")",
         p.from,
@@ -894,6 +895,7 @@ REG("Lipstick Marking", {
         2,
         o => o.count + " Mark(s): +" + 2 * o.count + " Sensitivity; remove all for 1 AP"
       );
+      if (e) e.rmAP = 1;
       return "Lipstick Mark (+2 Sensitivity)";
     }
   }

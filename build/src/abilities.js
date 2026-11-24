@@ -283,7 +283,7 @@ function payMana(c) {
 }
 // Utility Mage halves Spells and Mana Barrier; Motionless Casting triples and Incantation halves the next Spell
 function manaAdj(c, spell) {
-  if (spell && ST.cur.freeMana) return 0;
+  if (spell && (ST.cur.freeMana || fxFlag(ST, "freeMana"))) return 0; // an effect with freeMana: every Spell while it lasts (Empyreal Plane: Everlasting)
   if (regRule(ST, "halfMana")) c = fl(c / 2);
   if (spell && ST.cur.motionless) c *= 3;
   if (spell && ST.cur.incant) c = fl(c / 2);

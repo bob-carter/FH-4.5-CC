@@ -314,6 +314,16 @@ const ACT = {
     commit();
   },
   rmTemp(el) {
+    // an effect with rmAP costs that many AP to remove during battle (Lipstick Marks: 1 AP)
+    const e = ST.temps[+el.dataset.i];
+    if (e && e.rmAP && ST.cur.inBattle) {
+      if ((ST.cur.ap | 0) < e.rmAP) {
+        log(e.name, "Needs " + e.rmAP + " AP to remove");
+        return commit();
+      }
+      ST.cur.ap -= e.rmAP;
+      log(e.name, "Removed (−" + e.rmAP + " AP)");
+    }
     ST.temps.splice(+el.dataset.i, 1);
     commit();
   },

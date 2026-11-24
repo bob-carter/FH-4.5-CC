@@ -298,25 +298,42 @@ Small gaps found while checking are built in the version that finds them, or the
 - **Full check:** goldens 2441 / 2441, interactions 26 / 26, rules 1017 / 1017, files 71 / 71; tables 1 difference (Bite Down's reaction, now with its Sharp Fangs `has`). No goldens to re-record.
 - **Left untested, as built:** Gemstone Host's "cannot be Removed or Taken", Mundane's Artifact of Power lines, Concealed Surprise, Consumable Connoisseur's "removed once eaten", Mirror's directly targeted Spells, Tape's taped Vibrator, Hardening Glue's Escape, Mating Bond's protection, Milk Drink's amounts.
 
-## Version 12 (v0.7.95.0): start here
+## Version 12 (v0.7.95.0)
 
-Handoff written 2026-11-24 at the end of version 11. The working folder is `C:\Users\justi\Documents\FH-4.5-CC v0.5.4`; stay on the current branch.
+- **Entries (40):** Fatal Obsession to On Your Knees For Your Queen (tier 5). Checks `cc12.*` (40). Maps `tools/quote-map-v12*.json`. Most were Characteristics: their description lines are checked through the signs of their own contributions, Blank Slate through "<Main> ignored" (`fl.blank`), "any Secondary" through `reqUnmet` (`fl.anySec`). "Standard" in the queue dumped Base's Item stat lines (Weight). Fixed:
+  - **Fatal Obsession:** only Lewd / Violate from others was ignored. Now a Chained character's actions against anyone but whoever Chained them are refused (`actGate`), and Curses others set off are ignored (new slot `curseIgnore`, read by `curseAct` in bc.js).
+  - **Lipstick Marking:** removing the Marks was free. Lipstick Marks carry `rmAP: 1`, and `ACT.rmTemp` charges an effect's `rmAP` during battle (refused without the AP).
+  - **Unnerving Stare (and the other gazes):** "Both Characters must be able to see each other" wasn't enforced. `gazeOk` also needs neither to be `sightless` (Blindfold) and neither hidden from the other.
+- **Partial table:** no rows added.
+- **Bulk slice:** the Milk Rifle's Weight table, `bulk.milkRifle`. The Max MJ Limit was right, but the OD column (5 to 160) and the Weight itself weren't built ("Weight: Varies" counted as 0). Now an item record's `item.byWeight(o)` gives `[weight, od]` to `itemProps`, and the Milk Rifle reads its chosen Weight.
+- **Sample:** seed 12271, 10 claims, 2 failed, both fixed:
+  - Empyreal Plane with Holy, "Lasts 2 Turns": only Eternal and Absolute got the second turn. Omniscience, Omnilock, All-Mighty and Everlasting now do too, and Everlasting is an effect (`freeMana`, read by `manaAdj`), so it covers every Spell while it lasts, not just the first (`s12.empyreal`).
+  - Gemstone Host, 0 OD: a Devil's Blessing hit to 0 OD kept its Mana (only the Power Core lost it). Fixed (`s12.gemMana`).
+  - Passed: Attack reduces HP and ID, Tempest's immune list, the Slutty Style, Extra Quiet's requirement, Demonic's Sacratus and Curse Rolls, Shiny Scales: Heat Lover absorbing with Elemental Absorption, Scavenger's 24, Lesser Key's demon row.
+- **Ruling questions:** none.
+- **Full check:** interactions 26 / 26, tables identical, rules 1060 / 1060, files 71 / 71. Goldens 2439 / 2441: the two Lipstick Marking scenarios, whose only change is the new `rmAP` field. Both re-recorded in one job.
+- **Left untested, as built:** Sensational Dancer's "rhythm broken" line (already a gap), Focused Release's Sensitivity bonus under Dedicated Warrior (it adds 5 per AP, not 10), Pressure Tank's "Weight: Varies" (it has the same 0-Weight problem the Milk Rifle had).
 
-### The 40 entries for version 12
-The next 40 not-done rows of `build/test/entry-queue.json` (tier 5): Fatal Obsession, Hidden Strength, Beauty & Brawns, Standard, Unneeded Aggression, Blank Slate: Height, Contortionist, Super Mini, Stoic Resolve, I Want To Be Loved, Blank Slate: Mind, Emotional Intelligence, Motionless Casting, Vocalist, Falsetto, Blank Slate: Voice, Pitch Control, Assuming Control, Blank Slate: Personality, Switch, Insatiable, Blank Slate: Eyes, Heterochromia, Unnerving Stare, Head Skills, Head Held High, Blank Slate: Lips, Lipstick Marking, Aerodynamic, Blank Slate: Breast, Eager, Not Feeling It, Blank Slate: Nipples, White Fountain, Grool, Blank Slate: Pussy, Primal Desire: Wet, Lust Drunk: Bitch In Heat, Sensational Dancer, On Your Knees For Your Queen.
-- Checks `cc12.*`, in a block `// ---- claim check v12` inserted before `// ---- claim check v11 sample`; sample checks `s12.*` (seed 12271). Version 13 (v0.7.96.0) follows the same way: `cc13.*`, `s13.*`, seed 13381, inserted before `// ---- claim check v12 sample`.
-- Write `tools/quote-map-v12.json` (and `-bulk`, `-sample`), add empty `"id": []` keys to `rule-sources.json`, then run quote-gen and the coverage check.
-- Entries whose book is Curses (BCTrait, Curse, Blessing) are under book "Curses" in the ledger, and Items under "Items": the dump has to map them. Several queued names share a section name with another book's entry (v10's "Athletic" was the Undershirt's lines): check the dumped lines belong to the entry.
-- Small gaps found along the way: build them in the same version. Tell the user about every row added to the partial table.
+## Version 13 (v0.7.96.0): start here
 
-### How versions 2 to 11 were run (do the same)
+Handoff written 2026-11-24 during the session for versions 12 and 13. The working folder is `C:UsersjustiDocumentsFH-4.5-CC v0.5.4`; stay on the current branch.
+
+### Progress (handoff notes, kept current while working)
+- v12 is committed. The v13 test block is drafted in `build/test/tools/v13-block.js` (not yet inserted or run). Insert it before `// ---- claim check v12 sample` in `rules.js`.
+- Findings so far for v13: the queue's "Colossal Stones" line (Body 5498, "Incapable of Ejaculation or making Violate Rolls") is not the Colossal Stones entry: it is a line of the Modification Tentacle chart under Tentacle Abomination, and the chart's tier drops are by hand. Dangerous Claws gives Bleed and Severed even with a Weapon ("Unequipped" isn't checked). Apothecary's Vials are a tracker (their 1 OD has no effect).
+
+### The 40 entries for version 13
+The next 40 not-done rows of `build/test/entry-queue.json`: Begging For Attention, Numbed Nub, Blank Slate: Clit, Femininity Symbol, Squat Workout, Blank Slate: Ass, Lust Drunk: Anal Addiction, Blank Slate: Womb, It’s Not The Size That Matters, Blank Slate: Cock, Dual Set, Primal Desire: Rock Hard, Lust Drunk: Cocky, Masculinity Symbol, Colossal Stones, Blank Slate: Balls, Extra Thick Load, Invigorating Cum, Dangerous Claws, Extreme Stretchiness, Stalker Tentacle, Spindly Tentacle, Egg Laying Tentacle, Prodigious Spellslinger, Extra Extraordinary, Draconic Spirit, Demonic, Reckless Drive, Special, Polemokinesis, Chosen Discipline, Apothecary, Shinobi No Jutsu, Hard Worker, Master of One, Whirlwind Dance, Focused Release, Shove!, Leave No Witnesses, Sticky Fingers.
+- Checks `cc13.*`, sample `s13.*` (seed 13381), inserted before `// ---- claim check v12 sample`. Version 14 (v0.7.97.0) then starts a new session: `cc14.*`, `s14.*`, seed 14491.
+
+### How versions 2 to 12 were run (do the same)
 1. **Dump the claims and code.** For the 40 names, write each entry's claims (`require("./claims.js").check().all`, filtered by `sec`) and its `REG(...)` block to a scratch file, and read them against `build/raw/gdoc/rulebook.txt`.
 2. **One test per entry,** in a block `// ---- claim check v3` in `build/test/rules.js`, ids `cc3.<name>`. Insert it before `// ---- Base Mechanics batch 2`. Use the helpers from the cc2 block (`pair`, `cast`, `it2`, `IT`, `wpn`, `h.give`, `h.roll`, `h.accept`, `h.go`, `compute(A).rolls.X.add`, `compute(A).dice`).
 3. **Every new check needs a rulebook quote** in `build/test/rule-sources.json` (`{b, q}`, where b is Base, Body, Soul, Physical, Magic, Items or Curses; quotes support " … "). Otherwise the build stops ("checks without a source"). Version 2 generated the quotes from each entry's claim text and validated them with `require("./rule-sources.js").find(b, q)`. Add the quotes as new keys before the file's closing brace; don't re-stringify the whole file.
 4. **Fast loop:** `node build/build.js`, then `MAX=1 node build/test/tools/pw.js runner rulesCheck` (about 10 s), then read the failures from `build/test/last-rules.json` (an array of `{id, expect, got, pass}`). Tell test mistakes apart from real bugs by reading the code. For one-off probes, use `node build/test/tools/pw.js sheet <script.js>`: the script body runs in the sheet and returns a string.
 5. **Fixes** go in `build/src/reg/` (or the shared file the rule lives in). Patch with Node scripts or Edit, never Python. Use a new `spellOk` on a Spell's record when it should refuse with nothing spent.
 6. **Bulk slice:** one cheap whole-table check, added as `bulk.<name>`.
-7. **Sample:** first copy `build/test/sample-built.json` to the scratchpad. Run `node build/test/tools/sample-built.js 10 <new seed>` (v2 used 2411, v3 3307, v4 4421, v5 5527, v6 6619, v7 7723, v8 8831, v9 9941, v10 10051, v11 11161), copy the result out, then put the original back. Test the 10 non-spare claims, and add an `s12.*` check for each failure you fix (insert it before `// ---- claim check v11 sample`).
+7. **Sample:** first copy `build/test/sample-built.json` to the scratchpad. Run `node build/test/tools/sample-built.js 10 <new seed>` (v2 used 2411, v3 3307, v4 4421, v5 5527, v6 6619, v7 7723, v8 8831, v9 9941, v10 10051, v11 11161, v12 12271), copy the result out, then put the original back. Test the 10 non-spare claims, and add an `s12.*` check for each failure you fix (insert it before `// ---- claim check v11 sample`).
 8. **Mark the 40 done** in `entry-queue.json` (`done: "0.7.95.0"`).
 9. **Bump** `build/version.json` by hand (`"version"` and a new changelog entry `"v": "0.7.86.0"`), then build.
 10. **One full check:** `npm run check` from the project root (about 3 min, run it in the background). If a new `cur` field makes every golden differ (in v2, `atkTurn` did), switch that line off, rebuild and re-check to see the real differences. Trace them with `git show HEAD:"Fallen Heroine 4.5 Simulator.html" > build/test/baseline.html`, then `INSPECT="<id>" node build/test/tools/pw.js runner inspect`, then `git checkout -- build/test/baseline.html`. Then switch the line back on.
@@ -398,3 +415,10 @@ It prints nothing when each check covers exactly its claims. A "Requires …" li
 - A Characteristic hook that reads `o.v` set by its own `sync` (Multi-Tailed) sees 0 in a test until `sync` runs: call it before `h.go`.
 - `immuneTo` returns the name of what gives the immunity, not `true`: compare with `!!`.
 - Rest results, Danger Level tables and similar outcome lists are often log lines only; check that each outcome does something.
+
+### Version 12 lessons
+- A line of the queue's section can be another entry's: "Standard" dumped Base's Item stats. Check the book of each dumped claim.
+- `sync` hooks run on `commit()`, not on `compute`: call `commit()` before reading what a `sync` sets (White Fountain's Lactation).
+- A `send` hook's `info` carries the roll type as `key` (`rollInfoType`), not `type`.
+- A Blindfold is Pacification Equipment: it is worn through `peApplied`, not `items`.
+- To build with new checks, their `rule-sources.json` keys must already hold quotes: write the map and run quote-gen first, then build.
