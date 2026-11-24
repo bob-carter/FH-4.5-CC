@@ -303,7 +303,7 @@ ${chart} chart ${total > 50 ? "(51+)" : ""}: ${name}${effect ? " — " + effect 
 PP:   ${PLEASURE[zone][b]} (${ZONENAME[zone] || zone} band ${["1–10", "11–25", "26–50", "51–75", "76+"][b]})${ppF !== 1 ? " ×" + ppF + " PP mods" : ""}${pm !== 1 ? " ×" + pm + " " + hole + " stage " + stg : ""}${(+R.ppMult || 1) !== 1 ? " ×" + R.ppMult + " mult" : ""}${sexX !== 1 ? " ×" + sexX : ""} = +${pp}
 Mana: −${manaLoss}${pm !== 1 && mana ? " (×" + pm + " " + hole + " stage)" : ""}   Damage: ${dmg}${pm !== 1 && dmg ? " (×" + pm + " " + hole + " stage)" : ""}${ignore ? " (ignored: Super Mode / Heart Knight)" : ""}
 ${applied.length ? "Applied: " + applied.join(" · ") : "(nothing auto-applied)"}`;
-  R.lastS = { total, calc, zone };
+  R.lastS = { total, calc, zone, dmg }; // dmg: the Sexual Damage this roll dealt (Milk Drink, Hold It In)
   R.lastS.summary = rollSummary({
     title: "Sensitivity Roll · " + (ZONENAME[zone] || zone) + (label ? " (" + label + ")" : ""),
     dice,
@@ -478,6 +478,15 @@ const PROMPT_FN = {
       if (c) log("Corruption", c.slice(3));
     }
     const heldX = regRule(ST, "longEjacDelay") && (ST.ejac.delays | 0) > 3 ? 2 : 1;
+    // Hold It In (user ruling 2026-11-24): past the 3rd Delay the Damage of the Sensitivity Roll that forced it is doubled too
+    let heldD = 0;
+    if (heldX > 1 && auto("sensDmg")) {
+      heldD = ((ST.roll.lastS || {}).dmg | 0) * (heldX - 1);
+      if (heldD) {
+        const mp = C.parts.find(p => p.n === "Main Body") ? "Main Body" : "Head";
+        ST.hp[mp] = Math.max(0, C.hpOf(mp) - heldD);
+      }
+    }
     {
       const ch = cumHook(ST);
       if (ch) log("Semen", ch.slice(3));
@@ -531,7 +540,7 @@ const PROMPT_FN = {
       "Forced Ejaculation",
       "Mana −" +
         mana * (C.flags.ejacX || 1) * heldX +
-        (heldX > 1 ? " (held past 3 Delays: ×2)" : "") +
+        (heldX > 1 ? " (held past 3 Delays: ×2" + (heldD ? ", +" + heldD + " Damage" : "") + ")" : "") +
         " · PP " +
         b +
         " → " +

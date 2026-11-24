@@ -104,8 +104,14 @@ At 40 entries a version, the 611 entries left after version 1 take about 16 more
 
 Handoff written 2026-11-24 at the end of version 3. The working folder is `C:\Users\justi\Documents\FH-4.5-CC v0.5.4`; stay on the current branch.
 
-### First: the open rulings
-If the user has answered the five version 3 questions (RULES-FOR-CLARIFICATION.md, Open, "claim check v3"), build the answers first, extend the matching `cc3.*` / `s3.*` check, and move each question to Settled.
+### Rulings
+The five version 3 questions were answered on 2026-11-24 and built in v0.7.86.1:
+- Hold It In: the doubled Damage is the Sensitivity Roll's.
+- Lofty: covers every forced Resistance Roll (`resCheck` hooks `resPre` / `resDone`), and 50 when no number is stated.
+- Amorphous Blob: a Reaction to Liquid, once per turn.
+- The Miracle Egg and Armor stay as built.
+
+The Sensitivity Roll now records its damage in `roll.lastS.dmg`; before this, Milk Drink always read 0.
 
 ### The 40 entries for version 4
 The next 40 not-done rows of `build/test/entry-queue.json`. First the 5 left in tier 3 (Steadfast, Tribute, Chained, Liberated, Violove), then 35 of tier 4: Baleful Transformation, Silence, Time Shift, False Shapeshifter, Stop, Harm, Shadow Puppetry, Enchanted Piercings, Wall, Void, Fuckable Nipples, Immoveable, Overflow, Elemental Resistance, Rigged, Fixed, Elemental Immunity, Lucky, Overwhelming Force, False Doll, Slow Heal, Soothing Aura, Multi-Tailed, Elemental Absorption, Item Charge, Earthquake, True Doll, Enchanted Jewelry, Awakened Power: Clit, Weapon Of Ass Destruction, Magical Girl Transformation, Space Lock, Jinx, Gravity Well, Fabricated Threat. Checks `cc4.*`, in a block `// ---- claim check v4` inserted before `// ---- claim check v3 sample`.

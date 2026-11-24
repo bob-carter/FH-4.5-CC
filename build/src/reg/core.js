@@ -50,6 +50,8 @@
 //                  damaged      moreDamage          r = {d, txt}, p, part, d r
 //                  defended     moreDefended (def.) p, roll key, attacker    text
 //                  missed       moreDefended (att.) p, roll key, defender    text
+//                  resPre       resCheck            need, label              text: resisted without a roll (first wins; Lofty)
+//                  resDone      resCheck            need, label, ok          —
 //                  accepted     incAccept           p, accept(id)            —
 //                  curseInflicted curseLanded (A)   p, result                —
 //                  curseLimit   curseLanded (A)     limit, target            how many Curses they can keep on one character
@@ -357,6 +359,8 @@ const REG_HOOKS = [
   "rangeOK",
   "rangeMod",
   "elemTaken",
+  "resPre",
+  "resDone",
   "epGain",
   "barrierResult",
   "defendResult",

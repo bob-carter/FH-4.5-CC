@@ -1199,6 +1199,10 @@
    "lifetime": "saved",
    "cleared": []
   },
+  "blobRx": {
+   "lifetime": "saved",
+   "cleared": []
+  },
   "abilTwice": {
    "lifetime": "saved",
    "cleared": []

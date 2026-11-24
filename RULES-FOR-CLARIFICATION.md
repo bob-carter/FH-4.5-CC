@@ -79,11 +79,6 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Silver Heart (Soul) | "Max Blessing Strength ÷ 5"; Sanitization table columns | Whose Max Blessing Strength (the highest Blessing they hold)? | The highest Strength among their Blessings; the table read as Minor 5 / 10 / 15 … Magnificent 25 / 50 / 75 (Single / AOE / Omni). |
 | Bodysack (Item) | "needs to make Simultaneous Successful Escape Rolls within the Same Turn. Upon being fully stuffed inside, this will increase to Four" | How many at half? | Two at half, four once stuffed in fully. |
 | Full Nelson / Mating Press (Physical) | "as long as they make at least One Successful Violate Roll per Turn" | When does it end? | When a whole turn of the held character passes with no Violate from the holder accepted. |
-| Hold It In (Body · claim check v3) | "Mana Loss and Damage for a Forced Ejaculation will be Doubled after the 3th Delay." | A Forced Ejaculation costs Mana (and PP) but deals no Damage in the rules the sheet follows. What Damage is doubled? | Only the Mana loss is doubled (after the 3rd Delay); nothing else. |
-| Lofty (Blessing · claim check v3) | "For Actions that do not use Rolls or have a Roll Strength, they must make a Roll that is Equal or Greater than 50." | Is that a Resistance Roll they make against such an Action (≥ 50 = resisted, then Immune for the battle)? | Only a successful Resistance Roll makes them Immune; Actions with no Roll aren't offered a Roll of 50. |
-| Bountiful: Miracle Egg (Blessing · claim check v3) | "Removes the following upon Consumption: All Status Effects, Toxicology, Sabnock: Strange Illness, Temporary Roll Penalties Earned During Battle, Effects of Tool Conversion" | Are Pregnant and Lactating Status Effects it removes? What are the "Effects of Tool Conversion" it undoes? | Every Status Effect but Pregnant and Lactating, every Toxin and every temporary penalty; Strange Illness and Tool Conversion aren't in the sheet. |
-| Amorphous Blob (Body · claim check v3) | "The Character can Switch between the Three States for 0 AP. … Can be done as a Reactionary Action for 0 AP Once per Turn." | Is the Switch free at any time on their own turn, and limited to once per turn only as a Reaction? | The State is picked on its row at any time (0 AP, no limit); it can't be changed to Solid during Penetration. |
-| Body Adornments: Armor (Base · claim check v3 sample) | "They must Unequip their Outerwear first before they can Equip the Underclothes." (the layers: Over Adornments, Overwear, Outerwear, Underclothes, Body Adornments) | Does an Armor piece also block putting on a layer under it on the same body part? | Overwear blocks Outerwear and Underclothes, Outerwear blocks Underclothes; Armor blocks nothing. |
 
 ## Settled (user rulings)
 
@@ -91,6 +86,11 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Ruling |
 |---|---|
+| Hold It In: Damage | The Damage doubled after the 3rd Delay is the Sexual Damage of the Sensitivity Roll that forced the Ejaculation, to the Main Body (Mana Loss doubled as before). Built in v0.7.86.1 (`cc3.holdItIn`). 2026-11-24. |
+| Lofty | Lofty triggers whenever its owner is forced to make a Resistance Roll. The Roll of 50 applies to actions that force a Resistance Roll without stating the number to reach. Built in v0.7.86.1: every automatic Resistance Roll (resCheck) counts, besides Resistance against incoming rolls (`cc3.lofty`). 2026-11-24. |
+| Bountiful: Miracle Egg | Pregnant and Lactating are kept (as built). 2026-11-24. |
+| Amorphous Blob: Switching | Free at any time on their own turn; as a Reactionary Action, 0 AP and Once per Turn. Built in v0.7.86.1: a Reaction on incoming rolls turns them Liquid (a negated Offensive Roll), once per turn (`cc3.amorphous`). 2026-11-24. |
+| Body Adornments: Armor | Armor doesn't block putting on a layer under it (as built). 2026-11-24. |
 | Multi-Headed: Heads at 0 HP | The −10 per Head reduced to Zero HP replaces the usual −20 for a Head at 0 HP (main Head included): the main Head at 0 HP is −10, not −30. Built in v0.7.86.0 (`cc2.multiHeaded`). 2026-11-24. |
 | Fashionista: "may be reverted … if the Character wearing the Clothes desires it" | Restyled Clothing goes back to its original Style at the end of battle automatically (as the sheet does). 2026-11-24. |
 | Padded Paws / Extra Quiet vs Blind Savant and Animal Ears | Blind Savant and Animal Ears normally track a hidden character by ear. Extra Quiet stops only those who would roll the d10 (not Nosey Snout or Blind Savant); Padded Paws also stops Blind Savant and Animal Ears, except Near, at two dice tiers down (as built in v0.7.85.0). 2026-11-24. |

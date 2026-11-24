@@ -259,7 +259,16 @@ REG("Lajja", {
 });
 REG("Lofty", {
   order: 10,
-  orders: { defended: 10.01, "always.targeted": 10.04, "always.battleStart": 10.01 },
+  orders: { defended: 10.01, resPre: 10, resDone: 10, "always.targeted": 10.04, "always.battleStart": 10.01 },
+  // any Resistance Roll they are forced to make (resCheck; 50 when the action states no number): resisted once, Immune to
+  // that Trait / Status Effect for the rest of the battle (user ruling 2026-11-24)
+  resPre(st, o, need, label) {
+    if (label && (st.cur.lofty || []).includes(label)) return "Lofty: Immune to " + label + " this battle";
+  },
+  resDone(st, o, need, label, ok) {
+    if (ok && label && st.cur.inBattle && !(st.cur.lofty || []).includes(label))
+      (st.cur.lofty = st.cur.lofty || []).push(label);
+  },
   // a special roll or Spell they resisted can't target them again this battle
   defended(st, o, p, k) {
     if (k !== "RES") return;

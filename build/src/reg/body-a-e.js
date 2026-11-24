@@ -32,6 +32,24 @@ REG("Amorphous Blob", {
     }
     o.blobPrev = k;
   },
+  // the Switch as a Reactionary Action: 0 AP, Once per Turn (on their own turn the State row is free; user ruling 2026-11-24).
+  // To Liquid: an Offensive Roll or Spell can't target a Puddle, so it is negated
+  reaction: {
+    has: () => {
+      const o = recOf(ST, "Amorphous Blob");
+      return !!o && (o.tier | 0) !== 2 && ST.cur.blobRx !== ST.cur.turn;
+    },
+    when: () => true,
+    label: "Amorphous Blob: turn Liquid (Reaction, once per turn)",
+    run: p => {
+      const o = recOf(ST, "Amorphous Blob");
+      o.tier = 2;
+      o.blobPrev = 2;
+      ST.cur.blobRx = ST.cur.turn;
+      const off = OFFR.includes(p.type) || /^SPELL/.test(p.type || "");
+      return { negate: off ? 1 : 0, txt: "Liquid (0 AP)" + (off ? ": a Puddle can't be targeted" : "") };
+    }
+  },
   immuneTest(st, o, n, b) {
     const k = o.tier | 0;
     return k === 1 ? PHYS_SE.includes(b) : k === 0 ? PHYS_SE.includes(b) && b !== "Knock Down" : false;

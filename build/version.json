@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.86.0",
+  "version": "0.7.86.1",
   "changelog": [
+    {
+      "v": "0.7.86.1",
+      "date": "2026-11-24",
+      "notes": [
+        "Claim check v3 rulings: Hold It In also doubles the Sensitivity Roll's Damage past the 3rd Delay; Lofty covers every forced Resistance Roll (50 when no number is given); Amorphous Blob can turn Liquid as a Reaction once per turn (negating an Offensive Roll); Milk Drink now uses the Nipple roll's real Sexual Damage"
+      ]
+    },
     {
       "v": "0.7.86.0",
       "date": "2026-11-24",

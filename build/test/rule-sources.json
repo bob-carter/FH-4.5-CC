@@ -16006,6 +16006,10 @@
   {
    "b": "Body",
    "q": "Incompatible with Firehose."
+  },
+  {
+   "r": "The Damage doubled is the Sexual Damage of the Sensitivity Roll that forced the Ejaculation, to the Main Body.",
+   "d": "2026-11-24"
   }
  ],
  "cc3.coats": [
@@ -16134,6 +16138,10 @@
   {
    "b": "Body",
    "q": "Their whole being consists of gelatinous substances. This makes their form very malleable and easy to manipulate, granting them advantages over those with a more fixed state of being. They can shift into Three Different States, each with their own benefits and downsides. The Character can Switch between the Three States for 0 AP. Cannot Transform to Solid during Penetration. Can be done as a Reactionary Action for 0 AP Once per Turn."
+  },
+  {
+   "r": "The Switch is free at any time on their own turn; only as a Reactionary Action is it limited to Once per Turn.",
+   "d": "2026-11-24"
   }
  ],
  "cc3.detachable": [
@@ -16232,6 +16240,10 @@
   {
    "b": "Curses",
    "q": "Description A gift actualized by two lovers. As long as either partner has a Womb, an Egg can be birthed between them as crystallized proof of their bond. Partaking in this Miracle Egg can cure any grievous affliction one is suffering. Activation Consensual Sex with an Ally. Creates One Miracle Egg for Every Instance of Sex between the Character and Ally is Roleplayed. Effects Miracle Egg Unique | Consumable: Solid | Active | Weight: Feathery | OD: 1/1 A strange egg that glows with a soft blue light. Removes the following upon Consumption: All Status Effects Toxicology Sabnock: Strange Illness Temporary Roll Penalties Earned During Battle Effects of Tool Conversion Is completely used up upon a Single Use. Blessing Trait Panacea Curse Counterpart Breedgasm"
+  },
+  {
+   "r": "The Miracle Egg keeps Pregnant and Lactating (they are not removed).",
+   "d": "2026-11-24"
   }
  ],
  "cc3.camaraderie": [
@@ -16274,6 +16286,10 @@
   {
    "b": "Curses",
    "q": "Description There is a difference between confidence and arrogance. Understanding that difference is the key to your success. Activation Successful Resistance Roll. Effects Making a Successful Resistance Roll against the Effects of Any Trait or Status Effect Targeting them will render them Immune to it for the Reminder of the Battle. For Actions that do not use Rolls or have a Roll Strength, they must make a Roll that is Equal or Greater than 50. Blessing Trait Adaptive Immunity Curse Counterpart Lesser"
+  },
+  {
+   "r": "Lofty triggers whenever its owner is forced to make a Resistance Roll; the Roll of 50 applies to actions that force a Resistance Roll without stating the number to reach.",
+   "d": "2026-11-24"
   }
  ],
  "cc3.love": [
@@ -16442,6 +16458,10 @@
   {
    "b": "Base",
    "q": "2. Character A has Two Wearable Items Equipped; One is Underclothes that Covers both their Chest and Shoulders while the other is Outerwear that only Covers their Chest. The Outerwear CD for the Chest has been previously Reduced to Zero. This allows Opponents to Target the Underclothes for both Shoulders and Chest."
+  },
+  {
+   "r": "Armor does not block putting on a layer under it.",
+   "d": "2026-11-24"
   }
  ],
  "s3.milkDrink": [

@@ -27,13 +27,22 @@ function specialChance(st, n, src) {
   st.log.unshift({ title: "Status Effect", body: t, turn: st.cur.turn, t: Date.now() });
   return t;
 }
+// need: the number to reach; one the action doesn't state is 50 (user ruling 2026-11-24, Lofty)
 function resCheck(st, need, label) {
+  if (need == null) need = 50;
+  const pre = REG_N ? regFirst("resPre", st, need, label) : "";
+  if (pre) {
+    RES_LAST = { st, ok: true, bot: false };
+    st.log.unshift({ title: label + ": resisted", body: pre, turn: st.cur.turn, t: Date.now() });
+    return true;
+  }
   const sC = computeFor(st);
   const d = sC.dice.RES || 100,
     r = rnd(d);
   const t = fl(r * (sC.rolls.RES.factor || 1)) + (sC.rolls.RES.add | 0);
   const ok = t >= need;
   RES_LAST = { st, ok, bot: r <= fl(d * 0.2) };
+  if (REG_N) regFire("resDone", st, need, label, ok);
   st.log.unshift({
     title: label + ": Resistance " + t + " vs " + need,
     body: ok ? "resisted" : "failed",
