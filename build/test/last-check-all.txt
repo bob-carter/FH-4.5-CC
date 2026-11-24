@@ -1,14 +1,7 @@
-Full check: current v0.7.88.0 against HEAD (0608586)
-Goldens: 2433 / 2441 match; 8 differ: Body:Attack Order|H (entry action: state/log), Body:Attack Order|E (entry action: state/log), Magic:Weightless|H (entry action: state), Magic:Weightless|E (entry action: state), Magic:Slow|H (entry action: state), Magic:Slow|E (entry action: state), Magic:Invisibility|H (entry action: state), Magic:Invisibility|E (entry action: state)
+Full check: current v0.7.88.1 against HEAD (7ec2889)
+Goldens: 2439 / 2441 match; 2 differ: Body:Sweet Suffocation|H (three turns: state), Body:Sweet Suffocation|E (three turns: state)
 Interactions: 26 / 26 match
-Tables: 7 differences (471 entries)
-  ABIL Attack Order: differs
-  ABIL Squeeze: differs
-  FX_DEFS : key order differs
-  FX_DEFS Weightless: differs
-  FX_DEFS Invisibility: differs
-  FX_DEFS Slow: added
-  RX Portal Creation: differs
+Tables: identical (472 entries)
 Rules: 781 / 781 pass
 Files: 71 / 71 pass
-FAILED in 155 s
+FAILED in 154 s

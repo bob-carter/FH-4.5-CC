@@ -79,7 +79,6 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Silver Heart (Soul) | "Max Blessing Strength ÷ 5"; Sanitization table columns | Whose Max Blessing Strength (the highest Blessing they hold)? | The highest Strength among their Blessings; the table read as Minor 5 / 10 / 15 … Magnificent 25 / 50 / 75 (Single / AOE / Omni). |
 | Bodysack (Item) | "needs to make Simultaneous Successful Escape Rolls within the Same Turn. Upon being fully stuffed inside, this will increase to Four" | How many at half? | Two at half, four once stuffed in fully. |
 | Full Nelson / Mating Press (Physical) | "as long as they make at least One Successful Violate Roll per Turn" | When does it end? | When a whole turn of the held character passes with no Violate from the holder accepted. |
-| Sweet Suffocation (Body · claim check v5) | "the Opponent is forced to make a Non-Erotic Sensitivity Roll at the End of Their Every Turn" | Should the roll come at the end of the smothered Opponent's turn (as written), not the start? | Offered as a prompt at the start of their turn, with the penalty and the 3-turn Defeat counted there. |
 
 ## Settled (user rulings)
 
@@ -87,6 +86,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Ruling |
 |---|---|
+| Sweet Suffocation: Sensitivity Roll | The smothered Opponent makes the Non-Erotic Sensitivity Roll at the end of their turn, as written. Built in v0.7.88.1 (a `turnEnd` hook; `cc5.sweetSuff`). 2026-11-24. |
 | Time Shift: Immortal | An Immortal character is Immune to Time Shift (as built). 2026-11-24. |
 | Stop: Obedience Collar | The Obedience Collar isn't affected by Stop; only Iron Bell, Task and Command are refused (as built). 2026-11-24. |
 | Hold It In: Damage | The Damage doubled after the 3rd Delay is the Sexual Damage of the Sensitivity Roll that forced the Ejaculation, to the Main Body (Mana Loss doubled as before). Built in v0.7.86.1 (`cc3.holdItIn`). 2026-11-24. |

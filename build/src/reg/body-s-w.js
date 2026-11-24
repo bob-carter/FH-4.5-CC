@@ -539,7 +539,7 @@ REG("Supercharged: Nipples", {
 });
 REG("Sweet Suffocation", {
   order: 30,
-  // smothered: no Evasion (both), a Non-Erotic Sensitivity Roll every turn, −10 Offensive / Resistance per turn after the first, Defeated after 3 turns
+  // smothered: no Evasion (both), a Non-Erotic Sensitivity Roll at the end of every turn, −10 Offensive / Resistance per turn after the first, Defeated after 3 turns
   special: {
     roll: "GRA",
     part: "Head",
@@ -597,10 +597,15 @@ REG("Sweet Suffocation", {
         e.mods = { OFF: x, RES: x };
         notes.push("Sweet Suffocation: " + x + " Offensive / Resistance");
       }
+    },
+    // the Non-Erotic Sensitivity Roll comes at the End of their Every Turn while smothered (user ruling 2026-11-24)
+    turnEnd(st) {
+      const e = fxNamed(st, "Sweet Suffocation");
+      if (!e || e.freed || !(st.bound && st.bound.Head)) return;
       st.prompts.push({
         id: uid(),
         title: "Sweet Suffocation",
-        text: "Smothered: make a Non-Erotic Sensitivity Roll.",
+        text: "Smothered: make a Non-Erotic Sensitivity Roll (end of turn).",
         btns: [
           { label: "Roll Non-Erotic Sensitivity", fn: "sensNE", cls: "primary" },
           { label: "Done by hand", fn: "none" }

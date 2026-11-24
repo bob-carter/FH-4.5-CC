@@ -117,6 +117,7 @@
 //                  itemEPD      itemEPD             EPD, item                EPD
 //                  peApplied    peAdd (applier)     equipment row, initiated by   —
 //   Time           turnStart    moreTurnStart       notes                    —      (push to notes)
+//                  turnEnd      endTurn (before the turn advances)  notes    —      (push to notes)
 //                  battleStart  bcBattleStart       —                        text
 //                  battleEnd    moreBattleEnd       —                        —
 //                  rest         bcRest              "short" | "long"         text
@@ -253,6 +254,7 @@ const REG_HOOKS = [
   "itemEPD",
   "peApplied",
   "turnStart",
+  "turnEnd",
   "battleStart",
   "battleEnd",
   "rest",

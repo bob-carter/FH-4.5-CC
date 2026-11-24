@@ -674,6 +674,7 @@ function rest(f, label) {
 function endTurn() {
   const s = C.stats;
   const notes = [];
+  if (REG_N) regFire("turnEnd", ST, notes); // the end of their turn, before it advances (Sweet Suffocation)
   {
     const k = ST.cur.inBattle ? imbueRollKey() : null;
     if (k) {

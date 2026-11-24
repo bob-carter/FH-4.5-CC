@@ -147,15 +147,15 @@ At 40 entries a version, the 611 entries left after version 1 take about 16 more
   - Forced Direct: a failure didn't raise the Willing chance (`s5.forcedDirect`). A Willing Ejaculation now resets the bonus too.
   - Holy Virgin Hope: the bonus only ended on a Long Rest. It now ends on any Rest or a lost Virginity (`s5.virginHopeHoly`).
   - Passed: Vassago (Truth Seeker), Profane Soul Suppression, Teensy Nub, Holy's Sacratus, Counter Barrier, Slow Breathing, Triggered's Forced Activation.
-- **Ruling question** (RULES-FOR-CLARIFICATION.md, Open): Sweet Suffocation's Sensitivity Roll timing.
+- **Ruling question:** Sweet Suffocation's Sensitivity Roll comes at the end of the turn (answered 2026-11-24, built in v0.7.88.1).
 - **Not tested:** Supercharged's "wearing anything over it" roll; three "Requires" lines (Disarming Smile, Empty Cup, Kegel Expert) that have no unique anchor in their sections.
 
 ## Version 6 (v0.7.89.0): start here
 
 Handoff written 2026-11-24 at the end of version 5. The working folder is `C:\Users\justi\Documents\FH-4.5-CC v0.5.4`; stay on the current branch.
 
-### First: the open ruling
-If the user has answered the Sweet Suffocation question (RULES-FOR-CLARIFICATION.md, Open, "claim check v5"), build it, extend `cc5.sweetSuff`, and move it to Settled.
+### Ruling
+Sweet Suffocation was answered on 2026-11-24 and built in v0.7.88.1: the roll comes at the end of the smothered Opponent's turn, through a new REG slot `turnEnd`, fired by `endTurn` before the turn advances.
 
 ### The 40 entries for version 6
 The next 40 not-done rows of `build/test/entry-queue.json` (tier 4): Static Burst, Reroute, Portal Slice, Leave Luck To The Heavens, Spaghettification, Levitation, Flight, Advanced Puppetry, Shadowless, Darkness Dive, Marked, Unseen Danger, Don’t Feel A Thing, Shockwave, Red Strings, Empower, Depower, Auto-Revive, Ego Swap, Astral Projection, Soul Absorption, Emergency Fix, Creampuff, Moovement, Nurse, Ball Handle Flogger, Reckless Desire, Silver Heart, Tarnished Heart, Tri Elemental Mastery, Arc-en-Ciel, Yin Yang Mastery, True Elemental Mastery, Power Bomb, Dense Mix, Incorporeal, Shift Phase, Phantom Armor, Separate, Reinforced Protection.
