@@ -149,6 +149,7 @@ const ACT = {
   },
   startBattle() {
     ST.cur.inBattle = true;
+    delete ST.cur.repaired; // the rest is over: no Repair until the next one
     GRA_N.delete(TAB_ID(ST));
     MOVE_LOG = MOVE_LOG.filter(m => m.who !== TAB_ID(ST));
     ["sexHit", "hit1000", "orgBattle", "forcedPP"].forEach(k => delete ST.cur[k]);

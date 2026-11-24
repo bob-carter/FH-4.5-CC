@@ -934,7 +934,20 @@ REG("Elemental Break", {
   rules: { elemBreak: 1 }
 });
 REG("Embiggen", {
-  spell: (t, tier) => sizeShift(t, tier, 1)
+  order: 30,
+  spell: (t, tier) => {
+    const r = sizeShift(t, tier, 1);
+    if (fxNamed(t, "Embiggen")) t.cur.bigMM = 1;
+    return r;
+  },
+  // once Embiggen is over they lose Any Excess Mana (the HP above the Max is already capped)
+  always: {
+    sync(st) {
+      if (!st.cur.bigMM || fxNamed(st, "Embiggen")) return;
+      delete st.cur.bigMM;
+      st.cur.mm = Math.min(st.cur.mm | 0, compute(st).stats.MM); // compute: computeFor would give the cached sheet from before
+    }
+  }
 });
 REG("Emergency Fix", {
   ability: {

@@ -203,14 +203,16 @@ REG("Attack Order", {
       const same = !i || i.r !== "";
       const withAO = L.some(t => hasName(t, "Attack Order"));
       const b = attackOrderBonus(L.length, same, withAO, part);
+      // Codependency: an Attack Order from someone else gives them Double Bonuses
+      const aoX = t => grantX(ST, t) * (t !== ST && hasName(t, "Codependency") ? 2 : 1);
       L.forEach(t =>
         addEffect(t, {
           name: "Attack Order",
           src: tabName(ST),
           unique: 1,
-          mods: { OFF: b * grantX(ST, t) },
+          mods: { OFF: b * aoX(t) },
           turns: 1,
-          note: "Coordinated: +" + b * grantX(ST, t) + " to their next Offensive Roll"
+          note: "Coordinated: +" + b * aoX(t) + " to their next Offensive Roll"
         })
       );
       return (
@@ -1062,6 +1064,7 @@ REG("Dangerous Claws", {
   order: 30,
   physStatus(st, o, L, key) {
     if (key !== "ATT" && key !== "GRA") return;
+    if (st.roll.weapon) return; // Unequipped Physical Attacks only
     const lab = (tierOf(BYKEY[o.key], o, 1) || [""])[0] || "",
       p = usingPart(st);
     const ok = (/Arm/.test(p) && !/^Feet/.test(lab)) || (/Leg/.test(p) && /^(Feet|Both)/.test(lab));

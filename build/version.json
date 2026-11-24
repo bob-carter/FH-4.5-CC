@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.95.0",
+  "version": "0.7.96.0",
   "changelog": [
+    {
+      "v": "0.7.96.0",
+      "date": "2026-11-24",
+      "notes": [
+        "Claim check v13: 40 entries tested: Dangerous Claws only give Bleed and Severed to Unequipped Physical Attacks; Modification Tentacle's chart end (Balls at Colossal Stones) recorded as a gap",
+        "Claim check v13 bulk: Style Is Substance's Flavor of the Moment table (the 16 trends)",
+        "Claim check v13 sample fixes: Repair with Blacksmith, Handyman or Tinker only during a Short or Long Rest; Codependency doubles the bonus of an Attack Order from someone else; Embiggen ending takes away the Mana above the Max"
+      ]
+    },
     {
       "v": "0.7.95.0",
       "date": "2026-11-24",

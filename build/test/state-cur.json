@@ -1,6 +1,11 @@
 {
  "//": "Fields of a character's cur state (refactor plan B2). Read by build/test/state.js; edit lifetime and note by hand, --init refreshes the cleared lists.",
  "fields": {
+  "bigMM": {
+   "lifetime": "saved",
+   "note": "Embiggen is on: when it ends, Mana above the Max is lost",
+   "cleared": []
+  },
   "_apb": {
    "lifetime": "scratch",
    "cleared": [
@@ -868,7 +873,8 @@
    "lifetime": "rest",
    "cleared": [
     "longRest",
-    "shortRest"
+    "shortRest",
+    "startBattle"
    ]
   },
   "reuse": {

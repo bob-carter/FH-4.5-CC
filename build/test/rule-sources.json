@@ -21921,5 +21921,319 @@
    "b": "Body",
    "q": "The way a Special Gemstone can be Damaged depends on its Form. Its Mana, MR, and Damage Bonus will be Reduced to Zero if its OD has been completely Depleted."
   }
+ ],
+ "cc13.begging": [
+  {
+   "b": "Body",
+   "q": "Her special spot constantly aches and compels her to touch it."
+  }
+ ],
+ "cc13.numbed": [
+  {
+   "b": "Body",
+   "q": "She really needs to rub it down if she wants to get off."
+  }
+ ],
+ "cc13.blankClit": [
+  {
+   "b": "Body",
+   "q": "Their body doesn’t define who they are. Both Bonuses and Penalties gained from Any Main Clit will not be applied to them."
+  }
+ ],
+ "cc13.femSymbol": [
+  {
+   "b": "Body",
+   "q": "Her beautiful Clit has become more than a receptor for Mana. It can allow her to transform Pleasure into Power. PP can be converted into Any Roll or Damage Bonus of Choice for 2 AP. These Bonuses last until the end of Battle."
+  }
+ ],
+ "cc13.squat": [
+  {
+   "b": "Body",
+   "q": "Regular exercise is good for the Ass."
+  }
+ ],
+ "cc13.blankAss": [
+  {
+   "b": "Body",
+   "q": "Their body doesn’t define who they are. Both Bonuses and Penalties gained from Any Main Ass will not be applied to them."
+  }
+ ],
+ "cc13.analAddict": [
+  {
+   "b": "Body",
+   "q": "Butt Slut. All Ass PP gained is Doubled."
+  }
+ ],
+ "cc13.blankWomb": [
+  {
+   "b": "Body",
+   "q": "Their body doesn’t define who they are. Both Bonuses and Penalties gained from Any Main Womb will not be applied to them."
+  }
+ ],
+ "cc13.notSize": [
+  {
+   "b": "Body",
+   "q": "It’s the way you use it."
+  }
+ ],
+ "cc13.blankCock": [
+  {
+   "b": "Body",
+   "q": "Their body doesn’t define who they are. Both Bonuses and Penalties gained from Any Main Cock will not be applied to them."
+  }
+ ],
+ "cc13.dualSet": [
+  {
+   "b": "Body",
+   "q": "The Character has both a Pussy and a Cock. Although they lack any Balls, they can still select Balls Secondary Characteristics. They will, however, be limited to only being able to select Two Balls Secondary Characteristics."
+  }
+ ],
+ "cc13.rockHard": [
+  {
+   "b": "Body",
+   "q": "They're already rock hard and ready to go. Automatically gain +1000 PP at the beginning of Battle."
+  }
+ ],
+ "cc13.cocky": [
+  {
+   "b": "Body",
+   "q": "Easy to Please. All Cock PP gained is Doubled."
+  }
+ ],
+ "cc13.mascSymbol": [
+  {
+   "b": "Body",
+   "q": "Their powerful Cock has become more than a receptor for Mana. It can allow them to transform Pleasure into Power. PP can be converted into Any Roll or Damage Bonus of Choice for 2 AP. These Bonuses last until the end of Battle."
+  }
+ ],
+ "cc13.blankBalls": [
+  {
+   "b": "Body",
+   "q": "Their body doesn’t define who they are. Both Bonuses and Penalties gained from Any Main Balls will not be applied to them."
+  }
+ ],
+ "cc13.thickLoad": [
+  {
+   "b": "Body",
+   "q": "Increases Refractory Period by 1 Turn."
+  }
+ ],
+ "cc13.invigCum": [
+  {
+   "b": "Body",
+   "q": "Strangely refreshing. Their Semen has the special property of Restoring HP and Mana. The Amount Restored depends on whether they had a Forced or Willing Ejaculation and the Level or Category of the Character."
+  }
+ ],
+ "cc13.claws": [
+  {
+   "b": "Body",
+   "q": "A set of Claws capable of slicing and dicing. All Unequipped Physical Attacks are capable of inflicting Bleed and Severed. The Character can possess Claws for their Hands, Feet, or Both. Different Claws have different Additional Effects."
+  }
+ ],
+ "cc13.stretch": [
+  {
+   "b": "Body",
+   "q": "Their unique physiology allows them to stretch their Body in ways that would be impossible without a trip to the hospital."
+  }
+ ],
+ "cc13.stalker": [
+  {
+   "b": "Body",
+   "q": "A sneaky Tentacle that slowly creeps up to their prey unnoticed to ensnare them with a Grapple Roll. The First Roll must be Grapple and the Tentacle cannot be Targeted until they decide to strike. Opponents will be forced to Roll with a 10 Sided Dice for Evasion against the Grapple regardless of their Dice Size."
+  }
+ ],
+ "cc13.spindly": [
+  {
+   "b": "Body",
+   "q": "Terrifyingly long Tentacle. They can Target Both Near and Far Opponents with ease. Far Opponents who have at least One Limb Bound can be forcibly pulled to Near for 1 AP. Unfortunately, their long length makes them easier to Target, giving them -15 Evasion."
+  }
+ ],
+ "cc13.eggs": [
+  {
+   "b": "Body",
+   "q": "Each Egg will give -1 Roll Penalty. The Max is -5, but the effect is Cumulative and will cap at a Maximum of - 50."
+  }
+ ],
+ "cc13.prodigious": [
+  {
+   "b": "Soul",
+   "q": "Overwhelming arcane power flows through their veins. All Damage done by Spells are Doubled and their skill with Manakinesis is Increased. Although this makes their Spells incredibly potent, having such a concentrated amount of power raging inside them has made their body very responsive to sexual stimulation, Doubling All PP Earned."
+  }
+ ],
+ "cc13.extraOrd": [
+  {
+   "b": "Soul",
+   "q": "Incompatible with Mundane."
+  }
+ ],
+ "cc13.draconic": [
+  {
+   "b": "Soul",
+   "q": "Their Soul possesses the qualities of a Dragon. While Dragons come in many different shapes and sizes, all possess the ability of Breath. This Special Attack has a number of unique properties that distinguish it from typical Spell and Physical Attacks."
+  }
+ ],
+ "cc13.demonic": [
+  {
+   "b": "Soul",
+   "q": "The Character is a Damned being with a strong affinity for Certain Traits. These Traits are the following:"
+  }
+ ],
+ "cc13.reckless": [
+  {
+   "b": "Soul",
+   "q": "Their more aggressive nature has them greatly prioritize Offense over Defense. All Offensive Rolls and Damage are Doubled. This comes at the expense of Halving (Rounded Down) All Barrier (Mana & Chastity), Shield, Escape, Struggle, and Resistance Rolls."
+  }
+ ],
+ "cc13.special": [
+  {
+   "b": "Soul",
+   "q": "The Character is naturally talented, rising above their peers with little effort."
+  }
+ ],
+ "cc13.polemo": [
+  {
+   "b": "Soul",
+   "q": "The Character can manipulate miraculous forces to strike down Opponents with Combat Spells. What form these Combat Spells take is dependent on both the disposition and personality of the Caster who called forth such ruinous magic. Regardless of their form, all Combat Spells are capable of inflicting Spell Damage on Opponents with an Attack Roll."
+  }
+ ],
+ "cc13.chosen": [
+  {
+   "b": "Soul",
+   "q": "Make a choice. By devoting oneself to either Physical or Magic, the Character will earn +1 AP for their Chosen Discipline in exchange for Permanently Crippling the use of the other. Choosing Physical will Disable their ability to use Any Spells. Choosing Magic will Disable their ability to use Physical Attacks."
+  }
+ ],
+ "cc13.apothecary": [
+  {
+   "b": "Soul",
+   "q": "Tonics. Potions. Poisons. Concoctions. The Character can whip up all matter of chemical cocktails for any situation. Their crafted solutions are carried in small Vials, a Unique Item with a Feathery Weight and 1 OD."
+  }
+ ],
+ "cc13.shinobi": [
+  {
+   "b": "Soul",
+   "q": "The Character has mastered the use of Specialized Equipment to help shift the tide of battle in their favor. All are considered Unique Items and are Feathery in Weight. Their portable, discreet design allows them to be used without the need to be Equipped and prevents them from being Targeted while on their person. There are Three Main Types; Traps, Disruption, and Distraction."
+  }
+ ],
+ "cc13.hardWorker": [
+  {
+   "b": "Soul",
+   "q": "The Character is naturally less talented and skilled than their peers."
+  }
+ ],
+ "cc13.masterOne": [
+  {
+   "b": "Soul",
+   "q": "This Character has extensively trained themselves to use a perfected form of One Offensive, Evasion, Barrier (Mana & Chastity), Shield, or Resistance Roll at the expense of the Remaining Rolls. The Chosen Roll will always have a Static Strength of 100 unless Disabled. All the Remaining Rolls will, however, be Halved (Rounded Down) in exchange."
+  }
+ ],
+ "cc13.whirlwind": [
+  {
+   "b": "Physical",
+   "q": "Physical Attacks can function as an AOE and can be used to Target Multiple Opponents within a Group or All Body Parts on a Single Opponent."
+  }
+ ],
+ "cc13.focused": [
+  {
+   "b": "Physical",
+   "q": "Pour everything into a Single Action. All AP is Spent to amplify One Offensive Roll or Neutral Action, giving it a Bonus to its Roll and Damage. The Roll Bonus is also added to Any Sensitivity Roll triggered by them."
+  }
+ ],
+ "cc13.shove": [
+  {
+   "b": "Physical",
+   "q": "Allows a Character to forcibly change the Position of Any Character Near them to Far as long as their BPD is Equal or Greater than the Character they are Shoving."
+  }
+ ],
+ "cc13.lnw": [
+  {
+   "b": "Physical",
+   "q": "Invisibility and Stealth can be retained if the Targeted Opponent has their Main Body HP depleted to Zero in One Action."
+  }
+ ],
+ "cc13.sticky": [
+  {
+   "b": "Physical",
+   "q": "Lighten the pockets of everyone you meet. A Grapple Roll can be used to Target One Unequipped Item and liberate it from its owner. Stolen Items can be Automatically Equipped."
+  }
+ ],
+ "bulk.flavor16": [
+  {
+   "b": "Soul",
+   "q": "2 | Skimpy"
+  },
+  {
+   "b": "Soul",
+   "q": "3 | Comfy"
+  },
+  {
+   "b": "Soul",
+   "q": "4 | Form Fitting"
+  },
+  {
+   "b": "Soul",
+   "q": "5 | Classy"
+  },
+  {
+   "b": "Soul",
+   "q": "6 | Plain"
+  },
+  {
+   "b": "Soul",
+   "q": "7 | Cute"
+  },
+  {
+   "b": "Soul",
+   "q": "8 | Well-Worn"
+  },
+  {
+   "b": "Soul",
+   "q": "9 | Fortified"
+  },
+  {
+   "b": "Soul",
+   "q": "10 | Super"
+  },
+  {
+   "b": "Soul",
+   "q": "11 | Sexy"
+  },
+  {
+   "b": "Soul",
+   "q": "12 | Ugly"
+  },
+  {
+   "b": "Soul",
+   "q": "13 | Cool"
+  },
+  {
+   "b": "Soul",
+   "q": "14 | Passé"
+  },
+  {
+   "b": "Soul",
+   "q": "15 | Slutty"
+  },
+  {
+   "b": "Soul",
+   "q": "16 | Conservative"
+  }
+ ],
+ "s13.repairRest": [
+  {
+   "b": "Base",
+   "q": "This can only be done during a Successful Short Rest or Long Rest."
+  }
+ ],
+ "s13.codepAO": [
+  {
+   "b": "Body",
+   "q": "Attack Order | Double Bonuses."
+  }
+ ],
+ "s13.embiggenMM": [
+  {
+   "b": "Magic",
+   "q": "Raising HP and MM does not Recover Any HP or Mana. Once the Effects of Embiggen are finished, they will lose Any Excess HP or Mana when their HP and Mana returns to normal."
+  }
  ]
 }

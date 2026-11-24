@@ -345,7 +345,8 @@ const numIn = (ph, def) =>
 const ABIL = {
   "Repair": {
     name: "Repair item (rest)",
-    ok: () => (inBattle() ? "Only during a rest (outside battle)" : ""),
+    // only during a Short or Long Rest: a rest sets cur.repaired, the next battle clears it
+    ok: () => (inBattle() || !ST.cur.repaired ? "Only during a Short or Long Rest" : ""),
     ui: () => {
       const L = repairable();
       return L.length

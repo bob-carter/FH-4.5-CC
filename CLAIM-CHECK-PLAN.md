@@ -314,26 +314,38 @@ Small gaps found while checking are built in the version that finds them, or the
 - **Full check:** interactions 26 / 26, tables identical, rules 1060 / 1060, files 71 / 71. Goldens 2439 / 2441: the two Lipstick Marking scenarios, whose only change is the new `rmAP` field. Both re-recorded in one job.
 - **Left untested, as built:** Sensational Dancer's "rhythm broken" line (already a gap), Focused Release's Sensitivity bonus under Dedicated Warrior (it adds 5 per AP, not 10), Pressure Tank's "Weight: Varies" (it has the same 0-Weight problem the Milk Rifle had).
 
-## Version 13 (v0.7.96.0): start here
+## Version 13 (v0.7.96.0)
 
-Handoff written 2026-11-24 during the session for versions 12 and 13. The working folder is `C:UsersjustiDocumentsFH-4.5-CC v0.5.4`; stay on the current branch.
+- **Entries (40):** Begging For Attention to Sticky Fingers (tier 5). Checks `cc13.*` (39; the "Colossal Stones" line has none, it is a gap). Maps `tools/quote-map-v13*.json`. Fixed:
+  - **Dangerous Claws:** Bleed and Severed were offered with a Weapon too. Only Unequipped Physical Attacks get them now (`physStatus` skips a `roll.weapon`).
+- **Partial table: one row added:** **Modification Tentacle**: the queue's "Colossal Stones" line (Body 5498, "Incapable of Ejaculation or making Violate Rolls") is the end of the Modification Tentacle chart under Tentacle Abomination. The chart's tier drops are by hand, so this isn't built. Recorded as a gap.
+- **Bulk slice:** the Flavor of the Moment table (Style Is Substance's 16 trends, each a Clothing Style), `bulk.flavor16`: right.
+- **Sample:** seed 13381, 10 claims, 3 failed, all fixed:
+  - Items are repaired "only during a Successful Short Rest or Long Rest": the Repair ability (Blacksmith, Handyman, Tinker) worked any time outside battle. Now a rest opens it (`cur.repaired`) and the next battle closes it (`s13.repairRest`).
+  - Codependency's "Attack Order | Double Bonuses": an Attack Order from someone else wasn't doubled (only Codependency as the giver doubled). Fixed in Attack Order's record (`s13.codepAO`).
+  - Embiggen: "they will lose Any Excess HP or Mana": the Mana above the Max was kept. A new `cur.bigMM` marks it; an `always.sync` caps the Mana once Embiggen is gone (`s13.embiggenMM`).
+  - Passed: Hardening Glue destroyed on a successful Escape, the Pacification Equipment intro, Codependency's doubled grants, a shattered Mana Barrier, Breath's Elemental imbues, Swagger, Lesser Key's demon row.
+- **Ruling questions:** none.
+- **Full check:** interactions 26 / 26, rules 1103 / 1103, files 71 / 71. Tables: 4 differences, all the Repair ability's new rest condition (Repair, Blacksmith, Handyman, Tinker). Goldens 2439 / 2441: the two Embiggen scenarios (the new `bigMM` field, and in one the Mana capped once Embiggen ends). Both re-recorded in one job.
+- **Left untested, as built:** Apothecary's Vials (a tracker: their 1 OD has no effect), Shinobi No Jutsu's "can't be Targeted while on their person", Focused Release's Sensitivity bonus under Dedicated Warrior, Femininity / Masculinity Symbol's 20 PP rate (from the table, not quoted).
 
-### Progress (handoff notes, kept current while working)
-- v12 is committed. The v13 test block is drafted in `build/test/tools/v13-block.js` (not yet inserted or run). Insert it before `// ---- claim check v12 sample` in `rules.js`.
-- Findings so far for v13: the queue's "Colossal Stones" line (Body 5498, "Incapable of Ejaculation or making Violate Rolls") is not the Colossal Stones entry: it is a line of the Modification Tentacle chart under Tentacle Abomination, and the chart's tier drops are by hand. Dangerous Claws gives Bleed and Severed even with a Weapon ("Unequipped" isn't checked). Apothecary's Vials are a tracker (their 1 OD has no effect).
+## Version 14 (v0.7.97.0): start here
 
-### The 40 entries for version 13
-The next 40 not-done rows of `build/test/entry-queue.json`: Begging For Attention, Numbed Nub, Blank Slate: Clit, Femininity Symbol, Squat Workout, Blank Slate: Ass, Lust Drunk: Anal Addiction, Blank Slate: Womb, It’s Not The Size That Matters, Blank Slate: Cock, Dual Set, Primal Desire: Rock Hard, Lust Drunk: Cocky, Masculinity Symbol, Colossal Stones, Blank Slate: Balls, Extra Thick Load, Invigorating Cum, Dangerous Claws, Extreme Stretchiness, Stalker Tentacle, Spindly Tentacle, Egg Laying Tentacle, Prodigious Spellslinger, Extra Extraordinary, Draconic Spirit, Demonic, Reckless Drive, Special, Polemokinesis, Chosen Discipline, Apothecary, Shinobi No Jutsu, Hard Worker, Master of One, Whirlwind Dance, Focused Release, Shove!, Leave No Witnesses, Sticky Fingers.
-- Checks `cc13.*`, sample `s13.*` (seed 13381), inserted before `// ---- claim check v12 sample`. Version 14 (v0.7.97.0) then starts a new session: `cc14.*`, `s14.*`, seed 14491.
+Handoff written 2026-11-24 at the end of version 13. Start a new session (fresh context, same folder, no worktree) for versions 14 and 15. The working folder is `C:UsersjustiDocumentsFH-4.5-CC v0.5.4`; stay on the current branch.
 
-### How versions 2 to 12 were run (do the same)
+### The 40 entries for version 14
+The next 40 not-done rows of `build/test/entry-queue.json` (131 left after version 13): Reverse Pickpocketing, Shake It Off, Shield Mastery, Swagger, Striking Pose, Centerpiece, Outshine, Flourish, Showboasting, My Turn Loser, Sick Maneuvering, How Dare You, Takedown Flip, Work Up, Combat Pragmatist, Right To Bear Legs, Polymorphic, Companion, Gourmet Chef, Demolition Delight, Mobile Pharmacy, Trick Shot, Proper Cleaning, Alert, Weapon User, Explosive Crash, Compression Wrap, Rolled Gauze, Saline Solution Spray, Chlorhexidine Solution Spray, Special Ammo, Mask, Eyewear, Hat, Tie, Cape, Gloves, Fake Nails, Fragrant Mixture, Banner.
+- Checks `cc14.*`, sample `s14.*` (seed 14491), inserted before `// ---- claim check v13 sample`. Version 15 (v0.7.98.0) follows the same way: `cc15.*`, `s15.*`, seed 15501, inserted before `// ---- claim check v14 sample`.
+- Write the test block in a scratch file first (`build/test/tools/v14-block.js`, never committed) and re-insert from it; keep a "Progress" list here as you go, so another session can take over.
+
+### How versions 2 to 13 were run (do the same)
 1. **Dump the claims and code.** For the 40 names, write each entry's claims (`require("./claims.js").check().all`, filtered by `sec`) and its `REG(...)` block to a scratch file, and read them against `build/raw/gdoc/rulebook.txt`.
 2. **One test per entry,** in a block `// ---- claim check v3` in `build/test/rules.js`, ids `cc3.<name>`. Insert it before `// ---- Base Mechanics batch 2`. Use the helpers from the cc2 block (`pair`, `cast`, `it2`, `IT`, `wpn`, `h.give`, `h.roll`, `h.accept`, `h.go`, `compute(A).rolls.X.add`, `compute(A).dice`).
 3. **Every new check needs a rulebook quote** in `build/test/rule-sources.json` (`{b, q}`, where b is Base, Body, Soul, Physical, Magic, Items or Curses; quotes support " … "). Otherwise the build stops ("checks without a source"). Version 2 generated the quotes from each entry's claim text and validated them with `require("./rule-sources.js").find(b, q)`. Add the quotes as new keys before the file's closing brace; don't re-stringify the whole file.
 4. **Fast loop:** `node build/build.js`, then `MAX=1 node build/test/tools/pw.js runner rulesCheck` (about 10 s), then read the failures from `build/test/last-rules.json` (an array of `{id, expect, got, pass}`). Tell test mistakes apart from real bugs by reading the code. For one-off probes, use `node build/test/tools/pw.js sheet <script.js>`: the script body runs in the sheet and returns a string.
 5. **Fixes** go in `build/src/reg/` (or the shared file the rule lives in). Patch with Node scripts or Edit, never Python. Use a new `spellOk` on a Spell's record when it should refuse with nothing spent.
 6. **Bulk slice:** one cheap whole-table check, added as `bulk.<name>`.
-7. **Sample:** first copy `build/test/sample-built.json` to the scratchpad. Run `node build/test/tools/sample-built.js 10 <new seed>` (v2 used 2411, v3 3307, v4 4421, v5 5527, v6 6619, v7 7723, v8 8831, v9 9941, v10 10051, v11 11161, v12 12271), copy the result out, then put the original back. Test the 10 non-spare claims, and add an `s12.*` check for each failure you fix (insert it before `// ---- claim check v11 sample`).
+7. **Sample:** first copy `build/test/sample-built.json` to the scratchpad. Run `node build/test/tools/sample-built.js 10 <new seed>` (v2 used 2411, v3 3307, v4 4421, v5 5527, v6 6619, v7 7723, v8 8831, v9 9941, v10 10051, v11 11161, v12 12271, v13 13381), copy the result out, then put the original back. Test the 10 non-spare claims, and add an `s12.*` check for each failure you fix (insert it before `// ---- claim check v11 sample`).
 8. **Mark the 40 done** in `entry-queue.json` (`done: "0.7.95.0"`).
 9. **Bump** `build/version.json` by hand (`"version"` and a new changelog entry `"v": "0.7.86.0"`), then build.
 10. **One full check:** `npm run check` from the project root (about 3 min, run it in the background). If a new `cur` field makes every golden differ (in v2, `atkTurn` did), switch that line off, rebuild and re-check to see the real differences. Trace them with `git show HEAD:"Fallen Heroine 4.5 Simulator.html" > build/test/baseline.html`, then `INSPECT="<id>" node build/test/tools/pw.js runner inspect`, then `git checkout -- build/test/baseline.html`. Then switch the line back on.
@@ -422,3 +434,7 @@ It prints nothing when each check covers exactly its claims. A "Requires …" li
 - A `send` hook's `info` carries the roll type as `key` (`rollInfoType`), not `type`.
 - A Blindfold is Pacification Equipment: it is worn through `peApplied`, not `items`.
 - To build with new checks, their `rule-sources.json` keys must already hold quotes: write the map and run quote-gen first, then build.
+
+### Version 13 lessons
+- `computeFor(st)` inside a hook still returns the cached sheet when `st` is `ST`: a cap read in a `sync` (Embiggen's Mana) needs `compute(st)`.
+- A queued section name can be a row inside another entry's chart ("Colossal Stones" in the Modification Tentacle chart): read the text around the line before testing.

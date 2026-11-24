@@ -1839,6 +1839,11 @@
    "Adoptive Muscle Memory",
    "Copying another character's Physical Trait for 1 AP (only Traits whose prerequisites they meet), one copy at a time (two with Dedicated Warrior).",
    "Only Traits that have been used at least Once."
+  ],
+  [
+   "Modification Tentacle",
+   "The permanent change for each targeted body part (Sensitivity, Struggle, Escape or Evasion), doubled for a Singular Type.",
+   "Every second change on one body part dropping its Characteristic a tier (by hand), and with it the chart's end: Balls dropped to Colossal Stones can no longer Ejaculate or make Violate Rolls."
   ]
  ],
  "boosts": [
