@@ -329,14 +329,40 @@ Small gaps found while checking are built in the version that finds them, or the
 - **Full check:** interactions 26 / 26, rules 1103 / 1103, files 71 / 71. Tables: 4 differences, all the Repair ability's new rest condition (Repair, Blacksmith, Handyman, Tinker). Goldens 2439 / 2441: the two Embiggen scenarios (the new `bigMM` field, and in one the Mana capped once Embiggen ends). Both re-recorded in one job.
 - **Left untested, as built:** Apothecary's Vials (a tracker: their 1 OD has no effect), Shinobi No Jutsu's "can't be Targeted while on their person", Focused Release's Sensitivity bonus under Dedicated Warrior, Femininity / Masculinity Symbol's 20 PP rate (from the table, not quoted).
 
-## Version 14 (v0.7.97.0): start here
+## Version 14 (v0.7.97.0)
 
-Handoff written 2026-11-24 at the end of version 13. Start a new session (fresh context, same folder, no worktree) for versions 14 and 15. The working folder is `C:UsersjustiDocumentsFH-4.5-CC v0.5.4`; stay on the current branch.
+- **Entries (40):** Reverse Pickpocketing to Banner (tier 5). Checks `cc14.*` (37; Demolition Delight had nothing untested, Right To Bear Legs' and Special Ammo's lines are gaps). Maps `tools/quote-map-v14*.json`. Fixed:
+  - **Proper Cleaning:** Repair fully restored after any rest. Now only after a Long Rest (`cur.repaired._long`), and it also restores the Artificial Body: a Repair option "Artificial Body" puts the Cybernetic parts (every part with Metallic Frame) back to full HP (`artBodyLost`, reg/physical.js).
+  - **Gourmet Chef:** only a label on Brown Bagger. A Consumable now has a second Effect (`fx2`, `sign2`, `fxArg2`) when the eater has Gourmet Chef or it is ticked "Made by a Gourmet Chef" (`consTwo`, `consSecond`, reg/item-expendables.js).
+  - **Trick Shot:** offered on any Attack. Now only on an Attack that spends Ammo: a Ranged Weapon with Ammo Run's Ammo or loaded Special Ammo (`trickAmmo`). `dw.rulings` now gives its Trick Shot a ranged weapon and Ammo.
+  - **Mask, Eyewear, Hat, Cape:** "Only One … at a time" wasn't enforced (`equipBlock`s, as Scarf and Tie).
+  - **Gloves:** "Only One Glove per Arm" and "not with Lower Arm Armor" weren't enforced (an `equipBlock`).
+  - **Fake Nails:** "Cannot be Dropped, Taken, or Given" wasn't enforced. A new item flag `fixed` is read by `takeBlock` (take.js), and Sticky Fingers can't steal what `takeBlock` refuses.
+- **Partial table: one row added:** **Right To Bear Legs**: "Even Wearable Items can be Held" (held Items in the Legs work).
+- **Special Ammo:** its "choose the EPD, Era and Trait" line is now a gap, on the existing Special Ammo row (only the EPD is chosen).
+- **Bulk slice:** Special Ammo's Power table (Added Damage +2 … +32, Weight 0.25 … 4), `bulk.ammoPower`: right.
+- **Sample:** seed 14491, 10 claims, 3 failed:
+  - Rad Wheels' "+1 AP for Movement" (Roller Skates, Skateboard, Kick Scooter) was missing (fixed, `s14.radWheels`: while one is in use, their first change of Position each turn costs 1 AP less, `wheelMove`, `cur.wheelTurn`).
+  - Creampuff's "Can use Elemental Imbued Milk": nothing tracks Milk Imbued with the Suckled character's Elementals. Recorded as gaps (Suckle, Creampuff and White Armoury's lines) and a partial row: **Suckle**.
+  - Mouthful's "If willing, Wearable Items can be Held": recorded as a gap and a partial row: **Mouthful** (the same missing piece as Right To Bear Legs).
+  - Passed: the d50 Bottom Twenty Percent (1 ~ 10), Enchanted Jewelry's two ways to store Mana, Perverted Thoughts, Cybernetics' Coordination (−5 per extra Arm, +3 back per Cybernetic one), Dedicated Warrior's Dressed For The Occasion, Demonic's Pitiable, Info Seducer's double damage.
+- **Ruling questions (Open):** what holding a Wearable Item does (Right To Bear Legs, Mouthful); whose Consumables count for Gourmet Chef; the Artificial Body's "ID" for Proper Cleaning; how Rad Wheels' +1 AP for Movement is used. Assumed answers in RULES-FOR-CLARIFICATION.md.
+- **Full check:** goldens 2441 / 2441, interactions 26 / 26, rules 1142 / 1142, files 71 / 71. Tables: 4 differences, all the shared Repair ability (Repair, Blacksmith, Handyman, Tinker: Proper Cleaning's Long Rest and Artificial Body). No goldens to re-record.
+- **Left untested, as built:** Info Seducer's Demonic boost ("Double Damage and Rolls": the record gives the same ×2 and no roll bonus), Weapon User's "All Weapons can interrupt Penetration" (the generic interrupt, not weapon-specific), Fragrant Mixture's Nosey Snout and Ars Goetia lines (already gaps).
 
-### The 40 entries for version 14
-The next 40 not-done rows of `build/test/entry-queue.json` (131 left after version 13): Reverse Pickpocketing, Shake It Off, Shield Mastery, Swagger, Striking Pose, Centerpiece, Outshine, Flourish, Showboasting, My Turn Loser, Sick Maneuvering, How Dare You, Takedown Flip, Work Up, Combat Pragmatist, Right To Bear Legs, Polymorphic, Companion, Gourmet Chef, Demolition Delight, Mobile Pharmacy, Trick Shot, Proper Cleaning, Alert, Weapon User, Explosive Crash, Compression Wrap, Rolled Gauze, Saline Solution Spray, Chlorhexidine Solution Spray, Special Ammo, Mask, Eyewear, Hat, Tie, Cape, Gloves, Fake Nails, Fragrant Mixture, Banner.
-- Checks `cc14.*`, sample `s14.*` (seed 14491), inserted before `// ---- claim check v13 sample`. Version 15 (v0.7.98.0) follows the same way: `cc15.*`, `s15.*`, seed 15501, inserted before `// ---- claim check v14 sample`.
-- Write the test block in a scratch file first (`build/test/tools/v14-block.js`, never committed) and re-insert from it; keep a "Progress" list here as you go, so another session can take over.
+## Progress (versions 14 and 15, one session)
+
+- Version 14: done and committed (v0.7.97.0).
+- Version 15: started (the 40 entries below).
+
+## Version 15 (v0.7.98.0): start here
+
+Version 14 was done in the session started 2026-11-24 for versions 14 and 15; if that session stopped, pick up version 15 here (fresh context, same folder, no worktree, current branch).
+
+### The 40 entries for version 15
+The next 40 not-done rows of `build/test/entry-queue.json` (91 left after version 14): Professional Camera, Flashlight, Sewing Kit, Iron Bell, Photoacoustic Microphone, Magnetic Rise, Shock Collar Remote, Ring Gag, Strap-On Gag, Funnel Gag, Tentacle Gag, Wand Vibrator, Rabbit Vibrator, Payload Vibrator, Nipple Ring Vibrator, Clit Ring Vibrator, Anal Beads, Silicone Butt Plug, Crystal Butt Plug, Lube, Aphrodisiac Oil, Brainwash Oil, Zip Tie, Handcuffs, Animal Gear, Paddle, Cane, Balanced Flogger, Leather Bullwhip, Continence, Faith, Galvanize, Imperious, Poise, Seal, Self-Sufficiency, Tithe, Violence, Attraction, Breedgasm.
+- Checks `cc15.*`, sample `s15.*` (seed 15501), inserted before `// ---- claim check v14 sample`.
+- Write the test block in a scratch file first (`build/test/tools/v15-block.js`, never committed) and re-insert from it.
 
 ### How versions 2 to 13 were run (do the same)
 1. **Dump the claims and code.** For the 40 names, write each entry's claims (`require("./claims.js").check().all`, filtered by `sec`) and its `REG(...)` block to a scratch file, and read them against `build/raw/gdoc/rulebook.txt`.
@@ -438,3 +464,9 @@ It prints nothing when each check covers exactly its claims. A "Requires …" li
 ### Version 13 lessons
 - `computeFor(st)` inside a hook still returns the cached sheet when `st` is `ST`: a cap read in a `sync` (Embiggen's Mana) needs `compute(st)`.
 - A queued section name can be a row inside another entry's chart ("Colossal Stones" in the Modification Tentacle chart): read the text around the line before testing.
+
+### Version 14 lessons
+- A test effect with `sus: {by}` but no real link isn't ended by `fxEnd` (it goes through `sustainCancel` on the caster): give it `sus: {link: "test"}` without `by`.
+- A header line repeated word for word in the next entry (Rolled Gauze's is Compression Wrap's) can't be quoted alone: write its quote by hand, anchored on the previous entry's last line ("Wrap it tight to keep it stable … <header>").
+- Rules helpers that return the first truthy value (`smBot` returns `p.bot`) need `!!` in the expected array.
+- In Git Bash, GNU sed reads `` \` `` as the start of the buffer: don't use sed to unescape backticks in a patch script.

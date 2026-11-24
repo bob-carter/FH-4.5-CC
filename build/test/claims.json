@@ -5271,8 +5271,8 @@
    "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): A Ranged Weapon To Use"
   },
   "Items|Special Ammo|Sometimes normal projectiles are not enough for the job. Thankfully, your Character has a supply of ": {
-   "s": "built",
-   "where": "entry Special Ammo (its data / registry record)"
+   "s": "gap",
+   "why": "Only the Amount of EPD is chosen (the Power tiers); the Era and the Trait aren't (the Special Ammo row)"
   },
   "Items|Special Ammo|Each individual piece of Ammo is considered an Item. To use Ammo, it must be Equipped to a Ranged We": {
    "s": "built",
@@ -41786,8 +41786,8 @@
    "why": "Suckle: the Milk collected is a 50 MJ placeholder, not the Mana lost from the target's Nipple Sensitivity Roll (the partial table)"
   },
   "Magic|Suckle|Using Suckle on a Target in possession of Any Elemental will allow the Character to use Milk Imbued ": {
-   "s": "built",
-   "where": "entry Suckle (its data / registry record)"
+   "s": "gap",
+   "why": "Milk Imbued with the Elementals of the character it was Suckled from isn't tracked; Imbuing needs an Elemental of their own (the Suckle row)"
   },
   "Magic|Suckle|MJ collected is kept until used for a Lactokinesis Spell, the Battle ends, or their ability to Cast ": {
    "s": "built",
@@ -41802,8 +41802,8 @@
    "where": "entry Creampuff (its data / registry record)"
   },
   "Magic|Creampuff|Can use Elemental Imbued Milk to enhance Attacks.": {
-   "s": "built",
-   "where": "entry Creampuff (its data / registry record)"
+   "s": "gap",
+   "why": "Milk Imbued with the Elementals of the character it was Suckled from isn't tracked; Imbuing needs an Elemental of their own (the Suckle row)"
   },
   "Magic|Pasteurization|Active | Neutral Action | Immediate Spell | Single-Target | Tier: Major | Requires 100 MJ per Trait": {
    "s": "gap",
@@ -41866,8 +41866,8 @@
    "why": "White Armoury: remote control of its Items (Weapons at Far / Distant, Shields blocking for Far / Distant Allies, Motionless Casting) isn't built (the partial table)"
   },
   "Magic|MJ ÷ 2 = Damage or OD|Can use Elemental Imbued Milk to enhance Rolls.": {
-   "s": "built",
-   "where": "entry White Armoury (its data / registry record)"
+   "s": "gap",
+   "why": "Milk Imbued with the Elementals of the character it was Suckled from isn't tracked; Imbuing needs an Elemental of their own (the Suckle row)"
   },
   "Magic|Magic|- Elemental": {
    "s": "skip",
@@ -44594,8 +44594,8 @@
    "where": "Combo Craft: meta line (requirements and costs read from it)"
   },
   "Physical|Passive|Just a tad unsanitary. Held Items can be Equipped to and used with their Head. If willing, Wearable ": {
-   "s": "built",
-   "where": "entry Mouthful (its data / registry record)"
+   "s": "gap",
+   "why": "If willing, Wearable Items can be Held: the Mouth holds only Held Items (more.js heldLimbs); a Wearable Item held there isn't built (the Mouthful row)"
   },
   "Physical|Passive|- Sticks & Stones": {
    "s": "built",
@@ -44674,8 +44674,8 @@
    "where": "Right To Bear Legs: meta line (requirements and costs read from it)"
   },
   "Physical|Right To Bear Legs|Armed literally from head to toe. Held Items can be Equipped and used with their Legs. Even Wearable": {
-   "s": "built",
-   "where": "entry Right To Bear Legs (its data / registry record)"
+   "s": "gap",
+   "why": "Even Wearable Items can be Held: the sheet only holds Held Items in the Legs (more.js heldLimbs); a Wearable Item held in a Leg isn't built (the Right To Bear Legs row)"
   },
   "Physical|Active|A Character can repair Weapons, Shields, and Armor Pieces without using Mana with a little bit of ha": {
    "s": "built",

@@ -22235,5 +22235,259 @@
    "b": "Magic",
    "q": "Raising HP and MM does not Recover Any HP or Mana. Once the Effects of Embiggen are finished, they will lose Any Excess HP or Mana when their HP and Mana returns to normal."
   }
+ ],
+ "cc14.revPick": [
+  {
+   "b": "Physical",
+   "q": "Generous, aren’t we? Give a Near Opponent One Item."
+  }
+ ],
+ "cc14.shakeOff": [
+  {
+   "b": "Physical",
+   "q": "With grit and determination, they are capable of powering through and ignoring Any Status Effect."
+  }
+ ],
+ "cc14.shieldMastery": [
+  {
+   "b": "Physical",
+   "q": "Damage on Shields and Wall are Nullified if Opponent Rolls within the Bottom Twenty Percent of their Dice."
+  }
+ ],
+ "cc14.swagger": [
+  {
+   "b": "Physical",
+   "q": "Move with the grace of a blade of grass in the wind. All Evasion Rolls within the Top Twenty Percent of their Dice will Automatically Succeed."
+  }
+ ],
+ "cc14.pose": [
+  {
+   "b": "Physical",
+   "q": "What an impressive display! Each Pose made will Gain them +2 SP as long there is someone around to lay witness to their awesomeness. Otherwise, nothing will happen."
+  }
+ ],
+ "cc14.centerpiece": [
+  {
+   "b": "Physical",
+   "q": "Be the shining presence that inspires awe in those around you! All Near Allies will gain +4 SP whenever they make a Striking Pose."
+  }
+ ],
+ "cc14.outshine": [
+  {
+   "b": "Physical",
+   "q": "Your foes are nothing compared to your brilliance! All Near Opponents will lose -4 SP whenever they make a Striking Pose."
+  }
+ ],
+ "cc14.flourish": [
+  {
+   "b": "Physical",
+   "q": "Add a little more oomph to make your movements more captivating. Making a Striking Pose immediately after Any Offensive or Neutral Action will increase the SP gained from the Pose to +4."
+  }
+ ],
+ "cc14.showboast": [
+  {
+   "b": "Physical",
+   "q": "Now you’re just showing off. Making a Striking Pose will reduce the AP Cost of the Next Offensive or Neutral Action by -1 during their Current Turn. The AP Cost of an Action cannot go below 0."
+  }
+ ],
+ "cc14.myTurn": [
+  {
+   "b": "Physical",
+   "q": "Show up your Opponents and teach them how it’s really done. If the Character manages to avoid being inflicted by any harmful effects and taking Any Damage to Themselves or their Items, making a Striking Pose as their First Neutral Action will make their Next Action always Succeed unless the Target is Immune."
+  }
+ ],
+ "cc14.sickMan": [
+  {
+   "b": "Physical",
+   "q": "So Cool! Anytime they Gain SP, they may Spend 20 SP to gain +1 AP to use on their Current Turn."
+  }
+ ],
+ "cc14.howDare": [
+  {
+   "b": "Physical",
+   "q": "Shame anybody who makes unsolicited sexual advances towards you with a slap to the face. If the Character manages to Successfully Target the Head of an Opponent who Targeted them with a Lewd or Violate Action during that Same Turn, their stinging slap will Reduce the SP of their Opponent to Zero."
+  }
+ ],
+ "cc14.takedown": [
+  {
+   "b": "Physical",
+   "q": "Any Opponent they currently have Bound can be dramatically thrown onto the ground, inflicting Knock Down on them. This cannot be performed if the Evasion of the Opponent is Disabled or they are Immune to Knock Down"
+  }
+ ],
+ "cc14.workUp": [
+  {
+   "b": "Physical",
+   "q": "By thinking naughty thoughts, the Character can encourage the growing lust inside them, increasing their PP by 50. Can only be used in Battle."
+  }
+ ],
+ "cc14.pragmatist": [
+  {
+   "b": "Physical",
+   "q": "Anything can be used as a Weapon if you try hard enough. The Character can use Attack Rolls with Any Item to Damage Opponents. Their Extra Physical Damage is Determined by their Weight."
+  }
+ ],
+ "cc14.polymorphic": [
+  {
+   "b": "Physical",
+   "q": "Cannot be used simultaneously with Multipartite or Companion."
+  }
+ ],
+ "cc14.companion": [
+  {
+   "b": "Physical",
+   "q": "A Special Virus capable of opening a backdoor link that allows a Hacker to more easily cause mischief. For Every Turn the Companion Virus manages to stay inside its host, this will add a Cumulative +5 Bonus when Rolling Gremlin against the Infected Character. This Bonus is lost upon the Companion Virus being reduced to Zero HP and being erased."
+  }
+ ],
+ "cc14.gourmet": [
+  {
+   "b": "Physical",
+   "q": "Everything the Character makes is a delight to the taste buds. All Consumables created by them will have Two Effects."
+  }
+ ],
+ "cc14.mobilePharm": [
+  {
+   "b": "Physical",
+   "q": "Good prep saves lives. Every 20 Medical Supplies will Equal 1 Weight."
+  }
+ ],
+ "cc14.trickShot": [
+  {
+   "b": "Physical",
+   "q": "Hold on, did you miss on purpose? The Character can choose to make Any Attack that spends Ammo a Trick Shot, requiring the Opponent to Roll under their Attack Roll to Successfully defend against it."
+  }
+ ],
+ "cc14.properClean": [
+  {
+   "b": "Physical",
+   "q": "Keep everything in tip top shape. Blacksmith, Handyman, and Tinker can be used to Fully Restore the ID of their Items or Artificial Body (Metallic Frame / Cybernetics) whenever they have a Long Rest."
+  }
+ ],
+ "cc14.alert": [
+  {
+   "b": "Physical",
+   "q": "Never drop your guard. If the Danger Level during a Short Rest is Enemy Territory and anything higher than a 4 is Rolled, they can ignore the Consequence with a Struggle Roll. Challenging Rolls require a Roll Strength of 50 or Greater."
+  }
+ ],
+ "cc14.weaponUser": [
+  {
+   "b": "Items",
+   "q": "The Character has extensively trained themselves to wield Weapons in Battle. A Character can choose its Handedness, Effective Distance, Weight, Era, and Status Effect. All Weapons can interrupt Penetration."
+  }
+ ],
+ "cc14.explosive": [
+  {
+   "b": "Items",
+   "q": "Once used, they are permanently Destroyed."
+  }
+ ],
+ "cc14.compWrap": [
+  {
+   "b": "Items",
+   "q": "Wrap it tight to keep it stable. Temporarily Negates Broken. Compression Wrap becomes unusable on the Character’s Next Rest."
+  }
+ ],
+ "cc14.gauzeHead": [
+  {
+   "b": "Items",
+   "q": "Wrap it tight to keep it stable … Passive | Body Adornment | OD: 10/10 | Wearable | Cost: 2 AP"
+  }
+ ],
+ "cc14.saline": [
+  {
+   "b": "Items",
+   "q": "Tastes salty. Removes One Sustained Spell of choice on Target."
+  }
+ ],
+ "cc14.chlorhex": [
+  {
+   "b": "Items",
+   "q": "Amazing bacterial killer. Prevents and Removes Temporary Roll Penalties Earned During Battle for 3 Turns. Does not affect Roll Penalties from Curses."
+  }
+ ],
+ "cc14.maskMouth": [
+  {
+   "b": "Items",
+   "q": "Beast Tongue and Mouthful cannot be used while Mask is Equipped."
+  }
+ ],
+ "cc14.eyewear": [
+  {
+   "b": "Items",
+   "q": "Even if worn out of necessity, that doesn’t mean you have to look like a nerd. Different Eyewear Types have different Effects. Eyewear must be Equipped to their Head to gain their Effects. Only One Eyewear can be Equipped to the Head at one time."
+  }
+ ],
+ "cc14.hat": [
+  {
+   "b": "Items",
+   "q": "Only One Hat can be Equipped to the Head at one time."
+  }
+ ],
+ "cc14.tie": [
+  {
+   "b": "Items",
+   "q": "Only One Tie can be Equipped to the Main Body at a time."
+  }
+ ],
+ "cc14.cape": [
+  {
+   "b": "Items",
+   "q": "Only One Cape can be Equipped to the Main Body at a time."
+  }
+ ],
+ "cc14.gloves": [
+  {
+   "b": "Items",
+   "q": "Keep those little digits happy. Only One Glove per Arm. Cannot be used if Any Lower Arm Armor Piece is Equipped to the Same Arm."
+  }
+ ],
+ "cc14.fakeNails": [
+  {
+   "b": "Items",
+   "q": "Cannot be Dropped, Taken, or Given to an Ally. Cannot be used if Any Lower Arm Armor Piece or Glove, except Fingerless, is Equipped to the Same Arm."
+  }
+ ],
+ "cc14.fragrant": [
+  {
+   "b": "Items",
+   "q": "Can be used outside Battle."
+  }
+ ],
+ "cc14.banner": [
+  {
+   "b": "Items",
+   "q": "Your team is the best! +1 AP for All Allies under the influence of Any Sustained Spells Cast by the Character. Does not Stack."
+  }
+ ],
+ "bulk.ammoPower": [
+  {
+   "b": "Items",
+   "q": "The Higher the Power, the Bigger the Damage and Weight."
+  },
+  {
+   "b": "Items",
+   "q": "Very Low | +2 | 0.25"
+  },
+  {
+   "b": "Items",
+   "q": "Low | +4 | 0.5"
+  },
+  {
+   "b": "Items",
+   "q": "Medium | +8 | 1"
+  },
+  {
+   "b": "Items",
+   "q": "High | +16 | 2"
+  },
+  {
+   "b": "Items",
+   "q": "Very High | +32 | 4"
+  }
+ ],
+ "s14.radWheels": [
+  {
+   "b": "Items",
+   "q": "A need for speed. These Wheels can improve Evasion and Movement. While All Rad Wheels give a +1 AP for Movement, there are differences in their Evasion Bonus and how they handle in Battle."
+  }
  ]
 }

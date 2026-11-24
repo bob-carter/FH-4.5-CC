@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.96.0",
+  "version": "0.7.97.0",
   "changelog": [
+    {
+      "v": "0.7.97.0",
+      "date": "2026-11-24",
+      "notes": [
+        "Claim check v14: 40 entries tested: Proper Cleaning fully restores only after a Long Rest, and restores the Artificial Body (Metallic Frame / Cybernetics) too; Gourmet Chef gives Consumables a second Effect; Trick Shot only on an Attack that spends Ammo; only one Mask, Eyewear, Hat or Cape at a time; Gloves one per Arm and not with Lower Arm Armor; Fake Nails can't be Dropped, Taken or Given; Right To Bear Legs' held Wearable Items recorded as a gap",
+        "Claim check v14 bulk: Special Ammo's Power table (Added Damage and Weight)",
+        "Claim check v14 sample fixes: Rad Wheels (Roller Skates, Skateboard, Kick Scooter) give +1 AP for Movement; Elemental Imbued Milk (Suckle, Creampuff, White Armoury) and Mouthful's held Wearable Items recorded as gaps"
+      ]
+    },
     {
       "v": "0.7.96.0",
       "date": "2026-11-24",

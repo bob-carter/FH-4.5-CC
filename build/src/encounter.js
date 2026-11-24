@@ -1145,7 +1145,7 @@ function buildPayload(info, type, t, multi, tC) {
     P.label += " (Autosuggestion: no Escape until " + tabName(ST) + "'s next turn)";
   }
   if (type === "VIO" && autoSugNow("VIO")) P.noDef = (P.noDef || []).concat("STR"); // Combined Actions (Offensive Roll Limit): applied when it lands // Focused Release's roll bonus also goes to the Sensitivity Roll
-  if (R.trick && regRule(ST, "trickShot")) {
+  if (R.trick && regRule(ST, "trickShot") && trickAmmo(ST)) {
     P.under = 1;
     // Dedicated Warrior (~Survival~): −10 to the attacker's roll (user ruling 2026-11-21)
     if (regRule(ST, "dwUpgrades")) {

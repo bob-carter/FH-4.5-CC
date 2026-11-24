@@ -3505,241 +3505,281 @@
    "e": "Reverse Pickpocketing",
    "b": "Physical",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Shake It Off",
    "b": "Physical",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Shield Mastery",
    "b": "Physical",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Swagger",
    "b": "Physical",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Striking Pose",
    "b": "Physical",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Centerpiece",
    "b": "Physical",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Outshine",
    "b": "Physical",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Flourish",
    "b": "Physical",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Showboasting",
    "b": "Physical",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "My Turn Loser",
    "b": "Physical",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Sick Maneuvering",
    "b": "Physical",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "How Dare You",
    "b": "Physical",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Takedown Flip",
    "b": "Physical",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Work Up",
    "b": "Physical",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Combat Pragmatist",
    "b": "Physical",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Right To Bear Legs",
    "b": "Physical",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Polymorphic",
    "b": "Physical",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Companion",
    "b": "Physical",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Gourmet Chef",
    "b": "Physical",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Demolition Delight",
    "b": "Physical",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Mobile Pharmacy",
    "b": "Physical",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Trick Shot",
    "b": "Physical",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Proper Cleaning",
    "b": "Physical",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Alert",
    "b": "Physical",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Weapon User",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Explosive Crash",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Compression Wrap",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Rolled Gauze",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Saline Solution Spray",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Chlorhexidine Solution Spray",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Special Ammo",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Mask",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Eyewear",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Hat",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Tie",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Cape",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Gloves",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Fake Nails",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Fragrant Mixture",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Banner",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.97.0"
   },
   {
    "e": "Professional Camera",

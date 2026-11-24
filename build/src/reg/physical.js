@@ -1895,6 +1895,15 @@ REG("Professional Dom", {
 REG("Proper Cleaning", {
   rules: { properCleaning: 1 }
 });
+// Proper Cleaning after a Long Rest: the Artificial Body (Metallic Frame: every body part; Cybernetics: the cybernetic parts) with HP lost
+function artBodyLost() {
+  if (!regRule(ST, "properCleaning") || !(ST.cur.repaired || {})._long) return [];
+  const mf = hasName(ST, "Metallic Frame");
+  return C.parts
+    .filter(p => mf || C.cyber.parts.has(p.n))
+    .map(p => [p.n, Math.max(0, C.maxOf(p.n) - C.hpOf(p.n))])
+    .filter(x => x[1] > 0);
+}
 REG("Protector", {
   order: 5,
   orders: { "aura.rxButtons": 5.01 },
@@ -2607,7 +2616,7 @@ REG("Sticky Fingers", {
     info: () => ({ item: ST.roll.srItem }),
     land: p => {
       const A = tabOf(p.fromId);
-      const i = ST.items.findIndex(o => o.id === p.item && (!o.eq || regRule(A, "dwUpgrades")));
+      const i = ST.items.findIndex(o => o.id === p.item && (!o.eq || regRule(A, "dwUpgrades")) && !takeBlock(ST, o));
       if (!A || i < 0) return "nothing stolen";
       const o = ST.items.splice(i, 1)[0];
       o.eq = true;
@@ -2887,6 +2896,13 @@ REG("Toss!", {
 REG("Trick Shot", {
   rules: { trickShot: 1 }
 });
+// Trick Shot: "Any Attack that spends Ammo": the Attack's weapon is Ranged and it has Ammo (Ammo Run's count, or Special Ammo loaded)
+function trickAmmo(st) {
+  const w = st.roll.weapon && (st.items || []).find(o => o.id === st.roll.weapon),
+    t2 = w && BYKEY[w.key] && tierOf(BYKEY[w.key], w, 2);
+  if (!t2 || !/^Ranged/.test(t2[0])) return false;
+  return trkGet(st, "ammo") > 0 || (st.items || []).some(o => o.eq && itemIs(o, "loaded"));
+}
 // Vacuum Blast: Physical Attacks reach Far / Distant, with a Spell's −10 against Distant targets
 REG("Vacuum Blast", {
   order: 30,

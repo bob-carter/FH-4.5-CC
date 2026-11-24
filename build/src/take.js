@@ -7,6 +7,7 @@
 const indelible = o => blessedHas(o, "Indelible"); // a Sanctified pick (reg/mods-blessed.js)
 // why o can't be taken from st now ("" = it can)
 function takeBlock(st, o) {
+  if (itemIs(o, "fixed")) return itemName(o) + " can't be Dropped, Taken or Given"; // item.fixed: Fake Nails
   if (o.paIn) return itemName(o) + " is integrated into Power Armor: it can't be taken";
   if (o.eq && indelible(o) && !o.allowTake)
     return itemName(o) + " is Indelible: it can't be taken without " + tabName(st) + "'s permission";

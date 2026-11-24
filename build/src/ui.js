@@ -563,7 +563,8 @@ function renderS2() {
     if (phys && regRule(ST, "feint")) x += tg("Feint (roll twice, keep higher)", "roll.feint", R.feint);
     if (k && OFFR.includes(k) && regRule(ST, "charge"))
       x += tg("Charge! (move Near from Far first)", "roll.charge", R.charge);
-    if (k === "ATT" && regRule(ST, "trickShot")) x += tg("Trick Shot (they must roll under)", "roll.trick", R.trick);
+    if (k === "ATT" && regRule(ST, "trickShot") && trickAmmo(ST))
+      x += tg("Trick Shot (they must roll under)", "roll.trick", R.trick);
     if (rapidCastNow() && regRule(ST, "rapidFire"))
       x += tg(
         `Rapid Fire (cast ${rapidFireCasts() === 3 ? "three times" : "twice"}, 1 AP)`,

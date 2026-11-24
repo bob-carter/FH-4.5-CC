@@ -148,34 +148,48 @@ function consApply(st, o, t, lt) {
     ")"
   );
 }
+// Gourmet Chef: "All Consumables created by them will have Two Effects" (made by the eater, or ticked as made by a Gourmet Chef)
+const consTwo = (st, o) => !!o.chef || hasName(st, "Gourmet Chef");
+const consSecond = o => Object.assign({}, o, { fx: o.fx2 || "HP", sign: o.sign2 || "+", fxArg: o.fxArg2 });
+// one Effect's pickers (k "": the first; "2": the second)
+function consFxUI(o, i, k) {
+  const fx = o["fx" + k] || "HP",
+    pre = `items.${i}.`;
+  return `<label class="inline">Effect${k ? " 2" : ""} ${sel(pre + "fx" + k, CONS_FX, fx, 'style="width:auto"')}</label>${
+    fx !== "other"
+      ? sel(
+          pre + "sign" + k,
+          [
+            ["+", fx === "status" ? "inflict" : "+"],
+            ["-", fx === "status" ? "remove" : "−"]
+          ],
+          o["sign" + k] || "+",
+          'style="width:auto"'
+        )
+      : ""
+  }${
+    fx === "roll"
+      ? sel(
+          pre + "fxArg" + k,
+          ROLLS.slice(0, 9).map(r => [r, RNAME[r]]),
+          o["fxArg" + k] || "ATT",
+          'style="width:auto"'
+        )
+      : fx === "status"
+        ? sel(pre + "fxArg" + k, Object.keys(STATUS), o["fxArg" + k] || "Bleed", 'style="width:auto"')
+        : ""
+  }`;
+}
 REG("Consumable Connoisseur", {
   proficiency: ["AP cost to eat or drink Consumables −1.", "AP cost to eat or drink Consumables +1."],
   itemUI: (st, o, i) => {
-    const fx = o.fx || "HP";
-    return `<label class="inline">Effect ${sel(`items.${i}.fx`, CONS_FX, fx, 'style="width:auto"')}</label>${
-      fx !== "other"
-        ? sel(
-            `items.${i}.sign`,
-            [
-              ["+", fx === "status" ? "inflict" : "+"],
-              ["-", fx === "status" ? "remove" : "−"]
-            ],
-            o.sign || "+",
-            'style="width:auto"'
-          )
-        : ""
-    }${
-      fx === "roll"
-        ? sel(
-            `items.${i}.fxArg`,
-            ROLLS.slice(0, 9).map(r => [r, RNAME[r]]),
-            o.fxArg || "ATT",
-            'style="width:auto"'
-          )
-        : fx === "status"
-          ? sel(`items.${i}.fxArg`, Object.keys(STATUS), o.fxArg || "Bleed", 'style="width:auto"')
-          : ""
-    }<span class="muted">${usesOf(o, consTier(o).uses)} use(s) left</span>${targetPick(st, o, i, "Feed")}`;
+    const two = consTwo(st, o);
+    return (
+      consFxUI(o, i, "") +
+      (two ? consFxUI(o, i, "2") : "") +
+      chk(`items.${i}.chef`, o.chef, "Made by a Gourmet Chef") +
+      `<span class="muted">${usesOf(o, consTier(o).uses)} use(s) left</span>${targetPick(st, o, i, "Feed")}`
+    );
   },
   use: {
     cost: o => {
@@ -199,7 +213,9 @@ REG("Consumable Connoisseur", {
         note(tabName(t) + " can't eat or drink it (" + g + ").");
         return false;
       }
-      return (t !== st ? "fed to " + tabName(t) + ": " : "") + consApply(st, o, t);
+      // Gourmet Chef: a Consumable they made has Two Effects
+      const two = consTwo(st, o) ? " · " + consApply(st, consSecond(o), t) : "";
+      return (t !== st ? "fed to " + tabName(t) + ": " : "") + consApply(st, o, t) + two;
     }
   }
 });

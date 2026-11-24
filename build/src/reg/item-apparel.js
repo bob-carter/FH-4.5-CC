@@ -23,6 +23,9 @@ function coverParts(C, parts, name) {
 } // onlyBy: nothing else covers it
 REG("Mask", {
   order: 5,
+  equipBlock(st, o) {
+    return itemsNamed(st, "Mask").some(x => x !== o) ? "Only one Mask can be equipped to the Head at a time" : "";
+  },
   // Oral stays Covered whatever the clothing's CD; Mouthful can't hold items in the Mouth (flag mouthShut; Beast Tongue: maskOn in body.js)
   caps(st, o, C) {
     coverParts(C, ["Head"], "Mask");
@@ -31,6 +34,9 @@ REG("Mask", {
 });
 REG("Eyewear", {
   order: 5,
+  equipBlock(st, o) {
+    return itemsNamed(st, "Eyewear").some(x => x !== o) ? "Only one Eyewear can be equipped to the Head at a time" : "";
+  },
   // under an Enclosed Helmet (read as an Armor piece covering the Head) it can't be aimed at
   item: {
     noAim: (st, o) =>
@@ -241,7 +247,12 @@ const CLOTH_STORE_ACT = {
     commit();
   }
 };
-REG("Hat", { immuneTest: tierImmune({ "Tin Foil": [/Pathokinesis/, ["Telepathy"]] }) });
+REG("Hat", {
+  immuneTest: tierImmune({ "Tin Foil": [/Pathokinesis/, ["Telepathy"]] }),
+  equipBlock(st, o) {
+    return itemsNamed(st, "Hat").some(x => x !== o) ? "Only one Hat can be equipped to the Head at a time" : "";
+  }
+});
 REG("Scarf", {
   immune: ["Frigid", "Chilled"],
   // Only One Scarf can be Equipped to the Main Body at a time
@@ -260,6 +271,9 @@ REG("Tie", {
 const SK_RIDE = "Riding (+6 EVA)";
 REG("Skateboard", {
   order: 30,
+  moveCost(st, o, c) {
+    return (o.c || {})[SK_RIDE] ? wheelMove(st, c) : c;
+  },
   // 1 AP to jump on (it is dropped to ride) or step off: the Riding toggle
   use: {
     cost: { AP: 1 },
@@ -290,6 +304,9 @@ REG("Skateboard", {
 // Kick Scooter: +8 Evasion while equipped (data); every successful Offensive Roll against the rider makes them drop it
 REG("Kick Scooter", {
   order: 30,
+  moveCost(st, o, c) {
+    return itemActive(o) ? wheelMove(st, c) : c;
+  },
   // equipped to two Arms (both usable)
   item: { twoArms: 1 },
   equipBlock(st) {
@@ -307,7 +324,19 @@ REG("Kick Scooter", {
     return "Kick Scooter dropped";
   }
 });
-REG("Gloves", { immuneTest: tierImmune({ Wool: COLD }) });
+REG("Gloves", {
+  immuneTest: tierImmune({ Wool: COLD }),
+  // Only One Glove per Arm (a pair: one Gloves item); not with a Lower Arm Armor Piece
+  equipBlock(st, o) {
+    if (itemsNamed(st, "Gloves").some(x => x !== o)) return "Only one Glove per Arm";
+    return !st.simpleCloth &&
+      (st.clothes || []).some(
+        c => c.eq !== false && c.layer === "Armor" && Object.keys(c.parts || {}).some(p => /Lower Arm/.test(p))
+      )
+      ? "Gloves can't be used with Lower Arm Armor"
+      : "";
+  }
+});
 REG("Socks", {
   immuneTest: tierImmune({ Wool: COLD }),
   equipBlock: st =>
@@ -336,6 +365,9 @@ REG("Footwear", {
 REG("Wristwatch", { immune: ["Stop"] });
 REG("Cape", {
   order: 5,
+  equipBlock(st, o) {
+    return itemsNamed(st, "Cape").some(x => x !== o) ? "Only one Cape can be equipped to the Main Body at a time" : "";
+  },
   item: { aimEva: -20 },
   manaCost(st, o, v) {
     const ts = curTraitSpell();
@@ -351,6 +383,7 @@ REG("Cape", {
 });
 REG("Fake Nails", {
   order: 5,
+  item: { fixed: 1 }, // Cannot be Dropped, Taken, or Given to an Ally (take.js takeBlock)
   // not with Gloves (except Fingerless) or Lower Arm Armor
   equipBlock(st) {
     if (itemsNamed(st, "Gloves").some(g => !/Fingerless/.test(tierName(g))))

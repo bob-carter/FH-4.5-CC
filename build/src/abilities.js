@@ -348,27 +348,40 @@ const ABIL = {
     // only during a Short or Long Rest: a rest sets cur.repaired, the next battle clears it
     ok: () => (inBattle() || !ST.cur.repaired ? "Only during a Short or Long Rest" : ""),
     ui: () => {
-      const L = repairable();
-      return L.length
+      const L = repairable(),
+        B = artBodyLost();
+      return L.length || B.length
         ? sel(
             "",
-            L.map(([o, mx]) => [o.id, (o.label || BYKEY[o.key].n) + " " + (o.od ?? mx) + "/" + mx]),
+            (B.length ? [["body", "Artificial Body (" + B.map(x => x[0]).join(", ") + ")"]] : []).concat(
+              L.map(([o, mx]) => [o.id, (o.label || BYKEY[o.key].n) + " " + (o.od ?? mx) + "/" + mx])
+            ),
             "",
             'class="abil-in" data-in="w" style="width:auto"'
           )
         : '<span class="tiny muted">nothing to repair</span>';
     },
     use: i => {
+      const rep = (ST.cur.repaired = ST.cur.repaired || {});
+      if (i.w === "body") {
+        const B = artBodyLost();
+        if (!B.length || rep.body) {
+          note(rep.body ? "Already repaired this rest." : "Nothing to repair.");
+          return false;
+        }
+        B.forEach(([p]) => (ST.hp[p] = C.maxOf(p)));
+        rep.body = 1;
+        return "Artificial Body fully restored (Proper Cleaning): " + B.map(x => x[0] + " +" + x[1]).join(", ");
+      }
       const o = ST.items.find(x => x.id === i.w);
       if (!o) return false;
       const mx = itemProps(BYKEY[o.key], o).od,
         cur = o.od ?? mx;
-      const rep = (ST.cur.repaired = ST.cur.repaired || {});
       if (rep[o.id]) {
         note("Already repaired this rest.");
         return false;
       }
-      const full = regRule(ST, "properCleaning");
+      const full = regRule(ST, "properCleaning") && !!rep._long; // Proper Cleaning: Fully Restore whenever they have a Long Rest
       // Blacksmith with Dedicated Warrior (~Item Mastery~): Double HP / CD earned for Roll. Can exceed Max
       const bs = !full && regRule(ST, "blacksmithX") && regRule(ST, "dwUpgrades");
       const r = full ? mx - cur : rnd(mx) * (bs ? 2 : 1);

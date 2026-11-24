@@ -239,7 +239,7 @@ const ACT = {
         return;
       }
     }
-    ST.cur.repaired = {};
+    ST.cur.repaired = { _long: 1 }; // a Long Rest (Proper Cleaning restores fully only then)
     C.parts.forEach(p => {
       if (!C.cyber.parts.has(p.n) && !(ST.cur.lasting || {})[p.n]) ST.hp[p.n] = C.maxOf(p.n); // Lasting Damage stays (Portal Slice)
     });

@@ -11,9 +11,19 @@ REG("Medical Mending", {
     "Medical Supplies they apply inflict True Damage equal to 5% of the recipient's Max Total HP instead."
   ]
 });
+// Rad Wheels (Roller Skates, Skateboard, Kick Scooter): "All Rad Wheels give a +1 AP for Movement": while one is in use (Roller Skates
+// equipped, Riding the Skateboard, the Kick Scooter equipped) their first change of Position each turn costs 1 AP less (cur.wheelTurn)
+function wheelMove(st, c) {
+  if (!(c >= 1) || st.cur.wheelTurn === st.cur.turn) return c;
+  st.cur.wheelTurn = st.cur.turn;
+  return c - 1;
+}
 // Roller Skates: not with Footwear or Jet Boots; hit by an Attack after an Evasion Roll in the bottom 20%: Knock Down
 REG("Roller Skates", {
   order: 30,
+  moveCost(st, o, c) {
+    return itemActive(o) ? wheelMove(st, c) : c;
+  },
   equipBlock(st) {
     return itemsNamed(st, "Footwear").length || itemsNamed(st, "Jet Boots").length
       ? "Roller Skates can't be worn with Footwear or Jet Boots"
