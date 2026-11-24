@@ -769,6 +769,8 @@ REG("Draconic Spirit", {
   special: {
     roll: "ATT",
     label: "Breath",
+    // "Actions made with Breath are neither Physical or Magical": no Characteristic or Trait modifiers on its roll (as T.I.E.D.U.P)
+    noMods: 1,
     aoe: "group",
     anyRange: 1,
     noAP: 1,

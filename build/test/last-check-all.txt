@@ -1,11 +1,8 @@
-Full check: current v0.7.97.0 against HEAD (f1b7b1c)
-Goldens: 2441 / 2441 match
+Full check: current v0.7.98.0 against HEAD (2b15277)
+Goldens: 2437 / 2441 match; 4 differ: Soul:Draconic Spirit|H (entry action: state/log), Soul:Draconic Spirit|E (entry action: state/log), Item:Silicone Butt Plug|H (placed on the opponent: state), Item:Silicone Butt Plug|E (placed on the opponent: state)
 Interactions: 26 / 26 match
-Tables: 4 differences (474 entries)
-  ABIL Repair: differs
-  ABIL Blacksmith: differs
-  ABIL Handyman: differs
-  ABIL Tinker: differs
-Rules: 1142 / 1142 pass
+Tables: 1 differences (474 entries)
+  SR Draconic Spirit: differs
+Rules: 1183 / 1183 pass
 Files: 71 / 71 pass
-FAILED in 182 s
+FAILED in 159 s

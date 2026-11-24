@@ -33,8 +33,12 @@ MOD("Material Means", {
     const ep = tierEPD(x.e, x.o);
     if (ep) x.add("EPD", Math.floor(ep * mat.epd) - ep, x.src + " (" + x.m.material + ")");
   },
+  // Quarter / Halve Weight: the Item Modification keeps the fraction (its Easy Weight Reference: Light Wood 0.25); Material
+  // Alteration's casting (m.spell) rounds down, as its own text says
   weight(o, m, w) {
-    return MATERIALS[m.material] ? fl(w * MATERIALS[m.material].w) : w; // Quarter / Halve Weight (Rounded Down)
+    if (!MATERIALS[m.material]) return w;
+    const v = w * MATERIALS[m.material].w;
+    return m.spell ? fl(v) : v;
   },
   od(o, m, od) {
     return MATERIALS[m.material] ? Math.max(1, Math.floor(od * MATERIALS[m.material].id)) : od;

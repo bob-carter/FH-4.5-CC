@@ -43,13 +43,26 @@ REG("Lube", {
   }
 });
 const PLUG_SIZE = { Feathery: 1, Light: 2, Medium: 4, Heavy: 8, Cumbersome: 16, Leaden: 32 };
+// its size's Violate Penalty (on the Violate Roll that inserts it) and OD
+const PLUG_VIO = { Feathery: 0, Light: 4, Medium: 8, Heavy: 12, Cumbersome: 16, Leaden: 20 },
+  PLUG_OD = { Feathery: 5, Light: 10, Medium: 15, Heavy: 20, Cumbersome: 25, Leaden: 30 };
 REG("Silicone Butt Plug", {
   order: 5,
-  // inserting or pulling it out: an Ass Sensitivity Roll with its size's modifier (the Violate penalty is rule text)
+  // inserting or pulling it out: an Ass Sensitivity Roll with its size's modifier; the Violate Roll inserting it takes the size's
+  // Violate Penalty; its OD is the size's (the size is picked on the held item and kept once placed)
+  itemUI: (st, o, i) =>
+    `<label class="inline">Size ${sel(`items.${i}.size`, Object.keys(PLUG_SIZE), o.size || "Feathery", 'style="width:auto"')}</label>`,
+  mods(st, o) {
+    const v = PLUG_VIO[o.size || "Feathery"];
+    if (v && st.roll && st.roll.peUse === o.id && st.roll.type === "VIO")
+      return [["VIO", -v, "Silicone Butt Plug (" + (o.size || "Feathery") + "): Violate Penalty"]];
+  },
   peUI: (st, r, j) =>
     `<label class="inline">Size ${sel(`peApplied.${j}.size`, Object.keys(PLUG_SIZE), r.size || "Feathery", 'style="width:auto"')}</label>`,
   applied: {
     placed(w, r) {
+      if (!r.size && r.src && r.src.size) r.size = r.src.size;
+      r.od = r.odMax = PLUG_OD[r.size || "Feathery"];
       return "inserted: " + sensAs(w, "A", PLUG_SIZE[r.size || "Feathery"], "Silicone Butt Plug");
     },
     removed(w, r) {

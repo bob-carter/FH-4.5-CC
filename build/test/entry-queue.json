@@ -3785,241 +3785,281 @@
    "e": "Professional Camera",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Flashlight",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Sewing Kit",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Iron Bell",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Photoacoustic Microphone",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Magnetic Rise",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Shock Collar Remote",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Ring Gag",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Strap-On Gag",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Funnel Gag",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Tentacle Gag",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Wand Vibrator",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Rabbit Vibrator",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Payload Vibrator",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Nipple Ring Vibrator",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Clit Ring Vibrator",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Anal Beads",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Silicone Butt Plug",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Crystal Butt Plug",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Lube",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Aphrodisiac Oil",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Brainwash Oil",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Zip Tie",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Handcuffs",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Animal Gear",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Paddle",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Cane",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Balanced Flogger",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Leather Bullwhip",
    "b": "Item",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Continence",
    "b": "Blessing",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Faith",
    "b": "Blessing",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Galvanize",
    "b": "Blessing",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Imperious",
    "b": "Blessing",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Poise",
    "b": "Blessing",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Seal",
    "b": "Blessing",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Self-Sufficiency",
    "b": "Blessing",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Tithe",
    "b": "Blessing",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Violence",
    "b": "Blessing",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Attraction",
    "b": "Curse",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Breedgasm",
    "b": "Curse",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.98.0"
   },
   {
    "e": "Command",

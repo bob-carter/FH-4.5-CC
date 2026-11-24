@@ -434,6 +434,7 @@ const REG_SLOTS = new Set(
     "twoLimb",
     "itemOpts",
     "equipBlock",
+    "placeBlock",
     "wornImmune",
     "itemHit",
     "destroyed",

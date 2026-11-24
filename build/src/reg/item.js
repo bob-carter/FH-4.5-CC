@@ -12,17 +12,20 @@ REG("Medical Mending", {
   ]
 });
 // Rad Wheels (Roller Skates, Skateboard, Kick Scooter): "All Rad Wheels give a +1 AP for Movement": while one is in use (Roller Skates
-// equipped, Riding the Skateboard, the Kick Scooter equipped) their first change of Position each turn costs 1 AP less (cur.wheelTurn)
-function wheelMove(st, c) {
-  if (!(c >= 1) || st.cur.wheelTurn === st.cur.turn) return c;
-  st.cur.wheelTurn = st.cur.turn;
-  return c - 1;
+// equipped, Riding the Skateboard, the Kick Scooter equipped) each change of Position costs 1 AP less, read as Magnetic Rise's
+// "+1 AP for Position Change" and the Jetpack's +2; only one Rad Wheels counts
+const wheelOn = (st, x) =>
+  BYKEY[x.key] &&
+  ((/^(Roller Skates|Kick Scooter)$/.test(BYKEY[x.key].n) && itemActive(x)) ||
+    (BYKEY[x.key].n === "Skateboard" && !!(x.c || {})["Riding (+6 EVA)"]));
+function wheelMove(st, o, c) {
+  return (st.items || []).find(x => wheelOn(st, x)) === o ? Math.max(0, c - 1) : c;
 }
 // Roller Skates: not with Footwear or Jet Boots; hit by an Attack after an Evasion Roll in the bottom 20%: Knock Down
 REG("Roller Skates", {
   order: 30,
   moveCost(st, o, c) {
-    return itemActive(o) ? wheelMove(st, c) : c;
+    return wheelMove(st, o, c);
   },
   equipBlock(st) {
     return itemsNamed(st, "Footwear").length || itemsNamed(st, "Jet Boots").length

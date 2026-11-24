@@ -272,7 +272,7 @@ const SK_RIDE = "Riding (+6 EVA)";
 REG("Skateboard", {
   order: 30,
   moveCost(st, o, c) {
-    return (o.c || {})[SK_RIDE] ? wheelMove(st, c) : c;
+    return wheelMove(st, o, c);
   },
   // 1 AP to jump on (it is dropped to ride) or step off: the Riding toggle
   use: {
@@ -305,7 +305,7 @@ REG("Skateboard", {
 REG("Kick Scooter", {
   order: 30,
   moveCost(st, o, c) {
-    return itemActive(o) ? wheelMove(st, c) : c;
+    return wheelMove(st, o, c);
   },
   // equipped to two Arms (both usable)
   item: { twoArms: 1 },

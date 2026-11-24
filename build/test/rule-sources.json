@@ -22489,5 +22489,295 @@
    "b": "Items",
    "q": "A need for speed. These Wheels can improve Evasion and Movement. While All Rad Wheels give a +1 AP for Movement, there are differences in their Evasion Bonus and how they handle in Battle."
   }
+ ],
+ "cc15.camera": [
+  {
+   "b": "Items",
+   "q": "Say fuzzy pickles! The flash on this Camera can be a doozy, inflicting Dazzled on All Near Characters. Not even the dead can handle having their photo taken. Any Near Apparition Character Targeted with the Camera will receive Damage. All Damage received will always be 20% of their Max HP (Rounded Down)."
+  }
+ ],
+ "cc15.flashlight": [
+  {
+   "b": "Items",
+   "q": "Illuminate the darkness! The bright light by this portable marvel of modern tech can Cancel Umbrakinesis Spells. Just point at the Spell you want to disperse and flash it with light. It’s strong enough to Destroy Umbrakinesis Spells even when Far from them."
+  }
+ ],
+ "cc15.sewingKit": [
+  {
+   "b": "Items",
+   "q": "Sewing Kit … Active | Weight: Light | Held | OD: 10/10 | Cost: 1 AP"
+  }
+ ],
+ "cc15.ironBell": [
+  {
+   "b": "Items",
+   "q": "A Tiny Bell that when rung will End All Sustained Spells being Maintained and allow Spells on their Cooldown to be used again. Affects the User and All Near Characters."
+  }
+ ],
+ "cc15.photoMic": [
+  {
+   "b": "Items",
+   "q": "Photoacoustic Microphone … Passive | Weight: Light | Held | OD: 5/5"
+  }
+ ],
+ "cc15.magRise": [
+  {
+   "b": "Items",
+   "q": "Fly by taking advantage of Earth’s magnetic field. Grants +1 AP for Position Change and Immunity to All Magnokinesis Traits while Airborne. Unaffected by EMP Ray."
+  }
+ ],
+ "cc15.shockRemote": [
+  {
+   "b": "Items",
+   "q": "Comes paired with a Shock Collar. Must be Equipped to use Shock Collar. Cost 1 AP to use."
+  }
+ ],
+ "cc15.ringGag": [
+  {
+   "b": "Items",
+   "q": "Prevents using Solid Consumables."
+  }
+ ],
+ "cc15.funnelGag": [
+  {
+   "b": "Items",
+   "q": "Prevents Oral Penetration and using Solid Consumables."
+  }
+ ],
+ "cc15.tentGag": [
+  {
+   "b": "Items",
+   "q": "Tentacle Gag … Prevents Oral Penetration and using Consumables."
+  }
+ ],
+ "cc15.wand": [
+  {
+   "b": "Items",
+   "q": "A large Vibrator shaped like a microphone. Capable of both penetrative or external stimulation. The Opponent will make Two Sensitivity Rolls and choose the Higher Roll."
+  }
+ ],
+ "cc15.rabbit": [
+  {
+   "b": "Items",
+   "q": "A Vibrator that resembles a lobster claw. Capable of simultaneous penetrative and clitoral stimulation. Named after the clitoral stimulators attached to the machine that are shaped as a pair of fluttering “rabbit ears''. The Opponent will make Two Sensitivity Rolls and choose the Higher Roll. When the Max Penetration is reached, an Additional Clit Sensitivity Roll can be made."
+  }
+ ],
+ "cc15.payload": [
+  {
+   "b": "Items",
+   "q": "This occurs upon the Character Orgasming (56 Sensitivity Roll or Higher) or Ejaculating. Only has enough for Three Injections."
+  }
+ ],
+ "cc15.nippleRing": [
+  {
+   "b": "Items",
+   "q": "A tiny vibrating ring that can be attached to a Nipple. Allows a Character to immediately Target Nipples. The Opponent will make a Nipple Sensitivity Roll with a +5 Modifier Every Turn."
+  }
+ ],
+ "cc15.clitRing": [
+  {
+   "b": "Items",
+   "q": "A tiny vibrating ring that can be attached to a Clit. Allows a Character to immediately Target Clits. The Opponent will make a Clit Sensitivity Roll with a +10 Modifier Every Turn."
+  }
+ ],
+ "cc15.analBeads": [
+  {
+   "b": "Items",
+   "q": "A silicone toy composed of multiple balls. It will be considered Equipped even at Stage 1 Penetration. Upon reaching Stage 5 Penetration, any change in Position or Physical Attack made by the Wearer will cause them to make an Ass Sensitivity Roll. Unequipping the Anal Beads will force them to make an Ass Sensitivity Roll for each Stage of Penetration it has reached."
+  }
+ ],
+ "cc15.plug": [
+  {
+   "b": "Items",
+   "q": "A classic adult toy designed to be inserted into the Ass. They come in many different shapes and sizes, all with the purpose of giving stretching pleasure. When Inserting or Pulling Out, the Bigger the Plug, the Bigger the Ass Sensitivity Roll Modifier and Penalty to Violate."
+  },
+  {
+   "b": "Items",
+   "q": "Feathery | +1 | 0 | 5"
+  },
+  {
+   "b": "Items",
+   "q": "Light | +2 | 4 | 10"
+  },
+  {
+   "b": "Items",
+   "q": "Medium | +4 | 8 | 15"
+  },
+  {
+   "b": "Items",
+   "q": "Heavy | +8 | 12 | 20"
+  },
+  {
+   "b": "Items",
+   "q": "Cumbersome | +16 | 16 | 25"
+  },
+  {
+   "b": "Items",
+   "q": "Leaden | +32 | 20 | 30"
+  }
+ ],
+ "cc15.crystalPlug": [
+  {
+   "b": "Items",
+   "q": "A strange Butt Plug with a sinister Opal Gemstone embedded on its end. Upon Penetration, the Opponent will have their Mana drained away. Their MR will be flipped into a Negative, making them lose Mana per Turn."
+  }
+ ],
+ "cc15.lube": [
+  {
+   "b": "Items",
+   "q": "A slipperary, wet substance. Gives +10 Violate Roll when used on a Cock, Tentacle, Fingers, or Vibrator / Dildo. Can be stacked up to Three Times."
+  }
+ ],
+ "cc15.aphroOil": [
+  {
+   "b": "Items",
+   "q": "A sweet-smelling substance. +10 to All Sensitivity Rolls to the Body Part it was applied to. Can be Stacked up to Three Times per Body Part."
+  }
+ ],
+ "cc15.brainOil": [
+  {
+   "b": "Items",
+   "q": "A woody-smelling substance. -10 to Resistance Rolls. Can be stacked up to Three Times."
+  }
+ ],
+ "cc15.zipTie": [
+  {
+   "b": "Items",
+   "q": "Due to how tight and thin they are, Failed Escape Rolls will inflict 2 Physical Damage to the Limb it is Equipped to. It is not recommended to use these for consensual bondage fun."
+  }
+ ],
+ "cc15.handcuffs": [
+  {
+   "b": "Items",
+   "q": "Equipped Protective Gear or Armor on Upper Limbs will prevent Handcuffs from being Placed or Worn."
+  }
+ ],
+ "cc15.animalGear": [
+  {
+   "b": "Items",
+   "q": "Each Animal Gear will inflict -5 Escape / Struggle / Resistance and can only Restrict One Arm or Leg. Having Animal Gear Equipped to their Legs will not prevent them from Physically Changing Position, but it will Increase the AP Cost by +1."
+  }
+ ],
+ "cc15.paddle": [
+  {
+   "b": "Items",
+   "q": "A small handheld tool with an elongated handle and a flat, widened distal end. Typically composed of either wood or plastic and can come in a variety of shapes. +5 Lewd and the Character hit will be forced to make a Sensitivity Roll with a +10 Modifier."
+  }
+ ],
+ "cc15.cane": [
+  {
+   "b": "Items",
+   "q": "A simple long rod. +10 Lewd and the Character hit will be forced to make a Sensitivity Roll with a +5 Modifier."
+  }
+ ],
+ "cc15.flogger": [
+  {
+   "b": "Items",
+   "q": "A lightweight Flogger that is easy to use and control. Great for beginners. Each Successful hit will inflict a -5 Penalty to All Rolls for 1 Turn. Can be Stacked."
+  }
+ ],
+ "cc15.bullwhip": [
+  {
+   "b": "Items",
+   "q": "Long and flexible, this tool can be utilized in multiple different ways to Target Near and Far Opponents depending on what Roll is used to initiate it."
+  }
+ ],
+ "cc15.continence": [
+  {
+   "b": "Curses",
+   "q": "Description Indulgence in vice can weaken the spirit and lead one to a sloven state. Activation Semen entering Any Orifice (Mouth / Pussy / Ass) or a Forced Ejaculation. Effects Chance of Mana Loss and Impregnation is Nullified in exchange for Temporarily Decreasing the Blessing Strength of Continence. They will be protected as long as the Blessing Strength is Greater than Zero before the Loss. Use the Formula below to Determine how much Blessing Strength is Decreased. Mana Loss ÷ 5 = Temporary Blessing Strength Lost Result Of Failed Resistance Roll = Temporary Blessing Strength Lost If they are unable to make a Resistance Roll against Impregnation, they will lose 100 Blessing Strength. Blessing Trait Unsullied Body Curse Counterpart Cumdiction"
+  }
+ ],
+ "cc15.faith": [
+  {
+   "b": "Curses",
+   "q": "Description This isn’t the end. Although all hope may seem lost, those who push forward despite the circumstances have a chance to create a miracle. Activation Main Body HP at 20% Or Less (Rounded Down). +1000 PP (Heroines Only). Effects Completely Nullify Any One Action from an Opponent against them for 0 AP. Once per Turn per Opponent. Blessing Trait Adrenaline Rush Curse Counterpart Forlorn"
+  }
+ ],
+ "cc15.galvanize": [
+  {
+   "b": "Curses",
+   "q": "Description To be surrounded by friends and loved ones is one of the greatest feelings in the world. Activation Near Allies. Effects Their Body is filled with the combined strength of their Allies. BPD will be a combination of both theirs and the BPD of All Near Allies. Blessing Trait The Power of Friendship Curse Counterpart Gaze"
+  }
+ ],
+ "cc15.imperious": [
+  {
+   "b": "Curses",
+   "q": "Description A Body and Soul free of blemishes allows one to perform feats far beyond what they are normally capable of. Activation Full HP and 0 PP. Effects The Dice Size and Roll Result Cap of Offensive, Evasion, Escape, Struggle, and Resistance Rolls are Increased to 200. For Master of One, the Chosen Roll will have its Static Strength increased to 200. Blessing Trait Impeccable Timing Curse Counterpart Inferiority"
+  }
+ ],
+ "cc15.poise": [
+  {
+   "b": "Curses",
+   "q": "Description Grace in the face of those who wish to see you fall into debauchery. Activation At Least 1 SP. Effects The need to make a Sensitivity Roll will be Nullified in exchange for SP. -4 SP for every instance that would trigger a Sensitivity Roll. Blessing Trait Social Faux Pas Curse Counterpart Pheromone"
+  }
+ ],
+ "cc15.seal": [
+  {
+   "b": "Curses",
+   "q": "Description Your Body is a castle. Continuous vigilance is required to keep it pristine and upright. Activation 300 PP or Less. Effects Prevents Sensitivity Dice Size from becoming higher than 10. Blessing Trait Chi Block Curse Counterpart Sensitivity"
+  }
+ ],
+ "cc15.selfSuff": [
+  {
+   "b": "Curses",
+   "q": "Description There will be times when you must face adversity on your own. Do not fret. The potential for greatness sleeps within you. Activation No Near Allies and Surrounded. Effects Dice Size for All Offensive, Evasion, Escape, Struggle, and Resistance Rolls are Increased based on the Number of Opponents that Surround them. Roll Results can exceed 100. The Max Dice Size is 200. Number of Opponents x 5 = + Dice Size Increase To Current Dice Blessing Trait One-Man Army Curse Counterpart Siphoning"
+  }
+ ],
+ "cc15.tithe": [
+  {
+   "b": "Curses",
+   "q": "Description Force your adversaries to pay for their impiousness. Activation Any Damage inflicted on Yourself or Allies. Effects The Main Body of the Opponent who Activated Tithe will take 1 True Damage. Blessing Trait Sacred Ground Curse Counterpart Task"
+  }
+ ],
+ "cc15.violence": [
+  {
+   "b": "Curses",
+   "q": "Description Virtue without the power to enforce righteousness or punish evil is meaningless. Activation Any Successful Action against an Opponent. Effects True Damage will be inflicted on the Opponent. If the Action being performed is Targeting a Specific Body Part, True Damage will be applied to them. Otherwise, it will be inflicted on their Main Body. The Amount of True Damage is Determined by the Blessing Strength of Violence. Blessing Strength ÷ 5 = True Damage (Rounded Down) Blessing Trait Justice Enforcer Curse Counterpart Violove"
+  }
+ ],
+ "cc15.attraction": [
+  {
+   "b": "Curses",
+   "q": "Description A persistent feeling of unease creeps into the edge of their mind whenever they are alone. Activation No Near Characters. Effects They will experience discomfort for as long as they remain Far or Distant from Any Character. Upon becoming Near a Character, they will make a Non Erotic Sensitivity Roll with a - 10 Modifier for Every Turn they have made since its Previous Activation. The Max Amount of Rolls is 5. Forced Activation Effect If they are capable of Changing Position and are Near Any Characters, they will be forced to make themselves Far or Distant from them. Curse Trait Mutual Feelings Blessing Counterpart Ataraxia"
+  }
+ ],
+ "bulk.easyWeight": [
+  {
+   "b": "Items",
+   "q": "Feathery | 0 | 0 | 0 | 0"
+  },
+  {
+   "b": "Items",
+   "q": "Light | 1 | 0.25 | 2 | 0.5"
+  },
+  {
+   "b": "Items",
+   "q": "Medium | 2 | 0.5 | 4 | 1"
+  },
+  {
+   "b": "Items",
+   "q": "Heavy | 4 | 1 | 8 | 2"
+  },
+  {
+   "b": "Items",
+   "q": "Cumbersome | 8 | 2 | 16 | 4"
+  },
+  {
+   "b": "Items",
+   "q": "Leaden | 16 | 4 | 32 | 8"
+  }
+ ],
+ "s15.squeezing": [
+  {
+   "b": "Base",
+   "q": "Squeezing Contractions | Threshold for Ejaculation for Cocks or Tentacles Penetrating her Pussy is lowered by 20%"
+  }
+ ],
+ "s15.breath": [
+  {
+   "b": "Soul",
+   "q": "- Actions made with Breath are neither Physical or Magical. As such, they do not benefit or suffer from Any Characteristics or Traits that affect either."
+  }
  ]
 }

@@ -350,21 +350,37 @@ Small gaps found while checking are built in the version that finds them, or the
 - **Full check:** goldens 2441 / 2441, interactions 26 / 26, rules 1142 / 1142, files 71 / 71. Tables: 4 differences, all the shared Repair ability (Repair, Blacksmith, Handyman, Tinker: Proper Cleaning's Long Rest and Artificial Body). No goldens to re-record.
 - **Left untested, as built:** Info Seducer's Demonic boost ("Double Damage and Rolls": the record gives the same ×2 and no roll bonus), Weapon User's "All Weapons can interrupt Penetration" (the generic interrupt, not weapon-specific), Fragrant Mixture's Nosey Snout and Ars Goetia lines (already gaps).
 
-## Progress (versions 14 and 15, one session)
+## Version 15 (v0.7.98.0)
 
-- Version 14: done and committed (v0.7.97.0).
-- Version 15: started (the 40 entries below).
+- **Entries (40):** Professional Camera to Breedgasm (tier 5): Items (cameras, gags, vibrators, toys, oils, restraints, impact toys), nine Blessings and two Curses. Checks `cc15.*` (38; Strap-On Gag's line and Breedgasm's row are gaps). Maps `tools/quote-map-v15*.json` (Sewing Kit's, Photoacoustic Microphone's and Tentacle Gag's quotes are hand-anchored on the entry's title). Fixed:
+  - **Handcuffs:** "Equipped Protective Gear or Armor on Upper Limbs will prevent Handcuffs from being Placed or Worn" wasn't enforced. A new record slot `placeBlock` (read by `pePlaceOn`, advanced2.js) and an `equipBlock` call `armsGuarded`.
+  - **Silicone Butt Plug:** the size's Violate Penalty and OD weren't built (its partial row). The held Plug now has a Size picker; the inserting Violate Roll takes `PLUG_VIO` (0 … 20), and placing it sets `PLUG_OD` (5 … 30). Its table rows went from gaps to checked, and the **Silicone Butt Plug** row came off the partial table.
+- **Partial table: one row added, one removed:**
+  - Added: **Breedgasm**: the birth exposing them (unequipping what covers the Pussy or Ass) and taking their whole turn, no Impregnation until the birth, the Curse Egg crushed by someone else (docile and obedient for 5 turns). The rest (10 turns at −2 per turn, the Struggle delay at −5, Ahegao and the Curse Egg, the Forced effects) works.
+  - Removed: **Silicone Butt Plug** (built).
+- **Strap-On Gag:** "Max Penetration: Stage 5" belongs to Violate Rolls against the gag (its existing row), so that line is now a gap.
+- **Rad Wheels:** aligned with Magnetic Rise and the Jetpack: each change of Position costs 1 AP less while one is in use (v14 had the first move each turn); `cur.wheelTurn` is gone again.
+- **Bulk slice:** Material Means' Easy Weight Reference (Wood, Metal, Exotic), `bulk.easyWeight`. Wrong: the modification rounded the Weight down (Light Wood 0, Exotic 0); the table gives 0.25 and 0.5. The Item Modification now keeps the fraction; Material Alteration's casting (`m.spell`) still rounds down, as its own text says (`s3.wood` now builds its mod as the Spell's).
+- **Sample:** seed 15501, 10 claims, 2 failed, both fixed:
+  - Pregnancy, Stage 5: Squeezing Contractions (the Ejaculation threshold of whatever penetrates her Pussy −20%) was missing (fixed, `s15.squeezing`: an `always.sensPost` on Extra Tight Pussy's record calls `ejacTighten` for a Stage 5 host).
+  - Breath "neither Physical or Magical": its roll took every Attack modifier (fixed, `s15.breath`: `noMods` on Draconic Spirit's special, as the T.I.E.D.U.P beam).
+  - Passed: the d25 Top Eighty Percent (6 ~ 25), D.R.A.I.N's description, Codependency's doubled grants, Starry turning into Jaded, Dedicated Warrior's Combat Pragmatist (Shields, Pacification Equipment, Unique doubled), Wall's Counter Barrier, Scavenger's 49 (Ass Onahole: Gripping), Empyreal Plane's Far ×2 / Distant ×4.
+- **Ruling questions (Open):** which modifiers Breath loses; Handcuffs' "Upper Limbs"; whose Violate the Plug's Penalty applies to; Material Means vs Material Alteration rounding. The Rad Wheels question was updated. Assumed answers in RULES-FOR-CLARIFICATION.md.
+- **Full check:** interactions 26 / 26, rules 1183 / 1183, files 71 / 71. Tables: 1 difference (Breath's special, now with `noMods`). Goldens 2437 / 2441: the two Draconic Spirit scenarios (Breath's roll without its modifiers, 59 → 74) and the two Silicone Butt Plug scenarios (OD 0 → 5, a Feathery Plug). All four re-recorded in one job.
+- **Left untested, as built:** Anal Beads' "considered Equipped even at Stage 1", Animal Gear's "can only Restrict One Arm or Leg", Continence's "Result of a Failed Resistance Roll" and "100 Strength" for Impregnation (by hand; its ruling covers Semen), Imperious' Master of One Static Strength 200, Info Seducer's Demonic boost (from version 14).
 
-## Version 15 (v0.7.98.0): start here
+## Version 16 (v0.7.99.0): start here
 
-Version 14 was done in the session started 2026-11-24 for versions 14 and 15; if that session stopped, pick up version 15 here (fresh context, same folder, no worktree, current branch).
+Handoff written 2026-11-24 at the end of version 15. Start a new session (fresh context, same folder, no worktree) for versions 16 and 17. The working folder is `C:\Users\justi\Documents\FH-4.5-CC v0.5.4`; stay on the current branch.
 
-### The 40 entries for version 15
-The next 40 not-done rows of `build/test/entry-queue.json` (91 left after version 14): Professional Camera, Flashlight, Sewing Kit, Iron Bell, Photoacoustic Microphone, Magnetic Rise, Shock Collar Remote, Ring Gag, Strap-On Gag, Funnel Gag, Tentacle Gag, Wand Vibrator, Rabbit Vibrator, Payload Vibrator, Nipple Ring Vibrator, Clit Ring Vibrator, Anal Beads, Silicone Butt Plug, Crystal Butt Plug, Lube, Aphrodisiac Oil, Brainwash Oil, Zip Tie, Handcuffs, Animal Gear, Paddle, Cane, Balanced Flogger, Leather Bullwhip, Continence, Faith, Galvanize, Imperious, Poise, Seal, Self-Sufficiency, Tithe, Violence, Attraction, Breedgasm.
-- Checks `cc15.*`, sample `s15.*` (seed 15501), inserted before `// ---- claim check v14 sample`.
-- Write the test block in a scratch file first (`build/test/tools/v15-block.js`, never committed) and re-insert from it.
+### The 40 entries for version 16
+The next 40 not-done rows of `build/test/entry-queue.json` (51 left after version 15): Command, Cumdiction, Forlorn, Futafication, Gaze, Glow, Lesser, Libido, Messaging, Mindmelt, Pheromone, Reprogram, Sensitivity, Slave, Suffer, Sway, Task, Wombgasm, Godly, Panacea, Entwined Lives, Quick Prayer, Refined Gold, The Power of Friendship, Glitter Glue, Impeccable Timing, Adaptive Immunity, Mother of Learning, Social Faux Pas, Saintly Aura, Lesser Key, Blaze of Glory, Justice Enforcer, A Little Beastly, Mutual Feelings, Desperate Strength, Cocky Bitch, Flasher, Freedom, Spank Material.
+- Most are Curses and Blessing / Curse Traits: their claims are in the `Curses` book (the queue's `b` says Curse / BCTrait / Blessing); each Curse's whole Description … Counterpart row is one claim.
+- Checks `cc16.*`, sample `s16.*` (seed 16611), inserted before `// ---- claim check v15 sample`. Version 17 (the next version after v0.7.99.0) takes the last 11 entries the same way: `cc17.*`, `s17.*`, seed 17721, inserted before `// ---- claim check v16 sample`. After version 17 the queue is empty: the next step is building out the partial table (see "After every entry is checked").
+- Write the test block in a scratch file first (`build/test/tools/v16-block.js`, never committed) and re-insert from it; keep a "Progress" list here as you go, so another session can take over.
+- The session for versions 14 and 15 used two scratchpad helpers worth rewriting: a dump script (each queued entry's claims plus its `REG(...)` block) and an insert script (replace the region from `  // ---- claim check v<N> ` up to `  // ---- claim check v<N-1> sample` with the block file).
 
-### How versions 2 to 13 were run (do the same)
+### How versions 2 to 15 were run (do the same)
 1. **Dump the claims and code.** For the 40 names, write each entry's claims (`require("./claims.js").check().all`, filtered by `sec`) and its `REG(...)` block to a scratch file, and read them against `build/raw/gdoc/rulebook.txt`.
 2. **One test per entry,** in a block `// ---- claim check v3` in `build/test/rules.js`, ids `cc3.<name>`. Insert it before `// ---- Base Mechanics batch 2`. Use the helpers from the cc2 block (`pair`, `cast`, `it2`, `IT`, `wpn`, `h.give`, `h.roll`, `h.accept`, `h.go`, `compute(A).rolls.X.add`, `compute(A).dice`).
 3. **Every new check needs a rulebook quote** in `build/test/rule-sources.json` (`{b, q}`, where b is Base, Body, Soul, Physical, Magic, Items or Curses; quotes support " … "). Otherwise the build stops ("checks without a source"). Version 2 generated the quotes from each entry's claim text and validated them with `require("./rule-sources.js").find(b, q)`. Add the quotes as new keys before the file's closing brace; don't re-stringify the whole file.
@@ -470,3 +486,8 @@ It prints nothing when each check covers exactly its claims. A "Requires …" li
 - A header line repeated word for word in the next entry (Rolled Gauze's is Compression Wrap's) can't be quoted alone: write its quote by hand, anchored on the previous entry's last line ("Wrap it tight to keep it stable … <header>").
 - Rules helpers that return the first truthy value (`smBot` returns `p.bot`) need `!!` in the expected array.
 - In Git Bash, GNU sed reads `` \` `` as the start of the buffer: don't use sed to unescape backticks in a patch script.
+
+### Version 15 lessons
+- A quote anchored on the previous claim marks that claim checked too, even for a partial span: anchor a repeated line on the entry's title ("Sewing Kit … <header>"), and check the coverage output for borrowed gap lines.
+- `pair()` leaves `ST` on the second character, so `sensBest` takes its "(higher of two)" path there; `ejacTighten` rewrites "Top N%" to lower-case "top".
+- Records already have readings for wording such as "+N AP for Position Change" (Jetpack, Magnetic Rise): grep for them before choosing a new one.

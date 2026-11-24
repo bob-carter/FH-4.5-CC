@@ -524,8 +524,27 @@ function keyTargets(st) {
 REG("Handcuffs", {
   order: 5,
   // "Two Arms or Legs can be Restrained Together": two Arms or two Legs
-  twoLimb: "pair"
+  twoLimb: "pair",
+  // "Equipped Protective Gear or Armor on Upper Limbs will prevent Handcuffs from being Placed or Worn" (the Arms)
+  placeBlock(T) {
+    return armsGuarded(T) ? "Armor or Protective Gear on their Arms prevents Handcuffs" : "";
+  },
+  equipBlock(st) {
+    return armsGuarded(st) ? "Armor or Protective Gear on their Arms prevents Handcuffs" : "";
+  }
 });
+// an equipped Armor Piece or Protective Gear covering an Arm (Handcuffs)
+function armsGuarded(st) {
+  return (
+    !st.simpleCloth &&
+    (st.clothes || []).some(
+      c =>
+        c.eq !== false &&
+        (c.layer === "Armor" || (CLOTHES.find(y => y.n === c.name) || {}).group === "Protective Gear") &&
+        Object.keys(c.parts || {}).some(p => /Arm/.test(p))
+    )
+  );
+}
 REG("Special Key", {
   // lock / unlock one paired piece you placed: locked, its Roll Strength doubles and it can't simply be taken off
   itemUI: (st, o, i) => {

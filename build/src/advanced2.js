@@ -262,6 +262,9 @@ function pePlaceOn(A, T, o, a) {
   {
     const sz = sizePEBlock(A, T, o); // Size Matters on a character it doesn't suit
     if (sz) return sz;
+    const pb = REGS[BYKEY[o.key].n] && REGS[BYKEY[o.key].n].placeBlock; // a record's own placing condition (Handcuffs)
+    const pbx = typeof pb === "function" ? pb(T, o, a) : "";
+    if (pbx) return itemName(o) + " can't be placed: " + pbx;
     const bw = bwHeadBlock(T, BYKEY[o.key]);
     if (bw) return "Brainwashing Headphones can't be placed: " + bw;
     // Gags: Must Target the Head to Place; Only One Gag on or Equipped to the Head at one time

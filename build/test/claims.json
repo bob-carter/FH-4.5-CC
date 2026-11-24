@@ -15623,8 +15623,8 @@
    "why": "Strap-On Gag: Violate Rolls against it and with the wearer's Head; Exotic / Cursed Dildo properties (the partial table)"
   },
   "Items|Strap-On Gag|Max Penetration: Stage 5. Prevents Oral Penetration and using Consumables.": {
-   "s": "built",
-   "where": "entry Strap-On Gag (its data / registry record)"
+   "s": "gap",
+   "why": "Max Penetration: Stage 5 belongs to Violate Rolls against the Strap-On Gag, which aren't built (the Strap-On Gag row); blocking Oral Penetration and Consumables is"
   },
   "Items|Funnel Gag|Passive | Initiated By Grapple | Weight: Medium | Wearable: Body Adornment | Roll Strength: 50 | OD ": {
    "s": "built",
@@ -15947,28 +15947,28 @@
    "where": "entry Silicone Butt Plug (its data / registry record)"
   },
   "Items|Silicone Butt Plug|Feathery | +1 | 0 | 5": {
-   "s": "gap",
-   "why": "Silicone Butt Plug: the Violate penalty by size (the partial table)"
+   "s": "built",
+   "where": "entry Silicone Butt Plug (PLUG_SIZE, PLUG_VIO, PLUG_OD: reg/item-followups.js)"
   },
   "Items|Silicone Butt Plug|Light | +2 | 4 | 10": {
-   "s": "gap",
-   "why": "Silicone Butt Plug: the Violate penalty by size (the partial table)"
+   "s": "built",
+   "where": "entry Silicone Butt Plug (PLUG_SIZE, PLUG_VIO, PLUG_OD: reg/item-followups.js)"
   },
   "Items|Silicone Butt Plug|Medium | +4 | 8 | 15": {
-   "s": "gap",
-   "why": "Silicone Butt Plug: the Violate penalty by size (the partial table)"
+   "s": "built",
+   "where": "entry Silicone Butt Plug (PLUG_SIZE, PLUG_VIO, PLUG_OD: reg/item-followups.js)"
   },
   "Items|Silicone Butt Plug|Heavy | +8 | 12 | 20": {
-   "s": "gap",
-   "why": "Silicone Butt Plug: the Violate penalty by size (the partial table)"
+   "s": "built",
+   "where": "entry Silicone Butt Plug (PLUG_SIZE, PLUG_VIO, PLUG_OD: reg/item-followups.js)"
   },
   "Items|Silicone Butt Plug|Cumbersome | +16 | 16 | 25": {
-   "s": "gap",
-   "why": "Silicone Butt Plug: the Violate penalty by size (the partial table)"
+   "s": "built",
+   "where": "entry Silicone Butt Plug (PLUG_SIZE, PLUG_VIO, PLUG_OD: reg/item-followups.js)"
   },
   "Items|Silicone Butt Plug|Leaden | +32 | 20 | 30": {
-   "s": "gap",
-   "why": "Silicone Butt Plug: the Violate penalty by size (the partial table)"
+   "s": "built",
+   "where": "entry Silicone Butt Plug (PLUG_SIZE, PLUG_VIO, PLUG_OD: reg/item-followups.js)"
   },
   "Items|Crystal Butt Plug|Active | Initiated By Violate | Weight: Medium | Insertable: Ass | Max Penetration Stage: 5 | OD 20/": {
    "s": "built",
@@ -47038,8 +47038,8 @@
    "where": "entry Attraction (its data / registry record)"
   },
   "Curses|Breedgasm|Description A crystallization of dominance over their Body. They will become 'Pseudo-Pregnant', givi": {
-   "s": "built",
-   "where": "entry Breedgasm (its data / registry record)"
+   "s": "gap",
+   "why": "Partly built (the Breedgasm row): the birth exposing and unequipping what covers the Pussy or Ass and taking their whole turn, no Impregnation until the birth, and the Curse Egg crushed by someone else (docile and obedient for 5 turns) aren't"
   },
   "Curses|Chained|Description If anyone kisses them, regardless of consent, they will have intrusive sexual fantasies ": {
    "s": "built",

@@ -1414,6 +1414,15 @@ REG("Extra Tight Pussy", {
     sensPost(host, o, st) {
       if (!hasName(host, "Vice Grip")) ejacTighten(host, st, 20, "Extra Tight Pussy");
     }
+  },
+  // Pregnancy, Stage 5: Squeezing Contractions: "Threshold for Ejaculation for Cocks or Tentacles Penetrating her Pussy is lowered by
+  // 20%" (Base Mechanics, a shared rule on this record's always slot, next to its own threshold rule)
+  always: {
+    sensPost(st) {
+      TABS.filter(t => t !== st && t.preg && String(t.preg.stage) === "5").forEach(t =>
+        ejacTighten(t, st, 20, "Squeezing Contractions")
+      );
+    }
   }
 });
 // Femininity / Masculinity Symbol: 20 PP = +1 to a chosen roll or damage until the battle ends; lost (and d10 dice) on a forced Orgasm / Ejaculation

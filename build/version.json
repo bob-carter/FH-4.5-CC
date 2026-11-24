@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.97.0",
+  "version": "0.7.98.0",
   "changelog": [
+    {
+      "v": "0.7.98.0",
+      "date": "2026-11-24",
+      "notes": [
+        "Claim check v15: 40 entries tested: Handcuffs can't be placed or worn over Armor or Protective Gear on the Arms; Silicone Butt Plug's size gives its Violate Penalty on the inserting Violate Roll and its OD (the table now built); Strap-On Gag's Max Penetration line and parts of Breedgasm recorded as gaps",
+        "Claim check v15 bulk: Material Means' Easy Weight Reference: the Item Modification keeps fractional Weight (Light Wood 0.25); Material Alteration's casting still rounds down; Rad Wheels now read as Magnetic Rise (each change of Position 1 AP less)",
+        "Claim check v15 sample fixes: Pregnancy Stage 5's Squeezing Contractions lower the Ejaculation threshold of whatever penetrates her Pussy by 20%; Breath's roll takes no Characteristic or Trait modifiers"
+      ]
+    },
     {
       "v": "0.7.97.0",
       "date": "2026-11-24",
