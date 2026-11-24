@@ -79,7 +79,6 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Silver Heart (Soul) | "Max Blessing Strength ÷ 5"; Sanitization table columns | Whose Max Blessing Strength (the highest Blessing they hold)? | The highest Strength among their Blessings; the table read as Minor 5 / 10 / 15 … Magnificent 25 / 50 / 75 (Single / AOE / Omni). |
 | Bodysack (Item) | "needs to make Simultaneous Successful Escape Rolls within the Same Turn. Upon being fully stuffed inside, this will increase to Four" | How many at half? | Two at half, four once stuffed in fully. |
 | Full Nelson / Mating Press (Physical) | "as long as they make at least One Successful Violate Roll per Turn" | When does it end? | When a whole turn of the held character passes with no Violate from the holder accepted. |
-| Serpentine Creature: Snake Body HP (Body · Non-Human) | "Snake Body replaces Legs and is given 40 HP as the Default." The Base Default HP section lists the Snake Body among the Extra Parts that "must be distributed at least 1 HP" (ruling 2026-11-21: they start at 1 HP). | Does the Snake Body start at 40 HP (the two Legs' 20 + 20 it replaces) or at 1 HP like the other Extra Parts? | 1 HP, by the 2026-11-21 ruling (claim check v8). |
 
 ## Settled (user rulings)
 
@@ -88,6 +87,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Entry | Ruling |
 |---|---|
 | Sweet Suffocation: Sensitivity Roll | The smothered Opponent makes the Non-Erotic Sensitivity Roll at the end of their turn, as written. Built in v0.7.88.1 (a `turnEnd` hook; `cc5.sweetSuff`). 2026-11-24. |
+| Serpentine Creature: Snake Body HP | The Snake Body starts at its own 40 HP Default (it replaces the Legs), not at 1 HP like the other Extra Parts of the 2026-11-21 ruling. Built in v0.7.91.1 (engine.js; `cc8.serpentine`). 2026-11-24. |
 | Time Shift: Immortal | An Immortal character is Immune to Time Shift (as built). 2026-11-24. |
 | Stop: Obedience Collar | The Obedience Collar isn't affected by Stop; only Iron Bell, Task and Command are refused (as built). 2026-11-24. |
 | Hold It In: Damage | The Damage doubled after the 3rd Delay is the Sexual Damage of the Sensitivity Roll that forced the Ejaculation, to the Main Body (Mana Loss doubled as before). Built in v0.7.86.1 (`cc3.holdItIn`). 2026-11-24. |

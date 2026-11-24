@@ -952,8 +952,9 @@ function compute(st) {
   }
   // the Extra Parts (Default HP, Doc of 2026-11-21: extra Heads, Arms and Legs, Horns, Tongue, Tails, Snake Body, Tentacles) start at
   // 1 HP; they 'must be distributed at least 1 HP from their Max Total' (user ruling 2026-11-21: start them at 1 HP)
+  // The Snake Body keeps its own 40 HP Default: it replaces the Legs (user ruling 2026-11-24)
   parts.forEach(p => {
-    if (p.src && /Arm|Leg|Head|Horn|Tongue|Tail|Snake Body|Tentacle/.test(p.n)) p.def = 1;
+    if (p.src && /Arm|Leg|Head|Horn|Tongue|Tail|Tentacle/.test(p.n)) p.def = 1;
   });
   C.parts = parts;
   // an Enemy Horde: every body part's HP × the number of members (Base Mechanics p.91)

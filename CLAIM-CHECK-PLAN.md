@@ -236,7 +236,7 @@ Small gaps found while checking are built in the version that finds them, or the
   - Socks could be targeted under Footwear or a Lower Leg Armor Piece (`noAim`).
   - Holy's One-Man Army doubled Direct Damage on Hordes but not True Damage (`trueApply`).
   - Passed: Pregnancy's Increased Flow, the Pinafore preset, Extreme Endurance, Armless, Immortal and Cleave, Cast From Body, Burdened Blow, Womanhood's cost table.
-- **Ruling question** (RULES-FOR-CLARIFICATION.md, Open): Serpentine Creature's Snake Body: its own text gives it 40 HP as the Default, but the Base Default HP section (ruling 2026-11-21) starts the Extra Parts, Snake Body included, at 1 HP. Assumed: 1 HP, as built.
+- **Ruling question** (RULES-FOR-CLARIFICATION.md, Open): Serpentine Creature's Snake Body: its own text gives it 40 HP as the Default, but the Base Default HP section (ruling 2026-11-21) starts the Extra Parts, Snake Body included, at 1 HP. Answered 2026-11-24: 40 HP; built in v0.7.91.1.
 - **Left untested, as built:** Animal Ears with Blind Savant at range, Shield Bearer's OD and Negation details, Super Mode's MR and SD, Popularity Contest's Shield and Barrier dice, Item Proficiency's other categories, Scavenger's weights, Milk Rifle's OD column, Toxicology's uses and self-poisoning, Wondrous Wings' fall, Serpentine's Lewd and Penetration coil, Clothing Powered's table, Animalistic.
 
 ## Version 9 (v0.7.92.0): start here

@@ -14532,6 +14532,10 @@
  ],
  "hp.extraParts21": [
   {
+   "r": "The Snake Body starts at its own 40 HP Default (it replaces the Legs), not at 1 HP like the other Extra Parts.",
+   "d": "2026-11-24"
+  },
+  {
    "b": "Base",
    "q": "All the following Extra Parts must be distributed at least 1 HP from their Max Total in order to use them."
   },
@@ -19960,6 +19964,14 @@
   {
    "b": "Body",
    "q": "Just like a snake, they can initiate a Grapple Roll with their Snake Body by coiling themselves around their Opponent. It can Bind All Limbs within 2 Turns, starting with their Legs or Snake Body on the First Turn and Main Body on the Second Turn to completely Bind All Remaining Limbs. Once completely Bound, Escaping will require Four Simultaneous Escape Rolls against their One Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Snake Body replaces Legs and is given 40 HP as the Default."
+  },
+  {
+   "r": "The Snake Body starts at its own 40 HP Default (it replaces the Legs), not at 1 HP like the other Extra Parts.",
+   "d": "2026-11-24"
   }
  ],
  "cc8.clothingPowered": [

@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.91.0",
+  "version": "0.7.91.1",
   "changelog": [
+    {
+      "v": "0.7.91.1",
+      "date": "2026-11-24",
+      "notes": [
+        "Serpentine Creature: the Snake Body starts at its own 40 HP Default, as it replaces the Legs (ruling 2026-11-24)"
+      ]
+    },
     {
       "v": "0.7.91.0",
       "date": "2026-11-24",
