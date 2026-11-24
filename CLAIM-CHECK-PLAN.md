@@ -287,6 +287,7 @@ The next 40 not-done rows of `build/test/entry-queue.json` (tier 5): Siphoning, 
 14. **Report:** the entries tested, what failed and was fixed, the bulk slice, the sample's failure count, the full-check numbers and the ruling questions (with your assumed answers). Add a "Version 10" section here and the questions to RULES-FOR-CLARIFICATION.md (Open).
 
 ### Standing rules (from the user)
+- **One session per two versions** (user 2026-11-24, to keep token use down): from version 10 on, each session runs two versions (each with its own bump, full check, commit and zip), then starts a new session (fresh context, same folder, no worktree) for the next two, pointing it at the next "start here" section. Read code by grepping each entry's record; read the full code only for entries whose check fails.
 - **Local only:** never mention GitHub, pushing or PRs. Never switch branches, stash or reset.
 - **One full check per version;** use the quick checks while working.
 - **The rulebook** (`build/raw/gdoc/rulebook.txt`) is the source of truth. Rulings go to RULES-FOR-CLARIFICATION.md and to `rule-sources.json` as `{r, d}`.
