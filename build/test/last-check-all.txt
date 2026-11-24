@@ -1,10 +1,12 @@
-Full check: current v0.7.84.0 against HEAD (1cb3839)
-Goldens: 2413 / 2441 match; 28 differ: Magic:Push & Pull|H (entry action: state/log), Magic:Push & Pull|E (entry action: state/log), Magic:Fling|H (entry action: state/log), Magic:Fling|E (entry action: state/log), Magic:Reverse|H (entry action: state/log), Magic:Reverse|E (entry action: state/log), Magic:Rewind|H (entry action: state/log), Magic:Rewind|E (entry action: state/log), Magic:Exchange|H (entry action: state/log), Magic:Exchange|E (entry action: state/log), Magic:Event Horizon|H (entry action: state/log), Magic:Event Horizon|E (entry action: state/log), Magic:Singularity|H (entry action: state/log), Magic:Singularity|E (entry action: state/log), Magic:Item Flux|H (entry action: state/log), Magic:Item Flux|E (entry action: state/log), Magic:Living Item|H (entry action: state/log), Magic:Living Item|E (entry action: state/log), Magic:Perfect Fit|H (entry action: state/log), Magic:Perfect Fit|E (entry action: state/log) …
+Full check: current v0.7.85.0 against HEAD (d3bcccc)
+Goldens: 2431 / 2441 match; 10 differ: Body:No Bindings Necessary|H (setup: state), Body:No Bindings Necessary|E (setup: state), Magic:Item Shift|H (entry action: state/log), Magic:Item Shift|E (entry action: state/log), Magic:Material Alteration|H (entry action: state/log), Magic:Material Alteration|E (entry action: state/log), Magic:Forge|H (entry action: state/log), Magic:Forge|E (entry action: state/log), Magic:Enhancement|H (entry action: state/log), Magic:Enhancement|E (entry action: state/log)
 Interactions: 26 / 26 match
-Tables: 3 differences (469 entries)
+Tables: 4 differences (469 entries)
+  ABIL Explosive Cook: differs
   SR Sneak Peek Distraction: differs
-  SR R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster): differs
-  SR Explosive Crash: differs
-Rules: 626 / 626 pass
+  TRAIT_BOOSTS : key order differs
+  TRAIT_BOOSTS Tainted: added
+Rules: 666 / 667 pass
+  cc1.sneakPeek: expected [1,1,0,0], got [1,1,0,1]
 Files: 71 / 71 pass
-FAILED in 141 s
+FAILED in 196 s

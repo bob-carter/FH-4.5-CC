@@ -390,6 +390,12 @@ REG("Breath Play", {
   }
 });
 REG("Breathless Succession", {
+  order: 30,
+  // Dedicated Warrior (~Item Mastery~): +5 Offensive Roll when using Breathless Succession
+  mods(st) {
+    if (st.roll && st.roll.breathless && regRule(st, "dwUpgrades"))
+      return [["OFF", 5, "Breathless Succession (Dedicated Warrior)"]];
+  },
   ability: {
     toggle: () => !!ST.roll.breathless,
     use: () => {
@@ -940,15 +946,52 @@ REG("Excitement", {
     }
   }
 });
+const cookBoom = () => E.find(e => e.b === "Item" && e.s === "Explosive");
 REG("Explosive Cook", {
   ability: {
-    ok: () => (inBattle() ? "Only during a Long Rest" : ""),
-    ui: () => pickTab([ST].concat(allies()), "who") + numIn("how many", 1),
-    use: i => {
-      const t = tabOf(i.t) || ST;
-      trkAdd(t, "boom", Math.max(1, +i.n || 1));
+    ok: () => (inBattle() ? "Only during a Long Rest" : cookBoom() ? "" : "no Explosive item"),
+    ui: () => {
+      const X = cookBoom();
       return (
-        tabName(t) + " +" + (+i.n || 1) + " Explosives" + (hasName(ST, "Demolition Delight") ? " (double damage)" : "")
+        pickTab([ST].concat(allies()), "who") +
+        numIn("how many", 1) +
+        (X && X.t && X.t.length
+          ? sel(
+              "",
+              X.t.map((x, j) => [j, x[0]]),
+              0,
+              'class="abil-in" data-in="k" style="width:auto" aria-label="Type"'
+            )
+          : "")
+      );
+    },
+    use: i => {
+      const t = tabOf(i.t) || ST,
+        X = cookBoom(),
+        n = Math.max(1, +i.n || 1),
+        k = Math.max(0, +i.k || 0);
+      t.items.push({
+        id: uid(),
+        key: X.key,
+        tier: k,
+        tier2: 0,
+        v: 0,
+        k: {},
+        c: {},
+        on: true,
+        eq: true,
+        qty: n,
+        mods: [],
+        madeBy: TAB_ID(ST)
+      });
+      return (
+        tabName(t) +
+        " +" +
+        n +
+        " " +
+        X.n +
+        (X.t && X.t[k] ? " (" + X.t[k][0] + ")" : "") +
+        (hasName(ST, "Demolition Delight") ? " (double damage)" : "")
       );
     }
   }
@@ -1486,7 +1529,12 @@ REG("Massage Therapist", {
   order: 5,
   orders: { peApplied: 5.02 },
   peApplied(by, o, r, init) {
-    if (/Lewd/.test(init)) log("Massage Therapist", tabName(by) + " may apply it twice in a row for 1 AP");
+    // Dedicated Warrior (~Item Mastery~): Three Times in a Row for 1 AP
+    if (/Lewd/.test(init))
+      log(
+        "Massage Therapist",
+        tabName(by) + " may apply it " + (regRule(by, "dwUpgrades") ? "three times" : "twice") + " in a row for 1 AP"
+      );
   }
 });
 REG("Mobile Pharmacy", {
@@ -1579,10 +1627,11 @@ REG("Natural Lube", {
   },
   // +10 per stack to Pacification Equipment started by Violate
   peApplied(by, o, r, init) {
-    const n = by.cur.lube | 0;
+    const n = by.cur.lube | 0,
+      per = regRule(by, "dwUpgrades") ? 20 : 10; // Dedicated Warrior (~Item Mastery~): +20 to the Roll
     if (n && /Violate/.test(init || "")) {
-      r.str = (r.str | 0) + 10 * n;
-      log("Natural Lube", "+" + 10 * n + " to the equipment's Roll Strength");
+      r.str = (r.str | 0) + per * n;
+      log("Natural Lube", "+" + per * n + " to the equipment's Roll Strength");
     }
   },
   always: {
@@ -1597,7 +1646,11 @@ REG("Natural Lube", {
     ok: () => ((ST.cur.lube | 0) >= 3 ? "Already stacked three times" : ""),
     use: () => {
       ST.cur.lube = (ST.cur.lube | 0) + 1;
-      return "+" + 10 * ST.cur.lube + " to Pacification Equipment started by Violate for the rest of the battle";
+      return (
+        "+" +
+        (regRule(ST, "dwUpgrades") ? 20 : 10) * ST.cur.lube +
+        " to Pacification Equipment started by Violate for the rest of the battle"
+      );
     }
   }
 });
@@ -1819,10 +1872,11 @@ REG("Professional Dom", {
     const e = BYKEY[r.key],
       M = peMeta(e);
     if (!/Violate/.test(init) || !M.maxStage) return;
-    r.stage = Math.min(2, M.maxStage, ST.penMax ?? 6);
+    const n = regRule(by, "dwUpgrades") ? 3 : 2; // Dedicated Warrior (~Item Mastery~): Three Stages
+    r.stage = Math.min(n, M.maxStage, ST.penMax ?? 6);
     const h = r.part === "Mouth" ? "Oral" : r.part;
     if (h in ST.pen) ST.pen[h] = Math.max(ST.pen[h] | 0, r.stage);
-    log("Professional Dom", e.n + " advances two stages");
+    log("Professional Dom", e.n + " advances " + (n === 3 ? "three" : "two") + " stages");
   }
 });
 REG("Proper Cleaning", {

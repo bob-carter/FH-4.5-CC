@@ -245,14 +245,44 @@ REG("Fling", {
     return tabName(t) + " flung, " + tabName(second) + " dodged (" + r + " vs " + ev + "): 5 True Damage" + sep;
   }
 });
+// Forge's raw material: an item on their person that uses OD with at least the Weight of what is Forged (Item Recycling), or their own
+// Clothes with the CD the Weight needs (Feathery 5, Light 10, Medium 20, Heavy 40); "" = it can be used
+const FORGE_CD = { 0: 5, 1: 10, 2: 20, 4: 40 };
+const forgeWhy = (t, o, k) => {
+  if (!k) return "choose what to Forge";
+  if (!o) return "choose the raw material (an item that uses OD, or their own clothing)";
+  if (t !== ST) return "the raw material must be on their person";
+  const w = itemProps(BYKEY[k], { key: k }).w;
+  if (o.parts) {
+    const need = FORGE_CD[w],
+      cd = Object.values(o.parts).reduce((a, p) => a + (p.cd | 0), 0);
+    if (need == null) return "Clothing can't be Forged into something that heavy";
+    return cd < need ? o.name + " has " + cd + " CD (" + need + " needed)" : "";
+  }
+  const P = itemProps(BYKEY[o.key] || {}, o);
+  if (!P.od) return itemName(o) + " doesn't use OD";
+  if (
+    /Magical Girl|Sentient Sex Doll/.test(itemName(o) + " " + (BYKEY[o.key] || {}).n) ||
+    modOn(o, "Magick Foci") ||
+    modOn(o, "Artifact of Power")
+  )
+    return itemName(o) + " can't be used to Forge";
+  return P.w < w ? itemName(o) + " is lighter than what is Forged" : "";
+};
 REG("Forge", {
+  spellOk: () => {
+    const { t, o } = pickItem();
+    return forgeWhy(t, o, ST.roll.itemOpt && BYKEY[ST.roll.itemOpt] ? ST.roll.itemOpt : null);
+  },
   spell: () => {
     const { t, o } = pickItem();
     const k = ST.roll.itemOpt && BYKEY[ST.roll.itemOpt] ? ST.roll.itemOpt : null;
-    if (!k) return "choose what to Forge";
-    if (o) {
-      const i = t.items.indexOf(o);
-      if (i >= 0) t.items.splice(i, 1);
+    const why = forgeWhy(t, o, k);
+    if (why) return why;
+    {
+      const L = o.parts ? t.clothes : t.items,
+        i = L.indexOf(o);
+      if (i >= 0) L.splice(i, 1);
     }
     ST.items.push({
       id: uid(),
@@ -1303,10 +1333,30 @@ REG("Item Reconstruction", {
   }
 });
 REG("Item Shift", {
-  spell: () => {
+  spellOk: () => {
     const { o } = pickItem();
     if (!o) return "choose the item";
-    o.shift = ST.roll.itemOpt || "Weapon";
-    return itemName(o) + " now works as a " + o.shift + " (same weight tier, same OD; reverts after battle)";
+    const why = shiftRefuse(o);
+    if (why) return why;
+    return shiftTargets(o).length ? "" : "nothing of the same Weight Tier to become";
+  },
+  spell: () => {
+    const { o } = pickItem();
+    const T = o ? shiftTargets(o) : [],
+      pick = T.find(([v]) => v === ST.roll.itemOpt) || T[0]; // the list shows the first one until another is picked
+    if (!o || shiftRefuse(o) || !pick) return "choose the item and what it becomes";
+    const was = itemName(o),
+      od = itemProps(BYKEY[o.key] || {}, o).od,
+      cut = pick[0].lastIndexOf("|"),
+      k = pick[0].slice(0, cut),
+      i = pick[0].slice(cut + 1);
+    if (!o.shiftFrom) {
+      o.shiftFrom = { key: o.key, tier: o.tier | 0, tier2: o.tier2 | 0 };
+      o.shiftOD = od;
+    }
+    o.key = k;
+    o.tier = +i;
+    o.tier2 = 0;
+    return was + " becomes " + pick[1] + " (OD " + od + " kept; reverts at the End of Battle)";
   }
 });

@@ -15642,6 +15642,10 @@
   {
    "b": "Body",
    "q": "Neutral Action | Cost: 1 AP | No Attack Rolls During Turn"
+  },
+  {
+   "r": "No Attack Rolls for the rest of the turn after using it; refused after an Attack Roll that turn.",
+   "d": "2026-11-24"
   }
  ],
  "cc1.toss": [
@@ -15694,6 +15698,10 @@
   {
    "b": "Magic",
    "q": "Requires an Equipped Soul Fragment | Can only be Cast with Anima."
+  },
+  {
+   "r": "Utility = the Ordinary, Supernatural and High Tech item sections.",
+   "d": "2026-11-24"
   }
  ],
  "cc1.voreior": [
@@ -15712,6 +15720,256 @@
   {
    "b": "Physical",
    "q": "All Explosives created by them will have their Damage Doubled."
+  },
+  {
+   "r": "Every Explosive the character carries counts as one they made (the sheet doesn't record who made it).",
+   "d": "2026-11-24"
+  }
+ ],
+ "cc2.itemShift": [
+  {
+   "b": "Magic",
+   "q": "Change Any One Item into a Weapon, Shield, Ammo, Explosion, Apparel, Utility, Pacification Equipment, or Something."
+  }
+ ],
+ "cc2.enhancement": [
+  {
+   "b": "Magic",
+   "q": "The Character can Imprint one of their Traits into Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something to transform them into an Enhanced Item."
+  }
+ ],
+ "cc2.frizzled": [
+  {
+   "b": "Body",
+   "q": "Release all the Mana within their Hair to create an Unavoidable AOE Mana Explosion that Targets All Near Characters."
+  }
+ ],
+ "cc2.onePony": [
+  {
+   "b": "Soul",
+   "q": "There are limitations to keep in mind depending on whether they chose to wield Combat Spells or a Magic Trait Spell."
+  }
+ ],
+ "cc2.breathless": [
+  {
+   "b": "Physical",
+   "q": "All Held Items that use the Same Roll Type can be used All at Once for the Same Amount of AP it would Cost to Use One."
+  }
+ ],
+ "cc2.ids": [
+  {
+   "b": "Magic",
+   "q": "The Number of Items that can be stored is infinite."
+  }
+ ],
+ "cc2.fashionista": [
+  {
+   "b": "Magic",
+   "q": "Eww! That Style is so last season! Change the Style of Any Clothing to your liking."
+  }
+ ],
+ "cc2.material": [
+  {
+   "b": "Magic",
+   "q": "Change the properties of One Weapon, Shield, or Something into one of the below Materials, shifting its stats for the Remainder of the Battle."
+  }
+ ],
+ "cc2.forge": [
+  {
+   "b": "Magic",
+   "q": "Permanently create One Weapon, Shield, Ammo, Explosive, Apparel, Utility, Pacification Equipment, or Something."
+  }
+ ],
+ "cc2.loom": [
+  {
+   "b": "Curses",
+   "q": "Description The Clothing you wear is an expression of your persona to the world."
+  }
+ ],
+ "cc2.memorandum": [
+  {
+   "b": "Curses",
+   "q": "Description Prophetic dreams that have the potential to change the course of your fate."
+  }
+ ],
+ "cc2.charm": [
+  {
+   "b": "Curses",
+   "q": "The Character can direct the Effects of Pheromone at Far or Distant Opponents, forcing them to exclusively Target them."
+  }
+ ],
+ "cc2.multiBreasted": [
+  {
+   "b": "Body",
+   "q": "One Extra Pair will Double the MM Bonus, Evasion Penalty, MJ, and Mana Loss during Lactation."
+  }
+ ],
+ "cc2.noseySnout": [
+  {
+   "b": "Body",
+   "q": "If used with Blind Savant, the Dice Size Penalty against Far and Distant Opponents is Removed due to their extremely heightened sense of smell."
+  }
+ ],
+ "cc2.shapeshifter": [
+  {
+   "b": "Body",
+   "q": "Slow Transformation One Main and Secondary Body Characteristic can be Added, Changed, or Removed for 1 AP."
+  }
+ ],
+ "cc2.multiArmed": [
+  {
+   "b": "Body",
+   "q": "- -5 Offensive Roll for Each Extra Arm (Max -30 Roll)."
+  }
+ ],
+ "cc2.multiHeaded": [
+  {
+   "b": "Body",
+   "q": "Having Additional Heads does make Targeting them much easier."
+  }
+ ],
+ "cc2.maternal": [
+  {
+   "b": "Body",
+   "q": "Dribble | Automatically given upon taking this Characteristic."
+  }
+ ],
+ "cc2.paddedPaws": [
+  {
+   "b": "Body",
+   "q": "Even Opponents with Blind Savant or Animal Ears will have a hard time tracking them down."
+  }
+ ],
+ "cc2.tinkerDW": [
+  {
+   "b": "Soul",
+   "q": "Professional Dom | All Pacification Equipment initiated by Violate Rolls will advance Three Stages with a Successful Roll."
+  }
+ ],
+ "cc2.reverence": [
+  {
+   "b": "Curses",
+   "q": "Description What it means to Bless and be Blessed."
+  }
+ ],
+ "cc2.womanhood": [
+  {
+   "b": "Curses",
+   "q": "Description A sacred symbol of femininity and worshipped by many."
+  }
+ ],
+ "cc2.hyperSens": [
+  {
+   "b": "Body",
+   "q": "The Non-Erotic Sensitivity Roll for the Chosen Body Part will be given an Additive Modifier in exchange for a Bonus in either MM or MR."
+  }
+ ],
+ "cc2.noBindings": [
+  {
+   "b": "Body",
+   "q": "Aiming is so much easier when she doesn’t have any heavy Breast messing with her center of mass."
+  }
+ ],
+ "cc2.extraQuiet": [
+  {
+   "b": "Body",
+   "q": "Thanks to their smaller form, they are better equipped to remain silent and unnoticeable while sneaking."
+  }
+ ],
+ "cc2.multiLegged": [
+  {
+   "b": "Base",
+   "q": "Each Additional Leg they have will equate to an Additional +4 Evasion."
+  }
+ ],
+ "cc2.tainted": [
+  {
+   "b": "Soul",
+   "q": "Characters can intentionally Brand themselves with Curses, gaining their Effects in Battle as Traits without the need to spend TP."
+  }
+ ],
+ "cc2.inferiority": [
+  {
+   "b": "Curses",
+   "q": "Description When someone has their way with them, they will perceive themselves as inferior to them and may even begin worshiping them."
+  }
+ ],
+ "cc2.dontThink": [
+  {
+   "b": "Body",
+   "q": "Let your instincts guide you."
+  }
+ ],
+ "cc2.thickOatmeal": [
+  {
+   "b": "Body",
+   "q": "Their cheeks are so Plump and squishy that it makes it hard to start Penetrating their Ass."
+  }
+ ],
+ "cc2.milker": [
+  {
+   "b": "Body",
+   "q": "Huge, bulbous Tentacle with transparent round sacks and suction cup-like head."
+  }
+ ],
+ "cc2.idolLove": [
+  {
+   "b": "Soul",
+   "q": "They absolutely love showing themselves off to others."
+  }
+ ],
+ "cc2.dildoGag": [
+  {
+   "b": "Items",
+   "q": "Prevents Oral Penetration and using Consumables."
+  }
+ ],
+ "cc2.surgical": [
+  {
+   "b": "Body",
+   "q": "Their magnificent control over Combat Spells allows them to strike with devastating accuracy capable of inflicting Any Physical Status Effect at the Cost of Halving (Rounded Down) Spell Damage."
+  }
+ ],
+ "cc2.gritted": [
+  {
+   "b": "Body",
+   "q": "Get that filthy thing away! Anything trying to pry their Mouth open will be met with tightly closed Lips and an angry look."
+  }
+ ],
+ "cc2.slurp": [
+  {
+   "b": "Body",
+   "q": "Their talent with gagging on Cocks and Tentacles is phenomenal."
+  }
+ ],
+ "cc2.slickWalls": [
+  {
+   "b": "Body",
+   "q": "The insides of her Pussy feel like heaven."
+  }
+ ],
+ "cc2.possessive": [
+  {
+   "b": "Body",
+   "q": "No pulling out."
+  }
+ ],
+ "bulk.requires": [
+  {
+   "b": "Body",
+   "q": "Requires Polemokinesis and either Studious, Intellectualist, or Belletristic"
+  }
+ ],
+ "s2.detach": [
+  {
+   "b": "Body",
+   "q": "Along with being unable to use the Detached Body Parts for Actions associated with them, the Character will suffer Evasion or Offensive Roll Penalties depending on what is not currently attached."
+  }
+ ],
+ "s2.explosiveCook": [
+  {
+   "b": "Physical",
+   "q": "The Character can assemble Any Number of Explosives and pass them out to their Allies whenever they have a Long Rest."
   }
  ]
 }

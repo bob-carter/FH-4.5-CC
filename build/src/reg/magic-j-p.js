@@ -518,10 +518,16 @@ REG("Mana Loan", {
 REG("Marked", {
   spellFx: () => ({ flags: { marked: 1 }, note: "Offensive Rolls against them use d100 and ignore negative modifiers" })
 });
+const alterable = o => /^(Weapons|Shields|Something)$/.test((BYKEY[o.key] || {}).s || "");
 REG("Material Alteration", {
+  spellOk: () => {
+    const { o } = pickItem();
+    return !o ? "choose the item" : alterable(o) ? "" : itemName(o) + " isn't a Weapon, Shield or Something";
+  },
   spell: () => {
     const { o } = pickItem();
     if (!o) return "choose the item";
+    if (!alterable(o)) return itemName(o) + " isn't a Weapon, Shield or Something";
     const mat = ST.roll.itemOpt && MATERIALS[ST.roll.itemOpt] ? ST.roll.itemOpt : "Metal";
     addMod(o, { n: "Material Means", material: mat, spell: 1, replace: 1 });
     return itemName(o) + " becomes " + mat + " (" + MATERIALS[mat].d + ")";

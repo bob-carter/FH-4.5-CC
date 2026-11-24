@@ -44,10 +44,12 @@ Each version also tests **10 random built claims**, drawn with `tools/sample-bui
 ### 4. Ruling questions in batches
 Unclear rule texts are collected while testing and asked once per version, at its end. Answers go to RULES-FOR-CLARIFICATION.md and into the rules checks (`rule-sources.json` `{r, d}`), as now.
 
-## One version per 20 entries tested
+## One version per 40 entries tested
+
+Version 1 tested 20; from version 2 on, 40 (user 2026-11-24).
 
 Each version contains:
-- 20 entries from the queue, plus whatever fixes they needed.
+- 40 entries from the queue, plus whatever fixes they needed.
 - One bulk slice.
 - The 10-claim sample.
 
@@ -56,7 +58,7 @@ Then one bump, one build, quick checks while working (`node build/test/claims.js
 - The sample's failure count.
 - The ruling questions.
 
-At 20 entries a version, the queue is about 32 versions. Tiers 1 to 3 (105 entries) take the first five or six versions.
+At 40 entries a version, the 611 entries left take about 16 more versions. Tiers 1 to 3 (105 entries) are done by version 3.
 
 ## Version 1 (v0.7.84.0)
 
@@ -66,3 +68,11 @@ At 20 entries a version, the queue is about 32 versions. Tiers 1 to 3 (105 entri
 - **Bulk slice:** the Curse ↔ Trait and Righteous Blessing ↔ Trait pair tables (about 90 rows, one loop each).
 - **Sample:** 10 random built claims.
 - **Tools committed with it:** `tools/inert.js`, `tools/queue.js`, the harness's null-twin comparison.
+
+## Version 2 (v0.7.85.0)
+
+- **Rulings from version 1:** all three settled (2026-11-24); Sneak Peek Distraction is also refused after an Attack Roll that turn.
+- **Entries (40):** the rest of tier 2 (Item Shift, Enhancement, Frizzled, Swift Form, One Spell Pony, Breathless Succession, Inter-Dimensional Storage, Fashionista, Material Alteration, Forge, Loom, Memorandum, Charm) and the first 27 of tier 3 (Multi-Breasted to Possessive Hold). Checks `cc2.*`.
+- **Bulk slice:** every "Requires" line against the sheet's requirement locks (`bulk.requires`): 235 locks, each names only what its text lists; 40 Requires lines have no lock (conditions rather than entries: a Status Effect, a count of Traits, a Soul Fragment, Milk).
+- **Sample:** 10 random built claims, 2 failed: Detachable's penalty table (fixed, `s2.detach`) and Explosive Cook (made no real Explosives; fixed, `s2.explosiveCook`).
+

@@ -453,6 +453,16 @@ REG("Possessive", {
     }
   }
 });
+REG("No Bindings Necessary", {
+  order: 30,
+  sync(st, o) {
+    const l = condLabel(o, "Attack vs Far");
+    if (!l) return;
+    const t = st.roll && st.roll.vs && tabOf(st.roll.vs),
+      r = t && t !== st ? rangeBetween(st, t) : "";
+    (o.c = o.c || {})[l] = r === "Far" || r === "Distant" ? 1 : 0;
+  }
+});
 REG("Possessive Hold", {
   order: 5,
   releaseBlock(st, o, hole) {

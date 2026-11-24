@@ -359,13 +359,12 @@ function doCombatRoll() {
     return;
   }
   {
-    const xq =
-      OFFR.includes(key) &&
-      rollTargets().find(
-        t => t !== ST && quietOn(t) && (fxFlag(t, "stealth") || fxFlag(t, "invisible") || fxFlag(t, "smoke"))
-      );
+    const xq = OFFR.includes(key) && rollTargets().find(t => t !== ST && quietStops(t, ST));
     if (xq) {
-      log("✕ Extra Quiet", tabName(xq) + " is hidden: Offensive Rolls against them are disabled");
+      log(
+        "✕ " + (pawsQuiet(xq) ? "Padded Paws" : "Extra Quiet"),
+        tabName(xq) + " is hidden: Offensive Rolls against them are disabled"
+      );
       commit();
       return;
     }
@@ -1398,6 +1397,8 @@ function doCombatRoll() {
   if (OFFR.includes(key)) {
     if (!offX) offRollAdd(ST);
     ST.cur.actedTurn = ST.cur.turn;
+    // an Attack Roll made on their own turn (Sneak Peek Distraction can't follow one)
+    if (key === "ATT" && !R._interrupt && !R._rx) ST.cur.atkTurn = ST.cur.turn;
     HID_E = fxFlag(ST, "invisible") || fxFlag(ST, "stealth") || null;
     dmgTxt += fxOnAttack();
   }

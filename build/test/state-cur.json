@@ -752,6 +752,11 @@
     "rest"
    ]
   },
+  "atkTurn": {
+   "lifetime": "saved",
+   "cleared": [],
+   "note": "the turn an Attack Roll was made on their own turn (Sneak Peek Distraction refused after one)"
+  },
   "peekTurn": {
    "lifetime": "saved",
    "cleared": [],

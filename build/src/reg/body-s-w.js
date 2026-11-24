@@ -217,7 +217,13 @@ REG("Sneak Peek Distraction", {
     def: ["RES"],
     zone: "NE",
     replace: 1,
-    ok: () => (isExposed(ST, "Chest") ? "Breasts are Exposed" : ""),
+    // No Attack Rolls During Turn: not after one this turn either (user 2026-11-24)
+    ok: () =>
+      isExposed(ST, "Chest")
+        ? "Breasts are Exposed"
+        : ST.cur.atkTurn === ST.cur.turn
+          ? "an Attack Roll was already made this turn"
+          : "",
     after: () => {
       ST.cur.peekTurn = ST.cur.turn;
     },

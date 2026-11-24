@@ -145,241 +145,281 @@
    "e": "Item Shift",
    "b": "Magic",
    "tier": 2,
-   "built": 2
+   "built": 2,
+   "done": "0.7.85.0"
   },
   {
    "e": "Enhancement",
    "b": "Magic",
    "tier": 2,
-   "built": 2
+   "built": 2,
+   "done": "0.7.85.0"
   },
   {
    "e": "Frizzled",
    "b": "Body",
    "tier": 2,
-   "built": 1
+   "built": 1,
+   "done": "0.7.85.0"
   },
   {
    "e": "Swift Form",
    "b": "Body",
    "tier": 2,
-   "built": 1
+   "built": 1,
+   "done": "0.7.85.0"
   },
   {
    "e": "One Spell Pony",
    "b": "Soul",
    "tier": 2,
-   "built": 1
+   "built": 1,
+   "done": "0.7.85.0"
   },
   {
    "e": "Breathless Succession",
    "b": "Physical",
    "tier": 2,
-   "built": 1
+   "built": 1,
+   "done": "0.7.85.0"
   },
   {
    "e": "Inter-Dimensional Storage",
    "b": "Magic",
    "tier": 2,
-   "built": 1
+   "built": 1,
+   "done": "0.7.85.0"
   },
   {
    "e": "Fashionista",
    "b": "Magic",
    "tier": 2,
-   "built": 1
+   "built": 1,
+   "done": "0.7.85.0"
   },
   {
    "e": "Material Alteration",
    "b": "Magic",
    "tier": 2,
-   "built": 1
+   "built": 1,
+   "done": "0.7.85.0"
   },
   {
    "e": "Forge",
    "b": "Magic",
    "tier": 2,
-   "built": 1
+   "built": 1,
+   "done": "0.7.85.0"
   },
   {
    "e": "Loom",
    "b": "Blessing",
    "tier": 2,
-   "built": 1
+   "built": 1,
+   "done": "0.7.85.0"
   },
   {
    "e": "Memorandum",
    "b": "Blessing",
    "tier": 2,
-   "built": 1
+   "built": 1,
+   "done": "0.7.85.0"
   },
   {
    "e": "Charm",
    "b": "BCTrait",
    "tier": 2,
-   "built": 1
+   "built": 1,
+   "done": "0.7.85.0"
   },
   {
    "e": "Multi-Breasted",
    "b": "Body",
    "tier": 3,
-   "built": 19
+   "built": 19,
+   "done": "0.7.85.0"
   },
   {
    "e": "Nosey Snout",
    "b": "Body",
    "tier": 3,
-   "built": 18
+   "built": 18,
+   "done": "0.7.85.0"
   },
   {
    "e": "True Shapeshifter",
    "b": "Body",
    "tier": 3,
-   "built": 16
+   "built": 16,
+   "done": "0.7.85.0"
   },
   {
    "e": "Multi-Armed",
    "b": "Body",
    "tier": 3,
-   "built": 13
+   "built": 13,
+   "done": "0.7.85.0"
   },
   {
    "e": "Multi-Headed",
    "b": "Body",
    "tier": 3,
-   "built": 12
+   "built": 12,
+   "done": "0.7.85.0"
   },
   {
    "e": "Maternal Symbol",
    "b": "Body",
    "tier": 3,
-   "built": 9
+   "built": 9,
+   "done": "0.7.85.0"
   },
   {
    "e": "Padded Paws",
    "b": "Body",
    "tier": 3,
-   "built": 7
+   "built": 7,
+   "done": "0.7.85.0"
   },
   {
    "e": "Tinker",
    "b": "Physical",
    "tier": 3,
-   "built": 6
+   "built": 6,
+   "done": "0.7.85.0"
   },
   {
    "e": "Reverence",
    "b": "Blessing",
    "tier": 3,
-   "built": 6
+   "built": 6,
+   "done": "0.7.85.0"
   },
   {
    "e": "Womanhood",
    "b": "Blessing",
    "tier": 3,
-   "built": 6
+   "built": 6,
+   "done": "0.7.85.0"
   },
   {
    "e": "Hyper Sensitive Body",
    "b": "Body",
    "tier": 3,
-   "built": 5
+   "built": 5,
+   "done": "0.7.85.0"
   },
   {
    "e": "No Bindings Necessary",
    "b": "Body",
    "tier": 3,
-   "built": 5
+   "built": 5,
+   "done": "0.7.85.0"
   },
   {
    "e": "Extra Quiet",
    "b": "Body",
    "tier": 3,
-   "built": 5
+   "built": 5,
+   "done": "0.7.85.0"
   },
   {
    "e": "Multi-Legged",
    "b": "Body",
    "tier": 3,
-   "built": 5
+   "built": 5,
+   "done": "0.7.85.0"
   },
   {
    "e": "Tainted",
    "b": "Soul",
    "tier": 3,
-   "built": 5
+   "built": 5,
+   "done": "0.7.85.0"
   },
   {
    "e": "Inferiority",
    "b": "Curse",
    "tier": 3,
-   "built": 5
+   "built": 5,
+   "done": "0.7.85.0"
   },
   {
    "e": "Don’t Think, Feel",
    "b": "Body",
    "tier": 3,
-   "built": 3
+   "built": 3,
+   "done": "0.7.85.0"
   },
   {
    "e": "Thicker Than Oatmeal",
    "b": "Body",
    "tier": 3,
-   "built": 3
+   "built": 3,
+   "done": "0.7.85.0"
   },
   {
    "e": "Milker Tentacle",
    "b": "Body",
    "tier": 3,
-   "built": 3
+   "built": 3,
+   "done": "0.7.85.0"
   },
   {
    "e": "Idol Love",
    "b": "Soul",
    "tier": 3,
-   "built": 3
+   "built": 3,
+   "done": "0.7.85.0"
   },
   {
    "e": "Dildo Gag",
    "b": "Item",
    "tier": 3,
-   "built": 3
+   "built": 3,
+   "done": "0.7.85.0"
   },
   {
    "e": "Surgical Precision",
    "b": "Body",
    "tier": 3,
-   "built": 2
+   "built": 2,
+   "done": "0.7.85.0"
   },
   {
    "e": "Gritted Defiance",
    "b": "Body",
    "tier": 3,
-   "built": 2
+   "built": 2,
+   "done": "0.7.85.0"
   },
   {
    "e": "Slurp",
    "b": "Body",
    "tier": 3,
-   "built": 2
+   "built": 2,
+   "done": "0.7.85.0"
   },
   {
    "e": "Mindless Fulfillment: Hip Breaker",
    "b": "Body",
    "tier": 3,
-   "built": 2
+   "built": 2,
+   "done": "0.7.85.0"
   },
   {
    "e": "Slick Walls",
    "b": "Body",
    "tier": 3,
-   "built": 2
+   "built": 2,
+   "done": "0.7.85.0"
   },
   {
    "e": "Possessive Hold",
    "b": "Body",
    "tier": 3,
-   "built": 2
+   "built": 2,
+   "done": "0.7.85.0"
   },
   {
    "e": "Mindless Fulfillment: Piledrive",

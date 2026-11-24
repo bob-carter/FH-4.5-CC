@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.84.0",
+  "version": "0.7.85.0",
   "changelog": [
+    {
+      "v": "0.7.85.0",
+      "date": "2026-11-24",
+      "notes": [
+        "Claim check v2: 40 entries tested; Item Shift really changes the item (same Weight Tier, keeps its OD, reverts after battle); Forge needs raw material; Enhancement / Material Alteration refuse the wrong items; Blessings and Curses rules (Reverence) now apply; Tainted gives the Branded Curse's Trait; No Bindings Necessary applies itself against Far / Distant targets; Nosey Snout + Blind Savant; Padded Paws (Socks, Animal Ears / Blind Savant Near); Extra Quiet vs Nosey Snout; Dedicated Warrior Item Mastery upgrades; Sneak Peek Distraction refused after an Attack; Detachable penalties; Explosive Cook makes real Explosives"
+      ]
+    },
     {
       "v": "0.7.84.0",
       "date": "2026-11-24",

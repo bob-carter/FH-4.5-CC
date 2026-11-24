@@ -686,6 +686,11 @@ function regRule(st, k) {
       x = v(BYKEY[o.key].n);
       if (x !== undefined) return x;
     }
+  for (const o of st.bc || []) {
+    if (o.dis || !BYKEY[o.key] || ((o.temp ?? o.str) | 0) <= 0) continue; // an active Blessing or Curse (Reverence)
+    x = v(BYKEY[o.key].n);
+    if (x !== undefined) return x;
+  }
   for (const [k2] of grantedTraits(st)) {
     x = v(BYKEY[k2].n);
     if (x !== undefined) return x;

@@ -3,6 +3,14 @@ REG("Tainted", {
   sync(st, o) {
     brandSync(st, o, "Curse");
   },
+  // the Associated Trait of each Branded Curse whose body part has HP, without TP
+  boosts: {
+    grant: st =>
+      (st.bc || [])
+        .filter(x => x.branded && !x.dis && BYKEY[x.key] && BYKEY[x.key].b === "Curse" && BYKEY[x.key].trait)
+        .map(x => BYKEY[x.key].trait),
+    traits: {}
+  },
   bcRowUI(st, o, i, row, e) {
     if (e.b === "Curse")
       return `<div class="tiny" style="margin-top:3px">${chk("bc." + i + ".branded", !!row.branded, "Branded (Tainted: Strength 50, permanent)")}</div>`;

@@ -143,6 +143,18 @@ const quietOn = t => {
   // Silence: Opponents can't Target a hidden character under it with Offensive Rolls, nor Evade their Offensive Rolls
   return !!q || !!fxNamed(t, "Silence");
 };
+// does t's silence (Extra Quiet, Padded Paws, Silence) stop v's Offensive Rolls? Only against someone who would roll the d10 for it:
+// not one who smells them (Nosey Snout) or tracks the unseen by ear (Blind Savant). Padded Paws stops Blind Savant and Animal Ears
+// too, except Near, where their dice are two tiers down (fxDiceVs)
+const pawsQuiet = t => hasName(t, "Padded Paws") && !!REGS["Padded Paws"].rules.extraQuiet(t);
+const tracksByEar = v => hasName(v, "Blind Savant") || hasName(v, "Animal Ears");
+function quietStops(t, v) {
+  const hid = fxFlag(t, "stealth") || fxFlag(t, "invisible"),
+    smoke = fxFlag(t, "smoke");
+  if (!quietOn(t) || !(hid || smoke) || (hid && !smoke && seesThrough(t, v))) return false;
+  if (pawsQuiet(t) && tracksByEar(v)) return rangeBetween(v, t) !== "Near";
+  return !(hid && !smoke && hasName(v, "Blind Savant"));
+}
 // SP gains go through the spGain calls (Style Is Substance: Flavor of the Moment)
 // addSP: a gain never lowers SP that is already above its max
 const addSP = (st, n, why) => {

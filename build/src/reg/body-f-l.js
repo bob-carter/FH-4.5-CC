@@ -449,7 +449,8 @@ REG("Nosey Snout", {
 // Padded Paws: hidden (Stealth / Invisibility) they can't be targeted and their attacks can't be dodged, like Extra Quiet
 REG("Padded Paws", {
   rules: {
-    extraQuiet: st => grounded(st) && !["Footwear", "Roller Skates", "Jet Boots"].some(n => itemsNamed(st, n).length)
+    extraQuiet: st =>
+      grounded(st) && !["Footwear", "Socks", "Roller Skates", "Jet Boots"].some(n => itemsNamed(st, n).length)
   }
 });
 REG("Rooted", {

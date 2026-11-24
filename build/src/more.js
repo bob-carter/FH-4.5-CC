@@ -572,6 +572,48 @@ const pickItem = () => {
   return { t, o };
 };
 const itemName = o => (o ? o.label || o.name || (BYKEY[o.key] || {}).n || "item" : "item");
+// ---- Item Shift: what an item can become (the kinds the Spell lists, the Same Weight Tier as its Original Form) and the way back.
+// A target is "key|tier": an entry with weight tiers (Weapon, Shield …) at the tier of that weight, or an entry of that weight.
+const SHIFT_KINDS = [
+  ["Weapon", e => e.s === "Weapons"],
+  ["Shield", e => e.s === "Shields"],
+  ["Ammo", e => e.s === "Ammo"],
+  ["Explosive", e => e.s === "Explosive"],
+  ["Apparel", e => e.g === "Apparel"],
+  ["Utility", e => /^(Ordinary|Supernatural|High Tech)$/.test(e.s || "")],
+  ["Pacification Equipment", e => e.g === "Pacification Equipment"],
+  ["Something", e => e.s === "Something"]
+];
+function shiftTargets(o) {
+  const w = itemProps(BYKEY[o.key] || {}, o).w,
+    L = [];
+  SHIFT_KINDS.forEach(([k, f]) =>
+    E.filter(e => e.b === "Item" && f(e) && e.key !== o.key).forEach(e => {
+      const T = e.t || [];
+      const i = T.length
+        ? T.findIndex((x, j) => itemProps(e, { key: e.key, tier: j }).w === w)
+        : itemProps(e, { key: e.key }).w === w
+          ? 0
+          : -1;
+      if (i >= 0) L.push([e.key + "|" + i, k + ": " + e.n + (T.length ? " (" + T[i][0] + ")" : "")]);
+    })
+  );
+  return L;
+}
+// why Item Shift can't change it ("" = it can): not Tool Conversion: Sentient Sex Doll, Consumables, or Items being worn
+function shiftRefuse(o) {
+  if (!o || o.parts) return "choose an item (not clothing)";
+  const e = BYKEY[o.key] || {};
+  if (e.s === "Consumable" || /Sentient Sex Doll/.test(itemName(o))) return itemName(o) + " can't be Shifted";
+  if (o.eq && itemProps(e, o).wear) return itemName(o) + " is being worn";
+  return "";
+}
+function shiftRevert(o) {
+  if (!o.shiftFrom) return;
+  Object.assign(o, o.shiftFrom);
+  delete o.shiftFrom;
+  delete o.shiftOD;
+}
 const addMod = (o, m) => {
   o.mods = (o.mods || []).filter(x => !(x && x.n === m.n && m.replace));
   delete m.replace;
@@ -799,11 +841,11 @@ const DETACH = {
   "Arm": { OFF: -20 },
   "Lower Body": { EVA: -100 },
   "Hips": { EVA: -10, OFF: -10 },
-  "Tail": { EVA: -5 },
-  "Ass": { EVA: -5 },
-  "Genitalia": { EVA: -10 },
-  "Leg": {},
-  "Tentacle": { EVA: -20 },
+  "Tail": { EVA: -5, OFF: -5 },
+  "Ass": { EVA: -10 },
+  "Genitalia": {},
+  "Leg": { EVA: -20 },
+  "Tentacle": {},
   "Snake Body": { EVA: -20, OFF: -20 }
 };
 function detachSync(st) {
@@ -1043,7 +1085,7 @@ function moreBattleEnd(st) {
     (o.mods || []).forEach(m => {
       if (m) delete m.disabled;
     });
-    delete o.shift;
+    shiftRevert(o);
     delete o.csUsed;
   });
   st.clothes.forEach(c => {
@@ -1076,7 +1118,7 @@ function moreRollUI(rtype, ts, R) {
     const L = [];
     T.forEach(t =>
       t.items
-        .concat(nm === "Fashionista" ? t.clothes : [])
+        .concat(nm === "Fashionista" || nm === "Forge" ? t.clothes : [])
         .forEach(o => L.push([TAB_ID(t) + "|" + o.id, (t === ST ? "" : tabName(t) + ": ") + itemName(o)]))
     );
     x += `<div><label>Item</label>${sel("roll.srItem2", [["", "— choose —"]].concat(L), R.srItem2 || "")}</div>`;
@@ -1091,16 +1133,10 @@ function moreRollUI(rtype, ts, R) {
         ["Shrunken", "Shrunken"],
         ["Normal", "Normal size"]
       ],
-      "Item Shift": [
-        "Weapon",
-        "Shield",
-        "Ammo",
-        "Explosive",
-        "Apparel",
-        "Utility",
-        "Pacification Equipment",
-        "Something"
-      ].map(k => [k, k]),
+      "Item Shift": (() => {
+        const { o } = pickItem();
+        return o && !shiftRefuse(o) ? shiftTargets(o) : [["", "— choose the item first —"]];
+      })(),
       "Fashionista": ((REGS.Fashionista || {}).itemOpts || []).map(k => [k, k]),
       "Enhancement": ST.traits
         .filter(o => o.on !== false && !o.copied && BYKEY[o.key] && BYKEY[o.key].b !== "BCTrait")

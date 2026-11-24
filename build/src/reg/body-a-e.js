@@ -341,7 +341,7 @@ REG("Blind Savant", {
   targeted(st, o, P, A) {
     const tC = computeFor(st);
     if (P.sr === "Stalker Tentacle") delete P.defDice;
-    const rg = hasName(st, "Animal Ears") ? "" : rangeBetween(A, st);
+    const rg = hasName(st, "Animal Ears") || hasName(st, "Nosey Snout") ? "" : rangeBetween(A, st);
     if (rg === "Far" || rg === "Distant") {
       const d = diceDown(tC.dice.EVA || 100, rg === "Far" ? 2 : 3);
       P.defDice = Object.assign({}, P.defDice || {}, { EVA: d || 1 });
@@ -360,7 +360,7 @@ REG("Blind Savant", {
       d = dv;
       n = dn;
     }
-    const rg = hasName(st, "Animal Ears") ? "" : rangeBetween(ST, T[0]);
+    const rg = hasName(st, "Animal Ears") || hasName(st, "Nosey Snout") ? "" : rangeBetween(ST, T[0]);
     if (rg === "Far" || rg === "Distant") {
       const x = diceDown(d, rg === "Far" ? 2 : 3);
       return [x || 1, (n ? n + "; " : "") + "Blind Savant vs " + rg + ": d" + (x || "— (disabled)")];
@@ -371,7 +371,7 @@ REG("Blind Savant", {
     const t = ST.roll.type || "";
     if (!OFFR.includes(t)) return;
     const T0 = rollTargets();
-    if (T0.length !== 1 || hasName(st, "Animal Ears")) return;
+    if (T0.length !== 1 || hasName(st, "Animal Ears") || hasName(st, "Nosey Snout")) return;
     const rg = rangeBetween(ST, T0[0]);
     if ((rg === "Far" || rg === "Distant") && !diceDown(C.dice[t] || 100, rg === "Far" ? 2 : 3))
       return ["Blind Savant", "Dice lowered below d10 against a " + rg + " target: the roll is disabled"];

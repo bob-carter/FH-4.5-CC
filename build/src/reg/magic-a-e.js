@@ -650,7 +650,7 @@ REG("Disenchant", {
       )
         x.disabled = 1;
     });
-    delete o.shift;
+    shiftRevert(o);
     if (o.styleWas) {
       o.style = o.styleWas;
       delete o.styleWas;
@@ -948,10 +948,26 @@ REG("Enfeeble", {
     if (fxNamed(st, "Enfeeble")) setCond(o, "Affecting self", false);
   }
 });
+// the items Enhancement can Imprint: a Weapon, Shield, Apparel, Utility, Pacification Equipment or Something
+const enhanceable = o => {
+  const e = BYKEY[o.key] || {};
+  return (
+    /^(Weapons|Shields|Ordinary|Supernatural|High Tech|Something)$/.test(e.s || "") ||
+    e.g === "Apparel" ||
+    e.g === "Pacification Equipment"
+  );
+};
 REG("Enhancement", {
+  spellOk: () => {
+    const { o } = pickItem();
+    if (!o) return "choose the item";
+    if (!enhanceable(o)) return itemName(o) + " can't be Enhanced";
+    return (o.mods || []).some(x => x && x.n === "Enhanced Armory") ? "already Enhanced" : "";
+  },
   spell: () => {
     const { o } = pickItem();
     if (!o) return "choose the item";
+    if (!enhanceable(o)) return itemName(o) + " can't be Enhanced";
     if ((o.mods || []).some(x => x && x.n === "Enhanced Armory")) return "already Enhanced";
     const tr =
       ST.traits.find(

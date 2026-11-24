@@ -607,7 +607,7 @@ const traitSpellNames = () => {
   const L = ST.traits
     .filter(o => o.on !== false)
     .map(o => BYKEY[o.key])
-    .filter(e => e && e.b === "Magic" && /\b(Spell|Active)\b/.test(e.meta || ""));
+    .filter(e => e && e.b === "Magic" && /\b(Spell|Active)\b/.test(e.meta || "") && !/AOE|Omni/.test(e.meta || ""));
   return [
     ...new Set(
       L.filter(e => /\bSpell\b/.test(e.meta))
@@ -657,6 +657,8 @@ REG("One Spell Pony", {
     return `<div style="margin-top:4px">${sel(`${list}.${i}.osp`, (L.includes(o.osp) ? [] : [["", "— choose the Magic Trait Spell —"]]).concat(L.map(n => [n, n])), L.includes(o.osp) ? o.osp : "")}</div>`;
   },
   block(st, o) {
+    const ts = curTraitSpell();
+    if (ts && ts.o && ts.o.item) return; // a Spell from an Enhanced Item
     if (rollIsSpell() && !ospAllowed() && !techPowered(st))
       return ["One Spell Pony", "Only " + ospName(o) + " can be cast"];
   }, // Full Mech with a Power Source, or Power Armor running: any Spell

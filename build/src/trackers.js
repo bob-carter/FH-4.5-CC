@@ -12,7 +12,6 @@ const TRK_DEF = [
   ["ammo", "Ammo", ["Ammo Run", "Trick Shot"]],
   ["med", "Medical Supplies", ["Prepared Aid", "Mobile Pharmacy"]],
   ["food", "Consumables", ["Brown Bagger", "Gourmet Chef"]],
-  ["boom", "Explosives", ["Explosive Cook", "Demolition Delight"]],
   ["rite", "Stored Ritual Attacks", ["Ritual Channeling"]],
   ["tal_Minor", "Talismans · Minor", ["Talisman User"]],
   ["tal_Moderate", "Talismans · Moderate", ["Talisman User"]],

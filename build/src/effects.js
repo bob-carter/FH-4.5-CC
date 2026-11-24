@@ -381,6 +381,16 @@ function fxDiceVs(key, dice) {
   const t = T[0];
   if (fxFlag(t, "marked")) return [100, "Marked target: d100"];
   if (fxFlag(t, "smoke")) return [10, "In the smoke: d10"];
+  // Padded Paws against Blind Savant / Animal Ears Near: two dice tiers down
+  if (
+    (fxFlag(t, "stealth") || fxFlag(t, "invisible") || fxFlag(t, "smoke")) &&
+    pawsQuiet(t) &&
+    tracksByEar(ST) &&
+    !seesThrough(t, ST)
+  ) {
+    const d = diceDown(dice, 2);
+    return [d || 1, "Padded Paws: d" + (d || "— (disabled)")];
+  }
   if (hiddenFrom(t, ST)) return [10, tabName(t) + " is unseen: d10"];
   return [dice, ""];
 }
