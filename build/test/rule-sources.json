@@ -16692,6 +16692,10 @@
   {
    "b": "Magic",
    "q": "Each Failed Roll will earn them +5 Resistance for future Resistance Rolls against Time Shift. This Bonus is Cumulative and lasts until the end of Battle."
+  },
+  {
+   "r": "An Immortal character is Immune to Time Shift.",
+   "d": "2026-11-24"
   }
  ],
  "cc4.falseShape": [
@@ -16740,6 +16744,10 @@
   {
    "b": "Magic",
    "q": "- Task … - Command"
+  },
+  {
+   "r": "The Obedience Collar is not affected by Stop; only Iron Bell, Task and Command are refused.",
+   "d": "2026-11-24"
   }
  ],
  "cc4.harm": [

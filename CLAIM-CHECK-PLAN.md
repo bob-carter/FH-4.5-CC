@@ -122,14 +122,14 @@ At 40 entries a version, the 611 entries left after version 1 take about 16 more
   - Saintly Aura: Blessing Strength had no cap at all. It is now 100, or 200 with Saintly Aura (`blessCap`, `s4.saintly`).
   - Action Order: a Reaction to an Action against several Body Parts is always one Roll. Recorded as a gap.
   - Passed: Skimpy, Starry → Jaded, Handicapped's leg incompatibilities (enforced from the other entries' lists), Apothecary's repeated effects, Otherworldly Entity's stats, Polarity Charge with Lead Weight, Revive, Fashion Coordinator (Slutty).
-- **Ruling questions** (RULES-FOR-CLARIFICATION.md, Open): Time Shift and Immortal; what Stop's "Obedience Collar cannot be Activated" means.
+- **Ruling questions:** Time Shift and Immortal (Immune), and Stop and the Obedience Collar (not affected). Both were confirmed as built on 2026-11-24.
 
 ## Version 5 (v0.7.88.0): start here
 
 Handoff written 2026-11-24 at the end of version 4. The working folder is `C:\Users\justi\Documents\FH-4.5-CC v0.5.4`; stay on the current branch.
 
-### First: the open rulings
-If the user has answered the two version 4 questions (RULES-FOR-CLARIFICATION.md, Open, "claim check v4"), build the answers first, extend `cc4.timeShift` / `cc4.stop`, and move them to Settled.
+### Rulings
+Both version 4 questions were answered on 2026-11-24, and both stay as built: Immortal is Immune to Time Shift, and Stop doesn't affect the Obedience Collar. They are recorded in Settled and in the checks' sources.
 
 ### The 40 entries for version 5
 The next 40 not-done rows of `build/test/entry-queue.json` (tier 4): Black Box, Virgin Hope, Sweet Suffocation, Hidden Compartment, Ethereal, Sonic Boom, Overflowing Vitality, Perverse Sacrifice, Talisman User, Polarity Crash, Portal Creation, Weightless, Singularity, Invisibility, Invigorate, Disarming Smile, Super Soaker, Empty Cradle, Mana Void, Wordless Connection, Hold, Accelerate, Haste, Decelerate, Slow, Reverse Shadow Puppetry, Meld, Phantom Pain, Eyes On Me, Idealized Form, Dribble, Super Giant, Comakinetic Generation, Empty Cup, Supercharged: Nipples, Kegel Expert, Squeeze, Supercharged: Clit, Power Inverter, Anti-Magic. Checks `cc5.*`, in a block `// ---- claim check v5` inserted before `// ---- claim check v4 sample`. Generate the quotes the way version 4 did: each claim alone when unique, otherwise anchored on a tested claim of its own section, and confirm each check covers exactly the claims it tests.

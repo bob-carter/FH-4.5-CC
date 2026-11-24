@@ -79,8 +79,6 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Silver Heart (Soul) | "Max Blessing Strength ÷ 5"; Sanitization table columns | Whose Max Blessing Strength (the highest Blessing they hold)? | The highest Strength among their Blessings; the table read as Minor 5 / 10 / 15 … Magnificent 25 / 50 / 75 (Single / AOE / Omni). |
 | Bodysack (Item) | "needs to make Simultaneous Successful Escape Rolls within the Same Turn. Upon being fully stuffed inside, this will increase to Four" | How many at half? | Two at half, four once stuffed in fully. |
 | Full Nelson / Mating Press (Physical) | "as long as they make at least One Successful Violate Roll per Turn" | When does it end? | When a whole turn of the held character passes with no Violate from the holder accepted. |
-| Time Shift: Immortal (Magic · claim check v4) | Time Shift's table lists Avatar, Apparition, Holy, Demonic (Immune) and Undead (Immune Forwards); Immortal: "Their HP cannot be Depleted by Damage nor can the Max Total be Changed by anything except Level Up Bonuses." | Is an Immortal character Immune to Time Shift, or only to its Max HP change (the Mana quartering and the d10 dice still apply)? | Immune, as before. |
-| Stop: Obedience Collar (Magic · claim check v4) | "The following cannot be Activated while Stop is Active: Iron Bell, Obedience Collar, Task, Command" | The Obedience Collar is a worn Pacification item. Does this mean its commands (the wearer's forced obedience) don't work while Stop is Active? | Iron Bell, Task and Command are refused; the Obedience Collar isn't affected. |
 
 ## Settled (user rulings)
 
@@ -88,6 +86,8 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 
 | Entry | Ruling |
 |---|---|
+| Time Shift: Immortal | An Immortal character is Immune to Time Shift (as built). 2026-11-24. |
+| Stop: Obedience Collar | The Obedience Collar isn't affected by Stop; only Iron Bell, Task and Command are refused (as built). 2026-11-24. |
 | Hold It In: Damage | The Damage doubled after the 3rd Delay is the Sexual Damage of the Sensitivity Roll that forced the Ejaculation, to the Main Body (Mana Loss doubled as before). Built in v0.7.86.1 (`cc3.holdItIn`). 2026-11-24. |
 | Lofty | Lofty triggers whenever its owner is forced to make a Resistance Roll. The Roll of 50 applies to actions that force a Resistance Roll without stating the number to reach. Built in v0.7.86.1: every automatic Resistance Roll (resCheck) counts, besides Resistance against incoming rolls (`cc3.lofty`). 2026-11-24. |
 | Bountiful: Miracle Egg | Pregnant and Lactating are kept (as built). 2026-11-24. |
