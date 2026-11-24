@@ -19311,5 +19311,961 @@
    "b": "Curses",
    "q": "- Tentecle"
   }
+ ],
+ "cc8.animalEars": [
+  {
+   "b": "Body",
+   "q": "Their inhuman Ears give them heightened hearing, allowing them to notice the unnoticeable. This makes them unaffected by the following:"
+  },
+  {
+   "b": "Body",
+   "q": "Their inhuman Ears give them heightened hearing, allowing them to notice the unnoticeable. This makes them unaffected by the following: … - Shinobi No Jutsu: Smoke Bomb"
+  },
+  {
+   "b": "Body",
+   "q": "- False Doll"
+  },
+  {
+   "b": "Body",
+   "q": "- False Doll … - Rune Trap"
+  },
+  {
+   "b": "Body",
+   "q": "- Rune Trap … - Void"
+  },
+  {
+   "b": "Body",
+   "q": "- Invisible"
+  },
+  {
+   "b": "Body",
+   "q": "- Invisible … - Unseen Danger"
+  },
+  {
+   "b": "Body",
+   "q": "- Invisible … - Stealth"
+  },
+  {
+   "b": "Body",
+   "q": "- Stealth … - Devious Trap"
+  },
+  {
+   "b": "Body",
+   "q": "- Devious Trap … - Stalker Tentacle"
+  },
+  {
+   "b": "Body",
+   "q": "- Devious Trap … - Flasher"
+  },
+  {
+   "b": "Body",
+   "q": "- Baal: True Invisibility"
+  },
+  {
+   "b": "Body",
+   "q": "- Baal: True Invisibility … - Blindfold"
+  },
+  {
+   "b": "Body",
+   "q": "Although a boon in most situations, their sensitive hearing can cause them to be overwhelmed by loud sounds. The following will cause them to suffer a -10 Penalty to All Rolls on their Next Turn if Targeted regardless if they are Successful or not. Cannot be Stacked."
+  },
+  {
+   "b": "Body",
+   "q": "- AOE & Dense Combat Spells"
+  },
+  {
+   "b": "Body",
+   "q": "- High-Pitched Shriek"
+  },
+  {
+   "b": "Body",
+   "q": "- Shinobi No Jutsu: Flashbang"
+  },
+  {
+   "b": "Body",
+   "q": "- Explosives"
+  },
+  {
+   "b": "Body",
+   "q": "- Explosives … - Rune Trap"
+  },
+  {
+   "b": "Body",
+   "q": "- Sonic Boom"
+  },
+  {
+   "b": "Body",
+   "q": "- Egg Nuke"
+  }
+ ],
+ "cc8.shieldBearer": [
+  {
+   "b": "Items",
+   "q": "Against Any Offensive Roll, the Character will be capable of making An Additional Roll for their Shield. This Shield Roll will always be done with a 100 Sided Dice and is classified as a Reactionary Roll. Succeeding this Roll will allow them to use their Shield to block the incoming Offensive Roll."
+  },
+  {
+   "b": "Items",
+   "q": "OD is Determined by Weight. The Higher the Weight, the Bigger the OD."
+  },
+  {
+   "b": "Items",
+   "q": "Feathery | 0 | 16"
+  },
+  {
+   "b": "Items",
+   "q": "Light | 1 | 32"
+  },
+  {
+   "b": "Items",
+   "q": "Medium | 2 | 64"
+  },
+  {
+   "b": "Items",
+   "q": "Heavy | 4 | 128"
+  },
+  {
+   "b": "Items",
+   "q": "Cumbersome | 8 | 256"
+  },
+  {
+   "b": "Items",
+   "q": "Leaden | 16 | 512"
+  },
+  {
+   "b": "Items",
+   "q": "Shields are capable of Negating Damage. The Amount Negated is Determined by a Dice and its Size depends on its Weight. This is the formula:"
+  },
+  {
+   "b": "Items",
+   "q": "Shield Weight x 12 = Damage Negation Dice Size"
+  }
+ ],
+ "cc8.superMode": [
+  {
+   "b": "Soul",
+   "q": "The Character can temporarily exceed their limits by tapping into the wealth of power sleeping inside them. While in Super Mode State, they will gain the following:"
+  },
+  {
+   "b": "Soul",
+   "q": "- All Offensive, Evasion, Escape, and Struggle Rolls will use a 100 Sided Dice and are Doubled."
+  },
+  {
+   "b": "Soul",
+   "q": "- BPD and SD are Doubled."
+  },
+  {
+   "b": "Soul",
+   "q": "- All Action Points are Doubled."
+  },
+  {
+   "b": "Soul",
+   "q": "- All Damage received is Halved (Rounded Down)."
+  },
+  {
+   "b": "Soul",
+   "q": "- All Status Effects are Removed and Ignored."
+  },
+  {
+   "b": "Soul",
+   "q": "Beware; wielding such incredible power has dire Consequences. Once Super Mode has ended, they will suffer the following:"
+  },
+  {
+   "b": "Soul",
+   "q": "- BPD and SP are Halved (Rounded Down)."
+  },
+  {
+   "b": "Soul",
+   "q": "The number of Turns these Consequences last is Directly Equivalent to the number of Turns Super Mode was used."
+  }
+ ],
+ "cc8.lactation": [
+  {
+   "b": "Curses",
+   "q": "Description Her Breasts swell and start producing Milk. The more she is Milked, the more Pleasure she feels. Activation Automatic. Effect cannot be Rolled against. Effects Her Breasts will continuously Lactate for as long as this Curse is branded on them. Forced Activation Effect One Breast Sensitivity Roll. Curse Trait Milk Drink Blessing Counterpart Lajja"
+  }
+ ],
+ "cc8.chiBlock": [
+  {
+   "b": "Curses",
+   "q": "Target a precise point on an Exposed Body Part to Disable a Specific Action."
+  },
+  {
+   "b": "Curses",
+   "q": "Head | Resistance Roll"
+  },
+  {
+   "b": "Curses",
+   "q": "Shoulders | SP Recovery"
+  },
+  {
+   "b": "Curses",
+   "q": "Chest | Struggle Roll"
+  },
+  {
+   "b": "Curses",
+   "q": "Stomach | HP Recovery"
+  },
+  {
+   "b": "Curses",
+   "q": "Genitalia | Mana Recovery"
+  },
+  {
+   "b": "Curses",
+   "q": "Ass | Lewd Roll"
+  },
+  {
+   "b": "Curses",
+   "q": "Hips | Violate Roll"
+  },
+  {
+   "b": "Curses",
+   "q": "Leg | Evasion Roll"
+  },
+  {
+   "b": "Curses",
+   "q": "Wings | Airborne (Wings Only)"
+  },
+  {
+   "b": "Curses",
+   "q": "The Number of Turns that Chi Block can last is Determined by the Blessing Strength of Seal."
+  },
+  {
+   "b": "Curses",
+   "q": "Seal Blessing Strength ÷ 20 = Turn Limit (Rounded Up)"
+  }
+ ],
+ "cc8.popularity": [
+  {
+   "b": "Soul",
+   "q": "Only the coolest shall win. If their SP is above 0, the Dice Size for the following Rolls will instead use the Current SP as their Dice Size."
+  },
+  {
+   "b": "Soul",
+   "q": "Only the coolest shall win. If their SP is above 0, the Dice Size for the following Rolls will instead use the Current SP as their Dice Size. … - Attack"
+  },
+  {
+   "b": "Soul",
+   "q": "Only the coolest shall win. If their SP is above 0, the Dice Size for the following Rolls will instead use the Current SP as their Dice Size. … - Lewd"
+  },
+  {
+   "b": "Soul",
+   "q": "Only the coolest shall win. If their SP is above 0, the Dice Size for the following Rolls will instead use the Current SP as their Dice Size. … - Grapple"
+  },
+  {
+   "b": "Soul",
+   "q": "Only the coolest shall win. If their SP is above 0, the Dice Size for the following Rolls will instead use the Current SP as their Dice Size. … - Violate"
+  },
+  {
+   "b": "Soul",
+   "q": "- Violate … - Curse"
+  },
+  {
+   "b": "Soul",
+   "q": "Only the coolest shall win. If their SP is above 0, the Dice Size for the following Rolls will instead use the Current SP as their Dice Size. … - Escape"
+  },
+  {
+   "b": "Soul",
+   "q": "Only the coolest shall win. If their SP is above 0, the Dice Size for the following Rolls will instead use the Current SP as their Dice Size. … - Struggle"
+  },
+  {
+   "b": "Soul",
+   "q": "Only the coolest shall win. If their SP is above 0, the Dice Size for the following Rolls will instead use the Current SP as their Dice Size. … - Resistance"
+  },
+  {
+   "b": "Soul",
+   "q": "At 0 SP, they will revert back to their Normal Dice Size Rules, but they will suffer a Penalty to the above Rolls Equivalent to their Max Total SP."
+  }
+ ],
+ "cc8.apparition": [
+  {
+   "b": "Soul",
+   "q": "A Soul without a vessel. Without a Physical Body, everything within the mortal plane has trouble interacting with them, for better or worse. All Purely Physical interactions phase straight through them. Inversely, they are unable to do the same."
+  },
+  {
+   "b": "Soul",
+   "q": "As a being who consists of only a naked Soul, they are capable of naturally using Animakinesis and are automatically granted Anima. Imbuement Cost is dropped to 1 AP."
+  },
+  {
+   "b": "Soul",
+   "q": "- Mana is Permanently set to Zero."
+  },
+  {
+   "b": "Soul",
+   "q": "- Base Physical Damage and WC are Permanently set to Zero."
+  },
+  {
+   "b": "Soul",
+   "q": "- Pure and Corrupted Terra Imbued Physical Action or Spells"
+  }
+ ],
+ "cc8.itemProf": [
+  {
+   "b": "Soul",
+   "q": "The Character has extensively trained themselves in the use of a Specific Category of Items in Battle. Up to Three Item Categories can be chosen. They will receive a Bonus for Any Item they use within that Category. For each Item Category they are proficient with, they must choose a different Item Category where their skill falters."
+  },
+  {
+   "b": "Soul",
+   "q": "Accessory Proficiency Bonus Whoa! You look so cool! Their Max SP is increased by +2 per Accessory worn. Skill Issue Penalty Your fashion sense lacks coordination. Their Max SP is decreased by -2 per Accessory worn."
+  }
+ ],
+ "cc8.scavenger": [
+  {
+   "b": "Physical",
+   "q": "They call it trash. You call it treasure. The Character can search their surroundings for any nearby Items that can be of use Once per Turn. All are considered Unique Items but don’t mistake that for usefulness. They pale in comparison to most standard Items, but as the saying goes; beggars cannot be choosers."
+  },
+  {
+   "b": "Physical",
+   "q": "First they will make Two Dice Rolls; a 6 Sided Dice To Determine the Item Category and a 6 Sided Dice to Determine its Weight."
+  },
+  {
+   "b": "Physical",
+   "q": "1 | Something Dangerous"
+  },
+  {
+   "b": "Physical",
+   "q": "2 | Something Sturdy"
+  },
+  {
+   "b": "Physical",
+   "q": "3 | Something Edible"
+  },
+  {
+   "b": "Physical",
+   "q": "4 | Something Questionable"
+  },
+  {
+   "b": "Physical",
+   "q": "5 | Junk"
+  },
+  {
+   "b": "Physical",
+   "q": "6 | Roll again."
+  }
+ ],
+ "cc8.metallicFrame": [
+  {
+   "b": "Body",
+   "q": "Their sturdy metal body can withstand far more punishment than one made of flesh and is able to Negate Damage inflicted on it by Attacks. How much Damage is Negated is Determined by a Dice Roll. The Size of the Dice is the Equivalent of the Potential Damage of the Attack."
+  },
+  {
+   "b": "Body",
+   "q": "Character has Immunity to the following:"
+  }
+ ],
+ "cc8.immortal": [
+  {
+   "b": "Soul",
+   "q": "The lack of Death does make caring about striving to push their limits or improve themselves a lot harder. After all, they have all the time in the world. No need to rush. The EP required to Level Up is Doubled. Additionally, they cannot use Sacrifice Exchange."
+  },
+  {
+   "b": "Soul",
+   "q": "Although Death is not a concern, they are not invincible and can still be Defeated. Or more accurately, Knocked Unconscious."
+  },
+  {
+   "b": "Soul",
+   "q": "There are Several Conditions that can lead to them being Knocked Unconscious. Only Two of Any Combination is needed:"
+  },
+  {
+   "b": "Soul",
+   "q": "- Successful Attack against their Head."
+  },
+  {
+   "b": "Soul",
+   "q": "- Suffer Concussed."
+  }
+ ],
+ "cc8.milkRifle": [
+  {
+   "b": "Items",
+   "q": "Pressurized Milk is shot through the muzzle of the Milk Rifle, causing a surprising amount of Physical Damage. The Milk Rifle is Rolled with Attack and inflicts Extra Physical Damage. The Extra Physical Damage is Equivalent to the Amount of MJ Spent on the Attack."
+  },
+  {
+   "b": "Items",
+   "q": "There is a Limit to how much MJ can be Spent on a Single Attack. The Max Amount of MJ that can be Spent is Determined by their Milk Rifle. The Heavier the Milk Rifle, the Higher the Limit."
+  }
+ ],
+ "cc8.multiTentacled": [
+  {
+   "b": "Body",
+   "q": "Inability to use the following:"
+  },
+  {
+   "b": "Body",
+   "q": "Inability to use the following: … - Multi-Tailed"
+  },
+  {
+   "b": "Body",
+   "q": "Inability to use the following: … - Beast Tongue"
+  },
+  {
+   "b": "Body",
+   "q": "Inability to use the following: … - Horny"
+  },
+  {
+   "b": "Body",
+   "q": "Inability to use the following: … - Multi-Armed"
+  }
+ ],
+ "cc8.manaBarrier": [
+  {
+   "b": "Soul",
+   "q": "Incompatible with Utility Mage, Magic Null, and Talisman User."
+  },
+  {
+   "b": "Soul",
+   "q": "Characters can Specialize with how they manifest and use their Mana Barrier. There are Nine Different Specialties. Characters are free to choose Two."
+  }
+ ],
+ "cc8.oneManArmy": [
+  {
+   "b": "Curses",
+   "q": "Allies? They only hold you back. You alone are enough. Gain an Additional Roll Bonus to All Offensive, Evasion, Escape, Struggle, and Resistance Rolls if Self-Sufficiency is Active and they are facing an Enemy Horde. The Bigger the Unit Size, the Bigger the Bonus."
+  },
+  {
+   "b": "Curses",
+   "q": "Team | 5"
+  },
+  {
+   "b": "Curses",
+   "q": "Squad | 10"
+  },
+  {
+   "b": "Curses",
+   "q": "Section | 15"
+  },
+  {
+   "b": "Curses",
+   "q": "Platoon | 20"
+  },
+  {
+   "b": "Curses",
+   "q": "Company | 25"
+  },
+  {
+   "b": "Curses",
+   "q": "Battalion | 30"
+  },
+  {
+   "b": "Curses",
+   "q": "Brigade | 35"
+  },
+  {
+   "b": "Curses",
+   "q": "Division | 40"
+  },
+  {
+   "b": "Curses",
+   "q": "Corps | 45"
+  },
+  {
+   "b": "Curses",
+   "q": "Field Army | 50"
+  },
+  {
+   "b": "Curses",
+   "q": "Army Group | 55"
+  },
+  {
+   "b": "Curses",
+   "q": "Army Region | 60"
+  }
+ ],
+ "cc8.seductiveWhisper": [
+  {
+   "b": "Body",
+   "q": "Their Voice alone can send anyone to heaven. All Opponents and Allies within the Same Group as Character being Targeted are forced to make a Non-Erotic Sensitivity Roll whenever the Character uses the following:"
+  }
+ ],
+ "cc8.modTentacle": [
+  {
+   "b": "Body",
+   "q": "A Tentacle tipped with a thin needle. This devious Tentacle is capable of changing a Character’s body with a fast acting concoction of dubious chemicals using a Lewd Roll. What effect takes place is Determined by what Body Part is Targeted."
+  },
+  {
+   "b": "Body",
+   "q": "Arms | Softer | Permanent -2 to Escape Rolls for Arms."
+  },
+  {
+   "b": "Body",
+   "q": "Lips | Fuller | Permanent + 2 Oral Sensitivity Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Breast | Larger | Permanent + 2 Breast Sensitivity Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Nipples | Harder | Permanent +2 Nipple Sensitivity Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Pussy | Wetter | Permanent -2 to Struggle Rolls for Pussy."
+  },
+  {
+   "b": "Body",
+   "q": "Clit | Hotter | Permanent +2 Clit Sensitivity Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Ass | Thicker | Permanent +2 Ass Sensitivity Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Hips (Womb) | Wider | Permanent -2 to Evasion Rolls."
+  },
+  {
+   "b": "Body",
+   "q": "Cock | Girthier | Permanent +2 Cock Sensitivity Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Balls | Heavier | Permanent -2 to Evasion Rolls."
+  }
+ ],
+ "cc8.vitalityPowered": [
+  {
+   "b": "Soul",
+   "q": "The Dice for Attack, Grapple, Evasion, Escape, and Struggle is Determined by Total HP."
+  },
+  {
+   "b": "Soul",
+   "q": "+200 ~ 160 HP | 100"
+  },
+  {
+   "b": "Soul",
+   "q": "159 ~ 120 HP | 75"
+  },
+  {
+   "b": "Soul",
+   "q": "159 ~ 120 HP | 75 … 119 ~ 80 HP | 50"
+  },
+  {
+   "b": "Soul",
+   "q": "79 ~ 40 HP | 25"
+  },
+  {
+   "b": "Soul",
+   "q": "79 ~ 40 HP | 25 … 39 ~ 0 HP | 10"
+  }
+ ],
+ "cc8.toxicology": [
+  {
+   "b": "Soul",
+   "q": "What Eligible Body Parts are available depends on what Characteristics they possess:"
+  },
+  {
+   "b": "Soul",
+   "q": "Sharp Fangs | Fangs."
+  }
+ ],
+ "cc8.entity": [
+  {
+   "b": "Soul",
+   "q": "The Character can temporarily call forth a being from beyond their world to smite Opponents. When Summoned, it will appear Near them and will remain within the Material World for a Limited Amount of Turns. Their power is tremendous and is capable of the following:"
+  },
+  {
+   "b": "Soul",
+   "q": "- All Rolls are done with a 200 Sided Dice."
+  },
+  {
+   "b": "Soul",
+   "q": "Summoning Costs All AP to Activate. An Entity can only be Summoned a Limited Amount of Times. Once the Character has reached their Summon Limit, they must have a Successful Short Rest or Long Rest to regain their ability to Summon."
+  },
+  {
+   "b": "Soul",
+   "q": "The Entity can be Dismissed early, but this will make the Character lose out on any of its Unused Turns."
+  }
+ ],
+ "cc8.bodysack": [
+  {
+   "b": "Items",
+   "q": "Certain Body Parts will be Bound Depending on whether they start with the Top or Bottom Half."
+  },
+  {
+   "b": "Items",
+   "q": "- Top Half | Target: Main Body"
+  },
+  {
+   "b": "Items",
+   "q": "- Top Half | Target: Main Body … - Head"
+  },
+  {
+   "b": "Items",
+   "q": "- Top Half | Target: Main Body … - Arms"
+  },
+  {
+   "b": "Items",
+   "q": "- Bottom Half | Target: Legs Or Snake Body"
+  },
+  {
+   "b": "Items",
+   "q": "- Bottom Half | Target: Legs Or Snake Body … - Legs"
+  }
+ ],
+ "cc8.wings": [
+  {
+   "b": "Body",
+   "q": "Thanks to the superior air mobility afforded by their Wings, they can initiate an Additional Evasion Roll after a Failed Roll Once per Opponent each Turn while they are Airborne. Becoming Airborne or Grounded Cost 0 AP."
+  },
+  {
+   "b": "Body",
+   "q": "Prevents Restraint Pacification Equipment from Disabling Evasion and their ability to Physically Change Position. Can freely Change Position while Threatened or Surrounded."
+  }
+ ],
+ "cc8.armless": [
+  {
+   "b": "Body",
+   "q": "- Handicapped: Missing Arm"
+  },
+  {
+   "b": "Body",
+   "q": "- Handicapped: Missing Arm … - Cybernetics: Arm Mod"
+  }
+ ],
+ "cc8.empyreal": [
+  {
+   "b": "Curses",
+   "q": "Sublime One | Full SP Restore | 10"
+  },
+  {
+   "b": "Curses",
+   "q": "Rich Soul | Full MM Restore | 20"
+  },
+  {
+   "b": "Curses",
+   "q": "Sin Purgued | PP Dropped To Zero | 40"
+  },
+  {
+   "b": "Curses",
+   "q": "Everlasting | All Spells Cost Zero Mana | 50"
+  },
+  {
+   "b": "Curses",
+   "q": "Eternal | Invulnerable to All Damage | 60"
+  },
+  {
+   "b": "Curses",
+   "q": "All-Mighty | Infinite Damage | 100"
+  },
+  {
+   "b": "Curses",
+   "q": "Far | 2"
+  },
+  {
+   "b": "Curses",
+   "q": "Distant | 4"
+  }
+ ],
+ "cc8.serpentine": [
+  {
+   "b": "Body",
+   "q": "Just like a snake, they can initiate a Grapple Roll with their Snake Body by coiling themselves around their Opponent. It can Bind All Limbs within 2 Turns, starting with their Legs or Snake Body on the First Turn and Main Body on the Second Turn to completely Bind All Remaining Limbs. Once completely Bound, Escaping will require Four Simultaneous Escape Rolls against their One Roll."
+  }
+ ],
+ "cc8.clothingPowered": [
+  {
+   "b": "Soul",
+   "q": "Their drip gives them strength. The Dice for Attack, Grapple, Evasion, Escape, and Struggle is Determined by CD."
+  }
+ ],
+ "cc8.battleDancer": [
+  {
+   "b": "Soul",
+   "q": "Their skillful movements are both mesmerizing and deadly. They can perform an Additional 2 AP by incorporating their beautiful Legs in Battle. These Extra 2 AP must be performed with their Legs. Actions that can be performed are the following:"
+  },
+  {
+   "b": "Soul",
+   "q": "Beware; if they Roll within the Bottom Twenty Percent of their Current Attack Dice against a Near Opponent with their Legs and the Opponent Successfully Evades their Attack, it will be Automatically Grappled and Bound. This will also inflict a Guaranteed Knock Down."
+  }
+ ],
+ "cc8.unrefinedGemstone": [
+  {
+   "b": "Items",
+   "q": "These mineral crystals have a curious affinity to Elementals. Each Gemstone can be used to Absorb One Elemental Spell or Physical Action for 1 AP. This will Negate the Elemental Action and allow the Character to use the Absorbed Elemental in Two Ways."
+  },
+  {
+   "b": "Items",
+   "q": "The Type of Gemstone is what Determines what Elemental they can Absorb."
+  },
+  {
+   "b": "Items",
+   "q": "Sunstone | Incendium"
+  },
+  {
+   "b": "Items",
+   "q": "Amethyst | Fulgur"
+  },
+  {
+   "b": "Items",
+   "q": "Celestite | Glacialis"
+  },
+  {
+   "b": "Items",
+   "q": "Jade | Terra"
+  },
+  {
+   "b": "Items",
+   "q": "Kyanite | Ventus"
+  },
+  {
+   "b": "Items",
+   "q": "Aquamarine | Nympha"
+  },
+  {
+   "b": "Items",
+   "q": "Labradorite | Sacratus"
+  },
+  {
+   "b": "Items",
+   "q": "Opal | Malignus"
+  }
+ ],
+ "cc8.gremlin": [
+  {
+   "b": "Physical",
+   "q": "Wreak havoc and interfere with their Tech by giving them disruptive Instructions. To execute an Instruction, the Hacker will make an Attack Roll. Each Instruction has a Roll Threshold that must be satisfied to be able to execute that Instruction. Only One Instruction per Turn can be issued. Issuing a Second Instruction to Tech that is already hacked will replace the Previous Instruction with the new hack."
+  }
+ ],
+ "cc8.adrenaline": [
+  {
+   "b": "Curses",
+   "q": "If there is still at least One Remaining Opponent after the 2 Turns have concluded, they will fall unconscious and be considered Defeated. Even if their Defeat Condition is Removed or somehow prevented, they will have the following Penalties for the Remainder of the Battle:"
+  },
+  {
+   "b": "Curses",
+   "q": "- -50 To All Offensive Rolls."
+  },
+  {
+   "b": "Curses",
+   "q": "- -50 To All Reactionary Rolls except Sensitivity."
+  },
+  {
+   "b": "Curses",
+   "q": "- +50 To All Sensitivity Rolls."
+  },
+  {
+   "b": "Curses",
+   "q": "- All Damage is Quartered (Rounded Down)."
+  }
+ ],
+ "cc8.obedience": [
+  {
+   "b": "Curses",
+   "q": "The Character will receive a +5 to Most Rolls (Attack / Lewd / Violate / Evasion / Escape / Struggle) for being Good and not making Any Resistance Rolls against the following:"
+  },
+  {
+   "b": "Curses",
+   "q": "The Character will receive a +5 to Most Rolls (Attack / Lewd / Violate / Evasion / Escape / Struggle) for being Good and not making Any Resistance Rolls against the following: … - Command"
+  },
+  {
+   "b": "Curses",
+   "q": "Beware; they will also receive a -5 to All Resistance Rolls and be forced to make a Non-Erotic Sensitivity Roll with a -10 Modifier for their compliance. Both Bonuses and Penalties will last until the End of the Battle."
+  }
+ ],
+ "cc8.leadWeight": [
+  {
+   "b": "Body",
+   "q": "Their immense bulk gives them a -25 Evasion Penalty in exchange for a number of Bonuses."
+  },
+  {
+   "b": "Body",
+   "q": "- +25 Escape / Struggle."
+  },
+  {
+   "b": "Body",
+   "q": "- +25 Violate during Penetration Stage 1 Or Higher."
+  },
+  {
+   "b": "Body",
+   "q": "- Base Physical Damage is Doubled."
+  },
+  {
+   "b": "Body",
+   "q": "- All Direct and Sexual Damage inflicted on them are Halved (Rounded Down)."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Feather Weight."
+  }
+ ],
+ "cc8.imbalance": [
+  {
+   "b": "Soul",
+   "q": "The effects Elementals have on them is a bit skewed. For Every Elemental they have a Resistance to, they will have a Vulnerability to another. Having a Resistance to an Elemental will Halve (Rounded Down) the Damage it will have when used both by and against them. Inversely, Having a Vulnerability to an Elemental will Double the Damage it will have when used both by and against them."
+  },
+  {
+   "b": "Soul",
+   "q": "Incompatible with Elemental Affinity."
+  }
+ ],
+ "cc8.bellCollar": [
+  {
+   "b": "Items",
+   "q": "An adorable collar with a large bell attached to it. The slightest movement makes the bell rang, effectively Disabling the Effects of the following:"
+  },
+  {
+   "b": "Items",
+   "q": "- Shinobi No Jutsu: Smoke Bomb"
+  },
+  {
+   "b": "Items",
+   "q": "- Shinobi No Jutsu: Smoke Bomb … - Void"
+  },
+  {
+   "b": "Items",
+   "q": "- Shinobi No Jutsu: Smoke Bomb … - False Doll"
+  },
+  {
+   "b": "Items",
+   "q": "- Shinobi No Jutsu: Smoke Bomb … - Invisible"
+  },
+  {
+   "b": "Items",
+   "q": "- Shinobi No Jutsu: Smoke Bomb … - Stealth"
+  },
+  {
+   "b": "Items",
+   "q": "- Shinobi No Jutsu: Smoke Bomb … - Stalker Tentacle"
+  },
+  {
+   "b": "Items",
+   "q": "- Stalker Tentacle … - Bael: True Invisibility"
+  }
+ ],
+ "cc8.afro": [
+  {
+   "b": "Body",
+   "q": "Size | Max Amount of Mana | Hair Evasion Penalty (EVA-H)"
+  },
+  {
+   "b": "Body",
+   "q": "Small | 100 Mana | -1"
+  },
+  {
+   "b": "Body",
+   "q": "Medium | 200 Mana | -2"
+  },
+  {
+   "b": "Body",
+   "q": "Large | 400 Mana | -4"
+  },
+  {
+   "b": "Body",
+   "q": "Massive | 800 Mana | -8"
+  }
+ ],
+ "cc8.cum": [
+  {
+   "b": "Body",
+   "q": "Make them feel hot and bothered. Their Semen can increase Pleasure and add to the Next Sensitivity Roll. How much depends on where the Semen is deposited. Can be Stacked."
+  },
+  {
+   "b": "Body",
+   "q": "Outside | +5 | +2"
+  },
+  {
+   "b": "Body",
+   "q": "Oral | +10 | +4"
+  },
+  {
+   "b": "Body",
+   "q": "Ass | +15 | +6"
+  },
+  {
+   "b": "Body",
+   "q": "Pussy | +20 | +8"
+  },
+  {
+   "b": "Body",
+   "q": "Additionally, Oral intake of Aphrodisiac Cum will allow all Lewd and Violate Attacks to force the Opponent to make Oral Sensitivity Rolls for the remainder of the Battle."
+  },
+  {
+   "b": "Body",
+   "q": "Additionally, Oral intake of Aphrodisiac Cum will allow all Lewd and Violate Attacks to force the Opponent to make Oral Sensitivity Rolls for the remainder of the Battle. … Increases Refractory Period by 1 Turn."
+  },
+  {
+   "b": "Body",
+   "q": "Erode their mind and Resistance. Each load is capable of eroding the willpower of the Opponent upon making contact with their Semen. The Strength of the brainwashing effect depends on where the Semen was deposited. Can be Stacked."
+  },
+  {
+   "b": "Body",
+   "q": "Outside | -2"
+  },
+  {
+   "b": "Body",
+   "q": "Oral | -4"
+  },
+  {
+   "b": "Body",
+   "q": "Ass | -6"
+  },
+  {
+   "b": "Body",
+   "q": "Pussy | -8"
+  },
+  {
+   "b": "Body",
+   "q": "Pussy | -8 … Increases Refractory Period by 1 Turn."
+  }
+ ],
+ "cc8.brace": [
+  {
+   "b": "Physical",
+   "q": "Don’t bother dodging. When faced against an Offensive Roll that seems impossible to overcome with an Evasion Roll, the Character can instead make a Struggle Roll in its place to reduce its potency. This can lessen both the potential Damage and Sensitivity Roll Result they receive. Cannot be used if Evasion is Disabled."
+  },
+  {
+   "b": "Physical",
+   "q": "Top Twenty Percent of Dice | 80%"
+  },
+  {
+   "b": "Physical",
+   "q": "Top Forty Percent of Dice | 60%"
+  },
+  {
+   "b": "Physical",
+   "q": "Top Sixty Percent of Dice | 40%"
+  },
+  {
+   "b": "Physical",
+   "q": "Top Eighty Percent of Dice | 20%"
+  },
+  {
+   "b": "Physical",
+   "q": "Bottom Twenty Percent of Dice | 0%"
+  }
+ ],
+ "bulk.invVitality": [
+  {
+   "b": "Soul",
+   "q": "39 ~ 0 HP | 100"
+  },
+  {
+   "b": "Soul",
+   "q": "79 ~ 40 HP | 75"
+  },
+  {
+   "b": "Soul",
+   "q": "119 ~ 80 HP | 50"
+  },
+  {
+   "b": "Soul",
+   "q": "159 ~ 120 HP | 25"
+  },
+  {
+   "b": "Soul",
+   "q": "+200 ~ 160 HP | 10"
+  }
+ ],
+ "s8.socks": [
+  {
+   "b": "Items",
+   "q": "Socks cannot be Targeted if they are Equipped on the Same Leg as Footwear or a Lower Leg Armor Piece."
+  }
+ ],
+ "s8.holyArmy": [
+  {
+   "b": "Soul",
+   "q": "One-Man Army | All Direct and True Damage on Hordes are Doubled."
+  }
  ]
 }

@@ -105,6 +105,26 @@ REG("Animal Ears", {
   boostRules: { secondEvasion: 1 },
   trapImmune() {
     return true;
+  },
+  // Targeted by a loud sound (AOE or Dense Combat Spells, High-Pitched Shriek, Flashbang, Explosives, Rune Trap, Sonic Boom, Egg
+  // Nuke), hit or not: −10 to All Rolls on their Next Turn (−100 with Blind Savant); not stacked
+  targeted(st, o, P, A) {
+    const R = (A && A.roll) || {},
+      txt = [P.sr, P.label, P.textSpell].join(" ");
+    const loud =
+      (P.type === "SPELL" && (R.spType === "AOE" || /Dense/.test(R.spMode || "") || P.aoe)) ||
+      P.sonic ||
+      /Shriek|Flashbang|Rune Trap|Egg Nuke|Explosive/.test(txt);
+    if (!loud) return;
+    const v = hasName(st, "Blind Savant") ? -100 : -10;
+    addEffect(st, {
+      name: "Loud noise",
+      src: "Animal Ears",
+      unique: 1,
+      turns: 2,
+      mods: { OFF: v, REACT: v },
+      note: v + " to All Rolls on their next turn (sensitive hearing)"
+    });
   }
 });
 REG("Ankle Biter", {

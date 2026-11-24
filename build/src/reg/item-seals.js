@@ -36,6 +36,7 @@ REG("Seal: Bael (True Invisibility)", {
         t =>
           t !== st &&
           !litAll() &&
+          !bellOn(t) &&
           demonOf(t) === sealFull("Bael") &&
           !hasItem(st, sealFull("Bael")) &&
           !immuneTo(st, sealFull("Bael"))

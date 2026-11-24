@@ -1,0 +1,478 @@
+{
+ "cc8.animalEars": [
+  [
+   "Animal Ears",
+   [
+    3023,
+    3025,
+    3026,
+    3027,
+    3028,
+    3029,
+    3030,
+    3031,
+    3032,
+    3033,
+    3034,
+    3035,
+    3036,
+    3040,
+    3042,
+    3043,
+    3044,
+    3045,
+    3046,
+    3047,
+    3048
+   ]
+  ]
+ ],
+ "cc8.shieldBearer": [
+  [
+   "Shield Bearer",
+   [
+    303,
+    305,
+    309,
+    311,
+    313,
+    315,
+    317,
+    319,
+    323,
+    325
+   ]
+  ]
+ ],
+ "cc8.superMode": [
+  [
+   "Super Mode Transformation",
+   [
+    628,
+    630,
+    631,
+    633,
+    634,
+    635,
+    641,
+    644,
+    649
+   ]
+  ]
+ ],
+ "cc8.lactation": [
+  [
+   "Lactation",
+   [
+    1300
+   ]
+  ]
+ ],
+ "cc8.chiBlock": [
+  [
+   "Chi Block",
+   [
+    796,
+    800,
+    802,
+    804,
+    806,
+    808,
+    810,
+    812,
+    814,
+    816,
+    825,
+    827
+   ]
+  ]
+ ],
+ "cc8.popularity": [
+  [
+   "Popularity Contest",
+   [
+    2749,
+    2751,
+    2752,
+    2753,
+    2754,
+    2755,
+    2757,
+    2758,
+    2759,
+    2769
+   ]
+  ]
+ ],
+ "cc8.apparition": [
+  [
+   "Apparition",
+   [
+    873,
+    875,
+    881,
+    882,
+    898
+   ]
+  ]
+ ],
+ "cc8.itemProf": [
+  [
+   "Item Proficiency",
+   [
+    2707,
+    2723
+   ]
+  ]
+ ],
+ "cc8.scavenger": [
+  [
+   "Scavenger",
+   [
+    1330,
+    1332,
+    1336,
+    1338,
+    1340,
+    1342,
+    1344,
+    1346
+   ]
+  ]
+ ],
+ "cc8.metallicFrame": [
+  [
+   "Metallic Frame",
+   [
+    4633,
+    4637
+   ]
+  ]
+ ],
+ "cc8.immortal": [
+  [
+   "Immortal",
+   [
+    845,
+    847,
+    849,
+    854,
+    855
+   ]
+  ]
+ ],
+ "cc8.milkRifle": [
+  [
+   "Milk Rifle",
+   [
+    6788,
+    6790
+   ]
+  ]
+ ],
+ "cc8.multiTentacled": [
+  [
+   "Multi-Tentacled",
+   [
+    5222,
+    5225,
+    5226,
+    5227,
+    5228
+   ]
+  ]
+ ],
+ "cc8.manaBarrier": [
+  [
+   "Mana Barrier",
+   [
+    73,
+    98
+   ]
+  ]
+ ],
+ "cc8.oneManArmy": [
+  [
+   "One-Man Army",
+   [
+    834,
+    838,
+    840,
+    842,
+    844,
+    846,
+    848,
+    850,
+    852,
+    854,
+    856,
+    858,
+    860
+   ]
+  ]
+ ],
+ "cc8.seductiveWhisper": [
+  [
+   "Seductive Whisper",
+   [
+    782
+   ]
+  ]
+ ],
+ "cc8.modTentacle": [
+  [
+   "Modification Tentacle",
+   [
+    5308,
+    5312,
+    5314,
+    5316,
+    5318,
+    5320,
+    5322,
+    5324,
+    5326,
+    5328,
+    5330
+   ]
+  ]
+ ],
+ "cc8.vitalityPowered": [
+  [
+   "Vitality Powered",
+   [
+    1975,
+    1979,
+    1981,
+    1983,
+    1985,
+    1987
+   ]
+  ]
+ ],
+ "cc8.toxicology": [
+  [
+   "Toxicology",
+   [
+    2185,
+    2193
+   ]
+  ]
+ ],
+ "cc8.entity": [
+  [
+   "Otherworldly Entity",
+   [
+    3551,
+    3553,
+    3567,
+    3569
+   ]
+  ]
+ ],
+ "cc8.bodysack": [
+  [
+   "Bodysack",
+   [
+    7591,
+    7593,
+    7595,
+    7596,
+    7600,
+    7602
+   ]
+  ]
+ ],
+ "cc8.wings": [
+  [
+   "Wondrous Wings",
+   [
+    2914,
+    2930
+   ]
+  ]
+ ],
+ "cc8.armless": [
+  [
+   "Armless",
+   [
+    3449,
+    3451
+   ]
+  ]
+ ],
+ "cc8.empyreal": [
+  [
+   "Empyreal Plane",
+   [
+    910,
+    912,
+    916,
+    918,
+    920,
+    928,
+    934,
+    936
+   ]
+  ]
+ ],
+ "cc8.serpentine": [
+  [
+   "Serpentine Creature",
+   [
+    3342
+   ]
+  ]
+ ],
+ "cc8.clothingPowered": [
+  [
+   "Clothing Powered",
+   [
+    1994
+   ]
+  ]
+ ],
+ "cc8.battleDancer": [
+  [
+   "Battle Dancer",
+   [
+    2020,
+    2029
+   ]
+  ]
+ ],
+ "cc8.unrefinedGemstone": [
+  [
+   "Unrefined Gemstone",
+   [
+    4675,
+    4681,
+    4685,
+    4687,
+    4689,
+    4691,
+    4693,
+    4695,
+    4697,
+    4699
+   ]
+  ]
+ ],
+ "cc8.gremlin": [
+  [
+   "Gremlin",
+   [
+    1976
+   ]
+  ]
+ ],
+ "cc8.adrenaline": [
+  [
+   "Adrenaline Rush",
+   [
+    673,
+    675,
+    676,
+    677,
+    678
+   ]
+  ]
+ ],
+ "cc8.obedience": [
+  [
+   "Obedience Reward",
+   [
+    2101,
+    2108,
+    2111
+   ]
+  ]
+ ],
+ "cc8.leadWeight": [
+  [
+   "Lead Weight",
+   [
+    3664,
+    3666,
+    3667,
+    3668,
+    3669,
+    3682
+   ]
+  ]
+ ],
+ "cc8.imbalance": [
+  [
+   "Elemental Imbalance",
+   [
+    382,
+    392
+   ]
+  ]
+ ],
+ "cc8.bellCollar": [
+  [
+   "Bell Collar",
+   [
+    7075,
+    7077,
+    7078,
+    7079,
+    7080,
+    7081,
+    7082,
+    7083
+   ]
+  ]
+ ],
+ "cc8.afro": [
+  [
+   "Afro",
+   [
+    1142,
+    1144,
+    1146,
+    1148,
+    1150
+   ]
+  ]
+ ],
+ "cc8.cum": [
+  [
+   "Aphrodisiac Cum",
+   [
+    2683,
+    2687,
+    2689,
+    2691,
+    2693,
+    2695,
+    2697
+   ]
+  ],
+  [
+   "Brainwashing Cum",
+   [
+    2702,
+    2706,
+    2708,
+    2710,
+    2712,
+    2716
+   ]
+  ]
+ ],
+ "cc8.brace": [
+  [
+   "Brace Yourself",
+   [
+    691,
+    695,
+    697,
+    699,
+    701,
+    703
+   ]
+  ]
+ ]
+}

@@ -1825,241 +1825,281 @@
    "e": "Animal Ears",
    "b": "Body",
    "tier": 5,
-   "built": 22
+   "built": 22,
+   "done": "0.7.91.0"
   },
   {
    "e": "Shield Bearer",
    "b": "Item",
    "tier": 5,
-   "built": 19
+   "built": 19,
+   "done": "0.7.91.0"
   },
   {
    "e": "Super Mode Transformation",
    "b": "Soul",
    "tier": 5,
-   "built": 17
+   "built": 17,
+   "done": "0.7.91.0"
   },
   {
    "e": "Lactation",
    "b": "Curse",
    "tier": 5,
-   "built": 17
+   "built": 17,
+   "done": "0.7.91.0"
   },
   {
    "e": "Chi Block",
    "b": "BCTrait",
    "tier": 5,
-   "built": 17
+   "built": 17,
+   "done": "0.7.91.0"
   },
   {
    "e": "Popularity Contest",
    "b": "Soul",
    "tier": 5,
-   "built": 16
+   "built": 16,
+   "done": "0.7.91.0"
   },
   {
    "e": "Apparition",
    "b": "Soul",
    "tier": 5,
-   "built": 15
+   "built": 15,
+   "done": "0.7.91.0"
   },
   {
    "e": "Item Proficiency",
    "b": "Soul",
    "tier": 5,
-   "built": 15
+   "built": 15,
+   "done": "0.7.91.0"
   },
   {
    "e": "Scavenger",
    "b": "Physical",
    "tier": 5,
-   "built": 15
+   "built": 15,
+   "done": "0.7.91.0"
   },
   {
    "e": "Metallic Frame",
    "b": "Body",
    "tier": 5,
-   "built": 14
+   "built": 14,
+   "done": "0.7.91.0"
   },
   {
    "e": "Immortal",
    "b": "Soul",
    "tier": 5,
-   "built": 14
+   "built": 14,
+   "done": "0.7.91.0"
   },
   {
    "e": "Milk Rifle",
    "b": "Item",
    "tier": 5,
-   "built": 14
+   "built": 14,
+   "done": "0.7.91.0"
   },
   {
    "e": "Multi-Tentacled",
    "b": "Body",
    "tier": 5,
-   "built": 13
+   "built": 13,
+   "done": "0.7.91.0"
   },
   {
    "e": "Mana Barrier",
    "b": "Soul",
    "tier": 5,
-   "built": 13
+   "built": 13,
+   "done": "0.7.91.0"
   },
   {
    "e": "One-Man Army",
    "b": "BCTrait",
    "tier": 5,
-   "built": 13
+   "built": 13,
+   "done": "0.7.91.0"
   },
   {
    "e": "Seductive Whisper",
    "b": "Body",
    "tier": 5,
-   "built": 12
+   "built": 12,
+   "done": "0.7.91.0"
   },
   {
    "e": "Modification Tentacle",
    "b": "Body",
    "tier": 5,
-   "built": 12
+   "built": 12,
+   "done": "0.7.91.0"
   },
   {
    "e": "Vitality Powered",
    "b": "Soul",
    "tier": 5,
-   "built": 12
+   "built": 12,
+   "done": "0.7.91.0"
   },
   {
    "e": "Toxicology",
    "b": "Soul",
    "tier": 5,
-   "built": 12
+   "built": 12,
+   "done": "0.7.91.0"
   },
   {
    "e": "Otherworldly Entity",
    "b": "Soul",
    "tier": 5,
-   "built": 12
+   "built": 12,
+   "done": "0.7.91.0"
   },
   {
    "e": "Bodysack",
    "b": "Item",
    "tier": 5,
-   "built": 12
+   "built": 12,
+   "done": "0.7.91.0"
   },
   {
    "e": "Wondrous Wings",
    "b": "Body",
    "tier": 5,
-   "built": 11
+   "built": 11,
+   "done": "0.7.91.0"
   },
   {
    "e": "Armless",
    "b": "Body",
    "tier": 5,
-   "built": 11
+   "built": 11,
+   "done": "0.7.91.0"
   },
   {
    "e": "Empyreal Plane",
    "b": "BCTrait",
    "tier": 5,
-   "built": 11
+   "built": 11,
+   "done": "0.7.91.0"
   },
   {
    "e": "Serpentine Creature",
    "b": "Body",
    "tier": 5,
-   "built": 10
+   "built": 10,
+   "done": "0.7.91.0"
   },
   {
    "e": "Clothing Powered",
    "b": "Soul",
    "tier": 5,
-   "built": 10
+   "built": 10,
+   "done": "0.7.91.0"
   },
   {
    "e": "Battle Dancer",
    "b": "Soul",
    "tier": 5,
-   "built": 10
+   "built": 10,
+   "done": "0.7.91.0"
   },
   {
    "e": "Unrefined Gemstone",
    "b": "Item",
    "tier": 5,
-   "built": 10
+   "built": 10,
+   "done": "0.7.91.0"
   },
   {
    "e": "Adrenaline Rush",
    "b": "BCTrait",
    "tier": 5,
-   "built": 10
+   "built": 10,
+   "done": "0.7.91.0"
   },
   {
    "e": "Gremlin",
    "b": "Physical",
    "tier": 5,
-   "built": 9
+   "built": 9,
+   "done": "0.7.91.0"
   },
   {
    "e": "Animalistic",
    "b": "Curse",
    "tier": 5,
-   "built": 9
+   "built": 9,
+   "done": "0.7.91.0"
   },
   {
    "e": "Obedience Reward",
    "b": "BCTrait",
    "tier": 5,
-   "built": 9
+   "built": 9,
+   "done": "0.7.91.0"
   },
   {
    "e": "Attack Order",
    "b": "Body",
    "tier": 5,
-   "built": 8
+   "built": 8,
+   "done": "0.7.91.0"
   },
   {
    "e": "Lead Weight",
    "b": "Body",
    "tier": 5,
-   "built": 8
+   "built": 8,
+   "done": "0.7.91.0"
   },
   {
    "e": "Elemental Imbalance",
    "b": "Soul",
    "tier": 5,
-   "built": 8
+   "built": 8,
+   "done": "0.7.91.0"
   },
   {
    "e": "Bell Collar",
    "b": "Item",
    "tier": 5,
-   "built": 8
+   "built": 8,
+   "done": "0.7.91.0"
   },
   {
    "e": "Afro",
    "b": "Body",
    "tier": 5,
-   "built": 7
+   "built": 7,
+   "done": "0.7.91.0"
   },
   {
    "e": "Aphrodisiac Cum",
    "b": "Body",
    "tier": 5,
-   "built": 7
+   "built": 7,
+   "done": "0.7.91.0"
   },
   {
    "e": "Brainwashing Cum",
    "b": "Body",
    "tier": 5,
-   "built": 7
+   "built": 7,
+   "done": "0.7.91.0"
   },
   {
    "e": "Brace Yourself",
    "b": "Physical",
    "tier": 5,
-   "built": 7
+   "built": 7,
+   "done": "0.7.91.0"
   },
   {
    "e": "Virtual Illness",

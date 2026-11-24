@@ -1,6 +1,10 @@
 REG("Immortal", {
   order: 40,
   rules: { doubleEPNeed: 1 },
+  // Knocked Unconscious (two of the conditions) is how an Immortal is Defeated
+  defeatAt(st) {
+    if (fxFlag(st, "unconscious")) return "yes";
+  },
   damaged(st, o, r, p, part) {
     if (r.d > 0) {
       const t = immDamage(st, part, r.d);

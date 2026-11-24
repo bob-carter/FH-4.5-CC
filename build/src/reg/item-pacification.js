@@ -168,6 +168,15 @@ REG("Trance Goggles", {
 // ---- Collars
 REG("Bell Collar", {
   order: 5,
+  // its wearer's Stalker Tentacle Grapple isn't hidden: no d10 Evasion for the target
+  always: {
+    send(st, P) {
+      if (bellOn(st) && P.defDice && /Stalker Tentacle/.test(P.label || "")) {
+        P.defDice = Object.assign({}, P.defDice);
+        delete P.defDice.EVA;
+      }
+    }
+  },
   // the bell gives away anyone hiding: their stealth and invisibility effects end (on placing and every turn start)
   applied: {
     placed(w) {
@@ -179,8 +188,16 @@ REG("Bell Collar", {
     }
   }
 });
+// the bell Disables Smoke Bomb, Void, False Doll, Invisible and Stealth on its wearer (and Bael's True Invisibility, the Stalker
+// Tentacle's hidden Grapple: bellOn, item-seals.js and the Bell Collar's send)
+const bellOn = st => (st.peApplied || []).some(r => !r.dis && BYKEY[r.key] && BYKEY[r.key].n === "Bell Collar");
 function bellRing(w) {
-  const L = fxList(w).filter(t => t.flags && (t.flags.stealth || t.flags.invisible));
+  const L = fxList(w).filter(
+    t =>
+      (t.flags && (t.flags.stealth || t.flags.invisible || t.flags.smoke || t.flags.hidden)) ||
+      t.name === "False Doll" ||
+      t.name === "Void"
+  );
   L.forEach(t => removeEffect(w, t.id));
   return L.length ? "Bell Collar: " + L.map(t => t.name).join(", ") + " ended" : "";
 }

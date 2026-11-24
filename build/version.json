@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.90.0",
+  "version": "0.7.91.0",
   "changelog": [
+    {
+      "v": "0.7.91.0",
+      "date": "2026-11-24",
+      "notes": [
+        "Claim check v8: 40 entries tested: Animal Ears now takes −10 to All Rolls on their next turn when targeted by a loud sound (−100 with Blind Savant); Modification Tentacle's Cock gives +2 Cock Sensitivity, Hips and Balls −2 Evasion; an Immortal Knocked Unconscious counts as Defeated; the Bell Collar also disables Smoke Bomb, Void, False Doll, the Stalker Tentacle's hidden Grapple and Bael's True Invisibility",
+        "Claim check v8 sample fixes: Socks can't be targeted under Footwear or Lower Leg Armor; Holy's One-Man Army doubles True Damage on Hordes too"
+      ]
+    },
     {
       "v": "0.7.90.0",
       "date": "2026-11-24",

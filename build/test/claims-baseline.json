@@ -6,15 +6,15 @@
   },
   "Items": {
    "open": 0,
-   "built": 747
+   "built": 710
   },
   "Body": {
    "open": 0,
-   "built": 1036
+   "built": 967
   },
   "Soul": {
    "open": 0,
-   "built": 895
+   "built": 839
   },
   "Magic": {
    "open": 0,
@@ -22,11 +22,11 @@
   },
   "Physical": {
    "open": 0,
-   "built": 641
+   "built": 626
   },
   "Curses": {
    "open": 0,
-   "built": 399
+   "built": 357
   }
  },
  "updated": "2026-11-24",

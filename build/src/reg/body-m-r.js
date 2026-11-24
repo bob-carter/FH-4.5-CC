@@ -125,8 +125,10 @@ const MODTENT = {
   P: ["Pussy", "STR@P", -2, "Pussy Struggle"],
   CT: ["Clit", "SEN_CT", 2, "Clit Sensitivity"],
   A: ["Ass", "SEN_A", 2, "Ass Sensitivity"],
-  CK: ["Cock", "EVA", -2, "Evasion"],
-  ARM: ["Arms", "ESC@ARM", -2, "Arm Escape"]
+  CK: ["Cock", "SEN_CK", 2, "Cock Sensitivity"],
+  ARM: ["Arms", "ESC@ARM", -2, "Arm Escape"],
+  HIPS: ["Hips", "EVA", -2, "Evasion"],
+  BALLS: ["Balls", "EVA", -2, "Evasion"]
 };
 REG("Modification Tentacle", {
   special: {
@@ -134,7 +136,9 @@ REG("Modification Tentacle", {
     land: p => {
       const A = tabOf(p.fromId),
         x = A && boosted(A, "Modification Tentacle") ? 2 : 1;
-      const M = MODTENT[/Arm/.test(p.part || "") ? "ARM" : p.zone];
+      // by the aimed body part (Arms, Hips / Womb, Balls), else the Lewd zone
+      const pt = p.part || "",
+        M = MODTENT[/Arm/.test(pt) ? "ARM" : /Hip|Womb/.test(pt) ? "HIPS" : /Ball/.test(pt) ? "BALLS" : p.zone];
       if (!M) return "Modification Tentacle: apply the permanent change for the targeted body part (rule table)";
       let e = fxNamed(ST, "Modification Tentacle");
       if (!e)

@@ -24,6 +24,7 @@ function trueApply(p, part) {
   let n = p.trueDmg | 0;
   if (n <= 0) return "";
   if (A) n = regReduce("trueOut", A, n, ST, p);
+  if (A && ST.enemy && ST.enemy.horde && regBoost(A, "hordeDouble")) n *= 2; // One-Man Army boosted (Holy): True Damage on Hordes ×2
   {
     // Too Cool For You with Dedicated Warrior: bypasses the immunities (C.O.N.D.O.M.S. still negates it before it lands)
     const im = p.coolBypass ? "" : regFirst("trueImmune", ST, part, A, p);

@@ -79,6 +79,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Silver Heart (Soul) | "Max Blessing Strength ÷ 5"; Sanitization table columns | Whose Max Blessing Strength (the highest Blessing they hold)? | The highest Strength among their Blessings; the table read as Minor 5 / 10 / 15 … Magnificent 25 / 50 / 75 (Single / AOE / Omni). |
 | Bodysack (Item) | "needs to make Simultaneous Successful Escape Rolls within the Same Turn. Upon being fully stuffed inside, this will increase to Four" | How many at half? | Two at half, four once stuffed in fully. |
 | Full Nelson / Mating Press (Physical) | "as long as they make at least One Successful Violate Roll per Turn" | When does it end? | When a whole turn of the held character passes with no Violate from the holder accepted. |
+| Serpentine Creature: Snake Body HP (Body · Non-Human) | "Snake Body replaces Legs and is given 40 HP as the Default." The Base Default HP section lists the Snake Body among the Extra Parts that "must be distributed at least 1 HP" (ruling 2026-11-21: they start at 1 HP). | Does the Snake Body start at 40 HP (the two Legs' 20 + 20 it replaces) or at 1 HP like the other Extra Parts? | 1 HP, by the 2026-11-21 ruling (claim check v8). |
 
 ## Settled (user rulings)
 

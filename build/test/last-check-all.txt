@@ -1,13 +1,7 @@
-Full check: current v0.7.90.0 against HEAD (91b19fe)
-Goldens: 2421 / 2441 match; 20 differ: Magic:Highlight|H (entry action: state), Magic:Highlight|E (entry action: state), Magic:Clot|H (entry action: state), Magic:Clot|E (entry action: state), Magic:Soul Rend|H (entry action: state/log), Magic:Soul Rend|E (entry action: state/log), Magic:Intertwined Stars|H (entry action: state/log), Magic:Intertwined Stars|E (entry action: state/log), Magic:Ego Swap|H (entry action: state/log), Magic:Ego Swap|E (entry action: state/log), Magic:Locked Potential|H (entry action: state/log), Magic:Locked Potential|E (entry action: state/log), Magic:Living Item|H (entry action: log), Magic:Living Item|E (entry action: log), Magic:Animate Object|H (entry action: state/log), Magic:Animate Object|E (entry action: state/log), Magic:Ideal Self|H (entry action: state/log), Magic:Ideal Self|E (entry action: state/log), setup:pregnancy (turns: state), setup:immortal knock-out (soul rend: state)
+Full check: current v0.7.91.0 against HEAD (d3d5dfd)
+Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 6 differences (473 entries)
-  ABIL White Armoury: differs
-  ABIL Gemstone Encrustment: differs
-  SR Energy Blast: differs
-  FX_DEFS : key order differs
-  FX_DEFS Clot: differs
-  FX_DEFS Highlight: added
-Rules: 861 / 861 pass
+Tables: identical (474 entries)
+Rules: 901 / 901 pass
 Files: 71 / 71 pass
-FAILED in 157 s
+PASSED in 156 s

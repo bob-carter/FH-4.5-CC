@@ -300,7 +300,20 @@ REG("Kick Scooter", {
   }
 });
 REG("Gloves", { immuneTest: tierImmune({ Wool: COLD }) });
-REG("Socks", { immuneTest: tierImmune({ Wool: COLD }), equipBlock: st => clawFeetBlock(st, "Socks") });
+REG("Socks", {
+  immuneTest: tierImmune({ Wool: COLD }),
+  equipBlock: st => clawFeetBlock(st, "Socks"),
+  // not Targeted while Footwear or a Lower Leg Armor Piece covers them (both legs assumed, as a pair)
+  item: {
+    noAim: (st, o) =>
+      o.eq &&
+      (hasItem(st, "Footwear") ||
+        (!st.simpleCloth &&
+          (st.clothes || []).some(
+            c => c.eq !== false && c.layer === "Armor" && c.parts && Object.keys(c.parts).some(p => /Lower Leg/.test(p))
+          )))
+  }
+});
 REG("Footwear", {
   immuneTest: tierImmune({ Boots: /Caltrops/ }),
   equipBlock(st) {
