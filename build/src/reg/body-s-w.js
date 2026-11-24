@@ -202,6 +202,11 @@ const peekSeen = t => {
 REG("Sneak Peek Distraction", {
   // either way the opponent gets +10 Lewd and ignores later distractions for the battle; not with the Breasts Exposed
   order: 20,
+  // used this turn: No Attack Rolls During Turn
+  block(st) {
+    if (st.roll.type === "ATT" && st.cur.peekTurn === st.cur.turn)
+      return ["Attack", "No Attack Rolls this turn (Sneak Peek Distraction)"];
+  },
   missed(A, o, p, k, T) {
     if (p.sr === "Sneak Peek Distraction") return " · " + peekSeen(T);
   },
@@ -213,6 +218,9 @@ REG("Sneak Peek Distraction", {
     zone: "NE",
     replace: 1,
     ok: () => (isExposed(ST, "Chest") ? "Breasts are Exposed" : ""),
+    after: () => {
+      ST.cur.peekTurn = ST.cur.turn;
+    },
     land: p => {
       if (fxNamed(ST, "Seen it before")) return "ignores the distraction (seen it before)";
       const A = tabOf(p.fromId);

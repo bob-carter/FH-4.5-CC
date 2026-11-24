@@ -1,0 +1,3811 @@
+{
+ "//": "CLAIM-CHECK-PLAN.md: the entry test order (tools/queue.js); done = the version that tested it",
+ "entries": [
+  {
+   "e": "Reverse",
+   "b": "Magic",
+   "tier": 1,
+   "built": 13,
+   "done": "0.7.84.0"
+  },
+  {
+   "e": "Fling",
+   "b": "Magic",
+   "tier": 1,
+   "built": 3,
+   "done": "0.7.84.0"
+  },
+  {
+   "e": "Event Horizon",
+   "b": "Magic",
+   "tier": 1,
+   "built": 2,
+   "done": "0.7.84.0"
+  },
+  {
+   "e": "Push & Pull",
+   "b": "Magic",
+   "tier": 2,
+   "built": 46,
+   "done": "0.7.84.0"
+  },
+  {
+   "e": "Replicate",
+   "b": "Magic",
+   "tier": 2,
+   "built": 12,
+   "done": "0.7.84.0"
+  },
+  {
+   "e": "Disenchant",
+   "b": "Magic",
+   "tier": 2,
+   "built": 11,
+   "done": "0.7.84.0"
+  },
+  {
+   "e": "Detox",
+   "b": "Magic",
+   "tier": 2,
+   "built": 10,
+   "done": "0.7.84.0"
+  },
+  {
+   "e": "Vore-ior",
+   "b": "Body",
+   "tier": 2,
+   "built": 9,
+   "done": "0.7.84.0"
+  },
+  {
+   "e": "Item Flux",
+   "b": "Magic",
+   "tier": 2,
+   "built": 8,
+   "done": "0.7.84.0"
+  },
+  {
+   "e": "Exchange",
+   "b": "Magic",
+   "tier": 2,
+   "built": 6,
+   "done": "0.7.84.0"
+  },
+  {
+   "e": "Vestal",
+   "b": "Blessing",
+   "tier": 2,
+   "built": 5,
+   "done": "0.7.84.0"
+  },
+  {
+   "e": "Sneak Peek Distraction",
+   "b": "Body",
+   "tier": 2,
+   "built": 4,
+   "done": "0.7.84.0"
+  },
+  {
+   "e": "Toss!",
+   "b": "Physical",
+   "tier": 2,
+   "built": 3,
+   "done": "0.7.84.0"
+  },
+  {
+   "e": "Revive",
+   "b": "Magic",
+   "tier": 2,
+   "built": 3,
+   "done": "0.7.84.0"
+  },
+  {
+   "e": "Possession",
+   "b": "Magic",
+   "tier": 2,
+   "built": 3,
+   "done": "0.7.84.0"
+  },
+  {
+   "e": "Perfect Fit",
+   "b": "Magic",
+   "tier": 2,
+   "built": 3,
+   "done": "0.7.84.0"
+  },
+  {
+   "e": "Suckle",
+   "b": "Magic",
+   "tier": 2,
+   "built": 3,
+   "done": "0.7.84.0"
+  },
+  {
+   "e": "Mindless Fulfillment: Forceful Entry",
+   "b": "Body",
+   "tier": 2,
+   "built": 2,
+   "done": "0.7.84.0"
+  },
+  {
+   "e": "Rewind",
+   "b": "Magic",
+   "tier": 2,
+   "built": 2,
+   "done": "0.7.84.0"
+  },
+  {
+   "e": "Living Item",
+   "b": "Magic",
+   "tier": 2,
+   "built": 2,
+   "done": "0.7.84.0"
+  },
+  {
+   "e": "Item Shift",
+   "b": "Magic",
+   "tier": 2,
+   "built": 2
+  },
+  {
+   "e": "Enhancement",
+   "b": "Magic",
+   "tier": 2,
+   "built": 2
+  },
+  {
+   "e": "Frizzled",
+   "b": "Body",
+   "tier": 2,
+   "built": 1
+  },
+  {
+   "e": "Swift Form",
+   "b": "Body",
+   "tier": 2,
+   "built": 1
+  },
+  {
+   "e": "One Spell Pony",
+   "b": "Soul",
+   "tier": 2,
+   "built": 1
+  },
+  {
+   "e": "Breathless Succession",
+   "b": "Physical",
+   "tier": 2,
+   "built": 1
+  },
+  {
+   "e": "Inter-Dimensional Storage",
+   "b": "Magic",
+   "tier": 2,
+   "built": 1
+  },
+  {
+   "e": "Fashionista",
+   "b": "Magic",
+   "tier": 2,
+   "built": 1
+  },
+  {
+   "e": "Material Alteration",
+   "b": "Magic",
+   "tier": 2,
+   "built": 1
+  },
+  {
+   "e": "Forge",
+   "b": "Magic",
+   "tier": 2,
+   "built": 1
+  },
+  {
+   "e": "Loom",
+   "b": "Blessing",
+   "tier": 2,
+   "built": 1
+  },
+  {
+   "e": "Memorandum",
+   "b": "Blessing",
+   "tier": 2,
+   "built": 1
+  },
+  {
+   "e": "Charm",
+   "b": "BCTrait",
+   "tier": 2,
+   "built": 1
+  },
+  {
+   "e": "Multi-Breasted",
+   "b": "Body",
+   "tier": 3,
+   "built": 19
+  },
+  {
+   "e": "Nosey Snout",
+   "b": "Body",
+   "tier": 3,
+   "built": 18
+  },
+  {
+   "e": "True Shapeshifter",
+   "b": "Body",
+   "tier": 3,
+   "built": 16
+  },
+  {
+   "e": "Multi-Armed",
+   "b": "Body",
+   "tier": 3,
+   "built": 13
+  },
+  {
+   "e": "Multi-Headed",
+   "b": "Body",
+   "tier": 3,
+   "built": 12
+  },
+  {
+   "e": "Maternal Symbol",
+   "b": "Body",
+   "tier": 3,
+   "built": 9
+  },
+  {
+   "e": "Padded Paws",
+   "b": "Body",
+   "tier": 3,
+   "built": 7
+  },
+  {
+   "e": "Tinker",
+   "b": "Physical",
+   "tier": 3,
+   "built": 6
+  },
+  {
+   "e": "Reverence",
+   "b": "Blessing",
+   "tier": 3,
+   "built": 6
+  },
+  {
+   "e": "Womanhood",
+   "b": "Blessing",
+   "tier": 3,
+   "built": 6
+  },
+  {
+   "e": "Hyper Sensitive Body",
+   "b": "Body",
+   "tier": 3,
+   "built": 5
+  },
+  {
+   "e": "No Bindings Necessary",
+   "b": "Body",
+   "tier": 3,
+   "built": 5
+  },
+  {
+   "e": "Extra Quiet",
+   "b": "Body",
+   "tier": 3,
+   "built": 5
+  },
+  {
+   "e": "Multi-Legged",
+   "b": "Body",
+   "tier": 3,
+   "built": 5
+  },
+  {
+   "e": "Tainted",
+   "b": "Soul",
+   "tier": 3,
+   "built": 5
+  },
+  {
+   "e": "Inferiority",
+   "b": "Curse",
+   "tier": 3,
+   "built": 5
+  },
+  {
+   "e": "Don’t Think, Feel",
+   "b": "Body",
+   "tier": 3,
+   "built": 3
+  },
+  {
+   "e": "Thicker Than Oatmeal",
+   "b": "Body",
+   "tier": 3,
+   "built": 3
+  },
+  {
+   "e": "Milker Tentacle",
+   "b": "Body",
+   "tier": 3,
+   "built": 3
+  },
+  {
+   "e": "Idol Love",
+   "b": "Soul",
+   "tier": 3,
+   "built": 3
+  },
+  {
+   "e": "Dildo Gag",
+   "b": "Item",
+   "tier": 3,
+   "built": 3
+  },
+  {
+   "e": "Surgical Precision",
+   "b": "Body",
+   "tier": 3,
+   "built": 2
+  },
+  {
+   "e": "Gritted Defiance",
+   "b": "Body",
+   "tier": 3,
+   "built": 2
+  },
+  {
+   "e": "Slurp",
+   "b": "Body",
+   "tier": 3,
+   "built": 2
+  },
+  {
+   "e": "Mindless Fulfillment: Hip Breaker",
+   "b": "Body",
+   "tier": 3,
+   "built": 2
+  },
+  {
+   "e": "Slick Walls",
+   "b": "Body",
+   "tier": 3,
+   "built": 2
+  },
+  {
+   "e": "Possessive Hold",
+   "b": "Body",
+   "tier": 3,
+   "built": 2
+  },
+  {
+   "e": "Mindless Fulfillment: Piledrive",
+   "b": "Body",
+   "tier": 3,
+   "built": 2
+  },
+  {
+   "e": "Hold It In",
+   "b": "Body",
+   "tier": 3,
+   "built": 2
+  },
+  {
+   "e": "Shiny Scales",
+   "b": "Body",
+   "tier": 3,
+   "built": 2
+  },
+  {
+   "e": "Plushy Plumage",
+   "b": "Body",
+   "tier": 3,
+   "built": 2
+  },
+  {
+   "e": "Slippery Slime",
+   "b": "Body",
+   "tier": 3,
+   "built": 2
+  },
+  {
+   "e": "Exotic Meat",
+   "b": "Body",
+   "tier": 3,
+   "built": 2
+  },
+  {
+   "e": "Bloom Tentacle",
+   "b": "Body",
+   "tier": 3,
+   "built": 2
+  },
+  {
+   "e": "Utility Mage",
+   "b": "Soul",
+   "tier": 3,
+   "built": 2
+  },
+  {
+   "e": "Sharpshooter",
+   "b": "Soul",
+   "tier": 3,
+   "built": 2
+  },
+  {
+   "e": "Cleave",
+   "b": "Physical",
+   "tier": 3,
+   "built": 2
+  },
+  {
+   "e": "Code Swap",
+   "b": "Physical",
+   "tier": 3,
+   "built": 2
+  },
+  {
+   "e": "Refresh",
+   "b": "Magic",
+   "tier": 3,
+   "built": 2
+  },
+  {
+   "e": "Earwear",
+   "b": "Item",
+   "tier": 3,
+   "built": 2
+  },
+  {
+   "e": "Balanced",
+   "b": "Body",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Quick Shot",
+   "b": "Body",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Amorphous Blob",
+   "b": "Body",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Detachable",
+   "b": "Body",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Scrubber Tentacle",
+   "b": "Body",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Roper Tentacle",
+   "b": "Body",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Knotty Tentacle",
+   "b": "Body",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Girthy Tentacle",
+   "b": "Body",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Slippery Tentacle",
+   "b": "Body",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Blue Blood",
+   "b": "Physical",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Confused",
+   "b": "Physical",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Cracked",
+   "b": "Physical",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Bulldozed",
+   "b": "Physical",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Disposable Weapon",
+   "b": "Physical",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Technokinesis",
+   "b": "Magic",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Ataraxia",
+   "b": "Blessing",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Bountiful",
+   "b": "Blessing",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Camaraderie",
+   "b": "Blessing",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Conduct",
+   "b": "Blessing",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Deliberation",
+   "b": "Blessing",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Figuration",
+   "b": "Blessing",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Gleam",
+   "b": "Blessing",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Lajja",
+   "b": "Blessing",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Lofty",
+   "b": "Blessing",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Love",
+   "b": "Blessing",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Memorize",
+   "b": "Blessing",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Rite",
+   "b": "Blessing",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Steadfast",
+   "b": "Blessing",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Tribute",
+   "b": "Blessing",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Chained",
+   "b": "Curse",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Liberated",
+   "b": "Curse",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Violove",
+   "b": "Curse",
+   "tier": 3,
+   "built": 1
+  },
+  {
+   "e": "Baleful Transformation",
+   "b": "Magic",
+   "tier": 4,
+   "built": 29
+  },
+  {
+   "e": "Silence",
+   "b": "Magic",
+   "tier": 4,
+   "built": 26
+  },
+  {
+   "e": "Time Shift",
+   "b": "Magic",
+   "tier": 4,
+   "built": 20
+  },
+  {
+   "e": "False Shapeshifter",
+   "b": "Magic",
+   "tier": 4,
+   "built": 20
+  },
+  {
+   "e": "Stop",
+   "b": "Magic",
+   "tier": 4,
+   "built": 18
+  },
+  {
+   "e": "Harm",
+   "b": "Magic",
+   "tier": 4,
+   "built": 16
+  },
+  {
+   "e": "Shadow Puppetry",
+   "b": "Magic",
+   "tier": 4,
+   "built": 15
+  },
+  {
+   "e": "Enchanted Piercings",
+   "b": "Item",
+   "tier": 4,
+   "built": 14
+  },
+  {
+   "e": "Wall",
+   "b": "Magic",
+   "tier": 4,
+   "built": 13
+  },
+  {
+   "e": "Void",
+   "b": "Magic",
+   "tier": 4,
+   "built": 13
+  },
+  {
+   "e": "Fuckable Nipples",
+   "b": "Body",
+   "tier": 4,
+   "built": 12
+  },
+  {
+   "e": "Immoveable",
+   "b": "Magic",
+   "tier": 4,
+   "built": 12
+  },
+  {
+   "e": "Overflow",
+   "b": "Body",
+   "tier": 4,
+   "built": 9
+  },
+  {
+   "e": "Elemental Resistance",
+   "b": "Magic",
+   "tier": 4,
+   "built": 9
+  },
+  {
+   "e": "Rigged",
+   "b": "Magic",
+   "tier": 4,
+   "built": 9
+  },
+  {
+   "e": "Fixed",
+   "b": "Magic",
+   "tier": 4,
+   "built": 9
+  },
+  {
+   "e": "Elemental Immunity",
+   "b": "Magic",
+   "tier": 4,
+   "built": 8
+  },
+  {
+   "e": "Lucky",
+   "b": "Magic",
+   "tier": 4,
+   "built": 8
+  },
+  {
+   "e": "Overwhelming Force",
+   "b": "Magic",
+   "tier": 4,
+   "built": 8
+  },
+  {
+   "e": "False Doll",
+   "b": "Magic",
+   "tier": 4,
+   "built": 8
+  },
+  {
+   "e": "Slow Heal",
+   "b": "Magic",
+   "tier": 4,
+   "built": 8
+  },
+  {
+   "e": "Soothing Aura",
+   "b": "Magic",
+   "tier": 4,
+   "built": 8
+  },
+  {
+   "e": "Multi-Tailed",
+   "b": "Body",
+   "tier": 4,
+   "built": 7
+  },
+  {
+   "e": "Elemental Absorption",
+   "b": "Magic",
+   "tier": 4,
+   "built": 7
+  },
+  {
+   "e": "Item Charge",
+   "b": "Magic",
+   "tier": 4,
+   "built": 7
+  },
+  {
+   "e": "Earthquake",
+   "b": "Magic",
+   "tier": 4,
+   "built": 7
+  },
+  {
+   "e": "True Doll",
+   "b": "Magic",
+   "tier": 4,
+   "built": 7
+  },
+  {
+   "e": "Enchanted Jewelry",
+   "b": "Item",
+   "tier": 4,
+   "built": 7
+  },
+  {
+   "e": "Awakened Power: Clit",
+   "b": "Body",
+   "tier": 4,
+   "built": 6
+  },
+  {
+   "e": "Weapon Of Ass Destruction",
+   "b": "Body",
+   "tier": 4,
+   "built": 6
+  },
+  {
+   "e": "Magical Girl Transformation",
+   "b": "Soul",
+   "tier": 4,
+   "built": 6
+  },
+  {
+   "e": "Space Lock",
+   "b": "Magic",
+   "tier": 4,
+   "built": 6
+  },
+  {
+   "e": "Jinx",
+   "b": "Magic",
+   "tier": 4,
+   "built": 6
+  },
+  {
+   "e": "Gravity Well",
+   "b": "Magic",
+   "tier": 4,
+   "built": 6
+  },
+  {
+   "e": "Fabricated Threat",
+   "b": "Magic",
+   "tier": 4,
+   "built": 6
+  },
+  {
+   "e": "Black Box",
+   "b": "Magic",
+   "tier": 4,
+   "built": 6
+  },
+  {
+   "e": "Virgin Hope",
+   "b": "BCTrait",
+   "tier": 4,
+   "built": 6
+  },
+  {
+   "e": "Sweet Suffocation",
+   "b": "Body",
+   "tier": 4,
+   "built": 5
+  },
+  {
+   "e": "Hidden Compartment",
+   "b": "Body",
+   "tier": 4,
+   "built": 5
+  },
+  {
+   "e": "Ethereal",
+   "b": "Magic",
+   "tier": 4,
+   "built": 5
+  },
+  {
+   "e": "Sonic Boom",
+   "b": "Magic",
+   "tier": 4,
+   "built": 5
+  },
+  {
+   "e": "Overflowing Vitality",
+   "b": "Magic",
+   "tier": 4,
+   "built": 5
+  },
+  {
+   "e": "Perverse Sacrifice",
+   "b": "Body",
+   "tier": 4,
+   "built": 4
+  },
+  {
+   "e": "Talisman User",
+   "b": "Soul",
+   "tier": 4,
+   "built": 4
+  },
+  {
+   "e": "Polarity Crash",
+   "b": "Magic",
+   "tier": 4,
+   "built": 4
+  },
+  {
+   "e": "Portal Creation",
+   "b": "Magic",
+   "tier": 4,
+   "built": 4
+  },
+  {
+   "e": "Weightless",
+   "b": "Magic",
+   "tier": 4,
+   "built": 4
+  },
+  {
+   "e": "Singularity",
+   "b": "Magic",
+   "tier": 4,
+   "built": 4
+  },
+  {
+   "e": "Invisibility",
+   "b": "Magic",
+   "tier": 4,
+   "built": 4
+  },
+  {
+   "e": "Invigorate",
+   "b": "Magic",
+   "tier": 4,
+   "built": 4
+  },
+  {
+   "e": "Disarming Smile",
+   "b": "Body",
+   "tier": 4,
+   "built": 3
+  },
+  {
+   "e": "Super Soaker",
+   "b": "Body",
+   "tier": 4,
+   "built": 3
+  },
+  {
+   "e": "Empty Cradle",
+   "b": "Body",
+   "tier": 4,
+   "built": 3
+  },
+  {
+   "e": "Mana Void",
+   "b": "Body",
+   "tier": 4,
+   "built": 3
+  },
+  {
+   "e": "Wordless Connection",
+   "b": "Magic",
+   "tier": 4,
+   "built": 3
+  },
+  {
+   "e": "Hold",
+   "b": "Magic",
+   "tier": 4,
+   "built": 3
+  },
+  {
+   "e": "Accelerate",
+   "b": "Magic",
+   "tier": 4,
+   "built": 3
+  },
+  {
+   "e": "Haste",
+   "b": "Magic",
+   "tier": 4,
+   "built": 3
+  },
+  {
+   "e": "Decelerate",
+   "b": "Magic",
+   "tier": 4,
+   "built": 3
+  },
+  {
+   "e": "Slow",
+   "b": "Magic",
+   "tier": 4,
+   "built": 3
+  },
+  {
+   "e": "Reverse Shadow Puppetry",
+   "b": "Magic",
+   "tier": 4,
+   "built": 3
+  },
+  {
+   "e": "Meld",
+   "b": "Magic",
+   "tier": 4,
+   "built": 3
+  },
+  {
+   "e": "Phantom Pain",
+   "b": "Magic",
+   "tier": 4,
+   "built": 3
+  },
+  {
+   "e": "Eyes On Me",
+   "b": "Magic",
+   "tier": 4,
+   "built": 3
+  },
+  {
+   "e": "Idealized Form",
+   "b": "Magic",
+   "tier": 4,
+   "built": 3
+  },
+  {
+   "e": "Dribble",
+   "b": "Magic",
+   "tier": 4,
+   "built": 3
+  },
+  {
+   "e": "Super Giant",
+   "b": "Body",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Comakinetic Generation",
+   "b": "Body",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Empty Cup",
+   "b": "Body",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Supercharged: Nipples",
+   "b": "Body",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Kegel Expert",
+   "b": "Body",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Squeeze",
+   "b": "Body",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Supercharged: Clit",
+   "b": "Body",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Power Inverter",
+   "b": "Soul",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Anti-Magic",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Static Burst",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Reroute",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Portal Slice",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Leave Luck To The Heavens",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Spaghettification",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Levitation",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Flight",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Advanced Puppetry",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Shadowless",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Darkness Dive",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Marked",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Unseen Danger",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Don’t Feel A Thing",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Shockwave",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Red Strings",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Empower",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Depower",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Auto-Revive",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Ego Swap",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Astral Projection",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Soul Absorption",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Emergency Fix",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Creampuff",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Moovement",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Nurse",
+   "b": "Magic",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Ball Handle Flogger",
+   "b": "Item",
+   "tier": 4,
+   "built": 2
+  },
+  {
+   "e": "Reckless Desire",
+   "b": "Body",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Silver Heart",
+   "b": "Soul",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Tarnished Heart",
+   "b": "Soul",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Tri Elemental Mastery",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Arc-en-Ciel",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Yin Yang Mastery",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "True Elemental Mastery",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Power Bomb",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Dense Mix",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Incorporeal",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Shift Phase",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Phantom Armor",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Separate",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Reinforced Protection",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Polarity Charge",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Polarity Cushion",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Polarity Scatter",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Static Charge",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Environment Charge",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Border Crossing",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Beyond The Impossible",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Hope",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Despair",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Fate Defiance",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Reversed Fortune",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Independence",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Twilight",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Highlight",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Disorientation",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Lacerate",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Clot",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Chronic Wound",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Skilled Support",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Final Rites",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Necromancy",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Soul Rend",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Intertwined Stars",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Locked Potential",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Animate Object",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Ideal Self",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Meditation",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Inner Flow",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Shining Spirit",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Heavenly Depths",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Gemstone Encrustment",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Enfeeble",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Cold Storage",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "White Armoury",
+   "b": "Magic",
+   "tier": 4,
+   "built": 1
+  },
+  {
+   "e": "Righteous",
+   "b": "Soul",
+   "tier": 5,
+   "built": 34
+  },
+  {
+   "e": "Energy Blast",
+   "b": "Soul",
+   "tier": 5,
+   "built": 32
+  },
+  {
+   "e": "Cybernetics",
+   "b": "Body",
+   "tier": 5,
+   "built": 31
+  },
+  {
+   "e": "Shock Collar",
+   "b": "Item",
+   "tier": 5,
+   "built": 30
+  },
+  {
+   "e": "Cross",
+   "b": "Item",
+   "tier": 5,
+   "built": 29
+  },
+  {
+   "e": "Dedicated Warrior",
+   "b": "Soul",
+   "tier": 5,
+   "built": 27
+  },
+  {
+   "e": "Animal Ears",
+   "b": "Body",
+   "tier": 5,
+   "built": 22
+  },
+  {
+   "e": "Shield Bearer",
+   "b": "Item",
+   "tier": 5,
+   "built": 19
+  },
+  {
+   "e": "Super Mode Transformation",
+   "b": "Soul",
+   "tier": 5,
+   "built": 17
+  },
+  {
+   "e": "Lactation",
+   "b": "Curse",
+   "tier": 5,
+   "built": 17
+  },
+  {
+   "e": "Chi Block",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 17
+  },
+  {
+   "e": "Popularity Contest",
+   "b": "Soul",
+   "tier": 5,
+   "built": 16
+  },
+  {
+   "e": "Apparition",
+   "b": "Soul",
+   "tier": 5,
+   "built": 15
+  },
+  {
+   "e": "Item Proficiency",
+   "b": "Soul",
+   "tier": 5,
+   "built": 15
+  },
+  {
+   "e": "Scavenger",
+   "b": "Physical",
+   "tier": 5,
+   "built": 15
+  },
+  {
+   "e": "Metallic Frame",
+   "b": "Body",
+   "tier": 5,
+   "built": 14
+  },
+  {
+   "e": "Immortal",
+   "b": "Soul",
+   "tier": 5,
+   "built": 14
+  },
+  {
+   "e": "Milk Rifle",
+   "b": "Item",
+   "tier": 5,
+   "built": 14
+  },
+  {
+   "e": "Multi-Tentacled",
+   "b": "Body",
+   "tier": 5,
+   "built": 13
+  },
+  {
+   "e": "Mana Barrier",
+   "b": "Soul",
+   "tier": 5,
+   "built": 13
+  },
+  {
+   "e": "One-Man Army",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 13
+  },
+  {
+   "e": "Seductive Whisper",
+   "b": "Body",
+   "tier": 5,
+   "built": 12
+  },
+  {
+   "e": "Modification Tentacle",
+   "b": "Body",
+   "tier": 5,
+   "built": 12
+  },
+  {
+   "e": "Vitality Powered",
+   "b": "Soul",
+   "tier": 5,
+   "built": 12
+  },
+  {
+   "e": "Toxicology",
+   "b": "Soul",
+   "tier": 5,
+   "built": 12
+  },
+  {
+   "e": "Otherworldly Entity",
+   "b": "Soul",
+   "tier": 5,
+   "built": 12
+  },
+  {
+   "e": "Bodysack",
+   "b": "Item",
+   "tier": 5,
+   "built": 12
+  },
+  {
+   "e": "Wondrous Wings",
+   "b": "Body",
+   "tier": 5,
+   "built": 11
+  },
+  {
+   "e": "Armless",
+   "b": "Body",
+   "tier": 5,
+   "built": 11
+  },
+  {
+   "e": "Empyreal Plane",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 11
+  },
+  {
+   "e": "Serpentine Creature",
+   "b": "Body",
+   "tier": 5,
+   "built": 10
+  },
+  {
+   "e": "Clothing Powered",
+   "b": "Soul",
+   "tier": 5,
+   "built": 10
+  },
+  {
+   "e": "Battle Dancer",
+   "b": "Soul",
+   "tier": 5,
+   "built": 10
+  },
+  {
+   "e": "Unrefined Gemstone",
+   "b": "Item",
+   "tier": 5,
+   "built": 10
+  },
+  {
+   "e": "Adrenaline Rush",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 10
+  },
+  {
+   "e": "Gremlin",
+   "b": "Physical",
+   "tier": 5,
+   "built": 9
+  },
+  {
+   "e": "Animalistic",
+   "b": "Curse",
+   "tier": 5,
+   "built": 9
+  },
+  {
+   "e": "Obedience Reward",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 9
+  },
+  {
+   "e": "Attack Order",
+   "b": "Body",
+   "tier": 5,
+   "built": 8
+  },
+  {
+   "e": "Lead Weight",
+   "b": "Body",
+   "tier": 5,
+   "built": 8
+  },
+  {
+   "e": "Elemental Imbalance",
+   "b": "Soul",
+   "tier": 5,
+   "built": 8
+  },
+  {
+   "e": "Bell Collar",
+   "b": "Item",
+   "tier": 5,
+   "built": 8
+  },
+  {
+   "e": "Afro",
+   "b": "Body",
+   "tier": 5,
+   "built": 7
+  },
+  {
+   "e": "Aphrodisiac Cum",
+   "b": "Body",
+   "tier": 5,
+   "built": 7
+  },
+  {
+   "e": "Brainwashing Cum",
+   "b": "Body",
+   "tier": 5,
+   "built": 7
+  },
+  {
+   "e": "Brace Yourself",
+   "b": "Physical",
+   "tier": 5,
+   "built": 7
+  },
+  {
+   "e": "Virtual Illness",
+   "b": "Physical",
+   "tier": 5,
+   "built": 7
+  },
+  {
+   "e": "Pressure Tank",
+   "b": "Item",
+   "tier": 5,
+   "built": 7
+  },
+  {
+   "e": "Off With Their Head",
+   "b": "Body",
+   "tier": 5,
+   "built": 6
+  },
+  {
+   "e": "Divide & Conquer",
+   "b": "Body",
+   "tier": 5,
+   "built": 6
+  },
+  {
+   "e": "Elemental Affinity",
+   "b": "Soul",
+   "tier": 5,
+   "built": 6
+  },
+  {
+   "e": "Henshin A Go Go Baby!",
+   "b": "Soul",
+   "tier": 5,
+   "built": 6
+  },
+  {
+   "e": "Slam!",
+   "b": "Physical",
+   "tier": 5,
+   "built": 6
+  },
+  {
+   "e": "Ascension",
+   "b": "Blessing",
+   "tier": 5,
+   "built": 6
+  },
+  {
+   "e": "Overflowing Confidence",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 6
+  },
+  {
+   "e": "Through The Veil",
+   "b": "Body",
+   "tier": 5,
+   "built": 5
+  },
+  {
+   "e": "Girthy",
+   "b": "Body",
+   "tier": 5,
+   "built": 5
+  },
+  {
+   "e": "Legless",
+   "b": "Body",
+   "tier": 5,
+   "built": 5
+  },
+  {
+   "e": "Headless",
+   "b": "Body",
+   "tier": 5,
+   "built": 5
+  },
+  {
+   "e": "Feather Weight",
+   "b": "Body",
+   "tier": 5,
+   "built": 5
+  },
+  {
+   "e": "Fundamental Force Imbalance",
+   "b": "Soul",
+   "tier": 5,
+   "built": 5
+  },
+  {
+   "e": "Pasties",
+   "b": "Item",
+   "tier": 5,
+   "built": 5
+  },
+  {
+   "e": "Socks",
+   "b": "Item",
+   "tier": 5,
+   "built": 5
+  },
+  {
+   "e": "Brainwashing Headphones",
+   "b": "Item",
+   "tier": 5,
+   "built": 5
+  },
+  {
+   "e": "Rope",
+   "b": "Item",
+   "tier": 5,
+   "built": 5
+  },
+  {
+   "e": "Steel Chains",
+   "b": "Item",
+   "tier": 5,
+   "built": 5
+  },
+  {
+   "e": "Vibrancy",
+   "b": "Curse",
+   "tier": 5,
+   "built": 5
+  },
+  {
+   "e": "Yoni Worship",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 5
+  },
+  {
+   "e": "Side Step",
+   "b": "Body",
+   "tier": 5,
+   "built": 4
+  },
+  {
+   "e": "Incantation",
+   "b": "Body",
+   "tier": 5,
+   "built": 4
+  },
+  {
+   "e": "Concentrated Mana Milk",
+   "b": "Body",
+   "tier": 5,
+   "built": 4
+  },
+  {
+   "e": "Tiny Entrance",
+   "b": "Body",
+   "tier": 5,
+   "built": 4
+  },
+  {
+   "e": "Mana Stuffed",
+   "b": "Body",
+   "tier": 5,
+   "built": 4
+  },
+  {
+   "e": "Symbol Of Fertility",
+   "b": "Body",
+   "tier": 5,
+   "built": 4
+  },
+  {
+   "e": "Uncultivated",
+   "b": "Body",
+   "tier": 5,
+   "built": 4
+  },
+  {
+   "e": "Hyperspermia",
+   "b": "Body",
+   "tier": 5,
+   "built": 4
+  },
+  {
+   "e": "Vacuum Jump!",
+   "b": "Physical",
+   "tier": 5,
+   "built": 4
+  },
+  {
+   "e": "Afterimage",
+   "b": "Physical",
+   "tier": 5,
+   "built": 4
+  },
+  {
+   "e": "Pin Down",
+   "b": "Physical",
+   "tier": 5,
+   "built": 4
+  },
+  {
+   "e": "Think Fast",
+   "b": "Physical",
+   "tier": 5,
+   "built": 4
+  },
+  {
+   "e": "Multipartite",
+   "b": "Physical",
+   "tier": 5,
+   "built": 4
+  },
+  {
+   "e": "Skateboard",
+   "b": "Item",
+   "tier": 5,
+   "built": 4
+  },
+  {
+   "e": "Suction Cups",
+   "b": "Item",
+   "tier": 5,
+   "built": 4
+  },
+  {
+   "e": "Trance Goggles",
+   "b": "Item",
+   "tier": 5,
+   "built": 4
+  },
+  {
+   "e": "Chastity Device",
+   "b": "Item",
+   "tier": 5,
+   "built": 4
+  },
+  {
+   "e": "Receptacle",
+   "b": "Curse",
+   "tier": 5,
+   "built": 4
+  },
+  {
+   "e": "Siphoning",
+   "b": "Curse",
+   "tier": 5,
+   "built": 4
+  },
+  {
+   "e": "Egg Nuke",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 4
+  },
+  {
+   "e": "Autosuggestion",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 4
+  },
+  {
+   "e": "Magically Trained",
+   "b": "Body",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Sticks & Stones",
+   "b": "Body",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Come Get Some",
+   "b": "Body",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Mana Porosity",
+   "b": "Body",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Spiral Pupils",
+   "b": "Body",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Blind Savant",
+   "b": "Body",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Unbirth Reincarnation",
+   "b": "Body",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Hypospermia",
+   "b": "Body",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Masochist",
+   "b": "Body",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Sadist",
+   "b": "Body",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Prehensile Tail",
+   "b": "Body",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Horny",
+   "b": "Body",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Beast Tongue",
+   "b": "Body",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Rooted",
+   "b": "Body",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Magic Resistant",
+   "b": "Soul",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Magic Null",
+   "b": "Soul",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Stance Change",
+   "b": "Physical",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Jump!",
+   "b": "Physical",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Extra Storage",
+   "b": "Item",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Laser Pointer",
+   "b": "Item",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "EMP Ray",
+   "b": "Item",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Blindfold",
+   "b": "Item",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Triggered",
+   "b": "Curse",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Composure",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Sacred Ground",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Power Word",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 3
+  },
+  {
+   "e": "Athletic",
+   "b": "Body",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Handicapped",
+   "b": "Body",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Contrarian",
+   "b": "Body",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Double Down",
+   "b": "Body",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "High-Pitched Shriek",
+   "b": "Body",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Ventriloquist",
+   "b": "Body",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Blank Slate: Hair",
+   "b": "Body",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Eye Of A Different Color",
+   "b": "Body",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Beaming Gaze",
+   "b": "Body",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Eagle Eyed",
+   "b": "Body",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Bite Down",
+   "b": "Body",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Vacuum Sealed",
+   "b": "Body",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Double Cocked",
+   "b": "Body",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Firehose",
+   "b": "Body",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Sharp Fangs",
+   "b": "Body",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Gemstone Host",
+   "b": "Body",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Mana Powered",
+   "b": "Soul",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Mundane",
+   "b": "Soul",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Miasma Immunity",
+   "b": "Soul",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Perfect Miasma Control",
+   "b": "Soul",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Inner Confidence",
+   "b": "Soul",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Reserved Spirit",
+   "b": "Soul",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Style Is Substance",
+   "b": "Soul",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Adoptive Muscle Memory",
+   "b": "Physical",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Zoom!",
+   "b": "Physical",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Concealed Surprise",
+   "b": "Physical",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Deflect",
+   "b": "Physical",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Too Cool For You",
+   "b": "Physical",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Slow Breathing",
+   "b": "Physical",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Energy Conserver",
+   "b": "Physical",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Consumable Connoisseur",
+   "b": "Item",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Scarf",
+   "b": "Item",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Roller Skates",
+   "b": "Item",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Kick Scooter",
+   "b": "Item",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Mirror",
+   "b": "Item",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Jetpack",
+   "b": "Item",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Jet Boots",
+   "b": "Item",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Cursed Dildo",
+   "b": "Item",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Tape",
+   "b": "Item",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Hardening Glue",
+   "b": "Item",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Soul Searching",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Unsullied Body",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Preserved Form",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "All-Mother",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Weaved Fate",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Clairvoyance",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Life Advice",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Mating Bond",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Pitiable",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Milk Drink",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Rebellious Brat",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Fatal Obsession",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 2
+  },
+  {
+   "e": "Hidden Strength",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Beauty & Brawns",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Standard",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Unneeded Aggression",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Blank Slate: Height",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Contortionist",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Super Mini",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Stoic Resolve",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "I Want To Be Loved",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Blank Slate: Mind",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Emotional Intelligence",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Motionless Casting",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Vocalist",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Falsetto",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Blank Slate: Voice",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Pitch Control",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Assuming Control",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Blank Slate: Personality",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Switch",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Insatiable",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Blank Slate: Eyes",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Heterochromia",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Unnerving Stare",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Head Skills",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Head Held High",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Blank Slate: Lips",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Lipstick Marking",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Aerodynamic",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Blank Slate: Breast",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Eager",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Not Feeling It",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Blank Slate: Nipples",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "White Fountain",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Grool",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Blank Slate: Pussy",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Primal Desire: Wet",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Lust Drunk: Bitch In Heat",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Sensational Dancer",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "On Your Knees For Your Queen",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Begging For Attention",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Numbed Nub",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Blank Slate: Clit",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Femininity Symbol",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Squat Workout",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Blank Slate: Ass",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Lust Drunk: Anal Addiction",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Blank Slate: Womb",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "It’s Not The Size That Matters",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Blank Slate: Cock",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Dual Set",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Primal Desire: Rock Hard",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Lust Drunk: Cocky",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Masculinity Symbol",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Colossal Stones",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Blank Slate: Balls",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Extra Thick Load",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Invigorating Cum",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Dangerous Claws",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Extreme Stretchiness",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Stalker Tentacle",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Spindly Tentacle",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Egg Laying Tentacle",
+   "b": "Body",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Prodigious Spellslinger",
+   "b": "Soul",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Extra Extraordinary",
+   "b": "Soul",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Draconic Spirit",
+   "b": "Soul",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Demonic",
+   "b": "Soul",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Reckless Drive",
+   "b": "Soul",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Special",
+   "b": "Soul",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Polemokinesis",
+   "b": "Soul",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Chosen Discipline",
+   "b": "Soul",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Apothecary",
+   "b": "Soul",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Shinobi No Jutsu",
+   "b": "Soul",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Hard Worker",
+   "b": "Soul",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Master of One",
+   "b": "Soul",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Whirlwind Dance",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Focused Release",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Shove!",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Leave No Witnesses",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Sticky Fingers",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Reverse Pickpocketing",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Shake It Off",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Shield Mastery",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Swagger",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Striking Pose",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Centerpiece",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Outshine",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Flourish",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Showboasting",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "My Turn Loser",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Sick Maneuvering",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "How Dare You",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Takedown Flip",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Work Up",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Combat Pragmatist",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Right To Bear Legs",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Polymorphic",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Companion",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Gourmet Chef",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Demolition Delight",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Mobile Pharmacy",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Trick Shot",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Proper Cleaning",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Alert",
+   "b": "Physical",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Weapon User",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Explosive Crash",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Compression Wrap",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Rolled Gauze",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Saline Solution Spray",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Chlorhexidine Solution Spray",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Special Ammo",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Mask",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Eyewear",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Hat",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Tie",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Cape",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Gloves",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Fake Nails",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Fragrant Mixture",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Banner",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Professional Camera",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Flashlight",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Sewing Kit",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Iron Bell",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Photoacoustic Microphone",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Magnetic Rise",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Shock Collar Remote",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Ring Gag",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Strap-On Gag",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Funnel Gag",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Tentacle Gag",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Wand Vibrator",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Rabbit Vibrator",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Payload Vibrator",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Nipple Ring Vibrator",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Clit Ring Vibrator",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Anal Beads",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Silicone Butt Plug",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Crystal Butt Plug",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Lube",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Aphrodisiac Oil",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Brainwash Oil",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Zip Tie",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Handcuffs",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Animal Gear",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Paddle",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Cane",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Balanced Flogger",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Leather Bullwhip",
+   "b": "Item",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Continence",
+   "b": "Blessing",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Faith",
+   "b": "Blessing",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Galvanize",
+   "b": "Blessing",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Imperious",
+   "b": "Blessing",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Poise",
+   "b": "Blessing",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Seal",
+   "b": "Blessing",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Self-Sufficiency",
+   "b": "Blessing",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Tithe",
+   "b": "Blessing",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Violence",
+   "b": "Blessing",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Attraction",
+   "b": "Curse",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Breedgasm",
+   "b": "Curse",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Command",
+   "b": "Curse",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Cumdiction",
+   "b": "Curse",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Forlorn",
+   "b": "Curse",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Futafication",
+   "b": "Curse",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Gaze",
+   "b": "Curse",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Glow",
+   "b": "Curse",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Lesser",
+   "b": "Curse",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Libido",
+   "b": "Curse",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Messaging",
+   "b": "Curse",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Mindmelt",
+   "b": "Curse",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Pheromone",
+   "b": "Curse",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Reprogram",
+   "b": "Curse",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Sensitivity",
+   "b": "Curse",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Slave",
+   "b": "Curse",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Suffer",
+   "b": "Curse",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Sway",
+   "b": "Curse",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Task",
+   "b": "Curse",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Wombgasm",
+   "b": "Curse",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Godly",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Panacea",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Entwined Lives",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Quick Prayer",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Refined Gold",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "The Power of Friendship",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Glitter Glue",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Impeccable Timing",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Adaptive Immunity",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Mother of Learning",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Social Faux Pas",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Saintly Aura",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Lesser Key",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Blaze of Glory",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Justice Enforcer",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "A Little Beastly",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Mutual Feelings",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Desperate Strength",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Cocky Bitch",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Flasher",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Freedom",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Spank Material",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Positive Reinforcement",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Spaced Out",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "White Vampire",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Alt-Ego",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Mana Overflow",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Reverse Flow",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Info Seducer",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Hardcore Masochism",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Premonition Of Perversion",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Slutty Upgrade",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  },
+  {
+   "e": "Feel The Love",
+   "b": "BCTrait",
+   "tier": 5,
+   "built": 1
+  }
+ ]
+}

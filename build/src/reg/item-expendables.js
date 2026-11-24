@@ -772,7 +772,7 @@ REG(ROCKET_N, {
       const x = rocketLoad(ST);
       if (!x) return 0;
       const e = BYKEY[x.key];
-      if (e.n === "Explosive Crash") return boomDmg(x) * 2;
+      if (e.n === "Explosive Crash") return boomDmg(x) * 2 * demoX(ST);
       return (ROCKET_EPD[itemProps(e, x).w | 0] || 1) * (hasName(ST, "Combat Pragmatist") ? 2 : 1);
     },
     info: () => {
@@ -1290,6 +1290,8 @@ REG("Quick Treatments", {
 
 // ---- Explosives: an Attack special roll with fixed damage by weight; set off early when its carrier takes damage
 // the Explosive the roll uses: the one picked on the roll panel (roll.boomId), else the first one carried
+// Demolition Delight: the Explosives they make deal Double Damage (an Explosive they carry counts as theirs: the sheet doesn't record who made it)
+const demoX = st => (st && hasName(st, "Demolition Delight") ? 2 : 1);
 const boomOf = st => {
   const L = itemsNamed(st, "Explosive Crash");
   return L.find(o => o.id === st.roll.boomId) || L[0];
@@ -1365,7 +1367,7 @@ REG("Explosive Crash", {
     },
     dmg: () => {
       const o = boomOf(ST);
-      return o ? boomDmg(o) : 0;
+      return o ? boomDmg(o) * demoX(ST) : 0;
     },
     land: p => {
       const n = p.boomFx;
@@ -1401,7 +1403,7 @@ REG("Explosive Crash", {
   },
   struck(T, o, A, p, dealt) {
     if (!(dealt > 0)) return;
-    const d = ipState(T).pro.has("Explosive Crash") ? 0 : boomDmg(o);
+    const d = ipState(T).pro.has("Explosive Crash") ? 0 : boomDmg(o) * demoX(T);
     const i = T.items.indexOf(o);
     if (i >= 0) {
       if ((o.qty || 1) > 1) o.qty--;

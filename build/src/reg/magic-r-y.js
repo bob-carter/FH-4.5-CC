@@ -106,10 +106,23 @@ REG("Refresh", {
     }
   }
 });
+// what Replicate doesn't affect: Consumables, Concoctions, the Magical Girl Transformation Item, Tool Conversion's Sentient Sex Doll,
+// Soul Fragments
+const noReplica = o => {
+  const e = BYKEY[o.key] || {};
+  return (
+    e.s === "Consumable" || /Concoction|Soul Fragment|Sentient Sex Doll|Magical Girl/.test(e.n + " " + itemName(o))
+  );
+};
 REG("Replicate", {
+  spellOk: () => {
+    const { o } = pickItem();
+    return !o || o.name ? "choose an item (not clothing)" : noReplica(o) ? itemName(o) + " can't be Replicated" : "";
+  },
   spell: () => {
     const { t, o } = pickItem();
     if (!o || o.name) return "choose an item (not clothing)";
+    if (noReplica(o)) return itemName(o) + " can't be Replicated";
     const c = JSON.parse(JSON.stringify(o));
     c.id = uid();
     c.eq = false;
@@ -306,10 +319,17 @@ REG("Rewind", {
     L.push({ turn: st.cur.turn, data: JSON.stringify({ tabs: TABS.map(t => [TAB_ID(t), t]), enc: ENC }) });
     if (L.length > 6) L.shift();
   },
+  spellOk: () =>
+    ST.cur.rewound
+      ? "already used this battle"
+      : (REWIND[TAB_ID(ST)] || []).length < 2
+        ? "no earlier turn to return to"
+        : "",
   spell: () => {
     const L = REWIND[TAB_ID(ST)] || [];
     if (ST.cur.rewound) return "already used this battle";
     if (L.length < 2) return "no earlier turn to return to";
+    const paid = { mm: ST.cur.mm | 0, ap: ST.cur.ap | 0 };
     const s = L[L.length - 2];
     const d = JSON.parse(s.data);
     d.tabs.forEach(([id, obj]) => {
@@ -322,6 +342,9 @@ REG("Rewind", {
       }
     });
     Object.assign(ENC, d.enc);
+    // what the caster had after paying for Rewind, not before
+    ST.cur.mm = Math.min(ST.cur.mm | 0, paid.mm);
+    ST.cur.ap = Math.min(ST.cur.ap | 0, paid.ap);
     ST.cur.rewound = 1;
     addEffect(ST, {
       name: "Rewind",

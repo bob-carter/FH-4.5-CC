@@ -1,11 +1,10 @@
-Full check: current v0.7.83.0 against HEAD (bf7bc17)
-Goldens: 2429 / 2441 match; 12 differ: Item:Musical Instrument|H (use it: state/log), Item:Musical Instrument|E (use it: state/log), Item:Grimoire|H (use it: state), Item:Grimoire|E (use it: state), Item:R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster)|H (entry action: log), Item:R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster)|E (entry action: log), Item:P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)|H (use it: state/log), Item:P.R.I.S.O.N (Pressure Reactive Impalement Subject Objectification Neutralizer)|E (use it: state/log), Item:S.U.C.C (Supernatural Unit Concavity Creator)|H (use it: state/log), Item:S.U.C.C (Supernatural Unit Concavity Creator)|E (use it: state/log), Item:Strap-On Dildo|H (unequip and equip: state/log), Item:Strap-On Dildo|E (unequip and equip: state/log)
+Full check: current v0.7.84.0 against HEAD (1cb3839)
+Goldens: 2413 / 2441 match; 28 differ: Magic:Push & Pull|H (entry action: state/log), Magic:Push & Pull|E (entry action: state/log), Magic:Fling|H (entry action: state/log), Magic:Fling|E (entry action: state/log), Magic:Reverse|H (entry action: state/log), Magic:Reverse|E (entry action: state/log), Magic:Rewind|H (entry action: state/log), Magic:Rewind|E (entry action: state/log), Magic:Exchange|H (entry action: state/log), Magic:Exchange|E (entry action: state/log), Magic:Event Horizon|H (entry action: state/log), Magic:Event Horizon|E (entry action: state/log), Magic:Singularity|H (entry action: state/log), Magic:Singularity|E (entry action: state/log), Magic:Item Flux|H (entry action: state/log), Magic:Item Flux|E (entry action: state/log), Magic:Living Item|H (entry action: state/log), Magic:Living Item|E (entry action: state/log), Magic:Perfect Fit|H (entry action: state/log), Magic:Perfect Fit|E (entry action: state/log) …
 Interactions: 26 / 26 match
-Tables: 4 differences (467 entries)
-  ABIL : key order differs
-  ABIL Semen Conversion: added
-  SR : key order differs
-  SR R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster): added
-Rules: 603 / 603 pass
+Tables: 3 differences (469 entries)
+  SR Sneak Peek Distraction: differs
+  SR R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster): differs
+  SR Explosive Crash: differs
+Rules: 626 / 626 pass
 Files: 71 / 71 pass
-FAILED in 170 s
+FAILED in 141 s

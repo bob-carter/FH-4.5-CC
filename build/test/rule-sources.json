@@ -15311,5 +15311,407 @@
    "b": "Items",
    "q": "Light | 4 | 10 … Medium | 8 | 15 … Heavy | 16 | 20 … Cumbersome | 32 | 25 … Leaden | 64 | 30"
   }
+ ],
+ "bulk.curseTraits": [
+  {
+   "b": "Curses",
+   "q": "- Animalistic | A Little Beastly"
+  },
+  {
+   "b": "Curses",
+   "q": "- Attraction | Mutual Feelings"
+  },
+  {
+   "b": "Curses",
+   "q": "- Breedgasm | Egg Nuke"
+  },
+  {
+   "b": "Curses",
+   "q": "- Command | Autosuggestion"
+  },
+  {
+   "b": "Curses",
+   "q": "- Cumdiction | Glutton"
+  },
+  {
+   "b": "Curses",
+   "q": "- Deep Focus | Mating Bond"
+  },
+  {
+   "b": "Curses",
+   "q": "- Forlorn | Desperate Strength"
+  },
+  {
+   "b": "Curses",
+   "q": "- Futafication | Cocky Bitch"
+  },
+  {
+   "b": "Curses",
+   "q": "- Gaze | Overflowing Confidence"
+  },
+  {
+   "b": "Curses",
+   "q": "- Glow | Flasher"
+  },
+  {
+   "b": "Curses",
+   "q": "- Inferiority | Pitiable"
+  },
+  {
+   "b": "Curses",
+   "q": "- Lactation | Milk Drink"
+  },
+  {
+   "b": "Curses",
+   "q": "- Lesser | Rebellious Brat"
+  },
+  {
+   "b": "Curses",
+   "q": "- Liberated | Freedom"
+  },
+  {
+   "b": "Curses",
+   "q": "- Libido | Spank Material"
+  },
+  {
+   "b": "Curses",
+   "q": "- Messaging | Positive Reinforcement"
+  },
+  {
+   "b": "Curses",
+   "q": "- Mindmelt | Spaced Out"
+  },
+  {
+   "b": "Curses",
+   "q": "- Pheromone | Charm"
+  },
+  {
+   "b": "Curses",
+   "q": "- Receptacle | White Vampire"
+  },
+  {
+   "b": "Curses",
+   "q": "- Reprogram | Alt-Ego"
+  },
+  {
+   "b": "Curses",
+   "q": "- Sensitivity | Mana Overflow"
+  },
+  {
+   "b": "Curses",
+   "q": "- Siphoning | Reverse Flow"
+  },
+  {
+   "b": "Curses",
+   "q": "- Slave | Obedience Reward"
+  },
+  {
+   "b": "Curses",
+   "q": "- Chained | Fatal Obsession"
+  },
+  {
+   "b": "Curses",
+   "q": "- Statistics | Info Seducer"
+  },
+  {
+   "b": "Curses",
+   "q": "- Suffer | Hardcore Masochism"
+  },
+  {
+   "b": "Curses",
+   "q": "- Sway | Premonition Of Perversion"
+  },
+  {
+   "b": "Curses",
+   "q": "- Task | Compensation"
+  },
+  {
+   "b": "Curses",
+   "q": "- Triggered | Power Word"
+  },
+  {
+   "b": "Curses",
+   "q": "- Vibrancy | Slutty Upgrade"
+  },
+  {
+   "b": "Curses",
+   "q": "- Violove | Feel The Love"
+  },
+  {
+   "b": "Curses",
+   "q": "- Wombgasm | Blue Balled"
+  }
+ ],
+ "bulk.blessTraits": [
+  {
+   "b": "Curses",
+   "q": "- Ascension | Godly"
+  },
+  {
+   "b": "Curses",
+   "q": "- Ataraxia | Soul Searching"
+  },
+  {
+   "b": "Curses",
+   "q": "- Bountiful | Panacea"
+  },
+  {
+   "b": "Curses",
+   "q": "- Camaraderie | Entwined Lives"
+  },
+  {
+   "b": "Curses",
+   "q": "- Conduct | Quick Prayer"
+  },
+  {
+   "b": "Curses",
+   "q": "- Continence | Unsullied Body"
+  },
+  {
+   "b": "Curses",
+   "q": "- Deliberation | Refined Gold"
+  },
+  {
+   "b": "Curses",
+   "q": "- Faith | Adrenaline Rush"
+  },
+  {
+   "b": "Curses",
+   "q": "- Figuration | Preserved Form"
+  },
+  {
+   "b": "Curses",
+   "q": "- Galvanize | The Power of Friendship"
+  },
+  {
+   "b": "Curses",
+   "q": "- Gleam | Glitter Glue"
+  },
+  {
+   "b": "Curses",
+   "q": "- Imperious | Impeccable Timing"
+  },
+  {
+   "b": "Curses",
+   "q": "- Lajja | All-Mother"
+  },
+  {
+   "b": "Curses",
+   "q": "- Lofty | Adaptive Immunity"
+  },
+  {
+   "b": "Curses",
+   "q": "- Loom | Weaved Fate"
+  },
+  {
+   "b": "Curses",
+   "q": "- Love | Handholding"
+  },
+  {
+   "b": "Curses",
+   "q": "- Memorandum | Clairvoyance"
+  },
+  {
+   "b": "Curses",
+   "q": "- Memorize | Mother of Learning"
+  },
+  {
+   "b": "Curses",
+   "q": "- Poise | Social Faux Pas"
+  },
+  {
+   "b": "Curses",
+   "q": "- Reverence | Saintly Aura"
+  },
+  {
+   "b": "Curses",
+   "q": "- Rite | Ritual Channeling"
+  },
+  {
+   "b": "Curses",
+   "q": "- Seal | Chi Block"
+  },
+  {
+   "b": "Curses",
+   "q": "- Self-Sufficiency | One-Man Army"
+  },
+  {
+   "b": "Curses",
+   "q": "- Solomon | Lesser Key"
+  },
+  {
+   "b": "Curses",
+   "q": "- Soteriology | Empyreal Plane"
+  },
+  {
+   "b": "Curses",
+   "q": "- Steadfast | Blaze of Glory"
+  },
+  {
+   "b": "Curses",
+   "q": "- Stringent | Composure"
+  },
+  {
+   "b": "Curses",
+   "q": "- Tithe | Sacred Ground"
+  },
+  {
+   "b": "Curses",
+   "q": "- Tribute | Life Advice"
+  },
+  {
+   "b": "Curses",
+   "q": "- Vestal | Virgin Hope"
+  },
+  {
+   "b": "Curses",
+   "q": "- Violence | Justice Enforcer"
+  },
+  {
+   "b": "Curses",
+   "q": "- Womanhood | Yoni Worship"
+  }
+ ],
+ "cc1.reverse": [
+  {
+   "b": "Magic",
+   "q": "Physical Attacks are simply undone as if they never occurred. Cost for Reverse is Moderate."
+  },
+  {
+   "b": "Magic",
+   "q": "All Combat Spells are Redirected back at the Original Caster. Both the Spell Tier and Cost for Reverse are Determined by the Spell Tier Cast by the Opponent."
+  }
+ ],
+ "cc1.fling": [
+  {
+   "b": "Magic",
+   "q": "A Successful Attack Roll against the Second Opponent will deal the Same Major Spell Damage to the Main Body of both the Opponent chosen to be moved and the Second Opponent."
+  }
+ ],
+ "cc1.eventHorizon": [
+  {
+   "b": "Magic",
+   "q": "Lead Weight | 1 AP Per Turn or Immovable Effect."
+  }
+ ],
+ "cc1.pushPull": [
+  {
+   "b": "Magic",
+   "q": "Cannot be used on a Bound / Penetrated Character or a Character Binding / Penetrating."
+  }
+ ],
+ "cc1.replicate": [
+  {
+   "b": "Magic",
+   "q": "However, as it is only an imitation of the Original, all of its Stats are Halved (Rounded Down)."
+  },
+  {
+   "b": "Magic",
+   "q": "Does not affect any of the following: … - Consumables"
+  }
+ ],
+ "cc1.detox": [
+  {
+   "b": "Magic",
+   "q": "The Detox process will invigorate them, earning the Target +2 to All Offensive, Evasion, and Resistance Rolls per infliction cured for the Remainder of the Battle."
+  }
+ ],
+ "cc1.itemFlux": [
+  {
+   "b": "Magic",
+   "q": "Temporarily Increase or Decrease the Weight of Any One Item. The Amount of Weight Increased or Decreased is Determined by the Spell Tier."
+  }
+ ],
+ "cc1.exchange": [
+  {
+   "b": "Magic",
+   "q": "Cannot be used on a Character who is Bound / Penetrated Character or is Binding / Penetrating a Character."
+  }
+ ],
+ "cc1.vestal": [
+  {
+   "b": "Curses",
+   "q": "Activation A Long Rest. Effects Their Oral, Ass, and Gential (Pussy or Cock) Virginites are Restored."
+  }
+ ],
+ "cc1.sneakPeek": [
+  {
+   "b": "Body",
+   "q": "A Successful Lewd Roll will distract the Opponent and make her Next Offensive Roll on her Following Turn Unavoidable."
+  },
+  {
+   "b": "Body",
+   "q": "Neutral Action | Cost: 1 AP | No Attack Rolls During Turn"
+  }
+ ],
+ "cc1.toss": [
+  {
+   "b": "Physical",
+   "q": "Opponents can be smashed into a hard surface or into a Far or Distant Second Opponent with a Successful Grapple Roll, dealing Base Physical Damage to the Main Body."
+  }
+ ],
+ "cc1.revive": [
+  {
+   "b": "Magic",
+   "q": "Any Defeated Character brought back with Revive will be left with 1 HP for all Body Parts that had been reduced to Zero. For Heroines, PP will be reduced to 500."
+  }
+ ],
+ "cc1.possession": [
+  {
+   "b": "Magic",
+   "q": "The Possessed Character can make a Resistance Roll Once per Turn against the Original Strength of the Roll used to steal their Body."
+  }
+ ],
+ "cc1.perfectFit": [
+  {
+   "b": "Magic",
+   "q": "Items can be transformed into an Enlarged or Shrunken Item."
+  }
+ ],
+ "cc1.suckle": [
+  {
+   "b": "Magic",
+   "q": "When used, Suckle will force the Lactating Target to make a Nipple Sensitivity Roll regardless if their Nipples are Exposed or Covered. If Exposed, their Milk is collected."
+  }
+ ],
+ "cc1.forcefulEntry": [
+  {
+   "b": "Body",
+   "q": "Base Physical Damage ÷ 4 = Violate Roll Bonus (Rounded Down)"
+  }
+ ],
+ "cc1.rewind": [
+  {
+   "b": "Magic",
+   "q": "Everyone is Rewind back to the beginning of Any of the Caster’s Previous Turns."
+  },
+  {
+   "b": "Magic",
+   "q": "Can only be used Once per Battle."
+  }
+ ],
+ "cc1.livingItem": [
+  {
+   "b": "Magic",
+   "q": "Requires an Equipped Soul Fragment | Can only be Cast with Anima."
+  }
+ ],
+ "cc1.voreior": [
+  {
+   "b": "Body",
+   "q": "The Character can Swallow an Opponent whole with a Violate Roll as long as at least Two of the following Conditions are met:"
+  }
+ ],
+ "cc1.disenchant": [
+  {
+   "b": "Magic",
+   "q": "Temporarily Disable the Effects of the following for the Reminder of the Battle:"
+  }
+ ],
+ "cc1.demolition": [
+  {
+   "b": "Physical",
+   "q": "All Explosives created by them will have their Damage Doubled."
+  }
  ]
 }

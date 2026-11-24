@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.83.0",
+  "version": "0.7.84.0",
   "changelog": [
+    {
+      "v": "0.7.84.0",
+      "date": "2026-11-24",
+      "notes": [
+        "Claim check v1: 20 entries tested (Reverse, Fling, Event Horizon, Push & Pull, Replicate, Disenchant, Detox, Vore-ior, Item Flux, Exchange, Vestal, Sneak Peek Distraction, Toss!, Revive, Possession, Perfect Fit, Suckle, Forceful Entry, Rewind, Living Item); fixes; Curse / Blessing Trait pair tables checked; Demolition Delight"
+      ]
+    },
     {
       "v": "0.7.83.0",
       "date": "2026-11-23",

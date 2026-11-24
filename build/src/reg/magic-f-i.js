@@ -1241,6 +1241,7 @@ REG("Item Charge", {
   }
 });
 REG("Item Flux", {
+  spellOk: () => (pickItem().o ? "" : "choose the item under the Spell"),
   order: 20,
   // the caster Defeated: every weight change they made reverts
   always: {

@@ -6,11 +6,11 @@
   },
   "Items": {
    "open": 0,
-   "built": 824
+   "built": 823
   },
   "Body": {
    "open": 0,
-   "built": 1180
+   "built": 1175
   },
   "Soul": {
    "open": 0,
@@ -18,17 +18,17 @@
   },
   "Magic": {
    "open": 0,
-   "built": 1081
+   "built": 1064
   },
   "Physical": {
    "open": 0,
-   "built": 655
+   "built": 653
   },
   "Curses": {
    "open": 0,
-   "built": 497
+   "built": 434
   }
  },
- "updated": "2026-11-23",
+ "updated": "2026-11-24",
  "note": "2026-11-15: built raised by gap claims reconciled to built (untested) in GAP-CHECK-PLAN.md Phase 0"
 }

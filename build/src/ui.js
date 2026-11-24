@@ -488,7 +488,8 @@ function renderS2() {
   const rtype = R.type;
   const isRoll = ROLLS.includes(rtype);
   const ts = curTraitSpell();
-  const noRoll = (ts && !ts.key) || (rtype.startsWith("SPELL:") && R.spMode === "Charge");
+  const noRoll =
+    (ts && (!ts.key || (SPELL_FX[ts.name] && !curSR()))) || (rtype.startsWith("SPELL:") && R.spMode === "Charge");
   const autoD = swiftOn()
     ? d.EVA || 0
     : rtype === "SHD"

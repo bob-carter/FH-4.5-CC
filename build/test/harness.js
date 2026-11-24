@@ -193,7 +193,26 @@ const SETUPS={
     await step("turns",()=>{ for(let i=0;i<2;i++) [A,B,X].forEach(t=>{ go(t); ACT.endTurn(); }); }); }
 };
 
+// ---------- the with-and-without comparison (inert.js) ----------
+// An entry's scenario run as usual, then again with a "null twin" in its place: the same book, group, section and meta line
+// (so weight, OD and the generic item paths match), but no data, no registry record and a name nothing in the code knows.
+// Every step whose state and log match, once the entry's own key and name are written the same way, is a step where the entry
+// did nothing of its own. Markers in the log ("by hand", "rule text") are collected too.
+const TWIN_N="Null Twin";
+const twinOf=e=>({n:TWIN_N,b:e.b,g:e.g,s:e.s,meta:e.meta,cat:e.cat,key:"TWIN|"+e.b});
+const escRe=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+async function runTwin(id){ const [eid,variant]=id.split("|"); const e=byId(eid); if(!e) return null;
+  const once=async ent=>{ OUT=[]; DETAIL=true; reset(fnv(id)); try{ await (e.b==="Item"?genericItem:generic)(ent,variant); }catch(err){ OUT.push({step:"crash",err:String(err&&err.message||err)}); } TABS.length=0; ENC={groups:[],rel:{}}; return OUT; };
+  const real=await once(e);
+  const t=twinOf(e); BYKEY[t.key]=t; E.push(t);
+  let twin; try{ twin=await once(t); } finally { E.splice(E.indexOf(t),1); delete BYKEY[t.key]; }
+  const reN=new RegExp(escRe(e.n),"g"), reK=new RegExp(escRe(e.key),"g");
+  const norm=x=>JSON.stringify(x===undefined?null:x).replace(reK,t.key).replace(reN,TWIN_N);
+  const markers=[...new Set(real.flatMap(r=>JSON.stringify(r.log||"").match(/(by hand[^"\\]{0,80}|rule text[^"\\]{0,40}|no on-hit effects)/g)||[]))].slice(0,4);
+  const steps=real.map((r,i)=>{ const w=twin[i]||{}; return {step:r.step,state:norm(r.state)!==norm(w.state),log:norm(r.log)!==norm(w.log)}; });
+  return {id,e:e.n,b:e.b,steps,acts:steps.filter(x=>x.state||x.log).map(x=>x.step+(x.state?"":" (log only)")),markers,err:real.map(r=>r.err).filter(Boolean)[0]||""}; }
 W.TEST={
+  async twin(id){ return runTwin(id); },
   // run a hand-written script (string: async (h, id) => { … } using the helpers below) and return its step snapshots
   // ruleset checks (rules.js): an array of {id, rule, expect, got, pass}
   async rules(src,asrc){ OUT=[]; DETAIL=false; reset(fnv("rules")); const h={mk,give,near,go,roll,accept,hit,sens,move,step,entry,ST:()=>ST}; let r=[]; try{ r=await (eval("("+src+")"))(h); if(asrc) r=await (eval("("+asrc+")"))(h,r); }catch(err){ r.push({id:"crash",rule:"",expect:"",got:String(err&&err.stack||err).slice(0,300),pass:false}); } TABS.length=0; ENC={groups:[],rel:{}}; return r; },

@@ -610,7 +610,11 @@ REG("Detox", {
     const re = /Aphrodisiac|Brainwash|Sedative|Toxi|Pheromone/i;
     const n = t.temps.length;
     t.temps = t.temps.filter(x => !re.test((x.name || "") + " " + (x.src || "")));
-    const k = n - t.temps.length;
+    const oils = (t.peApplied || []).filter(r =>
+      /^(Aphrodisiac|Sedative|Brainwash) Oil$/.test((BYKEY[r.key] || {}).n || "")
+    );
+    if (oils.length) t.peApplied = t.peApplied.filter(r => !oils.includes(r));
+    const k = n - t.temps.length + oils.length;
     if (!k) return tabName(t) + ": nothing to cure";
     let e = fxNamed(t, "Detoxed");
     if (!e) e = addEffect(t, { name: "Detoxed", src: "Detox", mods: {}, flags: { battleOnly: 1 }, stack: 0 });
@@ -632,6 +636,7 @@ REG("Detox", {
   }
 });
 REG("Disenchant", {
+  spellOk: () => (pickItem().o ? "" : "choose the item"),
   spell: () => {
     const { o } = pickItem();
     if (!o) return "choose the item";
@@ -1037,8 +1042,13 @@ REG("Event Horizon", {
   }
 });
 REG("Exchange", {
+  spellOk: t =>
+    holdsAny(t) || Object.values(t.bound || {}).some(Boolean) || Object.values(t.pen || {}).some(v => v > 0)
+      ? "can't Exchange a Bound / Penetrated character or one Binding / Penetrating"
+      : "",
   spell: t => {
-    if (holdsAny(t) || Object.values(t.bound || {}).some(Boolean)) return "can't Exchange a Bound / holding character";
+    if (holdsAny(t) || Object.values(t.bound || {}).some(Boolean) || Object.values(t.pen || {}).some(v => v > 0))
+      return "can't Exchange a Bound / Penetrated character or one Binding / Penetrating";
     const a = (groupOf(ST) || {}).id,
       b = (groupOf(t) || {}).id;
     if (a === b) return "already together";

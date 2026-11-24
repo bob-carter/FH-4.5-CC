@@ -117,10 +117,34 @@ REG("Life Devour", {
   } // each opponent rewards once per battle
 });
 REG("Living Item", {
+  spellOk: () => {
+    const { o } = pickItem();
+    if (!o) return "choose the item";
+    if (!ST.cur.anima) return "Living Item can only be Cast with Anima";
+    const e = BYKEY[o.key] || {};
+    if (!(
+      /Weapons|Shields|^Accessories|Ordinary|Supernatural|High Tech|Something/.test(e.s || "") ||
+      e.g === "Pacification Equipment"
+    ))
+      return itemName(o) + " can't become a Tsukumogami";
+    return ST.items.some(x => x.eq && !x.dropped && /Soul Fragment/.test(itemName(x)))
+      ? ""
+      : "needs an equipped Soul Fragment";
+  },
   spell: () => {
     const { t, o } = pickItem();
     if (!o) return "choose the item";
-    const frag = ST.items.findIndex(x => /Soul Fragment/.test(itemName(x)));
+    if (!ST.cur.anima) return "Living Item can only be Cast with Anima";
+    const e = BYKEY[o.key] || {};
+    if (!(
+      /Weapons|Shields|^Accessories|Ordinary|Supernatural|High Tech|Something/.test(e.s || "") ||
+      e.g === "Pacification Equipment"
+    ))
+      return (
+        itemName(o) +
+        " can't become a Tsukumogami (a Weapon, Shield, Accessory, Utility, Pacification Equipment or Something)"
+      );
+    const frag = ST.items.findIndex(x => x.eq && !x.dropped && /Soul Fragment/.test(itemName(x)));
     if (frag < 0) return "needs an equipped Soul Fragment";
     ST.items.splice(frag, 1);
     addMod(o, { n: "Tsukumogami", mode: "", soul: "" });
@@ -754,9 +778,19 @@ REG("Pasteurization", {
   }
 });
 REG("Perfect Fit", {
+  spellOk: () => {
+    const { o } = pickItem();
+    return !o
+      ? "choose the item"
+      : (BYKEY[o.key] || {}).s === "Consumable" || /Sentient Sex Doll/.test(itemName(o))
+        ? itemName(o) + " can't be resized"
+        : "";
+  },
   spell: () => {
     const { o } = pickItem();
     if (!o) return "choose the item";
+    if ((BYKEY[o.key] || {}).s === "Consumable" || /Sentient Sex Doll/.test(itemName(o)))
+      return itemName(o) + " can't be resized";
     const s = ST.roll.itemOpt || "Enlarged";
     o.mods = (o.mods || []).filter(x => !(x && x.n === "Size Matters"));
     if (s !== "Normal") o.mods.push({ n: "Size Matters", size: s, spell: 1 });
@@ -1015,6 +1049,10 @@ REG("Purify", {
   }
 });
 REG("Push & Pull", {
+  spellOk: t =>
+    holdsAny(t) || Object.values(t.bound || {}).some(Boolean) || Object.values(t.pen || {}).some(v => v > 0)
+      ? "can't move a Bound / Penetrated character or one Binding / Penetrating"
+      : "",
   spell: t => {
     if (holdsAny(t) || Object.values(t.bound || {}).some(Boolean) || Object.values(t.pen || {}).some(v => v > 0))
       return "can't move a Bound / Penetrated character or one holding someone";

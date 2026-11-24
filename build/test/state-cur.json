@@ -752,6 +752,11 @@
     "rest"
    ]
   },
+  "peekTurn": {
+   "lifetime": "saved",
+   "cleared": [],
+   "note": "Sneak Peek Distraction used: the turn (no Attack Rolls that turn)"
+  },
   "persona": {
    "lifetime": "saved",
    "cleared": []

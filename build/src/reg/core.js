@@ -400,6 +400,7 @@ const REG_SLOTS = new Set(
     "spell",
     "spellFx",
     "spellLand",
+    "spellOk",
     "spellMulti",
     "reaction",
     "curse",

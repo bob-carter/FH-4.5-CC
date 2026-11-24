@@ -330,6 +330,8 @@ function doCombatRoll() {
   if (ts) key = ts.key;
   if (ts && !key && SR[ts.name] && SR[ts.name].spell && SR[ts.name].roll) key = SR[ts.name].roll;
   const sr = curSR();
+  // a Trait Spell whose record applies it in one go (its spell slot: Fling rolls its own Attack) is cast, not rolled
+  if (ts && !sr && SPELL_FX[ts.name]) key = null;
   if (type.startsWith("SR:") && !sr) {
     log("✕ Not available", type.slice(3));
     commit();
@@ -575,6 +577,28 @@ function doCombatRoll() {
     }
   }
   if (ts && !key) {
+    // a Spell used another way (a reaction answering a roll, an ability): nothing to cast here, nothing spent
+    if (!SPELL_FX[ts.name] && !FX_DEFS[ts.name] && !isSustained(ts)) {
+      const how = RX[ts.name]
+        ? "a reaction: use it from the React card against the roll it answers"
+        : ABIL[ts.name]
+          ? "use it from Abilities"
+          : "";
+      if (how) {
+        log("✕ " + ts.name, how + " (nothing spent)");
+        commit();
+        return;
+      }
+    }
+    {
+      const R0 = REGS[ts.name],
+        why = R0 && typeof R0.spellOk === "function" ? R0.spellOk((ST.roll.vs && tabOf(ST.roll.vs)) || ST) : "";
+      if (why) {
+        log("✕ " + ts.name, why + " (nothing spent)");
+        commit();
+        return;
+      }
+    }
     const c = manaAdj(tsMana(ts), true);
     if (auto("spellMana") && !canPay(c)) {
       log("✕ Not enough " + (payWith() === "MM" ? "Mana" : payWith()), ts.name + " costs " + c);
@@ -1220,9 +1244,9 @@ function doCombatRoll() {
   }
   if (ts) {
     if (auto("spellMana") && !ST.cur.freeCast) payMana(spCost);
-    if (ST.cur.freeCast) dmgTxt += " · cast from " + ST.cur.freeCast.from + " (no Mana)";
     dmgTxt =
-      ` · ${ts.name} (${tsTier(ts)} ${tsType(ts)} Spell) · −${spCost} Mana` +
+      ` · ${ts.name} (${tsTier(ts)} ${tsType(ts)} Spell) · ` +
+      (ST.cur.freeCast ? "cast from " + ST.cur.freeCast.from + " (no Mana)" : "−" + spCost + " Mana") +
       (sr ? "" : " · effect from the rule text");
   }
   if (sr && sr.dmg) {

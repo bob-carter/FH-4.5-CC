@@ -16223,8 +16223,8 @@
    "where": "item.js Bodysack peActions \"Stuff in fully (2 AP)\" and escNeed (2 / 4 Escapes) (Items read claim by claim, 2026-10-29)"
   },
   "Items|Bodysack|The Mana Cost with Barrier Burst would be 100 at Half and 200 when Equipped.": {
-   "s": "built",
-   "where": "entry Bodysack (its data / registry record)"
+   "s": "gap",
+   "why": "claim sample 2026-11-24: Barrier Burst doesn't act on equipment, so its Mana cost against the Bodysack isn't applied"
   },
   "Items|Titanium Carbon Fiber Net|Built for extreme conditions and abuse. Can be used to restrain All Limbs at Once by Targeting the M": {
    "s": "built",
@@ -25842,8 +25842,8 @@
    "where": "entry Cybernetics (its data / registry record)"
   },
   "Body|Multi-Tentacled|While Toggled On, there is a chance it can be Damaged whenever the Body Part it is Integrated with i": {
-   "s": "built",
-   "where": "entry Cybernetics (its data / registry record)"
+   "s": "gap",
+   "why": "claim sample 2026-11-24: an Item integrated with a Tentacle isn't damaged with it (top-20% damage rolls)"
   },
   "Body|Multi-Tentacled|HP / ID can be Restored using anything that Affects Items or Cybernetics.": {
    "s": "built",

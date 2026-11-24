@@ -1,10 +1,6 @@
 {
  "//": "The sheet's ⚠ markers, written by hand (user review 2026-10-30, MANUAL-LIST.md). build.js builds window.IMPL from the report, check-log.json and the partial table, then this file wins: s = open (manual: the sheet does nothing) / partial (partly manual) / narrative (manual, GM); w = what the sheet applies; m = what the player applies by hand. null removes a marker. Update an entry here when its by-hand part changes.",
- "Heal": {
-  "s": "open",
-  "w": "",
-  "m": "Restore the HP by its tier yourself; only Undead's reaction to Heal is applied."
- },
+ "Heal": null,
  "Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation": {
   "s": "open",
   "w": "",
