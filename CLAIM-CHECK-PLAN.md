@@ -385,11 +385,30 @@ Run in the same session as version 13, after the user's 6-hour run instruction (
 - **Full check:** goldens 2441 / 2441, rules 1224 / 1224, files 71 / 71. Tables: 1 difference (Code Swap's new `ok`). Interactions 25 / 26: "camaraderie and earth-bound" leaves `cur.repaired` unset after a Short Rest button with no recovery yet, which is the sample fix. No goldens to re-record.
 - **Left untested, as built:** Impeccable Timing, Adaptive Immunity and Social Faux Pas are checked only through their rule flags (each has code readers). Glitter Glue's renewal on becoming Near again. Mother of Learning's Holy "any type".
 
-## Version 17 (v0.7.100.0): start here
+## Version 17 (v0.7.100.0)
 
-The last 11 queued entries: Positive Reinforcement, Spaced Out, White Vampire, Alt-Ego, Mana Overflow, Reverse Flow, Info Seducer, Hardcore Masochism, Premonition Of Perversion, Slutty Upgrade, Feel The Love. Checks `cc17.*`, sample `s17.*` (seed 17721), inserted before `// ---- claim check v16 sample`. Found while preparing: the **Sensitivity** Curse rolls no Resistance at the Start of Battle (its flags are always on), so Mana Overflow's "Successful Resistance Roll against the Curse" never happens. Build: `battleStart` → `curseAct`, a resisted Curse row inert for the battle, and Mana Overflow's condition set from it.
+- **Entries (11, the last of the queue):** Positive Reinforcement to Feel The Love. Checks `cc17.*` (11). Maps `tools/quote-map-v17*.json`. Fixed:
+  - **Sensitivity (Curse, found while preparing):** no Resistance was rolled at the Start of Battle; its flags were always on. Now `battleStart` → `curseAct`. Resisted, its row is inert for the battle (`o.s.inert`, skipped by the engine's flags loop), and **Mana Overflow** gets its "Resisted" condition (MR ×2) until the battle ends.
+  - **Reverse Flow:** its counts never reset ("Lasts to the End of Battle"): `battleEnd` clears them.
+  - **Slutty Upgrade:** only Vibrancy's own rows lost their penalties (they have no bonuses). Now the Main Body Characteristics Vibrancy changed (its counted rows: Arms → Form, Hips → Womb, the rest by name) lose their Roll Penalties (not Sensitivity), and their Roll Bonuses and positive Mana are doubled (`vibUp` in compute).
+- **Partial table:** no rows added.
+- **Bulk slice:** the Pregnancy Stage rows (Tiredness, Hormone Flood, Mana Redirected to Womb, Baby on Board, Increased Flow, Swelling Breasts; Stages 1–5), `bulk.pregStages`. Wrong at Stage 4: an MR of 20 lost 85%, because `20 × (1 − 0.8)` is 3.99… The share lost is now rounded down in integer maths (`mr -= fl(mr × pct / 100)`).
+- **Sample:** seed 17721, 10 claims, 4 failed, all fixed:
+  - Suction Cups integrated into Cybernetics (a row tick, `o.cyIn`) or Power Armor (`o.paIn`) can't be Detached (not even by a Grapple) and need no Exposed Nipples (`s17.cupsIn`).
+  - Super Gelatinous (Semi-Solid): its Bound Roll Strength formula 10 + (Grappler BPD − theirs) was rule text. A new slot `bindBase` (read where the Grapple payload's `bstr` and the counter-grapple's are set); its formula line went from gap to built (`s17.gelBind`). Its Pacification Equipment halving is still a gap (`peStr` has no wearer).
+  - Shinobi No Jutsu's upgrades weren't capped by Level. Now one per two Levels, the Loadout's counted first (`shinUp`, `s17.shinobiUp`).
+  - A Dubious Shield (Scavenger's Something Sturdy) was a plain found item. It is now marked `dubShield`, and Something of Note's `always.block` refuses Offensive Rolls with the Limb holding it (`s17.dubShield`).
+  - Passed: Armor immune to Lewd, No Bindings Necessary's requirement, Magic Mimicry with Prodigious Spellslinger, Reverse's 61–80 row, Forge (equipped at once), Animalistic's Instinctive Need.
+- **Ruling question (Open):** Slutty Upgrade: which Main Body Characteristics count, and is negative Mana kept? Assumed: those whose group Vibrancy has changed; only positive Mana is doubled.
+- **Full check:** interactions 26 / 26, rules 1240 / 1240, files 71 / 71. Tables: 2 differences (Shinobi No Jutsu's `shinUp`, Sensitivity's new hooks). Goldens 2438 / 2441: the two Sensitivity scenarios (its Resistance at the Start of Battle) and setup:pregnancy (MR, the rounding fix). All three re-recorded in one job.
+- **Left untested, as built:** the Dubious Shield's other lines (its d100 Shield Roll, a Quarter of the Damage to the Limb, what it Negates) are marked built but its record is the generic Something of Note.
 
-### How versions 2 to 16 were run (do the same)
+## The queue is empty: build out the partial table (from v0.7.101.0)
+
+Version 17 tested the last queued entries. From here (user 2026-11-24, "After every entry is checked"), each version builds out rows of the partial table (`report-notes.json` `partial`, 88 rows after v17). For each row: build the missing piece, add a check quoting its gap claims (`quote-gen.js`; each gap claim turns into checked), and remove the row and its gap entries. Pick small rows first and keep one bump, one full check and one commit per version. Each version still draws a 10-claim sample (seeds 18831, 19941, …) as the failure-rate measure.
+- First candidates: **Suction Cups** (its "A Grapple detaching them" looks built already: `itemHit`), **Come Get Some** (ignoring the taunt for 1 AP), **Composure**, **Lucky** (the top / bottom 20% cancel), **Gloves** (Fingerless, Latex), **Pressure Tank** (its own MJ store; its "Weight: Varies" too).
+
+### How versions 2 to 17 were run (do the same)
 1. **Dump the claims and code.** For the 40 names, write each entry's claims (`require("./claims.js").check().all`, filtered by `sec`) and its `REG(...)` block to a scratch file, and read them against `build/raw/gdoc/rulebook.txt`.
 2. **One test per entry,** in a block `// ---- claim check v3` in `build/test/rules.js`, ids `cc3.<name>`. Insert it before `// ---- Base Mechanics batch 2`. Use the helpers from the cc2 block (`pair`, `cast`, `it2`, `IT`, `wpn`, `h.give`, `h.roll`, `h.accept`, `h.go`, `compute(A).rolls.X.add`, `compute(A).dice`).
 3. **Every new check needs a rulebook quote** in `build/test/rule-sources.json` (`{b, q}`, where b is Base, Body, Soul, Physical, Magic, Items or Curses; quotes support " … "). Otherwise the build stops ("checks without a source"). Version 2 generated the quotes from each entry's claim text and validated them with `require("./rule-sources.js").find(b, q)`. Add the quotes as new keys before the file's closing brace; don't re-stringify the whole file.
@@ -500,3 +519,9 @@ It prints nothing when each check covers exactly its claims. A "Requires …" li
 - A quote anchored on the previous claim marks that claim checked too, even for a partial span: anchor a repeated line on the entry's title ("Sewing Kit … <header>"), and check the coverage output for borrowed gap lines.
 - `pair()` leaves `ST` on the second character, so `sensBest` takes its "(higher of two)" path there; `ejacTighten` rewrites "Top N%" to lower-case "top".
 - Records already have readings for wording such as "+N AP for Position Change" (Jetpack, Magnetic Rise): grep for them before choosing a new one.
+
+### Version 16 and 17 lessons
+- A Heroine at 0 HP isn't Defeated in this sheet (`defeatedNow`: Enemy, or PP 1000+): use an Enemy when a test needs someone Defeated.
+- A Forced Activation still rolls the Curse's Resistance (`curseAct` "forced"): force the roll to fail (`__testRand = () => 0`) when testing what it does.
+- A `git checkout <file>` to undo one edit also drops every other uncommitted edit in that file: undo by Edit instead.
+- Floating-point percentages (`x × (1 − p / 100)`) can floor one below: use `x − fl(x × p / 100)`.

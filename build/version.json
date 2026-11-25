@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.99.0",
+  "version": "0.7.100.0",
   "changelog": [
+    {
+      "v": "0.7.100.0",
+      "date": "2026-11-25",
+      "notes": [
+        "Claim check v17 (the last 11 queued entries): the Sensitivity Curse now rolls its Resistance at the Start of Battle (resisted, it does nothing that battle) and Mana Overflow doubles MR when it is resisted; Reverse Flow's counts end with the battle; Slutty Upgrade removes the Roll Penalties of the Main Body Characteristics Vibrancy changed and doubles their Roll Bonuses and Mana",
+        "Claim check v17 bulk: the Pregnancy Stage rows; Mana Redirected to Womb now rounds the share lost down (Stage 4 lost 85% of an MR of 20)",
+        "Claim check v17 sample fixes: Suction Cups integrated into Cybernetics or Power Armor can't be Detached and need no Exposed Nipples; Super Gelatinous' Bound Roll Strength (10 + BPD difference); Shinobi No Jutsu's upgrades capped at one per two Levels; a Dubious Shield's Limb can't make Offensive Rolls"
+      ]
+    },
     {
       "v": "0.7.99.0",
       "date": "2026-11-25",

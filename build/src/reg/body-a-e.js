@@ -5,7 +5,8 @@ REG("Aggressive", {
 });
 // Amorphous Blob (tiers = States: Solid, Semi-Solid, Liquid). Solid: immune to Physical Status Effects but Knock Down;
 // Semi-Solid: immune to all of them, Direct Physical Damage halved, Combat Spells ×2; Liquid: can't be targeted by Offensive
-// Rolls and can't act. Left as rule text: Stuck, Super Gelatinous Bound Roll Strength, Limited Transformation, Unusual
+// Rolls and can't act. Super Gelatinous: the Bound Roll Strength formula (bindBase). Left as rule text: Stuck, its Pacification
+// Equipment halving, Limited Transformation, Unusual
 // Penetration, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle.
 const PHYS_SE = ["Bleed", "Concussed", "Broken", "Severed", "Knock Down"];
 const blobLiquid = t => {
@@ -14,6 +15,10 @@ const blobLiquid = t => {
 };
 REG("Amorphous Blob", {
   order: 30,
+  // Semi-Solid, Super Gelatinous: Bound Roll Strength = 10 + (Grappling Character BPD − their BPD)
+  bindBase(st, o, v) {
+    if ((o.tier | 0) === 1) return 10;
+  },
   // Cannot Transform to Solid during Penetration (penetrated, or penetrating someone): the State goes back
   sync(st, o) {
     const k = o.tier | 0;

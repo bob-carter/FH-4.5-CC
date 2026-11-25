@@ -4345,67 +4345,78 @@
    "e": "Positive Reinforcement",
    "b": "BCTrait",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.100.0"
   },
   {
    "e": "Spaced Out",
    "b": "BCTrait",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.100.0"
   },
   {
    "e": "White Vampire",
    "b": "BCTrait",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.100.0"
   },
   {
    "e": "Alt-Ego",
    "b": "BCTrait",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.100.0"
   },
   {
    "e": "Mana Overflow",
    "b": "BCTrait",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.100.0"
   },
   {
    "e": "Reverse Flow",
    "b": "BCTrait",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.100.0"
   },
   {
    "e": "Info Seducer",
    "b": "BCTrait",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.100.0"
   },
   {
    "e": "Hardcore Masochism",
    "b": "BCTrait",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.100.0"
   },
   {
    "e": "Premonition Of Perversion",
    "b": "BCTrait",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.100.0"
   },
   {
    "e": "Slutty Upgrade",
    "b": "BCTrait",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.100.0"
   },
   {
    "e": "Feel The Love",
    "b": "BCTrait",
    "tier": 5,
-   "built": 1
+   "built": 1,
+   "done": "0.7.100.0"
   }
  ]
 }

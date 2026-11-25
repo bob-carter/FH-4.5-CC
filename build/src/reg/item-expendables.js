@@ -1098,12 +1098,21 @@ const onaRec = n => ({
   }
 });
 Object.keys(ONA_MODELS).forEach(n => REG(n, onaRec(n)));
+// Integrated into Cybernetics (o.cyIn, ticked on the row) or Power Armor (o.paIn): always on, can't be Detached, and the Nipples
+// needn't be Exposed
+const cupsIn = (st, o) => !!o.paIn || (!!o.cyIn && hasName(st, "Cybernetics"));
 REG("Suction Cups", {
   order: 5,
-  itemUI: (st, o, i) => `<span class="tiny muted">${o.attached ? "attached" : "detached"}</span>`,
+  itemUI: (st, o, i) =>
+    (hasName(st, "Cybernetics") ? chk(`items.${i}.cyIn`, !!o.cyIn, "integrated into Cybernetics") + " " : "") +
+    `<span class="tiny muted">${cupsIn(st, o) ? "integrated (attached)" : o.attached ? "attached" : "detached"}</span>`,
   use: {
     cost: { AP: 2 },
     run(st, o) {
+      if (cupsIn(st, o)) {
+        note("Integrated Suction Cups can't be Detached.");
+        return false;
+      }
       if (o.attached) {
         o.attached = 0;
         return "Suction Cups detached";
@@ -1117,12 +1126,12 @@ REG("Suction Cups", {
     }
   },
   milkStore(st, o, n, src) {
-    if (!o.attached || !itemActive(o)) return;
+    if (!(o.attached || cupsIn(st, o)) || !(itemActive(o) || o.paIn)) return; // integrated into Power Armor: works unequipped
     mjGain(st, n, src);
     return n + " MJ through the Suction Cups";
   },
   itemHit(T, o, A, p) {
-    if (p.type !== "GRA" || !o.attached) return;
+    if (p.type !== "GRA" || !o.attached || cupsIn(T, o)) return;
     o.attached = 0;
     const pS = ST,
       pC = C;

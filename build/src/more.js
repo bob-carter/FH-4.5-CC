@@ -645,6 +645,7 @@ function scavenge() {
   if (cat === 2) {
     const od = [10, 25, 50, 100, 200, 400][rnd(6) - 1];
     label = "Dubious Shield (OD " + od + ", " + W + ")";
+    extra.dubShield = 1; // its Limb can't make Offensive Rolls (Something of Note's block)
     extra.od = od;
     extra.odMax = od;
   }

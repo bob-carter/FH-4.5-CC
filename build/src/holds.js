@@ -581,7 +581,7 @@ const HOLD_ACT = {
       if (limb) {
         att.bound[limb] = true;
         att.boundStr = att.boundStr || {};
-        att.boundStr[limb] = 50 + ((C.stats.BPD | 0) - (computeFor(att).stats.BPD | 0));
+        att.boundStr[limb] = regReduce("bindBase", att, 50, ST) + ((C.stats.BPD | 0) - (computeFor(att).stats.BPD | 0));
         att.boundBy = att.boundBy || {};
         att.boundBy[limb] = { by: TAB_ID(ST), name: tabName(ST) };
         extra = " · " + tabName(att) + "'s " + limb + " Bound";

@@ -1052,7 +1052,7 @@ function buildPayload(info, type, t, multi, tC) {
     cloth: multi ? null : clothPayload(t),
     item: multi ? null : itemPayload(t),
     zone: R.vsZone || "P",
-    bstr: 50 + ((C.stats.BPD | 0) - (tC.stats.BPD | 0)),
+    bstr: (REG_N ? regReduce("bindBase", t, 50, ST) : 50) + ((C.stats.BPD | 0) - (tC.stats.BPD | 0)), // Bound Roll Strength (bindBase: Super Gelatinous)
     fromEnemy: ST.id.type === "Enemy",
     done: [],
     tried: [],

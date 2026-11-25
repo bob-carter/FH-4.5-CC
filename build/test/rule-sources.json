@@ -23341,5 +23341,197 @@
    "b": "Physical",
    "q": "- Cybernetics … - All High Tech Items"
   }
+ ],
+ "cc17.posReinf": [
+  {
+   "b": "Curses",
+   "q": "The Lewd Writing projected on their nude form doesn’t only make their Opponents happy. While Messaging is Active, Any Allies Near them are also encouraged, giving them All +1 AP."
+  }
+ ],
+ "cc17.spacedOut": [
+  {
+   "b": "Curses",
+   "q": "The Character can guide Mindmelt to erase the memory of the Orgasm or Ejaculation that Triggered Mindmelt from both their mind and body. All Sensitivity Roll Results from an Orgasm (Any Roll 56 Or Higher) or Ejaculation (Any Roll 51 Or Higher) will be completely ignored whenever they make a Successful Resistance Roll against Mindmelt."
+  }
+ ],
+ "cc17.whiteVampire": [
+  {
+   "b": "Curses",
+   "q": "Thanks to Receptacle, they can Recover HP and Mana from Absorbing Semen and Milk as long as they are Physical Touching the Character. Whatever HP and Mana they Recover will be taken from the Character. The Amount Recovered is Determined by what they are Absorbing, their Character Role, and whether Receptacle is Active."
+  }
+ ],
+ "cc17.altEgo": [
+  {
+   "b": "Curses",
+   "q": "Taking advantage of the Curse, the Character can fabricate a Persona that they can switch to when needed. Upon switching to their Persona, All Modifiers for Rolls will be flipped. Positive Modifiers become Negative and vice versa."
+  }
+ ],
+ "cc17.manaOverflow": [
+  {
+   "b": "Curses",
+   "q": "The Character has come to understand that their increased Sensitivity was not a direct cause of their Curse, but a consequence of it causing the Mana flowing within them to erratically spike out of control. By making a Successful Resistance Roll against the Curse, they can calm their Body and take advantage of the Mana wildly surging inside them, Doubling their MR for the duration of the Battle."
+  }
+ ],
+ "cc17.reverseFlow": [
+  {
+   "b": "Curses",
+   "q": "The Character has discovered a way to twist Siphoning to Drain their Opponent of their strength instead of theirs. The Draining Effects of Siphoning are Reversed whenever they make a Successful Resistance Roll against the Curse."
+  },
+  {
+   "b": "Curses",
+   "q": "The Character has discovered a way to twist Siphoning to Drain their Opponent of their strength instead of theirs. The Draining Effects of Siphoning are Reversed whenever they make a Successful Resistance Roll against the Curse. … Lasts to the End of Battle."
+  }
+ ],
+ "cc17.infoSeducer": [
+  {
+   "b": "Curses",
+   "q": "By coming in contact with an Opponent’s Semen or Milk, they will gain important information about them and any weakness they might possess. This information can be displayed on their body for Allies to take advantage of, giving them Double Damage."
+  }
+ ],
+ "cc17.hardcore": [
+  {
+   "b": "Curses",
+   "q": "While under the effects of Suffer, Every Sensitivity Roll not Triggered by Suffer will be given a -50 Modifier. This does have the unfortunate side effect of strengthening Suffer, forcing them to make a Non Erotic Sensitivity Roll with a +30 Modifier."
+  }
+ ],
+ "cc17.premonition": [
+  {
+   "b": "Curses",
+   "q": "By focusing on the lewd thoughts of an Opponent, they can perfectly predict their Next Action. All Actions that have the potential to force them to make a Sensitivity Roll can be Automatically Dodged during their Current Turn as long as their Evasion hasn’t been Disabled. Using this dangerous technique will, however, Trigger the Forced Activation Effect for Sway."
+  }
+ ],
+ "cc17.sluttyUpgrade": [
+  {
+   "b": "Curses",
+   "q": "The Character can take advantage of the transformations given to them by Vibrancy to gain more powerful versions of their Main Body Characteristics. Roll Penalties, except those from Sensitivity, from Any Main Body Characteristic affected by Vibrancy are Removed. Roll Bonuses and Mana, likewise, from Any Main Body Characteristics are Doubled."
+  }
+ ],
+ "cc17.feelLove": [
+  {
+   "b": "Curses",
+   "q": "The rough treatment really gets their Mana flowing. Every Successful Resistance Roll made against Violove will temporarily boost MR by +25 for the Remainder of the Battle."
+  }
+ ],
+ "bulk.pregStages": [
+  {
+   "b": "Base",
+   "q": "Hormone Flood | +2 All Sensitivity Rolls."
+  },
+  {
+   "b": "Base",
+   "q": "Mana Redirected to Womb | 20% of MR Temporarily Lost (Rounded Down)."
+  },
+  {
+   "b": "Base",
+   "q": "Tiredness | -8 to Attack, Grapple, Evasion, Escape, Struggle, and Resistance Rolls."
+  },
+  {
+   "b": "Base",
+   "q": "Hormone Flood | +4 All Sensitivity Rolls."
+  },
+  {
+   "b": "Base",
+   "q": "Mana Redirected to Womb | 40% of MR Temporarily Lost (Rounded Down)."
+  },
+  {
+   "b": "Base",
+   "q": "Baby on Board | +4 Weight to Character."
+  },
+  {
+   "b": "Base",
+   "q": "Increased Flow | -2 Pussy Struggle Roll."
+  },
+  {
+   "b": "Base",
+   "q": "Tiredness | -12 to Attack, Grapple, Evasion, Escape, Struggle, and Resistance Rolls."
+  },
+  {
+   "b": "Base",
+   "q": "Hormone Flood | +6 All Sensitivity Rolls."
+  },
+  {
+   "b": "Base",
+   "q": "Mana Redirected to Womb | 60% of MR Temporarily Lost (Rounded Down)."
+  },
+  {
+   "b": "Base",
+   "q": "Baby on Board | +6 Weight to Character."
+  },
+  {
+   "b": "Base",
+   "q": "Increased Flow | -4 Pussy Struggle Roll."
+  },
+  {
+   "b": "Base",
+   "q": "Swelling Breasts | Breast Sensitivity Roll PP Gain is Doubled."
+  },
+  {
+   "b": "Base",
+   "q": "Hormone Flood | +8 All Sensitivity Rolls."
+  },
+  {
+   "b": "Base",
+   "q": "Mana Redirected to Womb | 80% of MR Temporarily Lost (Rounded Down)."
+  },
+  {
+   "b": "Base",
+   "q": "Baby on Board | +8 Weight to Character."
+  },
+  {
+   "b": "Base",
+   "q": "Swelling Breasts | Breast Sensitivity Roll PP Gain is Tripled."
+  },
+  {
+   "b": "Base",
+   "q": "Tiredness | -20 to Attack, Grapple, Evasion, Escape, Struggle, and Resistance Rolls."
+  },
+  {
+   "b": "Base",
+   "q": "Hormone Flood | +10 All Sensitivity Rolls."
+  },
+  {
+   "b": "Base",
+   "q": "Mana Redirected to Womb | 100% of MR Temporarily Lost."
+  },
+  {
+   "b": "Base",
+   "q": "Baby on Board | +10 Weight to Character."
+  },
+  {
+   "b": "Base",
+   "q": "Increased Flow | -8 Pussy Struggle Roll."
+  },
+  {
+   "b": "Base",
+   "q": "Swelling Breasts | Breast Sensitivity Roll PP Gain is Quadrupled."
+  }
+ ],
+ "s17.cupsIn": [
+  {
+   "b": "Items",
+   "q": "If Integrated into Cybernetics or Power Armor, the Suction Cups cannot be Detached and it will no longer be necessary for their Nipples to be Exposed to use them."
+  }
+ ],
+ "s17.gelBind": [
+  {
+   "b": "Body",
+   "q": "Keeping them Bound has become way harder. They use a Different Formula for Bound Roll Strength."
+  },
+  {
+   "b": "Body",
+   "q": "10 + (Grappling Character BPD - Bound Opponent BPD) = Bound Roll Strength"
+  }
+ ],
+ "s17.shinobiUp": [
+  {
+   "b": "Soul",
+   "q": "Every Two Levels will give the Character the chance to upgrade either their Loadout or Uses by +1."
+  }
+ ],
+ "s17.dubShield": [
+  {
+   "b": "Physical",
+   "q": "Any Limb Equipped with a Dubious Shield cannot be used to perform Offensive Rolls."
+  }
  ]
 }

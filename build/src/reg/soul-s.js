@@ -21,7 +21,13 @@ const SHIN = {
   "Firecracker": { k: "dist" },
   "Glitter Bomb": { k: "dist" }
 };
-const shinMax = (st, o, up) => (st.id.type === "Enemy" ? CAT.indexOf(st.enemy.cat) + 3 : 3 + (up | 0));
+// Every Two Levels: +1 to either the Loadout or the Uses (the Loadout's upgrades are counted first)
+const shinUp = (st, o, k) => {
+  const n = fl((st.lvl.level | 0) / 2),
+    load = Math.min(o.upLoad | 0, n);
+  return k === "load" ? load : Math.min(o.upUses | 0, n - load);
+};
+const shinMax = (st, o, k) => (st.id.type === "Enemy" ? CAT.indexOf(st.enemy.cat) + 3 : 3 + shinUp(st, o, k));
 const SHIN_TECH = [
   "Metallic Frame",
   "Refined Automatonic Pacification Equipment (R.A.P.E)",
@@ -42,7 +48,7 @@ REG("Shinobi No Jutsu", {
       const o = recOf(ST, "Shinobi No Jutsu");
       if (!o) return "";
       const ix = ST.chars.indexOf(o),
-        n = shinMax(ST, o, o.upLoad),
+        n = shinMax(ST, o, "load"),
         L = (o.load = (o.load || []).slice(0, n));
       while (L.length < n) L.push("");
       let h =
@@ -54,7 +60,7 @@ REG("Shinobi No Jutsu", {
       h += use.length
         ? sel(
             "",
-            use.map(x => [x, x + " (" + (shinMax(ST, o, o.upUses) - ((o.used || {})[x] | 0)) + " left)"]),
+            use.map(x => [x, x + " (" + (shinMax(ST, o, "uses") - ((o.used || {})[x] | 0)) + " left)"]),
             "",
             'class="abil-in" data-in="k" style="width:auto"'
           )
@@ -80,7 +86,7 @@ REG("Shinobi No Jutsu", {
         S = SHIN[n];
       if (!o || !S) return false;
       o.used = o.used || {};
-      if ((o.used[n] | 0) >= shinMax(ST, o, o.upUses)) {
+      if ((o.used[n] | 0) >= shinMax(ST, o, "uses")) {
         note("No " + n + " uses left (refilled on a Rest).");
         return false;
       }
@@ -156,7 +162,7 @@ REG("Shinobi No Jutsu", {
       }
       if (S.k !== "trap" && auto("abilityCost")) ST.cur.ap -= 1;
       o.used[n] = (o.used[n] | 0) + 1;
-      return out + " (" + (shinMax(ST, o, o.upUses) - o.used[n]) + " " + n + " left)";
+      return out + " (" + (shinMax(ST, o, "uses") - o.used[n]) + " " + n + " left)";
     }
   },
   // what a Trap or a Disruption / Firecracker does when it lands (ST: whoever it hit)

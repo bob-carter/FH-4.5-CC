@@ -169,6 +169,7 @@
 //                  bcRowUI      bcRowHTML (any row) row index, row, entry    HTML
 //                  curseControls bcRowHTML (each Curse row)  row index, row   HTML next to its Forced Activation button
 //   Curses         resistCurse  curseResist         the Curse's row          a result {ok, total, txt} instead of rolling
+//   Binding        bindBase     Grapple payload (target)  base, grappler       the Bound Roll Strength's base (50)
 //                  curseIgnore  curseAct            Curse name, who set it off   text: the Curse's effect is ignored
 //   Immunities     immune       immuneTo            (a list of names)
 //                  immuneTest   immuneTo            name, base name, entry   true = immune
@@ -299,6 +300,7 @@ const REG_HOOKS = [
   "curseLimit",
   "cursePlaced",
   "resistCurse",
+  "bindBase",
   "curseIgnore",
   "curseControls",
   "afterHit",

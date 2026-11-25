@@ -1865,6 +1865,10 @@ REG("Refined Gold", {
 });
 REG("Reverse Flow", {
   order: 5,
+  // the counts Last to the End of Battle
+  battleEnd(st, o) {
+    o.k = {};
+  },
   // the drained side: each count also gives opponents −5 Lewd (Outside), Grapple (Oral), Curse (Ass) or Violate (Pussy) for the battle
   aura: {
     mods(owner, o, st) {

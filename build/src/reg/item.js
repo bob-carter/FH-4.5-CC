@@ -167,6 +167,17 @@ REG("Shield Bearer", {
   }
 });
 REG("Something of Note", {
+  order: 5,
+  orders: { "always.block": 5.03 },
+  always: {
+    // Something Sturdy: Any Limb Equipped with a Dubious Shield cannot be used to perform Offensive Rolls
+    block(st) {
+      if (!OFFR.includes(st.roll.type)) return;
+      const p = st.roll.part || "",
+        o = p && (st.items || []).find(x => x.dubShield && x.eq && !x.dropped && x.slot === p);
+      if (o) return ["Dubious Shield", "the " + p + " holds a Dubious Shield: no Offensive Rolls with it"];
+    }
+  },
   // its owner picks how it is equipped (Held / Wearable / Insertable, sonControls); a worn one shows up as a linked
   // clothing piece (sonSync); Scavenge hands out found things as one
   item: { mode: 1, found: "other" },

@@ -1,9 +1,9 @@
-Full check: current v0.7.99.0 against HEAD (593a831)
-Goldens: 2441 / 2441 match
-Interactions: 25 / 26 match
-  camaraderie and earth-bound: earth-bound state
-Tables: 1 differences (474 entries)
-  ABIL Code Swap: differs
-Rules: 1224 / 1224 pass
+Full check: current v0.7.100.0 against HEAD (73fee7c)
+Goldens: 2438 / 2441 match; 3 differ: Curse:Sensitivity|H (battle start: state/log), Curse:Sensitivity|E (battle start: log), setup:pregnancy (turns: state)
+Interactions: 26 / 26 match
+Tables: 2 differences (474 entries)
+  ABIL Shinobi No Jutsu: differs
+  CURSE Sensitivity: differs
+Rules: 1240 / 1240 pass
 Files: 71 / 71 pass
-FAILED in 157 s
+FAILED in 158 s

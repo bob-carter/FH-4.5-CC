@@ -1024,9 +1024,33 @@ REG("Reprogram", {
   },
   manual: ["Instructed to change", 1, 0]
 });
+// Sensitivity: Activated at the Start of Every Battle. Resisted, it does nothing that battle (its row is inert: no d100, no
+// doubling), and Mana Overflow doubles their MR for the battle; outside battle its effects stand
+const manaOverflowSet = (st, v) => {
+  const m = recOf(st, "Mana Overflow");
+  if (m) setCond(m, "Resisted", v);
+};
 REG("Sensitivity", {
-  // the always-on part (d100 Sensitivity dice, sexual damage / Mana / PP ×2) is in its data flags
+  order: 10,
+  orders: { battleStart: 10.04 },
+  battleStart(st) {
+    return curseAct(st, "Sensitivity");
+  },
+  battleEnd(st, o) {
+    delete bcS(o).inert;
+    manaOverflowSet(st, false);
+  },
   curse: {
+    on: (st, o) => {
+      delete bcS(o).inert;
+      return "every Sensitivity Roll on a d100; Sexual Damage, Mana Loss and PP doubled";
+    },
+    resisted: (st, o) => {
+      bcS(o).inert = 1;
+      if (!hasName(st, "Mana Overflow")) return "no effect this battle";
+      manaOverflowSet(st, true);
+      return "no effect this battle · Mana Overflow: MR ×2 for the battle";
+    },
     forced: (st, o, c) => {
       const by = c && c.by && tabOf(c.by);
       st.prompts.push({

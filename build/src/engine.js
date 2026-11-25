@@ -888,6 +888,19 @@ function compute(st) {
     (regRule(st, "downTraitsOff") && st.hp && st.hp["Main Body"] != null && st.hp["Main Body"] <= 0) ||
     (regRule(st, "mechSuit") && !mechFull(st)) ||
     artifactLost(st); // Artifact of Power lost (reg/mods-items.js); Transformative Mech Suit: Traits are disabled in Compact Mode   // Undead / Avatar: the Main Body at 0 HP disables their Traits
+  // Slutty Upgrade: the Main Body Characteristic groups Vibrancy has changed (its rows' counts)
+  const vibUp = new Set();
+  if (regRule(st, "vibrancyUpOnly")) {
+    const v = (st.bc || []).find(o => !o.dis && BYKEY[o.key] && BYKEY[o.key].n === "Vibrancy");
+    const ve = v && BYKEY[v.key];
+    if (ve && ve.k)
+      ve.k.forEach((kk, i) => {
+        if (((v.k || {})[i] | 0) > 0) {
+          const g = kk[0].split(":")[0].trim();
+          vibUp.add(g === "Arms" ? "Form" : /^Hips/.test(g) ? "Womb" : g);
+        }
+      });
+  }
   // ---- flags first ----
   const F = C.flags;
   F.blank = {};
@@ -900,6 +913,7 @@ function compute(st) {
     if (o.on === false) continue;
     if (kind === "item" && !o.eq) continue;
     if (kind === "trait" && traitsOff) continue;
+    if (o.s && o.s.inert) continue; // a Curse resisted for this battle (Sensitivity at the Start of Battle) gives no flags
     let f = entryFlags(e, o);
     if (hasDW && e.dw && e.dw.fl) f = Object.assign({}, f, e.dw.fl);
     if (ADV[e.n] && ADV[e.n].flags) {
@@ -1199,6 +1213,7 @@ function compute(st) {
         continue;
       }
       const mx = F.mainX[e.g];
+      const vib = e.s === "Main" && vibUp.has(e.g);
       scale = (key, v) => {
         const p = parseKey(key);
         // Mundane with an Artifact of Power keeps the default MM / MR (its own ×0 doesn't apply)
@@ -1206,6 +1221,13 @@ function compute(st) {
         if (p.op !== "+") return v;
         let r = v;
         if (mx && e.s === "Main" && (!mx.only || mx.only.includes(p.k))) r *= mx.k;
+        // Slutty Upgrade: a Main Body Characteristic changed by Vibrancy loses its Roll Penalties (not Sensitivity) and has its Roll
+        // Bonuses and Mana doubled
+        if (vib && !p.k.startsWith("SEN")) {
+          const roll = ROLLS.includes(p.k) || !!ALIAS[p.k];
+          if (r < 0 && roll) r = 0;
+          else if (r > 0 && (roll || p.k === "MM" || p.k === "MR")) r *= 2;
+        }
         if (F.mainPenaltyX && e.g === "Form" && e.s === "Main" && r < 0) r *= 2;
         const flippable = ROLLS.includes(p.k) || ALIAS[p.k] || p.k.startsWith("SEN") || p.k === "MM" || p.k === "MR";
         if (F.contrarian && flippable) r = -r;
@@ -1449,7 +1471,7 @@ function compute(st) {
     if (C.mmFixed) R.MM = C.mmFixed.v;
     let mr = sv("MR", 0);
     const mrp = g("MR").mrPct;
-    if (mrp) mr = fl(mr * (1 - mrp / 100));
+    if (mrp) mr -= fl((mr * mrp) / 100); // the share Lost is Rounded Down (integer maths: 20 × (1 − 0.8) is 3.99…)
     R.MR = g("MR").zero ? 0 : mr;
     R.SP = sv("SP", 0);
     R.TP = sv("TP", 0);
