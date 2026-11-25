@@ -406,7 +406,7 @@ Run in the same session as version 13, after the user's 6-hour run instruction (
 ## The queue is empty: build out the partial table (from v0.7.101.0)
 
 Version 17 tested the last queued entries. From here (user 2026-11-24, "After every entry is checked"), each version builds out rows of the partial table (`report-notes.json` `partial`, 88 rows after v17). For each row: build the missing piece, add a check quoting its gap claims (`quote-gen.js`; each gap claim turns into checked), and remove the row and its gap entries. Pick small rows first and keep one bump, one full check and one commit per version. Each version still draws a 10-claim sample (seeds 18831, 19941, …) as the failure-rate measure.
-- Done in versions 18–21: Suction Cups, Come Get Some, Hardening Glue, Titanium Carbon Fiber Net, Cufflink, Mirror, Cross, Sensational Dancer, Ass Onahole, Pussy Onahole (and Gloves' Fingerless). Version 22 did Composure and Pressure Tank and trimmed Codependency. Version 23 did Lucky and Phantom Pain. Next (v24, v0.7.107.0, seed 25491): rows with one small missing piece, such as Gloves (Latex), Mouth Onahole (Lubricated), Event Horizon (targeting only themselves), Polarity Charge (grounding), Profane (one at creation).
+- Done in versions 18–21: Suction Cups, Come Get Some, Hardening Glue, Titanium Carbon Fiber Net, Cufflink, Mirror, Cross, Sensational Dancer, Ass Onahole, Pussy Onahole (and Gloves' Fingerless). Version 22 did Composure and Pressure Tank and trimmed Codependency. Version 23 did Lucky and Phantom Pain, version 24 Event Horizon. Next (v25, v0.7.108.0, seed 26601): rows with one small missing piece, such as Gloves (Latex), Mouth Onahole (Lubricated), Polarity Charge (grounding), Profane (one at creation), Divide & Conquer's HP pool (check it first).
 - First candidates (v18): **Suction Cups** (its "A Grapple detaching them" looks built already: `itemHit`), **Come Get Some** (ignoring the taunt for 1 AP), **Composure**, **Lucky** (the top / bottom 20% cancel), **Gloves** (Fingerless, Latex), **Pressure Tank** (its own MJ store; its "Weight: Varies" too).
 
 ## Version 18 (v0.7.101.0): partial table build-out 1
@@ -496,7 +496,20 @@ Version 17 tested the last queued entries. From here (user 2026-11-24, "After ev
 - **Ruling question (Open):** Lucky's "inflict the Opponent with one of their own Status Effects": whose and which? Assumed: picked by hand.
 - **Full check:** interactions 26 / 26, tables identical, rules 1262 / 1262, files 71 / 71. Goldens 2439 / 2441: the two Phantom Pain scenarios (the Head now carries its −20, so the shake-off Resistance is 17, not 37). Both re-recorded in one job.
 
-### How versions 2 to 23 were run (do the same)
+## Version 24 (v0.7.107.0): partial table build-out 7
+
+- **Row built and removed (1):** check `b24.horizon`, map `tools/quote-map-v24.json`.
+  - **Event Horizon:** "Nothing can leave": Spells, Thrown Items (the sheet's thrown item is an Explosive: `SR:Explosive Crash`) and Ranged Attacks (a weapon with `rangeOK`) made Near the Gravity Well can only Target the one who made them (an `always.actGate`; melee and Far characters are unaffected).
+- **Partial table: one row added** (82 → 83): **Sticky Goop** (its three items are plain found items; their effects and the owner's immunity).
+- **Sample:** seed 25491, 10 claims, 2 failed, both recorded as gaps:
+  - Swap (two Allies switching an Equipped Item): already on its row (General Item Mechanics), now a gap claim too.
+  - Sticky Goop's owner Immune to its Effects (new row).
+  - Passed: the Body Adornments example, Legless, Early Sacrifice Exchange, Holy's Blaze of Glory (back to 10), Polarity Charge's Group repelling, Forge, Clingy Miasma (two Resistances).
+  - Not settled: Divide & Conquer's "Single HP Pool": a Duplicate gets its HP on the Main Body only, while its other parts keep their own. Left as built, to look at.
+- **Ruling questions:** none.
+- **Full check:** passed: goldens 2441 / 2441, interactions 26 / 26, tables identical, rules 1263 / 1263, files 71 / 71.
+
+### How versions 2 to 24 were run (do the same)
 1. **Dump the claims and code.** For the 40 names, write each entry's claims (`require("./claims.js").check().all`, filtered by `sec`) and its `REG(...)` block to a scratch file, and read them against `build/raw/gdoc/rulebook.txt`.
 2. **One test per entry,** in a block `// ---- claim check v3` in `build/test/rules.js`, ids `cc3.<name>`. Insert it before `// ---- Base Mechanics batch 2`. Use the helpers from the cc2 block (`pair`, `cast`, `it2`, `IT`, `wpn`, `h.give`, `h.roll`, `h.accept`, `h.go`, `compute(A).rolls.X.add`, `compute(A).dice`).
 3. **Every new check needs a rulebook quote** in `build/test/rule-sources.json` (`{b, q}`, where b is Base, Body, Soul, Physical, Magic, Items or Curses; quotes support " … "). Otherwise the build stops ("checks without a source"). Version 2 generated the quotes from each entry's claim text and validated them with `require("./rule-sources.js").find(b, q)`. Add the quotes as new keys before the file's closing brace; don't re-stringify the whole file.

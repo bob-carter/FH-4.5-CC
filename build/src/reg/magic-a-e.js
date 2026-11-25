@@ -1084,8 +1084,22 @@ REG("Ethereal", {
 });
 REG("Event Horizon", {
   order: 20,
+  orders: { "always.actGate": 20.01 },
   // Near an Event Horizon at the start of their turn: Lead Weight costs 1 AP (unless Immovable), Clawed Feet 1 AP more, or they are pulled in
   always: {
+    // Nothing can leave: Spells, Thrown Items (a thrown Explosive) and Ranged Attacks made Near the Gravity Well can only Target
+    // the one who made them
+    actGate(st, key, spell, ts, T) {
+      const H = TABS.find(t => fxNamed(t, "Event Horizon") && (t === st || rangeBetween(st, t) === "Near"));
+      if (!H) return;
+      const ranged =
+        spell ||
+        ts ||
+        st.roll.type === "SR:Explosive Crash" ||
+        (key === "ATT" && st.roll.weapon && regFirst("rangeOK", st, "ATT"));
+      if (ranged && (T || []).some(t => t !== st))
+        return "Event Horizon: nothing can leave: " + tabName(st) + " can only Target themselves Near the Gravity Well";
+    },
     turnStart(st, notes) {
       const H = TABS.find(t => t !== st && fxNamed(t, "Event Horizon") && rangeBetween(st, t) === "Near");
       if (!H || fxNamed(st, "Immoveable")) return;

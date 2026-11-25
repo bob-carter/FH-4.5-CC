@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.106.0",
+  "version": "0.7.107.0",
   "changelog": [
+    {
+      "v": "0.7.107.0",
+      "date": "2026-11-25",
+      "notes": [
+        "Partial table build-out (claim check v24): Event Horizon: Spells, thrown Explosives and Ranged Attacks made Near the Gravity Well can only target the one who made them",
+        "Claim check v24 sample: Swap and Sticky Goop recorded as gaps"
+      ]
+    },
     {
       "v": "0.7.106.0",
       "date": "2026-11-25",

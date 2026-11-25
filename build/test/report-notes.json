@@ -1811,14 +1811,14 @@
    "An Airborne Character Attracted to a Grounded one being forcibly Grounded while stuck to them."
   ],
   [
-   "Event Horizon",
-   "Raising Gravity Well's Spell Tier; Lead Weight (1 AP per turn or Immovable) and Clawed Feet (+1 AP) resisting the pull.",
-   "Spells, Thrown Items and Ranged Attacks made Near the Gravity Well only being able to Target the one who made them."
-  ],
-  [
    "Anima",
    "Paying with Max HP; Anima imbues on Attacks and Spells.",
    "Imbued Mana Barriers always succeeding, Invulnerable Shields costing 5 Max HP per Attack, and their Special Status Effect on a Top 20% roll."
+  ],
+  [
+   "Sticky Goop",
+   "Creating its Sticky Rope, Clingy Glob and Gooey Trap (as found items, Grapple only).",
+   "What each of them does, and the owner being Immune to all its Effects."
   ],
   [
    "Right To Bear Legs",

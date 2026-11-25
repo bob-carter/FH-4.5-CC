@@ -1476,8 +1476,8 @@
    "where": "Give, Swap, Place, Take (actions.js, positions.js piles)"
   },
   "Base|Swap|Two Allies switch One Equipped Item to each other. Requires Both Characters to spend AP.": {
-   "s": "built",
-   "where": "Give, Swap, Place, Take (actions.js, positions.js piles)"
+   "s": "gap",
+   "why": "Swap: two Allies switching an Equipped Item, both spending AP, isn't built (the partial table: General Item Mechanics)"
   },
   "Base|Place|An Equipped Item can be either Equipped if the Item is Wearable or put into the Inventory of an Oppo": {
    "s": "built",
@@ -37865,10 +37865,6 @@
    "s": "built",
    "where": "row check (rows.js): fixed"
   },
-  "Magic|Event Horizon|Nothing can leave. All Spells, Thrown Items, and Ranged Attacks attempted while Near Gravity Well ar": {
-   "s": "gap",
-   "why": "Event Horizon: Spells, Thrown Items and Ranged Attacks made Near the Gravity Well only being able to Target their user is only a note (the partial table)"
-  },
   "Magic|Event Horizon|Due to the increased pull, Characters with Lead Weight or Clawed Feet will require the following Add": {
    "s": "built",
    "where": "reg/magic.js Event Horizon turnStart with clawedFeet (reg/shared.js); rules names.clawedFeet (fixed 2026-10-29: name guard bugs)"
@@ -43266,8 +43262,8 @@
    "where": "entry Sticky Goop (its data / registry record)"
   },
   "Physical|Active|Those who possess Sticky Goop are Immune to all its Effects.": {
-   "s": "built",
-   "where": "entry Sticky Goop (its data / registry record)"
+   "s": "gap",
+   "why": "Sticky Goop: its Sticky Rope, Clingy Glob and Gooey Trap are plain found items; their effects and the owner's immunity aren't built (the partial table)"
   },
   "Physical|Active|All Sticky Goop Items have OD. How much OD they have is Directly Equivalent to the Amount of HP the ": {
    "s": "built",

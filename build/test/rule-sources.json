@@ -23801,5 +23801,11 @@
    "b": "Magic",
    "q": "If the Caster is Successful, the Targeted Body Part will gain the Same Penalties as if it had been reduced to Zero HP. Only the Main Body cannot be Targeted."
   }
+ ],
+ "b24.horizon": [
+  {
+   "b": "Magic",
+   "q": "Nothing can leave. All Spells, Thrown Items, and Ranged Attacks attempted while Near Gravity Well are incapable of Targeting anything except the Character who tried to use them."
+  }
  ]
 }
