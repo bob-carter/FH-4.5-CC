@@ -568,8 +568,8 @@
    "where": "spending Corruption Points on a roll (cur.corrSpent; the Stage and dice don't change)"
   },
   "Base|Negative Corruption|Ex:": {
-   "s": "built",
-   "where": "spending Corruption Points on a roll (cur.corrSpent; the Stage and dice don't change)"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Base|Negative Corruption|- Character has -20 Corruption. They use -10 on the 50 Sensitivity Roll they make, bringing it down ": {
    "s": "built",
@@ -732,8 +732,8 @@
    "where": "engine.js rollTotal: multipliers on the roll, additive modifiers after, multipliers and dividers combined, clamped to 1–100"
   },
   "Base|Roll Modifiers|Ex:": {
-   "s": "built",
-   "where": "engine.js rollTotal: multipliers on the roll, additive modifiers after, multipliers and dividers combined, clamped to 1–100"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Base|Roll Modifiers|- Character A has One Characteristic that Doubles Attack Rolls. They make an Attack and Roll a 20. B": {
    "s": "built",
@@ -748,8 +748,8 @@
    "where": "engine.js rollTotal: multipliers on the roll, additive modifiers after, multipliers and dividers combined, clamped to 1–100"
   },
   "Base|Roll Modifiers|Ex: #2": {
-   "s": "built",
-   "where": "engine.js rollTotal: multipliers on the roll, additive modifiers after, multipliers and dividers combined, clamped to 1–100"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Base|Roll Modifiers|- Character A has Three Characteristics that Double Attack Rolls, giving them x6. They make an Attac": {
    "s": "built",
@@ -764,8 +764,8 @@
    "where": "engine.js rollTotal: multipliers on the roll, additive modifiers after, multipliers and dividers combined, clamped to 1–100"
   },
   "Base|Roll Modifiers|Ex: #3": {
-   "s": "built",
-   "where": "engine.js rollTotal: multipliers on the roll, additive modifiers after, multipliers and dividers combined, clamped to 1–100"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Base|Roll Modifiers|- Character A has Three Characteristics. Two that Double Attack Rolls (x4) and One that Halves Attac": {
    "s": "built",
@@ -780,8 +780,8 @@
    "where": "engine.js rollTotal: multipliers on the roll, additive modifiers after, multipliers and dividers combined, clamped to 1–100"
   },
   "Base|Roll Modifiers|Ex: #4": {
-   "s": "built",
-   "where": "engine.js rollTotal: multipliers on the roll, additive modifiers after, multipliers and dividers combined, clamped to 1–100"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Base|Roll Modifiers|- The Character has a +10 on their Attack and Rolls a 95. This will be treated as a 100 instead of a": {
    "s": "built",
@@ -1020,8 +1020,8 @@
    "where": "clothaccess.js: SP absorbs damage to clothing first"
   },
   "Base|Style Points (SP) & Clothing Durability (CD)|Ex:": {
-   "s": "built",
-   "where": "clothaccess.js: SP absorbs damage to clothing first"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Base|Style Points (SP) & Clothing Durability (CD)|1. Character A has 20 SP and is wearing a Shirt with a Total of 100 CD. Their Shirt is Successfully ": {
    "s": "built",
@@ -1520,8 +1520,8 @@
    "where": "wearable layers, one piece per layer per body part, and the next layer reached at 0 CD (clothaccess.js)"
   },
   "Base|Body Adornments|Ex:": {
-   "s": "built",
-   "where": "wearable layers, one piece per layer per body part, and the next layer reached at 0 CD (clothaccess.js)"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Base|Body Adornments|1. Character A has Outerwear Equipped that Covers their Chest. They have Underclothes that Covers th": {
    "s": "built",
@@ -1540,8 +1540,8 @@
    "where": "wearable layers, one piece per layer per body part, and the next layer reached at 0 CD (clothaccess.js)"
   },
   "Base|Body Adornments|Ex: #2": {
-   "s": "built",
-   "where": "wearable layers, one piece per layer per body part, and the next layer reached at 0 CD (clothaccess.js)"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Base|Body Adornments|1. Character A has Two Wearable Items Equipped; One is Underclothes that Covers both their Chest and": {
    "s": "built",
@@ -1649,8 +1649,8 @@
    "where": "damage multipliers and dividers (cumulative, dividers after multipliers, additives first, rounded down) and Damage Negation dice combined (encounter.js)"
   },
   "Base|Damage Modifiers|Ex:": {
-   "s": "built",
-   "where": "damage multipliers and dividers (cumulative, dividers after multipliers, additives first, rounded down) and Damage Negation dice combined (encounter.js)"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Base|Damage Modifiers|- Character A has One Characteristic and One Trait that Doubles Spell Damage (x4). They Cast a Moder": {
    "s": "built",
@@ -1669,8 +1669,8 @@
    "where": "damage multipliers and dividers (cumulative, dividers after multipliers, additives first, rounded down) and Damage Negation dice combined (encounter.js)"
   },
   "Base|Damage Modifiers|Ex: #2": {
-   "s": "built",
-   "where": "damage multipliers and dividers (cumulative, dividers after multipliers, additives first, rounded down) and Damage Negation dice combined (encounter.js)"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Base|Damage Modifiers|- Character A has One Characteristic that Halves Spell Damage (÷2) and Two Traits that Double Spell ": {
    "s": "built",
@@ -1681,8 +1681,8 @@
    "where": "damage multipliers and dividers (cumulative, dividers after multipliers, additives first, rounded down) and Damage Negation dice combined (encounter.js)"
   },
   "Base|Damage Modifiers|Ex: #3": {
-   "s": "built",
-   "where": "damage multipliers and dividers (cumulative, dividers after multipliers, additives first, rounded down) and Damage Negation dice combined (encounter.js)"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Base|Damage Modifiers|- Character A has One Characteristic that gives +10 Physical Damage and One Trait that Doubles Physi": {
    "s": "built",
@@ -2101,8 +2101,8 @@
    "where": "Penetration Stages and their multipliers (engine.js PEN_MULT)"
   },
   "Base|Stage 5|Ex:": {
-   "s": "built",
-   "where": "worked examples: Stage multiplier, dice growing between rolls, modifiers past the dice's part of the chart (actions.js)"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Base|Stage 5|- Character A has accumulated 45 Pleasure Points. Their Ass is being Penetrated with One Violate Rol": {
    "s": "built",
@@ -2113,8 +2113,8 @@
    "where": "worked examples: Stage multiplier, dice growing between rolls, modifiers past the dice's part of the chart (actions.js)"
   },
   "Base|Stage 5|Ex: #2": {
-   "s": "built",
-   "where": "worked examples: Stage multiplier, dice growing between rolls, modifiers past the dice's part of the chart (actions.js)"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Base|Stage 5|- Character A has accumulated 45 Pleasure Points. They have their Ass fondled with Two Lewd Rolls, f": {
    "s": "built",
@@ -2129,8 +2129,8 @@
    "where": "worked examples: Stage multiplier, dice growing between rolls, modifiers past the dice's part of the chart (actions.js)"
   },
   "Base|Stage 5|Ex: #3": {
-   "s": "built",
-   "where": "worked examples: Stage multiplier, dice growing between rolls, modifiers past the dice's part of the chart (actions.js)"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Base|Stage 5|- Character A has accumulated 45 Pleasure Points. They have their Ass fondled with One Lewd Roll, fo": {
    "s": "built",
@@ -3733,8 +3733,8 @@
    "where": "positions shown by group (positions.js layout); worked examples"
   },
   "Base|Distant|Ex:": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Base|Distant|1. There are One Heroine and Two Enemies. Heroine A is Alone and Far from Enemy A. Enemy A and B are": {
    "s": "built",
@@ -3857,8 +3857,8 @@
    "where": "changing Position: 1 AP Near ↔ Far, 2 AP Near → Distant, joining a group (positions.js)"
   },
   "Base|Any Position to Near|Ex:": {
-   "s": "built",
-   "where": "changing Position: 1 AP Near ↔ Far, 2 AP Near → Distant, joining a group (positions.js)"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Base|Any Position to Near|1. There are One Heroine, One Enemy, and One Villain. Heroine A is Alone and Distant from Villain A.": {
    "s": "built",
@@ -4223,8 +4223,8 @@
    "where": "a Horde's roll modifiers apply once"
   },
   "Base|Roll Modifiers|Ex: #5": {
-   "s": "built",
-   "where": "a Horde's roll modifiers apply once"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Base|Roll Modifiers|- The Members of the Horde have Silvery as their Main Voice. The Horde is given +8 Curse and -8 MR r": {
    "s": "built",
@@ -12899,8 +12899,8 @@
    "why": "Seals of Ars Goetia: a narrative tool; stays rule text (user decision 2026-10-23, Item registry plan; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|A Being with three heads, mimicking that of a Cat, Toad, and a Man.": {
-   "s": "built",
-   "where": "Seal record: Seal: Bael (True Invisibility)"
+   "s": "flavour",
+   "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: True Invisibility|Summoners cannot be Targeted by Any Actions. Opponents Targeted by Summoner will have their Evasion,": {
    "s": "built",
@@ -12971,8 +12971,8 @@
    "why": "Seal Agares: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|A noble or regal Man with a gentle presence.": {
-   "s": "built",
-   "where": "Seal record: Seal: Vassago (Truth Seeker)"
+   "s": "flavour",
+   "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: Truth Seeker|All that is hidden will be revealed. The Summoner will be able to Ignore the Effects of the followin": {
    "s": "built",
@@ -13059,8 +13059,8 @@
    "why": "Seal Samigina: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|A Great Lion.": {
-   "s": "built",
-   "where": "Seal record: Seal: Marbas (Reconstruction)"
+   "s": "flavour",
+   "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: Reconstruction|Upon being Summoned, the Summoner will have their HP, CD, and Items all Fully Restored. PP is either": {
    "s": "built",
@@ -13111,16 +13111,16 @@
    "why": "Seal Amon: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|A Bearded Hunter wearing simple robes.": {
-   "s": "built",
-   "where": "Seal record: Seal: Barbatos (Beast Tamer)"
+   "s": "flavour",
+   "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: Beast Tamer|Opponents with Bestial Characterstics will be incapable of inflicting Any Damage on the Summoner. Al": {
    "s": "built",
    "where": "Seal record: Seal: Barbatos (Beast Tamer)"
   },
   "Items|Most Common Appearance|A regal figure riding a Dromedary, adorned with various Gemstones and expensive clothes that highlig": {
-   "s": "built",
-   "where": "Seal record: Seal: Paimon (Subliminal Messaging)"
+   "s": "flavour",
+   "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: Subliminal Messaging|All Resistance Rolls made by Opponents in response to Actions made by the Summoner will be done with": {
    "s": "built",
@@ -13131,8 +13131,8 @@
    "where": "Seal record: Seal: Paimon (Subliminal Messaging)"
   },
   "Items|Most Common Appearance|A Being composed of several hooved legs. These legs form a circle around their bulbous head, taking ": {
-   "s": "built",
-   "where": "Seal record: Seal: Buer (Mental Fortitude)"
+   "s": "flavour",
+   "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: Mental Fortitude|All Resistance Rolls made by the Summoner will be done with a 200 Sided Dice and can exceed the 100 ": {
    "s": "built",
@@ -13151,24 +13151,24 @@
    "why": "Seal Gusion: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|A Man with the head of a Leopard and wings of a Gryphon.": {
-   "s": "built",
-   "where": "Seal record: Seal: Sitri (Naked Desire)"
+   "s": "flavour",
+   "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: Naked Desire|Upon being Summoned, All Characters will have their CD Reduced to Zero and PP Increased to their Max": {
    "s": "built",
    "where": "Seal record: Seal: Sitri (Naked Desire)"
   },
   "Items|Most Common Appearance|A heavily fortified Knight riding a Pale Horse.": {
-   "s": "built",
-   "where": "Seal record: Seal: Beleth (Make Love Not War)"
+   "s": "flavour",
+   "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: Make Love Not War|All Characters will be unable to use Any Offensive Roll except Lewd and Violate. Any Character who h": {
    "s": "built",
    "where": "Seal record: Seal: Beleth (Make Love Not War)"
   },
   "Items|Most Common Appearance|An Archer dressed in the greenery of nature.": {
-   "s": "built",
-   "where": "Seal record: Seal: Leraje (Absolute Precision)"
+   "s": "flavour",
+   "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: Absolute Precision|The Summoner will gain the Max Roll Strength of One Chosen Offensive Roll. This Roll can be changed ": {
    "s": "built",
@@ -13267,8 +13267,8 @@
    "why": "Seal Sallos: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|A Man with the head of a Lion riding a Bear.": {
-   "s": "built",
-   "where": "Seal record: Seal: Purson (Enochian)"
+   "s": "flavour",
+   "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: Enochian|Temporarily instill the knowledge of a divine language to the Summoner. Cause an Unavoidable strange": {
    "s": "built",
@@ -13475,8 +13475,8 @@
    "why": "Seal Berith: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|A Wounded Angel riding a Dragon.": {
-   "s": "built",
-   "where": "Seal record: Seal: Astaroth (Lethargy)"
+   "s": "flavour",
+   "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: Lethargy|All Actions made by Opponents Cost Double AP. Anything that Cost 0 AP will be increased to 1 AP.": {
    "s": "built",
@@ -13519,8 +13519,8 @@
    "why": "Seal Gaap: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|A Winged Hart with a fiery tail.": {
-   "s": "built",
-   "where": "Seal record: Seal: Furfur (Tempest)"
+   "s": "flavour",
+   "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: Tempest|All Far or Distant Characters will be buffered by powerful winds, reducing Evasion by Half (Rounded ": {
    "s": "gap",
@@ -13559,8 +13559,8 @@
    "why": "Furfur: the Lightning Bolt (1 AP, 200 Direct Damage as Fulgur: Pure, Evasion 80, Far / Distant) is rule text (its code comment) (Items read claim by claim, 2026-10-29)"
   },
   "Items|Most Common Appearance|An Ox with the wings of a Gryphon and tail of a Serpent.": {
-   "s": "built",
-   "where": "Seal record: Seal: Marchosias (Loyalty of the Fallen)"
+   "s": "flavour",
+   "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: Loyalty of the Fallen|When called upon with a Complete Summon, All Damage Dealt by Marchosias is Doubled. During a Partial": {
    "s": "built",
@@ -13591,8 +13591,8 @@
    "why": "Seal Stolas: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|A Large and Majestic Bird engulfed in the shifting hues of glowing embers.": {
-   "s": "built",
-   "where": "Seal record: Seal: Phenex (Once More)"
+   "s": "flavour",
+   "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: Once More|Upon being Summoned, All Defeated Allies will have their HP Completely Restored to full. PP is eithe": {
    "s": "built",
@@ -13675,8 +13675,8 @@
    "why": "Seal Raum: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|A Man with an angelic face and wings of a Gryphon.": {
-   "s": "built",
-   "where": "Seal record: Seal: Focalor (Submerged)"
+   "s": "flavour",
+   "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: Submerged|The surrounding air becomes thick and viscous, making it difficult to breathe and move for All Chara": {
    "s": "built",
@@ -13783,8 +13783,8 @@
    "where": "Seal record: Seal: Focalor (Submerged)"
   },
   "Items|Most Common Appearance|A Mermaid of terrible beauty.": {
-   "s": "built",
-   "where": "Seal record: Seal: Vepar (Bell Toll)"
+   "s": "flavour",
+   "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: Bell Toll|The Summoner can point at an Opponent for 2 AP, marking their Soul to ensure their downfall within 3": {
    "s": "built",
@@ -14043,8 +14043,8 @@
    "why": "Seal Furcas: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|A nude figure with flaming eyes carrying a Hawk and riding a furious Bear. Possesses three heads; th": {
-   "s": "built",
-   "where": "Seal record: Seal: Balam (Kingly Aura)"
+   "s": "flavour",
+   "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: Kingly Aura|The Summoner will not only be Immune to Authorities from Opponents, but the Effects will be Reflecte": {
    "s": "gap",
@@ -14127,16 +14127,16 @@
    "why": "Seal Murmur: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|A Horse with the torso of a Man. Often favors standing upright on his hind legs.": {
-   "s": "built",
-   "where": "Seal record: Seal: Orobas (Faithful)"
+   "s": "flavour",
+   "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: Faithful|Orobas can remain Summoned for Double the Turn Limit.": {
    "s": "built",
    "where": "Seal record: Seal: Orobas (Faithful)"
   },
   "Items|Most Common Appearance|A beautiful woman riding a Camel.": {
-   "s": "built",
-   "where": "Seal record: Seal: Gremory (Captivated)"
+   "s": "flavour",
+   "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: Captivated|All Characters will be unable to Evade or Defend against Lewd or Violate Actions from the Summoner.": {
    "s": "built",
@@ -14299,8 +14299,8 @@
    "why": "Seal Valac: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|A foreboding figure with the body of an Angel and the head of an Owl riding a Black Wolf.": {
-   "s": "built",
-   "where": "Seal record: Seal: Andras (Crippling Fear)"
+   "s": "flavour",
+   "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: Crippling Fear|All Characters Near the Summoner will be inflicted with All Four Special Status Effects at Once; Hea": {
    "s": "built",
@@ -14323,8 +14323,8 @@
    "why": "Seal Andrealphus: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|A Valiant Warrior armed with various weapons from across many different eras.": {
-   "s": "built",
-   "where": "Seal record: Seal: Cimeies (Built For War)"
+   "s": "flavour",
+   "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: Built For War|Base Physical Damage of the Summoner is increased by +X based on the Physical Damage of the Demon.": {
    "s": "built",
@@ -14479,8 +14479,8 @@
    "why": "Seal Dantalion: a non-combat Authority; stays rule text (user decision 2026-10-23, Item registry plan: only combat-relevant Seal Authorities are automated; gap → text by user request 2026-10-29)"
   },
   "Items|Most Common Appearance|A Stern, Noble Man holding a Large Serpent.": {
-   "s": "built",
-   "where": "Seal record: Seal: Andromalius (Judgment)"
+   "s": "flavour",
+   "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: Judgment|Pass Judgment on Any One Character for 1 AP, inflicting True Damage or Healing on All Body Parts. Th": {
    "s": "built",
@@ -14847,8 +14847,8 @@
    "why": "R.O.C.K.E.T (Reusable Object Compact Kinetic Ejection Thruster): no behaviour (Not automated after Item plan phase 5: Loading and launching Items at Far / Distant targets (defence 70 / 50), doubling Explosives.)"
   },
   "Items|Miscellaneous|T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle)": {
-   "s": "built",
-   "where": "entry T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle) (its data / registry record)"
+   "s": "flavour",
+   "why": "a description with no rule in it (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Miscellaneous|Active | Weight: Leaden | Held | OD: 30/30 | Cost: 1 AP To Fire & Disengage": {
    "s": "built",
@@ -15195,8 +15195,8 @@
    "where": "Headwear and Collars target the Head; one Collar at a time (advanced2.js)"
   },
   "Items|Brainwashing Headphones|A large pair of pink headphones.": {
-   "s": "built",
-   "where": "Headwear and Collars target the Head; one Collar at a time (advanced2.js)"
+   "s": "flavour",
+   "why": "a description with no rule in it (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Brainwashing Headphones|Makes the Opponent increasingly hornier and submissive the longer they wear them. The Effect is Cumu": {
    "s": "built",
@@ -15311,8 +15311,8 @@
    "where": "Shock Collar: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Shock Collar|A spiked black collar with metal prongs on the inside. Each one is paired with a single remote.": {
-   "s": "built",
-   "where": "entry Shock Collar (its data / registry record)"
+   "s": "flavour",
+   "why": "a description with no rule in it (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Shock Collar|The owner of the remote can simulate the Collared Character with shocks, forcing them to make Sensit": {
    "s": "built",
@@ -16535,8 +16535,8 @@
    "where": "modification record (reg/mods.js): Gemstone Accessory"
   },
   "Items|Gemstone Accessory|.": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Gemstone Accessory"
+   "s": "flavour",
+   "why": "a description with no rule in it (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Gemstone Accessory|Passive | When at Max Mana, all excess Mana earned either through Mana Recovery or Traits will autom": {
    "s": "built",
@@ -16591,8 +16591,8 @@
    "where": "modification record (reg/mods.js): Enhanced Armory"
   },
   "Items|Enhanced Armory|Ex:": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Enhanced Armory"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Enhanced Armory|- An Enhanced Item with Push & Pull can be used without the need for Unseen Hand as it can be used i": {
    "s": "built",
@@ -17621,8 +17621,8 @@
    "where": "Wearable types, one piece per type per body part, the next layer reached at 0 CD (clothaccess.js, itemmods.js clothConflict)"
   },
   "Items|Body Adornments|Ex:": {
-   "s": "built",
-   "where": "Wearable types, one piece per type per body part, the next layer reached at 0 CD (clothaccess.js, itemmods.js clothConflict)"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Body Adornments|1. Character A has Outerwear Equipped that Covers their Chest. They have Underclothes that Covers th": {
    "s": "built",
@@ -17641,8 +17641,8 @@
    "where": "Wearable types, one piece per type per body part, the next layer reached at 0 CD (clothaccess.js, itemmods.js clothConflict)"
   },
   "Items|Body Adornments|Ex: #2": {
-   "s": "built",
-   "where": "Wearable types, one piece per type per body part, the next layer reached at 0 CD (clothaccess.js, itemmods.js clothConflict)"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Body Adornments|1. Character A has Two Wearable Items Equipped; One is Underclothes that Covers both their Chest and": {
    "s": "built",
@@ -18050,8 +18050,8 @@
    "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
   },
   "Items|Simplified GM Clothing Rules Option|Ex:": {
-   "s": "built",
-   "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Simplified GM Clothing Rules Option|Head | | |": {
    "s": "built",
@@ -18386,8 +18386,8 @@
    "where": "Jacket group rule text (parsed: noTake)"
   },
   "Items|Jacket|Jackets offer less protection than their Coat siblings in exchange for being lighter.": {
-   "s": "built",
-   "where": "Jacket group rule text (parsed: noTake)"
+   "s": "flavour",
+   "why": "a description with no rule in it (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Jacket|Cannot be Taken during Battle even when Evasion is Disabled unless the Shoulders and All Arm CD have": {
    "s": "built",
@@ -18690,8 +18690,8 @@
    "where": "Rad Wheels' +1 AP for movement and Evasion bonuses (reg/item.js)"
   },
   "Items|Handyman’s Friend|Tools of the trade. These tools are essential for anybody who has a knack for fixing. Different tool": {
-   "s": "built",
-   "where": "Handyman's Friend tools (reg/item.js)"
+   "s": "flavour",
+   "why": "a description with no rule in it (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Supernatural|- Ordinary": {
    "s": "skip",
@@ -19010,8 +19010,8 @@
    "where": "Pacification Equipment: placed with a Grapple without Evasion Disabled; restraints come off on a successful Escape (actions.js peEscape; item.pe.offer, pile.pe)"
   },
   "Items|Placement & Removal|Ex:": {
-   "s": "built",
-   "where": "Pacification Equipment: placed with a Grapple without Evasion Disabled; restraints come off on a successful Escape (actions.js peEscape; item.pe.offer, pile.pe)"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Placement & Removal|- Character A has a Blindfold over their eyes and Rope tied around Both Arms. They do not possess Ex": {
    "s": "built",
@@ -19914,8 +19914,8 @@
    "where": "entry Clean Conscience (its data / registry record)"
   },
   "Body|Corruption Points Earned: +10|Their mind is constantly filled with some of the most depraved stuff you could imagine.": {
-   "s": "built",
-   "where": "entry Perverted Thoughts (its data / registry record)"
+   "s": "flavour",
+   "why": "a description with no rule in it (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Body|Corruption Points Earned: +10|Incompatible with Clean Conscience. Cannot be changed by the following:": {
    "s": "built",
@@ -20210,8 +20210,8 @@
    "where": "entry Attack Order (its data / registry record)"
   },
   "Body|Attack Order|Ex:": {
-   "s": "built",
-   "where": "entry Attack Order (its data / registry record)"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Body|Attack Order|- There are Four Characters. Character A Directs Character B, C, and D to make an Attack against Opp": {
    "s": "built",
@@ -21046,8 +21046,8 @@
    "where": "entry Oral Innocence (its data / registry record)"
   },
   "Body|Corruption Points Earned: +10|There was a time when their gag reflex worked.": {
-   "s": "built",
-   "where": "entry Popped Throat Barrier (its data / registry record)"
+   "s": "flavour",
+   "why": "a description with no rule in it (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Body|Corruption Points Earned: +10|Incompatible with Oral Innocence. Cannot be changed by the following:": {
    "s": "built",
@@ -21506,8 +21506,8 @@
    "where": "entry Vice Grip (its data / registry record)"
   },
   "Body|Tiny Entrance|Anything trying to push its way in will have a bit of trouble.": {
-   "s": "built",
-   "where": "entry Tiny Entrance (its data / registry record)"
+   "s": "flavour",
+   "why": "a description with no rule in it (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Body|Tiny Entrance|+2 Struggle | +2": {
    "s": "built",
@@ -22298,8 +22298,8 @@
    "where": "entry It’s Not The Size That Matters (its data / registry record)"
   },
   "Body|Girthy|Width is just as important as length.": {
-   "s": "built",
-   "where": "entry Girthy (its data / registry record)"
+   "s": "flavour",
+   "why": "a description with no rule in it (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Body|Girthy|| Cock Violate Penalty | Penalty To Opponent Sensitivity Roll For Successful Violate With Cock. Stag": {
    "s": "built",
@@ -23514,8 +23514,8 @@
    "where": "entry Shiny Scales (its data / registry record)"
   },
   "Body|Shiny Scales|Different Scales have different Additional Effects.": {
-   "s": "built",
-   "where": "entry Shiny Scales (its data / registry record)"
+   "s": "flavour",
+   "why": "a description with no rule in it (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Body|Choose No More than One|Heat Lover Immunity to Incendium.": {
    "s": "built",
@@ -23550,8 +23550,8 @@
    "where": "entry Plushy Plumage (its data / registry record)"
   },
   "Body|Plushy Plumage|Different Plumage have different Additional Effects.": {
-   "s": "built",
-   "where": "entry Plushy Plumage (its data / registry record)"
+   "s": "flavour",
+   "why": "a description with no rule in it (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Body|Choose No More than One|Eye of the Storm Immunity to Ventus.": {
    "s": "built",
@@ -23586,8 +23586,8 @@
    "where": "entry Slippery Slime (its data / registry record)"
   },
   "Body|Slippery Slime|Different Slimes have different Additional Effects.": {
-   "s": "built",
-   "where": "entry Slippery Slime (its data / registry record)"
+   "s": "flavour",
+   "why": "a description with no rule in it (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Body|Choose No More than One|Sponge Immunity to Nympha.": {
    "s": "built",
@@ -26022,8 +26022,8 @@
    "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
   },
   "Body|Integrated Pacification Equipment|Ex:": {
-   "s": "built",
-   "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Body|Integrated Pacification Equipment|- Enemy A has an Obedience Collar Integrated into their Main Body. This allows them to make Grapple ": {
    "s": "built",
@@ -26050,8 +26050,8 @@
    "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
   },
   "Body|Form|Ex:": {
-   "s": "built",
-   "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Body|Form|- Enemy A has a Wand Vibrator Integrated into their Arms. This allows them to make Lewd and Violate ": {
    "s": "built",
@@ -28359,8 +28359,8 @@
    "where": "entry Draconic Spirit (its data / registry record)"
   },
   "Soul|Breath Unique Properties|Different Dragons have different Additional Talents.": {
-   "s": "built",
-   "where": "entry Draconic Spirit (its data / registry record)"
+   "s": "flavour",
+   "why": "a description with no rule in it (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Soul|Choose No More than One|Scaly Defense | Negate Direct Damage against Character HP. The Amount Negated is Determined by a Dic": {
    "s": "built",
@@ -29604,8 +29604,8 @@
    "where": "entry Polemokinesis (its data / registry record)"
   },
   "Soul|Mana Cost: No Change|The gold standard. No alterations.": {
-   "s": "built",
-   "where": "entry Polemokinesis (its data / registry record)"
+   "s": "flavour",
+   "why": "a description with no rule in it (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Soul|Mana Cost: Quartered (Rounded Down)|Instead of Attacking, the Character can Spend 1 AP to Add the Spell Damage of a Chosen Tier to the N": {
    "s": "built",
@@ -35906,8 +35906,8 @@
    "where": "entry Push & Pull (its data / registry record)"
   },
   "Magic|Push & Pull|Ex:": {
-   "s": "built",
-   "where": "entry Push & Pull (its data / registry record)"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Magic|Push & Pull|- 1. There are Three Characters, including the Caster. The Caster is in a Group with Character A. Ch": {
    "s": "built",
@@ -36038,8 +36038,8 @@
    "where": "entry Push & Pull (its data / registry record)"
   },
   "Magic|Push & Pull|Ex: #2": {
-   "s": "built",
-   "where": "entry Push & Pull (its data / registry record)"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Magic|Push & Pull|- 4. Caster uses Push on Character A and places them Near Character B.": {
    "s": "built",
@@ -40310,8 +40310,8 @@
    "where": "entry Anima (its data / registry record)"
   },
   "Magic|Damage|Ex:": {
-   "s": "built",
-   "where": "entry Anima (its data / registry record)"
+   "s": "flavour",
+   "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Magic|Damage|- Character A Damages the Main Body of Opponent A with an Anima Imbued Attack for 10 Damage. Opponen": {
    "s": "built",

@@ -518,9 +518,35 @@ Version 17 tested the last queued entries. From here (user 2026-11-24, "After ev
 - **Ruling questions:** none.
 - **Full check:** passed: goldens 2441 / 2441, interactions 26 / 26, tables identical, rules 1264 / 1264, files 71 / 71.
 
-## Version 26 (v0.7.109.0): start here
+## Every untested claim (from v0.7.109.0; user 2026-11-25)
 
-The 6-hour run (2026-11-25, until 06:30 UTC) ended during version 25, which was finished afterwards. Continue the partial-table build-out ("The queue is empty" section): one or more rows per version, a 10-claim sample (seed 27711), one bump, full check, commit and zip. Candidates: Gloves (Latex), Mouth Onahole (Lubricated), Profane (one at creation), Divide & Conquer's HP pool (check it first), Swap.
+The entry queue (versions 1–17) covered entries, not claims: on 2026-11-25, **4,114 claims were still built but untested**. Versions 1–17 had checked 1,711. 3,294 of the untested ones were filed under generic headings (Passive, Active, Choose No More than One, Roll Table …) that never had a queue row; 820 sat under queued entries' names but were left out of their checks. The user put the partial-table build-out on hold and chose this plan to test every remaining one:
+
+| Kind (2026-11-25) | Claims | Test |
+|---|---|---|
+| Table rows | 1,259 | generated: compared with the entry's rows or the code's table |
+| List items (`- Name`) | 1,196 | generated: compared with the code's list of those names |
+| Prose without numbers | 1,154 | behaviour, by owner |
+| Prose with numbers | 380 | behaviour, by owner (numbers first) |
+| Incompatible / Requires / headers | 125 | generated: compared with `e.inc` / `e.req` / meta |
+
+3,299 have an owner entry (`last-owners.json`, 578 owners; the top 24 hold about 1,100); 815 are Base mechanics with no owner.
+
+**User decisions (2026-11-25):**
+1. **Flavour lines are tagged** `flavour` in `claims.json` (a line with no rule term, number or name), with a review list for the user (`FLAVOUR-REVIEW.md`).
+2. **The 10-claim random sample is replaced** by a review of 10 random generated checks per version (do they test what they quote?).
+3. **About 250 claims per version.**
+
+**Phases:**
+1. **Generated checks** (`build/test/tools/claimgen.js`): list items matched to the code's arrays, table rows to the entries' rows or the code's tables, Incompatible / Requires lines to `e.inc` / `e.req`. Unmatched claims go to phase 2; a mismatch is a bug to fix (or a gap). About 3 versions.
+2. **Behaviour by owner:** one check per owner entry covering **every** untested line it owns (each line quoted by a passing check or recorded as a gap before the version is done), biggest owners first, about 250 claims per version. About 7–8 versions.
+3. **Base mechanics with no owner** (815): one check per section. About 2 versions.
+
+Per version, as before: one bump, a full check, a commit and the zip; small gaps built, bigger ones on the partial table; assumed rulings to RULES-FOR-CLARIFICATION.md (Open). The partial-table build-out (versions 18–25) resumes after this.
+
+### Progress (kept current while working)
+- 2026-11-25, version 26 (v0.7.109.0): 65 description lines tagged flavour (FLAVOUR-REVIEW.md; ten more candidates were rules and stay built). `tools/claimgen.js lists` written: it matches a list to the code array that agrees with it both ways (Jaccard 0.7), with per-list EXCLUDE / EXCEPT / ALIAS tables; 10 lists (63 claims) checked, plus Incorporeal by hand (`h26.incorporeal`; Unseen Hand added to its immunities). Untested: 4,114 → 3,983.
+- **Finding: the mechanical share is small.** Only 66 of 249 lists match a code array by name, and most of those are another rule's array (wrong owner); the table rows left are the ones `data.rows` couldn't read (definitions, code tables). Most of the remaining claims need behaviour tests by owner (phase 2). The estimate is about 16 versions at 250 claims, not 12. Full check: interactions 26 / 26, rules 1275 / 1275, files 71 / 71; tables 1 and goldens 2 differences, all Incorporeal's added immunity (goldens re-recorded).
 
 ### How versions 2 to 25 were run (do the same)
 1. **Dump the claims and code.** For the 40 names, write each entry's claims (`require("./claims.js").check().all`, filtered by `sec`) and its `REG(...)` block to a scratch file, and read them against `build/raw/gdoc/rulebook.txt`.

@@ -93,6 +93,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Slutty Upgrade (Curses) | "Roll Penalties, except those from Sensitivity, from Any Main Body Characteristic affected by Vibrancy are Removed. Roll Bonuses and Mana, likewise, from Any Main Body Characteristics are Doubled." | Which Main Body Characteristics count, and is negative Mana kept? | Those whose group Vibrancy has changed (its counted rows: Arms → Form, Hips → Womb, the rest by name); positive Roll Bonuses and positive Mana are doubled, negative Mana is kept (claim check v17). |
 | A Little Beastly (Curses) | "Beast Empowerment (≥100 PP) … +10 BDP and +10 SP per Bestial Characteristic gained from Animalistic." | The sheet doesn't record where a Bestial Characteristic came from: which count? | Every Bestial Characteristic they have (claim check v19 sample). |
 | Lucky (Magic) | "This will Cancel Lucky and inflict the Opponent with one of their own Status Effects." | Whose Status Effect, and which? | Lucky is cancelled automatically (Top 20% against the Lucky character's Bottom 20%, either side); the Status Effect is picked by hand (claim check v23). |
+| Incorporeal (Magic) | "Bestows Immunity to the following Magic: - Unseen Hand (Attacks Only)" | The sheet's immunities are whole: immune to Unseen Hand means its Grapples and lifting too. Is that acceptable, or should only its Attacks be blocked? | Whole immunity for now (claim check v26). |
 
 ## Settled (user rulings)
 

@@ -1246,7 +1246,7 @@ REG("Incorporeal", {
   spellFx: () => ({
     dis: ROLLSETS.PHYS,
     flags: { immunePhys: 1 },
-    immune: ["Sonic Boom", "Earthquake", "Terra"],
+    immune: ["Sonic Boom", "Earthquake", "Terra", "Unseen Hand"], // Bestows Immunity to the following Magic (Unseen Hand added: claim check v26)
     note: "Immune to Physical actions, Sonic Boom, Earthquake and Terra; can't use Physical actions"
   })
 });

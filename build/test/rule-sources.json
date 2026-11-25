@@ -23813,5 +23813,311 @@
    "b": "Magic",
    "q": "This can be used on an Airborne Character to forcibly Ground them by having them be Attracted to a Grounded Character. They will remain Grounded for as long as they are stuck to the Grounded Character."
   }
+ ],
+ "h26.incorporeal": [
+  {
+   "b": "Magic",
+   "q": "Bestows Immunity to the following Magic:"
+  },
+  {
+   "b": "Magic",
+   "q": "Bestows Immunity to the following Magic: … - Unseen Hand (Attacks Only)"
+  }
+ ],
+ "gl26.BaseEndure2082": [
+  {
+   "b": "Base",
+   "q": "- Indomitable"
+  },
+  {
+   "b": "Base",
+   "q": "- Amorphous Blob (Semi-Solid Only)"
+  },
+  {
+   "b": "Base",
+   "q": "- Draconic Spirit"
+  },
+  {
+   "b": "Base",
+   "q": "- Undead"
+  },
+  {
+   "b": "Base",
+   "q": "- Super Mode Transformation (Super Mode Only)"
+  },
+  {
+   "b": "Base",
+   "q": "- Lead Weight"
+  },
+  {
+   "b": "Base",
+   "q": "- Metallic Frame"
+  },
+  {
+   "b": "Base",
+   "q": "- Hardened Body"
+  },
+  {
+   "b": "Base",
+   "q": "- Regeneration"
+  },
+  {
+   "b": "Base",
+   "q": "- Determined"
+  },
+  {
+   "b": "Base",
+   "q": "- Brace Yourself"
+  },
+  {
+   "b": "Base",
+   "q": "- Block"
+  }
+ ],
+ "gl26.BaseDefend2100": [
+  {
+   "b": "Base",
+   "q": "- Mana Barrier"
+  },
+  {
+   "b": "Base",
+   "q": "- Mana Cocoon"
+  },
+  {
+   "b": "Base",
+   "q": "- Shift Phase"
+  },
+  {
+   "b": "Base",
+   "q": "- Magic Devour"
+  },
+  {
+   "b": "Base",
+   "q": "- Wall"
+  },
+  {
+   "b": "Base",
+   "q": "- Reverse"
+  },
+  {
+   "b": "Base",
+   "q": "- Stop"
+  },
+  {
+   "b": "Base",
+   "q": "- Portal Creation"
+  }
+ ],
+ "gl26.ItemsAuthoritySubmerged5725": [
+  {
+   "b": "Items",
+   "q": "Characters with the following are Immune to the Reduced Dice Size and Movement Effect of Submerged:"
+  },
+  {
+   "b": "Items",
+   "q": "- Shiny Scales: Aquatic"
+  },
+  {
+   "b": "Items",
+   "q": "- Plushy Plumage: Waterproof"
+  },
+  {
+   "b": "Items",
+   "q": "- Slippery Slime"
+  },
+  {
+   "b": "Items",
+   "q": "- Slippery Slime … - Apparition"
+  },
+  {
+   "b": "Items",
+   "q": "- Nympha: Corrupted"
+  }
+ ],
+ "gl26.ItemsManaUsage8719": [
+  {
+   "b": "Items",
+   "q": "- Incendium: Pure … - Mana Drip"
+  },
+  {
+   "b": "Items",
+   "q": "- Mana Drip"
+  },
+  {
+   "b": "Items",
+   "q": "- Magic Devour"
+  },
+  {
+   "b": "Items",
+   "q": "- Life Devour"
+  }
+ ],
+ "gl26.BodyMissingArm122": [
+  {
+   "b": "Body",
+   "q": "Their Missing Arm reduces their ability to perform Actions. Regardless if they are missing one or both, the Character is Incompatible with the following:"
+  },
+  {
+   "b": "Body",
+   "q": "- Multi-Armed"
+  },
+  {
+   "b": "Body",
+   "q": "- Armless"
+  }
+ ],
+ "gl26.BodySeductiveWhisper784": [
+  {
+   "b": "Body",
+   "q": "- Sticks & Stones"
+  },
+  {
+   "b": "Body",
+   "q": "- Come Get Some"
+  },
+  {
+   "b": "Body",
+   "q": "- Come Get Some … - Incantation"
+  },
+  {
+   "b": "Body",
+   "q": "- Hypnotic Suggestion"
+  },
+  {
+   "b": "Body",
+   "q": "- Honeyed Words"
+  },
+  {
+   "b": "Body",
+   "q": "- Hypnagogic Tone"
+  },
+  {
+   "b": "Body",
+   "q": "- Help Me"
+  },
+  {
+   "b": "Body",
+   "q": "- Command"
+  },
+  {
+   "b": "Body",
+   "q": "- Task"
+  },
+  {
+   "b": "Body",
+   "q": "- Triggered"
+  }
+ ],
+ "gl26.BodyWondrousWings2920": [
+  {
+   "b": "Body",
+   "q": "Immunity to the following while Airborne:"
+  },
+  {
+   "b": "Body",
+   "q": "- Knock Down"
+  },
+  {
+   "b": "Body",
+   "q": "- Shinobi No Jutsu: Traps"
+  },
+  {
+   "b": "Body",
+   "q": "- Rune Trap"
+  },
+  {
+   "b": "Body",
+   "q": "- Sticky Goop: Gooey Trap"
+  },
+  {
+   "b": "Body",
+   "q": "- Devious Trap"
+  },
+  {
+   "b": "Body",
+   "q": "- Earthquake"
+  }
+ ],
+ "gl26.MagicSilence3114": [
+  {
+   "b": "Magic",
+   "q": "Shh. Characters can be cloaked in an aura that dampens all sound. While under the Effects of Silence, the Character will be both unaffected by and unable to use the following:"
+  }
+ ],
+ "gl26.PhysicalPassive737": [
+  {
+   "b": "Magic",
+   "q": "How much Mana or HP they Recover is Determined by whether the Spell is a Combat Spell or Magic Trait Spell. The Total Amount Earned can be given freely split between MM and HP. Any HP Recovered can be split and shared between any of their Body Parts."
+  },
+  {
+   "b": "Magic",
+   "q": "Can be used to Defend against Attacks during Penetration."
+  },
+  {
+   "b": "Physical",
+   "q": "- Void"
+  },
+  {
+   "b": "Physical",
+   "q": "- Void … - False Doll"
+  },
+  {
+   "b": "Physical",
+   "q": "- False Doll … - Rune Trap"
+  },
+  {
+   "b": "Physical",
+   "q": "- Invisible"
+  },
+  {
+   "b": "Physical",
+   "q": "- Unseen Danger"
+  },
+  {
+   "b": "Physical",
+   "q": "- Unseen Danger … - Doppelganger"
+  },
+  {
+   "b": "Physical",
+   "q": "- Unseen Danger … - Stealth"
+  },
+  {
+   "b": "Physical",
+   "q": "- Stealth … - Devious Trap"
+  },
+  {
+   "b": "Physical",
+   "q": "- Stalker Tentacle"
+  },
+  {
+   "b": "Physical",
+   "q": "- Stalker Tentacle … - Ambush"
+  },
+  {
+   "b": "Physical",
+   "q": "- Hidden Compartment"
+  },
+  {
+   "b": "Physical",
+   "q": "- Hidden Stash"
+  },
+  {
+   "b": "Physical",
+   "q": "- Concealed Surprise"
+  },
+  {
+   "b": "Physical",
+   "q": "- Concealed Surprise … - Afterimage"
+  }
+ ],
+ "gl26.PhysicalVacuumJump327": [
+  {
+   "b": "Physical",
+   "q": "Their tenaciousness has allowed them to remain Airborne by repeatedly Jumping in midair. Gives Immunity to the following:"
+  },
+  {
+   "b": "Physical",
+   "q": "- Shinobi No Jutsu: Traps"
+  }
  ]
 }

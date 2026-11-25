@@ -1,7 +1,14 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.108.0",
+  "version": "0.7.109.0",
   "changelog": [
+    {
+      "v": "0.7.109.0",
+      "date": "2026-11-25",
+      "notes": [
+        "Claim check v26 (every untested claim, phase 1): 65 description lines tagged flavour (FLAVOUR-REVIEW.md); generated list checks (tools/claimgen.js) for 10 lists, 63 claims; Incorporeal is also immune to Unseen Hand"
+      ]
+    },
     {
       "v": "0.7.108.0",
       "date": "2026-11-25",
