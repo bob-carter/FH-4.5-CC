@@ -1692,8 +1692,8 @@
   ],
   [
    "Scavenger",
-   "Scavenge rolls each find and hands it out as an item; a Dubious Consumable is eaten for 1 AP, lasts its d5 turns and is gone.",
-   "Force-feeding an opponent with a Violate Roll; applying the Full Effect Table automatically; Junk's effects (Viscous, Horribly Smelly, Unnecessarily Big, Cursed, Jagged).; the Dubious Shield (Something Sturdy): its d100 Shield Roll, the Limb taking a Quarter of the Damage, breaking past its OD, what it Negates"
+   "Scavenge rolls each find (its Weight and OD too) and hands it out as an item; a Dubious Consumable is eaten for 1 AP and its Full Effect Table Effect applied for its d5 turns (HP, Mana, PP, stats, Rolls, Status Effects); Junk's Category is rolled, with 1 OD, Held, and Unnecessarily Big, Horribly Smelly, Cursed and Jagged applied.",
+   "Force-feeding an opponent with a Violate Roll; the Dubious Consumable's Elementals (24 ~ 37), Chastity Barrier Roll (21) and Damage Negation (23); Junk: Viscous; the Dubious Shield (Something Sturdy): its d100 Shield Roll, the Limb taking a Quarter of the Damage, breaking past its OD, what it Negates"
   ],
   [
    "Time Shift",
@@ -1797,8 +1797,8 @@
   ],
   [
    "Talisman User",
-   "Barrier Talismans as Mana Barrier (Tiers, Sustained, Shatter Resistant).",
-   "The Talismans' Counter Barrier: a Mana Blast at a Near Opponent by the Talismans' Tier (20 … 100), avoidable by a Reactionary Roll."
+   "Talisman stock per Tier (Enemy limits by Category, raised every Level); Single / AOE / Omni needs; doubling by Mana (damage, duration); Sustained upkeep; Barrier Talismans (Strength by Tier, combined, doubled; Shatter Resistant; Barrier Burst); the Chastity Talisman (made and strengthened at a Rest, −40 Sensitivity, Violate / Grapple / degradation and its True Damage, reapplied for 2 AP).",
+   "The Talismans' Counter Barrier: a Mana Blast at a Near Opponent by the Talismans' Tier (20 … 100), avoidable by a Reactionary Roll; Talismans Equipped to a Limb and combined there; four Spells at once; Elemental Absorption, Energy Efficient Barrier, Barrier Refund, Bounce, Barrier Guardian and Heart Protection with Barrier Talismans; two Specializations per Turn; a Chastity Talisman worn by a character without Talisman User."
   ],
   [
    "Help Me",
@@ -1834,6 +1834,11 @@
    "Breedgasm",
    "Ass at Stage 5 filled with Semen (or Impregnated, by hand) sets it off; Pseudo-Pregnant for 10 turns at −2 per turn; a Struggle delays the birth for −5 more; the birth: Ahegao and a Curse Egg dropped Near them (Egg Nuke); the Forced effects.",
    "The birth exposing them (unequipping what covers the Pussy or Ass) and taking their whole turn; no Impregnation until the birth; the Curse Egg crushed by someone else making them docile and obedient for 5 turns."
+  ],
+  [
+   "Apparition",
+   "No Body (Body Characteristics, Physical Traits, Mana, BPD and WC off); purely Physical actions pass through them both ways until they are Made Physical (a toggle that ends with the Battle); its immunities; Imbuement for 1 AP.",
+   "Shared HP, HP not Restored (reset at the End of Battle), Items limited to Soul Fragments / Apparition Tsukumogami, Anima-only Spells; Made Physical set automatically by Milk / Semen, Anima or light; Incorporeal making them Physical for its duration."
   ]
  ],
  "boosts": [

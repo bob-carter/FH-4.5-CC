@@ -629,7 +629,7 @@ function scavenge() {
   const OD = [5, 10, 20, 40, 80, 160, 320],
     EP = [1, 2, 4, 8, 16, 32, 64];
   let label,
-    extra = { eq: false };
+    extra = { eq: false, wSet: W }; // the rolled Weight (itemProps)
   if (cat === 1) {
     const h = rnd(2),
       od = OD[rnd(7) - 1],
@@ -677,7 +677,13 @@ function scavenge() {
     }
   }
   if (cat === 5) {
-    label = "Junk (" + W + ")";
+    // All Junk has 1 OD and is considered a Held Item; a d6 for its Category
+    const J = SCAV_JUNK[rnd(6) - 1];
+    label = "Junk: " + J + " (" + W + ")";
+    extra.junk = J;
+    extra.od = 1;
+    extra.odMax = 1;
+    extra.mode = "Held";
   }
   giveItem(ST, itemFor("other"), label, extra);
   return "Found: " + label;

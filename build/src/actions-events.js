@@ -931,6 +931,14 @@ const ACT = {
     const tot = clamp(fl(r * C.rolls.RES.factor) + C.rolls.RES.add + z.add + loc, 1, C.dice.cap || 100);
     const str = e.b === "Curse" ? o.str : +(await askText("Strength of the incoming Curse?", "50")) || 0;
     const ok = tot >= str;
+    // Curse Removal: during a Successful Short or Long Rest (cur.repaired, out of battle) a Roll Equal or Greater than the Curse
+    // Strength Removes it, with All its Penalties; Once per Curse every time they Rest
+    const rm = e.b === "Curse" && !inBattle() && ST.cur.repaired;
+    if (rm && ST.cur.repaired["curse:" + o.id]) {
+      note("Already tried to Remove " + e.n + " during this Rest.");
+      return;
+    }
+    if (rm) ST.cur.repaired["curse:" + o.id] = 1;
     if (e.b === "Blessing" && !ok) {
       const drop = regReduce("blessingDrop", ST, 10, o);
       o.temp = Math.max(0, (o.temp ?? o.str) - drop);
@@ -946,11 +954,13 @@ const ACT = {
         " vs Strength " +
         str +
         (ok ? " ✓ resisted" : " ✕ failed") +
-        (e.b === "Blessing" && !ok ? " · " + e.n + " weakened to " + o.temp : ""),
+        (e.b === "Blessing" && !ok ? " · " + e.n + " weakened to " + o.temp : "") +
+        (rm ? (ok ? " · " + e.n + " Removed (Rest)" : " · not Removed (once per Rest)") : ""),
       [rollBreakdown(C.rolls.RES.list), z.add ? "vs Curse " + sgn(z.add) : "", "location " + o.loc + " " + sgn(loc)]
         .filter(Boolean)
         .join("\n")
     );
+    if (rm && ok) ST.bc = ST.bc.filter(x => x !== o);
     commit();
   },
   awardEP() {

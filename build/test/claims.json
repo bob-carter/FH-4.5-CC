@@ -31165,8 +31165,8 @@
    "where": "entry Talisman User (its data / registry record)"
   },
   "Soul|Talisman Spell Type Rules|Multiple Talismans can be Equipped to the Same Limb. This will allow them to be Combined to Cast Dif": {
-   "s": "built",
-   "where": "entry Talisman User (its data / registry record)"
+   "s": "gap",
+   "why": "Talisman User: Talismans are a stock per Tier, not items Equipped to a Limb; combining them on one Limb to change the Spell Type for 1 AP isn't modelled (the Spell Type is picked on the roll) (claim check v27)"
   },
   "Soul|Single|Requires only One Talisman.": {
    "s": "built",
@@ -31181,8 +31181,8 @@
    "where": "entry Talisman User (its data / registry record)"
   },
   "Soul|Immediate|A Max of Four Different Spells can be Cast at Once as long as they have enough Talismans Equipped. R": {
-   "s": "built",
-   "where": "entry Talisman User (its data / registry record)"
+   "s": "gap",
+   "why": "Talisman User: casting up to Four different Spells at Once isn't built; each cast is its own roll (claim check v27)"
   },
   "Soul|Immediate|Combat Spells can have their Damage Doubled by the Character spending the Mana Cost of Every Talisma": {
    "s": "built",
@@ -31225,8 +31225,8 @@
    "where": "entry Talisman User (its data / registry record)"
   },
   "Soul|(Requires Mana Barrier)|Barrier Talismans are capable of using All Nine Mana Barrier Specializations. There are a few notice": {
-   "s": "built",
-   "where": "entry Talisman User (its data / registry record)"
+   "s": "gap",
+   "why": "Talisman User: the Barrier Talismans use only Shatter Resistant and Barrier Burst of Mana Barrier's Specializations; the limit of Two Specializations per Turn isn't kept (claim check v27)"
   },
   "Soul|Shatter Resistant|A Single Minor Talisman can be used to defend against Any Offensive Roll.": {
    "s": "built",
@@ -31237,8 +31237,8 @@
    "where": "entry Talisman User (its data / registry record)"
   },
   "Soul|Elemental Absorption|A Single Minor Talisman can be Imbued with Any Elemental the Character has access to. This will allo": {
-   "s": "built",
-   "where": "entry Talisman User (its data / registry record)"
+   "s": "gap",
+   "why": "Talisman User: Elemental Absorption with a Minor Barrier Talisman (imbued, blocks that Elemental, Mana refund) isn't built; the Mana Barrier's own version doesn't fire for Barrier Talismans (claim check v27)"
   },
   "Soul|Counter Barrier|Successfully blocking Any Offensive Roll will send a Mana Blast at the Opponent who Targeted them if": {
    "s": "gap",
@@ -31269,32 +31269,32 @@
    "why": "Talisman User: the Barrier Talismans' Counter Barrier (a Mana Blast by the Talismans' Tier) isn't built (the Mana Barrier's is; the partial table)"
   },
   "Soul|Energy Efficient Barrier|A Single Barrier Talisman can be used Twice on the Same Turn.": {
-   "s": "built",
-   "where": "entry Talisman User (its data / registry record)"
+   "s": "gap",
+   "why": "Talisman User: Energy Efficient Barrier (a Barrier Talisman used twice in a turn) isn't built for Barrier Talismans (claim check v27)"
   },
   "Soul|Barrier Refund|Gain Mana Equivalent to the Barrier Strength of the Talisman used.": {
-   "s": "built",
-   "where": "entry Talisman User (its data / registry record)"
+   "s": "gap",
+   "why": "Talisman User: Barrier Refund (Mana equal to the Talisman's Barrier Strength) isn't built for Barrier Talismans (claim check v27)"
   },
   "Soul|Bounce|All Combat Spells can be Reflected back at an Opponent with. Non-Damaging Spells can be Reflected ba": {
-   "s": "built",
-   "where": "entry Talisman User (its data / registry record)"
+   "s": "gap",
+   "why": "Talisman User: Bounce with Barrier Talismans (Combat Spells reflected; Non-Damaging ones with a Moderate Talisman) isn't built (claim check v27)"
   },
   "Soul|Bounce|Reflected Combat Spells can be avoided with a Reactionary Roll against the Talisman Strength used to": {
-   "s": "built",
-   "where": "entry Talisman User (its data / registry record)"
+   "s": "gap",
+   "why": "Talisman User: a Bounced Combat Spell avoided with a Reactionary Roll against the Talisman Strength isn't built (claim check v27)"
   },
   "Soul|Barrier Guardian|Characters can use a Barrier Talisman to protect an Ally.": {
-   "s": "built",
-   "where": "entry Talisman User (its data / registry record)"
+   "s": "gap",
+   "why": "Talisman User: Barrier Guardian with a Barrier Talisman (protecting an Ally) isn't built; only the Mana Barrier version is (claim check v27)"
   },
   "Soul|Heart Protection|A special intangible Barrier designed to repel foreign influence on their mind and soul. The Charact #2": {
-   "s": "built",
-   "where": "entry Talisman User (its data / registry record)"
+   "s": "gap",
+   "why": "Talisman User: Heart Protection with a Barrier Talisman after a Failed Resistance Roll isn't built (Barrier Rolls are disabled for Talisman Users; the Mana Barrier version adds a Barrier Roll) (claim check v27)"
   },
   "Soul|Heart Protection|Cannot be used to protect against Impregnation. #2": {
-   "s": "built",
-   "where": "entry Talisman User (its data / registry record)"
+   "s": "gap",
+   "why": "Talisman User: Heart Protection with a Barrier Talisman isn't built, so neither is its Impregnation exception (claim check v27)"
   },
   "Soul|Barrier Burst|By focusing and concentrating power into their Barrier Talismans, they can repel and force off Every": {
    "s": "built",
@@ -31341,8 +31341,8 @@
    "where": "entry Talisman User (its data / registry record)"
   },
   "Soul|Chastity Talisman Creation|Once created, a Chastity Talisman can be Equipped at any time and can be used by Any Character even ": {
-   "s": "built",
-   "where": "entry Talisman User (its data / registry record)"
+   "s": "gap",
+   "why": "Talisman User: the Chastity Talisman's effects come from the Talisman User record, so a character without Talisman User can't wear one (claim check v27)"
   },
   "Soul|Chastity Talisman Creation|Be aware that Removing an Equipped Chastity Talisman will Permanently Destroy it.": {
    "s": "built",

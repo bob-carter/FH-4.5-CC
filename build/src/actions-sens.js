@@ -633,6 +633,8 @@ const PROMPT_FN = {
     log((n === 4 ? "Hostile Surroundings" : "Enemy Territory") + " rest roll", "d" + n + " = " + r + ": " + T[r - 1]);
     if (r === 1) rest(0.5, "Short Rest (½)");
     else if (r === 2) rest(0.25, "Short Rest (¼)");
+    // 4: discovered (Enemy Territory) / stumbled upon (Hostile Surroundings): Characters are forced into a Battle
+    if (r === 4 && !ST.cur.inBattle) ACT.startBattle();
     // Enemy Territory, 8: Prepared Enemies: Enemy Offensive, Evasion, Escape, Struggle and Resistance +20 for the Remainder of the Battle
     if (n !== 4 && r === 8)
       TABS.filter(t => t.id.type === "Enemy").forEach(t =>

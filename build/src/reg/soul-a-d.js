@@ -275,9 +275,13 @@ REG("Apparition", {
       if (T) return ["Apparition", tabName(T) + " is a ghost: purely Physical actions pass through them"];
     }
   },
-  orders: { imbueCost: 5.02 },
+  orders: { imbueCost: 5.02, battleEnd: 20 },
   imbueCost(st, o, c) {
     return Math.min(c, 1);
+  },
+  // Made Physical (Milk / Semen, Anima, light) lasts for the Remainder of the Battle
+  battleEnd(st, o) {
+    if (o.c) delete o.c["Made Physical (Milk / Semen / Anima / light)"];
   }
 });
 REG("Battle Dancer", {

@@ -24119,5 +24119,1089 @@
    "b": "Physical",
    "q": "- Shinobi No Jutsu: Traps"
   }
+ ],
+ "v27.scavWeight": [
+  {
+   "b": "Physical",
+   "q": "1 | Feathery"
+  },
+  {
+   "b": "Physical",
+   "q": "2 | Light"
+  },
+  {
+   "b": "Physical",
+   "q": "3 | Medium"
+  },
+  {
+   "b": "Physical",
+   "q": "4 | Heavy"
+  },
+  {
+   "b": "Physical",
+   "q": "5 | Cumbersome"
+  },
+  {
+   "b": "Physical",
+   "q": "6 | Leaden"
+  }
+ ],
+ "v27.scavDangerous": [
+  {
+   "b": "Physical",
+   "q": "Next they will Roll a Third Dice based on the Item Category they had randomly gotten earlier."
+  },
+  {
+   "b": "Physical",
+   "q": "This Item can be used as a Dubious Weapon. These Dubious Weapons have only Handedness and EPD. First, Roll a 2 Sided Dice to Determine its Handedness."
+  },
+  {
+   "b": "Physical",
+   "q": "1 | One-Handed"
+  },
+  {
+   "b": "Physical",
+   "q": "2 | Two-Handed"
+  },
+  {
+   "b": "Physical",
+   "q": "Next, Roll Two 7 Sided Dice to Determine its OD and EPD."
+  },
+  {
+   "b": "Physical",
+   "q": "1 | 5 | +1"
+  },
+  {
+   "b": "Physical",
+   "q": "2 | 10 | +2"
+  },
+  {
+   "b": "Physical",
+   "q": "3 | 20 | +4"
+  },
+  {
+   "b": "Physical",
+   "q": "4 | 40 | +8"
+  },
+  {
+   "b": "Physical",
+   "q": "5 | 80 | +16"
+  },
+  {
+   "b": "Physical",
+   "q": "6 | 160 | +32"
+  },
+  {
+   "b": "Physical",
+   "q": "7 | 320 | +64"
+  }
+ ],
+ "v27.scavSturdy": [
+  {
+   "b": "Physical",
+   "q": "Roll a 6 Sided Dice to Determine its OD."
+  },
+  {
+   "b": "Physical",
+   "q": "1 | 10"
+  },
+  {
+   "b": "Physical",
+   "q": "2 | 25"
+  },
+  {
+   "b": "Physical",
+   "q": "3 | 50"
+  },
+  {
+   "b": "Physical",
+   "q": "4 | 100"
+  },
+  {
+   "b": "Physical",
+   "q": "5 | 200"
+  },
+  {
+   "b": "Physical",
+   "q": "6 | 400"
+  }
+ ],
+ "v27.scavEdibleRoll": [
+  {
+   "b": "Physical",
+   "q": "Roll a 60 Sided Dice to Determine its Effect and a 2 Sided Dice to see if it gives a Positive or Negative Effect. If an Effect between 1 ~ 23 is chosen, Roll a 5 Sided Dice and multiply the Effect with the number given."
+  }
+ ],
+ "v27.scavEdibleTable": [
+  {
+   "b": "Physical",
+   "q": "1 | HP"
+  },
+  {
+   "b": "Physical",
+   "q": "2 | Mana"
+  },
+  {
+   "b": "Physical",
+   "q": "3 | PP"
+  },
+  {
+   "b": "Physical",
+   "q": "4 | WC"
+  },
+  {
+   "b": "Physical",
+   "q": "5 | Corruption"
+  },
+  {
+   "b": "Physical",
+   "q": "6 | BPD"
+  },
+  {
+   "b": "Physical",
+   "q": "7 | SP"
+  },
+  {
+   "b": "Physical",
+   "q": "8 | BPD Received"
+  },
+  {
+   "b": "Physical",
+   "q": "9 | SP Received"
+  },
+  {
+   "b": "Physical",
+   "q": "11 | Lewd"
+  },
+  {
+   "b": "Physical",
+   "q": "12 | Curse"
+  },
+  {
+   "b": "Physical",
+   "q": "13 | Grapple"
+  },
+  {
+   "b": "Physical",
+   "q": "14 | Violate"
+  },
+  {
+   "b": "Physical",
+   "q": "15 | Evasion"
+  },
+  {
+   "b": "Physical",
+   "q": "16 | Escape"
+  },
+  {
+   "b": "Physical",
+   "q": "17 | Struggle"
+  },
+  {
+   "b": "Physical",
+   "q": "18 | Resistance"
+  },
+  {
+   "b": "Physical",
+   "q": "19 | Sensitivity"
+  },
+  {
+   "b": "Physical",
+   "q": "20 | Barrier"
+  },
+  {
+   "b": "Physical",
+   "q": "21 | Chastity Barrier"
+  },
+  {
+   "b": "Physical",
+   "q": "22 | Shield"
+  },
+  {
+   "b": "Physical",
+   "q": "23 | Damage Negation"
+  },
+  {
+   "b": "Physical",
+   "q": "24 | Pure Incendium"
+  },
+  {
+   "b": "Physical",
+   "q": "25 | Pure Fulgur"
+  },
+  {
+   "b": "Physical",
+   "q": "26 | Pure Glacialis"
+  },
+  {
+   "b": "Physical",
+   "q": "27 | Pure Terra"
+  },
+  {
+   "b": "Physical",
+   "q": "29 | Pure Nympha"
+  },
+  {
+   "b": "Physical",
+   "q": "30 | Sacratus"
+  },
+  {
+   "b": "Physical",
+   "q": "31 | Corrupted Incendium"
+  },
+  {
+   "b": "Physical",
+   "q": "32 | Corrupted Fulgur"
+  },
+  {
+   "b": "Physical",
+   "q": "33 | Corrupted Glacialis"
+  },
+  {
+   "b": "Physical",
+   "q": "34 | Corrupted Terra"
+  },
+  {
+   "b": "Physical",
+   "q": "35 | Corrupted Ventus"
+  },
+  {
+   "b": "Physical",
+   "q": "36 | Corrupted Nympha"
+  },
+  {
+   "b": "Physical",
+   "q": "37 | Malignus"
+  },
+  {
+   "b": "Physical",
+   "q": "38 | Mana Burn"
+  },
+  {
+   "b": "Physical",
+   "q": "39 | Paralyzed"
+  },
+  {
+   "b": "Physical",
+   "q": "40 | Frigid"
+  },
+  {
+   "b": "Physical",
+   "q": "41 | Brittle"
+  },
+  {
+   "b": "Physical",
+   "q": "42 | Lightheaded"
+  },
+  {
+   "b": "Physical",
+   "q": "43 | Wet"
+  },
+  {
+   "b": "Physical",
+   "q": "44 | Dazzled"
+  },
+  {
+   "b": "Physical",
+   "q": "45 | Flushed"
+  },
+  {
+   "b": "Physical",
+   "q": "46 | Ahegao"
+  },
+  {
+   "b": "Physical",
+   "q": "47 | Chilled"
+  },
+  {
+   "b": "Physical",
+   "q": "48 | Petrified"
+  },
+  {
+   "b": "Physical",
+   "q": "49 | Airhead"
+  },
+  {
+   "b": "Physical",
+   "q": "50 | Thirsty"
+  },
+  {
+   "b": "Physical",
+   "q": "51 | Mindbreak"
+  },
+  {
+   "b": "Physical",
+   "q": "52 | Bleed"
+  },
+  {
+   "b": "Physical",
+   "q": "53 | Concussed"
+  },
+  {
+   "b": "Physical",
+   "q": "54 | Broken"
+  },
+  {
+   "b": "Physical",
+   "q": "55 | Severed"
+  },
+  {
+   "b": "Physical",
+   "q": "56 | Knock Down"
+  },
+  {
+   "b": "Physical",
+   "q": "57 | Heartache"
+  },
+  {
+   "b": "Physical",
+   "q": "58 | Stunted"
+  },
+  {
+   "b": "Physical",
+   "q": "59 | Vulnerable"
+  }
+ ],
+ "v27.scavEdibleFx": [
+  {
+   "b": "Physical",
+   "q": "HP Restore or Reduce (Rounded Down) 20% of Max Total HP of Character. Mana Restore or Reduce (Rounded Down) 20% of Max Total Mana of Character. PP Increase or Decrease by 50. WC Increase or Decrease by 6. Corruption Increase or Decrease by 5. Base Physical Damage Increase or Decrease by 4. Spell Damage Increase or Decrease by 4. Physical Damage Received Increase or Decrease by 10. Spell Damage Received Increase or Decrease by 10. Offensive Roll Increase or Decrease One Specific Roll by 4. Reactionary Roll Increase or Decrease One Specific Roll by 4. Elemental Gives or Removes 1 Pure or Corrupted Elemental. Status Effect Removes or Inflicts 1 Specific Status Effect on Character. The behavior of some Status Effects do differ when inflicted due to being Consumed. Frigid Halve (Rounded Down) All Offensive Rolls. Brittle Will affect All Body Parts. Chilled Halve (Rounded Down) All Reactionary Rolls. Petrified Will affect All Body Parts except the Head. Bleed Will affect All Body Parts. Broken Will affect All Arms and Legs. Severed Will affect All Tentacles, Tails, and Tongues."
+  }
+ ],
+ "v27.junk": [
+  {
+   "b": "Physical",
+   "q": "This Item is Unique in the worst way possible. All Junk has 1 OD and is considered a Held Item. Their Effect is Active as long as they are on their person regardless if they are Equipped or not. Roll a 6 Sided Dice to Determine its Category"
+  },
+  {
+   "b": "Physical",
+   "q": "1 | Useless"
+  },
+  {
+   "b": "Physical",
+   "q": "2 | Viscous"
+  },
+  {
+   "b": "Physical",
+   "q": "3 | Horribly Smelly"
+  },
+  {
+   "b": "Physical",
+   "q": "4 | Unnecessarily Big"
+  },
+  {
+   "b": "Physical",
+   "q": "5 | Cursed"
+  },
+  {
+   "b": "Physical",
+   "q": "6 | Jagged"
+  }
+ ],
+ "v27.junkFx": [
+  {
+   "b": "Physical",
+   "q": "This Item is Unique in the worst way possible. All Junk has 1 OD and is considered a Held Item. Their Effect is Active as long as they are on their person regardless if they are Equipped or not. Roll a 6 Sided Dice to Determine its Category"
+  }
+ ],
+ "v27.gemDmg": [
+  {
+   "b": "Body",
+   "q": "They are raw and uncut, brimming with potential. The Higher their PP, the Greater the Bonus to Direct Damage for EPD and SP."
+  },
+  {
+   "b": "Body",
+   "q": "Tier 0 | 0 PP | 0"
+  },
+  {
+   "b": "Body",
+   "q": "Tier 1 | 1 ~ 199 PP | +8"
+  },
+  {
+   "b": "Body",
+   "q": "Tier 2 | 200 ~ 399 PP | +16"
+  },
+  {
+   "b": "Body",
+   "q": "Tier 3 | 400 ~ 599 PP | +24"
+  },
+  {
+   "b": "Body",
+   "q": "Tier 4 | 600 ~ 799 PP | +32"
+  },
+  {
+   "b": "Body",
+   "q": "Tier 5 | 800 ~ +1000 PP | +40"
+  },
+  {
+   "b": "Body",
+   "q": "A fusion of the supernatural and advanced technology, these miraculous machines can only be safely implanted into Wombs. They are overall far more stable, but less powerful. The Higher their PP, the Greater the Bonus to Direct Damage for EPD and SP."
+  },
+  {
+   "b": "Body",
+   "q": "A fusion of the supernatural and advanced technology, these miraculous machines can only be safely implanted into Wombs. They are overall far more stable, but less powerful. The Higher their PP, the Greater the Bonus to Direct Damage for EPD and SP. … Tier 0 | 0 PP | 0"
+  },
+  {
+   "b": "Body",
+   "q": "Tier 1 | 1 ~ 199 PP | +4"
+  },
+  {
+   "b": "Body",
+   "q": "Tier 2 | 200 ~ 399 PP | +8"
+  },
+  {
+   "b": "Body",
+   "q": "Tier 3 | 400 ~ 599 PP | +12"
+  },
+  {
+   "b": "Body",
+   "q": "Tier 4 | 600 ~ 799 PP | +16"
+  },
+  {
+   "b": "Body",
+   "q": "Tier 5 | 800 ~ +1000 PP | +20"
+  }
+ ],
+ "v27.gemCurse": [
+  {
+   "b": "Body",
+   "q": "Special Gemstones make the Host far more receptive to Curses, making it far more difficult to resist their hold by giving them a Resistance Penalty against them. How vulnerable they are depends on the Special Gemstone Form and Pleasure Tier."
+  },
+  {
+   "b": "Body",
+   "q": "Special Gemstones make the Host far more receptive to Curses, making it far more difficult to resist their hold by giving them a Resistance Penalty against them. How vulnerable they are depends on the Special Gemstone Form and Pleasure Tier. … Tier 0 | 0 | 0"
+  },
+  {
+   "b": "Body",
+   "q": "Tier 1 | -10 | -5"
+  },
+  {
+   "b": "Body",
+   "q": "Tier 2 | -20 | -10"
+  },
+  {
+   "b": "Body",
+   "q": "Tier 3 | -30 | -15"
+  },
+  {
+   "b": "Body",
+   "q": "Tier 4 | -40 | -20"
+  },
+  {
+   "b": "Body",
+   "q": "Tier 5 | -50 | -25"
+  }
+ ],
+ "v27.gemLust": [
+  {
+   "b": "Body",
+   "q": "This great power comes at the steep cost of losing oneself to carnal desires. Each time they reach a New Pleasure Tier or they begin Battle, they will need to make a Resistance Roll that is Equal or Greater than the Roll Strength associated with that Tier. Succeeding will allow the Character to proceed as normal."
+  },
+  {
+   "b": "Body",
+   "q": "Failing, however, will make them lose all reason and focus all their attention to fulfilling their unbearable lust. This can manifest in a number of ways. Including, but not limited to:"
+  },
+  {
+   "b": "Body",
+   "q": "- Sexually submitting to another Character."
+  },
+  {
+   "b": "Body",
+   "q": "- Raping both Opponents and Allies without any regards to consequences."
+  },
+  {
+   "b": "Body",
+   "q": "- Wasting their Entire Turn furiously Masturbating."
+  },
+  {
+   "b": "Body",
+   "q": "The Roll Strength they must overcome depends both on Pleasure Tier and whether they have a Main Womb or Balls Characteristic."
+  },
+  {
+   "b": "Body",
+   "q": "Tier 0 | 0 | 0"
+  },
+  {
+   "b": "Body",
+   "q": "Tier 1 | 15 | 30"
+  },
+  {
+   "b": "Body",
+   "q": "Tier 2 | 30 | 60"
+  },
+  {
+   "b": "Body",
+   "q": "Tier 3 | 45 | 90"
+  },
+  {
+   "b": "Body",
+   "q": "Tier 4 | 60 | 120"
+  },
+  {
+   "b": "Body",
+   "q": "Tier 5 | 75 | 150"
+  }
+ ],
+ "v27.gemStats": [
+  {
+   "b": "Body",
+   "q": "Regardless of what Form a Character has Bonded with, each is capable of Storing and Generating Mana. Every Special Gemstone has the the following Stats:"
+  },
+  {
+   "b": "Body",
+   "q": "- Level"
+  },
+  {
+   "b": "Body",
+   "q": "- OD"
+  },
+  {
+   "b": "Body",
+   "q": "- MM"
+  },
+  {
+   "b": "Body",
+   "q": "- MR"
+  },
+  {
+   "b": "Body",
+   "q": "The Special Gemstone has its own Level separate from the Character. Their starting OD, MM, and MR is different between the Two Forms."
+  },
+  {
+   "b": "Body",
+   "q": "Devil’s Blessing | 5 | 100 | 10"
+  },
+  {
+   "b": "Body",
+   "q": "Power Core | 10 | 50 | 5"
+  },
+  {
+   "b": "Body",
+   "q": "EP can be split in any way between the Character and Special Gemstone. They will start at Level 1 and will Level Up every 100 EP."
+  },
+  {
+   "b": "Body",
+   "q": "Every Level Up will grant them the option to choose one of Three Permanent Upgrades. How much is earned depends on the Special Gemstone Form."
+  },
+  {
+   "b": "Body",
+   "q": "OD | +5 Max Durability | +10 Max Durability"
+  },
+  {
+   "b": "Body",
+   "q": "MM | +100 Max Mana Meter | +50 Max Mana Meter"
+  },
+  {
+   "b": "Body",
+   "q": "MR | +10 Mana Every Turn | +5 Mana Every Turn"
+  },
+  {
+   "b": "Body",
+   "q": "These Upgrades can be selected at Any Time. Leveling Up will Restore both OD and MM to full."
+  }
+ ],
+ "v27.gemParts": [
+  {
+   "b": "Body",
+   "q": "They are Bonded to any of the following Body Parts:"
+  },
+  {
+   "b": "Body",
+   "q": "They are Bonded to any of the following Body Parts: … - Head"
+  },
+  {
+   "b": "Body",
+   "q": "- Tongue"
+  },
+  {
+   "b": "Body",
+   "q": "- Shoulders"
+  },
+  {
+   "b": "Body",
+   "q": "- Right Upper Arm"
+  },
+  {
+   "b": "Body",
+   "q": "- Right Lower Arm"
+  },
+  {
+   "b": "Body",
+   "q": "- Left Upper Arm"
+  },
+  {
+   "b": "Body",
+   "q": "- Left Lower Arm"
+  },
+  {
+   "b": "Body",
+   "q": "- Chest"
+  },
+  {
+   "b": "Body",
+   "q": "- Chest … - Breast"
+  },
+  {
+   "b": "Body",
+   "q": "- Stomach"
+  },
+  {
+   "b": "Body",
+   "q": "- Genitalia"
+  },
+  {
+   "b": "Body",
+   "q": "- Genitalia … - Ass"
+  },
+  {
+   "b": "Body",
+   "q": "- Hips"
+  },
+  {
+   "b": "Body",
+   "q": "- Right Upper Leg"
+  },
+  {
+   "b": "Body",
+   "q": "- Right Lower Leg"
+  },
+  {
+   "b": "Body",
+   "q": "- Left Upper Leg"
+  },
+  {
+   "b": "Body",
+   "q": "- Left Lower Leg"
+  }
+ ],
+ "v27.gemAim": [
+  {
+   "b": "Body",
+   "q": "Regardless of which Body Part they are Bonded with, Any Attack Targeting them will suffer a -50 Attack Penalty. They can be Hidden by Any Clothing Covering the Body Part they are Bonded to."
+  }
+ ],
+ "v27.gemCore": [
+  {
+   "b": "Body",
+   "q": "They are Bonded to the Womb of the Character. Only Sexual Damage from Pussy Penetration Stage 5 and 6 can reduce its OD. The Power Core will absorb the Damage meant for the Main Body until its OD has been reduced to Zero. Damage that exceeds its OD will break it, but it will still protect the Character."
+  }
+ ],
+ "v27.gemMana": [
+  {
+   "b": "Body",
+   "q": "Mana can be Stored inside, acting as an extra reserve of Mana for the Character. Mana Stored within does affect their Dice Size for Rolling with Mana Powered and is considered together with the Character’s MM."
+  },
+  {
+   "b": "Body",
+   "q": "Characters can utilize the stored Mana by either drawing from it directly or absorbing it to replenish their own Mana for 0 AP. Characters with Energy Blast or Dedicated Warrior are able to transfer Mana to their Special Gemstone and Cast from them. Transferring Mana to and from their Special Gemstone, however, will Cost 1 AP."
+  },
+  {
+   "b": "Body",
+   "q": "All Mana Loss will drain the Mana from their Special Gemstone first before taking from their own MM."
+  },
+  {
+   "b": "Body",
+   "q": "The MR from a Special Gemstone can be used to either fill the MM of the Gemstone itself or the Character."
+  }
+ ],
+ "v27.gemIncompat": [
+  {
+   "b": "Body",
+   "q": "Incompatible with the following: … - Metallic Frame"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with the following: … - Metallic Frame"
+  },
+  {
+   "b": "Body",
+   "q": "- Refined Automatonic Pacification Equipment (R.A.P.E) … - Miasma Immunity"
+  },
+  {
+   "b": "Body",
+   "q": "- Miasma Immunity"
+  },
+  {
+   "b": "Body",
+   "q": "- Perfect Miasma Control"
+  }
+ ],
+ "v27.gemReq": [
+  {
+   "b": "Body",
+   "q": "Certain individuals are capable of Bonding with a Special Gemstone, empowering them with its abilities. They cannot be Removed or Taken as they have become a part of the Character themselves. The Special Gemstone itself is considered an Unique Item with a Feathery Weight."
+  },
+  {
+   "b": "Body",
+   "q": "Requires a Main Womb Characteristic or Main Balls Characteristic."
+  },
+  {
+   "b": "Body",
+   "q": "Requires a Main Womb Characteristic."
+  }
+ ],
+ "v27.talEnemy": [
+  {
+   "b": "Soul",
+   "q": "The Max Amount of Talismans a Character can have for Each Spell Tier will be raised Every Level."
+  },
+  {
+   "b": "Soul",
+   "q": "Lowly | 25 | 20 | 15 | 10 | 5"
+  },
+  {
+   "b": "Soul",
+   "q": "Monstrous | 50 | 40 | 30 | 20 | 10"
+  },
+  {
+   "b": "Soul",
+   "q": "Devil | 75 | 60 | 45 | 30 | 15"
+  },
+  {
+   "b": "Soul",
+   "q": "Fiend | 100 | 80 | 60 | 40 | 20"
+  },
+  {
+   "b": "Soul",
+   "q": "Lord | 125 | 100 | 75 | 50 | 25"
+  }
+ ],
+ "v27.talTypes": [
+  {
+   "b": "Soul",
+   "q": "Requires only One Talisman."
+  },
+  {
+   "b": "Soul",
+   "q": "Require the use of Two Talismans of the Same Spell Tier."
+  },
+  {
+   "b": "Soul",
+   "q": "Require the use of Four Talismans of the Same Spell Tier."
+  }
+ ],
+ "v27.talDouble": [
+  {
+   "b": "Soul",
+   "q": "Combat Spells can have their Damage Doubled by the Character spending the Mana Cost of Every Talisman being used."
+  }
+ ],
+ "v27.talSustain": [
+  {
+   "b": "Soul",
+   "q": "Will last a Max of 3 Turns before requiring Another Talisman to Maintain the Effects of the Spell. This can be increased by an Additional 3 Turns by Doubling the Amount of Talismans needed for the Spell."
+  },
+  {
+   "b": "Soul",
+   "q": "Turn Duration can also be Doubled by the Character spending the Mana Cost of Every Talisman being used."
+  }
+ ],
+ "v27.talBarrier": [
+  {
+   "b": "Soul",
+   "q": "Barrier Talismans work similar to Mana Barrier and draw from the same stock as Spell Talismans. Each Spell Tier will grant a Barrier Talisman a Set Amount of Strength. Multiple Barrier Talismans can be Combined to block One Offensive Roll."
+  },
+  {
+   "b": "Soul",
+   "q": "Barrier Strength can also be Doubled by the Character spending the Mana Cost of Every Talisman being used."
+  },
+  {
+   "b": "Soul",
+   "q": "Minor | 20"
+  },
+  {
+   "b": "Soul",
+   "q": "Moderate | 40"
+  },
+  {
+   "b": "Soul",
+   "q": "Major | 60"
+  },
+  {
+   "b": "Soul",
+   "q": "Monumental | 80"
+  },
+  {
+   "b": "Soul",
+   "q": "Magnificent | 100"
+  }
+ ],
+ "v27.talShatter": [
+  {
+   "b": "Soul",
+   "q": "A Single Minor Talisman can be used to defend against Any Offensive Roll."
+  },
+  {
+   "b": "Soul",
+   "q": "A Single Minor Talisman can be used to defend against Any Offensive Roll. … Can only be used Once per Turn."
+  }
+ ],
+ "v27.talBurst": [
+  {
+   "b": "Soul",
+   "q": "By focusing and concentrating power into their Barrier Talismans, they can repel and force off Everything Binding or Penetrating them. The Barrier Talismans used must be Equal or Greater than the following Combined."
+  },
+  {
+   "b": "Soul",
+   "q": "(Bound Roll Strength Per Bound Body Part + Equipment Roll Strength) + (Body Parts Violated x 5) = Combined Strength Of All Equipped Barrier Talismans"
+  },
+  {
+   "b": "Soul",
+   "q": "Must have a Limb Unbond to use this Specialization."
+  }
+ ],
+ "v27.ctalMake": [
+  {
+   "b": "Soul",
+   "q": "A Special Chastity Talisman can be Equipped as an Wearable Body Adornment to their Genitalias or Nipples. It functions similarly to a Chastity Barrier. Each Spell Tier will grant a Chastity Talisman a Set Amount of Strength."
+  },
+  {
+   "b": "Soul",
+   "q": "The Creation of a Chastity Talisman can only be achieved during a Successful Short Rest or Long Rest. It requires sacrificing Spell Talismans. The Barrier Strength of a Chastity Talisman is Determined by the Spell Tier of the Talisman and Number used. Each sacrifice will add to the Barrier Strength."
+  },
+  {
+   "b": "Soul",
+   "q": "The Barrier Strength can reach a Max of 200."
+  },
+  {
+   "b": "Soul",
+   "q": "Minor | +2"
+  },
+  {
+   "b": "Soul",
+   "q": "Minor | +2 … Moderate | +4"
+  },
+  {
+   "b": "Soul",
+   "q": "Major | +6"
+  },
+  {
+   "b": "Soul",
+   "q": "Monumental | +8"
+  },
+  {
+   "b": "Soul",
+   "q": "Magnificent | +10"
+  },
+  {
+   "b": "Soul",
+   "q": "A Chastity Talisman can have its Barrier Strength increased after its creation by sacrificing Spell Talismans. This can only be done during a Successful Short Rest or Long Rest."
+  }
+ ],
+ "v27.ctalGuard": [
+  {
+   "b": "Soul",
+   "q": "Only Lewd, Violate, and Grapple Actions have a chance to bypass the Protection provided by a Chastity Talisman. Neither Magic or Damage from anything else, including True Damage, can interfere with it."
+  },
+  {
+   "b": "Soul",
+   "q": "It can inflict True Damage on anybody or anything that attempts to Remove or Destroy it. The Amount of True Damage is Determined by the Barrier Strength."
+  },
+  {
+   "b": "Soul",
+   "q": "1 ~ 20 | 2"
+  },
+  {
+   "b": "Soul",
+   "q": "21 ~ 40 | 4"
+  },
+  {
+   "b": "Soul",
+   "q": "41 ~ 60 | 6"
+  },
+  {
+   "b": "Soul",
+   "q": "61 ~ 80 | 8"
+  },
+  {
+   "b": "Soul",
+   "q": "81 ~ 100 | 10"
+  },
+  {
+   "b": "Soul",
+   "q": "101 ~ 120 | 12"
+  },
+  {
+   "b": "Soul",
+   "q": "121 ~ 140 | 14"
+  },
+  {
+   "b": "Soul",
+   "q": "141 ~ 160 | 16"
+  },
+  {
+   "b": "Soul",
+   "q": "161 ~ 180 | 18"
+  },
+  {
+   "b": "Soul",
+   "q": "181 ~ 200 | 20"
+  }
+ ],
+ "v27.ctalLewd": [
+  {
+   "b": "Soul",
+   "q": "Chastity Talisman cannot repel Lewd Actions. It can, however, greatly reduce the Sensitivity of the Genitalias or Nipples they Cover, giving them a -40 Modifier."
+  }
+ ],
+ "v27.ctalViolate": [
+  {
+   "b": "Soul",
+   "q": "Opponents can attempt to Destroy a Chastity Talisman with a Violate Roll. Any Roll Equal or Greater than the Barrier Strength of the Chastity Talisman will instead inflict 1 True Damage onto it."
+  },
+  {
+   "b": "Soul",
+   "q": "Every time an Opponent Fails their Violate Roll against a Chastity Talisman, the Body Part or Pacification Equipment that made the Violate Roll will be inflicted with True Damage."
+  }
+ ],
+ "v27.ctalGrapple": [
+  {
+   "b": "Soul",
+   "q": "Instead of trying to force their way through, an Opponent can Remove a Chastity Talisman with a Grapple Roll."
+  },
+  {
+   "b": "Soul",
+   "q": "It can be peeled Halfway with Any Roll Equal or Greater than the Barrier Strength of the Chastity Talisman. For Genitalias, this will Expose their Clit or Cock and Remove the -40 Sensitivity Modifier against Lewd."
+  },
+  {
+   "b": "Soul",
+   "q": "Once Halfway, a Second Successful Grapple Roll will Remove it. Failing the Grapple Roll will inflict Double True Damage upon the Body Part used to initiate the Roll."
+  },
+  {
+   "b": "Soul",
+   "q": "Be aware that Removing an Equipped Chastity Talisman will Permanently Destroy it."
+  }
+ ],
+ "v27.ctalDegrade": [
+  {
+   "b": "Soul",
+   "q": "A Chastity Talisman will Degrade with Every Attempt against it from Lewd or Violate Actions regardless if the attempt was Successful. This will Decrease the Barrier Strength of the Chastity Talisman and Reduce its effectiveness."
+  },
+  {
+   "b": "Soul",
+   "q": "How much it Degrades is Determined by the Roll that Challenged it. The Higher the Roll, the Worse it Degrades."
+  },
+  {
+   "b": "Soul",
+   "q": "1 ~ 20 Roll | -4"
+  },
+  {
+   "b": "Soul",
+   "q": "21 ~ 40 Roll | -8"
+  },
+  {
+   "b": "Soul",
+   "q": "41 ~ 60 Roll | -12"
+  },
+  {
+   "b": "Soul",
+   "q": "61 ~ 80 Roll | -16"
+  },
+  {
+   "b": "Soul",
+   "q": "81 ~ 100+ Roll | -20"
+  },
+  {
+   "b": "Soul",
+   "q": "If the Barrier Strength is Reduced to Zero, its Protection will no longer apply and it can be interacted with like normal."
+  }
+ ],
+ "v27.ctalReapply": [
+  {
+   "b": "Soul",
+   "q": "If the Chastity Talisman has been peeled Halfway off, this can be fixed by spending 2 AP to carefully reapply it."
+  }
+ ],
+ "v27.talWho": [
+  {
+   "b": "Soul",
+   "q": "Characters with Energy Blast, Dedicated Warrior, or Mundane can use Talismans to Cast Spells. Spells from Enhanced Items or Power Armor can still be Cast."
+  },
+  {
+   "b": "Soul",
+   "q": "Incompatible with Magic Null and One Spell Pony."
+  }
+ ],
+ "s27.enemyTerritory": [
+  {
+   "b": "Base",
+   "q": "4 | Immediately discovered. | Characters are forced into a Battle."
+  }
+ ],
+ "s27.stealthStart": [
+  {
+   "b": "Physical",
+   "q": "The Character can hide themselves from Opponents at the beginning of Any Battle. While hidden, All Opponents will be forced to Roll with a 10 Sided Dice for All Offensive Rolls and Evasion against them. This lasts until they are hit or they make an Offensive Roll."
+  }
+ ],
+ "s27.apparitionBattle": [
+  {
+   "b": "Soul",
+   "q": "The above will make them both susceptible to and capable of Physical Actions for the Remainder of the Battle. The Fourth Method, Incorporeal, will only make them Physical for the duration the Spell is in effect."
+  }
+ ],
+ "s27.curseRemoval": [
+  {
+   "b": "Curses",
+   "q": "To Remove a Lewd Curse, the Character must make a Resistance Roll during a Succussful Short Rest or Long Rest. The Roll must be Equal or Greater than the Curse Strength. This can be done Once per Curse every time they Rest. Once Removed, All Penalties associated with that Particular Curse will disappear."
+  }
+ ],
+ "s27.enhancedSteal": [
+  {
+   "b": "Items",
+   "q": "Beware; Opponents can use the Extra Trait as well if they manage to steal their Enhanced Item and Equip it."
+  }
+ ],
+ "s27.roperSingular": [
+  {
+   "b": "Body",
+   "q": "Roper Tentacle | Can Target All Limbs with One Grapple Attack."
+  }
+ ],
+ "s27.noseyBael": [
+  {
+   "b": "Body",
+   "q": "Their inhuman Nose gives them heightened smelling, allowing them to notice the unnoticeable. This makes them unaffected by the following:"
+  },
+  {
+   "b": "Body",
+   "q": "Their inhuman Nose gives them heightened smelling, allowing them to notice the unnoticeable. This makes them unaffected by the following: … - Shinobi No Jutsu: Flashbang"
+  },
+  {
+   "b": "Body",
+   "q": "- Shinobi No Jutsu: Flashbang … - Void"
+  },
+  {
+   "b": "Body",
+   "q": "- Void … - False Doll"
+  },
+  {
+   "b": "Body",
+   "q": "- Doppelganger"
+  },
+  {
+   "b": "Body",
+   "q": "- Doppelganger … - Invisible"
+  },
+  {
+   "b": "Body",
+   "q": "- Doppelganger … - Stealth"
+  },
+  {
+   "b": "Body",
+   "q": "- Doppelganger … - Stalker Tentacle"
+  },
+  {
+   "b": "Body",
+   "q": "- Doppelganger … - Flasher"
+  },
+  {
+   "b": "Body",
+   "q": "- Flasher … - Bael: True Invisibility"
+  },
+  {
+   "b": "Body",
+   "q": "- Doppelganger … - Blindfold"
+  }
  ]
 }

@@ -166,10 +166,145 @@ REG("Shield Bearer", {
     }
   }
 });
+// Scavenger's Something Edible: the d60 Roll Table and what each Effect does (the Full Effect Table). Positive is the Effect that
+// helps the eater: HP / Mana restored, PP and Corruption down, Damage Received down, a Status Effect removed (assumed ruling,
+// RULES-FOR-CLARIFICATION.md). 1 ~ 23 are multiplied by the d5; the Elementals (24 ~ 37), the Chastity Barrier Roll and
+// Damage Negation are by hand
+const DUB_FX = [
+  "HP",
+  "Mana",
+  "PP",
+  "WC",
+  "Corruption",
+  "BPD",
+  "SP",
+  "BPD Received",
+  "SP Received",
+  "Attack",
+  "Lewd",
+  "Curse",
+  "Grapple",
+  "Violate",
+  "Evasion",
+  "Escape",
+  "Struggle",
+  "Resistance",
+  "Sensitivity",
+  "Barrier",
+  "Chastity Barrier",
+  "Shield",
+  "Damage Negation",
+  "Pure Incendium",
+  "Pure Fulgur",
+  "Pure Glacialis",
+  "Pure Terra",
+  "Pure Ventus",
+  "Pure Nympha",
+  "Sacratus",
+  "Corrupted Incendium",
+  "Corrupted Fulgur",
+  "Corrupted Glacialis",
+  "Corrupted Terra",
+  "Corrupted Ventus",
+  "Corrupted Nympha",
+  "Malignus",
+  "Mana Burn",
+  "Paralyzed",
+  "Frigid",
+  "Brittle",
+  "Lightheaded",
+  "Wet",
+  "Dazzled",
+  "Flushed",
+  "Ahegao",
+  "Chilled",
+  "Petrified",
+  "Airhead",
+  "Thirsty",
+  "Mindbreak",
+  "Bleed",
+  "Concussed",
+  "Broken",
+  "Severed",
+  "Knock Down",
+  "Heartache",
+  "Stunted",
+  "Vulnerable",
+  "Weakness"
+];
+// the stat or roll and amount of Effects 4 ~ 23 (sign: −1 = lower is positive)
+const DUB_MOD = {
+  4: ["WC", 6],
+  5: ["CORR", 5, -1],
+  6: ["BPD", 4],
+  7: ["SD", 4],
+  8: ["PDR", 10, -1],
+  9: ["SDR", 10, -1],
+  10: ["ATT", 4],
+  11: ["LEW", 4],
+  12: ["CUR", 4],
+  13: ["GRA", 4],
+  14: ["VIO", 4],
+  15: ["EVA", 4],
+  16: ["ESC", 4],
+  17: ["STR", 4],
+  18: ["RES", 4],
+  19: ["SEN", 4],
+  20: ["BAR", 4],
+  22: ["SHD", 4]
+};
+function dubApply(st, D) {
+  const n = DUB_FX[D.e - 1] || "?",
+    m = D.e <= 23 ? D.m || 1 : 1,
+    s = D.pos ? 1 : -1;
+  if (D.e <= 3)
+    return consApply(st, { fx: ["HP", "MM", "PP"][D.e - 1], sign: (D.e === 3 ? -s : s) > 0 ? "+" : "-", x: m }, st);
+  const M = DUB_MOD[D.e];
+  if (M) {
+    const v = s * (M[2] || 1) * M[1] * m;
+    addEffect(st, { name: "Dubious Consumable: " + n, src: "Scavenger", turns: D.d, mods: { [M[0]]: v } });
+    return n + " " + (v > 0 ? "+" : "−") + Math.abs(v) + " for " + D.d + " turns";
+  }
+  if (D.e <= 37 || D.e === 21 || D.e === 23) return n + " (" + (D.pos ? "positive" : "negative") + "): by hand";
+  if (D.pos) return dropStatus(st, [n]).length ? n + " removed" : "no " + n + " to remove";
+  if (immuneTo(st, n)) return "immune to " + n;
+  // Consumed Status Effects behave differently (Frigid / Chilled halve all, Bleed / Brittle all parts …): as Apothecary's
+  const r = apoStatus(st, n);
+  if (r) return r;
+  if (!st.status.some(x => x.name === n)) st.status.push({ name: n, turns: (STATUS[n] || {}).turns ?? null });
+  statusHook(st, n);
+  return n + " inflicted";
+}
+const junkOn = (st, j) => (st.items || []).filter(o => o.junk === j && !o.dropped);
 REG("Something of Note", {
   order: 5,
   orders: { "always.block": 5.03 },
   always: {
+    // Junk: Unnecessarily Big halves WC (rounded down)
+    mods(st) {
+      if (junkOn(st, "Unnecessarily Big").length) return [["WC/", 2, "Junk: Unnecessarily Big"]];
+    },
+    // Horribly Smelly: 2 True Damage to the Head every turn
+    turnStart(st, notes) {
+      const n = junkOn(st, "Horribly Smelly").length,
+        c = computeFor(st);
+      if (!n || !c.parts.some(p => p.n === "Head")) return;
+      st.hp.Head = Math.max(0, c.hpOf("Head") - 2 * n);
+      notes.push("Junk (Horribly Smelly): " + 2 * n + " True Damage to the Head");
+    },
+    // Cursed: All Opponents can use 100 Sided Dice Curse Rolls against them
+    diceAgainst(st, a, key, A, dice) {
+      if (key !== "CUR" || !junkOn(st, "Cursed").length || (A && isAlly(A, st)) || (a[0] || dice) >= 100) return a;
+      return [100, "Junk (Cursed): d100 Curse Rolls against " + tabName(st)];
+    },
+    // Jagged: a guaranteed Bleed on the Body Part it is Equipped to (not if they are Immune)
+    sync(st) {
+      for (const o of junkOn(st, "Jagged")) {
+        if (!o.eq || !o.slot || immuneTo(st, "Bleed") || st.status.some(x => x.name === "Bleed" && x.part === o.slot))
+          continue;
+        st.status.push({ name: "Bleed", turns: (STATUS.Bleed || {}).turns ?? null, part: o.slot, dmg: 2 });
+      }
+    },
     // Something Sturdy: Any Limb Equipped with a Dubious Shield cannot be used to perform Offensive Rolls
     block(st) {
       if (!OFFR.includes(st.roll.type)) return;
@@ -181,39 +316,24 @@ REG("Something of Note", {
   // its owner picks how it is equipped (Held / Wearable / Insertable, sonControls); a worn one shows up as a linked
   // clothing piece (sonSync); Scavenge hands out found things as one
   item: { mode: 1, found: "other" },
-  // Scavenger's Dubious Consumable (o.dubious, scavenge): Stuff your Mouth for 1 AP; the rolled effect lasts its d5 turns, and
-  // then the Consumable is permanently gone. The effect itself is read from the Full Effect Table (by hand); force-feeding an
-  // opponent with a Violate Roll is by hand too
+  // Scavenger's Dubious Consumable (o.dubious, scavenge): Stuff your Mouth for 1 AP; the rolled effect (dubApply) lasts its d5
+  // turns, and then the Consumable is permanently gone. Force-feeding an opponent with a Violate Roll is by hand
   use: {
     avail: o => !!o.dubious,
     cost: { AP: 1 },
     consume: true,
     run(st, o) {
       const D = o.dubious;
-      addEffect(st, {
-        name: "Dubious Consumable",
-        src: "Scavenger",
-        turns: D.d,
-        mods: {},
-        note:
-          "Effect " +
-          D.e +
-          (D.e <= 23 ? " ×" + D.m : "") +
-          " (" +
-          (D.pos ? "positive" : "negative") +
-          ") from the Full Effect Table, " +
-          D.d +
-          " turns"
-      });
       return (
         "eaten: effect " +
         D.e +
+        " (" +
+        (DUB_FX[D.e - 1] || "?") +
         (D.e <= 23 ? " ×" + D.m : "") +
         ", " +
         (D.pos ? "positive" : "negative") +
-        ", for " +
-        D.d +
-        " turns"
+        "): " +
+        dubApply(st, D)
       );
     }
   }

@@ -837,6 +837,8 @@ function itemProps(e, o) {
     ins = m === "Insertable";
   }
   const wear = !held && !ins;
+  if (o && o.wSet && WEIGHTS[o.wSet] != null) w = WEIGHTS[o.wSet]; // a rolled Weight (Scavenger)
+  if (o && o.odMax != null && o.wSet) od = o.odMax; // and its rolled OD
   w = modWeight(o, w, false);
   od = modOD(o, od);
   if (o && o.shiftOD != null) od = o.shiftOD; // Item Shift: always the OD of its Original Form

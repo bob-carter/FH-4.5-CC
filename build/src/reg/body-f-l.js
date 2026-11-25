@@ -59,12 +59,16 @@ REG("G-Spot Expert", {
 });
 REG("Gemstone Host", {
   order: 20,
-  // a Devil's Blessing can be Attacked directly (−50); the hit lowers the gem's OD (an Incendium imbue doubles it, as for Items)
+  // a Devil's Blessing can be Attacked directly (−50) unless clothing covers its Body Part; the hit lowers the gem's OD (an Incendium imbue doubles it, as for Items)
   itemTargets(st, o) {
     const e = BYKEY[o.key];
     if (gemForm(o, e) !== "Devil’s Blessing") return;
     const A = advOf(o, e),
       S = gemStats(o, e);
+    // Hidden by Any Clothing Covering the Body Part they are Bonded to: then it can't be aimed at
+    const cp = (GEM_PARTS.find(p => p[0] === (A.part || "Chest")) || [])[1],
+      cov = ((computeFor(st).cov || {}).parts || {})[cp];
+    if (cov && cov.covered) return;
     return [
       {
         id: "gem:" + o.id,

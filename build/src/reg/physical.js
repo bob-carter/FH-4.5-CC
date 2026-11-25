@@ -2332,6 +2332,8 @@ const SCAV_Q = [
   "Cat O' Nine Tails Flogger",
   "Leather Bullwhip"
 ];
+// Junk (d6): the Category; its Effect is Active while it is on their person (Something of Note's always hooks, reg/item.js)
+const SCAV_JUNK = ["Useless", "Viscous", "Horribly Smelly", "Unnecessarily Big", "Cursed", "Jagged"];
 // the sheet's Item for a table row: the exact name, else the name before ":" (variants such as "Mouth Onahole: Super Suckage"),
 // hyphens ignored ("Double Sided Dildo")
 function scavItemName(row) {
@@ -2591,7 +2593,15 @@ REG("Stealth", {
     // Dedicated Warrior (~Deception~): Can Reactivate Stealth for 1 AP as long as they are not Near any Opponents
     dwAgain: () => !nearOf(ST).some(t => !isAlly(t, ST)),
     cost: () => ((ST.cur.abilUsed || {})["Stealth"] != null && regRule(ST, "dwUpgrades") ? { AP: 1 } : {}),
-    ok: () => (fxFlag(ST, "glow") ? "Glow: can't hide" : fxFlag(ST, "gleamed") ? "Gleam: can't hide" : ""),
+    // hide at the beginning of Any Battle (its first turn; assumed ruling, RULES-FOR-CLARIFICATION.md)
+    ok: () =>
+      fxFlag(ST, "glow")
+        ? "Glow: can't hide"
+        : fxFlag(ST, "gleamed")
+          ? "Gleam: can't hide"
+          : inBattle() && (ST.cur.turn | 0) > 1 && (ST.cur.abilUsed || {})["Stealth"] == null
+            ? "Only at the beginning of a Battle (its first turn)"
+            : "",
     use: () => {
       addEffect(ST, {
         name: "Stealth",

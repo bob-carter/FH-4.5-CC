@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.109.0",
+  "version": "0.7.110.0",
   "changelog": [
+    {
+      "v": "0.7.110.0",
+      "date": "2026-11-25",
+      "notes": [
+        "Claim check v27 (owner batch 1: Scavenger, Gemstone Host, Talisman User; 240 claims): Scavenger finds get their rolled Weight and OD; a Dubious Consumable applies its Full Effect Table Effect; Junk rolls its Category (1 OD, Held) and Unnecessarily Big, Horribly Smelly, Cursed and Jagged work; a Devil's Blessing covered by clothing can't be aimed at",
+        "Claim check v27 sample: 4 of 10 failed, all fixed: a rest roll of 4 forces a Battle; Stealth only at the beginning of a Battle; Apparition's Made Physical ends with the Battle; a Lewd Curse can be Removed with a Resistance Roll during a Successful Rest (once per Curse per Rest)"
+      ]
+    },
     {
       "v": "0.7.109.0",
       "date": "2026-11-25",

@@ -1,0 +1,13 @@
+[["Soul",2490,"Talisman User: Talismans are a stock per Tier, not items Equipped to a Limb; combining them on one Limb to change the Spell Type for 1 AP isn't modelled (the Spell Type is picked on the roll) (claim check v27)"],
+["Soul",2510,"Talisman User: casting up to Four different Spells at Once isn't built; each cast is its own roll (claim check v27)"],
+["Soul",2540,"Talisman User: the Barrier Talismans use only Shatter Resistant and Barrier Burst of Mana Barrier's Specializations; the limit of Two Specializations per Turn isn't kept (claim check v27)"],
+["Soul",2550,"Talisman User: Elemental Absorption with a Minor Barrier Talisman (imbued, blocks that Elemental, Mana refund) isn't built; the Mana Barrier's own version doesn't fire for Barrier Talismans (claim check v27)"],
+["Soul",2572,"Talisman User: Energy Efficient Barrier (a Barrier Talisman used twice in a turn) isn't built for Barrier Talismans (claim check v27)"],
+["Soul",2576,"Talisman User: Barrier Refund (Mana equal to the Talisman's Barrier Strength) isn't built for Barrier Talismans (claim check v27)"],
+["Soul",2580,"Talisman User: Bounce with Barrier Talismans (Combat Spells reflected; Non-Damaging ones with a Moderate Talisman) isn't built (claim check v27)"],
+["Soul",2582,"Talisman User: a Bounced Combat Spell avoided with a Reactionary Roll against the Talisman Strength isn't built (claim check v27)"],
+["Soul",2586,"Talisman User: Barrier Guardian with a Barrier Talisman (protecting an Ally) isn't built; only the Mana Barrier version is (claim check v27)"],
+["Soul",2590,"Talisman User: Heart Protection with a Barrier Talisman after a Failed Resistance Roll isn't built (Barrier Rolls are disabled for Talisman Users; the Mana Barrier version adds a Barrier Roll) (claim check v27)"],
+["Soul",2592,"Talisman User: Heart Protection with a Barrier Talisman isn't built, so neither is its Impregnation exception (claim check v27)"],
+["Soul",2626,"Talisman User: the Chastity Talisman's effects come from the Talisman User record, so a character without Talisman User can't wear one (claim check v27)"],
+["Physical",1440,"Scavenger, Something Edible: Effects 1 ~ 20, 22 and the Status Effects (38 ~ 60) are applied (dubApply); the Elementals (24 ~ 37), the Chastity Barrier Roll (21) and Damage Negation (23) are by hand (claim check v27)"]]
