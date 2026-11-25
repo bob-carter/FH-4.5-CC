@@ -1591,20 +1591,23 @@ function compute(st) {
     );
   }
   // zero HP consequences (Multi-Headed: its −10 per Head replaces the −20, the main Head included; user ruling 2026-11-24)
-  if (!regRule(st, "multiHeaded") && parts.find(p => p.n === "Head") && hpOf("Head") <= 0)
+  // Phantom Pain: the targeted body part has the Same Penalties as at Zero HP
+  const phantomP = new Set((st.temps || []).filter(x => x.flags && x.flags.phantom).map(x => x.flags.phantom));
+  const hp0 = n => hpOf(n) <= 0 || phantomP.has(n);
+  if (!regRule(st, "multiHeaded") && parts.find(p => p.n === "Head") && hp0("Head"))
     ["ATT", "GRA", "LEW", "CUR", "VIO", "EVA", "ESC", "STR", "RES"].forEach(r => add(r, -20, "Head at 0 HP"));
-  const legs0 = legs.filter(p => hpOf(p.n) <= 0).length;
+  const legs0 = legs.filter(p => hp0(p.n)).length;
   if (legs0) {
     if (regRule(st, "multiLegged")) add("EVA", -10 * legs0, "Legs at 0 HP");
     else add("EVA/", 2, "Leg at 0 HP (Evasion halved)");
   }
   // Snake Body at 0 HP: Evasion is Halved (for the Snake Body and the Main Body)
-  if (!legs0 && parts.find(p => p.n === "Snake Body") && hpOf("Snake Body") <= 0)
+  if (!legs0 && parts.find(p => p.n === "Snake Body") && hp0("Snake Body"))
     add("EVA/", 2, "Snake Body at 0 HP (Evasion halved)");
   // Multi-Armed / Multi-Headed penalties
   if (regRule(st, "multiArmed") && armsBound) add("EVA", -10 * armsBound, "Multi-Armed: bound arms");
   if (regRule(st, "multiHeaded")) {
-    const h0 = parts.filter(p => /Head/.test(p.n) && hpOf(p.n) <= 0).length;
+    const h0 = parts.filter(p => /Head/.test(p.n) && hp0(p.n)).length;
     if (h0)
       ["ATT", "GRA", "LEW", "CUR", "VIO", "EVA", "ESC", "STR", "RES"].forEach(r => add(r, -10 * h0, "Heads at 0 HP"));
   }

@@ -1,1 +1,1 @@
-{"total":2441,"match":2439,"bad":[{"id":"Item:Pressure Tank|H","step":"setup","i":0,"what":["state"],"err":"","was":""},{"id":"Item:Pressure Tank|E","step":"setup","i":0,"what":["state"],"err":"","was":""}],"fresh":[],"gone":[]}
+{"total":2441,"match":2439,"bad":[{"id":"Magic:Phantom Pain|H","step":"three turns","i":15,"what":["log"],"err":"","was":""},{"id":"Magic:Phantom Pain|E","step":"three turns","i":15,"what":["log"],"err":"","was":""}],"fresh":[],"gone":[]}

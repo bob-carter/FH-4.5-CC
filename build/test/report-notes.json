@@ -1441,11 +1441,6 @@
    "What the laid Eggs become."
   ],
   [
-   "Phantom Pain",
-   "The Spell, and the once-per-turn Resistance retry against its strength (+5 after each failure).",
-   "The body part's 0-HP penalties (it only notes them)."
-  ],
-  [
    "Quick Shot",
    "Forced Direct uses the next row of chance and Mana.",
    "The Willing Ejaculation table (one row better than the base table)."
@@ -1711,11 +1706,6 @@
    "Doubling the Semen Mana Loss, the Impregnation Roll Bonus and the listed Balls Secondaries."
   ],
   [
-   "Lucky",
-   "Rolls in the top 20–95 % of the dice (by Spell Tier) succeed automatically, guaranteeing their Status Effect; Jinx neutralizes it.",
-   "The top 20 % / bottom 20 % cancel."
-  ],
-  [
    "Gravity Well",
    "Its targets can't change their Position.",
    "Drawing everyone and the Dropped Items to the Spell's Position."
@@ -1819,6 +1809,16 @@
    "Polarity Charge",
    "Charges (one Positive, one Negative), opposite ones Attracting (Stuck: Evasion disabled, no moving), same ones Repelling, dispelled by a Successful Attack or the same Charge.",
    "An Airborne Character Attracted to a Grounded one being forcibly Grounded while stuck to them."
+  ],
+  [
+   "Event Horizon",
+   "Raising Gravity Well's Spell Tier; Lead Weight (1 AP per turn or Immovable) and Clawed Feet (+1 AP) resisting the pull.",
+   "Spells, Thrown Items and Ranged Attacks made Near the Gravity Well only being able to Target the one who made them."
+  ],
+  [
+   "Anima",
+   "Paying with Max HP; Anima imbues on Attacks and Spells.",
+   "Imbued Mana Barriers always succeeding, Invulnerable Shields costing 5 Max HP per Attack, and their Special Status Effect on a Top 20% roll."
   ],
   [
    "Right To Bear Legs",

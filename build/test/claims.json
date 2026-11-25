@@ -37465,10 +37465,6 @@
    "s": "built",
    "where": "entry Lucky (its data / registry record)"
   },
-  "Magic|Lucky|It is still possible for a Character to overcome an Opponent under the influence of Lucky if they ma": {
-   "s": "gap",
-   "why": "Lucky: main effect missing for these: only the automatic success is built; the guaranteed Status Effect on a Lucky success and the top 20 % / bottom 20 % cancel are left to the player (claim check v4, 2026-11-24)"
-  },
   "Magic|Lucky|The Effects of Lucky can be neutralized with Jinx. If Multiple Characters under the influence of Luc": {
    "s": "built",
    "where": "entry Lucky (its data / registry record)"
@@ -37870,8 +37866,8 @@
    "where": "row check (rows.js): fixed"
   },
   "Magic|Event Horizon|Nothing can leave. All Spells, Thrown Items, and Ranged Attacks attempted while Near Gravity Well ar": {
-   "s": "built",
-   "where": "entry Event Horizon (its data / registry record)"
+   "s": "gap",
+   "why": "Event Horizon: Spells, Thrown Items and Ranged Attacks made Near the Gravity Well only being able to Target their user is only a note (the partial table)"
   },
   "Magic|Event Horizon|Due to the increased pull, Characters with Lead Weight or Clawed Feet will require the following Add": {
    "s": "built",
@@ -38432,10 +38428,6 @@
   "Magic|Phantom Pain|Trick the mind of an Opponent into believing that something has gone horribly wrong with their body.": {
    "s": "built",
    "where": "entry Phantom Pain (its data / registry record)"
-  },
-  "Magic|Phantom Pain|If the Caster is Successful, the Targeted Body Part will gain the Same Penalties as if it had been r": {
-   "s": "gap",
-   "why": "Phantom Pain: the body part's 0-HP penalties are only noted (the partial table)"
   },
   "Magic|Phantom Pain|Opponents afflicted with Phantom Pain can make a Resistance Roll Once per Turn against the Original ": {
    "s": "built",
@@ -40350,12 +40342,12 @@
    "where": "entry Anima (its data / registry record)"
   },
   "Magic|Imbued Barriers & Shields|Anima Mana Barriers will Always Succeed regardless of Roll. Anima Shields are Invulnerable. They Cos": {
-   "s": "built",
-   "where": "entry Anima (its data / registry record)"
+   "s": "gap",
+   "why": "Anima: Imbued Mana Barriers always succeeding, Invulnerable Shields at 5 Max HP per Attack, and their Special Status Effect on a Top 20% roll aren't built (the partial table)"
   },
   "Magic|Imbued Barriers & Shields|Can inflict Any One Special Status Effect of Choice on Opponents if they Roll within the Top Twenty ": {
-   "s": "built",
-   "where": "entry Anima (its data / registry record)"
+   "s": "gap",
+   "why": "Anima: Imbued Mana Barriers always succeeding, Invulnerable Shields at 5 Max HP per Attack, and their Special Status Effect on a Top 20% roll aren't built (the partial table)"
   },
   "Magic|Soul Rend|Active | Attack Roll | Immediate Spell | Single-Target / AOE / Omni | Tier: Major | Can only be Cast": {
    "s": "built",

@@ -23789,5 +23789,17 @@
    "b": "Base",
    "q": "Snake Body: Serpentine Creature Opponent Offensive Roll Penalty N/A Zero HP Consequence Evasion is Halved for the Snake Body and Main Body (Rounded Down)."
   }
+ ],
+ "b23.lucky": [
+  {
+   "b": "Magic",
+   "q": "It is still possible for a Character to overcome an Opponent under the influence of Lucky if they manage to Roll within the Top 20% of their Dice Size and their Lucky Target Rolls within the Bottom 20%. This will Cancel Lucky and inflict the Opponent with one of their own Status Effects."
+  }
+ ],
+ "b23.phantom": [
+  {
+   "b": "Magic",
+   "q": "If the Caster is Successful, the Targeted Body Part will gain the Same Penalties as if it had been reduced to Zero HP. Only the Main Body cannot be Targeted."
+  }
  ]
 }

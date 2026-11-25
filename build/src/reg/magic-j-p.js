@@ -235,6 +235,7 @@ REG("Love Bomb", {
 });
 REG("Lucky", {
   order: 5,
+  orders: { "always.defendResult": 5.04 },
   // a Successful Roll caused by Lucky guarantees the Physical or Elemental Status Effect it carries (statusSure; the
   // target's immunities still apply)
   always: {
@@ -243,6 +244,27 @@ REG("Lucky", {
     },
     afterRoll(st) {
       delete st.cur.luckyHit;
+    },
+    // overcoming Lucky: a Roll in the Top 20% of its dice against the Lucky character's Roll in their Bottom 20% cancels Lucky
+    // (and wins that contest); the Status Effect it inflicts on them is picked by hand
+    defendResult(st, win, p, k, lc) {
+      if (!p || !lc) return;
+      const A = tabOf(p.fromId),
+        lA = A && fxFlag(A, "lucky"),
+        lD = fxFlag(st, "lucky");
+      if (lA && lc.top && p.bot) {
+        fxEnd(A, lA, "overcome");
+        log("Lucky", tabName(st) + " overcomes " + tabName(A) + "'s Lucky (Top 20% vs Bottom 20%): Lucky cancelled");
+        return true;
+      }
+      if (lD && p.top && lc.bot) {
+        fxEnd(st, lD, "overcome");
+        log(
+          "Lucky",
+          tabName(A || st) + " overcomes " + tabName(st) + "'s Lucky (Top 20% vs Bottom 20%): Lucky cancelled"
+        );
+        return false;
+      }
     }
   },
   spellFx: t => ({

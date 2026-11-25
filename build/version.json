@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.105.0",
+  "version": "0.7.106.0",
   "changelog": [
+    {
+      "v": "0.7.106.0",
+      "date": "2026-11-25",
+      "notes": [
+        "Partial table build-out (claim check v23): overcoming Lucky (a Top 20% roll against the Lucky character's Bottom 20% cancels it and wins the contest); Phantom Pain gives the targeted part its Zero HP penalties",
+        "Claim check v23 sample: Event Horizon's targeting and Anima's Barriers and Shields recorded as gaps"
+      ]
+    },
     {
       "v": "0.7.105.0",
       "date": "2026-11-25",

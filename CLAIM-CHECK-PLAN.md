@@ -406,7 +406,7 @@ Run in the same session as version 13, after the user's 6-hour run instruction (
 ## The queue is empty: build out the partial table (from v0.7.101.0)
 
 Version 17 tested the last queued entries. From here (user 2026-11-24, "After every entry is checked"), each version builds out rows of the partial table (`report-notes.json` `partial`, 88 rows after v17). For each row: build the missing piece, add a check quoting its gap claims (`quote-gen.js`; each gap claim turns into checked), and remove the row and its gap entries. Pick small rows first and keep one bump, one full check and one commit per version. Each version still draws a 10-claim sample (seeds 18831, 19941, …) as the failure-rate measure.
-- Done in versions 18–21: Suction Cups, Come Get Some, Hardening Glue, Titanium Carbon Fiber Net, Cufflink, Mirror, Cross, Sensational Dancer, Ass Onahole, Pussy Onahole (and Gloves' Fingerless). Version 22 did Composure and Pressure Tank and trimmed Codependency. Next (v23, v0.7.106.0, seed 24381): rows with one small missing piece, such as Lucky (the top / bottom 20% cancel), Gloves (Latex), Mouth Onahole (Lubricated), Povidone-Iodine Wipe, Phantom Pain.
+- Done in versions 18–21: Suction Cups, Come Get Some, Hardening Glue, Titanium Carbon Fiber Net, Cufflink, Mirror, Cross, Sensational Dancer, Ass Onahole, Pussy Onahole (and Gloves' Fingerless). Version 22 did Composure and Pressure Tank and trimmed Codependency. Version 23 did Lucky and Phantom Pain. Next (v24, v0.7.107.0, seed 25491): rows with one small missing piece, such as Gloves (Latex), Mouth Onahole (Lubricated), Event Horizon (targeting only themselves), Polarity Charge (grounding), Profane (one at creation).
 - First candidates (v18): **Suction Cups** (its "A Grapple detaching them" looks built already: `itemHit`), **Come Get Some** (ignoring the taunt for 1 AP), **Composure**, **Lucky** (the top / bottom 20% cancel), **Gloves** (Fingerless, Latex), **Pressure Tank** (its own MJ store; its "Weight: Varies" too).
 
 ## Version 18 (v0.7.101.0): partial table build-out 1
@@ -485,7 +485,18 @@ Version 17 tested the last queued entries. From here (user 2026-11-24, "After ev
 - **Ruling questions:** none.
 - **Full check:** interactions 26 / 26, tables identical, rules 1260 / 1260, files 71 / 71. Goldens 2439 / 2441: the two Pressure Tank scenarios (it now weighs its Size). Both re-recorded in one job.
 
-### How versions 2 to 22 were run (do the same)
+## Version 23 (v0.7.106.0): partial table build-out 6
+
+- **Rows built and removed (2):** checks `b23.*`, map `tools/quote-map-v23.json`.
+  - **Lucky:** overcoming it: a Roll in the Top 20% against the Lucky character's Roll in their Bottom 20% cancels Lucky and wins that contest, either side (an `always.defendResult` on its record, reading the payload's and `R.lastC`'s `top` / `bot`). The Status Effect it inflicts is by hand (ruling question).
+  - **Phantom Pain:** the targeted part now takes its Zero HP penalties (the Head's −20s, a Leg's halved Evasion, the Snake Body's, Multi-Headed's): compute's Zero HP Consequences read `hp0`, which counts a part under `flags.phantom`.
+- **Partial table: two rows added** (81 → 83): **Event Horizon** (Spells, Thrown Items and Ranged Attacks only targeting their user) and **Anima** (its Imbued Barriers and Shields).
+- **Sample:** seed 24381, 10 claims, 2 failed, both recorded as gaps (the rows above).
+  - Passed: the Sensitivity dice growing between rolls, Exotic's Quarter ID, R.A.P.E's battery (MR 0), Multi-Breasted's ×3 with Supercharged: Nipples, Draconic Spirit's Sharp Fangs (`fangHold`), Shinobi No Jutsu's −20 Attack and Grapple, Gremlin's Mech Suit, Animalistic's Forced Activation at 100–299 PP.
+- **Ruling question (Open):** Lucky's "inflict the Opponent with one of their own Status Effects": whose and which? Assumed: picked by hand.
+- **Full check:** interactions 26 / 26, tables identical, rules 1262 / 1262, files 71 / 71. Goldens 2439 / 2441: the two Phantom Pain scenarios (the Head now carries its −20, so the shake-off Resistance is 17, not 37). Both re-recorded in one job.
+
+### How versions 2 to 23 were run (do the same)
 1. **Dump the claims and code.** For the 40 names, write each entry's claims (`require("./claims.js").check().all`, filtered by `sec`) and its `REG(...)` block to a scratch file, and read them against `build/raw/gdoc/rulebook.txt`.
 2. **One test per entry,** in a block `// ---- claim check v3` in `build/test/rules.js`, ids `cc3.<name>`. Insert it before `// ---- Base Mechanics batch 2`. Use the helpers from the cc2 block (`pair`, `cast`, `it2`, `IT`, `wpn`, `h.give`, `h.roll`, `h.accept`, `h.go`, `compute(A).rolls.X.add`, `compute(A).dice`).
 3. **Every new check needs a rulebook quote** in `build/test/rule-sources.json` (`{b, q}`, where b is Base, Body, Soul, Physical, Magic, Items or Curses; quotes support " … "). Otherwise the build stops ("checks without a source"). Version 2 generated the quotes from each entry's claim text and validated them with `require("./rule-sources.js").find(b, q)`. Add the quotes as new keys before the file's closing brace; don't re-stringify the whole file.
