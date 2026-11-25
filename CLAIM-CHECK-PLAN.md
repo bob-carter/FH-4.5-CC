@@ -406,7 +406,7 @@ Run in the same session as version 13, after the user's 6-hour run instruction (
 ## The queue is empty: build out the partial table (from v0.7.101.0)
 
 Version 17 tested the last queued entries. From here (user 2026-11-24, "After every entry is checked"), each version builds out rows of the partial table (`report-notes.json` `partial`, 88 rows after v17). For each row: build the missing piece, add a check quoting its gap claims (`quote-gen.js`; each gap claim turns into checked), and remove the row and its gap entries. Pick small rows first and keep one bump, one full check and one commit per version. Each version still draws a 10-claim sample (seeds 18831, 19941, …) as the failure-rate measure.
-- Done in versions 18–21: Suction Cups, Come Get Some, Hardening Glue, Titanium Carbon Fiber Net, Cufflink, Mirror, Cross, Sensational Dancer, Ass Onahole, Pussy Onahole (and Gloves' Fingerless). Next (v22, v0.7.105.0, seed 23271): rows with one small missing piece, such as Mouth Onahole (Lubricated), Gloves (Latex), Pressure Tank, Composure, Lucky, Codependency.
+- Done in versions 18–21: Suction Cups, Come Get Some, Hardening Glue, Titanium Carbon Fiber Net, Cufflink, Mirror, Cross, Sensational Dancer, Ass Onahole, Pussy Onahole (and Gloves' Fingerless). Version 22 did Composure and Pressure Tank and trimmed Codependency. Next (v23, v0.7.106.0, seed 24381): rows with one small missing piece, such as Lucky (the top / bottom 20% cancel), Gloves (Latex), Mouth Onahole (Lubricated), Povidone-Iodine Wipe, Phantom Pain.
 - First candidates (v18): **Suction Cups** (its "A Grapple detaching them" looks built already: `itemHit`), **Come Get Some** (ignoring the taunt for 1 AP), **Composure**, **Lucky** (the top / bottom 20% cancel), **Gloves** (Fingerless, Latex), **Pressure Tank** (its own MJ store; its "Weight: Varies" too).
 
 ## Version 18 (v0.7.101.0): partial table build-out 1
@@ -470,7 +470,22 @@ Version 17 tested the last queued entries. From here (user 2026-11-24, "After ev
 - **Ruling questions:** none.
 - **Full check:** interactions 26 / 26, tables identical, rules 1255 / 1255, files 71 / 71. Goldens 2439 / 2441: the two Ass Onahole scenarios (the default Extra Thick model now places it with Item HP 30). Both re-recorded in one job.
 
-### How versions 2 to 21 were run (do the same)
+## Version 22 (v0.7.105.0): partial table build-out 5
+
+- **Rows built and removed (2), one trimmed:** checks `b22.*` (inserted before `// ---- claim check v20 sample`: v21 had no sample block), map `tools/quote-map-v22.json`.
+  - **Composure:** at Negative PP a Sensitivity Roll gives the 1 Result (`sensRollRaw`). Negative PP counts as 0 PP (Godly's two checks now read `pp <= 0`). Without Composure (Disabled, or gone), Negative PP turns Positive (an `always.sync` on its record).
+  - **Pressure Tank:** its own store, the automatic Off when full and the Milk lost at OD 0 were already built; checked. It now also weighs its Size (`item.byWeight`, as the Milk Rifle).
+  - **Codependency (trimmed):** Seductive Whisper gives them Two Sensitivity Rolls (two prompts). Come Get Some (affected when an Ally is Targeted) and Help Me are still missing.
+- **Partial table: one row added** (84 → 83): **Polarity Charge** (an Airborne Character stuck to a Grounded one isn't Grounded).
+- **Sample:** seed 23271, 10 claims, 3 failed:
+  - Malice Infused's "Incompatible With Miracle Infused and Sanctified": fixed (`excl`, as Profane; `s22.maliceExcl`).
+  - The Snake Body's Zero HP Consequence (Evasion Halved): fixed, next to the Legs' (`s22.snake0`).
+  - Polarity Charge grounding an Airborne Character: recorded as a gap (new row).
+  - Passed: Divide & Conquer's Duplicates, Gemstone Host draining the gem first, Style Is Substance's player rolls, Power Bomb, Erotic Casting, Hold Back The Moan, Lesser Key's row.
+- **Ruling questions:** none.
+- **Full check:** interactions 26 / 26, tables identical, rules 1260 / 1260, files 71 / 71. Goldens 2439 / 2441: the two Pressure Tank scenarios (it now weighs its Size). Both re-recorded in one job.
+
+### How versions 2 to 22 were run (do the same)
 1. **Dump the claims and code.** For the 40 names, write each entry's claims (`require("./claims.js").check().all`, filtered by `sec`) and its `REG(...)` block to a scratch file, and read them against `build/raw/gdoc/rulebook.txt`.
 2. **One test per entry,** in a block `// ---- claim check v3` in `build/test/rules.js`, ids `cc3.<name>`. Insert it before `// ---- Base Mechanics batch 2`. Use the helpers from the cc2 block (`pair`, `cast`, `it2`, `IT`, `wpn`, `h.give`, `h.roll`, `h.accept`, `h.go`, `compute(A).rolls.X.add`, `compute(A).dice`).
 3. **Every new check needs a rulebook quote** in `build/test/rule-sources.json` (`{b, q}`, where b is Base, Body, Soul, Physical, Magic, Items or Curses; quotes support " … "). Otherwise the build stops ("checks without a source"). Version 2 generated the quotes from each entry's claim text and validated them with `require("./rule-sources.js").find(b, q)`. Add the quotes as new keys before the file's closing brace; don't re-stringify the whole file.

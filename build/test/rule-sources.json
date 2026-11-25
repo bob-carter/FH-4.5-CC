@@ -23747,5 +23747,47 @@
    "b": "Items",
    "q": "Soft | Mana Loss is Doubled in exchange for 0 Sensitivity Damage."
   }
+ ],
+ "b22.composure": [
+  {
+   "b": "Curses",
+   "q": "Huh? Did you do anything? Sorry, I didn’t notice. Their PP has the potential to drop Below Zero and into the Negatives. Sensitivity Roll will no longer be made when at Negative PP. Anything that can potentially trigger a Sensitivity Roll will instead automatically give the 1 Result."
+  },
+  {
+   "b": "Curses",
+   "q": "The Max Negative PP they can gain is -1000. If Composure is Disabled, their Negative PP will be immediately converted into Positive PP."
+  },
+  {
+   "b": "Curses",
+   "q": "Negative PP can trigger anything that requires 0 PP."
+  }
+ ],
+ "b22.tank": [
+  {
+   "b": "Items",
+   "q": "Pressure Tanks come in a variety of Sizes. The Heavier the Tank, the Higher the Amount of Milk can be stored for use. Once the Tank is Full, S.P.L.U.R will Automatically Toggle Off."
+  },
+  {
+   "b": "Items",
+   "q": "All Milk stored in a Tank will be Permanently Lost if its OD is Reduced to Zero."
+  }
+ ],
+ "b22.codepWhisper": [
+  {
+   "b": "Body",
+   "q": "Seductive Whisper | Two Sensitivity Rolls."
+  }
+ ],
+ "s22.maliceExcl": [
+  {
+   "b": "Items",
+   "q": "Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item. Incompatible With Miracle Infused and Sanctified."
+  }
+ ],
+ "s22.snake0": [
+  {
+   "b": "Base",
+   "q": "Snake Body: Serpentine Creature Opponent Offensive Roll Penalty N/A Zero HP Consequence Evasion is Halved for the Snake Body and Main Body (Rounded Down)."
+  }
  ]
 }

@@ -541,8 +541,16 @@ REG("Compensation", {
   }
 });
 REG("Composure", {
+  order: 10,
+  orders: { "always.sync": 10.3 },
   boostRules: { negativePPDouble: 1 },
-  rules: { negativePP: 1 }
+  rules: { negativePP: 1 },
+  // If Composure is Disabled (or gone), their Negative PP is immediately converted into Positive PP
+  always: {
+    sync(st) {
+      if ((st.cur.pp | 0) < 0 && !regRule(st, "negativePP")) st.cur.pp = -st.cur.pp;
+    }
+  }
 });
 REG("Curse Sight", {
   rules: { seesCursed: 1 },
@@ -1050,7 +1058,7 @@ REG("Godly", {
   orders: { trueImmune: 5.01 },
   rules: { directImmuneZeroPP: 1 },
   trueImmune(st) {
-    if (st.cur.pp === 0 && boosted(st, "Godly")) return " · Godly: immune to True Damage";
+    if (st.cur.pp <= 0 && boosted(st, "Godly")) return " · Godly: immune to True Damage"; // Negative PP (Composure) counts as 0
   }
 });
 REG("Handholding", {

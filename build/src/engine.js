@@ -1598,6 +1598,9 @@ function compute(st) {
     if (regRule(st, "multiLegged")) add("EVA", -10 * legs0, "Legs at 0 HP");
     else add("EVA/", 2, "Leg at 0 HP (Evasion halved)");
   }
+  // Snake Body at 0 HP: Evasion is Halved (for the Snake Body and the Main Body)
+  if (!legs0 && parts.find(p => p.n === "Snake Body") && hpOf("Snake Body") <= 0)
+    add("EVA/", 2, "Snake Body at 0 HP (Evasion halved)");
   // Multi-Armed / Multi-Headed penalties
   if (regRule(st, "multiArmed") && armsBound) add("EVA", -10 * armsBound, "Multi-Armed: bound arms");
   if (regRule(st, "multiHeaded")) {

@@ -157,7 +157,13 @@ const infused = (book, group, what) => ({
     return h;
   }
 });
-MOD("Malice Infused", Object.assign(infused("Curse", "Curse Traits", "Curse"), { n: "Malice Infused" }));
+MOD(
+  "Malice Infused",
+  Object.assign(infused("Curse", "Curse Traits", "Curse"), {
+    n: "Malice Infused",
+    excl: ["Miracle Infused", "Sanctified"] // Incompatible With Miracle Infused and Sanctified (modExcl)
+  })
+);
 MOD("Miracle Infused", Object.assign(infused("Blessing", "Blessing Traits", "Blessing"), { n: "Miracle Infused" }));
 // Profane / Sanctified: two effects from their lists
 const blessed = (L, note) => ({

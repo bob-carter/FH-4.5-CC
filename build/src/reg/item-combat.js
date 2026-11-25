@@ -895,6 +895,7 @@ const wPick = (i, o, key, L, def) =>
 const tankMj = (st, o) => Math.min(o.mj | 0, trkGet(st, "mj"));
 REG("Pressure Tank", {
   order: 5,
+  item: { byWeight: o => [o.tw || "Light", null] }, // its Size is its Weight
   itemUI: (st, o, i) =>
     wPick(i, o, "tw", Object.keys(TANK_MAX), "Light") +
     chk(`items.${i}.on2`, !!o.on2, "extracting") +

@@ -26,17 +26,20 @@ REG("Seductive Whisper", {
       const g = groupOf(t);
       (g ? g.members.map(tabOf) : [t]).filter(x => x && x !== st).forEach(x => out.add(x));
     });
-    out.forEach(x =>
-      x.prompts.push({
-        id: uid(),
-        title: "Seductive Whisper",
-        text: tabName(st) + "'s voice: make a Non-Erotic Sensitivity Roll.",
-        btns: [
-          { label: "Roll Non-Erotic Sensitivity", fn: "sensNE", cls: "primary" },
-          { label: "Done by hand", fn: "none" }
-        ]
-      })
-    );
+    // Codependency: Seductive Whisper gives them Two Sensitivity Rolls
+    out.forEach(x => {
+      const n = hasName(x, "Codependency") ? 2 : 1;
+      for (let k = 0; k < n; k++)
+        x.prompts.push({
+          id: uid(),
+          title: "Seductive Whisper" + (n > 1 ? " (Codependency " + (k + 1) + " of 2)" : ""),
+          text: tabName(st) + "'s voice: make a Non-Erotic Sensitivity Roll.",
+          btns: [
+            { label: "Roll Non-Erotic Sensitivity", fn: "sensNE", cls: "primary" },
+            { label: "Done by hand", fn: "none" }
+          ]
+        });
+    });
     if (out.size) return " · Seductive Whisper: " + [...out].map(tabName).join(", ") + " roll Non-Erotic Sensitivity";
   },
   onAbility: {

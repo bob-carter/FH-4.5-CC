@@ -1,0 +1,29 @@
+{
+ "b22.composure": [
+  [
+   "Composure",
+   [
+    950,
+    952,
+    954
+   ]
+  ]
+ ],
+ "b22.tank": [
+  [
+   "Pressure Tank",
+   [
+    6768,
+    6782
+   ]
+  ]
+ ],
+ "b22.codepWhisper": [
+  [
+   "Requires Agreeable, Subservient, or Beta",
+   [
+    936
+   ]
+  ]
+ ]
+}

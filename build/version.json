@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.104.0",
+  "version": "0.7.105.0",
   "changelog": [
+    {
+      "v": "0.7.105.0",
+      "date": "2026-11-25",
+      "notes": [
+        "Partial table build-out (claim check v22): Composure: at Negative PP a Sensitivity Roll gives the 1 Result, Negative PP counts as 0 PP, and Disabling Composure turns Negative PP Positive; the Pressure Tank weighs its Size (its store, auto-off and lost Milk checked); Codependency makes Seductive Whisper give Two Sensitivity Rolls",
+        "Claim check v22 sample fixes: Malice Infused can't share an item with Miracle Infused or Sanctified; the Snake Body at 0 HP halves Evasion"
+      ]
+    },
     {
       "v": "0.7.104.0",
       "date": "2026-11-25",

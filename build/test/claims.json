@@ -15018,10 +15018,6 @@
    "s": "built",
    "where": "entry Pressure Tank (its data / registry record)"
   },
-  "Items|Pressure Tank|Pressure Tanks come in a variety of Sizes. The Heavier the Tank, the Higher the Amount of Milk can b": {
-   "s": "gap",
-   "why": "Pressure Tank: its own MJ store separate from the tracker; OD 0 losing the Milk (the partial table)"
-  },
   "Items|Pressure Tank|Light | 100 | 20": {
    "s": "built",
    "where": "entry Pressure Tank (its data / registry record)"
@@ -15041,10 +15037,6 @@
   "Items|Pressure Tank|Leaden | 1600 | 320": {
    "s": "built",
    "where": "entry Pressure Tank (its data / registry record)"
-  },
-  "Items|Pressure Tank|All Milk stored in a Tank will be Permanently Lost if its OD is Reduced to Zero.": {
-   "s": "gap",
-   "why": "Pressure Tank: its own MJ store separate from the tracker; OD 0 losing the Milk (the partial table)"
   },
   "Items|Milk Rifle|Active | Weight: Varies | Held | OD: Varies": {
    "s": "built",
@@ -20326,10 +20318,6 @@
    "why": "Codependency: the increased potency of voice effects on them isn't applied (the partial table)"
   },
   "Body|Requires Agreeable, Subservient, or Beta|Come Get Some | Affects Character if Ally is Targeted.": {
-   "s": "gap",
-   "why": "Codependency: Come Get Some (taunts the whole group already), Seductive Whisper's second Sensitivity Roll and Help Me's extra AP aren't applied (voice system, v0.5.9.0)"
-  },
-  "Body|Requires Agreeable, Subservient, or Beta|Seductive Whisper | Two Sensitivity Rolls.": {
    "s": "gap",
    "why": "Codependency: Come Get Some (taunts the whole group already), Seductive Whisper's second Sensitivity Roll and Help Me's extra AP aren't applied (voice system, v0.5.9.0)"
   },
@@ -36262,8 +36250,8 @@
    "where": "entry Polarity Charge (its data / registry record)"
   },
   "Magic|One Positive And Negative Charge|This can be used on an Airborne Character to forcibly Ground them by having them be Attracted to a G": {
-   "s": "built",
-   "where": "entry Polarity Charge (its data / registry record)"
+   "s": "gap",
+   "why": "Polarity Charge: an Airborne Character Attracted to a Grounded one isn't Grounded (they are only Stuck: Evasion disabled, no moving; the partial table)"
   },
   "Magic|One Positive And Negative Charge|- Lead Weight Characters cannot be Repealed or Attracted to or by other Targets, but can Repel Targe": {
    "s": "built",
@@ -46428,18 +46416,6 @@
   "Curses|Composure|Passive | Stringent": {
    "s": "built",
    "where": "Composure: meta line (requirements and costs read from it)"
-  },
-  "Curses|Composure|Huh? Did you do anything? Sorry, I didn't notice. Their PP has the potential to drop Below Zero and ": {
-   "s": "gap",
-   "why": "Composure: at Negative PP the Sensitivity Roll is still made; the automatic 1 Result isn't built (the partial table)"
-  },
-  "Curses|Composure|The Max Negative PP they can gain is -1000. If Composure is Disabled, their Negative PP will be imme": {
-   "s": "gap",
-   "why": "Composure: the −1000 floor is built; converting Negative PP to Positive when Composure is Disabled isn't (the partial table)"
-  },
-  "Curses|Composure|Negative PP can trigger anything that requires 0 PP.": {
-   "s": "gap",
-   "why": "Composure: Negative PP doesn't count for what requires 0 PP (the partial table)"
   },
   "Curses|Sacred Ground|Active | Tithe | Neutral Action | Cost: 2 AP": {
    "s": "built",

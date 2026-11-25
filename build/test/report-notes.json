@@ -1453,7 +1453,7 @@
   [
    "Codependency",
    "Ally gifts doubled; Hypnotic Suggestion needs two Resistance Rolls; Sticks & Stones 10; Honeyed Words halved; Hypnagogic Tone doubled; Command −10 per success; Task −10; Triggered doubled.",
-   "Come Get Some, Seductive Whisper and Help Me."
+   "Come Get Some (affected when an Ally is Targeted) and Help Me."
   ],
   [
    "Spiral Pupils",
@@ -1631,11 +1631,6 @@
    "Scanner; X-Ray's double damage to Armor, Shields and Wall; Thermal's blinding by fire / flash and not seeing Undead."
   ],
   [
-   "Pressure Tank",
-   "Extraction toggle: a Nipple Sensitivity Roll per Suction Cup each turn; switches off at its MJ limit (the MJ tracker).",
-   "Its own MJ store separate from the tracker; OD 0 losing the Milk."
-  ],
-  [
    "Adhesive Surgical Tape",
    "Compression Wrap and Rolled Gauze last through Short Rests while it is worn.",
    "Protecting dressings from being removed or targeted."
@@ -1771,11 +1766,6 @@
    "Swap: two Allies switching an Equipped Item, both spending AP."
   ],
   [
-   "Composure",
-   "PP can go below Zero, to −1000 (−2000 boosted).",
-   "The automatic 1 Result instead of a Sensitivity Roll at Negative PP; Negative PP turned Positive when Composure is Disabled; Negative PP counting as 0 PP."
-  ],
-  [
    "Skirts",
    "−10 to Lewd / Violate at the Genitalia they protect.",
    "Can't be Taken during Battle unless the Hips CD is Zero (the sheet has no Taking of Clothing)."
@@ -1824,6 +1814,11 @@
    "Help Me",
    "Its header (Active, Curse Roll, Voice, 0 AP, Once Per Turn).",
    "The Curse Roll against the Opponent's Resistance; a Failed Roll making them cast a beneficial Spell of the Enemy's choice for them on their next turn; the random Tier (d5)."
+  ],
+  [
+   "Polarity Charge",
+   "Charges (one Positive, one Negative), opposite ones Attracting (Stuck: Evasion disabled, no moving), same ones Repelling, dispelled by a Successful Attack or the same Charge.",
+   "An Airborne Character Attracted to a Grounded one being forcibly Grounded while stuck to them."
   ],
   [
    "Right To Bear Legs",

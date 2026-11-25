@@ -957,7 +957,8 @@ function limbShare(p, part, d0) {
 }
 function recvAdj(type, d, p) {
   if (!auto("recvMods")) return { d, txt: "" };
-  if (regRule(ST, "directImmuneZeroPP") && ST.cur.pp === 0)
+  if (regRule(ST, "directImmuneZeroPP") && ST.cur.pp <= 0)
+    // Negative PP (Composure) counts as 0 PP
     return { d: 0, txt: " (Godly: immune to Direct Damage at 0 PP)" };
   const s = C.stats,
     sp = type === "SPELL",
