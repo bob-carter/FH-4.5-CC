@@ -1,12 +1,7 @@
-Full check: current v0.7.111.0 against HEAD (f6224b0)
+Full check: current v0.7.112.0 against HEAD (5442e92)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 5 differences (474 entries)
-  ABIL Stealth: differs
-  ABIL Brown Bagger: differs
-  ABIL Explosive Cook: differs
-  ABIL Prepared Aid: differs
-  ABIL Ammo Run: differs
-Rules: 1356 / 1356 pass
+Tables: identical (474 entries)
+Rules: 1371 / 1371 pass
 Files: 71 / 71 pass
-FAILED in 176 s
+PASSED in 175 s

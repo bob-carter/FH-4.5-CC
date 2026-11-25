@@ -1114,7 +1114,14 @@ function compute(st) {
     for (let L = 2; L <= st.lvl.level; L++) {
       const u = (isMG(st) && !isTransformed(st)) || artifactLost(st) ? null : st.lvl.ups[L]; // Artifact of Power lost: no Level Up bonuses
       if (u) {
-        const map = { HP: ["HP", 20], MM: ["MM", 50], MR: ["MR", 5], SP: ["SP", 2], HAIRMR: ["HAIRMR", 5] };
+        const map = {
+          HP: ["HP", 20],
+          MM: ["MM", 50],
+          MR: ["MR", 5],
+          SP: ["SP", 2],
+          HAIRMR: ["HAIRMR", 5],
+          HAIRMM: ["HAIRMM", 50]
+        };
         const [k, v] = map[u] || [];
         if (k) {
           let vv = v;
@@ -1136,7 +1143,14 @@ function compute(st) {
     // (and TP gained) from those Sacrifice Exchanges persist; stats gained from Sacrifice Exchange don't
     if (st.lvl.ideal) {
       const I = st.lvl.ideal,
-        map = { HP: ["HP", 20], MM: ["MM", 50], MR: ["MR", 5], SP: ["SP", 2], HAIRMR: ["HAIRMR", 5] },
+        map = {
+          HP: ["HP", 20],
+          MM: ["MM", 50],
+          MR: ["MR", 5],
+          SP: ["SP", 2],
+          HAIRMR: ["HAIRMR", 5],
+          HAIRMM: ["HAIRMM", 50]
+        },
         SX = { HP: 40, MM: 100, MR: 10, SP: 4 };
       Object.keys(I.ups || {}).forEach(L => {
         const [k, v] = map[I.ups[L]] || [];

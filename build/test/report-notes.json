@@ -1844,6 +1844,26 @@
    "Shinobi No Jutsu",
    "Loadout and Uses (Enemies by Category, +1 every two Levels), Traps (laid on their Position, sprung Near / leaving, the Evasion Rolls), Caltrops, Ball Bearings, Noise Maker (Near characters), Explosive Powder, Disruption (an Attack Roll at a Group), Flashbang, Pulse Grenade (Tech bodies, Cybernetics), Gooey Bomb, Sonic Grenade, Smoke Bomb, Fake Threat, Firecracker, Glitter Bomb (2 AP to remove), −20 Attack and Grapple.",
    "A laid Trap's OD (aiming at it); the Pulse Grenade on Power Armor, Battery Bitch and Items; the Gooey Bomb's 100 OD per Limb and Glacialis-imbued Attacks breaking it; the Loadout changed only at a Long Rest."
+  ],
+  [
+   "Animalistic",
+   "The Pleasure Thresholds and their Resistance Roll; Mating Season's 300 floor; Instinctive Need's −50s; Breeder's Mindbreak; the Forced Activation table; Animal Babble Disabling voice actions at 600+.",
+   "Strange Sensitivity (the Non-Erotic places' Alternate Pleasure table); the extra Resistance Roll per +200 PP above a Threshold; Animal Babble's +1 / +2 AP on voice actions; Beast Transformation giving the Bestial Characteristic (a prompt)."
+  ],
+  [
+   "Apothecary",
+   "Vials, Effects per Concoction, Lingering turns and Lasting Rests (Enemies by Category, Upgrades by hand); drinking or feeding an Ally for 1 AP; the Effect table with Milk ×2.",
+   "The two chosen Effects (fixed once chosen, +1 per Upgrade) aren't tracked; force-feeding an Opponent with a Violate Roll (by hand)."
+  ],
+  [
+   "Exonerate",
+   "Removes One Curse from a willing Character (they choose it); Holy's tier boost.",
+   "Purification (a Lewd Curse back into its Chaste Blessing); Removing Curses, Malice Infused and Profane from Items; its Attack Roll against Certain Opponents."
+  ],
+  [
+   "Think Fast",
+   "Throwing a Weapon with an Attack Roll at Far characters (Distant with Dedicated Warrior); Right Back At Ya.",
+   "With Combat Pragmatist, any Item thrown (only Weapons can be picked)."
   ]
  ],
  "boosts": [

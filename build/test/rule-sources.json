@@ -25997,5 +25997,731 @@
    "b": "Magic",
    "q": "- Long-Term | Effect ends upon their Defeat. … - Permanent | Effect lasts for the Remainder of the Game."
   }
+ ],
+ "v29.boostDemonic": [
+  {
+   "b": "Soul",
+   "q": "Malignus | Automatically given. Rolls with Malignus are Doubled if taken Again."
+  },
+  {
+   "b": "Soul",
+   "q": "Hypnotic Suggestion | Suggestions can apply to All Opponents within a Group."
+  },
+  {
+   "b": "Soul",
+   "q": "Honeyed Words | Can be applied to All Opponents within a Group."
+  },
+  {
+   "b": "Soul",
+   "q": "Hypnagogic Tone | Can be applied to All Opponents within a Group."
+  },
+  {
+   "b": "Soul",
+   "q": "Help Me | Can be applied to All Opponents within a Group."
+  },
+  {
+   "b": "Soul",
+   "q": "Hibernate | Resistance Roll thresholds raised by 10."
+  },
+  {
+   "b": "Soul",
+   "q": "Heart Knight | Lower Spell Tier Cost to Major."
+  },
+  {
+   "b": "Soul",
+   "q": "Heartthrob | Can affect Near and Far Opponents."
+  },
+  {
+   "b": "Soul",
+   "q": "Heroine Fallen | Mindbreak will automatically convert Heroines."
+  },
+  {
+   "b": "Soul",
+   "q": "Curse Sight | Allows them to Trigger the Forced Activation Effect of One Curse for 0 AP with their gaze Once per Character per Turn. Opponents can prevent the Activation by making a Resistance Roll against the Strength of the Curse."
+  },
+  {
+   "b": "Soul",
+   "q": "Malicious Gift | Target an Opponent’s Item with a Curse Roll and Embed it with a Curse Trait."
+  },
+  {
+   "b": "Soul",
+   "q": "Twice Blight | Can afflict a Third Curse to the Opponent or Item."
+  },
+  {
+   "b": "Soul",
+   "q": "Clingy Miasma | Opponents must make Three Simultaneous Successful Resistance Rolls."
+  },
+  {
+   "b": "Soul",
+   "q": "Infection | Affects All Near and Far Opponents."
+  },
+  {
+   "b": "Soul",
+   "q": "Delayed Disaster | Zero Action Cost."
+  },
+  {
+   "b": "Soul",
+   "q": "Pestilence | Allies are not Affected."
+  },
+  {
+   "b": "Soul",
+   "q": "Profane Article | Decreased to -5 Corruption per Use."
+  },
+  {
+   "b": "Soul",
+   "q": "A Little Beastly | +2 Lewd & Violate per Bestial Characteristic gained by Animalistic."
+  },
+  {
+   "b": "Soul",
+   "q": "Mutual Feelings | All Rolls for Far and Distant Opponents will suffer a -10 Modifier as long as they are not Near any Opponents."
+  },
+  {
+   "b": "Soul",
+   "q": "Egg Nuke | Damage is Doubled."
+  },
+  {
+   "b": "Soul",
+   "q": "Autosuggestion | Two Autosuggestions can be issued per Turn."
+  },
+  {
+   "b": "Soul",
+   "q": "Glutton | Halve all Cum Penalties instead of Doubling (Rounded Down)."
+  },
+  {
+   "b": "Soul",
+   "q": "Mating Bond | Affected Opponent will Deal Double Damage."
+  },
+  {
+   "b": "Soul",
+   "q": "Desperate Strength | Both Escape and Struggle Rolls are Doubled."
+  },
+  {
+   "b": "Soul",
+   "q": "Cocky Bitch | +1 Physical Attack or Spell AP with Cock. Disabled if Cock is Penetrating."
+  },
+  {
+   "b": "Soul",
+   "q": "Overflowing Confidence | Double MR Bonus."
+  },
+  {
+   "b": "Soul",
+   "q": "Flasher | Can be used Twice per Battle."
+  },
+  {
+   "b": "Soul",
+   "q": "Pitiable | Can affect a Group of Opponents for 1 AP per Turn."
+  },
+  {
+   "b": "Soul",
+   "q": "Milk Drink | Removes One Status Effect per 80 HP or Mana Gained."
+  },
+  {
+   "b": "Soul",
+   "q": "Rebellious Brat | All Penalties and Bonuses from Lesser are Doubled."
+  },
+  {
+   "b": "Soul",
+   "q": "Freedom | Bonuses are improved. +2 is Increased to +4."
+  },
+  {
+   "b": "Soul",
+   "q": "Spank Material | Can compel all Near and Far Opponents to Masturbate."
+  },
+  {
+   "b": "Soul",
+   "q": "Positive Reinforcement | +2 AP to all Near Allies."
+  },
+  {
+   "b": "Soul",
+   "q": "Spaced Out | Anything that Triggers with an Orgasm can be ignored by making a Successful Resistance Roll against the Strength of the Attack."
+  },
+  {
+   "b": "Soul",
+   "q": "Charm | Freely Activate or Deactivate Pheromone Curse for 1 Action."
+  },
+  {
+   "b": "Soul",
+   "q": "White Vampire | All Roll Penalties related to Receptacle no longer apply."
+  },
+  {
+   "b": "Soul",
+   "q": "Alt-Ego | Personality can be switched as a Reactionary Action."
+  },
+  {
+   "b": "Soul",
+   "q": "Mana Overflow | MR Tripled with a Successful Resistance Roll against Sensitivity."
+  },
+  {
+   "b": "Soul",
+   "q": "Reverse Flow | All Penalties and Bonuses from Siphoning are Doubled."
+  },
+  {
+   "b": "Soul",
+   "q": "Obedience Reward | All Penalties and Bonuses from Slave are Doubled."
+  },
+  {
+   "b": "Soul",
+   "q": "Fatal Obsession | Can manifest a Cursed Chain to prevent Opponent who Activated Chained from becoming Far or Distant."
+  },
+  {
+   "b": "Soul",
+   "q": "Info Seducer | Double Damage and Rolls."
+  },
+  {
+   "b": "Soul",
+   "q": "Hardcore Masochism | All Penalties and Bonuses from Suffer are Doubled."
+  },
+  {
+   "b": "Soul",
+   "q": "Premonition Of Perversion | Roll Penalties from Sway are reduced to -5."
+  },
+  {
+   "b": "Soul",
+   "q": "Compensation | Opponent is forced to pay 10 HP for every Task given to the Character."
+  },
+  {
+   "b": "Soul",
+   "q": "Power Word | All MR and MM Bonuses are Doubled."
+  },
+  {
+   "b": "Soul",
+   "q": "Slutty Upgrade | Freely change their Body Attributes afflicted by Vibrancy (General / Upper / Lower) for 0 AP. Any changes to HP and MM affect the Max of that Stat. Raising it does not Recovery Any HP or Mana. Lowering it will force them to lose Any Excess HP or Mana."
+  },
+  {
+   "b": "Soul",
+   "q": "Feel The Love | +50 MR per Successful Resistance Roll against Violove."
+  },
+  {
+   "b": "Soul",
+   "q": "Blue Balled | Can prevent Any Near or Far Opponent from Ejaculating anywhere but inside her Pussy."
+  }
+ ],
+ "v29.boostHoly": [
+  {
+   "b": "Soul",
+   "q": "Sacratus | Automatically given. Additional Damage from Sacratus is Doubled if taken Again."
+  },
+  {
+   "b": "Soul",
+   "q": "Cleanse | No Mana Cost."
+  },
+  {
+   "b": "Soul",
+   "q": "Purity | Minor Mana Cost"
+  },
+  {
+   "b": "Soul",
+   "q": "Stillness | Moderate Mana Cost"
+  },
+  {
+   "b": "Soul",
+   "q": "Purge | Double Pleasure Reduction"
+  },
+  {
+   "b": "Soul",
+   "q": "Exonerate | Major Mana Cost"
+  },
+  {
+   "b": "Soul",
+   "q": "Contraceptive Magic | Protection against Two Impregnations."
+  },
+  {
+   "b": "Soul",
+   "q": "Innocence | Increased to -20 Corruption."
+  },
+  {
+   "b": "Soul",
+   "q": "Divine Healer | Vitakinesis Spells are Lowered by One Tier. Lowering a Minor Spell will make it Cost 0 Mana."
+  },
+  {
+   "b": "Soul",
+   "q": "Truly Heavenly | True Damage Bonus Increased from +2 to +4."
+  },
+  {
+   "b": "Soul",
+   "q": "Miraculous Gift | Can Target Items outside those in their Inventory."
+  },
+  {
+   "b": "Soul",
+   "q": "Generous Split | Blessing Strength will not be split between the Two."
+  },
+  {
+   "b": "Soul",
+   "q": "Blissful Soul | The Original Strength of the Chaste Blessing will be Completely Restored."
+  },
+  {
+   "b": "Soul",
+   "q": "Radiance | Affects All Near and Far Allies."
+  },
+  {
+   "b": "Soul",
+   "q": "Brilliant Light | Range Increased to All Near and Far Characters."
+  },
+  {
+   "b": "Soul",
+   "q": "Sanctified Article | Decreased to +5 Corruption per Use."
+  },
+  {
+   "b": "Soul",
+   "q": "Godly | Immunity to True Damage."
+  },
+  {
+   "b": "Soul",
+   "q": "Soul Searching | HP and Mana are Restored by a Half (Rounded Down) based on their Max."
+  },
+  {
+   "b": "Soul",
+   "q": "Panacea | Miracle Egg can Remove One Curse. Character must be willing."
+  },
+  {
+   "b": "Soul",
+   "q": "Entwined Lives | If only the Character or Partner has satisfied their Defeat Condition and 3 Turns have passed without the other reaching their Defeat Condition, All their HP will be Restored."
+  },
+  {
+   "b": "Soul",
+   "q": "Quick Prayer | Long Rests will Reduce their CM by -10."
+  },
+  {
+   "b": "Soul",
+   "q": "Unsullied Body | Protection is extended to ingesting Semen or Milk."
+  },
+  {
+   "b": "Soul",
+   "q": "Adrenaline Rush | Lasts 3 Turns."
+  },
+  {
+   "b": "Soul",
+   "q": "Preserved Form | Remove All Body Characteristic Changes for 0 AP."
+  },
+  {
+   "b": "Soul",
+   "q": "The Power of Friendship | Penalties from Surrounded are Nullified for Yourself and All Allies if there are Any Near Allies."
+  },
+  {
+   "b": "Soul",
+   "q": "Glitter Glue | Can Disable and Enable Effect for 0 AP."
+  },
+  {
+   "b": "Soul",
+   "q": "All-Mother | Remove All Curses with a Strength Equal or Less than the Lajja Blessing Strength. Only works if the Character is willing."
+  },
+  {
+   "b": "Soul",
+   "q": "Adaptive Immunity | Effects both Direct and True Damage."
+  },
+  {
+   "b": "Soul",
+   "q": "Weaved Fate | Loom Blessing Strength = Added Max SP"
+  },
+  {
+   "b": "Soul",
+   "q": "Handholding | Spells can Cast using the Mana of their Partner."
+  },
+  {
+   "b": "Soul",
+   "q": "Clairvoyance | +1 Additional Reroll."
+  },
+  {
+   "b": "Soul",
+   "q": "Mother of Learning | Can reuse the Roll Result of Any Previous Rolls even if they are from a Different Roll Type."
+  },
+  {
+   "b": "Soul",
+   "q": "Social Faux Pas | SP Reduction for Opponents are Double."
+  },
+  {
+   "b": "Soul",
+   "q": "Saintly Aura | All Chaste Blessings that had their Strength degraded will be Restored by +2 per Post."
+  },
+  {
+   "b": "Soul",
+   "q": "Ritual Channeling | A Max of Six Special Attacks can be Stored at Once."
+  },
+  {
+   "b": "Soul",
+   "q": "Chi Block | Can work on Covered Body Parts as long as it isn’t being Covered with an Armor Piece."
+  },
+  {
+   "b": "Soul",
+   "q": "Lesser Key | +1 Additional Reroll."
+  },
+  {
+   "b": "Soul",
+   "q": "Blaze of Glory | Burning a Soul will Reset the Roll needed to Nullify their Defeat back to being Equal or Greater than 10."
+  },
+  {
+   "b": "Soul",
+   "q": "Composure | The Max Negative PP they can gain is Increased to -2000."
+  },
+  {
+   "b": "Soul",
+   "q": "Sacred Ground | Curse Rolls are Disabled while on the Same Position as Sacred Ground."
+  },
+  {
+   "b": "Soul",
+   "q": "Life Advice | Can Increase the Level of an Ally by +2 in exchange for Decreasing theirs by -2."
+  },
+  {
+   "b": "Soul",
+   "q": "Justice Enforcer | Effect can be Triggered if Target is Sinful or Higher."
+  },
+  {
+   "b": "Soul",
+   "q": "Yoni Worship | Can Remove Stunted."
+  }
+ ],
+ "v29.boostSpot": [
+  {
+   "b": "Soul",
+   "q": "Innocence | Increased to -20 Corruption."
+  },
+  {
+   "b": "Soul",
+   "q": "Desperate Strength | Both Escape and Struggle Rolls are Doubled."
+  }
+ ],
+ "v29.holy": [
+  {
+   "b": "Soul",
+   "q": "The Character is a Blessed being with a strong affinity for Certain Traits. These Traits are the following:"
+  },
+  {
+   "b": "Soul",
+   "q": "Because of their Blessed existence, they cannot use the following Traits."
+  },
+  {
+   "b": "Soul",
+   "q": "- Malignus"
+  },
+  {
+   "b": "Soul",
+   "q": "- All Curse Traits"
+  },
+  {
+   "b": "Soul",
+   "q": "Incompatible with Demonic."
+  }
+ ],
+ "v29.apoTables": [
+  {
+   "b": "Soul",
+   "q": "Heroines, Villains, and Distinguished start with Three Vials."
+  },
+  {
+   "b": "Soul",
+   "q": "Heroines, Villains, and Distinguished start with only 1 Turn"
+  },
+  {
+   "b": "Soul",
+   "q": "Heroines, Villains, and Distinguished start with it lasting until they have Rested Once."
+  },
+  {
+   "b": "Soul",
+   "q": "The Amount Enemies receive is Determined by their Category."
+  },
+  {
+   "b": "Soul",
+   "q": "Lowly | 3"
+  },
+  {
+   "b": "Soul",
+   "q": "Lowly | 3 … Monstrous | 4"
+  },
+  {
+   "b": "Soul",
+   "q": "Devil | 5"
+  },
+  {
+   "b": "Soul",
+   "q": "Fiend | 6"
+  },
+  {
+   "b": "Soul",
+   "q": "Lord | 7"
+  },
+  {
+   "b": "Soul",
+   "q": "For Enemies, the Amount of Effects that can be chosen and used in a Single Concoction is Determined by their Category."
+  },
+  {
+   "b": "Soul",
+   "q": "For Enemies, the Amount of Effects that can be chosen and used in a Single Concoction is Determined by their Category. … Lowly | 2"
+  },
+  {
+   "b": "Soul",
+   "q": "Monstrous | 3"
+  },
+  {
+   "b": "Soul",
+   "q": "Devil | 4"
+  },
+  {
+   "b": "Soul",
+   "q": "Fiend | 5"
+  },
+  {
+   "b": "Soul",
+   "q": "Lord | 6"
+  },
+  {
+   "b": "Soul",
+   "q": "Turn Limit for Enemies is Determined by their Category."
+  },
+  {
+   "b": "Soul",
+   "q": "Turn Limit for Enemies is Determined by their Category. … Lowly | 1"
+  },
+  {
+   "b": "Soul",
+   "q": "Turn Limit for Enemies is Determined by their Category. … Monstrous | 2"
+  },
+  {
+   "b": "Soul",
+   "q": "Turn Limit for Enemies is Determined by their Category. … Devil | 3"
+  },
+  {
+   "b": "Soul",
+   "q": "Turn Limit for Enemies is Determined by their Category. … Fiend | 4"
+  },
+  {
+   "b": "Soul",
+   "q": "Turn Limit for Enemies is Determined by their Category. … Lord | 5"
+  },
+  {
+   "b": "Soul",
+   "q": "Rest Limit for Enemies is Determined by their Category."
+  },
+  {
+   "b": "Soul",
+   "q": "Rest Limit for Enemies is Determined by their Category. … Lowly | 1"
+  },
+  {
+   "b": "Soul",
+   "q": "Rest Limit for Enemies is Determined by their Category. … Monstrous | 2"
+  },
+  {
+   "b": "Soul",
+   "q": "Rest Limit for Enemies is Determined by their Category. … Devil | 3"
+  },
+  {
+   "b": "Soul",
+   "q": "Rest Limit for Enemies is Determined by their Category. … Fiend | 4"
+  },
+  {
+   "b": "Soul",
+   "q": "Rest Limit for Enemies is Determined by their Category. … Lord | 5"
+  },
+  {
+   "b": "Soul",
+   "q": "Lingering Effects do not last very long and end after a Set Amount of Turns."
+  },
+  {
+   "b": "Soul",
+   "q": "Lasting Effects has the potential to bestow their Effects for an incredibly long period of time. Unlike Linging Effects, the Duration of Lasting Effects is measured by how many times a Character has Rested."
+  },
+  {
+   "b": "Soul",
+   "q": "+1 Per Upgrade."
+  },
+  {
+   "b": "Soul",
+   "q": "Vials | 3"
+  },
+  {
+   "b": "Soul",
+   "q": "Effects Per Vial | 2"
+  },
+  {
+   "b": "Soul",
+   "q": "Effect Combinations | 2"
+  },
+  {
+   "b": "Soul",
+   "q": "Lasting Turn Duration | 1"
+  },
+  {
+   "b": "Soul",
+   "q": "Lingering Rest Duration | 1"
+  }
+ ],
+ "v29.apoUse": [
+  {
+   "b": "Soul",
+   "q": "There are Four Ways a Concoction can be applied:"
+  },
+  {
+   "b": "Soul",
+   "q": "1. Drink it. This will apply the Effects of the Concoction onto the Character."
+  },
+  {
+   "b": "Soul",
+   "q": "There are a large variety of Effects that can be crafted and poured into a Vial. A Vial can hold a Concoction with Multiple Effects. The Same Effect can be used Multiple Times within a Concoction."
+  },
+  {
+   "b": "Soul",
+   "q": "Below is a List of Effects that a Concoction may have. All Effects have Positive and Negative Version. Each Version is considered its own Separate Effect and Count as One Effect in itself."
+  },
+  {
+   "b": "Soul",
+   "q": "Milk sourced from Characters can also be used in Concoctions. It will be considered One Effect, but in exchange will Double All Effects of the Concoction it is a part of. Requires 25 MJ."
+  }
+ ],
+ "v29.apoEffects": [
+  {
+   "b": "Soul",
+   "q": "Single-Turn Effects HP, Mana, and PP Effects can be Stacked. HP Restore or Reduce (Rounded Down) 20% of Max Total HP of Character. Mana Restore or Reduce (Rounded Down) 20% of Max Total Mana of Character. PP Increase or Decrease by 50. Status Effect Removes or Inflicts 1 Specific Status Effect on Character. The behavior of some Status Effects do differ when inflicted due to being Consumed. Frigid Halve (Rounded Down) All Offensive Rolls. Brittle Will affect All Body Parts. Chilled Halve (Rounded Down) All Reactionary Rolls. Petrified Will affect All Body Parts except the Head. Bleed Will affect All Body Parts. Broken Will affect All Arms and Legs. Severed Will affect All Tentacles, Tails, and Tongues. Toxin Removes or Inflicts 1 Specific Toxin on Character. Toxicology is required to apply this Effect. Only Toxins possessed by the Character or their Allies can be used."
+  },
+  {
+   "b": "Soul",
+   "q": "Lingering Effects Stat, Damage, and Roll Effects can be Stacked. The Turn Duration of the last Consumable will always replace the previous one. This applies to all Lingering Effect Consumables. WC Increase or Decrease by 6. Corruption Increase or Decrease by 5. Base Physical Damage Increase or Decrease by 4. Spell Damage Increase or Decrease by 4. Physical Damage Received Increase or Decrease by 10. Spell Damage Received Increase or Decrease by 10. Offensive Roll Increase or Decrease One Specific Roll by 4. Reactionary Roll Increase or Decrease One Specific Roll by 4. Elemental Gives or Removes 1 Pure or Corrupted Elemental. Sustained Spell Activates or Disables 1 Sustained Spell on Character. Does not Cost Mana or Additional AP and is Cast Immediately upon Consuming. Tainted Gives or Removes 1 Tainted Trait. Status Effect Gives or Removes Immunity to 1 Specific Status Effect on Character. Toxin Gives or Removes Immunity to 1 Specific Toxin on Character. Toxicology is required to apply this Effect. Only Toxins possessed by the Character or their Allies can be used."
+  },
+  {
+   "b": "Soul",
+   "q": "Lasting Effects The Turn Duration of the last Consumable will only replace the previous one if they are part of the Same Characteristic Category. Humanoid Main Characteristic Gain or Replace 1 Main Characteristic. Replaces their Current Characteristic if it belongs in the Same Category. Humanoid Secondary Characteristic Gain or Replace 1 Secondary Characteristic. Will Replace their Current Characteristic if it exceeds the Max allowed in the Same Category. What is Replaced can be chosen. Can only be used if the prerequisite for the Characteristic is met. Bestial Characteristic Gives, Replaces, or Removes 1 Bestial Characteristic. Will Replace their Current Characteristic if it is the Same Characteristic but with a Different Subcategory. Multi Fantastical Characteristic Gives, Replaces, or Removes 1 Multi Fantastical Characteristic. Will Replace their Current Characteristic if it is the Same Characteristic but with a Different Subcategory. Missing Limb Fantastical Characteristic Gives, Replaces, or Removes Armless, Legless, or Headless. Will Replace their Current Characteristic if it is the Same Characteristic but with a Different Subcategory. Weight Fantastical Characteristic Gives, Replaces, or Removes either Lead or Feather Weight. Lead will Replace Feather and vice versa. Tentacle Main Characteristic Gain, Replace, or Remove 1 Main Characteristic. The Removal Effect does not need to specifically target a Main Characteristic to work. Removing will automatically Remove all Tentacle Secondary Characteristics. Tentacle Secondary Characteristic Gain or Replace 1 Secondary Characteristic. Will Replace their Current Characteristic if it exceeds the Max allowed in the Same Category. What is Replaced can be chosen. Can only be used if the prerequisite for the Characteristic is met."
+  }
+ ],
+ "v29.animBands": [
+  {
+   "b": "Curses",
+   "q": "The Character enters a state of permanent heat. PP can no longer fall below the 300 Threshold."
+  }
+ ],
+ "v29.animNeed": [
+  {
+   "b": "Curses",
+   "q": "Their desire to breed becomes nearly overwhelming. They will receive the following Penalties to their Rolls."
+  },
+  {
+   "b": "Curses",
+   "q": "- -50 Escape Roll"
+  },
+  {
+   "b": "Curses",
+   "q": "- -50 Struggle Roll Against Violate"
+  },
+  {
+   "b": "Curses",
+   "q": "- -50 Resistance Roll"
+  }
+ ],
+ "v29.animBreeder": [
+  {
+   "b": "Curses",
+   "q": "They will readily submit to anyone who attempts to breed them. Reaching Stage 1 Penetration for either Pussy or Cock will Automatically apply a Guaranteed MindBreak."
+  }
+ ],
+ "v29.animForced": [
+  {
+   "b": "Curses",
+   "q": "Different Effect depending on which Pleasure Threshold they are on."
+  },
+  {
+   "b": "Curses",
+   "q": "0 ~ 49 PP | Pleasure is Doubled for Non-Erotic Body Parts for 1 Turn."
+  },
+  {
+   "b": "Curses",
+   "q": "50 ~ 99 PP | Waste 1 AP making an animal noise."
+  },
+  {
+   "b": "Curses",
+   "q": "100 ~ 299 PP | For 1 Turn, All Lewd Rolls that Target them will Automatically Succeed."
+  },
+  {
+   "b": "Curses",
+   "q": "300 ~ 599 PP | Waste 1 AP to Masturbate. Make One Pussy or Cock Sensitivity Roll."
+  },
+  {
+   "b": "Curses",
+   "q": "600 ~ 999 PP | Apply -50 to Evasion / Barrier (Mana & Chastity) / Shield for 1 Turn."
+  },
+  {
+   "b": "Curses",
+   "q": "1000+ PP | Apply Mindbreak."
+  }
+ ],
+ "v29.animBabble": [
+  {
+   "b": "Curses",
+   "q": "This has a massive negative effect on anything that requires their Voice to be understandable. Below is a list of what is affected and at what PP Threshold."
+  },
+  {
+   "b": "Curses",
+   "q": "50 ~ 99 PP | N/A"
+  },
+  {
+   "b": "Curses",
+   "q": "600 ~ +1000 PP | Disabled"
+  },
+  {
+   "b": "Curses",
+   "q": "- Sticks & Stones"
+  },
+  {
+   "b": "Curses",
+   "q": "- Come Get Some"
+  },
+  {
+   "b": "Curses",
+   "q": "- Attack Order"
+  },
+  {
+   "b": "Curses",
+   "q": "- Hypnotic Suggestion"
+  },
+  {
+   "b": "Curses",
+   "q": "- Honeyed Words"
+  },
+  {
+   "b": "Curses",
+   "q": "- Help Me"
+  },
+  {
+   "b": "Curses",
+   "q": "- Autosuggestion"
+  },
+  {
+   "b": "Curses",
+   "q": "- Autosuggestion … - Command"
+  },
+  {
+   "b": "Curses",
+   "q": "- Autosuggestion … - Task"
+  },
+  {
+   "b": "Curses",
+   "q": "- Incantation"
+  },
+  {
+   "b": "Curses",
+   "q": "- Purson: Enochian"
+  },
+  {
+   "b": "Curses",
+   "q": "- Ronove: Dictate"
+  }
+ ],
+ "s29.hairMM": [
+  {
+   "b": "Body",
+   "q": "Mana stored within their Hair does not affect the Dice Size of a Mana Powered Character for Rolling. The Mana capability of Hair can be increased with MM Upgrades from Level Ups. Doing so will, however, not increase their Main Mana Meter."
+  }
+ ],
+ "s29.tentBound": [
+  {
+   "b": "Base",
+   "q": "Actions made with Wings are Disabled. | Actions Made with Snake Body is Disabled. | -1 for Each Tentacle. Actions made with Bound Tentacle are Disabled."
+  }
+ ],
+ "s29.coatShape": [
+  {
+   "b": "Items",
+   "q": "- Upper Leg | CD: Optional"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Equipped To: Varies | Weight: Feathery"
+  }
  ]
 }

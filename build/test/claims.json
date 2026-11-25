@@ -30453,8 +30453,8 @@
    "where": "entry Apothecary (its data / registry record)"
   },
   "Soul|How Concoctions Are Used|To use a Concoction, it must be Equipped and the Character must spend 1 AP. Characters can feed Alli": {
-   "s": "built",
-   "where": "entry Apothecary (its data / registry record)"
+   "s": "gap",
+   "why": "Apothecary: drinking (1 AP) and feeding an Ally are built; forcing it down an Opponent's throat with a Violate Roll (and its Oral Struggle challenge) is by hand; Vials aren't Equipped items (claim check v29)"
   },
   "Soul|How Concoctions Are Used|There are Four Ways a Concoction can be applied:": {
    "s": "built",
@@ -30509,8 +30509,8 @@
    "where": "entry Apothecary (its data / registry record)"
   },
   "Soul|Heroines, Villains, & Distinguished|Heroines, Villains, and Distinguished start with the choice of Two Effects and can craft a Concoctio": {
-   "s": "built",
-   "where": "entry Apothecary (its data / registry record)"
+   "s": "gap",
+   "why": "Apothecary: the Effects a Heroine has chosen (two at the start, fixed once chosen) aren't tracked: any Effect can be poured; the Combined Effects limit is built (claim check v29)"
   },
   "Soul|Enemy Only|For Enemies, the Amount of Effects that can be chosen and used in a Single Concoction is Determined ": {
    "s": "built",
@@ -40162,8 +40162,8 @@
    "where": "row check (rows.js): fixed"
   },
   "Magic|Corruption Stage: Blessed|A Blessed Spell that Removes One Curse or can perform Purification to transform a Lewd Curse back in": {
-   "s": "built",
-   "where": "entry Exonerate (its data / registry record)"
+   "s": "gap",
+   "why": "Exonerate: Removing One Curse from a willing Character is built; Purification (a Lewd Curse back into its Chaste Blessing), Removing Curses / Malice Infused / Profane from Items, and its Attack Roll against Certain Opponents aren't (claim check v29 sample)"
   },
   "Magic|Corruption Stage: Blessed|Undead | Instantly Defeats Opponents. Necromancy cannot be used to revive them.": {
    "s": "built",
@@ -43526,8 +43526,8 @@
    "where": "entry Think Fast (its data / registry record)"
   },
   "Physical|Think Fast|All Items can be thrown to Damage Opponents if the Character has Combat Pragmatist.": {
-   "s": "built",
-   "where": "entry Think Fast (its data / registry record)"
+   "s": "gap",
+   "why": "Think Fast with Combat Pragmatist: only Weapons can be picked to throw; All Items aren't offered (claim check v29 sample)"
   },
   "Physical|Think Fast|Except for Explosives, unless the Item is Intercepted, it will be considered Dropped at the Position": {
    "s": "built",
@@ -46718,60 +46718,60 @@
    "where": "entry Yoni Worship (its data / registry record)"
   },
   "Curses|Animalistic|Description The more they drown in desire, the more primal they become in both Body and Soul. Activa": {
-   "s": "built",
-   "where": "entry Animalistic (its data / registry record)"
+   "s": "gap",
+   "why": "Animalistic: the Thresholds are built; the Additional Resistance Roll for Every +200 PP above an Effect's Threshold, and Strange Sensitivity, aren't (claim check v29)"
   },
   "Curses|Animalistic|Belly | Stomach.": {
-   "s": "built",
-   "where": "entry Animalistic (its data / registry record)"
+   "s": "gap",
+   "why": "Animalistic, Strange Sensitivity: the Non-Erotic places' Alternate Pleasure Results aren't built (only named) (claim check v29)"
   },
   "Curses|Animalistic|Along The Back | Chest & Stomach.": {
-   "s": "built",
-   "where": "entry Animalistic (its data / registry record)"
+   "s": "gap",
+   "why": "Animalistic, Strange Sensitivity: the Non-Erotic places' Alternate Pleasure Results aren't built (only named) (claim check v29)"
   },
   "Curses|Animalistic|Under The Chin | Head. Enclosed Helmet Only.": {
-   "s": "built",
-   "where": "entry Animalistic (its data / registry record)"
+   "s": "gap",
+   "why": "Animalistic, Strange Sensitivity: the Non-Erotic places' Alternate Pleasure Results aren't built (only named) (claim check v29)"
   },
   "Curses|Animalistic|1 - 10 Result | +5 PP | +10 PP | +15 PP": {
-   "s": "built",
-   "where": "entry Animalistic (its data / registry record)"
+   "s": "gap",
+   "why": "Animalistic, Strange Sensitivity: its PP table isn't built (claim check v29)"
   },
   "Curses|Animalistic|11 - 25 Result | +10 PP | +15 PP | +20 PP": {
-   "s": "built",
-   "where": "entry Animalistic (its data / registry record)"
+   "s": "gap",
+   "why": "Animalistic, Strange Sensitivity: its PP table isn't built (claim check v29)"
   },
   "Curses|Animalistic|26 - 50 Result | +15 PP | +20 PP | +25 PP": {
-   "s": "built",
-   "where": "entry Animalistic (its data / registry record)"
+   "s": "gap",
+   "why": "Animalistic, Strange Sensitivity: its PP table isn't built (claim check v29)"
   },
   "Curses|Animalistic|51 - 75 Result | +20 PP | +25 PP | +30 PP": {
-   "s": "built",
-   "where": "entry Animalistic (its data / registry record)"
+   "s": "gap",
+   "why": "Animalistic, Strange Sensitivity: its PP table isn't built (claim check v29)"
   },
   "Curses|Animalistic|76 - +100 Result | +25 PP | +30 PP | +35 PP": {
-   "s": "built",
-   "where": "entry Animalistic (its data / registry record)"
+   "s": "gap",
+   "why": "Animalistic, Strange Sensitivity: its PP table isn't built (claim check v29)"
   },
   "Curses|Animal Babble (≥50 PP)|The Character will start making sounds similar to what animal they identify with the most. The Highe": {
-   "s": "built",
-   "where": "entry Animalistic (its data / registry record)"
+   "s": "text",
+   "why": "Animal Babble: how their speech sounds (roleplay; the mechanics are the voice-action table)"
   },
   "Curses|Animal Babble (≥50 PP)|50 ~ 99 PP | Occasional animal noise when speaking.": {
-   "s": "built",
-   "where": "entry Animalistic (its data / registry record)"
+   "s": "text",
+   "why": "Animal Babble: how their speech sounds (roleplay)"
   },
   "Curses|Animal Babble (≥50 PP)|100 ~ 299 PP | Animal noises are consistently mixed in their speech.": {
-   "s": "built",
-   "where": "entry Animalistic (its data / registry record)"
+   "s": "text",
+   "why": "Animal Babble: how their speech sounds (roleplay)"
   },
   "Curses|Animal Babble (≥50 PP)|300 ~ 599 PP | Forming words becomes incredibly difficult.": {
    "s": "gap",
    "why": "hand sample 2026-10-29: Animalistic Animal Babble at 300–599 PP: the +2 AP for voice actions isn't applied"
   },
   "Curses|Animal Babble (≥50 PP)|600 ~ +1000 PP | Incapable of speaking words.": {
-   "s": "built",
-   "where": "entry Animalistic (its data / registry record)"
+   "s": "text",
+   "why": "Animal Babble: how their speech sounds (roleplay)"
   },
   "Curses|Animal Babble (≥50 PP)|This has a massive negative effect on anything that requires their Voice to be understandable. Below": {
    "s": "built",
@@ -46782,12 +46782,12 @@
    "where": "entry Animalistic (its data / registry record)"
   },
   "Curses|Animal Babble (≥50 PP)|100 ~ 299 PP | +1 AP Cost": {
-   "s": "built",
-   "where": "entry Animalistic (its data / registry record)"
+   "s": "gap",
+   "why": "Animalistic, Animal Babble: the +1 AP Cost on voice actions at 100 ~ 299 PP isn't built (only Disabled at 600+ is) (claim check v29)"
   },
   "Curses|Animal Babble (≥50 PP)|300 ~ 599 PP | +2 AP Cost": {
-   "s": "built",
-   "where": "entry Animalistic (its data / registry record)"
+   "s": "gap",
+   "why": "Animalistic, Animal Babble: the +2 AP Cost on voice actions at 300 ~ 599 PP isn't built (claim check v29)"
   },
   "Curses|Animal Babble (≥50 PP)|600 ~ +1000 PP | Disabled": {
    "s": "built",
@@ -46846,8 +46846,8 @@
    "where": "entry Animalistic (its data / registry record)"
   },
   "Curses|Beast Transformation (≥100 PP)|The Character will start transforming into something more beastly. They will gain One Bestial Charac": {
-   "s": "built",
-   "where": "entry Animalistic (its data / registry record)"
+   "s": "gap",
+   "why": "Animalistic, Beast Transformation: a prompt to add the Bestial Characteristic and roll by hand; the Characteristic isn't given (claim check v29)"
   },
   "Curses|Beast Transformation (≥100 PP)|Upon gaining a Bestial Characteristic, they will be forced to make a Non-Sexual Sensitivity Roll wit": {
    "s": "gap",

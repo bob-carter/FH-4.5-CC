@@ -1,0 +1,82 @@
+[
+ [
+  "Soul",
+  2042,
+  "Apothecary: drinking (1 AP) and feeding an Ally are built; forcing it down an Opponent's throat with a Violate Roll (and its Oral Struggle challenge) is by hand; Vials aren't Equipped items (claim check v29)"
+ ],
+ [
+  "Soul",
+  2082,
+  "Apothecary: the Effects a Heroine has chosen (two at the start, fixed once chosen) aren't tracked: any Effect can be poured; the Combined Effects limit is built (claim check v29)"
+ ],
+ [
+  "Curses",
+  1112,
+  "Animalistic: the Thresholds are built; the Additional Resistance Roll for Every +200 PP above an Effect's Threshold, and Strange Sensitivity, aren't (claim check v29)"
+ ],
+ [
+  "Curses",
+  1114,
+  "Animalistic, Strange Sensitivity: the Non-Erotic places' Alternate Pleasure Results aren't built (only named) (claim check v29)"
+ ],
+ [
+  "Curses",
+  1116,
+  "Animalistic, Strange Sensitivity: the Non-Erotic places' Alternate Pleasure Results aren't built (only named) (claim check v29)"
+ ],
+ [
+  "Curses",
+  1118,
+  "Animalistic, Strange Sensitivity: the Non-Erotic places' Alternate Pleasure Results aren't built (only named) (claim check v29)"
+ ],
+ [
+  "Curses",
+  1122,
+  "Animalistic, Strange Sensitivity: its PP table isn't built (claim check v29)"
+ ],
+ [
+  "Curses",
+  1124,
+  "Animalistic, Strange Sensitivity: its PP table isn't built (claim check v29)"
+ ],
+ [
+  "Curses",
+  1126,
+  "Animalistic, Strange Sensitivity: its PP table isn't built (claim check v29)"
+ ],
+ [
+  "Curses",
+  1128,
+  "Animalistic, Strange Sensitivity: its PP table isn't built (claim check v29)"
+ ],
+ [
+  "Curses",
+  1130,
+  "Animalistic, Strange Sensitivity: its PP table isn't built (claim check v29)"
+ ],
+ [
+  "Curses",
+  1152,
+  "Animalistic, Animal Babble: the +1 AP Cost on voice actions at 100 ~ 299 PP isn't built (only Disabled at 600+ is) (claim check v29)"
+ ],
+ [
+  "Curses",
+  1154,
+  "Animalistic, Animal Babble: the +2 AP Cost on voice actions at 300 ~ 599 PP isn't built (claim check v29)"
+ ],
+ [
+  "Curses",
+  1174,
+  "Animalistic, Beast Transformation: a prompt to add the Bestial Characteristic and roll by hand; the Characteristic isn't given (claim check v29)"
+ ],
+ [
+  "Magic",
+  3649,
+  "Exonerate: Removing One Curse from a willing Character is built; Purification (a Lewd Curse back into its Chaste Blessing), Removing Curses / Malice Infused / Profane from Items, and its Attack Roll against Certain Opponents aren't (claim check v29 sample)"
+ ],
+ [
+  "Physical",
+  1290,
+  "Think Fast with Combat Pragmatist: only Weapons can be picked to throw; All Items aren't offered (claim check v29 sample)"
+ ]
+]

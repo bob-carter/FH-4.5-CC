@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.111.0",
+  "version": "0.7.112.0",
   "changelog": [
+    {
+      "v": "0.7.112.0",
+      "date": "2026-11-25",
+      "notes": [
+        "Claim check v29 (owner batch 3: Demonic and Holy Trait boosts, Holy, Apothecary, Animalistic; 183 claims, 161 passed at first, 22 failed: 8 fixed, 14 gaps): Holy can't take Malignus or Curse Traits; Animal Babble (600+ PP) also Disables Command, Task, Incantation, Purson: Enochian and Ronove: Dictate",
+        "Claim check v29 sample: 4 of 10 failed: Actions with a Bound Tentacle, Wings or Snake Body are Disabled; Hair Mana takes MM Level Up upgrades (Hair MM +50); Exonerate's Purification and Think Fast's any-Item throw are gaps"
+      ]
+    },
     {
       "v": "0.7.111.0",
       "date": "2026-11-25",

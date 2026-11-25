@@ -414,6 +414,18 @@ function doCombatRoll() {
       return;
     }
   }
+  // Binding (AP): Actions made with Bound Wings, a Bound Snake Body or a Bound Tentacle are Disabled
+  if (
+    OFFR.includes(key) &&
+    R.part &&
+    /^(Tentacle|Wing|Snake Body)/.test(R.part) &&
+    ST.bound[R.part] &&
+    !(typeof boundFree === "function" && boundFree(ST, R.part))
+  ) {
+    log("✕ " + (RNAME[key] || key), R.part + " is Bound: Actions made with it are Disabled");
+    commit();
+    return;
+  }
   if (
     (type === "ESC" || (type === "RES" && R._escRes)) &&
     !R._escAgain &&

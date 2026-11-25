@@ -195,7 +195,8 @@ function renderS1() {
                 ["SP", "SP +2"]
               ]
                 .concat(regRule(ST, "mechSuit") || ST.lvl.ups[L] === "MECHBAT" ? [["MECHBAT", "Mech Battery +50"]] : [])
-                .concat((C.stats.HAIRMR | 0) > 0 || ST.lvl.ups[L] === "HAIRMR" ? [["HAIRMR", "Hair MR +5"]] : []),
+                .concat((C.stats.HAIRMR | 0) > 0 || ST.lvl.ups[L] === "HAIRMR" ? [["HAIRMR", "Hair MR +5"]] : [])
+                .concat((C.stats.HAIRMM | 0) > 0 || ST.lvl.ups[L] === "HAIRMM" ? [["HAIRMM", "Hair MM +50"]] : []), // Hair Mana can take MM Upgrades (not the Main MM)
               ST.lvl.ups[L] || ""
             )
       }</td>

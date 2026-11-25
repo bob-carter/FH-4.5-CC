@@ -90,7 +90,8 @@ const BB_UPS = () =>
     ["SP", "SP +2"]
   ]
     .concat(regRule(ST, "mechSuit") ? [["MECHBAT", "Mech Battery +50"]] : [])
-    .concat((C.stats.HAIRMR | 0) > 0 ? [["HAIRMR", "Hair MR +5"]] : []);
+    .concat((C.stats.HAIRMR | 0) > 0 ? [["HAIRMR", "Hair MR +5"]] : [])
+    .concat((C.stats.HAIRMM | 0) > 0 ? [["HAIRMM", "Hair MM +50"]] : []);
 const BB_SAC = [
   ["HP", "40 HP"],
   ["MM", "100 MM"],

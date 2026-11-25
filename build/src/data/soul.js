@@ -27,7 +27,7 @@ X("Sexual Learning",{},{req:"personality"});
 X("Draconic Spirit",{},{t:[["Scaly Defense",{},{DNEG:"floor(HPMAX/5)"}],["Reptilian Strength (BPD & PP ×2)",{"BPD*":2,"PP*":2}],["Mythical Might (SD & Mana cost ×2)",{"SD*":2}],["Debilitating Roar",{}],["Rapid Breath",{}],["Power Breath",{}],["Long Distant Breath",{}]],t2:[["No weakness",{}],["Western Origins (+10 Corruption)",{CORR:10}],["Eastern Origins (−10 Corruption)",{CORR:-10}],["Inexperienced",{}],["Hubris",{}],["Weak Spot",{}]]});
 X("Immortal",{},{fl:{immortal:1}});
 X("Apparition",{},{inc:"Magic Resistant,Magic Null",fl:{apparition:1,bodyOff:1},c:[["Made Physical (Milk / Semen / Anima / light)",{},0]]});
-X("Holy",{},{cp:-100,inc:"Demonic"});
+X("Holy",{},{cp:-100,inc:"Demonic,Malignus,group:Curse Traits"}); // "Because of their Blessed existence, they cannot use" Malignus and All Curse Traits (claim check v29)
 X("Demonic",{},{cp:100,inc:"Holy,Sacratus,group:Sanitization,group:Blessing Traits"}); // "Because of their Damned existence, they cannot use" Sacratus, Sanitization and Blessing Traits (claim check v28)
 X("Silver Heart",{},{cp:-50,req:"Demonic|Yin Yang Mastery"});
 X("Tarnished Heart",{},{cp:50,req:"Holy|Yin Yang Mastery"});
