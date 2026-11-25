@@ -209,6 +209,8 @@ const CONV_MODES = ["Short-Term", "Long-Term", "Permanent"];
 function convertTo(t, by, mode, src) {
   if (!t.conv) t.conv = { was: t.side || null };
   Object.assign(t.conv, { by: TAB_ID(by), mode: mode || "Short-Term", src });
+  // Heroine Fallen: when converted, her Corruption Stage is temporarily raised to Damned (engine.js reads conv.stage)
+  if (src === "Heroine Fallen") t.conv.stage = "Damned";
   t.side = sideOf(by);
   return "now on " + tabName(by) + "'s side (" + t.conv.mode + ")";
 }

@@ -23687,5 +23687,29 @@
    "b": "Curses",
    "q": "Their Cursed Transformation has increased their power. +10 BDP and +10 SP per Bestial Characteristic gained from Animalistic."
   }
+ ],
+ "b20.cross": [
+  {
+   "b": "Items",
+   "q": "Stay back! This symbol of the Christian faith has buried itself deep within the Collective Unconscious of Humanity. Using this on Near Characters with Certain Characteristics, Magic Spell Traits, Malignus, or Curse Traits will force them to waste AP to move Far from them and inflict a Minimal of 5 True Damage on All Body Parts. This Damage is Multiplied by the Number of Characteristics, Magic Spell Traits, and Curse Traits the Opponent has. If they are unable to move, the True Damage is Doubled. Can only be used Once per Turn."
+  }
+ ],
+ "b20.dancer": [
+  {
+   "b": "Body",
+   "q": "While she is on top, All Attack, Lewd, Struggle, Escape, and Violate Rolls for the Opponent she is dominating are Halved (Rounded Down). If the Opponent does manage a Successful Attack, Lewd, Struggle, Escape, or Violate Roll against her, this will completely throw off her sexual rhythm. All Attack, Struggle, Escape, Lewd and Violate Rolls for her will be Halved (Rounded Down) for 2 Turns."
+  }
+ ],
+ "s20.disenchant": [
+  {
+   "b": "Magic",
+   "q": "Finally, Enhanced Armory can be Permanently Removed if used during a Successful Short Rest or Long Rest."
+  }
+ ],
+ "s20.fallen": [
+  {
+   "b": "Magic",
+   "q": "When converted, her Corruption Stage will be temporarily raised to Damned. All other Character Stats, Traits, and Characteristics will remain the Same. There are Three Ways she can be played as:"
+  }
  ]
 }

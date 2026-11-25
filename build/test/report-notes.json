@@ -1506,11 +1506,6 @@
    "Immunities only apply where the listed thing has a code path (Smoke Bomb / Flashbang / Bael have none)."
   ],
   [
-   "Sensational Dancer",
-   "Starts on a Lewd / Violate that lands on an opponent with Evasion disabled; rhythm breaks when they succeed.",
-   "It doesn't end when she stops riding; remove it by hand."
-  ],
-  [
    "Immortal",
    "Infinite HP, the knock-out conditions, Soul Rend, Cleave and Sacrifice Exchange.",
    "\"AP reduced to 0\" counts only when their turn starts with 0 AP (spending all AP yourself doesn't count)."
@@ -1619,11 +1614,6 @@
    "Unrefined Gemstone",
    "Reaction (1 AP): absorbs an action imbued with its gem's Elemental; charged, halves that Pure Elemental's damage.",
    "Releasing the absorbed action; the Corrupted damage-potential halving."
-  ],
-  [
-   "Cross",
-   "True Damage × the listed Characteristics / Traits, ends their Sustained Spells, banishes an opposing Otherworldly Entity; carried: immune to Seal Authorities.",
-   "Driving them Far (and double damage when they can't move)."
   ],
   [
    "Spiritual Object",

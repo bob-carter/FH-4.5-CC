@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.102.0",
+  "version": "0.7.103.0",
   "changelog": [
+    {
+      "v": "0.7.103.0",
+      "date": "2026-11-25",
+      "notes": [
+        "Partial table build-out (claim check v20): the Cross drives those it affects Far for 1 AP, and doubles its True Damage when they can't move; Sensational Dancer's hold ends once she is no longer on top",
+        "Claim check v20 sample fixes: Disenchant during a Successful Rest removes Enhanced Armory permanently; Heroine Fallen raises the converted Heroine's Corruption Stage to Damned while converted"
+      ]
+    },
     {
       "v": "0.7.102.0",
       "date": "2026-11-25",

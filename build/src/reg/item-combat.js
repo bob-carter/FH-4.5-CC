@@ -464,7 +464,8 @@ REG("Poppet", {
 REG("Cross", {
   order: 5,
   // needs a Blessing; Near characters with the listed Characteristics, Magic Spell Traits or Curse Traits take 5 True Damage
-  // × that count on every body part and their Sustained Spells end (being driven Far is rule text); once per turn.
+  // × that count on every body part and their Sustained Spells end; they waste 1 AP to move Far (unable to move: the damage is
+  // doubled); once per turn.
   // Carried, it gives immunity to a summoned Demon's Authority (the Seals).
   use: {
     cost: { AP: 1 },
@@ -495,9 +496,30 @@ REG("Cross", {
                   (BYKEY[x.key].b === "BCTrait" && /Curse/.test(BYKEY[x.key].g || "")))
             ).length;
           if (!n) return "";
-          trueAll(t, 5 * n);
+          // they waste AP to move Far; if they are unable to move (no AP, a Leg / the Snake Body Bound, held in place), the
+          // True Damage is Doubled
+          const stuck =
+            (t.cur.ap | 0) < 1 ||
+            Object.keys(t.bound || {}).some(p => t.bound[p] && /Leg|Snake Body/.test(p)) ||
+            !!fxFlag(t, "noMove");
+          const d = 5 * n * (stuck ? 2 : 1);
+          trueAll(t, d);
+          let mv = "";
+          if (!stuck) {
+            t.cur.ap -= 1;
+            placeIn(t, "new");
+            mv = " · driven Far (−1 AP)";
+          }
           const s = sustainCancel(t, null, "Cross");
-          return tabName(t) + ": " + 5 * n + " True Damage to every body part" + (s ? " · " + s : "");
+          return (
+            tabName(t) +
+            ": " +
+            d +
+            " True Damage to every body part" +
+            (stuck ? " (unable to move: doubled)" : "") +
+            mv +
+            (s ? " · " + s : "")
+          );
         })
         .filter(Boolean);
       return out.length ? out.join(" · ") : "nobody Near is affected";

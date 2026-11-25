@@ -1706,6 +1706,7 @@ function compute(st) {
   // Sanctified: Truly Blessed / Profane: Truly Damned (an equipped item): that stage regardless of Corruption
   if (F.trulyBlessed) C.stage = "Blessed";
   else if (F.trulyDamned) C.stage = "Damned";
+  if (st.conv && st.conv.stage) C.stage = st.conv.stage; // converted (Heroine Fallen): that Stage while it lasts
   // dice
   C.dice = computeDice(st, C, F, S);
   // trait points used

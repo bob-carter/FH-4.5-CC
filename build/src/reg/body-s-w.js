@@ -57,6 +57,7 @@ REG("Seductive Whisper", {
 });
 REG("Sensational Dancer", {
   order: 30,
+  orders: { "always.turnStart": 30.05 },
   // riding / grinding an opponent with Evasion disabled
   send(st, o, P, t, info) {
     const type = rollInfoType(info);
@@ -86,6 +87,22 @@ REG("Sensational Dancer", {
       if (A && ["STR", "ESC"].includes(k)) {
         const d = fxNamed(st, "Sensational Dancer");
         if (d && d.flags.dancer === TAB_ID(A)) return dancerBroken(A, st);
+      }
+    },
+    // "While she is on top": it ends at the start of a turn once neither is Penetrating the other (riding stopped; a Lewd
+    // grind lasts until the next turn unless renewed)
+    turnStart(st, notes) {
+      const e = fxNamed(st, "Sensational Dancer");
+      if (!e || !e.flags || !e.flags.dancer) return;
+      const her = tabOf(e.flags.dancer),
+        id = TAB_ID(st),
+        rides =
+          her &&
+          (Object.values(her.penBy || {}).some(b => b && b.by === id) ||
+            Object.values(st.penBy || {}).some(b => b && b.by === e.flags.dancer));
+      if (!rides) {
+        removeEffect(st, e.id);
+        notes.push("Sensational Dancer: " + (her ? tabName(her) : "she") + " is no longer on top");
       }
     },
     battleEnd(st) {

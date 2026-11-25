@@ -684,6 +684,9 @@ REG("Disenchant", {
     const { o } = pickItem();
     if (!o) return "choose the item";
     o.mods = (o.mods || []).filter(x => !(x && x.spell));
+    // used during a Successful Short Rest or Long Rest (outside battle, after the rest: cur.repaired), Enhanced Armory is
+    // Permanently Removed
+    if (!inBattle() && ST.cur.repaired) o.mods = o.mods.filter(x => !(x && x.n === "Enhanced Armory"));
     (o.mods || []).forEach(x => {
       if (
         x &&

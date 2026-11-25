@@ -442,7 +442,20 @@ Version 17 tested the last queued entries. From here (user 2026-11-24, "After ev
 - **Ruling question (Open):** Beast Empowerment's "per Bestial Characteristic gained from Animalistic": the sheet doesn't record where a Bestial Characteristic came from, so every Bestial one counts.
 - **Full check:** interactions 26 / 26, rules 1249 / 1249, files 71 / 71. Tables: 1 difference (the Mirror's reaction, `mirrorMax`). Goldens 2439 / 2441: the two Mirror scenarios (its Weight is now Light's 1, not 0). Both re-recorded in one job.
 
-### How versions 2 to 19 were run (do the same)
+## Version 20 (v0.7.103.0): partial table build-out 3
+
+- **Rows built and removed (2):** checks `b20.*`, map `tools/quote-map-v20.json`. A scratchpad helper (`rowdone.js`: add the source keys, delete the mapped gap entries, drop the rows) did the bookkeeping.
+  - **Cross:** "force them to waste AP to move Far" and "If they are unable to move, the True Damage is Doubled". Those it affects now spend 1 AP and are moved Far (as Shove!), unless they can't move (no AP, a Leg or the Snake Body Bound, a `noMove` effect): then the damage is doubled.
+  - **Sensational Dancer:** "While she is on top": the hold on the Opponent now ends at the start of their turn once neither Penetrates the other. A Lewd grind lasts until then, unless renewed. Its whole line 1907 (the halving and the broken rhythm, already built) is now checked.
+- **Partial table:** 87 → 85.
+- **Sample:** seed 21051 (seeds go up by 1110 from 18831), 10 claims, 2 failed, both fixed:
+  - Disenchant: "Enhanced Armory can be Permanently Removed if used during a Successful Short Rest or Long Rest": it was only disabled. Outside battle after a Successful Rest (`cur.repaired`) it is now removed (`s20.disenchant`).
+  - Heroine Fallen: "her Corruption Stage will be temporarily raised to Damned": missing. `convertTo` sets `conv.stage` for Heroine Fallen, and compute uses a conversion's Stage while it lasts (`s20.fallen`).
+  - Passed (by the code): Horde Group Dynamics, Explosive Crash's Large radius, Wondrous Wings' fall, Girthy, Draconic Spirit's Plushy Plumage (two effects), Power Bomb, Carry!, Corrupt Transformation.
+- **Ruling questions:** none.
+- **Full check:** passed: goldens 2441 / 2441, interactions 26 / 26, tables identical, rules 1253 / 1253, files 71 / 71.
+
+### How versions 2 to 20 were run (do the same)
 1. **Dump the claims and code.** For the 40 names, write each entry's claims (`require("./claims.js").check().all`, filtered by `sec`) and its `REG(...)` block to a scratch file, and read them against `build/raw/gdoc/rulebook.txt`.
 2. **One test per entry,** in a block `// ---- claim check v3` in `build/test/rules.js`, ids `cc3.<name>`. Insert it before `// ---- Base Mechanics batch 2`. Use the helpers from the cc2 block (`pair`, `cast`, `it2`, `IT`, `wpn`, `h.give`, `h.roll`, `h.accept`, `h.go`, `compute(A).rolls.X.add`, `compute(A).dice`).
 3. **Every new check needs a rulebook quote** in `build/test/rule-sources.json` (`{b, q}`, where b is Base, Body, Soul, Physical, Magic, Items or Curses; quotes support " … "). Otherwise the build stops ("checks without a source"). Version 2 generated the quotes from each entry's claim text and validated them with `require("./rule-sources.js").find(b, q)`. Add the quotes as new keys before the file's closing brace; don't re-stringify the whole file.
