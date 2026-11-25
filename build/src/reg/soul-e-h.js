@@ -84,7 +84,8 @@ REG("Elemental Imbalance", {
     if (els.length && r.d > 0) {
       const ib = imbalanceOf(st);
       els.forEach(el => {
-        if (ib.res.includes(el)) {
+        // Elemental Break ignores anything that reduces an Elemental's damage
+        if (ib.res.includes(el) && !p.elemBreak) {
           r.d = fl(r.d / 2);
           r.txt += el + " Resistance ½ · ";
         }

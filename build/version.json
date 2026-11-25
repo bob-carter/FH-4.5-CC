@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.115.0",
+  "version": "0.7.116.0",
   "changelog": [
+    {
+      "v": "0.7.116.0",
+      "date": "2026-11-25",
+      "notes": [
+        "Claim check v33 (owner batch 7: Chastity Barrier, Fundamental Force Imbalance, Super Mode Transformation, Unseen Hand, Forge, Armor Piercing Blow, Weapon User, Elemental Break, Life Devour, Level Drain, False Shapeshifter, Devious Trap, Ambush, Sticky Goop, the Tech Savvy list, Lesser Key, Consumable Connoisseur, Mother Of A Thousand Young, Silver Heart; 241 claims tested, 162 passed at first, 79 failed: 5 fixed, 74 gaps): Fundamental Force Imbalance on an Ideal Item costs −1 ID and −5 MM per point; Forge takes Clothing for Cumbersome (80 CD) and Leaden (160 CD) items; Elemental Break ignores Elemental Imbalance's Resistance; Mother Of A Thousand Young negates Baby Bump's Weight; True Shapeshifter's changes no longer vanish at the end of a battle (only False Shapeshifter's do)",
+        "Claim check v33 sample: 1 of 10 failed: Anima's Max HP loss from Sensitivity Roll damage (a gap)"
+      ]
+    },
     {
       "v": "0.7.115.0",
       "date": "2026-11-25",

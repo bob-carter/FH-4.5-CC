@@ -1559,7 +1559,9 @@ function compute(st) {
     }
   }
   if (F.weightX && F.weightX !== 1) weight = fl(weight * F.weightX);
-  if (st.preg.stage && PREG[st.preg.stage] && PREG[st.preg.stage].w) weight += PREG[st.preg.stage].w;
+  // Baby Bump (the pregnancy Weight); Mother Of A Thousand Young Negates it
+  if (st.preg.stage && PREG[st.preg.stage] && PREG[st.preg.stage].w && !regRule(st, "pregnancyFlip"))
+    weight += PREG[st.preg.stage].w;
   weight = regReduce("extraWeight", st, weight);
   weight += (st.temps || []).reduce((a, e) => a + ((e.flags && e.flags.addWeight) | 0), 0);
   weight += fl(armorW / 4);

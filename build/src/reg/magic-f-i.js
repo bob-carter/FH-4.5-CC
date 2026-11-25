@@ -74,7 +74,7 @@ REG("False Shapeshifter", {
     use: i => {
       const t = tabOf(i.t);
       if (!t) return false;
-      const r = shapeApply(t, i.k);
+      const r = shapeApply(t, i.k, true);
       if (!r) return false;
       ST.cur.fsLeft[i.t]--;
       return tabName(t) + ": " + r + " (until the battle ends)";
@@ -262,8 +262,8 @@ REG("Fling", {
   }
 });
 // Forge's raw material: an item on their person that uses OD with at least the Weight of what is Forged (Item Recycling), or their own
-// Clothes with the CD the Weight needs (Feathery 5, Light 10, Medium 20, Heavy 40); "" = it can be used
-const FORGE_CD = { 0: 5, 1: 10, 2: 20, 4: 40 };
+// Clothes with the CD the Weight needs (Feathery 5, Light 10, Medium 20, Heavy 40, Cumbersome 80, Leaden 160); "" = it can be used
+const FORGE_CD = { 0: 5, 1: 10, 2: 20, 4: 40, 8: 80, 16: 160 }; // Feathery … Leaden
 const forgeWhy = (t, o, k) => {
   if (!k) return "choose what to Forge";
   if (!o) return "choose the raw material (an item that uses OD, or their own clothing)";

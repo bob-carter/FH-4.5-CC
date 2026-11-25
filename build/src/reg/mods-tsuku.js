@@ -121,7 +121,8 @@ function ffiItem(o) {
     const n = r.n | 0;
     if (!n || !FFI[r.b] || !FFI[r.p]) return;
     for (const k in FFI[r.b][2]) if (k in X) X[k] += FFI[r.b][2][k] * n;
-    for (const k in FFI[r.p][4]) if (k in X) X[k] += FFI[r.p][4][k] * n;
+    // the Ideal Tsukumogami Item's own penalties: −1 Max Total ID (not −2 HP) and −5 Max Total MM (not −10) per point
+    for (const k in FFI[r.p][4]) if (k in X) X[k] += (k === "HP" ? -1 : k === "MM" ? -5 : FFI[r.p][4][k]) * n;
   });
   return X;
 }

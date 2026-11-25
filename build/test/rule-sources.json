@@ -29278,5 +29278,752 @@
    "b": "Magic",
    "q": "Remove toxins and renew the body. The Effects of the following can be Negated:"
   }
+ ],
+ "v33.chaDice": [
+  {
+   "b": "Soul",
+   "q": "The last line of defense protecting the Character’s purity. This special magic is a more powerful version of the typical Mana Barrier and has the power to completely repel all Violate and Curse Rolls. Beware; it does have a limit. The Character must Roll Equal or Higher than the Opponent's Violate Roll. Successful Rolls will protect the Character and cause 5 True Damage to the Body Part or Pacification Equipment that made the Violate Roll. Failed Rolls will still protect the Character, but its protection will degrade in the process and the Opponent won’t suffer any Damage."
+  },
+  {
+   "b": "Soul",
+   "q": "0 Fails | 100 Dice"
+  },
+  {
+   "b": "Soul",
+   "q": "1 Fail | 75 Dice"
+  },
+  {
+   "b": "Soul",
+   "q": "2 Fails | 50 Dice"
+  },
+  {
+   "b": "Soul",
+   "q": "3 Fails | 25 Dice"
+  },
+  {
+   "b": "Soul",
+   "q": "4 Fails | 10 Dice"
+  }
+ ],
+ "v33.chaRepair": [
+  {
+   "b": "Soul",
+   "q": "After Five Failed Rolls, it will be destroyed. The Chastity Barrier can be repaired with Mana before it is Destroyed. This can only be done outside of Battle. The Amount of Mana needed is Determined by how much it has degraded."
+  },
+  {
+   "b": "Soul",
+   "q": "1 Fail | 100"
+  },
+  {
+   "b": "Soul",
+   "q": "2 Fails | 200"
+  },
+  {
+   "b": "Soul",
+   "q": "3 Fails | 300"
+  },
+  {
+   "b": "Soul",
+   "q": "4 Fails | 400"
+  },
+  {
+   "b": "Soul",
+   "q": "5 Fails | 500"
+  }
+ ],
+ "v33.chaLewd": [
+  {
+   "b": "Soul",
+   "q": "The Chastity Barrier does not repel Lewd Rolls. It does, however, give All Sensitivity Rolls for their Pussy and / or Cock a -20 Modifier. Additionally, Lewd Rolls will not cause it to degrade."
+  },
+  {
+   "b": "Soul",
+   "q": "The Chastity Barrier does not repel Lewd Rolls. It does, however, give All Sensitivity Rolls for their Pussy and / or Cock a -20 Modifier. Additionally, Lewd Rolls will not cause it to degrade. … Incompatible with Magic Null."
+  }
+ ],
+ "v33.ffiChar": [
+  {
+   "b": "Soul",
+   "q": "Their interactions with Physical, Magic, and Vehement within the world is a bit distorted. A Resilience to a Fundamental Force will decrease their connection to that Force while a Vulnerability will instead increase it."
+  },
+  {
+   "b": "Soul",
+   "q": "Points can be spent on Any Fundamental Force to raise their Resilience or Vulnerability to it. A Resilience and Vulnerability for the Same Fundamental Force cannot be chosen. Each Point will increase both the Bonus and Penalty of a Fundamental Force. The chosen Bonus and Penalty can be from Different Fundamental Forces and do not need to be both Resiliences or Vulnerabilities."
+  },
+  {
+   "b": "Soul",
+   "q": "Magic cannot be chosen if the Character or Item has Magic Null."
+  },
+  {
+   "b": "Soul",
+   "q": "Physical | +1 Physical Damage Negation. | -2 Max Total HP. Cannot be dropped below 1 HP."
+  },
+  {
+   "b": "Soul",
+   "q": "Magic | +1 Spell Damage Negation. | -10 Max Total MM. Cannot be dropped below 0 MM."
+  },
+  {
+   "b": "Soul",
+   "q": "Vehement | +1 Resistance Against Curse. | +1 Corruption. Cannot go beyond 200."
+  },
+  {
+   "b": "Soul",
+   "q": "Physical | +1 BPD. | +1 To All Physical Damage Received."
+  },
+  {
+   "b": "Soul",
+   "q": "Magic | +1 SD. | +1 To All Spell Damage Received."
+  },
+  {
+   "b": "Soul",
+   "q": "Vehement | -1 Corruption. Cannot go beyond -200. | -1 Resistance Against Curse."
+  }
+ ],
+ "v33.ffiItem": [
+  {
+   "b": "Soul",
+   "q": "Magic | +1 Spell Damage Negation. | -5 Max Total MM. Cannot be dropped below 0 MM."
+  },
+  {
+   "b": "Soul",
+   "q": "Physical | +1 EPD | +1 To All Physical Damage Received"
+  }
+ ],
+ "v33.superMode": [
+  {
+   "b": "Soul",
+   "q": "- Mana Recovery is Doubled."
+  },
+  {
+   "b": "Soul",
+   "q": "- All Mana Loss, Damage, and Additional Effects from Sensitivity Roll Results are Ignored. PP is still gained."
+  },
+  {
+   "b": "Soul",
+   "q": "Super Mode Costs 0 AP to Activate and Deactivate. It can be Triggered Multiple Times in Battle, but can only be used a Limited Amount of uses per Battle."
+  },
+  {
+   "b": "Soul",
+   "q": "- All Rolls are Halved (Rounded Down)."
+  },
+  {
+   "b": "Soul",
+   "q": "- Mana Recovery is Halved (Rounded Down)."
+  },
+  {
+   "b": "Soul",
+   "q": "- All Action Points are Halved (Rounded Down)."
+  },
+  {
+   "b": "Soul",
+   "q": "- All Mana Loss, Damage, and Additional Effects from Sensitivity Roll Results are Doubled."
+  },
+  {
+   "b": "Soul",
+   "q": "Lowly | 1"
+  },
+  {
+   "b": "Soul",
+   "q": "Monstrous | 2"
+  },
+  {
+   "b": "Soul",
+   "q": "Devil | 3"
+  },
+  {
+   "b": "Soul",
+   "q": "Fiend | 4"
+  },
+  {
+   "b": "Soul",
+   "q": "Lord | 5"
+  }
+ ],
+ "v33.forge": [
+  {
+   "b": "Magic",
+   "q": "Beware; this will Permanently Destroy the Item chosen. The following cannot be used to Forge a new Item."
+  },
+  {
+   "b": "Magic",
+   "q": "- Magical Girl Transformation Item"
+  },
+  {
+   "b": "Magic",
+   "q": "- Tool Conversion: Sentient Sex Doll"
+  },
+  {
+   "b": "Magic",
+   "q": "- Any Item With Magick Foci"
+  },
+  {
+   "b": "Magic",
+   "q": "- Any Item With Artifact of Power"
+  },
+  {
+   "b": "Magic",
+   "q": "Their own Clothes can be sacrificed in the creation of the Forged Item. The Amount of CD needed is Determined by the Weight of what is being Duplicated."
+  },
+  {
+   "b": "Magic",
+   "q": "Feathery | 0 | 5"
+  },
+  {
+   "b": "Magic",
+   "q": "Light | 1 | 10"
+  },
+  {
+   "b": "Magic",
+   "q": "Medium | 2 | 20"
+  },
+  {
+   "b": "Magic",
+   "q": "Heavy | 4 | 40"
+  },
+  {
+   "b": "Magic",
+   "q": "Cumbersome | 8 | 80"
+  },
+  {
+   "b": "Magic",
+   "q": "Leaden | 16 | 160"
+  }
+ ],
+ "v33.forgeEquip": [
+  {
+   "b": "Magic",
+   "q": "All Forged Items can be immediately Equipped once created."
+  }
+ ],
+ "v33.apb": [
+  {
+   "b": "Physical",
+   "q": "By focusing on the weak points within the Opponent's protection, the Character can inflict both Direct Damage to the Opponent and All Clothing that is Covering the Body Part being Targeted at once with a Physical Attack. When Targeting the Main Body, this will Damage either Clothing protecting the Chest or Stomach. Likewise, Attacks that Target Arms or Legs will need to choose either Upper or Lower for Clothing."
+  },
+  {
+   "b": "Physical",
+   "q": "This also allows them to Bypass the Protection and Damage Reduction from the following:"
+  },
+  {
+   "b": "Physical",
+   "q": "- Mana Barrier"
+  },
+  {
+   "b": "Physical",
+   "q": "- Shiny Scales"
+  },
+  {
+   "b": "Physical",
+   "q": "- Draconic Spirit"
+  },
+  {
+   "b": "Physical",
+   "q": "- Shield Bearer"
+  },
+  {
+   "b": "Physical",
+   "q": "- Metallic Frame"
+  },
+  {
+   "b": "Physical",
+   "q": "- Harden Body"
+  },
+  {
+   "b": "Physical",
+   "q": "- Determined"
+  },
+  {
+   "b": "Physical",
+   "q": "- Brace Yourself"
+  },
+  {
+   "b": "Physical",
+   "q": "Additionally, If a Physical Attack gets a number within the Top Twenty Percent of their Dice, they will inflict Double Damage."
+  }
+ ],
+ "v33.weapon": [
+  {
+   "b": "Items",
+   "q": "Can be Equipped to any particular Arm, Tail, Long Tongue, or Tentacle."
+  },
+  {
+   "b": "Items",
+   "q": "Can Target Any Character or Item. Targeting Near Characters or Items will give a -10 Penalty."
+  },
+  {
+   "b": "Items",
+   "q": "EPD and OD is Determined by Weight. The Higher the Weight, the Bigger the EPD and OD."
+  },
+  {
+   "b": "Items",
+   "q": "Light | 1 | 8 | +8 | +16"
+  },
+  {
+   "b": "Items",
+   "q": "Medium | 2 | 16 | +16 | +32"
+  },
+  {
+   "b": "Items",
+   "q": "Heavy | 4 | 32 | +32 | +64"
+  },
+  {
+   "b": "Items",
+   "q": "Cumbersome | 8 | 64 | +64 | +128"
+  },
+  {
+   "b": "Items",
+   "q": "Leaden | 16 | 128 | +128 | +256"
+  },
+  {
+   "b": "Items",
+   "q": "Weapons such as Guns and Batons belong in this category. Can Ignore 5 Damage Negation."
+  },
+  {
+   "b": "Items",
+   "q": "Weapons such as Flamethrowers and Lasers belong in this category. +5 Attack to Rolls whenever Weapon is used."
+  },
+  {
+   "b": "Items",
+   "q": "Weapons can be assigned One Physical Status Effect of choice. One-Handed Weapons, however, cannot be assigned Knock Down."
+  }
+ ],
+ "v33.elemBreak": [
+  {
+   "b": "Magic",
+   "q": "- Fuzzy Fluff … - Plushy Plumage: Eye of the Storm"
+  },
+  {
+   "b": "Magic",
+   "q": "- Shiny Scales … - Plushy Plumage: Eye of the Storm"
+  },
+  {
+   "b": "Magic",
+   "q": "- Plushy Plumage … - Plushy Plumage: Eye of the Storm"
+  },
+  {
+   "b": "Magic",
+   "q": "- Slippery Slime … - Plushy Plumage: Eye of the Storm"
+  },
+  {
+   "b": "Magic",
+   "q": "- Elemental Imbalance … - Plushy Plumage: Eye of the Storm"
+  },
+  {
+   "b": "Magic",
+   "q": "- Holy … - Plushy Plumage: Eye of the Storm"
+  },
+  {
+   "b": "Magic",
+   "q": "- Demonic … - Plushy Plumage: Eye of the Storm"
+  },
+  {
+   "b": "Magic",
+   "q": "- Elemental Resistance … - Plushy Plumage: Eye of the Storm"
+  },
+  {
+   "b": "Magic",
+   "q": "- Fuzzy Fluff: Extra Fluffy … - Plushy Plumage: Eye of the Storm"
+  },
+  {
+   "b": "Magic",
+   "q": "- Shiny Scales: Heat Lover … - Plushy Plumage: Eye of the Storm"
+  },
+  {
+   "b": "Magic",
+   "q": "- Plushy Plumage: Eye of the Storm"
+  },
+  {
+   "b": "Magic",
+   "q": "- Plushy Plumage: Eye of the Storm … - Slippery Slime: Sponge"
+  },
+  {
+   "b": "Magic",
+   "q": "- Plushy Plumage: Eye of the Storm … - Elemental Affinity"
+  }
+ ],
+ "v33.devour": [
+  {
+   "b": "Magic",
+   "q": "Lowly | 20 % | 20 %"
+  },
+  {
+   "b": "Magic",
+   "q": "Monstrous | 40 % | 40 %"
+  },
+  {
+   "b": "Magic",
+   "q": "Fiend | 80 % | 80 %"
+  },
+  {
+   "b": "Magic",
+   "q": "Lord | 100 % | 100 %"
+  },
+  {
+   "b": "Magic",
+   "q": "+5 Or Above | 200 % | 200 %"
+  },
+  {
+   "b": "Magic",
+   "q": "+4 | 180 % | 180 %"
+  },
+  {
+   "b": "Magic",
+   "q": "+3 | 160 % | 160 %"
+  },
+  {
+   "b": "Magic",
+   "q": "+1 | 120 % | 120 %"
+  },
+  {
+   "b": "Magic",
+   "q": "No Level Difference | 100 % | 100 %"
+  },
+  {
+   "b": "Magic",
+   "q": "-1 | 80 % | 80 %"
+  },
+  {
+   "b": "Magic",
+   "q": "-2 | 60 % | 60 %"
+  },
+  {
+   "b": "Magic",
+   "q": "-3 | 40 % | 40 %"
+  },
+  {
+   "b": "Magic",
+   "q": "-4 | 20 % | 20 %"
+  }
+ ],
+ "v33.levelDrain": [
+  {
+   "b": "Magic",
+   "q": "Every time they Succeed in forcing an Opponent to Orgasm (Receiving a 56 or Higher on Sensitivity), there is a chance they can weaken them. The Opponent will need to make a Resistance Roll and it must be Equal or Greater than the Sensitivity Roll that caused them to Orgasm to avoid the Level Drain. Each Successful use can allow the Character to inflict One Special Status Effect of their choosing."
+  }
+ ],
+ "v33.falseShape": [
+  {
+   "b": "Magic",
+   "q": "With the exception of their Main Body, Body Parts can be Added, Changed, or Removed. The HP for All Newly Added Body Parts have to be taken from Any Existing Body Parts they have. This will allow them to add, change, or remove the following Body Characteristics:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Bestial"
+  },
+  {
+   "b": "Magic",
+   "q": "- Multi-Armed"
+  },
+  {
+   "b": "Magic",
+   "q": "- Multi-Legged"
+  },
+  {
+   "b": "Magic",
+   "q": "- Multi-Headed"
+  },
+  {
+   "b": "Magic",
+   "q": "- Multi-Breasted"
+  },
+  {
+   "b": "Magic",
+   "q": "- Tentacle"
+  },
+  {
+   "b": "Magic",
+   "q": "- Multi-Tentacled"
+  },
+  {
+   "b": "Magic",
+   "q": "Secondary Body Characteristics cannot be used if their requirements are not meant. Mind and Personality cannot be altered. Any changes to HP and MM affect the Max of that Stat. Raising it does not Recovery Any HP or Mana. Lowering it will force them to lose Any Excess HP or Mana."
+  }
+ ],
+ "v33.trap": [
+  {
+   "b": "Physical",
+   "q": "With some ingenuity and a resourceful mind, a Character can create fun surprises for any unfortunate Opponent who happens to trigger their cleverly placed Trap. This Trap is placed at their Position and can be triggered in Two Ways."
+  },
+  {
+   "b": "Physical",
+   "q": "- An Opponent approaches it and becomes Near."
+  },
+  {
+   "b": "Physical",
+   "q": "- A Near Opponent moves away from its Position."
+  }
+ ],
+ "v33.ambush": [
+  {
+   "b": "Physical",
+   "q": "One Extra AP on their Current Turn against Opponents if they change their Position to Near them with the use of a Kunoichi Smoke Bomb, Bael: True Invisibility, Gaap: Chasm, or Activation of Certain Traits. This includes:"
+  },
+  {
+   "b": "Physical",
+   "q": "- Accelerate"
+  },
+  {
+   "b": "Physical",
+   "q": "- Haste"
+  },
+  {
+   "b": "Physical",
+   "q": "- Haste … - False Doll"
+  },
+  {
+   "b": "Physical",
+   "q": "- Haste … - Invisibility"
+  },
+  {
+   "b": "Physical",
+   "q": "- Doppelganger (Only if Opponent is Oblivious or Suspicious)"
+  },
+  {
+   "b": "Physical",
+   "q": "- Doppelganger (Only if Opponent is Oblivious or Suspicious) … - Teleportation"
+  },
+  {
+   "b": "Physical",
+   "q": "- Doppelganger (Only if Opponent is Oblivious or Suspicious) … - Exchange"
+  },
+  {
+   "b": "Physical",
+   "q": "- Doppelganger (Only if Opponent is Oblivious or Suspicious) … - Darkness Dive"
+  },
+  {
+   "b": "Physical",
+   "q": "- Charge!"
+  },
+  {
+   "b": "Physical",
+   "q": "- Charge! … - Stealth"
+  },
+  {
+   "b": "Physical",
+   "q": "- Charge! … - Afterimage"
+  }
+ ],
+ "v33.goop": [
+  {
+   "b": "Physical",
+   "q": "By taking advantage of the natural adhesive produced by their body, they can create Three Different Unique Items; Sticky Rope, Clingy Glob, and Gooey Trap. These Items can only be used with Grapple Rolls and can be Automatically Equipped upon creation. Because of how clingy they are, they will stick to anybody who attempts to Equip them, preventing them from being Unequipped unless they either Destroy them or make an Escape Roll Equal or Greater than 50. Escape can be Rolled Once per Turn against One Item. They can even be stuck onto other Items, giving the now gooped Items their sticky properties."
+  }
+ ],
+ "v33.lesserKey": [
+  {
+   "b": "Curses",
+   "q": "1. Bael | 13. Beleth | 25. Glasya-Labolas | 37. Phenex | 49. Crocell | 61. Zagan"
+  },
+  {
+   "b": "Curses",
+   "q": "2. Agares | 14. Leraje | 26. Bune | 38. Halphas | 50. Furcas | 62. Volac"
+  },
+  {
+   "b": "Curses",
+   "q": "3. Vassago | 15. Eligos | 27. Ronove | 39. Malphas | 51. Balam | 63. Andras"
+  },
+  {
+   "b": "Curses",
+   "q": "4. Samigina | 16. Zepar | 28. Berith | 40. Raum | 52. Alloces | 64. Haures"
+  },
+  {
+   "b": "Curses",
+   "q": "5. Marbas | 17. Botis | 29. Astaroth | 41. Focalor | 53. Caim | 65. Andrealphus"
+  },
+  {
+   "b": "Curses",
+   "q": "6. Valefor | 18. Bathin | 30. Forneus | 42. Vepar | 54. Murmur | 66. Cimeies"
+  },
+  {
+   "b": "Curses",
+   "q": "7. Amon | 19. Sallos | 31. Foras | 43. Sabnock | 55. Orobas | 67. Amdusias"
+  },
+  {
+   "b": "Curses",
+   "q": "8. Barbatos | 20. Purson | 32. Asmoday | 44. Shan | 56. Gremory | 68. Belial"
+  },
+  {
+   "b": "Curses",
+   "q": "9. Paimon | 21. Marax | 33. Gaap | 45. Vine | 57. Ose | 69. Decarabia"
+  },
+  {
+   "b": "Curses",
+   "q": "10. Buer | 22. Ipos | 34. Furfur | 46. Bifrons | 58. Amy | 70. Seere"
+  },
+  {
+   "b": "Curses",
+   "q": "11. Gusion | 23. Aim | 35. Marchosias | 47. Vual | 59. Orias | 71. Dantalion"
+  },
+  {
+   "b": "Curses",
+   "q": "12. Sitri | 24. Naberius | 36. Stolas | 48. Haagenti | 60. Vapula | 72. Andromalius"
+  },
+  {
+   "b": "Curses",
+   "q": "The details of the Authority each Demon possesses can be found in the Seals of Ars Goetia Item Section under Utility: Supernatural."
+  }
+ ],
+ "v33.consumable": [
+  {
+   "b": "Items",
+   "q": "Light | 1 | 2 | 4"
+  },
+  {
+   "b": "Items",
+   "q": "Medium | 2 | 3 | 5"
+  },
+  {
+   "b": "Items",
+   "q": "Heavy | 4 | 4 | 6"
+  },
+  {
+   "b": "Items",
+   "q": "Quick and easy, requiring 1 AP to Drink or Feed a Character. Runs out just as quick."
+  },
+  {
+   "b": "Items",
+   "q": "Light | 1 | 1 | 2"
+  },
+  {
+   "b": "Items",
+   "q": "Medium | 2 | 2 | 3"
+  },
+  {
+   "b": "Items",
+   "q": "Heavy | 4 | 3 | 4"
+  },
+  {"b":"Items","q":"Mmmm… Yummy! Eating Consumables can grant a number of Beneficial Effects. Once eaten, it is permanently removed from their Inventory. … There are Two Types of Consumable; Solids and Liquids."}
+ ],
+ "v33.mother": [
+  {
+   "b": "Body",
+   "q": "- Tiredness"
+  },
+  {
+   "b": "Body",
+   "q": "- Mana Redirected to Womb"
+  },
+  {
+   "b": "Body",
+   "q": "The following Penalties will be Negated:"
+  },
+  {
+   "b": "Body",
+   "q": "- Hormone Flood"
+  },
+  {
+   "b": "Body",
+   "q": "- Baby Bump"
+  },
+  {
+   "b": "Body",
+   "q": "When Impregnated, the Character will Roll a 100 Sided Dice to Determine how many Babies she will Birth. The Amount depends on what Number they Roll."
+  },
+  {
+   "b": "Body",
+   "q": "51 ~ 100 Roll | 1"
+  },
+  {
+   "b": "Body",
+   "q": "21 ~ 50 Roll | 2"
+  },
+  {
+   "b": "Body",
+   "q": "6 ~ 20 Roll | 3"
+  },
+  {
+   "b": "Body",
+   "q": "1 ~ 5 Roll | 4"
+  },
+  {
+   "b": "Body",
+   "q": "Upon giving Birth, the Penalty for Tiredness will be multiplied by the Number of Babies she has."
+  }
+ ],
+ "v33.silver": [
+  {
+   "b": "Soul",
+   "q": "Although their Body is Damned, their Soul has remained untainted. The Character is capable of utilizing Sacratus, Sanitization, and Blessing Traits, but at a Heavy Cost."
+  },
+  {
+   "b": "Soul",
+   "q": "The Strength of the Damage and Penalty is Determined by what is being used."
+  },
+  {
+   "b": "Soul",
+   "q": "Minor | -5 | -10 | -15"
+  },
+  {
+   "b": "Soul",
+   "q": "Moderate | -10 | -20 | -30"
+  },
+  {
+   "b": "Soul",
+   "q": "Major | -15 | -30 | -45"
+  },
+  {
+   "b": "Soul",
+   "q": "Monumental | -20 | -40 | -60"
+  },
+  {
+   "b": "Soul",
+   "q": "Magnificent | -25 | -50 | -75"
+  },
+  {
+   "b": "Soul",
+   "q": "What Roll is Penalized is Determined by a 6 Sided Dice."
+  },
+  {
+   "b": "Soul",
+   "q": "True Damage inflicted can be freely spread or confined to Any Number of Body Parts."
+  }
+ ],
+ "s33.gemMM": [
+  {
+   "b": "Base",
+   "q": "Mana Meter (MM) Items can have MM if they are Modified with a Gemstone."
+  }
+ ],
+ "s33.lewdSens": [
+  {
+   "b": "Base",
+   "q": "Lewd | Triggers Sensitivity Roll"
+  }
+ ],
+ "s33.explosive": [
+  {
+   "b": "Items",
+   "q": "The Type of Effect an Explosive can be given is Determined by whether it causes Physical or Magical Damage."
+  }
+ ],
+ "s33.cloth": [
+  {
+   "b": "Items",
+   "q": "Clothing can give Multiple Body Parts protection when Equipped and Each Body Part will have its own separate CD. For Clothing, only One of Each Wearable Type can be Equipped to the Same Body Part."
+  }
+ ],
+ "s33.cleanConscience": [
+  {
+   "b": "Body",
+   "q": "Dirty jokes go right over their head. Once their body has reached 1000 PP and thoroughly experienced the meaning of sex, they will finally understand, reducing their Purity. This Characteristic will be Removed and Automatically replaced with Perverted Thoughts."
+  }
+ ],
+ "s33.shatter": [
+  {
+   "b": "Soul",
+   "q": "A Failed Barrier Roll will still protect the Character."
+  }
+ ],
+ "s33.reverse": [
+  {
+   "b": "Magic",
+   "q": "- Physical Attacks made with a Ranged Weapon, Sharpshooter, Vacuum Blast, or Think Fast are Redirected back at the Opponent. Cost for Reverse is Determined by the Opponent’s Roll."
+  }
+ ],
+ "s33.hostage": [
+  {
+   "b": "Physical",
+   "q": "The captured Opponent will remain a Hostage until they have regained their ability to use Offensive Rolls again."
+  }
  ]
 }

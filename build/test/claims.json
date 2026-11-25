@@ -4987,28 +4987,28 @@
    "where": "entry Consumable Connoisseur (its data / registry record)"
   },
   "Items|Both|Light | 1 | Removed upon a Short Rest.": {
-   "s": "built",
-   "where": "entry Consumable Connoisseur (its data / registry record)"
+   "s": "gap",
+   "why": "Consumable Connoisseur: Lasting Effects (Light removed on a Short Rest, Heavy indefinitely) aren't built (claim check v33)"
   },
   "Items|Both|Medium | 2 | Removed upon a Long Rest.": {
    "s": "gap",
    "why": "Consumable Connoisseur: Lasting Effects and their Rest durations (Short Rest / Long Rest / indefinitely by weight) aren't built (the partial table)"
   },
   "Items|Both|Heavy | 4 | Lasts indefinitely.": {
-   "s": "built",
-   "where": "entry Consumable Connoisseur (its data / registry record)"
+   "s": "gap",
+   "why": "Consumable Connoisseur: Lasting Effects (Light removed on a Short Rest, Heavy indefinitely) aren't built (claim check v33)"
   },
   "Items|Both|Below is a List of Effects that a Consumable may have. All Effects has Multiple Versions. Each Versi": {
-   "s": "built",
-   "where": "entry Consumable Connoisseur (its data / registry record)"
+   "s": "text",
+   "why": "Consumable Connoisseur: a heading for the Effects list (each Version counts as one Effect)"
   },
   "Items|Only One Effect Per Consumable|Single-Turn Effects HP, Mana, and PP Effects can be Stacked. HP Restore or Reduce (Rounded Down) 20%": {
    "s": "built",
    "where": "entry Consumable Connoisseur (its data / registry record)"
   },
   "Items|Only One Effect Per Consumable|Lingering Effects Stat, Damage, and Roll Effects can be Stacked. The Turn Duration of the last Consu": {
-   "s": "built",
-   "where": "entry Consumable Connoisseur (its data / registry record)"
+   "s": "gap",
+   "why": "Consumable Connoisseur: the Lingering Effects beyond Stats and Rolls (Elemental, Sustained Spell, Tainted, Status Effect and Toxin immunity) aren't built (claim check v33)"
   },
   "Items|Only One Effect Per Consumable|Lasting Effects The Turn Duration of the last Consumable will only replace the previous one if they ": {
    "s": "gap",
@@ -21562,8 +21562,8 @@
    "where": "entry Untouched Flower (its data / registry record)"
   },
   "Body|Corruption Points Earned: +10|Her Pussy has experienced the joys of womanhood.": {
-   "s": "built",
-   "where": "entry Deflowered (its data / registry record)"
+   "s": "text",
+   "why": "Deflowered: a description"
   },
   "Body|Corruption Points Earned: +10|Incompatible with Untouched Flower. Cannot be changed by the following:": {
    "s": "built",
@@ -22038,8 +22038,8 @@
    "where": "entry Blank Slate: Womb (its data / registry record)"
   },
   "Body|Requires Breedable, Nursery, or Baby Factory|Calling her fertile would be an understatement. Her ability to make Resistance Rolls to prevent Impr": {
-   "s": "built",
-   "where": "entry Mother Of A Thousand Young (its data / registry record)"
+   "s": "gap",
+   "why": "Mother Of A Thousand Young: her Resistance Roll against Impregnation being Disabled isn't shown (Impregnation is resolved by hand) (claim check v33)"
   },
   "Body|Requires Breedable, Nursery, or Baby Factory|- Tiredness": {
    "s": "built",
@@ -27947,20 +27947,20 @@
    "where": "entry Fundamental Force Imbalance (its data / registry record)"
   },
   "Soul|Resilience|Vehement | -1 to Strength of Any Curse placed on Item. | -1 Curse when Rolled with Item.": {
-   "s": "built",
-   "where": "entry Fundamental Force Imbalance (its data / registry record)"
+   "s": "gap",
+   "why": "Fundamental Force Imbalance on an Item: the Vehement Resilience / Vulnerability (Curse Strength on the Item, Curse Rolls with it) isn't built (claim check v33)"
   },
   "Soul|Vulnerability|Physical | +1 EPD | +1 To All Physical Damage Received": {
    "s": "built",
    "where": "entry Fundamental Force Imbalance (its data / registry record)"
   },
   "Soul|Vulnerability|Magic | +1 SD for Spells Cast with Item. | +1 To All Spell Damage Received": {
-   "s": "built",
-   "where": "entry Fundamental Force Imbalance (its data / registry record)"
+   "s": "gap",
+   "why": "Fundamental Force Imbalance on an Item: Magic Vulnerability's +1 SD for Spells Cast with the Item isn't built (claim check v33)"
   },
   "Soul|Vulnerability|Vehement | +1 Curse when Rolled with Item. | +1 to Strength of Any Curse placed on Item.": {
-   "s": "built",
-   "where": "entry Fundamental Force Imbalance (its data / registry record)"
+   "s": "gap",
+   "why": "Fundamental Force Imbalance on an Item: the Vehement Resilience / Vulnerability (Curse Strength on the Item, Curse Rolls with it) isn't built (claim check v33)"
   },
   "Soul|Henshin A Go Go Baby!|Transform! The Character can switch from an Unpowered State to a Powered State, becoming a whole new": {
    "s": "built",
@@ -28123,8 +28123,8 @@
    "where": "entry Super Mode Transformation (its data / registry record)"
   },
   "Soul|Super Mode Transformation|- Can Endure Attacks during Penetration.": {
-   "s": "built",
-   "where": "entry Super Mode Transformation (its data / registry record)"
+   "s": "gap",
+   "why": "Super Mode Transformation: Enduring Attacks during Penetration isn't built (rule text) (claim check v33)"
   },
   "Soul|Super Mode Transformation|Super Mode Costs 0 AP to Activate and Deactivate. It can be Triggered Multiple Times in Battle, but ": {
    "s": "built",
@@ -28163,8 +28163,8 @@
    "why": "Super Mode Transformation: the Extra Trait(s) while active are rule text (Soul read claim by claim, 2026-10-29)"
   },
   "Soul|Heroine / Villain / Distinguished Only|The Character will begin with a Max of One Use per Battle and One Extra Trait while Super Mode is Ac": {
-   "s": "built",
-   "where": "entry Super Mode Transformation (its data / registry record)"
+   "s": "gap",
+   "why": "Super Mode Transformation: the One Extra Trait while it is Active isn't built (the uses per battle are) (claim check v33)"
   },
   "Soul|Enemy Only|Lowly | 1": {
    "s": "built",
@@ -35794,68 +35794,68 @@
    "where": "Unseen Hand: meta line (requirements and costs read from it)"
   },
   "Magic|Combat (Requires Polemokinesis)|Using an invisible force, a Character can remotely control objects around with gestures. The Damage ": {
-   "s": "built",
-   "where": "entry Unseen Hand (its data / registry record)"
+   "s": "gap",
+   "why": "Unseen Hand: its Damage as Physical augmented by Whirlwind Dance, Weapon Mastery, Full Force, Armor Piercing Blow, Reversal and Deflect isn't built (claim check v33)"
   },
   "Magic|Combat (Requires Polemokinesis)|- Whirlwind Dance": {
-   "s": "built",
-   "where": "entry Unseen Hand (its data / registry record)"
+   "s": "gap",
+   "why": "Unseen Hand: its Damage as Physical augmented by Whirlwind Dance, Weapon Mastery, Full Force, Armor Piercing Blow, Reversal and Deflect isn't built (claim check v33)"
   },
   "Magic|Combat (Requires Polemokinesis)|- Weapon Mastery": {
-   "s": "built",
-   "where": "entry Unseen Hand (its data / registry record)"
+   "s": "gap",
+   "why": "Unseen Hand: its Damage as Physical augmented by Whirlwind Dance, Weapon Mastery, Full Force, Armor Piercing Blow, Reversal and Deflect isn't built (claim check v33)"
   },
   "Magic|Combat (Requires Polemokinesis)|- Full Force": {
-   "s": "built",
-   "where": "entry Unseen Hand (its data / registry record)"
+   "s": "gap",
+   "why": "Unseen Hand: its Damage as Physical augmented by Whirlwind Dance, Weapon Mastery, Full Force, Armor Piercing Blow, Reversal and Deflect isn't built (claim check v33)"
   },
   "Magic|Combat (Requires Polemokinesis)|- Armor Piercing Blow": {
-   "s": "built",
-   "where": "entry Unseen Hand (its data / registry record)"
+   "s": "gap",
+   "why": "Unseen Hand: its Damage as Physical augmented by Whirlwind Dance, Weapon Mastery, Full Force, Armor Piercing Blow, Reversal and Deflect isn't built (claim check v33)"
   },
   "Magic|Combat (Requires Polemokinesis)|- Reversal": {
-   "s": "built",
-   "where": "entry Unseen Hand (its data / registry record)"
+   "s": "gap",
+   "why": "Unseen Hand: its Damage as Physical augmented by Whirlwind Dance, Weapon Mastery, Full Force, Armor Piercing Blow, Reversal and Deflect isn't built (claim check v33)"
   },
   "Magic|Combat (Requires Polemokinesis)|- Deflect": {
-   "s": "built",
-   "where": "entry Unseen Hand (its data / registry record)"
+   "s": "gap",
+   "why": "Unseen Hand: its Damage as Physical augmented by Whirlwind Dance, Weapon Mastery, Full Force, Armor Piercing Blow, Reversal and Deflect isn't built (claim check v33)"
   },
   "Magic|Combat (Requires Polemokinesis)|Weapon Mastery and Double Cast can be used together, giving Two Additional Unseen Hand Offensive Rol": {
-   "s": "built",
-   "where": "entry Unseen Hand (its data / registry record)"
+   "s": "gap",
+   "why": "Unseen Hand: Weapon Mastery and Double Cast together (Two Additional Unseen Hand Offensive Rolls) isn't built (claim check v33)"
   },
   "Magic|Passive|Items can be manipulated and carried with Unseen Hand for Zero Mana Cost. The Weight of Items carrie": {
-   "s": "built",
-   "where": "entry Unseen Hand (its data / registry record)"
+   "s": "gap",
+   "why": "Unseen Hand: carrying Items for Zero Mana without Weight (only with Motionless Casting), picking up Far / Distant Items, Targeting Far / Distant with them, Sticky Fingers aren't built (claim check v33)"
   },
   "Magic|Passive|Motionless Casting will allow the Character to remotely control an Unlimited Number of Items without": {
    "s": "built",
    "where": "entry Unseen Hand (its data / registry record)"
   },
   "Magic|Passive|Dropped Far or Distant Items can be picked up. Equipped Items can Target Far and Distant Opponents. ": {
-   "s": "built",
-   "where": "entry Unseen Hand (its data / registry record)"
+   "s": "gap",
+   "why": "Unseen Hand: carrying Items for Zero Mana without Weight (only with Motionless Casting), picking up Far / Distant Items, Targeting Far / Distant with them, Sticky Fingers aren't built (claim check v33)"
   },
   "Magic|Passive|Sticky Fingers will allow the Character to take Any Item from an Opponent as long as said Item isn't": {
-   "s": "built",
-   "where": "entry Unseen Hand (its data / registry record)"
+   "s": "gap",
+   "why": "Unseen Hand: carrying Items for Zero Mana without Weight (only with Motionless Casting), picking up Far / Distant Items, Targeting Far / Distant with them, Sticky Fingers aren't built (claim check v33)"
   },
   "Magic|Passive|Elemental Magic cannot be applied to Unseen Hand.": {
    "s": "built",
    "where": "fixed in v0.6.4.9 (Phase 1 sample failure); rules check p1.unseenImbue"
   },
   "Magic|Corruption Stage: Sinful Or Higher|Active | Lewd & Violate Roll | Immediate Spell | Single-Target | Tier: Moderate": {
-   "s": "built",
-   "where": "Unseen Hand: meta line (requirements and costs read from it)"
+   "s": "gap",
+   "why": "Unseen Hand: the Sinful Lewd & Violate use (Far / Distant, Evasion allowed, Penetration Stage kept) isn't built (claim check v33)"
   },
   "Magic|Corruption Stage: Sinful Or Higher|Lewd or Violate Rolls can be used against Far & Distant Characters to molest them. Unlike regular Vi": {
-   "s": "built",
-   "where": "entry Unseen Hand (its data / registry record)"
+   "s": "gap",
+   "why": "Unseen Hand: the Sinful Lewd & Violate use (Far / Distant, Evasion allowed, Penetration Stage kept) isn't built (claim check v33)"
   },
   "Magic|Corruption Stage: Sinful Or Higher|Every Successful Violate Roll with Unseen Hand that advances a Stage of Penetration will allow All F": {
-   "s": "built",
-   "where": "entry Unseen Hand (its data / registry record)"
+   "s": "gap",
+   "why": "Unseen Hand: the Sinful Lewd & Violate use (Far / Distant, Evasion allowed, Penetration Stage kept) isn't built (claim check v33)"
   },
   "Magic|Hold|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Any | Undodgeable | R": {
    "s": "built",
@@ -40306,8 +40306,8 @@
    "where": "entry Anima (its data / registry record)"
   },
   "Magic|Damage|Damage, both directly from Attacks and Sensitivity Rolls, will do more than simply reduce the HP of ": {
-   "s": "built",
-   "where": "entry Anima (its data / registry record)"
+   "s": "gap",
+   "why": "Anima: the Max HP loss from damage is built for Attacks and Spells, not for Sexual Damage from Sensitivity Rolls (claim check v33 sample)"
   },
   "Magic|Damage|Ex:": {
    "s": "flavour",
@@ -40710,52 +40710,52 @@
    "where": "entry Level Drain (its data / registry record)"
   },
   "Magic|Corruption Stage: Damned|How Level Drain behaves depends on who is being drained.": {
-   "s": "built",
-   "where": "entry Level Drain (its data / registry record)"
+   "s": "text",
+   "why": "Level Drain: a heading (how it behaves depends on who is drained)"
   },
   "Magic|Heroine, Villain, or Distinguished|They will Lose 1 Level along with All Stat Bonuses and Traits that they had gained with that Level. ": {
-   "s": "built",
-   "where": "entry Level Drain (its data / registry record)"
+   "s": "gap",
+   "why": "Level Drain: the Level comes back after every battle; the Stat Bonuses and Traits of that Level aren't taken (claim check v33)"
   },
   "Magic|Heroine, Villain, or Distinguished|They gain EP equivalent to the Max EP needed to reach the Level they stole from their Opponent. If t": {
-   "s": "built",
-   "where": "entry Level Drain (its data / registry record)"
+   "s": "gap",
+   "why": "Level Drain: the Drainer gaining the EP of the stolen Level isn't built (claim check v33)"
   },
   "Magic|Enemy|All stolen Stat Bonuses and Traits are added to the Enemy.": {
-   "s": "built",
-   "where": "entry Level Drain (its data / registry record)"
+   "s": "gap",
+   "why": "Level Drain: an Enemy keeping the stolen Stat Bonuses and Traits, the Levels returned if the Drainer is Defeated by them, and the Max of Five per Battle aren't built (claim check v33)"
   },
   "Magic|Enemy|If the Character is Defeated by the Opponent they Drained, All Levels taken from them will be return": {
-   "s": "built",
-   "where": "entry Level Drain (its data / registry record)"
+   "s": "gap",
+   "why": "Level Drain: an Enemy keeping the stolen Stat Bonuses and Traits, the Levels returned if the Drainer is Defeated by them, and the Max of Five per Battle aren't built (claim check v33)"
   },
   "Magic|Enemy|The Penalties they receive depends on their Enemy Tier. All Max HP Loss is Rounded Down. Which is se": {
-   "s": "built",
-   "where": "entry Level Drain (its data / registry record)"
+   "s": "gap",
+   "why": "Level Drain against Enemies (Max HP / Max Mana Loss by Category on a d2, the Character's Recovery, a Trait lost every second Drain) isn't built (claim check v33)"
   },
   "Magic|2. Max Mana Loss|Lowly | 100% | 200": {
-   "s": "built",
-   "where": "entry Level Drain (its data / registry record)"
+   "s": "gap",
+   "why": "Level Drain against Enemies (Max HP / Max Mana Loss by Category on a d2, the Character's Recovery, a Trait lost every second Drain) isn't built (claim check v33)"
   },
   "Magic|2. Max Mana Loss|Monstrous | 80% | 400": {
-   "s": "built",
-   "where": "entry Level Drain (its data / registry record)"
+   "s": "gap",
+   "why": "Level Drain against Enemies (Max HP / Max Mana Loss by Category on a d2, the Character's Recovery, a Trait lost every second Drain) isn't built (claim check v33)"
   },
   "Magic|2. Max Mana Loss|Devil | 60% | 600": {
-   "s": "built",
-   "where": "entry Level Drain (its data / registry record)"
+   "s": "gap",
+   "why": "Level Drain against Enemies (Max HP / Max Mana Loss by Category on a d2, the Character's Recovery, a Trait lost every second Drain) isn't built (claim check v33)"
   },
   "Magic|2. Max Mana Loss|Fiend | 40% | 800": {
-   "s": "built",
-   "where": "entry Level Drain (its data / registry record)"
+   "s": "gap",
+   "why": "Level Drain against Enemies (Max HP / Max Mana Loss by Category on a d2, the Character's Recovery, a Trait lost every second Drain) isn't built (claim check v33)"
   },
   "Magic|2. Max Mana Loss|Lord | 20% | 1000": {
-   "s": "built",
-   "where": "entry Level Drain (its data / registry record)"
+   "s": "gap",
+   "why": "Level Drain against Enemies (Max HP / Max Mana Loss by Category on a d2, the Character's Recovery, a Trait lost every second Drain) isn't built (claim check v33)"
   },
   "Magic|2. Max Mana Loss|Every Second Successful Level Drain will instead force the Enemy to lose 1 Trait. The Character can ": {
-   "s": "built",
-   "where": "entry Level Drain (its data / registry record)"
+   "s": "gap",
+   "why": "Level Drain against Enemies (Max HP / Max Mana Loss by Category on a d2, the Character's Recovery, a Trait lost every second Drain) isn't built (claim check v33)"
   },
   "Magic|Fashionista|Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Major": {
    "s": "built",
@@ -40862,8 +40862,8 @@
    "where": "entry Forge (its data / registry record)"
   },
   "Magic|Item Recycling|Items on their person that uses OD can be sacrificed in the creation of the Forged Item. Those Items": {
-   "s": "built",
-   "where": "entry Forge (its data / registry record)"
+   "s": "gap",
+   "why": "Forge: Several Items with a Combined Weight can't be sacrificed together (one Item, its own Weight) (claim check v33)"
   },
   "Magic|Item Recycling|Beware; this will Permanently Destroy the Item chosen. The following cannot be used to Forge a new I": {
    "s": "built",
@@ -41414,16 +41414,16 @@
    "where": "entry False Shapeshifter (its data / registry record)"
   },
   "Magic|False Shapeshifter|- General": {
-   "s": "built",
-   "where": "entry False Shapeshifter (its data / registry record)"
+   "s": "gap",
+   "why": "False Shapeshifter: the General, Upper and Lower Main Characteristics other than Form and Breast aren't offered (only their Secondaries) (claim check v33)"
   },
   "Magic|False Shapeshifter|- Upper": {
-   "s": "built",
-   "where": "entry False Shapeshifter (its data / registry record)"
+   "s": "gap",
+   "why": "False Shapeshifter: the General, Upper and Lower Main Characteristics other than Form and Breast aren't offered (only their Secondaries) (claim check v33)"
   },
   "Magic|False Shapeshifter|- Lower": {
-   "s": "built",
-   "where": "entry False Shapeshifter (its data / registry record)"
+   "s": "gap",
+   "why": "False Shapeshifter: the General, Upper and Lower Main Characteristics other than Form and Breast aren't offered (only their Secondaries) (claim check v33)"
   },
   "Magic|False Shapeshifter|- Bestial": {
    "s": "built",
@@ -41482,8 +41482,8 @@
    "where": "entry False Shapeshifter (its data / registry record)"
   },
   "Magic|False Shapeshifter|All alterations can be Removed by either changing it back with False Shapeshifter or at the End of B": {
-   "s": "built",
-   "where": "entry False Shapeshifter (its data / registry record)"
+   "s": "gap",
+   "why": "False Shapeshifter: Removed Characteristics aren't restored at the End of Battle, and keeping the alterations after Battle isn't offered (claim check v33)"
   },
   "Magic|Baleful Transformation|Active | Offensive Roll | Immediate Spell | Single-Target / AOE / Omni | Tier: Monumental": {
    "s": "built",
@@ -42526,32 +42526,32 @@
    "where": "entry Devious Trap (its data / registry record)"
   },
   "Physical|Active|When entering or leaving a Position with a Trap, the Opponent must make a Successful Evasion Roll ag": {
-   "s": "built",
-   "where": "entry Devious Trap (its data / registry record)"
+   "s": "gap",
+   "why": "Devious Trap: Evasion against Every Roll used to create the Trap and the Trap's own Position aren't built (one roll of 50 on the setter's Position) (claim check v33)"
   },
   "Physical|Active|There are Two Main Components to the creation of a Devious Trap; Items and Set Up Time.": {
    "s": "flavour",
    "why": "Phase 1 sample 2026-11-15: introduction to Devious Trap"
   },
   "Physical|Item|What Item is used Determines what Effect the Trap will have and the Roll used to Determine its Stren": {
-   "s": "built",
-   "where": "entry Devious Trap (its data / registry record)"
+   "s": "gap",
+   "why": "Devious Trap: Traps made of Items (Weapons, Shields, Pacification Equipment), their HP, Set Up Time Actions and Escape / Struggle against them aren't built (claim check v33)"
   },
   "Physical|Item|All Traps have HP. Their HP is Equivalent to the Total HP of All Items used in its creation. Traps c": {
-   "s": "built",
-   "where": "entry Devious Trap (its data / registry record)"
+   "s": "gap",
+   "why": "Devious Trap: Traps made of Items (Weapons, Shields, Pacification Equipment), their HP, Set Up Time Actions and Escape / Struggle against them aren't built (claim check v33)"
   },
   "Physical|Weapons|Roll Used: Attack.": {
-   "s": "built",
-   "where": "entry Devious Trap (its data / registry record)"
+   "s": "gap",
+   "why": "Devious Trap: Traps made of Items (Weapons, Shields, Pacification Equipment), their HP, Set Up Time Actions and Escape / Struggle against them aren't built (claim check v33)"
   },
   "Physical|Weapons|Effect: Inflict Physical Damage Equivalent to the Weapon used. Multiple Weapons can be used, adding ": {
    "s": "gap",
    "why": "Devious Trap: the landing effect (weapon damage, Pacification Equipment, Launcher) is rule text (the partial table)"
   },
   "Physical|Shields|Roll Used: None.": {
-   "s": "built",
-   "where": "entry Devious Trap (its data / registry record)"
+   "s": "gap",
+   "why": "Devious Trap: Traps made of Items (Weapons, Shields, Pacification Equipment), their HP, Set Up Time Actions and Escape / Struggle against them aren't built (claim check v33)"
   },
   "Physical|Shields|Effect: Protects Trap from Damage. Adds the HP of the Shield used and allows it to Negate Damage to ": {
    "s": "gap",
@@ -42562,8 +42562,8 @@
    "why": "Devious Trap: its Shields' Damage Negation Dice (Max Trap HP ÷ 5) aren't built: the trap has no HP (claim check v32 sample)"
   },
   "Physical|Pacification Equipment|Roll Used: Depends on Pacification Equipment.": {
-   "s": "built",
-   "where": "entry Devious Trap (its data / registry record)"
+   "s": "gap",
+   "why": "Devious Trap: Traps made of Items (Weapons, Shields, Pacification Equipment), their HP, Set Up Time Actions and Escape / Struggle against them aren't built (claim check v33)"
   },
   "Physical|Pacification Equipment|Effect: Activates the Effect of the Pacification Equipment used. Each Pacification Equipment used mu": {
    "s": "gap",
@@ -42574,20 +42574,20 @@
    "why": "Devious Trap: the landing effect (weapon damage, Pacification Equipment, Launcher) is rule text (the partial table)"
   },
   "Physical|Roll Used: Grapple|Trap will Deactivate and will not Trigger again unless given more Restraint Pacification Equipment. ": {
-   "s": "built",
-   "where": "entry Devious Trap (its data / registry record)"
+   "s": "gap",
+   "why": "Devious Trap: Traps made of Items (Weapons, Shields, Pacification Equipment), their HP, Set Up Time Actions and Escape / Struggle against them aren't built (claim check v33)"
   },
   "Physical|Set Up Time|This determines how many Actions it can perform against the Opponent who Triggered it. The Amount of": {
-   "s": "built",
-   "where": "entry Devious Trap (its data / registry record)"
+   "s": "gap",
+   "why": "Devious Trap: Traps made of Items (Weapons, Shields, Pacification Equipment), their HP, Set Up Time Actions and Escape / Struggle against them aren't built (claim check v33)"
   },
   "Physical|Set Up Time|Once Triggered, the Trap will perform its Actions Once per Turn on the Opponent who Triggered it unt": {
-   "s": "built",
-   "where": "entry Devious Trap (its data / registry record)"
+   "s": "gap",
+   "why": "Devious Trap: Traps made of Items (Weapons, Shields, Pacification Equipment), their HP, Set Up Time Actions and Escape / Struggle against them aren't built (claim check v33)"
   },
   "Physical|Set Up Time|Escape and Struggle Rolls will be made against the Specific Item and its Roll.": {
-   "s": "built",
-   "where": "entry Devious Trap (its data / registry record)"
+   "s": "gap",
+   "why": "Devious Trap: Traps made of Items (Weapons, Shields, Pacification Equipment), their HP, Set Up Time Actions and Escape / Struggle against them aren't built (claim check v33)"
   },
   "Physical|Active|The Character can hide themselves from Opponents at the beginning of Any Battle. While hidden, All O": {
    "s": "built",
@@ -42694,8 +42694,8 @@
    "where": "entry Ambush (its data / registry record)"
   },
   "Physical|Passive|Will only Activate Once per Opponent per Turn. #3": {
-   "s": "built",
-   "where": "entry Ambush (its data / registry record)"
+   "s": "gap",
+   "why": "Ambush: Once per Turn in all, not Once per Opponent per Turn (claim check v33)"
   },
   "Physical|Sticky Fingers|Active | Grapple Roll": {
    "s": "built",
@@ -43262,52 +43262,52 @@
    "why": "Sticky Goop: its Sticky Rope, Clingy Glob and Gooey Trap are plain found items; their effects and the owner's immunity aren't built (the partial table)"
   },
   "Physical|Active|All Sticky Goop Items have OD. How much OD they have is Directly Equivalent to the Amount of HP the ": {
-   "s": "built",
-   "where": "entry Sticky Goop (its data / registry record)"
+   "s": "gap",
+   "why": "Sticky Goop: the Items' OD from the HP spent isn't built (claim check v33)"
   },
   "Physical|Sticky Rope|Allows Character to Target Far or Distant both Characters and Items if used on the Same Turn it was ": {
-   "s": "built",
-   "where": "entry Sticky Goop (its data / registry record)"
+   "s": "gap",
+   "why": "Sticky Goop: Sticky Rope (Far / Distant Grapple, pulling for 1 / 2 AP, Knock Down, Escape against it) isn't built (claim check v33)"
   },
   "Physical|Sticky Rope|- Distant to Far: 1 AP": {
-   "s": "built",
-   "where": "entry Sticky Goop (its data / registry record)"
+   "s": "gap",
+   "why": "Sticky Goop: Sticky Rope (Far / Distant Grapple, pulling for 1 / 2 AP, Knock Down, Escape against it) isn't built (claim check v33)"
   },
   "Physical|Sticky Rope|- Far to Near: 2 AP": {
-   "s": "built",
-   "where": "entry Sticky Goop (its data / registry record)"
+   "s": "gap",
+   "why": "Sticky Goop: Sticky Rope (Far / Distant Grapple, pulling for 1 / 2 AP, Knock Down, Escape against it) isn't built (claim check v33)"
   },
   "Physical|Sticky Rope|Opponents can Remove the Rope off them by making a Successful Escape Roll against the Original Grapp": {
-   "s": "built",
-   "where": "entry Sticky Goop (its data / registry record)"
+   "s": "gap",
+   "why": "Sticky Goop: Sticky Rope (Far / Distant Grapple, pulling for 1 / 2 AP, Knock Down, Escape against it) isn't built (claim check v33)"
   },
   "Physical|Sticky Rope|Pulling will inflict Knock Down unless the Character is Immune. Cannot pull Lead Weight Characters. ": {
-   "s": "built",
-   "where": "entry Sticky Goop (its data / registry record)"
+   "s": "gap",
+   "why": "Sticky Goop: Sticky Rope (Far / Distant Grapple, pulling for 1 / 2 AP, Knock Down, Escape against it) isn't built (claim check v33)"
   },
   "Physical|Clingy Glob|Weight: Medium | Held": {
-   "s": "built",
-   "where": "entry Sticky Goop (its data / registry record)"
+   "s": "gap",
+   "why": "Sticky Goop: Clingy Glob (Medium, Held; launched at any range, its Weight added to what it sticks to) isn't built (claim check v33)"
   },
   "Physical|Clingy Glob|A ball of adhesive that can be launched at Near, Far, and Distant Opponents to restrain Limbs or Ite": {
-   "s": "built",
-   "where": "entry Sticky Goop (its data / registry record)"
+   "s": "gap",
+   "why": "Sticky Goop: Clingy Glob (Medium, Held; launched at any range, its Weight added to what it sticks to) isn't built (claim check v33)"
   },
   "Physical|Gooey Trap|Weight: Heavy | Held": {
-   "s": "built",
-   "where": "entry Sticky Goop (its data / registry record)"
+   "s": "gap",
+   "why": "Sticky Goop: Gooey Trap (Heavy, Held; a Trap Triggered every Turn, sticky Dropped Items, Escape against its Grapple Roll) isn't built (claim check v33)"
   },
   "Physical|Gooey Trap|A Character can Drop this web of stickiness to stall anyone unfortunate enough to step into it. This": {
-   "s": "built",
-   "where": "entry Sticky Goop (its data / registry record)"
+   "s": "gap",
+   "why": "Sticky Goop: Gooey Trap (Heavy, Held; a Trap Triggered every Turn, sticky Dropped Items, Escape against its Grapple Roll) isn't built (claim check v33)"
   },
   "Physical|Gooey Trap|Any Trap placed will be given its own Position to keep track of it. Adding Multiple Traps at the Sam": {
-   "s": "built",
-   "where": "entry Sticky Goop (its data / registry record)"
+   "s": "gap",
+   "why": "Sticky Goop: Gooey Trap (Heavy, Held; a Trap Triggered every Turn, sticky Dropped Items, Escape against its Grapple Roll) isn't built (claim check v33)"
   },
   "Physical|Gooey Trap|The Strength of the Trap is Determined by their Grapple Roll when Dropping it. While the Opponent is": {
-   "s": "built",
-   "where": "entry Sticky Goop (its data / registry record)"
+   "s": "gap",
+   "why": "Sticky Goop: Gooey Trap (Heavy, Held; a Trap Triggered every Turn, sticky Dropped Items, Escape against its Grapple Roll) isn't built (claim check v33)"
   },
   "Physical|Active|The Character can avoid making a Sensitivity Roll with a Successful Struggle Roll. In order for it t": {
    "s": "built",
@@ -45178,52 +45178,52 @@
    "where": "Tech Savvy needs Studious, Intellectualist or Belletristic (req; tech.req) and a Tech body or item (the list)"
   },
   "Physical|Tech Savvy|- Cybernetics": {
-   "s": "built",
-   "where": "Tech Savvy needs Studious, Intellectualist or Belletristic (req; tech.req) and a Tech body or item (the list)"
+   "s": "gap",
+   "why": "Tech Savvy: needing one of Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, the Tool Conversions, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge to use the Traits isn't enforced (claim check v33)"
   },
   "Physical|Tech Savvy|- Metallic Frame": {
-   "s": "built",
-   "where": "Tech Savvy needs Studious, Intellectualist or Belletristic (req; tech.req) and a Tech body or item (the list)"
+   "s": "gap",
+   "why": "Tech Savvy: needing one of Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, the Tool Conversions, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge to use the Traits isn't enforced (claim check v33)"
   },
   "Physical|Tech Savvy|- R.A.P.E": {
-   "s": "built",
-   "where": "Tech Savvy needs Studious, Intellectualist or Belletristic (req; tech.req) and a Tech body or item (the list)"
+   "s": "gap",
+   "why": "Tech Savvy: needing one of Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, the Tool Conversions, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge to use the Traits isn't enforced (claim check v33)"
   },
   "Physical|Tech Savvy|- Transformative Mech Suit": {
-   "s": "built",
-   "where": "Tech Savvy needs Studious, Intellectualist or Belletristic (req; tech.req) and a Tech body or item (the list)"
+   "s": "gap",
+   "why": "Tech Savvy: needing one of Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, the Tool Conversions, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge to use the Traits isn't enforced (claim check v33)"
   },
   "Physical|Tech Savvy|- Power Armor": {
-   "s": "built",
-   "where": "Tech Savvy needs Studious, Intellectualist or Belletristic (req; tech.req) and a Tech body or item (the list)"
+   "s": "gap",
+   "why": "Tech Savvy: needing one of Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, the Tool Conversions, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge to use the Traits isn't enforced (claim check v33)"
   },
   "Physical|Tech Savvy|- Tool Conversion: War Trophy (Robotification Only)": {
-   "s": "built",
-   "where": "Tech Savvy needs Studious, Intellectualist or Belletristic (req; tech.req) and a Tech body or item (the list)"
+   "s": "gap",
+   "why": "Tech Savvy: needing one of Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, the Tool Conversions, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge to use the Traits isn't enforced (claim check v33)"
   },
   "Physical|Tech Savvy|- Tool Conversion: Perverse Palladium (Robotification Only)": {
-   "s": "built",
-   "where": "Tech Savvy needs Studious, Intellectualist or Belletristic (req; tech.req) and a Tech body or item (the list)"
+   "s": "gap",
+   "why": "Tech Savvy: needing one of Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, the Tool Conversions, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge to use the Traits isn't enforced (claim check v33)"
   },
   "Physical|Tech Savvy|- Tool Conversion: Battery Bitch": {
-   "s": "built",
-   "where": "Tech Savvy needs Studious, Intellectualist or Belletristic (req; tech.req) and a Tech body or item (the list)"
+   "s": "gap",
+   "why": "Tech Savvy: needing one of Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, the Tool Conversions, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge to use the Traits isn't enforced (claim check v33)"
   },
   "Physical|Tech Savvy|- Cellphone": {
-   "s": "built",
-   "where": "Tech Savvy needs Studious, Intellectualist or Belletristic (req; tech.req) and a Tech body or item (the list)"
+   "s": "gap",
+   "why": "Tech Savvy: needing one of Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, the Tool Conversions, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge to use the Traits isn't enforced (claim check v33)"
   },
   "Physical|Tech Savvy|- Augmented Reality Visor": {
-   "s": "built",
-   "where": "Tech Savvy needs Studious, Intellectualist or Belletristic (req; tech.req) and a Tech body or item (the list)"
+   "s": "gap",
+   "why": "Tech Savvy: needing one of Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, the Tool Conversions, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge to use the Traits isn't enforced (claim check v33)"
   },
   "Physical|Tech Savvy|- Fulgur": {
-   "s": "built",
-   "where": "Tech Savvy needs Studious, Intellectualist or Belletristic (req; tech.req) and a Tech body or item (the list)"
+   "s": "gap",
+   "why": "Tech Savvy: needing one of Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, the Tool Conversions, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge to use the Traits isn't enforced (claim check v33)"
   },
   "Physical|Tech Savvy|- Polarity Charge": {
-   "s": "built",
-   "where": "Tech Savvy needs Studious, Intellectualist or Belletristic (req; tech.req) and a Tech body or item (the list)"
+   "s": "gap",
+   "why": "Tech Savvy: needing one of Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor, the Tool Conversions, Cellphone, Augmented Reality Visor, Fulgur or Polarity Charge to use the Traits isn't enforced (claim check v33)"
   },
   "Physical|Tech Savvy|All Tech Savvy Traits can be used on Near, Far, and Distant Characters or Items.": {
    "s": "built",

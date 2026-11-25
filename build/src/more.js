@@ -864,7 +864,8 @@ function shapeUI(st, extra) {
       : `<span class="small muted">Nothing to change here</span>`)
   );
 }
-function shapeApply(st, v) {
+// temp: False Shapeshifter's alterations (shaped 1, removed at the End of Battle); True Shapeshifter's stay (shaped 2)
+function shapeApply(st, v, temp) {
   const [k, x] = (v || "").split(/:(.*)/);
   if (k === "rm") {
     const o = st.chars.find(c => c.id === x);
@@ -876,7 +877,7 @@ function shapeApply(st, v) {
     const e = BYKEY[x];
     if (e.s === "Main")
       st.chars = st.chars.filter(c => !(BYKEY[c.key] && BYKEY[c.key].g === e.g && BYKEY[c.key].s === "Main"));
-    st.chars.push({ id: uid(), key: x, tier: 0, tier2: 0, v: 0, k: {}, c: {}, on: true, shaped: 1 });
+    st.chars.push({ id: uid(), key: x, tier: 0, tier2: 0, v: 0, k: {}, c: {}, on: true, shaped: temp ? 1 : 2 });
     return "added " + e.n;
   }
   return "";
@@ -1161,7 +1162,7 @@ function moreBattleEnd(st) {
       delete c.styleWas;
     }
   });
-  st.chars = st.chars.filter(o => !o.shaped);
+  st.chars = st.chars.filter(o => o.shaped !== 1); // False Shapeshifter's alterations end with the battle
   delete st.cur.fsLeft;
   delete st.cur.rewound;
   delete st.cur.phaseInv;
