@@ -580,7 +580,35 @@ const RAPE_IMM_L = [
   ],
   RAPE_IMM_G = ["Vitakinesis", "Animakinesis", "Hemokinesis", "Polymorphism", "Sanitization"];
 REG("Refined Automatonic Pacification Equipment (R.A.P.E)", {
+  order: 20,
   rules: { scentless: 1 }, // Nosey Snout can't smell them
+  // Mana at Zero: shut down, no longer able to fight
+  block(st) {
+    if (inBattle() && (st.cur.mm | 0) <= 0) return ["R.A.P.E", "Mana is Zero: shut down"];
+  },
+  // the Power Source: Costs for its two Kinesis groups Halved (Rounded Down)
+  manaCost(st, o, v) {
+    const A = advOf(o, BYKEY[o.key]),
+      ts = curTraitSpell();
+    if (A.power && ts && ts.e && (TECH_SRC[A.power] || []).includes(ts.e.g)) return fl(v / 2);
+  },
+  // Wheels / Tracks: changing Positions costs no AP
+  moveCost(st, o, c) {
+    return advOf(o, BYKEY[o.key]).move === "Wheels / Tracks" ? 0 : c;
+  },
+  // Stationary: no change of Position without Magic; Wheels / Tracks: all of them at 0 HP
+  moveStop(st, o) {
+    const m = advOf(o, BYKEY[o.key]).move,
+      c = computeFor(st),
+      W = c.parts.filter(p => /Leg/.test(p.n));
+    if (m === "Stationary") return tabName(st) + " is Stationary: it can't change Position without Magic.";
+    if (m === "Wheels / Tracks" && W.length && W.every(p => c.hpOf(p.n) <= 0))
+      return tabName(st) + "'s wheels / tracks are all at 0 HP: it can't change Position.";
+  },
+  // inorganic body: Immune to Equipping Items
+  equipDeny() {
+    return "R.A.P.E can't Equip Items";
+  },
   // inorganic body: immune to every Status Effect, the listed entries, Consumables / Concoctions / Ointments, and five Magic groups
   immune: RAPE_IMM_L,
   immuneTest(st, o, n, b, e) {

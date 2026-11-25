@@ -888,6 +888,10 @@ REG("Draconic Spirit", {
   epGain(st, o, n) {
     return (o.tier2 | 0) === 4 ? fl(n / 2) : n;
   },
+  // Mythical Might: Spell Damage (its data) and Mana Cost Doubled
+  manaCost(st, o, v) {
+    if ((o.tier | 0) === 2) return v * 2;
+  },
   // Trait boosts while it's active (boosts.js reads TRAIT_BOOSTS, filled from here)
   boosts: {
     traits: {

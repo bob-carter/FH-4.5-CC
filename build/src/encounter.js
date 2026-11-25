@@ -1778,6 +1778,19 @@ const ENC_ACT = {
                 ? 2
                 : 1
           : 0;
+      // Divine Healer: Aggressive Care rolling within the Bottom Percent will not Damage Allies
+      if (
+        !AC &&
+        A0 &&
+        A0 !== ST &&
+        isAlly(A0, ST) &&
+        regRule(A0, "aggressiveCare") &&
+        regRule(A0, "aggressiveCareSafe") &&
+        p.pct != null
+      ) {
+        msg += "Aggressive Care (Divine Healer): no damage to an ally · ";
+        d = 0;
+      }
       if (AC) {
         const hl = d * AC;
         ST.hp[part] = Math.min(C.maxOf(part), C.hpOf(part) + fl(hl * blessedF(ST, "Loved Existence")));

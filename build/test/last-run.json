@@ -1,1 +1,1 @@
-{"total":2441,"match":2441,"bad":[],"fresh":[],"gone":[]}
+{"total":2441,"match":2439,"bad":[{"id":"Physical:Gremlin|H","step":"entry action","i":14,"what":["state","log"],"err":"","was":""},{"id":"Physical:Gremlin|E","step":"entry action","i":14,"what":["state","log"],"err":"","was":""}],"fresh":[],"gone":[]}

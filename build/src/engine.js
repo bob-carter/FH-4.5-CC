@@ -839,6 +839,8 @@ function itemProps(e, o) {
   const wear = !held && !ins;
   if (o && o.wSet && WEIGHTS[o.wSet] != null) w = WEIGHTS[o.wSet]; // a rolled Weight (Scavenger)
   if (o && o.odMax != null && o.wSet) od = o.odMax; // and its rolled OD
+  if (o && o.combo && o.combo.craft && BYKEY[o.combo.craft.key])
+    w += itemProps(BYKEY[o.combo.craft.key], o.combo.craft).w | 0; // Combo Craft: Base + Craft
   w = modWeight(o, w, false);
   od = modOD(o, od);
   if (o && o.shiftOD != null) od = o.shiftOD; // Item Shift: always the OD of its Original Form
@@ -2102,7 +2104,13 @@ function computeDice(st, C, F, S) {
     dis.add("EVA");
     why.pen = "Penetrating with a Cock: Evasion disabled";
   }
-  if (F.rapeAllowed) OFFR.filter(r => !F.rapeAllowed.includes(r)).forEach(r => dis.add(r));
+  if (F.rapeAllowed) {
+    D.rapeOnly = new Set();
+    OFFR.filter(r => !F.rapeAllowed.includes(r)).forEach(r => {
+      if (!dis.has(r)) D.rapeOnly.add(r); // a Trait's roll of this kind can still be made
+      dis.add(r);
+    });
+  }
   D.disabled = dis;
   D.why = why;
   // horde offensive dice

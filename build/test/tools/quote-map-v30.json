@@ -1,0 +1,611 @@
+{
+ "v30.cyLocal": [
+  [
+   "Cybernetics",
+   [
+    4320
+   ]
+  ]
+ ],
+ "v30.cyLegBoost": [
+  [
+   "Leg Mods",
+   [
+    4376
+   ]
+  ]
+ ],
+ "v30.cySpeed": [
+  [
+   "Leg Mods",
+   [
+    4378
+   ]
+  ]
+ ],
+ "v30.cyTank": [
+  [
+   "Breast Mods",
+   [
+    4432
+   ]
+  ]
+ ],
+ "v30.cyBalls": [
+  [
+   "Balls Mods",
+   [
+    4496
+   ]
+  ]
+ ],
+ "v30.cyTongue": [
+  [
+   "Balls Mods",
+   [
+    4498
+   ]
+  ],
+  [
+   "Beast Tongue",
+   [
+    4546
+   ]
+  ]
+ ],
+ "v30.cyTent": [
+  [
+   "Tentacle",
+   [
+    4606
+   ]
+  ]
+ ],
+ "v30.cyMulti": [
+  [
+   "Multi-Armed",
+   [
+    4582
+   ]
+  ],
+  [
+   "Multi-Legged",
+   [
+    4588
+   ]
+  ],
+  [
+   "Multi-Headed",
+   [
+    4594
+   ]
+  ]
+ ],
+ "v30.cyMagick": [
+  [
+   "Magicktech Mods",
+   [
+    4412,
+    4416
+   ]
+  ]
+ ],
+ "v30.cyLongRest": [
+  [
+   "Cybernetics",
+   [
+    4322
+   ]
+  ]
+ ],
+ "v30.cyNoHeal": [
+  [
+   "Cybernetics",
+   [
+    4310,
+    4311,
+    4314,
+    4315,
+    4316
+   ]
+  ]
+ ],
+ "v30.cyInteg": [
+  [
+   "Multi-Tentacled",
+   [
+    4614,
+    4616,
+    4628
+   ]
+  ]
+ ],
+ "v30.rapeBattery": [
+  [
+   "Mana Battery Limit",
+   [
+    4712,
+    4714,
+    4716,
+    4718,
+    4720,
+    4722
+   ]
+  ]
+ ],
+ "v30.rapeShutdown": [
+  [
+   "Mana Battery Limit",
+   [
+    4724
+   ]
+  ]
+ ],
+ "v30.rapePower": [
+  [
+   "Power Source",
+   [
+    4728,
+    4732,
+    4734,
+    4736,
+    4738,
+    4740,
+    4742,
+    4744,
+    4746,
+    4748
+   ]
+  ]
+ ],
+ "v30.rapeMove": [
+  [
+   "Movement",
+   [
+    4752,
+    4756,
+    4758,
+    4760
+   ]
+  ]
+ ],
+ "v30.rapeInteg": [
+  [
+   "Integrated Pacification Equipment",
+   [
+    4776
+   ]
+  ]
+ ],
+ "v30.rapeObject": [
+  [
+   "Form",
+   [
+    4780,
+    4782,
+    4784,
+    4788,
+    4790
+   ]
+  ]
+ ],
+ "v30.rapeImmune": [
+  [
+   "Form",
+   [
+    4798,
+    4802,
+    4804,
+    4843
+   ]
+  ]
+ ],
+ "v30.ppPull": [
+  [
+   "Push & Pull",
+   [
+    1126,
+    1128,
+    1130,
+    1132,
+    1133,
+    1135,
+    1137,
+    1139,
+    1141,
+    1143,
+    1145,
+    1147,
+    1149,
+    1151,
+    1152,
+    1153
+   ]
+  ]
+ ],
+ "v30.breathDmg": [
+  [
+   "Breath Unique Properties",
+   [
+    758,
+    762
+   ]
+  ]
+ ],
+ "v30.breathMalig": [
+  [
+   "Breath Unique Properties",
+   [
+    764,
+    766
+   ]
+  ]
+ ],
+ "v30.breathOnce": [
+  [
+   "Breath Unique Properties",
+   [
+    760
+   ]
+  ]
+ ],
+ "v30.breathRange": [
+  [
+   "Breath Unique Properties",
+   [
+    768,
+    770
+   ]
+  ]
+ ],
+ "v30.breathMouth": [
+  [
+   "Breath Unique Properties",
+   [
+    772
+   ]
+  ]
+ ],
+ "v30.drakeTalents": [
+  [
+   "Choose No More than One",
+   [
+    780,
+    782,
+    784
+   ]
+  ]
+ ],
+ "v30.drakeRoar": [
+  [
+   "Choose No More than One",
+   [
+    786
+   ]
+  ]
+ ],
+ "v30.drakePower": [
+  [
+   "Choose No More than One",
+   [
+    790,
+    792
+   ]
+  ]
+ ],
+ "v30.drakeBoosts": [
+  [
+   "Choose No More than One",
+   [
+    794,
+    798,
+    800,
+    802,
+    804,
+    806,
+    808,
+    810,
+    812,
+    814,
+    816,
+    818,
+    820,
+    822
+   ]
+  ]
+ ],
+ "v30.drakeOrigins": [
+  [
+   "Choose No More than One",
+   [
+    824,
+    830,
+    832
+   ]
+  ]
+ ],
+ "v30.drakeWeak": [
+  [
+   "Choose No More than One",
+   [
+    834,
+    836,
+    838
+   ]
+  ]
+ ],
+ "v30.ccRest": [
+  [
+   "Active",
+   [
+    1756,
+    1758,
+    1760
+   ]
+  ]
+ ],
+ "v30.ccStats": [
+  [
+   "Stats",
+   [
+    1764,
+    1766,
+    1767,
+    1768,
+    1770
+   ]
+  ]
+ ],
+ "v30.ccUses": [
+  [
+   "Stability",
+   [
+    1794
+   ]
+  ],
+  [
+   "Held",
+   [
+    1798
+   ]
+  ]
+ ],
+ "v30.ccShift": [
+  [
+   "Wearable",
+   [
+    1806
+   ]
+  ]
+ ],
+ "v30.ccChart": [
+  [
+   "Craft",
+   [
+    1814,
+    1816,
+    1818,
+    1822,
+    1824,
+    1826,
+    1828,
+    1830,
+    1832,
+    1834,
+    1836,
+    1838
+   ]
+  ]
+ ],
+ "v30.gremGeneral": [
+  [
+   "Gremlin",
+   [
+    1984
+   ]
+  ],
+  [
+   "General",
+   [
+    1988,
+    1990,
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000
+   ]
+  ]
+ ],
+ "v30.gremChar": [
+  [
+   "Character",
+   [
+    2030,
+    2032,
+    2033,
+    2034,
+    2035,
+    2036,
+    2037,
+    2038,
+    2039
+   ]
+  ]
+ ],
+ "v30.gremDrain": [
+  [
+   "Character",
+   [
+    2045
+   ]
+  ]
+ ],
+ "v30.gremBSOD": [
+  [
+   "Character",
+   [
+    2047
+   ]
+  ]
+ ],
+ "v30.paUpgrade": [
+  [
+   "Power Armor Upgrade",
+   [
+    8649,
+    8651
+   ]
+  ]
+ ],
+ "v30.paBatTable": [
+  [
+   "Mana Battery",
+   [
+    8679,
+    8681,
+    8683,
+    8685,
+    8687,
+    8689,
+    8695,
+    8697,
+    8699,
+    8701,
+    8703,
+    8705
+   ]
+  ]
+ ],
+ "v30.paPool": [
+  [
+   "Mana Battery",
+   [
+    8673,
+    8675
+   ]
+  ]
+ ],
+ "v30.paCasters": [
+  [
+   "Mana Usage",
+   [
+    8726,
+    8727,
+    8728,
+    8729
+   ]
+  ]
+ ],
+ "v30.paAuto": [
+  [
+   "Power Armor Upgrade",
+   [
+    8653
+   ]
+  ],
+  [
+   "Auto",
+   [
+    8669
+   ]
+  ]
+ ],
+ "v30.paIntegItems": [
+  [
+   "Curse",
+   [
+    8777,
+    8783
+   ]
+  ],
+  [
+   "Lower Arm",
+   [
+    8789
+   ]
+  ],
+  [
+   "Ass",
+   [
+    8797
+   ]
+  ]
+ ],
+ "v30.paSource": [
+  [
+   "Power Source",
+   [
+    8753
+   ]
+  ]
+ ],
+ "v30.gremDevices": [
+  [
+   "Devices",
+   [
+    2012,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018
+   ]
+  ]
+ ],
+ "v30.ppPush": [
+  [
+   "Push & Pull",
+   [
+    1155,
+    1157,
+    1159,
+    1161,
+    1163,
+    1165,
+    1167,
+    1169,
+    1171,
+    1173,
+    1175,
+    1177,
+    1179,
+    1181,
+    1182
+   ]
+  ]
+ ],
+ "v30.rapeBasics": [
+  [
+   "Metallic Frame",
+   [
+    4700
+   ]
+  ],
+  [
+   "Enemy Only",
+   [
+    4704
+   ]
+  ],
+  [
+   "Mana Battery Limit",
+   [
+    4708
+   ]
+  ]
+ ],
+ "pa.traits": [
+  [
+   "Integrated Trait",
+   [
+    8757
+   ]
+  ]
+ ]
+}

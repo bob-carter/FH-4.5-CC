@@ -67,10 +67,11 @@ REG("Life Drain", {
   landed(A, o, T, p, dealt) {
     if (hitIsPhys(p) && dealt > 0) {
       const aC = computeFor(A);
-      A.hp["Main Body"] = Math.min(
-        aC.maxOf("Main Body"),
-        aC.hpOf("Main Body") + fl(dealt * blessedF(A, "Loved Existence"))
-      );
+      if (!cyPart(A, "Main Body"))
+        A.hp["Main Body"] = Math.min(
+          aC.maxOf("Main Body"),
+          aC.hpOf("Main Body") + fl(dealt * blessedF(A, "Loved Existence"))
+        );
       const i = A.status.findIndex(x => (STATUS[x.name] || {}).t === "Physical"),
         gone = i >= 0 ? A.status.splice(i, 1)[0].name : "";
       return "Life Drain: " + tabName(A) + " +" + dealt + " HP" + (gone ? ", " + gone + " removed" : "");
@@ -132,7 +133,7 @@ REG("Life Devour", {
         mm = fl((tC.stats.MM * pc) / 100);
       ST.cur.devoured = (ST.cur.devoured || []).concat(TAB_ID(t));
       const mp = C.parts.find(p => p.n === "Main Body") ? "Main Body" : "Head";
-      ST.hp[mp] = Math.min(C.maxOf(mp), C.hpOf(mp) + fl(hp * blessedF(ST, "Loved Existence")));
+      if (!cyPart(ST, mp)) ST.hp[mp] = Math.min(C.maxOf(mp), C.hpOf(mp) + fl(hp * blessedF(ST, "Loved Existence"))); // not a Cybernetic part
       const lg = manaGain(ST, mm, C.stats.MM, "Life Devour");
       return "Life Devour: " + tabName(t) + " (" + pc + "%) → +" + hp + " HP, +" + lg.n + " Mana" + lg.to;
     }

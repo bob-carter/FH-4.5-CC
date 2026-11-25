@@ -832,6 +832,11 @@ REG("Cybernetics", {
         const m = g && g.mods.find(x => x[0] === mn);
         if (!m) continue;
         total += n;
+        if (m[4] && !hasName(X.st, m[4])) {
+          X.C.notes.push("Cybernetics: " + mn + " requires " + m[4]);
+          continue;
+        }
+        if (fxFlag(X.st, "techOff") || fxFlag(X.st, "pulse")) continue; // Power Off / BSOD / Pulse Grenade: Mod Effects disabled
         const related = X.parts.filter(p => g.host.test(p.n));
         if (part !== "*" && !X.parts.some(p => p.n === part)) {
           X.C.notes.push("Cybernetics: " + mn + " is on " + part + ", which this character doesn't have");

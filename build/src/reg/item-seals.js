@@ -72,7 +72,7 @@ REG("Seal: Marbas (Reconstruction)", {
       if (mx) x.od = mx;
     });
     st.status = [];
-    st.temps = fxList(st).filter(x => !(NEG_TEMP(x) && !/Curse/i.test(x.src || "")));
+    st.temps = fxList(st).filter(x => !(x.flags && x.flags.toxin) && !(NEG_TEMP(x) && !/Curse/i.test(x.src || ""))); // Toxicology too
     return "HP, CD and Items restored; Status Effects and penalties removed";
   }
 });

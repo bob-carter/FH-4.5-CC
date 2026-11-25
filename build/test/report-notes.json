@@ -1738,7 +1738,7 @@
   [
    "Animate Object",
    "One Tsukumogami Item comes to life with 1 AP and its own dice; it needs a Tsukumogami Item and Anima.",
-   "Several Tsukumogami Items at once with one Dense Single-Target cast."
+   "Several Tsukumogami Items at once with one Dense Single-Target cast; the Animated Object using its Enhanced Item's Traits (Spell Traits on a Gemstone Accessory's Mana)."
   ],
   [
    "White Armoury",
@@ -1864,6 +1864,31 @@
    "Think Fast",
    "Throwing a Weapon with an Attack Roll at Far characters (Distant with Dedicated Warrior); Right Back At Ya.",
    "With Combat Pragmatist, any Item thrown (only Weapons can be picked)."
+  ],
+  [
+   "Cybernetics",
+   "Mods and their limits, part-only Mods, the Resistance / MR penalty, Overclock and Soul Lifter, the Multi Mods; halved damage; no restoring by Resting, Consumables, Concoctions, Regeneration, Life Drain or Life Devour; Mana repair; Integrated Items can't be Dropped or Taken; Power Off / BSOD / Pulse disable Mod Effects.",
+   "Removing a Cybernetic part by True / False Shapeshifter or Baleful Transformation; True Shapeshifter and Vitakinesis still heal them; Integrated Items: the 1 AP toggle, one per part and no Held Items, restoring their HP / ID, Enhanced / Malice Traits and Tsukumogami toggles."
+  ],
+  [
+   "Refined Automatonic Pacification Equipment (R.A.P.E)",
+   "Mana Battery (MM, MR 0, shutdown at 0 Mana), the Power Source halving, Stationary / Legs / Wheels, Object form's allowed rolls (Traits still usable), one Equipment per part, immunities incl. Equipping Items.",
+   "Propulsion's automatic Levitation / Flight and its disabling on a hit (a button); an Integrated Equipment's function on a Creature's Body Part; an Object's no Ejaculation; others Equipping an Object and using its Traits."
+  ],
+  [
+   "Push & Pull",
+   "Pull a Character to the Caster's Position; Push one Far from the Caster (the worked example).",
+   "Moving Multiple Characters of a Group at once; an Airborne Character Grounded for 1 Turn; Pushing a Character Near another Character."
+  ],
+  [
+   "Combo Craft",
+   "Only at a Rest; Base / Craft Items; no Combo of a Combo; Stats from the Base, Weight of both; Held Uses = Weight (an Explosive Base: 1); the chart and Item Shift / Material Alteration.",
+   "Effects inherited from the Craft Item; the Method of Use; spending and Restoring Uses at a Rest; a Wearable reverting at Half ID."
+  ],
+  [
+   "Carry!",
+   "Carrying Near Allies (limits by Super Mini / Super Giant / Multi-Legged; 0 AP with Dedicated Warrior).",
+   "Forcing an Opponent to ride (Sinful or higher: Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words, Stage 6 Penetration), their Evasion Disabled and getting off for 1 AP."
   ]
  ],
  "boosts": [

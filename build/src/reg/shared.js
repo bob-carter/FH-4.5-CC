@@ -18,6 +18,11 @@ const clawFeetBlock = (st, what) => {
   return clawedFeet(st) && !/Retractable/.test(t) ? what + " can't be Equipped with Clawed Feet" : "";
 };
 // an entry's inc list: an entry name, a group of entries (Sanitization), a modification on one of their items
+// a Cybernetic Body Part: Consumables, Apothecary Concoctions, Regeneration, Life Drain and Life Devour can't restore its HP
+const cyPart = (st, p) => {
+  const c = st && computeFor(st);
+  return !!(c && c.cyber && c.cyber.parts.has(p));
+};
 // (Power Armor Upgrade) or "Cybernetics: <group> Mod" (any Mod of that group installed)
 function incHas(st, n) {
   if (hasName(st, n)) return true;

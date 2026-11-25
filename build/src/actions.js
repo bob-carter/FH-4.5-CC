@@ -414,11 +414,11 @@ function doCombatRoll() {
       return;
     }
   }
-  // Binding (AP): Actions made with Bound Wings, a Bound Snake Body or a Bound Tentacle are Disabled
+  // Binding (AP): Actions made with Bound Wings, a Bound Snake Body, a Bound Tentacle or Bound Hair (Ponytail & Twintail) are Disabled
   if (
     OFFR.includes(key) &&
     R.part &&
-    /^(Tentacle|Wing|Snake Body)/.test(R.part) &&
+    (/^(Tentacle|Wing|Snake Body)/.test(R.part) || (R.part === "Hair" && !regRule(ST, "tangledHair"))) &&
     ST.bound[R.part] &&
     !(typeof boundFree === "function" && boundFree(ST, R.part))
   ) {
@@ -694,7 +694,7 @@ function doCombatRoll() {
     log("✕ " + (RNAME[type] || type) + " disabled", d.why.bound || "dice size 0");
     return;
   }
-  if (sk && d.disabled.has(sk) && !R.override) {
+  if (sk && d.disabled.has(sk) && !R.override && !(d.rapeOnly && d.rapeOnly.has(sk) && R.type !== sk)) {
     log("✕ " + RNAME[sk] + " disabled by a status effect", "");
     return;
   }

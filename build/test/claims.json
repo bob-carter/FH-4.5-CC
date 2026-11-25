@@ -25310,20 +25310,20 @@
    "where": "entry Cybernetics (its data / registry record)"
   },
   "Body|Cybernetics|Cybernetic Body Parts, with the exception of the Main Body, can be Temporarily Removed by Removing t": {
-   "s": "built",
-   "where": "entry Cybernetics (its data / registry record)"
+   "s": "gap",
+   "why": "Cybernetics: Removing a Cybernetic Body Part through True Shapeshifter, False Shapeshifter or Baleful Transformation isn't modelled (by hand); a Mod on a part the character doesn't have is ignored (claim check v30)"
   },
   "Body|Cybernetics|- True Shapeshifter": {
-   "s": "built",
-   "where": "entry Cybernetics (its data / registry record)"
+   "s": "gap",
+   "why": "Cybernetics: Removing a Cybernetic Body Part through True Shapeshifter, False Shapeshifter or Baleful Transformation isn't modelled (by hand); a Mod on a part the character doesn't have is ignored (claim check v30)"
   },
   "Body|Cybernetics|- False Shapeshifter": {
-   "s": "built",
-   "where": "entry Cybernetics (its data / registry record)"
+   "s": "gap",
+   "why": "Cybernetics: Removing a Cybernetic Body Part through True Shapeshifter, False Shapeshifter or Baleful Transformation isn't modelled (by hand); a Mod on a part the character doesn't have is ignored (claim check v30)"
   },
   "Body|Cybernetics|- Baleful Transformation": {
-   "s": "built",
-   "where": "entry Cybernetics (its data / registry record)"
+   "s": "gap",
+   "why": "Cybernetics: Removing a Cybernetic Body Part through True Shapeshifter, False Shapeshifter or Baleful Transformation isn't modelled (by hand); a Mod on a part the character doesn't have is ignored (claim check v30)"
   },
   "Body|Cybernetics|Any Damage sustained to the following Cybernetic Body Parts is Halved (Rounded Down). This does not ": {
    "s": "built",
@@ -25374,12 +25374,12 @@
    "where": "entry Cybernetics (its data / registry record)"
   },
   "Body|Cybernetics|- True Shapeshifter #2": {
-   "s": "built",
-   "where": "entry Cybernetics (its data / registry record)"
+   "s": "gap",
+   "why": "Cybernetics: True Shapeshifter and the Vitakinesis Traits still restore a Cybernetic Body Part's HP (Consumables, Concoctions, Regeneration, Life Drain and Life Devour don't) (claim check v30)"
   },
   "Body|Cybernetics|- All Vitakinesis Traits": {
-   "s": "built",
-   "where": "entry Cybernetics (its data / registry record)"
+   "s": "gap",
+   "why": "Cybernetics: True Shapeshifter and the Vitakinesis Traits still restore a Cybernetic Body Part's HP (Consumables, Concoctions, Regeneration, Life Drain and Life Devour don't) (claim check v30)"
   },
   "Body|Cybernetics|- Regeneration": {
    "s": "built",
@@ -25686,24 +25686,24 @@
    "where": "entry Cybernetics (its data / registry record)"
   },
   "Body|Multi-Tentacled|Instead of Equipping, they can be Toggled On and Off. Toggling Cost 1 AP. The Item can only be Integ": {
-   "s": "built",
-   "where": "entry Cybernetics (its data / registry record)"
+   "s": "gap",
+   "why": "Cybernetics integration: Toggling an Integrated Item is a free tick (no 1 AP), and One Item per Body Part / no Held Items on it aren't enforced (claim check v30)"
   },
   "Body|Multi-Tentacled|While Toggled On, there is a chance it can be Damaged whenever the Body Part it is Integrated with i": {
    "s": "gap",
    "why": "claim sample 2026-11-24: an Item integrated with a Tentacle isn't damaged with it (top-20% damage rolls)"
   },
   "Body|Multi-Tentacled|HP / ID can be Restored using anything that Affects Items or Cybernetics.": {
-   "s": "built",
-   "where": "entry Cybernetics (its data / registry record)"
+   "s": "gap",
+   "why": "Cybernetics integration: restoring an Integrated Item's HP / ID with what Affects Items or Cybernetics is by hand (claim check v30)"
   },
   "Body|Multi-Tentacled|Traits from Enhanced or Malice Infused Items can be used regardless if the Item itself is Toggled On": {
-   "s": "built",
-   "where": "entry Cybernetics (its data / registry record)"
+   "s": "gap",
+   "why": "Cybernetics integration: Enhanced / Malice Infused Traits regardless of the toggle, and toggling a Tsukumogami's Characteristics for 1 AP, aren't built for Cybernetics (Power Armor has them) (claim check v30)"
   },
   "Body|Multi-Tentacled|Characteristics from Tsukumogami Items can be Disabled or Enabled for 1 AP regardless if the Item it": {
-   "s": "built",
-   "where": "entry Cybernetics (its data / registry record)"
+   "s": "gap",
+   "why": "Cybernetics integration: Enhanced / Malice Infused Traits regardless of the toggle, and toggling a Tsukumogami's Characteristics for 1 AP, aren't built for Cybernetics (Power Armor has them) (claim check v30)"
   },
   "Body|Multi-Tentacled|Incompatible with Metallic Frame and Refined Automatonic Pacification Equipment (R.A.P.E). Cannot In": {
    "s": "built",
@@ -26010,28 +26010,28 @@
    "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
   },
   "Body|Movement|Power Efficient Propulsion | Automatically Given Levitation. Does not Cost Mana. | Successful Attack": {
-   "s": "built",
-   "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
+   "s": "gap",
+   "why": "R.A.P.E Propulsion: Levitation / Flight isn't given automatically, and a successful attack disabling it (and Evasion) is a button, not automatic (claim check v30)"
   },
   "Body|Movement|Powered Propulsion | Automatically Given The Flight Trait. Cost is Halved (Rounded Down). | Successf": {
-   "s": "built",
-   "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
+   "s": "gap",
+   "why": "R.A.P.E Propulsion: Levitation / Flight isn't given automatically, and a successful attack disabling it (and Evasion) is a button, not automatic (claim check v30)"
   },
   "Body|Integrated Pacification Equipment|Select any Pacification Equipment for your R.A.P.E to utilize in Battle. Instead of Equipping, the e": {
-   "s": "built",
-   "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
+   "s": "gap",
+   "why": "R.A.P.E: an Integrated Pacification Equipment's function (an Obedience Collar's Grapple from the Main Body, a Wand Vibrator's two Sensitivity Rolls from an Arm) isn't applied to that Body Part's rolls; only an Object's allowed rolls are (claim check v30)"
   },
   "Body|Integrated Pacification Equipment|Ex:": {
    "s": "flavour",
    "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Body|Integrated Pacification Equipment|- Enemy A has an Obedience Collar Integrated into their Main Body. This allows them to make Grapple ": {
-   "s": "built",
-   "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
+   "s": "gap",
+   "why": "R.A.P.E: an Integrated Pacification Equipment's function (an Obedience Collar's Grapple from the Main Body, a Wand Vibrator's two Sensitivity Rolls from an Arm) isn't applied to that Body Part's rolls; only an Object's allowed rolls are (claim check v30)"
   },
   "Body|Integrated Pacification Equipment|- Enemy A has a Wand Vibrator Integrated into One of their Arms. This allows them to make Lewd and V": {
-   "s": "built",
-   "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
+   "s": "gap",
+   "why": "R.A.P.E: an Integrated Pacification Equipment's function (an Obedience Collar's Grapple from the Main Body, a Wand Vibrator's two Sensitivity Rolls from an Arm) isn't applied to that Body Part's rolls; only an Object's allowed rolls are (claim check v30)"
   },
   "Body|Integrated Pacification Equipment|The number of Pacification Equipment that can be Integrated into a Body Part (Main Body / Arm / Tail": {
    "s": "built",
@@ -26062,16 +26062,16 @@
    "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
   },
   "Body|Form|- Objects are incapable of Ejaculation and incompatible with All Body Characteristics.": {
-   "s": "built",
-   "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
+   "s": "gap",
+   "why": "R.A.P.E Object: incapable of Ejaculation isn't enforced (the Body Characteristics clash is a warning) (claim check v30)"
   },
   "Body|Form|- They are classified as an Unique Item, allowing Characters to Equip and use any of the Pacificatio": {
    "s": "built",
    "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
   },
   "Body|Form|- Any Character Equipped with them can use their Traits. This will, however, decrease their Mana. On": {
-   "s": "built",
-   "where": "entry Refined Automatonic Pacification Equipment (R.A.P.E) (its data / registry record)"
+   "s": "gap",
+   "why": "R.A.P.E Object: another Character Equipping it and using its Traits from its Mana isn't built (claim check v30)"
   },
   "Body|Form|Creature:": {
    "s": "built",
@@ -35898,8 +35898,8 @@
    "where": "row check (rows.js): fixed"
   },
   "Magic|Push & Pull|Using an invisible force, a Character can remotely change the Position of either a Single Character ": {
-   "s": "built",
-   "where": "entry Push & Pull (its data / registry record)"
+   "s": "gap",
+   "why": "Push & Pull: moving Multiple Characters within a Group at once, and an Airborne Character Pulled Near being Grounded for 1 Turn, aren't built (one target; the note only) (claim check v30)"
   },
   "Magic|Push & Pull|All changes made with Push & Pull are relative to their own Position. Cannot be used on a Bound / Pe": {
    "s": "built",
@@ -36034,52 +36034,52 @@
    "where": "entry Push & Pull (its data / registry record)"
   },
   "Magic|Push & Pull|Push can be used to Position a Character Near another Character. They must be Near the Character for": {
-   "s": "built",
-   "where": "entry Push & Pull (its data / registry record)"
+   "s": "gap",
+   "why": "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
   },
   "Magic|Push & Pull|Ex: #2": {
    "s": "flavour",
    "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Magic|Push & Pull|- 4. Caster uses Push on Character A and places them Near Character B.": {
-   "s": "built",
-   "where": "entry Push & Pull (its data / registry record)"
+   "s": "gap",
+   "why": "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
   },
   "Magic|Push & Pull|- Group 1 #4": {
-   "s": "built",
-   "where": "entry Push & Pull (its data / registry record)"
+   "s": "gap",
+   "why": "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
   },
   "Magic|Push & Pull|- Members #3": {
-   "s": "built",
-   "where": "entry Push & Pull (its data / registry record)"
+   "s": "gap",
+   "why": "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
   },
   "Magic|Push & Pull|- Character B #7": {
-   "s": "built",
-   "where": "entry Push & Pull (its data / registry record)"
+   "s": "gap",
+   "why": "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
   },
   "Magic|Push & Pull|- Character A #6": {
-   "s": "built",
-   "where": "entry Push & Pull (its data / registry record)"
+   "s": "gap",
+   "why": "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
   },
   "Magic|Push & Pull|- Distant #6": {
-   "s": "built",
-   "where": "entry Push & Pull (its data / registry record)"
+   "s": "gap",
+   "why": "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
   },
   "Magic|Push & Pull|- Caster #6": {
-   "s": "built",
-   "where": "entry Push & Pull (its data / registry record)"
+   "s": "gap",
+   "why": "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
   },
   "Magic|Push & Pull|- Caster #7": {
-   "s": "built",
-   "where": "entry Push & Pull (its data / registry record)"
+   "s": "gap",
+   "why": "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
   },
   "Magic|Push & Pull|- Distant #7": {
-   "s": "built",
-   "where": "entry Push & Pull (its data / registry record)"
+   "s": "gap",
+   "why": "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
   },
   "Magic|Push & Pull|- Group 1 #5": {
-   "s": "built",
-   "where": "entry Push & Pull (its data / registry record)"
+   "s": "gap",
+   "why": "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
   },
   "Magic|Fling|Active | Neutral Action (For Opponent Being Moved) | Attack Roll (For Second Opponent) | Immediate S": {
    "s": "built",
@@ -40574,8 +40574,8 @@
    "where": "entry Animate Object (its data / registry record)"
   },
   "Magic|General Actions|Enhanced Items can use their Traits. Spell Traits require Mana from a Gemstone Accessory in order to": {
-   "s": "built",
-   "where": "entry Animate Object (its data / registry record)"
+   "s": "gap",
+   "why": "Animate Object: the Animated Object doesn't get its Enhanced Item's Traits, nor cast Spell Traits from a Gemstone Accessory's Mana (claim check v30 sample)"
   },
   "Magic|Item Dice Size|The Dice Size for Rolls is Determined by the Spell Tier and Type of Rolls is Determined by their Ite": {
    "s": "built",
@@ -42398,8 +42398,8 @@
    "where": "entry Carry! (its data / registry record)"
   },
   "Physical|Corruption Stage: Sinful Or Higher|Opponents can be forcibly placed on the Character, Disabling their Evasion and allowing any Allies r": {
-   "s": "built",
-   "where": "entry Carry! (its data / registry record)"
+   "s": "gap",
+   "why": "Carry!: forcibly placing an Opponent on the Character (Sinful or higher: Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words, Stage 6 Penetration) isn't built; only carrying an Ally (claim check v30 sample)"
   },
   "Physical|Corruption Stage: Sinful Or Higher|- Lift": {
    "s": "built",
@@ -44378,24 +44378,24 @@
    "where": "entry Combo Craft (its data / registry record)"
   },
   "Physical|Effects|The effects from Both Items are inherited by the Combo Item. Any Effect that will Permanently Destro": {
-   "s": "built",
-   "where": "entry Combo Craft (its data / registry record)"
+   "s": "gap",
+   "why": "Combo Craft: the Craft Item's Effects aren't inherited by the Combo Item (by hand) (claim check v30)"
   },
   "Physical|Method of Use|A Combo Item can have Effects with multiple different ways to trigger them. What Method is used depe": {
-   "s": "built",
-   "where": "entry Combo Craft (its data / registry record)"
+   "s": "gap",
+   "why": "Combo Craft: the Method of Use (Passive / Active combinations, which item's AP and Rolls) is by hand (claim check v30)"
   },
   "Physical|Passive / Passive|Will work as normal without the need to Spend AP or make Rolls.": {
-   "s": "built",
-   "where": "entry Combo Craft (its data / registry record)"
+   "s": "gap",
+   "why": "Combo Craft: the Method of Use (Passive / Active combinations, which item's AP and Rolls) is by hand (claim check v30)"
   },
   "Physical|Active / Passive|The Combo Item will Spend AP or make Rolls derived from the Base or Craft Item with the Active Effec": {
-   "s": "built",
-   "where": "entry Combo Craft (its data / registry record)"
+   "s": "gap",
+   "why": "Combo Craft: the Method of Use (Passive / Active combinations, which item's AP and Rolls) is by hand (claim check v30)"
   },
   "Physical|Active / Active|The Combo Item will Spend AP or make Rolls derived by the Base Item. This will trigger Both Effects ": {
-   "s": "built",
-   "where": "entry Combo Craft (its data / registry record)"
+   "s": "gap",
+   "why": "Combo Craft: the Method of Use (Passive / Active combinations, which item's AP and Rolls) is by hand (claim check v30)"
   },
   "Physical|Stability|Because of the makeshift nature of its creation, a Combo Item can only be used for so long before th": {
    "s": "built",
@@ -44406,12 +44406,12 @@
    "where": "entry Combo Craft (its data / registry record)"
   },
   "Physical|Held|Uses can be Restored back to Max during a Successful Short Rest or Long Rest. Choosing to Restore th": {
-   "s": "built",
-   "where": "entry Combo Craft (its data / registry record)"
+   "s": "gap",
+   "why": "Combo Craft: Uses aren't spent or Restored at a Rest, nor does Restoring block making new ones (claim check v30)"
   },
   "Physical|Wearable|Will revert back into the Base Item upon having its ID reduced to Half or Below its Max Total.": {
-   "s": "built",
-   "where": "entry Combo Craft (its data / registry record)"
+   "s": "gap",
+   "why": "Combo Craft: a Wearable Combo Item reverting to its Base Item at Half ID isn't built (claim check v30)"
   },
   "Physical|Wearable|Below is a chart that details what combinations between Item Categories are capable. Characters who ": {
    "s": "built",

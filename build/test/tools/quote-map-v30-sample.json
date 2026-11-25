@@ -1,0 +1,66 @@
+{
+ "s30.hairBound": [
+  [
+   "Both Arms & Legs",
+   [
+    1819
+   ]
+  ]
+ ],
+ "s30.eroDamage": [
+  [
+   "Health Points (HP)",
+   [
+    753
+   ]
+  ]
+ ],
+ "s30.polo": [
+  [
+   "Polo Shirt",
+   [
+    1461
+   ]
+  ]
+ ],
+ "s30.marbas": [
+  [
+   "Authority: Reconstruction",
+   [
+    5217
+   ]
+  ]
+ ],
+ "s30.wrestler": [
+  [
+   "Requires Athletic, Swole, or Greek Statue",
+   [
+    245
+   ]
+  ]
+ ],
+ "s30.undead": [
+  [
+   "Corruption Points Earned: +20",
+   [
+    4043
+   ]
+  ]
+ ],
+ "s30.aggrCare": [
+  [
+   "Vitakinesis",
+   [
+    3723
+   ]
+  ]
+ ],
+ "dense.items": [
+  [
+   "Mana Cost: Triple",
+   [
+    1565
+   ]
+  ]
+ ]
+}

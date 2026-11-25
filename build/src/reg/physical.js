@@ -739,6 +739,10 @@ REG("Combo Craft", {
       const a = ST.items.find(x => x.id === i.k),
         b = ST.items.find(x => x.id === i.t);
       if (!a || !b || a === b) return false;
+      if (a.combo || b.combo) {
+        note("A Combo Item cannot be used in the creation of another Combo Item.");
+        return false;
+      }
       {
         const why = comboBlock(ST, a, b);
         if (why) {
@@ -750,7 +754,8 @@ REG("Combo Craft", {
       a.combo = { craft: b };
       a.label = "Combo: " + itemName(a) + " + " + itemName(b);
       a.uses =
-        Math.max(1, itemProps(BYKEY[a.key], a).w + itemProps(BYKEY[b.key], b).w) * (regRule(ST, "dwUpgrades") ? 2 : 1); // Dedicated Warrior: Uses Doubled
+        (comboCat(a) === "Explosive" ? 1 : Math.max(1, itemProps(BYKEY[a.key], a).w)) *
+        (regRule(ST, "dwUpgrades") ? 2 : 1); // the Combo Item's Weight (Base + Craft); an Explosive Base: One Use; Dedicated Warrior: Uses Doubled
       return a.label + " (" + a.uses + " uses)";
     }
   }
@@ -1229,6 +1234,27 @@ REG("Full Nelson / Mating Press", {
     }
   }
 });
+// what each Instruction can Target: General any Tech below; Devices: R.A.P.E, Perverse Palladium, Cellphone, Audio Recorder and
+// High Tech Items (Power Armor is High Tech); Character: Cybernetics, Metallic Frame, R.A.P.E, Mech Suit, Power Armor, the Tool Conversions
+const gremTech = t => {
+  const c = computeFor(t);
+  return {
+    char: !!techOf(t) || !!(c.cyber && c.cyber.parts.size),
+    dev:
+      hasName(t, "Refined Automatonic Pacification Equipment (R.A.P.E)") ||
+      paPieces(t).length > 0 || // (the Tool Forms, Perverse Palladium among them, aren't on the sheet: techOf)
+      (t.items || []).some(o => {
+        const e = BYKEY[o.key];
+        return !!e && (e.s === "High Tech" || e.n === "Cellphone" || e.n === "Audio Recorder");
+      })
+  };
+};
+function gremBlock(t, j) {
+  const T = gremTech(t),
+    cat = j < 4 ? "General" : j < 8 ? "Devices" : "Character",
+    ok = cat === "General" ? T.char || T.dev : cat === "Devices" ? T.dev : T.char;
+  return ok ? "" : tabName(t) + " has no Tech that " + cat + " Instructions can Target";
+}
 REG("Gremlin", {
   order: 0, // explicit since v0.7.41.0: the default it always ran at
   // every roll made with the hacked Tech: Memory Leak −5 more (cumulative), Hazard 10 Physical Damage to the Main Body
@@ -1270,6 +1296,13 @@ REG("Gremlin", {
       const t = tabOf(i.t),
         g = GREMLIN[+i.k];
       if (!t || !g) return false;
+      {
+        const why = gremBlock(t, +i.k);
+        if (why) {
+          note(why + ".");
+          return false;
+        }
+      }
       const comp = fxNamed(t, "Virus: Companion");
       const bonus = comp ? (+(comp.flags || {}).companion || 5) * (comp.age | 0) : 0;
       const r = rollTotal(ST, "ATT").total + bonus;
@@ -2026,7 +2059,7 @@ REG("Regeneration", {
     for (const p of P) {
       if (left <= 0) break;
       const miss = sC.maxOf(p.n) - sC.hpOf(p.n);
-      if (miss <= 0 || (sC.hpOf(p.n) <= 0 && p.n !== "Main Body")) continue;
+      if (miss <= 0 || (sC.hpOf(p.n) <= 0 && p.n !== "Main Body") || (sC.cyber && sC.cyber.parts.has(p.n))) continue; // not a Cybernetic part
       const h = Math.min(miss, left);
       st.hp[p.n] = sC.hpOf(p.n) + h;
       left -= h;

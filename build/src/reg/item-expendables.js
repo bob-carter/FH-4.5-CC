@@ -23,6 +23,7 @@ const spendUse = o => {
 const healPart = (t, part, amt) => {
   const c = computeFor(t),
     p = c.parts.some(x => x.n === part) ? part : "Main Body";
+  if (amt > 0 && cyPart(t, p)) return p + " is cybernetic: not restored";
   t.hp[p] = Math.max(0, Math.min(c.maxOf(p), c.hpOf(p) + amt));
   return p + " " + (amt >= 0 ? "+" : "") + amt + " HP";
 };

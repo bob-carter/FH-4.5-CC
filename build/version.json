@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.112.0",
+  "version": "0.7.113.0",
   "changelog": [
+    {
+      "v": "0.7.113.0",
+      "date": "2026-11-25",
+      "notes": [
+        "Claim check v30 (owner batch 4: Cybernetics, R.A.P.E, Push & Pull, Draconic Spirit, Combo Craft, Gremlin, Power Armor Upgrade; 238 claims, 172 passed at first, 66 failed: 30 fixed, 36 gaps): Cybernetic parts aren't restored by Consumables, Concoctions, Regeneration, Life Drain or Life Devour, Leg Boost needs Battle Dancer, Integrated Items can't be Dropped or Taken, Power Off / BSOD / Pulse disable Mod Effects; R.A.P.E shuts down at 0 Mana, its Power Source halves two groups' costs, Stationary can't move and Wheels move for 0 AP, an Object's Traits still work, it can't Equip Items; Mythical Might doubles Mana costs; Combo Craft: no Combo of a Combo, Weight of both, an Explosive Base gives 1 Use; Gremlin Instructions only Target the Tech their category lists, Drained Batteries drains a Mana Battery",
+        "Claim check v30 sample: 5 of 10 failed: Actions with Bound Hair are Disabled; Marbas' Reconstruction removes Toxicology; Divine Healer's Aggressive Care doesn't Damage Allies on a Bottom roll; Animate Object's Enhanced Traits and Carry!'s forced riding are gaps"
+      ]
+    },
     {
       "v": "0.7.112.0",
       "date": "2026-11-25",

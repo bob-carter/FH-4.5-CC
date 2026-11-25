@@ -1,0 +1,192 @@
+[
+ [
+  "Body",
+  4291,
+  "Cybernetics: Removing a Cybernetic Body Part through True Shapeshifter, False Shapeshifter or Baleful Transformation isn't modelled (by hand); a Mod on a part the character doesn't have is ignored (claim check v30)"
+ ],
+ [
+  "Body",
+  4293,
+  "Cybernetics: Removing a Cybernetic Body Part through True Shapeshifter, False Shapeshifter or Baleful Transformation isn't modelled (by hand); a Mod on a part the character doesn't have is ignored (claim check v30)"
+ ],
+ [
+  "Body",
+  4294,
+  "Cybernetics: Removing a Cybernetic Body Part through True Shapeshifter, False Shapeshifter or Baleful Transformation isn't modelled (by hand); a Mod on a part the character doesn't have is ignored (claim check v30)"
+ ],
+ [
+  "Body",
+  4295,
+  "Cybernetics: Removing a Cybernetic Body Part through True Shapeshifter, False Shapeshifter or Baleful Transformation isn't modelled (by hand); a Mod on a part the character doesn't have is ignored (claim check v30)"
+ ],
+ [
+  "Body",
+  4312,
+  "Cybernetics: True Shapeshifter and the Vitakinesis Traits still restore a Cybernetic Body Part's HP (Consumables, Concoctions, Regeneration, Life Drain and Life Devour don't) (claim check v30)"
+ ],
+ [
+  "Body",
+  4313,
+  "Cybernetics: True Shapeshifter and the Vitakinesis Traits still restore a Cybernetic Body Part's HP (Consumables, Concoctions, Regeneration, Life Drain and Life Devour don't) (claim check v30)"
+ ],
+ [
+  "Body",
+  4618,
+  "Cybernetics integration: Toggling an Integrated Item is a free tick (no 1 AP), and One Item per Body Part / no Held Items on it aren't enforced (claim check v30)"
+ ],
+ [
+  "Body",
+  4622,
+  "Cybernetics integration: restoring an Integrated Item's HP / ID with what Affects Items or Cybernetics is by hand (claim check v30)"
+ ],
+ [
+  "Body",
+  4624,
+  "Cybernetics integration: Enhanced / Malice Infused Traits regardless of the toggle, and toggling a Tsukumogami's Characteristics for 1 AP, aren't built for Cybernetics (Power Armor has them) (claim check v30)"
+ ],
+ [
+  "Body",
+  4626,
+  "Cybernetics integration: Enhanced / Malice Infused Traits regardless of the toggle, and toggling a Tsukumogami's Characteristics for 1 AP, aren't built for Cybernetics (Power Armor has them) (claim check v30)"
+ ],
+ [
+  "Body",
+  4762,
+  "R.A.P.E Propulsion: Levitation / Flight isn't given automatically, and a successful attack disabling it (and Evasion) is a button, not automatic (claim check v30)"
+ ],
+ [
+  "Body",
+  4764,
+  "R.A.P.E Propulsion: Levitation / Flight isn't given automatically, and a successful attack disabling it (and Evasion) is a button, not automatic (claim check v30)"
+ ],
+ [
+  "Body",
+  4768,
+  "R.A.P.E: an Integrated Pacification Equipment's function (an Obedience Collar's Grapple from the Main Body, a Wand Vibrator's two Sensitivity Rolls from an Arm) isn't applied to that Body Part's rolls; only an Object's allowed rolls are (claim check v30)"
+ ],
+ [
+  "Body",
+  4772,
+  "R.A.P.E: an Integrated Pacification Equipment's function (an Obedience Collar's Grapple from the Main Body, a Wand Vibrator's two Sensitivity Rolls from an Arm) isn't applied to that Body Part's rolls; only an Object's allowed rolls are (claim check v30)"
+ ],
+ [
+  "Body",
+  4774,
+  "R.A.P.E: an Integrated Pacification Equipment's function (an Obedience Collar's Grapple from the Main Body, a Wand Vibrator's two Sensitivity Rolls from an Arm) isn't applied to that Body Part's rolls; only an Object's allowed rolls are (claim check v30)"
+ ],
+ [
+  "Body",
+  4792,
+  "R.A.P.E Object: incapable of Ejaculation isn't enforced (the Body Characteristics clash is a warning) (claim check v30)"
+ ],
+ [
+  "Body",
+  4796,
+  "R.A.P.E Object: another Character Equipping it and using its Traits from its Mana isn't built (claim check v30)"
+ ],
+ [
+  "Magic",
+  1120,
+  "Push & Pull: moving Multiple Characters within a Group at once, and an Airborne Character Pulled Near being Grounded for 1 Turn, aren't built (one target; the note only) (claim check v30)"
+ ],
+ [
+  "Magic",
+  1184,
+  "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
+ ],
+ [
+  "Magic",
+  1188,
+  "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
+ ],
+ [
+  "Magic",
+  1190,
+  "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
+ ],
+ [
+  "Magic",
+  1192,
+  "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
+ ],
+ [
+  "Magic",
+  1194,
+  "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
+ ],
+ [
+  "Magic",
+  1195,
+  "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
+ ],
+ [
+  "Magic",
+  1197,
+  "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
+ ],
+ [
+  "Magic",
+  1199,
+  "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
+ ],
+ [
+  "Magic",
+  1201,
+  "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
+ ],
+ [
+  "Magic",
+  1203,
+  "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
+ ],
+ [
+  "Magic",
+  1205,
+  "Push & Pull: Pushing a Character Near another Character isn't built (Push only sends them Far from the Caster) (claim check v30)"
+ ],
+ [
+  "Physical",
+  1774,
+  "Combo Craft: the Craft Item's Effects aren't inherited by the Combo Item (by hand) (claim check v30)"
+ ],
+ [
+  "Physical",
+  1778,
+  "Combo Craft: the Method of Use (Passive / Active combinations, which item's AP and Rolls) is by hand (claim check v30)"
+ ],
+ [
+  "Physical",
+  1782,
+  "Combo Craft: the Method of Use (Passive / Active combinations, which item's AP and Rolls) is by hand (claim check v30)"
+ ],
+ [
+  "Physical",
+  1786,
+  "Combo Craft: the Method of Use (Passive / Active combinations, which item's AP and Rolls) is by hand (claim check v30)"
+ ],
+ [
+  "Physical",
+  1790,
+  "Combo Craft: the Method of Use (Passive / Active combinations, which item's AP and Rolls) is by hand (claim check v30)"
+ ],
+ [
+  "Physical",
+  1800,
+  "Combo Craft: Uses aren't spent or Restored at a Rest, nor does Restoring block making new ones (claim check v30)"
+ ],
+ [
+  "Physical",
+  1804,
+  "Combo Craft: a Wearable Combo Item reverting to its Base Item at Half ID isn't built (claim check v30)"
+ ],
+ [
+  "Magic",
+  3907,
+  "Animate Object: the Animated Object doesn't get its Enhanced Item's Traits, nor cast Spell Traits from a Gemstone Accessory's Mana (claim check v30 sample)"
+ ],
+ [
+  "Physical",
+  385,
+  "Carry!: forcibly placing an Opponent on the Character (Sinful or higher: Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words, Stage 6 Penetration) isn't built; only carrying an Ally (claim check v30 sample)"
+ ]
+]

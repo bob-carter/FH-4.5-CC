@@ -754,9 +754,14 @@ function techTurnStart(st, notes) {
   const d = fxNamed(st, "Hacked: Drained Batteries");
   if (d) {
     const c = computeFor(st);
-    const n = fl(c.stats.MM * 0.2);
-    st.cur.mm = Math.max(0, st.cur.mm - n);
-    notes.push("Drained Batteries: −" + n + " Mana");
+    // Full Mech's Internal Battery or Power Armor's Mana Batteries; a Cybernetic, Metallic Frame or Tool character (or R.A.P.E,
+    // whose MM is its battery): the character's own Mana
+    const bat = mechFull(st) ? "mech" : paPieces(st).length && paPowCap(st) > 0 ? "pa" : "";
+    const n = fl((bat === "mech" ? mechCapNow(st) : bat === "pa" ? paPowCap(st) : c.stats.MM) * 0.2);
+    if (bat === "mech") mechBatSet(st, mechBat(st) - n);
+    else if (bat === "pa") paSet(st, paPowMM(st) - n);
+    else st.cur.mm = Math.max(0, st.cur.mm - n);
+    notes.push("Drained Batteries: −" + n + (bat ? " battery" : "") + " Mana");
   }
 }
 

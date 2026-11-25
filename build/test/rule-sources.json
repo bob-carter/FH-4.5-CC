@@ -11694,6 +11694,10 @@
   {
    "r": "Integrated Traits: the actual Traits are picked per piece, each counted as Magic, Physical or Curse by its book (Curse: a Curse Trait), each Trait once; a piece at 0 CD disables its Traits and their bonuses.",
    "d": "2026-11-01"
+  },
+  {
+   "b": "Items",
+   "q": "Traits earned during Character Creation and Level Up can be made a part of the Armor itself. It will need to be Assigned to an Armor Piece and can be used as long as the Armor Piece has at least 1 CD. This has the benefit of increasing the capabilities of their Power Armor. These improvements are Determined by the Category the Trait belongs to. Traits gained from Enhanced Armory and Malice Infused are valid."
   }
  ],
  "pa.feed": [
@@ -26722,6 +26726,896 @@
   {
    "b": "Items",
    "q": "Passive | Equipped To: Varies | Weight: Feathery"
+  }
+ ],
+ "v30.cyLocal": [
+  {
+   "b": "Body",
+   "q": "Mods for Arms, Legs, Lips (Head), Tails, and Tentacles only apply to the Specific Body Part that was modified. Most Mods can be taken Multiple Times. The Number Limit for how many can be taken depends on the Mod."
+  }
+ ],
+ "v30.cyLegBoost": [
+  {
+   "b": "Body",
+   "q": "Boost (Requires Battle Dancer) | +4 Extra Physical Damage. | 15 Per Leg"
+  }
+ ],
+ "v30.cySpeed": [
+  {
+   "b": "Body",
+   "q": "Speed | +2 Evasion. Applies To All Body Parts. | 2 Per Leg"
+  }
+ ],
+ "v30.cyTank": [
+  {
+   "b": "Body",
+   "q": "Mana Tank | +100 MM. | 10 Per Pair of Breast"
+  }
+ ],
+ "v30.cyBalls": [
+  {
+   "b": "Body",
+   "q": "Energized | +4 Impregnation | 5"
+  }
+ ],
+ "v30.cyTongue": [
+  {
+   "b": "Body",
+   "q": "Non-Human (Requires The Corresponding Characteristic)"
+  },
+  {
+   "b": "Body",
+   "q": "Metal Twister | +1 Offensive Roll with Tongue. | 5 Per Tongue"
+  }
+ ],
+ "v30.cyTent": [
+  {
+   "b": "Body",
+   "q": "Malleable | +1 Grapple / Lewd / Violate with Tentacle. | 10 Per Tentacle"
+  }
+ ],
+ "v30.cyMulti": [
+  {
+   "b": "Body",
+   "q": "Coordination | Offensive Roll Penalty Reduced to -2 for Each Cybernetic Arm they have. | 1"
+  },
+  {
+   "b": "Body",
+   "q": "Stabilizer | Zero HP Penalty Reduced to -5 instead of -10 per Each Cybernetic Leg with Zero HP. | 1"
+  },
+  {
+   "b": "Body",
+   "q": "Hard Headed | Zero HP Penalty Reduced to -5 instead of -10 per Each Cybernetic Head with Zero HP. | 1"
+  }
+ ],
+ "v30.cyMagick": [
+  {
+   "b": "Body",
+   "q": "Overclock | Gain +10 MR Multiplied by Total Number of All Mods Once per Battle for 3 Turns. Cost 0 AP. MR drops to 0 for Reminder of Battle. | 1"
+  },
+  {
+   "b": "Body",
+   "q": "Soul Lifter | Transfer the RES Penalty from Cybernetic Mods to a Different Reactionary Roll for 1 AP. Can be transferred back for 1 AP. Cannot be transferred to Sensitivity. | 1"
+  }
+ ],
+ "v30.cyLongRest": [
+  {
+   "b": "Body",
+   "q": "Additional Mods can be obtained during roleplay whenever the Character takes a Long Rest. Likewise, Mods can be Removed during a Long Rest as well."
+  }
+ ],
+ "v30.cyNoHeal": [
+  {
+   "b": "Body",
+   "q": "- Consumables … - Apothecary Concoctions"
+  },
+  {
+   "b": "Body",
+   "q": "- Apothecary Concoctions"
+  },
+  {
+   "b": "Body",
+   "q": "- Regeneration"
+  },
+  {
+   "b": "Body",
+   "q": "- Life Drain"
+  },
+  {
+   "b": "Body",
+   "q": "- Life Devour"
+  }
+ ],
+ "v30.cyInteg": [
+  {
+   "b": "Body",
+   "q": "Weapon, Shield, High Tech, & Something Integration"
+  },
+  {
+   "b": "Body",
+   "q": "Weapons, Shields, High Tech, and Something Items earned during Character Creation or during roleplay can be made a part of a Cybernetic Body Part. It will need to be Assigned to a Cybernetic Body Part and can be used as long as the Body Part has at least 1 HP. Items can only be Assigned to a Body Part they are capable of being Equipped to. This has the benefit of preventing it from being Dropped or Taken. Multiple Items can be Assigned the Same Body Part. Keep in mind that Integrated Items still retain their Weight. The Number of Items that can be Integrated is Equivalent to the Number of Mods a Character has."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Metallic Frame and Refined Automatonic Pacification Equipment (R.A.P.E). Cannot Integrate Power Armor Pieces."
+  }
+ ],
+ "v30.rapeBasics": [
+  {
+   "b": "Body",
+   "q": "Installed with advanced AI and magictech, this completely mechanical menace is customizable and tailored to subdue any Character they are tasked to defeat. When creating your R.A.P.E, there are Five Categories that need to be completed; Mana Battery Limit, Power Source, Movement, Integrated Pacification Equipment, and Form."
+  },
+  {
+   "b": "Body",
+   "q": "Those powerful machines have a Limited Internal Battery as their own MM is Zero. All R.A.P.E Units are incapable of regenerating Mana on their own, permanently setting their MR to Zero. The Max Total is Determined by the Weight of the Mana Battery. The Heavier the Battery, the Greater the Mana it can hold."
+  },
+  {
+   "b": "Body",
+   "q": "Refined Automatonic Pacification Equipment (R.A.P.E) Enemy Only Installed with advanced AI"
+  }
+ ],
+ "v30.rapeBattery": [
+  {
+   "b": "Body",
+   "q": "Feathery | 0 | 500"
+  },
+  {
+   "b": "Body",
+   "q": "Light | 1 | 1000"
+  },
+  {
+   "b": "Body",
+   "q": "Medium | 2 | 2000"
+  },
+  {
+   "b": "Body",
+   "q": "Heavy | 4 | 3000"
+  },
+  {
+   "b": "Body",
+   "q": "Cumbersome | 8 | 4000"
+  },
+  {
+   "b": "Body",
+   "q": "Leaden | 16 | 5000"
+  }
+ ],
+ "v30.rapeShutdown": [
+  {
+   "b": "Body",
+   "q": "Once their Mana is reduced to Zero, the Enemy will shutdown and no longer be able to fight."
+  }
+ ],
+ "v30.rapePower": [
+  {
+   "b": "Body",
+   "q": "Select One Elemental to be used for the R.A.P.E Unit. Each Elemental has its own Benefits."
+  },
+  {
+   "b": "Body",
+   "q": "Fulgur | Costs for Magnokinesis & Telepathy are Halved (Rounded Down)."
+  },
+  {
+   "b": "Body",
+   "q": "Incendium | Costs for Erokinesis & Transmutation are Halved (Rounded Down)."
+  },
+  {
+   "b": "Body",
+   "q": "Glacialis | Costs for Mana Barrier & Chronokinesis are Halved (Rounded Down)."
+  },
+  {
+   "b": "Body",
+   "q": "Terra | Costs for Gyrokinesis & Polymorphism are Halved (Rounded Down)."
+  },
+  {
+   "b": "Body",
+   "q": "Ventus | Costs for Motokinesis & Tychokinesis are Halved (Rounded Down)."
+  },
+  {
+   "b": "Body",
+   "q": "Nympha | Costs for Vitakinesis & Hemokinesis are Halved (Rounded Down)."
+  },
+  {
+   "b": "Body",
+   "q": "Sacratus | Costs for Spatiokinesis & Lactokinesis are Halved (Rounded Down)."
+  },
+  {
+   "b": "Body",
+   "q": "Malignus | Costs for Umbrakinesis & Hallucikinesis are Halved (Rounded Down)."
+  },
+  {
+   "b": "Body",
+   "q": "Selecting an Elemental to serve as a Power Source will not reduce the Total Amount of Traits the Enemy can have nor will it allow the Enemy to use it in Battle."
+  }
+ ],
+ "v30.rapeMove": [
+  {
+   "b": "Body",
+   "q": "Select the main mode of locomotion your R.A.P.E will utilize."
+  },
+  {
+   "b": "Body",
+   "q": "Stationary | All Grapple Rolls Are Doubled. | Cannot Change Position Without Magic."
+  },
+  {
+   "b": "Body",
+   "q": "Legs (Body Part) | Functions The Same As Normal Legs. | Functions The Same As Normal Legs."
+  },
+  {
+   "b": "Body",
+   "q": "Wheels / Tracks (Body Part) | Changing Positions Don’t Cost Action Points. | Functions Similar To Legs. Having All Wheels Reduced To 0 HP Will Disable Ability To Change Position."
+  }
+ ],
+ "v30.rapeInteg": [
+  {
+   "b": "Body",
+   "q": "The number of Pacification Equipment that can be Integrated into a Body Part (Main Body / Arm / Tail / Tongue / Tentacle) is limited to One Per Body Part."
+  }
+ ],
+ "v30.rapeObject": [
+  {
+   "b": "Body",
+   "q": "Select whether your R.A.P.E is in the shape of an Object or Creature."
+  },
+  {
+   "b": "Body",
+   "q": "Object:"
+  },
+  {
+   "b": "Body",
+   "q": "- Offensive Rolls of any kind cannot be performed without the appropriate Integrated Pacification Equipment."
+  },
+  {
+   "b": "Body",
+   "q": "- Enemy A has a Wand Vibrator Integrated into their Arms. This allows them to make Lewd and Violate Rolls with their Arms. Each Roll will have the same function as a normal Wand Vibrator. However, because the Wand Vibrator cannot be initiated with Attack, Grapple, or Curse Rolls, Enemy A is incapable of making any of those Rolls with their Arms."
+  },
+  {
+   "b": "Body",
+   "q": "Traits that use a Roll that their Integrated Pacification Equipment does not have can, however, still be used."
+  }
+ ],
+ "v30.rapeImmune": [
+  {
+   "b": "Body",
+   "q": "Creature:"
+  },
+  {
+   "b": "Body",
+   "q": "- Other Characters cannot use them like normal Pacification Equipment."
+  },
+  {
+   "b": "Body",
+   "q": "Due to their inorganic body, they are Immune to the following:"
+  },
+  {
+   "b": "Body",
+   "q": "Due to their inorganic body, they are Immune to the following: … - Equipping Items"
+  }
+ ],
+ "v30.ppPull": [
+  {
+   "b": "Magic",
+   "q": "- 1. There are Three Characters, including the Caster. The Caster is in a Group with Character A. Character B is alone and Distant from the Group."
+  },
+  {
+   "b": "Magic",
+   "q": "- Group 1"
+  },
+  {
+   "b": "Magic",
+   "q": "- Members"
+  },
+  {
+   "b": "Magic",
+   "q": "- Caster"
+  },
+  {
+   "b": "Magic",
+   "q": "- Character A"
+  },
+  {
+   "b": "Magic",
+   "q": "- Distant"
+  },
+  {
+   "b": "Magic",
+   "q": "- Character B"
+  },
+  {
+   "b": "Magic",
+   "q": "- Character B … - Character B"
+  },
+  {
+   "b": "Magic",
+   "q": "- Character B … - Distant"
+  },
+  {
+   "b": "Magic",
+   "q": "- Distant … - Group 1"
+  },
+  {
+   "b": "Magic",
+   "q": "- 2. Caster uses Pull on Character B, moving them to their Position."
+  },
+  {
+   "b": "Magic",
+   "q": "- 2. Caster uses Pull on Character B, moving them to their Position. … - Group 1"
+  },
+  {
+   "b": "Magic",
+   "q": "- 2. Caster uses Pull on Character B, moving them to their Position. … - Members"
+  },
+  {
+   "b": "Magic",
+   "q": "- 2. Caster uses Pull on Character B, moving them to their Position. … - Caster"
+  },
+  {
+   "b": "Magic",
+   "q": "- 2. Caster uses Pull on Character B, moving them to their Position. … - Character A"
+  },
+  {
+   "b": "Magic",
+   "q": "- 2. Caster uses Pull on Character B, moving them to their Position. … - Character B"
+  }
+ ],
+ "v30.ppPush": [
+  {
+   "b": "Magic",
+   "q": "- 3. Alternatively, Caster uses Push on Character A to move them away from their Position, placing them Far from them. … - Caster … - Far … - Character A … - Distant … - Character B … - Character A … - Far … - Caster … - Distant … - Character B … - Character B … - Distant … - Caster … - Character A"
+  }
+ ],
+ "v30.breathDmg": [
+  {
+   "b": "Soul",
+   "q": "- It is possible to Imbue Breath with Elementals."
+  },
+  {
+   "b": "Soul",
+   "q": "- The Minimal Cost of Breath is 0 AP, but Damage is purely Determined by the Amount of AP Spent. All AP gained from Characteristics and Traits can be used to power Breath. This is the Formula: 20 + (20 x AP) = Damage"
+  }
+ ],
+ "v30.breathMalig": [
+  {
+   "b": "Soul",
+   "q": "- When Imbuing Breath with Malignus, All Calculated Damage will instead be converted directly into a Single Use Positive Curse Roll Modifier."
+  },
+  {
+   "b": "Soul",
+   "q": "Ex: 20 Breath Damage will be Equivalent to +20 Curse."
+  }
+ ],
+ "v30.breathOnce": [
+  {
+   "b": "Soul",
+   "q": "- Breath can only be used Once per Turn and has a Cooldown of 1 Turn before it can be used again."
+  }
+ ],
+ "v30.breathRange": [
+  {
+   "b": "Soul",
+   "q": "- Can Target Near and Far Opponents."
+  },
+  {
+   "b": "Soul",
+   "q": "- Breath will always Target All Characters in a Group, All Body Parts, and Equipped Items. The Character themselves is exempt."
+  }
+ ],
+ "v30.breathMouth": [
+  {
+   "b": "Soul",
+   "q": "- They cannot use Breath if their Mouth is being Penetrated."
+  }
+ ],
+ "v30.drakeTalents": [
+  {
+   "b": "Soul",
+   "q": "Scaly Defense | Negate Direct Damage against Character HP. The Amount Negated is Determined by a Dice and its Size depends on the Max Total HP the Character has. This is the formula: Max HP ÷ 5 = Damage Negation Dice Size (Rounded Down)"
+  },
+  {
+   "b": "Soul",
+   "q": "Reptilian Strength | Base Physical Damage and Pleasure Earned Doubled."
+  },
+  {
+   "b": "Soul",
+   "q": "Mythical Might | Spell Damage and Mana Cost Doubled."
+  }
+ ],
+ "v30.drakeRoar": [
+  {
+   "b": "Soul",
+   "q": "Debilitating Roar | Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP | Once Per Turn For 0 AP, make an Attack Roll to Prevent Near Characters from Spending AP for 1 Turn. This affects both Opponents and Allies. Attack Roll can be Challenged with a Struggle or Resistance Roll. Can only be done Once per Turn. Cannot be used if their Mouth is being Penetrated."
+  }
+ ],
+ "v30.drakePower": [
+  {
+   "b": "Soul",
+   "q": "Power Breath | Can Triple Damage for Breath in exchange for Halving Roll (Rounded Down)."
+  },
+  {
+   "b": "Soul",
+   "q": "Long Distant Breath | Can Target Distant Opponents."
+  }
+ ],
+ "v30.drakeBoosts": [
+  {
+   "b": "Soul",
+   "q": "In Addition to Breath and their Talent, Certain Non-Human Bestial Characteristics are given Additional Benefits when chosen together with Draconic Spirit."
+  },
+  {
+   "b": "Soul",
+   "q": "Wondrous Wings | One Additional Evasion Roll. Suffer -50 Evasion when lost."
+  },
+  {
+   "b": "Soul",
+   "q": "Prehensile Tail | Physical | Can inflict Knock Down with Tail. Spell | Up Chance for Elemental Status Effects by 20%."
+  },
+  {
+   "b": "Soul",
+   "q": "Animal Ears | Super heightened awareness. One Additional Evasion Roll."
+  },
+  {
+   "b": "Soul",
+   "q": "Horny | All Physical Attacks with their Horn will deal Double Damage."
+  },
+  {
+   "b": "Soul",
+   "q": "Nosey Snout | Avatar, Metallic Frame, Refined Automatonic Pacification Equipment (R.A.P.E), Apparition Characters are not immune to their noses."
+  },
+  {
+   "b": "Soul",
+   "q": "Beast Tongue | All Elemental Combat Spells Cast with their Tongue will deal Double Damage."
+  },
+  {
+   "b": "Soul",
+   "q": "Sharp Fangs | Grapple with Fangs cannot be freed with an Escape Roll."
+  },
+  {
+   "b": "Soul",
+   "q": "Dangerous Claws | All Physical Attacks with their Claws will deal Double Damage."
+  },
+  {
+   "b": "Soul",
+   "q": "Fuzzy Fluff | Can Choose Two Effects."
+  },
+  {
+   "b": "Soul",
+   "q": "Shiny Scales | Can Choose Two Effects."
+  },
+  {
+   "b": "Soul",
+   "q": "Plushy Plumage | Can Choose Two Effects."
+  },
+  {
+   "b": "Soul",
+   "q": "Slippery Slime | Can Choose Two Effects."
+  },
+  {
+   "b": "Soul",
+   "q": "Serpentine Creature | Mana Cost for Motokinesis Traits is lowered by One Spell Tier."
+  }
+ ],
+ "v30.drakeOrigins": [
+  {
+   "b": "Soul",
+   "q": "Along with the Strengths of a Dragon, the Character possesses their Weaknesses as well. There are a Number of Different Weaknesses those with a Draconic Spirit can be susceptible to."
+  },
+  {
+   "b": "Soul",
+   "q": "Western Origins | A symbol of chaos and evil. +10 Corruption. All Direct and Sexual Damage Dealt to Character by Blessed Characters are Doubled."
+  },
+  {
+   "b": "Soul",
+   "q": "Eastern Origins | A symbol of prosperity and good fortune. -10 Corruption. All Direct and Sexual Damage Dealt to Character by Damned Characters are Doubled."
+  }
+ ],
+ "v30.drakeWeak": [
+  {
+   "b": "Soul",
+   "q": "Inexperienced | Still young and without wisdom. Rolling within the Bottom 20% of an Offensive, Evasion, Escape, Struggle, or Resistance Roll will cause said Roll to Automatically Fail. Removed once Character has reached Level 9."
+  },
+  {
+   "b": "Soul",
+   "q": "Hubris | Believes too strongly in their power. All EP earned is Halved (Rounded Down)."
+  },
+  {
+   "b": "Soul",
+   "q": "Weak Spot | A kink in its armor. All Damage Dealt to Character HP is Doubled if Opponent Rolls within the Top 20%."
+  }
+ ],
+ "v30.ccRest": [
+  {
+   "b": "Physical",
+   "q": "With a bit of ingenuity, a Character can take Two Items and combine them together either during a Successful Short Rest or Long Rest to create an Unique Combo Item that has the properties of both."
+  },
+  {
+   "b": "Physical",
+   "q": "When combining, one Item must be designated as the Base Item and the other as the Craft Item. This will Determine the Stats, Effects, Method of Use, and Stability of the newly created Combo Item."
+  },
+  {
+   "b": "Physical",
+   "q": "A Combo Item cannot be used in the creation of another Combo Item."
+  }
+ ],
+ "v30.ccStats": [
+  {
+   "b": "Physical",
+   "q": "The Secondary Category (Held / Wearable / Insertable) and Most Stats of the Combo Item are derived directly from the Base Item. This includes:"
+  },
+  {
+   "b": "Physical",
+   "q": "- ID"
+  },
+  {
+   "b": "Physical",
+   "q": "- MM"
+  },
+  {
+   "b": "Physical",
+   "q": "- Modifications"
+  },
+  {
+   "b": "Physical",
+   "q": "Weight is a combination of Both the Base and Craft Item."
+  }
+ ],
+ "v30.ccUses": [
+  {
+   "b": "Physical",
+   "q": "Because of the makeshift nature of its creation, a Combo Item can only be used for so long before they start to fall apart and revert back into the Base Item. How they degrade depends on whether the Base Item is Held or Wearable."
+  },
+  {
+   "b": "Physical",
+   "q": "Has a Limited Amount of Uses. How many times it can be used is Directly Equivalent to the Weight of the Combo Item. If the Combo Item has Zero Weight or its Base Item is an Explosive, it will be given One Use."
+  }
+ ],
+ "v30.ccShift": [
+  {
+   "b": "Physical",
+   "q": "Below is a chart that details what combinations between Item Categories are capable. Characters who possess either Item Shift or Material Alteration can combine Almost Every Item in any way they please regardless of how illogical the combination with Two Casts of either Spell. The exception is Unique Items."
+  }
+ ],
+ "v30.ccChart": [
+  {
+   "b": "Physical",
+   "q": "Shield | Yes | Yes | No | Yes | No | No | No | No | Yes | Yes | Yes | No | Yes | Yes"
+  },
+  {
+   "b": "Physical",
+   "q": "Consumable | No | No | Yes | Yes | Yes | No | No | No | No | No | No | No | Yes | No"
+  },
+  {
+   "b": "Physical",
+   "q": "Explosive | Yes | No | No | Yes | No | No | No | No | No | No | No | No | Yes | No"
+  },
+  {
+   "b": "Physical",
+   "q": "Ammo | No | No | No | Yes | No | Yes | No | No | No | No | No | No | Yes | Yes"
+  },
+  {
+   "b": "Physical",
+   "q": "Clothing | Yes | Yes | No | Yes | No | No | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes"
+  },
+  {
+   "b": "Physical",
+   "q": "Accessory | Yes | Yes | No | Yes | No | No | No | Yes | Yes | Yes | Yes | No | Yes | Yes"
+  },
+  {
+   "b": "Physical",
+   "q": "Ordinary | Yes | No | No | Yes | No | No | No | No | Yes | Yes | Yes | Yes | Yes | Yes"
+  },
+  {
+   "b": "Physical",
+   "q": "Supernatural | Yes | No | No | Yes | No | No | No | No | Yes | Yes | Yes | Yes | Yes | Yes"
+  },
+  {
+   "b": "Physical",
+   "q": "High Tech | Yes | No | No | Yes | No | No | No | No | Yes | Yes | Yes | Yes | Yes | Yes"
+  },
+  {
+   "b": "Physical",
+   "q": "Pacification Equipment | Yes | No | No | Yes | No | No | No | No | No | No | No | Yes | Yes | Yes"
+  },
+  {
+   "b": "Physical",
+   "q": "Narrative | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes"
+  },
+  {
+   "b": "Physical",
+   "q": "Unique | Yes | Yes | No | Yes | No | No | Yes | Yes | Yes | Yes | Yes | Yes | Yes | No"
+  }
+ ],
+ "v30.gremGeneral": [
+  {
+   "b": "Physical",
+   "q": "Below is a set of Instructions mischievous Hackers can issue. They are categorized by what Tech they can affect."
+  },
+  {
+   "b": "Physical",
+   "q": "Can Target the Following:"
+  },
+  {
+   "b": "Physical",
+   "q": "- Cybernetic Body Part"
+  },
+  {
+   "b": "Physical",
+   "q": "- Cybernetic Body Part … - Metallic Frame"
+  },
+  {
+   "b": "Physical",
+   "q": "- Cybernetic Body Part … - R.A.P.E"
+  },
+  {
+   "b": "Physical",
+   "q": "- Cybernetic Body Part … - Transformative Mech Suit"
+  },
+  {
+   "b": "Physical",
+   "q": "- Cybernetic Body Part … - Power Armor"
+  },
+  {
+   "b": "Physical",
+   "q": "- Cybernetic Body Part … - Tool Conversion: War Trophy (Robotification Only)"
+  },
+  {
+   "b": "Physical",
+   "q": "- Cybernetic Body Part … - Tool Conversion: Perverse Palladium (Robotification Only)"
+  },
+  {
+   "b": "Physical",
+   "q": "- Cybernetic Body Part … - Tool Conversion: Battery Bitch"
+  },
+  {
+   "b": "Physical",
+   "q": "- Cybernetic Body Part … - Cellphone"
+  },
+  {
+   "b": "Physical",
+   "q": "- Audio Recorder"
+  },
+  {
+   "b": "Physical",
+   "q": "- All High Tech Items"
+  }
+ ],
+ "v30.gremDevices": [
+  {
+   "b": "Physical",
+   "q": "Devices Can Target the Following:"
+  },
+  {
+   "b": "Physical",
+   "q": "Devices Can Target the Following: - R.A.P.E"
+  },
+  {
+   "b": "Physical",
+   "q": "Devices Can Target the Following: … - Tool Conversion: Perverse Palladium (Robotification Only)"
+  },
+  {
+   "b": "Physical",
+   "q": "Devices Can Target the Following: … - Cellphone"
+  },
+  {
+   "b": "Physical",
+   "q": "Devices Can Target the Following: … - Audio Recorder"
+  },
+  {
+   "b": "Physical",
+   "q": "Devices Can Target the Following: … - All High Tech Items"
+  }
+ ],
+ "v30.gremChar": [
+  {
+   "b": "Physical",
+   "q": "Can Target Those With The Following:"
+  },
+  {
+   "b": "Physical",
+   "q": "Can Target Those With The Following: … - Cybernetics"
+  },
+  {
+   "b": "Physical",
+   "q": "Can Target Those With The Following: … - Metallic Frame"
+  },
+  {
+   "b": "Physical",
+   "q": "Can Target Those With The Following: … - R.A.P.E"
+  },
+  {
+   "b": "Physical",
+   "q": "Can Target Those With The Following: … - Transformative Mech Suit"
+  },
+  {
+   "b": "Physical",
+   "q": "Can Target Those With The Following: … - Power Armor"
+  },
+  {
+   "b": "Physical",
+   "q": "Can Target Those With The Following: … - Tool Conversion: War Trophy (Robotification Only)"
+  },
+  {
+   "b": "Physical",
+   "q": "Can Target Those With The Following: … - Tool Conversion: Perverse Palladium (Robotification Only)"
+  },
+  {
+   "b": "Physical",
+   "q": "Can Target Those With The Following: … - Tool Conversion: Battery Bitch"
+  }
+ ],
+ "v30.gremDrain": [
+  {
+   "b": "Physical",
+   "q": "Drained Batteries | Roll Threshold: 70 Their Mana Battery will lose 20 Percent of its Max Total Mana Once per Turn. When used on Any Cybernetic, Metallic Frame, or Tool Character, it will affect MM of the Character themselves."
+  }
+ ],
+ "v30.gremBSOD": [
+  {
+   "b": "Physical",
+   "q": "BSOD | Roll Threshold: 90 The Affected Tech has a meltdown, crashing and becoming unusable. This will Disable it, preventing it from being used and Damaging the Character for Halve (Rounded Down) their Current Total HP. This Damage cannot be Negated, but the Hacked Character can choose what Body Parts lose HP. Metallic Frame, R.A.P.E, Transformative Mech Suit, and Tool Characters will be prevented from making Any Actions except for Resistance Rolls against BSOD and Restarting. Cybernetic Mod Effects will be Disabled."
+  }
+ ],
+ "v30.paUpgrade": [
+  {
+   "b": "Items",
+   "q": "Requires Armor Pieces."
+  },
+  {
+   "b": "Items",
+   "q": "Upgrade Armor Pieces into something far more powerful and technologically advanced at the Cost of Doubling its Weight. This will add the High Tech classification to it along with a number of amazing benefits."
+  }
+ ],
+ "v30.paBatTable": [
+  {
+   "b": "Items",
+   "q": "Feathery | 0 | 500"
+  },
+  {
+   "b": "Items",
+   "q": "Light | 1 | 1000"
+  },
+  {
+   "b": "Items",
+   "q": "Medium | 2 | 2000"
+  },
+  {
+   "b": "Items",
+   "q": "Heavy | 4 | 3000"
+  },
+  {
+   "b": "Items",
+   "q": "Cumbersome | 8 | 4000"
+  },
+  {
+   "b": "Items",
+   "q": "Leaden | 16 | 5000"
+  },
+  {
+   "b": "Items",
+   "q": "Feathery | +5"
+  },
+  {
+   "b": "Items",
+   "q": "Light | +10"
+  },
+  {
+   "b": "Items",
+   "q": "Medium | +15"
+  },
+  {
+   "b": "Items",
+   "q": "Heavy | +20"
+  },
+  {
+   "b": "Items",
+   "q": "Cumbersome | +25"
+  },
+  {
+   "b": "Items",
+   "q": "Leaden | +30"
+  }
+ ],
+ "v30.paPool": [
+  {
+   "b": "Items",
+   "q": "Power Armor does not draw Mana from the Character themselves, but instead draws from its own Mana Battery. At least One Armor Piece must house a Mana Battery and be Equipped for the Power Armor as a whole to function. Only One Mana Battery per Power Armor Piece."
+  },
+  {
+   "b": "Items",
+   "q": "Using anything that requires Mana can quickly deplete its Limited Reserves. The Default Max Total is Determined by the Weight of the Mana Battery. The Heavier the Battery, the Greater the Mana it can hold. This Extra Weight is added to the Power Armor Piece it is housed in. Mana from Multiple Batteries will be tracked as one large pool."
+  }
+ ],
+ "v30.paCasters": [
+  {
+   "b": "Items",
+   "q": "- Mundane"
+  },
+  {
+   "b": "Items",
+   "q": "- Mundane … - One Spell Pony"
+  },
+  {
+   "b": "Items",
+   "q": "- Chosen Discipline"
+  },
+  {
+   "b": "Items",
+   "q": "- Dedicated Warrior"
+  }
+ ],
+ "v30.paAuto": [
+  {
+   "b": "Items",
+   "q": "C.O.C.B.L.O.C (Calculating Onboard Computer Barrier Logic Operator Chip)"
+  },
+  {
+   "b": "Items",
+   "q": "AI will employ Mana Barrier on its own accord. Evasion is Disabled in exchange for Automatically blocking All Offensive Rolls. Cost for Mana Barrier will Equate to the Opponent Roll Number plus an Additional 25 Mana."
+  }
+ ],
+ "v30.paIntegItems": [
+  {
+   "b": "Items",
+   "q": "Weapon, Shield, High Tech, & Something Integration"
+  },
+  {
+   "b": "Items",
+   "q": "Shoulders | Arm"
+  },
+  {
+   "b": "Items",
+   "q": "Chest | Main Body"
+  },
+  {
+   "b": "Items",
+   "q": "Hips | Leg"
+  }
+ ],
+ "v30.paSource": [
+  {
+   "b": "Items",
+   "q": "Selecting an Elemental to serve as a Power Source will not reduce the Total Amount of Traits the Character can have nor will it allow the Character to use it in Battle."
+  }
+ ],
+ "s30.hairBound": [
+  {
+   "b": "Base",
+   "q": "Hair | Ponytail & Twintail Disabled."
+  }
+ ],
+ "s30.eroDamage": [
+  {
+   "b": "Base",
+   "q": "HP is a measurement of Vitality. Each Body Part has its own set of HP and Consequences for having it Depleted to Zero. Any Damage caused by Attacks or Sensitivity Rolls Targeting Breast, Nipples, Ass, Pussy, Clit, or Cock will Deplete HP from their Main Body."
+  }
+ ],
+ "s30.polo": [
+  {
+   "b": "Items",
+   "q": "[ Without Lower Arm] | Total Max CD: 48/48"
+  }
+ ],
+ "s30.marbas": [
+  {
+   "b": "Items",
+   "q": "Their ability to cure is so extraordinary that it will Remove All Status Effects, Toxicology, & Roll Penalties."
+  }
+ ],
+ "s30.wrestler": [
+  {
+   "b": "Body",
+   "q": "100 + (Grappling Character BPD - Bound Opponent BPD) = Bound Roll Strength"
+  }
+ ],
+ "s30.undead": [
+  {
+   "b": "Body",
+   "q": "Undead are Immune to the following:"
+  }
+ ],
+ "s30.aggrCare": [
+  {
+   "b": "Magic",
+   "q": "Aggressive Care | Rolling within the Bottom Percent of Dice will not Damage Allies"
   }
  ]
 }

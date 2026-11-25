@@ -759,7 +759,7 @@ REG("Disorientation", {
   }
 });
 REG("Divine Healer", {
-  rules: { fullRevive: 1 },
+  rules: { fullRevive: 1, aggressiveCareSafe: 1 }, // aggressiveCareSafe: Aggressive Care's Bottom Percent won't Damage Allies (encounter.js)
   boostRules: { vitaTierDown: 1 }
 });
 REG("Don’t Feel A Thing", {
