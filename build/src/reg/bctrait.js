@@ -903,6 +903,16 @@ REG("Flasher", {
   }
 });
 REG("Freedom", {
+  order: 30,
+  // +2 Lewd / Violate / Evasion per Equipped Clothing Item with the Slutty Style: counted from the worn clothing
+  vAuto(st) {
+    return (st.simpleCloth ? [] : st.clothes).filter(c => c.eq !== false && styleOf(c) === "Slutty").length;
+  },
+  vAutoWhy: () => "Equipped clothing with the Slutty Style",
+  sync(st, o) {
+    const v = REGS.Freedom.vAuto(st, o);
+    if (o.v !== v) o.v = v;
+  },
   boostScale(st) {
     if (boosted(st, "Freedom")) return (k, v) => v * 2;
   }

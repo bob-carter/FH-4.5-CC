@@ -89,6 +89,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Handcuffs (Item) | "Equipped Protective Gear or Armor on Upper Limbs will prevent Handcuffs from being Placed or Worn." | Are the Upper Limbs the Arms, and does any piece on any Arm count? | Yes: any equipped Armor Piece or Protective Gear covering an Arm part blocks placing or wearing them (claim check v15). |
 | Silicone Butt Plug (Item) | "When Inserting or Pulling Out, the Bigger the Plug, the Bigger the Ass Sensitivity Roll Modifier and Penalty to Violate." | Whose Violate takes the Penalty? | The Violate Roll that inserts it (pulling it out has no Violate Roll); the size is picked on the held Plug and kept once placed, with its OD (claim check v15). |
 | Material Means (Item) / Material Alteration (Magic) | Material Means: "Quarter Weight" and the Easy Weight Reference (Light Wood 0.25); Material Alteration: "Quarter Weight (Rounded Down)" | Do the two round differently? | Yes, as written: the Item Modification keeps the fraction (the table), the Spell rounds down (claim check v15 bulk). |
+| Code Swap (Physical) | "Swap out One Trait on Any of the following … - Tool Conversion: War Trophy (Robotification Only) - Tool Conversion: Perverse Palladium (Robotification Only) - Tool Conversion: Battery Bitch" | The sheet has no Tool Forms yet: does owning Tool Conversion count for these? | Yes: owning Tool Conversion lets Code Swap be used, until Tool Forms exist (claim check v16 sample). |
 
 ## Settled (user rulings)
 

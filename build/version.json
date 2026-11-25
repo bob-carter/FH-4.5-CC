@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.98.0",
+  "version": "0.7.99.0",
   "changelog": [
+    {
+      "v": "0.7.99.0",
+      "date": "2026-11-25",
+      "notes": [
+        "Claim check v16: 40 entries tested (the Curses and Blessing / Curse Traits): Freedom counts the equipped Slutty clothing itself; Refined Gold's Improved Soul Characteristics recorded as a gap (partial table)",
+        "Claim check v16 bulk: Scavenger's Something Questionable table (d72)",
+        "Claim check v16 sample fixes: only a Successful Short Rest (one that recovers HP or Mana) opens Repair and Code Swap; Code Swap needs Tech to swap on (Cybernetics, Metallic Frame, R.A.P.E, a Mech, Power Armor, Tool Conversion, a Cellphone, an Audio Recorder or a High Tech Item)"
+      ]
+    },
     {
       "v": "0.7.98.0",
       "date": "2026-11-24",

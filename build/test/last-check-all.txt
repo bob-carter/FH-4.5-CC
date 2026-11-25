@@ -1,8 +1,9 @@
-Full check: current v0.7.98.0 against HEAD (2b15277)
-Goldens: 2437 / 2441 match; 4 differ: Soul:Draconic Spirit|H (entry action: state/log), Soul:Draconic Spirit|E (entry action: state/log), Item:Silicone Butt Plug|H (placed on the opponent: state), Item:Silicone Butt Plug|E (placed on the opponent: state)
-Interactions: 26 / 26 match
+Full check: current v0.7.99.0 against HEAD (593a831)
+Goldens: 2441 / 2441 match
+Interactions: 25 / 26 match
+  camaraderie and earth-bound: earth-bound state
 Tables: 1 differences (474 entries)
-  SR Draconic Spirit: differs
-Rules: 1183 / 1183 pass
+  ABIL Code Swap: differs
+Rules: 1224 / 1224 pass
 Files: 71 / 71 pass
-FAILED in 159 s
+FAILED in 157 s

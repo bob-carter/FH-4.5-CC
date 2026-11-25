@@ -22779,5 +22779,567 @@
    "b": "Soul",
    "q": "- Actions made with Breath are neither Physical or Magical. As such, they do not benefit or suffer from Any Characteristics or Traits that affect either."
   }
+ ],
+ "cc16.command": [
+  {
+   "b": "Curses",
+   "q": "Description When someone speaks, you obey. It’s that simple. Activation Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP | Once Per Turn Given an Order by a Character aware of the Curse. Orders Cost 0 AP, but can only be done Once per Turn. The Character giving the Order must be Near. Orders cannot be given if their Mouth is being Penetrated. Effects The Character will be compelled to do as told. For Every Turn that Command is Active, they must make a Successful Resistance Roll in order to prevent themselves from mindlessly following the Order given to them. Failing the Roll will result in the Character losing control of themselves and following the Order. The Effects of Command will be Canceled if Any of the following happens: The Character who Ordered them is Defeated or willingly Cancels it. They make Three Successful Resistance Rolls in Succession against the Order. Making a Failed Roll will Restart the process. Once Canceled, Command cannot be Activated again for 5 Turns. Only One Order can be given at Any Given Time. A Different Order can be given to Replace a Previous Order. This will not Reset the Number of Resistance Rolls needed to Cancel Command. Forced Activation Effect Command Inactive The Character will loudly inform everyone of their Command Curse and can be given an Order even if it had been recently Cancelled. Command Active The Number of Resistance Rolls needed to Cancel Command will be Reset. Curse Trait Autosuggestion Blessing Counterpart Conduct"
+  }
+ ],
+ "cc16.cumdiction": [
+  {
+   "b": "Curses",
+   "q": "Description Some become Addicted to the taste of Semen, its bitterness becoming the finest of meals. Others find themselves Addicted to the pleasure brought about when Ejaculating. Activation Semen entering Any Orifice (Mouth / Pussy / Ass) or an Ejaculation. Effects Cumdition can manifest in Two Ways; Semen Addiction and Ejaculation Addiction. After Succeeding the Initial Resistance Roll, Every Subsequent Activation of Cumdiction will add a - 10 Modifier to their Resistance Roll. The Modifier is Cumulative and Lasts until they Fail their Roll. A Failed Roll will cause either or both of the following Effects: Semen Addiction Only Actions that would allow them a taste of Semen can be performed. This can range from willingly submitting to actively using Lewd or Violate Rolls against Any Character that has a Cock. Additionally, All Lewd and Violate Rolls will force the Character to make Oral Sensitivity Rolls for the remainder of the Battle. Ejaculation Addiction Only Actions that would allow them to Ejaculate can be performed. This can range from furiously Masturbating to begging people to give them an Ejaculation to actively trying to Penetrate Any Character with their Cock. Succumbing to their Addiction by either taking in Semen or Ejaculating will Trigger Cumdition once again, starting the cycle over. Forced Activation Effect Struggle Rolls for Orifice (Mouth / Pussy / Ass) and Cock are Disabled for 1 Turn. Curse Trait Glutton Blessing Counterpart Continence"
+  }
+ ],
+ "cc16.forlorn": [
+  {
+   "b": "Curses",
+   "q": "Description Feeling lost, afraid, or horrified becomes the strongest aphrodisiac imaginable. Activation All Arms and Legs Bound. Effects Their fear of having their freedom taken and their body violated strengthens their arousal, Doubling All Penalty Results earned from Sensitivity Rolls while Fully Bound. Forced Activation Effect All Escape Rolls are Disabled for 1 Turn. Curse Trait Desperate Strength Blessing Counterpart Faith"
+  }
+ ],
+ "cc16.futa": [
+  {
+   "b": "Curses",
+   "q": "Description Embody the duology of Masculinity and Femininity. Activation Every 100 PP Earned. Effects The Character will have All Clit and Balls Characteristics Temporarily Removed in exchange for gaining a Main Pussy and Cock Characteristic. The Effects of Futafication cannot be Removed or Changed with the following: Amorphous Blob True Shapeshifter Consumable False Shapeshifter Baleful Transformation The Effects are Reverted upon reaching 0 PP. Forced Activation Effect +100 PP. Curse Trait Cocky Bitch Blessing Counterpart Figuration"
+  }
+ ],
+ "cc16.gaze": [
+  {
+   "b": "Curses",
+   "q": "Description Whenever someone looks at their body lustfully, their Pussy or Cock will react as if a vibrator is stimulating it from within. Activation Outside Battle Anytime a Character they are interacting with thinks about them in a perverse manner. Inside Battle Any Character who tries the following Actions: Target them with Lewd or Violate. Tries to Destroy or Remove their Clothing (Armor Pieces Excluded). Attempts to Curse them or Activate an already existing Curse. If Triggered by Multiple Characters at the Same Time, they will only need to make a Single Resistance Roll. A Failed Roll will, however, Increase the Effect based on the Number of Characters. Can only be Activated Once per Character during Battle. Effects The Character will make a Pussy or Cock Sensitivity Roll with a - 10 Modifier for 5 Turns. The Number of Pussy or Cock Sensitivity Rolls made Each Turn is Determined by the Number of Characters who Triggered the Effect. The Max Amount of Rolls is 5. Forced Activation Effect One Pussy or Cock Sensitivity Roll with a - 10 Modifier. Curse Trait Overflowing Confidence Blessing Counterpart Galvanize"
+  }
+ ],
+ "cc16.glow": [
+  {
+   "b": "Curses",
+   "q": "Description Their Curses will become illuminated, projecting themselves through their Clothing and making it impossible to hide them. Activation The Start of Every Battle. Effects Allows All Characters to see what Curses they have through their Clothes and prevents the use of the following: False Doll Invisibility Stealth Afterimage Forced Activation Effect Same Effect as a Normal Activation. Curse Trait Flasher Blessing Counterpart Gleam"
+  }
+ ],
+ "cc16.lesser": [
+  {
+   "b": "Curses",
+   "q": "Description If anyone says something, they will believe it. The more drastically their views have been changed by this, the more submissive they become. It is a slow process, but has the potential to be permanent. Activation Any attempt to vocalize an objection to dialogue from a Character they disagree with. Effects The Character is magically compelled to agree with the dialogue they were attempting to object to, rationalizing any conflicts with their existing beliefs. This Effect can occur an Unlimited Number of Times. Every Turn that this Activates, they will receive a Permanent -1 Penalty to All Resistance Rolls. This Penalty can only be applied Once per Turn, but can Stack an Unlimited Number of Times. Forced Activation Effect Temporary -2 Resistance Penalty. The Penalty is Removed at the End of Battle. Curse Trait Rebellious Brat Blessing Counterpart Lofty"
+  }
+ ],
+ "cc16.libido": [
+  {
+   "b": "Curses",
+   "q": "Description Their desire will be increased to such a high level that they won’t be able to keep their hands off themselves. Activation After making Any kind of Sensitivity Roll. Once per Turn. Effects As long as they are able to Masturbate, they will spend AP to do so. The Character is free to choose what Body Part to simulate. If they have Armor Equipped in such a way it prevents Masturbation, they will spend Additional AP to Unequip. Forced Activation Effect The Character who Triggered the Forced Activation can choose how their Target Masturbates. Curse Trait Spank Material Blessing Counterpart Love"
+  }
+ ],
+ "cc16.messaging": [
+  {
+   "b": "Curses",
+   "q": "Description Lewd thoughts will be projected onto their very skin, turning their Body into a billboard advertising their sins. Activation Breast, Ass, Pussy, or Cock Exposed. Alternatively, Glow has been Activated. Once per Battle. Effects Opponents become encouraged by the Lewd Writing projected on their skin, giving them a boost in confidence. +1 AP for Any Near Opponent who Targets them. The Effects will be Canceled by Covering the Body Parts Required to Activate Messaging or with the use of the following: Kunoichi Smoke Bomb Bael: True Invisibility Invisibility Stealth Forced Activation Effect Messaging is Triggered as long as Any Body Part, with the exception of the Head, is Exposed. The Character who Triggered the Forced Activation can choose which Exposed Body Part the Lewd Writing appears. Curse Trait Positive Reinforcement Blessing Counterpart Memorandum"
+  }
+ ],
+ "cc16.mindmelt": [
+  {
+   "b": "Curses",
+   "q": "Description Every time they Orgasm or Ejaculate, one memory will be erased. For Every Orgasm or Ejaculation, they will experience stronger arousal. Activation Forced Orgasm or Ejaculation. Effects All Sexual Damage, Mana Loss, and PP from an Orgasm (Any Roll 56 or Higher) or Ejaculation (Any Roll 51 or Higher) will be Doubled and One Trait will be Randomly Disabled. Traits must be Organized into their own Numbered List. The Amount of Traits will Determine the Size of the Dice that the Character will Roll. The Effect will be Canceled if the Opponent is Defeated or Mindmelt is Removed. Forced Activation Effect One Non-Erotic Sensitivity Roll. Curse Trait Spaced Out Blessing Counterpart Memorize"
+  }
+ ],
+ "cc16.pheromone": [
+  {
+   "b": "Curses",
+   "q": "Description Those within their presence will find himself inexplicably attracted to them. Activation The Start of Every Battle. Effects All Near Opponents will exclusively Target them. Sensitivity Rolls caused by Near Opponents using Lewd or Violate Rolls will be Doubled for the Reminder of Battle. Forced Activation Effect All Near Allies will exclusively Target them with Lewd or Violate Actions for 1 Turn. Curse Trait Charm Blessing Counterpart Poise"
+  }
+ ],
+ "cc16.reprogram": [
+  {
+   "b": "Curses",
+   "q": "Description Like a butterfly emerging from a cocoon, a new Personality will appear in place of the old. Activation Being instructed to Change their Personality by a Character aware of Reprogram. Effects After a Successful Short Rest or Long Rest, the Character will have their Mind and Personality altered. Both Mind and Personality Characteristics will be chosen to Replace whatever Previous Characteristics they had. This is chosen by the GM or Player of the Character who originally instructed the Change. The Character will have a chance to revert back to their Original Mind and Personality by making a Resistance Roll against Reprogram. This can be done Every 10 Turns. Forced Activation Effect Mind and Personality are Changed Immediately. Curse Trait Alt-Ego Blessing Counterpart Rite"
+  }
+ ],
+ "cc16.sensitivity": [
+  {
+   "b": "Curses",
+   "q": "Description Their whole Body shivers as every inch of them becomes flush from the slightest touch. Activation The Start of Every Battle. Effects Increased Sensitivity. This has Several Consequences: All Sensitivity Roll will be done with a 100 Sided Dice regardless of PP. Lewd and Violate Rolls will be capable of forcing the Character to make Oral Sensitivity Rolls. All Sexual Damage, Mana Loss, and PP will be Doubled. Forced Activation Effect The Character who Triggered the Forced Activation can pick One Sensitivity Roll of Any Type for them to Roll. Curse Trait Mana Overflow Blessing Counterpart Seal"
+  }
+ ],
+ "cc16.slave": [
+  {
+   "b": "Curses",
+   "q": "Description Discomfort and pain when disobeying those who stand above you. Activation Disobedience. Effects The Character will be inflicted with True Damage against their Head and Main Body every time they rebel and make a Successful Resistance Roll against the following: Trance Goggles Brainwashing Headphones Obedience Collar Any Enthrallment Trait Reprogram Command Task The Amount of True Damage inflicted is Determined by the Curse Strength of Slave. Forced Activation Effect The Character who Triggered the Forced Activation can pick One Sensitivity Roll of Any Type for them to Roll. Curse Trait Obedience Reward Blessing Counterpart Solomon"
+  }
+ ],
+ "cc16.suffer": [
+  {
+   "b": "Curses",
+   "q": "Description Pain becomes Pleasure, tenderness and kindness becomes disgusting. Activation Take Direct or True Damage. Effects Make a Non Erotic Sensitivity Roll with a +10 Modifier. Forced Activation Effect Evasion Rolls are Disabled for 1 Turn. Curse Trait Hardcore Masochism Blessing Counterpart Steadfast"
+  }
+ ],
+ "cc16.sway": [
+  {
+   "b": "Curses",
+   "q": "Description The degenerate fantasies of those who wish to use their Body fill their thoughts, poisoning their will with the urge to fulfil them. Activation The Start of Every Battle. Effects The Character becomes influenced by the lewd thoughts of their Opponents and subconsciously desires to fulfill them, lowering their performance in Battle against them. All Offensive and Reactionary Rolls, with the exception of Sensitivity and Squirt, are given a -10 Penalty until the End of Battle. Forced Activation Effect -10 Penalty to Offensive and Reactionary Rolls, with the exception of Sensitivity and Squirt. This Penalty is Cumulative and Lasts to the End of Battle. Curse Trait Premonition Of Perversion Blessing Counterpart Stringent"
+  }
+ ],
+ "cc16.task": [
+  {
+   "b": "Curses",
+   "q": "Description They have to finish their Assigned Objective. No Rest until it is done. Activation Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP | Once Per Turn Be given an Assigned Objective by a Character aware of Task. The Assigned Objective must be something they can reasonably complete. Only One Assigned Objective can be given to them at a time. Effects Once the Character has been given an Assigned Objective, they will be unable to receive Any Benefits from Resting. This includes renewing resources from Characteristics or Activating Traits that require Resting. The Effect can be Canceled if the Assigned Objective becomes impossible to complete, the Character who gives the Assigned Objective willingly Cancels it, or Task is Removed. Forced Activation Effect Compels them to ask anyone for an objective to complete. Curse Trait Compensation Blessing Counterpart Tithe"
+  }
+ ],
+ "cc16.wombgasm": [
+  {
+   "b": "Curses",
+   "q": "Description Will only be able to Orgasm when Semen passes through her cervix. Arousal will continuously build until the condition is met. Activation Once per Pussy Penetration. Effects The Penalties of All Sensitivity Rolls between 61 ~ 90 will be Stockpiled and not be Activated until she has her Womb filled with Semen. If the Character Fails to Ejaculate, is Defeated, or is forced out her Pussy, the Penalties will remain Stockpiled until Another Character Cums inside her. A Successful Short Rest or Long Rest will Remove All Stockpiled Penalties. Forced Activation Effect All Reactionary Rolls that can be used against Violate are Disabled for 1 Turn. Curse Trait Blue Balled Blessing Counterpart Womanhood"
+  }
+ ],
+ "cc16.godly": [
+  {
+   "b": "Curses",
+   "q": "They exist simultaneously within the Material World and somewhere beyond mortal comprehension. It has become impossible for Direct Damage to affect them."
+  }
+ ],
+ "cc16.panacea": [
+  {
+   "b": "Curses",
+   "q": "The potency of the Miracle Egg has been increased due to the powerful love that helped create it. It gains the Additional Benefit of Fully Restore HP and MM upon Consumption."
+  }
+ ],
+ "cc16.entwined": [
+  {
+   "b": "Curses",
+   "q": "Both the Character and their Partner have to simultaneously meet their Defeat Condition to truly be considered Defeated."
+  }
+ ],
+ "cc16.quickPrayer": [
+  {
+   "b": "Curses",
+   "q": "Ask for forgiveness and try again. Conduct can be Enabled with a Successful Short Rest."
+  }
+ ],
+ "cc16.friendship": [
+  {
+   "b": "Curses",
+   "q": "There is nothing you can’t accomplish when you have your friends by your side! All Bonuses from Harmonized and Outnumber will be Doubled for both Yourself and All Allies."
+  }
+ ],
+ "cc16.glitter": [
+  {
+   "b": "Curses",
+   "q": "Everywhere they step and touch, they leave behind a shimmering light. The Effect of Gleam will stick to All Characters and Items, continuously affecting them even when they are no longer Near. This will Last 3 Turns before disappearing. The Effect will be renewed upon becoming Near again."
+  }
+ ],
+ "cc16.impeccable": [
+  {
+   "b": "Curses",
+   "q": "You are at the top of your game! While Imperious is Active, the Dice Size and Roll Result Cap of Mana Barrier, Chastity Barrier, and Shield Rolls are Increased to 200."
+  }
+ ],
+ "cc16.adaptive": [
+  {
+   "b": "Curses",
+   "q": "Sorry, using the same attack over and over again won’t cut it. Any Direct Damage inflicted on any of their Body Parts will make it become Immune to further Direct Damage afterwards. Only One Body Part can be Immune at a time."
+  }
+ ],
+ "cc16.motherLearn": [
+  {
+   "b": "Curses",
+   "q": "Again, just like that. Can reuse the Roll Result of Any Previous Rolls of the Same Type. Can only use Roll Results from their Current Turn."
+  }
+ ],
+ "cc16.fauxPas": [
+  {
+   "b": "Curses",
+   "q": "Do you not have any SHAME!? All Opponents who reduce their SP will be deducted the Same Amount of SP in return."
+  }
+ ],
+ "cc16.lesserKey": [
+  {
+   "b": "Curses",
+   "q": "Make good use of the Damned. They can become a Vessel to hold the Authority of an Ars Goetia Demon and freely wield it for the Reminder of Battle. Which Authority they are bestowed will be decided with a 72 Sided Dice. Each number corresponds to a Demon."
+  }
+ ],
+ "cc16.blaze": [
+  {
+   "b": "Curses",
+   "q": "Use your own Soul as fuel to keep going. Instead of Rolling, they can Guarantee that their Defeat is Nullified for 1 Turn by Disabling One Soul Characteristic of choice for the Reminder of Battle."
+  }
+ ],
+ "cc16.justice": [
+  {
+   "b": "Curses",
+   "q": "Give evil no quarter! True Damage that Targets a Single Body Part can be inflicted on All Body Parts if the Target is Damned."
+  }
+ ],
+ "cc16.beastly": [
+  {
+   "b": "Curses",
+   "q": "The Character can use their more beastly form to their advantage. Their better control over the transformation has given them Additional Effects for Each Pleasure Threshold."
+  }
+ ],
+ "cc16.desperate": [
+  {
+   "b": "Curses",
+   "q": "By overcoming their fear with the pleasure given to them by the Curse, the Character will be filled with untapped strength. All Escape Rolls are Doubled and Roll Results are capable of going beyond the Roll Cap while Forlorn is Active."
+  }
+ ],
+ "cc16.flasher": [
+  {
+   "b": "Curses",
+   "q": "The Character can temporarily manipulate the brightness of Glow, blinding All Near Characters by increasing the illumination of their Curse Tattoos to absurd levels of brightness. This will force the Affected Characters to Roll Two 4 Sided Dice to Determine which Offensive and Reactionary Rolls they will use. If the Roll cannot be used in the current situation, the Character will waste their AP."
+  }
+ ],
+ "cc16.freedom": [
+  {
+   "b": "Curses",
+   "q": "The wind on your bare skin feels so good! Every Equipped Clothing Item with the Slutty Style will gain them +2 Lewd / Violate / Evasion."
+  }
+ ],
+ "cc16.spank": [
+  {
+   "b": "Curses",
+   "q": "The Character can compel All Near Opponents to start Masturbating to them, forcing them to waste 1 AP for 1 Turn. Although it Costs 0 AP to Activate, they must make a Successful Resistance Roll against the Curse Strength of Libido or else they will start Masturbating as well."
+  }
+ ],
+ "cc16.mutual": [
+  {
+   "b": "Curses",
+   "q": "Whenever their Attraction Curse Activates, all Far and Distant Opponents will experience a similar feeling of discomfort at the edge of their subconscious. All Rolls for Far and Distant Opponents will suffer a -5 Modifier as long as they are not Near Any Opponents."
+  }
+ ],
+ "cc16.cockyBitch": [
+  {
+   "b": "Curses",
+   "q": "Not only can they choose what Main and Secondary Cock Characteristics they want when their Clit transforms into a Cock, but they gain access to Balls Secondary Characteristics as well without the need for Dual Set."
+  }
+ ],
+ "bulk.scavQ": [
+  {
+   "b": "Physical",
+   "q": "1 | Blindfold"
+  },
+  {
+   "b": "Physical",
+   "q": "2 | Trance Goggles"
+  },
+  {
+   "b": "Physical",
+   "q": "3 | Brainwashing Headphones"
+  },
+  {
+   "b": "Physical",
+   "q": "4 | Obedience Collar"
+  },
+  {
+   "b": "Physical",
+   "q": "5 | Shock Collar"
+  },
+  {
+   "b": "Physical",
+   "q": "6 | Shock Collar Remote"
+  },
+  {
+   "b": "Physical",
+   "q": "7 | Victim Collar"
+  },
+  {
+   "b": "Physical",
+   "q": "8 | Bell Collar"
+  },
+  {
+   "b": "Physical",
+   "q": "9 | Ball Gag"
+  },
+  {
+   "b": "Physical",
+   "q": "10 | Ring Gag"
+  },
+  {
+   "b": "Physical",
+   "q": "11 | Dildo Gag"
+  },
+  {
+   "b": "Physical",
+   "q": "12 | Strap-On Gag"
+  },
+  {
+   "b": "Physical",
+   "q": "13 | Funnel Gag"
+  },
+  {
+   "b": "Physical",
+   "q": "14 | Tentacle Gag: Aphrodisiac Cum"
+  },
+  {
+   "b": "Physical",
+   "q": "15 | Tentacle Gag: Brainwashing Cum"
+  },
+  {
+   "b": "Physical",
+   "q": "16 | Tentacle Gag: Invigorating Cum"
+  },
+  {
+   "b": "Physical",
+   "q": "17 | Tentacle Gag: Purifying Cum"
+  },
+  {
+   "b": "Physical",
+   "q": "18 | Tentacle Gag: Corrupting Cum"
+  },
+  {
+   "b": "Physical",
+   "q": "19 | Wand Vibrator"
+  },
+  {
+   "b": "Physical",
+   "q": "20 | Clitoral Vibrator"
+  },
+  {
+   "b": "Physical",
+   "q": "21 | Rabbit Vibrator"
+  },
+  {
+   "b": "Physical",
+   "q": "22 | Bullet Vibrator"
+  },
+  {
+   "b": "Physical",
+   "q": "23 | Egg Vibrator"
+  },
+  {
+   "b": "Physical",
+   "q": "24 | Payload Vibrator: Aphrodisiac Cum"
+  },
+  {
+   "b": "Physical",
+   "q": "25 | Payload Vibrator: Brainwashing Cum"
+  },
+  {
+   "b": "Physical",
+   "q": "26 | Payload Vibrator: Invigorating Cum"
+  },
+  {
+   "b": "Physical",
+   "q": "27 | Payload Vibrator: Purifying Cum"
+  },
+  {
+   "b": "Physical",
+   "q": "28 | Payload Vibrator: Corrupting Cum"
+  },
+  {
+   "b": "Physical",
+   "q": "29 | Nipple Ring Vibrator"
+  },
+  {
+   "b": "Physical",
+   "q": "30 | Clit Ring Vibrator"
+  },
+  {
+   "b": "Physical",
+   "q": "31 | Vibrator Remote"
+  },
+  {
+   "b": "Physical",
+   "q": "32 | Strap-On Dildo: Normal"
+  },
+  {
+   "b": "Physical",
+   "q": "33 | Strap-On Dildo: Magical"
+  },
+  {
+   "b": "Physical",
+   "q": "34 | Strap-On Dildo: Cursed"
+  },
+  {
+   "b": "Physical",
+   "q": "35 | Double Sided Dildo"
+  },
+  {
+   "b": "Physical",
+   "q": "36 | Exotic Dildo"
+  },
+  {
+   "b": "Physical",
+   "q": "37 | Cursed Dildo"
+  },
+  {
+   "b": "Physical",
+   "q": "38 | Bad Dildo"
+  },
+  {
+   "b": "Physical",
+   "q": "40 | Pussy Onahole: Adjustable Suckage"
+  },
+  {
+   "b": "Physical",
+   "q": "41 | Pussy Onahole: Pleasure Bumps"
+  },
+  {
+   "b": "Physical",
+   "q": "42 | Pussy Onahole: Soft"
+  },
+  {
+   "b": "Physical",
+   "q": "43 | Mouth Onahole: Living Tongue"
+  },
+  {
+   "b": "Physical",
+   "q": "45 | Mouth Onahole: Warm"
+  },
+  {
+   "b": "Physical",
+   "q": "46 | Mouth Onahole: Lubricated"
+  },
+  {
+   "b": "Physical",
+   "q": "47 | Ass Onahole: Extra Thick"
+  },
+  {
+   "b": "Physical",
+   "q": "48 | Ass Onahole: Fuckable Cheeks"
+  },
+  {
+   "b": "Physical",
+   "q": "49 | Ass Onahole: Gripping"
+  },
+  {
+   "b": "Physical",
+   "q": "50 | Ass Onahole: Irresistibly Tight"
+  },
+  {
+   "b": "Physical",
+   "q": "51 | Voodoo Onahole"
+  },
+  {
+   "b": "Physical",
+   "q": "52 | Mimic Onahole"
+  },
+  {
+   "b": "Physical",
+   "q": "53 | Stretchable Onahole"
+  },
+  {
+   "b": "Physical",
+   "q": "54 | Anal Beads"
+  },
+  {
+   "b": "Physical",
+   "q": "55 | Crystal Butt Plug"
+  },
+  {
+   "b": "Physical",
+   "q": "56 | Tail Butt Plug"
+  },
+  {
+   "b": "Physical",
+   "q": "57 | Lube"
+  },
+  {
+   "b": "Physical",
+   "q": "58 | Aphrodisiac Oil"
+  },
+  {
+   "b": "Physical",
+   "q": "59 | Sedative Oil"
+  },
+  {
+   "b": "Physical",
+   "q": "60 | Brainwash Oil"
+  },
+  {
+   "b": "Physical",
+   "q": "61 | Tape"
+  },
+  {
+   "b": "Physical",
+   "q": "62 | Handcuffs"
+  },
+  {
+   "b": "Physical",
+   "q": "63 | Enchanted Rope"
+  },
+  {
+   "b": "Physical",
+   "q": "64 | Hardening Glue"
+  },
+  {
+   "b": "Physical",
+   "q": "65 | Steel Chains"
+  },
+  {
+   "b": "Physical",
+   "q": "66 | Titanium Carbon Fiber Net"
+  },
+  {
+   "b": "Physical",
+   "q": "67 | Paddle"
+  },
+  {
+   "b": "Physical",
+   "q": "68 | Cane"
+  },
+  {
+   "b": "Physical",
+   "q": "69 | Balanced Flogger"
+  },
+  {
+   "b": "Physical",
+   "q": "70 | Ball Handle Flogger"
+  },
+  {
+   "b": "Physical",
+   "q": "71 | Cat O' Nine Tails Flogger"
+  }
+ ],
+ "s16.restSuccess": [
+  {
+   "b": "Base",
+   "q": "There are a handful of Characteristics or Traits that require a Successful Short Rest to be used. This is defined by Any Short Rest that allows a Character to Recover HP or Mana."
+  }
+ ],
+ "s16.codeSwap": [
+  {
+   "b": "Physical",
+   "q": "Swap out One Trait on Any of the following whenever they take a Long Rest or a Successful Short Rest."
+  },
+  {
+   "b": "Physical",
+   "q": "Swap out One Trait on Any of the following whenever they take a Long Rest or a Successful Short Rest. … - Cybernetics"
+  },
+  {
+   "b": "Physical",
+   "q": "Swap out One Trait on Any of the following whenever they take a Long Rest or a Successful Short Rest. … - Metallic Frame"
+  },
+  {
+   "b": "Physical",
+   "q": "Swap out One Trait on Any of the following whenever they take a Long Rest or a Successful Short Rest. … - R.A.P.E"
+  },
+  {
+   "b": "Physical",
+   "q": "Swap out One Trait on Any of the following whenever they take a Long Rest or a Successful Short Rest. … - Transformative Mech Suit"
+  },
+  {
+   "b": "Physical",
+   "q": "Swap out One Trait on Any of the following whenever they take a Long Rest or a Successful Short Rest. … - Power Armor"
+  },
+  {
+   "b": "Physical",
+   "q": "Swap out One Trait on Any of the following whenever they take a Long Rest or a Successful Short Rest. … - Tool Conversion: War Trophy (Robotification Only)"
+  },
+  {
+   "b": "Physical",
+   "q": "Swap out One Trait on Any of the following whenever they take a Long Rest or a Successful Short Rest. … - Tool Conversion: Perverse Palladium (Robotification Only)"
+  },
+  {
+   "b": "Physical",
+   "q": "Swap out One Trait on Any of the following whenever they take a Long Rest or a Successful Short Rest. … - Tool Conversion: Battery Bitch"
+  },
+  {
+   "b": "Physical",
+   "q": "Swap out One Trait on Any of the following whenever they take a Long Rest or a Successful Short Rest. … - Cellphone"
+  },
+  {
+   "b": "Physical",
+   "q": "- Cybernetics … - Audio Recorder"
+  },
+  {
+   "b": "Physical",
+   "q": "- Cybernetics … - All High Tech Items"
+  }
  ]
 }

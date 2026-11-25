@@ -511,9 +511,31 @@ REG("Clit Play", {
     if (P.type === "LEW" && P.zone === "CT") P.sensBonus = (P.sensBonus | 0) + (regRule(st, "dwUpgrades") ? 20 : 10);
   }
 });
+// Code Swap works on Cybernetics, Metallic Frame, R.A.P.E, Transformative Mech Suit, Power Armor (an item), Tool Conversion's
+// War Trophy, Perverse Palladium or Battery Bitch (the sheet has no Tool Forms yet: owning Tool Conversion stands for them), a
+// Cellphone, an Audio Recorder or a High Tech Item
+const CODE_SWAP_ON = [
+  "Cybernetics",
+  "Metallic Frame",
+  "Refined Automatonic Pacification Equipment (R.A.P.E)",
+  "Transformative Mech Suit",
+  "Tool Conversion"
+];
+const codeSwapHas = st =>
+  CODE_SWAP_ON.some(n => hasName(st, n)) ||
+  (st.items || []).some(o => {
+    const e = BYKEY[o.key];
+    return e && (e.s === "High Tech" || ["Power Armor", "Cellphone", "Audio Recorder"].includes(e.n));
+  });
 REG("Code Swap", {
   ability: {
-    ok: () => (inBattle() && !hasName(ST, "Technokinesis") ? "Only on a Rest" : ""),
+    // during a Long Rest or a Successful Short Rest (Technokinesis: any time) and only with something to swap on
+    ok: () =>
+      !codeSwapHas(ST)
+        ? "Needs Tech to swap on (Cybernetics, Metallic Frame, a Mech, a High Tech Item …)"
+        : !hasName(ST, "Technokinesis") && (inBattle() || !ST.cur.repaired)
+          ? "Only during a Long Rest or a Successful Short Rest"
+          : "",
     // Technokinesis: the Spell Version (Monumental, Single-Target) can be Cast at Any Time
     cost: () =>
       inBattle() && hasName(ST, "Technokinesis")

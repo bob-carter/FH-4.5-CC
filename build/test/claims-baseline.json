@@ -2,7 +2,7 @@
  "books": {
   "Base": {
    "open": 0,
-   "built": 618
+   "built": 617
   },
   "Items": {
    "open": 0,
@@ -22,13 +22,13 @@
   },
   "Physical": {
    "open": 0,
-   "built": 561
+   "built": 480
   },
   "Curses": {
    "open": 0,
-   "built": 296
+   "built": 257
   }
  },
- "updated": "2026-11-24",
+ "updated": "2026-11-25",
  "note": "2026-11-15: built raised by gap claims reconciled to built (untested) in GAP-CHECK-PLAN.md Phase 0"
 }

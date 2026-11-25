@@ -655,6 +655,8 @@ function rest(f, label) {
       return;
     }
   }
+  // a Successful Short Rest (one that recovers HP or Mana): what needs one (Repair, Code Swap) can be used now
+  if (!ST.cur.repaired) ST.cur.repaired = {};
   const pr = regRule(ST, "powerRest");
   const ff = pr ? 1 : f;
   // Sanctified: Loved Existence (HP recovered ×2) and Overflowing Fountain (Mana gained ×2), each pick

@@ -219,7 +219,7 @@ const ACT = {
     commit();
   },
   shortRest() {
-    ST.cur.repaired = {};
+    delete ST.cur.repaired; // set once the rest is Successful (it recovers HP or Mana: rest())
     prompt_("Short Rest", "Choose the danger level (the GM decides it).", [
       { label: "One-Off Threat (½)", fn: "restHalf", cls: "primary" },
       { label: "Hostile Surroundings (roll d4)", fn: "restRoll", arg: 4 },

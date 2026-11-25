@@ -45802,8 +45802,8 @@
    "where": "Refined Gold: meta line (requirements and costs read from it)"
   },
   "Curses|Refined Gold|Your Soul glows with a golden light. All Soul Characteristics they possess have been Improved. These": {
-   "s": "built",
-   "where": "entry Refined Gold (its data / registry record)"
+   "s": "gap",
+   "why": "Refined Gold: only the Improved Perfect Miasma Control and Miasma Immunity are built (its ability); the other Improved Effects are the Idios Kosmos rows' gaps (the partial table)"
   },
   "Curses|Idios Kosmos|Utility Mage | Cooldown for Sustained Spells is reduced by 1 Turn.": {
    "s": "gap",
