@@ -768,6 +768,8 @@ const drakeTal = st => {
     return o ? o.tier2 | 0 : 0;
   };
 const mouthShut = () => ((ST.pen.Oral | 0) > 0 ? "Mouth is penetrated" : "");
+// Debilitating Roar: an Item held in the Mouth (Mouthful) blocks it as well
+const roarShut = () => mouthShut() || (mouthItem(ST) ? "An item is held in their Mouth" : "");
 REG("Draconic Spirit", {
   order: 20,
   special: {
@@ -839,7 +841,7 @@ REG("Draconic Spirit", {
   ability: {
     name: "Debilitating Roar",
     once: "turn",
-    ok: () => (drakeTal(ST) !== "Debilitating Roar" ? "Needs the Debilitating Roar talent" : mouthShut()),
+    ok: () => (drakeTal(ST) !== "Debilitating Roar" ? "Needs the Debilitating Roar talent" : roarShut()),
     use: () => {
       const r = rollTotal(ST, "ATT"),
         L = TABS.filter(t => t !== ST && (megaphoneOn(ST) || rangeBetween(ST, t) === "Near"));

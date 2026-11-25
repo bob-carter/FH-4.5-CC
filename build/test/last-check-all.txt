@@ -1,9 +1,10 @@
-Full check: current v0.7.114.0 against HEAD (96dd78d)
-Goldens: 2436 / 2441 match; 5 differ: Magic:Embiggen|H (entry action: state/log), Magic:Embiggen|E (entry action: state/log), Magic:Miniaturize|H (entry action: state/log), Magic:Miniaturize|E (entry action: state/log), setup:toxin (victim turns: state/log)
+Full check: current v0.7.115.0 against HEAD (be77147)
+Goldens: 2440 / 2441 match; 1 differ: Soul:Otherworldly Entity|E (entry action: state/log)
 Interactions: 26 / 26 match
-Tables: 2 differences (474 entries)
-  ABIL Border Crossing: differs
-  SR Vore-ior: differs
-Rules: 1468 / 1468 pass
+Tables: 3 differences (474 entries)
+  ABIL Draconic Spirit: differs
+  TRAIT_BOOSTS : key order differs
+  TRAIT_BOOSTS Otherworldly Entity: added
+Rules: 1496 / 1496 pass
 Files: 71 / 71 pass
-FAILED in 237 s
+FAILED in 204 s

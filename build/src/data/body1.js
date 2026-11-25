@@ -119,7 +119,7 @@ X("Audacious",{},{req:"Assertive|Commanding|Alpha"});
 X("Rough Master",{},{req:"Assertive|Commanding|Alpha"});
 
 G("Hair","Main",1);
-X("Bald",{},{d:"No hair Mana. Incompatible with all Secondary Hair characteristics and Hair Mana upgrades."});
+X("Bald",{},{inc:"Blank Slate: Hair,Mana Porosity,Comakinetic Generation,Frizzled,Afro,Prehensile Ponytail,Prehensile Twintail,Tangled",d:"No hair Mana. Incompatible with all Secondary Hair characteristics and Hair Mana upgrades."});
 X("Close Cut",{HAIRMM:125,"EVA@H":-2},{d:"Hair stores up to 125 Mana. Hair Evasion −2."});
 X("Shoulder Length",{HAIRMM:250,"EVA@H":-4},{d:"Hair stores up to 250 Mana. Hair Evasion −4."});
 X("Hip Length",{HAIRMM:500,"EVA@H":-8},{d:"Hair stores up to 500 Mana. Hair Evasion −8."});

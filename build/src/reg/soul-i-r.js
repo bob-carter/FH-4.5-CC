@@ -702,6 +702,12 @@ const entOf = st => TABS.find(t => entityOf(t) && t.cur.entity.by === TAB_ID(st)
 const soulCount = st => st.chars.filter(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].b === "Soul").length;
 REG("Otherworldly Entity", {
   order: 40,
+  // an Entity can't take Sensitivity, Style or Vehement Traits (shown as a ban on the Entity's sheet)
+  boosts: {
+    on: st => !!entityOf(st),
+    traits: {},
+    ban: [["Sensitivity, Style or Vehement Traits", e => ["Sensitivity", "Style", "Vehement"].includes(e.g)]]
+  },
   orders: { "always.turnStart": 42 },
   sync(st, o) {
     setCond(o, "Entity summoned", !!entOf(st));
@@ -805,7 +811,7 @@ REG("Otherworldly Entity", {
       const s = C.stats,
         ap = fl((s.AP | 0) / 2),
         turns = fl((s.SP | 0) / 10),
-        phys = fl((C.totalHPmax | 0) / 10),
+        phys = fl((s.HP | 0) / 10), // Max Total HP: the HP stat
         spell = fl((s.MM | 0) / 50),
         traits = fl((s.TP | 0) / 2);
       if (turns < 1) {

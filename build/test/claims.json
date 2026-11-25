@@ -8123,8 +8123,8 @@
    "where": "clothing preset data, imported (build.js): Cocktail Dress"
   },
   "Items|Cocktail Dress|[ With Lower Leg ] | Total Max CD: 70/70": {
-   "s": "built",
-   "where": "clothing preset data, imported (build.js): Cocktail Dress"
+   "s": "gap",
+   "why": "Cocktail Dress: the [ With Lower Leg ] version (70 CD, the Optional Lower Leg) isn't offered; the preset has only the 60 CD one (claim check v32 sample)"
   },
   "Items|Cocktail Dress|Protects:": {
    "s": "skip",
@@ -16387,8 +16387,8 @@
    "where": "modification record (reg/mods.js): Stunning Style"
   },
   "Items|Stunning Style|The importance of what you wear cannot be overstated. The Style of the Clothing can have a significa": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Stunning Style"
+   "s": "text",
+   "why": "Stunning Style: an introduction"
   },
   "Items|(Only One Can Be Chosen)|Practical Made tough to endure a more active lifestyle. CD is Doubled for Each Body Part in exchange": {
    "s": "built",
@@ -16399,52 +16399,52 @@
    "where": "modification record (reg/mods.js): Stunning Style"
   },
   "Items|(Only One Can Be Chosen)|Comfy Really loose and soft to the touch. Can only be Enhanced or Integrated with Spells, but Any Sp": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Stunning Style"
+   "s": "gap",
+   "why": "Stunning Style: Comfy (only Spells, their Cost Halved) isn't built (description only) (claim check v32)"
   },
   "Items|(Only One Can Be Chosen)|Form Fitting Very tight. Can only be Enhanced or Integrated with Physical Traits from Technique and ": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Stunning Style"
+   "s": "gap",
+   "why": "Stunning Style: Form Fitting (Technique / Deception only, Dedicated Warrior upgrades, +2 Evasion) isn't built (claim check v32)"
   },
   "Items|(Only One Can Be Chosen)|Classy Name brand product with a high price tag. Will always directly receive Damage regardless of h": {
    "s": "built",
    "where": "fixed in v0.6.4.9 (Phase 1 sample failure); rules check p1.classy"
   },
   "Items|(Only One Can Be Chosen)|Plain Cheap, but bland. All CD restored to it is Doubled, but Damage to SP is also Doubled.": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Stunning Style"
+   "s": "gap",
+   "why": "Stunning Style: Plain's CD restored Doubled isn't built (SP damage ×2 is) (claim check v32)"
   },
   "Items|(Only One Can Be Chosen)|Cute Aww! In the pursuit of adorableness and frills, their Clothing has become less reliable in term": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Stunning Style"
+   "s": "gap",
+   "why": "Stunning Style: Cute's body parts not taking damage until a number of hits isn't built (+4 Max SP is) (claim check v32)"
   },
   "Items|(Only One Can Be Chosen)|Well-Worn All those rips and frayed ends give it personality. Enhanced Armory, Malice Infused, Profa": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Stunning Style"
+   "s": "gap",
+   "why": "Stunning Style: Well-Worn (Traits active at 0 CD, CD permanently lowered) isn't built (claim check v32)"
   },
   "Items|(Only One Can Be Chosen)|Fortified All Direct Damage to Any Body Part it is Equipped to will have its Damage Negated. The Amo": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Stunning Style"
+   "s": "gap",
+   "why": "Stunning Style: Fortified's Damage Negation (Max SP ÷ 4) isn't built (+1 Weight is) (claim check v32)"
   },
   "Items|(Only One Can Be Chosen)|Super Increases the strength of those who wear it. +4 Base Physical Damage. Just be careful to not h": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Stunning Style"
+   "s": "gap",
+   "why": "Stunning Style: Super's True Damage to the Main Body at half CD isn't built (+4 BPD is) (claim check v32)"
   },
   "Items|(Only One Can Be Chosen)|Sexy Brings out your charm. The CD of the Clothing will be excluded from the Clothing Formula that p": {
    "s": "built",
    "where": "modification record (reg/mods.js): Stunning Style"
   },
   "Items|(Only One Can Be Chosen)|Ugly Eww. What the heck are you wearing?! It's such an assault on the eyes that both Yourself and Al": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Stunning Style"
+   "s": "gap",
+   "why": "Stunning Style: Ugly's −4 Lewd and Violate on All Near Characters isn't built (only the wearer's) (claim check v32)"
   },
   "Items|(Only One Can Be Chosen)|Cool Whoa! That was amazing! Gain an Additional +2 SP for making Successful Offensive or Resistance ": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Stunning Style"
+   "s": "gap",
+   "why": "Stunning Style: Cool (+2 SP on top-20% rolls, −4 SP on Sensitivity / bottom-20% rolls) isn't built (claim check v32)"
   },
   "Items|(Only One Can Be Chosen)|Passé That is so last season. You make everyone uncool just by being Near you. Both Yourself and All": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Stunning Style"
+   "s": "gap",
+   "why": "Stunning Style: Passé (−4 SP per Turn to the wearer and All Near Characters) isn't built (claim check v32)"
   },
   "Items|(Only One Can Be Chosen)|Slutty Why bother wearing Clothes at all? It doesn't matter how much CD any piece of Clothing has, t": {
    "s": "built",
@@ -20490,28 +20490,28 @@
    "where": "entry Rapunzel (its data / registry record)"
   },
   "Body|(Choose No More than One)|There are Two Methods they can use to store Mana.": {
-   "s": "built",
-   "where": "entry Rapunzel (its data / registry record)"
+   "s": "gap",
+   "why": "Rapunzel: storing Mana in the Hair (Passive overflow, Active filling, absorbing it for 0 AP, Casting from it; 1 Action with Energy Blast or Dedicated Warrior) isn't built: Hair Mana is a number set by hand (claim check v32)"
   },
   "Body|(Choose No More than One)|Passive | When at Max Mana, all excess Mana earned either through Mana Recovery or Traits will autom": {
-   "s": "built",
-   "where": "Rapunzel: meta line (requirements and costs read from it)"
+   "s": "gap",
+   "why": "Rapunzel: storing Mana in the Hair (Passive overflow, Active filling, absorbing it for 0 AP, Casting from it; 1 Action with Energy Blast or Dedicated Warrior) isn't built: Hair Mana is a number set by hand (claim check v32)"
   },
   "Body|(Choose No More than One)|Active | The Character can choose to fill their Long Locks with Any Amount of Mana (Up to Max) for 0": {
-   "s": "built",
-   "where": "Rapunzel: meta line (requirements and costs read from it)"
+   "s": "gap",
+   "why": "Rapunzel: storing Mana in the Hair (Passive overflow, Active filling, absorbing it for 0 AP, Casting from it; 1 Action with Energy Blast or Dedicated Warrior) isn't built: Hair Mana is a number set by hand (claim check v32)"
   },
   "Body|(Choose No More than One)|During battle, they can utilize the stored Mana by either casting Spells directly from it or absorbi": {
-   "s": "built",
-   "where": "entry Rapunzel (its data / registry record)"
+   "s": "gap",
+   "why": "Rapunzel: storing Mana in the Hair (Passive overflow, Active filling, absorbing it for 0 AP, Casting from it; 1 Action with Energy Blast or Dedicated Warrior) isn't built: Hair Mana is a number set by hand (claim check v32)"
   },
   "Body|(Choose No More than One)|Characters with Energy Blast or Dedicated Warrior are able to transfer Mana to their Hair and Cast S": {
-   "s": "built",
-   "where": "entry Rapunzel (its data / registry record)"
+   "s": "gap",
+   "why": "Rapunzel: storing Mana in the Hair (Passive overflow, Active filling, absorbing it for 0 AP, Casting from it; 1 Action with Energy Blast or Dedicated Warrior) isn't built: Hair Mana is a number set by hand (claim check v32)"
   },
   "Body|(Choose No More than One)|Beware; their Hair can be Targeted by Grapple Rolls. If Bound, their Hair cannot be freed with an Es": {
-   "s": "built",
-   "where": "entry Rapunzel (its data / registry record)"
+   "s": "gap",
+   "why": "Rapunzel: Bound Hair can't be freed with an Escape Roll isn't enforced (Evasion Disabled is) (claim check v32)"
   },
   "Body|(Choose No More than One)|Bald | 0": {
    "s": "built",
@@ -20538,8 +20538,8 @@
    "where": "entry Rapunzel (its data / registry record)"
   },
   "Body|(Choose No More than One)|When creating their Character Sheet, place the additional Mana in its own section below their Main M": {
-   "s": "built",
-   "where": "entry Rapunzel (its data / registry record)"
+   "s": "text",
+   "why": "Rapunzel: where the Hair Mana goes on the Character Sheet (the sheet shows Hair [MP] : X/X)"
   },
   "Body|Hair [MP] : X/X|Mana stored within their Hair does not affect the Dice Size of a Mana Powered Character for Rolling.": {
    "s": "built",
@@ -23334,12 +23334,12 @@
    "where": "entry Dangerous Claws (its data / registry record)"
   },
   "Body|Choose No More than One|Retractable | Can Disable and Enable Clawed Hands for 0 AP.": {
-   "s": "built",
-   "where": "entry Dangerous Claws (its data / registry record)"
+   "s": "gap",
+   "why": "Dangerous Claws: Retractable's 0 AP Disable / Enable of the Clawed Hands isn't built (a manual condition) (claim check v32)"
   },
   "Body|Choose No More than One|Due to the existence of their natural weapons, they find it a hassle to properly hold and use Any He": {
-   "s": "built",
-   "where": "entry Dangerous Claws (its data / registry record)"
+   "s": "gap",
+   "why": "Dangerous Claws: Clawed Hands making Gloves (but Fingerless) impossible to Equip unless Retracted isn't built (claim check v32)"
   },
   "Body|Choose No More than One|All Rolls made with Held Items Equipped to their Arms will suffer a Penalty to All Offensive Rolls d": {
    "s": "built",
@@ -23402,8 +23402,8 @@
    "why": "Dangerous Claws: Clawed Feet anchoring against forced movement (1 AP) and Jagged (no Battle Dancer bottom-roll penalty) aren't built (Body read claim by claim, 2026-10-29)"
   },
   "Body|Clawed Feet|Additional Effects can be given if the Character has Battle Dancer.": {
-   "s": "built",
-   "where": "entry Dangerous Claws (its data / registry record)"
+   "s": "gap",
+   "why": "Dangerous Claws: Clawed Feet's effects needing Battle Dancer aren't enforced (claim check v32)"
   },
   "Body|Choose No More than One|Short | +10 Attack. Physical Only. #2": {
    "s": "built",
@@ -23418,8 +23418,8 @@
    "why": "Dangerous Claws: Clawed Feet anchoring against forced movement (1 AP) and Jagged (no Battle Dancer bottom-roll penalty) aren't built (Body read claim by claim, 2026-10-29)"
   },
   "Body|Choose No More than One|Retractable | Can Disable and Enable Clawed Feet for 0 AP.": {
-   "s": "built",
-   "where": "entry Dangerous Claws (its data / registry record)"
+   "s": "gap",
+   "why": "Dangerous Claws: Retractable Clawed Feet's 0 AP Disable / Enable isn't built (claim check v32)"
   },
   "Body|Choose No More than One|Due to their Clawed Feet, this makes Equipping the following impossible unless they are Disabled wit": {
    "s": "built",
@@ -23442,8 +23442,8 @@
    "where": "entry Dangerous Claws (its data / registry record)"
   },
   "Body|Choose No More than One|Keep in mind, if they extend their Claws while still having any of the above Equipped, Damage will b": {
-   "s": "built",
-   "where": "entry Dangerous Claws (its data / registry record)"
+   "s": "gap",
+   "why": "Dangerous Claws: Damage when extending the Claws with Gloves / Footwear Equipped isn't built (claim check v32)"
   },
   "Body|Padded Paws|Completely silent. While using Shinobi No Jutsu: Smoke Bomb, Stealth, Bael: True Invisibility, or In": {
    "s": "built",
@@ -24498,8 +24498,8 @@
    "why": "Amorphous Blob: left as rule text (its record says so): Stuck, the Semi-Solid Bound Roll Strength and halved Pacification Equipment, swapping a Main Body Characteristic, Violate on any body part with its stages, Struggle / Resistance vs Magic halved, Liquid's escape, unequipping and uses per battle (Body read claim by claim, 2026-10-29)"
   },
   "Body|True Shapeshifter|The Character has full control over their Body. They can mold and shape it like clay, giving them th": {
-   "s": "built",
-   "where": "entry True Shapeshifter (its data / registry record)"
+   "s": "text",
+   "why": "True Shapeshifter: an introduction"
   },
   "Body|True Shapeshifter|Body Characteristics can be Added, Changed, or Removed. The HP for All Newly Added Body Parts must b": {
    "s": "built",
@@ -24854,8 +24854,8 @@
    "where": "entry Undead (its data / registry record)"
   },
   "Body|Corruption Points Earned: +20|Incendium | Guaranteed increased Damage & Max Mana received.": {
-   "s": "built",
-   "where": "entry Undead (its data / registry record)"
+   "s": "gap",
+   "why": "Undead: Incendium's guaranteed increased Damage and Max Mana received against Undead isn't built (claim check v32)"
   },
   "Body|Corruption Points Earned: +20|Sacratus | Inflicts Double Damage. Quadruple Damage if combined with Demonic or Fallen Magical Girl.": {
    "s": "built",
@@ -24882,8 +24882,8 @@
    "where": "entry Undead (its data / registry record)"
   },
   "Body|Corruption Points Earned: +20|Portal Slice | 0 HP Penalty for Appendages are Applied.": {
-   "s": "built",
-   "where": "entry Undead (its data / registry record)"
+   "s": "gap",
+   "why": "Undead: Portal Slice applying the 0 HP Penalty for Appendages to an Undead isn't built (claim check v32)"
   },
   "Body|Corruption Points Earned: +20|Cleanse | Instantly reduces HP of chosen Body Part to Zero.": {
    "s": "built",
@@ -31617,8 +31617,8 @@
    "where": "entry Style Is Substance (its data / registry record)"
   },
   "Soul|Player Characters|For Player Characters, before the roleplay begins, each individual Player will make One Roll per Tre": {
-   "s": "built",
-   "where": "entry Style Is Substance (its data / registry record)"
+   "s": "text",
+   "why": "Style Is Substance: rolling before the roleplay and rerolling every 20 Posts (play procedure)"
   },
   "Soul|GM Characters|At the beginning of a Battle, the GM will make Trending Rolls for Their Characters that will last th": {
    "s": "flavour",
@@ -32857,8 +32857,8 @@
    "where": "entry Otherworldly Entity (its data / registry record)"
   },
   "Soul|Otherworldly Entity|Entities can possess Any Number of Body Parts. Only the Base Usage for a Body Part will be accounted": {
-   "s": "built",
-   "where": "entry Otherworldly Entity (its data / registry record)"
+   "s": "text",
+   "why": "Otherworldly Entity: its Body Parts are set up on its own sheet"
   },
   "Soul|Otherworldly Entity|Beware; wielding such incredible power has dire consequences. While the Entity is Summoned, the Char": {
    "s": "built",
@@ -36366,68 +36366,68 @@
    "where": "entry Technokinesis (its data / registry record)"
   },
   "Magic|Gremlin|Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any": {
-   "s": "built",
-   "where": "entry Technokinesis (its data / registry record)"
+   "s": "gap",
+   "why": "Technokinesis: Gremlin as a Spell (Instructions by Spell Tier, no roll) isn't built (claim check v32)"
   },
   "Magic|Gremlin|Rolling is no longer necessary. What Instructions are available is instead Determined by Spell Tier.": {
-   "s": "built",
-   "where": "entry Technokinesis (its data / registry record)"
+   "s": "gap",
+   "why": "Technokinesis: Gremlin as a Spell (Instructions by Spell Tier, no roll) isn't built (claim check v32)"
   },
   "Magic|Gremlin|Minor | 10": {
-   "s": "built",
-   "where": "entry Technokinesis (its data / registry record)"
+   "s": "gap",
+   "why": "Technokinesis: Gremlin as a Spell (Instructions by Spell Tier, no roll) isn't built (claim check v32)"
   },
   "Magic|Gremlin|Moderate | 30 Or Below": {
-   "s": "built",
-   "where": "entry Technokinesis (its data / registry record)"
+   "s": "gap",
+   "why": "Technokinesis: Gremlin as a Spell (Instructions by Spell Tier, no roll) isn't built (claim check v32)"
   },
   "Magic|Gremlin|Major | 50 Or Below": {
-   "s": "built",
-   "where": "entry Technokinesis (its data / registry record)"
+   "s": "gap",
+   "why": "Technokinesis: Gremlin as a Spell (Instructions by Spell Tier, no roll) isn't built (claim check v32)"
   },
   "Magic|Gremlin|Monumental | 70 Or Below": {
-   "s": "built",
-   "where": "entry Technokinesis (its data / registry record)"
+   "s": "gap",
+   "why": "Technokinesis: Gremlin as a Spell (Instructions by Spell Tier, no roll) isn't built (claim check v32)"
   },
   "Magic|Gremlin|Magnificent | 90 Or Below": {
-   "s": "built",
-   "where": "entry Technokinesis (its data / registry record)"
+   "s": "gap",
+   "why": "Technokinesis: Gremlin as a Spell (Instructions by Spell Tier, no roll) isn't built (claim check v32)"
   },
   "Magic|Virtual Illness|Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any": {
-   "s": "built",
-   "where": "entry Technokinesis (its data / registry record)"
+   "s": "gap",
+   "why": "Technokinesis: Virtual Illness as a Spell (Virus HP by Spell Tier) isn't built (claim check v32)"
   },
   "Magic|Virtual Illness|Virus HP is Determined by Spell Tier.": {
-   "s": "built",
-   "where": "entry Technokinesis (its data / registry record)"
+   "s": "gap",
+   "why": "Technokinesis: Virtual Illness as a Spell (Virus HP by Spell Tier) isn't built (claim check v32)"
   },
   "Magic|Virtual Illness|Minor | 10": {
-   "s": "built",
-   "where": "entry Technokinesis (its data / registry record)"
+   "s": "gap",
+   "why": "Technokinesis: Virtual Illness as a Spell (Virus HP by Spell Tier) isn't built (claim check v32)"
   },
   "Magic|Virtual Illness|Moderate | 20": {
-   "s": "built",
-   "where": "entry Technokinesis (its data / registry record)"
+   "s": "gap",
+   "why": "Technokinesis: Virtual Illness as a Spell (Virus HP by Spell Tier) isn't built (claim check v32)"
   },
   "Magic|Virtual Illness|Major | 40": {
-   "s": "built",
-   "where": "entry Technokinesis (its data / registry record)"
+   "s": "gap",
+   "why": "Technokinesis: Virtual Illness as a Spell (Virus HP by Spell Tier) isn't built (claim check v32)"
   },
   "Magic|Virtual Illness|Monumental | 80": {
    "s": "gap",
    "why": "short-line sample 2026-10-29: Technokinesis: Virtual Illness's Virus HP by Spell Tier isn't in the sheet (the Physical Trait's Virus HP is 20 per AP)"
   },
   "Magic|Virtual Illness|Magnificent | 160": {
-   "s": "built",
-   "where": "entry Technokinesis (its data / registry record)"
+   "s": "gap",
+   "why": "Technokinesis: Virtual Illness as a Spell (Virus HP by Spell Tier) isn't built (claim check v32)"
   },
   "Magic|Nitro Charge & Energy Conserver|Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Moderate": {
-   "s": "built",
-   "where": "entry Technokinesis (its data / registry record)"
+   "s": "gap",
+   "why": "Technokinesis: Nitro Charge and Energy Conserver as Spells (no Mana Battery needed) aren't built (claim check v32)"
   },
   "Magic|Nitro Charge & Energy Conserver|Both Spells can be Cast without needing to draw from a Mana Battery.": {
-   "s": "built",
-   "where": "entry Technokinesis (its data / registry record)"
+   "s": "gap",
+   "why": "Technokinesis: Nitro Charge and Energy Conserver as Spells (no Mana Battery needed) aren't built (claim check v32)"
   },
   "Magic|Code Swap|Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Monumental": {
    "s": "built",
@@ -37202,8 +37202,8 @@
    "where": "entry Leave Luck To The Heavens (its data / registry record)"
   },
   "Magic|Skip To Next Trait|54 | Temporarily Gain One Trait Of Choice For The Remainder Of Battle": {
-   "s": "built",
-   "where": "entry Leave Luck To The Heavens (its data / registry record)"
+   "s": "gap",
+   "why": "Leave Luck To The Heavens: the first of the two 54s (Temporarily Gain One Trait Of Choice) is skipped; only losing a Trait is built (claim check v32)"
   },
   "Magic|Skip To Next Trait|55 | Temporarily Lose One Trait Of Choice For The Remainder Of Battle": {
    "s": "gap",
@@ -40558,28 +40558,28 @@
    "why": "Animate Object: Multiple Tsukumogami Items at once with a Dense Single-Target Spell isn't built (one Item per cast) (the partial table)"
   },
   "Magic|General Actions|All Items are capable of making Evasion, Escape, and Struggle Rolls. They are Immune to anything tha": {
-   "s": "built",
-   "where": "entry Animate Object (its data / registry record)"
+   "s": "gap",
+   "why": "Animate Object: the Animated Item's immunity to anything needing a Resistance, Struggle or Sensitivity Roll (its noRes flag has no reader) and being Grappled and Equipped by an Opponent aren't built (claim check v32)"
   },
   "Magic|General Actions|When Equipped by an Opponent, they can make One Escape Roll per Turn to free themselves. The Item wi": {
-   "s": "built",
-   "where": "entry Animate Object (its data / registry record)"
+   "s": "gap",
+   "why": "Animate Object: an Animated Item Equipped by an Opponent (its Escape with EPD, jerking them around with Struggle, removing it with an Escape against its ID) isn't built (claim check v32)"
   },
   "Magic|General Actions|Alternatively, they can interfere with Any Opponent foolish enough to Equip them and waste their Act": {
-   "s": "built",
-   "where": "entry Animate Object (its data / registry record)"
+   "s": "gap",
+   "why": "Animate Object: an Animated Item Equipped by an Opponent (its Escape with EPD, jerking them around with Struggle, removing it with an Escape against its ID) isn't built (claim check v32)"
   },
   "Magic|General Actions|Opponents can Remove an unwanted Animated Object by either Destroying it or making an Escape Roll th": {
-   "s": "built",
-   "where": "entry Animate Object (its data / registry record)"
+   "s": "gap",
+   "why": "Animate Object: an Animated Item Equipped by an Opponent (its Escape with EPD, jerking them around with Struggle, removing it with an Escape against its ID) isn't built (claim check v32)"
   },
   "Magic|General Actions|Enhanced Items can use their Traits. Spell Traits require Mana from a Gemstone Accessory in order to": {
    "s": "gap",
    "why": "Animate Object: the Animated Object doesn't get its Enhanced Item's Traits, nor cast Spell Traits from a Gemstone Accessory's Mana (claim check v30 sample)"
   },
   "Magic|Item Dice Size|The Dice Size for Rolls is Determined by the Spell Tier and Type of Rolls is Determined by their Ite": {
-   "s": "built",
-   "where": "entry Animate Object (its data / registry record)"
+   "s": "gap",
+   "why": "Animate Object: the Rolls an Animated Item has follow its Item Classification (Weapons Attack, Shields Damage Negation, Apparel Grapple …): it gets every roll at the Tier's dice (claim check v32)"
   },
   "Magic|Number of Actions|Minor | 10": {
    "s": "built",
@@ -40602,28 +40602,28 @@
    "where": "entry Animate Object (its data / registry record)"
   },
   "Magic|Item Classification & Rolls|Weapons | Attack | Damage Determined by Item EPD.": {
-   "s": "built",
-   "where": "entry Animate Object (its data / registry record)"
+   "s": "gap",
+   "why": "Animate Object: the Rolls an Animated Item has follow its Item Classification (Weapons Attack, Shields Damage Negation, Apparel Grapple …): it gets every roll at the Tier's dice (claim check v32)"
   },
   "Magic|Item Classification & Rolls|Shields | Damage Negation | None.": {
-   "s": "built",
-   "where": "entry Animate Object (its data / registry record)"
+   "s": "gap",
+   "why": "Animate Object: the Rolls an Animated Item has follow its Item Classification (Weapons Attack, Shields Damage Negation, Apparel Grapple …): it gets every roll at the Tier's dice (claim check v32)"
   },
   "Magic|Item Classification & Rolls|Apparel | Grapple | Can Bind a Body Part by Equipping themselves to an Opponent.": {
-   "s": "built",
-   "where": "entry Animate Object (its data / registry record)"
+   "s": "gap",
+   "why": "Animate Object: the Rolls an Animated Item has follow its Item Classification (Weapons Attack, Shields Damage Negation, Apparel Grapple …): it gets every roll at the Tier's dice (claim check v32)"
   },
   "Magic|Item Classification & Rolls|Utility | Attack | Item Effects can be used.": {
-   "s": "built",
-   "where": "entry Animate Object (its data / registry record)"
+   "s": "gap",
+   "why": "Animate Object: the Rolls an Animated Item has follow its Item Classification (Weapons Attack, Shields Damage Negation, Apparel Grapple …): it gets every roll at the Tier's dice (claim check v32)"
   },
   "Magic|Item Classification & Rolls|Pacification Equipment | Grapple, Lewd, or Violate | Which Roll is used depends on the individual It": {
-   "s": "built",
-   "where": "entry Animate Object (its data / registry record)"
+   "s": "gap",
+   "why": "Animate Object: the Rolls an Animated Item has follow its Item Classification (Weapons Attack, Shields Damage Negation, Apparel Grapple …): it gets every roll at the Tier's dice (claim check v32)"
   },
   "Magic|Item Classification & Rolls|Something | Any | Caster can choose Any One Roll.": {
-   "s": "built",
-   "where": "entry Animate Object (its data / registry record)"
+   "s": "gap",
+   "why": "Animate Object: the Rolls an Animated Item has follow its Item Classification (Weapons Attack, Shields Damage Negation, Apparel Grapple …): it gets every roll at the Tier's dice (claim check v32)"
   },
   "Magic|Ideal Self|Active | Neutral Action | Sustained Spell | Single-Target / AOE | Tier: Major | Can only be Cast wit": {
    "s": "built",
@@ -41498,64 +41498,64 @@
    "where": "entry Baleful Transformation (its data / registry record)"
   },
   "Magic|Baleful Transformation|This will allow them to add, change, or remove the following Body Characteristics:": {
-   "s": "built",
-   "where": "entry Baleful Transformation (its data / registry record)"
+   "s": "gap",
+   "why": "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
   },
   "Magic|Baleful Transformation|- Humanoid": {
-   "s": "built",
-   "where": "entry Baleful Transformation (its data / registry record)"
+   "s": "gap",
+   "why": "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
   },
   "Magic|Baleful Transformation|- Bestial": {
-   "s": "built",
-   "where": "entry Baleful Transformation (its data / registry record)"
+   "s": "gap",
+   "why": "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
   },
   "Magic|Baleful Transformation|- Multi-Armed": {
-   "s": "built",
-   "where": "entry Baleful Transformation (its data / registry record)"
+   "s": "gap",
+   "why": "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
   },
   "Magic|Baleful Transformation|- Armless": {
-   "s": "built",
-   "where": "entry Baleful Transformation (its data / registry record)"
+   "s": "gap",
+   "why": "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
   },
   "Magic|Baleful Transformation|- Multi-Legged": {
-   "s": "built",
-   "where": "entry Baleful Transformation (its data / registry record)"
+   "s": "gap",
+   "why": "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
   },
   "Magic|Baleful Transformation|- Legless": {
-   "s": "built",
-   "where": "entry Baleful Transformation (its data / registry record)"
+   "s": "gap",
+   "why": "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
   },
   "Magic|Baleful Transformation|- Multi-Headed": {
-   "s": "built",
-   "where": "entry Baleful Transformation (its data / registry record)"
+   "s": "gap",
+   "why": "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
   },
   "Magic|Baleful Transformation|- Headless": {
-   "s": "built",
-   "where": "entry Baleful Transformation (its data / registry record)"
+   "s": "gap",
+   "why": "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
   },
   "Magic|Baleful Transformation|- Multi-Breasted": {
-   "s": "built",
-   "where": "entry Baleful Transformation (its data / registry record)"
+   "s": "gap",
+   "why": "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
   },
   "Magic|Baleful Transformation|- Extreme Stretchiness": {
-   "s": "built",
-   "where": "entry Baleful Transformation (its data / registry record)"
+   "s": "gap",
+   "why": "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
   },
   "Magic|Baleful Transformation|- Amorphous Blob": {
-   "s": "built",
-   "where": "entry Baleful Transformation (its data / registry record)"
+   "s": "gap",
+   "why": "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
   },
   "Magic|Baleful Transformation|- Detachable": {
-   "s": "built",
-   "where": "entry Baleful Transformation (its data / registry record)"
+   "s": "gap",
+   "why": "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
   },
   "Magic|Baleful Transformation|- Tentacle": {
-   "s": "built",
-   "where": "entry Baleful Transformation (its data / registry record)"
+   "s": "gap",
+   "why": "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
   },
   "Magic|Baleful Transformation|The Caster must create the new set of Body Characteristics before Rolling for the Special Effects. I": {
-   "s": "built",
-   "where": "entry Baleful Transformation (its data / registry record)"
+   "s": "gap",
+   "why": "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
   },
   "Magic|Baleful Transformation|1 | Under the complete control of the one who Transformed them.": {
    "s": "built",
@@ -42558,8 +42558,8 @@
    "why": "Devious Trap: its Shields (the Shield's HP added to the Trap, Damage Negation Dice of Max Trap HP ÷ 5) aren't built: the trap has no HP (claim check v31 sample)"
   },
   "Physical|Shields|Max Trap HP ÷ 5 = Damage Negation Dice Size (Rounded Down)": {
-   "s": "built",
-   "where": "entry Devious Trap (its data / registry record)"
+   "s": "gap",
+   "why": "Devious Trap: its Shields' Damage Negation Dice (Max Trap HP ÷ 5) aren't built: the trap has no HP (claim check v32 sample)"
   },
   "Physical|Pacification Equipment|Roll Used: Depends on Pacification Equipment.": {
    "s": "built",
@@ -44514,8 +44514,8 @@
    "where": "entry Mouthful (its data / registry record)"
   },
   "Physical|Passive|- Ronove: Dictate": {
-   "s": "built",
-   "where": "entry Mouthful (its data / registry record)"
+   "s": "gap",
+   "why": "Mouthful: Ronove: Dictate has no record (the Seal isn't built) (claim check v32)"
   },
   "Physical|Passive|- Hypnotic Suggestion": {
    "s": "built",
@@ -44550,8 +44550,8 @@
    "where": "entry Mouthful (its data / registry record)"
   },
   "Physical|Passive|Items cannot be Held if they are already holding an Item with their Tongue.": {
-   "s": "built",
-   "where": "entry Mouthful (its data / registry record)"
+   "s": "gap",
+   "why": "Mouthful: an Item held with the Tongue doesn't stop holding one in the Mouth (claim check v32)"
   },
   "Physical|Right To Bear Legs|Passive | Requires Battle Dancer.": {
    "s": "built",

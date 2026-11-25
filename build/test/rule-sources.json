@@ -28533,5 +28533,750 @@
    "b": "Magic",
    "q": "- Permanent | Effect lasts for the Remainder of the Game."
   }
+ ],
+ "v32.sisRolls": [
+  {
+   "b": "Soul",
+   "q": "It’s important to consider all the pieces that make up an Outfit Composition. They will Roll a 6 Sided Dice to Determine the Max Amount of Clothing they should be Wearing."
+  },
+  {
+   "b": "Soul",
+   "q": "Clothing Styles come and go in an endless cycle. The fickleness of the masses is what defines the Flavor of the Moment. They will Roll a 16 Sided Dice to Determine the Stunning Style the world has deemed the current sensation. As long as at least One Clothing Item has the chosen Style, they can breathe easy."
+  },
+  {
+   "b": "Soul",
+   "q": "1 | 50 … 2 | 100"
+  },
+  {
+   "b": "Soul",
+   "q": "2 | 100"
+  },
+  {
+   "b": "Soul",
+   "q": "3 | 150"
+  },
+  {
+   "b": "Soul",
+   "q": "4 | 200"
+  },
+  {
+   "b": "Soul",
+   "q": "5 | 250"
+  },
+  {
+   "b": "Soul",
+   "q": "6 | 300"
+  },
+  {
+   "b": "Soul",
+   "q": "7 | 350"
+  },
+  {
+   "b": "Soul",
+   "q": "8 | 400"
+  },
+  {
+   "b": "Soul",
+   "q": "9 | 450"
+  },
+  {
+   "b": "Soul",
+   "q": "10 | 500"
+  }
+ ],
+ "v32.sisEffects": [
+  {
+   "b": "Soul",
+   "q": "Once each Trend has been decided, the Character will gain Bonuses or Penalties based on if what they are Wearing matches the Current Trends. All Bonuses and Penalties will be swapped with each other if the Character has Contrarian."
+  },
+  {
+   "b": "Soul",
+   "q": "All Direct and Sexual Damage against the Character will first deplete their SP."
+  },
+  {
+   "b": "Soul",
+   "q": "Their Max Total SP is Doubled."
+  },
+  {
+   "b": "Soul",
+   "q": "SP will not protect their Clothing from Any Damage."
+  },
+  {
+   "b": "Soul",
+   "q": "Their Max Total SP is Halved (Rounded Down)."
+  }
+ ],
+ "v32.luckWho": [
+  {
+   "b": "Magic",
+   "q": "1 | Caster"
+  },
+  {
+   "b": "Magic",
+   "q": "2 | One Ally of Choice | Caster If Alone"
+  },
+  {
+   "b": "Magic",
+   "q": "3 | All Allies | Caster If Alone"
+  },
+  {
+   "b": "Magic",
+   "q": "4 | Caster and Their Allies"
+  },
+  {
+   "b": "Magic",
+   "q": "5 | One Opponent of Choice"
+  },
+  {
+   "b": "Magic",
+   "q": "6 | All Opponents"
+  },
+  {
+   "b": "Magic",
+   "q": "7 | Everyone Except The Caster"
+  },
+  {
+   "b": "Magic",
+   "q": "8 | Everyone"
+  }
+ ],
+ "v32.luckDefeat": [
+  {
+   "b": "Magic",
+   "q": "1 | Instant Defeat. Can be Challenged with a Resistance Roll of 70 or Greater."
+  }
+ ],
+ "v32.luckSens": [
+  {
+   "b": "Magic",
+   "q": "42 | Make A Non-Erotic Sensitivity Roll"
+  },
+  {
+   "b": "Magic",
+   "q": "43 | Make An Oral Sensitivity Roll"
+  },
+  {
+   "b": "Magic",
+   "q": "44 | Make A Breast Sensitivity Roll"
+  },
+  {
+   "b": "Magic",
+   "q": "45 | Make A Nipple Sensitivity Roll"
+  },
+  {
+   "b": "Magic",
+   "q": "46 | Make An Ass Sensitivity Roll"
+  },
+  {
+   "b": "Magic",
+   "q": "47 | Make A Pussy Sensitivity Roll"
+  },
+  {
+   "b": "Magic",
+   "q": "48 | Make A Clit Sensitivity Roll"
+  },
+  {
+   "b": "Magic",
+   "q": "49 | Make A Cock Sensitivity Roll"
+  }
+ ],
+ "v32.undBasics": [
+  {
+   "b": "Body",
+   "q": "The Character cannot be traditionally classified as ‘Alive’. Their unnatural state of being has made their body far less receptive to the sweet touches of others, causing All Sensitivity Rolls to be Halved (Rounded Down)."
+  },
+  {
+   "b": "Body",
+   "q": "- Certain Physical Status Effects. This includes:"
+  },
+  {
+   "b": "Body",
+   "q": "With the exception of their Main Body, no Penalties are applied for Any Body Part with 0 HP."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Metallic Frame and Refined Automatonic Pacification Equipment (R.A.P.E)."
+  }
+ ],
+ "v32.undSpells": [
+  {
+   "b": "Body",
+   "q": "Certain Traits have Unique Properties when used against Undead."
+  },
+  {
+   "b": "Body",
+   "q": "Heal | Causes Damage to a Chosen Body Part and Gains Pleasure Equivalent to the Damage inflicted."
+  },
+  {
+   "b": "Body",
+   "q": "Revive | Instant Defeat."
+  },
+  {
+   "b": "Body",
+   "q": "Harm | HP is Restored Equivalent to the Particular Tier it was Cast."
+  },
+  {
+   "b": "Body",
+   "q": "Soothing Aura | Causes Damage to All Body Parts at the Beginning of Every Turn and Gains Pleasure Equivalent to the Damage inflicted."
+  },
+  {
+   "b": "Body",
+   "q": "Cleanse | Instantly reduces HP of chosen Body Part to Zero."
+  },
+  {
+   "b": "Body",
+   "q": "Purify | Instantly reduces HP of chosen Body Part to Zero and inflicts Permanent -10 on All Rolls. Can be Stacked."
+  },
+  {
+   "b": "Body",
+   "q": "Exonerate | Instantly Defeat. Necromancy cannot be used to revive them."
+  },
+  {
+   "b": "Body",
+   "q": "Combining Undead with Holy will change the above interactions in a number of ways."
+  },
+  {
+   "b": "Body",
+   "q": "Additionally, Holy will grant Immunity to the following:"
+  }
+ ],
+ "v32.undSacratus": [
+  {
+   "b": "Body",
+   "q": "Sacratus | Inflicts Double Damage. Quadruple Damage if combined with Demonic or Fallen Magical Girl. Instant Defeat if combined with both Demonic and Fallen Magical Girl."
+  }
+ ],
+ "v32.entity": [
+  {
+   "b": "Soul",
+   "q": "- Infinite HP."
+  },
+  {
+   "b": "Soul",
+   "q": "- Infinite Mana."
+  },
+  {
+   "b": "Soul",
+   "q": "- Can freely pick whether to inflict Physical or Spell Damage. Both inflict True Damage."
+  },
+  {
+   "b": "Soul",
+   "q": "Beware; wielding such incredible power has dire consequences. While the Entity is Summoned, the Character will suffer the following Penalties:"
+  },
+  {
+   "b": "Soul",
+   "q": "- All Offensive and Reactionary Rolls, except Sensitivity, are Halved (Rounded Down)."
+  },
+  {
+   "b": "Soul",
+   "q": "- All Damage Dealt is Halved (Rounded Down)."
+  },
+  {
+   "b": "Soul",
+   "q": "- Max Total AP is Halved (Rounded Down)."
+  },
+  {
+   "b": "Soul",
+   "q": "The Max Number of AP, Turn Limit, Summon Limit, Physical Damage, Spell Damage, and Traits the Entity has is Determined by the Stats of the Summoner."
+  },
+  {
+   "b": "Soul",
+   "q": "AP | Turn Limit | Summon Limit"
+  },
+  {
+   "b": "Soul",
+   "q": "Max Total AP ÷ 2 (Rounded Down) | Max Total SP ÷ 10 (Rounded Down) | Number of Soul Characteristics"
+  },
+  {
+   "b": "Soul",
+   "q": "Traits | Physical Damage | Spell Damage"
+  },
+  {
+   "b": "Soul",
+   "q": "TP ÷ 2 (Rounded Down) | Max Total HP ÷ 10 (Rounded Down) | Max Total MM ÷ 50 (Rounded Down)"
+  },
+  {
+   "b": "Soul",
+   "q": "Every Entity Summoned will have its own Set of Traits it can utilize in Battle. Traits can be freely changed each time an Entity is Summoned. All Entities are, however, incompatible with the following Traits:"
+  },
+  {
+   "b": "Soul",
+   "q": "Every Entity Summoned will have its own Set of Traits it can utilize in Battle. Traits can be freely changed each time an Entity is Summoned. All Entities are, however, incompatible with the following Traits: … - Sensitivity"
+  },
+  {
+   "b": "Soul",
+   "q": "- Sensitivity … - Style"
+  },
+  {
+   "b": "Soul",
+   "q": "- Style … - Vehement"
+  }
+ ],
+ "v32.mouthful": [
+  {
+   "b": "Physical",
+   "q": "- Sticks & Stones"
+  },
+  {
+   "b": "Physical",
+   "q": "- Come Get Some"
+  },
+  {
+   "b": "Physical",
+   "q": "- High-Pitched Shriek"
+  },
+  {
+   "b": "Physical",
+   "q": "- Ventriloquist"
+  },
+  {
+   "b": "Physical",
+   "q": "- Attack Order"
+  },
+  {
+   "b": "Physical",
+   "q": "- Incantation"
+  },
+  {
+   "b": "Physical",
+   "q": "- Draconic Spirit: Debilitating Roar"
+  },
+  {
+   "b": "Physical",
+   "q": "- Draconic Spirit: Debilitating Roar … - Hypnotic Suggestion"
+  },
+  {
+   "b": "Physical",
+   "q": "- Draconic Spirit: Debilitating Roar … - Honeyed Words"
+  },
+  {
+   "b": "Physical",
+   "q": "- Help Me"
+  },
+  {
+   "b": "Physical",
+   "q": "- Autosuggestion"
+  },
+  {
+   "b": "Physical",
+   "q": "- Command"
+  },
+  {
+   "b": "Physical",
+   "q": "- Task"
+  },
+  {
+   "b": "Physical",
+   "q": "- Triggered"
+  }
+ ],
+ "v32.animDice": [{"b":"Magic","q":"Number of Actions | Dice Size Minor | 10 Moderate | 25 Major | 50 Monumental | 75 Magnificent | 100"}],
+ "v32.material": [
+  {
+   "b": "Items",
+   "q": "Requires Any Weapon, Shield, Armor Piece, or Something."
+  },
+  {
+   "b": "Items",
+   "q": "What an Item is made of can make a notable difference in its performance. Each Weapon, Shield, Armor Piece, or Something earned during Character Creation can be made with one of the following Materials, shifting its stats."
+  },
+  {
+   "b": "Items",
+   "q": "ID cannot go below 1."
+  },
+  {
+   "b": "Items",
+   "q": "- Quarter Weight"
+  },
+  {
+   "b": "Items",
+   "q": "- Halve ID (Rounded Down)"
+  },
+  {
+   "b": "Items",
+   "q": "- Halve Extra Physical Damage (Rounded Down)"
+  },
+  {
+   "b": "Items",
+   "q": "- Double Weight"
+  },
+  {
+   "b": "Items",
+   "q": "- Triple ID"
+  },
+  {
+   "b": "Items",
+   "q": "- Triple Extra Physical Damage"
+  },
+  {
+   "b": "Items",
+   "q": "- Halve Weight"
+  },
+  {
+   "b": "Items",
+   "q": "- Double ID"
+  },
+  {
+   "b": "Items",
+   "q": "- Quarter Extra Physical Damage (Rounded Down)"
+  },
+  {
+   "b": "Items",
+   "q": "- Quarter ID (Rounded Down) … - Doubled Extra Physical Damage"
+  },
+  {
+   "b": "Items",
+   "q": "- Doubled Extra Physical Damage"
+  },
+  {"b":"Items","q":"Exotic - Halve Weight"}
+ ],
+ "v32.styles": [
+  {
+   "b": "Items",
+   "q": "Skimpy Made to show off a bit more skin. CD is Halved for Each Body Part in exchange for +1 Lewd."
+  },
+  {
+   "b": "Items",
+   "q": "Sexy Brings out your charm. The CD of the Clothing will be excluded from the Clothing Formula that penalizes Lewd and Violate. Additionally, their sex appeal is improved by the eye-catching design of their Clothing, giving them +1 Lewd and Violate at the expense of their ability to fight by lowering their Attack by -2."
+  },
+  {
+   "b": "Items",
+   "q": "Slutty Why bother wearing Clothes at all? It doesn’t matter how much CD any piece of Clothing has, the Body Parts it is supposed to be protecting will always be considered Exposed."
+  },
+  {
+   "b": "Items",
+   "q": "Conservative Keep everything always under wrap. It doesn’t matter if its CD has been reduced to Zero, the Body Parts it is protecting will always be considered Covered."
+  }
+ ],
+ "v32.purifyCum": [
+  {
+   "b": "Body",
+   "q": "Will inflict Damage if the Character has the following:"
+  },
+  {
+   "b": "Body",
+   "q": "- Demonic"
+  },
+  {
+   "b": "Body",
+   "q": "- Undead"
+  },
+  {
+   "b": "Body",
+   "q": "Damage inflicted is Determined by where the Semen was deposited."
+  },
+  {
+   "b": "Body",
+   "q": "Outside | 2"
+  },
+  {
+   "b": "Body",
+   "q": "Oral | 5"
+  },
+  {
+   "b": "Body",
+   "q": "Ass | 20"
+  },
+  {
+   "b": "Body",
+   "q": "Pussy | 60"
+  },
+  {
+   "b": "Body",
+   "q": "Pussy | 60 … Increases Refractory Period by 1 Turn."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Corrupting Cum."
+  },
+  {"b":"Body","q":"Purifying Cum … Heroine / Villain / Distinguished Only | Corruption Points Outside | -2 Oral | -4 Ass | -6 Pussy | -8"}
+ ],
+ "v32.corruptCum": [
+  {
+   "b": "Body",
+   "q": "Taint their Soul. Any contact with their Semen will chip away at the Purity within their Opponent or Ally and possibly deal Damage."
+  },
+  {
+   "b": "Body",
+   "q": "Oral | +4"
+  },
+  {
+   "b": "Body",
+   "q": "Ass | +6"
+  },
+  {
+   "b": "Body",
+   "q": "Pussy | +8"
+  },
+  {
+   "b": "Body",
+   "q": "Heroines can prevent the Corruption of their Purity by making a Successful Resistance Roll against the Lewd or Violate Roll that triggered Ejaculation."
+  },
+  {
+   "b": "Body",
+   "q": "Will inflict Damage if the Character has the following: … Incompatible with Purifying Cum."
+  },
+  {
+   "b": "Body",
+   "q": "- Holy"
+  },
+  {
+   "b": "Body",
+   "q": "- Holy … Damage inflicted is Determined by where the Semen was deposited."
+  },
+  {
+   "b": "Body",
+   "q": "- Holy … Oral | 5"
+  },
+  {
+   "b": "Body",
+   "q": "- Holy … Ass | 20"
+  },
+  {
+   "b": "Body",
+   "q": "- Holy … Pussy | 60"
+  },
+  {
+   "b": "Body",
+   "q": "- Holy … Increases Refractory Period by 1 Turn."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Purifying Cum."
+  }
+ ],
+ "v32.claws": [
+  {
+   "b": "Body",
+   "q": "Short | +10 Attack. Physical Only."
+  },
+  {
+   "b": "Body",
+   "q": "Long | +10 Extra Physical Damage."
+  },
+  {
+   "b": "Body",
+   "q": "Pincers | +10 Grapple."
+  },
+  {
+   "b": "Body",
+   "q": "All Rolls made with Held Items Equipped to their Arms will suffer a Penalty to All Offensive Rolls depending on the Type of Claws they have."
+  },
+  {
+   "b": "Body",
+   "q": "Short | -5"
+  },
+  {
+   "b": "Body",
+   "q": "Long | -10"
+  },
+  {
+   "b": "Body",
+   "q": "Pincers | -20"
+  },
+  {
+   "b": "Body",
+   "q": "Retractable | -10 While Clawed Hands are Enabled"
+  },
+  {
+   "b": "Body",
+   "q": "Retractable | -10 While Clawed Hands are Enabled … Short | +10 Attack. Physical Only."
+  },
+  {
+   "b": "Body",
+   "q": "Retractable | -10 While Clawed Hands are Enabled … Long | +10 Extra Physical Damage."
+  }
+ ],
+ "v32.shapeList": [
+  {
+   "b": "Body",
+   "q": "- Humanoid"
+  },
+  {
+   "b": "Body",
+   "q": "- Bestial"
+  },
+  {
+   "b": "Body",
+   "q": "- Bestial … - Multi-Armed"
+  },
+  {
+   "b": "Body",
+   "q": "- Bestial … - Armless"
+  },
+  {
+   "b": "Body",
+   "q": "- Bestial … - Multi-Legged"
+  },
+  {
+   "b": "Body",
+   "q": "- Bestial … - Legless"
+  },
+  {
+   "b": "Body",
+   "q": "- Bestial … - Multi-Headed"
+  },
+  {
+   "b": "Body",
+   "q": "- Bestial … - Headless"
+  },
+  {
+   "b": "Body",
+   "q": "- Bestial … - Multi-Breasted"
+  },
+  {
+   "b": "Body",
+   "q": "- Tentacle"
+  },
+  {
+   "b": "Body",
+   "q": "Secondary Body Characteristics can be Added, Changed, or Removed, but cannot be used if their requirements are not meant. Mind and Personality cannot be altered. Any changes to HP and MM affect the Max of that Stat. Raising it does not Recover Any HP or Mana. Lowering it will force them to lose Any Excess HP or Mana. Any Items Equipped to a Body Part that has been Removed will be Unequipped."
+  }
+ ],
+ "v32.shapeSpeed": [
+  {
+   "b": "Body",
+   "q": "There are Two Speeds Transformations can be done as; Slow or Fast."
+  },
+  {
+   "b": "Body",
+   "q": "Fast Transformation Main and Secondary Body Characteristics can be Added, Changed, or Removed for 0 AP. The speed they Transform is instantaneous and quite painful. Every alteration made will Cost 10 HP. This can be taken from Any Body Part. The HP Cost is lessened to Zero for Extreme Stretchiness and Amorphous Blob Characters while in Semi-Solid State."
+  }
+ ],
+ "v32.vassago": [
+  {
+   "b": "Items",
+   "q": "All that is hidden will be revealed. The Summoner will be able to Ignore the Effects of the following:"
+  },
+  {
+   "b": "Items",
+   "q": "- Bael: True Invisibility"
+  },
+  {
+   "b": "Items",
+   "q": "- Void"
+  },
+  {
+   "b": "Items",
+   "q": "- False Doll"
+  },
+  {
+   "b": "Items",
+   "q": "- False Doll … - Rune Trap"
+  },
+  {
+   "b": "Items",
+   "q": "- Invisible"
+  },
+  {
+   "b": "Items",
+   "q": "- Unseen Danger"
+  },
+  {
+   "b": "Items",
+   "q": "- Doppelganger"
+  },
+  {
+   "b": "Items",
+   "q": "- Stealth"
+  },
+  {
+   "b": "Items",
+   "q": "- Stealth … - Devious Trap"
+  },
+  {
+   "b": "Items",
+   "q": "- Stalker Tentacle"
+  },
+  {
+   "b": "Items",
+   "q": "- Ambush"
+  },
+  {
+   "b": "Items",
+   "q": "- Concealed Surprise"
+  },
+  {
+   "b": "Items",
+   "q": "- Afterimage"
+  }
+ ],
+ "v32.hair": [
+  {
+   "b": "Body",
+   "q": "Rapunzel | 2000 Mana"
+  },
+  {
+   "b": "Body",
+   "q": "Bald | 0 … Close Cut | -2"
+  },
+  {
+   "b": "Body",
+   "q": "Close Cut | -2"
+  },
+  {
+   "b": "Body",
+   "q": "Shoulder Length | -4"
+  },
+  {
+   "b": "Body",
+   "q": "Hip Length | -8"
+  },
+  {
+   "b": "Body",
+   "q": "Whole Body Length | -16"
+  },
+  {
+   "b": "Body",
+   "q": "Bald is incompatible with All Secondary Hair Characteristics and Mana Upgrades. The Amount of Mana that can be stored within Hair is not affected by Contrarian, Double Down, or Mundane."
+  }
+ ],
+ "s32.armActs": [
+  {
+   "b": "Base",
+   "q": "Arms | Attack | Grapple | Curse"
+  }
+ ],
+ "s32.cm": [
+  {
+   "b": "Base",
+   "q": "Corruption Meter (CM) A measurement of depravity. Allows the use of Certain Traits and can be temporarily spent during Battle to potentially turn it into their favor."
+  }
+ ],
+ "s32.aimAssist": [
+  {
+   "b": "Items",
+   "q": "An advanced program capable of judging distance, potential discrepancies caused by wind drift, and making adjustments for recoil to help increase the accuracy of their Offensive Rolls. The Character can make One Additional Offensive Roll and choose the Higher Roll for All Offensive Rolls against Far or Distant Targets."
+  }
+ ],
+ "s32.untouched": [
+  {
+   "b": "Body",
+   "q": "Incompatible with Deflowered. Cannot be changed by the following:"
+  }
+ ],
+ "s32.disarm": [
+  {
+   "b": "Body",
+   "q": "A Successful Roll will reward the Character with Half (Rounded Down) the Experience Points they would have earned by Defeating them. Failing, however, will give the unconvinced Opponents a +5 in All Offensive, Evasion, and Resistance Rolls for the remainder of the Battle."
+  }
+ ],
+ "s32.fullMech": [
+  {
+   "b": "Soul",
+   "q": "- +20 Base Physical Damage"
+  }
+ ],
+ "s32.exonerateFMG": [
+  {
+   "b": "Magic",
+   "q": "Fallen Magical Girl | Instantly reduces HP for the Main Body to 1. All Other Body Parts are reduced to Zero."
+  }
+ ],
+ "s32.detox": [
+  {
+   "b": "Magic",
+   "q": "Remove toxins and renew the body. The Effects of the following can be Negated:"
+  }
  ]
 }

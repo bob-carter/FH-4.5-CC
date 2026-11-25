@@ -1,0 +1,337 @@
+[
+ [
+  "Magic",
+  1885,
+  "Leave Luck To The Heavens: the first of the two 54s (Temporarily Gain One Trait Of Choice) is skipped; only losing a Trait is built (claim check v32)"
+ ],
+ [
+  "Body",
+  4061,
+  "Undead: Incendium's guaranteed increased Damage and Max Mana received against Undead isn't built (claim check v32)"
+ ],
+ [
+  "Body",
+  4075,
+  "Undead: Portal Slice applying the 0 HP Penalty for Appendages to an Undead isn't built (claim check v32)"
+ ],
+ [
+  "Physical",
+  1855,
+  "Mouthful: Ronove: Dictate has no record (the Seal isn't built) (claim check v32)"
+ ],
+ [
+  "Physical",
+  1865,
+  "Mouthful: an Item held with the Tongue doesn't stop holding one in the Mouth (claim check v32)"
+ ],
+ [
+  "Magic",
+  3899,
+  "Animate Object: the Animated Item's immunity to anything needing a Resistance, Struggle or Sensitivity Roll (its noRes flag has no reader) and being Grappled and Equipped by an Opponent aren't built (claim check v32)"
+ ],
+ [
+  "Magic",
+  3901,
+  "Animate Object: an Animated Item Equipped by an Opponent (its Escape with EPD, jerking them around with Struggle, removing it with an Escape against its ID) isn't built (claim check v32)"
+ ],
+ [
+  "Magic",
+  3903,
+  "Animate Object: an Animated Item Equipped by an Opponent (its Escape with EPD, jerking them around with Struggle, removing it with an Escape against its ID) isn't built (claim check v32)"
+ ],
+ [
+  "Magic",
+  3905,
+  "Animate Object: an Animated Item Equipped by an Opponent (its Escape with EPD, jerking them around with Struggle, removing it with an Escape against its ID) isn't built (claim check v32)"
+ ],
+ [
+  "Magic",
+  3911,
+  "Animate Object: the Rolls an Animated Item has follow its Item Classification (Weapons Attack, Shields Damage Negation, Apparel Grapple …): it gets every roll at the Tier's dice (claim check v32)"
+ ],
+ [
+  "Magic",
+  3931,
+  "Animate Object: the Rolls an Animated Item has follow its Item Classification (Weapons Attack, Shields Damage Negation, Apparel Grapple …): it gets every roll at the Tier's dice (claim check v32)"
+ ],
+ [
+  "Magic",
+  3933,
+  "Animate Object: the Rolls an Animated Item has follow its Item Classification (Weapons Attack, Shields Damage Negation, Apparel Grapple …): it gets every roll at the Tier's dice (claim check v32)"
+ ],
+ [
+  "Magic",
+  3935,
+  "Animate Object: the Rolls an Animated Item has follow its Item Classification (Weapons Attack, Shields Damage Negation, Apparel Grapple …): it gets every roll at the Tier's dice (claim check v32)"
+ ],
+ [
+  "Magic",
+  3937,
+  "Animate Object: the Rolls an Animated Item has follow its Item Classification (Weapons Attack, Shields Damage Negation, Apparel Grapple …): it gets every roll at the Tier's dice (claim check v32)"
+ ],
+ [
+  "Magic",
+  3939,
+  "Animate Object: the Rolls an Animated Item has follow its Item Classification (Weapons Attack, Shields Damage Negation, Apparel Grapple …): it gets every roll at the Tier's dice (claim check v32)"
+ ],
+ [
+  "Magic",
+  3941,
+  "Animate Object: the Rolls an Animated Item has follow its Item Classification (Weapons Attack, Shields Damage Negation, Apparel Grapple …): it gets every roll at the Tier's dice (claim check v32)"
+ ],
+ [
+  "Items",
+  7828,
+  "Stunning Style: Comfy (only Spells, their Cost Halved) isn't built (description only) (claim check v32)"
+ ],
+ [
+  "Items",
+  7830,
+  "Stunning Style: Form Fitting (Technique / Deception only, Dedicated Warrior upgrades, +2 Evasion) isn't built (claim check v32)"
+ ],
+ [
+  "Items",
+  7834,
+  "Stunning Style: Plain's CD restored Doubled isn't built (SP damage ×2 is) (claim check v32)"
+ ],
+ [
+  "Items",
+  7836,
+  "Stunning Style: Cute's body parts not taking damage until a number of hits isn't built (+4 Max SP is) (claim check v32)"
+ ],
+ [
+  "Items",
+  7838,
+  "Stunning Style: Well-Worn (Traits active at 0 CD, CD permanently lowered) isn't built (claim check v32)"
+ ],
+ [
+  "Items",
+  7840,
+  "Stunning Style: Fortified's Damage Negation (Max SP ÷ 4) isn't built (+1 Weight is) (claim check v32)"
+ ],
+ [
+  "Items",
+  7842,
+  "Stunning Style: Super's True Damage to the Main Body at half CD isn't built (+4 BPD is) (claim check v32)"
+ ],
+ [
+  "Items",
+  7846,
+  "Stunning Style: Ugly's −4 Lewd and Violate on All Near Characters isn't built (only the wearer's) (claim check v32)"
+ ],
+ [
+  "Items",
+  7848,
+  "Stunning Style: Cool (+2 SP on top-20% rolls, −4 SP on Sensitivity / bottom-20% rolls) isn't built (claim check v32)"
+ ],
+ [
+  "Items",
+  7850,
+  "Stunning Style: Passé (−4 SP per Turn to the wearer and All Near Characters) isn't built (claim check v32)"
+ ],
+ [
+  "Body",
+  3171,
+  "Dangerous Claws: Retractable's 0 AP Disable / Enable of the Clawed Hands isn't built (a manual condition) (claim check v32)"
+ ],
+ [
+  "Body",
+  3173,
+  "Dangerous Claws: Clawed Hands making Gloves (but Fingerless) impossible to Equip unless Retracted isn't built (claim check v32)"
+ ],
+ [
+  "Body",
+  3201,
+  "Dangerous Claws: Clawed Feet's effects needing Battle Dancer aren't enforced (claim check v32)"
+ ],
+ [
+  "Body",
+  3213,
+  "Dangerous Claws: Retractable Clawed Feet's 0 AP Disable / Enable isn't built (claim check v32)"
+ ],
+ [
+  "Body",
+  3222,
+  "Dangerous Claws: Damage when extending the Claws with Gloves / Footwear Equipped isn't built (claim check v32)"
+ ],
+ [
+  "Magic",
+  1417,
+  "Technokinesis: Gremlin as a Spell (Instructions by Spell Tier, no roll) isn't built (claim check v32)"
+ ],
+ [
+  "Magic",
+  1419,
+  "Technokinesis: Gremlin as a Spell (Instructions by Spell Tier, no roll) isn't built (claim check v32)"
+ ],
+ [
+  "Magic",
+  1423,
+  "Technokinesis: Gremlin as a Spell (Instructions by Spell Tier, no roll) isn't built (claim check v32)"
+ ],
+ [
+  "Magic",
+  1425,
+  "Technokinesis: Gremlin as a Spell (Instructions by Spell Tier, no roll) isn't built (claim check v32)"
+ ],
+ [
+  "Magic",
+  1427,
+  "Technokinesis: Gremlin as a Spell (Instructions by Spell Tier, no roll) isn't built (claim check v32)"
+ ],
+ [
+  "Magic",
+  1429,
+  "Technokinesis: Gremlin as a Spell (Instructions by Spell Tier, no roll) isn't built (claim check v32)"
+ ],
+ [
+  "Magic",
+  1431,
+  "Technokinesis: Gremlin as a Spell (Instructions by Spell Tier, no roll) isn't built (claim check v32)"
+ ],
+ [
+  "Magic",
+  1435,
+  "Technokinesis: Virtual Illness as a Spell (Virus HP by Spell Tier) isn't built (claim check v32)"
+ ],
+ [
+  "Magic",
+  1437,
+  "Technokinesis: Virtual Illness as a Spell (Virus HP by Spell Tier) isn't built (claim check v32)"
+ ],
+ [
+  "Magic",
+  1441,
+  "Technokinesis: Virtual Illness as a Spell (Virus HP by Spell Tier) isn't built (claim check v32)"
+ ],
+ [
+  "Magic",
+  1443,
+  "Technokinesis: Virtual Illness as a Spell (Virus HP by Spell Tier) isn't built (claim check v32)"
+ ],
+ [
+  "Magic",
+  1445,
+  "Technokinesis: Virtual Illness as a Spell (Virus HP by Spell Tier) isn't built (claim check v32)"
+ ],
+ [
+  "Magic",
+  1449,
+  "Technokinesis: Virtual Illness as a Spell (Virus HP by Spell Tier) isn't built (claim check v32)"
+ ],
+ [
+  "Magic",
+  1453,
+  "Technokinesis: Nitro Charge and Energy Conserver as Spells (no Mana Battery needed) aren't built (claim check v32)"
+ ],
+ [
+  "Magic",
+  1455,
+  "Technokinesis: Nitro Charge and Energy Conserver as Spells (no Mana Battery needed) aren't built (claim check v32)"
+ ],
+ [
+  "Magic",
+  4486,
+  "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
+ ],
+ [
+  "Magic",
+  4488,
+  "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
+ ],
+ [
+  "Magic",
+  4489,
+  "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
+ ],
+ [
+  "Magic",
+  4490,
+  "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
+ ],
+ [
+  "Magic",
+  4491,
+  "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
+ ],
+ [
+  "Magic",
+  4492,
+  "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
+ ],
+ [
+  "Magic",
+  4493,
+  "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
+ ],
+ [
+  "Magic",
+  4494,
+  "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
+ ],
+ [
+  "Magic",
+  4495,
+  "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
+ ],
+ [
+  "Magic",
+  4496,
+  "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
+ ],
+ [
+  "Magic",
+  4497,
+  "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
+ ],
+ [
+  "Magic",
+  4498,
+  "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
+ ],
+ [
+  "Magic",
+  4499,
+  "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
+ ],
+ [
+  "Magic",
+  4500,
+  "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
+ ],
+ [
+  "Magic",
+  4502,
+  "Baleful Transformation: the Caster adding, changing or removing the target's Body Characteristics isn't built (a note on the effect) (claim check v32)"
+ ],
+ [
+  "Body",
+  1058,
+  "Rapunzel: storing Mana in the Hair (Passive overflow, Active filling, absorbing it for 0 AP, Casting from it; 1 Action with Energy Blast or Dedicated Warrior) isn't built: Hair Mana is a number set by hand (claim check v32)"
+ ],
+ [
+  "Body",
+  1062,
+  "Rapunzel: storing Mana in the Hair (Passive overflow, Active filling, absorbing it for 0 AP, Casting from it; 1 Action with Energy Blast or Dedicated Warrior) isn't built: Hair Mana is a number set by hand (claim check v32)"
+ ],
+ [
+  "Body",
+  1064,
+  "Rapunzel: storing Mana in the Hair (Passive overflow, Active filling, absorbing it for 0 AP, Casting from it; 1 Action with Energy Blast or Dedicated Warrior) isn't built: Hair Mana is a number set by hand (claim check v32)"
+ ],
+ [
+  "Body",
+  1066,
+  "Rapunzel: storing Mana in the Hair (Passive overflow, Active filling, absorbing it for 0 AP, Casting from it; 1 Action with Energy Blast or Dedicated Warrior) isn't built: Hair Mana is a number set by hand (claim check v32)"
+ ],
+ [
+  "Body",
+  1068,
+  "Rapunzel: storing Mana in the Hair (Passive overflow, Active filling, absorbing it for 0 AP, Casting from it; 1 Action with Energy Blast or Dedicated Warrior) isn't built: Hair Mana is a number set by hand (claim check v32)"
+ ],
+ [
+  "Body",
+  1070,
+  "Rapunzel: Bound Hair can't be freed with an Escape Roll isn't enforced (Evasion Disabled is) (claim check v32)"
+ ]
+]

@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.114.0",
+  "version": "0.7.115.0",
   "changelog": [
+    {
+      "v": "0.7.115.0",
+      "date": "2026-11-25",
+      "notes": [
+        "Claim check v32 (owner batch 6: Style Is Substance, Leave Luck To The Heavens, Undead, Otherworldly Entity, Mouthful, Animate Object, Material Means, Stunning Style, Purifying and Corrupting Cum, Dangerous Claws, True Shapeshifter, Technokinesis, Baleful Transformation, Vassago, Rapunzel; 247 claims tested, 171 passed at first, 76 failed: 9 fixed, 67 gaps): Sacratus deals ×4 to an Undead who is also Demonic or a Fallen Magical Girl and Instantly Defeats one who is both; Undead take no 0 HP penalties but the Main Body's; an Otherworldly Entity's Physical Damage is the summoner's HP stat ÷ 10, and it can't take Sensitivity or Style Traits; an Item held in the Mouth blocks Purson's Enochian and Debilitating Roar; Bald is Incompatible with the Secondary Hair Characteristics",
+        "Claim check v32 sample: 2 of 10 failed, both gaps: Cocktail Dress's With Lower Leg version, Devious Trap's Shield dice"
+      ]
+    },
     {
       "v": "0.7.114.0",
       "date": "2026-11-25",

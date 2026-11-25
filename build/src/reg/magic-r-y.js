@@ -394,8 +394,16 @@ REG("Sacratus", {
         const A2 = tabOf(p.fromId);
         const again =
           A2 && boosted(A2, "Sacratus") && A2.traits.some(o => BYKEY[o.key] && BYKEY[o.key].n === "Sacratus");
-        r.d *= again ? 3 : 2;
-        r.txt += "Sacratus ×" + (again ? 3 : 2) + " · ";
+        // Undead: Double Damage; Quadruple combined with Demonic or Fallen Magical Girl; Instant Defeat with both
+        const und = hasName(st, "Undead") ? [hasName(st, "Demonic"), fallenMG(st)].filter(Boolean).length : -1;
+        if (und === 2) {
+          st.hp["Main Body"] = 0;
+          r.txt += "Sacratus: Undead, Demonic and Fallen Magical Girl: Instantly Defeated · ";
+          return r;
+        }
+        const x = und === 1 ? 4 : again ? 3 : 2;
+        r.d *= x;
+        r.txt += "Sacratus ×" + x + " · ";
       }
       return r;
     }

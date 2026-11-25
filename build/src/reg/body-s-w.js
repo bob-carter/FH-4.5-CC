@@ -905,7 +905,7 @@ REG("Undead", {
     if (!L.length) return;
     return L.every(p => sC.hpOf(p.n) <= 0) ? "yes" : "no";
   },
-  rules: { downTraitsOff: 1 },
+  rules: { downTraitsOff: 1, noZeroPen: 1 }, // noZeroPen: no 0 HP penalties but the Main Body's (engine.js)
   // Defeated: every body part but the Main Body is left with 1 HP after the battle
   battleEnd(st) {
     if (!defeatedNow(st)) return;

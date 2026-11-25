@@ -219,8 +219,8 @@ REG("Seal: Purson (Enochian)", {
         note("Enochian: once per turn.");
         return false;
       }
-      if ((st.pen.Oral | 0) > 0 || fxFlag(st, "silenced")) {
-        note("Enochian: not with the Mouth penetrated or Silenced.");
+      if ((st.pen.Oral | 0) > 0 || fxFlag(st, "silenced") || mouthItem(st)) {
+        note("Enochian: not with the Mouth penetrated, an Item held in the Mouth, or Silenced.");
         return false;
       }
       const t = tabOf(o.to) || TABS.find(x => foeOf(x, st) && rangeBetween(st, x) === "Near");

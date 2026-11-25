@@ -1738,7 +1738,7 @@
   [
    "Animate Object",
    "One Tsukumogami Item comes to life with 1 AP and its own dice; it needs a Tsukumogami Item and Anima.",
-   "Several Tsukumogami Items at once with one Dense Single-Target cast; the Animated Object using its Enhanced Item's Traits (Spell Traits on a Gemstone Accessory's Mana)."
+   "Several Tsukumogami Items at once with one Dense Single-Target cast; the Animated Object using its Enhanced Item's Traits (Spell Traits on a Gemstone Accessory's Mana); its immunity to Resistance / Struggle / Sensitivity effects; being Grappled and Equipped by an Opponent (Escape with EPD, jerking them around, removed by an Escape against its ID); its Rolls by Item Classification (it gets every roll)."
   ],
   [
    "White Armoury",
@@ -1828,7 +1828,7 @@
   [
    "Mouthful",
    "Held Items Equipped to the Mouth (a held slot); Oral Penetration and the listed voice actions blocked while one is there; not with a Mask.",
-   "If willing, Wearable Items can be Held."
+   "If willing, Wearable Items can be Held; Ronove: Dictate (no Seal record); a Tongue-held Item not stopping one held in the Mouth."
   ],
   [
    "Breedgasm",
@@ -1909,6 +1909,46 @@
    "Detachable",
    "Detaching / reattaching for 1 AP, Strong Impact (half the part's Max HP; not Ass or Genitalia), the Detached parts' Evasion / Offensive penalties (Lower Body: Evasion Disabled).",
    "A Detached part acting on its own (Actions, Reactionary Rolls), the Lower Body / Hips against the Main Body's HP, Pull Off, Binding a Detached part, Detached parts as separate characters."
+  ],
+  [
+   "Leave Luck To The Heavens",
+   "Who it affects (d8) and the d100 Consequences, applied.",
+   "The first of the two 54s: Temporarily Gain One Trait Of Choice (only losing one is built)."
+  ],
+  [
+   "Undead",
+   "Halved Sensitivity, the immunities, Defeat rules, no 0 HP penalties but the Main Body's, and the Trait interactions (Heal, Revive, Harm, Soothing Aura, Cleanse, Purify, Exonerate, Sacratus ×2 / ×4 / Defeat; Holy's immunity).",
+   "Incendium's increased Damage and Max Mana received; Portal Slice applying the 0 HP Penalty for Appendages."
+  ],
+  [
+   "Stunning Style",
+   "Skimpy, Sexy, Slutty, Conservative, Classy and Practical; the CD-related and stat parts of Plain (SP damage ×2), Cute (+4 Max SP), Fortified (+1 Weight), Super (+4 BPD), Ugly (the wearer's −4).",
+   "Comfy, Form Fitting, Well-Worn, Cool and Passé; Plain's CD restored ×2; Cute's hits before damage; Fortified's Damage Negation; Super's True Damage at half CD; Ugly on Near Characters."
+  ],
+  [
+   "Dangerous Claws",
+   "Clawed Hands and Feet tiers (Short, Long, Pincers) and the Held Item penalties, as conditions; Bleed / Severed on claw attacks.",
+   "Retractable's 0 AP Disable / Enable (Hands and Feet); Gloves and footwear impossible to Equip; the damage when extending Claws with them on; Clawed Feet's need for Battle Dancer."
+  ],
+  [
+   "Technokinesis",
+   "Code Swap at any time (its Spell version).",
+   "Gremlin, Virtual Illness, Nitro Charge and Energy Conserver as Spells (by Spell Tier, no roll, no Mana Battery)."
+  ],
+  [
+   "Baleful Transformation",
+   "The Special Effect roll (d10) and the Mind roll, applied as an effect.",
+   "The Caster adding, changing or removing the target's Body Characteristics (only noted on the effect)."
+  ],
+  [
+   "Rapunzel",
+   "2000 Hair Mana; the Hair Evasion penalties; Bound Hair Disables Evasion; Bald's incompatibilities.",
+   "Storing Mana in the Hair (Passive overflow, Active filling, absorbing, Casting from it; 1 Action with Energy Blast or Dedicated Warrior); Bound Hair can't be freed with an Escape Roll."
+  ],
+  [
+   "Cocktail Dress",
+   "The preset without the Lower Leg (60 CD).",
+   "The [ With Lower Leg ] version (70 CD)."
   ]
  ],
  "boosts": [
