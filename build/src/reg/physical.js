@@ -76,9 +76,22 @@ REG("Ambush", {
     }
   }
 });
+// Survival crafting (Ammo Run, Brown Bagger, Explosive Cook, Prepared Aid): during a Long Rest (after it: cur.repaired._long);
+// Dedicated Warrior (~Survival~): during a Short Rest too, its Hostile Surroundings / Enemy Territory roll a 1 (Ammo Run: the roll
+// must be a 1). cur.repaired.danger: the rest roll (restRoll)
+function restCraft(strict) {
+  const R = ST.cur.repaired;
+  if (inBattle() || !R) return "Only during a Long Rest";
+  if (R._long) return "";
+  if (regRule(ST, "dwUpgrades") && (strict ? R.danger === 1 : !R.danger || R.danger === 1)) return "";
+  return regRule(ST, "dwUpgrades")
+    ? "A Short Rest only with " +
+        (strict ? "a rest roll of 1" : "a rest roll of 1 in Hostile Surroundings / Enemy Territory")
+    : "Only during a Long Rest";
+}
 REG("Ammo Run", {
   ability: {
-    ok: () => (inBattle() ? "Only during a Long Rest" : ""),
+    ok: () => restCraft(true),
     ui: () => pickTab([ST].concat(allies()), "who") + numIn("how many", 10),
     use: i => {
       const t = tabOf(i.t) || ST;
@@ -406,7 +419,7 @@ REG("Breathless Succession", {
 });
 REG("Brown Bagger", {
   ability: {
-    ok: () => (inBattle() ? "Only during a Long Rest" : ""),
+    ok: () => restCraft(),
     ui: () => pickTab([ST].concat(allies()), "who") + numIn("how many", 1),
     use: i => {
       const t = tabOf(i.t) || ST;
@@ -982,7 +995,7 @@ REG("Excitement", {
 const cookBoom = () => E.find(e => e.b === "Item" && e.s === "Explosive");
 REG("Explosive Cook", {
   ability: {
-    ok: () => (inBattle() ? "Only during a Long Rest" : cookBoom() ? "" : "no Explosive item"),
+    ok: () => restCraft() || (cookBoom() ? "" : "no Explosive item"),
     ui: () => {
       const X = cookBoom();
       return (
@@ -1258,7 +1271,7 @@ REG("Gremlin", {
         g = GREMLIN[+i.k];
       if (!t || !g) return false;
       const comp = fxNamed(t, "Virus: Companion");
-      const bonus = comp ? 5 * (comp.age | 0) : 0;
+      const bonus = comp ? (+(comp.flags || {}).companion || 5) * (comp.age | 0) : 0;
       const r = rollTotal(ST, "ATT").total + bonus;
       // Dedicated Warrior (~Tech Savvy~): an Instruction higher than the Roll can be chosen if the Roll is within 10 below it
       const slack = regRule(ST, "dwUpgrades") ? 10 : 0;
@@ -1890,7 +1903,7 @@ REG("Prepared", {
 });
 REG("Prepared Aid", {
   ability: {
-    ok: () => (inBattle() ? "Only during a Long Rest" : ""),
+    ok: () => restCraft(),
     ui: () => pickTab([ST].concat(allies()), "who") + numIn("how many", 5),
     use: i => {
       const t = tabOf(i.t) || ST;
@@ -2599,7 +2612,7 @@ REG("Stealth", {
         ? "Glow: can't hide"
         : fxFlag(ST, "gleamed")
           ? "Gleam: can't hide"
-          : inBattle() && (ST.cur.turn | 0) > 1 && (ST.cur.abilUsed || {})["Stealth"] == null
+          : inBattle() && (ST.cur.turn | 0) > 1 && (ST.cur.abilUsed || {})["Stealth"] == null && !fxFlag(ST, "smoke") // a Smoke Bomb allows it
             ? "Only at the beginning of a Battle (its first turn)"
             : "",
     use: () => {
@@ -3056,7 +3069,9 @@ REG("Virtual Illness", {
         flags: Object.assign(
           { virus: 1 },
           vf,
-          i.k === "Multipartite" ? { multipartite: 1 } : {},
+          // Dedicated Warrior (~Tech Savvy~): Multipartite's True Damage is Increased to 10; Companion: Number of Turns x 10
+          i.k === "Multipartite" ? { multipartite: regRule(ST, "dwUpgrades") ? 10 : 5 } : {},
+          i.k === "Companion" ? { companion: regRule(ST, "dwUpgrades") ? 10 : 5 } : {},
           i.k === "Polymorphic" ? { hidden: 1, findRes: regRule(ST, "dwUpgrades") ? 70 : 50 } : {}
         ),
         age: 0,
@@ -3066,8 +3081,8 @@ REG("Virtual Illness", {
           vhp +
           " (Anti-Virus attacks: no roll; AP, Mana and damage as the infected character's own)" +
           (i.k === "Polymorphic" ? " · hidden until Resistance " + (regRule(ST, "dwUpgrades") ? 70 : 50) + "+" : "") +
-          (i.k === "Multipartite" ? " · 5 True Damage per turn" : "") +
-          (i.k === "Companion" ? " · +5 to Gremlin per turn" : "")
+          (i.k === "Multipartite" ? " · " + (regRule(ST, "dwUpgrades") ? 10 : 5) + " True Damage per turn" : "") +
+          (i.k === "Companion" ? " · +" + (regRule(ST, "dwUpgrades") ? 10 : 5) + " to Gremlin per turn" : "")
       });
       return tabName(t) + " infected (" + tech + ", " + vhp + " HP)";
     }
@@ -3087,9 +3102,14 @@ REG("Waist Grab", {
 });
 REG("Weapon Mastery", {
   order: 5,
-  orders: { landed: 5.06 },
+  orders: { landed: 5.06, missed: 5.06 },
   landed(A, o, T, p) {
     if (!p.freeRoll && hitIsAtt(p)) return freeNext(A, "ATT", "Weapon Mastery");
+  },
+  // Dedicated Warrior (~Technique~): a Second Physical Attack as long as they Roll a 50 or Higher (hit or not)
+  missed(A, o, p) {
+    if (!p.freeRoll && hitIsAtt(p) && (p.total | 0) >= 50 && regRule(A, "dwUpgrades"))
+      return freeNext(A, "ATT", "Weapon Mastery");
   }
 });
 REG("Whirlwind Dance", {

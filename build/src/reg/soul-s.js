@@ -155,6 +155,7 @@ REG("Shinobi No Jutsu", {
             name: "Glitter Bomb",
             src: tabName(ST),
             flags: { glitter: 1 },
+            rmAP: 2, // The glitter can be Removed for 2 AP
             note: "Offensive Rolls in the top 20% fail (sneezing); 2 AP to remove"
           })
         );
@@ -194,7 +195,7 @@ REG("Shinobi No Jutsu", {
         name: "Noise Maker",
         src: p.from,
         turns: 1,
-        flags: { gleamed: 1 },
+        flags: { noise: 1 }, // seesThrough: Near characters only
         note: "Stealth / Invisibility don't hide them from Near characters"
       });
       return "Noise Maker: Stealth / Invisibility negated for 1 turn";
@@ -281,9 +282,11 @@ REG("Shinobi No Jutsu", {
       return "Sonic Grenade: −100 to all rolls for 1 turn";
     }
     if (n === "Firecracker") {
-      ST.cur.ap = Math.max(0, (ST.cur.ap | 0) - 1);
+      // Negated if they have Zero CD; it Cannot Damage Armor Pieces
       const c = computeFor(ST).cov.parts.Chest;
-      if (!c || !c.covered) return "Firecracker: no clothing to burn, −1 AP";
+      if (!c || !c.covered) return "Firecracker: no clothing to burn, negated";
+      if (c.top && c.top.layer === "Armor") return "Firecracker: can't damage Armor Pieces, negated";
+      ST.cur.ap = Math.max(0, (ST.cur.ap | 0) - 1);
       return (
         "Firecracker: " +
         clothAccept(

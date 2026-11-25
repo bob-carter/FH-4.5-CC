@@ -1,0 +1,132 @@
+[
+ [
+  "Soul",
+  2269,
+  "Shinobi No Jutsu: a laid Trap's OD isn't kept (aiming at a laid Trap isn't built); its Evasion Roll is (claim check v28)"
+ ],
+ [
+  "Soul",
+  2277,
+  "Shinobi No Jutsu: a laid Trap's OD isn't kept (aiming at a laid Trap isn't built); its Evasion Roll is (claim check v28)"
+ ],
+ [
+  "Soul",
+  2285,
+  "Shinobi No Jutsu: a laid Trap's OD isn't kept (aiming at a laid Trap isn't built); its Evasion Roll (and 40 with Padded Paws) is (claim check v28)"
+ ],
+ [
+  "Soul",
+  2291,
+  "Shinobi No Jutsu: a laid Trap's OD isn't kept (aiming at a laid Trap isn't built); its Evasion Roll is (claim check v28)"
+ ],
+ [
+  "Soul",
+  2335,
+  "Pulse Grenade: Power Armor isn't shut down (claim check v28)"
+ ],
+ [
+  "Soul",
+  2338,
+  "Pulse Grenade: Tool Conversion: Battery Bitch isn't shut down (claim check v28)"
+ ],
+ [
+  "Soul",
+  2339,
+  "Pulse Grenade: a Cellphone isn't disabled (Items by hand) (claim check v28)"
+ ],
+ [
+  "Soul",
+  2340,
+  "Pulse Grenade: an Audio Recorder isn't disabled (Items by hand) (claim check v28)"
+ ],
+ [
+  "Soul",
+  2341,
+  "Pulse Grenade: High Tech Items aren't disabled (by hand) (claim check v28)"
+ ],
+ [
+  "Soul",
+  2351,
+  "Gooey Bomb: the 100 OD of each Bound Limb's goo isn't kept (an Escape Roll of 80 frees one) (claim check v28)"
+ ],
+ [
+  "Soul",
+  2355,
+  "Gooey Bomb: Glacialis lets a Trapped Character break free at once (built); Attacks Imbued with Glacialis destroying the Bindings they Target aren't (claim check v28)"
+ ],
+ [
+  "Soul",
+  2409,
+  "Shinobi No Jutsu: the Loadout can be changed at any time, not only at a Long Rest (claim check v28)"
+ ],
+ [
+  "Soul",
+  1704,
+  "Dedicated Warrior (~Deception~): Devious Trap's Items aren't modelled (the Trap is placed without them), so two Items per AP isn't built (claim check v28)"
+ ],
+ [
+  "Soul",
+  1786,
+  "Dedicated Warrior (~Style~): Dressed For The Occasion is by hand (a note); the Additional Modification is only named in it (claim check v28)"
+ ],
+ [
+  "Soul",
+  1810,
+  "Dedicated Warrior (~Restrain~): Sticky Goop's HP isn't Doubled (claim check v28)"
+ ],
+ [
+  "Soul",
+  1862,
+  "Dedicated Warrior (~Item Mastery~): Quick Draw: Newly Equipped Items used Twice immediately for 0 AP isn't built (only Blinding Draw has it) (claim check v28)"
+ ],
+ [
+  "Soul",
+  1898,
+  "Dedicated Warrior (~Item Mastery~): Massage Therapist's Three Times in a Row is only named in a log note (by hand) (claim check v28)"
+ ],
+ [
+  "Soul",
+  1922,
+  "Dedicated Warrior (~Tech Savvy~): Code Swap's Two Traits is only named in its message (the swap is by hand) (claim check v28)"
+ ],
+ [
+  "Soul",
+  1936,
+  "Dedicated Warrior (~Survival~): remotely Detonating their Explosives for 1 AP isn't built (claim check v28)"
+ ],
+ [
+  "Soul",
+  1946,
+  "Dedicated Warrior (~Survival~): Proper Cleaning fully recovering Item Gemstone Mana isn't built (claim check v28)"
+ ],
+ [
+  "Curses",
+  1018,
+  "Curse Manifestation: the Curse Roll is offered on any Top-20% Attack / Lewd / Violate; whether the targeted Body Part is Exposed is left to the player (claim check v28)"
+ ],
+ [
+  "Curses",
+  1025,
+  "Curse Manifestation: several Curses activated at once are each resisted on their own; one collective Resistance Roll isn't offered (claim check v28)"
+ ],
+ [
+  "Curses",
+  1063,
+  "Curse Placement: what Opponents know of a Character's Curses (Exposed place, a triggered one, Curse Sight; hidden by Clothing) isn't modelled: every sheet shows them (claim check v28)"
+ ],
+ [
+  "Curses",
+  1069,
+  "Curse Removal & Purification: reverting a corrupted Chaste Blessing (the Removal roll plus EP equal to the Curse Strength) isn't built (claim check v28)"
+ ],
+ [
+  "Soul",
+  2164,
+  "Apothecary: the Vials, Combined Effects, Lingering turns and Lasting rests Upgrades are built (numbers set by hand); the Effects a Heroine has chosen (two at the start, +1 per Upgrade, fixed once chosen) aren't tracked: any Effect can be poured (claim check v28 sample)"
+ ],
+ [
+  "Magic",
+  1637,
+  "Exchange: Unresolved Physical Actions that need the Target Near don't continue to a Near character after the swap; they stay with their original target (claim check v28 sample)"
+ ]
+]

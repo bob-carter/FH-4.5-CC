@@ -1484,7 +1484,8 @@ function compute(st) {
     if (regRule(st, "multiArmed")) ap -= armsBound;
     R.AP = Math.max(0, ap);
     let bpdBase = st.base.BPD || 2;
-    if (F.bpdBase) bpdBase = regRule(st, "keepBaseBPD") ? 2 : F.bpdBase;
+    // Professional Warrior: the Default of 2 becomes 10 (Dedicated Warrior: 20); with Stout Strength it is +10 (+20) instead
+    if (F.bpdBase) bpdBase = regRule(st, "keepBaseBPD") ? bpdBase + F.bpdBase : F.bpdBase;
     if (F.bpdFromHP) bpdBase = fl(totalHPmax / 10) + (F.bpdBase ? F.bpdBase : 0);
     R.BPDbase = bpdBase;
     R.BPD = F.pdFixed ? 2 : F.weakness || F.apparition ? 0 : sv("BPD", bpdBase);

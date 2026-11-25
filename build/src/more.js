@@ -746,8 +746,9 @@ function techTurnStart(st, notes) {
         const c = computeFor(st);
         const tp = regFirst("techPart", st),
           P = tp ? [tp] : virusParts(st, c);
-        P.forEach(part => (st.hp[part] = Math.max(0, c.hpOf(part) - 5)));
-        notes.push("Multipartite: 5 True Damage to " + P.join(", "));
+        const d = e.flags.multipartite === 10 ? 10 : 5; // Dedicated Warrior: 10
+        P.forEach(part => (st.hp[part] = Math.max(0, c.hpOf(part) - d)));
+        notes.push("Multipartite: " + d + " True Damage to " + P.join(", "));
       }
     });
   const d = fxNamed(st, "Hacked: Drained Batteries");

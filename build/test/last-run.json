@@ -1,1 +1,1 @@
-{"total":2441,"match":2439,"bad":[{"id":"Physical:Scavenger|H","step":"entry action","i":14,"what":["state","log"],"err":"","was":""},{"id":"Physical:Scavenger|E","step":"entry action","i":14,"what":["state","log"],"err":"","was":""}],"fresh":[],"gone":[]}
+{"total":2441,"match":2441,"bad":[],"fresh":[],"gone":[]}

@@ -14226,6 +14226,10 @@
   {
    "b": "Soul",
    "q": "Negate Damage Dice Size is Doubled."
+  },
+  {
+   "b": "Soul",
+   "q": "Assassin | Triple Damage."
   }
  ],
  "dw.tech": [
@@ -14288,6 +14292,18 @@
   {
    "b": "Soul",
    "q": "Distant Characters and Positions are Targetable."
+  },
+  {
+   "b": "Soul",
+   "q": "Blinding Draw | Newly Equipped Items can be used Twice immediately afterwards for 0 AP."
+  },
+  {
+   "b": "Soul",
+   "q": "Swift Withdraw | Unequipping will grant One Extra AP to use on their Current Turn. Only Once per Turn."
+  },
+  {
+   "b": "Soul",
+   "q": "Disposable Weapon | Extra Physical Damage is Quadrupled."
   }
  ],
  "dw.decep": [
@@ -14332,6 +14348,10 @@
   {
    "b": "Soul",
    "q": "Two Additional Escape Rolls."
+  },
+  {
+   "b": "Soul",
+   "q": "Shake It Off | Cost 1 Action."
   }
  ],
  "dw.style2": [
@@ -14424,6 +14444,10 @@
   {
    "b": "Soul",
    "q": "A Compromised Portion will require the Opponent to spend 2 AP to fix."
+  },
+  {
+   "b": "Soul",
+   "q": "Pheromone Attraction | Effects Both Near and Far Opponents."
   }
  ],
  "dw.tech3": [
@@ -14438,6 +14462,10 @@
   {
    "b": "Soul",
    "q": "Ignore Consequences without the need to make a Struggle Roll."
+  },
+  {
+   "b": "Soul",
+   "q": "Virtual Illness | Virus HP is Doubled."
   }
  ],
  "dw.move2": [
@@ -15758,6 +15786,10 @@
   {
    "b": "Physical",
    "q": "All Held Items that use the Same Roll Type can be used All at Once for the Same Amount of AP it would Cost to Use One."
+  },
+  {
+   "b": "Soul",
+   "q": "Breathless Succession | +5 Offensive Roll when using Breathless Succession."
   }
  ],
  "cc2.ids": [
@@ -15860,6 +15892,10 @@
   {
    "b": "Soul",
    "q": "Professional Dom | All Pacification Equipment initiated by Violate Rolls will advance Three Stages with a Successful Roll."
+  },
+  {
+   "b": "Soul",
+   "q": "Natural Lube | Can give Any Pacification Equipment initiated by Violate Rolls a +20 to the Roll."
   }
  ],
  "cc2.reverence": [
@@ -25202,6 +25238,764 @@
   {
    "b": "Body",
    "q": "- Doppelganger … - Blindfold"
+  }
+ ],
+ "v28.shinTrap": [
+  {
+   "b": "Soul",
+   "q": "These are designed to inconvenience and create openings to be exploited. They are used by Dropping the Item. Once Dropped, they are given their own Position to keep track of and can be Triggered in Two Ways."
+  },
+  {
+   "b": "Soul",
+   "q": "- A Character approaches the Trap and becomes Near."
+  },
+  {
+   "b": "Soul",
+   "q": "- A Near Character moves away from its Position."
+  },
+  {
+   "b": "Soul",
+   "q": "All Traps are disposable and cannot be picked back up to be used again once Dropped."
+  }
+ ],
+ "v28.shinTrapRolls": [
+  {
+   "b": "Soul",
+   "q": "These are designed to inconvenience and create openings to be exploited. They are used by Dropping the Item. Once Dropped, they are given their own Position to keep track of and can be Triggered in Two Ways."
+  }
+ ],
+ "v28.shinCaltrops": [
+  {
+   "b": "Soul",
+   "q": "Cannot inflict Bleed if the Opponent is Immune."
+  },
+  {
+   "b": "Soul",
+   "q": "A mess of metallic balls designed with perfect roundness and size to make people slip on them. Can inflict a Guaranteed Knock Down. They can be difficult to use and catch people off guard with so make sure to time their deployment for the right opportunity."
+  },
+  {
+   "b": "Soul",
+   "q": "Cannot inflict Knock Down if the Opponent is Immune."
+  }
+ ],
+ "v28.shinNoise": [
+  {
+   "b": "Soul",
+   "q": "These Items come in a variety of different forms, ranging from loose gravel to bubblewrap. Their purpose is simple; make noise. This will Temporarily Negate the protection of Stealth and Invisibility against Near Characters for 1 Turn."
+  }
+ ],
+ "v28.shinPowder": [
+  {
+   "b": "Soul",
+   "q": "Highly volatile powder that ignites when impacted. Does Physical Damage Equivalent to Halve (Rounded Down) of the Total Max HP of Each Leg."
+  }
+ ],
+ "v28.shinDisruption": [
+  {
+   "b": "Soul",
+   "q": "These are designed to create confusion and incapacitate. Using them requires an Attack Roll and the Default Range is Near. Be careful when deploying these Items. All are considered AOEs and Target All Characters in a Group, including the one who deployed the Item."
+  },
+  {
+   "b": "Soul",
+   "q": "All Disruption Items are disposable and are Destroyed upon use."
+  }
+ ],
+ "v28.shinFlash": [
+  {
+   "b": "Soul",
+   "q": "Can temporarily dazzle Characters with a bright flash of light and deafening noise. This will force them to Roll Two 5 Sided Dice to Determine which Offensive and Reactionary Rolls they will use. If an Offensive Roll cannot be used in the current situation, the Character will waste their AP. Likewise, if a Reactionary Roll is not possible, they will Automatically Fail against the opposing Offensive Roll."
+  },
+  {
+   "b": "Soul",
+   "q": "- Attack … - Grapple"
+  },
+  {
+   "b": "Soul",
+   "q": "- Lewd … - Grapple"
+  },
+  {
+   "b": "Soul",
+   "q": "- Curse … - Grapple"
+  },
+  {
+   "b": "Soul",
+   "q": "- Grapple"
+  },
+  {
+   "b": "Soul",
+   "q": "- Violate"
+  },
+  {
+   "b": "Soul",
+   "q": "- Evasion … - Barrier"
+  },
+  {
+   "b": "Soul",
+   "q": "- Barrier"
+  },
+  {
+   "b": "Soul",
+   "q": "- Escape"
+  },
+  {
+   "b": "Soul",
+   "q": "- Struggle"
+  },
+  {
+   "b": "Soul",
+   "q": "- Resistance"
+  },
+  {
+   "b": "Soul",
+   "q": "Lasts 1 Turn."
+  }
+ ],
+ "v28.shinPulse": [
+  {
+   "b": "Soul",
+   "q": "Held | OD: 1/1 … - R.A.P.E"
+  },
+  {
+   "b": "Soul",
+   "q": "Releases a sudden burst of electromagnetic waves that can force All Tech to cease functioning, Disabling their functions and requiring them to be Restarted. This affects the following."
+  },
+  {
+   "b": "Soul",
+   "q": "- Cybernetic Body Part"
+  },
+  {
+   "b": "Soul",
+   "q": "- Metallic Frame"
+  },
+  {
+   "b": "Soul",
+   "q": "- R.A.P.E"
+  },
+  {
+   "b": "Soul",
+   "q": "- R.A.P.E … - Transformative Mech Suit"
+  },
+  {
+   "b": "Soul",
+   "q": "- Tool Conversion: War Trophy (Robotification Only)"
+  },
+  {
+   "b": "Soul",
+   "q": "Metallic Frame, R.A.P.E, Transformative Mech Suit, or Tool Characters will be prevented from making Any Actions except for Restarting."
+  },
+  {
+   "b": "Soul",
+   "q": "Cybernetic Mod Effects will be Disabled."
+  }
+ ],
+ "v28.shinGooey": [
+  {
+   "b": "Soul",
+   "q": "A massive, sticky explosion that covers those caught in it with a strange substance that Binds All Limbs. This stuff is incredibly hard to get off, requiring an Escape Roll of 80 or Greater to free One Limb."
+  }
+ ],
+ "v28.shinSonic": [
+  {
+   "b": "Soul",
+   "q": "Emits a high pitched sound not audible to normal humans, but very disruptive to those with Animal Ears. Inflicts -100 to All Rolls for 1 Turn."
+  }
+ ],
+ "v28.shinSmoke": [
+  {
+   "b": "Soul",
+   "q": "Held | OD: 1/1 … The Smoke Bomb is Destroyed upon use."
+  },
+  {
+   "b": "Soul",
+   "q": "A compact ball that explodes into a massive black cloud upon impact. All Characters will be forced to Roll with a 10 Sided Dice for Evasion and Offensive Rolls against them and Any Characters Near them. Lasts 1 Turn. Allows Stealth to be Activated if the Character has the Trait."
+  },
+  {
+   "b": "Soul",
+   "q": "The Smoke Bomb is Destroyed upon use."
+  }
+ ],
+ "v28.shinFake": [
+  {
+   "b": "Soul",
+   "q": "Held | OD: 10/10 … A small plushy that looks like a threatening animal or monster at a glance. AP is Halved (Rounded Down) for All Near Opponents for 1 Turn. Once used, it cannot be used again for the Remainder of the Battle. Nobody is going to be falling for it again."
+  },
+  {
+   "b": "Soul",
+   "q": "A small plushy that looks like a threatening animal or monster at a glance. AP is Halved (Rounded Down) for All Near Opponents for 1 Turn. Once used, it cannot be used again for the Remainder of the Battle. Nobody is going to be falling for it again."
+  }
+ ],
+ "v28.shinFirecracker": [
+  {
+   "b": "Soul",
+   "q": "Held | OD: 1/1 … Negated if Character has Zero CD. Cannot Damage Armor Pieces. Can still be used to freely Change Position while Threatened or Surrounded even if there is no Clothing to burn."
+  },
+  {
+   "b": "Soul",
+   "q": "Loud and dangerous looking. It’s really good at catching Clothes on fire with its sparks. Does 20 CD Damage to the Chosen Character and -1 AP as they take the time to put it out."
+  },
+  {
+   "b": "Soul",
+   "q": "Negated if Character has Zero CD. Cannot Damage Armor Pieces. Can still be used to freely Change Position while Threatened or Surrounded even if there is no Clothing to burn."
+  },
+  {
+   "b": "Soul",
+   "q": "The Firecracker is Destroyed upon use."
+  }
+ ],
+ "v28.shinGlitter": [
+  {
+   "b": "Soul",
+   "q": "Creates a rainbow colored mess that covers All Near Opponents. All that glitter and powder can cause sneezing, making any Offensive Rolls they make Fail if they Roll within the Top Twenty Percent of their Dice. The glitter can be Removed for 2 AP."
+  },
+  {
+   "b": "Soul",
+   "q": "The Glitter Bomb is Destroyed upon use."
+  },
+  {
+   "b": "Soul",
+   "q": "Unfortunately, their focus on indirect means of combating Opponents has made their direct combat skills suffer, giving them -20 in Attack and Grapple."
+  }
+ ],
+ "v28.shinLoadout": [
+  {
+   "b": "Soul",
+   "q": "Characters are free to choose Any Specialized Equipment they want, but only a Limited Number can be used in Battle. Characters can choose their Loadout, picking what Specialized Equipment they want to bring in Battle."
+  },
+  {
+   "b": "Soul",
+   "q": "The Same Specialized Equipment can be used repeatedly as long as they have Uses left. The Default Number of Uses is Three. To replenish Uses, Player Characters must either take a Successful Short Rest or Long Rest."
+  },
+  {
+   "b": "Soul",
+   "q": "For Enemies, their Category is what Determines their Max Amount for both their Loadout and Uses."
+  },
+  {
+   "b": "Soul",
+   "q": "For Enemies, their Category is what Determines their Max Amount for both their Loadout and Uses. … Lowly | 3"
+  },
+  {
+   "b": "Soul",
+   "q": "For Enemies, their Category is what Determines their Max Amount for both their Loadout and Uses. … Monstrous | 4"
+  },
+  {
+   "b": "Soul",
+   "q": "For Enemies, their Category is what Determines their Max Amount for both their Loadout and Uses. … Devil | 5"
+  },
+  {
+   "b": "Soul",
+   "q": "For Enemies, their Category is what Determines their Max Amount for both their Loadout and Uses. … Fiend | 6"
+  },
+  {
+   "b": "Soul",
+   "q": "For Enemies, their Category is what Determines their Max Amount for both their Loadout and Uses. … Lord | 7"
+  }
+ ],
+ "v28.dwGroups": [
+  {
+   "b": "Soul",
+   "q": "Below lists the Additions made for Each Trait:"
+  },
+  {
+   "b": "Soul",
+   "q": "Below lists the Additions made for Each Trait: … - Damage"
+  },
+  {
+   "b": "Soul",
+   "q": "- Brutality"
+  },
+  {
+   "b": "Soul",
+   "q": "- Technique"
+  },
+  {
+   "b": "Soul",
+   "q": "- Movement"
+  },
+  {
+   "b": "Soul",
+   "q": "- Deception"
+  },
+  {
+   "b": "Soul",
+   "q": "- Deception … - Defense"
+  },
+  {
+   "b": "Soul",
+   "q": "- Defense … - Style"
+  },
+  {
+   "b": "Soul",
+   "q": "- Restrain"
+  },
+  {
+   "b": "Soul",
+   "q": "- Sensitivity"
+  },
+  {
+   "b": "Soul",
+   "q": "- Perversion"
+  },
+  {
+   "b": "Soul",
+   "q": "- Item Mastery"
+  },
+  {
+   "b": "Soul",
+   "q": "- Tech Savvy"
+  },
+  {
+   "b": "Soul",
+   "q": "- Survival"
+  },
+  {
+   "b": "Soul",
+   "q": "- Roll Bonuses"
+  }
+ ],
+ "v28.dwDamage": [
+  {
+   "b": "Soul",
+   "q": "Professional Warrior | Default Base Physical Damage is increased to 20. Characters with Stout Strength gain +20 Base Physical Damage"
+  },
+  {
+   "b": "Soul",
+   "q": "Up Close & Personal | Quadruple Physical Damage while Bound, Binding Opponents, or being Penetrated."
+  },
+  {
+   "b": "Soul",
+   "q": "Flex | Temporarily Quadruple the Damage."
+  }
+ ],
+ "v28.dwBrutal": [
+  {
+   "b": "Soul",
+   "q": "Confused | Chance to Activate Concussed upped to Top Forty Percent of Dice."
+  },
+  {
+   "b": "Soul",
+   "q": "Cracked | Chance to Activate Broken upped to Top Forty Percent of Dice."
+  },
+  {
+   "b": "Soul",
+   "q": "Cleave | Chance to Activate Severed upped to Top Forty Percent of Dice."
+  },
+  {
+   "b": "Soul",
+   "q": "Bulldozed | Chance to Activate Knock Down upped to Top Forty Percent of Dice."
+  }
+ ],
+ "v28.dwCost": [
+  {
+   "b": "Soul",
+   "q": "Prepared | Increased to +2 AP."
+  },
+  {
+   "b": "Soul",
+   "q": "Vacuum Jump! | 0 AP Cost."
+  },
+  {
+   "b": "Soul",
+   "q": "Carry! | 0 AP Cost."
+  },
+  {
+   "b": "Soul",
+   "q": "Energy Conserver | Toggling On or Off Cost 0 AP."
+  }
+ ],
+ "v28.dwStyle": [
+  {
+   "b": "Soul",
+   "q": "Quick Change | Unequipping Clothing Cost 0 AP."
+  }
+ ],
+ "v28.dwTech": [
+  {
+   "b": "Soul",
+   "q": "Multipartite | True Damage is Increased to 10."
+  }
+ ],
+ "v28.dwWeapon": [
+  {
+   "b": "Soul",
+   "q": "Weapon Mastery | Will gain a Second Physical Attack as long as they Roll a 50 or Higher."
+  }
+ ],
+ "v28.dwSurvival": [
+  {
+   "b": "Soul",
+   "q": "Power Rest | Resting will always Restore SP to Full."
+  },
+  {
+   "b": "Soul",
+   "q": "Brown Bagger | Can create Consumables during a Short Rest. For Hostile Surroundings or Enemy Territory, Roll must be a 1."
+  },
+  {
+   "b": "Soul",
+   "q": "Explosive Cook | Can create Explosives during a Short Rest. For Hostile Surroundings or Enemy Territory, Roll must be a 1."
+  },
+  {
+   "b": "Soul",
+   "q": "Prepared Aid | Can create Medical Supplies during a Short Rest. For Hostile Surroundings or Enemy Territory, Roll must be a 1."
+  },
+  {
+   "b": "Soul",
+   "q": "Ammo Run | Can create Ammo during a Short Rest. Roll must be a 1."
+  }
+ ],
+ "v28.dwDeflect": [
+  {
+   "b": "Soul",
+   "q": "Deflect | Redirected Attacks are Unavoidable."
+  }
+ ],
+ "v28.dwPose": [
+  {
+   "b": "Soul",
+   "q": "Centerpiece | SP Gain increased to +6."
+  },
+  {
+   "b": "Soul",
+   "q": "Outshine | SP Loss increased to -6."
+  }
+ ],
+ "v28.dwWeight": [
+  {
+   "b": "Soul",
+   "q": "Hoarder | Weight Capacity for Items is Tripled."
+  },
+  {
+   "b": "Soul",
+   "q": "Lighten Load | Every 1 Unused Point of WC = +1 Attack"
+  },
+  {
+   "b": "Soul",
+   "q": "Burdened Blow | Every 1 Point Over WC = +4 Extra Physical Damage"
+  }
+ ],
+ "v28.dwPragmatist": [
+  {
+   "b": "Soul",
+   "q": "Combat Pragmatist | Extra Physical Damage from Shields, Pacification Equipment, and Unique Items are Doubled."
+  }
+ ],
+ "v28.dwBreath": [
+  {
+   "b": "Soul",
+   "q": "Breath Play | -10 Rolls instead of -5 per Turn Breath Play is Active."
+  }
+ ],
+ "v28.dwLegs": [
+  {
+   "b": "Soul",
+   "q": "Right To Bear Legs | Penalty for Rolling within the Bottom Twenty Percent with Legs is Disabled for Any Leg Equipped with a Weapon."
+  }
+ ],
+ "v28.dwVirus": [
+  {
+   "b": "Soul",
+   "q": "Polymorphic | Infected Character must make a Resistance Roll of 70 or Higher."
+  },
+  {
+   "b": "Soul",
+   "q": "Companion | Number of Turns x 10 = Bonus for Gremlin."
+  }
+ ],
+ "v28.curseList": [
+  {
+   "b": "Curses",
+   "q": "- Chaste Blessings"
+  },
+  {
+   "b": "Curses",
+   "q": "- Curse List"
+  },
+  {
+   "b": "Curses",
+   "q": "- Curse Traits (General)"
+  },
+  {
+   "b": "Curses",
+   "q": "- Curse Traits (Tainted)"
+  },
+  {
+   "b": "Curses",
+   "q": "- Animalistic"
+  },
+  {
+   "b": "Curses",
+   "q": "- Attraction"
+  },
+  {
+   "b": "Curses",
+   "q": "- Breedgasm"
+  },
+  {
+   "b": "Curses",
+   "q": "- Command"
+  },
+  {
+   "b": "Curses",
+   "q": "- Cumdiction"
+  },
+  {
+   "b": "Curses",
+   "q": "- Deep Focus"
+  },
+  {
+   "b": "Curses",
+   "q": "- Forlorn"
+  },
+  {
+   "b": "Curses",
+   "q": "- Gaze"
+  },
+  {
+   "b": "Curses",
+   "q": "- Glow"
+  },
+  {
+   "b": "Curses",
+   "q": "- Inferiority"
+  },
+  {
+   "b": "Curses",
+   "q": "- Lactation"
+  },
+  {
+   "b": "Curses",
+   "q": "- Lesser"
+  },
+  {
+   "b": "Curses",
+   "q": "- Liberated"
+  },
+  {
+   "b": "Curses",
+   "q": "- Libido"
+  },
+  {
+   "b": "Curses",
+   "q": "- Messaging"
+  },
+  {
+   "b": "Curses",
+   "q": "- Mindmelt"
+  },
+  {
+   "b": "Curses",
+   "q": "- Pheromone"
+  },
+  {
+   "b": "Curses",
+   "q": "- Receptacle"
+  },
+  {
+   "b": "Curses",
+   "q": "- Reprogram"
+  },
+  {
+   "b": "Curses",
+   "q": "- Sensitivity"
+  },
+  {
+   "b": "Curses",
+   "q": "- Siphoning"
+  },
+  {
+   "b": "Curses",
+   "q": "- Slave"
+  },
+  {
+   "b": "Curses",
+   "q": "- Chained"
+  },
+  {
+   "b": "Curses",
+   "q": "- Statistics"
+  },
+  {
+   "b": "Curses",
+   "q": "- Suffer"
+  },
+  {
+   "b": "Curses",
+   "q": "- Sway"
+  },
+  {
+   "b": "Curses",
+   "q": "- Task"
+  },
+  {
+   "b": "Curses",
+   "q": "- Triggered"
+  },
+  {
+   "b": "Curses",
+   "q": "- Vibrancy"
+  },
+  {
+   "b": "Curses",
+   "q": "- Violove"
+  },
+  {
+   "b": "Curses",
+   "q": "- Wombgasm"
+  }
+ ],
+ "v28.curseManifest": [
+  {
+   "b": "Curses",
+   "q": "Characters can utilize Lewd Curses to wear Opponents down. In order for a Character to place a Lewd Curse onto an Opponent, the following conditions must be met."
+  },
+  {
+   "b": "Curses",
+   "q": "- Roll within the Top Twenty Percent of their Dice on either an Attack, Lewd, or Violate Roll."
+  }
+ ],
+ "v28.curseResist": [
+  {
+   "b": "Curses",
+   "q": "Curses can be prevented from taking Effect with a Resistance Roll. For Every Turn the Curse Activation Condition applies or a Forced Activation Effect has been Triggered, the Character will need to make a Resistance Roll Equal or Higher than the Original Strength of The Curse to resist its Effects."
+  },
+  {
+   "b": "Curses",
+   "q": "Lewd Curses manifest as sinister Tattoos on the Body. Their placement is Determined by the Character inflicting the Curse and Resistance Rolls against them will receive a Modifier based on where the Curse is placed. Curses can be Hidden by Clothing as long as the Body Part is Covered."
+  },
+  {
+   "b": "Curses",
+   "q": "Head | +20"
+  },
+  {
+   "b": "Curses",
+   "q": "Shoulders | +5"
+  },
+  {
+   "b": "Curses",
+   "q": "Upper Arm | +10"
+  },
+  {
+   "b": "Curses",
+   "q": "Lower Arm | +10"
+  },
+  {
+   "b": "Curses",
+   "q": "Chest | -5"
+  },
+  {
+   "b": "Curses",
+   "q": "Breast | -10"
+  },
+  {
+   "b": "Curses",
+   "q": "Stomach | -5"
+  },
+  {
+   "b": "Curses",
+   "q": "Pussy | -20"
+  },
+  {
+   "b": "Curses",
+   "q": "Cock | -20"
+  },
+  {
+   "b": "Curses",
+   "q": "Balls | -20"
+  },
+  {
+   "b": "Curses",
+   "q": "Ass | -10"
+  },
+  {
+   "b": "Curses",
+   "q": "Hips | -5"
+  },
+  {
+   "b": "Curses",
+   "q": "Upper Leg | -5"
+  },
+  {
+   "b": "Curses",
+   "q": "Lower Leg | +5"
+  }
+ ],
+ "v28.curseBlessing": [
+  {
+   "b": "Curses",
+   "q": "A Lewd Curse cannot be placed if the Character has its Blessing Counterpart. The Blessing has to be Corrupted into the Lewd Curse."
+  }
+ ],
+ "v28.curseChosen": [
+  {
+   "b": "Curses",
+   "q": "Curses will be chosen by the Character from the below list and modified to fit their needs. These Curses will be compiled into a personal list for each Character and Numbered. When applying a Potential Curse to a Character, they will be chosen at random from the Character’s personal list with a Dice Roll. The Dice Size will be Equivalent to the Number of Curses on their list and the Curse chosen will be Determined by the Number Rolled that corresponds with whatever Curse has that number on their list. It is possible for a Character to Roll for a Curse that they already have. If the Number Rolled for the Curse is Higher than its previous iteration, the bigger number replaces it. Otherwise, a Different Curse will be Rolled for."
+  }
+ ],
+ "v28.demonic": [
+  {
+   "b": "Soul",
+   "q": "Because of their Damned existence, they cannot use the following Traits."
+  },
+  {
+   "b": "Soul",
+   "q": "Because of their Damned existence, they cannot use the following Traits. … - Sacratus"
+  },
+  {
+   "b": "Soul",
+   "q": "- All Sanitization Traits"
+  },
+  {
+   "b": "Soul",
+   "q": "- All Blessing Traits"
+  },
+  {
+   "b": "Soul",
+   "q": "Additionally, All Sacratus Damage against them will be Doubled while Curse Rolls will be Halved (Rounded Down)."
+  },
+  {
+   "b": "Soul",
+   "q": "Incompatible with Holy."
+  }
+ ],
+ "s28.rapeHumanoid": [
+  {
+   "b": "Body",
+   "q": "Incompatible with the following: … - All Humanoid Body Characteristics"
+  },
+  {
+   "b": "Body",
+   "q": "- All Humanoid Body Characteristics"
+  }
+ ],
+ "s28.boneBrittle": [
+  {
+   "b": "Soul",
+   "q": "Bone Brittle Weakens the support system of the body. Apply a Guaranteed Broken or Concussed to Body Part of choice regardless of which Body Part was hit. Cannot be applied if Target is Immune to Broken or Concussed. Player Characters Only Max Default Number of Uses: 3"
+  }
+ ],
+ "s28.dancerLegs": [
+  {
+   "b": "Base",
+   "q": "Both Legs | Battle Dancer Disabled."
+  }
+ ],
+ "s28.tshirt": [
+  {
+   "b": "Items",
+   "q": "[ Without Lower Arm] | Total Max CD: 48/48 … - Shoulders | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "[ Without Lower Arm] | Total Max CD: 48/48 … - Shoulders | CD: 8/8"
+  }
+ ],
+ "s28.fallen": [
+  {
+   "b": "Magic",
+   "q": "- Long-Term | Effect ends upon their Defeat."
+  },
+  {
+   "b": "Magic",
+   "q": "- Long-Term | Effect ends upon their Defeat. … - Permanent | Effect lasts for the Remainder of the Game."
   }
  ]
 }

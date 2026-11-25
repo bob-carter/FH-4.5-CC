@@ -1748,7 +1748,7 @@
   [
    "Dedicated Warrior",
    "The Mana exchange (MM / MR for Physical Traits, Roll Bonuses, BPD, SP, HP), the no-Mana rule and the Trait upgrades.",
-   "MM and MR staying static through Amorphous Blob, the Shapeshifters, Cybernetics, Henshin, Magical Girl Transformation and Vibrancy."
+   "MM and MR staying static through Amorphous Blob, the Shapeshifters, Cybernetics, Henshin, Magical Girl Transformation and Vibrancy. Upgrades not built: Devious Trap (two Items per AP), Dressed For The Occasion and Massage Therapist (only named), Sticky Goop (Double HP), Quick Draw (used Twice for 0 AP), Code Swap (Two Traits, only named), Demolition Delight (remote Detonation), Proper Cleaning (Gemstone Mana)."
   ],
   [
    "General Item Mechanics (Swap)",
@@ -1839,6 +1839,11 @@
    "Apparition",
    "No Body (Body Characteristics, Physical Traits, Mana, BPD and WC off); purely Physical actions pass through them both ways until they are Made Physical (a toggle that ends with the Battle); its immunities; Imbuement for 1 AP.",
    "Shared HP, HP not Restored (reset at the End of Battle), Items limited to Soul Fragments / Apparition Tsukumogami, Anima-only Spells; Made Physical set automatically by Milk / Semen, Anima or light; Incorporeal making them Physical for its duration."
+  ],
+  [
+   "Shinobi No Jutsu",
+   "Loadout and Uses (Enemies by Category, +1 every two Levels), Traps (laid on their Position, sprung Near / leaving, the Evasion Rolls), Caltrops, Ball Bearings, Noise Maker (Near characters), Explosive Powder, Disruption (an Attack Roll at a Group), Flashbang, Pulse Grenade (Tech bodies, Cybernetics), Gooey Bomb, Sonic Grenade, Smoke Bomb, Fake Threat, Firecracker, Glitter Bomb (2 AP to remove), −20 Attack and Grapple.",
+   "A laid Trap's OD (aiming at it); the Pulse Grenade on Power Armor, Battery Bitch and Items; the Gooey Bomb's 100 OD per Limb and Glacialis-imbued Attacks breaking it; the Loadout changed only at a Long Rest."
   ]
  ],
  "boosts": [

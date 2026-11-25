@@ -371,6 +371,7 @@ const seesThrough = (t, v) =>
     litAll() ||
     fxFlag(t, "gleamed") ||
     fxFlag(t, "glow") ||
+    (fxFlag(t, "noise") && v && rangeBetween(t, v) === "Near") || // Noise Maker: against Near Characters
     (regRule(v, "seesHidden") && (!regRule(t, "scentless") || regBoost(v, "noseAll"))) ||
     (regRule(v, "seesCursed") && t.bc.some(o => BYKEY[o.key] && BYKEY[o.key].b === "Curse" && !o.dis))
   );

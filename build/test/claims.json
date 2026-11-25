@@ -29893,8 +29893,8 @@
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
   "Soul|~Deception~|Devious Trap | Two Items can be used per AP.": {
-   "s": "built",
-   "where": "entry Dedicated Warrior (its data / registry record)"
+   "s": "gap",
+   "why": "Dedicated Warrior (~Deception~): Devious Trap's Items aren't modelled (the Trap is placed without them), so two Items per AP isn't built (claim check v28)"
   },
   "Soul|~Deception~|Stealth | Can Reactivate Stealth for 1 AP as long as they are not Near any Opponents.": {
    "s": "built",
@@ -30041,8 +30041,8 @@
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
   "Soul|~Style~|Dressed For The Occasion | New Clothing can be given One Additional Modification.": {
-   "s": "built",
-   "where": "entry Dedicated Warrior (its data / registry record)"
+   "s": "gap",
+   "why": "Dedicated Warrior (~Style~): Dressed For The Occasion is by hand (a note); the Additional Modification is only named in it (claim check v28)"
   },
   "Soul|~Style~|Cast By Style | SP Cost is Halved (Rounded Downed).": {
    "s": "built",
@@ -30081,8 +30081,8 @@
    "where": "fixed in v0.6.4.9 (Phase 1 sample failure); rules check p1.squeezingHug"
   },
   "Soul|~Restrain~|Sticky Goop | Double HP.": {
-   "s": "built",
-   "where": "entry Dedicated Warrior (its data / registry record)"
+   "s": "gap",
+   "why": "Dedicated Warrior (~Restrain~): Sticky Goop's HP isn't Doubled (claim check v28)"
   },
   "Soul|~Sensitivity~|Hold Back The Moan | Penalty lowered to -5.": {
    "s": "built",
@@ -30161,8 +30161,8 @@
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
   "Soul|~Item Mastery~|Quick Draw | Newly Equipped Items can be used Twice immediately afterwards for 0 AP.": {
-   "s": "built",
-   "where": "entry Dedicated Warrior (its data / registry record)"
+   "s": "gap",
+   "why": "Dedicated Warrior (~Item Mastery~): Quick Draw: Newly Equipped Items used Twice immediately for 0 AP isn't built (only Blinding Draw has it) (claim check v28)"
   },
   "Soul|~Item Mastery~|Quick Retrieval | Equipping a Dropped Item will grant One Extra AP to use on their Current Turn. Onl": {
    "s": "built",
@@ -30225,8 +30225,8 @@
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
   "Soul|Tinker|Massage Therapist | All Pacification Equipment initiated by Lewd Rolls can be used Three Times in a ": {
-   "s": "built",
-   "where": "entry Dedicated Warrior (its data / registry record)"
+   "s": "gap",
+   "why": "Dedicated Warrior (~Item Mastery~): Massage Therapist's Three Times in a Row is only named in a log note (by hand) (claim check v28)"
   },
   "Soul|Tinker|Professional Dom | All Pacification Equipment initiated by Violate Rolls will advance Three Stages w": {
    "s": "built",
@@ -30265,8 +30265,8 @@
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
   "Soul|~Tech Savvy~|Code Swap | Can Swap out Two Traits.": {
-   "s": "built",
-   "where": "entry Dedicated Warrior (its data / registry record)"
+   "s": "gap",
+   "why": "Dedicated Warrior (~Tech Savvy~): Code Swap's Two Traits is only named in its message (the swap is by hand) (claim check v28)"
   },
   "Soul|~Survival~|Power Rest | Resting will always Restore SP to Full.": {
    "s": "built",
@@ -30285,8 +30285,8 @@
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
   "Soul|~Survival~|Demolition Delight | Can Remotely Detonate Explosives they create for 1 AP.": {
-   "s": "built",
-   "where": "entry Dedicated Warrior (its data / registry record)"
+   "s": "gap",
+   "why": "Dedicated Warrior (~Survival~): remotely Detonating their Explosives for 1 AP isn't built (claim check v28)"
   },
   "Soul|~Survival~|Prepared Aid | Can create Medical Supplies during a Short Rest. For Hostile Surroundings or Enemy Te": {
    "s": "built",
@@ -30305,8 +30305,8 @@
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
   "Soul|~Survival~|Proper Cleaning | Item Gemstone Mana is Fully Recovered.": {
-   "s": "built",
-   "where": "entry Dedicated Warrior (its data / registry record)"
+   "s": "gap",
+   "why": "Dedicated Warrior (~Survival~): Proper Cleaning fully recovering Item Gemstone Mana isn't built (claim check v28)"
   },
   "Soul|~Survival~|Alert | Ignore Consequences without the need to make a Struggle Roll.": {
    "s": "built",
@@ -30621,8 +30621,8 @@
    "where": "entry Apothecary (its data / registry record)"
   },
   "Soul|Heroines, Villains, and Distinguished Only|Every Level will grant them the option to choose one of Five Permanent Upgrades; Number of Vials, Ef": {
-   "s": "built",
-   "where": "entry Apothecary (its data / registry record)"
+   "s": "gap",
+   "why": "Apothecary: the Vials, Combined Effects, Lingering turns and Lasting rests Upgrades are built (numbers set by hand); the Effects a Heroine has chosen (two at the start, +1 per Upgrade, fixed once chosen) aren't tracked: any Effect can be poured (claim check v28 sample)"
   },
   "Soul|Heroines, Villains, and Distinguished Only|+1 Per Upgrade.": {
    "s": "built",
@@ -30789,8 +30789,8 @@
    "where": "entry Shinobi No Jutsu (its data / registry record)"
   },
   "Soul|Caltrops|Held | OD: 4/4 | Evasion Roll of 70 or Greater": {
-   "s": "built",
-   "where": "entry Shinobi No Jutsu (its data / registry record)"
+   "s": "gap",
+   "why": "Shinobi No Jutsu: a laid Trap's OD isn't kept (aiming at a laid Trap isn't built); its Evasion Roll is (claim check v28)"
   },
   "Soul|Caltrops|A small metal object that always stands upright when thrown and can puncture the soles of those who ": {
    "s": "gap",
@@ -30801,8 +30801,8 @@
    "where": "entry Shinobi No Jutsu (its data / registry record)"
   },
   "Soul|Ball Bearings|Held | OD: 10/10 | Evasion Roll of 30 or Greater": {
-   "s": "built",
-   "where": "entry Shinobi No Jutsu (its data / registry record)"
+   "s": "gap",
+   "why": "Shinobi No Jutsu: a laid Trap's OD isn't kept (aiming at a laid Trap isn't built); its Evasion Roll is (claim check v28)"
   },
   "Soul|Ball Bearings|A mess of metallic balls designed with perfect roundness and size to make people slip on them. Can i": {
    "s": "built",
@@ -30813,16 +30813,16 @@
    "where": "entry Shinobi No Jutsu (its data / registry record)"
   },
   "Soul|Noise Maker|Held | OD: 1/1 | Evasion Roll of 80 or Greater. Lowered to 40 if the Character has Padded Paws.": {
-   "s": "built",
-   "where": "entry Shinobi No Jutsu (its data / registry record)"
+   "s": "gap",
+   "why": "Shinobi No Jutsu: a laid Trap's OD isn't kept (aiming at a laid Trap isn't built); its Evasion Roll (and 40 with Padded Paws) is (claim check v28)"
   },
   "Soul|Noise Maker|These Items come in a variety of different forms, ranging from loose gravel to bubblewrap. Their pur": {
    "s": "built",
    "where": "entry Shinobi No Jutsu (its data / registry record)"
   },
   "Soul|Explosive Powder|Held | OD: 1/1 | Evasion Roll of 50 or Greater": {
-   "s": "built",
-   "where": "entry Shinobi No Jutsu (its data / registry record)"
+   "s": "gap",
+   "why": "Shinobi No Jutsu: a laid Trap's OD isn't kept (aiming at a laid Trap isn't built); its Evasion Roll is (claim check v28)"
   },
   "Soul|Explosive Powder|Highly volatile powder that ignites when impacted. Does Physical Damage Equivalent to Halve (Rounded": {
    "s": "built",
@@ -30913,8 +30913,8 @@
    "where": "entry Shinobi No Jutsu (its data / registry record)"
   },
   "Soul|Pulse Grenade|- Power Armor": {
-   "s": "built",
-   "where": "entry Shinobi No Jutsu (its data / registry record)"
+   "s": "gap",
+   "why": "Pulse Grenade: Power Armor isn't shut down (claim check v28)"
   },
   "Soul|Pulse Grenade|- Tool Conversion: War Trophy (Robotification Only)": {
    "s": "built",
@@ -30925,20 +30925,20 @@
    "where": "fixed 2026-10-29"
   },
   "Soul|Pulse Grenade|- Tool Conversion: Battery Bitch": {
-   "s": "built",
-   "where": "entry Shinobi No Jutsu (its data / registry record)"
+   "s": "gap",
+   "why": "Pulse Grenade: Tool Conversion: Battery Bitch isn't shut down (claim check v28)"
   },
   "Soul|Pulse Grenade|- Cellphone": {
-   "s": "built",
-   "where": "entry Shinobi No Jutsu (its data / registry record)"
+   "s": "gap",
+   "why": "Pulse Grenade: a Cellphone isn't disabled (Items by hand) (claim check v28)"
   },
   "Soul|Pulse Grenade|- Audio Recorder": {
-   "s": "built",
-   "where": "entry Shinobi No Jutsu (its data / registry record)"
+   "s": "gap",
+   "why": "Pulse Grenade: an Audio Recorder isn't disabled (Items by hand) (claim check v28)"
   },
   "Soul|Pulse Grenade|- All High Tech Items": {
-   "s": "built",
-   "where": "entry Shinobi No Jutsu (its data / registry record)"
+   "s": "gap",
+   "why": "Pulse Grenade: High Tech Items aren't disabled (by hand) (claim check v28)"
   },
   "Soul|Pulse Grenade|Metallic Frame, R.A.P.E, Transformative Mech Suit, or Tool Characters will be prevented from making ": {
    "s": "built",
@@ -30953,16 +30953,16 @@
    "why": "Shinobi No Jutsu: left as rule text (its code comment): aiming at a sprung Trap, Caltrops' Toxin below 50, restarting after a Pulse Grenade, the Sonic Grenade against Incendium Spells, changing Position while Threatened / Surrounded, Smoke Bomb's block on Neutral Spells / Physical Traits (Soul read claim by claim, 2026-10-29)"
   },
   "Soul|Gooey Bomb|Held | OD: 1/1 (When Used: OD 100/100 For Each Bound Limb)": {
-   "s": "built",
-   "where": "entry Shinobi No Jutsu (its data / registry record)"
+   "s": "gap",
+   "why": "Gooey Bomb: the 100 OD of each Bound Limb's goo isn't kept (an Escape Roll of 80 frees one) (claim check v28)"
   },
   "Soul|Gooey Bomb|A massive, sticky explosion that covers those caught in it with a strange substance that Binds All L": {
    "s": "built",
    "where": "entry Shinobi No Jutsu (its data / registry record)"
   },
   "Soul|Gooey Bomb|As amazing as it is at restraining, it does have one fatal flaw; it becomes extremely brittle when e": {
-   "s": "built",
-   "where": "entry Shinobi No Jutsu (its data / registry record)"
+   "s": "gap",
+   "why": "Gooey Bomb: Glacialis lets a Trapped Character break free at once (built); Attacks Imbued with Glacialis destroying the Bindings they Target aren't (claim check v28)"
   },
   "Soul|Sonic Grenade|Held | OD: 1/1": {
    "s": "built",
@@ -31041,8 +31041,8 @@
    "where": "entry Shinobi No Jutsu (its data / registry record)"
   },
   "Soul|Heroines, Villains, and Distinguished Only|The Default Loadout allows them to hold Three Different Specialized Equipment. They can change their": {
-   "s": "built",
-   "where": "entry Shinobi No Jutsu (its data / registry record)"
+   "s": "gap",
+   "why": "Shinobi No Jutsu: the Loadout can be changed at any time, not only at a Long Rest (claim check v28)"
   },
   "Soul|Heroines, Villains, and Distinguished Only|The Same Specialized Equipment can be used repeatedly as long as they have Uses left. The Default Nu": {
    "s": "built",
@@ -36754,8 +36754,8 @@
    "where": "entry Exchange (its data / registry record)"
   },
   "Magic|Exchange|Physical Actions that require the Target to be Near will continue unhindered to either Any Character": {
-   "s": "built",
-   "where": "entry Exchange (its data / registry record)"
+   "s": "gap",
+   "why": "Exchange: Unresolved Physical Actions that need the Target Near don't continue to a Near character after the swap; they stay with their original target (claim check v28 sample)"
   },
   "Magic|Exchange|Only Dropped Items can be Switched with a Character.": {
    "s": "built",
@@ -46494,8 +46494,8 @@
    "where": "entry Yoni Worship (its data / registry record)"
   },
   "Curses|Curse Manifestation|- An Exposed Body Part to Target.": {
-   "s": "built",
-   "where": "entry Yoni Worship (its data / registry record)"
+   "s": "gap",
+   "why": "Curse Manifestation: the Curse Roll is offered on any Top-20% Attack / Lewd / Violate; whether the targeted Body Part is Exposed is left to the player (claim check v28)"
   },
   "Curses|Curse Manifestation|- Roll within the Top Twenty Percent of their Dice on either an Attack, Lewd, or Violate Roll.": {
    "s": "built",
@@ -46510,8 +46510,8 @@
    "where": "entry Yoni Worship (its data / registry record)"
   },
   "Curses|Curse Manifestation|If Multiple Curses have their conditions met at once, the Character is free to either make a Single ": {
-   "s": "built",
-   "where": "entry Yoni Worship (its data / registry record)"
+   "s": "gap",
+   "why": "Curse Manifestation: several Curses activated at once are each resisted on their own; one collective Resistance Roll isn't offered (claim check v28)"
   },
   "Curses|Curse Placement|Lewd Curses manifest as sinister Tattoos on the Body. Their placement is Determined by the Character": {
    "s": "built",
@@ -46578,16 +46578,16 @@
    "where": "entry Yoni Worship (its data / registry record)"
   },
   "Curses|Curse Placement|Unless they placed the Curse themself, Opponents will not be aware of what Curses the Character has ": {
-   "s": "built",
-   "where": "entry Yoni Worship (its data / registry record)"
+   "s": "gap",
+   "why": "Curse Placement: what Opponents know of a Character's Curses (Exposed place, a triggered one, Curse Sight; hidden by Clothing) isn't modelled: every sheet shows them (claim check v28)"
   },
   "Curses|Curse Removal & Purification|To Remove a Lewd Curse, the Character must make a Resistance Roll during a Succussful Short Rest or ": {
    "s": "built",
    "where": "entry Yoni Worship (its data / registry record)"
   },
   "Curses|Curse Removal & Purification|If the Lewd Curse was previously a Chaste Blessing, it is possible to revert it back to its uncorrup": {
-   "s": "built",
-   "where": "entry Yoni Worship (its data / registry record)"
+   "s": "gap",
+   "why": "Curse Removal & Purification: reverting a corrupted Chaste Blessing (the Removal roll plus EP equal to the Curse Strength) isn't built (claim check v28)"
   },
   "Curses|How Curses Are Chosen|Curses will be chosen by the Character from the below list and modified to fit their needs. These Cu": {
    "s": "built",

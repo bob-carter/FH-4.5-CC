@@ -28,7 +28,7 @@ X("Draconic Spirit",{},{t:[["Scaly Defense",{},{DNEG:"floor(HPMAX/5)"}],["Reptil
 X("Immortal",{},{fl:{immortal:1}});
 X("Apparition",{},{inc:"Magic Resistant,Magic Null",fl:{apparition:1,bodyOff:1},c:[["Made Physical (Milk / Semen / Anima / light)",{},0]]});
 X("Holy",{},{cp:-100,inc:"Demonic"});
-X("Demonic",{},{cp:100,inc:"Holy"});
+X("Demonic",{},{cp:100,inc:"Holy,Sacratus,group:Sanitization,group:Blessing Traits"}); // "Because of their Damned existence, they cannot use" Sacratus, Sanitization and Blessing Traits (claim check v28)
 X("Silver Heart",{},{cp:-50,req:"Demonic|Yin Yang Mastery"});
 X("Tarnished Heart",{},{cp:50,req:"Holy|Yin Yang Mastery"});
 X("Virtue Embodiment",{},{cp:-10,inc:"Sin Embodiment",t:[["Humility",{}],["Chastity",{}],["Temperance",{}],["Charity",{}],["Diligence",{}],["Patience",{}],["Kindness",{}]]});

@@ -634,6 +634,7 @@ const PROMPT_FN = {
     if (r === 1) rest(0.5, "Short Rest (½)");
     else if (r === 2) rest(0.25, "Short Rest (¼)");
     // 4: discovered (Enemy Territory) / stumbled upon (Hostile Surroundings): Characters are forced into a Battle
+    if (ST.cur.repaired && r <= 2) ST.cur.repaired.danger = r; // the rest roll (Dedicated Warrior's Short Rest crafting: restCraft)
     if (r === 4 && !ST.cur.inBattle) ACT.startBattle();
     // Enemy Territory, 8: Prepared Enemies: Enemy Offensive, Evasion, Escape, Struggle and Resistance +20 for the Remainder of the Battle
     if (n !== 4 && r === 8)

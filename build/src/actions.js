@@ -247,6 +247,7 @@ function afterBind(path, val) {
         }
       }
       if (cl && regRule(ST, "quickChange")) c--;
+      if (cl && !val && regRule(ST, "quickChange") && regRule(ST, "dwUpgrades")) c = 0; // Dedicated Warrior (~Style~): Unequipping Clothing Cost 0 AP
       if (!cl && val && slowLoader(ST, ST.items[+m[2]])) c++; // Reload: Slow Loader
       c = Math.max(0, c);
       if (c) {

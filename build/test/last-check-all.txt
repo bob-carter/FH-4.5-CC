@@ -1,8 +1,12 @@
-Full check: current v0.7.110.0 against HEAD (da627cd)
-Goldens: 2439 / 2441 match; 2 differ: Physical:Scavenger|H (entry action: state/log), Physical:Scavenger|E (entry action: state/log)
+Full check: current v0.7.111.0 against HEAD (f6224b0)
+Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 1 differences (474 entries)
+Tables: 5 differences (474 entries)
   ABIL Stealth: differs
-Rules: 1315 / 1315 pass
+  ABIL Brown Bagger: differs
+  ABIL Explosive Cook: differs
+  ABIL Prepared Aid: differs
+  ABIL Ammo Run: differs
+Rules: 1356 / 1356 pass
 Files: 71 / 71 pass
 FAILED in 176 s

@@ -491,11 +491,20 @@ REG("Toxicology", {
     toxStruggle(id) {
       toxStruggle(id);
     },
+    // a Guaranteed Broken or Concussed on the Body Part of choice ("Broken|Left Arm"); not if they are Immune to it
     toxBone(a) {
-      if (a) {
-        addStatus(a);
-        log("Bone Brittle", a + " applied");
+      if (!a) return;
+      const [n, part] = a.split("|");
+      if (immuneTo(ST, n)) return log("Bone Brittle", tabName(ST) + " is immune to " + n);
+      if (!part) {
+        addStatus(n);
+        return log("Bone Brittle", n + " applied");
       }
+      if (!ST.status.some(x => x.name === n && x.part === part)) {
+        ST.status.push({ name: n, turns: (STATUS[n] || {}).turns ?? null, part });
+        statusHook(ST, n);
+      }
+      log("Bone Brittle", n + " on " + part);
     }
   },
   rollUI(st, o, rtype, ts, R) {
@@ -598,10 +607,14 @@ REG("Toxicology", {
                 id: uid(),
                 title: "Bone Brittle",
                 text: "Apply Broken or Concussed (to the body part of the poisoner's choice).",
-                btns: [
-                  { label: "Broken", fn: "toxBone", arg: "Broken", cls: "primary" },
-                  { label: "Concussed", fn: "toxBone", arg: "Concussed" }
-                ]
+                btns: sC.parts
+                  .filter(p => /Arm|Leg/.test(p.n))
+                  .map(p => ({ label: "Broken: " + p.n, fn: "toxBone", arg: "Broken|" + p.n }))
+                  .concat(
+                    sC.parts.some(p => p.n === "Head")
+                      ? [{ label: "Concussed: Head", fn: "toxBone", arg: "Concussed|Head" }]
+                      : []
+                  )
               });
               N("Bone Brittle takes effect");
             }

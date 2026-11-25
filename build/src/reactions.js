@@ -295,6 +295,7 @@ const REACT_ACT = {
           fromId: TAB_ID(ST),
           from: tabName(ST),
           label: p.label + " (Deflected)",
+          undodge: regRule(ST, "dwUpgrades") ? true : p.undodge, // Dedicated Warrior (~Defense~): Redirected Attacks are Unavoidable
           done: [],
           tried: [],
           part: "Main Body",

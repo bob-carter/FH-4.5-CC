@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.110.0",
+  "version": "0.7.111.0",
   "changelog": [
+    {
+      "v": "0.7.111.0",
+      "date": "2026-11-25",
+      "notes": [
+        "Claim check v28 (owner batch 2: Shinobi No Jutsu, Dedicated Warrior, the Lewd Curse rules, Demonic; 193 claims, 151 passed at first, 42 failed: 18 fixed, 24 gaps): Noise Maker only against Near characters; a Smoke Bomb lets Stealth be activated; the Firecracker is negated without clothing or on Armor; Glitter Bomb removed for 2 AP; Dedicated Warrior upgrades for Professional Warrior with Stout Strength, Weapon Mastery, Deflect, Quick Change, Multipartite, Companion and the Survival crafting at a Short Rest; Demonic can't take Sacratus, Sanitization or Blessing Traits",
+        "Claim check v28 sample: 4 of 10 failed (R.A.P.E is Incompatible with every Humanoid Body Characteristic; Bone Brittle picks the Body Part and respects immunity; two gaps)"
+      ]
+    },
     {
       "v": "0.7.110.0",
       "date": "2026-11-25",
