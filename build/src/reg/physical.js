@@ -430,7 +430,46 @@ REG("Brown Bagger", {
     }
   }
 });
+// the Characteristics and Traits a Riding Character needs to Target Opponents with Physical Actions
+const CARRY_REACH = [
+  "Prehensile Tail",
+  "Multi-Tailed",
+  "Prehensile Ponytail",
+  "Weapon User",
+  "Sharpshooter",
+  "Vacuum Blast"
+];
 REG("Carry!", {
+  order: 30,
+  orders: { "always.actGate": 20.02 },
+  always: {
+    // Riding Character cannot Target Opponents with Physical Actions unless they possess one of CARRY_REACH
+    actGate(st, key, spell, ts, T) {
+      if (spell || ts || !fxNamed(st, "Carried") || !["ATT", "GRA", "LEW", "VIO"].includes(key)) return;
+      if (CARRY_REACH.some(n => hasName(st, n))) return;
+      if ((T || []).some(t => t !== st && !isAlly(t, st)))
+        return "Carry!: while Riding, Physical Actions can't Target Opponents (needs a Prehensile Tail, Ponytail, Weapon User, Sharpshooter or Vacuum Blast)";
+    },
+    // forced to drop their Allies if their Evasion is Disabled or they are Defeated; an Ally is forced off by Knock Down
+    sync(st) {
+      const c = fxNamed(st, "Carried");
+      if (!c) return;
+      const by = tabOf(c.flags.carriedBy);
+      const why = !by
+        ? "carrier gone"
+        : st.status.some(s => s.name === "Knock Down")
+          ? "Knocked Down"
+          : defeatedNow(by)
+            ? tabName(by) + " Defeated"
+            : by !== st && compute(by).dice.disabled.has("EVA")
+              ? tabName(by) + "'s Evasion Disabled"
+              : "";
+      if (why) {
+        removeEffect(st, c.id);
+        (st.log = st.log || []).unshift({ title: "Carry!", body: "Dropped: " + why, turn: st.cur.turn, t: Date.now() });
+      }
+    }
+  },
   ability: {
     cost: () => ({ AP: regRule(ST, "dwUpgrades") ? 0 : 1 }), // Dedicated Warrior (~Movement~): 0 AP
     ui: () =>

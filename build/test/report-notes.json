@@ -1428,7 +1428,7 @@
   [
    "Devious Trap",
    "Placed and triggered on the position, but the landing effect is rule text.",
-   "Apply its effect from the trap record on Accept."
+   "Apply its effect from the trap record on Accept; its Shields (the Shield's HP added to the Trap, Damage Negation Dice of Max Trap HP ÷ 5): the trap has no HP."
   ],
   [
    "Ritual Channeling",
@@ -1583,7 +1583,7 @@
   [
    "Earwear",
    "Earplugs negate voice effects and come out on a Grapple; Earmuffs prevent Frigid / Chilled; Headphones keep Sensational Dancer's rhythm.",
-   "Headphones' The Art of War boost (Custom Traits aren't built)."
+   "Headphones' The Art of War boost (Custom Traits aren't built); Earplugs don't negate Custom Acoustikinesis Audible Spells."
   ],
   [
    "Hat",
@@ -1887,8 +1887,28 @@
   ],
   [
    "Carry!",
-   "Carrying Near Allies (limits by Super Mini / Super Giant / Multi-Legged; 0 AP with Dedicated Warrior).",
-   "Forcing an Opponent to ride (Sinful or higher: Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words, Stage 6 Penetration), their Evasion Disabled and getting off for 1 AP."
+   "Carrying Near Allies (limits by Super Mini / Super Giant / Multi-Legged; 0 AP with Dedicated Warrior); a Rider can't Target Opponents with Physical Actions without a Tail, Ponytail, Weapon User, Sharpshooter or Vacuum Blast; Allies dropped when the Carrier's Evasion is Disabled or they are Defeated, or Knocked Down.",
+   "Forcing an Opponent to ride (Sinful or higher: Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words, Stage 6 Penetration), their Evasion Disabled and getting off for 1 AP; a Rider using the Carrier's Evasion; an Ally getting on or off for 1 AP; Dangerous Claws: Feet's +1 (Airborne, Battle Dancer Disabled)."
+  ],
+  [
+   "Embiggen",
+   "HP, MM and MR by Tier, the small Heights Disabled and the big ones' Roll Bonuses ×2 … ×5, clothing torn, Insertables dropped, Wearables broken, Armor broken (Mech Suit exempt), Super Giant at Magnificent, neutralized by Miniaturize.",
+   "A Swallowed Opponent spat out when a Magnificent Embiggen on a Vore-ior Character is canceled before Stage 6."
+  ],
+  [
+   "Tentacle Abomination",
+   "Three Types; Singular Type's Tentacle boosts and Defeat at 0 HP; Hydra Type's Actions = Tentacles above 0 HP; Internal Organ Type's Main Body Max HP ÷ 10 Actions.",
+   "Singular and Hydra Types: Requires Armless, Legless and Headless, and Incompatible with Koinos Kosmos and Humanoid Body Characteristics."
+  ],
+  [
+   "Border Crossing",
+   "Portals for a 0 AP Position change once per turn (two d100 of Mana), not while unable to Change Position.",
+   "Others stepping through, closing them early; the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through)."
+  ],
+  [
+   "Detachable",
+   "Detaching / reattaching for 1 AP, Strong Impact (half the part's Max HP; not Ass or Genitalia), the Detached parts' Evasion / Offensive penalties (Lower Body: Evasion Disabled).",
+   "A Detached part acting on its own (Actions, Reactionary Rolls), the Lower Body / Hips against the Main Body's HP, Pull Off, Binding a Detached part, Detached parts as separate characters."
   ]
  ],
  "boosts": [

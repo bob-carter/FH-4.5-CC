@@ -1,0 +1,32 @@
+[
+ [
+  "Magic",
+  1239,
+  "Wall: the Traits that can be used with it (nothing to test: nothing stops them)"
+ ],
+ [
+  "Magic",
+  1241,
+  "Wall: Shield Mastery can be used with it (nothing stops it)"
+ ],
+ [
+  "Magic",
+  1242,
+  "Wall: Blacksmith can be used with it (nothing stops it)"
+ ],
+ [
+  "Magic",
+  1288,
+  "Wall: Heart Protection doesn't apply to Wall (wallSpec never reads it)"
+ ],
+ [
+  "Body",
+  5298,
+  "Tentacle Abomination, Internal Organ: one shared Main and Secondary Tentacle pick (sheet layout, advanced.js)"
+ ],
+ [
+  "Body",
+  3912,
+  "Detachable: a heading for the three ways"
+ ]
+]

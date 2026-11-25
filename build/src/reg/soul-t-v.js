@@ -577,9 +577,9 @@ REG("Toxicology", {
         .filter(e => e.flags && e.flags.toxin)
         .forEach(e => {
           const n = e.flags.toxin,
-            k = e.stack | 1;
+            k = e.stack || 1; // stacks (not a bitwise OR)
           if (n === "Toxic Trip") {
-            const d = Math.ceil(sC.totalHPmax * 0.1) * k;
+            const d = Math.ceil((sC.stats.HP | 0) * 0.1) * k; // Max Total HP = the HP stat
             st.hp["Main Body"] = Math.max(0, sC.hpOf("Main Body") - d);
             N("Toxic Trip: −" + d + " HP");
           }

@@ -1232,13 +1232,19 @@ function compute(st) {
       }
       const mx = F.mainX[e.g];
       const vib = e.s === "Main" && vibUp.has(e.g);
+      // Embiggen / Miniaturize: the listed Heights' Roll Bonuses and Penalties ×2 … ×6 by the Tier Cast
+      const szE = typeof fxFlag === "function" && typeof SIZE_UP !== "undefined" ? fxFlag(st, "sizeX") : null,
+        szX = szE && (SIZE_UP[Math.sign(szE.flags.heightShift | 0)] || []).includes(e.n) ? szE.flags.sizeX | 0 : 0;
       scale = (key, v) => {
         const p = parseKey(key);
         // Mundane with an Artifact of Power keeps the default MM / MR (its own ×0 doesn't apply)
         if (p.op === "*" && (p.k === "MM" || p.k === "MR") && (e.fl || {}).mundane && artifactOwned(st)) return 1;
         if (p.op !== "+") return v;
         let r = v;
-        if (mx && e.s === "Main" && (!mx.only || mx.only.includes(p.k))) r *= mx.k;
+        // Super Giant / Super Mini and an Embiggen / Miniaturize Tier: the larger multiplier (assumed ruling: they don't stack)
+        let mk = mx && e.s === "Main" && (!mx.only || mx.only.includes(p.k)) ? mx.k : 1;
+        if (szX && (ROLLS.includes(p.k) || !!ALIAS[p.k])) mk = Math.max(mk, szX);
+        r *= mk;
         // Slutty Upgrade: a Main Body Characteristic changed by Vibrancy loses its Roll Penalties (not Sensitivity) and has its Roll
         // Bonuses and Mana doubled
         if (vib && !p.k.startsWith("SEN")) {
@@ -1652,7 +1658,8 @@ function compute(st) {
   // Tentacles each add one (one Main per Tentacle, not one AP per Main as well); Internal Organ Type adds Main Body Max HP ÷ 10
   // on top (user ruling 2026-11-08). A Tentacle at 0 HP or Bound takes its AP away; with Multi-Tentacled, all Tentacles at
   // 0 HP set their AP to 1
-  let allTentDown = false;
+  let allTentDown = false,
+    hydraAP = null;
   {
     const tP = parts.filter(p => /^Tentacle( \d+)?$/.test(p.n));
     const abom = owned.find(([o, e]) => e && e.n === "Tentacle Abomination" && o.on !== false);
@@ -1673,12 +1680,18 @@ function compute(st) {
       }
       allTentDown = !!multi && tP.length > 1 && tP.every(p => hpOf(p.n) <= 0);
     }
+    // Hydra Type: the Number of Actions is the Number of Tentacles above Zero HP
+    if (abom && (abom[0].tier | 0) === 1 && tP.length) hydraAP = tP.filter(p => hpOf(p.n) > 0).length;
   }
   const T = totals(C.contrib);
   const SS = statsFrom(T);
   if (allTentDown) {
     SS.AP = 1;
     C.notes.push("Multi-Tentacled: every Tentacle at 0 HP, AP set to 1");
+  }
+  if (hydraAP !== null) {
+    SS.AP = hydraAP;
+    C.notes.push("Hydra Type: " + hydraAP + " Actions (Tentacles above 0 HP)");
   }
   if (C.hpCap) SS.HP = C.hpCap.total;
   C.T = T;

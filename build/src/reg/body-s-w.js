@@ -1002,8 +1002,13 @@ REG("Vore-ior", {
       let n = 0;
       if (heightTier(t) < heightTier(ST)) n++;
       if (heightTier(t) < 4 && heightTier(ST) >= 4) n++;
-      if (hasName(ST, "Super Giant") || fxFlag(ST, "bigMax")) n++;
-      if (hasName(t, "Super Mini") || fxFlag(t, "miniMax")) n++;
+      // Super Giant / Super Mini, or under a Monumental or Magnificent Embiggen / Miniaturize
+      const big = (x, n) => {
+        const e = fxNamed(x, n);
+        return !!e && ["Monumental", "Magnificent"].includes(e.tier);
+      };
+      if (hasName(ST, "Super Giant") || big(ST, "Embiggen")) n++;
+      if (hasName(t, "Super Mini") || big(t, "Miniaturize")) n++;
       if (computeFor(t).dice.disabled.has("EVA")) n++;
       return n >= 2 ? "" : "Needs two of the listed conditions";
     },

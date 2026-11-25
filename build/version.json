@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.113.0",
+  "version": "0.7.114.0",
   "changelog": [
+    {
+      "v": "0.7.114.0",
+      "date": "2026-11-25",
+      "notes": [
+        "Claim check v31 (owner batch 5: Toxicology, Prodigious Spellslinger, Embiggen, Miniaturize, Carry!, Wall, Earwear, Tentacle Abomination, Border Crossing, Multi-Breasted, Detachable, Polemokinesis; 252 claims tested, 163 passed at first, 89 failed: 49 fixed, 40 gaps): Embiggen and Miniaturize now Disable the listed Height Characteristics and multiply the others' Roll Bonuses and Penalties ×2 … ×6 by Tier; Major Embiggen drops Insertables and breaks Wearable Items, Major Miniaturize drops clothing too; Toxic Trip stacks count right (2 stacks were counted as 3); a Carry! Rider can't Target Opponents with Physical Actions without a Tail, Ponytail, Weapon User, Sharpshooter or Vacuum Blast, and is dropped when the Carrier's Evasion is Disabled, the Carrier is Defeated or the Rider is Knocked Down; a Hydra Type's Actions are its Tentacles above 0 HP; the Lewd Focused Tentacles are Incompatible with each other and with Violate Focused; Border Crossing's Portals need the Character able to Change Position; Multi-Breasted's bonus row follows the Main Breast; a Detached Lower Body Disables Evasion",
+        "Claim check v31 sample: 2 of 10 failed: Vore-ior counts a Monumental Miniaturize (and Embiggen) as well as a Magnificent one; Devious Trap's Shields are a gap"
+      ]
+    },
     {
       "v": "0.7.113.0",
       "date": "2026-11-25",

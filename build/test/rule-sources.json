@@ -17,7 +17,7 @@
    "b": "Items",
    "q": "they can utilize the stored Mana by either drawing from it directly or absorbing it to replenish their MM for 0 AP as long as the Gemstone Item is Equipped."
   }
- ],
+ ,{"b":"Soul","q":"Completely engulf them. Target All Body Parts and Equipped Items with a Single Spell. This will be done as a Single Roll against the Main Body. Any Items Equipped will receive the Same Damage as the Targeted Character. … Incompatible with Utility Mage, Energy Blast and Magic Null."}],
  "gem.draw": [
   {
    "b": "Items",
@@ -13831,7 +13831,7 @@
  "dense.items": [
   {
    "b": "Soul",
-   "q": "Completely engulf them. Target All Body Parts and Equipped Items with a Single Spell. This will be done as a Single Roll against the Main Body. Any Items Equipped will receive the Same Damage as the Targeted Character."
+   "q": "Completely engulf them. Target All Body Parts and Equipped Items with a Single Spell. This will be done as a Single Roll against the Main Body. Any Items Equipped will receive the Same Damage as the Targeted Character. … Incompatible with Utility Mage, Energy Blast and Magic Null."
   }
  ],
  "dense.cloth": [
@@ -27616,6 +27616,922 @@
   {
    "b": "Magic",
    "q": "Aggressive Care | Rolling within the Bottom Percent of Dice will not Damage Allies"
+  }
+ ],
+ "v31.toxElig": [
+  {
+   "b": "Soul",
+   "q": "The Character has a fondness for using Toxins on their Opponents. Toxins are administered with Any Successful Physical Offensive Roll using either an Eligible Body Part or Any Item that Offensive Rolls can be made with."
+  },
+  {
+   "b": "Soul",
+   "q": "Prehensile Tail / Multi-Tailed | Tail."
+  },
+  {
+   "b": "Soul",
+   "q": "Beast Tongue | Tongue. Extremely Long Only."
+  },
+  {
+   "b": "Soul",
+   "q": "Dangerous Claws | Claws."
+  },
+  {
+   "b": "Soul",
+   "q": "Amorphous Blob | Any."
+  },
+  {
+   "b": "Soul",
+   "q": "Undead | Any. Limited to Attack and Violate."
+  },
+  {
+   "b": "Soul",
+   "q": "Shinobi No Jutsu | Mouth, Pussy, and Cock."
+  }
+ ],
+ "v31.toxUses": [
+  {
+   "b": "Soul",
+   "q": "Toxins can only be applied a Limited Amount of Times in Battle. Beware; Failed Rolls will subtract from the Number of Uses. Uses correspond to AP. 1 Use per AP Cost for whatever Physical Roll it’s being applied to."
+  },
+  {
+   "b": "Soul",
+   "q": "There are Nine Different Toxin Types. Only One can be chosen. Be sure to handle your choice with care. Any Roll made within the Bottom Twenty Percent of their Dice when applying their Toxin will instead accidentally inflict it on themselves."
+  }
+ ],
+ "v31.toxStruggle": [
+  {
+   "b": "Soul",
+   "q": "Once inflicted, the Opponent will be given a change to prevent the Toxin from working its way through their system with a Successful Struggle Roll. Each Roll is done Once per Turn and must be higher than the Original Roll that inflicted the Toxin."
+  }
+ ],
+ "v31.toxDot": [
+  {
+   "b": "Soul",
+   "q": "Toxic Trip This insidious poison can slowly wear down those inflicted by it. Causes Damage equivalent to 10% of Max Total HP (Rounded Up) Every Turn to the Main Body regardless of which Body Part was hit. Can be Stacked. Player Characters Only Max Default Number of Uses: 5"
+  },
+  {
+   "b": "Soul",
+   "q": "Mana Madness Dissolves Mana within the body. Causes Mana Loss equivalent to 10% of Max Total MM (Rounded Up) Every Turn. Can be Stacked. Player Characters Only Max Default Number of Uses: 5"
+  }
+ ],
+ "v31.toxPP": [
+  {
+   "b": "Soul",
+   "q": "Primrose Path Dumps huge amounts of aphrodisiac into the bloodstream of the victim. Increases PP by 1000. Player Characters Only Max Default Number of Uses: 4"
+  },
+  {
+   "b": "Soul",
+   "q": "Dulled Desire Feels like having a bucket of ice water dumped onto you. Decreases PP by 1000. Player Characters Only Max Default Number of Uses: 4"
+  }
+ ],
+ "v31.toxSleep": [
+  {
+   "b": "Soul",
+   "q": "Simulated Slumber Put them to sleep. Can only make Struggle and Sensitivity Rolls. All other Actions Disabled. Any Damage about 5 or Above will wake them up. Player Characters Only Max Default Number of Uses: 2"
+  },
+  {
+   "b": "Soul",
+   "q": "Numbed Nerves Can’t move an inch. Prevents an Opponent from making Evasion Rolls or Spending AP. Player Characters Only Max Default Number of Uses: 2"
+  }
+ ],
+ "v31.toxHeaven": [
+  {
+   "b": "Soul",
+   "q": "Heavenway High Comatose and unresponsive. Instant Defeat. Player Characters Only Max Default Number of Uses: 1"
+  }
+ ],
+ "v31.toxMax": [
+  {
+   "b": "Soul",
+   "q": "Uses can be replenished by either taking a Successful Short Rest or Long Rest. The Max Default Amount of Uses depends on both the Toxin Type."
+  },
+  {
+   "b": "Soul",
+   "q": "For Player Characters, they will gain +1 to their Max for Every Two Level Ups."
+  },
+  {
+   "b": "Soul",
+   "q": "For Enemies, their Category is what Determines their Max Amount."
+  },
+  {
+   "b": "Soul",
+   "q": "For Enemies, their Category is what Determines their Max Amount. … Lowly | 3"
+  },
+  {
+   "b": "Soul",
+   "q": "For Enemies, their Category is what Determines their Max Amount. … Monstrous | 4"
+  },
+  {
+   "b": "Soul",
+   "q": "For Enemies, their Category is what Determines their Max Amount. … Devil | 5"
+  },
+  {
+   "b": "Soul",
+   "q": "For Enemies, their Category is what Determines their Max Amount. … Fiend | 6"
+  },
+  {
+   "b": "Soul",
+   "q": "For Enemies, their Category is what Determines their Max Amount. … Lord | 7"
+  }
+ ],
+ "v31.psBoosts": [
+  {
+   "b": "Soul",
+   "q": "Overcharged | Extra Damage if the number Rolled is within the Top Forty Percent."
+  },
+  {
+   "b": "Soul",
+   "q": "Lock On | AOE Spells can be made guaranteed for Double the Mana."
+  },
+  {
+   "b": "Soul",
+   "q": "Double Cast | Two Additional Combat Spells for Zero Action on their Next Turn."
+  },
+  {
+   "b": "Soul",
+   "q": "Boom Expert | AOE Spell Cost is Halved (Rounded Down)."
+  },
+  {
+   "b": "Soul",
+   "q": "Omni-Directional | Omni AP Cost is lowered to 2 AP."
+  },
+  {
+   "b": "Soul",
+   "q": "Rune Trap | All Body Parts are Targeted."
+  },
+  {
+   "b": "Soul",
+   "q": "Magic Mimicry | Can choose Any Spell used by the Last Character from their Previous Turn."
+  },
+  {
+   "b": "Soul",
+   "q": "Copycat | Can mimic and keep Two Magic Traits."
+  },
+  {
+   "b": "Soul",
+   "q": "Charge Party | Can Charge All Allies."
+  },
+  {
+   "b": "Soul",
+   "q": "Careful Casting | AOE and Omni Combat Spells will never Target Allies."
+  },
+  {
+   "b": "Soul",
+   "q": "Selective Casting | No Additional AP Cost."
+  },
+  {
+   "b": "Soul",
+   "q": "Power Bomb | Power AOE Combat Spells can Target All Characters."
+  },
+  {
+   "b": "Soul",
+   "q": "Dense Mix | Combine Rapid, Power, and Dense into One Attack. Roll is Doubled, Damage is Tripled, and All Body Parts are Targeted. Mana Cost is Triple."
+  },
+  {
+   "b": "Soul",
+   "q": "Sharing Is Caring | Can transfer Mana to another Near or Far Ally."
+  },
+  {
+   "b": "Soul",
+   "q": "Mana Aura | Can transfer Mana to all Near or Far Allies."
+  },
+  {
+   "b": "Soul",
+   "q": "Fatigue | Can affect Near and Far Opponents."
+  },
+  {
+   "b": "Soul",
+   "q": "Mana Cocoon | Mana Depleted is Halved."
+  },
+  {
+   "b": "Soul",
+   "q": "Mana Loan | The Amount of Turns before receiving a Penalty is Increased by +5."
+  },
+  {
+   "b": "Soul",
+   "q": "Anti-Magic | Spell Tier is lowered to Moderate."
+  },
+  {
+   "b": "Soul",
+   "q": "Incorporeal | Spell Tier is lowered to Moderate."
+  },
+  {
+   "b": "Soul",
+   "q": "Shift Phase | Become invincible to everything for 1 Turn. Can only be used Once per Battle."
+  },
+  {
+   "b": "Soul",
+   "q": "Armory Creation | Mana Cost is Halved (Rounded Down)."
+  },
+  {
+   "b": "Soul",
+   "q": "Phantom Armor | Mana Cost is Halved (Rounded Down)."
+  }
+ ],
+ "v31.psSpot": [{"b":"Soul","q":"Phantom Armor | Mana Cost is Halved (Rounded Down). … Incompatible with Magic Null."}],
+ "v31.sizeOff": [
+  {
+   "b": "Magic",
+   "q": "Enlarged and in charge! Characters under the effects of Embiggen will greatly grow in size. The following Height Characteristics are Disabled:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Mini"
+  },
+  {
+   "b": "Magic",
+   "q": "- Shorty"
+  },
+  {
+   "b": "Magic",
+   "q": "- Petite"
+  },
+  {
+   "b": "Magic",
+   "q": "- Side Step"
+  },
+  {
+   "b": "Magic",
+   "q": "- Lost In The Crowd"
+  },
+  {
+   "b": "Magic",
+   "q": "- Ankle Bitter"
+  },
+  {
+   "b": "Magic",
+   "q": "Tiny and cute! Characters under the effects of Miniaturize will greatly shrink in size. The following Height Characteristics are Disabled:"
+  },
+  {
+   "b": "Magic",
+   "q": "Tiny and cute! Characters under the effects of Miniaturize will greatly shrink in size. The following Height Characteristics are Disabled: … - Lanky"
+  },
+  {
+   "b": "Magic",
+   "q": "Tiny and cute! Characters under the effects of Miniaturize will greatly shrink in size. The following Height Characteristics are Disabled: … - Statuesque"
+  },
+  {
+   "b": "Magic",
+   "q": "Tiny and cute! Characters under the effects of Miniaturize will greatly shrink in size. The following Height Characteristics are Disabled: … - Giant"
+  },
+  {
+   "b": "Magic",
+   "q": "Tiny and cute! Characters under the effects of Miniaturize will greatly shrink in size. The following Height Characteristics are Disabled: … - Unneeded Aggression"
+  },
+  {
+   "b": "Magic",
+   "q": "Tiny and cute! Characters under the effects of Miniaturize will greatly shrink in size. The following Height Characteristics are Disabled: … - Intimidation"
+  },
+  {
+   "b": "Magic",
+   "q": "- Long Reach"
+  }
+ ],
+ "v31.sizeTable": [
+  {
+   "b": "Magic",
+   "q": "The following Height Characteristics have their Roll Bonuses and Penalties Increased. The Amount depends on the Tier Embiggen was Cast."
+  },
+  {
+   "b": "Magic",
+   "q": "- Lanky"
+  },
+  {
+   "b": "Magic",
+   "q": "- Statuesque"
+  },
+  {
+   "b": "Magic",
+   "q": "- Giant"
+  },
+  {
+   "b": "Magic",
+   "q": "- Unneeded Aggression"
+  },
+  {
+   "b": "Magic",
+   "q": "- Intimidation"
+  },
+  {
+   "b": "Magic",
+   "q": "Minor | x2 | ÷2 | x2"
+  },
+  {
+   "b": "Magic",
+   "q": "Moderate | x3 | ÷3 | x3"
+  },
+  {
+   "b": "Magic",
+   "q": "Major | x4 | ÷4 | x4"
+  },
+  {
+   "b": "Magic",
+   "q": "Monumental | x5 | ÷5 | x5"
+  },
+  {
+   "b": "Magic",
+   "q": "The following Height Characteristics have their Roll Bonuses and Penalties Increased. The Amount depends on the Tier Miniaturize was Cast."
+  },
+  {
+   "b": "Magic",
+   "q": "The following Height Characteristics have their Roll Bonuses and Penalties Increased. The Amount depends on the Tier Miniaturize was Cast. … - Mini"
+  },
+  {
+   "b": "Magic",
+   "q": "The following Height Characteristics have their Roll Bonuses and Penalties Increased. The Amount depends on the Tier Miniaturize was Cast. … - Shorty"
+  },
+  {
+   "b": "Magic",
+   "q": "The following Height Characteristics have their Roll Bonuses and Penalties Increased. The Amount depends on the Tier Miniaturize was Cast. … - Petite"
+  },
+  {
+   "b": "Magic",
+   "q": "The following Height Characteristics have their Roll Bonuses and Penalties Increased. The Amount depends on the Tier Miniaturize was Cast. … - Side Step"
+  },
+  {
+   "b": "Magic",
+   "q": "The following Height Characteristics have their Roll Bonuses and Penalties Increased. The Amount depends on the Tier Miniaturize was Cast. … - Ankle Bitter"
+  },
+  {
+   "b": "Magic",
+   "q": "Minor | ÷2 | x2 | x2"
+  },
+  {
+   "b": "Magic",
+   "q": "Moderate | ÷3 | x3 | x3"
+  },
+  {
+   "b": "Magic",
+   "q": "Major | ÷4 | x4 | x4"
+  },
+  {
+   "b": "Magic",
+   "q": "Monumental | ÷5 | x5 | x5"
+  },
+  {
+   "b": "Magic",
+   "q": "Magnificent | ÷6 | x6 | x6"
+  }
+ ],
+ "v31.sizeGear": [
+  {
+   "b": "Magic",
+   "q": "Major or Higher Casting will make Insertable Drop and completely tear apart the Apparel of whoever is under the influence of Embiggen, reducing CD to Zero. Most Wearable Items will also have their ID reduced to Zero as well. The exception are the following:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Enchanted Piercings"
+  },
+  {
+   "b": "Magic",
+   "q": "- Enchanted Piercings … - Enchanted Jewelry"
+  },
+  {
+   "b": "Magic",
+   "q": "Moderate Casting will break apart any Armor Pieces, reducing their CD to Zero. Armor Pieces worn by Characters with Transformation Mech Suit are not affected."
+  },
+  {
+   "b": "Magic",
+   "q": "Major or Higher Casting will make the Character too small to wear or carry Non-Shunken Items, Dropping everything to the ground. The exception are the following:"
+  },
+  {
+   "b": "Magic",
+   "q": "Major or Higher Casting will make the Character too small to wear or carry Non-Shunken Items, Dropping everything to the ground. The exception are the following: … - Enchanted Piercings"
+  },
+  {
+   "b": "Magic",
+   "q": "Major or Higher Casting will make the Character too small to wear or carry Non-Shunken Items, Dropping everything to the ground. The exception are the following: … - Enchanted Jewelry"
+  },
+  {
+   "b": "Magic",
+   "q": "Moderate Casting will render Armor Pieces unuseable, making it impossible to properly wear and Dropping them. Armor Pieces worn by Characters with Transformation Mech Suit are not affected."
+  }
+ ],
+ "v31.sizeOpp": [
+  {
+   "b": "Magic",
+   "q": "If Cast as a Magnificent Spell, the Character under its influence will gain Super Giant."
+  },
+  {
+   "b": "Magic",
+   "q": "The effects of Embiggen can be neutralized with a Miniaturize of the Same or Higher Tier."
+  },
+  {
+   "b": "Magic",
+   "q": "The effects of Miniaturize can be neutralized with Embiggen of the Same or Higher Tier."
+  }
+ ],
+ "v31.carryLimit": [
+  {
+   "b": "Physical",
+   "q": "Allows a Character to transport an Ally and bring them along with them whenever they change to a different Position. Most Characters can only Carry One Ally at a time. Additional Allies can be Carried depending on their Characteristics."
+  },
+  {
+   "b": "Physical",
+   "q": "Super Mini | Can only Carry Super Mini Allies."
+  },
+  {
+   "b": "Physical",
+   "q": "Super Giant | +5. Only 1 can be Carried if Ally has Super Giant."
+  },
+  {
+   "b": "Physical",
+   "q": "Multi-Legged | +1. +2 if Character has Giant."
+  },
+  {
+   "b": "Physical",
+   "q": "An Unlimited Number of Super Mini Characters can be Carried as long as the Character themself doesn’t possess Super Mini. On the opposite end of the spectrum, a Super Giant Character can only be Carried by Another Super Giant."
+  }
+ ],
+ "v31.carryRide": [
+  {
+   "b": "Physical",
+   "q": "Riding Character cannot Target Opponents with Physical Actions unless they possess one of the following:"
+  },
+  {
+   "b": "Physical",
+   "q": "- Prehensile Tail / Multi-Tailed"
+  },
+  {
+   "b": "Physical",
+   "q": "- Ponytail"
+  },
+  {
+   "b": "Physical",
+   "q": "- Weapon User"
+  },
+  {
+   "b": "Physical",
+   "q": "- Sharpshooter"
+  },
+  {
+   "b": "Physical",
+   "q": "- Vacuum Blast"
+  }
+ ],
+ "v31.carryDrop": [
+  {
+   "b": "Physical",
+   "q": "Beware; the Character will be forced to drop their Allies if their Evasion is Disabled or they are Defeated. Alternatively, an Ally can be forced off if they are inflicted with Knock Down."
+  }
+ ],
+ "v31.wallBlocks": [
+  {
+   "b": "Magic",
+   "q": "The following cannot be used while Wall is Active:"
+  },
+  {
+   "b": "Magic",
+   "q": "The following cannot be used while Wall is Active: … - Mana Barrier"
+  },
+  {
+   "b": "Magic",
+   "q": "- False Doll"
+  },
+  {
+   "b": "Magic",
+   "q": "- Invisibility"
+  }
+ ],
+ "v31.wallSpecs": [
+  {
+   "b": "Magic",
+   "q": "Wall is compatible with Certain Mana Barrier Specialties. These Specialties behave differently when used with Wall."
+  },
+  {
+   "b": "Magic",
+   "q": "Allows Wall to withstand an Attack that would have Destroyed it with 1 HP."
+  },
+  {
+   "b": "Magic",
+   "q": "Only Once per Casting of Wall."
+  },
+  {
+   "b": "Magic",
+   "q": "All Damage from Elemental Imbued Attacks are Halved (Rounded Down)."
+  },
+  {
+   "b": "Magic",
+   "q": "All Near Opponents who Damage Wall will be Automatically Attacked with a chunk of it, dealing Physical Damage. The Character can choose which Body Part is Targeted and the Amount of Damage is Determined by the Amount of HP dealt to Wall."
+  },
+  {
+   "b": "Magic",
+   "q": "The can be avoided with a Reactionary Roll against the Original Barrier Roll for Wall or defended against."
+  },
+  {
+   "b": "Magic",
+   "q": "Mana spent on Wall is returned upon its destruction."
+  }
+ ],
+ "v31.wallSpecs2": [
+  {
+   "b": "Magic",
+   "q": "Characters can choose to use a 50 Sided Dice in place of the Default 100 Sided Dice for a Barrier Roll and lowering the Cooldown to Cast Wall to 1 Turn. Additionally, the 100 Mana threshold for initiating a Barrier Roll is lowered to 50 Mana."
+  },
+  {
+   "b": "Magic",
+   "q": "All Near Physical Attacks are Reflected back at an Opponent, causing Unavoidable Damage to the Body Part used to make the Attack. For Physical Attacks made with a Ranged Weapon or Sharpshooter, the Character can choose which Body Part is Targeted."
+  },
+  {
+   "b": "Magic",
+   "q": "Bounce does not prevent Wall from being Damaged. Reflected Ranged Weapon and Sharpshooter Attacks can be avoided with a Reactionary Roll against the Original Barrier Roll for Wall or defended against."
+  },
+  {
+   "b": "Magic",
+   "q": "Can use Wall to protect All Near Allies within a Group."
+  },
+  {
+   "b": "Magic",
+   "q": "Repurpose Wall into an AOE Physical Attack capable of disrupting Penetration and Disabling Grapple Rolls for Any Opponent hit with it for 1 Turn. This can be done as long as Wall is Active. Damage is Equivalent to Remaining Wall HP."
+  },
+  {
+   "b": "Magic",
+   "q": "This will increase the Cooldown for Wall by 1 Turn."
+  }
+ ],
+ "v31.earplugs": [
+  {
+   "b": "Items",
+   "q": "Passive | Body Adornment | Weight: Feathery | OD: 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "What!? Huh!? Stuffing in these wax plugs will Negate the following Effects on the Character!"
+  },
+  {
+   "b": "Items",
+   "q": "- Come Get Some"
+  },
+  {
+   "b": "Items",
+   "q": "- High-Pitched Shriek"
+  },
+  {
+   "b": "Items",
+   "q": "- Ventriloquist"
+  },
+  {
+   "b": "Items",
+   "q": "- Attack Order"
+  },
+  {
+   "b": "Items",
+   "q": "- Animal Ears"
+  },
+  {
+   "b": "Items",
+   "q": "- Draconic Spirit: Debilitating Roar"
+  },
+  {
+   "b": "Items",
+   "q": "- Hypnotic Suggestion"
+  },
+  {
+   "b": "Items",
+   "q": "- Honeyed Words"
+  },
+  {
+   "b": "Items",
+   "q": "- Hypnagogic Tone"
+  },
+  {
+   "b": "Items",
+   "q": "- Help Me"
+  },
+  {
+   "b": "Items",
+   "q": "- Autosuggestion"
+  },
+  {
+   "b": "Items",
+   "q": "- Command"
+  },
+  {
+   "b": "Items",
+   "q": "- Task"
+  },
+  {
+   "b": "Items",
+   "q": "- Triggered"
+  },
+  {
+   "b": "Items",
+   "q": "- Brainwashing Headphones"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Outerwear | Weight: Feathery | OD: 5/5"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Outerwear | Weight: Light | OD: 2/2"
+  }
+ ],
+ "v31.taBoosts": [
+  {
+   "b": "Body",
+   "q": "While some Enemies use Tentacles as additional Appendages, there are Enemies whose existence is nothing but Tentacles. There are Three Different Types of Tentacle Monsters; Singular, Hydra, and Internal Organ."
+  },
+  {
+   "b": "Body",
+   "q": "Certain Tentacle Characteristics are given Additional Benefits when chosen together with Singular Type Tentacles Monsters."
+  },
+  {
+   "b": "Body",
+   "q": "Modification Tentacle | All Effects are Doubled."
+  },
+  {
+   "b": "Body",
+   "q": "Scrubber Tentacle | All Pleasure gained from Lewd Rolls are Doubled."
+  },
+  {
+   "b": "Body",
+   "q": "Milker Tentacle | Lewd Rolls will force the Heroine to Lactate. The Heroine will Roll a 25 Sided Dice to determine the amount of Mana Lost."
+  },
+  {
+   "b": "Body",
+   "q": "Bloom Tentacle | All Nipple or Clit Sensitivity Roll Penalty Results are Doubled."
+  },
+  {
+   "b": "Body",
+   "q": "Stalker Tentacle | First Grapple Attack in Battle is Unavoidable."
+  },
+  {
+   "b": "Body",
+   "q": "Spindly Tentacle | Can forcibly pull Far Heroines to Near for 0 Action."
+  },
+  {
+   "b": "Body",
+   "q": "Knotty Tentacle | Violate Attacks cannot be interrupted once Stage 3 of Penetration for either Ass or Pussy have been reached."
+  },
+  {
+   "b": "Body",
+   "q": "Bumpy Tentacle | +20 Sensitivity Roll on every Violate Attack."
+  },
+  {
+   "b": "Body",
+   "q": "Girthy Tentacle | All Violate Attacks used to Interrupt Attacks from the Heroine are Doubled."
+  },
+  {
+   "b": "Body",
+   "q": "Slippery Tentacle | +20 Violated Roll / -20 Grapple Roll"
+  }
+ ],
+ "v31.taActions": [
+  {
+   "b": "Body",
+   "q": "The Number of Actions a Hydra Type is capable of is equivalent to the Number of Tentacles above Zero HP."
+  },
+  {
+   "b": "Body",
+   "q": "Because of the sheer number of Tentacles they possess, they are able to perform Additional Extra Actions. The number of Actions that can be performed is determined by their Main Body Max HP. This is the formula:"
+  }
+ ],
+ "v31.taLewd": [
+  {
+   "b": "Body",
+   "q": "(Only One Can Be Chosen | Incompatible With Violate Focused)"
+  }
+ ],
+ "v31.border": [
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Metaphysical: Mind | Cost: 0 AP | Once Per Turn"
+  },
+  {
+   "b": "Magic",
+   "q": "Can freely Change Position while Threatened or Surrounded. Character must be able to Change Positions to use Portals."
+  }
+ ],
+ "v31.multiBreast": [
+  {
+   "b": "Body",
+   "q": "Requires Any Main Breast Characteristics."
+  },
+  {
+   "b": "Body",
+   "q": "Each Additional Pair of Breast they have will equate to a Bonus in MM, along with a Penalty in Evasion. The Amount is Determined by their Main Breast Size and Number of Additional Breast. Characters can have a Max of Six Extra Breasts. The Bigger and more Numerous the Breasts, the Bigger the Bonus and Penalty."
+  },
+  {
+   "b": "Body",
+   "q": "Ironing Board | 100 | -1"
+  },
+  {
+   "b": "Body",
+   "q": "Super Itty Bitty Tits | 125 | -2"
+  },
+  {
+   "b": "Body",
+   "q": "Itty Bitty Tits | 150 | -3"
+  },
+  {
+   "b": "Body",
+   "q": "Perfect Pear | 175 | -4"
+  },
+  {
+   "b": "Body",
+   "q": "Mana Jugs | 200 | -5"
+  },
+  {
+   "b": "Body",
+   "q": "Massive Mana Jugs | 225 | -6"
+  },
+  {
+   "b": "Body",
+   "q": "Gargantuan Mana Jugs | 250 | -7"
+  },
+  {
+   "b": "Body",
+   "q": "If the Character has chosen Any Main Nipple Characteristics, they will gain a Bonus in MR as well. The Same Multipliers for having Extra Pairs are applied to the MR Bonus."
+  },
+  {
+   "b": "Body",
+   "q": "The MR Bonus is Tripled with Supercharged: Nipples."
+  },
+  {
+   "b": "Body",
+   "q": "Inverted | 2"
+  },
+  {
+   "b": "Body",
+   "q": "Pancake | 4"
+  },
+  {
+   "b": "Body",
+   "q": "Teensy Nub | 6"
+  },
+  {
+   "b": "Body",
+   "q": "Lovely Teat | 8"
+  },
+  {
+   "b": "Body",
+   "q": "Suckable Gumballs | 10"
+  },
+  {
+   "b": "Body",
+   "q": "Protruding Gumballs | 12"
+  },
+  {
+   "b": "Body",
+   "q": "Massive Gumballs | 14"
+  }
+ ],
+ "v31.detach": [
+  {
+   "b": "Body",
+   "q": "A powerful enough blow against a Detachable Body Part can Remove it from the Character. The Damage inflicted must be Equal or Greater than Half (Rounded Down) of the Max Total HP of said Body Part."
+  },
+  {
+   "b": "Body",
+   "q": "Head | -20 | -20"
+  },
+  {
+   "b": "Body",
+   "q": "Arm | None | -20"
+  },
+  {
+   "b": "Body",
+   "q": "Lower Body (Hips & Legs) | Disabled | None"
+  },
+  {
+   "b": "Body",
+   "q": "Hips (Tail, Ass, & Genitalia) | -10 | -10"
+  },
+  {
+   "b": "Body",
+   "q": "Tail | -5 | -5"
+  },
+  {
+   "b": "Body",
+   "q": "Ass | -10 | None"
+  },
+  {
+   "b": "Body",
+   "q": "Genitalia | None | None"
+  },
+  {
+   "b": "Body",
+   "q": "Leg | -20 | None"
+  },
+  {
+   "b": "Body",
+   "q": "Tentacle | None | None"
+  },
+  {
+   "b": "Body",
+   "q": "Snake Body | -20 | -20"
+  }
+ ],
+ "v31.pkPens": [
+  {
+   "b": "Soul",
+   "q": "To gain access to Any Spell Tier, the Caster must be willing to sacrifice a portion of themselves in exchange for this Magic. Each Spell Tier gained will incur Penalties. There are Three Different Penalties that can be Chosen:"
+  },
+  {
+   "b": "Soul",
+   "q": "- Negative Roll Modifier. Affects Grapple, Escape, and Struggle."
+  },
+  {
+   "b": "Soul",
+   "q": "- HP Sacrifice. Lowers their Max HP."
+  },
+  {
+   "b": "Soul",
+   "q": "- Increased Sensitivity. Adds a Positive Modifier to All Sensitivity Rolls."
+  },
+  {
+   "b": "Soul",
+   "q": "Additional Bonuses are obtained if the Character chooses to burden themselves with further Penalties."
+  },
+  {
+   "b": "Soul",
+   "q": "Double Spell Damage of Chosen Spell Tier."
+  },
+  {
+   "b": "Soul",
+   "q": "Halve (Rounded Down) the Mana Cost of Chosen Spell Tier."
+  }
+ ],
+ "v31.pkTypes": [
+  {
+   "b": "Soul",
+   "q": "A Single-Target Combat Spell is able to Target One Body Part or Item."
+  },
+  {
+   "b": "Soul",
+   "q": "An Area-of-Effect (AOE) Combat Spell can Target All Characters or Items within a Group with either a Single Roll or a Roll for Each Target. Unlike Single-Target Combat Spells, AOEs can only Target the Main Body of a Character. Be careful when Casting an AOE as it will Target Allies if they are within the Same Group as the Opponents being Targeted."
+  },
+  {
+   "b": "Soul",
+   "q": "An Omni Combat Spell can Target All Characters and Items regardless of their Position. Only the Caster themself is safe. Similar to AOEs, they can only Target the Main Body."
+  },
+  {
+   "b": "Soul",
+   "q": "All Combat Spells are Immediate."
+  },
+  {
+   "b": "Soul",
+   "q": "Combat Spells have Five Different Casting Modes: Normal, Charge, Rapid, Power, and Dense."
+  },
+  {
+   "b": "Soul",
+   "q": "Incompatible with Utility Mage, Energy Blast and Magic Null."
+  }
+ ],
+ "v31.pkCharge": [
+  {
+   "b": "Soul",
+   "q": "Instead of Attacking, the Character can Spend 1 AP to Add the Spell Damage of a Chosen Tier to the Next Attack they or an Ally make. Any Elementals the Character has can also be Imbued to their Ally’s Next Offensive Roll."
+  },
+  {
+   "b": "Soul",
+   "q": "Instead of Attacking, the Character can Spend 1 AP to Add the Spell Damage of a Chosen Tier to the Next Attack they or an Ally make. Any Elementals the Character has can also be Imbued to their Ally’s Next Offensive Roll. … Charge is Lost if Succussfully Targeted with an Offensive Roll or if the Charged Offensive Roll Fails. Up to a Max of Three Charges can be held onto at a Time."
+  }
+ ],
+ "v31.pkPower": [{"b":"Soul","q":"Slow, but devastating if it hits. Triple Damage in exchange for Halving Roll (Rounded Down). … Incompatible with Utility Mage, Energy Blast and Magic Null."}],
+ "s31.nonHuman": [
+  {
+   "b": "Base",
+   "q": "Depending on what Characteristics are chosen, Additional Body Parts can be Targeted."
+  }
+ ],
+ "s31.restBreather": [
+  {
+   "b": "Base",
+   "q": "2 | A quick breather. | HP and Mana are Restored by a Quarter (Rounded Down) based on their Max."
+  }
+ ],
+ "s31.armorPiece": [{"b":"Items","q":"Armor Piece Passive | Equipped To: Varies | Weight: Varies"}],
+ "s31.weaponFeathery": [
+  {
+   "b": "Items",
+   "q": "Feathery | 0 | 4 | +4 | +8"
+  }
+ ],
+ "s31.voreMini": [
+  {
+   "b": "Body",
+   "q": "- Opponent has Super Mini or is under the Effects of Monumental / Magnificent Miniaturize."
+  }
+ ],
+ "s31.disarmReq": [{"b":"Body","q":"Disarming Smile Requires Sympathetic, Bleeding Heart, or Empath"}],
+ "s31.immortalCleave": [
+  {
+   "b": "Soul",
+   "q": "Cannot be Defeated with Cleave."
+  }
+ ],
+ "s31.leadWeight": [
+  {
+   "b": "Magic",
+   "q": "- Lead Weight Characters cannot be Repealed or Attracted to or by other Targets, but can Repel Targets from them and Attract Targets to them."
+  }
+ ],
+ "s31.fallenPerm": [
+  {
+   "b": "Magic",
+   "q": "- Permanent | Effect lasts for the Remainder of the Game."
   }
  ]
 }

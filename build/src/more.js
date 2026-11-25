@@ -138,6 +138,35 @@ function devour(p, kind) {
   return kind + " Stage " + s + ": " + DEVOUR[s];
 }
 
+// Embiggen / Miniaturize: the Height Characteristics they Disable (switched off while it lasts, like the Mech Suit's) and those
+// whose Roll Bonuses and Penalties they multiply (engine.js, by the effect's sizeX)
+const SIZE_OFF = {
+  1: ["Mini", "Shorty", "Petite", "Side Step", "Lost In The Crowd", "Ankle Biter"],
+  "-1": ["Lanky", "Statuesque", "Giant", "Unneeded Aggression", "Intimidation", "Long Reach"]
+};
+const SIZE_UP = {
+  1: ["Lanky", "Statuesque", "Giant", "Unneeded Aggression", "Intimidation"],
+  "-1": ["Mini", "Shorty", "Petite", "Side Step", "Ankle Biter"]
+};
+const sizeDir = st => {
+  const e = typeof fxFlag === "function" ? fxFlag(st, "heightShift") : null;
+  return e ? Math.sign(e.flags.heightShift | 0) : 0;
+};
+function sizeSync(st) {
+  const off = SIZE_OFF[sizeDir(st)] || [];
+  st.chars.forEach(x => {
+    const n = (BYKEY[x.key] || {}).n;
+    if (off.includes(n)) {
+      if (x.on !== false) {
+        x.on = false;
+        x.sizeOff = 1;
+      }
+    } else if (x.sizeOff) {
+      x.on = true;
+      delete x.sizeOff;
+    }
+  });
+}
 function sizeShift(t, tier, dir) {
   const i = tierN(tier),
     x = dir > 0 ? [2, 3, 4, 5, 5][i] : [2, 3, 4, 5, 6][i];
@@ -155,7 +184,10 @@ function sizeShift(t, tier, dir) {
     src: tabName(ST),
     tier,
     mods,
-    flags: Object.assign({ heightShift: dir * (i + 1) }, i === 4 ? (dir > 0 ? { bigMax: 1 } : { miniMax: 1 }) : {}),
+    flags: Object.assign(
+      { heightShift: dir * (i + 1), sizeX: x },
+      i === 4 ? (dir > 0 ? { bigMax: 1 } : { miniMax: 1 }) : {}
+    ),
     // Magic, Embiggen / Miniaturize: "If Cast as a Magnificent Spell, the Character under its influence will gain Super Giant /
     // Super Mini"
     ...(i === 4 ? { grant: [dir > 0 ? "Super Giant" : "Super Mini"] } : {}),
@@ -170,16 +202,26 @@ function sizeShift(t, tier, dir) {
   });
   if (!regFirst("resizeKeep", t, "all")) {
     if (i >= 2) {
+      // the exceptions: Enchanted Piercings and Enchanted Jewelry
+      const keep = o => /Enchanted/.test((BYKEY[o.key] && BYKEY[o.key].n) || "");
       if (dir > 0) {
         t.clothes.forEach(c => {
           for (const p in c.parts) c.parts[p].cd = 0;
         });
-        extra = " · clothing torn apart";
+        // Insertables Drop; Most Wearable Items have their Durability reduced to Zero (assumed ruling: their OD)
+        t.items.slice().forEach(o => {
+          if (!o.eq || o.dropped || keep(o) || !BYKEY[o.key]) return;
+          const ip = itemProps(BYKEY[o.key], o);
+          if (ip.ins) itemDrop(t, o, "grew");
+          else if (!ip.held && ip.od) o.od = 0;
+        });
+        extra = " · clothing torn apart, Insertables dropped, Wearables broken";
       } else {
         t.items.slice().forEach(o => {
-          if (!/Enchanted/.test((BYKEY[o.key] && BYKEY[o.key].n) || "")) itemDrop(t, o, "shrank");
+          if (!keep(o)) itemDrop(t, o, "shrank");
         });
-        extra = " · items dropped";
+        t.clothes.forEach(c => (c.eq = false)); // too small to wear anything: Dropping everything
+        extra = " · items and clothing dropped";
       }
     } else if (i === 1) {
       t.clothes.forEach(c => {
@@ -854,7 +896,7 @@ const MINION_CAT = [
 const DETACH = {
   "Head": { EVA: -20, OFF: -20 },
   "Arm": { OFF: -20 },
-  "Lower Body": { EVA: -100 },
+  "Lower Body": {}, // Evasion Disabled (below)
   "Hips": { EVA: -10, OFF: -10 },
   "Tail": { EVA: -5, OFF: -5 },
   "Ass": { EVA: -10 },
@@ -872,7 +914,14 @@ function detachSync(st) {
     const d = DETACH[Object.keys(DETACH).find(k => p.includes(k))] || {};
     for (const k in d) m[k] = (m[k] | 0) + d[k];
   });
-  addEffect(st, { name: "Detached parts", src: "Detachable", mods: m, note: "Detached: " + L.join(", ") });
+  const dis = L.some(p => p.includes("Lower Body")) ? ["EVA"] : [];
+  addEffect(st, {
+    name: "Detached parts",
+    src: "Detachable",
+    mods: m,
+    ...(dis.length ? { dis } : {}),
+    note: "Detached: " + L.join(", ")
+  });
 }
 
 // Rewind: snapshots of every sheet at the start of each of the caster's turns

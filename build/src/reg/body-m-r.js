@@ -257,6 +257,14 @@ const MB_NIP = {
 };
 REG("Multi-Breasted", {
   order: 5,
+  // the MM Bonus and Evasion Penalty row is Determined by their Main Breast Size: the tier follows the Main Breast Characteristic
+  sync(st, o) {
+    const b = st.chars.find(
+      x => x.on !== false && BYKEY[x.key] && BYKEY[x.key].g === "Breast" && BYKEY[x.key].s === "Main"
+    );
+    const i = b ? (BYKEY[o.key].t || []).findIndex(t => t[0] === BYKEY[b.key].n) : -1;
+    if (i >= 0) o.tier = i;
+  },
   // Milk Jugs and Mana lost during Lactation ×2 / ×4 / ×6 by extra pairs
   sensPre(st, o) {
     const zone = st.roll.zone || "P",

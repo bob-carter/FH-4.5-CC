@@ -1,10 +1,9 @@
-Full check: current v0.7.113.0 against HEAD (3a79aed)
-Goldens: 2439 / 2441 match; 2 differ: Physical:Gremlin|H (entry action: state/log), Physical:Gremlin|E (entry action: state/log)
+Full check: current v0.7.114.0 against HEAD (96dd78d)
+Goldens: 2436 / 2441 match; 5 differ: Magic:Embiggen|H (entry action: state/log), Magic:Embiggen|E (entry action: state/log), Magic:Miniaturize|H (entry action: state/log), Magic:Miniaturize|E (entry action: state/log), setup:toxin (victim turns: state/log)
 Interactions: 26 / 26 match
-Tables: 1 differences (474 entries)
-  ADV Cybernetics: differs
-Rules: 1428 / 1428 pass
+Tables: 2 differences (474 entries)
+  ABIL Border Crossing: differs
+  SR Vore-ior: differs
+Rules: 1468 / 1468 pass
 Files: 71 / 71 pass
-Registry warnings:
-  REG Refined Automatonic Pacification Equipment (R.A.P.E): hook slots need an order
-FAILED in 176 s
+FAILED in 237 s

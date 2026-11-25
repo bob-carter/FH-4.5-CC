@@ -11151,8 +11151,8 @@
    "where": "entry Earwear (its data / registry record)"
   },
   "Items|Earplugs|- All Custom Acoustikinesis: Audible Spells": {
-   "s": "built",
-   "where": "entry Earwear (its data / registry record)"
+   "s": "gap",
+   "why": "Earwear: Earplugs don't negate Custom Acoustikinesis Audible Spells (claim check v31)"
   },
   "Items|Earplugs|- Hypnotic Suggestion": {
    "s": "built",
@@ -24626,24 +24626,24 @@
    "where": "entry Detachable (its data / registry record)"
   },
   "Body|Separating|The Detachable Body Part can be Removed or Reattached by the Character themselves for 1 AP. Even whe": {
-   "s": "built",
-   "where": "entry Detachable (its data / registry record)"
+   "s": "gap",
+   "why": "Detachable: a Detached Body Part acting on its own (its own Actions at the Character's Dice Size) isn't modelled (claim check v31)"
   },
   "Body|Separating|All Reactionary Rolls are possible to perform for All Detached Body Parts. The exceptions are Ass an": {
-   "s": "built",
-   "where": "entry Detachable (its data / registry record)"
+   "s": "gap",
+   "why": "Detachable: Reactionary Rolls for Detached Body Parts (Evasion Disabled for Ass and Genitalia) aren't modelled (claim check v31)"
   },
   "Body|Separating|Others can forcibly Detach them as well. This can be done in Three Ways:": {
-   "s": "built",
-   "where": "entry Detachable (its data / registry record)"
+   "s": "text",
+   "why": "Detachable: a heading for the three ways"
   },
   "Body|Strong Impact|A powerful enough blow against a Detachable Body Part can Remove it from the Character. The Damage i": {
    "s": "built",
    "where": "entry Detachable (its data / registry record)"
   },
   "Body|Strong Impact|This method cannot be used to Remove their Ass or Genitalia. For the Lower Body or Hips, it would be": {
-   "s": "built",
-   "where": "entry Detachable (its data / registry record)"
+   "s": "gap",
+   "why": "Detachable: the Lower Body or Hips knocked off against the Main Body's Max HP isn't built (only single body parts) (claim check v31)"
   },
   "Body|Pull Off|Any Detachable Body Part that has been Bound by the Opponent can be ripped right off. To accomplish ": {
    "s": "gap",
@@ -24654,16 +24654,16 @@
    "why": "Detachable: others ripping a Bound part off (Grapple at double its HP; Lewd for Ass / Genitalia), Severed separating it, and Detached parts having their own Position aren't built (Body read claim by claim, 2026-10-29)"
   },
   "Body|Pull Off|Once Removed, the Opponent can either keep the now Detached Body Part or let it go. If let go, it wi": {
-   "s": "built",
-   "where": "entry Detachable (its data / registry record)"
+   "s": "gap",
+   "why": "Detachable: Pull Off (keeping or letting go of the Detached Body Part) isn't built (claim check v31)"
   },
   "Body|Sliced|Successful affliction of Severed will cause the Detachable Body Part to be easily separated. This wi": {
    "s": "gap",
    "why": "Detachable: others ripping a Bound part off (Grapple at double its HP; Lewd for Ass / Genitalia), Severed separating it, and Detached parts having their own Position aren't built (Body read claim by claim, 2026-10-29)"
   },
   "Body|Binding|Detached Body Parts can still be Bound. This will Disable its Evasion and allow it to be freely carr": {
-   "s": "built",
-   "where": "entry Detachable (its data / registry record)"
+   "s": "gap",
+   "why": "Detachable: Binding a Detached Body Part (carried around, not affecting the Character) isn't built (claim check v31)"
   },
   "Body|Effect Of Detached Body Parts On Character|Along with being unable to use the Detached Body Parts for Actions associated with them, the Charact": {
    "s": "built",
@@ -24710,8 +24710,8 @@
    "where": "entry Detachable (its data / registry record)"
   },
   "Body|Effect Of Detached Body Parts On Character|The upside is that Any Body Parts currently Detached from them are considered wholly separate from t": {
-   "s": "built",
-   "where": "entry Detachable (its data / registry record)"
+   "s": "gap",
+   "why": "Detachable: Detached Body Parts as wholly separate characters isn't modelled (claim check v31)"
   },
   "Body|Position & Movement|When Detached, they will have their own Position separate from the Main Body. Most are even capable ": {
    "s": "gap",
@@ -26786,8 +26786,8 @@
    "where": "entry Tentacle Abomination (its data / registry record)"
   },
   "Body|Singular Type|Requires Armless, Legless, and Headless.": {
-   "s": "built",
-   "where": "Tentacle Abomination: meta line (requirements and costs read from it)"
+   "s": "gap",
+   "why": "Tentacle Abomination: the Singular and Hydra Types don't Require Armless, Legless and Headless (claim check v31)"
   },
   "Body|Singular Type|This Enemy is the Tentacle. They do not have a Main Body or any other Body Parts. Instead, their bod": {
    "s": "gap",
@@ -26842,12 +26842,12 @@
    "where": "entry Tentacle Abomination (its data / registry record)"
   },
   "Body|Singular Type|Incompatible with All Koinos Kosmos and Humanoid Body Characteristics.": {
-   "s": "built",
-   "where": "entry Tentacle Abomination (its data / registry record)"
+   "s": "gap",
+   "why": "Tentacle Abomination: the Singular and Hydra Types aren't Incompatible with Koinos Kosmos and Humanoid Body Characteristics (claim check v31)"
   },
   "Body|Hydra Type|Requires Armless, Legless, and Headless.": {
-   "s": "built",
-   "where": "Tentacle Abomination: meta line (requirements and costs read from it)"
+   "s": "gap",
+   "why": "Tentacle Abomination: the Singular and Hydra Types don't Require Armless, Legless and Headless (claim check v31)"
   },
   "Body|Hydra Type|A strange Enemy whose being consists of multiple interconnected Tentacles. They do not have a Main B": {
    "s": "gap",
@@ -26858,8 +26858,8 @@
    "where": "Tentacle AP: a Tentacle at 0 HP takes away its AP (engine.js, v0.6.3.3) (gap reason reconciled 2026-11-15)"
   },
   "Body|Hydra Type|Incompatible with All Koinos Kosmos and Humanoid Body Characteristics.": {
-   "s": "built",
-   "where": "entry Tentacle Abomination (its data / registry record)"
+   "s": "gap",
+   "why": "Tentacle Abomination: the Singular and Hydra Types aren't Incompatible with Koinos Kosmos and Humanoid Body Characteristics (claim check v31)"
   },
   "Body|Internal Organ Type|Unlike the other Types, these have a Main Body and Any Number of Body Parts. The insides of this Ene": {
    "s": "gap",
@@ -26874,8 +26874,8 @@
    "where": "entry Tentacle Abomination (its data / registry record)"
   },
   "Body|Internal Organ Type|Although they possess an overwhelming amount of Tentacles, all of them share the Same Main and Secon": {
-   "s": "built",
-   "where": "entry Tentacle Abomination (its data / registry record)"
+   "s": "text",
+   "why": "Tentacle Abomination, Internal Organ: one shared Main and Secondary Tentacle pick (sheet layout, advanced.js)"
   },
   "Body|Internal Organ Type|If a Character has their Evasion Disabled, it can pull them Inside its Main Body for 1 AP. Once Insi": {
    "s": "gap",
@@ -36130,16 +36130,16 @@
    "where": "entry Wall (its data / registry record)"
   },
   "Magic|Wall|The following Traits can be used with Wall:": {
-   "s": "built",
-   "where": "entry Wall (its data / registry record)"
+   "s": "text",
+   "why": "Wall: the Traits that can be used with it (nothing to test: nothing stops them)"
   },
   "Magic|Wall|- Shield Mastery": {
-   "s": "built",
-   "where": "entry Wall (its data / registry record)"
+   "s": "text",
+   "why": "Wall: Shield Mastery can be used with it (nothing stops it)"
   },
   "Magic|Wall|- Blacksmith": {
-   "s": "built",
-   "where": "entry Wall (its data / registry record)"
+   "s": "text",
+   "why": "Wall: Blacksmith can be used with it (nothing stops it)"
   },
   "Magic|Wall|The following cannot be used while Wall is Active:": {
    "s": "built",
@@ -36202,8 +36202,8 @@
    "where": "entry Wall (its data / registry record)"
   },
   "Magic|Heart Protection|Incompatible.": {
-   "s": "built",
-   "where": "entry Wall (its data / registry record)"
+   "s": "text",
+   "why": "Wall: Heart Protection doesn't apply to Wall (wallSpec never reads it)"
   },
   "Magic|Barrier Burst|Repurpose Wall into an AOE Physical Attack capable of disrupting Penetration and Disabling Grapple R": {
    "s": "built",
@@ -36802,80 +36802,80 @@
    "where": "Border Crossing: meta line (requirements and costs read from it)"
   },
   "Magic|Movement|By making Two Rolls with a 100 Sided Dice, Two large Portals can be created at Any Two Positions, al": {
-   "s": "built",
-   "where": "entry Border Crossing (its data / registry record)"
+   "s": "gap",
+   "why": "Border Crossing: only the caster steps through the Portals; others stepping through and closing them early aren't built (claim check v31)"
   },
   "Magic|Movement|Can freely Change Position while Threatened or Surrounded. Character must be able to Change Position": {
    "s": "built",
    "where": "entry Border Crossing (its data / registry record)"
   },
   "Magic|Offensive Rolls|Instead of making an Offensive Roll, the Character can make Two Rolls with a 100 Sided Dice; one for": {
-   "s": "built",
-   "where": "entry Border Crossing (its data / registry record)"
+   "s": "gap",
+   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
   },
   "Magic|Offensive Rolls|For Violate, once the Character has reached Stage 1 Penetration, they will need to sustain the Porta": {
-   "s": "built",
-   "where": "entry Border Crossing (its data / registry record)"
+   "s": "gap",
+   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
   },
   "Magic|Offensive Rolls|Violate must be done with its own Roll after reaching Stage 1 Penetration. If they can no longer aff": {
-   "s": "built",
-   "where": "entry Border Crossing (its data / registry record)"
+   "s": "gap",
+   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
   },
   "Magic|Offensive Rolls|For Grapple Rolls involving Limbs, they will need to sustain the Portals if they wish to continue Bi": {
-   "s": "built",
-   "where": "entry Border Crossing (its data / registry record)"
+   "s": "gap",
+   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
   },
   "Magic|Offensive Rolls|Grapple must be done with its own Roll after Successfully Binding their Opponent. If they can no lon": {
-   "s": "built",
-   "where": "entry Border Crossing (its data / registry record)"
+   "s": "gap",
+   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
   },
   "Magic|Offensive Rolls|Characters can be forcibly pulled or pushed through Portals with the following:": {
-   "s": "built",
-   "where": "entry Border Crossing (its data / registry record)"
+   "s": "gap",
+   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
   },
   "Magic|Offensive Rolls|- Push & Pull": {
-   "s": "built",
-   "where": "entry Border Crossing (its data / registry record)"
+   "s": "gap",
+   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
   },
   "Magic|Offensive Rolls|- Fling": {
-   "s": "built",
-   "where": "entry Border Crossing (its data / registry record)"
+   "s": "gap",
+   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
   },
   "Magic|Offensive Rolls|- Shove!": {
-   "s": "built",
-   "where": "entry Border Crossing (its data / registry record)"
+   "s": "gap",
+   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
   },
   "Magic|Offensive Rolls|- Toss!": {
-   "s": "built",
-   "where": "entry Border Crossing (its data / registry record)"
+   "s": "gap",
+   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
   },
   "Magic|Offensive Rolls|- Slam!": {
-   "s": "built",
-   "where": "entry Border Crossing (its data / registry record)"
+   "s": "gap",
+   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
   },
   "Magic|Offensive Rolls|- Drag!": {
-   "s": "built",
-   "where": "entry Border Crossing (its data / registry record)"
+   "s": "gap",
+   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
   },
   "Magic|Offensive Rolls|- Lift": {
-   "s": "built",
-   "where": "entry Border Crossing (its data / registry record)"
+   "s": "gap",
+   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
   },
   "Magic|Offensive Rolls|- Sticky Goop: Sticky Rope": {
-   "s": "built",
-   "where": "entry Border Crossing (its data / registry record)"
+   "s": "gap",
+   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
   },
   "Magic|Offensive Rolls|- T.I.E.D.U.P": {
-   "s": "built",
-   "where": "entry Border Crossing (its data / registry record)"
+   "s": "gap",
+   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
   },
   "Magic|Offensive Rolls|- Rope": {
-   "s": "built",
-   "where": "entry Border Crossing (its data / registry record)"
+   "s": "gap",
+   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
   },
   "Magic|Offensive Rolls|- Leather Bullwhip": {
-   "s": "built",
-   "where": "entry Border Crossing (its data / registry record)"
+   "s": "gap",
+   "why": "Border Crossing: the Offensive Rolls through Portals (two d100 as the roll, Far / Distant Physical Targets, sustaining Violate and Grapple, pulling or pushing Characters through) aren't built (claim check v31)"
   },
   "Magic|Reroute|Active | Barrier Roll | Cost: 0 AP | Requires Portal Creation": {
    "s": "built",
@@ -41198,8 +41198,8 @@
    "where": "entry Embiggen (its data / registry record)"
   },
   "Magic|Vore-ior Interaction|If the Character has Vore-ior and is in the process of Swallowing an Opponent, the Opponent is immed": {
-   "s": "built",
-   "where": "entry Embiggen (its data / registry record)"
+   "s": "gap",
+   "why": "Embiggen: a Swallowed Opponent isn't spat out when a Magnificent Embiggen on the Vore-ior Character is canceled before Stage 6 (claim check v31)"
   },
   "Magic|Magnificent Spell Effect|If Cast as a Magnificent Spell, the Character under its influence will gain Super Giant.": {
    "s": "built",
@@ -42354,16 +42354,16 @@
    "where": "entry Carry! (its data / registry record)"
   },
   "Physical|Corruption Stage: Any|Dangerous Claws: Feet | +1. Must be capable of becoming Airborne. Will Disable Battle Dancer.": {
-   "s": "built",
-   "where": "entry Carry! (its data / registry record)"
+   "s": "gap",
+   "why": "Carry!: Dangerous Claws: Feet's +1 Carried Ally (needs Airborne, Disables Battle Dancer) isn't built (claim check v31)"
   },
   "Physical|Corruption Stage: Any|An Unlimited Number of Super Mini Characters can be Carried as long as the Character themself doesn'": {
    "s": "built",
    "where": "entry Carry! (its data / registry record)"
   },
   "Physical|Corruption Stage: Any|Characters Targeted by Offensive Rolls while Riding will use the Evasion Roll of the one being ridde": {
-   "s": "built",
-   "where": "entry Carry! (its data / registry record)"
+   "s": "gap",
+   "why": "Carry!: Riding Characters Targeted by Offensive Rolls don't use the Evasion Roll of the one being ridden (claim check v31)"
   },
   "Physical|Corruption Stage: Any|Riding Character cannot Target Opponents with Physical Actions unless they possess one of the follow": {
    "s": "built",
@@ -42390,8 +42390,8 @@
    "where": "entry Carry! (its data / registry record)"
   },
   "Physical|Corruption Stage: Any|Getting off or on a Character with 'Carry!' will Cost 1 AP. Alternatively, the Character with 'Carry": {
-   "s": "built",
-   "where": "entry Carry! (its data / registry record)"
+   "s": "gap",
+   "why": "Carry!: only the Carrier's 1 AP to place or remove an Ally is built; the Ally getting on or off for 1 AP isn't (claim check v31)"
   },
   "Physical|Corruption Stage: Any|Beware; the Character will be forced to drop their Allies if their Evasion is Disabled or they are D": {
    "s": "built",
@@ -42402,32 +42402,32 @@
    "why": "Carry!: forcibly placing an Opponent on the Character (Sinful or higher: Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words, Stage 6 Penetration) isn't built; only carrying an Ally (claim check v30 sample)"
   },
   "Physical|Corruption Stage: Sinful Or Higher|- Lift": {
-   "s": "built",
-   "where": "entry Carry! (its data / registry record)"
+   "s": "gap",
+   "why": "Carry!: forcing an Opponent to ride (Sinful or higher, by Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words or Stage 6 Penetration) and their getting off for 1 AP (not while Bound) aren't built (claim check v31)"
   },
   "Physical|Corruption Stage: Sinful Or Higher|- Teleportation": {
-   "s": "built",
-   "where": "entry Carry! (its data / registry record)"
+   "s": "gap",
+   "why": "Carry!: forcing an Opponent to ride (Sinful or higher, by Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words or Stage 6 Penetration) and their getting off for 1 AP (not while Bound) aren't built (claim check v31)"
   },
   "Physical|Corruption Stage: Sinful Or Higher|- Exchange": {
-   "s": "built",
-   "where": "entry Carry! (its data / registry record)"
+   "s": "gap",
+   "why": "Carry!: forcing an Opponent to ride (Sinful or higher, by Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words or Stage 6 Penetration) and their getting off for 1 AP (not while Bound) aren't built (claim check v31)"
   },
   "Physical|Corruption Stage: Sinful Or Higher|- Hypnotic Suggestion": {
-   "s": "built",
-   "where": "entry Carry! (its data / registry record)"
+   "s": "gap",
+   "why": "Carry!: forcing an Opponent to ride (Sinful or higher, by Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words or Stage 6 Penetration) and their getting off for 1 AP (not while Bound) aren't built (claim check v31)"
   },
   "Physical|Corruption Stage: Sinful Or Higher|- Honeyed Words": {
-   "s": "built",
-   "where": "entry Carry! (its data / registry record)"
+   "s": "gap",
+   "why": "Carry!: forcing an Opponent to ride (Sinful or higher, by Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words or Stage 6 Penetration) and their getting off for 1 AP (not while Bound) aren't built (claim check v31)"
   },
   "Physical|Corruption Stage: Sinful Or Higher|- Stage 6 Penetration": {
-   "s": "built",
-   "where": "entry Carry! (its data / registry record)"
+   "s": "gap",
+   "why": "Carry!: forcing an Opponent to ride (Sinful or higher, by Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words or Stage 6 Penetration) and their getting off for 1 AP (not while Bound) aren't built (claim check v31)"
   },
   "Physical|Corruption Stage: Sinful Or Higher|Opponents who have been forced to ride can remove themselves at the cost of 1 AP. However, if they a": {
-   "s": "built",
-   "where": "entry Carry! (its data / registry record)"
+   "s": "gap",
+   "why": "Carry!: forcing an Opponent to ride (Sinful or higher, by Lift, Teleportation, Exchange, Hypnotic Suggestion, Honeyed Words or Stage 6 Penetration) and their getting off for 1 AP (not while Bound) aren't built (claim check v31)"
   },
   "Physical|Passive|Their skill in riding is phenomenal. Characters riding on those who have 'Carry!' or a Bridled Equip": {
    "s": "built",
@@ -42554,8 +42554,8 @@
    "where": "entry Devious Trap (its data / registry record)"
   },
   "Physical|Shields|Effect: Protects Trap from Damage. Adds the HP of the Shield used and allows it to Negate Damage to ": {
-   "s": "built",
-   "where": "entry Devious Trap (its data / registry record)"
+   "s": "gap",
+   "why": "Devious Trap: its Shields (the Shield's HP added to the Trap, Damage Negation Dice of Max Trap HP ÷ 5) aren't built: the trap has no HP (claim check v31 sample)"
   },
   "Physical|Shields|Max Trap HP ÷ 5 = Damage Negation Dice Size (Rounded Down)": {
    "s": "built",
