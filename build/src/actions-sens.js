@@ -690,6 +690,10 @@ function rest(f, label) {
     const L = bcRest(ST, "short");
     if (L.length) log("Blessings & Curses", L.join(" · "));
   }
+  // Chaste Blessings: Strength lowered by failed Resistance Rolls is Restored upon a Successful Short Rest (Long Rest: longRest)
+  ST.bc.forEach(o => {
+    if (BYKEY[o.key] && BYKEY[o.key].b === "Blessing") o.temp = o.str;
+  });
 }
 
 function endTurn() {

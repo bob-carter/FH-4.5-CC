@@ -1712,8 +1712,8 @@
   ],
   [
    "Stop",
-   "1000 Mana per Activation; actions against the Caster fail; Iron Bell, Task and Command can't be used meanwhile.",
-   "Holding back the Damage and Effects on a Stopped Character until Stop is released; spending up to Three Turns in a Single Post."
+   "1000 Mana per Activation; actions against the Caster fail; Iron Bell, Task and Command can't be used meanwhile; Obedience Collar can't be used either; Holy, Demonic and an Active Haste are Immune.",
+   "Holding back the Damage and Effects on a Stopped Character until Stop is released; spending up to Three Turns in a Single Post; the Normal Turn Rules for the Caster and those Immune."
   ],
   [
    "Singularity",
@@ -1783,7 +1783,7 @@
   [
    "Minion Recruitment",
    "The Minion (category, HP or MM by the cost, Mastery's doubled stats); what it can't be given: the listed Body and Soul Characteristics, and only One Soul Characteristic.",
-   "The Humanoid Characteristics exclusion (Super Giant / Super Mini from Embiggen or Miniaturize allowed)."
+   "The Humanoid Characteristics exclusion (Super Giant / Super Mini from Embiggen or Miniaturize allowed); the Traits it can't be given (Heroine Fallen, Heroic Brainwashing, Life Devour, Level Drain, Idealized Form, Vehement Traits); Level / Category-based Characteristics deferring to the Creator; its Items staying in its Inventory."
   ],
   [
    "Profane (Item Modification)",
@@ -1994,6 +1994,61 @@
    "Mother Of A Thousand Young",
    "Tiredness and Mana Redirected to Womb as bonuses, Hormone Flood and Baby Bump negated, the d100 babies, Tiredness × babies after Birth.",
    "Her Resistance Roll against Impregnation Disabled (Impregnation is resolved by hand)."
+  ],
+  [
+   "Teleportation",
+   "Teleporting a Character it can Target; Teleporting away in place of an Evasion Roll (not against a top-20% roll).",
+   "Another Character only Once per Turn; Vertical Distance (Airborne, falling Items and Characters, catching them); freely Changing Position while Threatened or Surrounded."
+  ],
+  [
+   "Multi-Armed",
+   "Extra Arms' Actions, the bound-Arm penalties, Opponents' +5 per Extra Arm, its incompatibilities.",
+   "Multi-Tailed: Gradual (only Immediate is barred): ruling question."
+  ],
+  [
+   "Metallic Frame",
+   "Halved Sensitivity, its immunities and incompatibilities, its Damage Negation die, Rest not restoring HP.",
+   "Repairing HP with Mana or Tinker after Battle; Weapon, Shield, High Tech and Something Integration."
+  ],
+  [
+   "Hibernate",
+   "The Resistance Roll stage moves, Stage 1 penalties × Stage, Stage 6 only Resistance and Sensitivity.",
+   "The Stage 2–5 effects apply one Stage later, pending the Open ruling on the Stage table."
+  ],
+  [
+   "Heart Knight",
+   "The d100 and doublings, damage received halved.",
+   "Enduring Attacks during Penetration."
+  ],
+  [
+   "Projection",
+   "High-Pitched Shriek, Hypnotic Suggestion, Hypnagogic Tone and Help Me reaching Far and Distant Characters.",
+   "Ventriloquist, Debilitating Roar, Ronove: Dictate, Command, Task and Triggered at range."
+  ],
+  [
+   "Chaste Blessings",
+   "Blessing Strength by its level; −10 per failed Resistance Roll, restored by a Short or Long Rest.",
+   "A Blessing not placed on a Body Part with a Lewd Curse; Corrupt Transformation into a Lewd Curse."
+  ],
+  [
+   "Prehensile Tail",
+   "The Tail body part and its Tail AP (lost while Bound or at 0 HP); Serpentine Creature incompatibility.",
+   "The Tail types' effects (Muscular, Thin, Milking Organ, Bouncy, Mesmerizing, Desirable, Talented); Escape not freeing it and Evasion Disabled; the Tail's +20 Evasion."
+  ],
+  [
+   "Multi-Headed",
+   "Up to Seven Extra Heads; −10 per Head at 0 HP; +10 Attack against their Heads.",
+   "Each Head's own Main Characteristics; the Extra Bonuses for Certain Characteristics."
+  ],
+  [
+   "Habitual Defense",
+   "Armor Damage Negation × by Armor CD and unprotected parts; Direct Damage ×2 on Destroyed Armor.",
+   "Status Effects guaranteed on Destroyed Armor."
+  ],
+  [
+   "Enhanced Armory",
+   "Traits granted by the Item.",
+   "Its Sustained Spells Canceled when the Item is Dropped or reaches 0 ID."
   ]
  ],
  "boosts": [

@@ -412,8 +412,16 @@ REG("Sacratus", {
 REG("Schrödinger", {
   ability: {
     ok: () =>
-      !(fxFlag(ST, "stealth") || fxFlag(ST, "invisible") || fxNamed(ST, "Stop"))
-        ? "Only while unobserved (Invisible, Stealth, Stop…)"
+      // unobserved: Invisible, Casting Stop, Hidden with a Smoke Bomb, In a Void, Within a Black Box (and Stealth)
+      !(
+        fxFlag(ST, "stealth") ||
+        fxFlag(ST, "invisible") ||
+        fxNamed(ST, "Stop") ||
+        fxFlag(ST, "smoke") ||
+        fxFlag(ST, "hidden") ||
+        fxFlag(ST, "blackBox")
+      )
+        ? "Only while unobserved (Invisible, Stop, a Smoke Bomb, a Void, a Black Box, Stealth)"
         : TABS.some(t => ["Through The Veil", "Blind Savant", "Animal Ears", "Observant"].some(n => hasName(t, n)))
           ? "Someone can still perceive you"
           : "",
@@ -927,7 +935,7 @@ REG("Stillness", {
 });
 // Magic, Stop: "The following cannot be Activated while Stop is Active": Iron Bell, All Enthrallment Traits, Obedience Collar,
 // Task, Command. While anyone has Stop up, nobody rolls or casts those (Obedience Collar, an item, isn't read here)
-const STOP_NO = ["Iron Bell", "Task", "Command"];
+const STOP_NO = ["Iron Bell", "Obedience Collar", "Task", "Command"];
 REG("Stop", {
   order: 0, // explicit since v0.7.41.0: the default it always ran at
   always: {

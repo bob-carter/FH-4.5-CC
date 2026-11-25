@@ -16555,8 +16555,8 @@
    "where": "modification record (reg/mods.js): Gemstone Accessory"
   },
   "Items|Gemstone Accessory|When creating their Character Sheet, place the Additional Mana in its own section below their Main M": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Gemstone Accessory"
+   "s": "text",
+   "why": "Gemstone Accessory: where the Mana goes on the Character Sheet"
   },
   "Items|Enhanced Armory|Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item.": {
    "s": "built",
@@ -16583,8 +16583,8 @@
    "where": "modification record (reg/mods.js): Enhanced Armory"
   },
   "Items|Enhanced Armory|- Item has its ID reduced to Zero.": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Enhanced Armory"
+   "s": "gap",
+   "why": "Enhanced Armory: a Sustained Spell from an Enhanced Item isn't Canceled when the Item is Dropped or its ID reaches Zero (the Item's own rules for Canceling aren't built) (claim check v34 sample)"
   },
   "Items|Enhanced Armory|Traits with prerequisites can still be used without them as long as they are not dependent on a diff": {
    "s": "built",
@@ -22926,20 +22926,20 @@
    "where": "entry Prehensile Tail (its data / registry record)"
   },
   "Body|Physical Only|Muscular | +10 Extra Physical Damage.": {
-   "s": "built",
-   "where": "entry Prehensile Tail (its data / registry record)"
+   "s": "gap",
+   "why": "Prehensile Tail: the Tail types' effects (Muscular +10 EPD, Thin / Milking Organ / Bouncy / Mesmerizing / Desirable +1 AP, Talented Physical and Spells) aren't built (labels only) (claim check v34)"
   },
   "Body|Physical Only|Thin | +1 AP for Violate against Oral, Ass, or Pussy.": {
-   "s": "built",
-   "where": "entry Prehensile Tail (its data / registry record)"
+   "s": "gap",
+   "why": "Prehensile Tail: the Tail types' effects (Muscular +10 EPD, Thin / Milking Organ / Bouncy / Mesmerizing / Desirable +1 AP, Talented Physical and Spells) aren't built (labels only) (claim check v34)"
   },
   "Body|Physical Only|Milking Organ | +1 AP for Violate against Cock or Tentacle.": {
-   "s": "built",
-   "where": "entry Prehensile Tail (its data / registry record)"
+   "s": "gap",
+   "why": "Prehensile Tail: the Tail types' effects (Muscular +10 EPD, Thin / Milking Organ / Bouncy / Mesmerizing / Desirable +1 AP, Talented Physical and Spells) aren't built (labels only) (claim check v34)"
   },
   "Body|Physical Only|Bouncy | +1 AP for Position Changing.": {
-   "s": "built",
-   "where": "entry Prehensile Tail (its data / registry record)"
+   "s": "gap",
+   "why": "Prehensile Tail: the Tail types' effects (Muscular +10 EPD, Thin / Milking Organ / Bouncy / Mesmerizing / Desirable +1 AP, Talented Physical and Spells) aren't built (labels only) (claim check v34)"
   },
   "Body|Spell Only|Fluffy | +10 MR": {
    "s": "built",
@@ -22950,16 +22950,16 @@
    "where": "entry Prehensile Tail (its data / registry record)"
   },
   "Body|Spell Only|Mesmerizing | +1 AP for Hallucikinesis": {
-   "s": "built",
-   "where": "entry Prehensile Tail (its data / registry record)"
+   "s": "gap",
+   "why": "Prehensile Tail: the Tail types' effects (Muscular +10 EPD, Thin / Milking Organ / Bouncy / Mesmerizing / Desirable +1 AP, Talented Physical and Spells) aren't built (labels only) (claim check v34)"
   },
   "Body|Spell Only|Desirable | +1 AP for Erokinesis": {
-   "s": "built",
-   "where": "entry Prehensile Tail (its data / registry record)"
+   "s": "gap",
+   "why": "Prehensile Tail: the Tail types' effects (Muscular +10 EPD, Thin / Milking Organ / Bouncy / Mesmerizing / Desirable +1 AP, Talented Physical and Spells) aren't built (labels only) (claim check v34)"
   },
   "Body|Any|Talented | Can use both Physical Offensive Rolls and Spells.": {
-   "s": "built",
-   "where": "entry Prehensile Tail (its data / registry record)"
+   "s": "gap",
+   "why": "Prehensile Tail: the Tail types' effects (Muscular +10 EPD, Thin / Milking Organ / Bouncy / Mesmerizing / Desirable +1 AP, Talented Physical and Spells) aren't built (labels only) (claim check v34)"
   },
   "Body|Any|Healthy | +20 HP.": {
    "s": "built",
@@ -22974,12 +22974,12 @@
    "where": "entry Prehensile Tail (its data / registry record)"
   },
   "Body|Any|Beware; the Additional Action is temporarily lost if their Tail is Bound by a Grapple Roll or is Red": {
-   "s": "built",
-   "where": "entry Prehensile Tail (its data / registry record)"
+   "s": "gap",
+   "why": "Prehensile Tail: a Bound Tail can't be freed with an Escape Roll and Disables Evasion isn't built (its AP is lost) (claim check v34)"
   },
   "Body|Any|Their Tail can be Targeted with Lewd Rolls, forcing them to make Sensitivity Rolls. Thankfully, thei": {
-   "s": "built",
-   "where": "entry Prehensile Tail (its data / registry record)"
+   "s": "gap",
+   "why": "Prehensile Tail: the Tail's +20 Evasion against All Offensive Rolls isn't built (a note) (claim check v34)"
   },
   "Body|Any|Incompatible with Serpentine Creature.": {
    "s": "built",
@@ -23722,8 +23722,8 @@
    "where": "entry Multi-Armed (its data / registry record)"
   },
   "Body|Multi-Armed|- Multi-Tailed": {
-   "s": "built",
-   "where": "entry Multi-Armed (its data / registry record)"
+   "s": "gap",
+   "why": "Multi-Armed: its list bars Multi-Tailed, but only Multi-Tailed: Immediate is barred (Multi-Tailed's own list names Multi-Armed under Immediate only): ruling question open (claim check v34)"
   },
   "Body|Multi-Armed|- Multi-Tentacled": {
    "s": "built",
@@ -23846,32 +23846,32 @@
    "where": "entry Legless (its data / registry record)"
   },
   "Body|Multi-Headed|Each Head they have can be given their own Individual Main Characteristic of the following:": {
-   "s": "built",
-   "where": "entry Multi-Headed (its data / registry record)"
+   "s": "gap",
+   "why": "Multi-Headed: each Head's own Main Mind / Voice / Personality / Hair / Eyes / Lips isn't built (claim check v34)"
   },
   "Body|Multi-Headed|- Mind": {
-   "s": "built",
-   "where": "entry Multi-Headed (its data / registry record)"
+   "s": "gap",
+   "why": "Multi-Headed: each Head's own Main Mind / Voice / Personality / Hair / Eyes / Lips isn't built (claim check v34)"
   },
   "Body|Multi-Headed|- Voice": {
-   "s": "built",
-   "where": "entry Multi-Headed (its data / registry record)"
+   "s": "gap",
+   "why": "Multi-Headed: each Head's own Main Mind / Voice / Personality / Hair / Eyes / Lips isn't built (claim check v34)"
   },
   "Body|Multi-Headed|- Personality": {
-   "s": "built",
-   "where": "entry Multi-Headed (its data / registry record)"
+   "s": "gap",
+   "why": "Multi-Headed: each Head's own Main Mind / Voice / Personality / Hair / Eyes / Lips isn't built (claim check v34)"
   },
   "Body|Multi-Headed|- Hair": {
-   "s": "built",
-   "where": "entry Multi-Headed (its data / registry record)"
+   "s": "gap",
+   "why": "Multi-Headed: each Head's own Main Mind / Voice / Personality / Hair / Eyes / Lips isn't built (claim check v34)"
   },
   "Body|Multi-Headed|- Eyes": {
-   "s": "built",
-   "where": "entry Multi-Headed (its data / registry record)"
+   "s": "gap",
+   "why": "Multi-Headed: each Head's own Main Mind / Voice / Personality / Hair / Eyes / Lips isn't built (claim check v34)"
   },
   "Body|Multi-Headed|- Lips": {
-   "s": "built",
-   "where": "entry Multi-Headed (its data / registry record)"
+   "s": "gap",
+   "why": "Multi-Headed: each Head's own Main Mind / Voice / Personality / Hair / Eyes / Lips isn't built (claim check v34)"
   },
   "Body|Multi-Headed|Roll Bonuses and Penalties from Mind / Voice / Personality / Eyes for Each Head are calculated toget": {
    "s": "gap",
@@ -23882,8 +23882,8 @@
    "where": "entry Multi-Headed (its data / registry record)"
   },
   "Body|Multi-Headed|Certain Characteristics will grant Extra Bonuses when chosen. If a Character qualifies for Multiple ": {
-   "s": "built",
-   "where": "entry Multi-Headed (its data / registry record)"
+   "s": "gap",
+   "why": "Multi-Headed: the Extra Bonuses for Certain Characteristics aren't built (claim check v34)"
   },
   "Body|Multi-Headed|Motionless Casting | +1 Extra Spell Cast per Extra Head above 0 HP.": {
    "s": "gap",
@@ -25878,40 +25878,40 @@
    "where": "entry Metallic Frame (its data / registry record)"
   },
   "Body|Metallic Frame|Any Damage sustained can be repaired by spending Mana Equivalent to the Amount of HP Lost or with Ti": {
-   "s": "built",
-   "where": "entry Metallic Frame (its data / registry record)"
+   "s": "gap",
+   "why": "Metallic Frame: repairing HP with Mana (Equivalent to the HP Lost) or Tinker after Battle isn't built (claim check v34)"
   },
   "Body|Metallic Frame|Weapon, Shield, High Tech, & Something Integration": {
-   "s": "built",
-   "where": "entry Metallic Frame (its data / registry record)"
+   "s": "gap",
+   "why": "Metallic Frame: Weapon, Shield, High Tech and Something Integration (assigned to a Body Part, Toggled for 1 AP, damaged on top-20% hits, Traits of Enhanced / Malice Infused / Tsukumogami Items) isn't built (only Cybernetics has it) (claim check v34)"
   },
   "Body|Metallic Frame|Weapons, Shields, High Tech, and Something Items earned during Character Creation or during roleplay": {
-   "s": "built",
-   "where": "entry Metallic Frame (its data / registry record)"
+   "s": "gap",
+   "why": "Metallic Frame: Weapon, Shield, High Tech and Something Integration (assigned to a Body Part, Toggled for 1 AP, damaged on top-20% hits, Traits of Enhanced / Malice Infused / Tsukumogami Items) isn't built (only Cybernetics has it) (claim check v34)"
   },
   "Body|Metallic Frame|Instead of Equipping, they can be Toggled On and Off. Toggling Cost 1 AP. The Item can only be Integ": {
-   "s": "built",
-   "where": "entry Metallic Frame (its data / registry record)"
+   "s": "gap",
+   "why": "Metallic Frame: Weapon, Shield, High Tech and Something Integration (assigned to a Body Part, Toggled for 1 AP, damaged on top-20% hits, Traits of Enhanced / Malice Infused / Tsukumogami Items) isn't built (only Cybernetics has it) (claim check v34)"
   },
   "Body|Metallic Frame|While Toggled On, there is a chance it can be Damaged whenever the Body Part it is Integrated with i": {
-   "s": "built",
-   "where": "entry Metallic Frame (its data / registry record)"
+   "s": "gap",
+   "why": "Metallic Frame: Weapon, Shield, High Tech and Something Integration (assigned to a Body Part, Toggled for 1 AP, damaged on top-20% hits, Traits of Enhanced / Malice Infused / Tsukumogami Items) isn't built (only Cybernetics has it) (claim check v34)"
   },
   "Body|Metallic Frame|HP / ID can be Restored using anything that Affects Items or Themselves.": {
-   "s": "built",
-   "where": "entry Metallic Frame (its data / registry record)"
+   "s": "gap",
+   "why": "Metallic Frame: Weapon, Shield, High Tech and Something Integration (assigned to a Body Part, Toggled for 1 AP, damaged on top-20% hits, Traits of Enhanced / Malice Infused / Tsukumogami Items) isn't built (only Cybernetics has it) (claim check v34)"
   },
   "Body|Metallic Frame|Traits from Enhanced or Malice Infused Items can be used regardless if the Item itself is Toggled On": {
-   "s": "built",
-   "where": "entry Metallic Frame (its data / registry record)"
+   "s": "gap",
+   "why": "Metallic Frame: Weapon, Shield, High Tech and Something Integration (assigned to a Body Part, Toggled for 1 AP, damaged on top-20% hits, Traits of Enhanced / Malice Infused / Tsukumogami Items) isn't built (only Cybernetics has it) (claim check v34)"
   },
   "Body|Metallic Frame|Characteristics from Tsukumogami Items can be Disabled or Enabled for 1 AP regardless if the Item it": {
-   "s": "built",
-   "where": "entry Metallic Frame (its data / registry record)"
+   "s": "gap",
+   "why": "Metallic Frame: Weapon, Shield, High Tech and Something Integration (assigned to a Body Part, Toggled for 1 AP, damaged on top-20% hits, Traits of Enhanced / Malice Infused / Tsukumogami Items) isn't built (only Cybernetics has it) (claim check v34)"
   },
   "Body|Metallic Frame|Cannot Integrate Power Armor Pieces.": {
-   "s": "built",
-   "where": "entry Metallic Frame (its data / registry record)"
+   "s": "gap",
+   "why": "Metallic Frame: Weapon, Shield, High Tech and Something Integration (assigned to a Body Part, Toggled for 1 AP, damaged on top-20% hits, Traits of Enhanced / Malice Infused / Tsukumogami Items) isn't built (only Cybernetics has it) (claim check v34)"
   },
   "Body|Metallic Frame|Refined Automatonic Pacification Equipment (R.A.P.E)": {
    "s": "built",
@@ -28071,8 +28071,8 @@
    "why": "Magical Girl Transformation: the Relic isn't on the sheet; becoming Fallen at Damned is a tier picked by hand; Fallen vs Pure (rolls ×2, damage taken ×2) isn't applied; and Sacratus / Cleanse / Purify / Exonerate never treat her as Fallen: the code looks for an entry named \"Fallen Magical Girl\", which doesn't exist (Fallen is this entry's tier) (Soul read claim by claim, 2026-10-29)"
   },
   "Soul|Corruption Points Earned: +10|This new corrupted power does come at a price. Certain Traits have Unique Properties when used again": {
-   "s": "built",
-   "where": "entry Magical Girl Transformation (its data / registry record)"
+   "s": "text",
+   "why": "Magical Girl Transformation: a heading (the Traits with Unique Properties against a Fallen Magical Girl are those Traits' own lines)"
   },
   "Soul|Corruption Points Earned: +10|Sacratus | Inflicts Double Damage. Quadruple Damage if combined with Demonic or Undead. Instant Defe": {
    "s": "built",
@@ -31809,8 +31809,8 @@
    "where": "entry Habitual Defense (its data / registry record)"
   },
   "Soul|Max Total Armor Pieces CD|Because of how reliant they are on their Armor protecting them, this leaves them quite vulnerable wh": {
-   "s": "built",
-   "where": "entry Habitual Defense (its data / registry record)"
+   "s": "gap",
+   "why": "Habitual Defense: Status Effects guaranteed on a Body Part wearing Destroyed Armor isn't built (the Direct Damage ×2 is) (claim check v34)"
   },
   "Soul|Transformative Mech Suit|Requires Cybernetics. Prevents Armor Pieces from being Equipped.": {
    "s": "gap",
@@ -32793,44 +32793,44 @@
    "where": "entry Minion Recruitment (its data / registry record)"
   },
   "Soul|Soul Characteristics|Minions with Characteristics that base certain aspects of it on the Level or Enemy Category of the b": {
-   "s": "built",
-   "where": "entry Minion Recruitment (its data / registry record)"
+   "s": "gap",
+   "why": "Minion Recruitment: Characteristics based on Level or Enemy Category deferring to the Creator's isn't built (claim check v34)"
   },
   "Soul|Traits|A Minion can be given Most Traits. Magic and Physical Traits that require a Certain Stage of Corrupt": {
    "s": "built",
    "where": "entry Minion Recruitment (its data / registry record)"
   },
   "Soul|Traits|Minions cannot be given the following:": {
-   "s": "built",
-   "where": "entry Minion Recruitment (its data / registry record)"
+   "s": "gap",
+   "why": "Minion Recruitment: the Traits a Minion can't be given (Heroine Fallen, Heroic Brainwashing, Life Devour, Level Drain, Idealized Form, Vehement Traits) aren't enforced (claim check v34)"
   },
   "Soul|Traits|- Heroine Fallen": {
-   "s": "built",
-   "where": "entry Minion Recruitment (its data / registry record)"
+   "s": "gap",
+   "why": "Minion Recruitment: the Traits a Minion can't be given (Heroine Fallen, Heroic Brainwashing, Life Devour, Level Drain, Idealized Form, Vehement Traits) aren't enforced (claim check v34)"
   },
   "Soul|Traits|- Heroic Brainwashing": {
-   "s": "built",
-   "where": "entry Minion Recruitment (its data / registry record)"
+   "s": "gap",
+   "why": "Minion Recruitment: the Traits a Minion can't be given (Heroine Fallen, Heroic Brainwashing, Life Devour, Level Drain, Idealized Form, Vehement Traits) aren't enforced (claim check v34)"
   },
   "Soul|Traits|- Life Devour": {
-   "s": "built",
-   "where": "entry Minion Recruitment (its data / registry record)"
+   "s": "gap",
+   "why": "Minion Recruitment: the Traits a Minion can't be given (Heroine Fallen, Heroic Brainwashing, Life Devour, Level Drain, Idealized Form, Vehement Traits) aren't enforced (claim check v34)"
   },
   "Soul|Traits|- Level Drain": {
-   "s": "built",
-   "where": "entry Minion Recruitment (its data / registry record)"
+   "s": "gap",
+   "why": "Minion Recruitment: the Traits a Minion can't be given (Heroine Fallen, Heroic Brainwashing, Life Devour, Level Drain, Idealized Form, Vehement Traits) aren't enforced (claim check v34)"
   },
   "Soul|Traits|- Idealized Form": {
-   "s": "built",
-   "where": "entry Minion Recruitment (its data / registry record)"
+   "s": "gap",
+   "why": "Minion Recruitment: the Traits a Minion can't be given (Heroine Fallen, Heroic Brainwashing, Life Devour, Level Drain, Idealized Form, Vehement Traits) aren't enforced (claim check v34)"
   },
   "Soul|Traits|- Vehement Traits": {
-   "s": "built",
-   "where": "entry Minion Recruitment (its data / registry record)"
+   "s": "gap",
+   "why": "Minion Recruitment: the Traits a Minion can't be given (Heroine Fallen, Heroic Brainwashing, Life Devour, Level Drain, Idealized Form, Vehement Traits) aren't enforced (claim check v34)"
   },
   "Soul|Items|A Minion can be Equipped with Items. These Items will have to be sourced by the Creator themselves i": {
-   "s": "built",
-   "where": "entry Minion Recruitment (its data / registry record)"
+   "s": "gap",
+   "why": "Minion Recruitment: Items in a Minion's possession staying in its Inventory and inaccessible isn't built (claim check v34)"
   },
   "Soul|Otherworldly Entity|The Character can temporarily call forth a being from beyond their world to smite Opponents. When Su": {
    "s": "built",
@@ -36510,16 +36510,16 @@
    "why": "Stop: spending Multiple Turns (up to Three) in a Single Post isn't built; it lasts 1 turn (the partial table)"
   },
   "Magic|Stop|- Character has a Max of Four Actions per Turn. They Activate Stop and use Eight Single-Target Attac": {
-   "s": "built",
-   "where": "entry Stop (its data / registry record)"
+   "s": "text",
+   "why": "Stop: an example of counting Turns and Activations in a Post (play procedure)"
   },
   "Magic|Stop|- Character has a Max of Four Actions per Turn. They Activate Stop and use Four AOE Attacks in their": {
-   "s": "built",
-   "where": "entry Stop (its data / registry record)"
+   "s": "text",
+   "why": "Stop: an example of counting Turns and Activations in a Post (play procedure)"
   },
   "Magic|Stop|- Character has a Max of Four Actions per Turn. They Activate Stop and use Four Single-Target Attack": {
-   "s": "built",
-   "where": "entry Stop (its data / registry record)"
+   "s": "text",
+   "why": "Stop: an example of counting Turns and Activations in a Post (play procedure)"
   },
   "Magic|Stop|All Damage and Effects imposed on a Stopped Character are delayed until Stop is released. Opponents ": {
    "s": "gap",
@@ -36574,8 +36574,8 @@
    "where": "entry Stop (its data / registry record)"
   },
   "Magic|Stop|If there are Any Character Immune to Stop during Battle, the Normal Turn Rules will be applied on th": {
-   "s": "built",
-   "where": "entry Stop (its data / registry record)"
+   "s": "gap",
+   "why": "Stop: the Normal Turn Rules for the Caster and Characters Immune to it aren't built (play procedure) (claim check v34)"
   },
   "Magic|Stop|Allows Character to Defend against Attacks during Penetration.": {
    "s": "built",
@@ -36694,40 +36694,40 @@
    "where": "entry Teleportation (its data / registry record)"
   },
   "Magic|Freedom Of Movement|While the Caster can freely Teleport themselves as many times they are able to on Their Turn, they c": {
-   "s": "built",
-   "where": "entry Teleportation (its data / registry record)"
+   "s": "gap",
+   "why": "Teleportation: Teleporting Another Character only Once per Turn isn't enforced (claim check v34)"
   },
   "Magic|Vertical Distance|A Character or Item can be made Airborne by Teleporting it upward. Items will receive 20 Physical Di": {
-   "s": "built",
-   "where": "entry Teleportation (its data / registry record)"
+   "s": "gap",
+   "why": "Teleportation: Vertical Distance (made Airborne, Items and Characters falling at the end of the turn for Direct Damage and Knock Down, caught with the listed Traits; Apparel but Armor unharmed) isn't built (claim check v34)"
   },
   "Magic|Vertical Distance|- Unseen Hand": {
-   "s": "built",
-   "where": "entry Teleportation (its data / registry record)"
+   "s": "gap",
+   "why": "Teleportation: Vertical Distance (made Airborne, Items and Characters falling at the end of the turn for Direct Damage and Knock Down, caught with the listed Traits; Apparel but Armor unharmed) isn't built (claim check v34)"
   },
   "Magic|Vertical Distance|- Teleportation": {
-   "s": "built",
-   "where": "entry Teleportation (its data / registry record)"
+   "s": "gap",
+   "why": "Teleportation: Vertical Distance (made Airborne, Items and Characters falling at the end of the turn for Direct Damage and Knock Down, caught with the listed Traits; Apparel but Armor unharmed) isn't built (claim check v34)"
   },
   "Magic|Vertical Distance|- Reverse": {
-   "s": "built",
-   "where": "entry Teleportation (its data / registry record)"
+   "s": "gap",
+   "why": "Teleportation: Vertical Distance (made Airborne, Items and Characters falling at the end of the turn for Direct Damage and Knock Down, caught with the listed Traits; Apparel but Armor unharmed) isn't built (claim check v34)"
   },
   "Magic|Vertical Distance|- Exchange": {
-   "s": "built",
-   "where": "entry Teleportation (its data / registry record)"
+   "s": "gap",
+   "why": "Teleportation: Vertical Distance (made Airborne, Items and Characters falling at the end of the turn for Direct Damage and Knock Down, caught with the listed Traits; Apparel but Armor unharmed) isn't built (claim check v34)"
   },
   "Magic|Vertical Distance|- Portal Creation": {
-   "s": "built",
-   "where": "entry Teleportation (its data / registry record)"
+   "s": "gap",
+   "why": "Teleportation: Vertical Distance (made Airborne, Items and Characters falling at the end of the turn for Direct Damage and Knock Down, caught with the listed Traits; Apparel but Armor unharmed) isn't built (claim check v34)"
   },
   "Magic|Vertical Distance|All Apparel, with the exception of Armor, will be left unharmed by the fall.": {
-   "s": "built",
-   "where": "entry Teleportation (its data / registry record)"
+   "s": "gap",
+   "why": "Teleportation: Vertical Distance (made Airborne, Items and Characters falling at the end of the turn for Direct Damage and Knock Down, caught with the listed Traits; Apparel but Armor unharmed) isn't built (claim check v34)"
   },
   "Magic|Vertical Distance|Characters, however, at the End of Their Turn will fall and sustain Physical Direct Damage to All Bo": {
-   "s": "built",
-   "where": "entry Teleportation (its data / registry record)"
+   "s": "gap",
+   "why": "Teleportation: Vertical Distance (made Airborne, Items and Characters falling at the end of the turn for Direct Damage and Knock Down, caught with the listed Traits; Apparel but Armor unharmed) isn't built (claim check v34)"
   },
   "Magic|Vertical Distance|Teleporting can be used to keep Characters or Items Airborne or safely Ground them.": {
    "s": "gap",
@@ -36738,8 +36738,8 @@
    "where": "entry Teleportation (its data / registry record)"
   },
   "Magic|Defensive Ability|Can freely Change Position while Threatened or Surrounded.": {
-   "s": "built",
-   "where": "entry Teleportation (its data / registry record)"
+   "s": "gap",
+   "why": "Teleportation: freely Changing Position while Threatened or Surrounded isn't built (the caster's own Teleport goes through Move) (claim check v34)"
   },
   "Magic|Exchange|Active | Neutral Action | Immediate Spell | Single-Target | Tier: Monumental | Undodgeable": {
    "s": "built",
@@ -38730,20 +38730,20 @@
    "where": "entry Hibernate (its data / registry record)"
   },
   "Magic|Corruption Stage: Blemished Or Higher|Stage 2 | Eyes drooping. | Spell Damage Halved (Rounded Down).": {
-   "s": "built",
-   "where": "entry Hibernate (its data / registry record)"
+   "s": "gap",
+   "why": "Hibernate: the Stage 2–5 effects apply one Stage later in the sheet (Spell Damage halved from Stage 3, Physical from 4, Rolls twice and AP doubled from 5), pending the Open ruling on the Stage table's alignment (claim check v34)"
   },
   "Magic|Corruption Stage: Blemished Or Higher|Stage 3 | Nodding off. | Physical Damage Halved (Rounded Down).": {
-   "s": "built",
-   "where": "entry Hibernate (its data / registry record)"
+   "s": "gap",
+   "why": "Hibernate: the Stage 2–5 effects apply one Stage later in the sheet (Spell Damage halved from Stage 3, Physical from 4, Rolls twice and AP doubled from 5), pending the Open ruling on the Stage table's alignment (claim check v34)"
   },
   "Magic|Corruption Stage: Blemished Or Higher|Stage 4 | Completely exhausted. | All Rolls, with the exception of Sensitivity, are done Twice. Lowe": {
-   "s": "built",
-   "where": "entry Hibernate (its data / registry record)"
+   "s": "gap",
+   "why": "Hibernate: the Stage 2–5 effects apply one Stage later in the sheet (Spell Damage halved from Stage 3, Physical from 4, Rolls twice and AP doubled from 5), pending the Open ruling on the Stage table's alignment (claim check v34)"
   },
   "Magic|Corruption Stage: Blemished Or Higher|Stage 5 | Barely conscious. | AP Cost is Doubled.": {
-   "s": "built",
-   "where": "entry Hibernate (its data / registry record)"
+   "s": "gap",
+   "why": "Hibernate: the Stage 2–5 effects apply one Stage later in the sheet (Spell Damage halved from Stage 3, Physical from 4, Rolls twice and AP doubled from 5), pending the Open ruling on the Stage table's alignment (claim check v34)"
   },
   "Magic|Corruption Stage: Blemished Or Higher|Stage 6 | Dead asleep. | Can only make Resistance and Sensitivity Rolls. All other Actions Disabled.": {
    "s": "built",
@@ -38786,28 +38786,28 @@
    "why": "Heart Knight: Status Effects and Sensitivity results being ignored are applied by hand (its note says so) (Magic, Physical and Curses read claim by claim, 2026-10-29)"
   },
   "Magic|Corruption Stage: Blemished Or Higher|- Can Endure Attacks during Penetration.": {
-   "s": "built",
-   "where": "entry Heart Knight (its data / registry record)"
+   "s": "gap",
+   "why": "Heart Knight: Enduring Attacks during Penetration isn't built (claim check v34)"
   },
   "Magic|Corruption Stage: Blemished Or Higher|This immense power comes from their complete, unwavering devotion to the Caster. As such, Heart Knig": {
-   "s": "built",
-   "where": "entry Heart Knight (its data / registry record)"
+   "s": "text",
+   "why": "Heart Knight: the trance's roleplay behaviour"
   },
   "Magic|Corruption Stage: Blemished Or Higher|- Only using Support Spells on the Caster.": {
-   "s": "built",
-   "where": "entry Heart Knight (its data / registry record)"
+   "s": "text",
+   "why": "Heart Knight: the trance's roleplay behaviour"
   },
   "Magic|Corruption Stage: Blemished Or Higher|- Ignoring anyone in need of help that is not the Caster.": {
    "s": "flavour",
    "why": "Phase 1 sample 2026-11-15: how Heart Knight's trance makes allies behave (roleplay)"
   },
   "Magic|Corruption Stage: Blemished Or Higher|- Always remaining Near the Caster regardless of how invaluable they would be in a Different Positio": {
-   "s": "built",
-   "where": "entry Heart Knight (its data / registry record)"
+   "s": "text",
+   "why": "Heart Knight: the trance's roleplay behaviour"
   },
   "Magic|Corruption Stage: Blemished Or Higher|- Wasting their Turn fawning over the Caster if they are not being Targeted by Any Opponents.": {
-   "s": "built",
-   "where": "entry Heart Knight (its data / registry record)"
+   "s": "text",
+   "why": "Heart Knight: the trance's roleplay behaviour"
   },
   "Magic|Corruption Stage: Perverse Or Higher|Active | Neutral Action | Metaphysical: Voice | Cost: 0 AP To Toggle On Or Off | Once Per Turn": {
    "s": "built",
@@ -39350,16 +39350,16 @@
    "where": "entry Projection (its data / registry record)"
   },
   "Magic|Passive|- Ventriloquist": {
-   "s": "built",
-   "where": "entry Projection (its data / registry record)"
+   "s": "gap",
+   "why": "Projection: Ventriloquist, Debilitating Roar, Ronove: Dictate, Command, Task and Triggered reaching Far and Distant Characters isn't built (only Shriek, Hypnotic Suggestion, Hypnagogic Tone and Help Me) (claim check v34)"
   },
   "Magic|Passive|- Draconic Spirit: Debilitating Roar": {
-   "s": "built",
-   "where": "entry Projection (its data / registry record)"
+   "s": "gap",
+   "why": "Projection: Ventriloquist, Debilitating Roar, Ronove: Dictate, Command, Task and Triggered reaching Far and Distant Characters isn't built (only Shriek, Hypnotic Suggestion, Hypnagogic Tone and Help Me) (claim check v34)"
   },
   "Magic|Passive|- Ronove: Dictate": {
-   "s": "built",
-   "where": "entry Projection (its data / registry record)"
+   "s": "gap",
+   "why": "Projection: Ventriloquist, Debilitating Roar, Ronove: Dictate, Command, Task and Triggered reaching Far and Distant Characters isn't built (only Shriek, Hypnotic Suggestion, Hypnagogic Tone and Help Me) (claim check v34)"
   },
   "Magic|Passive|- Hypnotic Suggestion": {
    "s": "built",
@@ -39374,16 +39374,16 @@
    "where": "entry Projection (its data / registry record)"
   },
   "Magic|Passive|- Command": {
-   "s": "built",
-   "where": "entry Projection (its data / registry record)"
+   "s": "gap",
+   "why": "Projection: Ventriloquist, Debilitating Roar, Ronove: Dictate, Command, Task and Triggered reaching Far and Distant Characters isn't built (only Shriek, Hypnotic Suggestion, Hypnagogic Tone and Help Me) (claim check v34)"
   },
   "Magic|Passive|- Task": {
-   "s": "built",
-   "where": "entry Projection (its data / registry record)"
+   "s": "gap",
+   "why": "Projection: Ventriloquist, Debilitating Roar, Ronove: Dictate, Command, Task and Triggered reaching Far and Distant Characters isn't built (only Shriek, Hypnotic Suggestion, Hypnagogic Tone and Help Me) (claim check v34)"
   },
   "Magic|Passive|- Triggered": {
-   "s": "built",
-   "where": "entry Projection (its data / registry record)"
+   "s": "gap",
+   "why": "Projection: Ventriloquist, Debilitating Roar, Ronove: Dictate, Command, Task and Triggered reaching Far and Distant Characters isn't built (only Shriek, Hypnotic Suggestion, Hypnagogic Tone and Help Me) (claim check v34)"
   },
   "Magic|Detox|Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Minor": {
    "s": "built",
@@ -47990,16 +47990,16 @@
    "where": "a Blessing adds its Strength to the EP needed when self-given (bc.js blessEP; bless.self), Strength tiers up to 100"
   },
   "Curses|Blessing Placement|Chaste Blessings manifest as benignant Tattoos on the Body of the Character. Their placement is Dete": {
-   "s": "built",
-   "where": "a Blessing's placement (its location)"
+   "s": "gap",
+   "why": "Chaste Blessings: a Blessing can't be placed on a Body Part that has a Lewd Curse isn't enforced (claim check v34)"
   },
   "Curses|Corrupt Transformation|Chaste Blessings cannot be Removed once bestowed. They can, however, be Corrupted into their Lewd Co": {
-   "s": "built",
-   "where": "a Curse on a Blessing's body part: Resistance by the Blessing, −10 Strength per failed roll until a rest, transformed into its Counterpart at its original Strength (bc.js curseLanded)"
+   "s": "gap",
+   "why": "Chaste Blessings: Corrupt Transformation (a concentrated Miasma, a Curse applied where a Blessing dwells, the Blessing turning into its Curse Counterpart at its Original Strength) isn't built (claim check v34)"
   },
   "Curses|Corrupt Transformation|Any attempt to apply a Curse upon a Body Part where a Chaste Blessing dwells has the potential to Tr": {
-   "s": "built",
-   "where": "a Curse on a Blessing's body part: Resistance by the Blessing, −10 Strength per failed roll until a rest, transformed into its Counterpart at its original Strength (bc.js curseLanded)"
+   "s": "gap",
+   "why": "Chaste Blessings: Corrupt Transformation (a concentrated Miasma, a Curse applied where a Blessing dwells, the Blessing turning into its Curse Counterpart at its Original Strength) isn't built (claim check v34)"
   },
   "Curses|Corrupt Transformation|It is not wise to solely depend on the Chaste Blessing for protection. Each Failed Resistance Roll a": {
    "s": "built",
@@ -48010,8 +48010,8 @@
    "where": "a Curse on a Blessing's body part: Resistance by the Blessing, −10 Strength per failed roll until a rest, transformed into its Counterpart at its original Strength (bc.js curseLanded)"
   },
   "Curses|Corrupt Transformation|If the Chaste Blessing is overcome by a Curse, it will Transform into its Curse Counterpart. The Cur": {
-   "s": "built",
-   "where": "a Curse on a Blessing's body part: Resistance by the Blessing, −10 Strength per failed roll until a rest, transformed into its Counterpart at its original Strength (bc.js curseLanded)"
+   "s": "gap",
+   "why": "Chaste Blessings: Corrupt Transformation (a concentrated Miasma, a Curse applied where a Blessing dwells, the Blessing turning into its Curse Counterpart at its Original Strength) isn't built (claim check v34)"
   },
   "Curses|Blessing List|- Ascension": {
    "s": "skip",

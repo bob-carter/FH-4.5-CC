@@ -1,0 +1,3 @@
+[
+ ["Items", 7946, "Enhanced Armory: a Sustained Spell from an Enhanced Item isn't Canceled when the Item is Dropped or its ID reaches Zero (the Item's own rules for Canceling aren't built) (claim check v34 sample)"]
+]

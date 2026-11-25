@@ -458,6 +458,7 @@ REG("Henshin A Go Go Baby!", {
 });
 REG("Holy", {
   order: 30,
+  immune: ["Stop"], // Characters can be Immune to Stop with Holy (Magic, Stop)
   // Sacratus damage against them halved, Curse Rolls against them doubled, positive Corruption gained doubled
   corrGainX(st, o, x) {
     return x * 2;

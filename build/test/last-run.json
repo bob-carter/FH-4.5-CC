@@ -1,1 +1,1 @@
-{"total":2441,"match":2441,"bad":[],"fresh":[],"gone":[]}
+{"total":2441,"match":2439,"bad":[{"id":"Magic:Haste|H","step":"entry action","i":14,"what":["state"],"err":"","was":""},{"id":"Magic:Haste|E","step":"entry action","i":14,"what":["state"],"err":"","was":""}],"fresh":[],"gone":[]}

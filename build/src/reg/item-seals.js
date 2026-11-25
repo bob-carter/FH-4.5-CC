@@ -299,7 +299,7 @@ const focalorDice = (st, D) => {
 const focalorDrown = (st, notes) => {
   if (ownsAny(st, FOCALOR_AIR) || focalorAqua(st) || focalorPA(st)) return;
   const c = computeFor(st),
-    d = fl((c.totalHPmax || c.stats.HP) * 0.2);
+    d = fl((c.stats.HP || c.totalHPmax) * 0.2); // Twenty Percent of their Total Max HP: the HP stat
   st.hp["Main Body"] = Math.max(0, c.hpOf("Main Body") - d);
   notes.push("Focalor: drowning, Main Body −" + d + " HP");
 };

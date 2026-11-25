@@ -611,6 +611,7 @@ REG("Haste", {
   spellFx: () => ({
     mods: { "OFF*": 2, "EVA*": 2, "AP*": 2 },
     cancels: ["Accelerate", "Decelerate", "Slow"],
+    immune: ["Stop"], // Haste, while Active, makes them Immune to Stop
     flags: { freeMove: 1 },
     note: "Offensive and Evasion ×2; AP ×2; can move while Threatened / Surrounded"
   })

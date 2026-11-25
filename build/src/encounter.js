@@ -80,8 +80,8 @@ function defenseChain(p, tC, tst, all) {
           .join("|")
       )
       .filter(Boolean);
-  // no Mana Barrier while their Wall is up
-  if (tst.cur && tst.cur.wall)
+  // no Mana Barrier while their Wall is up, or while they are made incapable of Casting Spells (Anti-Magic: noSpells)
+  if ((tst.cur && tst.cur.wall) || (typeof fxFlag === "function" && fxFlag(tst, "noSpells")))
     chain = chain
       .map(g =>
         g

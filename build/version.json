@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.116.0",
+  "version": "0.7.117.0",
   "changelog": [
+    {
+      "v": "0.7.117.0",
+      "date": "2026-11-25",
+      "notes": [
+        "Claim check v34 (owner batch 8: Item Proficiency, Teleportation, A Little Beastly, Multi-Armed, Metallic Frame, Magical Girl Transformation, Minion Recruitment, Stop, Schrödinger, Hibernate, Heart Knight, Projection, Fashion Coordinator, Chaste Blessings, Focalor, Gemstone Accessory, Invigorating Cum, Prehensile Tail, Multi-Headed, Habitual Defense, Transformative Mech Suit; 220 claims tested, 148 passed at first, 72 failed: 9 fixed, 63 gaps): Stop also blocks Obedience Collar, and Holy, Demonic and an active Haste are Immune to it; Schrödinger works while hidden by a Smoke Bomb, in a Void or a Black Box; a Short Rest restores a weakened Blessing's Strength; Focalor's drowning takes 20% of the HP stat",
+        "Claim check v34 sample: 2 of 10 failed: a Mana Barrier can't be rolled while the Character can't cast Spells (fixed); an Enhanced Item's Sustained Spells ending when it is Dropped or broken (a gap)"
+      ]
+    },
     {
       "v": "0.7.116.0",
       "date": "2026-11-25",

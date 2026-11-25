@@ -30025,5 +30025,690 @@
    "b": "Physical",
    "q": "The captured Opponent will remain a Hostage until they have regained their ability to use Offensive Rolls again."
   }
+ ],
+ "v34.ipTable": [
+  {
+   "b": "Soul",
+   "q": "Weapon User Proficiency Bonus A true master knows how to use their Weapon to its fullest potential. Weapons, including ones martialized with Armory Creation or White Armoury, can inflict Any Physical Status Effect. Knock Down is still limited to Two-Handed Weapons only. Skill Issue Penalty Are you sure you are supposed to be holding it that way? Weapons are incapable of inflicting Any Physical Status Effects."
+  },
+  {
+   "b": "Soul",
+   "q": "Shield Bearer Proficiency Bonus They understand the best way to deflect blows. Shield Damage Negation is Doubled. Skill Issue Penalty There’s more to using a Shield than just holding it up and praying it protects you. Maybe one day you’ll learn. Shield Damage Negation is Halved (Rounded Down)."
+  },
+  {
+   "b": "Soul",
+   "q": "Consumable Connoisseur Proficiency Bonus You practically inhale your food. The AP Cost for Eating or Drinking Consumables is lowered by -1. Skill Issue Penalty Stop being so picky! The AP Cost for Eating or Drinking Consumables is increased by +1."
+  },
+  {
+   "b": "Soul",
+   "q": "Medical Mending Proficiency Bonus What a caring Soul. The recipient receiving your care will have their HP Restored by 5% of their Max Total HP (Rounded Down). HP is Restored to the Specific Body Part the Medical Supply is being applied to. For Pills, the Main Body will receive the healing. Skill Issue Penalty STOP IT! YOU’RE MAKING IT WORSE! Thanks to your unique approach to health care, the recipient receiving your care will be inflicted with True Damage equivalent to 5% of their Max Total HP (Rounded Down). True Damage is Inflicted to the Specific Body Part the Medical Supply is being applied to. For Pills, the Main Body will receive the Damage."
+  },
+  {
+   "b": "Soul",
+   "q": "Special Ammo Proficiency Bonus Rapid fire assault. Can unload Multiple Ammo Equipped to a Weapon in quick succession from a Single Attack. Skill Issue Penalty Don’t just jam it in like that! Each use will Damage the Weapon it was Equipped to equal to the Extra Physical Damage of the Ammo."
+  },
+  {
+   "b": "Soul",
+   "q": "Clothing Proficiency Bonus How do you keep your Clothes so fresh and crisp? All Damage inflicted on their Equipped Clothes is Halved (Rounded Down). Skill Issue Penalty Sweat and food stains galore. All Damage inflicted on their Equipped Clothes is Doubled."
+  },
+  {
+   "b": "Soul",
+   "q": "Ordinary Proficiency Bonus Profound mastery of everyday objects. +2 SP with Every Successful Use of an Ordinary Item. Skill Issue Penalty Too incompetent to operate a blanket. Roll a 2 Sided Dice when using an Ordinary Item. Rolling a 2 will cause them to Spectacularly Fail and reduce the Item ID to Zero."
+  },
+  {
+   "b": "Soul",
+   "q": "High Tech Proficiency Bonus Anybody trying to hack your stuff is wasting their time. Opponents cannot interfere with Tech Items using Tech Savvy Traits. This also protects Characters with the following: Cybernetic Body Part Metallic Frame R.A.P.E Transformative Mech Suit Tool Conversion: War Trophy (Robotification Only) Tool Conversion: Perverse Palladium (Robotification Only) Tool Conversion: Battery Bitch Skill Issue Penalty Have you tried turning it on and off again? Cannot reverse the effects of Tech Savvy Traits or Repair Tech Items."
+  },
+  {
+   "b": "Soul",
+   "q": "Pacification Equipment Proficiency Bonus You’re suspiciously good at using these. Spend Double AP for a Roll with Max Strength for their Dice Size when wielding Pacification Equipment. Skill Issue Penalty Some people will find your clumsiness kind of cute. AP Cost when using Pacification Equipment is Doubled."
+  },
+  {
+   "b": "Soul",
+   "q": "Something Proficiency Bonus Glad to know you know how to use that thing. All Actions with a Something Item can be performed again for 0 AP. Skill Issue Penalty It might be useful. Maybe. Might be best to hand it off to someone else. All Actions with a Something Item will Cost Double AP."
+  },
+  {
+   "b": "Soul",
+   "q": "Unique Proficiency Bonus You are the master at wielding the unconventional. Any Rolls from Opponents either Targeting your Equipped Unique Item or Challenging an Action made with your Equipped Unique Item will suffer a Roll Penalty. The Penalty given is Equivalent to Half (Rounded Down) of the Max Total SP of your Character. Skill Issue Penalty Maybe you should stick to using normal Items. Any Rolls from Opponents either Targeting your Equipped Unique Item or Challenging an Action made with your Equipped Unique Item will gain a Roll Bonus. The Bonus given is Equivalent to Half (Rounded Down) of the Max Total SP of the Opponent."
+  },
+  {
+   "b": "Soul",
+   "q": "Incompatible with Refined Automatonic Pacification Equipment (R.A.P.E)"
+  }
+ ],
+ "v34.teleport": [
+  {
+   "b": "Magic",
+   "q": "Grants a Character the power to instantaneously move Any Character or Item through 3-D space without the need for them to physically travel the distance. If they can Target it, they can move it. Even when moving Multiple Characters or Items at once, they can freely choose what Position to place them. Teleporting a Character will always include all their Items."
+  },
+  {
+   "b": "Magic",
+   "q": "It can be used defensively, allowing themselves or their Allies to Teleport in place of making an Evasion Roll. However, if the Offensive Roll is within the Top Twenty Percent, the Character will still be required to Roll against it. Failing against these Rolls will prevent the Character from Teleporting away from Any Remaining Offensive Rolls Targeting them for the Reminder of their Turn."
+  }
+ ],
+ "v34.beastly": [
+  {
+   "b": "Curses",
+   "q": "People become enamored whenever they touch them. All Lewd Actions against them Cost an Additional +1 AP."
+  },
+  {
+   "b": "Curses",
+   "q": "- Sticks & Stones … The Resistance Roll Penalty is Determained by the Amount of Bestial Characteristics the Opponent possess."
+  },
+  {
+   "b": "Curses",
+   "q": "- Come Get Some … The Resistance Roll Penalty is Determained by the Amount of Bestial Characteristics the Opponent possess."
+  },
+  {
+   "b": "Curses",
+   "q": "- Hypnotic Suggestion … The Resistance Roll Penalty is Determained by the Amount of Bestial Characteristics the Opponent possess."
+  },
+  {
+   "b": "Curses",
+   "q": "- Honeyed Words … The Resistance Roll Penalty is Determained by the Amount of Bestial Characteristics the Opponent possess."
+  },
+  {
+   "b": "Curses",
+   "q": "- Help Me … The Resistance Roll Penalty is Determained by the Amount of Bestial Characteristics the Opponent possess."
+  },
+  {
+   "b": "Curses",
+   "q": "- Command … The Resistance Roll Penalty is Determained by the Amount of Bestial Characteristics the Opponent possess."
+  },
+  {
+   "b": "Curses",
+   "q": "- Task … The Resistance Roll Penalty is Determained by the Amount of Bestial Characteristics the Opponent possess."
+  },
+  {
+   "b": "Curses",
+   "q": "- Triggered … The Resistance Roll Penalty is Determained by the Amount of Bestial Characteristics the Opponent possess."
+  },
+  {
+   "b": "Curses",
+   "q": "The Resistance Roll Penalty is Determained by the Amount of Bestial Characteristics the Opponent possess."
+  },
+  {
+   "b": "Curses",
+   "q": "Those indulging in their Body often lose themselves in the act. All Violate Actions against them Cost an Additional +1 AP."
+  }
+ ],
+ "v34.multiArmed": [
+  {
+   "b": "Body",
+   "q": "Each Additional Pair of Arms they have will Equate to an Additional Two Offensive Roll Actions. They can have a Max of Six Extra Arms for a total of Six Extra Offensive Roll Actions."
+  },
+  {
+   "b": "Body",
+   "q": "The Penalties for having Arms Bound with this Characteristic is different from how it is normally Determined."
+  },
+  {
+   "b": "Body",
+   "q": "- -1 Action for each Arm Bound"
+  },
+  {
+   "b": "Body",
+   "q": "- -10 Evasion for each Arm Bound"
+  },
+  {
+   "b": "Body",
+   "q": "While having many Arms allows them to Attack numerous times in a row, there are drawbacks."
+  },
+  {
+   "b": "Body",
+   "q": "- Opponents gain +5 Offensive Roll for Each Extra Arm (Max +30 Roll)"
+  },
+  {
+   "b": "Body",
+   "q": "- Opponents gain +5 Offensive Roll for Each Extra Arm (Max +30 Roll) … - Inability to use the following Characteristics:"
+  },
+  {
+   "b": "Body",
+   "q": "- Opponents gain +5 Offensive Roll for Each Extra Arm (Max +30 Roll) … - Early Sacrifice Exchange"
+  },
+  {
+   "b": "Body",
+   "q": "- Opponents gain +5 Offensive Roll for Each Extra Arm (Max +30 Roll) … - Multi-Tentacled"
+  },
+  {
+   "b": "Body",
+   "q": "- Multi-Tentacled … - Armless"
+  }
+ ],
+ "v34.metallic": [
+  {
+   "b": "Body",
+   "q": "Although they are an artificial being and have been created with sensors that allow them to feel sensations, they are not as receptive to touch as someone with an organic body. All Sensitivity Rolls are Halved (Rounded Down)."
+  },
+  {
+   "b": "Body",
+   "q": "Although they are an artificial being and have been created with sensors that allow them to feel sensations, they are not as receptive to touch as someone with an organic body. All Sensitivity Rolls are Halved (Rounded Down). … Incompatible with the following:"
+  }
+ ],
+ "v34.mg": [
+  {
+   "b": "Soul",
+   "q": "The Magical Girl State can be maintained for however long they have Mana."
+  },
+  {
+   "b": "Soul",
+   "q": "Her new Powered Magical Girl State will bestow her with the following Bonuses:"
+  },
+  {
+   "b": "Soul",
+   "q": "- +1000 Max Mana Meter"
+  },
+  {
+   "b": "Soul",
+   "q": "- +20 Mana Gain"
+  },
+  {
+   "b": "Soul",
+   "q": "- +5 to All Offensive, Evasion, Escape, Struggle, and Resistance Rolls"
+  },
+  {
+   "b": "Soul",
+   "q": "Her Soul had been corrupted, muddling her once strong sense of justice. Although Fallen, this has not diminished her Magical Girl powers at all. It has, in fact, grown even stronger."
+  },
+  {
+   "b": "Soul",
+   "q": "- +1500 Max Mana Meter"
+  },
+  {
+   "b": "Soul",
+   "q": "- +30 Mana Gain"
+  },
+  {
+   "b": "Soul",
+   "q": "- +10 to All Offensive, Evasion, Escape, Struggle, and Resistance Rolls"
+  }
+ ],
+ "v34.minion": [
+  {
+   "b": "Soul",
+   "q": "By Default, Minions possess the Same Number of Body Parts as a Regular Character. Any HP Spent on them can be freely distributed to Any Body Part. They can be given Most Bestial, Fantastical, or Tentacle Characterstic within the game to modify their Body Parts."
+  },
+  {
+   "b": "Soul",
+   "q": "A Minion can be given Most Traits. Magic and Physical Traits that require a Certain Stage of Corruption can be freely chosen."
+  }
+ ],
+ "v34.stop": [
+  {
+   "b": "Magic",
+   "q": "- Obedience Collar"
+  },
+  {
+   "b": "Magic",
+   "q": "Characters can be Immune to Stop if they have the following:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Apparition"
+  },
+  {
+   "b": "Magic",
+   "q": "- Apparition … - Holy"
+  },
+  {
+   "b": "Magic",
+   "q": "- Apparition … - Demonic"
+  },
+  {
+   "b": "Magic",
+   "q": "- Haste (Must be Active. Effects of Haste will be Temporarily Negated while Stop is Active.)"
+  },
+  {
+   "b": "Magic",
+   "q": "- Haste (Must be Active. Effects of Haste will be Temporarily Negated while Stop is Active.) … Allows Character to Defend against Attacks during Penetration."
+  }
+ ],
+ "v34.schrodinger": [
+  {
+   "b": "Magic",
+   "q": "Both nowhere and everywhere. Character can move to Any Position for 0 AP while they are not being observed by anyone. Such situations include:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Invisible."
+  },
+  {
+   "b": "Magic",
+   "q": "- Casting Stop."
+  },
+  {
+   "b": "Magic",
+   "q": "- Hidden with a Smoke Bomb."
+  },
+  {
+   "b": "Magic",
+   "q": "- In a Void."
+  },
+  {
+   "b": "Magic",
+   "q": "- Within a Black Box."
+  },
+  {
+   "b": "Magic",
+   "q": "Cannot be used if there are Any Characters with the following are Active in Battle:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Through The Veil"
+  },
+  {
+   "b": "Magic",
+   "q": "- Blind Savant"
+  },
+  {
+   "b": "Magic",
+   "q": "- Animal Ears"
+  },
+  {
+   "b": "Magic",
+   "q": "- Observant"
+  }
+ ],
+ "v34.hibernate": [
+  {
+   "b": "Magic",
+   "q": "Serenity. Let the darkness lull you into a deep slumber. The longer an Opponent is under the influence of Hibernate, the closer they are to being put completely under its gentle embrace. There are Six Stages of Influence. With each Stage, the Opponent will be subjected to a Penalty. The Penalties from Lower Stages will persist as the Opponent Advances. They are only Removed if the Opponent moves to a Lower Stage or Hibernate is Canceled. Opponents can make a Resistance Roll Once per Turn to see what Stage they will end up at."
+  },
+  {
+   "b": "Magic",
+   "q": "80 Or Greater | Opponent moves to Previous Stage. Spell Canceled on Stage 1."
+  },
+  {
+   "b": "Magic",
+   "q": "Between 50 to 79 | No Change."
+  },
+  {
+   "b": "Magic",
+   "q": "Between 21 to 49 | Opponent Advances One Stage."
+  },
+  {
+   "b": "Magic",
+   "q": "20 Or Lower | Opponent Advances Two Stages."
+  },
+  {
+   "b": "Magic",
+   "q": "Stage 1 | Slightly drowsy. | -2 to Offensive, Evasion, Escape, Struggle, and Resistance. Roll Penalty Multiplied by Stage Number."
+  },
+  {
+   "b": "Magic",
+   "q": "Stage 6 | Dead asleep. | Can only make Resistance and Sensitivity Rolls. All other Actions Disabled."
+  }
+ ],
+ "v34.heartKnight": [
+  {
+   "b": "Magic",
+   "q": "With the willing consent of their Allies, they can be put under a powerful trance that unleashes their untapped potential. While in this trance, they will gain the following:"
+  },
+  {
+   "b": "Magic",
+   "q": "- All Offensive, Evasion, Escape, and Struggle Rolls will use a 100 Sided Dice and are Doubled."
+  },
+  {
+   "b": "Magic",
+   "q": "- All BPD and SP are Doubled."
+  },
+  {
+   "b": "Magic",
+   "q": "- Mana Recovery is Doubled."
+  },
+  {
+   "b": "Magic",
+   "q": "- All Action Points are Doubled."
+  },
+  {
+   "b": "Magic",
+   "q": "- All Damage received is Halved (Rounded Down)."
+  }
+ ],
+ "v34.projection": [
+  {
+   "b": "Magic",
+   "q": "Can you hear me now? Good. Characters can magically send their Voice across great distances with crystal clear clarity, allowing them to use the following to effect Far and Distant Characters:"
+  },
+  {
+   "b": "Magic",
+   "q": "Can you hear me now? Good. Characters can magically send their Voice across great distances with crystal clear clarity, allowing them to use the following to effect Far and Distant Characters: … - High-Pitched Shriek"
+  },
+  {
+   "b": "Magic",
+   "q": "Can you hear me now? Good. Characters can magically send their Voice across great distances with crystal clear clarity, allowing them to use the following to effect Far and Distant Characters: … - Hypnotic Suggestion"
+  },
+  {
+   "b": "Magic",
+   "q": "Can you hear me now? Good. Characters can magically send their Voice across great distances with crystal clear clarity, allowing them to use the following to effect Far and Distant Characters: … - Hypnagogic Tone"
+  },
+  {
+   "b": "Magic",
+   "q": "Can you hear me now? Good. Characters can magically send their Voice across great distances with crystal clear clarity, allowing them to use the following to effect Far and Distant Characters: … - Help Me"
+  }
+ ],
+ "v34.fashion": [
+  {
+   "b": "Physical",
+   "q": "Looking good! Having All Equipped Clothing of the Same Style will increase that Style’s Effects."
+  },
+  {
+   "b": "Physical",
+   "q": "Skimpy | Additional +1 Evasion."
+  },
+  {
+   "b": "Physical",
+   "q": "Form Fitting | Additional +1 Attack."
+  },
+  {
+   "b": "Physical",
+   "q": "Cute | Max SP is increased by +8."
+  },
+  {
+   "b": "Physical",
+   "q": "Well-Worn | SP is completely refilled every time a Body Part CD is reduced to Zero."
+  },
+  {
+   "b": "Physical",
+   "q": "Fortified | Max Total SP ÷ 2 = Damage Negated (Rounded Down)"
+  },
+  {
+   "b": "Physical",
+   "q": "Sexy | +2 Lewd and Violate."
+  },
+  {
+   "b": "Physical",
+   "q": "Ugly | Additional -10 PP to Yourself and All Near Characters per Turn."
+  },
+  {
+   "b": "Physical",
+   "q": "Passé | Both Yourself and All Near / Far Characters receive -4 SP per Turn."
+  },
+  {
+   "b": "Physical",
+   "q": "Slutty | Additional +10 PP to Yourself and All Near Characters per Turn."
+  },
+  {
+   "b": "Physical",
+   "q": "Conservative | +2 Struggle and Resistance."
+  }
+ ],
+ "v34.blessing": [
+  {
+   "b": "Curses",
+   "q": "Sympathetic | 20"
+  },
+  {
+   "b": "Curses",
+   "q": "Giving | 40"
+  },
+  {
+   "b": "Curses",
+   "q": "Generous | 60"
+  },
+  {
+   "b": "Curses",
+   "q": "Cherishable | 80"
+  },
+  {
+   "b": "Curses",
+   "q": "Altruistic | 100"
+  },
+  {
+   "b": "Curses",
+   "q": "This degradation is, thankfully, temporary. Blessing Strength will be Restored to its Original Amount upon a Successful Short Rest or Long Rest."
+  }
+ ],
+ "v34.focalor": [
+  {
+   "b": "Items",
+   "q": "- Unrefined Gemstone: Charged Aquamarine"
+  },
+  {
+   "b": "Items",
+   "q": "Due to how difficult it is to draw breath and the sensation of drowning, their Main Body will receive Damage at the Beginning of Their Turn as long as Focalor is Active. The Amount of Damage is Equivalent to Twenty Percent of their Total Max HP."
+  },
+  {
+   "b": "Items",
+   "q": "Due to how difficult it is to draw breath and the sensation of drowning, their Main Body will receive Damage at the Beginning of Their Turn as long as Focalor is Active. The Amount of Damage is Equivalent to Twenty Percent of their Total Max HP. … - Shiny Scales: Aquatic"
+  },
+  {
+   "b": "Items",
+   "q": "Due to how difficult it is to draw breath and the sensation of drowning, their Main Body will receive Damage at the Beginning of Their Turn as long as Focalor is Active. The Amount of Damage is Equivalent to Twenty Percent of their Total Max HP. … - Plushy Plumage: Waterproof"
+  },
+  {
+   "b": "Items",
+   "q": "Due to how difficult it is to draw breath and the sensation of drowning, their Main Body will receive Damage at the Beginning of Their Turn as long as Focalor is Active. The Amount of Damage is Equivalent to Twenty Percent of their Total Max HP. … - Slippery Slime"
+  },
+  {
+   "b": "Items",
+   "q": "- Avatar"
+  },
+  {
+   "b": "Items",
+   "q": "- Metallic Frame"
+  },
+  {
+   "b": "Items",
+   "q": "- Metallic Frame … - Apparition"
+  },
+  {
+   "b": "Items",
+   "q": "- Metallic Frame … - Unrefined Gemstone: Charged Aquamarine"
+  },
+  {
+   "b": "Items",
+   "q": "- Metallic Frame … - Nympha: Corrupted"
+  }
+ ],
+ "v34.gem": [
+  {
+   "b": "Items",
+   "q": "Feathery | 0 | 100"
+  },
+  {
+   "b": "Items",
+   "q": "Medium | 2 | 400"
+  },
+  {
+   "b": "Items",
+   "q": "Heavy | 4 | 600"
+  },
+  {
+   "b": "Items",
+   "q": "Cumbersome | 8 | 800"
+  },
+  {
+   "b": "Items",
+   "q": "Leaden | 16 | 1000"
+  }
+ ],
+ "v34.invig": [
+  {
+   "b": "Body",
+   "q": "HP & Mana Restored x Character Level Or Enemy Number"
+  },
+  {
+   "b": "Body",
+   "q": "Monstrous | 5"
+  },
+  {
+   "b": "Body",
+   "q": "Devil | 10"
+  },
+  {
+   "b": "Body",
+   "q": "Fiend | 15"
+  },
+  {
+   "b": "Body",
+   "q": "Lord | 20"
+  },
+  {
+   "b": "Body",
+   "q": "Outside | +2 | +10"
+  },
+  {
+   "b": "Body",
+   "q": "Oral | +5 | +25"
+  },
+  {
+   "b": "Body",
+   "q": "Ass | +10 | +50"
+  },
+  {
+   "b": "Body",
+   "q": "Pussy | +20 | +100"
+  },
+  {
+   "b": "Body",
+   "q": "Pussy | +20 | +100 … Increases Refractory Period by 1 Turn."
+  }
+ ],
+ "v34.tail": [
+  {
+   "b": "Body",
+   "q": "Incompatible with Serpentine Creature."
+  }
+ ],
+ "v34.multiHead": [
+  {
+   "b": "Body",
+   "q": "A Character can have a Max of Seven Extra Heads. The Number of Secondary Body Characteristics will not be increased and the ones chosen will apply to All Main Characteristics of their Category."
+  },
+  {
+   "b": "Body",
+   "q": "All Offensive, Evasion, Escape, Struggle, and Resistance Rolls suffer a -10 Penalty per Head reduced to Zero HP."
+  }
+ ],
+ "v34.habitual": [
+  {
+   "b": "Soul",
+   "q": "420+ | x1"
+  },
+  {
+   "b": "Soul",
+   "q": "210~419 | x2"
+  },
+  {
+   "b": "Soul",
+   "q": "105~209 | x3"
+  },
+  {
+   "b": "Soul",
+   "q": "1~104 | x4"
+  },
+  {
+   "b": "Soul",
+   "q": "The Multiplier is further Increased by +1 per each of the following Body Parts left unprotected."
+  },
+  {
+   "b": "Soul",
+   "q": "- Chest"
+  },
+  {
+   "b": "Soul",
+   "q": "- Stomach"
+  },
+  {
+   "b": "Soul",
+   "q": "- Genitalia"
+  },
+  {
+   "b": "Soul",
+   "q": "- Ass"
+  }
+ ],
+ "v34.mech": [
+  {
+   "b": "Soul",
+   "q": "In this Mode, they will gain the following:"
+  },
+  {
+   "b": "Soul",
+   "q": "- +10 to All Offensive and Certain Reactionary Rolls (Evasion / Escape / Struggle)"
+  },
+  {
+   "b": "Soul",
+   "q": "- +10 Base Physical Damage"
+  },
+  {
+   "b": "Soul",
+   "q": "- Double Weight Capacity."
+  },
+  {
+   "b": "Soul",
+   "q": "- Multiply Spell Damage by 1.5 (Rounded Down)."
+  },
+  {
+   "b": "Soul",
+   "q": "- +20 to All Offensive Rolls and Certain Reactionary Rolls (Escape / Struggle)"
+  },
+  {
+   "b": "Soul",
+   "q": "- -10 Evasion"
+  },
+  {
+   "b": "Soul",
+   "q": "- Double Spell Damage"
+  },
+  {
+   "b": "Soul",
+   "q": "- Triple Weight Capacity."
+  },
+  {"b":"Soul","q":"Full Mech Mode In this Mode, they will gain the following:"}
+ ],
+ "s34.top20": [
+  {
+   "b": "Base",
+   "q": "50 Sided Dice | 41 ~ 50 Roll"
+  }
+ ],
+ "s34.movement": [
+  {
+   "b": "Base",
+   "q": "Characters can freely Change Positions depending on whether they Outnumber their Opponents or are Surrounded."
+  }
+ ],
+ "s34.blindfold": [
+  {
+   "b": "Items",
+   "q": "Passive | Initiated By Grapple | Weight: Feathery | Wearable: Underclothes | Roll Strength: 10 | OD 1/1"
+  }
+ ],
+ "s34.extraQuiet": [
+  {
+   "b": "Body",
+   "q": "- Shinobi No Jutsu: Smoke Bomb"
+  }
+ ],
+ "s34.stud": [
+  {
+   "b": "Body",
+   "q": "Incompatible with Herbivore."
+  }
+ ],
+ "s34.barrierNoCast": [
+  {
+   "b": "Soul",
+   "q": "A Barrier Roll cannot be made if the Character is made incapable of Casting Spells."
+  }
+ ],
+ "s34.cleanseDemonic": [
+  {
+   "b": "Magic",
+   "q": "Demonic | Instantly reduces HP to Half (Rounded Down) against Targeted Body Part."
+  }
+ ],
+ "s34.wrongful": [
+  {
+   "b": "Physical",
+   "q": "Just because it can go up there doesn’t mean it should. With enough creativity and determination, a Character can use Any Item with a Weight of 1 or Lighter as an Insertable. The Max Penetration for All Items is Stage 5."
+  }
+ ],
+ "s34.lewdHealing": [
+  {
+   "b": "Magic",
+   "q": "- Character makes an Ally Roll for Sensitivity."
+  }
  ]
 }
