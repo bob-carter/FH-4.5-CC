@@ -540,11 +540,28 @@ const CROSS_LIST = [
 
 // ---- Reactions
 const MIRROR_TIERS = ["Minor", "Moderate", "Major", "Monumental", "Magnificent"];
+// a Mirror's Weight sets the highest Spell Tier it can take (Light Minor … Leaden Magnificent); a Mirror saved with only a
+// maxTier keeps it
+const MIRROR_W = {
+  Light: "Minor",
+  Medium: "Moderate",
+  Heavy: "Major",
+  Cumbersome: "Monumental",
+  Leaden: "Magnificent"
+};
+const mirrorMax = o => (o.mw ? MIRROR_W[o.mw] : o.maxTier) || "Minor";
 REG("Mirror", {
   // 1 AP (this turn's or next turn's): an incoming Spell is reflected back at its caster if the Mirror can take its Tier,
-  // otherwise the Mirror shatters. Its Max Spell Tier is picked on the item (it follows the Mirror's weight).
+  // otherwise the Mirror shatters
+  item: { byWeight: o => [o.mw || Object.keys(MIRROR_W).find(k => MIRROR_W[k] === (o.maxTier || "Minor")), null] },
   itemUI: (st, o, i) =>
-    `<label class="inline">Holds up to ${sel(`items.${i}.maxTier`, MIRROR_TIERS, o.maxTier || "Minor", 'style="width:auto"')}</label>`,
+    wPick(
+      i,
+      o,
+      "mw",
+      Object.keys(MIRROR_W),
+      Object.keys(MIRROR_W).find(k => MIRROR_W[k] === (o.maxTier || "Minor"))
+    ) + `<span class="tiny muted">holds up to ${mirrorMax(o)}</span>`,
   reaction: {
     has: () => hasItem(ST, "Mirror"),
     when: p => (p.type === "SPELL" || !!p.textSpell) && p.textSpell !== "Unseen Hand",
@@ -553,7 +570,7 @@ REG("Mirror", {
       const o = itemsNamed(ST, "Mirror")[0];
       const ap = spendDTF();
       const tier = p.tier || "Minor";
-      if (MIRROR_TIERS.indexOf(tier) > MIRROR_TIERS.indexOf(o.maxTier || "Minor")) {
+      if (MIRROR_TIERS.indexOf(tier) > MIRROR_TIERS.indexOf(mirrorMax(o))) {
         ST.items.splice(ST.items.indexOf(o), 1);
         return { txt: ap + " · the Mirror shatters (" + tier + " is too strong)" };
       }

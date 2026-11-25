@@ -1,9 +1,8 @@
-Full check: current v0.7.101.0 against HEAD (6c5a5d2)
-Goldens: 2441 / 2441 match
-Interactions: 25 / 26 match
-  misc hooks: voice state
+Full check: current v0.7.102.0 against HEAD (5a156c7)
+Goldens: 2439 / 2441 match; 2 differ: Item:Mirror|H (setup: state), Item:Mirror|E (setup: state)
+Interactions: 26 / 26 match
 Tables: 1 differences (474 entries)
-  ADV Mana Barrier: differs
-Rules: 1245 / 1245 pass
+  RX Mirror: differs
+Rules: 1249 / 1249 pass
 Files: 71 / 71 pass
-FAILED in 158 s
+FAILED in 156 s

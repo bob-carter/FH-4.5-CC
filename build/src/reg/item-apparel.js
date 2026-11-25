@@ -325,7 +325,12 @@ REG("Kick Scooter", {
   }
 });
 REG("Gloves", {
+  order: 5,
   immuneTest: tierImmune({ Wool: COLD }),
+  // Fingerless: Attacks don't force them to Drop their Equipped Item unless the Item or the Arm holding it is at 0 HP
+  holdFirm(st, o, part) {
+    return itemActive(o) && (o.tier | 0) === 0 && /Arm/.test(part || "");
+  },
   // Only One Glove per Arm (a pair: one Gloves item); not with a Lower Arm Armor Piece
   equipBlock(st, o) {
     if (itemsNamed(st, "Gloves").some(x => x !== o)) return "Only one Glove per Arm";

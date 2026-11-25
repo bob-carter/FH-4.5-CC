@@ -300,6 +300,7 @@ const REG_HOOKS = [
   "curseLimit",
   "cursePlaced",
   "resistCurse",
+  "holdFirm",
   "bindBase",
   "curseIgnore",
   "curseControls",

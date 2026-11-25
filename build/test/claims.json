@@ -11410,10 +11410,6 @@
    "s": "built",
    "where": "entry Gloves (its data / registry record)"
   },
-  "Items|OD: 4/4|Stylish and practical. Allows one to better grip Items without sacrificing mobility. Attacks from Op": {
-   "s": "gap",
-   "why": "Gloves: Fingerless (no forced drop), Latex (blocking Balls effects) (the partial table)"
-  },
   "Items|OD: 2/2|For medical use. Great for protecting oneself from bodily fluids during examination of genitals. +2 ": {
    "s": "gap",
    "why": "Gloves: Fingerless (no forced drop), Latex (blocking Balls effects) (the partial table)"
@@ -11461,14 +11457,6 @@
   "Items|Cufflink|Passive | Over Adornment | Weight: Feathery | OD: 1/1": {
    "s": "built",
    "where": "Cufflink: meta line imported (OD and Weight against the text: data.itemNumbers)"
-  },
-  "Items|Cufflink|An elegant and practical piece of jewelry worn to keep shirt cuffs together. Double the Max Lower Ar": {
-   "s": "gap",
-   "why": "Cufflink: only Coats / Jackets; one per piece (the partial table)"
-  },
-  "Items|Cufflink|Only One Cufflink can be Equipped per Clothing. Cannot Target it with Attacks, but can be Taken.": {
-   "s": "gap",
-   "why": "Cufflink: only Coats / Jackets; one per piece (the partial table)"
   },
   "Items|Wristwatch|Passive | Overwear | Weight: Light | OD: 3/3": {
    "s": "built",
@@ -12229,26 +12217,6 @@
   "Items|Mirror|Not all Mirrors are equal in their protection. If the Spell Tier exceeds the capabilities of the Mir": {
    "s": "built",
    "where": "entry Mirror (its data / registry record)"
-  },
-  "Items|Mirror|Light | Minor": {
-   "s": "gap",
-   "why": "Mirror: the Max Tier read from the weight (picked on the item) (the partial table)"
-  },
-  "Items|Mirror|Medium | Moderate": {
-   "s": "gap",
-   "why": "Mirror: the Max Tier read from the weight (picked on the item) (the partial table)"
-  },
-  "Items|Mirror|Heavy | Major": {
-   "s": "gap",
-   "why": "Mirror: the Max Tier read from the weight (picked on the item) (the partial table)"
-  },
-  "Items|Mirror|Cumbersome | Monumental": {
-   "s": "gap",
-   "why": "Mirror: the Max Tier read from the weight (picked on the item) (the partial table)"
-  },
-  "Items|Mirror|Leaden | Magnificent": {
-   "s": "gap",
-   "why": "Mirror: the Max Tier read from the weight (picked on the item) (the partial table)"
   },
   "Items|Mirror|Something to keep in mind; Spells that directly Target the Mirror will automatically Reflect back as": {
    "s": "built",
@@ -16703,8 +16671,8 @@
    "where": "modification record (reg/mods.js): Malice Infused"
   },
   "Items|Profane|Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item. Incompatib": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Profane"
+   "s": "gap",
+   "why": "Profane: Incompatible With Miracle Infused and Sanctified is built (modExcl); Only One Item can be Profane during Character Creation isn't (the partial table)"
   },
   "Items|Profane|Miasma envelops this Item like a thick blanket. Can be given Two Detrimental Effects that will torme": {
    "s": "built",
@@ -23710,20 +23678,20 @@
    "where": "entry Serpentine Creature (its data / registry record)"
   },
   "Body|Serpentine Creature|- Snake Body can only be Bound by Traits, Characteristics, or Certain Restraint Pacification Equipme": {
-   "s": "built",
-   "where": "entry Serpentine Creature (its data / registry record)"
+   "s": "gap",
+   "why": "Serpentine Creature: the Snake Body is Bound like any part; only Traits, Characteristics and the listed Restraints (Rope, Steel Chains, Titanium Carbon Fiber Net) binding it isn't enforced (the partial table)"
   },
   "Body|Serpentine Creature|- Rope": {
-   "s": "built",
-   "where": "entry Serpentine Creature (its data / registry record)"
+   "s": "gap",
+   "why": "Serpentine Creature: the Snake Body is Bound like any part; only Traits, Characteristics and the listed Restraints (Rope, Steel Chains, Titanium Carbon Fiber Net) binding it isn't enforced (the partial table)"
   },
   "Body|Serpentine Creature|- Steel Chains": {
-   "s": "built",
-   "where": "entry Serpentine Creature (its data / registry record)"
+   "s": "gap",
+   "why": "Serpentine Creature: the Snake Body is Bound like any part; only Traits, Characteristics and the listed Restraints (Rope, Steel Chains, Titanium Carbon Fiber Net) binding it isn't enforced (the partial table)"
   },
   "Body|Serpentine Creature|- Titanium Carbon Fiber Net": {
-   "s": "built",
-   "where": "entry Serpentine Creature (its data / registry record)"
+   "s": "gap",
+   "why": "Serpentine Creature: the Snake Body is Bound like any part; only Traits, Characteristics and the listed Restraints (Rope, Steel Chains, Titanium Carbon Fiber Net) binding it isn't enforced (the partial table)"
   },
   "Body|Serpentine Creature|Just like a snake, they can initiate a Grapple Roll with their Snake Body by coiling themselves arou": {
    "s": "built",
@@ -31325,32 +31293,32 @@
    "where": "entry Talisman User (its data / registry record)"
   },
   "Soul|Counter Barrier|Successfully blocking Any Offensive Roll will send a Mana Blast at the Opponent who Targeted them if": {
-   "s": "built",
-   "where": "entry Talisman User (its data / registry record)"
+   "s": "gap",
+   "why": "Talisman User: the Barrier Talismans' Counter Barrier (a Mana Blast by the Talismans' Tier) isn't built (the Mana Barrier's is; the partial table)"
   },
   "Soul|Counter Barrier|Minor | 20": {
-   "s": "built",
-   "where": "entry Talisman User (its data / registry record)"
+   "s": "gap",
+   "why": "Talisman User: the Barrier Talismans' Counter Barrier (a Mana Blast by the Talismans' Tier) isn't built (the Mana Barrier's is; the partial table)"
   },
   "Soul|Counter Barrier|Moderate | 40": {
-   "s": "built",
-   "where": "entry Talisman User (its data / registry record)"
+   "s": "gap",
+   "why": "Talisman User: the Barrier Talismans' Counter Barrier (a Mana Blast by the Talismans' Tier) isn't built (the Mana Barrier's is; the partial table)"
   },
   "Soul|Counter Barrier|Major | 60": {
-   "s": "built",
-   "where": "entry Talisman User (its data / registry record)"
+   "s": "gap",
+   "why": "Talisman User: the Barrier Talismans' Counter Barrier (a Mana Blast by the Talismans' Tier) isn't built (the Mana Barrier's is; the partial table)"
   },
   "Soul|Counter Barrier|Monumental | 80": {
-   "s": "built",
-   "where": "entry Talisman User (its data / registry record)"
+   "s": "gap",
+   "why": "Talisman User: the Barrier Talismans' Counter Barrier (a Mana Blast by the Talismans' Tier) isn't built (the Mana Barrier's is; the partial table)"
   },
   "Soul|Counter Barrier|Magnificent | 100": {
-   "s": "built",
-   "where": "entry Talisman User (its data / registry record)"
+   "s": "gap",
+   "why": "Talisman User: the Barrier Talismans' Counter Barrier (a Mana Blast by the Talismans' Tier) isn't built (the Mana Barrier's is; the partial table)"
   },
   "Soul|Counter Barrier|The Mana Blast can be avoided with a Reactionary Roll against the Strength of the Barrier Talismans ": {
-   "s": "built",
-   "where": "entry Talisman User (its data / registry record)"
+   "s": "gap",
+   "why": "Talisman User: the Barrier Talismans' Counter Barrier (a Mana Blast by the Talismans' Tier) isn't built (the Mana Barrier's is; the partial table)"
   },
   "Soul|Energy Efficient Barrier|A Single Barrier Talisman can be used Twice on the Same Turn.": {
    "s": "built",
@@ -36590,12 +36558,12 @@
    "where": "entry Stop (its data / registry record)"
   },
   "Magic|Stop|Due to the nature of this Spell, the Caster can spend Multiple Turns in a Single Post. Each Turn wil": {
-   "s": "built",
-   "where": "entry Stop (its data / registry record)"
+   "s": "gap",
+   "why": "Stop: spending Multiple Turns (up to Three) in a Single Post isn't built; it lasts 1 turn (the partial table)"
   },
   "Magic|Stop|Ex:": {
-   "s": "built",
-   "where": "entry Stop (its data / registry record)"
+   "s": "gap",
+   "why": "Stop: spending Multiple Turns (up to Three) in a Single Post isn't built; it lasts 1 turn (the partial table)"
   },
   "Magic|Stop|- Character has a Max of Four Actions per Turn. They Activate Stop and use Eight Single-Target Attac": {
    "s": "built",

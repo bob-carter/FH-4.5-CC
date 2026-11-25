@@ -426,7 +426,23 @@ Version 17 tested the last queued entries. From here (user 2026-11-24, "After ev
 - **Ruling questions:** none.
 - **Full check:** goldens 2441 / 2441, rules 1245 / 1245, files 71 / 71. Tables: 1 difference (Mana Barrier's Burst calculator, `peBurstCost`). Interactions 25 / 26: "misc hooks" (Come Get Some's taunt now carries `ignoreAP`). No goldens to re-record.
 
-### How versions 2 to 18 were run (do the same)
+## Version 19 (v0.7.102.0): partial table build-out 2
+
+- **Rows built and removed (2), one trimmed:** checks `b19.*`, map `tools/quote-map-v19.json`.
+  - **Cufflink:** one per piece (`c.cuffed`) and the doubled Max Lower Arm CD (`effMax`) were already built; checked. "Any Coat or Jacket" is read as an Outerwear / Overwear piece with a Lower Arm (its picker).
+  - **Mirror:** "Not all Mirrors are equal": its Weight now sets the Spell Tier it can handle (`MIRROR_W`, `mirrorMax`; a Weight picker that also sets the item's Weight through `item.byWeight`). A Mirror saved with only `maxTier` keeps it. The row's other note ("AOE / Omni Spells still hitting the others") had no gap claim behind it, so the row came off.
+  - **Gloves (trimmed):** Fingerless: Attacks no longer make them Drop their held item unless it or the Arm is at 0 HP (a new slot `holdFirm`, read by `heldHitDrop`). Latex is still missing.
+- **Virtue Embodiment (Charity) stays:** the engine doubles a given item's `MM`, but items carry their Mana as accessory pools (`ACCMM`), so nothing doubles.
+- **Partial table: three rows added, one extended** (84 → 87): **Profane (Item Modification)** (only one Profane item at Character Creation), **Serpentine Creature** (only Traits, Characteristics and the listed Restraints Bind the Snake Body), **Talisman User** (the Talismans' Counter Barrier); **Stop** now also lists "up to Three Turns in a Single Post".
+- **Sample:** seed 19941, 10 claims, 5 failed:
+  - Profane's "Incompatible With Miracle Infused and Sanctified" wasn't enforced. Fixed: a Modification record's `excl`, read by the picker (`modExcl`). The line also has "Only One Item can be Profane during Character Creation", so it is a gap (new row) and has no check.
+  - A Little Beastly's Beast Empowerment (≥100 PP: +10 BPD, +10 SP per Bestial Characteristic) was missing. Fixed (`mods` on its record; `s19.beastEmp`).
+  - The Snake Body's Binding, Talisman User's Counter Barrier, Stop's Multiple Turns in a Single Post: recorded as gaps (rows above).
+  - Passed: True Damage, Undead's header, Fundamental Force Imbalance's Magic Resilience, Polarity Charge dispelling, Afterimage's Leg / Snake Body condition.
+- **Ruling question (Open):** Beast Empowerment's "per Bestial Characteristic gained from Animalistic": the sheet doesn't record where a Bestial Characteristic came from, so every Bestial one counts.
+- **Full check:** interactions 26 / 26, rules 1249 / 1249, files 71 / 71. Tables: 1 difference (the Mirror's reaction, `mirrorMax`). Goldens 2439 / 2441: the two Mirror scenarios (its Weight is now Light's 1, not 0). Both re-recorded in one job.
+
+### How versions 2 to 19 were run (do the same)
 1. **Dump the claims and code.** For the 40 names, write each entry's claims (`require("./claims.js").check().all`, filtered by `sec`) and its `REG(...)` block to a scratch file, and read them against `build/raw/gdoc/rulebook.txt`.
 2. **One test per entry,** in a block `// ---- claim check v3` in `build/test/rules.js`, ids `cc3.<name>`. Insert it before `// ---- Base Mechanics batch 2`. Use the helpers from the cc2 block (`pair`, `cast`, `it2`, `IT`, `wpn`, `h.give`, `h.roll`, `h.accept`, `h.go`, `compute(A).rolls.X.add`, `compute(A).dice`).
 3. **Every new check needs a rulebook quote** in `build/test/rule-sources.json` (`{b, q}`, where b is Base, Body, Soul, Physical, Magic, Items or Curses; quotes support " … "). Otherwise the build stops ("checks without a source"). Version 2 generated the quotes from each entry's claim text and validated them with `require("./rule-sources.js").find(b, q)`. Add the quotes as new keys before the file's closing brace; don't re-stringify the whole file.

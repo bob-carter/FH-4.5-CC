@@ -192,6 +192,12 @@ function itemKind(o, isCloth) {
     name: e.n
   };
 }
+// two Modifications that can't be on the same item (a record's excl list, either way: Profane with Miracle Infused / Sanctified)
+function modExcl(a, b) {
+  const A = MODS[a],
+    B = MODS[b];
+  return !!((A && (A.excl || []).includes(b)) || (B && (B.excl || []).includes(a)));
+}
 function modEligible(name, it) {
   const R = MODS[name];
   return R && R.eligible

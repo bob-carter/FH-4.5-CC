@@ -206,9 +206,12 @@ const blessed = (L, note) => ({
 });
 MOD(
   "Profane",
-  blessed(
-    () => PROFANE,
-    "Two detrimental effects. Roll and Main Stat effects can be taken twice. Incompatible with Miracle Infused and Sanctified."
+  Object.assign(
+    blessed(
+      () => PROFANE,
+      "Two detrimental effects. Roll and Main Stat effects can be taken twice. Incompatible with Miracle Infused and Sanctified."
+    ),
+    { excl: ["Miracle Infused", "Sanctified"] } // read by the Modifications picker (modExcl)
   )
 );
 MOD(

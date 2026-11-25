@@ -23643,5 +23643,49 @@
    "b": "Soul",
    "q": "- Sexual Learning … - Faithful Companion"
   }
+ ],
+ "b19.cufflink": [
+  {
+   "b": "Items",
+   "q": "An elegant and practical piece of jewelry worn to keep shirt cuffs together. Double the Max Lower Arm CD of Any Coat or Jacket it is Equipped to."
+  },
+  {
+   "b": "Items",
+   "q": "Only One Cufflink can be Equipped per Clothing. Cannot Target it with Attacks, but can be Taken."
+  }
+ ],
+ "b19.mirror": [
+  {
+   "b": "Items",
+   "q": "Light | Minor"
+  },
+  {
+   "b": "Items",
+   "q": "Medium | Moderate"
+  },
+  {
+   "b": "Items",
+   "q": "Heavy | Major"
+  },
+  {
+   "b": "Items",
+   "q": "Cumbersome | Monumental"
+  },
+  {
+   "b": "Items",
+   "q": "Leaden | Magnificent"
+  }
+ ],
+ "b19.fingerless": [
+  {
+   "b": "Items",
+   "q": "Stylish and practical. Allows one to better grip Items without sacrificing mobility. Attacks from Opponents will not force the Character to Drop their Equipped Item unless either the Item or Arm holding it is Reduced to Zero HP."
+  }
+ ],
+ "s19.beastEmp": [
+  {
+   "b": "Curses",
+   "q": "Their Cursed Transformation has increased their power. +10 BDP and +10 SP per Bestial Characteristic gained from Animalistic."
+  }
  ]
 }

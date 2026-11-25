@@ -157,7 +157,7 @@ function modOptionsHTML(list, i, j, m, isCloth, o) {
 function modPanel(list, i, o, isCloth) {
   normMods(o);
   const it = itemKind(o, isCloth);
-  const avail = ITEMMODS.filter(m => modEligible(m.n, it) && !o.mods.some(x => x.n === m.n));
+  const avail = ITEMMODS.filter(m => modEligible(m.n, it) && !o.mods.some(x => x.n === m.n || modExcl(m.n, x.n)));
   return `<div class="card" style="margin-top:8px;background:var(--panel)"><h4>Modifications <span class="r small muted">${modCost(o)} pts</span></h4>
    ${
      o.mods

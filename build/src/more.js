@@ -472,6 +472,7 @@ function heldDropOne(st, o, why) {
 // the limb took damage: what it holds is dropped (a Shield, or any item when the hit came through armor, only at 0 HP; Block keeps its item)
 function heldHitDrop(st, part, keep, zeroOnly) {
   const c = computeFor(st);
+  if (REG_N && regFirst("holdFirm", st, part)) zeroOnly = true; // a firm grip (Fingerless Gloves): dropped only at 0 HP
   return heldOn(st, part)
     .filter(o => o.id !== keep && ((!itemIs(o, "shield") && !zeroOnly) || c.hpOf(part) <= 0))
     .map(o => " · " + heldDropOne(st, o, part + " hit"))

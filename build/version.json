@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.101.0",
+  "version": "0.7.102.0",
   "changelog": [
+    {
+      "v": "0.7.102.0",
+      "date": "2026-11-25",
+      "notes": [
+        "Partial table build-out (claim check v19): the Mirror's Weight sets the Spell Tier it can handle (Light Minor … Leaden Magnificent); Fingerless Gloves keep a held item through Attacks (only 0 HP drops it); Cufflink checked (already built)",
+        "Claim check v19 sample fixes: Profane can't share an item with Miracle Infused or Sanctified; A Little Beastly's Beast Empowerment (+10 BPD and +10 SP per Bestial Characteristic at 100 PP or more)"
+      ]
+    },
     {
       "v": "0.7.101.0",
       "date": "2026-11-25",

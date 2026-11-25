@@ -11,6 +11,16 @@ const BEASTLY_WHISPER = [
 ];
 REG("A Little Beastly", {
   order: 50,
+  // Beast Empowerment (≥100 PP): +10 BPD and +10 SP per Bestial Characteristic (gained from Animalistic: every Bestial one counts)
+  mods(st, o) {
+    if (!cOn(st, "Animalistic") || (st.cur.pp | 0) < 100) return;
+    const n = st.chars.filter(x => x.on !== false && BYKEY[x.key] && BYKEY[x.key].s === "Bestial").length;
+    if (n)
+      return [
+        ["BPD", 10 * n, "A Little Beastly: Beast Empowerment"],
+        ["SP", 10 * n, "A Little Beastly: Beast Empowerment"]
+      ];
+  },
   // Petting Addiction: Lewd against them +1 AP; Wild Side (1000+ PP): Violate against them +1 AP (with Animalistic)
   aura: {
     apCost(owner, o, st, w) {

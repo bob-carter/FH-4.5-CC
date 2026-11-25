@@ -1602,8 +1602,8 @@
   ],
   [
    "Gloves",
-   "Tier toggles; Wool prevents Frigid / Chilled.",
-   "Fingerless (no forced drop), Latex (blocking Balls effects)."
+   "Tier toggles; Wool prevents Frigid / Chilled; Fingerless keeps a held item through Attacks (only 0 HP drops it).",
+   "Latex (blocking Balls effects)."
   ],
   [
    "Extra Storage",
@@ -1614,11 +1614,6 @@
    "Flashlight",
    "Use: ends Umbrakinesis Sustained Spells on Near / Far characters.",
    "Apparitions affected by Physical Actions for 2 turns."
-  ],
-  [
-   "Mirror",
-   "Reflects a Spell up to its Max Tier (picked on the item; not Unseen Hand); a stronger one shatters it.",
-   "AOE / Omni Spells still hitting the others; the Max Tier read from the weight."
   ],
   [
    "Unrefined Gemstone",
@@ -1664,11 +1659,6 @@
    "D.R.A.I.N (Detain Remove Analyze Isolate Negate)",
    "The ray (2 AP, Resistance 70 resists; Mundane immune): Lactating and Milk sprays after Attacks and Spells until the battle ends.",
    "The random Special Status Effects on low rolls; sprays on Orgasm and high Sensitivity Rolls."
-  ],
-  [
-   "Cufflink",
-   "Doubles the Max Lower Arm CD of the clothing piece it is attached to.",
-   "Only Coats / Jackets; one per piece."
   ],
   [
    "Pussy Onahole",
@@ -1758,7 +1748,7 @@
   [
    "Stop",
    "1000 Mana per Activation; actions against the Caster fail; Iron Bell, Task and Command can't be used meanwhile.",
-   "Holding back the Damage and Effects on a Stopped Character until Stop is released."
+   "Holding back the Damage and Effects on a Stopped Character until Stop is released; spending up to Three Turns in a Single Post."
   ],
   [
    "Singularity",
@@ -1834,6 +1824,21 @@
    "Minion Recruitment",
    "The Minion (category, HP or MM by the cost, Mastery's doubled stats); what it can't be given: the listed Body and Soul Characteristics, and only One Soul Characteristic.",
    "The Humanoid Characteristics exclusion (Super Giant / Super Mini from Embiggen or Miniaturize allowed)."
+  ],
+  [
+   "Profane (Item Modification)",
+   "Two Detrimental Effects (Roll and Main Stat effects twice); Incompatible With Miracle Infused and Sanctified.",
+   "Only One Item can be Profane during Character Creation."
+  ],
+  [
+   "Serpentine Creature",
+   "The Snake Body (40 HP), its Grapple binding every limb, +10 Escape, its Evasion Penalty when Bound, Lewd on it.",
+   "Only Traits, Characteristics and the listed Restraints (Rope, Steel Chains, Titanium Carbon Fiber Net) can Bind the Snake Body."
+  ],
+  [
+   "Talisman User",
+   "Barrier Talismans as Mana Barrier (Tiers, Sustained, Shatter Resistant).",
+   "The Talismans' Counter Barrier: a Mana Blast at a Near Opponent by the Talismans' Tier (20 … 100), avoidable by a Reactionary Roll."
   ],
   [
    "Right To Bear Legs",
