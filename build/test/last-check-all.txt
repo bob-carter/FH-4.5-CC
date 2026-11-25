@@ -1,9 +1,8 @@
-Full check: current v0.7.117.0 against HEAD (4da2a2b)
-Goldens: 2439 / 2441 match; 2 differ: Magic:Haste|H (entry action: state), Magic:Haste|E (entry action: state)
+Full check: current v0.7.118.0 against HEAD (ada559e)
+Goldens: 2439 / 2441 match; 2 differ: Magic:Stillness|H (entry action: state), Magic:Stillness|E (entry action: state)
 Interactions: 26 / 26 match
-Tables: 2 differences (475 entries)
-  ABIL Schrödinger: differs
-  FX_DEFS Haste: differs
-Rules: 1555 / 1555 pass
+Tables: 1 differences (475 entries)
+  FX_DEFS Stillness: differs
+Rules: 1588 / 1588 pass
 Files: 71 / 71 pass
-FAILED in 181 s
+FAILED in 180 s

@@ -30710,5 +30710,798 @@
    "b": "Magic",
    "q": "- Character makes an Ally Roll for Sensitivity."
   }
+ ],
+ "v35.reverse": [
+  {
+   "b": "Magic",
+   "q": "A Character can subvert Time in order to undo the current actions of Any Opponent. What Effect this has depends on what Reverse is being used on."
+  },
+  {
+   "b": "Magic",
+   "q": "1 - 20 Roll | Minor"
+  },
+  {
+   "b": "Magic",
+   "q": "21 - 40 Roll | Moderate"
+  },
+  {
+   "b": "Magic",
+   "q": "41 - 60 Roll | Major"
+  },
+  {
+   "b": "Magic",
+   "q": "61 - 80 Roll | Monumental"
+  },
+  {
+   "b": "Magic",
+   "q": "81 - 100 Roll | Magnificent"
+  },
+  {
+   "b": "Magic",
+   "q": "The Redirected Attacks can be avoided with a Reactionary Roll or Certain Traits against their Original Roll."
+  },
+  {
+   "b": "Magic",
+   "q": "The Redirected Attacks can be avoided with a Reactionary Roll against their Original Roll or defended against."
+  },
+  {
+   "b": "Magic",
+   "q": "- The Effects of all other Spells are simply undone as if they never occurred. Both the Spell Tier and Cost for Reverse are Determined by the Spell Tier Cast by the Opponent."
+  },
+  {
+   "b": "Magic",
+   "q": "- Allows Character to Defend against Attacks during Penetration."
+  }
+ ],
+ "v35.purify": [
+  {
+   "b": "Magic",
+   "q": "A Blessed Spell that rids a Character of the following: … - All Elemental or Special Status Effects"
+  },
+  {
+   "b": "Magic",
+   "q": "- All Elemental or Special Status Effects"
+  },
+  {
+   "b": "Magic",
+   "q": "- All Elemental or Special Status Effects … - Toxicology"
+  },
+  {
+   "b": "Magic",
+   "q": "- All Elemental or Special Status Effects … - Temporary Roll Penalties Earned During Battle"
+  },
+  {
+   "b": "Magic",
+   "q": "- All Elemental or Special Status Effects … Can be used with an Attack Roll against Certain Opponents and Challenged with a Resistance or Struggle Roll."
+  },
+  {
+   "b": "Magic",
+   "q": "Undead | Instantly reduces HP to Zero against Targeted Body Part and inflicts Permanent -10 on all Rolls for the Remainder of the Battle. Can be Stacked."
+  },
+  {
+   "b": "Magic",
+   "q": "Demonic | Can be used as an Attack.Instantly reduces HP to Half (Rounded Down) against Targeted Body Part and inflicts Permanent -10 on All Rolls for the Remainder of the Battle.Can be Stacked."
+  },
+  {
+   "b": "Magic",
+   "q": "Fallen Magical Girl | Can be used as an Attack. Instantly reduces HP to Half (Rounded Down) against Targeted Body Part and inflicts Permanent -10 on All Rolls for the Remainder of the Battle.Can be Stacked."
+  },
+  {
+   "b": "Magic",
+   "q": "Fallen Magical Girl | Can be used as an Attack. Instantly reduces HP to Half (Rounded Down) against Targeted Body Part and inflicts Permanent -10 on All Rolls for the Remainder of the Battle.Can be Stacked. … Does not remove Curses nor Roll Penalties caused by Curses or Characteristics."
+  }
+ ],
+ "v35.cleanse": [
+  {
+   "b": "Magic",
+   "q": "A Blessed Spell that rids a Character of the following:"
+  },
+  {
+   "b": "Magic",
+   "q": "- One Elemental or Special Status Effect"
+  },
+  {
+   "b": "Magic",
+   "q": "- One Elemental or Special Status Effect … - Toxicology"
+  },
+  {
+   "b": "Magic",
+   "q": "- Temporary Roll Penalties Earned During Battle"
+  },
+  {
+   "b": "Magic",
+   "q": "Can be used with an Attack Roll against Certain Opponents and Challenged with a Resistance or Struggle Roll."
+  },
+  {
+   "b": "Magic",
+   "q": "Undead | Instantly reduces HP to Zero against Targeted Body Part."
+  },
+  {
+   "b": "Magic",
+   "q": "Fallen Magical Girl | Instantly reduces HP to Half (Rounded Down) against Targeted Body Part."
+  },
+  {
+   "b": "Magic",
+   "q": "Does not remove Curses nor Roll Penalties caused by Curses or Characteristics."
+  }
+ ],
+ "v35.stillness": [
+  {
+   "b": "Magic",
+   "q": "A Blessed Spell that preemptively prevents the following from affecting the Character:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Elemental or Special Status Effects"
+  },
+  {
+   "b": "Magic",
+   "q": "- Elemental or Special Status Effects … - Toxicology"
+  },
+  {
+   "b": "Magic",
+   "q": "- Elemental or Special Status Effects … - Temporary Roll Penalties Earned During Battle"
+  }
+ ],
+ "v35.divineHealer": [
+  {
+   "b": "Magic",
+   "q": "Auto-Revive | Gain Max HP."
+  }
+ ],
+ "v35.alteration": [
+  {
+   "b": "Magic",
+   "q": "- Halve OD (Rounded Down)"
+  },
+  {
+   "b": "Magic",
+   "q": "- Halve Extra Physical Damage (Rounded Down)"
+  },
+  {
+   "b": "Magic",
+   "q": "- Double Weight"
+  },
+  {
+   "b": "Magic",
+   "q": "- Triple OD"
+  },
+  {
+   "b": "Magic",
+   "q": "- Triple Extra Physical Damage"
+  },
+  {
+   "b": "Magic",
+   "q": "- Double OD"
+  },
+  {
+   "b": "Magic",
+   "q": "- Quarter Extra Physical Damage (Rounded Down)"
+  },
+  {
+   "b": "Magic",
+   "q": "- Quarter OD (Rounded Down)"
+  },
+  {
+   "b": "Magic",
+   "q": "- Doubled Extra Physical Damage"
+  }
+ ],
+ "v35.whiteVampire": [
+  {
+   "b": "Curses",
+   "q": "(Semen Or MJ ÷ 5 If Receptacle Is Inactive) x Character Level Or Enemy Number = HP & Mana Restored"
+  },
+  {
+   "b": "Curses",
+   "q": "Lowly | 2"
+  },
+  {
+   "b": "Curses",
+   "q": "Monstrous | 5"
+  },
+  {
+   "b": "Curses",
+   "q": "Devil | 10"
+  },
+  {
+   "b": "Curses",
+   "q": "Fiend | 15"
+  },
+  {
+   "b": "Curses",
+   "q": "Lord | 20"
+  },
+  {
+   "b": "Curses",
+   "q": "Outside | 10"
+  },
+  {
+   "b": "Curses",
+   "q": "Oral | 25"
+  },
+  {
+   "b": "Curses",
+   "q": "Ass | 50"
+  },
+  {
+   "b": "Curses",
+   "q": "Pussy | 100"
+  }
+ ],
+ "v35.shield": [
+  {
+   "b": "Items",
+   "q": "Damage that exceeds its OD will break it, but it will still protect the Character from the Attack."
+  },
+  {
+   "b": "Items",
+   "q": "Rune Trap, and Devious Trap can Bypass Shields. Fulgur can Bypass its Damage Negation, doing Full Damage to both the Shield and Limb its Equipped to. Imbuing Fulgur to a Shield or having it made with Wood / Plastic / Exotic Material will allow it to prevent its Damage Negation from being Bypassed by Fulgur."
+  }
+ ],
+ "v35.pills": [
+  {
+   "b": "Items",
+   "q": "Gabapentin | Prevents and Removes Paralyzed. | Cannot Roll against Ahegao."
+  },
+  {
+   "b": "Items",
+   "q": "Medroxyprogesterone | Prevents Impregnation. | Inflicted with Stunted. Cannot be Removed until Side Effect wears off."
+  },
+  {
+   "b": "Items",
+   "q": "Morphine | Prevents Defeat and Negates Physical Status Effects. | All Damage inflicted is Doubled."
+  }
+ ],
+ "v35.purson": [
+  {
+   "b": "Items",
+   "q": "Temporarily instill the knowledge of a divine language to the Summoner. Cause an Unavoidable strange phenomenon to occur by speaking that can Damage All Body Parts and Equipped Items of One Near Opponent for 0 AP. Can be used Once per Turn."
+  },
+  {
+   "b": "Items",
+   "q": "Damage is based on the Level or Enemy Category of the Summoner. The Higher the Level, the Higher the Damage. Damage caps at 200."
+  },
+  {
+   "b": "Items",
+   "q": "Lowly | 1"
+  },
+  {
+   "b": "Items",
+   "q": "Monstrous | 5"
+  },
+  {
+   "b": "Items",
+   "q": "Devil | 10"
+  },
+  {
+   "b": "Items",
+   "q": "Fiend | 15"
+  },
+  {
+   "b": "Items",
+   "q": "Lord | 20"
+  },
+  {
+   "b": "Items",
+   "q": "Damage is considered neither Physical or Magical. As such, they do not benefit or suffer from Any Characteristics or Traits that affect either."
+  },
+  {
+   "b": "Items",
+   "q": "Cannot be used if Mouth is being Penetrated or under the Effects of Silence."
+  }
+ ],
+ "v35.gremory": [
+  {
+   "b": "Items",
+   "q": "All Characters will be unable to Evade or Defend against Lewd or Violate Actions from the Summoner."
+  },
+  {
+   "b": "Items",
+   "q": "The following Rolls will be Disabled while Gremory is Active:"
+  },
+  {
+   "b": "Items",
+   "q": "The following Rolls will be Disabled while Gremory is Active: … - Mana Barrier"
+  },
+  {
+   "b": "Items",
+   "q": "The following Rolls will be Disabled while Gremory is Active: … - Chastity Barrier"
+  },
+  {
+   "b": "Items",
+   "q": "The following Rolls will be Disabled while Gremory is Active: … - Shields"
+  },
+  {
+   "b": "Items",
+   "q": "The following will be Outright Disabled while Gremory is Active:"
+  },
+  {
+   "b": "Items",
+   "q": "The following will be Outright Disabled while Gremory is Active: … - Wall"
+  },
+  {
+   "b": "Items",
+   "q": "- Block"
+  },
+  {
+   "b": "Items",
+   "q": "- Parry"
+  }
+ ],
+ "v35.handicapped": [
+  {
+   "b": "Body",
+   "q": "-1 AP."
+  },
+  {
+   "b": "Body",
+   "q": "AP Cost is Doubled for Physically Changing Position while Grounded. All Rolls made with Legs are also reduced, Halving them (Rounded Down)."
+  },
+  {
+   "b": "Body",
+   "q": "AP Cost is Doubled for Physically Changing Position while Grounded. All Rolls made with Legs are also reduced, Halving them (Rounded Down). … Incompatible with the following:"
+  },
+  {
+   "b": "Body",
+   "q": "-1 AP. Cannot perform Certain Actions that would typically involve the use of Arms such as:"
+  },
+  {
+   "b": "Body",
+   "q": "- Holding Items."
+  },
+  {
+   "b": "Body",
+   "q": "- Equipping Items."
+  },
+  {
+   "b": "Body",
+   "q": "- Offensive Rolls."
+  },
+  {
+   "b": "Body",
+   "q": "- Casting Spells."
+  }
+ ],
+ "v35.armless": [
+  {
+   "b": "Body",
+   "q": "They lack any Upper Limbs or Hands. This prevents them from performing Certain Actions that would typically involve the use of Arms such as:"
+  },
+  {
+   "b": "Body",
+   "q": "They lack any Upper Limbs or Hands. This prevents them from performing Certain Actions that would typically involve the use of Arms such as: … - Holding Items."
+  },
+  {
+   "b": "Body",
+   "q": "They lack any Upper Limbs or Hands. This prevents them from performing Certain Actions that would typically involve the use of Arms such as: … - Equipping Items."
+  },
+  {
+   "b": "Body",
+   "q": "They lack any Upper Limbs or Hands. This prevents them from performing Certain Actions that would typically involve the use of Arms such as: … - Offensive Rolls."
+  },
+  {
+   "b": "Body",
+   "q": "They lack any Upper Limbs or Hands. This prevents them from performing Certain Actions that would typically involve the use of Arms such as: … - Casting Spells."
+  },
+  {
+   "b": "Body",
+   "q": "Their lack of Arms does not affect their AP, Rolls, or Total HP in any way. Because of their unique anatomy, they have adapted to perform Additional Actions with their Head, Main Body, and Legs that are normally not possible."
+  },
+  {
+   "b": "Body",
+   "q": "Head | Attack / Grapple / Curse / Spells"
+  },
+  {
+   "b": "Body",
+   "q": "Main Body | Attack"
+  },
+  {
+   "b": "Body",
+   "q": "Legs | Attack / Curse"
+  }
+ ],
+ "v35.offHead": [
+  {
+   "b": "Body",
+   "q": "Just a Head. Despite their complete lack of anything, they are still capable of performing the following with their Head."
+  },
+  {
+   "b": "Body",
+   "q": "- Attack"
+  },
+  {
+   "b": "Body",
+   "q": "- Lewd"
+  },
+  {
+   "b": "Body",
+   "q": "- Curse"
+  },
+  {
+   "b": "Body",
+   "q": "- Reactionary Rolls"
+  },
+  {
+   "b": "Body",
+   "q": "- Spells"
+  }
+ ],
+ "v35.apparition": [
+  {
+   "b": "Soul",
+   "q": "Lacking a Body has many downsides:"
+  },
+  {
+   "b": "Soul",
+   "q": "- All Body Characteristics are Disabled."
+  },
+  {
+   "b": "Soul",
+   "q": "- Physical Traits are Disabled."
+  },
+  {
+   "b": "Soul",
+   "q": "While Magic and Elemental Imbued Physical Actions are the only way to affect an Apparition while they in their unnatural ghostly state, there are Four Methods that can be used to forcibly make their bodies Physical;"
+  },
+  {
+   "b": "Soul",
+   "q": "- Contact with Milk or Semen."
+  },
+  {
+   "b": "Soul",
+   "q": "- Any Anima Imbued Physical Action or Spell."
+  },
+  {
+   "b": "Soul",
+   "q": "- Use of a Flashlight or Cellphone Light."
+  },
+  {
+   "b": "Soul",
+   "q": "Keep in mind not all Spells can affect them. They are Immune to the following:"
+  },
+  {
+   "b": "Soul",
+   "q": "Incompatible with Magic Resistant and Magic Null."
+  }
+ ],
+ "v35.flashlight": [
+  {
+   "b": "Magic",
+   "q": "The lack of sight also affects Characters outside the Void, Disabling their ability to Target Any Characters or Item hidden within the darkness."
+  },
+  {
+   "b": "Magic",
+   "q": "Void can be dispersed, Canceling the Spell and destroying the unnatural darkness. This can be done with the following:"
+  },
+  {
+   "b": "Magic",
+   "q": "Void can be dispersed, Canceling the Spell and destroying the unnatural darkness. This can be done with the following: … - Flashlight"
+  },
+  {
+   "b": "Magic",
+   "q": "- Flashlight"
+  }
+ ],
+ "v35.replicate": [
+  {
+   "b": "Magic",
+   "q": "Permanently create a Replica of One Item."
+  },
+  {
+   "b": "Magic",
+   "q": "- ID (Cannot Go Below 1)"
+  },
+  {
+   "b": "Magic",
+   "q": "- ID (Cannot Go Below 1) … - Weight"
+  },
+  {
+   "b": "Magic",
+   "q": "- Damage"
+  },
+  {
+   "b": "Magic",
+   "q": "- MM (Gemstone Will Always Be Empty)"
+  },
+  {
+   "b": "Magic",
+   "q": "- Concoctions"
+  },
+  {
+   "b": "Magic",
+   "q": "- Concoctions … - Magical Girl Transformation Item"
+  },
+  {
+   "b": "Magic",
+   "q": "- Concoctions … - Tool Conversion: Sentient Sex Doll"
+  },
+  {
+   "b": "Magic",
+   "q": "- Soul Fragments"
+  }
+ ],
+ "v35.disenchant": [
+  {
+   "b": "Magic",
+   "q": "- Enchanted Jewelry"
+  },
+  {
+   "b": "Magic",
+   "q": "- Enchanted Piercing"
+  },
+  {
+   "b": "Magic",
+   "q": "- Enchanted Piercing … - Magick Foci"
+  },
+  {
+   "b": "Magic",
+   "q": "- Enchanted Piercing … - Enhanced Armory"
+  },
+  {
+   "b": "Magic",
+   "q": "- Gemstone Accessory"
+  },
+  {
+   "b": "Magic",
+   "q": "Additionally, it can be used to undo the Effects imposed by the following:"
+  },
+  {
+   "b": "Magic",
+   "q": "- Fashionista"
+  }
+ ],
+ "v35.assassin": [
+  {
+   "b": "Physical",
+   "q": "Spell & Physical Attacks will inflict Double Damage with use of a Kunoichi Smoke Bomb, Bael: True Invisibility, Gaap: Chasm, or Activation of Certain Traits. These Traits are the following:"
+  },
+  {
+   "b": "Physical",
+   "q": "- False Doll"
+  },
+  {
+   "b": "Physical",
+   "q": "- Invisibility"
+  },
+  {
+   "b": "Physical",
+   "q": "- Invisibility … - Teleportation"
+  },
+  {
+   "b": "Physical",
+   "q": "- Invisibility … - Exchange"
+  },
+  {
+   "b": "Physical",
+   "q": "- Darkness Dive"
+  },
+  {
+   "b": "Physical",
+   "q": "- Stealth"
+  },
+  {
+   "b": "Physical",
+   "q": "- Afterimage"
+  }
+ ],
+ "v35.ascension": [
+  {
+   "b": "Curses",
+   "q": "Their worldly desires have completely obstructed their ability to ascend beyond their standing within the Martial World. All Chaste Blessing Effects are Disabled."
+  },
+  {
+   "b": "Curses",
+   "q": "This Effect is Nullified if the Character has Silver or Tarnished Heart."
+  },
+  {
+   "b": "Curses",
+   "q": "Nothing matters but the sensation of flesh. Chaste Blessings become easier to Corrupt. Each Failed Resistance Roll against a Curse will Reduce the Blessing Strength by -20."
+  }
+ ],
+ "v35.explosive": [
+  {
+   "b": "Items",
+   "q": "The Heavier the Explosive, the Higher the Damage."
+  },
+  {
+   "b": "Items",
+   "q": "Light | 10"
+  },
+  {
+   "b": "Items",
+   "q": "Heavy | 40"
+  },
+  {
+   "b": "Items",
+   "q": "Cumbersome | 80"
+  },
+  {
+   "b": "Items",
+   "q": "| | Weight Multiplier"
+  },
+  {
+   "b": "Items",
+   "q": "Large | All Characters & Their Body Parts Within A Group. Characters Far From Group Are Affected. | x4"
+  },
+  {
+   "b": "Items",
+   "q": "Massive | All Characters & Their Body Parts. | x5"
+  },
+  {
+   "b": "Items",
+   "q": "Allows it to inflict One Guaranteed Physical Status Effect of Choice. Cannot inflict Any Status Effects that the Opponent is Immune to."
+  }
+ ],
+ "v35.customCoat": [
+  {
+   "b": "Items",
+   "q": "- Shoulders | CD: Required"
+  },
+  {
+   "b": "Items",
+   "q": "- Upper Arm | CD: Required"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Arm | CD: Required"
+  },
+  {
+   "b": "Items",
+   "q": "- Chest | CD: Required"
+  },
+  {
+   "b": "Items",
+   "q": "- Stomach | CD: Required"
+  },
+  {
+   "b": "Items",
+   "q": "- Hips | CD: Required"
+  },
+  {
+   "b": "Items",
+   "q": "- Genitalia | CD: Required"
+  },
+  {
+   "b": "Items",
+   "q": "- Ass | CD: Required"
+  }
+ ],
+ "v35.visor": [
+  {
+   "b": "Items",
+   "q": "The program has trouble calculating Targets that are Near the Character, causing noticeable errors. Characters will make One Additional Offensive Roll and choose the Lower Roll for All Offensive Rolls against Near Targets."
+  },
+  {
+   "b": "Items",
+   "q": "Detects heat signatures and visualizes them for the Character to see. Allows them to be unaffected by the following:"
+  },
+  {
+   "b": "Items",
+   "q": "Detects heat signatures and visualizes them for the Character to see. Allows them to be unaffected by the following: … - Bael: True Invisibility"
+  },
+  {
+   "b": "Items",
+   "q": "Detects heat signatures and visualizes them for the Character to see. Allows them to be unaffected by the following: … - Stealth"
+  },
+  {
+   "b": "Items",
+   "q": "- Stealth … - False Doll"
+  },
+  {
+   "b": "Items",
+   "q": "- Invisibility"
+  },
+  {
+   "b": "Items",
+   "q": "- Invisibility … - Stalker Tentacle"
+  },
+  {
+   "b": "Items",
+   "q": "Can allow Character to inflict Broken and Concussed."
+  }
+ ],
+ "v35.drain": [
+  {
+   "b": "Items",
+   "q": "D.R.A.I.N (Detain Remove Analyze Isolate Negate) … This device is capable of inducing Lactation and greatly weakening an Opponent with a Strange Ray. It uses a specific electrometric wavelength to trick the body into redirecting their Mana into their Breasts, converting it into Milk. This completely disrupts the flow of Mana circulating within her body, consequently making it incredibly difficult for the affected Opponent to Attack. The Ray has a Roll Strength of 70."
+  },
+  {
+   "b": "Items",
+   "q": "This device is capable of inducing Lactation and greatly weakening an Opponent with a Strange Ray. It uses a specific electrometric wavelength to trick the body into redirecting their Mana into their Breasts, converting it into Milk. This completely disrupts the flow of Mana circulating within her body, consequently making it incredibly difficult for the affected Opponent to Attack. The Ray has a Roll Strength of 70."
+  },
+  {
+   "b": "Items",
+   "q": "There are Four Conditions that will force the Opponent to spray Milk:"
+  },
+  {
+   "b": "Items",
+   "q": "Make A Physical Attack | Roll a Breast Sensitivity Roll with a -10 Modifier after each Attack."
+  },
+  {
+   "b": "Items",
+   "q": "Use Magic | Roll a Nipple Sensitivity Roll with a -10 Modifier after each Spell Cast."
+  },
+  {
+   "b": "Items",
+   "q": "Can target Near, Far, & Distant Opponents. The effect lasts until the End of Battle."
+  }
+ ],
+ "v35.maternal": [
+  {
+   "b": "Body",
+   "q": "Her shape and form grants her a strong affinity for Lactokinesis."
+  },
+  {
+   "b": "Body",
+   "q": "Suckle | MJ gathered is Doubled."
+  },
+  {
+   "b": "Body",
+   "q": "Creampuff | Missed Attacks do not waste MJ."
+  },
+  {
+   "b": "Body",
+   "q": "Pasteurization | Required MJ is reduced to 50."
+  },
+  {
+   "b": "Body",
+   "q": "Nurse | Feeding herself or Near Allies Cost 0 AP."
+  },
+  {
+   "b": "Body",
+   "q": "Refresh | Reduce PP Equivalent to the MJ Spent."
+  },
+  {
+   "b": "Body",
+   "q": "Cold Storage | Any MJ gathered will be retained even if their ability to Cast Spells is Disabled."
+  },
+  {
+   "b": "Body",
+   "q": "White Armoury | MJ = Damage or HP"
+  }
+ ],
+ "s35.slowPreg": [
+  {
+   "b": "Base",
+   "q": "- Slow Pregnancy | Lasts 100 Turns."
+  }
+ ],
+ "s35.aoe": [
+  {
+   "b": "Base",
+   "q": "AOE | All Characters or Items in a Group can be affected."
+  }
+ ],
+ "s35.bwHeadphones": [
+  {
+   "b": "Items",
+   "q": "Passive | Initiated By Grapple | Weight: Light | Wearable: Outerwear | Roll Strength: 25 | OD 3/3"
+  }
+ ],
+ "s35.customJacket": [{"b":"Items","q":"Custom Jacket … - Upper Arm | CD: Required"}],
+ "s35.fuzzy": [
+  {
+   "b": "Body",
+   "q": "Incompatible with Shiny Scales, Plushy Plumage, and Slippery Slime."
+  }
+ ],
+ "s35.barrierBurst": [
+  {
+   "b": "Soul",
+   "q": "By focusing and concentrating power into their Mana Barrier, they can rapidly expand it from their body, repelling and forcing off Everything Binding or Penetrating them. This can be used even when unable to Cast Spells. The Mana Cost for using their Mana Barrier in such a manner can be quite heavy depending on the Combined Strength of everything restraining them."
+  }
+ ],
+ "s35.purge": [
+  {
+   "b": "Magic",
+   "q": "A Blessed Spell that can soothe a Character of their lustful, burning body and reduce Pleasure. The Amount of Pleasure reduced is Determined by the Spell Tier."
+  }
+ ],
+ "s35.apbCloth": [
+  {
+   "b": "Physical",
+   "q": "When dealing Damage to Multiple Clothing and HP, the Total Damage inflicted is divided among all them. The Character can decide how much Damage each one receives."
+  }
  ]
 }

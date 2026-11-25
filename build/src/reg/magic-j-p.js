@@ -1133,10 +1133,10 @@ REG("Purify", {
   spell: t => {
     const h = sanitizeHit(t, "purify");
     if (h) return tabName(t) + h;
-    const n = t.status.length + t.temps.filter(NEG_TEMP).length;
-    t.status = [];
-    t.temps = t.temps.filter(x => !NEG_TEMP(x));
-    return tabName(t) + ": " + n + " effects removed";
+    const n0 = t.status.length + t.temps.length;
+    t.status = t.status.filter(s => !SANIT_STATUS(s.name));
+    t.temps = t.temps.filter(x => !SANIT_TEMP(x));
+    return tabName(t) + ": " + (n0 - t.status.length - t.temps.length) + " effects removed";
   }
 });
 REG("Push & Pull", {

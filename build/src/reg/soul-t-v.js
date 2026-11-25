@@ -75,6 +75,10 @@ function toxApply(t, by, n, total) {
   if (i < 0) return "";
   if (masteryOn(t, "Toxicology") && TOX[toxOf(t)] === n)
     return tabName(t) + " is immune to " + n + " (Toxicology, Mastery)";
+  {
+    const im = immuneTo(t, "Toxicology");
+    if (im) return tabName(t) + " is immune to Toxicology (" + im + ")";
+  }
   const nm = "Toxin: " + n;
   const old = fxNamed(t, nm);
   if (old && (i === 0 || i === 1)) {

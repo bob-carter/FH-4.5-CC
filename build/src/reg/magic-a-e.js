@@ -498,14 +498,20 @@ function sanitizeHit(t, how) {
   }
   return x + " (the Attack Roll is contested by Resistance or Struggle)";
 }
+// Cleanse / Purify (Sanitization): Elemental or Special Status Effects, Toxicology, Sabnock: Strange Illness and Temporary Roll
+// Penalties earned during Battle; not Curses nor Roll Penalties caused by Curses or Characteristics
+const SANIT_STATUS = n => /Elemental|Special/.test((STATUS[n] || {}).t || "") || /Strange Illness/.test(n);
+const SANIT_TEMP = x =>
+  !!(x.flags && x.flags.toxin) || /Strange Illness/.test(x.name || "") || (NEG_TEMP(x) && !/Curse/i.test(x.src || ""));
 REG("Cleanse", {
   boostRules: { freeCleanse: 1 },
   spell: t => {
     const h = sanitizeHit(t, "cleanse");
     if (h) return tabName(t) + h;
-    const st = t.status.shift();
+    const i = t.status.findIndex(s => SANIT_STATUS(s.name)),
+      st = i >= 0 ? t.status.splice(i, 1)[0] : null; // One Elemental or Special Status Effect
     const n = t.temps.length;
-    t.temps = t.temps.filter(x => !NEG_TEMP(x));
+    t.temps = t.temps.filter(x => !SANIT_TEMP(x));
     return (
       tabName(t) + ": " + (st ? st.name + " removed, " : "") + (n - t.temps.length) + " temporary penalties removed"
     );

@@ -1563,7 +1563,7 @@
   [
    "Pills & Injectables",
    "Pill (from next turn, 5 turns, then side effects 5 turns) or Injectable (both now, 3 turns); the effects that are modifiers, flags or Status Effects; Overdosed after Max Total HP ÷ 40 doses and the defeat on another dose; rests reset the count.",
-   "Effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects, +1 AP), Ivermectin's Parasitization, force-feeding / injecting an Opponent."
+   "Effects marked \"apply by hand\" (immunities, doubled PP / HP gain, True Damage side effects, +1 AP), Ivermectin's Parasitization, force-feeding / injecting an Opponent; Acetaminophen's Zero HP penalties negated (by hand)."
   ],
   [
    "Povidone-Iodine Wipe",
@@ -1638,7 +1638,7 @@
   [
    "D.R.A.I.N (Detain Remove Analyze Isolate Negate)",
    "The ray (2 AP, Resistance 70 resists; Mundane immune): Lactating and Milk sprays after Attacks and Spells until the battle ends.",
-   "The random Special Status Effects on low rolls; sprays on Orgasm and high Sensitivity Rolls."
+   "The random Special Status Effects on low rolls; sprays on Orgasm and high Sensitivity Rolls; Additional Hits forcing a Breast Sensitivity Roll."
   ],
   [
    "Mouth Onahole",
@@ -2048,7 +2048,57 @@
   [
    "Enhanced Armory",
    "Traits granted by the Item.",
-   "Its Sustained Spells Canceled when the Item is Dropped or reaches 0 ID."
+   "Its Sustained Spells Canceled when the Item is Dropped or reaches 0 ID; also when Mana runs short or the Trait is Disabled."
+  ],
+  [
+   "Stillness",
+   "Elemental and Special Status Effects, Toxicology and new roll penalties prevented.",
+   "Apothecary's Negative Effects, Effects From Semen, Enthrallment, Ointments, Sabnock: Strange Illness; Curse- and Characteristic-caused penalties are blocked too (the rule exempts them)."
+  ],
+  [
+   "Divine Healer",
+   "Auto-Revive at Max HP; Aggressive Care's bottom roll sparing Allies.",
+   "Heal +20%, Slow Heal +5%, Revive half Max HP, Soothing Aura on Far, Necromancy's Undead and Avatar, Harm's Physical Status Effect, Overflowing Vitality ×3, Custom Spell points."
+  ],
+  [
+   "Off With Their Head",
+   "A Head that acts, its Sensitivity dice, Defeat at Head 0 HP.",
+   "Incompatible with the Lower Body Characteristics."
+  ],
+  [
+   "Elemental Resistance",
+   "Halving its Elemental's damage, immunity to its Status Effects.",
+   "Not removing the listed sources' Weaknesses: Open ruling question."
+  ],
+  [
+   "Shadow Puppetry",
+   "A Shadow with AP by Tier and the Caster's Form; dispersed by a Flashlight.",
+   "Always Near, the Caster's Body Parts for Grappling / Penetration, no HP; dispersal by Explosions, Incendium: Pure, Sacratus, Flashbang / Firecracker, Flasher."
+  ],
+  [
+   "Void",
+   "No Targeting in or out, no movement or Evasion; dispersed by a Flashlight.",
+   "Its own stationary Position; dispersal by Explosion, Incendium: Pure, Sacratus, Flashbang, Flasher."
+  ],
+  [
+   "Assassin",
+   "Double Damage on a roll toggled by hand.",
+   "Once per Opponent per Turn."
+  ],
+  [
+   "Ascension",
+   "Earth Bound (Blessings off; not with Silver or Tarnished Heart), Downward (−20 Strength), Overflowing Soul's MR ×.",
+   "Higher Dimensional Body; Overflowing Soul's True Damage by Corruption Stage."
+  ],
+  [
+   "Impregnation",
+   "Slow / Fast Pregnancy stages and turn limits.",
+   "Protecting the womb with a Mana Barrier (Impregnation is resolved by hand)."
+  ],
+  [
+   "Hyper Sensitive Body",
+   "A Non-Erotic Sensitivity modifier with its MM or MR bonus.",
+   "Choosing which Body Part and how Sensitive it is."
   ]
  ],
  "boosts": [

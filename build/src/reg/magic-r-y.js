@@ -127,6 +127,7 @@ REG("Replicate", {
     c.id = uid();
     c.eq = false;
     c.label = "Replica of " + itemName(o);
+    delete c.gemMM; // MM: the Gemstone Will Always Be Empty
     addMod(c, { n: "Replica" });
     t.items.push(c);
     return c.label + " created (stats halved)";
@@ -930,6 +931,9 @@ REG("Stillness", {
   boostTier: "Moderate",
   spellFx: () => ({
     flags: { stillness: 1 },
+    immune: Object.keys(STATUS)
+      .filter(n => /Elemental|Special/.test(STATUS[n].t || ""))
+      .concat(["Toxicology"]),
     note: "Elemental / Special Status Effects, toxins and new roll penalties can't be applied"
   })
 });

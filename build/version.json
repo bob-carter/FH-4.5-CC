@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.117.0",
+  "version": "0.7.118.0",
   "changelog": [
+    {
+      "v": "0.7.118.0",
+      "date": "2026-11-26",
+      "notes": [
+        "Claim check v35 (owner batch 9: Reverse, Purify, Stillness, Divine Healer, Material Alteration, White Vampire, Shield Bearer, Pills & Injectables, Purson, Gremory, Handicapped, Armless, Off With Their Head, Apparition, Elemental Resistance, Shadow Puppetry, Void, Cleanse, Replicate, Disenchant, Assassin, Ascension, Explosive Crash, Custom Coat, Augmented Reality Visor, D.R.A.I.N, Enhanced Armory, Maternal Symbol; 228 claims tested, 165 passed at first, 63 failed: 11 fixed, 52 gaps): a Toxin no longer lands on a character Immune to Toxicology (Undead, Metallic Frame …); Purify and Cleanse remove only Elemental and Special Status Effects, Toxins and penalties not caused by Curses (Cleanse: one Status Effect); Stillness prevents Elemental and Special Status Effects and Toxicology; Armless characters Attack with their Main Body and Attack / Curse with their Legs; a Replica's Gemstone is empty",
+        "Claim check v35 sample: 2 of 10 failed, both gaps: a Mana Barrier protecting the womb, Hyper Sensitive Body's chosen Body Part"
+      ]
+    },
     {
       "v": "0.7.117.0",
       "date": "2026-11-25",

@@ -2517,8 +2517,8 @@
    "where": "Impregnation Resistance (10 per consecutive Creampie) and the Mana Barrier option (actions.js)"
   },
   "Base|Impregnation|As a desperate measure, a Mana Barrier can be used to protect her womb from insemination. However, i": {
-   "s": "built",
-   "where": "Impregnation Resistance (10 per consecutive Creampie) and the Mana Barrier option (actions.js)"
+   "s": "gap",
+   "why": "Impregnation: a Mana Barrier protecting the womb (not against Stage 6 Cervix Penetration) isn't built: Impregnation is resolved by hand (claim check v35 sample)"
   },
   "Base|Impregnation|Depending on preference, Pregnancy can play out in two different ways; Slow or Fast.": {
    "s": "built",
@@ -5139,8 +5139,8 @@
    "where": "entry Pills & Injectables (its data / registry record)"
   },
   "Items|Effect Chart|Acetaminophen | Negate Zero HP Penalties for Arms, Legs, and Head. | Eating or drinking Consumables ": {
-   "s": "built",
-   "where": "entry Pills & Injectables (its data / registry record)"
+   "s": "gap",
+   "why": "Pills & Injectables: Acetaminophen's Zero HP penalties negated is by hand (claim check v35)"
   },
   "Items|Effect Chart|Ashwagandha | Double MR. | Casting Spells will inflict 5 True Damage to the Main Body.": {
    "s": "gap",
@@ -15107,16 +15107,16 @@
    "why": "D.R.A.I.N (Detain Remove Analyze Isolate Negate): sprays on Orgasm; the random Special Status Effects on low rolls (the partial table)"
   },
   "Items|Milk Rifle|Additional Hits From DRAIN | Roll a Breast Sensitivity Roll with a -10 Modifier.": {
-   "s": "built",
-   "where": "entry D.R.A.I.N (Detain Remove Analyze Isolate Negate) (its data / registry record)"
+   "s": "gap",
+   "why": "D.R.A.I.N: Additional Hits forcing a Breast Sensitivity Roll aren't built (claim check v35)"
   },
   "Items|Milk Rifle|Every Offensive, Evasion, Struggle, Barrier, and Shield Roll made by the Opponent has a Chance to in": {
    "s": "gap",
    "why": "D.R.A.I.N (Detain Remove Analyze Isolate Negate): sprays on Orgasm; the random Special Status Effects on low rolls (the partial table)"
   },
   "Items|4. Weakness|Rolling a Special Status Effect she already has will reset its 3 Turn Duration.": {
-   "s": "built",
-   "where": "entry D.R.A.I.N (Detain Remove Analyze Isolate Negate) (its data / registry record)"
+   "s": "gap",
+   "why": "D.R.A.I.N: the random Special Status Effects (and resetting a 3 Turn Duration) are rule text (claim check v35)"
   },
   "Items|4. Weakness|Opponents with Mundane or don't possess Breasts are Immune.": {
    "s": "gap",
@@ -16571,16 +16571,16 @@
    "why": "Phase 1 sample 2026-11-15: introduction to how Enhanced Armory Sustained Spells end"
   },
   "Items|Enhanced Armory|- Mana is insufficient and cannot afford the Cost.": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Enhanced Armory"
+   "s": "gap",
+   "why": "Enhanced Armory: an Enhanced Item's Sustained Spell Canceled when Mana runs short, the Trait is Disabled or the Item is Dropped isn't built (claim check v35)"
   },
   "Items|Enhanced Armory|- Trait itself is Disabled.": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Enhanced Armory"
+   "s": "gap",
+   "why": "Enhanced Armory: an Enhanced Item's Sustained Spell Canceled when Mana runs short, the Trait is Disabled or the Item is Dropped isn't built (claim check v35)"
   },
   "Items|Enhanced Armory|- The Character Drops the Item.": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Enhanced Armory"
+   "s": "gap",
+   "why": "Enhanced Armory: an Enhanced Item's Sustained Spell Canceled when Mana runs short, the Trait is Disabled or the Item is Dropped isn't built (claim check v35)"
   },
   "Items|Enhanced Armory|- Item has its ID reduced to Zero.": {
    "s": "gap",
@@ -19258,8 +19258,8 @@
    "where": "entry Blank Slate: Form (its data / registry record)"
   },
   "Body|Hyper Sensitive Body|Certain spots on their body are quite receptive to being touched. Places that would normally be Non-": {
-   "s": "built",
-   "where": "entry Hyper Sensitive Body (its data / registry record)"
+   "s": "gap",
+   "why": "Hyper Sensitive Body: choosing which Non-Erotic Body Part and how Sensitive it is isn't built (a flat Non-Erotic modifier) (claim check v35 sample)"
   },
   "Body|Hyper Sensitive Body|For the Body Part, Lewd Rolls will be able to Target it whenever Non-Erotic is Exposed for the Appro": {
    "s": "built",
@@ -24114,8 +24114,8 @@
    "where": "entry Off With Their Head (its data / registry record)"
   },
   "Body|Defeat Condition|- Lower Body": {
-   "s": "built",
-   "where": "entry Off With Their Head (its data / registry record)"
+   "s": "gap",
+   "why": "Off With Their Head: Incompatible with the Lower Body Characteristics isn't in its list (claim check v35)"
   },
   "Body|Defeat Condition|- Dangerous Claws": {
    "s": "built",
@@ -34893,40 +34893,40 @@
    "where": "entry Elemental Resistance (its data / registry record)"
   },
   "Magic|Elemental Resistance|Elemental Vulnerabilities or Weaknesses earned from the following cannot be Removed with Elemental R": {
-   "s": "built",
-   "where": "entry Elemental Resistance (its data / registry record)"
+   "s": "gap",
+   "why": "Elemental Resistance: its halving cancels the listed sources' Weaknesses (×2 × ½), which the rule says it can't remove: Open ruling question (claim check v35)"
   },
   "Magic|Elemental Resistance|- Fuzzy Fluff": {
-   "s": "built",
-   "where": "entry Elemental Resistance (its data / registry record)"
+   "s": "gap",
+   "why": "Elemental Resistance: its halving cancels the listed sources' Weaknesses (×2 × ½), which the rule says it can't remove: Open ruling question (claim check v35)"
   },
   "Magic|Elemental Resistance|- Shiny Scales": {
-   "s": "built",
-   "where": "entry Elemental Resistance (its data / registry record)"
+   "s": "gap",
+   "why": "Elemental Resistance: its halving cancels the listed sources' Weaknesses (×2 × ½), which the rule says it can't remove: Open ruling question (claim check v35)"
   },
   "Magic|Elemental Resistance|- Plushy Plumage": {
-   "s": "built",
-   "where": "entry Elemental Resistance (its data / registry record)"
+   "s": "gap",
+   "why": "Elemental Resistance: its halving cancels the listed sources' Weaknesses (×2 × ½), which the rule says it can't remove: Open ruling question (claim check v35)"
   },
   "Magic|Elemental Resistance|- Slippery Slime": {
-   "s": "built",
-   "where": "entry Elemental Resistance (its data / registry record)"
+   "s": "gap",
+   "why": "Elemental Resistance: its halving cancels the listed sources' Weaknesses (×2 × ½), which the rule says it can't remove: Open ruling question (claim check v35)"
   },
   "Magic|Elemental Resistance|- Extreme Stretchiness": {
-   "s": "built",
-   "where": "entry Elemental Resistance (its data / registry record)"
+   "s": "gap",
+   "why": "Elemental Resistance: its halving cancels the listed sources' Weaknesses (×2 × ½), which the rule says it can't remove: Open ruling question (claim check v35)"
   },
   "Magic|Elemental Resistance|- Elemental Imbalance": {
-   "s": "built",
-   "where": "entry Elemental Resistance (its data / registry record)"
+   "s": "gap",
+   "why": "Elemental Resistance: its halving cancels the listed sources' Weaknesses (×2 × ½), which the rule says it can't remove: Open ruling question (claim check v35)"
   },
   "Magic|Elemental Resistance|- Holy": {
-   "s": "built",
-   "where": "entry Elemental Resistance (its data / registry record)"
+   "s": "gap",
+   "why": "Elemental Resistance: its halving cancels the listed sources' Weaknesses (×2 × ½), which the rule says it can't remove: Open ruling question (claim check v35)"
   },
   "Magic|Elemental Resistance|- Demonic": {
-   "s": "built",
-   "where": "entry Elemental Resistance (its data / registry record)"
+   "s": "gap",
+   "why": "Elemental Resistance: its halving cancels the listed sources' Weaknesses (×2 × ½), which the rule says it can't remove: Open ruling question (claim check v35)"
   },
   "Magic|Elemental Resistance|The Same Elemental cannot have its Damage Halved Multiple Times. Items Enhanced with this Trait will": {
    "s": "built",
@@ -38094,12 +38094,12 @@
    "where": "Shadow Puppetry: meta line (requirements and costs read from it)"
   },
   "Magic|Shadow Puppetry|Breathe life into emptiness. The Character can magically command their Shadow to assist them. While ": {
-   "s": "built",
-   "where": "entry Shadow Puppetry (its data / registry record)"
+   "s": "gap",
+   "why": "Shadow Puppetry: the Shadow's own rules (always Near, the Caster's Body Parts for Grappling and Penetration, no HP, unharmable) aren't built (a plain sheet with the Form Characteristics) (claim check v35)"
   },
   "Magic|Shadow Puppetry|Being the Shadow of the Caster, they possess the Same Number of Body Parts as them. As such, they fo": {
-   "s": "built",
-   "where": "entry Shadow Puppetry (its data / registry record)"
+   "s": "gap",
+   "why": "Shadow Puppetry: the Shadow's own rules (always Near, the Caster's Body Parts for Grappling and Penetration, no HP, unharmable) aren't built (a plain sheet with the Form Characteristics) (claim check v35)"
   },
   "Magic|Shadow Puppetry|The Amount of AP a Shadow can use per Turn is Determined by the Spell Tier.": {
    "s": "built",
@@ -38126,32 +38126,32 @@
    "where": "entry Shadow Puppetry (its data / registry record)"
   },
   "Magic|Shadow Puppetry|As they are born from nothing, they possess no HP and cannot be harmed by any means. Both Physical A": {
-   "s": "built",
-   "where": "entry Shadow Puppetry (its data / registry record)"
+   "s": "gap",
+   "why": "Shadow Puppetry: the Shadow's own rules (always Near, the Caster's Body Parts for Grappling and Penetration, no HP, unharmable) aren't built (a plain sheet with the Form Characteristics) (claim check v35)"
   },
   "Magic|Shadow Puppetry|- Flashlight": {
    "s": "built",
    "where": "entry Shadow Puppetry (its data / registry record)"
   },
   "Magic|Shadow Puppetry|- Explosions": {
-   "s": "built",
-   "where": "entry Shadow Puppetry (its data / registry record)"
+   "s": "gap",
+   "why": "Shadow Puppetry: dispersal by Explosions, Incendium: Pure, Sacratus, Flashbang / Firecracker and Flasher isn't built (only the Flashlight) (claim check v35)"
   },
   "Magic|Shadow Puppetry|- Incendium: Pure": {
-   "s": "built",
-   "where": "entry Shadow Puppetry (its data / registry record)"
+   "s": "gap",
+   "why": "Shadow Puppetry: dispersal by Explosions, Incendium: Pure, Sacratus, Flashbang / Firecracker and Flasher isn't built (only the Flashlight) (claim check v35)"
   },
   "Magic|Shadow Puppetry|- Sacratus": {
-   "s": "built",
-   "where": "entry Shadow Puppetry (its data / registry record)"
+   "s": "gap",
+   "why": "Shadow Puppetry: dispersal by Explosions, Incendium: Pure, Sacratus, Flashbang / Firecracker and Flasher isn't built (only the Flashlight) (claim check v35)"
   },
   "Magic|Shadow Puppetry|- Shinobi No Jutsu: Flashbang | Firecracker": {
-   "s": "built",
-   "where": "entry Shadow Puppetry (its data / registry record)"
+   "s": "gap",
+   "why": "Shadow Puppetry: dispersal by Explosions, Incendium: Pure, Sacratus, Flashbang / Firecracker and Flasher isn't built (only the Flashlight) (claim check v35)"
   },
   "Magic|Shadow Puppetry|- Flasher": {
-   "s": "built",
-   "where": "entry Shadow Puppetry (its data / registry record)"
+   "s": "gap",
+   "why": "Shadow Puppetry: dispersal by Explosions, Incendium: Pure, Sacratus, Flashbang / Firecracker and Flasher isn't built (only the Flashlight) (claim check v35)"
   },
   "Magic|Independence|Passive | Requires Shadow Puppetry.": {
    "s": "built",
@@ -38238,8 +38238,8 @@
    "where": "entry Void (its data / registry record)"
   },
   "Magic|Void|The Void created is stationary and will be given its own Position while the Spell remains Active. As": {
-   "s": "built",
-   "where": "entry Void (its data / registry record)"
+   "s": "gap",
+   "why": "Void: its own stationary Position (and breaking through it) isn't built (claim check v35)"
   },
   "Magic|Void|Void can be dispersed, Canceling the Spell and destroying the unnatural darkness. This can be done w": {
    "s": "built",
@@ -38250,24 +38250,24 @@
    "where": "entry Void (its data / registry record)"
   },
   "Magic|Void|- Explosion": {
-   "s": "built",
-   "where": "entry Void (its data / registry record)"
+   "s": "gap",
+   "why": "Void: dispersal by Explosion, Incendium: Pure, Sacratus, Flashbang and Flasher isn't built (only the Flashlight) (claim check v35)"
   },
   "Magic|Void|- Incendium: Pure": {
-   "s": "built",
-   "where": "entry Void (its data / registry record)"
+   "s": "gap",
+   "why": "Void: dispersal by Explosion, Incendium: Pure, Sacratus, Flashbang and Flasher isn't built (only the Flashlight) (claim check v35)"
   },
   "Magic|Void|- Sacratus": {
-   "s": "built",
-   "where": "entry Void (its data / registry record)"
+   "s": "gap",
+   "why": "Void: dispersal by Explosion, Incendium: Pure, Sacratus, Flashbang and Flasher isn't built (only the Flashlight) (claim check v35)"
   },
   "Magic|Void|- Shinobi No Jutsu: Flashbang": {
-   "s": "built",
-   "where": "entry Void (its data / registry record)"
+   "s": "gap",
+   "why": "Void: dispersal by Explosion, Incendium: Pure, Sacratus, Flashbang and Flasher isn't built (only the Flashlight) (claim check v35)"
   },
   "Magic|Void|- Flasher": {
-   "s": "built",
-   "where": "entry Void (its data / registry record)"
+   "s": "gap",
+   "why": "Void: dispersal by Explosion, Incendium: Pure, Sacratus, Flashbang and Flasher isn't built (only the Flashlight) (claim check v35)"
   },
   "Magic|Shadowless|Active | Neutral Action | Sustained Spell | Single-Target / AOE / Omni | Tier: Moderate": {
    "s": "built",
@@ -40098,36 +40098,36 @@
    "where": "entry Stillness (its data / registry record)"
   },
   "Magic|Corruption Stage: Blessed|- Negative Effects from Apothecary": {
-   "s": "built",
-   "where": "entry Stillness (its data / registry record)"
+   "s": "gap",
+   "why": "Stillness: preventing Negative Effects from Apothecary, Effects From Semen, Enthrallment and Ointments isn't built (claim check v35)"
   },
   "Magic|Corruption Stage: Blessed|- Sabnock: Strange Illness #3": {
-   "s": "built",
-   "where": "entry Stillness (its data / registry record)"
+   "s": "gap",
+   "why": "Stillness: preventing Sabnock: Strange Illness isn't built (claim check v35)"
   },
   "Magic|Corruption Stage: Blessed|- Temporary Roll Penalties Earned During Battle #3": {
    "s": "built",
    "where": "entry Stillness (its data / registry record)"
   },
   "Magic|Corruption Stage: Blessed|- Effects From Semen": {
-   "s": "built",
-   "where": "entry Stillness (its data / registry record)"
+   "s": "gap",
+   "why": "Stillness: preventing Negative Effects from Apothecary, Effects From Semen, Enthrallment and Ointments isn't built (claim check v35)"
   },
   "Magic|Corruption Stage: Blessed|- Enthrallment": {
-   "s": "built",
-   "where": "entry Stillness (its data / registry record)"
+   "s": "gap",
+   "why": "Stillness: preventing Negative Effects from Apothecary, Effects From Semen, Enthrallment and Ointments isn't built (claim check v35)"
   },
   "Magic|Corruption Stage: Blessed|- Ointments": {
-   "s": "built",
-   "where": "entry Stillness (its data / registry record)"
+   "s": "gap",
+   "why": "Stillness: preventing Negative Effects from Apothecary, Effects From Semen, Enthrallment and Ointments isn't built (claim check v35)"
   },
   "Magic|Corruption Stage: Blessed|- Effects of Profane Items": {
    "s": "gap",
    "why": "hand sample 2026-10-29: Stillness doesn't suppress the effects of Profane Items (it only blocks new penalties, Status Effects and toxins)"
   },
   "Magic|Corruption Stage: Blessed|Does not prevent Curses from being placed on them nor Roll Penalties caused by Curses or Characteris": {
-   "s": "built",
-   "where": "entry Stillness (its data / registry record)"
+   "s": "gap",
+   "why": "Stillness: it blocks every new negative roll modifier, Curse- and Characteristic-caused ones included (the rule exempts them) (claim check v35)"
   },
   "Magic|Purge|Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Any | Requires Cleans": {
    "s": "built",
@@ -40250,48 +40250,48 @@
    "why": "Requires line not enforced: the requirement isn't a list of entries the sheet can check (build.js reads those into req): Any Vitakinesis"
   },
   "Magic|Corruption Stage: Blessed|Healing so amazing it almost feels like divine intervention. All Vitakinesis Traits have been Improv": {
-   "s": "built",
-   "where": "entry Divine Healer (its data / registry record)"
+   "s": "gap",
+   "why": "Divine Healer: the Vitakinesis improvements (Heal +20%, Slow Heal +5%, Revive half Max HP, Soothing Aura on Far, Necromancy's Undead and Avatar, Harm's Physical Status Effect, Overflowing Vitality ×3, Custom Spell points) aren't built (only Auto-Revive's Max HP) (claim check v35)"
   },
   "Magic|Vitakinesis|Heal | Extra +20%.": {
-   "s": "built",
-   "where": "entry Divine Healer (its data / registry record)"
+   "s": "gap",
+   "why": "Divine Healer: the Vitakinesis improvements (Heal +20%, Slow Heal +5%, Revive half Max HP, Soothing Aura on Far, Necromancy's Undead and Avatar, Harm's Physical Status Effect, Overflowing Vitality ×3, Custom Spell points) aren't built (only Auto-Revive's Max HP) (claim check v35)"
   },
   "Magic|Vitakinesis|Slow Heal | Extra +5%.": {
-   "s": "built",
-   "where": "entry Divine Healer (its data / registry record)"
+   "s": "gap",
+   "why": "Divine Healer: the Vitakinesis improvements (Heal +20%, Slow Heal +5%, Revive half Max HP, Soothing Aura on Far, Necromancy's Undead and Avatar, Harm's Physical Status Effect, Overflowing Vitality ×3, Custom Spell points) aren't built (only Auto-Revive's Max HP) (claim check v35)"
   },
   "Magic|Vitakinesis|Revive | Gain Half of Max HP (Rounded Down).": {
-   "s": "built",
-   "where": "entry Divine Healer (its data / registry record)"
+   "s": "gap",
+   "why": "Divine Healer: the Vitakinesis improvements (Heal +20%, Slow Heal +5%, Revive half Max HP, Soothing Aura on Far, Necromancy's Undead and Avatar, Harm's Physical Status Effect, Overflowing Vitality ×3, Custom Spell points) aren't built (only Auto-Revive's Max HP) (claim check v35)"
   },
   "Magic|Vitakinesis|Auto-Revive | Gain Max HP.": {
    "s": "built",
    "where": "entry Divine Healer (its data / registry record)"
   },
   "Magic|Vitakinesis|Soothing Aura | Can be used on Far Characters.": {
-   "s": "built",
-   "where": "entry Divine Healer (its data / registry record)"
+   "s": "gap",
+   "why": "Divine Healer: the Vitakinesis improvements (Heal +20%, Slow Heal +5%, Revive half Max HP, Soothing Aura on Far, Necromancy's Undead and Avatar, Harm's Physical Status Effect, Overflowing Vitality ×3, Custom Spell points) aren't built (only Auto-Revive's Max HP) (claim check v35)"
   },
   "Magic|Vitakinesis|Necromancy | Revived Characters are given both Undead and Avatar.": {
-   "s": "built",
-   "where": "entry Divine Healer (its data / registry record)"
+   "s": "gap",
+   "why": "Divine Healer: the Vitakinesis improvements (Heal +20%, Slow Heal +5%, Revive half Max HP, Soothing Aura on Far, Necromancy's Undead and Avatar, Harm's Physical Status Effect, Overflowing Vitality ×3, Custom Spell points) aren't built (only Auto-Revive's Max HP) (claim check v35)"
   },
   "Magic|Vitakinesis|Harm | Can inflict One Physical Status Effect per Successful Cast.": {
-   "s": "built",
-   "where": "entry Divine Healer (its data / registry record)"
+   "s": "gap",
+   "why": "Divine Healer: the Vitakinesis improvements (Heal +20%, Slow Heal +5%, Revive half Max HP, Soothing Aura on Far, Necromancy's Undead and Avatar, Harm's Physical Status Effect, Overflowing Vitality ×3, Custom Spell points) aren't built (only Auto-Revive's Max HP) (claim check v35)"
   },
   "Magic|Vitakinesis|Aggressive Care | Rolling within the Bottom Percent of Dice will not Damage Allies": {
    "s": "built",
    "where": "entry Divine Healer (its data / registry record)"
   },
   "Magic|Vitakinesis|Overflowing Vitality | Can Restore HP up to over Triple of Max HP.": {
-   "s": "built",
-   "where": "entry Divine Healer (its data / registry record)"
+   "s": "gap",
+   "why": "Divine Healer: the Vitakinesis improvements (Heal +20%, Slow Heal +5%, Revive half Max HP, Soothing Aura on Far, Necromancy's Undead and Avatar, Harm's Physical Status Effect, Overflowing Vitality ×3, Custom Spell points) aren't built (only Auto-Revive's Max HP) (claim check v35)"
   },
   "Magic|Vitakinesis|Custom Spell | Points gained from picking Vitakinesis is Reduced to Zero.": {
-   "s": "built",
-   "where": "entry Divine Healer (its data / registry record)"
+   "s": "gap",
+   "why": "Divine Healer: the Vitakinesis improvements (Heal +20%, Slow Heal +5%, Revive half Max HP, Soothing Aura on Far, Necromancy's Undead and Avatar, Harm's Physical Status Effect, Overflowing Vitality ×3, Custom Spell points) aren't built (only Auto-Revive's Max HP) (claim check v35)"
   },
   "Magic|Active|Mastery of Soul. With this power, they can Imbue spiritual power into Spells and Physical Actions fo": {
    "s": "built",
@@ -42634,8 +42634,8 @@
    "where": "entry Assassin (its data / registry record)"
   },
   "Physical|Passive|Will only Activate Once per Opponent per Turn. #2": {
-   "s": "built",
-   "where": "entry Assassin (its data / registry record)"
+   "s": "gap",
+   "why": "Assassin: Once per Opponent per Turn isn't enforced (the toggle is by hand) (claim check v35)"
   },
   "Physical|Leave No Witnesses|Passive | Requires Invisibility or Stealth": {
    "s": "built",
@@ -45230,28 +45230,28 @@
    "where": "Tech Savvy Traits work at any range (no range limit applied)"
   },
   "Curses|Ascension|Description Become a vessel overflowing with potential. By distancing yourself from worldly desires ": {
-   "s": "built",
-   "where": "entry Ascension (its data / registry record)"
+   "s": "gap",
+   "why": "Ascension: Higher Dimensional Body and Overflowing Soul's True Damage by Corruption Stage (Blessed +40 … Damned −40) aren't built (Overflowing Soul's damage is a flat ÷ 10) (claim check v35)"
   },
   "Curses|Ascension|Blessed | +40": {
-   "s": "built",
-   "where": "entry Ascension (its data / registry record)"
+   "s": "gap",
+   "why": "Ascension: Higher Dimensional Body and Overflowing Soul's True Damage by Corruption Stage (Blessed +40 … Damned −40) aren't built (Overflowing Soul's damage is a flat ÷ 10) (claim check v35)"
   },
   "Curses|Ascension|Blemished | +20": {
-   "s": "built",
-   "where": "entry Ascension (its data / registry record)"
+   "s": "gap",
+   "why": "Ascension: Higher Dimensional Body and Overflowing Soul's True Damage by Corruption Stage (Blessed +40 … Damned −40) aren't built (Overflowing Soul's damage is a flat ÷ 10) (claim check v35)"
   },
   "Curses|Ascension|Sinful | 0": {
-   "s": "built",
-   "where": "entry Ascension (its data / registry record)"
+   "s": "gap",
+   "why": "Ascension: Higher Dimensional Body and Overflowing Soul's True Damage by Corruption Stage (Blessed +40 … Damned −40) aren't built (Overflowing Soul's damage is a flat ÷ 10) (claim check v35)"
   },
   "Curses|Ascension|Perverse | -20": {
-   "s": "built",
-   "where": "entry Ascension (its data / registry record)"
+   "s": "gap",
+   "why": "Ascension: Higher Dimensional Body and Overflowing Soul's True Damage by Corruption Stage (Blessed +40 … Damned −40) aren't built (Overflowing Soul's damage is a flat ÷ 10) (claim check v35)"
   },
   "Curses|Ascension|Damned | -40": {
-   "s": "built",
-   "where": "entry Ascension (its data / registry record)"
+   "s": "gap",
+   "why": "Ascension: Higher Dimensional Body and Overflowing Soul's True Damage by Corruption Stage (Blessed +40 … Damned −40) aren't built (Overflowing Soul's damage is a flat ÷ 10) (claim check v35)"
   },
   "Curses|Earth Bound (≤600 PP)|Their worldly desires have completely obstructed their ability to ascend beyond their standing withi": {
    "s": "built",

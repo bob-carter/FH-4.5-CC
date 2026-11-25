@@ -2,31 +2,31 @@
  "books": {
   "Base": {
    "open": 0,
-   "built": 542
+   "built": 539
   },
   "Items": {
    "open": 0,
-   "built": 398
+   "built": 337
   },
   "Body": {
    "open": 0,
-   "built": 376
+   "built": 342
   },
   "Soul": {
    "open": 0,
-   "built": 152
+   "built": 142
   },
   "Magic": {
    "open": 0,
-   "built": 329
+   "built": 229
   },
   "Physical": {
    "open": 0,
-   "built": 183
+   "built": 173
   },
   "Curses": {
    "open": 0,
-   "built": 107
+   "built": 88
   }
  },
  "updated": "2026-11-25",

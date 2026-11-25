@@ -257,9 +257,14 @@ const PART_ACTS = [
   [
     /Leg$/,
     "EVA ESC",
-    { ATT: ["Battle Dancer"], LEW: ["Battle Dancer"], CUR: ["Battle Dancer"], SPELL: ["Battle Dancer"] }
+    {
+      ATT: ["Battle Dancer", "Armless"],
+      LEW: ["Battle Dancer"],
+      CUR: ["Battle Dancer", "Armless"],
+      SPELL: ["Battle Dancer"]
+    } // Armless: Legs Attack / Curse
   ],
-  [/^Main Body$/, "ESC", { GRA: ["Amorphous Blob"] }],
+  [/^Main Body$/, "ESC", { GRA: ["Amorphous Blob"], ATT: ["Armless"] }], // Armless: the Main Body Attacks
   [/^Hair/, "", { ATT: ["Tangled"], GRA: ["Tangled"] }],
   [/^Breast/, "LEW CUR", { GRA: ["Sweet Suffocation"] }],
   [/^Nipple/, "LEW CUR", { ATT: ["Cybernetics"] }],
