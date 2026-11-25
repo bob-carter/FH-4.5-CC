@@ -1,9 +1,9 @@
-Full check: current v0.7.100.0 against HEAD (73fee7c)
-Goldens: 2438 / 2441 match; 3 differ: Curse:Sensitivity|H (battle start: state/log), Curse:Sensitivity|E (battle start: log), setup:pregnancy (turns: state)
-Interactions: 26 / 26 match
-Tables: 2 differences (474 entries)
-  ABIL Shinobi No Jutsu: differs
-  CURSE Sensitivity: differs
-Rules: 1240 / 1240 pass
+Full check: current v0.7.101.0 against HEAD (6c5a5d2)
+Goldens: 2441 / 2441 match
+Interactions: 25 / 26 match
+  misc hooks: voice state
+Tables: 1 differences (474 entries)
+  ADV Mana Barrier: differs
+Rules: 1245 / 1245 pass
 Files: 71 / 71 pass
 FAILED in 158 s

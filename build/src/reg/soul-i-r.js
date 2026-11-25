@@ -507,7 +507,7 @@ REG("Mana Barrier", {
       const opts = [["", "— choose —"]].concat(Object.keys(MB_SPECS));
       const B = A.burst || {};
       const bs = boundSum(),
-        es = peActive().reduce((s, r) => s + (r.str | 0), 0),
+        es = peActive().reduce((s, r) => s + peBurstCost(r), 0),
         vc = PEN_HOLES.filter(h => (ST.pen[h] | 0) > 0).length;
       const burst = bs + es + 5 * vc + (B.extra | 0);
       const bp = regFirst("burstPay", ST, burst, true);

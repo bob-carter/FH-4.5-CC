@@ -715,7 +715,7 @@ REG("Come Get Some", {
             src: tabName(ST),
             mods: { OFF: 5 },
             turns: 3,
-            flags: { taunt: TAB_ID(ST) },
+            flags: { taunt: TAB_ID(ST), ignoreAP: 1 },
             note: "Must target " + tabName(ST) + " (spend 1 AP to ignore)"
           });
       });

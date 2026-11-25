@@ -23533,5 +23533,115 @@
    "b": "Physical",
    "q": "Any Limb Equipped with a Dubious Shield cannot be used to perform Offensive Rolls."
   }
+ ],
+ "b18.suctionGrapple": [
+  {
+   "b": "Items",
+   "q": "Be careful! Opponents can Detach their Suction Cups with a Grapple Roll. If they Succeed, the User will be forced to make a Nipple Sensitivity Roll."
+  }
+ ],
+ "b18.comeGetSome": [
+  {
+   "b": "Body",
+   "q": "You heard me! Characters can taunt One Group of Opponents and trick them into Targeting them with Offensive Rolls. This will give Opponents a +5 in All Offensive Rolls and force them to exclusively Target the Character for 3 Turns. Opponents can ignore their taunt by spending 1 AP. The Offensive Roll Bonus is Removed upon Come Get Some ending."
+  }
+ ],
+ "b18.glueMiss": [
+  {
+   "b": "Items",
+   "q": "A small pouch filled with a powdery substance. Can be used to restrain One Limb. Becomes an incredibly sticky adhesive upon impact, raising its OD to 30/30 when used. If the Roll Fails, the Hardening Glue is destroyed and cannot be used again."
+  }
+ ],
+ "b18.netBurst": [
+  {
+   "b": "Items",
+   "q": "The Mana Cost with Barrier Burst would be 200."
+  }
+ ],
+ "s18.minion": [
+  {
+   "b": "Soul",
+   "q": "Minions cannot be given the following:"
+  },
+  {
+   "b": "Soul",
+   "q": "- Exotic Meat"
+  },
+  {
+   "b": "Soul",
+   "q": "- Multi-Breasted"
+  },
+  {
+   "b": "Soul",
+   "q": "- Divide & Conquer"
+  },
+  {
+   "b": "Soul",
+   "q": "- Detachable"
+  },
+  {
+   "b": "Soul",
+   "q": "- Detachable … - Gemstone Host"
+  },
+  {
+   "b": "Soul",
+   "q": "- Cryptoid Symbiont"
+  },
+  {
+   "b": "Soul",
+   "q": "The Vessel of a Minion is quite limited. They can only hold a Single Soul Characteristic within them."
+  },
+  {
+   "b": "Soul",
+   "q": "Most Soul Characteristics can be given. The exceptions are the following:"
+  },
+  {
+   "b": "Soul",
+   "q": "Most Soul Characteristics can be given. The exceptions are the following: … - Power Inverter"
+  },
+  {
+   "b": "Soul",
+   "q": "Most Soul Characteristics can be given. The exceptions are the following: … - Mana Powered"
+  },
+  {
+   "b": "Soul",
+   "q": "Most Soul Characteristics can be given. The exceptions are the following: … - Henshin A Go Go Baby!"
+  },
+  {
+   "b": "Soul",
+   "q": "Most Soul Characteristics can be given. The exceptions are the following: … - Magical Girl Transformation"
+  },
+  {
+   "b": "Soul",
+   "q": "Most Soul Characteristics can be given. The exceptions are the following: … - Super Mode Transformation"
+  },
+  {
+   "b": "Soul",
+   "q": "Most Soul Characteristics can be given. The exceptions are the following: … - Carnal Mode Transformation"
+  },
+  {
+   "b": "Soul",
+   "q": "Most Soul Characteristics can be given. The exceptions are the following: … - Sexual Learning"
+  },
+  {
+   "b": "Soul",
+   "q": "- Sexual Learning … - Vitality Powered"
+  },
+  {
+   "b": "Soul",
+   "q": "- Sexual Learning … - Clothing Powered"
+  },
+  {
+   "b": "Soul",
+   "q": "- Sexual Learning … - Minion Recruitment"
+  },
+  {
+   "b": "Soul",
+   "q": "- Sexual Learning … - Otherworldly Entity"
+  },
+  {
+   "b": "Soul",
+   "q": "- Sexual Learning … - Faithful Companion"
+  }
  ]
 }

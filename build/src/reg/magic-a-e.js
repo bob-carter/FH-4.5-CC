@@ -1172,8 +1172,19 @@ REG("Eyes On Me", {
       const e = fxFlag(st, "taunt");
       if (!e || !(OFFR.includes(key) || spell)) return;
       const by = tabOf(e.flags.taunt);
-      if (by && T.some(t => t !== by && !isAlly(t, st)))
+      if (by && T.some(t => t !== by && !isAlly(t, st))) {
+        // Come Get Some: Opponents can ignore the taunt by spending 1 AP (then for the rest of that turn)
+        if (e.flags.ignoreAP) {
+          if (e.flags.ignored === st.cur.turn) return;
+          if ((st.cur.ap | 0) >= 1 + (e.flags.ignoreAP | 0)) {
+            st.cur.ap -= e.flags.ignoreAP;
+            e.flags.ignored = st.cur.turn;
+            log(e.name, tabName(st) + " ignores the taunt (−" + e.flags.ignoreAP + " AP)");
+            return;
+          }
+        }
         return e.name + ": " + tabName(st) + " can only target " + tabName(by);
+      }
     },
     // once per turn, at the start of their turn: Resistance against its strength; breaking free ends the Spell
     turnStart(st, notes) {

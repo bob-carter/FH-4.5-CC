@@ -83,9 +83,37 @@ const reqText = e =>
     .map(p => p.split("|").map(reqName).join(" or "))
     .join(" and ");
 // why a Characteristic is locked for st ("" = available)
+// Minion Recruitment: what a Minion (cur.minionOf) cannot be given, and only One Soul Characteristic
+const MINION_NO = new Set([
+  "Exotic Meat",
+  "Multi-Breasted",
+  "Divide & Conquer",
+  "Detachable",
+  "Gemstone Host",
+  "Cryptoid Symbiont",
+  "Power Inverter",
+  "Mana Powered",
+  "Henshin A Go Go Baby!",
+  "Magical Girl Transformation",
+  "Super Mode Transformation",
+  "Carnal Mode Transformation",
+  "Sexual Learning",
+  "Vitality Powered",
+  "Clothing Powered",
+  "Minion Recruitment",
+  "Otherworldly Entity",
+  "Faithful Companion"
+]);
+function minionLock(st, e) {
+  if (!(st.cur && st.cur.minionOf)) return "";
+  if (MINION_NO.has(e.n)) return "A Minion cannot be given " + e.n;
+  if (e.b === "Soul" && st.chars.some(o => o.key !== e.key && BYKEY[o.key] && BYKEY[o.key].b === "Soul"))
+    return "A Minion can only hold a Single Soul Characteristic";
+  return "";
+}
 function lockReason(st, e, unlock) {
   if (e.b !== "Body" && e.b !== "Soul") return "";
-  const g = genLock(st, e);
+  const g = genLock(st, e) || minionLock(st, e);
   if (g) return g;
   if (e.s !== "Main" && reqUnmet(st, e, unlock)) return reqText(e);
   return "";

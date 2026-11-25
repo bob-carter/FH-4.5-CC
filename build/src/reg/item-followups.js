@@ -391,6 +391,8 @@ REG("N.U.L.L (Non-Euclidean Universal Limb Link)", {
 });
 REG("Titanium Carbon Fiber Net", {
   order: 5,
+  burstCost: 200, // The Mana Cost with Barrier Burst would be 200
+
   // every limb at once, Non-Human ones too (four simultaneous Escape Rolls are rule text)
   applied: {
     placed(w, r) {

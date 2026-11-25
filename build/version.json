@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.100.0",
+  "version": "0.7.101.0",
   "changelog": [
+    {
+      "v": "0.7.101.0",
+      "date": "2026-11-25",
+      "notes": [
+        "Partial table build-out (claim check v18): Come Get Some's taunt can be ignored for 1 AP; Hardening Glue is destroyed when the Roll placing it fails; the Titanium Carbon Fiber Net adds 200 to Barrier Burst's Mana Cost; Suction Cups' Grapple detaching (already built) checked",
+        "Claim check v18 sample fix: Minion Recruitment's Minions can't be given the listed Body and Soul Characteristics, and hold only One Soul Characteristic"
+      ]
+    },
     {
       "v": "0.7.100.0",
       "date": "2026-11-25",

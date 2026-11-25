@@ -490,6 +490,17 @@ REG("Chastity Device", {
 });
 REG("Hardening Glue", {
   order: 5,
+  orders: { "always.defended": 5.02 },
+  always: {
+    // If the Roll placing it Fails, the Hardening Glue is destroyed and cannot be used again
+    defended(st, p, k, A) {
+      if (!A || !p || !p.pe) return;
+      const i = (A.items || []).findIndex(o => o.id === p.pe.id && BYKEY[o.key] && BYKEY[o.key].n === "Hardening Glue");
+      if (i < 0) return;
+      A.items.splice(i, 1);
+      return " · Hardening Glue missed: destroyed";
+    }
+  },
   // placed on a limb it binds it and hardens to OD 30 (an Escape removes it, Restraints are destroyed then)
   applied: {
     placed(w, r) {

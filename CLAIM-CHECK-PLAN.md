@@ -408,7 +408,25 @@ Run in the same session as version 13, after the user's 6-hour run instruction (
 Version 17 tested the last queued entries. From here (user 2026-11-24, "After every entry is checked"), each version builds out rows of the partial table (`report-notes.json` `partial`, 88 rows after v17). For each row: build the missing piece, add a check quoting its gap claims (`quote-gen.js`; each gap claim turns into checked), and remove the row and its gap entries. Pick small rows first and keep one bump, one full check and one commit per version. Each version still draws a 10-claim sample (seeds 18831, 19941, …) as the failure-rate measure.
 - First candidates: **Suction Cups** (its "A Grapple detaching them" looks built already: `itemHit`), **Come Get Some** (ignoring the taunt for 1 AP), **Composure**, **Lucky** (the top / bottom 20% cancel), **Gloves** (Fingerless, Latex), **Pressure Tank** (its own MJ store; its "Weight: Varies" too).
 
-### How versions 2 to 17 were run (do the same)
+## Version 18 (v0.7.101.0): partial table build-out 1
+
+- **Rows built and removed (4):** checks `b18.*`, map `tools/quote-map-v18.json`. Each row's gap claims were deleted from `claims.json` and are now checked.
+  - **Suction Cups:** a Grapple detaching them (and the Nipple Sensitivity Roll) was already built in `itemHit`; checked.
+  - **Come Get Some:** Opponents ignore the taunt by spending 1 AP. The taunt effect carries `ignoreAP`; Eyes On Me's `actGate` (which enforces every `taunt`) spends it when they target someone else and have AP left for the action. After that it doesn't hold them for the rest of the turn. `cc10.comeGetSome` now sets the AP to 0.
+  - **Hardening Glue:** "If the Roll Fails, the Hardening Glue is destroyed": an `always.defended` on its record removes it from the placer's items when the Roll carrying it (`p.pe`) is defended. Its OD 30 was already built.
+  - **Titanium Carbon Fiber Net:** "The Mana Cost with Barrier Burst would be 200": a record field `burstCost` (listed in core.js), read by `peBurstCost` in Mana Barrier's Burst calculator.
+- **Partial table: two rows added, one extended** (88 → 86):
+  - Added: **Multi-Tailed** (a Restraint binding Every Tail together) and **Minion Recruitment** (the Humanoid Characteristics exclusion).
+  - Extended: **Scavenger** now also lists the Dubious Shield (its d100 Shield Roll, the Limb's Quarter of the Damage, breaking past its OD, its Negations). Those 11 lines were marked built, but the shield is a plain found item.
+- **Sample:** seed 18831, 10 claims, 3 failed:
+  - Minion Recruitment's "Minions cannot be given …": not enforced. Fixed (`minionLock` in locks.js for a character with `cur.minionOf`: the listed Body and Soul Characteristics, and a Single Soul Characteristic; `s18.minion`). The Humanoid line is a gap.
+  - Multi-Tailed's "Restraint Pacification Equipment can be used to Bind Every Tail Together": recorded as a gap (new row).
+  - The Dubious Shield breaking past its OD: recorded as a gap (Scavenger row).
+  - Passed: Tentacle's −20 and 0 HP, Sentimental Memento's eligibility, Horny's Additional Action, Fundamental Force Imbalance's Magic Resilience, Heroic Brainwashing's AP 0, Aggressive Care's Top 40% (3), Profane Article's Curse at 50.
+- **Ruling questions:** none.
+- **Full check:** goldens 2441 / 2441, rules 1245 / 1245, files 71 / 71. Tables: 1 difference (Mana Barrier's Burst calculator, `peBurstCost`). Interactions 25 / 26: "misc hooks" (Come Get Some's taunt now carries `ignoreAP`). No goldens to re-record.
+
+### How versions 2 to 18 were run (do the same)
 1. **Dump the claims and code.** For the 40 names, write each entry's claims (`require("./claims.js").check().all`, filtered by `sec`) and its `REG(...)` block to a scratch file, and read them against `build/raw/gdoc/rulebook.txt`.
 2. **One test per entry,** in a block `// ---- claim check v3` in `build/test/rules.js`, ids `cc3.<name>`. Insert it before `// ---- Base Mechanics batch 2`. Use the helpers from the cc2 block (`pair`, `cast`, `it2`, `IT`, `wpn`, `h.give`, `h.roll`, `h.accept`, `h.go`, `compute(A).rolls.X.add`, `compute(A).dice`).
 3. **Every new check needs a rulebook quote** in `build/test/rule-sources.json` (`{b, q}`, where b is Base, Body, Soul, Physical, Magic, Items or Curses; quotes support " … "). Otherwise the build stops ("checks without a source"). Version 2 generated the quotes from each entry's claim text and validated them with `require("./rule-sources.js").find(b, q)`. Add the quotes as new keys before the file's closing brace; don't re-stringify the whole file.

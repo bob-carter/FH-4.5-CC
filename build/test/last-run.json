@@ -1,1 +1,1 @@
-{"total":2441,"match":2438,"bad":[{"id":"Curse:Sensitivity|H","step":"battle start","i":1,"what":["state","log"],"err":"","was":""},{"id":"Curse:Sensitivity|E","step":"battle start","i":1,"what":["log"],"err":"","was":""},{"id":"setup:pregnancy","step":"turns","i":1,"what":["state"],"err":"","was":""}],"fresh":[],"gone":[]}
+{"total":2441,"match":2441,"bad":[],"fresh":[],"gone":[]}

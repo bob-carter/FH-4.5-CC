@@ -1561,11 +1561,6 @@
    "The injected Semen's Balls Characteristic (applied by hand)."
   ],
   [
-   "Hardening Glue",
-   "Bursts on a successful Attack against its carrier (−10 Evasion for the battle); removed on a successful Escape.",
-   "Destroyed when the Grapple placing it fails; its OD rising to 30."
-  ],
-  [
    "Special Key",
    "Locks / unlocks one paired piece you placed (Roll Strength ×2 while locked; locked pieces can't simply be removed).",
    "Pieces must be unlocked before they can be placed."
@@ -1656,11 +1651,6 @@
    "Its own MJ store separate from the tracker; OD 0 losing the Milk."
   ],
   [
-   "Suction Cups",
-   "Counted by the Pressure Tank; attached only with the Nipples Exposed; 2 AP to attach / detach.",
-   "A Grapple detaching them."
-  ],
-  [
    "Adhesive Surgical Tape",
    "Compression Wrap and Rolled Gauze last through Short Rests while it is worn.",
    "Protecting dressings from being removed or targeted."
@@ -1674,11 +1664,6 @@
    "D.R.A.I.N (Detain Remove Analyze Isolate Negate)",
    "The ray (2 AP, Resistance 70 resists; Mundane immune): Lactating and Milk sprays after Attacks and Spells until the battle ends.",
    "The random Special Status Effects on low rolls; sprays on Orgasm and high Sensitivity Rolls."
-  ],
-  [
-   "Titanium Carbon Fiber Net",
-   "Placing it binds every limb (Bound Roll Strength = its Roll Strength); removing frees them.",
-   "The Mana Cost with Barrier Burst (200)."
   ],
   [
    "Cufflink",
@@ -1748,7 +1733,7 @@
   [
    "Scavenger",
    "Scavenge rolls each find and hands it out as an item; a Dubious Consumable is eaten for 1 AP, lasts its d5 turns and is gone.",
-   "Force-feeding an opponent with a Violate Roll; applying the Full Effect Table automatically; Junk's effects (Viscous, Horribly Smelly, Unnecessarily Big, Cursed, Jagged)."
+   "Force-feeding an opponent with a Violate Roll; applying the Full Effect Table automatically; Junk's effects (Viscous, Horribly Smelly, Unnecessarily Big, Cursed, Jagged).; the Dubious Shield (Something Sturdy): its d100 Shield Roll, the Limb taking a Quarter of the Damage, breaking past its OD, what it Negates"
   ],
   [
    "Time Shift",
@@ -1816,11 +1801,6 @@
    "Swap: two Allies switching an Equipped Item, both spending AP."
   ],
   [
-   "Come Get Some",
-   "+5 to All Offensive Rolls (multiplied by the times used), the taunt for 3 Turns, its Voice block.",
-   "Opponents ignoring the taunt by spending 1 AP."
-  ],
-  [
    "Composure",
    "PP can go below Zero, to −1000 (−2000 boosted).",
    "The automatic 1 Result instead of a Sensitivity Roll at Negative PP; Negative PP turned Positive when Composure is Disabled; Negative PP counting as 0 PP."
@@ -1844,6 +1824,16 @@
    "Refined Gold",
    "The Improved Perfect Miasma Control (disable a Near character's Curse Trait for 1 AP, 2 turns) and Miasma Immunity (a Near character immune to Curses for 1 AP, 2 turns).",
    "Every other Improved Soul Characteristic (the Idios Kosmos table: Utility Mage, One Spell Pony, Mana Barrier, Chastity Barrier, Power Inverter, Mana Powered, Prodigious Spellslinger and the rest)."
+  ],
+  [
+   "Multi-Tailed",
+   "One more Tail per Tail (Immediate / Gradual), each an extra Action; Fluffy, Silky and Healthy stacking.",
+   "A Restraint binding Every Tail together."
+  ],
+  [
+   "Minion Recruitment",
+   "The Minion (category, HP or MM by the cost, Mastery's doubled stats); what it can't be given: the listed Body and Soul Characteristics, and only One Soul Characteristic.",
+   "The Humanoid Characteristics exclusion (Super Giant / Super Mini from Embiggen or Miniaturize allowed)."
   ],
   [
    "Right To Bear Legs",

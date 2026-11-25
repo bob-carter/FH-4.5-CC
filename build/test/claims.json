@@ -15034,10 +15034,6 @@
    "s": "built",
    "where": "entry Suction Cups (its data / registry record)"
   },
-  "Items|Suction Cups|Be careful! Opponents can Detach their Suction Cups with a Grapple Roll. If they Succeed, the User w": {
-   "s": "gap",
-   "why": "Suction Cups: a Grapple detaching them (the partial table)"
-  },
   "Items|Suction Cups|Milk cannot be collected if the Suction Cups are Detached or Destroyed.": {
    "s": "built",
    "where": "entry Suction Cups (its data / registry record)"
@@ -16130,10 +16126,6 @@
    "s": "built",
    "where": "Hardening Glue: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
-  "Items|Hardening Glue|A small pouch filled with a powdery substance. Can be used to restrain One Limb. Becomes an incredib": {
-   "s": "gap",
-   "why": "Hardening Glue: destroyed when the Grapple placing it fails; its OD rising to 30 (the partial table)"
-  },
   "Items|Hardening Glue|Any Successful Attack against it while a Character is carrying it will cause it to preemptively expl": {
    "s": "built",
    "where": "entry Hardening Glue (its data / registry record)"
@@ -16225,10 +16217,6 @@
   "Items|Titanium Carbon Fiber Net|Built for extreme conditions and abuse. Can be used to restrain All Limbs at Once by Targeting the M": {
    "s": "built",
    "where": "entry Titanium Carbon Fiber Net (its data / registry record)"
-  },
-  "Items|Titanium Carbon Fiber Net|The Mana Cost with Barrier Burst would be 200.": {
-   "s": "gap",
-   "why": "Titanium Carbon Fiber Net: the Barrier Burst cost (the partial table)"
   },
   "Items|Paddle|Active | Initiated By Lewd | Weight: Medium | Held | OD 3/3": {
    "s": "built",
@@ -20165,10 +20153,6 @@
    "s": "built",
    "where": "Come Get Some: meta line (requirements and costs read from it)"
   },
-  "Body|Come Get Some|You heard me! Characters can taunt One Group of Opponents and trick them into Targeting them with Of": {
-   "s": "gap",
-   "why": "Come Get Some: Opponents ignoring the taunt by spending 1 AP isn't built (the taunt holds until it ends) (the partial table)"
-  },
   "Body|Come Get Some|Be careful; each repeated use on the same Opponent will increase the Offensive Roll Bonus, multiplyi": {
    "s": "built",
    "where": "entry Come Get Some (its data / registry record)"
@@ -23106,8 +23090,8 @@
    "where": "entry Multi-Tailed (its data / registry record)"
   },
   "Body|Multi-Tailed|- Restraint Pacification Equipment can be used to Bind Every Tail Together.": {
-   "s": "built",
-   "where": "entry Multi-Tailed (its data / registry record)"
+   "s": "gap",
+   "why": "Multi-Tailed: a Restraint binding Every Tail together isn't built (one Tail at a time; the partial table)"
   },
   "Body|Multi-Tailed|Tails given by this Characteristic can be either Immediate or Gradual.": {
    "s": "built",
@@ -32809,8 +32793,8 @@
    "where": "entry Minion Recruitment (its data / registry record)"
   },
   "Soul|Body Characteristics|- Humanoid Characteristics (Exception: Super Giant Or Super Mini From Embiggen or Miniaturize)": {
-   "s": "built",
-   "where": "entry Minion Recruitment (its data / registry record)"
+   "s": "gap",
+   "why": "Minion Recruitment: the Humanoid Characteristics exclusion isn't enforced (the other listed ones are; the partial table)"
   },
   "Soul|Body Characteristics|- Exotic Meat": {
    "s": "built",
@@ -43798,8 +43782,8 @@
    "where": "entry Scavenger (its data / registry record)"
   },
   "Physical|Something Sturdy|This Item would make for a decent Dubious Shield. Against Any Offensive Roll, the Character will be ": {
-   "s": "built",
-   "where": "entry Scavenger (its data / registry record)"
+   "s": "gap",
+   "why": "Scavenger: the Dubious Shield is a plain found item (OD rolled, its Limb can't make Offensive Rolls); its Shield Roll, damage share, breaking and Negations aren't built (the partial table)"
   },
   "Physical|Something Sturdy|Roll a 6 Sided Dice to Determine its OD.": {
    "s": "built",
@@ -43830,48 +43814,48 @@
    "where": "entry Scavenger (its data / registry record)"
   },
   "Physical|Something Sturdy|OD is only reduced by Spell or Physical Attacks. They are incapable of Negating Damage like a real S": {
-   "s": "built",
-   "where": "entry Scavenger (its data / registry record)"
+   "s": "gap",
+   "why": "Scavenger: the Dubious Shield is a plain found item (OD rolled, its Limb can't make Offensive Rolls); its Shield Roll, damage share, breaking and Negations aren't built (the partial table)"
   },
   "Physical|Something Sturdy|The Limb the Dubious Shield is Equipped to will receive a Quarter (Rounded Down) of the Damage that ": {
-   "s": "built",
-   "where": "entry Scavenger (its data / registry record)"
+   "s": "gap",
+   "why": "Scavenger: the Dubious Shield is a plain found item (OD rolled, its Limb can't make Offensive Rolls); its Shield Roll, damage share, breaking and Negations aren't built (the partial table)"
   },
   "Physical|Something Sturdy|Damage that exceeds its OD will break it, but it will still protect the Character from the Attack.": {
-   "s": "built",
-   "where": "entry Scavenger (its data / registry record)"
+   "s": "gap",
+   "why": "Scavenger: the Dubious Shield is a plain found item (OD rolled, its Limb can't make Offensive Rolls); its Shield Roll, damage share, breaking and Negations aren't built (the partial table)"
   },
   "Physical|Something Sturdy|Any Limb Equipped with a Dubious Shield cannot be used to perform Offensive Rolls.": {
    "s": "built",
    "where": "entry Scavenger (its data / registry record)"
   },
   "Physical|Something Sturdy|Rune Trap, and Devious Trap can Bypass Dubious Shields. Fulgur can do Full Damage to both the Dubiou": {
-   "s": "built",
-   "where": "entry Scavenger (its data / registry record)"
+   "s": "gap",
+   "why": "Scavenger: the Dubious Shield is a plain found item (OD rolled, its Limb can't make Offensive Rolls); its Shield Roll, damage share, breaking and Negations aren't built (the partial table)"
   },
   "Physical|Something Sturdy|Dubious Shields can Negate the following:": {
-   "s": "built",
-   "where": "entry Scavenger (its data / registry record)"
+   "s": "gap",
+   "why": "Scavenger: the Dubious Shield is a plain found item (OD rolled, its Limb can't make Offensive Rolls); its Shield Roll, damage share, breaking and Negations aren't built (the partial table)"
   },
   "Physical|Something Sturdy|- Bleed": {
-   "s": "built",
-   "where": "entry Scavenger (its data / registry record)"
+   "s": "gap",
+   "why": "Scavenger: the Dubious Shield is a plain found item (OD rolled, its Limb can't make Offensive Rolls); its Shield Roll, damage share, breaking and Negations aren't built (the partial table)"
   },
   "Physical|Something Sturdy|- Severed": {
-   "s": "built",
-   "where": "entry Scavenger (its data / registry record)"
+   "s": "gap",
+   "why": "Scavenger: the Dubious Shield is a plain found item (OD rolled, its Limb can't make Offensive Rolls); its Shield Roll, damage share, breaking and Negations aren't built (the partial table)"
   },
   "Physical|Something Sturdy|- Concussed": {
-   "s": "built",
-   "where": "entry Scavenger (its data / registry record)"
+   "s": "gap",
+   "why": "Scavenger: the Dubious Shield is a plain found item (OD rolled, its Limb can't make Offensive Rolls); its Shield Roll, damage share, breaking and Negations aren't built (the partial table)"
   },
   "Physical|Something Sturdy|- All Elemental Status Effects": {
-   "s": "built",
-   "where": "entry Scavenger (its data / registry record)"
+   "s": "gap",
+   "why": "Scavenger: the Dubious Shield is a plain found item (OD rolled, its Limb can't make Offensive Rolls); its Shield Roll, damage share, breaking and Negations aren't built (the partial table)"
   },
   "Physical|Something Sturdy|- Toxicology": {
-   "s": "built",
-   "where": "entry Scavenger (its data / registry record)"
+   "s": "gap",
+   "why": "Scavenger: the Dubious Shield is a plain found item (OD rolled, its Limb can't make Offensive Rolls); its Shield Roll, damage share, breaking and Negations aren't built (the partial table)"
   },
   "Physical|Something Edible|This Dubious Consumable might be safe to eat. Stuff your Mouth for 1 AP. Opponents can be force fed ": {
    "s": "gap",

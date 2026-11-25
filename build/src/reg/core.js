@@ -433,6 +433,7 @@ const REG_SLOTS = new Set(
     "peActions",
     "stack",
     "peStr",
+    "burstCost",
     "twoLimb",
     "itemOpts",
     "equipBlock",
@@ -835,6 +836,12 @@ function peEvent(st, r, ev) {
     R = e && REGS[e.n];
   const f = R && R.applied && R.applied[ev];
   return typeof f === "function" ? regSafe(R, ev, () => f.call(R, st, r, (r.by && tabOf(r.by)) || null)) || "" : "";
+}
+// what a placed piece adds to Barrier Burst's Mana Cost: its Roll Strength, or its record's burstCost (Titanium Carbon Fiber Net: 200)
+function peBurstCost(r) {
+  const e = BYKEY[r.key],
+    R = e && REGS[e.n];
+  return R && R.burstCost != null ? R.burstCost : r.str | 0;
 }
 function peStr(r) {
   const e = BYKEY[r.key],
