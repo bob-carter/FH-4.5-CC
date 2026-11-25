@@ -1061,8 +1061,8 @@ const ACT = {
   },
   delayEjac() {
     const mx = regRule(ST, "longEjacDelay") ? 6 : 3;
-    if (regRule(ST, "noEjacDelay")) {
-      note("Firehose: Ejaculation cannot be delayed.");
+    if (regRule(ST, "noEjacDelay") || wornRule(ST, "noEjacDelay")) {
+      note((wornRule(ST, "noEjacDelay") || "Firehose") + ": Ejaculation cannot be delayed.");
       return;
     }
     if (ST.ejac.delays >= mx) {

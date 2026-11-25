@@ -1651,19 +1651,9 @@
    "The random Special Status Effects on low rolls; sprays on Orgasm and high Sensitivity Rolls."
   ],
   [
-   "Pussy Onahole",
-   "Held, Initiated By Violate (Using on the roll panel); the model picked on the item: Tight +10 to their Sensitivity Roll, Pleasure Bumps PP doubled, Soft Mana loss doubled for no Sensitivity Damage.",
-   "Adjustable Suckage (the Ejaculation threshold)."
-  ],
-  [
    "Mouth Onahole",
    "Held, Initiated By Violate; Living Tongue two Sensitivity Rolls, Super Suckage no Ejaculation cooldown, Warm PP doubled.",
    "Lubricated (two stages)."
-  ],
-  [
-   "Ass Onahole",
-   "Held, Initiated By Violate; Gripping PP doubled.",
-   "Extra Thick (Item HP 30), Fuckable Cheeks (initiated by Lewd), Irresistibly Tight (no delaying Ejaculation)."
   ],
   [
    "Musical Instrument",
@@ -1829,6 +1819,11 @@
    "Talisman User",
    "Barrier Talismans as Mana Barrier (Tiers, Sustained, Shatter Resistant).",
    "The Talismans' Counter Barrier: a Mana Blast at a Near Opponent by the Talismans' Tier (20 … 100), avoidable by a Reactionary Roll."
+  ],
+  [
+   "Help Me",
+   "Its header (Active, Curse Roll, Voice, 0 AP, Once Per Turn).",
+   "The Curse Roll against the Opponent's Resistance; a Failed Roll making them cast a beneficial Spell of the Enemy's choice for them on their next turn; the random Tier (d5)."
   ],
   [
    "Right To Bear Legs",

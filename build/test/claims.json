@@ -15798,23 +15798,7 @@
    "s": "built",
    "where": "Pussy Onahole: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
-  "Items|Pussy Onahole|An Artificial Pussy designed to pleasure Cocks and Tentacles made of thermoplastic elastomers that g": {
-   "s": "gap",
-   "why": "Pussy Onahole: the model options that map to existing roll effects are built (+10 Sensitivity, PP doubled, Mana loss doubled for no Sensitivity Damage, two Sensitivity Rolls, no Ejaculation cooldown); Adjustable Suckage, Lubricated, Extra Thick, Fuckable Cheeks and Irresistibly Tight are not (the partial table)"
-  },
   "Items|Choose Only One Option Per Onahole|Tight | +10 to Opponent Sensitivity Roll.": {
-   "s": "gap",
-   "why": "Pussy Onahole: no behaviour (Not automated after Item plan phase 2: The model options (Sensitivity bonus, Ejaculation threshold, PP, Mana loss).)"
-  },
-  "Items|Choose Only One Option Per Onahole|Adjustable Suckage | Lowers the threshold for Ejaculation Rolls by 20%.": {
-   "s": "gap",
-   "why": "Pussy Onahole: no behaviour (Not automated after Item plan phase 2: The model options (Sensitivity bonus, Ejaculation threshold, PP, Mana loss).)"
-  },
-  "Items|Choose Only One Option Per Onahole|Pleasure Bumps | PP gained is Doubled.": {
-   "s": "gap",
-   "why": "Pussy Onahole: no behaviour (Not automated after Item plan phase 2: The model options (Sensitivity bonus, Ejaculation threshold, PP, Mana loss).)"
-  },
-  "Items|Choose Only One Option Per Onahole|Soft | Mana Loss is Doubled in exchange for 0 Sensitivity Damage.": {
    "s": "gap",
    "why": "Pussy Onahole: no behaviour (Not automated after Item plan phase 2: The model options (Sensitivity bonus, Ejaculation threshold, PP, Mana loss).)"
   },
@@ -15846,23 +15830,7 @@
    "s": "built",
    "where": "Ass Onahole: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
-  "Items|Ass Onahole|An Artificial Ass designed to pleasure Cocks and Tentacles made with squishy cheeks to grab. Comes i": {
-   "s": "gap",
-   "why": "Ass Onahole: the model options that map to existing roll effects are built (+10 Sensitivity, PP doubled, Mana loss doubled for no Sensitivity Damage, two Sensitivity Rolls, no Ejaculation cooldown); Adjustable Suckage, Lubricated, Extra Thick, Fuckable Cheeks and Irresistibly Tight are not (the partial table)"
-  },
-  "Items|Choose Only One Option Per Onahole|Extra Thick | Item HP Increased to 30.": {
-   "s": "gap",
-   "why": "Ass Onahole: no behaviour (Not automated after Item plan phase 2: The model options (HP 30, Lewd initiation, PP, no delaying).)"
-  },
-  "Items|Choose Only One Option Per Onahole|Fuckable Cheeks | Can be Initiated by Lewd.": {
-   "s": "gap",
-   "why": "Ass Onahole: no behaviour (Not automated after Item plan phase 2: The model options (HP 30, Lewd initiation, PP, no delaying).)"
-  },
   "Items|Choose Only One Option Per Onahole|Gripping | PP gained is Doubled.": {
-   "s": "gap",
-   "why": "Ass Onahole: no behaviour (Not automated after Item plan phase 2: The model options (HP 30, Lewd initiation, PP, no delaying).)"
-  },
-  "Items|Choose Only One Option Per Onahole|Irresistibly Tight | Delaying Ejaculation is Impossible.": {
    "s": "gap",
    "why": "Ass Onahole: no behaviour (Not automated after Item plan phase 2: The model options (HP 30, Lewd initiation, PP, no delaying).)"
   },
@@ -31521,8 +31489,8 @@
    "where": "entry Item Proficiency (its data / registry record)"
   },
   "Soul|Item Proficiency|Explosive Crash Proficiency Bonus Ka-boom. Character is unaffected by their own Explosives. Skill Is": {
-   "s": "built",
-   "where": "entry Item Proficiency (its data / registry record)"
+   "s": "gap",
+   "why": "Explosive Crash: Item Proficiency (unaffected by their own Explosives; a Skill Issue's Explosive goes off after 1 Turn) is only text (the partial table)"
   },
   "Soul|Item Proficiency|Medical Mending Proficiency Bonus What a caring Soul. The recipient receiving your care will have th": {
    "s": "built",
@@ -38742,16 +38710,16 @@
    "where": "Help Me: meta line (requirements and costs read from it)"
   },
   "Magic|Corruption Stage: Blemished Or Higher|Their Voice can be used to compel an Opponent to use any of their Spells for their benefit.": {
-   "s": "built",
-   "where": "entry Help Me (its data / registry record)"
+   "s": "gap",
+   "why": "Help Me: no record: the Curse Roll compelling an Opponent to cast a Spell for them on their next turn isn't built (the partial table)"
   },
   "Magic|Corruption Stage: Blemished Or Higher|The Opponent will need to make a Resistance Roll against their Curse Roll. A Failed Roll will force ": {
-   "s": "built",
-   "where": "entry Help Me (its data / registry record)"
+   "s": "gap",
+   "why": "Help Me: no record: the Curse Roll compelling an Opponent to cast a Spell for them on their next turn isn't built (the partial table)"
   },
   "Magic|Corruption Stage: Blemished Or Higher|Any Spell that isn't Cast at a Specific Tier will have its Tier decided randomly. The Opponent will ": {
-   "s": "built",
-   "where": "entry Help Me (its data / registry record)"
+   "s": "gap",
+   "why": "Help Me: no record: the Curse Roll compelling an Opponent to cast a Spell for them on their next turn isn't built (the partial table)"
   },
   "Magic|5. Magnificent|Cannot be used on a Bound / Penetrated Opponent or if the Character's Mouth is being Penetrated. Can": {
    "s": "built",

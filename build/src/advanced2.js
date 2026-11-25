@@ -177,6 +177,11 @@ function peInit(e) {
   const m = (e.meta || "").match(/Initiated (?:By|For) ([^|]+)/);
   return m ? m[1].trim() : "";
 }
+// the rolls an item's record adds to its initiating ones (initRolls: Fuckable Cheeks' Lewd)
+function peInitExtra(st, o) {
+  const R = REGS[(BYKEY[o.key] || {}).n];
+  return (R && typeof R.initRolls === "function" && R.initRolls(o)) || [];
+}
 function peRolls(e) {
   return (peInit(e).match(/Grapple|Lewd|Violate|Attack|Curse/g) || []).map(x => INIT_ROLL[x]);
 }
@@ -212,7 +217,10 @@ const PE_HOLE_OF = { P: "Pussy", A: "Ass", O: "Oral", CK: "Cock", N: "Nipples" }
 function peOffer(A, T, p) {
   if (!auto("peOffer") || !A || !T || A === T || p.pe) return "";
   const L = (A.items || []).filter(
-    o => itemActive(o) && BYKEY[o.key].g === "Pacification Equipment" && peRolls(BYKEY[o.key]).includes(p.type)
+    o =>
+      itemActive(o) &&
+      BYKEY[o.key].g === "Pacification Equipment" &&
+      (peRolls(BYKEY[o.key]).includes(p.type) || peInitExtra(A, o).includes(p.type))
   );
   if (!L.length) return "";
   A.prompts = A.prompts || [];

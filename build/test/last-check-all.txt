@@ -1,7 +1,7 @@
-Full check: current v0.7.103.0 against HEAD (ca70dd2)
-Goldens: 2441 / 2441 match
+Full check: current v0.7.104.0 against HEAD (9da0d01)
+Goldens: 2439 / 2441 match; 2 differ: Item:Ass Onahole|H (placed on the opponent: state/log), Item:Ass Onahole|E (placed on the opponent: state/log)
 Interactions: 26 / 26 match
 Tables: identical (474 entries)
-Rules: 1253 / 1253 pass
+Rules: 1255 / 1255 pass
 Files: 71 / 71 pass
-PASSED in 158 s
+FAILED in 158 s

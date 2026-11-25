@@ -406,7 +406,8 @@ Run in the same session as version 13, after the user's 6-hour run instruction (
 ## The queue is empty: build out the partial table (from v0.7.101.0)
 
 Version 17 tested the last queued entries. From here (user 2026-11-24, "After every entry is checked"), each version builds out rows of the partial table (`report-notes.json` `partial`, 88 rows after v17). For each row: build the missing piece, add a check quoting its gap claims (`quote-gen.js`; each gap claim turns into checked), and remove the row and its gap entries. Pick small rows first and keep one bump, one full check and one commit per version. Each version still draws a 10-claim sample (seeds 18831, 19941, …) as the failure-rate measure.
-- First candidates: **Suction Cups** (its "A Grapple detaching them" looks built already: `itemHit`), **Come Get Some** (ignoring the taunt for 1 AP), **Composure**, **Lucky** (the top / bottom 20% cancel), **Gloves** (Fingerless, Latex), **Pressure Tank** (its own MJ store; its "Weight: Varies" too).
+- Done in versions 18–21: Suction Cups, Come Get Some, Hardening Glue, Titanium Carbon Fiber Net, Cufflink, Mirror, Cross, Sensational Dancer, Ass Onahole, Pussy Onahole (and Gloves' Fingerless). Next (v22, v0.7.105.0, seed 23271): rows with one small missing piece, such as Mouth Onahole (Lubricated), Gloves (Latex), Pressure Tank, Composure, Lucky, Codependency.
+- First candidates (v18): **Suction Cups** (its "A Grapple detaching them" looks built already: `itemHit`), **Come Get Some** (ignoring the taunt for 1 AP), **Composure**, **Lucky** (the top / bottom 20% cancel), **Gloves** (Fingerless, Latex), **Pressure Tank** (its own MJ store; its "Weight: Varies" too).
 
 ## Version 18 (v0.7.101.0): partial table build-out 1
 
@@ -455,7 +456,21 @@ Version 17 tested the last queued entries. From here (user 2026-11-24, "After ev
 - **Ruling questions:** none.
 - **Full check:** passed: goldens 2441 / 2441, interactions 26 / 26, tables identical, rules 1253 / 1253, files 71 / 71.
 
-### How versions 2 to 20 were run (do the same)
+## Version 21 (v0.7.104.0): partial table build-out 4
+
+- **Rows built and removed (2):** checks `b21.*`, map `tools/quote-map-v21.json`.
+  - **Ass Onahole:** Extra Thick: Item HP 30 when placed (`applied.placed` on `onaRec`). Fuckable Cheeks: "Can be Initiated by Lewd" (a record's `initRolls`, listed in core.js and read by `peOffer` through `peInitExtra`). Irresistibly Tight: Delaying Ejaculation is Impossible (a `worn` rule `noEjacDelay` on the applied piece, read by `ACT.delayEjac` and the Ejaculation panel).
+  - **Pussy Onahole:** Adjustable Suckage lowers the Ejaculation threshold by 20% (`worn` `ejacPlus`, shown by `ejacHoleNote` on the Ejaculation check). Its Pleasure Bumps and Soft rows and its description were marked gaps although `send` builds them; checked now.
+- **Mouth Onahole stays:** Lubricated (two Stages) needs the Cock-in-Onahole Stage, which isn't tracked like a hole.
+- **Partial table: one row added** (83 → 84): **Help Me** (no record: the Curse Roll compelling an Opponent's Spell).
+- **Sample:** seed 22161, 10 claims, 2 failed, both recorded as gaps:
+  - Explosive Crash's Item Proficiency (unaffected by their own Explosives; a Skill Issue's premature explosion) is only text (already on its row).
+  - Help Me's Curse Roll and forced Spell: not built (new row).
+  - Passed: Endure's Super Mode, the Detachable Legging preset, Mother Of A Thousand Young's Mana line, R.A.P.E's Movement, Shatter Resistant once per turn, Push & Pull, Carry! with Multi-Legged (+1, +2 with Giant), Lesser Key's Seals note.
+- **Ruling questions:** none.
+- **Full check:** interactions 26 / 26, tables identical, rules 1255 / 1255, files 71 / 71. Goldens 2439 / 2441: the two Ass Onahole scenarios (the default Extra Thick model now places it with Item HP 30). Both re-recorded in one job.
+
+### How versions 2 to 21 were run (do the same)
 1. **Dump the claims and code.** For the 40 names, write each entry's claims (`require("./claims.js").check().all`, filtered by `sec`) and its `REG(...)` block to a scratch file, and read them against `build/raw/gdoc/rulebook.txt`.
 2. **One test per entry,** in a block `// ---- claim check v3` in `build/test/rules.js`, ids `cc3.<name>`. Insert it before `// ---- Base Mechanics batch 2`. Use the helpers from the cc2 block (`pair`, `cast`, `it2`, `IT`, `wpn`, `h.give`, `h.roll`, `h.accept`, `h.go`, `compute(A).rolls.X.add`, `compute(A).dice`).
 3. **Every new check needs a rulebook quote** in `build/test/rule-sources.json` (`{b, q}`, where b is Base, Body, Soul, Physical, Magic, Items or Curses; quotes support " … "). Otherwise the build stops ("checks without a source"). Version 2 generated the quotes from each entry's claim text and validated them with `require("./rule-sources.js").find(b, q)`. Add the quotes as new keys before the file's closing brace; don't re-stringify the whole file.
@@ -572,3 +587,8 @@ It prints nothing when each check covers exactly its claims. A "Requires …" li
 - A Forced Activation still rolls the Curse's Resistance (`curseAct` "forced"): force the roll to fail (`__testRand = () => 0`) when testing what it does.
 - A `git checkout <file>` to undo one edit also drops every other uncommitted edit in that file: undo by Edit instead.
 - Floating-point percentages (`x × (1 − p / 100)`) can floor one below: use `x − fl(x × p / 100)`.
+
+### Version 18 to 21 lessons
+- A regular expression written through a heredoc into a JavaScript template string can lose its backslashes (`/+20%/` became `/+20%/`): an invalid regex stops the whole rules page and the runner hangs for half an hour. Test strings with `.includes` in checks written that way, and run the quick runner with `timeout 100`.
+- A partial row whose last gap claim is built must come off: the ledger stops the build ("partial entry with no gap claim").
+- Quoting part of a line marks the whole line checked: when a line holds a built and an unbuilt piece (Profane), keep it a gap and don't quote it.

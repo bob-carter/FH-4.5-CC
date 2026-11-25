@@ -250,7 +250,7 @@ const bxTile = (k, inner, hint) =>
   `<div class="bxtile"><span class="bprtk">${esc(k)}</span>${inner}${hint ? `<span class="tiny muted">${hint}</span>` : ""}</div>`;
 function bxEjacBody() {
   const E2 = ST.ejac,
-    noDelay = regRule(ST, "noEjacDelay"),
+    noDelay = regRule(ST, "noEjacDelay") || !!wornRule(ST, "noEjacDelay"),
     maxDelay = noDelay ? 0 : regRule(ST, "longEjacDelay") ? 6 : 3;
   const c = E2.consec | 0,
     pct = c >= 9 ? 100 : c >= 7 ? 80 : c >= 5 ? 60 : c >= 3 ? 40 : c >= 1 ? 20 : 0;

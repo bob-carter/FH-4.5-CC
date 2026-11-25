@@ -434,6 +434,7 @@ const REG_SLOTS = new Set(
     "peActions",
     "stack",
     "peStr",
+    "initRolls",
     "burstCost",
     "twoLimb",
     "itemOpts",

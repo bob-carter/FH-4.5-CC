@@ -54,6 +54,11 @@ function ejacHoleNote(st) {
       ];
     })
     .filter(Boolean);
+  // a worn piece that lowers the threshold (worn.ejacPlus: Adjustable Suckage)
+  for (const [r, R] of typeof wornList === "function" ? wornList(st) : []) {
+    const w = typeof R.worn === "function" ? R.worn(r) : R.worn;
+    if (w && w.ejacPlus) L.push("+" + w.ejacPlus + "% (" + R.name + ")");
+  }
   return L.length ? " " + L.join(", ") : "";
 }
 const holdsAny = st => {

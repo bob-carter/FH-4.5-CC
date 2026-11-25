@@ -1072,8 +1072,28 @@ const ONA_MODELS = {
   "Mouth Onahole": ["Living Tongue", "Super Suckage", "Warm", "Lubricated"],
   "Ass Onahole": ["Extra Thick", "Fuckable Cheeks", "Gripping", "Irresistibly Tight"]
 };
+const onaModel = (n, o) => (o && o.model) || ONA_MODELS[n][0];
 const onaRec = n => ({
   order: 5,
+  // Ass Onahole, Fuckable Cheeks: it can be Initiated by Lewd too (peOffer reads initRolls)
+  initRolls: o => (n === "Ass Onahole" && onaModel(n, o) === "Fuckable Cheeks" ? ["LEW"] : []),
+  // placed on a Cock: Extra Thick's Item HP is 30; Irresistibly Tight makes Delaying Ejaculation Impossible (a worn rule)
+  applied: {
+    placed(w, r) {
+      if (n === "Ass Onahole" && onaModel(n, r.src) === "Extra Thick") {
+        r.od = 30;
+        r.odMax = 30;
+        return "Extra Thick (Item HP 30)";
+      }
+    }
+  },
+  // Pussy Onahole, Adjustable Suckage: the threshold for Ejaculation Rolls 20% lower (ejacHoleNote reads ejacPlus)
+  worn: r =>
+    n === "Ass Onahole" && onaModel(n, r.src) === "Irresistibly Tight"
+      ? { noEjacDelay: 1 }
+      : n === "Pussy Onahole" && onaModel(n, r.src) === "Adjustable Suckage"
+        ? { ejacPlus: 20 }
+        : null,
   itemUI: (st, o, i) =>
     `<label class="inline">Model ${sel(
       `items.${i}.model`,
