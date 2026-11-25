@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.107.0",
+  "version": "0.7.108.0",
   "changelog": [
+    {
+      "v": "0.7.108.0",
+      "date": "2026-11-25",
+      "notes": [
+        "Partial table build-out (claim check v25): Polarity Charge: an Airborne character Attracted to a Grounded one is pulled out of the air and stays Grounded while stuck",
+        "Claim check v25 sample: 0 of 10 failed"
+      ]
+    },
     {
       "v": "0.7.107.0",
       "date": "2026-11-25",

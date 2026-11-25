@@ -413,6 +413,13 @@ function chargeApply(t, sign, group) {
           anchor = mover === b ? a : b;
         if (mover && groupOf(anchor) && groupOf(mover) !== groupOf(anchor)) placeIn(mover, groupOf(anchor).id);
         const stuck = [a, b].filter(x => !(isAlly(x, ST) && regFirst("chargeCushion", ST, x)));
+        // an Airborne character Attracted to a Grounded one is forcibly Grounded while stuck to them (Polarity Charge's sync)
+        const air = x => x.status.some(s => s.name === "Airborne");
+        const downed = air(a) !== air(b) ? [a, b].find(x => air(x) && stuck.includes(x)) : null;
+        if (downed) {
+          downed.status = downed.status.filter(s => s.name !== "Airborne");
+          out.push(tabName(downed) + " is pulled out of the air (Grounded)");
+        }
         [a, b].forEach(x => {
           const st1 = stuck.includes(x);
           addEffect(x, {
@@ -420,7 +427,9 @@ function chargeApply(t, sign, group) {
             src: tabName(ST),
             unique: 1,
             dis: st1 ? ["EVA"] : [],
-            flags: st1 ? { noMove: 1, attracted: 1 } : { attracted: 1 },
+            flags: st1
+              ? Object.assign({ noMove: 1, attracted: 1 }, x === downed ? { grounded: 1 } : {})
+              : { attracted: 1 },
             note:
               (st1 ? "Stuck to " : "Attracted to ") +
               tabName(x === a ? b : a) +

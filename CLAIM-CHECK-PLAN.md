@@ -509,7 +509,20 @@ Version 17 tested the last queued entries. From here (user 2026-11-24, "After ev
 - **Ruling questions:** none.
 - **Full check:** passed: goldens 2441 / 2441, interactions 26 / 26, tables identical, rules 1263 / 1263, files 71 / 71.
 
-### How versions 2 to 24 were run (do the same)
+## Version 25 (v0.7.108.0): partial table build-out 8
+
+- **Row built and removed (1):** check `b25.polarityGround`, map `tools/quote-map-v25.json`.
+  - **Polarity Charge:** an Airborne character Attracted to a Grounded one is pulled out of the air (`chargeApply` removes Airborne and marks the stuck effect `grounded`), and stays Grounded while stuck (an `always.sync` on its record).
+- **Partial table:** 83 → 82.
+- **Sample:** seed 26601, 10 claims, **0 failed**: the Curse roll type, Hat's Military, the Modification Tentacle table, Tentacle Abomination's Scrubber Tentacle (Holy: Lewd Pleasure ×2), Draconic Spirit's Nosey Snout (`noseAll`), Holy's Adrenaline Rush (3 turns), Polarity Charge's attraction, Elemental Break's list, Follow!, Milk Drink's amounts.
+- **Ruling questions:** none.
+- **Full check:** passed: goldens 2441 / 2441, interactions 26 / 26, tables identical, rules 1264 / 1264, files 71 / 71.
+
+## Version 26 (v0.7.109.0): start here
+
+The 6-hour run (2026-11-25, until 06:30 UTC) ended during version 25, which was finished afterwards. Continue the partial-table build-out ("The queue is empty" section): one or more rows per version, a 10-claim sample (seed 27711), one bump, full check, commit and zip. Candidates: Gloves (Latex), Mouth Onahole (Lubricated), Profane (one at creation), Divide & Conquer's HP pool (check it first), Swap.
+
+### How versions 2 to 25 were run (do the same)
 1. **Dump the claims and code.** For the 40 names, write each entry's claims (`require("./claims.js").check().all`, filtered by `sec`) and its `REG(...)` block to a scratch file, and read them against `build/raw/gdoc/rulebook.txt`.
 2. **One test per entry,** in a block `// ---- claim check v3` in `build/test/rules.js`, ids `cc3.<name>`. Insert it before `// ---- Base Mechanics batch 2`. Use the helpers from the cc2 block (`pair`, `cast`, `it2`, `IT`, `wpn`, `h.give`, `h.roll`, `h.accept`, `h.go`, `compute(A).rolls.X.add`, `compute(A).dice`).
 3. **Every new check needs a rulebook quote** in `build/test/rule-sources.json` (`{b, q}`, where b is Base, Body, Soul, Physical, Magic, Items or Curses; quotes support " … "). Otherwise the build stops ("checks without a source"). Version 2 generated the quotes from each entry's claim text and validated them with `require("./rule-sources.js").find(b, q)`. Add the quotes as new keys before the file's closing brace; don't re-stringify the whole file.

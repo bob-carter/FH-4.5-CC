@@ -23807,5 +23807,11 @@
    "b": "Magic",
    "q": "Nothing can leave. All Spells, Thrown Items, and Ranged Attacks attempted while Near Gravity Well are incapable of Targeting anything except the Character who tried to use them."
   }
+ ],
+ "b25.polarityGround": [
+  {
+   "b": "Magic",
+   "q": "This can be used on an Airborne Character to forcibly Ground them by having them be Attracted to a Grounded Character. They will remain Grounded for as long as they are stuck to the Grounded Character."
+  }
  ]
 }

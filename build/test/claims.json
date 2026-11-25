@@ -36249,10 +36249,6 @@
    "s": "built",
    "where": "entry Polarity Charge (its data / registry record)"
   },
-  "Magic|One Positive And Negative Charge|This can be used on an Airborne Character to forcibly Ground them by having them be Attracted to a G": {
-   "s": "gap",
-   "why": "Polarity Charge: an Airborne Character Attracted to a Grounded one isn't Grounded (they are only Stuck: Evasion disabled, no moving; the partial table)"
-  },
   "Magic|One Positive And Negative Charge|- Lead Weight Characters cannot be Repealed or Attracted to or by other Targets, but can Repel Targe": {
    "s": "built",
    "where": "entry Polarity Charge (its data / registry record)"

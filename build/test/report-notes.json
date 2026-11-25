@@ -1806,11 +1806,6 @@
    "The Curse Roll against the Opponent's Resistance; a Failed Roll making them cast a beneficial Spell of the Enemy's choice for them on their next turn; the random Tier (d5)."
   ],
   [
-   "Polarity Charge",
-   "Charges (one Positive, one Negative), opposite ones Attracting (Stuck: Evasion disabled, no moving), same ones Repelling, dispelled by a Successful Attack or the same Charge.",
-   "An Airborne Character Attracted to a Grounded one being forcibly Grounded while stuck to them."
-  ],
-  [
    "Anima",
    "Paying with Max HP; Anima imbues on Attacks and Spells.",
    "Imbued Mana Barriers always succeeding, Invulnerable Shields costing 5 Max HP per Attack, and their Special Status Effect on a Top 20% roll."

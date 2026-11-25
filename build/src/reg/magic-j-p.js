@@ -962,7 +962,16 @@ REG("Phantom Pain", {
   }
 });
 REG("Polarity Charge", {
-  spell: (t, tier) => chargeApply(t, ST.roll.polSign || "+", tsType(curTraitSpell()) === "AOE")
+  order: 5,
+  orders: { "always.sync": 5.06 },
+  spell: (t, tier) => chargeApply(t, ST.roll.polSign || "+", tsType(curTraitSpell()) === "AOE"),
+  // Grounded by the attraction: they stay Grounded as long as they are stuck
+  always: {
+    sync(st) {
+      if (fxFlag(st, "grounded") && st.status.some(s => s.name === "Airborne"))
+        st.status = st.status.filter(s => s.name !== "Airborne");
+    }
+  }
 });
 REG("Polarity Crash", {
   order: 5,
