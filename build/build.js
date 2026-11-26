@@ -211,7 +211,7 @@ function clothRulesPass(L,A,clothing,groupText){
     // a Custom template (user, 2026-10-28): not a preset; its cap and parts go to the Custom Clothing picker
     if(/^Custom /.test(name)){ const req=[], opt=[]; for(;k<L.length;k++){ const m=L[k].trim().match(/^- (.+?) \| (?:CD: )?(Required|Optional)/); if(!m){ if(!L[k].trim()&&!req.length&&!opt.length) continue; break; } (m[2]==="Required"?req:opt).push(m[1]); }
       headMark("Items",j); readMark("Items",j,k-1); own("Items",j,k-1,name,"Custom"); customCloth.push({n:name,layer:layerAt(i),group,w,max:+((s.match(/Total Max CD: (\d+)/)||[])[1]||0),req,opt}); seenAt.add(j); continue; }
-    for(;k<L.length;k++){ let m=L[k].trim().match(/^- (.+?) \| CD: (\d+)\/(\d+)/); if(!m){const q=L[k].trim().match(/^- (.+?) \| CD: (\d+)$/); if(q){const d=q[2],h=d.length/2; m=[0,q[1],0,(d.length%2===0&&d.slice(0,h)===d.slice(h))?d.slice(0,h):d];}} if(!m){ if(L[k].trim()==="") { if(Object.keys(parts).length) break; else continue;} break;} (PARTMAP[m[1]]||[m[1]]).forEach(p=>parts[p]=+m[3]); }
+    for(;k<L.length;k++){ let m=L[k].trim().match(/^- (.+?) \| CD: (\d+)\/(\d+)/); if(!m){const q=L[k].trim().match(/^- (.+?) \| CD: (\d+)$/); if(q){const d=q[2],h=d.length/2; m=[0,q[1],0,(d.length%2===0&&d.slice(0,h)===d.slice(h))?d.slice(0,h):d];}} if(!m){ if(L[k].trim()==="") { if(Object.keys(parts).length) break; else continue;} break;} const only=(L[k].match(/\((Left|Right) (?:Arm|Leg) Only\)/)||[])[1]; (PARTMAP[m[1]]||[m[1]]).filter(p=>!only||p.startsWith(only[0]+" ")).forEach(p=>parts[p]=+m[3]); }
     const [d,de]=descAt(k);
     clothing.push({n:name,layer:layerAt(i),group,w,parts,d,_at:j}); seenAt.add(j); headMark("Items",j); readMark("Items",j,de); own("Items",j,de,name,"Clothing");
   }

@@ -224,6 +224,12 @@ REG("Flight", {
   }
 });
 REG("Fling", {
+  order: 30,
+  // "Like Unseen Hand, Elemental Magic cannot be applied to this Spell"
+  imbueAllow(st, o, ok) {
+    const ts = curTraitSpell();
+    return ts && ts.name === "Fling" ? false : ok;
+  },
   spell: t => {
     const second = TABS.find(x => x !== t && x !== ST && !isAlly(x, ST));
     const dmg = PK_BASE("Major") + (C.stats.SD | 0);

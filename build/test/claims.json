@@ -5043,8 +5043,8 @@
    "why": "Explosive Crash: Magical damage and its Elemental (the partial table)"
   },
   "Items|Weight: Various|Learning how to best use those humble Medical Supplies can do wonders for your longevity. There are ": {
-   "s": "built",
-   "where": "entry Medical Mending (its data / registry record)"
+   "s": "text",
+   "why": "no mechanic to test (claim check v51)"
   },
   "Items|Weight: Various|Each Individual Medical Supply has a Feathery Weight. This Weight will increase depending on how man": {
    "s": "built",
@@ -15123,8 +15123,8 @@
    "where": "Headwear and Collars target the Head; one Collar at a time (advanced2.js)"
   },
   "Items|Trance Goggles|Has the appearance of an ordinary pair of goggles. A faint kaleidoscope of lights can be seen dancin": {
-   "s": "built",
-   "where": "Headwear and Collars target the Head; one Collar at a time (advanced2.js)"
+   "s": "text",
+   "why": "no mechanic to test (claim check v51)"
   },
   "Items|Trance Goggles|It becomes hard to focus on anything but the pretty lights within the Goggles. The Opponent must mak": {
    "s": "built",
@@ -16475,8 +16475,8 @@
    "where": "modification record (reg/mods.js): Gemstone Accessory"
   },
   "Items|Gemstone Accessory|There are Two Methods they can use to store Mana.": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Gemstone Accessory"
+   "s": "text",
+   "why": "no mechanic to test (claim check v51)"
   },
   "Items|Gemstone Accessory|.": {
    "s": "flavour",
@@ -17109,8 +17109,8 @@
    "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Sentimental Memento|Only One Item can be a Sentimental Memento during Character Creation.": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Sentimental Memento"
+   "s": "gap",
+   "why": "Sentimental Memento: Only One Item during Character Creation (claim check v51)"
   },
   "Items|Magick Foci|Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item.": {
    "s": "built",
@@ -17469,12 +17469,12 @@
    "where": "reg/mods-items.js (ITEM-MODS-PROPOSAL.md phase 2)"
   },
   "Items|Mundane|Only One Item can be given Artifact of Power during Character Creation. Only affects the Original Ow": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Artifact of Power"
+   "s": "gap",
+   "why": "Artifact of Power: Only One Item during Character Creation (claim check v51)"
   },
   "Items|Mundane|Skip To The Beginning of Items.": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Artifact of Power"
+   "s": "text",
+   "why": "no mechanic to test (claim check v51)"
   },
   "Items|Item Rules & Weight Capacity (WC)|Characters can have a variety of different things on their person that grant Additional Benefits. Th": {
    "s": "text",
@@ -20502,8 +20502,8 @@
    "where": "entry Frizzled (its data / registry record)"
   },
   "Body|Hair Mana ÷ 5 = Damage (Rounded Down)|This Special Attack will leave their Hair in a complete mess, preventing them from storing Any Mana ": {
-   "s": "built",
-   "where": "entry Frizzled (its data / registry record)"
+   "s": "gap",
+   "why": "Frizzled: the Hair Secondary Characteristics staying usable (only the Hair Mana is stopped) (claim check v51)"
   },
   "Body|Hair Mana ÷ 5 = Damage (Rounded Down)|Can be Imbued with Elementals.": {
    "s": "built",
@@ -23730,8 +23730,8 @@
    "where": "entry Legless (its data / registry record)"
   },
   "Body|Legless|They are Incompatible with the following:": {
-   "s": "built",
-   "where": "entry Legless (its data / registry record)"
+   "s": "text",
+   "why": "no mechanic to test (claim check v51)"
   },
   "Body|Legless|- Handicapped: Missing Leg": {
    "s": "built",
@@ -23894,8 +23894,8 @@
    "where": "entry Headless (its data / registry record)"
   },
   "Body|Headless|This does, however, make them Incompatible and unable to use the following:": {
-   "s": "built",
-   "where": "entry Headless (its data / registry record)"
+   "s": "text",
+   "why": "no mechanic to test (claim check v51)"
   },
   "Body|Headless|- Mind": {
    "s": "built",
@@ -24010,8 +24010,8 @@
    "why": "Off With Their Head: the Tentacle exception to the 50 cap, a Grapple taking their AP to 0 and Severed / Cleave immunity aren't applied (Defeat at 0 Head HP is built: defeatAt, 2026-10-29)"
   },
   "Body|Defeat Condition|They are Incompatible with the following:": {
-   "s": "built",
-   "where": "entry Off With Their Head (its data / registry record)"
+   "s": "text",
+   "why": "no mechanic to test (claim check v51)"
   },
   "Body|Defeat Condition|- Form": {
    "s": "built",
@@ -24210,8 +24210,8 @@
    "where": "entry Lead Weight (its data / registry record)"
   },
   "Body|Lead Weight|Additionally, they are granted Immunity to the following:": {
-   "s": "built",
-   "where": "entry Lead Weight (its data / registry record)"
+   "s": "text",
+   "why": "no mechanic to test (claim check v51)"
   },
   "Body|Lead Weight|- All Movement Traits": {
    "s": "built",
@@ -29372,8 +29372,8 @@
    "where": "entry Master Of None (its data / registry record)"
   },
   "Soul|Master of None|Incompatible with the following:": {
-   "s": "built",
-   "where": "entry Master Of None (its data / registry record)"
+   "s": "text",
+   "why": "no mechanic to test (claim check v51)"
   },
   "Soul|Master of None|- Master of One": {
    "s": "built",
@@ -39590,8 +39590,8 @@
    "where": "Revive: meta line (requirements and costs read from it)"
   },
   "Magic|Revive|A Character can Restore the Main Body of an Ally and the fighting spirit of those who have fallen in": {
-   "s": "built",
-   "where": "entry Revive (its data / registry record)"
+   "s": "text",
+   "why": "no mechanic to test (claim check v51)"
   },
   "Magic|Revive|Any Defeated Character brought back with Revive will be left with 1 HP for all Body Parts that had b": {
    "s": "built",
@@ -42798,8 +42798,8 @@
    "where": "entry Shake It Off (its data / registry record)"
   },
   "Physical|Passive|Their heightened senses allow them to notice the unnoticeable. They are unaffected by the following:": {
-   "s": "built",
-   "where": "entry Observant (its data / registry record)"
+   "s": "text",
+   "why": "no mechanic to test (claim check v51)"
   },
   "Physical|Passive|- Baal: True Invisibility": {
    "s": "built",
@@ -43406,8 +43406,8 @@
    "where": "entry Pheromone Attraction (its data / registry record)"
   },
   "Physical|Passive|Has a Chance to inflict Vulnerable.": {
-   "s": "built",
-   "where": "entry Pheromone Attraction (its data / registry record)"
+   "s": "gap",
+   "why": "Pheromone Attraction's chance to inflict Vulnerable (claim check v51)"
   },
   "Physical|Passive|Equipping Items or Toggling Integrated Items On requires One Less AP.": {
    "s": "built",

@@ -51,7 +51,8 @@ REG("Eyewear", {
       const o = (st.items || []).find(
         x => BYKEY[x.key] && BYKEY[x.key].n === "Eyewear" && /Prescription/.test(tierName(x))
       );
-      if (o && !itemActive(o))
+      // This Affects only the Original Owner (an Eyewear taken from someone else gives its holder no penalty)
+      if (o && !itemActive(o) && !(o.owner && o.owner !== TAB_ID(st)))
         return [
           ["EVA", -8, "Prescription Eyewear not worn"],
           ["ATT", -8, "Prescription Eyewear not worn"],

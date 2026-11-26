@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.133.0",
+  "version": "0.7.134.0",
   "changelog": [
+    {
+      "v": "0.7.134.0",
+      "date": "2026-11-26",
+      "notes": [
+        "Claim check v51 (owners with 2 untested claims, first part: clothing presets, Gloves, Trance Goggles, Silk Hiding Steel, Professional Wrestler, Intimidation, Stubborn Teats, Sneak Peek Distraction, Herbivore, Masculinity Symbol, G-Spot Expert, Grower, Spiral Pupils, Energy Blast, Fling, Vacuum Blast, Revive, Heroine Fallen, Beastly Desire …): 56 claims tested, initially 48 pass / 8 fail (4 fixed, 4 gaps); 11 text",
+        "Fixed: Kāṣāya's sleeves cover the Left Arm only (the clothing import now reads \"(Left Arm Only)\"); Fling and an Attack made with Vacuum Blast can't take Elemental Magic",
+        "Claim check v51 sample (seed 54351): 8 of 10 tested, 2 failed, both fixed: Prescription Eyewear's −8 only for its Original Owner; Gentle Lover gives the Max PP of their Sensitivity Dice (the chart's top band), not the dice size. Dildo Gag's removal and Breath Play (an Open ruling) not checked",
+        "Test tools: build/test/tools/probe/regof.sh prints a registry record"
+      ]
+    },
     {
       "v": "0.7.133.0",
       "date": "2026-11-26",

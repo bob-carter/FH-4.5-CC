@@ -1,19 +1,8 @@
-Full check: current v0.7.133.0 against HEAD (ca35a10)
+Full check: current v0.7.134.0 against HEAD (4f4182f)
 Goldens: 2441 / 2441 match
-Interactions: 18 / 26 match
-  rolls sent: grapple and lewd state, curse sent state, defends state log, turns state
-  semen: setup state, semen state, continence gone state, ejaculation state, forced ejaculation state
-  sensitivity: rolls state, violated state, pp drop state
-  turn start: turns log, all-mother log, radiance moved away state, battle end state
-  landed traits: hits state, defeat state, single sheet state, turn state
-  cum and milk: setup state, ejaculate state, milk state
-  action rules: rolls state log, statuses and ejaculation state, rests state
-  incoming rules: tentacle rolls state, accept rules state, defences state, restraint state
-Tables: 4 differences (475 entries)
-  SR Harm: differs
-  AP_ONLY Prehensile Ponytail: differs
-  AP_ONLY Prehensile Twintail: differs
-  AP_ONLY Horny: differs
-Rules: 1947 / 1947 pass
+Interactions: 25 / 26 match
+  incoming rules: tentacle rolls state log, accept rules state log, defences state log, restraint state
+Tables: identical (475 entries)
+Rules: 1983 / 1983 pass
 Files: 71 / 71 pass
-FAILED in 168 s
+FAILED in 171 s

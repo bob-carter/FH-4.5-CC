@@ -26,6 +26,10 @@
   {
    "r": "Draw is a toggle: while it is on, all Mana use is taken from the Gemstone (the rest from the character). Anyone with a Gemstone can use it.",
    "d": "2026-10-28"
+  },
+  {
+   "b": "Items",
+   "q": "The Gemstone embedded within their Item is quite receptive to Mana, making it easy to store excess Mana within them and act as an extra reserve of Mana separate from themself. Mana stored within a Gemstone Accessory does not affect their Dice Size for Rolling with Mana Powered."
   }
  ],
  "gem.lost": [
@@ -146,6 +150,10 @@
   {
    "b": "Base",
    "q": "Characters can pick up any Near Dropped Items for 1 AP. All Dropped Items will be given their own Position to keep track of them."
+  },
+  {
+   "b": "Physical",
+   "q": "Any Dropped Item can be picked up and Equipped without spending any AP. Item must be Near."
   }
  ],
  "pile.spot": [
@@ -20059,6 +20067,10 @@
   {
    "b": "Soul",
    "q": "Beware; if they Roll within the Bottom Twenty Percent of their Current Attack Dice against a Near Opponent with their Legs and the Opponent Successfully Evades their Attack, it will be Automatically Grappled and Bound. This will also inflict a Guaranteed Knock Down."
+  },
+  {
+   "b": "Soul",
+   "q": "They can perform an Additional 2 AP by incorporating their beautiful Legs in Battle. … - Movement - Evasion"
   }
  ],
  "cc8.unrefinedGemstone": [
@@ -34932,6 +34944,10 @@
   {
    "b": "Base",
    "q": "Vulnerable … - Heartthrob"
+  },
+  {
+   "b": "Magic",
+   "q": "Has a Chance to inflict Vulnerable Once Per Turn."
   }
  ],
  "v49.hordeDyn": [
@@ -35500,6 +35516,294 @@
   {
    "b": "Physical",
    "q": "All Additional Physical Attacks earned from Weapon Mastery cannot be used to activate the Trait again."
+  }
+ ],
+ "v51.legging": [
+  {
+   "b": "Items",
+   "q": "[ Only Upper Or Lower Leg ] | Total Max CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "[ Both Upper And Lower Leg ] | Total Max CD: 20/20"
+  }
+ ],
+ "v51.kasaya": [
+  {
+   "b": "Items",
+   "q": "- Upper Arm | CD: 8/8 (Left Arm Only)"
+  },
+  {
+   "b": "Items",
+   "q": "- Lower Arm | CD: 8/8 (Left Arm Only)"
+  }
+ ],
+ "v51.diverHelmet": [
+  {
+   "b": "Items",
+   "q": "Both grant Immunity to All Covered Body Parts are Immune for the following: - Mana Burn"
+  },
+  {
+   "b": "Items",
+   "q": "Atmospheric Diver Helmet Equipped To: Head | Weight: Feathery"
+  }
+ ],
+ "v51.gloves": [
+  {
+   "b": "Items",
+   "q": "Professionals love them. +5 Lewd against Cocks and Tentacles with Gloved Hand."
+  },
+  {
+   "b": "Items",
+   "q": "Keeps hands toasty. Prevents Frigid and Chilled on Equipped Arm."
+  }
+ ],
+ "v51.tranceGoggles": [
+  {
+   "b": "Items",
+   "q": "Passive | Initiated By Grapple | Weight: Feathery | Wearable: Outerwear | Roll Strength: 10 | OD 3/3"
+  }
+ ],
+ "v51.sentimental": [
+  {
+   "b": "Items",
+   "q": "Sentimental Memento … Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item."
+  }
+ ],
+ "v51.silkSteel": [
+  {
+   "b": "Body",
+   "q": "Their soft appearance conceals a skilled master of the physical arts. They are capable of inflicting a Guaranteed Bleed, Broken, Concussed, and Severed. As skilled as they are, their physical strength is quite meager. Base Physical Damage cannot be increased nor will Extra Physical Damage be accounted for. Physical Damage will always remain at 2 no matter what and Penalties from their Main Form are Doubled."
+  }
+ ],
+ "v51.proWrestler": [
+  {
+   "b": "Body",
+   "q": "Oh yeah! They are a pro at locking their Opponents down with their powerful bodies. They will use a different Bound Roll Strength Formula used when Grappling."
+  },
+  {
+   "b": "Body",
+   "q": "Although their binding techniques are top notch, their knowledge and skill in fighting is lacking. All Physical Attack Rolls are Halved (Rounded Down)."
+  }
+ ],
+ "v51.intimidation": [
+  {
+   "b": "Body",
+   "q": "For Every One Tier Smaller than the Character, the Opponent will gain a -2 to All Offensive, Evasion, and Resistance Rolls during Battle. These Penalties are increased by x5 if the Character has Super Giant or is under the influence of a Monumental / Magnificent Embiggen Spell."
+  }
+ ],
+ "v51.thickerReq": [
+  {
+   "b": "Body",
+   "q": "Incompatible with Stud."
+  },
+  {
+   "b": "Body",
+   "q": "Thicker Than Oatmeal … Requires Plump Rump, Dumptruck, or Cake Factory"
+  }
+ ],
+ "v51.forceful": [
+  {
+   "b": "Body",
+   "q": "Harder! Harder! Harder! The Bigger their Base Physical Damage is, the Bigger the Bonus they receive for their Cock Violate Rolls."
+  },
+  {
+   "b": "Body",
+   "q": "Harder! Harder! Harder! The Bigger their Base Physical Damage is, the Bigger the Bonus they receive for their Cock Violate Rolls. … Base Physical Damage ÷ 4 = Violate Roll Bonus (Rounded Down)"
+  }
+ ],
+ "v51.indomitable": [
+  {
+   "b": "Body",
+   "q": "Allows Character to Endure Attacks during Penetration. Incompatible with Brace Yourself."
+  }
+ ],
+ "v51.stubborn": [
+  {
+   "b": "Body",
+   "q": "She refuses to let herself be Milked like a cow. Anytime she is forced to Lactate, she can challenge it with a Struggle Roll. In order for it to Succeed, it must be Equal or Higher than the 50. Failure will Double both the Mana Loss and MJ."
+  },
+  {
+   "b": "Body",
+   "q": "After Succeeding the initial Struggle Roll, all following Rolls will add a - 10 Penalty until they Fail or the Battle ends. This Penalty is Cumulative."
+  }
+ ],
+ "v51.sneakPeek": [
+  {
+   "b": "Body",
+   "q": "Show off the goods with a Lewd Roll. Tease All Near Opponents with an eyeful of cleavage. This works even for the less endowed. All she needs to do is bend over to let them get a good view down her shirt. The Opponent will need to make a Successful Resistance Roll to avoid the obvious distraction."
+  },
+  {
+   "b": "Body",
+   "q": "While this technique is useful, abusing it can lead to grave consequences. Regardless if her Roll Succeeds or Fails, it will give the Opponent +10 Lewd and allow them to ignore any future distractions for the Remainder of the Battle."
+  }
+ ],
+ "v51.herbivore": [
+  {
+   "b": "Body",
+   "q": "They have yet to experience what it is like to be enveloped in soft flesh. A bit of their Purity will be taken upon thor Cock being taken completely by the warm embrace of a Pussy or Ass. This Characteristic will be Removed and Automatically replaced with Stud."
+  }
+ ],
+ "v51.masculinity": [
+  {
+   "b": "Body",
+   "q": "While this is a powerful ability if used correctly, it holds a major weakness. If they have a Forced Ejaculation (Sensitivity Roll of 56 or Higher) against their will, the power within them will go berserk and cause the Mana within them to go out of control. All Bonuses gained are Lost and their Dice Size for Attack, Evasion, Grapple, Escape, and Struggle will drop to 10."
+  },
+  {
+   "b": "Body",
+   "q": "Their Dice Size is reverted back to 100 after 2 Turns. However, if they have a Forced Ejaculation before 2 Turns have Passed, the Turn Penalty is Reset."
+  }
+ ],
+ "v51.gspot": [
+  {
+   "b": "Body",
+   "q": "There is more to Pleasuring women than mindlessly slamming into them with a meaty Cock. The Character knows how to find the G-Spot of any woman they fuck and has the skill to hit it in the right way. Upon reaching Stage 4 Penetration for Pussy, all future Violate Rolls will cause Quadruple Pleasure and Sensitivity Roll Damage."
+  },
+  {
+   "b": "Body",
+   "q": "Keep in mind, the Opponent can still Challenge back with their own Violate Roll. A Successful Challenge Roll will cause Quadruple Pleasure and Sensitivity Roll Damage to them instead."
+  }
+ ],
+ "v51.grower": [
+  {
+   "b": "Body",
+   "q": "Surprise! Not laughing anymore, are you? Once they reach 300 PP, their Cock grows to its full length. Their Main Cock Characteristic is replaced with either Packing Heat, Stallion, or Behemoth. If they already have one of those three Main Cock Characteristics, they can choose either a similar or bigger size. Whichever one they choose, it will have its MR Bonus, Violate Roll Penalty, and Sensitivity Roll Penalty to Opponents Doubled."
+  },
+  {
+   "b": "Body",
+   "q": "Reversed upon going below 300 PP."
+  }
+ ],
+ "v51.frizzled": [
+  {
+   "b": "Body",
+   "q": "Can be Imbued with Elementals."
+  }
+ ],
+ "v51.spiral": [
+  {
+   "b": "Body",
+   "q": "Hypnagogic Tone | Resistance Penalty Increased to -10."
+  },
+  {
+   "b": "Body",
+   "q": "Hibernate | Additional +1 Stage Advancement if the Opponent Rolls below 50."
+  }
+ ],
+ "v51.incs": [
+  {
+   "b": "Soul",
+   "q": "Incompatible with Polemokinesis."
+  },
+  {
+   "b": "Soul",
+   "q": "Damage Negation | +/- 5 | 2 Incompatible with Magic Null."
+  }
+ ],
+ "v51.ebModes": [
+  {
+   "b": "Soul",
+   "q": "Energy Blast has Five Different Casting Modes; Normal, Charge, Rapid, Power, and Dense."
+  }
+ ],
+ "v51.endure": [
+  {
+   "b": "Body",
+   "q": "- Attacks can be Endured during Penetration."
+  },
+  {
+   "b": "Physical",
+   "q": "Allows Character to Endure Attacks during Penetration."
+  }
+ ],
+ "v51.noImbue": [
+  {
+   "b": "Magic",
+   "q": "Like Unseen Hand, Elemental Magic cannot be applied to this Spell."
+  },
+  {
+   "b": "Physical",
+   "q": "Incompatible with Sharpshooter. Cannot be Imbued with Elementals."
+  }
+ ],
+ "v51.sanctifiedArticle": [
+  {
+   "b": "Curses",
+   "q": "Pour your essence into a Wearable Item to transform it into a Sanctified Item. This will raise their CM by +10."
+  }
+ ],
+ "v51.reviveUndead": [
+  {
+   "b": "Magic",
+   "q": "Can be used offensively against Undead Opponents with an Attack Roll and Challenged with a Resistance or Struggle Roll. A Successful Roll will Instantly Defeat them."
+  }
+ ],
+ "v51.fallenTerm": [
+  {
+   "b": "Magic",
+   "q": "- Short-Term | Effect ends upon Defeat of the Character who corrupted her."
+  },
+  {
+   "b": "Magic",
+   "q": "- Long-Term | Effect ends upon Defeat of the Fallen Heroine."
+  }
+ ],
+ "v51.beastly": [
+  {
+   "b": "Physical",
+   "q": "The Character intimately knows how to move their body. Every Successful Violate Roll will allow them to perform an Additional Violate Roll for 0 AP on their Next Turn."
+  },
+  {
+   "b": "Physical",
+   "q": "All Additional Violate Rolls earned from Beastly Desire cannot be used to Active the Trait again."
+  }
+ ],
+ "s51.prescription": [
+  {
+   "b": "Items",
+   "q": "Prescription | +4 Evasion / Attack / Lewd. Character suffers -8 Evasion / Attack / Lewd when not Equipped. This Affects only the Original Owner."
+  }
+ ],
+ "s51.dtfReq": [
+  {
+   "b": "Body",
+   "q": "Requires Sympathetic, Bleeding Heart, or Empath"
+  }
+ ],
+ "s51.gentle": [
+  {
+   "b": "Body",
+   "q": "Sometimes a light touch is all you need. Sensitivity Rolls from Lewd and Violate Rolls can be made to raise PP without forcing the Target to make a Sensitivity Roll. The Amount of PP earned will always be the Max PP that could be earned for their Current Sensitivity Roll Dice Size."
+  }
+ ],
+ "s51.inverted": [
+  {
+   "b": "Body",
+   "q": "Inverted | Likes to hide. | Targetable at 300 PP. -6 Nipple Sensitivity Roll. -15 Mana Recovery."
+  }
+ ],
+ "s51.timeShiftArtifact": [
+  {
+   "b": "Magic",
+   "q": "Artifact of Power | Immune while Artifact is Equipped. | Immune while Artifact is Equipped."
+  }
+ ],
+ "s51.helpMe": [
+  {
+   "b": "Magic",
+   "q": "Cannot be used on a Bound / Penetrated Opponent or if the Character’s Mouth is being Penetrated. Can only be used Once per Turn."
+  }
+ ],
+ "s51.proficiency": [
+  {
+   "b": "Physical",
+   "q": "Repetition is the mother of learning. Through training and experience, the Character has refined their prowess in combat. +1 AP."
+  }
+ ],
+ "s51.receptacle": [
+  {
+   "b": "Curses",
+   "q": "Halve (Rounded Down) the Amount of Turns until Receptacle Actives."
   }
  ]
 }

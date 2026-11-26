@@ -3023,6 +3023,10 @@ function trickAmmo(st) {
 // Vacuum Blast: Physical Attacks reach Far / Distant, with a Spell's −10 against Distant targets
 REG("Vacuum Blast", {
   order: 30,
+  // an Attack made with it (at a Far / Distant Opponent) Cannot be Imbued with Elementals
+  imbueAllow(st, o, ok) {
+    return (st.roll.type || "") === "ATT" && rollTargets().some(t => rangeBetween(st, t) !== "Near") ? false : ok;
+  },
   rangeMod(st, o, v, key, T) {
     // Dedicated Warrior (~Technique~): No Distant Penalty. +10 Attack Roll against Far & Distant Enemies
     if (regRule(st, "dwUpgrades")) return T.some(t => rangeBetween(st, t) !== "Near") ? Math.max(0, v) + 10 : v;

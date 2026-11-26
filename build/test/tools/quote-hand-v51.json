@@ -1,0 +1,54 @@
+{
+ "v51.diverHelmet": [
+  {
+   "b": "Items",
+   "q": "Both grant Immunity to All Covered Body Parts are Immune for the following: - Mana Burn"
+  },
+  {
+   "b": "Items",
+   "q": "Atmospheric Diver Helmet Equipped To: Head | Weight: Feathery"
+  }
+ ],
+ "v49.special": [
+  {
+   "b": "Magic",
+   "q": "Has a Chance to inflict Vulnerable Once Per Turn."
+  }
+ ],
+ "cc8.battleDancer": [
+  {
+   "b": "Soul",
+   "q": "They can perform an Additional 2 AP by incorporating their beautiful Legs in Battle. … - Movement - Evasion"
+  }
+ ],
+ "v51.sentimental": [
+  {
+   "b": "Items",
+   "q": "Sentimental Memento … Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item."
+  }
+ ],
+ "v51.thickerReq": [
+  {
+   "b": "Body",
+   "q": "Thicker Than Oatmeal … Requires Plump Rump, Dumptruck, or Cake Factory"
+  }
+ ],
+ "v51.incs": [
+  {
+   "b": "Soul",
+   "q": "Damage Negation | +/- 5 | 2 Incompatible with Magic Null."
+  }
+ ],
+ "gem.fill": [
+  {
+   "b": "Items",
+   "q": "The Gemstone embedded within their Item is quite receptive to Mana, making it easy to store excess Mana within them and act as an extra reserve of Mana separate from themself. Mana stored within a Gemstone Accessory does not affect their Dice Size for Rolling with Mana Powered."
+  }
+ ],
+ "pile.take": [
+  {
+   "b": "Physical",
+   "q": "Any Dropped Item can be picked up and Equipped without spending any AP. Item must be Near."
+  }
+ ]
+}

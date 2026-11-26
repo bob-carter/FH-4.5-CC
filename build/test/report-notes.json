@@ -2469,6 +2469,26 @@
    "Mating Bond",
    "The bonded Opponent marked (doubled damage when boosted).",
    "Staying by their side and Attacking Any Opponents who get Near (a note)."
+  ],
+  [
+   "Frizzled",
+   "The Hair Mana explosion (Hair Mana ÷ 5, AOE at Near characters, once per turn), the Hair unable to store Mana for the battle.",
+   "The Hair Secondary Characteristics becoming unusable until after the Battle."
+  ],
+  [
+   "Sentimental Memento",
+   "Its Item requirement.",
+   "Only One Item can be a Sentimental Memento during Character Creation."
+  ],
+  [
+   "Artifact of Power",
+   "Its effects for the Original Owner.",
+   "Only One Item can be given Artifact of Power during Character Creation."
+  ],
+  [
+   "Pheromone Attraction",
+   "The Resistance Roll before leaving their presence.",
+   "The chance to inflict Vulnerable."
   ]
  ],
  "boosts": [

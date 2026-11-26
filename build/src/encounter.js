@@ -2020,7 +2020,9 @@ const ENC_ACT = {
         p.oralNo = 1;
       } // Oral: no Pleasure or Sensitivity Roll (Base Mechanics)
       if (p.gentle) {
-        const n = C.dice.SEN;
+        // Gentle Lover: the Max PP that could be earned with their Current Sensitivity Roll Dice Size (its top result's band)
+        const z = PLEASURE[p.zone] ? p.zone : "P",
+          n = PLEASURE[z][band(C.dice.SEN | 0)];
         if (auto("sensPP")) ST.cur.pp = Math.min(C.ppMax, ST.cur.pp + n);
         msg += "Gentle Lover: +" + n + " PP without a Sensitivity Roll";
       } else if (p.noSens) msg += p.oralNo ? "Oral: no Pleasure or Sensitivity Roll" : "Sensitivity Roll held back";
