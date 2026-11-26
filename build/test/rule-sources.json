@@ -32949,5 +32949,153 @@
    "b": "Physical",
    "q": "Double the Damage of All Physical Attacks. If any Limbs are Bound or at 0 HP this Trait is Disabled."
   }
+ ],
+ "v39.quickShot": [
+  {
+   "b": "Body",
+   "q": "51 - 60 Result | Top 40 % Of Opponent Roll | -150 | +40%"
+  },
+  {
+   "b": "Body",
+   "q": "61 - 70 Result | Top 60 % Of Opponent Roll | -200 | +60%"
+  },
+  {
+   "b": "Body",
+   "q": "81 - 100 Result | 100 % | -300 | N/A"
+  }
+ ],
+ "v39.footwear": [
+  {
+   "b": "Items",
+   "q": "Athletic | 20 | +1 Evasion / Attack & -1 Lewd Per Shoe."
+  },
+  {
+   "b": "Items",
+   "q": "Heels | 10 | -1 Evasion / Attack & +1 Lewd Per Shoe."
+  },
+  {
+   "b": "Items",
+   "q": "Flats | 5 | +1 Evasion & -1 Attack / Grapple / Lewd Per Shoe."
+  }
+ ],
+ "v39.hat": [
+  {
+   "b": "Items",
+   "q": "Disciplined in waging war. +4 Attack and +4 Extra Physical Damage."
+  },
+  {
+   "b": "Items",
+   "q": "A display of respect. +4 Resistance."
+  }
+ ],
+ "v39.stout": [
+  {
+   "b": "Body",
+   "q": "Big and thick. Their large build is not just for show. The Default Base Damage for Physical is Determined by their Max Total HP."
+  },
+  {
+   "b": "Body",
+   "q": "Max Total HP ÷ 10 = Default Base Damage (Rounded Down)"
+  }
+ ],
+ "v39.ponytail": [
+  {
+   "b": "Body",
+   "q": "An Additional Spell or Physical Attack AP is granted to the Character thanks to their extraordinary control of their Hair. This Additional AP can only be used with their Hair. Only One Can Be Chosen."
+  },
+  {
+   "b": "Body",
+   "q": "Beware; the Additional Action is temporarily lost if their Hair is Bound by a Grapple Action."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Afro, Twintail, and Tangled."
+  },
+  {
+   "b": "Body",
+   "q": "Double the Tails, Double the Fun! Two Additional Spell or Physical Attack AP are granted to the Character thanks to their extraordinary control of their Hair. This Additional AP can only be used with their Hair and will Double the Evasion Penalty for Hair. Only One Can Be Chosen."
+  },
+  {
+   "b": "Body",
+   "q": "Double the Tails, Double the Fun! Two Additional Spell or Physical Attack AP are granted to the Character thanks to their extraordinary control of their Hair. This Additional AP can only be used with their Hair and will Double the Evasion Penalty for Hair. Only One Can Be Chosen. … Beware; the Additional Action is temporarily lost if their Hair is Bound by a Grapple Action."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Afro, Ponytail, and Tangled."
+  }
+ ],
+ "v39.andromalius": [
+  {
+   "b": "Items",
+   "q": "Pass Judgment on Any One Character for 1 AP, inflicting True Damage or Healing on All Body Parts. The Amount of True Damage or Healing is Determined by their Corruption Points. A Character with Positive Corruption will be Damaged while Characters with Negative Corruption will be Healed."
+  },
+  {
+   "b": "Items",
+   "q": "Corruption Points x 2 = True Damage or Healing"
+  }
+ ],
+ "v39.paimon": [
+  {
+   "b": "Items",
+   "q": "All Resistance Rolls made by Opponents in response to Actions made by the Summoner will be done with a 50 Sided Dice."
+  },
+  {
+   "b": "Items",
+   "q": "Will cancel out the Authority of Buer, leaving the Opponent with the Default 100 Sided Dice for Resistance."
+  }
+ ],
+ "s39.exposed": [
+  {
+   "b": "Base",
+   "q": "Any Body Part without Clothing Equipped to or Covering it is considered Exposed. A Character can be forcibly Exposed if the Body Part being Covered by the Clothing is Destroyed or Unequipped."
+  }
+ ],
+ "s39.top20": [
+  {
+   "b": "Base",
+   "q": "100 Sided Dice | 81 ~ 100 Roll"
+  }
+ ],
+ "s39.moveEx": [
+  {
+   "b": "Base",
+   "q": "2. Heroine A wants to be Near Villain A. However, due to Villain A being Distant from Heroine A, she would have to spend 2 AP on this Turn or spread it out to 2 Turns. Heroine A doesn't want to spend 2 AP at once and decides to select Enemy A as a Target to move closer to, switching her Position relative of Villain A from Distant to Far for 1 AP."
+  }
+ ],
+ "s39.pasties": [
+  {
+   "b": "Items",
+   "q": "- Pussy/Clit Pasty : Intact / Destroyed"
+  }
+ ],
+ "s39.bael": [
+  {
+   "b": "Items",
+   "q": "Can freely Change Position while Threatened or Surrounded."
+  }
+ ],
+ "s39.snake": [
+  {
+   "b": "Body",
+   "q": "Their Snake Body can be Targeted with Lewd Rolls, forcing them to make Snake Body Sensitivity Rolls. Additionally, they will be naturally inclined to coil their Snake Body around anybody Penetrating them if it is not Bound. All Escape Rolls are Disabled for their Snake Body during any Stage of Penetration."
+  }
+ ],
+ "s39.clitoromegaly": [
+  {
+   "b": "Body",
+   "q": "Clitoromegaly | Large enough that even a blind person can find it. | +15 Mana Recovery. +6 Clit Sensitivity Roll. Targetable at 0 PP."
+  }
+ ],
+ "s39.gemRest": [
+  {
+   "b": "Magic",
+   "q": "A Successful Short Rest or Long Rest will Restore their Max MM back to normal. Keep in mind that newly created Gemstones will be empty of Any Mana and will need to be filled."
+  }
+ ],
+ "s39.regen": [
+  {
+   "b": "Physical",
+   "q": "Fourth | Extreme | 20% of Max Total HP | Immediately"
+  }
  ]
 }

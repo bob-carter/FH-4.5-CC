@@ -2,15 +2,15 @@
  "books": {
   "Base": {
    "open": 0,
-   "built": 530
+   "built": 527
   },
   "Items": {
    "open": 0,
-   "built": 300
+   "built": 289
   },
   "Body": {
    "open": 0,
-   "built": 215
+   "built": 202
   },
   "Soul": {
    "open": 0,
@@ -18,11 +18,11 @@
   },
   "Magic": {
    "open": 0,
-   "built": 133
+   "built": 132
   },
   "Physical": {
    "open": 0,
-   "built": 146
+   "built": 145
   },
   "Curses": {
    "open": 0,

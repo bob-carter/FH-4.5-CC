@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.121.0",
+  "version": "0.7.122.0",
   "changelog": [
+    {
+      "v": "0.7.122.0",
+      "date": "2026-11-26",
+      "notes": [
+        "Claim check v39 (owner batch 13, a short version before the 06:00 stop: Quick Shot, Footwear, Hat, Stout Strength, Prehensile Ponytail / Twintail, Seal: Andromalius, Seal: Paimon; 20 claims tested, all passed)",
+        "Claim check v39 sample: 1 of 10 failed: Regeneration healed a share of the body parts' summed Max HP (fixed: 5 / 10 / 15 / 20% of Max Total HP, the HP stat, per the Max Total HP ruling)"
+      ]
+    },
     {
       "v": "0.7.121.0",
       "date": "2026-11-26",

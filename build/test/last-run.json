@@ -1,1 +1,1 @@
-{"total":2441,"match":2441,"bad":[],"fresh":[],"gone":[]}
+{"total":2441,"match":2440,"bad":[{"id":"Physical:Regeneration|E","step":"three turns","i":15,"what":["state","log"],"err":"","was":""}],"fresh":[],"gone":[]}
