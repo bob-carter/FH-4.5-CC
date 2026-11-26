@@ -2103,12 +2103,37 @@
   [
    "Elemental Immunity",
    "Immunity to its Elemental (a reduction becomes immunity).",
-   "Keeping the listed sources' Weaknesses: the Open Elemental Resistance ruling question."
+   "Keeping the listed sources' Weaknesses: the Open Elemental Resistance ruling question. An Enhanced Armory item's Elemental Immunity (item Traits don't reach passive hooks)."
   ],
   [
    "Struggle",
    "Delaying Penetration; resisting Physical Status Effects as they land; ending Special ones (above 50, once per turn).",
    "Removing Physical Status Effects already inflicted."
+  ],
+  [
+   "Fuzzy Fluff",
+   "Friend Shaped halving Malignus damage; the coat's other lines.",
+   "Halving the Strength of Curses Inflicted or Activated by Malignus."
+  ],
+  [
+   "Lewd Healing",
+   "The ×10 healing from PP.",
+   "Healslut raising it to ×20."
+  ],
+  [
+   "Headless",
+   "No Head: the Head's actions barred.",
+   "Draconic Spirit's Breath and Debilitating Roar still allowed."
+  ],
+  [
+   "Defeated (Key Terms)",
+   "Defeat detected and read by other rules (Starry, Siphoning, corruption, take).",
+   "A Defeated character's Actions aren't disabled."
+  ],
+  [
+   "Broken",
+   "Inflicted by Augmented Reality Visor's X-Ray; removed by the listed entries.",
+   "Horny: Curved (the Broken list repeats Concussed's; Horny's entry gives only Knock Down and Concussed): an Open ruling question."
   ]
  ],
  "boosts": [

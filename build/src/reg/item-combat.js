@@ -887,6 +887,7 @@ REG("Augmented Reality Visor", {
 // ---- The milk set: Pressure Tank stores Milk Jugs (MJ tracker) from its Suction Cups each turn while on; Milk Rifle's
 // Attacks spend up to its limit as Extra Physical Damage
 const TANK_MAX = { Light: 100, Medium: 200, Heavy: 400, Cumbersome: 800, Leaden: 1600 },
+  TANK_OD = { Light: 20, Medium: 40, Heavy: 80, Cumbersome: 160, Leaden: 320 },
   RIFLE_MAX = { Feathery: 10, Light: 20, Medium: 40, Heavy: 80, Cumbersome: 160, Leaden: 320 },
   RIFLE_OD = { Feathery: 5, Light: 10, Medium: 20, Heavy: 40, Cumbersome: 80, Leaden: 160 };
 const wPick = (i, o, key, L, def) =>
@@ -895,7 +896,7 @@ const wPick = (i, o, key, L, def) =>
 const tankMj = (st, o) => Math.min(o.mj | 0, trkGet(st, "mj"));
 REG("Pressure Tank", {
   order: 5,
-  item: { byWeight: o => [o.tw || "Light", null] }, // its Size is its Weight
+  item: { byWeight: o => [o.tw || "Light", TANK_OD[o.tw || "Light"]] }, // its Size is its Weight; OD by Size
   itemUI: (st, o, i) =>
     wPick(i, o, "tw", Object.keys(TANK_MAX), "Light") +
     chk(`items.${i}.on2`, !!o.on2, "extracting") +

@@ -32107,5 +32107,501 @@
    "b": "Physical",
    "q": "Use skillful movements to trick an Opponent into mistakenly moving too soon. A Character can make One Additional Physical Offensive Roll and choose the Higher Roll."
   }
+ ],
+ "v37.coats": [
+  {
+   "b": "Body",
+   "q": "Extra Fluffy Immunity to Glacialis."
+  },
+  {
+   "b": "Body",
+   "q": "Slick Halves (Rounded Down) the Damage of Pure and Effects of Corrupted from Actions Imbued with Nympha."
+  },
+  {
+   "b": "Body",
+   "q": "Wooly Halves (Rounded Down) the Damage of Pure and Effects of Corrupted from Actions Imbued with Fulgur."
+  },
+  {
+   "b": "Body",
+   "q": "Spines Inflict 5 Extra Physical Damage to Any Opponent or Item that touches them with a Successful Attack or Grapple."
+  },
+  {
+   "b": "Body",
+   "q": "Beware; their Fluff is quite flammable, Doubling both the Damage of Pure and PP Gain of Corrupted from Actions Imbued with Incendium."
+  },
+  {
+   "b": "Body",
+   "q": "Heat Lover Immunity to Incendium."
+  },
+  {
+   "b": "Body",
+   "q": "Reflective Halves (Rounded Down) the Damage of Actions Imbued with Sacratus."
+  },
+  {
+   "b": "Body",
+   "q": "Aquatic Halves (Rounded Down) the Damage of Pure and Effects of Corrupted from Actions Imbued with Nympha."
+  },
+  {
+   "b": "Body",
+   "q": "Shed Skin Remove All Elemental Status Effects for 1 AP. Can be done Once per 3 Turns."
+  },
+  {
+   "b": "Body",
+   "q": "Beware; those with Scales are quite susceptible to the cold, Doubling both the Damage of Pure and Positive Sensitivity Roll Modifier of Corrupted from Actions Imbued with Glacialis."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Fuzzy Fluff, Plushy Plumage, and Slippery Slime."
+  },
+  {
+   "b": "Body",
+   "q": "Eye of the Storm Immunity to Ventus."
+  },
+  {
+   "b": "Body",
+   "q": "Downery Halves (Rounded Down) the Damage of Pure and Effects of Corrupted from Actions Imbued with Glacialis."
+  },
+  {
+   "b": "Body",
+   "q": "Waterproof Halves (Rounded Down) the Damage of Pure and Effects of Corrupted from Actions Imbued with Nympha."
+  },
+  {
+   "b": "Body",
+   "q": "Vibrant Colors so bright they are a bit distracting. All Offensive Rolls against Near Allies are given -10. Offensive Rolls against them, however, are given +10."
+  },
+  {
+   "b": "Body",
+   "q": "Beware; those with Plumage are quite susceptible to dirt and grime, Doubling both the Damage of Pure and Number to Determine Sensitivity Penalty of Corrupted from Actions Imbued with Terra."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Fuzzy Fluff, Shiny Scales, and Slippery Slime."
+  }
+ ],
+ "v37.virginity2": [
+  {
+   "b": "Body",
+   "q": "Incompatible with Untouched Flower. Cannot be changed by the following:"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Untouched Flower. Cannot be changed by the following: … - True Shapeshifter"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Untouched Flower. Cannot be changed by the following: … - Consumables"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Untouched Flower. Cannot be changed by the following: … - Henshin A Go Go Baby!"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Untouched Flower. Cannot be changed by the following: … - Concoctions"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Untouched Flower. Cannot be changed by the following: … - False Shapeshifter"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Forbidden Pleasure. Cannot be changed by the following:"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Forbidden Pleasure. Cannot be changed by the following: … - Consumables"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Forbidden Pleasure. Cannot be changed by the following: … - Henshin A Go Go Baby!"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Forbidden Pleasure. Cannot be changed by the following: … - Concoctions"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Forbidden Pleasure. Cannot be changed by the following: … - False Shapeshifter"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Unstretched. Cannot be changed by the following:"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Unstretched. Cannot be changed by the following: … - True Shapeshifter"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Unstretched. Cannot be changed by the following: … - Consumables"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Unstretched. Cannot be changed by the following: … - Henshin A Go Go Baby!"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Unstretched. Cannot be changed by the following: … - Concoctions"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Unstretched. Cannot be changed by the following: … - False Shapeshifter"
+  }
+ ],
+ "v37.itemFlux": [
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target | Tier: Any … Minor | 1"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target | Tier: Any … Minor | 1"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target | Tier: Any … Moderate | 2"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target | Tier: Any … Major | 4"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target | Tier: Any … Monumental | 8"
+  },
+  {
+   "b": "Magic",
+   "q": "Active | Neutral Action | Immediate Spell | Single-Target | Tier: Any … Magnificent | 16"
+  }
+ ],
+ "v37.quick": [
+  {
+   "b": "Items",
+   "q": "Refreshing. Removes Mana Burn and Flushed."
+  },
+  {
+   "b": "Items",
+   "q": "Gets the blood flowing. Removes Frigid and Chilled on Body Part."
+  },
+  {
+   "b": "Items",
+   "q": "Returns the spark in your Eye. Removes Dazzled."
+  },
+  {
+   "b": "Items",
+   "q": "No more dry mouth. Removes Thirsty."
+  },
+  {
+   "b": "Items",
+   "q": "Make skin silky smooth. Removes Brittle and Petrified on Body Part."
+  }
+ ],
+ "v37.eyewear": [
+  {
+   "b": "Items",
+   "q": "Sunglasses | Immunity to Shinobi No Jutsu: Flashbang, Flasher, & Dazzled. -2 Evasion / Attack / Lewd."
+  },
+  {
+   "b": "Items",
+   "q": "Goggles | Nothing."
+  },
+  {
+   "b": "Items",
+   "q": "Fake | Fashionable. +2 Lewd / -2 Violate."
+  },
+  {
+   "b": "Items",
+   "q": "Cannot be Targeted when Equipped along with an Enclosed Helmet."
+  }
+ ],
+ "v37.tank": [
+  {
+   "b": "Items",
+   "q": "Light | 100 | 20"
+  },
+  {
+   "b": "Items",
+   "q": "Medium | 200 | 40"
+  },
+  {
+   "b": "Items",
+   "q": "Heavy | 400 | 80"
+  },
+  {
+   "b": "Items",
+   "q": "Cumbersome | 800 | 160"
+  },
+  {
+   "b": "Items",
+   "q": "Leaden | 1600 | 320"
+  }
+ ],
+ "v37.superSize": [
+  {
+   "b": "Body",
+   "q": "HP & MM | MR | Mini Bonus & Penalty"
+  },
+  {
+   "b": "Body",
+   "q": "÷5 (Rounded Down) | x5 | x5"
+  },
+  {
+   "b": "Body",
+   "q": "Because of how small they are, this has made traversing the massive, scary world a lot more exhausting. Physical Changing Position will Require Double the Amount of AP Needed."
+  },
+  {
+   "b": "Body",
+   "q": "HP & MM | MR | Giant Bonus & Penalty"
+  },
+  {
+   "b": "Body",
+   "q": "x5 | ÷5 (Rounded Down) | x5"
+  },
+  {
+   "b": "Body",
+   "q": "Characters Targeting them when they are Distant will not suffer an Offensive Penalty."
+  },
+  {
+   "b": "Body",
+   "q": "Because of how large they are, this has made traversing the world a lot easier. +2 AP for Physically Changing their Position."
+  }
+ ],
+ "v37.horny": [
+  {
+   "b": "Body",
+   "q": "Straight | Can inflict Bleed."
+  },
+  {
+   "b": "Body",
+   "q": "Curved | Can inflict Knock Down and Concussed."
+  },
+  {
+   "b": "Body",
+   "q": "Unihorn | Can be used to Cast Spells instead of Physical Attacks."
+  }
+ ],
+ "v37.hardened": [
+  {
+   "b": "Physical",
+   "q": "Is able to Negate Damage inflicted on them by Attacks. The Amount Negated is Determined by a Dice and its Size depends on their Max AP. This is the formula:"
+  },
+  {
+   "b": "Physical",
+   "q": "Allows Character to Endure Attacks during Penetration and gives them Immunity to Bleed."
+  }
+ ],
+ "v37.nosey": [
+  {
+   "b": "Body",
+   "q": "Not all Characters can be detected. The following are Immune:"
+  },
+  {
+   "b": "Body",
+   "q": "- Avatar"
+  },
+  {
+   "b": "Body",
+   "q": "- Metallic Frame"
+  },
+  {
+   "b": "Body",
+   "q": "- Refined Automatonic Pacification Equipment (R.A.P.E)"
+  },
+  {
+   "b": "Body",
+   "q": "- Apparition"
+  }
+ ],
+ "v37.awakened": [
+  {
+   "b": "Body",
+   "q": "Inverted | +30"
+  },
+  {
+   "b": "Body",
+   "q": "Pancake | +20"
+  },
+  {
+   "b": "Body",
+   "q": "Teensy Nub | +10"
+  },
+  {
+   "b": "Body",
+   "q": "Teensy Nub | +10 … Will Only Activate Once per Battle."
+  }
+ ],
+ "v37.overflowing": [
+  {
+   "b": "Curses",
+   "q": "The Character feels exhilarated when watched by the lustful eyes of their Opponents. A Successful Resistance Roll against Gaze will temporarily boost MR for 5 Turns. The Amount is Determined by the Number of Characters who Triggered Gaze."
+  },
+  {
+   "b": "Curses",
+   "q": "One | x2"
+  },
+  {
+   "b": "Curses",
+   "q": "Two | x3"
+  },
+  {
+   "b": "Curses",
+   "q": "Three | x4"
+  },
+  {
+   "b": "Curses",
+   "q": "Four | x5"
+  },
+  {
+   "b": "Curses",
+   "q": "Five Or More | x6"
+  }
+ ],
+ "v37.flasher": [
+  {
+   "b": "Curses",
+   "q": "Can only be used Once per Battle, but the Amount of Turns the Effects last is Determined by the Number of Curses they have."
+  },
+  {
+   "b": "Curses",
+   "q": "One Curse | 1"
+  },
+  {
+   "b": "Curses",
+   "q": "Two Curses | 2"
+  },
+  {
+   "b": "Curses",
+   "q": "Three Curses | 3"
+  },
+  {
+   "b": "Curses",
+   "q": "Four Curses | 4"
+  },
+  {
+   "b": "Curses",
+   "q": "Five Or More Curses | 5"
+  }
+ ],
+ "v37.obedience": [
+  {
+   "b": "Curses",
+   "q": "- Trance Goggles"
+  },
+  {
+   "b": "Curses",
+   "q": "- Brainwashing Headphones"
+  },
+  {
+   "b": "Curses",
+   "q": "- Obedience Collar"
+  },
+  {
+   "b": "Curses",
+   "q": "- Any Enthrallment Trait"
+  },
+  {
+   "b": "Curses",
+   "q": "- Any Enthrallment Trait … - Reprogram"
+  },
+  {
+   "b": "Curses",
+   "q": "- Any Enthrallment Trait … - Task"
+  }
+ ],
+ "v37.polarity": [
+  {
+   "b": "Magic",
+   "q": "- One Single Target with a Positive or Negative Charge does nothing."
+  },
+  {
+   "b": "Magic",
+   "q": "- Two of the Same Charge on Two Different Targets will Repel them, making it impossible for them to be within the Same Group."
+  },
+  {
+   "b": "Magic",
+   "q": "- A Positive and Negative Charge on Two Different Targets will Attract them together, preventing either from changing their Position or making Evasion Rolls. The Target who was Charged last will be the one forcibly moved to the other’s Position."
+  },
+  {
+   "b": "Magic",
+   "q": "- Selecting a Third Single Target or a Second Group will remove the previous Charge made."
+  }
+ ],
+ "v37.headless": [
+  {
+   "b": "Body",
+   "q": "There is nothing where their Head should be. While this would typically be a deliberating condition for most living creatures, it isn’t to your Character. They are still perfectly capable of navigating their environment without any issues. Somehow."
+  }
+ ],
+ "v37.beastTongue": [
+  {
+   "b": "Body",
+   "q": "Rough | Oral Lewd and Violate Rolls against Opponents add +5 Sensitivity."
+  },
+  {
+   "b": "Body",
+   "q": "Forked | Cost for Hallucikinesis Spells are lowered by One Spell Tier. Minor Spells are lowered to 0 Mana Cost."
+  },
+  {
+   "b": "Body",
+   "q": "Extremely Long | Can perform Physical Offensive Rolls instead of Spells. Requires Tongue to have HP to use. Tongue disabled upon 0 HP."
+  }
+ ],
+ "v37.sizeMatters": [
+  {
+   "b": "Items",
+   "q": "The ID and Damage of an Enlarged Item is multiplied by 5."
+  }
+ ],
+ "v37.lewdHealing": [
+  {
+   "b": "Magic",
+   "q": "The Character can mend wounds with a bit of love making. All Sexual Damage, Mana Loss, and Subtractive Roll Modifiers from Sensitivity Rolls are flipped. All Negatives are turned into Positives. HP is Restored, Mana is Recovered, and Roll Modifiers become Additive."
+  },
+  {
+   "b": "Magic",
+   "q": "The Amount of HP and Mana Restored depends on the Sexual Damage and Mana Loss from their Sensitivity Roll."
+  }
+ ],
+ "s37.boundTail": [
+  {
+   "b": "Base",
+   "q": "Prehensile Tail | Multi-Tailed | Beast Tongue: Extremely Long"
+  }
+ ],
+ "s37.simple": [
+  {
+   "b": "Items",
+   "q": "Right Upper Leg | | Covered |"
+  }
+ ],
+ "s37.chains": [
+  {
+   "b": "Items",
+   "q": "Steel Chains … Any Arms Or Legs Bound | Restrain the Bound Arm or Leg along with the remainder."
+  }
+ ],
+ "s37.sterile": [
+  {
+   "b": "Body",
+   "q": "Due to their infertility disrupting their Mana and its flow throughout their body, both Curse Resistance Bonus and Mana Meter Penalty for their Main Cock Characteristic will be Doubled."
+  }
+ ],
+ "s37.merge": [
+  {
+   "b": "Body",
+   "q": "A Duplicate cannot initiate a Merge with the Original."
+  }
+ ],
+ "s37.tainted": [
+  {
+   "b": "Soul",
+   "q": "Incompatible with Miasma Immunity."
+  }
+ ],
+ "s37.massage": [
+  {
+   "b": "Physical",
+   "q": "Can only be used Once per Completed Battle."
+  }
  ]
 }

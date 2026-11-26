@@ -276,8 +276,8 @@
    "where": "the Key Terms the mechanics use: Active / Passive, Ally / Opponent, Airborne / Grounded, Bound, Direct / True / Sexual Damage, Defeated, Disabled, Hidden, Inventory, Equipped, Single-Target / AOE / Omni"
   },
   "Base|Key Terms|Defeated | Character can no longer make Any Action.": {
-   "s": "built",
-   "where": "the Key Terms the mechanics use: Active / Passive, Ally / Opponent, Airborne / Grounded, Bound, Direct / True / Sexual Damage, Defeated, Disabled, Hidden, Inventory, Equipped, Single-Target / AOE / Omni"
+   "s": "gap",
+   "why": "Defeated: a Defeated character can still make Actions (Defeat is shown and read by other rules, but no Action is disabled) (claim check v37 sample)"
   },
   "Base|Key Terms|Disabled | Character can no longer make a Specific Action.": {
    "s": "built",
@@ -3549,8 +3549,8 @@
    "where": "the Physical Status Effects, prevented by Struggle, removed by the listed entries (engine.js STATUS, effects.js physStatusLand)"
   },
   "Base|Broken|Given by the following Characteristics:": {
-   "s": "built",
-   "where": "the Physical Status Effects, prevented by Struggle, removed by the listed entries (engine.js STATUS, effects.js physStatusLand)"
+   "s": "gap",
+   "why": "Broken: Horny: Curved doesn't inflict Broken (its own entry lists Knock Down and Concussed; the Broken list repeats the Concussed one: an Open ruling question); Augmented Reality Visor's X-Ray does (claim check v37 sample)"
   },
   "Base|Broken|- Horny: Curved": {
    "s": "built",
@@ -23486,8 +23486,8 @@
    "where": "entry Fuzzy Fluff (its data / registry record)"
   },
   "Body|Choose No More than One|Friend Shaped Halves (Rounded Down) the Strength of Curses Inflicted or Activated by Malignus.": {
-   "s": "built",
-   "where": "entry Fuzzy Fluff (its data / registry record)"
+   "s": "gap",
+   "why": "Fuzzy Fluff: Friend Shaped halving the Strength of Curses Inflicted or Activated by Malignus isn't built (it halves Malignus damage) (claim check v37)"
   },
   "Body|Choose No More than One|Slick Halves (Rounded Down) the Damage of Pure and Effects of Corrupted from Actions Imbued with Nym": {
    "s": "built",
@@ -24006,12 +24006,12 @@
    "where": "entry Headless (its data / registry record)"
   },
   "Body|Headless|- Draconic Spirit: Breath": {
-   "s": "built",
-   "where": "entry Headless (its data / registry record)"
+   "s": "gap",
+   "why": "Headless: Draconic Spirit's Breath and Debilitating Roar aren't barred (claim check v37)"
   },
   "Body|Headless|- Draconic Spirit: Debilitating Roar #2": {
-   "s": "built",
-   "where": "entry Headless (its data / registry record)"
+   "s": "gap",
+   "why": "Headless: Draconic Spirit's Breath and Debilitating Roar aren't barred (claim check v37)"
   },
   "Body|Headless|- Hypnotic Suggestion #2": {
    "s": "built",
@@ -34973,8 +34973,8 @@
    "where": "entry Elemental Immunity (its data / registry record)"
   },
   "Magic|Elemental Immunity|Items Enhanced with this Trait will always possess Immunity to their Chosen Element.": {
-   "s": "built",
-   "where": "entry Elemental Immunity (its data / registry record)"
+   "s": "gap",
+   "why": "Elemental Immunity: an Enhanced Armory item's Elemental Immunity gives no Immunity (item Traits reach Reactions and Spells only, not passive hooks) (claim check v37 sample)"
   },
   "Magic|Elemental Absorption|Passive | Can be Chosen Multiple Times. One per Elemental.": {
    "s": "built",
@@ -39046,8 +39046,8 @@
    "where": "entry Lewd Healing (its data / registry record)"
   },
   "Magic|Corruption Stage: Blemished Or Higher|Sexual Damage & Mana Loss x 10 (Increased To 20 With Healslut) = HP & Mana Restored": {
-   "s": "built",
-   "where": "entry Lewd Healing (its data / registry record)"
+   "s": "gap",
+   "why": "Lewd Healing: Healslut raising the ×10 to ×20 isn't built (claim check v37)"
   },
   "Magic|Corruption Stage: Blemished Or Higher|This can be done a Number of Ways:": {
    "s": "built",

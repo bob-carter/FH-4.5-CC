@@ -175,7 +175,7 @@ X("Purifying Cum",{},{cp:-10,inc:"Corrupting Cum"});
 X("Corrupting Cum",{},{cp:10,inc:"Purifying Cum"});
 X("Firehose",{},{inc:"Hold It In"});
 X("Hold It In",{},{inc:"Firehose"});
-X("Sterile",{},{req:"Peanuts|Dingleberries|Pebbles",fl:{mainX:{g:"Balls",k:2}}});
+X("Sterile",{},{req:"Peanuts|Dingleberries|Pebbles",fl:{mainX:{g:"Balls",k:2,only:["RES","MM"]}}});
 X("Overflow",{},{req:"Sizeable Package|Massive Gonads|Colossal Stones"});
 
 G("Non-Human","Bestial",0);

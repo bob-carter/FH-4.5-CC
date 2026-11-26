@@ -1,7 +1,7 @@
-Full check: current v0.7.119.0 against HEAD (6d38a77)
-Goldens: 2441 / 2441 match
+Full check: current v0.7.120.0 against HEAD (dd672e5)
+Goldens: 2439 / 2441 match; 2 differ: Body:Sterile|H (setup: state), Body:Sterile|E (setup: state)
 Interactions: 26 / 26 match
 Tables: identical (475 entries)
-Rules: 1620 / 1620 pass
+Rules: 1646 / 1646 pass
 Files: 71 / 71 pass
-PASSED in 179 s
+FAILED in 179 s

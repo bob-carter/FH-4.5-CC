@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.119.0",
+  "version": "0.7.120.0",
   "changelog": [
+    {
+      "v": "0.7.120.0",
+      "date": "2026-11-26",
+      "notes": [
+        "Claim check v37 (owner batch 11: Fuzzy Fluff, Shiny Scales, Plushy Plumage, Deflowered, Unstretched, Forbidden Pleasure, Item Flux, Quick Treatments, Eyewear, Pressure Tank, Super Mini / Super Giant, Horny, Hardened Body, Nosey Snout, Awakened Power: Nipples, Overflowing Confidence, Flasher, Obedience Reward, Polarity Charge, Headless, Beast Tongue, Size Matters, Lewd Healing; 108 claims tested, 99 passed at first, 9 failed: Pressure Tank's OD by Size (fixed: 20 / 40 / 80 / 160 / 320), and 4 gaps: Fuzzy Fluff halving Malignus Curse Strength, Healslut's ×20 Lewd Healing, Headless barring Draconic Spirit's Breath and Debilitating Roar)",
+        "Claim check v37 sample: 4 of 10 failed: Sterile doubled the Main Balls' Impregnation penalty too (fixed: only Curse Resistance and Mana Meter); a Defeated character's Actions aren't disabled (a gap); an Enhanced Armory item's Elemental Immunity gives no Immunity (a gap); Broken's source list names Horny: Curved, whose entry gives Knock Down and Concussed only (a gap and an Open ruling question)"
+      ]
+    },
     {
       "v": "0.7.119.0",
       "date": "2026-11-26",
