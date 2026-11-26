@@ -1,0 +1,50 @@
+{
+ "v53.brokenCurved": [
+  {
+   "b": "Base",
+   "q": "Cripple Opponents by shattering the bones in their Arms and Legs. … - Horny: Curved"
+  },
+  {
+   "r": "Horny: Curved does not inflict Broken (the Broken list repeats Concussed's by mistake); Curved inflicts Knock Down and Concussed.",
+   "d": "2026-11-26"
+  }
+ ],
+ "v53.stealthCharge": [
+  {
+   "b": "Physical",
+   "q": "Can freely Change Position while Threatened or Surrounded. Charge can be used without ending Stealth."
+  },
+  {
+   "r": "Charge can be used without ending Stealth: the Charge's move doesn't end Stealth, but its attack does (as any Offensive Roll).",
+   "d": "2026-11-26"
+  }
+ ],
+ "v53.shiftPhase": [
+  {
+   "b": "Magic",
+   "q": "Shift Phase … Can be used to Defend against Attacks during Penetration."
+  }
+ ],
+ "v53.helpMeNear": [
+  {
+   "b": "Magic",
+   "q": "Help Me … Opponent must be Near."
+  }
+ ],
+ "v53.tensionExcite": [
+  {
+   "b": "Physical",
+   "q": "Every Successful Attack the Character makes will reduce PP by 5."
+  },
+  {
+   "b": "Physical",
+   "q": "Every Successful Lewd or Violate the Character makes will increase their PP by 5."
+  }
+ ],
+ "v53.observant": [
+  {
+   "b": "Physical",
+   "q": "Observant … - Baal: True Invisibility"
+  }
+ ]
+}

@@ -2614,6 +2614,11 @@
    "Miracle Infused",
    "A Blessing Trait and its Blessing at Strength 50 while Equipped.",
    "Degrading the Item's Blessing with Curses and turning it into a Malice Item."
+  ],
+  [
+   "Indomitable",
+   "Resistance Rolls in place of Evasion / Escape / Struggle; its Damage Negation; Enduring during Penetration.",
+   "Negating Physical Status Effects, Pure Elemental Status Effects and Toxicology when the Attack does Zero Damage."
   ]
  ],
  "boosts": [

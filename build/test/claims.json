@@ -16932,8 +16932,8 @@
    "where": "modification record (reg/mods.js): Tsukumogami"
   },
   "Items|Endow|Below is the list of Koinos Kosmos Characteristics capable of Endowing.": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Tsukumogami"
+   "s": "text",
+   "why": "list heading (Tsukumogami: the Koinos Kosmos Characteristics capable of Endowing) (claim check v53 sample)"
   },
   "Items|Endow|Polemokinesis | All Spell Tiers accessible without Any Penalties or Bonuses.": {
    "s": "gap",
@@ -20366,8 +20366,8 @@
    "where": "entry Indomitable (its data / registry record)"
   },
   "Body|Requires Assertive, Commanding, or Alpha|Physical Status Effects, Pure Elemental Status Effects, and Toxicology are Negated if the Attack doe": {
-   "s": "built",
-   "where": "entry Indomitable (its data / registry record)"
+   "s": "gap",
+   "why": "Indomitable: Negating Physical Status Effects, Pure Elemental Status Effects and Toxicology when the Attack does Zero Damage (claim check v53 sample)"
   },
   "Body|Requires Assertive, Commanding, or Alpha|Allows Character to Endure Attacks during Penetration. Incompatible with Brace Yourself.": {
    "s": "built",
@@ -30029,8 +30029,8 @@
    "where": "entry Dedicated Warrior (its data / registry record)"
   },
   "Soul|~Perversion~|Skillful Fingers | Can Bypass Two Clothing Layers.": {
-   "s": "built",
-   "where": "entry Dedicated Warrior (its data / registry record)"
+   "s": "text",
+   "why": "Dedicated Warrior: Skillful Fingers: skipped by user ruling 2026-11-21 (no such Physical Trait) (claim check v53 sample)"
   },
   "Soul|~Perversion~|Panty Thief | Grapple Roll not needed. Can Automatically steal One Panty / Sock for 1 AP as long as ": {
    "s": "text",
@@ -33089,8 +33089,8 @@
    "where": "entry Early Sacrifice Exchange (its data / registry record)"
   },
   "Soul|Heroine, Villain, & Distinguished Only|Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation": {
-   "s": "built",
-   "where": "entry Special Phenomenon Event Literalism Law (S.P.E.L.L) Creation (its data / registry record)"
+   "s": "text",
+   "why": "the entry's name repeated under its requirement heading (claim check v53)"
   },
   "Soul|Heroine, Villain, & Distinguished Only|Through experimentation and gathering esoteric knowledge, they can craft their very own unique Custo": {
    "s": "gap",
@@ -36518,8 +36518,8 @@
    "where": "entry Time Shift (its data / registry record)"
   },
   "Magic|Time Shift|Characters with Certain Characteristics will respond differently depending on if their Time was turn": {
-   "s": "built",
-   "where": "entry Time Shift (its data / registry record)"
+   "s": "text",
+   "why": "list heading (Time Shift: the Characteristics that respond differently) (claim check v53)"
   },
   "Magic|Time Shift|Amorphous Blob | Diminished Blob. Max HP and Mana is Halved (Rounded Down). | Grand Blob. Max HP and": {
    "s": "gap",
@@ -39642,8 +39642,8 @@
    "where": "entry Harm (its data / registry record)"
   },
   "Magic|Harm|Harm has the Special Property of Disabling or Bypassing the Defense and Damage Reduction of Certain ": {
-   "s": "built",
-   "where": "entry Harm (its data / registry record)"
+   "s": "text",
+   "why": "list heading (Harm: the Traits it disables or bypasses) (claim check v53)"
   },
   "Magic|Harm|A Successful Hit will Disable the following Traits. Lasts 2 Turns.": {
    "s": "gap",
@@ -41542,8 +41542,8 @@
    "where": "entry Idealized Form (its data / registry record)"
   },
   "Magic|Idealized Form|Although their Level is reset, they will be able to retain certain parts of their old self.": {
-   "s": "built",
-   "where": "entry Idealized Form (its data / registry record)"
+   "s": "text",
+   "why": "list heading (Idealized Form: what they retain) (claim check v53)"
   },
   "Magic|Idealized Form|- Only TP gained from Sacrifice Exchange or Characteristics will be kept. Characters may keep Any Tr": {
    "s": "built",
@@ -47386,8 +47386,8 @@
    "where": "Autosuggestion: meta line (requirements and costs read from it)"
   },
   "Curses|Autosuggestion|The Character issues a Command to themself, forcing their body to move like a puppet and perform mir": {
-   "s": "built",
-   "where": "entry Autosuggestion (its data / registry record)"
+   "s": "text",
+   "why": "description (Autosuggestion; its effects and costs are the lines below) (claim check v53)"
   },
   "Curses|Autosuggestion|Attack | All Attacks are made Unavoidable for their Current Turn. | Attack is Disabled Next Turn.": {
    "s": "built",

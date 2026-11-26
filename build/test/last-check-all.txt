@@ -1,10 +1,7 @@
-Full check: current v0.7.135.0 against HEAD (b055039)
-Goldens: 2433 / 2441 match; 8 differ: Body:Sizeable Package|H (forced orgasm & ejaculation: state/log), Body:Sizeable Package|E (forced orgasm & ejaculation: state/log), Body:Massive Gonads|H (forced orgasm & ejaculation: state/log), Body:Massive Gonads|E (forced orgasm & ejaculation: state/log), Body:Colossal Stones|H (forced orgasm & ejaculation: state/log), Body:Colossal Stones|E (forced orgasm & ejaculation: state/log), Body:Hyperspermia|H (forced orgasm & ejaculation: state/log), Body:Hyperspermia|E (forced orgasm & ejaculation: state/log)
-Interactions: 25 / 26 match
-  turn start: turns state log, all-mother state log, radiance moved away state log, battle end state
-Tables: 2 differences (475 entries)
-  RX Gut Smasher: differs
-  AP_ONLY Beast Tongue: differs
-Rules: 2072 / 2072 pass
+Full check: current v0.7.136.0 against HEAD (3bf2a0c)
+Goldens: 2441 / 2441 match
+Interactions: 26 / 26 match
+Tables: identical (475 entries)
+Rules: 2118 / 2118 pass
 Files: 71 / 71 pass
-FAILED in 215 s
+PASSED in 215 s

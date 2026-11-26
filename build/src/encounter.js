@@ -638,6 +638,8 @@ function zoneBlock(t, type, z) {
     return "Violate can't target " + nm;
   }
   if (t !== ST && (peHeldZone(type) || {}).zone === z) return ""; // a held piece that targets this Zone at once
+  // Nipple Play: their Lewd Rolls can immediately Target Nipples
+  if (z === "N" && type === "LEW" && t !== ST && regRule(ST, "nipplePlay")) return "";
   const need = z === "N" ? (f.nipT ?? 150) : z === "CT" ? (f.clitT ?? 150) : null;
   return need != null && pp < need ? nm + " can be targeted from " + need + " PP (now " + pp + ")" : "";
 }

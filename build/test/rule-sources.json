@@ -36771,5 +36771,325 @@
    "b": "Physical",
    "q": "Their enticing scent makes it difficult for Any Opponent to leave their presence. All Near Opponents must make a Resistance Roll of 50 Or Greater before their Post to Determine if they can change their Position."
   }
+ ],
+ "v53.stealthMove": [
+  {
+   "b": "Physical",
+   "q": "Can freely Change Position while Threatened or Surrounded. Charge can be used without ending Stealth."
+  }
+ ],
+ "v53.brokenCurved": [
+  {
+   "b": "Base",
+   "q": "Cripple Opponents by shattering the bones in their Arms and Legs. … - Horny: Curved"
+  },
+  {
+   "r": "Horny: Curved does not inflict Broken (the Broken list repeats Concussed's by mistake); Curved inflicts Knock Down and Concussed.",
+   "d": "2026-11-26"
+  }
+ ],
+ "v53.stealthCharge": [
+  {
+   "b": "Physical",
+   "q": "Can freely Change Position while Threatened or Surrounded. Charge can be used without ending Stealth."
+  },
+  {
+   "r": "Charge can be used without ending Stealth: the Charge's move doesn't end Stealth, but its attack does (as any Offensive Roll).",
+   "d": "2026-11-26"
+  }
+ ],
+ "v53.plusFive": [
+  {
+   "b": "Physical",
+   "q": "Fight with a heart full of passion. +5 Attack."
+  },
+  {
+   "b": "Physical",
+   "q": "Move like a blade of grass in the wind. +5 Evasion."
+  },
+  {
+   "b": "Physical",
+   "q": "Steel against unwanted influences. +5 Resistance."
+  },
+  {
+   "b": "Physical",
+   "q": "Never surrender. +5 Struggle."
+  },
+  {
+   "b": "Physical",
+   "q": "A Head filled with naughty thoughts. +5 Lewd."
+  },
+  {
+   "b": "Physical",
+   "q": "Vengeful without reason. +5 Curse."
+  },
+  {
+   "b": "Physical",
+   "q": "Rough and tumble. +5 Grapple."
+  },
+  {
+   "b": "Physical",
+   "q": "Never take ‘No’ for an answer. +5 Violate."
+  }
+ ],
+ "v53.hoarder": [
+  {
+   "b": "Physical",
+   "q": "The Character has somehow managed to figure out how to carry around an entire store’s worth of gear. WC is Doubled."
+  }
+ ],
+ "v53.profWarrior": [
+  {
+   "b": "Physical",
+   "q": "The Default Base Damage for Physical of 2 is increased to 10. If the Character has Stout Strength, they will instead gain +10 Base Physical Damage."
+  }
+ ],
+ "v53.noNeedSpells": [
+  {
+   "b": "Physical",
+   "q": "Physical Attacks will use a 100 Sized Dice and never have their Dice Size reduced regardless of Enemy Category, how much PP, Mana, CD, or HP the Character has."
+  }
+ ],
+ "v53.masterNone": [
+  {
+   "b": "Soul",
+   "q": "The Character is the definition of ‘good enough’. All Offensive, Evasion, Barrier (Mana & Chastity), Shield, and Resistance Rolls will always have a Static Strength of 50 regardless of Roll Modifiers or Roll Multipliers."
+  }
+ ],
+ "v53.unburdened": [
+  {
+   "b": "Physical",
+   "q": "Yeah! Take it all off! The Less CD the Character has, the Bigger the Evasion Bonus they receive. Every 30 CD Lost from their Max Total during Battle will earn them +1 Evasion. Bonus is Removed once the Battle has Ended."
+  }
+ ],
+ "v53.lightenLoad": [
+  {
+   "b": "Physical",
+   "q": "With nothing weighting the Character down, their movements when Attacking are graceful and smooth. Every point of Weight left unused will give them an Attack Roll Bonus."
+  }
+ ],
+ "v53.tensionExcite": [
+  {
+   "b": "Physical",
+   "q": "Every Successful Attack the Character makes will reduce PP by 5."
+  },
+  {
+   "b": "Physical",
+   "q": "Every Successful Lewd or Violate the Character makes will increase their PP by 5."
+  }
+ ],
+ "v53.rests": [
+  {
+   "b": "Physical",
+   "q": "Just a minute to Rest is all they need. HP and Mana Restored by Short Rests will always Restore them to Full."
+  },
+  {
+   "b": "Physical",
+   "q": "Take a nice breath. Short Rests will Reduce PP by 250 whenever they Recover HP and Mana."
+  }
+ ],
+ "v53.patience": [
+  {
+   "b": "Physical",
+   "q": "Sometimes it’s best to bide your time for the right opportunity. Unused AP can be carried over to their Next Turn. Any AP carried over must be used or else it will be lost."
+  }
+ ],
+ "v53.deathGrip": [
+  {
+   "b": "Physical",
+   "q": "Reducing the HP of an Appendage to Zero will not Disable its ability to perform Grapple Rolls."
+  }
+ ],
+ "v53.relaxing": [
+  {
+   "b": "Physical",
+   "q": "Using gentle hands, the Character can rub and squeeze Allies in all the right ways to relieve their burning bodies. A Character can reduce the PP of an Ally by Half (Rounded Down)."
+  }
+ ],
+ "v53.nipplePlay": [
+  {
+   "b": "Physical",
+   "q": "The Character loves to focus their attention on engorged teats. Lewd Rolls can immediately Target Nipples and force their Opponent to make a Nipple Sensitivity Roll with a +10 Modifier."
+  }
+ ],
+ "v53.determined": [
+  {
+   "b": "Physical",
+   "q": "The Main Body can survive a lethal blow and live on 1 HP. Only Once per Battle."
+  }
+ ],
+ "v53.pragmatist": [
+  {
+   "b": "Physical",
+   "q": "Items with 0 Weight will inflict +1 Extra Physical Damage."
+  }
+ ],
+ "v53.swiftWithdraw": [
+  {
+   "b": "Physical",
+   "q": "Unequipping Items or Toggling Integrated Items Off requires One Less AP."
+  }
+ ],
+ "v53.trulyHeavenly": [
+  {
+   "b": "Curses",
+   "q": "Your Chaste Blessings hum with a mysterious power. Every Blessing in your possession will add +2 to Any True Damage inflicted on an Opponent."
+  }
+ ],
+ "v53.lifeDrain": [
+  {
+   "b": "Magic",
+   "q": "By skillfully manipulating the Life Force of their opponent, a Character can replenish their HP with every Successful Physical Offensive Roll. The Amount gained is directly Equivalent to the Damage inflicted on the Opponent."
+  }
+ ],
+ "v53.manaDrip": [
+  {
+   "b": "Magic",
+   "q": "Every Successful Offensive Roll will reward the Character with +¼ (Rounded Down) of their MR."
+  }
+ ],
+ "v53.innocence": [
+  {
+   "b": "Magic",
+   "q": "A Blessed Spell that removes the taint of Corruption. Permanent -10 Corruption. Can only be used Once per Completed Battle."
+  }
+ ],
+ "v53.lustAura": [
+  {
+   "b": "Magic",
+   "q": "Their presence alone is enough to drive others mad with desire. All Near Characters will gain +40 PP at the Start of their Turn. Does not affect the Character themselves. Can be freely Activated and Deactivated for 0 AP."
+  }
+ ],
+ "v53.castFromLewd": [
+  {
+   "b": "Magic",
+   "q": "Instead of using Mana, the Character can substitute the Cost for Anything that requires Mana by spending PP."
+  }
+ ],
+ "v53.upClose": [
+  {
+   "b": "Physical",
+   "q": "Triple Physical Damage while Bound, Binding Opponents, or during Penetration."
+  }
+ ],
+ "v53.weaponMastery": [
+  {
+   "b": "Physical",
+   "q": "The Character intimately knows how to wield their weapon of choice. Every Successful Physical Attack will allow them to perform an Additional Physical Attack for Zero AP on their Next Turn."
+  }
+ ],
+ "v53.vacuumBlast": [
+  {
+   "b": "Physical",
+   "q": "Allows a Character to make Physical Attack Rolls against Far & Distant Opponents with a concentrated blast of wind. Shares the Same Penalties as a Spell when used on a Distant Opponent."
+  }
+ ],
+ "v53.quickStrike": [
+  {
+   "b": "Physical",
+   "q": "All Physical Attacks made with Quick Strike will have their Damage Halved (Rounded Down). Unless the Opponent is Immune, Any Status Effects and Effects from Toxicology they possess are Guaranteed to be inflicted but will always have a Strength of 50. Cannot inflict Any Status Effects that the Opponent is Immune to."
+  }
+ ],
+ "v53.charge": [
+  {
+   "b": "Physical",
+   "q": "Can freely Change Position while Threatened or Surrounded during the use of this Trait."
+  }
+ ],
+ "v53.hiddenStash": [
+  {
+   "b": "Physical",
+   "q": "All Unequipped Items with a Weight of 1 or Lighter are kept tucked away and Hidden, preventing Opponents from Targeting them."
+  }
+ ],
+ "v53.brace": [
+  {
+   "b": "Physical",
+   "q": "Allows Character to Endure Attacks during Penetration. Incompatible with Indomitable."
+  }
+ ],
+ "v53.observant": [
+  {
+   "b": "Physical",
+   "q": "Observant … - Baal: True Invisibility"
+  }
+ ],
+ "v53.stylish": [
+  {
+   "b": "Physical",
+   "q": "What a spectacular end! Extra EP is gained if the Opponent is Defeated while SP is Full. The Higher their Max SP is, the More EP is gained."
+  }
+ ],
+ "v53.profDom": [
+  {
+   "b": "Physical",
+   "q": "The Character is quite adept at filling holes. All Pacification Equipment initiated by Violate Rolls will advance Two Stages with a Successful Roll."
+  }
+ ],
+ "v53.shiftPhase": [
+  {
+   "b": "Magic",
+   "q": "Shift Phase … Can be used to Defend against Attacks during Penetration."
+  }
+ ],
+ "v53.invisTarget": [
+  {
+   "b": "Magic",
+   "q": "While Invisibility is Active, Characters cannot be Targeted by Any Neutral Action Spells or Physical Traits."
+  }
+ ],
+ "v53.helpMeNear": [
+  {
+   "b": "Magic",
+   "q": "Help Me … Opponent must be Near."
+  }
+ ],
+ "v53.castByMaterial": [
+  {
+   "b": "Magic",
+   "q": "All Spells that require to Roll against an Opponent will be done with a 100 Sided Dice. The ID Cost is directly Equivalent to the Amount of Mana that would have been spent."
+  }
+ ],
+ "s53.sizeMatters": [
+  {
+   "b": "Items",
+   "q": "Ignore Offensive Rolls Penalties for Targeting Body Parts when using Shrunken Item."
+  }
+ ],
+ "s53.animalEars": [
+  {
+   "b": "Body",
+   "q": "If used with Blind Savant, the Dice Size Penalty against Far and Distant Opponents is Removed due to their extremely heightened hearing. However, this will make them even more susceptible to loud noises, increasing the -10 Penalty to -100."
+  }
+ ],
+ "s53.blindingDraw": [
+  {
+   "b": "Physical",
+   "q": "Upon Equipping an Item or Toggling On an Integrated Item, it can be used Once immediately afterwards for 0 AP. Can only be triggered Once per Turn."
+  }
+ ],
+ "s53.radiance": [
+  {
+   "b": "Curses",
+   "q": "Bathe your Allies in your light. All Near Allies will receive the Effects of Any Blessings you possess as long as they are not marked with the Curse Counterpart of your Blessings."
+  }
+ ],
+ "s53.milkDrink": [
+  {
+   "b": "Curses",
+   "q": "The Amount of HP and Mana Gained is Determined by their MJ from Lactation Multiplied by the Amount of Sexual Damage they Received from their Nipple Sensitivity Roll."
+  }
+ ],
+ "s53.resize": [
+  {
+   "b": "Magic",
+   "q": "All Items will automatically become the appropriate size needed whenever the Character has had their form changed by Enbiggen or Miniaturize. CD will remain intact and Items can be used without any issues."
+  }
+ ],
+ "s53.levitation": [
+  {
+   "b": "Magic",
+   "q": "Can have its effects overridden by Flight. This will not Cancel the Spell."
+  }
  ]
 }

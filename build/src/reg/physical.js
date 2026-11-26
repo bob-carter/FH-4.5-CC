@@ -1777,6 +1777,7 @@ REG("Natural Lube", {
 });
 REG("Nipple Play", {
   order: 5,
+  rules: { nipplePlay: 1 }, // Lewd Rolls Target Nipples at any PP (encounter.js zoneBlock)
   orders: { send: 5.09 },
   send(st, o, P) {
     // Dedicated Warrior (~Perversion~): a +20 Modifier
@@ -2693,7 +2694,8 @@ REG("Stealth", {
         name: "Stealth",
         src: "Stealth",
         unique: 1,
-        flags: { stealth: 1, endOnAttack: 1, endOnHit: 1 },
+        // Can freely Change Position while Threatened or Surrounded; a Charge!'s move keeps it, its attack ends it (user ruling 2026-11-26)
+        flags: { stealth: 1, endOnAttack: 1, endOnHit: 1, freeMove: 1 },
         note: "Opponents use d10 for Offensive and Evasion against them; ends when hit or after an Offensive Roll"
       });
       return "Hidden";

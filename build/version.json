@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.135.0",
+  "version": "0.7.136.0",
   "changelog": [
+    {
+      "v": "0.7.136.0",
+      "date": "2026-11-26",
+      "notes": [
+        "Rulings (2026-11-26): Stealth: a Charge!'s move keeps Stealth, its attack ends it; Horny: Curved does not inflict Broken (both checked)",
+        "Claim check v53 (1-claim Physical, Magic, Soul and Curse Trait owners, first part): 47 claims tested, initially 44 pass / 3 fail (3 fixed); 5 text",
+        "Fixed: Stealth lets them Change Position freely while Threatened or Surrounded; Nipple Play's Lewd Rolls Target Nipples at any PP; Hidden Stash's light Unequipped Items can't be aimed at",
+        "Claim check v53 sample (seed 56571): 1 of 8 tested failed (Indomitable's Zero Damage negation: a gap); 2 lines marked text (a list heading; Skillful Fingers, skipped by ruling)"
+      ]
+    },
     {
       "v": "0.7.135.0",
       "date": "2026-11-26",

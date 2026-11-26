@@ -269,6 +269,14 @@ const ITEM_AIM_PEN = -20;
 const itemNoAim = (st, o) => {
   const n = itemRec(BYKEY[o.key]).noAim;
   if (sizeNoAim(st, o)) return true; // Size Matters: an unsuitable Shrunken item can't be targeted
+  // Hidden Stash: Unequipped Items of Weight 1 or Lighter (2 with Dedicated Warrior) are hidden from Opponents
+  if (
+    !o.eq &&
+    regRule(st, "hiddenStash") &&
+    BYKEY[o.key] &&
+    itemProps(BYKEY[o.key], o).w <= (regRule(st, "dwUpgrades") ? 2 : 1)
+  )
+    return true;
   return typeof n === "function" ? !!n(st, o) : !!n;
 };
 // an equipped Unique Item (given by an entry; the Gemstone): Item Proficiency moves the penalty by half Max SP (the holder's when
