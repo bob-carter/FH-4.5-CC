@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.130.0",
+  "version": "0.7.131.0",
   "changelog": [
+    {
+      "v": "0.7.131.0",
+      "date": "2026-11-26",
+      "notes": [
+        "Ruling of 2026-11-26: Extra Physical Damage stays multiplied with Base ((BPD + EPD) × multipliers); Extra doesn't count toward Weight Capacity (checked: v48.epdRule)",
+        "Claim check v48 (small owners: Clothing Powered, Shift Dress, Hardened Body, modification requirements, Dildo Gag, Leather Bullwhip, Breath Play, Full Nelson / Mating Press): 25 claims tested, initially 24 pass / 1 fail (a gap); 1 text",
+        "Corrected from v45: Artifact of Power can go on Clothing again (Clothing is Apparel in the Items book; the v45 fix that refused it was wrong; s45.artifact updated). Tsukumogami keeps refusing Clothing (its own text says Accessory)",
+        "Claim check v48 sample: 1 of 9 tested failed (Clit Play can't Target the Clit before 150 PP: a gap); Perverse Sacrifice's description line marked text",
+        "New Open question: when Breath Play's −5 per turn starts"
+      ]
+    },
     {
       "v": "0.7.130.0",
       "date": "2026-11-26",

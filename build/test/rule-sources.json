@@ -34536,5 +34536,116 @@
    "b": "Physical",
    "q": "The Character utilizes their massive size and strength to Bind Either All Arms or Legs of the Opponent in a Single Grapple if they get a Number within the Bottom Twenty Percent of their Evasion Dice against Any Grapple Targeting their Arm or Leg."
   }
+ ],
+ "v48.epdRule": [
+  {
+   "b": "Base",
+   "q": "Base is tied to the Character themself and is used to calculate their Weight Capacity. Once all Damage Modifiers for Base are done, Extra is added to it. Unlike Base, Extra does not contribute to Weight Capacity."
+  }
+ ],
+ "v48.clothPowered": [
+  {
+   "b": "Soul",
+   "q": "159 ~ 120 CD | 75"
+  },
+  {
+   "b": "Soul",
+   "q": "159 ~ 120 CD | 75 … 119 ~ 80 CD | 50"
+  },
+  {
+   "b": "Soul",
+   "q": "79 ~ 40 CD | 25"
+  },
+  {
+   "b": "Soul",
+   "q": "79 ~ 40 CD | 25 … 39 ~ 0 CD | 10"
+  }
+ ],
+ "v48.shiftDress": [{"b":"Items","q":"Shift Dress Total Max CD: 40/40 Protects: - Shoulders | CD: 2/2 - Chest | CD: 4/4 - Stomach | CD: 4/4"}],
+ "v48.hardened": [
+  {
+   "b": "Physical",
+   "q": "AP gained from the following does not contribute to the formula:"
+  },
+  {
+   "b": "Physical",
+   "q": "AP gained from the following does not contribute to the formula: … - Double Cast"
+  },
+  {
+   "b": "Physical",
+   "q": "AP gained from the following does not contribute to the formula: … - Weapon Mastery"
+  },
+  {
+   "b": "Physical",
+   "q": "- Ambush"
+  }
+ ],
+ "v48.modReq": [{"b":"Items","q":"Enhanced Armory Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item."},{"b":"Items","q":"Gemstone Accessory Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item."},{"b":"Items","q":"Miracle Infused Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item. Incompatible With Malice Infused and Profane."},{"b":"Items","q":"Size Matters Requires Any Item."}],
+ "v48.dildoGag": [
+  {
+   "b": "Items",
+   "q": "Passive | Initiated By Violate | Weight: Medium | Insertable: Oral | Max Penetration Stage: 5 | Roll Strength: 70 OD 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "Passive | Initiated By Violate | Weight: Medium | Insertable: Oral | Max Penetration Stage: 5 | Roll Strength: 70 OD 20/20 … Prevents Oral Penetration and using Consumables."
+  }
+ ],
+ "v48.bullwhip": [{"b":"Items","q":"Pulling will inflict Knock Down unless the Character is Immune. Cannot pull Lead Weight Characters. Narrative Something of Note"}],
+ "v48.breathPlay": [
+  {
+   "b": "Physical",
+   "q": "Using the right amount of force, a Character can squeeze their Opponent's Neck with a Grapple Roll and skillfully asphyxiate them to give them dangerous pleasure. Targeting an Opponent’s Neck has the Same -40 Offensive Roll Penalty as Targeting their Head. Evasion is reduced to the Equivalent of having One Leg Bound and the Opponent is forced to make a Non-Erotic Sensitivity Roll Every Turn this Trait is Active."
+  },
+  {
+   "b": "Physical",
+   "q": "When combined with Lift, the Opponent will have their Attack Disabled."
+  },
+  {
+   "b": "Physical",
+   "q": "Has a Chance to inflict Stunted."
+  }
+ ],
+ "v48.fullNelson": [
+  {
+   "b": "Physical",
+   "q": "If the right conditions are met, the Character can Trigger a Special Binding Technique. These Two Techniques will Reduce the AP of the Bond Opponent to Zero as long as they make at least One Successful Violate Roll per Turn. Which Technique is used depends on which Limbs are Bound. Regardless of Technique, Escaping will require Simultaneous Successful Escape Rolls from All Bond Limbs within the Same Turn."
+  },
+  {
+   "b": "Physical",
+   "q": "Full Nelson | Two Arms Bound & Ass Exposed. | Evasion Disabled / -10 Struggle Roll"
+  }
+ ],
+ "s48.hordeSilvery": [
+  {
+   "b": "Base",
+   "q": "- The Members of the Horde have Silvery as their Main Voice. The Horde is given +8 Curse and -8 MR regardless of how many Members are in the Horde."
+  }
+ ],
+ "s48.presets": [{"b":"Items","q":"Fire Proximity Suit Equipped To: Chest | Weight: Heavy"},{"b":"Items","q":"Hazmat Helmet Equipped To: Head | Weight: Feathery"}],
+ "s48.attractive": [
+  {
+   "b": "Body",
+   "q": "Allies treat the Character with far more care than they rightfully deserve. All Roll Bonuses, Mana, and HP Gained from Allies are Doubled. While it may be wonderful to be loved, their looks also make them a target of unwanted attention. All Lewd and Violate Rolls are Doubled against them."
+  }
+ ],
+ "s48.tarnished": [
+  {
+   "b": "Soul",
+   "q": "Every use of Malignus, Enthrallment, or Curse Trait will Cost +1 Additional AP and force them to make a Non-Erotic Sensitivity Roll."
+  }
+ ],
+ "s48.purify": [{"b":"Magic","q":"- All Elemental or Special Status Effects - Toxicology - Sabnock: Strange Illness"}],
+ "s48.molester": [
+  {
+   "b": "Physical",
+   "q": "The Enemy intimately knows where to touch to make their victim moan. Every Successful Lewd Roll will allow them to perform an Additional Lewd Roll for 0 AP on their Next Turn."
+  }
+ ],
+ "s48.miraculous": [
+  {
+   "b": "Curses",
+   "q": "Embed an Item within their Inventory with One Blessed Trait, transforming it into a Miracle Infused Item. The Character can only choose to embed Blessed Traits they already possess and the Item cannot be Profane or Malice Infused."
+  }
  ]
 }

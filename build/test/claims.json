@@ -20298,8 +20298,8 @@
    "where": "entry Perverse Sacrifice (its data / registry record)"
   },
   "Body|Perverse Sacrifice|Opponent seem too overwhelming? Need to occupy and distract an Opponent for your Allies? Does the si": {
-   "s": "built",
-   "where": "entry Perverse Sacrifice (its data / registry record)"
+   "s": "text",
+   "why": "Perverse Sacrifice: the ability's description (its rules are in its other lines)"
   },
   "Body|Perverse Sacrifice|This is, of course, to ensure the Opponents playing with them believe they have truly given themselv": {
    "s": "built",
@@ -43102,16 +43102,16 @@
    "where": "entry Full Nelson / Mating Press (its data / registry record)"
   },
   "Physical|Active|There are Additional Penalties unique to each Technique.": {
-   "s": "built",
-   "where": "entry Full Nelson / Mating Press (its data / registry record)"
+   "s": "text",
+   "why": "Full Nelson / Mating Press: an introduction to the table of penalties"
   },
   "Physical|Active|Full Nelson | Two Arms Bound & Ass Exposed. | Evasion Disabled / -10 Struggle Roll": {
    "s": "built",
    "where": "entry Full Nelson / Mating Press (its data / registry record)"
   },
   "Physical|Active|Mating Press | Two Legs Bound & Pussy Exposed. | -10 Against Impregnation / -20 Struggle Roll": {
-   "s": "built",
-   "where": "entry Full Nelson / Mating Press (its data / registry record)"
+   "s": "gap",
+   "why": "Mating Press: the −20 Struggle is built; the −10 against Impregnation is only noted (Impregnation is resolved by hand) (claim check v48)"
   },
   "Physical|Active|If they manage to Successfully Bind One Body Part, the Character can use their superior strength to ": {
    "s": "built",
@@ -43322,8 +43322,8 @@
    "where": "entry Nipple Play (its data / registry record)"
   },
   "Physical|Passive|The Character loves to focus their attention on sensitive buds. Lewd Rolls can immediately Target Cl": {
-   "s": "built",
-   "where": "entry Clit Play (its data / registry record)"
+   "s": "gap",
+   "why": "Clit Play: the +10 Clit Sensitivity Roll is built, but Lewd Rolls still can't Target the Clit before 150 PP (claim check v48 sample)"
   },
   "Physical|Active|The Character intimately knows how to move their body. Every Successful Violate Roll will allow them": {
    "s": "built",

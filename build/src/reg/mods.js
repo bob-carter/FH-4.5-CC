@@ -417,8 +417,7 @@ function paPanel(c, m) {
     <div class="shrink"><label>&nbsp;</label><label class="inline" title="Draw: Mana costs are paid from the armor's power first (the Power Source's halving needs it)"><input type="checkbox" data-a="gemDraw" data-ev="change" data-id="pa" ${ST.cur.draw === "pa" ? "checked" : ""} ${on && paPowMM(ST) > 0 ? "" : "disabled"}>Draw from the batteries</label></div></div>`;
 }
 MOD("Artifact of Power", {
-  // Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item (not clothing)
-  eligible: it => !it.cloth && !!(it.weapon || it.shield || it.apparel || it.utility || it.pac || it.something),
+  // Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item: Clothing is Apparel (Items: the Apparel section), so the default eligibility
   effects(x) {
     x.F.artifact = x.label;
   },
