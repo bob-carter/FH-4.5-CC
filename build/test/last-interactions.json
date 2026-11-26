@@ -1,1 +1,1 @@
-{"incoming rules":{"steps":5,"diff":["tentacle rolls state log","accept rules state log","defences state log","restraint state"],"errs":[]}}
+{"turn start":{"steps":5,"diff":["turns state log","all-mother state log","radiance moved away state log","battle end state"],"errs":[]},"turn start bands":{"steps":3,"diff":[],"errs":[]}}

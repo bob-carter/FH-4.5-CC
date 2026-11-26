@@ -1,0 +1,160 @@
+{
+ "v52.repairOnce": [
+  {
+   "b": "Physical",
+   "q": "Blacksmith … Can Only be used Once Per Item during a Successful Short Rest or Long Rest."
+  },
+  {
+   "b": "Physical",
+   "q": "Handyman … Can Only be used Once Per Item during a Successful Short Rest or Long Rest."
+  },
+  {
+   "b": "Physical",
+   "q": "Tinker … Can Only be used Once Per Item during a Successful Short Rest or Long Rest."
+  }
+ ],
+ "v52.presets": [
+  {
+   "b": "Items",
+   "q": "- Hips | CD: 6/6 - Genitalia | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "[ With Chest ] | Total Max CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "[ Both Upper And Lower Arm ] | Total Max CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "[ With Lower Arm ] | Total Max CD: 28/28"
+  },
+  {
+   "b": "Items",
+   "q": "Polo Shirt … [ With Lower Arm ] | Total Max CD: 60/60"
+  },
+  {
+   "b": "Items",
+   "q": "T-Shirt … [ With Lower Arm ] | Total Max CD: 60/60"
+  },
+  {
+   "b": "Items",
+   "q": "- Hips | CD: 1212"
+  },
+  {
+   "b": "Items",
+   "q": "Pinafore … Equipped To: Shoulders | Weight: Feathery"
+  },
+  {
+   "b": "Items",
+   "q": "Poncho … Equipped To: Shoulders | Weight: Feathery"
+  },
+  {
+   "b": "Items",
+   "q": "Fire Proximity Helmet … Equipped To: Head | Weight: Feathery"
+  },
+  {
+   "b": "Items",
+   "q": "Atmospheric Diver Suit … Equipped To: Chest | Weight: Leaden"
+  }
+ ],
+ "v52.itemMeta": [
+  {
+   "b": "Items",
+   "q": "C.A.P.T.U.R.E (Capsulize Atomic Portable Titanium Utilitarian Restrain Ellipsoid) Active | Weight: Light | Held | OD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Suction Cups Passive | Weight: Feathery | Wearable: Body Adornment | OD: 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "Extra Storage Passive | Over Adornment"
+  }
+ ],
+ "v52.reqs": [
+  {
+   "b": "Body",
+   "q": "Incompatible with Extreme Endurance: HP Bonus"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Blank Slate: Hair, Afro, Ponytail, and Twintail."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Slurp."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Gritted Defiance."
+  },
+  {
+   "b": "Body",
+   "q": "No Bindings Necessary … Requires Itty Bitty Tits, Super Itty Bitty Tits, or Ironing Board"
+  },
+  {
+   "b": "Body",
+   "q": "Empty Cup … Requires Itty Bitty Tits, Super Itty Bitty Tits, or Ironing Board"
+  },
+  {
+   "b": "Body",
+   "q": "Slick Walls … Requires Slippery Entrance, Dripping Wet Pussy, or Drooling Hole"
+  },
+  {
+   "b": "Body",
+   "q": "Possessive Hold … Requires Simply Tight, Extra Tight Pussy, or Vice Grip"
+  },
+  {
+   "b": "Body",
+   "q": "Kegel Expert … Requires Simply Tight, Extra Tight Pussy, or Vice Grip"
+  },
+  {
+   "b": "Body",
+   "q": "Extra Quiet … Requires Tiny Tushie, No Cake, or Firm Glutes"
+  },
+  {
+   "b": "Body",
+   "q": "Swift Form … Requires Tiny Tushie, No Cake, or Firm Glutes"
+  },
+  {
+   "b": "Body",
+   "q": "Cost: 200 PP | Requires Sizeable Package, Massive Gonads, or Colossal Stones"
+  },
+  {
+   "b": "Items",
+   "q": "Reload … Requires Ranged Weapon."
+  },
+  {
+   "b": "Items",
+   "q": "Magick Foci … Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item."
+  }
+ ],
+ "v52.bpdFormulas": [
+  {
+   "b": "Body",
+   "q": "Base Physical Damage ÷ 4 = Escape And Grapple Bonus (Rounded Down)"
+  },
+  {
+   "b": "Body",
+   "q": "Harder! Harder! Harder! The Bigger their Base Physical Damage is, the Bigger the Bonus they receive for their Pussy Violate Rolls."
+  },
+  {
+   "b": "Body",
+   "q": "Mindless Fulfillment: Piledrive … Base Physical Damage ÷ 4 = Violate Roll Bonus (Rounded Down)"
+  }
+ ],
+ "v52.superMiniGra": [
+  {
+   "b": "Body",
+   "q": "Grapple Disabled."
+  }
+ ],
+ "v52.portal": [
+  {
+   "b": "Magic",
+   "q": "The Redirected Action can be avoided with a Reactionary Roll against their Original Roll or defended against. … Allows Character to Defend against Attacks during Penetration."
+  }
+ ]
+}

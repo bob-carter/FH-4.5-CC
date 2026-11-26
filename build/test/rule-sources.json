@@ -35805,5 +35805,971 @@
    "b": "Curses",
    "q": "Halve (Rounded Down) the Amount of Turns until Receptacle Actives."
   }
+ ],
+ "v52.vepar": [
+  {
+   "b": "Items",
+   "q": "The Summoner can point at an Opponent for 2 AP, marking their Soul to ensure their downfall within 3 Turns. Once 3 Turns have passed, all those the Summoner pointed at will either Fall Unconscious or Die, resulting in a Defeat."
+  },
+  {
+   "b": "Items",
+   "q": "Bell Toll will persist even after Vepar is no longer present. Defeating the Summoner, Destroying the Seal, or getting a hold of the Seal will Cancel Bell Toll."
+  }
+ ],
+ "v52.tiedup": [
+  {
+   "b": "Items",
+   "q": "A strange gun-like device capable of producing a Single Particle Beam that can Bind One Limb of Any Character regardless of their Position. While Binding them, the Character can still perform Evasion Rolls. The Beam has a Grapple Roll and Bound Strength of 70."
+  }
+ ],
+ "v52.bullwhipLewd": [
+  {
+   "b": "Items",
+   "q": "-50 Lewd when used, but if it connects, the Opponent will be forced to make Three Sensitivity Rolls and suffer a -10 Penalty to All Offensive and Reactionary Rolls for 1 Turn. Can be Stacked."
+  }
+ ],
+ "v52.superMiniGra": [
+  {
+   "b": "Body",
+   "q": "Grapple Disabled."
+  }
+ ],
+ "v52.possessive": [
+  {
+   "b": "Body",
+   "q": "There are many forces within this world conspiring to take what is rightfully yours. Use your presence to protect your Allies from malicious actors who dare invade the minds and souls of those who belong to you. Anytime a Near Ally has to make a Resistance Roll against a Curse Roll or the Effects of a Curse, the Character can instead use their own Resistance Roll to protect them. This also includes protection from Certain Pacification Equipment such as:"
+  },
+  {
+   "b": "Body",
+   "q": "Failing will still allow their Ally to make a Resistance Roll of their own, but will weaken their own mind, giving them -5 Resistance. This Penalty is Cumulative and lasts until the End of Battle."
+  }
+ ],
+ "v52.veilDrain": [
+  {
+   "b": "Body",
+   "q": "They see what lies Beyond the sight of mortals. The twisting, tangled energies that writhe like a living being in pain as it bleeds out of every wretched soul on this plane, its image beautifully haunting. Through The Veil forces their Eyes to bear witness to the true essence of Mana within everything, slowly draining them of both their Lifeforce and Sanity while Active."
+  }
+ ],
+ "v52.wingsBreak": [
+  {
+   "b": "Body",
+   "q": "If their Wings are Broken or Disabled while they are Airborne, the Character will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically inflict Knock Down if they lack the other means to remain Airborne or safely become Grounded."
+  }
+ ],
+ "v52.wingsBound": [
+  {
+   "b": "Body",
+   "q": "If their Wings are Broken or Disabled while they are Airborne, the Character will fall and sustain Physical Direct Damage to All Body Parts Equivalent to 20% of their Max Total HP (Rounded Up) and Automatically inflict Knock Down if they lack the other means to remain Airborne or safely become Grounded."
+  }
+ ],
+ "v52.beastTongue": [
+  {
+   "b": "Body",
+   "q": "Beware; the Additional Action is temporarily lost during Any Oral Stage of Penetration. Additionally, they will be naturally inclined to coil their Tongue around any invading Cock or Tentacle and suck on them. All Oral Struggle Rolls will be given a -20 Penalty and the threshold for Ejaculation will be lowered by 20%."
+  }
+ ],
+ "v52.knot": [
+  {
+   "b": "Body",
+   "q": "Violate Rolls cannot be interrupted once Stage 4 Penetration has been reached due to their Knot preventing their Cock from being removed by either the Opponent or Character themself. Release is not possible. They must either be Defeated or Ejaculate before their Cock is able to be removed. If they Ejaculate and remain inside, the Effects of Tying The Knot will be renewed on their Next Turn."
+  }
+ ],
+ "v52.avatarItems": [
+  {
+   "b": "Body",
+   "q": "- Consumables … - Pacification Equipment: Ointment"
+  },
+  {
+   "b": "Body",
+   "q": "- Pacification Equipment: Ointment"
+  }
+ ],
+ "v52.silverHeart": [
+  {
+   "b": "Soul",
+   "q": "Number Of Actions Imbued x 2 = True Damage & Roll Penalty Per Turn On Self"
+  },
+  {
+   "b": "Soul",
+   "q": "Max Blessing Strength ÷ 5 = True Damage & Roll Penalty Per Turn On Self (Rounded Down)"
+  }
+ ],
+ "v52.tarnished": [
+  {
+   "b": "Soul",
+   "q": "Although their Body is Blessed, their Soul is quite tainted. The Character is capable of utilizing Malignus, Enthrallment, and Curse Traits, but at a Heavy Cost."
+  },
+  {
+   "b": "Soul",
+   "q": "Malignus and Yin Yang Mastery is automatically given upon taking Tarnished Heart."
+  }
+ ],
+ "v52.idolLove": [
+  {
+   "b": "Soul",
+   "q": "Covered | -2"
+  },
+  {
+   "b": "Soul",
+   "q": "Exposed | +4"
+  }
+ ],
+ "v52.hardWorkerEnemy": [
+  {
+   "b": "Soul",
+   "q": "The Amount of Traits they can possess for their Category is Halved (Rounded Down). Reward Double EP when Defeated or Killed."
+  },
+  {
+   "b": "Soul",
+   "q": "However, being born with such lacking potential has led to a life where they continuously push to surpass the limitations placed on them. Because of this, All Offensive, Evasion, Barrier (Mana & Chastity), Shield, and Resistance Rolls are Doubled."
+  }
+ ],
+ "v52.malignusRepeat": [
+  {
+   "b": "Magic",
+   "q": "Curse Rolls will Inflict a Curse or cause a Forced Activation Effect for a Curse the Opponent had been afflicted with on their Current Turn. Only One Curse can be afflicted per Character. This includes Curses placed without Malignus. The Curse is chosen at random. For Activating already afflicted Curses, the Opponent will Roll a Dice Equivalent to the Number of Active Curses on their Character Sheet."
+  },
+  {
+   "b": "Magic",
+   "q": "This is repeatable and includes Curses that are limited to one Activation per Opponent."
+  }
+ ],
+ "v52.polarity": [
+  {
+   "b": "Magic",
+   "q": "- Anybody given the Same Charge within the Same Group will make them Repel each other and be placed Far from Everyone. This will also Dispel their Charge."
+  },
+  {
+   "b": "Magic",
+   "q": "All Successful Attacks dispel Charges. A Charge can also be dispelled by applying the Same Charge to the Target."
+  }
+ ],
+ "v52.polarityAttack": [
+  {
+   "b": "Magic",
+   "q": "All Successful Attacks dispel Charges. A Charge can also be dispelled by applying the Same Charge to the Target."
+  }
+ ],
+ "v52.unseenDanger": [
+  {
+   "b": "Magic",
+   "q": "Allows a Character to make Combat Spells undetectable from the naked eye. Targeted Opponents will be forced to Roll with a 10 Sided Dice for Evasion, Shield, and Barrier."
+  },
+  {
+   "b": "Magic",
+   "q": "Allows All Offensive Rolls to be used without prematurely ending the effects of Invisibility or Stealth."
+  }
+ ],
+ "v52.wingsPen": [
+  {
+   "b": "Body",
+   "q": "All Attacks that Target their Wings will suffer a -10 Attack Penalty. However, Wings are frail and can be easily Broken with a Single Hit from anything that can inflict Damage. Once that happens, the Character will lose all its benefits and gain a Permanent -20 Evasion Penalty for the duration of the Battle. Both Grapple Rolls and Restraint Pacification Equipment can be used directly on their Wings to Disable them."
+  }
+ ],
+ "v52.castFromBodyDice": [
+  {
+   "b": "Magic",
+   "q": "All Spells that require to Roll against an Opponent will be done with a 100 Sided Dice. The HP Cost is directly Equivalent to the Amount of Mana that would have been spent."
+  }
+ ],
+ "v52.parryFar": [
+  {
+   "b": "Physical",
+   "q": "If they choose to use Parry while Stealth or Invisibility is Active, it will end their Effect unless paired with Leave No Witnesses or Unseen Danger. Physical Attacks can be used to Parry Offensive Rolls from Far or Distant Opponents, but they cannot Target them unless the Character possesses a Ranged Weapon, Sharpshooter, or Deflect."
+  }
+ ],
+ "v52.interruptFail": [
+  {
+   "b": "Base",
+   "q": "If the Character Fails the Roll, they can still Endure or Defend against the Action."
+  }
+ ],
+ "v52.armoryWeapon": [
+  {
+   "b": "Magic",
+   "q": "Materialized Weapons cannot be given a Physical Status Effect."
+  }
+ ],
+ "v52.portal": [
+  {
+   "b": "Magic",
+   "q": "The Redirected Action can be avoided with a Reactionary Roll against their Original Roll or defended against. … Allows Character to Defend against Attacks during Penetration."
+  }
+ ],
+ "v52.heated": [
+  {
+   "b": "Magic",
+   "q": "Make them really feel it. Increase the Sensitivity of Any Body Part. How much it is increased is Determined by the Spell Tier."
+  },
+  {
+   "b": "Magic",
+   "q": "Multiple Body Parts can be Targeted, but Heated cannot be Stacked. The Effects are Automatically Removed from the affected Body Part upon making a Sensitivity Roll for said Body Part. All Effects of Heated are Removed at the End of Battle."
+  }
+ ],
+ "v52.castFromBody": [
+  {
+   "b": "Magic",
+   "q": "Instead of using Mana, the Character can substitute the Cost for Anything that requires Mana with HP."
+  }
+ ],
+ "v52.aggrCare": [
+  {
+   "b": "Magic",
+   "q": "Only the Body Part Targeted will have its HP Recovered. Be careful; Rolling within the Bottom Twenty Percent of their Dice will instead inflict Damage on their Ally like normal."
+  },
+  {
+   "b": "Magic",
+   "q": "Bottom Twenty Percent of Dice | 0"
+  }
+ ],
+ "v52.livingItem": [
+  {
+   "b": "Magic",
+   "q": "The Character can gift Any Weapon, Shield, Accessory, Utility, Pacification Equipment, or Something with a Soul Characteristic by merging it with a Soul Fragment. This will transform the Item into a Tsukumogami. This is Permanent and will use up the Soul Fragment."
+  }
+ ],
+ "v52.possession": [
+  {
+   "b": "Magic",
+   "q": "The disembodied Soul of the Character can enter the body of an Opponent with a Violate Roll and wretch control from them. While occupying their body, the Character is free to puppet them, forcing them to make Actions without their consent."
+  }
+ ],
+ "v52.perfectFitNo": [
+  {
+   "b": "Magic",
+   "q": "Does not affect Consumables and Tool Conversion: Sentient Sex Doll."
+  }
+ ],
+ "v52.disenchantShift": [
+  {
+   "b": "Magic",
+   "q": "- Item Shift"
+  }
+ ],
+ "v52.gemEncrust": [
+  {
+   "b": "Magic",
+   "q": "Creating a Gemstone Accessory will require the Character to temporarily sacrifice their Max MM. The More they sacrifice, the Greater both the Max MM and Weight of the Gemstone will become."
+  },
+  {
+   "b": "Magic",
+   "q": "Insteading of creating a new Gemstone, the Character can Remove an existing Gemstone from One Item and Embed it into Another."
+  }
+ ],
+ "v52.suckle": [
+  {
+   "b": "Magic",
+   "q": "This draws and collects Milk from Any Lactating Target to be used for future Spells. The Breast of the Target must be Exposed in order to properly draw Milk from them."
+  },
+  {
+   "b": "Magic",
+   "q": "MJ collected is kept until used for a Lactokinesis Spell, the Battle ends, or their ability to Cast Spells is Disabled."
+  }
+ ],
+ "v52.knotInterrupt": [
+  {
+   "b": "Body",
+   "q": "Violate Rolls cannot be interrupted once Stage 4 Penetration has been reached due to their Knot preventing their Cock from being removed by either the Opponent or Character themself. Release is not possible. They must either be Defeated or Ejaculate before their Cock is able to be removed. If they Ejaculate and remain inside, the Effects of Tying The Knot will be renewed on their Next Turn."
+  }
+ ],
+ "v52.veilKill": [
+  {
+   "b": "Body",
+   "q": "This abnormal ability gives them the privilege to see the weavings in reality that anchor a Spell into the physical realm, giving them the knowledge necessary to ‘Kill’ it. While Through The Veil is Active, they can Target Spells with Any Physical or Combat Spell of their own to Automatically Destroy and Remove them. The Attack does not need to be Rolled."
+  }
+ ],
+ "v52.lassoEva": [
+  {
+   "b": "Items",
+   "q": "A strange gun-like device capable of producing a Single Particle Beam that can Bind One Limb of Any Character regardless of their Position. While Binding them, the Character can still perform Evasion Rolls. The Beam has a Grapple Roll and Bound Strength of 70."
+  }
+ ],
+ "v52.apbArmor": [
+  {
+   "b": "Physical",
+   "q": "- Armor Piece"
+  },
+  {
+   "b": "Physical",
+   "q": "- Cybernetics"
+  }
+ ],
+ "v52.prepared": [
+  {
+   "b": "Physical",
+   "q": "One Extra AP on their Next Turn if Any Opponents change their Position to Near them."
+  },
+  {
+   "b": "Physical",
+   "q": "Will only Activate Once per Opponent per Turn."
+  }
+ ],
+ "v52.counterNear": [
+  {
+   "b": "Physical",
+   "q": "Opponent must be Near."
+  }
+ ],
+ "v52.counterStealth": [
+  {
+   "b": "Physical",
+   "q": "If they choose to use Counter Dodge while Stealth or Invisibility is Active, it will end their Effect unless paired with Leave No Witnesses or Unseen Danger."
+  },
+  {
+   "b": "Physical",
+   "q": "If they choose to use Parry while Stealth or Invisibility is Active, it will end their Effect unless paired with Leave No Witnesses or Unseen Danger. Physical Attacks can be used to Parry Offensive Rolls from Far or Distant Opponents, but they cannot Target them unless the Character possesses a Ranged Weapon, Sharpshooter, or Deflect."
+  }
+ ],
+ "v52.parry": [
+  {
+   "b": "Physical",
+   "q": "Instead of making an Evasion Roll, the Character can make an attempt to interrupt an Opponent’s Offensive Roll with an Attack or Grapple Roll. Actions made with Parry can be avoided or defended against by the Opponent. An Action made with Parry does not subtract from their Overall Amount of AP. Beware; Mana Barrier or Shields cannot be used afterwards if they Fail their Roll."
+  }
+ ],
+ "v52.follow": [
+  {
+   "b": "Physical",
+   "q": "Allows a Character to automatically change their Position to match Any Character Near them who moves to a Different Position."
+  }
+ ],
+ "v52.toss": [
+  {
+   "b": "Physical",
+   "q": "Allows a Character to move Any Character Near them by throwing them to a Different Position."
+  },
+  {
+   "b": "Physical",
+   "q": "Allows a Character to move Any Character Near them by throwing them to a Different Position. … Cannot be used on any Character being Bound / Penetrated or Binding / Penetrating Another Character."
+  }
+ ],
+ "v52.drag": [
+  {
+   "b": "Physical",
+   "q": "Allows a Character to violently change the Position of Any Opponent they have Bound or is Binding them by forcibly taking them with them and scraping their bodies against the ground whenever they Change Position. Their New Position will be the same as Character Dragging them about. This can be done as long as the Character hasn’t had their Evasion Disabled and the BPD of the Opponent is Equal or Lower then theirs."
+  },
+  {
+   "b": "Physical",
+   "q": "Opponents will take 10 Physical Direct Damage to their Main Body each time they change Positions while Grounded."
+  }
+ ],
+ "v52.stealthTarget": [
+  {
+   "b": "Physical",
+   "q": "While Stealth is Active, Characters cannot be Targeted by Any Neutral Action Spells or Physical Traits."
+  }
+ ],
+ "v52.concealed": [
+  {
+   "b": "Physical",
+   "q": "Where were you hiding that!? Any Weapon or Pacification Equipment affected by Hidden Compartment or Hidden Stash that has not been Equipped during Battle will Double the Roll used with it when Equipped. Must be used on the Same Turn it was Equipped."
+  },
+  {
+   "b": "Physical",
+   "q": "Will only Activate Once per Weapon per Opponent."
+  }
+ ],
+ "v52.tightHold": [
+  {
+   "b": "Physical",
+   "q": "The Opponent must make One Additional Successful Escape Roll to free a Body Part."
+  }
+ ],
+ "v52.moan": [
+  {
+   "b": "Physical",
+   "q": "The Character can avoid making a Sensitivity Roll with a Successful Struggle Roll. In order for it to Succeed, it must be Equal to or Higher than the Roll that forced them to make the Sensitivity Roll. Failure will result in them making Two Sensitivity Rolls."
+  },
+  {
+   "b": "Physical",
+   "q": "After Succeeding the initial Struggle Roll, All following Rolls will add a -10 Penalty until they Fail or the Battle ends. This Penalty is Cumulative."
+  }
+ ],
+ "v52.dressFix": [
+  {
+   "b": "Physical",
+   "q": "A Compromised Portion can be fixed by the Opponent for 1 AP. Cannot Bypass Armor Pieces."
+  }
+ ],
+ "v52.repairOnce": [
+  {
+   "b": "Physical",
+   "q": "Blacksmith … Can Only be used Once Per Item during a Successful Short Rest or Long Rest."
+  },
+  {
+   "b": "Physical",
+   "q": "Handyman … Can Only be used Once Per Item during a Successful Short Rest or Long Rest."
+  },
+  {
+   "b": "Physical",
+   "q": "Tinker … Can Only be used Once Per Item during a Successful Short Rest or Long Rest."
+  }
+ ],
+ "v52.brilliant": [
+  {
+   "b": "Curses",
+   "q": "Share your warmth. All Near Allies with Blessings that have had their Blessing Strength Temporarily Reduced will be Restored at a rate of +4 per Turn."
+  }
+ ],
+ "v52.triggeredForced": [
+  {
+   "b": "Curses",
+   "q": "Temporary +2 Sensitivity and -2 Escape Penalty. The Penalty is Removed at the End of Battle."
+  }
+ ],
+ "v52.pestilence": [
+  {
+   "b": "Curses",
+   "q": "A concentrated fog of Miasma continuously emanates from their body. All Near Characters afflicted with a Curse will be forced to make One Resistance Roll at the Beginning of Every Turn. If the Character has Multiple Curses, only Curses with a Strength Higher than their Resistance Roll will have its Forced Activation Effect Triggered."
+  }
+ ],
+ "v52.rows": [
+  {
+   "b": "Body",
+   "q": "Porcelain Doll | As breathtaking as stained glass and just as frail. | +3 Magic Trait. +15 Resistance. -15 Escape / Struggle / Grapple."
+  },
+  {
+   "b": "Body",
+   "q": "Delicate | Handle with care. | +2 Magic Trait. +10 Resistance. -10 Escape / Struggle / Grapple."
+  },
+  {
+   "b": "Body",
+   "q": "Standard | Tall enough to not be barred from roller coasters. | N/A"
+  },
+  {
+   "b": "Body",
+   "q": "Balanced | Nothing wrong with vanilla. | N/A"
+  },
+  {
+   "b": "Body",
+   "q": "Bald | 0 Mana"
+  },
+  {
+   "b": "Body",
+   "q": "Close Cut | 125 Mana"
+  },
+  {
+   "b": "Body",
+   "q": "Shoulder Length | 250 Mana"
+  },
+  {
+   "b": "Body",
+   "q": "Hip Length | 500 Mana"
+  },
+  {
+   "b": "Body",
+   "q": "Blue | Confidence | +2 Grapple / -2 Escape"
+  },
+  {
+   "b": "Body",
+   "q": "Hazel | Mysticism | +2 Resistance / -2 Curse"
+  },
+  {
+   "b": "Body",
+   "q": "Green | Growth | +2 Escape / -2 Grapple"
+  },
+  {
+   "b": "Body",
+   "q": "Gray | Self-Discipline | +2 Struggle / -2 Violate"
+  },
+  {
+   "b": "Body",
+   "q": "Amber | Intuition | +2 Evasion / -2 Attack"
+  },
+  {
+   "b": "Body",
+   "q": "Violet | Spiritual | +2 Curse / -2 Resistance"
+  },
+  {
+   "b": "Body",
+   "q": "Black | Authoritative | +2 Violate / -2 Struggle"
+  },
+  {
+   "b": "Body",
+   "q": "Red | Passion | +2 Attack / -2 Evasion"
+  },
+  {
+   "b": "Body",
+   "q": "Yellow | Happiness | -2 Sensitivity / -2 Lewd"
+  },
+  {
+   "b": "Body",
+   "q": "Pancake | Squished. | Targetable at 250 PP. -4 Nipple Sensitivity Roll. -10 Mana Recovery."
+  },
+  {
+   "b": "Body",
+   "q": "Teensy Nub | Small and cute. | Targetable at 200 PP. -2 Nipple Sensitivity Roll. -5 Mana Recovery."
+  },
+  {
+   "b": "Body",
+   "q": "Suckable Gumballs | Something about them makes them perfect for sucking. | +5 Mana Recovery. +2 Nipple Sensitivity Roll. Targetable at 100 PP."
+  },
+  {
+   "b": "Body",
+   "q": "Protruding Gumballs | Noticeable even through clothes. | +10 Mana Recovery. +4 Nipple Sensitivity Roll. Targetable at 50 PP."
+  },
+  {
+   "b": "Body",
+   "q": "Massive Gumballs | Makes wearing anything a pain. | +15 Mana Recovery. +6 Nipple Sensitivity Roll. Targetable at 0 PP."
+  },
+  {
+   "b": "Body",
+   "q": "Extra Tight Pussy | Warm and snug. | +4 Pussy Struggle Roll. +4 Pussy Sensitivity Roll. Lowers the threshold for Ejaculation Rolls by 20%."
+  },
+  {
+   "b": "Body",
+   "q": "Vice Grip | Too snug. | +8 Pussy Struggle Roll. +6 Pussy Sensitivity Roll. Lowers the threshold for Ejaculation Rolls by 40%."
+  },
+  {
+   "b": "Body",
+   "q": "Hidden Button | So tiny that it takes a good amount of dedication and experience for anyone to find it. | Targetable at 250 PP. -6 Clit Sensitivity Roll. -10 Mana Recovery."
+  },
+  {
+   "b": "Body",
+   "q": "Delicate Button | Needs encouragement. | Targetable at 200 PP. -4 Clit Sensitivity Roll. -5 Mana Recovery."
+  },
+  {
+   "b": "Body",
+   "q": "Cute Button | It will show itself after a bit of playing around with her Pussy. | Targetable at 150 PP. -2 Clit Sensitivity Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Swollen | Always erect and ready to be touched. | +10 Mana Recovery. +4 Clit Sensitivity Roll. Targetable at 50 PP."
+  },
+  {
+   "b": "Body",
+   "q": "Baby Factory | How many again?! | +20 Mana Recovery. -15 Curse & Impregnation Resistance."
+  },
+  {
+   "b": "Body",
+   "q": "Nursery | Not even the pill can save you. | +15 Mana Recovery. -10 Curse & Impregnation Resistance."
+  },
+  {
+   "b": "Body",
+   "q": "Unfruitful | Just keep trying. It’ll happen. | -10 Mana Recovery. +5 Curse & Impregnation Resistance."
+  },
+  {
+   "b": "Body",
+   "q": "Nearly Barren | Conceiving is a chore. | -15 Mana Recovery. +10 Curse & Impregnation Resistance."
+  },
+  {
+   "b": "Body",
+   "q": "Desert | Can enjoy bareback without worry. | -20 Mana Recovery. +15 Curse & Impregnation Resistance."
+  },
+  {
+   "b": "Body",
+   "q": "Packing Heat | Surprise poke. | +10 Mana Recovery. -4 Cock Violate Roll. +4 To Opponent Sensitivity Roll For Successful Violate With Cock. Stage 2 & Higher Only."
+  },
+  {
+   "b": "Body",
+   "q": "Stallion | Horses wish they were as big as you. | +20 Mana Recovery. -8 Cock Violate Roll. +8 To Opponent Sensitivity Roll For Successful Violate With Cock. Stage 2 & Higher Only."
+  },
+  {
+   "b": "Body",
+   "q": "Behemoth | How many times have you heard ‘It won’t fit’? | +30 Mana Recovery. -16 Cock Violate Roll. +12 To Opponent Sensitivity Roll For Successful Violate With Cock. Stage 2 & Higher Only."
+  },
+  {
+   "b": "Body",
+   "q": "Pebbles | Testacles retract when cold. | +12 Curse Resistance -20 Lewd or Violate Impregnation Roll -500 Max Mana Meter."
+  },
+  {
+   "b": "Body",
+   "q": "Peanuts | Smaller than average. | +4 Curse Resistance -10 Lewd or Violate Impregnation Roll"
+  },
+  {
+   "b": "Body",
+   "q": "Sizeable Package | Dangly. | +250 Max Mana Meter. Double Mana Loss & Damage Upon Forced Ejaculation."
+  },
+  {
+   "b": "Body",
+   "q": "Massive Gonads | Packed full. | +500 Max Mana Meter. Triple Mana Loss & Damage Upon Forced Ejaculation. -4 Evasion"
+  },
+  {
+   "b": "Body",
+   "q": "Colossal Stones | They practically drag against the ground. | +1000 Max Mana Meter. Quadruple Mana Loss & Damage Upon Forced Ejaculation. -8 Evasion"
+  },
+  {
+   "b": "Body",
+   "q": "Lean | N/A"
+  },
+  {
+   "b": "Body",
+   "q": "Barded | +10 Tentacle Attack Roll. -10 Tentacle Lewd & Violate Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Twitchy | +10 Tentacle Evasion Roll. -10 Tentacle Grapple & Curse Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Malicious | +10 Tentacle Curse Roll. -10 Tentacle Grapple & Evasion Roll."
+  }
+ ],
+ "v52.targetable": [
+  {
+   "b": "Body",
+   "q": "Pancake | Squished. | Targetable at 250 PP. -4 Nipple Sensitivity Roll. -10 Mana Recovery."
+  },
+  {
+   "b": "Body",
+   "q": "Teensy Nub | Small and cute. | Targetable at 200 PP. -2 Nipple Sensitivity Roll. -5 Mana Recovery."
+  },
+  {
+   "b": "Body",
+   "q": "Suckable Gumballs | Something about them makes them perfect for sucking. | +5 Mana Recovery. +2 Nipple Sensitivity Roll. Targetable at 100 PP."
+  },
+  {
+   "b": "Body",
+   "q": "Protruding Gumballs | Noticeable even through clothes. | +10 Mana Recovery. +4 Nipple Sensitivity Roll. Targetable at 50 PP."
+  },
+  {
+   "b": "Body",
+   "q": "Massive Gumballs | Makes wearing anything a pain. | +15 Mana Recovery. +6 Nipple Sensitivity Roll. Targetable at 0 PP."
+  },
+  {
+   "b": "Body",
+   "q": "Hidden Button | So tiny that it takes a good amount of dedication and experience for anyone to find it. | Targetable at 250 PP. -6 Clit Sensitivity Roll. -10 Mana Recovery."
+  },
+  {
+   "b": "Body",
+   "q": "Delicate Button | Needs encouragement. | Targetable at 200 PP. -4 Clit Sensitivity Roll. -5 Mana Recovery."
+  },
+  {
+   "b": "Body",
+   "q": "Cute Button | It will show itself after a bit of playing around with her Pussy. | Targetable at 150 PP. -2 Clit Sensitivity Roll."
+  },
+  {
+   "b": "Body",
+   "q": "Swollen | Always erect and ready to be touched. | +10 Mana Recovery. +4 Clit Sensitivity Roll. Targetable at 50 PP."
+  }
+ ],
+ "v52.tightEjac": [
+  {
+   "b": "Body",
+   "q": "Extra Tight Pussy | Warm and snug. | +4 Pussy Struggle Roll. +4 Pussy Sensitivity Roll. Lowers the threshold for Ejaculation Rolls by 20%."
+  },
+  {
+   "b": "Body",
+   "q": "Vice Grip | Too snug. | +8 Pussy Struggle Roll. +6 Pussy Sensitivity Roll. Lowers the threshold for Ejaculation Rolls by 40%."
+  }
+ ],
+ "v52.cockSens": [
+  {
+   "b": "Body",
+   "q": "Packing Heat | Surprise poke. | +10 Mana Recovery. -4 Cock Violate Roll. +4 To Opponent Sensitivity Roll For Successful Violate With Cock. Stage 2 & Higher Only."
+  },
+  {
+   "b": "Body",
+   "q": "Stallion | Horses wish they were as big as you. | +20 Mana Recovery. -8 Cock Violate Roll. +8 To Opponent Sensitivity Roll For Successful Violate With Cock. Stage 2 & Higher Only."
+  },
+  {
+   "b": "Body",
+   "q": "Behemoth | How many times have you heard ‘It won’t fit’? | +30 Mana Recovery. -16 Cock Violate Roll. +12 To Opponent Sensitivity Roll For Successful Violate With Cock. Stage 2 & Higher Only."
+  }
+ ],
+ "v52.balls": [
+  {
+   "b": "Body",
+   "q": "Sizeable Package | Dangly. | +250 Max Mana Meter. Double Mana Loss & Damage Upon Forced Ejaculation."
+  },
+  {
+   "b": "Body",
+   "q": "Massive Gonads | Packed full. | +500 Max Mana Meter. Triple Mana Loss & Damage Upon Forced Ejaculation. -4 Evasion"
+  },
+  {
+   "b": "Body",
+   "q": "Colossal Stones | They practically drag against the ground. | +1000 Max Mana Meter. Quadruple Mana Loss & Damage Upon Forced Ejaculation. -8 Evasion"
+  }
+ ],
+ "v52.presets": [
+  {
+   "b": "Items",
+   "q": "- Hips | CD: 6/6 - Genitalia | CD: 8/8"
+  },
+  {
+   "b": "Items",
+   "q": "[ With Chest ] | Total Max CD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "[ Both Upper And Lower Arm ] | Total Max CD: 20/20"
+  },
+  {
+   "b": "Items",
+   "q": "[ With Lower Arm ] | Total Max CD: 28/28"
+  },
+  {
+   "b": "Items",
+   "q": "Polo Shirt … [ With Lower Arm ] | Total Max CD: 60/60"
+  },
+  {
+   "b": "Items",
+   "q": "T-Shirt … [ With Lower Arm ] | Total Max CD: 60/60"
+  },
+  {
+   "b": "Items",
+   "q": "- Hips | CD: 1212"
+  },
+  {
+   "b": "Items",
+   "q": "Pinafore … Equipped To: Shoulders | Weight: Feathery"
+  },
+  {
+   "b": "Items",
+   "q": "Poncho … Equipped To: Shoulders | Weight: Feathery"
+  },
+  {
+   "b": "Items",
+   "q": "Fire Proximity Helmet … Equipped To: Head | Weight: Feathery"
+  },
+  {
+   "b": "Items",
+   "q": "Atmospheric Diver Suit … Equipped To: Chest | Weight: Leaden"
+  }
+ ],
+ "v52.itemMeta": [
+  {
+   "b": "Items",
+   "q": "C.A.P.T.U.R.E (Capsulize Atomic Portable Titanium Utilitarian Restrain Ellipsoid) Active | Weight: Light | Held | OD: 10/10"
+  },
+  {
+   "b": "Items",
+   "q": "Suction Cups Passive | Weight: Feathery | Wearable: Body Adornment | OD: 1/1"
+  },
+  {
+   "b": "Items",
+   "q": "Extra Storage Passive | Over Adornment"
+  }
+ ],
+ "v52.medWeight": [
+  {
+   "b": "Items",
+   "q": "Number of Medical Supplies ÷ 10 = Total Weight (Rounded Down)"
+  }
+ ],
+ "v52.bulletVibe": [
+  {
+   "b": "Items",
+   "q": "A thin, cylindrically shaped Vibrator. Its smaller size allows it to easily slip inside a Pussy or Ass, granting a +20 Violate Bonus."
+  }
+ ],
+ "v52.reqs": [
+  {
+   "b": "Body",
+   "q": "Incompatible with Extreme Endurance: HP Bonus"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Blank Slate: Hair, Afro, Ponytail, and Twintail."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Slurp."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Gritted Defiance."
+  },
+  {
+   "b": "Body",
+   "q": "No Bindings Necessary … Requires Itty Bitty Tits, Super Itty Bitty Tits, or Ironing Board"
+  },
+  {
+   "b": "Body",
+   "q": "Empty Cup … Requires Itty Bitty Tits, Super Itty Bitty Tits, or Ironing Board"
+  },
+  {
+   "b": "Body",
+   "q": "Slick Walls … Requires Slippery Entrance, Dripping Wet Pussy, or Drooling Hole"
+  },
+  {
+   "b": "Body",
+   "q": "Possessive Hold … Requires Simply Tight, Extra Tight Pussy, or Vice Grip"
+  },
+  {
+   "b": "Body",
+   "q": "Kegel Expert … Requires Simply Tight, Extra Tight Pussy, or Vice Grip"
+  },
+  {
+   "b": "Body",
+   "q": "Extra Quiet … Requires Tiny Tushie, No Cake, or Firm Glutes"
+  },
+  {
+   "b": "Body",
+   "q": "Swift Form … Requires Tiny Tushie, No Cake, or Firm Glutes"
+  },
+  {
+   "b": "Body",
+   "q": "Cost: 200 PP | Requires Sizeable Package, Massive Gonads, or Colossal Stones"
+  },
+  {
+   "b": "Items",
+   "q": "Reload … Requires Ranged Weapon."
+  },
+  {
+   "b": "Items",
+   "q": "Magick Foci … Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item."
+  }
+ ],
+ "v52.rangedWeapon": [
+  {
+   "b": "Items",
+   "q": "The Penalty for Targeting Distant Characters or Items will be Removed if the Character or Weapon has Sharpshooter. Additionally, a +10 Roll Bonus will be given for Far and Distant Targets."
+  }
+ ],
+ "v52.cowboy": [
+  {
+   "b": "Items",
+   "q": "YEE-HAW! Fills the Wearer with the spirit of the wild west. +10 Attack with a Ranged Weapon or Sharpshooter against Far and Distant Opponents. When faced against Near Opponents, +10 Grapple when using Enchanted Rope."
+  }
+ ],
+ "v52.skateboard": [
+  {
+   "b": "Items",
+   "q": "Only usable by the coolest of the cool! Learning to manipulate the board to pull off sick tricks will take serious practice, but that’s no obstacle for someone as awesome as you. To start Riding, the Skateboard must be Dropped first. Once Dropped, it Costs 1 AP to jump on and start shredding up the streets! +6 Evasion while Riding!"
+  }
+ ],
+ "v52.barbatos": [
+  {
+   "b": "Items",
+   "q": "Opponents with Bestial Characterstics will be incapable of inflicting Any Damage on the Summoner. All Damage and PP inflicted on them by the Summoner, however, will be Doubled."
+  }
+ ],
+ "v52.buer": [
+  {
+   "b": "Items",
+   "q": "Will cancel out the Authority of Paimon, leaving the Summoner with the Default 100 Sided Dice for Resistance."
+  }
+ ],
+ "v52.sitri": [
+  {
+   "b": "Items",
+   "q": "Upon being Summoned, All Characters will have their CD Reduced to Zero and PP Increased to their Max. Does not affect Item CD."
+  }
+ ],
+ "v52.leraje": [
+  {
+   "b": "Items",
+   "q": "The Summoner will gain the Max Roll Strength of One Chosen Offensive Roll. This Roll can be changed for 1 AP by either the Summoner or Leraje."
+  }
+ ],
+ "v52.astaroth": [
+  {
+   "b": "Items",
+   "q": "All Actions made by Opponents Cost Double AP. Anything that Cost 0 AP will be increased to 1 AP."
+  }
+ ],
+ "v52.andras": [
+  {
+   "b": "Items",
+   "q": "All Characters Near the Summoner will be inflicted with All Four Special Status Effects at Once; Heartache, Stunted, Vulnerable, and Weakness. Removing them is impossible while Near the Summoner. Characters must move away from the Summoner before it can be Removed manually or after 3 Turns have passed."
+  }
+ ],
+ "v52.cimeies": [
+  {
+   "b": "Items",
+   "q": "Base Physical Damage of the Summoner is increased by +X based on the Physical Damage of the Demon."
+  }
+ ],
+ "v52.gentle": [
+  {
+   "b": "Body",
+   "q": "An existence as precious and frail as them should always be softly embraced. All Damage from Sensitivity Rolls is Halved (Rounded Down). The Character readily accepts the gentle lovemaking, Disabling their ability to make Struggle Rolls against Violate Rolls that have reached Stage 2 Penetration."
+  }
+ ],
+ "v52.silkImmune": [
+  {
+   "b": "Body",
+   "q": "Cannot inflict Any Status Effects that the Opponent is Immune to. Must have access to the appropriate Status Effect to receive the benefits of Silk Hiding Steel."
+  }
+ ],
+ "v52.bpdFormulas": [
+  {
+   "b": "Body",
+   "q": "Base Physical Damage ÷ 4 = Escape And Grapple Bonus (Rounded Down)"
+  },
+  {
+   "b": "Body",
+   "q": "Harder! Harder! Harder! The Bigger their Base Physical Damage is, the Bigger the Bonus they receive for their Pussy Violate Rolls."
+  },
+  {
+   "b": "Body",
+   "q": "Mindless Fulfillment: Piledrive … Base Physical Damage ÷ 4 = Violate Roll Bonus (Rounded Down)"
+  }
+ ],
+ "v52.ankleBiter": [
+  {
+   "b": "Body",
+   "q": "Go for the Legs! The Roll Penalty for Targeting Legs does not apply to them. The advantages of their lowered position does make Targeting Arms and Heads harder, adding a -5 and -10 Roll Penalty respectively."
+  }
+ ],
+ "v52.multiLeggedKD": [
+  {
+   "b": "Body",
+   "q": "The Character will be capable of inflicting Knock Down if they have Armless."
+  }
+ ],
+ "v52.thicker": [
+  {
+   "b": "Body",
+   "q": "Once they have reached Stage 2 Ass Penetration, they will find it hard to not cum. +20% to Ejaculation Chance for Opponent while Penetrating their Ass."
+  }
+ ],
+ "v52.cumDamage": [
+  {
+   "b": "Body",
+   "q": "- Draconic Spirit: Western Origins"
+  },
+  {
+   "b": "Body",
+   "q": "- Magical Girl"
+  }
+ ],
+ "s52.awakened": [
+  {
+   "b": "Body",
+   "q": "A surge of Mana courses through them once their Nipples have become fully erect and have been played with using a Lewd Roll or Masturbation, temporarily increasing their power for 3 Turns. This power increase will boost All Offensive Rolls, Evasion, Escape, Struggle, Base Physical Damage, and Spell Damage. It is best to quickly capitalize on this extra power as once it fades all Bonuses are Flipped into Penalties for 3 Turns. The power of the boost and following consequences is Determined by Nipple Size."
+  }
+ ],
+ "s52.gutSmasher": [
+  {
+   "b": "Body",
+   "q": "The sheer size of their Cock would rearrange the organs of anyone who dared take it inside them. Whenever they Challenge a Violate Roll against their Cock, they can use their enormous girth to deal BPD upon a Successful Roll. The Opponent will receive Damage to either their Main Body (Pussy / Ass), Tail, or Tentacle depending on what Body Part was used to force them to Penetrate."
+  }
+ ],
+ "s52.tainted": [
+  {
+   "b": "Soul",
+   "q": "Multiple Curses can be Branded at once. Both the Trait and Curse Bonus is Disabled if the Body Part it is Branded on has 0 HP."
+  }
+ ],
+ "s52.gasp": [
+  {
+   "b": "Magic",
+   "q": "Ahh! Make Any Character experience the throes of Pleasure without laying a finger on them. Force an Orgasm (56 Sensitivity Roll Result), Direct Ejaculation (51 Sensitivity Roll Result), or both regardless of their PP with a Lewd Roll. Those Targeted can prevent themselves from succumbing with a Struggle Roll."
+  }
+ ],
+ "s52.flexible": [
+  {
+   "b": "Physical",
+   "q": "Keep pushing forward no matter what. +5 Escape."
+  }
+ ],
+ "s52.molester": [
+  {
+   "b": "Physical",
+   "q": "All Additional Lewd Rolls earned from Molester cannot be used to Active the Trait again."
+  }
+ ],
+ "s52.whisper": [
+  {
+   "b": "Curses",
+   "q": "They can freely switch between the language of humans and animals. Not only do the Penalties from Animal Speak no longer apply, but Opponents with Bestial Characteristics will suffer a Resistance Roll Penalty whenever the Character uses the following against them."
+  }
+ ],
+ "s52.pheromone": [
+  {
+   "b": "Physical",
+   "q": "Their enticing scent makes it difficult for Any Opponent to leave their presence. All Near Opponents must make a Resistance Roll of 50 Or Greater before their Post to Determine if they can change their Position."
+  }
  ]
 }

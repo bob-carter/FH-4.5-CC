@@ -1633,7 +1633,7 @@
   [
    "T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle)",
    "The beam: a Grapple of 70 at any range, Bound Roll Strength 70.",
-   "Pulling the target closer, binding Apparitions / Incorporeal."
+   "Pulling the target closer, binding Apparitions / Incorporeal; Disengaging the Beam before Targeting a Different Limb."
   ],
   [
    "D.R.A.I.N (Detain Remove Analyze Isolate Negate)",
@@ -1858,7 +1858,7 @@
   [
    "Exonerate",
    "Removes One Curse from a willing Character (they choose it); Holy's tier boost.",
-   "Purification (a Lewd Curse back into its Chaste Blessing); Removing Curses, Malice Infused and Profane from Items; its Attack Roll against Certain Opponents."
+   "Purification (a Lewd Curse back into its Chaste Blessing); Removing Curses, Malice Infused and Profane from Items; its Attack Roll against Certain Opponents; dismissing a Demon Summoned with a Seal of Ars Goetia."
   ],
   [
    "Think Fast",
@@ -2323,7 +2323,7 @@
   [
    "Steel Chains (pulling)",
    "Pulling a Far Character Near with Knock Down; Lead Weight can't be pulled.",
-   "The Target pulling them instead for 1 AP (only a note)."
+   "The Target pulling them instead for 1 AP (only a note); the Chains attached to the Bound Character can be Targeted."
   ],
   [
    "Aphrodisiac Breath",
@@ -2489,6 +2489,131 @@
    "Pheromone Attraction",
    "The Resistance Roll before leaving their presence.",
    "The chance to inflict Vulnerable."
+  ],
+  [
+   "Beast Tongue",
+   "The Additional Action lost during Oral Penetration; −20 Oral Struggle; the Ejaculation threshold; a Bound Tongue's Actions and Evasion.",
+   "The Tongue Casting Spells while Binding a Target."
+  ],
+  [
+   "Exotic Meat",
+   "Tying The Knot (no Release, no Interrupt at Stage 4); Bumpy Ride; Drill Bit's doubled Cock Violate.",
+   "Drill Bit: the doubled Damage and Mana Loss from Cock Sensitivity Rolls."
+  ],
+  [
+   "Armory Creation",
+   "Materialized Weapons, Shields and Ammo; Materialized Weapons can't be given a Physical Status Effect.",
+   "Imbuing the Materialized Shield with an Elemental (0 AP) to Negate that Elemental's Damage."
+  ],
+  [
+   "Portal Creation",
+   "The two Barrier Rolls redirecting an Offensive Roll; Defending during Penetration.",
+   "Compatible with only Barrier Guardian and Energy Efficient Barrier."
+  ],
+  [
+   "Living Item",
+   "Merging an Item with a Soul Fragment into a Tsukumogami.",
+   "Extracting or swapping the Tsukumogami's Soul Characteristic."
+  ],
+  [
+   "Possession",
+   "The Violate Roll that Possesses an Opponent.",
+   "Using the victim's Traits as well as their own."
+  ],
+  [
+   "Perfect Fit",
+   "Enlarging / Shrinking an Item; not Consumables or Sentient Sex Doll.",
+   "Reverting the Item to its Original Form at the End of Battle."
+  ],
+  [
+   "Disenchant",
+   "Disabling Enchanted Items' effects; undoing Fashionista and Item Shift; Enhanced Armory removed at a Rest.",
+   "Undoing Berith: All That Glitters (Seal: Berith isn't built)."
+  ],
+  [
+   "Leather Bullwhip",
+   "The Lewd and Attack effects; binding One Limb or pulling a Far Character Near.",
+   "The Bullwhip attached to the Bound Character can be Targeted."
+  ],
+  [
+   "Socks",
+   "The Sock effects; not with Clawed Feet or Padded Paws.",
+   "Only One Sock per Leg."
+  ],
+  [
+   "Seal: Marbas (Reconstruction)",
+   "HP, CD and Items fully restored; Status Effects and penalties removed.",
+   "PP Reduced to Zero or Completely Filled (the player's choice)."
+  ],
+  [
+   "Seal: Phenex (Once More)",
+   "Defeated Allies' HP Completely Restored.",
+   "PP Reduced to Zero or Completely Filled (the player's choice)."
+  ],
+  [
+   "Bodysack",
+   "Placing it over the top or bottom half.",
+   "Spending 2 AP to force the rest inside, Completely Binding All Body Parts and Equipping it."
+  ],
+  [
+   "Sanctified",
+   "Its two effects; Incompatible with Malice Infused and Profane.",
+   "Only One Item during Character Creation; not if Any Item has Enhanced Armory."
+  ],
+  [
+   "Follow!",
+   "Moving with the Character they Follow (not by Teleportation / Exchange).",
+   "Following an Airborne Character only with their own means to be Airborne."
+  ],
+  [
+   "Tight Hold",
+   "One Additional Successful Escape Roll to free a Body Part.",
+   "Doubling the Mana Cost of Grapple Rolls with Barrier Burst."
+  ],
+  [
+   "Dress Malfunction",
+   "Displacing clothing with a Lewd Roll (not Armor Pieces); fixed for 1 AP.",
+   "Stealing from a Hidden Compartment with Sticky Fingers."
+  ],
+  [
+   "Blacksmith / Handyman / Tinker",
+   "The repair roll (Max Total ID), Once Per Item at a Successful Rest.",
+   "Each Trait's own item categories (any of them repairs any damaged item)."
+  ],
+  [
+   "Brilliant Light",
+   "Near Allies' reduced Blessing Strength restored +4 per Turn.",
+   "Suppressing Miasma Infused and Damned Items Near them."
+  ],
+  [
+   "Pestilence",
+   "The Resistance Roll each Turn and the Forced Activations of stronger Curses.",
+   "Suppressing Miracle Infused and Blessed Items Near them."
+  ],
+  [
+   "Triggered",
+   "The Phrase counters; the Forced Activation (+2 Sensitivity, −2 Escape for the Battle).",
+   "A Phrase effective Once per Turn; the Incomplete State."
+  ],
+  [
+   "Malicious Gift",
+   "Embedding an own Curse Trait in an Item (Malice Infused); Demonic's wider reach.",
+   "Malignus letting them Target Items not in their possession; a matching Curse Trait for a cursed Tsukumogami."
+  ],
+  [
+   "Untouched Flower / Unstretched",
+   "Their Corruption and incompatibilities.",
+   "Replaced with Deflowered / Forbidden Pleasure once the Virginity is taken."
+  ],
+  [
+   "Sterile",
+   "Its requirements; the Balls' doubled Resistance and Max Mana.",
+   "Impossible to Impregnate anyone."
+  ],
+  [
+   "Miracle Infused",
+   "A Blessing Trait and its Blessing at Strength 50 while Equipped.",
+   "Degrading the Item's Blessing with Curses and turning it into a Malice Item."
   ]
  ],
  "boosts": [

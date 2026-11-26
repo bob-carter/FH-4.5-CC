@@ -1584,7 +1584,7 @@ REG("Pestilence", {
         const tot = resTotal(st);
         bcLog(st, "Pestilence", "Resistance " + tot);
         L.filter(o => o.str > tot).forEach(o =>
-          notes.push("Pestilence: " + curseForced(st, BYKEY[o.key].n, { by: TAB_ID(t) }))
+          notes.push("Pestilence: " + curseForced(st, BYKEY[o.key].n, { by: TAB_ID(t), rolled: tot }))
         );
       });
     }

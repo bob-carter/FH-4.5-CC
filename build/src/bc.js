@@ -81,7 +81,9 @@ function curseAct(st, n, ctx, mode) {
   const r =
     D.noRoll && mode === "on"
       ? { ok: false, txt: "cannot be resisted" }
-      : curseResist(st, o, (D.mod ? D.mod(st, o, ctx) : 0) + (ctx.mod | 0));
+      : ctx.rolled != null // the Resistance Roll was already made (Pestilence)
+        ? { ok: false, txt: "Resistance " + ctx.rolled + " vs " + (o.str | 0) + ": failed" }
+        : curseResist(st, o, (D.mod ? D.mod(st, o, ctx) : 0) + (ctx.mod | 0));
   let t;
   if (r.ok) t = D.resisted ? D.resisted(st, o, ctx) || "" : "";
   else {

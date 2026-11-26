@@ -957,7 +957,8 @@ REG("Drag!", {
       } finally {
         BC_VOLUNTARY--;
       }
-      if (!fxFlag(t, "airborne")) {
+      // only while Grounded (not Airborne, by status or an effect)
+      if (!fxFlag(t, "airborne") && grounded(t)) {
         const tC = computeFor(t);
         t.hp["Main Body"] = Math.max(0, tC.hpOf("Main Body") - 10);
       }

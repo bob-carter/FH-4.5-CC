@@ -125,6 +125,7 @@ function offerCounter(p) {
   if (!regRule(ST, "counterDodge")) return;
   const A = tabOf(p.fromId);
   if (!A || A === ST) return;
+  if (rangeBetween(ST, A) !== "Near") return; // Opponent must be Near
   const opts = ["ATT", "GRA", "LEW", "VIO"]
     .filter(k => (C.dice[k] | 0) > 0 && !C.dice.disabled.has(k))
     .map(k => ({ label: RNAME[k], fn: "counterGo", arg: { k, vs: p.fromId, kind: "dodge" }, cls: "primary" }));

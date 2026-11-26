@@ -370,7 +370,13 @@ const maskOn = st => (st.items || []).some(o => itemActive(o) && BYKEY[o.key].n 
 REG("Beast Tongue", {
   boostRules: { tongueDouble: 1 },
   rules: { ejacHole: { hole: "Oral", stage: 1, pct: 20, why: "Beast Tongue" } },
-  apOnly: { label: "Tongue", re: /Tongue/, lost: (st, P, h) => (maskOn(st) ? "Mask equipped" : apPartLost(st, P, h)) }
+  // the Additional Action is temporarily lost during Any Oral Stage of Penetration
+  apOnly: {
+    label: "Tongue",
+    re: /Tongue/,
+    lost: (st, P, h) =>
+      maskOn(st) ? "Mask equipped" : ((st.pen || {}).Oral | 0) > 0 ? "Oral Penetration" : apPartLost(st, P, h)
+  }
 });
 // Packing Heat / Stallion / Behemoth and Girthy: opponent Sensitivity bonus on a successful Cock Violate at Stage 2+ (one label for the total)
 const OPP_SEN_GIRTHY = [4, 8, 12];

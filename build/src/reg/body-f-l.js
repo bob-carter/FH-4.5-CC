@@ -327,8 +327,10 @@ REG("Gut Smasher", {
     roll: "VIO",
     label: "Gut Smasher (Violate challenge)",
     win: p => {
-      const A = tabOf(p.fromId);
-      return A ? hitTab(A, "Main Body", C.stats.BPD) : "";
+      // to their Main Body (Pussy / Ass), Tail, or Tentacle: whichever Body Part forced the Cock to Penetrate
+      const A = tabOf(p.fromId),
+        u = p.using || "";
+      return A ? hitTab(A, /Tail|Tentacle/.test(u) ? u : "Main Body", C.stats.BPD) : "";
     },
     lose: "double PP"
   }

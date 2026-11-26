@@ -1,7 +1,16 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.134.0",
+  "version": "0.7.135.0",
   "changelog": [
+    {
+      "v": "0.7.135.0",
+      "date": "2026-11-26",
+      "notes": [
+        "Claim check v52 (the rest of the 2-claim owners and the 1-claim Item and Body owners): 197 claims tested, initially 160 pass / 37 fail (7 fixed, 30 gaps); 14 text",
+        "Fixed: Beast Tongue's Additional Action is lost during Oral Penetration; Counter Dodge needs a Near Opponent; Drag! deals no damage to an Airborne Opponent; Pestilence's one Resistance Roll decides the Forced Activations (no second roll); Sizeable Package / Massive Gonads / Colossal Stones multiply the Damage of a Forced Ejaculation too",
+        "Claim check v52 sample (seed 55461): 3 of 10 failed: Gut Smasher's damage goes to the Tail or Tentacle used (fixed); Miracle Infused's degrading and Exonerate on Summoned Demons (gaps)"
+      ]
+    },
     {
       "v": "0.7.134.0",
       "date": "2026-11-26",

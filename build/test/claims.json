@@ -11019,8 +11019,8 @@
    "where": "entry Mask (its data / registry record)"
   },
   "Items|Upper Outfit|- Head [CD] : X/X": {
-   "s": "built",
-   "where": "entry Mask (its data / registry record)"
+   "s": "text",
+   "why": "character sheet layout (Mask) (claim check v52)"
   },
   "Items|Eyewear|Passive | Outerwear | Weight: Feathery | OD: 1/1": {
    "s": "built",
@@ -11443,8 +11443,8 @@
    "where": "Socks: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Socks|Keep your Feet comfy. Different Socks have Different Effects. Only One Sock per Leg. Cannot be Equip": {
-   "s": "built",
-   "where": "entry Socks (its data / registry record)"
+   "s": "gap",
+   "why": "Socks: Only One Sock per Leg (a second pair can be Equipped) (claim check v52)"
   },
   "Items|Socks|Cotton | Breathable and affordable. +1 Attack per Sock.": {
    "s": "built",
@@ -11567,8 +11567,8 @@
    "why": "Enchanted Piercings: Energy Blast / Dedicated Warrior transferring Mana to and from Piercings (1 AP) and Casting from them isn't built (claim check v40 sample)"
   },
   "Items|Enchanted Piercings|When creating their Character Sheet, place the additional Mana in its own section below their Main M": {
-   "s": "built",
-   "where": "entry Enchanted Piercings (its data / registry record)"
+   "s": "text",
+   "why": "character sheet layout (Enchanted Piercings) (claim check v52)"
   },
   "Items|Clasp|Passive | Weight: Light | Wearable: Outerwear | OD: 2/2 | Cost: 1 AP": {
    "s": "built",
@@ -13007,8 +13007,8 @@
    "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: Reconstruction|Upon being Summoned, the Summoner will have their HP, CD, and Items all Fully Restored. PP is either": {
-   "s": "built",
-   "where": "Seal record: Seal: Marbas (Reconstruction)"
+   "s": "gap",
+   "why": "Seal: Marbas (Reconstruction): PP Reduced to Zero or Completely Filled (the player's choice) on Summoning (claim check v52)"
   },
   "Items|Authority: Reconstruction|Their ability to cure is so extraordinary that it will Remove All Status Effects, Toxicology, & Roll": {
    "s": "built",
@@ -13539,8 +13539,8 @@
    "why": "an appearance description (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Authority: Once More|Upon being Summoned, All Defeated Allies will have their HP Completely Restored to full. PP is eithe": {
-   "s": "built",
-   "where": "Seal record: Seal: Phenex (Once More)"
+   "s": "gap",
+   "why": "Seal: Phenex (Once More): PP Reduced to Zero or Completely Filled for the restored Allies (claim check v52)"
   },
   "Items|Most Common Appearance|A Tall, Dark Stork capable of towering over most people.": {
    "s": "text",
@@ -14491,8 +14491,8 @@
    "where": "EMP Ray: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|EMP Ray|Bane of all electronics. The following will be disrupted:": {
-   "s": "built",
-   "where": "entry EMP Ray (its data / registry record)"
+   "s": "text",
+   "why": "list heading (EMP Ray: the following will be disrupted) (claim check v52)"
   },
   "Items|EMP Ray|Cybernetics | Disables Humanoid Mods and Prevents Non-Human Cybernetics from being used. Lasts 1 Tur": {
    "s": "gap",
@@ -14807,8 +14807,8 @@
    "why": "T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle): pulling the target closer, binding Apparitions / Incorporeal (the partial table)"
   },
   "Items|Miscellaneous|If the Character wishes to Target a Different Limb, they must first Disengage the Beam and Fire agai": {
-   "s": "built",
-   "where": "entry T.I.E.D.U.P (Tethering Ionized Energy Diffusion Unified Particle) (its data / registry record)"
+   "s": "gap",
+   "why": "T.I.E.D.U.P: Disengaging the Beam before Targeting a Different Limb (claim check v52)"
   },
   "Items|Miscellaneous|The Beam is capable of even Binding Apparitions and Characters under the effects of Incorporeal.": {
    "s": "gap",
@@ -16019,8 +16019,8 @@
    "where": "item.js Steel Chains: ropeApplied (limbs bound by condition) and lassoUse (Items read claim by claim, 2026-10-29)"
   },
   "Items|Steel Chains|Those who are more skilled can lasso Near and Far Characters. Can be used to Bind One Limb of a Near": {
-   "s": "built",
-   "where": "item.js Steel Chains: ropeApplied (limbs bound by condition) and lassoUse (Items read claim by claim, 2026-10-29)"
+   "s": "gap",
+   "why": "Steel Chains: the Chains attached to the Bound Character can be Targeted (an applied item isn't in the item targets) (claim check v52)"
   },
   "Items|Steel Chains|Pulling will inflict Knock Down unless the Character is Immune. Cannot pull Lead Weight Characters. ": {
    "s": "gap",
@@ -16031,8 +16031,8 @@
    "where": "Bodysack: meta line imported (OD and Weight against the text: data.itemNumbers)"
   },
   "Items|Bodysack|Stuff a Character inside and carry them away. It can be either thrown over their Top Half or slipped": {
-   "s": "built",
-   "where": "item.js Bodysack peActions \"Stuff in fully (2 AP)\" and escNeed (2 / 4 Escapes) (Items read claim by claim, 2026-10-29)"
+   "s": "gap",
+   "why": "Bodysack: spending 2 AP to force the rest of them inside, Completely Binding All Body Parts and Equipping it (rule text) (claim check v52)"
   },
   "Items|Bodysack|Certain Body Parts will be Bound Depending on whether they start with the Top or Bottom Half.": {
    "s": "built",
@@ -16147,8 +16147,8 @@
    "where": "entry Leather Bullwhip (its data / registry record)"
   },
   "Items|Grapple|Can be used to Bind One Limb of a Near Character or Target Far Character and pull them Near for 1 AP": {
-   "s": "built",
-   "where": "item.js lassoUse and its applied binding (Items read claim by claim, 2026-10-29)"
+   "s": "gap",
+   "why": "Leather Bullwhip: the Bullwhip attached to the Bound Character can be Targeted (an applied item isn't in the item targets) (claim check v52)"
   },
   "Items|Grapple|Pulling will inflict Knock Down unless the Character is Immune. Cannot pull Lead Weight Characters.": {
    "s": "built",
@@ -16683,12 +16683,12 @@
    "where": "modification record (reg/mods.js): Miracle Infused"
   },
   "Items|Miracle Infused|Beware; Blessings on Miracle Items can be Temporarily Degraded with Curses in the same way Blessings": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Miracle Infused"
+   "s": "gap",
+   "why": "Miracle Infused: an Item's Blessing Temporarily Degraded by Curses (no Resistance Roll for Items) and turning into a Malice Item once Corrupted (claim check v52 sample)"
   },
   "Items|Sanctified|Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item. Incompatib": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Sanctified"
+   "s": "gap",
+   "why": "Sanctified: Only One Item during Character Creation; not if Any Item has Enhanced Armory (claim check v52)"
   },
   "Items|Sanctified|Love radiates from this Item. Can be given Two Beneficial Effects that will aid those Equipped.": {
    "s": "built",
@@ -19306,8 +19306,8 @@
    "where": "entry Handicapped (its data / registry record)"
   },
   "Body|Both|Incompatible with the following:": {
-   "s": "built",
-   "where": "entry Handicapped (its data / registry record)"
+   "s": "text",
+   "why": "list heading (Handicapped: Incompatible with the following) (claim check v52)"
   },
   "Body|Both|- Multi-Legged": {
    "s": "built",
@@ -19466,8 +19466,8 @@
    "where": "entry Unneeded Aggression (its data / registry record)"
   },
   "Body|Side Step|Their movements are more focused on defense than taking down their Opponent.": {
-   "s": "built",
-   "where": "entry Side Step (its data / registry record)"
+   "s": "text",
+   "why": "description (Side Step) (claim check v52)"
   },
   "Body|Side Step|+2 Evasion | -2": {
    "s": "built",
@@ -19530,8 +19530,8 @@
    "where": "entry Super Mini (its data / registry record)"
   },
   "Body|Position Changing|Interaction With Characters Or Items Bigger Than Them": {
-   "s": "built",
-   "where": "entry Super Mini (its data / registry record)"
+   "s": "text",
+   "why": "table heading (Super Mini: Position Changing) (claim check v52)"
   },
   "Body|Attack, Lewd, Violate, & Neutral Actions|They are only able to Target Legs or Snake Body unless either the Character they want to Target has ": {
    "s": "gap",
@@ -19654,8 +19654,8 @@
    "where": "entry Super Giant (its data / registry record)"
   },
   "Body|Position Changing|Interaction With Characters Or Items Smaller Than Them": {
-   "s": "built",
-   "where": "entry Super Giant (its data / registry record)"
+   "s": "text",
+   "why": "table heading (Super Giant: Position Changing) (claim check v52)"
   },
   "Body|Attack|Physical Attacks will be capable of either Targeting All Body Parts of a Single Opponent for 1 AP, b": {
    "s": "gap",
@@ -20022,8 +20022,8 @@
    "where": "entry Incantation (its data / registry record)"
   },
   "Body|Incantation|There are Four Disadvantages to Incantation compared to other methods of Casting:": {
-   "s": "built",
-   "where": "entry Incantation (its data / registry record)"
+   "s": "text",
+   "why": "list heading (Incantation's Four Disadvantages) (claim check v52)"
   },
   "Body|Incantation|- On the Turn an Incantation Spell is being invoked, other Spells cannot be Cast.": {
    "s": "built",
@@ -21458,8 +21458,8 @@
    "where": "entry Blank Slate: Pussy (its data / registry record)"
   },
   "Body|Corruption Points Earned: -10|Her Pussy is sealed shut and her Hymen is still intact. Once her Hymen is broken and Virginity taken": {
-   "s": "built",
-   "where": "entry Untouched Flower (its data / registry record)"
+   "s": "gap",
+   "why": "Untouched Flower: Removed and replaced with Deflowered once her Hymen is broken (claim check v52)"
   },
   "Body|Corruption Points Earned: -10|Incompatible with Deflowered. Cannot be changed by the following:": {
    "s": "built",
@@ -21770,8 +21770,8 @@
    "where": "entry Blank Slate: Ass (its data / registry record)"
   },
   "Body|Corruption Points Earned: -10|They have yet to know the sensation of having their Ass completely stuffed. Once they have, a bit of": {
-   "s": "built",
-   "where": "entry Unstretched (its data / registry record)"
+   "s": "gap",
+   "why": "Unstretched: Removed and replaced with Forbidden Pleasure once the Ass is completely stuffed (claim check v52)"
   },
   "Body|Corruption Points Earned: -10|Incompatible with Forbidden Pleasure. Cannot be changed by the following:": {
    "s": "built",
@@ -21918,8 +21918,8 @@
    "where": "entry Desert (its data / registry record)"
   },
   "Body|Symbol Of Fertility|Her Womb craves to fulfill its purpose.": {
-   "s": "built",
-   "where": "entry Symbol Of Fertility (its data / registry record)"
+   "s": "text",
+   "why": "description (Symbol Of Fertility) (claim check v52)"
   },
   "Body|Symbol Of Fertility|+10 MR | -5": {
    "s": "built",
@@ -21934,8 +21934,8 @@
    "where": "entry Symbol Of Fertility (its data / registry record)"
   },
   "Body|Uncultivated|The underwhelming production of Mana makes conceiving children a challenge.": {
-   "s": "built",
-   "where": "entry Uncultivated (its data / registry record)"
+   "s": "text",
+   "why": "description (Uncultivated) (claim check v52)"
   },
   "Body|Uncultivated|-10 MR | +5": {
    "s": "built",
@@ -22218,8 +22218,8 @@
    "why": "a description with no rule in it (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Body|Girthy|| Cock Violate Penalty | Penalty To Opponent Sensitivity Roll For Successful Violate With Cock. Stag": {
-   "s": "built",
-   "where": "entry Girthy (its data / registry record)"
+   "s": "text",
+   "why": "table heading (Girthy) (claim check v52)"
   },
   "Body|Girthy|+10 MR | -4 | +4": {
    "s": "built",
@@ -22246,8 +22246,8 @@
    "where": "entry Herbivore (its data / registry record)"
   },
   "Body|Corruption Points Earned: +10|Balls deep and no pulling out.": {
-   "s": "built",
-   "where": "entry Stud (its data / registry record)"
+   "s": "text",
+   "why": "description (Stud) (claim check v52)"
   },
   "Body|Corruption Points Earned: +10|Incompatible with Herbivore.": {
    "s": "built",
@@ -22358,8 +22358,8 @@
    "where": "entry Colossal Stones (its data / registry record)"
   },
   "Body|Hyperspermia|Virile and very capable of Impregnating.": {
-   "s": "built",
-   "where": "entry Hyperspermia (its data / registry record)"
+   "s": "text",
+   "why": "description (Hyperspermia) (claim check v52)"
   },
   "Body|Hyperspermia|+10 Lewd or Violate Impregnation Roll | +250 | Double": {
    "s": "built",
@@ -22742,8 +22742,8 @@
    "where": "entry Hold It In (its data / registry record)"
   },
   "Body|Requires Peanuts, Dingleberries, or Pebbles|No matter how much Semen they pump into the Opponent's Womb, it just doesn't take. It is impossible ": {
-   "s": "built",
-   "where": "entry Sterile (its data / registry record)"
+   "s": "gap",
+   "why": "Sterile: impossible for the Character to Impregnate anyone (claim check v52)"
   },
   "Body|Requires Peanuts, Dingleberries, or Pebbles|Due to their infertility disrupting their Mana and its flow throughout their body, both Curse Resist": {
    "s": "built",
@@ -23218,8 +23218,8 @@
    "where": "entry Beast Tongue (its data / registry record)"
   },
   "Body|Choose No More than One|For Characters with an Extremely Long Tongue, it can be Disabled if Bound by a Grapple Roll or Reduc": {
-   "s": "built",
-   "where": "entry Beast Tongue (its data / registry record)"
+   "s": "gap",
+   "why": "Beast Tongue (Extremely Long): the Tongue Casting Spells while Binding a Target (the Bound record doesn't keep which body part holds) (claim check v52)"
   },
   "Body|Choose No More than One|Incompatible with Multi-Tailed: Immediate. Items cannot be Held with Extremely Long Tongue if they a": {
    "s": "built",
@@ -23594,8 +23594,8 @@
    "where": "entry Exotic Meat (its data / registry record)"
   },
   "Body|Drill Bit|Their Cock is corkscrew-shaped, perfect for quickly penetrating stubborn Opponents. All Cock Violate": {
-   "s": "built",
-   "where": "entry Exotic Meat (its data / registry record)"
+   "s": "gap",
+   "why": "Exotic Meat · Drill Bit: the Doubled Damage and Mana Loss from Cock Sensitivity Rolls (only the Cock Violate Roll doubling is built) (claim check v52)"
   },
   "Body|Prehensile Worm|They have complete control over their Cock. One Extra Lewd or Violate Roll can be performed with the": {
    "s": "built",
@@ -26806,8 +26806,8 @@
    "where": "entry Modification Tentacle (its data / registry record)"
   },
   "Body|Modification Tentacle|Body Part | Description | Effect": {
-   "s": "built",
-   "where": "entry Modification Tentacle (its data / registry record)"
+   "s": "text",
+   "why": "table heading (Modification Tentacle) (claim check v52)"
   },
   "Body|Modification Tentacle|Arms | Softer | Permanent -2 to Escape Rolls for Arms.": {
    "s": "built",
@@ -35534,8 +35534,8 @@
    "where": "entry Armory Creation (its data / registry record)"
   },
   "Magic|Shield|If the Character possesses Any Elementals, they can Imbue their Materialized Shield with One for 0 A": {
-   "s": "built",
-   "where": "entry Armory Creation (its data / registry record)"
+   "s": "gap",
+   "why": "Armory Creation: Imbuing the Materialized Shield with an Elemental for 0 AP to Negate Damage from the Same Elemental (claim check v52)"
   },
   "Magic|Ammo|A Single Cast can create 6 Materialized Ammo. Only its Era can be chosen. Once a Materialized Ammo h": {
    "s": "built",
@@ -36694,8 +36694,8 @@
    "where": "entry Portal Creation (its data / registry record)"
   },
   "Magic|Portal Creation|Portal Creation is only compatible with Two Mana Barrier Specialties; Barrier Guardian and Energy Ef": {
-   "s": "built",
-   "where": "entry Portal Creation (its data / registry record)"
+   "s": "gap",
+   "why": "Portal Creation: compatible only with Barrier Guardian and Energy Efficient Barrier (no Mana Barrier Specialty restriction) (claim check v52)"
   },
   "Magic|Portal Creation|Allows Character to Defend against Attacks during Penetration.": {
    "s": "built",
@@ -40090,8 +40090,8 @@
    "where": "entry Exonerate (its data / registry record)"
   },
   "Magic|Corruption Stage: Blessed|Seals of Ars Goetia | Prematurely dismiss the Summoned Demon.": {
-   "s": "built",
-   "where": "entry Exonerate (its data / registry record)"
+   "s": "gap",
+   "why": "Exonerate: prematurely dismissing a Demon Summoned with a Seal of Ars Goetia (claim check v52 sample)"
   },
   "Magic|Contraceptive Magic|Active | Neutral Action | Immediate Spell | Single-Target / AOE / Omni | Tier: Monumental": {
    "s": "built",
@@ -40462,8 +40462,8 @@
    "where": "entry Living Item (its data / registry record)"
   },
   "Magic|Living Item|The Soul Characteristic within a Tsukumogami can be extracted as a Soul Fragment or swapped with a D": {
-   "s": "built",
-   "where": "entry Living Item (its data / registry record)"
+   "s": "gap",
+   "why": "Living Item: extracting a Tsukumogami's Soul Characteristic as a Soul Fragment, or swapping it (claim check v52)"
   },
   "Magic|Animate Object|Bring Any Tsukumogami Item in your possession to life! Multiple Tsukumogami Items can be given life ": {
    "s": "gap",
@@ -40566,8 +40566,8 @@
    "where": "entry Possession (its data / registry record)"
   },
   "Magic|Possession|While Possessing an Opponent, they are free to use both the Traits of their victim and their own.": {
-   "s": "built",
-   "where": "entry Possession (its data / registry record)"
+   "s": "gap",
+   "why": "Possession: using the Traits of the Possessed victim as well as their own (Possessed is a note only) (claim check v52)"
   },
   "Magic|Possession|The Possessed Character can make a Resistance Roll Once per Turn against the Original Strength of th": {
    "s": "built",
@@ -40758,8 +40758,8 @@
    "where": "entry Perfect Fit (its data / registry record)"
   },
   "Magic|Perfect Fit|Items revert back to their Original Form at the End of Battle, but can retain their Changed Formed i": {
-   "s": "built",
-   "where": "entry Perfect Fit (its data / registry record)"
+   "s": "gap",
+   "why": "Perfect Fit: Items reverting to their Original Form at the End of Battle (unless the Owner keeps it) (claim check v52)"
   },
   "Magic|Perfect Fit|Does not affect Consumables and Tool Conversion: Sentient Sex Doll.": {
    "s": "built",
@@ -40926,8 +40926,8 @@
    "where": "entry Disenchant (its data / registry record)"
   },
   "Magic|Disenchant|- Berith: All That Glitters": {
-   "s": "built",
-   "where": "entry Disenchant (its data / registry record)"
+   "s": "gap",
+   "why": "Disenchant: undoing Berith: All That Glitters (Seal: Berith's gold transmutation isn't built) (claim check v52)"
   },
   "Magic|Disenchant|- Fashionista": {
    "s": "built",
@@ -42242,8 +42242,8 @@
    "where": "entry Follow! (its data / registry record)"
   },
   "Physical|Active|Cannot be Activated if the Character they are trying to Follow moves with the use of a Teleportation": {
-   "s": "built",
-   "where": "entry Follow! (its data / registry record)"
+   "s": "gap",
+   "why": "Follow!: following an Airborne Character only with their own means to become Airborne (claim check v52)"
   },
   "Physical|Carry!|Active | Cost: 1 AP | Neutral Action": {
    "s": "built",
@@ -43074,8 +43074,8 @@
    "where": "entry Tight Hold (its data / registry record)"
   },
   "Physical|Passive|Tight Hold Doubles the Mana Cost for Grapple Rolls when using Barrier Burst.": {
-   "s": "built",
-   "where": "entry Tight Hold (its data / registry record)"
+   "s": "gap",
+   "why": "Tight Hold: Doubling the Mana Cost for Grapple Rolls when using Barrier Burst (claim check v52)"
   },
   "Physical|Active|If the right conditions are met, the Character can Trigger a Special Binding Technique. These Two Te": {
    "s": "built",
@@ -43294,8 +43294,8 @@
    "where": "entry Dress Malfunction (its data / registry record)"
   },
   "Physical|Corruption Stage: Sinful Or Higher|Can be used to steal Items in an Opponent's Hidden Compartment if Character has Sticky Fingers and t": {
-   "s": "built",
-   "where": "entry Dress Malfunction (its data / registry record)"
+   "s": "gap",
+   "why": "Dress Malfunction: stealing Items from a Hidden Compartment with Sticky Fingers by Targeting the Breasts (claim check v52)"
   },
   "Physical|Passive|The Character loves to focus their attention on engorged teats. Lewd Rolls can immediately Target Ni": {
    "s": "built",
@@ -44474,24 +44474,24 @@
    "why": "Even Wearable Items can be Held: the sheet only holds Held Items in the Legs (more.js heldLimbs); a Wearable Item held in a Leg isn't built (the Right To Bear Legs row)"
   },
   "Physical|Active|A Character can repair Weapons, Shields, and Armor Pieces without using Mana with a little bit of ha": {
-   "s": "built",
-   "where": "entry Blacksmith (its data / registry record)"
+   "s": "gap",
+   "why": "Blacksmith: limited to Weapons, Shields and Armor Pieces (the Repair ability takes any damaged item; Armor Pieces are clothing) (claim check v52)"
   },
   "Physical|Active|Can Only be used Once Per Item during a Successful Short Rest or Long Rest.": {
    "s": "built",
    "where": "entry Blacksmith (its data / registry record)"
   },
   "Physical|Active|A Character can mend Apparel, Ordinary, Pacification Equipment, and Something without using Mana wit": {
-   "s": "built",
-   "where": "entry Handyman (its data / registry record)"
+   "s": "gap",
+   "why": "Handyman: limited to Apparel, Ordinary, Pacification Equipment and Something (the Repair ability takes any damaged item) (claim check v52)"
   },
   "Physical|Active|Can Only be used Once Per Item during a Successful Short Rest or Long Rest. #2": {
    "s": "built",
    "where": "entry Handyman (its data / registry record)"
   },
   "Physical|Active|A Character can restore High Tech, Metallic Frame, Cybernetic Body Parts, R.A.P.E, Transformative Me": {
-   "s": "built",
-   "where": "entry Tinker (its data / registry record)"
+   "s": "gap",
+   "why": "Tinker: limited to High Tech, Metallic Frame, Cybernetic Body Parts, R.A.P.E, Transformative Mech Suit and Power Armor (claim check v52)"
   },
   "Physical|Active|Can Only be used Once Per Item during a Successful Short Rest or Long Rest. #3": {
    "s": "built",
@@ -45390,8 +45390,8 @@
    "where": "entry Brilliant Light (its data / registry record)"
   },
   "Curses|Corruption Stage: Blessed|Their Blessed presence is powerful enough to completely suppress both Miasma Infused and Damned Item": {
-   "s": "built",
-   "where": "entry Brilliant Light (its data / registry record)"
+   "s": "gap",
+   "why": "Brilliant Light: suppressing Miasma Infused and Damned Items Near them (claim check v52)"
   },
   "Curses|Sanctified Article|Active | Neutral Action | Cost: 1 AP": {
    "s": "built",
@@ -46990,8 +46990,8 @@
    "where": "entry Task (its data / registry record)"
   },
   "Curses|Triggered|Description Certain Phrases are given sinister meaning. Every single utterance of them makes them fe": {
-   "s": "built",
-   "where": "entry Triggered (its data / registry record)"
+   "s": "gap",
+   "why": "Triggered: a Phrase effective Once per Turn and the Incomplete State (the phrase counters are set by hand) (claim check v52)"
   },
   "Curses|Triggered|Horny Trigger Phrase | Permanent +1 to Every Sensitivity Roll": {
    "s": "built",
@@ -47094,12 +47094,12 @@
    "where": "Malicious Gift: meta line (requirements and costs read from it)"
   },
   "Curses|Corruption Stage: Sinful Or Higher|Embed an Item within their Inventory with One Curse Trait of their choosing, transforming it into a ": {
-   "s": "built",
-   "where": "entry Malicious Gift (its data / registry record)"
+   "s": "gap",
+   "why": "Malicious Gift: giving a matching Curse Trait to a Tsukumogami Item that already has a Curse (claim check v52)"
   },
   "Curses|Corruption Stage: Sinful Or Higher|Malignus can allow them to Target Items without needing them to be in their possession": {
-   "s": "built",
-   "where": "entry Malicious Gift (its data / registry record)"
+   "s": "gap",
+   "why": "Malicious Gift: Malignus allowing them to Target Items not in their possession (only Demonic's boost widens it) (claim check v52)"
   },
   "Curses|Active|Can afflict a Second Curse to an Opponent.": {
    "s": "built",
@@ -47134,8 +47134,8 @@
    "where": "entry Pestilence (its data / registry record)"
   },
   "Curses|Corruption Stage: Damned|Their Miasma is powerful enough to completely suppress both Miracle Infused and Blessed Items, Negat": {
-   "s": "built",
-   "where": "entry Pestilence (its data / registry record)"
+   "s": "gap",
+   "why": "Pestilence: suppressing Miracle Infused and Blessed Items Near them (claim check v52)"
   },
   "Curses|Profane Article|Active | Neutral Action | Cost: 1 AP": {
    "s": "built",

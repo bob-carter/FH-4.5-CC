@@ -507,9 +507,12 @@ const PROMPT_FN = {
     }
     const heldX = regRule(ST, "longEjacDelay") && (ST.ejac.delays | 0) > 3 ? 2 : 1;
     // Hold It In (user ruling 2026-11-24): past the 3rd Delay the Damage of the Sensitivity Roll that forced it is doubled too
+    // Sizeable Package / Massive Gonads / Colossal Stones (flag ejacX): Double / Triple / Quadruple Mana Loss & Damage Upon
+    // Forced Ejaculation: the Damage of the Sensitivity Roll that forced it is multiplied the same way (with Hold It In's ×2)
+    const dmgX = (C.flags.ejacX || 1) * heldX;
     let heldD = 0;
-    if (heldX > 1 && auto("sensDmg")) {
-      heldD = ((ST.roll.lastS || {}).dmg | 0) * (heldX - 1);
+    if (dmgX > 1 && auto("sensDmg")) {
+      heldD = ((ST.roll.lastS || {}).dmg | 0) * (dmgX - 1);
       if (heldD) {
         const mp = C.parts.find(p => p.n === "Main Body") ? "Main Body" : "Head";
         ST.hp[mp] = Math.max(0, C.hpOf(mp) - heldD);
@@ -569,6 +572,7 @@ const PROMPT_FN = {
       "Mana −" +
         mana * (C.flags.ejacX || 1) * heldX +
         (heldX > 1 ? " (held past 3 Delays: ×2" + (heldD ? ", +" + heldD + " Damage" : "") + ")" : "") +
+        (heldX === 1 && heldD ? " (+" + heldD + " Damage: ×" + dmgX + ")" : "") +
         " · PP " +
         b +
         " → " +
