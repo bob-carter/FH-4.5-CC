@@ -444,7 +444,12 @@ REG("Mana Barrier", {
   },
   // Heart Protection: a Barrier Roll after a failed Resistance Roll (not against Impregnation)
   chain(st, o, L, p) {
-    if (wallSpec(st, "Heart Protection") && L.length && L[L.length - 1] === "RES") return L.concat(["BAR"]);
+    // the chain is a list of groups (arrays of roll keys, encounter.js defenseChain): a Barrier group after a last Resistance group
+    if (!wallSpec(st, "Heart Protection") || !L.length) return;
+    const last = L[L.length - 1],
+      res = Array.isArray(last) ? last.includes("RES") : last === "RES";
+    const d = computeFor(st).dice;
+    if (res && (d.BAR | 0) > 0 && !d.disabled.has("BAR")) return L.concat([Array.isArray(last) ? ["BAR"] : "BAR"]);
   },
   // Barrier Guardian: a Near ally with it can make the Barrier Roll for them
   reaction: {

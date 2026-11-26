@@ -76,12 +76,12 @@
    "where": "engine.js compute: the Main Stats (HP, MM, MR, SP, PP max 1000, AP, TP, PD, SD, WC, Corruption, EP)"
   },
   "Base|Main Stats|Health Points (HP) A measurement of vitality. Depletion from Damage will make the Character suffer a": {
-   "s": "built",
-   "where": "engine.js compute: the Main Stats (HP, MM, MR, SP, PP max 1000, AP, TP, PD, SD, WC, Corruption, EP)"
+   "s": "text",
+   "why": "Main Stats: a description of the Stat (its rules are tested where they apply)"
   },
   "Base|Main Stats|Mana Meter (MM) A measurement of magical potential. Mana is used to power many different Spells, Cha": {
-   "s": "built",
-   "where": "engine.js compute: the Main Stats (HP, MM, MR, SP, PP max 1000, AP, TP, PD, SD, WC, Corruption, EP)"
+   "s": "text",
+   "why": "Main Stats: a description of the Stat (its rules are tested where they apply)"
   },
   "Base|Main Stats|Mana Recovery (MR) Determines how much Mana is Gained at the end of Every Post.": {
    "s": "built",
@@ -108,8 +108,8 @@
    "where": "engine.js compute: the Main Stats (HP, MM, MR, SP, PP max 1000, AP, TP, PD, SD, WC, Corruption, EP)"
   },
   "Base|Main Stats|Spell Damage (SD) A measurement of supernatural forces and delusions.": {
-   "s": "built",
-   "where": "engine.js compute: the Main Stats (HP, MM, MR, SP, PP max 1000, AP, TP, PD, SD, WC, Corruption, EP)"
+   "s": "text",
+   "why": "Main Stats: a description of the Stat (its rules are tested where they apply)"
   },
   "Base|Main Stats|Weight Capacity (WC) Determines how many Items one can carry on their person without being Encumbere": {
    "s": "built",
@@ -120,8 +120,8 @@
    "where": "engine.js compute: the Main Stats (HP, MM, MR, SP, PP max 1000, AP, TP, PD, SD, WC, Corruption, EP)"
   },
   "Base|Main Stats|Heroines, Villains, and Distinguished Exclusive Stat": {
-   "s": "built",
-   "where": "engine.js compute: the Main Stats (HP, MM, MR, SP, PP max 1000, AP, TP, PD, SD, WC, Corruption, EP)"
+   "s": "text",
+   "why": "Main Stats: a heading"
   },
   "Base|Main Stats|Experience Points (EP) Gained from Defeating Opponents. Earning enough will Level Up the Character.": {
    "s": "built",
@@ -240,8 +240,8 @@
    "where": "the Key Terms the mechanics use: Active / Passive, Ally / Opponent, Airborne / Grounded, Bound, Direct / True / Sexual Damage, Defeated, Disabled, Hidden, Inventory, Equipped, Single-Target / AOE / Omni"
   },
   "Base|Key Terms|Passive | Will automatically take effect. May require certain conditions to be met first.": {
-   "s": "built",
-   "where": "the Key Terms the mechanics use: Active / Passive, Ally / Opponent, Airborne / Grounded, Bound, Direct / True / Sexual Damage, Defeated, Disabled, Hidden, Inventory, Equipped, Single-Target / AOE / Omni"
+   "s": "text",
+   "why": "Key Terms: a definition used by other rules (tested with them)"
   },
   "Base|Key Terms|Ally | Any Character aligned with another Character.": {
    "s": "built",
@@ -252,8 +252,8 @@
    "where": "the Key Terms the mechanics use: Active / Passive, Ally / Opponent, Airborne / Grounded, Bound, Direct / True / Sexual Damage, Defeated, Disabled, Hidden, Inventory, Equipped, Single-Target / AOE / Omni"
   },
   "Base|Key Terms|Airborne | Take to the air. Unless they approach, it is not possible for Any Character to get Near t": {
-   "s": "built",
-   "where": "the Key Terms the mechanics use: Active / Passive, Ally / Opponent, Airborne / Grounded, Bound, Direct / True / Sexual Damage, Defeated, Disabled, Hidden, Inventory, Equipped, Single-Target / AOE / Omni"
+   "s": "gap",
+   "why": "Key Terms: Airborne: nothing stops a Character from moving Near an Airborne one (claim check v45)"
   },
   "Base|Key Terms|Grounded | Feet firmly planted. All Characters are Grounded by Default and can be approached.": {
    "s": "built",
@@ -264,56 +264,56 @@
    "where": "the Key Terms the mechanics use: Active / Passive, Ally / Opponent, Airborne / Grounded, Bound, Direct / True / Sexual Damage, Defeated, Disabled, Hidden, Inventory, Equipped, Single-Target / AOE / Omni"
   },
   "Base|Key Terms|Direct Damage | Any Damage from Attacks.": {
-   "s": "built",
-   "where": "the Key Terms the mechanics use: Active / Passive, Ally / Opponent, Airborne / Grounded, Bound, Direct / True / Sexual Damage, Defeated, Disabled, Hidden, Inventory, Equipped, Single-Target / AOE / Omni"
+   "s": "text",
+   "why": "Key Terms: a definition used by other rules (tested with them)"
   },
   "Base|Key Terms|True Damage | Damage unaffected by Shields, Armor, Barriers, and Damage Negation.": {
    "s": "built",
    "where": "the Key Terms the mechanics use: Active / Passive, Ally / Opponent, Airborne / Grounded, Bound, Direct / True / Sexual Damage, Defeated, Disabled, Hidden, Inventory, Equipped, Single-Target / AOE / Omni"
   },
   "Base|Key Terms|Sexual Damage | Any Damage from Sensitivity Rolls.": {
-   "s": "built",
-   "where": "the Key Terms the mechanics use: Active / Passive, Ally / Opponent, Airborne / Grounded, Bound, Direct / True / Sexual Damage, Defeated, Disabled, Hidden, Inventory, Equipped, Single-Target / AOE / Omni"
+   "s": "text",
+   "why": "Key Terms: a definition used by other rules (tested with them)"
   },
   "Base|Key Terms|Defeated | Character can no longer make Any Action.": {
    "s": "gap",
    "why": "Defeated: a Defeated character can still make Actions (Defeat is shown and read by other rules, but no Action is disabled) (claim check v37 sample)"
   },
   "Base|Key Terms|Disabled | Character can no longer make a Specific Action.": {
-   "s": "built",
-   "where": "the Key Terms the mechanics use: Active / Passive, Ally / Opponent, Airborne / Grounded, Bound, Direct / True / Sexual Damage, Defeated, Disabled, Hidden, Inventory, Equipped, Single-Target / AOE / Omni"
+   "s": "text",
+   "why": "Key Terms: a definition used by other rules (tested with them)"
   },
   "Base|Key Terms|Hidden | Character or Item cannot be Targeted by Opponents or Allies.": {
    "s": "built",
    "where": "fixed in v0.6.4.9 (Phase 1 sample failure); rules check p1.hidden"
   },
   "Base|Key Terms|Inventory | Any Item in the Character's possession.": {
-   "s": "built",
-   "where": "the Key Terms the mechanics use: Active / Passive, Ally / Opponent, Airborne / Grounded, Bound, Direct / True / Sexual Damage, Defeated, Disabled, Hidden, Inventory, Equipped, Single-Target / AOE / Omni"
+   "s": "text",
+   "why": "Key Terms: a definition used by other rules (tested with them)"
   },
   "Base|Key Terms|Equipped | Any Item being Held or Worn.": {
    "s": "built",
    "where": "the Key Terms the mechanics use: Active / Passive, Ally / Opponent, Airborne / Grounded, Bound, Direct / True / Sexual Damage, Defeated, Disabled, Hidden, Inventory, Equipped, Single-Target / AOE / Omni"
   },
   "Base|Key Terms|Single-Target | One Character, Body Part, or Item can be affected.": {
-   "s": "built",
-   "where": "the Key Terms the mechanics use: Active / Passive, Ally / Opponent, Airborne / Grounded, Bound, Direct / True / Sexual Damage, Defeated, Disabled, Hidden, Inventory, Equipped, Single-Target / AOE / Omni"
+   "s": "text",
+   "why": "Key Terms: a definition used by other rules (tested with them)"
   },
   "Base|Key Terms|AOE | All Characters or Items in a Group can be affected.": {
    "s": "built",
    "where": "the Key Terms the mechanics use: Active / Passive, Ally / Opponent, Airborne / Grounded, Bound, Direct / True / Sexual Damage, Defeated, Disabled, Hidden, Inventory, Equipped, Single-Target / AOE / Omni"
   },
   "Base|Key Terms|Omni | All Characters or Items can be affected.": {
-   "s": "built",
-   "where": "the Key Terms the mechanics use: Active / Passive, Ally / Opponent, Airborne / Grounded, Bound, Direct / True / Sexual Damage, Defeated, Disabled, Hidden, Inventory, Equipped, Single-Target / AOE / Omni"
+   "s": "text",
+   "why": "Key Terms: a definition used by other rules (tested with them)"
   },
   "Base|Key Terms|Heroines, Villains, & Distinguished Default Stats": {
-   "s": "built",
-   "where": "engine.js newState / compute: default stats and Corruption by character type"
+   "s": "text",
+   "why": "Key Terms: a heading and the introduction to the Character Types"
   },
   "Base|Key Terms|There are Four Character Types within the Game. Heroines who fight for the side of justice, Villains": {
-   "s": "built",
-   "where": "engine.js newState / compute: default stats and Corruption by character type"
+   "s": "text",
+   "why": "Key Terms: a heading and the introduction to the Character Types"
   },
   "Base|Default Stats|Health Points (HP) | 200": {
    "s": "built",
@@ -920,8 +920,8 @@
    "where": "targetable body parts, the Head / Arm / Leg penalties (engine.js HUMAN_PARTS), Nipples and Clit from 150 PP (ui.js warning)"
   },
   "Base|Body Part Interaction|Head | Attack | Curse": {
-   "s": "built",
-   "where": "targetable body parts, the Head / Arm / Leg penalties (engine.js HUMAN_PARTS), Nipples and Clit from 150 PP (ui.js warning)"
+   "s": "gap",
+   "why": "Body Part Interaction: what a roll may target isn't limited (a Grapple can target the Head and the Tongue, a Curse the Horns and Tongue, an Attack or Grapple the Snake Body): Open ruling question, since Gags are placed by targeting the Head (claim check v45)"
   },
   "Base|Body Part Interaction|Arms | Attack | Grapple | Curse": {
    "s": "built",
@@ -976,12 +976,12 @@
    "where": "non-human body parts as targets (engine.js parts from Characteristics)"
   },
   "Base|Body Part Interaction|Horns | Attack | Grapple": {
-   "s": "built",
-   "where": "non-human body parts as targets (engine.js parts from Characteristics)"
+   "s": "gap",
+   "why": "Body Part Interaction: what a roll may target isn't limited (a Grapple can target the Head and the Tongue, a Curse the Horns and Tongue, an Attack or Grapple the Snake Body): Open ruling question, since Gags are placed by targeting the Head (claim check v45)"
   },
   "Base|Body Part Interaction|Tongue | Attack (Beast Tongue: Extremely Long)": {
-   "s": "built",
-   "where": "non-human body parts as targets (engine.js parts from Characteristics)"
+   "s": "gap",
+   "why": "Body Part Interaction: what a roll may target isn't limited (a Grapple can target the Head and the Tongue, a Curse the Horns and Tongue, an Attack or Grapple the Snake Body): Open ruling question, since Gags are placed by targeting the Head (claim check v45)"
   },
   "Base|Body Part Interaction|Tail | Attack | Grapple | Lewd | Curse": {
    "s": "built",
@@ -996,8 +996,8 @@
    "where": "non-human body parts as targets (engine.js parts from Characteristics)"
   },
   "Base|Body Part Interaction|Snake Body | Lewd | Curse. Can only Bound by Grapple Roll Traits, Characteristics, or Pacification E": {
-   "s": "built",
-   "where": "non-human body parts as targets (engine.js parts from Characteristics)"
+   "s": "gap",
+   "why": "Body Part Interaction: what a roll may target isn't limited (a Grapple can target the Head and the Tongue, a Curse the Horns and Tongue, an Attack or Grapple the Snake Body): Open ruling question, since Gags are placed by targeting the Head (claim check v45)"
   },
   "Base|Condensing AP For Roleplay|It can be difficult to write a satisfying narrative with a Character who possesses an excess of AP t": {
    "s": "flavour",
@@ -1881,8 +1881,8 @@
    "where": "EP by Level difference (ui.js EP picker)"
   },
   "Base|Experience Points & Level Up|-5 Or Below | 0 EP": {
-   "s": "built",
-   "where": "EP by Level difference (ui.js EP picker)"
+   "s": "text",
+   "why": "EP table: −5 Or Below gives 0 EP, so nothing is awarded (the award list has no 0 option)"
   },
   "Base|Experience Points & Level Up|For Parties with Multiple Characters, EP is split among them all. The Amount delegated to Each Chara": {
    "s": "text",
@@ -2445,8 +2445,8 @@
    "where": "Lactation: its causes, Milk Jugs and Mana lost (MM ÷ 25, or HP ÷ 5 at 0 Mana), Milk uses (reg/ Lactation, items)"
   },
   "Base|Lactation|- Cybernetics: Breast Mod": {
-   "s": "built",
-   "where": "Lactation: its causes, Milk Jugs and Mana lost (MM ÷ 25, or HP ÷ 5 at 0 Mana), Milk uses (reg/ Lactation, items)"
+   "s": "gap",
+   "why": "Lactation: Cybernetics: Breast Mod (Dispenser) doesn't make them Lactate (and Milk Tap's +10 MJ isn't built) (claim check v45)"
   },
   "Base|Lactation|- Dribble": {
    "s": "built",
@@ -2485,8 +2485,8 @@
    "where": "Lactation: its causes, Milk Jugs and Mana lost (MM ÷ 25, or HP ÷ 5 at 0 Mana), Milk uses (reg/ Lactation, items)"
   },
   "Base|Lactation|- S.P.L.U.R": {
-   "s": "built",
-   "where": "Lactation: its causes, Milk Jugs and Mana lost (MM ÷ 25, or HP ÷ 5 at 0 Mana), Milk uses (reg/ Lactation, items)"
+   "s": "gap",
+   "why": "Lactation: S.P.L.U.R has no record: no Milk applications or gathering (claim check v45)"
   },
   "Base|Lactation|- Lactokinesis Spells": {
    "s": "built",
@@ -2497,24 +2497,24 @@
    "where": "Lactation: its causes, Milk Jugs and Mana lost (MM ÷ 25, or HP ÷ 5 at 0 Mana), Milk uses (reg/ Lactation, items)"
   },
   "Base|Lactation|- Thermos": {
-   "s": "built",
-   "where": "Lactation: its causes, Milk Jugs and Mana lost (MM ÷ 25, or HP ÷ 5 at 0 Mana), Milk uses (reg/ Lactation, items)"
+   "s": "gap",
+   "why": "Lactation: the Thermos has no record: it doesn't gather Milk (claim check v45)"
   },
   "Base|Lactation|- S.P.L.U.R #2": {
-   "s": "built",
-   "where": "Lactation: its causes, Milk Jugs and Mana lost (MM ÷ 25, or HP ÷ 5 at 0 Mana), Milk uses (reg/ Lactation, items)"
+   "s": "gap",
+   "why": "Lactation: S.P.L.U.R has no record: no Milk applications or gathering (claim check v45)"
   },
   "Base|Lactation|- Dribble #2": {
    "s": "built",
    "where": "Lactation: its causes, Milk Jugs and Mana lost (MM ÷ 25, or HP ÷ 5 at 0 Mana), Milk uses (reg/ Lactation, items)"
   },
   "Base|Impregnation|Every time a Womb is filled with Semen, there is a chance her belly will become swollen with childre": {
-   "s": "built",
-   "where": "Impregnation Resistance (10 per consecutive Creampie) and the Mana Barrier option (actions.js)"
+   "s": "gap",
+   "why": "Impregnation: the Resistance Roll against Impregnation (Lewd / Violate Dice + 10 × consecutive Creampies) is resolved by hand (claim check v45)"
   },
   "Base|Impregnation|Resistance Roll > or = Opponent Lewd or Violate Dice + (10 x Number of Consecutive Creampies During ": {
-   "s": "built",
-   "where": "Impregnation Resistance (10 per consecutive Creampie) and the Mana Barrier option (actions.js)"
+   "s": "gap",
+   "why": "Impregnation: the Resistance Roll against Impregnation (Lewd / Violate Dice + 10 × consecutive Creampies) is resolved by hand (claim check v45)"
   },
   "Base|Impregnation|As a desperate measure, a Mana Barrier can be used to protect her womb from insemination. However, i": {
    "s": "gap",
@@ -2533,12 +2533,12 @@
    "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
   },
   "Base|Impregnation|Regardless of which type of Pregnancy is chosen, both will begin Five Turns after the Character has ": {
-   "s": "built",
-   "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
+   "s": "gap",
+   "why": "Impregnation: Pregnancy starts at once, not Five Turns after being Impregnated (claim check v45)"
   },
   "Base|Impregnation|Stage 1 (Slow: Turns 1-20 | Fast: Turns 1-2)": {
-   "s": "built",
-   "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
+   "s": "gap",
+   "why": "Pregnancy stages: Slow reaches each Stage one turn early (Stage 2 at turn 20, the rule says 21-40); the Fast ranges overlap (Turns 1-2, 2-4 …): Open ruling question (claim check v45)"
   },
   "Base|Impregnation|Tiredness | -4 to Attack, Grapple, Evasion, Escape, Struggle, and Resistance Rolls.": {
    "s": "built",
@@ -2557,8 +2557,8 @@
    "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
   },
   "Base|Impregnation|Stage 2 (Slow: Turns 21-40 | Fast: Turns 2-4)": {
-   "s": "built",
-   "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
+   "s": "gap",
+   "why": "Pregnancy stages: Slow reaches each Stage one turn early (Stage 2 at turn 20, the rule says 21-40); the Fast ranges overlap (Turns 1-2, 2-4 …): Open ruling question (claim check v45)"
   },
   "Base|Impregnation|Tiredness | -8 to Attack, Grapple, Evasion, Escape, Struggle, and Resistance Rolls.": {
    "s": "built",
@@ -2581,8 +2581,8 @@
    "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
   },
   "Base|Impregnation|Stage 3 (Slow: Turns 41-60 | Fast: Turns 4-6)": {
-   "s": "built",
-   "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
+   "s": "gap",
+   "why": "Pregnancy stages: Slow reaches each Stage one turn early (Stage 2 at turn 20, the rule says 21-40); the Fast ranges overlap (Turns 1-2, 2-4 …): Open ruling question (claim check v45)"
   },
   "Base|Impregnation|Tiredness | -12 to Attack, Grapple, Evasion, Escape, Struggle, and Resistance Rolls.": {
    "s": "built",
@@ -2609,8 +2609,8 @@
    "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
   },
   "Base|Impregnation|Stage 4 (Slow: Turns 61-80 | Fast: Turns 6-8)": {
-   "s": "built",
-   "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
+   "s": "gap",
+   "why": "Pregnancy stages: Slow reaches each Stage one turn early (Stage 2 at turn 20, the rule says 21-40); the Fast ranges overlap (Turns 1-2, 2-4 …): Open ruling question (claim check v45)"
   },
   "Base|Impregnation|Tiredness | -16 to Attack, Grapple, Evasion, Escape, Struggle, and Resistance Rolls.": {
    "s": "built",
@@ -2637,12 +2637,12 @@
    "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
   },
   "Base|Impregnation|Baby Bump | Her enlarged belly makes performing Actions difficult. The Character must make a Success": {
-   "s": "built",
-   "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
+   "s": "gap",
+   "why": "Pregnancy: Baby Bump's d2 roll at the start of every turn is only shown on the sheet, not rolled or applied (claim check v45)"
   },
   "Base|Impregnation|Stage 5 (Slow: Turns 81-100+ | Fast: Turns 8-10+)": {
-   "s": "built",
-   "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
+   "s": "gap",
+   "why": "Pregnancy stages: Slow reaches each Stage one turn early (Stage 2 at turn 20, the rule says 21-40); the Fast ranges overlap (Turns 1-2, 2-4 …): Open ruling question (claim check v45)"
   },
   "Base|Impregnation|Tiredness | -20 to Attack, Grapple, Evasion, Escape, Struggle, and Resistance Rolls.": {
    "s": "built",
@@ -2669,12 +2669,12 @@
    "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
   },
   "Base|Impregnation|Baby Bump | Her enlarged belly makes performing Actions difficult. The Character must make a Success #2": {
-   "s": "built",
-   "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
+   "s": "gap",
+   "why": "Pregnancy: Baby Bump's d2 roll at the start of every turn is only shown on the sheet, not rolled or applied (claim check v45)"
   },
   "Base|Impregnation|Pregnancy Glow | Her debilitating state is now obvious to Opponents, encouraging them. +1 AP to All ": {
-   "s": "built",
-   "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
+   "s": "gap",
+   "why": "Pregnancy Glow: +1 AP to Opponents who Target her is only shown on the sheet (claim check v45)"
   },
   "Base|Impregnation|Squeezing Contractions | Threshold for Ejaculation for Cocks or Tentacles Penetrating her Pussy is l": {
    "s": "built",
@@ -3693,40 +3693,40 @@
    "where": "Near / Far / Distant and their penalties (positions.js)"
   },
   "Base|Distant|Below is the general format for how Position is displayed:": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
+   "s": "text",
+   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
   },
   "Base|Distant|- Character / Group": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
+   "s": "text",
+   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
   },
   "Base|Distant|- Members (Group Only)": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
+   "s": "text",
+   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
   },
   "Base|Distant|- Character A": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
+   "s": "text",
+   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
   },
   "Base|Distant|- Character B": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
+   "s": "text",
+   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
   },
   "Base|Distant|- Distant": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
+   "s": "text",
+   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
   },
   "Base|Distant|- Character / Group #2": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
+   "s": "text",
+   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
   },
   "Base|Distant|- Far": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
+   "s": "text",
+   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
   },
   "Base|Distant|- Character / Group #3": {
-   "s": "built",
-   "where": "positions shown by group (positions.js layout); worked examples"
+   "s": "text",
+   "why": "Positions: the general display format; the sheet shows each Group as a card with its members and every other Group's Far / Distant"
   },
   "Base|Distant|All Characters, regardless of their Role, are considered part of a Group if they are Near each other": {
    "s": "built",
@@ -4033,8 +4033,8 @@
    "where": "Group Modifiers and movement for Harmonized, Threatened, Outnumber, Surrounded (positions.js)"
   },
   "Base|Movement|Moving Characters will be forced to make an Escape Roll before they Post. This Roll can be Challenge": {
-   "s": "built",
-   "where": "Group Modifiers and movement for Harmonized, Threatened, Outnumber, Surrounded (positions.js)"
+   "s": "gap",
+   "why": "Threatened movement: moving only shows a warning; there is no Escape Roll, no Challenge by a Near Opponent's Offensive Roll, and a failure doesn't keep them in place (claim check v45 sample)"
   },
   "Base|Group Modifiers|No Bonuses or Penalties for Characters.": {
    "s": "built",
@@ -4243,52 +4243,52 @@
    "where": "Horde Group Dynamics by Unit Size: Harmonized / Outnumber Offensive, Surrounded Evasion / Barrier (positions.js)"
   },
   "Base|Harmonized|Team | +2 | +1": {
-   "s": "built",
-   "where": "Horde Group Dynamics by Unit Size: Harmonized / Outnumber Offensive, Surrounded Evasion / Barrier (positions.js)"
+   "s": "gap",
+   "why": "Enemy Horde Harmonized: the Movement column (+2 to +24 by Unit Size) isn't built (moving together gives +2 per ally); the Group column is (claim check v45)"
   },
   "Base|Harmonized|Squad | +4 | +2": {
-   "s": "built",
-   "where": "Horde Group Dynamics by Unit Size: Harmonized / Outnumber Offensive, Surrounded Evasion / Barrier (positions.js)"
+   "s": "gap",
+   "why": "Enemy Horde Harmonized: the Movement column (+2 to +24 by Unit Size) isn't built (moving together gives +2 per ally); the Group column is (claim check v45)"
   },
   "Base|Harmonized|Section | +6 | +3": {
-   "s": "built",
-   "where": "Horde Group Dynamics by Unit Size: Harmonized / Outnumber Offensive, Surrounded Evasion / Barrier (positions.js)"
+   "s": "gap",
+   "why": "Enemy Horde Harmonized: the Movement column (+2 to +24 by Unit Size) isn't built (moving together gives +2 per ally); the Group column is (claim check v45)"
   },
   "Base|Harmonized|Platoon | +8 | +4": {
-   "s": "built",
-   "where": "Horde Group Dynamics by Unit Size: Harmonized / Outnumber Offensive, Surrounded Evasion / Barrier (positions.js)"
+   "s": "gap",
+   "why": "Enemy Horde Harmonized: the Movement column (+2 to +24 by Unit Size) isn't built (moving together gives +2 per ally); the Group column is (claim check v45)"
   },
   "Base|Harmonized|Company | +10 | +5": {
-   "s": "built",
-   "where": "Horde Group Dynamics by Unit Size: Harmonized / Outnumber Offensive, Surrounded Evasion / Barrier (positions.js)"
+   "s": "gap",
+   "why": "Enemy Horde Harmonized: the Movement column (+2 to +24 by Unit Size) isn't built (moving together gives +2 per ally); the Group column is (claim check v45)"
   },
   "Base|Harmonized|Battalion | +12 | +6": {
-   "s": "built",
-   "where": "Horde Group Dynamics by Unit Size: Harmonized / Outnumber Offensive, Surrounded Evasion / Barrier (positions.js)"
+   "s": "gap",
+   "why": "Enemy Horde Harmonized: the Movement column (+2 to +24 by Unit Size) isn't built (moving together gives +2 per ally); the Group column is (claim check v45)"
   },
   "Base|Harmonized|Brigade | +14 | +7": {
-   "s": "built",
-   "where": "Horde Group Dynamics by Unit Size: Harmonized / Outnumber Offensive, Surrounded Evasion / Barrier (positions.js)"
+   "s": "gap",
+   "why": "Enemy Horde Harmonized: the Movement column (+2 to +24 by Unit Size) isn't built (moving together gives +2 per ally); the Group column is (claim check v45)"
   },
   "Base|Harmonized|Division | +16 | +8": {
-   "s": "built",
-   "where": "Horde Group Dynamics by Unit Size: Harmonized / Outnumber Offensive, Surrounded Evasion / Barrier (positions.js)"
+   "s": "gap",
+   "why": "Enemy Horde Harmonized: the Movement column (+2 to +24 by Unit Size) isn't built (moving together gives +2 per ally); the Group column is (claim check v45)"
   },
   "Base|Harmonized|Corps | +18 | +9": {
-   "s": "built",
-   "where": "Horde Group Dynamics by Unit Size: Harmonized / Outnumber Offensive, Surrounded Evasion / Barrier (positions.js)"
+   "s": "gap",
+   "why": "Enemy Horde Harmonized: the Movement column (+2 to +24 by Unit Size) isn't built (moving together gives +2 per ally); the Group column is (claim check v45)"
   },
   "Base|Harmonized|Field Army | +20 | +10": {
-   "s": "built",
-   "where": "Horde Group Dynamics by Unit Size: Harmonized / Outnumber Offensive, Surrounded Evasion / Barrier (positions.js)"
+   "s": "gap",
+   "why": "Enemy Horde Harmonized: the Movement column (+2 to +24 by Unit Size) isn't built (moving together gives +2 per ally); the Group column is (claim check v45)"
   },
   "Base|Harmonized|Army Group | +22 | +11": {
-   "s": "built",
-   "where": "Horde Group Dynamics by Unit Size: Harmonized / Outnumber Offensive, Surrounded Evasion / Barrier (positions.js)"
+   "s": "gap",
+   "why": "Enemy Horde Harmonized: the Movement column (+2 to +24 by Unit Size) isn't built (moving together gives +2 per ally); the Group column is (claim check v45)"
   },
   "Base|Harmonized|Army Region | +24 | +12": {
-   "s": "built",
-   "where": "Horde Group Dynamics by Unit Size: Harmonized / Outnumber Offensive, Surrounded Evasion / Barrier (positions.js)"
+   "s": "gap",
+   "why": "Enemy Horde Harmonized: the Movement column (+2 to +24 by Unit Size) isn't built (moving together gives +2 per ally); the Group column is (claim check v45)"
   },
   "Base|(Only Applies To Enemy Hoard)|Team | +1": {
    "s": "built",
@@ -17609,8 +17609,8 @@
    "where": "Take: a Grapple aimed at a Wearable item at 0 ID takes it (take.js, v0.5.16.0) (gap reason reconciled 2026-11-15)"
   },
   "Items|Wearable|All Wearable Items can be Held, but their effects cannot be used unless Equipped as a Wearable.": {
-   "s": "built",
-   "where": "Held, Wearable: one Held Item per limb, dropped when the limb is bound or damaged, limited actions (holds.js, reg)"
+   "s": "gap",
+   "why": "Wearable Items: a Wearable can't be Held (carried in a limb) without being worn; only worn ones have their effects (claim check v45 sample)"
   },
   "Items|Wearable Types|There are Five Types of Wearable Items; Body Adornments, Underclothes, Outerwear, Overwear, and Over": {
    "s": "built",
@@ -19102,16 +19102,16 @@
    "where": "Gags prevent the listed voice actions (reg/item.js)"
   },
   "Items|Gags|- Autosuggestion": {
-   "s": "built",
-   "where": "Gags prevent the listed voice actions (reg/item.js)"
+   "s": "gap",
+   "why": "Gags: Autosuggestion, Command and Task aren't stopped when the one using them is gagged (claim check v45)"
   },
   "Items|Gags|- Command": {
-   "s": "built",
-   "where": "Gags prevent the listed voice actions (reg/item.js)"
+   "s": "gap",
+   "why": "Gags: Autosuggestion, Command and Task aren't stopped when the one using them is gagged (claim check v45)"
   },
   "Items|Gags|- Task": {
-   "s": "built",
-   "where": "Gags prevent the listed voice actions (reg/item.js)"
+   "s": "gap",
+   "why": "Gags: Autosuggestion, Command and Task aren't stopped when the one using them is gagged (claim check v45)"
   },
   "Items|Gags|- Triggered": {
    "s": "gap",
@@ -34293,8 +34293,8 @@
    "where": "Mana Barrier: Barrier Rolls after a failed Evasion, Mana cost, shattering doubles what follows, the nine Specialties (advanced.js ADV Mana Barrier, encounter.js barrierResult)"
   },
   "Soul|Counter Barrier|A Successful Barrier Roll will give them the opportunity to retaliate with a Mana Blast at the Oppon": {
-   "s": "built",
-   "where": "Mana Barrier: Barrier Rolls after a failed Evasion, Mana cost, shattering doubles what follows, the nine Specialties (advanced.js ADV Mana Barrier, encounter.js barrierResult)"
+   "s": "gap",
+   "why": "Counter Barrier: the Mana Blast always goes to the Main Body; choosing the Body Part is by hand (claim check v45)"
   },
   "Soul|Counter Barrier|The Mana Blast can be avoided with a Reactionary Roll against the Barrier Roll or Defended against.": {
    "s": "built",
@@ -34309,8 +34309,8 @@
    "where": "Mana Barrier: Barrier Rolls after a failed Evasion, Mana cost, shattering doubles what follows, the nine Specialties (advanced.js ADV Mana Barrier, encounter.js barrierResult)"
   },
   "Soul|Bounce|All Combat Spells can be Reflected back at an Opponent with a Successful Barrier Roll. Non-Damaging ": {
-   "s": "built",
-   "where": "Mana Barrier: Barrier Rolls after a failed Evasion, Mana cost, shattering doubles what follows, the nine Specialties (advanced.js ADV Mana Barrier, encounter.js barrierResult)"
+   "s": "gap",
+   "why": "Bounce: a Non-Damaging Spell is reflected only on a successful Barrier Roll of 50 or more, not on Any Barrier Roll 50 or Above: Open ruling question (claim check v45)"
   },
   "Soul|Bounce|Reflected Combat Spells can be avoided with a Reactionary Roll against the Barrier Roll or defended ": {
    "s": "built",
@@ -34325,8 +34325,8 @@
    "where": "Mana Barrier: Barrier Rolls after a failed Evasion, Mana cost, shattering doubles what follows, the nine Specialties (advanced.js ADV Mana Barrier, encounter.js barrierResult)"
   },
   "Soul|Heart Protection|Cannot be used to protect against Impregnation.": {
-   "s": "built",
-   "where": "Mana Barrier: Barrier Rolls after a failed Evasion, Mana cost, shattering doubles what follows, the nine Specialties (advanced.js ADV Mana Barrier, encounter.js barrierResult)"
+   "s": "gap",
+   "why": "Heart Protection: Impregnation is resolved by hand, so nothing keeps it from protecting against Impregnation (claim check v45)"
   },
   "Soul|Barrier Burst|By focusing and concentrating power into their Mana Barrier, they can rapidly expand it from their b": {
    "s": "built",

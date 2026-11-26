@@ -10822,20 +10822,7 @@
    "q": "Elemental Status Effects can be prevented before they can take Effect or be prematurely ended with a Successful Resistance Roll against the Original Offensive Roll Once Every Turn."
   }
  ],
- "lact.spray": [
-  {
-   "b": "Base",
-   "q": "the Character will be forced to spray out their Milk and Mana whenever they make a Breasts or Nipples Sensitivity Roll."
-  },
-  {
-   "b": "Base",
-   "q": "Total Max MM ÷ 25 = MJ & Mana Lost (Rounded Down) x Number of Lactating Causing Effects"
-  },
-  {
-   "b": "Base",
-   "q": "For Characters who have 0 Mana, they will instead use a Different Formula: … Total Max HP ÷ 5 = MJ x Number of Lactating Causing Effects"
-  }
- ],
+ "lact.spray": [{"b":"Base","q":"the Character will be forced to spray out their Milk and Mana whenever they make a Breasts or Nipples Sensitivity Roll."},{"b":"Base","q":"Total Max MM ÷ 25 = MJ & Mana Lost (Rounded Down) x Number of Lactating Causing Effects"},{"b":"Base","q":"For Characters who have 0 Mana, they will instead use a Different Formula: … Total Max HP ÷ 5 = MJ x Number of Lactating Causing Effects"},{"b":"Base","q":"Milk is measured as Milk Jugs (MJ) and Mana Lost is Determined by the following Formula:"}],
  "semen.mana": [
   {
    "b": "Base",
@@ -26568,28 +26555,7 @@
    "q": "Lingering Rest Duration | 1"
   }
  ],
- "v29.apoUse": [
-  {
-   "b": "Soul",
-   "q": "There are Four Ways a Concoction can be applied:"
-  },
-  {
-   "b": "Soul",
-   "q": "1. Drink it. This will apply the Effects of the Concoction onto the Character."
-  },
-  {
-   "b": "Soul",
-   "q": "There are a large variety of Effects that can be crafted and poured into a Vial. A Vial can hold a Concoction with Multiple Effects. The Same Effect can be used Multiple Times within a Concoction."
-  },
-  {
-   "b": "Soul",
-   "q": "Below is a List of Effects that a Concoction may have. All Effects have Positive and Negative Version. Each Version is considered its own Separate Effect and Count as One Effect in itself."
-  },
-  {
-   "b": "Soul",
-   "q": "Milk sourced from Characters can also be used in Concoctions. It will be considered One Effect, but in exchange will Double All Effects of the Concoction it is a part of. Requires 25 MJ."
-  }
- ],
+ "v29.apoUse": [{"b":"Soul","q":"There are Four Ways a Concoction can be applied:"},{"b":"Soul","q":"1. Drink it. This will apply the Effects of the Concoction onto the Character."},{"b":"Soul","q":"There are a large variety of Effects that can be crafted and poured into a Vial. A Vial can hold a Concoction with Multiple Effects. The Same Effect can be used Multiple Times within a Concoction."},{"b":"Soul","q":"Below is a List of Effects that a Concoction may have. All Effects have Positive and Negative Version. Each Version is considered its own Separate Effect and Count as One Effect in itself."},{"b":"Soul","q":"Milk sourced from Characters can also be used in Concoctions. It will be considered One Effect, but in exchange will Double All Effects of the Concoction it is a part of. Requires 25 MJ."},{"b":"Base","q":"Milk has applications with the following: - Apothecary"}],
  "v29.apoEffects": [
   {
    "b": "Soul",
@@ -33371,12 +33337,6 @@
    "q": "Dingleberries | Two small fruits. | +8 Curse Resistance -15 Lewd or Violate Impregnation Roll -250 Max Mana Meter."
   }
  ],
- "s44.effBarrier": [
-  {
-   "b": "Soul",
-   "q": "Characters can choose to use a 50 Sided Dice in place of the Default Dice Size for a Barrier Roll. Additionally, the 100 Mana threshold for initiating a Barrier Roll is lowered to 50 Mana."
-  }
- ],
  "s44.lockOn": [
   {
    "b": "Magic",
@@ -33387,6 +33347,393 @@
   {
    "b": "Physical",
    "q": "No time to find a telephone booth! -1 AP Cost for Equipping and Unequipping Clothing."
+  }
+ ],
+ "v45.posGroups": [
+  {
+   "b": "Base",
+   "q": "All Characters, regardless of their Role, are considered part of a Group if they are Near each other. Characters who are Far or Distant cannot be part of a Group."
+  }
+ ],
+ "v45.posDistant1": [{"b":"Base","q":"1. There are One Heroine and Two Enemies. Heroine A is Alone and Far from Enemy A. Enemy A and B are Near each other. - Group 1 - Members - Enemy A - Enemy B - Far - Heroine A - Heroine A - Far - Group 1"}],
+ "v45.posDistant2": [{"b":"Base","q":"2. There are Two Heroines, One Enemy, and One Villain. Heroine A is Near Heroine B and Far from Enemy A. Enemy A and Villain A are Near each other. Heroine A and B are Near each other. - Group 1 - Members - Enemy A - Villain A - Far - Group 2 - Group 2 - Members - Heroine A - Heroine B - Far - Group 1"}],
+ "v45.posNear1": [{"b":"Base","q":"1. There are One Heroine, One Enemy, and One Villain. Heroine A is Alone and Distant from Villain A. Enemy A is Alone and Far from Heroine A. Villain A is Alone and Far from Enemy A. - Heroine A - Far - Enemy A - Distant - Villain A - Enemy A - Far - Heroine A - Villain A - Villain A - Far - Enemy A - Distant - Heroine A"}],
+ "v45.posNear2": [{"b":"Base","q":"Any Position to Near - Characters become part of a Group and inherit the Same Positions as the Character or Group they are Near."},{"b":"Base","q":"switching her Position relative of Villain A from Distant to Far for 1 AP. - Group 1 - Members - Enemy A - Heroine A - Far - Villain A - Villain A - Far - Group 1"},{"b":"Base","q":"Grounded | Feet firmly planted. All Characters are Grounded by Default and can be approached."}],
+ "v45.posNear3": [{"b":"Base","q":"3. Alternatively, Heroine A can select Villain A as a Target to move closer to and form a Group with them, spending 2 AP at once. - Group 1 - Members - Villain A - Heroine A - Far - Enemy A - Enemy A - Far - Group 1"}],
+ "v45.clothPen": [
+  {
+   "b": "Base",
+   "q": "Head | -40"
+  },
+  {
+   "b": "Base",
+   "q": "Shoulders | -5"
+  },
+  {
+   "b": "Base",
+   "q": "Upper Arm | -5"
+  },
+  {
+   "b": "Base",
+   "q": "Lower Arm | -5"
+  },
+  {
+   "b": "Base",
+   "q": "Chest | 0"
+  },
+  {
+   "b": "Base",
+   "q": "Stomach | 0"
+  },
+  {
+   "b": "Base",
+   "q": "Genitalia | 0"
+  },
+  {
+   "b": "Base",
+   "q": "Ass | 0"
+  },
+  {
+   "b": "Base",
+   "q": "Hips | -10"
+  },
+  {
+   "b": "Base",
+   "q": "Upper Leg | -10"
+  },
+  {
+   "b": "Base",
+   "q": "Lower Leg | -10"
+  }
+ ],
+ "v45.layerSen": [
+  {
+   "b": "Base",
+   "q": "Underclothes | -4"
+  },
+  {
+   "b": "Base",
+   "q": "Outerwear | -6"
+  },
+  {
+   "b": "Base",
+   "q": "Overwear | -10"
+  },
+  {
+   "b": "Base",
+   "q": "Overwear: Armor | Immune to Lewd"
+  }
+ ],
+ "v45.lactCauses": [{"b":"Base","q":"Only a Select Number of Circumstances will make them start Lactating. These are the following: - Impregnation - Lactation Curse - White Fountain"},{"b":"Base","q":"Only a Select Number of Circumstances will make them start Lactating. … - Dribble - D.R.A.I.N While under the Effects of Lactation"}],
+ "v45.milk": [{"b":"Base","q":"Milk has applications with the following:"},{"b":"Base","q":"Milk has applications with the following: … - Lactokinesis Spells These require Milk to be Gathered. This can be done with the following:"},{"b":"Base","q":"These require Milk to be Gathered. This can be done with the following: … - Dribble"}],
+ "v45.allyOpp": [
+  {
+   "b": "Base",
+   "q": "Ally | Any Character aligned with another Character."
+  },
+  {
+   "b": "Base",
+   "q": "Opponent | Any Character antagonistic with another Character."
+  }
+ ],
+ "v45.epNeed": [
+  {
+   "b": "Base",
+   "q": "Defeating a Character will reward Heroines, Villains, and Distinguished with Experience Points (EP). Starting at Level 1, a Character will gain a Level Up upon earning 100 EP. Every Level afterwards will increase the Amount of EP required to Level Up by +20. Any Extra EP that exceeds the Level Up Requirement will be carried over."
+  }
+ ],
+ "v45.epTable": [
+  {
+   "b": "Base",
+   "q": "Defeating Heroines, Villains, or Distinguished will also yield EP. The amount of EP earned from them depends on the Level Difference between the Victor and Loser. No Level Differences will earn the Victor 100 EP. Defeating a Higher Leveled Opponent will give a Bonus of +20 EP per Level above them. The Max Bonus EP that can be earned is +100 EP, capping at 5 Levels above the Victor. Inversely, Defeating a Lower Leveled Opponent will give a Penalty of -20 EP per Level below them. This bottoms out to 0 EP at 5 Levels or more."
+  },
+  {
+   "b": "Base",
+   "q": "+5 Or Above | 200 EP"
+  },
+  {
+   "b": "Base",
+   "q": "+4 | 180 EP"
+  },
+  {
+   "b": "Base",
+   "q": "+3 | 160 EP"
+  },
+  {
+   "b": "Base",
+   "q": "+2 | 140 EP"
+  },
+  {
+   "b": "Base",
+   "q": "+1 | 120 EP"
+  },
+  {
+   "b": "Base",
+   "q": "No Level Difference | 100 EP"
+  },
+  {
+   "b": "Base",
+   "q": "-1 | 80 EP"
+  },
+  {
+   "b": "Base",
+   "q": "-2 | 60 EP"
+  },
+  {
+   "b": "Base",
+   "q": "-3 | 40 EP"
+  },
+  {
+   "b": "Base",
+   "q": "-4 | 20 EP"
+  }
+ ],
+ "v45.pregModes": [
+  {
+   "b": "Base",
+   "q": "Depending on preference, Pregnancy can play out in two different ways; Slow or Fast."
+  },
+  {
+   "b": "Base",
+   "q": "- Fast Pregnancy | Lasts 10 Turns."
+  }
+ ],
+ "v45.ppMax": [
+  {
+   "b": "Base",
+   "q": "Pleasure Points (PP) A measurement of desire. Determines the Dice used when making a Sensitivity Roll. 1000 PP is the Max."
+  }
+ ],
+ "v45.bpiLegs": [
+  {
+   "b": "Base",
+   "q": "Characters can Target specific Body Parts with Certain Rolls."
+  },
+  {
+   "b": "Base",
+   "q": "Legs | Attack | Grapple | Curse"
+  }
+ ],
+ "v45.bpiZones": [
+  {
+   "b": "Base",
+   "q": "Non-Erotic Zones | Lewd | Curse"
+  },
+  {
+   "b": "Base",
+   "q": "Oral | Lewd | Violate | Curse"
+  },
+  {
+   "b": "Base",
+   "q": "Ass | Lewd | Violate | Curse"
+  }
+ ],
+ "v45.bpiTentacle": [
+  {
+   "b": "Base",
+   "q": "Tentacle | Attack | Grapple | Lewd | Violate | Curse"
+  }
+ ],
+ "v45.bpiHair": [
+  {
+   "b": "Base",
+   "q": "Hair | Grapple"
+  }
+ ],
+ "v45.humanoid": [{"b":"Base","q":"A Humanoid Body is the Default for All Characters. - Head - Main Body - Left Arm - Right Arm - Left Leg - Right Leg"}],
+ "v45.mainBody0": [
+  {
+   "b": "Base",
+   "q": "Main Body Opponent Offensive Roll Penalty N/A Zero HP Consequence Heroine Only All PP Gained is Doubled. Heroine is Defeated at 1000 PP or alternatively when they Ejaculate if they have a Cock. Villain / Distinguished / Enemy Only Defeat."
+  }
+ ],
+ "v45.arm0": [
+  {
+   "b": "Base",
+   "q": "Arm Opponent Offensive Roll Penalty -5 Zero HP Consequence All Offensive Rolls for that Particular Arm are Halved (Rounded Down)."
+  }
+ ],
+ "v45.leg0": [
+  {
+   "b": "Base",
+   "q": "Leg Opponent Offensive Roll Penalty -10 Zero HP Consequence Evasion is Halved for the Legs/Main Body (Rounded Down)."
+  }
+ ],
+ "v45.nonHuman": [{"b":"Base","q":"- Horns - Tongue - Tail - Wings - Snake Body - Tentacle Horns: Horny Opponent Offensive Roll Penalty -40"}],
+ "v45.nonHuman0": [
+  {
+   "b": "Base",
+   "q": "Horns: Horny Opponent Offensive Roll Penalty -40 Zero HP Consequence Characteristic Disabled."
+  },
+  {
+   "b": "Base",
+   "q": "Tongue: Beast Tongue (Extremely Long) Opponent Offensive Roll Penalty -20 Zero HP Consequence Characteristic Disabled."
+  },
+  {
+   "b": "Base",
+   "q": "Tail: Prehensile Tail Opponent Offensive Roll Penalty -20 Zero HP Consequence All Offensive Rolls Are Disabled for that Particular Tail."
+  },
+  {
+   "b": "Base",
+   "q": "Tentacle: Tentacle Opponent Offensive Roll Penalty -20 Zero HP Consequence All Offensive Rolls Are Disabled for that Particular Tentacle."
+  }
+ ],
+ "v45.dmgMods": [
+  {
+   "b": "Base",
+   "q": "All Damage Modifiers for Multipliers (Double / Triple / Quadruple) and Dividers (Halved / Quartered) are Cumulative. The Result of Dividers are always Rounded Down."
+  },
+  {
+   "b": "Base",
+   "q": "- Character A has One Characteristic and One Trait that Doubles Spell Damage (x4). They Cast a Moderate Spell with a Base 5 Damage. Because of their Damage Multiplies, their Spell does 20 Damage."
+  },
+  {
+   "b": "Base",
+   "q": "- Character A has One Characteristic that Doubles Spell Damage (x2) and One Trait that Triples Spell Damage (x3). They Cast a Moderate Spell with a Base 5 Damage. Because of their Damage Multiplies, their Spell does 25 Damage (5 Damage x 5)."
+  },
+  {
+   "b": "Base",
+   "q": "- Character A has Two Characteristics that Halve Spell Damage (÷4). They Cast a Moderate Spell with a Base 5 Damage. Because of their Damage Dividers, their Spell does 1 Damage."
+  },
+  {
+   "b": "Base",
+   "q": "Damage Dividers are always done after Any Multipliers."
+  },
+  {
+   "b": "Base",
+   "q": "- Character A has One Characteristic that Halves Spell Damage (÷2) and Two Traits that Double Spell Damage (x4). They Cast a Moderate Spell with a Base 5 Damage. Because of their Damage Modifiers, their Spell does 10 Damage (5 x 4 ÷ 2)."
+  },
+  {
+   "b": "Base",
+   "q": "- Character A has One Characteristic that gives Additional Spell Damage depending on the Tier and One Trait that Doubles Spell Damage. They Cast a Moderate Spell with a Base 5 Damage. They add the +3 Spell Damage first to their Attack, giving them 8 Damage. Because of their Damage Multiplier, their Spell now does 16 Damage."
+  }
+ ],
+ "v45.pdMods": [
+  {
+   "b": "Base",
+   "q": "- Character A has One Characteristic that gives +10 Physical Damage and One Trait that Doubles Physical Damage. They add the +10 Physical Damage first to their Attack, giving them 12 Damage. Because of their Damage Multiplier, their Physical Attack now does 24 Damage."
+  }
+ ],
+ "v45.dnCombined": [
+  {
+   "b": "Base",
+   "q": "HP Damage Negation Dice are combined before Rolling."
+  }
+ ],
+ "v45.barShatter": [
+  {
+   "b": "Soul",
+   "q": "A Failed Roll will cause the Mana Barrier to shatter, allowing the Offensive Roll to continue unhindered and increase its potency depending on the Roll."
+  },
+  {
+   "b": "Soul",
+   "q": "Physical & Combat Spell | Double Damage"
+  },
+  {
+   "b": "Soul",
+   "q": "Grapple | Double Roll"
+  },
+  {
+   "b": "Soul",
+   "q": "Lewd | Double Pleasure"
+  },
+  {
+   "b": "Soul",
+   "q": "Violate | Double Sensitivity Penalty Effect"
+  },
+  {
+   "b": "Soul",
+   "q": "Curse | Double Curse Strength"
+  }
+ ],
+ "v45.barCost": [
+  {
+   "b": "Soul",
+   "q": "Beware; All Barrier Rolls Cost Mana regardless of whether they Succeed or Fail."
+  }
+ ],
+ "v45.shatterRes": [
+  {
+   "b": "Soul",
+   "q": "Can only be used Once per Turn."
+  }
+ ],
+ "v45.mbAbsorb": [
+  {
+   "b": "Soul",
+   "q": "Mana Barrier can be Imbued with any Elemental the Character has access to. This will allow them to block Any Attack or Roll that utilizes the corresponding Elemental regardless of Barrier Roll and absorb it. This will earn the Character Mana Equivalent to the Cost of the Spell it absorbed."
+  }
+ ],
+ "v45.counterBar": [
+  {
+   "b": "Soul",
+   "q": "The Mana Blast can be avoided with a Reactionary Roll against the Barrier Roll or Defended against."
+  }
+ ],
+ "v45.bounce": [
+  {
+   "b": "Soul",
+   "q": "Reflected Combat Spells can be avoided with a Reactionary Roll against the Barrier Roll or defended against."
+  }
+ ],
+ "v45.burstCost": [
+  {
+   "b": "Soul",
+   "q": "(Bound Roll Strength Per Bound Body Part + Equipment Roll Strength) + (Body Parts Violated x 5) = Mana Cost"
+  }
+ ],
+ "v45.burstBypass": [{"b":"Soul","q":"There are numerous Characteristics and Traits that utilize Offensive Rolls capable of bypassing its protection, making All Mana Barrier Rolls against them Automatically Fail. Anything that requires them to make a Resistance Roll can still be defended against with Heart Protection."},{"b":"Soul","q":"capable of bypassing its protection, making All Mana Barrier Rolls against them Automatically Fail. … - Magic Null"},{"b":"Soul","q":"capable of bypassing its protection, making All Mana Barrier Rolls against them Automatically Fail. … - Armor Piercing Blow"}],
+ "v45.sticksBar": [{"b":"Soul","q":"Anything that requires them to make a Resistance Roll can still be defended against with Heart Protection. - Sticks & Stones"}],
+ "v45.mbNull": [
+  {
+   "b": "Soul",
+   "q": "Incompatible with Magic Null."
+  }
+ ],
+ "v45.gags": [{"b":"Items","q":"All Gags prevent the following: - Bite Down - Sticks & Stones - Come Get Some - High-Pitched Shriek - Ventriloquist - Attack Order - Incantation"},{"b":"Items","q":"All Gags prevent the following: … - Hypnotic Suggestion - Honeyed Words - Hypnagogic Tone - Help Me"}],
+ "v45.hordeHarm": [{"b":"Base","q":"Enemy Hoards will gain Bonus Roll Modifiers to Offensive Rolls for Harmonized and Outnumber based on their Unit Size rather than the exact number of members they have."}],
+ "v45.hordeDyn": [{"b":"Base","q":"Enemy Hoards will gain Bonus Roll Modifiers to Offensive Rolls for Harmonized and Outnumber based on their Unit Size rather than the exact number of members they have. Likewise, the Penalty Roll Modifiers given to Surrounded Player Characters for Evasion, Mana Barrier, and Shield will be also based on the Unit Size."}],
+ "s45.villainDice": [
+  {
+   "b": "Base",
+   "q": "Can use the Default Dice Rules for Heroines if the Player or GM wishes."
+  }
+ ],
+ "s45.grappleDef": [
+  {
+   "b": "Base",
+   "q": "Grapple can be prevented with defensive options such as Evasion Roll, Shield, Mana Barrier, or Certain Traits, but Failure can end with One or Multiple Limbs Bound."
+  }
+ ],
+ "s45.artifact": [{"b":"Items","q":"Artifact of Power Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item."}],
+ "s45.thickCoating": [
+  {
+   "b": "Body",
+   "q": "Thick Coating Their Slime is viscous enough to provide protection against Attacks. All Direct Damage against them will first deplete SP."
+  }
+ ],
+ "s45.hornyAP": [
+  {
+   "b": "Body",
+   "q": "Beware; the Additional Action is temporarily lost if their Horns are Bound by a Grapple Roll or has its HP Reduced to Zero with Attacks. Horns have the Same Offensive Roll Penalty against them as the Character’s Head."
+  }
+ ],
+ "s45.henshin": [
+  {
+   "b": "Soul",
+   "q": "The Character can choose to give each State their own set of Body and Soul Characteristics if they wish. Items can be tied to a Specific State if they wish. Changing State can make them disappear and become inaccessible until they change back."
+  }
+ ],
+ "s45.falseDoll": [
+  {
+   "b": "Magic",
+   "q": "Once the Original has been found, All False Doll created in their image will disappear. The Caster is free to Roll a Reactionary Action or defend themselves if Targeted."
+  }
+ ],
+ "s45.fistDeep": [
+  {
+   "b": "Physical",
+   "q": "Can initiate a Violate Roll with their Arms that’s capable of completing All Five Stages of Penetration for Pussy and Ass. Reaching the Fifth Stage will grant themselves and All Allies +30 on All Violate Rolls for Cocks/Tentacles for that Particular Hole until the Battle has Ended."
   }
  ]
 }

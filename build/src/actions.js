@@ -427,6 +427,19 @@ function doCombatRoll() {
     commit();
     return;
   }
+  // Non-Human Parts: a Tail or Tentacle at 0 HP makes no Offensive Rolls (Undead, rule noZeroPen: no 0 HP penalties but the Main Body)
+  if (
+    OFFR.includes(key) &&
+    R.part &&
+    /Tail|Tentacle/.test(R.part) &&
+    C.parts.some(p => p.n === R.part) &&
+    C.hpOf(R.part) <= 0 &&
+    !regRule(ST, "noZeroPen")
+  ) {
+    log("✕ " + (RNAME[key] || key), R.part + " is at 0 HP: its Offensive Rolls are Disabled");
+    commit();
+    return;
+  }
   if (
     (type === "ESC" || (type === "RES" && R._escRes)) &&
     !R._escAgain &&

@@ -148,7 +148,8 @@ function encModsBase(st) {
     const u = Math.max(...d.hordeOpp.map(h => (computeFor(h).horde || hordeUnit(h.enemy.members)).idx));
     return [
       ["EVA", -u, "Surrounded by a Horde (Unit Size)"],
-      ["BAR", -u, "Surrounded by a Horde (Unit Size)"]
+      ["BAR", -u, "Surrounded by a Horde (Unit Size)"],
+      ["SHD", -u, "Surrounded by a Horde (Unit Size)"] // Evasion, Mana Barrier and Shield (Enemy Horde Management)
     ];
   }
   if (d.dyn === "Surrounded")

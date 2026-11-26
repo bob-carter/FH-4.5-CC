@@ -1,7 +1,17 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.127.0",
+  "version": "0.7.128.0",
   "changelog": [
+    {
+      "v": "0.7.128.0",
+      "date": "2026-11-26",
+      "notes": [
+        "Claim check v45 (Base sections with no owner, Mana Barrier / Barrier Burst, Gags): 205 claims tested, initially 162 pass / 43 fail (5 fixed, 38 gaps); 23 lines marked text, 26 left untested",
+        "Fixed: Heart Protection now adds its Barrier Roll after a failed Resistance Roll (the hook compared the chain's groups with a string); a Tail or Tentacle at 0 HP makes no Offensive Rolls; Gags stop Bite Down; Surrounded by a Horde also lowers Shield Rolls by Unit Size; Artifact of Power can't go on clothing",
+        "Corrected two checks from earlier versions: s42.heartProt now tests the real defense chain; s44.effBarrier was removed (Energy Efficient Barrier's line is a gap and was wrongly counted as checked)",
+        "Claim check v45 sample: 3 of 10 failed (Artifact of Power on clothing: fixed; Threatened movement's Escape Roll and Holding a Wearable: gaps)"
+      ]
+    },
     {
       "v": "0.7.127.0",
       "date": "2026-11-26",

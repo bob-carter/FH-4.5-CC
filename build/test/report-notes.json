@@ -2093,7 +2093,7 @@
   [
    "Impregnation",
    "Slow / Fast Pregnancy stages and turn limits.",
-   "Protecting the womb with a Mana Barrier (Impregnation is resolved by hand)."
+   "Protecting the womb with a Mana Barrier and Heart Protection (Impregnation is resolved by hand, including its Resistance Roll); starting Five Turns after Impregnation; the Slow Stage boundaries (one turn early: Open ruling question); Baby Bump's d2 roll and Pregnancy Glow's +1 AP (shown only)."
   ],
   [
    "Hyper Sensitive Body",
@@ -2244,6 +2244,51 @@
    "Energy Efficient Barrier",
    "The d50 Barrier dice; Wall's 50 Mana threshold.",
    "The d50 as a choice; the 100 (or 50) Mana minimum to start a Barrier Roll."
+  ],
+  [
+   "Lactation and Milk",
+   "Impregnation, the Lactation Curse, White Fountain, Dribble and D.R.A.I.N cause it; Milk Jugs and Mana lost; Dribble gathers Milk; Lactokinesis Spells spend it.",
+   "Cybernetics: Breast Mod (Dispenser, Milk Tap); the Thermos and S.P.L.U.R (no records)."
+  ],
+  [
+   "Airborne (Key Terms)",
+   "Airborne as a status.",
+   "Nothing stops a Character from moving Near an Airborne one."
+  ],
+  [
+   "Enemy Horde Group Dynamics",
+   "Harmonized / Outnumber Offensive bonus and Surrounded Evasion / Barrier / Shield penalties by Unit Size.",
+   "The Harmonized Movement column (+2 to +24 by Unit Size)."
+  ],
+  [
+   "Body Part Interaction",
+   "Arms and Legs (Attack, Grapple, Curse), the Zones for Lewd and Violate, Tentacle, Hair (Grapple only), the Main Body (no Grapple).",
+   "Limiting what each roll can target: Head (no Grapple), Horns (no Curse), Tongue (Attack only), Snake Body (no Attack or Grapple): Open ruling question."
+  ],
+  [
+   "Counter Barrier",
+   "A Mana Blast back on a successful Barrier Roll, Spell Damage = the Barrier Roll, defendable.",
+   "Choosing the Body Part it targets (always the Main Body)."
+  ],
+  [
+   "Bounce",
+   "Combat Spells reflected on a successful Barrier Roll, defendable.",
+   "Non-Damaging Spells on Any Barrier Roll of 50 or more (now only on a successful one): Open ruling question."
+  ],
+  [
+   "Gags (Items)",
+   "Blocking Oral Penetration and Consumables; the Voice actions, Bite Down and the listed Specials while gagged.",
+   "Autosuggestion, Command and Task while gagged."
+  ],
+  [
+   "Threatened / Surrounded movement",
+   "The Group Dynamic and a warning before moving.",
+   "The Escape Roll before moving, the Challenge by Near Opponents' Offensive Rolls, staying in place and being hit on a failure."
+  ],
+  [
+   "Wearable Items",
+   "Their effects while worn.",
+   "Holding a Wearable in a limb without wearing it."
   ]
  ],
  "boosts": [
