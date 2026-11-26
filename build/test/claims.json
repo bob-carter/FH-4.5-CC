@@ -24614,8 +24614,8 @@
    "where": "entry Divide & Conquer (its data / registry record)"
   },
   "Body|Merging|Duplicates can Merge with Another Duplicate or with the Original for 1 AP. The one who initiated the": {
-   "s": "built",
-   "where": "entry Divide & Conquer (its data / registry record)"
+   "s": "gap",
+   "why": "Divide & Conquer · Merging: only the Original can Merge with its Duplicates; a Duplicate merging with Another Duplicate isn't built (claim check v42 sample)"
   },
   "Body|Merging|A Duplicate cannot initiate a Merge with the Original.": {
    "s": "built",

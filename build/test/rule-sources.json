@@ -15772,6 +15772,10 @@
   {
    "b": "Magic",
    "q": "The Character can Imprint one of their Traits into Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something to transform them into an Enhanced Item."
+  },
+  {
+   "b": "Magic",
+   "q": "Cannot Imprint Blessed / Curse Traits or be Cast on an Item that is already Enhanced."
   }
  ],
  "cc2.frizzled": [
@@ -33220,6 +33224,36 @@
   {
    "b": "Physical",
    "q": "The Character is quite flexible, able to untangle and free themselves more easily than most. They can initiate an Additional Escape Roll after a Failed Roll."
+  }
+ ],
+ "s42.territory3": [
+  {
+   "b": "Base",
+   "q": "3 | No opportunity to stop. | HP and Mana are not Restored."
+  }
+ ],
+ "s42.rope": [
+  {
+   "b": "Items",
+   "q": "Strong and sturdy. The Number of Body Parts that can be Bound at Once depends on the condition of the Target."
+  }
+ ],
+ "s42.veil": [
+  {
+   "b": "Body",
+   "q": "There are a few Additional Benefits to Through The Veil while it’s Active:"
+  }
+ ],
+ "s42.heartProt": [
+  {
+   "b": "Soul",
+   "q": "A special intangible Barrier designed to repel foreign influence on their mind and soul. The Character can make a Barrier Roll after a Failed Resistance Roll as a final defense against any malicious intangible forces."
+  }
+ ],
+ "s42.observant": [
+  {
+   "b": "Magic",
+   "q": "Can be used to Defend against Attacks during Penetration."
   }
  ]
 }

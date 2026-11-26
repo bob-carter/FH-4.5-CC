@@ -1,7 +1,7 @@
-Full check: current v0.7.124.0 against HEAD (fd2b2af)
-Goldens: 2440 / 2441 match; 1 differ: Item:Pills & Injectables|E (use it: log)
+Full check: current v0.7.125.0 against HEAD (e47167c)
+Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
 Tables: identical (475 entries)
-Rules: 1701 / 1701 pass
+Rules: 1706 / 1706 pass
 Files: 71 / 71 pass
-FAILED in 181 s
+PASSED in 173 s

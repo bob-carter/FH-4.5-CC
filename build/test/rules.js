@@ -2284,6 +2284,14 @@ window.RULES_ASYNC=async(h,out)=>{ const S=JSON.stringify; const eq=(id,rule,exp
   // ---- claim check v41 (CLAIM-CHECK-PLAN.md, revised plan): owner batch 15 (Extra Quiet)
   { rule("v41.extraQuiet","Extra Quiet: while using Stealth or Invisibility, Opponents' Evasion and Offensive Rolls are Disabled (instead of a 10 Sided Dice)",()=>{ const go=(q,fl)=>{ const [A,X]=pair(); if(q) h.give(A,"Extra Quiet"); h.go(A); addEffect(A,{name:fl,src:fl,mods:{},flags:{[fl==="Stealth"?"stealth":"invisible"]:1}}); h.go(A); return quietStops(A,X); }; return [[false,true,true],[go(0,"Stealth"),go(1,"Stealth"),go(1,"Invisibility")]]; });
   }
+  // ---- claim check v42 sample (seed 44361)
+  { const seq=(L,f)=>{ const r0=window.__testRand; let i=0; window.__testRand=()=>L[Math.min(i++,L.length-1)]; try { return f(); } finally { window.__testRand=r0; } };
+    rule("s42.territory3","Enemy Territory: 3 | No opportunity to stop | HP and Mana are not Restored",()=>{ const [A]=pair(); h.go(A); ST.cur.inBattle=false; A.hp["Main Body"]=5; A.cur.mm=0; seq([0.3],()=>PROMPT_FN.restRoll(8)); return [[5,0],[A.hp["Main Body"],A.cur.mm]]; });
+    rule("s42.rope","Rope: the Number of Body Parts Bound at Once depends on the condition of the Target (one limb; every Arm and Leg once one is Bound)",()=>{ const [A]=pair(); h.go(A); const L=compute(A).parts.map(p=>p.n).filter(n=>/Arm|Leg/.test(n)); A.bound={}; const r1={part:L[0],str:70}; ropeApplied("Rope").placed(A,r1); const one=L.filter(n=>A.bound[n]).length; const r2={part:L[1],str:70}; ropeApplied("Rope").placed(A,r2); return [[1,L.length],[one,L.filter(n=>A.bound[n]).length]]; });
+    rule("s42.veil","Through The Veil while Active: Immunity to All Hallucikinesis Traits",()=>{ const [A]=pair(); const o=h.give(A,"Through The Veil"); A.cur.veil=1; h.go(A); const e=E.find(x=>x.g==="Hallucikinesis"); return [[true],[!!REGS["Through The Veil"].immuneTest(A,o,e.n,null,e)]]; });
+    rule("s42.heartProt","Mana Barrier · Heart Protection: a Barrier Roll after a Failed Resistance Roll",()=>{ const [A]=pair(); const o=h.give(A,"Mana Barrier"); (o.adv=o.adv||{}).spec=["Heart Protection"]; h.go(A); return [[["RES","BAR"]],[REGS["Mana Barrier"].chain(A,o,["RES"],{})]]; });
+    rule("s42.observant","Observant: Immune to Bael: True Invisibility",()=>[[true],[REGS.Observant.immune.includes("Bael")]]);
+  }
   // ---- claim check v41 sample (seed 43251)
   { const IT=n=>E.find(e=>e.n===n&&e.b==="Item");
     rule("s41.flushed","Flushed: All Pleasure is Doubled",()=>[[2],[STATUS.Flushed.m["PP*"]]]);

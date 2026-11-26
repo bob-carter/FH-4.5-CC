@@ -2199,6 +2199,11 @@
    "Exchange",
    "Switching places (not Bound / Penetrated / holding characters), free of Threatened / Surrounded.",
    "A Character made Airborne by the switch falling: 20% of Max Total HP Physical Direct Damage to All Body Parts and Knock Down."
+  ],
+  [
+   "Divide & Conquer",
+   "Creating Duplicates (AP and Total Max HP given); the Original Merging with its Duplicates.",
+   "A Duplicate Merging with Another Duplicate."
   ]
  ],
  "boosts": [
