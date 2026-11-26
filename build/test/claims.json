@@ -3297,16 +3297,16 @@
    "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
   },
   "Base|Frigid|A freezing touch to Any Body Part from Glacialis can coat them in a thick layer of frost. The Charac": {
-   "s": "built",
-   "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
+   "s": "gap",
+   "why": "Frigid / Chilled: halving One Offensive (Reactionary) Roll of Choice per affected Body Part isn't automated (only shown) (claim check v47)"
   },
   "Base|Frigid|Lasts 3 Turns.": {
    "s": "built",
    "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
   },
   "Base|Brittle|A decaying blow to Any Body Part from Terra can temporarily increase the frailty of the Body. All At": {
-   "s": "built",
-   "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
+   "s": "gap",
+   "why": "Brittle: Attacks against the Brittle Body Part don't inflict the Physical Status Effect (claim check v47)"
   },
   "Base|Brittle|Lasts 1 Turn.": {
    "s": "built",
@@ -3329,8 +3329,8 @@
    "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
   },
   "Base|Dazzled|A blinding ray to the Head from Sacratus that bewilders those who are struck. This will force the Op": {
-   "s": "built",
-   "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
+   "s": "gap",
+   "why": "Dazzled: the two d5 rolls picking the Offensive and Reactionary Roll aren't built (claim check v47)"
   },
   "Base|5. Resistance|Lasts 2 Turns.": {
    "s": "built",
@@ -3353,28 +3353,28 @@
    "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
   },
   "Base|Chilled|A soothing coolness to Any Body Part from Glacialis that relaxes the body and mind. The Character ca": {
-   "s": "built",
-   "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
+   "s": "gap",
+   "why": "Frigid / Chilled: halving One Offensive (Reactionary) Roll of Choice per affected Body Part isn't automated (only shown) (claim check v47)"
   },
   "Base|Chilled|Lasts 3 Turns.": {
    "s": "built",
    "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
   },
   "Base|Petrified|An unfeeling smoothness to Any Body Part from Terra that transforms the body into an unmoving stone.": {
-   "s": "built",
-   "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
+   "s": "gap",
+   "why": "Petrified: the part isn't treated as Bound, immune to Offensive Rolls or barred from Reactionary Rolls; the Head rule and the instant Defeat aren't built (claim check v47)"
   },
   "Base|Petrified|Which Body Part is Petrified can be chosen by the Character. The Head cannot be Petrified until All ": {
-   "s": "built",
-   "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
+   "s": "gap",
+   "why": "Petrified: the part isn't treated as Bound, immune to Offensive Rolls or barred from Reactionary Rolls; the Head rule and the instant Defeat aren't built (claim check v47)"
   },
   "Base|Petrified|Automatically Removed at the End of Battle.": {
    "s": "built",
    "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
   },
   "Base|Airhead|A dizzying breeze to the Head from Ventus that leaves Opponents silly and dumb. All Traits are Disab": {
-   "s": "built",
-   "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
+   "s": "gap",
+   "why": "Airhead: All Traits are Disabled in the sheet's numbers, but their rules (registry hooks) keep working (claim check v47)"
   },
   "Base|Airhead|Lasts 2 Turns.": {
    "s": "built",
@@ -3389,8 +3389,8 @@
    "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
   },
   "Base|Mindbreak|A corrupting influence to the Head from Malignus that overwhelms an Opponent with pure bliss. All wi": {
-   "s": "built",
-   "where": "the Elemental Status Effects, Pure and Corrupted, their effects and durations (engine.js STATUS, effects.js)"
+   "s": "gap",
+   "why": "Mindbreak: the start-of-turn Resistance Roll is only rolled and logged; the 80 threshold, its −10 per failure and removing Mindbreak aren't applied (claim check v47)"
   },
   "Base|Mindbreak|Automatically Removed at the End of Battle.": {
    "s": "built",
@@ -5823,8 +5823,8 @@
    "where": "clothing preset data, imported (build.js): Sports Bra"
   },
   "Items|Total Max CD: 10/10|Prevents excessive bouncing and keeps a firm hold of Breasts.": {
-   "s": "built",
-   "where": "clothing rules parsed from the text (build.js clothRules → reg/item.js clothRecs): Sports Bra"
+   "s": "text",
+   "why": "A clothing description (no rule)"
   },
   "Items|Strapless Bra|Protects:": {
    "s": "skip",
@@ -17910,8 +17910,8 @@
    "where": "one piece of each Wearable Type per body part, each part with its own CD (itemmods.js clothConflict)"
   },
   "Items|Clothing|Both Equipping and Unequipping Clothing requires the Character to spend 2 AP and not have Any Limbs ": {
-   "s": "built",
-   "where": "changing clothing costs 2 AP in battle (actions.js equipAP)"
+   "s": "gap",
+   "why": "Clothing: Equipping and Unequipping costs 2 AP, but having a Bound Limb doesn't stop it (claim check v47)"
   },
   "Items|Clothing|Clothing can be quite restrictive to love making. The Higher the Total Max CD of All Equipped Clothi": {
    "s": "built",
@@ -18010,72 +18010,72 @@
    "why": "the paper sheet's clothing tracking table (the sheet tracks CD itself)"
   },
   "Items|Simplified GM Clothing Rules Option|Tracking CD can be quite involved, especially when trying to keep tabs on Multiple Clothing on Multi": {
-   "s": "built",
-   "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
+   "s": "text",
+   "why": "Simplified GM Clothing Rules: the introduction"
   },
   "Items|Simplified GM Clothing Rules Option|Ex:": {
    "s": "flavour",
    "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Simplified GM Clothing Rules Option|Head | | |": {
-   "s": "built",
-   "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
+   "s": "text",
+   "why": "Simplified GM Clothing Rules: an example Clothing Tracking Table"
   },
   "Items|Simplified GM Clothing Rules Option|Shoulders | | Covered |": {
-   "s": "built",
-   "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
+   "s": "text",
+   "why": "Simplified GM Clothing Rules: an example Clothing Tracking Table"
   },
   "Items|Simplified GM Clothing Rules Option|Right Upper Arm | | Covered |": {
-   "s": "built",
-   "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
+   "s": "text",
+   "why": "Simplified GM Clothing Rules: an example Clothing Tracking Table"
   },
   "Items|Simplified GM Clothing Rules Option|Right Lower Arm | | Covered |": {
-   "s": "built",
-   "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
+   "s": "text",
+   "why": "Simplified GM Clothing Rules: an example Clothing Tracking Table"
   },
   "Items|Simplified GM Clothing Rules Option|Left Upper Arm | | Covered |": {
-   "s": "built",
-   "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
+   "s": "text",
+   "why": "Simplified GM Clothing Rules: an example Clothing Tracking Table"
   },
   "Items|Simplified GM Clothing Rules Option|Left Lower Arm | | Covered |": {
-   "s": "built",
-   "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
+   "s": "text",
+   "why": "Simplified GM Clothing Rules: an example Clothing Tracking Table"
   },
   "Items|Simplified GM Clothing Rules Option|Chest | | Covered |": {
-   "s": "built",
-   "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
+   "s": "text",
+   "why": "Simplified GM Clothing Rules: an example Clothing Tracking Table"
   },
   "Items|Simplified GM Clothing Rules Option|Stomach | | |": {
-   "s": "built",
-   "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
+   "s": "text",
+   "why": "Simplified GM Clothing Rules: an example Clothing Tracking Table"
   },
   "Items|Simplified GM Clothing Rules Option|Genitalia | Covered | Covered |": {
    "s": "built",
    "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
   },
   "Items|Simplified GM Clothing Rules Option|Ass | Covered | Covered |": {
-   "s": "built",
-   "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
+   "s": "text",
+   "why": "Simplified GM Clothing Rules: an example Clothing Tracking Table"
   },
   "Items|Simplified GM Clothing Rules Option|Hips | | Covered |": {
-   "s": "built",
-   "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
+   "s": "text",
+   "why": "Simplified GM Clothing Rules: an example Clothing Tracking Table"
   },
   "Items|Simplified GM Clothing Rules Option|Right Upper Leg | | Covered |": {
    "s": "built",
    "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
   },
   "Items|Simplified GM Clothing Rules Option|Right Lower Leg | | |": {
-   "s": "built",
-   "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
+   "s": "text",
+   "why": "Simplified GM Clothing Rules: an example Clothing Tracking Table"
   },
   "Items|Simplified GM Clothing Rules Option|Left Upper Leg | | Covered |": {
-   "s": "built",
-   "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
+   "s": "text",
+   "why": "Simplified GM Clothing Rules: an example Clothing Tracking Table"
   },
   "Items|Simplified GM Clothing Rules Option|Left Lower Leg | | |": {
-   "s": "built",
-   "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
+   "s": "text",
+   "why": "Simplified GM Clothing Rules: an example Clothing Tracking Table"
   },
   "Items|Simplified GM Clothing Rules Option|Once SP has been depleted to Zero, Any Attack to a Clothing Body Part will Destroy it. Anything labe": {
    "s": "built",
@@ -18110,12 +18110,12 @@
    "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
   },
   "Items|Simplified GM Clothing Rules Option|In situations where Players wish to Take Clothing, the GM may give them a Clothing Item and change A": {
-   "s": "built",
-   "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
+   "s": "text",
+   "why": "Simplified GM Clothing Rules: left to the GM's discretion"
   },
   "Items|Simplified GM Clothing Rules Option|For Removing Clothing in general, it is up to the GM's Discretion what Body Parts within a given col": {
-   "s": "built",
-   "where": "Simplified GM Clothing Rules option (engine.js simpleCoverage, st.simpleCloth)"
+   "s": "text",
+   "why": "Simplified GM Clothing Rules: left to the GM's discretion"
   },
   "Items|Underclothes|- Underpants": {
    "s": "skip",
@@ -18142,16 +18142,16 @@
    "where": "Underpants group: the Serpentine Creature limit (reg/item.js clothDeny); Taken once Hips CD is 0 is rule text (no Take action for clothing)"
   },
   "Items|Underpants|Clothes designed to keep all private bits private. Some strange individuals do choose to wear them o": {
-   "s": "built",
-   "where": "Underpants group: the Serpentine Creature limit (reg/item.js clothDeny); Taken once Hips CD is 0 is rule text (no Take action for clothing)"
+   "s": "text",
+   "why": "A clothing description (no rule)"
   },
   "Items|Underpants|Characters with Serpentine Creature cannot wear Any Underwear on their Genitalia with the exception ": {
    "s": "built",
    "where": "Underpants group: the Serpentine Creature limit (reg/item.js clothDeny); Taken once Hips CD is 0 is rule text (no Take action for clothing)"
   },
   "Items|Underpants|Reducing Hips CD to Zero will allow it to be Taken during Battle even if their Evasion hasn't been D": {
-   "s": "built",
-   "where": "Underpants group: the Serpentine Creature limit (reg/item.js clothDeny); Taken once Hips CD is 0 is rule text (no Take action for clothing)"
+   "s": "gap",
+   "why": "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
   },
   "Items|Bras|Passive | Equipped To: Chest | Weight: Feathery": {
    "s": "built",
@@ -18162,24 +18162,24 @@
    "where": "Bras group: one per pair with Multi-Breasted (reg/item.js clothShare)"
   },
   "Items|Bras|Reducing Shoulders CD to Zero will allow it to be Taken during Battle even if their Evasion hasn't b": {
-   "s": "built",
-   "where": "Bras group: one per pair with Multi-Breasted (reg/item.js clothShare)"
+   "s": "gap",
+   "why": "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
   },
   "Items|Undershirt|Passive | Equipped To: Chest | Weight: Feathery": {
    "s": "built",
    "where": "Undershirt group rule text (parsed: noTake)"
   },
   "Items|Undershirt|The sweat rags of fashion. These unsung heroes soak up sweat, providing a defensive layer between th": {
-   "s": "built",
-   "where": "Undershirt group rule text (parsed: noTake)"
+   "s": "gap",
+   "why": "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
   },
   "Items|Shapewear|Passive | Equipped To: Varies | Weight: Feathery": {
    "s": "built",
    "where": "Shapewear group rule text (parsed: noTake)"
   },
   "Items|Shapewear|A type of Underclothes meant to impermanently alter the body shape of the wearer and achieve a more ": {
-   "s": "built",
-   "where": "Shapewear group rule text (parsed: noTake)"
+   "s": "gap",
+   "why": "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
   },
   "Items|Outerwear|- Underclothes": {
    "s": "skip",
@@ -18218,16 +18218,16 @@
    "where": "Shirts group rule text (parsed: noTake)"
   },
   "Items|Shirts|A piece of clothing worn on the upper part of the Body. Cannot be Taken during Battle even when Evas": {
-   "s": "built",
-   "where": "Shirts group rule text (parsed: noTake)"
+   "s": "gap",
+   "why": "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
   },
   "Items|Pants|Passive | Equipped To: Hips | Weight: Feathery": {
    "s": "built",
    "where": "Pants group: storing items inside (reg/item.js clothStoreUI; cloth.store), Serpentine Creature limit"
   },
   "Items|Pants|A piece of clothing worn on the lower part of the Body that goes from the Hips to the ankles of the ": {
-   "s": "built",
-   "where": "Pants group: storing items inside (reg/item.js clothStoreUI; cloth.store), Serpentine Creature limit"
+   "s": "gap",
+   "why": "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
   },
   "Items|Pants|Items can be stored inside the Pants, preventing them from being Targeted and reducing their Weight ": {
    "s": "built",
@@ -18242,8 +18242,8 @@
    "where": "Shorts group: storing items inside, Serpentine Creature limit"
   },
   "Items|Shorts|A piece of clothing worn on the lower part of the Body that goes from the Hips to above the knee of ": {
-   "s": "built",
-   "where": "Shorts group: storing items inside, Serpentine Creature limit"
+   "s": "gap",
+   "why": "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
   },
   "Items|Shorts|Items can be stored inside the Shorts, preventing them from being Targeted and reducing their Weight": {
    "s": "built",
@@ -18270,8 +18270,8 @@
    "where": "Dresses group: the −10 at the Genitalia"
   },
   "Items|Dresses|A one-piece Outfit that consists of a bodice attached to a Skirt. Cannot be Taken during Battle unle": {
-   "s": "built",
-   "where": "Dresses group: the −10 at the Genitalia"
+   "s": "gap",
+   "why": "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
   },
   "Items|Dresses|Characters attempting to Target the Genitalia of the wearer with a Lewd or Violate Roll will be give": {
    "s": "built",
@@ -18282,8 +18282,8 @@
    "where": "One-Piece group rule text (parsed: noTake)"
   },
   "Items|One-Piece|An Outfit that combines both top and bottom for ease of wear and style. Cannot be Taken during Battl": {
-   "s": "built",
-   "where": "One-Piece group rule text (parsed: noTake)"
+   "s": "gap",
+   "why": "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
   },
   "Items|Overwear|- Outerwear": {
    "s": "skip",
@@ -18309,37 +18309,9 @@
    "s": "skip",
    "why": "contents list"
   },
-  "Items|Coat|Passive | Equipped To: Chest | Weight: Medium": {
-   "s": "gap",
-   "why": "Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46)"
-  },
   "Items|Coat|An outer garment worn over Clothes to provide extra protection from the environment. All Covered Bod": {
    "s": "built",
    "where": "Coat group: immunities on covered parts (reg/item.js imCov; cloth.worn)"
-  },
-  "Items|Coat|- Frigid": {
-   "s": "gap",
-   "why": "Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46)"
-  },
-  "Items|Coat|- Brittle": {
-   "s": "gap",
-   "why": "Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46)"
-  },
-  "Items|Coat|- Wet": {
-   "s": "gap",
-   "why": "Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46)"
-  },
-  "Items|Coat|- Chilled": {
-   "s": "gap",
-   "why": "Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46)"
-  },
-  "Items|Coat|- Petrified": {
-   "s": "gap",
-   "why": "Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46)"
-  },
-  "Items|Coat|- Toxicology": {
-   "s": "gap",
-   "why": "Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46)"
   },
   "Items|Coat|Cannot be Taken during Battle unless CD has been reduced by Half (Rounded Down).": {
    "s": "gap",
@@ -18354,32 +18326,32 @@
    "why": "a description with no rule in it (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Items|Jacket|Cannot be Taken during Battle even when Evasion is Disabled unless the Shoulders and All Arm CD have": {
-   "s": "built",
-   "where": "Jacket group rule text (parsed: noTake)"
+   "s": "gap",
+   "why": "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
   },
   "Items|Robe|Passive | Equipped To: Shoulders | Weight: Light": {
    "s": "built",
    "where": "Robe group: MR doubled (reg/item.js caps; cloth.worn)"
   },
   "Items|Robe|A long, loose-fitting garment with sleeves that flows down the whole body. Cannot be Taken during Ba": {
-   "s": "built",
-   "where": "Robe group: MR doubled (reg/item.js caps; cloth.worn)"
+   "s": "gap",
+   "why": "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
   },
   "Items|Robe|Each Robe is deeply intertwined with cultural and religious ties to the society that created them. M": {
    "s": "built",
    "where": "Robe group: MR doubled (reg/item.js caps; cloth.worn)"
   },
   "Items|Protective Gear|Passive | Equipped To: Varies | Weight: Varies": {
-   "s": "built",
-   "where": "Protective Gear group rule text (parsed: noTake)"
+   "s": "text",
+   "why": "Protective Gear: the group heading (its pieces state their own rules) and its introduction"
   },
   "Items|Protective Gear|These Clothing provide protection from specific hazards. Each one will state what hazard they reduce": {
-   "s": "built",
-   "where": "Protective Gear group rule text (parsed: noTake)"
+   "s": "text",
+   "why": "Protective Gear: the group heading (its pieces state their own rules) and its introduction"
   },
   "Items|Protective Gear|Cannot be Taken during Battle unless CD has been reduced by Half (Rounded Down).": {
-   "s": "built",
-   "where": "Protective Gear group rule text (parsed: noTake)"
+   "s": "gap",
+   "why": "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
   },
   "Items|Environmental Suit & Helmet|These Suits are a specialized form of personal protective equipment designed to minimize danger to t": {
    "s": "built",
@@ -18642,8 +18614,8 @@
    "why": "contents list"
   },
   "Items|Hairdressing|It's important to maintain your Hair, keeping it healthy and full of life. These convenient Items wi": {
-   "s": "built",
-   "where": "Hairdressing items (reg/item.js)"
+   "s": "text",
+   "why": "An introduction (Hairdressing, Pacification Equipment)"
   },
   "Items|Active|Go! Go! Go! You can do it! All Sustained Spells will not Cost Mana after the initial Cost with use o": {
    "s": "built",
@@ -18966,8 +18938,8 @@
    "why": "contents list"
   },
   "Items|Pacification Equipment|During combat, Characters may be in possession of certain Items designed to subjugate and pacify the": {
-   "s": "built",
-   "where": "Pacification Equipment: placed with a Grapple without Evasion Disabled; restraints come off on a successful Escape (actions.js peEscape; item.pe.offer, pile.pe)"
+   "s": "text",
+   "why": "An introduction (Hairdressing, Pacification Equipment)"
   },
   "Items|Placement & Removal|Wearable Pacification Equipment that can be Initiated with a Grapple Roll can be Placed without need": {
    "s": "built",
@@ -18998,16 +18970,16 @@
    "why": "layered Restraints (every Escape needed; damage past one's OD carries to the next) aren't handled"
   },
   "Items|Violate|Pacification Equipment initiated by a Violate Roll can be delayed with a Struggle Roll or interrupte": {
-   "s": "built",
-   "where": "Violate-placed equipment delayed with Struggle or interrupted with an Attack (encounter.js)"
+   "s": "gap",
+   "why": "Violate-placed Pacification Equipment: removing it costs no AP (the rule says Unequipped for 1 AP) (claim check v47 sample)"
   },
   "Items|Headwear|Must Target the Head to Place.": {
-   "s": "built",
-   "where": "Headwear and Collars target the Head; one Collar at a time (advanced2.js)"
+   "s": "gap",
+   "why": "Headwear / Collars: Must Target the Head to Place and One Collar at a time are only enforced for Gags (claim check v47)"
   },
   "Items|Collars|Must Target the Head to Place. Only One Collar can be Placed on or Equipped to the Head at one time.": {
-   "s": "built",
-   "where": "Headwear and Collars target the Head; one Collar at a time (advanced2.js)"
+   "s": "gap",
+   "why": "Headwear / Collars: Must Target the Head to Place and One Collar at a time are only enforced for Gags (claim check v47)"
   },
   "Items|Gags|Must Target the Head to Place. Only One Gag can be Placed on or Equipped to the Head at one time. Al": {
    "s": "built",
@@ -26242,8 +26214,8 @@
    "why": "Vore-ior: each landed Violate only advances one stage (shared with Unbirth): the stage Pleasure multipliers, Attack disabled from Stage 3, the Escape challenge, the after-meal penalties by the prey's Height and releasing them aren't applied (Body read claim by claim, 2026-10-29)"
   },
   "Body|Vore-ior|Stage 6 | Quadruple Pleasure | Full. 一一一 Opponent Defeated.": {
-   "s": "built",
-   "where": "entry Vore-ior (its data / registry record)"
+   "s": "gap",
+   "why": "Vore-ior Stage 6: the Quadruple Pleasure and the Opponent's Defeat are only noted on the effect, not applied (claim check v47 sample)"
   },
   "Body|Vore-ior|Unlike a normal Stage of Penetration, it is impossible for the Opponent to Challenge them with their": {
    "s": "gap",
@@ -47054,8 +47026,8 @@
    "where": "entry Triggered (its data / registry record)"
   },
   "Curses|Vibrancy|Description What was once natural has now been perverted beyond recognition. Activation Every 100 PP": {
-   "s": "built",
-   "where": "entry Vibrancy (its data / registry record)"
+   "s": "gap",
+   "why": "Vibrancy: the Player's List of Acceptable Body Parts isn't built (the dice pick from every option the genitals allow) (claim check v47 sample)"
   },
   "Curses|Vibrancy|Arms | Softer | Permanent -2 to Escape Rolls for Arms.": {
    "s": "built",

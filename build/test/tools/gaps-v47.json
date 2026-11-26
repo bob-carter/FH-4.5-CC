@@ -1,0 +1,117 @@
+[
+ [
+  "Items",
+  797,
+  "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
+ ],
+ [
+  "Items",
+  1040,
+  "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
+ ],
+ [
+  "Items",
+  1160,
+  "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
+ ],
+ [
+  "Items",
+  1247,
+  "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
+ ],
+ [
+  "Items",
+  1364,
+  "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
+ ],
+ [
+  "Items",
+  1553,
+  "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
+ ],
+ [
+  "Items",
+  1857,
+  "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
+ ],
+ [
+  "Items",
+  2256,
+  "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
+ ],
+ [
+  "Items",
+  2692,
+  "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
+ ],
+ [
+  "Items",
+  3058,
+  "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
+ ],
+ [
+  "Items",
+  3349,
+  "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
+ ],
+ [
+  "Items",
+  3491,
+  "Clothing: Taking an Opponent's Clothing isn't built (Take works on Items only), so the group's Take limits do nothing (the rule is read into the preset as noTake but unused) (claim check v47)"
+ ],
+ [
+  "Items",
+  674,
+  "Clothing: Equipping and Unequipping costs 2 AP, but having a Bound Limb doesn't stop it (claim check v47)"
+ ],
+ [
+  "Items",
+  6881,
+  "Headwear / Collars: Must Target the Head to Place and One Collar at a time are only enforced for Gags (claim check v47)"
+ ],
+ [
+  "Items",
+  6935,
+  "Headwear / Collars: Must Target the Head to Place and One Collar at a time are only enforced for Gags (claim check v47)"
+ ],
+ [
+  "Base",
+  2143,
+  "Frigid / Chilled: halving One Offensive (Reactionary) Roll of Choice per affected Body Part isn't automated (only shown) (claim check v47)"
+ ],
+ [
+  "Base",
+  2204,
+  "Frigid / Chilled: halving One Offensive (Reactionary) Roll of Choice per affected Body Part isn't automated (only shown) (claim check v47)"
+ ],
+ [
+  "Base",
+  2149,
+  "Brittle: Attacks against the Brittle Body Part don't inflict the Physical Status Effect (claim check v47)"
+ ],
+ [
+  "Base",
+  2167,
+  "Dazzled: the two d5 rolls picking the Offensive and Reactionary Roll aren't built (claim check v47)"
+ ],
+ [
+  "Base",
+  2210,
+  "Petrified: the part isn't treated as Bound, immune to Offensive Rolls or barred from Reactionary Rolls; the Head rule and the instant Defeat aren't built (claim check v47)"
+ ],
+ [
+  "Base",
+  2212,
+  "Petrified: the part isn't treated as Bound, immune to Offensive Rolls or barred from Reactionary Rolls; the Head rule and the instant Defeat aren't built (claim check v47)"
+ ],
+ [
+  "Base",
+  2218,
+  "Airhead: All Traits are Disabled in the sheet's numbers, but their rules (registry hooks) keep working (claim check v47)"
+ ],
+ [
+  "Base",
+  2230,
+  "Mindbreak: the start-of-turn Resistance Roll is only rolled and logged; the 80 threshold, its −10 per failure and removing Mindbreak aren't applied (claim check v47)"
+ ]
+]

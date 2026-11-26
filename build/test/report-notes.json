@@ -2298,7 +2298,7 @@
   [
    "Disabled Traits and Characteristics",
    "Disabled entries leave the sheet's numbers (Weakness: Physical Traits and Base Physical Damage; Profane: Soul Suppression and Body Shame).",
-   "Their rules (registry hooks) keep working while disabled."
+   "Their rules (registry hooks) keep working while disabled (also under Airhead)."
   ],
   [
    "Item repair",
@@ -2306,9 +2306,9 @@
    "Repairing by spending Mana equal to the ID lost (Items and Body Adornments)."
   ],
   [
-   "Clothing catalogue (Coat)",
-   "Custom clothing pieces with layers, CD and styles.",
-   "The named pieces' own rules: Coat's immunities (Frigid, Brittle, Wet, Chilled, Petrified, Toxicology) and its Take limit."
+   "Taking Clothing",
+   "Clothing presets with their groups' rules (Coat's covered-part immunities, Dresses' Genitalia penalty, Shorts' storage, Protective Gear, the Detachable pieces' 1 AP).",
+   "Taking an Opponent's Clothing in battle, and so every group's Take limit (Coat, Shirts, Pants, Dresses, Robe …); Equipping Clothing with a Bound Limb isn't stopped."
   ],
   [
    "Bound Non-Human parts",
@@ -2329,6 +2329,31 @@
    "Aphrodisiac Breath",
    "Exposures, PP and the Oral Sensitivity Rolls.",
    "Damned: the chance to inflict Heartache."
+  ],
+  [
+   "Headwear and Collars (placing)",
+   "Gags must Target the Head; one Gag at a time.",
+   "Headwear and Collars: Must Target the Head to Place; One Collar at a time."
+  ],
+  [
+   "Elemental Status Effects",
+   "Mana Burn, Paralyzed, Lightheaded, Ahegao, Thirsty, Wet's Paralyzed trigger, Petrified and Mindbreak removed at the End of Battle.",
+   "Frigid / Chilled halving a roll of choice, Brittle's Physical Status Effects, Dazzled's d5 rolls, Petrified parts (Bound, immune, no Reactionary Rolls; the Head rule), Mindbreak's start-of-turn Resistance threshold."
+  ],
+  [
+   "Pacification Equipment (removal)",
+   "Placing, Escaping and removing pieces.",
+   "Unequipping a piece costs 1 AP (removal is free)."
+  ],
+  [
+   "Vore-ior",
+   "The swallow roll and its stages as an effect.",
+   "The stages' Pleasure multipliers and the Opponent's Defeat at Stage 6."
+  ],
+  [
+   "Vibrancy",
+   "Every 100 PP a Main Body Characteristic changes, picked by a die.",
+   "The Player's List of Acceptable Body Parts."
   ]
  ],
  "boosts": [

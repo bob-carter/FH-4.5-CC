@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.129.0",
+  "version": "0.7.130.0",
   "changelog": [
+    {
+      "v": "0.7.130.0",
+      "date": "2026-11-26",
+      "notes": [
+        "Claim check v47: Items with no owner (clothing presets and their group rules, Protective Gear, armor CD, item costs, encumbrance, the Simplified Clothing Rules), Elemental Status Effects and Base leftovers: 86 claims tested, initially 62 pass / 24 fail (1 fixed, 23 gaps); 22 text",
+        "Fixed: Paralyzed stops Changing Positions (Without Magic)",
+        "Corrected from v46: Coat's covered-part immunities and its Equipped To / Weight line are built (clothing presets carry their group's rules): 7 lines turned from gap to checked; only its Take limit stays a gap (Taking Clothing isn't built). The v46 Knock Down movement check tested nothing (a Threatened move waits for a confirmation): rewritten with a lone character and a control",
+        "Claim check v47 sample: 3 of 10 failed, all gaps (Pacification Equipment removal costs no AP; Vore-ior's Stage 6 only noted; Vibrancy's List of Acceptable Body Parts)",
+        "New Open question: is Extra Physical Damage added after Base's multipliers?"
+      ]
+    },
     {
       "v": "0.7.129.0",
       "date": "2026-11-26",

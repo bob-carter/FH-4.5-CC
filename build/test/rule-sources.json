@@ -34271,5 +34271,270 @@
    "b": "Physical",
    "q": "Focus on survival. Sacrifice Offensive Rolls for Reactionary or Damage Negating Rolls."
   }
+ ],
+ "v47.presetSlots": [{"b":"Items","q":"Underpants Passive | Equipped To: Genitalia or Head | Weight: Feathery"},{"b":"Items","q":"Bras Passive | Equipped To: Chest | Weight: Feathery"},{"b":"Items","q":"Undershirt Passive | Equipped To: Chest | Weight: Feathery"},{"b":"Items","q":"Shirts Passive | Equipped To: Chest | Weight: Feathery"},{"b":"Items","q":"Pants Passive | Equipped To: Hips | Weight: Feathery"},{"b":"Items","q":"Shorts Passive | Equipped To: Hips | Weight: Feathery"},{"b":"Items","q":"Skirts Passive | Equipped To: Hips | Weight: Feathery"},{"b":"Items","q":"Dresses Passive | Equipped To: Chest | Weight: Feathery"},{"b":"Items","q":"One-Piece Passive | Equipped To: Shoulders | Weight: Feathery"},{"b":"Items","q":"Jacket Passive | Equipped To: Shoulders | Weight: Feathery"},{"b":"Items","q":"Robe Passive | Equipped To: Shoulders | Weight: Light"},{"b":"Items","q":"Coat Passive | Equipped To: Chest | Weight: Medium"}],
+ "v47.coatImm": [{"b":"Items","q":"Coat Passive | Equipped To: Chest | Weight: Medium An outer garment worn over Clothes to provide extra protection from the environment. All Covered Body Parts are Immune to the following: - Frigid - Brittle - Wet - Chilled - Petrified - Toxicology"}],
+ "v47.protective": [
+  {
+   "b": "Items",
+   "q": "Both the Pinafore and All Body Parts Covered by it will Half (Rounded Down)Any Pure Damage and Corrupted Effects from Actions Imbued with Terra."
+  },
+  {
+   "b": "Items",
+   "q": "Protects against extremely high temperatures. Both the Outfit and All Body Parts Covered by it are Immune to Any Pure Damage and Corrupted Effects from Actions Imbued with Incendium."
+  },
+  {
+   "b": "Items",
+   "q": "Protects against chemical agents and radiation. All Covered Body Parts are Immune to Toxicology. Additionally, both the Outfit and All Body Parts Covered by it are Immune to Any Pure Damage and Corrupted Effects from Actions Imbued with Sacratus."
+  }
+ ],
+ "v47.dressPen": [
+  {
+   "b": "Items",
+   "q": "Characters attempting to Target the Genitalia of the wearer with a Lewd or Violate Roll will be given a -10 Penalty to their Roll. This will not be applied if Genitalia CD has been reduced to Zero or the Dress does not give protection to Genitalia."
+  }
+ ],
+ "v47.shorts": [
+  {
+   "b": "Items",
+   "q": "Items can be stored inside the Shorts, preventing them from being Targeted and reducing their Weight to Zero while inside. There is a limit to how much Weight any particular Shorts can carry. This limit is Determined by their Max Total CD."
+  }
+ ],
+ "v47.leggingAP": [
+  {
+   "b": "Items",
+   "q": "A versatile piece worn on the Leg that can be easily changed out to compliment other Clothing. Cost for Equipping and Unequipping is reduced to 1 AP."
+  }
+ ],
+ "v47.cdPen": [
+  {
+   "b": "Items",
+   "q": "Clothing can be quite restrictive to love making. The Higher the Total Max CD of All Equipped Clothing, the Greater their Lewd and Violate is penalized. This is the formula:"
+  },
+  {
+   "b": "Items",
+   "q": "Total Max CD of All Equipped Clothing ÷ 30 = Lewd & Violate Penalty (Rounded Down)"
+  }
+ ],
+ "v47.layerEquip": [
+  {
+   "b": "Items",
+   "q": "1. Character A has Outerwear Equipped that Covers their Chest. They have Underclothes that Covers their Chest they wish to Equip. They must Unequip their Outerwear first before they can Equip the Underclothes."
+  },
+  {
+   "b": "Items",
+   "q": "2. Character A has Outerwear Equipped that Covers their Chest. They have Overwear that Covers their Chest they wish to Equip. They can Equip the Overwear on top of their Outerwear without any issues."
+  },
+  {
+   "b": "Items",
+   "q": "3. Character A has Outerwear Equipped that Covers their Chest. They have Underclothes that Covers their Hips they wish to Equip. They can Equip the Underclothes without any issues."
+  }
+ ],
+ "v47.simple": [
+  {
+   "b": "Items",
+   "q": "Once SP has been depleted to Zero, Any Attack to a Clothing Body Part will Destroy it. Anything labeled as Covered can be changed to Destroyed."
+  },
+  {
+   "b": "Items",
+   "q": "The Simplified Clothing Rules will exempt them from anything that requires Tracking CD or benefiting from having their Clothing be treated as an Item. This includes:"
+  },
+  {
+   "b": "Items",
+   "q": "- Lewd / Violate Penalty From Wearing Clothing"
+  },
+  {
+   "b": "Items",
+   "q": "- Bonuses From Wearing Individual Clothing"
+  },
+  {
+   "b": "Items",
+   "q": "- All Clothing Item Modifications"
+  }
+ ],
+ "v47.armor": [{"b":"Items","q":"The higher its Weight, the bigger its CD is. | CD Light | 16 Medium | 24 Heavy | 32 Cumbersome | 40"}],
+ "v47.itemCat": [
+  {
+   "b": "Items",
+   "q": "Expendable | 2"
+  },
+  {
+   "b": "Items",
+   "q": "Apparel | 2"
+  },
+  {
+   "b": "Items",
+   "q": "Utility | 20"
+  },
+  {
+   "b": "Items",
+   "q": "Pacification Equipment | 10"
+  },
+  {
+   "b": "Items",
+   "q": "Unique | 0"
+  }
+ ],
+ "v47.overWC": [
+  {
+   "b": "Items",
+   "q": "The WC of Any Character is calculated by this Formula:"
+  },
+  {
+   "b": "Items",
+   "q": "Characters can exceed their WC at a Cost. Every 1 Point in Weight over their WC will give -2 to All Offensive and Reactionary Rolls except Resistance, Barrier, and Sensitivity."
+  }
+ ],
+ "v47.bands": [
+  {
+   "b": "Base",
+   "q": "10 Sided Dice | 9 ~ 10 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "25 Sided Dice | 21 ~ 25 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "75 Sided Dice | 61 ~ 75 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "25 Sided Dice | 6 ~ 25 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "75 Sided Dice | 16 ~ 75 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "100 Sided Dice | 21 ~ 100 Roll"
+  }
+ ],
+ "v47.physical": [
+  {
+   "b": "Base",
+   "q": "Characters can use Non-Magical Physical Actions for the cost of 1 AP. All Offensive Rolls are Physical by Default. Unlike Spells, Physical Actions do not Cost Mana. This does come with some drawbacks."
+  },
+  {
+   "b": "Base",
+   "q": "- Can only Target Near Characters."
+  },
+  {
+   "b": "Base",
+   "q": "All Characters by Default can inflict Physical Damage with an Attack Roll. There are Two Types of Physical Damage; Base and Extra."
+  },
+  {
+   "b": "Base",
+   "q": "The Default Base Damage for All Characters is 2 and Extra Damage is 0. Physical Damage can be improved with Certain Traits and Characteristics."
+  }
+ ],
+ "v47.near": [
+  {
+   "b": "Base",
+   "q": "No Spell or Physical Offensive Penalty."
+  }
+ ],
+ "v47.distDice": [{"b":"Base","q":"80 ~ 100 Corruption Points | 100 Can use the Default Dice Rules for Heroines if the Player or GM wishes."}],
+ "v47.corrSpend": [
+  {
+   "b": "Base",
+   "q": "- Character has +20 Corruption. They use +10 on their 50 Attack Roll, bringing it up to 60 and leaving them with a spare +10 Corruption to use for the remainder of the Battle."
+  }
+ ],
+ "v47.hordeHP": [
+  {
+   "b": "Base",
+   "q": "An Enemy Horde will have the Same Body Parts as the Enemy they are based on. The Amount of HP for Each Body Part will have is Determined by the following Formula:"
+  }
+ ],
+ "v47.teamSize": [
+  {
+   "b": "Base",
+   "q": "Team | 4"
+  }
+ ],
+ "v47.paralyzed": [
+  {
+   "b": "Base",
+   "q": "An arc of lightning to the Head from Fulgur can leave an Opponent a twitching mess on the ground. This prevents their numbed body from making Any Evasion Rolls, Escape Rolls, Struggle Rolls, Offensive Rolls, or Changing Positions Without Magic."
+  }
+ ],
+ "v47.thirsty": [
+  {
+   "b": "Base",
+   "q": "A bizarre liquid forced into their Mouth from Nympha can leave Opponents wanting more. Opponents will be forced to accept any abuse to their body, Disabling All Struggle Rolls."
+  }
+ ],
+ "v47.ahegao": [
+  {
+   "b": "Base",
+   "q": "An electric shock to the Head from Fulgur that makes their mind go blank. Prevents a Character from making Resistance Rolls."
+  },
+  {
+   "b": "Base",
+   "q": "An electric shock to the Head from Fulgur that makes their mind go blank. Prevents a Character from making Resistance Rolls. … Lasts 1 Turn."
+  }
+ ],
+ "v47.manaBurn": [
+  {
+   "b": "Base",
+   "q": "A fiery blast to Any Body Part from Incendium will leave their very Soul set ablaze. Mana Recovery Bonuses are Flipped into a Mana Loss."
+  }
+ ],
+ "v47.lightheaded": [
+  {
+   "b": "Base",
+   "q": "A suffocating wind to the Head from Ventus that takes their breath away. Dice Size for Offensive, Evasion, Escape, Struggle, and Resistance is dropped down One Dice Tier. Dice is Disabled if Opponent has a 10 Sided Dice."
+  }
+ ],
+ "v47.battleEndSE": [{"b":"Base","q":"Automatically Removed at the End of Battle."},{"b":"Base","q":"Automatically Removed at the End of Battle. ~~~~ Physical Status Effects"}],
+ "v47.heartache": [
+  {
+   "b": "Base",
+   "q": "Disrupts the process of converting Mana into a usable form. Prevents the Opponent from Using Mana."
+  }
+ ],
+ "v47.topTrigger": [
+  {
+   "b": "Base",
+   "q": "Elemental and Physical Status Effects are Triggered when a Character Rolls in the Top Twenty Percent of their Current Dice Size."
+  },
+  {
+   "b": "Base",
+   "q": "Physical Status Effects cannot be Activated for Attacks that have been Imbued."
+  }
+ ],
+ "s47.corrGain": [
+  {
+   "b": "Base",
+   "q": "Corruption serves as a measurement of their degeneracy and moral compass. This can be raised both at Character Creation and throughout the game. There are Six Ways Corruption can be gained."
+  }
+ ],
+ "s47.tsuku": [{"b":"Items","q":"Tsukumogami Requires Any Weapon, Shield, Apparel, Utility, Pacification Equipment, or Something Item."}],
+ "s47.whiteProj": [
+  {
+   "b": "Body",
+   "q": "This questionable technique will allow them to Ejaculate and spray Semen from a distance without the need of any stimulation with a Lewd Roll. The Character must have at least 100 PP to use White Projectile. Each White Projectile will spend PP to use. Any Amount of PP can be used, but the Strength of CD Damage and Mana Loss against Opponents are Determined by PP Spent."
+  }
+ ],
+ "s47.hardWorker": [{"b":"Soul","q":"Every 4 Levels instead of Every 2 Levels. Reward Double EP when Defeated."}],
+ "s47.lifeDrain": [
+  {
+   "b": "Magic",
+   "q": "Each Successful Use of Life Drain will Remove One Physical Status Effect."
+  }
+ ],
+ "s47.burdened": [
+  {
+   "b": "Physical",
+   "q": "Every 1 Point Over WC = +2 Extra Physical Damage"
+  }
+ ],
+ "s47.squeeze": [
+  {
+   "b": "Physical",
+   "q": "The Character utilizes their massive size and strength to Bind Either All Arms or Legs of the Opponent in a Single Grapple if they get a Number within the Bottom Twenty Percent of their Evasion Dice against Any Grapple Targeting their Arm or Leg."
+  }
  ]
 }
