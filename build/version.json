@@ -1,7 +1,18 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.128.0",
+  "version": "0.7.129.0",
   "changelog": [
+    {
+      "v": "0.7.129.0",
+      "date": "2026-11-26",
+      "notes": [
+        "Rulings of 2026-11-26 built: Body Part Interaction limits what each roll can target (Head: Attack / Curse, a Grapple only to place Pacification Equipment; Horns: Attack / Grapple; Tongue: Attack; Wings: Attack / Grapple; Snake Body: Curse, a Grapple only with Pacification Equipment); Bounce reflects a Non-Damaging Spell on Any Barrier Roll of 50 or more, failed ones too, protecting the defender; Lactation at 0 Mana uses the HP stat; the Slow Pregnancy stages stay as they were (Stage 2 at Turn 20)",
+        "Claim check v46 (full size): Base sections with no owner (dice bands, AP costs, Sacrifice Exchange, Penetration Stages, rest rolls, SP and clothing, weights, Group Modifiers and movement, Horde stats, Missing Parts, Sustained Spells, Physical Status Effects, Mana, After Birth) and Item Modification / Durability / Coat: 147 claims tested, initially 125 pass / 22 fail (1 fixed, 21 gaps); 28 text; plus the 10 lines the rulings settled",
+        "Fixed: Knock Down stops changing Position; Nympha: Corrupted Violate Rolls can't be Challenged",
+        "Corrected: v44.soulSupp removed (Soul Suppression's line is a gap: disabled entries' rules keep working); a v44 quote narrowed so it no longer covered that line",
+        "Claim check v46 sample: 5 of 10 failed (Nympha's Challenge fixed; Corruption on a Sensitivity Roll, the Jewelry text-sheet line, Steel Chains' pull-back and Aphrodisiac Breath's Heartache: gaps)"
+      ]
+    },
     {
       "v": "0.7.128.0",
       "date": "2026-11-26",

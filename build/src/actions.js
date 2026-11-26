@@ -427,6 +427,15 @@ function doCombatRoll() {
     commit();
     return;
   }
+  // Body Part Interaction: the body parts each roll can target (encounter.js partTargetBlock)
+  {
+    const why = rollTargets().length === 1 ? partTargetBlock(ST, type, R.vsPart) : "";
+    if (why) {
+      log("✕ " + (RNAME[type] || type), why);
+      commit();
+      return;
+    }
+  }
   // Non-Human Parts: a Tail or Tentacle at 0 HP makes no Offensive Rolls (Undead, rule noZeroPen: no 0 HP penalties but the Main Body)
   if (
     OFFR.includes(key) &&

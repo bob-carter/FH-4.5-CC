@@ -311,6 +311,41 @@ function graNoMain(type, sr, tC, part) {
   const L = tC.parts.filter(x => x.n !== "Main Body");
   return (L.find(x => /Arm/.test(x.n)) || L[0] || { n: part }).n;
 }
+// Base Mechanics, Body Part Interaction: the rolls each of these body parts can be targeted with (Attack / Grapple / Curse; Lewd and
+// Violate aim at Zones, zoneBlock). A Grapple placing Pacification Equipment can still target the Head and the Snake Body (user
+// ruling 2026-11-26: a Head Grapple with Pacification Equipment is allowed). Grapple Roll Traits are Specials, not limited here.
+const PART_TARGET = [
+  [/^Head$/, ["ATT", "CUR"], true],
+  [/Horn/, ["ATT", "GRA"], false],
+  [/Tongue/, ["ATT"], false],
+  [/Wing/, ["ATT", "GRA"], false],
+  [/^Snake Body$/, ["CUR"], true]
+];
+// st's roll of this type at that body part: why it can't, or ""
+function partTargetBlock(st, type, part) {
+  if (!["ATT", "GRA", "CUR"].includes(type) || !part) return "";
+  const row = PART_TARGET.find(([re]) => re.test(part));
+  if (!row || row[1].includes(type)) return "";
+  // any Pacification Equipment of theirs a Grapple can place (as peOffer and the Use picker read it)
+  if (
+    type === "GRA" &&
+    row[2] &&
+    (st.roll.peUse ||
+      (st.items || []).some(
+        o =>
+          itemActive(o) &&
+          BYKEY[o.key].g === "Pacification Equipment" &&
+          (peRolls(BYKEY[o.key]).includes("GRA") || peInitExtra(st, o).includes("GRA"))
+      ))
+  )
+    return "";
+  return (
+    part +
+    " can't be targeted with " +
+    (RNAME[type] || type) +
+    (row[2] && type === "GRA" ? " (only to place Pacification Equipment)" : "")
+  );
+}
 // Grapple Rolls in a turn: no more than the free body parts that can Grapple (Arms, Legs, Tentacles, Tails, a Tongue; Base Mechanics, Bound
 // Limbs; Legs: user ruling 2026-10-28).
 // AP limits them already. 0 when none is found (other Grapples come from entries)
@@ -392,6 +427,8 @@ function vsControls() {
         (tC.hpOf(p.n) <= 0 ? " · 0 HP" : "")
     ]);
     if (R.type === "GRA" && hasHair(t)) parts.push(["Hair", "Hair (grapple)" + (t.bound.Hair ? " · bound" : "")]);
+    for (let i = parts.length - 1; i >= 0; i--)
+      if (parts.length > 1 && partTargetBlock(ST, R.type, parts[i][0])) parts.splice(i, 1);
     if (graRollNow() && parts.length > 1) {
       const i = parts.findIndex(x => x[0] === "Main Body");
       if (i >= 0) parts.splice(i, 1);
@@ -1115,6 +1152,7 @@ function buildPayload(info, type, t, multi, tC) {
     if (info.imb.includes("Nympha: Corrupted") && type === "VIO") {
       P.total = P.dmgPotBase;
       P.label += " (Nympha: Strength " + P.total + ")";
+      P.noChallenge = 1; // Sinful or Higher: Opponents can't Challenge it with their own Violate Roll (holds.js)
     }
   }
   fxHiddenDef(P, t, ["ATT", "GRA", "LEW", "VIO"].includes(type) && !info.ts, type === "SPELL", OFFR.includes(type));

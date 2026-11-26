@@ -265,7 +265,7 @@ function boundOptions(p) {
   if (boundCount(ST) && !boundOptUsed(ST)) {
     if (p.type === "LEW" && !p.wiggled)
       b += `<button class="sm" data-a="incWiggle" data-id="${p.id}" title="Struggle against it: it still lands; a success banks +10, a failure adds +10 to the Sensitivity Roll">Wiggle (Struggle)</button>`;
-    if (p.type === "VIO" && penetratedNow(ST) && !p.challenged)
+    if (p.type === "VIO" && penetratedNow(ST) && !p.challenged && !p.noChallenge)
       b += `<button class="sm" data-a="incChallenge" data-id="${p.id}" title="Counter with your own Violate Roll: success makes them roll Sensitivity instead of you, failure means two Sensitivity Rolls; both go to Stage 5">Challenge (Violate)</button>`;
   }
   return b ? `<span class="hopt"><b class="tiny">While bound:</b> ${b}</span>` : "";
@@ -396,7 +396,7 @@ const HOLD_ACT = {
   },
   incChallenge(el) {
     const p = (ST.incoming || []).find(x => x.id === el.dataset.id);
-    if (!p || boundOptUsed(ST)) return;
+    if (!p || boundOptUsed(ST) || p.noChallenge) return;
     const R = ST.roll,
       keep = { type: R.type, vs: R.vs },
       prev = R.lastC;

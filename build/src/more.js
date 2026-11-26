@@ -1055,7 +1055,7 @@ function lactCause(st, src) {
   if (src && !L.includes(src)) L.push(src);
   return s;
 }
-// a Breast / Nipple Sensitivity Roll while Lactating sprays Max MM ÷ 25 Milk Jugs (×mjX) and Mana (×lactX) per cause; at 0 Mana, Max HP ÷ 5 Milk Jugs.
+// a Breast / Nipple Sensitivity Roll while Lactating sprays Max MM ÷ 25 Milk Jugs (×mjX) and Mana (×lactX) per cause; at 0 Mana, the HP stat ÷ 5 Milk Jugs.
 // Lactation Mana loss is skipped by lactManaFree (Lajja); the Milk is kept by a store or a gatherer (milkKeep)
 function lactSpray(st, c) {
   // Pregnancy's Leaky Teats: from Stage 4 the Breasts Lactate; Stage 5 Doubles, after birth Triples the MJ and Mana Loss
@@ -1075,7 +1075,7 @@ function lactSpray(st, c) {
     const b = fl(c.stats.MM / 25) * n;
     mj = b * mx;
     if (!regFirst("lactManaFree", st)) mana = Math.min(st.cur.mm, fl(b * x));
-  } else mj = fl(c.totalHPmax / 5) * n * mx;
+  } else mj = fl((c.stats.HP | 0) / 5) * n * mx; // Total Max HP = the HP stat (user ruling 2026-11-26)
   if (auto("sensMana")) st.cur.mm -= mana;
   const kept = milkKeep(st, mj, TAB_ID(st));
   return (

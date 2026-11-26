@@ -10822,7 +10822,7 @@
    "q": "Elemental Status Effects can be prevented before they can take Effect or be prematurely ended with a Successful Resistance Roll against the Original Offensive Roll Once Every Turn."
   }
  ],
- "lact.spray": [{"b":"Base","q":"the Character will be forced to spray out their Milk and Mana whenever they make a Breasts or Nipples Sensitivity Roll."},{"b":"Base","q":"Total Max MM ÷ 25 = MJ & Mana Lost (Rounded Down) x Number of Lactating Causing Effects"},{"b":"Base","q":"For Characters who have 0 Mana, they will instead use a Different Formula: … Total Max HP ÷ 5 = MJ x Number of Lactating Causing Effects"},{"b":"Base","q":"Milk is measured as Milk Jugs (MJ) and Mana Lost is Determined by the following Formula:"}],
+ "lact.spray": [{"b":"Base","q":"the Character will be forced to spray out their Milk and Mana whenever they make a Breasts or Nipples Sensitivity Roll."},{"b":"Base","q":"Total Max MM ÷ 25 = MJ & Mana Lost (Rounded Down) x Number of Lactating Causing Effects"},{"b":"Base","q":"For Characters who have 0 Mana, they will instead use a Different Formula: … Total Max HP ÷ 5 = MJ x Number of Lactating Causing Effects"},{"b":"Base","q":"Milk is measured as Milk Jugs (MJ) and Mana Lost is Determined by the following Formula:"},{"r":"Lactation at 0 Mana: Total Max HP is the HP stat","d":"2026-11-26"}],
  "semen.mana": [
   {
    "b": "Base",
@@ -33283,13 +33283,7 @@
   }
  ],
  "v44.blessedRolls": [{"b":"Items","q":"Weakness Negative Roll Modifiers (Each Effect Can Be Stacked Up To A Max Of Two Times) All Roll Choices give a -10 Modifier."},{"b":"Items","q":"Damage Negation Positive Roll Modifiers (Each Effect Can Be Stacked Up To A Max Of Two Times) All Roll Choices give a +10 Modifier."},{"b":"Items","q":"Weakness Positive Roll Modifiers (Each Effect Can Be Stacked Up To A Max Of Two Times) All Roll Choices give a +10 Modifier."},{"b":"Items","q":"Damage Negation Negative Roll Modifiers (Each Effect Can Be Stacked Up To A Max Of Two Times) All Roll Choices give a -10 Modifier."}],
- "v44.blessedStack": [{"b":"Items","q":"Soul Suppression | All Soul Characteristics are Disabled. Main Stats (Each Effect Can Be Stacked Up To A Max Of Two Times)"},{"b":"Items","q":"Image Preservation | Prevents the Body Part it is Equipped to from being changed … Main Stats (Each Effect Can Be Stacked Up To A Max Of Two Times)"}],
- "v44.soulSupp": [
-  {
-   "b": "Items",
-   "q": "Soul Suppression | All Soul Characteristics are Disabled."
-  }
- ],
+ "v44.blessedStack": [{"b":"Items","q":"Main Stats (Each Effect Can Be Stacked Up To A Max Of Two Times)"},{"b":"Items","q":"Image Preservation | Prevents the Body Part it is Equipped to from being changed … Main Stats (Each Effect Can Be Stacked Up To A Max Of Two Times)"}],
  "v44.imbalanceImm": [{"b":"Soul","q":"Multiple pairs of Elementals of Any Combination can be chosen. A Max of Four Pairs can be made. A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following:"},{"b":"Soul","q":"A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following: … - Elemental Immunity"}],
  "v44.imbalanceCoats": [{"b":"Soul","q":"A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following: … - Fuzzy Fluff: Extra Fluffy"},{"b":"Soul","q":"A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following: … - Shiny Scales: Heat Lover"},{"b":"Soul","q":"A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following: … - Plushy Plumage: Eye of the Storm"},{"b":"Soul","q":"A Resistance or Vulnerability cannot be chosen for an Elemental if the Character has received Immunity to it from the following: … - Slippery Slime: Sponge"}],
  "v44.itemCharge": [
@@ -33734,6 +33728,548 @@
   {
    "b": "Physical",
    "q": "Can initiate a Violate Roll with their Arms that’s capable of completing All Five Stages of Penetration for Pussy and Ass. Reaching the Fifth Stage will grant themselves and All Allies +30 on All Violate Rolls for Cocks/Tentacles for that Particular Hole until the Battle has Ended."
+  }
+ ],
+ "v46.pregStages": [{"b":"Base","q":"Stage 1 (Slow: Turns 1-20 | Fast: Turns 1-2)"},{"b":"Base","q":"Stage 2 (Slow: Turns 21-40 | Fast: Turns 2-4)"},{"b":"Base","q":"Stage 3 (Slow: Turns 41-60 | Fast: Turns 4-6)"},{"b":"Base","q":"Stage 4 (Slow: Turns 61-80 | Fast: Turns 6-8)"},{"b":"Base","q":"Stage 5 (Slow: Turns 81-100+ | Fast: Turns 8-10+)"},{"r":"Pregnancy stages: Slow Stage 2 starts at Turn 20 (the sheet: Stage k at Turn 20 × (k − 1); Fast at 2 × (k − 1))","d":"2026-11-26"}],
+ "v46.bpiHead": [{"b":"Base","q":"Head | Attack | Curse"},{"r":"Body Part Interaction: a Head Grapple with Pacification Equipment is allowed","d":"2026-11-26"}],
+ "v46.bpiHorns": [
+  {
+   "b": "Base",
+   "q": "Horns | Attack | Grapple"
+  }
+ ],
+ "v46.bpiTongue": [
+  {
+   "b": "Base",
+   "q": "Tongue | Attack (Beast Tongue: Extremely Long)"
+  }
+ ],
+ "v46.bpiSnake": [{"b":"Base","q":"Snake Body | Lewd | Curse. Can only Bound by Grapple Roll Traits, Characteristics, or Pacification Equipment."},{"r":"Body Part Interaction: the targeting limits apply; a Grapple placing Pacification Equipment is allowed","d":"2026-11-26"}],
+ "v46.bounce": [{"b":"Soul","q":"All Combat Spells can be Reflected back at an Opponent with a Successful Barrier Roll. Non-Damaging Spells can be Reflected back as well with Any Barrier Roll 50 or Above."},{"r":"Bounce: a failed Barrier Roll of 50 or more still reflects a Non-Damaging Spell, and that protects the defender","d":"2026-11-26"}],
+ "v46.pctBands": [
+  {
+   "b": "Base",
+   "q": "10 Sided Dice | 7 ~ 10 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "25 Sided Dice | 16 ~ 25 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "50 Sided Dice | 31 ~ 50 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "75 Sided Dice | 46 ~ 75 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "10 Sided Dice | 5 ~ 10 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "50 Sided Dice | 21 ~ 50 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "75 Sided Dice | 31 ~ 75 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "100 Sided Dice | 41 ~ 100 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "10 Sided Dice | 1 ~ 2 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "50 Sided Dice | 1 ~ 10 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "75 Sided Dice | 1 ~ 15 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "100 Sided Dice | 1 ~ 20 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "10 Sided Dice | 1 ~ 4 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "25 Sided Dice | 1 ~ 10 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "50 Sided Dice | 1 ~ 20 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "75 Sided Dice | 1 ~ 30 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "100 Sided Dice | 1 ~ 40 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "10 Sided Dice | 1 ~ 6 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "25 Sided Dice | 1 ~ 15 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "50 Sided Dice | 1 ~ 30 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "75 Sided Dice | 1 ~ 45 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "100 Sided Dice | 1 ~ 60 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "10 Sided Dice | 1 ~ 8 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "25 Sided Dice | 1 ~ 20 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "75 Sided Dice | 1 ~ 60 Roll"
+  },
+  {
+   "b": "Base",
+   "q": "100 Sided Dice | 1 ~ 80 Roll"
+  }
+ ],
+ "v46.apCosts": [
+  {
+   "b": "Base",
+   "q": "Every Turn, Characters can perform a Limited Number of Actions based on their Action Points (AP). The AP Cost for Any Particular Action can vary depending both on the Action being performed and the Character Build."
+  },
+  {
+   "b": "Base",
+   "q": "Below is the Default AP Cost for the Most Common Actions that can be performed."
+  },
+  {
+   "b": "Base",
+   "q": "Offensive: Physical | 1"
+  },
+  {
+   "b": "Base",
+   "q": "Reactionary | 0"
+  },
+  {
+   "b": "Base",
+   "q": "Spell: Single-Target | 1"
+  },
+  {
+   "b": "Base",
+   "q": "Spell: AOE | 2"
+  },
+  {
+   "b": "Base",
+   "q": "Spell: Omni | 4"
+  }
+ ],
+ "v46.sacrifice": [
+  {
+   "b": "Base",
+   "q": "Every time a Character receives a Level Up, they can choose to Sacrifice Health Points (HP), Mana Recovery (MR), Mana Meter (MM), or Style Points (SP) in exchange for Extra Traits. This can be done in reverse as well. The rates are the following:"
+  },
+  {
+   "b": "Base",
+   "q": "40 HP | 1"
+  },
+  {
+   "b": "Base",
+   "q": "100 MM | 1"
+  },
+  {
+   "b": "Base",
+   "q": "10 MR | 1"
+  },
+  {
+   "b": "Base",
+   "q": "4 SP | 1"
+  },
+  {
+   "b": "Base",
+   "q": "Only One Exchange can be done per Level Gained."
+  }
+ ],
+ "v46.penStages": [
+  {
+   "b": "Base",
+   "q": "All Penetration Bonus Multipliers are Calculated Last."
+  },
+  {
+   "b": "Base",
+   "q": "All Penetration Bonus Multipliers are Calculated Last. … Stage 1 | N/A"
+  },
+  {
+   "b": "Base",
+   "q": "All Penetration Bonus Multipliers are Calculated Last. … Stage 2 | Double Pleasure, Mana Loss & Sensitivity Roll Damage"
+  },
+  {
+   "b": "Base",
+   "q": "Stage 3 | Double Pleasure, Mana Loss & Sensitivity Roll Damage"
+  },
+  {
+   "b": "Base",
+   "q": "Stage 3 | Double Pleasure, Mana Loss & Sensitivity Roll Damage … Stage 4 | Triple Pleasure, Mana Loss & Sensitivity Roll Damage"
+  },
+  {
+   "b": "Base",
+   "q": "Stage 5 | Triple Pleasure, Mana Loss & Sensitivity Roll Damage"
+  },
+  {
+   "b": "Base",
+   "q": "Stage 5 | Triple Pleasure, Mana Loss & Sensitivity Roll Damage … Stage 6: Special (Optional) | Quadruple Pleasure, Mana Loss & Sensitivity Roll Damage"
+  }
+ ],
+ "v46.hostileRest": [
+  {
+   "b": "Base",
+   "q": "1 | A peaceful Rest. | HP and Mana are Restored by Half (Rounded Down) based on their Max."
+  },
+  {
+   "b": "Base",
+   "q": "2 | Too risky to stay put for too long. | HP and Mana are Restored by a Quarter (Rounded Down) based on their Max."
+  },
+  {
+   "b": "Base",
+   "q": "3 | No time to Rest. Must move on. | HP and Mana are not Restored."
+  },
+  {
+   "b": "Base",
+   "q": "4 | Enemy stumbles upon them. | Characters are forced into a Battle."
+  },
+  {
+   "b": "Base",
+   "q": "1 | Managed to find a relatively safe place to Rest. | HP and Mana are Restored by Half (Rounded Down) based on their Max."
+  }
+ ],
+ "v46.spCloth": [
+  {
+   "b": "Base",
+   "q": "While Equipped on a Character, Any Damage to Clothing will instead first deplete the Style Points (SP) of the Wearer. Damage to the Character Themselves or Items other than Clothing will not affect SP. How much SP is depleted is Directly Equivalent to how much Damage the Targeted Item would have taken. Damage that exceeds their SP will still prevent the Targeted Item from receiving Any Damage."
+  },
+  {
+   "b": "Base",
+   "q": "1. Character A has 20 SP and is wearing a Shirt with a Total of 100 CD. Their Shirt is Successfully Targeted with a 30 Damage Attack. They are reduced to 0 SP and their Shirt remains undamaged."
+  },
+  {
+   "b": "Base",
+   "q": "2. Character A has 20 SP and is wearing a Shirt with a Total of 100 CD. Character A is Successfully Targeted with a 30 Damage Attack. They take Damage and their SP remains at 20."
+  },
+  {
+   "b": "Base",
+   "q": "Characters are Nude by default and in order to be appropriately dressed, they must have Clothing Equipped to them."
+  }
+ ],
+ "v46.clothLayers": [
+  {
+   "b": "Base",
+   "q": "As long as the CD of the Wearable Item that is Equipped to or Covering the Targeted Body Part has been Reduced to Zero, the Action can Target the Next Wearable Type in the succession."
+  },
+  {
+   "b": "Base",
+   "q": "1. Character A has Two Wearable Items Equipped; One is Underclothes that Covers both their Chest and Shoulders while the other is Outerwear that only Covers their Chest. Opponents can Target the Underclothes, but only if they aim for the Shoulder. Targeting the Chest will only give them the option to Target the Outerwear."
+  }
+ ],
+ "v46.weights": [
+  {
+   "b": "Base",
+   "q": "All Items have Weight to them. There are Six Different Weight Tiers:"
+  },
+  {
+   "b": "Base",
+   "q": "The WC of Any Character is calculated by this Formula:"
+  },
+  {
+   "b": "Base",
+   "q": "Weight Capacity (WC) Determines how many Items one can carry on their person without being Encumbered. Influenced by BPD."
+  }
+ ],
+ "v46.groupMods": [
+  {
+   "b": "Base",
+   "q": "Characters gain +1 for All Offensive Rolls Per Ally."
+  },
+  {
+   "b": "Base",
+   "q": "Threatened | Equal Number of Allies and Opponents Within Group"
+  },
+  {
+   "b": "Base",
+   "q": "No Bonuses or Penalties for Characters."
+  },
+  {
+   "b": "Base",
+   "q": "Outnumber / Surrounded | Unequal Number of Allies and Opponents Within Group"
+  },
+  {
+   "b": "Base",
+   "q": "Characters gain +1 for All Offensive Rolls Per Ally when they Outnumber their Opponents and -1 for All Evasion and Barrier Rolls Per Opponent when Surrounded."
+  }
+ ],
+ "v46.moveFree": [
+  {
+   "b": "Base",
+   "q": "Characters can freely Change Positions unless hindered by Certain Traits."
+  },
+  {
+   "b": "Base",
+   "q": "Harmonized | Groups Composed of Only Allies"
+  },
+  {
+   "b": "Base",
+   "q": "Harmonized | Groups Composed of Only Allies … Characters can freely Change Positions unless hindered by Certain Traits."
+  },
+  {
+   "b": "Base",
+   "q": "If the Characters and their Allies attempting to Change Positions Outnumber their Opponents, they can freely Change Position."
+  }
+ ],
+ "v46.hordeStats": [
+  {
+   "b": "Base",
+   "q": "The Enemy that makes up the members of an Enemy Hoard will serve as the basis for its Stats. Most Stats will remain identical to the Enemy it is based on. This includes:"
+  },
+  {
+   "b": "Base",
+   "q": "- AP"
+  },
+  {
+   "b": "Base",
+   "q": "- MM"
+  },
+  {
+   "b": "Base",
+   "q": "- MR"
+  },
+  {
+   "b": "Base",
+   "q": "- SP"
+  },
+  {
+   "b": "Base",
+   "q": "- PP"
+  },
+  {
+   "b": "Base",
+   "q": "- WC"
+  }
+ ],
+ "v46.missingParts": [
+  {
+   "b": "Base",
+   "q": "Making a Character missing their Head, Arms, Legs, and even their Main Body can only be given if the following Characteristics are chosen:"
+  },
+  {
+   "b": "Base",
+   "q": "- Armless"
+  },
+  {
+   "b": "Base",
+   "q": "- Legless"
+  },
+  {
+   "b": "Base",
+   "q": "- Headless"
+  },
+  {
+   "b": "Base",
+   "q": "- Off With Their Head"
+  },
+  {
+   "b": "Base",
+   "q": "A Missing Body Part will not make a Character suffer Any Zero HP Consequences. Any HP that would have gone to the Missing Body Part can be redistributed into the Remaining Body Parts the Character has."
+  }
+ ],
+ "v46.sustained": [
+  {
+   "b": "Base",
+   "q": "Sustained Spells can be maintained indefinitely after the Turn they were Cast as long as the Character spends the Cost of the Spell Tier they had originally Cast the Spell at the Beginning of Every Turn. Maintaining a Sustained Spell beyond the Turn it was Cast does not Cost any Additional AP. Multiple instances of the same Sustained Spell cannot be Cast. If the Sustained Spell is Canceled, all benefits of that Spell are lost and they must wait 2 Turns before that particular Spell can be Cast again. There are Several Ways a Sustained Spell can be Canceled:"
+  },
+  {
+   "b": "Base",
+   "q": "- Character chooses to Cancel Spell. This does not Cost AP."
+  },
+  {
+   "b": "Base",
+   "q": "- Mana is insufficient and cannot afford the Cost."
+  },
+  {
+   "b": "Base",
+   "q": "- HP for a Body Part is Reduced to Zero."
+  },
+  {
+   "b": "Base",
+   "q": "- Character is Defeated."
+  }
+ ],
+ "v46.modCosts": [
+  {
+   "b": "Items",
+   "q": "Material Means | 10"
+  },
+  {
+   "b": "Items",
+   "q": "Stunning Style | 2"
+  },
+  {
+   "b": "Items",
+   "q": "Size Matters | 2"
+  },
+  {
+   "b": "Items",
+   "q": "Gemstone Accessory | 20"
+  },
+  {
+   "b": "Items",
+   "q": "Enhanced Armory | 40"
+  },
+  {
+   "b": "Items",
+   "q": "Malice Infused | 2"
+  },
+  {
+   "b": "Items",
+   "q": "Profane | 2"
+  },
+  {
+   "b": "Items",
+   "q": "Sanctified | 40"
+  },
+  {
+   "b": "Items",
+   "q": "Tsukumogami | 10"
+  },
+  {
+   "b": "Items",
+   "q": "Reload | 10"
+  },
+  {
+   "b": "Items",
+   "q": "Sentimental Memento | 2"
+  },
+  {
+   "b": "Items",
+   "q": "Magick Foci | 20"
+  },
+  {
+   "b": "Items",
+   "q": "Power Armor Upgrade | 2"
+  },
+  {
+   "b": "Items",
+   "q": "Artifact of Power | 20"
+  }
+ ],
+ "v46.physSrc": [{"b":"Base","q":"Inflicting Bleed on the Same Body Part will add an Additional -2 HP. Automatically Removed at the End of Battle. Given by the following Characteristics: - Horny: Straight - Sharp Fangs - Dangerous Claws"},{"b":"Base","q":"reducing their Max AP by Half (Rounded Down). Automatically Removed at the End of Battle. Given by the following Characteristics: - Horny: Curved"},{"b":"Base","q":"Given by the following Characteristics: - Multi-Legged - Draconic Spirit"},{"b":"Base","q":"Given by the following Characteristics: - Dangerous Claws"}],
+ "v46.physEnd": [{"b":"Base","q":"Inflicting Bleed on the Same Body Part will add an Additional -2 HP. Automatically Removed at the End of Battle."},{"b":"Base","q":"reducing their Max AP by Half (Rounded Down). Automatically Removed at the End of Battle."},{"b":"Base","q":"With a single stroke, a Character can cleanly bisect Tentacles, Tails, and Tongues. This will Reduce their HP to Zero regardless of how much HP they have."}],
+ "v46.knockDown": [
+  {
+   "b": "Base",
+   "q": "Opponents can be toppled over and forced onto the ground with the right amount of force against their Main Body. This prevents an Opponent from making Evasion Rolls, Offensive Rolls, and Physically Changing Positions."
+  }
+ ],
+ "v46.stunted": [
+  {
+   "b": "Base",
+   "q": "Disrupts the flow of Mana. Prevents the Opponent from Recovering Mana."
+  }
+ ],
+ "v46.mana": [
+  {
+   "b": "Base",
+   "q": "- Passively with MR."
+  },
+  {
+   "b": "Base",
+   "q": "- Resting. This will recover Mana to Full."
+  },
+  {
+   "b": "Base",
+   "q": "Mana Recovery (MR) Determines how much Mana is Gained at the end of Every Post."
+  },
+  {
+   "b": "Base",
+   "q": "Action Points (AP) A measurement of the ability to achieve. Determines how many Actions can be performed per Turn."
+  }
+ ],
+ "v46.chainOrder": [
+  {
+   "b": "Base",
+   "q": "For Reactionary Rolls, each Failed Roll against a Successful Offensive Roll will lead to the Next Roll in the sequence that can be made."
+  }
+ ],
+ "v46.birthFx": [
+  {
+   "b": "Base",
+   "q": "Tiredness | -24 to Attack, Grapple, Evasion, Escape, Struggle, and Resistance Rolls."
+  },
+  {
+   "b": "Base",
+   "q": "Increased Flow | -10 Pussy Struggle Roll."
+  },
+  {
+   "b": "Base",
+   "q": "Swelling Breasts | Breast Sensitivity Roll PP Gain is Quintupled."
+  }
+ ],
+ "v46.birthLeak": [
+  {
+   "b": "Base",
+   "q": "Leaky Teats | Breasts Lactate. MJ and Mana Loss are Tripled."
+  }
+ ],
+ "s46.defend": [
+  {
+   "b": "Base",
+   "q": "Certain Traits can allow the Character to Defend against Attacks, preventing Penetration from ending."
+  }
+ ],
+ "s46.avatar": [
+  {
+   "b": "Body",
+   "q": "Due to their fabricated body, they are Immune to the following:"
+  }
+ ],
+ "s46.breedable": [
+  {
+   "b": "Body",
+   "q": "Breedable | Be careful or else you might become a mother. | +10 Mana Recovery. -5 Curse & Impregnation Resistance."
+  }
+ ],
+ "s46.specialEnemy": [
+  {
+   "b": "Soul",
+   "q": "Being born with such immense potential has led to a life where they never had to push themselves or improve. Because of this, All Offensive, Evasion, Barrier (Mana & Chastity), Shield, and Resistance Rolls are Halved (Rounded Down)."
+  }
+ ],
+ "s46.nympha": [
+  {
+   "b": "Magic",
+   "q": "Prevent Opponents from Challenging with their own Violate Roll."
+  }
+ ],
+ "s46.stance": [
+  {
+   "b": "Physical",
+   "q": "Focus on survival. Sacrifice Offensive Rolls for Reactionary or Damage Negating Rolls."
   }
  ]
 }

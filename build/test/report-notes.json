@@ -2093,7 +2093,7 @@
   [
    "Impregnation",
    "Slow / Fast Pregnancy stages and turn limits.",
-   "Protecting the womb with a Mana Barrier and Heart Protection (Impregnation is resolved by hand, including its Resistance Roll); starting Five Turns after Impregnation; the Slow Stage boundaries (one turn early: Open ruling question); Baby Bump's d2 roll and Pregnancy Glow's +1 AP (shown only)."
+   "Protecting the womb with a Mana Barrier and Heart Protection (Impregnation is resolved by hand, including its Resistance Roll); starting Five Turns after Impregnation; Baby Bump's d2 roll and Pregnancy Glow's +1 AP (shown only); the After-Birth effects lasting Five Turns (they never wear off)."
   ],
   [
    "Hyper Sensitive Body",
@@ -2238,7 +2238,7 @@
   [
    "Enchanted Jewelry",
    "Storing Mana in Accessories (excess Mana, filling for 0 AP) and drawing from them.",
-   "Energy Blast / Dedicated Warrior transferring Mana to and from them (1 AP) and Casting Spells from them."
+   "Energy Blast / Dedicated Warrior transferring Mana to and from them (1 AP) and Casting Spells from them; one text-sheet line per Accessory with its Body Part."
   ],
   [
    "Energy Efficient Barrier",
@@ -2261,19 +2261,9 @@
    "The Harmonized Movement column (+2 to +24 by Unit Size)."
   ],
   [
-   "Body Part Interaction",
-   "Arms and Legs (Attack, Grapple, Curse), the Zones for Lewd and Violate, Tentacle, Hair (Grapple only), the Main Body (no Grapple).",
-   "Limiting what each roll can target: Head (no Grapple), Horns (no Curse), Tongue (Attack only), Snake Body (no Attack or Grapple): Open ruling question."
-  ],
-  [
    "Counter Barrier",
    "A Mana Blast back on a successful Barrier Roll, Spell Damage = the Barrier Roll, defendable.",
    "Choosing the Body Part it targets (always the Main Body)."
-  ],
-  [
-   "Bounce",
-   "Combat Spells reflected on a successful Barrier Roll, defendable.",
-   "Non-Damaging Spells on Any Barrier Roll of 50 or more (now only on a successful one): Open ruling question."
   ],
   [
    "Gags (Items)",
@@ -2283,12 +2273,62 @@
   [
    "Threatened / Surrounded movement",
    "The Group Dynamic and a warning before moving.",
-   "The Escape Roll before moving, the Challenge by Near Opponents' Offensive Rolls, staying in place and being hit on a failure."
+   "Moving Ending Their Turn, the Escape Roll before moving, the Challenge by Near Opponents' Offensive Rolls, staying in place and being hit on a failure."
   ],
   [
    "Wearable Items",
    "Their effects while worn.",
    "Holding a Wearable in a limb without wearing it."
+  ],
+  [
+   "Missing Parts",
+   "Armless, Legless, Headless and Off With Their Head remove those parts, with no Zero HP Consequences.",
+   "Handicapped (Missing Arm / Leg) removing the part."
+  ],
+  [
+   "Enemy Territory rest roll",
+   "Results 1-4 and 8.",
+   "Results 5-7: two Limbs Bound, Enemies with Stealth, AP halved on the first turn."
+  ],
+  [
+   "Vulnerable (Status Effect)",
+   "The Status Effect and its sources.",
+   "Its effect: no defending against Lewd or Violate Rolls (except Chastity Barrier)."
+  ],
+  [
+   "Disabled Traits and Characteristics",
+   "Disabled entries leave the sheet's numbers (Weakness: Physical Traits and Base Physical Damage; Profane: Soul Suppression and Body Shame).",
+   "Their rules (registry hooks) keep working while disabled."
+  ],
+  [
+   "Item repair",
+   "The Repair ability during a Short or Long Rest (rolls the item's ID die), Item Reconstruction.",
+   "Repairing by spending Mana equal to the ID lost (Items and Body Adornments)."
+  ],
+  [
+   "Clothing catalogue (Coat)",
+   "Custom clothing pieces with layers, CD and styles.",
+   "The named pieces' own rules: Coat's immunities (Frigid, Brittle, Wet, Chilled, Petrified, Toxicology) and its Take limit."
+  ],
+  [
+   "Bound Non-Human parts",
+   "AP, Evasion and the actions each bound part loses.",
+   "The Escape Roll column: no Escape Roll for a bound Prehensile Tail, Multi-Tailed or Wondrous Wings."
+  ],
+  [
+   "Negative Corruption",
+   "Spending Corruption on Combat Rolls.",
+   "Spending it on a Sensitivity Roll."
+  ],
+  [
+   "Steel Chains (pulling)",
+   "Pulling a Far Character Near with Knock Down; Lead Weight can't be pulled.",
+   "The Target pulling them instead for 1 AP (only a note)."
+  ],
+  [
+   "Aphrodisiac Breath",
+   "Exposures, PP and the Oral Sensitivity Rolls.",
+   "Damned: the chance to inflict Heartache."
   ]
  ],
  "boosts": [

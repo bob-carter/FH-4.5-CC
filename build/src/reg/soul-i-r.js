@@ -439,6 +439,20 @@ REG("Mana Barrier", {
         out.push("Bounce: " + p.label + " reflected at " + tabName(A));
       }
     }
+    // Bounce: a Non-Damaging Spell is reflected by Any Barrier Roll of 50 or more, failed ones too, and that protects them (user
+    // ruling 2026-11-26)
+    if (!rolled && A && A !== st && has("Bounce") && p.type === "SPELL" && !((p.dmg | 0) > 0) && t >= 50) {
+      pushIncoming(A, st, {
+        type: "SPELL",
+        label: "Bounce (" + p.label + ")",
+        total: t,
+        dmg: 0,
+        part: "Main Body",
+        textSpell: p.textSpell || null
+      });
+      res.win = true;
+      out.push("Bounce: " + p.label + " reflected at " + tabName(A) + " (Barrier Roll " + t + ")");
+    }
     if (out.length) res.txt += " · " + out.join(" · ");
     return res;
   },

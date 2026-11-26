@@ -283,6 +283,11 @@ function moveHeld(st) {
 }
 // a costed move by st relative to target group tg
 async function moveTo(st, tg, to) {
+  // Knock Down: no Physically Changing Positions (Base Mechanics, Physical Status Effects)
+  if ((st.status || []).some(s => s.name === "Knock Down")) {
+    note(tabName(st) + " is Knocked Down and can't change Position.");
+    return;
+  }
   {
     const nm = noMoveFx(st);
     if (nm) {

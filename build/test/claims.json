@@ -104,8 +104,8 @@
    "where": "engine.js compute: the Main Stats (HP, MM, MR, SP, PP max 1000, AP, TP, PD, SD, WC, Corruption, EP)"
   },
   "Base|Main Stats|Physical Damage (PD) Base Physical Damage (BPD) and Extra Physical Damage (EPD) A measurement of bod": {
-   "s": "built",
-   "where": "engine.js compute: the Main Stats (HP, MM, MR, SP, PP max 1000, AP, TP, PD, SD, WC, Corruption, EP)"
+   "s": "text",
+   "why": "Main Stats: a description of Physical Damage (its rules are tested where they apply)"
   },
   "Base|Main Stats|Spell Damage (SD) A measurement of supernatural forces and delusions.": {
    "s": "text",
@@ -148,76 +148,76 @@
    "where": "engine.js itemProps (ID / OD / CD, Weight), Gem Mana (more.js), weapon EPD"
   },
   "Base|Roll Types|Rolls are split into Two Main Categories: Offensive and Reactionary.": {
-   "s": "built",
-   "where": "roll types and their dice (engine.js), the Offensive / Reactionary split (encounter.js)"
+   "s": "text",
+   "why": "Roll Types: what each roll is for (tested with each mechanic)"
   },
   "Base|Roll Types|Offensive Rolls are done after a Post.": {
-   "s": "built",
-   "where": "roll types and their dice (engine.js), the Offensive / Reactionary split (encounter.js)"
+   "s": "text",
+   "why": "Roll Types: what each roll is for (tested with each mechanic)"
   },
   "Base|Roll Types|Attack | Reduce HP and ID.": {
-   "s": "built",
-   "where": "roll types and their dice (engine.js), the Offensive / Reactionary split (encounter.js)"
+   "s": "text",
+   "why": "Roll Types: what each roll is for (tested with each mechanic)"
   },
   "Base|Roll Types|Lewd | Triggers Sensitivity Roll": {
    "s": "built",
    "where": "roll types and their dice (engine.js), the Offensive / Reactionary split (encounter.js)"
   },
   "Base|Roll Types|Curse | Inflict Perverse Status Effects.": {
-   "s": "built",
-   "where": "roll types and their dice (engine.js), the Offensive / Reactionary split (encounter.js)"
+   "s": "text",
+   "why": "Roll Types: what each roll is for (tested with each mechanic)"
   },
   "Base|Roll Types|Grapple | Binds Limbs.": {
-   "s": "built",
-   "where": "roll types and their dice (engine.js), the Offensive / Reactionary split (encounter.js)"
+   "s": "text",
+   "why": "Roll Types: what each roll is for (tested with each mechanic)"
   },
   "Base|Roll Types|Violate | Penetrate Holes.": {
-   "s": "built",
-   "where": "roll types and their dice (engine.js), the Offensive / Reactionary split (encounter.js)"
+   "s": "text",
+   "why": "Roll Types: what each roll is for (tested with each mechanic)"
   },
   "Base|Roll Types|Reactionary Rolls are done before a Post in response to Offensive Rolls Targeted at a Character. The": {
    "s": "built",
    "where": "roll types and their dice (engine.js), the Offensive / Reactionary split (encounter.js)"
   },
   "Base|Universal|Evasion | Determines dodge chance against Offensive Rolls.": {
-   "s": "built",
-   "where": "roll types and their dice (engine.js), the Offensive / Reactionary split (encounter.js)"
+   "s": "text",
+   "why": "Universal Rolls: what each roll is for (tested with each mechanic)"
   },
   "Base|Universal|Escape | Used to free Bound Limbs and remove Pacification Equipment.": {
-   "s": "built",
-   "where": "roll types and their dice (engine.js), the Offensive / Reactionary split (encounter.js)"
+   "s": "text",
+   "why": "Universal Rolls: what each roll is for (tested with each mechanic)"
   },
   "Base|Universal|Struggle | Delays Penetration. Removes Physical and Special Status Effects.": {
    "s": "gap",
    "why": "Struggle: Removing Physical Status Effects already inflicted isn't built (Struggle only resists them as they land; Special ones: once per turn above 50) (claim check v36 sample)"
   },
   "Base|Universal|Resistance | Prevents Curses. Removes Elemental, Special, and Various other Negative Effects.": {
-   "s": "built",
-   "where": "roll types and their dice (engine.js), the Offensive / Reactionary split (encounter.js)"
+   "s": "text",
+   "why": "Universal Rolls: what each roll is for (tested with each mechanic)"
   },
   "Base|Universal|Sensitivity | Determines reaction to sexual pleasure.": {
-   "s": "built",
-   "where": "roll types and their dice (engine.js), the Offensive / Reactionary split (encounter.js)"
+   "s": "text",
+   "why": "Universal Rolls: what each roll is for (tested with each mechanic)"
   },
   "Base|(Requires Certain Characteristics or Traits)|Mana Barrier | Blocks Offensive Rolls. Costs Mana.": {
-   "s": "built",
-   "where": "Mana Barrier, Chastity Barrier, Shield, Damage Negation and Squirt rolls (encounter.js, actions.js)"
+   "s": "text",
+   "why": "Rolls that require Certain Characteristics or Traits: what each is for (tested with those entries)"
   },
   "Base|(Requires Certain Characteristics or Traits)|Chastity Barrier | Blocks Violate Rolls against Pussy or Cock.": {
-   "s": "built",
-   "where": "Mana Barrier, Chastity Barrier, Shield, Damage Negation and Squirt rolls (encounter.js, actions.js)"
+   "s": "text",
+   "why": "Rolls that require Certain Characteristics or Traits: what each is for (tested with those entries)"
   },
   "Base|(Requires Certain Characteristics or Traits)|Shield | Blocks Offensive Rolls. Has limited OD.": {
-   "s": "built",
-   "where": "Mana Barrier, Chastity Barrier, Shield, Damage Negation and Squirt rolls (encounter.js, actions.js)"
+   "s": "text",
+   "why": "Rolls that require Certain Characteristics or Traits: what each is for (tested with those entries)"
   },
   "Base|(Requires Certain Characteristics or Traits)|Damage Negation | Reduces Damage to HP or ID.": {
-   "s": "built",
-   "where": "Mana Barrier, Chastity Barrier, Shield, Damage Negation and Squirt rolls (encounter.js, actions.js)"
+   "s": "text",
+   "why": "Rolls that require Certain Characteristics or Traits: what each is for (tested with those entries)"
   },
   "Base|(Requires Certain Characteristics or Traits)|Squirt | Determines Mana Loss from Squirting.": {
-   "s": "built",
-   "where": "Mana Barrier, Chastity Barrier, Shield, Damage Negation and Squirt rolls (encounter.js, actions.js)"
+   "s": "text",
+   "why": "Rolls that require Certain Characteristics or Traits: what each is for (tested with those entries)"
   },
   "Base|(Requires Certain Characteristics or Traits)|These are not the only Rolls within the Game. Certain Characteristics, Traits, or Items may require ": {
    "s": "flavour",
@@ -572,8 +572,8 @@
    "why": "an example's marker (the example's own lines are claims) (tagged 2026-11-25, FLAVOUR-REVIEW.md)"
   },
   "Base|Negative Corruption|- Character has -20 Corruption. They use -10 on the 50 Sensitivity Roll they make, bringing it down ": {
-   "s": "built",
-   "where": "spending Corruption Points on a roll (cur.corrSpent; the Stage and dice don't change)"
+   "s": "gap",
+   "why": "Negative Corruption: spending Corruption works on Combat Rolls only, not on a Sensitivity Roll (claim check v46 sample)"
   },
   "Base|Negative Corruption|- Character has +20 Corruption. They use +10 on their 50 Attack Roll, bringing it up to 60 and leavi": {
    "s": "built",
@@ -680,20 +680,20 @@
    "where": "turns and the roll order (encounter.js)"
   },
   "Base|Action Order|There is a defined sequence in which each Action is Rolled or allowed to take effect.": {
-   "s": "built",
-   "where": "encounter.js defenseChain: the Reactionary sequence for each Offensive Roll"
+   "s": "text",
+   "why": "Action Order: an introduction, \"Any Order\", and the chart's key"
   },
   "Base|Action Order|Offensive Rolls can be done in Any Order.": {
-   "s": "built",
-   "where": "encounter.js defenseChain: the Reactionary sequence for each Offensive Roll"
+   "s": "text",
+   "why": "Action Order: an introduction, \"Any Order\", and the chart's key"
   },
   "Base|Action Order|For Reactionary Rolls, each Failed Roll against a Successful Offensive Roll will lead to the Next Ro": {
    "s": "built",
    "where": "encounter.js defenseChain: the Reactionary sequence for each Offensive Roll"
   },
   "Base|Action Order|Key: Offensive Roll | Reactionary Roll → Next Reactionary Roll if Previous Roll Failed": {
-   "s": "built",
-   "where": "encounter.js defenseChain: the Reactionary sequence for each Offensive Roll"
+   "s": "text",
+   "why": "Action Order: an introduction, \"Any Order\", and the chart's key"
   },
   "Base|Action Order|Violate (During Penetration) | Struggle → Barrier": {
    "s": "built",
@@ -919,10 +919,6 @@
    "s": "built",
    "where": "targetable body parts, the Head / Arm / Leg penalties (engine.js HUMAN_PARTS), Nipples and Clit from 150 PP (ui.js warning)"
   },
-  "Base|Body Part Interaction|Head | Attack | Curse": {
-   "s": "gap",
-   "why": "Body Part Interaction: what a roll may target isn't limited (a Grapple can target the Head and the Tongue, a Curse the Horns and Tongue, an Attack or Grapple the Snake Body): Open ruling question, since Gags are placed by targeting the Head (claim check v45)"
-  },
   "Base|Body Part Interaction|Arms | Attack | Grapple | Curse": {
    "s": "built",
    "where": "targetable body parts, the Head / Arm / Leg penalties (engine.js HUMAN_PARTS), Nipples and Clit from 150 PP (ui.js warning)"
@@ -975,14 +971,6 @@
    "s": "built",
    "where": "non-human body parts as targets (engine.js parts from Characteristics)"
   },
-  "Base|Body Part Interaction|Horns | Attack | Grapple": {
-   "s": "gap",
-   "why": "Body Part Interaction: what a roll may target isn't limited (a Grapple can target the Head and the Tongue, a Curse the Horns and Tongue, an Attack or Grapple the Snake Body): Open ruling question, since Gags are placed by targeting the Head (claim check v45)"
-  },
-  "Base|Body Part Interaction|Tongue | Attack (Beast Tongue: Extremely Long)": {
-   "s": "gap",
-   "why": "Body Part Interaction: what a roll may target isn't limited (a Grapple can target the Head and the Tongue, a Curse the Horns and Tongue, an Attack or Grapple the Snake Body): Open ruling question, since Gags are placed by targeting the Head (claim check v45)"
-  },
   "Base|Body Part Interaction|Tail | Attack | Grapple | Lewd | Curse": {
    "s": "built",
    "where": "fixed in v0.6.4.9 (Phase 1 sample failure); rules check p1.violateZones"
@@ -994,10 +982,6 @@
   "Base|Body Part Interaction|Ears | Lewd | Curse": {
    "s": "built",
    "where": "non-human body parts as targets (engine.js parts from Characteristics)"
-  },
-  "Base|Body Part Interaction|Snake Body | Lewd | Curse. Can only Bound by Grapple Roll Traits, Characteristics, or Pacification E": {
-   "s": "gap",
-   "why": "Body Part Interaction: what a roll may target isn't limited (a Grapple can target the Head and the Tongue, a Curse the Horns and Tongue, an Attack or Grapple the Snake Body): Open ruling question, since Gags are placed by targeting the Head (claim check v45)"
   },
   "Base|Condensing AP For Roleplay|It can be difficult to write a satisfying narrative with a Character who possesses an excess of AP t": {
    "s": "flavour",
@@ -1012,8 +996,8 @@
    "why": "roleplay advice: condensing AP in the writing"
   },
   "Base|Style Points (SP) & Clothing Durability (CD)|All Clothing measures their capability to withstand Damage as Clothing Durability (CD). This type of": {
-   "s": "built",
-   "where": "clothaccess.js: SP absorbs damage to clothing first"
+   "s": "text",
+   "why": "Clothing Durability: a definition (CD for clothing, OD for other items)"
   },
   "Base|Style Points (SP) & Clothing Durability (CD)|While Equipped on a Character, Any Damage to Clothing will instead first deplete the Style Points (S": {
    "s": "built",
@@ -1196,8 +1180,8 @@
    "where": "missing parts from Characteristics (engine.js flags); their HP can be redistributed by hand"
   },
   "Base|Missing Parts|- Handicapped": {
-   "s": "built",
-   "where": "missing parts from Characteristics (engine.js flags); their HP can be redistributed by hand"
+   "s": "gap",
+   "why": "Missing Parts: Handicapped (Missing Arm / Leg) only changes AP; the missing Arm or Leg stays a body part (claim check v46)"
   },
   "Base|Missing Parts|- Armless": {
    "s": "built",
@@ -1316,8 +1300,8 @@
    "why": "section contents list"
   },
   "Base|Mana|Mana is what fuels Spells and a Select Number of Traits / Characteristics. There are Two Main Ways C": {
-   "s": "built",
-   "where": "Mana from MR and rests (effects.js, actions.js)"
+   "s": "text",
+   "why": "Mana: an introduction and a pointer to Traits and Level Ups"
   },
   "Base|Mana|- Passively with MR.": {
    "s": "built",
@@ -1328,8 +1312,8 @@
    "where": "Mana from MR and rests (effects.js, actions.js)"
   },
   "Base|Mana|Alternate ways to gain Additional Mana can be done either with Certain Traits / Characteristics or t": {
-   "s": "built",
-   "where": "Mana from MR and rests (effects.js, actions.js)"
+   "s": "text",
+   "why": "Mana: an introduction and a pointer to Traits and Level Ups"
   },
   "Base|Spell Types|Each Spell has a Target Range and Turn Duration. Some Spells can have Multiple Target Ranges that ca": {
    "s": "built",
@@ -1552,8 +1536,8 @@
    "where": "wearable layers, one piece per layer per body part, and the next layer reached at 0 CD (clothaccess.js)"
   },
   "Base|Body Adornments|If Destroyed or Damaged, Items can be repaired by spending Mana Equivalent to the Amount of ID Lost ": {
-   "s": "built",
-   "where": "repairs at a rest for Mana or with Blacksmith / Handyman / Tinker (actions.js, reg)"
+   "s": "gap",
+   "why": "Body Adornments: repairing by spending Mana equal to the ID lost isn't built (the Repair ability rolls the item's ID die) (claim check v46)"
   },
   "Base|Body Adornments|- Blacksmith": {
    "s": "built",
@@ -1765,16 +1749,16 @@
    "where": "rest danger levels: One-Off Threat, Hostile Surroundings, Enemy Territory rolls (actions.js restRoll)"
   },
   "Base|Enemy Territory|5 | Opportunist Enemies restrain Characters. | Characters start Battle with Two Limbs Bound.": {
-   "s": "built",
-   "where": "rest danger levels: One-Off Threat, Hostile Surroundings, Enemy Territory rolls (actions.js restRoll)"
+   "s": "gap",
+   "why": "Enemy Territory rest roll 5-7 are only logged: the two Bound limbs, the Enemies' Stealth and the halved first-turn AP aren't applied (claim check v46)"
   },
   "Base|Enemy Territory|6 | Sneaky Enemies blindside Characters. | Enemies start Battle with Stealth.": {
-   "s": "built",
-   "where": "rest danger levels: One-Off Threat, Hostile Surroundings, Enemy Territory rolls (actions.js restRoll)"
+   "s": "gap",
+   "why": "Enemy Territory rest roll 5-7 are only logged: the two Bound limbs, the Enemies' Stealth and the halved first-turn AP aren't applied (claim check v46)"
   },
   "Base|Enemy Territory|7 | Aggressive Enemies jump Characters before they can properly react. | AP for Characters is Halved": {
-   "s": "built",
-   "where": "rest danger levels: One-Off Threat, Hostile Surroundings, Enemy Territory rolls (actions.js restRoll)"
+   "s": "gap",
+   "why": "Enemy Territory rest roll 5-7 are only logged: the two Bound limbs, the Enemies' Stealth and the halved first-turn AP aren't applied (claim check v46)"
   },
   "Base|Enemy Territory|8 | Prepared Enemies use their knowledge on the Characters to get the upper hand. | Enemy Offensive,": {
    "s": "built",
@@ -2536,10 +2520,6 @@
    "s": "gap",
    "why": "Impregnation: Pregnancy starts at once, not Five Turns after being Impregnated (claim check v45)"
   },
-  "Base|Impregnation|Stage 1 (Slow: Turns 1-20 | Fast: Turns 1-2)": {
-   "s": "gap",
-   "why": "Pregnancy stages: Slow reaches each Stage one turn early (Stage 2 at turn 20, the rule says 21-40); the Fast ranges overlap (Turns 1-2, 2-4 …): Open ruling question (claim check v45)"
-  },
   "Base|Impregnation|Tiredness | -4 to Attack, Grapple, Evasion, Escape, Struggle, and Resistance Rolls.": {
    "s": "built",
    "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
@@ -2555,10 +2535,6 @@
   "Base|Impregnation|Baby on Board | +2 Weight to Character.": {
    "s": "built",
    "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
-  },
-  "Base|Impregnation|Stage 2 (Slow: Turns 21-40 | Fast: Turns 2-4)": {
-   "s": "gap",
-   "why": "Pregnancy stages: Slow reaches each Stage one turn early (Stage 2 at turn 20, the rule says 21-40); the Fast ranges overlap (Turns 1-2, 2-4 …): Open ruling question (claim check v45)"
   },
   "Base|Impregnation|Tiredness | -8 to Attack, Grapple, Evasion, Escape, Struggle, and Resistance Rolls.": {
    "s": "built",
@@ -2579,10 +2555,6 @@
   "Base|Impregnation|Increased Flow | -2 Pussy Struggle Roll.": {
    "s": "built",
    "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
-  },
-  "Base|Impregnation|Stage 3 (Slow: Turns 41-60 | Fast: Turns 4-6)": {
-   "s": "gap",
-   "why": "Pregnancy stages: Slow reaches each Stage one turn early (Stage 2 at turn 20, the rule says 21-40); the Fast ranges overlap (Turns 1-2, 2-4 …): Open ruling question (claim check v45)"
   },
   "Base|Impregnation|Tiredness | -12 to Attack, Grapple, Evasion, Escape, Struggle, and Resistance Rolls.": {
    "s": "built",
@@ -2607,10 +2579,6 @@
   "Base|Impregnation|Swelling Breasts | Breast Sensitivity Roll PP Gain is Doubled.": {
    "s": "built",
    "where": "Pregnancy, Slow or Fast, its five Stages and their effects (actions.js preg, engine.js)"
-  },
-  "Base|Impregnation|Stage 4 (Slow: Turns 61-80 | Fast: Turns 6-8)": {
-   "s": "gap",
-   "why": "Pregnancy stages: Slow reaches each Stage one turn early (Stage 2 at turn 20, the rule says 21-40); the Fast ranges overlap (Turns 1-2, 2-4 …): Open ruling question (claim check v45)"
   },
   "Base|Impregnation|Tiredness | -16 to Attack, Grapple, Evasion, Escape, Struggle, and Resistance Rolls.": {
    "s": "built",
@@ -2639,10 +2607,6 @@
   "Base|Impregnation|Baby Bump | Her enlarged belly makes performing Actions difficult. The Character must make a Success": {
    "s": "gap",
    "why": "Pregnancy: Baby Bump's d2 roll at the start of every turn is only shown on the sheet, not rolled or applied (claim check v45)"
-  },
-  "Base|Impregnation|Stage 5 (Slow: Turns 81-100+ | Fast: Turns 8-10+)": {
-   "s": "gap",
-   "why": "Pregnancy stages: Slow reaches each Stage one turn early (Stage 2 at turn 20, the rule says 21-40); the Fast ranges overlap (Turns 1-2, 2-4 …): Open ruling question (claim check v45)"
   },
   "Base|Impregnation|Tiredness | -20 to Attack, Grapple, Evasion, Escape, Struggle, and Resistance Rolls.": {
    "s": "built",
@@ -2705,8 +2669,8 @@
    "where": "Birthing by rest type and its lingering effects (actions.js)"
   },
   "Base|Hostile Surroundings & Enemy Territory|These Effects will last for Five Turns before disappearing. If Birthing is done outside Battle, thes": {
-   "s": "built",
-   "where": "Birthing by rest type and its lingering effects (actions.js)"
+   "s": "gap",
+   "why": "After Birth: the effects never wear off (they should last Five Turns, starting at the next Battle when Birth was outside one) (claim check v46)"
   },
   "Base|Bound Limbs|Characters might attempt a Grapple Roll in order to limit the Actions of an Opponent. The Maximum Nu": {
    "s": "built",
@@ -2889,12 +2853,12 @@
    "where": "Bound non-human parts: Multi-Armed, Multi-Legged, Multi-Headed, Horny, Tails, Tongue, Wings, Snake Body, Tentacles (engine.js)"
   },
   "Base|Escape Roll|No. | No. | Yes.": {
-   "s": "built",
-   "where": "Bound non-human parts: Multi-Armed, Multi-Legged, Multi-Headed, Horny, Tails, Tongue, Wings, Snake Body, Tentacles (engine.js)"
+   "s": "gap",
+   "why": "Bound Non-Human parts: the Escape Roll column (No for Prehensile Tail, Multi-Tailed and Wondrous Wings) isn't enforced (claim check v46)"
   },
   "Base|Escape Roll|Wondrous Wings | Serpentine Creature | Tentacle & Multi-Tentacle": {
-   "s": "built",
-   "where": "Bound non-human parts: Multi-Armed, Multi-Legged, Multi-Headed, Horny, Tails, Tongue, Wings, Snake Body, Tentacles (engine.js)"
+   "s": "text",
+   "why": "A table heading (Wondrous Wings, Serpentine Creature, Tentacle)"
   },
   "Base|AP|Actions made with Wings are Disabled. | Actions Made with Snake Body is Disabled. | -1 for Each Tent": {
    "s": "built",
@@ -2905,8 +2869,8 @@
    "where": "Bound non-human parts: Multi-Armed, Multi-Legged, Multi-Headed, Horny, Tails, Tongue, Wings, Snake Body, Tentacles (engine.js)"
   },
   "Base|Escape Roll|No. | Yes. | Yes.": {
-   "s": "built",
-   "where": "Bound non-human parts: Multi-Armed, Multi-Legged, Multi-Headed, Horny, Tails, Tongue, Wings, Snake Body, Tentacles (engine.js)"
+   "s": "gap",
+   "why": "Bound Non-Human parts: the Escape Roll column (No for Prehensile Tail, Multi-Tailed and Wondrous Wings) isn't enforced (claim check v46)"
   },
   "Base|Special Note For Airborne Characters|In the event an Airborne Character has Any of their Body Parts Successfully Grappled by a Character ": {
    "s": "built",
@@ -3285,28 +3249,28 @@
    "where": "Defend with Mana Barrier, Mana Cocoon, Shift Phase … keeps penetration (holds.js)"
   },
   "Base|Status Effects|Certain Traits and Characteristics are capable of inflicting debilitating ailments. There are Three ": {
-   "s": "built",
-   "where": "Status Effects: Elemental and Physical on a top-20 % roll, Elemental only from imbued rolls (encounter.js elemStatus, effects.js physStatusLand)"
+   "s": "text",
+   "why": "Status Effects: the introduction and the list of types"
   },
   "Base|Status Effects|Elemental and Physical Status Effects are Triggered when a Character Rolls in the Top Twenty Percent": {
    "s": "built",
    "where": "Status Effects: Elemental and Physical on a top-20 % roll, Elemental only from imbued rolls (encounter.js elemStatus, effects.js physStatusLand)"
   },
   "Base|Status Effects|- Pure Elemental": {
-   "s": "built",
-   "where": "Status Effects: Elemental and Physical on a top-20 % roll, Elemental only from imbued rolls (encounter.js elemStatus, effects.js physStatusLand)"
+   "s": "text",
+   "why": "Status Effects: the introduction and the list of types"
   },
   "Base|Status Effects|- Corrupted Elemental": {
-   "s": "built",
-   "where": "Status Effects: Elemental and Physical on a top-20 % roll, Elemental only from imbued rolls (encounter.js elemStatus, effects.js physStatusLand)"
+   "s": "text",
+   "why": "Status Effects: the introduction and the list of types"
   },
   "Base|Status Effects|- Physical": {
-   "s": "built",
-   "where": "Status Effects: Elemental and Physical on a top-20 % roll, Elemental only from imbued rolls (encounter.js elemStatus, effects.js physStatusLand)"
+   "s": "text",
+   "why": "Status Effects: the introduction and the list of types"
   },
   "Base|Status Effects|- Special": {
-   "s": "built",
-   "where": "Status Effects: Elemental and Physical on a top-20 % roll, Elemental only from imbued rolls (encounter.js elemStatus, effects.js physStatusLand)"
+   "s": "text",
+   "why": "Status Effects: the introduction and the list of types"
   },
   "Base|Elemental Status Effects|Triggered only by Elemental Imbued Rolls. There are Two Sets of Elemental Status Effects. Which Set ": {
    "s": "built",
@@ -3641,8 +3605,8 @@
    "where": "the Special Status Effects on a bottom-20 % failed Reactionary Roll (hooks.js specialChance, engine.js STATUS)"
   },
   "Base|Vulnerable|Makes the Body more susceptible to perversion. Prevents the Opponent from defending against Lewd or ": {
-   "s": "built",
-   "where": "the Special Status Effects on a bottom-20 % failed Reactionary Roll (hooks.js specialChance, engine.js STATUS)"
+   "s": "gap",
+   "why": "Vulnerable has no effect: Lewd and Violate Rolls can still be defended against (claim check v46)"
   },
   "Base|Vulnerable|- Level Drain": {
    "s": "built",
@@ -3657,8 +3621,8 @@
    "where": "the Special Status Effects on a bottom-20 % failed Reactionary Roll (hooks.js specialChance, engine.js STATUS)"
   },
   "Base|Weakness|Saps strength. Prevents the Opponent from using Physical Traits and reducing their Base Physical Dam": {
-   "s": "built",
-   "where": "the Special Status Effects on a bottom-20 % failed Reactionary Roll (hooks.js specialChance, engine.js STATUS)"
+   "s": "gap",
+   "why": "Weakness: Base Physical Damage goes to Zero and Physical Traits leave the sheet's numbers, but their rules (registry hooks) keep working (claim check v46)"
   },
   "Base|Weakness|- Level Drain": {
    "s": "built",
@@ -4029,8 +3993,8 @@
    "where": "Group Modifiers and movement for Harmonized, Threatened, Outnumber, Surrounded (positions.js)"
   },
   "Base|Movement|Characters cannot freely Change Positions. Any attempt to Change Positions will End Their Turn and b": {
-   "s": "built",
-   "where": "Group Modifiers and movement for Harmonized, Threatened, Outnumber, Surrounded (positions.js)"
+   "s": "gap",
+   "why": "Threatened / Surrounded movement: moving only shows a warning; it doesn't End the Turn or get Challenged by the Opponent (claim check v46)"
   },
   "Base|Movement|Moving Characters will be forced to make an Escape Roll before they Post. This Roll can be Challenge": {
    "s": "gap",
@@ -4053,8 +4017,8 @@
    "where": "Group Modifiers and movement for Harmonized, Threatened, Outnumber, Surrounded (positions.js)"
   },
   "Base|Movement|If the Characters and their Allies attempting to Change Positions are Surrounded, any attempt to Cha": {
-   "s": "built",
-   "where": "Group Modifiers and movement for Harmonized, Threatened, Outnumber, Surrounded (positions.js)"
+   "s": "gap",
+   "why": "Threatened / Surrounded movement: moving only shows a warning; it doesn't End the Turn or get Challenged by the Opponent (claim check v46)"
   },
   "Base|Movement|Moving Characters will be forced to make an Escape Roll. This Roll can be Challenged by Multiple Nea": {
    "s": "gap",
@@ -11563,8 +11527,8 @@
    "where": "entry Enchanted Jewelry (its data / registry record)"
   },
   "Items|Mana [MP] : 1000/1000 (D100)|Accessory [Name of Body Part its Equipped To] [MP] : X/X": {
-   "s": "built",
-   "where": "entry Enchanted Jewelry (its data / registry record)"
+   "s": "gap",
+   "why": "Enchanted Jewelry: the text sheet shows one total line \"Accessory [MP] : X/X\", not one line per Accessory with the Body Part it is Equipped To (claim check v46 sample)"
   },
   "Items|Enchanted Piercings|Active & Passive | Body Adornment | Weight: Feathery | Cannot be Targeted": {
    "s": "built",
@@ -16079,8 +16043,8 @@
    "where": "item.js Steel Chains: ropeApplied (limbs bound by condition) and lassoUse (Items read claim by claim, 2026-10-29)"
   },
   "Items|Steel Chains|Pulling will inflict Knock Down unless the Character is Immune. Cannot pull Lead Weight Characters. ": {
-   "s": "built",
-   "where": "item.js Steel Chains: ropeApplied (limbs bound by condition) and lassoUse (Items read claim by claim, 2026-10-29)"
+   "s": "gap",
+   "why": "Steel Chains: a Target with Equal or Greater BPD pulling them instead for 1 AP is only a note, not an action (the Knock Down and Lead Weight parts are built) (claim check v46 sample)"
   },
   "Items|Bodysack|Active & Passive | Initiated By Grapple | Weight: Heavy | Wearable: Over Adornment | Roll Strength: ": {
    "s": "built",
@@ -16663,8 +16627,8 @@
    "where": "modification record (reg/mods.js): Profane"
   },
   "Items|(The Same Effect Cannot Be Chosen Twice)|Soul Suppression | All Soul Characteristics are Disabled.": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Profane"
+   "s": "gap",
+   "why": "Profane · Soul Suppression: the Soul Characteristics leave the sheet's numbers, but their rules (registry hooks) keep working (claim check v46; v44.soulSupp only checked the sheet's note and was removed)"
   },
   "Items|Main Stats|(Each Effect Can Be Stacked Up To A Max Of Two Times)": {
    "s": "built",
@@ -17685,8 +17649,8 @@
    "where": "items as targets: ID, the penalty Equipped / Unequipped −20 / Dropped no roll, a Reactionary Roll for one's items (clothaccess.js itemAimList)"
   },
   "Items|Item Durability (ID) & Repair|If Destroyed or Damaged, Items can be repaired by spending Mana Equivalent to the Amount of ID Lost.": {
-   "s": "built",
-   "where": "repair for Mana at a rest, or with the listed Traits (actions.js, reg)"
+   "s": "gap",
+   "why": "Item repair: spending Mana equal to the ID lost isn't built (the Repair ability rolls the item's ID die; it is limited to a Short or Long Rest) (claim check v46)"
   },
   "Items|Item Durability (ID) & Repair|Alternatively, they can use the following Traits:": {
    "s": "built",
@@ -18346,40 +18310,40 @@
    "why": "contents list"
   },
   "Items|Coat|Passive | Equipped To: Chest | Weight: Medium": {
-   "s": "built",
-   "where": "Coat group: immunities on covered parts (reg/item.js imCov; cloth.worn)"
+   "s": "gap",
+   "why": "Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46)"
   },
   "Items|Coat|An outer garment worn over Clothes to provide extra protection from the environment. All Covered Bod": {
    "s": "built",
    "where": "Coat group: immunities on covered parts (reg/item.js imCov; cloth.worn)"
   },
   "Items|Coat|- Frigid": {
-   "s": "built",
-   "where": "Coat group: immunities on covered parts (reg/item.js imCov; cloth.worn)"
+   "s": "gap",
+   "why": "Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46)"
   },
   "Items|Coat|- Brittle": {
-   "s": "built",
-   "where": "Coat group: immunities on covered parts (reg/item.js imCov; cloth.worn)"
+   "s": "gap",
+   "why": "Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46)"
   },
   "Items|Coat|- Wet": {
-   "s": "built",
-   "where": "Coat group: immunities on covered parts (reg/item.js imCov; cloth.worn)"
+   "s": "gap",
+   "why": "Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46)"
   },
   "Items|Coat|- Chilled": {
-   "s": "built",
-   "where": "Coat group: immunities on covered parts (reg/item.js imCov; cloth.worn)"
+   "s": "gap",
+   "why": "Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46)"
   },
   "Items|Coat|- Petrified": {
-   "s": "built",
-   "where": "Coat group: immunities on covered parts (reg/item.js imCov; cloth.worn)"
+   "s": "gap",
+   "why": "Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46)"
   },
   "Items|Coat|- Toxicology": {
-   "s": "built",
-   "where": "Coat group: immunities on covered parts (reg/item.js imCov; cloth.worn)"
+   "s": "gap",
+   "why": "Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46)"
   },
   "Items|Coat|Cannot be Taken during Battle unless CD has been reduced by Half (Rounded Down).": {
-   "s": "built",
-   "where": "Coat group: immunities on covered parts (reg/item.js imCov; cloth.worn)"
+   "s": "gap",
+   "why": "Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46)"
   },
   "Items|Jacket|Passive | Equipped To: Shoulders | Weight: Feathery": {
    "s": "built",
@@ -34308,10 +34272,6 @@
    "s": "built",
    "where": "Mana Barrier: Barrier Rolls after a failed Evasion, Mana cost, shattering doubles what follows, the nine Specialties (advanced.js ADV Mana Barrier, encounter.js barrierResult)"
   },
-  "Soul|Bounce|All Combat Spells can be Reflected back at an Opponent with a Successful Barrier Roll. Non-Damaging ": {
-   "s": "gap",
-   "why": "Bounce: a Non-Damaging Spell is reflected only on a successful Barrier Roll of 50 or more, not on Any Barrier Roll 50 or Above: Open ruling question (claim check v45)"
-  },
   "Soul|Bounce|Reflected Combat Spells can be avoided with a Reactionary Roll against the Barrier Roll or defended ": {
    "s": "built",
    "where": "Mana Barrier: Barrier Rolls after a failed Evasion, Mana cost, shattering doubles what follows, the nine Specialties (advanced.js ADV Mana Barrier, encounter.js barrierResult)"
@@ -43482,8 +43442,8 @@
    "where": "entry Aphrodisiac Breath (its data / registry record)"
   },
   "Physical|Corruption Stage: Damned|Has a Chance to inflict Heartache. #2": {
-   "s": "built",
-   "where": "entry Aphrodisiac Breath (its data / registry record)"
+   "s": "gap",
+   "why": "Aphrodisiac Breath (Damned): the chance to inflict Heartache isn't built (claim check v46 sample)"
   },
   "Physical|Corruption Stage: Damned|Opponent must be Near. Can be Stacked.": {
    "s": "built",

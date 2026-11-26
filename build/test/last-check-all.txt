@@ -1,8 +1,7 @@
-Full check: current v0.7.128.0 against HEAD (9641d12)
+Full check: current v0.7.129.0 against HEAD (c9c84f0)
 Goldens: 2441 / 2441 match
 Interactions: 26 / 26 match
-Tables: 1 differences (475 entries)
-  RX Bite Down: differs
-Rules: 1779 / 1779 pass
+Tables: identical (475 entries)
+Rules: 1812 / 1812 pass
 Files: 71 / 71 pass
-FAILED in 180 s
+PASSED in 178 s

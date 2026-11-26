@@ -1,0 +1,112 @@
+[
+ [
+  "Base",
+  781,
+  "Missing Parts: Handicapped (Missing Arm / Leg) only changes AP; the missing Arm or Leg stays a body part (claim check v46)"
+ ],
+ [
+  "Base",
+  2546,
+  "Threatened / Surrounded movement: moving only shows a warning; it doesn't End the Turn or get Challenged by the Opponent (claim check v46)"
+ ],
+ [
+  "Base",
+  2562,
+  "Threatened / Surrounded movement: moving only shows a warning; it doesn't End the Turn or get Challenged by the Opponent (claim check v46)"
+ ],
+ [
+  "Base",
+  1155,
+  "Enemy Territory rest roll 5-7 are only logged: the two Bound limbs, the Enemies' Stealth and the halved first-turn AP aren't applied (claim check v46)"
+ ],
+ [
+  "Base",
+  1157,
+  "Enemy Territory rest roll 5-7 are only logged: the two Bound limbs, the Enemies' Stealth and the halved first-turn AP aren't applied (claim check v46)"
+ ],
+ [
+  "Base",
+  1159,
+  "Enemy Territory rest roll 5-7 are only logged: the two Bound limbs, the Enemies' Stealth and the halved first-turn AP aren't applied (claim check v46)"
+ ],
+ [
+  "Base",
+  1730,
+  "After Birth: the effects never wear off (they should last Five Turns, starting at the next Battle when Birth was outside one) (claim check v46)"
+ ],
+ [
+  "Base",
+  2338,
+  "Vulnerable has no effect: Lewd and Violate Rolls can still be defended against (claim check v46)"
+ ],
+ [
+  "Base",
+  2346,
+  "Weakness: Base Physical Damage goes to Zero and Physical Traits leave the sheet's numbers, but their rules (registry hooks) keep working (claim check v46)"
+ ],
+ [
+  "Base",
+  1024,
+  "Body Adornments: repairing by spending Mana equal to the ID lost isn't built (the Repair ability rolls the item's ID die) (claim check v46)"
+ ],
+ [
+  "Items",
+  121,
+  "Item repair: spending Mana equal to the ID lost isn't built (the Repair ability rolls the item's ID die; it is limited to a Short or Long Rest) (claim check v46)"
+ ],
+ [
+  "Items",
+  2804,
+  "Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46)"
+ ],
+ [
+  "Items",
+  2808,
+  "Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46)"
+ ],
+ [
+  "Items",
+  2809,
+  "Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46)"
+ ],
+ [
+  "Items",
+  2810,
+  "Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46)"
+ ],
+ [
+  "Items",
+  2811,
+  "Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46)"
+ ],
+ [
+  "Items",
+  2812,
+  "Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46)"
+ ],
+ [
+  "Items",
+  2813,
+  "Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46)"
+ ],
+ [
+  "Items",
+  2815,
+  "Coat: the clothing catalogue (Coat and its kin) isn't modeled; a custom piece gets no immunities or Take limit (claim check v46)"
+ ],
+ [
+  "Base",
+  1867,
+  "Bound Non-Human parts: the Escape Roll column (No for Prehensile Tail, Multi-Tailed and Wondrous Wings) isn't enforced (claim check v46)"
+ ],
+ [
+  "Base",
+  1882,
+  "Bound Non-Human parts: the Escape Roll column (No for Prehensile Tail, Multi-Tailed and Wondrous Wings) isn't enforced (claim check v46)"
+ ],
+ [
+  "Items",
+  7998,
+  "Profane · Soul Suppression: the Soul Characteristics leave the sheet's numbers, but their rules (registry hooks) keep working (claim check v46; v44.soulSupp only checked the sheet's note and was removed)"
+ ]
+]
