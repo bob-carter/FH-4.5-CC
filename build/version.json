@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.120.0",
+  "version": "0.7.121.0",
   "changelog": [
+    {
+      "v": "0.7.121.0",
+      "date": "2026-11-26",
+      "notes": [
+        "Claim check v38 (owner batch 12: Amplify, Purge, Item Reconstruction, Padded Paws, Counter Dodge, Parry, Reverence, Womanhood, Inferiority, No Bindings Necessary, Vestal, Clean Conscience / Perverted Thoughts, Bodysack, Multi-Legged, Serpentine Creature, Power Inverter's Clothing table, Adrenaline Rush, Gravity Well, Overwhelming Force, Immoveable; 89 claims tested, 70 passed at first, 19 failed, all gaps: Gravity Well, Overwhelming Force and Immoveable don't Disable Wings / Artificial Lift / Flight / Jump! / Vacuum Jump!, and Counter Dodge / Parry don't block Double Cast or Weapon Mastery)",
+        "Claim check v38 sample: 4 of 10 failed, all gaps: Disabling a Trait doesn't Cancel its Sustained Spell; an Opponent Bound with their Arms can still be Evaded; a Bestowed Soul isn't refused when incompatible; losing Oral Virginity doesn't replace Oral Innocence with Popped Throat Barrier"
+      ]
+    },
     {
       "v": "0.7.120.0",
       "date": "2026-11-26",

@@ -20098,6 +20098,22 @@
   {
    "b": "Curses",
    "q": "- All Damage is Quartered (Rounded Down)."
+  },
+  {
+   "b": "Curses",
+   "q": "- +50 To All Offensive Rolls."
+  },
+  {
+   "b": "Curses",
+   "q": "- +50 To All Reactionary Rolls except Sensitivity."
+  },
+  {
+   "b": "Curses",
+   "q": "- -50 To All Sensitivity Rolls."
+  },
+  {
+   "b": "Curses",
+   "q": "- All Damage is Quadrupled."
   }
  ],
  "cc8.obedience": [
@@ -32602,6 +32618,336 @@
   {
    "b": "Physical",
    "q": "Can only be used Once per Completed Battle."
+  }
+ ],
+ "v38.amplify": [
+  {
+   "b": "Magic",
+   "q": "Crank up the volume! Damage is Doubled for the following:"
+  },
+  {
+   "b": "Magic",
+   "q": "Crank up the volume! Damage is Doubled for the following: … - Sticks & Stones"
+  },
+  {
+   "b": "Magic",
+   "q": "Crank up the volume! Damage is Doubled for the following: … - Sonic Boom"
+  }
+ ],
+ "v38.purge": [
+  {
+   "b": "Magic",
+   "q": "Minor | -40"
+  },
+  {
+   "b": "Magic",
+   "q": "Moderate | -80"
+  },
+  {
+   "b": "Magic",
+   "q": "Major | -120"
+  },
+  {
+   "b": "Magic",
+   "q": "Monumental | -160"
+  },
+  {
+   "b": "Magic",
+   "q": "Magnificent | -200"
+  }
+ ],
+ "v38.irec": [
+  {
+   "b": "Magic",
+   "q": "First | Slow | 20% of Max Total ID"
+  },
+  {
+   "b": "Magic",
+   "q": "Second | Mid | 30% of Max Total ID"
+  },
+  {
+   "b": "Magic",
+   "q": "Third | Fast | 40% of Max Total ID"
+  },
+  {
+   "b": "Magic",
+   "q": "Fourth | Extreme | 50% of Max Total ID"
+  },
+  {
+   "b": "Magic",
+   "q": "Items that have had their ID reduced to 0 cannot have their ID Restored. This also applies to Clothing Body Parts."
+  }
+ ],
+ "v38.paddedPaws": [
+  {
+   "b": "Body",
+   "q": "Their Paws must be Exposed to take advantage of the sound dampening effect, preventing them from wearing any of the following:"
+  },
+  {
+   "b": "Body",
+   "q": "Their Paws must be Exposed to take advantage of the sound dampening effect, preventing them from wearing any of the following: … - Footwear"
+  },
+  {
+   "b": "Body",
+   "q": "Their Paws must be Exposed to take advantage of the sound dampening effect, preventing them from wearing any of the following: … - Socks"
+  }
+ ],
+ "v38.counter": [
+  {
+   "b": "Physical",
+   "q": "The following cannot be Activated during or by Counter Dodge:"
+  },
+  {
+   "b": "Physical",
+   "q": "- Whirlwind Dance"
+  },
+  {
+   "b": "Physical",
+   "q": "The following cannot be Activated during or by Parry:"
+  },
+  {
+   "b": "Physical",
+   "q": "The following cannot be Activated during or by Parry: … - Whirlwind Dance"
+  },
+  {
+   "b": "Physical",
+   "q": "- AOE & Omni Spells"
+  }
+ ],
+ "v38.reverence": [
+  {
+   "b": "Curses",
+   "q": "Sympathetic | 10 | 20"
+  },
+  {
+   "b": "Curses",
+   "q": "Giving | 20 | 40"
+  },
+  {
+   "b": "Curses",
+   "q": "Generous | 30 | 60"
+  },
+  {
+   "b": "Curses",
+   "q": "Cherishable | 40 | 80"
+  },
+  {
+   "b": "Curses",
+   "q": "Altruistic | 50 | 100"
+  }
+ ],
+ "v38.womanhood": [
+  {
+   "b": "Curses",
+   "q": "Minor | 10 | 30 | 50"
+  },
+  {
+   "b": "Curses",
+   "q": "Moderate | 20 | 60 | 100"
+  },
+  {
+   "b": "Curses",
+   "q": "Major | 30 | 90 | 150"
+  },
+  {
+   "b": "Curses",
+   "q": "Monumental | 40 | 120 | 200"
+  },
+  {
+   "b": "Curses",
+   "q": "Magnificent | 50 | 150 | 250"
+  }
+ ],
+ "v38.inferiority": [
+  {
+   "b": "Curses",
+   "q": "0 ~ 49 PP | 75"
+  },
+  {
+   "b": "Curses",
+   "q": "50 ~ 99 PP | 50"
+  },
+  {
+   "b": "Curses",
+   "q": "100 ~ 299 PP | 25"
+  },
+  {
+   "b": "Curses",
+   "q": "600 ~ 1000 PP | Disabled"
+  },
+  {
+   "b": "Curses",
+   "q": "Dice Size is Decreased by a Single Tier against the Specific Opponent who Triggered the Forced Activation."
+  }
+ ],
+ "v38.noBind": [
+  {
+   "b": "Body",
+   "q": "Ironing Board | +8"
+  },
+  {
+   "b": "Body",
+   "q": "Super Itty Bitty Tits | +4"
+  },
+  {
+   "b": "Body",
+   "q": "Itty Bitty Tits | +2"
+  }
+ ],
+ "v38.vestal": [
+  {
+   "b": "Curses",
+   "q": "Popped Throat Barrier | Oral Innocence"
+  },
+  {
+   "b": "Curses",
+   "q": "Forbidden Pleasure | Unstretched"
+  },
+  {
+   "b": "Curses",
+   "q": "Deflowered | Untouched Flower"
+  },
+  {
+   "b": "Curses",
+   "q": "Stud | Herbivore"
+  }
+ ],
+ "v38.conscience": [
+  {
+   "b": "Body",
+   "q": "Incompatible with Perverted Thoughts. Cannot be changed by the following:"
+  },
+  {
+   "b": "Body",
+   "q": "- Consumables"
+  },
+  {
+   "b": "Body",
+   "q": "- Henshin A Go Go Baby!"
+  },
+  {
+   "b": "Body",
+   "q": "- Concoctions"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Clean Conscience. Cannot be changed by the following:"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Clean Conscience. Cannot be changed by the following: … - Consumables"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Clean Conscience. Cannot be changed by the following: … - Henshin A Go Go Baby!"
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Clean Conscience. Cannot be changed by the following: … - Concoctions"
+  }
+ ],
+ "v38.bodysack": [
+  {
+   "b": "Items",
+   "q": "- Wings"
+  },
+  {
+   "b": "Items",
+   "q": "- Horns"
+  },
+  {
+   "b": "Items",
+   "q": "- Snake Body"
+  },
+  {
+   "b": "Items",
+   "q": "- Tails"
+  }
+ ],
+ "v38.multiLegged": [
+  {
+   "b": "Body",
+   "q": "Each Additional Leg they have will equate to an Additional +2 Evasion. A Character can have a Max Total of Eight Extra Legs for a total of +12 Evasion. The Penalties for Legs being Reduced to Zero HP with this Characteristic is different from how it is normally calculated. -10 Evasion per Leg at Zero HP."
+  },
+  {
+   "b": "Body",
+   "q": "Additionally, if Any Leg is Bound, their Evasion will be Disabled."
+  },
+  {
+   "b": "Body",
+   "q": "Incompatible with Handicapped: Missing Leg, Legless, and Serpentine Creature."
+  }
+ ],
+ "v38.serpentine": [
+  {
+   "b": "Body",
+   "q": "Their long, Snake Body affords them mobility and flexibility impossible with Legs. This grants them the following Benefits:"
+  },
+  {
+   "b": "Body",
+   "q": "- +10 Escape (Snake Body Only)."
+  },
+  {
+   "b": "Body",
+   "q": "If their Snake Body is Bound, it will suffer the same Evasion Penalty as having All Legs Bound."
+  }
+ ],
+ "v38.powerInvCD": [
+  {
+   "b": "Soul",
+   "q": "39 ~ 0 CD | 100"
+  },
+  {
+   "b": "Soul",
+   "q": "79 ~ 40 CD | 75"
+  },
+  {
+   "b": "Soul",
+   "q": "119 ~ 80 CD | 50"
+  },
+  {
+   "b": "Soul",
+   "q": "159 ~ 120 CD | 25"
+  },
+  {
+   "b": "Soul",
+   "q": "+200 ~ 160 CD | 10"
+  }
+ ],
+ "s38.bottom80": [
+  {
+   "b": "Base",
+   "q": "50 Sided Dice | 1 ~ 40 Roll"
+  }
+ ],
+ "s38.melee": [
+  {
+   "b": "Items",
+   "q": "Can only Target Near Characters or Items.This does not apply to Spells Cast with Weapon."
+  }
+ ],
+ "s38.quickShot": [
+  {
+   "b": "Body",
+   "q": "71 - 80 Result | Top 80 % Of Opponent Roll | -250 | +80%"
+  }
+ ],
+ "s38.barrierRefund": [
+  {
+   "b": "Soul",
+   "q": "Every time the Character Fails a Barrier Roll, they can Roll an Additional Barrier Roll to avoid wasting Mana. The Roll must be Equal or Higher to the previous Barrier Roll. Failing this Roll will instead Double the Cost."
+  }
+ ],
+ "s38.gemEnc": [
+  {
+   "b": "Magic",
+   "q": "Max MM Sacrificed ÷ 200 = Gemstone Weight (Rounded Down)"
+  }
+ ],
+ "s38.fullForce": [
+  {
+   "b": "Physical",
+   "q": "Double the Damage of All Physical Attacks. If any Limbs are Bound or at 0 HP this Trait is Disabled."
   }
  ]
 }

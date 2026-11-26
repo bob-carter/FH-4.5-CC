@@ -1376,8 +1376,8 @@
    "where": "Sustained Spells end: cancelled (free), no Mana, a body part at 0 HP, Orgasm or Forced Ejaculation, a Status Effect (effects.js sustainBreak)"
   },
   "Base|Sustained Spells|- Trait itself is Disabled.": {
-   "s": "built",
-   "where": "the Trait Disabled, Defeat (effects.js)"
+   "s": "gap",
+   "why": "Sustained Spells: Disabling the Trait doesn't Cancel its Sustained Spell (claim check v38 sample)"
   },
   "Base|Sustained Spells|- Character is Defeated.": {
    "s": "built",
@@ -2753,8 +2753,8 @@
    "where": "freeing a limb: Escape against Bound Roll Strength 50 + BPD difference, per limb, or the binding appendage at 0 HP (encounter.js, holds.js)"
   },
   "Base|Options After Being Bound|Any Offensive Rolls made by an Opponent while they are Bound cannot be evaded by the Character if th": {
-   "s": "built",
-   "where": "rolls from an opponent bound by the character's Arms can't be evaded (holds.js)"
+   "s": "gap",
+   "why": "Options After Being Bound: an Opponent they Bound with their Arms can still be Evaded (Evasion is offered; Release + Evasion is only an extra option) (claim check v38 sample)"
   },
   "Base|Options After Being Bound|If Two Arms, Legs, or Tentacles have been Successfully Bound by the Same Character, they can choose ": {
    "s": "built",
@@ -16851,8 +16851,8 @@
    "where": "modification record (reg/mods.js): Tsukumogami"
   },
   "Items|Bestow|Bestow temporarily gives a Character the properties of the Soul that inhabits inside it when Equippe": {
-   "s": "built",
-   "where": "modification record (reg/mods.js): Tsukumogami"
+   "s": "gap",
+   "why": "Tsukumogami · Bestow: a Bestowed Soul incompatible with the Character's Characteristics is still granted (claim check v38 sample)"
   },
   "Items|Koinos Kosmos|There are Three Different Types of Koinos Kosmos Tsukumogami; Mastery, Endow and Gift.": {
    "s": "built",
@@ -21026,8 +21026,8 @@
    "where": "entry Blank Slate: Lips (its data / registry record)"
   },
   "Body|Corruption Points Earned: -10|Their throat has yet to be defiled. Once they have experienced what it means to have their throat us": {
-   "s": "built",
-   "where": "entry Oral Innocence (its data / registry record)"
+   "s": "gap",
+   "why": "Oral Innocence: losing Oral Virginity doesn't Remove it or replace it with Popped Throat Barrier (claim check v38 sample)"
   },
   "Body|Corruption Points Earned: -10|Incompatible with Popped Throat Barrier. Cannot be changed by the following:": {
    "s": "built",
@@ -37670,24 +37670,24 @@
    "where": "entry Overwhelming Force (its data / registry record)"
   },
   "Magic|Overwhelming Force|- Wondrous Wings": {
-   "s": "built",
-   "where": "entry Overwhelming Force (its data / registry record)"
+   "s": "gap",
+   "why": "Overwhelming Force: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (claim check v38)"
   },
   "Magic|Overwhelming Force|- Artificial Lift": {
-   "s": "built",
-   "where": "entry Overwhelming Force (its data / registry record)"
+   "s": "gap",
+   "why": "Overwhelming Force: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (claim check v38)"
   },
   "Magic|Overwhelming Force|- Flight": {
-   "s": "built",
-   "where": "entry Overwhelming Force (its data / registry record)"
+   "s": "gap",
+   "why": "Overwhelming Force: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (claim check v38)"
   },
   "Magic|Overwhelming Force|- Jump!": {
-   "s": "built",
-   "where": "entry Overwhelming Force (its data / registry record)"
+   "s": "gap",
+   "why": "Overwhelming Force: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (claim check v38)"
   },
   "Magic|Overwhelming Force|- Vacuum Jump!": {
-   "s": "built",
-   "where": "entry Overwhelming Force (its data / registry record)"
+   "s": "gap",
+   "why": "Overwhelming Force: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (claim check v38)"
   },
   "Magic|Overwhelming Force|However, in exchange, the following has been improved:": {
    "s": "built",
@@ -37754,24 +37754,24 @@
    "where": "entry Immoveable (its data / registry record)"
   },
   "Magic|Immoveable|- Wondrous Wings": {
-   "s": "built",
-   "where": "entry Immoveable (its data / registry record)"
+   "s": "gap",
+   "why": "Immoveable: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (claim check v38)"
   },
   "Magic|Immoveable|- Artificial Lift": {
-   "s": "built",
-   "where": "entry Immoveable (its data / registry record)"
+   "s": "gap",
+   "why": "Immoveable: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (claim check v38)"
   },
   "Magic|Immoveable|- Flight": {
-   "s": "built",
-   "where": "entry Immoveable (its data / registry record)"
+   "s": "gap",
+   "why": "Immoveable: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (claim check v38)"
   },
   "Magic|Immoveable|- Jump!": {
-   "s": "built",
-   "where": "entry Immoveable (its data / registry record)"
+   "s": "gap",
+   "why": "Immoveable: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (claim check v38)"
   },
   "Magic|Immoveable|- Vacuum Jump!": {
-   "s": "built",
-   "where": "entry Immoveable (its data / registry record)"
+   "s": "gap",
+   "why": "Immoveable: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (claim check v38)"
   },
   "Magic|Immoveable|However, in exchange, the following has been improved:": {
    "s": "built",
@@ -37838,24 +37838,24 @@
    "why": "hand sample 2026-10-29: Gravity Well doesn't ground Airborne characters or disable the listed flight / jump Traits (its effect only stops moving away)"
   },
   "Magic|Gravity Well|- Wondrous Wings": {
-   "s": "built",
-   "where": "entry Gravity Well (its data / registry record)"
+   "s": "gap",
+   "why": "Gravity Well: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (Airborne characters aren't Grounded) (claim check v38)"
   },
   "Magic|Gravity Well|- Artificial Lift": {
-   "s": "built",
-   "where": "entry Gravity Well (its data / registry record)"
+   "s": "gap",
+   "why": "Gravity Well: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (Airborne characters aren't Grounded) (claim check v38)"
   },
   "Magic|Gravity Well|- Flight": {
-   "s": "built",
-   "where": "entry Gravity Well (its data / registry record)"
+   "s": "gap",
+   "why": "Gravity Well: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (Airborne characters aren't Grounded) (claim check v38)"
   },
   "Magic|Gravity Well|- Jump!": {
-   "s": "built",
-   "where": "entry Gravity Well (its data / registry record)"
+   "s": "gap",
+   "why": "Gravity Well: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (Airborne characters aren't Grounded) (claim check v38)"
   },
   "Magic|Gravity Well|- Vacuum Jump!": {
-   "s": "built",
-   "where": "entry Gravity Well (its data / registry record)"
+   "s": "gap",
+   "why": "Gravity Well: Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! aren't Disabled (Airborne characters aren't Grounded) (claim check v38)"
   },
   "Magic|Event Horizon|Active | Neutral Action | AP Cost: 1 | Requires Gravity Well | Increases Spell Tier Of Gravity Well ": {
    "s": "built",
@@ -39330,16 +39330,16 @@
    "where": "entry Amplify (its data / registry record)"
   },
   "Magic|Passive|- Incantation": {
-   "s": "built",
-   "where": "entry Amplify (its data / registry record)"
+   "s": "text",
+   "why": "Amplify: Incantation and Earthquake deal no Damage, so there is nothing to Double"
   },
   "Magic|Passive|- Sonic Boom": {
    "s": "built",
    "where": "entry Amplify (its data / registry record)"
   },
   "Magic|Passive|- Earthquake": {
-   "s": "built",
-   "where": "entry Amplify (its data / registry record)"
+   "s": "text",
+   "why": "Amplify: Incantation and Earthquake deal no Damage, so there is nothing to Double"
   },
   "Magic|Passive|Can you hear me now? Good. Characters can magically send their Voice across great distances with cry": {
    "s": "built",
@@ -42138,12 +42138,12 @@
    "where": "entry Counter Dodge (its data / registry record)"
   },
   "Physical|Active|- Double Cast": {
-   "s": "built",
-   "where": "entry Counter Dodge (its data / registry record)"
+   "s": "gap",
+   "why": "Counter Dodge: Double Cast and Weapon Mastery aren't blocked during or by it (only Whirlwind Dance and AOE / Omni, by the single-target follow-up) (claim check v38)"
   },
   "Physical|Active|- Weapon Mastery": {
-   "s": "built",
-   "where": "entry Counter Dodge (its data / registry record)"
+   "s": "gap",
+   "why": "Counter Dodge: Double Cast and Weapon Mastery aren't blocked during or by it (only Whirlwind Dance and AOE / Omni, by the single-target follow-up) (claim check v38)"
   },
   "Physical|Active|If they choose to use Counter Dodge while Stealth or Invisibility is Active, it will end their Effec": {
    "s": "built",
@@ -42170,12 +42170,12 @@
    "where": "entry Parry (its data / registry record)"
   },
   "Physical|Active|- Double Cast #2": {
-   "s": "built",
-   "where": "entry Parry (its data / registry record)"
+   "s": "gap",
+   "why": "Parry: Double Cast and Weapon Mastery aren't blocked during or by it (only Whirlwind Dance and AOE / Omni, by the single-target follow-up) (claim check v38)"
   },
   "Physical|Active|- Weapon Mastery #2": {
-   "s": "built",
-   "where": "entry Parry (its data / registry record)"
+   "s": "gap",
+   "why": "Parry: Double Cast and Weapon Mastery aren't blocked during or by it (only Whirlwind Dance and AOE / Omni, by the single-target follow-up) (claim check v38)"
   },
   "Physical|Active|If they choose to use Parry while Stealth or Invisibility is Active, it will end their Effect unless": {
    "s": "built",

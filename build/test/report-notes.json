@@ -1708,7 +1708,7 @@
   [
    "Gravity Well",
    "Its targets can't change their Position.",
-   "Drawing everyone and the Dropped Items to the Spell's Position."
+   "Drawing everyone and the Dropped Items to the Spell's Position. Disabling Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump! (Airborne characters aren't Grounded)."
   ],
   [
    "Stop",
@@ -2134,6 +2134,46 @@
    "Broken",
    "Inflicted by Augmented Reality Visor's X-Ray; removed by the listed entries.",
    "Horny: Curved (the Broken list repeats Concussed's; Horny's entry gives only Knock Down and Concussed): an Open ruling question."
+  ],
+  [
+   "Overwhelming Force",
+   "Lead Weight's effects doubled; no moving (except Teleportation / Exchange).",
+   "Disabling Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump!."
+  ],
+  [
+   "Immoveable",
+   "Evasion and Physical actions Disabled; no moving; Direct Damage nullified.",
+   "Disabling Wondrous Wings, Artificial Lift, Flight, Jump! and Vacuum Jump!."
+  ],
+  [
+   "Counter Dodge",
+   "The single-target follow-up (no Whirlwind Dance, AOE or Omni).",
+   "Blocking Double Cast and Weapon Mastery during or by it."
+  ],
+  [
+   "Parry",
+   "The single-target counter (no Whirlwind Dance, AOE or Omni).",
+   "Blocking Double Cast and Weapon Mastery during or by it."
+  ],
+  [
+   "Sustained Spells",
+   "Upkeep, and Cancelling on low Mana, a Body Part at 0 HP, Orgasm / Forced Ejaculation and Status Effects.",
+   "Cancelling when the Trait itself is Disabled."
+  ],
+  [
+   "Tsukumogami",
+   "Bestow / Endow / Gift granting the Soul.",
+   "Refusing a Bestowed Soul incompatible with the Character's Characteristics."
+  ],
+  [
+   "Oral Innocence",
+   "Incompatible with Popped Throat Barrier; can't be changed; Vestal restores it.",
+   "Removing it and replacing it with Popped Throat Barrier when Oral Virginity is lost."
+  ],
+  [
+   "Options After Being Bound",
+   "Release + Evasion offered while holding.",
+   "An Opponent Bound with their Arms can't be Evaded unless they Release them (Evasion is still offered)."
   ]
  ],
  "boosts": [
