@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.7.122.0",
+  "version": "0.7.123.0",
   "changelog": [
+    {
+      "v": "0.7.123.0",
+      "date": "2026-11-26",
+      "notes": [
+        "Claim check v40 (owner batch 14, short: Ethereal Beauty, Extreme Endurance, Hidden Compartment; 6 claims tested, all passed)",
+        "Claim check v40 sample: 4 of 10 failed, all gaps: Shield Bearer's negations; Enchanted Piercings' Energy Blast / Dedicated Warrior transfer; Nosey Snout's scent weaknesses; Hypnotic Suggestion's Near limit"
+      ]
+    },
     {
       "v": "0.7.122.0",
       "date": "2026-11-26",

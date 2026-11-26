@@ -33097,5 +33097,71 @@
    "b": "Physical",
    "q": "Fourth | Extreme | 20% of Max Total HP | Immediately"
   }
+ ],
+ "v40.ethereal": [
+  {
+   "b": "Body",
+   "q": "Delicate | +2 | 30"
+  },
+  {
+   "b": "Body",
+   "q": "Dainty | +1 | 40"
+  }
+ ],
+ "v40.endurance": [
+  {
+   "b": "Body",
+   "q": "Base Physical Damage ÷ 2 = Dice Size For Damage Negation (Rounded Down)."
+  }
+ ],
+ "v40.compartment": [
+  {
+   "b": "Body",
+   "q": "Mana Jugs | 2"
+  },
+  {
+   "b": "Body",
+   "q": "Massive Mana Jugs | 4"
+  },
+  {
+   "b": "Body",
+   "q": "Gargantuan Mana Jugs | 8"
+  }
+ ],
+ "s40.susStatus": [
+  {
+   "b": "Base",
+   "q": "- Successfully afflicted with a Status Effect."
+  }
+ ],
+ "s40.top80": [
+  {
+   "b": "Base",
+   "q": "10 Sided Dice | 3 ~ 10 Roll"
+  }
+ ],
+ "s40.birth": [
+  {
+   "b": "Base",
+   "q": "Upon giving Birth, most of her Pregnancy Effects will disappear with a few lingering exceptions."
+  }
+ ],
+ "s40.afro": [
+  {
+   "b": "Body",
+   "q": "Replaces Main Hair. Incompatible with Ponytail, Twintail, and Tangled."
+  }
+ ],
+ "s40.vitality": [
+  {
+   "b": "Soul",
+   "q": "Incompatible with Mana Powered and Clothing Powered."
+  }
+ ],
+ "s40.dressed": [
+  {
+   "b": "Physical",
+   "q": "Staying on top of the latest fashion trends is hard work. They can swap out Clothing in their Inventory for completely new ones during a Long Rest. New Clothing can be given Stunning Style Modifications."
+  }
  ]
 }

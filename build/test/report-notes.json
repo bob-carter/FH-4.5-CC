@@ -2174,6 +2174,26 @@
    "Options After Being Bound",
    "Release + Evasion offered while holding.",
    "An Opponent Bound with their Arms can't be Evaded unless they Release them (Evasion is still offered)."
+  ],
+  [
+   "Shield Bearer",
+   "The Shield roll, Block sending hits to the Shield, OD.",
+   "Negating Bleed, Severed, Concussed, Elemental Status Effects and Toxicology."
+  ],
+  [
+   "Enchanted Piercings",
+   "Storing Mana (excess Mana, filling for 0 AP) and drawing from it.",
+   "Energy Blast / Dedicated Warrior transferring Mana to and from them (1 AP) and Casting Spells from them."
+  ],
+  [
+   "Nosey Snout",
+   "Smelling the unseen; immunity to the hiding and blinding effects.",
+   "Its susceptibilities to scents (On Your Knees, Glitter Bomb, Aphrodisiac Breath, Pheromone Attraction, Aphrodisiac Oil …)."
+  ],
+  [
+   "Hypnotic Suggestion",
+   "The Suggestion (Curse vs Resistance), Once per Turn, Codependency / Spiral Pupils / Collar.",
+   "Opponent must be Near."
   ]
  ],
  "boosts": [

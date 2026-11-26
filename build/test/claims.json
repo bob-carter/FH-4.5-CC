@@ -4915,8 +4915,8 @@
    "where": "entry Shield Bearer (its data / registry record)"
   },
   "Items|Shield Bearer|Shield can Negate the following:": {
-   "s": "built",
-   "where": "entry Shield Bearer (its data / registry record)"
+   "s": "gap",
+   "why": "Shield Bearer: a Shield doesn't Negate Bleed, Severed, Concussed, Elemental Status Effects or Toxicology (claim check v40 sample)"
   },
   "Items|Shield Bearer|- Bleed": {
    "s": "built",
@@ -11619,8 +11619,8 @@
    "where": "entry Enchanted Piercings (its data / registry record)"
   },
   "Items|Enchanted Piercings|Characters with Energy Blast or Dedicated Warrior are able to transfer Mana to their Piercings and C": {
-   "s": "built",
-   "where": "entry Enchanted Piercings (its data / registry record)"
+   "s": "gap",
+   "why": "Enchanted Piercings: Energy Blast / Dedicated Warrior transferring Mana to and from Piercings (1 AP) and Casting from them isn't built (claim check v40 sample)"
   },
   "Items|Enchanted Piercings|When creating their Character Sheet, place the additional Mana in its own section below their Main M": {
    "s": "built",
@@ -23238,8 +23238,8 @@
    "where": "entry Nosey Snout (its data / registry record)"
   },
   "Body|Nosey Snout|Their sensitivity to scents does make them more susceptible to the following:": {
-   "s": "built",
-   "where": "entry Nosey Snout (its data / registry record)"
+   "s": "gap",
+   "why": "Nosey Snout: its susceptibilities to scents (On Your Knees, Glitter Bomb, Aphrodisiac Breath, Pheromone Attraction, Aphrodisiac Oil …) are rule text only (claim check v40 sample)"
   },
   "Body|Nosey Snout|- On Your Knees For Your Queen | Need Resistance Roll of 70 Or Greater": {
    "s": "gap",
@@ -38618,8 +38618,8 @@
    "why": "Hypnotic Suggestion: only \"loses their next turn following instructions\" is applied: the suggestion table (each suggestion's Resistance threshold and effect: Present, Allow Touching, Handjob … Damn Ally) isn't (Magic, Physical and Curses read claim by claim, 2026-10-29)"
   },
   "Magic|Corruption Stage: Perverse Or Higher|Only One Suggestion per Turn. Opponent must be Near.": {
-   "s": "built",
-   "where": "entry Hypnotic Suggestion (its data / registry record)"
+   "s": "gap",
+   "why": "Hypnotic Suggestion: Once per Turn is built; Opponent must be Near isn't enforced (claim check v40 sample)"
   },
   "Magic|Corruption Stage: Perverse Or Higher|Cannot be Activated if the Character's Mouth is being Penetrated. Can only be used Once per Turn.": {
    "s": "built",
