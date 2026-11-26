@@ -1,0 +1,2 @@
+// node build/test/tools/probe/repl.js <file> <pairs.json>: exact text replacements [[from, to], …] in a file (fails if one is missing); for block files
+const fs=require("fs"); const [p,...pairs]=process.argv.slice(2); let t=fs.readFileSync(p,"utf8"); const P=JSON.parse(fs.readFileSync(pairs[0],"utf8")); for(const [a,b] of P){ if(!t.includes(a)) throw "miss "+a.slice(0,80); t=t.split(a).join(b); } fs.writeFileSync(p,t);
